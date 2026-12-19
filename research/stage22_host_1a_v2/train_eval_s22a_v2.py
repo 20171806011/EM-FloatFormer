@@ -3132,6 +3132,8 @@ def evaluate_s22a_v2_1_val64_stress(
     return {
         "panel": "A_S2_VAL64_STRESS",
         "split": str(val64_stress.get("split", "a_s2_val64_stress")),
+        "is_promotion_gate": False,
+        "evaluation_role": "DIAGNOSTIC_STRESS_TELEMETRY_ONLY_NOT_TRAINING_PROMOTION_GATE",
         "n_roots": total_roots,
         "comp_strict_roots": total_comp_strict,
         S22A_V2_OFFICIAL_ROOT_GATE_METRIC: total_comp_strict,

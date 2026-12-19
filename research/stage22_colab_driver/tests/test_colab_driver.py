@@ -2631,6 +2631,58 @@ class TestColabWaveBDriver(unittest.TestCase):
             for req_entry in ("*.pt", "*.pth", "*.safetensors", "*.bin", "*.ckpt", "*.whl", "*.npz", "ckpt_vault/"):
                 self.assertIn(req_entry, gi_lines)
 
+    def test_dot67_preflight_smoke_entrypoint_guardrails_and_no_scientific_ticket(self) -> None:
+        """Dot #67 Item 3: explicit --preflight-smoke entrypoint with strict bounds & zero scientific tickets."""
+        from research.stage22_colab_driver.colab_waveb_driver import main as driver_main
+
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "pf_out"
+            rc = driver_main(
+                [
+                    "--dry-run",
+                    "--preflight-smoke",
+                    "--out-dir",
+                    str(out_dir),
+                    "--commit-sha",
+                    SAMPLE_SHA,
+                    "--session-name",
+                    "emff-l4-preflight-test",
+                ]
+            )
+            self.assertEqual(rc, 0)
+            summary = json.loads((out_dir / "driver_summary.json").read_text(encoding="utf-8"))
+            self.assertTrue(summary["preflight_smoke_only"])
+            self.assertFalse(summary["scientific_ticket_issued"])
+            self.assertFalse(summary["run4_authorized"])
+            self.assertEqual(summary["verdict_scope"], "DIAGNOSTIC_L4_CALLCHAIN_PREFLIGHT_ONLY")
+            self.assertEqual(summary["stage_order"], ["bootstrap", "q0", "q1", "q2"])
+            self.assertEqual(summary["scripts_generated"]["q2"]["extra_args"], ["--q2-steps=2"])
+            self.assertLessEqual(
+                float(summary["effective_trigger_cu"]) + float(summary["cu_safety_reserve"]),
+                2.0 + 1e-9,
+            )
+
+            # Reject q5 in preflight mode, reject non-preflight session name, and keep non-preflight q2-steps strict!
+            with self.assertRaises(ChoiceAViolationError):
+                DriverConfig(
+                    local_out_dir=Path(td) / "bad1",
+                    commit_sha=SAMPLE_SHA,
+                    stages=("bootstrap", "q0", "q5"),
+                    preflight_smoke=True,
+                    max_cu_budget=2.0,
+                )
+            with self.assertRaises(ChoiceAViolationError):
+                DriverConfig(
+                    local_out_dir=Path(td) / "bad2",
+                    commit_sha=SAMPLE_SHA,
+                    stages=("bootstrap", "q0"),
+                    session_name="emff-waveb-l4-run4",
+                    preflight_smoke=True,
+                    max_cu_budget=2.0,
+                )
+            with self.assertRaises(TemplateValidationError):
+                validate_extra_args(["--q2-steps=2"], stage="q2", allow_preflight_step_override=False)
+
 
 if __name__ == "__main__":
     unittest.main()

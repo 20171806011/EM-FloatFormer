@@ -2965,6 +2965,12 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             ang_edge_hr.append(1 if (rd_i == 1 and edge_sd == 1) else 0)
             ang_sng_hr.append(1 if (rs_i == 1 and sng_sd == 1) else 0)
 
+        ang_layer1_mcnemar = exact_mcnemar_1s_greater(
+            [bool(x) for x in ang_sng_d], [bool(x) for x in ang_raw_d]
+        )
+        ang_em2_sealed_mcnemar = exact_mcnemar_1s_greater(
+            [bool(x) for x in ang_sng_sd], [bool(x) for x in ang_em2_sd]
+        )
         b_per_angle_host[ang_key] = {
             "defect_angle_rad": ang_f,
             "common_physical_root_ids": ang_root_ids,
@@ -2996,6 +3002,8 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             "em2_sealed_holonomy_detected_count": int(sum(ang_em2_sd)),
             "edge_sealed_holonomy_detected_count": int(sum(ang_edge_sd)),
             "singer_sealed_holonomy_detected_count": int(sum(ang_sng_sd)),
+            "stratum_layer1_non_erasure_mcnemar": ang_layer1_mcnemar,
+            "stratum_em2_sealed_non_erasure_mcnemar": ang_em2_sealed_mcnemar,
         }
         b_em2_host_all.extend(ang_em2_h)
         b_edge_host_all.extend(ang_edge_h)
@@ -3038,6 +3046,63 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     b_em2_sealed_non_erasure_mcnemar = exact_mcnemar_1s_greater(
         [bool(x) for x in b_sng_sealed_det_all], [bool(x) for x in b_em2_sealed_det_all]
     )
+    # Pre-locked fixed-stratified inference (Dot #67 Item 1): exact per-stratum one-sided
+    # McNemar with Holm-Bonferroni FWER control across the K fixed angle strata {pi/2, 2*pi/3}.
+    # Pooled unstratified McNemar is retained strictly as descriptive summary only.
+    _b_strat_keys = sorted(b_per_angle_host.keys())
+    _b_strat_l1_raw = {
+        k: float(b_per_angle_host[k]["stratum_layer1_non_erasure_mcnemar"]["exact_p_1s_proposed_gt_baseline"])
+        for k in _b_strat_keys
+    }
+    _b_strat_em2_raw = {
+        k: float(b_per_angle_host[k]["stratum_em2_sealed_non_erasure_mcnemar"]["exact_p_1s_proposed_gt_baseline"])
+        for k in _b_strat_keys
+    }
+    _b_strat_l1_step = holm_bonferroni_stepdown([_b_strat_l1_raw[k] for k in _b_strat_keys], fwer_alpha=0.05)
+    _b_strat_em2_step = holm_bonferroni_stepdown([_b_strat_em2_raw[k] for k in _b_strat_keys], fwer_alpha=0.05)
+    _b_strat_l1_adj = {k: float(r["holm_adjusted_p"]) for k, r in zip(_b_strat_keys, _b_strat_l1_step)}
+    _b_strat_em2_adj = {k: float(r["holm_adjusted_p"]) for k, r in zip(_b_strat_keys, _b_strat_em2_step)}
+    b_stratified_layer1_holm = {
+        "method": "FIXED_STRATIFIED_PER_STRATUM_EXACT_MCNEMAR_HOLM",
+        "k_strata": len(_b_strat_keys),
+        "alpha_fwer": 0.05,
+        "per_stratum_p_1s": _b_strat_l1_raw,
+        "holm_adjusted_p": _b_strat_l1_adj,
+        "all_strata_reject_alpha_0p05": bool(_b_strat_l1_step) and all(bool(r["holm_rejected"]) for r in _b_strat_l1_step),
+        "all_strata_p_lt_1e6": bool(_b_strat_l1_raw) and all(v < 1e-6 for v in _b_strat_l1_raw.values()),
+    }
+    b_stratified_em2_sealed_holm = {
+        "method": "FIXED_STRATIFIED_PER_STRATUM_EXACT_MCNEMAR_HOLM",
+        "k_strata": len(_b_strat_keys),
+        "alpha_fwer": 0.05,
+        "per_stratum_p_1s": _b_strat_em2_raw,
+        "holm_adjusted_p": _b_strat_em2_adj,
+        "all_strata_reject_alpha_0p05": bool(_b_strat_em2_step) and all(bool(r["holm_rejected"]) for r in _b_strat_em2_step),
+        "all_strata_p_lt_1e6": bool(_b_strat_em2_raw) and all(v < 1e-6 for v in _b_strat_em2_raw.values()),
+    }
+    b_query_scope_disclosure = {
+        "primary_layer3_query": "(2,3)+(2,3) mod 4 = 2*x_23 mod 4",
+        "what_it_measures": (
+            "Oracle and frozen-host synthetic readout feasibility of the EM2-preserved chord (2,3) "
+            "on a sealed holonomy-bearing graph; under Z4, 2*x mod 4 is 180-deg quotiented "
+            "(does not distinguish x from x+2 mod 4)."
+        ),
+        "what_it_does_not_measure": (
+            "Does NOT claim repair of the legacy defective-edge (0,1)+(2,3) query (reported "
+            "separately in em2_edge01_diagnostic_telemetry); does NOT represent two independent "
+            "physical H0/H1 observations (the same sealed graph is passed to both H0 and H1 slots)."
+        ),
+        "legacy_01_23_query_repaired": False,
+        "h0_h1_same_graph_replicated": True,
+        "statistical_design": "FIXED_STRATIFIED_PER_STRATUM_EXACT_MCNEMAR_HOLM_K2",
+        "prelocked_null_hypothesis": (
+            "Per-stratum one-sided nulls H0_s: P(EM2_detect | theta_s) <= P(Singer_detect | theta_s) "
+            "for each fixed angle stratum theta_s in {pi/2, 2*pi/3}, FWER-controlled via "
+            "Holm-Bonferroni (alpha=0.05, K=2). Pooled unstratified McNemar is descriptive only "
+            "and is NOT claimed valid for a composite heterogeneous-strata average-effect null."
+        ),
+        "pooled_mcnemar_descriptive_only": True,
+    }
     b_em2_chord23_parity_rate = float(sum(b_em2_parity_all) / max(1, b_evaluated_total))
     b_edge_chord23_parity_rate = float(sum(b_edge_parity_all) / max(1, b_evaluated_total))
     b_sng_chord23_parity_rate = float(sum(b_sng_parity_all) / max(1, b_evaluated_total))
@@ -3098,6 +3163,10 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "em2_sealed_holonomy_detected_total": int(sum(b_em2_sealed_det_all)),
         "edge_sealed_holonomy_detected_total": int(sum(b_edge_sealed_det_all)),
         "singer_sealed_holonomy_detected_total": int(sum(b_sng_sealed_det_all)),
+        "query_scope_disclosure": b_query_scope_disclosure,
+        "stratified_layer1_non_erasure_holm": b_stratified_layer1_holm,
+        "stratified_em2_sealed_non_erasure_holm": b_stratified_em2_sealed_holm,
+        "pooled_mcnemar_descriptive_only": True,
         "layer1_non_erasure_mcnemar": b_layer1_non_erasure_mcnemar,
         "em2_sealed_non_erasure_mcnemar": b_em2_sealed_non_erasure_mcnemar,
     }
@@ -3295,6 +3364,10 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "subpanel_a_b0_equals_edge_at_cfo0": bool(a_b0_equals_edge_all),
         "subpanel_a_em2_vs_edge_host_mcnemar": a_k1_mcnemar_host,
         "subpanel_a_em2_vs_edge_rule_host_mcnemar": a_k1_mcnemar_rule,
+        "subpanel_b_query_scope_disclosure": b_query_scope_disclosure,
+        "subpanel_b_stratified_layer1_holm": b_stratified_layer1_holm,
+        "subpanel_b_stratified_em2_sealed_holm": b_stratified_em2_sealed_holm,
+        "subpanel_b_pooled_mcnemar_descriptive_only": True,
         "subpanel_b_layer1_non_erasure_mcnemar": b_layer1_non_erasure_mcnemar,
         "subpanel_b_em2_sealed_non_erasure_mcnemar": b_em2_sealed_non_erasure_mcnemar,
         "subpanel_b_layer3_parity_scope_arms": ["T_SINGER", "T_EDGE", "T_EM2_CHORD_23"],
@@ -3306,8 +3379,10 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "frozen_host_hol_v2_1_passed": bool(
             a_b0_equals_edge_all
             and float(a_k1_mcnemar_host["exact_p_1s_proposed_gt_baseline"]) < 0.05
-            and float(b_layer1_non_erasure_mcnemar["exact_p_1s_proposed_gt_baseline"]) < 1e-6
-            and float(b_em2_sealed_non_erasure_mcnemar["exact_p_1s_proposed_gt_baseline"]) < 1e-6
+            and bool(b_stratified_layer1_holm["all_strata_reject_alpha_0p05"])
+            and bool(b_stratified_em2_sealed_holm["all_strata_reject_alpha_0p05"])
+            and bool(b_stratified_layer1_holm["all_strata_p_lt_1e6"])
+            and bool(b_stratified_em2_sealed_holm["all_strata_p_lt_1e6"])
             and b_layer3_parity_passed
             and nyq_rej_ok
         ),

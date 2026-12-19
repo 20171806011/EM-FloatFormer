@@ -1423,6 +1423,52 @@ class TestDot61WaveBGlueCounterexamples(unittest.TestCase):
             self.assertTrue(q5_rec["hol_frozen_host_eval"]["host_evaluated"])
             self.assertEqual(q5_rec["champion_lora_rel_path"], q4_rec["champion_lora_rel_path"])
 
+    def test_dot67_q4_compact_incomparable_base352_fails_closed_and_separates_banners(self) -> None:
+        """Dot #67 Item 2: incomparable base352 blocks compact promotion; matched failed base352 is distinct."""
+        # A. Missing base352 SNR count -> fail-closed when require_matched_base352_parity=True
+        incomp = select_q4_winning_codec(
+            {
+                "base352": {
+                    "dual_t_oracle_gate": {"passed": False, "n_roots": 64},
+                    "t_oracle_hits_by_snr": {"10dB": 62, "5dB": 60},  # missing 0dB!
+                },
+                "dense_signed_no_delim_155": {
+                    "dual_t_oracle_gate": {"passed": True, "n_roots": 64},
+                    "t_oracle_hits_by_snr": {"10dB": 63, "5dB": 62, "0dB": 61},
+                },
+            },
+            require_matched_base352_parity=True,
+        )
+        self.assertIsNone(incomp["winner"])
+        self.assertEqual(incomp["promotion_rule"], "FAIL_CLOSED_BASE352_INCOMPARABLE")
+        self.assertEqual(
+            incomp["compact_qualification_mode"],
+            "BLOCKED_BASE352_INCOMPARABLE_MISSING_MATCHED_COUNTS",
+        )
+        self.assertFalse(incomp["compact_parity_guard"]["evaluated"])
+
+        # B. Complete matched-root base352 counts (all 3 SNRs, n=64), base352 failed gate, compact beats it
+        beat_failed = select_q4_winning_codec(
+            {
+                "base352": {
+                    "dual_t_oracle_gate": {"passed": False, "n_roots": 64},
+                    "t_oracle_hits_by_snr": {"10dB": 62, "5dB": 59, "0dB": 57},
+                },
+                "dense_signed_no_delim_155": {
+                    "dual_t_oracle_gate": {"passed": True, "n_roots": 64},
+                    "t_oracle_hits_by_snr": {"10dB": 63, "5dB": 62, "0dB": 61},
+                },
+            },
+            require_matched_base352_parity=True,
+        )
+        self.assertEqual(beat_failed["winner"], "dense_signed_no_delim_155")
+        self.assertTrue(beat_failed["compact_parity_guard"]["evaluated"])
+        self.assertTrue(beat_failed["compact_parity_guard"]["matched_root_count_64"])
+        self.assertEqual(
+            beat_failed["compact_qualification_mode"],
+            "MATCHED_COMPARISON_BEAT_FAILED_BASE352",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

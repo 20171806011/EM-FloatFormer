@@ -559,15 +559,21 @@ def _extract_t_oracle_rates_for_parity(arm: Mapping[str, Any]) -> tuple[dict[str
 
 def select_q4_winning_codec(
     arm_metrics: Mapping[str, Mapping[str, Any]],
+    *,
+    require_matched_base352_parity: bool = False,
 ) -> dict[str, Any]:
     """Deterministic Q4 codec promotion rule among validated signed-decimal arms only.
 
     - Hard-rejects any `alpha63` alias.
     - Requires passing A-S1/A-S2 qualification (not blocked) AND Dot #58 dual `T_ORACLE` gate
       (`>=58/64 & <=3/64 drop vs 10 dB`).
-    - Enforces `-2/64` compact-codec parity guard vs `base352`: promotes a compact V2 codec
-      whenever it clears dual `T_ORACLE` AND finishes within `<= 2/64` of `base352`; if a
-      compact codec trails `base352` by `> 2/64`, falls back to `base352`.
+    - Enforces `-2/64` compact-codec parity guard vs `base352` across ALL required SNRs
+      `("10dB", "5dB", "0dB")` on matched root counts (`base_n == c_n`):
+      - Clearly separates `MATCHED_PARITY_VERIFIED_VS_PASSED_BASE352`,
+        `MATCHED_COMPARISON_BEAT_FAILED_BASE352`, and incomparable/missing `base352` states
+        (NEVER conflating `evaluated=False` with verified `-2/64` parity!).
+      - When `require_matched_base352_parity=True` (default in `run_stage_q4`), any compact
+        arm lacking complete matched-root `base352` SNR counts is blocked fail-closed.
     - Promotes `arrow_colon_209` over `dense_signed_no_delim_155` iff measured `A_exact >= +3 pp`
       or measured `u>v ERR_A` drops `>= 30%`; NEVER promotes on missing (`None`) data.
     """
@@ -588,47 +594,122 @@ def select_q4_winning_codec(
             "reason": "NO_SIGNED_DECIMAL_ARM_PASSED_DUAL_T_ORACLE_GATE",
             "passing_arms": [],
             "promotion_rule": "FAIL_CLOSED_NONE",
+            "compact_qualification_mode": "NO_PASSING_ARM",
         }
 
-    # `-2/64` compact-codec parity guard against passing `base352` whenever hit counts are present
+    # `-2/64` compact-codec parity guard against `base352` across ALL 3 required SNRs on matched roots
+    required_snrs = ("10dB", "5dB", "0dB")
     max_drop_frac = float(Q4_COMPACT_PARITY_MAX_DROP_VS_BASE352_64) / 64.0
+    base352_present = "base352" in arm_metrics
+    base352_passed = "base352" in passing
+    base_rates_info = (
+        _extract_t_oracle_rates_for_parity(arm_metrics["base352"])
+        if base352_present
+        else None
+    )
+    base_has_all_snrs = bool(
+        base_rates_info is not None
+        and all(k in base_rates_info[0] for k in required_snrs)
+        and int(base_rates_info[1]) > 0
+    )
     parity_audit: dict[str, Any] = {
         "max_allowed_drop_vs_base352_64": int(Q4_COMPACT_PARITY_MAX_DROP_VS_BASE352_64),
         "max_allowed_drop_rate": max_drop_frac,
+        "required_snrs": list(required_snrs),
+        "require_matched_base352_parity": bool(require_matched_base352_parity),
+        "base352_present": base352_present,
+        "base352_passed_dual_gate": base352_passed,
+        "base352_has_complete_snr_counts": base_has_all_snrs,
+        "base352_comparable": False,
+        "matched_root_count_64": False,
         "evaluated": False,
         "compact_arms": {},
     }
     eligible_passing = list(passing)
-    base_rates_info = (
-        _extract_t_oracle_rates_for_parity(arm_metrics["base352"])
-        if "base352" in passing
-        else None
-    )
-    if base_rates_info is not None:
-        base_rates, base_n = base_rates_info
-        for cname in list(passing):
-            if cname == "base352":
-                continue
-            c_info = _extract_t_oracle_rates_for_parity(arm_metrics[cname])
-            if c_info is None:
-                continue
+    compact_passing = [c for c in passing if c != "base352"]
+    any_compact_blocked_incomparable = False
+    for cname in compact_passing:
+        c_info = _extract_t_oracle_rates_for_parity(arm_metrics[cname])
+        c_has_all_snrs = bool(
+            c_info is not None and all(k in c_info[0] for k in required_snrs) and int(c_info[1]) > 0
+        )
+        matched_comparable = bool(
+            base_has_all_snrs
+            and c_has_all_snrs
+            and base_rates_info is not None
+            and c_info is not None
+            and int(base_rates_info[1]) == int(c_info[1])
+        )
+        if matched_comparable and base_rates_info is not None and c_info is not None:
+            base_rates, base_n = base_rates_info
             c_rates, c_n = c_info
-            common_snrs = [k for k in ("10dB", "5dB", "0dB") if k in base_rates and k in c_rates]
-            if not common_snrs:
-                continue
             parity_audit["evaluated"] = True
-            drops_by_snr = {k: round(base_rates[k] - c_rates[k], 6) for k in common_snrs}
-            max_drop_obs = max(base_rates[k] - c_rates[k] for k in common_snrs)
+            parity_audit["base352_comparable"] = True
+            parity_audit["matched_root_count_64"] = bool(int(base_n) == 64 and int(c_n) == 64)
+            drops_by_snr = {k: round(base_rates[k] - c_rates[k], 6) for k in required_snrs}
+            max_drop_obs = max(base_rates[k] - c_rates[k] for k in required_snrs)
             within_parity = bool(max_drop_obs <= max_drop_frac + 1e-12)
             parity_audit["compact_arms"][cname] = {
+                "comparable": True,
                 "base_n_roots": int(base_n),
                 "compact_n_roots": int(c_n),
+                "matched_root_count_64": bool(int(base_n) == 64 and int(c_n) == 64),
+                "base352_passed_dual_gate": base352_passed,
                 "drops_vs_base352_by_snr": drops_by_snr,
                 "max_drop_rate": round(float(max_drop_obs), 6),
                 "within_2_of_64_parity": within_parity,
             }
             if not within_parity:
                 eligible_passing.remove(cname)
+        else:
+            parity_audit["compact_arms"][cname] = {
+                "comparable": False,
+                "base_n_roots": int(base_rates_info[1]) if base_rates_info is not None else None,
+                "compact_n_roots": int(c_info[1]) if c_info is not None else None,
+                "matched_root_count_64": False,
+                "base352_passed_dual_gate": base352_passed,
+                "reason": "MISSING_OR_MISMATCHED_REQUIRED_SNR_COUNTS_VS_BASE352",
+                "within_2_of_64_parity": None,
+            }
+            if require_matched_base352_parity:
+                any_compact_blocked_incomparable = True
+                eligible_passing.remove(cname)
+
+    if not eligible_passing:
+        return {
+            "winner": None,
+            "reason": (
+                "Compact arm(s) passed standalone dual T_ORACLE, but matched-root base352 "
+                "SNR counts across {10dB,5dB,0dB} were unavailable or mismatched "
+                "(require_matched_base352_parity=True failed closed)"
+                if any_compact_blocked_incomparable
+                else "NO_ELIGIBLE_SIGNED_DECIMAL_ARM_AFTER_PARITY_GUARD"
+            ),
+            "passing_arms": sorted(passing),
+            "promotion_rule": (
+                "FAIL_CLOSED_BASE352_INCOMPARABLE"
+                if any_compact_blocked_incomparable
+                else "FAIL_CLOSED_NONE"
+            ),
+            "compact_qualification_mode": (
+                "BLOCKED_BASE352_INCOMPARABLE_MISSING_MATCHED_COUNTS"
+                if any_compact_blocked_incomparable
+                else "NO_ELIGIBLE_ARM"
+            ),
+            "compact_parity_guard": parity_audit,
+        }
+
+    def _compact_qual_mode(winner_name: str) -> str:
+        if winner_name == "base352":
+            return "BASE352_REFERENCE_WINNER"
+        c_row = parity_audit["compact_arms"].get(winner_name, {})
+        if bool(c_row.get("comparable")) and bool(c_row.get("within_2_of_64_parity")):
+            return (
+                "MATCHED_PARITY_VERIFIED_VS_PASSED_BASE352"
+                if base352_passed
+                else "MATCHED_COMPARISON_BEAT_FAILED_BASE352"
+            )
+        return "UNCOMPARED_STANDALONE_COMPACT_NO_PARITY_VERIFICATION"
 
     if "arrow_colon_209" in eligible_passing and "dense_signed_no_delim_155" in eligible_passing:
         col = arm_metrics["arrow_colon_209"]
@@ -657,6 +738,7 @@ def select_q4_winning_codec(
                 ),
                 "passing_arms": sorted(passing),
                 "promotion_rule": "COLON209_OVER_DENSE155",
+                "compact_qualification_mode": _compact_qual_mode("arrow_colon_209"),
                 "a_delta": a_delta,
                 "u_gt_v_err_a_rel_drop": rel_err_drop,
                 "compact_parity_guard": parity_audit,
@@ -678,6 +760,7 @@ def select_q4_winning_codec(
             "reason": reason,
             "passing_arms": sorted(passing),
             "promotion_rule": rule,
+            "compact_qualification_mode": _compact_qual_mode("dense_signed_no_delim_155"),
             "a_delta": a_delta,
             "u_gt_v_err_a_rel_drop": rel_err_drop,
             "compact_parity_guard": parity_audit,
@@ -690,10 +773,11 @@ def select_q4_winning_codec(
                     "winner": "base352",
                     "reason": (
                         "base352 retained: compact V2 arm(s) trailed base352 by > 2/64 "
-                        "under Q4 compact-codec parity guard"
+                        "or lacked matched base352 comparison under Q4 compact-codec parity guard"
                     ),
                     "passing_arms": sorted(passing),
                     "promotion_rule": "BASE352_COMPACT_PARITY_GUARD_FALLBACK",
+                    "compact_qualification_mode": _compact_qual_mode("base352"),
                     "compact_parity_guard": parity_audit,
                 }
             return {
@@ -701,13 +785,16 @@ def select_q4_winning_codec(
                 "reason": f"Selected highest-priority passing signed-decimal codec {pref!r}",
                 "passing_arms": sorted(passing),
                 "promotion_rule": "PRIORITY_PASSING_ARM",
+                "compact_qualification_mode": _compact_qual_mode(pref),
                 "compact_parity_guard": parity_audit,
             }
+    fb = sorted(eligible_passing)[0]
     return {
-        "winner": sorted(eligible_passing)[0],
+        "winner": fb,
         "reason": "Selected first passing validated codec",
         "passing_arms": sorted(passing),
         "promotion_rule": "FALLBACK_PASSING_ARM",
+        "compact_qualification_mode": _compact_qual_mode(fb),
         "compact_parity_guard": parity_audit,
     }
 
@@ -3233,8 +3320,18 @@ def run_stage_q4(
             "snr_ood_verdict": ood_verdict,
         }
 
-    selection = select_q4_winning_codec(arm_metrics)
+    selection = select_q4_winning_codec(arm_metrics, require_matched_base352_parity=True)
     win_codec = selection["winner"]
+    compact_qual_mode = str(selection.get("compact_qualification_mode", "UNKNOWN"))
+    parity_guard_res = selection.get("compact_parity_guard", {})
+    parity_guard_verified = bool(
+        win_codec == "base352"
+        or (
+            isinstance(parity_guard_res, Mapping)
+            and bool(parity_guard_res.get("evaluated"))
+            and (bool(mock) or bool(parity_guard_res.get("matched_root_count_64")))
+        )
+    )
     winning_ckpt_relpath = arm_ckpts_rel.get(win_codec) if win_codec is not None else None
     win_ckpt_path = arm_ckpt_paths.get(win_codec) if win_codec is not None else None
     champion_lora_rel_path: str | None = winning_ckpt_relpath
@@ -3288,8 +3385,10 @@ def run_stage_q4(
         "q4_calibration_root_ids": q4_calib_root_ids,
         "backend_tuple_sha256": bt.digest_sha256(),
         "dual_t_oracle_passed": bool(win_dual_passed),
+        "compact_qualification_mode": compact_qual_mode,
+        "parity_guard_verified": bool(parity_guard_verified),
         "is_mock": bool(mock),
-        "downstream_ticket_issued": bool(all_passed and (not mock)),
+        "downstream_ticket_issued": bool(all_passed and parity_guard_verified and (not mock)),
     }
 
     receipt = {

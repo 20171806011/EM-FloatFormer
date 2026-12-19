@@ -1572,6 +1572,14 @@ class TestP03HolV21SealV2P2A1AndGLRTv21W(unittest.TestCase):
         self.assertTrue(sb_h["layer3_scoped_parity_passed"])
         self.assertTrue(sb_h["em2_edge01_diagnostic_telemetry"]["excluded_from_layer3_parity_gate"])
         self.assertEqual(sb_h["em2_edge01_diagnostic_telemetry"]["em2_edge01_rule_host_pass_total"], 0)
+        # Dot #67 Item 1: explicit query scope disclosure + pre-locked per-stratum Holm-Bonferroni McNemar
+        self.assertFalse(sb_h["query_scope_disclosure"]["legacy_01_23_query_repaired"])
+        self.assertTrue(sb_h["query_scope_disclosure"]["h0_h1_same_graph_replicated"])
+        self.assertTrue(sb_h["pooled_mcnemar_descriptive_only"])
+        self.assertEqual(sb_h["stratified_layer1_non_erasure_holm"]["k_strata"], 2)
+        self.assertTrue(sb_h["stratified_layer1_non_erasure_holm"]["all_strata_reject_alpha_0p05"])
+        self.assertTrue(sb_h["stratified_em2_sealed_non_erasure_holm"]["all_strata_reject_alpha_0p05"])
+        self.assertTrue(sb_h["stratified_em2_sealed_non_erasure_holm"]["all_strata_p_lt_1e6"])
         self.assertTrue(res["hol_v2_1_option_b_summary"]["rule_host_hol_v2_1_passed"])
         self.assertTrue(res["hol_v2_1_option_b_summary"]["frozen_host_hol_v2_1_passed"])
         self.assertLess(

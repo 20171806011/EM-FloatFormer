@@ -139,10 +139,16 @@ def _validate_commit_sha(commit_sha: str) -> str:
     return sha
 
 
-def _validate_q2_steps_value(raw_val: str) -> None:
+def _validate_q2_steps_value(raw_val: str, *, allow_preflight_step_override: bool = False) -> None:
     if not _INT_RE.fullmatch(raw_val):
         raise TemplateValidationError(f"--q2-steps must be an integer, got {raw_val!r}")
     steps = int(raw_val)
+    if allow_preflight_step_override:
+        if steps < 1 or steps > 4:
+            raise TemplateValidationError(
+                f"Preflight smoke mode requires 1 <= --q2-steps <= 4, got {steps}"
+            )
+        return
     if steps < Q2_FROZEN_LIVE_MIN_STEPS:
         raise TemplateValidationError(
             f"Downward tampering rejected: --q2-steps={steps} < frozen live minimum {Q2_FROZEN_LIVE_MIN_STEPS}"
@@ -163,7 +169,12 @@ def _validate_q4_codecs_value(codec_spec: str) -> None:
             )
 
 
-def validate_extra_args(extra_args: Sequence[str] | None, *, stage: str) -> tuple[str, ...]:
+def validate_extra_args(
+    extra_args: Sequence[str] | None,
+    *,
+    stage: str,
+    allow_preflight_step_override: bool = False,
+) -> tuple[str, ...]:
     """Validate optional CLI arguments forwarded to `waveb_q0_q5_pipeline`."""
     if not extra_args:
         return ()
@@ -182,7 +193,7 @@ def validate_extra_args(extra_args: Sequence[str] | None, *, stage: str) -> tupl
             if pending_flag == "--q4-codecs":
                 _validate_q4_codecs_value(raw)
             elif pending_flag == "--q2-steps":
-                _validate_q2_steps_value(raw)
+                _validate_q2_steps_value(raw, allow_preflight_step_override=allow_preflight_step_override)
             elif pending_flag == "--q0-ckpt":
                 if not raw.strip():
                     raise TemplateValidationError("--q0-ckpt requires a non-empty checkpoint path")
@@ -216,7 +227,10 @@ def validate_extra_args(extra_args: Sequence[str] | None, *, stage: str) -> tupl
                 pending_flag = "--q4-codecs"
         elif flag_head == "--q2-steps":
             if "=" in raw:
-                _validate_q2_steps_value(raw.split("=", 1)[1])
+                _validate_q2_steps_value(
+                    raw.split("=", 1)[1],
+                    allow_preflight_step_override=allow_preflight_step_override,
+                )
             else:
                 pending_flag = "--q2-steps"
         elif flag_head == "--q0-ckpt":
@@ -1443,6 +1457,7 @@ def render_stage_script(
     detached: bool = False,
     package_champion_vault: bool = False,
     run_nonce: str | None = None,
+    allow_preflight_step_override: bool = False,
 ) -> str:
     """Render a remote Colab execution script for one Choice-A stage (`q0`..`q5`)."""
     st = str(stage).strip().lower()
@@ -1453,7 +1468,13 @@ def render_stage_script(
     clean_out = _validate_posix_path(out_root, "out_root")
     clean_repo_dir = _validate_posix_path(repo_dir, "repo_dir")
     clean_hf_cache = _validate_posix_path(hf_cache_dir, "hf_cache_dir")
-    clean_extra = list(validate_extra_args(extra_args, stage=st))
+    clean_extra = list(
+        validate_extra_args(
+            extra_args,
+            stage=st,
+            allow_preflight_step_override=allow_preflight_step_override,
+        )
+    )
     clean_sha = _validate_commit_sha(expected_commit_sha) if expected_commit_sha is not None else None
     clean_nonce: str | None = None
     if run_nonce is not None:

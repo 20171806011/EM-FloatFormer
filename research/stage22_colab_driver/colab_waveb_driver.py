@@ -1115,6 +1115,7 @@ class DriverConfig:
     vault_download_timeout_s: float = DEFAULT_VAULT_DOWNLOAD_TIMEOUT_S
     vault_chunk_size_bytes: int = DEFAULT_VAULT_CHUNK_BYTES
     allow_q0_sign_probe_only: bool = False
+    preflight_smoke: bool = False
     dry_run: bool = True
 
     def __post_init__(self) -> None:
@@ -1197,10 +1198,29 @@ class DriverConfig:
         if self.vault_dir is not None:
             resolved_vault = assert_outside_git_repo(self.vault_dir)
             object.__setattr__(self, "vault_dir", resolved_vault)
+        if self.preflight_smoke:
+            allowed_pf = ("bootstrap", "q0", "q1", "q2")
+            for st in self.stages:
+                if st not in allowed_pf:
+                    raise ChoiceAViolationError(
+                        f"--preflight-smoke permits only diagnostic call-chain stages {allowed_pf}, got {st!r}"
+                    )
+            if self.max_cu_budget > 3.0:
+                raise ChoiceAViolationError(
+                    f"--preflight-smoke requires max_cu_budget <= 3.0 CU, got {self.max_cu_budget!r}"
+                )
+            if self.session_name and ("preflight" not in self.session_name.lower() and "smoke" not in self.session_name.lower()):
+                raise ChoiceAViolationError(
+                    f"--preflight-smoke requires isolated session_name containing 'preflight' or 'smoke', got {self.session_name!r}"
+                )
         for st_key, s_args in self.stage_extra_args.items():
             if st_key not in WAVEB_COMPUTE_STAGES:
                 raise ChoiceAViolationError(f"stage_extra_args key {st_key!r} not in {WAVEB_COMPUTE_STAGES}")
-            validated = validate_extra_args(s_args, stage=st_key)
+            validated = validate_extra_args(
+                s_args,
+                stage=st_key,
+                allow_preflight_step_override=bool(self.preflight_smoke),
+            )
             if not self.allow_q0_sign_probe_only and any(
                 arg.split("=", 1)[0] in _Q0_OPT_IN_FLAGS for arg in validated
             ):
@@ -1232,7 +1252,8 @@ class ColabWaveBDriver:
         self._clock = clock_fn
         self._wall_clock = wall_clock_fn
         self._custom_check_in_stage_budget = check_in_stage_budget
-        self.session_name = config.session_name or f"emff-waveb-l4-{_utc_now_compact().lower()}"
+        default_prefix = "emff-l4-preflight" if config.preflight_smoke else "emff-waveb-l4"
+        self.session_name = config.session_name or f"{default_prefix}-{_utc_now_compact().lower()}"
         validate_session_name(self.session_name)
 
         self.scripts_dir = config.local_out_dir / "scripts"
@@ -1625,6 +1646,7 @@ class ColabWaveBDriver:
                     stage_timeout_s=effective_stage_timeout_s,
                     detached=bool(self.config.detached_stage_exec),
                     package_champion_vault=pkg_vault,
+                    allow_preflight_step_override=bool(self.config.preflight_smoke),
                 )
                 fname = f"stage_{st}.py"
             compile(text, fname, "exec")
@@ -2460,6 +2482,14 @@ class ColabWaveBDriver:
                 "schema_version": COLAB_DRIVER_SCHEMA_VERSION,
                 "spec_id": COLAB_DRIVER_SPEC_ID,
                 "mode": "dry_run",
+                "preflight_smoke_only": bool(self.config.preflight_smoke),
+                "scientific_ticket_issued": False,
+                "run4_authorized": False,
+                "verdict_scope": (
+                    "DIAGNOSTIC_L4_CALLCHAIN_PREFLIGHT_ONLY"
+                    if self.config.preflight_smoke
+                    else "CHOICE_A_DRY_RUN"
+                ),
                 "choice_a_enforced": True,
                 "q6_q7_excluded": True,
                 "blind64_status": BLIND64_HOLD_STATUS,
@@ -2732,6 +2762,14 @@ class ColabWaveBDriver:
                 "schema_version": COLAB_DRIVER_SCHEMA_VERSION,
                 "spec_id": COLAB_DRIVER_SPEC_ID,
                 "mode": "live",
+                "preflight_smoke_only": bool(self.config.preflight_smoke),
+                "scientific_ticket_issued": False if self.config.preflight_smoke else summary_q0_ticket_issued,
+                "run4_authorized": False,
+                "verdict_scope": (
+                    "DIAGNOSTIC_L4_CALLCHAIN_PREFLIGHT_ONLY"
+                    if self.config.preflight_smoke
+                    else "CHOICE_A_WAVEB_Q0_Q5"
+                ),
                 "choice_a_enforced": True,
                 "q6_q7_excluded": True,
                 "blind64_status": BLIND64_HOLD_STATUS,
@@ -2801,7 +2839,11 @@ def _resolve_local_head_sha() -> str | None:
     return sha if _COMMIT_SHA_RE.fullmatch(sha) else None
 
 
-def _parse_stage_extra_args(items: Sequence[str]) -> dict[str, tuple[str, ...]]:
+def _parse_stage_extra_args(
+    items: Sequence[str],
+    *,
+    allow_preflight_step_override: bool = False,
+) -> dict[str, tuple[str, ...]]:
     grouped: dict[str, list[str]] = {}
     for entry in items:
         if "=" not in entry:
@@ -2811,7 +2853,10 @@ def _parse_stage_extra_args(items: Sequence[str]) -> dict[str, tuple[str, ...]]:
         if st not in WAVEB_COMPUTE_STAGES:
             raise ChoiceAViolationError(f"--stage-arg stage {st_raw!r} not in {WAVEB_COMPUTE_STAGES}")
         grouped.setdefault(st, []).append(val.strip())
-    return {k: validate_extra_args(v, stage=k) for k, v in grouped.items()}
+    return {
+        k: validate_extra_args(v, stage=k, allow_preflight_step_override=allow_preflight_step_override)
+        for k, v in grouped.items()
+    }
 
 
 def _build_arg_parser() -> argparse.ArgumentParser:
@@ -2937,6 +2982,15 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         help="Seconds between post-stop release-settle usage polls (default 10.0)",
     )
     parser.add_argument("--allow-q0-sign-probe-only", action="store_true")
+    parser.add_argument(
+        "--preflight-smoke",
+        action="store_true",
+        default=False,
+        help=(
+            "Diagnostic-only L4 call-chain preflight (bootstrap,q0,q1,q2 with --q2-steps=2, "
+            "max_cu_budget<=3.0, isolated session, zero scientific tickets issued, does not authorize Run #4)"
+        ),
+    )
     return parser
 
 
@@ -2944,6 +2998,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = _build_arg_parser()
     args = parser.parse_args(argv)
     is_live = bool(args.live)
+    is_preflight = bool(args.preflight_smoke)
     commit_sha = args.commit_sha
     if not commit_sha:
         if is_live:
@@ -2952,8 +3007,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not commit_sha:
             raise ChoiceAViolationError("Unable to resolve local HEAD SHA; pass --commit-sha explicitly")
 
-    stages = tuple(s.strip() for s in str(args.stages).split(",") if s.strip())
-    stage_extra = _parse_stage_extra_args(args.stage_arg)
+    raw_stages = tuple(s.strip() for s in str(args.stages).split(",") if s.strip())
+    stages = ("bootstrap", "q0", "q1", "q2") if (is_preflight and raw_stages == CHOICE_A_STAGE_ORDER) else raw_stages
+    stage_extra = _parse_stage_extra_args(args.stage_arg, allow_preflight_step_override=is_preflight)
+    if is_preflight and "q2" in stages and not any(a.startswith("--q2-steps") for a in stage_extra.get("q2", ())):
+        stage_extra["q2"] = (*stage_extra.get("q2", ()), "--q2-steps=2")
+    eff_max_cu = min(float(args.max_cu_budget), 2.0) if (is_preflight and float(args.max_cu_budget) == DEFAULT_MAX_SESSION_CU) else float(args.max_cu_budget)
+    eff_cu_reserve = min(float(args.cu_safety_reserve), max(0.1, eff_max_cu * 0.25)) if is_preflight else float(args.cu_safety_reserve)
+    eff_allow_q0_diag = bool(args.allow_q0_sign_probe_only or is_preflight)
     cfg = DriverConfig(
         local_out_dir=Path(args.out_dir),
         commit_sha=commit_sha,
@@ -2969,9 +3030,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         colab_bin=args.colab_bin,
         auth_mode=args.auth,
         colab_config_path=args.colab_config,
-        exec_timeout_s=float(args.exec_timeout),
-        max_cu_budget=float(args.max_cu_budget),
-        cu_safety_reserve=float(args.cu_safety_reserve),
+        exec_timeout_s=min(float(args.exec_timeout), 600.0) if is_preflight else float(args.exec_timeout),
+        max_cu_budget=eff_max_cu,
+        cu_safety_reserve=eff_cu_reserve,
         in_stage_cu_poll_interval_s=float(args.in_stage_cu_poll_interval),
         vault_dir=Path(args.vault_dir) if args.vault_dir is not None else None,
         vault_download_timeout_s=float(args.vault_download_timeout_s),
@@ -2982,7 +3043,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         detached_stage_exec=bool(args.detached_exec),
         release_settle_timeout_s=float(args.release_settle_timeout_s),
         release_settle_interval_s=float(args.release_settle_interval_s),
-        allow_q0_sign_probe_only=bool(args.allow_q0_sign_probe_only),
+        allow_q0_sign_probe_only=eff_allow_q0_diag,
+        preflight_smoke=is_preflight,
         dry_run=(not is_live),
     )
     driver = ColabWaveBDriver(cfg)
