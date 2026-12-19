@@ -13,21 +13,32 @@ import torch
 torch.set_num_threads(1)
 
 from research.stage22_1c_waveb_glue import (
+    CONFIRM128_LOCK_ALIAS_FILENAME,
     DEFAULT_FROZEN_CONFIRM_PAIR,
     DEV_SCREENING_ARMS,
+    EXPECTED_E1_AUTH_SCHEMA,
     FROZEN_DEV_SELECTION_FILENAME,
     GLUE_SPEC_ID,
     HERM16_DIAG_SPLIT_NAME,
     ONE_SHOT_LOCK_FILENAME,
+    POST_E1_Q6_SESSION_SCOPE,
 )
 from research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline import (
+    AntiCheatVetoError,
     Confirm128AlreadySpentError,
     Confirm128OneShotLedger,
     DEV_SPLIT_NAME,
+    DevInvariantGateError,
     DevSelectionMissingError,
+    E1AuthorizationError,
     PreemptionGuardError,
+    RequestedSplitForbiddenError,
     SealedBlindAccessError,
+    SessionIsolationError,
+    StatisticalCertificationError,
+    _build_mode_control_root_events,
     _build_preflight_report,
+    _verify_certified_uncond_result,
     assert_not_blind64_path,
     compute_q12_pgf_and_null_report,
     evaluate_herm16_trigger,
@@ -40,6 +51,8 @@ from research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline import (
     run_q12_power_simulation_bundle,
     run_q14_parity_and_clip_bundle,
     verify_1bt_precondition,
+    verify_e1_authorization_receipt,
+    verify_live_q14_parity_receipt,
     write_finite_json_lf,
 )
 from research.stage22_bcont_1c_v2 import S22R2_CONFIRM_SPLIT_NAME
@@ -49,6 +62,10 @@ from research.stage22_bcont_1c_v2.conjugation_gate_r2 import (
     build_locked_k16_derangements,
     build_stage22_r2_atomic_confirm128,
 )
+from research.stage22_bcont_1c_v2.frontend_1c_v2 import (
+    audit_anti_cheat_invariants_i1_i6 as real_audit_i1_i6,
+)
+from research.stage22_bcont_1c_v2.runner_1c_v2 import compute_qwen35_4b_active_param_counts
 from research.stage22_l4_engine.l4_accel_primitives import lock_backend_tuple
 from research.stage22_l4_engine.wave_b_l4_plan import build_default_wave_b_manifest
 from research.stage22_stats_v2.multiseed_and_power_sim import (
@@ -56,6 +73,7 @@ from research.stage22_stats_v2.multiseed_and_power_sim import (
     simulate_confirm128_power,
     verify_split_locked_shuffle_plan,
 )
+from research.stage22_stats_v2.paired_nonzero_inference import exact_unconditional_paired_diff_test
 
 
 def _make_1bt_receipt(
@@ -93,6 +111,120 @@ def _make_1bt_receipt(
                 "B2_COMP": {"passed_gate": deg_gate_passed},
             },
         },
+    }
+
+
+def _make_e1_auth_receipt(
+    q5_sha: str,
+    *,
+    e1_authorized: bool = True,
+    e1_sixpack_verified: bool = True,
+    is_mock: bool = False,
+    confirm32: str = "SPENT",
+    blind64: str = "SEALED_UNTOUCHED",
+    blind128_v2_status: str = "NOT_CREATED",
+    q5_completed: bool = True,
+    l4_released_after_q5: bool = True,
+    pre_authorized_in_q0_q5: bool = False,
+    piggyback_in_q0_q5_session: bool = False,
+    session_scope: str = POST_E1_Q6_SESSION_SCOPE,
+    q0_q5_session_id: str = "sess_q0_q5_001",
+    q6_session_id: str = "sess_post_e1_q6_001",
+    q6_budget_locked: bool = True,
+    q6_cu_budget: float = 8.0,
+) -> dict:
+    return {
+        "schema": EXPECTED_E1_AUTH_SCHEMA,
+        "e1_authorized": e1_authorized,
+        "e1_sixpack_verified": e1_sixpack_verified,
+        "is_mock": is_mock,
+        "confirm32": confirm32,
+        "confirm32_status": confirm32,
+        "blind64": blind64,
+        "blind64_status": blind64,
+        "blind128_v2_status": blind128_v2_status,
+        "blind64_auto_unseal_allowed": False,
+        "q5_1bt_receipt_sha256": q5_sha,
+        "q5_completed": q5_completed,
+        "l4_released_after_q5": l4_released_after_q5,
+        "pre_authorized_in_q0_q5": pre_authorized_in_q0_q5,
+        "piggyback_in_q0_q5_session": piggyback_in_q0_q5_session,
+        "session_scope": session_scope,
+        "q0_q5_session_id": q0_q5_session_id,
+        "q6_session_id": q6_session_id,
+        "q6_budget_locked": q6_budget_locked,
+        "q6_cu_budget": q6_cu_budget,
+        "confirm128_target_split": S22R2_CONFIRM_SPLIT_NAME,
+    }
+
+
+def _make_valid_dev_selection(
+    *,
+    precond_sha: str,
+    backend_tuple_dict: dict,
+    is_mock: bool = False,
+    n_roots: int = 16,
+) -> dict:
+    counts = compute_qwen35_4b_active_param_counts()
+    arms = list(DEFAULT_FROZEN_CONFIRM_PAIR)
+    return {
+        "schema": "EMFF-Q6-FROZEN-DEV-SELECTION-V1",
+        "glue_spec_id": GLUE_SPEC_ID,
+        "dev_split_name": DEV_SPLIT_NAME,
+        "confirm128_touched": False,
+        "precondition_1bt_receipt_sha256": precond_sha,
+        "backend_tuple": backend_tuple_dict,
+        "backend_tuple_sha256": "0" * 64,
+        "screened_arms": list(DEV_SCREENING_ARMS),
+        "frozen_confirm_pair": arms,
+        "active_param_counts_4b": dict(counts),
+        "shuffle_alignment": {
+            "aligned": True,
+            "n_arms": len(DEV_SCREENING_ARMS),
+            "n_roots_unique": n_roots,
+            "effective_sample_size_roots": n_roots,
+            "k_shuffles": 16,
+            "k_shuffle_inflated": False,
+            "shared_shuffle_rng_tag": f"{DEV_SPLIT_NAME}::{'a' * 64}",
+            "n_layers_locked": 8,
+        },
+        "derangement_balance_audit": {
+            "k": 16,
+            "n_roots": n_roots,
+            "derangement_set_sha256": "a" * 64,
+            "axis_no_net_zero_all_k": True,
+            "jump_clean_net_zero_all_k": True,
+            "phase_mod2_balanced_all_k": True,
+            "phase_exact_match_le_quarter_all_k": True,
+            "all_k_balanced": True,
+        },
+        "dev_audit": {"n_roots": n_roots},
+        "arm_summaries": {
+            ak: {
+                "arm_id": ak,
+                "regime": "B-Cont-Fixed",
+                "frontend_variant": "bd_orth_constnorm",
+                "strict_pass": 0,
+                "n_roots": n_roots,
+                "sign_delta_mean": 0.5,
+                "phase_im_pure_delta_mean": 0.5,
+                "uv_flip_rate": 0.5,
+                "i1_i6_passed": True,
+                "i1_i6_evil_passed": True,
+                "pgf_calibrated": False,
+                "pgf_null_role": "arm_selected_on_same_split",
+                "pgf_re_signed_im_blind_present": True,
+                "re_signed_im_blind_p": 0.5,
+                "bypass_passed": True,
+                "cache_intact_all": True,
+                "power_68_strict": 0,
+                "null_68_strict": 0,
+                "power_68_events": 0,
+                "null_68_events": 0,
+            }
+            for ak in DEV_SCREENING_ARMS
+        },
+        "is_mock": is_mock,
     }
 
 
@@ -369,6 +501,8 @@ class TestWaveBQ61CGlue(unittest.TestCase):
             self.assertEqual(receipt["confirm128_split"], S22R2_CONFIRM_SPLIT_NAME)
             self.assertEqual(receipt["confirm128_effective_n"], 16)
             self.assertEqual(receipt["confirm128_k_shuffles"], 16)
+            self.assertTrue(receipt["confirm128_certified_global_supremum"])
+            self.assertFalse(receipt["q14_live_6criterion_certified"])
             self.assertEqual(receipt["blind64_status"], "HOLD_BLIND_SEALED_UNTOUCHED")
             self.assertEqual(receipt["confirm32_status"], "SPENT")
 
@@ -438,6 +572,465 @@ class TestWaveBQ61CGlue(unittest.TestCase):
                 write_finite_json_lf(root / "bad_nan.json", {"v": math.nan})
             with self.assertRaises(ValueError):
                 write_finite_json_lf(root / "bad_inf.json", {"v": math.inf})
+
+    def test_negctrl_a_missing_or_mock_e1_or_q0_q5_piggyback_blocks_confirm128_spy_zero(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            bt = lock_backend_tuple("cpu")
+            r_1bt = root / "1bt_live.json"
+            q5_sha = write_finite_json_lf(r_1bt, _make_1bt_receipt(is_mock=False, verdict="PASS"))
+            precond = verify_1bt_precondition(r_1bt, mock=False, expected_backend_tuple=bt)
+            out_dir = root / "q6_out"
+            write_finite_json_lf(
+                out_dir / FROZEN_DEV_SELECTION_FILENAME,
+                _make_valid_dev_selection(precond_sha=q5_sha, backend_tuple_dict=bt.to_dict(), is_mock=False),
+            )
+
+            with (
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline._train_and_eval_r2_arm_on_split"
+                ) as spy_eval,
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline.build_stage22_r2_atomic_confirm128"
+                ) as spy_build,
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline.run_q14_parity_and_clip_bundle"
+                ) as spy_q14,
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline.run_exploratory_dev_screening"
+                ) as spy_dev,
+            ):
+                # 1. Missing E1 receipt in live mode (direct confirm128 & full pipeline)
+                with self.assertRaises(E1AuthorizationError):
+                    run_confirm128_oneshot(out_dir=out_dir, precondition_report=precond, backend_tuple=bt, mock=False)
+                with self.assertRaises(E1AuthorizationError):
+                    run_full_waveb_q6_pipeline(receipt_1bt_path=r_1bt, out_dir=out_dir, mock=False)
+
+                # 2. Non-existent / mock / unauthorized / bad-status E1 receipts
+                missing_p = root / "e1_missing.json"
+                with self.assertRaises(E1AuthorizationError):
+                    run_confirm128_oneshot(
+                        out_dir=out_dir,
+                        precondition_report=precond,
+                        backend_tuple=bt,
+                        mock=False,
+                        e1_auth_receipt_path=missing_p,
+                    )
+
+                bad_auth_payloads = [
+                    _make_e1_auth_receipt(q5_sha, is_mock=True),
+                    _make_e1_auth_receipt(q5_sha, e1_authorized=False),
+                    _make_e1_auth_receipt(q5_sha, e1_sixpack_verified=False),
+                    _make_e1_auth_receipt(q5_sha, confirm32="OPEN"),
+                    _make_e1_auth_receipt(q5_sha, blind64="UNSEALED"),
+                    _make_e1_auth_receipt(q5_sha, blind128_v2_status="CREATED"),
+                    _make_e1_auth_receipt("f" * 64),
+                    _make_e1_auth_receipt(q5_sha, q6_budget_locked=False),
+                    {**_make_e1_auth_receipt(q5_sha), "is_mock": "false"},
+                ]
+                for idx, payload in enumerate(bad_auth_payloads):
+                    ep = root / f"e1_bad_{idx}.json"
+                    write_finite_json_lf(ep, payload)
+                    with self.assertRaises(E1AuthorizationError, msg=f"bad_auth_{idx}"):
+                        run_confirm128_oneshot(
+                            out_dir=out_dir,
+                            precondition_report=precond,
+                            backend_tuple=bt,
+                            mock=False,
+                            e1_auth_receipt_path=ep,
+                        )
+
+                # 3. Dot #59 Choice A: Q0-Q5 piggybacking strictly rejected
+                piggyback_payloads = [
+                    _make_e1_auth_receipt(q5_sha, piggyback_in_q0_q5_session=True),
+                    _make_e1_auth_receipt(q5_sha, pre_authorized_in_q0_q5=True),
+                    _make_e1_auth_receipt(q5_sha, l4_released_after_q5=False),
+                    _make_e1_auth_receipt(q5_sha, session_scope="Q0-Q5"),
+                    _make_e1_auth_receipt(q5_sha, q0_q5_session_id="same_sid", q6_session_id="same_sid"),
+                ]
+                for idx, payload in enumerate(piggyback_payloads):
+                    ep = root / f"e1_piggy_{idx}.json"
+                    write_finite_json_lf(ep, payload)
+                    with self.assertRaises(SessionIsolationError, msg=f"piggy_{idx}"):
+                        run_confirm128_oneshot(
+                            out_dir=out_dir,
+                            precondition_report=precond,
+                            backend_tuple=bt,
+                            mock=False,
+                            e1_auth_receipt_path=ep,
+                        )
+
+                valid_e1 = root / "e1_valid.json"
+                write_finite_json_lf(valid_e1, _make_e1_auth_receipt(q5_sha))
+                for wb_st in (
+                    {"q0_q5_session_active": True},
+                    {"active_session_scope": "Q0-Q5"},
+                    {"session_id": "sess_post_e1_q6_001"},
+                ):
+                    with self.assertRaises(SessionIsolationError):
+                        run_confirm128_oneshot(
+                            out_dir=out_dir,
+                            precondition_report=precond,
+                            backend_tuple=bt,
+                            mock=False,
+                            e1_auth_receipt_path=valid_e1,
+                            wave_b_state=wb_st,
+                        )
+
+                self.assertEqual(spy_eval.call_count, 0)
+                self.assertEqual(spy_build.call_count, 0)
+                self.assertEqual(spy_q14.call_count, 0)
+                self.assertEqual(spy_dev.call_count, 0)
+                self.assertFalse((out_dir / ONE_SHOT_LOCK_FILENAME).exists())
+
+    def test_negctrl_b_i1_i6_f_evil_and_dev_invariants_block_confirm128_spy_zero(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            bt = lock_backend_tuple("cpu")
+            r_1bt = root / "1bt_live.json"
+            q5_sha = write_finite_json_lf(r_1bt, _make_1bt_receipt(is_mock=False, verdict="PASS"))
+            precond = verify_1bt_precondition(r_1bt, mock=False, expected_backend_tuple=bt)
+            e1_p = root / "e1_live.json"
+            write_finite_json_lf(e1_p, _make_e1_auth_receipt(q5_sha))
+
+            # Sub-case 1: Real F_evil discrete Z4 axis-snapping caught by audit_anti_cheat_invariants_i1_i6
+            def _f_evil_audit(frontend, **kwargs):
+                def f_evil_snap(tbl: torch.Tensor) -> torch.Tensor:
+                    t = tbl.clone()
+                    p = t[:, 20:24]
+                    for r_idx in range(4, 10):
+                        re0, im0 = float(p[r_idx, 0].item()), float(p[r_idx, 1].item())
+                        mag = math.hypot(re0, im0)
+                        if mag > 0.0:
+                            sn = (mag if re0 >= 0 else -mag, 0.0) if abs(re0) >= abs(im0) else (0.0, mag if im0 >= 0 else -mag)
+                            t[r_idx, 20:24] = torch.tensor([sn[0], sn[1], sn[0], sn[1]], dtype=torch.float32)
+                    return frontend.lift_u24_direct(t)
+
+                return real_audit_i1_i6(frontend, map_fn_override=f_evil_snap, **kwargs)
+
+            out_evil = root / "q6_evil"
+            r_mock = root / "1bt_mock.json"
+            write_finite_json_lf(r_mock, _make_1bt_receipt(is_mock=True, verdict="PASS_MOCK_DIAGNOSTIC"))
+            precond_mock = verify_1bt_precondition(r_mock, mock=True, expected_backend_tuple=bt)
+            with (
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline.audit_anti_cheat_invariants_i1_i6",
+                    side_effect=_f_evil_audit,
+                ),
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline.run_confirm128_oneshot"
+                ) as spy_cf,
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline._eval_panel_full_records"
+                ) as spy_panel,
+            ):
+                with self.assertRaises(AntiCheatVetoError):
+                    run_exploratory_dev_screening(
+                        out_dir=out_evil,
+                        precondition_report=precond_mock,
+                        backend_tuple=bt,
+                        mock=True,
+                        steps_override=1,
+                        mock_num_layers=2,
+                    )
+                self.assertEqual(spy_cf.call_count, 0)
+                self.assertEqual(spy_panel.call_count, 0)
+                self.assertFalse((out_evil / ONE_SHOT_LOCK_FILENAME).exists())
+
+            # Sub-case 2: Tampered dev invariants MUST raise DevInvariantGateError BEFORE confirm128 evaluator
+            out_inv = root / "q6_inv"
+            def _mut_sel(fn):
+                d = _make_valid_dev_selection(precond_sha=q5_sha, backend_tuple_dict=bt.to_dict(), is_mock=False)
+                fn(d)
+                return d
+
+            tampered_cases = [
+                ("f_evil_i1_i6", _mut_sel(lambda d: d["arm_summaries"]["m2_act"].__setitem__("i1_i6_passed", False))),
+                ("f_evil_i6_flag", _mut_sel(lambda d: d["arm_summaries"]["m6_act"].__setitem__("i1_i6_evil_passed", False))),
+                ("k16_unbalanced", _mut_sel(lambda d: d["derangement_balance_audit"].__setitem__("phase_mod2_balanced_all_k", False))),
+                ("k16_inflated_2048", _mut_sel(lambda d: d["shuffle_alignment"].__setitem__("effective_sample_size_roots", 16 * 16))),
+                ("dev_pgf_calibrated", _mut_sel(lambda d: d["arm_summaries"]["m2_act"].__setitem__("pgf_calibrated", True))),
+                ("m2_m6_param_mismatch", _mut_sel(lambda d: d["active_param_counts_4b"].__setitem__("M6-act", 9999999))),
+                ("ctrl_event_nonzero", _mut_sel(lambda d: d["arm_summaries"]["m2_act"].__setitem__("power_68_events", 1))),
+                ("mock_dev_in_live", _mut_sel(lambda d: d.__setitem__("is_mock", True))),
+            ]
+            with (
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline._train_and_eval_r2_arm_on_split"
+                ) as spy_eval,
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline.build_stage22_r2_atomic_confirm128"
+                ) as spy_build,
+            ):
+                for label, bad_sel in tampered_cases:
+                    write_finite_json_lf(out_inv / FROZEN_DEV_SELECTION_FILENAME, bad_sel)
+                    with self.assertRaises(DevInvariantGateError, msg=label):
+                        run_confirm128_oneshot(
+                            out_dir=out_inv,
+                            precondition_report=precond,
+                            backend_tuple=bt,
+                            mock=False,
+                            e1_auth_receipt_path=e1_p,
+                        )
+                self.assertEqual(spy_eval.call_count, 0)
+                self.assertEqual(spy_build.call_count, 0)
+                self.assertFalse((out_inv / ONE_SHOT_LOCK_FILENAME).exists())
+
+    def test_negctrl_c_spent_confirm128_lock_blocks_confirm128_spy_zero(self) -> None:
+        bt = lock_backend_tuple("cpu")
+        for lock_rel in (
+            Path(ONE_SHOT_LOCK_FILENAME),
+            Path(CONFIRM128_LOCK_ALIAS_FILENAME),
+            Path("confirm128_oneshot") / CONFIRM128_LOCK_ALIAS_FILENAME,
+        ):
+            for lock_status in ("COMPLETED_SPENT", "ABORTED_SPENT"):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    r_1bt = root / "1bt_live.json"
+                    q5_sha = write_finite_json_lf(r_1bt, _make_1bt_receipt(is_mock=False, verdict="PASS"))
+                    precond = verify_1bt_precondition(r_1bt, mock=False, expected_backend_tuple=bt)
+                    e1_p = root / "e1_live.json"
+                    write_finite_json_lf(e1_p, _make_e1_auth_receipt(q5_sha))
+                    out_dir = root / "q6_spent"
+                    write_finite_json_lf(
+                        out_dir / FROZEN_DEV_SELECTION_FILENAME,
+                        _make_valid_dev_selection(precond_sha=q5_sha, backend_tuple_dict=bt.to_dict(), is_mock=False),
+                    )
+                    write_finite_json_lf(
+                        out_dir / lock_rel,
+                        {"schema": "EMFF-CONFIRM128-ONESHOT-LEDGER-V1", "status": lock_status},
+                    )
+
+                    with (
+                        unittest_mock.patch(
+                            "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline._train_and_eval_r2_arm_on_split"
+                        ) as spy_eval,
+                        unittest_mock.patch(
+                            "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline.build_stage22_r2_atomic_confirm128"
+                        ) as spy_build,
+                    ):
+                        with self.assertRaises(Confirm128AlreadySpentError, msg=f"{lock_rel}:{lock_status}"):
+                            run_confirm128_oneshot(
+                                out_dir=out_dir,
+                                precondition_report=precond,
+                                backend_tuple=bt,
+                                mock=False,
+                                e1_auth_receipt_path=e1_p,
+                            )
+                        with self.assertRaises(Confirm128AlreadySpentError, msg=f"full:{lock_rel}:{lock_status}"):
+                            run_full_waveb_q6_pipeline(
+                                receipt_1bt_path=r_1bt,
+                                e1_auth_receipt_path=e1_p,
+                                out_dir=out_dir,
+                                mock=False,
+                            )
+                        self.assertEqual(spy_eval.call_count, 0)
+                        self.assertEqual(spy_build.call_count, 0)
+
+    def test_negctrl_d_confirm32_requested_blocks_confirm128_spy_zero(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            bt = lock_backend_tuple("cpu")
+            r_1bt = root / "1bt_live.json"
+            q5_sha = write_finite_json_lf(r_1bt, _make_1bt_receipt(is_mock=False, verdict="PASS"))
+            precond = verify_1bt_precondition(r_1bt, mock=False, expected_backend_tuple=bt)
+            e1_p = root / "e1_live.json"
+            write_finite_json_lf(e1_p, _make_e1_auth_receipt(q5_sha))
+            out_dir = root / "q6_c32"
+            write_finite_json_lf(
+                out_dir / FROZEN_DEV_SELECTION_FILENAME,
+                _make_valid_dev_selection(precond_sha=q5_sha, backend_tuple_dict=bt.to_dict(), is_mock=False),
+            )
+
+            with (
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline._train_and_eval_r2_arm_on_split"
+                ) as spy_eval,
+                unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline.build_stage22_r2_atomic_confirm128"
+                ) as spy_build,
+            ):
+                for bad_split in ("stage22_atomic_confirm32", "confirm32", DEV_SPLIT_NAME):
+                    with self.assertRaises(RequestedSplitForbiddenError, msg=bad_split):
+                        run_confirm128_oneshot(
+                            out_dir=out_dir,
+                            precondition_report=precond,
+                            backend_tuple=bt,
+                            mock=False,
+                            e1_auth_receipt_path=e1_p,
+                            target_split=bad_split,
+                        )
+                    with self.assertRaises(RequestedSplitForbiddenError, msg=f"full:{bad_split}"):
+                        run_full_waveb_q6_pipeline(
+                            receipt_1bt_path=r_1bt,
+                            e1_auth_receipt_path=e1_p,
+                            out_dir=out_dir,
+                            mock=False,
+                            target_split=bad_split,
+                        )
+                for blind_split in ("stage22_blind64", "stage22_blind128_v2"):
+                    with self.assertRaises(SealedBlindAccessError, msg=blind_split):
+                        run_confirm128_oneshot(
+                            out_dir=out_dir,
+                            precondition_report=precond,
+                            backend_tuple=bt,
+                            mock=False,
+                            e1_auth_receipt_path=e1_p,
+                            target_split=blind_split,
+                        )
+                self.assertEqual(spy_eval.call_count, 0)
+                self.assertEqual(spy_build.call_count, 0)
+                self.assertFalse((out_dir / ONE_SHOT_LOCK_FILENAME).exists())
+
+    def test_certified_bnb_supremum_control_events_and_live_n128_gate(self) -> None:
+        # 1. Certified BnB global supremum verifier accepts real F1 output & rejects uncertified/inflated
+        a_ok = [1] * 100 + [0] * 28
+        b_ok = [1] * 60 + [0] * 68
+        real_uncond = exact_unconditional_paired_diff_test(a_ok, b_ok, margin=0.0, alpha=0.05, compute_ci=False)
+        cert_ok = _verify_certified_uncond_result(real_uncond, label="test_128", expected_n_roots=128)
+        self.assertTrue(cert_ok["certified_global_supremum"])
+        self.assertEqual(cert_ok["n_roots"], 128)
+
+        for bad_patch in (
+            {"certified_global_supremum": False},
+            {"bnb_converged": False},
+            {"bound_method": "finite_grid_max"},
+            {"n_roots": 128 * 16},
+            {"certification_gap": 0.5},
+        ):
+            with self.assertRaises(StatisticalCertificationError):
+                _verify_certified_uncond_result({**real_uncond, **bad_patch}, label="bad", expected_n_roots=128)
+
+        # 2. Live Q14 parity receipt guard rejects synthetic CPU FP32 substitution in live mode
+        bt = lock_backend_tuple("cpu")
+        with self.assertRaises(PreemptionGuardError):
+            verify_live_q14_parity_receipt(None, expected_backend_tuple=bt, mock=False)
+        with tempfile.TemporaryDirectory() as td:
+            syn_p = Path(td) / "syn_parity.json"
+            write_finite_json_lf(
+                syn_p,
+                {
+                    "schema": "stage22_live_host_6criterion_parity_v1",
+                    "all_passed": True,
+                    "is_mock": False,
+                    "synthetic_cpu_only": True,
+                    "backend_tuple": bt.to_dict(),
+                },
+            )
+            with self.assertRaises(PreemptionGuardError):
+                verify_live_q14_parity_receipt(syn_p, expected_backend_tuple=bt, mock=False)
+
+        # 3. Control-event detector catches whole-root hits, twin-cache mismatch, and twin-output leak
+        roots = build_stage22_r2_atomic_confirm128(n_per_class=4, split_name="test_ctrl_ev", verify_oracles=False)
+        clean_recs = [
+            {
+                "root_id": r.root_id,
+                "a_parent_cache_sha256": "same",
+                "b_parent_cache_sha256": "same",
+                "a_ids": [1, 6],
+                "b_ids": [1, 6],
+                "a_legal": True,
+                "b_legal": True,
+                "a_parsed": r.query_a.truth_output,
+                "b_parsed": "OTHER",
+                "strict_correct": False,
+            }
+            for r in roots
+        ]
+        ev_clean, diag_clean = _build_mode_control_root_events(roots, clean_recs, cache_intact=True)
+        self.assertFalse(any(ev_clean.values()))
+        self.assertEqual(diag_clean["single_side_truth_hit_diag_count"], len(roots))
+
+        dirty_recs = [dict(x) for x in clean_recs]
+        dirty_recs[0]["b_parent_cache_sha256"] = "leaked"
+        dirty_recs[1]["b_ids"] = [2, 6]
+        dirty_recs[2]["strict_correct"] = True
+        ev_dirty, diag_dirty = _build_mode_control_root_events(roots, dirty_recs, cache_intact=True)
+        self.assertEqual(sum(ev_dirty.values()), 3)
+        self.assertEqual(diag_dirty["twin_cache_mismatch_count"], 1)
+        self.assertEqual(diag_dirty["twin_output_mismatch_count"], 1)
+        self.assertEqual(diag_dirty["strict_whole_root_hit_count"], 1)
+
+        # 4. Live confirm128 (n=128 strictly un-inflated!) with clean vs single-root-leaked control
+        def _run_stubbed_live_confirm(leak_m6_control: bool) -> dict:
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                r_1bt = root / "1bt_live.json"
+                q5_sha = write_finite_json_lf(r_1bt, _make_1bt_receipt(is_mock=False, verdict="PASS"))
+                precond = verify_1bt_precondition(r_1bt, mock=False, expected_backend_tuple=bt)
+                e1_p = root / "e1_live.json"
+                write_finite_json_lf(e1_p, _make_e1_auth_receipt(q5_sha))
+                out_dir = root / "q6_live"
+                write_finite_json_lf(
+                    out_dir / FROZEN_DEV_SELECTION_FILENAME,
+                    _make_valid_dev_selection(precond_sha=q5_sha, backend_tuple_dict=bt.to_dict(), is_mock=False),
+                )
+
+                def _stub_arm_eval(**kwargs):
+                    ak = kwargs["arm_key"]
+                    ev_roots = kwargs["eval_roots"]
+                    is_a = ak == "m2_act"
+                    rids = [r.root_id for r in ev_roots]
+                    odds = [bool(r.query_a.meta.get("is_odd_parity", False)) for r in ev_roots]
+                    p_ev = {rid: False for rid in rids}
+                    n_ev = {rid: False for rid in rids}
+                    if leak_m6_control and not is_a:
+                        n_ev[rids[0]] = True
+                    return {
+                        "arm_key": ak,
+                        "invariants_i1_i6": {"passed": True},
+                        "bypass_passed": True,
+                        "cache_intact_all": True,
+                        "sign_strict_pass": 30 if is_a else 10,
+                        "phase_im_pure_strict_pass": 15 if is_a else 4,
+                        "jump_localize_only_strict_pass": 16 if is_a else 14,
+                        "sign_delta_mean": 3.0 if is_a else 0.2,
+                        "phase_im_pure_delta_mean": 3.0 if is_a else 0.2,
+                        "uv_flip": {"flip_rate": 0.95 if is_a else 0.40},
+                        "equivariance": {"alias_eq_rate": 1.0, "option_remap_eq_rate": 1.0},
+                        "shuffle_plan_descriptor": {
+                            "root_ids": rids,
+                            "layer_ids": [3, 7, 11, 15],
+                            "shuffle_derangement_hashes": [f"{i:064x}" for i in range(16)],
+                            "shuffle_rng_tag": f"{S22R2_CONFIRM_SPLIT_NAME}::{kwargs['precomputed_derangements'][1]['derangement_set_sha256']}",
+                            "claimed_effective_n": len(rids),
+                        },
+                        "_per_root_deltas": [3.0 if is_a else 0.0 for _ in rids],
+                        "_per_root_hits": [1 if is_a else 0 for _ in rids],
+                        "_per_root_ids": rids,
+                        "_per_root_odd": odds,
+                        "_power_68_root_events": p_ev,
+                        "_null_68_root_events": n_ev,
+                    }
+
+                with unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline._train_and_eval_r2_arm_on_split",
+                    side_effect=_stub_arm_eval,
+                ):
+                    return run_confirm128_oneshot(
+                        out_dir=out_dir,
+                        precondition_report=precond,
+                        backend_tuple=bt,
+                        mock=False,
+                        confirm_seeds=(22100, 22101),
+                        e1_auth_receipt_path=e1_p,
+                    )
+
+        clean_sum = _run_stubbed_live_confirm(leak_m6_control=False)
+        self.assertEqual(clean_sum["n_roots_effective"], 128)
+        self.assertFalse(clean_sum["k_shuffle_inflated_to_2048"])
+        self.assertTrue(clean_sum["statistical_certification"]["certified_global_supremum"])
+        self.assertEqual(clean_sum["independent_control_events"]["union_all_controls"]["n_independent_roots"], 128)
+        self.assertEqual(clean_sum["independent_control_events"]["union_all_controls"]["k_events"], 0)
+        self.assertTrue(clean_sum["hard_vetoes_passed"])
+        self.assertEqual(clean_sum["verdict"], "PASS_NATIVE_CONJUGATION")
+
+        leak_sum = _run_stubbed_live_confirm(leak_m6_control=True)
+        self.assertEqual(leak_sum["independent_control_events"]["union_all_controls"]["n_independent_roots"], 128)
+        self.assertEqual(leak_sum["independent_control_events"]["union_all_controls"]["k_events"], 1)
+        self.assertFalse(leak_sum["independent_control_events"]["union_all_controls"]["controls_passed"])
+        self.assertFalse(leak_sum["hard_vetoes_passed"])
+        self.assertEqual(leak_sum["verdict"], "FAIL_CONTROLS")
 
 
 if __name__ == "__main__":
