@@ -1065,6 +1065,692 @@ def _compute_masked_seq_ce(
     return (ce * loss_mask.to(ce.dtype)).sum()
 
 
+def build_live_host_parity_config(
+    dtype: torch.dtype,
+    *,
+    s_sys_len: int = 0,
+) -> tuple[BatchParityConfig, float, float]:
+    """Return `(BatchParityConfig, logit_max_abs_tol, loss_max_abs_tol)` calibrated to `dtype`.
+
+    Matches Dot #58 / #59 live-host thresholds:
+    - BF16: grad cos >= 0.999, FP32 answer-logit max abs <= 0.25, loss abs <= 0.05.
+    - FP32/FP64: grad cos >= 0.9999, FP32 answer-logit max abs <= 1e-4, loss abs <= 1e-5.
+    """
+    if dtype == torch.bfloat16:
+        cfg = BatchParityConfig(
+            label="live_bf16_strict",
+            cos_min=0.999,
+            norm_ratio_eps=2e-2,
+            rel_l2_max=5e-2,
+            layer_cos_min=0.995,
+            layer_norm_ratio_eps=5e-2,
+            layer_rel_l2_max=1e-1,
+            layer_tiny_abs_tol=1e-5,
+            zero_grad_abs_tol=0.0,
+            s_sys_grad_abs_tol=0.0,
+            s_sys_len=s_sys_len,
+            adamw_delta_cos_min=0.999,
+            adamw_delta_norm_ratio_eps=2e-2,
+            adamw_delta_rel_l2_max=5e-2,
+            adamw_delta_max_abs=5e-5,
+        )
+        return cfg, 0.25, 0.05
+    cfg = BatchParityConfig(
+        label="live_fp32_strict",
+        cos_min=0.9999,
+        norm_ratio_eps=1e-3,
+        rel_l2_max=1e-3,
+        layer_cos_min=0.999,
+        layer_norm_ratio_eps=5e-3,
+        layer_rel_l2_max=5e-3,
+        layer_tiny_abs_tol=1e-7,
+        zero_grad_abs_tol=0.0,
+        s_sys_grad_abs_tol=0.0,
+        s_sys_len=s_sys_len,
+        adamw_delta_cos_min=0.9999,
+        adamw_delta_norm_ratio_eps=1e-3,
+        adamw_delta_rel_l2_max=1e-3,
+        adamw_delta_max_abs=5e-6,
+    )
+    return cfg, 1e-4, 1e-5
+
+
+def _greedy_fork_vs_uncached_serial_check(
+    bundle: Any,
+    view: Any,
+    *,
+    gate_mode: Literal["frozen", "prefix_latched"],
+    max_logit_tol: float,
+) -> dict[str, Any]:
+    """Check prefix-cache immutability & greedy decode argmax parity vs uncached serial B=1."""
+    from research.stage20_rcg_rnd.lora_cache_s20 import (
+        ModalityGateState,
+        _extract_cache,
+        _forward_accepts_cache_kw,
+        _forward_accepts_logits_to_keep_kw,
+        _get_text_config,
+        _resolve_full_attn_layers,
+        build_causal_gate_mask,
+        clone_s20_session_cache,
+        modality_gate_context,
+        prefill_parent_page_s20,
+        verify_parent_intact,
+    )
+
+    model = bundle.model
+    dev = bundle.device
+    dt = bundle.dtype
+    p_ids = [int(x) for x in view.p_ids]
+    sig_ids = [int(x) for x in view.sig_ids]
+    s_ids = [int(x) for x in view.s_ids]
+    max_new_tokens = max(1, len(view.target_ids))
+
+    with torch.no_grad():
+        parent = prefill_parent_page_s20(
+            model,
+            prefix_ids=p_ids,
+            signal_embeds=None,
+            signal_text_ids=sig_ids,
+            page_sha256="live_host_parity_page",
+            state_sha256=str(getattr(view, "state_sha256", "live_host_parity_state")),
+            device=dev,
+            dtype=dt,
+            gate_mode=gate_mode,
+        )
+        parent_intact_pre = bool(verify_parent_intact(parent))
+
+        text_cfg = _get_text_config(model)
+        full_attn_layers = _resolve_full_attn_layers(model)
+        fork_cache = clone_s20_session_cache(
+            parent.cache,
+            text_config=text_cfg,
+            full_attn_layers=full_attn_layers,
+        )
+        use_cache_kw = _forward_accepts_cache_kw(model)
+        ltk_kw = {"logits_to_keep": 1} if _forward_accepts_logits_to_keep_kw(model) else {}
+        embed_layer = model.get_input_embeddings()
+
+        s_emb = embed_layer(torch.tensor([s_ids], dtype=torch.long, device=dev)).to(dtype=dt)
+        suf_len = int(s_emb.shape[1])
+        total_len = int(parent.parent_seq_len) + suf_len
+        attn_mask = torch.ones((1, total_len), dtype=torch.long, device=dev)
+        pos_ids = torch.arange(int(parent.parent_seq_len), total_len, dtype=torch.long, device=dev).unsqueeze(0)
+
+        if gate_mode == "frozen":
+            gate_suf = ModalityGateState(mode="frozen", gate_mask=None, clean_bypass=True)
+            gate_step = gate_suf
+        else:
+            prev_l = torch.tensor([bool(parent.gate_latched)], dtype=torch.bool, device=dev)
+            gate_suf, new_l = build_causal_gate_mask(
+                gate_mode,
+                batch_size=1,
+                seq_len=suf_len,
+                signal_token_mask=torch.zeros((1, suf_len), dtype=torch.bool, device=dev),
+                prev_latched=prev_l,
+                device=dev,
+            )
+            gate_step, _ = build_causal_gate_mask(
+                gate_mode,
+                batch_size=1,
+                seq_len=1,
+                signal_token_mask=torch.zeros((1, 1), dtype=torch.bool, device=dev),
+                prev_latched=new_l,
+                device=dev,
+            )
+
+        c_kw = {"cache": fork_cache} if use_cache_kw else {"past_key_values": fork_cache}
+        with modality_gate_context(gate_suf):
+            out = model(
+                inputs_embeds=s_emb,
+                attention_mask=attn_mask,
+                position_ids=pos_ids,
+                **c_kw,
+                use_cache=True,
+                return_dict=True,
+                **ltk_kw,
+            )
+
+        cached_gen_ids: list[int] = []
+        cached_step_logits: list[torch.Tensor] = []
+        cur_logits = out.logits[0, -1, :].to(dtype=torch.float32)
+        past = _extract_cache(out)
+        cur_len = total_len
+        for step_i in range(max_new_tokens):
+            cached_step_logits.append(cur_logits.detach().cpu())
+            next_id = int(torch.argmax(cur_logits).item())
+            cached_gen_ids.append(next_id)
+            if step_i + 1 >= max_new_tokens:
+                break
+            nxt_t = torch.tensor([[next_id]], dtype=torch.long, device=dev)
+            step_mask = torch.ones((1, cur_len + 1), dtype=torch.long, device=dev)
+            step_pos = torch.tensor([[cur_len]], dtype=torch.long, device=dev)
+            sc_kw = {"cache": past} if use_cache_kw else {"past_key_values": past}
+            with modality_gate_context(gate_step):
+                step_out = model(
+                    input_ids=nxt_t,
+                    attention_mask=step_mask,
+                    position_ids=step_pos,
+                    **sc_kw,
+                    use_cache=True,
+                    return_dict=True,
+                    **ltk_kw,
+                )
+            past = _extract_cache(step_out)
+            cur_len += 1
+            cur_logits = step_out.logits[0, -1, :].to(dtype=torch.float32)
+
+        parent_intact_post = bool(verify_parent_intact(parent))
+        parent_intact = bool(parent_intact_pre and parent_intact_post)
+
+        # Uncached serial B=1 teacher-forced continuation along cached_gen_ids
+        p_emb = embed_layer(torch.tensor([p_ids], dtype=torch.long, device=dev)).to(dtype=dt)
+        sig_emb = embed_layer(torch.tensor([sig_ids], dtype=torch.long, device=dev)).to(dtype=dt)
+        cur_emb = torch.cat([p_emb, sig_emb, s_emb], dim=1)
+        uncached_argmax_ids: list[int] = []
+        max_step_logit_diff = 0.0
+        min_top1_top2_margin = float("inf")
+        nonfinite_detected = False
+
+        for step_i, cid in enumerate(cached_gen_ids):
+            seq_len = int(cur_emb.shape[1])
+            u_attn = torch.ones((1, seq_len), dtype=torch.long, device=dev)
+            u_pos = torch.arange(seq_len, dtype=torch.long, device=dev).unsqueeze(0)
+            if gate_mode == "frozen":
+                g_u = ModalityGateState(mode="frozen", gate_mask=None, clean_bypass=True)
+            else:
+                sm = torch.zeros((1, seq_len), dtype=torch.bool, device=dev)
+                sm[0, len(p_ids) : len(p_ids) + len(sig_ids)] = True
+                g_u, _ = build_causal_gate_mask(
+                    gate_mode,
+                    batch_size=1,
+                    seq_len=seq_len,
+                    signal_token_mask=sm,
+                    device=dev,
+                )
+            with modality_gate_context(g_u):
+                u_out = model(
+                    inputs_embeds=cur_emb,
+                    attention_mask=u_attn,
+                    position_ids=u_pos,
+                    use_cache=False,
+                    return_dict=True,
+                    **ltk_kw,
+                )
+            u_logits = u_out.logits[0, -1, :].to(dtype=torch.float32).detach().cpu()
+            c_logits = cached_step_logits[step_i]
+            if not (bool(torch.isfinite(u_logits).all().item()) and bool(torch.isfinite(c_logits).all().item())):
+                nonfinite_detected = True
+                break
+            diff = float((c_logits - u_logits).abs().max().item())
+            max_step_logit_diff = max(max_step_logit_diff, diff)
+            top2 = torch.topk(u_logits, k=min(2, int(u_logits.numel())))
+            uncached_argmax_ids.append(int(top2.indices[0].item()))
+            if int(top2.values.numel()) >= 2:
+                margin = float((top2.values[0] - top2.values[1]).item())
+                min_top1_top2_margin = min(min_top1_top2_margin, margin)
+
+            if step_i + 1 < len(cached_gen_ids):
+                nxt_emb = embed_layer(torch.tensor([[cid]], dtype=torch.long, device=dev)).to(dtype=dt)
+                cur_emb = torch.cat([cur_emb, nxt_emb], dim=1)
+
+    argmax_exact = (not nonfinite_detected) and (cached_gen_ids == uncached_argmax_ids)
+    logit_ok = (not nonfinite_detected) and (max_step_logit_diff <= float(max_logit_tol))
+    reasons: list[str] = []
+    if not parent_intact:
+        reasons.append("prefix_cache_mutated_during_fork_decode")
+    if nonfinite_detected:
+        reasons.append("nonfinite_logits_in_prefix_cache_check")
+    if not argmax_exact:
+        reasons.append(f"decode_argmax_mismatch: cached={cached_gen_ids} vs uncached={uncached_argmax_ids}")
+    if not logit_ok:
+        reasons.append(f"prefix_cache_max_logit_diff {max_step_logit_diff:.6e} > tol {float(max_logit_tol):.6e}")
+
+    return {
+        "checked": True,
+        "skipped": False,
+        "passed": len(reasons) == 0,
+        "query_id": str(getattr(view, "query_id", "view_0")),
+        "parent_cache_sha256": str(parent.cache_sha256),
+        "parent_cache_intact": parent_intact,
+        "cached_gen_ids": cached_gen_ids,
+        "uncached_argmax_ids": uncached_argmax_ids,
+        "argmax_exact_match": bool(argmax_exact),
+        "max_step_logit_abs_diff": _safe_float(max_step_logit_diff),
+        "min_top1_top2_margin": (
+            _safe_float(min_top1_top2_margin) if math.isfinite(min_top1_top2_margin) else None
+        ),
+        "tol": float(max_logit_tol),
+        "reasons": reasons,
+    }
+
+
+def certify_live_host_batch_vs_serial_6criterion(
+    bundle: Any,
+    views: Sequence[Any],
+    *,
+    batch_size: int = 4,
+    gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
+    verify_prefix_cache: bool = True,
+    cfg: BatchParityConfig | None = None,
+    logit_max_abs_tol: float | None = None,
+    loss_max_abs_tol: float | None = None,
+) -> dict[str, Any]:
+    """Certify ALL 6 Dot #58/#59 criteria on a REAL loaded `S20HostBundle` (live CUDA BF16 or CPU mock).
+
+    Compares the exact uncached serial `B=1` reference (`micro_batch_size=1, use_cache=False`,
+    zero padding) against the exact right-padded batched `B=batch_size` candidate on identical
+    cloned LoRA weights, optionally verifies immutable prefix-cache fork decode parity, and
+    restores the exact original LoRA weights, gradients, and training mode on exit (zero side effects).
+    """
+    from research.stage20_rcg_rnd.lora_cache_s20 import (
+        S20PrefixLatchedLoRALinear,
+        _forward_accepts_logits_to_keep_kw,
+        build_causal_gate_mask,
+        collect_s20_lora_params,
+        hash_lora_snapshot,
+        load_s20_lora_weights,
+        modality_gate_context,
+        snapshot_s20_lora_weights,
+    )
+
+    if gate_mode not in ("frozen", "prefix_latched"):
+        raise ValueError(f"Unsupported gate_mode={gate_mode!r}; expected 'frozen' or 'prefix_latched'")
+    bsz = int(batch_size)
+    if bsz < 1:
+        raise ValueError(f"batch_size must be >= 1, got {bsz}")
+    if len(views) < bsz:
+        raise ValueError(f"len(views)={len(views)} must be >= batch_size={bsz}")
+
+    sel_views = list(views[:bsz])
+    model = bundle.model
+    tokenizer = bundle.tokenizer
+    dev = bundle.device
+    dt = bundle.dtype
+
+    named_lora = collect_s20_lora_params(model)
+    if not named_lora:
+        raise ValueError(
+            "bundle.model has no Stage 20 LoRA parameters injected; call inject_s20_lora before certification"
+        )
+
+    orig_lora_snap = snapshot_s20_lora_weights(model)
+    lora_sha_before = hash_lora_snapshot(orig_lora_snap)
+    orig_training = bool(model.training)
+    orig_grads = {name: (p.grad.detach().clone() if p.grad is not None else None) for name, p in named_lora}
+    param_dict = {name: p.detach().cpu().to(torch.float32).clone() for name, p in named_lora}
+
+    # Build exact q_gate zero masks automatically from injected S20PrefixLatchedLoRALinear modules
+    zero_masks: dict[str, torch.Tensor] = {}
+    for mod_name, mod in model.named_modules():
+        if isinstance(mod, S20PrefixLatchedLoRALinear) and mod.output_channel_mask is not None:
+            b_key = f"{mod_name}.lora_B"
+            if b_key in param_dict:
+                row_mask = (mod.output_channel_mask.detach().cpu() == 0.0).unsqueeze(1).expand_as(mod.lora_B).clone()
+                zero_masks[b_key] = row_mask
+
+    # Prepare canonical per-example unpadded sequences (strictly matching forward_s22a_tf_logits)
+    serial_examples: list[ExampleSequenceMeta] = []
+    full_ids_list: list[list[int]] = []
+    k_lens: list[int] = []
+    min_p_len: int | None = None
+    for i, v in enumerate(sel_views):
+        k_i = len(v.target_ids)
+        if len(v.gold_prefix_ids) != k_i - 1 or len(v.weights) != k_i:
+            raise ValueError(
+                f"View[{i}] ({getattr(v, 'query_id', i)}) malformed lengths: "
+                f"k={k_i}, gold_prefix={len(v.gold_prefix_ids)}, weights={len(v.weights)}"
+            )
+        p_l = [int(x) for x in v.p_ids]
+        sig_l = [int(x) for x in v.sig_ids]
+        s_l = [int(x) for x in v.s_ids]
+        gp_l = [int(x) for x in v.gold_prefix_ids]
+        full_i = p_l + sig_l + s_l + gp_l
+        l_i = len(full_i)
+        if l_i < k_i:
+            raise ValueError(f"View[{i}] sequence length {l_i} < target length {k_i}")
+        min_p_len = len(p_l) if min_p_len is None else min(min_p_len, len(p_l))
+        tgt_i = [-100] * (l_i - k_i) + [int(x) for x in v.target_ids]
+        msk_i = [0.0] * (l_i - k_i) + [float(w) / float(bsz) for w in v.weights]
+        sig_i = [False] * len(p_l) + [True] * len(sig_l) + [False] * (len(s_l) + len(gp_l))
+        serial_examples.append(
+            ExampleSequenceMeta(
+                example_id=str(getattr(v, "query_id", f"view_{i:02d}")),
+                input_ids=torch.tensor(full_i, dtype=torch.long),
+                target_ids=torch.tensor(tgt_i, dtype=torch.long),
+                loss_mask=torch.tensor(msk_i, dtype=torch.float32),
+                attention_mask=torch.ones(l_i, dtype=torch.long),
+                signal_mask=torch.tensor(sig_i, dtype=torch.bool),
+            )
+        )
+        full_ids_list.append(full_i)
+        k_lens.append(k_i)
+
+    s_sys_len = int(min_p_len or 0)
+    default_cfg, default_logit_tol, default_loss_tol = build_live_host_parity_config(dt, s_sys_len=s_sys_len)
+    eff_cfg = cfg if cfg is not None else default_cfg
+    eff_logit_tol = float(logit_max_abs_tol) if logit_max_abs_tol is not None else default_logit_tol
+    eff_loss_tol = float(loss_max_abs_tol) if loss_max_abs_tol is not None else default_loss_tol
+
+    # Build right-padded batch tensors [B, L_max]
+    l_max = max(len(seq) for seq in full_ids_list)
+    raw_pad = getattr(tokenizer, "pad_token_id", None)
+    if raw_pad is None:
+        raw_pad = getattr(tokenizer, "eos_token_id", None)
+    pad_id = int(raw_pad) if raw_pad is not None else 0
+
+    b_in = torch.full((bsz, l_max), pad_id, dtype=torch.long)
+    b_tgt = torch.full((bsz, l_max), -100, dtype=torch.long)
+    b_msk = torch.zeros((bsz, l_max), dtype=torch.float32)
+    b_attn = torch.zeros((bsz, l_max), dtype=torch.long)
+    b_sig = torch.zeros((bsz, l_max), dtype=torch.bool)
+    for i, ex in enumerate(serial_examples):
+        l_i = int(ex.input_ids.shape[0])
+        b_in[i, :l_i] = ex.input_ids
+        b_tgt[i, :l_i] = ex.target_ids
+        b_msk[i, :l_i] = ex.loss_mask
+        b_attn[i, :l_i] = ex.attention_mask
+        b_sig[i, :l_i] = ex.signal_mask
+
+    batched_meta = BatchedSequenceMeta(
+        example_ids=tuple(ex.example_id for ex in serial_examples),
+        input_ids=b_in,
+        target_ids=b_tgt,
+        loss_mask=b_msk,
+        attention_mask=b_attn,
+        signal_mask=b_sig,
+        target_aligned_to_seq=True,
+    )
+
+    accepts_ltk = _forward_accepts_logits_to_keep_kw(model)
+
+    try:
+        model.eval()
+        embed_layer = model.get_input_embeddings()
+
+        # ------------------------------------------------------------------
+        # A. Exact Uncached Serial B=1 Reference (zero padding, use_cache=False)
+        # ------------------------------------------------------------------
+        load_s20_lora_weights(model, orig_lora_snap)
+        for _, p in named_lora:
+            p.grad = None
+
+        serial_logits_cpu: list[torch.Tensor] = []
+        serial_loss_val = 0.0
+        for i, ex in enumerate(serial_examples):
+            k_i = k_lens[i]
+            l_i = int(ex.input_ids.shape[0])
+            with torch.no_grad():
+                seq_emb = embed_layer(ex.input_ids.unsqueeze(0).to(device=dev)).to(dtype=dt)
+            attn_1 = torch.ones((1, l_i), dtype=torch.long, device=dev)
+            pos_1 = torch.arange(l_i, dtype=torch.long, device=dev).unsqueeze(0)
+            sig_1 = ex.signal_mask.unsqueeze(0).to(device=dev)
+            g_1, _ = build_causal_gate_mask(
+                gate_mode,
+                batch_size=1,
+                seq_len=l_i,
+                signal_token_mask=sig_1,
+                device=dev,
+            )
+            ltk_kw = {"logits_to_keep": k_i} if accepts_ltk else {}
+            with modality_gate_context(g_1):
+                out_1 = model(
+                    inputs_embeds=seq_emb,
+                    attention_mask=attn_1,
+                    position_ids=pos_1,
+                    use_cache=False,
+                    return_dict=True,
+                    **ltk_kw,
+                )
+            logits_kv = out_1.logits[0, -k_i:, :].to(dtype=torch.float32)
+            serial_logits_cpu.append(logits_kv.detach().cpu())
+            tgt_k = ex.target_ids[-k_i:].to(device=dev)
+            w_k = ex.loss_mask[-k_i:].to(device=dev, dtype=torch.float32)
+            loss_i = torch.sum(w_k * F.cross_entropy(logits_kv, tgt_k, reduction="none"))
+            serial_loss_val += float(loss_i.detach().item())
+            if loss_i.requires_grad:
+                loss_i.backward()
+            del out_1, logits_kv, loss_i, seq_emb
+
+        serial_grads = {name: (p.grad.detach().cpu().clone() if p.grad is not None else None) for name, p in named_lora}
+
+        # ------------------------------------------------------------------
+        # B. Exact Right-Padded Batched B=batch_size Candidate (identical LoRA)
+        # ------------------------------------------------------------------
+        load_s20_lora_weights(model, orig_lora_snap)
+        for _, p in named_lora:
+            p.grad = None
+
+        starts = [int(ex.input_ids.shape[0]) - k_lens[i] for i, ex in enumerate(serial_examples)]
+        min_start = min(starts)
+        keep_b = l_max - min_start
+        with torch.no_grad():
+            b_emb = embed_layer(b_in.to(device=dev)).to(dtype=dt)
+        b_attn_dev = b_attn.to(device=dev)
+        b_pos_dev = torch.arange(l_max, dtype=torch.long, device=dev).unsqueeze(0).expand(bsz, -1).contiguous()
+        b_sig_dev = b_sig.to(device=dev)
+        g_b, _ = build_causal_gate_mask(
+            gate_mode,
+            batch_size=bsz,
+            seq_len=l_max,
+            signal_token_mask=b_sig_dev,
+            device=dev,
+        )
+        ltk_b_kw = {"logits_to_keep": keep_b} if accepts_ltk else {}
+        eff_min_start = min_start if accepts_ltk else 0
+        with modality_gate_context(g_b):
+            out_b = model(
+                inputs_embeds=b_emb,
+                attention_mask=b_attn_dev,
+                position_ids=b_pos_dev,
+                use_cache=False,
+                return_dict=True,
+                **ltk_b_kw,
+            )
+
+        batched_logits_cpu: list[torch.Tensor] = []
+        batch_loss_t = torch.zeros((), dtype=torch.float32, device=dev)
+        for i, ex in enumerate(serial_examples):
+            l_i = int(ex.input_ids.shape[0])
+            k_i = k_lens[i]
+            rel_s = (l_i - k_i) - eff_min_start
+            rel_e = l_i - eff_min_start
+            logits_i = out_b.logits[i, rel_s:rel_e, :].to(dtype=torch.float32)
+            batched_logits_cpu.append(logits_i.detach().cpu())
+            tgt_k = ex.target_ids[-k_i:].to(device=dev)
+            w_k = ex.loss_mask[-k_i:].to(device=dev, dtype=torch.float32)
+            batch_loss_t = batch_loss_t + torch.sum(w_k * F.cross_entropy(logits_i, tgt_k, reduction="none"))
+
+        batched_loss_val = float(batch_loss_t.detach().item())
+        if batch_loss_t.requires_grad:
+            batch_loss_t.backward()
+        del out_b, batch_loss_t, b_emb
+
+        cand_grads = {name: (p.grad.detach().cpu().clone() if p.grad is not None else None) for name, p in named_lora}
+
+        # ------------------------------------------------------------------
+        # C. Evaluate Core Criteria (bytes, grads, per-layer, zero-grad, AdamW)
+        # ------------------------------------------------------------------
+        core_cert = certify_batch_vs_serial(
+            factor_name=f"live_host_right_pad_b{bsz}_{str(dt).replace('torch.', '')}",
+            serial_grads=serial_grads,
+            cand_grads=cand_grads,
+            params=param_dict,
+            serial_examples=serial_examples,
+            batched_meta=batched_meta,
+            cfg=eff_cfg,
+            zero_masks=zero_masks,
+            ref_backend_tuple=(str(dev), str(dt), "serial_b1_uncached"),
+            cand_backend_tuple=(str(dev), str(dt), f"right_pad_b{bsz}_uncached"),
+        )
+
+        # Criterion 2: Exact answer-logit max abs diff (FP32)
+        per_view_logit_diff: list[dict[str, Any]] = []
+        max_logit_diff = 0.0
+        logits_finite = True
+        for i, (sl, bl) in enumerate(zip(serial_logits_cpu, batched_logits_cpu)):
+            fin_ok = bool(torch.isfinite(sl).all().item()) and bool(torch.isfinite(bl).all().item())
+            if not fin_ok:
+                logits_finite = False
+                per_view_logit_diff.append(
+                    {"example_id": serial_examples[i].example_id, "finite": False, "max_abs_diff": None}
+                )
+            else:
+                d_i = float((bl - sl).abs().max().item()) if sl.numel() > 0 else 0.0
+                max_logit_diff = max(max_logit_diff, d_i)
+                per_view_logit_diff.append(
+                    {"example_id": serial_examples[i].example_id, "finite": True, "max_abs_diff": d_i}
+                )
+        crit2_ok = logits_finite and (max_logit_diff <= eff_logit_tol)
+
+        # Criterion 3: Exact loss scalar abs diff
+        loss_finite = math.isfinite(serial_loss_val) and math.isfinite(batched_loss_val)
+        loss_abs_diff = abs(batched_loss_val - serial_loss_val) if loss_finite else None
+        crit3_ok = loss_finite and (loss_abs_diff is not None and loss_abs_diff <= eff_loss_tol)
+
+        # Criterion 6: Prefix-cache immutability & decode argmax parity vs uncached serial
+        load_s20_lora_weights(model, orig_lora_snap)
+        if verify_prefix_cache:
+            crit6_report = _greedy_fork_vs_uncached_serial_check(
+                bundle,
+                sel_views[0],
+                gate_mode=gate_mode,
+                max_logit_tol=eff_logit_tol,
+            )
+        else:
+            crit6_report = {
+                "checked": False,
+                "skipped": True,
+                "passed": True,
+                "parent_cache_intact": None,
+                "argmax_exact_match": None,
+                "max_step_logit_abs_diff": None,
+                "reasons": [],
+            }
+        crit6_ok = bool(crit6_report["passed"])
+    finally:
+        load_s20_lora_weights(model, orig_lora_snap)
+        for name, p in named_lora:
+            p.grad = orig_grads[name]
+        model.train(orig_training)
+
+    lora_sha_after = hash_lora_snapshot(snapshot_s20_lora_weights(model))
+    weights_restored = lora_sha_after == lora_sha_before
+
+    crit1_report = core_cert["criteria"]["5_target_and_mask_byte_identity"]
+    crit1_ok = bool(crit1_report["passed"])
+    crit4_ok = bool(
+        core_cert["criteria"]["1_global_cosine"]["passed"]
+        and core_cert["criteria"]["2_global_norm_and_rel_l2"]["passed"]
+        and core_cert["criteria"]["3_per_layer_discrepancy"]["passed"]
+        and core_cert["criteria"]["4_exact_zero_gradient_rule"]["passed"]
+    )
+    crit4_report = {
+        "passed": crit4_ok,
+        "cos_sim": core_cert["criteria"]["1_global_cosine"]["cos_sim"],
+        "cos_min_required": core_cert["criteria"]["1_global_cosine"]["min_required"],
+        "norm_ratio": core_cert["criteria"]["2_global_norm_and_rel_l2"]["norm_ratio"],
+        "rel_l2_err": core_cert["criteria"]["2_global_norm_and_rel_l2"]["rel_l2_err"],
+        "rel_l2_max": core_cert["criteria"]["2_global_norm_and_rel_l2"]["rel_l2_max"],
+        "max_abs_diff": core_cert["criteria"]["2_global_norm_and_rel_l2"]["max_abs_diff"],
+        "per_layer_passed": core_cert["criteria"]["3_per_layer_discrepancy"]["passed"],
+        "n_layers": core_cert["criteria"]["3_per_layer_discrepancy"]["n_layers"],
+        "zero_grad_rule_passed": core_cert["criteria"]["4_exact_zero_gradient_rule"]["passed"],
+        "zero_grad_violations": core_cert["criteria"]["4_exact_zero_gradient_rule"]["violations"],
+    }
+    crit5_report = core_cert["criteria"]["6_single_step_adamw_delta"]
+    crit5_ok = bool(crit5_report["passed"])
+
+    failure_reasons: list[str] = []
+    if not weights_restored:
+        failure_reasons.append("lora_weights_not_restored_exact_after_cert")
+    if not crit1_ok:
+        failure_reasons.extend([f"c1_bytes: {r}" for r in crit1_report.get("reasons", [])])
+    if not crit2_ok:
+        failure_reasons.append(
+            f"c2_logits: finite={logits_finite}, max_abs_diff={max_logit_diff} > tol={eff_logit_tol}"
+        )
+    if not crit3_ok:
+        failure_reasons.append(
+            f"c3_loss: finite={loss_finite}, abs_diff={loss_abs_diff} > tol={eff_loss_tol}"
+        )
+    if not crit4_ok:
+        failure_reasons.extend(
+            [
+                f"c4_grad: {r}"
+                for r in core_cert.get("failure_reasons", [])
+                if not r.startswith("AdamW delta") and "right-padding-only" not in r and "byte mismatch" not in r
+            ]
+        )
+        if not any(r.startswith("c4_grad:") for r in failure_reasons):
+            failure_reasons.append("c4_grad: gradient parity criterion failed")
+    if not crit5_ok:
+        failure_reasons.extend([f"c5_adamw: {r}" for r in crit5_report.get("reasons", [])])
+    if not crit6_ok:
+        failure_reasons.extend([f"c6_prefix_cache: {r}" for r in crit6_report.get("reasons", [])])
+
+    all_passed = bool(
+        weights_restored
+        and crit1_ok
+        and crit2_ok
+        and crit3_ok
+        and crit4_ok
+        and crit5_ok
+        and crit6_ok
+        and len(failure_reasons) == 0
+    )
+    recommended_mode: ExecutionMode = "BATCHED_CACHED" if all_passed else "SERIAL_B1_UNCACHED"
+
+    return {
+        "spec_id": PARITY_STRICT_SPEC_ID,
+        "is_synthetic_toy": False,
+        "host_model_verified": True,
+        "is_mock_host": bool(getattr(bundle, "is_mock", False)),
+        "host_repo_id": str(getattr(bundle, "repo_id", "")),
+        "host_revision": str(getattr(bundle, "revision", "")),
+        "host_arch_name": str(getattr(bundle, "arch_name", "")),
+        "device": str(dev),
+        "compute_dtype": str(dt),
+        "gate_mode": str(gate_mode),
+        "batch_size": bsz,
+        "serial_reference_mode": {
+            "micro_batch_size": 1,
+            "use_prefix_cache": False,
+            "use_batched_kernel": False,
+        },
+        "prefix_cache_verified": bool(verify_prefix_cache),
+        "n_lora_params": int(len(named_lora)),
+        "lora_weights_sha256_before": lora_sha_before,
+        "lora_weights_sha256_after": lora_sha_after,
+        "lora_weights_restored_exact": bool(weights_restored),
+        "all_passed": all_passed,
+        "passed": all_passed,
+        "recommended_mode": recommended_mode,
+        "criteria": {
+            "1_target_and_mask_byte_identity": crit1_report,
+            "2_answer_logit_max_abs_diff": {
+                "passed": crit2_ok,
+                "finite": logits_finite,
+                "max_abs_diff": (_safe_float(max_logit_diff) if logits_finite else None),
+                "tol": eff_logit_tol,
+                "per_view": per_view_logit_diff,
+            },
+            "3_loss_scalar_abs_diff": {
+                "passed": crit3_ok,
+                "finite": loss_finite,
+                "serial_loss": _safe_float(serial_loss_val),
+                "batched_loss": _safe_float(batched_loss_val),
+                "abs_diff": _safe_float(loss_abs_diff) if loss_abs_diff is not None else None,
+                "tol": eff_loss_tol,
+            },
+            "4_lora_gradient_parity": crit4_report,
+            "5_single_step_adamw_delta": crit5_report,
+            "6_prefix_cache_immutability_and_decode_parity": crit6_report,
+        },
+        "failure_reasons": failure_reasons,
+        "cert_backend_report": core_cert,
+    }
+
+
 def build_synthetic_parity_problem(
     *,
     batch_size: int = 4,

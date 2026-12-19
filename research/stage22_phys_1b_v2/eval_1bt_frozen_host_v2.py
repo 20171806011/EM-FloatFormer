@@ -87,7 +87,9 @@ from . import (
     E1_HOLM_FAMILY_K_V2,
     E1_HOLM_FWER_ALPHA_V2,
     E1_STRESS_CTRL_N_V2,
+    EM2_ALPHA_FROZEN_V2,
     POWER_OOD_PERTURB_RANGE_V2,
+    RAW_HOLONOMY_DEFECT_THRESHOLD_V2,
     STAGE22_1B_V2_BASE_SPLIT,
     STAGE22_1B_V2_DOMAIN_PREFIX,
     STAGE22_1B_V2_SPEC_ID,
@@ -99,7 +101,10 @@ from .frontend_1bt_v2 import (
     PermittedPhysicalMetadataV2,
     PromptBlindPhysicalFrontend1BTV2,
     SealedFrontendTable1BTV2,
+    _assemble_canonical_state,
+    _seal_table_v2,
     attach_late_query_v2,
+    audit_holonomy_defect_raw_vs_em2,
     compare_semantic_states,
     solve_sealed_table_rule_host,
 )
@@ -107,6 +112,8 @@ from .panels_1bt_hol import (
     ALL_PANELS_1BT_V2,
     PairedPhysicalRoot1BTV2,
     Panel1BTNameV2,
+    _draw_aliases_v2,
+    _make_comp_spec,
     apply_c3_triangle_cut_mask,
     apply_power_ood_perturb,
     build_shared_panels_for_cell_v2,
@@ -511,12 +518,74 @@ def batched_fork_and_generate_s20_strict(
 # =============================================================================
 
 
+def _log_binom_pmf(n: int, i: int, p: float) -> float:
+    """Compute exact log P(Bin(n, p) == i) in float64 without overflow/underflow."""
+    return (
+        math.lgamma(n + 1)
+        - math.lgamma(i + 1)
+        - math.lgamma(n - i + 1)
+        + i * math.log(p)
+        + (n - i) * math.log1p(-p)
+    )
+
+
+def _binom_cdf(k: int, n: int, p: float) -> float:
+    """Compute exact P(Bin(n, p) <= k) using log-sum-exp over the shorter tail."""
+    if p <= 0.0:
+        return 1.0
+    if p >= 1.0:
+        return 1.0 if k >= n else 0.0
+    if k < 0:
+        return 0.0
+    if k >= n:
+        return 1.0
+    if k <= n // 2:
+        logs = [_log_binom_pmf(n, i, p) for i in range(k + 1)]
+        m = max(logs)
+        return min(1.0, math.exp(m + math.log(sum(math.exp(v - m) for v in logs))))
+    logs = [_log_binom_pmf(n, i, p) for i in range(k + 1, n + 1)]
+    m = max(logs)
+    tail = math.exp(m + math.log(sum(math.exp(v - m) for v in logs)))
+    return max(0.0, 1.0 - tail)
+
+
+def clopper_pearson_upper_1s(k_events: int, n_trials: int, alpha: float = 0.05) -> float:
+    """Exact 1-sided `(1 - alpha)` Clopper-Pearson upper bound for `k_events / n_trials`.
+
+    Dependency-free log-space binomial CDF inversion solving `P(Bin(n, p_U) <= k) = alpha`.
+    When `k == 0`, equals `1 - alpha**(1/n)` exactly; when `k > 0`, strictly exceeds it.
+    """
+    k = int(k_events)
+    n = int(n_trials)
+    a = float(alpha)
+    if not (0.0 < a < 1.0):
+        raise ValueError(f"alpha must lie in (0, 1), got {alpha!r}")
+    if k < 0:
+        raise ValueError(f"k_events must be >= 0, got {k}")
+    if n <= 0 or k >= n:
+        return 1.0
+    if k == 0:
+        return float(1.0 - (a ** (1.0 / float(n))))
+    lo = 0.0
+    hi = 1.0
+    for _ in range(90):
+        mid = 0.5 * (lo + hi)
+        if mid <= 0.0:
+            lo = 0.0
+            continue
+        if mid >= 1.0:
+            hi = 1.0
+            continue
+        if _binom_cdf(k, n, mid) > a:
+            lo = mid
+        else:
+            hi = mid
+    return float(hi)
+
+
 def clopper_pearson_zero_upper_1s(n_trials: int, alpha: float = 0.05) -> float:
     """Exact 1-sided `(1 - alpha)` Clopper-Pearson upper bound for `0 / n_trials` hits."""
-    n = int(n_trials)
-    if n <= 0:
-        return 1.0
-    return float(1.0 - (float(alpha) ** (1.0 / float(n))))
+    return clopper_pearson_upper_1s(0, n_trials, alpha=alpha)
 
 
 def exact_mcnemar_1s_greater(
@@ -701,6 +770,15 @@ def _prefill_sealed_v2(
     )
 
 
+def _canonical_independent_root_key(root_id_core: str) -> str:
+    """Collapse sibling `B2_JUMP` / `B2_COMP` views sharing the same physical waveform to one key."""
+    s = str(root_id_core)
+    for suffix in ("|B2_JUMP", "|B2_COMP"):
+        if s.endswith(suffix):
+            return s[: -len(suffix)]
+    return s
+
+
 def _run_controls_for_panel_v2(
     bundle: S20HostBundle,
     *,
@@ -714,22 +792,31 @@ def _run_controls_for_panel_v2(
     verify_parent_immutable: bool,
     use_batched_decode: bool,
 ) -> dict[str, Any]:
-    """Run `power_68`, `null_68`, and `power_ood_perturb` controls with `strict_hits == 0` enforcement."""
+    """Run `power_68`, `null_68`, `text_struct`, and `power_ood_perturb` controls.
+
+    Counts ANY false admission / leak event (ANY single query strict hit on ANY page,
+    twin cache SHA-256 mismatch on twin modes, or parent cache mutation) per independent
+    root — NEVER masking partial-query leaks behind whole-root conjunction.
+    """
     eff_n = min(int(ctrl_n), len(roots))
     panel_ctrl: dict[str, Any] = {}
     all_ok = True
 
-    for cm in ("power_68", "null_68", "power_ood_perturb"):
+    for cm in ("power_68", "null_68", "text_struct", "power_ood_perturb"):
         cm_out: dict[str, Any] = {}
         for fn in frontends:
             if fn not in DEPLOYABLE_FRONTENDS_V2:
                 continue
             strict_hits = 0
+            any_event_hits = 0
             twin_cache_eq = 0
             all_cache_intact = True
+            root_events: dict[str, dict[str, bool]] = {}
             for r_idx, root in enumerate(roots[:eff_n]):
                 c_hashes: set[str] = set()
                 root_all_strict = True
+                root_any_query_hit = False
+                root_cache_mutated = False
                 for ptag in sorted(root.pages_i16.keys()):
                     if cm == "power_ood_perturb":
                         base_st = fe.extract_and_seal(
@@ -746,9 +833,6 @@ def _run_controls_for_panel_v2(
                             seed_tag=f"{root.root_id_core}|{ptag}|{r_idx}",
                             power_range=POWER_OOD_PERTURB_RANGE_V2,
                         )
-                        # Seal perturbed state with canonical + rendered SHA-256
-                        from .frontend_1bt_v2 import _seal_table_v2
-
                         st_c = _seal_table_v2(
                             frontend_name=fn,
                             mode="power_68",
@@ -807,19 +891,36 @@ def _run_controls_for_panel_v2(
                                 for q, s_ids in zip(qs, s_ids_l)
                             ]
                         for rc in q_res_l:
-                            if not bool(rc["strict_correct"]):
+                            if bool(rc["strict_correct"]):
+                                root_any_query_hit = True
+                            else:
                                 root_all_strict = False
+                            if not bool(rc.get("parent_cache_intact", True)):
+                                all_cache_intact = False
+                                root_cache_mutated = True
                     # Strictly CHECK verify_parent_intact return value (fixes Phase-1 L342 bug!)
                     if not bool(verify_parent_intact(parent_c)):
                         all_cache_intact = False
-                if cm == "power_ood_perturb" or len(c_hashes) == 1:
+                        root_cache_mutated = True
+                twin_ok = cm == "power_ood_perturb" or len(c_hashes) == 1
+                if twin_ok:
                     twin_cache_eq += 1
                 if root_all_strict:
                     strict_hits += 1
-            cp_ub = clopper_pearson_zero_upper_1s(eff_n, alpha=0.05) if strict_hits == 0 else None
+                root_any_event = bool(root_any_query_hit or (not twin_ok) or root_cache_mutated)
+                if root_any_event:
+                    any_event_hits += 1
+                root_events[root.root_id_core] = {
+                    "any_event": root_any_event,
+                    "any_query_hit": bool(root_any_query_hit),
+                    "strict_whole_root": bool(root_all_strict),
+                    "twin_mismatch": bool(not twin_ok),
+                    "cache_mutated": bool(root_cache_mutated),
+                }
+            cp_ub = clopper_pearson_upper_1s(any_event_hits, eff_n, alpha=0.05)
             passed_fn = bool(
                 (twin_cache_eq == eff_n)
-                and (strict_hits == 0)
+                and (any_event_hits == 0)
                 and all_cache_intact
             )
             if not passed_fn:
@@ -827,9 +928,12 @@ def _run_controls_for_panel_v2(
             cm_out[fn] = {
                 "n_roots_checked": eff_n,
                 "strict_pass": int(strict_hits),
+                "any_false_admission_or_leak_roots": int(any_event_hits),
                 "twin_cache_sha256_identical_roots": int(twin_cache_eq),
                 "parent_cache_intact_all": bool(all_cache_intact),
-                "cp_1s_95_ub_if_zero": cp_ub,
+                "clopper_pearson_1s95_upper": float(cp_ub),
+                "cp_1s_95_ub_if_zero": (float(cp_ub) if any_event_hits == 0 else None),
+                "root_events": root_events,
                 "passed": passed_fn,
             }
         panel_ctrl[cm] = cm_out
@@ -837,13 +941,100 @@ def _run_controls_for_panel_v2(
     return {"controls": panel_ctrl, "all_controls_passed": bool(all_ok)}
 
 
-def evaluate_control_summary_verdict(ctrl_dict: Mapping[str, Any]) -> bool:
-    """Return False if ANY control entry failed or recorded `strict_pass > 0`."""
+def build_independent_control_event_summary(
+    *control_dicts: Any,
+    alpha_1s: float = 0.05,
+) -> dict[str, Any]:
+    """Aggregate unique independent negative-control roots across conditions/panels/arms.
+
+    Never double-counts a root across arms or Clean/Degraded conditions, and never collapses
+    sibling `B2_JUMP`/`B2_COMP` views into separate physical roots. An event fires on a root
+    if ANY arm or ANY query exhibited a false admission, twin-cache mismatch, or cache mutation.
+    """
+    fam_map = (
+        ("power_68", "POWER_68"),
+        ("null_68", "NULL_68"),
+        ("text_struct", "TEXT_STRUCT"),
+        ("power_ood_perturb", "POWER_OOD_PERTURB"),
+    )
+    by_family_phys: dict[str, dict[str, dict[str, bool]]] = {label: {} for _, label in fam_map}
+    by_family_cores: dict[str, set[str]] = {label: set() for _, label in fam_map}
+    union_phys: dict[str, dict[str, bool]] = {}
+    union_cores: set[str] = set()
+
+    def _merge(dst: dict[str, dict[str, bool]], key: str, ev: dict[str, bool]) -> None:
+        cur = dst.get(key)
+        if cur is None:
+            dst[key] = {
+                "any_event": bool(ev.get("any_event", False)),
+                "any_query_hit": bool(ev.get("any_query_hit", False)),
+                "strict_whole_root": bool(ev.get("strict_whole_root", False)),
+                "twin_mismatch": bool(ev.get("twin_mismatch", False)),
+                "cache_mutated": bool(ev.get("cache_mutated", False)),
+            }
+        else:
+            for fld in ("any_event", "any_query_hit", "strict_whole_root", "twin_mismatch", "cache_mutated"):
+                cur[fld] = bool(cur[fld] or ev.get(fld, False))
+
+    for ctrl_dict in control_dicts:
+        if not isinstance(ctrl_dict, dict):
+            continue
+        for _panel, p_val in ctrl_dict.items():
+            controls_by_mode = p_val.get("controls", {})
+            for mode_key, fam_label in fam_map:
+                cm_val = controls_by_mode.get(mode_key, {})
+                for _fn, fn_val in cm_val.items():
+                    revs = fn_val.get("root_events", {})
+                    for rid_core, ev in revs.items():
+                        phys_key = _canonical_independent_root_key(rid_core)
+                        by_family_cores[fam_label].add(str(rid_core))
+                        union_cores.add(str(rid_core))
+                        _merge(by_family_phys[fam_label], phys_key, ev)
+                        _merge(union_phys, phys_key, ev)
+
+    by_family_out: dict[str, Any] = {}
+    for _, fam_label in fam_map:
+        phys_map = by_family_phys[fam_label]
+        n_indep = len(phys_map)
+        k_any = sum(1 for v in phys_map.values() if v["any_event"])
+        k_strict = sum(1 for v in phys_map.values() if v["strict_whole_root"])
+        k_twin = sum(1 for v in phys_map.values() if v["twin_mismatch"])
+        k_mut = sum(1 for v in phys_map.values() if v["cache_mutated"])
+        by_family_out[fam_label] = {
+            "n_independent_roots": int(n_indep),
+            "k_any_false_admission_or_leak_events": int(k_any),
+            "clopper_pearson_1s95_upper": float(clopper_pearson_upper_1s(k_any, n_indep, alpha=alpha_1s)),
+            "root_id_cores_count": int(len(by_family_cores[fam_label])),
+            "k_strict_whole_root_diag": int(k_strict),
+            "twin_cache_mismatch_roots": int(k_twin),
+            "parent_cache_mutation_roots": int(k_mut),
+        }
+
+    u_n = len(union_phys)
+    u_k = sum(1 for v in union_phys.values() if v["any_event"])
+    return {
+        "alpha_1s": float(alpha_1s),
+        "deduplication_key": "canonical_physical_root_id_core",
+        "event_definition": "any_arm_or_any_query_false_admission_twin_cache_mismatch_or_parent_cache_mutation",
+        "by_family": by_family_out,
+        "overall_unique_root_union": {
+            "n_independent_roots": int(u_n),
+            "k_any_false_admission_or_leak_events": int(u_k),
+            "clopper_pearson_1s95_upper": float(clopper_pearson_upper_1s(u_k, u_n, alpha=alpha_1s)),
+            "root_id_cores_count": int(len(union_cores)),
+        },
+    }
+
+
+def evaluate_control_summary_verdict(ctrl_dict: dict[str, Any]) -> bool:
+    """Return False if ANY control entry failed or recorded any false admission / leak event."""
     for _panel, p_val in ctrl_dict.items():
         if not bool(p_val.get("all_controls_passed", False)):
             return False
         for _cm, cm_val in p_val.get("controls", {}).items():
             for _fn, fn_val in cm_val.items():
+                if int(fn_val.get("any_false_admission_or_leak_roots", 0)) > 0:
+                    return False
                 if int(fn_val.get("strict_pass", 1)) > 0 or not bool(fn_val.get("passed", False)):
                     return False
     return True
@@ -1310,6 +1501,11 @@ def run_frozen_host_paired_eval_v2(
         if include_controls
         else True
     )
+    indep_ctrl_summary = build_independent_control_event_summary(
+        clean_res["controls"] if include_controls else {},
+        deg_res["controls"] if include_controls else {},
+        alpha_1s=0.05,
+    )
     integrity_ok = bool(
         tok_audit["passed"]
         and weights_immutable
@@ -1361,10 +1557,647 @@ def run_frozen_host_paired_eval_v2(
         "degraded": deg_res,
         "c3_triangle_cut_audit": c3_audit,
         "holm_k2_summary": holm_summary,
+        "independent_control_event_summary": indep_ctrl_summary,
         "controls_passed": bool(controls_ok),
         "integrity_passed": bool(integrity_ok),
         "verdict": verdict,
         "passed": bool(verdict in ("PASS", "PASS_MOCK_DIAGNOSTIC")),
+        "wall_seconds": round(time.monotonic() - t0, 3),
+    }
+
+
+def _quantized_state_from_graph_matrix(
+    g_mat: torch.Tensor | np.ndarray,
+    *,
+    detection_status: str = "OK",
+) -> QuantizedOperatorState:
+    """Build canonical 4-slot `QuantizedOperatorState` from a `[4, 4]` Hermitian graph matrix."""
+    from research.stage20_pairformer_cpu.data_s20c import PAIR_INDICES_4
+    from research.stage20_rcg_rnd.data_s20 import _quant_unit
+
+    arr = g_mat.detach().cpu().numpy() if isinstance(g_mat, torch.Tensor) else np.asarray(g_mat)
+    if arr.ndim == 3:
+        arr = arr[0]
+    slot_rows = tuple((1, 16 * i, 100, 100) for i in range(4))
+    pair_rows: list[tuple[int, int, int, int, int]] = []
+    for i, j in PAIR_INDICES_4:
+        z = complex(arr[i, j])
+        re_c = max(-1.0, min(1.0, float(z.real)))
+        im_c = max(-1.0, min(1.0, float(z.imag)))
+        rq = _quant_unit(re_c)
+        mq = _quant_unit(im_c)
+        pair_rows.append((1, rq, mq, rq, mq))
+    return _assemble_canonical_state(
+        mode="full",
+        detection_status=detection_status,
+        slot_rows=slot_rows,
+        pair_rows=tuple(pair_rows),
+    )
+
+
+def _run_single_sealed_host_eval(
+    bundle: S20HostBundle,
+    sealed: SealedFrontendTable1BTV2,
+    query: S20QuerySpec,
+    aliases: Sequence[str],
+    *,
+    gate_mode: Literal["frozen", "prefix_latched"],
+    verify_parent_immutable: bool,
+) -> tuple[int, int, bool, bool]:
+    """Run RuleHost + frozen host on one sealed table & query.
+
+    Returns `(host_ok_01, rule_ok_01, seal_ok, parent_intact)`.
+    """
+    seal_ok = bool(sealed.verify_seal())
+    if not seal_ok:
+        return 0, 0, False, False
+    _, rule_ok, _ = solve_sealed_table_rule_host(sealed.state, query, aliases)
+    parent = _prefill_sealed_v2(bundle, sealed, gate_mode=gate_mode)
+    d0 = keyed_128bit_cache_digest(
+        parent.cache,
+        token_cursor=parent.parent_seq_len,
+        gate_latched=parent.gate_latched,
+    )
+    env = attach_late_query_v2(sealed, query.user_suffix)
+    _, _, s_ids = render_s20_chat_segments(
+        bundle.tokenizer, user_suffix=env.late_query_suffix, signal_text=None
+    )
+    q_res = batched_fork_and_generate_s20_strict(
+        bundle.model,
+        bundle.tokenizer,
+        parent,
+        queries=(query,),
+        suffix_ids_list=(s_ids,),
+        device=bundle.device,
+        dtype=bundle.dtype,
+        verify_parent_immutable=verify_parent_immutable,
+    )
+    d1 = keyed_128bit_cache_digest(
+        parent.cache,
+        token_cursor=parent.parent_seq_len,
+        gate_latched=parent.gate_latched,
+    )
+    intact = bool(
+        d0 == d1
+        and bool(q_res[0].get("parent_cache_intact", True))
+        and bool(verify_parent_intact(parent))
+    )
+    host_ok = 1 if bool(q_res[0]["strict_correct"]) else 0
+    return host_ok, (1 if bool(rule_ok) else 0), True, intact
+
+
+def evaluate_1bt_hol_on_frozen_host_v2(
+    bundle: S20HostBundle,
+    hol_suite: dict[str, Any],
+    *,
+    codec_name: str = "base352",
+    codec_renderer: CodecRendererFn | None = None,
+    gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
+    max_roots_per_subpanel: int | None = None,
+    verify_parent_immutable: bool = True,
+) -> dict[str, Any]:
+    """Evaluate `1B-T-HOL` A-D on a real frozen host, strictly separating fixture vs host readout.
+
+    For every subpanel `A, B, C, D` separates:
+    - `frontend_synthetic_fixture_audit`: deterministic physical/frontend invariants from `build_1bt_hol_suite`;
+    - `frozen_host_free_run_eval`: actual sealing with `codec_name` + `codec_renderer`, Row-0 RuleHost,
+      and actual frozen-host `_prefill_sealed_v2` + `batched_fork_and_generate_s20_strict` on Subpanels A
+      (`T_EM2` vs `T_EDGE` vs `T_B0_PHYS`), B (non-closed loop with `T_EM2`, `T_EDGE`, `T_B0_PHYS`,
+      `T_SINGER`), and D (`nyquist_1p15pi` sealed `i16` IQ rejection check).
+    Subpanels C and D (Witness H/C) are explicitly scoped as `FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE`.
+    """
+    from research.stage20_pairformer_cpu.data_s20c import (
+        BURST_LEN,
+        HOP_LEN,
+        PAGE_LEN,
+        apply_slot_c4_i16,
+        centered_tau,
+        derive_rng,
+        quantize_f64_to_adc_i16,
+        sample_slot_starts,
+        sample_unit_qpsk_pilot,
+    )
+    from research.stage20_pairformer_cpu.operators_s20c import (
+        enforce_upper_hermitian,
+        run_em2_single_branch,
+        run_loop_only_single_branch,
+        run_singer_single_branch,
+    )
+
+    if gate_mode not in ("frozen", "prefix_latched"):
+        raise ValueError(f"Unsupported gate_mode={gate_mode!r}")
+    if max_roots_per_subpanel is not None and int(max_roots_per_subpanel) < 1:
+        raise ValueError(f"max_roots_per_subpanel must be >= 1, got {max_roots_per_subpanel}")
+
+    t0 = time.monotonic()
+    weights_sha_start = hash_frozen_model_weights_sha256(bundle.model)
+    m_complete = (~torch.eye(4, dtype=torch.bool)).unsqueeze(0)
+    fe = PromptBlindPhysicalFrontend1BTV2()
+    all_seals_ok = True
+    all_caches_intact = True
+
+    def _cap(n_total: int) -> int:
+        if max_roots_per_subpanel is None:
+            return int(n_total)
+        return min(int(n_total), int(max_roots_per_subpanel))
+
+    # ------------------------------------------------------------------
+    # Subpanel A: Sparse single-edge fade (T_EM2 vs T_EDGE vs T_B0_PHYS)
+    # ------------------------------------------------------------------
+    sub_a_fix = dict(hol_suite["subpanel_a"])
+    na_total = int(sub_a_fix["n_roots"])
+    na_eval = _cap(na_total)
+    fade_amp = float(sub_a_fix["fade_amp"])
+    phase_bias_rad = float(sub_a_fix["phase_bias_rad"])
+    snr_a_db = float(sub_a_fix["snr_db"])
+    noise_sigma_a = math.sqrt(0.5 * (10.0 ** (-snr_a_db / 10.0)))
+
+    a_em2_host: list[int] = []
+    a_edge_host: list[int] = []
+    a_b0_host: list[int] = []
+    a_em2_rule: list[int] = []
+    a_edge_rule: list[int] = []
+    a_b0_rule: list[int] = []
+
+    for r_idx in range(na_eval):
+        rng = derive_rng("hol_subpanel_a", "SPARSE_FADE", r_idx, "graph", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        phases = [int(x) for x in rng.integers(0, 4, size=4)]
+        u_nodes = np.exp(1j * 0.5 * math.pi * np.asarray(phases, dtype=np.float64))
+        g_clean = np.outer(np.conj(u_nodes), u_nodes)
+        np.fill_diagonal(g_clean, 0.0 + 0.0j)
+        eff_std = noise_sigma_a / math.sqrt(256.0)
+        n_mat = rng.normal(0.0, eff_std, size=(4, 4)) + 1j * rng.normal(0.0, eff_std, size=(4, 4))
+        n_mat = 0.5 * (n_mat + np.conj(n_mat.T))
+        np.fill_diagonal(n_mat, 0.0 + 0.0j)
+        g_obs = g_clean + n_mat
+        g_obs[0, 1] = g_clean[0, 1] * fade_amp * np.exp(1j * phase_bias_rad)
+        g_obs[1, 0] = np.conj(g_obs[0, 1])
+
+        g_t = enforce_upper_hermitian(torch.from_numpy(g_obs).unsqueeze(0), zero_diag=True)
+        em2_out, _, _ = run_em2_single_branch(
+            g_t, m_complete, alphas=(EM2_ALPHA_FROZEN_V2, EM2_ALPHA_FROZEN_V2)
+        )
+        iq_tag = hashlib.sha256(f"hol_a|{r_idx}|{fade_amp}|{phase_bias_rad}".encode("ascii")).hexdigest()
+        aliases = _draw_aliases_v2("hol_subpanel_a", "SPARSE_FADE", r_idx, 4)
+        q_rng = derive_rng("hol_subpanel_a", "SPARSE_FADE", r_idx, "query", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        delta = int(q_rng.integers(0, 4))
+        opt_res = tuple(int(x) for x in q_rng.permutation(4))
+        q_spec = _make_comp_spec(
+            query_id=f"HOL_A|r{r_idx:06d}|sum_01_23",
+            page_tag="CLEAN",
+            aliases=aliases,
+            edge1=(0, 1),
+            edge2=(2, 3),
+            delta=delta,
+            opt_residues=opt_res,  # type: ignore[arg-type]
+            phases_z4=phases,
+            meta={"subpanel": "A_sparse_single_edge_fade", "root_idx": r_idx},
+        )
+
+        st_em2 = _seal_table_v2(
+            frontend_name="T_EM2",
+            mode="full",
+            state=_quantized_state_from_graph_matrix(em2_out),
+            input_iq_sha256=iq_tag,
+            seal_sequence_id=r_idx,
+            diagnostics={"subpanel": "A", "arm": "T_EM2", "em2_alpha_frozen": float(EM2_ALPHA_FROZEN_V2)},
+            codec_name=codec_name,
+            codec_renderer=codec_renderer,
+            tokenizer=bundle.tokenizer,
+        )
+        st_edge = _seal_table_v2(
+            frontend_name="T_EDGE",
+            mode="full",
+            state=_quantized_state_from_graph_matrix(g_t),
+            input_iq_sha256=iq_tag,
+            seal_sequence_id=r_idx,
+            diagnostics={"subpanel": "A", "arm": "T_EDGE"},
+            codec_name=codec_name,
+            codec_renderer=codec_renderer,
+            tokenizer=bundle.tokenizer,
+        )
+        st_b0 = _seal_table_v2(
+            frontend_name="T_B0_PHYS",
+            mode="full",
+            state=_quantized_state_from_graph_matrix(g_t),
+            input_iq_sha256=iq_tag,
+            seal_sequence_id=r_idx,
+            diagnostics={"subpanel": "A", "arm": "T_B0_PHYS", "proxy_note": "raw_unfaded_edge_coherence"},
+            codec_name=codec_name,
+            codec_renderer=codec_renderer,
+            tokenizer=bundle.tokenizer,
+        )
+
+        h_em2, r_em2, s1, c1 = _run_single_sealed_host_eval(
+            bundle, st_em2, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+        )
+        h_edge, r_edge, s2, c2 = _run_single_sealed_host_eval(
+            bundle, st_edge, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+        )
+        h_b0, r_b0, s3, c3 = _run_single_sealed_host_eval(
+            bundle, st_b0, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+        )
+        all_seals_ok = all_seals_ok and s1 and s2 and s3
+        all_caches_intact = all_caches_intact and c1 and c2 and c3
+        a_em2_host.append(h_em2)
+        a_edge_host.append(h_edge)
+        a_b0_host.append(h_b0)
+        a_em2_rule.append(r_em2)
+        a_edge_rule.append(r_edge)
+        a_b0_rule.append(r_b0)
+
+    sub_a_host = {
+        "evaluated_on_host": True,
+        "evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
+        "codec_name": str(codec_name),
+        "n_roots_in_suite": na_total,
+        "n_roots_evaluated": na_eval,
+        "em2_host_strict_pass": int(sum(a_em2_host)),
+        "edge_host_strict_pass": int(sum(a_edge_host)),
+        "b0_host_strict_pass": int(sum(a_b0_host)),
+        "em2_rule_host_pass": int(sum(a_em2_rule)),
+        "edge_rule_host_pass": int(sum(a_edge_rule)),
+        "b0_rule_host_pass": int(sum(a_b0_rule)),
+        "em2_host_strict_acc": float(sum(a_em2_host) / max(1, na_eval)),
+        "edge_host_strict_acc": float(sum(a_edge_host) / max(1, na_eval)),
+        "b0_host_strict_acc": float(sum(a_b0_host) / max(1, na_eval)),
+    }
+
+    # ------------------------------------------------------------------
+    # Subpanel B: Non-closed loop anomaly (raw-G0 vs EM2 vs T_SINGER)
+    # ------------------------------------------------------------------
+    sub_b_fix = dict(hol_suite["subpanel_b"])
+    per_angle_fix = dict(sub_b_fix.get("per_angle", {}))
+    b_per_angle_host: dict[str, Any] = {}
+    b_em2_host_all: list[int] = []
+    b_edge_host_all: list[int] = []
+    b_b0_host_all: list[int] = []
+    b_sng_host_all: list[int] = []
+    b_rule_all: list[int] = []
+    b_edge_rule_all: list[int] = []
+    b_b0_rule_all: list[int] = []
+    b_sng_rule_all: list[int] = []
+    b_raw_det_all: list[int] = []
+    b_post_det_all: list[int] = []
+    b_sng_det_all: list[int] = []
+
+    for ang_key in sorted(per_angle_fix.keys()):
+        row_fix = per_angle_fix[ang_key]
+        ang_f = float(row_fix["defect_angle_rad"])
+        thresh = float(row_fix["threshold"])
+        nb_total = int(row_fix["n_roots"])
+        nb_eval = _cap(nb_total)
+
+        ang_em2_h: list[int] = []
+        ang_edge_h: list[int] = []
+        ang_b0_h: list[int] = []
+        ang_sng_h: list[int] = []
+        ang_em2_r: list[int] = []
+        ang_edge_r: list[int] = []
+        ang_b0_r: list[int] = []
+        ang_sng_r: list[int] = []
+        ang_raw_d: list[int] = []
+        ang_post_d: list[int] = []
+        ang_sng_d: list[int] = []
+
+        for r_idx in range(nb_eval):
+            rng = derive_rng(
+                "hol_subpanel_b", f"NONCLOSED_{ang_f:.4f}", r_idx, "graph", prefix=STAGE22_1B_V2_DOMAIN_PREFIX
+            )
+            phases = [int(x) for x in rng.integers(0, 4, size=4)]
+            u_nodes = np.exp(1j * 0.5 * math.pi * np.asarray(phases, dtype=np.float64))
+            g_def = np.outer(np.conj(u_nodes), u_nodes)
+            np.fill_diagonal(g_def, 0.0 + 0.0j)
+            g_def[0, 1] = g_def[0, 1] * np.exp(1j * ang_f)
+            g_def[1, 0] = np.conj(g_def[0, 1])
+
+            g_t = enforce_upper_hermitian(torch.from_numpy(g_def).unsqueeze(0), zero_diag=True)
+            hol_aud = audit_holonomy_defect_raw_vs_em2(g_t, m_complete, threshold=thresh)
+            em2_out, _, _ = run_em2_single_branch(
+                g_t, m_complete, alphas=(EM2_ALPHA_FROZEN_V2, EM2_ALPHA_FROZEN_V2)
+            )
+            sng_out, _ = run_singer_single_branch(g_t, m_complete)
+            lo_sng = run_loop_only_single_branch(sng_out, m_complete)
+            sng_def = float(np.max(np.abs(1.0 - lo_sng.W_vals[0, lo_sng.triangle_valid[0]])))
+
+            ang_raw_d.append(1 if hol_aud["raw_g0_status"] == "DEFECT" else 0)
+            ang_post_d.append(1 if hol_aud["post_em2_g2_status"] == "DEFECT" else 0)
+            ang_sng_d.append(1 if sng_def > thresh else 0)
+
+            iq_tag = hashlib.sha256(f"hol_b|{ang_f:.6f}|{r_idx}".encode("ascii")).hexdigest()
+            aliases = _draw_aliases_v2("hol_subpanel_b", f"NONCLOSED_{ang_f:.4f}", r_idx, 4)
+            q_rng = derive_rng(
+                "hol_subpanel_b", f"NONCLOSED_{ang_f:.4f}", r_idx, "query", prefix=STAGE22_1B_V2_DOMAIN_PREFIX
+            )
+            delta = int(q_rng.integers(0, 4))
+            opt_res = tuple(int(x) for x in q_rng.permutation(4))
+            q_spec = _make_comp_spec(
+                query_id=f"HOL_B|{ang_key}|r{r_idx:06d}|sum_01_23",
+                page_tag="CLEAN",
+                aliases=aliases,
+                edge1=(0, 1),
+                edge2=(2, 3),
+                delta=delta,
+                opt_residues=opt_res,  # type: ignore[arg-type]
+                phases_z4=phases,
+                meta={"subpanel": "B_non_closed_loop_anomaly", "defect_angle_rad": ang_f, "root_idx": r_idx},
+            )
+
+            st_em2 = _seal_table_v2(
+                frontend_name="T_EM2",
+                mode="full",
+                state=_quantized_state_from_graph_matrix(em2_out),
+                input_iq_sha256=iq_tag,
+                seal_sequence_id=r_idx,
+                diagnostics={"subpanel": "B", "arm": "T_EM2", "holonomy_audit": hol_aud},
+                codec_name=codec_name,
+                codec_renderer=codec_renderer,
+                tokenizer=bundle.tokenizer,
+            )
+            st_edge = _seal_table_v2(
+                frontend_name="T_EDGE",
+                mode="full",
+                state=_quantized_state_from_graph_matrix(g_t),
+                input_iq_sha256=iq_tag,
+                seal_sequence_id=r_idx,
+                diagnostics={"subpanel": "B", "arm": "T_EDGE", "holonomy_audit": hol_aud},
+                codec_name=codec_name,
+                codec_renderer=codec_renderer,
+                tokenizer=bundle.tokenizer,
+            )
+            st_b0 = _seal_table_v2(
+                frontend_name="T_B0_PHYS",
+                mode="full",
+                state=_quantized_state_from_graph_matrix(g_t),
+                input_iq_sha256=iq_tag,
+                seal_sequence_id=r_idx,
+                diagnostics={"subpanel": "B", "arm": "T_B0_PHYS", "holonomy_audit": hol_aud},
+                codec_name=codec_name,
+                codec_renderer=codec_renderer,
+                tokenizer=bundle.tokenizer,
+            )
+            st_sng = _seal_table_v2(
+                frontend_name="T_SINGER",
+                mode="full",
+                state=_quantized_state_from_graph_matrix(sng_out),
+                input_iq_sha256=iq_tag,
+                seal_sequence_id=r_idx,
+                diagnostics={"subpanel": "B", "arm": "T_SINGER", "singer_max_defect": sng_def},
+                codec_name=codec_name,
+                codec_renderer=codec_renderer,
+                tokenizer=bundle.tokenizer,
+            )
+
+            he, re_i, s1, c1 = _run_single_sealed_host_eval(
+                bundle, st_em2, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+            )
+            hd, rd_i, s2, c2 = _run_single_sealed_host_eval(
+                bundle, st_edge, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+            )
+            hb, rb_i, s3, c3 = _run_single_sealed_host_eval(
+                bundle, st_b0, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+            )
+            hs, rs_i, s4, c4 = _run_single_sealed_host_eval(
+                bundle, st_sng, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+            )
+            all_seals_ok = all_seals_ok and s1 and s2 and s3 and s4
+            all_caches_intact = all_caches_intact and c1 and c2 and c3 and c4
+            ang_em2_h.append(he)
+            ang_edge_h.append(hd)
+            ang_b0_h.append(hb)
+            ang_sng_h.append(hs)
+            ang_em2_r.append(re_i)
+            ang_edge_r.append(rd_i)
+            ang_b0_r.append(rb_i)
+            ang_sng_r.append(rs_i)
+
+        b_per_angle_host[ang_key] = {
+            "defect_angle_rad": ang_f,
+            "n_roots_in_suite": nb_total,
+            "n_roots_evaluated": nb_eval,
+            "em2_host_strict_pass": int(sum(ang_em2_h)),
+            "edge_host_strict_pass": int(sum(ang_edge_h)),
+            "b0_host_strict_pass": int(sum(ang_b0_h)),
+            "singer_host_strict_pass": int(sum(ang_sng_h)),
+            "em2_rule_host_pass": int(sum(ang_em2_r)),
+            "edge_rule_host_pass": int(sum(ang_edge_r)),
+            "b0_rule_host_pass": int(sum(ang_b0_r)),
+            "singer_rule_host_pass": int(sum(ang_sng_r)),
+            "raw_g0_defect_detected_count": int(sum(ang_raw_d)),
+            "post_em2_g2_defect_detected_count": int(sum(ang_post_d)),
+            "singer_defect_detected_count": int(sum(ang_sng_d)),
+        }
+        b_em2_host_all.extend(ang_em2_h)
+        b_edge_host_all.extend(ang_edge_h)
+        b_b0_host_all.extend(ang_b0_h)
+        b_sng_host_all.extend(ang_sng_h)
+        b_rule_all.extend(ang_em2_r)
+        b_edge_rule_all.extend(ang_edge_r)
+        b_b0_rule_all.extend(ang_b0_r)
+        b_sng_rule_all.extend(ang_sng_r)
+        b_raw_det_all.extend(ang_raw_d)
+        b_post_det_all.extend(ang_post_d)
+        b_sng_det_all.extend(ang_sng_d)
+
+    sub_b_host = {
+        "evaluated_on_host": True,
+        "evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
+        "codec_name": str(codec_name),
+        "per_angle": b_per_angle_host,
+        "n_roots_evaluated_total": len(b_em2_host_all),
+        "em2_host_strict_pass_total": int(sum(b_em2_host_all)),
+        "edge_host_strict_pass_total": int(sum(b_edge_host_all)),
+        "b0_host_strict_pass_total": int(sum(b_b0_host_all)),
+        "singer_host_strict_pass_total": int(sum(b_sng_host_all)),
+        "em2_rule_host_pass_total": int(sum(b_rule_all)),
+    }
+
+    # ------------------------------------------------------------------
+    # Subpanel C: Chirality fixture (explicitly NOT claimed as host readout)
+    # ------------------------------------------------------------------
+    sub_c_fix = dict(hol_suite["subpanel_c"])
+    sub_c_host = {
+        "evaluated_on_host": False,
+        "evaluation_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+        "reason": (
+            "Un-sliced q127 3blk-QPSK chirality Im(W_c) sign preservation and dd_unit/Z4 erasure "
+            "are audited strictly at the frontend quantization layer, not claimed as frozen-host readout."
+        ),
+    }
+
+    # ------------------------------------------------------------------
+    # Subpanel D: Admission rejection fixture + real sealed Nyquist 1.15*pi host check
+    # ------------------------------------------------------------------
+    sub_d_fix = dict(hol_suite["subpanel_d"])
+    nd_total = int(sub_d_fix["n_roots_per_attack"])
+    nd_eval = _cap(nd_total)
+    tau = centered_tau(BURST_LEN)
+    dw_115 = 1.15 * math.pi
+    d_glrt_rej_ok: list[int] = []
+    d_rule_false_adm: list[int] = []
+    d_host_false_adm: list[int] = []
+
+    for r_idx in range(nd_eval):
+        rng_lay = derive_rng("hol_subpanel_d", "NYQ_115", r_idx, "layout", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        rng_pil = derive_rng("hol_subpanel_d", "NYQ_115", r_idx, "pilot", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        rng_pha = derive_rng("hol_subpanel_d", "NYQ_115", r_idx, "phase", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        rng_noi = derive_rng("hol_subpanel_d", "NYQ_115", r_idx, "noise", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        starts = sample_slot_starts(4, rng_lay)
+        pilot = sample_unit_qpsk_pilot(rng_pil, BURST_LEN)
+        phases = [int(x) for x in rng_pha.integers(0, 4, size=4)]
+        omegas = (0.0, dw_115, 0.0, dw_115)
+        sigma = math.sqrt(0.5 * (10.0 ** (-10.0 / 10.0)))
+        page = np.zeros(PAGE_LEN, dtype=np.complex128)
+        for m, sb in enumerate(starts):
+            off = int(sb) * HOP_LEN
+            page[off : off + BURST_LEN] = pilot * np.exp(1j * float(omegas[m]) * tau)
+        page += rng_noi.normal(0.0, sigma, size=PAGE_LEN) + 1j * rng_noi.normal(0.0, sigma, size=PAGE_LEN)
+        pg_i16 = quantize_f64_to_adc_i16(page)
+        for m in range(4):
+            pg_i16 = apply_slot_c4_i16(pg_i16, starts[m], phases[m], verify=False)
+
+        st_d = fe.extract_and_seal(
+            pg_i16,
+            PermittedPhysicalMetadataV2(
+                frontend_name="T_EM2",
+                mode="full",
+                pilot_template=pilot,
+                codec_name=codec_name,
+            ),
+            codec_renderer=codec_renderer,
+            tokenizer=bundle.tokenizer,
+        )
+        glrt_tel = st_d.diagnostics.get("glrt_admission", {})
+        edge01_decs = [dd for dd in glrt_tel.get("edge_decisions", []) if int(dd["i"]) == 0 and int(dd["j"]) == 1]
+        edge01_rejected = (
+            (len(edge01_decs) == 1 and not bool(edge01_decs[0]["admitted"]))
+            or int(st_d.state.pair_rows[0][0]) == 0
+        ) and int(st_d.state.pair_rows[0][0]) == 0
+        d_glrt_rej_ok.append(1 if edge01_rejected else 0)
+
+        aliases = _draw_aliases_v2("hol_subpanel_d", "NYQ_115", r_idx, 4)
+        q_rng = derive_rng("hol_subpanel_d", "NYQ_115", r_idx, "query", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        delta = int(q_rng.integers(0, 4))
+        opt_res = tuple(int(x) for x in q_rng.permutation(4))
+        q_spec = _make_comp_spec(
+            query_id=f"HOL_D_NYQ115|r{r_idx:06d}|sum_01_23",
+            page_tag="CLEAN",
+            aliases=aliases,
+            edge1=(0, 1),
+            edge2=(2, 3),
+            delta=delta,
+            opt_residues=opt_res,  # type: ignore[arg-type]
+            phases_z4=phases,
+            meta={"subpanel": "D_nyquist_1p15pi", "root_idx": r_idx},
+        )
+        h_ok, r_ok, s_ok, c_ok = _run_single_sealed_host_eval(
+            bundle, st_d, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+        )
+        all_seals_ok = all_seals_ok and s_ok
+        all_caches_intact = all_caches_intact and c_ok
+        d_rule_false_adm.append(r_ok)
+        d_host_false_adm.append(h_ok)
+
+    nyq_rej_ok = (len(d_glrt_rej_ok) == nd_eval) and all(v == 1 for v in d_glrt_rej_ok) and all(v == 0 for v in d_rule_false_adm)
+    sub_d_host = {
+        "evaluated_on_host": True,
+        "evaluation_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+        "nyquist_1p15pi_host_check": {
+            "codec_name": str(codec_name),
+            "n_roots_in_suite": nd_total,
+            "n_roots_evaluated": nd_eval,
+            "glrt_edge01_rejected_count": int(sum(d_glrt_rej_ok)),
+            "rule_host_false_admission_count": int(sum(d_rule_false_adm)),
+            "frozen_host_false_admission_count": int(sum(d_host_false_adm)),
+            "glrt_rejection_passed": bool(nyq_rej_ok),
+        },
+        "witness_h_and_witness_c_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+        "witness_h_and_witness_c_evaluated_on_host": False,
+    }
+
+    weights_sha_end = hash_frozen_model_weights_sha256(bundle.model)
+    weights_immutable = weights_sha_start == weights_sha_end
+    fixture_ok = bool(hol_suite.get("passed", False))
+    integrity_ok = bool(all_seals_ok and all_caches_intact and weights_immutable)
+    passed = bool(integrity_ok and fixture_ok and nyq_rej_ok)
+
+    subpanel_scopes = {
+        "subpanel_a": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
+        "subpanel_b": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
+        "subpanel_c": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+        "subpanel_d": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+    }
+
+    return {
+        "schema": "stage22_1bt_hol_frozen_host_eval_v2",
+        "spec_id": STAGE22_1B_V2_SPEC_ID,
+        "host_evaluated": True,
+        "is_mock_host": bool(bundle.is_mock),
+        "host_repo_id": bundle.repo_id,
+        "host_revision": bundle.revision,
+        "host_arch_name": bundle.arch_name,
+        "device": str(bundle.device),
+        "dtype": str(bundle.dtype),
+        "gate_mode": str(gate_mode),
+        "codec_name": str(codec_name),
+        "frozen_weights_sha256": weights_sha_start,
+        "frozen_weights_sha256_end": weights_sha_end,
+        "frozen_weights_immutable": bool(weights_immutable),
+        "subpanel_scopes": subpanel_scopes,
+        "subpanel_a": {
+            "evaluation_scope": subpanel_scopes["subpanel_a"],
+            "frontend_synthetic_fixture_audit": sub_a_fix,
+            "frozen_host_free_run_eval": sub_a_host,
+        },
+        "subpanel_b": {
+            "evaluation_scope": subpanel_scopes["subpanel_b"],
+            "frontend_synthetic_fixture_audit": sub_b_fix,
+            "frozen_host_free_run_eval": sub_b_host,
+        },
+        "subpanel_c": {
+            "evaluation_scope": subpanel_scopes["subpanel_c"],
+            "frontend_synthetic_fixture_audit": sub_c_fix,
+            "frozen_host_free_run_eval": sub_c_host,
+        },
+        "subpanel_d": {
+            "evaluation_scope": subpanel_scopes["subpanel_d"],
+            "frontend_synthetic_fixture_audit": sub_d_fix,
+            "frozen_host_free_run_eval": sub_d_host,
+        },
+        "root_binary_vectors": {
+            "subpanel_a": {
+                "em2_host_ok": a_em2_host,
+                "edge_host_ok": a_edge_host,
+                "b0_host_ok": a_b0_host,
+                "rule_host_ok": a_em2_rule,
+                "edge_rule_host_ok": a_edge_rule,
+                "b0_rule_host_ok": a_b0_rule,
+            },
+            "subpanel_b": {
+                "em2_host_ok": b_em2_host_all,
+                "edge_host_ok": b_edge_host_all,
+                "b0_host_ok": b_b0_host_all,
+                "singer_host_ok": b_sng_host_all,
+                "rule_host_ok": b_rule_all,
+                "edge_rule_host_ok": b_edge_rule_all,
+                "b0_rule_host_ok": b_b0_rule_all,
+                "singer_rule_host_ok": b_sng_rule_all,
+                "raw_g0_defect_detected": b_raw_det_all,
+                "post_em2_g2_defect_detected": b_post_det_all,
+                "singer_defect_detected": b_sng_det_all,
+            },
+            "subpanel_d_nyquist_1p15pi": {
+                "glrt_rejected_ok": d_glrt_rej_ok,
+                "rule_host_false_admission_flag": d_rule_false_adm,
+                "host_false_admission_flag": d_host_false_adm,
+            },
+        },
+        "all_seals_verified": bool(all_seals_ok),
+        "all_parent_caches_intact": bool(all_caches_intact),
+        "integrity_passed": bool(integrity_ok),
+        "frontend_fixture_passed": bool(fixture_ok),
+        "nyquist_rejection_passed": bool(nyq_rej_ok),
+        "passed": bool(passed),
         "wall_seconds": round(time.monotonic() - t0, 3),
     }
 

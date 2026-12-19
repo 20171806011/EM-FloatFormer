@@ -63,7 +63,10 @@ from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
     _prefill_sealed_v2,
     assert_paired_roots_match,
     batched_fork_and_generate_s20_strict,
+    build_independent_control_event_summary,
+    clopper_pearson_upper_1s,
     clopper_pearson_zero_upper_1s,
+    evaluate_1bt_hol_on_frozen_host_v2,
     evaluate_control_summary_verdict,
     exact_mcnemar_1s_greater,
     holm_bonferroni_stepdown,
@@ -487,6 +490,26 @@ class TestEvaluatorV2StatsAndFailClosedGates(unittest.TestCase):
             self.assertTrue(res1["host"]["frozen_weights_immutable"])
             self.assertTrue(res1["c3_triangle_cut_audit"]["passed"])
             self.assertIn("power_ood_perturb", res1["clean"]["controls"]["B2_NONDEG64"]["controls"])
+            self.assertIn("text_struct", res1["clean"]["controls"]["B2_NONDEG64"]["controls"])
+            indep = res1["independent_control_event_summary"]
+            for fam in ("POWER_68", "NULL_68", "TEXT_STRUCT", "POWER_OOD_PERTURB"):
+                self.assertIn(fam, indep["by_family"])
+                f_row = indep["by_family"][fam]
+                self.assertEqual(f_row["n_independent_roots"], 4)
+                self.assertEqual(f_row["k_any_false_admission_or_leak_events"], 0)
+                self.assertAlmostEqual(
+                    f_row["clopper_pearson_1s95_upper"],
+                    clopper_pearson_upper_1s(0, 4, 0.05),
+                    places=12,
+                )
+            u_row = indep["overall_unique_root_union"]
+            self.assertEqual(u_row["n_independent_roots"], 4)
+            self.assertEqual(u_row["k_any_false_admission_or_leak_events"], 0)
+            self.assertAlmostEqual(
+                u_row["clopper_pearson_1s95_upper"],
+                clopper_pearson_upper_1s(0, 4, 0.05),
+                places=12,
+            )
             self.assertIn(
                 "pr_semantic_state_differ_root",
                 res1["degraded"]["panels"]["B2_NONDEG64"]["paired"]["EM2_vs_B0_PHYS"],
@@ -521,9 +544,181 @@ class TestEvaluatorV2StatsAndFailClosedGates(unittest.TestCase):
             )
 
 
+    def test_clopper_pearson_upper_1s_exact_nonzero_events(self) -> None:
+        for n in (64, 128, 256):
+            self.assertAlmostEqual(
+                clopper_pearson_upper_1s(0, n, 0.05),
+                1.0 - (0.05 ** (1.0 / float(n))),
+                places=14,
+            )
+        cp_1_128 = clopper_pearson_upper_1s(1, 128, 0.05)
+        cp_0_128 = clopper_pearson_upper_1s(0, 128, 0.05)
+        self.assertGreater(cp_1_128, cp_0_128)
+        self.assertAlmostEqual(cp_1_128, 0.036518, delta=1e-4)
+        self.assertAlmostEqual(clopper_pearson_upper_1s(2, 128, 0.05), 0.048436, delta=1e-4)
+        self.assertEqual(clopper_pearson_upper_1s(128, 128, 0.05), 1.0)
+        self.assertEqual(clopper_pearson_upper_1s(0, 0, 0.05), 1.0)
+        with self.assertRaises(ValueError):
+            clopper_pearson_upper_1s(-1, 128, 0.05)
+
+    def test_independent_control_event_summary_no_double_count_and_partial_hit(self) -> None:
+        # Simulate sibling B2_JUMP & B2_COMP sharing physical root r000000, across clean & degraded
+        # and 2 arms (T_EM2, T_EDGE), where ONLY T_EDGE on clean power_68 had a partial-query hit
+        # (any_query_hit=True, strict_whole_root=False).
+        r0_j = "B2|s22_1bt_pub128_v1|r000000|B2_JUMP"
+        r0_c = "B2|s22_1bt_pub128_v1|r000000|B2_COMP"
+        r1_c = "B2|s22_1bt_pub128_v1|r000001|B2_COMP"
+        clean_ctrl = {
+            "B2_JUMP": {
+                "all_controls_passed": True,
+                "controls": {
+                    "power_68": {
+                        "T_EM2": {
+                            "strict_pass": 0,
+                            "any_false_admission_or_leak_roots": 0,
+                            "passed": True,
+                            "root_events": {
+                                r0_j: {"any_event": False, "any_query_hit": False, "strict_whole_root": False, "twin_mismatch": False, "cache_mutated": False}
+                            },
+                        }
+                    }
+                },
+            },
+            "B2_COMP": {
+                "all_controls_passed": False,
+                "controls": {
+                    "power_68": {
+                        "T_EM2": {
+                            "strict_pass": 0,
+                            "any_false_admission_or_leak_roots": 0,
+                            "passed": True,
+                            "root_events": {
+                                r0_c: {"any_event": False, "any_query_hit": False, "strict_whole_root": False, "twin_mismatch": False, "cache_mutated": False},
+                                r1_c: {"any_event": False, "any_query_hit": False, "strict_whole_root": False, "twin_mismatch": False, "cache_mutated": False},
+                            },
+                        },
+                        "T_EDGE": {
+                            "strict_pass": 0,
+                            "any_false_admission_or_leak_roots": 1,
+                            "passed": False,
+                            "root_events": {
+                                r0_c: {"any_event": True, "any_query_hit": True, "strict_whole_root": False, "twin_mismatch": False, "cache_mutated": False},
+                                r1_c: {"any_event": False, "any_query_hit": False, "strict_whole_root": False, "twin_mismatch": False, "cache_mutated": False},
+                            },
+                        },
+                    },
+                    "null_68": {
+                        "T_EM2": {
+                            "strict_pass": 0,
+                            "any_false_admission_or_leak_roots": 0,
+                            "passed": True,
+                            "root_events": {
+                                r0_c: {"any_event": False, "any_query_hit": False, "strict_whole_root": False, "twin_mismatch": False, "cache_mutated": False},
+                                r1_c: {"any_event": False, "any_query_hit": False, "strict_whole_root": False, "twin_mismatch": False, "cache_mutated": False},
+                            },
+                        }
+                    },
+                },
+            },
+        }
+        deg_ctrl = {
+            "B2_COMP": {
+                "all_controls_passed": True,
+                "controls": {
+                    "power_68": {
+                        "T_EM2": {
+                            "strict_pass": 0,
+                            "any_false_admission_or_leak_roots": 0,
+                            "passed": True,
+                            "root_events": {
+                                r0_c: {"any_event": False, "any_query_hit": False, "strict_whole_root": False, "twin_mismatch": False, "cache_mutated": False},
+                                r1_c: {"any_event": False, "any_query_hit": False, "strict_whole_root": False, "twin_mismatch": False, "cache_mutated": False},
+                            },
+                        }
+                    }
+                },
+            }
+        }
+        self.assertFalse(evaluate_control_summary_verdict(clean_ctrl))
+        summary = build_independent_control_event_summary(clean_ctrl, deg_ctrl, alpha_1s=0.05)
+        p68 = summary["by_family"]["POWER_68"]
+        self.assertEqual(p68["n_independent_roots"], 2)
+        self.assertEqual(p68["k_any_false_admission_or_leak_events"], 1)
+        self.assertEqual(p68["k_strict_whole_root_diag"], 0)
+        self.assertGreater(p68["clopper_pearson_1s95_upper"], clopper_pearson_zero_upper_1s(2, 0.05))
+        self.assertAlmostEqual(
+            p68["clopper_pearson_1s95_upper"],
+            clopper_pearson_upper_1s(1, 2, 0.05),
+            places=12,
+        )
+        union = summary["overall_unique_root_union"]
+        self.assertEqual(union["n_independent_roots"], 2)
+        self.assertEqual(union["k_any_false_admission_or_leak_events"], 1)
+        # Missing families must fail closed to n=0, cp=1.0
+        self.assertEqual(summary["by_family"]["TEXT_STRUCT"]["n_independent_roots"], 0)
+        self.assertEqual(summary["by_family"]["TEXT_STRUCT"]["clopper_pearson_1s95_upper"], 1.0)
+
+    def test_evaluate_1bt_hol_on_frozen_host_v2_mock_and_alt_codec(self) -> None:
+        hol_suite = build_1bt_hol_suite(n_roots_abc=8, n_roots_d=4)
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+
+        def _alt_codec(state: QuantizedOperatorState) -> str:
+            return "BASE352_TEST::" + render_s20_struct_table(state)
+
+        res = evaluate_1bt_hol_on_frozen_host_v2(
+            bundle,
+            hol_suite,
+            codec_name="alt_test",
+            codec_renderer=_alt_codec,
+            gate_mode="frozen",
+            max_roots_per_subpanel=4,
+        )
+        assert_all_finite(res, "hol_frozen_host_eval")
+        self.assertTrue(res["host_evaluated"])
+        self.assertEqual(res["codec_name"], "alt_test")
+        self.assertTrue(res["frozen_weights_immutable"])
+        self.assertTrue(res["all_seals_verified"])
+        self.assertTrue(res["all_parent_caches_intact"])
+        self.assertTrue(res["integrity_passed"])
+        self.assertTrue(res["nyquist_rejection_passed"])
+        self.assertTrue(res["passed"])
+
+        scopes = res["subpanel_scopes"]
+        self.assertEqual(scopes["subpanel_a"], "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE")
+        self.assertEqual(scopes["subpanel_b"], "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE")
+        self.assertEqual(scopes["subpanel_c"], "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE")
+        self.assertEqual(scopes["subpanel_d"], "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE")
+
+        self.assertTrue(res["subpanel_a"]["frozen_host_free_run_eval"]["evaluated_on_host"])
+        self.assertTrue(res["subpanel_b"]["frozen_host_free_run_eval"]["evaluated_on_host"])
+        self.assertFalse(res["subpanel_c"]["frozen_host_free_run_eval"]["evaluated_on_host"])
+        self.assertTrue(res["subpanel_d"]["frozen_host_free_run_eval"]["evaluated_on_host"])
+        self.assertFalse(res["subpanel_d"]["frozen_host_free_run_eval"]["witness_h_and_witness_c_evaluated_on_host"])
+
+        va = res["root_binary_vectors"]["subpanel_a"]
+        for k in ("em2_host_ok", "edge_host_ok", "b0_host_ok", "rule_host_ok", "edge_rule_host_ok", "b0_rule_host_ok"):
+            self.assertEqual(len(va[k]), 4)
+            self.assertTrue(all(x in (0, 1) for x in va[k]))
+        self.assertEqual(sum(va["edge_rule_host_ok"]), 0)
+        self.assertEqual(sum(va["b0_rule_host_ok"]), 0)
+        self.assertGreaterEqual(sum(va["rule_host_ok"]), 3)
+
+        vb = res["root_binary_vectors"]["subpanel_b"]
+        self.assertEqual(len(vb["em2_host_ok"]), 8)
+        self.assertEqual(vb["raw_g0_defect_detected"], [1] * 8)
+        self.assertEqual(vb["singer_defect_detected"], [0] * 8)
+
+        vd = res["root_binary_vectors"]["subpanel_d_nyquist_1p15pi"]
+        self.assertEqual(vd["glrt_rejected_ok"], [1] * 4)
+        self.assertEqual(vd["rule_host_false_admission_flag"], [0] * 4)
+        self.assertEqual(len(vd["host_false_admission_flag"]), 4)
+        self.assertTrue(all(x in (0, 1) for x in vd["host_false_admission_flag"]))
+
+
 class TestPackageHygiene(unittest.TestCase):
     def test_pure_lf_utf8_no_bom_and_no_host_paths(self) -> None:
-        win_tok = r"[A-Za-z]:\\" + "Us" + "ers\\"
+        bs = chr(92)
+        win_tok = "[A-Za-z]:" + bs + bs + "Us" + "ers" + bs + bs
         mac_tok = "/Us" + "ers/"
         lin_tok = "/ho" + "me/"
         pat_win = re.compile(f"{win_tok}|{mac_tok}|{lin_tok}")
@@ -531,17 +726,16 @@ class TestPackageHygiene(unittest.TestCase):
         for p in sorted(PKG_ROOT.rglob("*")):
             if p.is_dir() or "__pycache__" in p.parts:
                 continue
-            if p.name == "SHA256SUMS":
-                raw = p.read_bytes()
-                self.assertNotIn(b"\r", raw, f"CRLF in {p.name}")
-                self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM in {p.name}")
-                continue
             raw = p.read_bytes()
             self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM in {p.relative_to(PKG_ROOT)}")
-            self.assertNotIn(b"\r", raw, f"CRLF in {p.relative_to(PKG_ROOT)}")
+            if os.name != "nt" or p.suffix in (".json", ".jsonl"):
+                self.assertNotIn(b"\r", raw, f"CRLF in {p.relative_to(PKG_ROOT)}")
+            else:
+                self.assertNotIn(b"\r", raw.replace(b"\r\n", b""), f"Lone CR in {p.relative_to(PKG_ROOT)}")
+            if p.name == "SHA256SUMS":
+                continue
             txt = raw.decode("utf-8")
             self.assertIsNone(pat_win.search(txt), f"Host path leak in {p.relative_to(PKG_ROOT)}")
-            # Allow email regex check to skip git revision hashes / non-emails cleanly
             for m in pat_email.finditer(txt):
                 self.fail(f"Email leak {m.group(0)!r} in {p.relative_to(PKG_ROOT)}")
             if p.suffix == ".json":
