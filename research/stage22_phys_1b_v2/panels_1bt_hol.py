@@ -38,6 +38,7 @@ from research.stage20_pairformer_cpu.data_s20c import (
     apply_slot_c4_i16,
     centered_tau,
     derive_rng,
+    derive_seed,
     quantize_f64_to_adc_i16,
     sample_slot_cfos,
     sample_slot_starts,
@@ -74,7 +75,10 @@ from . import (
     POWER_OOD_PERTURB_RANGE_V2,
     RAW_HOLONOMY_DEFECT_THRESHOLD_V2,
     STAGE22_1B_V2_BASE_SPLIT,
+    STAGE22_1B_V2_BLIND64_RESERVED_SPLIT,
     STAGE22_1B_V2_DOMAIN_PREFIX,
+    STAGE22_1B_V2_Q4_CALIB_SPLIT,
+    STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
 )
 from .frontend_1bt_v2 import (
     audit_holonomy_defect_raw_vs_em2,
@@ -1232,10 +1236,285 @@ def build_1bt_hol_suite(
     }
 
 
+# =============================================================================
+# Disjoint Physical Root Split Verification (Dot2API #60 Item 2b)
+# =============================================================================
+
+
+def _panel_stream_name(panel: str) -> str:
+    if panel in ("B2_JUMP", "B2_COMP"):
+        return "B2"
+    return str(panel)
+
+
+def _derive_root_phases_z4(base_split: str, panel: str, r_idx: int) -> tuple[int, ...]:
+    """Re-derive exact Z4 slot phases for `(base_split, panel, r_idx)` matching generator RNG."""
+    if panel == "B1":
+        rng_pha = derive_rng(base_split, "B1", r_idx, "phase", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        rng_adr = derive_rng(base_split, "B1", r_idx, "address", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        anchor = int(rng_adr.integers(0, 3))
+        leaves = [k for k in range(3) if k != anchor]
+        lb, lc = leaves[0], leaves[1]
+        phi_a = int(rng_pha.integers(0, 4))
+        sb_rel = 1 if int(rng_pha.integers(0, 2)) == 0 else 3
+        sc_rel = 1 if int(rng_pha.integers(0, 2)) == 0 else 3
+        phases = [0, 0, 0]
+        phases[anchor] = phi_a
+        phases[lb] = (phi_a + sb_rel) % 4
+        phases[lc] = (phi_a + sc_rel) % 4
+        return tuple(phases)
+    if panel == "AB":
+        rng_pha = derive_rng(base_split, "AB", r_idx, "phase", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        rng_adr = derive_rng(base_split, "AB", r_idx, "address", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        ord_pairs = ((0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1))
+        u_s, v_s = ord_pairs[int(rng_adr.integers(0, len(ord_pairs)))]
+        w_s = 3 - u_s - v_s
+        phi_u = int(rng_pha.integers(0, 4))
+        phi_w = int(rng_pha.integers(0, 4))
+        phases = [0, 0, 0]
+        phases[u_s] = phi_u
+        phases[v_s] = phi_u
+        phases[w_s] = phi_w
+        return tuple(phases)
+    if panel in ("B2_JUMP", "B2_COMP"):
+        rng_pha = derive_rng(base_split, "B2", r_idx, "phase", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        return tuple(int(x) for x in rng_pha.integers(0, 4, size=4))
+    if panel == "B2_NONDEG64":
+        rng_perm = derive_rng(base_split, "B2_NONDEG64", 0, "state_order", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        state_order = [int(x) for x in rng_perm.permutation(64)]
+        rng_gau = derive_rng(base_split, "B2_NONDEG64", r_idx, "gauge", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        canon_rel = CANONICAL_Z4_QUOTIENT_64[state_order[r_idx % 64]]
+        g_shift = int(rng_gau.integers(0, 4))
+        return tuple((canon_rel[m] + g_shift) % 4 for m in range(4))
+    raise ValueError(f"Unsupported panel={panel!r}")
+
+
+def _root_identity_fingerprints(
+    root: PairedPhysicalRoot1BTV2,
+    r_idx: int,
+) -> tuple[str, str, str]:
+    """Return `(root_id_norm, latent_param_sha256, rng_seed_sha256)` without embedding split names in hashes."""
+    panel_stream = _panel_stream_name(root.panel)
+    phases_z4 = _derive_root_phases_z4(root.base_split, root.panel, r_idx)
+    pilot_arr = np.ascontiguousarray(
+        np.zeros(0, dtype=np.complex128) if root.pilot_template is None else root.pilot_template
+    )
+    pilot_sha256 = hashlib.sha256(pilot_arr.tobytes()).hexdigest()
+    latent_payload = (
+        f"starts={list(root.starts)}|phases_z4={list(phases_z4)}|pilot_sha256={pilot_sha256}"
+    ).encode("utf-8")
+    latent_sig = hashlib.sha256(latent_payload).hexdigest()
+
+    seed_streams = ("layout", "pilot", "address", "noise_unit", "order:cfo:0")
+    extra_streams = ("gauge", "delta", "choice") if root.panel == "B2_NONDEG64" else ("phase",)
+    derived_seeds = [
+        int(derive_seed(root.base_split, panel_stream, r_idx, st, prefix=STAGE22_1B_V2_DOMAIN_PREFIX))
+        for st in (*seed_streams, *extra_streams)
+    ]
+    rng_seed_fp = hashlib.sha256("|".join(f"{s:032x}" for s in derived_seeds).encode("ascii")).hexdigest()
+    return (root.root_id.strip().lower(), latent_sig, rng_seed_fp)
+
+
+def verify_disjoint_physical_root_splits(
+    split_a: str,
+    split_b: str,
+    *,
+    n_roots_a: int = 64,
+    n_roots_b: int = 128,
+    panels_a: Sequence[str] = ("B2_NONDEG64",),
+    panels_b: Sequence[str] = ("B2_NONDEG64", "B2_COMP"),
+    reserved_blind_splits: Sequence[str] = (
+        STAGE22_1B_V2_BLIND64_RESERVED_SPLIT,
+        "blind64",
+        "blind128_v2",
+    ),
+) -> dict[str, Any]:
+    """Verify zero physical-root, split-name, and latent-seed overlap between two splits.
+
+    Rejects identical/alias split names and any match against reserved blind splits
+    (case-insensitive exact or substring check for `blind64`/`blind128`) without
+    ever generating or opening a reserved blind split.
+    """
+    norm_a = str(split_a).strip().lower()
+    norm_b = str(split_b).strip().lower()
+    if not norm_a or not norm_b:
+        raise ValueError(f"split names must be non-empty, got split_a={split_a!r}, split_b={split_b!r}")
+    na = int(n_roots_a)
+    nb = int(n_roots_b)
+    if na < 1 or nb < 1:
+        raise ValueError(f"n_roots_a and n_roots_b must be >= 1, got {na}, {nb}")
+
+    valid_panels = set(ALL_PANELS_1BT_V2)
+    pa = tuple(str(p) for p in panels_a)
+    pb = tuple(str(p) for p in panels_b)
+    if not pa or not pb:
+        raise ValueError("panels_a and panels_b must be non-empty")
+    bad_panels = [p for p in (*pa, *pb) if p not in valid_panels]
+    if bad_panels:
+        raise ValueError(f"Unknown panel names: {bad_panels}; allowed={ALL_PANELS_1BT_V2}")
+
+    reserved_norm = tuple(
+        s for s in (str(x).strip().lower() for x in reserved_blind_splits) if s
+    )
+
+    def _is_reserved_blind(name_norm: str) -> bool:
+        if "blind64" in name_norm or "blind128" in name_norm:
+            return True
+        return any(name_norm == r or r in name_norm for r in reserved_norm)
+
+    offending_blind: list[str] = []
+    if _is_reserved_blind(norm_a):
+        offending_blind.append(str(split_a))
+    if _is_reserved_blind(norm_b):
+        offending_blind.append(str(split_b))
+    blind_violation = bool(offending_blind)
+    split_name_overlap = norm_a == norm_b
+    overlap_examples: list[dict[str, Any]] = []
+
+    if blind_violation:
+        overlap_examples.append(
+            {
+                "kind": "blind_split_violation",
+                "offending_splits": offending_blind,
+            }
+        )
+    if split_name_overlap:
+        overlap_examples.append(
+            {
+                "kind": "split_name_overlap",
+                "split_a": str(split_a),
+                "split_b": str(split_b),
+            }
+        )
+
+    # Never materialize/open a reserved blind split!
+    if blind_violation:
+        return {
+            "disjoint_verified": False,
+            "split_a": str(split_a),
+            "split_b": str(split_b),
+            "n_roots_a": na,
+            "n_roots_b": nb,
+            "split_name_overlap": bool(split_name_overlap),
+            "root_id_overlap_count": 0,
+            "latent_seed_overlap_count": 0,
+            "blind_split_violation": True,
+            "overlap_examples": overlap_examples,
+        }
+
+    built_a = build_shared_panels_for_cell_v2(
+        0.0,
+        10.0,
+        base_split=str(split_a),
+        n_roots=na,
+        panels=pa,  # type: ignore[arg-type]
+        verify_oracle=False,
+    )
+    built_b = build_shared_panels_for_cell_v2(
+        0.0,
+        10.0,
+        base_split=str(split_b),
+        n_roots=nb,
+        panels=pb,  # type: ignore[arg-type]
+        verify_oracle=False,
+    )
+
+    rid_a: set[str] = set()
+    rid_core_a: set[str] = set()
+    key_a: set[tuple[str, str, int]] = set()
+    latent_a: set[str] = set()
+    seed_a: set[str] = set()
+    rid_meta_a: dict[str, str] = {}
+    latent_meta_a: dict[str, str] = {}
+    seed_meta_a: dict[str, str] = {}
+
+    for pname in pa:
+        for r_idx, root in enumerate(built_a[pname]):  # type: ignore[index]
+            rid_norm, lat_sig, seed_fp = _root_identity_fingerprints(root, r_idx)
+            core_norm = root.root_id_core.strip().lower()
+            rid_a.add(rid_norm)
+            rid_core_a.add(core_norm)
+            key_a.add((root.base_split.strip().lower(), str(root.panel), r_idx))
+            latent_a.add(lat_sig)
+            seed_a.add(seed_fp)
+            rid_meta_a.setdefault(rid_norm, root.root_id)
+            latent_meta_a.setdefault(lat_sig, root.root_id)
+            seed_meta_a.setdefault(seed_fp, root.root_id)
+
+    rid_overlaps: set[str] = set()
+    latent_overlaps: set[str] = set()
+
+    for pname in pb:
+        for r_idx, root in enumerate(built_b[pname]):  # type: ignore[index]
+            rid_norm, lat_sig, seed_fp = _root_identity_fingerprints(root, r_idx)
+            core_norm = root.root_id_core.strip().lower()
+            canon_key = (root.base_split.strip().lower(), str(root.panel), r_idx)
+            if rid_norm in rid_a or core_norm in rid_core_a or canon_key in key_a:
+                if rid_norm not in rid_overlaps:
+                    rid_overlaps.add(rid_norm)
+                    if len(overlap_examples) < 10:
+                        overlap_examples.append(
+                            {
+                                "kind": "root_id_overlap",
+                                "root_id_a": rid_meta_a.get(rid_norm, core_norm),
+                                "root_id_b": root.root_id,
+                            }
+                        )
+            if lat_sig in latent_a:
+                if lat_sig not in latent_overlaps:
+                    latent_overlaps.add(lat_sig)
+                    if len(overlap_examples) < 10:
+                        overlap_examples.append(
+                            {
+                                "kind": "latent_param_overlap",
+                                "latent_sha256": lat_sig[:16],
+                                "root_id_a": latent_meta_a[lat_sig],
+                                "root_id_b": root.root_id,
+                            }
+                        )
+            if seed_fp in seed_a:
+                if seed_fp not in latent_overlaps:
+                    latent_overlaps.add(seed_fp)
+                    if len(overlap_examples) < 10:
+                        overlap_examples.append(
+                            {
+                                "kind": "rng_seed_overlap",
+                                "seed_sha256": seed_fp[:16],
+                                "root_id_a": seed_meta_a[seed_fp],
+                                "root_id_b": root.root_id,
+                            }
+                        )
+
+    root_id_overlap_count = len(rid_overlaps)
+    latent_seed_overlap_count = len(latent_overlaps)
+    disjoint_verified = (
+        (not split_name_overlap)
+        and (not blind_violation)
+        and (root_id_overlap_count == 0)
+        and (latent_seed_overlap_count == 0)
+    )
+    return {
+        "disjoint_verified": bool(disjoint_verified),
+        "split_a": str(split_a),
+        "split_b": str(split_b),
+        "n_roots_a": na,
+        "n_roots_b": nb,
+        "split_name_overlap": bool(split_name_overlap),
+        "root_id_overlap_count": int(root_id_overlap_count),
+        "latent_seed_overlap_count": int(latent_seed_overlap_count),
+        "blind_split_violation": bool(blind_violation),
+        "overlap_examples": overlap_examples,
+    }
+
+
 __all__ = [
     "ALL_PANELS_1BT_V2",
     "PairedPhysicalRoot1BTV2",
     "Panel1BTNameV2",
+    "STAGE22_1B_V2_BASE_SPLIT",
+    "STAGE22_1B_V2_BLIND64_RESERVED_SPLIT",
+    "STAGE22_1B_V2_Q4_CALIB_SPLIT",
+    "STAGE22_1B_V2_Q5_CONFIRM_SPLIT",
     "apply_c3_triangle_cut_mask",
     "apply_power_ood_perturb",
     "build_1bt_hol_suite",
@@ -1244,4 +1523,5 @@ __all__ = [
     "build_subpanel_b_non_closed_loop",
     "build_subpanel_c_3blk_qpsk",
     "build_subpanel_d_adversarial_admission",
+    "verify_disjoint_physical_root_splits",
 ]

@@ -31,6 +31,7 @@ from pathlib import Path
 import re
 import tempfile
 import unittest
+from unittest import mock
 
 import numpy as np
 import torch
@@ -57,10 +58,19 @@ from research.stage22_phys_1b_v2 import (
     COPRIMARY_FRONTENDS_V2,
     EM2_ALPHA_FROZEN_V2,
     STAGE22_1B_V2_BASE_SPLIT,
+    STAGE22_1B_V2_BLIND64_RESERVED_SPLIT,
     STAGE22_1B_V2_DOMAIN_PREFIX,
+    STAGE22_1B_V2_Q4_CALIB_SPLIT,
+    STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
+    verify_disjoint_physical_root_splits as verify_disjoint_from_pkg,
 )
 from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
+    STAGE22_1B_V2_BLIND64_RESERVED_SPLIT as EVAL_BLIND64_RESERVED_SPLIT,
+    STAGE22_1B_V2_Q4_CALIB_SPLIT as EVAL_Q4_CALIB_SPLIT,
+    STAGE22_1B_V2_Q5_CONFIRM_SPLIT as EVAL_Q5_CONFIRM_SPLIT,
     _prefill_sealed_v2,
+    _run_single_sealed_host_eval,
+    _serial_no_cache_generate_s20_strict,
     assert_paired_roots_match,
     batched_fork_and_generate_s20_strict,
     build_independent_control_event_summary,
@@ -73,6 +83,7 @@ from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
     keyed_128bit_cache_digest,
     paired_root_clustered_bootstrap,
     run_frozen_host_paired_eval_v2,
+    verify_disjoint_physical_root_splits as verify_disjoint_from_eval,
 )
 from research.stage22_phys_1b_v2.frontend_1bt_v2 import (
     DeprecatedDerotatorError,
@@ -92,10 +103,12 @@ from research.stage22_phys_1b_v2.frontend_1bt_v2 import (
 )
 from research.stage22_phys_1b_v2.panels_1bt_hol import (
     ALL_PANELS_1BT_V2,
+    _derive_root_phases_z4,
     apply_c3_triangle_cut_mask,
     apply_power_ood_perturb,
     build_1bt_hol_suite,
     build_shared_panels_for_cell_v2,
+    verify_disjoint_physical_root_splits,
 )
 
 PKG_ROOT = Path(__file__).resolve().parents[1]
@@ -713,6 +726,347 @@ class TestEvaluatorV2StatsAndFailClosedGates(unittest.TestCase):
         self.assertEqual(vd["rule_host_false_admission_flag"], [0] * 4)
         self.assertEqual(len(vd["host_false_admission_flag"]), 4)
         self.assertTrue(all(x in (0, 1) for x in vd["host_false_admission_flag"]))
+
+
+class TestDot60DisjointSplitsAndSerialHOL(unittest.TestCase):
+    def setUp(self) -> None:
+        torch.set_num_threads(1)
+
+    def test_disjoint_q4_calib_vs_q5_confirm_and_exports(self) -> None:
+        self.assertEqual(STAGE22_1B_V2_BASE_SPLIT, "s22_1bt_pub128_v1")
+        self.assertEqual(STAGE22_1B_V2_Q4_CALIB_SPLIT, "stage22_1bt_v2_q4_calib64")
+        self.assertEqual(STAGE22_1B_V2_Q5_CONFIRM_SPLIT, "stage22_1bt_v2_q5_pubconfirm128")
+        self.assertEqual(STAGE22_1B_V2_BLIND64_RESERVED_SPLIT, "stage22_1bt_v2_blind64_sealed")
+        self.assertEqual(EVAL_Q4_CALIB_SPLIT, STAGE22_1B_V2_Q4_CALIB_SPLIT)
+        self.assertEqual(EVAL_Q5_CONFIRM_SPLIT, STAGE22_1B_V2_Q5_CONFIRM_SPLIT)
+        self.assertEqual(EVAL_BLIND64_RESERVED_SPLIT, STAGE22_1B_V2_BLIND64_RESERVED_SPLIT)
+        self.assertIs(verify_disjoint_from_pkg, verify_disjoint_physical_root_splits)
+        self.assertIs(verify_disjoint_from_eval, verify_disjoint_physical_root_splits)
+
+        audit = verify_disjoint_physical_root_splits(
+            STAGE22_1B_V2_Q4_CALIB_SPLIT,
+            STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
+        )
+        self.assertTrue(audit["disjoint_verified"])
+        self.assertEqual(audit["split_a"], STAGE22_1B_V2_Q4_CALIB_SPLIT)
+        self.assertEqual(audit["split_b"], STAGE22_1B_V2_Q5_CONFIRM_SPLIT)
+        self.assertEqual(audit["n_roots_a"], 64)
+        self.assertEqual(audit["n_roots_b"], 128)
+        self.assertFalse(audit["split_name_overlap"])
+        self.assertEqual(audit["root_id_overlap_count"], 0)
+        self.assertEqual(audit["latent_seed_overlap_count"], 0)
+        self.assertFalse(audit["blind_split_violation"])
+        self.assertEqual(audit["overlap_examples"], [])
+
+        # Confirm deterministic reproducibility and exact derived phases_z4 consistency
+        q4_r1 = build_shared_panels_for_cell_v2(
+            0.0, 10.0, base_split=STAGE22_1B_V2_Q4_CALIB_SPLIT, n_roots=4, panels=("B2_NONDEG64", "B2_COMP")
+        )
+        q4_r2 = build_shared_panels_for_cell_v2(
+            0.0, 10.0, base_split=STAGE22_1B_V2_Q4_CALIB_SPLIT, n_roots=4, panels=("B2_NONDEG64", "B2_COMP")
+        )
+        q5_r1 = build_shared_panels_for_cell_v2(
+            0.0, 10.0, base_split=STAGE22_1B_V2_Q5_CONFIRM_SPLIT, n_roots=4, panels=("B2_NONDEG64", "B2_COMP")
+        )
+        for idx in range(4):
+            self.assertEqual(q4_r1["B2_NONDEG64"][idx].root_id, q4_r2["B2_NONDEG64"][idx].root_id)
+            self.assertEqual(q4_r1["B2_NONDEG64"][idx].starts, q4_r2["B2_NONDEG64"][idx].starts)
+            self.assertNotEqual(q4_r1["B2_NONDEG64"][idx].root_id, q5_r1["B2_NONDEG64"][idx].root_id)
+            self.assertFalse(
+                np.array_equal(q4_r1["B2_NONDEG64"][idx].pilot_template, q5_r1["B2_NONDEG64"][idx].pilot_template)
+            )
+            for pname in ("B2_NONDEG64", "B2_COMP"):
+                root = q4_r1[pname][idx]
+                ph = _derive_root_phases_z4(root.base_split, root.panel, idx)
+                for q in root.queries_by_page["CLEAN"]:
+                    e1 = tuple(int(x) for x in q.expr_spec["e1"])
+                    e2 = tuple(int(x) for x in q.expr_spec["e2"])
+                    a = (ph[e1[1]] - ph[e1[0]]) % 4
+                    b = (ph[e2[1]] - ph[e2[0]]) % 4
+                    self.assertEqual((a, b), (int(q.truth_fields["a"]), int(q.truth_fields["b"])))
+
+    def test_disjoint_rejects_same_split_alias_and_latent_collision(self) -> None:
+        same = verify_disjoint_physical_root_splits(
+            STAGE22_1B_V2_BASE_SPLIT,
+            STAGE22_1B_V2_BASE_SPLIT,
+            n_roots_a=4,
+            n_roots_b=4,
+            panels_a=("B2_NONDEG64",),
+            panels_b=("B2_NONDEG64", "B2_COMP"),
+        )
+        self.assertFalse(same["disjoint_verified"])
+        self.assertTrue(same["split_name_overlap"])
+        self.assertFalse(same["blind_split_violation"])
+        self.assertEqual(same["root_id_overlap_count"], 4)
+        self.assertGreater(same["latent_seed_overlap_count"], 0)
+
+        alias = verify_disjoint_physical_root_splits(
+            STAGE22_1B_V2_BASE_SPLIT,
+            f"  {STAGE22_1B_V2_BASE_SPLIT.upper()}  ",
+            n_roots_a=2,
+            n_roots_b=2,
+            panels_a=("B2_NONDEG64",),
+            panels_b=("B2_NONDEG64",),
+        )
+        self.assertFalse(alias["disjoint_verified"])
+        self.assertTrue(alias["split_name_overlap"])
+
+        # Two distinct split names yielding identical latent (starts, phases_z4, pilot_sha256) must fail
+        real_roots = build_shared_panels_for_cell_v2(
+            0.0, 10.0, base_split="synth_a", n_roots=2, panels=("B2_NONDEG64",), verify_oracle=False
+        )
+        with (
+            mock.patch(
+                "research.stage22_phys_1b_v2.panels_1bt_hol.build_shared_panels_for_cell_v2",
+                side_effect=[real_roots, real_roots],
+            ),
+            mock.patch(
+                "research.stage22_phys_1b_v2.panels_1bt_hol._derive_root_phases_z4",
+                return_value=(0, 1, 2, 3),
+            ),
+        ):
+            coll = verify_disjoint_physical_root_splits(
+                "alias_name_alpha",
+                "alias_name_beta",
+                n_roots_a=2,
+                n_roots_b=2,
+                panels_a=("B2_NONDEG64",),
+                panels_b=("B2_NONDEG64",),
+            )
+        self.assertFalse(coll["disjoint_verified"])
+        self.assertFalse(coll["split_name_overlap"])
+        self.assertGreater(coll["latent_seed_overlap_count"], 0)
+
+    def test_disjoint_rejects_blind_splits_without_generating(self) -> None:
+        blind_cases = (
+            STAGE22_1B_V2_BLIND64_RESERVED_SPLIT,
+            "blind64",
+            "CUSTOM_BLIND64_PROBE",
+            "blind128_v2",
+            "stage22_BLIND128_holdout",
+        )
+        with mock.patch(
+            "research.stage22_phys_1b_v2.panels_1bt_hol.build_shared_panels_for_cell_v2",
+            wraps=build_shared_panels_for_cell_v2,
+        ) as spy_gen:
+            for b_name in blind_cases:
+                res = verify_disjoint_physical_root_splits(STAGE22_1B_V2_Q4_CALIB_SPLIT, b_name)
+                self.assertTrue(res["blind_split_violation"], b_name)
+                self.assertFalse(res["disjoint_verified"], b_name)
+                res_rev = verify_disjoint_physical_root_splits(b_name, STAGE22_1B_V2_Q5_CONFIRM_SPLIT)
+                self.assertTrue(res_rev["blind_split_violation"], b_name)
+                self.assertFalse(res_rev["disjoint_verified"], b_name)
+            self.assertEqual(spy_gen.call_count, 0)
+
+    def test_hol_serial_no_cache_spies_coverage_and_fixture_tags(self) -> None:
+        hol_suite = build_1bt_hol_suite(n_roots_abc=4, n_roots_d=2)
+        orig_c_keys = set(hol_suite["subpanel_c"].keys())
+        orig_wh_keys = set(hol_suite["subpanel_d"]["witness_h_period128"].keys())
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+
+        fwd_calls = 0
+        orig_forward = bundle.model.forward
+
+        def _spy_forward(*args, **kwargs):
+            nonlocal fwd_calls
+            fwd_calls += 1
+            self.assertIs(kwargs.get("use_cache"), False)
+            self.assertNotIn("past_key_values", kwargs)
+            self.assertNotIn("cache", kwargs)
+            if kwargs.get("inputs_embeds") is not None:
+                self.assertEqual(int(kwargs["inputs_embeds"].shape[0]), 1)
+            return orig_forward(*args, **kwargs)
+
+        with (
+            mock.patch.object(bundle.model, "forward", side_effect=_spy_forward),
+            mock.patch(
+                "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2.batched_fork_and_generate_s20_strict",
+                wraps=batched_fork_and_generate_s20_strict,
+            ) as spy_batched,
+            mock.patch(
+                "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2._prefill_sealed_v2",
+                wraps=_prefill_sealed_v2,
+            ) as spy_prefill,
+        ):
+            res = evaluate_1bt_hol_on_frozen_host_v2(
+                bundle,
+                hol_suite,
+                codec_name="base352",
+                gate_mode="prefix_latched",
+                max_roots_per_subpanel=2,
+                execution_mode_locked="SERIAL_NO_CACHE",
+            )
+        self.assertEqual(spy_batched.call_count, 0)
+        self.assertEqual(spy_prefill.call_count, 0)
+        self.assertGreater(fwd_calls, 0)
+        assert_all_finite(res, "hol_serial_no_cache")
+        self.assertEqual(res["execution_mode_locked"], "SERIAL_NO_CACHE")
+        self.assertEqual(res["execution_mode_executed"], "SERIAL_NO_CACHE")
+        self.assertFalse(res["used_cached_batched_path"])
+        self.assertTrue(res["used_serial_no_cache_path"])
+        self.assertTrue(res["q1_execution_mode_honored"])
+        self.assertFalse(res["full_coverage_verified"])
+        self.assertFalse(res["full_suite_passed"])
+        self.assertEqual(res["status"], "PASS_PARTIAL_DIAGNOSTIC")
+        self.assertTrue(res["integrity_passed"])
+        self.assertTrue(res["nyquist_rejection_passed"])
+        self.assertEqual(len(res["common_physical_root_ids"]["subpanel_a"]), 2)
+        self.assertEqual(res["expected_n_roots"]["subpanel_a"], 4)
+        self.assertEqual(res["evaluated_n_roots"]["subpanel_a"], 2)
+        self.assertEqual(len(res["root_binary_vectors"]["subpanel_a"]["em2_host_ok"]), 2)
+        self.assertEqual(len(res["root_binary_vectors"]["subpanel_b"]["em2_host_ok"]), 4)
+        self.assertEqual(len(res["root_binary_vectors"]["subpanel_d_nyquist_1p15pi"]["glrt_rejected_ok"]), 2)
+
+        # Fixture vs host evidence separation + zero mutation of input hol_suite
+        sc_fix = res["subpanel_c"]["frontend_synthetic_fixture_audit"]
+        self.assertIs(sc_fix["is_host_evidence"], False)
+        self.assertEqual(sc_fix["evidence_scope"], "FRONTEND_SYNTHETIC_FIXTURE_ONLY")
+        sd_fix = res["subpanel_d"]["frontend_synthetic_fixture_audit"]
+        self.assertIs(sd_fix["is_host_evidence"], False)
+        self.assertEqual(sd_fix["evidence_scope"], "FRONTEND_SYNTHETIC_FIXTURE_ONLY")
+        for wk in ("witness_h_period128", "witness_c_interferer_20dB"):
+            self.assertIs(sd_fix[wk]["is_host_evidence"], False)
+            self.assertEqual(sd_fix[wk]["evidence_scope"], "FRONTEND_SYNTHETIC_FIXTURE_ONLY")
+        self.assertEqual(set(hol_suite["subpanel_c"].keys()), orig_c_keys)
+        self.assertEqual(set(hol_suite["subpanel_d"]["witness_h_period128"].keys()), orig_wh_keys)
+
+        # Full coverage (max_roots_per_subpanel=None) -> full_coverage_verified & full_suite_passed True
+        small_suite = build_1bt_hol_suite(n_roots_abc=2, n_roots_d=2)
+        full_res = evaluate_1bt_hol_on_frozen_host_v2(
+            bundle,
+            small_suite,
+            gate_mode="frozen",
+            max_roots_per_subpanel=None,
+            execution_mode_locked="SERIAL_NO_CACHE",
+        )
+        self.assertTrue(full_res["full_coverage_verified"])
+        self.assertTrue(full_res["full_suite_passed"])
+        self.assertEqual(full_res["status"], "PASS")
+        self.assertEqual(full_res["evaluated_n_roots"], full_res["expected_n_roots"])
+        for sub_k in ("subpanel_a", "subpanel_b", "subpanel_d"):
+            self.assertTrue(full_res[sub_k]["frozen_host_free_run_eval"]["full_coverage_verified"])
+            self.assertFalse(full_res[sub_k]["frozen_host_free_run_eval"]["used_cached_batched_path"])
+
+        # Setting max_roots_per_subpanel even above suite size MUST keep full_suite_passed strictly False
+        capped_high = evaluate_1bt_hol_on_frozen_host_v2(
+            bundle,
+            small_suite,
+            gate_mode="frozen",
+            max_roots_per_subpanel=10,
+            execution_mode_locked="SERIAL_NO_CACHE",
+        )
+        self.assertFalse(capped_high["full_coverage_verified"])
+        self.assertFalse(capped_high["full_suite_passed"])
+        self.assertEqual(capped_high["status"], "PASS_PARTIAL_DIAGNOSTIC")
+
+    def test_hol_batched_cached_vs_serial_no_cache_parity(self) -> None:
+        from research.stage20_rcg_rnd.lora_cache_s20 import inject_s20_lora
+
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+        inject_s20_lora(bundle.model, init_seed=22060)
+        # Put small non-zero weights into lora_B so prefix_latched diverges meaningfully from frozen
+        with torch.no_grad():
+            for name, p in bundle.model.named_parameters():
+                if name.endswith(".lora_B"):
+                    p.fill_(0.05)
+
+        r0 = build_shared_panels_for_cell_v2(
+            0.0, 10.0, base_split=STAGE22_1B_V2_Q4_CALIB_SPLIT, n_roots=1, panels=("B2_NONDEG64",), verify_oracle=True
+        )["B2_NONDEG64"][0]
+        fe = PromptBlindPhysicalFrontend1BTV2()
+        st = fe.extract_and_seal(r0.pages_i16["CLEAN"], PermittedPhysicalMetadataV2(frontend_name="T_EM2"))
+        q = r0.queries_by_page["CLEAN"][0]
+
+        for gm in ("frozen", "prefix_latched"):
+            out_cached = _run_single_sealed_host_eval(
+                bundle,
+                st,
+                q,
+                r0.aliases,
+                gate_mode=gm,  # type: ignore[arg-type]
+                verify_parent_immutable=True,
+                execution_mode_locked="BATCHED_CACHED",
+            )
+            out_serial = _run_single_sealed_host_eval(
+                bundle,
+                st,
+                q,
+                r0.aliases,
+                gate_mode=gm,  # type: ignore[arg-type]
+                verify_parent_immutable=True,
+                execution_mode_locked="SERIAL_NO_CACHE",
+            )
+            self.assertEqual(out_cached, out_serial, f"parity mismatch on gate_mode={gm}")
+
+            # Verify raw token ID and first-choice logit parity directly
+            parent = _prefill_sealed_v2(bundle, st, gate_mode=gm)  # type: ignore[arg-type]
+            from research.stage22_phys_1b_v2.frontend_1bt_v2 import attach_late_query_v2
+
+            env = attach_late_query_v2(st, q.user_suffix)
+            _, _, s_ids = render_s20_chat_segments(
+                bundle.tokenizer, user_suffix=env.late_query_suffix, signal_text=None
+            )
+            c_raw = batched_fork_and_generate_s20_strict(
+                bundle.model,
+                bundle.tokenizer,
+                parent,
+                queries=(q,),
+                suffix_ids_list=(s_ids,),
+                device=bundle.device,
+                dtype=bundle.dtype,
+                verify_parent_immutable=True,
+            )[0]
+            s_raw = _serial_no_cache_generate_s20_strict(
+                bundle,
+                st,
+                q,
+                gate_mode=gm,  # type: ignore[arg-type]
+            )
+            self.assertEqual(c_raw["raw_gen_ids"], s_raw["raw_gen_ids"])
+            self.assertEqual(c_raw["strict_correct"], s_raw["strict_correct"])
+            for sym, val in c_raw["first_choice_logits"].items():
+                self.assertAlmostEqual(val, s_raw["first_choice_logits"][sym], delta=1e-4)
+
+        hol_suite = build_1bt_hol_suite(n_roots_abc=2, n_roots_d=2)
+        res_c = evaluate_1bt_hol_on_frozen_host_v2(
+            bundle, hol_suite, gate_mode="prefix_latched", execution_mode_locked="BATCHED_CACHED"
+        )
+        res_s = evaluate_1bt_hol_on_frozen_host_v2(
+            bundle, hol_suite, gate_mode="prefix_latched", execution_mode_locked="SERIAL_NO_CACHE"
+        )
+        self.assertTrue(res_c["used_cached_batched_path"])
+        self.assertFalse(res_c["used_serial_no_cache_path"])
+        self.assertTrue(res_c["q1_execution_mode_honored"])
+        self.assertFalse(res_s["used_cached_batched_path"])
+        self.assertTrue(res_s["used_serial_no_cache_path"])
+        self.assertTrue(res_s["q1_execution_mode_honored"])
+        self.assertEqual(res_c["root_binary_vectors"], res_s["root_binary_vectors"])
+
+    def test_hol_invalid_execution_mode_fails_closed(self) -> None:
+        hol_suite = build_1bt_hol_suite(n_roots_abc=2, n_roots_d=2)
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+        r0 = build_shared_panels_for_cell_v2(
+            0.0, 10.0, base_split=STAGE22_1B_V2_Q4_CALIB_SPLIT, n_roots=1, panels=("B2_NONDEG64",), verify_oracle=True
+        )["B2_NONDEG64"][0]
+        fe = PromptBlindPhysicalFrontend1BTV2()
+        st = fe.extract_and_seal(r0.pages_i16["CLEAN"], PermittedPhysicalMetadataV2(frontend_name="T_EM2"))
+        q = r0.queries_by_page["CLEAN"][0]
+
+        for bad_mode in ("SERIAL_B1_UNCACHED", "INVALID_MODE", "", None):
+            with self.assertRaises(ValueError):
+                evaluate_1bt_hol_on_frozen_host_v2(
+                    bundle, hol_suite, execution_mode_locked=bad_mode  # type: ignore[arg-type]
+                )
+            with self.assertRaises(ValueError):
+                _run_single_sealed_host_eval(
+                    bundle,
+                    st,
+                    q,
+                    r0.aliases,
+                    gate_mode="frozen",
+                    verify_parent_immutable=True,
+                    execution_mode_locked=bad_mode,  # type: ignore[arg-type]
+                )
 
 
 class TestPackageHygiene(unittest.TestCase):

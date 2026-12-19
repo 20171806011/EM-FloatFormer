@@ -91,7 +91,10 @@ from . import (
     POWER_OOD_PERTURB_RANGE_V2,
     RAW_HOLONOMY_DEFECT_THRESHOLD_V2,
     STAGE22_1B_V2_BASE_SPLIT,
+    STAGE22_1B_V2_BLIND64_RESERVED_SPLIT,
     STAGE22_1B_V2_DOMAIN_PREFIX,
+    STAGE22_1B_V2_Q4_CALIB_SPLIT,
+    STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
     STAGE22_1B_V2_SPEC_ID,
 )
 from .frontend_1bt_v2 import (
@@ -117,7 +120,10 @@ from .panels_1bt_hol import (
     apply_c3_triangle_cut_mask,
     apply_power_ood_perturb,
     build_shared_panels_for_cell_v2,
+    verify_disjoint_physical_root_splits,
 )
+
+ALLOWED_HOL_EXECUTION_MODES_V2: tuple[str, ...] = ("BATCHED_CACHED", "SERIAL_NO_CACHE")
 
 EvalVerdict = Literal[
     "PASS",
@@ -1595,6 +1601,124 @@ def _quantized_state_from_graph_matrix(
     )
 
 
+def _validate_hol_execution_mode(execution_mode_locked: str) -> str:
+    if (
+        not isinstance(execution_mode_locked, str)
+        or execution_mode_locked not in ALLOWED_HOL_EXECUTION_MODES_V2
+    ):
+        raise ValueError(
+            f"Unsupported execution_mode_locked={execution_mode_locked!r}; "
+            f"allowed={ALLOWED_HOL_EXECUTION_MODES_V2}"
+        )
+    return execution_mode_locked
+
+
+@torch.no_grad()
+def _serial_no_cache_generate_s20_strict(
+    bundle: S20HostBundle,
+    sealed: SealedFrontendTable1BTV2,
+    query: S20QuerySpec,
+    *,
+    gate_mode: Literal["frozen", "prefix_latched"],
+) -> dict[str, Any]:
+    """Serial batch-size-1 greedy decode with `use_cache=False` and full sequence recompute per token."""
+    t0 = time.monotonic()
+    env = attach_late_query_v2(sealed, query.user_suffix)
+    p_ids, sig_ids, s_ids = render_s20_chat_segments(
+        bundle.tokenizer,
+        user_suffix=env.late_query_suffix,
+        signal_text=sealed.rendered_prompt_text,
+    )
+    assert sig_ids is not None
+
+    embed_layer = bundle.model.get_input_embeddings()
+    p_emb = embed_layer(torch.tensor([list(p_ids)], dtype=torch.long, device=bundle.device)).to(dtype=bundle.dtype)
+    sig_emb = embed_layer(torch.tensor([list(sig_ids)], dtype=torch.long, device=bundle.device)).to(dtype=bundle.dtype)
+    s_emb = embed_layer(torch.tensor([list(s_ids)], dtype=torch.long, device=bundle.device)).to(dtype=bundle.dtype)
+    cur_emb = torch.cat([p_emb, sig_emb, s_emb], dim=1)
+    n_pre = len(p_ids)
+    n_sig = len(sig_ids)
+
+    eos_ids = resolve_eos_token_ids(bundle.model, bundle.tokenizer)
+    primary_eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
+    think_open_id, think_close_id = resolve_think_token_ids(bundle.tokenizer)
+    special_ids = resolve_special_token_ids(bundle.tokenizer)
+    ltk_kw = {"logits_to_keep": 1} if _forward_accepts_logits_to_keep_kw(bundle.model) else {}
+    max_new_tokens = 10 if query.task_type == "SUM" else 2
+
+    gen_ids: list[int] = []
+    step_argmax_logits: list[float] = []
+    first_choice_logits: dict[str, float] = {}
+    first_tok_map = resolve_single_token_map(bundle.tokenizer, query.valid_first_tokens)
+
+    for step_idx in range(max_new_tokens):
+        seq_len = int(cur_emb.shape[1])
+        attn_mask = torch.ones((1, seq_len), dtype=torch.long, device=bundle.device)
+        pos_ids = torch.arange(seq_len, dtype=torch.long, device=bundle.device).unsqueeze(0)
+        if gate_mode == "frozen":
+            g_s = ModalityGateState(mode="frozen", gate_mask=None, clean_bypass=True)
+        else:
+            sig_mask = torch.zeros((1, seq_len), dtype=torch.bool, device=bundle.device)
+            sig_mask[:, n_pre : n_pre + n_sig] = True
+            g_s, _ = build_causal_gate_mask(
+                gate_mode,
+                batch_size=1,
+                seq_len=seq_len,
+                signal_token_mask=sig_mask,
+                device=bundle.device,
+            )
+        with modality_gate_context(g_s):
+            out = bundle.model(
+                inputs_embeds=cur_emb,
+                attention_mask=attn_mask,
+                position_ids=pos_ids,
+                use_cache=False,
+                return_dict=True,
+                **ltk_kw,
+            )
+        if _extract_cache(out) is not None:
+            raise RuntimeError("SERIAL_NO_CACHE received non-None KV cache despite use_cache=False")
+        step_logits = out.logits[0, -1, :].to(torch.float32)
+        if step_idx == 0:
+            first_choice_logits = {sym: float(step_logits[tid].item()) for sym, tid in first_tok_map.items()}
+        next_id = int(torch.argmax(step_logits).item())
+        gen_ids.append(next_id)
+        step_argmax_logits.append(float(step_logits[next_id].item()))
+        if next_id in eos_ids or len(gen_ids) >= max_new_tokens:
+            break
+        nxt_emb = embed_layer(torch.tensor([[next_id]], dtype=torch.long, device=bundle.device)).to(dtype=bundle.dtype)
+        cur_emb = torch.cat([cur_emb, nxt_emb], dim=1)
+
+    if bundle.device.type == "cuda" and torch.cuda.is_available():
+        torch.cuda.synchronize(bundle.device)
+    elapsed = time.monotonic() - t0
+    val = validate_s20_raw_frame(
+        gen_ids,
+        tokenizer=bundle.tokenizer,
+        query=query,
+        eos_ids=eos_ids,
+        think_open_id=think_open_id,
+        think_close_id=think_close_id,
+        special_ids=special_ids,
+        primary_eos_id=primary_eos_id,
+    )
+    return {
+        "query_id": query.query_id,
+        "task_type": query.task_type,
+        "parent_cache_intact": True,
+        "truth_output": query.truth_output,
+        "first_choice_logits": first_choice_logits,
+        "first_full_vocab_argmax_id": int(gen_ids[0]) if gen_ids else -1,
+        "step_argmax_logits": step_argmax_logits,
+        "total_gen_tokens": len(gen_ids),
+        "used_cached_batched_path": False,
+        "used_serial_no_cache_path": True,
+        "execution_mode_executed": "SERIAL_NO_CACHE",
+        "latency_s": round(elapsed, 4),
+        **val,
+    }
+
+
 def _run_single_sealed_host_eval(
     bundle: S20HostBundle,
     sealed: SealedFrontendTable1BTV2,
@@ -1603,15 +1727,27 @@ def _run_single_sealed_host_eval(
     *,
     gate_mode: Literal["frozen", "prefix_latched"],
     verify_parent_immutable: bool,
+    execution_mode_locked: str = "BATCHED_CACHED",
 ) -> tuple[int, int, bool, bool]:
     """Run RuleHost + frozen host on one sealed table & query.
 
     Returns `(host_ok_01, rule_ok_01, seal_ok, parent_intact)`.
     """
+    mode = _validate_hol_execution_mode(execution_mode_locked)
     seal_ok = bool(sealed.verify_seal())
     if not seal_ok:
         return 0, 0, False, False
     _, rule_ok, _ = solve_sealed_table_rule_host(sealed.state, query, aliases)
+    if mode == "SERIAL_NO_CACHE":
+        s_res = _serial_no_cache_generate_s20_strict(
+            bundle,
+            sealed,
+            query,
+            gate_mode=gate_mode,
+        )
+        host_ok = 1 if bool(s_res["strict_correct"]) else 0
+        return host_ok, (1 if bool(rule_ok) else 0), True, bool(s_res["parent_cache_intact"])
+
     parent = _prefill_sealed_v2(bundle, sealed, gate_mode=gate_mode)
     d0 = keyed_128bit_cache_digest(
         parent.cache,
@@ -1655,16 +1791,18 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
     max_roots_per_subpanel: int | None = None,
     verify_parent_immutable: bool = True,
+    execution_mode_locked: str = "BATCHED_CACHED",
 ) -> dict[str, Any]:
     """Evaluate `1B-T-HOL` A-D on a real frozen host, strictly separating fixture vs host readout.
 
     For every subpanel `A, B, C, D` separates:
     - `frontend_synthetic_fixture_audit`: deterministic physical/frontend invariants from `build_1bt_hol_suite`;
     - `frozen_host_free_run_eval`: actual sealing with `codec_name` + `codec_renderer`, Row-0 RuleHost,
-      and actual frozen-host `_prefill_sealed_v2` + `batched_fork_and_generate_s20_strict` on Subpanels A
-      (`T_EM2` vs `T_EDGE` vs `T_B0_PHYS`), B (non-closed loop with `T_EM2`, `T_EDGE`, `T_B0_PHYS`,
-      `T_SINGER`), and D (`nyquist_1p15pi` sealed `i16` IQ rejection check).
-    Subpanels C and D (Witness H/C) are explicitly scoped as `FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE`.
+      and actual frozen-host execution honoring `execution_mode_locked` (`BATCHED_CACHED` or
+      `SERIAL_NO_CACHE`) on Subpanels A (`T_EM2` vs `T_EDGE` vs `T_B0_PHYS`), B (non-closed loop with
+      `T_EM2`, `T_EDGE`, `T_B0_PHYS`, `T_SINGER`), and D (`nyquist_1p15pi` sealed `i16` IQ rejection check).
+    Subpanels C and D (Witness H/C) are explicitly tagged `is_host_evidence=False` and scoped as
+    `FRONTEND_SYNTHETIC_FIXTURE_ONLY` in `frontend_synthetic_fixture_audit`.
     """
     from research.stage20_pairformer_cpu.data_s20c import (
         BURST_LEN,
@@ -1683,6 +1821,10 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         run_loop_only_single_branch,
         run_singer_single_branch,
     )
+
+    exec_mode = _validate_hol_execution_mode(execution_mode_locked)
+    use_cached_batched = bool(exec_mode == "BATCHED_CACHED")
+    use_serial_no_cache = bool(exec_mode == "SERIAL_NO_CACHE")
 
     if gate_mode not in ("frozen", "prefix_latched"):
         raise ValueError(f"Unsupported gate_mode={gate_mode!r}")
@@ -1718,8 +1860,10 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     a_em2_rule: list[int] = []
     a_edge_rule: list[int] = []
     a_b0_rule: list[int] = []
+    a_root_ids: list[str] = []
 
     for r_idx in range(na_eval):
+        a_root_ids.append(f"HOL_A|SPARSE_FADE|r{r_idx:06d}")
         rng = derive_rng("hol_subpanel_a", "SPARSE_FADE", r_idx, "graph", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
         phases = [int(x) for x in rng.integers(0, 4, size=4)]
         u_nodes = np.exp(1j * 0.5 * math.pi * np.asarray(phases, dtype=np.float64))
@@ -1789,13 +1933,31 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         )
 
         h_em2, r_em2, s1, c1 = _run_single_sealed_host_eval(
-            bundle, st_em2, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+            bundle,
+            st_em2,
+            q_spec,
+            aliases,
+            gate_mode=gate_mode,
+            verify_parent_immutable=verify_parent_immutable,
+            execution_mode_locked=exec_mode,
         )
         h_edge, r_edge, s2, c2 = _run_single_sealed_host_eval(
-            bundle, st_edge, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+            bundle,
+            st_edge,
+            q_spec,
+            aliases,
+            gate_mode=gate_mode,
+            verify_parent_immutable=verify_parent_immutable,
+            execution_mode_locked=exec_mode,
         )
         h_b0, r_b0, s3, c3 = _run_single_sealed_host_eval(
-            bundle, st_b0, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+            bundle,
+            st_b0,
+            q_spec,
+            aliases,
+            gate_mode=gate_mode,
+            verify_parent_immutable=verify_parent_immutable,
+            execution_mode_locked=exec_mode,
         )
         all_seals_ok = all_seals_ok and s1 and s2 and s3
         all_caches_intact = all_caches_intact and c1 and c2 and c3
@@ -1806,10 +1968,19 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         a_edge_rule.append(r_edge)
         a_b0_rule.append(r_b0)
 
+    a_full_cov = bool(max_roots_per_subpanel is None and na_total > 0 and na_eval == na_total)
     sub_a_host = {
         "evaluated_on_host": True,
         "evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
         "codec_name": str(codec_name),
+        "execution_mode_executed": exec_mode,
+        "used_cached_batched_path": use_cached_batched,
+        "used_serial_no_cache_path": use_serial_no_cache,
+        "q1_execution_mode_honored": True,
+        "common_physical_root_ids": a_root_ids,
+        "expected_n_roots": na_total,
+        "evaluated_n_roots": na_eval,
+        "full_coverage_verified": a_full_cov,
         "n_roots_in_suite": na_total,
         "n_roots_evaluated": na_eval,
         "em2_host_strict_pass": int(sum(a_em2_host)),
@@ -1840,13 +2011,17 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     b_raw_det_all: list[int] = []
     b_post_det_all: list[int] = []
     b_sng_det_all: list[int] = []
+    b_root_ids: list[str] = []
+    b_expected_total = 0
 
     for ang_key in sorted(per_angle_fix.keys()):
         row_fix = per_angle_fix[ang_key]
         ang_f = float(row_fix["defect_angle_rad"])
         thresh = float(row_fix["threshold"])
         nb_total = int(row_fix["n_roots"])
+        b_expected_total += nb_total
         nb_eval = _cap(nb_total)
+        ang_root_ids: list[str] = []
 
         ang_em2_h: list[int] = []
         ang_edge_h: list[int] = []
@@ -1861,6 +2036,9 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         ang_sng_d: list[int] = []
 
         for r_idx in range(nb_eval):
+            b_rid = f"HOL_B|{ang_key}|r{r_idx:06d}"
+            ang_root_ids.append(b_rid)
+            b_root_ids.append(b_rid)
             rng = derive_rng(
                 "hol_subpanel_b", f"NONCLOSED_{ang_f:.4f}", r_idx, "graph", prefix=STAGE22_1B_V2_DOMAIN_PREFIX
             )
@@ -1949,16 +2127,40 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             )
 
             he, re_i, s1, c1 = _run_single_sealed_host_eval(
-                bundle, st_em2, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+                bundle,
+                st_em2,
+                q_spec,
+                aliases,
+                gate_mode=gate_mode,
+                verify_parent_immutable=verify_parent_immutable,
+                execution_mode_locked=exec_mode,
             )
             hd, rd_i, s2, c2 = _run_single_sealed_host_eval(
-                bundle, st_edge, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+                bundle,
+                st_edge,
+                q_spec,
+                aliases,
+                gate_mode=gate_mode,
+                verify_parent_immutable=verify_parent_immutable,
+                execution_mode_locked=exec_mode,
             )
             hb, rb_i, s3, c3 = _run_single_sealed_host_eval(
-                bundle, st_b0, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+                bundle,
+                st_b0,
+                q_spec,
+                aliases,
+                gate_mode=gate_mode,
+                verify_parent_immutable=verify_parent_immutable,
+                execution_mode_locked=exec_mode,
             )
             hs, rs_i, s4, c4 = _run_single_sealed_host_eval(
-                bundle, st_sng, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+                bundle,
+                st_sng,
+                q_spec,
+                aliases,
+                gate_mode=gate_mode,
+                verify_parent_immutable=verify_parent_immutable,
+                execution_mode_locked=exec_mode,
             )
             all_seals_ok = all_seals_ok and s1 and s2 and s3 and s4
             all_caches_intact = all_caches_intact and c1 and c2 and c3 and c4
@@ -1973,6 +2175,9 @@ def evaluate_1bt_hol_on_frozen_host_v2(
 
         b_per_angle_host[ang_key] = {
             "defect_angle_rad": ang_f,
+            "common_physical_root_ids": ang_root_ids,
+            "expected_n_roots": nb_total,
+            "evaluated_n_roots": nb_eval,
             "n_roots_in_suite": nb_total,
             "n_roots_evaluated": nb_eval,
             "em2_host_strict_pass": int(sum(ang_em2_h)),
@@ -1999,12 +2204,30 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         b_post_det_all.extend(ang_post_d)
         b_sng_det_all.extend(ang_sng_d)
 
+    b_evaluated_total = len(b_em2_host_all)
+    b_all_angles_complete = bool(b_per_angle_host) and all(
+        int(row["evaluated_n_roots"]) == int(row["expected_n_roots"]) and int(row["expected_n_roots"]) > 0
+        for row in b_per_angle_host.values()
+    )
+    b_full_cov = bool(
+        max_roots_per_subpanel is None
+        and b_all_angles_complete
+        and b_evaluated_total == b_expected_total
+    )
     sub_b_host = {
         "evaluated_on_host": True,
         "evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
         "codec_name": str(codec_name),
+        "execution_mode_executed": exec_mode,
+        "used_cached_batched_path": use_cached_batched,
+        "used_serial_no_cache_path": use_serial_no_cache,
+        "q1_execution_mode_honored": True,
+        "common_physical_root_ids": b_root_ids,
+        "expected_n_roots": b_expected_total,
+        "evaluated_n_roots": b_evaluated_total,
+        "full_coverage_verified": b_full_cov,
         "per_angle": b_per_angle_host,
-        "n_roots_evaluated_total": len(b_em2_host_all),
+        "n_roots_evaluated_total": b_evaluated_total,
         "em2_host_strict_pass_total": int(sum(b_em2_host_all)),
         "edge_host_strict_pass_total": int(sum(b_edge_host_all)),
         "b0_host_strict_pass_total": int(sum(b_b0_host_all)),
@@ -2016,8 +2239,12 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     # Subpanel C: Chirality fixture (explicitly NOT claimed as host readout)
     # ------------------------------------------------------------------
     sub_c_fix = dict(hol_suite["subpanel_c"])
+    sub_c_fix["is_host_evidence"] = False
+    sub_c_fix["evidence_scope"] = "FRONTEND_SYNTHETIC_FIXTURE_ONLY"
     sub_c_host = {
         "evaluated_on_host": False,
+        "is_host_evidence": False,
+        "evidence_scope": "FRONTEND_SYNTHETIC_FIXTURE_ONLY",
         "evaluation_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
         "reason": (
             "Un-sliced q127 3blk-QPSK chirality Im(W_c) sign preservation and dd_unit/Z4 erasure "
@@ -2029,6 +2256,14 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     # Subpanel D: Admission rejection fixture + real sealed Nyquist 1.15*pi host check
     # ------------------------------------------------------------------
     sub_d_fix = dict(hol_suite["subpanel_d"])
+    sub_d_fix["is_host_evidence"] = False
+    sub_d_fix["evidence_scope"] = "FRONTEND_SYNTHETIC_FIXTURE_ONLY"
+    for _d_key in ("nyquist_1p15pi", "witness_h_period128", "witness_c_interferer_20dB"):
+        if isinstance(sub_d_fix.get(_d_key), dict):
+            _d_copy = dict(sub_d_fix[_d_key])
+            _d_copy["is_host_evidence"] = False
+            _d_copy["evidence_scope"] = "FRONTEND_SYNTHETIC_FIXTURE_ONLY"
+            sub_d_fix[_d_key] = _d_copy
     nd_total = int(sub_d_fix["n_roots_per_attack"])
     nd_eval = _cap(nd_total)
     tau = centered_tau(BURST_LEN)
@@ -2036,8 +2271,10 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     d_glrt_rej_ok: list[int] = []
     d_rule_false_adm: list[int] = []
     d_host_false_adm: list[int] = []
+    d_root_ids: list[str] = []
 
     for r_idx in range(nd_eval):
+        d_root_ids.append(f"HOL_D|NYQ_115|r{r_idx:06d}")
         rng_lay = derive_rng("hol_subpanel_d", "NYQ_115", r_idx, "layout", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
         rng_pil = derive_rng("hol_subpanel_d", "NYQ_115", r_idx, "pilot", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
         rng_pha = derive_rng("hol_subpanel_d", "NYQ_115", r_idx, "phase", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
@@ -2091,7 +2328,13 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             meta={"subpanel": "D_nyquist_1p15pi", "root_idx": r_idx},
         )
         h_ok, r_ok, s_ok, c_ok = _run_single_sealed_host_eval(
-            bundle, st_d, q_spec, aliases, gate_mode=gate_mode, verify_parent_immutable=verify_parent_immutable
+            bundle,
+            st_d,
+            q_spec,
+            aliases,
+            gate_mode=gate_mode,
+            verify_parent_immutable=verify_parent_immutable,
+            execution_mode_locked=exec_mode,
         )
         all_seals_ok = all_seals_ok and s_ok
         all_caches_intact = all_caches_intact and c_ok
@@ -2099,16 +2342,30 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         d_host_false_adm.append(h_ok)
 
     nyq_rej_ok = (
-        (len(d_glrt_rej_ok) == nd_eval)
+        len(d_glrt_rej_ok) > 0
+        and (len(d_glrt_rej_ok) == nd_eval)
         and all(v == 1 for v in d_glrt_rej_ok)
         and all(v == 0 for v in d_rule_false_adm)
         and all(v == 0 for v in d_host_false_adm)
     )
+    d_full_cov = bool(max_roots_per_subpanel is None and nd_total > 0 and nd_eval == nd_total)
     sub_d_host = {
         "evaluated_on_host": True,
         "evaluation_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
+        "execution_mode_executed": exec_mode,
+        "used_cached_batched_path": use_cached_batched,
+        "used_serial_no_cache_path": use_serial_no_cache,
+        "q1_execution_mode_honored": True,
+        "common_physical_root_ids": d_root_ids,
+        "expected_n_roots": nd_total,
+        "evaluated_n_roots": nd_eval,
+        "full_coverage_verified": d_full_cov,
         "nyquist_1p15pi_host_check": {
             "codec_name": str(codec_name),
+            "common_physical_root_ids": d_root_ids,
+            "expected_n_roots": nd_total,
+            "evaluated_n_roots": nd_eval,
+            "full_coverage_verified": d_full_cov,
             "n_roots_in_suite": nd_total,
             "n_roots_evaluated": nd_eval,
             "glrt_edge01_rejected_count": int(sum(d_glrt_rej_ok)),
@@ -2118,14 +2375,19 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         },
         "witness_h_and_witness_c_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
         "witness_h_and_witness_c_evaluated_on_host": False,
+        "witness_h_and_witness_c_is_host_evidence": False,
+        "witness_h_and_witness_c_evidence_scope": "FRONTEND_SYNTHETIC_FIXTURE_ONLY",
     }
 
     weights_sha_end = hash_frozen_model_weights_sha256(bundle.model)
     weights_immutable = weights_sha_start == weights_sha_end
     fixture_ok = bool(hol_suite.get("passed", False))
     integrity_ok = bool(all_seals_ok and all_caches_intact and weights_immutable)
-    partial_eval = bool(na_eval < na_total or nb_eval < nb_total or nd_eval < nd_total)
-    full_suite_passed = bool(integrity_ok and fixture_ok and nyq_rej_ok and (not partial_eval))
+    full_coverage_verified = bool(
+        (max_roots_per_subpanel is None) and a_full_cov and b_full_cov and d_full_cov
+    )
+    partial_eval = bool(not full_coverage_verified)
+    full_suite_passed = bool(integrity_ok and fixture_ok and nyq_rej_ok and full_coverage_verified)
     passed = bool(full_suite_passed or (bool(bundle.is_mock) and integrity_ok and fixture_ok and nyq_rej_ok))
     hol_status = (
         "PASS"
@@ -2148,6 +2410,27 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "schema": "stage22_1bt_hol_frozen_host_eval_v2",
         "spec_id": STAGE22_1B_V2_SPEC_ID,
         "host_evaluated": True,
+        "execution_mode_locked": exec_mode,
+        "execution_mode_executed": exec_mode,
+        "used_cached_batched_path": use_cached_batched,
+        "used_serial_no_cache_path": use_serial_no_cache,
+        "q1_execution_mode_honored": True,
+        "full_coverage_verified": full_coverage_verified,
+        "common_physical_root_ids": {
+            "subpanel_a": a_root_ids,
+            "subpanel_b": b_root_ids,
+            "subpanel_d": d_root_ids,
+        },
+        "expected_n_roots": {
+            "subpanel_a": na_total,
+            "subpanel_b": b_expected_total,
+            "subpanel_d": nd_total,
+        },
+        "evaluated_n_roots": {
+            "subpanel_a": na_eval,
+            "subpanel_b": b_evaluated_total,
+            "subpanel_d": nd_eval,
+        },
         "partial_subpanel_eval": partial_eval,
         "full_suite_passed": full_suite_passed,
         "status": hol_status,

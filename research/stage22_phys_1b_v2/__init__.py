@@ -23,6 +23,9 @@ from __future__ import annotations
 STAGE22_1B_V2_DOMAIN_PREFIX: str = "EMFF_STAGE22_PHYS_1B_V2"
 STAGE22_1B_V2_SPEC_ID: str = "EMFF-S22-1B-T-V2"
 STAGE22_1B_V2_BASE_SPLIT: str = "s22_1bt_pub128_v1"
+STAGE22_1B_V2_Q4_CALIB_SPLIT: str = "stage22_1bt_v2_q4_calib64"
+STAGE22_1B_V2_Q5_CONFIRM_SPLIT: str = "stage22_1bt_v2_q5_pubconfirm128"
+STAGE22_1B_V2_BLIND64_RESERVED_SPLIT: str = "stage22_1bt_v2_blind64_sealed"
 STAGE22_1B_V2_HOST_REPO: str = "Qwen/Qwen3.5-4B"
 STAGE22_1B_V2_HOST_REV: str = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
 STAGE22_1B_V2_TABLE_TOKEN_LEN: int = 352
@@ -111,9 +114,21 @@ __all__ = [
     "PRIMARY_FRONTEND_V2",
     "RAW_HOLONOMY_DEFECT_THRESHOLD_V2",
     "STAGE22_1B_V2_BASE_SPLIT",
+    "STAGE22_1B_V2_BLIND64_RESERVED_SPLIT",
     "STAGE22_1B_V2_DOMAIN_PREFIX",
     "STAGE22_1B_V2_HOST_REPO",
     "STAGE22_1B_V2_HOST_REV",
+    "STAGE22_1B_V2_Q4_CALIB_SPLIT",
+    "STAGE22_1B_V2_Q5_CONFIRM_SPLIT",
     "STAGE22_1B_V2_SPEC_ID",
     "STAGE22_1B_V2_TABLE_TOKEN_LEN",
+    "verify_disjoint_physical_root_splits",
 ]
+
+
+def __getattr__(name: str):
+    if name == "verify_disjoint_physical_root_splits":
+        from .panels_1bt_hol import verify_disjoint_physical_root_splits
+
+        return verify_disjoint_physical_root_splits
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
