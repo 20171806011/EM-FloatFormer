@@ -39,7 +39,7 @@ import hashlib
 import json
 import math
 import time
-from typing import Any, Literal, Sequence
+from typing import Any, Literal, Mapping, Sequence
 
 import numpy as np
 import torch
@@ -124,6 +124,336 @@ from .panels_1bt_hol import (
 )
 
 ALLOWED_HOL_EXECUTION_MODES_V2: tuple[str, ...] = ("BATCHED_CACHED", "SERIAL_NO_CACHE")
+ALLOWED_EVAL_EXECUTION_MODES_V2: tuple[str, ...] = (
+    "BATCHED_CACHED",
+    "SERIAL_NO_CACHE",
+    "SERIAL_B1_UNCACHED",
+)
+
+
+def _normalize_eval_execution_mode(
+    execution_mode_locked: str | None,
+    *,
+    use_batched_decode: bool,
+) -> str:
+    """Normalize evaluator execution mode (`SERIAL_B1_UNCACHED` -> `SERIAL_NO_CACHE`), fail closed."""
+    if execution_mode_locked is None:
+        return "BATCHED_CACHED" if bool(use_batched_decode) else "SERIAL_NO_CACHE"
+    if not isinstance(execution_mode_locked, str):
+        raise ValueError(
+            f"Unsupported execution_mode_locked={execution_mode_locked!r}; "
+            f"allowed={ALLOWED_EVAL_EXECUTION_MODES_V2}"
+        )
+    if execution_mode_locked == "BATCHED_CACHED":
+        return "BATCHED_CACHED"
+    if execution_mode_locked in ("SERIAL_NO_CACHE", "SERIAL_B1_UNCACHED"):
+        return "SERIAL_NO_CACHE"
+    raise ValueError(
+        f"Unsupported execution_mode_locked={execution_mode_locked!r}; "
+        f"allowed={ALLOWED_EVAL_EXECUTION_MODES_V2}"
+    )
+
+
+def _encode_ids_generic_v2(tokenizer: Any, text: str) -> list[int]:
+    """Encode text into integer token IDs for `tokenizers.Tokenizer`, HF, or mock tokenizers."""
+    try:
+        out = tokenizer.encode(text, add_special_tokens=False)
+    except TypeError:
+        out = tokenizer.encode(text)
+    if hasattr(out, "ids"):
+        return [int(x) for x in out.ids]
+    return [int(x) for x in out]
+
+
+def _resolve_runtime_vocab_size_v2(tokenizer: Any) -> int | None:
+    if hasattr(tokenizer, "get_vocab_size"):
+        try:
+            vs = tokenizer.get_vocab_size()
+            if isinstance(vs, int) and not isinstance(vs, bool) and vs > 0:
+                return int(vs)
+        except Exception:
+            pass
+    backend_tok = getattr(tokenizer, "backend_tokenizer", None)
+    if backend_tok is not None and hasattr(backend_tok, "get_vocab_size"):
+        try:
+            vs = backend_tok.get_vocab_size()
+            if isinstance(vs, int) and not isinstance(vs, bool) and vs > 0:
+                return int(vs)
+        except Exception:
+            pass
+    if hasattr(tokenizer, "vocab_size"):
+        vs = getattr(tokenizer, "vocab_size", None)
+        if isinstance(vs, int) and not isinstance(vs, bool) and vs > 0:
+            return int(vs)
+    try:
+        vs = len(tokenizer)
+        if isinstance(vs, int) and not isinstance(vs, bool) and vs > 0:
+            return int(vs)
+    except Exception:
+        pass
+    return None
+
+
+def _resolve_runtime_eos_token_id_v2(tokenizer: Any) -> int | None:
+    raw_eos = getattr(tokenizer, "eos_token_id", None)
+    if isinstance(raw_eos, int) and not isinstance(raw_eos, bool) and raw_eos >= 0:
+        return int(raw_eos)
+    if hasattr(tokenizer, "token_to_id"):
+        try:
+            im_end = tokenizer.token_to_id("<|im_end|>")
+            if isinstance(im_end, int) and not isinstance(im_end, bool) and im_end >= 0:
+                return int(im_end)
+        except Exception:
+            pass
+    if hasattr(tokenizer, "convert_tokens_to_ids"):
+        try:
+            im_end = tokenizer.convert_tokens_to_ids("<|im_end|>")
+            if isinstance(im_end, int) and not isinstance(im_end, bool) and im_end >= 0:
+                return int(im_end)
+        except Exception:
+            pass
+    return None
+
+
+def _resolve_runtime_tokenizer_json_sha256_v2(tokenizer: Any) -> tuple[str | None, str | None]:
+    """Return `(sha256_hex_or_None, source)` from local `tokenizer.json` file or attribute."""
+    file_sha: str | None = None
+    candidates: list[str] = []
+    raw_tf = getattr(tokenizer, "tokenizer_file", None)
+    if isinstance(raw_tf, (str, Path)) and str(raw_tf).strip():
+        candidates.append(str(raw_tf).strip())
+    init_kw = getattr(tokenizer, "init_kwargs", None)
+    if isinstance(init_kw, Mapping):
+        ik_tf = init_kw.get("tokenizer_file")
+        if isinstance(ik_tf, (str, Path)) and str(ik_tf).strip():
+            candidates.append(str(ik_tf).strip())
+    raw_nop = getattr(tokenizer, "name_or_path", None)
+    if isinstance(raw_nop, (str, Path)) and str(raw_nop).strip():
+        nop_p = Path(str(raw_nop).strip())
+        if nop_p.is_file() and nop_p.name == "tokenizer.json":
+            candidates.append(str(nop_p))
+        elif nop_p.is_dir():
+            cand = nop_p / "tokenizer.json"
+            if cand.is_file():
+                candidates.append(str(cand))
+
+    for c_str in candidates:
+        c_path = Path(c_str)
+        if c_path.is_file():
+            file_sha = hashlib.sha256(c_path.read_bytes()).hexdigest()
+            break
+
+    raw_attr = getattr(tokenizer, "tokenizer_json_sha256", None)
+    if raw_attr is None:
+        backend_tok = getattr(tokenizer, "backend_tokenizer", None)
+        raw_attr = (
+            getattr(backend_tok, "tokenizer_json_sha256", None)
+            if backend_tok is not None
+            else None
+        )
+    attr_sha = str(raw_attr).strip() if isinstance(raw_attr, str) and raw_attr.strip() else None
+
+    if file_sha is not None and attr_sha is not None and file_sha != attr_sha:
+        raise RuntimeError(
+            f"Runtime tokenizer internal inconsistency: file tokenizer.json SHA-256 ({file_sha!r}) "
+            f"!= attribute tokenizer_json_sha256 ({attr_sha!r})"
+        )
+    if file_sha is not None:
+        return file_sha, "file"
+    if attr_sha is not None:
+        return attr_sha, "attribute"
+    return None, None
+
+
+def verify_runtime_bundle_tokenizer_binding(
+    tokenizer: Any,
+    *,
+    expected_binding: Mapping[str, Any],
+    codec_name: str,
+    codec_renderer: CodecRendererFn | None = None,
+    require_file_sha256: bool = False,
+) -> dict[str, Any]:
+    """Verify the ACTUAL runtime `bundle.tokenizer` against expected binding metadata (fail closed).
+
+    Produces the exact same `codec_splice_sha256` digest as
+    `stage22_waveb_glue.waveb_q0_q5_pipeline._extract_tokenizer_binding_metadata`:
+    probe state `generate_synthetic_snr_states(10.0, n_states=1, seed=2204)[0]`,
+    `<iq_signal>{table_text}</iq_signal>`, SHA-256 of comma-joined token IDs.
+    """
+    if not isinstance(expected_binding, Mapping):
+        raise ValueError(
+            f"expected_binding must be a Mapping, got {type(expected_binding).__name__}"
+        )
+
+    from research.stage20_rcg_rnd.data_s20 import render_s20_struct_table
+    from research.stage22_codecs_v2.codecs_signed_s22r2 import (
+        CODEC_REGISTRY,
+        generate_synthetic_snr_states,
+        render_signal_table,
+    )
+
+    runtime_vocab = _resolve_runtime_vocab_size_v2(tokenizer)
+    runtime_eos = _resolve_runtime_eos_token_id_v2(tokenizer)
+    runtime_tok_json_sha, tok_json_source = _resolve_runtime_tokenizer_json_sha256_v2(tokenizer)
+
+    probe_state = generate_synthetic_snr_states(10.0, n_states=1, seed=2204)[0]
+    if codec_name in CODEC_REGISTRY:
+        canonical_table = render_signal_table(
+            codec_name,
+            probe_state,
+            target="1B-T",
+            allow_disqualified_negctrl=False,
+            newline_wrapped=True,
+        ).table_text
+        table_text = str(codec_renderer(probe_state)) if codec_renderer is not None else canonical_table
+    elif codec_renderer is not None:
+        table_text = str(codec_renderer(probe_state))
+    else:
+        table_text = render_s20_struct_table(probe_state)
+
+    splice_text = f"<iq_signal>{table_text}</iq_signal>"
+    splice_ids = _encode_ids_generic_v2(tokenizer, splice_text)
+    runtime_splice_sha = hashlib.sha256(",".join(str(i) for i in splice_ids).encode("ascii")).hexdigest()
+    runtime_tok_id = int(id(tokenizer))
+    runtime_fp = hashlib.sha256(
+        json.dumps(
+            {
+                "codec_name": str(codec_name),
+                "codec_splice_sha256": runtime_splice_sha,
+                "tokenizer_class": f"{type(tokenizer).__module__}.{type(tokenizer).__qualname__}",
+                "tokenizer_eos_token_id": runtime_eos,
+                "tokenizer_json_sha256": runtime_tok_json_sha,
+                "tokenizer_vocab_size": runtime_vocab,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("ascii")
+    ).hexdigest()
+
+    require_sha = bool(
+        require_file_sha256 or expected_binding.get("require_runtime_tokenizer_file_sha256", False)
+    )
+
+    exp_tid = expected_binding.get("expected_tokenizer_id")
+    if exp_tid is not None:
+        if isinstance(exp_tid, bool):
+            raise RuntimeError(
+                f"Runtime tokenizer binding failed: invalid expected_tokenizer_id={exp_tid!r}"
+            )
+        if isinstance(exp_tid, int):
+            if runtime_tok_id != exp_tid:
+                raise RuntimeError(
+                    f"Runtime tokenizer binding failed: id(tokenizer)={runtime_tok_id} "
+                    f"!= expected_tokenizer_id={exp_tid}"
+                )
+        elif isinstance(exp_tid, str):
+            if runtime_fp != exp_tid.strip():
+                raise RuntimeError(
+                    f"Runtime tokenizer binding failed: tokenizer_fingerprint={runtime_fp!r} "
+                    f"!= expected_tokenizer_id={exp_tid!r}"
+                )
+        else:
+            raise RuntimeError(
+                "Runtime tokenizer binding failed: unsupported expected_tokenizer_id "
+                f"type={type(exp_tid).__name__}"
+            )
+
+    exp_fp = expected_binding.get("tokenizer_fingerprint")
+    if isinstance(exp_fp, str) and exp_fp.strip():
+        if runtime_fp != exp_fp.strip():
+            raise RuntimeError(
+                f"Runtime tokenizer binding failed: tokenizer_fingerprint={runtime_fp!r} "
+                f"!= expected={exp_fp.strip()!r}"
+            )
+
+    exp_vocab = expected_binding.get("tokenizer_vocab_size")
+    if exp_vocab is not None:
+        if runtime_vocab is None or runtime_vocab != int(exp_vocab):
+            raise RuntimeError(
+                f"Runtime tokenizer binding failed: runtime tokenizer_vocab_size={runtime_vocab!r} "
+                f"!= expected={exp_vocab!r}"
+            )
+    elif require_sha:
+        raise RuntimeError(
+            "Runtime tokenizer binding failed: expected_binding missing tokenizer_vocab_size "
+            "in strict/live mode"
+        )
+
+    exp_eos = expected_binding.get("tokenizer_eos_token_id")
+    if exp_eos is not None:
+        if runtime_eos is None or runtime_eos != int(exp_eos):
+            raise RuntimeError(
+                f"Runtime tokenizer binding failed: runtime tokenizer_eos_token_id={runtime_eos!r} "
+                f"!= expected={exp_eos!r}"
+            )
+
+    exp_splice_raw = expected_binding.get("codec_splice_sha256")
+    exp_splice = (
+        str(exp_splice_raw).strip()
+        if isinstance(exp_splice_raw, str) and exp_splice_raw.strip()
+        else None
+    )
+    if exp_splice is not None:
+        if runtime_splice_sha != exp_splice:
+            raise RuntimeError(
+                f"Runtime tokenizer binding failed: runtime codec_splice_sha256={runtime_splice_sha!r} "
+                f"!= expected={exp_splice!r}"
+            )
+    elif require_sha:
+        raise RuntimeError(
+            "Runtime tokenizer binding failed: expected_binding missing codec_splice_sha256 "
+            "in strict/live mode"
+        )
+
+    exp_tok_sha_raw = expected_binding.get("tokenizer_json_sha256")
+    exp_tok_sha = (
+        str(exp_tok_sha_raw).strip()
+        if isinstance(exp_tok_sha_raw, str) and exp_tok_sha_raw.strip()
+        else None
+    )
+    if exp_tok_sha is not None:
+        if runtime_tok_json_sha is None:
+            if require_sha:
+                raise RuntimeError(
+                    "Runtime tokenizer binding failed: expected tokenizer_json_sha256 is set "
+                    "but runtime tokenizer does not expose a verifiable tokenizer.json file or attribute"
+                )
+        elif runtime_tok_json_sha != exp_tok_sha:
+            raise RuntimeError(
+                f"Runtime tokenizer binding failed: runtime tokenizer_json_sha256={runtime_tok_json_sha!r} "
+                f"!= expected={exp_tok_sha!r}"
+            )
+    elif require_sha:
+        raise RuntimeError(
+            "Runtime tokenizer binding failed: expected_binding missing tokenizer_json_sha256 "
+            "in strict/live mode"
+        )
+
+    tok_sha_verified = bool(exp_tok_sha is not None and runtime_tok_json_sha == exp_tok_sha)
+    if expected_binding.get("require_runtime_tokenizer_file_sha256", False) and not tok_sha_verified:
+        raise RuntimeError(
+            "Runtime tokenizer binding failed: require_runtime_tokenizer_file_sha256=True "
+            "but tokenizer_json_sha256 was not verified against runtime tokenizer"
+        )
+
+    return {
+        "checked": True,
+        "verified": True,
+        "codec_name": str(codec_name),
+        "runtime_tokenizer_id": runtime_tok_id,
+        "tokenizer_fingerprint": runtime_fp,
+        "tokenizer_vocab_size": runtime_vocab,
+        "tokenizer_eos_token_id": runtime_eos,
+        "codec_splice_sha256": runtime_splice_sha,
+        "codec_splice_token_count": int(len(splice_ids)),
+        "tokenizer_json_sha256": runtime_tok_json_sha,
+        "tokenizer_json_sha256_source": tok_json_source,
+        "tokenizer_json_sha256_verified": tok_sha_verified,
+        "vocab_size_verified": bool(exp_vocab is not None and runtime_vocab == int(exp_vocab)),
+        "eos_token_id_verified": bool(exp_eos is not None and runtime_eos == int(exp_eos)),
+        "codec_splice_sha256_verified": bool(exp_splice is not None and runtime_splice_sha == exp_splice),
+        "require_runtime_tokenizer_file_sha256": bool(require_sha),
+    }
 
 EvalVerdict = Literal[
     "PASS",
@@ -797,16 +1127,23 @@ def _run_controls_for_panel_v2(
     codec_renderer: CodecRendererFn | None,
     verify_parent_immutable: bool,
     use_batched_decode: bool,
+    execution_mode_locked: str | None = None,
 ) -> dict[str, Any]:
     """Run `power_68`, `null_68`, `text_struct`, and `power_ood_perturb` controls.
 
     Counts ANY false admission / leak event (ANY single query strict hit on ANY page,
-    twin cache SHA-256 mismatch on twin modes, or parent cache mutation) per independent
+    twin cache/input SHA-256 mismatch on twin modes, or parent cache mutation) per independent
     root — NEVER masking partial-query leaks behind whole-root conjunction.
     """
+    norm_mode = _normalize_eval_execution_mode(
+        execution_mode_locked,
+        use_batched_decode=use_batched_decode,
+    )
+    eff_use_batched = False if norm_mode == "SERIAL_NO_CACHE" else bool(use_batched_decode)
     eff_n = min(int(ctrl_n), len(roots))
     panel_ctrl: dict[str, Any] = {}
     all_ok = True
+    placeholder_suf = "\n</iq_signal>\nBindings: Cedar=S0\nTask: JUMP\nA=CLEAN\nReply:"
 
     for cm in ("power_68", "null_68", "text_struct", "power_ood_perturb"):
         cm_out: dict[str, Any] = {}
@@ -859,55 +1196,96 @@ def _run_controls_for_panel_v2(
                             ),
                             codec_renderer=codec_renderer,
                         )
-                    parent_c = _prefill_sealed_v2(bundle, st_c, gate_mode=gate_mode)
-                    # Full CPU SHA-256 on ALL twin control caches (Ruling D9!)
-                    c_hashes.add(parent_c.cache_sha256)
                     qs = root.queries_by_page.get(ptag, ())
-                    if qs:
-                        s_ids_l = []
-                        for q in qs:
-                            env = attach_late_query_v2(st_c, q.user_suffix)
-                            _, _, s_ids = render_s20_chat_segments(
-                                bundle.tokenizer, user_suffix=env.late_query_suffix, signal_text=None
-                            )
-                            s_ids_l.append(s_ids)
-                        if use_batched_decode:
-                            q_res_l = batched_fork_and_generate_s20_strict(
-                                bundle.model,
-                                bundle.tokenizer,
-                                parent_c,
-                                queries=qs,
-                                suffix_ids_list=s_ids_l,
-                                device=bundle.device,
-                                dtype=bundle.dtype,
-                                verify_parent_immutable=verify_parent_immutable,
-                            )
-                        else:
+                    if norm_mode == "SERIAL_NO_CACHE":
+                        if not st_c.verify_seal():
+                            raise RuntimeError(f"Tampered sealed v2 control table for {st_c.frontend_name}")
+                        p_ids_c, sig_ids_c, _ = render_s20_chat_segments(
+                            bundle.tokenizer,
+                            user_suffix=placeholder_suf,
+                            signal_text=st_c.rendered_prompt_text,
+                        )
+                        twin_sig = hashlib.sha256(
+                            json.dumps(
+                                {
+                                    "gate_mode": gate_mode,
+                                    "mode": "SERIAL_NO_CACHE",
+                                    "prefix_ids": list(p_ids_c),
+                                    "signal_ids": list(sig_ids_c) if sig_ids_c is not None else [],
+                                    "state_sha256": st_c.state_sha256,
+                                },
+                                sort_keys=True,
+                                separators=(",", ":"),
+                            ).encode("ascii")
+                        ).hexdigest()
+                        c_hashes.add(twin_sig)
+                        if qs:
                             q_res_l = [
-                                fork_and_generate_s20_strict(
+                                _serial_no_cache_generate_s20_strict(
+                                    bundle,
+                                    st_c,
+                                    q,
+                                    gate_mode=gate_mode,
+                                )
+                                for q in qs
+                            ]
+                            for rc in q_res_l:
+                                if bool(rc["strict_correct"]):
+                                    root_any_query_hit = True
+                                else:
+                                    root_all_strict = False
+                                if not bool(rc.get("parent_cache_intact", True)):
+                                    all_cache_intact = False
+                                    root_cache_mutated = True
+                    else:
+                        parent_c = _prefill_sealed_v2(bundle, st_c, gate_mode=gate_mode)
+                        # Full CPU SHA-256 on ALL twin control caches (Ruling D9!)
+                        c_hashes.add(parent_c.cache_sha256)
+                        if qs:
+                            s_ids_l = []
+                            for q in qs:
+                                env = attach_late_query_v2(st_c, q.user_suffix)
+                                _, _, s_ids = render_s20_chat_segments(
+                                    bundle.tokenizer, user_suffix=env.late_query_suffix, signal_text=None
+                                )
+                                s_ids_l.append(s_ids)
+                            if eff_use_batched:
+                                q_res_l = batched_fork_and_generate_s20_strict(
                                     bundle.model,
                                     bundle.tokenizer,
                                     parent_c,
-                                    query=q,
-                                    suffix_ids=s_ids,
+                                    queries=qs,
+                                    suffix_ids_list=s_ids_l,
                                     device=bundle.device,
                                     dtype=bundle.dtype,
                                     verify_parent_immutable=verify_parent_immutable,
                                 )
-                                for q, s_ids in zip(qs, s_ids_l)
-                            ]
-                        for rc in q_res_l:
-                            if bool(rc["strict_correct"]):
-                                root_any_query_hit = True
                             else:
-                                root_all_strict = False
-                            if not bool(rc.get("parent_cache_intact", True)):
-                                all_cache_intact = False
-                                root_cache_mutated = True
-                    # Strictly CHECK verify_parent_intact return value (fixes Phase-1 L342 bug!)
-                    if not bool(verify_parent_intact(parent_c)):
-                        all_cache_intact = False
-                        root_cache_mutated = True
+                                q_res_l = [
+                                    fork_and_generate_s20_strict(
+                                        bundle.model,
+                                        bundle.tokenizer,
+                                        parent_c,
+                                        query=q,
+                                        suffix_ids=s_ids,
+                                        device=bundle.device,
+                                        dtype=bundle.dtype,
+                                        verify_parent_immutable=verify_parent_immutable,
+                                    )
+                                    for q, s_ids in zip(qs, s_ids_l)
+                                ]
+                            for rc in q_res_l:
+                                if bool(rc["strict_correct"]):
+                                    root_any_query_hit = True
+                                else:
+                                    root_all_strict = False
+                                if not bool(rc.get("parent_cache_intact", True)):
+                                    all_cache_intact = False
+                                    root_cache_mutated = True
+                        # Strictly CHECK verify_parent_intact return value (fixes Phase-1 L342 bug!)
+                        if not bool(verify_parent_intact(parent_c)):
+                            all_cache_intact = False
+                            root_cache_mutated = True
                 twin_ok = cm == "power_ood_perturb" or len(c_hashes) == 1
                 if twin_ok:
                     twin_cache_eq += 1
@@ -1096,7 +1474,13 @@ def _evaluate_paired_condition_v2(
     codec_renderer: CodecRendererFn | None,
     resume_cache: dict[tuple[str, str, str, str], dict[str, Any]],
     jsonl_path: Path | None,
+    execution_mode_locked: str | None = None,
 ) -> dict[str, Any]:
+    norm_mode = _normalize_eval_execution_mode(
+        execution_mode_locked,
+        use_batched_decode=use_batched_decode,
+    )
+    eff_use_batched = False if norm_mode == "SERIAL_NO_CACHE" else bool(use_batched_decode)
     fe = PromptBlindPhysicalFrontend1BTV2()
     per_panel: dict[str, Any] = {}
     controls_out: dict[str, Any] = {}
@@ -1179,67 +1563,97 @@ def _evaluate_paired_condition_v2(
                         if not r_ok_q:
                             rule_ok = False
 
-                    parent = _prefill_sealed_v2(bundle, st_sealed, gate_mode=gate_mode)
-                    inner_d0 = keyed_128bit_cache_digest(
-                        parent.cache,
-                        token_cursor=parent.parent_seq_len,
-                        gate_latched=parent.gate_latched,
-                    )
-                    if qs:
-                        s_ids_l = []
-                        for q in qs:
-                            env = attach_late_query_v2(st_sealed, q.user_suffix)
-                            _, _, s_ids = render_s20_chat_segments(
-                                bundle.tokenizer, user_suffix=env.late_query_suffix, signal_text=None
-                            )
-                            s_ids_l.append(s_ids)
-                        if use_batched_decode:
-                            q_res_l = batched_fork_and_generate_s20_strict(
-                                bundle.model,
-                                bundle.tokenizer,
-                                parent,
-                                queries=qs,
-                                suffix_ids_list=s_ids_l,
-                                device=bundle.device,
-                                dtype=bundle.dtype,
-                                verify_parent_immutable=verify_parent_immutable,
-                            )
-                        else:
+                    if norm_mode == "SERIAL_NO_CACHE":
+                        if not st_sealed.verify_seal():
+                            raise RuntimeError(f"Tampered sealed v2 table for {st_sealed.frontend_name}")
+                        if qs:
                             q_res_l = [
-                                fork_and_generate_s20_strict(
+                                _serial_no_cache_generate_s20_strict(
+                                    bundle,
+                                    st_sealed,
+                                    q,
+                                    gate_mode=gate_mode,
+                                )
+                                for q in qs
+                            ]
+                            for rc in q_res_l:
+                                n_qs += 1
+                                if bool(rc["legal"]):
+                                    n_leg += 1
+                                if not bool(rc["strict_correct"]):
+                                    root_ok = False
+                                sf = rc.get("sum_fields")
+                                if sf is not None:
+                                    if not (bool(sf.get("r_ok")) and bool(sf.get("L_ok"))):
+                                        rl_ok = False
+                                elif not bool(rc["strict_correct"]):
+                                    rl_ok = False
+                                if not bool(rc.get("parent_cache_intact", True)):
+                                    root_intact = False
+                                    fe_intact[fn] = False
+                                    all_intact = False
+                    else:
+                        parent = _prefill_sealed_v2(bundle, st_sealed, gate_mode=gate_mode)
+                        inner_d0 = keyed_128bit_cache_digest(
+                            parent.cache,
+                            token_cursor=parent.parent_seq_len,
+                            gate_latched=parent.gate_latched,
+                        )
+                        if qs:
+                            s_ids_l = []
+                            for q in qs:
+                                env = attach_late_query_v2(st_sealed, q.user_suffix)
+                                _, _, s_ids = render_s20_chat_segments(
+                                    bundle.tokenizer, user_suffix=env.late_query_suffix, signal_text=None
+                                )
+                                s_ids_l.append(s_ids)
+                            if eff_use_batched:
+                                q_res_l = batched_fork_and_generate_s20_strict(
                                     bundle.model,
                                     bundle.tokenizer,
                                     parent,
-                                    query=q,
-                                    suffix_ids=s_ids,
+                                    queries=qs,
+                                    suffix_ids_list=s_ids_l,
                                     device=bundle.device,
                                     dtype=bundle.dtype,
                                     verify_parent_immutable=verify_parent_immutable,
                                 )
-                                for q, s_ids in zip(qs, s_ids_l)
-                            ]
-                        for rc in q_res_l:
-                            n_qs += 1
-                            if bool(rc["legal"]):
-                                n_leg += 1
-                            if not bool(rc["strict_correct"]):
-                                root_ok = False
-                            sf = rc.get("sum_fields")
-                            if sf is not None:
-                                if not (bool(sf.get("r_ok")) and bool(sf.get("L_ok"))):
+                            else:
+                                q_res_l = [
+                                    fork_and_generate_s20_strict(
+                                        bundle.model,
+                                        bundle.tokenizer,
+                                        parent,
+                                        query=q,
+                                        suffix_ids=s_ids,
+                                        device=bundle.device,
+                                        dtype=bundle.dtype,
+                                        verify_parent_immutable=verify_parent_immutable,
+                                    )
+                                    for q, s_ids in zip(qs, s_ids_l)
+                                ]
+                            for rc in q_res_l:
+                                n_qs += 1
+                                if bool(rc["legal"]):
+                                    n_leg += 1
+                                if not bool(rc["strict_correct"]):
+                                    root_ok = False
+                                sf = rc.get("sum_fields")
+                                if sf is not None:
+                                    if not (bool(sf.get("r_ok")) and bool(sf.get("L_ok"))):
+                                        rl_ok = False
+                                elif not bool(rc["strict_correct"]):
                                     rl_ok = False
-                            elif not bool(rc["strict_correct"]):
-                                rl_ok = False
-                    inner_d1 = keyed_128bit_cache_digest(
-                        parent.cache,
-                        token_cursor=parent.parent_seq_len,
-                        gate_latched=parent.gate_latched,
-                    )
-                    inner_digests_checked += 1
-                    if inner_d0 != inner_d1 or not bool(verify_parent_intact(parent)):
-                        root_intact = False
-                        fe_intact[fn] = False
-                        all_intact = False
+                        inner_d1 = keyed_128bit_cache_digest(
+                            parent.cache,
+                            token_cursor=parent.parent_seq_len,
+                            gate_latched=parent.gate_latched,
+                        )
+                        inner_digests_checked += 1
+                        if inner_d0 != inner_d1 or not bool(verify_parent_intact(parent)):
+                            root_intact = False
+                            fe_intact[fn] = False
+                            all_intact = False
 
                 mean_ms = float(np.mean(r_ms_list)) if r_ms_list else 0.0
                 fe_root_ok[fn].append(root_ok)
@@ -1336,7 +1750,8 @@ def _evaluate_paired_condition_v2(
                 codec_name=codec_name,
                 codec_renderer=codec_renderer,
                 verify_parent_immutable=verify_parent_immutable,
-                use_batched_decode=use_batched_decode,
+                use_batched_decode=eff_use_batched,
+                execution_mode_locked=norm_mode,
             )
 
     pooled_metrics = {
@@ -1364,6 +1779,10 @@ def _evaluate_paired_condition_v2(
 
     return {
         "condition_name": condition_name,
+        "execution_mode_locked": norm_mode,
+        "execution_mode_executed": norm_mode,
+        "used_cached_batched_path": (norm_mode == "BATCHED_CACHED"),
+        "used_serial_no_cache_path": (norm_mode == "SERIAL_NO_CACHE"),
         "panels": per_panel,
         "pooled": {"frontends": pooled_metrics, "paired": pooled_paired},
         "controls": controls_out,
@@ -1392,20 +1811,72 @@ def run_frozen_host_paired_eval_v2(
     include_controls: bool = True,
     verify_parent_immutable: bool = True,
     use_batched_decode: bool = True,
+    execution_mode_locked: str | None = None,
     codec_name: str = "legacy_352",
     codec_renderer: CodecRendererFn | None = None,
+    expected_tokenizer_binding: Mapping[str, Any] | None = None,
+    preloaded_bundle: S20HostBundle | None = None,
     jsonl_stream: str | Path | None = None,
     resume: bool = False,
     _override_degraded_roots: Mapping[Panel1BTNameV2, list[PairedPhysicalRoot1BTV2]] | None = None,
 ) -> dict[str, Any]:
     """Execute fail-closed Stage 22B v2 paired Clean vs Degraded frozen-host evaluation."""
     t0 = time.monotonic()
-    bundle, gate_mode, lora_info = load_frozen_host_with_optional_lora(
-        lora_ckpt=lora_ckpt,
-        device=device,
-        dtype_str=dtype_str,
-        mock=mock,
+    norm_mode = _normalize_eval_execution_mode(
+        execution_mode_locked,
+        use_batched_decode=use_batched_decode,
     )
+    eff_use_batched = False if norm_mode == "SERIAL_NO_CACHE" else bool(use_batched_decode)
+
+    if preloaded_bundle is not None:
+        if bool(preloaded_bundle.is_mock) != bool(mock):
+            raise RuntimeError(
+                f"preloaded_bundle.is_mock={preloaded_bundle.is_mock!r} mismatches mock={mock!r}"
+            )
+        bundle = preloaded_bundle
+        n_trainable = sum(int(p.numel()) for p in bundle.model.parameters() if p.requires_grad)
+        if n_trainable != 0:
+            raise RuntimeError(
+                f"preloaded_bundle must be frozen (0 trainable params), got {n_trainable}"
+            )
+        has_lora = any(
+            name.endswith(".lora_B") or name.endswith(".lora_A")
+            for name, _ in bundle.model.named_parameters()
+        )
+        gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched" if has_lora else "frozen"
+        lora_info: dict[str, Any] = {
+            "lora_loaded": bool(has_lora),
+            "lora_ckpt_name": (Path(lora_ckpt).name if lora_ckpt is not None else None),
+            "lora_sha256": None,
+            "trainable_params_after_freeze": int(n_trainable),
+            "preloaded_bundle_reused": True,
+        }
+    else:
+        bundle, gate_mode, lora_info = load_frozen_host_with_optional_lora(
+            lora_ckpt=lora_ckpt,
+            device=device,
+            dtype_str=dtype_str,
+            mock=mock,
+        )
+
+    # Dot #61 Item 3: verify the ACTUAL runtime loaded bundle.tokenizer BEFORE any evaluation!
+    if expected_tokenizer_binding is not None:
+        tok_bind_audit = verify_runtime_bundle_tokenizer_binding(
+            bundle.tokenizer,
+            expected_binding=expected_tokenizer_binding,
+            codec_name=codec_name,
+            codec_renderer=codec_renderer,
+            require_file_sha256=(not mock),
+        )
+    else:
+        tok_bind_audit = {
+            "checked": False,
+            "verified": False,
+            "reason": "no_expected_tokenizer_binding_provided",
+            "codec_name": str(codec_name),
+            "runtime_tokenizer_id": int(id(bundle.tokenizer)),
+        }
+
     tok_audit = verify_tokenizer_s20_contract(bundle.tokenizer, expect_qwen_352=(not mock))
     weights_sha_start = hash_frozen_model_weights_sha256(bundle.model)
 
@@ -1439,11 +1910,12 @@ def run_frozen_host_paired_eval_v2(
         ctrl_n=eff_ctrl_n,
         include_controls=include_controls,
         verify_parent_immutable=verify_parent_immutable,
-        use_batched_decode=use_batched_decode,
+        use_batched_decode=eff_use_batched,
         codec_name=codec_name,
         codec_renderer=codec_renderer,
         resume_cache=resume_cache,
         jsonl_path=jsonl_path,
+        execution_mode_locked=norm_mode,
     )
     deg_res = _evaluate_paired_condition_v2(
         bundle,
@@ -1455,11 +1927,12 @@ def run_frozen_host_paired_eval_v2(
         ctrl_n=eff_ctrl_n,
         include_controls=include_controls,
         verify_parent_immutable=verify_parent_immutable,
-        use_batched_decode=use_batched_decode,
+        use_batched_decode=eff_use_batched,
         codec_name=codec_name,
         codec_renderer=codec_renderer,
         resume_cache=resume_cache,
         jsonl_path=jsonl_path,
+        execution_mode_locked=norm_mode,
     )
 
     weights_sha_end = hash_frozen_model_weights_sha256(bundle.model)
@@ -1540,7 +2013,12 @@ def run_frozen_host_paired_eval_v2(
         "codec_name": codec_name,
         "is_mock": bool(mock),
         "verify_parent_immutable": bool(verify_parent_immutable),
-        "use_batched_repeat_interleave": bool(use_batched_decode),
+        "use_batched_repeat_interleave": bool(eff_use_batched),
+        "execution_mode_locked": norm_mode,
+        "execution_mode_executed": norm_mode,
+        "used_cached_batched_path": (norm_mode == "BATCHED_CACHED"),
+        "used_serial_no_cache_path": (norm_mode == "SERIAL_NO_CACHE"),
+        "q1_execution_mode_honored": True,
         "ctrl_n_requested": int(eff_ctrl_n),
         "n_roots_per_panel": int(n_roots),
         "host": {
@@ -1557,6 +2035,7 @@ def run_frozen_host_paired_eval_v2(
         },
         "tokenizer_contract_passed": bool(tok_audit["passed"]),
         "signal_table_token_len": int(tok_audit["signal_table_token_len"]),
+        "runtime_tokenizer_binding_audit": tok_bind_audit,
         "frontends": list(frontends),
         "panels": list(panels),
         "clean": clean_res,
@@ -1792,6 +2271,7 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     max_roots_per_subpanel: int | None = None,
     verify_parent_immutable: bool = True,
     execution_mode_locked: str = "BATCHED_CACHED",
+    expected_tokenizer_binding: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Evaluate `1B-T-HOL` A-D on a real frozen host, strictly separating fixture vs host readout.
 
@@ -1832,6 +2312,23 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         raise ValueError(f"max_roots_per_subpanel must be >= 1, got {max_roots_per_subpanel}")
 
     t0 = time.monotonic()
+    # Dot #61 Item 3: verify the ACTUAL runtime bundle.tokenizer BEFORE evaluating any HOL root!
+    if expected_tokenizer_binding is not None:
+        tok_bind_audit = verify_runtime_bundle_tokenizer_binding(
+            bundle.tokenizer,
+            expected_binding=expected_tokenizer_binding,
+            codec_name=codec_name,
+            codec_renderer=codec_renderer,
+            require_file_sha256=(not bool(bundle.is_mock)),
+        )
+    else:
+        tok_bind_audit = {
+            "checked": False,
+            "verified": False,
+            "reason": "no_expected_tokenizer_binding_provided",
+            "codec_name": str(codec_name),
+            "runtime_tokenizer_id": int(id(bundle.tokenizer)),
+        }
     weights_sha_start = hash_frozen_model_weights_sha256(bundle.model)
     m_complete = (~torch.eye(4, dtype=torch.bool)).unsqueeze(0)
     fe = PromptBlindPhysicalFrontend1BTV2()
@@ -2442,6 +2939,7 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "dtype": str(bundle.dtype),
         "gate_mode": str(gate_mode),
         "codec_name": str(codec_name),
+        "runtime_tokenizer_binding_audit": tok_bind_audit,
         "frozen_weights_sha256": weights_sha_start,
         "frozen_weights_sha256_end": weights_sha_end,
         "frozen_weights_immutable": bool(weights_immutable),

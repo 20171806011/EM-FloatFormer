@@ -63,6 +63,7 @@ from research.stage22_phys_1b_v2 import (
     STAGE22_1B_V2_Q4_CALIB_SPLIT,
     STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
     verify_disjoint_physical_root_splits as verify_disjoint_from_pkg,
+    verify_runtime_bundle_tokenizer_binding as verify_tok_binding_from_pkg,
 )
 from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
     STAGE22_1B_V2_BLIND64_RESERVED_SPLIT as EVAL_BLIND64_RESERVED_SPLIT,
@@ -84,6 +85,7 @@ from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
     paired_root_clustered_bootstrap,
     run_frozen_host_paired_eval_v2,
     verify_disjoint_physical_root_splits as verify_disjoint_from_eval,
+    verify_runtime_bundle_tokenizer_binding,
 )
 from research.stage22_phys_1b_v2.frontend_1bt_v2 import (
     DeprecatedDerotatorError,
@@ -1067,6 +1069,360 @@ class TestDot60DisjointSplitsAndSerialHOL(unittest.TestCase):
                     verify_parent_immutable=True,
                     execution_mode_locked=bad_mode,  # type: ignore[arg-type]
                 )
+
+
+class TestDot61SerialAllAndRuntimeTokenizerBinding(unittest.TestCase):
+    def setUp(self) -> None:
+        torch.set_num_threads(1)
+
+    def test_integrated_serial_no_cache_spies_primary_controls_and_hol(self) -> None:
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+        hol_suite = build_1bt_hol_suite(n_roots_abc=2, n_roots_d=2)
+
+        fwd_calls = 0
+        orig_forward = bundle.model.forward
+
+        def _spy_forward(*args, **kwargs):
+            nonlocal fwd_calls
+            fwd_calls += 1
+            self.assertIs(kwargs.get("use_cache"), False)
+            self.assertNotIn("past_key_values", kwargs)
+            self.assertNotIn("cache", kwargs)
+            if kwargs.get("inputs_embeds") is not None:
+                self.assertEqual(int(kwargs["inputs_embeds"].shape[0]), 1)
+            return orig_forward(*args, **kwargs)
+
+        with (
+            mock.patch.object(bundle.model, "forward", side_effect=_spy_forward),
+            mock.patch(
+                "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2._prefill_sealed_v2",
+                wraps=_prefill_sealed_v2,
+            ) as spy_prefill,
+            mock.patch(
+                "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2.fork_and_generate_s20_strict",
+                wraps=fork_and_generate_s20_strict,
+            ) as spy_fork,
+            mock.patch(
+                "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2.batched_fork_and_generate_s20_strict",
+                wraps=batched_fork_and_generate_s20_strict,
+            ) as spy_batched,
+            mock.patch(
+                "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2._serial_no_cache_generate_s20_strict",
+                wraps=_serial_no_cache_generate_s20_strict,
+            ) as spy_serial,
+        ):
+            res = run_frozen_host_paired_eval_v2(
+                mock=True,
+                device="cpu",
+                dtype_str="float32",
+                n_roots=2,
+                ctrl_n=2,
+                panels=("B2_COMP", "B2_NONDEG64"),
+                frontends=("T_EM2", "T_EDGE", "T_B0_PHYS"),
+                base_split=STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
+                include_controls=True,
+                verify_parent_immutable=True,
+                use_batched_decode=True,
+                execution_mode_locked="SERIAL_NO_CACHE",
+                preloaded_bundle=bundle,
+            )
+            hol_res = evaluate_1bt_hol_on_frozen_host_v2(
+                bundle,
+                hol_suite,
+                codec_name="base352",
+                gate_mode="frozen",
+                max_roots_per_subpanel=None,
+                verify_parent_immutable=True,
+                execution_mode_locked="SERIAL_NO_CACHE",
+            )
+
+        # ALL THREE cached paths MUST have call_count == 0 across primary, controls, AND HOL!
+        self.assertEqual(spy_prefill.call_count, 0)
+        self.assertEqual(spy_fork.call_count, 0)
+        self.assertEqual(spy_batched.call_count, 0)
+        self.assertGreater(spy_serial.call_count, 0)
+        self.assertGreater(fwd_calls, 0)
+
+        assert_all_finite(res, "dot61_serial_primary_controls")
+        self.assertEqual(res["execution_mode_locked"], "SERIAL_NO_CACHE")
+        self.assertEqual(res["execution_mode_executed"], "SERIAL_NO_CACHE")
+        self.assertFalse(res["used_cached_batched_path"])
+        self.assertTrue(res["used_serial_no_cache_path"])
+        self.assertFalse(res["use_batched_repeat_interleave"])
+        self.assertTrue(res["q1_execution_mode_honored"])
+        self.assertTrue(res["host"]["preloaded_bundle_reused"])
+        self.assertEqual(res["clean"]["inner_loop_keyed_128b_digests_checked"], 0)
+        self.assertEqual(res["degraded"]["inner_loop_keyed_128b_digests_checked"], 0)
+        self.assertTrue(res["controls_passed"])
+        self.assertTrue(res["integrity_passed"])
+        self.assertTrue(res["passed"])
+        for cond in ("clean", "degraded"):
+            self.assertEqual(res[cond]["execution_mode_locked"], "SERIAL_NO_CACHE")
+            self.assertEqual(res[cond]["execution_mode_executed"], "SERIAL_NO_CACHE")
+            self.assertFalse(res[cond]["used_cached_batched_path"])
+            self.assertTrue(res[cond]["used_serial_no_cache_path"])
+            for cm in ("power_68", "null_68", "text_struct", "power_ood_perturb"):
+                cm_row = res[cond]["controls"]["B2_NONDEG64"]["controls"][cm]["T_EM2"]
+                self.assertEqual(cm_row["n_roots_checked"], 2)
+                self.assertEqual(cm_row["any_false_admission_or_leak_roots"], 0)
+                self.assertEqual(len(cm_row["root_events"]), 2)
+                self.assertTrue(cm_row["passed"])
+
+        self.assertEqual(hol_res["execution_mode_locked"], "SERIAL_NO_CACHE")
+        self.assertTrue(hol_res["used_serial_no_cache_path"])
+        self.assertFalse(hol_res["used_cached_batched_path"])
+        self.assertTrue(hol_res["passed"])
+
+        # Alias SERIAL_B1_UNCACHED -> SERIAL_NO_CACHE (forcing use_batched_decode=False)
+        # AND execution_mode_locked=None with use_batched_decode=False -> SERIAL_NO_CACHE
+        for req_mode, req_batched in (("SERIAL_B1_UNCACHED", True), (None, False)):
+            with (
+                mock.patch(
+                    "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2._prefill_sealed_v2",
+                    wraps=_prefill_sealed_v2,
+                ) as sp_p,
+                mock.patch(
+                    "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2.fork_and_generate_s20_strict",
+                    wraps=fork_and_generate_s20_strict,
+                ) as sp_f,
+                mock.patch(
+                    "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2.batched_fork_and_generate_s20_strict",
+                    wraps=batched_fork_and_generate_s20_strict,
+                ) as sp_b,
+            ):
+                r_alias = run_frozen_host_paired_eval_v2(
+                    mock=True,
+                    device="cpu",
+                    dtype_str="float32",
+                    n_roots=1,
+                    ctrl_n=1,
+                    panels=("B2_COMP",),
+                    frontends=("T_EM2",),
+                    base_split=STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
+                    include_controls=True,
+                    use_batched_decode=req_batched,
+                    execution_mode_locked=req_mode,
+                    preloaded_bundle=bundle,
+                )
+            self.assertEqual(sp_p.call_count, 0)
+            self.assertEqual(sp_f.call_count, 0)
+            self.assertEqual(sp_b.call_count, 0)
+            self.assertEqual(r_alias["execution_mode_locked"], "SERIAL_NO_CACHE")
+            self.assertEqual(r_alias["execution_mode_executed"], "SERIAL_NO_CACHE")
+            self.assertFalse(r_alias["used_cached_batched_path"])
+            self.assertTrue(r_alias["used_serial_no_cache_path"])
+            self.assertFalse(r_alias["use_batched_repeat_interleave"])
+            self.assertTrue(r_alias["q1_execution_mode_honored"])
+
+        # Invalid execution_mode_locked MUST fail closed before loading bundle
+        with mock.patch(
+            "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2.load_frozen_host_with_optional_lora"
+        ) as spy_load:
+            for bad_mode in ("UNKNOWN_MODE", "", 42):
+                with self.assertRaises(ValueError):
+                    run_frozen_host_paired_eval_v2(
+                        mock=True,
+                        device="cpu",
+                        dtype_str="float32",
+                        execution_mode_locked=bad_mode,  # type: ignore[arg-type]
+                    )
+            self.assertEqual(spy_load.call_count, 0)
+
+    def test_runtime_bundle_tokenizer_binding_matches_waveb_and_fails_closed(self) -> None:
+        import hashlib
+        from research.stage22_codecs_v2.codecs_signed_s22r2 import PromptBlindCodecRenderHook
+        from research.stage22_waveb_glue.waveb_q0_q5_pipeline import _extract_tokenizer_binding_metadata
+
+        self.assertIs(verify_tok_binding_from_pkg, verify_runtime_bundle_tokenizer_binding)
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+        hol_suite = build_1bt_hol_suite(n_roots_abc=2, n_roots_d=2)
+        hook = PromptBlindCodecRenderHook("base352", target="1B-T", allow_disqualified_negctrl=False)
+
+        with tempfile.TemporaryDirectory() as td:
+            tok_json = Path(td) / "tokenizer.json"
+            tok_json.write_bytes(b'{"version":"1.0","mock":"good"}\n')
+            good_sha = hashlib.sha256(tok_json.read_bytes()).hexdigest()
+            bundle.tokenizer.name_or_path = td
+
+            waveb_bind = _extract_tokenizer_binding_metadata(
+                bundle.tokenizer,
+                {"tokenizer_json_sha256": good_sha},
+                "base352",
+            )
+            audit = verify_runtime_bundle_tokenizer_binding(
+                bundle.tokenizer,
+                expected_binding=waveb_bind,
+                codec_name="base352",
+                codec_renderer=hook.spec.encode_state,
+                require_file_sha256=True,
+            )
+            self.assertTrue(audit["checked"])
+            self.assertTrue(audit["verified"])
+            self.assertEqual(audit["codec_splice_sha256"], waveb_bind["codec_splice_sha256"])
+            self.assertEqual(audit["tokenizer_json_sha256"], good_sha)
+            self.assertEqual(audit["tokenizer_json_sha256_source"], "file")
+            self.assertTrue(audit["tokenizer_json_sha256_verified"])
+            self.assertTrue(audit["vocab_size_verified"])
+            self.assertTrue(audit["eos_token_id_verified"])
+            self.assertTrue(audit["codec_splice_sha256_verified"])
+
+            # Valid binding passes in BOTH paired evaluator and HOL evaluator
+            ok_eval = run_frozen_host_paired_eval_v2(
+                mock=True,
+                device="cpu",
+                dtype_str="float32",
+                n_roots=1,
+                ctrl_n=1,
+                panels=("B2_COMP",),
+                frontends=("T_EM2",),
+                base_split=STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
+                include_controls=False,
+                execution_mode_locked="SERIAL_NO_CACHE",
+                codec_name="base352",
+                codec_renderer=hook.spec.encode_state,
+                expected_tokenizer_binding={
+                    **waveb_bind,
+                    "expected_tokenizer_id": id(bundle.tokenizer),
+                    "require_runtime_tokenizer_file_sha256": True,
+                },
+                preloaded_bundle=bundle,
+            )
+            self.assertTrue(ok_eval["runtime_tokenizer_binding_audit"]["verified"])
+            ok_hol = evaluate_1bt_hol_on_frozen_host_v2(
+                bundle,
+                hol_suite,
+                codec_name="base352",
+                codec_renderer=hook.spec.encode_state,
+                gate_mode="frozen",
+                execution_mode_locked="SERIAL_NO_CACHE",
+                expected_tokenizer_binding={
+                    **waveb_bind,
+                    "expected_tokenizer_id": id(bundle.tokenizer),
+                    "require_runtime_tokenizer_file_sha256": True,
+                },
+            )
+            self.assertTrue(ok_hol["runtime_tokenizer_binding_audit"]["verified"])
+
+            # Helper to assert failure BEFORE any panel build, prefill, or decode call
+            def _assert_both_fail_before_eval(
+                target_bundle,
+                bad_binding,
+                regex: str,
+                renderer=hook.spec.encode_state,
+            ) -> None:
+                with (
+                    mock.patch(
+                        "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2.build_shared_panels_for_cell_v2"
+                    ) as spy_panels,
+                    mock.patch(
+                        "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2._prefill_sealed_v2"
+                    ) as spy_prefill,
+                    mock.patch(
+                        "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2._serial_no_cache_generate_s20_strict"
+                    ) as spy_serial,
+                    mock.patch(
+                        "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2._run_single_sealed_host_eval"
+                    ) as spy_hol_eval,
+                ):
+                    with self.assertRaisesRegex(RuntimeError, regex):
+                        run_frozen_host_paired_eval_v2(
+                            mock=True,
+                            device="cpu",
+                            dtype_str="float32",
+                            n_roots=1,
+                            ctrl_n=1,
+                            panels=("B2_COMP",),
+                            frontends=("T_EM2",),
+                            base_split=STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
+                            include_controls=True,
+                            execution_mode_locked="SERIAL_NO_CACHE",
+                            codec_name="base352",
+                            codec_renderer=renderer,
+                            expected_tokenizer_binding=bad_binding,
+                            preloaded_bundle=target_bundle,
+                        )
+                    with self.assertRaisesRegex(RuntimeError, regex):
+                        evaluate_1bt_hol_on_frozen_host_v2(
+                            target_bundle,
+                            hol_suite,
+                            codec_name="base352",
+                            codec_renderer=renderer,
+                            gate_mode="frozen",
+                            execution_mode_locked="SERIAL_NO_CACHE",
+                            expected_tokenizer_binding=bad_binding,
+                        )
+                    self.assertEqual(spy_panels.call_count, 0)
+                    self.assertEqual(spy_prefill.call_count, 0)
+                    self.assertEqual(spy_serial.call_count, 0)
+                    self.assertEqual(spy_hol_eval.call_count, 0)
+
+            # 1) Runtime vocab_size mismatch
+            b_vocab = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+            b_vocab.tokenizer.name_or_path = td
+            b_vocab.tokenizer.vocab_size = 512
+            _assert_both_fail_before_eval(b_vocab, waveb_bind, "tokenizer_vocab_size")
+
+            # 2) Runtime eos_token_id mismatch
+            b_eos = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+            b_eos.tokenizer.name_or_path = td
+            b_eos.tokenizer.eos_token_id = 99
+            _assert_both_fail_before_eval(b_eos, waveb_bind, "tokenizer_eos_token_id")
+
+            # 3) Runtime codec_splice_sha256 mismatch (changed renderer output)
+            _assert_both_fail_before_eval(
+                bundle,
+                waveb_bind,
+                "codec_splice_sha256",
+                renderer=lambda st: "DRIFT::" + hook.spec.encode_state(st),
+            )
+
+            # 4) Runtime tokenizer_json_sha256 mismatch via real file on disk
+            bad_dir = Path(td) / "bad_tok"
+            bad_dir.mkdir()
+            (bad_dir / "tokenizer.json").write_bytes(b'{"version":"1.0","mock":"tampered"}\n')
+            b_file = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+            b_file.tokenizer.name_or_path = str(bad_dir)
+            _assert_both_fail_before_eval(b_file, waveb_bind, "tokenizer_json_sha256")
+
+            # 5) Runtime tokenizer_json_sha256 mismatch via attribute (no file)
+            b_attr = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+            b_attr.tokenizer.tokenizer_json_sha256 = "0" * 64
+            _assert_both_fail_before_eval(b_attr, waveb_bind, "tokenizer_json_sha256")
+
+            # 6) Unverifiable file SHA-256 when require_runtime_tokenizer_file_sha256=True
+            b_no_file = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+            _assert_both_fail_before_eval(
+                b_no_file,
+                {**waveb_bind, "require_runtime_tokenizer_file_sha256": True},
+                "tokenizer[.]json",
+            )
+
+            # 7) expected_tokenizer_id mismatch (different runtime tokenizer object)
+            b_other = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+            b_other.tokenizer.name_or_path = td
+            _assert_both_fail_before_eval(
+                b_other,
+                {**waveb_bind, "expected_tokenizer_id": id(bundle.tokenizer)},
+                "expected_tokenizer_id",
+            )
+
+            # 8) Internal file vs attribute SHA-256 inconsistency
+            b_incons = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+            b_incons.tokenizer.name_or_path = td
+            b_incons.tokenizer.tokenizer_json_sha256 = "f" * 64
+            _assert_both_fail_before_eval(b_incons, waveb_bind, "internal inconsistency")
+
+            # 9) Strict/live mode requires vocab_size, codec_splice_sha256, and tokenizer_json_sha256
+            for missing_key in ("tokenizer_vocab_size", "codec_splice_sha256", "tokenizer_json_sha256"):
+                partial = {k: v for k, v in waveb_bind.items() if k != missing_key}
+                with self.assertRaisesRegex(RuntimeError, missing_key):
+                    verify_runtime_bundle_tokenizer_binding(
+                        bundle.tokenizer,
+                        expected_binding=partial,
+                        codec_name="base352",
+                        codec_renderer=hook.spec.encode_state,
+                        require_file_sha256=True,
+                    )
 
 
 class TestPackageHygiene(unittest.TestCase):

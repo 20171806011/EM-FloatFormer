@@ -123,6 +123,7 @@ __all__ = [
     "STAGE22_1B_V2_SPEC_ID",
     "STAGE22_1B_V2_TABLE_TOKEN_LEN",
     "verify_disjoint_physical_root_splits",
+    "verify_runtime_bundle_tokenizer_binding",
 ]
 
 
@@ -131,4 +132,8 @@ def __getattr__(name: str):
         from .panels_1bt_hol import verify_disjoint_physical_root_splits
 
         return verify_disjoint_physical_root_splits
+    if name == "verify_runtime_bundle_tokenizer_binding":
+        from .eval_1bt_frozen_host_v2 import verify_runtime_bundle_tokenizer_binding
+
+        return verify_runtime_bundle_tokenizer_binding
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
