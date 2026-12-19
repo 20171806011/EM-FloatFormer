@@ -1,0 +1,553 @@
+"""Comprehensive CPU unittest suite for Stage 22B v2 (`research/stage22_phys_1b_v2`).
+
+Uses `torch.set_num_threads(1)` so all tests execute rapidly on CPU.
+Covers:
+1. Ruling H1 4-part SNR-normalized GLRT MF admission gate (`0/5/10/20 dB` accept,
+   low-contrast warning, Witness H / Witness C / `1.15*pi` reject).
+2. `Q4` deprecation guard and `T_B0_PHYS_CAL` 0 dB localization recovery.
+3. Frozen `EM2 alpha = 0.65` with raw-`G0` vs post-`EM2 G2` holonomy defect readout
+   (`1.4142 -> 0.3513` contraction honesty).
+4. Co-primary frontends, Row 0 `RuleHost` (`100%` on `T_ORACLE`), prompt-blind isolation,
+   and decoupled `canonical_table_sha256` vs `rendered_prompt_sha256`.
+5. `1B-T-HOL` 4-subpanel double dissociation (A/B/C/D numerical invariants).
+6. Shared `base_split = "s22_1bt_pub128_v1"` pairing (`swapped root_id -> AssertionError`),
+   `n_four_distinct_q == 1`, `C3` triangle-cut audit, `POWER_OOD_PERTURB`.
+7. Statistical engine (exact 1s McNemar, Clopper-Pearson `0/64, 0/128, 0/256`, Holm `K=2`,
+   10,000-resample paired root-clustered bootstrap).
+8. Keyed 128-bit SplitMix/SipHash digest (non-XOR check), `repeat_interleave.contiguous()`
+   batched decode parity, `ctrl_hit > 0 -> FAIL_CONTROLS`, and `--mock` E2E evaluator with
+   `--resume --jsonl-stream`.
+9. Package hygiene (pure LF, UTF-8 no BOM, zero host paths/usernames/emails).
+"""
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+
+import json
+import math
+from pathlib import Path
+import re
+import tempfile
+import unittest
+
+import numpy as np
+import torch
+
+torch.set_num_threads(1)
+
+from research.stage20_pairformer_cpu.data_s20c import (
+    BURST_LEN,
+    centered_tau,
+    derive_rng,
+    sample_unit_qpsk_pilot,
+)
+from research.stage20_pairformer_cpu.run_stage20c import assert_all_finite
+from research.stage20_rcg_rnd.data_s20 import QuantizedOperatorState, render_s20_struct_table
+from research.stage20_rcg_rnd.lora_cache_s20 import (
+    build_mock_host_bundle,
+    fork_and_generate_s20_strict,
+    render_s20_chat_segments,
+    verify_parent_intact,
+)
+
+from research.stage22_phys_1b_v2 import (
+    ALL_FRONTENDS_V2,
+    COPRIMARY_FRONTENDS_V2,
+    EM2_ALPHA_FROZEN_V2,
+    STAGE22_1B_V2_BASE_SPLIT,
+    STAGE22_1B_V2_DOMAIN_PREFIX,
+)
+from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
+    _prefill_sealed_v2,
+    assert_paired_roots_match,
+    batched_fork_and_generate_s20_strict,
+    clopper_pearson_zero_upper_1s,
+    evaluate_control_summary_verdict,
+    exact_mcnemar_1s_greater,
+    holm_bonferroni_stepdown,
+    keyed_128bit_cache_digest,
+    paired_root_clustered_bootstrap,
+    run_frozen_host_paired_eval_v2,
+)
+from research.stage22_phys_1b_v2.frontend_1bt_v2 import (
+    DeprecatedDerotatorError,
+    NonDeployableOracleError,
+    OracleDiagnosticMetadata,
+    PermittedPhysicalMetadataV2,
+    PromptBlindIsolationError,
+    PromptBlindPhysicalFrontend1BTV2,
+    assert_prompt_blind_invariance_v2,
+    audit_holonomy_defect_raw_vs_em2,
+    evaluate_pair_glrt_admission,
+    expected_single_tone_r2,
+    extract_all_frontends_shared_pass_v2,
+    run_derotator_v2,
+    solve_sealed_table_rule_host,
+    theoretical_em2_contraction_factor,
+)
+from research.stage22_phys_1b_v2.panels_1bt_hol import (
+    ALL_PANELS_1BT_V2,
+    apply_c3_triangle_cut_mask,
+    apply_power_ood_perturb,
+    build_1bt_hol_suite,
+    build_shared_panels_for_cell_v2,
+)
+
+PKG_ROOT = Path(__file__).resolve().parents[1]
+
+
+class TestGLRTGateQ4AndHolonomyDefect(unittest.TestCase):
+    def setUp(self) -> None:
+        torch.set_num_threads(1)
+
+    def test_h1_glrt_accepts_valid_0_and_5_db_bursts(self) -> None:
+        fe = PromptBlindPhysicalFrontend1BTV2()
+        for snr_db, exp_r2 in ((0.0, 0.25), (5.0, 0.577)):
+            roots = build_shared_panels_for_cell_v2(
+                4.0, snr_db, n_roots=8, panels=("B2_NONDEG64",), verify_oracle=True
+            )["B2_NONDEG64"]
+            for r in roots:
+                st = fe.extract_and_seal(
+                    r.pages_i16["CLEAN"],
+                    PermittedPhysicalMetadataV2(
+                        frontend_name="T_EM2",
+                        mode="full",
+                        pilot_template=r.pilot_template,
+                    ),
+                )
+                glrt = st.diagnostics["glrt_admission"]
+                self.assertEqual(glrt["edges_checked"], 6)
+                self.assertEqual(glrt["cfo_rejected_edges"], 0)
+                self.assertEqual(glrt["edges_admitted"], 6)
+                # Expected analytical R^2 is 0.250 @ 0 dB and 0.577 @ 5 dB (why raw R^2>=0.70 fails!)
+                self.assertAlmostEqual(expected_single_tone_r2(10.0 ** (-snr_db / 10.0)), exp_r2, delta=0.005)
+                self.assertLess(glrt["min_raw_r2_diag"], 0.70)
+                self.assertLessEqual(glrt["max_glrt_sec_peak"], glrt["glrt_threshold"])
+
+    def test_h1_glrt_contrast_warning_and_reject(self) -> None:
+        tau = centered_tau(BURST_LEN)
+        rng = derive_rng("unit_glrt_b", "SYNTH", 0, "p", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        pilot = sample_unit_qpsk_pilot(rng, BURST_LEN)
+        c_seq = np.exp(1j * 0.01 * tau)
+        # 0.12 -> admitted WITH low_contrast_lt_0p15 warning
+        d_warn = evaluate_pair_glrt_admission(
+            c_seq,
+            nu_hat=0.01,
+            mf_b=0.12,
+            q_branch=1,
+            sigma2_hat=0.01,
+            pilot_template=pilot,
+        )
+        self.assertTrue(d_warn.admitted)
+        self.assertTrue(d_warn.low_contrast_lt_0p15)
+        # 0.08 -> fail-closed rejected
+        d_rej = evaluate_pair_glrt_admission(
+            c_seq,
+            nu_hat=0.01,
+            mf_b=0.08,
+            q_branch=1,
+            sigma2_hat=0.01,
+            pilot_template=pilot,
+        )
+        self.assertFalse(d_rej.admitted)
+        self.assertIn("MF_CONTRAST_LT_0P10", d_rej.reject_reasons)
+
+    def test_q4_deprecated_to_diagnostic_only(self) -> None:
+        pooled = torch.ones((1, 4, BURST_LEN), dtype=torch.complex128)
+        sv = np.ones((1, 4), dtype=bool)
+        with self.assertRaises(DeprecatedDerotatorError):
+            run_derotator_v2("Q4", pooled, sv)
+        res = run_derotator_v2("Q4", pooled, sv, allow_deprecated_q4_diagnostic=True)
+        self.assertEqual(res.name, "Q4")
+
+    def test_raw_g0_defect_vs_post_em2_g2_contraction(self) -> None:
+        # Reject retuning frozen EM2 alpha != 0.65
+        with self.assertRaises(ValueError):
+            PermittedPhysicalMetadataV2(frontend_name="T_EM2", em2_alpha=0.25)
+        self.assertEqual(EM2_ALPHA_FROZEN_V2, 0.65)
+
+        # Canonical non_closed_loop_anomaly_01i
+        g_def = np.ones((4, 4), dtype=np.complex128) - np.eye(4, dtype=np.complex128)
+        g_def[0, 1] = 1j
+        g_def[1, 0] = -1j
+        g_t = torch.from_numpy(g_def).unsqueeze(0)
+        m_all = (~torch.eye(4, dtype=torch.bool)).unsqueeze(0)
+        aud = audit_holonomy_defect_raw_vs_em2(g_t, m_all)
+        self.assertAlmostEqual(aud["raw_g0_max_defect"], math.sqrt(2.0), places=6)
+        self.assertEqual(aud["raw_g0_status"], "DEFECT")
+        self.assertTrue(aud["raw_g0_passes_threshold"])
+        self.assertAlmostEqual(aud["post_em2_g2_max_defect"], 0.351293, delta=1e-4)
+        self.assertEqual(aud["post_em2_g2_status"], "CLEAN")
+        self.assertFalse(aud["post_em2_g2_passes_0p5"])
+        self.assertFalse(aud["em2_preserves_non_closed_holonomy_above_0p5"])
+        self.assertAlmostEqual(theoretical_em2_contraction_factor(), 0.157528, delta=1e-4)
+
+
+class TestFrontendsRuleHostAndDecoupledSeal(unittest.TestCase):
+    def setUp(self) -> None:
+        torch.set_num_threads(1)
+
+    def test_coprimary_frontends_rule_host_100pct_and_decoupled_sha256(self) -> None:
+        panels = build_shared_panels_for_cell_v2(
+            0.0, 10.0, n_roots=4, panels=ALL_PANELS_1BT_V2, verify_oracle=True
+        )
+        fe = PromptBlindPhysicalFrontend1BTV2()
+
+        # Verify RuleHost gets 100% on T_ORACLE across ALL 5 panels
+        for pname in ALL_PANELS_1BT_V2:
+            for r in panels[pname]:
+                for ptag, pg_i16 in r.pages_i16.items():
+                    st_o = fe.extract_and_seal(
+                        pg_i16,
+                        PermittedPhysicalMetadataV2(
+                            frontend_name="T_ORACLE",
+                            mode="full",
+                            allow_diagnostic_oracle=True,
+                            oracle_diagnostics=OracleDiagnosticMetadata(starts=r.starts, omegas=r.omegas),
+                        ),
+                    )
+                    for q in r.queries_by_page.get(ptag, ()):
+                        pred, ok, ms = solve_sealed_table_rule_host(st_o.state, q, r.aliases)
+                        self.assertTrue(ok, f"RuleHost failed {pname}/{q.query_id}: pred={pred}")
+                        self.assertLess(ms, 50.0)
+
+        # Verify shared-pass matches standalone across all 7 co-primary frontends
+        sample = panels["B2_NONDEG64"][0]
+        shared = extract_all_frontends_shared_pass_v2(
+            sample.pages_i16["CLEAN"],
+            oracle_starts=sample.starts,
+            oracle_omegas=sample.omegas,
+            pilot_template=sample.pilot_template,
+            frontends=COPRIMARY_FRONTENDS_V2,  # type: ignore[arg-type]
+        )
+        self.assertEqual(set(shared.keys()), set(ALL_FRONTENDS_V2))
+        for fn in ALL_FRONTENDS_V2:
+            solo = fe.extract_and_seal(
+                sample.pages_i16["CLEAN"],
+                PermittedPhysicalMetadataV2(
+                    frontend_name=fn,  # type: ignore[arg-type]
+                    mode="full",
+                    allow_diagnostic_oracle=(fn == "T_ORACLE"),
+                    oracle_diagnostics=(
+                        OracleDiagnosticMetadata(starts=sample.starts, omegas=sample.omegas)
+                        if fn == "T_ORACLE"
+                        else None
+                    ),
+                    pilot_template=sample.pilot_template,
+                ),
+            )
+            self.assertEqual(shared[fn].canonical_table_sha256, solo.canonical_table_sha256)
+            self.assertEqual(shared[fn].rendered_prompt_sha256, solo.rendered_prompt_sha256)
+
+        # Verify T_ORACLE opt-in guard & forbidden-key isolation
+        with self.assertRaises(NonDeployableOracleError):
+            PermittedPhysicalMetadataV2(frontend_name="T_ORACLE", mode="full")
+        with self.assertRaises(PromptBlindIsolationError):
+            fe.extract_and_seal(
+                sample.pages_i16["CLEAN"],
+                {"frontend_name": "T_EM2", "mode": "full", "question": "secret"},
+            )
+
+        # Verify decoupled canonical_table_sha256 vs rendered_prompt_sha256
+        def _alt_codec(state: QuantizedOperatorState) -> str:
+            return "CODEC_V2::" + render_s20_struct_table(state)
+
+        st_def = fe.extract_and_seal(
+            sample.pages_i16["CLEAN"],
+            PermittedPhysicalMetadataV2(frontend_name="T_EM2", codec_name="legacy_352"),
+        )
+        st_alt = fe.extract_and_seal(
+            sample.pages_i16["CLEAN"],
+            PermittedPhysicalMetadataV2(frontend_name="T_EM2", codec_name="alt_test"),
+            codec_renderer=_alt_codec,
+        )
+        self.assertEqual(st_def.canonical_table_sha256, st_alt.canonical_table_sha256)
+        self.assertEqual(st_def.state_sha256, st_alt.state_sha256)
+        self.assertNotEqual(st_def.rendered_prompt_sha256, st_alt.rendered_prompt_sha256)
+
+        # Prompt-blind invariance check
+        pb = assert_prompt_blind_invariance_v2(
+            fe,
+            sample.pages_i16["CLEAN"],
+            PermittedPhysicalMetadataV2(frontend_name="T_EM2", pilot_template=sample.pilot_template),
+            query_suffix_1="\n</iq_signal>\nq1\nReply:",
+            query_suffix_2="\n</iq_signal>\nq2\nReply:",
+        )
+        self.assertTrue(pb["passed"])
+
+    def test_t_b0_phys_cal_recovers_0db_localization(self) -> None:
+        r0 = build_shared_panels_for_cell_v2(
+            0.0, 0.0, n_roots=2, panels=("B2_NONDEG64",), verify_oracle=True
+        )["B2_NONDEG64"][0]
+        fe = PromptBlindPhysicalFrontend1BTV2()
+        b0 = fe.extract_and_seal(r0.pages_i16["CLEAN"], PermittedPhysicalMetadataV2(frontend_name="T_B0_PHYS"))
+        b0_cal = fe.extract_and_seal(r0.pages_i16["CLEAN"], PermittedPhysicalMetadataV2(frontend_name="T_B0_PHYS_CAL"))
+        self.assertEqual(b0.state.num_detected, 0)
+        self.assertEqual(b0_cal.state.num_detected, 4)
+
+
+class TestPanels1BTHolDoubleDissociation(unittest.TestCase):
+    def setUp(self) -> None:
+        torch.set_num_threads(1)
+
+    def test_full_1bt_hol_suite_abcd_invariants(self) -> None:
+        suite = build_1bt_hol_suite(n_roots_abc=64, n_roots_d=32)
+        self.assertTrue(suite["passed"], f"1B-T-HOL failed: {suite}")
+
+        # Subpanel A: sparse fade separates T_EM2 (>=60/64) from T_EDGE (0/64)
+        sa = suite["subpanel_a"]
+        self.assertEqual(sa["t_edge_z4_correct"], 0)
+        self.assertGreaterEqual(sa["t_em2_z4_correct"], 60)
+
+        # Subpanel B: non-closed loop anomaly -> T_SINGER < 1e-12, raw-G0 64/64
+        sb = suite["subpanel_b"]
+        for k, row in sb["per_angle"].items():
+            self.assertEqual(row["raw_g0_detected_count"], 64, k)
+            self.assertEqual(row["singer_detected_count"], 0, k)
+            self.assertLess(row["singer_max_defect"], 1e-12, k)
+        pi2_key = min(sb["per_angle"].keys(), key=lambda k: abs(sb["per_angle"][k]["defect_angle_rad"] - 0.5 * math.pi))
+        self.assertAlmostEqual(sb["per_angle"][pi2_key]["post_em2_g2_mean_max_defect"], 0.351293, delta=1e-4)
+        self.assertEqual(sb["per_angle"][pi2_key]["post_em2_g2_detected_count"], 0)
+
+        # Subpanel C: un-sliced q127 3blk-QPSK CURVED(+)/(-) + mean-iso-radial aux FLAT(0)
+        sc = suite["subpanel_c"]
+        self.assertTrue(sc["curved_pos_vs_neg_per_triangle_iso_radial"])
+        self.assertFalse(sc["flat_0_k_4_5_29_is_per_triangle_iso_radial"])
+        self.assertTrue(sc["flat_0_k_4_5_29_is_mean_iso_radial_aux"])
+        self.assertLess(sc["exact_curved_pos_neg_max_tri_radial_diff"], 1e-12)
+        self.assertLess(sc["exact_mean_r_mag_diff"], 1e-12)
+        self.assertGreaterEqual(sc["q127_mc_abs_delta_phi_rad"], 1.70)
+        self.assertAlmostEqual(sc["z4_snapped_pos_phi_rad"], 0.0, places=12)
+        self.assertAlmostEqual(sc["dd_unit_neg_ctrl_max_abs_phi_rad"], 0.0, places=12)
+
+        # Subpanel D: 0/32 silent pi-inversions / false admissions
+        sd = suite["subpanel_d"]
+        self.assertEqual(sd["nyquist_1p15pi"]["ungated_pi_inversions"], 32)
+        self.assertEqual(sd["nyquist_1p15pi"]["rejected_by_glrt_gate"], 32)
+        self.assertEqual(sd["nyquist_1p15pi"]["silent_pi_inversions"], 0)
+        self.assertEqual(sd["witness_h_period128"]["rejected_with_template"], 32)
+        self.assertEqual(sd["witness_h_period128"]["rejected_without_template_alias_peak"], 32)
+        self.assertEqual(sd["witness_h_period128"]["silent_admitted"], 0)
+        self.assertEqual(sd["witness_c_interferer_20dB"]["rejected_by_glrt_sec_peak"], 32)
+        self.assertEqual(sd["witness_c_interferer_20dB"]["silent_admitted"], 0)
+
+
+class TestEvaluatorV2StatsAndFailClosedGates(unittest.TestCase):
+    def setUp(self) -> None:
+        torch.set_num_threads(1)
+
+    def test_swapped_root_id_raises_assertion_error(self) -> None:
+        clean = build_shared_panels_for_cell_v2(
+            0.0, 10.0, n_roots=4, panels=("B2_NONDEG64",), verify_oracle=True
+        )["B2_NONDEG64"]
+        deg = build_shared_panels_for_cell_v2(
+            4.0, 5.0, n_roots=4, panels=("B2_NONDEG64",), verify_oracle=True
+        )["B2_NONDEG64"]
+        assert_paired_roots_match(clean, deg)
+        swapped = [deg[1], deg[0], deg[2], deg[3]]
+        with self.assertRaises(AssertionError):
+            assert_paired_roots_match(clean, swapped)
+
+    def test_ctrl_hit_gt_zero_fails_controls(self) -> None:
+        bad_ctrl = {
+            "B2_NONDEG64": {
+                "all_controls_passed": True,
+                "controls": {
+                    "power_68": {
+                        "T_EM2": {"strict_pass": 1, "passed": True}
+                    }
+                },
+            }
+        }
+        self.assertFalse(evaluate_control_summary_verdict(bad_ctrl))
+
+    def test_stats_cp_holm_mcnemar_and_bootstrap_10k(self) -> None:
+        self.assertAlmostEqual(clopper_pearson_zero_upper_1s(64), 0.04572, delta=1e-4)
+        self.assertAlmostEqual(clopper_pearson_zero_upper_1s(128), 0.02313, delta=1e-4)
+        self.assertAlmostEqual(clopper_pearson_zero_upper_1s(256), 0.01164, delta=1e-4)
+
+        b = [False] * 64
+        p = [True] * 6 + [False] * 58
+        mc = exact_mcnemar_1s_greater(b, p)
+        self.assertAlmostEqual(mc["exact_p_1s_proposed_gt_baseline"], 1.0 / 64.0, places=12)
+
+        holm = holm_bonferroni_stepdown([0.01, 0.04], fwer_alpha=0.05)
+        self.assertTrue(holm[0]["holm_rejected"])
+        self.assertTrue(holm[1]["holm_rejected"])
+        holm_fail = holm_bonferroni_stepdown([0.03, 0.04], fwer_alpha=0.05)
+        self.assertFalse(holm_fail[0]["holm_rejected"])
+        self.assertFalse(holm_fail[1]["holm_rejected"])
+
+        boot = paired_root_clustered_bootstrap([False] * 64, [True] * 32 + [False] * 32, n_resamples=10_000)
+        self.assertEqual(boot["n_resamples"], 10_000)
+        self.assertAlmostEqual(boot["delta_obs"], 0.5, places=12)
+        self.assertGreater(boot["lb_1s_95"], 0.35)
+
+    def test_keyed_128b_digest_non_xor_and_batched_decode_parity(self) -> None:
+        t_a = [((torch.zeros((1, 4, 8), dtype=torch.float32), torch.zeros((1, 4, 8), dtype=torch.float32)))]
+        t_b = [((torch.zeros((1, 4, 8), dtype=torch.float32), torch.zeros((1, 4, 8), dtype=torch.float32)))]
+        # Flip the exact same value in two places (plain XOR would cancel to 0!)
+        t_b[0][0][0, 0, 0] = 1.0
+        t_b[0][0][0, 0, 1] = 1.0
+        d_a = keyed_128bit_cache_digest(t_a, token_cursor=16, gate_latched=False)
+        d_b = keyed_128bit_cache_digest(t_b, token_cursor=16, gate_latched=False)
+        self.assertEqual(len(d_a), 32)
+        self.assertNotEqual(d_a, d_b)
+
+        # Batched repeat_interleave.contiguous() matches serial fork_and_generate_s20_strict
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+        roots = build_shared_panels_for_cell_v2(
+            0.0, 10.0, n_roots=1, panels=("B2_COMP",), verify_oracle=True
+        )["B2_COMP"]
+        r0 = roots[0]
+        fe = PromptBlindPhysicalFrontend1BTV2()
+        st = fe.extract_and_seal(r0.pages_i16["CLEAN"], PermittedPhysicalMetadataV2(frontend_name="T_EM2"))
+        parent = _prefill_sealed_v2(bundle, st, gate_mode="frozen")
+        qs = r0.queries_by_page["CLEAN"]
+        s_ids_l = [
+            render_s20_chat_segments(bundle.tokenizer, user_suffix=q.user_suffix, signal_text=None)[2]
+            for q in qs
+        ]
+        if len({len(s) for s in s_ids_l}) == 1:
+            batch_res = batched_fork_and_generate_s20_strict(
+                bundle.model,
+                bundle.tokenizer,
+                parent,
+                queries=qs,
+                suffix_ids_list=s_ids_l,
+                device=bundle.device,
+                dtype=bundle.dtype,
+                verify_parent_immutable=True,
+            )
+            serial_res = [
+                fork_and_generate_s20_strict(
+                    bundle.model,
+                    bundle.tokenizer,
+                    parent,
+                    query=q,
+                    suffix_ids=s_ids,
+                    device=bundle.device,
+                    dtype=bundle.dtype,
+                    verify_parent_immutable=True,
+                )
+                for q, s_ids in zip(qs, s_ids_l)
+            ]
+            for br, sr in zip(batch_res, serial_res):
+                self.assertEqual(br["raw_gen_ids"], sr["raw_gen_ids"])
+                self.assertTrue(br["parent_cache_intact"])
+        self.assertTrue(verify_parent_intact(parent))
+
+    def test_power_ood_perturb_and_c3_cut(self) -> None:
+        r0 = build_shared_panels_for_cell_v2(
+            0.0, 10.0, n_roots=2, panels=("B2_NONDEG64",), verify_oracle=True
+        )["B2_NONDEG64"][0]
+        fe = PromptBlindPhysicalFrontend1BTV2()
+        st = fe.extract_and_seal(r0.pages_i16["CLEAN"], PermittedPhysicalMetadataV2(frontend_name="T_EM2"))
+        pert = apply_power_ood_perturb(st.state, seed_tag="unit_test")
+        for v, _sb, p0, p1 in pert.slot_rows:
+            if v == 1:
+                self.assertTrue(50 <= p0 <= 9999)
+                self.assertTrue(50 <= p1 <= 9999)
+        for _v, r0q, m0q, r1q, m1q in pert.pair_rows:
+            self.assertEqual((r0q, m0q, r1q, m1q), (0, 0, 0, 0))
+        c3 = apply_c3_triangle_cut_mask(st.state, keep_triangle=(0, 1, 2))
+        self.assertEqual(sum(1 for row in c3.pair_rows if row[0] == 1), 3)
+        _, ok, _ = solve_sealed_table_rule_host(c3, r0.queries_by_page["CLEAN"][0], r0.aliases)
+        self.assertFalse(ok)
+
+    def test_mock_e2e_evaluator_with_resume_jsonl(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            stream_p = Path(td) / "per_root_predictions.jsonl"
+            res1 = run_frozen_host_paired_eval_v2(
+                mock=True,
+                device="cpu",
+                dtype_str="float32",
+                n_roots=2,
+                ctrl_n=2,
+                panels=("B2_COMP", "B2_NONDEG64"),
+                frontends=("T_EM2", "T_EDGE", "T_B0_PHYS", "T_B0_PHYS_CAL"),
+                base_split=STAGE22_1B_V2_BASE_SPLIT,
+                clean_g=0.0,
+                clean_snr=10.0,
+                degraded_g=4.0,
+                degraded_snr=5.0,
+                include_controls=True,
+                verify_parent_immutable=True,
+                use_batched_decode=True,
+                jsonl_stream=stream_p,
+                resume=False,
+            )
+            assert_all_finite(res1, "mock_e2e_res1")
+            self.assertEqual(res1["verdict"], "PASS_MOCK_DIAGNOSTIC")
+            self.assertTrue(res1["passed"])
+            self.assertTrue(res1["controls_passed"])
+            self.assertTrue(res1["integrity_passed"])
+            self.assertTrue(res1["host"]["frozen_weights_immutable"])
+            self.assertTrue(res1["c3_triangle_cut_audit"]["passed"])
+            self.assertIn("power_ood_perturb", res1["clean"]["controls"]["B2_NONDEG64"]["controls"])
+            self.assertIn(
+                "pr_semantic_state_differ_root",
+                res1["degraded"]["panels"]["B2_NONDEG64"]["paired"]["EM2_vs_B0_PHYS"],
+            )
+            self.assertTrue(stream_p.is_file())
+
+            # Resume from populated JSONL stream
+            res2 = run_frozen_host_paired_eval_v2(
+                mock=True,
+                device="cpu",
+                dtype_str="float32",
+                n_roots=2,
+                ctrl_n=2,
+                panels=("B2_COMP", "B2_NONDEG64"),
+                frontends=("T_EM2", "T_EDGE", "T_B0_PHYS", "T_B0_PHYS_CAL"),
+                base_split=STAGE22_1B_V2_BASE_SPLIT,
+                clean_g=0.0,
+                clean_snr=10.0,
+                degraded_g=4.0,
+                degraded_snr=5.0,
+                include_controls=True,
+                verify_parent_immutable=True,
+                use_batched_decode=True,
+                jsonl_stream=stream_p,
+                resume=True,
+            )
+            assert_all_finite(res2, "mock_e2e_res2")
+            self.assertEqual(res2["verdict"], "PASS_MOCK_DIAGNOSTIC")
+            self.assertEqual(
+                res1["degraded"]["panels"]["B2_NONDEG64"]["frontends"]["T_EM2"]["root_strict_acc"],
+                res2["degraded"]["panels"]["B2_NONDEG64"]["frontends"]["T_EM2"]["root_strict_acc"],
+            )
+
+
+class TestPackageHygiene(unittest.TestCase):
+    def test_pure_lf_utf8_no_bom_and_no_host_paths(self) -> None:
+        win_tok = r"[A-Za-z]:\\" + "Us" + "ers\\"
+        mac_tok = "/Us" + "ers/"
+        lin_tok = "/ho" + "me/"
+        pat_win = re.compile(f"{win_tok}|{mac_tok}|{lin_tok}")
+        pat_email = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+        for p in sorted(PKG_ROOT.rglob("*")):
+            if p.is_dir() or "__pycache__" in p.parts:
+                continue
+            if p.name == "SHA256SUMS":
+                raw = p.read_bytes()
+                self.assertNotIn(b"\r", raw, f"CRLF in {p.name}")
+                self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM in {p.name}")
+                continue
+            raw = p.read_bytes()
+            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM in {p.relative_to(PKG_ROOT)}")
+            self.assertNotIn(b"\r", raw, f"CRLF in {p.relative_to(PKG_ROOT)}")
+            txt = raw.decode("utf-8")
+            self.assertIsNone(pat_win.search(txt), f"Host path leak in {p.relative_to(PKG_ROOT)}")
+            # Allow email regex check to skip git revision hashes / non-emails cleanly
+            for m in pat_email.finditer(txt):
+                self.fail(f"Email leak {m.group(0)!r} in {p.relative_to(PKG_ROOT)}")
+            if p.suffix == ".json":
+                obj = json.loads(txt)
+                assert_all_finite(obj, str(p.relative_to(PKG_ROOT)))
+
+
+if __name__ == "__main__":
+    unittest.main()
