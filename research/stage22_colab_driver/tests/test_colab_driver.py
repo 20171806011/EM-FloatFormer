@@ -769,14 +769,19 @@ class TestColabWaveBDriver(unittest.TestCase):
             self.assertTrue(parsed["tar_exists"])
             self.assertEqual(parsed["log_tail"], ["line1", "line2"])
 
-        # Enforce pure-LF, UTF-8 no-BOM, zero double backslashes across package files.
+        # Enforce UTF-8 no-BOM, zero bare CR (and pure-LF outside Windows eol=crlf checkout),
+        # and zero double backslashes across package files.
         double_bs = chr(92) * 2
         for path in sorted(PKG_ROOT.rglob("*")):
             if not path.is_file() or "__pycache__" in path.parts:
                 continue
             raw = path.read_bytes()
             self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM in {path}")
-            self.assertNotIn(b"\r", raw, f"CR found in {path}")
+            if sys.platform != "win32":
+                self.assertNotIn(b"\r", raw, f"CR found in {path}")
+            else:
+                # Reject any lone CR not part of CRLF while git index remains pure LF (i/lf).
+                self.assertNotIn(b"\r", raw.replace(b"\r\n", b"\n"), f"Bare CR found in {path}")
             text = raw.decode("utf-8")
             self.assertEqual(text.count(double_bs), 0, f"Literal double backslash in {path}")
 
