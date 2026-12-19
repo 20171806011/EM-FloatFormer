@@ -28,6 +28,7 @@ import io
 import json
 import math
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -440,7 +441,9 @@ class TestStage22Host1A(unittest.TestCase):
         nd_roots = build_s22a_b2_nondeg64_panel("smoke", n_roots=2, verify_oracles=True)
         items = [(r.page, q) for r in nd_roots for q in r.queries]
         diag = evaluate_s22a_sum_field_diagnostics(bundle, items, gate_mode="prefix_latched")
-        self.assertEqual(diag["official_gate_metric"], "FREE_10ID_exact")
+        self.assertNotIn("official_gate_metric", diag)
+        self.assertEqual(diag["official_root_gate_metric"], "comp_strict_roots")
+        self.assertEqual(diag["official_free_field_metric"], "FREE_10ID_exact")
         self.assertTrue(diag["field_diagnostics_are_diagnostic_only"])
         for k in (
             "FREE_10ID_exact", "FORMAT_exact", "A_exact", "B_exact_given_gold_A",
@@ -507,6 +510,48 @@ class TestStage22Host1A(unittest.TestCase):
         for v in (v_impl, v_fmt, v_addr, v_arith, v_opt):
             self.assertIn(v["status"], S22A_STRUCTURED_STOP_CODES)
             self.assertNotEqual(v["status"], "STOP_D0")
+
+    def test_06b_phase1_strict9_free25_negative_control_stop_address(self) -> None:
+        """Negative control matching Phase-1 Colab BF16 A-D0R (strict=9/16, free=25/32) -> STOP_ADDRESS."""
+        impl_ok = {
+            "nonfinite_grad_count": 0,
+            "cache_intact_all": True,
+            "bypass_passed": True,
+            "any_nonfinite_loss": False,
+            "max_grad_norm_seen": 6.9236,
+        }
+        phase1_field_diag = {
+            "official_root_gate_metric": "comp_strict_roots",
+            "official_free_field_metric": "FREE_10ID_exact",
+            "field_diagnostics_are_diagnostic_only": True,
+            "FORMAT_exact": 1.0,
+            "FREE_10ID_exact": 25.0 / 32.0,
+            "A_exact": 25.0 / 32.0,
+            "B_exact_given_gold_A": 1.0,
+            "S_exact_given_gold_AB": 1.0,
+            "R_exact_given_gold_prefix": 1.0,
+            "L_exact_given_gold_prefix": 1.0,
+            "PIPES_exact_given_gold_prefix": 1.0,
+            "EOS_exact_given_gold_prefix": 1.0,
+        }
+        verdict = classify_a_d0r_stop_status(
+            b1_strict=16,
+            b1_n=16,
+            b1_legal_rate=1.0,
+            ab_strict=16,
+            ab_n=16,
+            ab_legal_rate=1.0,
+            b2_strict=9,
+            b2_jump_strict=14,
+            b2_comp_strict=9,
+            b2_n=16,
+            b2_jump_legal_rate=1.0,
+            field_diag=phase1_field_diag,
+            impl_checks=impl_ok,
+            pass_thresh=15,
+        )
+        self.assertIs(verdict["passed"], False)
+        self.assertEqual(verdict["status"], "STOP_ADDRESS")
 
     def test_07_anti_shortcut_matched_signal_shuffle_equivariance_and_controls(self) -> None:
         bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
@@ -640,6 +685,7 @@ class TestStage22Host1A(unittest.TestCase):
             bs + ".ge" + "mini" + bs,
         )
         text_exts = {".py", ".md", ".json"}
+        repo_root = PKG_ROOT.parents[1]
         for path in sorted(PKG_ROOT.rglob("*")):
             if path.is_dir():
                 self.assertNotEqual(path.name, "__pycache__", f"Forbidden __pycache__ dir: {path}")
@@ -648,7 +694,26 @@ class TestStage22Host1A(unittest.TestCase):
             if path.suffix in text_exts or path.name == "SHA256SUMS":
                 raw = path.read_bytes()
                 self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"UTF-8 BOM detected in {path.name}")
-                self.assertNotIn(b"\r\n", raw, f"CRLF detected in {path.name}")
+                if b"\r\n" in raw:
+                    rel_repo = path.relative_to(repo_root).as_posix()
+                    st = subprocess.run(
+                        ["git", "-C", str(repo_root), "status", "--porcelain", "--", rel_repo],
+                        capture_output=True, text=True, check=False,
+                    )
+                    eol = subprocess.run(
+                        ["git", "-C", str(repo_root), "ls-files", "--eol", "--", rel_repo],
+                        capture_output=True, text=True, check=False,
+                    )
+                    blob = subprocess.run(
+                        ["git", "-C", str(repo_root), "show", f":{rel_repo}"],
+                        capture_output=True, check=False,
+                    )
+                    is_clean_git_lf_checkout = (
+                        st.returncode == 0 and st.stdout.strip() == ""
+                        and eol.returncode == 0 and "i/lf" in eol.stdout and "eol=crlf" in eol.stdout
+                        and blob.returncode == 0 and b"\r\n" not in blob.stdout
+                    )
+                    self.assertTrue(is_clean_git_lf_checkout, f"CRLF detected in {path.name}")
                 txt = raw.decode("utf-8")
                 if path.name != "test_stage22_host_1a.py":
                     for bad in forbidden_substrings:
