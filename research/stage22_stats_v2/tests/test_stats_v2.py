@@ -1,12 +1,14 @@
 """Comprehensive CPU unit tests for `research.stage22_stats_v2` (Dot2API #58)."""
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 import unittest
 
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
@@ -16,10 +18,15 @@ from scipy.optimize import minimize_scalar
 from scipy.stats import binom as scipy_binom
 
 from research.stage22_stats_v2 import (
+    CERTIFIED_BOUND_METHOD,
     CONFIRM128_N_ROOTS,
     DEFAULT_DELTA_MIN_DEGRADED,
     DEFAULT_DELTA_NI_BLIND,
     DEFAULT_DELTA_NI_PUBLIC,
+    evaluate_hol_paired_root_family as pkg_evaluate_hol_paired_root_family,
+    evaluate_independent_control_events as pkg_evaluate_independent_control_events,
+    exact_unconditional_p_value_certified as pkg_exact_unconditional_p_value_certified,
+    exact_unconditional_paired_diff_test as pkg_exact_unconditional_paired_diff_test,
 )
 from research.stage22_stats_v2.multiseed_and_power_sim import (
     Confirm128PowerConfig,
@@ -36,14 +43,18 @@ from research.stage22_stats_v2.multiseed_and_power_sim import (
 )
 from research.stage22_stats_v2.paired_nonzero_inference import (
     _get_trinomial_lattice,
+    _tango_score_statistic_grid,
     assert_finite_json_obj,
     clopper_pearson_bounds,
     evaluate_bonferroni,
     evaluate_hol_mechanism_family,
+    evaluate_hol_paired_root_family,
     evaluate_holm_stepdown,
+    evaluate_independent_control_events,
     evaluate_iut_simultaneous,
     evaluate_primary_k2_family,
     exact_mcnemar_zero_diff,
+    exact_unconditional_p_value_certified,
     exact_unconditional_p_value_counts,
     exact_unconditional_paired_diff_test,
     shifted_sign_flip_permutation_test_and_ci,
@@ -449,6 +460,252 @@ class TestPairedNonZeroInference(unittest.TestCase):
         self.assertFalse(hol["primary_k2_contaminated"])
         self.assertTrue(hol["adjustment"]["all_rejected"])
 
+    def test_certified_global_supremum_dominates_dense_2000_grid(self) -> None:
+        # Verify package-level lazy exports match submodule functions identically.
+        self.assertIs(pkg_exact_unconditional_p_value_certified, exact_unconditional_p_value_certified)
+        self.assertIs(pkg_exact_unconditional_paired_diff_test, exact_unconditional_paired_diff_test)
+        self.assertIs(pkg_evaluate_hol_paired_root_family, evaluate_hol_paired_root_family)
+        self.assertIs(pkg_evaluate_independent_control_events, evaluate_independent_control_events)
+
+        def _dense_grid_sup(n: int, n10: int, n01: int, d0: float, alt: str) -> float:
+            b_arr, c_arr, ad_arr, _ = _get_trinomial_lattice(n)
+            lf = np.array([math.lgamma(k + 1.0) for k in range(n + 1)], dtype=np.float64)
+            lm = lf[n] - lf[b_arr] - lf[c_arr] - lf[ad_arr]
+            zg = _tango_score_statistic_grid(n, b_arr, c_arr, d0)
+            zo = tango_score_statistic_counts(n, n10, n01, d0)
+            tol_z = 1e-12 * max(1.0, abs(zo)) if math.isfinite(zo) else 0.0
+            if alt == "greater":
+                mask = (zg == zo if zo > 0 else np.ones_like(zg, dtype=bool)) if math.isinf(zo) else (zg >= zo - tol_z)
+            elif alt == "less":
+                mask = (zg == zo if zo < 0 else np.ones_like(zg, dtype=bool)) if math.isinf(zo) else (zg <= zo + tol_z)
+            else:
+                mask = np.isinf(zg) if math.isinf(zo) else (np.abs(zg) >= abs(zo) - tol_z)
+            if np.all(mask):
+                return 1.0
+            if not np.any(mask):
+                return 0.0
+            bt = b_arr[mask].astype(np.float64)
+            ct = c_arr[mask].astype(np.float64)
+            adt = ad_arr[mask].astype(np.float64)
+            lmt = lm[mask]
+            lo, hi = max(0.0, -d0), 0.5 * (1.0 - d0)
+            us = np.linspace(lo, hi, 2000)
+            best = 0.0
+            for start in range(0, us.size, 100):
+                u_ch = us[start : start + 100]
+                p1 = np.maximum(0.0, u_ch + d0)
+                p2 = np.maximum(0.0, u_ch)
+                p3 = np.maximum(0.0, 1.0 - 2.0 * u_ch - d0)
+                for j in range(u_ch.size):
+                    v = np.ones(bt.size, dtype=bool)
+                    lp = lmt.copy()
+                    if p1[j] == 0.0:
+                        v &= bt == 0.0
+                    else:
+                        lp += bt * math.log(float(p1[j]))
+                    if p2[j] == 0.0:
+                        v &= ct == 0.0
+                    else:
+                        lp += ct * math.log(float(p2[j]))
+                    if p3[j] == 0.0:
+                        v &= adt == 0.0
+                    else:
+                        lp += adt * math.log(float(p3[j]))
+                    if np.any(v):
+                        val = float(np.sum(np.exp(lp[v])))
+                        if val > best:
+                            best = val
+            return min(1.0, best)
+
+        cases = [
+            (1, 1, 0, 0.20, "greater"),
+            (1, 0, 1, -0.05, "less"),
+            (64, 30, 5, 0.20, "greater"),
+            (64, 25, 4, 0.20, "greater"),
+            (64, 61, 1, -0.05, "greater"),
+            (64, 1, 5, -0.08, "greater"),
+            (64, 0, 0, -0.05, "greater"),
+            (64, 10, 25, -0.05, "less"),
+            (64, 25, 5, 0.20, "two-sided"),
+            (128, 70, 5, 0.20, "greater"),
+            (128, 40, 2, 0.20, "greater"),
+            (128, 1, 1, -0.05, "greater"),
+            (128, 2, 6, -0.08, "greater"),
+            (128, 60, 60, -0.05, "greater"),
+            (128, 64, 0, 0.20, "greater"),
+            (128, 40, 2, 0.20, "two-sided"),
+        ]
+        for n, n10, n01, d0, alt in cases:
+            a, b = _make_pair(n, 0, n10, n01)
+            t0 = time.perf_counter()
+            res = exact_unconditional_paired_diff_test(
+                a, b, margin=d0, alpha=0.05, alternative=alt, compute_ci=False
+            )
+            dt = time.perf_counter() - t0
+            dense_sup = _dense_grid_sup(n, n10, n01, d0, alt)
+            lo_exp = max(0.0, -d0)
+            hi_exp = 0.5 * (1.0 - d0)
+            self.assertTrue(res["certified_global_supremum"], msg=f"case={(n, n10, n01, d0, alt)}")
+            self.assertTrue(res["bnb_converged"], msg=f"case={(n, n10, n01, d0, alt)}")
+            self.assertEqual(res["bound_method"], CERTIFIED_BOUND_METHOD)
+            self.assertEqual(res["nuisance_interval"], [lo_exp, hi_exp])
+            self.assertGreaterEqual(res["n_bnb_intervals"], 1)
+            self.assertGreaterEqual(
+                res["p_value"], dense_sup,
+                msg=f"Certified UB below 2000-pt grid at {(n, n10, n01, d0, alt)}: {res['p_value']} < {dense_sup}",
+            )
+            self.assertLessEqual(res["p_value_lower_bound"], res["p_value"])
+            self.assertLessEqual(res["certification_gap"], 5e-4, msg=f"gap={res['certification_gap']}")
+            if n == 128:
+                self.assertLess(dt, 1.0, msg=f"n=128 case {(n10, n01, d0, alt)} took {dt:.3f}s")
+            assert_finite_json_obj(res)
+
+        # Verify zero overflow for n=256 via math.lgamma log-space BnB.
+        res_256 = exact_unconditional_p_value_certified(256, 120, 15, 0.20, alternative="greater")
+        self.assertTrue(res_256["certified_global_supremum"])
+        self.assertTrue(res_256["bnb_converged"])
+        self.assertLessEqual(res_256["certification_gap"], 1e-4)
+        assert_finite_json_obj(res_256)
+
+    def test_evaluate_hol_paired_root_family(self) -> None:
+        # Must strictly reject scalar booleans, scalars, and bool-to-0/1 fabrication.
+        for bad in (
+            {"hol_A": True, "hol_B": False},
+            {"hol_A": 1, "hol_B": 0},
+            {"hol_A": (True, False)},
+            {"hol_A": {"arm_a_ok": True, "arm_b_ok": False}},
+            {"hol_A": ([1, 0], [0, 1]), "hol_B": False},
+            {},
+        ):
+            with self.assertRaises(ValueError):
+                evaluate_hol_paired_root_family(bad)
+
+        # Must reject non-zero margin when paired_test="exact_mcnemar_zero_diff".
+        a1, b1 = _make_pair(64, 40, 12, 1)
+        a2, b2 = _make_pair(64, 45, 7, 1)
+        with self.assertRaises(ValueError):
+            evaluate_hol_paired_root_family(
+                {"hol_A": (a1, b1), "hol_B": (a2, b2)},
+                paired_test="exact_mcnemar_zero_diff",
+                margin=0.20,
+            )
+
+        # Exact paired zero-diff McNemar + Clopper-Pearson + Holm step-down.
+        rep = evaluate_hol_paired_root_family(
+            {"hol_A": (a1, b1), "hol_B": (a2, b2)},
+            method="holm",
+            alpha_fwer=0.05,
+        )
+        self.assertFalse(rep["bool_to_p_conversion_used"])
+        self.assertFalse(rep["primary_k2_contaminated"])
+        self.assertEqual(rep["input_mode"], "ROOT_LEVEL_PAIRED_BINARY_VECTORS")
+        exp_p_a = float(scipy_binom.sf(11, 13, 0.5))
+        exp_p_b = float(scipy_binom.sf(6, 8, 0.5))
+        self.assertAlmostEqual(rep["raw_p_values"]["hol_A"], exp_p_a, delta=1e-12)
+        self.assertAlmostEqual(rep["raw_p_values"]["hol_B"], exp_p_b, delta=1e-12)
+        self.assertAlmostEqual(
+            rep["adjustment"]["results"]["hol_A"]["holm_adjusted_p"], min(1.0, 2.0 * exp_p_a), delta=1e-12
+        )
+        self.assertAlmostEqual(
+            rep["adjustment"]["results"]["hol_B"]["holm_adjusted_p"], max(min(1.0, 2.0 * exp_p_a), exp_p_b), delta=1e-12
+        )
+        self.assertTrue(rep["adjustment"]["results"]["hol_A"]["rejected"])
+        # Holm step-down (threshold 0.05 for rank 2) rejects hol_B (9/256 = 0.03515625 < 0.05),
+        # whereas fixed Bonferroni (0.025) rejects only hol_A!
+        self.assertAlmostEqual(exp_p_b, 9.0 / 256.0, delta=1e-12)
+        self.assertTrue(rep["adjustment"]["results"]["hol_B"]["rejected"])
+        rep_bonf = evaluate_hol_paired_root_family(
+            {"hol_A": (a1, b1), "hol_B": (a2, b2)},
+            method="bonferroni",
+            alpha_fwer=0.05,
+        )
+        self.assertTrue(rep_bonf["adjustment"]["results"]["hol_A"]["rejected"])
+        self.assertFalse(rep_bonf["adjustment"]["results"]["hol_B"]["rejected"])
+        self.assertEqual(
+            rep["subpanel_results"]["hol_A"]["arm_a_clopper_pearson"]["k"], 52
+        )
+        assert_finite_json_obj(rep)
+
+        # Certified unconditional paired HOL subpanels with root_ids alignment and non-zero margins.
+        ids = [f"r{i:03d}" for i in range(64)]
+        a_deg, b_deg = _make_pair(64, 20, 30, 1)
+        a_ni, b_ni = _make_pair(64, 60, 2, 1)
+        rep_unc = evaluate_hol_paired_root_family(
+            {
+                "hol_A": {"arm_a_ok": a_deg, "arm_b_ok": b_deg, "root_ids_a": ids, "root_ids_b": ids, "margin": 0.20},
+                "hol_B": {"arm_a_ok": a_ni, "arm_b_ok": b_ni, "root_ids_a": ids, "root_ids_b": ids, "margin": -0.05},
+            },
+            paired_test="exact_unconditional",
+            method="holm",
+            alpha_fwer=0.05,
+        )
+        for sub_name in ("hol_A", "hol_B"):
+            sub = rep_unc["subpanel_results"][sub_name]
+            self.assertTrue(sub["certified_global_supremum"])
+            self.assertLessEqual(sub["certification_gap"], 5e-4)
+            self.assertEqual(sub["bound_method"], CERTIFIED_BOUND_METHOD)
+        assert_finite_json_obj(rep_unc)
+
+        # Reject misaligned root IDs.
+        with self.assertRaises(ValueError):
+            evaluate_hol_paired_root_family(
+                {"hol_A": {"arm_a_ok": a_deg, "arm_b_ok": b_deg, "root_ids_a": ids, "root_ids_b": list(reversed(ids))}}
+            )
+
+    def test_evaluate_independent_control_events(self) -> None:
+        # Clean 0/128 case reproduces 2.3132% 1-sided 95% upper bound with zero hardcoding.
+        zero_map = {f"ctrl_{i:03d}": False for i in range(128)}
+        r0 = evaluate_independent_control_events(zero_map, alpha=0.05)
+        self.assertEqual(r0["k_events"], 0)
+        self.assertEqual(r0["n_independent_roots"], 128)
+        self.assertEqual(r0["n_duplicate_entries_collapsed"], 0)
+        self.assertAlmostEqual(r0["one_sided_upper"], 0.023132, delta=1e-5)
+        self.assertTrue(r0["zero_events"])
+        self.assertTrue(r0["controls_passed"])
+        self.assertFalse(r0["hardcoded_zero_used"])
+        self.assertEqual(r0["event_root_ids"], [])
+
+        # Non-zero events (2/64) MUST fail controls and report real CP bound.
+        nz_map = {f"ctrl_{i:03d}": (i in (7, 42)) for i in range(64)}
+        r_nz = evaluate_independent_control_events(nz_map, alpha=0.05)
+        exp_cp = clopper_pearson_bounds(2, 64, alpha=0.05)
+        self.assertEqual(r_nz["k_events"], 2)
+        self.assertEqual(r_nz["n_independent_roots"], 64)
+        self.assertFalse(r_nz["zero_events"])
+        self.assertFalse(r_nz["controls_passed"])
+        self.assertEqual(r_nz["event_root_ids"], ["ctrl_007", "ctrl_042"])
+        self.assertAlmostEqual(r_nz["one_sided_upper"], exp_cp["one_sided_upper"], delta=1e-12)
+        assert_finite_json_obj(r_nz)
+
+        # Deduplication via logical OR on whitespace-duplicate dict keys.
+        r_dup_dict = evaluate_independent_control_events(
+            {"r01": True, " r01 ": False, "r02": False, "r03": False}, alpha=0.05
+        )
+        self.assertEqual(r_dup_dict["n_raw_entries"], 4)
+        self.assertEqual(r_dup_dict["n_independent_roots"], 3)
+        self.assertEqual(r_dup_dict["n_duplicate_entries_collapsed"], 1)
+        self.assertEqual(r_dup_dict["k_events"], 1)
+        self.assertEqual(r_dup_dict["event_root_ids"], ["r01"])
+
+        # Deduplication via logical OR across multi-arm (root_id, bool) rows (never double-counts).
+        r_dup_seq = evaluate_independent_control_events(
+            [("r01", False), ("r01", True), ("r02", False), ("r02", False), ("r03", False)],
+            alpha=0.05,
+        )
+        self.assertEqual(r_dup_seq["n_raw_entries"], 5)
+        self.assertEqual(r_dup_seq["n_independent_roots"], 3)
+        self.assertEqual(r_dup_seq["n_duplicate_entries_collapsed"], 2)
+        self.assertEqual(r_dup_seq["k_events"], 1)
+        self.assertEqual(r_dup_seq["event_root_ids"], ["r01"])
+        self.assertAlmostEqual(
+            r_dup_seq["one_sided_upper"], clopper_pearson_bounds(1, 3, alpha=0.05)["one_sided_upper"], delta=1e-12
+        )
+
+        # Reject invalid inputs.
+        for bad in ({}, [], {"": False}, {"r1": 0}, {"r1": 1}, {"r1": "False"}, {"r1": None}, "bad"):
+            with self.assertRaises(ValueError):
+                evaluate_independent_control_events(bad)  # type: ignore[arg-type]
+
 
 class TestMultiseedAndConfirm128PowerSim(unittest.TestCase):
     """Test Beta-Binomial 3D DP, B-condition reporter, Confirm128 power sim, PGF null, and shuffle lock."""
@@ -618,12 +875,43 @@ class TestCliAndHygiene(unittest.TestCase):
 
     def test_package_files_pure_lf_no_bom(self) -> None:
         pkg_dir = Path(__file__).resolve().parents[1]
-        for p in sorted(pkg_dir.rglob("*")):
-            if not p.is_file() or "__pycache__" in p.parts:
+        manifest_path = pkg_dir / "SHA256SUMS"
+        manifest_raw = manifest_path.read_bytes()
+        self.assertFalse(manifest_raw.startswith(b"\xef\xbb\xbf"), msg="UTF-8 BOM detected in SHA256SUMS")
+        if os.name != "nt":
+            self.assertNotIn(b"\r\n", manifest_raw, msg="CRLF detected in SHA256SUMS on POSIX")
+
+        expected: dict[str, str] = {}
+        manifest_keys: list[str] = []
+        for line in manifest_raw.replace(b"\r\n", b"\n").decode("utf-8").splitlines():
+            if not line.strip():
                 continue
+            digest, rel = line.split("  ", 1)
+            expected[rel] = digest
+            manifest_keys.append(rel)
+        self.assertEqual(manifest_keys, sorted(manifest_keys), msg="SHA256SUMS must use sorted POSIX paths")
+
+        actual_files = sorted(
+            p.relative_to(pkg_dir).as_posix()
+            for p in pkg_dir.rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts and p.name != "SHA256SUMS"
+        )
+        self.assertEqual(actual_files, sorted(expected.keys()), msg="SHA256SUMS inventory mismatch")
+
+        for rel in actual_files:
+            p = pkg_dir / rel
             raw = p.read_bytes()
-            self.assertNotIn(b"\r\n", raw, msg=f"CRLF detected in {p.name}")
-            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), msg=f"UTF-8 BOM detected in {p.name}")
+            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), msg=f"UTF-8 BOM detected in {rel}")
+            lf_bytes = raw.replace(b"\r\n", b"\n")
+            if os.name != "nt":
+                # POSIX CI checks pure LF and exact raw SHA-256.
+                self.assertNotIn(b"\r\n", raw, msg=f"CRLF detected in {rel}")
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), expected[rel], msg=f"SHA-256 mismatch for {rel}")
+            else:
+                # Repository .gitattributes sets `eol=crlf` for Windows checkouts; accept exact or LF-normalized hash.
+                raw_sha = hashlib.sha256(raw).hexdigest()
+                lf_sha = hashlib.sha256(lf_bytes).hexdigest()
+                self.assertIn(expected[rel], (raw_sha, lf_sha), msg=f"SHA-256 mismatch for {rel}")
 
 
 if __name__ == "__main__":

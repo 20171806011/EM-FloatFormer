@@ -54,12 +54,14 @@ CONFIRM128_MIN_LOGIT_DELTA: float = 1.0
 __all__ = [
     "AS2_MIN_PASS",
     "AS2_N_ROOTS",
+    "CERTIFIED_BOUND_METHOD",
     "CONFIRM128_K_SHUFFLES",
     "CONFIRM128_MIN_LOGIT_DELTA",
     "CONFIRM128_N_ROOTS",
     "CONFIRM128_N_STRATA",
     "CONFIRM128_ROOTS_PER_STRATUM",
     "DEFAULT_ALPHA_ONE_SIDED",
+    "DEFAULT_BNB_TOL",
     "DEFAULT_BONFERRONI_PER_TEST_K2",
     "DEFAULT_DELTA_MIN_DEGRADED",
     "DEFAULT_DELTA_NI_BLIND",
@@ -73,4 +75,40 @@ __all__ = [
     "OLD_GATE_MIN_PER_SEED",
     "STATS_V2_AMENDMENTS",
     "STATS_V2_SPEC_ID",
+    "clopper_pearson_bounds",
+    "evaluate_hol_mechanism_family",
+    "evaluate_hol_paired_root_family",
+    "evaluate_independent_control_events",
+    "exact_mcnemar_zero_diff",
+    "exact_unconditional_p_value_certified",
+    "exact_unconditional_p_value_counts",
+    "exact_unconditional_paired_diff_test",
 ]
+
+_LAZY_PAIRED_EXPORTS = frozenset(
+    {
+        "CERTIFIED_BOUND_METHOD",
+        "DEFAULT_BNB_TOL",
+        "clopper_pearson_bounds",
+        "evaluate_hol_mechanism_family",
+        "evaluate_hol_paired_root_family",
+        "evaluate_independent_control_events",
+        "exact_mcnemar_zero_diff",
+        "exact_unconditional_p_value_certified",
+        "exact_unconditional_p_value_counts",
+        "exact_unconditional_paired_diff_test",
+    }
+)
+
+
+def __getattr__(name: str):
+    # Lazy re-export avoids runpy RuntimeWarning when executing submodules via `-m`.
+    if name in _LAZY_PAIRED_EXPORTS:
+        from . import paired_nonzero_inference as _pni
+
+        return getattr(_pni, name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(__all__))
