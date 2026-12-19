@@ -31,6 +31,8 @@ All JSON outputs produced by CLI or helpers contain finite numbers only.
 from __future__ import annotations
 
 import argparse
+from decimal import Context, Decimal, ROUND_CEILING, ROUND_FLOOR
+from fractions import Fraction
 import heapq
 import json
 import math
@@ -61,10 +63,17 @@ DEFAULT_SEED: int = 22058
 DEFAULT_EXACT_ENUM_MAX_N: int = 14
 DEFAULT_MAX_EXACT_TRINOMIAL_N: int = 256
 CERTIFIED_BOUND_METHOD: str = "exact_trinomial_monotone_interval_enclosure_bnb"
+CERT_OUTWARD_METHOD: str = "directed_rounding_decimal_zero_log_exp"
+DEFAULT_CERT_DECIMAL_PREC: int = 50
 DEFAULT_BNB_TOL: float = 1e-4
 DEFAULT_MAX_BNB_INTERVALS: int = 20_000
 _FP_REL_SLACK: float = 1e-10
 _FP_PROB_PAD: float = 2e-15
+_DEC_ZERO: Decimal = Decimal(0)
+_DEC_ONE: Decimal = Decimal(1)
+_DEC_TWO: Decimal = Decimal(2)
+_DEC_HALF: Decimal = Decimal("0.5")
+_INT_FACT_CACHE: dict[int, tuple[int, ...]] = {}
 
 
 # =============================================================================
@@ -834,6 +843,1111 @@ def _tail_prob_at_theta(
     return float(min(1.0, max(0.0, _eval_trinomial_factor_sum(p10, p01, pdiag, bt, ct, adt, log_ct))))
 
 
+def _get_int_factorials(n: int) -> tuple[int, ...]:
+    """Return exact arbitrary-precision Python `int` factorials `(0!, ..., n!)`."""
+    cached = _INT_FACT_CACHE.get(n)
+    if cached is not None:
+        return cached
+    vals = [1] * (n + 1)
+    acc = 1
+    for k in range(1, n + 1):
+        acc *= k
+        vals[k] = acc
+    tup = tuple(vals)
+    if n <= 256:
+        _INT_FACT_CACHE[n] = tup
+    return tup
+
+
+def _to_decimal_interval(
+    val: float | int | Decimal | Fraction,
+    ctx_floor: Context,
+    ctx_ceil: Context,
+    *,
+    widen_float_str: bool = False,
+) -> tuple[Decimal, Decimal]:
+    """Enclose a numeric scalar in an exact outward `Decimal` interval `(lo, hi)`."""
+    if isinstance(val, bool):
+        raise TypeError(f"Boolean is not a valid numeric value: {val!r}")
+    if isinstance(val, (int, np.integer)):
+        d = Decimal(int(val))
+        return d, d
+    if isinstance(val, Decimal):
+        if not val.is_finite():
+            raise ValueError(f"Non-finite Decimal value: {val!r}")
+        return val, val
+    if isinstance(val, Fraction):
+        num = Decimal(val.numerator)
+        den = Decimal(val.denominator)
+        return ctx_floor.divide(num, den), ctx_ceil.divide(num, den)
+    if isinstance(val, (float, np.floating)):
+        fv = float(val)
+        if not math.isfinite(fv):
+            raise ValueError(f"Non-finite float value: {val!r}")
+        df = Decimal.from_float(fv)
+        if widen_float_str:
+            ds = Decimal(str(fv))
+            return (df, ds) if df <= ds else (ds, df)
+        return df, df
+    raise TypeError(f"Unsupported scalar type for directed-rounding enclosure: {type(val).__name__}")
+
+
+def _decimal_to_float_ceil(val: Decimal) -> float:
+    """Convert a `Decimal` in `[0, 1]` to Python `float` with guaranteed outward ceiling."""
+    if val <= _DEC_ZERO:
+        return 0.0
+    if val >= _DEC_ONE:
+        return 1.0
+    f = float(val)
+    if f == 0.0:
+        f = math.nextafter(0.0, math.inf)
+    while f < 1.0 and Decimal.from_float(f) < val:
+        f = math.nextafter(f, math.inf)
+    return float(min(1.0, f))
+
+
+def _decimal_to_float_floor(val: Decimal) -> float:
+    """Convert a `Decimal` in `[0, 1]` to Python `float` with guaranteed outward floor."""
+    if val <= _DEC_ZERO:
+        return 0.0
+    if val >= _DEC_ONE:
+        return 1.0
+    f = float(val)
+    while f > 0.0 and Decimal.from_float(f) > val:
+        f = math.nextafter(f, -math.inf)
+    return float(max(0.0, f))
+
+
+def _dec_power_table(p: Decimal, max_exp: int, ctx: Context) -> list[Decimal]:
+    """Compute exact directed-rounded powers `[p^0, ..., p^max_exp]` for `p >= 0` (`0^0 = 1`)."""
+    if max_exp < 0:
+        return []
+    if p == _DEC_ZERO:
+        out = [_DEC_ZERO] * (max_exp + 1)
+        out[0] = _DEC_ONE
+        return out
+    if p == _DEC_ONE:
+        return [_DEC_ONE] * (max_exp + 1)
+    pows = [_DEC_ONE] * (max_exp + 1)
+    mul = ctx.multiply
+    cur = _DEC_ONE
+    for k in range(1, max_exp + 1):
+        cur = mul(cur, p)
+        pows[k] = cur
+    return pows
+
+
+def _dec_eval_grouped(
+    groups: list[tuple[int, list[tuple[int, int, Decimal]]]],
+    p1_pow: list[Decimal],
+    p2_pow: list[Decimal],
+    p3_pow: list[Decimal],
+    p1_zero: bool,
+    p2_zero: bool,
+    p3_zero: bool,
+    ctx: Context,
+) -> Decimal:
+    """Evaluate sum of nonnegative trinomial monomials under directed-rounding `ctx`."""
+    if not groups:
+        return _DEC_ZERO
+    mul = ctx.multiply
+    add = ctx.add
+    total = _DEC_ZERO
+    if not (p1_zero or p2_zero or p3_zero):
+        for b, terms in groups:
+            if len(terms) == 1:
+                c, ad, c_dec = terms[0]
+                total = add(total, mul(mul(mul(c_dec, p2_pow[c]), p3_pow[ad]), p1_pow[b]))
+            else:
+                inner = _DEC_ZERO
+                for c, ad, c_dec in terms:
+                    inner = add(inner, mul(mul(c_dec, p2_pow[c]), p3_pow[ad]))
+                total = add(total, mul(inner, p1_pow[b]))
+        return total
+    for b, terms in groups:
+        if p1_zero and b != 0:
+            continue
+        inner = _DEC_ZERO
+        for c, ad, c_dec in terms:
+            if (p2_zero and c != 0) or (p3_zero and ad != 0):
+                continue
+            inner = add(inner, mul(mul(c_dec, p2_pow[c]), p3_pow[ad]))
+        if inner != _DEC_ZERO:
+            total = add(total, mul(inner, p1_pow[b]))
+    return total
+
+
+def _dec_prob_box(
+    a: Decimal,
+    b: Decimal,
+    d0_lo: Decimal,
+    d0_hi: Decimal,
+    ctx_floor: Context,
+    ctx_ceil: Context,
+) -> tuple[tuple[Decimal, Decimal, Decimal], tuple[Decimal, Decimal, Decimal], bool]:
+    """Return directed-rounded `(p_lo, p_hi, strictly_feasible)` for `u in [a, b]`, `d in [d0_lo, d0_hi]`."""
+    raw_1l = ctx_floor.add(a, d0_lo)
+    raw_1h = ctx_ceil.add(b, d0_hi)
+    raw_3l = ctx_floor.subtract(ctx_floor.subtract(_DEC_ONE, ctx_ceil.multiply(_DEC_TWO, b)), d0_hi)
+    raw_3h = ctx_ceil.subtract(ctx_ceil.subtract(_DEC_ONE, ctx_floor.multiply(_DEC_TWO, a)), d0_lo)
+    p1l = raw_1l if raw_1l > _DEC_ZERO else _DEC_ZERO
+    p1h = _DEC_ONE if raw_1h >= _DEC_ONE else (raw_1h if raw_1h > _DEC_ZERO else _DEC_ZERO)
+    p2l = a if a > _DEC_ZERO else _DEC_ZERO
+    p2h = _DEC_ONE if b >= _DEC_ONE else (b if b > _DEC_ZERO else _DEC_ZERO)
+    p3l = raw_3l if raw_3l > _DEC_ZERO else _DEC_ZERO
+    p3h = _DEC_ONE if raw_3h >= _DEC_ONE else (raw_3h if raw_3h > _DEC_ZERO else _DEC_ZERO)
+    strictly_feasible = (a >= _DEC_ZERO) and (raw_1l >= _DEC_ZERO) and (raw_3l >= _DEC_ZERO)
+    return (p1l, p2l, p3l), (p1h, p2h, p3h), strictly_feasible
+
+
+def _build_dec_row_spec(
+    n: int,
+    r_mat: np.ndarray,
+    fact: tuple[int, ...],
+) -> tuple[list[tuple[int, int, int, list[tuple[int, int, Decimal]]]], list[Decimal], int]:
+    """Build exact row-compressed `Decimal` representation of `R` (zero log/exp).
+
+    For each row `b in 0..n` (`m = n - b`):
+    - `kind = 0`: row empty in `R`
+    - `kind = 1`: row full in `R` -> exact binomial `C(n, b) * p1^b * (p2 + p3)^m`
+    - `kind = 2`: store `R_b` directly (smaller half)
+    - `kind = 3`: store `R_b^c` directly (complement, smaller half)
+    `tail_mode`: `0` = arbitrary, `1` = prefix `[0..c_hi]` (stored descending),
+    `2` = suffix `[c_lo..m]` (stored ascending).
+    """
+    fn = fact[n]
+    comb_n = [Decimal(math.comb(n, b)) for b in range(n + 1)]
+    rows: list[tuple[int, int, int, list[tuple[int, int, Decimal]]]] = []
+    mixed_terms = 0
+    for b in range(n + 1):
+        row_len = n - b + 1
+        row = r_mat[b, :row_len]
+        cnt = int(row.sum())
+        if cnt == 0:
+            rows.append((b, 0, 0, []))
+        elif cnt == row_len:
+            rows.append((b, 1, 0, []))
+        elif cnt <= row_len // 2:
+            ts = [
+                (c, n - b - c, Decimal(fn // (fact[b] * fact[c] * fact[n - b - c])))
+                for c in range(row_len)
+                if row[c]
+            ]
+            tail_mode = 0
+            if bool(np.all(row[:cnt] == 1)):
+                tail_mode = 1
+                ts.reverse()
+            elif bool(np.all(row[-cnt:] == 1)):
+                tail_mode = 2
+            mixed_terms += len(ts)
+            rows.append((b, 2, tail_mode, ts))
+        else:
+            ts = [
+                (c, n - b - c, Decimal(fn // (fact[b] * fact[c] * fact[n - b - c])))
+                for c in range(row_len)
+                if not row[c]
+            ]
+            tail_mode = 0
+            if bool(np.all(row[-cnt:] == 1)):
+                tail_mode = 1
+                ts.reverse()
+            elif bool(np.all(row[:cnt] == 1)):
+                tail_mode = 2
+            mixed_terms += len(ts)
+            rows.append((b, 3, tail_mode, ts))
+    return rows, comb_n, mixed_terms
+
+
+def _dec_eval_rows(
+    n: int,
+    rows: list[tuple[int, int, int, list[tuple[int, int, Decimal]]]],
+    comb_n: list[Decimal],
+    dec_ints: list[Decimal],
+    pL: tuple[Decimal, Decimal, Decimal],
+    pU: tuple[Decimal, Decimal, Decimal],
+    pL_pows: tuple[list[Decimal], list[Decimal], list[Decimal]],
+    pU_pows: tuple[list[Decimal], list[Decimal], list[Decimal]],
+    ctx_floor: Context,
+    ctx_ceil: Context,
+    eps_row: Decimal,
+    *,
+    want_ub: bool = True,
+    want_lb: bool = False,
+    p23_cache: tuple[list[Decimal], list[Decimal]] | None = None,
+) -> tuple[Decimal, Decimal, tuple[list[Decimal], list[Decimal]]]:
+    """Exact directed-rounding `(lb, ub, p23_cache)` on `P_u(R)` using row compression & geometric tails."""
+    mul_c, add_c, div_c, sub_c = ctx_ceil.multiply, ctx_ceil.add, ctx_ceil.divide, ctx_ceil.subtract
+    mul_f, add_f, sub_f = ctx_floor.multiply, ctx_floor.add, ctx_floor.subtract
+
+    p1L, p2L, p3L = pL
+    p1U, p2U, p3U = pU
+    p1L_p, p2L_p, p3L_p = pL_pows
+    p1U_p, p2U_p, p3U_p = pU_pows
+    p1zL, p2zL, p3zL = (p1L == _DEC_ZERO, p2L == _DEC_ZERO, p3L == _DEC_ZERO)
+    p1zU, p2zU, p3zU = (p1U == _DEC_ZERO, p2U == _DEC_ZERO, p3U == _DEC_ZERO)
+    all_pos_U = not (p2zU or p3zU)
+    all_pos_L = not (p2zL or p3zL)
+
+    if p23_cache is not None:
+        p23L_p, p23U_p = p23_cache
+        if want_lb and not p23L_p:
+            s23_l_raw = add_f(p2L, p3L)
+            s23_l_1m = sub_f(_DEC_ONE, p1U)
+            p23L = s23_l_raw if s23_l_raw >= s23_l_1m else s23_l_1m
+            if p23L < _DEC_ZERO:
+                p23L = _DEC_ZERO
+            p23L_p = _dec_power_table(p23L, n, ctx_floor)
+            p23_cache = (p23L_p, p23U_p)
+    else:
+        s23_u_raw = add_c(p2U, p3U)
+        s23_u_1m = sub_c(_DEC_ONE, p1L)
+        p23U = s23_u_raw if s23_u_raw <= s23_u_1m else s23_u_1m
+        if p23U > _DEC_ONE:
+            p23U = _DEC_ONE
+        elif p23U < _DEC_ZERO:
+            p23U = _DEC_ZERO
+        p23U_p = _dec_power_table(p23U, n, ctx_ceil)
+        if want_lb:
+            s23_l_raw = add_f(p2L, p3L)
+            s23_l_1m = sub_f(_DEC_ONE, p1U)
+            p23L = s23_l_raw if s23_l_raw >= s23_l_1m else s23_l_1m
+            if p23L < _DEC_ZERO:
+                p23L = _DEC_ZERO
+            p23L_p = _dec_power_table(p23L, n, ctx_floor)
+        else:
+            p23L_p = []
+        p23_cache = (p23L_p, p23U_p)
+
+    use_tail = eps_row > _DEC_ZERO
+    tot_ub = _DEC_ZERO
+    tot_lb = _DEC_ZERO
+
+    def _can_break_tail(tail_mode: int, c: int, ad: int, t_up: Decimal, pb_U: Decimal) -> Decimal | None:
+        if tail_mode == 1 and not p2zL:
+            num = mul_c(dec_ints[c], p3U)
+            den = mul_f(dec_ints[ad + 1], p2L)
+            if den > _DEC_ZERO and num < den:
+                r = div_c(num, den)
+                if r < _DEC_ONE:
+                    dg = sub_f(_DEC_ONE, r)
+                    if dg > _DEC_ZERO:
+                        tail = div_c(t_up, dg)
+                        if mul_c(tail, pb_U) <= eps_row:
+                            return tail
+        elif tail_mode == 2 and not p3zL:
+            num = mul_c(dec_ints[ad], p2U)
+            den = mul_f(dec_ints[c + 1], p3L)
+            if den > _DEC_ZERO and num < den:
+                r = div_c(num, den)
+                if r < _DEC_ONE:
+                    dg = sub_f(_DEC_ONE, r)
+                    if dg > _DEC_ZERO:
+                        tail = div_c(t_up, dg)
+                        if mul_c(tail, pb_U) <= eps_row:
+                            return tail
+        return None
+
+    def _sum_upper(tail_mode: int, pb_U: Decimal, ts: list[tuple[int, int, Decimal]]) -> Decimal:
+        inner = _DEC_ZERO
+        check_tail = use_tail and tail_mode != 0
+        if all_pos_U:
+            if not check_tail:
+                for c, ad, cd in ts:
+                    inner = add_c(inner, mul_c(mul_c(cd, p2U_p[c]), p3U_p[ad]))
+            else:
+                for c, ad, cd in ts:
+                    t_in = mul_c(mul_c(cd, p2U_p[c]), p3U_p[ad])
+                    if mul_c(t_in, pb_U) <= eps_row:
+                        tail = _can_break_tail(tail_mode, c, ad, t_in, pb_U)
+                        if tail is not None:
+                            inner = add_c(inner, tail)
+                            break
+                    inner = add_c(inner, t_in)
+        else:
+            for c, ad, cd in ts:
+                if (p2zU and c != 0) or (p3zU and ad != 0):
+                    continue
+                t_in = mul_c(mul_c(cd, p2U_p[c]), p3U_p[ad])
+                if check_tail and mul_c(t_in, pb_U) <= eps_row:
+                    tail = _can_break_tail(tail_mode, c, ad, t_in, pb_U)
+                    if tail is not None:
+                        inner = add_c(inner, tail)
+                        break
+                inner = add_c(inner, t_in)
+        return mul_c(inner, pb_U)
+
+    def _sum_lower(tail_mode: int, pb_L: Decimal, pb_U: Decimal, ts: list[tuple[int, int, Decimal]]) -> Decimal:
+        inner = _DEC_ZERO
+        check_tail = use_tail and tail_mode != 0
+        if all_pos_L:
+            if not check_tail:
+                for c, ad, cd in ts:
+                    inner = add_f(inner, mul_f(mul_f(cd, p2L_p[c]), p3L_p[ad]))
+            else:
+                for c, ad, cd in ts:
+                    t_in = mul_f(mul_f(cd, p2L_p[c]), p3L_p[ad])
+                    # Only compute t_up once t_in <= eps_row (since t_in * pb_L <= t_up * pb_U).
+                    if mul_f(t_in, pb_L) <= eps_row:
+                        t_up = mul_c(mul_c(cd, p2U_p[c]), p3U_p[ad])
+                        if mul_c(t_up, pb_U) <= eps_row:
+                            if _can_break_tail(tail_mode, c, ad, t_up, pb_U) is not None:
+                                break
+                    inner = add_f(inner, t_in)
+        else:
+            for c, ad, cd in ts:
+                if (p2zL and c != 0) or (p3zL and ad != 0):
+                    continue
+                t_in = mul_f(mul_f(cd, p2L_p[c]), p3L_p[ad])
+                if check_tail and mul_f(t_in, pb_L) <= eps_row and not (p2zU and c != 0) and not (p3zU and ad != 0):
+                    t_up = mul_c(mul_c(cd, p2U_p[c]), p3U_p[ad])
+                    if mul_c(t_up, pb_U) <= eps_row:
+                        if _can_break_tail(tail_mode, c, ad, t_up, pb_U) is not None:
+                            break
+                inner = add_f(inner, t_in)
+        return mul_f(inner, pb_L)
+
+    for b, kind, tail_mode, ts in rows:
+        if kind == 0 or (p1zU and b != 0):
+            continue
+        m = n - b
+        pb_U = p1U_p[b]
+        qb_U = mul_c(mul_c(comb_n[b], pb_U), p23U_p[m])
+        if kind == 1:
+            if want_ub:
+                tot_ub = add_c(tot_ub, qb_U)
+            if want_lb and not (p1zL and b != 0):
+                tot_lb = add_f(tot_lb, mul_f(mul_f(comb_n[b], p1L_p[b]), p23L_p[m]))
+            continue
+        if use_tail and qb_U <= eps_row:
+            if want_ub:
+                tot_ub = add_c(tot_ub, qb_U)
+            continue
+        if kind == 2:
+            if want_ub:
+                r_ub = _sum_upper(tail_mode, pb_U, ts)
+                tot_ub = add_c(tot_ub, r_ub if r_ub <= qb_U else qb_U)
+            if want_lb and not (p1zL and b != 0):
+                tot_lb = add_f(tot_lb, _sum_lower(tail_mode, p1L_p[b], pb_U, ts))
+        else:
+            if want_ub:
+                if p1zL and b != 0:
+                    tot_ub = add_c(tot_ub, qb_U)
+                else:
+                    comp_lb = _sum_lower(tail_mode, p1L_p[b], pb_U, ts)
+                    r_ub = sub_c(qb_U, comp_lb)
+                    if r_ub > _DEC_ZERO:
+                        tot_ub = add_c(tot_ub, r_ub if r_ub <= qb_U else qb_U)
+            if want_lb and not (p1zL and b != 0):
+                qb_L = mul_f(mul_f(comb_n[b], p1L_p[b]), p23L_p[m])
+                comp_ub = _sum_upper(tail_mode, pb_U, ts)
+                r_lb = sub_f(qb_L, comp_ub)
+                if r_lb > _DEC_ZERO:
+                    tot_lb = add_f(tot_lb, r_lb)
+
+    if want_ub and tot_ub > _DEC_ONE:
+        tot_ub = _DEC_ONE
+    if want_lb:
+        if tot_lb < _DEC_ZERO:
+            tot_lb = _DEC_ZERO
+        elif want_ub and tot_lb > tot_ub:
+            tot_lb = tot_ub
+    return tot_lb, tot_ub, p23_cache
+
+
+def _dec_quadratic_max_upper(
+    d1: Decimal,
+    m2_hi: Decimal,
+    h_left: Decimal,
+    h_right: Decimal,
+    ctx_floor: Context,
+    ctx_ceil: Context,
+) -> Decimal:
+    """Strictly outward `Decimal` upper bound on `max_{ds in [-h_left, h_right]} (d1*ds + 0.5*m2_hi*ds^2)`."""
+    if d1 == _DEC_ZERO:
+        if m2_hi <= _DEC_ZERO:
+            return _DEC_ZERO
+        hh = h_left if h_left >= h_right else h_right
+        return ctx_ceil.multiply(ctx_ceil.multiply(_DEC_HALF, m2_hi), ctx_ceil.multiply(hh, hh))
+    if d1 > _DEC_ZERO:
+        ad1, h_pos = d1, h_right
+    else:
+        ad1, h_pos = d1.copy_negate(), h_left
+    if m2_hi >= _DEC_ZERO:
+        if m2_hi == _DEC_ZERO:
+            return ctx_ceil.multiply(ad1, h_pos)
+        hh = h_left if h_left >= h_right else h_right
+        lin = ctx_ceil.multiply(ad1, hh)
+        quad = ctx_ceil.multiply(ctx_ceil.multiply(_DEC_HALF, m2_hi), ctx_ceil.multiply(hh, hh))
+        return ctx_ceil.add(lin, quad)
+    # m2_hi < 0: strictly concave, unconstrained maximizer v = ad1 / (-m2_hi) > 0.
+    neg_m2 = m2_hi.copy_negate()
+    v_lo = ctx_floor.divide(ad1, neg_m2)
+    if v_lo >= h_pos:
+        # Vertex lies at or beyond h_pos -> increasing on [0, h_pos], max at delta = h_pos.
+        lin = ctx_ceil.multiply(ad1, h_pos)
+        # m2_hi < 0, so using floor(h_pos^2) <= h_pos^2 gives a strictly valid upper bound!
+        neg_quad = ctx_ceil.multiply(ctx_ceil.multiply(_DEC_HALF, m2_hi), ctx_floor.multiply(h_pos, h_pos))
+        return ctx_ceil.add(lin, neg_quad)
+    # Otherwise bound by exact unconstrained vertex value ad1^2 / (2 * (-m2_hi)), capped by linear term ad1 * h_pos.
+    lin_cap = ctx_ceil.multiply(ad1, h_pos)
+    neg_2m2 = ctx_floor.multiply(_DEC_TWO, neg_m2)
+    if neg_2m2 > _DEC_ZERO:
+        v_ub = ctx_ceil.divide(ctx_ceil.multiply(ad1, ad1), neg_2m2)
+        return v_ub if v_ub < lin_cap else lin_cap
+    return lin_cap
+
+
+def _build_dec_boundary_groups(
+    n: int,
+    r_mat: np.ndarray,
+    fact: tuple[int, ...],
+) -> tuple[
+    list[tuple[int, list[tuple[int, int, Decimal]]]],
+    list[tuple[int, list[tuple[int, int, Decimal]]]],
+    list[tuple[int, list[tuple[int, int, Decimal]]]],
+    list[tuple[int, list[tuple[int, int, Decimal]]]],
+]:
+    """Build exact `Decimal` monomial groups for `B_1^+, B_1^-, B_2^+, B_2^-` (zero log/exp)."""
+    b1_arr, c1_arr, ad1_arr, _ = _get_trinomial_lattice(n - 1)
+    w1_all = r_mat[b1_arr + 1, c1_arr] + r_mat[b1_arr, c1_arr + 1] - 2 * r_mat[b1_arr, c1_arr]
+    b1_pos: dict[int, list[tuple[int, int, Decimal]]] = {}
+    b1_neg: dict[int, list[tuple[int, int, Decimal]]] = {}
+    fn1 = fact[n - 1]
+    nz1 = np.nonzero(w1_all)[0]
+    for idx in nz1:
+        bi = int(b1_arr[idx])
+        ci = int(c1_arr[idx])
+        adi = int(ad1_arr[idx])
+        wi = int(w1_all[idx])
+        coeff = Decimal((fn1 // (fact[bi] * fact[ci] * fact[adi])) * abs(wi))
+        (b1_pos if wi > 0 else b1_neg).setdefault(bi, []).append((ci, adi, coeff))
+
+    b2_pos: dict[int, list[tuple[int, int, Decimal]]] = {}
+    b2_neg: dict[int, list[tuple[int, int, Decimal]]] = {}
+    if n >= 2:
+        w1_mat = np.zeros((n + 1, n + 1), dtype=np.int8)
+        if nz1.size:
+            w1_mat[b1_arr[nz1], c1_arr[nz1]] = w1_all[nz1]
+        b2_arr, c2_arr, ad2_arr, _ = _get_trinomial_lattice(n - 2)
+        w2_all = w1_mat[b2_arr + 1, c2_arr] + w1_mat[b2_arr, c2_arr + 1] - 2 * w1_mat[b2_arr, c2_arr]
+        fn2 = fact[n - 2]
+        for idx in np.nonzero(w2_all)[0]:
+            bi = int(b2_arr[idx])
+            ci = int(c2_arr[idx])
+            adi = int(ad2_arr[idx])
+            wi = int(w2_all[idx])
+            coeff = Decimal((fn2 // (fact[bi] * fact[ci] * fact[adi])) * abs(wi))
+            (b2_pos if wi > 0 else b2_neg).setdefault(bi, []).append((ci, adi, coeff))
+
+    return sorted(b1_pos.items()), sorted(b1_neg.items()), sorted(b2_pos.items()), sorted(b2_neg.items())
+
+
+def _verify_partition_cover(
+    covered: Mapping[Decimal, Decimal],
+    start_edge: Decimal,
+    dom_lo: Decimal,
+    dom_hi: Decimal,
+) -> bool:
+    """Verify exact gap-free contiguous coverage of `[dom_lo, dom_hi]` by `Decimal` intervals."""
+    if not covered or start_edge > dom_lo:
+        return False
+    cur = start_edge
+    visited = 0
+    limit = len(covered)
+    while cur in covered:
+        nxt = covered[cur]
+        if nxt < cur:
+            return False
+        cur = nxt
+        visited += 1
+        if visited > limit:
+            return False
+    return visited == limit and cur >= dom_hi
+
+
+def certify_trinomial_supremum_directed_rounding(
+    n: int,
+    delta0: float | int | Decimal | Fraction,
+    rejection_region: np.ndarray | Sequence[tuple[int, int]],
+    *,
+    k_obs: tuple[int, int] | None = None,
+    eff_lo: float | int | Decimal | Fraction | None = None,
+    eff_hi: float | int | Decimal | Fraction | None = None,
+    initial_edges: Sequence[float | int | Decimal | Fraction] | None = None,
+    hint_argmax: float | int | Decimal | Fraction | None = None,
+    tol: float | Decimal = DEFAULT_BNB_TOL,
+    early_stop_alpha: float | Decimal | None = None,
+    gamma: float | Decimal = 0.0,
+    decimal_prec: int = DEFAULT_CERT_DECIMAL_PREC,
+    max_cert_subdivisions: int = DEFAULT_MAX_BNB_INTERVALS,
+) -> dict[str, Any]:
+    """Independently certify `sup_{u in domain} P_u(R)` via directed-rounding `Decimal`.
+
+    Uses ONLY Python stdlib `Decimal` (`ROUND_FLOOR` / `ROUND_CEILING`) and exact
+    arbitrary-precision Python `int` factorials / multinomial coefficients — ZERO
+    `math.log`, ZERO `math.exp`, ZERO float padding heuristics.
+
+    For `float` margins `delta0`, the verifier encloses both `Decimal.from_float(delta0)`
+    and `Decimal(str(delta0))` simultaneously so the returned upper bound dominates
+    exact `Decimal` evaluations under either binary64 or decimal-literal semantics.
+    """
+    if isinstance(n, bool) or not isinstance(n, (int, np.integer)) or int(n) <= 0:
+        raise ValueError(f"n must be a positive integer, got {n!r}")
+    n_int = int(n)
+    if k_obs is not None:
+        if len(k_obs) != 2:
+            raise ValueError(f"k_obs must be a 2-tuple (n10, n01), got {k_obs!r}")
+        _validate_counts(n_int, int(k_obs[0]), int(k_obs[1]))
+    prec = int(decimal_prec)
+    if prec < 28:
+        raise ValueError(f"decimal_prec must be >= 28, got {decimal_prec!r}")
+    max_iv = int(max_cert_subdivisions)
+    if max_iv < 1:
+        raise ValueError(f"max_cert_subdivisions must be >= 1, got {max_cert_subdivisions!r}")
+
+    ctx_floor = Context(prec=prec, rounding=ROUND_FLOOR)
+    ctx_ceil = Context(prec=prec, rounding=ROUND_CEILING)
+
+    d0_lo, d0_hi = _to_decimal_interval(delta0, ctx_floor, ctx_ceil, widen_float_str=True)
+    if d0_lo < -_DEC_ONE or d0_hi > _DEC_ONE:
+        raise ValueError(f"delta0 must be in [-1, 1], got {delta0!r}")
+
+    tol_lo, _ = _to_decimal_interval(tol, ctx_floor, ctx_ceil, widen_float_str=False)
+    if tol_lo <= _DEC_ZERO or tol_lo >= _DEC_HALF:
+        raise ValueError(f"tol must be strictly in (0, 0.5), got {tol!r}")
+    tol_float = float(tol)
+
+    gamma_lo, gamma_hi = _to_decimal_interval(gamma, ctx_floor, ctx_ceil, widen_float_str=True)
+    if gamma_lo < _DEC_ZERO or gamma_hi >= _DEC_HALF:
+        raise ValueError(f"gamma must be in [0, 0.5), got {gamma!r}")
+    berger_boos_restricted = bool(eff_lo is not None or eff_hi is not None)
+
+    es_lo: Decimal | None = None
+    es_float: float | None = None
+    if early_stop_alpha is not None:
+        es_lo, _ = _to_decimal_interval(early_stop_alpha, ctx_floor, ctx_ceil, widen_float_str=False)
+        es_float = float(early_stop_alpha)
+
+    # Full feasible domain enclosure covering every d in [d0_lo, d0_hi].
+    full_dom_lo = _DEC_ZERO if d0_hi >= _DEC_ZERO else ctx_floor.plus(d0_hi.copy_negate())
+    full_dom_hi = ctx_ceil.divide(ctx_ceil.subtract(_DEC_ONE, d0_lo), _DEC_TWO)
+    u_min_strict = _DEC_ZERO if d0_lo >= _DEC_ZERO else ctx_ceil.plus(d0_lo.copy_negate())
+    u_max_strict = ctx_floor.divide(ctx_floor.subtract(_DEC_ONE, d0_hi), _DEC_TWO)
+
+    if eff_lo is not None:
+        elo_l, _ = _to_decimal_interval(eff_lo, ctx_floor, ctx_ceil, widen_float_str=True)
+        dom_lo = elo_l if elo_l > full_dom_lo else full_dom_lo
+    else:
+        dom_lo = full_dom_lo
+    if eff_hi is not None:
+        _, ehi_h = _to_decimal_interval(eff_hi, ctx_floor, ctx_ceil, widen_float_str=True)
+        dom_hi = ehi_h if ehi_h < full_dom_hi else full_dom_hi
+    else:
+        dom_hi = full_dom_hi
+    if dom_hi < dom_lo:
+        dom_hi = dom_lo
+
+    def _finalize(
+        raw_ub: Decimal,
+        raw_lb: Decimal,
+        best_u_dec: Decimal,
+        partition_ok: bool,
+        n_intervals: int,
+        n_splits: int,
+        n_heap: int,
+        converged_raw: bool,
+    ) -> dict[str, Any]:
+        ub_clamped = _DEC_ONE if raw_ub >= _DEC_ONE else (raw_ub if raw_ub > _DEC_ZERO else _DEC_ZERO)
+        lb_clamped = _DEC_ZERO if raw_lb <= _DEC_ZERO else (raw_lb if raw_lb <= ub_clamped else ub_clamped)
+        ub_total = _DEC_ONE if ctx_ceil.add(ub_clamped, gamma_hi) >= _DEC_ONE else ctx_ceil.add(ub_clamped, gamma_hi)
+        lb_sum = ctx_floor.add(lb_clamped, gamma_lo)
+        lb_total = _DEC_ZERO if lb_sum <= _DEC_ZERO else (lb_sum if lb_sum <= ub_total else ub_total)
+        gap_dec = ctx_ceil.subtract(ub_total, lb_total)
+        if gap_dec < _DEC_ZERO:
+            gap_dec = _DEC_ZERO
+
+        p_ub_f = _decimal_to_float_ceil(ub_total)
+        p_lb_f = _decimal_to_float_floor(lb_total)
+        if p_lb_f > p_ub_f:
+            p_lb_f = p_ub_f
+        gap_f = float(max(0.0, p_ub_f - p_lb_f))
+        outward_ok = bool(
+            Decimal.from_float(p_ub_f) >= ub_total and Decimal.from_float(p_lb_f) <= lb_total
+        )
+        valid_outer = bool(partition_ok and outward_ok)
+        certified = bool(converged_raw and valid_outer)
+        cert_meta = {
+            "method": CERT_OUTWARD_METHOD,
+            "decimal_prec": prec,
+            "zero_float_log_exp_used": True,
+            "partition_covers_domain": bool(partition_ok),
+            "n_certified_intervals": int(n_intervals),
+            "p_upper_decimal_str": str(ub_total),
+            "p_lower_decimal_str": str(lb_total),
+            "outward_float_verified": outward_ok,
+            "max_gap_decimal_str": str(gap_dec),
+            "berger_boos_restricted": berger_boos_restricted,
+        }
+        return {
+            "p_value": p_ub_f,
+            "p_value_lower_bound": p_lb_f,
+            "p_upper_decimal": ub_total,
+            "p_lower_decimal": lb_total,
+            "nuisance_argmax_theta_p01": float(best_u_dec),
+            "certified_global_supremum": certified,
+            "valid_outer_upper_bound": valid_outer,
+            "certification_gap": gap_f,
+            "n_bnb_intervals": int(n_intervals),
+            "n_bnb_splits": int(n_splits),
+            "n_active_heap_intervals": int(n_heap),
+            "bnb_converged": bool(converged_raw and partition_ok),
+            "outward_rounding_certificate": cert_meta,
+        }
+
+    # Early return if gamma alone already exceeds early_stop_alpha.
+    if es_lo is not None and es_float is not None and gamma_lo > es_lo:
+        mid_d = ctx_floor.divide(ctx_floor.add(dom_lo, dom_hi), _DEC_TWO)
+        return _finalize(_DEC_ONE, _DEC_ZERO, mid_d, True, 1, 0, 0, True)
+
+    b_arr, c_arr, ad_arr, _ = _get_trinomial_lattice(n_int)
+    if isinstance(rejection_region, np.ndarray) and rejection_region.dtype == bool:
+        if rejection_region.shape != b_arr.shape:
+            raise ValueError(
+                f"rejection_region mask shape {rejection_region.shape} != lattice shape {b_arr.shape}"
+            )
+        mask = rejection_region
+    else:
+        r_set = {(int(bi), int(ci)) for bi, ci in rejection_region}
+        for bi, ci in r_set:
+            _validate_counts(n_int, bi, ci)
+        mask = np.array([(int(bi), int(ci)) in r_set for bi, ci in zip(b_arr, c_arr)], dtype=bool)
+
+    n_true = int(np.count_nonzero(mask))
+    total_states = int(b_arr.size)
+    if n_true == total_states:
+        mid_d = ctx_floor.divide(ctx_floor.add(dom_lo, dom_hi), _DEC_TWO)
+        return _finalize(_DEC_ONE, _DEC_ONE, mid_d, True, 1, 0, 0, True)
+    if n_true == 0:
+        mid_d = ctx_floor.divide(ctx_floor.add(dom_lo, dom_hi), _DEC_TWO)
+        return _finalize(_DEC_ZERO, _DEC_ZERO, mid_d, True, 1, 0, 0, True)
+
+    fact = _get_int_factorials(n_int)
+    r_mat = np.zeros((n_int + 1, n_int + 1), dtype=np.int8)
+    r_mat[b_arr[mask], c_arr[mask]] = 1
+    rows, comb_n, mixed_terms = _build_dec_row_spec(n_int, r_mat, fact)
+    dec_ints = [Decimal(k) for k in range(n_int + 2)]
+    eps_row = (
+        ctx_floor.divide(tol_lo, Decimal(1000 * (n_int + 1)))
+        if mixed_terms > 256
+        else _DEC_ZERO
+    )
+
+    def _eval_box_r(
+        pL: tuple[Decimal, Decimal, Decimal],
+        pU: tuple[Decimal, Decimal, Decimal],
+        pL_pows: tuple[list[Decimal], list[Decimal], list[Decimal]],
+        pU_pows: tuple[list[Decimal], list[Decimal], list[Decimal]],
+        *,
+        need_lb: bool = False,
+    ) -> tuple[Decimal, Decimal]:
+        """Return `(lb, ub)` on `P_u(R)` over box `(pL, pU)` using exact `Decimal` only."""
+        _, ub_v, _ = _dec_eval_rows(
+            n_int, rows, comb_n, dec_ints, pL, pU, pL_pows, pU_pows, ctx_floor, ctx_ceil, eps_row,
+            want_ub=True, want_lb=need_lb,
+        )
+        if not need_lb:
+            return _DEC_ZERO, ub_v
+        lb_v, ub_v, _ = _dec_eval_rows(
+            n_int, rows, comb_n, dec_ints, pL, pU, pL_pows, pU_pows, ctx_floor, ctx_ceil, eps_row,
+            want_ub=True, want_lb=True,
+        )
+        return lb_v, ub_v
+
+    # Sliding per-edge power cache shared across Pass 1, midpoint B_1, and P(u).
+    edge_pow_cache: dict[Decimal, tuple[tuple[Decimal, Decimal, Decimal], tuple[Decimal, Decimal, Decimal], tuple[list[Decimal], list[Decimal], list[Decimal]], tuple[list[Decimal], list[Decimal], list[Decimal]], bool]] = {}
+
+    def _edge_pows(u: Decimal) -> tuple[tuple[Decimal, Decimal, Decimal], tuple[Decimal, Decimal, Decimal], tuple[list[Decimal], list[Decimal], list[Decimal]], tuple[list[Decimal], list[Decimal], list[Decimal]], bool]:
+        got = edge_pow_cache.get(u)
+        if got is not None:
+            return got
+        pLu, pUu, ok_f = _dec_prob_box(u, u, d0_lo, d0_hi, ctx_floor, ctx_ceil)
+        pLp = (
+            _dec_power_table(pLu[0], n_int, ctx_floor),
+            _dec_power_table(pLu[1], n_int, ctx_floor),
+            _dec_power_table(pLu[2], n_int, ctx_floor),
+        )
+        pUp = (
+            _dec_power_table(pUu[0], n_int, ctx_ceil),
+            _dec_power_table(pUu[1], n_int, ctx_ceil),
+            _dec_power_table(pUu[2], n_int, ctx_ceil),
+        )
+        res = (pLu, pUu, pLp, pUp, ok_f)
+        if len(edge_pow_cache) < 1024:
+            edge_pow_cache[u] = res
+        return res
+
+    def _eval_pt_bounds(u: Decimal, *, need_lb: bool = True) -> tuple[Decimal, Decimal, bool]:
+        pL, pU, pL_pows, pU_pows, ok_feas = _edge_pows(u)
+        want_lb = bool(need_lb and ok_feas)
+        lb_v, ub_v, _ = _dec_eval_rows(
+            n_int, rows, comb_n, dec_ints, pL, pU, pL_pows, pU_pows, ctx_floor, ctx_ceil, eps_row,
+            want_ub=True, want_lb=want_lb,
+        )
+        return (lb_v if want_lb else _DEC_ZERO), ub_v, ok_feas
+
+    # Singleton domain case (e.g., degenerate delta0 or point-collapsed Berger-Boos).
+    if dom_hi <= dom_lo:
+        lb0, ub0, _ = _eval_pt_bounds(dom_lo)
+        gap0 = ctx_ceil.subtract(ub0, lb0)
+        return _finalize(ub0, lb0, dom_lo, True, 1, 0, 0, bool(gap0 <= tol_lo))
+
+    # Build contiguous exact Decimal initial edges covering [dom_lo, dom_hi].
+    edge_set: set[Decimal] = {dom_lo, dom_hi}
+    if dom_lo < u_min_strict < dom_hi:
+        edge_set.add(u_min_strict)
+    if dom_lo < u_max_strict < dom_hi:
+        edge_set.add(u_max_strict)
+    if initial_edges is not None:
+        for raw_e in initial_edges:
+            el, eh = _to_decimal_interval(raw_e, ctx_floor, ctx_ceil, widen_float_str=False)
+            for cand in (el, eh):
+                if dom_lo <= cand <= dom_hi:
+                    edge_set.add(cand)
+    else:
+        n_init_panels = 64
+        span = ctx_ceil.subtract(dom_hi, dom_lo)
+        n_dec = Decimal(n_init_panels)
+        for i in range(1, n_init_panels):
+            cand = ctx_floor.add(dom_lo, ctx_floor.divide(ctx_floor.multiply(span, Decimal(i)), n_dec))
+            if dom_lo < cand < dom_hi:
+                edge_set.add(cand)
+
+    edges = sorted(edge_set)
+    n_init_iv = len(edges) - 1
+    covered: dict[Decimal, Decimal] = {edges[i]: edges[i + 1] for i in range(n_init_iv)}
+    start_edge = edges[0]
+
+    def _is_early_lb_exceeded(lb_cand: Decimal) -> bool:
+        if es_lo is None or es_float is None:
+            return False
+        return ctx_floor.add(lb_cand, gamma_lo) > es_lo
+
+    def _is_early_ub_below(ub_cand: Decimal) -> bool:
+        if es_lo is None or es_float is None:
+            return False
+        tot = _DEC_ONE if ctx_ceil.add(ub_cand, gamma_hi) >= _DEC_ONE else ctx_ceil.add(ub_cand, gamma_hi)
+        return _decimal_to_float_ceil(tot) <= es_float
+
+    def _is_gap_closed(ub_cand: Decimal, lb_cand: Decimal) -> bool:
+        ub_tot = _DEC_ONE if ctx_ceil.add(ub_cand, gamma_hi) >= _DEC_ONE else ctx_ceil.add(ub_cand, gamma_hi)
+        lb_sum = ctx_floor.add(lb_cand, gamma_lo)
+        lb_tot = _DEC_ZERO if lb_sum <= _DEC_ZERO else (lb_sum if lb_sum <= ub_tot else ub_tot)
+        gap_d = ctx_ceil.subtract(ub_tot, lb_tot)
+        if gap_d > tol_lo:
+            return False
+        return (_decimal_to_float_ceil(ub_tot) - _decimal_to_float_floor(lb_tot)) <= tol_float
+
+    # Affine exact case n = 1: global supremum is attained at an endpoint of [u_min(d), u_max(d)].
+    if n_int == 1:
+        end_boxes = [(dom_lo, min(dom_hi, u_min_strict) if dom_lo < u_min_strict else dom_lo)]
+        hi_left = max(dom_lo, u_max_strict) if u_max_strict < dom_hi else dom_hi
+        end_boxes.append((hi_left, dom_hi))
+        best_lb = _DEC_ZERO
+        best_ub = _DEC_ZERO
+        best_u = dom_lo
+        for ba, bb in end_boxes:
+            pL_b, pU_b, _ = _dec_prob_box(ba, bb, d0_lo, d0_hi, ctx_floor, ctx_ceil)
+            pL_bp = (_dec_power_table(pL_b[0], 1, ctx_floor), _dec_power_table(pL_b[1], 1, ctx_floor), _dec_power_table(pL_b[2], 1, ctx_floor))
+            pU_bp = (_dec_power_table(pU_b[0], 1, ctx_ceil), _dec_power_table(pU_b[1], 1, ctx_ceil), _dec_power_table(pU_b[2], 1, ctx_ceil))
+            _, ub_b = _eval_box_r(pL_b, pU_b, pL_bp, pU_bp, need_lb=False)
+            if ub_b > best_ub:
+                best_ub = ub_b
+        for pt in (max(dom_lo, u_min_strict), min(dom_hi, u_max_strict)):
+            if dom_lo <= pt <= dom_hi:
+                lb_pt, ub_pt, ok_pt = _eval_pt_bounds(pt)
+                if ok_pt and lb_pt > best_lb:
+                    best_lb = lb_pt
+                    best_u = pt
+                if ub_pt > best_ub:
+                    best_ub = ub_pt
+        cov_ok = _verify_partition_cover(covered, start_edge, dom_lo, dom_hi)
+        return _finalize(best_ub, best_lb, best_u, cov_ok, n_init_iv, 0, 0, True)
+
+    best_lb = _DEC_ZERO
+    best_ub = _DEC_ZERO
+    best_u = dom_lo
+
+    # Always seed feasible domain endpoints first (catches boundary peaks like (64,0,0,-0.05) immediately!)
+    seed_pts: list[Decimal] = []
+    if hint_argmax is not None:
+        hl, hh_ = _to_decimal_interval(hint_argmax, ctx_floor, ctx_ceil, widen_float_str=False)
+        for h_pt in (hl, hh_):
+            if dom_lo <= h_pt <= dom_hi:
+                seed_pts.append(h_pt)
+    for ep_pt in (max(dom_lo, u_min_strict), min(dom_hi, u_max_strict)):
+        if dom_lo <= ep_pt <= dom_hi:
+            seed_pts.append(ep_pt)
+
+    seen_seeds: set[Decimal] = set()
+    for s_pt in seed_pts:
+        if s_pt in seen_seeds:
+            continue
+        seen_seeds.add(s_pt)
+        lb_h, _, ok_h = _eval_pt_bounds(s_pt, need_lb=True)
+        if ok_h and lb_h > best_lb:
+            best_lb = lb_h
+            best_u = s_pt
+            if _is_early_lb_exceeded(best_lb):
+                cov_ok = _verify_partition_cover(covered, start_edge, dom_lo, dom_hi)
+                return _finalize(_DEC_ONE, best_lb, best_u, cov_ok, n_init_iv, 0, 0, True)
+
+    b1p, b1n, b2p, b2n = _build_dec_boundary_groups(n_int, r_mat, fact)
+    n1_dec = Decimal(n_int)
+    n2_dec = Decimal(n_int * (n_int - 1))
+
+    pt_cache: dict[Decimal, tuple[Decimal, Decimal, bool, bool, tuple[list[Decimal], list[Decimal]]]] = {}
+
+    def _register_pt(u: Decimal, *, skip_lb_if_dominated: bool = True) -> tuple[Decimal, Decimal]:
+        nonlocal best_lb, best_ub, best_u
+        got = pt_cache.get(u)
+        if got is None:
+            pL, pU, pL_pows, pU_pows, ok_feas = _edge_pows(u)
+            want_lb = (not skip_lb_if_dominated) and ok_feas
+            lb_v, ub_v, p23_c = _dec_eval_rows(
+                n_int, rows, comb_n, dec_ints, pL, pU, pL_pows, pU_pows, ctx_floor, ctx_ceil, eps_row,
+                want_ub=True, want_lb=want_lb,
+            )
+            has_lb = bool(want_lb or not ok_feas)
+            if skip_lb_if_dominated and ok_feas and ub_v > best_lb:
+                lb_v, _, p23_c = _dec_eval_rows(
+                    n_int, rows, comb_n, dec_ints, pL, pU, pL_pows, pU_pows, ctx_floor, ctx_ceil, eps_row,
+                    want_ub=False, want_lb=True, p23_cache=p23_c,
+                )
+                if lb_v > ub_v:
+                    lb_v = ub_v
+                has_lb = True
+            if len(pt_cache) < 2048:
+                pt_cache[u] = (lb_v, ub_v, ok_feas, has_lb, p23_c)
+        else:
+            lb_v, ub_v, ok_feas, has_lb, p23_c = got
+            if (not has_lb) and ok_feas and ((not skip_lb_if_dominated) or ub_v > best_lb):
+                pL, pU, pL_pows, pU_pows, _ = _edge_pows(u)
+                lb_v, _, p23_c = _dec_eval_rows(
+                    n_int, rows, comb_n, dec_ints, pL, pU, pL_pows, pU_pows, ctx_floor, ctx_ceil, eps_row,
+                    want_ub=False, want_lb=True, p23_cache=p23_c,
+                )
+                if lb_v > ub_v:
+                    lb_v = ub_v
+                if len(pt_cache) < 2048:
+                    pt_cache[u] = (lb_v, ub_v, ok_feas, True, p23_c)
+        if ok_feas and lb_v > best_lb:
+            best_lb = lb_v
+            best_u = u
+        if ub_v > best_ub:
+            best_ub = ub_v
+        return lb_v, ub_v
+
+    def _classify_interval(a: Decimal, b: Decimal) -> tuple[int, tuple[Decimal, Decimal, Decimal], tuple[Decimal, Decimal, Decimal], list[Decimal], list[Decimal], list[Decimal], list[Decimal], list[Decimal], list[Decimal], bool, Decimal, Decimal]:
+        """Classify `[a, b]` using exact `Decimal` `B_1`: `1=INC`, `-1=DEC`, `0=UNK`, plus `(m1_lo, m1_hi)`."""
+        pLa, pUa, pLap, pUap, _ = _edge_pows(a)
+        pLb, pUb, pLbp, pUbp, _ = _edge_pows(b)
+        raw_1l = ctx_floor.add(a, d0_lo)
+        raw_3l = ctx_floor.subtract(ctx_floor.subtract(_DEC_ONE, ctx_ceil.multiply(_DEC_TWO, b)), d0_hi)
+        ok_feas = (a >= _DEC_ZERO) and (raw_1l >= _DEC_ZERO) and (raw_3l >= _DEC_ZERO)
+        pL = (pLa[0], pLa[1], pLb[2])
+        pU = (pUb[0], pUb[1], pUa[2])
+        p1L_p, p2L_p, p3L_p = pLap[0], pLap[1], pLbp[2]
+        p1U_p, p2U_p, p3U_p = pUbp[0], pUbp[1], pUap[2]
+        if not ok_feas:
+            return 0, pL, pU, p1L_p, p2L_p, p3L_p, p1U_p, p2U_p, p3U_p, False, _DEC_ZERO, _DEC_ZERO
+        p1zL, p2zL, p3zL = (pL[0] == _DEC_ZERO, pL[1] == _DEC_ZERO, pL[2] == _DEC_ZERO)
+        p1zU, p2zU, p3zU = (pU[0] == _DEC_ZERO, pU[1] == _DEC_ZERO, pU[2] == _DEC_ZERO)
+        s1p_U = _dec_eval_grouped(b1p, p1U_p, p2U_p, p3U_p, p1zU, p2zU, p3zU, ctx_ceil)
+        s1n_L = _dec_eval_grouped(b1n, p1L_p, p2L_p, p3L_p, p1zL, p2zL, p3zL, ctx_floor)
+        m1_hi = ctx_ceil.multiply(n1_dec, ctx_ceil.subtract(s1p_U, s1n_L))
+        if m1_hi <= _DEC_ZERO:
+            return -1, pL, pU, p1L_p, p2L_p, p3L_p, p1U_p, p2U_p, p3U_p, True, _DEC_ZERO, m1_hi
+        s1p_L = _dec_eval_grouped(b1p, p1L_p, p2L_p, p3L_p, p1zL, p2zL, p3zL, ctx_floor)
+        s1n_U = _dec_eval_grouped(b1n, p1U_p, p2U_p, p3U_p, p1zU, p2zU, p3zU, ctx_ceil)
+        m1_lo = ctx_floor.multiply(n1_dec, ctx_floor.subtract(s1p_L, s1n_U))
+        if m1_lo >= _DEC_ZERO:
+            return 1, pL, pU, p1L_p, p2L_p, p3L_p, p1U_p, p2U_p, p3U_p, True, m1_lo, m1_hi
+        return 0, pL, pU, p1L_p, p2L_p, p3L_p, p1U_p, p2U_p, p3U_p, True, m1_lo, m1_hi
+
+    def _bound_unk_interval(
+        a: Decimal,
+        b: Decimal,
+        pL: tuple[Decimal, Decimal, Decimal],
+        pU: tuple[Decimal, Decimal, Decimal],
+        p1L_p: list[Decimal],
+        p2L_p: list[Decimal],
+        p3L_p: list[Decimal],
+        p1U_p: list[Decimal],
+        p2U_p: list[Decimal],
+        p3U_p: list[Decimal],
+        ok_feas: bool,
+        m1_lo: Decimal,
+        m1_hi: Decimal,
+    ) -> Decimal:
+        """Compute strictly outward `Decimal` upper bound using MVT `U_1`, clamped `U_2`, and lazy `U_0`."""
+        m = ctx_floor.divide(ctx_floor.add(a, b), _DEC_TWO)
+        if not (a < m < b):
+            _, u0, _ = _dec_eval_rows(
+                n_int, rows, comb_n, dec_ints, pL, pU, (p1L_p, p2L_p, p3L_p), (p1U_p, p2U_p, p3U_p),
+                ctx_floor, ctx_ceil, eps_row, want_ub=True, want_lb=False,
+            )
+            return u0
+        pLm, pUm, pLm_pows, pUm_pows, ok_m = _edge_pows(m)
+        if not ok_m:
+            _, u0, _ = _dec_eval_rows(
+                n_int, rows, comb_n, dec_ints, pL, pU, (p1L_p, p2L_p, p3L_p), (p1U_p, p2U_p, p3U_p),
+                ctx_floor, ctx_ceil, eps_row, want_ub=True, want_lb=False,
+            )
+            return u0
+        h_left = ctx_ceil.subtract(m, a)
+        h_right = ctx_ceil.subtract(b, m)
+
+        # Register P(m) first and try zero-extra-cost MVT U_1 using (m1_lo, m1_hi) from Pass 1!
+        _, pm_ub = _register_pt(m, skip_lb_if_dominated=True)
+        # Note: on UNK strictly feasible interval, m1_lo < 0 < m1_hi.
+        l_jump = ctx_ceil.multiply(m1_lo.copy_negate(), h_left) if m1_lo < _DEC_ZERO else _DEC_ZERO
+        r_jump = ctx_ceil.multiply(m1_hi, h_right) if m1_hi > _DEC_ZERO else _DEC_ZERO
+        u1 = ctx_ceil.add(pm_ub, l_jump if l_jump >= r_jump else r_jump)
+        if u1 > _DEC_ONE:
+            u1 = _DEC_ONE
+        if ok_feas and (u1 <= best_lb or _is_gap_closed(u1, best_lb)):
+            return u1
+
+        # Only evaluate B_1(m) and B_2([a, b]) when U_1 did not already prune/close the interval!
+        p1mL_p, p2mL_p, p3mL_p = pLm_pows
+        p1mU_p, p2mU_p, p3mU_p = pUm_pows
+        p1mzL, p2mzL, p3mzL = (pLm[0] == _DEC_ZERO, pLm[1] == _DEC_ZERO, pLm[2] == _DEC_ZERO)
+        p1mzU, p2mzU, p3mzU = (pUm[0] == _DEC_ZERO, pUm[1] == _DEC_ZERO, pUm[2] == _DEC_ZERO)
+
+        spm_L = _dec_eval_grouped(b1p, p1mL_p, p2mL_p, p3mL_p, p1mzL, p2mzL, p3mzL, ctx_floor)
+        spm_U = _dec_eval_grouped(b1p, p1mU_p, p2mU_p, p3mU_p, p1mzU, p2mzU, p3mzU, ctx_ceil)
+        snm_L = _dec_eval_grouped(b1n, p1mL_p, p2mL_p, p3mL_p, p1mzL, p2mzL, p3mzL, ctx_floor)
+        snm_U = _dec_eval_grouped(b1n, p1mU_p, p2mU_p, p3mU_p, p1mzU, p2mzU, p3mzU, ctx_ceil)
+        d1_lo = ctx_floor.multiply(n1_dec, ctx_floor.subtract(spm_L, snm_U))
+        d1_hi = ctx_ceil.multiply(n1_dec, ctx_ceil.subtract(spm_U, snm_L))
+
+        p1zL, p2zL, p3zL = (pL[0] == _DEC_ZERO, pL[1] == _DEC_ZERO, pL[2] == _DEC_ZERO)
+        p1zU, p2zU, p3zU = (pU[0] == _DEC_ZERO, pU[1] == _DEC_ZERO, pU[2] == _DEC_ZERO)
+        s2p_U = _dec_eval_grouped(b2p, p1U_p, p2U_p, p3U_p, p1zU, p2zU, p3zU, ctx_ceil)
+        s2n_L = _dec_eval_grouped(b2n, p1L_p, p2L_p, p3L_p, p1zL, p2zL, p3zL, ctx_floor)
+        m2_hi = ctx_ceil.multiply(n2_dec, ctx_ceil.subtract(s2p_U, s2n_L))
+
+        q_lo = _dec_quadratic_max_upper(d1_lo, m2_hi, h_left, h_right, ctx_floor, ctx_ceil)
+        q_hi = _dec_quadratic_max_upper(d1_hi, m2_hi, h_left, h_right, ctx_floor, ctx_ceil)
+        q_max = q_lo if q_lo >= q_hi else q_hi
+        u2 = ctx_ceil.add(pm_ub, q_max)
+        if u2 > _DEC_ONE:
+            u2 = _DEC_ONE
+        best_u_iv = u2 if (not ok_feas or u2 < u1) else u1
+
+        # Call U_0 lazily only when bound is loose (> 1, > best_lb near boundary, or infeasible overhang).
+        if not ok_feas or best_u_iv >= _DEC_ONE or (best_u_iv > best_lb and (pL[0] < Decimal("1e-3") or pL[1] < Decimal("1e-3") or pL[2] < Decimal("1e-3"))):
+            _, u0, _ = _dec_eval_rows(
+                n_int, rows, comb_n, dec_ints, pL, pU, (p1L_p, p2L_p, p3L_p), (p1U_p, p2U_p, p3U_p),
+                ctx_floor, ctx_ceil, eps_row, want_ub=True, want_lb=False,
+            )
+            return best_u_iv if best_u_iv < u0 else u0
+        return best_u_iv
+
+    # Pass 1: exact O(n) derivative monotonicity classification across all initial intervals.
+    labels: list[int] = []
+    iv_data: list[tuple[Decimal, Decimal, Any]] = []
+    for i in range(n_init_iv):
+        ea, eb = edges[i], edges[i + 1]
+        cls = _classify_interval(ea, eb)
+        labels.append(cls[0])
+        iv_data.append((ea, eb, cls))
+
+    # Monotone chain reduction: evaluate O(n^2) P(u) only at local monotone-run peaks.
+    peak_pts: set[Decimal] = set()
+    if labels[0] == -1:
+        peak_pts.add(edges[0])
+    if labels[-1] == 1:
+        peak_pts.add(edges[-1])
+    for i in range(n_init_iv - 1):
+        if labels[i] == 1 and labels[i + 1] == -1:
+            peak_pts.add(edges[i + 1])
+
+    for pt in sorted(peak_pts):
+        _register_pt(pt, skip_lb_if_dominated=True)
+        if _is_early_lb_exceeded(best_lb):
+            cov_ok = _verify_partition_cover(covered, start_edge, dom_lo, dom_hi)
+            return _finalize(_DEC_ONE, best_lb, best_u, cov_ok, n_init_iv, 0, 0, True)
+
+    # Bound every non-monotone (UNK) interval and push active ones onto max-heap (key = ub.copy_negate()).
+    heap: list[tuple[Decimal, Decimal, Decimal]] = []
+    for i in range(n_init_iv):
+        if labels[i] != 0:
+            continue
+        ea, eb, cls = iv_data[i]
+        _, pL, pU, p1L_p, p2L_p, p3L_p, p1U_p, p2U_p, p3U_p, ok_f, m1_lo, m1_hi = cls
+        ub_iv = _bound_unk_interval(ea, eb, pL, pU, p1L_p, p2L_p, p3L_p, p1U_p, p2U_p, p3U_p, ok_f, m1_lo, m1_hi)
+        if _is_early_lb_exceeded(best_lb):
+            cov_ok = _verify_partition_cover(covered, start_edge, dom_lo, dom_hi)
+            return _finalize(_DEC_ONE, best_lb, best_u, cov_ok, n_init_iv, 0, 0, True)
+        if ub_iv > best_lb:
+            heapq.heappush(heap, (ub_iv.copy_negate(), ea, eb))
+        elif ub_iv > best_ub:
+            best_ub = ub_iv
+
+    # Pass 2: adaptive exact Decimal subdivision on remaining high-UB intervals.
+    max_splits = max(0, (max_iv - n_init_iv) // 2)
+    splits = 0
+    while heap and splits < max_splits:
+        top_ub = heap[0][0].copy_negate()
+        gub = top_ub if top_ub >= best_ub else best_ub
+        if _is_gap_closed(gub, best_lb) or _is_early_ub_below(gub) or _is_early_lb_exceeded(best_lb):
+            break
+        neg_ub_cur, a, b = heapq.heappop(heap)
+        ub_cur = neg_ub_cur.copy_negate()
+        m = ctx_floor.divide(ctx_floor.add(a, b), _DEC_TWO)
+        if not (a < m < b):
+            if ub_cur > best_ub:
+                best_ub = ub_cur
+            continue
+        covered[a] = m
+        covered[m] = b
+        splits += 1
+
+        for ca, cb in ((a, m), (m, b)):
+            cls = _classify_interval(ca, cb)
+            lbl, pL, pU, p1L_p, p2L_p, p3L_p, p1U_p, p2U_p, p3U_p, ok_f, m1_lo, m1_hi = cls
+            if lbl == -1:
+                _, ub_c = _register_pt(ca, skip_lb_if_dominated=True)
+                if ub_c > best_ub:
+                    best_ub = ub_c
+            elif lbl == 1:
+                _, ub_c = _register_pt(cb, skip_lb_if_dominated=True)
+                if ub_c > best_ub:
+                    best_ub = ub_c
+            else:
+                ub_c = _bound_unk_interval(ca, cb, pL, pU, p1L_p, p2L_p, p3L_p, p1U_p, p2U_p, p3U_p, ok_f, m1_lo, m1_hi)
+                if ub_c > best_lb:
+                    heapq.heappush(heap, (ub_c.copy_negate(), ca, cb))
+                elif ub_c > best_ub:
+                    best_ub = ub_c
+            if _is_early_lb_exceeded(best_lb):
+                n_iv_now = n_init_iv + 2 * splits
+                cov_ok = _verify_partition_cover(covered, start_edge, dom_lo, dom_hi)
+                return _finalize(_DEC_ONE, best_lb, best_u, cov_ok, n_iv_now, splits, len(heap), True)
+
+    top_rem = heap[0][0].copy_negate() if heap else best_ub
+    final_ub = top_rem if top_rem >= best_ub else best_ub
+    n_intervals = n_init_iv + 2 * splits
+    cov_ok = _verify_partition_cover(covered, start_edge, dom_lo, dom_hi)
+    converged = bool(
+        _is_gap_closed(final_ub, best_lb)
+        or _is_early_ub_below(final_ub)
+        or _is_early_lb_exceeded(best_lb)
+    )
+    return _finalize(final_ub, best_lb, best_u, cov_ok, n_intervals, splits, len(heap), converged)
+
+
 def exact_unconditional_p_value_certified(
     n: int,
     n10: int,
@@ -846,25 +1960,24 @@ def exact_unconditional_p_value_certified(
     bnb_tol: float = DEFAULT_BNB_TOL,
     max_bnb_intervals: int = DEFAULT_MAX_BNB_INTERVALS,
     early_stop_alpha: float | None = None,
+    decimal_prec: int = DEFAULT_CERT_DECIMAL_PREC,
 ) -> dict[str, Any]:
     """Certified global supremum upper bound for paired binary unconditional p-value.
 
-    Over the full feasible nuisance interval `u = p01 in [max(0, -delta0), (1 - delta0)/2]`
-    (or Berger-Boos `(1 - gamma)` Clopper-Pearson sub-interval with exact `+gamma` penalty),
-    every trinomial probability term
-      `P_u(k10, k01) = C(n; k10, k01) * (u + delta0)^k10 * u^k01 * (1 - 2u - delta0)^(n - k10 - k01)`
-    is a product of three nonnegative monotone factors on any sub-interval `[a, b]`.
+    Architecture (two-stage, Dot2API #60 Item 4b):
+    1. Fast float64 proposer locates the approximate argmax and proposes an adaptive
+       initial partition covering `[max(0, -delta0), (1 - delta0)/2]` (or Berger-Boos
+       `(1 - gamma)` Clopper-Pearson sub-interval).
+    2. Independent directed-rounding `Decimal` verifier
+       (`certify_trinomial_supremum_directed_rounding`) checks gap-free coverage and
+       encloses every subinterval with ONLY `Decimal(ROUND_FLOOR / ROUND_CEILING)`
+       and exact Python `int` multinomial coefficients — ZERO `math.log`, ZERO
+       `math.exp`, and ZERO float padding heuristics in the certified upper bound.
 
-    Adaptive branch-and-bound combines:
-    1. Exact 0th-order monotone-factor interval enclosure `U_0([a, b])` over `R`:
-       `sum_{k in R} C(n; k) * (b + delta0)^k10 * b^k01 * (1 - 2a - delta0)^(n - k10 - k01)`;
-    2. Exact 1st- and 2nd-order trinomial finite-difference monotone-factor enclosures
-       over the O(n) boundary lattices `B_1 subset Delta_{n-1}` and `B_2 subset Delta_{n-2}`,
-       providing exact monotonicity pruning (`M1+ <= 0` or `M1- >= 0`) and exact quadratic
-       Taylor enclosure `U_2([a, b])` with outward IEEE-754 rounding.
-
-    Returns a dictionary whose `p_value` is guaranteed `>= sup_{u in interval} P_u(R) + gamma`
-    with `certification_gap = p_value - p_value_lower_bound <= bnb_tol` upon convergence.
+    Returns a dictionary whose `p_value` satisfies
+    `Decimal.from_float(p_value) >= p_upper_decimal >= sup_{u in interval} P_u(R) + gamma`,
+    with `certified_global_supremum=True` strictly when the directed-rounding verifier
+    converged over a verified gap-free covering partition.
     """
     _validate_counts(n, n10, n01)
     d0 = _validate_margin(delta0)
@@ -885,9 +1998,9 @@ def exact_unconditional_p_value_certified(
     lo = max(0.0, -d0)
     hi = 0.5 * (1.0 - d0)
 
-    def _cert_dict(
-        ub: float,
-        lb: float,
+    def _exact_cert_dict(
+        ub_dec: Decimal,
+        lb_dec: Decimal,
         best_u: float,
         eff_lo_: float,
         eff_hi_: float,
@@ -895,16 +2008,44 @@ def exact_unconditional_p_value_certified(
         n_splits: int,
         n_heap: int,
         converged: bool,
+        *,
+        partition_ok: bool = True,
+        bb_restricted: bool = False,
     ) -> dict[str, Any]:
-        ub_c = float(min(1.0, max(0.0, ub + gamma)))
-        lb_c = float(min(ub_c, max(0.0, lb + gamma)))
+        ctx_f = Context(prec=int(decimal_prec), rounding=ROUND_FLOOR)
+        ctx_c = Context(prec=int(decimal_prec), rounding=ROUND_CEILING)
+        g_lo, g_hi = _to_decimal_interval(gamma, ctx_f, ctx_c, widen_float_str=True)
+        ub_t = _DEC_ONE if ctx_c.add(ub_dec, g_hi) >= _DEC_ONE else ctx_c.add(ub_dec, g_hi)
+        lb_s = ctx_f.add(lb_dec, g_lo)
+        lb_t = _DEC_ZERO if lb_s <= _DEC_ZERO else (lb_s if lb_s <= ub_t else ub_t)
+        gap_d = ctx_c.subtract(ub_t, lb_t)
+        if gap_d < _DEC_ZERO:
+            gap_d = _DEC_ZERO
+        ub_c = _decimal_to_float_ceil(ub_t)
+        lb_c = _decimal_to_float_floor(lb_t)
+        if lb_c > ub_c:
+            lb_c = ub_c
         gap = float(max(0.0, ub_c - lb_c))
+        outward_ok = bool(Decimal.from_float(ub_c) >= ub_t and Decimal.from_float(lb_c) <= lb_t)
+        valid_outer = bool(partition_ok and outward_ok)
+        cert_meta = {
+            "method": CERT_OUTWARD_METHOD,
+            "decimal_prec": int(decimal_prec),
+            "zero_float_log_exp_used": True,
+            "partition_covers_domain": bool(partition_ok),
+            "n_certified_intervals": int(n_intervals),
+            "p_upper_decimal_str": str(ub_t),
+            "p_lower_decimal_str": str(lb_t),
+            "outward_float_verified": outward_ok,
+            "max_gap_decimal_str": str(gap_d),
+            "berger_boos_restricted": bool(bb_restricted),
+        }
         return {
             "p_value": ub_c,
             "p_value_lower_bound": lb_c,
             "nuisance_argmax_theta_p01": float(best_u),
-            "certified_global_supremum": bool(converged),
-            "valid_outer_upper_bound": True,
+            "certified_global_supremum": bool(converged and valid_outer),
+            "valid_outer_upper_bound": valid_outer,
             "certification_gap": gap,
             "bound_method": CERTIFIED_BOUND_METHOD,
             "nuisance_interval": [float(eff_lo_), float(eff_hi_)],
@@ -912,20 +2053,22 @@ def exact_unconditional_p_value_certified(
             "n_bnb_intervals": int(n_intervals),
             "n_bnb_splits": int(n_splits),
             "n_active_heap_intervals": int(n_heap),
-            "bnb_converged": bool(converged),
+            "bnb_converged": bool(converged and partition_ok),
             "bnb_tol": tol,
+            "outward_rounding_certificate": cert_meta,
         }
 
     # Degenerate margin endpoints delta0 = +/-1 collapse the trinomial to a point mass.
     if d0 >= 1.0:
-        pv = 1.0 if alternative == "greater" else (0.0 if n10 < n else 1.0)
-        return _cert_dict(pv, pv, lo, lo, lo, 1, 0, 0, True)
+        pv = _DEC_ONE if alternative == "greater" else (_DEC_ZERO if n10 < n else _DEC_ONE)
+        return _exact_cert_dict(pv, pv, lo, lo, lo, 1, 0, 0, True)
     if d0 <= -1.0:
-        pv = 1.0 if alternative == "less" else (0.0 if n01 < n else 1.0)
-        return _cert_dict(pv, pv, lo, lo, lo, 1, 0, 0, True)
+        pv = _DEC_ONE if alternative == "less" else (_DEC_ZERO if n01 < n else _DEC_ONE)
+        return _exact_cert_dict(pv, pv, lo, lo, lo, 1, 0, 0, True)
 
     # Optional Berger-Boos nuisance restriction (strictly valid via +gamma penalty).
     eff_lo, eff_hi = lo, hi
+    bb_restricted = False
     if gamma > 0.0:
         cp_obs = clopper_pearson_bounds(n01, n, alpha=gamma)
         ci_lo, ci_hi = cp_obs["two_sided_ci"]
@@ -933,12 +2076,17 @@ def exact_unconditional_p_value_certified(
         eff_hi = min(hi, float(ci_hi))
         if eff_lo > eff_hi:
             eff_lo, eff_hi = lo, hi
+        else:
+            bb_restricted = True
 
     if early_stop_alpha is not None:
         es_raw = float(early_stop_alpha)
         if es_raw < gamma:
             # Even if sup == 0, p_value = gamma > early_stop_alpha.
-            return _cert_dict(1.0, 0.0, 0.5 * (eff_lo + eff_hi), eff_lo, eff_hi, 1, 0, 0, True)
+            return _exact_cert_dict(
+                _DEC_ONE, _DEC_ZERO, 0.5 * (eff_lo + eff_hi), eff_lo, eff_hi, 1, 0, 0, True,
+                bb_restricted=bb_restricted,
+            )
         eff_es: float | None = es_raw - gamma
     else:
         eff_es = None
@@ -968,10 +2116,57 @@ def exact_unconditional_p_value_certified(
             mask = np.abs(z_grid) >= (abs_obs - tol_z)
 
     if np.all(mask):
-        return _cert_dict(1.0, 1.0, 0.5 * (eff_lo + eff_hi), eff_lo, eff_hi, 1, 0, 0, True)
+        return _exact_cert_dict(
+            _DEC_ONE, _DEC_ONE, 0.5 * (eff_lo + eff_hi), eff_lo, eff_hi, 1, 0, 0, True,
+            bb_restricted=bb_restricted,
+        )
     if not np.any(mask):
-        return _cert_dict(0.0, 0.0, 0.5 * (eff_lo + eff_hi), eff_lo, eff_hi, 1, 0, 0, True)
+        return _exact_cert_dict(
+            _DEC_ZERO, _DEC_ZERO, 0.5 * (eff_lo + eff_hi), eff_lo, eff_hi, 1, 0, 0, True,
+            bb_restricted=bb_restricted,
+        )
 
+    def _run_verifier(
+        proposed_edges: Sequence[float] | None,
+        hint_u: float | None,
+    ) -> dict[str, Any]:
+        ver = certify_trinomial_supremum_directed_rounding(
+            n,
+            d0,
+            mask,
+            k_obs=(n10, n01),
+            eff_lo=eff_lo if bb_restricted else None,
+            eff_hi=eff_hi if bb_restricted else None,
+            initial_edges=proposed_edges,
+            hint_argmax=hint_u,
+            tol=tol,
+            early_stop_alpha=early_stop_alpha,
+            gamma=gamma,
+            decimal_prec=decimal_prec,
+            max_cert_subdivisions=max_iv,
+        )
+        return {
+            "p_value": float(ver["p_value"]),
+            "p_value_lower_bound": float(ver["p_value_lower_bound"]),
+            "nuisance_argmax_theta_p01": float(ver["nuisance_argmax_theta_p01"]),
+            "certified_global_supremum": bool(ver["certified_global_supremum"]),
+            "valid_outer_upper_bound": bool(ver["valid_outer_upper_bound"]),
+            "certification_gap": float(ver["certification_gap"]),
+            "bound_method": CERTIFIED_BOUND_METHOD,
+            "nuisance_interval": [float(eff_lo), float(eff_hi)],
+            "full_nuisance_interval": [float(lo), float(hi)],
+            "n_bnb_intervals": int(ver["n_bnb_intervals"]),
+            "n_bnb_splits": int(ver["n_bnb_splits"]),
+            "n_active_heap_intervals": int(ver["n_active_heap_intervals"]),
+            "bnb_converged": bool(ver["bnb_converged"]),
+            "bnb_tol": tol,
+            "outward_rounding_certificate": ver["outward_rounding_certificate"],
+        }
+
+    if eff_hi <= eff_lo or n == 1:
+        return _run_verifier([eff_lo, eff_hi], eff_lo)
+
+    # --- Stage A: Fast float64 proposer (locates argmax & adaptive initial partition ONLY) ---
     bt = b_arr[mask].astype(np.float64)
     ct = c_arr[mask].astype(np.float64)
     adt = ad_arr[mask].astype(np.float64)
@@ -980,28 +2175,10 @@ def exact_unconditional_p_value_certified(
     ep = 1.0 + _FP_REL_SLACK
     em = 1.0 - _FP_REL_SLACK
 
-    if eff_hi <= eff_lo:
-        pL0, pU0 = _outward_prob_box(eff_lo, eff_lo, d0)
-        lb0 = max(0.0, _eval_trinomial_factor_sum(*pL0, bt, ct, adt, log_ct) * em)
-        ub0 = min(1.0, _eval_trinomial_factor_sum(*pU0, bt, ct, adt, log_ct) * ep)
-        return _cert_dict(ub0, lb0, eff_lo, eff_lo, eff_hi, 1, 0, 0, ub0 - lb0 <= tol)
-
-    # For n = 1, P_u(R) is affine in u so the exact global supremum sits at an endpoint.
-    if n == 1:
-        pLa, pUa = _outward_prob_box(eff_lo, eff_lo, d0)
-        pLb, pUb = _outward_prob_box(eff_hi, eff_hi, d0)
-        la = _eval_trinomial_factor_sum(*pLa, bt, ct, adt, log_ct) * em
-        ua = _eval_trinomial_factor_sum(*pUa, bt, ct, adt, log_ct) * ep
-        lb_ = _eval_trinomial_factor_sum(*pLb, bt, ct, adt, log_ct) * em
-        ub_ = _eval_trinomial_factor_sum(*pUb, bt, ct, adt, log_ct) * ep
-        best_u = eff_lo if la >= lb_ else eff_hi
-        return _cert_dict(min(1.0, max(ua, ub_)), max(0.0, max(la, lb_)), best_u, eff_lo, eff_hi, 1, 0, 0, True)
-
     b1p, b1n, b2p, b2n = _build_trinomial_derivative_boundaries(n, mask, b_arr, c_arr)
     n1 = float(n)
     n2 = float(n * (n - 1))
 
-    # Vectorized initial partition (64 panels by default when theta_grid_size >= 121).
     n_init = max(32, min(64, int(theta_grid_size) - 1))
     edges = np.linspace(eff_lo, eff_hi, n_init + 1, dtype=np.float64)
     mids = 0.5 * (edges[:-1] + edges[1:])
@@ -1039,6 +2216,9 @@ def exact_unconditional_p_value_certified(
     best_p_lb = _safe_point_lb(best_u, best_p_raw)
     best_p_ub = _safe_point_ub(best_u, best_p_raw)
 
+    if eff_es is not None and best_p_lb > eff_es:
+        return _run_verifier([float(e) for e in edges], best_u)
+
     def _eval_pt(u: float) -> float:
         p1 = max(0.0, u + d0)
         p2 = max(0.0, u)
@@ -1046,7 +2226,7 @@ def exact_unconditional_p_value_certified(
         return float(min(1.0, max(0.0, _eval_trinomial_factor_sum(p1, p2, p3, bt, ct, adt, log_ct))))
 
     def _bound_interval(a: float, b_hi: float, pa: float, pb: float, m: float, pm: float) -> tuple[float, bool]:
-        """Compute exact certified upper bound on `[a, b_hi]` and whether it is exact-monotone."""
+        """Float64 heuristic bound used solely to propose an initial partition."""
         hh = 0.5 * (b_hi - a)
         pL, pU = _outward_prob_box(a, b_hi, d0)
         int_L = pL[0] > 0.0 and pL[1] > 0.0 and pL[2] > 0.0
@@ -1066,7 +2246,6 @@ def exact_unconditional_p_value_certified(
             if m1_lo >= 0.0:
                 return _safe_point_ub(b_hi, pb), True
 
-            # Midpoint derivative enclosure (fast 2-call path when safely interior).
             p1m, p2m, p3m = m + d0, m, 1.0 - 2.0 * m - d0
             min_pm = min(p1m, p2m, p3m)
             if min_pm >= 1e-3:
@@ -1092,7 +2271,6 @@ def exact_unconditional_p_value_certified(
                 - _eval_trinomial_factor_sum_logs(l1L, l2L, l3L, *b2n) * em
             )
         else:
-            # 1. Exact first-derivative interval enclosure on O(n) boundary B_1 (monotonicity pruning).
             m1_hi = n1 * (
                 _eval_trinomial_factor_sum(*pU, *b1p) * ep
                 - _eval_trinomial_factor_sum(*pL, *b1n) * em
@@ -1106,7 +2284,6 @@ def exact_unconditional_p_value_certified(
             if m1_lo >= 0.0:
                 return _safe_point_ub(b_hi, pb), True
 
-            # 2. Exact midpoint derivative + second-derivative upper enclosure on O(n) boundary B_2.
             pLm, pUm = _outward_prob_box(m, m, d0)
             sp_m_lo = _eval_trinomial_factor_sum(*pLm, *b1p) * em
             sp_m_hi = _eval_trinomial_factor_sum(*pUm, *b1p) * ep
@@ -1120,12 +2297,10 @@ def exact_unconditional_p_value_certified(
                 - _eval_trinomial_factor_sum(*pL, *b2n) * em
             )
 
-        # Exact quadratic Taylor upper bound over delta = u - m in [-hh, hh] and d1 in [d1_lo, d1_hi].
         pm_ub = _safe_point_ub(m, pm)
         if m2_hi >= 0.0:
             u2 = pm_ub + hh * max(abs(d1_lo), abs(d1_hi)) + 0.5 * m2_hi * hh * hh
         else:
-            # Concave in delta, linear in d1 -> max achieved at one of d1 endpoints.
             ds_lo = max(-hh, min(hh, -d1_lo / m2_hi))
             ds_hi = max(-hh, min(hh, -d1_hi / m2_hi))
             u2 = max(
@@ -1133,15 +2308,12 @@ def exact_unconditional_p_value_certified(
                 pm_ub + d1_hi * ds_hi + 0.5 * m2_hi * ds_hi * ds_hi,
             )
 
-        # 3. Combine with exact 0th-order monotone-factor enclosure U_0([a, b_hi]) on R when sharp/needed.
         if u2 > 1.0 or pm < 1e-5 or min(pL) < 1e-3:
             u0 = min(1.0, _eval_trinomial_factor_sum(*pU, bt, ct, adt, log_ct) * ep)
             return min(1.0, u0, u2), False
         return min(1.0, u2), False
 
-    if eff_es is not None and best_p_lb > eff_es:
-        return _cert_dict(1.0, best_p_lb, best_u, eff_lo, eff_hi, n_init, 0, 0, True)
-
+    proposed_edges: set[float] = {float(e) for e in edges}
     heap: list[tuple[float, float, float, float, float, float, float]] = []
     for i in range(n_init):
         ea = float(edges[i])
@@ -1157,9 +2329,10 @@ def exact_unconditional_p_value_certified(
         elif ub_iv > best_p_lb:
             heapq.heappush(heap, (-ub_iv, ea, eb, pa, pb, m, pm))
 
-    max_splits = max(0, (max_iv - n_init) // 2)
+    # Keep proposer split budget bounded; Stage B subdivides independently if needed.
+    max_prop_splits = min(512, max(0, (max_iv - n_init) // 2))
     splits = 0
-    while heap and splits < max_splits:
+    while heap and splits < max_prop_splits:
         gub = max(best_p_ub, -heap[0][0])
         if gub - best_p_lb <= tol:
             break
@@ -1167,11 +2340,8 @@ def exact_unconditional_p_value_certified(
             break
         _, a, b_hi, pa, pb, m, pm = heapq.heappop(heap)
         if b_hi - a <= 1e-14 * max(1.0, abs(a)):
-            # At IEEE-754 float64 resolution limit; retain outward enclosure without infinite looping.
-            ub_leaf, _ = _bound_interval(a, b_hi, pa, pb, m, pm)
-            if ub_leaf > best_p_ub:
-                best_p_ub = ub_leaf
             continue
+        proposed_edges.add(m)
         splits += 1
 
         m1 = 0.5 * (a + m)
@@ -1206,11 +2376,8 @@ def exact_unconditional_p_value_certified(
         elif ub2 > best_p_lb:
             heapq.heappush(heap, (-ub2, m, b_hi, pm, pb, m2, pm2))
 
-    final_ub = min(1.0, max(best_p_ub, -heap[0][0] if heap else best_p_ub))
-    n_intervals = n_init + 2 * splits
-    early_done = eff_es is not None and (best_p_lb > eff_es or final_ub <= eff_es)
-    converged = bool((final_ub - best_p_lb <= tol) or early_done)
-    return _cert_dict(final_ub, best_p_lb, best_u, eff_lo, eff_hi, n_intervals, splits, len(heap), converged)
+    # --- Stage B: Independent directed-rounding Decimal verifier (ZERO log/exp/float padding) ---
+    return _run_verifier(sorted(proposed_edges), best_u)
 
 
 def exact_unconditional_p_value_counts(
@@ -1318,8 +2485,10 @@ def exact_unconditional_paired_diff_test(
         "p_value": p_val,
         "p_value_lower_bound": float(cert["p_value_lower_bound"]),
         "certified_global_supremum": bool(cert["certified_global_supremum"]),
+        "valid_outer_upper_bound": bool(cert["valid_outer_upper_bound"]),
         "certification_gap": float(cert["certification_gap"]),
         "bound_method": str(cert["bound_method"]),
+        "outward_rounding_certificate": dict(cert["outward_rounding_certificate"]),
         "nuisance_interval": list(cert["nuisance_interval"]),
         "full_nuisance_interval": list(cert["full_nuisance_interval"]),
         "n_bnb_intervals": int(cert["n_bnb_intervals"]),
