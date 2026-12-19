@@ -96,10 +96,15 @@ from research.stage22_phys_1b_v2.frontend_1bt_v2 import (
     PromptBlindPhysicalFrontend1BTV2,
     assert_prompt_blind_invariance_v2,
     audit_holonomy_defect_raw_vs_em2,
+    compare_semantic_states,
     evaluate_pair_glrt_admission,
     expected_single_tone_r2,
     extract_all_frontends_shared_pass_v2,
+    extract_discrete_physical_state,
+    project_and_shrink_cfo_coboundary,
+    radial_clamp_unit_disk,
     run_derotator_v2,
+    seal_hermitian_gram_pair_v2,
     solve_sealed_table_rule_host,
     theoretical_em2_contraction_factor,
 )
@@ -1423,6 +1428,405 @@ class TestDot61SerialAllAndRuntimeTokenizerBinding(unittest.TestCase):
                         codec_renderer=hook.spec.encode_state,
                         require_file_sha256=True,
                     )
+
+
+class TestP03HolV21SealV2P2A1AndGLRTv21W(unittest.TestCase):
+    def setUp(self) -> None:
+        torch.set_num_threads(1)
+
+    def test_seal_hermitian_gram_pair_v2_independent_h0_h1_radial_clamp_and_non_ortho(self) -> None:
+        from research.stage20_pairformer_cpu.operators_s20c import enforce_upper_hermitian, run_em2_single_branch
+
+        m_all = (~torch.eye(4, dtype=torch.bool)).unsqueeze(0)
+        # Distinct h0 (clean) vs h1 (slot-0 pi jump) + Subpanel A fade amplitude overflow (>1.28)
+        g_raw0 = np.ones((4, 4), dtype=np.complex128) - np.eye(4, dtype=np.complex128)
+        g_raw0[0, 1] = 0.5 * 1j
+        g_raw0[1, 0] = -0.5 * 1j
+        g_raw1 = g_raw0.copy()
+        g_raw1[0, :] *= -1.0
+        g_raw1[:, 0] *= -1.0
+        g0_t = enforce_upper_hermitian(torch.from_numpy(g_raw0).unsqueeze(0), zero_diag=True)
+        g1_t = enforce_upper_hermitian(torch.from_numpy(g_raw1).unsqueeze(0), zero_diag=True)
+        em2_0, _, _ = run_em2_single_branch(g0_t, m_all, alphas=(EM2_ALPHA_FROZEN_V2, EM2_ALPHA_FROZEN_V2))
+        em2_1, _, _ = run_em2_single_branch(g1_t, m_all, alphas=(EM2_ALPHA_FROZEN_V2, EM2_ALPHA_FROZEN_V2))
+        self.assertGreater(float(em2_0[0, 2, 3].abs().item()), 1.25)
+
+        st = seal_hermitian_gram_pair_v2(
+            em2_0, em2_1, g0_t, g1_t, m_all, already_unified=False, codec_name="base352"
+        )
+        self.assertTrue(st.verify_seal())
+        self.assertEqual(st.codec_name, "base352")
+        rt = st.diagnostics["seal_v2_readout"]
+        self.assertLessEqual(rt["max_abs_post_clamp"], 1.0 + 1e-12)
+        # h0 != h1 strictly preserved (slot-0 edges negated in h1 vs h0)
+        r0_02, m0_02, r1_02, m1_02 = st.state.pair_rows[1][1:]
+        self.assertGreater(r0_02, 50)
+        self.assertLess(r1_02, -50)
+
+        # Radial clamp preserves exact angle on |z| = 1.2978 (unlike independent Re/Im clamp!)
+        z_ov = 1.2978 * np.exp(1j * 0.42)
+        z_rc, clipped = radial_clamp_unit_disk(z_ov)
+        self.assertTrue(clipped)
+        self.assertAlmostEqual(abs(z_rc), 1.0, places=14)
+        self.assertAlmostEqual(math.atan2(z_rc.imag, z_rc.real), 0.42, places=14)
+
+        # N_A_NON_ORTHO emitted on NON_ORTHO edges (eliminates +-1 LSB spurious sign_h01 flip!)
+        st_a = QuantizedOperatorState(
+            mode="full",
+            detection_status="OK",
+            num_detected=4,
+            slot_rows=tuple((1, 16 * i, 100, 100) for i in range(4)),
+            pair_rows=((1, 115, 1, 115, 0),) + ((1, 115, 0, 115, 0),) * 5,
+            state_sha256="a" * 64,
+        )
+        st_b = QuantizedOperatorState(
+            mode="full",
+            detection_status="OK",
+            num_detected=4,
+            slot_rows=tuple((1, 16 * i, 100, 100) for i in range(4)),
+            pair_rows=((1, 115, -1, 115, 0),) + ((1, 115, 0, 115, 0),) * 5,
+            state_sha256="b" * 64,
+        )
+        da = extract_discrete_physical_state(st_a)
+        db = extract_discrete_physical_state(st_b)
+        self.assertEqual(da["pair_axis_h01"][0], "NON_ORTHO")
+        self.assertEqual(da["pair_sign_h01"][0], "N_A_NON_ORTHO")
+        self.assertEqual(db["pair_sign_h01"][0], "N_A_NON_ORTHO")
+        self.assertFalse(compare_semantic_states(st_a, st_b))
+
+        # Zero-magnitude edge with already_unified=False fails closed via _unified_readout_matrix ok mask
+        em2_zero_edge = em2_0.clone()
+        em2_zero_edge[0, 0, 1] = 0.0 + 0.0j
+        em2_zero_edge[0, 1, 0] = 0.0 + 0.0j
+        st_z = seal_hermitian_gram_pair_v2(
+            em2_zero_edge, em2_1, g0_t, g1_t, m_all, already_unified=False, codec_name="base352"
+        )
+        self.assertEqual(st_z.state.pair_rows[0][0], 0)
+
+    def test_hol_v2_1_option_b_rule_host_64_64_and_128_vs_0(self) -> None:
+        hol_suite = build_1bt_hol_suite(n_roots_abc=64, n_roots_d=32)
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+
+        # Surrogate frozen host matching RuleHost on legal predictions so all 64+128+32 roots execute
+        # through real seal_hermitian_gram_pair_v2, RuleHost, holonomy checks, and GLRT in <5s CPU
+        # while also exercising frozen_host_hol_v2_1_passed and Ruling M-5 Layer-3 scoped parity >=0.95!
+        def _rule_faithful_host_eval(
+            _bundle,
+            sealed,
+            query,
+            aliases,
+            *,
+            gate_mode,
+            verify_parent_immutable,
+            execution_mode_locked="BATCHED_CACHED",
+        ):
+            seal_ok = bool(sealed.verify_seal())
+            if not seal_ok:
+                return 0, 0, 0, False, False
+            rule_pred, rule_ok, _ = solve_sealed_table_rule_host(sealed.state, query, aliases)
+            r_int = 1 if bool(rule_ok) else 0
+            parity_int = 1 if (rule_pred is not None) else 0
+            return r_int, r_int, parity_int, True, True
+
+        with mock.patch(
+            "research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2._run_single_sealed_host_eval_detailed",
+            side_effect=_rule_faithful_host_eval,
+        ):
+            res = evaluate_1bt_hol_on_frozen_host_v2(
+                bundle,
+                hol_suite,
+                codec_name="base352",
+                gate_mode="frozen",
+                max_roots_per_subpanel=None,
+                execution_mode_locked="BATCHED_CACHED",
+            )
+        assert_all_finite(res, "hol_v2_1_full_64_128")
+        self.assertEqual(res["hol_schema_version"], "hol_v2_1")
+        self.assertTrue(res["full_coverage_verified"])
+        self.assertTrue(res["full_suite_passed"])
+
+        # Subpanel A: RuleHost 64/64 on T_EM2 vs 0/64 on T_EDGE, B0 == EDGE at CFO=0, max|z| <= 1.0
+        sa_h = res["subpanel_a"]["frozen_host_free_run_eval"]
+        self.assertTrue(sa_h["b0_equals_edge_at_cfo0"])
+        self.assertLessEqual(sa_h["max_abs_post_clamp"], 1.0 + 1e-12)
+        self.assertEqual(sa_h["em2_rule_host_pass"], 64)
+        self.assertEqual(sa_h["edge_rule_host_pass"], 0)
+        self.assertEqual(sa_h["b0_rule_host_pass"], 0)
+
+        # Subpanel B: RuleHost 128/128 on T_EM2 & T_EDGE vs 0/128 on T_SINGER, chord (2,3) 128/128, max|z| <= 1.0
+        sb_h = res["subpanel_b"]["frozen_host_free_run_eval"]
+        self.assertTrue(sb_h["b0_equals_edge_at_cfo0"])
+        self.assertLessEqual(sb_h["max_abs_post_clamp"], 1.0 + 1e-12)
+        self.assertEqual(sb_h["em2_rule_host_pass_total"], 128)
+        self.assertEqual(sb_h["edge_rule_host_pass_total"], 128)
+        self.assertEqual(sb_h["singer_rule_host_pass_total"], 128)
+        self.assertEqual(sb_h["em2_holonomy_rule_host_pass_total"], 128)
+        self.assertEqual(sb_h["edge_holonomy_rule_host_pass_total"], 128)
+        self.assertEqual(sb_h["singer_holonomy_rule_host_pass_total"], 0)
+        self.assertEqual(sb_h["raw_g0_defect_detected_total"], 128)
+        self.assertEqual(sb_h["em2_sealed_holonomy_detected_total"], 128)
+        self.assertEqual(sb_h["edge_sealed_holonomy_detected_total"], 128)
+        self.assertEqual(sb_h["singer_defect_detected_total"], 0)
+        self.assertEqual(sb_h["singer_sealed_holonomy_detected_total"], 0)
+        self.assertEqual(sb_h["layer3_parity_scope_arms"], ["T_SINGER", "T_EDGE", "T_EM2_CHORD_23"])
+        self.assertTrue(sb_h["layer3_scoped_parity_passed"])
+        self.assertTrue(sb_h["em2_edge01_diagnostic_telemetry"]["excluded_from_layer3_parity_gate"])
+        self.assertEqual(sb_h["em2_edge01_diagnostic_telemetry"]["em2_edge01_rule_host_pass_total"], 0)
+        self.assertTrue(res["hol_v2_1_option_b_summary"]["rule_host_hol_v2_1_passed"])
+        self.assertTrue(res["hol_v2_1_option_b_summary"]["frozen_host_hol_v2_1_passed"])
+        self.assertLess(
+            res["hol_v2_1_option_b_summary"]["subpanel_b_layer1_non_erasure_mcnemar"]["exact_p_1s_proposed_gt_baseline"],
+            1e-6,
+        )
+        sd_nyq = res["subpanel_d"]["frozen_host_free_run_eval"]["nyquist_1p15pi_host_check"]
+        self.assertEqual(sd_nyq["glrt_edge01_rejected_count"], 32)
+        self.assertEqual(sd_nyq["rule_host_false_admission_count"], 0)
+        self.assertEqual(sd_nyq["frozen_host_false_admission_count"], 0)
+
+    def test_p2_a1_coboundary_shrinkage_complete_partial_n8_and_no_p2_a2_bypass(self) -> None:
+        # Ruling M-1: P2-A2 alpha_eff=0.0 bypass is strictly rejected
+        with self.assertRaises(ValueError):
+            PermittedPhysicalMetadataV2(frontend_name="T_EM2", p2_mode="cob_null_shrink_adaptive")  # type: ignore[arg-type]
+
+        # Complex Gram input strictly rejected (hard ban on arg(G_ij) / Block D)
+        m4 = (~torch.eye(4, dtype=torch.bool)).unsqueeze(0)
+        with self.assertRaises(ValueError):
+            project_and_shrink_cfo_coboundary(torch.zeros((1, 4, 4), dtype=torch.complex128), m4, 0.1)
+
+        # Clean (g=0, 10 dB): P2-A1 shrinks null CFOs while keeping EM2 alpha=0.65 active
+        clean_roots = build_shared_panels_for_cell_v2(
+            0.0, 10.0, n_roots=8, panels=("B2_NONDEG64",), verify_oracle=False
+        )["B2_NONDEG64"]
+        fe = PromptBlindPhysicalFrontend1BTV2()
+        for r in clean_roots:
+            st_p2 = fe.extract_and_seal(
+                r.pages_i16["CLEAN"],
+                PermittedPhysicalMetadataV2(
+                    frontend_name="T_EM2",
+                    mode="full",
+                    pilot_template=r.pilot_template,
+                    p2_mode="cob_null_shrink_p2_a1",
+                ),
+            )
+            self.assertEqual(st_p2.diagnostics["em2_alpha_frozen"], EM2_ALPHA_FROZEN_V2)
+            self.assertTrue(st_p2.diagnostics["p2_a1_coboundary"]["shrunk_to_zero"])
+            self.assertLess(st_p2.diagnostics["p2_a1_coboundary"]["t_cob"], 21.11)
+
+        # Nonzero CFO (g=0.5, 10 dB): 0/8 false shrink!
+        deg_small = build_shared_panels_for_cell_v2(
+            0.5, 10.0, n_roots=8, panels=("B2_NONDEG64",), verify_oracle=False
+        )["B2_NONDEG64"]
+        for r in deg_small:
+            st_p2 = fe.extract_and_seal(
+                r.pages_i16["CLEAN"],
+                PermittedPhysicalMetadataV2(
+                    frontend_name="T_EM2",
+                    mode="full",
+                    pilot_template=r.pilot_template,
+                    p2_mode="cob_null_shrink_p2_a1",
+                ),
+            )
+            self.assertFalse(st_p2.diagnostics["p2_a1_coboundary"]["shrunk_to_zero"])
+            self.assertGreater(st_p2.diagnostics["p2_a1_coboundary"]["t_cob"], 21.11)
+
+        # Partial support |M|=5 (missing edge (2,3)): exact eigenvalues {4, 4, 2} subspace whitening
+        m5 = m4.clone()
+        m5[0, 2, 3] = False
+        m5[0, 3, 2] = False
+        nu_small = torch.zeros((1, 4, 4), dtype=torch.float64)
+        nu_small[0, 0, 1] = 1e-4
+        nu_small[0, 1, 0] = -1e-4
+        nu_p5, info5 = project_and_shrink_cfo_coboundary(nu_small, m5, 0.10, window_len=512)
+        self.assertFalse(info5["is_complete_graph"])
+        self.assertEqual(info5["active_edges"], 5)
+        self.assertEqual(info5["rank_coboundary"], 3)
+        self.assertEqual([round(x, 6) for x in sorted(info5["coboundary_eigenvalues"])], [2.0, 4.0, 4.0])
+        self.assertTrue(info5["shrunk_to_zero"])
+        self.assertEqual(float(nu_p5.abs().max().item()), 0.0)
+
+        # N=8 LoRa (df=7, chi2_thresh ~= 29.88) with shrink_null_cfo=False preserves drift
+        m8 = (~torch.eye(8, dtype=torch.bool)).unsqueeze(0)
+        omega8 = np.linspace(-0.005, 0.005, 8)
+        nu8 = omega8[None, :] - omega8[:, None]
+        nu8_out, info8 = project_and_shrink_cfo_coboundary(
+            nu8, m8, 0.10, n_nodes=8, window_len=1024, shrink_null_cfo=False
+        )
+        self.assertEqual(info8["rank_coboundary"], 7)
+        self.assertAlmostEqual(info8["chi2_threshold"], 29.8775, delta=1e-3)
+        self.assertFalse(info8["shrunk_to_zero"])
+        self.assertLess(float(np.max(np.abs(nu8_out.numpy() - nu8))), 1e-12)
+
+    def test_glrt_v21_w_frontend_scale_invariance_pilot_none_and_primary_amp(self) -> None:
+        tau = centered_tau(BURST_LEN)
+        rng = derive_rng("unit_glrt_scale", "SYNTH", 0, "iq", prefix=STAGE22_1B_V2_DOMAIN_PREFIX)
+        pilot = sample_unit_qpsk_pilot(rng, BURST_LEN)
+        sigma_iq = math.sqrt(0.5 * 0.10)  # 10 dB
+        n0 = rng.normal(0.0, sigma_iq, size=BURST_LEN) + 1j * rng.normal(0.0, sigma_iq, size=BURST_LEN)
+        n1 = rng.normal(0.0, sigma_iq, size=BURST_LEN) + 1j * rng.normal(0.0, sigma_iq, size=BURST_LEN)
+        q_unit = rng.normal(0.0, sigma_iq, size=2048) + 1j * rng.normal(0.0, sigma_iq, size=2048)
+        nu_true = 0.004
+        f0_u = pilot + n0
+        f1_u = pilot * np.exp(1j * nu_true * tau) + n1
+
+        sec_peaks: list[float] = []
+        thresh_vals: list[float] = []
+        s2_effs: list[float] = []
+        for p_sig in (0.05, 1.0, 10.0):
+            amp = math.sqrt(p_sig)
+            f0 = amp * f0_u
+            f1 = amp * f1_u
+            qv = amp * q_unit
+            dec = evaluate_pair_glrt_admission(
+                np.conj(f0) * f1,
+                nu_hat=nu_true,
+                mf_b=0.95,
+                q_branch=1,
+                sigma2_hat=float(np.mean(np.abs(qv) ** 2)),
+                slot_i_mean_power=float(np.mean(np.abs(f0) ** 2)),
+                slot_j_mean_power=float(np.mean(np.abs(f1) ** 2)),
+                slot_i_iq=f0,
+                slot_j_iq=f1,
+                quiet_vals=qv,
+                pilot_template=pilot,
+            )
+            self.assertTrue(dec.admitted, dec.reject_reasons)
+            sec_peaks.append(dec.glrt_sec_peak)
+            thresh_vals.append(dec.glrt_threshold)
+            s2_effs.append(dec.sigma2_eff)
+
+        for seq in (sec_peaks, thresh_vals, s2_effs):
+            self.assertLess(max(seq) - min(seq), 1e-6)
+
+        # Contiguous frame (quiet_vals empty) must produce nonzero s2_eff ~= 0.10
+        dec_contig = evaluate_pair_glrt_admission(
+            np.conj(f0_u) * f1_u,
+            nu_hat=nu_true,
+            mf_b=0.95,
+            q_branch=1,
+            sigma2_hat=0.0,
+            slot_i_mean_power=float(np.mean(np.abs(f0_u) ** 2)),
+            slot_j_mean_power=float(np.mean(np.abs(f1_u) ** 2)),
+            quiet_vals=np.empty(0, dtype=np.complex128),
+            pilot_template=pilot,
+        )
+        self.assertTrue(dec_contig.admitted, dec_contig.reject_reasons)
+        self.assertGreater(dec_contig.sigma2_eff, 0.05)
+        self.assertLess(dec_contig.sigma2_eff, 0.15)
+
+        # pilot_template=None MUST NOT default to flat_ok=True on sparse/OOK or PA-clipped waveforms!
+        sparse = np.zeros(BURST_LEN, dtype=np.complex128)
+        sparse[::16] = math.sqrt(16.0)
+        dec_sparse = evaluate_pair_glrt_admission(
+            np.conj(sparse) * (sparse * np.exp(1j * 0.002 * tau)),
+            nu_hat=0.002,
+            mf_b=0.95,
+            q_branch=1,
+            sigma2_hat=0.0,
+            slot_i_iq=sparse,
+            slot_j_iq=sparse,
+            pilot_template=None,
+        )
+        self.assertFalse(dec_sparse.admitted)
+        self.assertFalse(dec_sparse.pilot_flatness_pass)
+
+        # MIN_PRIMARY_AMP = 0.35 rejects weak/null primary tone
+        null_c = 0.05 * np.exp(1j * 0.002 * tau)
+        dec_weak = evaluate_pair_glrt_admission(
+            null_c,
+            nu_hat=0.002,
+            mf_b=0.95,
+            q_branch=1,
+            sigma2_hat=0.01,
+            slot_i_mean_power=1.01,
+            slot_j_mean_power=1.01,
+            pilot_template=pilot,
+        )
+        self.assertFalse(dec_weak.admitted)
+        self.assertIn("PRIMARY_AMP_LT_0P35", dec_weak.reject_reasons)
+
+        # Exact antipodal boundary |nu| == pi/256 rejected fail-closed
+        dec_edge_cfo = evaluate_pair_glrt_admission(
+            np.conj(f0_u) * f1_u,
+            nu_hat=math.pi / 256.0,
+            mf_b=0.95,
+            q_branch=1,
+            sigma2_hat=0.10,
+            slot_i_mean_power=float(np.mean(np.abs(f0_u) ** 2)),
+            slot_j_mean_power=float(np.mean(np.abs(f1_u) ** 2)),
+            quiet_vals=q_unit,
+            pilot_template=pilot,
+        )
+        self.assertFalse(dec_edge_cfo.admitted)
+        self.assertIn("CFO_EXCEEDS_SAFE_HALFWIDTH", dec_edge_cfo.reject_reasons)
+
+        # Pure null_noise rejected cleanly without sig_scale underflow to eps
+        n_a = rng.normal(0.0, math.sqrt(0.5), size=BURST_LEN) + 1j * rng.normal(0.0, math.sqrt(0.5), size=BURST_LEN)
+        n_b = rng.normal(0.0, math.sqrt(0.5), size=BURST_LEN) + 1j * rng.normal(0.0, math.sqrt(0.5), size=BURST_LEN)
+        dec_null = evaluate_pair_glrt_admission(
+            np.conj(n_a) * n_b,
+            nu_hat=0.001,
+            mf_b=0.50,
+            q_branch=1,
+            sigma2_hat=1.0,
+            slot_i_mean_power=float(np.mean(np.abs(n_a) ** 2)),
+            slot_j_mean_power=float(np.mean(np.abs(n_b) ** 2)),
+            pilot_template=pilot,
+        )
+        self.assertFalse(dec_null.admitted)
+        self.assertIn("PRIMARY_AMP_LT_0P35", dec_null.reject_reasons)
+
+    def test_clean_ni_primary_uses_exact_unique_b2_nondeg64_roots(self) -> None:
+        from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import _canonical_independent_root_key
+
+        # Reject P2-A2 bypass in run_frozen_host_paired_eval_v2
+        with self.assertRaises(ValueError):
+            run_frozen_host_paired_eval_v2(
+                mock=True,
+                n_roots=1,
+                panels=("B2_NONDEG64",),
+                frontends=("T_EM2",),
+                p2_mode="cob_null_shrink_adaptive",  # type: ignore[arg-type]
+            )
+
+        bundle_small = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+        res = run_frozen_host_paired_eval_v2(
+            mock=True,
+            device="cpu",
+            dtype_str="float32",
+            n_roots=2,
+            ctrl_n=2,
+            panels=("B2_JUMP", "B2_COMP", "B2_NONDEG64"),
+            frontends=("T_EM2", "T_B0_PHYS"),
+            base_split=STAGE22_1B_V2_BASE_SPLIT,
+            include_controls=False,
+            verify_parent_immutable=True,
+            use_batched_decode=True,
+            preloaded_bundle=bundle_small,
+        )
+        holm = res["holm_k2_summary"]
+        self.assertEqual(holm["clean_ni_primary_panel"], "B2_NONDEG64")
+        self.assertEqual(holm["clean_ni_primary_n_roots"], 2)
+        self.assertEqual(holm["clean_ni_primary_unique_root_count"], 2)
+        self.assertEqual(len(set(holm["clean_ni_primary_root_ids"])), 2)
+        b2_lb = res["clean"]["panels"]["B2_NONDEG64"]["paired"]["EM2_vs_B0_PHYS"]["bootstrap_10k_root_strict"]["lb_1s_95"]
+        self.assertEqual(holm["clean_ni_bootstrap_lb_1s_95"], b2_lb)
+        # Across 3 panels x 2 roots = 6 rows, B2_JUMP & B2_COMP share rid_b2 -> exactly 4 unique physical roots!
+        self.assertEqual(res["clean"]["pooled"]["n_unique_physical_roots"], 4)
+        self.assertEqual(res["clean"]["pooled"]["frontends"]["T_EM2"]["n_roots_pooled_raw_panel_rows"], 6)
+        self.assertEqual(res["frontend_config_lock"]["p2_mode"], "frozen_v2")
+        self.assertEqual(res["frontend_config_lock"]["em2_alpha_policy"], "FROZEN_0P65")
+        self.assertEqual(res["frontend_config_lock"]["hol_schema_version"], "hol_v2_1")
+
+        # Full n=128 pub128 panel audit: exact 128 unique B2_NONDEG64 roots & 512 unique physical roots (not 5x128=640!)
+        full_128 = build_shared_panels_for_cell_v2(
+            0.0, 10.0, base_split=STAGE22_1B_V2_BASE_SPLIT, n_roots=128, panels=ALL_PANELS_1BT_V2, verify_oracle=False
+        )
+        b2_rids = [r.root_id_core for r in full_128["B2_NONDEG64"]]
+        self.assertEqual(len(b2_rids), 128)
+        self.assertEqual(len({_canonical_independent_root_key(rid) for rid in b2_rids}), 128)
+        all_rows_640 = [r.root_id_core for p in ALL_PANELS_1BT_V2 for r in full_128[p]]
+        self.assertEqual(len(all_rows_640), 640)
+        self.assertEqual(len({_canonical_independent_root_key(rid) for rid in all_rows_640}), 512)
 
 
 class TestPackageHygiene(unittest.TestCase):

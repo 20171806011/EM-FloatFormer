@@ -72,6 +72,7 @@ from research.stage20_rcg_rnd.lora_cache_s20 import (
     verify_parent_intact,
     verify_tokenizer_s20_contract,
 )
+from research.stage22_glrt_calib import GLRT_CALIB_VERSION_W
 from research.stage22_phys_1b.eval_1bt_frozen_host import load_frozen_host_with_optional_lora
 
 from . import (
@@ -101,6 +102,7 @@ from .frontend_1bt_v2 import (
     CodecRendererFn,
     FrontendNameV2,
     OracleDiagnosticMetadata,
+    P2ModeV2,
     PermittedPhysicalMetadataV2,
     PromptBlindPhysicalFrontend1BTV2,
     SealedFrontendTable1BTV2,
@@ -109,6 +111,9 @@ from .frontend_1bt_v2 import (
     attach_late_query_v2,
     audit_holonomy_defect_raw_vs_em2,
     compare_semantic_states,
+    project_and_shrink_cfo_coboundary,
+    radial_clamp_unit_disk,
+    seal_hermitian_gram_pair_v2,
     solve_sealed_table_rule_host,
 )
 from .panels_1bt_hol import (
@@ -1475,6 +1480,7 @@ def _evaluate_paired_condition_v2(
     resume_cache: dict[tuple[str, str, str, str], dict[str, Any]],
     jsonl_path: Path | None,
     execution_mode_locked: str | None = None,
+    p2_mode: P2ModeV2 = "frozen_v2",
 ) -> dict[str, Any]:
     norm_mode = _normalize_eval_execution_mode(
         execution_mode_locked,
@@ -1484,12 +1490,25 @@ def _evaluate_paired_condition_v2(
     fe = PromptBlindPhysicalFrontend1BTV2()
     per_panel: dict[str, Any] = {}
     controls_out: dict[str, Any] = {}
-    pooled_root_ok: dict[FrontendNameV2, list[bool]] = {fn: [] for fn in frontends}
-    pooled_rule_ok: dict[FrontendNameV2, list[bool]] = {fn: [] for fn in frontends}
-    pooled_table_eq_em2_b0: list[bool] = []
-    pooled_sem_eq_em2_b0: list[bool] = []
+    pooled_phys_order: list[str] = []
+    pooled_phys_seen: set[str] = set()
+    pooled_root_ok_by_phys: dict[FrontendNameV2, dict[str, bool]] = {fn: {} for fn in frontends}
+    pooled_rule_ok_by_phys: dict[FrontendNameV2, dict[str, bool]] = {fn: {} for fn in frontends}
+    pooled_table_eq_by_phys: dict[str, bool] = {}
+    pooled_sem_eq_by_phys: dict[str, bool] = {}
+    n_pooled_raw_rows = 0
     inner_digests_checked = 0
     all_intact = True
+
+    def _record_pooled_phys(fn_k: FrontendNameV2, root_id_core: str, r_ok: bool, rl_ok_v: bool) -> None:
+        pk = _canonical_independent_root_key(root_id_core)
+        if pk not in pooled_phys_seen:
+            pooled_phys_seen.add(pk)
+            pooled_phys_order.append(pk)
+        cur_r = pooled_root_ok_by_phys[fn_k].get(pk)
+        pooled_root_ok_by_phys[fn_k][pk] = bool(r_ok) if cur_r is None else bool(cur_r and r_ok)
+        cur_rl = pooled_rule_ok_by_phys[fn_k].get(pk)
+        pooled_rule_ok_by_phys[fn_k][pk] = bool(rl_ok_v) if cur_rl is None else bool(cur_rl and rl_ok_v)
 
     for pname in panels:
         roots = panel_roots[pname]
@@ -1521,6 +1540,7 @@ def _evaluate_paired_condition_v2(
                         ),
                         pilot_template=root.pilot_template,
                         codec_name=codec_name,
+                        p2_mode=p2_mode,
                     )
                     st = fe.extract_and_seal(root.pages_i16[ptag], meta, codec_renderer=codec_renderer)
                     sealed_map[(fn, ptag)] = st
@@ -1542,8 +1562,7 @@ def _evaluate_paired_condition_v2(
                     if not bool(rec["parent_intact"]):
                         fe_intact[fn] = False
                         all_intact = False
-                    pooled_root_ok[fn].append(bool(rec["root_strict_ok"]))
-                    pooled_rule_ok[fn].append(bool(rec["rule_host_strict_ok"]))
+                    _record_pooled_phys(fn, root.root_id_core, bool(rec["root_strict_ok"]), bool(rec["rule_host_strict_ok"]))
                     continue
 
                 root_ok = True
@@ -1662,8 +1681,7 @@ def _evaluate_paired_condition_v2(
                 fe_rule_ms[fn].append(mean_ms)
                 fe_legal_cnt[fn] += n_leg
                 fe_q_total[fn] += n_qs
-                pooled_root_ok[fn].append(root_ok)
-                pooled_rule_ok[fn].append(rule_ok)
+                _record_pooled_phys(fn, root.root_id_core, bool(root_ok), bool(rule_ok))
 
                 rec = {
                     "condition": condition_name,
@@ -1700,6 +1718,7 @@ def _evaluate_paired_condition_v2(
                 "parent_cache_intact_all": bool(fe_intact[fn]),
             }
 
+        n_pooled_raw_rows += int(n_r)
         paired: dict[str, Any] = {}
         if "T_EM2" in frontends and "T_B0_PHYS" in frontends:
             em2_v = fe_root_ok["T_EM2"]
@@ -1709,8 +1728,12 @@ def _evaluate_paired_condition_v2(
                 all(not compare_semantic_states(sa, sb) for sa, sb in zip(se, sb_t))
                 for se, sb_t in zip(fe_states["T_EM2"], fe_states["T_B0_PHYS"])
             ]
-            pooled_table_eq_em2_b0.extend(byte_eq)
-            pooled_sem_eq_em2_b0.extend(sem_eq)
+            for root_i, b_eq_i, s_eq_i in zip(roots, byte_eq, sem_eq):
+                pk = _canonical_independent_root_key(root_i.root_id_core)
+                cur_b = pooled_table_eq_by_phys.get(pk)
+                pooled_table_eq_by_phys[pk] = bool(b_eq_i) if cur_b is None else bool(cur_b and b_eq_i)
+                cur_s = pooled_sem_eq_by_phys.get(pk)
+                pooled_sem_eq_by_phys[pk] = bool(s_eq_i) if cur_s is None else bool(cur_s and s_eq_i)
             pr_byte_ne = 1.0 - (sum(1 for x in byte_eq if x) / float(max(1, n_r)))
             pr_sem_ne = 1.0 - (sum(1 for x in sem_eq if x) / float(max(1, n_r)))
             delta_r = fe_metrics["T_EM2"]["root_strict_acc"] - fe_metrics["T_B0_PHYS"]["root_strict_acc"]
@@ -1734,6 +1757,7 @@ def _evaluate_paired_condition_v2(
         per_panel[pname] = {
             "panel": pname,
             "n_roots": int(n_r),
+            "root_ids": [str(r.root_id_core) for r in roots],
             "frontends": fe_metrics,
             "paired": paired,
             "root_strict_vectors": {fn: [bool(x) for x in fe_root_ok[fn]] for fn in frontends},
@@ -1754,11 +1778,22 @@ def _evaluate_paired_condition_v2(
                 execution_mode_locked=norm_mode,
             )
 
+    pooled_root_ok: dict[FrontendNameV2, list[bool]] = {
+        fn: [bool(pooled_root_ok_by_phys[fn][pk]) for pk in pooled_phys_order] for fn in frontends
+    }
+    pooled_rule_ok: dict[FrontendNameV2, list[bool]] = {
+        fn: [bool(pooled_rule_ok_by_phys[fn][pk]) for pk in pooled_phys_order] for fn in frontends
+    }
+    pooled_table_eq_em2_b0 = [bool(pooled_table_eq_by_phys[pk]) for pk in pooled_phys_order if pk in pooled_table_eq_by_phys]
+    pooled_sem_eq_em2_b0 = [bool(pooled_sem_eq_by_phys[pk]) for pk in pooled_phys_order if pk in pooled_sem_eq_by_phys]
+
     pooled_metrics = {
         fn: {
             "root_strict_acc": float(sum(1 for x in pooled_root_ok[fn] if x) / max(1, len(pooled_root_ok[fn]))),
             "rule_host_row0_strict_acc": float(sum(1 for x in pooled_rule_ok[fn] if x) / max(1, len(pooled_rule_ok[fn]))),
             "n_roots_pooled": int(len(pooled_root_ok[fn])),
+            "n_roots_pooled_unique": int(len(pooled_root_ok[fn])),
+            "n_roots_pooled_raw_panel_rows": int(n_pooled_raw_rows),
         }
         for fn in frontends
     }
@@ -1768,6 +1803,8 @@ def _evaluate_paired_condition_v2(
         pr_b = 1.0 - (sum(1 for x in pooled_table_eq_em2_b0 if x) / float(max(1, len(pooled_table_eq_em2_b0))))
         pr_s = 1.0 - (sum(1 for x in pooled_sem_eq_em2_b0 if x) / float(max(1, len(pooled_sem_eq_em2_b0))))
         pooled_paired["EM2_vs_B0_PHYS"] = {
+            "deduplication_key": "canonical_physical_root_id_core",
+            "n_unique_physical_roots": int(len(pooled_phys_order)),
             "delta_phys_root_strict": float(d_r),
             "pr_tables_differ_root": float(pr_b),
             "pr_semantic_state_differ_root": float(pr_s),
@@ -1784,7 +1821,13 @@ def _evaluate_paired_condition_v2(
         "used_cached_batched_path": (norm_mode == "BATCHED_CACHED"),
         "used_serial_no_cache_path": (norm_mode == "SERIAL_NO_CACHE"),
         "panels": per_panel,
-        "pooled": {"frontends": pooled_metrics, "paired": pooled_paired},
+        "pooled": {
+            "deduplication_key": "canonical_physical_root_id_core",
+            "unique_physical_root_ids": list(pooled_phys_order),
+            "n_unique_physical_roots": int(len(pooled_phys_order)),
+            "frontends": pooled_metrics,
+            "paired": pooled_paired,
+        },
         "controls": controls_out,
         "inner_loop_keyed_128b_digests_checked": int(inner_digests_checked),
         "all_parent_caches_intact": bool(all_intact),
@@ -1818,10 +1861,16 @@ def run_frozen_host_paired_eval_v2(
     preloaded_bundle: S20HostBundle | None = None,
     jsonl_stream: str | Path | None = None,
     resume: bool = False,
+    p2_mode: P2ModeV2 = "frozen_v2",
     _override_degraded_roots: Mapping[Panel1BTNameV2, list[PairedPhysicalRoot1BTV2]] | None = None,
 ) -> dict[str, Any]:
     """Execute fail-closed Stage 22B v2 paired Clean vs Degraded frozen-host evaluation."""
     t0 = time.monotonic()
+    if p2_mode not in ("frozen_v2", "cob_null_shrink_p2_a1"):
+        raise ValueError(
+            f"Unsupported p2_mode={p2_mode!r}; allowed=('frozen_v2', 'cob_null_shrink_p2_a1') "
+            "(P2-A2 alpha bypass is prohibited per Ruling M-1)."
+        )
     norm_mode = _normalize_eval_execution_mode(
         execution_mode_locked,
         use_batched_decode=use_batched_decode,
@@ -1916,6 +1965,7 @@ def run_frozen_host_paired_eval_v2(
         resume_cache=resume_cache,
         jsonl_path=jsonl_path,
         execution_mode_locked=norm_mode,
+        p2_mode=p2_mode,
     )
     deg_res = _evaluate_paired_condition_v2(
         bundle,
@@ -1933,6 +1983,7 @@ def run_frozen_host_paired_eval_v2(
         resume_cache=resume_cache,
         jsonl_path=jsonl_path,
         execution_mode_locked=norm_mode,
+        p2_mode=p2_mode,
     )
 
     weights_sha_end = hash_frozen_model_weights_sha256(bundle.model)
@@ -1969,10 +2020,26 @@ def run_frozen_host_paired_eval_v2(
                 all_lbs_ok = False
             holm_summary["tests"][p] = {**adj_r, "bootstrap_lb_1s_95": lb, "passed_gate": ok_p}
         holm_all_pass = all_lbs_ok
-        clean_lb = float(clean_res["pooled"]["paired"]["EM2_vs_B0_PHYS"]["bootstrap_10k_root_strict"]["lb_1s_95"])
+        # Finding #14 fix: primary Clean-NI contrast MUST use exact unique B2_NONDEG64 roots
+        # (never pseudo-replicated 5x128 pooled rows!). Deduplicated pooled is telemetry only.
+        b2_clean_panel = clean_res["panels"]["B2_NONDEG64"]
+        b2_clean_root_ids = list(b2_clean_panel["root_ids"])
+        b2_clean_unique_keys = {_canonical_independent_root_key(rid) for rid in b2_clean_root_ids}
+        if len(b2_clean_unique_keys) != len(b2_clean_root_ids) or len(b2_clean_root_ids) != int(n_roots):
+            raise AssertionError(
+                f"Primary Clean-NI B2_NONDEG64 root duplication detected: "
+                f"unique={len(b2_clean_unique_keys)} vs total={len(b2_clean_root_ids)} vs expected={n_roots}"
+            )
+        clean_b2_paired = b2_clean_panel["paired"]["EM2_vs_B0_PHYS"]
+        clean_lb = float(clean_b2_paired["bootstrap_10k_root_strict"]["lb_1s_95"])
         clean_ni_pass = clean_lb > delta_ni
+        holm_summary["clean_ni_primary_panel"] = "B2_NONDEG64"
+        holm_summary["clean_ni_primary_n_roots"] = int(len(b2_clean_root_ids))
+        holm_summary["clean_ni_primary_unique_root_count"] = int(len(b2_clean_unique_keys))
+        holm_summary["clean_ni_primary_root_ids"] = b2_clean_root_ids
         holm_summary["clean_ni_bootstrap_lb_1s_95"] = clean_lb
         holm_summary["clean_ni_passed"] = bool(clean_ni_pass)
+        holm_summary["clean_ni_pooled_dedup_telemetry"] = clean_res["pooled"]["paired"]["EM2_vs_B0_PHYS"]
 
     controls_ok = (
         evaluate_control_summary_verdict(clean_res["controls"])
@@ -2011,6 +2078,14 @@ def run_frozen_host_paired_eval_v2(
         "base_split": base_split,
         "split_tier": split_tier,
         "codec_name": codec_name,
+        "p2_mode": str(p2_mode),
+        "frontend_config_lock": {
+            "p2_mode": str(p2_mode),
+            "em2_alpha_policy": "FROZEN_0P65",
+            "em2_alpha_frozen": float(EM2_ALPHA_FROZEN_V2),
+            "glrt_calib_version": GLRT_CALIB_VERSION_W,
+            "hol_schema_version": "hol_v2_1",
+        },
         "is_mock": bool(mock),
         "verify_parent_immutable": bool(verify_parent_immutable),
         "use_batched_repeat_interleave": bool(eff_use_batched),
@@ -2056,7 +2131,11 @@ def _quantized_state_from_graph_matrix(
     *,
     detection_status: str = "OK",
 ) -> QuantizedOperatorState:
-    """Build canonical 4-slot `QuantizedOperatorState` from a `[4, 4]` Hermitian graph matrix."""
+    """Build canonical 4-slot `QuantizedOperatorState` from a `[4, 4]` Hermitian graph matrix.
+
+    Uses phase-preserving radial clamping (`radial_clamp_unit_disk`) instead of independent Re/Im
+    component clipping so phases are never distorted when `|z| > 1.0`.
+    """
     from research.stage20_pairformer_cpu.data_s20c import PAIR_INDICES_4
     from research.stage20_rcg_rnd.data_s20 import _quant_unit
 
@@ -2066,11 +2145,9 @@ def _quantized_state_from_graph_matrix(
     slot_rows = tuple((1, 16 * i, 100, 100) for i in range(4))
     pair_rows: list[tuple[int, int, int, int, int]] = []
     for i, j in PAIR_INDICES_4:
-        z = complex(arr[i, j])
-        re_c = max(-1.0, min(1.0, float(z.real)))
-        im_c = max(-1.0, min(1.0, float(z.imag)))
-        rq = _quant_unit(re_c)
-        mq = _quant_unit(im_c)
+        z_c, _ = radial_clamp_unit_disk(complex(arr[i, j]))
+        rq = _quant_unit(z_c.real)
+        mq = _quant_unit(z_c.imag)
         pair_rows.append((1, rq, mq, rq, mq))
     return _assemble_canonical_state(
         mode="full",
@@ -2198,7 +2275,32 @@ def _serial_no_cache_generate_s20_strict(
     }
 
 
-def _run_single_sealed_host_eval(
+def _sealed_table_holonomy_defect(state: QuantizedOperatorState) -> float:
+    """Compute max triangle holonomy defect `max_t |1 - W_t|` directly from sealed `q127` h0 pair rows."""
+    from research.stage20_pairformer_cpu.data_s20c import PAIR_INDICES_4
+    from research.stage20_pairformer_cpu.operators_s20c import TRIANGLES_4
+
+    edge_z: dict[tuple[int, int], complex] = {}
+    for (i, j), (v, r0, m0, _r1, _m1) in zip(PAIR_INDICES_4, state.pair_rows):
+        if int(v) != 1:
+            continue
+        z = complex(float(r0), float(m0))
+        mag = abs(z)
+        if mag <= 1e-12:
+            continue
+        u = z / mag
+        edge_z[(i, j)] = u
+        edge_z[(j, i)] = u.conjugate()
+
+    max_def = 0.0
+    for i, j, k in TRIANGLES_4:
+        if (i, j) in edge_z and (j, k) in edge_z and (k, i) in edge_z:
+            w_ijk = edge_z[(i, j)] * edge_z[(j, k)] * edge_z[(k, i)]
+            max_def = max(max_def, float(abs(1.0 - w_ijk)))
+    return float(max_def)
+
+
+def _run_single_sealed_host_eval_detailed(
     bundle: S20HostBundle,
     sealed: SealedFrontendTable1BTV2,
     query: S20QuerySpec,
@@ -2207,16 +2309,16 @@ def _run_single_sealed_host_eval(
     gate_mode: Literal["frozen", "prefix_latched"],
     verify_parent_immutable: bool,
     execution_mode_locked: str = "BATCHED_CACHED",
-) -> tuple[int, int, bool, bool]:
+) -> tuple[int, int, int, bool, bool]:
     """Run RuleHost + frozen host on one sealed table & query.
 
-    Returns `(host_ok_01, rule_ok_01, seal_ok, parent_intact)`.
+    Returns `(host_ok_01, rule_ok_01, host_rule_parity_01, seal_ok, parent_intact)`.
     """
     mode = _validate_hol_execution_mode(execution_mode_locked)
     seal_ok = bool(sealed.verify_seal())
     if not seal_ok:
-        return 0, 0, False, False
-    _, rule_ok, _ = solve_sealed_table_rule_host(sealed.state, query, aliases)
+        return 0, 0, 0, False, False
+    rule_pred, rule_ok, _ = solve_sealed_table_rule_host(sealed.state, query, aliases)
     if mode == "SERIAL_NO_CACHE":
         s_res = _serial_no_cache_generate_s20_strict(
             bundle,
@@ -2225,7 +2327,12 @@ def _run_single_sealed_host_eval(
             gate_mode=gate_mode,
         )
         host_ok = 1 if bool(s_res["strict_correct"]) else 0
-        return host_ok, (1 if bool(rule_ok) else 0), True, bool(s_res["parent_cache_intact"])
+        parity_ok = (
+            1
+            if (bool(s_res.get("legal", False)) and rule_pred is not None and s_res.get("parsed") == rule_pred)
+            else 0
+        )
+        return host_ok, (1 if bool(rule_ok) else 0), parity_ok, True, bool(s_res["parent_cache_intact"])
 
     parent = _prefill_sealed_v2(bundle, sealed, gate_mode=gate_mode)
     d0 = keyed_128bit_cache_digest(
@@ -2258,7 +2365,38 @@ def _run_single_sealed_host_eval(
         and bool(verify_parent_intact(parent))
     )
     host_ok = 1 if bool(q_res[0]["strict_correct"]) else 0
-    return host_ok, (1 if bool(rule_ok) else 0), True, intact
+    parity_ok = (
+        1
+        if (bool(q_res[0].get("legal", False)) and rule_pred is not None and q_res[0].get("parsed") == rule_pred)
+        else 0
+    )
+    return host_ok, (1 if bool(rule_ok) else 0), parity_ok, True, intact
+
+
+def _run_single_sealed_host_eval(
+    bundle: S20HostBundle,
+    sealed: SealedFrontendTable1BTV2,
+    query: S20QuerySpec,
+    aliases: Sequence[str],
+    *,
+    gate_mode: Literal["frozen", "prefix_latched"],
+    verify_parent_immutable: bool,
+    execution_mode_locked: str = "BATCHED_CACHED",
+) -> tuple[int, int, bool, bool]:
+    """Run RuleHost + frozen host on one sealed table & query.
+
+    Returns `(host_ok_01, rule_ok_01, seal_ok, parent_intact)`.
+    """
+    host_ok, rule_ok, _parity_ok, seal_ok, intact = _run_single_sealed_host_eval_detailed(
+        bundle,
+        sealed,
+        query,
+        aliases,
+        gate_mode=gate_mode,
+        verify_parent_immutable=verify_parent_immutable,
+        execution_mode_locked=execution_mode_locked,
+    )
+    return host_ok, rule_ok, seal_ok, intact
 
 
 def evaluate_1bt_hol_on_frozen_host_v2(
@@ -2341,7 +2479,7 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         return min(int(n_total), int(max_roots_per_subpanel))
 
     # ------------------------------------------------------------------
-    # Subpanel A: Sparse single-edge fade (T_EM2 vs T_EDGE vs T_B0_PHYS)
+    # Subpanel A (HOL v2.1 Option B): Sparse single-edge fade (T_EM2 vs T_EDGE; T_B0_PHYS == T_EDGE at CFO=0)
     # ------------------------------------------------------------------
     sub_a_fix = dict(hol_suite["subpanel_a"])
     na_total = int(sub_a_fix["n_roots"])
@@ -2357,7 +2495,13 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     a_em2_rule: list[int] = []
     a_edge_rule: list[int] = []
     a_b0_rule: list[int] = []
+    a_em2_parity: list[int] = []
+    a_edge_parity: list[int] = []
     a_root_ids: list[str] = []
+    a_b0_equals_edge_all = True
+    a_max_abs_pre_clamp = 0.0
+    a_max_abs_post_clamp = 0.0
+    a_n_radial_clipped = 0
 
     for r_idx in range(na_eval):
         a_root_ids.append(f"HOL_A|SPARSE_FADE|r{r_idx:06d}")
@@ -2395,41 +2539,66 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             meta={"subpanel": "A_sparse_single_edge_fade", "root_idx": r_idx},
         )
 
-        st_em2 = _seal_table_v2(
+        st_em2 = seal_hermitian_gram_pair_v2(
+            em2_out,
+            em2_out,
+            g_t,
+            g_t,
+            m_complete,
+            already_unified=False,
+            codec_name=codec_name,
             frontend_name="T_EM2",
-            mode="full",
-            state=_quantized_state_from_graph_matrix(em2_out),
             input_iq_sha256=iq_tag,
             seal_sequence_id=r_idx,
             diagnostics={"subpanel": "A", "arm": "T_EM2", "em2_alpha_frozen": float(EM2_ALPHA_FROZEN_V2)},
-            codec_name=codec_name,
             codec_renderer=codec_renderer,
             tokenizer=bundle.tokenizer,
         )
-        st_edge = _seal_table_v2(
+        st_edge = seal_hermitian_gram_pair_v2(
+            g_t,
+            g_t,
+            g_t,
+            g_t,
+            m_complete,
+            already_unified=True,
+            codec_name=codec_name,
             frontend_name="T_EDGE",
-            mode="full",
-            state=_quantized_state_from_graph_matrix(g_t),
             input_iq_sha256=iq_tag,
             seal_sequence_id=r_idx,
             diagnostics={"subpanel": "A", "arm": "T_EDGE"},
-            codec_name=codec_name,
             codec_renderer=codec_renderer,
             tokenizer=bundle.tokenizer,
         )
-        st_b0 = _seal_table_v2(
+        st_b0 = seal_hermitian_gram_pair_v2(
+            g_t,
+            g_t,
+            g_t,
+            g_t,
+            m_complete,
+            already_unified=True,
+            codec_name=codec_name,
             frontend_name="T_B0_PHYS",
-            mode="full",
-            state=_quantized_state_from_graph_matrix(g_t),
             input_iq_sha256=iq_tag,
             seal_sequence_id=r_idx,
-            diagnostics={"subpanel": "A", "arm": "T_B0_PHYS", "proxy_note": "raw_unfaded_edge_coherence"},
-            codec_name=codec_name,
+            diagnostics={
+                "subpanel": "A",
+                "arm": "T_B0_PHYS",
+                "b0_equals_edge_at_cfo0": True,
+                "note": "At CFO=0, T_B0_PHYS is algebraically identical to T_EDGE; excluded from duplicate Holm rank.",
+            },
             codec_renderer=codec_renderer,
             tokenizer=bundle.tokenizer,
         )
+        if st_b0.canonical_table_sha256 != st_edge.canonical_table_sha256:
+            a_b0_equals_edge_all = False
 
-        h_em2, r_em2, s1, c1 = _run_single_sealed_host_eval(
+        for st_arm in (st_em2, st_edge, st_b0):
+            rt = st_arm.diagnostics.get("seal_v2_readout", {})
+            a_max_abs_pre_clamp = max(a_max_abs_pre_clamp, float(rt.get("max_abs_pre_clamp", 0.0)))
+            a_max_abs_post_clamp = max(a_max_abs_post_clamp, float(rt.get("max_abs_post_clamp", 0.0)))
+            a_n_radial_clipped += int(rt.get("n_radial_clipped", 0))
+
+        h_em2, r_em2, p_em2, s1, c1 = _run_single_sealed_host_eval_detailed(
             bundle,
             st_em2,
             q_spec,
@@ -2438,7 +2607,7 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             verify_parent_immutable=verify_parent_immutable,
             execution_mode_locked=exec_mode,
         )
-        h_edge, r_edge, s2, c2 = _run_single_sealed_host_eval(
+        h_edge, r_edge, p_edge, s2, c2 = _run_single_sealed_host_eval_detailed(
             bundle,
             st_edge,
             q_spec,
@@ -2447,7 +2616,7 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             verify_parent_immutable=verify_parent_immutable,
             execution_mode_locked=exec_mode,
         )
-        h_b0, r_b0, s3, c3 = _run_single_sealed_host_eval(
+        h_b0, r_b0, _p_b0, s3, c3 = _run_single_sealed_host_eval_detailed(
             bundle,
             st_b0,
             q_spec,
@@ -2464,9 +2633,14 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         a_em2_rule.append(r_em2)
         a_edge_rule.append(r_edge)
         a_b0_rule.append(r_b0)
+        a_em2_parity.append(p_em2)
+        a_edge_parity.append(p_edge)
 
     a_full_cov = bool(max_roots_per_subpanel is None and na_total > 0 and na_eval == na_total)
+    a_k1_mcnemar_host = exact_mcnemar_1s_greater([bool(x) for x in a_edge_host], [bool(x) for x in a_em2_host])
+    a_k1_mcnemar_rule = exact_mcnemar_1s_greater([bool(x) for x in a_edge_rule], [bool(x) for x in a_em2_rule])
     sub_a_host = {
+        "hol_schema_version": "hol_v2_1",
         "evaluated_on_host": True,
         "evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
         "codec_name": str(codec_name),
@@ -2474,6 +2648,11 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "used_cached_batched_path": use_cached_batched,
         "used_serial_no_cache_path": use_serial_no_cache,
         "q1_execution_mode_honored": True,
+        "b0_equals_edge_at_cfo0": bool(a_b0_equals_edge_all),
+        "primary_contrast_k1": "hol_subpanel_a_em2_vs_edge",
+        "max_abs_pre_clamp": float(a_max_abs_pre_clamp),
+        "max_abs_post_clamp": float(a_max_abs_post_clamp),
+        "n_radial_clipped": int(a_n_radial_clipped),
         "common_physical_root_ids": a_root_ids,
         "expected_n_roots": na_total,
         "evaluated_n_roots": na_eval,
@@ -2489,11 +2668,19 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "em2_host_strict_acc": float(sum(a_em2_host) / max(1, na_eval)),
         "edge_host_strict_acc": float(sum(a_edge_host) / max(1, na_eval)),
         "b0_host_strict_acc": float(sum(a_b0_host) / max(1, na_eval)),
+        "em2_host_vs_rule_parity_rate": float(sum(a_em2_parity) / max(1, na_eval)),
+        "edge_host_vs_rule_parity_rate": float(sum(a_edge_parity) / max(1, na_eval)),
+        "k1_mcnemar_em2_vs_edge_host": a_k1_mcnemar_host,
+        "k1_mcnemar_em2_vs_edge_rule_host": a_k1_mcnemar_rule,
     }
 
     # ------------------------------------------------------------------
-    # Subpanel B: Non-closed loop anomaly (raw-G0 vs EM2 vs T_SINGER)
+    # Subpanel B (HOL v2.1 Option B + Ruling M-5): Non-closed loop anomaly
+    #   - Layer-1 & sealed-table non-erasure: T_EM2 / T_EDGE (128/128) vs T_SINGER (0/128)
+    #   - Layer-3 chord (2,3) query: T_SINGER, T_EDGE, and T_EM2 chord (2,3) parity >= 0.95
+    #   - T_EM2 edge (0,1) (52.31 deg / 70.83 deg > 45 deg) logged strictly as diagnostic telemetry!
     # ------------------------------------------------------------------
+    hol_b_non_erasure_thresh = 0.10
     sub_b_fix = dict(hol_suite["subpanel_b"])
     per_angle_fix = dict(sub_b_fix.get("per_angle", {}))
     b_per_angle_host: dict[str, Any] = {}
@@ -2505,11 +2692,28 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     b_edge_rule_all: list[int] = []
     b_b0_rule_all: list[int] = []
     b_sng_rule_all: list[int] = []
+    b_em2_parity_all: list[int] = []
+    b_edge_parity_all: list[int] = []
+    b_sng_parity_all: list[int] = []
+    b_em2_edge01_diag_host_all: list[int] = []
+    b_em2_edge01_diag_rule_all: list[int] = []
+    b_em2_edge01_diag_parity_all: list[int] = []
     b_raw_det_all: list[int] = []
     b_post_det_all: list[int] = []
+    b_post_nonzero_det_all: list[int] = []
     b_sng_det_all: list[int] = []
+    b_em2_sealed_det_all: list[int] = []
+    b_edge_sealed_det_all: list[int] = []
+    b_sng_sealed_det_all: list[int] = []
+    b_em2_hol_rule_all: list[int] = []
+    b_edge_hol_rule_all: list[int] = []
+    b_sng_hol_rule_all: list[int] = []
     b_root_ids: list[str] = []
     b_expected_total = 0
+    b_b0_equals_edge_all = True
+    b_max_abs_pre_clamp = 0.0
+    b_max_abs_post_clamp = 0.0
+    b_n_radial_clipped = 0
 
     for ang_key in sorted(per_angle_fix.keys()):
         row_fix = per_angle_fix[ang_key]
@@ -2528,9 +2732,22 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         ang_edge_r: list[int] = []
         ang_b0_r: list[int] = []
         ang_sng_r: list[int] = []
+        ang_em2_p: list[int] = []
+        ang_edge_p: list[int] = []
+        ang_sng_p: list[int] = []
+        ang_em2_e01_h: list[int] = []
+        ang_em2_e01_r: list[int] = []
+        ang_em2_e01_p: list[int] = []
         ang_raw_d: list[int] = []
         ang_post_d: list[int] = []
+        ang_post_nz_d: list[int] = []
         ang_sng_d: list[int] = []
+        ang_em2_sd: list[int] = []
+        ang_edge_sd: list[int] = []
+        ang_sng_sd: list[int] = []
+        ang_em2_hr: list[int] = []
+        ang_edge_hr: list[int] = []
+        ang_sng_hr: list[int] = []
 
         for r_idx in range(nb_eval):
             b_rid = f"HOL_B|{ang_key}|r{r_idx:06d}"
@@ -2557,7 +2774,8 @@ def evaluate_1bt_hol_on_frozen_host_v2(
 
             ang_raw_d.append(1 if hol_aud["raw_g0_status"] == "DEFECT" else 0)
             ang_post_d.append(1 if hol_aud["post_em2_g2_status"] == "DEFECT" else 0)
-            ang_sng_d.append(1 if sng_def > thresh else 0)
+            ang_post_nz_d.append(1 if float(hol_aud["post_em2_g2_max_defect"]) > hol_b_non_erasure_thresh else 0)
+            ang_sng_d.append(1 if sng_def > hol_b_non_erasure_thresh else 0)
 
             iq_tag = hashlib.sha256(f"hol_b|{ang_f:.6f}|{r_idx}".encode("ascii")).hexdigest()
             aliases = _draw_aliases_v2("hol_subpanel_b", f"NONCLOSED_{ang_f:.4f}", r_idx, 4)
@@ -2566,8 +2784,27 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             )
             delta = int(q_rng.integers(0, 4))
             opt_res = tuple(int(x) for x in q_rng.permutation(4))
-            q_spec = _make_comp_spec(
-                query_id=f"HOL_B|{ang_key}|r{r_idx:06d}|sum_01_23",
+
+            # Primary Layer-3 query: holonomy-bearing chord (2,3) (0.00 deg on-axis across all arms)
+            q_spec_chord23 = _make_comp_spec(
+                query_id=f"HOL_B|{ang_key}|r{r_idx:06d}|sum_23_23",
+                page_tag="CLEAN",
+                aliases=aliases,
+                edge1=(2, 3),
+                edge2=(2, 3),
+                delta=delta,
+                opt_residues=opt_res,  # type: ignore[arg-type]
+                phases_z4=phases,
+                meta={
+                    "subpanel": "B_non_closed_loop_anomaly",
+                    "query_scope": "HOL_V2_1_CHORD_23_PRIMARY",
+                    "defect_angle_rad": ang_f,
+                    "root_idx": r_idx,
+                },
+            )
+            # Diagnostic telemetry query on defective edge (0,1)+(2,3) (Ruling M-5: excluded from >=0.95 parity)
+            q_spec_edge01_diag = _make_comp_spec(
+                query_id=f"HOL_B|{ang_key}|r{r_idx:06d}|sum_01_23_diag",
                 page_tag="CLEAN",
                 aliases=aliases,
                 edge1=(0, 1),
@@ -2575,92 +2812,141 @@ def evaluate_1bt_hol_on_frozen_host_v2(
                 delta=delta,
                 opt_residues=opt_res,  # type: ignore[arg-type]
                 phases_z4=phases,
-                meta={"subpanel": "B_non_closed_loop_anomaly", "defect_angle_rad": ang_f, "root_idx": r_idx},
+                meta={
+                    "subpanel": "B_non_closed_loop_anomaly",
+                    "query_scope": "RULING_M5_EDGE_01_DIAGNOSTIC_TELEMETRY_ONLY",
+                    "defect_angle_rad": ang_f,
+                    "root_idx": r_idx,
+                },
             )
 
-            st_em2 = _seal_table_v2(
+            st_em2 = seal_hermitian_gram_pair_v2(
+                em2_out,
+                em2_out,
+                g_t,
+                g_t,
+                m_complete,
+                already_unified=False,
+                codec_name=codec_name,
                 frontend_name="T_EM2",
-                mode="full",
-                state=_quantized_state_from_graph_matrix(em2_out),
                 input_iq_sha256=iq_tag,
                 seal_sequence_id=r_idx,
                 diagnostics={"subpanel": "B", "arm": "T_EM2", "holonomy_audit": hol_aud},
-                codec_name=codec_name,
                 codec_renderer=codec_renderer,
                 tokenizer=bundle.tokenizer,
             )
-            st_edge = _seal_table_v2(
+            st_edge = seal_hermitian_gram_pair_v2(
+                g_t,
+                g_t,
+                g_t,
+                g_t,
+                m_complete,
+                already_unified=True,
+                codec_name=codec_name,
                 frontend_name="T_EDGE",
-                mode="full",
-                state=_quantized_state_from_graph_matrix(g_t),
                 input_iq_sha256=iq_tag,
                 seal_sequence_id=r_idx,
                 diagnostics={"subpanel": "B", "arm": "T_EDGE", "holonomy_audit": hol_aud},
-                codec_name=codec_name,
                 codec_renderer=codec_renderer,
                 tokenizer=bundle.tokenizer,
             )
-            st_b0 = _seal_table_v2(
+            st_b0 = seal_hermitian_gram_pair_v2(
+                g_t,
+                g_t,
+                g_t,
+                g_t,
+                m_complete,
+                already_unified=True,
+                codec_name=codec_name,
                 frontend_name="T_B0_PHYS",
-                mode="full",
-                state=_quantized_state_from_graph_matrix(g_t),
                 input_iq_sha256=iq_tag,
                 seal_sequence_id=r_idx,
-                diagnostics={"subpanel": "B", "arm": "T_B0_PHYS", "holonomy_audit": hol_aud},
-                codec_name=codec_name,
+                diagnostics={"subpanel": "B", "arm": "T_B0_PHYS", "b0_equals_edge_at_cfo0": True, "holonomy_audit": hol_aud},
                 codec_renderer=codec_renderer,
                 tokenizer=bundle.tokenizer,
             )
-            st_sng = _seal_table_v2(
+            st_sng = seal_hermitian_gram_pair_v2(
+                sng_out,
+                sng_out,
+                g_t,
+                g_t,
+                m_complete,
+                already_unified=False,
+                codec_name=codec_name,
                 frontend_name="T_SINGER",
-                mode="full",
-                state=_quantized_state_from_graph_matrix(sng_out),
                 input_iq_sha256=iq_tag,
                 seal_sequence_id=r_idx,
                 diagnostics={"subpanel": "B", "arm": "T_SINGER", "singer_max_defect": sng_def},
-                codec_name=codec_name,
                 codec_renderer=codec_renderer,
                 tokenizer=bundle.tokenizer,
             )
+            if st_b0.canonical_table_sha256 != st_edge.canonical_table_sha256:
+                b_b0_equals_edge_all = False
 
-            he, re_i, s1, c1 = _run_single_sealed_host_eval(
+            for st_arm in (st_em2, st_edge, st_b0, st_sng):
+                rt = st_arm.diagnostics.get("seal_v2_readout", {})
+                b_max_abs_pre_clamp = max(b_max_abs_pre_clamp, float(rt.get("max_abs_pre_clamp", 0.0)))
+                b_max_abs_post_clamp = max(b_max_abs_post_clamp, float(rt.get("max_abs_post_clamp", 0.0)))
+                b_n_radial_clipped += int(rt.get("n_radial_clipped", 0))
+
+            # Sealed-table holonomy non-erasure check (read directly from sealed q127 table!)
+            em2_sd = 1 if _sealed_table_holonomy_defect(st_em2.state) > hol_b_non_erasure_thresh else 0
+            edge_sd = 1 if _sealed_table_holonomy_defect(st_edge.state) > hol_b_non_erasure_thresh else 0
+            sng_sd = 1 if _sealed_table_holonomy_defect(st_sng.state) > hol_b_non_erasure_thresh else 0
+            ang_em2_sd.append(em2_sd)
+            ang_edge_sd.append(edge_sd)
+            ang_sng_sd.append(sng_sd)
+
+            # Layer-3 chord (2,3) evaluation across T_EM2, T_EDGE, T_B0_PHYS, T_SINGER
+            he, re_i, pe_i, s1, c1 = _run_single_sealed_host_eval_detailed(
                 bundle,
                 st_em2,
-                q_spec,
+                q_spec_chord23,
                 aliases,
                 gate_mode=gate_mode,
                 verify_parent_immutable=verify_parent_immutable,
                 execution_mode_locked=exec_mode,
             )
-            hd, rd_i, s2, c2 = _run_single_sealed_host_eval(
+            hd, rd_i, pd_i, s2, c2 = _run_single_sealed_host_eval_detailed(
                 bundle,
                 st_edge,
-                q_spec,
+                q_spec_chord23,
                 aliases,
                 gate_mode=gate_mode,
                 verify_parent_immutable=verify_parent_immutable,
                 execution_mode_locked=exec_mode,
             )
-            hb, rb_i, s3, c3 = _run_single_sealed_host_eval(
+            hb, rb_i, _pb_i, s3, c3 = _run_single_sealed_host_eval_detailed(
                 bundle,
                 st_b0,
-                q_spec,
+                q_spec_chord23,
                 aliases,
                 gate_mode=gate_mode,
                 verify_parent_immutable=verify_parent_immutable,
                 execution_mode_locked=exec_mode,
             )
-            hs, rs_i, s4, c4 = _run_single_sealed_host_eval(
+            hs, rs_i, ps_i, s4, c4 = _run_single_sealed_host_eval_detailed(
                 bundle,
                 st_sng,
-                q_spec,
+                q_spec_chord23,
                 aliases,
                 gate_mode=gate_mode,
                 verify_parent_immutable=verify_parent_immutable,
                 execution_mode_locked=exec_mode,
             )
-            all_seals_ok = all_seals_ok and s1 and s2 and s3 and s4
-            all_caches_intact = all_caches_intact and c1 and c2 and c3 and c4
+            # Ruling M-5 diagnostic telemetry on T_EM2 edge (0,1) (excluded from Layer-3 >= 0.95 parity!)
+            he01, re01, pe01, s5, c5 = _run_single_sealed_host_eval_detailed(
+                bundle,
+                st_em2,
+                q_spec_edge01_diag,
+                aliases,
+                gate_mode=gate_mode,
+                verify_parent_immutable=verify_parent_immutable,
+                execution_mode_locked=exec_mode,
+            )
+            all_seals_ok = all_seals_ok and s1 and s2 and s3 and s4 and s5
+            all_caches_intact = all_caches_intact and c1 and c2 and c3 and c4 and c5
+
             ang_em2_h.append(he)
             ang_edge_h.append(hd)
             ang_b0_h.append(hb)
@@ -2669,6 +2955,15 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             ang_edge_r.append(rd_i)
             ang_b0_r.append(rb_i)
             ang_sng_r.append(rs_i)
+            ang_em2_p.append(pe_i)
+            ang_edge_p.append(pd_i)
+            ang_sng_p.append(ps_i)
+            ang_em2_e01_h.append(he01)
+            ang_em2_e01_r.append(re01)
+            ang_em2_e01_p.append(pe01)
+            ang_em2_hr.append(1 if (re_i == 1 and em2_sd == 1) else 0)
+            ang_edge_hr.append(1 if (rd_i == 1 and edge_sd == 1) else 0)
+            ang_sng_hr.append(1 if (rs_i == 1 and sng_sd == 1) else 0)
 
         b_per_angle_host[ang_key] = {
             "defect_angle_rad": ang_f,
@@ -2685,9 +2980,22 @@ def evaluate_1bt_hol_on_frozen_host_v2(
             "edge_rule_host_pass": int(sum(ang_edge_r)),
             "b0_rule_host_pass": int(sum(ang_b0_r)),
             "singer_rule_host_pass": int(sum(ang_sng_r)),
+            "em2_holonomy_rule_host_pass": int(sum(ang_em2_hr)),
+            "edge_holonomy_rule_host_pass": int(sum(ang_edge_hr)),
+            "singer_holonomy_rule_host_pass": int(sum(ang_sng_hr)),
+            "em2_chord23_host_vs_rule_parity_rate": float(sum(ang_em2_p) / max(1, nb_eval)),
+            "edge_chord23_host_vs_rule_parity_rate": float(sum(ang_edge_p) / max(1, nb_eval)),
+            "singer_chord23_host_vs_rule_parity_rate": float(sum(ang_sng_p) / max(1, nb_eval)),
+            "em2_edge01_diag_host_pass": int(sum(ang_em2_e01_h)),
+            "em2_edge01_diag_rule_host_pass": int(sum(ang_em2_e01_r)),
+            "em2_edge01_diag_parity_rate": float(sum(ang_em2_e01_p) / max(1, nb_eval)),
             "raw_g0_defect_detected_count": int(sum(ang_raw_d)),
             "post_em2_g2_defect_detected_count": int(sum(ang_post_d)),
+            "post_em2_g2_nonzero_holonomy_count": int(sum(ang_post_nz_d)),
             "singer_defect_detected_count": int(sum(ang_sng_d)),
+            "em2_sealed_holonomy_detected_count": int(sum(ang_em2_sd)),
+            "edge_sealed_holonomy_detected_count": int(sum(ang_edge_sd)),
+            "singer_sealed_holonomy_detected_count": int(sum(ang_sng_sd)),
         }
         b_em2_host_all.extend(ang_em2_h)
         b_edge_host_all.extend(ang_edge_h)
@@ -2697,9 +3005,22 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         b_edge_rule_all.extend(ang_edge_r)
         b_b0_rule_all.extend(ang_b0_r)
         b_sng_rule_all.extend(ang_sng_r)
+        b_em2_parity_all.extend(ang_em2_p)
+        b_edge_parity_all.extend(ang_edge_p)
+        b_sng_parity_all.extend(ang_sng_p)
+        b_em2_edge01_diag_host_all.extend(ang_em2_e01_h)
+        b_em2_edge01_diag_rule_all.extend(ang_em2_e01_r)
+        b_em2_edge01_diag_parity_all.extend(ang_em2_e01_p)
         b_raw_det_all.extend(ang_raw_d)
         b_post_det_all.extend(ang_post_d)
+        b_post_nonzero_det_all.extend(ang_post_nz_d)
         b_sng_det_all.extend(ang_sng_d)
+        b_em2_sealed_det_all.extend(ang_em2_sd)
+        b_edge_sealed_det_all.extend(ang_edge_sd)
+        b_sng_sealed_det_all.extend(ang_sng_sd)
+        b_em2_hol_rule_all.extend(ang_em2_hr)
+        b_edge_hol_rule_all.extend(ang_edge_hr)
+        b_sng_hol_rule_all.extend(ang_sng_hr)
 
     b_evaluated_total = len(b_em2_host_all)
     b_all_angles_complete = bool(b_per_angle_host) and all(
@@ -2711,7 +3032,22 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         and b_all_angles_complete
         and b_evaluated_total == b_expected_total
     )
+    b_layer1_non_erasure_mcnemar = exact_mcnemar_1s_greater(
+        [bool(x) for x in b_sng_det_all], [bool(x) for x in b_raw_det_all]
+    )
+    b_em2_sealed_non_erasure_mcnemar = exact_mcnemar_1s_greater(
+        [bool(x) for x in b_sng_sealed_det_all], [bool(x) for x in b_em2_sealed_det_all]
+    )
+    b_em2_chord23_parity_rate = float(sum(b_em2_parity_all) / max(1, b_evaluated_total))
+    b_edge_chord23_parity_rate = float(sum(b_edge_parity_all) / max(1, b_evaluated_total))
+    b_sng_chord23_parity_rate = float(sum(b_sng_parity_all) / max(1, b_evaluated_total))
+    b_layer3_parity_passed = bool(
+        b_em2_chord23_parity_rate >= 0.95
+        and b_edge_chord23_parity_rate >= 0.95
+        and b_sng_chord23_parity_rate >= 0.95
+    )
     sub_b_host = {
+        "hol_schema_version": "hol_v2_1",
         "evaluated_on_host": True,
         "evaluation_scope": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
         "codec_name": str(codec_name),
@@ -2719,17 +3055,51 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "used_cached_batched_path": use_cached_batched,
         "used_serial_no_cache_path": use_serial_no_cache,
         "q1_execution_mode_honored": True,
+        "b0_equals_edge_at_cfo0": bool(b_b0_equals_edge_all),
+        "max_abs_pre_clamp": float(b_max_abs_pre_clamp),
+        "max_abs_post_clamp": float(b_max_abs_post_clamp),
+        "n_radial_clipped": int(b_n_radial_clipped),
         "common_physical_root_ids": b_root_ids,
         "expected_n_roots": b_expected_total,
         "evaluated_n_roots": b_evaluated_total,
         "full_coverage_verified": b_full_cov,
         "per_angle": b_per_angle_host,
         "n_roots_evaluated_total": b_evaluated_total,
+        "primary_layer3_query_edge": "chord_23",
+        "layer3_parity_scope_arms": ["T_SINGER", "T_EDGE", "T_EM2_CHORD_23"],
+        "layer3_parity_threshold": 0.95,
+        "layer3_scoped_parity_rates": {
+            "T_SINGER": b_sng_chord23_parity_rate,
+            "T_EDGE": b_edge_chord23_parity_rate,
+            "T_EM2_CHORD_23": b_em2_chord23_parity_rate,
+        },
+        "layer3_scoped_parity_passed": bool(b_layer3_parity_passed),
+        "em2_edge01_diagnostic_telemetry": {
+            "excluded_from_layer3_parity_gate": True,
+            "ruling_ref": "Ruling M-5",
+            "reason": "EM2(0.65) preserves holonomy leaving defective edge (0,1) at 52.31 deg (pi/2) and 70.83 deg (2*pi/3) > 45 deg",
+            "em2_edge01_host_pass_total": int(sum(b_em2_edge01_diag_host_all)),
+            "em2_edge01_rule_host_pass_total": int(sum(b_em2_edge01_diag_rule_all)),
+            "em2_edge01_host_vs_rule_parity_rate": float(sum(b_em2_edge01_diag_parity_all) / max(1, b_evaluated_total)),
+        },
         "em2_host_strict_pass_total": int(sum(b_em2_host_all)),
         "edge_host_strict_pass_total": int(sum(b_edge_host_all)),
         "b0_host_strict_pass_total": int(sum(b_b0_host_all)),
         "singer_host_strict_pass_total": int(sum(b_sng_host_all)),
         "em2_rule_host_pass_total": int(sum(b_rule_all)),
+        "edge_rule_host_pass_total": int(sum(b_edge_rule_all)),
+        "singer_rule_host_pass_total": int(sum(b_sng_rule_all)),
+        "em2_holonomy_rule_host_pass_total": int(sum(b_em2_hol_rule_all)),
+        "edge_holonomy_rule_host_pass_total": int(sum(b_edge_hol_rule_all)),
+        "singer_holonomy_rule_host_pass_total": int(sum(b_sng_hol_rule_all)),
+        "raw_g0_defect_detected_total": int(sum(b_raw_det_all)),
+        "post_em2_g2_nonzero_holonomy_total": int(sum(b_post_nonzero_det_all)),
+        "singer_defect_detected_total": int(sum(b_sng_det_all)),
+        "em2_sealed_holonomy_detected_total": int(sum(b_em2_sealed_det_all)),
+        "edge_sealed_holonomy_detected_total": int(sum(b_edge_sealed_det_all)),
+        "singer_sealed_holonomy_detected_total": int(sum(b_sng_sealed_det_all)),
+        "layer1_non_erasure_mcnemar": b_layer1_non_erasure_mcnemar,
+        "em2_sealed_non_erasure_mcnemar": b_em2_sealed_non_erasure_mcnemar,
     }
 
     # ------------------------------------------------------------------
@@ -2903,8 +3273,49 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "subpanel_d": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
     }
 
+    hol_v2_1_rule_host_passed = bool(
+        a_b0_equals_edge_all
+        and b_b0_equals_edge_all
+        and a_max_abs_post_clamp <= 1.0 + 1e-12
+        and b_max_abs_post_clamp <= 1.0 + 1e-12
+        and sum(a_em2_rule) == na_eval
+        and sum(a_edge_rule) == 0
+        and sum(b_em2_hol_rule_all) == b_evaluated_total
+        and sum(b_edge_hol_rule_all) == b_evaluated_total
+        and sum(b_sng_hol_rule_all) == 0
+        and sum(b_rule_all) == b_evaluated_total
+        and sum(b_edge_rule_all) == b_evaluated_total
+        and sum(b_sng_rule_all) == b_evaluated_total
+        and nyq_rej_ok
+    )
+    hol_v2_1_option_b_summary = {
+        "hol_schema_version": "hol_v2_1",
+        "option_b_conjunctive_iut": True,
+        "subpanel_a_k1_alpha": 0.05,
+        "subpanel_a_b0_equals_edge_at_cfo0": bool(a_b0_equals_edge_all),
+        "subpanel_a_em2_vs_edge_host_mcnemar": a_k1_mcnemar_host,
+        "subpanel_a_em2_vs_edge_rule_host_mcnemar": a_k1_mcnemar_rule,
+        "subpanel_b_layer1_non_erasure_mcnemar": b_layer1_non_erasure_mcnemar,
+        "subpanel_b_em2_sealed_non_erasure_mcnemar": b_em2_sealed_non_erasure_mcnemar,
+        "subpanel_b_layer3_parity_scope_arms": ["T_SINGER", "T_EDGE", "T_EM2_CHORD_23"],
+        "subpanel_b_layer3_excluded_diagnostic_arms": ["T_EM2_EDGE_01_52P31DEG_GT_45DEG"],
+        "subpanel_b_layer3_scoped_parity_rates": sub_b_host["layer3_scoped_parity_rates"],
+        "subpanel_b_layer3_scoped_parity_passed": bool(b_layer3_parity_passed),
+        "max_abs_post_clamp_all": float(max(a_max_abs_post_clamp, b_max_abs_post_clamp)),
+        "rule_host_hol_v2_1_passed": bool(hol_v2_1_rule_host_passed),
+        "frozen_host_hol_v2_1_passed": bool(
+            a_b0_equals_edge_all
+            and float(a_k1_mcnemar_host["exact_p_1s_proposed_gt_baseline"]) < 0.05
+            and float(b_layer1_non_erasure_mcnemar["exact_p_1s_proposed_gt_baseline"]) < 1e-6
+            and float(b_em2_sealed_non_erasure_mcnemar["exact_p_1s_proposed_gt_baseline"]) < 1e-6
+            and b_layer3_parity_passed
+            and nyq_rej_ok
+        ),
+    }
+
     return {
         "schema": "stage22_1bt_hol_frozen_host_eval_v2",
+        "hol_schema_version": "hol_v2_1",
         "spec_id": STAGE22_1B_V2_SPEC_ID,
         "host_evaluated": True,
         "execution_mode_locked": exec_mode,
@@ -2943,6 +3354,7 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "frozen_weights_sha256": weights_sha_start,
         "frozen_weights_sha256_end": weights_sha_end,
         "frozen_weights_immutable": bool(weights_immutable),
+        "hol_v2_1_option_b_summary": hol_v2_1_option_b_summary,
         "subpanel_scopes": subpanel_scopes,
         "subpanel_a": {
             "evaluation_scope": subpanel_scopes["subpanel_a"],
@@ -2972,6 +3384,8 @@ def evaluate_1bt_hol_on_frozen_host_v2(
                 "rule_host_ok": a_em2_rule,
                 "edge_rule_host_ok": a_edge_rule,
                 "b0_rule_host_ok": a_b0_rule,
+                "em2_host_vs_rule_parity_ok": a_em2_parity,
+                "edge_host_vs_rule_parity_ok": a_edge_parity,
             },
             "subpanel_b": {
                 "em2_host_ok": b_em2_host_all,
@@ -2982,9 +3396,22 @@ def evaluate_1bt_hol_on_frozen_host_v2(
                 "edge_rule_host_ok": b_edge_rule_all,
                 "b0_rule_host_ok": b_b0_rule_all,
                 "singer_rule_host_ok": b_sng_rule_all,
+                "em2_holonomy_rule_host_ok": b_em2_hol_rule_all,
+                "edge_holonomy_rule_host_ok": b_edge_hol_rule_all,
+                "singer_holonomy_rule_host_ok": b_sng_hol_rule_all,
+                "em2_chord23_host_vs_rule_parity_ok": b_em2_parity_all,
+                "edge_chord23_host_vs_rule_parity_ok": b_edge_parity_all,
+                "singer_chord23_host_vs_rule_parity_ok": b_sng_parity_all,
+                "em2_edge01_diag_host_ok": b_em2_edge01_diag_host_all,
+                "em2_edge01_diag_rule_host_ok": b_em2_edge01_diag_rule_all,
+                "em2_edge01_diag_parity_ok": b_em2_edge01_diag_parity_all,
                 "raw_g0_defect_detected": b_raw_det_all,
                 "post_em2_g2_defect_detected": b_post_det_all,
+                "post_em2_g2_nonzero_holonomy_detected": b_post_nonzero_det_all,
                 "singer_defect_detected": b_sng_det_all,
+                "em2_sealed_holonomy_detected": b_em2_sealed_det_all,
+                "edge_sealed_holonomy_detected": b_edge_sealed_det_all,
+                "singer_sealed_holonomy_detected": b_sng_sealed_det_all,
             },
             "subpanel_d_nyquist_1p15pi": {
                 "glrt_rejected_ok": d_glrt_rej_ok,
@@ -3021,7 +3448,13 @@ def main() -> None:
     parser.add_argument("--clean-snr", type=float, default=10.0)
     parser.add_argument("--degraded-g", type=float, default=4.0)
     parser.add_argument("--degraded-snr", type=float, default=5.0)
-    parser.add_argument("--codec-name", type=str, default="legacy_352")
+    parser.add_argument("--codec-name", type=str, default="base352")
+    parser.add_argument(
+        "--p2-mode",
+        type=str,
+        choices=("frozen_v2", "cob_null_shrink_p2_a1"),
+        default="frozen_v2",
+    )
     parser.add_argument("--no-controls", action="store_true")
     parser.add_argument("--no-batched-decode", action="store_true")
     parser.add_argument("--jsonl-stream", type=str, default=None)
@@ -3053,6 +3486,7 @@ def main() -> None:
         codec_name=args.codec_name,
         jsonl_stream=args.jsonl_stream,
         resume=bool(args.resume),
+        p2_mode=args.p2_mode,  # type: ignore[arg-type]
     )
     assert_all_finite(res, "eval_1bt_frozen_host_v2")
     if args.output:
