@@ -721,6 +721,7 @@ def parse_lean_module(repo_root: Path, rel_path: str, *, strict_banned: bool = T
             f"duplicate={parsed['print_axioms_duplicate']}"
         )
     parsed["sha256"] = sha256_hex(raw_lf)
+    parsed["sha256_crlf"] = sha256_hex(raw_lf.replace(b"\n", b"\r\n"))
     parsed["working_tree_eol"] = "CRLF" if b"\r\n" in raw else "LF"
     parsed["text_lf_bytes_len"] = len(raw_lf)
     return parsed
@@ -785,6 +786,7 @@ def validate_ci_receipt(
     unwrap_ci_commit: str | None = None,
     unwrap_ci_cert_json: Path | None = None,
     expected_unwrap_sha256: str | None = None,
+    expected_unwrap_sha256_crlf: str | None = None,
     expected_public_theorems: set[str] | None = None,
 ) -> dict[str, Any]:
     """Validate optional Cloud-CI receipt for Stage22_CFO_Unwrap.lean (strict fail-closed).
@@ -885,10 +887,13 @@ def validate_ci_receipt(
                 f"Certificate JSON must contain exactly 1 entry for {UNWRAP_LEAN_REL}."
             )
         fentry = matching_files[0]
-        if expected_unwrap_sha256 and fentry.get("sha256") != expected_unwrap_sha256:
+        allowed_shas = {
+            s for s in (expected_unwrap_sha256, expected_unwrap_sha256_crlf) if s
+        }
+        if allowed_shas and fentry.get("sha256") not in allowed_shas:
             raise CIReceiptError(
                 f"Certificate SHA-256 mismatch for {UNWRAP_LEAN_REL}: "
-                f"{fentry.get('sha256')!r} != {expected_unwrap_sha256!r}."
+                f"{fentry.get('sha256')!r} not in {sorted(allowed_shas)!r}."
             )
         thms = fentry.get("theorems")
         if not isinstance(thms, dict):
@@ -1067,6 +1072,7 @@ def build_formal_theorem_map_v2(
         unwrap_ci_commit=unwrap_ci_commit,
         unwrap_ci_cert_json=unwrap_ci_cert_json,
         expected_unwrap_sha256=unwrap_parsed["sha256"],
+        expected_unwrap_sha256_crlf=unwrap_parsed["sha256_crlf"],
         expected_public_theorems=unwrap_pub_names,
     )
 
@@ -1215,9 +1221,10 @@ def build_formal_theorem_map_v2(
                 "Dot #58 clause #6 cited 177->185 for an earlier 8-headline T1-T8 sketch. "
                 "The actual Stage22_CFO_Unwrap.lean module contains 16 public Lean declarations "
                 "(6 flagship theorems + 1 flagship lemma T1b + 8 hardware appendix theorems + "
-                "1 demoted Proposition 1) and 92 private helper lemmas. Verified count stays "
-                "strictly at 177 until a valid green Cloud-CI receipt upgrades all 16 public "
-                "declarations to 193 (reported separately by kind, excluding 6 hardware assumptions)."
+                f"1 demoted Proposition 1) and {len(unwrap_priv_decls)} private helper lemmas. "
+                "Verified count stays strictly at 177 until a valid green Cloud-CI receipt "
+                "upgrades all 16 public declarations to 193 (reported separately by kind, "
+                "excluding 6 hardware assumptions)."
             ),
         },
         "unwrap_ci_receipt": {

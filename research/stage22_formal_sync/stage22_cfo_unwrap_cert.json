@@ -1,0 +1,125 @@
+{
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "files": [
+    {
+      "audited_count": 16,
+      "file": "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean",
+      "mathlib_modules": [
+        "Mathlib/Algebra/BigOperators/Fin.lean",
+        "Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+        "Mathlib/Algebra/BigOperators/Intervals.lean",
+        "Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+        "Mathlib/Algebra/Order/Floor/Ring.lean",
+        "Mathlib/Analysis/Calculus/Deriv/MeanValue.lean",
+        "Mathlib/Analysis/Complex/Norm.lean",
+        "Mathlib/Analysis/Real/Sqrt.lean",
+        "Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+        "Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+        "Mathlib/Analysis/SpecialFunctions/Trigonometric/Deriv.lean",
+        "Mathlib/Basic/Complex/Basic.lean",
+        "Mathlib/Basic/Real/Basic.lean",
+        "Mathlib/Data/Finset/Card.lean",
+        "Mathlib/Data/Fintype/Pi.lean",
+        "Mathlib/Tactic/FieldSimp.lean",
+        "Mathlib/Tactic/FinCases.lean",
+        "Mathlib/Tactic/Linarith.lean",
+        "Mathlib/Tactic/NormNum.lean",
+        "Mathlib/Tactic/Positivity.lean",
+        "Mathlib/Tactic/Ring.lean"
+      ],
+      "sha256": "08c8b5a532f50a5830fd3cd3bab367f33b4bc859002952fc35895d539e0fb728",
+      "theorems": {
+        "Stage22_CFO_Unwrap.b2_ksubset_component_homomorphism": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.centered_diff_cfo_real_holonomy_dichotomy": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.dd_unit_cp0_holonomy_zero": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.deterministic_frontend_host_prop1": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.discrete_coboundary_blindness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.dyadic_ladder_unwrapping": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.em2_k4_holonomy_contraction_factor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.full_burst_mf_global_identifiability": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.mf_8w_grid_branch_margin_and_concavity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.mf_wrong_branch_isi_perturbed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.q4_aliasing_and_aligned_start_blinding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.qpsk_3blk_pythagorean_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.s4_two_neg_two_pos_cfo_pairing_law": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.two_half_complex_alias_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.unitary_cfo_bargmann_invariance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage22_CFO_Unwrap.wrapped_phase_zero_slip_margin": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "uses_mathlib": true,
+      "warning_as_error": true
+    }
+  ],
+  "lean_version": "4.36.0",
+  "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "status": "PASS",
+  "total_theorems": 16
+}

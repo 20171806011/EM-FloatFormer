@@ -80,7 +80,7 @@ class TestStage22FormalSync(unittest.TestCase):
         )
         self.assertEqual(
             sum(1 for d in unwrap["declarations"] if d["visibility"] == "private"),
-            92,
+            109,
         )
 
     def test_banned_token_scanner_catches_each_token_and_ignores_comments(self) -> None:
@@ -120,12 +120,12 @@ class TestStage22FormalSync(unittest.TestCase):
         self.assertEqual(acc["verified_public_declarations_count"], 177)
         self.assertEqual(acc["verified_public_declarations_delta"], 0)
         self.assertEqual(acc["pending_public_declarations_count"], 16)
-        self.assertEqual(acc["pending_private_lemma_count"], 92)
+        self.assertEqual(acc["pending_private_lemma_count"], 109)
         self.assertEqual(acc["verified_public_by_kind"]["hardware_assumption"], 0)
         self.assertEqual(acc["hardware_assumptions_count_excluded_from_lean_total"], 6)
 
         unwrap_decls = [d for d in doc["declarations"] if d.get("file_path") == UNWRAP_LEAN_REL]
-        self.assertEqual(len(unwrap_decls), 108)
+        self.assertEqual(len(unwrap_decls), 125)
         for row in unwrap_decls:
             self.assertEqual(row["ci_status"], "PENDING_CLOUD_CI")
             self.assertIsNone(row["ci_url"])
@@ -317,7 +317,22 @@ class TestStage22FormalSync(unittest.TestCase):
         self.assertFalse(raw.startswith(b"\xef\xbb\xbf"))
         loaded = json.loads(raw.decode("utf-8"))
         ensure_finite_json(loaded)
-        rebuilt = build_formal_theorem_map_v2(REPO_ROOT)
+        rec = loaded.get("unwrap_ci_receipt") or {}
+        if rec.get("upgraded"):
+            cert_path = REPO_ROOT / "research/stage22_formal_sync/stage22_cfo_unwrap_cert.json"
+            rebuilt = build_formal_theorem_map_v2(
+                REPO_ROOT,
+                unwrap_ci_url=rec.get("url"),
+                unwrap_ci_conclusion=rec.get("conclusion"),
+                unwrap_ci_run_id=str(rec["run_id"]) if rec.get("run_id") is not None else None,
+                unwrap_ci_job_id=str(rec["job_id"]) if rec.get("job_id") is not None else None,
+                unwrap_ci_commit=rec.get("commit"),
+                unwrap_ci_cert_json=cert_path if cert_path.is_file() else None,
+            )
+            self.assertEqual(loaded["accounting"]["verified_public_declarations_count"], 193)
+            self.assertTrue(rec.get("cert_verified"))
+        else:
+            rebuilt = build_formal_theorem_map_v2(REPO_ROOT)
         self.assertEqual(loaded, rebuilt)
         self.assertFalse(math.isnan(loaded["crt_256_255_policy_split"]["noisy_reliability_hypothesis"]["bezout_margin_rad"]))
 
