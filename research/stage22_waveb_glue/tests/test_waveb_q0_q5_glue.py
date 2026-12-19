@@ -1196,6 +1196,48 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
             self.assertIsNone(m_b["layer2_serializer_and_rulehost"]["rule_host_hits_by_snr"])
             self.assertIsNone(m_b["layer3_frozen_host_free_run"]["a_exact"])
 
+    def test_q0_measure_layer_hidden_diff_supports_nested_model_language_model_layers(self) -> None:
+        from types import SimpleNamespace
+        import torch.nn as nn
+        from research.stage20_rcg_rnd.lora_cache_s20 import load_s20_host_bundle
+        from research.stage22_host_1a_v2.data_s22a_v2 import build_s22a_v2_s1_pools
+        from research.stage22_waveb_glue.waveb_q0_q5_pipeline import _measure_layer_hidden_diff_ratio
+
+        base_bundle = load_s20_host_bundle(device="cpu", dtype_str="float32", mock=True)
+        base_model = base_bundle.model
+
+        class _NestedVLMWrapper(nn.Module):
+            """Mimics Qwen3_5ForConditionalGeneration hierarchy: model.language_model.layers."""
+
+            def __init__(self, inner: nn.Module) -> None:
+                super().__init__()
+                self.model = nn.Module()
+                self.model.language_model = nn.Module()
+                self.model.language_model.layers = inner.layers
+                self._inner = inner
+
+            def get_input_embeddings(self) -> nn.Module:
+                return self._inner.get_input_embeddings()
+
+            def forward(self, **kwargs: Any) -> Any:
+                return self._inner(**kwargs)
+
+        wrapped_bundle = SimpleNamespace(
+            model=_NestedVLMWrapper(base_model),
+            tokenizer=base_bundle.tokenizer,
+            device=base_bundle.device,
+            dtype=base_bundle.dtype,
+        )
+        s1_pools = build_s22a_v2_s1_pools("a_s1_fit", n_per_task=4, verify_oracles=True)
+        ratios = _measure_layer_hidden_diff_ratio(
+            wrapped_bundle,
+            s1_pools["SIGN"][0],
+            eos_id=int(base_bundle.tokenizer.eos_token_id),
+            state_cache={},
+        )
+        self.assertEqual(len(ratios), len(base_model.layers))
+        self.assertTrue(all(v > 0.0 for v in ratios.values()), msg=f"unexpected ratios={ratios}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1378,7 +1378,11 @@ def _cuda_grad_checkpointing_ctx(model: nn.Module, *, enable: bool):
             yield False
             return
         was_training = bool(model.training)
-        was_gc = bool(getattr(model, "is_gradient_checkpointing", False) or getattr(model, "is_activation_checkpointing", False))
+        was_gc = (
+            bool(getattr(model, "is_activation_checkpointing", False))
+            if hasattr(model, "is_activation_checkpointing")
+            else bool(getattr(model, "is_gradient_checkpointing", False))
+        )
         try:
             if not was_gc:
                 if hasattr(model, "activation_checkpointing_enable"):

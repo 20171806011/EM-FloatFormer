@@ -140,7 +140,7 @@ Inventoried **`33`** finite, BOM-free JSON receipts across `research/stage22_{ho
 | `W09` | `publication/stage22_review_v31` | 11 | 9 | `RAW_EXACT` | `PASS` | Fail-closed cross-paper verifier v3.1 & baseline audit |
 | `W10` | `research/stage22_r2_audit` | 12 | 22 | `LF_NORMALIZED` | `PASS` | SPLIT_REGISTRY_V2, 8-fixture poison pills & c63 archive |
 | `Q12` | `research/stage22_stats_v2` | 10 | 23 | `LF_NORMALIZED` | `PASS` | Non-zero-margin inference, Beta-Binomial & confirm128 power sim |
-| `Q14` | `research/stage22_parity_strict` | 8 | 19 | `LF_NORMALIZED` | `PASS` | Strict batch-grad, clip-order, EMA & SwiGLU dtype-exit suite |
+| `Q14` | `research/stage22_parity_strict` | 8 | 19 | `RAW_EXACT` | `PASS` | Strict batch-grad, clip-order, EMA & SwiGLU dtype-exit suite |
 | `Q15` | `research/stage22_c63_forensics` | 7 | 8 | `LF_NORMALIZED` | `PASS` | c63 frequency/prompt-prior forensics & matched-root fixture |
 | `Q16` | `publication/stage22_paper_a_v2` | 6 | 0 | `RAW_EXACT` | `PASS` | Paper A v2 formal manuscript (Cloud-CI-only Lean) |
 | `Q17` | `publication/stage22_paper_b_v2` | 19 | 6 | `RAW_EXACT` | `PASS` | Paper B v2 real-RF audit manuscript & LV5-ANG-v1 spec |

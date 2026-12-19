@@ -1680,9 +1680,10 @@ def certify_live_host_batch_vs_serial_6criterion(
 
     accepts_ltk = _forward_accepts_logits_to_keep_kw(model)
     gc_enabled_by_cert = False
-    was_gc = bool(
-        getattr(model, "is_gradient_checkpointing", False)
-        or getattr(model, "is_activation_checkpointing", False)
+    was_gc = (
+        bool(getattr(model, "is_activation_checkpointing", False))
+        if hasattr(model, "is_activation_checkpointing")
+        else bool(getattr(model, "is_gradient_checkpointing", False))
     )
 
     try:

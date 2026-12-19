@@ -51,6 +51,7 @@ from research.stage20_rcg_rnd.data_s20 import (
 )
 from research.stage20_rcg_rnd.lora_cache_s20 import (
     S20MockTokenizer,
+    _locate_text_layers,
     build_causal_gate_mask,
     load_s20_host_bundle,
     modality_gate_context,
@@ -1477,18 +1478,30 @@ def _measure_layer_hidden_diff_ratio(
         eos_id=eos_id, stage_name="a_s1", w10_weights=(), mode="full", state_cache=state_cache,
     )
     layers_mod = None
-    for attr_chain in (("layers",), ("model", "layers"), ("language_model", "model", "layers"), ("backbone", "layers")):
-        cur = bundle.model
-        ok = True
-        for a in attr_chain:
-            if hasattr(cur, a):
-                cur = getattr(cur, a)
-            else:
-                ok = False
+    try:
+        _, layers_mod = _locate_text_layers(bundle.model)
+    except Exception:
+        layers_mod = None
+    if layers_mod is None:
+        for attr_chain in (
+            ("model", "language_model", "layers"),
+            ("language_model", "model", "layers"),
+            ("language_model", "layers"),
+            ("model", "layers"),
+            ("layers",),
+            ("backbone", "layers"),
+        ):
+            cur = bundle.model
+            ok = True
+            for a in attr_chain:
+                if hasattr(cur, a):
+                    cur = getattr(cur, a)
+                else:
+                    ok = False
+                    break
+            if ok and hasattr(cur, "__len__"):
+                layers_mod = cur
                 break
-        if ok and hasattr(cur, "__len__"):
-            layers_mod = cur
-            break
 
     if layers_mod is None:
         return {}
@@ -1498,9 +1511,12 @@ def _measure_layer_hidden_diff_ratio(
 
     def _mk_hook(li: int):
         def _hook(_mod: Any, _inp: Any, out: Any) -> None:
-            t = out[0] if isinstance(out, tuple) else out
-            if torch.is_tensor(t) and t.ndim == 3:
-                captured[li] = t[0, -1, :].detach().to(dtype=torch.float32, device="cpu")
+            t = out[0] if isinstance(out, (tuple, list)) else getattr(out, "last_hidden_state", out)
+            if torch.is_tensor(t):
+                if t.ndim == 3:
+                    captured[li] = t[0, -1, :].detach().to(dtype=torch.float32, device="cpu")
+                elif t.ndim == 2:
+                    captured[li] = t[-1, :].detach().to(dtype=torch.float32, device="cpu")
         return _hook
 
     for li, layer in enumerate(layers_mod):
@@ -1509,24 +1525,25 @@ def _measure_layer_hidden_diff_ratio(
     try:
         embed = bundle.model.get_input_embeddings()
         outs: list[dict[int, torch.Tensor]] = []
-        for v in (va, vb):
-            captured.clear()
-            seq = list(v.p_ids) + list(v.sig_ids) + list(v.s_ids) + list(v.gold_prefix_ids)
-            ids_t = torch.tensor([seq], dtype=torch.long, device=bundle.device)
-            sig_m = torch.zeros((1, len(seq)), dtype=torch.bool, device=bundle.device)
-            sig_m[0, len(v.p_ids) : len(v.p_ids) + len(v.sig_ids)] = True
-            g_s, _ = build_causal_gate_mask(
-                "prefix_latched", batch_size=1, seq_len=len(seq), signal_token_mask=sig_m, device=bundle.device
-            )
-            with modality_gate_context(g_s):
-                bundle.model(
-                    inputs_embeds=embed(ids_t).to(dtype=bundle.dtype),
-                    attention_mask=torch.ones_like(ids_t),
-                    position_ids=torch.arange(len(seq), device=bundle.device).unsqueeze(0),
-                    use_cache=False,
-                    return_dict=True,
+        with torch.no_grad():
+            for v in (va, vb):
+                captured.clear()
+                seq = list(v.p_ids) + list(v.sig_ids) + list(v.s_ids) + list(v.gold_prefix_ids)
+                ids_t = torch.tensor([seq], dtype=torch.long, device=bundle.device)
+                sig_m = torch.zeros((1, len(seq)), dtype=torch.bool, device=bundle.device)
+                sig_m[0, len(v.p_ids) : len(v.p_ids) + len(v.sig_ids)] = True
+                g_s, _ = build_causal_gate_mask(
+                    "prefix_latched", batch_size=1, seq_len=len(seq), signal_token_mask=sig_m, device=bundle.device
                 )
-            outs.append(dict(captured))
+                with modality_gate_context(g_s):
+                    bundle.model(
+                        inputs_embeds=embed(ids_t).to(dtype=bundle.dtype),
+                        attention_mask=torch.ones_like(ids_t),
+                        position_ids=torch.arange(len(seq), device=bundle.device).unsqueeze(0),
+                        use_cache=False,
+                        return_dict=True,
+                    )
+                outs.append(dict(captured))
     finally:
         for h in handles:
             h.remove()
