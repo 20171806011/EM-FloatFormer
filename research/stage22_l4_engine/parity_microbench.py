@@ -19,11 +19,13 @@ from __future__ import annotations
 
 import argparse
 import copy
+import importlib
 import importlib.util
 import json
 import math
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import time
@@ -121,6 +123,7 @@ def probe_or_build_causal_conv1d(
     timeout_s: float = S22_L4_CAUSAL_CONV1D_TIMEOUT_S,
 ) -> dict[str, Any]:
     """Check `causal-conv1d` / `fla`, with optional 5-min time-boxed SM 8.9 wheel build & automatic fallback."""
+    importlib.invalidate_caches()
     has_conv1d = importlib.util.find_spec("causal_conv1d") is not None
     has_fla = (importlib.util.find_spec("fla") is not None) or (
         importlib.util.find_spec("flash_linear_attention") is not None
@@ -134,6 +137,7 @@ def probe_or_build_causal_conv1d(
             "backend_choice": "causal_conv1d_sm89",
             "build_attempted": False,
             "build_elapsed_s": 0.0,
+            "stderr_tail": "",
         }
 
     if (not attempt_build) or device.type != "cuda" or (not torch.cuda.is_available()):
@@ -146,43 +150,82 @@ def probe_or_build_causal_conv1d(
             "backend_choice": fallback,
             "build_attempted": False,
             "build_elapsed_s": 0.0,
+            "stderr_tail": "",
         }
 
     t0 = time.monotonic()
     env = dict(os.environ)
     env["TORCH_CUDA_ARCH_LIST"] = "8.9"
     env["MAX_JOBS"] = "4"
-    cmd = [
+    env["CAUSAL_CONV1D_FORCE_BUILD"] = "TRUE"
+
+    build_ok = False
+    reason = ""
+    stderr_tail = ""
+
+    # Step 1: fast wheel-only probe before burning compile time
+    wheel_cmd = [
         sys.executable,
         "-m",
         "pip",
         "install",
-        "--no-build-isolation",
+        "--only-binary=:all:",
         "--no-cache-dir",
         "causal-conv1d",
     ]
-    build_ok = False
-    reason = ""
     try:
-        proc = subprocess.run(
-            cmd,
+        wproc = subprocess.run(
+            wheel_cmd,
             env=env,
-            timeout=float(timeout_s),
+            timeout=min(60.0, float(timeout_s)),
             capture_output=True,
             text=True,
             check=False,
         )
-        build_ok = proc.returncode == 0
-        if not build_ok:
-            reason = f"exit_code={proc.returncode}"
-    except subprocess.TimeoutExpired:
-        build_ok = False
-        reason = f"timeout_after_{float(timeout_s):.1f}s"
-    except Exception as exc:
-        build_ok = False
-        reason = f"exception={type(exc).__name__}"
+        if wproc.returncode == 0:
+            build_ok = True
+        else:
+            stderr_tail = (wproc.stderr or "")[-800:]
+    except Exception:
+        pass
+
+    # Step 2: source build if wheel unavailable and toolchain is present
+    if not build_ok:
+        remaining_s = max(1.0, float(timeout_s) - (time.monotonic() - t0))
+        if shutil.which("nvcc") is None:
+            reason = "nvcc_unavailable"
+        else:
+            cmd = [
+                sys.executable,
+                "-m",
+                "pip",
+                "install",
+                "--no-build-isolation",
+                "--no-cache-dir",
+                "causal-conv1d",
+            ]
+            try:
+                proc = subprocess.run(
+                    cmd,
+                    env=env,
+                    timeout=remaining_s,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                build_ok = proc.returncode == 0
+                stderr_tail = (proc.stderr or "")[-800:]
+                if not build_ok:
+                    reason = f"exit_code={proc.returncode}"
+            except subprocess.TimeoutExpired:
+                build_ok = False
+                reason = f"timeout_after_{float(timeout_s):.1f}s"
+            except Exception as exc:
+                build_ok = False
+                reason = f"exception={type(exc).__name__}"
 
     elapsed = time.monotonic() - t0
+    importlib.invalidate_caches()
     has_conv1d_after = build_ok and (importlib.util.find_spec("causal_conv1d") is not None)
     if has_conv1d_after:
         return {
@@ -193,6 +236,7 @@ def probe_or_build_causal_conv1d(
             "backend_choice": "causal_conv1d_sm89",
             "build_attempted": True,
             "build_elapsed_s": round(elapsed, 3),
+            "stderr_tail": stderr_tail,
         }
     return {
         "status": f"fallback_after_build_failure:{reason}",
@@ -202,6 +246,7 @@ def probe_or_build_causal_conv1d(
         "backend_choice": "fla_0.6.2_pytorch_conv" if has_fla else "pytorch_conv_reference",
         "build_attempted": True,
         "build_elapsed_s": round(elapsed, 3),
+        "stderr_tail": stderr_tail,
     }
 
 
@@ -535,6 +580,52 @@ def _init_and_reset_cuda_peak_memory(dev: torch.device) -> int | None:
     return cuda_idx
 
 
+@torch.no_grad()
+def _probe_live_bundle_cache_fork(live_bundle: Any) -> dict[str, Any]:
+    """Exercise `ImmutablePrefixKVCache` fork & immutability on a real loaded host bundle (F2)."""
+    model = live_bundle.model
+    tok = live_bundle.tokenizer
+    dev = live_bundle.device
+    dt = live_bundle.dtype
+    embed = model.get_input_embeddings()
+    p_ids = tok.encode("System prefix live cache probe", add_special_tokens=False) or [1, 2, 3, 4]
+    p_len = len(p_ids)
+    p_t = torch.tensor([p_ids], dtype=torch.long, device=dev)
+    p_emb = embed(p_t).to(dtype=dt)
+    p_mask = torch.ones((1, p_len), dtype=torch.long, device=dev)
+    p_pos = torch.arange(p_len, dtype=torch.long, device=dev).unsqueeze(0)
+    with modality_gate_context(ModalityGateState(mode="frozen", gate_mask=None, clean_bypass=True)):
+        out = model(
+            inputs_embeds=p_emb,
+            attention_mask=p_mask,
+            position_ids=p_pos,
+            use_cache=True,
+            return_dict=True,
+        )
+    raw_cache = getattr(out, "past_key_values", None)
+    if raw_cache is None:
+        raw_cache = getattr(out, "cache", None)
+    text_cfg = getattr(getattr(model, "config", None), "text_config", None) or getattr(model, "config", None)
+    imm = ImmutablePrefixKVCache(
+        raw_cache,
+        prefix_seq_len=p_len,
+        text_config=text_cfg,
+        use_full_sha256=True,
+    )
+    with imm.guarded_fork(1, use_full_sha256=True) as fork1:
+        _ = fork1
+    with imm.guarded_fork(2, use_full_sha256=True) as fork2:
+        _ = fork2
+    intact = imm.verify_intact(use_full_sha256=True)
+    return {
+        "executed": True,
+        "prefix_seq_len": int(p_len),
+        "actual_cache_mib": round(float(imm.actual_cache_mib), 4),
+        "parent_intact": bool(intact),
+        "passed": bool(intact),
+    }
+
+
 def run_phase0_parity_suite(
     *,
     device: str = "cpu",
@@ -542,19 +633,29 @@ def run_phase0_parity_suite(
     mock: bool = True,
     attempt_build_causal_conv1d: bool = False,
     checksum_sample_mib: float = 4.0,
+    live_bundle: Any | None = None,
+    page_seq_len: int = 539,
 ) -> dict[str, Any]:
-    """Run the full Phase-0 parity verification suite and return a strictly finite JSON receipt."""
+    """Run the full Phase-0 parity verification suite and return a strictly finite JSON receipt.
+
+    F4 invariant: `probe_or_build_causal_conv1d` runs strictly BEFORE `lock_backend_tuple(dev)`
+    so any newly built `causal_conv1d` wheel is captured in both `backend_tuple_sha256` and
+    `compute_abi_sha256`.
+    """
     if mock and str(device).startswith("cuda"):
         raise ValueError("--mock is strictly CPU-only and forbidden with CUDA")
 
     dev = torch.device(device)
-    backend = lock_backend_tuple(dev)
-    cuda_idx = _init_and_reset_cuda_peak_memory(dev)
-
+    # F4: probe/build causal_conv1d FIRST, then invalidate import caches and lock backend_tuple!
     conv_probe = probe_or_build_causal_conv1d(
         device=dev,
         attempt_build=attempt_build_causal_conv1d,
     )
+    importlib.invalidate_caches()
+    backend = lock_backend_tuple(dev)
+    compute_abi = backend.compute_abi_dict(dtype=dtype_str)
+    compute_abi_sha = backend.compute_abi_sha256(dtype=dtype_str)
+    cuda_idx = _init_and_reset_cuda_peak_memory(dev)
 
     # 1. Exact bypass == 0.0 (pre-LoRA vs post-LoRA ActiveOnlyQProjLoRA)
     ref_bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32, seed=22100)
@@ -637,8 +738,25 @@ def run_phase0_parity_suite(
     except RuntimeError:
         mutation_caught = True
 
-    # 7. VRAM budget check (< 19.5 GiB, accounting for 49.50 MiB/page FP32 GDN)
-    page_mem = estimate_hybrid_page_memory_mib(mamba_ssm_dtype="float32", seq_len=187)
+    # 6b. Optional live-bundle DynamicCache fork check (F2)
+    if live_bundle is not None:
+        live_cache_probe = _probe_live_bundle_cache_fork(live_bundle)
+    else:
+        live_cache_probe = {
+            "executed": False,
+            "prefix_seq_len": None,
+            "actual_cache_mib": None,
+            "parent_intact": None,
+            "passed": True,
+        }
+
+    # 7. VRAM budget check (< 19.5 GiB, accounting for exact 49.50 + L / 32.0 MiB/page FP32 GDN + 4-head KV)
+    page_mem = estimate_hybrid_page_memory_mib(mamba_ssm_dtype="float32", seq_len=int(page_seq_len))
+    ref_pages_mib = {
+        "L187": float(estimate_hybrid_page_memory_mib(mamba_ssm_dtype="float32", seq_len=187)["total_page_mib"]),
+        "L250": float(estimate_hybrid_page_memory_mib(mamba_ssm_dtype="float32", seq_len=250)["total_page_mib"]),
+        "L539": float(estimate_hybrid_page_memory_mib(mamba_ssm_dtype="float32", seq_len=539)["total_page_mib"]),
+    }
     peak_vram_gib = (
         float(torch.cuda.max_memory_allocated(cuda_idx)) / float(1024 ** 3)
         if (cuda_idx is not None and torch.cuda.is_available())
@@ -661,6 +779,7 @@ def run_phase0_parity_suite(
         and swiglu_check["passed"]
         and intact_f32
         and mutation_caught
+        and live_cache_probe["passed"]
         and vram_ok
     )
 
@@ -669,9 +788,13 @@ def run_phase0_parity_suite(
         "mode": "mock_cpu" if mock else f"live_{dev.type}_{dtype_str}",
         "backend_tuple": backend.to_dict(),
         "backend_tuple_sha256": backend.digest_sha256(),
+        "compute_abi": compute_abi,
+        "compute_abi_sha256": compute_abi_sha,
+        "backend_tuple_locked_post_conv1d_probe": True,
         "causal_conv1d_probe": conv_probe,
         "active_qproj_info": {
             "q_proj_mode": info_act["q_proj_mode"],
+            "q_gate_mode": info_act["q_gate_mode"],
             "scaling": info_act["scaling"],
             "saved_dead_params": info_act["saved_dead_params"],
             "saved_weight_plus_adam_mib": info_act["saved_weight_plus_adam_mib"],
@@ -704,13 +827,15 @@ def run_phase0_parity_suite(
         "cache_integrity": {
             "verify_parent_intact": bool(intact_f32),
             "tamper_detection_self_test": bool(mutation_caught),
-            "passed": bool(intact_f32 and mutation_caught),
+            "live_cache_probe": live_cache_probe,
+            "passed": bool(intact_f32 and mutation_caught and live_cache_probe["passed"]),
         },
         "vram_budget": {
             "device_peak_gib": round(peak_vram_gib, 4),
             "projected_l4_lru32_fork4_gib": round(projected_l4_vram_gib, 4),
             "limit_gib": S22_L4_VRAM_LIMIT_GIB,
             "page_accounting": page_mem,
+            "reference_pages_mib": ref_pages_mib,
             "passed": vram_ok,
         },
         "checksum_benchmark": checksum_bench,

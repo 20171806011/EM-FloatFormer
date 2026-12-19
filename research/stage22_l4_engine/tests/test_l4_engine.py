@@ -31,21 +31,29 @@ from research.stage22_l4_engine import (
 )
 from research.stage22_l4_engine.l4_accel_primitives import (
     ActiveOnlyQProjLoRA,
+    ActiveOnlyQProjLoRALinear,
     BackendTuple,
     FP32FusedSwiGLULoRA,
     ImmutablePrefixKVCache,
+    QGateMode,
+    VALID_Q_GATE_MODES,
     assert_backend_tuple_match,
     build_right_padded_batch,
+    compute_abi_sha256,
     compute_rslora_scaling,
     create_fused_adamw,
     estimate_hybrid_page_memory_mib,
     fast_grad_norm_and_fused_adamw,
+    fork_immutable_prefix_cache,
     fp32_fused_swiglu_delta,
     frozen_weights_sha256,
     inject_l4_lora,
     keyed_splitmix_digest_128,
     keyed_splitmix_digest_128_tensor,
     lock_backend_tuple,
+    q_gate_mode_to_flags,
+    qwen35_4b_hybrid_page_mib,
+    resolve_q_gate_mode,
 )
 from research.stage22_l4_engine.parity_microbench import (
     benchmark_checksums,
@@ -516,13 +524,30 @@ class TestParityMicrobenchAndWaveBPlan(unittest.TestCase):
         manifest = build_default_wave_b_manifest()
         val = validate_wave_b_manifest(manifest)
         self.assertTrue(val["passed"], val["errors"])
-        self.assertEqual(val["stage_order"], ["Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7"])
+        self.assertEqual(val["stage_order"], ["Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q7", "Q6"])
+
+        stages_by_id = {st["stage_id"]: st for st in manifest["stages"]}
+        self.assertEqual(stages_by_id["Q7"]["depends_on"], ["Q5"])
+        self.assertEqual(stages_by_id["Q6"]["depends_on"], ["Q5"])
+        self.assertEqual(stages_by_id["Q7"]["q_gate_mode"], "no_gate_pure_attn")
+        self.assertEqual(stages_by_id["Q7"]["gdn_page_mib"], 0.0)
+        self.assertEqual(stages_by_id["Q6"]["q_gate_mode"], "c_qgate_unmasked")
+        self.assertEqual(stages_by_id["Q0"]["q_gate_mode"], "p0_act_compact")
 
         def _with_rehash(m: dict) -> dict:
             c = json.loads(json.dumps(m))
             c.pop("manifest_sha256", None)
             c["manifest_sha256"] = _sha256_dict(c)
             return c
+
+        # Q7 depending on Q6 (inverted pre-P0-2 DAG) must fail closed
+        bad_q7_dag = json.loads(json.dumps(manifest))
+        bad_q7_dag.pop("manifest_sha256", None)
+        for st in bad_q7_dag["stages"]:
+            if st["stage_id"] == "Q7":
+                st["depends_on"] = ["Q6"]
+        bad_q7_dag["manifest_sha256"] = _sha256_dict(bad_q7_dag)
+        self.assertFalse(validate_wave_b_manifest(bad_q7_dag)["passed"])
 
         # Disqualified alpha63 as primary codec
         bad = _with_rehash({**manifest, "stages": [{**manifest["stages"][0], "primary_codec": "space_alpha_bijective_63"}, *manifest["stages"][1:]]})
@@ -650,6 +675,280 @@ class TestParityMicrobenchAndWaveBPlan(unittest.TestCase):
                 self.assertEqual(recorded_set, [exp_idx])
                 self.assertEqual(recorded_empty, [("cuda", exp_idx)])
                 self.assertEqual(recorded_reset, [exp_idx])
+
+    def test_q_gate_mode_4way_resolver_and_q7_before_q6_schedule(self) -> None:
+        self.assertEqual(
+            VALID_Q_GATE_MODES,
+            ("p0_act_compact", "c_qgate_unmasked", "legacy_masked", "no_gate_pure_attn"),
+        )
+        self.assertIs(ActiveOnlyQProjLoRALinear, ActiveOnlyQProjLoRA)
+
+        for mode in VALID_Q_GATE_MODES:
+            resolved = resolve_q_gate_mode(mode, has_interleaved_q_gate=(mode != "no_gate_pure_attn"))
+            self.assertEqual(resolved, mode)
+            flags = q_gate_mode_to_flags(resolved)
+            self.assertEqual(flags["q_gate_mode"], mode)
+
+        # Legacy boolean shims reconciled cleanly
+        self.assertEqual(resolve_q_gate_mode(compact_q_only=True, isolate_q_gate=False), "p0_act_compact")
+        self.assertEqual(resolve_q_gate_mode(compact_q_only=True, isolate_q_gate=True), "p0_act_compact")
+        self.assertEqual(resolve_q_gate_mode(p0_act_active_q_only=True, isolate_q_gate=True), "p0_act_compact")
+        self.assertEqual(resolve_q_gate_mode(compact_q_only=False, isolate_q_gate=False), "c_qgate_unmasked")
+        self.assertEqual(resolve_q_gate_mode(compact_q_only=False, isolate_q_gate=True), "legacy_masked")
+        self.assertEqual(resolve_q_gate_mode(has_interleaved_q_gate=False), "no_gate_pure_attn")
+
+        # Contradictory / unknown inputs fail closed
+        with self.assertRaises(ValueError):
+            resolve_q_gate_mode("unknown_mode")
+        with self.assertRaises(ValueError):
+            resolve_q_gate_mode("p0_act_compact", has_interleaved_q_gate=False)
+        with self.assertRaises(ValueError):
+            resolve_q_gate_mode(p0_act_active_q_only=True, isolate_q_gate=False)
+        with self.assertRaises(ValueError):
+            resolve_q_gate_mode("c_qgate_unmasked", isolate_q_gate=True)
+
+        # ActiveOnlyQProjLoRA accepts explicit q_gate_mode
+        mod_p0 = ActiveOnlyQProjLoRA(nn.Linear(32, 64, bias=False), rank=4, head_dim=8, q_gate_mode="p0_act_compact")
+        self.assertEqual(mod_p0.q_gate_mode, "p0_act_compact")
+        self.assertEqual(tuple(mod_p0.lora_B.shape), (32, 4))
+        mod_leg = ActiveOnlyQProjLoRA(nn.Linear(32, 64, bias=False), rank=4, head_dim=8, q_gate_mode="legacy_masked")
+        self.assertEqual(mod_leg.q_gate_mode, "legacy_masked")
+        self.assertEqual(tuple(mod_leg.lora_B.shape), (64, 4))
+        self.assertIsNotNone(mod_leg.output_channel_mask)
+
+        # WaveBPlanState executes Q7 immediately after Q5 (before Q6!)
+        manifest = build_default_wave_b_manifest()
+        with tempfile.TemporaryDirectory() as td:
+            tracker = WaveBPlanState(manifest, Path(td) / "state.json")
+            for sid in ("Q0", "Q1", "Q2", "Q3", "Q4", "Q5"):
+                self.assertEqual(tracker.next_ready_stage()["stage_id"], sid)  # type: ignore[index]
+                tracker.record_stage_result(
+                    sid,
+                    passed=True,
+                    elapsed_s=10.0,
+                    cu_used=0.1,
+                    peak_vram_gib=12.0,
+                    backend_tuple=manifest["backend_tuple"],
+                    receipt_sha256="a" * 64,
+                )
+            self.assertEqual(tracker.next_ready_stage()["stage_id"], "Q7")  # type: ignore[index]
+
+    def test_f5_fork_immutable_prefix_cache_batch1_no_alias_and_variants(self) -> None:
+        # 1. Mock list batch_size=1 zero storage aliasing
+        src_k = torch.randn(1, 2, 6, 8)
+        src_v = torch.randn(1, 2, 6, 8)
+        fork1_list = fork_immutable_prefix_cache([(src_k, src_v)], batch_size=1)
+        self.assertEqual(tuple(fork1_list[0][0].shape), (1, 2, 6, 8))
+        self.assertNotEqual(fork1_list[0][0].data_ptr(), src_k.data_ptr())
+        self.assertNotEqual(fork1_list[0][0].untyped_storage().data_ptr(), src_k.untyped_storage().data_ptr())
+        self.assertNotEqual(fork1_list[0][1].untyped_storage().data_ptr(), src_v.untyped_storage().data_ptr())
+        fork1_list[0][0].add_(42.0)
+        self.assertFalse(torch.equal(fork1_list[0][0], src_k))
+
+        # 2. transformers 5.24.1 hybrid cache: NO offloading kwarg/attr & NO cumulative_length_linear
+        class _NoOffloadGDNLayer:
+            def __init__(self) -> None:
+                self.conv_states: dict[int, torch.Tensor] = {}
+                self.recurrent_states: dict[int, torch.Tensor] = {}
+                self.has_previous_state: dict[int, bool] = {}
+                self.conv_kernel_size: dict[int, int] = {}
+
+            def update_conv_state(self, state: torch.Tensor, *, state_idx: int, conv_kernel_size: int) -> None:
+                self.conv_states[state_idx] = state
+                self.has_previous_state[state_idx] = True
+                self.conv_kernel_size[state_idx] = int(conv_kernel_size)
+
+            def update_recurrent_state(self, state: torch.Tensor, *, state_idx: int) -> None:
+                self.recurrent_states[state_idx] = state
+                self.has_previous_state[state_idx] = True
+
+        class _NoOffloadHybridCache:
+            def __init__(self, config: SimpleNamespace) -> None:
+                self.config = config
+                self.layers = [
+                    _MockFullAttnCacheLayer() if lt == "full_attention" else _NoOffloadGDNLayer()
+                    for lt in config.layer_types
+                ]
+
+            def update(self, keys: torch.Tensor, values: torch.Tensor, layer_idx: int) -> None:
+                self.layers[layer_idx].keys = keys
+                self.layers[layer_idx].values = values
+
+            def get_seq_length(self) -> int:
+                return int(self.layers[1].keys.shape[2]) if self.layers[1].keys is not None else 0
+
+        cfg_hyb = SimpleNamespace(layer_types=["linear_attention", "full_attention"])
+        c_hyb = _NoOffloadHybridCache(cfg_hyb)
+        c_hyb.layers[0].update_conv_state(torch.randn(1, 8, 4), state_idx=0, conv_kernel_size=4)
+        c_hyb.layers[0].update_recurrent_state(torch.randn(1, 2, 4, 4), state_idx=0)
+        c_hyb.update(torch.randn(1, 2, 10, 8), torch.randn(1, 2, 10, 8), 1)
+        f_hyb1 = fork_immutable_prefix_cache(c_hyb, batch_size=1, text_config=cfg_hyb)
+        self.assertNotEqual(
+            f_hyb1.layers[0].conv_states[0].untyped_storage().data_ptr(),
+            c_hyb.layers[0].conv_states[0].untyped_storage().data_ptr(),
+        )
+        self.assertNotEqual(
+            f_hyb1.layers[0].recurrent_states[0].untyped_storage().data_ptr(),
+            c_hyb.layers[0].recurrent_states[0].untyped_storage().data_ptr(),
+        )
+        self.assertNotEqual(
+            f_hyb1.layers[1].keys.untyped_storage().data_ptr(),
+            c_hyb.layers[1].keys.untyped_storage().data_ptr(),
+        )
+
+        # 3. List-based and direct-Tensor GDN conv_states / recurrent_states
+        class _ListGDNLayer:
+            def __init__(self) -> None:
+                self.conv_states: list[torch.Tensor] = []
+                self.recurrent_states: list[torch.Tensor] = []
+
+        class _TensorGDNLayer:
+            def __init__(self) -> None:
+                self.conv_states: torch.Tensor | None = None
+                self.recurrent_states: torch.Tensor | None = None
+
+        class _FlexCache:
+            def __init__(self, config: SimpleNamespace) -> None:
+                self.config = config
+                self.layers = [
+                    _ListGDNLayer() if lt == "list_gdn" else (_TensorGDNLayer() if lt == "tensor_gdn" else _MockFullAttnCacheLayer())
+                    for lt in config.layer_types
+                ]
+
+            def update(self, keys: torch.Tensor, values: torch.Tensor, layer_idx: int) -> None:
+                self.layers[layer_idx].keys = keys
+                self.layers[layer_idx].values = values
+
+        cfg_flex = SimpleNamespace(layer_types=["list_gdn", "tensor_gdn", "full_attention"])
+        c_flex = _FlexCache(cfg_flex)
+        c_flex.layers[0].conv_states = [torch.randn(1, 4, 4)]
+        c_flex.layers[0].recurrent_states = [torch.randn(1, 2, 4, 4)]
+        c_flex.layers[1].conv_states = torch.randn(1, 4, 4)
+        c_flex.layers[1].recurrent_states = torch.randn(1, 2, 4, 4)
+        c_flex.update(torch.randn(1, 2, 8, 8), torch.randn(1, 2, 8, 8), 2)
+        f_flex = fork_immutable_prefix_cache(c_flex, batch_size=1, text_config=cfg_flex)
+        self.assertNotEqual(
+            f_flex.layers[0].conv_states[0].untyped_storage().data_ptr(),
+            c_flex.layers[0].conv_states[0].untyped_storage().data_ptr(),
+        )
+        self.assertNotEqual(
+            f_flex.layers[1].recurrent_states.untyped_storage().data_ptr(),
+            c_flex.layers[1].recurrent_states.untyped_storage().data_ptr(),
+        )
+
+        # 4. 0-GDN pure-attention model (no layer_types attr, e.g. Qwen2.5-3B)
+        class _PureAttnDynamicCache:
+            def __init__(self) -> None:
+                self.layers: list[_MockFullAttnCacheLayer] = []
+
+            def update(self, keys: torch.Tensor, values: torch.Tensor, layer_idx: int) -> None:
+                while len(self.layers) <= layer_idx:
+                    self.layers.append(_MockFullAttnCacheLayer())
+                self.layers[layer_idx].keys = keys
+                self.layers[layer_idx].values = values
+
+            def get_seq_length(self) -> int:
+                return int(self.layers[0].keys.shape[2]) if self.layers and self.layers[0].keys is not None else 0
+
+        c_pure = _PureAttnDynamicCache()
+        for l_idx in range(4):
+            c_pure.update(torch.randn(1, 2, 9, 8), torch.randn(1, 2, 9, 8), l_idx)
+        f_pure1 = fork_immutable_prefix_cache(c_pure, batch_size=1, text_config=None)
+        self.assertEqual(len(f_pure1.layers), 4)
+        for l_idx in range(4):
+            self.assertNotEqual(
+                f_pure1.layers[l_idx].keys.untyped_storage().data_ptr(),
+                c_pure.layers[l_idx].keys.untyped_storage().data_ptr(),
+            )
+            self.assertEqual(tuple(f_pure1.layers[l_idx].keys.shape), (1, 2, 9, 8))
+
+    def test_hybrid_page_vram_formula_and_f4_post_build_backend_lock(self) -> None:
+        from unittest import mock as umock
+
+        # Exact 49.50 + L / 32.0 MiB formula (num_kv_heads=4)
+        for seq_len, exp_mib in ((187, 55.34375), (250, 57.3125), (539, 66.34375)):
+            self.assertAlmostEqual(qwen35_4b_hybrid_page_mib(seq_len), exp_mib, places=6)
+            est = estimate_hybrid_page_memory_mib(mamba_ssm_dtype="float32", seq_len=seq_len)
+            self.assertEqual(est["num_kv_heads"], 4)
+            self.assertAlmostEqual(est["total_page_mib"], exp_mib, places=6)
+            self.assertEqual(est["formula"], "49.50 + L / 32.0")
+
+        # F4: probe_or_build_causal_conv1d MUST run strictly BEFORE lock_backend_tuple
+        call_order: list[str] = []
+        conv_state = {"version": None}
+
+        def _fake_probe(*, device, attempt_build=False, timeout_s=300.0):
+            call_order.append("probe")
+            conv_state["version"] = "1.5.0"
+            return {
+                "status": "causal_conv1d_built",
+                "causal_conv1d_available": True,
+                "fla_available": True,
+                "fallback_active": False,
+                "backend_choice": "causal_conv1d_sm89",
+                "build_attempted": True,
+                "build_elapsed_s": 0.1,
+                "stderr_tail": "",
+            }
+
+        def _fake_lock(dev):
+            call_order.append("lock")
+            return BackendTuple(
+                torch=str(torch.__version__),
+                cuda=None,
+                triton=None,
+                fla="0.6.2",
+                causal_conv1d=conv_state["version"],
+                gpu_name="cpu",
+                sm_arch="cpu",
+            )
+
+        with (
+            umock.patch("research.stage22_l4_engine.parity_microbench.probe_or_build_causal_conv1d", side_effect=_fake_probe),
+            umock.patch("research.stage22_l4_engine.parity_microbench.lock_backend_tuple", side_effect=_fake_lock),
+        ):
+            receipt = run_phase0_parity_suite(device="cpu", dtype_str="bfloat16", mock=True, checksum_sample_mib=0.25)
+
+        self.assertEqual(call_order, ["probe", "lock"])
+        self.assertTrue(receipt["backend_tuple_locked_post_conv1d_probe"])
+        self.assertEqual(receipt["backend_tuple"]["causal_conv1d"], "1.5.0")
+        self.assertEqual(len(receipt["backend_tuple_sha256"]), 64)
+        self.assertEqual(len(receipt["compute_abi_sha256"]), 64)
+        self.assertEqual(receipt["compute_abi"]["causal_conv1d"], "1.5.0")
+        self.assertAlmostEqual(receipt["vram_budget"]["reference_pages_mib"]["L187"], 55.34375, places=6)
+        self.assertAlmostEqual(receipt["vram_budget"]["reference_pages_mib"]["L250"], 57.3125, places=6)
+        self.assertAlmostEqual(receipt["vram_budget"]["reference_pages_mib"]["L539"], 66.34375, places=6)
+        self.assertEqual(
+            compute_abi_sha256(
+                BackendTuple(
+                    torch=str(torch.__version__),
+                    cuda=None,
+                    triton=None,
+                    fla="0.6.2",
+                    causal_conv1d="1.5.0",
+                    gpu_name="cpu",
+                    sm_arch="cpu",
+                ),
+                dtype="bfloat16",
+            ),
+            receipt["compute_abi_sha256"],
+        )
+
+        # F2: live_bundle exercises ImmutablePrefixKVCache fork on real bundle.model
+        from research.stage20_rcg_rnd.lora_cache_s20 import build_mock_host_bundle
+
+        live_b = build_mock_host_bundle(hidden_size=32, num_layers=2, dtype=torch.float32, seed=22146)
+        rec_live = run_phase0_parity_suite(
+            device="cpu",
+            dtype_str="float32",
+            mock=True,
+            checksum_sample_mib=0.25,
+            live_bundle=live_b,
+        )
+        self.assertTrue(rec_live["passed"])
+        self.assertTrue(rec_live["cache_integrity"]["live_cache_probe"]["executed"])
+        self.assertTrue(rec_live["cache_integrity"]["live_cache_probe"]["parent_intact"])
+        self.assertTrue(rec_live["cache_integrity"]["live_cache_probe"]["passed"])
 
 
 if __name__ == "__main__":

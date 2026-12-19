@@ -1,7 +1,7 @@
 """Resumable, Fail-Closed Wave-B L4 Execution Manifest & Preflight Validator (`wave_b_l4_plan.py`).
 
 Encodes the exact Q0-Q7 execution queue from `MASTER_BLUEPRINT.md` Section 4.2 with:
-- Hard dependency DAG (`Q0 -> Q1 -> Q2 -> Q3 -> Q4 -> Q5 -> [E1 SIGN-OFF GATE] -> Q6 -> Q7`).
+- Hard dependency DAG (`Q0 -> Q1 -> Q2 -> Q3 -> Q4 -> Q5 -> [E1 SIGN-OFF GATE] -> Q7 -> Q6`, where BOTH `Q7` and `Q6` depend strictly on `["Q5"]` so cheap `Q7` runs BEFORE `Q6` per Ruling/Finding #9).
 - Immutable `blind64` seal enforcement (`HOLD_BLIND` — never auto-executed without explicit E1 sign-off!).
 - Locked `backend_tuple` verification across all resumed steps and receipts.
 - Policy guardrails: bans `space_alpha_bijective_63` as primary `1B-T` / `blind64` codec, bans `B1c-DoRA`
@@ -32,12 +32,17 @@ from . import (
     S22_L4_RSLORA_NUMERATOR,
     S22_L4_VRAM_LIMIT_GIB,
 )
-from .l4_accel_primitives import BackendTuple, lock_backend_tuple, validate_qproj_flags
+from .l4_accel_primitives import (
+    BackendTuple,
+    lock_backend_tuple,
+    resolve_q_gate_mode,
+    validate_qproj_flags,
+)
 
 WAVE_B_SCHEMA_VERSION: str = "EMFF-WAVE-B-L4-PLAN-V1"
 DISQUALIFIED_PRIMARY_CODECS: frozenset[str] = frozenset({"space_alpha_bijective_63", "alpha63", "compact63"})
 FORBIDDEN_L4_METHODS: frozenset[str] = frozenset({"b1c_dora", "B1c-DoRA", "dora_full_rank"})
-REQUIRED_STAGE_IDS: tuple[str, ...] = ("Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7")
+REQUIRED_STAGE_IDS: tuple[str, ...] = ("Q0", "Q1", "Q2", "Q3", "Q4", "Q5", "Q7", "Q6")
 
 
 def _canonical_json_bytes(payload: dict[str, Any]) -> bytes:
@@ -66,8 +71,9 @@ def build_default_wave_b_manifest(
     max_total_cu_budget: float = 25.0,
     max_stage_vram_gib: float = S22_L4_VRAM_LIMIT_GIB,
 ) -> dict[str, Any]:
-    """Build the canonical Q0-Q7 Wave-B L4 execution manifest (MASTER_BLUEPRINT §4.2)."""
-    bt = backend_tuple.to_dict() if backend_tuple is not None else lock_backend_tuple("cpu").to_dict()
+    """Build the canonical Q0-Q7 Wave-B L4 execution manifest (cost-optimal post-E1 DAG: Q7 before Q6)."""
+    bt_obj = backend_tuple if backend_tuple is not None else lock_backend_tuple("cpu")
+    bt = bt_obj.to_dict()
     stages: list[dict[str, Any]] = [
         {
             "stage_id": "Q0",
@@ -82,6 +88,7 @@ def build_default_wave_b_manifest(
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
             "gdn_page_mib": S22_L4_GDN_PAGE_MIB,
+            "q_gate_mode": "p0_act_compact",
             "compact_q_only": True,
             "isolate_q_gate": False,
             "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
@@ -103,6 +110,7 @@ def build_default_wave_b_manifest(
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
             "gdn_page_mib": S22_L4_GDN_PAGE_MIB,
+            "q_gate_mode": "p0_act_compact",
             "compact_q_only": True,
             "isolate_q_gate": False,
             "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
@@ -124,6 +132,7 @@ def build_default_wave_b_manifest(
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
             "gdn_page_mib": S22_L4_GDN_PAGE_MIB,
+            "q_gate_mode": "p0_act_compact",
             "compact_q_only": True,
             "isolate_q_gate": False,
             "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
@@ -145,6 +154,7 @@ def build_default_wave_b_manifest(
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
             "gdn_page_mib": S22_L4_GDN_PAGE_MIB,
+            "q_gate_mode": "p0_act_compact",
             "compact_q_only": True,
             "isolate_q_gate": False,
             "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
@@ -168,6 +178,7 @@ def build_default_wave_b_manifest(
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
             "gdn_page_mib": S22_L4_GDN_PAGE_MIB,
+            "q_gate_mode": "p0_act_compact",
             "compact_q_only": True,
             "isolate_q_gate": False,
             "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
@@ -189,12 +200,35 @@ def build_default_wave_b_manifest(
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
             "gdn_page_mib": S22_L4_GDN_PAGE_MIB,
+            "q_gate_mode": "p0_act_compact",
             "compact_q_only": True,
             "isolate_q_gate": False,
             "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
             "method": "eval_1bt_frozen_host_v2",
             "requires_e1_signoff": False,
             "gate": "ctrl==0/128 (stress 0/256), C3<=0.33, Holm K=2 LB>+0.20, NI LB>-0.05, 1B-T-HOL A+B pass",
+            "auto_stop_gpu_on_fail": True,
+        },
+        {
+            "stage_id": "Q7",
+            "title": "S5 Qwen2.5-3B Pure-Attention Control + Track 1D Open-Spec NL RF Pilot",
+            "depends_on": ["Q5"],
+            "est_wall_min": 68.0,
+            "est_cu": 3.10,
+            "max_cu": 4.30,
+            "max_vram_gib": 18.5,
+            "primary_codec": "arrow_colon_209",
+            "padding_side": "right",
+            "use_expand_fork": False,
+            "mamba_ssm_dtype": "none",
+            "gdn_page_mib": 0.0,
+            "q_gate_mode": "no_gate_pure_attn",
+            "compact_q_only": False,
+            "isolate_q_gate": False,
+            "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
+            "method": "s5_crossarch_and_track1d",
+            "requires_e1_signoff": True,
+            "gate": "RuleHost < 20% vs LLM >= 80% on Track 1D; S5 L8/L35 cross-arch verdict",
             "auto_stop_gpu_on_fail": True,
         },
         {
@@ -210,33 +244,13 @@ def build_default_wave_b_manifest(
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
             "gdn_page_mib": S22_L4_GDN_PAGE_MIB,
+            "q_gate_mode": "c_qgate_unmasked",
             "compact_q_only": False,
             "isolate_q_gate": False,  # C-QGate / M2-act vs M6-act
             "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
             "method": "track1c_conjugation_r2",
             "requires_e1_signoff": True,
-            "gate": "M2-act - M6-act >= +1.0 logit (p<0.025), SIGN>=15/32, PHASE_IM>=7/32, flip>=85%",
-            "auto_stop_gpu_on_fail": True,
-        },
-        {
-            "stage_id": "Q7",
-            "title": "S5 Qwen2.5-3B Pure-Attention Control + Track 1D Open-Spec NL RF Pilot",
-            "depends_on": ["Q6"],
-            "est_wall_min": 68.0,
-            "est_cu": 3.10,
-            "max_cu": 4.25,
-            "max_vram_gib": 18.5,
-            "primary_codec": "arrow_colon_209",
-            "padding_side": "right",
-            "use_expand_fork": False,
-            "mamba_ssm_dtype": "float32",
-            "gdn_page_mib": S22_L4_GDN_PAGE_MIB,
-            "compact_q_only": True,
-            "isolate_q_gate": False,
-            "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
-            "method": "s5_crossarch_and_track1d",
-            "requires_e1_signoff": True,
-            "gate": "RuleHost < 20% vs LLM >= 80% on Track 1D; S5 L7/L31 cross-arch verdict",
+            "gate": "M2-act - M6-act >= +1.0 logit (p<0.025), SIGN>=15/32, PHASE_IM>=7/16, JUMP_LOC>=12/16, flip>=85%",
             "auto_stop_gpu_on_fail": True,
         },
     ]
@@ -256,6 +270,7 @@ def build_default_wave_b_manifest(
             "tf32_enabled": False,
         },
         "backend_tuple": bt,
+        "compute_abi_sha256": bt_obj.compute_abi_sha256(),
         "blind64_policy": {
             "status": "HOLD_BLIND_SEALED_UNTOUCHED",
             "auto_unseal_allowed": False,
@@ -359,6 +374,14 @@ def validate_wave_b_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
                 compact_q_only=bool(st.get("compact_q_only", False)),
                 isolate_q_gate=bool(st.get("isolate_q_gate", False)),
             )
+            if "q_gate_mode" in st and st.get("q_gate_mode") is not None:
+                raw_qgm = str(st["q_gate_mode"])
+                resolve_q_gate_mode(
+                    raw_qgm,
+                    compact_q_only=bool(st.get("compact_q_only", False)),
+                    isolate_q_gate=bool(st.get("isolate_q_gate", False)),
+                    has_interleaved_q_gate=(raw_qgm != "no_gate_pure_attn"),
+                )
         except ValueError as exc:
             errors.append(f"Stage {sid} Ruling H6 violation: {exc}")
 
@@ -383,6 +406,8 @@ def validate_wave_b_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
 
         if sid in {"Q6", "Q7"} and st.get("requires_e1_signoff") is not True:
             errors.append(f"Stage {sid} must require independent E1 sign-off (Dot #59 Choice A)")
+        if sid == "Q7" and "Q6" in st.get("depends_on", []):
+            errors.append("Stage Q7 must depend on ['Q5'], not 'Q6' (Ruling/Finding #9: Q7 runs before Q6)")
 
     missing = [req for req in REQUIRED_STAGE_IDS if req not in seen_set]
     if missing:
@@ -391,9 +416,11 @@ def validate_wave_b_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
     if est_sum > max_cu_budget:
         errors.append(f"Total estimated CU {est_sum:.3f} exceeds safety max_total_cu_budget {max_cu_budget:.3f}")
 
-    # Enforce strict Q5 -> Q6 order (1C never preempts 1B-T!)
+    # Enforce strict Q5 -> {Q7, Q6} post-E1 order (neither Q6 nor Q7 may preempt Q5!)
     if "Q5" in seen_ids and "Q6" in seen_ids and seen_ids.index("Q6") < seen_ids.index("Q5"):
         errors.append("Track 1C (Q6) cannot execute before Track 1B-T (Q5)")
+    if "Q5" in seen_ids and "Q7" in seen_ids and seen_ids.index("Q7") < seen_ids.index("Q5"):
+        errors.append("Track 1D / S5 (Q7) cannot execute before Track 1B-T (Q5)")
 
     return {
         "passed": len(errors) == 0,
