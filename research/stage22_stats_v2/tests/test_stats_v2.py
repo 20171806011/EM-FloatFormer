@@ -1021,6 +1021,46 @@ class TestPairedNonZeroInference(unittest.TestCase):
         self.assertTrue(res3["coverage_safe_hull_ci"]["details"]["one_sided_lower"]["certified_full_outer_exclusion"])
         assert_finite_json_obj(res3)
 
+        # 4. Dot #70 production IUT end-to-end lock: (128, 65, 24, margin=0.200) + strongly passing clean
+        # contrast MUST hold (all_components_pass=False) even though both point p-values are < 0.05!
+        c_em2, c_b0 = _make_pair(128, 80, 40, 0)
+        k2_res = evaluate_primary_k2_family(
+            degraded_em2_ok=a1,
+            degraded_b0_ok=b1,
+            clean_em2_ok=c_em2,
+            clean_b0_ok=c_b0,
+            delta_min_degraded=0.20,
+            delta_ni_clean=-0.05,
+            split_role="public_confirm",
+            alpha_fwer=0.05,
+            primary_test_method="exact_unconditional",
+            n_boot=200,
+            n_perm=200,
+        )
+        iut = k2_res["decision_frameworks"]["iut_simultaneous"]
+        self.assertTrue(iut["point_all_components_pass"])
+        self.assertTrue(iut["point_test_diagnostic_only"])
+        self.assertTrue(iut["composite_exclusion_enforced"])
+        self.assertTrue(iut["composite_exclusion_verified"])
+        self.assertFalse(iut["composite_all_components_pass"])
+        self.assertFalse(iut["all_components_pass"])
+        self.assertTrue(k2_res["decision_frameworks"]["holm_stepdown_k2"]["point_margin_diagnostic_only"])
+        self.assertTrue(k2_res["decision_frameworks"]["bonferroni_k2"]["point_margin_diagnostic_only"])
+        assert_finite_json_obj(k2_res)
+
+        # Fail-closed when full_outer_exclusions is missing or False under require_composite_exclusion=True
+        iut_missing = evaluate_iut_simultaneous(
+            {"deg": 0.01, "cln": 0.01},
+            alpha=0.05,
+            one_sided_lowers={"deg": 0.25, "cln": 0.05},
+            margins={"deg": 0.20, "cln": -0.05},
+            composite_rejections={"deg": True, "cln": True},
+            full_outer_exclusions={"deg": False, "cln": True},
+            require_composite_exclusion=True,
+        )
+        self.assertFalse(iut_missing["composite_exclusion_verified"])
+        self.assertFalse(iut_missing["all_components_pass"])
+
     def test_hull_endpoints_sign_symmetry_berger_boos_and_small_n_exhaustive(self) -> None:
         """Dot #69 Section 3: verify endpoints, sign-flip symmetry, Berger-Boos fallback, and exhaustive n=8."""
         # 1. Endpoint & degenerate count cases

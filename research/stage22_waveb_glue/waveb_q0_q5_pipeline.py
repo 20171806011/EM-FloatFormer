@@ -1123,6 +1123,8 @@ def _verify_q5_directed_rounding_cert(q12_k2: Mapping[str, Any]) -> tuple[bool, 
     for ck, cval in sorted(contrasts.items()):
         eu = cval.get("methods", {}).get("exact_unconditional") if isinstance(cval, Mapping) else None
         cert = eu.get("outward_rounding_certificate") if isinstance(eu, Mapping) else None
+        hull = eu.get("coverage_safe_hull_ci") if isinstance(eu, Mapping) else None
+        hull_det = hull.get("details", {}).get("one_sided_lower") if isinstance(hull, Mapping) else None
         checks = {
             "eu_mapping_present": isinstance(eu, Mapping),
             "certified_global_supremum": bool(isinstance(eu, Mapping) and eu.get("certified_global_supremum") is True),
@@ -1140,6 +1142,9 @@ def _verify_q5_directed_rounding_cert(q12_k2: Mapping[str, Any]) -> tuple[bool, 
             "outward_float_verified": bool(
                 isinstance(cert, Mapping) and cert.get("outward_float_verified") is True
             ),
+            "certified_full_outer_exclusion": bool(
+                isinstance(hull_det, Mapping) and hull_det.get("certified_full_outer_exclusion") is True
+            ),
         }
         c_ok = all(checks.values())
         if not c_ok:
@@ -1149,7 +1154,20 @@ def _verify_q5_directed_rounding_cert(q12_k2: Mapping[str, Any]) -> tuple[bool, 
             "checks": checks,
             "certificate_method": cert.get("method") if isinstance(cert, Mapping) else None,
         }
-    return all_ok, {"ok": all_ok, "expected_method": CERT_OUTWARD_METHOD, "per_contrast": per_contrast}
+    iut_obj = q12_k2.get("decision_frameworks", {}).get("iut_simultaneous") if isinstance(q12_k2.get("decision_frameworks"), Mapping) else None
+    iut_composite_enforced = bool(
+        isinstance(iut_obj, Mapping)
+        and iut_obj.get("composite_exclusion_enforced") is True
+        and iut_obj.get("composite_exclusion_verified") is True
+    )
+    if not iut_composite_enforced:
+        all_ok = False
+    return all_ok, {
+        "ok": all_ok,
+        "expected_method": CERT_OUTWARD_METHOD,
+        "iut_composite_exclusion_enforced": iut_composite_enforced,
+        "per_contrast": per_contrast,
+    }
 
 
 def _verify_q3_receipt_for_q4(
@@ -4214,7 +4232,12 @@ def run_stage_q5(
         and hol_q1_mode_honored
         and (mock or (hol_full_suite_ok and hol_full_coverage_ok and e1_hol_mechanism_passed))
     )
-    iut_all_components_pass = bool(q12_k2["decision_frameworks"]["iut_simultaneous"]["all_components_pass"])
+    iut_obj = q12_k2["decision_frameworks"]["iut_simultaneous"]
+    iut_all_components_pass = bool(
+        iut_obj.get("all_components_pass") is True
+        and iut_obj.get("composite_all_components_pass") is True
+        and iut_obj.get("composite_exclusion_verified") is True
+    )
 
     # Confirm blind64 remains untouched & sealed; reduced support or exploratory overlap NEVER qualifies E1!
     e1_ready = bool(

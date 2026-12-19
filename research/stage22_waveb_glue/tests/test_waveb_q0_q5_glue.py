@@ -1238,6 +1238,65 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
         self.assertEqual(len(ratios), len(base_model.layers))
         self.assertTrue(all(v > 0.0 for v in ratios.values()), msg=f"unexpected ratios={ratios}")
 
+    def test_dot70_q5_production_iut_holds_on_128_65_24_nonmonotone_island(self) -> None:
+        """Dot #70 Q12 production lock: (128, 65, 24, margin=0.200) + passing clean contrast MUST HOLD at Q5!"""
+        bt_obj = lock_backend_tuple("cpu")
+        bt = bt_obj.to_dict()
+        bt_sha = bt_obj.digest_sha256()
+        mod = "research.stage22_waveb_glue.waveb_q0_q5_pipeline"
+
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            _write_valid_live_q1(out_dir, bt, bt_sha)
+            s1_sha = _write_live_ckpt(out_dir / "q3" / "a_s1" / "checkpoints" / "a_s1_final.pt", stage="a_s1", val=0.5)
+            rel_s2 = "q4/arms/dense_signed_no_delim_155/a_s2/checkpoints/a_s2_final.pt"
+            s2_sha = _write_live_ckpt(out_dir / rel_s2, stage="a_s2", source_sha=s1_sha, val=0.6)
+            tok_obj, tok_meta = _make_fake_live_tokenizer()
+            _write_valid_live_q4(
+                out_dir,
+                bt,
+                bt_sha,
+                winning_codec="dense_signed_no_delim_155",
+                winning_ckpt_relpath=rel_s2,
+                a_s1_sha=s1_sha,
+                a_s2_sha=s2_sha,
+                tok_obj=tok_obj,
+                tok_meta=tok_meta,
+            )
+            fake_eval = _fake_q5_eval_res(n_roots=128, ctrl_n_indep=128, ctrl_k_events=0, controls_passed=True)
+            # Inject exact (n=128, n10=65, n01=24) degraded contrast (point p=0.049698 < 0.05, lb_hull=0.19497 < 0.20)
+            # alongside a strongly passing clean contrast (n=128, n10=40, n01=0, margin=-0.05).
+            fake_eval["degraded"]["panels"]["B2_NONDEG64"]["root_strict_vectors"]["T_EM2"] = [1] * 20 + [1] * 65 + [0] * 24 + [0] * 19
+            fake_eval["degraded"]["panels"]["B2_NONDEG64"]["root_strict_vectors"]["T_B0_PHYS"] = [1] * 20 + [0] * 65 + [1] * 24 + [0] * 19
+            fake_eval["clean"]["panels"]["B2_NONDEG64"]["root_strict_vectors"]["T_EM2"] = [1] * 80 + [1] * 40 + [0] * 8
+            fake_eval["clean"]["panels"]["B2_NONDEG64"]["root_strict_vectors"]["T_B0_PHYS"] = [1] * 80 + [0] * 40 + [0] * 8
+
+            with (
+                umock.patch(f"{mod}.try_load_local_qwen35_tokenizer", return_value=(tok_obj, tok_meta)),
+                umock.patch(f"{mod}.run_frozen_host_paired_eval_v2", return_value=fake_eval),
+                umock.patch(f"{mod}._load_frozen_host_for_eval", return_value=(_fake_hol_bundle(tok_obj), {})),
+                umock.patch(f"{mod}.evaluate_1bt_hol_on_frozen_host_v2", return_value=_fake_hol_host_eval(host_evaluated=True)),
+            ):
+                with self.assertRaises(RuntimeError):
+                    run_stage_q5(out_dir=out_dir, device="cpu", dtype_str="float32", mock=False, n_roots=128, ctrl_n=128)
+
+            q5_rec = read_json(out_dir / "q5" / "q5_receipt.json")
+            self.assertEqual(q5_rec["verdict"], "FAIL_Q5_GATE")
+            self.assertFalse(q5_rec["e1_signoff_ready"])
+            self.assertFalse(q5_rec["downstream_ticket_issued"])
+            self.assertFalse(q5_rec["q12_nonzero_margin_iut_verdict"]["iut_all_components_pass"])
+            self.assertTrue(q5_rec["q12_bnb_global_supremum_certified"])
+            iut = q5_rec["q12_nonzero_margin_k2_inference"]["decision_frameworks"]["iut_simultaneous"]
+            self.assertTrue(iut["point_all_components_pass"])
+            self.assertFalse(iut["composite_all_components_pass"])
+            self.assertFalse(iut["all_components_pass"])
+            self.assertTrue(iut["composite_exclusion_verified"])
+            deg_eu = q5_rec["q12_nonzero_margin_k2_inference"]["contrasts"]["B2_NONDEG64_g4_5dB_EM2_minus_B0"]["methods"]["exact_unconditional"]
+            self.assertTrue(deg_eu["reject_point_null"])
+            self.assertFalse(deg_eu["reject_composite_null"])
+            self.assertLess(deg_eu["one_sided_lower"], 0.20)
+            self.assertLess(deg_eu["coverage_safe_hull_ci"]["details"]["one_sided_lower"]["bound"], 0.20)
+
 
 if __name__ == "__main__":
     unittest.main()

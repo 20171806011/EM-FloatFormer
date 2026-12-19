@@ -4474,6 +4474,9 @@ def evaluate_iut_simultaneous(
     alpha: float = DEFAULT_ALPHA_ONE_SIDED,
     one_sided_lowers: Mapping[str, float] | None = None,
     margins: Mapping[str, float] | None = None,
+    composite_rejections: Mapping[str, bool] | None = None,
+    full_outer_exclusions: Mapping[str, bool] | None = None,
+    require_composite_exclusion: bool = False,
 ) -> dict[str, Any]:
     """Intersection-Union Test (Berger 1982) for SIMULTANEOUS conjunction only.
 
@@ -4481,6 +4484,13 @@ def evaluate_iut_simultaneous(
     `p_IUT = max_j p_j`. Passing IUT licenses claiming ALL hypotheses hold
     simultaneously, NOT cherry-picking an individual component as a standalone
     discovery without multiplicity adjustment.
+
+    Dot #70 Q12 composite-null lock: whenever `require_composite_exclusion=True`
+    (or `composite_rejections` / `full_outer_exclusions` are supplied), production
+    `all_components_pass` requires EVERY component to certify `reject_composite_null=True`,
+    `certified_full_outer_exclusion=True`, and `one_sided_lower > margin` (fail-closed on
+    missing/uncertified exclusion!). Point `p < alpha` is reported separately as
+    `point_all_components_pass` (diagnostic-only).
     """
     al = _validate_alpha(alpha)
     if not p_values:
@@ -4490,7 +4500,7 @@ def evaluate_iut_simultaneous(
         if not math.isfinite(v) or v < 0.0 or v > 1.0:
             raise ValueError(f"Invalid p-value for {k}: {v!r}")
     p_iut = max(clean_p.values())
-    passed = bool(all(v < al for v in clean_p.values()))
+    point_passed = bool(all(v < al for v in clean_p.values()))
     ci_check = None
     if one_sided_lowers is not None and margins is not None:
         ci_check = {
@@ -4501,6 +4511,43 @@ def evaluate_iut_simultaneous(
             }
             for k in clean_p
         }
+
+    enforce_composite = bool(
+        require_composite_exclusion
+        or composite_rejections is not None
+        or full_outer_exclusions is not None
+    )
+    comp_checks: dict[str, dict[str, bool]] | None = None
+    composite_exclusion_verified = False
+    composite_passed: bool | None = None
+    if enforce_composite:
+        comp_checks = {}
+        all_excl_ok = True
+        all_comp_ok = True
+        for k in clean_p:
+            has_comp = composite_rejections is not None and k in composite_rejections
+            has_excl = full_outer_exclusions is not None and k in full_outer_exclusions
+            has_ci = ci_check is not None and k in ci_check
+            c_rej = bool(has_comp and composite_rejections[k] is True)  # type: ignore[index]
+            c_excl = bool(has_excl and full_outer_exclusions[k] is True)  # type: ignore[index]
+            c_lb_gt = bool(has_ci and ci_check[k]["strictly_exceeds_margin"])  # type: ignore[index]
+            c_ok = bool(c_rej and c_excl and c_lb_gt)
+            comp_checks[k] = {
+                "reject_composite_null": c_rej,
+                "certified_full_outer_exclusion": c_excl,
+                "lb_hull_strictly_exceeds_margin": c_lb_gt,
+                "component_composite_pass": c_ok,
+            }
+            if not c_excl:
+                all_excl_ok = False
+            if not c_ok:
+                all_comp_ok = False
+        composite_exclusion_verified = all_excl_ok
+        composite_passed = bool(all_comp_ok and all_excl_ok)
+        passed = bool(composite_passed)
+    else:
+        passed = point_passed
+
     return {
         "framework": "IUT_INTERSECTION_UNION",
         "claim_scope": "SIMULTANEOUS_CONJUNCTION_ONLY",
@@ -4508,6 +4555,12 @@ def evaluate_iut_simultaneous(
         "per_component_alpha": al,
         "p_values": clean_p,
         "p_iut_max": float(p_iut),
+        "point_all_components_pass": point_passed,
+        "point_test_diagnostic_only": enforce_composite,
+        "composite_exclusion_enforced": enforce_composite,
+        "composite_exclusion_verified": composite_exclusion_verified,
+        "composite_all_components_pass": composite_passed,
+        "component_composite_checks": comp_checks,
         "all_components_pass": passed,
         "ci_margin_check": ci_check,
     }
@@ -4801,6 +4854,32 @@ def evaluate_primary_k2_family(
         clean_label: float(delta_ni_clean),
     }
 
+    def _extract_full_outer_excl(primary_obj: Mapping[str, Any]) -> bool:
+        hull = primary_obj.get("coverage_safe_hull_ci")
+        det = hull.get("details", {}).get("one_sided_lower") if isinstance(hull, Mapping) else None
+        return bool(isinstance(det, Mapping) and det.get("certified_full_outer_exclusion") is True)
+
+    if chosen_key == "exact_unconditional":
+        comp_rej_map: dict[str, bool] | None = {
+            degraded_label: bool(deg_primary.get("reject_composite_null") is True),
+            clean_label: bool(cln_primary.get("reject_composite_null") is True),
+        }
+        full_excl_map: dict[str, bool] | None = {
+            degraded_label: _extract_full_outer_excl(deg_primary),
+            clean_label: _extract_full_outer_excl(cln_primary),
+        }
+        req_comp = True
+    else:
+        comp_rej_map = None
+        full_excl_map = None
+        req_comp = False
+
+    holm_res = evaluate_holm_stepdown(p_map, alpha_fwer=alpha_fwer)
+    bonf_res = evaluate_bonferroni(p_map, alpha_fwer=alpha_fwer)
+    if req_comp:
+        holm_res["point_margin_diagnostic_only"] = True
+        bonf_res["point_margin_diagnostic_only"] = True
+
     result = {
         "spec_id": STATS_V2_SPEC_ID,
         "amendment": "DOT58_AMEND_4",
@@ -4823,10 +4902,16 @@ def evaluate_primary_k2_family(
         },
         "decision_frameworks": {
             "iut_simultaneous": evaluate_iut_simultaneous(
-                p_map, alpha=alpha_fwer, one_sided_lowers=lb_map, margins=margin_map
+                p_map,
+                alpha=alpha_fwer,
+                one_sided_lowers=lb_map,
+                margins=margin_map,
+                composite_rejections=comp_rej_map,
+                full_outer_exclusions=full_excl_map,
+                require_composite_exclusion=req_comp,
             ),
-            "holm_stepdown_k2": evaluate_holm_stepdown(p_map, alpha_fwer=alpha_fwer),
-            "bonferroni_k2": evaluate_bonferroni(p_map, alpha_fwer=alpha_fwer),
+            "holm_stepdown_k2": holm_res,
+            "bonferroni_k2": bonf_res,
         },
     }
     assert_finite_json_obj(result, "evaluate_primary_k2_family")
