@@ -6,6 +6,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -1721,6 +1722,59 @@ class TestColabWaveBDriver(unittest.TestCase):
             self.assertTrue(rel["verified_released"])
             self.assertEqual(rel["parsed_active_assignments"], 0)
             self.assertEqual(rel["parsed_burn_rate_cu_per_hr"], 0.0)
+
+    def test_stage_trampoline_imports_research_from_external_dir_via_real_subprocess(self) -> None:
+        rendered = render_stage_script("q0", out_root="/content/waveb_q0_q5_out", expected_commit_sha=SAMPLE_SHA)
+        self.assertIn('env["EMFF_REPO_DIR"] = str(repo_dir)', rendered)
+        self.assertIn('env["PYTHONPATH"] =', rendered)
+
+        mod_ast = ast.parse(rendered)
+        trampoline_src: str | None = None
+        for node in mod_ast.body:
+            if isinstance(node, ast.Assign):
+                for tgt in node.targets:
+                    if isinstance(tgt, ast.Name) and tgt.id == "CHILD_TRAMPOLINE_SOURCE":
+                        val = ast.literal_eval(node.value)
+                        if isinstance(val, str):
+                            trampoline_src = val
+        self.assertIsNotNone(trampoline_src)
+        assert trampoline_src is not None
+
+        with tempfile.TemporaryDirectory() as td:
+            ext_dir = Path(td) / "external_stage_q0"
+            ext_dir.mkdir(parents=True, exist_ok=True)
+            tramp_path = ext_dir / "_run_q0_trampoline.py"
+            tramp_path.write_bytes(trampoline_src.encode("utf-8"))
+
+            for case_idx, set_repo_env in enumerate((True, False)):
+                vram_json = ext_dir / f"q0_vram_child_{case_idx}.json"
+                env = {k: v for k, v in dict(os.environ).items() if k != "PYTHONPATH"}
+                env["EMFF_VRAM_JSON"] = str(vram_json)
+                env["EMFF_STAGE_ARGV"] = json.dumps(["--help"])
+                env["PYTHONDONTWRITEBYTECODE"] = "1"
+                if set_repo_env:
+                    env["EMFF_REPO_DIR"] = str(REPO_ROOT)
+                else:
+                    env.pop("EMFF_REPO_DIR", None)
+
+                proc = subprocess.run(
+                    [sys.executable, "-B", "-u", str(tramp_path)],
+                    cwd=str(REPO_ROOT),
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                    check=False,
+                )
+                self.assertEqual(
+                    proc.returncode,
+                    0,
+                    f"External trampoline failed (set_repo_env={set_repo_env}):\nSTDOUT={proc.stdout}\nSTDERR={proc.stderr}",
+                )
+                self.assertIn("--stage", proc.stdout)
+                vram = read_json_strict(vram_json)
+                self.assertEqual(vram["child_exit_code"], 0)
+                self.assertIsNone(vram["error"])
 
 
 if __name__ == "__main__":

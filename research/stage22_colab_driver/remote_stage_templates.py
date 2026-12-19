@@ -593,6 +593,10 @@ import traceback
 
 import torch
 
+repo_dir = str(Path(os.environ.get("EMFF_REPO_DIR") or os.getcwd()).resolve())
+if repo_dir not in sys.path:
+    sys.path.insert(0, repo_dir)
+
 vram_path = Path(os.environ["EMFF_VRAM_JSON"])
 mod_argv = json.loads(os.environ["EMFF_STAGE_ARGV"])
 cuda_ok = bool(torch.cuda.is_available())
@@ -762,6 +766,9 @@ def main() -> int:
     env["TOKENIZERS_PARALLELISM"] = "false"
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["PYTHONUNBUFFERED"] = "1"
+    env["EMFF_REPO_DIR"] = str(repo_dir)
+    _prev_pypath = env.get("PYTHONPATH", "")
+    env["PYTHONPATH"] = f"{repo_dir}{os.pathsep}{_prev_pypath}" if _prev_pypath else str(repo_dir)
     env["EMFF_VRAM_JSON"] = str(VRAM_PATH)
     env["EMFF_STAGE_ARGV"] = json.dumps(stage_argv)
 
