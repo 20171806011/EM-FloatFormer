@@ -29,7 +29,9 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -89,6 +91,7 @@ from ..train_eval_s22a_v2 import (
     evaluate_a_s1_gate_v2,
     evaluate_a_s2_gate_v2,
     evaluate_s22a_v2_5replay_clamp,
+    evaluate_s22a_v2_independent_t12,
     evaluate_s22a_v2_per_view_ce,
     forward_s22a_v2_tf_logits_batched,
     get_w2_for_stage,
@@ -287,6 +290,17 @@ class TestStage22Host1AV2(unittest.TestCase):
         ])
         self.assertEqual(sel["selected_s_end"], 307)
         self.assertEqual(sel["selected_total_steps"], 384)
+        self.assertEqual(sel["selection_mode"], "MULTI_BRANCH_BLIND_VAL64_SELECTION")
+        self.assertEqual(sel["n_candidates"], 3)
+        self.assertTrue(sel["validated_multi_branch_selection"])
+
+        # Single WSD candidate must be labeled honestly as fixed single branch
+        sel_one = select_wsd_branch_blind([
+            {"eval_split": "a_s2_val64", "s_end": 410, "total_steps": 512, S22A_V2_OFFICIAL_ROOT_GATE_METRIC: 59},
+        ])
+        self.assertEqual(sel_one["selection_mode"], "FIXED_SINGLE_BRANCH_NOT_MULTI_BRANCH_SELECTION")
+        self.assertEqual(sel_one["n_candidates"], 1)
+        self.assertFalse(sel_one["validated_multi_branch_selection"])
 
     def test_05_rslora_scaling_p0_act_equivalence_and_mutual_exclusivity(self) -> None:
         # Exact rsLoRA formula 4.0 / sqrt(r), NEVER 16.0 / sqrt(r)
@@ -477,6 +491,41 @@ class TestStage22Host1AV2(unittest.TestCase):
             self.assertEqual(len(rec["truth_cf"].split("|")), 5)
         pv = evaluate_s22a_v2_per_view_ce(bundle, d0r["eval_4view_sum_items"] + d0r["forced_b2_sum_items"])
         self.assertEqual(set(pv["per_view_ce"].keys()), {"CLEAN", "T1", "T2", "T12"})
+        # Raw per-root x view binary records and strict 4view vs forced b==2 separation
+        self.assertEqual(len(pv["records"]), len(d0r["eval_4view_sum_items"]) + len(d0r["forced_b2_sum_items"]))
+        req_keys = {
+            "root_id", "query_id", "view_op", "is_b_eq_2", "is_forced_b2_stratum",
+            "u_gt_v", "a_exact", "b_exact_given_gold_a", "full_exact", "ce",
+        }
+        for rec in pv["records"]:
+            self.assertTrue(req_keys.issubset(rec.keys()))
+            self.assertIn(rec["a_exact"], (0, 1))
+            self.assertIn(rec["b_exact_given_gold_a"], (0, 1))
+            self.assertIn(rec["full_exact"], (0, 1))
+            self.assertIsInstance(rec["ce"], float)
+            self.assertTrue(rec["u_gt_v"] in (True, False, None))
+        for vop in ("CLEAN", "T1", "T2", "T12"):
+            b_4v = pv["b_given_gold_a_binary_by_view_4view"][vop]
+            self.assertEqual(pv["b_given_gold_a_binary_by_view"][vop], b_4v)
+            self.assertEqual(len(b_4v), 4)  # 2 roots x 2 comps, excluding forced b==2 duplicates
+            self.assertTrue(all(type(x) is int and x in (0, 1) for x in b_4v))
+            b_root = pv["b_given_gold_a_root_binary_by_view_4view"][vop]
+            self.assertEqual(len(b_root), 2)  # exact n_roots per view
+            self.assertEqual(len(pv["root_ids_4view_by_view"][vop]), 2)
+            self.assertTrue(all(type(x) is int and x in (0, 1) for x in b_root))
+        self.assertEqual(len(pv["forced_b2_binary"]), len(d0r["forced_b2_sum_items"]))
+        self.assertAlmostEqual(
+            pv["a_exact_overall"],
+            sum(r["a_exact"] for r in pv["records"]) / float(len(pv["records"])),
+            places=12,
+        )
+        ugv_recs = [r for r in pv["records"] if r["u_gt_v"] is True]
+        self.assertEqual(pv["u_gt_v_n"], len(ugv_recs))
+        if ugv_recs:
+            exp_err_a = 1.0 - (sum(r["a_exact"] for r in ugv_recs) / float(len(ugv_recs)))
+            self.assertAlmostEqual(pv["u_gt_v_err_a"], exp_err_a, places=12)
+        else:
+            self.assertIsNone(pv["u_gt_v_err_a"])
 
     def test_08_mock_e2e_a_s1_d0r_s2_resume_and_isolation_guard(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -516,6 +565,66 @@ class TestStage22Host1AV2(unittest.TestCase):
             self.assertFalse(s2["d0r_weights_migrated"])
             self.assertEqual(s2["source_a_s1_lora_sha256"], s1["checkpoint_lora_sha256"])
 
+            # Verify Dot #59 Blocker #2/#3 fields in a_s2_v2_receipt.json
+            t12_ev = s2["t12_independent_eval"]
+            self.assertEqual(t12_ev["n_items"], 4)
+            self.assertEqual(len(t12_ev["records"]), 4)
+            self.assertTrue(t12_ev["independent_of_cf64_evaluator"])
+            self.assertEqual(t12_ev["strict_source"], "build_4view_sum_items_from_b2_roots:view_op==T12")
+            self.assertEqual(t12_ev["strict_exact"], sum(r["strict_exact"] for r in t12_ev["records"]))
+            self.assertTrue(all(r["view_op"] == "T12" for r in t12_ev["records"]))
+            self.assertTrue(t12_ev["cache_intact_all"])
+
+            p68_ev = s2["power_68_eval"]
+            n68_ev = s2["null_68_eval"]
+            self.assertEqual(p68_ev["mode"], "power_68")
+            self.assertEqual(n68_ev["mode"], "null_68")
+            self.assertEqual(
+                s2["power_68_count"],
+                p68_ev["b1_strict_roots"] + p68_ev["b_abst_strict_roots"] + p68_ev["b2_comp_strict_roots"],
+            )
+            self.assertEqual(
+                s2["null_68_count"],
+                n68_ev["b1_strict_roots"] + n68_ev["b_abst_strict_roots"] + n68_ev["b2_comp_strict_roots"],
+            )
+            self.assertTrue(p68_ev["ctrl_twin_identical_all"])
+            self.assertTrue(n68_ev["ctrl_twin_identical_all"])
+            self.assertFalse(p68_ev["panel_eval"]["CF64"]["included"])
+            self.assertFalse(n68_ev["panel_eval"]["CF64"]["included"])
+
+            fd = s2["a_s2_val64_eval"]["b2_comp_field_diagnostics_only"]
+            self.assertAlmostEqual(s2["a_exact"], fd["A_exact"], places=12)
+            self.assertEqual(s2["u_gt_v_n"], fd["u_gt_v_n"])
+            self.assertEqual(s2["u_gt_v_err_a"], fd["u_gt_v_err_a"])
+            ugv_fd = [r for r in fd["records"] if r["u_gt_v"] is True]
+            self.assertEqual(fd["u_gt_v_n"], len(ugv_fd))
+            if ugv_fd:
+                self.assertAlmostEqual(
+                    s2["u_gt_v_err_a"],
+                    1.0 - (sum(r["a_exact"] for r in ugv_fd) / float(len(ugv_fd))),
+                    places=12,
+                )
+            else:
+                self.assertIsNone(s2["u_gt_v_err_a"])
+
+            exp_gate = evaluate_a_s2_gate_v2(
+                b2_comp_strict=s2["a_s2_val64_eval"]["B2"]["comp_strict_roots"],
+                cf64_strict=s2["a_s2_val64_eval"]["CF64"]["strict_roots"],
+                nondeg64_strict=s2["b2_nondeg64_eval"]["strict_roots_both_queries"],
+                t12_strict=t12_ev["strict_exact"],
+                power_68_count=s2["power_68_count"],
+                null_68_count=s2["null_68_count"],
+                b2_n=s2["a_s2_val64_eval"]["B2"]["n_roots"],
+                t12_n=t12_ev["n_items"],
+                nondeg64_n=s2["b2_nondeg64_eval"]["n_roots"],
+            )
+            self.assertEqual(s2["a_s2_gate_verdict"], exp_gate)
+
+            # Verify saved receipt JSON is pure LF and matches returned dict
+            s2_json_path = out / "a_s2_v2_receipt.json"
+            self.assertNotIn(b"\r\n", s2_json_path.read_bytes())
+            self.assertEqual(json.loads(s2_json_path.read_text(encoding="utf-8"))["t12_independent_eval"]["n_items"], 4)
+
             # Verify --resume roundtrip from step 2 -> final (step 4) works cleanly
             s2_resumed = cmd_run_a_s2_v2(
                 out_dir=out, mock=True, ckpt_every=2, resume=out / "checkpoints" / "a_s2_step0002.pt"
@@ -525,24 +634,94 @@ class TestStage22Host1AV2(unittest.TestCase):
 
     def test_09_package_hygiene_lf_utf8_no_host_paths(self) -> None:
         banned_substrings = (
-            "C:" + "\\Users",
+            "C:" + chr(92) + "Users",
             "/" + "Users" + "/",
             "@gmail" + ".com",
             "@outlook" + ".com",
             "__" + "pycache" + "__",
         )
+        repo_root = PKG_ROOT.parents[1]
+
+        def _reject_nonfinite(tok: str) -> None:
+            raise ValueError(f"Non-finite JSON constant: {tok}")
+
+        def _git_index_blob(repo_rel: str) -> bytes | None:
+            try:
+                proc = subprocess.run(
+                    ["git", "-C", str(repo_root), "show", f":{repo_rel}"],
+                    capture_output=True,
+                    check=False,
+                )
+                return proc.stdout if proc.returncode == 0 else None
+            except FileNotFoundError:
+                return None
+
+        def _git_eol_is_crlf(repo_rel: str) -> bool:
+            try:
+                proc = subprocess.run(
+                    ["git", "-C", str(repo_root), "check-attr", "eol", "--", repo_rel],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    check=False,
+                )
+                return proc.returncode == 0 and proc.stdout.strip().endswith(": crlf")
+            except FileNotFoundError:
+                return False
+
         for p in sorted(PKG_ROOT.rglob("*")):
             if p.is_dir() or ("__" + "pycache" + "__") in p.parts:
                 continue
             raw = p.read_bytes()
             self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM found in {p.name}")
-            self.assertNotIn(b"\r\n", raw, f"CRLF found in {p.name}")
+
+            repo_rel = p.relative_to(repo_root).as_posix()
+            idx_raw = _git_index_blob(repo_rel)
+            if idx_raw is not None:
+                self.assertNotIn(b"\r\n", idx_raw, f"CRLF found in git index for {repo_rel}")
+            skip_wt_crlf = (
+                os.name == "nt"
+                and p.suffix != ".json"
+                and idx_raw is not None
+                and _git_eol_is_crlf(repo_rel)
+            )
+            if not skip_wt_crlf:
+                self.assertNotIn(b"\r\n", raw, f"CRLF found in {p.name}")
+
             text = raw.decode("utf-8")
             for bad in banned_substrings:
                 self.assertNotIn(bad, text, f"Banned token {bad!r} in {p.name}")
             if p.suffix == ".json":
-                obj = json.loads(text)
+                obj = json.loads(text, parse_constant=_reject_nonfinite)
                 self.assertIsNotNone(obj)
+
+    def test_10_independent_t12_one_per_root_and_missing_u_gt_v_returns_none(self) -> None:
+        from dataclasses import replace
+
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+        inject_s22a_v2_lora(bundle.model, init_seed=22100, rank=16, p0_act_active_q_only=True, isolate_q_gate=True)
+        val4 = build_s22a_v2_s2_val64("a_s2_val64", n_roots=4, verify_oracles=True)
+        t12 = evaluate_s22a_v2_independent_t12(bundle, val4["B2"], split="a_s2_val64", max_items=4, one_per_root=True)
+        self.assertEqual(t12["n_items"], 4)
+        self.assertEqual(t12["n_unique_roots"], 4)
+        comps = [r["comp_name"] for r in t12["records"]]
+        self.assertEqual(comps.count("comp1"), 2)
+        self.assertEqual(comps.count("comp2"), 2)
+
+        # When e1 / u,v metadata are absent, u_gt_v must be None (never guessed)
+        d0r = build_s22a_v2_d0r_manifest("smoke", n_roots=1, verify_oracles=True)
+        it0 = d0r["eval_4view_sum_items"][0]
+        q_stripped = replace(
+            it0.query,
+            expr_spec={k: v for k, v in it0.query.expr_spec.items() if k not in ("e1", "u", "v")},
+            meta={k: v for k, v in it0.query.meta.items() if k not in ("e1", "u", "v")},
+            truth_fields={k: v for k, v in it0.query.truth_fields.items() if k not in ("u", "v")},
+        )
+        it_stripped = replace(it0, query=q_stripped)
+        pv_none = evaluate_s22a_v2_per_view_ce(bundle, [it_stripped])
+        self.assertIsNone(pv_none["records"][0]["u_gt_v"])
+        self.assertEqual(pv_none["u_gt_v_n"], 0)
+        self.assertIsNone(pv_none["u_gt_v_err_a"])
 
 
 if __name__ == "__main__":
