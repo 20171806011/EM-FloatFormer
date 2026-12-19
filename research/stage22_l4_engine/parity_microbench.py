@@ -522,6 +522,19 @@ def benchmark_checksums(
     }
 
 
+def _init_and_reset_cuda_peak_memory(dev: torch.device) -> int | None:
+    """Initialize CUDA allocator on an explicitly resolved device index before resetting peak stats."""
+    if dev.type != "cuda" or not torch.cuda.is_available():
+        return None
+    torch.cuda.init()
+    cuda_idx = int(dev.index) if dev.index is not None else int(torch.cuda.current_device())
+    torch.cuda.set_device(cuda_idx)
+    _init_t = torch.empty(1, device=torch.device("cuda", cuda_idx))
+    del _init_t
+    torch.cuda.reset_peak_memory_stats(cuda_idx)
+    return cuda_idx
+
+
 def run_phase0_parity_suite(
     *,
     device: str = "cpu",
@@ -536,12 +549,7 @@ def run_phase0_parity_suite(
 
     dev = torch.device(device)
     backend = lock_backend_tuple(dev)
-    if dev.type == "cuda" and torch.cuda.is_available():
-        torch.cuda.init()
-        torch.cuda.set_device(dev)
-        _init_t = torch.empty(1, device=dev)
-        del _init_t
-        torch.cuda.reset_peak_memory_stats(dev)
+    cuda_idx = _init_and_reset_cuda_peak_memory(dev)
 
     conv_probe = probe_or_build_causal_conv1d(
         device=dev,
@@ -632,8 +640,8 @@ def run_phase0_parity_suite(
     # 7. VRAM budget check (< 19.5 GiB, accounting for 49.50 MiB/page FP32 GDN)
     page_mem = estimate_hybrid_page_memory_mib(mamba_ssm_dtype="float32", seq_len=187)
     peak_vram_gib = (
-        float(torch.cuda.max_memory_allocated(dev)) / float(1024 ** 3)
-        if (dev.type == "cuda" and torch.cuda.is_available())
+        float(torch.cuda.max_memory_allocated(cuda_idx)) / float(1024 ** 3)
+        if (cuda_idx is not None and torch.cuda.is_available())
         else 0.0
     )
     # Analytical peak estimate for L4 LRU=32 + fork=4 + 8 GiB BF16 weights + 6.5 GiB activations

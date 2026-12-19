@@ -609,6 +609,48 @@ class TestParityMicrobenchAndWaveBPlan(unittest.TestCase):
             self.assertEqual(len(callback_calls), 1)
             self.assertTrue(stop_path.is_file())
 
+    def test_cuda_device_index_resolution_for_unindexed_cuda_and_explicit_cuda0(self) -> None:
+        from unittest import mock as umock
+        from research.stage22_l4_engine.parity_microbench import _init_and_reset_cuda_peak_memory
+
+        def _strict_set_device(arg: object) -> None:
+            if isinstance(arg, torch.device) and arg.index is None:
+                raise ValueError("PyTorch 2.14 rejects unindexed torch.device('cuda') in set_device")
+            if not isinstance(arg, int):
+                raise AssertionError(f"Expected resolved int index, got {arg!r}")
+            recorded_set.append(arg)
+
+        def _fake_empty(*args: object, **kwargs: object) -> torch.Tensor:
+            dev_arg = kwargs.get("device")
+            if not isinstance(dev_arg, torch.device) or dev_arg.type != "cuda" or dev_arg.index is None:
+                raise AssertionError(f"Expected explicitly indexed cuda device for empty(), got {dev_arg!r}")
+            recorded_empty.append((dev_arg.type, dev_arg.index))
+            return torch.zeros(1)
+
+        def _fake_reset(arg: object) -> None:
+            if not isinstance(arg, int):
+                raise AssertionError(f"Expected int device index for reset_peak_memory_stats, got {arg!r}")
+            recorded_reset.append(arg)
+
+        for raw_dev, cur_idx, exp_idx in (("cuda", 0, 0), ("cuda", 2, 2), ("cuda:0", 2, 0)):
+            recorded_set: list[int] = []
+            recorded_empty: list[tuple[str, int]] = []
+            recorded_reset: list[int] = []
+            with (
+                umock.patch("torch.cuda.is_available", return_value=True),
+                umock.patch("torch.cuda.init") as spy_init,
+                umock.patch("torch.cuda.current_device", return_value=cur_idx),
+                umock.patch("torch.cuda.set_device", side_effect=_strict_set_device),
+                umock.patch("torch.empty", side_effect=_fake_empty),
+                umock.patch("torch.cuda.reset_peak_memory_stats", side_effect=_fake_reset),
+            ):
+                got = _init_and_reset_cuda_peak_memory(torch.device(raw_dev))
+                self.assertEqual(got, exp_idx)
+                self.assertEqual(spy_init.call_count, 1)
+                self.assertEqual(recorded_set, [exp_idx])
+                self.assertEqual(recorded_empty, [("cuda", exp_idx)])
+                self.assertEqual(recorded_reset, [exp_idx])
+
 
 if __name__ == "__main__":
     unittest.main()
