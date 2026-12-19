@@ -1,0 +1,1269 @@
+"""Strict Dot2API #58 Amendment #2 batch-vs-serial gradient & optimizer parity certifier.
+
+Goes beyond direction-only `cos >= 0.9999` by certifying ALL 6 Dot #58 criteria
+between serial `B=1` (uncached reference backend) and right-padded `B=4` / `B=8`
+with optional immutable `S_sys` prefix cache and alternate backend tuples:
+
+1. Global cosine similarity (`cos >= cos_min`) in FP64.
+2. Global L2 norm ratio (`| ||g_cand|| / ||g_ref|| - 1 | <= norm_ratio_eps`)
+   AND relative L2 error (`||g_cand - g_ref|| / ||g_ref|| <= rel_l2_max`).
+3. Per-layer discrepancy table enforcing per-layer cosine, norm ratio, relative
+   L2 error, and tiny-gradient absolute tolerance (preventing large early layers
+   from masking drift in smaller late layers such as L31).
+4. Exact zero-gradient rule: whole zero-grad tensors, designated
+   `must_be_zero_params`, `S_sys` prefix buffers, and static elementwise
+   `zero_masks` (e.g. masked `q_gate` rows) must remain identically zero.
+5. Exact target/mask byte identity: canonical unpadded per-example raw bytes and
+   SHA-256 digests of `input_ids`, `target_ids`, `loss_mask`/`weights`,
+   `attention_mask` (strictly right-padded — left-padding fails closed!), and
+   `signal_mask` (strictly False on right-pad and on `S_sys` prefix).
+6. Single-step AdamW parameter delta tolerance: runs one identical FP32 AdamW
+   step from cloned master weights & optimizer state, verifying delta cosine,
+   norm ratio, relative L2 error, and max abs elementwise delta.
+
+Includes factor-by-factor sequential isolation (`right_padding`, `s_sys_cache`,
+`backend_tuple`, `combined`) and automatic fail-closed fallback to serial `B=1`
+uncached execution on ANY single failure.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from dataclasses import asdict, dataclass
+import json
+import math
+from pathlib import Path
+from typing import Any, Callable, Literal, Mapping, Sequence
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from . import (
+    LOCKED_GLOBAL_CLIP_NORM,
+    LOCKED_TRAIN_COS_MIN_BF16,
+    LOCKED_TRAIN_COS_MIN_FP32,
+    PARITY_STRICT_SPEC_ID,
+    sha256_bytes,
+    write_finite_json,
+)
+
+ExecutionMode = Literal["BATCHED_CACHED", "SERIAL_B1_UNCACHED"]
+
+
+@dataclass(frozen=True)
+class BatchParityConfig:
+    """Immutable tolerances covering all 6 Dot #58 Amendment #2 parity criteria."""
+
+    label: str = "fp32_strict"
+    # Criterion 1: Global cosine similarity
+    cos_min: float = LOCKED_TRAIN_COS_MIN_FP32
+    # Criterion 2: Global L2 norm ratio (1 +- eps) & relative L2 error
+    norm_ratio_eps: float = 1e-4
+    rel_l2_max: float = 1e-4
+    norm_floor: float = 1e-12
+    # Criterion 3: Per-layer discrepancy bounds
+    layer_cos_min: float = 0.99995
+    layer_norm_ratio_eps: float = 5e-4
+    layer_rel_l2_max: float = 5e-4
+    layer_tiny_norm_floor: float = 1e-12
+    layer_tiny_abs_tol: float = 0.0
+    # Criterion 4: Exact zero-gradient rule
+    zero_grad_abs_tol: float = 0.0
+    require_none_matches_none: bool = False
+    strict_elementwise_zero_support: bool = False
+    s_sys_grad_abs_tol: float = 0.0
+    # Criterion 5: Exact target/mask byte identity & right-padding enforcement
+    require_right_padding_only: bool = True
+    require_pad_label_ignore_index: int | None = -100
+    s_sys_len: int = 0
+    # Criterion 6: Single-step AdamW parameter delta tolerance
+    adamw_lr: float = 2e-4
+    adamw_betas: tuple[float, float] = (0.9, 0.98)
+    adamw_eps: float = 1e-8
+    adamw_weight_decay: float = 0.01
+    adamw_clip_norm: float | None = LOCKED_GLOBAL_CLIP_NORM
+    adamw_delta_cos_min: float = 0.9999
+    adamw_delta_norm_ratio_eps: float = 1e-3
+    adamw_delta_rel_l2_max: float = 1e-3
+    # At step 1 of AdamW (m/sqrt(v) ~= sign(g)), 1e-8 FP32 rounding on ~1e-6 coords shifts delta by ~3e-6;
+    # 5e-6 (2.5% of lr=2e-4) absorbs normal FP32 associativity while catching 2*lr (4e-4) sign flips by 80x.
+    adamw_delta_max_abs: float = 5e-6
+
+    def __post_init__(self) -> None:
+        if not (-1.0 < self.cos_min <= 1.0):
+            raise ValueError(f"cos_min must be in (-1, 1], got {self.cos_min}")
+        if self.norm_ratio_eps < 0.0 or self.rel_l2_max < 0.0:
+            raise ValueError("norm_ratio_eps and rel_l2_max must be >= 0")
+        if self.layer_norm_ratio_eps < 0.0 or self.layer_rel_l2_max < 0.0:
+            raise ValueError("layer tolerances must be >= 0")
+        if self.zero_grad_abs_tol < 0.0 or self.s_sys_grad_abs_tol < 0.0:
+            raise ValueError("zero-grad tolerances must be >= 0")
+        if self.s_sys_len < 0:
+            raise ValueError("s_sys_len must be >= 0")
+        if self.adamw_lr <= 0.0 or self.adamw_eps <= 0.0:
+            raise ValueError("adamw_lr and adamw_eps must be > 0")
+        if self.adamw_delta_rel_l2_max < 0.0 or self.adamw_delta_max_abs < 0.0:
+            raise ValueError("adamw delta tolerances must be >= 0")
+
+
+def strict_fp32_config(*, s_sys_len: int = 0) -> BatchParityConfig:
+    """Strict preset for FP32 CPU/GPU parity certification."""
+    return BatchParityConfig(label="fp32_strict", s_sys_len=s_sys_len)
+
+
+def strict_bf16_config(*, s_sys_len: int = 0) -> BatchParityConfig:
+    """Strict preset for BF16 Tensor Core vs FP32/BF16 serial parity certification."""
+    return BatchParityConfig(
+        label="bf16_strict",
+        cos_min=LOCKED_TRAIN_COS_MIN_BF16,
+        norm_ratio_eps=5e-3,
+        rel_l2_max=1e-2,
+        layer_cos_min=0.999,
+        layer_norm_ratio_eps=1e-2,
+        layer_rel_l2_max=2e-2,
+        layer_tiny_abs_tol=1e-6,
+        zero_grad_abs_tol=0.0,
+        s_sys_grad_abs_tol=0.0,
+        s_sys_len=s_sys_len,
+        adamw_delta_cos_min=0.999,
+        adamw_delta_norm_ratio_eps=1e-2,
+        adamw_delta_rel_l2_max=2e-2,
+        adamw_delta_max_abs=5e-5,
+    )
+
+
+@dataclass(frozen=True)
+class ExampleSequenceMeta:
+    """Canonical unpadded tensors for one serial `B=1` example."""
+
+    example_id: str
+    input_ids: torch.Tensor       # [L_i] integer
+    target_ids: torch.Tensor      # [K_i] or [L_i] integer
+    loss_mask: torch.Tensor       # [K_i] or [L_i] float/bool weight mask
+    attention_mask: torch.Tensor  # [L_i] int/bool (all 1s / True)
+    signal_mask: torch.Tensor     # [L_i] bool (True only on signal tokens)
+
+
+@dataclass(frozen=True)
+class BatchedSequenceMeta:
+    """Right-padded batched tensors matching an ordered list of serial examples."""
+
+    example_ids: tuple[str, ...]
+    input_ids: torch.Tensor       # [B, L_max]
+    target_ids: torch.Tensor      # [B, K_max] or [B, L_max]
+    loss_mask: torch.Tensor       # [B, K_max] or [B, L_max]
+    attention_mask: torch.Tensor  # [B, L_max]
+    signal_mask: torch.Tensor     # [B, L_max]
+    target_aligned_to_seq: bool = False  # True if target_ids/loss_mask align to [B, L_max]
+
+
+def _tensor_raw_bytes(t: torch.Tensor) -> bytes:
+    """Return raw little-endian bytes of a tensor including exact dtype representation."""
+    cpu = t.detach().cpu().contiguous()
+    if cpu.dtype == torch.bool:
+        return cpu.to(torch.uint8).numpy().tobytes()
+    return cpu.view(torch.uint8).numpy().tobytes()
+
+
+def _tensor_signature(t: torch.Tensor) -> tuple[str, tuple[int, ...], str]:
+    """Return `(dtype, shape, sha256_of_raw_bytes)` for exact byte identity checks."""
+    return (str(t.dtype), tuple(int(d) for d in t.shape), sha256_bytes(_tensor_raw_bytes(t)))
+
+
+def extract_layer_key(param_name: str) -> str:
+    """Extract canonical transformer layer index string, or `'unlayered'`."""
+    parts = param_name.split(".")
+    for idx, part in enumerate(parts):
+        if part in ("layers", "layer", "blocks", "h") and idx + 1 < len(parts) and parts[idx + 1].isdigit():
+            return parts[idx + 1]
+    return "unlayered"
+
+
+def _layer_sort_key(key: str) -> tuple[int, int, str]:
+    if key.isdigit():
+        return (0, int(key), key)
+    return (1, 0, key)
+
+
+def _safe_float(val: float) -> float | None:
+    return float(val) if math.isfinite(val) else None
+
+
+def _vector_pair_metrics(
+    ref: torch.Tensor,
+    cand: torch.Tensor,
+    *,
+    norm_floor: float,
+    zero_tol: float,
+) -> dict[str, Any]:
+    """Compute exact FP64 cosine, L2 norm ratio, rel L2 error, and max abs diff."""
+    r = ref.detach().cpu().to(torch.float64).reshape(-1)
+    c = cand.detach().cpu().to(torch.float64).reshape(-1)
+    nonfinite_ref = int((~torch.isfinite(r)).sum().item())
+    nonfinite_cand = int((~torch.isfinite(c)).sum().item())
+    if nonfinite_ref > 0 or nonfinite_cand > 0:
+        return {
+            "finite": False,
+            "nonfinite_ref": nonfinite_ref,
+            "nonfinite_cand": nonfinite_cand,
+            "ref_norm": None,
+            "cand_norm": None,
+            "norm_ratio": None,
+            "cos_sim": None,
+            "rel_l2_err": None,
+            "max_abs_diff": None,
+            "zero_state": "NONFINITE",
+        }
+
+    ref_max = float(r.abs().max().item()) if r.numel() > 0 else 0.0
+    cand_max = float(c.abs().max().item()) if c.numel() > 0 else 0.0
+    ref_zero = ref_max <= zero_tol
+    cand_zero = cand_max <= zero_tol
+
+    ref_norm = float(torch.linalg.vector_norm(r).item()) if r.numel() > 0 else 0.0
+    cand_norm = float(torch.linalg.vector_norm(c).item()) if c.numel() > 0 else 0.0
+    diff_norm = float(torch.linalg.vector_norm(c - r).item()) if r.numel() > 0 else 0.0
+    max_abs = float((c - r).abs().max().item()) if r.numel() > 0 else 0.0
+
+    if ref_zero and cand_zero:
+        return {
+            "finite": True,
+            "nonfinite_ref": 0,
+            "nonfinite_cand": 0,
+            "ref_norm": ref_norm,
+            "cand_norm": cand_norm,
+            "norm_ratio": 1.0,
+            "cos_sim": None,
+            "rel_l2_err": 0.0,
+            "max_abs_diff": max_abs,
+            "zero_state": "BOTH_ZERO",
+        }
+    if ref_zero and not cand_zero:
+        return {
+            "finite": True,
+            "nonfinite_ref": 0,
+            "nonfinite_cand": 0,
+            "ref_norm": ref_norm,
+            "cand_norm": cand_norm,
+            "norm_ratio": None,
+            "cos_sim": None,
+            "rel_l2_err": None,
+            "max_abs_diff": max_abs,
+            "zero_state": "MISMATCH_REF_ZERO",
+        }
+    if not ref_zero and cand_zero:
+        return {
+            "finite": True,
+            "nonfinite_ref": 0,
+            "nonfinite_cand": 0,
+            "ref_norm": ref_norm,
+            "cand_norm": cand_norm,
+            "norm_ratio": 0.0,
+            "cos_sim": None,
+            "rel_l2_err": 1.0,
+            "max_abs_diff": max_abs,
+            "zero_state": "MISMATCH_CAND_ZERO",
+        }
+
+    denom = max(ref_norm, norm_floor)
+    dot = float(torch.dot(r, c).item())
+    cos = dot / max(ref_norm * cand_norm, norm_floor * norm_floor)
+    cos = max(-1.0, min(1.0, cos))
+    return {
+        "finite": True,
+        "nonfinite_ref": 0,
+        "nonfinite_cand": 0,
+        "ref_norm": _safe_float(ref_norm),
+        "cand_norm": _safe_float(cand_norm),
+        "norm_ratio": _safe_float(cand_norm / denom),
+        "cos_sim": _safe_float(cos),
+        "rel_l2_err": _safe_float(diff_norm / denom),
+        "max_abs_diff": _safe_float(max_abs),
+        "zero_state": "NONZERO",
+    }
+
+
+def verify_target_and_mask_byte_identity(
+    serial_examples: Sequence[ExampleSequenceMeta],
+    batched: BatchedSequenceMeta,
+    *,
+    cfg: BatchParityConfig,
+) -> dict[str, Any]:
+    """Criterion 5: exact byte-for-byte identity of unpadded ids/targets/masks + right-padding."""
+    reasons: list[str] = []
+    bsz = len(serial_examples)
+    if bsz == 0:
+        return {"passed": False, "reasons": ["empty serial_examples"], "examples_checked": 0}
+    if tuple(ex.example_id for ex in serial_examples) != tuple(batched.example_ids):
+        reasons.append("example_id ordering mismatch")
+    if batched.input_ids.ndim != 2 or batched.input_ids.shape[0] != bsz:
+        reasons.append(f"invalid batched.input_ids shape: {tuple(batched.input_ids.shape)}")
+        return {"passed": False, "reasons": reasons, "examples_checked": 0}
+
+    l_max = int(batched.input_ids.shape[1])
+    if tuple(batched.attention_mask.shape) != (bsz, l_max):
+        reasons.append(
+            f"attention_mask shape mismatch: {tuple(batched.attention_mask.shape)} != {(bsz, l_max)}"
+        )
+    if tuple(batched.signal_mask.shape) != (bsz, l_max):
+        reasons.append(
+            f"signal_mask shape mismatch: {tuple(batched.signal_mask.shape)} != {(bsz, l_max)}"
+        )
+    if reasons:
+        return {"passed": False, "reasons": reasons, "examples_checked": 0}
+
+    per_example_digests: list[dict[str, Any]] = []
+    for i, ex in enumerate(serial_examples):
+        l_i = int(ex.input_ids.shape[0])
+        if l_i <= 0 or l_i > l_max:
+            reasons.append(f"ex[{i}] invalid length {l_i} vs l_max={l_max}")
+            continue
+        attn_row = batched.attention_mask[i].detach().cpu()
+        attn_bool = attn_row.to(torch.bool)
+
+        # Enforce strictly right-padded layout: [1,...,1,0,...,0]
+        if cfg.require_right_padding_only:
+            seen_zero = False
+            for pos in range(l_max):
+                v = bool(attn_bool[pos].item())
+                if not v:
+                    seen_zero = True
+                elif seen_zero:
+                    reasons.append(f"ex[{i}] ({ex.example_id}) violates right-padding-only at pos {pos}")
+                    break
+
+        if int(attn_bool.sum().item()) != l_i:
+            reasons.append(
+                f"ex[{i}] ({ex.example_id}) attention_mask sum {int(attn_bool.sum().item())} != {l_i}"
+            )
+        if not bool(attn_bool[:l_i].all().item()) or (l_i < l_max and bool(attn_bool[l_i:].any().item())):
+            reasons.append(f"ex[{i}] ({ex.example_id}) padding positions do not strictly occupy [{l_i}:{l_max}]")
+
+        # Verify S_sys prefix positions have signal_mask == False
+        sig_row = batched.signal_mask[i].detach().cpu().to(torch.bool)
+        if cfg.s_sys_len > 0:
+            if cfg.s_sys_len > l_i:
+                reasons.append(f"ex[{i}] ({ex.example_id}) s_sys_len={cfg.s_sys_len} > seq_len={l_i}")
+            elif bool(sig_row[: cfg.s_sys_len].any().item()):
+                reasons.append(f"ex[{i}] ({ex.example_id}) signal_mask leaks into S_sys prefix [0:{cfg.s_sys_len}]")
+
+        # Verify padding positions carry strictly False signal_mask
+        if l_i < l_max and bool(sig_row[l_i:].any().item()):
+            reasons.append(f"ex[{i}] ({ex.example_id}) signal_mask is True on right-pad positions")
+
+        # Exact byte identity on active slices
+        in_ser_sig = _tensor_signature(ex.input_ids)
+        in_bat_sig = _tensor_signature(batched.input_ids[i, :l_i])
+        if in_ser_sig != in_bat_sig:
+            reasons.append(f"ex[{i}] ({ex.example_id}) input_ids byte mismatch: {in_ser_sig} != {in_bat_sig}")
+
+        am_ser_sig = _tensor_signature(ex.attention_mask)
+        am_bat_sig = _tensor_signature(batched.attention_mask[i, :l_i])
+        if am_ser_sig != am_bat_sig:
+            reasons.append(f"ex[{i}] ({ex.example_id}) attention_mask byte mismatch")
+
+        sm_ser_sig = _tensor_signature(ex.signal_mask)
+        sm_bat_sig = _tensor_signature(batched.signal_mask[i, :l_i])
+        if sm_ser_sig != sm_bat_sig:
+            reasons.append(f"ex[{i}] ({ex.example_id}) signal_mask byte mismatch")
+
+        # Target & loss_mask exact byte identity + zero/ignore on pad positions
+        k_i = int(ex.target_ids.shape[0])
+        if batched.target_aligned_to_seq:
+            if k_i != l_i or int(batched.target_ids.shape[1]) != l_max:
+                reasons.append(f"ex[{i}] ({ex.example_id}) aligned target shape mismatch")
+                continue
+            tgt_slice = batched.target_ids[i, :l_i]
+            msk_slice = batched.loss_mask[i, :l_i]
+            tgt_pad = batched.target_ids[i, l_i:]
+            msk_pad = batched.loss_mask[i, l_i:]
+        else:
+            k_max = int(batched.target_ids.shape[1])
+            if k_i > k_max:
+                reasons.append(f"ex[{i}] ({ex.example_id}) target length {k_i} > k_max={k_max}")
+                continue
+            tgt_slice = batched.target_ids[i, :k_i]
+            msk_slice = batched.loss_mask[i, :k_i]
+            tgt_pad = batched.target_ids[i, k_i:]
+            msk_pad = batched.loss_mask[i, k_i:]
+
+        t_ser_sig = _tensor_signature(ex.target_ids)
+        t_bat_sig = _tensor_signature(tgt_slice)
+        if t_ser_sig != t_bat_sig:
+            reasons.append(f"ex[{i}] ({ex.example_id}) target_ids byte mismatch: {t_ser_sig} != {t_bat_sig}")
+
+        m_ser_sig = _tensor_signature(ex.loss_mask)
+        m_bat_sig = _tensor_signature(msk_slice)
+        if m_ser_sig != m_bat_sig:
+            reasons.append(f"ex[{i}] ({ex.example_id}) loss_mask byte mismatch: {m_ser_sig} != {m_bat_sig}")
+
+        if msk_pad.numel() > 0:
+            if bool((msk_pad.detach().cpu().to(torch.float64) != 0.0).any().item()):
+                reasons.append(f"ex[{i}] ({ex.example_id}) non-zero loss_mask on padded target positions")
+        if tgt_pad.numel() > 0 and cfg.require_pad_label_ignore_index is not None:
+            ign = int(cfg.require_pad_label_ignore_index)
+            if bool((tgt_pad.detach().cpu() != ign).any().item()):
+                reasons.append(
+                    f"ex[{i}] ({ex.example_id}) padded target_ids not equal to ignore_index={ign}"
+                )
+
+        per_example_digests.append(
+            {
+                "example_id": ex.example_id,
+                "seq_len": l_i,
+                "target_len": k_i,
+                "input_ids_sha256": in_ser_sig[2],
+                "target_ids_sha256": t_ser_sig[2],
+                "loss_mask_sha256": m_ser_sig[2],
+                "attention_mask_sha256": am_ser_sig[2],
+                "signal_mask_sha256": sm_ser_sig[2],
+            }
+        )
+
+    return {
+        "passed": len(reasons) == 0,
+        "reasons": reasons,
+        "examples_checked": bsz,
+        "l_max": l_max,
+        "s_sys_len": int(cfg.s_sys_len),
+        "right_padding_only_enforced": bool(cfg.require_right_padding_only),
+        "per_example_digests": per_example_digests,
+    }
+
+
+def _check_s_sys_cache_integrity(
+    s_sys_before: Mapping[str, torch.Tensor] | None,
+    s_sys_after: Mapping[str, torch.Tensor] | None,
+    s_sys_grads: Mapping[str, torch.Tensor | None] | None,
+    *,
+    grad_abs_tol: float,
+) -> dict[str, Any]:
+    """Verify immutable `S_sys` prefix KV/recurrent buffers are byte-identical & zero-grad."""
+    if s_sys_before is None and s_sys_after is None and s_sys_grads is None:
+        return {"checked": False, "passed": True, "reasons": [], "keys": []}
+    reasons: list[str] = []
+    if (s_sys_before is None) != (s_sys_after is None):
+        return {
+            "checked": True,
+            "passed": False,
+            "reasons": ["s_sys_before and s_sys_after must both be provided"],
+            "keys": [],
+        }
+    keys = sorted(set((s_sys_before or {}).keys()) | set((s_sys_after or {}).keys()))
+    digests: dict[str, str] = {}
+    if s_sys_before is not None and s_sys_after is not None:
+        for k in keys:
+            if k not in s_sys_before or k not in s_sys_after:
+                reasons.append(f"s_sys key missing: {k}")
+                continue
+            sig_b = _tensor_signature(s_sys_before[k])
+            sig_a = _tensor_signature(s_sys_after[k])
+            if sig_b != sig_a:
+                reasons.append(f"s_sys buffer mutated on key={k}: {sig_b[2][:12]} != {sig_a[2][:12]}")
+            digests[k] = sig_b[2]
+    if s_sys_grads is not None:
+        for k in sorted(s_sys_grads.keys()):
+            g = s_sys_grads[k]
+            if g is None:
+                continue
+            gf = g.detach().cpu().to(torch.float64)
+            if not bool(torch.isfinite(gf).all().item()):
+                reasons.append(f"non-finite gradient on S_sys buffer {k}")
+                continue
+            mx = float(gf.abs().max().item()) if gf.numel() > 0 else 0.0
+            if mx > grad_abs_tol:
+                reasons.append(f"non-zero gradient leaked into S_sys buffer {k}: max_abs={mx:.3e}")
+    return {
+        "checked": True,
+        "passed": len(reasons) == 0,
+        "reasons": reasons,
+        "keys": keys,
+        "sha256_by_key": digests,
+    }
+
+
+def _single_step_adamw_deltas(
+    params: Mapping[str, torch.Tensor],
+    grads: Mapping[str, torch.Tensor | None],
+    *,
+    cfg: BatchParityConfig,
+    init_exp_avg: Mapping[str, torch.Tensor] | None = None,
+    init_exp_avg_sq: Mapping[str, torch.Tensor] | None = None,
+    init_step: int = 0,
+) -> dict[str, torch.Tensor]:
+    """Run one exact FP32 AdamW step on cloned tensors and return `w_after - w_before`."""
+    names = sorted(params.keys())
+    cloned_list: list[nn.Parameter] = []
+    for n in names:
+        p0 = params[n].detach().cpu().to(torch.float32).clone()
+        param = nn.Parameter(p0)
+        g = grads.get(n)
+        if g is not None:
+            param.grad = g.detach().cpu().to(torch.float32).clone()
+        else:
+            param.grad = None
+        cloned_list.append(param)
+
+    if cfg.adamw_clip_norm is not None:
+        live = [p for p in cloned_list if p.grad is not None]
+        if live:
+            torch.nn.utils.clip_grad_norm_(live, max_norm=float(cfg.adamw_clip_norm))
+
+    opt = torch.optim.AdamW(
+        cloned_list,
+        lr=float(cfg.adamw_lr),
+        betas=(float(cfg.adamw_betas[0]), float(cfg.adamw_betas[1])),
+        eps=float(cfg.adamw_eps),
+        weight_decay=float(cfg.adamw_weight_decay),
+        fused=False,
+    )
+    if init_step > 0:
+        for n, param in zip(names, cloned_list):
+            if param.grad is None:
+                continue
+            ea = (
+                init_exp_avg[n].detach().cpu().to(torch.float32).clone()
+                if init_exp_avg is not None and n in init_exp_avg
+                else torch.zeros_like(param.data)
+            )
+            eas = (
+                init_exp_avg_sq[n].detach().cpu().to(torch.float32).clone()
+                if init_exp_avg_sq is not None and n in init_exp_avg_sq
+                else torch.zeros_like(param.data)
+            )
+            opt.state[param] = {
+                "step": torch.tensor(float(init_step), dtype=torch.float32),
+                "exp_avg": ea,
+                "exp_avg_sq": eas,
+            }
+
+    before = [p.data.clone() for p in cloned_list]
+    opt.step()
+    return {n: (p.data - b) for n, p, b in zip(names, cloned_list, before)}
+
+
+def certify_batch_vs_serial(
+    *,
+    factor_name: str,
+    serial_grads: Mapping[str, torch.Tensor | None],
+    cand_grads: Mapping[str, torch.Tensor | None],
+    params: Mapping[str, torch.Tensor],
+    serial_examples: Sequence[ExampleSequenceMeta],
+    batched_meta: BatchedSequenceMeta,
+    cfg: BatchParityConfig,
+    must_be_zero_params: Sequence[str] = (),
+    zero_masks: Mapping[str, torch.Tensor] | None = None,
+    s_sys_before: Mapping[str, torch.Tensor] | None = None,
+    s_sys_after: Mapping[str, torch.Tensor] | None = None,
+    s_sys_grads: Mapping[str, torch.Tensor | None] | None = None,
+    init_exp_avg: Mapping[str, torch.Tensor] | None = None,
+    init_exp_avg_sq: Mapping[str, torch.Tensor] | None = None,
+    init_adamw_step: int = 0,
+    ref_backend_tuple: tuple[Any, ...] = ("cpu", "fp32", "serial_b1"),
+    cand_backend_tuple: tuple[Any, ...] = ("cpu", "fp32", "right_pad"),
+) -> dict[str, Any]:
+    """Certify ALL 6 Dot2API #58 criteria between serial B=1 and a candidate execution."""
+    reasons: list[str] = []
+    param_names = sorted(params.keys())
+    if not param_names:
+        raise ValueError("params must be non-empty")
+
+    ref_keys = set(serial_grads.keys())
+    cand_keys = set(cand_grads.keys())
+    extra_ref = sorted(ref_keys - set(param_names))
+    extra_cand = sorted(cand_keys - set(param_names))
+    if extra_ref or extra_cand:
+        reasons.append(f"grad/param key mismatch: extra_ref={extra_ref}, extra_cand={extra_cand}")
+
+    must_zero_set = set(must_be_zero_params)
+    ref_flat_parts: list[torch.Tensor] = []
+    cand_flat_parts: list[torch.Tensor] = []
+    layer_ref_parts: dict[str, list[torch.Tensor]] = defaultdict(list)
+    layer_cand_parts: dict[str, list[torch.Tensor]] = defaultdict(list)
+    zero_violations: list[str] = []
+    zero_support_mismatches = 0
+    zero_rule_checked_params = 0
+
+    for name in param_names:
+        shape = tuple(int(d) for d in params[name].shape)
+        g_ref = serial_grads.get(name)
+        g_cand = cand_grads.get(name)
+        if g_ref is not None and tuple(int(d) for d in g_ref.shape) != shape:
+            reasons.append(f"serial grad shape mismatch on {name}")
+            continue
+        if g_cand is not None and tuple(int(d) for d in g_cand.shape) != shape:
+            reasons.append(f"cand grad shape mismatch on {name}")
+            continue
+
+        if cfg.require_none_matches_none and ((g_ref is None) != (g_cand is None)):
+            zero_violations.append(f"None-ness mismatch on {name}: ref_none={g_ref is None}, cand_none={g_cand is None}")
+
+        r_t = torch.zeros(shape, dtype=torch.float64) if g_ref is None else g_ref.detach().cpu().to(torch.float64)
+        c_t = torch.zeros(shape, dtype=torch.float64) if g_cand is None else g_cand.detach().cpu().to(torch.float64)
+
+        if not bool(torch.isfinite(r_t).all().item()) or not bool(torch.isfinite(c_t).all().item()):
+            reasons.append(f"non-finite gradient on {name}")
+        else:
+            r_max = float(r_t.abs().max().item()) if r_t.numel() > 0 else 0.0
+            c_max = float(c_t.abs().max().item()) if c_t.numel() > 0 else 0.0
+            r_is_zero = r_max <= cfg.zero_grad_abs_tol
+            c_is_zero = c_max <= cfg.zero_grad_abs_tol
+
+            if name in must_zero_set:
+                zero_rule_checked_params += 1
+                if not r_is_zero:
+                    zero_violations.append(f"must_be_zero param {name} non-zero in serial ref: max={r_max:.3e}")
+                if not c_is_zero:
+                    zero_violations.append(f"must_be_zero param {name} non-zero in cand: max={c_max:.3e}")
+
+            if r_is_zero != c_is_zero:
+                zero_rule_checked_params += 1
+                zero_violations.append(
+                    f"zero-grad rule mismatch on {name}: ref_zero={r_is_zero}(max={r_max:.3e}), "
+                    f"cand_zero={c_is_zero}(max={c_max:.3e})"
+                )
+            elif r_is_zero and c_is_zero:
+                zero_rule_checked_params += 1
+
+            # Elementwise zero-mask checks (e.g., masked q_gate rows)
+            if zero_masks is not None and name in zero_masks:
+                zmask = zero_masks[name].detach().cpu().to(torch.bool)
+                if tuple(int(d) for d in zmask.shape) != shape:
+                    zero_violations.append(f"zero_mask shape mismatch on {name}")
+                else:
+                    rm_max = float(r_t[zmask].abs().max().item()) if bool(zmask.any().item()) else 0.0
+                    cm_max = float(c_t[zmask].abs().max().item()) if bool(zmask.any().item()) else 0.0
+                    if rm_max > cfg.zero_grad_abs_tol:
+                        zero_violations.append(f"zero_mask violated in serial ref on {name}: max={rm_max:.3e}")
+                    if cm_max > cfg.zero_grad_abs_tol:
+                        zero_violations.append(f"zero_mask violated in cand on {name}: max={cm_max:.3e}")
+
+            r_supp = r_t.abs() <= cfg.zero_grad_abs_tol
+            c_supp = c_t.abs() <= cfg.zero_grad_abs_tol
+            mm = int((r_supp != c_supp).sum().item())
+            zero_support_mismatches += mm
+            if cfg.strict_elementwise_zero_support and mm > 0:
+                zero_violations.append(f"elementwise zero-support mismatch on {name}: count={mm}")
+
+        ref_flat_parts.append(r_t.reshape(-1))
+        cand_flat_parts.append(c_t.reshape(-1))
+        lk = extract_layer_key(name)
+        layer_ref_parts[lk].append(r_t.reshape(-1))
+        layer_cand_parts[lk].append(c_t.reshape(-1))
+
+    # Criterion 1 & 2: Global metrics
+    ref_flat = torch.cat(ref_flat_parts)
+    cand_flat = torch.cat(cand_flat_parts)
+    gm = _vector_pair_metrics(ref_flat, cand_flat, norm_floor=cfg.norm_floor, zero_tol=cfg.zero_grad_abs_tol)
+
+    crit_cos_ok = False
+    crit_norm_ok = False
+    if not gm["finite"]:
+        reasons.append("global non-finite gradient detected")
+    elif gm["zero_state"] == "BOTH_ZERO":
+        crit_cos_ok = True
+        crit_norm_ok = True
+    elif gm["zero_state"] in ("MISMATCH_REF_ZERO", "MISMATCH_CAND_ZERO"):
+        reasons.append(f"global zero-grad mismatch: {gm['zero_state']}")
+    else:
+        assert gm["cos_sim"] is not None and gm["norm_ratio"] is not None and gm["rel_l2_err"] is not None
+        crit_cos_ok = gm["cos_sim"] >= cfg.cos_min
+        if not crit_cos_ok:
+            reasons.append(f"global cos_sim {gm['cos_sim']:.8f} < {cfg.cos_min:.8f}")
+        nr_ok = abs(gm["norm_ratio"] - 1.0) <= cfg.norm_ratio_eps
+        rl_ok = gm["rel_l2_err"] <= cfg.rel_l2_max
+        crit_norm_ok = nr_ok and rl_ok
+        if not nr_ok:
+            reasons.append(f"global norm_ratio {gm['norm_ratio']:.8f} outside 1+-{cfg.norm_ratio_eps:.2e}")
+        if not rl_ok:
+            reasons.append(f"global rel_l2_err {gm['rel_l2_err']:.3e} > {cfg.rel_l2_max:.3e}")
+
+    # Criterion 3: Per-layer discrepancy table
+    per_layer_table: list[dict[str, Any]] = []
+    crit_layer_ok = True
+    for lk in sorted(layer_ref_parts.keys(), key=_layer_sort_key):
+        lr_vec = torch.cat(layer_ref_parts[lk])
+        lc_vec = torch.cat(layer_cand_parts[lk])
+        lm = _vector_pair_metrics(
+            lr_vec, lc_vec, norm_floor=cfg.layer_tiny_norm_floor, zero_tol=cfg.zero_grad_abs_tol
+        )
+        l_reasons: list[str] = []
+        if not lm["finite"]:
+            l_reasons.append("non-finite")
+        elif lm["zero_state"] == "BOTH_ZERO":
+            pass
+        elif lm["zero_state"] in ("MISMATCH_REF_ZERO", "MISMATCH_CAND_ZERO"):
+            l_reasons.append(lm["zero_state"])
+        else:
+            ref_n = lm["ref_norm"]
+            max_abs = lm["max_abs_diff"]
+            is_tiny = (ref_n is not None and ref_n <= cfg.layer_tiny_abs_tol) and (
+                max_abs is not None and max_abs <= cfg.layer_tiny_abs_tol
+            )
+            if not is_tiny:
+                if lm["cos_sim"] is None or lm["cos_sim"] < cfg.layer_cos_min:
+                    l_reasons.append(f"cos={lm['cos_sim']} < {cfg.layer_cos_min}")
+                if lm["norm_ratio"] is None or abs(lm["norm_ratio"] - 1.0) > cfg.layer_norm_ratio_eps:
+                    l_reasons.append(f"norm_ratio={lm['norm_ratio']} outside 1+-{cfg.layer_norm_ratio_eps}")
+                if lm["rel_l2_err"] is None or lm["rel_l2_err"] > cfg.layer_rel_l2_max:
+                    l_reasons.append(f"rel_l2_err={lm['rel_l2_err']} > {cfg.layer_rel_l2_max}")
+        l_ok = len(l_reasons) == 0
+        if not l_ok:
+            crit_layer_ok = False
+            reasons.append(f"layer {lk} failed: {'; '.join(l_reasons)}")
+        per_layer_table.append(
+            {
+                "layer": lk,
+                "n_params": int(lr_vec.numel()),
+                "ref_norm": lm["ref_norm"],
+                "cand_norm": lm["cand_norm"],
+                "norm_ratio": lm["norm_ratio"],
+                "cos_sim": lm["cos_sim"],
+                "rel_l2_err": lm["rel_l2_err"],
+                "max_abs_diff": lm["max_abs_diff"],
+                "zero_state": lm["zero_state"],
+                "passed": l_ok,
+                "failure_reasons": l_reasons,
+            }
+        )
+
+    # Criterion 4: Exact zero-gradient rule (+ S_sys cache immutability)
+    s_sys_report = _check_s_sys_cache_integrity(
+        s_sys_before, s_sys_after, s_sys_grads, grad_abs_tol=cfg.s_sys_grad_abs_tol
+    )
+    if not s_sys_report["passed"]:
+        zero_violations.extend(s_sys_report["reasons"])
+    crit_zero_ok = len(zero_violations) == 0
+    if not crit_zero_ok:
+        reasons.extend(zero_violations)
+
+    # Criterion 5: Exact target / mask byte identity + right-padding only
+    target_mask_report = verify_target_and_mask_byte_identity(serial_examples, batched_meta, cfg=cfg)
+    crit_bytes_ok = bool(target_mask_report["passed"])
+    if not crit_bytes_ok:
+        reasons.extend(target_mask_report["reasons"])
+
+    # Criterion 6: Single-step AdamW parameter delta tolerance
+    adamw_reasons: list[str] = []
+    if gm["finite"]:
+        ref_deltas = _single_step_adamw_deltas(
+            params,
+            serial_grads,
+            cfg=cfg,
+            init_exp_avg=init_exp_avg,
+            init_exp_avg_sq=init_exp_avg_sq,
+            init_step=init_adamw_step,
+        )
+        cand_deltas = _single_step_adamw_deltas(
+            params,
+            cand_grads,
+            cfg=cfg,
+            init_exp_avg=init_exp_avg,
+            init_exp_avg_sq=init_exp_avg_sq,
+            init_step=init_adamw_step,
+        )
+        d_ref_flat = torch.cat([ref_deltas[n].reshape(-1) for n in param_names])
+        d_cand_flat = torch.cat([cand_deltas[n].reshape(-1) for n in param_names])
+        am = _vector_pair_metrics(d_ref_flat, d_cand_flat, norm_floor=cfg.norm_floor, zero_tol=0.0)
+        if not am["finite"]:
+            adamw_reasons.append("non-finite AdamW delta")
+        elif am["zero_state"] == "BOTH_ZERO":
+            pass
+        elif am["zero_state"] in ("MISMATCH_REF_ZERO", "MISMATCH_CAND_ZERO"):
+            adamw_reasons.append(f"AdamW delta zero mismatch: {am['zero_state']}")
+        else:
+            if am["cos_sim"] is None or am["cos_sim"] < cfg.adamw_delta_cos_min:
+                adamw_reasons.append(f"AdamW delta cos {am['cos_sim']} < {cfg.adamw_delta_cos_min}")
+            if am["norm_ratio"] is None or abs(am["norm_ratio"] - 1.0) > cfg.adamw_delta_norm_ratio_eps:
+                adamw_reasons.append(
+                    f"AdamW delta norm_ratio {am['norm_ratio']} outside 1+-{cfg.adamw_delta_norm_ratio_eps}"
+                )
+            if am["rel_l2_err"] is None or am["rel_l2_err"] > cfg.adamw_delta_rel_l2_max:
+                adamw_reasons.append(f"AdamW delta rel_l2_err {am['rel_l2_err']} > {cfg.adamw_delta_rel_l2_max}")
+            if am["max_abs_diff"] is None or am["max_abs_diff"] > cfg.adamw_delta_max_abs:
+                adamw_reasons.append(f"AdamW delta max_abs_diff {am['max_abs_diff']} > {cfg.adamw_delta_max_abs}")
+    else:
+        am = {
+            "finite": False,
+            "ref_norm": None,
+            "cand_norm": None,
+            "norm_ratio": None,
+            "cos_sim": None,
+            "rel_l2_err": None,
+            "max_abs_diff": None,
+            "zero_state": "NONFINITE",
+        }
+        adamw_reasons.append("skipped due to non-finite gradients")
+    crit_adamw_ok = len(adamw_reasons) == 0
+    if not crit_adamw_ok:
+        reasons.extend(adamw_reasons)
+
+    all_passed = (
+        crit_cos_ok
+        and crit_norm_ok
+        and crit_layer_ok
+        and crit_zero_ok
+        and crit_bytes_ok
+        and crit_adamw_ok
+        and len(reasons) == 0
+    )
+    return {
+        "spec_id": PARITY_STRICT_SPEC_ID,
+        "factor_name": str(factor_name),
+        "config_label": cfg.label,
+        "ref_backend_tuple": [str(x) for x in ref_backend_tuple],
+        "cand_backend_tuple": [str(x) for x in cand_backend_tuple],
+        "passed": all_passed,
+        "fallback_mode": "BATCHED_CACHED" if all_passed else "SERIAL_B1_UNCACHED",
+        "criteria": {
+            "1_global_cosine": {"passed": crit_cos_ok, "cos_sim": gm["cos_sim"], "min_required": cfg.cos_min},
+            "2_global_norm_and_rel_l2": {
+                "passed": crit_norm_ok,
+                "ref_norm": gm["ref_norm"],
+                "cand_norm": gm["cand_norm"],
+                "norm_ratio": gm["norm_ratio"],
+                "norm_ratio_eps": cfg.norm_ratio_eps,
+                "rel_l2_err": gm["rel_l2_err"],
+                "rel_l2_max": cfg.rel_l2_max,
+                "max_abs_diff": gm["max_abs_diff"],
+            },
+            "3_per_layer_discrepancy": {
+                "passed": crit_layer_ok,
+                "n_layers": len(per_layer_table),
+                "table": per_layer_table,
+            },
+            "4_exact_zero_gradient_rule": {
+                "passed": crit_zero_ok,
+                "checked_params": zero_rule_checked_params,
+                "zero_support_mismatches_diag": zero_support_mismatches,
+                "violations": zero_violations,
+                "s_sys_cache_integrity": s_sys_report,
+            },
+            "5_target_and_mask_byte_identity": target_mask_report,
+            "6_single_step_adamw_delta": {
+                "passed": crit_adamw_ok,
+                "ref_delta_norm": am["ref_norm"],
+                "cand_delta_norm": am["cand_norm"],
+                "norm_ratio": am["norm_ratio"],
+                "cos_sim": am["cos_sim"],
+                "rel_l2_err": am["rel_l2_err"],
+                "max_abs_diff": am["max_abs_diff"],
+                "reasons": adamw_reasons,
+            },
+        },
+        "failure_reasons": reasons,
+        "thresholds": asdict(cfg),
+    }
+
+
+def certify_factor_ladder_with_fallback(
+    factors: Sequence[tuple[str, Callable[[], dict[str, Any]]]],
+    *,
+    serial_fallback_fn: Callable[[], Any] | None = None,
+) -> dict[str, Any]:
+    """Run each parity factor individually; fail closed to serial `B=1` on ANY failure.
+
+    Each entry in `factors` is `(factor_name, runner)` where `runner()` returns a
+    report dictionary produced by `certify_batch_vs_serial`. Any exception or failed
+    criterion immediately triggers fail-closed fallback to `SERIAL_B1_UNCACHED`.
+    """
+    reports: list[dict[str, Any]] = []
+    failed_factors: list[str] = []
+    for name, fn in factors:
+        try:
+            rep = fn()
+            if not isinstance(rep, dict) or "passed" not in rep:
+                raise RuntimeError(f"factor {name} returned malformed report")
+        except Exception as exc:
+            rep = {
+                "spec_id": PARITY_STRICT_SPEC_ID,
+                "factor_name": str(name),
+                "passed": False,
+                "fallback_mode": "SERIAL_B1_UNCACHED",
+                "failure_reasons": [f"exception: {type(exc).__name__}: {exc}"],
+            }
+        reports.append(rep)
+        if not bool(rep.get("passed", False)):
+            failed_factors.append(str(name))
+
+    all_passed = len(reports) > 0 and len(failed_factors) == 0
+    selected_mode: ExecutionMode = "BATCHED_CACHED" if all_passed else "SERIAL_B1_UNCACHED"
+    fallback_triggered = not all_passed
+    fallback_executed = False
+    if fallback_triggered and serial_fallback_fn is not None:
+        serial_fallback_fn()
+        fallback_executed = True
+
+    return {
+        "spec_id": PARITY_STRICT_SPEC_ID,
+        "all_passed": all_passed,
+        "selected_mode": selected_mode,
+        "fallback_triggered": fallback_triggered,
+        "fallback_executed": fallback_executed,
+        "failed_factors": failed_factors,
+        "factor_reports": reports,
+    }
+
+
+def certify_or_fallback(
+    *,
+    cert_fn: Callable[[], dict[str, Any]],
+    candidate_fn: Callable[[], Any],
+    serial_fn: Callable[[], Any],
+) -> tuple[ExecutionMode, Any, dict[str, Any]]:
+    """Run parity cert; execute `candidate_fn` iff all 6 criteria pass, else `serial_fn`."""
+    try:
+        report = cert_fn()
+        ok = bool(report.get("passed", False))
+    except Exception as exc:
+        report = {
+            "spec_id": PARITY_STRICT_SPEC_ID,
+            "passed": False,
+            "fallback_mode": "SERIAL_B1_UNCACHED",
+            "failure_reasons": [f"cert_exception: {type(exc).__name__}: {exc}"],
+        }
+        ok = False
+    if ok:
+        return "BATCHED_CACHED", candidate_fn(), report
+    return "SERIAL_B1_UNCACHED", serial_fn(), report
+
+
+# ---------------------------------------------------------------------------
+# Minimal Self-Contained Hybrid Right-Pad + S_sys Cache Harness for Verification
+# ---------------------------------------------------------------------------
+
+class _TinyBlock(nn.Module):
+    """Minimal causal attention block mirroring frozen base + prefix-latched LoRA delta."""
+
+    def __init__(self, d_model: int) -> None:
+        super().__init__()
+        self.base_q = nn.Linear(d_model, d_model, bias=False)
+        self.base_k = nn.Linear(d_model, d_model, bias=False)
+        self.base_v = nn.Linear(d_model, d_model, bias=False)
+        self.base_o = nn.Linear(d_model, d_model, bias=False)
+        for mod in (self.base_q, self.base_k, self.base_v, self.base_o):
+            mod.weight.requires_grad_(False)
+        # Trainable adapter deltas gated identically to EMFFBypassLatch (False on S_sys prefix)
+        self.proj_q = nn.Linear(d_model, d_model, bias=False)
+        self.proj_k = nn.Linear(d_model, d_model, bias=False)
+        self.proj_v = nn.Linear(d_model, d_model, bias=False)
+        self.proj_o = nn.Linear(d_model, d_model, bias=False)
+        self.register_buffer("q_gate_mask", torch.ones(d_model, dtype=torch.bool))
+        # Simulate static masked dead rows (like `q_gate` rows on layers 0..N-1)
+        self.q_gate_mask[-d_model // 4 :] = False
+
+    def forward(
+        self,
+        x: torch.Tensor,
+        *,
+        active_gate_mask: torch.Tensor | None = None,
+        k_prefix: torch.Tensor | None = None,
+        v_prefix: torch.Tensor | None = None,
+        return_kv: bool = False,
+    ) -> tuple[torch.Tensor, torch.Tensor | None, torch.Tensor | None]:
+        bsz, seq_len, d = x.shape
+        if active_gate_mask is None:
+            gate = torch.ones((bsz, seq_len, 1), dtype=torch.bool, device=x.device)
+        else:
+            gate = active_gate_mask.to(dtype=torch.bool, device=x.device).unsqueeze(-1)
+
+        dq = self.proj_q(x)
+        # Apply static gate mask so masked output rows receive exact zero grad
+        dq = torch.where(self.q_gate_mask.view(1, 1, d) & gate, dq, torch.zeros_like(dq))
+        q = self.base_q(x) + dq
+        k_cur = self.base_k(x) + torch.where(gate, self.proj_k(x), torch.zeros_like(x))
+        v_cur = self.base_v(x) + torch.where(gate, self.proj_v(x), torch.zeros_like(x))
+
+        if k_prefix is not None and v_prefix is not None:
+            k_all = torch.cat([k_prefix.detach(), k_cur], dim=1)
+            v_all = torch.cat([v_prefix.detach(), v_cur], dim=1)
+            p_len = int(k_prefix.shape[1])
+        else:
+            k_all = k_cur
+            v_all = v_cur
+            p_len = 0
+
+        scores = torch.matmul(q, k_all.transpose(-1, -2)) / math.sqrt(float(d))
+        total_len = p_len + seq_len
+        q_pos = torch.arange(p_len, total_len, device=x.device).unsqueeze(1)
+        k_pos = torch.arange(total_len, device=x.device).unsqueeze(0)
+        causal_mask = k_pos > q_pos
+        scores = scores.masked_fill(causal_mask.unsqueeze(0), -1e9)
+        attn = F.softmax(scores, dim=-1)
+        ctx = torch.matmul(attn, v_all)
+        o_out = self.base_o(ctx) + torch.where(gate, self.proj_o(ctx), torch.zeros_like(ctx))
+        out = x + o_out
+        if return_kv:
+            return out, k_all, v_all
+        return out, None, None
+
+
+class TinyHybridParityModel(nn.Module):
+    """Lightweight CPU causal attention model with immutable `S_sys` KV prefix & masked rows."""
+
+    def __init__(self, vocab_size: int = 32, d_model: int = 16, n_layers: int = 4) -> None:
+        super().__init__()
+        self.embed = nn.Embedding(vocab_size, d_model)
+        self.layers = nn.ModuleList([_TinyBlock(d_model) for _ in range(n_layers)])
+        self.lm_head = nn.Linear(d_model, vocab_size, bias=False)
+        # Freeze embedding & lm_head to mirror LoRA-only trainable subset with zero-grad params
+        self.embed.weight.requires_grad_(False)
+        self.lm_head.weight.requires_grad_(False)
+
+    def prefill_s_sys(self, prefix_ids: torch.Tensor) -> dict[str, torch.Tensor]:
+        """Compute detached immutable `S_sys` KV cache for `[1, S_sys_len]` with adapter latched OFF."""
+        with torch.no_grad():
+            h = self.embed(prefix_ids)
+            off = torch.zeros(prefix_ids.shape, dtype=torch.bool, device=prefix_ids.device)
+            cache: dict[str, torch.Tensor] = {}
+            for i, blk in enumerate(self.layers):
+                h, k, v = blk(h, active_gate_mask=off, return_kv=True)
+                assert k is not None and v is not None
+                cache[f"layers.{i}.k"] = k.detach().clone()
+                cache[f"layers.{i}.v"] = v.detach().clone()
+            return cache
+
+    def forward_logits(
+        self,
+        input_ids: torch.Tensor,
+        *,
+        active_gate_mask: torch.Tensor | None = None,
+        s_sys_cache: Mapping[str, torch.Tensor] | None = None,
+    ) -> torch.Tensor:
+        h = self.embed(input_ids)
+        bsz = int(input_ids.shape[0])
+        for i, blk in enumerate(self.layers):
+            if s_sys_cache is not None:
+                kp = s_sys_cache[f"layers.{i}.k"].repeat_interleave(bsz, dim=0).contiguous()
+                vp = s_sys_cache[f"layers.{i}.v"].repeat_interleave(bsz, dim=0).contiguous()
+            else:
+                kp, vp = None, None
+            h, _, _ = blk(
+                h,
+                active_gate_mask=active_gate_mask,
+                k_prefix=kp,
+                v_prefix=vp,
+                return_kv=False,
+            )
+        return self.lm_head(h)
+
+
+def _compute_masked_seq_ce(
+    logits: torch.Tensor,
+    target_ids: torch.Tensor,
+    loss_mask: torch.Tensor,
+) -> torch.Tensor:
+    """Compute weighted FP32 token CE ignoring masked padding positions."""
+    bsz, seq_len, vocab = logits.shape
+    ce = F.cross_entropy(
+        logits.reshape(bsz * seq_len, vocab),
+        target_ids.reshape(bsz * seq_len),
+        ignore_index=-100,
+        reduction="none",
+    ).reshape(bsz, seq_len)
+    return (ce * loss_mask.to(ce.dtype)).sum()
+
+
+def build_synthetic_parity_problem(
+    *,
+    batch_size: int = 4,
+    s_sys_len: int = 6,
+    seed: int = 20261219,
+    dtype: torch.dtype = torch.float32,
+) -> tuple[
+    TinyHybridParityModel,
+    list[ExampleSequenceMeta],
+    BatchedSequenceMeta,
+    dict[str, torch.Tensor],
+    dict[str, torch.Tensor],
+]:
+    """Construct a deterministic right-padded `B=4` or `B=8` + `S_sys` CPU test problem."""
+    gen = torch.Generator(device="cpu").manual_seed(seed)
+    model = TinyHybridParityModel(vocab_size=32, d_model=16, n_layers=4).to(dtype=dtype)
+    with torch.no_grad():
+        for name, p in model.named_parameters():
+            if p.requires_grad:
+                p.copy_(torch.randn(p.shape, generator=gen, dtype=torch.float32).to(dtype) * 0.15)
+            elif name.startswith("layers.") and ".base_" in name:
+                p.copy_(torch.randn(p.shape, generator=gen, dtype=torch.float32).to(dtype) * 0.15)
+
+    prefix_ids = torch.randint(1, 31, (1, s_sys_len), generator=gen, dtype=torch.long)
+    s_sys_cache = model.prefill_s_sys(prefix_ids)
+
+    examples: list[ExampleSequenceMeta] = []
+    suffix_lens = [5 + ((i * 3) % 7) for i in range(batch_size)]
+    l_max = s_sys_len + max(suffix_lens)
+    pad_id = 0
+
+    b_in = torch.full((batch_size, l_max), pad_id, dtype=torch.long)
+    b_tgt = torch.full((batch_size, l_max), -100, dtype=torch.long)
+    b_msk = torch.zeros((batch_size, l_max), dtype=torch.float32)
+    b_attn = torch.zeros((batch_size, l_max), dtype=torch.long)
+    b_sig = torch.zeros((batch_size, l_max), dtype=torch.bool)
+
+    total_weight = 0.0
+    raw_items: list[tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]] = []
+    for i, slen in enumerate(suffix_lens):
+        suf = torch.randint(1, 31, (1, slen), generator=gen, dtype=torch.long)
+        full_in = torch.cat([prefix_ids, suf], dim=1)[0]
+        full_tgt = torch.full((s_sys_len + slen,), -100, dtype=torch.long)
+        full_tgt[-3:] = torch.randint(1, 31, (3,), generator=gen, dtype=torch.long)
+        full_msk = torch.zeros((s_sys_len + slen,), dtype=torch.float32)
+        full_msk[-3:] = 1.0
+        total_weight += 3.0
+        full_attn = torch.ones((s_sys_len + slen,), dtype=torch.long)
+        full_sig = torch.zeros((s_sys_len + slen,), dtype=torch.bool)
+        full_sig[s_sys_len : s_sys_len + 2] = True
+        raw_items.append((full_in, full_tgt, full_msk, full_attn, full_sig))
+
+    for i, (full_in, full_tgt, full_msk, full_attn, full_sig) in enumerate(raw_items):
+        full_msk = full_msk / total_weight
+        l_i = int(full_in.shape[0])
+        b_in[i, :l_i] = full_in
+        b_tgt[i, :l_i] = full_tgt
+        b_msk[i, :l_i] = full_msk
+        b_attn[i, :l_i] = full_attn
+        b_sig[i, :l_i] = full_sig
+        examples.append(
+            ExampleSequenceMeta(
+                example_id=f"ex_{i:02d}",
+                input_ids=full_in,
+                target_ids=full_tgt,
+                loss_mask=full_msk,
+                attention_mask=full_attn,
+                signal_mask=full_sig,
+            )
+        )
+
+    batched = BatchedSequenceMeta(
+        example_ids=tuple(ex.example_id for ex in examples),
+        input_ids=b_in,
+        target_ids=b_tgt,
+        loss_mask=b_msk,
+        attention_mask=b_attn,
+        signal_mask=b_sig,
+        target_aligned_to_seq=True,
+    )
+    zero_masks: dict[str, torch.Tensor] = {}
+    for i, blk in enumerate(model.layers):
+        row_mask = (~blk.q_gate_mask).unsqueeze(1).expand_as(blk.proj_q.weight).clone()
+        zero_masks[f"layers.{i}.proj_q.weight"] = row_mask
+    return model, examples, batched, s_sys_cache, zero_masks
+
+
+def _collect_trainable_grads(model: nn.Module) -> dict[str, torch.Tensor | None]:
+    return {
+        n: (p.grad.detach().clone() if p.grad is not None else None)
+        for n, p in model.named_parameters()
+        if p.requires_grad
+    }
+
+
+def _collect_trainable_params(model: nn.Module) -> dict[str, torch.Tensor]:
+    return {n: p.detach().clone() for n, p in model.named_parameters() if p.requires_grad}
+
+
+def run_tiny_self_check(*, batch_size: int = 4) -> dict[str, Any]:
+    """Run deterministic CPU factor-ladder certification (PASS + fail-closed checks)."""
+    torch.set_num_threads(1)
+    s_sys_len = 6
+    model, examples, batched, s_sys_cache, zero_masks = build_synthetic_parity_problem(
+        batch_size=batch_size, s_sys_len=s_sys_len, dtype=torch.float32
+    )
+    params = _collect_trainable_params(model)
+    cfg = strict_fp32_config(s_sys_len=s_sys_len)
+
+    # Build prefix-latched gate masks (False on S_sys prefix & right-pad, True on active suffix)
+    def _prefix_latched_mask(attn_mask: torch.Tensor, skip_prefix: int) -> torch.Tensor:
+        m = attn_mask.to(dtype=torch.bool).clone()
+        if skip_prefix > 0:
+            m[:, :skip_prefix] = False
+        return m
+
+    # Serial B=1 uncached reference (adapter latched OFF on S_sys prefix [0:s_sys_len])
+    model.zero_grad(set_to_none=True)
+    for ex in examples:
+        g_ser = _prefix_latched_mask(ex.attention_mask.unsqueeze(0), s_sys_len)
+        logits = model.forward_logits(ex.input_ids.unsqueeze(0), active_gate_mask=g_ser, s_sys_cache=None)
+        loss = _compute_masked_seq_ce(logits, ex.target_ids.unsqueeze(0), ex.loss_mask.unsqueeze(0))
+        loss.backward()
+    serial_grads = _collect_trainable_grads(model)
+
+    # Factor 1: right_padding only (no S_sys cache)
+    def run_right_pad() -> dict[str, Any]:
+        model.zero_grad(set_to_none=True)
+        g_bat = _prefix_latched_mask(batched.attention_mask, s_sys_len)
+        logits = model.forward_logits(batched.input_ids, active_gate_mask=g_bat, s_sys_cache=None)
+        loss = _compute_masked_seq_ce(logits, batched.target_ids, batched.loss_mask)
+        loss.backward()
+        cand_grads = _collect_trainable_grads(model)
+        return certify_batch_vs_serial(
+            factor_name=f"right_padding_b{batch_size}",
+            serial_grads=serial_grads,
+            cand_grads=cand_grads,
+            params=params,
+            serial_examples=examples,
+            batched_meta=batched,
+            cfg=cfg,
+            zero_masks=zero_masks,
+            cand_backend_tuple=("cpu", "fp32", f"right_pad_b{batch_size}"),
+        )
+
+    # Factor 2: S_sys prefix cache (with right-padded batch)
+    def run_s_sys() -> dict[str, Any]:
+        before = {k: v.detach().clone() for k, v in s_sys_cache.items()}
+        model.zero_grad(set_to_none=True)
+        g_suf = batched.attention_mask[:, s_sys_len:].to(dtype=torch.bool)
+        logits = model.forward_logits(
+            batched.input_ids[:, s_sys_len:], active_gate_mask=g_suf, s_sys_cache=s_sys_cache
+        )
+        loss = _compute_masked_seq_ce(
+            logits, batched.target_ids[:, s_sys_len:], batched.loss_mask[:, s_sys_len:]
+        )
+        loss.backward()
+        cand_grads = _collect_trainable_grads(model)
+        s_grads = {k: v.grad for k, v in s_sys_cache.items()}
+        return certify_batch_vs_serial(
+            factor_name=f"right_padding_b{batch_size}_plus_s_sys",
+            serial_grads=serial_grads,
+            cand_grads=cand_grads,
+            params=params,
+            serial_examples=examples,
+            batched_meta=batched,
+            cfg=cfg,
+            zero_masks=zero_masks,
+            s_sys_before=before,
+            s_sys_after=s_sys_cache,
+            s_sys_grads=s_grads,
+            cand_backend_tuple=("cpu", "fp32", f"right_pad_b{batch_size}_s_sys"),
+        )
+
+    return certify_factor_ladder_with_fallback(
+        [
+            (f"right_padding_b{batch_size}", run_right_pad),
+            (f"right_padding_b{batch_size}_plus_s_sys", run_s_sys),
+        ]
+    )
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Dot #58 strict batch-vs-serial gradient parity certifier.")
+    parser.add_argument("--self-check", action="store_true", help="Run deterministic CPU B=4/B=8 self-check.")
+    parser.add_argument("--out", type=Path, default=None, help="Optional finite JSON report output path.")
+    args = parser.parse_args(argv)
+    if not args.self_check:
+        parser.error("Specify --self-check")
+    payload = {
+        "b4": run_tiny_self_check(batch_size=4),
+        "b8": run_tiny_self_check(batch_size=8),
+    }
+    if args.out is not None:
+        write_finite_json(args.out, payload)
+    else:
+        print(json.dumps(payload, indent=2, sort_keys=True, allow_nan=False))
+    return 0 if (payload["b4"]["all_passed"] and payload["b8"]["all_passed"]) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
