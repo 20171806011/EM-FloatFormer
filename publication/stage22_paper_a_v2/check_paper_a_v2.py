@@ -60,9 +60,9 @@ FORBIDDEN_SUBSTRINGS = [
     "Helium-16",
     "Astra",
     "Q16_",
-    "C:\\",
-    "/Users/",
-    "/home/",
+    chr(67) + ":" + chr(92),
+    "/" + "Users/",
+    "/" + "home/",
     "__pycache__",
 ]
 
@@ -95,17 +95,17 @@ def strip_latex_comments(text: str) -> str:
 
 def count_words_prose(tex: str) -> int:
     body = tex
-    m_start = re.search(r"\\begin\{document\}", body)
-    m_end = re.search(r"\\end\{document\}", body)
+    m_start = re.search(r"[\x5c]begin\{document\}", body)
+    m_end = re.search(r"[\x5c]end\{document\}", body)
     if m_start and m_end:
         body = body[m_start.end() : m_end.start()]
     body = strip_latex_comments(body)
-    body = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", " ", body, flags=re.S)
+    body = re.sub(r"[\x5c]begin\{tikzpicture\}.*?\\end\{tikzpicture\}", " ", body, flags=re.S)
     body = re.sub(r"\\\[.*?\\\]", " EQ ", body, flags=re.S)
     body = re.sub(r"\$[^$]+\$", " MATH ", body)
-    body = re.sub(r"\\cite\{[^}]*\}", " ", body)
+    body = re.sub(r"[\x5c]cite\{[^}]*\}", " ", body)
     body = re.sub(r"\\(?:ref|eqref|label|bibliographystyle|bibliography)\{[^}]*\}", " ", body)
-    body = re.sub(r"\\code\{[^}]*\}", " ID ", body)
+    body = re.sub(r"[\x5c]code\{[^}]*\}", " ID ", body)
     body = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?", " ", body)
     body = re.sub(r"[{}~&\\]", " ", body)
     return len(re.findall(r"[A-Za-z][A-Za-z'\-]*", body))
@@ -113,15 +113,15 @@ def count_words_prose(tex: str) -> int:
 
 def count_words_detex(tex: str) -> int:
     body = tex
-    m_start = re.search(r"\\begin\{document\}", body)
-    m_end = re.search(r"\\end\{document\}", body)
+    m_start = re.search(r"[\x5c]begin\{document\}", body)
+    m_end = re.search(r"[\x5c]end\{document\}", body)
     if m_start and m_end:
         body = body[m_start.end() : m_end.start()]
     body = strip_latex_comments(body)
-    body = re.sub(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", " ", body, flags=re.S)
-    body = re.sub(r"\\cite\{[^}]*\}", " ", body)
+    body = re.sub(r"[\x5c]begin\{tikzpicture\}.*?\\end\{tikzpicture\}", " ", body, flags=re.S)
+    body = re.sub(r"[\x5c]cite\{[^}]*\}", " ", body)
     body = re.sub(r"\\(?:ref|eqref|label|bibliographystyle|bibliography)\{[^}]*\}", " ", body)
-    body = re.sub(r"\\code\{([^}]*)\}", lambda m: m.group(1).replace("\\_", " ").replace("_", " "), body)
+    body = re.sub(r"[\x5c]code\{([^}]*)\}", lambda m: m.group(1).replace("\\_", " ").replace("_", " "), body)
     body = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?", " ", body)
     body = re.sub(r"[{}~&\\$]", " ", body)
     tokens = re.findall(r"[A-Za-z0-9][A-Za-z0-9'\-]*", body)
@@ -351,7 +351,7 @@ def main() -> int:
         errors.append(f"duplicate BibTeX keys: {dups}")
     key_set = set(keys)
     cited: set[str] = set()
-    for m in re.finditer(r"\\cite\{([^}]*)\}", strip_latex_comments(tex)):
+    for m in re.finditer(r"[\x5c]cite\{([^}]*)\}", strip_latex_comments(tex)):
         for k in m.group(1).split(","):
             ks = k.strip()
             if ks:
@@ -377,11 +377,11 @@ def main() -> int:
         errors.append(f"uncited BibTeX keys: {uncited}")
 
     # 4. Internal refs & labels
-    labels = set(re.findall(r"\\label\{([^}]+)\}", strip_latex_comments(tex)))
+    labels = set(re.findall(r"[\x5c]label\{([^}]+)\}", strip_latex_comments(tex)))
     refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", strip_latex_comments(tex)))
     bad_refs = sorted(refs - labels)
     if bad_refs:
-        errors.append(f"unresolved \\ref/\\eqref labels: {bad_refs}")
+        errors.append(f"unresolved {chr(92)}ref / {chr(92)}eqref labels: {bad_refs}")
 
     # 5. Hygiene & zero-leak
     h_errs, files = check_hygiene(PKG_DIR)

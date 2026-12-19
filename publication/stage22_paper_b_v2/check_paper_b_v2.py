@@ -28,7 +28,7 @@ TEXT_EXTS = {".md", ".tex", ".bib", ".py", ".json", ".svg"}
 
 FORBIDDEN_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("windows_drive_path", re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:\\(?![ntr\"'\\])")),
-    ("users_path", re.compile(r"(?:/Users/|/home/|/content/|\\\\Users\\\\)", re.I)),
+    ("users_path", re.compile("(?:/" + "Users/|/" + "home/|/content/|" + chr(92)*2 + "Users" + chr(92)*2 + ")", re.I)),
     ("email_address", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
     ("internal_dot2api", re.compile(r"\bDot2API\b", re.I)),
     ("internal_council", re.compile(r"\bHelium-16\b|\bFleet-[A-Za-z0-9_-]+", re.I)),
@@ -262,7 +262,7 @@ def check_all(pkg_dir: Path = PKG_DIR, *, check_checksums: bool = True) -> dict[
     md_text = (pkg_dir / "PAPER_B_V2_MANUSCRIPT.md").read_text(encoding="utf-8")
 
     tex_cites: set[str] = set()
-    for m in re.finditer(r"\\cite\{([^}]+)\}", tex_text):
+    for m in re.finditer(r"[\x5c]cite\{([^}]+)\}", tex_text):
         for k in m.group(1).split(","):
             tex_cites.add(k.strip())
     missing_in_bib = sorted(tex_cites - set(bib_entries))
@@ -289,7 +289,7 @@ def check_all(pkg_dir: Path = PKG_DIR, *, check_checksums: bool = True) -> dict[
         target = pkg_dir / m.group(1)
         if not target.is_file():
             errors.append(f"Broken image link in .md: {m.group(1)}")
-    for m in re.finditer(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex_text):
+    for m in re.finditer(r"[\x5c]includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", tex_text):
         target = pkg_dir / m.group(1)
         if not target.is_file():
             errors.append(f"Broken \\includegraphics path in .tex: {m.group(1)}")

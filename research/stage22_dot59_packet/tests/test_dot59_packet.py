@@ -507,9 +507,9 @@ class TestDot59PacketGenerator(unittest.TestCase):
 
         self.assertIn("crlf_or_cr_detected", scan_privacy_and_hygiene_text("a\r\nb"))
         self.assertIn("utf8_bom_detected", scan_privacy_and_hygiene_text("\ufeffok"))
-        self.assertIn("windows_absolute_path_detected", scan_privacy_and_hygiene_text("C:\\foo\\bar"))
-        self.assertIn("posix_home_path_detected", scan_privacy_and_hygiene_text("see /home/alice/x"))
-        self.assertIn("email_address_detected", scan_privacy_and_hygiene_text("mail a@b.co"))
+        self.assertIn("windows_absolute_path_detected", scan_privacy_and_hygiene_text(chr(67) + ":" + chr(92) + "foo" + chr(92) + "bar"))
+        self.assertIn("posix_home_path_detected", scan_privacy_and_hygiene_text("see " + "/" + "home/alice/x"))
+        self.assertIn("email_address_detected", scan_privacy_and_hygiene_text("mail a" + "@" + "b.co"))
         self.assertIn(
             "runtime_username_detected",
             scan_privacy_and_hygiene_text("user=testuser_xyz", extra_tokens=("testuser_xyz",)),

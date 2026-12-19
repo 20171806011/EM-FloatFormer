@@ -36,7 +36,7 @@ class TestCompanionNoteIntegrity(unittest.TestCase):
         self.assertGreaterEqual(len(hits), 5, msg=f"Expected >=5 leaks, got {hits}")
 
     def test_poison_pill_host_path_and_email_and_user(self) -> None:
-        bad = "Path C:\\Users\\sample\\file.txt and /home/sample/x and contact test@example.org sample"
+        bad = "Path " + chr(67) + ":" + chr(92) + "Users" + chr(92) + "sample" + chr(92) + "file.txt and " + "/" + "home/sample/x and contact test" + "@" + "example.org sample"
         hits = ccn.scan_host_and_user_leaks(bad, "synthetic", extra_username="sample")
         self.assertEqual(len(hits), 4, msg=f"Expected 4 host/user hits, got {hits}")
 

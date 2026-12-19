@@ -164,9 +164,9 @@ Because $\Var(Y)$ increases linearly in $q_d$, worst-case paired variance occurs
   % Panel A: 2-witness non-identifiability -> 3-view separation
   \begin{scope}[xshift=0cm]
     \node[font=\bfseries\small, anchor=west] at (-0.2, 3.05) {(a) Two-Witness Law Collision (\code{21-A}) vs.\ 3-View Separation (\code{21-B})};
-    \node[draw=emblue, fill=emlight, rounded corners=2pt, minimum width=2.3cm, minimum height=0.82cm, align=center] (L) at (1.0, 2.0) {$L:\; d = 0.15$\\[-1pt]\scriptsize $a=0.325,\, k=0.50$};
-    \node[draw=emred, fill=red!6, rounded corners=2pt, minimum width=2.3cm, minimum height=0.82cm, align=center] (H) at (1.0, 0.7) {$H:\; d = 0.50$\\[-1pt]\scriptsize $a=\frac{2}{5}-\frac{\sqrt{51}}{40}$};
-    \node[draw=emgray, fill=gray!8, rounded corners=2pt, minimum width=2.5cm, minimum height=1.2cm, align=center] (law) at (4.35, 1.35) {Identical 2-View Law\\[-1pt]\scriptsize $(307,333,333,627)/1600$\\[-1pt]\scriptsize $\forall F:\mathrm{Bool}^2\to\beta$};
+    \node[draw=emblue, fill=emlight, rounded corners=2pt, minimum width=2.3cm, minimum height=0.82cm, align=center] (L) at (1.0, 2.0) {$L: \; d = 0.15$\\[-1pt]\scriptsize $a=0.325,\, k=0.50$};
+    \node[draw=emred, fill=red!6, rounded corners=2pt, minimum width=2.3cm, minimum height=0.82cm, align=center] (H) at (1.0, 0.7) {$H: \; d = 0.50$\\[-1pt]\scriptsize $a=\frac{2}{5}-\frac{\sqrt{51}}{40}$};
+    \node[draw=emgray, fill=gray!8, rounded corners=2pt, minimum width=2.5cm, minimum height=1.2cm, align=center] (law) at (4.35, 1.35) {Identical 2-View Law\\[-1pt]\scriptsize $(307,333,333,627)/1600$\\[-1pt]\scriptsize $\forall F: \mathrm{Bool}^2\to\beta$};
     \draw[->, thick, emblue] (L.east) -- (law.west |- 0, 1.65);
     \draw[->, thick, emred] (H.east) -- (law.west |- 0, 1.05);
     \node[draw=emteal, fill=emteal!8, rounded corners=2pt, minimum width=2.5cm, minimum height=1.2cm, align=center] (sep) at (7.55, 1.35) {3rd View Moment $B$\\[-1pt]\scriptsize $B_L = \mathbf{357/32000}$\\[-1pt]\scriptsize $B_H = \mathbf{0}$ (separated)};

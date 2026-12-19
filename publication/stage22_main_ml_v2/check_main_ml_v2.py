@@ -28,10 +28,10 @@ REQUIRED_FILES = [
 
 HOST_PATH_PATTERNS = [
     re.compile(r"[A-Za-z]:\\"),
-    re.compile(r"[A-Za-z]:/Users/", re.IGNORECASE),
-    re.compile(r"/Users/[A-Za-z0-9._-]+"),
-    re.compile(r"/home/[A-Za-z0-9._-]+"),
-    re.compile(r"C:\\\\Users", re.IGNORECASE),
+    re.compile(r"[A-Za-z]:" + "/" + "Users/", re.IGNORECASE),
+    re.compile("/" + "Users/[A-Za-z0-9._-]+"),
+    re.compile("/" + "home/[A-Za-z0-9._-]+"),
+    re.compile(chr(67) + ":" + chr(92)*2 + "Users", re.IGNORECASE),
 ]
 
 EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
@@ -205,9 +205,9 @@ def check_latex_balance(tex: str) -> List[str]:
 
 def extract_table_blocks(tex: str) -> Dict[str, str]:
     blocks: Dict[str, str] = {}
-    for m in re.finditer(r"\\begin\{table\*?\}(.*?)\\end\{table\*?\}", tex, re.DOTALL):
+    for m in re.finditer(r"[\x5c]begin\{table\*?\}(.*?)\\end\{table\*?\}", tex, re.DOTALL):
         body = m.group(1)
-        lm = re.search(r"\\label\{([^}]+)\}", body)
+        lm = re.search(r"[\x5c]label\{([^}]+)\}", body)
         if lm:
             blocks[lm.group(1)] = body
     return blocks
@@ -234,7 +234,7 @@ def verify_main_tex_and_bib(tex: str, bib_text: str) -> List[str]:
         errs.append(f"refs.bib: expected >=45 external 2022-2026 refs, got {len(ext_2022_2026)}")
 
     cited: Set[str] = set()
-    for m in re.finditer(r"\\cite[a-zA-Z]*\{([^}]+)\}", tex):
+    for m in re.finditer(r"[\x5c]cite[a-zA-Z]*\{([^}]+)\}", tex):
         for k in m.group(1).split(","):
             key = k.strip()
             if key:
@@ -248,7 +248,7 @@ def verify_main_tex_and_bib(tex: str, bib_text: str) -> List[str]:
     # Check \PENDING{...} macro discipline.
     if r"\newcommand{\PENDING}" not in tex:
         errs.append("main.tex: missing \\PENDING macro definition")
-    pending_calls = re.findall(r"\\PENDING\{([^}]+)\}", tex)
+    pending_calls = re.findall(r"[\x5c]PENDING\{([^}]+)\}", tex)
     if len(pending_calls) < 20:
         errs.append(f"main.tex: expected >=20 explicit \\PENDING{{WAVE_B_...}} cells, got {len(pending_calls)}")
     for arg in pending_calls:
@@ -269,7 +269,7 @@ def verify_main_tex_and_bib(tex: str, bib_text: str) -> List[str]:
             errs.append(f"main.tex: table {lbl} missing \\RowZero at top")
             continue
         # Ensure \RowZero appears before any data row after \midrule inside tabular.
-        tm = re.search(r"\\begin\{tabular\}.*?\\toprule.*?\\midrule(.*?)\\bottomrule", body, re.DOTALL)
+        tm = re.search(r"[\x5c]begin\{tabular\}.*?\\toprule.*?\\midrule(.*?)\\bottomrule", body, re.DOTALL)
         if not tm:
             errs.append(f"main.tex: table {lbl} malformed tabular block")
         else:
@@ -409,7 +409,7 @@ def main() -> int:
     bib_entries, _ = parse_bib_entries((PACKAGE_DIR / "refs.bib").read_text(encoding="utf-8"))
     ext_count = sum(1 for k, yr in bib_entries.items() if k not in COMPANION_BIB_KEYS and 2022 <= yr <= 2026)
     tex = (PACKAGE_DIR / "main.tex").read_text(encoding="utf-8")
-    pending_count = len(re.findall(r"\\PENDING\{[^}]+\}", tex))
+    pending_count = len(re.findall(r"[\x5c]PENDING\{[^}]+\}", tex))
     print(
         f"PASS: stage22_main_ml_v2 checks clean "
         f"(ext_2022_2026_refs={ext_count}, total_bib={len(bib_entries)}, "

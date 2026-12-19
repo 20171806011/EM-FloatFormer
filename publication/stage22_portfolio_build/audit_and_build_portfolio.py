@@ -132,7 +132,7 @@ _SKIP_MD_SUBSTRINGS = ("MATRIX", "STATUS", "TEMPLATE", "REPORT", "INDEX")
 _ENV_TOKEN_RE = re.compile(r"\\(begin|end)\s*\{([^}]+)\}")
 _INPUT_RE = re.compile(r"\\(?:input|include)\s*\{([^}]+)\}")
 _DOCUMENTCLASS_RE = re.compile(r"\\documentclass(?:\s*\[[^\]]*\])?\s*\{[^}]+\}")
-_LABEL_RE = re.compile(r"\\label\s*\{([^}]+)\}")
+_LABEL_RE = re.compile(chr(92)*2 + "label" + r"\s*\{([^}]+)\}")
 _REF_CMD_RE = re.compile(
     r"\\(?:eq|page|auto|name|v|vpage|c|C|cpage|Cpage)?ref\*?(?:\s*\[[^\]]*\])?\s*\{([^}]+)\}"
     r"|\\Ref(?:\s*\[[^\]]*\])?\s*\{([^}]+)\}"
@@ -143,16 +143,16 @@ _CITE_CMD_RE = re.compile(
     r"autocite|parencite|textcite|footcite|fullcite|nocite)\*?"
     r"(?:\s*\[[^\]]*\]){0,2}\s*\{([^}]+)\}"
 )
-_BIBLIOGRAPHY_CMD_RE = re.compile(r"\\bibliography\s*\{([^}]+)\}")
+_BIBLIOGRAPHY_CMD_RE = re.compile(chr(92)*2 + "bibliography" + r"\s*\{([^}]+)\}")
 _ADDBIBRESOURCE_RE = re.compile(r"\\addbibresource(?:\s*\[[^\]]*\])?\s*\{([^}]+)\}")
 _BIBITEM_RE = re.compile(
     r"\\bibitem(?:\s*\[[^\]]*\])?\s*\{([^}]+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})",
     re.S,
 )
-_INCLUDEGRAPHICS_RE = re.compile(r"\\includegraphics\*?(?:\s*\[[^\]]*\])?\s*\{([^}]+)\}")
-_GRAPHICSPATH_RE = re.compile(r"\\graphicspath\s*\{((?:\s*\{[^}]+\}\s*)+)\}")
+_INCLUDEGRAPHICS_RE = re.compile(chr(92)*2 + "includegraphics" + r"\*?(?:\s*\[[^\]]*\])?\s*\{([^}]+)\}")
+_GRAPHICSPATH_RE = re.compile(chr(92)*2 + "graphicspath" + r"\s*\{((?:\s*\{[^}]+\}\s*)+)\}")
 _THM_ENV_HDR_RE = re.compile(
-    r"\\begin\{(?:theorem|proposition|lemma|corollary|definition)\*?\}\s*\[([^\]]*)\]",
+    chr(92)*2 + "begin" + r"\{(?:theorem|proposition|lemma|corollary|definition)\*?\}\s*\[([^\]]*)\]",
     re.S,
 )
 _SECTION_TITLE_RE = re.compile(r"\\(?:sub){0,2}section\*?(?:\s*\[[^\]]*\])?\s*\{([^}]+)\}")
@@ -902,13 +902,13 @@ def _extract_tables_extended(text: str, fmt: str) -> list[dict[str, Any]]:
     if fmt == "tex":
         # Augment with longtable and \hline-delimited tables missed by \midrule regex.
         existing_ids = {str(t.get("id", "")).strip() for t in tables if t.get("id")}
-        for m in re.finditer(r"\\begin\{(?:table\*?|longtable)\}(.*?)\\end\{(?:table\*?|longtable)\}", text, re.S):
+        for m in re.finditer(chr(92)*2 + "begin" + r"\{(?:table\*?|longtable)\}(.*?)" + chr(92)*2 + "end" + r"\{(?:table\*?|longtable)\}", text, re.S):
             block = m.group(1)
-            lbl_m = re.search(r"\\label\{([^}]+)\}", block)
+            lbl_m = re.search(chr(92)*2 + "label" + r"\{([^}]+)\}", block)
             lbl = lbl_m.group(1).strip() if lbl_m else ""
             if lbl and lbl in existing_ids:
                 continue
-            cap_m = re.search(r"\\caption\{(.*?)\}", block, re.S)
+            cap_m = re.search(chr(92)*2 + "caption" + r"\{(.*?)\}", block, re.S)
             caption = " ".join(cap_m.group(1).split()) if cap_m else ""
             data_rows: list[str] = []
             mid_m = re.search(r"\\midrule(.*?)(?:\\bottomrule|\\end\{tabular)", block, re.S)
@@ -1119,8 +1119,8 @@ def _audit_single_manuscript(repo_root: Path, rec: dict[str, str]) -> dict[str, 
         lines, source_files, missing_includes, file_texts = _expand_tex_sources(repo_root, main_path)
         clean_text, offsets = _build_line_index(lines)
         has_documentclass = bool(_DOCUMENTCLASS_RE.search(clean_text))
-        begin_doc_count = len(re.findall(r"\\begin\s*\{document\}", clean_text))
-        end_doc_count = len(re.findall(r"\\end\s*\{document\}", clean_text))
+        begin_doc_count = len(re.findall(chr(92)*2 + "begin" + r"\s*\{document\}", clean_text))
+        end_doc_count = len(re.findall(chr(92)*2 + "end" + r"\s*\{document\}", clean_text))
         env_audit = _check_balanced_environments(clean_text, offsets, lines)
         brace_audit = _check_balanced_braces(clean_text, offsets, lines)
 

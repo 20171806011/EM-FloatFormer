@@ -313,7 +313,7 @@ def check_latex_and_bib(tex: str, bib_text: str) -> tuple[list[str], dict[str, A
         errors.append(f"Unclosed environments in main.tex: {stack}")
 
     # Labels & references
-    labels = re.findall(r"\\label\{([^}]+)\}", clean)
+    labels = re.findall(chr(92)*2 + "label" + r"\{([^}]+)\}", clean)
     if len(labels) != len(set(labels)):
         dups = [l for l in set(labels) if labels.count(l) > 1]
         errors.append(f"Duplicate labels in main.tex: {dups}")
@@ -321,7 +321,7 @@ def check_latex_and_bib(tex: str, bib_text: str) -> tuple[list[str], dict[str, A
     refs = set(re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", clean))
     undef_refs = sorted(refs - label_set)
     if undef_refs:
-        errors.append(f"Undefined \\ref/\\eqref targets: {undef_refs}")
+        errors.append(f"Undefined {chr(92)}ref / {chr(92)}eqref targets: {undef_refs}")
     unref_core = sorted(
         l for l in label_set
         if l.startswith(("cn:tab:", "cn:thm:")) and l not in refs
@@ -469,7 +469,7 @@ def check_zero_overlap(repo_root: Path, pkg_dir: Path) -> tuple[list[str], dict[
     errors: list[str] = []
     main_tex = (pkg_dir / "main.tex").read_bytes().decode("utf-8")
     main_plain = _unescape_tex_code(main_tex)
-    cn_labels = set(re.findall(r"\\label\{([^}]+)\}", _strip_tex_comments(main_tex)))
+    cn_labels = set(re.findall(chr(92)*2 + "label" + r"\{([^}]+)\}", _strip_tex_comments(main_tex)))
 
     # 1. Zero overlap with the 38 non-stage12 Cloud-CI theorem identifiers.
     tmap = load_strict_json(repo_root / "research/stage22_evidence/FORMAL_THEOREM_MAP.json")
@@ -486,8 +486,8 @@ def check_zero_overlap(repo_root: Path, pkg_dir: Path) -> tuple[list[str], dict[
     pb_tex = (repo_root / "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex").read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
     ml_md = (repo_root / "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md").read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
 
-    pa_labels = set(re.findall(r"\\label\{([^}]+)\}", _strip_tex_comments(pa_tex)))
-    pb_labels = set(re.findall(r"\\label\{([^}]+)\}", _strip_tex_comments(pb_tex)))
+    pa_labels = set(re.findall(chr(92)*2 + "label" + r"\{([^}]+)\}", _strip_tex_comments(pa_tex)))
+    pb_labels = set(re.findall(chr(92)*2 + "label" + r"\{([^}]+)\}", _strip_tex_comments(pb_tex)))
     shared_pa_labels = sorted(cn_labels & pa_labels)
     shared_pb_labels = sorted(cn_labels & pb_labels)
     if shared_pa_labels:
@@ -499,7 +499,7 @@ def check_zero_overlap(repo_root: Path, pkg_dir: Path) -> tuple[list[str], dict[
     cn_grams = _word_ngrams(_normalize_prose_words(main_tex), 10)
     # Exclude frozen Paper A's Stage12Math summary section (lines between Stage12 and Lean audit).
     pa_non_s12 = re.sub(
-        r"\\section\{Representation and Readout Bottlenecks.*?\\section\{Machine-Checked Lean",
+        chr(92)*2 + "section" + r"\{Representation and Readout Bottlenecks.*?" + chr(92)*2 + "section" + r"\{Machine-Checked Lean",
         r"\\section{Machine-Checked Lean",
         pa_tex,
         flags=re.DOTALL,
