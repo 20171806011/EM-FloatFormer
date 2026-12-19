@@ -577,6 +577,8 @@ class TestDot59PacketGenerator(unittest.TestCase):
         self.assertIn("LOCAL_PREFLIGHT_ONLY_NOT_SCIENTIFIC_SIGNOFF", md)
         self.assertEqual(pkt["self_check_note"], "LOCAL_PREFLIGHT_ONLY_NOT_SCIENTIFIC_SIGNOFF")
         self.assertTrue(pkt["dot60_blocker_closures"]["all_closed"], msg=pkt["dot60_blocker_closures"])
+        self.assertTrue(pkt["dot61_blocker_closures"]["all_closed"], msg=pkt["dot61_blocker_closures"])
+        self.assertIn("Dot #61 Blocker Closure Preflight", md)
         self.assertEqual(scan_privacy_and_hygiene_text(md), [])
 
         if not closures["F4"]["closed"]:

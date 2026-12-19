@@ -48,6 +48,7 @@ from research.stage20_rcg_rnd.data_s20 import (
     page_sha256,
 )
 from research.stage20_rcg_rnd.lora_cache_s20 import (
+    S20MockTokenizer,
     build_causal_gate_mask,
     load_s20_host_bundle,
     modality_gate_context,
@@ -166,6 +167,7 @@ from research.stage22_phys_1b_v2 import (
 from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
     evaluate_1bt_hol_on_frozen_host_v2,
     run_frozen_host_paired_eval_v2,
+    verify_runtime_bundle_tokenizer_binding,
 )
 from research.stage22_phys_1b_v2.frontend_1bt_v2 import (
     OracleDiagnosticMetadata,
@@ -233,6 +235,10 @@ from . import (
     Q5_DELTA_NI_BLIND64,
     Q5_DELTA_NI_PUB128,
     Q5_EXPECTED_CONTROL_MODES,
+    Q5_PREREGISTERED_LIVE_CTRL_N,
+    Q5_PREREGISTERED_LIVE_FRONTENDS,
+    Q5_PREREGISTERED_LIVE_N_ROOTS,
+    Q5_PREREGISTERED_LIVE_PANELS,
     WAVEB_CLI_STAGE_CHOICES,
     WAVEB_GLUE_SCHEMA_VERSION,
     WAVEB_GLUE_SPEC_ID,
@@ -753,20 +759,31 @@ def _map_q1_mode_to_hol_mode(exec_mode: str) -> str:
 
 
 def _verify_q0_advancement_gate(
-    q0_rec: Mapping[str, Any],
+    q0_rec_or_out_dir: Mapping[str, Any] | Path,
     *,
     mock: bool,
     allow_diagnostic_q0_no_ckpt: bool,
 ) -> tuple[bool, str]:
-    """Enforce Dot #60 Item #1: Q0 diagnostic receipts never advance live runs by default.
+    """Enforce Dot #60/#61 Item #1: Q0 receipts are mandatory in live mode; diagnostic never auto-advances.
 
+    Accepts either a parsed `q0_receipt.json` Mapping or `out_dir` (`Path`).
     Returns `(q0_scientific_ticket_issued, q0_advancement_mode)`.
     """
+    if isinstance(q0_rec_or_out_dir, (str, Path)):
+        q0_rec_path = Path(q0_rec_or_out_dir) / "q0" / "q0_receipt.json"
+        if not q0_rec_path.is_file():
+            if mock:
+                return False, "MOCK_MODE"
+            raise RuntimeError("Q1 live mode blocked: missing q0/q0_receipt.json")
+        q0_rec = read_json(q0_rec_path)
+    else:
+        q0_rec = q0_rec_or_out_dir
+
     verdict = str(q0_rec.get("verdict", ""))
     if mock:
         if q0_rec.get("passed") is not True or verdict.startswith(("FAIL", "BLOCKED")):
             raise RuntimeError(f"Mock Q0 failed closed with verdict={verdict!r}")
-        return False, "MOCK_DIAGNOSTIC_E2E"
+        return False, "MOCK_MODE"
 
     if q0_rec.get("is_mock") is not False:
         raise RuntimeError(f"Live advancement rejected mock Q0 receipt (is_mock={q0_rec.get('is_mock')!r})")
@@ -790,7 +807,7 @@ def _verify_q0_advancement_gate(
         non_advancing_reasons.append(f"verdict={verdict!r}")
 
     if not non_advancing_reasons:
-        return True, "FULL_Q0_SCIENTIFIC_TICKET"
+        return True, "FULL_Q0_ARCHIVED_CKPT_QUALIFIED"
 
     reason_txt = ", ".join(non_advancing_reasons)
     if not allow_diagnostic_q0_no_ckpt:
@@ -1543,9 +1560,40 @@ def run_stage_q1(
     mock: bool = False,
     attempt_build_causal_conv1d: bool = False,
     simulate_q1_parity_failure: bool = False,
+    allow_diagnostic_q0_no_ckpt: bool = False,
 ) -> dict[str, Any]:
     """Execute Q1: M14 parity microbench + REAL loaded-host 6-criterion Q14 cert + serial fallback."""
     _assert_mock_cpu_only(mock=mock, device=device)
+
+    # Dot #61 Item #1: unconditionally enforce persisted Q0 receipt in live mode BEFORE any host load/work!
+    q0_rec_path = out_dir / "q0" / "q0_receipt.json"
+    q0_receipt_verdict: str | None = None
+    if not mock:
+        if not q0_rec_path.is_file():
+            raise RuntimeError("Q1 live mode blocked: missing q0/q0_receipt.json")
+        q0_pers = read_json(q0_rec_path)
+        raw_q0_v = q0_pers.get("verdict")
+        q0_receipt_verdict = str(raw_q0_v) if raw_q0_v is not None else None
+        q0_scientific_ticket_issued, q0_advancement_mode = _verify_q0_advancement_gate(
+            out_dir,
+            mock=False,
+            allow_diagnostic_q0_no_ckpt=allow_diagnostic_q0_no_ckpt,
+        )
+        q0_opt_in_diagnostic_only = bool(q0_advancement_mode == Q0_DIAGNOSTIC_OPT_IN_MODE)
+    else:
+        if q0_rec_path.is_file():
+            q0_pers = read_json(q0_rec_path)
+            raw_q0_v = q0_pers.get("verdict")
+            q0_receipt_verdict = str(raw_q0_v) if raw_q0_v is not None else None
+            _verify_q0_advancement_gate(
+                out_dir,
+                mock=True,
+                allow_diagnostic_q0_no_ckpt=allow_diagnostic_q0_no_ckpt,
+            )
+        q0_scientific_ticket_issued = False
+        q0_advancement_mode = "MOCK_MODE"
+        q0_opt_in_diagnostic_only = False
+
     t0 = time.monotonic()
     q1_dir = out_dir / "q1"
     q1_dir.mkdir(parents=True, exist_ok=True)
@@ -1690,6 +1738,10 @@ def run_stage_q1(
         "per_flow_jump_spike_audit": jump_audit,
         "swiglu_dtype_summary": swiglu_bench["summary_table"],
         "optimization_telemetry": opt_telemetry,
+        "q0_advancement_mode": q0_advancement_mode,
+        "q0_scientific_ticket_issued": bool(q0_scientific_ticket_issued),
+        "q0_opt_in_diagnostic_only": bool(q0_opt_in_diagnostic_only),
+        "q0_receipt_verdict": q0_receipt_verdict,
         "downstream_ticket_issued": bool(passed),
         "verdict": verdict,
         "passed": passed,
@@ -3259,10 +3311,10 @@ def run_stage_q5(
     ckpt_name = ckpt_use.name if ckpt_use is not None else None
     hook = PromptBlindCodecRenderHook(codec_use, target="1B-T", allow_disqualified_negctrl=False)
 
-    eff_n = int(n_roots) if n_roots is not None else (4 if mock else 128)
-    eff_ctrl_n = int(ctrl_n) if ctrl_n is not None else (4 if mock else 128)
-    eval_panels: tuple[Any, ...] = ("B2_NONDEG64", "B2_COMP") if mock else ALL_PANELS_1BT_V2
-    eval_frontends: tuple[Any, ...] = COPRIMARY_FRONTENDS_V2
+    eff_n = int(n_roots) if n_roots is not None else (4 if mock else Q5_PREREGISTERED_LIVE_N_ROOTS)
+    eff_ctrl_n = int(ctrl_n) if ctrl_n is not None else (4 if mock else Q5_PREREGISTERED_LIVE_CTRL_N)
+    eval_panels: tuple[Any, ...] = ("B2_NONDEG64", "B2_COMP") if mock else Q5_PREREGISTERED_LIVE_PANELS
+    eval_frontends: tuple[Any, ...] = Q5_PREREGISTERED_LIVE_FRONTENDS
 
     # Dot #60 Item #2b: Strict Q4-calibration vs Q5-public-confirm disjoint physical-root audit BEFORE paid calls!
     q5_split = STAGE22_1B_V2_Q5_CONFIRM_SPLIT if base_split is None else str(base_split).strip()
@@ -3310,10 +3362,12 @@ def run_stage_q5(
     else:
         q5_scientific_scope = "PUBLIC_CONFIRM_DISJOINT_ROOTS"
 
-    # Record Q0 provenance honestly if q0_receipt.json is present
+    # Record Q0 provenance honestly from q0_receipt.json (or propagated q1_receipt.json fallback)
     q0_scientific_ticket_issued: bool | None = None
     q0_advancement_mode: str | None = None
+    q0_opt_in_diagnostic_only: bool | None = None
     q0_path = out_dir / "q0" / "q0_receipt.json"
+    q1_path = out_dir / "q1" / "q1_receipt.json"
     if q0_path.is_file():
         q0_pers = read_json(q0_path)
         q0_sci = bool(
@@ -3325,11 +3379,40 @@ def run_stage_q5(
         )
         q0_scientific_ticket_issued = q0_sci
         if q0_sci:
-            q0_advancement_mode = "FULL_Q0_SCIENTIFIC_TICKET"
+            q0_advancement_mode = "FULL_Q0_ARCHIVED_CKPT_QUALIFIED"
         elif mock:
-            q0_advancement_mode = "MOCK_DIAGNOSTIC_E2E"
+            q0_advancement_mode = "MOCK_MODE"
         else:
             q0_advancement_mode = Q0_DIAGNOSTIC_OPT_IN_MODE
+        q0_opt_in_diagnostic_only = bool(q0_advancement_mode == Q0_DIAGNOSTIC_OPT_IN_MODE)
+    elif q1_path.is_file():
+        q1_pers = read_json(q1_path)
+        if isinstance(q1_pers.get("q0_scientific_ticket_issued"), bool):
+            q0_scientific_ticket_issued = q1_pers["q0_scientific_ticket_issued"]
+        if isinstance(q1_pers.get("q0_advancement_mode"), str) and q1_pers["q0_advancement_mode"]:
+            q0_advancement_mode = q1_pers["q0_advancement_mode"]
+        if isinstance(q1_pers.get("q0_opt_in_diagnostic_only"), bool):
+            q0_opt_in_diagnostic_only = q1_pers["q0_opt_in_diagnostic_only"]
+
+    # Dot #61 Item #3: bind actual runtime loaded bundle.tokenizer in BOTH primary AND HOL!
+    if not mock:
+        expected_tok_binding: dict[str, Any] = {
+            "tokenizer_json_sha256": q4_ticket.get("tokenizer_json_sha256"),
+            "tokenizer_vocab_size": q4_ticket.get("tokenizer_vocab_size"),
+            "tokenizer_eos_token_id": q4_ticket.get("tokenizer_eos_token_id"),
+            "codec_splice_sha256": q4_ticket.get("codec_splice_sha256"),
+            "require_runtime_tokenizer_file_sha256": True,
+        }
+    else:
+        # Mock CPU host bundles always construct S20MockTokenizer (vocab=256, eos=6).
+        mock_tok_meta = _extract_tokenizer_binding_metadata(S20MockTokenizer(), {}, codec_use)
+        expected_tok_binding = {
+            "tokenizer_json_sha256": None,
+            "tokenizer_vocab_size": mock_tok_meta["tokenizer_vocab_size"],
+            "tokenizer_eos_token_id": mock_tok_meta["tokenizer_eos_token_id"],
+            "codec_splice_sha256": mock_tok_meta["codec_splice_sha256"],
+            "require_runtime_tokenizer_file_sha256": False,
+        }
 
     # 1. Run hardened W03 eval_1bt_frozen_host_v2 (monkeypatch-free via hook.spec.encode_state!)
     eval_res = run_frozen_host_paired_eval_v2(
@@ -3350,11 +3433,34 @@ def run_stage_q5(
         include_controls=True,
         verify_parent_immutable=True,
         use_batched_decode=use_batched,
+        execution_mode_locked=hol_exec_mode,
         codec_name=codec_use,
         codec_renderer=hook.spec.encode_state,
+        expected_tokenizer_binding=expected_tok_binding,
         jsonl_stream=q5_dir / "per_root_predictions.jsonl",
         resume=False,
     )
+
+    # Dot #61 Item #2: assert primary + controls honored Q1's locked execution mode!
+    primary_exec_actual = eval_res.get("execution_mode_executed")
+    primary_mode_ok = bool(
+        eval_res.get("q1_execution_mode_honored") is True
+        and (primary_exec_actual is None or str(primary_exec_actual) == hol_exec_mode)
+        and (
+            hol_exec_mode != "SERIAL_NO_CACHE"
+            or (
+                eval_res.get("used_cached_batched_path") is False
+                and eval_res.get("used_serial_no_cache_path") is True
+            )
+        )
+    )
+    if not primary_mode_ok:
+        raise RuntimeError(
+            f"Q5 blocked: primary evaluator failed to honor Q1 execution_mode_locked={hol_exec_mode!r} "
+            f"(executed={primary_exec_actual!r}, honored={eval_res.get('q1_execution_mode_honored')!r}, "
+            f"used_cached_batched={eval_res.get('used_cached_batched_path')!r}, "
+            f"used_serial_no_cache={eval_res.get('used_serial_no_cache_path')!r})"
+        )
 
     # 2. Row 0 RuleHost ceiling table
     row0_table = _build_row0_rulehost_table(eval_res)
@@ -3378,6 +3484,14 @@ def run_stage_q5(
         mock=mock,
     )[0]
     try:
+        # Dot #61 Item #3: verify HOL loaded bundle.tokenizer immediately BEFORE calling HOL evaluator!
+        verify_runtime_bundle_tokenizer_binding(
+            hol_bundle.tokenizer,
+            expected_binding=expected_tok_binding,
+            codec_name=codec_use,
+            codec_renderer=hook.spec.encode_state,
+            require_file_sha256=(not mock),
+        )
         hol_frozen_host_eval = evaluate_1bt_hol_on_frozen_host_v2(
             hol_bundle,
             hol_suite_raw,
@@ -3387,6 +3501,7 @@ def run_stage_q5(
             max_roots_per_subpanel=(2 if mock else None),
             verify_parent_immutable=True,
             execution_mode_locked=hol_exec_mode,
+            expected_tokenizer_binding=expected_tok_binding,
         )
     finally:
         del hol_bundle
@@ -3567,14 +3682,33 @@ def run_stage_q5(
     )
     bnb_cert_ok, bnb_cert_audit = _verify_q5_directed_rounding_cert(q12_k2)
 
+    # Dot #61 Item #4: freeze pre-registered live Choice A pub128 support!
+    formal_pub128_support_verified = bool(
+        eff_n == Q5_PREREGISTERED_LIVE_N_ROOTS
+        and eff_ctrl_n == Q5_PREREGISTERED_LIVE_CTRL_N
+        and tuple(eval_panels) == tuple(Q5_PREREGISTERED_LIVE_PANELS)
+        and tuple(eval_frontends) == tuple(Q5_PREREGISTERED_LIVE_FRONTENDS)
+        and eval_res.get("n_roots_per_panel") == Q5_PREREGISTERED_LIVE_N_ROOTS
+        and eval_res.get("ctrl_n_requested") == Q5_PREREGISTERED_LIVE_CTRL_N
+        and (
+            eval_res.get("panels") is None
+            or tuple(eval_res.get("panels", ())) == tuple(Q5_PREREGISTERED_LIVE_PANELS)
+        )
+        and (
+            eval_res.get("frontends") is None
+            or tuple(eval_res.get("frontends", ())) == tuple(Q5_PREREGISTERED_LIVE_FRONTENDS)
+        )
+    )
+
     # 5. Complete raw physical-root independent negative-control ledger (NO placeholder IDs!)
+    # In live mode, ALWAYS validate against frozen pre-registered pub128 support (NEVER caller-reduced args!).
     ctrl_audit = _audit_q5_independent_controls(
         eval_res,
         expected_conditions=("clean", "degraded"),
-        expected_panels=eval_panels,
-        expected_frontends=eval_frontends,
+        expected_panels=(eval_panels if mock else Q5_PREREGISTERED_LIVE_PANELS),
+        expected_frontends=(eval_frontends if mock else Q5_PREREGISTERED_LIVE_FRONTENDS),
         expected_control_modes=Q5_EXPECTED_CONTROL_MODES,
-        expected_min_roots_per_cell=eff_ctrl_n,
+        expected_min_roots_per_cell=(eff_ctrl_n if mock else Q5_PREREGISTERED_LIVE_CTRL_N),
     )
     ctrl_cp = ctrl_audit["clopper_pearson_1s95"]
     controls_real_ok = bool(ctrl_audit["controls_ok"] and ctrl_audit["formal_control_gate_eligible"])
@@ -3586,20 +3720,24 @@ def run_stage_q5(
         and hol_q1_mode_honored
         and (mock or (hol_full_suite_ok and hol_full_coverage_ok and e1_hol_mechanism_passed))
     )
+    iut_all_components_pass = bool(q12_k2["decision_frameworks"]["iut_simultaneous"]["all_components_pass"])
 
-    # Confirm blind64 remains untouched & sealed; exploratory overlap NEVER qualifies E1 or issues tickets
+    # Confirm blind64 remains untouched & sealed; reduced support or exploratory overlap NEVER qualifies E1!
     e1_ready = bool(
         eval_res["passed"]
+        and primary_mode_ok
         and hol_ok_all
         and controls_real_ok
         and bnb_cert_ok
         and roots_disjoint_ok
-        and q12_k2["decision_frameworks"]["iut_simultaneous"]["all_components_pass"]
+        and formal_pub128_support_verified
+        and iut_all_components_pass
         and not mock
     )
+    is_diagnostic_only = bool(mock or (not formal_pub128_support_verified))
     if not (hol_host_evaluated and hol_vectors_present):
         verdict = "FAIL_MISSING_HOL_HOST_EVAL"
-    elif not hol_q1_mode_honored:
+    elif not (primary_mode_ok and hol_q1_mode_honored):
         verdict = "FAIL_HOL_EXEC_MODE_MISMATCH"
     elif not eval_res["integrity_passed"] or not hol_suite_raw["passed"] or not hol_host_integrity_ok:
         verdict = "FAIL_INTEGRITY_OR_HOL"
@@ -3613,23 +3751,38 @@ def run_stage_q5(
         verdict = "PASS_MOCK_DIAGNOSTIC" if roots_disjoint_ok else "EXPLORATORY_ONLY_ROOT_OVERLAP"
     elif not roots_disjoint_ok:
         verdict = "EXPLORATORY_ONLY_ROOT_OVERLAP"
+    elif not formal_pub128_support_verified:
+        verdict = "DIAGNOSTIC_ONLY_REDUCED_SUPPORT"
     elif e1_ready:
         verdict = "PASS"
     else:
         verdict = "FAIL_Q5_GATE"
 
-    downstream_ticket_issued = bool(e1_ready and roots_disjoint_ok and not mock)
+    downstream_ticket_issued = bool(e1_ready and roots_disjoint_ok and formal_pub128_support_verified and not mock)
+    authorized_to_advance = bool(downstream_ticket_issued)
     k_obs = ctrl_audit["k_any_false_admission_or_leak_events"]
     receipt = {
         "schema_version": WAVEB_GLUE_SCHEMA_VERSION,
         "spec_id": WAVEB_GLUE_SPEC_ID,
         "stage": "q5",
         "is_mock": bool(mock),
+        "is_diagnostic_only": is_diagnostic_only,
+        "authorized_to_advance": authorized_to_advance,
+        "formal_pub128_support_verified": formal_pub128_support_verified,
         "backend_tuple": bt.to_dict(),
         "backend_tuple_sha256": bt.digest_sha256(),
         "backend_lock_check": lock_info,
+        "q1_execution_mode_honored_all_branches": bool(primary_mode_ok and hol_q1_mode_honored),
+        "primary_execution_mode_executed": eval_res.get("execution_mode_executed"),
+        "primary_runtime_tokenizer_binding_audit": eval_res.get("runtime_tokenizer_binding_audit"),
+        "hol_runtime_tokenizer_binding_audit": (
+            hol_frozen_host_eval.get("runtime_tokenizer_binding_audit")
+            if isinstance(hol_frozen_host_eval, Mapping)
+            else None
+        ),
         "q0_scientific_ticket_issued": q0_scientific_ticket_issued,
         "q0_advancement_mode": q0_advancement_mode,
+        "q0_opt_in_diagnostic_only": q0_opt_in_diagnostic_only,
         "q4_champion_selection_ticket": q4_ticket,
         "runtime_tokenizer_binding": rt_tok_binding,
         "q4_q5_root_disjoint_audit": disjoint_audit,
@@ -3639,10 +3792,54 @@ def run_stage_q5(
         "strong_host_lora_sha256": ckpt_sha,
         "blind64_status": Q5_BLIND64_STATUS,
         "blind64_auto_unseal_allowed": False,
+        "q12_nonzero_margin_iut_verdict": {
+            "method": "exact_unconditional_directed_rounding_iut",
+            "margins_tested": {
+                "degraded_superiority": Q5_DELTA_MIN_DEGRADED,
+                "clean_non_inferiority": Q5_DELTA_NI_PUB128,
+            },
+            "iut_all_components_pass": iut_all_components_pass,
+            "directed_rounding_cert_ok": bool(bnb_cert_ok),
+            "certificate_scope_note": (
+                "Directed-rounding Decimal certificate attests the numerical outer bound for the "
+                "specified rejection region and nuisance interval only; it does not alone establish "
+                "rejection-region construction, one-sided validity, independent physical roots, or "
+                "production Python correctness via Lean."
+            ),
+        },
+        "public_evaluator_gate_verdict": {
+            "evaluator": "eval_1bt_frozen_host_v2",
+            "verdict": eval_res["verdict"],
+            "passed": bool(eval_res["passed"]),
+            "formal_pub128_support_verified": formal_pub128_support_verified,
+            "preregistered_support": {
+                "n_roots": int(Q5_PREREGISTERED_LIVE_N_ROOTS),
+                "ctrl_n": int(Q5_PREREGISTERED_LIVE_CTRL_N),
+                "panels": list(Q5_PREREGISTERED_LIVE_PANELS),
+                "frontends": list(Q5_PREREGISTERED_LIVE_FRONTENDS),
+            },
+            "actual_support": {
+                "n_roots": int(eff_n),
+                "ctrl_n": int(eff_ctrl_n),
+                "panels": list(eval_panels),
+                "frontends": list(eval_frontends),
+            },
+        },
+        "hol_zero_margin_mechanism_verdict": {
+            "test_family": "exact_mcnemar_zero_diff_holm",
+            "margin": 0.0,
+            "separate_from_q12_nonzero_iut": True,
+            "full_suite_passed": bool(hol_full_suite_ok),
+            "full_coverage_verified": bool(hol_full_coverage_ok),
+            "holm_all_rejected": bool(holm_all_rejected),
+            "e1_hol_mechanism_passed": bool(e1_hol_mechanism_passed),
+            "frontend_fixtures_quarantined_non_host": True,
+        },
         "eval_1bt_pub128_summary": {
             "base_split": eval_res["base_split"],
             "n_roots_per_panel": eval_res["n_roots_per_panel"],
             "ctrl_n_requested": eval_res["ctrl_n_requested"],
+            "formal_pub128_support_verified": formal_pub128_support_verified,
             "controls_passed": controls_real_ok,
             "eval_res_controls_passed_raw": bool(eval_res.get("controls_passed", False)),
             "integrity_passed": eval_res["integrity_passed"],
@@ -3724,13 +3921,24 @@ def run_waveb_pipeline(
     q0_advancement_mode: str | None = None
     try:
         for sid in run_stages:
-            if sid == "q1" and (out_dir / "q0" / "q0_receipt.json").is_file():
-                q0_pers = read_json(out_dir / "q0" / "q0_receipt.json")
-                q0_scientific_ticket_issued, q0_advancement_mode = _verify_q0_advancement_gate(
-                    q0_pers,
-                    mock=mock,
-                    allow_diagnostic_q0_no_ckpt=eff_allow_diag_q0,
-                )
+            if sid == "q1":
+                if not mock:
+                    q0_rec_path = out_dir / "q0" / "q0_receipt.json"
+                    if not q0_rec_path.is_file():
+                        raise RuntimeError("Q1 live mode blocked: missing q0/q0_receipt.json")
+                    q0_scientific_ticket_issued, q0_advancement_mode = _verify_q0_advancement_gate(
+                        out_dir,
+                        mock=False,
+                        allow_diagnostic_q0_no_ckpt=eff_allow_diag_q0,
+                    )
+                elif (out_dir / "q0" / "q0_receipt.json").is_file():
+                    q0_scientific_ticket_issued, q0_advancement_mode = _verify_q0_advancement_gate(
+                        out_dir,
+                        mock=True,
+                        allow_diagnostic_q0_no_ckpt=eff_allow_diag_q0,
+                    )
+                else:
+                    q0_scientific_ticket_issued, q0_advancement_mode = False, "MOCK_MODE"
             elif sid in ("q2", "q3", "q4", "q5"):
                 bt_cur = lock_backend_tuple(device)
                 _check_backend_lock(out_dir, bt_cur.to_dict(), stage_id=sid, mock=mock)
@@ -3759,6 +3967,7 @@ def run_waveb_pipeline(
                     mock=mock,
                     attempt_build_causal_conv1d=attempt_build_causal_conv1d,
                     simulate_q1_parity_failure=simulate_q1_parity_failure,
+                    allow_diagnostic_q0_no_ckpt=eff_allow_diag_q0,
                 )
             elif sid == "q2":
                 stage_results["q2"] = run_stage_q2(

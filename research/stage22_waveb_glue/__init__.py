@@ -19,6 +19,9 @@ import os
 from pathlib import Path
 from typing import Any
 
+from research.stage22_phys_1b_v2 import COPRIMARY_FRONTENDS_V2
+from research.stage22_phys_1b_v2.panels_1bt_hol import ALL_PANELS_1BT_V2
+
 WAVEB_GLUE_SPEC_ID: str = "EMFF-STAGE22-WAVEB-GLUE-V1"
 WAVEB_GLUE_SCHEMA_VERSION: str = "stage22_waveb_q0_q5_v1"
 
@@ -91,7 +94,11 @@ Q4_TORACLE_SNR_GRID_DB: tuple[float, ...] = (0.0, 5.0, 10.0, 20.0)
 Q4_COLON_PROMOTE_A_DELTA_PP: float = 0.03
 Q4_COLON_PROMOTE_ERR_A_REL_DROP: float = 0.30
 
-# Q5 locked 1B-T pub128 + Q12 non-zero margin thresholds (Dot #58 #4)
+# Q5 locked 1B-T pub128 + Q12 non-zero margin thresholds (Dot #58 #4 & Dot #61 #4)
+Q5_PREREGISTERED_LIVE_N_ROOTS: int = 128
+Q5_PREREGISTERED_LIVE_CTRL_N: int = 128
+Q5_PREREGISTERED_LIVE_PANELS: tuple[str, ...] = tuple(ALL_PANELS_1BT_V2)
+Q5_PREREGISTERED_LIVE_FRONTENDS: tuple[str, ...] = tuple(COPRIMARY_FRONTENDS_V2)
 Q5_DELTA_MIN_DEGRADED: float = 0.20
 Q5_DELTA_NI_PUB128: float = -0.05
 Q5_DELTA_NI_BLIND64: float = -0.08
@@ -203,6 +210,10 @@ __all__ = [
     "Q5_DELTA_NI_BLIND64",
     "Q5_DELTA_NI_PUB128",
     "Q5_EXPECTED_CONTROL_MODES",
+    "Q5_PREREGISTERED_LIVE_CTRL_N",
+    "Q5_PREREGISTERED_LIVE_FRONTENDS",
+    "Q5_PREREGISTERED_LIVE_N_ROOTS",
+    "Q5_PREREGISTERED_LIVE_PANELS",
     "WAVEB_CLI_STAGE_CHOICES",
     "WAVEB_GLUE_SCHEMA_VERSION",
     "WAVEB_GLUE_SPEC_ID",
