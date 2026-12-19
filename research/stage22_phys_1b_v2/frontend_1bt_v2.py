@@ -52,6 +52,7 @@ from research.stage20_pairformer_cpu.operators_s20c import (
     _compute_pair_cross_and_dens,
     _get_fftfreqs,
     _get_tau,
+    _unified_readout_matrix,
     detect_loop_defect,
     enforce_upper_hermitian,
     localize_full_page,
@@ -78,6 +79,14 @@ from research.stage20_rcg_rnd.data_s20 import (
     render_s20_struct_table,
     verify_lossless_24_to_307,
 )
+from research.stage22_glrt_calib import (
+    GLRT_CALIB_VERSION_W,
+    MIN_PRIMARY_AMP,
+    calibrated_glrt_threshold,
+    cfo_safe_halfwidth,
+    estimate_effective_sigma2,
+    pre_glrt_pa_clip_and_flatness_gate,
+)
 from research.stage22_phys_1b.frontend_1bt import (
     FORBIDDEN_QUERY_KEYS,
     NonDeployableOracleError,
@@ -88,7 +97,6 @@ from research.stage22_phys_1b.frontend_1bt import (
     _null_operator_state,
     _pair_rows_from_graph_arm,
     _slot_rows_from_loc_and_power,
-    extract_discrete_physical_state,
     solve_sealed_table_rule_host as _base_solve_sealed_table_rule_host,
 )
 
@@ -117,6 +125,7 @@ FrontendNameV2 = Literal[
     "T_ORACLE",
 ]
 ControlModeV2 = Literal["full", "power_68", "null_68", "text_struct"]
+P2ModeV2 = Literal["frozen_v2", "cob_null_shrink_p2_a1"]
 CodecRendererFn = Callable[[QuantizedOperatorState], str]
 
 PERMITTED_METADATA_KEYS_V2: frozenset[str] = frozenset(
@@ -134,6 +143,8 @@ PERMITTED_METADATA_KEYS_V2: frozenset[str] = frozenset(
         "enforce_glrt_gate",
         "codec_name",
         "em2_alpha",
+        "p2_mode",
+        "colored_real_rf",
     }
 )
 
@@ -163,6 +174,8 @@ class PermittedPhysicalMetadataV2:
     enforce_glrt_gate: bool = True
     codec_name: str = "legacy_352"
     em2_alpha: float = EM2_ALPHA_FROZEN_V2
+    p2_mode: P2ModeV2 = "frozen_v2"
+    colored_real_rf: bool = False
 
     def __post_init__(self) -> None:
         if self.frontend_name not in ALL_FRONTENDS_V2:
@@ -171,9 +184,14 @@ class PermittedPhysicalMetadataV2:
             )
         if self.mode not in ("full", "power_68", "null_68", "text_struct"):
             raise ValueError(f"Unknown mode={self.mode!r}")
+        if self.p2_mode not in ("frozen_v2", "cob_null_shrink_p2_a1"):
+            raise ValueError(
+                f"Unsupported p2_mode={self.p2_mode!r}; allowed=('frozen_v2', 'cob_null_shrink_p2_a1') "
+                "(P2-A2 alpha bypass is prohibited per Ruling M-1)."
+            )
         if abs(float(self.em2_alpha) - EM2_ALPHA_FROZEN_V2) > 1e-12:
             raise ValueError(
-                f"EM2 alpha is frozen at {EM2_ALPHA_FROZEN_V2} per Ruling D4 (got {self.em2_alpha}); "
+                f"EM2 alpha is frozen at {EM2_ALPHA_FROZEN_V2} per Ruling D4/M-1 (got {self.em2_alpha}); "
                 "run detect_loop_defect on raw G0 instead of retuning alpha."
             )
         if self.noise_var_sigma2_override is not None:
@@ -217,7 +235,7 @@ class PermittedPhysicalMetadataV2:
 
 @dataclass(frozen=True)
 class EdgeGLRTDecision:
-    """Per-edge 4-part SNR-normalized GLRT MF admission record (Ruling H1)."""
+    """Per-edge 4-part SNR-normalized GLRT v2.1-W MF admission record (Ruling H1 / P0-3)."""
 
     i: int
     j: int
@@ -235,6 +253,11 @@ class EdgeGLRTDecision:
     expected_single_tone_r2_diag: float
     low_contrast_lt_0p15: bool
     reject_reasons: tuple[str, ...]
+    sigma2_eff: float = 0.0
+    sigma2_eff_source: str = ""
+    glrt_threshold_status: str = ""
+    primary_amp_norm: float = 0.0
+    cfo_max_rad_used: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -245,12 +268,17 @@ class EdgeGLRTDecision:
             "mf_b": float(self.mf_b),
             "q_branch": int(self.q_branch),
             "sigma2_hat": float(self.sigma2_hat),
+            "sigma2_eff": float(self.sigma2_eff),
+            "sigma2_eff_source": str(self.sigma2_eff_source),
             "pilot_flatness_tmpl": (
                 None if self.pilot_flatness_tmpl is None else float(self.pilot_flatness_tmpl)
             ),
             "pilot_flatness_pass": bool(self.pilot_flatness_pass),
             "glrt_sec_peak": float(self.glrt_sec_peak),
             "glrt_threshold": float(self.glrt_threshold),
+            "glrt_threshold_status": str(self.glrt_threshold_status),
+            "primary_amp_norm": float(self.primary_amp_norm),
+            "cfo_max_rad_used": float(self.cfo_max_rad_used),
             "pre_res_same_branch_alias_peak": float(self.pre_res_same_branch_alias_peak),
             "raw_r2_diag": float(self.raw_r2_diag),
             "expected_single_tone_r2_diag": float(self.expected_single_tone_r2_diag),
@@ -383,17 +411,17 @@ def extract_b0_phys_cal_state(
 # =============================================================================
 
 
-def estimate_off_burst_noise_variance(
+def extract_off_burst_quiet_samples(
     page_c128: np.ndarray,
     slot_sample_starts: Sequence[int],
     *,
     window_len: int = BURST_LEN,
     hop_len: int = HOP_LEN,
-) -> float:
-    """Estimate complex AWGN variance `sigma^2 = E[|n|^2]` from off-burst page samples.
+) -> np.ndarray:
+    """Return complex off-burst quiet samples strictly disjoint from every detected burst window.
 
-    Uses only blocks strictly disjoint from every detected burst window `[off, off + W)`.
-    Falls back to `0.0` when the entire page is covered (fail-closed toward stricter GLRT).
+    Returns an empty `complex128` array when the page is contiguously filled (`quiet_vals.size == 0`),
+    signaling `estimate_effective_sigma2` to invoke its scale-normalized residual-power plug-in.
     """
     arr = np.asarray(page_c128, dtype=np.complex128).ravel()
     total = arr.size
@@ -404,7 +432,6 @@ def estimate_off_burst_noise_variance(
             lo = max(0, off)
             hi = min(total, off + int(window_len))
             mask[lo:hi] = False
-    # Also guard 1 block margin around detected bursts so soft pooling tails never leak signal
     if np.any(~mask):
         busy = ~mask
         guard = int(hop_len)
@@ -419,10 +446,31 @@ def estimate_off_burst_noise_variance(
             quiet_vals = arr[mask]
     else:
         quiet_vals = arr[mask]
+    return np.asarray(quiet_vals, dtype=np.complex128)
+
+
+def estimate_off_burst_noise_variance(
+    page_c128: np.ndarray,
+    slot_sample_starts: Sequence[int],
+    *,
+    window_len: int = BURST_LEN,
+    hop_len: int = HOP_LEN,
+) -> float:
+    """Estimate raw complex AWGN variance `sigma^2 = E[|n|^2]` from off-burst page samples.
+
+    Uses only blocks strictly disjoint from every detected burst window `[off, off + W)`.
+    Returns `0.0` when `quiet_vals.size == 0` (callers in GLRT v2.1-W should pass `quiet_vals`
+    to `estimate_effective_sigma2` so contiguous frames use residual-power plug-in normalization).
+    """
+    quiet_vals = extract_off_burst_quiet_samples(
+        page_c128,
+        slot_sample_starts,
+        window_len=window_len,
+        hop_len=hop_len,
+    )
     if quiet_vals.size == 0:
         return 0.0
     pwr = quiet_vals.real * quiet_vals.real + quiet_vals.imag * quiet_vals.imag
-    # Robust check: if quiet energy is essentially 0 (noiseless), return 0.0
     return float(max(0.0, np.mean(pwr, dtype=np.float64)))
 
 
@@ -442,7 +490,7 @@ def compute_pilot_flatness_ratio(pilot: np.ndarray | Sequence[complex]) -> float
 
 
 def glrt_secondary_peak_threshold(sigma2_hat: float, window_len: int = BURST_LEN) -> float:
-    """Exact Ruling H1 threshold: `max(0.25, 3.0 * sqrt((2*s^2 + s^4) * ln(16*W) / W))`."""
+    """Legacy Ruling H1 candidate threshold (kept for telemetry/back-compat; primary uses `calibrated_glrt_threshold`)."""
     s2 = max(0.0, float(sigma2_hat))
     w = max(2, int(window_len))
     dyn = GLRT_SIGMA_MULT_V2 * math.sqrt(
@@ -457,6 +505,48 @@ def expected_single_tone_r2(sigma2_hat: float) -> float:
     return float(1.0 / ((1.0 + s2) ** 2))
 
 
+def _empirical_flatness_and_clip_check(
+    waveforms: Sequence[np.ndarray],
+    *,
+    s2_eff: float,
+    is_cross_product: bool,
+) -> tuple[bool, list[str]]:
+    """Non-vacuous waveform PA-clip and flatness check when `pilot_template is None`."""
+    reasons: list[str] = []
+    for wf in waveforms:
+        pa_ok, pa_reasons = pre_glrt_pa_clip_and_flatness_gate(wf)
+        if "CLIPPED_PA_NONLINEAR_OOD" in pa_reasons:
+            if "CLIPPED_PA_NONLINEAR_OOD" not in reasons:
+                reasons.append("CLIPPED_PA_NONLINEAR_OOD")
+            continue
+        if "INVALID_OR_NONFINITE_IQ" in pa_reasons or "ZERO_POWER_IQ" in pa_reasons:
+            if "HIGH_PAPR_NON_CM" not in reasons:
+                reasons.append("HIGH_PAPR_NON_CM")
+            continue
+        if s2_eff <= 0.02:
+            if not pa_ok and "HIGH_PAPR_NON_CM" not in reasons:
+                reasons.append("HIGH_PAPR_NON_CM")
+        else:
+            pwr = np.abs(wf) ** 2
+            mean_p = float(np.mean(pwr))
+            if mean_p <= EPS:
+                if "HIGH_PAPR_NON_CM" not in reasons:
+                    reasons.append("HIGH_PAPR_NON_CM")
+                continue
+            q10_r = float(np.quantile(pwr, 0.10) / mean_p)
+            q50_r = float(np.quantile(pwr, 0.50) / mean_p)
+            if is_cross_product:
+                q10_floor = max(0.01, 0.35 / (1.0 + 10.0 * s2_eff))
+                q50_floor = 0.20
+            else:
+                q10_floor = max(0.03, 0.50 / (1.0 + 8.0 * s2_eff))
+                q50_floor = 0.30
+            if q10_r < q10_floor or q50_r < q50_floor:
+                if "HIGH_PAPR_NON_CM" not in reasons:
+                    reasons.append("HIGH_PAPR_NON_CM")
+    return (len(reasons) == 0), reasons
+
+
 def evaluate_pair_glrt_admission(
     c_seq: np.ndarray | torch.Tensor,
     *,
@@ -468,14 +558,32 @@ def evaluate_pair_glrt_admission(
     j: int = 1,
     slot_i_mean_power: float | None = None,
     slot_j_mean_power: float | None = None,
+    slot_i_iq: np.ndarray | torch.Tensor | None = None,
+    slot_j_iq: np.ndarray | torch.Tensor | None = None,
+    quiet_vals: np.ndarray | None = None,
+    lltf_pair: tuple[np.ndarray, np.ndarray] | None = None,
     pilot_template: np.ndarray | None = None,
-    cfo_max_rad: float = ABS_CFO_ADMISSION_RAD_V2,
+    cfo_max_rad: float | None = None,
     mf_b_min: float = MF_CONTRAST_FAILCLOSED_V2,
     mf_b_warn: float = MF_CONTRAST_WARN_V2,
     flatness_min: float = PILOT_FLATNESS_MIN_V2,
+    min_primary_amp: float = MIN_PRIMARY_AMP,
+    glrt_level: str = "conformal_99",
+    use_calibrated_threshold: bool = True,
+    colored_real_rf: bool = False,
     eps: float = EPS,
 ) -> EdgeGLRTDecision:
-    """Evaluate Ruling H1 4-part SNR-normalized GLRT admission gate for one pair cross-sequence `c[t]`."""
+    """Evaluate unified GLRT v2.1-W admission gate for one pair cross-sequence `c[t]`.
+
+    Enforces:
+    1. Scale-invariant effective noise variance `s2_eff` via `estimate_effective_sigma2`
+       (paired L-LTF, scaled `quiet_vals / sig_scale`, or residual-power plug-in on contiguous frames).
+    2. Parameterized safe CFO half-width `cfo_safe_halfwidth(W // 2)` by default (`pi / 256` at `W=512`).
+    3. `4 * pi / W` mainlobe exclusion matching `stage22_glrt_calib`.
+    4. Primary amplitude floor `alpha_abs / sig_scale >= MIN_PRIMARY_AMP (0.35)`.
+    5. Non-vacuous PA-clip & envelope flatness verification when `pilot_template is None`.
+    6. Multi-`W` conformal quantile threshold `calibrated_glrt_threshold(s2_eff, window_len=W)`.
+    """
     c_t = (
         c_seq.detach().to(device="cpu", dtype=torch.complex128).ravel()
         if isinstance(c_seq, torch.Tensor)
@@ -493,17 +601,13 @@ def evaluate_pair_glrt_admission(
     if not (math.isfinite(nu_f) and math.isfinite(b_f) and math.isfinite(s2_f)):
         raise AdmissionGateError("Non-finite admission inputs")
 
+    cfo_limit = float(cfo_safe_halfwidth(half)) if cfo_max_rad is None else float(cfo_max_rad)
+    if not math.isfinite(cfo_limit) or cfo_limit <= 0.0:
+        raise AdmissionGateError(f"Invalid cfo_max_rad={cfo_limit!r}")
+
     tau, _ = _get_tau(W)
     n_fft = 8 * W
     freqs = _get_fftfreqs(n_fft)
-
-    # Known-template flatness check (Part 3: catches Witness H without killing noisy 0 dB RX)
-    if pilot_template is not None:
-        flat_tmpl: float | None = compute_pilot_flatness_ratio(pilot_template)
-        flat_ok = flat_tmpl >= float(flatness_min)
-    else:
-        flat_tmpl = None
-        flat_ok = True
 
     # Fit winning single-tone complex amplitude alpha_hat on branch q_i at frequency nu_f
     q_vec = torch.ones(W, dtype=torch.float64)
@@ -514,62 +618,182 @@ def evaluate_pair_glrt_admission(
     tone = alpha_hat * q_vec * torch.conj(demod)
     c_res = c_t - tone
 
-    # Compute raw R^2 strictly as diagnostic telemetry (shows 0.250 @ 0 dB, 0.577 @ 5 dB!)
+    # Compute raw R^2 strictly as diagnostic telemetry (shows 0.250 @ 0 dB, 0.577 @ 5 dB)
     e_c = float((c_t.real.square() + c_t.imag.square()).sum().item())
     e_res = float((c_res.real.square() + c_res.imag.square()).sum().item())
+    p_res = e_res / float(W)
     raw_r2 = float(max(0.0, 1.0 - (e_res / e_c))) if e_c > eps else 0.0
-
-    # Normalization scale:
-    # - When slot powers are available: sqrt(max(P_i - s2, eps) * max(P_j - s2, eps))
-    #   gives ~1.0 for unit-pilot AWGN (0/5/10/20 dB) and ~2.059 for Witness C (1.0 + 1.8*tone),
-    #   producing exact peak ~0.4856 > 0.25!
-    # - When slot powers are absent (raw c_seq unit tests): sqrt(max(mean|c|^2 - (2s2+s2^2), |alpha_hat|^2, eps))
     alpha_abs = float(alpha_hat.abs().item())
-    if slot_i_mean_power is not None and slot_j_mean_power is not None:
-        pi_sig = max(float(slot_i_mean_power) - s2_f, 1e-6)
-        pj_sig = max(float(slot_j_mean_power) - s2_f, 1e-6)
-        sig_scale = math.sqrt(pi_sig * pj_sig)
+
+    # Scale-invariant signal power `sig_scale` and effective noise variance `s2_eff = sigma^2 / P_sig`
+    def _contiguous_sig_scale(p_tot: float) -> float:
+        p_res_adj = (float(W) / max(1.0, float(W - 2))) * p_res
+        r_ratio = p_res_adj / max(p_tot * p_tot, eps)
+        if 0.0 <= r_ratio < 0.9999:
+            one_plus_s2 = 1.0 / math.sqrt(1.0 - r_ratio)
+            return max(p_tot / one_plus_s2, eps)
+        return max(p_tot, eps)
+
+    if lltf_pair is not None:
+        if slot_i_mean_power is not None and slot_j_mean_power is not None:
+            l1_a = np.asarray(lltf_pair[0], dtype=np.complex128).ravel()
+            l2_a = np.asarray(lltf_pair[1], dtype=np.complex128).ravel()
+            s2_ltf_raw = float(np.sum(np.abs(l1_a - l2_a) ** 2) / (2.0 * max(1, l1_a.size)))
+            pi_sig_raw = float(slot_i_mean_power) - s2_ltf_raw
+            pj_sig_raw = float(slot_j_mean_power) - s2_ltf_raw
+            if pi_sig_raw > eps and pj_sig_raw > eps:
+                sig_scale = math.sqrt(pi_sig_raw * pj_sig_raw)
+            else:
+                sig_scale = math.sqrt(max(float(slot_i_mean_power), eps) * max(float(slot_j_mean_power), eps))
+        else:
+            sig_scale = max(alpha_abs, eps)
+        s2_eff, s2_src = estimate_effective_sigma2(None, p_res, sig_scale, W, lltf_pair=lltf_pair, eps=eps)
+    elif quiet_vals is not None:
+        q_arr = np.asarray(quiet_vals, dtype=np.complex128).ravel()
+        if q_arr.size > 0:
+            s2_raw = float(np.mean(q_arr.real * q_arr.real + q_arr.imag * q_arr.imag))
+            if slot_i_mean_power is not None and slot_j_mean_power is not None:
+                pi_sig_raw = float(slot_i_mean_power) - s2_raw
+                pj_sig_raw = float(slot_j_mean_power) - s2_raw
+                if pi_sig_raw > eps and pj_sig_raw > eps:
+                    sig_scale = math.sqrt(pi_sig_raw * pj_sig_raw)
+                else:
+                    sig_scale = math.sqrt(max(float(slot_i_mean_power), eps) * max(float(slot_j_mean_power), eps))
+            else:
+                mean_c2 = e_c / float(W)
+                sig_scale = max(math.sqrt(max(mean_c2, 0.0)) - s2_raw, alpha_abs, eps)
+            s2_eff, s2_src = estimate_effective_sigma2(q_arr, p_res, sig_scale, W, eps=eps)
+        else:
+            # Contiguous frame: no off-burst quiet samples -> scale-normalized residual-power plug-in
+            if slot_i_mean_power is not None and slot_j_mean_power is not None:
+                p_tot = math.sqrt(max(float(slot_i_mean_power), eps) * max(float(slot_j_mean_power), eps))
+                sig_scale = _contiguous_sig_scale(p_tot)
+            else:
+                sig_scale = max(alpha_abs, eps)
+            s2_eff, s2_src = estimate_effective_sigma2(q_arr, p_res, sig_scale, W, eps=eps)
     else:
-        mean_c2 = e_c / float(W)
-        noise_c2 = 2.0 * s2_f + s2_f * s2_f
-        sig_scale = math.sqrt(max(mean_c2 - noise_c2, alpha_abs * alpha_abs, eps))
-    sig_scale = max(sig_scale, eps)
+        # Legacy call path without explicit quiet_vals
+        if slot_i_mean_power is not None and slot_j_mean_power is not None:
+            if s2_f > 0.0:
+                pi_sig_raw = float(slot_i_mean_power) - s2_f
+                pj_sig_raw = float(slot_j_mean_power) - s2_f
+                if pi_sig_raw > eps and pj_sig_raw > eps:
+                    sig_scale = math.sqrt(pi_sig_raw * pj_sig_raw)
+                else:
+                    sig_scale = math.sqrt(max(float(slot_i_mean_power), eps) * max(float(slot_j_mean_power), eps))
+                s2_eff = float(s2_f / max(sig_scale, eps))
+                s2_src = "sigma2_hat_scaled"
+            else:
+                p_tot = math.sqrt(max(float(slot_i_mean_power), eps) * max(float(slot_j_mean_power), eps))
+                sig_scale = _contiguous_sig_scale(p_tot)
+                s2_eff, s2_src = estimate_effective_sigma2(
+                    np.empty(0, dtype=np.complex128), p_res, sig_scale, W, eps=eps
+                )
+        else:
+            mean_c2 = e_c / float(W)
+            sig_scale = max(math.sqrt(max(mean_c2, 0.0)) - s2_f, alpha_abs, eps)
+            if s2_f > 0.0:
+                s2_eff = float(s2_f / max(sig_scale, eps))
+                s2_src = "sigma2_hat_scaled"
+            else:
+                s2_eff, s2_src = estimate_effective_sigma2(
+                    np.empty(0, dtype=np.complex128), p_res, sig_scale, W, eps=eps
+                )
+
+    sig_scale = max(float(sig_scale), eps)
+    primary_amp_norm = float(alpha_abs / sig_scale)
 
     # Residual GLRT secondary peak across BOTH branches (q=+1, q=-1):
-    # mask ONLY |nu - nu_hat| <= 2*pi/W on the winning branch q_i so cross-branch interferers
-    # like Witness C (q=+1 vs winning q=-1) are never masked out.
+    # mask |nu - nu_hat| <= 4*pi/W on the winning branch q_i (matching stage22_glrt_calib!)
     res_pos = c_res
     res_neg = c_res.clone()
     res_neg[half:] = -res_neg[half:]
     spec_res = torch.fft.fft(torch.stack([res_pos, res_neg], dim=0), n=n_fft, dim=-1)
     mag_res = spec_res.abs() / (float(W) * sig_scale)
     d_nu = torch.remainder(freqs - nu_f + math.pi, 2.0 * math.pi) - math.pi
-    mainlobe_mask = d_nu.abs() <= (2.0 * math.pi / float(W))
+    mainlobe_mask = d_nu.abs() <= (4.0 * math.pi / float(W))
     win_row = 0 if q_i == 1 else 1
     mag_res[win_row, mainlobe_mask] = 0.0
     glrt_sec_peak = float(mag_res.max().item())
 
-    # Pre-residual same-branch outside-mainlobe alias peak (catches Witness H period-128 alias
-    # even when pilot_template is absent; clean Dirichlet sidelobes beyond 4*pi/W are <= 0.13)
+    # Pre-residual same-branch outside-mainlobe alias peak (catches Witness H period-128 alias).
+    # By the triangle inequality, an unsubtracted single tone of normalized amplitude `primary_amp_norm`
+    # has exact 2nd rectangular-window Dirichlet sidelobe `1 / (W * sin(5*pi/(2*W))) ~= 2/(5*pi) = 0.12732`
+    # outside `|d_nu| > 4*pi/W`, plus at most `glrt_thresh` from the residual.
     c_win = c_t * q_vec
     spec_pre = torch.fft.fft(c_win, n=n_fft, dim=-1)
     mag_pre = spec_pre.abs() / (float(W) * sig_scale)
-    wide_mainlobe = d_nu.abs() <= (4.0 * math.pi / float(W))
-    mag_pre[wide_mainlobe] = 0.0
+    mag_pre[mainlobe_mask] = 0.0
     pre_res_alias_peak = float(mag_pre.max().item())
 
-    glrt_thresh = glrt_secondary_peak_threshold(s2_f, window_len=W)
+    if use_calibrated_threshold:
+        glrt_thresh, glrt_thresh_status = calibrated_glrt_threshold(
+            s2_eff,
+            window_len=W,
+            level=glrt_level,
+            colored_real_rf=colored_real_rf,
+        )
+    else:
+        glrt_thresh = glrt_secondary_peak_threshold(s2_eff, window_len=W)
+        glrt_thresh_status = "LEGACY_CANDIDATE_FORMULA"
+
+    dirichlet_sl2 = (1.0 / (float(W) * math.sin(2.5 * math.pi / float(W)))) if W >= 8 else 0.25
+    pre_res_alias_thresh = float(primary_amp_norm * dirichlet_sl2 + glrt_thresh + 1e-9)
+
+    # Known-template flatness check OR non-vacuous empirical flatness + PA-clip gate
+    emp_pa_reasons: list[str] = []
+    if pilot_template is not None:
+        flat_tmpl: float | None = compute_pilot_flatness_ratio(pilot_template)
+        flat_ok = flat_tmpl >= float(flatness_min)
+        # Also reject hard PA clipping on slot waveforms when provided
+        if slot_i_iq is not None and slot_j_iq is not None:
+            for wf_raw in (slot_i_iq, slot_j_iq):
+                wf_np = (
+                    wf_raw.detach().to(device="cpu", dtype=torch.complex128).numpy().ravel()
+                    if isinstance(wf_raw, torch.Tensor)
+                    else np.asarray(wf_raw, dtype=np.complex128).ravel()
+                )
+                _, pa_r = pre_glrt_pa_clip_and_flatness_gate(wf_np)
+                if "CLIPPED_PA_NONLINEAR_OOD" in pa_r and "CLIPPED_PA_NONLINEAR_OOD" not in emp_pa_reasons:
+                    emp_pa_reasons.append("CLIPPED_PA_NONLINEAR_OOD")
+    else:
+        flat_tmpl = None
+        if slot_i_iq is not None and slot_j_iq is not None:
+            wfs = [
+                (
+                    wf_raw.detach().to(device="cpu", dtype=torch.complex128).numpy().ravel()
+                    if isinstance(wf_raw, torch.Tensor)
+                    else np.asarray(wf_raw, dtype=np.complex128).ravel()
+                )
+                for wf_raw in (slot_i_iq, slot_j_iq)
+            ]
+            emp_ok, emp_pa_reasons = _empirical_flatness_and_clip_check(
+                wfs, s2_eff=s2_eff, is_cross_product=False
+            )
+        else:
+            emp_ok, emp_pa_reasons = _empirical_flatness_and_clip_check(
+                [c_t.numpy()], s2_eff=s2_eff, is_cross_product=True
+            )
+        flat_ok = bool(emp_ok and (pre_res_alias_peak <= pre_res_alias_thresh))
 
     reasons: list[str] = []
-    if abs(nu_f) > float(cfo_max_rad):
-        reasons.append("CFO_EXCEEDS_0P05")
+    if abs(nu_f) >= cfo_limit:
+        reasons.append("CFO_EXCEEDS_SAFE_HALFWIDTH")
     if abs(b_f) < float(mf_b_min):
         reasons.append("MF_CONTRAST_LT_0P10")
+    if primary_amp_norm < float(min_primary_amp):
+        reasons.append("PRIMARY_AMP_LT_0P35")
+    for r_pa in emp_pa_reasons:
+        if r_pa not in reasons:
+            reasons.append(r_pa)
     if not flat_ok:
-        reasons.append("PILOT_FLATNESS_LT_0P80")
+        if pilot_template is not None:
+            reasons.append("PILOT_FLATNESS_LT_0P80")
+        elif not emp_pa_reasons:
+            reasons.append("PILOT_FLATNESS_EMPIRICAL_FAILED")
     if glrt_sec_peak > glrt_thresh:
         reasons.append("GLRT_SEC_PEAK_EXCEEDS_THRESHOLD")
-    if pilot_template is None and pre_res_alias_peak > glrt_thresh:
+    if pilot_template is None and pre_res_alias_peak > pre_res_alias_thresh:
         reasons.append("PRE_RES_ALIAS_PEAK_EXCEEDS_THRESHOLD")
     if alpha_abs <= eps:
         reasons.append("ZERO_FITTED_TONE")
@@ -585,12 +809,17 @@ def evaluate_pair_glrt_admission(
         pilot_flatness_tmpl=flat_tmpl,
         pilot_flatness_pass=bool(flat_ok),
         glrt_sec_peak=glrt_sec_peak,
-        glrt_threshold=glrt_thresh,
+        glrt_threshold=float(glrt_thresh),
         pre_res_same_branch_alias_peak=pre_res_alias_peak,
         raw_r2_diag=raw_r2,
-        expected_single_tone_r2_diag=expected_single_tone_r2(s2_f),
+        expected_single_tone_r2_diag=expected_single_tone_r2(s2_eff),
         low_contrast_lt_0p15=bool(abs(b_f) < float(mf_b_warn)),
         reject_reasons=tuple(reasons),
+        sigma2_eff=float(s2_eff),
+        sigma2_eff_source=str(s2_src),
+        glrt_threshold_status=str(glrt_thresh_status),
+        primary_amp_norm=float(primary_amp_norm),
+        cfo_max_rad_used=float(cfo_limit),
     )
 
 
@@ -599,10 +828,17 @@ def apply_glrt_admission_gate_to_derot(
     pooled: torch.Tensor,
     *,
     sigma2_hat: float,
+    quiet_vals: np.ndarray | None = None,
     pilot_template: np.ndarray | None = None,
     enforce_gate: bool = True,
+    glrt_level: str = "conformal_999",
+    colored_real_rf: bool = False,
 ) -> tuple[DerotationResult, dict[str, Any]]:
-    """Run Ruling H1 4-part GLRT gate on every active pair of `derot_mf`, zeroing rejected edges."""
+    """Run unified GLRT v2.1-W gate on every active pair of `derot_mf`, zeroing rejected edges.
+
+    Defaults to `glrt_level="conformal_999"` (`alpha_edge = 0.001`), giving Bonferroni
+    page-level FWER `<= 6 * 0.001 = 0.006 <= 0.01` across all 6 edges of `K_4`.
+    """
     assert derot_mf.mf_b is not None and derot_mf.mf_q_branch is not None
     c_pairs, _, _, _ = _compute_pair_cross_and_dens(pooled)
     W = int(pooled.shape[-1])
@@ -621,6 +857,8 @@ def apply_glrt_admission_gate_to_derot(
     min_mf_b = 1.0
     max_glrt_peak = 0.0
     min_raw_r2 = 1.0
+    edge_s2_effs: list[float] = []
+    edge_thresholds: list[float] = []
 
     for p_idx, (i, j) in enumerate(PAIR_INDICES_4):
         if not bool(derot_mf.support_M[0, i, j].item()):
@@ -639,9 +877,16 @@ def apply_glrt_admission_gate_to_derot(
             j=j,
             slot_i_mean_power=float(slot_p[0, i].item()),
             slot_j_mean_power=float(slot_p[0, j].item()),
+            slot_i_iq=pooled[0, i],
+            slot_j_iq=pooled[0, j],
+            quiet_vals=quiet_vals,
             pilot_template=pilot_template,
+            glrt_level=glrt_level,
+            colored_real_rf=colored_real_rf,
         )
         decisions.append(dec.to_dict())
+        edge_s2_effs.append(float(dec.sigma2_eff))
+        edge_thresholds.append(float(dec.glrt_threshold))
         min_mf_b = min(min_mf_b, abs(dec.mf_b))
         max_glrt_peak = max(max_glrt_peak, dec.glrt_sec_peak)
         min_raw_r2 = min(min_raw_r2, dec.raw_r2_diag)
@@ -678,11 +923,24 @@ def apply_glrt_admission_gate_to_derot(
         slot_omega=derot_mf.slot_omega,
         slot_omega_valid=derot_mf.slot_omega_valid,
     )
+    s2_eff_med = float(np.median(edge_s2_effs)) if edge_s2_effs else max(0.0, float(sigma2_hat))
+    if edge_thresholds:
+        thresh_report = float(max(edge_thresholds))
+        thresh_med = float(np.median(edge_thresholds))
+    else:
+        thresh_report, _ = calibrated_glrt_threshold(
+            s2_eff_med, window_len=W, level=glrt_level, colored_real_rf=colored_real_rf
+        )
+        thresh_med = thresh_report
+
     telemetry = {
+        "glrt_calib_version": GLRT_CALIB_VERSION_W,
         "gate_enforced": bool(enforce_gate),
         "sigma2_hat": float(sigma2_hat),
-        "glrt_threshold": float(glrt_secondary_peak_threshold(sigma2_hat, window_len=W)),
-        "expected_single_tone_r2_diag": float(expected_single_tone_r2(sigma2_hat)),
+        "sigma2_eff_median": float(s2_eff_med),
+        "glrt_threshold": float(thresh_report),
+        "glrt_threshold_median": float(thresh_med),
+        "expected_single_tone_r2_diag": float(expected_single_tone_r2(s2_eff_med)),
         "edges_checked": int(n_checked),
         "cfo_rejected_edges": int(n_rejected),
         "edges_admitted": int(n_checked - n_rejected),
@@ -814,7 +1072,573 @@ def _compute_raw_and_em2_defect_pair(
 
 
 # =============================================================================
-# 4. Decoupled Pre-Render Seal & Runtime-Isolated Prompt-Blind v2 Frontend
+# 4. Discrete Physical State (`N_A_NON_ORTHO`), `seal_hermitian_gram_pair_v2`,
+#    and Opt-In `P2-A1` Scalar-CFO Coboundary Shrinkage (Ruling M-1)
+# =============================================================================
+
+
+def _z4_digit_from_complex_v2(z: complex) -> int | None:
+    if z == 0:
+        return None
+    if abs(z.real) >= abs(z.imag):
+        return 0 if z.real >= 0.0 else 2
+    return 1 if z.imag >= 0.0 else 3
+
+
+def extract_discrete_physical_state(state: QuantizedOperatorState) -> dict[str, Any]:
+    """Extract canonical discrete physical state (masks, starts, Z4 axes, SIGN/AXIS, JUMP star).
+
+    Emits `"N_A_NON_ORTHO"` in `pair_sign_h01` whenever `abs(re_s) >= abs(im_s)` and `re_s != 0`,
+    eliminating spurious `+-1 LSB` imaginary-axis sign flips on real-axis (`NON_ORTHO`) edges
+    (Finding #14: fixes `37/128 = 28.9%` false semantic divergence).
+    """
+    slot_valid = tuple(int(r[0]) for r in state.slot_rows)
+    slot_starts = tuple(int(r[1]) for r in state.slot_rows)
+    pair_valid = tuple(int(r[0]) for r in state.pair_rows)
+
+    z4_h0: list[int | None] = []
+    z4_h1: list[int | None] = []
+    sign_h01: list[str] = []
+    axis_h01: list[str] = []
+    neg_deg = [0, 0, 0, 0]
+    all6_valid_and_nonzero_dot = True
+
+    for (i, j), (v, r0, m0, r1, m1) in zip(PAIR_INDICES, state.pair_rows):
+        if not v:
+            z4_h0.append(None)
+            z4_h1.append(None)
+            sign_h01.append("ABSTAIN")
+            axis_h01.append("ABSTAIN")
+            all6_valid_and_nonzero_dot = False
+            continue
+
+        z4_h0.append(_z4_digit_from_complex_v2(complex(r0, m0)))
+        z4_h1.append(_z4_digit_from_complex_v2(complex(r1, m1)))
+
+        im_s = int(m0) + int(m1)
+        re_s = int(r0) + int(r1)
+        if abs(im_s) > abs(re_s):
+            s_val = "POS" if im_s > 0 else "NEG"
+            axis_h01.append(s_val)
+            sign_h01.append(s_val)
+        elif abs(re_s) >= abs(im_s) and re_s != 0:
+            axis_h01.append("NON_ORTHO")
+            sign_h01.append("N_A_NON_ORTHO")
+        else:
+            axis_h01.append("ABSTAIN")
+            sign_h01.append("ABSTAIN")
+
+        dot = int(r0) * int(r1) + int(m0) * int(m1)
+        if dot == 0:
+            all6_valid_and_nonzero_dot = False
+        elif dot < 0:
+            neg_deg[i] += 1
+            neg_deg[j] += 1
+
+    if sum(slot_valid) < 4:
+        jump_star = "N_A"
+    elif not all6_valid_and_nonzero_dot:
+        jump_star = "ABSTAIN"
+    elif sum(neg_deg) == 0:
+        jump_star = "CLEAN"
+    else:
+        centers = [idx for idx, d in enumerate(neg_deg) if d == 3]
+        if len(centers) == 1 and sorted(neg_deg) == [1, 1, 1, 3]:
+            jump_star = f"S{centers[0]}"
+        else:
+            jump_star = "ABSTAIN"
+
+    return {
+        "slot_valid_mask": slot_valid,
+        "slot_starts": slot_starts,
+        "pair_valid_mask": pair_valid,
+        "pair_z4_h0": tuple(z4_h0),
+        "pair_z4_h1": tuple(z4_h1),
+        "pair_sign_h01": tuple(sign_h01),
+        "pair_axis_h01": tuple(axis_h01),
+        "jump_star": jump_star,
+    }
+
+
+def radial_clamp_unit_disk(z: complex) -> tuple[complex, bool]:
+    """Phase-preserving radial projection onto the closed unit disk (`z / |z|` iff `|z| > 1.0`)."""
+    zc = complex(z)
+    if not (math.isfinite(zc.real) and math.isfinite(zc.imag)):
+        raise ValueError(f"Non-finite complex entry in radial_clamp_unit_disk: {z!r}")
+    mag = abs(zc)
+    if mag > 1.0:
+        return complex(zc.real / mag, zc.imag / mag), True
+    return zc, False
+
+
+def _to_batched_4x4_complex(mat: torch.Tensor | np.ndarray, name: str) -> torch.Tensor:
+    t = (
+        mat.detach().to(device="cpu", dtype=torch.complex128)
+        if isinstance(mat, torch.Tensor)
+        else torch.from_numpy(np.asarray(mat, dtype=np.complex128))
+    )
+    if t.ndim == 2:
+        t = t.unsqueeze(0)
+    if t.ndim != 3 or tuple(t.shape) != (1, 4, 4):
+        raise ValueError(f"{name} must have shape (4, 4) or (1, 4, 4), got {tuple(t.shape)}")
+    return t
+
+
+def _to_batched_4x4_bool(mask: torch.Tensor | np.ndarray) -> torch.Tensor:
+    t = (
+        mask.detach().to(device="cpu", dtype=torch.bool)
+        if isinstance(mask, torch.Tensor)
+        else torch.from_numpy(np.asarray(mask, dtype=bool))
+    )
+    if t.ndim == 2:
+        t = t.unsqueeze(0)
+    if t.ndim != 3 or tuple(t.shape) != (1, 4, 4):
+        raise ValueError(f"support_mask must have shape (4, 4) or (1, 4, 4), got {tuple(t.shape)}")
+    return t
+
+
+def seal_hermitian_gram_pair_v2(
+    g_h0: torch.Tensor | np.ndarray,
+    g_h1: torch.Tensor | np.ndarray,
+    g_raw_h0: torch.Tensor | np.ndarray,
+    g_raw_h1: torch.Tensor | np.ndarray,
+    support_mask: torch.Tensor | np.ndarray,
+    *,
+    already_unified: bool = False,
+    codec_name: str = "base352",
+    frontend_name: FrontendNameV2 = PRIMARY_FRONTEND_V2,  # type: ignore[assignment]
+    mode: ControlModeV2 = "full",
+    input_iq_sha256: str = "",
+    slot_rows: Sequence[tuple[int, int, int, int]] | None = None,
+    detection_status: str = "OK",
+    seal_sequence_id: int = 0,
+    diagnostics: Mapping[str, Any] | None = None,
+    codec_renderer: CodecRendererFn | None = None,
+    tokenizer: Any | None = None,
+    eps: float = EPS,
+) -> SealedFrontendTable1BTV2:
+    """Seal an independent `(h0, h1)` Hermitian Gram pair with unified readout + radial clamp.
+
+    - Applies `_unified_readout_matrix` independently to `h0` and `h1` when `already_unified=False`,
+      preventing RMS-inflation overflow (`1.2809` / `1.2978`) without coupling `h0` and `h1`.
+    - Applies exact phase-preserving radial clamp `z / |z|` ONLY when `|z| > 1.0`, eliminating
+      independent Re/Im component clipping distortion.
+    - Uses `extract_discrete_physical_state` emitting `"N_A_NON_ORTHO"` on `NON_ORTHO` edges.
+    """
+    g0_t = enforce_upper_hermitian(_to_batched_4x4_complex(g_h0, "g_h0"), zero_diag=True)
+    g1_t = enforce_upper_hermitian(_to_batched_4x4_complex(g_h1, "g_h1"), zero_diag=True)
+    raw0_t = enforce_upper_hermitian(_to_batched_4x4_complex(g_raw_h0, "g_raw_h0"), zero_diag=True)
+    raw1_t = enforce_upper_hermitian(_to_batched_4x4_complex(g_raw_h1, "g_raw_h1"), zero_diag=True)
+    m_t = _to_batched_4x4_bool(support_mask)
+
+    if already_unified:
+        r0_t = g0_t
+        r1_t = g1_t
+        ok0_t = m_t
+        ok1_t = m_t
+    else:
+        r0_t, ok0_t = _unified_readout_matrix(g0_t, m_t, raw0_t, eps=eps)
+        r1_t, ok1_t = _unified_readout_matrix(g1_t, m_t, raw1_t, eps=eps)
+
+    if slot_rows is None:
+        s_rows = tuple((1, 16 * idx, 100, 100) for idx in range(4))
+    else:
+        s_rows = tuple((int(r[0]), int(r[1]), int(r[2]), int(r[3])) for r in slot_rows)
+        if len(s_rows) != 4:
+            raise ValueError(f"slot_rows must have length 4, got {len(s_rows)}")
+
+    pair_rows: list[tuple[int, int, int, int, int]] = []
+    max_abs_pre_clamp = 0.0
+    max_abs_post_clamp = 0.0
+    n_radial_clipped = 0
+
+    for i, j in PAIR_INDICES_4:
+        edge_active = (
+            bool(m_t[0, i, j].item())
+            and bool(ok0_t[0, i, j].item())
+            and bool(ok1_t[0, i, j].item())
+            and (s_rows[i][0] == 1)
+            and (s_rows[j][0] == 1)
+        )
+        if not edge_active:
+            pair_rows.append((0, 0, 0, 0, 0))
+            continue
+        z0 = complex(r0_t[0, i, j].item())
+        z1 = complex(r1_t[0, i, j].item())
+        max_abs_pre_clamp = max(max_abs_pre_clamp, abs(z0), abs(z1))
+        z0_c, c0 = radial_clamp_unit_disk(z0)
+        z1_c, c1 = radial_clamp_unit_disk(z1)
+        if c0:
+            n_radial_clipped += 1
+        if c1:
+            n_radial_clipped += 1
+        max_abs_post_clamp = max(max_abs_post_clamp, abs(z0_c), abs(z1_c))
+        pair_rows.append(
+            (
+                1,
+                _quant_unit(z0_c.real),
+                _quant_unit(z0_c.imag),
+                _quant_unit(z1_c.real),
+                _quant_unit(z1_c.imag),
+            )
+        )
+
+    state = _assemble_canonical_state(
+        mode=mode,
+        detection_status=detection_status,
+        slot_rows=s_rows,
+        pair_rows=tuple(pair_rows),
+    )
+    disc_state = extract_discrete_physical_state(state)
+
+    if not input_iq_sha256:
+        h = hashlib.sha256()
+        h.update(raw0_t.numpy().tobytes())
+        h.update(raw1_t.numpy().tobytes())
+        h.update(m_t.numpy().tobytes())
+        iq_tag = h.hexdigest()
+    else:
+        iq_tag = str(input_iq_sha256)
+
+    diag_out: dict[str, Any] = dict(diagnostics) if diagnostics is not None else {}
+    diag_out["seal_v2_readout"] = {
+        "already_unified": bool(already_unified),
+        "max_abs_pre_clamp": float(max_abs_pre_clamp),
+        "max_abs_post_clamp": float(max_abs_post_clamp),
+        "n_radial_clipped": int(n_radial_clipped),
+        "distinct_h0_h1_preserved": True,
+        "non_ortho_sign_safe": True,
+        "pair_sign_h01": list(disc_state["pair_sign_h01"]),
+        "pair_axis_h01": list(disc_state["pair_axis_h01"]),
+    }
+    return _seal_table_v2(
+        frontend_name=frontend_name,
+        mode=mode,
+        state=state,
+        input_iq_sha256=iq_tag,
+        seal_sequence_id=int(seal_sequence_id),
+        diagnostics=diag_out,
+        codec_name=codec_name,
+        codec_renderer=codec_renderer,
+        tokenizer=tokenizer,
+    )
+
+
+# Exact chi-square(df, 1 - 1e-4) upper quantiles (verified via exact regularized gamma)
+_CHI2_UPPER_1EM4_TABLE: dict[int, float] = {
+    1: 15.136705226623606,
+    2: 18.420680743952367,
+    3: 21.107512718281915,
+    4: 23.512746233252430,
+    5: 25.744792634873940,
+    6: 27.856336350618740,
+    7: 29.877527495736020,
+    8: 31.827627392344060,
+    9: 33.719901843235770,
+    10: 35.564030187539880,
+    11: 37.367007563278490,
+    12: 39.134419808991930,
+    13: 40.870733997221010,
+    14: 42.579538452382820,
+    15: 44.263733809238920,
+}
+
+
+def _reg_upper_gamma_q(a: float, x: float) -> float:
+    """Regularized upper incomplete gamma Q(a, x) = Gamma(a, x) / Gamma(a) (zero scipy dep)."""
+    if x <= 0.0:
+        return 1.0
+    if x < a + 1.0:
+        # Series representation for P(a, x) -> Q = 1 - P
+        ap = a
+        term = 1.0 / a
+        total = term
+        for _ in range(300):
+            ap += 1.0
+            term *= x / ap
+            total += term
+            if abs(term) <= abs(total) * 1e-14:
+                break
+        p_val = total * math.exp(-x + a * math.log(x) - math.lgamma(a))
+        return max(0.0, min(1.0, 1.0 - p_val))
+    # Lentz continued fraction for Q(a, x)
+    fpmin = 1e-300
+    b = x + 1.0 - a
+    c = 1.0 / fpmin
+    d = 1.0 / b
+    h = d
+    for i in range(1, 300):
+        an = -float(i) * (float(i) - a)
+        b += 2.0
+        d = an * d + b
+        if abs(d) < fpmin:
+            d = fpmin
+        c = b + an / c
+        if abs(c) < fpmin:
+            c = fpmin
+        d = 1.0 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) <= 1e-14:
+            break
+    q_val = math.exp(-x + a * math.log(x) - math.lgamma(a)) * h
+    return max(0.0, min(1.0, q_val))
+
+
+def _chi2_upper_quantile(df: int, alpha: float = 1e-4) -> float:
+    """Exact chi-square(df) upper quantile `x` solving `P(Chi2_df >= x) = alpha`."""
+    d = int(df)
+    if d < 1:
+        raise ValueError(f"df must be >= 1, got {df!r}")
+    if abs(float(alpha) - 1e-4) <= 1e-15 and d in _CHI2_UPPER_1EM4_TABLE:
+        return float(_CHI2_UPPER_1EM4_TABLE[d])
+    a = 0.5 * float(d)
+    lo = 0.0
+    hi = max(float(d) + 10.0 * math.sqrt(2.0 * float(d)), 50.0)
+    while _reg_upper_gamma_q(a, 0.5 * hi) > alpha:
+        hi *= 2.0
+    for _ in range(96):
+        mid = 0.5 * (lo + hi)
+        if _reg_upper_gamma_q(a, 0.5 * mid) > alpha:
+            lo = mid
+        else:
+            hi = mid
+    return float(0.5 * (lo + hi))
+
+
+def project_and_shrink_cfo_coboundary(
+    nu_mat: torch.Tensor | np.ndarray,
+    support_M: torch.Tensor | np.ndarray,
+    sigma2_eff: float,
+    *,
+    n_nodes: int | None = None,
+    window_len: int = BURST_LEN,
+    chi2_thresh: float | None = None,
+    alpha_null: float = 1e-4,
+    shrink_null_cfo: bool = True,
+    eps: float = EPS,
+) -> tuple[torch.Tensor, dict[str, Any]]:
+    """Opt-in P2-A1 scalar-CFO coboundary projection & subspace-whitened null shrinkage.
+
+    Hard invariants (Ruling M-1 / Finding #15):
+    - Operates STRICTLY on real scalar time-domain CFOs `nu_ij` (rad/sample). Rejects complex
+      inputs and NEVER touches Gram phases `arg(G_ij)` or Block D holonomy.
+    - Uses `EM2 alpha = 0.65` unchanged downstream (NO `P2-A2` `alpha_eff = 0.0` bypass).
+    - Exact for BOTH complete graphs `|M| = C(N, 2)` (`P_cob = B B^T / N`, `df = N - 1`,
+      `lambda_cob = N*v_slot + v_prod`) AND partial-support graphs `|M| < C(N, 2)` via
+      SVD subspace whitening of `Sigma_M = v_slot * (B_M B_M^T) + v_prod * I_m` on `im(B_M)`.
+    """
+    if isinstance(nu_mat, torch.Tensor):
+        if nu_mat.is_complex():
+            raise ValueError(
+                "project_and_shrink_cfo_coboundary strictly operates on real scalar time-domain "
+                "CFOs nu_ij (never complex Gram entries / arg(G_ij))."
+            )
+        nu_t = nu_mat.detach().to(device="cpu", dtype=torch.float64)
+        was_2d = nu_t.ndim == 2
+        if was_2d:
+            nu_t = nu_t.unsqueeze(0)
+        out_dtype = nu_mat.dtype
+        out_device = nu_mat.device
+    else:
+        arr_np = np.asarray(nu_mat)
+        if np.iscomplexobj(arr_np):
+            raise ValueError(
+                "project_and_shrink_cfo_coboundary strictly operates on real scalar time-domain "
+                "CFOs nu_ij (never complex Gram entries / arg(G_ij))."
+            )
+        nu_t = torch.from_numpy(arr_np.astype(np.float64))
+        was_2d = nu_t.ndim == 2
+        if was_2d:
+            nu_t = nu_t.unsqueeze(0)
+        out_dtype = torch.float64
+        out_device = torch.device("cpu")
+
+    if nu_t.ndim != 3 or nu_t.shape[1] != nu_t.shape[2]:
+        raise ValueError(f"nu_mat must have shape (N, N) or (B, N, N), got {tuple(nu_t.shape)}")
+    B_sz, N, _ = nu_t.shape
+    if n_nodes is not None and int(n_nodes) != int(N):
+        raise ValueError(f"n_nodes={n_nodes} does not match nu_mat shape N={N}")
+    if N < 2:
+        raise ValueError(f"n_nodes must be >= 2, got {N}")
+    if B_sz != 1:
+        raise ValueError(f"Expected single-graph batch B=1, got B={B_sz}")
+
+    m_t = (
+        support_M.detach().to(device="cpu", dtype=torch.bool)
+        if isinstance(support_M, torch.Tensor)
+        else torch.from_numpy(np.asarray(support_M, dtype=bool))
+    )
+    if m_t.ndim == 2:
+        m_t = m_t.unsqueeze(0)
+    if tuple(m_t.shape) != (1, N, N):
+        raise ValueError(f"support_M shape {tuple(m_t.shape)} != (1, {N}, {N})")
+
+    s2 = max(0.0, float(sigma2_eff))
+    w = int(window_len)
+    if not math.isfinite(s2) or w < 2:
+        raise ValueError(f"Invalid sigma2_eff={sigma2_eff!r} or window_len={window_len!r}")
+
+    nu_np = nu_t[0].numpy()
+    if not np.all(np.isfinite(nu_np)):
+        raise ValueError("nu_mat contains non-finite values")
+    m_np = m_t[0].numpy()
+
+    active_edges: list[tuple[int, int]] = [
+        (i, j) for i in range(N) for j in range(i + 1, N) if bool(m_np[i, j] and m_np[j, i])
+    ]
+    n_active = len(active_edges)
+    if n_active == 0:
+        zeros = torch.zeros_like(nu_t)
+        res_t = zeros[0] if was_2d else zeros
+        return res_t.to(device=out_device, dtype=out_dtype), {
+            "n_nodes": int(N),
+            "active_edges": 0,
+            "is_complete_graph": False,
+            "rank_coboundary": 0,
+            "t_cob": 0.0,
+            "chi2_threshold": 0.0,
+            "shrunk_to_zero": bool(shrink_null_cfo),
+            "shrink_null_cfo": bool(shrink_null_cfo),
+            "r_cyc": 0.0,
+            "coboundary_eigenvalues": [],
+            "sigma2_eff": float(s2),
+            "window_len": int(w),
+            "em2_alpha_frozen": float(EM2_ALPHA_FROZEN_V2),
+            "domain": "REAL_SCALAR_TIME_DOMAIN_CFO_ONLY",
+        }
+
+    # Build directed incidence matrix B_M in {-1, 0, +1}^{m x N}: (B_M omega)_{ij} = omega_j - omega_i
+    b_mat = np.zeros((n_active, N), dtype=np.float64)
+    nu_vec = np.zeros(n_active, dtype=np.float64)
+    for e_idx, (i, j) in enumerate(active_edges):
+        b_mat[e_idx, i] = -1.0
+        b_mat[e_idx, j] = +1.0
+        nu_vec[e_idx] = 0.5 * (float(nu_np[i, j]) - float(nu_np[j, i]))
+
+    # SVD of B_M = U S V^T gives exact coboundary basis U_r and exact B_M B_M^T eigenvalues s_k^2
+    u_svd, s_svd, _ = np.linalg.svd(b_mat, full_matrices=False)
+    rank = int(np.sum(s_svd > 1e-10))
+    u_r = u_svd[:, :rank]
+    s2_eigs = s_svd[:rank] ** 2  # For complete K_N, all N-1 eigenvalues equal N; partial K_4 has e.g. {4, 4, 2}
+
+    y_proj = u_r.T @ nu_vec
+    nu_cob = u_r @ y_proj
+    r_cyc = float(np.linalg.norm(nu_vec - nu_cob))
+
+    denom_crb = float(w * (w * w - 1))
+    v_slot = (6.0 * s2) / denom_crb
+    v_prod = (6.0 * s2 * s2) / denom_crb
+    lam_modes = v_slot * s2_eigs + v_prod
+
+    thresh_used = (
+        float(chi2_thresh)
+        if chi2_thresh is not None
+        else _chi2_upper_quantile(rank, alpha=float(alpha_null))
+    )
+
+    if s2 <= 0.0:
+        cob_norm = float(np.linalg.norm(nu_cob))
+        t_cob = 0.0 if cob_norm <= 1e-12 else 1e18
+    else:
+        t_cob = float(np.sum((y_proj * y_proj) / np.maximum(lam_modes, float(eps))))
+
+    shrunk = bool(shrink_null_cfo and (t_cob < thresh_used))
+    nu_use = np.zeros_like(nu_cob) if shrunk else nu_cob
+
+    out_np = np.zeros((N, N), dtype=np.float64)
+    for e_idx, (i, j) in enumerate(active_edges):
+        val = float(nu_use[e_idx])
+        out_np[i, j] = val
+        out_np[j, i] = -val
+
+    out_t = torch.from_numpy(out_np).unsqueeze(0)
+    if was_2d:
+        out_t = out_t[0]
+    info: dict[str, Any] = {
+        "n_nodes": int(N),
+        "active_edges": int(n_active),
+        "is_complete_graph": bool(n_active == (N * (N - 1)) // 2),
+        "rank_coboundary": int(rank),
+        "t_cob": float(t_cob),
+        "chi2_threshold": float(thresh_used),
+        "shrunk_to_zero": bool(shrunk),
+        "shrink_null_cfo": bool(shrink_null_cfo),
+        "r_cyc": float(r_cyc),
+        "nu_cob_l2": float(np.linalg.norm(nu_cob)),
+        "coboundary_eigenvalues": [float(x) for x in s2_eigs],
+        "mode_variances": [float(x) for x in lam_modes],
+        "sigma2_eff": float(s2),
+        "window_len": int(w),
+        "em2_alpha_frozen": float(EM2_ALPHA_FROZEN_V2),
+        "domain": "REAL_SCALAR_TIME_DOMAIN_CFO_ONLY",
+    }
+    return out_t.to(device=out_device, dtype=out_dtype), info
+
+
+def _apply_p2_a1_coboundary_shrinkage_to_derot(
+    derot_gated: DerotationResult,
+    pooled: torch.Tensor,
+    slot_valid: np.ndarray,
+    *,
+    sigma2_eff: float,
+    window_len: int = BURST_LEN,
+    shrink_null_cfo: bool = True,
+    eps: float = EPS,
+) -> tuple[DerotationResult, dict[str, Any]]:
+    """Apply opt-in P2-A1 scalar-CFO coboundary shrinkage and rebuild derotated coherences."""
+    nu_shrunk, p2_info = project_and_shrink_cfo_coboundary(
+        derot_gated.nu,
+        derot_gated.support_M,
+        sigma2_eff,
+        n_nodes=int(pooled.shape[1]),
+        window_len=int(window_len),
+        shrink_null_cfo=shrink_null_cfo,
+        eps=eps,
+    )
+    c_pairs, d0, d1, df = _compute_pair_cross_and_dens(pooled)
+    nu_p = torch.zeros((1, 6), dtype=torch.float64)
+    ok_p = torch.zeros((1, 6), dtype=torch.bool)
+    for p_idx, (i, j) in enumerate(PAIR_INDICES_4):
+        active = bool(derot_gated.support_M[0, i, j].item())
+        ok_p[0, p_idx] = active
+        if active:
+            nu_p[0, p_idx] = float(nu_shrunk[0, i, j].item())
+    rebuilt = _build_derotation_from_nu(
+        derot_gated.name,
+        c_pairs,
+        nu_p,
+        ok_p,
+        d0,
+        d1,
+        df,
+        slot_valid,
+        eps=eps,
+        apply_derot=True,
+    )
+    # Preserve gated support mask, mf_b, mf_q_branch
+    rebuilt_gated = DerotationResult(
+        name=rebuilt.name,
+        nu=nu_shrunk,
+        g_full=enforce_upper_hermitian(rebuilt.g_full * derot_gated.support_M.to(dtype=torch.float64), zero_diag=True),
+        g_h0=enforce_upper_hermitian(rebuilt.g_h0 * derot_gated.support_M.to(dtype=torch.float64), zero_diag=True),
+        g_h1=enforce_upper_hermitian(rebuilt.g_h1 * derot_gated.support_M.to(dtype=torch.float64), zero_diag=True),
+        den_full=rebuilt.den_full,
+        den_h0=rebuilt.den_h0,
+        den_h1=rebuilt.den_h1,
+        pair_derot_valid=derot_gated.pair_derot_valid,
+        support_M=derot_gated.support_M,
+        mf_b=derot_gated.mf_b,
+        mf_q_branch=derot_gated.mf_q_branch,
+        kappa=derot_gated.kappa,
+        slot_omega=derot_gated.slot_omega,
+        slot_omega_valid=derot_gated.slot_omega_valid,
+    )
+    return rebuilt_gated, p2_info
+
+
+# =============================================================================
+# 5. Decoupled Pre-Render Seal & Runtime-Isolated Prompt-Blind v2 Frontend
 # =============================================================================
 
 
@@ -980,23 +1804,50 @@ class PromptBlindPhysicalFrontend1BTV2:
             else:
                 loc = localize_full_page(c128, window_len=meta.window_len, hop_len=meta.hop_len, eps=EPS)
                 derot_mf = run_derotator_v2("MF", loc.pooled, loc.slot_valid, eps=EPS)
-                s2_hat = (
-                    float(meta.noise_var_sigma2_override)
-                    if meta.noise_var_sigma2_override is not None
-                    else estimate_off_burst_noise_variance(
+                if meta.noise_var_sigma2_override is not None:
+                    quiet_vals_arr: np.ndarray | None = None
+                    s2_hat = float(meta.noise_var_sigma2_override)
+                else:
+                    quiet_vals_arr = extract_off_burst_quiet_samples(
                         c128,
                         [int(x) for x in loc.slot_sample_starts[0]],
                         window_len=meta.window_len,
                         hop_len=meta.hop_len,
                     )
-                )
+                    s2_hat = (
+                        float(
+                            max(
+                                0.0,
+                                np.mean(
+                                    quiet_vals_arr.real * quiet_vals_arr.real
+                                    + quiet_vals_arr.imag * quiet_vals_arr.imag,
+                                    dtype=np.float64,
+                                ),
+                            )
+                        )
+                        if quiet_vals_arr.size > 0
+                        else 0.0
+                    )
                 derot_gated, glrt_tel = apply_glrt_admission_gate_to_derot(
                     derot_mf,
                     loc.pooled,
                     sigma2_hat=s2_hat,
+                    quiet_vals=quiet_vals_arr,
                     pilot_template=meta.pilot_template,
                     enforce_gate=meta.enforce_glrt_gate,
+                    colored_real_rf=meta.colored_real_rf,
                 )
+                p2_diag: dict[str, Any] | None = None
+                if meta.p2_mode == "cob_null_shrink_p2_a1":
+                    derot_gated, p2_diag = _apply_p2_a1_coboundary_shrinkage_to_derot(
+                        derot_gated,
+                        loc.pooled,
+                        loc.slot_valid,
+                        sigma2_eff=float(glrt_tel["sigma2_eff_median"]),
+                        window_len=meta.window_len,
+                        shrink_null_cfo=True,
+                        eps=EPS,
+                    )
                 arm_res = run_graph_arm(
                     arm_name,
                     derot_gated,
@@ -1016,8 +1867,11 @@ class PromptBlindPhysicalFrontend1BTV2:
                     pair_rows=pair_rows,
                 )
                 em2_h0, em2_h1 = (arm_res.G_h0, arm_res.G_h1) if arm_name == "EM2" else (None, None)
-                diag["derotator"] = "MF_GLRT_V2"
+                diag["derotator"] = "MF_GLRT_V2_1_W"
                 diag["graph_arm"] = arm_name
+                diag["p2_mode"] = str(meta.p2_mode)
+                if p2_diag is not None:
+                    diag["p2_a1_coboundary"] = p2_diag
                 diag["glrt_admission"] = glrt_tel
                 diag["support_valid_edges"] = int(derot_gated.support_M.sum().item()) // 2
                 diag["detected_starts"] = [int(r[1]) for r in state.slot_rows if r[0] == 1]
@@ -1123,8 +1977,14 @@ def extract_all_frontends_shared_pass_v2(
     codec_renderer: CodecRendererFn | None = None,
     tokenizer: Any | None = None,
     frontends: Sequence[FrontendNameV2] = ALL_FRONTENDS_V2,  # type: ignore[assignment]
+    p2_mode: P2ModeV2 = "frozen_v2",
+    colored_real_rf: bool = False,
 ) -> dict[FrontendNameV2, SealedFrontendTable1BTV2]:
     """Compute requested v2 frontends sharing the single F+MF+GLRT pass across EM2/EDGE/SINGER."""
+    if p2_mode not in ("frozen_v2", "cob_null_shrink_p2_a1"):
+        raise ValueError(
+            f"Unsupported p2_mode={p2_mode!r}; allowed=('frozen_v2', 'cob_null_shrink_p2_a1')"
+        )
     fe = PromptBlindPhysicalFrontend1BTV2()
     want = tuple(frontends)
     if mode != "full":
@@ -1143,6 +2003,8 @@ def extract_all_frontends_shared_pass_v2(
                     else None
                 ),
                 codec_name=codec_name,
+                p2_mode=p2_mode,
+                colored_real_rf=colored_real_rf,
             )
             out[fn] = fe.extract_and_seal(
                 measured_iq, meta, codec_renderer=codec_renderer, tokenizer=tokenizer
@@ -1159,23 +2021,50 @@ def extract_all_frontends_shared_pass_v2(
 
     if need_mf and loc is not None:
         derot_mf = run_derotator_v2("MF", loc.pooled, loc.slot_valid, eps=EPS)
-        s2_hat = (
-            float(noise_var_sigma2_override)
-            if noise_var_sigma2_override is not None
-            else estimate_off_burst_noise_variance(
+        if noise_var_sigma2_override is not None:
+            quiet_vals_arr: np.ndarray | None = None
+            s2_hat = float(noise_var_sigma2_override)
+        else:
+            quiet_vals_arr = extract_off_burst_quiet_samples(
                 c128,
                 [int(x) for x in loc.slot_sample_starts[0]],
                 window_len=BURST_LEN,
                 hop_len=HOP_LEN,
             )
-        )
+            s2_hat = (
+                float(
+                    max(
+                        0.0,
+                        np.mean(
+                            quiet_vals_arr.real * quiet_vals_arr.real
+                            + quiet_vals_arr.imag * quiet_vals_arr.imag,
+                            dtype=np.float64,
+                        ),
+                    )
+                )
+                if quiet_vals_arr.size > 0
+                else 0.0
+            )
         derot_gated, glrt_tel = apply_glrt_admission_gate_to_derot(
             derot_mf,
             loc.pooled,
             sigma2_hat=s2_hat,
+            quiet_vals=quiet_vals_arr,
             pilot_template=pilot_template,
             enforce_gate=True,
+            colored_real_rf=colored_real_rf,
         )
+        p2_diag: dict[str, Any] | None = None
+        if p2_mode == "cob_null_shrink_p2_a1":
+            derot_gated, p2_diag = _apply_p2_a1_coboundary_shrinkage_to_derot(
+                derot_gated,
+                loc.pooled,
+                loc.slot_valid,
+                sigma2_eff=float(glrt_tel["sigma2_eff_median"]),
+                window_len=BURST_LEN,
+                shrink_null_cfo=True,
+                eps=EPS,
+            )
         slot_rows_f, n_det_f = _slot_rows_from_loc_and_power(loc, c64, zero_powers=False)
         status_f = "OK" if n_det_f > 0 else "MISSING_OR_OVERFLOW"
         if glrt_tel["cfo_rejected_edges"] > 0 and glrt_tel["edges_admitted"] == 0:
@@ -1199,27 +2088,31 @@ def extract_all_frontends_shared_pass_v2(
                 pair_rows=pair_rows,
             )
             em2_h0, em2_h1 = (arm_res.G_h0, arm_res.G_h1) if arm_name == "EM2" else (None, None)
+            arm_diag: dict[str, Any] = {
+                "frontend_name": fn,
+                "mode": "full",
+                "is_deployable": True,
+                "preserves_independent_h0_h1": True,
+                "forces_rank1_graph_closure": bool(fn == "T_SINGER"),
+                "em2_alpha_frozen": float(EM2_ALPHA_FROZEN_V2),
+                "q4_deprecated": True,
+                "derotator": "MF_GLRT_V2_1_W",
+                "graph_arm": arm_name,
+                "p2_mode": str(p2_mode),
+                "glrt_admission": glrt_tel,
+                "support_valid_edges": supp_edges,
+                "detected_starts": [int(r[1]) for r in state.slot_rows if r[0] == 1],
+                "holonomy_defect": _compute_raw_and_em2_defect_pair(derot_gated, em2_h0, em2_h1),
+            }
+            if p2_diag is not None:
+                arm_diag["p2_a1_coboundary"] = p2_diag
             out_map[fn] = _seal_table_v2(  # type: ignore[index]
                 frontend_name=fn,  # type: ignore[arg-type]
                 mode="full",
                 state=state,
                 input_iq_sha256=iq_sha,
                 seal_sequence_id=0,
-                diagnostics={
-                    "frontend_name": fn,
-                    "mode": "full",
-                    "is_deployable": True,
-                    "preserves_independent_h0_h1": True,
-                    "forces_rank1_graph_closure": bool(fn == "T_SINGER"),
-                    "em2_alpha_frozen": float(EM2_ALPHA_FROZEN_V2),
-                    "q4_deprecated": True,
-                    "derotator": "MF_GLRT_V2",
-                    "graph_arm": arm_name,
-                    "glrt_admission": glrt_tel,
-                    "support_valid_edges": supp_edges,
-                    "detected_starts": [int(r[1]) for r in state.slot_rows if r[0] == 1],
-                    "holonomy_defect": _compute_raw_and_em2_defect_pair(derot_gated, em2_h0, em2_h1),
-                },
+                diagnostics=arm_diag,
                 codec_name=codec_name,
                 codec_renderer=codec_renderer,
                 tokenizer=tokenizer,
@@ -1359,6 +2252,7 @@ __all__ = [
     "EdgeGLRTDecision",
     "FrontendNameV2",
     "OracleDiagnosticMetadata",
+    "P2ModeV2",
     "PERMITTED_METADATA_KEYS_V2",
     "PermittedPhysicalMetadataV2",
     "PromptBlindIsolationError",
@@ -1377,8 +2271,12 @@ __all__ = [
     "extract_all_frontends_shared_pass_v2",
     "extract_b0_phys_cal_state",
     "extract_discrete_physical_state",
+    "extract_off_burst_quiet_samples",
     "glrt_secondary_peak_threshold",
+    "project_and_shrink_cfo_coboundary",
+    "radial_clamp_unit_disk",
     "run_derotator_v2",
+    "seal_hermitian_gram_pair_v2",
     "solve_sealed_table_rule_host",
     "theoretical_em2_contraction_factor",
 ]

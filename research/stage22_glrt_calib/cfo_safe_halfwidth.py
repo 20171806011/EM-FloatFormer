@@ -867,6 +867,253 @@ def build_cfo_provenance_bundle(
     }
 
 
+# =============================================================================
+# 6. GLRT v2.1-W Parameterized Safe Half-Width & P2-E Branch-Aware Dyadic Ladder
+# =============================================================================
+
+
+def cfo_safe_halfwidth(lag_samples: int) -> float:
+    """Exact alias-free CFO half-width `pi / lag_samples` (rad/sample) for a given lag.
+
+    Canonical values:
+    - `lag_samples = 256` (Stage 22 1B-T two-half `W=512`): `pi / 256 ~= 0.0122718 rad/sample`
+    - `lag_samples = 64`  (802.11a Moose L-LTF): `pi / 64 ~= 0.0490874 rad/sample`
+    - `lag_samples = 16`  (802.11a Schmidl-Cox L-STF): `pi / 16 ~= 0.1963495 rad/sample`
+    """
+    lag = int(lag_samples)
+    if lag < 1:
+        raise ValueError(f"lag_samples must be >= 1, got {lag_samples!r}")
+    return float(math.pi / float(lag))
+
+
+def _dyadic_lags_for_window(window_len: int) -> tuple[int, ...]:
+    w = int(window_len)
+    if w < 4:
+        raise ValueError(f"window_len must be >= 4, got {window_len!r}")
+    max_lag = w // 2
+    lags: list[int] = []
+    lag = 1
+    while lag <= max_lag:
+        lags.append(lag)
+        lag *= 2
+    return tuple(lags)
+
+
+def _dyadic_unwrap_single_branch(
+    c_branch: np.ndarray,
+    lags: tuple[int, ...],
+    tau: np.ndarray,
+    *,
+    refine_newton_steps: int = 4,
+    eps: float = 1e-12,
+) -> tuple[float, float, list[dict[str, float]]]:
+    """Coarse-to-fine dyadic autocorrelation phase unwrapper on a single branch `q in {+1, -1}`."""
+    w = int(c_branch.size)
+    trace: list[dict[str, float]] = []
+    nu_hat = 0.0
+    for idx, lag in enumerate(lags):
+        r_lag = complex(np.vdot(c_branch[: w - lag], c_branch[lag:]))
+        psi_lag = float(math.atan2(r_lag.imag, r_lag.real)) if abs(r_lag) > eps else 0.0
+        if idx == 0:
+            nu_hat = float(wrap_principal_neg_pi_to_pi(psi_lag / float(lag)))
+        else:
+            pred = float(lag) * nu_hat
+            delta_psi = float(wrap_principal_neg_pi_to_pi(psi_lag - pred))
+            nu_hat = float(wrap_principal_neg_pi_to_pi(nu_hat + delta_psi / float(lag)))
+        trace.append(
+            {
+                "lag": float(lag),
+                "abs_r_lag": float(abs(r_lag)),
+                "psi_lag_rad": psi_lag,
+                "nu_hat_rad": nu_hat,
+            }
+        )
+
+    # Safeguarded local Newton polish strictly inside the dyadic basin (|step| <= pi / W)
+    max_step = math.pi / float(max(w, 1))
+    tau2 = tau * tau
+
+    def _eval_j(nu_val: float) -> tuple[np.ndarray, complex, float]:
+        ph = -nu_val * tau
+        se = c_branch * (np.cos(ph) + 1j * np.sin(ph))
+        s0 = complex(np.sum(se))
+        return se, s0, float(s0.real * s0.real + s0.imag * s0.imag)
+
+    se, s0, j_cur = _eval_j(nu_hat)
+    for _ in range(max(0, int(refine_newton_steps))):
+        s1 = complex(np.sum((-1j * tau) * se))
+        s2 = complex(np.sum((-tau2) * se))
+        j1 = 2.0 * (s0.real * s1.real + s0.imag * s1.imag)
+        j2 = 2.0 * ((s1.real * s1.real + s1.imag * s1.imag) + (s0.real * s2.real + s0.imag * s2.imag))
+        if j2 >= -eps:
+            break
+        step = max(-max_step, min(max_step, j1 / j2))
+        nu_cand = float(wrap_principal_neg_pi_to_pi(nu_hat - step))
+        se_c, s0_c, j_c = _eval_j(nu_cand)
+        if j_c >= j_cur:
+            nu_hat, se, s0, j_cur = nu_cand, se_c, s0_c, j_c
+        else:
+            break
+
+    return float(nu_hat), float(j_cur), trace
+
+
+def unwrap_branch_aware_dyadic_ladder(
+    c_seq: np.ndarray,
+    *,
+    window_len: int | None = None,
+    lags: Sequence[int] | None = None,
+    refine_newton_steps: int = 4,
+    eps: float = 1e-12,
+) -> tuple[float, int, dict[str, Any]]:
+    """P2-E branch-aware dyadic ladder (`lags = 2**k <= W // 2`) over `q in {+1, -1}`.
+
+    Avoids the `>= 30 dB` CRT(256, 255) cycle-slip cliff by recursively unwrapping from
+    `lag = 1` up to `2**k <= W // 2` on both two-half jump branches `q = +1` (no sign flip)
+    and `q = -1` (half-window `pi` jump), selecting `(nu_hat, q_hat)` by coherent MF energy
+    `J(nu, q) = |sum_t c^(q)[t] exp(-i nu tau[t])|^2`.
+    """
+    arr = np.asarray(c_seq, dtype=np.complex128).reshape(-1)
+    w = int(arr.size) if window_len is None else int(window_len)
+    if w < 4:
+        raise ValueError(f"window_len must be >= 4, got {w}")
+    if arr.size != w:
+        raise ValueError(f"c_seq length {arr.size} != window_len {w}")
+    if not np.all(np.isfinite(arr.real)) or not np.all(np.isfinite(arr.imag)):
+        raise ValueError("c_seq contains non-finite values")
+
+    if lags is None:
+        lag_tuple = _dyadic_lags_for_window(w)
+    else:
+        lag_tuple = tuple(sorted({int(l) for l in lags}))
+        if not lag_tuple or lag_tuple[0] < 1 or lag_tuple[-1] > (w // 2):
+            raise ValueError(f"All lags must satisfy 1 <= lag <= W // 2 ({w // 2}), got {lag_tuple}")
+
+    half = w // 2
+    tau = np.arange(w, dtype=np.float64) - 0.5 * float(w - 1)
+    c_pos = arr
+    c_neg = arr.copy()
+    c_neg[half:] = -c_neg[half:]
+
+    nu_pos, j_pos, trace_pos = _dyadic_unwrap_single_branch(
+        c_pos, lag_tuple, tau, refine_newton_steps=refine_newton_steps, eps=eps
+    )
+    nu_neg, j_neg, trace_neg = _dyadic_unwrap_single_branch(
+        c_neg, lag_tuple, tau, refine_newton_steps=refine_newton_steps, eps=eps
+    )
+
+    if j_neg > j_pos:
+        q_hat = -1
+        nu_hat = nu_neg
+        trace_win = trace_neg
+    else:
+        q_hat = +1
+        nu_hat = nu_pos
+        trace_win = trace_pos
+
+    mf_contrast = float(abs(j_pos - j_neg) / max(j_pos + j_neg, eps))
+    diag: dict[str, Any] = {
+        "window_len": int(w),
+        "lags": list(lag_tuple),
+        "branch_selected": int(q_hat),
+        "nu_hat_rad": float(nu_hat),
+        "nu_by_branch": {"+1": float(nu_pos), "-1": float(nu_neg)},
+        "j_by_branch": {"+1": float(j_pos), "-1": float(j_neg)},
+        "mf_branch_contrast": mf_contrast,
+        "dyadic_trace_win": trace_win,
+    }
+    return float(nu_hat), int(q_hat), diag
+
+
+def build_dyadic_noisy_coverage_certificate(
+    *,
+    window_len: int = DEFAULT_WINDOW_LEN,
+    snr_grid_db: Sequence[float] = (0.0, 5.0, 10.0, 20.0),
+    n_trials: int = 512,
+    true_nu_rad: float = 0.025,
+    true_q: int = -1,
+    slip_tol_rad: float | None = None,
+    min_reliability_cp95_lb: float = 0.99,
+    seed_idx: int = 0,
+) -> dict[str, Any]:
+    """Empirical noisy-coverage certificate for `unwrap_branch_aware_dyadic_ladder` (`>= 0 dB`)."""
+    w = int(window_len)
+    n = int(n_trials)
+    if true_q not in (-1, +1):
+        raise ValueError(f"true_q must be +1 or -1, got {true_q!r}")
+    half = w // 2
+    tau = np.arange(w, dtype=np.float64) - 0.5 * float(w - 1)
+    tol = float(math.pi / float(w)) if slip_tol_rad is None else float(slip_tol_rad)
+    lags = _dyadic_lags_for_window(w)
+
+    rows: list[dict[str, Any]] = []
+    certified_snrs: list[float] = []
+    for snr_db in snr_grid_db:
+        snr = float(snr_db)
+        sigma2 = float(10.0 ** (-snr / 10.0))
+        sigma_iq = math.sqrt(0.5 * sigma2)
+        tag = f"{PACKAGE_DOMAIN_PREFIX}|DYADIC_NOISY|W{w}|q{true_q}|snr{snr:.1f}|n{n}|s{int(seed_idx)}"
+        seed = int.from_bytes(hashlib.sha256(tag.encode("utf-8")).digest()[:16], "big")
+        rng = np.random.Generator(np.random.PCG64(seed))
+
+        ok_cnt = 0
+        nu_errs: list[float] = []
+        for _ in range(n):
+            phi0 = float(rng.uniform(-math.pi, math.pi))
+            p_bits = rng.integers(0, 4, size=w)
+            pilot = np.exp(1j * (0.25 * math.pi + 0.5 * math.pi * p_bits))
+            nu_u = rng.normal(0.0, sigma_iq, size=w) + 1j * rng.normal(0.0, sigma_iq, size=w)
+            nu_v = rng.normal(0.0, sigma_iq, size=w) + 1j * rng.normal(0.0, sigma_iq, size=w)
+            f_u = pilot + nu_u
+            sig_v = pilot * np.exp(1j * (phi0 + float(true_nu_rad) * tau))
+            if true_q < 0:
+                sig_v[half:] = -sig_v[half:]
+            f_v = sig_v + nu_v
+            c_seq = np.conj(f_u) * f_v
+            nu_hat, q_hat, _ = unwrap_branch_aware_dyadic_ladder(c_seq, window_len=w, lags=lags)
+            err = abs(float(wrap_principal_neg_pi_to_pi(nu_hat - float(true_nu_rad))))
+            nu_errs.append(err)
+            if q_hat == true_q and err <= tol:
+                ok_cnt += 1
+
+        cp95_lb = clopper_pearson_one_sided_lower(ok_cnt, n, alpha=0.05)
+        passed_snr = bool(cp95_lb >= float(min_reliability_cp95_lb))
+        if passed_snr:
+            certified_snrs.append(snr)
+        rows.append(
+            {
+                "snr_db": snr,
+                "sigma2_complex_total": sigma2,
+                "n_trials": n,
+                "ok_count": int(ok_cnt),
+                "empirical_slip_or_branch_err_rate": float(1.0 - ok_cnt / float(max(1, n))),
+                "no_slip_cp95_lower_bound": float(cp95_lb),
+                "mean_abs_nu_err_rad": float(np.mean(nu_errs)) if nu_errs else 0.0,
+                "max_abs_nu_err_rad": float(np.max(nu_errs)) if nu_errs else 0.0,
+                "coverage_status": "CERTIFIED_DYADIC_NOISY" if passed_snr else "UNCERTIFIED_LOW_SNR",
+            }
+        )
+
+    min_cert_snr = float(min(certified_snrs)) if certified_snrs else None
+    cert_payload = f"DYADIC_NOISY|{w}|{list(lags)}|{n}|{list(snr_grid_db)}|{seed_idx}|{true_nu_rad}|{true_q}"
+    return {
+        "certificate_id": f"DYADIC_LADDER_W{w}_NOISY_COVERAGE_EMPIRICAL",
+        "certificate_type": "EMPIRICAL_NOISY_COVERAGE_SEPARATE_FROM_ALGEBRA",
+        "provenance_sha256": hashlib.sha256(cert_payload.encode("utf-8")).hexdigest(),
+        "window_len_W": w,
+        "lags": list(lags),
+        "true_nu_rad_per_sample": float(true_nu_rad),
+        "true_q": int(true_q),
+        "slip_tol_rad": float(tol),
+        "n_trials_per_snr": n,
+        "min_reliability_cp95_lb_gate": float(min_reliability_cp95_lb),
+        "derived_from_algebraic_crt": False,
+        "certifies_algebraic_uniqueness": False,
+        "minimum_certified_snr_db": min_cert_snr,
+        "snr_coverage_table": rows,
+    }
+
+
 __all__ = [
     "PRINCIPAL_BRANCH_LABEL",
     "TIME_UNIT",
@@ -874,13 +1121,16 @@ __all__ = [
     "build_cfo_provenance_bundle",
     "build_crt_algebraic_certificate",
     "build_crt_noisy_coverage_certificate",
+    "build_dyadic_noisy_coverage_certificate",
     "build_two_half_geometry_contract",
+    "cfo_safe_halfwidth",
     "clopper_pearson_one_sided_lower",
     "q4_alias_class",
     "q4_naive_fold_estimate",
     "reject_q4_silent_alias",
     "two_half_complex_period",
     "two_half_safe_halfwidth",
+    "unwrap_branch_aware_dyadic_ladder",
     "wrap_principal_neg_pi_to_pi",
     "wrap_principal_neg_pi_to_pi_array",
 ]

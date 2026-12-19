@@ -1100,6 +1100,365 @@ def write_calibration_table(
     return output_path
 
 
+# =============================================================================
+# 4. Unified GLRT v2.1-W: Scale-Invariant Sigma2, PA Clip Gate & Multi-W Table
+# =============================================================================
+
+W_CALIBRATION_GRID: tuple[int, ...] = (52, 256, 512, 1024)
+SNR_GRID_DB_W: tuple[float, ...] = (-10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0)
+GLRT_CALIB_VERSION_W: str = "glrt_v2_1_w_conformal99_s2eff"
+_TABLE_W_CACHE: dict[str, dict[str, Any]] = {}
+
+
+def estimate_effective_sigma2(
+    quiet_vals: np.ndarray | None,
+    p_res: float,
+    sig_scale: float,
+    window_len: int,
+    *,
+    lltf_pair: tuple[np.ndarray, np.ndarray] | None = None,
+    eps: float = 1e-12,
+) -> tuple[float, str]:
+    """Scale-invariant effective noise variance `sigma2_eff = sigma^2 / P_sig` (`1 / SNR`).
+
+    Priority order:
+    1. `lltf_pair = (L1, L2)`: paired 802.11a L-LTF noise variance `||L1 - L2||_2^2 / (2 * N_sc)`,
+       scale-normalized by `max(sig_scale, eps)` (or inferred signal power if `sig_scale <= 0`).
+    2. Non-empty `quiet_vals`: off-burst noise power normalized by `sig_scale` (`mean(|quiet|^2) / sig_scale`),
+       eliminating the `P_sig` power-scale drift across `P_sig in {0.05, 1.0, 10.0}`.
+    3. Empty `quiet_vals` (contiguous frames): exact scale-normalized residual-power plug-in
+       `plugin_sigma2_from_residual_power(p_res / max(sig_scale**2, eps), window_len)`.
+    """
+    w = int(window_len)
+    if w < 3:
+        raise ValueError(f"window_len must be >= 3, got {window_len!r}")
+    eps_f = float(eps)
+    sig_f = float(sig_scale) if sig_scale is not None else 0.0
+    if not math.isfinite(sig_f):
+        raise ValueError(f"sig_scale must be finite, got {sig_scale!r}")
+
+    if lltf_pair is not None:
+        if len(lltf_pair) != 2:
+            raise ValueError("lltf_pair must be a 2-tuple (L1, L2)")
+        l1 = np.asarray(lltf_pair[0], dtype=np.complex128).reshape(-1)
+        l2 = np.asarray(lltf_pair[1], dtype=np.complex128).reshape(-1)
+        if l1.size == 0 or l1.size != l2.size:
+            raise ValueError(f"lltf_pair shapes mismatch or empty: {l1.size} vs {l2.size}")
+        if not (np.all(np.isfinite(l1.real)) and np.all(np.isfinite(l1.imag)) and np.all(np.isfinite(l2.real)) and np.all(np.isfinite(l2.imag))):
+            raise ValueError("lltf_pair contains non-finite values")
+        diff = l1 - l2
+        s2_raw = float(np.sum(diff.real * diff.real + diff.imag * diff.imag) / (2.0 * float(l1.size)))
+        if sig_f > eps_f:
+            s2_eff = s2_raw / sig_f
+        else:
+            tot_pwr = 0.5 * float(np.mean(l1.real * l1.real + l1.imag * l1.imag) + np.mean(l2.real * l2.real + l2.imag * l2.imag))
+            inferred_sig = max(tot_pwr - s2_raw, eps_f)
+            s2_eff = s2_raw / inferred_sig
+        return float(max(0.0, s2_eff)), "paired_lltf"
+
+    if quiet_vals is not None:
+        q_arr = np.asarray(quiet_vals, dtype=np.complex128).reshape(-1)
+        if q_arr.size > 0:
+            if not (np.all(np.isfinite(q_arr.real)) and np.all(np.isfinite(q_arr.imag))):
+                raise ValueError("quiet_vals contains non-finite values")
+            s2_raw = float(np.mean(q_arr.real * q_arr.real + q_arr.imag * q_arr.imag))
+            s2_eff = s2_raw / max(sig_f, eps_f)
+            return float(max(0.0, s2_eff)), "off_burst_quiet_scaled"
+
+    p_res_f = float(p_res)
+    if not math.isfinite(p_res_f) or p_res_f < 0.0:
+        raise ValueError(f"p_res must be finite and >= 0, got {p_res!r}")
+    p_res_norm = p_res_f / max(sig_f * sig_f, eps_f)
+    s2_plugin = float(np.asarray(plugin_sigma2_from_residual_power(np.asarray(p_res_norm, dtype=np.float64), window_len=w)).item())
+    return float(max(0.0, s2_plugin)), "residual_power_plugin_scaled"
+
+
+def pre_glrt_pa_clip_and_flatness_gate(
+    iq: np.ndarray,
+    *,
+    max_clip_frac: float = 0.02,
+    min_q10_ratio: float = 0.50,
+    max_papr_db: float = 1.5,
+) -> tuple[bool, list[str]]:
+    """Pre-GLRT PA clipping & constant-modulus envelope flatness gate.
+
+    Detects:
+    - `CLIPPED_PA_NONLINEAR_OOD`: hard polar magnitude ceiling pile-up OR Cartesian I/Q rail
+      saturation exceeding `max_clip_frac` on non-constant-modulus waveforms (strictly guarding
+      constant-modulus QPSK via variation check `cv > 1e-3`).
+    - `HIGH_PAPR_NON_CM`: non-constant-modulus envelope where `q10(|iq|^2)/mean(|iq|^2) < min_q10_ratio`
+      or `PAPR_dB = 10*log10(max(|iq|^2)/mean(|iq|^2)) > max_papr_db`.
+    """
+    arr = np.asarray(iq, dtype=np.complex128).reshape(-1)
+    if arr.size == 0 or not (np.all(np.isfinite(arr.real)) and np.all(np.isfinite(arr.imag))):
+        return False, ["INVALID_OR_NONFINITE_IQ"]
+
+    mag = np.abs(arr)
+    pwr = mag * mag
+    mean_pwr = float(np.mean(pwr))
+    max_mag = float(np.max(mag))
+    if not math.isfinite(mean_pwr) or mean_pwr <= 1e-15 or max_mag <= 1e-15:
+        return False, ["ZERO_POWER_IQ"]
+
+    reasons: list[str] = []
+    mean_mag = float(np.mean(mag))
+    mag_cv = float(np.std(mag) / max(mean_mag, 1e-15))
+    polar_clip_frac = float(np.mean(mag >= (0.999 * max_mag)))
+
+    abs_re = np.abs(arr.real)
+    abs_im = np.abs(arr.imag)
+    max_re = float(np.max(abs_re))
+    max_im = float(np.max(abs_im))
+    re_cv = float(np.std(abs_re) / max(float(np.mean(abs_re)), 1e-15)) if max_re > 1e-15 else 0.0
+    im_cv = float(np.std(abs_im) / max(float(np.mean(abs_im)), 1e-15)) if max_im > 1e-15 else 0.0
+    re_clip_frac = float(np.mean(abs_re >= (0.999 * max_re))) if max_re > 1e-15 else 0.0
+    im_clip_frac = float(np.mean(abs_im >= (0.999 * max_im))) if max_im > 1e-15 else 0.0
+
+    polar_clipped = bool(mag_cv > 1e-3 and polar_clip_frac > float(max_clip_frac))
+    iq_rail_clipped = bool(
+        (re_cv > 1e-3 and re_clip_frac > float(max_clip_frac))
+        or (im_cv > 1e-3 and im_clip_frac > float(max_clip_frac))
+    )
+    if polar_clipped or iq_rail_clipped:
+        reasons.append("CLIPPED_PA_NONLINEAR_OOD")
+
+    q10_ratio = float(np.quantile(pwr, 0.10) / mean_pwr)
+    papr_db = float(10.0 * math.log10(max(float(np.max(pwr)) / mean_pwr, 1e-15)))
+    if q10_ratio < float(min_q10_ratio) or papr_db > float(max_papr_db):
+        reasons.append("HIGH_PAPR_NON_CM")
+
+    return (len(reasons) == 0), reasons
+
+
+def _simulate_two_branch_valid_sec_peaks(
+    snr_db: float,
+    n_samples: int,
+    *,
+    window_len: int = DEFAULT_WINDOW_LEN,
+    fft_mult: int = DEFAULT_FFT_MULT,
+    split: str = "calib_w",
+    chunk_size: int = 256,
+    seed_idx: int = 0,
+) -> np.ndarray:
+    """Exact 2-branch post-peak-1 residual max statistic matching `evaluate_pair_glrt_admission`.
+
+    Computes `max(max_{|d_nu| > 4*pi/W} |FFT(c_res)|/W, max_{all nu} |FFT(flip(c_res))|/W)`
+    under `valid_single_peak` AWGN so the conformal quantiles calibrate the exact 2-branch runtime test.
+    """
+    w = int(window_len)
+    half = w // 2
+    n_fft = int(fft_mult) * w
+    tau = _centered_tau(w)
+    freqs = _fft_freqs(n_fft)
+    mainlobe_hw = 4.0 * math.pi / float(w)
+    rng = _derive_rng(split, "valid_single_peak", snr_db, "samples_2br", seed_idx=seed_idx)
+
+    sec_list: list[np.ndarray] = []
+    for st in range(0, int(n_samples), int(chunk_size)):
+        bs = min(int(chunk_size), int(n_samples) - st)
+        c_seq, _, _, _ = _generate_regime_batch("valid_single_peak", snr_db, bs, w, tau, rng)
+        c_neg = c_seq.copy()
+        c_neg[:, half:] = -c_neg[:, half:]
+
+        both = np.concatenate([c_seq, c_neg], axis=0)
+        nu_all, s0_all, j_all, _ = _fft_newton_peak_np(both, tau, freqs, n_fft_mult=fft_mult, newton_steps=4)
+        use_neg = j_all[bs:] > j_all[:bs]
+        nu1 = np.where(use_neg, nu_all[bs:], nu_all[:bs])
+        a1 = np.where(use_neg, s0_all[bs:], s0_all[:bs])
+        c_win = np.where(use_neg[:, None], c_neg, c_seq)
+
+        tone1 = a1[:, None] * np.exp(1j * nu1[:, None] * tau[None, :])
+        c_res = c_win - tone1
+        c_res_flip = c_res.copy()
+        c_res_flip[:, half:] = -c_res_flip[:, half:]
+
+        r_pos = np.abs(np.fft.fft(c_res, n=n_fft, axis=-1)) / float(w)
+        r_neg = np.abs(np.fft.fft(c_res_flip, n=n_fft, axis=-1)) / float(w)
+        dist = np.abs(wrap_principal_neg_pi_to_pi_array(freqs[None, :] - nu1[:, None]))
+        s_same = np.max(np.where(dist > mainlobe_hw, r_pos, -1.0), axis=-1)
+        s_cross = np.max(r_neg, axis=-1)
+        sec_list.append(np.maximum(s_same, s_cross))
+
+    return np.concatenate(sec_list)
+
+
+def build_glrt_calibration_table_w(
+    *,
+    w_grid: Sequence[int] = W_CALIBRATION_GRID,
+    snr_grid_db: Sequence[float] = SNR_GRID_DB_W,
+    n_cal: int = 2048,
+    fft_mult: int = DEFAULT_FFT_MULT,
+    seed_idx: int = 0,
+) -> dict[str, Any]:
+    """Tabulate finite-sample 2-branch conformal GLRT quantiles across `W in {52, 256, 512, 1024}` x `[-10, +30] dB`."""
+    by_window: dict[str, Any] = {}
+    for w_raw in w_grid:
+        w = int(w_raw)
+        rows_by_snr: dict[str, Any] = {}
+        for snr_raw in snr_grid_db:
+            snr = float(snr_raw)
+            s2 = float(10.0 ** (-snr / 10.0))
+            sec = _simulate_two_branch_valid_sec_peaks(
+                snr,
+                int(n_cal),
+                window_len=w,
+                fft_mult=int(fft_mult),
+                split=f"calib_w{w}",
+                seed_idx=int(seed_idx),
+            )
+            q95 = _finite_sample_conformal_quantile(sec, alpha=0.05)
+            q99 = _finite_sample_conformal_quantile(sec, alpha=0.01)
+            q995 = _finite_sample_conformal_quantile(sec, alpha=0.005)
+            q999 = _finite_sample_conformal_quantile(sec, alpha=0.001)
+            bern_no_floor = float(bernstein_subexp_threshold(s2, window_len=w, floor=0.0, fft_mult=int(fft_mult)))
+            snr_key = f"{snr:+.0f}dB" if snr < 0.0 else f"{snr:.0f}dB"
+            rows_by_snr[snr_key] = {
+                "snr_db": snr,
+                "sigma2_eff": s2,
+                "n_cal": int(n_cal),
+                "conformal_95": float(q95),
+                "conformal_99": float(q99),
+                "conformal_995": float(q995),
+                "conformal_999": float(q999),
+                "empirical_q95": float(np.quantile(sec, 0.95)),
+                "empirical_q99": float(np.quantile(sec, 0.99)),
+                "empirical_q995": float(np.quantile(sec, 0.995)),
+                "empirical_q999": float(np.quantile(sec, 0.999)),
+                "max_sec_peak": float(np.max(sec)),
+                "bernstein_no_floor_ref": bern_no_floor,
+            }
+        by_window[str(w)] = {
+            "window_len_W": w,
+            "mainlobe_exclusion_rad": float(4.0 * math.pi / float(w)),
+            "by_snr": rows_by_snr,
+        }
+
+    return {
+        "schema_version": "stage22_glrt_calibration_table_w_v2_1",
+        "glrt_calib_version": GLRT_CALIB_VERSION_W,
+        "domain_prefix": PACKAGE_DOMAIN_PREFIX,
+        "statistic_definition": "two_branch_post_peak1_residual_max_outside_4pi_over_W",
+        "w_grid": [int(w) for w in w_grid],
+        "snr_grid_db": [float(s) for s in snr_grid_db],
+        "sigma2_eff_min": float(10.0 ** (-max(snr_grid_db) / 10.0)),
+        "sigma2_eff_max": float(10.0 ** (-min(snr_grid_db) / 10.0)),
+        "n_cal_per_cell": int(n_cal),
+        "fft_mult": int(fft_mult),
+        "mainlobe_exclusion_formula": "4 * pi / W",
+        "min_primary_amp": float(MIN_PRIMARY_AMP),
+        "seed_idx": int(seed_idx),
+        "by_window": by_window,
+    }
+
+
+def write_calibration_table_w(
+    output_path: Path | None = None,
+    *,
+    n_cal: int = 2048,
+    fft_mult: int = DEFAULT_FFT_MULT,
+    seed_idx: int = 0,
+) -> Path:
+    """Generate and write pure-LF finite `glrt_calibration_table_w.json` alongside legacy table."""
+    if output_path is None:
+        output_path = Path(__file__).resolve().parent / "glrt_calibration_table_w.json"
+    table_w = build_glrt_calibration_table_w(n_cal=n_cal, fft_mult=fft_mult, seed_idx=seed_idx)
+    _assert_finite_json(table_w)
+    text = json.dumps(table_w, indent=2, sort_keys=True, allow_nan=False) + "\n"
+    output_path.write_bytes(text.encode("utf-8"))
+    _TABLE_W_CACHE[str(output_path.resolve())] = table_w
+    return output_path
+
+
+def load_glrt_calibration_table_w(path: Path | None = None) -> dict[str, Any]:
+    """Load and cache `glrt_calibration_table_w.json` (strictly finite JSON)."""
+    target = (Path(__file__).resolve().parent / "glrt_calibration_table_w.json") if path is None else Path(path)
+    key = str(target.resolve())
+    cached = _TABLE_W_CACHE.get(key)
+    if cached is not None:
+        return cached
+    if not target.exists():
+        raise FileNotFoundError(
+            f"Missing multi-W GLRT calibration table at {target.name}; run write_calibration_table_w()."
+        )
+    data = json.loads(target.read_text(encoding="utf-8"))
+    _assert_finite_json(data, "glrt_calibration_table_w")
+    _TABLE_W_CACHE[key] = data
+    return data
+
+
+def _interp_window_entry(win_entry: dict[str, Any], s2_eff: float, level: str) -> float:
+    by_snr = win_entry["by_snr"]
+    knots = sorted(
+        ((float(row["sigma2_eff"]), float(row[level])) for row in by_snr.values()),
+        key=lambda kv: kv[0],
+    )
+    if s2_eff <= knots[0][0]:
+        return float(knots[0][1])
+    if s2_eff >= knots[-1][0]:
+        return float(knots[-1][1])
+    log_s2 = math.log10(s2_eff)
+    for (s_lo, v_lo), (s_hi, v_hi) in zip(knots[:-1], knots[1:]):
+        if s_lo <= s2_eff <= s_hi:
+            log_lo = math.log10(s_lo)
+            log_hi = math.log10(s_hi)
+            t = (log_s2 - log_lo) / max(log_hi - log_lo, 1e-15)
+            return float(v_lo + t * (v_hi - v_lo))
+    return float(knots[-1][1])
+
+
+def calibrated_glrt_threshold(
+    s2_eff: float,
+    *,
+    window_len: int = DEFAULT_WINDOW_LEN,
+    level: str = "conformal_99",
+    colored_real_rf: bool = False,
+    table_w: dict[str, Any] | None = None,
+) -> tuple[float, str]:
+    """Return `(threshold, status_tag)` for `GLRT v2.1-W` across `W in {52, 256, 512, 1024}` x `[-10, +30] dB`.
+
+    - Within `[-10, +30] dB` (`1e-3 <= s2_eff <= 10.0`) on a tabulated `W`: log-linearly
+      interpolated finite-sample conformal quantile (`CALIBRATED_CONFORMAL_TABLE_W`, or
+      `UNCERTIFIED_COLORED_REAL_RF` when `colored_real_rf=True`).
+    - Within `[-10, +30] dB` on a non-grid `W`: nearest-grid conformal value scaled by
+      `sqrt((W0 * ln(16*W)) / (W * ln(16*W0)))` (`UNCERTIFIED_WINDOW_SCALED`).
+    - Outside `[-10, +30] dB` (e.g. `SNR > 30 dB` or `SNR < -10 dB`): analytical sub-exponential
+      Bernstein bound (`BERNSTEIN_EXTRAPOLATED`, floor-free for high-SNR continuity).
+    """
+    s2 = float(s2_eff)
+    w = int(window_len)
+    if not math.isfinite(s2) or s2 < 0.0:
+        raise ValueError(f"s2_eff must be finite and >= 0, got {s2_eff!r}")
+    if w < 4:
+        raise ValueError(f"window_len must be >= 4, got {window_len!r}")
+    if level not in ("conformal_95", "conformal_99", "conformal_995", "conformal_999"):
+        raise ValueError(
+            f"Unsupported level={level!r}; expected conformal_95|conformal_99|conformal_995|conformal_999"
+        )
+
+    tbl = load_glrt_calibration_table_w() if table_w is None else table_w
+    s2_min = float(tbl["sigma2_eff_min"])
+    s2_max = float(tbl["sigma2_eff_max"])
+
+    if s2 < s2_min or s2 > s2_max:
+        thresh = float(bernstein_subexp_threshold(s2, window_len=w, floor=0.0))
+        tag = "BERNSTEIN_EXTRAPOLATED_COLORED_REAL_RF" if colored_real_rf else "BERNSTEIN_EXTRAPOLATED"
+        return thresh, tag
+
+    by_win = tbl["by_window"]
+    w_key = str(w)
+    if w_key in by_win:
+        thresh = _interp_window_entry(by_win[w_key], s2, level)
+        tag = "UNCERTIFIED_COLORED_REAL_RF" if colored_real_rf else "CALIBRATED_CONFORMAL_TABLE_W"
+        return float(thresh), tag
+
+    avail_ws = sorted(int(k) for k in by_win.keys())
+    w0 = min(avail_ws, key=lambda cand: abs(math.log(float(cand)) - math.log(float(w))))
+    t0 = _interp_window_entry(by_win[str(w0)], s2, level)
+    scale = math.sqrt((float(w0) * math.log(16.0 * float(w))) / (float(w) * math.log(16.0 * float(w0))))
+    tag = "UNCERTIFIED_WINDOW_SCALED_COLORED_REAL_RF" if colored_real_rf else "UNCERTIFIED_WINDOW_SCALED"
+    return float(t0 * scale), tag
+
+
 if __name__ == "__main__":
     out_file = write_calibration_table()
     print(f"Wrote {out_file.name} ({out_file.stat().st_size} bytes)")
@@ -1108,18 +1467,27 @@ if __name__ == "__main__":
 __all__ = [
     "CANDIDATE_FLOOR",
     "CANDIDATE_Z_MULT",
+    "GLRT_CALIB_VERSION_W",
     "GLRT_CONVENTIONS",
     "MIN_MF_B_CONTRAST",
     "MIN_PILOT_FLATNESS_TMPL",
     "MIN_PRIMARY_AMP",
     "REGIME_NAMES",
     "SNR_GRID_DB",
+    "SNR_GRID_DB_W",
+    "W_CALIBRATION_GRID",
     "bernstein_subexp_threshold",
+    "build_glrt_calibration_table_w",
+    "calibrated_glrt_threshold",
     "candidate_threshold",
     "classify_regime_certification",
     "clopper_pearson_one_sided_upper",
+    "estimate_effective_sigma2",
+    "load_glrt_calibration_table_w",
     "pilot_flatness_metric",
     "plugin_sigma2_from_residual_power",
+    "pre_glrt_pa_clip_and_flatness_gate",
     "run_glrt_calibration",
     "write_calibration_table",
+    "write_calibration_table_w",
 ]

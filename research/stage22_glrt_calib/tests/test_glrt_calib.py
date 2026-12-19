@@ -35,24 +35,34 @@ from research.stage22_glrt_calib.cfo_safe_halfwidth import (
     build_cfo_provenance_bundle,
     build_crt_algebraic_certificate,
     build_crt_noisy_coverage_certificate,
+    build_dyadic_noisy_coverage_certificate,
     build_two_half_geometry_contract,
+    cfo_safe_halfwidth,
     clopper_pearson_one_sided_lower,
     q4_alias_class,
     q4_naive_fold_estimate,
     reject_q4_silent_alias,
     two_half_complex_period,
     two_half_safe_halfwidth,
+    unwrap_branch_aware_dyadic_ladder,
     wrap_principal_neg_pi_to_pi,
 )
 from research.stage22_glrt_calib.glrt_calibrator import (
+    MIN_PRIMARY_AMP,
     REGIME_NAMES,
     SNR_GRID_DB,
+    SNR_GRID_DB_W,
+    W_CALIBRATION_GRID,
     _assert_finite_json,
     _theoretical_product_noise_excess_kurtosis,
     bernstein_subexp_threshold,
+    calibrated_glrt_threshold,
     candidate_threshold,
     classify_regime_certification,
     clopper_pearson_one_sided_upper,
+    estimate_effective_sigma2,
+    load_glrt_calibration_table_w,
+    pre_glrt_pa_clip_and_flatness_gate,
     pilot_flatness_metric,
     plugin_sigma2_from_residual_power,
     run_glrt_calibration,
@@ -302,6 +312,137 @@ class TestGLRTCalibrator(unittest.TestCase):
         self.assertFalse(crt["algebraic_existence_certificate"]["certifies_noisy_coverage"])
         self.assertFalse(crt["noisy_coverage_certificate"]["derived_from_algebraic_crt"])
         self.assertEqual(crt["noisy_coverage_certificate"]["minimum_certified_snr_db"], 30.0)
+
+
+class TestGLRTv21WAndDyadicLadder(unittest.TestCase):
+    def test_estimate_effective_sigma2_scale_invariance_contiguous_and_lltf(self) -> None:
+        rng = np.random.Generator(np.random.PCG64(22031))
+        sigma0_sq = 0.10  # 10 dB
+        sigma_iq = math.sqrt(0.5 * sigma0_sq)
+        w = 512
+        quiet_unit = rng.normal(0.0, sigma_iq, size=4096) + 1j * rng.normal(0.0, sigma_iq, size=4096)
+        p_res_unit = (2.0 * sigma0_sq + sigma0_sq * sigma0_sq) * (float(w - 2) / float(w))
+        h_ltf = np.exp(1j * rng.uniform(-math.pi, math.pi, size=52))
+        l1_unit = h_ltf + rng.normal(0.0, sigma_iq, size=52) + 1j * rng.normal(0.0, sigma_iq, size=52)
+        l2_unit = h_ltf + rng.normal(0.0, sigma_iq, size=52) + 1j * rng.normal(0.0, sigma_iq, size=52)
+
+        q_vals_eff: list[float] = []
+        contig_vals_eff: list[float] = []
+        ltf_vals_eff: list[float] = []
+        for p_sig in (0.05, 1.0, 10.0):
+            amp = math.sqrt(p_sig)
+            s2_q, src_q = estimate_effective_sigma2(amp * quiet_unit, p_sig * p_sig * p_res_unit, p_sig, w)
+            self.assertEqual(src_q, "off_burst_quiet_scaled")
+            q_vals_eff.append(s2_q)
+
+            s2_c, src_c = estimate_effective_sigma2(np.empty(0, dtype=np.complex128), p_sig * p_sig * p_res_unit, p_sig, w)
+            self.assertEqual(src_c, "residual_power_plugin_scaled")
+            self.assertGreater(s2_c, 0.0)
+            self.assertAlmostEqual(s2_c, 0.100, delta=0.005)
+            contig_vals_eff.append(s2_c)
+
+            s2_l, src_l = estimate_effective_sigma2(None, 0.0, p_sig, 52, lltf_pair=(amp * l1_unit, amp * l2_unit))
+            self.assertEqual(src_l, "paired_lltf")
+            ltf_vals_eff.append(s2_l)
+
+        for seq in (q_vals_eff, contig_vals_eff, ltf_vals_eff):
+            self.assertLess(max(seq) - min(seq), 1e-12)
+
+        # Verify exact ||L1 - L2||_2^2 / (2 * 52) at unit power
+        expected_ltf = float(np.sum(np.abs(l1_unit - l2_unit) ** 2) / (2.0 * 52.0))
+        self.assertAlmostEqual(ltf_vals_eff[1], expected_ltf, places=12)
+
+    def test_pre_glrt_pa_clip_and_flatness_gate(self) -> None:
+        rng = np.random.Generator(np.random.PCG64(22032))
+        # Clean constant-modulus QPSK must PASS without false clipping trigger
+        qpsk = np.exp(1j * (0.25 * math.pi + 0.5 * math.pi * rng.integers(0, 4, size=512)))
+        ok_cm, reasons_cm = pre_glrt_pa_clip_and_flatness_gate(qpsk)
+        self.assertTrue(ok_cm, reasons_cm)
+        self.assertEqual(reasons_cm, [])
+
+        # Hard polar PA-clipped 16QAM must emit CLIPPED_PA_NONLINEAR_OOD
+        qam_levels = np.array([-3.0, -1.0, 1.0, 3.0]) / math.sqrt(10.0)
+        iq_16qam = rng.choice(qam_levels, size=1024) + 1j * rng.choice(qam_levels, size=1024)
+        ok_16, reasons_16 = pre_glrt_pa_clip_and_flatness_gate(iq_16qam)
+        self.assertFalse(ok_16)
+        self.assertIn("HIGH_PAPR_NON_CM", reasons_16)
+
+        # Clip polar magnitude at 0.90 (forces >10% samples onto ceiling rail even if PAPR drops)
+        mag = np.abs(iq_16qam)
+        clipped_polar = np.where(mag > 0.90, iq_16qam * (0.90 / np.maximum(mag, 1e-12)), iq_16qam)
+        ok_clip, reasons_clip = pre_glrt_pa_clip_and_flatness_gate(clipped_polar)
+        self.assertFalse(ok_clip)
+        self.assertIn("CLIPPED_PA_NONLINEAR_OOD", reasons_clip)
+
+        # Cartesian I/Q rail clipping must also emit CLIPPED_PA_NONLINEAR_OOD
+        noisy_iq = qpsk + 0.3 * (rng.normal(size=512) + 1j * rng.normal(size=512))
+        rail_clipped = np.clip(noisy_iq.real, -0.85, 0.85) + 1j * np.clip(noisy_iq.imag, -0.85, 0.85)
+        ok_rail, reasons_rail = pre_glrt_pa_clip_and_flatness_gate(rail_clipped)
+        self.assertFalse(ok_rail)
+        self.assertIn("CLIPPED_PA_NONLINEAR_OOD", reasons_rail)
+
+    def test_glrt_calibration_table_w_and_w52_q99_lt_0p35(self) -> None:
+        tbl_w = load_glrt_calibration_table_w()
+        _assert_finite_json(tbl_w, "glrt_calibration_table_w")
+        self.assertEqual(tbl_w["schema_version"], "stage22_glrt_calibration_table_w_v2_1")
+        self.assertEqual(tuple(tbl_w["w_grid"]), W_CALIBRATION_GRID)
+        self.assertEqual(tuple(tbl_w["snr_grid_db"]), SNR_GRID_DB_W)
+        self.assertEqual(MIN_PRIMARY_AMP, 0.35)
+
+        # W = 52 (802.11a L-LTF) conformal_99 < 0.35 across WiFi operating SNRs (>= 10 dB)
+        for snr_db in (10.0, 15.0, 20.0, 25.0, 30.0):
+            s2 = 10.0 ** (-snr_db / 10.0)
+            thr, tag = calibrated_glrt_threshold(s2, window_len=52, level="conformal_99")
+            self.assertEqual(tag, "CALIBRATED_CONFORMAL_TABLE_W")
+            self.assertLess(thr, 0.35, f"Expected W=52 q99 < 0.35 at {snr_db} dB, got {thr}")
+
+        # Monotonicity across s2_eff for every tabulated W
+        for w in W_CALIBRATION_GRID:
+            prev = 0.0
+            for snr_db in (30.0, 20.0, 10.0, 5.0, 0.0, -10.0):
+                s2 = 10.0 ** (-snr_db / 10.0)
+                t_val, tag = calibrated_glrt_threshold(s2, window_len=w, level="conformal_99")
+                self.assertEqual(tag, "CALIBRATED_CONFORMAL_TABLE_W")
+                self.assertGreater(t_val, prev)
+                prev = t_val
+
+        # Extrapolation, non-grid window scaling, and colored real RF tags
+        t_hi, tag_hi = calibrated_glrt_threshold(1e-4, window_len=512, level="conformal_99")
+        self.assertEqual(tag_hi, "BERNSTEIN_EXTRAPOLATED")
+        self.assertGreater(t_hi, 0.0)
+        t_sc, tag_sc = calibrated_glrt_threshold(0.1, window_len=128, level="conformal_99")
+        self.assertEqual(tag_sc, "UNCERTIFIED_WINDOW_SCALED")
+        self.assertGreater(t_sc, 0.0)
+        _, tag_rf = calibrated_glrt_threshold(0.1, window_len=52, level="conformal_99", colored_real_rf=True)
+        self.assertEqual(tag_rf, "UNCERTIFIED_COLORED_REAL_RF")
+
+    def test_parameterized_cfo_safe_halfwidth_and_dyadic_ladder(self) -> None:
+        self.assertAlmostEqual(cfo_safe_halfwidth(256), math.pi / 256.0, places=15)
+        self.assertAlmostEqual(cfo_safe_halfwidth(64), math.pi / 64.0, places=15)
+        self.assertAlmostEqual(cfo_safe_halfwidth(16), math.pi / 16.0, places=15)
+        with self.assertRaises(ValueError):
+            cfo_safe_halfwidth(0)
+
+        # Verify P2-E dyadic ladder recovers q=-1 and large CFO at 0 dB across W=512 and W=1024
+        for w, nu_true in ((512, 0.025), (1024, 0.0225)):
+            tau = np.arange(w, dtype=np.float64) - 0.5 * float(w - 1)
+            rng = np.random.Generator(np.random.PCG64(22035 + w))
+            sigma_iq = math.sqrt(0.5 * 1.0)  # 0 dB
+            pilot = np.exp(1j * 0.5 * math.pi * rng.integers(0, 4, size=w))
+            fu = pilot + rng.normal(0.0, sigma_iq, size=w) + 1j * rng.normal(0.0, sigma_iq, size=w)
+            sv = pilot * np.exp(1j * (0.7 + nu_true * tau))
+            sv[w // 2 :] = -sv[w // 2 :]
+            fv = sv + rng.normal(0.0, sigma_iq, size=w) + 1j * rng.normal(0.0, sigma_iq, size=w)
+            nu_hat, q_hat, diag = unwrap_branch_aware_dyadic_ladder(np.conj(fu) * fv, window_len=w)
+            self.assertEqual(q_hat, -1)
+            self.assertLess(abs(nu_hat - nu_true), math.pi / float(w))
+            self.assertEqual(max(diag["lags"]), w // 2)
+
+        cert = build_dyadic_noisy_coverage_certificate(
+            window_len=512, snr_grid_db=(0.0, 10.0), n_trials=64, true_nu_rad=0.025, true_q=-1, min_reliability_cp95_lb=0.90
+        )
+        self.assertFalse(cert["derived_from_algebraic_crt"])
+        self.assertEqual(cert["snr_coverage_table"][0]["ok_count"], 64)
 
 
 class TestPackageHygiene(unittest.TestCase):

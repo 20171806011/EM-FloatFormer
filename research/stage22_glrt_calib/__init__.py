@@ -20,10 +20,41 @@ DEFAULT_HALF_LEN: int = 256
 DEFAULT_FFT_MULT: int = 8
 LEGACY_ABS_CFO_ADMISSION_RAD: float = 0.05
 
+from .cfo_safe_halfwidth import (  # noqa: E402
+    build_dyadic_noisy_coverage_certificate,
+    cfo_safe_halfwidth,
+    unwrap_branch_aware_dyadic_ladder,
+)
+from .glrt_calibrator import (  # noqa: E402
+    GLRT_CALIB_VERSION_W,
+    MIN_PRIMARY_AMP,
+    SNR_GRID_DB_W,
+    W_CALIBRATION_GRID,
+    build_glrt_calibration_table_w,
+    calibrated_glrt_threshold,
+    estimate_effective_sigma2,
+    load_glrt_calibration_table_w,
+    pre_glrt_pa_clip_and_flatness_gate,
+    write_calibration_table_w,
+)
+
 __all__ = [
     "DEFAULT_FFT_MULT",
     "DEFAULT_HALF_LEN",
     "DEFAULT_WINDOW_LEN",
+    "GLRT_CALIB_VERSION_W",
     "LEGACY_ABS_CFO_ADMISSION_RAD",
+    "MIN_PRIMARY_AMP",
     "PACKAGE_DOMAIN_PREFIX",
+    "SNR_GRID_DB_W",
+    "W_CALIBRATION_GRID",
+    "build_dyadic_noisy_coverage_certificate",
+    "build_glrt_calibration_table_w",
+    "calibrated_glrt_threshold",
+    "cfo_safe_halfwidth",
+    "estimate_effective_sigma2",
+    "load_glrt_calibration_table_w",
+    "pre_glrt_pa_clip_and_flatness_gate",
+    "unwrap_branch_aware_dyadic_ladder",
+    "write_calibration_table_w",
 ]
