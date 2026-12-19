@@ -1,0 +1,532 @@
+"""Unit & CLI tests for Dot2API #59 Wave-B GPU pre-flight packet generator.
+
+Covers:
+- Live repository inspection (`emff-q25`): verifies all `W01..W10` + `Q12` + `Q14`
+  modules, `baseline_audit_v31.json`, `c63_negative_control_summary.json`,
+  `SPLIT_REGISTRY_V2.json`, `poison_pill_suite.py` (8/8), and AST symbol existence
+  for every Dot #58 item (`1..8`); confirms fail-closed `HOLD_WAVE_B_GPU` on current
+  HEAD while `Q11`/`--lean-ci-url`/`--unit-test-log` remain pending.
+- Complete synthetic repo assembly -> `GO_WAVE_B_GPU` (keeping `blind64 = SEALED_UNTOUCHED`,
+  `E1 = HOLD_E1`, `HOLD_BLIND`).
+- Incomplete / corrupted fixtures -> fail-closed `HOLD_WAVE_B_GPU` on every blocker mode.
+- Nested-comment Lean static scanner, privacy/hygiene scanner, finite JSON check, and CLI exit codes.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+try:
+    import torch
+
+    torch.set_num_threads(1)
+except ImportError:
+    pass
+
+from research.stage22_dot59_packet import (
+    BLIND64_REQUIRED_STATUS,
+    BLIND_STATUS_LOCK,
+    E1_STATUS_LOCK,
+    VERDICT_GO_WAVE_B_GPU,
+    VERDICT_HOLD_WAVE_B_GPU,
+)
+from research.stage22_dot59_packet.build_dot59_packet import (
+    BASELINE_V31_REL,
+    C63_SUMMARY_REL,
+    GLRT_CALIB_FILENAME,
+    LEAN_INDEX_REL,
+    LEAN_UNWRAP_REL,
+    LEAN_WORKFLOW_REL,
+    POISON_PILL_REL,
+    Q_MODULE_SPECS,
+    SPLIT_REGISTRY_V2_REL,
+    VERIFY_SPLITS_V2_REL,
+    WAVE_MODULE_SPECS,
+    _dot58_modification_specs,
+    assert_finite_json,
+    build_dot59_packet,
+    inspect_lean_file_static,
+    render_dot59_markdown,
+    scan_privacy_and_hygiene_text,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+VALID_CI_URL = "https://github.com/example-org/EM-FloatFormer/actions/runs/12345678901"
+
+
+def _write_lf(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(text.replace("\r\n", "\n").encode("utf-8"))
+
+
+def _write_pkg_sums(pkg_dir: Path) -> None:
+    entries: list[str] = []
+    for f in sorted(p for p in pkg_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS"):
+        rel = f.relative_to(pkg_dir).as_posix()
+        digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        entries.append(f"{digest}  {rel}")
+    _write_lf(pkg_dir / "SHA256SUMS", "\n".join(entries) + "\n")
+
+
+def _build_complete_synthetic_repo(
+    root: Path,
+    *,
+    include_glrt: bool = True,
+    glrt_payload: dict | None = None,
+    include_optional_q: bool = True,
+    blind64_state: str = "SEALED_UNTOUCHED",
+    unit_log_text: str = "Ran 42 tests in 0.123s\n\nOK\n",
+) -> Path:
+    """Create a minimal faithful synthetic repo with all W01..W10, Q11..Q22 & symbols."""
+    # Collect required symbols per file from canonical Dot #58 mapping
+    syms_by_file: dict[str, tuple[list[str], bool]] = {}
+    for spec in _dot58_modification_specs():
+        for ref in spec["code_refs"]:
+            rel = ref["path"]
+            is_lean = bool(ref.get("is_lean", False))
+            existing, prev_lean = syms_by_file.get(rel, ([], is_lean))
+            merged = list(dict.fromkeys(existing + list(ref["symbols"])))
+            syms_by_file[rel] = (merged, prev_lean or is_lean)
+
+    # Create stub files for every mapped path
+    for rel, (syms, is_lean) in syms_by_file.items():
+        if rel in (BASELINE_V31_REL, C63_SUMMARY_REL, SPLIT_REGISTRY_V2_REL):
+            continue
+        if rel == POISON_PILL_REL:
+            defs = "\n".join(f"def {s}(*args, **kwargs):\n    return None\n" for s in syms)
+            _write_lf(
+                root / rel,
+                f"# synthetic poison pill suite\n"
+                f"DOWNSTREAM_TICKET_CHECK = 'no_downstream_ticket'\n"
+                f"{defs}\n",
+            )
+        elif rel == VERIFY_SPLITS_V2_REL:
+            defs = "\n".join(f"def {s}(*args, **kwargs):\n    return None\n" for s in syms)
+            _write_lf(root / rel, f"{defs}\n")
+        elif is_lean:
+            hdr = "/- header comment noting zero sorry / admit / native_decide / bv_decide -/\n"
+            body = "\n".join(f"theorem {s} : True := by trivial" for s in syms)
+            _write_lf(root / rel, hdr + body + "\n")
+        elif rel.endswith(".py"):
+            defs = "\n".join(f"def {s}(*args, **kwargs):\n    return None\n" for s in syms)
+            _write_lf(root / rel, f"{defs}\n")
+        else:
+            _write_lf(root / rel, "# synthetic artifact\n")
+
+    # Key JSON artifacts
+    _write_lf(
+        root / BASELINE_V31_REL,
+        json.dumps(
+            {
+                "verdict": "WAVE4_ARCHIVE_INTEGRITY_PASS_ONLY (7_PENDING)",
+                "pending_count": 7,
+                "camera_ready_pass_revoked": True,
+                "archive_integrity_ok": True,
+                "submission_ready": False,
+                "blockers": [{"blocker_id": "V31-PENDING-CLAIMS", "hit_count": 7}],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+    )
+    _write_lf(
+        root / C63_SUMMARY_REL,
+        json.dumps(
+            {
+                "codec_name": "space_alpha_bijective_63",
+                "codec_disposition": "OOD_CLIFF_DISQUALIFIED_FOR_1BT",
+                "privacy_hygiene_verified": True,
+                "c63_a_s1": {
+                    "raw_legacy_status": "PASS",
+                    "hardened_r2_status": "FORMAT_INIT_ONLY",
+                    "false_green_diagnosed": True,
+                    "strict_pair": "1/40",
+                    "signal_causal_drop": -0.025,
+                },
+                "c63_a_d0r": {
+                    "hardened_r2_status": "STOP_ADDRESS",
+                    "B2_comp": "1/16",
+                    "B_given_gold_A": "32/32",
+                },
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+    )
+    _write_lf(
+        root / SPLIT_REGISTRY_V2_REL,
+        json.dumps(
+            {
+                "legacy_split_count": 35,
+                "new_split_count": 4,
+                "blind64_mde_banner": {"status": blind64_state},
+                "legacy_splits": [
+                    {"split_id": "stage22_blind64", "canonical_state": blind64_state},
+                    {"split_id": "stage22_atomic_confirm32", "canonical_state": "SPENT"},
+                ],
+                "new_splits": [
+                    {"split_id": "stage22_1bt_pub128", "canonical_state": "REGISTERED_PENDING_EVAL"},
+                    {"split_id": "stage22_r2_atomic_confirm128", "canonical_state": "REGISTERED_PENDING_EVAL"},
+                    {"split_id": "a_s2_val64", "canonical_state": "REGISTERED_PENDING_EVAL"},
+                    {
+                        "split_id": "stage22_blind128_v2",
+                        "canonical_state": "MINT_ONLY_IF_V2_SUPERSEDES_V1",
+                        "minted": False,
+                    },
+                ],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+    )
+
+    # Ensure every W01..W10 package directory has __init__.py, a dummy test, and SHA256SUMS
+    pkg_dirs: list[Path] = []
+    for spec in WAVE_MODULE_SPECS:
+        if spec["kind"] in ("package", "package_pair"):
+            for rel in spec["paths"]:
+                pkg_dirs.append(root / rel)
+    for spec in Q_MODULE_SPECS:
+        if spec["kind"] == "package":
+            pkg_dirs.append(root / spec["paths"][0])
+        elif spec["kind"] == "discovery" and include_optional_q:
+            pkg_dirs.append(root / spec["candidate_dirs"][0])
+
+    for pdir in pkg_dirs:
+        if not (pdir / "__init__.py").exists():
+            _write_lf(pdir / "__init__.py", '"""Synthetic package."""\n')
+        tdir = pdir / "tests"
+        if not (tdir / "test_stub.py").exists():
+            _write_lf(tdir / "test_stub.py", "def test_ok():\n    assert True\n")
+        _write_pkg_sums(pdir)
+
+    if include_glrt:
+        gp = root / "research" / "stage22_glrt_calib" / GLRT_CALIB_FILENAME
+        payload = glrt_payload if glrt_payload is not None else {"certified": True, "status": "CERTIFIED"}
+        _write_lf(gp, json.dumps(payload, indent=2, sort_keys=True) + "\n")
+
+    log_path = root / "unit_tests.log"
+    _write_lf(log_path, unit_log_text)
+    return log_path
+
+
+class TestDot59PacketGenerator(unittest.TestCase):
+    def test_live_repo_dry_run_honest_hold(self) -> None:
+        pkt = build_dot59_packet(REPO_ROOT, run_live_checks=True)
+        self.assertEqual(pkt["wave_modules_present_verified"], 10)
+        self.assertEqual(pkt["wave_modules_total"], 10)
+        self.assertEqual(pkt["blind64_status"], BLIND64_REQUIRED_STATUS)
+        self.assertEqual(pkt["e1_status"], E1_STATUS_LOCK)
+        self.assertEqual(pkt["blind_status"], BLIND_STATUS_LOCK)
+        self.assertEqual(len(pkt["dot58_modifications"]), 8)
+
+        # Every code reference across Dot #58 items 1..8 must have zero missing AST symbols
+        for mod in pkt["dot58_modifications"]:
+            self.assertNotEqual(mod["status"], "MISSING_REQUIRED", f"Mod #{mod['id']} missing refs: {mod}")
+            for ev in mod["evidence_items"]:
+                self.assertTrue(ev["exists"], f"Missing file in Mod #{mod['id']}: {ev['path']}")
+                self.assertEqual(ev["missing_symbols"], [], f"Missing symbols in {ev['path']}")
+
+        # Key artifacts verified live
+        self.assertTrue(pkt["artifacts"]["baseline_audit_v31"]["valid"])
+        self.assertTrue(pkt["artifacts"]["c63_negative_control"]["valid"])
+        self.assertTrue(pkt["artifacts"]["split_registry_v2"]["valid"])
+        self.assertEqual(pkt["artifacts"]["split_registry_v2"]["overlap_report"]["overlap_count"], 0)
+        self.assertTrue(pkt["artifacts"]["poison_pill_suite"]["valid"])
+        self.assertEqual(pkt["artifacts"]["poison_pill_suite"]["n_passed"], 8)
+
+        # Q12 & Q14 merged; Q11 glrt_calibration_table.json, --lean-ci-url, --unit-test-log pending
+        q_status = {q["slot"]: q["status"] for q in pkt["q_modules"]}
+        self.assertEqual(q_status["Q12"], "PRESENT_VERIFIED")
+        self.assertEqual(q_status["Q14"], "PRESENT_VERIFIED")
+        self.assertEqual(pkt["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+        blocker_ids = {b["id"] for b in pkt["blockers"]}
+        self.assertIn("MISSING_GLRT_CALIBRATION_TABLE", blocker_ids)
+        self.assertIn("MISSING_OR_INVALID_LEAN_CI_URL", blocker_ids)
+        self.assertIn("MISSING_OR_FAILING_UNIT_TEST_LOG", blocker_ids)
+
+        md = render_dot59_markdown(pkt)
+        self.assertIn("HOLD_WAVE_B_GPU", md)
+        self.assertIn("SEALED_UNTOUCHED", md)
+        self.assertEqual(scan_privacy_and_hygiene_text(md), [])
+
+    def test_complete_synthetic_emits_go_wave_b_gpu(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            log_path = _build_complete_synthetic_repo(root)
+            pkt = build_dot59_packet(
+                root,
+                lean_ci_url=VALID_CI_URL,
+                unit_test_log_path=log_path,
+                run_live_checks=False,
+                require_all_q_slots=True,
+            )
+            self.assertEqual(pkt["verdict"], VERDICT_GO_WAVE_B_GPU, msg=pkt["blockers"])
+            self.assertEqual(pkt["blocker_count"], 0)
+            self.assertEqual(pkt["blind64_status"], BLIND64_REQUIRED_STATUS)
+            self.assertEqual(pkt["e1_status"], E1_STATUS_LOCK)
+            self.assertEqual(pkt["blind_status"], BLIND_STATUS_LOCK)
+            self.assertTrue(pkt["wave_b_unlock_only"])
+            md = render_dot59_markdown(pkt)
+            self.assertIn("GO_WAVE_B_GPU", md)
+            self.assertIn(VALID_CI_URL, md)
+            self.assertIn("SEALED_UNTOUCHED", md)
+            self.assertEqual(scan_privacy_and_hygiene_text(md), [])
+
+    def test_hold_on_missing_glrt_calibration(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            log_path = _build_complete_synthetic_repo(root, include_glrt=False)
+            pkt = build_dot59_packet(
+                root, lean_ci_url=VALID_CI_URL, unit_test_log_path=log_path, run_live_checks=False
+            )
+            self.assertEqual(pkt["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+            self.assertIn("MISSING_GLRT_CALIBRATION_TABLE", {b["id"] for b in pkt["blockers"]})
+
+    def test_hold_on_uncertified_or_nan_glrt_calibration(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo_uncert"
+            log_path = _build_complete_synthetic_repo(
+                root, glrt_payload={"certified": False, "status": "UNCERTIFIED"}
+            )
+            pkt = build_dot59_packet(
+                root, lean_ci_url=VALID_CI_URL, unit_test_log_path=log_path, run_live_checks=False
+            )
+            self.assertEqual(pkt["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+            self.assertIn("GLRT_CALIBRATION_UNCERTIFIED", {b["id"] for b in pkt["blockers"]})
+
+            root_nan = Path(tmp) / "repo_nan"
+            log_nan = _build_complete_synthetic_repo(root_nan)
+            _write_lf(
+                root_nan / "research" / "stage22_glrt_calib" / GLRT_CALIB_FILENAME,
+                '{"certified": true, "threshold": NaN}\n',
+            )
+            pkt_nan = build_dot59_packet(
+                root_nan, lean_ci_url=VALID_CI_URL, unit_test_log_path=log_nan, run_live_checks=False
+            )
+            self.assertEqual(pkt_nan["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+            self.assertEqual(pkt_nan["artifacts"]["glrt_calibration_table"]["status"], "INVALID_JSON")
+
+    def test_hold_on_missing_or_invalid_lean_ci_url(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            log_path = _build_complete_synthetic_repo(root)
+            for bad_url in (
+                None,
+                "",
+                "http://github.com/org/repo/actions/runs/123",
+                "https://evil.example/org/repo/actions/runs/123",
+                "https://github.com/org/repo/actions/runs/123?token=abc",
+                "https://github.com/org/repo/actions/runs/notanumber",
+            ):
+                pkt = build_dot59_packet(
+                    root, lean_ci_url=bad_url, unit_test_log_path=log_path, run_live_checks=False
+                )
+                self.assertEqual(pkt["verdict"], VERDICT_HOLD_WAVE_B_GPU, f"bad_url={bad_url!r}")
+                self.assertIn("MISSING_OR_INVALID_LEAN_CI_URL", {b["id"] for b in pkt["blockers"]})
+
+    def test_hold_on_missing_or_failing_unit_test_log(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            for label, txt in (
+                ("fail", "Ran 10 tests in 0.1s\n\nFAILED (failures=1)\n"),
+                ("zero", "Ran 0 tests in 0.0s\n\nOK\n"),
+                ("garbage", "some arbitrary text without summary\n"),
+            ):
+                root = Path(tmp) / f"repo_{label}"
+                log_path = _build_complete_synthetic_repo(root, unit_log_text=txt)
+                pkt = build_dot59_packet(
+                    root, lean_ci_url=VALID_CI_URL, unit_test_log_path=log_path, run_live_checks=False
+                )
+                self.assertEqual(pkt["verdict"], VERDICT_HOLD_WAVE_B_GPU, label)
+                self.assertIn("MISSING_OR_FAILING_UNIT_TEST_LOG", {b["id"] for b in pkt["blockers"]})
+
+    def test_hold_on_missing_wave_module_and_tampered_sha256sums(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo_missing_w03"
+            log_path = _build_complete_synthetic_repo(root)
+            # Remove W03 package contents
+            w03 = root / "research" / "stage22_phys_1b_v2"
+            for f in sorted(w03.rglob("*"), reverse=True):
+                if f.is_file():
+                    f.unlink()
+                else:
+                    f.rmdir()
+            w03.rmdir()
+            pkt = build_dot59_packet(
+                root, lean_ci_url=VALID_CI_URL, unit_test_log_path=log_path, run_live_checks=False
+            )
+            self.assertEqual(pkt["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+            self.assertIn("MOD_W03_MISSING", {b["id"] for b in pkt["blockers"]})
+
+            # Tamper SHA256SUMS of W08
+            root2 = Path(tmp) / "repo_tamper"
+            log2 = _build_complete_synthetic_repo(root2)
+            _write_lf(root2 / "research" / "stage22_l4_engine" / "__init__.py", '"""TAMPERED"""\n')
+            pkt2 = build_dot59_packet(
+                root2, lean_ci_url=VALID_CI_URL, unit_test_log_path=log2, run_live_checks=False
+            )
+            self.assertEqual(pkt2["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+            self.assertIn("MOD_W08_PRESENT_INTEGRITY_FAIL", {b["id"] for b in pkt2["blockers"]})
+
+    def test_hold_on_require_all_q_slots_and_blind64_tamper(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo_no_opt_q"
+            log_path = _build_complete_synthetic_repo(root, include_optional_q=False)
+            pkt_default = build_dot59_packet(
+                root,
+                lean_ci_url=VALID_CI_URL,
+                unit_test_log_path=log_path,
+                run_live_checks=False,
+                require_all_q_slots=False,
+            )
+            self.assertEqual(pkt_default["verdict"], VERDICT_GO_WAVE_B_GPU)
+            pkt_strict = build_dot59_packet(
+                root,
+                lean_ci_url=VALID_CI_URL,
+                unit_test_log_path=log_path,
+                run_live_checks=False,
+                require_all_q_slots=True,
+            )
+            self.assertEqual(pkt_strict["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+
+            root_unsealed = Path(tmp) / "repo_unsealed"
+            log_u = _build_complete_synthetic_repo(root_unsealed, blind64_state="OPEN_LEAK")
+            pkt_u = build_dot59_packet(
+                root_unsealed,
+                lean_ci_url=VALID_CI_URL,
+                unit_test_log_path=log_u,
+                run_live_checks=False,
+            )
+            self.assertEqual(pkt_u["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+            self.assertIn("CRITICAL_BLIND64_SEAL", {b["id"] for b in pkt_u["blockers"]})
+
+    def test_cli_exit_codes_and_output_hygiene(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            out_go = Path(tmp) / "out_go"
+            out_hold = Path(tmp) / "out_hold"
+            log_path = _build_complete_synthetic_repo(root)
+
+            proc_go = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-m",
+                    "research.stage22_dot59_packet.build_dot59_packet",
+                    "--repo-root",
+                    str(root),
+                    "--out-dir",
+                    str(out_go),
+                    "--lean-ci-url",
+                    VALID_CI_URL,
+                    "--unit-test-log",
+                    str(log_path),
+                    "--skip-live-checks",
+                ],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_go.returncode, 0, msg=proc_go.stderr)
+            raw_json = (out_go / "dot59_checklist.json").read_bytes()
+            raw_md = (out_go / "dot59_waveb_go_packet.md").read_bytes()
+            self.assertNotIn(b"\r", raw_json)
+            self.assertNotIn(b"\r", raw_md)
+            self.assertFalse(raw_json.startswith(b"\xef\xbb\xbf"))
+            self.assertEqual(scan_privacy_and_hygiene_text(raw_json.decode("utf-8")), [])
+            self.assertEqual(scan_privacy_and_hygiene_text(raw_md.decode("utf-8")), [])
+
+            proc_hold = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-m",
+                    "research.stage22_dot59_packet.build_dot59_packet",
+                    "--repo-root",
+                    str(root),
+                    "--out-dir",
+                    str(out_hold),
+                    "--skip-live-checks",
+                ],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_hold.returncode, 2)
+
+            proc_allow = subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    "-m",
+                    "research.stage22_dot59_packet.build_dot59_packet",
+                    "--repo-root",
+                    str(root),
+                    "--out-dir",
+                    str(out_hold),
+                    "--skip-live-checks",
+                    "--allow-hold",
+                ],
+                cwd=str(REPO_ROOT),
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc_allow.returncode, 0)
+
+    def test_lean_nested_comments_and_hygiene_scanners(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            clean_lean = Path(tmp) / "Clean.lean"
+            _write_lf(
+                clean_lean,
+                "/- outer /- nested sorry bv_decide -/ native_decide -/\n"
+                "-- admit\n"
+                "theorem ok_thm : True := by trivial\n"
+                "#print axioms ok_thm\n",
+            )
+            res_clean = inspect_lean_file_static(clean_lean)
+            self.assertTrue(res_clean["static_clean"])
+            self.assertEqual(res_clean["public_theorem_count"], 1)
+
+            dirty_lean = Path(tmp) / "Dirty.lean"
+            _write_lf(dirty_lean, "theorem bad_thm : True := by sorry\n")
+            res_dirty = inspect_lean_file_static(dirty_lean)
+            self.assertFalse(res_dirty["static_clean"])
+            self.assertEqual(res_dirty["banned_code_tokens"], {"sorry": 1})
+
+        self.assertIn("crlf_or_cr_detected", scan_privacy_and_hygiene_text("a\r\nb"))
+        self.assertIn("utf8_bom_detected", scan_privacy_and_hygiene_text("\ufeffok"))
+        self.assertIn("windows_absolute_path_detected", scan_privacy_and_hygiene_text("C:\\foo\\bar"))
+        self.assertIn("posix_home_path_detected", scan_privacy_and_hygiene_text("see /home/alice/x"))
+        self.assertIn("email_address_detected", scan_privacy_and_hygiene_text("mail a@b.co"))
+        self.assertIn(
+            "runtime_username_detected",
+            scan_privacy_and_hygiene_text("user=testuser_xyz", extra_tokens=("testuser_xyz",)),
+        )
+        with self.assertRaises(ValueError):
+            assert_finite_json({"x": float("nan")})
+        with self.assertRaises(ValueError):
+            assert_finite_json({"x": float("inf")})
+
+        # Confirm env username isn't accidentally leaked in live markdown
+        env_user = os.environ.get("USERNAME", "")
+        if len(env_user) >= 3:
+            self.assertIn(
+                "runtime_username_detected",
+                scan_privacy_and_hygiene_text(f"path {env_user}"),
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
