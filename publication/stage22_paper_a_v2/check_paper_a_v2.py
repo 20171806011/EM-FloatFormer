@@ -21,6 +21,7 @@ REFS_BIB = PKG_DIR / "refs.bib"
 SHA_FILE = PKG_DIR / "SHA256SUMS"
 
 INTERNAL_BIB_KEYS = {
+    "stage22unwrap",
     "stage22cfo",
     "stage2021ci",
     "stage10ci",
@@ -60,6 +61,10 @@ FORBIDDEN_SUBSTRINGS = [
     "Helium-16",
     "Astra",
     "Q16_",
+    "PENDING_CLOUD_CI_RUN",
+    "PENDING_CLOUD_CI",
+    "coprime_two_lag_crt",
+    "193 new theorems",
     chr(67) + ":" + chr(92),
     "/" + "Users/",
     "/" + "home/",
@@ -67,7 +72,8 @@ FORBIDDEN_SUBSTRINGS = [
 ]
 
 FORBIDDEN_REGEX = [
-    (r"\b185\b", "must not claim 185 verified theorems before Stage22_CFO_Unwrap CI lands"),
+    (r"\b185\b", "must not claim 185 verified theorems"),
+    (r"\b193\s+new\s+theorems\b", "must not claim 193 new theorems"),
     (r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "email address leak"),
     (r"\b[0-9]+\.[0-9]+\s*CU\b", "CU balance leak"),
     (r"Users[/\\][^\s\"']+", "host path username leak"),
@@ -299,9 +305,19 @@ def compile_latex(pkg_dir: pathlib.Path) -> tuple[list[str], str]:
 
 def check_math_invariants() -> list[str]:
     errs = []
-    # 1. Exact cloud-CI count: 38 core + 139 companion = 177
-    if 5 + 7 + 5 + 7 + 3 + 11 != 38 or 38 + 139 != 177:
-        errs.append("theorem count arithmetic mismatch")
+    # 1. Exact cloud-CI count: 177 baseline (38 core + 139 companion) + 16 unwrap = 193 (190 thm + 1 lem + 2 prop)
+    if (
+        5 + 7 + 5 + 7 + 3 + 11 != 38
+        or 38 + 139 != 177
+        or 14 + 1 + 1 != 16
+        or 38 + 16 != 54
+        or 177 + 16 != 193
+        or 54 + 139 != 193
+        or 190 + 1 + 2 != 193
+        or 345 + 109 != 454
+        or 57 + 109 != 166
+    ):
+        errs.append("theorem/declaration count arithmetic mismatch")
     # 2. Alias ratio 0.05 / (pi/128)
     ratio = 0.05 / (math.pi / 128.0)
     if abs(ratio - 2.03718327) > 1e-5:
@@ -391,7 +407,19 @@ def main() -> int:
     errors.extend(check_math_invariants())
 
     # 7. Required content assertions
-    for req in ["177", "50314913121", "PENDING_CLOUD_CI_RUN", "Proposition", "CRT(256,255)", "30"]:
+    for req in [
+        "177",
+        "193",
+        "190",
+        "109",
+        "50444329180",
+        "155647741376",
+        "stage22_cfo_unwrap_cert.json",
+        "50314913121",
+        "Proposition",
+        "CRT(256,255)",
+        "30",
+    ]:
         if req not in tex.replace("\\_", "_"):
             errors.append(f"required string missing in main.tex: {req}")
 
