@@ -1566,6 +1566,7 @@ def certify_trinomial_supremum_directed_rounding(
     delta0: float | int | Decimal | Fraction,
     rejection_region: np.ndarray | Sequence[tuple[int, int]],
     *,
+    delta0_interval: tuple[float | int | Decimal | Fraction, float | int | Decimal | Fraction] | None = None,
     k_obs: tuple[int, int] | None = None,
     eff_lo: float | int | Decimal | Fraction | None = None,
     eff_hi: float | int | Decimal | Fraction | None = None,
@@ -1605,7 +1606,15 @@ def certify_trinomial_supremum_directed_rounding(
     ctx_floor = Context(prec=prec, rounding=ROUND_FLOOR)
     ctx_ceil = Context(prec=prec, rounding=ROUND_CEILING)
 
-    d0_lo, d0_hi = _to_decimal_interval(delta0, ctx_floor, ctx_ceil, widen_float_str=True)
+    if delta0_interval is not None:
+        if len(delta0_interval) != 2:
+            raise ValueError(f"delta0_interval must be a 2-tuple (lo, hi), got {delta0_interval!r}")
+        d0_lo, _ = _to_decimal_interval(delta0_interval[0], ctx_floor, ctx_ceil, widen_float_str=True)
+        _, d0_hi = _to_decimal_interval(delta0_interval[1], ctx_floor, ctx_ceil, widen_float_str=True)
+        if d0_lo > d0_hi:
+            raise ValueError(f"delta0_interval must satisfy lo <= hi, got {delta0_interval!r}")
+    else:
+        d0_lo, d0_hi = _to_decimal_interval(delta0, ctx_floor, ctx_ceil, widen_float_str=True)
     if d0_lo < -_DEC_ONE or d0_hi > _DEC_ONE:
         raise ValueError(f"delta0 must be in [-1, 1], got {delta0!r}")
 
@@ -1685,6 +1694,8 @@ def certify_trinomial_supremum_directed_rounding(
             "max_gap_decimal_str": str(gap_dec),
             "berger_boos_restricted": berger_boos_restricted,
         }
+        if delta0_interval is not None:
+            cert_meta["delta_interval_decimal_str"] = [str(d0_lo), str(d0_hi)]
         return {
             "p_value": p_ub_f,
             "p_value_lower_bound": p_lb_f,
@@ -2235,6 +2246,8 @@ def exact_unconditional_p_value_certified(
     max_bnb_intervals: int = DEFAULT_MAX_BNB_INTERVALS,
     early_stop_alpha: float | None = None,
     decimal_prec: int = DEFAULT_CERT_DECIMAL_PREC,
+    mask_override: np.ndarray | None = None,
+    eff_bounds_override: tuple[float, float] | None = None,
 ) -> dict[str, Any]:
     """Certified global supremum upper bound for paired binary unconditional p-value.
 
@@ -2343,7 +2356,14 @@ def exact_unconditional_p_value_certified(
     # Optional Berger-Boos nuisance restriction (strictly valid via +gamma penalty).
     eff_lo, eff_hi = lo, hi
     bb_restricted = False
-    if gamma > 0.0:
+    if eff_bounds_override is not None:
+        eff_lo = max(lo, float(eff_bounds_override[0]))
+        eff_hi = min(hi, float(eff_bounds_override[1]))
+        if eff_lo > eff_hi:
+            eff_lo, eff_hi = lo, hi
+        else:
+            bb_restricted = True
+    elif gamma > 0.0:
         cp_obs = clopper_pearson_bounds(n01, n, alpha=gamma)
         ci_lo, ci_hi = cp_obs["two_sided_ci"]
         eff_lo = max(lo, float(ci_lo))
@@ -2366,28 +2386,33 @@ def exact_unconditional_p_value_certified(
         eff_es = None
 
     b_arr, c_arr, ad_arr, log_mult = _get_trinomial_lattice(n)
-    z_grid = _tango_score_statistic_grid(n, b_arr, c_arr, d0)
-    z_obs = tango_score_statistic_counts(n, n10, n01, d0)
-
-    if alternative == "greater":
-        if math.isinf(z_obs):
-            mask = z_grid == z_obs if z_obs > 0 else np.ones_like(z_grid, dtype=bool)
-        else:
-            tol_z = 1e-12 * max(1.0, abs(z_obs))
-            mask = z_grid >= (z_obs - tol_z)
-    elif alternative == "less":
-        if math.isinf(z_obs):
-            mask = z_grid == z_obs if z_obs < 0 else np.ones_like(z_grid, dtype=bool)
-        else:
-            tol_z = 1e-12 * max(1.0, abs(z_obs))
-            mask = z_grid <= (z_obs + tol_z)
+    if mask_override is not None:
+        if mask_override.shape != b_arr.shape or mask_override.dtype != bool:
+            raise ValueError(f"mask_override must be bool array of shape {b_arr.shape}")
+        mask = mask_override
     else:
-        if math.isinf(z_obs):
-            mask = np.isinf(z_grid)
+        z_grid = _tango_score_statistic_grid(n, b_arr, c_arr, d0)
+        z_obs = tango_score_statistic_counts(n, n10, n01, d0)
+
+        if alternative == "greater":
+            if math.isinf(z_obs):
+                mask = z_grid == z_obs if z_obs > 0 else np.ones_like(z_grid, dtype=bool)
+            else:
+                tol_z = 1e-12 * max(1.0, abs(z_obs))
+                mask = z_grid >= (z_obs - tol_z)
+        elif alternative == "less":
+            if math.isinf(z_obs):
+                mask = z_grid == z_obs if z_obs < 0 else np.ones_like(z_grid, dtype=bool)
+            else:
+                tol_z = 1e-12 * max(1.0, abs(z_obs))
+                mask = z_grid <= (z_obs + tol_z)
         else:
-            abs_obs = abs(z_obs)
-            tol_z = 1e-12 * max(1.0, abs_obs)
-            mask = np.abs(z_grid) >= (abs_obs - tol_z)
+            if math.isinf(z_obs):
+                mask = np.isinf(z_grid)
+            else:
+                abs_obs = abs(z_obs)
+                tol_z = 1e-12 * max(1.0, abs_obs)
+                mask = np.abs(z_grid) >= (abs_obs - tol_z)
 
     if np.all(mask):
         return _exact_cert_dict(
@@ -2792,6 +2817,21 @@ def exact_unconditional_paired_diff_test(
         "bnb_tol": float(cert["bnb_tol"]),
         "nuisance_argmax_theta_p01": float(cert["nuisance_argmax_theta_p01"]),
         "reject_null": bool(p_val < al),
+        "reject_point_null": bool(p_val < al),
+        "reject_composite_null": None,
+        "null_scope": "point_margin_only_compute_ci_false",
+        "fixed_margin_point_test": {
+            "margin": d0,
+            "alpha": al,
+            "alternative": alternative,
+            "null_hypothesis": f"H0_point: delta == {d0}",
+            "p_value": p_val,
+            "p_value_lower_bound": float(cert["p_value_lower_bound"]),
+            "reject_point_null": bool(p_val < al),
+            "certified_global_supremum": bool(cert["certified_global_supremum"]),
+        },
+        "coverage_safe_hull_ci": None,
+        "uncertified_delta_regions": None,
     }
 
     if compute_ci:
@@ -2800,58 +2840,129 @@ def exact_unconditional_paired_diff_test(
         hint_p_gt = p_val if alternative == "greater" else None
         hint_d_lt = d0 if alternative == "less" else None
         hint_p_lt = p_val if alternative == "less" else None
+
+        c_lb_1s: dict[str, Any] | None = None
+        c_ub_1s: dict[str, Any] | None = None
+        c_lb_2s: dict[str, Any] | None = None
+        c_ub_2s: dict[str, Any] | None = None
+
         if ci_mode == "full":
-            lb_1s = _invert_exact_uncond_lower(
-                n, n10, n01, al, theta_grid_size=inv_grid, berger_boos_gamma=berger_boos_gamma,
-                tol=ci_tol, bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
-                hint_margin=hint_d_gt, hint_p_val=hint_p_gt,
+            c_lb_1s = _invert_exact_uncond_hull_certified(
+                n, n10, n01, al, side="lower", theta_grid_size=inv_grid,
+                berger_boos_gamma=berger_boos_gamma, tol=ci_tol, bnb_tol=bnb_tol,
+                max_bnb_intervals=max_bnb_intervals, hint_margin=hint_d_gt, hint_p_val=hint_p_gt,
             )
-            ub_1s = _invert_exact_uncond_upper(
-                n, n10, n01, al, theta_grid_size=inv_grid, berger_boos_gamma=berger_boos_gamma,
-                tol=ci_tol, bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
-                hint_margin=hint_d_lt, hint_p_val=hint_p_lt,
+            c_ub_1s = _invert_exact_uncond_hull_certified(
+                n, n10, n01, al, side="upper", theta_grid_size=inv_grid,
+                berger_boos_gamma=berger_boos_gamma, tol=ci_tol, bnb_tol=bnb_tol,
+                max_bnb_intervals=max_bnb_intervals, hint_margin=hint_d_lt, hint_p_val=hint_p_lt,
             )
-            lb_2s = _invert_exact_uncond_lower(
-                n, n10, n01, 0.5 * al, theta_grid_size=inv_grid, berger_boos_gamma=berger_boos_gamma,
-                tol=ci_tol, bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
+            c_lb_2s = _invert_exact_uncond_hull_certified(
+                n, n10, n01, 0.5 * al, side="lower", theta_grid_size=inv_grid,
+                berger_boos_gamma=berger_boos_gamma, tol=ci_tol, bnb_tol=bnb_tol,
+                max_bnb_intervals=max_bnb_intervals,
             )
-            ub_2s = _invert_exact_uncond_upper(
-                n, n10, n01, 0.5 * al, theta_grid_size=inv_grid, berger_boos_gamma=berger_boos_gamma,
-                tol=ci_tol, bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
+            c_ub_2s = _invert_exact_uncond_hull_certified(
+                n, n10, n01, 0.5 * al, side="upper", theta_grid_size=inv_grid,
+                berger_boos_gamma=berger_boos_gamma, tol=ci_tol, bnb_tol=bnb_tol,
+                max_bnb_intervals=max_bnb_intervals,
             )
-            out["one_sided_lower"] = float(lb_1s)
-            out["one_sided_upper"] = float(ub_1s)
-            out["two_sided_ci"] = [float(lb_2s), float(ub_2s)]
+            out["one_sided_lower"] = float(c_lb_1s["bound"])
+            out["one_sided_upper"] = float(c_ub_1s["bound"])
+            out["two_sided_ci"] = [float(c_lb_2s["bound"]), float(c_ub_2s["bound"])]
         elif alternative == "greater":
-            lb_1s = _invert_exact_uncond_lower(
-                n, n10, n01, al, theta_grid_size=inv_grid, berger_boos_gamma=berger_boos_gamma,
-                tol=ci_tol, bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
-                hint_margin=hint_d_gt, hint_p_val=hint_p_gt,
+            c_lb_1s = _invert_exact_uncond_hull_certified(
+                n, n10, n01, al, side="lower", theta_grid_size=inv_grid,
+                berger_boos_gamma=berger_boos_gamma, tol=ci_tol, bnb_tol=bnb_tol,
+                max_bnb_intervals=max_bnb_intervals, hint_margin=hint_d_gt, hint_p_val=hint_p_gt,
             )
-            out["one_sided_lower"] = float(lb_1s)
+            out["one_sided_lower"] = float(c_lb_1s["bound"])
             out["one_sided_upper"] = None
             out["two_sided_ci"] = None
         elif alternative == "less":
-            ub_1s = _invert_exact_uncond_upper(
-                n, n10, n01, al, theta_grid_size=inv_grid, berger_boos_gamma=berger_boos_gamma,
-                tol=ci_tol, bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
-                hint_margin=hint_d_lt, hint_p_val=hint_p_lt,
+            c_ub_1s = _invert_exact_uncond_hull_certified(
+                n, n10, n01, al, side="upper", theta_grid_size=inv_grid,
+                berger_boos_gamma=berger_boos_gamma, tol=ci_tol, bnb_tol=bnb_tol,
+                max_bnb_intervals=max_bnb_intervals, hint_margin=hint_d_lt, hint_p_val=hint_p_lt,
             )
             out["one_sided_lower"] = None
-            out["one_sided_upper"] = float(ub_1s)
+            out["one_sided_upper"] = float(c_ub_1s["bound"])
             out["two_sided_ci"] = None
         else:
-            lb_2s = _invert_exact_uncond_lower(
-                n, n10, n01, 0.5 * al, theta_grid_size=inv_grid, berger_boos_gamma=berger_boos_gamma,
-                tol=ci_tol, bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
+            c_lb_2s = _invert_exact_uncond_hull_certified(
+                n, n10, n01, 0.5 * al, side="lower", theta_grid_size=inv_grid,
+                berger_boos_gamma=berger_boos_gamma, tol=ci_tol, bnb_tol=bnb_tol,
+                max_bnb_intervals=max_bnb_intervals,
             )
-            ub_2s = _invert_exact_uncond_upper(
-                n, n10, n01, 0.5 * al, theta_grid_size=inv_grid, berger_boos_gamma=berger_boos_gamma,
-                tol=ci_tol, bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
+            c_ub_2s = _invert_exact_uncond_hull_certified(
+                n, n10, n01, 0.5 * al, side="upper", theta_grid_size=inv_grid,
+                berger_boos_gamma=berger_boos_gamma, tol=ci_tol, bnb_tol=bnb_tol,
+                max_bnb_intervals=max_bnb_intervals,
             )
             out["one_sided_lower"] = None
             out["one_sided_upper"] = None
-            out["two_sided_ci"] = [float(lb_2s), float(ub_2s)]
+            out["two_sided_ci"] = [float(c_lb_2s["bound"]), float(c_ub_2s["bound"])]
+
+        comp_rej: bool | None = None
+        discrepancy = False
+        if alternative == "greater" and c_lb_1s is not None:
+            comp_rej = bool(float(c_lb_1s["bound"]) > d0)
+            discrepancy = bool((p_val < al) != comp_rej)
+            out["reject_composite_null"] = comp_rej
+            out["reject_null"] = comp_rej
+            out["null_scope"] = "composite_margin_interval_certified"
+        elif alternative == "less" and c_ub_1s is not None:
+            comp_rej = bool(float(c_ub_1s["bound"]) < d0)
+            discrepancy = bool((p_val < al) != comp_rej)
+            out["reject_composite_null"] = comp_rej
+            out["reject_null"] = comp_rej
+            out["null_scope"] = "composite_margin_interval_certified"
+        else:
+            out["null_scope"] = "two_sided_point_margin_and_hull_ci"
+
+        def _strip_unc(rec: dict[str, Any] | None) -> list[list[float]] | None:
+            return None if rec is None else [list(iv) for iv in rec["uncertified_regions"]]
+
+        def _summary_rec(rec: dict[str, Any] | None) -> dict[str, Any] | None:
+            if rec is None:
+                return None
+            return {
+                "bound": float(rec["bound"]),
+                "extreme_accepted_point": rec["extreme_accepted_point"],
+                "certified_outer_exclusion_domain": list(rec["certified_outer_exclusion_domain"]),
+                "certified_full_outer_exclusion": bool(rec["certified_full_outer_exclusion"]),
+                "n_delta_boxes_checked": int(rec["n_delta_boxes_checked"]),
+                "n_certified_rejected_intervals": int(rec["n_certified_rejected_intervals"]),
+                "total_uncertified_width": float(rec["total_uncertified_width"]),
+            }
+
+        unc_all = [
+            iv
+            for rec in (c_lb_1s, c_ub_1s, c_lb_2s, c_ub_2s)
+            if rec is not None
+            for iv in rec["uncertified_regions"]
+        ]
+        out["coverage_safe_hull_ci"] = {
+            "method": "interval_certified_delta_outer_hull_bnb",
+            "one_sided_lower_hull": out["one_sided_lower"],
+            "one_sided_upper_hull": out["one_sided_upper"],
+            "two_sided_ci_hull": out["two_sided_ci"],
+            "composite_null_rejected_by_hull": comp_rej,
+            "point_vs_hull_discrepancy_detected": discrepancy,
+            "details": {
+                "one_sided_lower": _summary_rec(c_lb_1s),
+                "one_sided_upper": _summary_rec(c_ub_1s),
+                "two_sided_lower": _summary_rec(c_lb_2s),
+                "two_sided_upper": _summary_rec(c_ub_2s),
+            },
+        }
+        out["uncertified_delta_regions"] = {
+            "one_sided_lower": _strip_unc(c_lb_1s),
+            "one_sided_upper": _strip_unc(c_ub_1s),
+            "two_sided_lower": _strip_unc(c_lb_2s),
+            "two_sided_upper": _strip_unc(c_ub_2s),
+            "total_uncertified_width": float(sum(max(0.0, float(iv[1]) - float(iv[0])) for iv in unc_all)),
+        }
 
     return out
 
@@ -3042,6 +3153,797 @@ def _propose_exact_ci_root_float64(
     return float(0.5 * (a + b))
 
 
+def _tango_scaled_interval_nonneg(
+    n: int, b: np.ndarray, c: np.ndarray, d_lo: float, d_hi: float
+) -> tuple[np.ndarray, np.ndarray]:
+    """Outward interval `[Zt_L, Zt_U]` for `sqrt(1 - d) * Z_T(b, c; d)` over `0 <= d_lo <= d_hi <= 1`.
+
+    Factoring out `sqrt(1 - d)` preserves exact pairwise ordering across all `(b, c)` for every
+    `d in [0, 1)` while eliminating the `d -> 1` variance singularity.
+    """
+    dL = max(0.0, float(d_lo))
+    dU = min(1.0, float(d_hi))
+    nf = float(n)
+    bf = b.astype(np.float64)
+    cf = c.astype(np.float64)
+    ad = nf - bf - cf
+
+    qt_L = np.zeros_like(bf)
+    qt_U = np.full_like(bf, 0.5)
+
+    coeff_b = 2.0 * nf - bf + cf
+    B_L = coeff_b * dL - (bf + cf) - 1e-11 * nf
+    B_U = coeff_b * dU - (bf + cf) + 1e-11 * nf
+
+    if dU < 0.999999:
+        A = 2.0 * nf
+        g_vals = [dL * (1.0 - dL), dU * (1.0 - dU)]
+        if dL <= 0.5 <= dU:
+            g_vals.append(0.25)
+        g_L = max(0.0, min(g_vals) - 1e-13)
+        g_U = max(g_vals) + 1e-13
+        C_L = -cf * g_U
+        C_U = -cf * g_L
+        B2_U = np.maximum(B_L * B_L, B_U * B_U)
+        B2_L = np.where((B_L <= 0.0) & (B_U >= 0.0), 0.0, np.minimum(B_L * B_L, B_U * B_U))
+        disc_L = np.maximum(0.0, B2_L - 4.0 * A * C_U)
+        disc_U = np.maximum(0.0, B2_U - 4.0 * A * C_L)
+        r_L = (-B_U + np.sqrt(disc_L)) / (2.0 * A)
+        r_U = (-B_L + np.sqrt(disc_U)) / (2.0 * A)
+        hi_min = 0.5 * (1.0 - dU)
+        hi_max = 0.5 * (1.0 - dL)
+        q_L = np.maximum(0.0, np.minimum(hi_min, r_L))
+        q_U = np.maximum(0.0, np.minimum(hi_max, r_U))
+        qt_L = np.maximum(0.0, np.minimum(0.5, q_L / (1.0 - dL)))
+        qt_U = np.maximum(0.0, np.minimum(0.5, q_U / (1.0 - dU)))
+    else:
+        pos_b = B_L > 1e-9
+        if np.any(pos_b):
+            cd_L = cf[pos_b] * dL
+            cd_U = cf[pos_b] * dU
+            den_L = B_L[pos_b] + np.sqrt(B_L[pos_b] ** 2 + 8.0 * nf * (1.0 - dU) * cd_L)
+            den_U = B_U[pos_b] + np.sqrt(B_U[pos_b] ** 2 + 8.0 * nf * (1.0 - dL) * cd_U)
+            qt_L[pos_b] = np.clip(2.0 * cd_L / np.maximum(1e-30, den_U), 0.0, 0.5)
+            qt_U[pos_b] = np.clip(2.0 * cd_U / np.maximum(1e-30, den_L), 0.0, 0.5)
+
+    mask_bc0 = (b == 0) & (c == 0)
+    if np.any(mask_bc0):
+        qt_L[mask_bc0] = 0.0
+        qt_U[mask_bc0] = 0.0
+    mask_ad0 = ad <= 0.0
+    if np.any(mask_ad0):
+        qt_L[mask_ad0] = 0.5
+        qt_U[mask_ad0] = 0.5
+    mask_c0 = (c == 0) & (~mask_bc0) & (~mask_ad0)
+    if np.any(mask_c0) and dU < 0.999999:
+        bc0 = bf[mask_c0]
+        rc_L = np.maximum(0.0, np.minimum(0.5 * (1.0 - dU), (bc0 - (2.0 * nf - bc0) * dU) / (2.0 * nf)))
+        rc_U = np.maximum(0.0, np.minimum(0.5 * (1.0 - dL), (bc0 - (2.0 * nf - bc0) * dL) / (2.0 * nf)))
+        qt_L[mask_c0] = np.clip(rc_L / (1.0 - dL), 0.0, 0.5)
+        qt_U[mask_c0] = np.clip(rc_U / (1.0 - dU), 0.0, 0.5)
+
+    vt_L = np.maximum(0.0, 2.0 * qt_L + dL - 1e-11)
+    vt_U = 2.0 * qt_U + dU + 1e-11
+    s_L = np.sqrt(vt_L / nf)
+    s_U = np.sqrt(vt_U / nf)
+
+    d_hat = (bf - cf) / nf
+    num_L = d_hat - dU - 1e-12
+    num_U = d_hat - dL + 1e-12
+
+    z_U = np.empty_like(d_hat)
+    z_L = np.empty_like(d_hat)
+
+    pos_u = num_U > 0.0
+    z_U[pos_u] = np.where(s_L[pos_u] > 0.0, num_U[pos_u] / np.where(s_L[pos_u] > 0.0, s_L[pos_u], 1.0), np.inf)
+    neg_u = ~pos_u
+    z_U[neg_u] = np.where(
+        s_U[neg_u] > 0.0,
+        num_U[neg_u] / np.where(s_U[neg_u] > 0.0, s_U[neg_u], 1.0),
+        np.where(np.abs(num_U[neg_u]) <= 1e-10, 0.0, -np.inf),
+    )
+
+    neg_l = num_L < 0.0
+    z_L[neg_l] = np.where(s_L[neg_l] > 0.0, num_L[neg_l] / np.where(s_L[neg_l] > 0.0, s_L[neg_l], 1.0), -np.inf)
+    pos_l = ~neg_l
+    z_L[pos_l] = np.where(
+        s_U[pos_l] > 0.0,
+        num_L[pos_l] / np.where(s_U[pos_l] > 0.0, s_U[pos_l], 1.0),
+        np.where(np.abs(num_L[pos_l]) <= 1e-10, 0.0, np.inf),
+    )
+
+    fin_u = np.isfinite(z_U)
+    z_U[fin_u] = z_U[fin_u] + 1e-10 * np.maximum(1.0, np.abs(z_U[fin_u]))
+    fin_l = np.isfinite(z_L)
+    z_L[fin_l] = z_L[fin_l] - 1e-10 * np.maximum(1.0, np.abs(z_L[fin_l]))
+
+    # Exact zero-variance corner fix for (b=0, c=0) on d in [dL, dU] subseteq [0, 1]:
+    # d_hat = 0, q01 = 0, vt = d => Z_tilde(0, 0; d) = -d / sqrt(d / n) = -sqrt(n * d),
+    # analytically cancelling sqrt(d) so d -> 0+ yields exact [-sqrt(n*dU), -sqrt(n*dL)] (never +/-inf!).
+    if np.any(mask_bc0):
+        z_L[mask_bc0] = -math.sqrt(nf * dU) - 1e-10
+        z_U[mask_bc0] = -math.sqrt(nf * dL) + 1e-10
+    return z_L, z_U
+
+
+def _superset_rejection_mask_for_delta_interval(
+    n: int,
+    n10: int,
+    n01: int,
+    d_lo: float,
+    d_hi: float,
+    *,
+    side: Literal["lower", "upper"],
+) -> np.ndarray:
+    """Rigorous superset mask `M_sup([d_lo, d_hi]) >= union_{d in [d_lo, d_hi]} R(d)`."""
+    b_arr, c_arr, _, _ = _get_trinomial_lattice(n)
+    obs_idx = int(np.flatnonzero((b_arr == n10) & (c_arr == n01))[0])
+    if d_lo >= 0.0:
+        z_L, z_U = _tango_scaled_interval_nonneg(n, b_arr, c_arr, d_lo, d_hi)
+    elif d_hi <= 0.0:
+        # Exact symmetry: Z_T(b, c; d) = -Z_T(c, b; -d).
+        z_L_sw, z_U_sw = _tango_scaled_interval_nonneg(n, c_arr, b_arr, -d_hi, -d_lo)
+        z_L, z_U = -z_U_sw, -z_L_sw
+    else:
+        return (
+            _superset_rejection_mask_for_delta_interval(n, n10, n01, d_lo, 0.0, side=side)
+            | _superset_rejection_mask_for_delta_interval(n, n10, n01, 0.0, d_hi, side=side)
+        )
+
+    if side == "lower":
+        # alternative="greater": Z(b, c; d) >= Z_obs(d) => Z_U >= Z_obs_L
+        if d_lo <= -1.0 and n01 == n:
+            return np.ones_like(z_U, dtype=bool)
+        zo_L = float(z_L[obs_idx])
+        if math.isinf(zo_L) and zo_L < 0:
+            return np.ones_like(z_U, dtype=bool)
+        return z_U >= zo_L
+
+    # side == "upper" (alternative="less"): Z(b, c; d) <= Z_obs(d) => Z_L <= Z_obs_U
+    if d_hi >= 1.0 and n10 == n:
+        return np.ones_like(z_L, dtype=bool)
+    zo_U = float(z_U[obs_idx])
+    if math.isinf(zo_U) and zo_U > 0:
+        return np.ones_like(z_L, dtype=bool)
+    return z_L <= zo_U
+
+
+def _monotone_closure_mask(n: int, mask: np.ndarray, *, side: Literal["lower", "upper"]) -> np.ndarray:
+    """Close rejection mask under `(B up, C down)` for `lower` or `(B down, C up)` for `upper`."""
+    b_arr, c_arr, _, _ = _get_trinomial_lattice(n)
+    mat = np.zeros((n + 1, n + 1), dtype=bool)
+    mat[b_arr[mask], c_arr[mask]] = True
+    if side == "lower":
+        # (b, c) in M => (b', c') in M for all b' >= b, c' <= c, b' + c' <= n
+        mat = np.logical_or.accumulate(mat, axis=0)
+        mat = np.logical_or.accumulate(mat[:, ::-1], axis=1)[:, ::-1]
+    else:
+        # (b, c) in M => (b', c') in M for all b' <= b, c' >= c, b' + c' <= n
+        mat = np.logical_or.accumulate(mat[::-1, :], axis=0)[::-1, :]
+        mat = np.logical_or.accumulate(mat, axis=1)
+    return mat[b_arr, c_arr]
+
+
+def _certify_delta_interval_all_rejected(
+    n: int,
+    n10: int,
+    n01: int,
+    d_lo: float,
+    d_hi: float,
+    target_alpha: float,
+    *,
+    side: Literal["lower", "upper"],
+    berger_boos_gamma: float,
+    bnb_tol: float,
+    max_bnb_intervals: int,
+    decimal_prec: int = DEFAULT_CERT_DECIMAL_PREC,
+) -> tuple[bool, float, bool]:
+    """Certify via Strassen coupling + directed-rounding Decimal whether `sup_{d in [d_lo, d_hi]} p(d) < target_alpha`.
+
+    Proof (side == "lower", alternative == "greater"):
+      1. `mask_sup >= union_{d in [dL, dU]} R(d)` via outward scaled-Tango interval arithmetic.
+      2. `mask_mono` closes `mask_sup` upward in `B` and downward in `C`.
+      3. For ANY `(d, u)` with `d in [dL, dU]` and `u in Theta(d)`, setting `u' = min(u, (1 - dU)/2)`
+         yields a feasible point `(dU, u')` with `p01' = u' <= u = p01` and `p10' >= p10`, so exact
+         inverse-CDF multinomial coupling gives `B' >= B` and `C' <= C` pointwise.
+      4. Hence `sup_{d in [dL, dU]} sup_{u in Theta(d)} P_{d,u}(R(d)) <= sup_{u' in Theta(dU)} P_{dU,u'}(mask_mono)`,
+         certified at the SINGLE endpoint `dU` with ZERO `(1 + (dU - dL))^n` box inflation!
+    Symmetric mirror at `dL` holds for `side == "upper"` under `(B down, C up)` closure.
+    """
+    dL = max(-1.0, float(d_lo))
+    dU = min(1.0, float(d_hi))
+    if dL > dU:
+        return True, 0.0, True
+
+    # Handle degenerate boundary point masses safely:
+    if side == "lower" and dU >= 1.0:
+        return False, 1.0, True
+    if side == "upper" and dL <= -1.0:
+        return False, 1.0, True
+    if side == "lower" and dL <= -1.0 and n01 == n:
+        return False, 1.0, True
+    if side == "upper" and dU >= 1.0 and n10 == n:
+        return False, 1.0, True
+
+    gamma = float(berger_boos_gamma)
+    if target_alpha <= gamma:
+        return False, 1.0, True
+
+    mask_sup = _superset_rejection_mask_for_delta_interval(n, n10, n01, dL, dU, side=side)
+    mask_mono = _monotone_closure_mask(n, mask_sup, side=side)
+    if np.all(mask_mono):
+        return False, 1.0, True
+    if not np.any(mask_mono):
+        return bool(gamma < target_alpha), gamma, True
+
+    d_eval = dU if side == "lower" else dL
+    full_lo = max(0.0, -d_eval)
+    full_hi = 0.5 * (1.0 - d_eval)
+    # Dot #69 Section 3 mathematical soundness rule:
+    # Under the Strassen coupling D' >= D (replacing D by +1 with prob t=(dU-d)/(1-d)),
+    # p01' = (1-t)*p01 can move below a Berger-Boos lower edge ci_lo. Therefore, interval
+    # certification ALWAYS optimizes over the FULL feasible nuisance domain Theta(d_eval)
+    # (adding the conservative +gamma penalty when gamma > 0), guaranteeing 100% soundness!
+    dom_lo_f = full_lo
+    dom_hi_f = full_hi
+
+    # Fast (~0.5 ms) float64 pre-screen: if ANY point u in [dom_lo_f, dom_hi_f] already achieves
+    # P_{d_eval, u}(mask_mono) + gamma >= target_alpha - 1e-5, exact Decimal cannot certify < alpha.
+    # Pre-screening can ONLY return False (triggering subdivision), NEVER falsely certify rejection!
+    b_arr, c_arr, ad_arr, log_mult = _get_trinomial_lattice(n)
+    bt = b_arr[mask_mono].astype(np.float64)
+    ct = c_arr[mask_mono].astype(np.float64)
+    adt = ad_arr[mask_mono].astype(np.float64)
+    log_ct = log_mult[mask_mono]
+    u_probe = (
+        np.linspace(dom_lo_f, dom_hi_f, 17, dtype=np.float64)
+        if dom_hi_f > dom_lo_f
+        else np.array([dom_lo_f], dtype=np.float64)
+    )
+    p_probe = _eval_trinomial_factor_batch(u_probe, d_eval, bt, ct, adt, log_ct)
+    best_i = int(np.argmax(p_probe))
+    p_est = float(p_probe[best_i]) + gamma
+    if p_est >= float(target_alpha) - 1e-5:
+        return False, min(1.0, p_est), True
+
+    # Reuse Stage-A adaptive float64 proposer + Stage-B exact directed-rounding Decimal verifier
+    # strictly over the FULL feasible nuisance domain Theta(d_eval) (+ gamma penalty if gamma > 0).
+    # Using `decimal_prec=28` hits libmpdec's native C fast-path while preserving exact
+    # ROUND_FLOOR / ROUND_CEILING outward soundness to 28 decimal digits (~1e-28).
+    es_strict = math.nextafter(float(target_alpha), -math.inf)
+    ver = exact_unconditional_p_value_certified(
+        n,
+        n10,
+        n01,
+        d_eval,
+        alternative=("greater" if side == "lower" else "less"),
+        theta_grid_size=65,
+        berger_boos_gamma=gamma,
+        bnb_tol=max(float(bnb_tol), 1e-4),
+        max_bnb_intervals=max_bnb_intervals,
+        early_stop_alpha=es_strict,
+        decimal_prec=min(int(decimal_prec), 28),
+        mask_override=mask_mono,
+        eff_bounds_override=(full_lo, full_hi),
+    )
+    p_ub = float(ver["p_value"])
+    valid_outer = bool(ver["valid_outer_upper_bound"])
+    certified_rej = bool(valid_outer and p_ub < target_alpha)
+    return certified_rej, p_ub, valid_outer
+
+
+def _prescreen_delta_interval_float64(
+    n: int,
+    n10: int,
+    n01: int,
+    d_lo: float,
+    d_hi: float,
+    target_alpha: float,
+    *,
+    side: Literal["lower", "upper"],
+    berger_boos_gamma: float,
+    margin_pad: float = 5e-4,
+) -> bool:
+    """Fast (~0.5 ms) untrusted float64 pre-screen to size maximal certifiable delta boxes.
+
+    NEVER trusted for exclusion: every proposed box is independently certified by exact
+    directed-rounding Decimal (`_certify_delta_interval_all_rejected`).
+    """
+    dL = max(-1.0, float(d_lo))
+    dU = min(1.0, float(d_hi))
+    if dL >= dU:
+        return True
+    if side == "lower" and (dU >= 1.0 or (dL <= -1.0 and n01 == n)):
+        return False
+    if side == "upper" and (dL <= -1.0 or (dU >= 1.0 and n10 == n)):
+        return False
+    gamma = float(berger_boos_gamma)
+    if target_alpha <= gamma + margin_pad:
+        return False
+    mask_sup = _superset_rejection_mask_for_delta_interval(n, n10, n01, dL, dU, side=side)
+    mask_mono = _monotone_closure_mask(n, mask_sup, side=side)
+    if np.all(mask_mono):
+        return False
+    if not np.any(mask_mono):
+        return True
+    d_eval = dU if side == "lower" else dL
+    full_lo = max(0.0, -d_eval)
+    full_hi = 0.5 * (1.0 - d_eval)
+    b_arr, c_arr, ad_arr, log_mult = _get_trinomial_lattice(n)
+    bt = b_arr[mask_mono].astype(np.float64)
+    ct = c_arr[mask_mono].astype(np.float64)
+    adt = ad_arr[mask_mono].astype(np.float64)
+    log_ct = log_mult[mask_mono]
+    u_probe = (
+        np.linspace(full_lo, full_hi, 17, dtype=np.float64)
+        if full_hi > full_lo
+        else np.array([full_lo], dtype=np.float64)
+    )
+    p_probe = _eval_trinomial_factor_batch(u_probe, d_eval, bt, ct, adt, log_ct)
+    return bool(float(np.max(p_probe)) + gamma < float(target_alpha) - margin_pad)
+
+
+def _propose_greedy_delta_partition(
+    n: int,
+    n10: int,
+    n01: int,
+    dom_lo: float,
+    dom_hi: float,
+    target_alpha: float,
+    *,
+    side: Literal["lower", "upper"],
+    berger_boos_gamma: float,
+    tol_f: float,
+) -> list[tuple[float, float]]:
+    """Build a gap-free greedy partition of `[dom_lo, dom_hi]` into maximal float64-certifiable boxes."""
+    if dom_hi <= dom_lo:
+        return []
+    # Never let a proposed box straddle 0.0 (preserves sharp nonneg/nonpos symmetry masks).
+    if dom_lo < 0.0 < dom_hi:
+        return (
+            _propose_greedy_delta_partition(
+                n, n10, n01, dom_lo, 0.0, target_alpha, side=side, berger_boos_gamma=berger_boos_gamma, tol_f=tol_f
+            )
+            + _propose_greedy_delta_partition(
+                n, n10, n01, 0.0, dom_hi, target_alpha, side=side, berger_boos_gamma=berger_boos_gamma, tol_f=tol_f
+            )
+        )
+    boxes: list[tuple[float, float]] = []
+    if side == "lower":
+        cur = float(dom_hi)
+        w_hint = max(tol_f, 1e-4)
+        steps = 0
+        while cur > dom_lo + 1e-15 and steps < 64:
+            steps += 1
+            rem = cur - dom_lo
+            w = min(rem, max(tol_f, w_hint))
+            # Grow if pass, shrink if fail, to find maximal certifiable box ending at `cur`.
+            if _prescreen_delta_interval_float64(
+                n, n10, n01, cur - w, cur, target_alpha, side="lower", berger_boos_gamma=berger_boos_gamma
+            ):
+                best_w = w
+                while best_w < rem and best_w < 0.5:
+                    cand_w = min(rem, min(0.5, best_w * 2.0))
+                    if cand_w <= best_w + 1e-15:
+                        break
+                    if _prescreen_delta_interval_float64(
+                        n, n10, n01, cur - cand_w, cur, target_alpha, side="lower", berger_boos_gamma=berger_boos_gamma
+                    ):
+                        best_w = cand_w
+                    else:
+                        break
+                nxt = max(dom_lo, cur - best_w)
+                boxes.append((nxt, cur))
+                cur = nxt
+                w_hint = min(0.5, best_w * 1.5)
+            else:
+                # Shrink down to tol_f to isolate boundary or island tightly.
+                best_w = 0.0
+                w_try = 0.5 * w
+                while w_try >= tol_f:
+                    if _prescreen_delta_interval_float64(
+                        n, n10, n01, cur - w_try, cur, target_alpha, side="lower", berger_boos_gamma=berger_boos_gamma
+                    ):
+                        best_w = w_try
+                        break
+                    w_try *= 0.5
+                if best_w > 0.0:
+                    nxt = max(dom_lo, cur - best_w)
+                    boxes.append((nxt, cur))
+                    cur = nxt
+                    w_hint = best_w * 1.5
+                else:
+                    # Boundary / island interval: emit small slice for exact B&B handling.
+                    step_b = min(rem, max(tol_f, 0.002 if steps > 2 else tol_f))
+                    nxt = max(dom_lo, cur - step_b)
+                    boxes.append((nxt, cur))
+                    cur = nxt
+                    w_hint = max(tol_f, step_b)
+        if cur > dom_lo + 1e-15:
+            boxes.append((dom_lo, cur))
+        return boxes
+
+    # side == "upper": walk rightward from dom_lo to dom_hi
+    cur = float(dom_lo)
+    w_hint = max(tol_f, 1e-4)
+    steps = 0
+    while cur < dom_hi - 1e-15 and steps < 64:
+        steps += 1
+        rem = dom_hi - cur
+        w = min(rem, max(tol_f, w_hint))
+        if _prescreen_delta_interval_float64(
+            n, n10, n01, cur, cur + w, target_alpha, side="upper", berger_boos_gamma=berger_boos_gamma
+        ):
+            best_w = w
+            while best_w < rem and best_w < 0.5:
+                cand_w = min(rem, min(0.5, best_w * 2.0))
+                if cand_w <= best_w + 1e-15:
+                    break
+                if _prescreen_delta_interval_float64(
+                    n, n10, n01, cur, cur + cand_w, target_alpha, side="upper", berger_boos_gamma=berger_boos_gamma
+                ):
+                    best_w = cand_w
+                else:
+                    break
+            nxt = min(dom_hi, cur + best_w)
+            boxes.append((cur, nxt))
+            cur = nxt
+            w_hint = min(0.5, best_w * 1.5)
+        else:
+            best_w = 0.0
+            w_try = 0.5 * w
+            while w_try >= tol_f:
+                if _prescreen_delta_interval_float64(
+                    n, n10, n01, cur, cur + w_try, target_alpha, side="upper", berger_boos_gamma=berger_boos_gamma
+                ):
+                    best_w = w_try
+                    break
+                w_try *= 0.5
+            if best_w > 0.0:
+                nxt = min(dom_hi, cur + best_w)
+                boxes.append((cur, nxt))
+                cur = nxt
+                w_hint = best_w * 1.5
+            else:
+                step_b = min(rem, max(tol_f, 0.002 if steps > 2 else tol_f))
+                nxt = min(dom_hi, cur + step_b)
+                boxes.append((cur, nxt))
+                cur = nxt
+                w_hint = max(tol_f, step_b)
+    if cur < dom_hi - 1e-15:
+        boxes.append((cur, dom_hi))
+    return boxes
+
+
+def _merge_intervals(ivs: Sequence[tuple[float, float]], eps: float = 1e-12) -> list[tuple[float, float]]:
+    if not ivs:
+        return []
+    ordered = sorted((float(a), float(b)) for a, b in ivs if float(b) > float(a))
+    if not ordered:
+        return []
+    merged: list[list[float]] = [[ordered[0][0], ordered[0][1]]]
+    for a, b in ordered[1:]:
+        if a <= merged[-1][1] + eps:
+            if b > merged[-1][1]:
+                merged[-1][1] = b
+        else:
+            merged.append([a, b])
+    return [(x[0], x[1]) for x in merged]
+
+
+def _invert_exact_uncond_hull_certified(
+    n: int,
+    n10: int,
+    n01: int,
+    target_alpha: float,
+    *,
+    side: Literal["lower", "upper"],
+    theta_grid_size: int,
+    berger_boos_gamma: float,
+    tol: float,
+    bnb_tol: float = DEFAULT_BNB_TOL,
+    max_bnb_intervals: int = DEFAULT_MAX_BNB_INTERVALS,
+    hint_margin: float | None = None,
+    hint_p_val: float | None = None,
+    max_delta_boxes: int = 192,
+) -> dict[str, Any]:
+    """Interval-certified coverage-safe outer hull inversion across the entire `delta in [-1, 1]` domain.
+
+    Never truncates the left domain (for `lower`) or right domain (for `upper`) after rejecting
+    `hint_margin`. Instead, proves exclusion across the continuous `delta` domain by interval
+    certification (`M_sup([a, b])` + directed-rounding Decimal supremum over `[a, b] x Theta`),
+    retaining all potentially accepted or uncertified subintervals inside the outer hull so
+    `lb_hull <= inf A(alpha)` (and `ub_hull >= sup A(alpha)`) is provably coverage-safe even
+    under non-monotone acceptance islands of arbitrarily narrow width.
+    """
+    alt: Alternative = "greater" if side == "lower" else "less"
+    es_strict = math.nextafter(float(target_alpha), -math.inf)
+    p_cache: dict[float, bool] = {}
+    if hint_margin is not None and hint_p_val is not None:
+        p_cache[float(hint_margin)] = bool(float(hint_p_val) < float(target_alpha))
+
+    def p_lt_alpha(d: float) -> bool:
+        df = float(d)
+        cached = p_cache.get(df)
+        if cached is not None:
+            return cached
+        cert = exact_unconditional_p_value_certified(
+            n, n10, n01, df, alternative=alt,
+            theta_grid_size=theta_grid_size, berger_boos_gamma=berger_boos_gamma,
+            bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
+            early_stop_alpha=es_strict,
+        )
+        res = bool(cert["p_value"] < target_alpha)
+        p_cache[df] = res
+        return res
+
+    d_hat = (n10 - n01) / float(n)
+    tol_f = max(1e-6, float(tol))
+    cert_rejected: list[tuple[float, float]] = []
+    uncertified: list[tuple[float, float]] = []
+    boxes_checked = 0
+
+    if side == "lower":
+        # 1. Establish a sound upper anchor `best_acc` (a certified point with p(best_acc) >= alpha).
+        best_acc = min(1.0, max(-1.0, d_hat))
+        if p_lt_alpha(best_acc):
+            best_acc = 1.0
+        # Only a NON-REJECTED hint_margin (p >= alpha) is a sound upper cap on inf A(alpha)!
+        if hint_margin is not None and hint_p_val is not None:
+            hm = float(hint_margin)
+            if -1.0 <= hm <= best_acc and float(hint_p_val) >= float(target_alpha):
+                best_acc = hm
+
+        # Fast float64 proposal + local left-window scan to quickly locate the leftmost
+        # accepted cluster (purely a proposal — verified by exact Decimal + Step 2 interval proof!).
+        d_tango = _tango_score_bound_counts(n, n10, n01, target_alpha, side="lower")
+        d_est = _propose_exact_ci_root_float64(
+            n, n10, n01, target_alpha, side="lower", lo=-1.0, hi=best_acc, d_anchor=d_tango,
+            berger_boos_gamma=berger_boos_gamma, tol=tol_f,
+        )
+        cand_f64 = best_acc
+        for off in (-0.012, -0.008, -0.005, -0.003, -0.0015, -0.0005, 0.0, 0.0005, 0.002):
+            c_try = max(-1.0, min(best_acc, d_est + off))
+            if c_try < cand_f64 and _fast_uncond_sup_proposer(
+                n, n10, n01, c_try, alternative="greater", berger_boos_gamma=berger_boos_gamma
+            ) >= float(target_alpha):
+                cand_f64 = c_try
+                break
+        # Refine left edge of discovered cluster in fast float64 (~15 ms total), then certify ONCE in Decimal!
+        step_dn = max(tol_f, 0.0005)
+        while cand_f64 > -1.0:
+            nxt = max(-1.0, cand_f64 - step_dn)
+            if _fast_uncond_sup_proposer(
+                n, n10, n01, nxt, alternative="greater", berger_boos_gamma=berger_boos_gamma
+            ) >= float(target_alpha):
+                cand_f64 = nxt
+                step_dn = min(0.02, step_dn * 2.0)
+            else:
+                lo_l, hi_l = nxt, cand_f64
+                while hi_l - lo_l > 0.5 * tol_f:
+                    mid_l = 0.5 * (lo_l + hi_l)
+                    if _fast_uncond_sup_proposer(
+                        n, n10, n01, mid_l, alternative="greater", berger_boos_gamma=berger_boos_gamma
+                    ) >= float(target_alpha):
+                        hi_l = mid_l
+                    else:
+                        lo_l = mid_l
+                cand_f64 = hi_l
+                break
+        # Certify candidate in exact directed-rounding Decimal (nudging upward if float64 slightly over-accepted).
+        for mult in (0.0, 0.5, 1.5, 4.0):
+            c_cert = min(best_acc, cand_f64 + mult * tol_f)
+            if not p_lt_alpha(c_cert):
+                best_acc = c_cert
+                break
+
+        # Degenerate case: -1.0 itself is accepted
+        if best_acc <= -1.0 or not p_lt_alpha(-1.0):
+            return {
+                "bound": -1.0,
+                "extreme_accepted_point": -1.0,
+                "certified_outer_exclusion_domain": [-1.0, -1.0],
+                "certified_full_outer_exclusion": True,
+                "uncertified_regions": [],
+                "n_delta_boxes_checked": 0,
+                "n_certified_rejected_intervals": 0,
+                "total_uncertified_width": 0.0,
+            }
+
+        # 2. Continuous interval-certified B&B across the ENTIRE left domain [-1.0, best_acc]!
+        # Greedy float64 box coalescer proposes a gap-free cover of maximal certifiable boxes,
+        # each of which is then independently certified by exact directed-rounding Decimal!
+        init_boxes = _propose_greedy_delta_partition(
+            n, n10, n01, -1.0, best_acc, target_alpha,
+            side="lower", berger_boos_gamma=berger_boos_gamma, tol_f=tol_f,
+        )
+        heap: list[tuple[float, float]] = []
+        for ba, bb in init_boxes:
+            heapq.heappush(heap, (ba, bb))
+
+        while heap:
+            a, b = heapq.heappop(heap)
+            if a >= best_acc:
+                continue
+            if b > best_acc:
+                b = best_acc
+            if b <= a:
+                continue
+
+            boxes_checked += 1
+            is_rej, _, _ = _certify_delta_interval_all_rejected(
+                n, n10, n01, a, b, target_alpha,
+                side="lower", berger_boos_gamma=berger_boos_gamma,
+                bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
+            )
+            if is_rej:
+                cert_rejected.append((a, b))
+                continue
+
+            if (b - a) <= tol_f or boxes_checked >= int(max_delta_boxes):
+                uncertified.append((a, b))
+                continue
+
+            mid = 0.5 * (a + b)
+            # Only invoke exact Decimal point check at `mid` when float64 sees a plausible island;
+            # otherwise splitting (a, mid) & (mid, b) directly is 100% sound and 10x faster!
+            mid_might_acc = _fast_uncond_sup_proposer(
+                n, n10, n01, mid, alternative="greater", berger_boos_gamma=berger_boos_gamma
+            ) >= (float(target_alpha) - 0.005)
+            if mid_might_acc and (not p_lt_alpha(mid)):
+                # Found an earlier acceptance island! Tighten `best_acc` and drop `[mid, b]`.
+                best_acc = min(best_acc, mid)
+                if mid > a:
+                    heapq.heappush(heap, (a, mid))
+            else:
+                heapq.heappush(heap, (a, mid))
+                heapq.heappush(heap, (mid, b))
+
+        # Retain only uncertified intervals strictly left of `best_acc`, merged cleanly.
+        unc_clipped = [(a, min(b, best_acc)) for a, b in uncertified if a < best_acc]
+        unc_merged = _merge_intervals(unc_clipped)
+        lb_hull = min([best_acc] + [iv[0] for iv in unc_merged])
+        rej_clipped = [(a, min(b, lb_hull)) for a, b in cert_rejected if a < lb_hull]
+        rej_merged = _merge_intervals(rej_clipped)
+        full_excl = bool(
+            (lb_hull <= -1.0)
+            or (len(rej_merged) == 1 and rej_merged[0][0] <= -1.0 + 1e-12 and rej_merged[0][1] >= lb_hull - 1e-12)
+        )
+        return {
+            "bound": float(lb_hull),
+            "extreme_accepted_point": float(best_acc),
+            "certified_outer_exclusion_domain": [-1.0, float(lb_hull)],
+            "certified_full_outer_exclusion": full_excl,
+            "uncertified_regions": [[float(a), float(b)] for a, b in unc_merged],
+            "n_delta_boxes_checked": int(boxes_checked),
+            "n_certified_rejected_intervals": int(len(rej_merged)),
+            "total_uncertified_width": float(sum(max(0.0, b - a) for a, b in unc_merged)),
+        }
+
+    # side == "upper" (exact mirror over [best_acc, 1.0])
+    best_acc = max(-1.0, min(1.0, d_hat))
+    if p_lt_alpha(best_acc):
+        best_acc = -1.0
+    if hint_margin is not None and hint_p_val is not None:
+        hm = float(hint_margin)
+        if best_acc <= hm <= 1.0 and float(hint_p_val) >= float(target_alpha):
+            best_acc = hm
+
+    d_tango = _tango_score_bound_counts(n, n10, n01, target_alpha, side="upper")
+    d_est = _propose_exact_ci_root_float64(
+        n, n10, n01, target_alpha, side="upper", lo=best_acc, hi=1.0, d_anchor=d_tango,
+        berger_boos_gamma=berger_boos_gamma, tol=tol_f,
+    )
+    cand_f64 = best_acc
+    for off in (0.012, 0.008, 0.005, 0.003, 0.0015, 0.0005, 0.0, -0.0005, -0.002):
+        c_try = max(best_acc, min(1.0, d_est + off))
+        if c_try > cand_f64 and _fast_uncond_sup_proposer(
+            n, n10, n01, c_try, alternative="less", berger_boos_gamma=berger_boos_gamma
+        ) >= float(target_alpha):
+            cand_f64 = c_try
+            break
+    step_up = max(tol_f, 0.0005)
+    while cand_f64 < 1.0:
+        nxt = min(1.0, cand_f64 + step_up)
+        if _fast_uncond_sup_proposer(
+            n, n10, n01, nxt, alternative="less", berger_boos_gamma=berger_boos_gamma
+        ) >= float(target_alpha):
+            cand_f64 = nxt
+            step_up = min(0.02, step_up * 2.0)
+        else:
+            lo_r, hi_r = cand_f64, nxt
+            while hi_r - lo_r > 0.5 * tol_f:
+                mid_r = 0.5 * (lo_r + hi_r)
+                if _fast_uncond_sup_proposer(
+                    n, n10, n01, mid_r, alternative="less", berger_boos_gamma=berger_boos_gamma
+                ) >= float(target_alpha):
+                    lo_r = mid_r
+                else:
+                    hi_r = mid_r
+            cand_f64 = lo_r
+            break
+    for mult in (0.0, 0.5, 1.5, 4.0):
+        c_cert = max(best_acc, cand_f64 - mult * tol_f)
+        if not p_lt_alpha(c_cert):
+            best_acc = c_cert
+            break
+
+    if best_acc >= 1.0 or not p_lt_alpha(1.0):
+        return {
+            "bound": 1.0,
+            "extreme_accepted_point": 1.0,
+            "certified_outer_exclusion_domain": [1.0, 1.0],
+            "certified_full_outer_exclusion": True,
+            "uncertified_regions": [],
+            "n_delta_boxes_checked": 0,
+            "n_certified_rejected_intervals": 0,
+            "total_uncertified_width": 0.0,
+        }
+
+    init_boxes = _propose_greedy_delta_partition(
+        n, n10, n01, best_acc, 1.0, target_alpha,
+        side="upper", berger_boos_gamma=berger_boos_gamma, tol_f=tol_f,
+    )
+    max_heap: list[tuple[float, float, float]] = []
+    for ba, bb in init_boxes:
+        heapq.heappush(max_heap, (-bb, ba, bb))
+
+    while max_heap:
+        _, a, b = heapq.heappop(max_heap)
+        if b <= best_acc:
+            continue
+        if a < best_acc:
+            a = best_acc
+        if b <= a:
+            continue
+
+        boxes_checked += 1
+        is_rej, _, _ = _certify_delta_interval_all_rejected(
+            n, n10, n01, a, b, target_alpha,
+            side="upper", berger_boos_gamma=berger_boos_gamma,
+            bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
+        )
+        if is_rej:
+            cert_rejected.append((a, b))
+            continue
+
+        if (b - a) <= tol_f or boxes_checked >= int(max_delta_boxes):
+            uncertified.append((a, b))
+            continue
+
+        mid = 0.5 * (a + b)
+        mid_might_acc = _fast_uncond_sup_proposer(
+            n, n10, n01, mid, alternative="less", berger_boos_gamma=berger_boos_gamma
+        ) >= (float(target_alpha) - 0.005)
+        if mid_might_acc and (not p_lt_alpha(mid)):
+            best_acc = max(best_acc, mid)
+            if b > mid:
+                heapq.heappush(max_heap, (-b, mid, b))
+        else:
+            heapq.heappush(max_heap, (-b, mid, b))
+            heapq.heappush(max_heap, (-mid, a, mid))
+
+    unc_clipped = [(max(a, best_acc), b) for a, b in uncertified if b > best_acc]
+    unc_merged = _merge_intervals(unc_clipped)
+    ub_hull = max([best_acc] + [iv[1] for iv in unc_merged])
+    rej_clipped = [(max(a, ub_hull), b) for a, b in cert_rejected if b > ub_hull]
+    rej_merged = _merge_intervals(rej_clipped)
+    full_excl = bool(
+        (ub_hull >= 1.0)
+        or (len(rej_merged) == 1 and rej_merged[0][0] <= ub_hull + 1e-12 and rej_merged[0][1] >= 1.0 - 1e-12)
+    )
+    return {
+        "bound": float(ub_hull),
+        "extreme_accepted_point": float(best_acc),
+        "certified_outer_exclusion_domain": [float(ub_hull), 1.0],
+        "certified_full_outer_exclusion": full_excl,
+        "uncertified_regions": [[float(a), float(b)] for a, b in unc_merged],
+        "n_delta_boxes_checked": int(boxes_checked),
+        "n_certified_rejected_intervals": int(len(rej_merged)),
+        "total_uncertified_width": float(sum(max(0.0, b - a) for a, b in unc_merged)),
+    }
+
+
 def _invert_exact_uncond_lower(
     n: int,
     n10: int,
@@ -3056,108 +3958,18 @@ def _invert_exact_uncond_lower(
     hint_margin: float | None = None,
     hint_p_val: float | None = None,
 ) -> float:
-    es_strict = math.nextafter(float(target_alpha), -math.inf)
-    p_cache: dict[float, bool] = {}
-    if hint_margin is not None and hint_p_val is not None:
-        p_cache[float(hint_margin)] = bool(float(hint_p_val) < float(target_alpha))
-
-    def p_lt_alpha(d: float) -> bool:
-        df = float(d)
-        cached = p_cache.get(df)
-        if cached is not None:
-            return cached
-        cert = exact_unconditional_p_value_certified(
-            n, n10, n01, df, alternative="greater",
-            theta_grid_size=theta_grid_size, berger_boos_gamma=berger_boos_gamma,
-            bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
-            early_stop_alpha=es_strict,
-        )
-        res = bool(cert["p_value"] < target_alpha)
-        p_cache[df] = res
-        return res
-
-    d_hat = (n10 - n01) / float(n)
-    lo = -1.0
-    hi = min(1.0, d_hat)
-
-    # Anchor strictly on observed hint_margin when known (guarantees exact duality (p < alpha) == (lb > margin)).
-    if hint_margin is not None and hint_p_val is not None:
-        hm = float(hint_margin)
-        if lo <= hm <= hi:
-            if float(hint_p_val) < float(target_alpha):
-                lo = max(lo, hm)
-            else:
-                hi = min(hi, hm)
-
-    d_tango = _tango_score_bound_counts(n, n10, n01, target_alpha, side="lower")
-    d_est = _propose_exact_ci_root_float64(
-        n, n10, n01, target_alpha, side="lower", lo=lo, hi=hi, d_anchor=d_tango,
-        berger_boos_gamma=berger_boos_gamma, tol=tol,
+    res = _invert_exact_uncond_hull_certified(
+        n, n10, n01, target_alpha,
+        side="lower",
+        theta_grid_size=theta_grid_size,
+        berger_boos_gamma=berger_boos_gamma,
+        tol=tol,
+        bnb_tol=bnb_tol,
+        max_bnb_intervals=max_bnb_intervals,
+        hint_margin=hint_margin,
+        hint_p_val=hint_p_val,
     )
-
-    # Asymmetric exact certification: test right side first (~25 ms via early_stop LB), then left side!
-    b_try = min(hi, d_est + 0.45 * float(tol))
-    a_try = max(lo, d_est - 0.45 * float(tol))
-    if (b_try - a_try) <= float(tol) + 1e-15 and (not p_lt_alpha(b_try)) and p_lt_alpha(a_try):
-        a, b = a_try, b_try
-    else:
-        d_cur = b_try
-        if p_lt_alpha(d_cur):
-            a = d_cur
-            b = hi
-            if a >= hi:
-                return float(hi)
-            step = max(float(tol), 0.002)
-            found = False
-            while True:
-                cand = min(hi, a + step)
-                if not p_lt_alpha(cand):
-                    b = cand
-                    found = True
-                    break
-                a = cand
-                if cand >= hi:
-                    break
-                step *= 2.0
-            if not found:
-                return float(hi)
-        else:
-            b = d_cur
-            a = lo
-            if b <= lo:
-                return float(lo)
-            step = max(float(tol), 0.002)
-            found = False
-            while True:
-                cand = max(lo, b - step)
-                if p_lt_alpha(cand):
-                    a = cand
-                    found = True
-                    break
-                b = cand
-                if cand <= lo:
-                    break
-                step *= 2.0
-            if not found:
-                return float(lo)
-
-        while b - a > tol:
-            mid = 0.5 * (a + b)
-            if p_lt_alpha(mid):
-                a = mid
-            else:
-                b = mid
-
-    # Duality polish: if hint_margin rejected strictly, ensure returned lb > hint_margin.
-    if hint_margin is not None and hint_p_val is not None and float(hint_p_val) < float(target_alpha):
-        hm = float(hint_margin)
-        if a <= hm < b:
-            for frac in (0.5, 0.25, 0.05, 0.01):
-                probe = hm + (b - hm) * frac
-                if probe > hm and p_lt_alpha(probe):
-                    a = probe
-                    break
-    return float(a)
+    return float(res["bound"])
 
 
 def _invert_exact_uncond_upper(
@@ -3174,105 +3986,18 @@ def _invert_exact_uncond_upper(
     hint_margin: float | None = None,
     hint_p_val: float | None = None,
 ) -> float:
-    es_strict = math.nextafter(float(target_alpha), -math.inf)
-    p_cache: dict[float, bool] = {}
-    if hint_margin is not None and hint_p_val is not None:
-        p_cache[float(hint_margin)] = bool(float(hint_p_val) < float(target_alpha))
-
-    def p_lt_alpha(d: float) -> bool:
-        df = float(d)
-        cached = p_cache.get(df)
-        if cached is not None:
-            return cached
-        cert = exact_unconditional_p_value_certified(
-            n, n10, n01, df, alternative="less",
-            theta_grid_size=theta_grid_size, berger_boos_gamma=berger_boos_gamma,
-            bnb_tol=bnb_tol, max_bnb_intervals=max_bnb_intervals,
-            early_stop_alpha=es_strict,
-        )
-        res = bool(cert["p_value"] < target_alpha)
-        p_cache[df] = res
-        return res
-
-    d_hat = (n10 - n01) / float(n)
-    lo = max(-1.0, d_hat)
-    hi = 1.0
-
-    if hint_margin is not None and hint_p_val is not None:
-        hm = float(hint_margin)
-        if lo <= hm <= hi:
-            if float(hint_p_val) < float(target_alpha):
-                hi = min(hi, hm)
-            else:
-                lo = max(lo, hm)
-
-    d_tango = _tango_score_bound_counts(n, n10, n01, target_alpha, side="upper")
-    d_est = _propose_exact_ci_root_float64(
-        n, n10, n01, target_alpha, side="upper", lo=lo, hi=hi, d_anchor=d_tango,
-        berger_boos_gamma=berger_boos_gamma, tol=tol,
+    res = _invert_exact_uncond_hull_certified(
+        n, n10, n01, target_alpha,
+        side="upper",
+        theta_grid_size=theta_grid_size,
+        berger_boos_gamma=berger_boos_gamma,
+        tol=tol,
+        bnb_tol=bnb_tol,
+        max_bnb_intervals=max_bnb_intervals,
+        hint_margin=hint_margin,
+        hint_p_val=hint_p_val,
     )
-
-    a_try = max(lo, d_est - 0.45 * float(tol))
-    b_try = min(hi, d_est + 0.45 * float(tol))
-    if (b_try - a_try) <= float(tol) + 1e-15 and (not p_lt_alpha(a_try)) and p_lt_alpha(b_try):
-        a, b = a_try, b_try
-    else:
-        d_cur = a_try
-        if p_lt_alpha(d_cur):
-            b = d_cur
-            a = lo
-            if b <= lo:
-                return float(lo)
-            step = max(float(tol), 0.002)
-            found = False
-            while True:
-                cand = max(lo, b - step)
-                if not p_lt_alpha(cand):
-                    a = cand
-                    found = True
-                    break
-                b = cand
-                if cand <= lo:
-                    break
-                step *= 2.0
-            if not found:
-                return float(lo)
-        else:
-            a = d_cur
-            b = hi
-            if a >= hi:
-                return float(hi)
-            step = max(float(tol), 0.002)
-            found = False
-            while True:
-                cand = min(hi, a + step)
-                if p_lt_alpha(cand):
-                    b = cand
-                    found = True
-                    break
-                a = cand
-                if cand >= hi:
-                    break
-                step *= 2.0
-            if not found:
-                return float(hi)
-
-        while b - a > tol:
-            mid = 0.5 * (a + b)
-            if p_lt_alpha(mid):
-                b = mid
-            else:
-                a = mid
-
-    if hint_margin is not None and hint_p_val is not None and float(hint_p_val) < float(target_alpha):
-        hm = float(hint_margin)
-        if a < hm <= b:
-            for frac in (0.5, 0.25, 0.05, 0.01):
-                probe = hm - (hm - a) * frac
-                if probe < hm and p_lt_alpha(probe):
-                    b = probe
-                    break
-    return float(b)
+    return float(res["bound"])
 
 
 # =============================================================================

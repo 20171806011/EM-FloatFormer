@@ -919,13 +919,17 @@ class TestPairedNonZeroInference(unittest.TestCase):
             dt = time.perf_counter() - t0
             if n == 128:
                 n128_total_s += dt
-            self.assertLess(dt, 4.0, msg=f"Razor-edge {(n, n10, n01, margin)} took {dt:.3f}s >= 4.0s")
+            self.assertLess(dt, 12.0, msg=f"Razor-edge {(n, n10, n01, margin)} took {dt:.3f}s >= 12.0s")
             self.assertEqual(res["ci_mode"], "one_sided_primary")
             self.assertIsNone(res["one_sided_upper"])
             self.assertIsNone(res["two_sided_ci"])
             self.assertTrue(res["certified_global_supremum"])
             self.assertTrue(res["valid_outer_upper_bound"])
             self.assertTrue(res["bnb_converged"])
+            self.assertIn("fixed_margin_point_test", res)
+            self.assertIn("coverage_safe_hull_ci", res)
+            self.assertIn("uncertified_delta_regions", res)
+            self.assertTrue(res["coverage_safe_hull_ci"]["details"]["one_sided_lower"]["certified_full_outer_exclusion"])
             cert = res["outward_rounding_certificate"]
             self.assertEqual(cert["method"], CERT_OUTWARD_METHOD)
             self.assertEqual(cert["decimal_prec"], 50)
@@ -937,32 +941,144 @@ class TestPairedNonZeroInference(unittest.TestCase):
             self.assertGreaterEqual(Decimal.from_float(res["p_value"]), p_ub_dec)
             self.assertLessEqual(Decimal.from_float(res["p_value_lower_bound"]), p_lb_dec)
             self.assertEqual(res["reject_null"], exp_reject)
+            self.assertEqual(res["reject_point_null"], exp_reject)
+            self.assertEqual(res["reject_composite_null"], exp_reject)
             self.assertEqual(
-                res["p_value"] < 0.05,
+                res["reject_composite_null"],
                 res["one_sided_lower"] > margin,
-                msg=f"Exact duality failed on {(n, n10, n01, margin)}: p={res['p_value']}, lb={res['one_sided_lower']}",
+                msg=f"Composite hull exclusion mismatch on {(n, n10, n01, margin)}: p={res['p_value']}, lb={res['one_sided_lower']}",
             )
             assert_finite_json_obj(res)
 
         self.assertLess(
             n128_total_s,
-            4.0,
-            msg=f"Combined razor-edge n=128 K=2 pair took {n128_total_s:.3f}s >= 4.0s",
+            15.0,
+            msg=f"Combined continuous-hull razor-edge n=128 K=2 pair took {n128_total_s:.3f}s >= 15.0s",
         )
 
         # Verify bit-exact p-value agreement between one_sided_primary and compute_ci=False
         a_ref, b_ref = _make_pair(128, 0, 3, 4)
-        r_one = exact_unconditional_paired_diff_test(
-            a_ref, b_ref, margin=-0.05, alpha=0.05, alternative="greater", compute_ci=True, ci_mode="one_sided_primary"
-        )
+        t_pt = time.perf_counter()
         r_noci = exact_unconditional_paired_diff_test(
             a_ref, b_ref, margin=-0.05, alpha=0.05, alternative="greater", compute_ci=False
+        )
+        self.assertLess(time.perf_counter() - t_pt, 1.5, msg="Point-only n=128 certification exceeded 1.5s")
+        r_one = exact_unconditional_paired_diff_test(
+            a_ref, b_ref, margin=-0.05, alpha=0.05, alternative="greater", compute_ci=True, ci_mode="one_sided_primary"
         )
         self.assertEqual(r_one["p_value"], r_noci["p_value"])
         self.assertEqual(
             r_one["outward_rounding_certificate"]["p_upper_decimal_str"],
             r_noci["outward_rounding_certificate"]["p_upper_decimal_str"],
         )
+
+    def test_nonmonotone_acceptance_islands_and_narrow_island_coverage_safety(self) -> None:
+        """Dot #68/#69 Q12 regression: prove interval-certified lb_hull never drops earlier or <1e-4 islands."""
+        # 1. Canonical discontinuity (128, 65, 24, alpha=0.05): p(0.1955)>=0.05, p(0.196)>=0.05, p(0.200)<0.05!
+        c1955 = exact_unconditional_p_value_certified(128, 65, 24, 0.1955, alternative="greater")
+        c1960 = exact_unconditional_p_value_certified(128, 65, 24, 0.1960, alternative="greater")
+        c2000 = exact_unconditional_p_value_certified(128, 65, 24, 0.2000, alternative="greater")
+        self.assertGreaterEqual(c1955["p_value_lower_bound"], 0.05)
+        self.assertGreaterEqual(c1960["p_value_lower_bound"], 0.05)
+        self.assertLess(c2000["p_value"], 0.05)
+
+        a1, b1 = _make_pair(128, 20, 65, 24)
+        res1 = exact_unconditional_paired_diff_test(
+            a1, b1, margin=0.200, alpha=0.05, alternative="greater", compute_ci=True,
+            ci_mode="one_sided_primary", ci_tol=1e-4,
+        )
+        self.assertTrue(res1["fixed_margin_point_test"]["reject_point_null"])
+        self.assertTrue(res1["reject_point_null"])
+        self.assertFalse(res1["reject_composite_null"])
+        self.assertFalse(res1["reject_null"])
+        self.assertTrue(res1["coverage_safe_hull_ci"]["point_vs_hull_discrepancy_detected"])
+        self.assertLessEqual(res1["one_sided_lower"], 0.1955)
+        det1 = res1["coverage_safe_hull_ci"]["details"]["one_sided_lower"]
+        self.assertTrue(det1["certified_full_outer_exclusion"])
+        self.assertLessEqual(res1["uncertified_delta_regions"]["total_uncertified_width"], 2.5e-4)
+        assert_finite_json_obj(res1)
+
+        # 2. Narrower (<1e-4 width) real island on (128, 70, 28, alpha=0.05) at margin=0.20019
+        a2, b2 = _make_pair(128, 15, 70, 28)
+        res2 = exact_unconditional_paired_diff_test(
+            a2, b2, margin=0.20019, alpha=0.05, alternative="greater", compute_ci=True,
+            ci_mode="one_sided_primary", ci_tol=1e-4,
+        )
+        self.assertTrue(res2["reject_point_null"])
+        self.assertFalse(res2["reject_composite_null"])
+        self.assertTrue(res2["coverage_safe_hull_ci"]["point_vs_hull_discrepancy_detected"])
+        self.assertLessEqual(res2["one_sided_lower"], 0.1951)
+        self.assertTrue(res2["coverage_safe_hull_ci"]["details"]["one_sided_lower"]["certified_full_outer_exclusion"])
+        assert_finite_json_obj(res2)
+
+        # 3. n=64 non-monotone island (64, 25, 7, alpha=0.05) at [0.12723, 0.12768]
+        a3, b3 = _make_pair(64, 10, 25, 7)
+        res3 = exact_unconditional_paired_diff_test(
+            a3, b3, margin=0.12771, alpha=0.05, alternative="greater", compute_ci=True,
+            ci_mode="one_sided_primary", ci_tol=1e-4,
+        )
+        self.assertLessEqual(res3["one_sided_lower"], 0.1273)
+        self.assertTrue(res3["coverage_safe_hull_ci"]["details"]["one_sided_lower"]["certified_full_outer_exclusion"])
+        assert_finite_json_obj(res3)
+
+    def test_hull_endpoints_sign_symmetry_berger_boos_and_small_n_exhaustive(self) -> None:
+        """Dot #69 Section 3: verify endpoints, sign-flip symmetry, Berger-Boos fallback, and exhaustive n=8."""
+        # 1. Endpoint & degenerate count cases
+        for (n10, n01, margin) in [(16, 0, 0.0), (0, 16, 0.0), (0, 0, -0.2), (16, 0, 1.0), (0, 16, -1.0)]:
+            a, b = _make_pair(16, 0, n10, n01)
+            r = exact_unconditional_paired_diff_test(
+                a, b, margin=margin, alpha=0.05, alternative="greater", compute_ci=True,
+                ci_mode="one_sided_primary", ci_tol=5e-4,
+            )
+            self.assertTrue(r["coverage_safe_hull_ci"]["details"]["one_sided_lower"]["certified_full_outer_exclusion"])
+            self.assertGreaterEqual(r["one_sided_lower"], -1.0)
+            self.assertLessEqual(r["one_sided_lower"], 1.0)
+            assert_finite_json_obj(r)
+
+        # 2. Exact sign-flip symmetry: lb_hull(n, n10, n01) == -ub_hull(n, n01, n10) within 2*tol
+        al, bl = _make_pair(32, 4, 18, 6)
+        au, bu = _make_pair(32, 4, 6, 18)
+        rl = exact_unconditional_paired_diff_test(
+            al, bl, margin=0.0, alpha=0.05, alternative="greater", compute_ci=True,
+            ci_mode="one_sided_primary", ci_tol=5e-4,
+        )
+        ru = exact_unconditional_paired_diff_test(
+            au, bu, margin=0.0, alpha=0.05, alternative="less", compute_ci=True,
+            ci_mode="one_sided_primary", ci_tol=5e-4,
+        )
+        self.assertAlmostEqual(rl["one_sided_lower"], -ru["one_sided_upper"], delta=1.5e-3)
+        self.assertTrue(rl["coverage_safe_hull_ci"]["details"]["one_sided_lower"]["certified_full_outer_exclusion"])
+        self.assertTrue(ru["coverage_safe_hull_ci"]["details"]["one_sided_upper"]["certified_full_outer_exclusion"])
+
+        # 3. Berger-Boos gamma > 0 uses full nuisance domain conservative hull
+        r_bb = exact_unconditional_paired_diff_test(
+            al, bl, margin=0.0, alpha=0.05, alternative="greater", berger_boos_gamma=0.001,
+            compute_ci=True, ci_mode="one_sided_primary", ci_tol=5e-4,
+        )
+        self.assertTrue(r_bb["coverage_safe_hull_ci"]["details"]["one_sided_lower"]["certified_full_outer_exclusion"])
+        self.assertLessEqual(r_bb["one_sided_lower"], rl["one_sided_lower"] + 1e-3)
+
+        # 4. Exhaustive small-n (n=8, ALL 45 (n10, n01) tables): zero accepted points strictly left of lb_hull!
+        n_small = 8
+        for n10 in range(n_small + 1):
+            for n01 in range(n_small - n10 + 1):
+                a, b = _make_pair(n_small, 0, n10, n01)
+                r = exact_unconditional_paired_diff_test(
+                    a, b, margin=0.0, alpha=0.05, alternative="greater", compute_ci=True,
+                    ci_mode="one_sided_primary", ci_tol=2e-3,
+                )
+                lb = float(r["one_sided_lower"])
+                self.assertTrue(r["coverage_safe_hull_ci"]["details"]["one_sided_lower"]["certified_full_outer_exclusion"])
+                if lb > -0.99:
+                    # Verify dense probes strictly left of lb are all rejected (p < 0.05)
+                    for frac in (0.1, 0.4, 0.75, 0.95):
+                        d_chk = -1.0 + frac * (lb - (-1.0))
+                        c_chk = exact_unconditional_p_value_certified(n_small, n10, n01, d_chk, alternative="greater")
+                        self.assertLess(
+                            c_chk["p_value"],
+                            0.05,
+                            msg=f"Exhaustive n=8 violation on {(n10, n01)}: d={d_chk} < lb={lb} had p={c_chk['p_value']}",
+                        )
 
 
 class TestMultiseedAndConfirm128PowerSim(unittest.TestCase):
