@@ -1,12 +1,21 @@
-\documentclass[journal]{IEEEtran}
+\documentclass[10pt,twocolumn]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.68in,columnsep=0.22in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{hyperref}
-\usepackage{cite}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
+\urlstyle{tt}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\/\do\.\do\-}
+\makeatother
+\emergencystretch=2.5em
+\newenvironment{IEEEkeywords}{\par\smallskip\noindent\textbf{Index Terms---}\small\itshape}{\par\medskip}
+\date{}
 
 \title{Auditing Phase-Coherent RF Holonomy on Real Software-Defined Radios: $\mathbb{CP}^0$ Collapse, Two-Level Receiver Leakage, the \texttt{PB-v2} Replay Design, and the Pre-Registered \texttt{LV5-ANG-v1} Protocol}
 
@@ -32,7 +41,7 @@ Machine learning and statistical signal-processing benchmarks for wireless physi
 \section{Corpus Provenance and Upfront Disclosure Ledger}
 All empirical archive results carry strict provenance locks: \texttt{HISTORICAL\_OFFLINE\_ARCHIVE}, \texttt{ARCHIVE\_REPLAY}, \texttt{IS\_BLIND = false}, \texttt{FRESH\_SHIELDED\_OTA\_8\_4\_8\_PENDING}, and \texttt{ZERO\_FABRICATED\_JOULES = true}. Table~\ref{tab:manifest} reconciles exact SHA-256-verified corpus sizes against true cluster-robust statistical units \cite{cameron2011robust}.
 
-\begin{table}[!t]
+\begin{table*}[!t]
 \centering
 \caption{Verified Corpus Inventory vs.\ Effective Statistical Units.}
 \label{tab:manifest}
@@ -47,7 +56,7 @@ OFDM (excluded) & 1 & 27{,}684{,}430 & 0 admitted & Excluded \\
 \textbf{Total} & \textbf{30/30} & \textbf{4{,}019{,}724{,}575} & \textbf{449{,}680{,}104} & \textbf{9 caps / 102 batches} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 
 We disclose six audited findings upfront:
 \begin{enumerate}
@@ -59,10 +68,13 @@ We disclose six audited findings upfront:
 \item \textbf{Pluto Level-2 real-axis sign flip:} Coverage is $100.0\%$ (zero header erasures), and $\operatorname{Im}(\widehat{\mathrm{dc}}_0)\equiv 0$ identically; failure stems from $\sqrt{P}-\operatorname{Re}(\widehat{\mathrm{dc}}_0)<0$ flipping phase $0\mapsto\pi$.
 \end{enumerate}
 
-\section{Holonomy Decomposition, $\mathbb{CP}^0$ Mechanism, and Archived LV5 Audit}
+\section{Holonomy Decomposition, \texorpdfstring{$\mathbb{CP}^0$}{CP0} Mechanism, and Archived LV5 Audit}
 For four equal segments $z_0,\dots,z_3\in\mathbb{C}^L$ and normalized Gram entries $g_{ij}=\langle z_i,z_j\rangle/(\|z_i\|_2\|z_j\|_2)$, every triangle $c=(i,j,k)\in\mathcal{T}$ forms $W_c=g_{ij}g_{jk}g_{ki}$ satisfying
 \begin{equation}
-|1-W_c|^2 = \underbrace{(1-|W_c|)^2}_{r_{\mathrm{mag}}^2} + \underbrace{2|W_c|(1-\cos\Phi_c)}_{|W_c|\,r_\phi^2}, \qquad \Phi_c = \arg W_c,
+\begin{aligned}
+|1-W_c|^2 &= \underbrace{(1-|W_c|)^2}_{r_{\mathrm{mag}}^2} + \underbrace{2|W_c|(1-\cos\Phi_c)}_{|W_c|\,r_\phi^2},\\
+\Phi_c &= \arg W_c,
+\end{aligned}
 \end{equation}
 under standardized $r_\phi = |1 - W_c/|W_c|| = 2\sin(|\Phi_c|/2)\in[0,2]$. Single-antenna QPSK passed through decision-directed slicing (\texttt{dd\_unit}) collapses to $\mathbb{CP}^0$ ($\Phi_c\equiv 0$); global linear CFO is an exact unitary isometry of $W_c$; differential CFO on centered constant pilots yields real Dirichlet kernels ($\Phi_c\in\{0,\pi\}$); and isotropic residual noise yields $(1-|W_c|)^2=\Theta(\sigma^4)$ versus $2|W_c|(1-\cos\Phi_c)=\Theta(\sigma^4/L)$. Four-hundred-trial simulations confirm $0.0026\%$ (\texttt{CTTC} $L=60, 20$~dB) to $0.138\%$ (\texttt{Pluto} $L=25, 0$~dB) angular energy share ($\operatorname{corr}(r,r_{\mathrm{mag}})\ge 0.999985$; Fig.~\ref{fig:cp0}).
 
@@ -107,6 +119,6 @@ Status: \textbf{\texttt{PRE\_REGISTERED\_NOT\_YET\_COLLECTED}} (\texttt{CONTROLL
 \section{Non-Claims and Reproducibility}
 We make no claims of fresh shielded OTA data, collected \texttt{LV5-ANG-v1} hardware measurements, real-archive \texttt{PB-v2} execution prior to cache mounting, fabricated energy savings, or LLM performance. Deterministic offline verification is executed via \texttt{verify\_and\_build\_ledger.py --check}, \texttt{generate\_paper\_b\_v2\_figures.py}, \texttt{check\_paper\_b\_v2.py}, and \texttt{unittest}.
 
-\bibliographystyle{IEEEtran}
+\bibliographystyle{ieeetr}
 \bibliography{references}
 \end{document}
