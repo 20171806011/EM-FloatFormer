@@ -92,10 +92,16 @@ private lemma hasDerivAt_of_eq {f g : ℝ → ℝ} {f' g' x : ℝ}
   subst hd
   exact h
 
+private lemma int_cast_of_nat : ∀ n : ℕ, (((n : ℤ) : ℝ)) = (n : ℝ)
+  | 0 => by simp only [Nat.cast_zero, Int.cast_zero]
+  | n + 1 => by
+      simp only [Nat.cast_add, Nat.cast_one, Int.cast_add, Int.cast_one, int_cast_of_nat n]
+
 private lemma int_cast_natAbs_eq_abs (k : ℤ) : (k.natAbs : ℝ) = |(k : ℝ)| := by
   by_cases hk : 0 ≤ k
   · have hpos : k = (k.natAbs : ℤ) := by omega
-    have hr : (k : ℝ) = (k.natAbs : ℝ) := by exact_mod_cast hpos
+    have hr : (k : ℝ) = (k.natAbs : ℝ) :=
+      (congrArg (fun z : ℤ => (z : ℝ)) hpos).trans (int_cast_of_nat k.natAbs)
     calc (k.natAbs : ℝ) = |(k.natAbs : ℝ)| := (abs_of_nonneg (Nat.cast_nonneg _)).symm
       _ = |(k : ℝ)| := congrArg abs hr.symm
   · have hneg : k = -(k.natAbs : ℤ) := by omega
@@ -189,7 +195,8 @@ private lemma exp_int_two_pi_mul_I (k : ℤ) :
     Complex.exp ((((k : ℝ) * (2 * Real.pi) : ℝ) : ℂ) * Complex.I) = 1 := by
   by_cases hk : 0 ≤ k
   · have hki : k = (k.natAbs : ℤ) := by omega
-    have hr : (k : ℝ) = (k.natAbs : ℝ) := by exact_mod_cast hki
+    have hr : (k : ℝ) = (k.natAbs : ℝ) :=
+      (congrArg (fun z : ℤ => (z : ℝ)) hki).trans (int_cast_of_nat k.natAbs)
     rw [hr]; exact exp_nat_two_pi_mul_I k.natAbs
   · have hki : k = -(k.natAbs : ℤ) := by omega
     have hr : (k : ℝ) = -(k.natAbs : ℝ) := by exact_mod_cast hki
@@ -535,9 +542,15 @@ private lemma pi_bounds_d4 : (3.1415 : ℝ) < Real.pi ∧ Real.pi < (3.1416 : �
       dsimp only [y]; norm_num
     have hsq : Real.sin y ^ 2 ≤
         (y - y ^ 3 / 6 + y ^ 5 / 120 - y ^ 7 / 5040 + y ^ 9 / 362880) ^ 2 := by
-      nlinarith only [hsy_pos, hsy_le]
+      rw [sq, sq]
+      exact mul_le_mul hsy_le hsy_le hsy_pos.le (le_trans hsy_pos.le hsy_le)
     have hcos_pos : 0 < Real.cos (2 * y) := by
-      linarith only [hcos_two y, hsq, hbound]
+      rw [hcos_two y]
+      have hlt : Real.sin y ^ 2 < 1 / 2 := lt_of_le_of_lt hsq hbound
+      have h2 : 2 * Real.sin y ^ 2 < 1 := by
+        have hm := mul_lt_mul_of_pos_left hlt (by norm_num : (0 : ℝ) < 2)
+        rwa [show (2 : ℝ) * (1 / 2 : ℝ) = 1 by norm_num] at hm
+      exact sub_pos.mpr h2
     by_contra hle
     have hanti := cos_antitone_Icc_pi (by linarith only [Real.pi_pos])
       (show Real.pi / 2 ≤ 2 * y by dsimp only [y]; linarith only [hle])
@@ -554,7 +567,12 @@ private lemma pi_bounds_d4 : (3.1415 : ℝ) < Real.pi ∧ Real.pi < (3.1416 : �
     have hsq : (y - y ^ 3 / 6 + y ^ 5 / 120 - y ^ 7 / 5040) ^ 2 ≤ Real.sin y ^ 2 := by
       nlinarith only [hlhs_pos, hsy_ge]
     have hcos_neg : Real.cos (2 * y) < 0 := by
-      linarith only [hcos_two y, hsq, hbound]
+      rw [hcos_two y]
+      have hlt : (1 / 2 : ℝ) < Real.sin y ^ 2 := lt_of_lt_of_le hbound hsq
+      have h2 : (1 : ℝ) < 2 * Real.sin y ^ 2 := by
+        have hm := mul_lt_mul_of_pos_left hlt (by norm_num : (0 : ℝ) < 2)
+        rwa [show (2 : ℝ) * (1 / 2 : ℝ) = 1 by norm_num] at hm
+      exact sub_neg.mpr h2
     by_contra hge
     have hanti := cos_antitone_Icc_pi (by dsimp only [y]; norm_num)
       (show 2 * y ≤ Real.pi / 2 by dsimp only [y]; linarith only [hge])
@@ -670,8 +688,10 @@ theorem wrapped_phase_zero_slip_margin :
     have hsimp : (x / (2 * Real.pi) + 1 / 2) * (2 * Real.pi) = x + Real.pi := by
       rw [add_mul, div_mul_cancel₀ x h2pi_pos.ne']; ring
     rw [hsimp] at hlo_m hhi_m
+    rw [show ((k : ℝ) + 1) * (2 * Real.pi) = (k : ℝ) * (2 * Real.pi) + 2 * Real.pi by ring] at hhi_m
     unfold wrapAngle
-    exact ⟨by linarith only [hhi_m], by linarith only [hlo_m]⟩
+    exact ⟨by change -Real.pi ≤ x - (k : ℝ) * (2 * Real.pi); linarith only [hlo_m],
+           by change x - (k : ℝ) * (2 * Real.pi) < Real.pi; linarith only [hhi_m]⟩
   have hid : ∀ x : ℝ, -Real.pi ≤ x → x < Real.pi → wrapAngle x = x := fun x hlo hhi => by
     have h2pi_pos : 0 < 2 * Real.pi := by linarith only [Real.pi_pos]
     have h0 : (0 : ℝ) ≤ x / (2 * Real.pi) + 1 / 2 := by
@@ -700,10 +720,9 @@ theorem wrapped_phase_zero_slip_margin :
       have h1 : |2 * g * Δτ| = 2 * Δτ * |g| := by
         rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_of_pos hΔτ]; ring
       rw [h1]; nlinarith only [hΔτ, hg]
-    have hlt_pi := abs_lt.mp (abs_lt.mpr
-      ⟨by linarith only [(abs_le.mp habs_g).1, (abs_lt.mp hε).1],
-       by linarith only [(abs_le.mp habs_g).2, (abs_lt.mp hε).2]⟩)
-    exact hid _ hlt_pi.1.le hlt_pi.2
+    exact hid _
+      (by linarith only [(abs_le.mp habs_g).1, (abs_lt.mp hε).1])
+      (by linarith only [(abs_le.mp habs_g).2, (abs_lt.mp hε).2])
 
 /-! ## Section 2: Full-Burst `MF` Global Identifiability & `8W`-FFT Branch Margin -/
 
@@ -1121,8 +1140,10 @@ private lemma wrong_branch_ceil_Icc {H : ℕ} (hH : 8 ≤ H) (δ : ℝ) :
   have hsimp : (δ / (2 * Real.pi) + 1 / 2) * (2 * Real.pi) = δ + Real.pi := by
     rw [add_mul, div_mul_cancel₀ δ h2pi_pos.ne']; ring
   rw [hsimp] at hlo_m hhi_m
+  rw [show ((k : ℝ) + 1) * (2 * Real.pi) = (k : ℝ) * (2 * Real.pi) + 2 * Real.pi by ring] at hhi_m
   have hr_abs_le : |r| ≤ Real.pi :=
-    abs_le.mpr ⟨by dsimp only [r]; linarith only [hhi_m], by dsimp only [r]; linarith only [hlo_m]⟩
+    abs_le.mpr ⟨by change -Real.pi ≤ δ - (k : ℝ) * (2 * Real.pi); linarith only [hlo_m],
+                by change δ - (k : ℝ) * (2 * Real.pi) ≤ Real.pi; linarith only [hhi_m]⟩
   have hnorm_eq : ‖corrSum H δ (-1)‖ = ‖corrSum H |r| (-1)‖ := by
     rw [← corrSum_neg_norm_shift_2pi H δ k]
     by_cases hr : 0 ≤ r
@@ -1225,9 +1246,10 @@ private lemma wrong_branch_ceil_Icc {H : ℕ} (hH : 8 ≤ H) (δ : ℝ) :
               dsimp only [c]; linarith only [hu2_le]
             have hrem : 0 ≤ u ^ 3 * ((1 / 6 - c) - u ^ 2 / 120) :=
               mul_nonneg (by positivity) hinner
-            have hdiff : u * (1 - c * u ^ 2) - (u - u ^ 3 / 6 + u ^ 5 / 120) =
-                u ^ 3 * ((1 / 6 - c) - u ^ 2 / 120) := by ring
-            dsimp only [t]; linarith only [hs5, hrem, hdiff]
+            calc Real.sin u ≤ u - u ^ 3 / 6 + u ^ 5 / 120 := hs5
+              _ ≤ u - u ^ 3 / 6 + u ^ 5 / 120 + u ^ 3 * ((1 / 6 - c) - u ^ 2 / 120) :=
+                  le_add_of_nonneg_right hrem
+              _ = u * (1 - t) := by dsimp only [t]; ring
           have hsq_u : Real.sin u ^ 2 ≤ u ^ 2 * (1 - t) ^ 2 := by
             have h1 : 0 ≤ u * (1 - t) := mul_nonneg hu_pos.le (by linarith only [ht_le1])
             nlinarith only [hsin_nn, hs_quad, h1]
@@ -1246,7 +1268,6 @@ private lemma wrong_branch_ceil_Icc {H : ℕ} (hH : 8 ≤ H) (δ : ℝ) :
             have hrew : (u * (1 - t) ^ 2) ^ 2 = (t * (1 - t) ^ 4) / c := by
               dsimp only [t, c]
               field_simp [(by norm_num : (151 / 1000 : ℝ) ≠ 0)]
-              ring
             rw [hrew]; dsimp only [c]; linarith only [hpoly_nn]
           have hrhs_sq : (2048 / 3775 : ℝ) ≤ ((3 / 4 : ℝ) * mfC0) ^ 2 := by
             nlinarith only [hc0_lo]
@@ -1285,7 +1306,7 @@ private lemma mf_concavity_on_grid {H : ℕ} (hH : 8 ≤ H) {δ : ℝ}
         exact hasDerivAt_of_eq ((Real.hasDerivAt_cos (x * centeredTau H t)).comp x hin)
           (fun _ => rfl) (by ring : -Real.sin (x * centeredTau H t) * centeredTau H t =
             -(centeredTau H t * Real.sin (x * centeredTau H t))))
-      (fun _ => rfl) (Finset.sum_neg_distrib)
+      (fun _ => rfl) (by unfold mfS1; rw [Finset.sum_neg_distrib])
   have hS1_deriv : ∀ x : ℝ, HasDerivAt (mfS1 H) (-mfS2 H x) x := fun x =>
     hasDerivAt_of_eq
       (HasDerivAt.fun_sum (u := Finset.univ) fun t _ => by
@@ -1621,7 +1642,12 @@ private lemma bit_ite (n w : ℕ) : (if (n % 2 == 1) = true then w else 0) = w *
 private lemma maskOfSubset_subsetOfMask (m : Fin 64) : maskOfSubset (subsetOfMask m) = m := by
   apply Fin.ext
   unfold maskOfSubset subsetOfMask
-  dsimp only
+  change (if (m.val % 2 == 1) = true then 1 else 0) +
+      (if ((m.val / 2) % 2 == 1) = true then 2 else 0) +
+      (if ((m.val / 4) % 2 == 1) = true then 4 else 0) +
+      (if ((m.val / 8) % 2 == 1) = true then 8 else 0) +
+      (if ((m.val / 16) % 2 == 1) = true then 16 else 0) +
+      (if ((m.val / 32) % 2 == 1) = true then 32 else 0) = m.val
   simp only [bit_ite]
   have hm := m.isLt
   omega
@@ -1667,7 +1693,7 @@ private lemma sum_fin64_eq_chunks8 (P : Fin 64 → Bool) :
     simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, zero_add]
   have heq : (∑ m : Fin 64, if P m then 1 else 0) = ∑ k ∈ Finset.range 64, maskInd P k := by
     rw [← Fin.sum_univ_eq_sum_range (maskInd P) 64]
-    exact Finset.sum_congr rfl fun m _ => (dite_eq_left m.isLt).symm
+    exact Finset.sum_congr rfl fun m _ => by dsimp only [maskInd]; rw [dite_eq_left m.isLt]
   rw [heq]
   have s0 : (∑ k ∈ Finset.range 8, maskInd P k) = ∑ i ∈ Finset.range 8, maskInd P (0 + i) :=
     Finset.sum_congr rfl fun _ _ => by rw [Nat.zero_add]
@@ -1845,18 +1871,46 @@ private lemma pick4_fin4 (r c : Fin 4) (z : Fin 4 → Fin 4) :
                  (if r == 3 then z4Mul (z 3) c else 0)) =
     z4Mul (z r) c := by
   fin_cases r
-  · rw [fin4_beq_eq_true rfl, fin4_beq_eq_false (by decide), fin4_beq_eq_false (by decide),
-      fin4_beq_eq_false (by decide), bool_ite_true, bool_ite_false, bool_ite_false,
-      bool_ite_false, z4Add_zero, z4Add_zero, z4Add_zero]
-  · rw [fin4_beq_eq_false (by decide), fin4_beq_eq_true rfl, fin4_beq_eq_false (by decide),
-      fin4_beq_eq_false (by decide), bool_ite_false, bool_ite_true, bool_ite_false,
-      bool_ite_false, z4Zero_add, z4Add_zero, z4Add_zero]
-  · rw [fin4_beq_eq_false (by decide), fin4_beq_eq_false (by decide), fin4_beq_eq_true rfl,
-      fin4_beq_eq_false (by decide), bool_ite_false, bool_ite_false, bool_ite_true,
-      bool_ite_false, z4Add_zero, z4Add_zero, z4Zero_add]
-  · rw [fin4_beq_eq_false (by decide), fin4_beq_eq_false (by decide), fin4_beq_eq_false (by decide),
-      fin4_beq_eq_true rfl, bool_ite_false, bool_ite_false, bool_ite_false,
-      bool_ite_true, z4Add_zero, z4Zero_add, z4Zero_add]
+  · change z4Add (z4Add (if (0 : Fin 4) == 0 then z4Mul (z 0) c else 0)
+                        (if (0 : Fin 4) == 1 then z4Mul (z 1) c else 0))
+                 (z4Add (if (0 : Fin 4) == 2 then z4Mul (z 2) c else 0)
+                        (if (0 : Fin 4) == 3 then z4Mul (z 3) c else 0)) = z4Mul (z 0) c
+    rw [fin4_beq_eq_true (rfl : (0 : Fin 4) = 0),
+      fin4_beq_eq_false (by decide : (0 : Fin 4) ≠ 1),
+      fin4_beq_eq_false (by decide : (0 : Fin 4) ≠ 2),
+      fin4_beq_eq_false (by decide : (0 : Fin 4) ≠ 3),
+      bool_ite_true, bool_ite_false, bool_ite_false, bool_ite_false,
+      z4Add_zero, z4Add_zero, z4Add_zero]
+  · change z4Add (z4Add (if (1 : Fin 4) == 0 then z4Mul (z 0) c else 0)
+                        (if (1 : Fin 4) == 1 then z4Mul (z 1) c else 0))
+                 (z4Add (if (1 : Fin 4) == 2 then z4Mul (z 2) c else 0)
+                        (if (1 : Fin 4) == 3 then z4Mul (z 3) c else 0)) = z4Mul (z 1) c
+    rw [fin4_beq_eq_false (by decide : (1 : Fin 4) ≠ 0),
+      fin4_beq_eq_true (rfl : (1 : Fin 4) = 1),
+      fin4_beq_eq_false (by decide : (1 : Fin 4) ≠ 2),
+      fin4_beq_eq_false (by decide : (1 : Fin 4) ≠ 3),
+      bool_ite_false, bool_ite_true, bool_ite_false, bool_ite_false,
+      z4Zero_add, z4Add_zero, z4Add_zero]
+  · change z4Add (z4Add (if (2 : Fin 4) == 0 then z4Mul (z 0) c else 0)
+                        (if (2 : Fin 4) == 1 then z4Mul (z 1) c else 0))
+                 (z4Add (if (2 : Fin 4) == 2 then z4Mul (z 2) c else 0)
+                        (if (2 : Fin 4) == 3 then z4Mul (z 3) c else 0)) = z4Mul (z 2) c
+    rw [fin4_beq_eq_false (by decide : (2 : Fin 4) ≠ 0),
+      fin4_beq_eq_false (by decide : (2 : Fin 4) ≠ 1),
+      fin4_beq_eq_true (rfl : (2 : Fin 4) = 2),
+      fin4_beq_eq_false (by decide : (2 : Fin 4) ≠ 3),
+      bool_ite_false, bool_ite_false, bool_ite_true, bool_ite_false,
+      z4Add_zero, z4Add_zero, z4Zero_add]
+  · change z4Add (z4Add (if (3 : Fin 4) == 0 then z4Mul (z 0) c else 0)
+                        (if (3 : Fin 4) == 1 then z4Mul (z 1) c else 0))
+                 (z4Add (if (3 : Fin 4) == 2 then z4Mul (z 2) c else 0)
+                        (if (3 : Fin 4) == 3 then z4Mul (z 3) c else 0)) = z4Mul (z 3) c
+    rw [fin4_beq_eq_false (by decide : (3 : Fin 4) ≠ 0),
+      fin4_beq_eq_false (by decide : (3 : Fin 4) ≠ 1),
+      fin4_beq_eq_false (by decide : (3 : Fin 4) ≠ 2),
+      fin4_beq_eq_true (rfl : (3 : Fin 4) = 3),
+      bool_ite_false, bool_ite_false, bool_ite_false, bool_ite_true,
+      z4Add_zero, z4Zero_add, z4Zero_add]
 
 private lemma targetSum_eq_sum_compSum (S : Fin 6 → Bool) (z : Fin 4 → Fin 4)
     (hz : subsetKeyEq S z (fun _ => 0) = true) :
@@ -1877,7 +1931,7 @@ private lemma targetSum_eq_sum_compSum (S : Fin 6 → Bool) (z : Fin 4 → Fin 4
         · rw [bool_ite_true, bool_ite_true]
     unfold k4CompSum comp1Weight
     rw [← z4Mul_add_distrib, ← z4Mul_add_distrib, ← z4Mul_add_distrib]
-    simp only [hite]
+    simp only [hite]; rfl
   have hrearr : ∀ (a0 a1 a2 a3 b0 b1 b2 b3 c0 c1 c2 c3 d0 d1 d2 d3 : Fin 4),
       z4Add (z4Add (z4Add (z4Add a0 b0) (z4Add c0 d0)) (z4Add (z4Add a1 b1) (z4Add c1 d1)))
             (z4Add (z4Add (z4Add a2 b2) (z4Add c2 d2)) (z4Add (z4Add a3 b3) (z4Add c3 d3))) =
@@ -1915,12 +1969,12 @@ private lemma targetSum_shift_add (p q : Fin 4 → Fin 4) (d : Fin 4) :
 private lemma subsetKeyEq_add_shift (S : Fin 6 → Bool) (p q z : Fin 4 → Fin 4) :
     subsetKeyEq S (fun i => z4Add (p i) (z i)) (fun i => z4Add (q i) (z i)) =
       subsetKeyEq S p q := by
-  have hshift : ∀ a b c : Fin 4, z4Sub (z4Add a c) (z4Add b c) = z4Sub a b := fun a b c => by
+  have hbeq_add : ∀ a b c : Fin 4, (z4Add a c == z4Add b c) = (a == b) := fun a b c => by
     fin_cases a <;> fin_cases b <;> fin_cases c <;> decide
   have hbit : ∀ u v : Fin 4,
       (edgeZ4 (fun i => z4Add (p i) (z i)) u v == edgeZ4 (fun i => z4Add (q i) (z i)) u v) =
         (edgeZ4 p u v == edgeZ4 q u v) := fun u v => by
-    unfold edgeZ4; rw [hshift, hshift]
+    unfold edgeZ4; dsimp only; rw [z4Add_eq_z4Add_sub, z4Add_eq_z4Add_sub, hbeq_add]
   unfold subsetKeyEq
   rw [hbit 0 1, hbit 0 2, hbit 0 3, hbit 1 2, hbit 1 3, hbit 2 3]
 
@@ -1943,9 +1997,15 @@ private lemma exists_ker_shift_of_compSum (S : Fin 6 → Bool) (r : Fin 4) :
   · rw [subsetKeyEq_iff_ker]
     intro e hSe
     rw [z4Sub_zero, z4Sub_zero, k4Rep_edge_const S e hSe]
-  · unfold targetSum edgeZ4 k4CompSum comp1Weight
-    cases (k4Rep S 0 == r) <;> cases (k4Rep S 1 == r) <;>
-      cases (k4Rep S 2 == r) <;> cases (k4Rep S 3 == r) <;> decide
+  · have hbool : ∀ b0 b1 b2 b3 : Bool,
+        z4Add (z4Add (z4Sub (if b1 then 1 else 0) (if b0 then 1 else 0))
+                     (z4Sub (if b3 then 1 else 0) (if b2 then 1 else 0))) 0 =
+        z4Add (z4Add (if b0 then 3 else 0) (if b1 then 1 else 0))
+              (z4Add (if b2 then 3 else 0) (if b3 then 1 else 0)) := by
+      intro b0 b1 b2 b3
+      cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;> decide
+    unfold targetSum edgeZ4 k4CompSum comp1Weight
+    exact hbool (k4Rep S 0 == r) (k4Rep S 1 == r) (k4Rep S 2 == r) (k4Rep S 3 == r)
 
 private lemma targetSum_mul (m : Fin 4) (q : Fin 4 → Fin 4) :
     targetSum (fun i => z4Mul m (q i)) 0 1 2 3 0 = z4Mul m (targetSum q 0 1 2 3 0) := by
@@ -1990,11 +2050,11 @@ private lemma avg_over_coset (S : Fin 6 → Bool) (g : (Fin 4 → Fin 4) → ℝ
       ∑ p : Fin 4 → Fin 4, ∑ q : Fin 4 → Fin 4,
         if subsetKeyEq S q p then g q / (countStates4 (fun r => subsetKeyEq S r q) : ℝ) else 0 :=
     Finset.sum_congr rfl fun p _ => by
-      rw [Finset.sum_div]
+      rw [div_eq_mul_inv, Finset.sum_mul]
       refine Finset.sum_congr rfl fun q _ => ?_
       by_cases hqp : subsetKeyEq S q p = true
-      · rw [ite_eq_left hqp, ite_eq_left hqp, hk_eq p q hqp]
-      · rw [bool_eq_false_of_ne_true hqp, bool_ite_false, bool_ite_false, zero_div]
+      · rw [ite_eq_left hqp, ite_eq_left hqp, hk_eq p q hqp, ← div_eq_mul_inv]
+      · rw [bool_eq_false_of_ne_true hqp, bool_ite_false, bool_ite_false, zero_mul]
   rw [hrew, Finset.sum_comm]
   refine Finset.sum_congr rfl fun q _ => ?_
   have hrew_s :
@@ -2061,8 +2121,9 @@ private lemma comp1_mask_counts :
         cases ((k4CompSum S 0 == 2) || (k4CompSum S 1 == 2) ||
           (k4CompSum S 2 == 2) || (k4CompSum S 3 == 2)) <;> decide
     rw [Finset.sum_congr rfl (g := fun _ => (1 : ℕ)) (fun S _ => hone S),
-      Finset.sum_const, Finset.card_univ, Fintype.card_pi, Fintype.card_bool,
-      Fintype.card_fin, Finset.prod_const, Finset.card_univ, nsmul_eq_mul, mul_one]
+      Finset.sum_const, Finset.card_univ, Fintype.card_pi,
+      Finset.prod_congr rfl (g := fun _ => (2 : ℕ)) (fun _ _ => Fintype.card_bool),
+      Finset.prod_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one]
     norm_num
   have huniq : ∀ S : Fin 6 → Bool, isOneBitSubset S = true → maskOfSubset S = ⟨18, by decide⟩ := by
     let P : Fin 64 → Bool := fun m => !isOneBitSubset (subsetOfMask m) || (m == ⟨18, by decide⟩)
@@ -2135,13 +2196,14 @@ private lemma avg_predictor_count (S : Fin 6 → Bool) (d : Fin 4) (f : (Fin 6 �
       · rw [bool_ite_true, bool_ite_true]
         exact (z4Sub_eq_iff_edge_eq (q (k4U e)) (q (k4V e)) (p (k4U e)) (p (k4V e))).mpr
           ((subsetKeyEq_iff_ker S q p).mp hqp e hSe)
-  rw [countStates4_eq_sum, Nat.cast_sum,
-    show (∑ q : Fin 4 → Fin 4, ((if targetSum q 0 1 2 3 d == f (subsetKey S q) then (1 : ℕ) else 0) : ℝ)) =
-      ∑ q : Fin 4 → Fin 4, if targetSum q 0 1 2 3 d == f (subsetKey S q) then (1 : ℝ) else 0 from
-      Finset.sum_congr rfl fun q _ => by
-        cases targetSum q 0 1 2 3 d == f (subsetKey S q)
-        · rw [bool_ite_false, bool_ite_false, Nat.cast_zero]
-        · rw [bool_ite_true, bool_ite_true, Nat.cast_one],
+  have hcast :
+      (∑ q : Fin 4 → Fin 4, ((if targetSum q 0 1 2 3 d == f (subsetKey S q) then (1 : ℕ) else 0 : ℕ) : ℝ)) =
+        ∑ q : Fin 4 → Fin 4, if targetSum q 0 1 2 3 d == f (subsetKey S q) then (1 : ℝ) else 0 :=
+    Finset.sum_congr rfl fun q _ => by
+      cases targetSum q 0 1 2 3 d == f (subsetKey S q)
+      · rw [bool_ite_false, bool_ite_false, Nat.cast_zero]
+      · rw [bool_ite_true, bool_ite_true, Nat.cast_one]
+  rw [countStates4_eq_sum, Nat.cast_sum, hcast,
     ← avg_over_coset S (fun q => if targetSum q 0 1 2 3 d == f (subsetKey S q) then (1 : ℝ) else 0)]
   refine Finset.sum_congr rfl fun p _ => ?_
   congr 1
@@ -2200,6 +2262,19 @@ theorem b2_ksubset_component_homomorphism :
         subsetKeyEq S (fun i => z4Sub (q i) (p i)) (fun _ => 0) = true := fun p q hqp => by
       rw [subsetKeyEq_iff_ker] at hqp ⊢
       intro e hSe; rw [z4Sub_zero, z4Sub_zero]; exact hqp e hSe
+    have hmi_eq : subsetMI4 S d = (1 / 256 : ℝ) *
+        ∑ p : Fin 4 → Fin 4, ∑ t : Fin 4,
+          ((countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == t) : ℝ) /
+            (countStates4 (fun q => subsetKeyEq S q p) : ℝ)) *
+          Real.log (4 * (countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == t) : ℝ) /
+            (countStates4 (fun q => subsetKeyEq S q p) : ℝ)) := by
+      unfold subsetMI4
+      exact congrArg ((1 / 256 : ℝ) * ·) (sum_states4_eq_sum_fn (fun p =>
+        ∑ t : Fin 4,
+          ((countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == t) : ℝ) /
+            (countStates4 (fun q => subsetKeyEq S q p) : ℝ)) *
+          Real.log (4 * (countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == t) : ℝ) /
+            (countStates4 (fun q => subsetKeyEq S q p) : ℝ))))
     refine ⟨?_, ?_, ?_⟩
     · -- Zero-bit case
       intro h0
@@ -2246,10 +2321,17 @@ theorem b2_ksubset_component_homomorphism :
         rw [show z4Add 2 1 = (3 : Fin 4) by decide] at h23
         have hsum := fiber_sum_eq_ksz S p d
         rw [Fin.sum_univ_four] at hsum
-        fin_cases t <;> omega
+        fin_cases t
+        · change 4 * countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == 0) = _
+          omega
+        · change 4 * countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == 1) = _
+          omega
+        · change 4 * countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == 2) = _
+          omega
+        · change 4 * countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == 3) = _
+          omega
       constructor
-      · unfold subsetMI4
-        rw [sum_states4_eq_sum_fn, Finset.sum_eq_zero fun p _ => Finset.sum_eq_zero fun t _ => ?_,
+      · rw [hmi_eq, Finset.sum_eq_zero fun p _ => Finset.sum_eq_zero fun t _ => ?_,
           mul_zero]
         have hpos : (countStates4 (fun q => subsetKeyEq S q p) : ℝ) ≠ 0 :=
           Nat.cast_ne_zero.mpr (countStates4_ker_pos S p).ne'
@@ -2332,24 +2414,23 @@ theorem b2_ksubset_component_homomorphism :
               countStates4 (fun q => subsetKeyEq S q p &&
                 targetSum q 0 1 2 3 d == z4Add (targetSum p 0 1 2 3 d) 2) := by
           rw [Fin.sum_univ_four]
-          generalize ht : targetSum p 0 1 2 3 d = r
-          fin_cases r
-          · rw [show z4Add 0 2 = (2 : Fin 4) by decide,
-              hzero_other 1 (by rw [ht]; decide), hzero_other 3 (by rw [ht]; decide)]; omega
-          · rw [show z4Add 1 2 = (3 : Fin 4) by decide,
-              hzero_other 0 (by rw [ht]; decide), hzero_other 2 (by rw [ht]; decide)]; omega
-          · rw [show z4Add 2 2 = (0 : Fin 4) by decide,
-              hzero_other 1 (by rw [ht]; decide), hzero_other 3 (by rw [ht]; decide)]; omega
-          · rw [show z4Add 3 2 = (1 : Fin 4) by decide,
-              hzero_other 0 (by rw [ht]; decide), hzero_other 2 (by rw [ht]; decide)]; omega
+          have h4 : ∀ r0 : Fin 4, r0 = 0 ∨ r0 = 1 ∨ r0 = 2 ∨ r0 = 3 := by decide
+          rcases h4 (targetSum p 0 1 2 3 d) with hr | hr | hr | hr
+          · rw [hr, show z4Add 0 2 = (2 : Fin 4) by decide,
+              hzero_other 1 (by rw [hr]; decide), hzero_other 3 (by rw [hr]; decide)]; omega
+          · rw [hr, show z4Add 1 2 = (3 : Fin 4) by decide,
+              hzero_other 0 (by rw [hr]; decide), hzero_other 2 (by rw [hr]; decide)]; omega
+          · rw [hr, show z4Add 2 2 = (0 : Fin 4) by decide,
+              hzero_other 1 (by rw [hr]; decide), hzero_other 3 (by rw [hr]; decide)]; omega
+          · rw [hr, show z4Add 3 2 = (1 : Fin 4) by decide,
+              hzero_other 0 (by rw [hr]; decide), hzero_other 2 (by rw [hr]; decide)]; omega
         rw [hsplit] at hsum
         by_cases ht_in : t = targetSum p 0 1 2 3 d ∨ t = z4Add (targetSum p 0 1 2 3 d) 2
         · rw [ite_eq_left ht_in]
           rcases ht_in with rfl | rfl <;> omega
         · rw [ite_eq_right ht_in, hzero_other t ht_in]
       constructor
-      · unfold subsetMI4
-        rw [sum_states4_eq_sum_fn]
+      · rw [hmi_eq]
         have hpt : ∀ p : Fin 4 → Fin 4,
             (∑ t : Fin 4,
               ((countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == t) : ℝ) /
@@ -2379,15 +2460,15 @@ theorem b2_ksubset_component_homomorphism :
                 exact_mod_cast (show countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == t) = 0 by omega)
               rw [hf0, zero_div, zero_mul]
           rw [Finset.sum_congr rfl fun t _ => hterm t, Fin.sum_univ_four]
-          generalize targetSum p 0 1 2 3 d = r
-          fin_cases r
-          · rw [show z4Add 0 2 = (2 : Fin 4) by decide, ite_eq_left (Or.inl rfl),
+          have h4 : ∀ r0 : Fin 4, r0 = 0 ∨ r0 = 1 ∨ r0 = 2 ∨ r0 = 3 := by decide
+          rcases h4 (targetSum p 0 1 2 3 d) with hr | hr | hr | hr
+          · rw [hr, show z4Add 0 2 = (2 : Fin 4) by decide, ite_eq_left (Or.inl rfl),
               ite_eq_right (by decide), ite_eq_left (Or.inr rfl), ite_eq_right (by decide)]; ring
-          · rw [show z4Add 1 2 = (3 : Fin 4) by decide, ite_eq_right (by decide),
+          · rw [hr, show z4Add 1 2 = (3 : Fin 4) by decide, ite_eq_right (by decide),
               ite_eq_left (Or.inl rfl), ite_eq_right (by decide), ite_eq_left (Or.inr rfl)]; ring
-          · rw [show z4Add 2 2 = (0 : Fin 4) by decide, ite_eq_left (Or.inr rfl),
+          · rw [hr, show z4Add 2 2 = (0 : Fin 4) by decide, ite_eq_left (Or.inr rfl),
               ite_eq_right (by decide), ite_eq_left (Or.inl rfl), ite_eq_right (by decide)]; ring
-          · rw [show z4Add 3 2 = (1 : Fin 4) by decide, ite_eq_right (by decide),
+          · rw [hr, show z4Add 3 2 = (1 : Fin 4) by decide, ite_eq_right (by decide),
               ite_eq_left (Or.inr rfl), ite_eq_right (by decide), ite_eq_left (Or.inl rfl)]; ring
         rw [Finset.sum_congr rfl fun p _ => hpt p]
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, card_states4]; ring
@@ -2451,8 +2532,7 @@ theorem b2_ksubset_component_homomorphism :
           dsimp only [z]; rw [z4Add_comm, z4Sub_add_cancel]
         rw [hq_eq, targetSum_shift_add, ht_z, z4Add_zero]
       constructor
-      · unfold subsetMI4
-        rw [sum_states4_eq_sum_fn]
+      · rw [hmi_eq]
         have hpt : ∀ p : Fin 4 → Fin 4,
             (∑ t : Fin 4,
               ((countStates4 (fun q => subsetKeyEq S q p && targetSum q 0 1 2 3 d == t) : ℝ) /
@@ -2494,6 +2574,7 @@ theorem b2_ksubset_component_homomorphism :
             targetSum (Classical.choose h) 0 1 2 3 d
           else 0, fun p => ?_⟩
         have hex : ∃ q : Fin 4 → Fin 4, subsetKey S q = subsetKey S p := ⟨p, rfl⟩
+        dsimp only
         rw [dite_eq_left hex]
         have hch := Classical.choose_spec hex
         have hkeq : subsetKeyEq S (Classical.choose hex) p = true := by
@@ -2693,9 +2774,10 @@ theorem unitary_cfo_bargmann_invariance :
         Complex.exp ((((fb - fa) + ω * (mb - ma) * (L : ℝ) : ℝ) : ℂ) * Complex.I) * innerL za zb :=
       fun fa fb ma mb za zb => by
         unfold innerL
-        rw [mul_div_assoc, Finset.mul_sum]
+        rw [← mul_div_assoc, Finset.mul_sum]
         congr 1
         refine Finset.sum_congr rfl fun t _ => ?_
+        dsimp only
         rw [map_mul, show (starRingEnd ℂ (Complex.exp (((fa + ω * (ma * (L : ℝ) + (t.val : ℝ)) : ℝ) : ℂ) * Complex.I)) *
               starRingEnd ℂ (za t)) *
               (Complex.exp (((fb + ω * (mb * (L : ℝ) + (t.val : ℝ)) : ℝ) : ℂ) * Complex.I) * zb t) =
@@ -2868,10 +2950,8 @@ theorem qpsk_3blk_pythagorean_witness :
       push_cast; rfl
     refine ⟨hp, hn, by rw [hp, hp_eq, hnorm_pm 4 (Or.inl rfl)],
       by rw [hn, hn_eq, hnorm_pm (-4) (Or.inr rfl)], ?_, ?_⟩
-    · rw [hp, hdiv27_im]; simp only [Complex.add_im, Complex.mul_im, Complex.I_re, Complex.I_im,
-        Complex.ofReal_re, Complex.ofReal_im]; norm_num
-    · rw [hn, hdiv27_im]; simp only [Complex.sub_im, Complex.mul_im, Complex.I_re, Complex.I_im,
-        Complex.ofReal_re, Complex.ofReal_im]; norm_num
+    · rw [hp, hdiv27_im]; simp only [Complex.add_im, Complex.mul_im, Complex.I_re, Complex.I_im]; norm_num
+    · rw [hn, hdiv27_im]; simp only [Complex.sub_im, Complex.mul_im, Complex.I_re, Complex.I_im]; norm_num
   · intro θ hθ0 _ hcos hsin
     refine ⟨?_, by rw [show 2 * θ = θ + θ by ring, Real.cos_add, hcos, hsin]; norm_num,
       by rw [show 2 * θ = θ + θ by ring, Real.sin_add, hcos, hsin]; norm_num, ?_⟩
@@ -2880,7 +2960,8 @@ theorem qpsk_3blk_pythagorean_witness :
     · have hcos085 : (3 / 5 : ℝ) < Real.cos 0.85 := by
         linarith only [cos_ge_taylor2 (0.85 : ℝ)]
       by_contra hle
-      have hanti := cos_antitone_Icc_pi hθ0.le (by linarith only [hle]) (by linarith only [pi_bounds_d4.1])
+      have hanti : Real.cos 0.85 ≤ Real.cos θ :=
+        cos_antitone_Icc_pi hθ0.le (by linarith only [hle]) (by linarith only [pi_bounds_d4.1])
       linarith only [hcos, hcos085, hanti]
 
 /-- Perturbed `MF` correlation sum with bounded pilot-envelope error `|p[t]|² = 1 + e[t]`. -/
@@ -2988,7 +3069,16 @@ theorem mf_wrong_branch_isi_perturbed (H : ℕ) (hH : 8 ≤ H) (e : Fin (2 * H) 
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
               Nat.cast_mul, Nat.cast_ofNat]; ring
     rw [hsplit]
-    linarith only [norm_add_le (corrSum H δ (-1)) _, wrong_branch_ceil_Icc hH δ, herr]
+    calc ‖corrSum H δ (-1) + ∑ t : Fin (2 * H),
+            (e t : ℂ) * (if t.val < H then (1 : ℂ) else ((-1 : ℤ) : ℂ)) *
+              Complex.exp (((-δ * centeredTau H t : ℝ) : ℂ) * Complex.I)‖
+        ≤ ‖corrSum H δ (-1)‖ + ‖∑ t : Fin (2 * H),
+            (e t : ℂ) * (if t.val < H then (1 : ℂ) else ((-1 : ℤ) : ℂ)) *
+              Complex.exp (((-δ * centeredTau H t : ℝ) : ℂ) * Complex.I)‖ :=
+          norm_add_le _ _
+      _ ≤ (3 / 4 : ℝ) * (2 * (H : ℝ)) + ε_ISI * (2 * (H : ℝ)) :=
+          add_le_add (wrong_branch_ceil_Icc hH δ) herr
+      _ = (3 / 4 + ε_ISI) * (2 * (H : ℝ)) := by ring
 
 private lemma bezout_nat_coprime : ∀ (a b : ℕ), Nat.Coprime a b →
     ∃ x y : ℤ, x * (a : ℤ) + y * (b : ℤ) = 1 := fun a => by
@@ -3257,9 +3347,14 @@ private lemma four_distinct_sum_eq (u v w z : Fin 4) (hfd : FourDistinct u v w z
     · intro x _ hne; exact ite_eq_right hne
     · intro h; exact absurd (Finset.mem_univ a) h
   have hsum := congrArg (fun g : Fin 4 → ℕ => ∑ x : Fin 4, g x) (funext hpt)
-  dsimp only at hsum
   simp only [Finset.sum_add_distrib, hsingle] at hsum
   rwa [Fin.sum_univ_four] at hsum
+
+private lemma z4Add_val_mod_two (x y : Fin 4) : (z4Add x y).val % 2 = (x.val + y.val) % 2 := by
+  fin_cases x <;> fin_cases y <;> decide
+
+private lemma z4Sub_val_mod_two (x y : Fin 4) : (z4Sub x y).val % 2 = (x.val + y.val) % 2 := by
+  fin_cases x <;> fin_cases y <;> decide
 
 /-- **Proposition 1 (`deterministic_frontend_host_prop1`)**:
 Demoted companion proposition complementing frozen `Stage22_CFO_NonDeg.deterministic_frontend_host_bound`:
@@ -3321,9 +3416,9 @@ theorem deterministic_frontend_host_prop1 :
       rw [hsum, hsum, hsplit, hsplit, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
       exact Finset.sum_congr rfl fun ω _ => by
         by_cases hd : T_E ω ≠ T_star ω
-        · rw [ite_eq_left hd]
+        · rw [ite_eq_left hd, ite_eq_left hd]
         · have heq : T_E ω = T_star ω := not_ne_iff.mp hd
-          rw [ite_eq_right hd, heq, sub_self, sub_self]
+          rw [ite_eq_right hd, ite_eq_right hd, heq, sub_self, sub_self]
     have hpart_star :
         (((s.filter (fun ω => T_E ω ≠ T_star ω)).filter (fun ω => H (q ω) (T_star ω) = y ω)).card : ℝ) +
         (((s.filter (fun ω => T_E ω ≠ T_star ω)).filter (fun ω => H (q ω) (T_star ω) ≠ y ω)).card : ℝ) =
@@ -3370,7 +3465,7 @@ theorem deterministic_frontend_host_prop1 :
         s.filter (fun ω => H (q ω) (T_E ω) = y ω) :=
       Finset.filter_congr fun ω _ => by rw [hconst (q ω) (T_star ω) (T_E ω)]
     rw [hfilt, sub_self]
-  · intro _ _ _ _ _ _ s w T_E T_star p_E p_star y hnn hdist
+  · intro _ _ Y _ _ _ s w T_E T_star p_E p_star y hnn hdist
     have hpoint_tv : ∀ (p q : Y → ℝ) (y0 : Y),
         (∑ a : Y, p a) = 1 → (∑ a : Y, q a) = 1 → |p y0 - q y0| ≤ tvDist p q :=
       fun p q y0 hp hq => by
@@ -3408,9 +3503,11 @@ theorem deterministic_frontend_host_prop1 :
         (z4Add (edgeZ4 p u v) (edgeZ4 p w z)).val % 2 =
           ((p 0).val + (p 1).val + (p 2).val + (p 3).val) % 2 := fun u v w z hfd => by
       have hsum := four_distinct_sum_eq u v w z hfd (fun i => (p i).val)
-      unfold edgeZ4 z4Sub z4Add z4Neg; dsimp only
-      have := (p u).isLt; have := (p v).isLt; have := (p w).isLt; have := (p z).isLt
-      omega
+      rw [edgeZ4, edgeZ4, z4Add_val_mod_two, Nat.add_mod, z4Sub_val_mod_two, z4Sub_val_mod_two,
+        ← Nat.add_mod]
+      dsimp only at hsum
+      rw [show (p v).val + (p u).val + ((p z).val + (p w).val) =
+          (p u).val + (p v).val + (p w).val + (p z).val by ring, hsum]
     rw [hpar u1 v1 w1 z1 hfd1, hpar u2 v2 w2 z2 hfd2]
 
 /-! ## Strict 1:1 Transitive Kernel Axiom Audit -/
