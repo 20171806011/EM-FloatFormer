@@ -46,7 +46,7 @@
 \title{\textbf{Machine-Checked Gauge Identifiability, Phase-Unwrapping Boundaries, and Exact Statistical Gate Certification for Coherent Signal Pipelines}\\[0.4em]
 \large Formal Verification in Lean~4.36.0 with Strict Kernel Axiom Auditing}
 \author{EM-FloatFormer Research Program\\
-\small Repository anchor: commit \code{ea054e42} $\cdot$ Lean~\code{4.36.0} + pinned \code{mathlib4 @ fc4f59e5}\\
+\small Lean~\code{4.36.0} + pinned \code{mathlib4} (commit anchors in Appendix~\ref{app:provenance})\\
 \small Kernel axiom whitelist: \texttt{\{propext, Classical.choice, Quot.sound\}}}
 \date{}
 
@@ -93,7 +93,7 @@ Portfolio non-duplication & Zero shared main theorems, figures, or tables with e
 \end{tabularx}
 \end{table}
 
-Table~\ref{tab:scope} summarizes our five epistemic guardrails. Every theorem identifier, file line reference, and CI run number reported in Sections~\ref{sec:bounded-memory}--\ref{sec:stage22b} corresponds to a green Cloud~CI run on pinned \code{mathlib4 @ fc4f59e5}, whereas Section~\ref{sec:unwrap-spec} and Appendix~\ref{app:hw-physics} isolate the additive analytic specification pending its first Cloud~CI execution.
+Table~\ref{tab:scope} summarizes our five epistemic guardrails. Every theorem identifier, file line reference, and CI run number reported in Sections~\ref{sec:bounded-memory}--\ref{sec:stage22b} corresponds to a green Cloud~CI run on the pinned \code{mathlib4} revision (Appendix~\ref{app:provenance}), whereas Section~\ref{sec:unwrap-spec} and Appendix~\ref{app:hw-physics} isolate the additive analytic specification pending its first Cloud~CI execution.
 
 \section{Bounded-Memory Identifiability, Fr\'echet Bounds, and Transport}
 \label{sec:bounded-memory}
@@ -418,7 +418,7 @@ Notice the exact hygiene gain of Proposition~\ref{prop:coupling}(ii): on a const
 \label{sec:unwrap-spec}
 
 \begin{remark}[Strict Verification Status Separation]
-Every theorem specification in this section belongs to the proposed additive module \code{Stage22\_CFO\_Unwrap.lean}, designed to sit alongside frozen \code{Stage22\_CFO\_NonDeg.lean} (Run~\code{50314913121}) under the same pinned \code{mathlib4 @ fc4f59e5} toolchain and strict 3-axiom policy. Its status is strictly \textbf{\code{PENDING\_CLOUD\_CI\_RUN}}. None of these statements is included in the \textbf{177} Cloud-CI-verified theorem count reported in Section~\ref{sec:provenance}.
+Every theorem specification in this section belongs to the proposed additive module \code{Stage22\_CFO\_Unwrap.lean}, designed to sit alongside frozen \code{Stage22\_CFO\_NonDeg.lean} (Run~\code{50314913121}) under the same pinned \code{mathlib4} toolchain (Appendix~\ref{app:provenance}) and strict 3-axiom policy. Its status is strictly \textbf{\code{PENDING\_CLOUD\_CI\_RUN}}. None of these statements is included in the \textbf{177} Cloud-CI-verified theorem count reported in Section~\ref{sec:provenance}.
 \end{remark}
 
 We summarize the five core analytic specifications and their exact verified numerical checks:
@@ -531,7 +531,7 @@ Additional hardware-physics lemmas specified inside \code{Stage22\_CFO\_Unwrap.l
 \section{Cloud-CI Provenance and Prior-Work Isolation}
 \label{sec:provenance}
 
-Table~\ref{tab:ci-ledger} enumerates the exact Cloud~CI ledger for the \textbf{177} public Lean~4.36.0 theorems backed by archived green GitHub Actions runs on pinned \code{mathlib4 @ fc4f59e5}, strictly distinguishing the \textbf{38 core theorems} across 6 modules detailed in Sections~\ref{sec:bounded-memory}--\ref{sec:stage22b} from the \textbf{139 disjoint interface-geometry theorems} placed in a separate companion theory note and from the additive \code{Stage22\_CFO\_Unwrap.lean} specification (\code{PENDING\_CLOUD\_CI\_RUN}).
+Table~\ref{tab:ci-ledger} enumerates the exact Cloud~CI ledger for the \textbf{177} public Lean~4.36.0 theorems backed by archived green GitHub Actions runs on the pinned \code{mathlib4} revision (see Appendix~\ref{app:provenance} for repository commit provenance), strictly distinguishing the \textbf{38 core theorems} across 6 modules detailed in Sections~\ref{sec:bounded-memory}--\ref{sec:stage22b} from the \textbf{139 disjoint interface-geometry theorems} placed in a separate companion theory note and from the additive \code{Stage22\_CFO\_Unwrap.lean} specification (\code{PENDING\_CLOUD\_CI\_RUN}).
 
 \begin{table}[htbp]
 \centering
@@ -542,13 +542,13 @@ Table~\ref{tab:ci-ledger} enumerates the exact Cloud~CI ledger for the \textbf{1
 \toprule
 \textbf{Module / Verification Scope} & \textbf{Files} & \textbf{Public Thms} & \textbf{Cloud CI Run ID / Status} \\
 \midrule
-\code{Stage22\_CFO\_NonDeg.lean} (+57 priv.)~\cite{stage22cfo} & 1 & \textbf{5} & Run \code{50314913121} / Job \code{155202368183} (\code{ea054e42}) \\
-\code{Stage20\_Locked.lean}, \code{Stage21\_LV5.lean}~\cite{stage2021ci} & 2 & \textbf{12} & Run \code{50237236911} (\code{109ed661}) \\
-\code{Stage10TheoremSuite.lean}, \code{ObservationOperator.lean}~\cite{stage10ci} & 2 & \textbf{10} & Run \code{50266044723} (\code{dad4d52c}) \\
-\code{Routing.lean}~\cite{stage9q3ci} & 1 & \textbf{11} & Run \code{46439135970} (\code{9512732e}) \\
+\code{Stage22\_CFO\_NonDeg.lean} (+57 priv.)~\cite{stage22cfo} & 1 & \textbf{5} & Run \code{50314913121} / Job \code{155202368183} (App.~\ref{app:provenance}) \\
+\code{Stage20\_Locked.lean}, \code{Stage21\_LV5.lean}~\cite{stage2021ci} & 2 & \textbf{12} & Run \code{50237236911} (App.~\ref{app:provenance}) \\
+\code{Stage10TheoremSuite.lean}, \code{ObservationOperator.lean}~\cite{stage10ci} & 2 & \textbf{10} & Run \code{50266044723} (App.~\ref{app:provenance}) \\
+\code{Routing.lean}~\cite{stage9q3ci} & 1 & \textbf{11} & Run \code{46439135970} (App.~\ref{app:provenance}) \\
 \midrule
 \textbf{Subtotal: Verified Core in This Paper} & \textbf{6} & \textbf{38} & \textbf{\code{VERIFIED\_IN\_CLOUD\_CI} (4 runs)} \\
-Disjoint Companion Note (neural-host geometry) & 5 & 139 & Run \code{47431585826} (\code{f4a5ed8c}); separate manuscript \\
+Disjoint Companion Note (neural-host geometry) & 5 & 139 & Run \code{47431585826} (App.~\ref{app:provenance}); separate manuscript \\
 \midrule
 \textbf{Total Program \code{VERIFIED\_IN\_CLOUD\_CI}} & \textbf{11} & \textbf{177} & \textbf{5 green GitHub Actions runs} \\
 \midrule
@@ -558,7 +558,7 @@ Disjoint Companion Note (neural-host geometry) & 5 & 139 & Run \code{47431585826
 \end{table}
 
 \paragraph{Proof Engineering and Kernel Audit Architecture.}
-All 38 core theorems verified in Cloud~CI compile under \code{leanprover/lean4:v4.36.0} with pinned \code{mathlib4 @ fc4f59e5} and strict \code{-DwarningAsError=true} enforcement. Rather than relying on SAT reflection (\code{bv\_decide}~\cite{boving2025bvdecide}) or native-code evaluation (\code{native\_decide}), proofs decompose continuous identities into ring/linear-arithmetic goals (\code{ring}, \code{linarith}, \code{norm\_num}) and finite combinatorial censuses into symmetry-reduced kernel reductions (\code{Fin.sum\_univ\_four}, \code{omega}, and pure kernel \code{decide}). In \code{Stage22\_CFO\_NonDeg.lean} alone, 57 private helper lemmas isolate algebraic symmetry reductions so that all five exported theorems pass 1:1 \texttt{\#print axioms} auditing strictly within \texttt{\{propext, Classical.choice, Quot.sound\}} with zero compiler-trust axioms. Automated workflow checks verify UTF-8/LF hygiene, banned-token absence (\code{sorry}, \code{admit}, \code{axiom}, \code{unsafe}, \code{native\_decide}, \code{bv\_decide}), and exact commit-hash provenance prior to archiving each run identifier in Table~\ref{tab:ci-ledger}.
+All 38 core theorems verified in Cloud~CI compile under \code{leanprover/lean4:v4.36.0} with the pinned \code{mathlib4} revision (Appendix~\ref{app:provenance}) and strict \code{-DwarningAsError=true} enforcement. Rather than relying on SAT reflection (\code{bv\_decide}~\cite{boving2025bvdecide}) or native-code evaluation (\code{native\_decide}), proofs decompose continuous identities into ring/linear-arithmetic goals (\code{ring}, \code{linarith}, \code{norm\_num}) and finite combinatorial censuses into symmetry-reduced kernel reductions (\code{Fin.sum\_univ\_four}, \code{omega}, and pure kernel \code{decide}). In \code{Stage22\_CFO\_NonDeg.lean} alone, 57 private helper lemmas isolate algebraic symmetry reductions so that all five exported theorems pass 1:1 \texttt{\#print axioms} auditing strictly within \texttt{\{propext, Classical.choice, Quot.sound\}} with zero compiler-trust axioms. Automated workflow checks verify UTF-8/LF hygiene, banned-token absence (\code{sorry}, \code{admit}, \code{axiom}, \code{unsafe}, \code{native\_decide}, \code{bv\_decide}), and exact commit-hash provenance prior to archiving each run identifier in Table~\ref{tab:ci-ledger}.
 
 \paragraph{Non-Duplication Against Prior Bounded-Memory Preprints.}
 Five prior commit-pinned preprints (\code{01-online-memory} through \code{05-safe-revision}~\cite{emffprior}) address discrete finite-state memory separations and combinatorial revision budgets---building on finite-statistic hypothesis testing~\cite{cover1969hypothesis} and write-once memory reuse~\cite{rivest1982wom}. Table~\ref{tab:nondup} makes the non-duplication boundary explicit for every prior work, while phase-retrieval injectivity~\cite{conca2015phase} likewise belongs to the disjoint neural-host geometry companion note and is cited here purely as comparative context.
@@ -618,6 +618,11 @@ with uniform magnitude $5/27$ across all four triangles of $K_4$ (and negated an
 \item \textbf{Q4 Aligned-Start Blinding (\code{q4\_aliasing\_and\_aligned\_start\_blinding}):} Whenever burst start indices satisfy $4 \mid s_m$, shifting $\omega \mapsto \omega + k\pi/2$ leaves slot-aligned phase observables invariant; in particular, $\omega = \pi$ aliases to $\hat{\omega} = 0$, defeating software threshold checks.
 \item \textbf{$S_4$ Two-Negative/Two-Positive Pairing Law (\code{s4\_two\_neg\_two\_pos\_cfo\_pairing\_law}):} For a 4-slot assignment with two negative-CFO nodes and two positive-CFO nodes, enumerating all $24$ permutations of $S_4$ yields for four-distinct-node pairs $(u,v,w,z)$ exactly $8$ same-sign/same-sign ($1/3$), $0$ mixed, $8$ cross-same-sign ($1/3$), and $8$ cross-opposite-sign ($1/3$) pairs (explaining the exact $1/3$ accidental-cancellation baseline under uncompensated CFO $|g|/4 > \pi/4$), whereas shared-node pairs yield $(0, 16, 8, 0)/24$.
 \end{itemize}
+
+\section{Artifact Provenance}
+\label{app:provenance}
+
+Raw repository commit hashes and the pinned \code{mathlib4} revision identifier corresponding to Cloud~CI Runs~\code{50314913121} (Job~\code{155202368183}), \code{50237236911}, \code{50266044723}, \code{46439135970}, and \code{47431585826}, as well as the commit-pinned prior bounded-memory preprint archive~\cite{emffprior}, are omitted from the submission body for double-blind hygiene and recorded in the accompanying Artifact Provenance supplement (package \code{README.md} and archived Cloud-CI manifests).
 
 \bibliographystyle{plain}
 \bibliography{refs}

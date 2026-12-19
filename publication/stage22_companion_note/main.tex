@@ -25,6 +25,15 @@
 
 \makeatletter
 \g@addto@macro\UrlBreaks{\do\_\do\/\do\.\do\-}
+% Emit LaTeX's standard rerun warning when natbib citations change so 2-pass+rerun drivers resolve pass 3.
+\renewcommand\NAT@testdef[2]{%
+  \def\NAT@temp{#2}%
+  \expandafter\ifx\csname b@#1\@extra@binfo\endcsname\NAT@temp\else
+    \ifNAT@swa\NAT@swafalse
+      \@latex@warning@no@line{Label(s) may have changed. Rerun to get cross-references right}%
+    \fi
+  \fi
+}
 \makeatother
 
 \newtheorem{theorem}{Theorem}[section]
