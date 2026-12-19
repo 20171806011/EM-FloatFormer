@@ -30,6 +30,7 @@ import signal
 import subprocess
 import sys
 import tarfile
+import threading
 import time
 from typing import Any, Callable, Mapping, Sequence
 
@@ -112,6 +113,13 @@ _EXCLUDED_CHECKPOINT_SUFFIXES: frozenset[str] = frozenset(
     {".pt", ".pth", ".safetensors", ".bin", ".ckpt", ".onnx", ".gguf"}
 )
 _VALID_Q1_EXEC_MODES: frozenset[str] = frozenset({"BATCHED_CACHED", "SERIAL_B1_UNCACHED"})
+_Q0_DIAGNOSTIC_VERDICTS: frozenset[str] = frozenset(
+    {
+        "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT",
+        "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT",
+    }
+)
+_Q0_DIAGNOSTIC_OPT_IN_MODE: str = "EXPLICIT_DIAGNOSTIC_OPT_IN_NO_Q0_SCIENTIFIC_TICKET"
 
 
 # ---------------------------------------------------------------------------
@@ -401,6 +409,10 @@ def verify_stage_receipt(
     exec_mode_locked: str | None = None
     winning_codec: str | None = None
     diagnostic_only = False
+    diagnostic_ok = False
+    authorized_to_advance = False
+    q0_scientific_ticket_issued: bool | None = None
+    advancement_mode = "STANDARD"
 
     if st == "bootstrap":
         man_path = st_dir / "bootstrap_env_manifest.json"
@@ -428,6 +440,9 @@ def verify_stage_receipt(
             )
         if receipt_data.get("qwen35_arch_available") is not True:
             errors.append("bootstrap qwen35_arch_available must be True")
+        diagnostic_ok = len(errors) == 0
+        authorized_to_advance = diagnostic_ok
+        advancement_mode = "BOOTSTRAP_ENV_VERIFIED" if authorized_to_advance else "BLOCKED_VERIFICATION_FAILED"
     else:
         rec_path = st_dir / f"{st}_receipt.json"
         if not rec_path.is_file():
@@ -454,60 +469,125 @@ def verify_stage_receipt(
             errors.append(f"{st} missing backend_tuple_sha256 required by Q1 lock")
 
         if st == "q0":
-            if verdict == "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT":
-                diagnostic_only = True
-                warnings.append("Q0 ran SIGN probe only without an archived checkpoint (Dot #59 item #1)")
-                if not allow_q0_sign_probe_only:
+            sign_sanity = receipt_data.get("sign_probe_sanity")
+            if sign_sanity is not None:
+                if not isinstance(sign_sanity, Mapping):
+                    errors.append(f"Q0 sign_probe_sanity must be an object, got {type(sign_sanity).__name__}")
+                elif sign_sanity.get("passed") is not True:
                     errors.append(
-                        "Q0 verdict PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT blocked by default "
-                        "(pass --allow-q0-sign-probe-only only with explicit sign-off)"
+                        f"Q0 sign_probe_sanity.passed must be True, got {sign_sanity.get('passed')!r}"
                     )
-        elif st == "q1":
-            mode = receipt_data.get("execution_mode_locked")
-            if mode not in _VALID_Q1_EXEC_MODES:
-                errors.append(f"Q1 execution_mode_locked={mode!r} not in {sorted(_VALID_Q1_EXEC_MODES)}")
-            else:
-                exec_mode_locked = str(mode)
-            if not backend_sha:
-                errors.append("Q1 missing backend_tuple_sha256 lock digest")
-        elif st == "q3":
+            if receipt_data.get("sign_probe_sanity_passed") is False:
+                errors.append("Q0 sign_probe_sanity_passed is False")
+            checks_obj = receipt_data.get("checks")
+            if isinstance(checks_obj, Mapping) and checks_obj.get("sign_probe_sanity_passed") is False:
+                errors.append("Q0 checks.sign_probe_sanity_passed is False")
+
+            diagnostic_ok = len(errors) == 0
+
+            q0_non_advancing_reasons: list[str] = []
+            if verdict in _Q0_DIAGNOSTIC_VERDICTS or verdict.startswith("DIAGNOSTIC_"):
+                q0_non_advancing_reasons.append(f"verdict={verdict!r}")
+            if receipt_data.get("is_diagnostic_only") is True:
+                q0_non_advancing_reasons.append("is_diagnostic_only=True")
+            if receipt_data.get("full_q0_qualification_proven") is not True:
+                q0_non_advancing_reasons.append(
+                    f"full_q0_qualification_proven={receipt_data.get('full_q0_qualification_proven')!r}"
+                )
             if receipt_data.get("downstream_ticket_issued") is not True:
-                errors.append(
-                    f"Q3 downstream_ticket_issued must be True, got {receipt_data.get('downstream_ticket_issued')!r}"
+                q0_non_advancing_reasons.append(
+                    f"downstream_ticket_issued={receipt_data.get('downstream_ticket_issued')!r}"
                 )
-        elif st == "q4":
-            win = receipt_data.get("winning_codec")
-            if not isinstance(win, str) or not win.strip():
-                errors.append("Q4 missing non-empty winning_codec")
-            elif win.strip().lower() in BANNED_CODEC_ALIASES:
-                errors.append(f"Q4 winning_codec={win!r} is hard-banned (alpha63)")
+            if receipt_data.get("authorized_to_advance") is False:
+                q0_non_advancing_reasons.append("authorized_to_advance=False")
+
+            if q0_non_advancing_reasons:
+                diagnostic_only = True
+                q0_scientific_ticket_issued = False
+                reason_desc = ", ".join(q0_non_advancing_reasons)
+                warnings.append(
+                    f"Q0 receipt is diagnostic-only / not scientifically qualified ({reason_desc}); "
+                    "no Q0 scientific ticket issued (Dot #60 item #1)"
+                )
+                if not allow_q0_sign_probe_only:
+                    authorized_to_advance = False
+                    advancement_mode = "BLOCKED_NOT_AUTHORIZED"
+                    errors.append(
+                        f"Q0 receipt NOT authorized for live scientific advancement ({reason_desc}); "
+                        "fail-closed by default (pass --allow-q0-sign-probe-only only with explicit sign-off)"
+                    )
+                elif diagnostic_ok:
+                    authorized_to_advance = True
+                    advancement_mode = _Q0_DIAGNOSTIC_OPT_IN_MODE
+                else:
+                    authorized_to_advance = False
+                    advancement_mode = "BLOCKED_DIAGNOSTIC_FAILED"
             else:
-                winning_codec = win.strip()
-            if receipt_data.get("banned_alpha63_verified_disqualified") is not True:
-                errors.append("Q4 must verify alpha63 remains disqualified")
-        elif st == "q5":
-            if receipt_data.get("blind64_status") != BLIND64_HOLD_STATUS:
-                errors.append(
-                    f"Q5 blind64_status={receipt_data.get('blind64_status')!r} != {BLIND64_HOLD_STATUS!r}"
-                )
-            if receipt_data.get("blind64_auto_unseal_allowed") is not False:
-                errors.append("Q5 blind64_auto_unseal_allowed must be False")
-            q5_codec = receipt_data.get("codec_name")
-            if isinstance(q5_codec, str) and q5_codec.strip().lower() in BANNED_CODEC_ALIASES:
-                errors.append(f"Q5 codec_name={q5_codec!r} is hard-banned (alpha63)")
-            if expected_winning_codec is not None and q5_codec != expected_winning_codec:
-                errors.append(
-                    f"Q5 codec_name={q5_codec!r} mismatches Q4 winning_codec={expected_winning_codec!r}"
-                )
+                diagnostic_only = False
+                q0_scientific_ticket_issued = True
+                authorized_to_advance = diagnostic_ok
+                advancement_mode = "FULL_Q0_SCIENTIFIC_TICKET" if diagnostic_ok else "BLOCKED_DIAGNOSTIC_FAILED"
+        else:
+            if receipt_data.get("is_diagnostic_only") is True:
+                errors.append(f"{st} diagnostic-only receipt rejected for live advancement")
+            if receipt_data.get("authorized_to_advance") is False:
+                errors.append(f"{st} receipt has authorized_to_advance=False; live advancement rejected")
+            if st == "q1":
+                mode = receipt_data.get("execution_mode_locked")
+                if mode not in _VALID_Q1_EXEC_MODES:
+                    errors.append(f"Q1 execution_mode_locked={mode!r} not in {sorted(_VALID_Q1_EXEC_MODES)}")
+                else:
+                    exec_mode_locked = str(mode)
+                if not backend_sha:
+                    errors.append("Q1 missing backend_tuple_sha256 lock digest")
+            elif st == "q3":
+                if receipt_data.get("downstream_ticket_issued") is not True:
+                    errors.append(
+                        f"Q3 downstream_ticket_issued must be True, got {receipt_data.get('downstream_ticket_issued')!r}"
+                    )
+            elif st == "q4":
+                win = receipt_data.get("winning_codec")
+                if not isinstance(win, str) or not win.strip():
+                    errors.append("Q4 missing non-empty winning_codec")
+                elif win.strip().lower() in BANNED_CODEC_ALIASES:
+                    errors.append(f"Q4 winning_codec={win!r} is hard-banned (alpha63)")
+                else:
+                    winning_codec = win.strip()
+                if receipt_data.get("banned_alpha63_verified_disqualified") is not True:
+                    errors.append("Q4 must verify alpha63 remains disqualified")
+            elif st == "q5":
+                if receipt_data.get("blind64_status") != BLIND64_HOLD_STATUS:
+                    errors.append(
+                        f"Q5 blind64_status={receipt_data.get('blind64_status')!r} != {BLIND64_HOLD_STATUS!r}"
+                    )
+                if receipt_data.get("blind64_auto_unseal_allowed") is not False:
+                    errors.append("Q5 blind64_auto_unseal_allowed must be False")
+                q5_codec = receipt_data.get("codec_name")
+                if isinstance(q5_codec, str) and q5_codec.strip().lower() in BANNED_CODEC_ALIASES:
+                    errors.append(f"Q5 codec_name={q5_codec!r} is hard-banned (alpha63)")
+                if expected_winning_codec is not None and q5_codec != expected_winning_codec:
+                    errors.append(
+                        f"Q5 codec_name={q5_codec!r} mismatches Q4 winning_codec={expected_winning_codec!r}"
+                    )
+            diagnostic_ok = len(errors) == 0
+            authorized_to_advance = diagnostic_ok
+            advancement_mode = "STANDARD_STAGE_VERIFIED" if authorized_to_advance else "BLOCKED_VERIFICATION_FAILED"
 
     if errors:
-        raise ReceiptVerificationError(f"Stage {st} receipt verification failed: {errors}")
+        raise ReceiptVerificationError(
+            f"Stage {st} receipt verification failed "
+            f"(diagnostic_ok={diagnostic_ok}, authorized_to_advance=False): {errors}"
+        )
 
     return {
         "stage": st,
         "passed": True,
         "verdict": str(receipt_data.get("verdict", "PASS")),
+        "diagnostic_ok": diagnostic_ok,
         "diagnostic_only": diagnostic_only,
+        "authorized_to_advance": authorized_to_advance,
+        "q0_scientific_ticket_issued": q0_scientific_ticket_issued,
+        "advancement_mode": advancement_mode,
         "warnings": warnings,
         "wall_seconds": float(telemetry.get("wall_seconds", 0.0)),
         "peak_cuda_allocated_gib": peak_alloc,
@@ -545,6 +625,8 @@ class DriverConfig:
     stage_process_timeout_s: float | None = 14400.0
     max_cu_budget: float = DEFAULT_MAX_SESSION_CU
     cu_per_hour: float = L4_CU_PER_HOUR
+    in_stage_cu_poll_interval_s: float = 300.0
+    hard_cu_enforcement: bool = True
     max_probe_retries: int = 5
     probe_base_backoff_s: float = 2.0
     probe_cap_backoff_s: float = 30.0
@@ -574,6 +656,10 @@ class DriverConfig:
             raise ChoiceAViolationError(f"max_cu_budget must be finite and > 0, got {self.max_cu_budget!r}")
         if not math.isfinite(self.cu_per_hour) or self.cu_per_hour <= 0.0:
             raise ChoiceAViolationError(f"cu_per_hour must be finite and > 0, got {self.cu_per_hour!r}")
+        if not math.isfinite(self.in_stage_cu_poll_interval_s) or self.in_stage_cu_poll_interval_s <= 0.0:
+            raise ChoiceAViolationError(
+                f"in_stage_cu_poll_interval_s must be finite and > 0, got {self.in_stage_cu_poll_interval_s!r}"
+            )
         if self.max_probe_retries < 1 or self.max_stop_retries < 1 or self.max_download_retries < 1:
             raise ChoiceAViolationError("Retry counts must be >= 1")
         if self.max_stage_retries < 0 or self.max_inflight_polls < 1:
@@ -598,18 +684,27 @@ class ColabWaveBDriver:
         sleep_fn: Callable[[float], None] = time.sleep,
         clock_fn: Callable[[], float] = time.monotonic,
         wall_clock_fn: Callable[[], float] = time.time,
+        check_in_stage_budget: Callable[[str], None] | None = None,
     ) -> None:
         self.config = config
         self._run_proc = command_runner
         self._sleep = sleep_fn
         self._clock = clock_fn
         self._wall_clock = wall_clock_fn
+        self._custom_check_in_stage_budget = check_in_stage_budget
         self.session_name = config.session_name or f"emff-waveb-l4-{_utc_now_compact().lower()}"
         validate_session_name(self.session_name)
 
         self.scripts_dir = config.local_out_dir / "scripts"
         self.receipts_dir = config.local_out_dir / "receipts"
         self.downloads_dir = config.local_out_dir / "downloads"
+        self.allocation_ledger_path = config.local_out_dir / "allocation_attempt_ledger.json"
+        self.cleanup_alert_path = config.local_out_dir / "CLEANUP_FAILURE_ALERT.json"
+        self._state_lock = threading.Lock()
+        self._session_start_monotonic: float | None = None
+        self._session_pre_balance: float | None = None
+        self._latest_usage: dict[str, Any] = {}
+        self._allocation_attempt_started_utc: str | None = None
         self.colab_call_count: int = 0
         self.events: list[dict[str, Any]] = []
         self.recovery_log: list[dict[str, Any]] = []
@@ -629,7 +724,25 @@ class ColabWaveBDriver:
             "details": details,
         }
         assert_finite_json(entry, event_type)
-        self.events.append(entry)
+        with self._state_lock:
+            self.events.append(entry)
+
+    def _write_allocation_ledger(self, status: str, **details: Any) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "schema_version": COLAB_DRIVER_SCHEMA_VERSION,
+            "spec_id": COLAB_DRIVER_SPEC_ID,
+            "session_name": self.session_name,
+            "gpu_variant": LOCKED_GPU_VARIANT,
+            "commit_sha": self.config.commit_sha,
+            "allocation_attempted": True,
+            "attempt_started_utc": self._allocation_attempt_started_utc or _utc_now_iso(),
+            "updated_at_utc": _utc_now_iso(),
+            "status": status,
+        }
+        if details:
+            payload.update(details)
+        write_finite_json_lf_atomic(self.allocation_ledger_path, payload)
+        return payload
 
     def _exec_colab(
         self,
@@ -640,7 +753,8 @@ class ColabWaveBDriver:
         if self.config.dry_run:
             raise ChoiceAViolationError("Internal guard: colab subprocess forbidden in --dry-run mode")
         argv = [*self._colab_prefix(), *sub_argv]
-        self.colab_call_count += 1
+        with self._state_lock:
+            self.colab_call_count += 1
         return self._run_proc(
             argv,
             capture_output=True,
@@ -648,6 +762,171 @@ class ColabWaveBDriver:
             timeout=timeout_s,
             check=False,
         )
+
+    @staticmethod
+    def _terminate_popen(proc: subprocess.Popen[str]) -> None:
+        if proc.poll() is not None:
+            return
+        try:
+            proc.terminate()
+            proc.wait(timeout=5.0)
+        except Exception:
+            try:
+                proc.kill()
+                proc.wait(timeout=5.0)
+            except Exception:
+                pass
+
+    def _exec_colab_monitored(
+        self,
+        sub_argv: Sequence[str],
+        *,
+        stage: str,
+        base_timeout_s: float,
+    ) -> subprocess.CompletedProcess[str]:
+        if self.config.dry_run:
+            raise ChoiceAViolationError("Internal guard: colab subprocess forbidden in --dry-run mode")
+
+        bstate = self._check_in_stage_budget(stage, poll_usage=False)
+        timeout_s = float(base_timeout_s)
+        capped_by_cu = False
+        if self.config.hard_cu_enforcement and "remaining_seconds" in bstate:
+            rem_s = float(bstate["remaining_seconds"])
+            if rem_s < timeout_s:
+                timeout_s = rem_s
+                capped_by_cu = True
+
+        # Real subprocess path: run Popen + reader thread so mid-stage CU cutoff terminates immediately.
+        if (
+            self._run_proc is subprocess.run
+            and self.config.hard_cu_enforcement
+            and self._session_start_monotonic is not None
+        ):
+            argv = [*self._colab_prefix(), *sub_argv]
+            with self._state_lock:
+                self.colab_call_count += 1
+            proc = subprocess.Popen(
+                argv,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            comm_result: dict[str, Any] = {"stdout": "", "stderr": "", "error": None}
+            done_ev = threading.Event()
+
+            def _reader() -> None:
+                try:
+                    out, err = proc.communicate()
+                    comm_result["stdout"] = out or ""
+                    comm_result["stderr"] = err or ""
+                except BaseException as exc:  # pragma: no cover - defensive pipe guard
+                    comm_result["error"] = exc
+                finally:
+                    done_ev.set()
+
+            reader = threading.Thread(target=_reader, daemon=True)
+            reader.start()
+            deadline = float(self._clock()) + timeout_s
+            try:
+                while not done_ev.is_set():
+                    remaining = deadline - float(self._clock())
+                    if remaining <= 0.0:
+                        self._terminate_popen(proc)
+                        reader.join(timeout=5.0)
+                        if capped_by_cu:
+                            self._record_event(
+                                "IN_STAGE_CU_BUDGET_EXCEEDED",
+                                stage=stage,
+                                trigger="exec_deadline_cap",
+                                timeout_s=round(timeout_s, 3),
+                            )
+                            raise CUBudgetExceededError(
+                                f"Stage {stage!r} aborted: hit hard CU-budget timeout cap ({timeout_s:.3f}s)"
+                            )
+                        raise subprocess.TimeoutExpired(
+                            argv,
+                            timeout_s,
+                            output=comm_result["stdout"],
+                            stderr=comm_result["stderr"],
+                        )
+                    slice_s = min(float(self.config.in_stage_cu_poll_interval_s), remaining)
+                    if done_ev.wait(timeout=max(0.001, slice_s)):
+                        break
+                    try:
+                        poll_state = self._check_in_stage_budget(stage, poll_usage=True)
+                    except BaseException:
+                        self._terminate_popen(proc)
+                        reader.join(timeout=5.0)
+                        raise
+                    if "remaining_seconds" in poll_state:
+                        tightened = float(self._clock()) + float(poll_state["remaining_seconds"])
+                        if tightened < deadline:
+                            deadline = tightened
+                            capped_by_cu = True
+            except BaseException:
+                self._terminate_popen(proc)
+                reader.join(timeout=5.0)
+                raise
+
+            reader.join(timeout=5.0)
+            if comm_result["error"] is not None:
+                raise comm_result["error"]
+            self._check_in_stage_budget(stage, poll_usage=False)
+            return subprocess.CompletedProcess(
+                args=argv,
+                returncode=int(proc.returncode if proc.returncode is not None else -1),
+                stdout=str(comm_result["stdout"]),
+                stderr=str(comm_result["stderr"]),
+            )
+
+        # Injectable command_runner path (e.g., offline fake-CLI tests): optional lightweight watcher thread.
+        stop_ev = threading.Event()
+        watcher_err: list[BaseException] = []
+        watcher: threading.Thread | None = None
+        if self.config.hard_cu_enforcement and self._session_start_monotonic is not None:
+
+            def _watch() -> None:
+                while not stop_ev.wait(float(self.config.in_stage_cu_poll_interval_s)):
+                    if stop_ev.is_set():
+                        break
+                    try:
+                        self._check_in_stage_budget(stage, poll_usage=True)
+                    except BaseException as exc:
+                        watcher_err.append(exc)
+                        stop_ev.set()
+                        break
+
+            watcher = threading.Thread(target=_watch, daemon=True)
+            watcher.start()
+
+        try:
+            proc_res = self._exec_colab(sub_argv, timeout_s=timeout_s)
+        except subprocess.TimeoutExpired as exc:
+            stop_ev.set()
+            if watcher is not None:
+                watcher.join(timeout=1.0)
+            if watcher_err:
+                raise watcher_err[0] from exc
+            if capped_by_cu:
+                self._record_event(
+                    "IN_STAGE_CU_BUDGET_EXCEEDED",
+                    stage=stage,
+                    trigger="exec_timeout_capped_by_cu",
+                    timeout_s=round(timeout_s, 3),
+                )
+                raise CUBudgetExceededError(
+                    f"Stage {stage!r} aborted: hit hard CU-budget timeout cap ({timeout_s:.3f}s)"
+                ) from exc
+            raise
+        finally:
+            stop_ev.set()
+            if watcher is not None:
+                watcher.join(timeout=1.0)
+
+        if watcher_err:
+            raise watcher_err[0]
+        self._check_in_stage_budget(stage, poll_usage=False)
+        return proc_res
 
     def render_all_scripts(self) -> dict[str, dict[str, Any]]:
         """Render and compile-check every Choice-A remote script and the probe script."""
@@ -676,6 +955,14 @@ class ColabWaveBDriver:
                 )
                 fname = "bootstrap.py"
             else:
+                effective_stage_timeout_s = self.config.stage_process_timeout_s
+                if self.config.hard_cu_enforcement:
+                    budget_cap_s = (float(self.config.max_cu_budget) / float(self.config.cu_per_hour)) * 3600.0
+                    effective_stage_timeout_s = (
+                        budget_cap_s
+                        if effective_stage_timeout_s is None
+                        else min(float(effective_stage_timeout_s), budget_cap_s)
+                    )
                 text = render_stage_script(
                     st,
                     self.config.remote_out_root,
@@ -683,7 +970,7 @@ class ColabWaveBDriver:
                     repo_dir=self.config.remote_repo_dir,
                     hf_cache_dir=self.config.hf_cache_dir,
                     expected_commit_sha=self.config.commit_sha,
-                    stage_timeout_s=self.config.stage_process_timeout_s,
+                    stage_timeout_s=effective_stage_timeout_s,
                 )
                 fname = f"stage_{st}.py"
             compile(text, fname, "exec")
@@ -734,6 +1021,8 @@ class ColabWaveBDriver:
             "hf_revision": PINNED_QWEN35_REVISION,
             "max_cu_budget": float(self.config.max_cu_budget),
             "cu_per_hour_anchor": float(self.config.cu_per_hour),
+            "in_stage_cu_poll_interval_s": float(self.config.in_stage_cu_poll_interval_s),
+            "hard_cu_enforcement": bool(self.config.hard_cu_enforcement),
             "stage_order": list(self.config.stages),
             "provision_cmd": f"{prefix_display} new -s {self.session_name} --gpu {LOCKED_GPU_VARIANT}",
             "usage_cmd": f"{prefix_display} usage",
@@ -752,7 +1041,9 @@ class ColabWaveBDriver:
                 if proc.returncode == 0:
                     parsed = parse_colab_usage_output(proc.stdout or "")
                     entry = {"label": label, "attempt": attempt, "rc": 0, **parsed}
-                    self.usage_polls.append(entry)
+                    with self._state_lock:
+                        self.usage_polls.append(entry)
+                        self._latest_usage = dict(parsed)
                     return entry
                 last_err = f"rc={proc.returncode} stderr={(proc.stderr or '').strip()[-240:]}"
                 if not is_disconnect_error(last_err):
@@ -765,7 +1056,8 @@ class ColabWaveBDriver:
                 self._sleep(min(self.config.probe_cap_backoff_s, self.config.probe_base_backoff_s * attempt))
         fallback = parse_colab_usage_output("")
         entry = {"label": label, "rc": -1, "error": last_err, **fallback}
-        self.usage_polls.append(entry)
+        with self._state_lock:
+            self.usage_polls.append(entry)
         return entry
 
     def _kernel_probe(self, *, stage: str | None = None) -> dict[str, Any]:
@@ -847,8 +1139,13 @@ class ColabWaveBDriver:
 
     def _wait_for_inflight_stage(self, stage: str) -> dict[str, Any]:
         for poll_idx in range(1, self.config.max_inflight_polls + 1):
-            if self.config.inflight_poll_sleep_s > 0.0:
-                self._sleep(self.config.inflight_poll_sleep_s)
+            bstate = self._check_in_stage_budget(stage, poll_usage=False)
+            sleep_s = float(self.config.inflight_poll_sleep_s)
+            if self.config.hard_cu_enforcement and "remaining_seconds" in bstate:
+                sleep_s = min(sleep_s, max(0.0, float(bstate["remaining_seconds"])))
+            if sleep_s > 0.0:
+                self._sleep(sleep_s)
+            self._check_in_stage_budget(stage, poll_usage=True)
             probe = self._kernel_probe(stage=stage)
             self._record_event(
                 "INFLIGHT_POLL",
@@ -869,11 +1166,12 @@ class ColabWaveBDriver:
     def _run_stage_with_recovery(self, stage: str, script_path: Path, remote_tar: str) -> Path:
         """Execute one stage with disconnect detection, `_kernel_probe`, and no double-launch."""
         attempt = 0
+        base_timeout_s = float(self.config.stage_process_timeout_s or 14400.0) + 180.0
         while True:
             attempt += 1
             self._record_event("STAGE_EXEC_ATTEMPT", stage=stage, attempt=attempt)
             try:
-                proc = self._exec_colab(
+                proc = self._exec_colab_monitored(
                     [
                         "exec",
                         "-s",
@@ -883,7 +1181,8 @@ class ColabWaveBDriver:
                         "--timeout",
                         str(self.config.exec_timeout_s),
                     ],
-                    timeout_s=(self.config.stage_process_timeout_s or 14400.0) + 180.0,
+                    stage=stage,
+                    base_timeout_s=base_timeout_s,
                 )
             except Exception as exc:
                 if not is_disconnect_error(exc):
@@ -960,12 +1259,58 @@ class ColabWaveBDriver:
                 last_stop_err = f"{type(exc).__name__}: {exc}"
 
             usage_check = self._poll_usage(f"post_stop_attempt_{attempt}")
-            if usage_check.get("fully_released"):
+            if stop_ok and usage_check.get("fully_released"):
                 break
             if attempt < self.config.max_stop_retries and self.config.stop_retry_sleep_s > 0.0:
                 self._sleep(self.config.stop_retry_sleep_s)
 
         elapsed_s = max(0.0, float(self._clock()) - start_monotonic)
+        usage_released = bool(usage_check.get("fully_released"))
+        cleanup_failure_alert = (not stop_ok) or (not usage_released)
+        verified_released = stop_ok and usage_released
+        if cleanup_failure_alert:
+            alert_payload: dict[str, Any] = {
+                "schema_version": COLAB_DRIVER_SCHEMA_VERSION,
+                "spec_id": COLAB_DRIVER_SPEC_ID,
+                "severity": "CRITICAL",
+                "alert_type": "CLEANUP_FAILURE_ALERT",
+                "cleanup_failure_alert": True,
+                "session_name": self.session_name,
+                "gpu_variant": LOCKED_GPU_VARIANT,
+                "commit_sha": self.config.commit_sha,
+                "reason": reason,
+                "detected_at_utc": _utc_now_iso(),
+                "stop_attempts": stop_attempts,
+                "stop_succeeded": stop_ok,
+                "last_stop_rc": last_stop_rc,
+                "last_stop_error": last_stop_err,
+                "parsed_active_assignments": usage_check.get("active_assignments"),
+                "parsed_burn_rate_cu_per_hr": usage_check.get("burn_rate_cu_per_hr"),
+                "usage_raw_text": usage_check.get("raw_text", ""),
+                "usage_parse_errors": usage_check.get("parse_errors", []),
+                "verified_released": False,
+                "action_required": (
+                    f"Manually terminate Colab runtime {self.session_name!r} via `colab stop -s {self.session_name}` "
+                    "and verify `Active assignments: 0` and `0.00/hr` via `colab usage`."
+                ),
+            }
+            write_finite_json_lf_atomic(self.cleanup_alert_path, alert_payload)
+            self._record_event(
+                "CLEANUP_FAILURE_ALERT",
+                severity="CRITICAL",
+                stop_succeeded=stop_ok,
+                last_stop_rc=last_stop_rc,
+                active_assignments=usage_check.get("active_assignments"),
+                burn_rate_cu_per_hr=usage_check.get("burn_rate_cu_per_hr"),
+            )
+            sys.stderr.write(
+                f"[CRITICAL][CLEANUP_FAILURE_ALERT] Failed to verify GPU release for {self.session_name!r}: "
+                f"stop_ok={stop_ok} last_stop_rc={last_stop_rc} "
+                f"active_assignments={usage_check.get('active_assignments')!r} "
+                f"burn_rate={usage_check.get('burn_rate_cu_per_hr')!r}\n"
+            )
+            sys.stderr.flush()
+
         body: dict[str, Any] = {
             "schema_version": COLAB_DRIVER_SCHEMA_VERSION,
             "spec_id": COLAB_DRIVER_SPEC_ID,
@@ -985,20 +1330,21 @@ class ColabWaveBDriver:
             "parsed_remaining_cu": usage_check.get("remaining_cu"),
             "active_assignments_zero_verified": bool(usage_check.get("zero_active_verified")),
             "zero_burn_rate_verified": bool(usage_check.get("zero_rate_verified")),
-            "verified_released": bool(usage_check.get("fully_released")),
+            "cleanup_failure_alert": cleanup_failure_alert,
+            "verified_released": verified_released,
         }
         canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
         body["receipt_sha256"] = sha256_bytes(canonical)
         write_finite_json_lf_atomic(self.config.local_out_dir / "gpu_release_receipt.json", body)
         return body
 
-    def _check_cu_budget(
+    def _remaining_budget_state(
         self,
         *,
         start_monotonic: float,
         pre_balance: float | None,
         latest_usage: Mapping[str, Any],
-    ) -> float:
+    ) -> dict[str, float]:
         elapsed_s = max(0.0, float(self._clock()) - start_monotonic)
         est_cu = (elapsed_s / 3600.0) * float(self.config.cu_per_hour)
         latest_bal = latest_usage.get("remaining_cu")
@@ -1011,9 +1357,65 @@ class ColabWaveBDriver:
         ):
             observed_delta = max(0.0, float(pre_balance) - float(latest_bal))
         eff_cu = max(est_cu, observed_delta)
+        remaining_cu = float(self.config.max_cu_budget) - eff_cu
+        remaining_seconds = (remaining_cu / float(self.config.cu_per_hour)) * 3600.0
+        return {
+            "elapsed_s": elapsed_s,
+            "est_cu": est_cu,
+            "observed_delta": observed_delta,
+            "eff_cu": eff_cu,
+            "remaining_cu": remaining_cu,
+            "remaining_seconds": remaining_seconds,
+        }
+
+    def _check_in_stage_budget(self, stage: str, *, poll_usage: bool = True) -> dict[str, float]:
+        if self._custom_check_in_stage_budget is not None:
+            self._custom_check_in_stage_budget(stage)
+        if not self.config.hard_cu_enforcement or self._session_start_monotonic is None:
+            return {}
+        if poll_usage:
+            usage_obj = self._poll_usage(f"in_stage_{stage}")
+        else:
+            with self._state_lock:
+                usage_obj = dict(self._latest_usage)
+        bstate = self._remaining_budget_state(
+            start_monotonic=self._session_start_monotonic,
+            pre_balance=self._session_pre_balance,
+            latest_usage=usage_obj,
+        )
+        if bstate["remaining_seconds"] <= 0.0 or bstate["eff_cu"] >= float(self.config.max_cu_budget):
+            self._record_event(
+                "IN_STAGE_CU_BUDGET_EXCEEDED",
+                stage=stage,
+                est_cu=round(bstate["est_cu"], 4),
+                observed_delta=round(bstate["observed_delta"], 4),
+                eff_cu=round(bstate["eff_cu"], 4),
+                remaining_cu=round(bstate["remaining_cu"], 4),
+                remaining_seconds=round(bstate["remaining_seconds"], 3),
+            )
+            raise CUBudgetExceededError(
+                f"In-stage CU burn {bstate['eff_cu']:.4f} "
+                f"(est={bstate['est_cu']:.4f}, delta={bstate['observed_delta']:.4f}) "
+                f"exhausted max_cu_budget={self.config.max_cu_budget:.4f} during stage {stage!r}"
+            )
+        return bstate
+
+    def _check_cu_budget(
+        self,
+        *,
+        start_monotonic: float,
+        pre_balance: float | None,
+        latest_usage: Mapping[str, Any],
+    ) -> float:
+        bstate = self._remaining_budget_state(
+            start_monotonic=start_monotonic,
+            pre_balance=pre_balance,
+            latest_usage=latest_usage,
+        )
+        eff_cu = bstate["eff_cu"]
         if eff_cu > float(self.config.max_cu_budget):
             raise CUBudgetExceededError(
-                f"CU burn {eff_cu:.4f} (est={est_cu:.4f}, delta={observed_delta:.4f}) "
+                f"CU burn {eff_cu:.4f} (est={bstate['est_cu']:.4f}, delta={bstate['observed_delta']:.4f}) "
                 f"exceeded max_cu_budget={self.config.max_cu_budget:.4f}"
             )
         return eff_cu
@@ -1048,7 +1450,7 @@ class ColabWaveBDriver:
 
         t_start = float(self._clock())
         stage_reports: dict[str, dict[str, Any]] = {}
-        provisioned = False
+        allocation_attempted = False
         release_receipt: dict[str, Any] | None = None
         stop_reason = "CHOICE_A_Q5_COMPLETE"
         fatal_error: str | None = None
@@ -1057,6 +1459,10 @@ class ColabWaveBDriver:
         q4_winning_codec: str | None = None
         prev_sigterm = None
         sigterm_supported = False
+        self._session_start_monotonic = t_start
+        self._session_pre_balance = None
+        self._latest_usage = {}
+        self._allocation_attempt_started_utc = None
 
         def _handle_sigterm(signum: int, _frame: Any) -> None:
             raise KeyboardInterrupt(f"Received signal {signum}")
@@ -1072,17 +1478,23 @@ class ColabWaveBDriver:
             usage_pre = self._poll_usage("pre_provision")
             if isinstance(usage_pre.get("remaining_cu"), (int, float)):
                 pre_balance = float(usage_pre["remaining_cu"])
+            self._session_pre_balance = pre_balance
 
             self._record_event("PROVISION_L4_BEGIN", gpu=LOCKED_GPU_VARIANT)
+            self._allocation_attempt_started_utc = _utc_now_iso()
+            self._write_allocation_ledger("ALLOCATION_IN_FLIGHT")
+            # Mark attempted BEFORE calling `colab new` so local timeout/interrupt still triggers stop!
+            allocation_attempted = True
             prov = self._exec_colab(
                 ["new", "-s", self.session_name, "--gpu", LOCKED_GPU_VARIANT],
                 timeout_s=max(self.config.cli_timeout_s, 300.0),
             )
-            provisioned = True  # Even on ambiguous timeout/rc!=0, attempt cleanup in finally!
             if prov.returncode != 0:
+                self._write_allocation_ledger("PROVISION_FAILED", provision_rc=int(prov.returncode))
                 raise ColabDriverError(
                     f"colab new --gpu L4 failed rc={prov.returncode}: {(prov.stderr or prov.stdout or '')[-400:]}"
                 )
+            self._write_allocation_ledger("PROVISIONED", provision_rc=0)
             self._record_event("PROVISION_L4_OK", gpu=LOCKED_GPU_VARIANT)
 
             for st in self.config.stages:
@@ -1098,6 +1510,11 @@ class ColabWaveBDriver:
                     expected_winning_codec=q4_winning_codec if st == "q5" else None,
                     allow_q0_sign_probe_only=self.config.allow_q0_sign_probe_only,
                 )
+                if ver.get("authorized_to_advance") is not True:
+                    raise ReceiptVerificationError(
+                        f"Stage {st} returned authorized_to_advance={ver.get('authorized_to_advance')!r}; "
+                        "refusing to advance"
+                    )
                 if st == "q1":
                     backend_tuple_lock_sha = ver["backend_tuple_sha256"]
                 elif st == "q4":
@@ -1116,7 +1533,13 @@ class ColabWaveBDriver:
                     "effective_cu_so_far": round(eff_cu, 4),
                     "remaining_cu_after": usage_after.get("remaining_cu"),
                 }
-                self._record_event("STAGE_VERIFIED", stage=st, verdict=ver["verdict"], cu_so_far=round(eff_cu, 4))
+                self._record_event(
+                    "STAGE_VERIFIED",
+                    stage=st,
+                    verdict=ver["verdict"],
+                    advancement_mode=ver["advancement_mode"],
+                    cu_so_far=round(eff_cu, 4),
+                )
         except BaseException as exc:
             stop_reason = f"ABORT:{type(exc).__name__}"
             fatal_error = f"{type(exc).__name__}: {exc}"
@@ -1128,8 +1551,23 @@ class ColabWaveBDriver:
                     signal.signal(signal.SIGTERM, prev_sigterm)
                 except ValueError:
                     pass
-            if provisioned:
+            if allocation_attempted:
                 release_receipt = self._stop_and_verify_release(reason=stop_reason, start_monotonic=t_start)
+                ledger_status = (
+                    "RELEASED_VERIFIED" if release_receipt.get("verified_released") else "RELEASE_FAILED_ALERT"
+                )
+                self._write_allocation_ledger(
+                    ledger_status,
+                    release_reason=stop_reason,
+                    verified_released=bool(release_receipt.get("verified_released")),
+                    cleanup_failure_alert=bool(release_receipt.get("cleanup_failure_alert")),
+                    stop_attempts=release_receipt.get("stop_attempts"),
+                    last_stop_rc=release_receipt.get("last_stop_rc"),
+                    parsed_active_assignments=release_receipt.get("parsed_active_assignments"),
+                    parsed_burn_rate_cu_per_hr=release_receipt.get("parsed_burn_rate_cu_per_hr"),
+                )
+            self._session_start_monotonic = None
+            self._session_pre_balance = None
             summary = {
                 "schema_version": COLAB_DRIVER_SCHEMA_VERSION,
                 "spec_id": COLAB_DRIVER_SPEC_ID,
@@ -1144,6 +1582,12 @@ class ColabWaveBDriver:
                 "execution_plan_sha256": plan_sha,
                 "backend_tuple_lock_sha256": backend_tuple_lock_sha,
                 "q4_winning_codec": q4_winning_codec,
+                "q0_scientific_ticket_issued": (
+                    stage_reports["q0"]["q0_scientific_ticket_issued"] if "q0" in stage_reports else None
+                ),
+                "allocation_attempted": allocation_attempted,
+                "allocation_ledger_file": self.allocation_ledger_path.name if allocation_attempted else None,
+                "cleanup_failure_alert": bool(release_receipt.get("cleanup_failure_alert")) if release_receipt else False,
                 "stages_completed": list(stage_reports.keys()),
                 "stage_reports": stage_reports,
                 "usage_polls": self.usage_polls,
@@ -1161,7 +1605,7 @@ class ColabWaveBDriver:
                 "completed_at_utc": _utc_now_iso(),
             }
             write_finite_json_lf_atomic(self.config.local_out_dir / "driver_summary.json", summary)
-            if provisioned and (release_receipt is None or not release_receipt.get("verified_released")):
+            if allocation_attempted and (release_receipt is None or not release_receipt.get("verified_released")):
                 if fatal_error is None:
                     raise GpuReleaseVerificationError(
                         f"Failed to verify GPU release (0.00/hr & Active assignments: 0) for {self.session_name!r}"
@@ -1244,6 +1688,12 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--colab-config", type=str, default=None)
     parser.add_argument("--exec-timeout", type=float, default=900.0)
     parser.add_argument("--max-cu-budget", type=float, default=DEFAULT_MAX_SESSION_CU)
+    parser.add_argument(
+        "--in-stage-cu-poll-interval",
+        type=float,
+        default=300.0,
+        help="Seconds between in-stage CU usage checks during live stage execution",
+    )
     parser.add_argument("--allow-q0-sign-probe-only", action="store_true")
     return parser
 
@@ -1279,6 +1729,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         colab_config_path=args.colab_config,
         exec_timeout_s=float(args.exec_timeout),
         max_cu_budget=float(args.max_cu_budget),
+        in_stage_cu_poll_interval_s=float(args.in_stage_cu_poll_interval),
         allow_q0_sign_probe_only=bool(args.allow_q0_sign_probe_only),
         dry_run=(not is_live),
     )

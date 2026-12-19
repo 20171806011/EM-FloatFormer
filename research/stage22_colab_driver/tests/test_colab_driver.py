@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import unittest
 
 from research.stage22_colab_driver import (
@@ -27,6 +28,7 @@ from research.stage22_colab_driver.colab_waveb_driver import (
     ChoiceAViolationError,
     ColabWaveBDriver,
     DriverConfig,
+    GpuReleaseVerificationError,
     ReceiptVerificationError,
     StageExecutionError,
     main as driver_main,
@@ -64,12 +66,17 @@ def _make_receipt_tar(
     backend_sha: str = SAMPLE_BT_SHA,
     winning_codec: str = "dense_signed_no_delim_155",
     q5_codec: str = "dense_signed_no_delim_155",
-    downstream_ticket_issued: bool = True,
+    downstream_ticket_issued: bool | None = True,
+    is_diagnostic_only: bool | None = None,
+    full_q0_qualification_proven: bool | None = None,
+    authorized_to_advance: bool | None = None,
+    sign_probe_sanity_passed: bool | None = None,
     include_pt: bool = False,
     blind64_status: str = BLIND64_HOLD_STATUS,
     blind64_auto_unseal_allowed: bool = False,
     peak_alloc_gib: float = 12.5,
     exec_mode_locked: str = "BATCHED_CACHED",
+    extra_fields: dict[str, object] | None = None,
 ) -> None:
     tar_path.parent.mkdir(parents=True, exist_ok=True)
     files: dict[str, bytes] = {}
@@ -98,17 +105,51 @@ def _make_receipt_tar(
             "verdict": verdict,
             "backend_tuple_sha256": backend_sha,
         }
-        if stage == "q1":
-            payload["execution_mode_locked"] = exec_mode_locked
-        elif stage == "q3":
-            payload["downstream_ticket_issued"] = downstream_ticket_issued
-        elif stage == "q4":
-            payload["winning_codec"] = winning_codec
-            payload["banned_alpha63_verified_disqualified"] = True
-        elif stage == "q5":
-            payload["codec_name"] = q5_codec
-            payload["blind64_status"] = blind64_status
-            payload["blind64_auto_unseal_allowed"] = blind64_auto_unseal_allowed
+        if stage == "q0":
+            is_diag_verdict = verdict in (
+                "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT",
+                "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT",
+            )
+            if is_diagnostic_only is not None:
+                payload["is_diagnostic_only"] = is_diagnostic_only
+            elif verdict == "PASS":
+                payload["is_diagnostic_only"] = False
+            elif is_diag_verdict:
+                payload["is_diagnostic_only"] = True
+            if full_q0_qualification_proven is not None:
+                payload["full_q0_qualification_proven"] = full_q0_qualification_proven
+            elif verdict == "PASS":
+                payload["full_q0_qualification_proven"] = True
+            elif is_diag_verdict:
+                payload["full_q0_qualification_proven"] = False
+            if downstream_ticket_issued is not None:
+                payload["downstream_ticket_issued"] = (
+                    False if (is_diag_verdict and downstream_ticket_issued is True) else downstream_ticket_issued
+                )
+            if authorized_to_advance is not None:
+                payload["authorized_to_advance"] = authorized_to_advance
+            elif verdict == "PASS":
+                payload["authorized_to_advance"] = True
+            if sign_probe_sanity_passed is not None:
+                payload["sign_probe_sanity"] = {"passed": sign_probe_sanity_passed}
+        else:
+            if is_diagnostic_only is not None:
+                payload["is_diagnostic_only"] = is_diagnostic_only
+            if authorized_to_advance is not None:
+                payload["authorized_to_advance"] = authorized_to_advance
+            if stage == "q1":
+                payload["execution_mode_locked"] = exec_mode_locked
+            elif stage == "q3" and downstream_ticket_issued is not None:
+                payload["downstream_ticket_issued"] = downstream_ticket_issued
+            elif stage == "q4":
+                payload["winning_codec"] = winning_codec
+                payload["banned_alpha63_verified_disqualified"] = True
+            elif stage == "q5":
+                payload["codec_name"] = q5_codec
+                payload["blind64_status"] = blind64_status
+                payload["blind64_auto_unseal_allowed"] = blind64_auto_unseal_allowed
+        if extra_fields:
+            payload.update(extra_fields)
         files[f"{stage}/{stage}_receipt.json"] = (
             json.dumps(payload, indent=2, sort_keys=True) + "\n"
         ).encode("utf-8")
@@ -574,15 +615,28 @@ class TestColabWaveBDriver(unittest.TestCase):
             with self.assertRaises(ReceiptVerificationError):
                 safe_extract_receipt_tar(trav_tar, td_p / "ext_trav")
 
-            # 3. Reject mock receipt, passed=False, alpha63 winner, backend mismatch, Q0 sign-probe-only default
+            # 3. Reject mock receipt, passed=False, alpha63 winner, backend mismatch, Q0 diagnostic/unqualified cases, and q1..q5 non-advancing receipts
             cases = [
                 ("q1", {"is_mock": True}, {}),
+                ("q1", {"authorized_to_advance": False}, {}),
+                ("q1", {"is_diagnostic_only": True}, {}),
                 ("q2", {"passed": False}, {}),
                 ("q2", {"backend_sha": "b" * 64}, {"expected_backend_tuple_sha256": SAMPLE_BT_SHA}),
+                ("q2", {"authorized_to_advance": False}, {"allow_q0_sign_probe_only": True}),
                 ("q3", {"downstream_ticket_issued": False}, {}),
+                ("q3", {"is_diagnostic_only": True}, {"allow_q0_sign_probe_only": True}),
                 ("q4", {"winning_codec": "alpha63"}, {}),
+                ("q4", {"authorized_to_advance": False}, {}),
                 ("q5", {"q5_codec": "base352"}, {"expected_winning_codec": "dense_signed_no_delim_155"}),
+                ("q5", {"is_diagnostic_only": True}, {}),
                 ("q0", {"verdict": "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT"}, {}),
+                ("q0", {"verdict": "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT"}, {}),
+                ("q0", {"is_diagnostic_only": True}, {}),
+                ("q0", {"full_q0_qualification_proven": False}, {}),
+                ("q0", {"downstream_ticket_issued": False}, {}),
+                ("q0", {"authorized_to_advance": False}, {}),
+                ("q0", {"verdict": "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT", "sign_probe_sanity_passed": False}, {"allow_q0_sign_probe_only": True}),
+                ("q0", {"verdict": "FAIL_SIGN_PROBE_DIAGNOSTIC"}, {"allow_q0_sign_probe_only": True}),
             ]
             for idx, (st, tar_kw, ver_kw) in enumerate(cases):
                 tp = td_p / f"case_{idx}.tar.gz"
@@ -592,19 +646,29 @@ class TestColabWaveBDriver(unittest.TestCase):
                 with self.assertRaises(ReceiptVerificationError, msg=f"case {idx} ({st}) did not fail"):
                     verify_stage_receipt(st, ed, expected_commit_sha=SAMPLE_SHA, **ver_kw)
 
-            # 4. Explicitly allowed Q0 sign-probe-only marks diagnostic_only=True
-            q0_tp = td_p / "q0_diag.tar.gz"
-            q0_ed = td_p / "ext_q0_diag"
-            _make_receipt_tar(q0_tp, "q0", verdict="PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT")
-            safe_extract_receipt_tar(q0_tp, q0_ed)
-            ver_ok = verify_stage_receipt(
-                "q0",
-                q0_ed,
-                expected_commit_sha=SAMPLE_SHA,
-                allow_q0_sign_probe_only=True,
-            )
-            self.assertTrue(ver_ok["passed"])
-            self.assertTrue(ver_ok["diagnostic_only"])
+            # 4. Explicitly allowed Q0 sign-probe-only marks diagnostic_only=True, no scientific ticket
+            for idx, diag_verdict in enumerate(
+                ("PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT", "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT")
+            ):
+                q0_tp = td_p / f"q0_diag_{idx}.tar.gz"
+                q0_ed = td_p / f"ext_q0_diag_{idx}"
+                _make_receipt_tar(q0_tp, "q0", verdict=diag_verdict, sign_probe_sanity_passed=True)
+                safe_extract_receipt_tar(q0_tp, q0_ed)
+                ver_ok = verify_stage_receipt(
+                    "q0",
+                    q0_ed,
+                    expected_commit_sha=SAMPLE_SHA,
+                    allow_q0_sign_probe_only=True,
+                )
+                self.assertTrue(ver_ok["passed"])
+                self.assertTrue(ver_ok["diagnostic_ok"])
+                self.assertTrue(ver_ok["diagnostic_only"])
+                self.assertFalse(ver_ok["q0_scientific_ticket_issued"])
+                self.assertTrue(ver_ok["authorized_to_advance"])
+                self.assertEqual(
+                    ver_ok["advancement_mode"],
+                    "EXPLICIT_DIAGNOSTIC_OPT_IN_NO_Q0_SCIENTIFIC_TICKET",
+                )
 
     def test_usage_parser_and_cu_budget_guard_stops_gpu(self) -> None:
         good = parse_colab_usage_output(USAGE_RELEASED_FMT.format(bal=2428.76))
@@ -715,6 +779,365 @@ class TestColabWaveBDriver(unittest.TestCase):
             self.assertNotIn(b"\r", raw, f"CR found in {path}")
             text = raw.decode("utf-8")
             self.assertEqual(text.count(double_bs), 0, f"Literal double backslash in {path}")
+
+    def test_counterexample_provision_timeout_remote_created_still_stops_and_verifies(self) -> None:
+        calls: list[list[str]] = []
+        remote_created = False
+        stopped = False
+        ledger_during_new: dict[str, object] = {}
+
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "live_prov_timeout"
+
+            def fake_run(argv: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+                nonlocal remote_created, stopped, ledger_during_new
+                calls.append(list(argv))
+                sub = argv[3]
+                if sub == "usage":
+                    active = remote_created and not stopped
+                    txt = USAGE_ACTIVE_FMT.format(bal=2410.0) if active else USAGE_RELEASED_FMT.format(bal=2410.0)
+                    return _completed(argv, 0, txt)
+                if sub == "new":
+                    ledger_during_new = read_json_strict(out_dir / "allocation_attempt_ledger.json")
+                    remote_created = True
+                    raise subprocess.TimeoutExpired(argv, float(kwargs.get("timeout", 300.0)))
+                if sub == "stop":
+                    stopped = True
+                    return _completed(argv, 0, "Stopped session")
+                raise AssertionError(f"Unexpected colab argv after provision timeout: {argv}")
+
+            cfg = DriverConfig(
+                local_out_dir=out_dir,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-prov-to",
+                dry_run=False,
+                stop_retry_sleep_s=0.0,
+            )
+            drv = ColabWaveBDriver(cfg, command_runner=fake_run, sleep_fn=lambda _s: None)
+            with self.assertRaises(subprocess.TimeoutExpired):
+                drv.run()
+
+            self.assertTrue(ledger_during_new.get("allocation_attempted"))
+            self.assertEqual(ledger_during_new.get("status"), "ALLOCATION_IN_FLIGHT")
+            self.assertEqual(ledger_during_new.get("session_name"), "waveb-l4-prov-to")
+            self.assertEqual(ledger_during_new.get("gpu_variant"), "L4")
+            self.assertEqual(ledger_during_new.get("commit_sha"), SAMPLE_SHA)
+            self.assertTrue(str(ledger_during_new.get("attempt_started_utc", "")).endswith("Z"))
+
+            self.assertTrue(stopped)
+            stop_cmds = [c for c in calls if c[3] == "stop" and c[4:6] == ["-s", "waveb-l4-prov-to"]]
+            self.assertEqual(len(stop_cmds), 1)
+            exec_cmds = [c for c in calls if c[3] == "exec"]
+            self.assertEqual(len(exec_cmds), 0)
+            usage_after_stop = [c for c in calls[calls.index(stop_cmds[0]) + 1 :] if c[3] == "usage"]
+            self.assertGreaterEqual(len(usage_after_stop), 1)
+
+            rel = read_json_strict(out_dir / "gpu_release_receipt.json")
+            self.assertTrue(rel["stop_invoked"])
+            self.assertTrue(rel["verified_released"])
+            self.assertFalse(rel["cleanup_failure_alert"])
+            ledger_final = read_json_strict(out_dir / "allocation_attempt_ledger.json")
+            self.assertEqual(ledger_final["status"], "RELEASED_VERIFIED")
+            self.assertFalse((out_dir / "CLEANUP_FAILURE_ALERT.json").exists())
+
+    def test_counterexample_cleanup_failure_emits_alert_and_raises(self) -> None:
+        for case_name, usage_after_stop in (
+            ("active_still_1", USAGE_ACTIVE_FMT.format(bal=2405.0)),
+            ("stop_rc_nonzero_even_zero_usage", USAGE_RELEASED_FMT.format(bal=2405.0)),
+        ):
+            with self.subTest(case=case_name), tempfile.TemporaryDirectory() as td:
+                out_dir = Path(td) / f"live_cleanup_{case_name}"
+                stop_calls = 0
+
+                def fake_run(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+                    nonlocal stop_calls
+                    sub = argv[3]
+                    if sub == "usage":
+                        txt = usage_after_stop if stop_calls > 0 else USAGE_ACTIVE_FMT.format(bal=2405.0)
+                        return _completed(argv, 0, txt)
+                    if sub == "new":
+                        return _completed(argv, 0, "provisioned")
+                    if sub == "stop":
+                        stop_calls += 1
+                        return _completed(argv, 1, "", "HTTP 503 stop failed")
+                    if sub == "exec":
+                        return _completed(argv, 0, "ok\n")
+                    if sub == "download":
+                        _make_receipt_tar(Path(argv[7]), Path(argv[6]).parent.name)
+                        return _completed(argv, 0, "ok")
+                    raise AssertionError(f"Unexpected argv: {argv}")
+
+                cfg = DriverConfig(
+                    local_out_dir=out_dir,
+                    commit_sha=SAMPLE_SHA,
+                    session_name="waveb-l4-cleanup-fail",
+                    stages=("q0",),
+                    dry_run=False,
+                    max_stop_retries=2,
+                    stop_retry_sleep_s=0.0,
+                )
+                drv = ColabWaveBDriver(cfg, command_runner=fake_run, sleep_fn=lambda _s: None)
+                err_buf = io.StringIO()
+                with contextlib.redirect_stderr(err_buf):
+                    with self.assertRaises(GpuReleaseVerificationError):
+                        drv.run()
+
+                self.assertEqual(stop_calls, 2)
+                self.assertIn("CLEANUP_FAILURE_ALERT", err_buf.getvalue())
+                alert = read_json_strict(out_dir / "CLEANUP_FAILURE_ALERT.json")
+                self.assertEqual(alert["severity"], "CRITICAL")
+                self.assertTrue(alert["cleanup_failure_alert"])
+                self.assertFalse(alert["verified_released"])
+                self.assertFalse(alert["stop_succeeded"])
+                rel = read_json_strict(out_dir / "gpu_release_receipt.json")
+                self.assertFalse(rel["verified_released"])
+                self.assertTrue(rel["cleanup_failure_alert"])
+                ledger = read_json_strict(out_dir / "allocation_attempt_ledger.json")
+                self.assertEqual(ledger["status"], "RELEASE_FAILED_ALERT")
+                summary = read_json_strict(out_dir / "driver_summary.json")
+                self.assertFalse(summary["passed"])
+                self.assertTrue(summary["cleanup_failure_alert"])
+                self.assertTrue(any(ev["event"] == "CLEANUP_FAILURE_ALERT" for ev in summary["events"]))
+
+    def test_counterexample_q0_diagnostic_only_new_enum_blocked_before_q1(self) -> None:
+        exec_stages: list[str] = []
+        stopped = False
+
+        def fake_run(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+            nonlocal stopped
+            sub = argv[3]
+            if sub == "usage":
+                return _completed(
+                    argv,
+                    0,
+                    USAGE_RELEASED_FMT.format(bal=2420.0) if stopped else USAGE_ACTIVE_FMT.format(bal=2420.0),
+                )
+            if sub == "new":
+                return _completed(argv, 0, "ok")
+            if sub == "stop":
+                stopped = True
+                return _completed(argv, 0, "stopped")
+            if sub == "exec":
+                st = _stage_from_script_path(argv[argv.index("-f") + 1])
+                exec_stages.append(st)
+                if st in ("q1", "q2", "q3", "q4", "q5"):
+                    raise AssertionError(f"Expensive stage {st} MUST NOT run after diagnostic-only Q0")
+                return _completed(argv, 0, "ok\n")
+            if sub == "download":
+                remote_p, local_p = argv[6], Path(argv[7])
+                st = Path(remote_p).parent.name
+                if st == "q0":
+                    _make_receipt_tar(
+                        local_p,
+                        "q0",
+                        passed=True,
+                        is_mock=False,
+                        verdict="DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT",
+                        is_diagnostic_only=True,
+                        full_q0_qualification_proven=False,
+                        downstream_ticket_issued=False,
+                        sign_probe_sanity_passed=True,
+                    )
+                else:
+                    _make_receipt_tar(local_p, st)
+                return _completed(argv, 0, "downloaded")
+            raise AssertionError(f"Unexpected argv: {argv}")
+
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "live_q0_diag_block"
+            cfg = DriverConfig(
+                local_out_dir=out_dir,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-q0-diag",
+                dry_run=False,
+                stop_retry_sleep_s=0.0,
+            )
+            drv = ColabWaveBDriver(cfg, command_runner=fake_run, sleep_fn=lambda _s: None)
+            with self.assertRaises(ReceiptVerificationError) as ctx:
+                drv.run()
+
+            self.assertIn("diagnostic_ok=True", str(ctx.exception))
+            self.assertIn("authorized_to_advance=False", str(ctx.exception))
+            self.assertEqual(exec_stages, ["bootstrap", "q0"])
+            self.assertTrue(stopped)
+            rel = read_json_strict(out_dir / "gpu_release_receipt.json")
+            self.assertTrue(rel["verified_released"])
+            summary = read_json_strict(out_dir / "driver_summary.json")
+            self.assertFalse(summary["passed"])
+            self.assertEqual(summary["stages_completed"], ["bootstrap"])
+
+    def test_counterexample_in_stage_cu_budget_cutoff_aborts_and_stops(self) -> None:
+        # Case A: CU-capped exec timeout immediately raises CUBudgetExceededError (no probe retry, no q1..q5).
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "cu_cap_timeout"
+            exec_stages: list[str] = []
+            seen_timeouts: list[float] = []
+            stopped = False
+
+            def fake_run_cap(argv: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
+                nonlocal stopped
+                sub = argv[3]
+                if sub == "usage":
+                    return _completed(
+                        argv,
+                        0,
+                        USAGE_RELEASED_FMT.format(bal=100.0) if stopped else USAGE_ACTIVE_FMT.format(bal=100.0),
+                    )
+                if sub == "new":
+                    return _completed(argv, 0, "ok")
+                if sub == "stop":
+                    stopped = True
+                    return _completed(argv, 0, "stopped")
+                if sub == "exec":
+                    st = _stage_from_script_path(argv[argv.index("-f") + 1])
+                    exec_stages.append(st)
+                    to_val = float(kwargs["timeout"])
+                    seen_timeouts.append(to_val)
+                    if st in ("q1", "q2", "q3", "q4", "q5"):
+                        raise AssertionError(f"Stage {st} must never launch after CU cutoff")
+                    raise subprocess.TimeoutExpired(argv, to_val)
+                raise AssertionError(f"Unexpected argv: {argv}")
+
+            cfg = DriverConfig(
+                local_out_dir=out_dir,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-cu-cap",
+                stages=("q0", "q1", "q2", "q3", "q4", "q5"),
+                max_cu_budget=0.005,
+                cu_per_hour=2.73,
+                stage_process_timeout_s=14400.0,
+                hard_cu_enforcement=True,
+                dry_run=False,
+                stop_retry_sleep_s=0.0,
+            )
+            drv = ColabWaveBDriver(cfg, command_runner=fake_run_cap, sleep_fn=lambda _s: None)
+            with self.assertRaises(CUBudgetExceededError):
+                drv.run()
+
+            expected_cap_s = (0.005 / 2.73) * 3600.0
+            self.assertEqual(exec_stages, ["q0"])
+            self.assertLessEqual(seen_timeouts[0], expected_cap_s + 1e-6)
+            self.assertTrue(stopped)
+            self.assertTrue(read_json_strict(out_dir / "gpu_release_receipt.json")["verified_released"])
+            self.assertIn(f"{expected_cap_s:.3f}"[:4], (out_dir / "scripts" / "stage_q0.py").read_text(encoding="utf-8"))
+
+        # Case B: In-stage watcher thread polls usage mid-exec and aborts before q1..q5.
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "cu_watcher"
+            exec_stages = []
+            stopped = False
+            bal = 100.0
+            usage_mid_count = 0
+
+            def fake_run_watch(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+                nonlocal stopped, bal, usage_mid_count
+                sub = argv[3]
+                if sub == "usage":
+                    if exec_stages == ["q0"]:
+                        usage_mid_count += 1
+                        bal = 90.0
+                    return _completed(
+                        argv,
+                        0,
+                        USAGE_RELEASED_FMT.format(bal=bal) if stopped else USAGE_ACTIVE_FMT.format(bal=bal),
+                    )
+                if sub == "new":
+                    return _completed(argv, 0, "ok")
+                if sub == "stop":
+                    stopped = True
+                    return _completed(argv, 0, "stopped")
+                if sub == "exec":
+                    st = _stage_from_script_path(argv[argv.index("-f") + 1])
+                    exec_stages.append(st)
+                    if st == "q0":
+                        time.sleep(0.12)
+                        return _completed(argv, 0, "ok\n")
+                    raise AssertionError(f"Stage {st} must never launch after watcher CU cutoff")
+                raise AssertionError(f"Unexpected argv: {argv}")
+
+            cfg = DriverConfig(
+                local_out_dir=out_dir,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-cu-watch",
+                stages=("q0", "q1", "q2", "q3", "q4", "q5"),
+                max_cu_budget=5.0,
+                in_stage_cu_poll_interval_s=0.02,
+                hard_cu_enforcement=True,
+                dry_run=False,
+                stop_retry_sleep_s=0.0,
+            )
+            drv = ColabWaveBDriver(cfg, command_runner=fake_run_watch, sleep_fn=lambda _s: None)
+            with self.assertRaises(CUBudgetExceededError):
+                drv.run()
+
+            self.assertGreaterEqual(usage_mid_count, 1)
+            self.assertEqual(exec_stages, ["q0"])
+            self.assertTrue(stopped)
+            self.assertTrue(read_json_strict(out_dir / "gpu_release_receipt.json")["verified_released"])
+
+        # Case C: In-flight poll loop checks CU budget on every iteration and aborts before rerun/q1..q5.
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "cu_inflight"
+            exec_stages = []
+            stopped = False
+            bal = 100.0
+
+            def fake_run_inflight(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+                nonlocal stopped, bal
+                sub = argv[3]
+                if sub == "usage":
+                    return _completed(
+                        argv,
+                        0,
+                        USAGE_RELEASED_FMT.format(bal=bal) if stopped else USAGE_ACTIVE_FMT.format(bal=bal),
+                    )
+                if sub == "new":
+                    return _completed(argv, 0, "ok")
+                if sub == "stop":
+                    stopped = True
+                    return _completed(argv, 0, "stopped")
+                if sub == "exec":
+                    st = _stage_from_script_path(argv[argv.index("-f") + 1])
+                    exec_stages.append(st)
+                    if st == "q0":
+                        raise ConnectionResetError("WebSocket 1006 reset")
+                    if st == "probe_q0":
+                        bal = 92.0
+                        probe_payload = {
+                            "ok": True,
+                            "stage": "q0",
+                            "rc_exists": False,
+                            "rc_value": None,
+                            "pid_alive": True,
+                            "tar_exists": False,
+                        }
+                        return _completed(
+                            argv,
+                            0,
+                            f"{PROBE_BEGIN_MARKER}\n{json.dumps(probe_payload)}\n{PROBE_END_MARKER}\n",
+                        )
+                    raise AssertionError(f"Stage {st} must never launch after inflight CU cutoff")
+                raise AssertionError(f"Unexpected argv: {argv}")
+
+            cfg = DriverConfig(
+                local_out_dir=out_dir,
+                commit_sha=SAMPLE_SHA,
+                session_name="waveb-l4-cu-inflight",
+                stages=("q0", "q1", "q2", "q3", "q4", "q5"),
+                max_cu_budget=5.0,
+                hard_cu_enforcement=True,
+                probe_base_backoff_s=0.0,
+                inflight_poll_sleep_s=0.0,
+                dry_run=False,
+                stop_retry_sleep_s=0.0,
+            )
+            drv = ColabWaveBDriver(cfg, command_runner=fake_run_inflight, sleep_fn=lambda _s: None)
+            with self.assertRaises(CUBudgetExceededError):
+                drv.run()
+
+            self.assertEqual(exec_stages, ["q0", "probe_q0"])
+            self.assertTrue(stopped)
+            self.assertTrue(read_json_strict(out_dir / "gpu_release_receipt.json")["verified_released"])
 
 
 if __name__ == "__main__":
