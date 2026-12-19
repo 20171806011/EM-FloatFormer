@@ -25,6 +25,10 @@ import sys
 from pathlib import Path
 
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+os.environ.setdefault("TRITON_F32_DEFAULT", "ieee")
+os.environ.setdefault("EMFF_QWEN35_GDN_BACKEND", "torch_ref")
+if os.environ.get("EMFF_QWEN35_GDN_BACKEND", "torch_ref").strip().lower() != "fla" and "fla" not in sys.modules:
+    sys.modules["fla"] = None  # type: ignore[assignment]
 if __package__ in (None, ""):
     _repo_root = str(Path(__file__).resolve().parents[2])
     if _repo_root not in sys.path:
@@ -1671,8 +1675,8 @@ def run_stage_q0(
     q0_dir = out_dir / "q0"
     q0_dir.mkdir(parents=True, exist_ok=True)
 
-    bundle = load_s20_host_bundle(device=device, dtype_str=dtype_str, mock=mock)
     bt = lock_backend_tuple(device)
+    bundle = load_s20_host_bundle(device=device, dtype_str=dtype_str, mock=mock)
     ref_bypass = verify_deceptive_text_native_bypass_s20(bundle.model, bundle.tokenizer, device=bundle.device)
     frozen_before = _base_frozen_weights_sha256_v2(bundle.model)
     lora_aud = inject_s22a_v2_lora(bundle.model, init_seed=22100, p0_act_active_q_only=True, isolate_q_gate=True)

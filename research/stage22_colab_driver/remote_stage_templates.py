@@ -478,11 +478,20 @@ def main() -> int:
         if actual_sha != CFG["commit_sha"]:
             raise RuntimeError(f"HEAD commit mismatch: got {actual_sha}, expected {CFG['commit_sha']}")
 
-        # 2. Install flash-linear-attention and attempt binary-only causal-conv1d.
+        # 2. Enforce exact IEEE FP32 PyTorch GDN reference by default (fla#1598 bypass)
+        #    and attempt binary-only causal-conv1d.
         pip_cmd = [sys.executable, "-m", "pip", "install", "--no-cache-dir"]
-        fla_install_rc = _run_cmd([*pip_cmd, "flash-linear-attention"], check=False, timeout=600).returncode
-        if fla_install_rc != 0:
-            raise RuntimeError(f"Failed to install flash-linear-attention (rc={fla_install_rc})")
+        gdn_backend_req = os.environ.get("EMFF_QWEN35_GDN_BACKEND", "torch_ref").strip().lower()
+        if gdn_backend_req == "fla":
+            fla_install_rc = _run_cmd([*pip_cmd, "flash-linear-attention"], check=False, timeout=600).returncode
+            if fla_install_rc != 0:
+                raise RuntimeError(f"Failed to install flash-linear-attention (rc={fla_install_rc})")
+            gdn_backend_policy = "FLA_OPT_IN"
+        else:
+            _log("Skipping flash-linear-attention (fla#1598 BF16 early-layer grad corruption on Qwen3.5-4B); using exact IEEE FP32 torch_chunk_gated_delta_rule")
+            if _pkg_version("flash-linear-attention") is not None:
+                _run_cmd([sys.executable, "-m", "pip", "uninstall", "-y", "flash-linear-attention"], check=False, timeout=180)
+            gdn_backend_policy = "TORCH_REF_FP32_ACC_BYPASS_FLA_ISSUE_1598"
 
         conv1d_proc = _run_cmd([*pip_cmd, "--only-binary=:all:", "causal-conv1d"], check=False, timeout=300)
         causal_conv1d_binary_status = "INSTALLED_BINARY" if conv1d_proc.returncode == 0 else "BINARY_WHEEL_UNAVAILABLE"
@@ -551,6 +560,7 @@ def main() -> int:
                 "qwen35_arch_available": bool(arch_info.get("qwen35_arch_available")),
                 "huggingface_hub_version": _pkg_version("huggingface_hub"),
                 "flash_linear_attention_version": _pkg_version("flash-linear-attention"),
+                "gdn_backend_policy": gdn_backend_policy,
                 "causal_conv1d_version": _pkg_version("causal-conv1d"),
                 "causal_conv1d_binary_status": causal_conv1d_binary_status,
                 "numpy_version": _pkg_version("numpy"),
@@ -682,6 +692,11 @@ import runpy
 import sys
 import time
 import traceback
+
+os.environ.setdefault("TRITON_F32_DEFAULT", "ieee")
+os.environ.setdefault("EMFF_QWEN35_GDN_BACKEND", "torch_ref")
+if os.environ.get("EMFF_QWEN35_GDN_BACKEND", "torch_ref").strip().lower() != "fla":
+    sys.modules["fla"] = None
 
 import torch
 

@@ -27,8 +27,11 @@ import contextlib
 from dataclasses import dataclass
 import hashlib
 import importlib.metadata
+import inspect
 import json
 import math
+import os
+import sys
 from typing import Any, Callable, Iterator, Literal, Sequence
 
 import torch
@@ -156,8 +159,41 @@ def compute_abi_sha256(backend: BackendTuple, *, dtype: str | None = None) -> st
     return backend.compute_abi_sha256(dtype=dtype)
 
 
+def enforce_qwen35_torch_ref_gdn() -> dict[str, Any]:
+    """Enforce exact IEEE FP32 PyTorch GDN reference on Qwen3.5 (workaround for fla#1598).
+
+    On real Qwen/Qwen3.5-4B in BF16, `fla`'s Triton `chunk_gated_delta_rule` corrupts early-layer
+    gradients (Layer 3 cos~0.47, rel_l2~1.21) while `transformers`' pure-PyTorch reference
+    `torch_chunk_gated_delta_rule` executes UT solve & chunk recurrence in exact FP32 (`allow_tf32=False`).
+    Set `EMFF_QWEN35_GDN_BACKEND=fla` explicitly only for diagnostic A/B comparisons.
+    """
+    os.environ.setdefault("TRITON_F32_DEFAULT", "ieee")
+    requested = os.environ.get("EMFF_QWEN35_GDN_BACKEND", "torch_ref").strip().lower()
+    use_fla = requested == "fla"
+    unwrapped: list[str] = []
+    if not use_fla:
+        if "fla" not in sys.modules:
+            sys.modules["fla"] = None  # type: ignore[assignment]
+        mod = sys.modules.get("transformers.models.qwen3_5.modeling_qwen3_5")
+        if mod is not None:
+            for fn_name in ("torch_chunk_gated_delta_rule", "torch_recurrent_gated_delta_rule"):
+                fn = getattr(mod, fn_name, None)
+                if callable(fn):
+                    raw_fn = inspect.unwrap(fn)
+                    if raw_fn is not fn:
+                        setattr(mod, fn_name, raw_fn)
+                        unwrapped.append(fn_name)
+    return {
+        "gdn_backend": "fla" if use_fla else "torch_ref_fp32_acc",
+        "triton_f32_default": os.environ.get("TRITON_F32_DEFAULT"),
+        "fla_import_blocked": (not use_fla) and (sys.modules.get("fla") is None),
+        "unwrapped_funcs": unwrapped,
+    }
+
+
 def lock_backend_tuple(device: torch.device | str | None = None) -> BackendTuple:
     """Lock `TF32=False` and return exact `(torch, cuda, triton, fla, causal_conv1d, gpu_name, sm_arch)`."""
+    gdn_info = enforce_qwen35_torch_ref_gdn()
     if device is None:
         dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     else:
@@ -178,7 +214,15 @@ def lock_backend_tuple(device: torch.device | str | None = None) -> BackendTuple
     torch_ver = str(torch.__version__)
     cuda_ver = str(torch.version.cuda) if getattr(torch.version, "cuda", None) is not None else None
     triton_ver = _safe_pkg_version(("triton",))
-    fla_ver = _safe_pkg_version(("flash-linear-attention", "fla"))
+    raw_fla_ver = _safe_pkg_version(("flash-linear-attention", "fla"))
+    if gdn_info["gdn_backend"] == "torch_ref_fp32_acc":
+        fla_ver: str | None = (
+            f"torch_ref_fp32_acc(fla_disabled:{raw_fla_ver})"
+            if raw_fla_ver is not None
+            else "torch_ref_fp32_acc"
+        )
+    else:
+        fla_ver = raw_fla_ver
     conv1d_ver = _safe_pkg_version(("causal-conv1d", "causal_conv1d"))
 
     if dev.type == "cuda" and torch.cuda.is_available():
