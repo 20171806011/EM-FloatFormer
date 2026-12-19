@@ -13,15 +13,24 @@ import torch
 torch.set_num_threads(1)
 
 from research.stage22_codecs_v2 import S22V2_DISQUALIFICATION_TAG_ALPHA63
+from research.stage22_codecs_v2.codecs_signed_s22r2 import MockQwen35CodecTokenizer
 from research.stage22_host_1a_v2 import S22A_V2_DOMAIN_PREFIX, S22A_V2_SPEC_ID
 from research.stage22_host_1a_v2.train_eval_s22a_v2 import hash_lora_snapshot
 from research.stage22_l4_engine.l4_accel_primitives import lock_backend_tuple
+from research.stage22_phys_1b_v2 import (
+    COPRIMARY_FRONTENDS_V2,
+    DEPLOYABLE_FRONTENDS_V2,
+    STAGE22_1B_V2_Q4_CALIB_SPLIT,
+    STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
+)
+from research.stage22_phys_1b_v2.panels_1bt_hol import ALL_PANELS_1BT_V2
 from research.stage22_waveb_glue import (
     Q3_AD0R_SEEDS,
     Q4_BANNED_CODEC_ALIASES,
     Q5_BLIND64_STATUS,
     Q5_DELTA_MIN_DEGRADED,
     Q5_DELTA_NI_PUB128,
+    Q5_EXPECTED_CONTROL_MODES,
     WAVEB_GLUE_SCHEMA_VERSION,
     WAVEB_GLUE_SPEC_ID,
     assert_finite_json,
@@ -29,6 +38,7 @@ from research.stage22_waveb_glue import (
     write_finite_json_lf,
 )
 from research.stage22_waveb_glue.waveb_q0_q5_pipeline import (
+    _extract_tokenizer_binding_metadata,
     check_ruling_h6_flag_mapping,
     evaluate_as1_strict_6_intersection,
     evaluate_dual_t_oracle_gate,
@@ -66,13 +76,21 @@ def _passing_as1_audit() -> dict:
     }
 
 
-def _write_live_ckpt(path: Path, *, stage: str, source_sha: str | None = None, val: float = 0.25) -> str:
+def _write_live_ckpt(
+    path: Path,
+    *,
+    stage: str,
+    source_sha: str | None = None,
+    val: float = 0.25,
+    codec_name: str = "dense_signed_no_delim_155",
+) -> str:
     lora_state = {"layers.0.q_proj.lora_A": torch.full((2, 2), float(val), dtype=torch.float32)}
     sha = hash_lora_snapshot(lora_state)
     payload = {
         "spec_id": S22A_V2_SPEC_ID,
         "domain_prefix": S22A_V2_DOMAIN_PREFIX,
         "stage": stage,
+        "codec_name": codec_name,
         "step": 4,
         "total_steps": 4,
         "is_mock": False,
@@ -86,6 +104,21 @@ def _write_live_ckpt(path: Path, *, stage: str, source_sha: str | None = None, v
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(payload, path)
     return sha
+
+
+def _make_fake_live_tokenizer(*, tok_sha: str = "tok_sha_test", eos_id: int = 248046):
+    tok = MockQwen35CodecTokenizer()
+    tok.eos_token_id = int(eos_id)  # type: ignore[attr-defined]
+    meta = {
+        "available": True,
+        "is_real_qwen_tokenizer": True,
+        "repo_id": "Qwen/Qwen3.5-4B",
+        "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "tokenizer_json_sha256": tok_sha,
+        "vocab_size": int(tok.get_vocab_size()),
+        "eos_token_id": int(eos_id),
+    }
+    return tok, meta
 
 
 def _write_valid_live_q1(out_dir: Path, bt: dict, bt_sha: str) -> None:
@@ -125,34 +158,84 @@ def _write_valid_live_q4(
     winning_ckpt_relpath: str,
     a_s1_sha: str,
     a_s2_sha: str,
-) -> None:
-    write_finite_json_lf(
-        out_dir / "q4" / "q4_receipt.json",
-        {
-            "schema_version": WAVEB_GLUE_SCHEMA_VERSION,
-            "spec_id": WAVEB_GLUE_SPEC_ID,
-            "stage": "q4",
-            "is_mock": False,
-            "backend_tuple": bt,
-            "backend_tuple_sha256": bt_sha,
+    tok_meta: dict | None = None,
+    tok_obj: object | None = None,
+    q4_calib_split: str = STAGE22_1B_V2_Q4_CALIB_SPLIT,
+    q4_calib_n_roots: int = 16,
+) -> dict:
+    if tok_obj is None or tok_meta is None:
+        tok_obj, tok_meta = _make_fake_live_tokenizer()
+    tok_bind = _extract_tokenizer_binding_metadata(tok_obj, tok_meta, winning_codec)
+    payload = {
+        "schema_version": WAVEB_GLUE_SCHEMA_VERSION,
+        "spec_id": WAVEB_GLUE_SPEC_ID,
+        "stage": "q4",
+        "is_mock": False,
+        "backend_tuple": bt,
+        "backend_tuple_sha256": bt_sha,
+        "winning_codec": winning_codec,
+        "winning_ckpt_relpath": winning_ckpt_relpath,
+        "champion_selection_ticket": {
             "winning_codec": winning_codec,
             "winning_ckpt_relpath": winning_ckpt_relpath,
-            "champion_selection_ticket": {
-                "winning_codec": winning_codec,
-                "winning_ckpt_relpath": winning_ckpt_relpath,
-                "a_s1_lora_sha256": a_s1_sha,
-                "a_s2_lora_sha256": a_s2_sha,
-                "tokenizer_json_sha256": "tok_sha_test",
-                "backend_tuple_sha256": bt_sha,
-                "dual_t_oracle_passed": True,
-                "is_mock": False,
-                "downstream_ticket_issued": True,
-            },
+            "a_s1_lora_sha256": a_s1_sha,
+            "a_s2_lora_sha256": a_s2_sha,
+            "tokenizer_json_sha256": tok_bind["tokenizer_json_sha256"],
+            "tokenizer_vocab_size": tok_bind["tokenizer_vocab_size"],
+            "tokenizer_eos_token_id": tok_bind["tokenizer_eos_token_id"],
+            "codec_splice_sha256": tok_bind["codec_splice_sha256"],
+            "q4_calibration_split": q4_calib_split,
+            "q4_calibration_n_roots": int(q4_calib_n_roots),
+            "q4_calibration_panels": ["B2_NONDEG64"],
+            "q4_calibration_root_ids": [],
+            "backend_tuple_sha256": bt_sha,
+            "dual_t_oracle_passed": True,
+            "is_mock": False,
             "downstream_ticket_issued": True,
-            "verdict": "PASS",
-            "passed": True,
         },
-    )
+        "downstream_ticket_issued": True,
+        "verdict": "PASS",
+        "passed": True,
+    }
+    write_finite_json_lf(out_dir / "q4" / "q4_receipt.json", payload)
+    return payload
+
+
+def _build_complete_raw_controls(
+    *,
+    panels: tuple[str, ...],
+    ctrl_n: int,
+    k_events: int = 0,
+) -> dict:
+    out: dict = {}
+    for panel in panels:
+        by_mode: dict = {}
+        for cm in Q5_EXPECTED_CONTROL_MODES:
+            by_arm: dict = {}
+            for fn in DEPLOYABLE_FRONTENDS_V2:
+                revs = {
+                    f"{STAGE22_1B_V2_Q5_CONFIRM_SPLIT}|ctrl_r{i:06d}": {
+                        "any_event": bool(panel == panels[0] and cm == Q5_EXPECTED_CONTROL_MODES[0] and fn == "T_EM2" and i < k_events),
+                        "any_query_hit": bool(panel == panels[0] and cm == Q5_EXPECTED_CONTROL_MODES[0] and fn == "T_EM2" and i < k_events),
+                        "strict_whole_root": False,
+                        "twin_mismatch": False,
+                        "cache_mutated": False,
+                    }
+                    for i in range(ctrl_n)
+                }
+                by_arm[fn] = {
+                    "n_roots_checked": ctrl_n,
+                    "any_false_admission_or_leak_roots": (
+                        k_events if (panel == panels[0] and cm == Q5_EXPECTED_CONTROL_MODES[0] and fn == "T_EM2") else 0
+                    ),
+                    "root_events": revs,
+                    "passed": not (
+                        panel == panels[0] and cm == Q5_EXPECTED_CONTROL_MODES[0] and fn == "T_EM2" and k_events > 0
+                    ),
+                }
+            by_mode[cm] = by_arm
+        out[panel] = {"controls": by_mode, "all_controls_passed": (k_events == 0)}
+    return out
 
 
 def _fake_q5_eval_res(
@@ -161,6 +244,7 @@ def _fake_q5_eval_res(
     ctrl_n_indep: int = 128,
     ctrl_k_events: int = 0,
     controls_passed: bool = True,
+    base_split: str = STAGE22_1B_V2_Q5_CONFIRM_SPLIT,
 ) -> dict:
     deg_em2 = [True] * n_roots
     deg_b0 = [False] * n_roots
@@ -184,8 +268,23 @@ def _fake_q5_eval_res(
             "n_roots": n_roots,
         },
     }
+    eval_panels = ALL_PANELS_1BT_V2
+    clean_panels = {
+        pn: {
+            "frontends": panel_fe,
+            "root_strict_vectors": {"T_EM2": cln_em2, "T_B0_PHYS": cln_b0},
+        }
+        for pn in eval_panels
+    }
+    deg_panels = {
+        pn: {
+            "frontends": panel_fe,
+            "root_strict_vectors": {"T_EM2": deg_em2, "T_B0_PHYS": deg_b0},
+        }
+        for pn in eval_panels
+    }
     return {
-        "base_split": "s22_1bt_pub128_v1",
+        "base_split": base_split,
         "n_roots_per_panel": n_roots,
         "ctrl_n_requested": ctrl_n_indep,
         "controls_passed": controls_passed,
@@ -195,22 +294,16 @@ def _fake_q5_eval_res(
         "verdict": "PASS",
         "passed": True,
         "clean": {
-            "controls": {},
-            "panels": {
-                "B2_NONDEG64": {
-                    "frontends": panel_fe,
-                    "root_strict_vectors": {"T_EM2": cln_em2, "T_B0_PHYS": cln_b0},
-                }
-            },
+            "controls": _build_complete_raw_controls(
+                panels=eval_panels, ctrl_n=ctrl_n_indep, k_events=ctrl_k_events
+            ),
+            "panels": clean_panels,
         },
         "degraded": {
-            "controls": {},
-            "panels": {
-                "B2_NONDEG64": {
-                    "frontends": panel_fe,
-                    "root_strict_vectors": {"T_EM2": deg_em2, "T_B0_PHYS": deg_b0},
-                }
-            },
+            "controls": _build_complete_raw_controls(
+                panels=eval_panels, ctrl_n=ctrl_n_indep, k_events=0
+            ),
+            "panels": deg_panels,
         },
         "independent_control_event_summary": {
             "alpha_1s": 0.05,
@@ -224,23 +317,50 @@ def _fake_q5_eval_res(
     }
 
 
-def _fake_hol_host_eval(*, host_evaluated: bool = True) -> dict:
+def _fake_hol_host_eval(
+    *,
+    host_evaluated: bool = True,
+    full_suite_passed: bool = True,
+    full_coverage_verified: bool = True,
+    exec_mode: str = "BATCHED_CACHED",
+    q1_mode_honored: bool = True,
+    em2_ok: list[int] | None = None,
+    edge_ok: list[int] | None = None,
+    b0_ok: list[int] | None = None,
+) -> dict:
+    a_em2 = em2_ok if em2_ok is not None else [1] * 8
+    a_edge = edge_ok if edge_ok is not None else [0] * 8
+    a_b0 = b0_ok if b0_ok is not None else [0] * 8
+    b_em2 = em2_ok if em2_ok is not None else [1] * 8
+    b_edge = edge_ok if edge_ok is not None else [0] * 8
+    b_b0 = b0_ok if b0_ok is not None else [0] * 8
     return {
         "host_evaluated": host_evaluated,
+        "execution_mode_locked": exec_mode,
+        "execution_mode_executed": exec_mode,
+        "used_cached_batched_path": (exec_mode == "BATCHED_CACHED"),
+        "used_serial_no_cache_path": (exec_mode == "SERIAL_NO_CACHE"),
+        "q1_execution_mode_honored": q1_mode_honored,
+        "full_coverage_verified": full_coverage_verified,
+        "full_suite_passed": full_suite_passed,
+        "common_physical_root_ids": {
+            "subpanel_a": [f"HOL_A|r{i:06d}" for i in range(len(a_em2))],
+            "subpanel_b": [f"HOL_B|r{i:06d}" for i in range(len(b_em2))],
+        },
         "integrity_passed": True,
         "all_seals_verified": True,
         "all_parent_caches_intact": True,
         "nyquist_rejection_passed": True,
         "root_binary_vectors": {
             "subpanel_a": {
-                "em2_host_ok": [1] * 8,
-                "edge_host_ok": [0] * 8,
-                "b0_host_ok": [0] * 8,
+                "em2_host_ok": a_em2,
+                "edge_host_ok": a_edge,
+                "b0_host_ok": a_b0,
             },
             "subpanel_b": {
-                "em2_host_ok": [1] * 8,
-                "edge_host_ok": [0] * 8,
-                "b0_host_ok": [0] * 8,
+                "em2_host_ok": b_em2,
+                "edge_host_ok": b_edge,
+                "b0_host_ok": b_b0,
             },
         },
     }
@@ -472,6 +592,9 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
             self.assertIn("pos_only", q0["sign_orientation_probe_16step"]["arms"])
             self.assertEqual(q0["deceptive_text_bypass"]["max_abs_diff"], 0.0)
             self.assertTrue(q0["is_diagnostic_only"])
+            self.assertTrue(q0["diagnostic_ok"])
+            self.assertFalse(q0["authorized_to_advance"])
+            self.assertFalse(q0["production_eligible"])
             self.assertFalse(q0["full_q0_qualification_proven"])
             self.assertFalse(q0["downstream_ticket_issued"])
 
@@ -540,11 +663,23 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
             self.assertEqual(len(shas), 1)
             self.assertIn(q4["winning_codec"], {"base352", "dense_signed_no_delim_155", "arrow_colon_209"})
             self.assertNotIn(q4["winning_codec"], Q4_BANNED_CODEC_ALIASES)
+            self.assertEqual(
+                q4["champion_selection_ticket"]["q4_calibration_split"],
+                STAGE22_1B_V2_Q4_CALIB_SPLIT,
+            )
+            self.assertGreater(len(q4["champion_selection_ticket"]["q4_calibration_root_ids"]), 0)
 
             # Q5 checks
             q5 = read_json(out_dir / "q5" / "q5_receipt.json")
             self.assertEqual(q5["blind64_status"], Q5_BLIND64_STATUS)
             self.assertFalse(q5["blind64_auto_unseal_allowed"])
+            self.assertTrue(q5["q4_q5_root_disjoint_audit"]["disjoint_verified"])
+            self.assertEqual(q5["q5_scientific_scope"], "PUBLIC_CONFIRM_DISJOINT_ROOTS")
+            self.assertEqual(q5["eval_1bt_pub128_summary"]["base_split"], STAGE22_1B_V2_Q5_CONFIRM_SPLIT)
+            self.assertFalse(q5["hol_frontend_synthetic_fixtures"]["is_host_evidence"])
+            self.assertIn("hol_preregistered_ticket", q5)
+            self.assertTrue(q5["q12_outward_rounding_cert_audit"]["ok"])
+            self.assertTrue(q5["independent_control_event_audit"]["formal_control_gate_eligible"])
             self.assertTrue(q5["hol_1bt_suite_a_to_d"]["passed"])
             self.assertTrue(q5["hol_frozen_host_eval"]["host_evaluated"])
             self.assertEqual(
@@ -828,6 +963,7 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
             s1_sha = _write_live_ckpt(out_dir / "q3" / "a_s1" / "checkpoints" / "a_s1_final.pt", stage="a_s1", val=0.5)
             rel_s2 = "q4/arms/dense_signed_no_delim_155/a_s2/checkpoints/a_s2_final.pt"
             s2_sha = _write_live_ckpt(out_dir / rel_s2, stage="a_s2", source_sha=s1_sha, val=0.6)
+            tok_obj, tok_meta = _make_fake_live_tokenizer()
             _write_valid_live_q4(
                 out_dir,
                 bt,
@@ -836,9 +972,12 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
                 winning_ckpt_relpath=rel_s2,
                 a_s1_sha=s1_sha,
                 a_s2_sha=s2_sha,
+                tok_obj=tok_obj,
+                tok_meta=tok_meta,
             )
             fake_eval = _fake_q5_eval_res(n_roots=16, ctrl_n_indep=128, ctrl_k_events=1, controls_passed=True)
             with (
+                umock.patch(f"{mod}.try_load_local_qwen35_tokenizer", return_value=(tok_obj, tok_meta)),
                 umock.patch(f"{mod}.run_frozen_host_paired_eval_v2", return_value=fake_eval),
                 umock.patch(f"{mod}._load_frozen_host_for_eval", return_value=(object(), {})),
                 umock.patch(f"{mod}.evaluate_1bt_hol_on_frozen_host_v2", return_value=_fake_hol_host_eval(host_evaluated=True)),
@@ -868,6 +1007,7 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
                 s1_sha = _write_live_ckpt(out_dir / "q3" / "a_s1" / "checkpoints" / "a_s1_final.pt", stage="a_s1", val=0.7)
                 rel_s2 = "q4/arms/dense_signed_no_delim_155/a_s2/checkpoints/a_s2_final.pt"
                 s2_sha = _write_live_ckpt(out_dir / rel_s2, stage="a_s2", source_sha=s1_sha, val=0.8)
+                tok_obj, tok_meta = _make_fake_live_tokenizer()
                 _write_valid_live_q4(
                     out_dir,
                     bt,
@@ -876,9 +1016,12 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
                     winning_ckpt_relpath=rel_s2,
                     a_s1_sha=s1_sha,
                     a_s2_sha=s2_sha,
+                    tok_obj=tok_obj,
+                    tok_meta=tok_meta,
                 )
                 fake_eval = _fake_q5_eval_res(n_roots=16, ctrl_n_indep=128, ctrl_k_events=0, controls_passed=True)
                 with (
+                    umock.patch(f"{mod}.try_load_local_qwen35_tokenizer", return_value=(tok_obj, tok_meta)),
                     umock.patch(f"{mod}.run_frozen_host_paired_eval_v2", return_value=fake_eval),
                     umock.patch(f"{mod}._load_frozen_host_for_eval", return_value=(object(), {})),
                     umock.patch(f"{mod}.evaluate_1bt_hol_on_frozen_host_v2", return_value=hol_ret),
@@ -942,6 +1085,9 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
             self.assertTrue(q0["passed"])
             self.assertEqual(q0["verdict"], "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT")
             self.assertTrue(q0["is_diagnostic_only"])
+            self.assertTrue(q0["diagnostic_ok"])
+            self.assertFalse(q0["authorized_to_advance"])
+            self.assertFalse(q0["production_eligible"])
             self.assertFalse(q0["full_q0_qualification_proven"])
             self.assertFalse(q0["downstream_ticket_issued"])
 
@@ -984,7 +1130,20 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
                     "is_mock": False,
                     "backend_tuple": bt,
                     "backend_tuple_sha256": bt_sha,
-                    "a_s2_wsd512": {"d0r_weights_migrated": False},
+                    "a_d0r_3seed": {
+                        "seeds": list(Q3_AD0R_SEEDS),
+                        "seed_records": [
+                            {"seed": s, "b2_n_roots": 16, "power_68_count": 0, "null_68_count": 0}
+                            for s in Q3_AD0R_SEEDS
+                        ],
+                    },
+                    "a_s2_wsd512": {
+                        "d0r_weights_migrated": False,
+                        "t12_independent_eval": {"n_items": 16, "strict_exact": 16},
+                        "power_68_eval": {"power_68_count": 0, "panel_eval": {"B2": {"n_roots": 64}}},
+                        "null_68_eval": {"null_68_count": 0, "panel_eval": {"B2": {"n_roots": 64}}},
+                        "a_s2_gate": {"passed": True, "b2_n": 64, "t12_n": 16, "nondeg64_n": 64},
+                    },
                     "downstream_ticket_issued": True,
                     "verdict": "PASS",
                     "passed": True,
