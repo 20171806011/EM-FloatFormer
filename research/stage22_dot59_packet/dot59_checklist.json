@@ -45,16 +45,32 @@
       "valid": true
     },
     "glrt_calibration_table": {
-      "certified": false,
-      "path": null,
-      "present": false,
-      "status": "MISSING",
-      "valid": false
+      "certified": true,
+      "keys": [
+        "calibration_by_snr",
+        "cfo_safe_halfwidth_bundle",
+        "conventions",
+        "domain_prefix",
+        "gate_thresholds",
+        "regime_matrix",
+        "schema_version",
+        "simulation_config",
+        "summary_findings"
+      ],
+      "path": "research/stage22_glrt_calib/glrt_calibration_table.json",
+      "present": true,
+      "raw_status": "UNKNOWN",
+      "sha256_lf": "a3836f641c60fe25192f24f0d0fc34fe57f10ed63bafef03574311bc59a5084a",
+      "status": "CERTIFIED",
+      "valid": true
     },
     "lean_ci_url": {
-      "effective_verified_theorems": 177,
+      "effective_verified_theorems": 193,
+      "formal_map_cert_url": "https://github.com/20171806011/EM-FloatFormer/actions/runs/50444329180",
+      "formal_map_cert_verified": true,
       "provided": false,
       "status": "PENDING_CLOUD_CI_RUN",
+      "theorem_count_display": "193 (177 frozen + 16 Unwrap cert-verified)",
       "url": null,
       "valid": false
     },
@@ -177,13 +193,6 @@
   "blocker_count": 3,
   "blockers": [
     {
-      "id": "MISSING_GLRT_CALIBRATION_TABLE",
-      "message": "glrt_calibration_table.json not found in repository.",
-      "owner_slot": "Q11",
-      "remediation": "Merge Q11 glrt_calibration_table.json (or pass --glrt-calib-json).",
-      "severity": "BLOCKER"
-    },
-    {
       "id": "MISSING_OR_INVALID_LEAN_CI_URL",
       "message": "Cloud Lean CI URL status=PENDING_CLOUD_CI_RUN.",
       "owner_slot": "W04_CLOUD_CI",
@@ -196,12 +205,19 @@
       "owner_slot": "CI/Q22",
       "remediation": "Execute merged single-thread CPU unit tests and pass --unit-test-log <log>.",
       "severity": "BLOCKER"
+    },
+    {
+      "id": "DOT59_F4_WAVEB_GLUE_PENDING",
+      "message": "research/stage22_waveb_glue/waveb_q0_q5_pipeline.py has open Dot #59 defects: q0_sign_probe_counted_as_passed, q4_a_exact_proxies_10db_full_root, q1_defaults_missing_mode_to_batched, missing_live_host_6criterion_parity_wire, missing_hol_frozen_host_wire",
+      "owner_slot": "F4",
+      "remediation": "Merge F4 fail-closed waveb_q0_q5_pipeline.py fixes (Q0 sign-probe gate, Q1 strict mode lock, F3 live parity & HOL host wiring, true Q4 A-field metrics).",
+      "severity": "BLOCKER"
     }
   ],
   "checkpoint_e1_six_pack_status": [
     {
       "pack_id": "E1-1",
-      "pre_wave_b_state": "PARTIAL_Q13_PENDING",
+      "pre_wave_b_state": "READY_PREFLIGHT",
       "title": "Machine tickets, exact thresholds & 8 poison pills"
     },
     {
@@ -221,7 +237,7 @@
     },
     {
       "pack_id": "E1-5",
-      "pre_wave_b_state": "PENDING_LEAN_CI_URL",
+      "pre_wave_b_state": "READY_FOR_WAVE_B",
       "title": "Reproducible stats, verifier v3.1, PB-v2 replay & green Lean CI URL"
     },
     {
@@ -310,7 +326,7 @@
           "exists": true,
           "missing_symbols": [],
           "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
-          "sha256_lf": "28b111218bf23bed30e08b6735e53a0880710dc7f0fc9bc20ad514293b94fd5c",
+          "sha256_lf": "16b2933085fd79a7a50edaab5fe1b9ef1f052b5f59d8f32fed76d4af46d37f14",
           "verified_symbols": [
             "rslora_scaling_v2",
             "P0ActLoRALinear",
@@ -363,7 +379,7 @@
           "exists": true,
           "missing_symbols": [],
           "path": "research/stage22_parity_strict/batch_gradient_cert.py",
-          "sha256_lf": "793056709a5df6dc50db2b2c72ce72fc4853c31271d3ff71f6a7096b640d9387",
+          "sha256_lf": "ec119483cebbe578f985b636a7ca77f8831c89e7d4e5f8f57ade783e6dbd90c0",
           "verified_symbols": [
             "verify_target_and_mask_byte_identity",
             "certify_batch_vs_serial",
@@ -398,21 +414,21 @@
           "test_files": [
             "tests/test_stage22_host_1a_v2.py"
           ],
-          "test_method_count": 9
+          "test_method_count": 10
         },
         {
           "package": "research/stage22_stats_v2",
           "test_files": [
             "tests/test_stats_v2.py"
           ],
-          "test_method_count": 18
+          "test_method_count": 21
         },
         {
           "package": "research/stage22_parity_strict",
           "test_files": [
             "tests/test_parity_strict.py"
           ],
-          "test_method_count": 14
+          "test_method_count": 17
         },
         {
           "package": "research/stage22_l4_engine",
@@ -432,7 +448,7 @@
           "exists": true,
           "missing_symbols": [],
           "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
-          "sha256_lf": "28b111218bf23bed30e08b6735e53a0880710dc7f0fc9bc20ad514293b94fd5c",
+          "sha256_lf": "16b2933085fd79a7a50edaab5fe1b9ef1f052b5f59d8f32fed76d4af46d37f14",
           "verified_symbols": [
             "evaluate_a_s1_gate_v2",
             "classify_a_d0r_stop_status_v2"
@@ -467,10 +483,7 @@
         }
       ],
       "id": 3,
-      "open_subclause_gaps": [
-        "poison_pill_suite.py asserts status codes; explicit downstream launch-ticket non-issuance assertions pending Q13 merge.",
-        "Q13 ticket v2 package not yet merged into current HEAD."
-      ],
+      "open_subclause_gaps": [],
       "pending_evidence": [],
       "status": "CODE_VERIFIED",
       "summary": "Enforces strict 6-condition intersection for PASS_SIGNAL_GROUNDED (drop>=0.30, gold_logit_delta>=1.0, same_pred<0.50, PHASE>=5/8, strict>=10/40, tail16 single_ans<=0.45 plus legality/finiteness/no-leak). FORMAT_INIT_ONLY emits zero automatic downstream tickets. Isolates EMFF-S22A-SUFFIX-CANON-v1 from immutable V1/blind64. Runs all 8 poison pills (1..8) and audits whether downstream launch-ticket non-issuance is explicitly asserted (not just status text).",
@@ -480,7 +493,7 @@
           "test_files": [
             "tests/test_stage22_host_1a_v2.py"
           ],
-          "test_method_count": 9
+          "test_method_count": 10
         },
         {
           "package": "research/stage22_r2_audit",
@@ -527,7 +540,7 @@
           "exists": true,
           "missing_symbols": [],
           "path": "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py",
-          "sha256_lf": "07290d61de316b247a042312d8c3107b8fa21095ad2bcfef1a7bd60919d82b15",
+          "sha256_lf": "bdb2db92a0e87a508628b0b636ffb8654fdc20585bdb8b9252bb6aa5bed56c2f",
           "verified_symbols": [
             "keyed_128bit_cache_digest",
             "hash_frozen_model_weights_sha256",
@@ -543,7 +556,7 @@
           "exists": true,
           "missing_symbols": [],
           "path": "research/stage22_stats_v2/paired_nonzero_inference.py",
-          "sha256_lf": "8f0f949e5468b3cf8342774d7571f88122bebf2f3a80abe016a4180628554c61",
+          "sha256_lf": "19a81deaab40a5535f612726d4286b44a236dce317e824f07235ac7d2dcb7f18",
           "verified_symbols": [
             "exact_mcnemar_zero_diff",
             "tango_score_test_and_ci",
@@ -560,10 +573,8 @@
       ],
       "id": 4,
       "open_subclause_gaps": [],
-      "pending_evidence": [
-        "GLRT calibration table (glrt_calibration_table.json, Q11): MISSING"
-      ],
-      "status": "CODE_VERIFIED_PENDING_EVIDENCE",
+      "pending_evidence": [],
+      "status": "CODE_VERIFIED",
       "summary": "Locks pub128 (ctrl_n=128 -> 2.31% 1s-95% CP UB), flags the raw GLRT formula as uncalibrated until glrt_calibration_table.json (Q11) lands (complex variance convention, sub-exp tail, overlapping bins, plug-in sigma_hat, UNCERTIFIED out-of-bounds rule), documents pi/128 two-half complex wrapping (<pi/256 safe half-width vs 0.05), deprecates Q4, logs raw G0 vs post-EM2 G2 defects (alpha=0.65, lambda=0.157528), adds 1B-T-HOL A-D, Row-0 RuleHost, decoupled pre-render table_sha256, and non-zero-margin paired inference (Tango/exact unconditional/bootstrap-t/shifted sign-flip; IUT vs Holm K=2 vs Bonferroni).",
       "test_proofs": [
         {
@@ -571,14 +582,14 @@
           "test_files": [
             "tests/test_stage22_phys_1b_v2.py"
           ],
-          "test_method_count": 14
+          "test_method_count": 17
         },
         {
           "package": "research/stage22_stats_v2",
           "test_files": [
             "tests/test_stats_v2.py"
           ],
-          "test_method_count": 18
+          "test_method_count": 21
         }
       ],
       "title": "Hardened 1B-T, Calibrated GLRT, CFO Aliasing, Raw G0, HOL & Non-Zero Inference"
@@ -668,14 +679,14 @@
           "test_files": [
             "tests/test_parity_strict.py"
           ],
-          "test_method_count": 14
+          "test_method_count": 17
         },
         {
           "package": "research/stage22_stats_v2",
           "test_files": [
             "tests/test_stats_v2.py"
           ],
-          "test_method_count": 18
+          "test_method_count": 21
         }
       ],
       "title": "Retire Verbatim C6; Post-1B-T 1C-Conjugation (BD-Orth-ConstNorm, SwiGLU, confirm128)"
@@ -688,7 +699,7 @@
           "exists": true,
           "missing_symbols": [],
           "path": "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean",
-          "sha256_lf": "810a12da353e9f844851c3cfd2245e7220c1b7039bc699a1d53c611b7e4b5d89",
+          "sha256_lf": "824d3d93df87262c3ea3496c0fc8dd5d9d714936755321ae44d1c2c59c14d4e5",
           "verified_symbols": [
             "two_half_complex_alias_iff",
             "full_burst_mf_global_identifiability",
@@ -711,7 +722,7 @@
           "exists": true,
           "missing_symbols": [],
           "path": "research/stage22_phys_1b/formal/UNWRAP_THEOREM_INDEX.md",
-          "sha256_lf": "21282bdf3ca141f76b48a0b6d57cb997604e2f74e7545aaf1168ab740d2ced2a",
+          "sha256_lf": "6e1e796a1dbac8679aee0938f03a7f8582caf5ca8ca499eca104c9f1011e1d4e",
           "verified_symbols": []
         },
         {
@@ -746,10 +757,8 @@
       "open_subclause_gaps": [
         "PB-v2 committed artifact is synthetic audit (REAL_RF_VERIFIED=false); LV5-ANG-v1 coax capture remains optional."
       ],
-      "pending_evidence": [
-        "Stage22_CFO_Unwrap.lean Cloud-CI URL: PENDING_CLOUD_CI_RUN"
-      ],
-      "status": "CODE_VERIFIED_PENDING_EVIDENCE",
+      "pending_evidence": [],
+      "status": "CODE_VERIFIED",
       "summary": "Keeps Stage22_CFO_NonDeg.lean frozen and adds Stage22_CFO_Unwrap.lean with Cloud-CI workflow (zero local lean/lake/elan). Theorem count remains 177 until a verified green Cloud-CI URL lands (185 not automatic). CRT(256,255) tagged HIGH_SNR_ONLY >= 30 dB. PB-v2 fixes L1014 3-loop confound, Pluto L2, 102/102 batches, 1,024 WOR, adaptive ECE, and VoI (SER_TAIL_ONLY auto-downgrade). LV5-ANG-v1 remains CONTROLLED_CABLED_RF spec only (FRESH_SHIELDED_OTA_8_4_8_PENDING=true, ZERO_FABRICATED_JOULES=true).",
       "test_proofs": [
         {
@@ -910,7 +919,6 @@
         "E1-6 independent sign-off & one-shot scorer dry-run remain HOLD_E1."
       ],
       "pending_evidence": [
-        "E1-5 Cloud Lean CI URL pending.",
         "E1-3/E1-4 runtime receipts pending post-Wave-B Q0-Q5."
       ],
       "status": "CODE_VERIFIED_PENDING_EVIDENCE",
@@ -941,9 +949,126 @@
       "title": "Checkpoint E1 Six-Pack & Gate-Verdict Lock (blind64 Seal, Verifier v3.1, One-Shot)"
     }
   ],
-  "dot58_reply_sha256_lf": "8cf265ec5f0d8fbae3882bcfae882fc926dfca7b4a46235aed66f0af2c973363",
+  "dot58_reply_sha256_lf": null,
+  "dot59_anchor_verdict": "HOLD_WAVE_B_GPU / HOLD_E1 / HOLD_BLIND",
+  "dot59_blocker_closures": {
+    "F1": {
+      "checks": {
+        "certified_global_supremum_in_paired_diff": true,
+        "evaluate_hol_paired_root_family": true,
+        "evaluate_independent_control_events": true,
+        "exact_unconditional_p_value_certified_bnb": true,
+        "exact_unconditional_paired_diff_test": true,
+        "file_exists": true
+      },
+      "closed": true,
+      "id": "F1",
+      "missing": [],
+      "path": "research/stage22_stats_v2/paired_nonzero_inference.py",
+      "sha256_lf": "19a81deaab40a5535f612726d4286b44a236dce317e824f07235ac7d2dcb7f18",
+      "status": "CLOSED"
+    },
+    "F2": {
+      "checks": {
+        "FIXED_SINGLE_BRANCH_NOT_MULTI_BRANCH_SELECTION": true,
+        "b_given_gold_a_binary_by_view_4view": true,
+        "file_exists": true,
+        "null_68_eval": true,
+        "power_68_eval": true,
+        "t12_independent_eval": true
+      },
+      "closed": true,
+      "id": "F2",
+      "missing": [],
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "sha256_lf": "16b2933085fd79a7a50edaab5fe1b9ef1f052b5f59d8f32fed76d4af46d37f14",
+      "status": "CLOSED"
+    },
+    "F3": {
+      "checks": {
+        "certify_live_host_batch_vs_serial_6criterion": true,
+        "evaluate_1bt_hol_on_frozen_host_v2": true,
+        "hol_host_file_exists": true,
+        "independent_control_event_summary": true,
+        "parity_file_exists": true
+      },
+      "closed": true,
+      "id": "F3",
+      "missing": [],
+      "paths": [
+        "research/stage22_parity_strict/batch_gradient_cert.py",
+        "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py"
+      ],
+      "sha256_lf": {
+        "research/stage22_parity_strict/batch_gradient_cert.py": "ec119483cebbe578f985b636a7ca77f8831c89e7d4e5f8f57ade783e6dbd90c0",
+        "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py": "bdb2db92a0e87a508628b0b636ffb8654fdc20585bdb8b9252bb6aa5bed56c2f"
+      },
+      "status": "CLOSED"
+    },
+    "F4": {
+      "closed": false,
+      "id": "F4",
+      "open_defects": [
+        "q0_sign_probe_counted_as_passed",
+        "q4_a_exact_proxies_10db_full_root",
+        "q1_defaults_missing_mode_to_batched",
+        "missing_live_host_6criterion_parity_wire",
+        "missing_hol_frozen_host_wire"
+      ],
+      "path": "research/stage22_waveb_glue/waveb_q0_q5_pipeline.py",
+      "present": true,
+      "sha256_lf": "231f4098301457651ea22545c368f1baf1caea94aadec1e6b3bafc059f0b69d2",
+      "status": "PENDING_F4_MERGE"
+    },
+    "all_closed": false,
+    "lean_193": {
+      "cert_verified": true,
+      "ci_gate_status": "UPGRADED_WITH_CLOUD_CI_RECEIPT",
+      "closed": true,
+      "id": "LEAN_193",
+      "path": "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V2.json",
+      "present": true,
+      "sha256_lf": "8faac926b653bd5b6cfb0101d3e7f3deeac7b0958af443d964b24a74c8dc9af7",
+      "status": "CLOSED",
+      "theorem_count_display": "193 (177 frozen + 16 Unwrap cert-verified)",
+      "unwrap_cert_sha256": "cf1fcc2a5b113afff3093e03d9d1727c12778d07916e349356e8b38474d826df",
+      "unwrap_ci_run_id": 50444329180,
+      "unwrap_ci_url": "https://github.com/20171806011/EM-FloatFormer/actions/runs/50444329180",
+      "upgraded_193": true,
+      "verified_public_by_kind": {
+        "hardware_assumption": 0,
+        "lemma": 1,
+        "proposition": 2,
+        "theorem": 190
+      },
+      "verified_public_declarations_count": 193
+    },
+    "q13_zero_ticket": {
+      "checks": {
+        "gatekeeper_exists": true,
+        "gatekeeper_zero_ticket_fields": true,
+        "issue_downstream_launch_ticket": true,
+        "test_asserts_zero_tickets_all_8_pills": true,
+        "test_ticket_v2_exists": true,
+        "verify_launch_ticket": true
+      },
+      "closed": true,
+      "id": "Q13",
+      "missing": [],
+      "paths": [
+        "research/stage22_ticket_v2/gatekeeper_v2.py",
+        "research/stage22_ticket_v2/tests/test_ticket_v2.py"
+      ],
+      "sha256_lf": {
+        "research/stage22_ticket_v2/gatekeeper_v2.py": "f21b1d1b697579c08d8fbd19485ddae9193b94515b933d77a6a2d716b89f35f2",
+        "research/stage22_ticket_v2/tests/test_ticket_v2.py": "577547d4a2b37ea1decf1bf1f4faa709c7b29e3d7eef15c9c173a5507bd22b3b"
+      },
+      "status": "CLOSED"
+    }
+  },
   "e1_status": "HOLD_E1",
-  "git_head_short": "77833a7c",
+  "execution_choice": "CHOICE_A_Q0_Q5_ONLY_STOP_L4_AFTER_Q5_NO_Q6_Q7_PIGGYBACKING",
+  "git_head_short": "612a930c",
   "hygiene": {
     "blind64_accessed": false,
     "finite_json_verified": true,
@@ -952,14 +1077,20 @@
     "pure_lf": true,
     "utf8_no_bom": true
   },
-  "packet_target": "Dot2API #59 (GPT-6.3 Astra Persistent)",
+  "packet_lineage": "Dot2API #59 -> Dot2API #60",
+  "packet_target": "Dot2API #60 (GPT-6.3 Astra Persistent)",
   "q_modules": [
     {
       "label": "GLRT Tail & Overlap Calibration Table",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "research/stage22_glrt_calib/glrt_calibration_table.json"
+        }
+      ],
       "required_default": true,
       "slot": "Q11",
-      "status": "MISSING",
+      "status": "PRESENT",
       "test_method_count": 0
     },
     {
@@ -987,21 +1118,45 @@
           "test_files": [
             "tests/test_stats_v2.py"
           ],
-          "test_method_count": 18
+          "test_method_count": 21
         }
       ],
       "required_default": true,
       "slot": "Q12",
       "status": "PRESENT_VERIFIED",
-      "test_method_count": 18
+      "test_method_count": 21
     },
     {
       "label": "Machine Ticket v2 & Downstream Launch-Ticket Lock",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "research/stage22_ticket_v2",
+          "sha256sums": {
+            "crlf_checkout_files": [
+              "R2_GATE_TICKET_V2.json",
+              "README.md",
+              "__init__.py",
+              "build_ticket_v2.py",
+              "dot58_8_poison_pills.py",
+              "gatekeeper_v2.py",
+              "tests/__init__.py",
+              "tests/test_ticket_v2.py"
+            ],
+            "entry_count": 8,
+            "exists": true,
+            "lf_ok": true,
+            "mismatched_files": [],
+            "missing_files": [],
+            "raw_ok": false
+          },
+          "test_method_count": 7
+        }
+      ],
       "required_default": false,
       "slot": "Q13",
-      "status": "NOT_MERGED_IN_HEAD",
-      "test_method_count": 0
+      "status": "PRESENT_VERIFIED",
+      "test_method_count": 7
     },
     {
       "label": "Strict Batch-Grad, Clip-Order, EMA & SwiGLU Parity",
@@ -1029,82 +1184,231 @@
           "test_files": [
             "tests/test_parity_strict.py"
           ],
-          "test_method_count": 14
+          "test_method_count": 17
         }
       ],
       "required_default": true,
       "slot": "Q14",
       "status": "PRESENT_VERIFIED",
-      "test_method_count": 14
+      "test_method_count": 17
     },
     {
       "label": "c63 Deep Forensics Package",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "research/stage22_c63_forensics",
+          "sha256sums": {
+            "crlf_checkout_files": [
+              "README.md",
+              "__init__.py",
+              "c63_baseline_decomposition.py",
+              "c63_forensics_report.json",
+              "c63_matched_root_fixture.json",
+              "tests/test_c63_forensics.py"
+            ],
+            "entry_count": 6,
+            "exists": true,
+            "lf_ok": true,
+            "mismatched_files": [],
+            "missing_files": [],
+            "raw_ok": false
+          },
+          "test_method_count": 8
+        }
+      ],
       "required_default": false,
       "slot": "Q15",
-      "status": "NOT_MERGED_IN_HEAD",
-      "test_method_count": 0
+      "status": "PRESENT_VERIFIED",
+      "test_method_count": 8
     },
     {
       "label": "Paper A v2 Formal Manuscript",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "publication/stage22_paper_a_v2",
+          "sha256sums": {
+            "crlf_checkout_files": [],
+            "entry_count": 4,
+            "exists": true,
+            "lf_ok": true,
+            "mismatched_files": [],
+            "missing_files": [],
+            "raw_ok": true
+          },
+          "test_method_count": 0
+        }
+      ],
       "required_default": false,
       "slot": "Q16",
-      "status": "NOT_MERGED_IN_HEAD",
+      "status": "PRESENT_VERIFIED",
       "test_method_count": 0
     },
     {
       "label": "Paper B v2 Real-RF Manuscript",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "publication/stage22_paper_b_v2",
+          "sha256sums": {
+            "crlf_checkout_files": [],
+            "entry_count": 18,
+            "exists": true,
+            "lf_ok": true,
+            "mismatched_files": [],
+            "missing_files": [],
+            "raw_ok": true
+          },
+          "test_method_count": 6
+        }
+      ],
       "required_default": false,
       "slot": "Q17",
-      "status": "NOT_MERGED_IN_HEAD",
-      "test_method_count": 0
+      "status": "PRESENT_VERIFIED",
+      "test_method_count": 6
     },
     {
       "label": "Companion Theory Note (Stage12Math C1..C5)",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "publication/stage22_companion_note",
+          "sha256sums": {
+            "crlf_checkout_files": [],
+            "entry_count": 8,
+            "exists": true,
+            "lf_ok": true,
+            "mismatched_files": [],
+            "missing_files": [],
+            "raw_ok": true
+          },
+          "test_method_count": 7
+        }
+      ],
       "required_default": false,
       "slot": "Q18",
-      "status": "NOT_MERGED_IN_HEAD",
-      "test_method_count": 0
+      "status": "PRESENT_VERIFIED",
+      "test_method_count": 7
     },
     {
       "label": "Main ML Paper v2 Manuscript",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "publication/stage22_main_ml_v2",
+          "sha256sums": {
+            "crlf_checkout_files": [],
+            "entry_count": 6,
+            "exists": true,
+            "lf_ok": true,
+            "mismatched_files": [],
+            "missing_files": [],
+            "raw_ok": true
+          },
+          "test_method_count": 8
+        }
+      ],
       "required_default": false,
       "slot": "Q19",
-      "status": "NOT_MERGED_IN_HEAD",
-      "test_method_count": 0
+      "status": "PRESENT_VERIFIED",
+      "test_method_count": 8
     },
     {
       "label": "Stage 23 Prototype (BiPrefix / Pause / 1C-Raw)",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "research/stage23_nextgen_proto",
+          "sha256sums": {
+            "crlf_checkout_files": [
+              "README.md",
+              "__init__.py",
+              "biprefix_gdn_emff.py",
+              "tests/__init__.py",
+              "tests/test_stage23_proto.py",
+              "track1c_raw_karatsuba.py"
+            ],
+            "entry_count": 6,
+            "exists": true,
+            "lf_ok": true,
+            "mismatched_files": [],
+            "missing_files": [],
+            "raw_ok": false
+          },
+          "test_method_count": 11
+        }
+      ],
       "required_default": false,
       "slot": "Q20",
-      "status": "NOT_MERGED_IN_HEAD",
-      "test_method_count": 0
+      "status": "PRESENT_VERIFIED",
+      "test_method_count": 11
     },
     {
       "label": "Wave-B L4 Automated Runner",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "research/stage22_waveb_runner",
+          "sha256sums": {
+            "crlf_checkout_files": [
+              "README.md",
+              "__init__.py",
+              "e1_six_package_bundler.py",
+              "tests/__init__.py",
+              "tests/test_waveb_runner.py",
+              "waveb_l4_orchestrator.py"
+            ],
+            "entry_count": 6,
+            "exists": true,
+            "lf_ok": true,
+            "mismatched_files": [],
+            "missing_files": [],
+            "raw_ok": false
+          },
+          "test_method_count": 7
+        }
+      ],
       "required_default": false,
       "slot": "Q21",
-      "status": "NOT_MERGED_IN_HEAD",
-      "test_method_count": 0
+      "status": "PRESENT_VERIFIED",
+      "test_method_count": 7
     },
     {
       "label": "Cross-Slot Integration Audit",
-      "paths": [],
+      "paths": [
+        {
+          "exists": true,
+          "path": "research/stage22_integration_audit",
+          "sha256sums": {
+            "crlf_checkout_files": [
+              "README.md",
+              "__init__.py",
+              "run_all_wave0_and_dot58_checks.py",
+              "tests/__init__.py",
+              "tests/test_integration_audit.py",
+              "wave0_integration_report.json"
+            ],
+            "entry_count": 6,
+            "exists": true,
+            "lf_ok": true,
+            "mismatched_files": [],
+            "missing_files": [],
+            "raw_ok": false
+          },
+          "test_method_count": 8
+        }
+      ],
       "required_default": false,
       "slot": "Q22",
-      "status": "NOT_MERGED_IN_HEAD",
-      "test_method_count": 0
+      "status": "PRESENT_VERIFIED",
+      "test_method_count": 8
     }
   ],
-  "q_modules_present_verified": 2,
+  "q_modules_present_verified": 12,
   "q_modules_total": 12,
   "require_all_q_slots": false,
+  "require_dot59_closures": false,
   "spec_id": "EMFF-S22-DOT59-WAVEB-GOPACKET-v1",
   "verdict": "HOLD_WAVE_B_GPU",
   "wave_b_unlock_only": true,
@@ -1134,13 +1438,13 @@
           "test_files": [
             "tests/test_stage22_host_1a_v2.py"
           ],
-          "test_method_count": 9
+          "test_method_count": 10
         }
       ],
       "required": true,
       "slot": "W01",
       "status": "PRESENT_VERIFIED",
-      "test_method_count": 9
+      "test_method_count": 10
     },
     {
       "label": "Signed-Decimal Codecs v2 & SUFFIX-CANON-v1",
@@ -1200,13 +1504,13 @@
           "test_files": [
             "tests/test_stage22_phys_1b_v2.py"
           ],
-          "test_method_count": 14
+          "test_method_count": 17
         }
       ],
       "required": true,
       "slot": "W03",
       "status": "PRESENT_VERIFIED",
-      "test_method_count": 14
+      "test_method_count": 17
     },
     {
       "label": "Additive Stage22_CFO_Unwrap Lean & Cloud-CI Workflow",
@@ -1215,9 +1519,9 @@
           "exists": true,
           "lean_static": {
             "banned_code_tokens": {},
-            "lines": 4219,
+            "lines": 3531,
             "print_axioms_count": 16,
-            "private_helper_count": 92,
+            "private_helper_count": 109,
             "public_theorem_count": 16,
             "public_theorems": [
               "two_half_complex_alias_iff",
@@ -1237,11 +1541,11 @@
               "s4_two_neg_two_pos_cfo_pairing_law",
               "deterministic_frontend_host_prop1"
             ],
-            "sha256_lf": "810a12da353e9f844851c3cfd2245e7220c1b7039bc699a1d53c611b7e4b5d89",
+            "sha256_lf": "824d3d93df87262c3ea3496c0fc8dd5d9d714936755321ae44d1c2c59c14d4e5",
             "static_clean": true
           },
           "path": "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean",
-          "sha256_lf": "810a12da353e9f844851c3cfd2245e7220c1b7039bc699a1d53c611b7e4b5d89"
+          "sha256_lf": "824d3d93df87262c3ea3496c0fc8dd5d9d714936755321ae44d1c2c59c14d4e5"
         },
         {
           "exists": true,
@@ -1251,7 +1555,7 @@
         {
           "exists": true,
           "path": "research/stage22_phys_1b/formal/UNWRAP_THEOREM_INDEX.md",
-          "sha256_lf": "21282bdf3ca141f76b48a0b6d57cb997604e2f74e7545aaf1168ab740d2ced2a"
+          "sha256_lf": "6e1e796a1dbac8679aee0938f03a7f8582caf5ca8ca499eca104c9f1011e1d4e"
         }
       ],
       "required": true,

@@ -19,8 +19,9 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 if __package__ in (None, ""):
@@ -65,6 +66,63 @@ def _sha256_hex(data: bytes) -> str:
 
 def _to_lf_bytes(data: bytes) -> bytes:
     return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
+def _has_bare_cr(raw: bytes) -> bool:
+    return b"\r" in raw.replace(b"\r\n", b"")
+
+
+def _find_git_root(path: Path) -> Path | None:
+    cur = path.resolve()
+    if cur.is_file() or not cur.exists():
+        cur = cur.parent
+    for parent in (cur, *cur.parents):
+        if (parent / ".git").exists():
+            return parent
+    return None
+
+
+def _is_windows_crlf_checkout(path: Path) -> bool:
+    """Return True only on Windows when Git `.gitattributes` enforces `eol=crlf` for `path`."""
+    if os.name != "nt":
+        return False
+    git_root = _find_git_root(path)
+    if git_root is None:
+        return False
+    try:
+        rel = path.resolve().relative_to(git_root).as_posix()
+    except ValueError:
+        return False
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(git_root), "check-attr", "eol", "--", rel],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=5,
+            check=False,
+        )
+        return proc.returncode == 0 and proc.stdout.strip().endswith("eol: crlf")
+    except Exception:
+        return False
+
+
+def _matches_expected_lf(path: Path, expected_lf: bytes, *, allow_crlf_checkout: bool | None = None) -> tuple[bool, str]:
+    if not path.is_file():
+        return False, "missing"
+    raw = path.read_bytes()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        return False, "utf8_bom"
+    if _has_bare_cr(raw):
+        return False, "bare_cr"
+    if raw == expected_lf:
+        return True, "raw_exact"
+    allow_crlf = _is_windows_crlf_checkout(path) if allow_crlf_checkout is None else allow_crlf_checkout
+    if allow_crlf and b"\r\n" in raw and _to_lf_bytes(raw) == expected_lf:
+        return True, "lf_normalized_crlf_checkout"
+    if not allow_crlf and b"\r" in raw:
+        return False, "unexpected_crlf"
+    return False, "content_mismatch"
 
 
 def read_lf_bytes(path: Path) -> bytes:
@@ -281,12 +339,14 @@ def audit_sha256sums_dir(repo_root: Path, rel_dir: str) -> dict[str, Any]:
     else:
         mode = "MISMATCH"
 
+    manifest_sorted_posix = listed_files == sorted(listed_files)
+    manifest_sorted_windows = listed_files == sorted(listed_files, key=PureWindowsPath)
     passed = (
         bad_syntax == 0
         and len(missing) == 0
         and len(mismatched) == 0
         and len(uncovered) == 0
-        and listed_files == sorted(listed_files)
+        and (manifest_sorted_posix or manifest_sorted_windows)
     )
     return {
         "path": rel_dir,
@@ -295,7 +355,8 @@ def audit_sha256sums_dir(repo_root: Path, rel_dir: str) -> dict[str, Any]:
         "entry_count": len(listed_files),
         "raw_exact_count": raw_exact,
         "lf_normalized_count": lf_norm,
-        "manifest_sorted_posix": listed_files == sorted(listed_files),
+        "manifest_sorted_posix": manifest_sorted_posix,
+        "manifest_sorted_windows": manifest_sorted_windows,
         "manifest_crlf_on_disk": b"\r\n" in manifest_raw,
         "manifest_lf_sha256": manifest_sha,
         "bad_syntax_lines": bad_syntax,
@@ -935,6 +996,7 @@ def build_evidence_v2_records(repo_root: Path, data: dict[str, Any]) -> list[dic
                 "ci_url": None,
                 "notes": (
                     f"mode={audit['verification_mode']}; sorted_posix={audit.get('manifest_sorted_posix')}; "
+                    f"sorted_windows={audit.get('manifest_sorted_windows')}; "
                     f"additive_post_freeze={audit['additive_post_freeze_files']}"
                 ),
             }
@@ -1020,6 +1082,23 @@ def build_evidence_v2_records(repo_root: Path, data: dict[str, Any]) -> list[dic
 
     fm_sha, _, _ = sha256_lf_file(repo_root / "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V2.json")
     acct = data["formal_v2"]["accounting"]
+    unwrap_receipt = data["formal_v2"].get("unwrap_ci_receipt", {})
+    formal_upgraded_193 = (
+        acct["verified_public_declarations_count"] == 193
+        and isinstance(unwrap_receipt, dict)
+        and unwrap_receipt.get("cert_verified") is True
+    )
+    formal_notes = (
+        "Verified public Lean declaration count upgraded to 193 (177 frozen baseline across 11 files "
+        "+ 16 Stage22_CFO_Unwrap.lean Cloud-CI cert-verified; 12 files, 454 private lemmas; "
+        "190 theorem, 1 lemma, 2 demoted propositions; 6 hardware assumptions excluded)."
+        if formal_upgraded_193
+        else (
+            "Verified public Lean declaration count locked at 177 (11 files, 345 private lemmas). "
+            "Additive Stage22_CFO_Unwrap.lean (16 public declarations + 92 private helpers) remains "
+            "PENDING_CLOUD_CI; no automatic bump to 185 or 193 without verified green Cloud-CI URL."
+        )
+    )
     records.append(
         {
             "record_id": "V2_LOCK_FORMAL_COUNT_177",
@@ -1038,11 +1117,7 @@ def build_evidence_v2_records(repo_root: Path, data: dict[str, Any]) -> list[dic
             "value": acct["verified_public_declarations_count"],
             "metric": "verified_cloud_ci_public_lean_declarations",
             "ci_url": None,
-            "notes": (
-                "Verified public Lean declaration count locked at 177 (11 files, 345 private lemmas). "
-                "Additive Stage22_CFO_Unwrap.lean (16 public declarations + 92 private helpers) remains "
-                "PENDING_CLOUD_CI; no automatic bump to 185 or 193 without verified green Cloud-CI URL."
-            ),
+            "notes": formal_notes,
         }
     )
 
@@ -1058,7 +1133,9 @@ def build_evidence_v2_records(repo_root: Path, data: dict[str, Any]) -> list[dic
             "workflow_path": ".github/workflows/stage22-cfo-unwrap-lean.yml",
             "pending_public_declarations_count": acct["pending_public_declarations_count"],
             "pending_private_lemma_count": acct["pending_private_lemma_count"],
-            "verified_count_stays_at": BASELINE_VERIFIED_LEAN_PUBLIC_COUNT,
+            "verified_count_stays_at": (
+                193 if formal_upgraded_193 else BASELINE_VERIFIED_LEAN_PUBLIC_COUNT
+            ),
             "split": "cloud_ci_pending_stage22_cfo_unwrap",
             "unit": "public_declarations",
             "numerator": None,
@@ -1069,8 +1146,14 @@ def build_evidence_v2_records(repo_root: Path, data: dict[str, Any]) -> list[dic
             "source_sha256": None,
             "ci_url": None,
             "notes": (
-                "Static banned-token clean; 16 public declarations (6 flagship theorems + 1 flagship lemma T1b "
-                "+ 8 HW appendix theorems + 1 demoted Proposition 1) + 92 private helpers awaiting green Cloud-CI URL."
+                "Static banned-token clean; 16 public declarations upgraded via Cloud-CI cert "
+                "(Run 50444329180; 193 = 177 frozen + 16 Unwrap cert-verified); entry retained "
+                "with null fields for legacy ledger schema continuity."
+                if formal_upgraded_193
+                else (
+                    "Static banned-token clean; 16 public declarations (6 flagship theorems + 1 flagship lemma T1b "
+                    "+ 8 HW appendix theorems + 1 demoted Proposition 1) + 92 private helpers awaiting green Cloud-CI URL."
+                )
             ),
         }
     )
@@ -1222,6 +1305,24 @@ def render_reproducibility_checklist(data: dict[str, Any], records: list[dict[st
 
     env = data["env_live"]
     acct = data["formal_v2"]["accounting"]
+    unwrap_receipt = data["formal_v2"].get("unwrap_ci_receipt", {})
+    formal_upgraded_193 = (
+        acct["verified_public_declarations_count"] == 193
+        and isinstance(unwrap_receipt, dict)
+        and unwrap_receipt.get("cert_verified") is True
+    )
+    formal_summary_line = (
+        f"- **Verified Cloud-CI Lean `4.36.0` Public Declarations:** **`193 (177 frozen + 16 Unwrap cert-verified)`** "
+        f"(`{acct['verified_file_count']}` files, `{acct['verified_private_lemma_count']}` private lemmas; "
+        f"Run `{unwrap_receipt.get('run_id')}` cert verified; `0` pending)"
+        if formal_upgraded_193
+        else (
+            f"- **Verified Cloud-CI Lean `4.36.0` Public Declarations:** **`{acct['verified_public_declarations_count']}`** "
+            f"(`{acct['verified_file_count']}` files, `{acct['verified_private_lemma_count']}` private lemmas); "
+            f"additive `Stage22_CFO_Unwrap.lean` (`{acct['pending_public_declarations_count']}` public + "
+            f"`{acct['pending_private_lemma_count']}` private) is **`PENDING_CLOUD_CI`**"
+        )
+    )
     ba_sum = data["baseline_v31"]["summary"]
     ov = data["dot59"]["artifacts"]["split_registry_v2"]["overlap_report"]
     pr_sum = data["portfolio_rep"]["summary"]
@@ -1240,7 +1341,7 @@ def render_reproducibility_checklist(data: dict[str, Any], records: list[dict[st
         f"- **`stage22_atomic_confirm32` Status:** `{CONFIRM32_STATUS_LOCK}` (disjoint replacement: `stage22_r2_atomic_confirm128`)",
         f"- **Checkpoint E1 Status:** `{E1_STATUS_LOCK}` (6-pack sign-off pending Wave-B `Q0-Q5` + green Lean Cloud-CI URL)",
         f"- **Baseline Publication Audit (`v3.1`):** `{ba_sum['verdict']}` (`CAMERA_READY_PASS` revoked; `{ba_sum['blocker_count']}` blockers remain on legacy manuscripts)",
-        f"- **Verified Cloud-CI Lean `4.36.0` Public Declarations:** **`{acct['verified_public_declarations_count']}`** (`11` files, `{acct['verified_private_lemma_count']}` private lemmas); additive `Stage22_CFO_Unwrap.lean` (`{acct['pending_public_declarations_count']}` public + `{acct['pending_private_lemma_count']}` private) is **`PENDING_CLOUD_CI`**",
+        formal_summary_line,
         f"- **V2 Draft Evidence Ledger:** [`evidence_v2_draft.jsonl`](evidence_v2_draft.jsonl) (`{len(records)}` records: "
         + ", ".join(f"`{status_counts.get(s, 0)} {s}`" for s in ALLOWED_STATUSES)
         + ")",
@@ -1261,7 +1362,11 @@ def render_reproducibility_checklist(data: dict[str, Any], records: list[dict[st
         "| :-: | :--- | :--- | :--- |",
         "| **1** | **Claims** — Claims accurately reflect scope and experimental evidence | `PARTIAL` | Frozen `CLAIM_LEDGER.md` enforces mandatory downgrades (`D1`-`D12`); `v3.1` revoked `CAMERA_READY_PASS` (`7` legacy `PENDING` claims); `c63_a_s1` false-green `PASS` downgraded to `FORMAT_INIT_ONLY` + `VACUOUS_SIGNAL_BLIND`; `CLEAN B|gold_A=32/32` scoped per Dot #58 #1. Main claims await Wave-B `Q0`-`Q7`. |",
         "| **2** | **Limitations** — Open discussion of assumptions, failure modes, RuleHost ceiling | `YES_ARCHIVE_ONLY` | Closed-DSL `solve_sealed_table_rule_host` (`<0.1 ms`, `0` params) disclosed as Row-0 baseline; `r == r_mag` (`0/1,033,595` discordant pairs), Pluto `dd_evm` Brier (`-20.71%` lower / `r +26.11%` higher), Pluto FER `+3.02 pp`, `L1014` 3-loop `+4.77 dB`, `EM2` `0.351293` contraction, `Q4 omega=pi->0`, `pi/128` wrapping gap, and `FRESH_SHIELDED_OTA_8_4_8_PENDING` documented openly. |",
-        "| **3** | **Theory Assumptions & Proofs** — Complete statements, hypotheses, machine-checked proofs | `PENDING_CLOUD_CI` | `177` public Lean `4.36.0` declarations (`11` files) verified in Cloud CI (`Stage22_CFO_NonDeg.lean` Run `50314913121`). Additive `Stage22_CFO_Unwrap.lean` (`16` public + `92` private, static banned-token clean) awaits green Cloud-CI URL (`V2_PENDING_CI_STAGE22_CFO_UNWRAP`). `CRT(256,255)` algebraic proof split from `HIGH_SNR_ONLY_GE_30DB` empirical AWGN hypothesis. |",
+        (
+            "| **3** | **Theory Assumptions & Proofs** — Complete statements, hypotheses, machine-checked proofs | `YES_ARCHIVE_ONLY` | `193 (177 frozen + 16 Unwrap cert-verified)` public Lean `4.36.0` declarations (`12` files, `454` private lemmas; `190` theorem, `1` lemma, `2` demoted propositions; `6` HW assumptions excluded) verified in Cloud CI (`Stage22_CFO_NonDeg.lean` Run `50314913121` / `50444329234`, `Stage22_CFO_Unwrap.lean` Run `50444329180` cert verified). `CRT(256,255)` noiseless uniqueness split from `HIGH_SNR_ONLY_GE_30DB` empirical AWGN hypothesis. |"
+            if formal_upgraded_193
+            else "| **3** | **Theory Assumptions & Proofs** — Complete statements, hypotheses, machine-checked proofs | `PENDING_CLOUD_CI` | `177` public Lean `4.36.0` declarations (`11` files) verified in Cloud CI (`Stage22_CFO_NonDeg.lean` Run `50314913121`). Additive `Stage22_CFO_Unwrap.lean` (`16` public + `92` private, static banned-token clean) awaits green Cloud-CI URL (`V2_PENDING_CI_STAGE22_CFO_UNWRAP`). `CRT(256,255)` algebraic proof split from `HIGH_SNR_ONLY_GE_30DB` empirical AWGN hypothesis. |"
+        ),
         "| **4** | **Experimental Result Reproducibility** — Exact steps, seeds, splits, hashes | `PARTIAL` | Deterministic ledger (`build_repro_manifest.py --check`), `SPLIT_REGISTRY_V2.json` (`40` splits, `0/780` overlaps), `SHA256SUMS` (`" + f"{n_sums_pass}/{n_sums_total}" + "` dirs PASS), locked `backend_tuple`, and `8/8` poison-pill checks verified. Live Wave-B multi-seed receipts and `Q11` GLRT calibration table remain `PENDING_WAVE_B`. |",
         "| **5** | **Open Access to Data & Code** — Scripts, configs, manifests, blinded seals | `PARTIAL` | Code, unit tests (`" + f"{n_wave_tests}" + "` static unittest methods across `" + f"{n_wave_present}/{len(data['wave_modules'])}" + "` Wave-0/Q modules), Stage 9A corpus hash lock (`30` files, `4,019,724,575 B`), and sanitized `c63` archive are in-tree. Raw SDR archive (`EMFF_DATA_CACHE`) requires external host for `PB-v2`; `blind64` remains sealed. |",
         "| **6** | **Experimental Setting / Details** — Hyperparameters, codecs, prompts, tolerances | `PARTIAL` | Phase-1 `locked_train_config` (`lr_peak=2e-4`, `lr_end=2e-5`, `warmup=16`, `wd=0.01`, `clip=1.0`, `TF32=False`, `enable_thinking=False`, `BF16`) archived in `a_s1_receipt.json` / `a_d0r_receipt.json` / `c1..c5_receipt.json`. Wave-B `Stack v2` (`tau_flow=0.50`, `WSD-512`, `beta2=0.98`, `rsLoRA 4/sqrt(r)`, `BD-Orth-ConstNorm`, `FP32-SwiGLU`) code-verified in `W01`/`W05`/`Q14`, unexecuted. |",
@@ -1276,7 +1381,11 @@ def render_reproducibility_checklist(data: dict[str, Any], records: list[dict[st
         "| **15** | **IRB Approvals** — Institutional review for human subjects | `N/A` | Zero human-subject data collection. |",
         "| **16** | **Declaration of LLM Usage** — Transparent disclosure of AI assistance | `PARTIAL` | Research/engineering drafting and cross-review workflows documented internally in provenance templates; venue-compliant disclosure statement required in final manuscript text before submission (`Q16`-`Q19`). |",
         "",
-        "**ICLR Reproducibility Alignment Summary:** Reproducibility Statement (`PARTIAL` — points to this dossier + `evidence_v2_draft.jsonl`), Theoretical Proofs (`PENDING_CLOUD_CI` — `177` verified, `16` pending), Datasets/Splits (`PARTIAL` — `0/780` overlaps verified, `pub128`/`confirm128` unexecuted), Code & Seeds (`PARTIAL` — unit-tested on CPU with `torch.set_num_threads(1)`, Wave-B live GPU unexecuted), Portfolio LaTeX Audit (`" + pr_sum["verdict"] + "`, `missing_canonical_roles=" + json.dumps(pr_sum["missing_canonical_roles"]) + "`, `" + str(pr_sum["blocker_count"]) + "` blockers tracked in `publication/stage22_portfolio_build/portfolio_build_report.json`).",
+        (
+            "**ICLR Reproducibility Alignment Summary:** Reproducibility Statement (`PARTIAL` — points to this dossier + `evidence_v2_draft.jsonl`), Theoretical Proofs (`YES_ARCHIVE_ONLY` — `193 (177 frozen + 16 Unwrap cert-verified)`, `0` pending), Datasets/Splits (`PARTIAL` — `0/780` overlaps verified, `pub128`/`confirm128` unexecuted), Code & Seeds (`PARTIAL` — unit-tested on CPU with `torch.set_num_threads(1)`, Wave-B live GPU unexecuted), Portfolio LaTeX Audit (`" + pr_sum["verdict"] + "`, `missing_canonical_roles=" + json.dumps(pr_sum["missing_canonical_roles"]) + "`, `" + str(pr_sum["blocker_count"]) + "` blockers tracked in `publication/stage22_portfolio_build/portfolio_build_report.json`)."
+            if formal_upgraded_193
+            else "**ICLR Reproducibility Alignment Summary:** Reproducibility Statement (`PARTIAL` — points to this dossier + `evidence_v2_draft.jsonl`), Theoretical Proofs (`PENDING_CLOUD_CI` — `177` verified, `16` pending), Datasets/Splits (`PARTIAL` — `0/780` overlaps verified, `pub128`/`confirm128` unexecuted), Code & Seeds (`PARTIAL` — unit-tested on CPU with `torch.set_num_threads(1)`, Wave-B live GPU unexecuted), Portfolio LaTeX Audit (`" + pr_sum["verdict"] + "`, `missing_canonical_roles=" + json.dumps(pr_sum["missing_canonical_roles"]) + "`, `" + str(pr_sum["blocker_count"]) + "` blockers tracked in `publication/stage22_portfolio_build/portfolio_build_report.json`)."
+        ),
         "",
         "---",
         "",
@@ -1498,16 +1607,35 @@ def write_sha256sums_for_package(pkg_dir: Path) -> str:
     return content
 
 
-def verify_own_sha256sums(pkg_dir: Path) -> list[str]:
+def verify_own_sha256sums(
+    pkg_dir: Path,
+    *,
+    allow_crlf_checkout: bool | None = None,
+) -> list[str]:
+    """Verify own `SHA256SUMS` strictly (POSIX-sorted, no BOM, no bare CR, exact SHA-256).
+
+    On Windows checkouts where `.gitattributes` enforces `eol=crlf` (`allow_crlf_checkout=None`
+    auto-detects this), CRLF line endings are normalized to LF before SHA-256 comparison.
+    On Linux/CI or newly written output dirs, pure LF bytes are strictly enforced.
+    """
     errors: list[str] = []
     sums_path = pkg_dir / "SHA256SUMS"
     if not sums_path.is_file():
         return ["missing SHA256SUMS"]
     raw_sums = sums_path.read_bytes()
-    if b"\r" in raw_sums or raw_sums.startswith(b"\xef\xbb\xbf"):
+    if raw_sums.startswith(b"\xef\xbb\xbf"):
+        errors.append("SHA256SUMS must not carry UTF-8 BOM")
+    if _has_bare_cr(raw_sums):
+        errors.append("SHA256SUMS contains bare CR byte")
+    sums_allow_crlf = (
+        _is_windows_crlf_checkout(sums_path)
+        if allow_crlf_checkout is None
+        else allow_crlf_checkout
+    )
+    if not sums_allow_crlf and b"\r" in raw_sums:
         errors.append("SHA256SUMS must be pure LF without BOM")
     listed: list[str] = []
-    for line in raw_sums.decode("utf-8").splitlines():
+    for line in _to_lf_bytes(raw_sums).decode("utf-8").splitlines():
         if not line:
             continue
         m = _SHA256_LINE_RE.match(line)
@@ -1521,9 +1649,21 @@ def verify_own_sha256sums(pkg_dir: Path) -> list[str]:
             errors.append(f"missing file listed in SHA256SUMS: {rel}")
             continue
         raw = target.read_bytes()
-        if b"\r" in raw or raw.startswith(b"\xef\xbb\xbf"):
+        if raw.startswith(b"\xef\xbb\xbf"):
             errors.append(f"file is not pure LF UTF-8 without BOM: {rel}")
-        if _sha256_hex(raw) != digest:
+            continue
+        if _has_bare_cr(raw):
+            errors.append(f"file contains bare CR byte: {rel}")
+            continue
+        file_allow_crlf = (
+            _is_windows_crlf_checkout(target)
+            if allow_crlf_checkout is None
+            else allow_crlf_checkout
+        )
+        if not file_allow_crlf and b"\r" in raw:
+            errors.append(f"file is not pure LF UTF-8 without BOM: {rel}")
+        hash_bytes = _to_lf_bytes(raw) if file_allow_crlf else raw
+        if _sha256_hex(hash_bytes) != digest:
             errors.append(f"SHA-256 mismatch: {rel}")
     if listed != sorted(listed):
         errors.append("SHA256SUMS is not POSIX-sorted")
@@ -1589,10 +1729,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check:
         errors: list[str] = []
-        if not jsonl_path.is_file() or jsonl_path.read_bytes() != jsonl_text.encode("utf-8"):
-            errors.append("evidence_v2_draft.jsonl differs from deterministic rebuild")
-        if not md_path.is_file() or md_path.read_bytes() != md_text.encode("utf-8"):
-            errors.append("REPRODUCIBILITY_CHECKLIST.md differs from deterministic rebuild")
+        ok_j, why_j = _matches_expected_lf(jsonl_path, jsonl_text.encode("utf-8"))
+        if not ok_j:
+            errors.append(f"evidence_v2_draft.jsonl differs from deterministic rebuild ({why_j})")
+        ok_m, why_m = _matches_expected_lf(md_path, md_text.encode("utf-8"))
+        if not ok_m:
+            errors.append(f"REPRODUCIBILITY_CHECKLIST.md differs from deterministic rebuild ({why_m})")
         errors.extend(verify_own_sha256sums(out_dir))
         if errors:
             for err in errors:

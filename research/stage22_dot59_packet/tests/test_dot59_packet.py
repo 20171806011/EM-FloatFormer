@@ -50,6 +50,7 @@ from research.stage22_dot59_packet.build_dot59_packet import (
     WAVE_MODULE_SPECS,
     _dot58_modification_specs,
     assert_finite_json,
+    audit_dot59_blocker_closures,
     build_dot59_packet,
     inspect_lean_file_static,
     render_dot59_markdown,
@@ -67,7 +68,11 @@ def _write_lf(path: Path, text: str) -> None:
 
 def _write_pkg_sums(pkg_dir: Path) -> None:
     entries: list[str] = []
-    for f in sorted(p for p in pkg_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS"):
+    files = sorted(
+        (p for p in pkg_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS"),
+        key=lambda p: p.relative_to(pkg_dir).as_posix(),
+    )
+    for f in files:
         rel = f.relative_to(pkg_dir).as_posix()
         digest = hashlib.sha256(f.read_bytes()).hexdigest()
         entries.append(f"{digest}  {rel}")
@@ -529,6 +534,199 @@ class TestDot59PacketGenerator(unittest.TestCase):
                 "runtime_username_detected",
                 scan_privacy_and_hygiene_text(f"path {env_user}"),
             )
+
+    def test_live_dot59_blocker_closures_lean193_q13_and_choice_a(self) -> None:
+        closures = audit_dot59_blocker_closures(REPO_ROOT)
+        self.assertTrue(closures["F1"]["closed"], msg=closures["F1"])
+        self.assertTrue(closures["F2"]["closed"], msg=closures["F2"])
+        self.assertTrue(closures["F3"]["closed"], msg=closures["F3"])
+        self.assertTrue(closures["lean_193"]["closed"], msg=closures["lean_193"])
+        self.assertTrue(closures["lean_193"]["upgraded_193"])
+        self.assertEqual(
+            closures["lean_193"]["theorem_count_display"],
+            "193 (177 frozen + 16 Unwrap cert-verified)",
+        )
+        self.assertTrue(closures["q13_zero_ticket"]["closed"], msg=closures["q13_zero_ticket"])
+        self.assertIn(closures["F4"]["status"], ("CLOSED", "PENDING_F4_MERGE"))
+
+        pkt = build_dot59_packet(REPO_ROOT, run_live_checks=False)
+        self.assertEqual(
+            pkt["execution_choice"],
+            "CHOICE_A_Q0_Q5_ONLY_STOP_L4_AFTER_Q5_NO_Q6_Q7_PIGGYBACKING",
+        )
+        self.assertEqual(
+            pkt["artifacts"]["lean_ci_url"]["effective_verified_theorems"],
+            193,
+        )
+        self.assertEqual(
+            pkt["artifacts"]["lean_ci_url"]["theorem_count_display"],
+            "193 (177 frozen + 16 Unwrap cert-verified)",
+        )
+        e1_map = {r["pack_id"]: r["pre_wave_b_state"] for r in pkt["checkpoint_e1_six_pack_status"]}
+        self.assertEqual(e1_map["E1-1"], "READY_PREFLIGHT")
+        self.assertEqual(e1_map["E1-5"], "READY_FOR_WAVE_B")
+        self.assertEqual(pkt["blind64_status"], BLIND64_REQUIRED_STATUS)
+        self.assertEqual(pkt["e1_status"], E1_STATUS_LOCK)
+        self.assertEqual(pkt["blind_status"], BLIND_STATUS_LOCK)
+
+        md = render_dot59_markdown(pkt)
+        self.assertIn("193 (177 frozen + 16 Unwrap cert-verified)", md)
+        self.assertIn("Choice A", md)
+        self.assertIn("NO `Q6`/`Q7` piggybacking", md)
+        self.assertIn("Dot #59 Blocker Resolution Audit", md)
+        self.assertEqual(scan_privacy_and_hygiene_text(md), [])
+
+        if not closures["F4"]["closed"]:
+            self.assertIn("DOT59_F4_WAVEB_GLUE_PENDING", {b["id"] for b in pkt["blockers"]})
+
+    def test_synthetic_dot59_closures_lean177_vs_193_and_require_flag(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            log_path = _build_complete_synthetic_repo(root)
+
+            # Without FORMAL_THEOREM_MAP_V2.json, stays strictly at 177.
+            pkt_base = build_dot59_packet(
+                root,
+                lean_ci_url=VALID_CI_URL,
+                unit_test_log_path=log_path,
+                run_live_checks=False,
+            )
+            self.assertEqual(pkt_base["verdict"], VERDICT_GO_WAVE_B_GPU)
+            self.assertEqual(pkt_base["artifacts"]["lean_ci_url"]["effective_verified_theorems"], 177)
+            self.assertEqual(pkt_base["artifacts"]["lean_ci_url"]["theorem_count_display"], "177")
+            self.assertNotIn("193 (177 frozen + 16 Unwrap cert-verified)", render_dot59_markdown(pkt_base))
+
+            # With require_dot59_closures=True, fails closed until F1/F2/F3/F4/Lean193/Q13 are closed.
+            pkt_req = build_dot59_packet(
+                root,
+                lean_ci_url=VALID_CI_URL,
+                unit_test_log_path=log_path,
+                run_live_checks=False,
+                require_dot59_closures=True,
+            )
+            self.assertEqual(pkt_req["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+            req_ids = {b["id"] for b in pkt_req["blockers"]}
+            for cid in ("F1", "F2", "F3", "F4", "LEAN_193", "Q13"):
+                self.assertIn(f"DOT59_{cid}_NOT_CLOSED", req_ids)
+
+            # Unverified cert_verified=False stays at 177 even if count says 193.
+            fm_path = root / "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V2.json"
+            _write_lf(
+                fm_path,
+                json.dumps(
+                    {
+                        "accounting": {"verified_public_declarations_count": 193},
+                        "unwrap_ci_receipt": {"cert_verified": False, "run_id": 1},
+                        "files": [
+                            {
+                                "file_path": "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean",
+                                "ci_provenance": {"cert_verified": False},
+                            }
+                        ],
+                    }
+                )
+                + "\n",
+            )
+            pkt_uncert = build_dot59_packet(
+                root, lean_ci_url=VALID_CI_URL, unit_test_log_path=log_path, run_live_checks=False
+            )
+            self.assertEqual(pkt_uncert["artifacts"]["lean_ci_url"]["effective_verified_theorems"], 177)
+            self.assertFalse(pkt_uncert["dot59_blocker_closures"]["lean_193"]["closed"])
+
+            # Populate all 6 closures -> GO_WAVE_B_GPU with require_dot59_closures=True and 193 display.
+            _write_lf(
+                root / "research/stage22_stats_v2/paired_nonzero_inference.py",
+                "def exact_unconditional_p_value_certified():\n    return {'certified_global_supremum': True}\n"
+                "def exact_unconditional_paired_diff_test():\n    return {'certified_global_supremum': True}\n"
+                "def evaluate_hol_paired_root_family():\n    return {}\n"
+                "def evaluate_independent_control_events():\n    return {}\n",
+            )
+            _write_lf(
+                root / "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+                "MARKERS = ('t12_independent_eval', 'power_68_eval', 'null_68_eval', "
+                "'b_given_gold_a_binary_by_view_4view', 'FIXED_SINGLE_BRANCH_NOT_MULTI_BRANCH_SELECTION')\n",
+            )
+            _write_lf(
+                root / "research/stage22_parity_strict/batch_gradient_cert.py",
+                "def certify_live_host_batch_vs_serial_6criterion():\n    return {}\n",
+            )
+            _write_lf(
+                root / "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py",
+                "def evaluate_1bt_hol_on_frozen_host_v2():\n    return {'independent_control_event_summary': {}}\n",
+            )
+            _write_lf(
+                root / "research/stage22_waveb_glue/waveb_q0_q5_pipeline.py",
+                "def run_pipeline():\n"
+                "    certify_live_host_batch_vs_serial_6criterion()\n"
+                "    evaluate_1bt_hol_on_frozen_host_v2()\n",
+            )
+            _write_lf(
+                fm_path,
+                json.dumps(
+                    {
+                        "accounting": {
+                            "verified_public_declarations_count": 193,
+                            "verified_public_by_kind": {"theorem": 190, "lemma": 1, "proposition": 2},
+                        },
+                        "ci_gate_status": "UPGRADED_WITH_CLOUD_CI_RECEIPT",
+                        "unwrap_ci_receipt": {
+                            "cert_verified": True,
+                            "run_id": 50444329180,
+                            "url": VALID_CI_URL,
+                        },
+                        "files": [
+                            {
+                                "file_path": "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean",
+                                "ci_provenance": {"cert_verified": True},
+                            }
+                        ],
+                    }
+                )
+                + "\n",
+            )
+            _write_lf(
+                root / "research/stage22_ticket_v2/gatekeeper_v2.py",
+                "def issue_downstream_launch_ticket():\n    return {'total_launch_tickets_issued': 0, 'launch_ticket_issued': False}\n"
+                "def verify_launch_ticket():\n    return True\n",
+            )
+            _write_lf(
+                root / "research/stage22_ticket_v2/tests/test_ticket_v2.py",
+                "def test_05_zero_tickets():\n    r = {'total_launch_tickets_issued': 0, 'launch_ticket_issued': False}\n    assert r['total_launch_tickets_issued'] == 0\n",
+            )
+            # Refresh SHA256SUMS for packages modified above
+            for rel in (
+                "research/stage22_stats_v2",
+                "research/stage22_host_1a_v2",
+                "research/stage22_parity_strict",
+                "research/stage22_phys_1b_v2",
+            ):
+                _write_pkg_sums(root / rel)
+            # Also keep synthetic Mod #1-#8 AST symbols present? Build fresh dot59 closures only + verify direct closure helper & 193 packet
+            c_ok = audit_dot59_blocker_closures(root)
+            self.assertTrue(c_ok["all_closed"], msg=c_ok)
+            self.assertEqual(
+                c_ok["lean_193"]["theorem_count_display"],
+                "193 (177 frozen + 16 Unwrap cert-verified)",
+            )
+            # Test degraded F4 fails closed automatically even when require_dot59_closures=False
+            _write_lf(
+                root / "research/stage22_waveb_glue/waveb_q0_q5_pipeline.py",
+                "def run_q0(verdict):\n"
+                "    return {'passed': verdict in ('PASS', 'PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT')}\n"
+                "def lock(q1):\n"
+                "    return q1.get('execution_mode_locked', 'BATCHED_CACHED')\n"
+                "def eval_q4(hits_by_snr):\n"
+                "    return {'a_exact': float(hits_by_snr['10dB'])}\n",
+            )
+            c_bad = audit_dot59_blocker_closures(root)
+            self.assertEqual(c_bad["F4"]["status"], "PENDING_F4_MERGE")
+            self.assertEqual(len(c_bad["F4"]["open_defects"]), 5, msg=c_bad["F4"])
+            pkt_f4 = build_dot59_packet(
+                root, lean_ci_url=VALID_CI_URL, unit_test_log_path=log_path, run_live_checks=False
+            )
+            self.assertEqual(pkt_f4["verdict"], VERDICT_HOLD_WAVE_B_GPU)
+            self.assertIn("DOT59_F4_WAVEB_GLUE_PENDING", {b["id"] for b in pkt_f4["blockers"]})
+            self.assertEqual(pkt_f4["artifacts"]["lean_ci_url"]["effective_verified_theorems"], 193)
 
 
 if __name__ == "__main__":
