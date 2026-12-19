@@ -2206,7 +2206,7 @@ private lemma avg_predictor_count (S : Fin 6 → Bool) (d : Fin 4) (f : (Fin 6 �
   rw [countStates4_eq_sum, Nat.cast_sum, hcast,
     ← avg_over_coset S (fun q => if targetSum q 0 1 2 3 d == f (subsetKey S q) then (1 : ℝ) else 0)]
   refine Finset.sum_congr rfl fun p _ => ?_
-  congr 1
+  refine congrArg (fun x : ℝ => x / (countStates4 (fun q => subsetKeyEq S q p) : ℝ)) ?_
   rw [countStates4_eq_sum, Nat.cast_sum]
   refine Finset.sum_congr rfl fun q _ => ?_
   by_cases hqp : subsetKeyEq S q p = true
@@ -3505,7 +3505,6 @@ theorem deterministic_frontend_host_prop1 :
       have hsum := four_distinct_sum_eq u v w z hfd (fun i => (p i).val)
       rw [edgeZ4, edgeZ4, z4Add_val_mod_two, Nat.add_mod, z4Sub_val_mod_two, z4Sub_val_mod_two,
         ← Nat.add_mod]
-      dsimp only at hsum
       rw [show (p v).val + (p u).val + ((p z).val + (p w).val) =
           (p u).val + (p v).val + (p w).val + (p z).val by ring, hsum]
     rw [hpar u1 v1 w1 z1 hfd1, hpar u2 v2 w2 z2 hfd2]
