@@ -364,7 +364,17 @@ $$\frac{U}{1+\epsilon} \;\le\; R^* \;\le\; R_{\mathrm{program}} \;\le\; U$$
 
 For deterministic autonomous $W = 1$: (i) when $T = Nh, h = q \ge 1, N \ge 2^{2h+2k+5}$, $I_{\mathrm{det}} \asymp_k \min\{1, \Delta B(h, 1 + N\Delta\sqrt{h})\}$ vs. $I_{\mathrm{priv}} \asymp_k \min\{1, \Delta h\}$ (explicit separation at $(1, 2^{39}, 16\cdot 2^{39}, 16, 1, \frac{1-N^{-4}}{2})$: $I_{\mathrm{det}} \le 3.1\Delta < 3.9\Delta \le I_{\mathrm{priv}}$); (ii) for arbitrary $T \ge N$, an exact integer recurrence tracking values and first $\Delta$-derivatives defines $\Lambda = \max\min_\theta[G_\theta(0) + \Delta G_\theta'(0)]$ with $|I_{\mathrm{det}} - \Lambda| \lesssim r\Delta^2\ln(eN)$; and (iii) applying **Matveev's theorem (Corollary 2.3)** on linear forms in two logarithms to $N\ln(1-\gamma) - \ln(-u/v)$ rules out transient cancellation when $n \le r \le h = o(N)$ and $A = \ln(1/\delta) \gg (h+\ln N)^2\ln N$, giving $I_{\mathrm{det}} \asymp_k \Delta B(r, 1 + N/A)$ and a pure cap separation at fixed $Q = 2nN, N = 2^n, \Delta = 2^{-N}$ ($\Theta_k(\Delta\sqrt{n})$ at $q=2n$ vs. $\Theta_k(\Delta n)$ at $q=N$).
 
-For small parameters, the independent full-history Bayes DP recurrence ($S(v,0,t)=0$, $S(v,n,t) = M^{-1}\sum_w A(v,w,\min(q,t),n,t)$, $A(v,w,j,n,t) = \min\{m(v,w) + S(v,n-1,t),\, \mathbf{1}_{j>0}\min_u \sum_{y=0}^1 A(v_{u,y}, w, j-1, n, t-1)\}$) yields Table 1 (alongside `one_bit_bayes` $177/1024$ at $(2,2,2,4,1,1/4)$):
+For small parameters, the full-history Bayes dynamic program uses unnormalized weights $v_{u,y}(a)=v(a)\Pr(y\mid a,u)$ and stopping loss $m(v,w)=\min_{z\in\{0,1\}}\sum_{a:a\cdot w=z}v(a)$.
+
+$$
+\begin{aligned}
+  S(v,0,t) &= 0, \qquad S(v,n,t) = M^{-1}\sum_w A(v,w,\min(q,t),n,t), \\
+  A(v,w,0,n,t) &= m(v,w) + S(v,n-1,t), \\
+  A(v,w,j,n,t) &= \min\Bigl\{ A(v,w,0,n,t),\; \min_u \sum_{y=0}^1 A(v_{u,y},w,j-1,n,t-1) \Bigr\}.
+\end{aligned}
+$$
+
+For $n\ge 1$, the agent must stop on the current task when $j=0$. The last line applies only for $1\le j\le\min(q,t)$. Table 1 gives the full-history values. Separately, `one_bit_bayes` gives $177/1024$ at $(k,N,q,Q,W,p)=(2,2,2,4,1,1/4)$.
 
 **Table 1: Exact full-history dynamic programming values vs. universal cut and Endpoint B at $p = 1/4$.**
 

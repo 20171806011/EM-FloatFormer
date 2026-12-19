@@ -244,13 +244,13 @@ At late query time, $q \in \{1,2,3,4\}$ is revealed. The decoder is required to 
 Error is averaged over $(\zeta, G)$ and decoder coins, and evaluated worst-case over all fixed $(x, w, q)$.
 
 \begin{theorem}[Four-Address Gaussian-Dithered Separation; R29--R31]\label{thm:four-addr}
-At dither scale $\sigma = 0.15$ and worst-case per-query error threshold $\varepsilon \le 1/160 = 0.00625$, the exact minimum deterministic binary archive widths in the four-address model are:
+At dither scale $\sigma = 0.15$ and a fixed worst-case per-query error tolerance of $\varepsilon = 1/160 = 0.00625$, the exact minimum deterministic binary archive widths in the four-address model are:
 \[
   B_{\mathrm{stable,adaptive}} = \mathbf{7} \;<\;
   B_{\mathrm{stable,fixed\text{-}list}} = \mathbf{9} \;<\;
   B_{\mathrm{one\text{-}switch,adaptive}} = \mathbf{10}.
 \]
-More precisely, the discrete zero-error label lower bounds are $125$, $313$, and $625$ labels, attained respectively by $125$, $375$, and $625$ labels at continuous error $\le 3\delta < 0.005558 < 1/160$.
+The discrete lower bounds of $125$, $313$, and $625$ labels give the stated bit widths. Constructions using $125$, $375$, and $625$ labels, respectively, match these widths at continuous error $\le 3\delta < 0.005558 < 1/160$.
 \end{theorem}
 
 \subsection{Achievability: Path Coupling, Mills' Inequality, and Explicit Constructions}
@@ -285,7 +285,7 @@ On the complementary event, all quantized replies match $Y$, so the zero-error d
 
 We now instantiate the three discrete zero-error constructions required for \Cref{thm:four-addr}:
 \begin{enumerate}
-  \item \textbf{7-bit stable adaptive upper ($125$ labels):} Consider the linear functional $h(x) = x_3 - x_2 \pmod 5$ (zero-indexed $x_0, x_1, x_2, x_3$). The five words
+  \item \textbf{7-bit stable adaptive upper ($125$ labels):} For this construction and its decision tree, index coordinates from $0$ to $3$ and set $h(x) = x_2 - x_1 \pmod 5$. The five words
   \[
     \mathcal{W}_5 = \{0000,\; 0123,\; 1302,\; 2434,\; 3142\} \subset \Z_5^4
   \]
@@ -293,7 +293,7 @@ We now instantiate the three discrete zero-error constructions required for \Cre
 
   \item \textbf{9-bit stable fixed-list upper ($375$ labels):} Partition $\Z_5^3$ into the $25$ cosets of $\mathrm{span}\{(1,2,3)\}$. Along each five-element coset line indexed by $t \in \Z_5$, partition $\{0,1,2,3,4\}$ into the three classes $\{0,1\}$, $\{2,3\}$, and $\{4\}$; within any two-word class the difference is $\pm(1,2,3) \pmod 5$, which contains both $2$ and $3$ and an element of $\{1,4\}$, so every two words in the same class are distinguishable on coordinates $\{1,2,3\}$ under both $A$ and $B$ and even across $A$ vs.\ $B$. Store this $75$-label class for $(x_1, x_2, x_3)$ together with $x_4 \in \Z_5$ explicitly ($75 \times 5 = 375 \le 2^9$ labels). For $q \in \{1,2,3\}$ the fixed read list is $\{1,2,3\}$; for $q=4$ the decoder reads $Z_4$ as mandated and answers $x_4$ directly from the archive.
 
-  \item \textbf{10-bit one-switch adaptive upper ($625$ labels):} Store $x \in \Z_5^4$ verbatim ($625 \le 2^{10}$ labels), incurring zero error even without reading $Z$.
+  \item \textbf{10-bit one-switch adaptive upper ($625$ labels):} Store $x \in \Z_5^4$ verbatim ($625 \le 2^{10}$ labels). Read $Z_q$ as required, ignore its value and return the stored $x_q$ with zero error.
 \end{enumerate}
 
 \begin{table}[htbp]

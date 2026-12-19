@@ -17,14 +17,13 @@ This directory delivers the complete `research/lv5-open-dec17/` mathematical pro
 | **04** | [`04-archive-certificates-coupled-destructive-frontiers.pdf`](04-archive-certificates-coupled-destructive-frontiers.pdf) | [`.tex`](04-archive-certificates-coupled-destructive-frontiers.tex) · [`.md`](04-archive-certificates-coupled-destructive-frontiers.md) | *Operational Archive Certificates, Paid Continuation Covers, Coupled Destructive Frontiers, and Irreversible Rollback*<br>《可操作归档证书、付费延续覆盖、耦合破坏性前沿与不可逆回滚》 | 27 | R140–R150, R184–R200, R279–R303 · `r141`, `r191`, `r195`, `r200`, `r279..r302/Finite.lean`, `r303_coupled_destructive_frontier/` (`CoupledDestructiveCore.lean` — 25 Lean 4.37.0 files) |
 | **05** | [`05-amortized-noisy-law-acquisition.pdf`](05-amortized-noisy-law-acquisition.pdf) | [`.tex`](05-amortized-noisy-law-acquisition.tex) · [`.md`](05-amortized-noisy-law-acquisition.md) | *Amortized Noisy Linear Law Acquisition Under Hard Persistent Memory and Autonomous Clocks*<br>《硬持久记忆与自主时钟下的带噪线性规律摊销获取》 | 33 | R201-Persistent (`6101389d`) · `r201_noisy_amortization_persistent/` (`NOISY_AMORTIZATION_FRONTIER.md`, `PREDICTIONS.md`, `audit.py`, `NoisyAmortizationCore.lean` — 162 Lean 4.36.0 theorems) |
 
-All 6 English PDFs were compiled with two-pass `pdflatex` (MiKTeX 24.1, zero errors, zero undefined references/citations, zero `Overfull \hbox`, zero CJK characters) using only standard core packages and vector TikZ figures. To rebuild any PDF locally:
+The original suite was built with MiKTeX 24.1. Papers 01, 02 and 05 were rebuilt with pdfLaTeX (TeX Live 2025) after correcting the calibration rates in 01 (p. 19), the coordinate convention and bit-width statement in 02 (pp. 4–5), and the zero-budget case of the recurrence in 05 (p. 25). The page counts and reported benchmark values are unchanged.
+
+To rebuild a manuscript, run the following command until cross-references stabilize (typically two or three passes).
 
 ```sh
-pdflatex --disable-installer -interaction=nonstopmode -halt-on-error <file>.tex
-pdflatex --disable-installer -interaction=nonstopmode -halt-on-error <file>.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error <file>.tex
 ```
-
----
 
 ## 中文导读与推荐阅读顺序
 
