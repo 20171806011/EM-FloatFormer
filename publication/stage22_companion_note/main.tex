@@ -1,0 +1,351 @@
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage{microtype}
+\emergencystretch=2.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black
+}
+
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\/\do\.\do\-}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\spann}{\operatorname{span}}
+\newcommand{\LSE}{\operatorname{LSE}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\SiLU}{\operatorname{SiLU}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{Geometric and Optimization Obstructions of Frozen Neural--Symbol Interfaces:\\[0.25em]
+A Machine-Checked Taxonomy and Scope Boundary}}
+
+\author{Anonymous Submission\\
+\small Companion Short Theory Note --- Target Track: TMLR / Theory Workshop\\
+\small Formal Artifact: Lean \code{4.36.0} (\code{Stage12Math.C1..C5}, 139 Public Theorems, 158 Private Lemmas)}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When continuous physical quantities are injected into a pretrained sequence backbone through a constrained, frozen embedding or readout interface, learning failures are frequently misattributed to insufficient backbone capacity or fundamental limits of low-rank adaptation (LoRA). We present a self-contained, machine-checked taxonomy of five orthogonal obstructions arising specifically at \emph{frozen} neural--symbol interfaces, comprising \textbf{139 public theorems} and \textbf{158 private lemmas} (\textbf{297 declarations}; \textbf{13{,}259 physical LOC}, \textbf{11{,}827 comment-stripped code LOC}) verified in Lean~\code{4.36.0} strictly within the standard kernel axiom whitelist \texttt{\{Classical.choice, Quot.sound, propext\}} (zero \code{sorry}, \code{admit}, \code{native\_decide}, or \code{bv\_decide}):
+\emph{(C1)}~sensitivity saturation of parameter-free RMSNorm rays paired with constant-norm multi-knot constructions (38 theorems);
+\emph{(C2)}~rank-$\le 1$ affine approximation bounds against curved numeral manifolds versus fixed-readout obstructions and barycentric spline alignment (9 theorems);
+\emph{(C3)}~spherical-square simplex sign-orthant non-convexity, zero-coordinate gradient spikes, sharp Frobenius Jacobian bounds versus Softmax convexity, and $S_d$-equivariance (38 theorems);
+\emph{(C4)}~final-layer additive cross-primitive write collision, unequal-norm two-window Schur collapse, and asymmetric field-weight logistic desynchronization (37 theorems); and
+\emph{(C5)}~$U(1)^d$ phase-blindness of diagonal complex Grams, exact $O(2)$ vs.\ $U(1)$ symmetry quotients, and a tight $3d-2$ chart probe count (17 theorems).
+In addition to cataloguing nine subtle draft inequalities and overclaims that were falsified and corrected during formalization, we prove an explicit \textbf{Scope-Boundary Theorem} showing via constructive escape witnesses that every family \code{C1..C5} depends on its frozen-interface hypotheses and therefore \emph{cannot} be invoked as an impossibility theorem for trainable LoRA adaptation, Softmax cross-entropy, or non-diagonal cross-token attention. This note cleanly decouples these 139 frozen-interface theorems (78.53\% of the 177-theorem verified formal suite) from separate companion manuscripts on signal-level gauge/identifiability theory, real-hardware archive replay, and empirical hybrid-backbone benchmarks.
+\end{abstract}
+
+\section{Introduction and Portfolio Decoupling}
+\label{cn:sec:intro}
+
+Interfacing structured continuous signals---such as complex baseband measurements, spectral energies, or calibrated numeric scalars---with pretrained Transformer and gated linear-attention backbones \citep{qwen2024qwen25,qwen2025qwen3,yang2024gateddelta} introduces an architectural boundary where geometry, normalization, simplex parameterization, loss weighting, and algebraic symmetry interact. Diagnosing failures across that boundary requires separating three distinct questions: \emph{(i)}~what information is preserved by a signal-processing operator before the neural host begins; \emph{(ii)}~what algebraic or optimization obstructions are intrinsic to a \emph{frozen} injection/readout interface; and \emph{(iii)}~how a \emph{trainable} adapter---such as LoRA \citep{hu2022lora}, rank-stabilized rsLoRA \citep{kalajdzievski2023rslora}, or weight-decomposed DoRA \citep{liu2024dora}---behaves once attention, gating, or readout parameters are allowed to move.
+
+Conflating (ii) with (iii) creates two opposite errors in machine learning theory and benchmarking. First, practitioners may treat a failure caused by an ill-conditioned frozen interface (such as ray saturation under RMSNorm, sign-orthant saddles in a squared simplex head, or diagonal inner-product phase erasure) as evidence that pretrained language models or low-rank adapters are fundamentally incapable of physical reasoning. Second, formal-verification monographs covering signal-level gauge theory and statistical test certificates lose focus when bundled with over a hundred interface-geometry theorems belonging to a distinct mathematical layer.
+
+This short theory note resolves both issues by isolating the complete \code{Stage12Math.C1..C5} formal suite (\textbf{139 public theorems} across five Lean~\code{4.36.0} modules \citep{yang2023leandojo}) as a standalone, double-blind-clean contribution targeting short theory venues (e.g., TMLR or a theory workshop). Its contributions are threefold:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
+\item \textbf{Formal Scope-Boundary Separation (Section~\ref{cn:sec:scope}).} We explicitly formalize the frozen-interface hypothesis tuple $\mathcal{H}_{\mathrm{frz}} = (\mathcal{H}_{C1}, \dots, \mathcal{H}_{C5})$ and prove Theorem~\ref{cn:thm:scope-boundary}: relaxing any component of $\mathcal{H}_{\mathrm{frz}}$ yields an exact algebraic escape witness under trainable adaptation, Softmax parameterization, balanced weighting, or non-diagonal mixing. No LoRA impossibility claim is made.
+\item \textbf{Complete Machine-Checked Taxonomy (Section~\ref{cn:sec:taxonomy}).} We state the core theorems, exact constants, proof mechanisms, and constructive remedies across \code{C1..C5}, linking every public claim to its Lean declaration in Appendix~\ref{cn:sec:appendix}.
+\item \textbf{Corrections of Falsified Draft Bounds (Section~\ref{cn:sec:falsified}).} Formalization in Lean~\code{4.36.0} exposed dimensional errors, missing quantifiers, sign flips, and overly broad impossibilities in natural-language drafts; Table~\ref{cn:tab:falsified} records ten corrected statements alongside explicit counterexamples.
+\end{enumerate}
+
+\paragraph{Zero-Overlap Portfolio Partition.}
+To prevent duplicate publication or theorem recycling across related manuscripts from the same broader research program, Table~\ref{cn:tab:portfolio} establishes an explicit zero-overlap partition. In particular, this note claims \emph{exclusively} the 139 frozen-interface theorems in \code{Stage12Math.C1..C5}; it shares zero main theorems, zero empirical tables, and zero figures with the signal-gauge/identifiability formal monograph (Paper~A, which holds the remaining 38 of the 177 verified theorems), the offline radio-frequency hardware replay audit (Paper~B), the empirical multi-track hybrid-LLM evaluation (Main ML Paper), or the five earlier finite-state memory preprints.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Zero-overlap partition separating this companion short note from related manuscripts. Theorem counts reflect strictly verified public declarations; no main theorem, empirical table, or figure is shared across rows.}
+\label{cn:tab:portfolio}
+\begin{tabularx}{\textwidth}{@{}l l Y l@{}}
+\toprule
+Manuscript & Target Venue Class & Exclusive Mathematical / Empirical Scope & Shared Core \\
+\midrule
+\textbf{This Companion Note} & TMLR / Workshop (Short Theory) & \code{Stage12Math.C1..C5} (\textbf{139} / 177 verified theorems): frozen RMSNorm, numeral-manifold, spherical-simplex, write-collision, and diagonal-Gram obstructions plus LoRA scope boundary. & \textbf{None} \\
+Paper A (Formal Signal) & ITP / CPP / IEEE TIT & Remaining \textbf{38} / 177 verified theorems (6 separate modules): finite-witness identifiability, Fr\'echet bounds, gauge-invariant phase holonomy, CFO non-degeneracy, safe complex shrinkage, exact integer gates. & \textbf{None} \\
+Paper B (Hardware Audit) & IEEE TSP / D\&B & Offline real-SDR archive replay, two-level anti-shortcut receiver auditing, and calibration/triage analyses (no LLM tables or \code{C1..C5} proofs). & \textbf{None} \\
+Main ML Paper & NeurIPS / ICLR / TMLR & End-to-end empirical adaptation, codec/curriculum studies, cross-architecture controls, and open-specification benchmarks (cites this note via a short boundary summary). & \textbf{None} \\
+Five Prior Preprints & Archival Preprints & Discrete finite-state memory, destructive-read board matching, symbol-replacement budgets, module-table composition, and bit-flip safe revision. & \textbf{None} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Formal Scope Boundary: Frozen Interfaces vs.\ Trainable LoRA}
+\label{cn:sec:scope}
+
+Prior theoretical and empirical work on parameter-efficient fine-tuning demonstrates that low-rank adaptation modifies optimization dynamics and spectral geometry without reducing every downstream failure to an architectural impossibility: \citet{zeng2024lora} characterize exact rank thresholds for LoRA expressivity, \citet{biderman2024lora} document the learn-less/forget-less capacity--regularization trade-off, and \citet{shuttleworth2024illusion} expose intruder singular directions differentiating LoRA from full fine-tuning. Similarly, weight-space composition analyses \citep{ilharco2023taskarith,ortiz2023tangent} show that disentanglement depends heavily on linearization regime. Against this backdrop, any formal claim regarding frozen-backbone interfaces must state the exact hypotheses under which it holds.
+
+Let $\mathcal{M}_{\theta_0}$ denote a frozen pretrained backbone and consider the five stylized interface models analyzed in \code{Stage12Math.C1..C5}, summarized by the hypothesis tuple $\mathcal{H}_{\mathrm{frz}} = (\mathcal{H}_{C1}, \mathcal{H}_{C2}, \mathcal{H}_{C3}, \mathcal{H}_{C4}, \mathcal{H}_{C5})$:
+\begin{itemize}[leftmargin=1.5em,itemsep=0.2em]
+\item $\mathcal{H}_{C1}$: An affine residual write $h(z) = h_0 + z r$ (or two columns $h_0 + R z$) enters a single parameter-free RMSNorm map $\gamma_\varepsilon(z) = \sqrt{D}\,h(z)/\sqrt{\|h(z)\|_2^2 + D\varepsilon}$, read by a \emph{fixed} $L_{\mathrm{read}}$-Lipschitz scalar functional $f : \R^D \to \R$.
+\item $\mathcal{H}_{C2}$: A scalar parameter $x$ enters through a single-site rank-$\le 1$ affine write $L(x) = h_0 + x r$ (or warped 1D line $h_0 + \phi(x) r$) feeding a \emph{fixed} family of affine readout normals $(w_i, b_i)$.
+\item $\mathcal{H}_{C3}$: Simplex routing probabilities are parameterized via the spherical-square map $\hat{p}_j(u) = u_j^2 / \|u\|_2^2$ trained under prediction-smoothed cross-entropy $L_\varepsilon(u)$, or produced by a \emph{fixed} linear map $P \in \R^{d \times D}$ without mode weight tying.
+\item $\mathcal{H}_{C4}$: Physical/flag features enter as a \emph{final} pre-RMSNorm additive write into a bias-free linear unembedding, or through two static window vectors $r_1, r_2$, supervised with \emph{fixed} asymmetric weights $w_1 > w_2$ under $L_2$-regularized logistic loss.
+\item $\mathcal{H}_{C5}$: Complex inputs $w \in \C^d$ pass exclusively through a \emph{diagonal} linear operator $W = \diag(w)$ (or an entrywise-phase-invariant matrix) observed via an indexed Gram family $\langle W q_1, W q_2 \rangle$, self-probes $I_w(u,u) = |\langle u, Wu\rangle|^2$, real probes, or a \emph{fixed} pair of real simplex heads $P \in \R^{2 \times d}$.
+\end{itemize}
+
+\begin{theorem}[Frozen-Interface Scope Boundary and Constructive Escapes]
+\label{cn:thm:scope-boundary}
+None of the obstruction theorems in \code{Stage12Math.C1..C5} implies an expressivity or learnability impossibility for trainable multi-layer LoRA adaptation ($\Delta W_\ell = B_\ell A_\ell$ across attention and/or MLP blocks) trained with Softmax cross-entropy. Specifically, relaxing each component of $\mathcal{H}_{\mathrm{frz}}$ yields an exact mathematical escape witness already established inside the formal suite or by elementary algebra:
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
+\item \textbf{Escape from $\mathcal{H}_{C1}$ (Constant-Norm Lift):} Replacing the unbounded ray $h_0 + zr$ by the paired quadrature code $\psi(E) \in \R^{2K}$ (or $(K{+}1)$-dim compressed hard-step code $\phi(E)$) with scaled isometric columns $R^\top R = \beta^2 I$ and $R^\top h_0 = 0$ eliminates RMSNorm gain variation identically ($\|\gamma_\varepsilon(E)\|_2 = \sqrt{D}$ with constant scale $\sqrt{D}/\rho_0$, theorems \code{paired\_sqnorm}, \code{scaled\_write\_norm}). Multi-layer learned scaling and Layer/RMSNorm gains further depart from parameter-free single-site $\gamma_\varepsilon$.
+\item \textbf{Escape from $\mathcal{H}_{C2}$ (Readout Nullspace \& Rank-2 Lift):} First, curvature of an embedding curve $e(x)$ orthogonal to a readout normal incurs \emph{zero} decision error even for a rank-1 write (\code{rank1\_monotone\_threshold\_counterexamples}, Part~3). Second, expanding from rank~1 to rank~2 escapes band-indicator impossibility directly: writing $L_2(x) = (1, x, x^2) \in \R^3$ and $w = (r^2 - m^2, 2m, -1)$ yields $\langle w, L_2(x)\rangle = r^2 - (x-m)^2$, strictly positive on $(m-r, m+r)$ and strictly negative outside (cf.\ \code{barycentric\_dual\_linear\_separability\_and\_band\_realization}).
+\item \textbf{Escape from $\mathcal{H}_{C3}$ (Softmax \& Weight-Tied Attention):} Replacing $\hat{p}(u) = u^2/\|u\|_2^2$ with Softmax $\sigma(u)$ restores global convexity in logits and fixed-feature linear heads, removes all finite sign-orthant saddles, and eliminates the structural zero-gradient hyperplane $u_k = 0$ (\code{softmaxCE\_convex}, \code{softmaxCE\_sparse\_no\_finite\_stationary}). Weight-tied cross-token attention scorers $s_j = \Phi_\theta(H, k_j)$ satisfy key-reindexing $S_d$ equivariance identically (\code{sharedScorer\_reindex}) and prompt-renaming equivariance whenever feature--key covariance holds (\code{sharedScorer\_rename}).
+\item \textbf{Escape from $\mathcal{H}_{C4}$ (Routing, Orthonormalization \& Weight Balance):} Prompt-conditioned routing decouples slopes across disjoint legal token pairs (\code{routed\_write\_separation}); norm-balanced orthogonal columns ($a = b, \rho = 0$) achieve optimal conditioning $\kappa_2(G) = 1$ (\code{gram\_condition\_optimal\_iff}); and equalizing supervision weights ($w_1 = w_2$) collapses the common-prior desynchronization band $(-w_1/(2\mu), -w_2/(2\mu))$ to $\varnothing$ (\code{equal\_prior\_band\_nonempty\_iff}). Moreover, intermediate transformer blocks placed between a write layer and final RMSNorm break the single-step affine-order reduction.
+\item \textbf{Escape from $\mathcal{H}_{C5}$ (Non-Diagonal Mixing \& Bilinear Probes):} An $m \times d$ matrix $A$ is Gram-invariant under all entrywise phase rotations \emph{if and only if} every row has support size $\le 1$ (\code{entrywise\_phase\_blind\_iff\_row\_support\_le\_one}); consequently, a single row mixing two coordinates ($A_{r,j}, A_{r,k} \neq 0$, $j \neq k$) breaks per-mode $U(1)^d$ phase-blindness under a $\pi$-rotation. Likewise, non-Hermitian symmetric quadratic forms $u^\top W u$ separate conjugate pairs $(1,i)$ vs.\ $(1,-i)$ with one complex probe (\code{symQuad\_breaks\_conjugation}), and mixed complex probes $u \neq v$ recover full global-$U(1)$ equivalence (\code{all\_complex\_intensity\_eq\_iff\_globalU1Equiv}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each item follows directly from its cited formalized identity and one elementary check. For item~2, expanding $\langle(r^2 - m^2, 2m, -1), (1, x, x^2)\rangle = r^2 - m^2 + 2mx - x^2 = r^2 - (x-m)^2$ gives $>0$ iff $|x-m|<r$, whereas \code{rank1\_band\_indicator\_impossibility} rules out this sign pattern only along affine lines $h_0 + x r$. For item~5, if row $r$ has nonzero entries $A_{r,j}$ and $A_{r,k}$ ($j \neq k$), replacing $A_{r,j} \mapsto -A_{r,j}$ shifts the normal-matrix entry $(A^\dagger A)_{jk}$ by $-2\overline{A_{r,j}} A_{r,k} \neq 0$. Items~1, 3, and 4 restate the exact constructive clauses verified in \code{C1}, \code{C3}, and \code{C4}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Hypothesis-to-mechanism separation between the frozen interfaces formalized in \code{Stage12Math.C1..C5} and trainable LoRA/Softmax adaptation. Separate optimization phenomena outside $\mathcal{H}_{\mathrm{frz}}$ (rightmost column) are explicitly labeled as open questions not proved here.}
+\label{cn:tab:scope}
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+Module & Frozen Hypothesis ($\mathcal{H}_{\mathrm{frz}}$) & Why LoRA / Softmax Escapes & Separate Open Mechanism \\
+\midrule
+\code{C1} & Parameter-free RMSNorm on affine ray; fixed $L$-Lipschitz readout & Constant-norm basis, multi-layer norm gains, adaptive residual scaling & Deep-layer signal-to-noise attenuation across frozen blocks \\
+\code{C2} & Single-site rank-$\le 1$ write; fixed readout normals & Rank $\ge 2$ adapters, nonlinear MLP layers, nullspace alignment & Whether pretrained numeric circuits lie causally in curved coords \\
+\code{C3} & $\hat{p}(u)=u^2/\|u\|_2^2$, smoothed CE, untied linear $P$ & Softmax CE convexity; tied cross-token attention scorers & Finite-sample generalization of prompt-rename covariance \\
+\code{C4} & Final pre-norm write; static $2$-col $R$; $w_1 > w_2$ & Intermediate blocks, QR-balanced cols, equalized weights & Adam momentum / clip interactions under multi-task gradients \\
+\code{C5} & Diagonal $W$, Gram-factoring, self/real probes, fixed $P \in \R^{2 \times d}$ & Dense cross-token mixing, mixed probes, non-Hermitian bilinears & Zero-init odd-parity ($\mathbb{Z}_2$) gradient saddles under frozen-backbone LoRA \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{cn:tab:scope} highlights the methodological payoff of this boundary: whenever a trainable LoRA system struggles on a coherent or symmetric reasoning task---for instance, due to an odd-parity zero-first-order-gradient saddle at zero-initialized adapter matrices $B_\ell = 0$, or due to gradient-clip interference across heterogeneous tasks \citep{navon2022nashmtl,senushkin2023alignedmtl}---that phenomenon lies \emph{outside} \code{Stage12Math.C1..C5} and requires its own optimization proof and controlled experiment.
+
+\section{Taxonomy of the Five Frozen-Interface Obstructions}
+\label{cn:sec:taxonomy}
+
+We summarize the exact theorems, sharp constants, and proof architectures of all five modules. Complete identifier-level traceability to the Lean~\code{4.36.0} declarations appears in Appendix~\ref{cn:sec:appendix}.
+
+\subsection{C1: RMSNorm Ray Saturation and Constant-Norm Multi-Knot Remedies (38 Theorems)}
+\label{cn:sec:c1}
+
+Normalization geometry governs stability and feature dynamic range across modern Transformer families \citep{dehghani2023vit22b,zhai2023entropy,wortsman2023proxies}, motivating hyperspherical architectures \citep{loshchilov2024ngpt} and normalization-free smooth maps \citep{zhu2025dyt}. Module \code{Stage12Math.C1} analyzes what occurs when a continuous scalar $z \in \R$ is written affinely into a \emph{parameter-free} RMSNorm layer $\gamma_\varepsilon(z) = \sqrt{D}\, h(z) / \sqrt{\|h(z)\|_2^2 + D\varepsilon}$ ($D \ge 1$, $\varepsilon \ge 0$, $h(z) = h_0 + zr$, $b = \|r\|_2 > 0$).
+
+\paragraph{Centered Geometry and Universal Two-Point Product Law.}
+Let $v = r/b$, $z_* = -\langle h_0, r\rangle/b^2$, $p = h_0 + z_* r$ ($p \perp v$), $A = \|p\|_2$, $C = D\varepsilon$, $B = \sqrt{A^2 + C}$, $u = z - z_*$, $t = bu$, and $\rho(z) = \sqrt{B^2 + t^2}$. Then $\|h(z)\|_2^2 = A^2 + b^2 u^2$ (\code{centered\_ray\_decomposition}), and for $A > 0$ the trajectory traces an open semicircle ($\varepsilon = 0$) or open half-ellipse ($\varepsilon > 0$) (\code{ray\_circle\_or\_ellipse}); non-orthogonality merely translates the peak to $z_*$. Whenever $B > 0$, pure algebraic rationalization gives the exact coordinate derivative limit (\code{ray\_difference\_quotient\_tendsto}) and exact squared speed (\code{ray\_speed\_sq}):
+\begin{equation}
+\label{cn:eq:c1-speed}
+\|\gamma_\varepsilon'(z)\|_2^2 = \frac{D b^2 B^2}{\rho(z)^4} - \frac{D b^2 C t^2}{\rho(z)^6} \le \frac{D b^2 B^2}{(B^2 + b^2 (z-z_*)^2)^2},
+\end{equation}
+with equality everywhere for $\varepsilon = 0$ and at $z = z_*$ for all $\varepsilon \ge 0$ (\code{ray\_speed\_le\_envelope}). In the collinear regularized branch ($A=0, \varepsilon > 0$), exact speed decays faster as $O(|z|^{-3})$ (\code{collinear\_ray\_cases}). Applying Lagrange's identity $(B^2+b^2u_1^2)(B^2+b^2u_2^2) - B^2b^2(u_1-u_2)^2 = (B^2+b^2 u_1 u_2)^2 \ge 0$ (\code{lagrange\_two\_point}) yields a universal tradeoff valid for arbitrary non-orthogonality, all $\varepsilon \ge 0$, and any $L_{\mathrm{read}}$-Lipschitz readout $f : \R^D \to \R$ with upper Dini sensitivity $S(z)$ (\code{ray\_speed\_product}, \code{readout\_sensitivity\_product}):
+\begin{equation}
+\label{cn:eq:c1-prod}
+\|\gamma_\varepsilon'(z_1)\|_2 \cdot \|\gamma_\varepsilon'(z_2)\|_2 \le \frac{D}{(z_1 - z_2)^2},
+\qquad
+S(z_1) \cdot S(z_2) \le \frac{D\, L_{\mathrm{read}}^2}{(z_1 - z_2)^2}
+\qquad (z_1 \neq z_2).
+\end{equation}
+Equality in the geometric product holds iff $\varepsilon = 0$ and $A^2 + b^2(z_1-z_*)(z_2-z_*) = 0$ (\code{ray\_speed\_product\_eq\_iff}). If $S(z_0) \ge \Lambda > 0$, then at $|z - z_0| \ge \delta$ we obtain $S(z) \le D L_{\mathrm{read}}^2 / (\Lambda \delta^2)$ (sharpened at $z_0 = z_*$ by \code{center\_leverage\_tradeoff}); this refutes the linear-$L_{\mathrm{read}}$ draft formula $D L_{\mathrm{read}}/(\Lambda \delta^2)$ for every $L_{\mathrm{read}} > 1$ via the witness $D=2, h(z) = e_1 + z e_2, f(x) = 4 x_2, \delta = 1$ giving $S(1) = 2 > \sqrt{2}$ (\code{one\_power\_lipschitz\_counterexample}).
+
+\paragraph{Chord Compression, Threshold Collapse, and Two-Column Crowding.}
+Lifting $h(z)$ to $X(z) = (h(z), \sqrt{C}) \in \R^{D+1}$ yields calculus-free chord bounds valid for all $\varepsilon \ge 0$ (\code{normalized\_chord\_identity}): global Lipschitz $d(b/B)|z_2-z_1|$ (\code{ray\_chord\_global}), same-side reciprocal compression $d(B/b)(u_1^{-1}-u_2^{-1})$ (\code{ray\_chord\_same\_side}), and endpoint collapse $d B/(b|u|)$ (\code{ray\_chord\_to\_endpoint}). Contrary to claims that a single normalized ray cannot move its threshold, the unit head $w_\tau = (Av - bs e)/H$ ($s=\tau-z_*, H=\sqrt{A^2+b^2 s^2}$) realizes $g_\tau(z) \ge 0 \iff z \ge \tau$ for every finite $\tau$; what collapses is its optimal crossing slope $g_\tau'(\tau) = \Theta(|\tau-z_*|^{-2})$ and outward tail margin $\Theta(|\tau-z_*|^{-1})$ (\code{threshold\_head\_optimal}, \code{threshold\_slope\_and\_tail}). Two columns $R = [r_1, r_2]$ preserve far-field ratios $Rq/\|Rq\|_2$ (\code{two\_write\_radial\_limit}), yet suffer $O(1/|z_2|)$ cross-window crowding (\code{two\_write\_crowding}) and realize a $z_2$-independent threshold $z_1 \ge \tau$ iff $w^\top r_2 = 0$, $w^\top(h_0+\tau r_1)=0$, and $w^\top r_1 > 0$ (\code{two\_write\_threshold\_iff}).
+
+\paragraph{Constructive Constant-Norm Multi-Knot Remedy.}
+Standard $\{0,1\}$ thermometers have non-constant squared norm (\code{thermometer\_sqnorm}), while pure bipolar codes $\sigma(E) \in \{-1,+1\}^K$ have antipodal extremes satisfying $(+\mathbf{1})^\top S(-\mathbf{1}) = 0$ for every skew-symmetric matrix $S^\top = -S$ (\code{skew\_antipodal\_zero}, \code{bipolar\_extremes\_indistinguishable}). By contrast, for nondecreasing knot activations $u_k : \R \to [0,1]$, the paired quadrature basis
+\begin{equation}
+\label{cn:eq:c1-paired}
+\psi_k(E) = \frac{c}{\sqrt{K}}\Bigl(\sqrt{1-u_k(E)},\; \sqrt{u_k(E)}\Bigr) \in \R^2, \qquad k \in \{0,\dots,K-1\},
+\end{equation}
+maintains exact constant norm $\|\psi(E)\|_2 = c$ (\code{paired\_sqnorm}), separates every hard step knot with uniform margin $\pm c/\sqrt{2K}$ (\code{paired\_step\_margin}) and every ramp around its midpoint (\code{paired\_ramp\_sign}), and under block-rotation $S = \bigoplus_k \bigl(\begin{smallmatrix}0 & -1\\ 1 & 0\end{smallmatrix}\bigr)$ (\code{paired\_skew\_isometry}) obeys $\psi(E_1)^\top S \psi(E_2) \ge \frac{c^2}{K}\sum_k (u_k(E_1)-u_k(E_2))$ for $E_1 \ge E_2$, strictly positive iff some knot changes (\code{quadrature\_order}, \code{paired\_order\_bound}, \code{paired\_order\_pos\_iff}, \code{paired\_step\_order\_exact}). For hard step knots, collapsing the $K$ identical sum coordinates compresses $2K \to K+1$ \emph{isometrically} via $\phi(E) = \frac{c}{\sqrt{2}}(1, \sigma(E)/\sqrt{K})$ with identical Gram matrix, margins, and skew-bilinear order (\code{augmented\_step\_gram}, \code{augmented\_step\_order}). Scaled isometric writes ($R^\top R = \beta^2 I, R^\top h_0 = 0$) eliminate RMSNorm distortion identically (\code{scaled\_write\_norm}, \code{scaled\_write\_chord}), and under baseline leakage $|\langle h_0, R\psi(E)\rangle| \le \eta$ ($2\eta < \rho_0^2 = a^2 + \beta^2 c^2 + D\varepsilon$), deviation from constant gain obeys $\Delta_\eta = 2\sqrt{D}\eta / (\rho_0(\rho_0 + \sqrt{\rho_0^2 - 2\eta}))$, preserving step margin $\frac{\sqrt{D}\beta c}{\rho_0\sqrt{2K}} - \Delta_\eta$ (\code{write\_gain\_perturbation}, \code{perturbed\_step\_margin}).
+
+\subsection{C2: Curved Numeral Manifolds vs.\ Fixed-Readout Obstructions (9 Theorems)}
+\label{cn:sec:c2}
+
+Mechanistic interpretability studies show that pretrained language models encode numeric, spatial, temporal, and cyclic concepts along non-trivial geometric manifolds, including Fourier/trigonometric features, helices, base-10 digit circles, and linear subspaces \citep{gurnee2024spacetime,park2024linear,zhou2024fourier,engels2025nonlinear,levy2025digits,kantamneni2025trig,mcleish2024abacus,nanda2023grokking}. Module \code{Stage12Math.C2} separates \emph{geometric approximation error} in ambient space from \emph{decision failure} at a fixed readout.
+
+\paragraph{Falsification of Curvature-Implies-Failure.}
+Theorem \code{rank1\_monotone\_threshold\_counterexamples} disproves three sweeping claims: \emph{(i)}~with free threshold-dependent bias $b(\tau)$, any $r \neq 0$ realizes all $\mathbf{1}[x \ge \tau]$ and $\mathbf{1}[x \le \tau]$; \emph{(ii)}~with zero bias and $r \neq 0, h_0 \notin \spann\{r\}$, Gram--Schmidt weights realize exact $x - \tau$; and \emph{(iii)}~the helix $e(x) = (1, x, R\cos\omega x, R\sin\omega x)$ sits at constant distance $|R|$ from $L(x) = (1, x, 0, 0)$ (and extends to arbitrary affine rank via orthogonal Fourier blocks), yet matches frozen zero-bias $w_\tau = (-\tau, 1, 0, 0)$ identically with \emph{zero} readout error.
+
+\paragraph{Sharp Geometric Lower Bounds and Fixed-Readout Obstructions.}
+For three knots $x_0 < x_1 < x_2$ with $\lambda = (x_1-x_0)/(x_2-x_0)$ and chord defect $\delta = e(x_1) - ((1-\lambda)e(x_0) + \lambda e(x_2))$, every rank-$\le 1$ affine map $L(x) = h_0 + xr$ incurs minimax error $\max_i \|e(x_i) - L(x_i)\|_2 \ge \|\delta\|_2/2$, attained by the shifted chord (\code{rank1\_affine\_three\_knot\_minimax\_error}). On any helical/circular 2D projection of radius $R$, this yields $\ge R/2$ (\code{helical\_three\_knot\_affine\_lower\_bound}). Even when an arbitrary nonlinear reparameterization $\phi(x)$ is allowed along any one-dimensional affine line in $\R^D$, a quartet spaced by quarter turns still incurs worst-case error at least $R/\sqrt{2}$, which is tight in the plane (\code{arbitrary\_line\_quarter\_turn\_lower\_bound}). On the readout side, no affine readout of $h_0 + xr$ realizes a 2-threshold band indicator on an outside--inside--outside triple (\code{rank1\_band\_indicator\_impossibility}); any nontrivial nonnegative dependence $\sum_i a_i s_i w_i = 0$ among frozen oriented normals defeats every affine write regardless of biases (\code{frozen\_positive\_dependence\_readout\_obstruction}); and for zero-bias semicircle tangent normals $w_t = (-\sin t, \cos t)$ on $(0, \pi)$, \emph{every three} distinct interior thresholds are simultaneously realizable whereas \emph{no four} are (\code{zero\_bias\_semicircle\_three\_yes\_four\_no}, via strict concavity of $\sin$ on $[0,\pi]$).
+
+\paragraph{Barycentric Spline Alignment.}
+On any strictly increasing knot grid $c_0 < \dots < c_n$, piecewise-linear hat interpolation is 2-sparse, exact at every knot, and under quadratic Taylor remainder $L_2$ satisfies $\|\hat{e}(x) - e(x)\|_2 \le \frac{L_2}{2}(x-c_m)(c_{m+1}-x) \le \frac{L_2}{8}(c_{m+1}-c_m)^2$ (sharp on a parabola), transferring to sign preservation for any $C$-Lipschitz score with margin $> C\varepsilon$ (\code{barycentric\_knot\_interpolation\_exact\_and\_quadratic\_bound}). Given biorthogonal anchors $\langle u_i, E_j\rangle = \delta_{ij}$, linear heads recover arbitrary knot values, exact continuous $x - \tau$ on $[c_0, c_n]$, and exact signed $\{-1, +1\}$ band indicators (\code{barycentric\_dual\_linear\_separability\_and\_band\_realization}).
+
+\subsection{C3: Spherical-Square Simplex Saddle, Spike Scale, and \texorpdfstring{$S_d$}{Sd} Equivariance (38 Theorems)}
+\label{cn:sec:c3}
+
+Hadamard (squared) simplex parameterizations $\hat{p}_j(u) = u_j^2 / \|u\|_2^2$ replace simplex projections with smooth spherical geometry \citep{li2023hadamard,liu2023hadamardpg}, yet introduce structural non-convexities absent from Softmax attention \citep{edelman2022inductive,tarzanagh2023svm,hahn2024sensitive}. Module \code{Stage12Math.C3} analyzes both maps side by side alongside permutation symmetry \citep{lim2023signnet}.
+
+\paragraph{Fibers, KKT Optimum, and Maximal-Mass Non-Convexity.}
+For $t \in \Delta^{d-1}$, the map $\hat{p}$ is scale- and sign-invariant (\code{sqSimplex\_mem\_simplex}, \code{sqSimplex\_sign\_scale\_invariant}), and its unit-sphere fiber bijects with $\{\pm 1\}^{\supp(t)}$ of exact cardinality $2^{|\supp(t)|}$ (\code{sqSimplex\_fiber\_equiv\_signs}, \code{sqSimplex\_fiber\_card}). Under prediction-smoothed cross-entropy $L_\varepsilon(u) = -\sum_i t_i \log((1-\varepsilon)\hat{p}_i(u) + \varepsilon/d)$ with $\alpha = \frac{\varepsilon}{d(1-\varepsilon)}$, the KKT minimizer is thresholded $q_i^{\mathrm{opt}} = \max(t_i/c - \alpha, 0)$ (\code{smoothCE\_min\_iff\_threshold}), so $q^{\mathrm{opt}} = t$ holds \emph{iff} $t$ is uniform on $\supp(t)$ (\code{smoothCE\_self\_min\_iff}). Negating a coordinate in a two-mode target yields midpoint squared-$L_2$ error $1/2$ and smoothed-CE Jensen barrier $\frac{1}{2}\log\frac{((A+B)/2)^2}{AB} > 0$ ($\approx 6.103$ nats at $d=8, \varepsilon=10^{-5}$; \code{sqCE\_midpoint\_gap}), lifting to weight matrices $P$ (\code{linearHead\_midpoint\_witness}). For general targets ($|\supp(t)| \ge 2$) and all $\varepsilon \in (0,1)$, flipping a \emph{maximal-mass} coordinate strictly increases $L_\varepsilon$ (\code{sqCE\_flip\_argmax\_strict}), whereas flipping a non-maximal active coordinate can \emph{decrease} $L_\varepsilon$ (counterexample $d=2, \varepsilon=1/2, t=(1/4,3/4)$; \code{sqCE\_nonmax\_flip\_counterexample}).
+
+\paragraph{Zero-Coordinate Wall, Spike Scale, and Sharp Frobenius Jacobians.}
+For $r = \|u\|_2 > 0$, $\partial_k \hat{p}_j = \frac{2u_k}{r^2}(\delta_{jk} - \hat{p}_j)$ with radial nullity (\code{sqSimplex\_partial}, \code{sqSimplex\_radial\_null}). Under $\varepsilon > 0$, writing $x_k = u_k/r$ and $T(q) = \sum_i \frac{t_i q_i}{q_i+\alpha}$, we obtain $r\,\partial_k L_\varepsilon = 2 x_k T(q) - \frac{2 t_k x_k}{x_k^2+\alpha}$ (\code{sqCE\_partial}). Thus $u_k = 0$ has identically zero normal gradient and exact normal Hessian eigenvalue $\lambda_k^\perp = \frac{2}{r^2}(T(q) - t_k/\alpha)$ (\code{sqCE\_wall\_second\_deriv}), which can be \emph{strictly positive} even for $t_k > 0$ when $0 < t_k < \alpha/(1+2\alpha)$ (\code{sqCE\_wall\_positive\_curv\_counterexample}). Crucially, $|x_k| = \sqrt{\alpha}$ is not a dead zone but the peak of a steep spike with magnitude $|t_k/\sqrt{\alpha} - 2\sqrt{\alpha}\,T(q)|$ (\code{sqCE\_spike\_eval}); at $d=8, \varepsilon=10^{-5}$, $\alpha^{-1/2} \approx 894.42$ (correcting a factor-of-2 draft error of $447$). Complete stationary-set classification is given by \code{sqCE\_stationary\_iff}, while genuine $O(\sqrt{q_k})$ attenuation holds for bounded-gradient losses ($r|\partial_k(\Phi\circ\hat{p})| \le 2\sqrt{q_k}(1-q_k)\osc(g)$; \code{sqLoss\_grad\_bound}).
+
+Affine-energy objectives attain extrema at simplex vertices (\code{affine\_energy\_bounds}). Exact Frobenius Jacobian norms satisfy $\|J_{\hat{p}}(u)\|_F^2 = \frac{4}{r^2}(1 - \|\hat{p}\|_2^2) \le \frac{4}{r^2}(2\eta - \frac{d}{d-1}\eta^2)$ near a vertex $1-\eta$ (\code{sqJac\_frob\_sq}, \code{sqJac\_vertex\_bound}), whereas Softmax obeys $\|J_\sigma(u)\|_F^2 = S_2 - 2S_3 + S_2^2 \le 4\eta^2(1-\eta)^2$ for all $d \ge 1$ and $\eta \in [0, 1/2]$ (\code{softmaxJac\_frob\_sq}, \code{softmaxJac\_vertex\_bound})---refuting the weaker draft bound $\sqrt{2}\eta$ on $0 < \eta < 1 - 1/\sqrt{2}$ (\code{softmaxJac\_binary\_counterexample\_sqrt2}).
+
+\paragraph{Softmax Convexity, Reverse-KL Barrier, and $S_d$ Equivariance.}
+Log-sum-exp is convex and strictly convex modulo $\R\mathbf{1}$ (\code{lse\_convex}, \code{lse\_strict\_convex\_mod\_const}), making Softmax CE convex in logits and empirical linear-head averages (\code{softmaxCE\_convex}, \code{softmaxCE\_linear\_empirical\_convex}), with exact derivative $\sigma_k - t_k$ (\code{softmaxCE\_partial}), exact KL first-order gap $D_{\mathrm{KL}}(\sigma(u)\|\sigma(v))$ (\code{softmaxCE\_firstOrderGap}), unique minimizing line for interior $t > 0$ (\code{softmaxCE\_critical\_iff}), and no finite stationary logits for sparse $t$ (\code{softmaxCE\_sparse\_no\_finite\_stationary}). Under unsupervised affine energy $v^\top \sigma(u)$, adding convex uniform Reverse-KL $\lambda \KL(\Unif\|\sigma(u))$ produces a non-vanishing restoring gradient $\lambda(s_k - 1/d)$ (\code{uniformKL\_logit\_grad}) and sharp stationary floor $\frac{2\lambda}{d(\lambda + R + \sqrt{(\lambda+R)^2 - 4R\lambda/d})} \ge \frac{\lambda}{d(\lambda+R)}$ (\code{uniformKL\_stationary\_floor}, $R = \osc(v)$). Finally, a linear head intertwines $S_d$ iff $\rho(\pi)^\top w_{\pi(j)} = w_j$ (\code{intertwiner\_iff\_rows}), collapsing invariant inputs to uniform (\code{invariant\_input\_constant}), whereas shared scorers $s_j = \Phi(H, k_j)$ guarantee key-reindexing equivariance automatically (\code{sharedScorer\_reindex}) and prompt-renaming equivariance iff feature--key covariance holds (\code{sharedScorer\_rename}).
+
+\subsection{C4: Cross-Primitive Write Collision, Schur Collapse, and Weight Desynchronization (37 Theorems)}
+\label{cn:sec:c4}
+
+Multi-task interference and subspace conflict \citep{navon2022nashmtl,senushkin2023alignedmtl} manifest acutely when heterogeneous fields and window vectors share frozen pre-norm residual pathways. Module \code{Stage12Math.C4} decomposes this interference into three orthogonal laws.
+
+\paragraph{RMSNorm Order Invariance and Corrected Knife-Edge.}
+For a final pre-RMSNorm additive write $h + zr$ into a bias-free linear head $W\Gamma$, the positive token-independent scale $s(z) = (\varepsilon + \|h+zr\|^2/D)^{-1/2} > 0$ preserves every strict order, tie, and argmax set identically with the affine numerator $a_t + d_t z$ (\code{rms\_scale\_pos}, \code{rms\_affine\_logits}, \code{rms\_order\_invariance}), though margin magnitude saturates and intermediate transformer blocks break exactness. Exact positive/negative foreign-token takeover thresholds and the all-$z$ single-foreign vertex criterion are proved in \code{takeover\_pos\_iff}, \code{takeover\_neg\_iff}, and \code{strict\_grammar\_vertex\_iff}. For two disjoint legal pairs across all $z \in \R$, strict grammar safety holds \emph{iff} both endpoint slopes match ($d_{1-}=d_{2-}, d_{1+}=d_{2+}$) \emph{and} all four paired intercept inequalities hold (\code{simultaneous\_grammar\_iff}, \code{knife\_edge\_equal\_slope\_and\_mean}); slope equality plus $z=0$ legality alone is falsified by legal lines $(2+z, -2-z)$ vs.\ foreign $(z, 1-z)$, where $1-(-2)=3 > 0$ at $z=-2$ (\code{knife\_edge\_intercept\_counterexample}). Prompt-routed writes eliminate this coupling cleanly (\code{routed\_write\_separation}).
+
+\paragraph{Unequal-Norm Window Schur Collapse and Gram Optimality.}
+For any $r_1, r_2$ in a real inner-product space with norms $a, b$ and cosine $\rho$, the Schur decomposition reads $\|u r_1 + v r_2\|^2 = a^2(1-\rho^2)u^2 + (\rho a u + b v)^2$ (\code{window\_schur\_decomposition}, reducing to common/differential form when $a=b$ in \code{window\_common\_differential\_equal\_norm}). Any distractor-rejecting readout ($\langle w, r_2\rangle = 0$) obeys $|\langle w, r_1\rangle|^2 \le \|w\|^2 a^2 (1-\rho^2)$, attained by the Gram--Schmidt residual (\code{window\_selective\_readout\_bound}, \code{window\_selective\_readout\_attained}). Single-layer unidentifiability occurs iff $\rho^2 = 1$ (\code{window\_kernel\_iff}, \code{window\_nonidentifiable\_iff}); moreover, the $2 \times 2$ Gram matrix satisfies $(\tr G)^2 - 4\det G = (a^2 - b^2)^2 + (2ab\rho)^2 \ge 0$, reaching optimal conditioning $\kappa_2(G) = 1$ \emph{iff both} $\rho = 0$ \emph{and} $a = b$ (\code{gram\_trace\_det\_gap}, \code{gram\_condition\_optimal\_iff}).
+
+\paragraph{Asymmetric Field-Weight Logistic Desynchronization.}
+Under composite supervision $\ell_{S1} + \frac{\lambda}{T}\sum_{t=1}^T \ell_t$, the effective field-weight ratio is $w_S/w_A = 1 + T/\lambda$ ($71\times$ at $T=7$, $81\times$ at $T=8$, $\lambda=0.1$; \code{decision\_weight\_ratio}, vs.\ $1$ when equalized in \code{equal\_decision\_weight\_ratio}). On a shared coordinate, $|g_1| > (w_2/w_1)|g_2|$ fixes instantaneous gradient sign (\code{gradient\_sign\_dominance}, \code{weighted\_gradient\_sign\_dominance}; governing SignSGD and step-1 Adam, whereas momentum can temporarily override later steps). Using derivative-free softplus support (\code{sigNeg\_range}, \code{sigNeg\_strictAnti}, \code{softplus\_support}), the unique global minimizer of $J_i(t) = w_i \log(1+e^{-(b_i+t)}) + \frac{\mu}{2} t^2$ satisfies the exact sign law $\operatorname{sign}(b_i + t_i^*) = \operatorname{sign}(b_i + w_i/(2\mu))$ (\code{kkt\_exists\_unique}, \code{l2\_reg\_min\_gap}, \code{l2\_reg\_min\_iff\_kkt}, \code{l2\_reg\_margin\_sign\_iff}), yielding a $(+,-)$ desynchronization rectangle (\code{twofield\_min\_iff}, \code{twofield\_desync\_rectangle\_iff}), a common-prior band $-w_1/(2\mu) < b < -w_2/(2\mu)$ that is nonempty \emph{iff} $w_1 > w_2$ (\code{equal\_prior\_desync\_band}, \code{equal\_prior\_band\_nonempty\_iff}), Euclidean norm-ball equivalence (\code{ball\_min\_from\_multiplier}), and an exact opposing-leverage 1D criterion (\code{opposed\_leverage\_exists\_unique}, \code{opposed\_leverage\_min\_iff\_kkt}, \code{opposed\_leverage\_margin\_iff}).
+
+\subsection{C5: Diagonal Phase-Blindness, \texorpdfstring{$O(2)/U(1)$}{O(2)/U(1)} Quotients, and Sharp \texorpdfstring{$3d-2$}{3d-2} Probe Minimality (17 Theorems)}
+\label{cn:sec:c5}
+
+Complex-valued signal representation poses fundamental identifiability questions absent from real-valued magnitudes \citep{lee2022cvnn,bendory2022algebraic,grohs2023gabor,edidin2023cryst}. Let $W = \diag(w)$ for $w \in \C^d$, $B_w(u,v) = \langle u, Wv\rangle = \sum_j \overline{u_j} w_j v_j$, $I_w(u,v) = |B_w(u,v)|^2$, and $J_w(u_1,v_1; u_2,v_2) = B_w(u_1,v_1)\overline{B_w(u_2,v_2)}$.
+
+\paragraph{Diagonal Gram Blindness and Matrix Boundary.}
+Indexed Gram equality $\langle W q_1, W q_2\rangle = \langle W' q_1, W' q_2\rangle$ holds iff $\|Wq\|_2^2 = \|W'q\|_2^2$ iff $|w_j|^2 = |w'_j|^2$ iff $w' \in U(1)^d \cdot w$ (\code{diagGram\_phaseRotate\_invariant}, \code{diagGram\_eq\_iff\_coordU1Equiv}), forcing any Gram-factoring readout to be constant on each $U(1)^d$ orbit (\code{gram\_factoring\_readout\_phase\_blind}). (Probabilistically, zero mutual information requires conditioning on $|W|$, i.e.\ $I(F;\Theta \mid |W|) = 0$, and rounding real/imaginary parts separately breaks pre-quantization phase invariance.) Inter-window cross-Grams expose $\overline{w_{\mathrm{old},j}} w_{\mathrm{safe},j}$ while staying invariant to common per-mode phase rotations (\code{crossWindowGram\_eq\_iff\_mode\_products}). For general $A \in \C^{m \times d}$, Gram equality is equivalent to $A^\dagger A = (A')^\dagger A'$ (\code{matrixGram\_eq\_iff\_normal\_matrix\_eq}), and invariance under all entrywise phase rotations holds \emph{iff} every row has support size $\le 1$ (\code{entrywise\_phase\_blind\_iff\_row\_support\_le\_one}).
+
+\paragraph{Exact $O(2)$ vs.\ $U(1)$ Quotients and Mixed-Probe Polarization.}
+Every global-$U(1)$-invariant real-linear functional vanishes identically, so quadratic degree~2 is minimal (\code{coherent\_scaling\_and\_u1\_invariance}). Both self-probes $I_w(u,u)$ ($u \in \C^d$) and real probes $I_w(u,v)$ ($u,v \in \R^d$) are conjugation-blind (chiral witness $e_0 + i e_1$ vs.\ $e_0 - i e_1$; \code{self\_and\_real\_probe\_conjugation\_blind}) and determine \emph{exactly} the $O(2) = U(1) \rtimes \Z_2$ quotient (\code{self\_and\_real\_probe\_exact\_o2\_quotient}). By contrast, non-Hermitian $u^\top W u$ breaks conjugation with a single probe ($u = e_0 + (1+i)e_1$ yields $|Q|^2 = 1$ vs.\ $9$; \code{symQuad\_breaks\_conjugation}), and mixed complex probes $u \neq v$ recover $\operatorname{Re}(\overline{w_a}w_b)$ and $\operatorname{Im}(\overline{w_a}w_b)$ via four-probe polarization (\code{mixed\_probe\_polarization\_recovery}), yielding anchor-free global $U(1)$ completeness on all $\C^d$ (\code{all\_complex\_intensity\_eq\_iff\_globalU1Equiv}).
+
+\paragraph{Support-Graph Connectivity, Sharp $3d-2$ Bound, and Dual-Simplex Collision.}
+On a symmetric edge graph $G$, powers plus edge products identify $w \bmod U(1)$ iff the induced subgraph on $S(w) = \{j : w_j \neq 0\}$ is connected; thus an anchor-$a$ star breaks down at $w_a = 0$ precisely when $d \ge 3$ (\code{edge\_graph\_identifiability\_and\_zero\_anchor\_breakdown}), while on chart $U_a = \{w : w_a \neq 0\}$ the $3d-2$ star probes recover $\overline{w_a} w_j$, the $\C^\times$ quotient $w_j/w_a$, and $w \bmod U(1)$ (\code{star\_intensity\_and\_u3\_quotient\_recovery}). Remarkably, \textbf{$3d-2$ is also universally necessary} on $U_a$: for \emph{any} $m$ fixed complex linear forms $L_k : \C^d \to \C$ whose squared moduli separate $U_a / U(1)$, real rank-nullity constructs $x_0 \in U_a$ and $h \notin \R\cdot(ix_0)$ with $|L_k(x_0 + sh)|^2 = |L_k(x_0 - sh)|^2$ whenever $m \le 3d-3$, forcing $3d \le m + 2$ (\code{fixed\_intensity\_chart\_lower\_bound}). This sharp chart bound complements generic anchor-free $4d-4$ sufficiency \citep{conca2015injectivity} and small non-generic frames such as the 11-vector $\C^4$ certificate \citep{vinzant2015frame}. Finally, $2d-1$ real scalars suffice for the complex correlator $J_w$ on $U_a$, and $J_w$ across all real simplex pairs is $U(1)$-complete (\code{crossCoherent\_basis\_and\_simplex\_complete}), whereas any \emph{fixed} pair of real simplex heads $P \in \R^{2\times d}$ identifies only $Pw \in \C^2 \bmod U(1)$ and necessarily suffers kernel collisions whenever $d \ge 3$---even when every individual mode power $|w_j|^2$ is supplied alongside $P$ (witness $(1,1,i)$ vs.\ $(1,1,-i)$; \code{fixed\_dual\_simplex\_heads\_projected\_fiber\_and\_collision}).
+
+\section{Audit Ledger of Falsified Draft Claims}
+\label{cn:sec:falsified}
+
+A core value of machine-checked formalization is catching plausible but false mathematical shortcuts before they enter downstream arguments. Table~\ref{cn:tab:falsified} collects ten draft claims falsified and replaced across \code{C1..C5}.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Selected draft inequalities and overclaims falsified during Lean~\code{4.36.0} formalization, with exact counterexamples and sharp corrected statements.}
+\label{cn:tab:falsified}
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+Mod. & Falsified Draft Claim & Sharp Correction / Counterexample \\
+\midrule
+\code{C1} & Off-center sensitivity $\le D L_{\mathrm{read}} / (\Lambda \delta^2)$ & Missing square: $D L_{\mathrm{read}}^2/(\Lambda \delta^2)$. Fails for $L>1$ ($D{=}2, L{=}4, \delta{=}1$: $2 > \sqrt{2}$). \\
+\code{C1} & Effective $a_{\mathrm{eff}}=\sqrt{a_\perp^2 + D\varepsilon}$ gives \emph{exact} $\varepsilon>0$ speed & Upper envelope only; collinear ray ($a_\perp=0,\varepsilon>0$) decays as $O(|z|^{-3})$, not $O(|z|^{-2})$. \\
+\code{C1} & Pure bipolar $\{-1,+1\}^K$ code supports skew-bilinear order & Antipodal extremes satisfy $(+\mathbf{1})^\top S(-\mathbf{1}) = 0$ for every $S^\top = -S$. \\
+\code{C2} & Curved / high-rank manifold $\implies$ rank-1 threshold failure & Helix $(1, x, R\cos\omega x, R\sin\omega x)$ has error $|R|$ everywhere yet $0$ readout error on $(-\tau,1,0,0)$. \\
+\code{C2} & Rank-1 affine write cannot realize monotone thresholds & Free bias $b(\tau)$ always works; zero bias works via Gram--Schmidt when $r \neq 0, h_0 \notin \spann\{r\}$. \\
+\code{C3} & Prediction-smoothed CE is minimized at $\hat{p} = p^*$ & KKT solution is $(p_i^*/c - \alpha)_+$; equals $p^*$ iff $p^*$ is uniform on $\supp(p^*)$. \\
+\code{C3} & $|x_k|=\sqrt{\alpha}$ is a dead zone (width $\sqrt{\varepsilon}$; peak $447$) & It is the peak of a gradient spike with factor $\alpha^{-1/2} \approx 894.42$ ($d{=}8,\varepsilon{=}10^{-5}$); $\lambda_k^\perp$ can be $>0$. \\
+\code{C3} & Softmax Jacobian satisfies $\|J_\sigma\|_F \le \sqrt{2}\eta$ near vertex & Sharp bound is $2\eta(1-\eta)$ ($\eta \le 1/2$), strictly exceeding $\sqrt{2}\eta$ on $(0, 1-1/\sqrt{2})$. \\
+\code{C4} & Equal slopes + $z=0$ legality ensure all-$z$ grammar safety & Fails on $(2+z,-2-z)$ vs.\ $(z,1-z)$ at $z=-2$ ($3>0$); requires all four intercept inequalities. \\
+\code{C5} & Fixed pair of real simplex heads is $U(1)$-complete & Collides on $\ker_\C P$ for all $d\ge 3$; witness $(1,1,i)$ vs.\ $(1,1,-i)$ even with all mode powers. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Machine-Checked Verification Accounting}
+\label{cn:sec:verification}
+
+All five modules in \code{Stage12Math.C1..C5} compile under Lean~\code{4.36.0} against a pinned \code{mathlib4} revision with \code{-DwarningAsError=true} in automated Cloud CI (detailed run identifiers, pinned revisions, and dual LF/raw-CRLF SHA-256 digests are recorded in the companion manifest \code{theorem\_manifest.json} and \code{README.md}; no local Lean execution is claimed). Every public theorem carries a 1:1 \code{\#print axioms} audit restricted strictly to \texttt{\{Classical.choice, Quot.sound, propext\}}. Table~\ref{cn:tab:accounting} separates physical line counts, comment-stripped code lines, public theorems, and private proof lemmas strictly so line counts are never conflated with theorem counts.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact formalization accounting for \code{Stage12Math.C1..C5} (Lean~\code{4.36.0}, Cloud-CI verified, \code{-DwarningAsError=true}, zero banned tokens, strict 3-axiom whitelist). Physical LOC is separated strictly from public theorems and private helper lemmas.}
+\label{cn:tab:accounting}
+\begin{tabular}{@{}l l r r r r r@{}}
+\toprule
+Module & Namespace & Pub.\ Thms & Priv.\ Lemmas & Total & Phys.\ LOC & Code LOC \\
+\midrule
+\code{C1\_RMSNormSaturation.lean} & \code{Stage12Math.C1} & 38 & 47 & 85 & 4{,}292 & 3{,}906 \\
+\code{C2\_NumeralManifold.lean} & \code{Stage12Math.C2} & 9 & 50 & 59 & 2{,}021 & 1{,}793 \\
+\code{C3\_SimplexSaddleSoftmax.lean} & \code{Stage12Math.C3} & 38 & 21 & 59 & 2{,}831 & 2{,}545 \\
+\code{C4\_WriteCollisionWindow.lean} & \code{Stage12Math.C4} & 37 & 5 & 42 & 1{,}370 & 1{,}146 \\
+\code{C5\_PhaseBlindCoherentLift.lean} & \code{Stage12Math.C5} & 17 & 35 & 52 & 2{,}745 & 2{,}437 \\
+\midrule
+\textbf{Total (This Companion Note)} & \code{Stage12Math.C1..C5} & \textbf{139} & \textbf{158} & \textbf{297} & \textbf{13{,}259} & \textbf{11{,}827} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and Non-Claims}
+\label{cn:sec:limitations}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
+\item \textbf{Frozen-Interface Scope Only:} Every theorem in \code{Stage12Math.C1..C5} proves a deductive consequence of $\mathcal{H}_{\mathrm{frz}}$ (Section~\ref{cn:sec:scope}). None establishes impossibility for full fine-tuning, trainable multi-layer LoRA, Softmax attention, or end-to-end complex-valued architectures.
+\item \textbf{Exact Arithmetic vs.\ Finite Precision:} Proofs operate over exact $\R$ and $\C$. Floating-point rounding (e.g., BF16 half-ULP quantization in gating layers) and symmetric integer clipping (separate real/imaginary rounding) can break exact phase invariance or alter near-tie margins, requiring separate empirical numerical audits.
+\item \textbf{No Empirical Performance Claims Here:} This short note introduces zero new GPU experiments, zero real-hardware RF benchmark results, and zero sealed-split evaluations. Empirical adaptation studies and optimization-saddle diagnostics (e.g., odd-parity zero-slope saddles under zero-initialized LoRA) belong strictly to the separate empirical companion manuscript (Table~\ref{cn:tab:portfolio}).
+\item \textbf{Single-Site vs.\ Multi-Layer Dynamics:} Single-site write bounds (\code{C1}, \code{C2}, \code{C4}) apply directly to isolated residual injections; when earlier injections feed subsequent nonlinear blocks, intermediate activations become coupled functions of prior writes and must be instrumented per layer.
+\end{enumerate}
+
+\appendix
+\section{Complete 139-Theorem Public Identifier Index}
+\label{cn:sec:appendix}
+
+For exact 1:1 traceability to the Lean~\code{4.36.0} source files and Cloud-CI axiom certificates, every public theorem verified in \code{Stage12Math.C1..C5} is enumerated below (line numbers and dual SHA-256 digests appear in \code{theorem\_manifest.json}).
+
+\paragraph{\code{Stage12Math.C1} (38 theorems, \code{C1\_RMSNormSaturation.lean}):}
+{\footnotesize\raggedright
+\code{centered\_ray\_decomposition}, \code{ray\_circle\_or\_ellipse}, \code{collinear\_ray\_cases}, \code{ray\_difference\_quotient\_tendsto}, \code{ray\_speed\_sq}, \code{ray\_speed\_le\_envelope}, \code{lagrange\_two\_point}, \code{ray\_speed\_product}, \code{ray\_speed\_product\_eq\_iff}, \code{readout\_sensitivity\_product}, \code{center\_leverage\_tradeoff}, \code{one\_power\_lipschitz\_counterexample}, \code{normalized\_chord\_identity}, \code{ray\_chord\_global}, \code{ray\_chord\_same\_side}, \code{ray\_chord\_to\_endpoint}, \code{threshold\_head\_optimal}, \code{threshold\_slope\_and\_tail}, \code{two\_write\_radial\_limit}, \code{two\_write\_crowding}, \code{two\_write\_threshold\_iff}, \code{thermometer\_sqnorm}, \code{skew\_antipodal\_zero}, \code{bipolar\_extremes\_indistinguishable}, \code{paired\_sqnorm}, \code{paired\_step\_margin}, \code{paired\_ramp\_sign}, \code{quadrature\_order}, \code{paired\_skew\_isometry}, \code{paired\_order\_bound}, \code{paired\_order\_pos\_iff}, \code{paired\_step\_order\_exact}, \code{augmented\_step\_gram}, \code{augmented\_step\_order}, \code{scaled\_write\_norm}, \code{scaled\_write\_chord}, \code{write\_gain\_perturbation}, \code{perturbed\_step\_margin}.\par}
+
+\paragraph{\code{Stage12Math.C2} (9 theorems, \code{C2\_NumeralManifold.lean}):}
+{\footnotesize\raggedright
+\code{rank1\_affine\_three\_knot\_minimax\_error}, \code{helical\_three\_knot\_affine\_lower\_bound}, \code{arbitrary\_line\_quarter\_turn\_lower\_bound}, \code{rank1\_monotone\_threshold\_counterexamples}, \code{rank1\_band\_indicator\_impossibility}, \code{frozen\_positive\_dependence\_readout\_obstruction}, \code{zero\_bias\_semicircle\_three\_yes\_four\_no}, \code{barycentric\_knot\_interpolation\_exact\_and\_quadratic\_bound}, \code{barycentric\_dual\_linear\_separability\_and\_band\_realization}.\par}
+
+\paragraph{\code{Stage12Math.C3} (38 theorems, \code{C3\_SimplexSaddleSoftmax.lean}):}
+{\footnotesize\raggedright
+\code{sqSimplex\_mem\_simplex}, \code{sqSimplex\_sign\_scale\_invariant}, \code{sqSimplex\_fiber\_equiv\_signs}, \code{sqSimplex\_fiber\_card}, \code{smoothCE\_min\_iff\_threshold}, \code{smoothCE\_self\_min\_iff}, \code{sqCE\_midpoint\_gap}, \code{sqCE\_flip\_argmax\_strict}, \code{sqCE\_nonmax\_flip\_counterexample}, \code{linearHead\_midpoint\_witness}, \code{sqSimplex\_partial}, \code{sqSimplex\_radial\_null}, \code{sqCE\_partial}, \code{sqCE\_spike\_eval}, \code{sqCE\_wall\_second\_deriv}, \code{sqCE\_wall\_positive\_curv\_counterexample}, \code{sqCE\_stationary\_iff}, \code{sqLoss\_grad\_bound}, \code{affine\_energy\_bounds}, \code{sqJac\_frob\_sq}, \code{sqJac\_vertex\_bound}, \code{softmaxJac\_frob\_sq}, \code{softmaxJac\_vertex\_bound}, \code{softmaxJac\_binary\_counterexample\_sqrt2}, \code{lse\_convex}, \code{lse\_strict\_convex\_mod\_const}, \code{softmaxCE\_convex}, \code{softmaxCE\_linear\_empirical\_convex}, \code{softmaxCE\_partial}, \code{softmaxCE\_firstOrderGap}, \code{softmaxCE\_critical\_iff}, \code{softmaxCE\_sparse\_no\_finite\_stationary}, \code{uniformKL\_logit\_grad}, \code{uniformKL\_stationary\_floor}, \code{intertwiner\_iff\_rows}, \code{invariant\_input\_constant}, \code{sharedScorer\_reindex}, \code{sharedScorer\_rename}.\par}
+
+\paragraph{\code{Stage12Math.C4} (37 theorems, \code{C4\_WriteCollisionWindow.lean}):}
+{\footnotesize\raggedright
+\code{rms\_scale\_pos}, \code{rms\_affine\_logits}, \code{rms\_order\_invariance}, \code{takeover\_pos\_iff}, \code{takeover\_neg\_iff}, \code{strict\_grammar\_vertex\_iff}, \code{simultaneous\_grammar\_iff}, \code{knife\_edge\_equal\_slope\_and\_mean}, \code{knife\_edge\_intercept\_counterexample}, \code{routed\_write\_separation}, \code{window\_schur\_decomposition}, \code{window\_common\_differential\_equal\_norm}, \code{window\_selective\_readout\_bound}, \code{window\_selective\_readout\_attained}, \code{window\_kernel\_iff}, \code{window\_nonidentifiable\_iff}, \code{gram\_trace\_det\_gap}, \code{gram\_condition\_optimal\_iff}, \code{decision\_weight\_ratio}, \code{equal\_decision\_weight\_ratio}, \code{gradient\_sign\_dominance}, \code{weighted\_gradient\_sign\_dominance}, \code{sigNeg\_range}, \code{sigNeg\_strictAnti}, \code{softplus\_support}, \code{kkt\_exists\_unique}, \code{l2\_reg\_min\_gap}, \code{l2\_reg\_min\_iff\_kkt}, \code{l2\_reg\_margin\_sign\_iff}, \code{twofield\_min\_iff}, \code{twofield\_desync\_rectangle\_iff}, \code{equal\_prior\_desync\_band}, \code{equal\_prior\_band\_nonempty\_iff}, \code{ball\_min\_from\_multiplier}, \code{opposed\_leverage\_exists\_unique}, \code{opposed\_leverage\_min\_iff\_kkt}, \code{opposed\_leverage\_margin\_iff}.\par}
+
+\paragraph{\code{Stage12Math.C5} (17 theorems, \code{C5\_PhaseBlindCoherentLift.lean}):}
+{\footnotesize\raggedright
+\code{diagGram\_phaseRotate\_invariant}, \code{diagGram\_eq\_iff\_coordU1Equiv}, \code{gram\_factoring\_readout\_phase\_blind}, \code{crossWindowGram\_eq\_iff\_mode\_products}, \code{matrixGram\_eq\_iff\_normal\_matrix\_eq}, \code{entrywise\_phase\_blind\_iff\_row\_support\_le\_one}, \code{coherent\_scaling\_and\_u1\_invariance}, \code{self\_and\_real\_probe\_conjugation\_blind}, \code{self\_and\_real\_probe\_exact\_o2\_quotient}, \code{symQuad\_breaks\_conjugation}, \code{mixed\_probe\_polarization\_recovery}, \code{all\_complex\_intensity\_eq\_iff\_globalU1Equiv}, \code{star\_intensity\_and\_u3\_quotient\_recovery}, \code{edge\_graph\_identifiability\_and\_zero\_anchor\_breakdown}, \code{fixed\_intensity\_chart\_lower\_bound}, \code{crossCoherent\_basis\_and\_simplex\_complete}, \code{fixed\_dual\_simplex\_heads\_projected\_fiber\_and\_collision}.\par}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
