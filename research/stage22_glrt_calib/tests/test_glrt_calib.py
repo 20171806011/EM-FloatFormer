@@ -308,7 +308,7 @@ class TestPackageHygiene(unittest.TestCase):
     def test_pure_lf_no_bom_no_host_paths_or_emails_and_finite_json(self) -> None:
         # Build forbidden markers dynamically so this test file contains zero literal leaks
         email_re = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-        win_user_re = re.compile(r"[A-Za-z]:\\Users\\", re.IGNORECASE)
+        win_user_re = re.compile(r"[A-Za-z]:" + chr(92) * 2 + "Users" + chr(92) * 2, re.IGNORECASE)
         posix_home_re = re.compile(r"/(?:home|Users)/[A-Za-z0-9_.-]+/")
 
         for path in sorted(PKG_DIR.rglob("*")):
