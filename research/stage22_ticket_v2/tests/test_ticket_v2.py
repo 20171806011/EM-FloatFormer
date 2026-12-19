@@ -58,12 +58,21 @@ from ..dot58_8_poison_pills import (
     make_valid_t_oracle_payload,
     run_all_poison_pills,
 )
+from ..build_ticket_v2_1 import (
+    DEFAULT_TICKET_V2_1_PATH,
+    build_ticket_v2_1,
+    check_ticket_v2_1,
+    compute_ticket_v2_1_sha256,
+    validate_ticket_v2_1_obj,
+)
 from ..gatekeeper_v2 import (
     evaluate_a_d0r_3seed_gate,
     evaluate_a_s1_gate,
     evaluate_a_s2_gate,
     evaluate_t_oracle_dual_gate,
     issue_downstream_launch_ticket,
+    resolve_ticket_codec_alias,
+    resolve_ticket_suffix_alias,
     verify_blind_domain_isolation,
     verify_confirm128_lock,
     verify_data_ledger,
@@ -528,6 +537,76 @@ class TestTicketV2(unittest.TestCase):
         for rel, exp_sha in expected.items():
             got_sha = hashlib.sha256((PKG_ROOT / rel).read_bytes()).hexdigest()
             self.assertEqual(got_sha, exp_sha, f"SHA256 mismatch for {rel}")
+
+    def test_08_dormant_ticket_v2_1_aliases_and_poison_pills_intact(self) -> None:
+        # 1. Active locked Ticket V2 stays 100% intact and deterministic
+        v2_ok, v2_msg = check_ticket_v2(DEFAULT_TICKET_V2_PATH)
+        self.assertTrue(v2_ok, v2_msg)
+        v2_disk = load_json_strict(DEFAULT_TICKET_V2_PATH)
+        v2_sha = compute_ticket_v2_sha256(v2_disk)
+
+        # 2. Dormant Ticket V2.1 validates strictly, binds parent V2 SHA, and is rejected by active V2 validator
+        v21_disk = check_ticket_v2_1(DEFAULT_TICKET_V2_1_PATH)
+        validate_ticket_v2_1_obj(v21_disk)
+        self.assertEqual(v21_disk["status"], "DORMANT_PATH_B_CONTINGENCY_NOT_ACTIVE")
+        self.assertFalse(v21_disk["active_for_launch"])
+        self.assertEqual(v21_disk["parent_ticket_v2_sha256"], v2_sha)
+        self.assertIn("leadspace_canon_219", v21_disk["codec_governance_v2_1"]["dormant_path_b_fallback_codecs"])
+        self.assertEqual(v21_disk["a_s2_v2_1_curriculum_policy"]["delta_values"], [0, 1, 2, 3])
+        self.assertEqual(v21_disk["a_s2_v2_1_curriculum_policy"]["b2_comp_combo_count"], 64)
+        self.assertEqual(
+            v21_disk["blind_domain_isolation_v2_1"]["v2_minted_status"],
+            "UNMINTED_POLICY_RESERVATION_ONLY_DO_NOT_MINT",
+        )
+        self.assertEqual(compute_ticket_v2_1_sha256(v21_disk), compute_ticket_v2_1_sha256(build_ticket_v2_1()))
+        ok_as_v2, v2_errs = validate_ticket_v2_obj(v21_disk)
+        self.assertFalse(ok_as_v2)
+        self.assertTrue(any("INVALID_SCHEMA" in e for e in v2_errs), v2_errs)
+
+        # 3. Canonical alias normalization works cleanly without weakening poison-pill blocking
+        for alias in ("base352", "base_352", "legacy_352", "table_352"):
+            self.assertEqual(resolve_ticket_codec_alias(alias), "table_352")
+            ok_v1, errs_v1 = verify_blind_domain_isolation(
+                codec_name=alias, suffix_version="EMFF_STAGE22_HOST_1A_V1", target_blind_split=V1_BLIND_SPLIT
+            )
+            self.assertTrue(ok_v1, f"{alias}: {errs_v1}")
+            ok_v2_blk, _ = verify_blind_domain_isolation(
+                codec_name=alias, suffix_version=V2_SUFFIX_VERSION, target_blind_split=V2_BLIND_SPLIT
+            )
+            self.assertFalse(ok_v2_blk)
+        self.assertEqual(resolve_ticket_suffix_alias("EMFF_STAGE22_HOST_1A_V1"), V1_SUFFIX_VERSION)
+        self.assertEqual(resolve_ticket_suffix_alias("CANON-v1"), V2_SUFFIX_VERSION)
+        self.assertEqual(resolve_ticket_codec_alias("compact_v2"), "compact_v2")
+
+        # Dormant leadspace_canon_219 blocked on blind64 AND blocked on blind128_v2 unless explicitly activated
+        ok_ls_b64, _ = verify_blind_domain_isolation(
+            codec_name="leadspace_canon_219", suffix_version=V2_SUFFIX_VERSION, target_blind_split=V1_BLIND_SPLIT
+        )
+        self.assertFalse(ok_ls_b64)
+        ok_ls_default, _ = verify_blind_domain_isolation(
+            codec_name="leadspace_canon_219", suffix_version=V2_SUFFIX_VERSION, target_blind_split=V2_BLIND_SPLIT
+        )
+        self.assertFalse(ok_ls_default)
+        ok_ls_active, errs_ls = verify_blind_domain_isolation(
+            codec_name="leadspace_canon_219",
+            suffix_version=V2_SUFFIX_VERSION,
+            target_blind_split=V2_BLIND_SPLIT,
+            allow_v2_1_dormant_codec=True,
+        )
+        self.assertTrue(ok_ls_active, errs_ls)
+        # Clash control blocked on both blind domains even if dormant flag set
+        ok_clash, _ = verify_blind_domain_isolation(
+            codec_name="arrow_signed_aligned_209",
+            suffix_version=V2_SUFFIX_VERSION,
+            target_blind_split=V2_BLIND_SPLIT,
+            allow_v2_1_dormant_codec=True,
+        )
+        self.assertFalse(ok_clash)
+
+        # 4. ALL 8 Dot #58 poison pills MUST STILL be blocked with ZERO launch tickets issued!
+        pp = run_all_poison_pills()
+        self.assertTrue(pp["all_8_blocked"])
+        self.assertEqual(pp["total_launch_tickets_issued"], 0)
 
 
 if __name__ == "__main__":

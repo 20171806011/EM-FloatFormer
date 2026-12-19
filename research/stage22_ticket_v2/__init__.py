@@ -20,6 +20,8 @@ import math
 
 S22_TICKET_V2_SCHEMA: str = "stage22_r2_gate_ticket_v2"
 S22_TICKET_V2_SPEC_ID: str = "EMFF-S22-R2-DOT58-TICKET-V2"
+S22_TICKET_V2_1_SCHEMA: str = "stage22_r2_gate_ticket_v2_1"
+S22_TICKET_V2_1_SPEC_ID: str = "EMFF-S22-R2-DOT58-TICKET-V2.1-DORMANT"
 S22_TICKET_V2_LAUNCH_SCHEMA: str = "stage22_r2_launch_ticket_v2"
 SUPERSEDED_V1_SCHEMA: str = "stage22_r2_gate_ticket_v1"
 
@@ -33,6 +35,11 @@ ARCHIVED_NEG_CTRL_CODECS: tuple[str, ...] = ("space_alpha_bijective_63",)
 V2_CANDIDATE_CODECS: tuple[str, ...] = (
     "dense_signed_no_delim_155",
     "arrow_colon_209",
+)
+V2_1_DORMANT_PATH_B_CODECS: tuple[str, ...] = ("leadspace_canon_219",)
+V2_1_ALL_CANDIDATE_CODECS: tuple[str, ...] = (
+    *V2_CANDIDATE_CODECS,
+    *V2_1_DORMANT_PATH_B_CODECS,
 )
 V2_OPTIONAL_CLASH_CHECK_CODECS: tuple[str, ...] = ("arrow_signed_aligned_209",)
 V2_CONDITIONAL_CODECS: tuple[str, ...] = ("dense_offset_digit_131",)
@@ -203,6 +210,8 @@ __all__ = [
     "ONE_BT_HOLM_SECOND_ALPHA",
     "PUB128_SPLIT",
     "REGRESSION_ENG8_SPLIT",
+    "S22_TICKET_V2_1_SCHEMA",
+    "S22_TICKET_V2_1_SPEC_ID",
     "S22_TICKET_V2_LAUNCH_SCHEMA",
     "S22_TICKET_V2_SCHEMA",
     "S22_TICKET_V2_SPEC_ID",
@@ -216,6 +225,8 @@ __all__ = [
     "V1_ARCHIVED_BASELINE_CODEC",
     "V1_BLIND_SPLIT",
     "V1_SUFFIX_VERSION",
+    "V2_1_ALL_CANDIDATE_CODECS",
+    "V2_1_DORMANT_PATH_B_CODECS",
     "V2_BLIND_SPLIT",
     "V2_CANDIDATE_CODECS",
     "V2_CONDITIONAL_CODECS",

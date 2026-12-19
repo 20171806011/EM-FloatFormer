@@ -52,10 +52,12 @@ from .. import (
     S22V2_CLASH_CTRL_CODEC,
     S22V2_DEFAULT_SNR_GRID_DB,
     S22V2_DISQUALIFICATION_TAG_ALPHA63,
+    S22V2_DORMANT_PATH_B_CODEC,
     S22V2_EXPECTED_TOKENS,
     S22V2_NEGCTRL_CODEC,
     S22V2_SUFFIX_CANON_SPEC_ID,
     S22V2_SUFFIX_V1_SPEC_ID,
+    S22V2_SUFFIX_V1_TICKET_ALIAS,
     S22V2_SUPPORTED_CODECS,
 )
 from ..codecs_signed_s22r2 import (
@@ -67,7 +69,9 @@ from ..codecs_signed_s22r2 import (
     audit_alias_bpe_consistency,
     audit_codec_merges,
     audit_snr_shift_token_coverage,
+    build_codec_binding_probe_text,
     compute_canonical_table_sha256,
+    default_suffix_for_codec,
     format_s22a_user_suffix_canon_v1,
     format_s22a_user_suffix_isolated,
     generate_synthetic_snr_states,
@@ -75,8 +79,11 @@ from ..codecs_signed_s22r2 import (
     get_signed_codec,
     make_operator_state,
     render_signal_table,
+    resolve_canonical_codec_name,
+    resolve_canonical_suffix_id,
     try_load_local_qwen35_tokenizer,
     validate_codec_for_target,
+    validate_suffix_canon_v1_format,
     wrap_signal_table_for_prompt,
 )
 
@@ -156,11 +163,26 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
         self.assertEqual(CODEC_REGISTRY["bang_signed_decimal_191"].replaces_codec, "piped_signed_decimal_186")
         self.assertEqual(CODEC_REGISTRY["arrow_colon_209"].uses_gt_char, False)
         self.assertEqual(CODEC_REGISTRY["arrow_colon_209"].requires_newline_wrap, True)
+        self.assertEqual(CODEC_REGISTRY[S22V2_DORMANT_PATH_B_CODEC].expected_signal_tokens, 219)
+        self.assertEqual(CODEC_REGISTRY[S22V2_DORMANT_PATH_B_CODEC].pair_row_stride_dp, 24)
+        self.assertEqual(CODEC_REGISTRY[S22V2_DORMANT_PATH_B_CODEC].diagnostic_role, "dormant_v2_1_fallback_candidate")
+        self.assertFalse(CODEC_REGISTRY[S22V2_DORMANT_PATH_B_CODEC].allow_for_blind64)
+        self.assertTrue(CODEC_REGISTRY[S22V2_DORMANT_PATH_B_CODEC].allow_for_blind128_v2)
+        self.assertTrue(CODEC_REGISTRY["base352"].allow_for_blind64)
+        self.assertFalse(CODEC_REGISTRY["base352"].allow_for_blind128_v2)
+        self.assertFalse(CODEC_REGISTRY["dense_signed_no_delim_155"].allow_for_blind64)
+        self.assertTrue(CODEC_REGISTRY["dense_signed_no_delim_155"].allow_for_blind128_v2)
+        self.assertFalse(CODEC_REGISTRY["arrow_colon_209"].allow_for_blind64)
+        self.assertTrue(CODEC_REGISTRY["arrow_colon_209"].allow_for_blind128_v2)
         self.assertEqual(CODEC_REGISTRY[S22V2_CLASH_CTRL_CODEC].uses_gt_char, True)
         self.assertEqual(CODEC_REGISTRY[S22V2_CLASH_CTRL_CODEC].diagnostic_role, "DIAGNOSTIC_CLASH_CONTROL_ONLY")
+        self.assertFalse(CODEC_REGISTRY[S22V2_CLASH_CTRL_CODEC].allow_for_1bt)
+        self.assertFalse(CODEC_REGISTRY[S22V2_CLASH_CTRL_CODEC].allow_for_blind64)
+        self.assertFalse(CODEC_REGISTRY[S22V2_CLASH_CTRL_CODEC].allow_for_blind128_v2)
         self.assertEqual(CODEC_REGISTRY[S22V2_NEGCTRL_CODEC].disqualification_tag, S22V2_DISQUALIFICATION_TAG_ALPHA63)
         self.assertFalse(CODEC_REGISTRY[S22V2_NEGCTRL_CODEC].allow_for_1bt)
         self.assertFalse(CODEC_REGISTRY[S22V2_NEGCTRL_CODEC].allow_for_blind64)
+        self.assertFalse(CODEC_REGISTRY[S22V2_NEGCTRL_CODEC].allow_for_blind128_v2)
 
     def test_02_exhaustive_bijective_roundtrip_all_codecs(self) -> None:
         states = self._build_full_coord_sweep_states()
@@ -235,9 +257,17 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
         with self.assertRaises(ValueError):
             render_signal_table("dense_signed_no_delim_155", st, status_header="BAD_STATUS")
 
-    def test_04_alpha63_disqualified_for_1bt_and_blind64(self) -> None:
+    def test_04_target_gates_blind64_blind128_and_aliases(self) -> None:
         st = generate_synthetic_snr_states(10.0, n_states=1, seed=7)[0]
-        for restricted in ("1B-T", "1bt", "stage22_1bt_pub128", "blind64", "BLIND_64"):
+        for restricted in (
+            "1B-T",
+            "1bt",
+            "stage22_1bt_pub128",
+            "blind64",
+            "BLIND_64",
+            "blind128_v2",
+            "stage22_blind_128_v2",
+        ):
             with self.assertRaises(ValueError) as ctx:
                 validate_codec_for_target(S22V2_NEGCTRL_CODEC, target=restricted)
             self.assertIn(S22V2_DISQUALIFICATION_TAG_ALPHA63, str(ctx.exception))
@@ -245,18 +275,59 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
                 render_signal_table(S22V2_NEGCTRL_CODEC, st, target=restricted)
             with self.assertRaises(ValueError):
                 PromptBlindCodecRenderHook(S22V2_NEGCTRL_CODEC, target=restricted)
+            with self.assertRaises(ValueError) as ctx_clash:
+                validate_codec_for_target(S22V2_CLASH_CTRL_CODEC, target=restricted)
+            self.assertIn("DIAGNOSTIC_CLASH_CONTROL_ONLY", str(ctx_clash.exception))
 
         # Explicit opt-in succeeds and preserves disqualification tag
         rec = render_signal_table(
             S22V2_NEGCTRL_CODEC, st, target="1B-T", allow_disqualified_negctrl=True
         )
         self.assertEqual(rec.disqualification_tag, S22V2_DISQUALIFICATION_TAG_ALPHA63)
-        # Signed-decimal codecs pass freely on 1B-T & blind64
-        for cname in S22V2_SUPPORTED_CODECS:
-            if cname == S22V2_NEGCTRL_CODEC:
-                continue
-            spec = validate_codec_for_target(cname, target="blind64")
-            self.assertIsNone(spec.disqualification_tag)
+
+        # blind64 is STRICTLY locked to base352 (and its canonical aliases); V2 compact codecs MUST fail closed!
+        for alias in ("base352", "table_352", "legacy_352", "base_352"):
+            spec = validate_codec_for_target(alias, target="blind64")
+            self.assertEqual(spec.name, "base352")
+            self.assertEqual(resolve_canonical_codec_name(alias, domain="runtime"), "base352")
+            self.assertEqual(resolve_canonical_codec_name(alias, domain="ticket"), "table_352")
+            self.assertEqual(default_suffix_for_codec(alias, domain="runtime"), S22V2_SUFFIX_V1_SPEC_ID)
+            self.assertEqual(default_suffix_for_codec(alias, domain="ticket"), S22V2_SUFFIX_V1_TICKET_ALIAS)
+
+        for blocked_b64 in (
+            "dense_signed_no_delim_155",
+            "arrow_colon_209",
+            S22V2_DORMANT_PATH_B_CODEC,
+            "bang_signed_decimal_191",
+        ):
+            with self.assertRaises(ValueError) as ctx_b64:
+                validate_codec_for_target(blocked_b64, target="stage22_blind64")
+            self.assertIn("allow_for_blind64=False", str(ctx_b64.exception))
+
+        # blind128_v2 allows V2 compact candidates (dense155, colon209, dormant leadspace219) and blocks base352/bang191
+        for allowed_b128 in ("dense_signed_no_delim_155", "arrow_colon_209", S22V2_DORMANT_PATH_B_CODEC):
+            spec = validate_codec_for_target(allowed_b128, target="stage22_blind128_v2")
+            self.assertEqual(spec.name, allowed_b128)
+            self.assertEqual(default_suffix_for_codec(allowed_b128, domain="runtime"), S22V2_SUFFIX_CANON_SPEC_ID)
+            # Also valid on 1B-T dev/pub
+            self.assertEqual(validate_codec_for_target(allowed_b128, target="1B-T").name, allowed_b128)
+
+        for blocked_b128 in ("base352", "table_352", "bang_signed_decimal_191"):
+            with self.assertRaises(ValueError) as ctx_b128:
+                validate_codec_for_target(blocked_b128, target="stage22_blind128_v2")
+            self.assertIn("allow_for_blind128_v2=False", str(ctx_b128.exception))
+
+        # Unknown / poison alias MUST fail closed
+        with self.assertRaises(ValueError):
+            resolve_canonical_codec_name("compact_v2")
+        with self.assertRaises(ValueError):
+            validate_codec_for_target("compact_v2", target="stage22_blind128_v2")
+
+        # Canonical suffix aliases unify runtime and ticket namespaces cleanly
+        self.assertEqual(resolve_canonical_suffix_id(S22V2_SUFFIX_V1_TICKET_ALIAS, domain="runtime"), S22V2_SUFFIX_V1_SPEC_ID)
+        self.assertEqual(resolve_canonical_suffix_id(S22V2_SUFFIX_V1_SPEC_ID, domain="ticket"), S22V2_SUFFIX_V1_TICKET_ALIAS)
+        self.assertEqual(resolve_canonical_suffix_id("CANON-v1", domain="runtime"), S22V2_SUFFIX_CANON_SPEC_ID)
+        self.assertEqual(resolve_canonical_suffix_id("CANON-v1", domain="ticket"), S22V2_SUFFIX_CANON_SPEC_ID)
 
     def test_05_newline_wrap_enforcement_prevents_gt_s_splice(self) -> None:
         st = generate_synthetic_snr_states(10.0, n_states=1, seed=11)[0]
@@ -272,12 +343,24 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
             wrapped = wrap_signal_table_for_prompt(spec, txt, prefix_text=S20_USER_PREFIX, suffix_text=S20_SIGNAL_CLOSE)
             self.assertIn("<iq_signal>\nS0=", wrapped)
 
-        # dense155 & bang191 are bare-splice safe
-        for cname in ("dense_signed_no_delim_155", "bang_signed_decimal_191"):
+        # dense155, bang191 & dormant leadspace_canon_219 are bare-splice safe, and binding probe preserves \n
+        for cname in ("dense_signed_no_delim_155", "bang_signed_decimal_191", S22V2_DORMANT_PATH_B_CODEC):
             spec = CODEC_REGISTRY[cname]
             txt = spec.encode_state(st)
             wrapped = wrap_signal_table_for_prompt(spec, txt, prefix_text="<iq_signal>", suffix_text="</iq_signal>")
             self.assertTrue(wrapped.startswith("<iq_signal>"))
+            probe = build_codec_binding_probe_text(spec, txt)
+            self.assertTrue(probe.startswith("<iq_signal>\n"))
+            self.assertTrue(probe.endswith("\n</iq_signal>"))
+            self.assertNotIn(">S", probe)
+
+        # Binding probe for arrow_colon_209 preserves explicit \n boundary -> zero '>S' splice!
+        colon_spec = CODEC_REGISTRY["arrow_colon_209"]
+        colon_probe = build_codec_binding_probe_text(colon_spec, colon_spec.encode_state(st))
+        self.assertTrue(colon_probe.startswith("<iq_signal>\nS0="))
+        self.assertNotIn(">S", colon_probe)
+        with self.assertRaises(ValueError):
+            build_codec_binding_probe_text(colon_spec, colon_spec.encode_state(st), suffix_text="</iq_signal>")
 
     def _assert_merge_invariants(self, tok, *, is_real: bool) -> None:
         # 1. Verify legacy broken piped_signed_decimal_186 DOES leak 24 '|-' merges on all-negative state
@@ -294,7 +377,12 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
         self.assertEqual(len(pipe_ids), 167)  # 191 - 24 leaked tokens!
 
         # 2. Verify V2 signed-decimal codecs have 0 '|-' merges, 0 forbidden hits, 0 illegal merges
-        for cname in ("dense_signed_no_delim_155", "bang_signed_decimal_191", "arrow_colon_209"):
+        for cname in (
+            "dense_signed_no_delim_155",
+            "bang_signed_decimal_191",
+            "arrow_colon_209",
+            S22V2_DORMANT_PATH_B_CODEC,
+        ):
             rep = audit_codec_merges(CODEC_REGISTRY[cname], tok)
             self.assertTrue(rep["roundtrip_exact"], cname)
             self.assertTrue(rep["constant_expected_width"], f"{cname}: {rep}")
@@ -306,11 +394,19 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
             self.assertEqual(rep["gt_char_count"], 0, cname)
             self.assertEqual(rep["nl_prefix_splice_merges"], 0, cname)
             self.assertEqual(rep["nl_suffix_splice_merges"], 0, cname)
-            if cname in ("dense_signed_no_delim_155", "bang_signed_decimal_191"):
+            if cname in ("dense_signed_no_delim_155", "bang_signed_decimal_191", S22V2_DORMANT_PATH_B_CODEC):
                 self.assertEqual(rep["bare_prefix_splice_merges"], 0, cname)
             else:
                 # arrow_colon_209 MUST catch bare <iq_signal>S0 -> >S splice merge (hence \n-wrap requirement!)
                 self.assertGreater(rep["bare_prefix_splice_merges"], 0, cname)
+            if cname == S22V2_DORMANT_PATH_B_CODEC:
+                self.assertEqual(rep["colon_s_merges"], 0, cname)
+                # Verify 16/16 (326, ' S') token match between leadspace_canon_219 table and CANON-v1 suffix
+                probe_txt = build_codec_binding_probe_text(CODEC_REGISTRY[cname], CODEC_REGISTRY[cname].encode_state(all_neg))
+                probe_enc = tok.encode(probe_txt, add_special_tokens=False)
+                probe_ids = list(probe_enc.ids) if hasattr(probe_enc, "ids") else list(probe_enc)
+                self.assertEqual(probe_ids.count(QWEN35_KNOWN_MERGED_IDS[" S"]), 16)
+                self.assertNotIn(QWEN35_KNOWN_MERGED_IDS[">S"], probe_ids)
 
         # 3. Clash control emits '>S' & '>' chars (explaining why arrow_colon_209 exists)
         rep_clash = audit_codec_merges(CODEC_REGISTRY[S22V2_CLASH_CTRL_CODEC], tok)
@@ -431,6 +527,25 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
         self.assertIn("Evaluate: JUMP", sealed_canon)
         self.assertIn("A=CLEAN;B= Otter;C= Hare;D= Finch;E= Lynx", sealed_canon)
         self.assertTrue(sealed_canon.endswith("\nOutput:"))
+        validate_suffix_canon_v1_format(sealed_canon)
+        # Verify CANON-v1 suffix never triggers '>S' (25013) merge on mock or real tokenizer
+        canon_sum = format_s22a_user_suffix_canon_v1(
+            is_sealed=False,
+            alias_to_slot=a2s,
+            expr="SUM Cedar>Fern Moss>Reed d=3",
+            opts_line="A=0;B=1;C=2;D=3",
+        )
+        validate_suffix_canon_v1_format(canon_sum)
+        self.assertIn("SUM Cedar > Fern Moss > Reed d=3", canon_sum)
+        for label, tok in toks_to_check:
+            enc = tok.encode(canon_sum, add_special_tokens=False)
+            ids = list(enc.ids) if hasattr(enc, "ids") else list(enc)
+            self.assertNotIn(QWEN35_KNOWN_MERGED_IDS[">S"], ids, label)
+        # Non-canonical V1 suffix or unspaced arrows fail CANON-v1 format validation
+        with self.assertRaises(ValueError):
+            validate_suffix_canon_v1_format(v1_suf)
+        with self.assertRaises(ValueError):
+            validate_suffix_canon_v1_format(canon_sum.replace(" > ", ">"))
 
     def test_10_prompt_blind_render_hook_no_monkeypatch(self) -> None:
         import torch
@@ -445,7 +560,13 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
         late_suf = "\n</iq_signal>\nBindings: Cedar = S0, Fern = S1, Moss = S2, Reed = S3\nTask: JUMP\nA=CLEAN\nReply:"
 
         sealed_ref = frontend.extract_and_seal(iq, meta)
-        for cname in ("base352", "dense_signed_no_delim_155", "arrow_colon_209", "bang_signed_decimal_191"):
+        for cname in (
+            "base352",
+            "dense_signed_no_delim_155",
+            "arrow_colon_209",
+            S22V2_DORMANT_PATH_B_CODEC,
+            "bang_signed_decimal_191",
+        ):
             hook = PromptBlindCodecRenderHook(
                 cname, target="1B-T", suffix_spec_id=S22V2_SUFFIX_CANON_SPEC_ID
             )
@@ -458,6 +579,12 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
             self.assertEqual(attached["rendered_table_sha256"], rendered.rendered_table_sha256)
             self.assertIsNotNone(attached["rendered_prompt_sha256"])
             self.assertIsNone(attached["disqualification_tag"])
+            # Reject V1 unspaced suffix when hook is configured for CANON-v1
+            with self.assertRaises(ValueError):
+                hook.attach_late_query_rendered(
+                    sealed,
+                    "\n</iq_signal>\nBindings: Cedar=S0,Fern=S1,Moss=S2,Reed=S3\nTask: JUMP\nA=CLEAN\nReply:",
+                )
             # Confirm zero monkeypatching of either module global!
             self.assertIs(_fe_mod.render_s20_struct_table, orig_fe_render)
             self.assertIs(_s22a_te.render_s20_struct_table, orig_te_render)

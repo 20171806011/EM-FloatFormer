@@ -54,6 +54,7 @@ from research.stage20_rcg_rnd.losses_rollin_s20 import W_10_SUM_FRAME
 from research.stage22_host_1a.data_s22a import derive_s22a_digest
 
 from .. import (
+    S22A_V2_1_DOMAIN_PREFIX,
     S22A_V2_DOMAIN_PREFIX,
     S22A_V2_OFFICIAL_ROOT_GATE_METRIC,
     S22A_V2_P0_ACT_PARAM_COUNT_4B,
@@ -63,12 +64,16 @@ from ..data_s22a_v2 import (
     audit_s22a_v2_b2_comp_entropy,
     audit_s22a_v2_isolation,
     audit_s22a_v2_s2_balance,
+    build_a_s2_v2_1_dev_manifest,
+    build_s22a_v2_1_multisnr_offaxis_pools,
+    build_s22a_v2_1_val64_stress,
     build_s22a_v2_d0r_manifest,
     build_s22a_v2_dev_gate64,
     build_s22a_v2_four_flow_step_batches,
     build_s22a_v2_multisnr_g0_pools,
     build_s22a_v2_s2_pools,
     build_s22a_v2_s2_val64,
+    compute_snr_coupled_offaxis_max_deg,
     derive_s22a_v2_digest,
     resample_b2_comp_pair_page_a_z4,
     validate_multisnr_codec,
@@ -90,6 +95,7 @@ from ..train_eval_s22a_v2 import (
     evaluate_a_d0r_3seed_gate,
     evaluate_a_s1_gate_v2,
     evaluate_a_s2_gate_v2,
+    evaluate_s22a_v2_1_val64_stress,
     evaluate_s22a_v2_5replay_clamp,
     evaluate_s22a_v2_independent_t12,
     evaluate_s22a_v2_per_view_ce,
@@ -99,6 +105,7 @@ from ..train_eval_s22a_v2 import (
     load_verified_v2_checkpoint,
     normalized_w10_addr_weights,
     platcos_lr_schedule,
+    resolve_q_gate_mode,
     rslora_scaling_v2,
     select_wsd_branch_blind,
     validate_q_gate_flags,
@@ -150,12 +157,18 @@ class TestStage22Host1AV2(unittest.TestCase):
             3,
         )
 
-        # A-S2 v2: 96 roots (divisible by 32, 3, and 16) -> exact 32-combo + exact 1:1:1 + exact H=ln(4)
-        s2_pools = build_s22a_v2_s2_pools("a_s2_fit", n_per_flow=96, random_z4_page_a=True, verify_oracles=True)
+        # A-S2 v2: 192 roots (divisible by 64, 3, and 16) -> exact 64-combo Fin-4 + exact 1:1:1 + exact H=ln(4)
+        s2_pools_64 = build_s22a_v2_s2_pools("a_s2_fit", n_per_flow=64, random_z4_page_a=True, verify_oracles=True)
+        bal_64 = audit_s22a_v2_s2_balance(s2_pools_64)
+        self.assertTrue(bal_64["b2_comp_exact_64_balanced"])
+        self.assertEqual(bal_64["b2_comp_combos_present"], 64)
+        self.assertEqual(bal_64["b2_comp_deltas_present"], [0, 1, 2, 3])
+        s2_pools = build_s22a_v2_s2_pools("a_s2_fit", n_per_flow=192, random_z4_page_a=True, verify_oracles=False)
         bal = audit_s22a_v2_s2_balance(s2_pools)
         self.assertTrue(bal["passed"])
-        self.assertTrue(bal["b2_comp_exact_32_balanced"])
-        self.assertEqual(bal["b2_comp_op_counts"], {"T1": 32, "T2": 32, "T12": 32})
+        self.assertTrue(bal["b2_comp_exact_64_balanced"])
+        self.assertEqual(bal["b2_comp_deltas_present"], [0, 1, 2, 3])
+        self.assertEqual(bal["b2_comp_op_counts"], {"T1": 64, "T2": 64, "T12": 64})
         self.assertAlmostEqual(bal["b2_comp_entropy_audit"]["page_a_H_a_nats"], math.log(4.0), places=6)
         self.assertAlmostEqual(bal["b2_comp_entropy_audit"]["page_a_H_b_nats"], math.log(4.0), places=6)
         self.assertAlmostEqual(bal["b2_comp_entropy_audit"]["page_a_H_b_given_a_nats"], math.log(4.0), places=6)
@@ -810,6 +823,107 @@ class TestStage22Host1AV2(unittest.TestCase):
         self.assertLess(seen_ltk[0], 64)
         for a, c in zip(ref_out, ltk_out):
             self.assertLessEqual(float((a - c).abs().max().item()), 1e-5)
+
+    def test_12_fin4_as2_v21_curriculum_canon_v1_and_qgate_mode(self) -> None:
+        from collections import Counter
+        from research.stage22_codecs_v2 import S22V2_SUFFIX_CANON_SPEC_ID, S22V2_SUFFIX_V1_SPEC_ID
+        from research.stage22_r2_audit.verify_splits_v2 import verify_external_roots_disjoint_from_registry_v2
+
+        # 1. Exact 35/35/30 curriculum proportions on 20-root block + dual-oracle verified off-axis & jitter
+        p20 = build_s22a_v2_1_multisnr_offaxis_pools(
+            codec_name="dense_signed_no_delim_155", n_per_flow=20, verify_oracles=True
+        )
+        for fl, roots in p20.items():
+            strata = Counter(r.meta["curriculum_stratum"] for r in roots)
+            clean_cnt = strata["clean_exact"] + strata["clean_jitter"]
+            self.assertEqual(clean_cnt, 7, fl)
+            self.assertEqual(strata["multisnr_onaxis"], 7, fl)
+            self.assertEqual(strata["dipolar_offaxis"], 6, fl)
+            self.assertGreater(strata["clean_jitter"], 0, fl)
+            self.assertTrue(all(r.meta["domain_prefix"] == S22A_V2_1_DOMAIN_PREFIX for r in roots))
+            self.assertTrue(any(abs(float(r.meta["off_axis_deg"])) >= 5.0 for r in roots), fl)
+
+        # Verify SNR-coupled quadrant-safe off-axis envelope bounds
+        self.assertLess(compute_snr_coupled_offaxis_max_deg(0.0), 26.0)
+        self.assertGreater(compute_snr_coupled_offaxis_max_deg(0.0), 23.0)
+        self.assertGreater(compute_snr_coupled_offaxis_max_deg(10.0), 34.0)
+        self.assertLessEqual(compute_snr_coupled_offaxis_max_deg(10.0), 35.0)
+        self.assertEqual(compute_snr_coupled_offaxis_max_deg(20.0), 35.0)
+
+        # 2. Full 64-combo Fin-4 coverage on A-S2-v2.1 + zero overlap with eval splits & SPLIT_REGISTRY_V2
+        p64 = build_s22a_v2_1_multisnr_offaxis_pools(
+            codec_name="arrow_colon_209", n_per_flow=64, verify_oracles=True
+        )
+        bal64 = audit_s22a_v2_s2_balance(p64)
+        self.assertTrue(bal64["b2_comp_exact_64_balanced"])
+        self.assertEqual(bal64["b2_comp_combos_present"], 64)
+        self.assertEqual(bal64["b2_comp_deltas_present"], [0, 1, 2, 3])
+        stress8 = build_s22a_v2_1_val64_stress(n_roots=8, verify_oracles=True)
+        self.assertEqual(
+            stress8["slice_counts"],
+            {"hol_a_10db_33p54deg_hetero": 2, "snr_0db": 2, "snr_20db": 2, "snr_5db": 2},
+        )
+        val4 = build_s22a_v2_s2_val64("a_s2_val64", n_roots=4, verify_oracles=True)
+        dev4 = build_s22a_v2_dev_gate64("dev_gate64", n_roots=4, verify_oracles=True)
+        iso = audit_s22a_v2_isolation({
+            **{f"v21_{k}": v for k, v in p64.items()},
+            "stress": stress8["B2"],
+            "val_B2": val4["B2"],
+            "dev_B2": dev4["B2"],
+        })
+        self.assertTrue(iso["passed"])
+        reg_disj = verify_external_roots_disjoint_from_registry_v2({
+            "a_s2_v2_1_fit": [r.root_id for fl in p64.values() for r in fl],
+            "a_s2_val64_stress": [r.root_id for r in stress8["B2"]],
+        })
+        self.assertTrue(reg_disj["passed"])
+        self.assertFalse(reg_disj["blind128_v2_minted"])
+
+        # 3. Canonical QGateMode reconciliation (Finding #9)
+        self.assertEqual(resolve_q_gate_mode(q_gate_mode="p0_act_compact"), ("p0_act_compact", True, True))
+        self.assertEqual(resolve_q_gate_mode(q_gate_mode="legacy_masked"), ("legacy_masked", False, True))
+        self.assertEqual(resolve_q_gate_mode(q_gate_mode="c_qgate_unmasked"), ("c_qgate_unmasked", False, False))
+        self.assertEqual(resolve_q_gate_mode(q_gate_mode="no_gate_pure_attn"), ("no_gate_pure_attn", False, False))
+        self.assertEqual(validate_q_gate_flags(p0_act_active_q_only=True, isolate_q_gate=True), "p0_act_compact")
+        with self.assertRaises(ValueError):
+            resolve_q_gate_mode(q_gate_mode="p0_act_compact", isolate_q_gate=False)
+        with self.assertRaises(ValueError):
+            resolve_q_gate_mode(q_gate_mode="c_qgate_unmasked", p0_act_active_q_only=True)
+
+        # 4. Mock E2E A-S1 -> A-S2-v2.1 with compact codec + auto CANON-v1 suffix & dev manifest emission
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            s1 = cmd_run_a_s1_v2(
+                out_dir=out, mock=True, ckpt_every=2, codec_name="dense_signed_no_delim_155"
+            )
+            self.assertEqual(s1["codec_name"], "dense_signed_no_delim_155")
+            self.assertEqual(s1["suffix_version"], S22V2_SUFFIX_CANON_SPEC_ID)
+            self.assertEqual(s1["q_gate_mode"], "p0_act_compact")
+
+            s2 = cmd_run_a_s2_v2(
+                out_dir=out,
+                mock=True,
+                ckpt_every=2,
+                codec_name="dense_signed_no_delim_155",
+                curriculum_mode="v2_1_multisnr_offaxis",
+                delta_domain="fin4",
+            )
+            self.assertEqual(s2["status"], "PASS")
+            self.assertEqual(s2["codec_name"], "dense_signed_no_delim_155")
+            self.assertEqual(s2["suffix_version"], S22V2_SUFFIX_CANON_SPEC_ID)
+            self.assertEqual(s2["curriculum_mode"], "v2_1_multisnr_offaxis")
+            self.assertEqual(s2["delta_domain"], "fin4")
+            self.assertEqual(s2["dev_manifest_relpath"], "a_s2_v2_1_dev_manifest.json")
+            self.assertTrue((out / "a_s2_v2_1_dev_manifest.json").is_file())
+            self.assertIsNotNone(s2["a_s2_val64_stress_eval"])
+            self.assertEqual(s2["a_s2_val64_stress_eval"]["n_roots"], 4)
+            self.assertTrue(s2["a_s2_val64_stress_eval"]["cache_intact_all"])
+
+            # Verify base352 alias defaults cleanly to SUFFIX-V1
+            out_b = Path(tmp) / "base"
+            s1_b = cmd_run_a_s1_v2(out_dir=out_b, mock=True, ckpt_every=2, codec_name="table_352")
+            self.assertEqual(s1_b["codec_name"], "base352")
+            self.assertEqual(s1_b["suffix_version"], S22V2_SUFFIX_V1_SPEC_ID)
 
 
 if __name__ == "__main__":

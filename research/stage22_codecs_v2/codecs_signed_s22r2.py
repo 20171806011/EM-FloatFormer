@@ -7,11 +7,13 @@ frozen historical package:
      (a) `base352`                                     (352 tok, canonical baseline wrapper)
      (b) `dense_signed_no_delim_155`                   (155 tok, bare & \\n-wrapped safe)
      (c) `arrow_colon_209`                             (209 tok, `S{a}:S{b}=`, \\n-wrap asserted, zero `>S`/`>`)
-     (d) `arrow_signed_aligned_209`                    (209 tok, `S{a}>S{b}=`, diagnostic clash control only)
-     (e) `bang_signed_decimal_191`                     (191 tok, replaces broken `piped_signed_decimal_186`)
-     (f) `space_alpha_bijective_63_archived_negctrl`   (63 tok, `OOD_CLIFF_DISQUALIFIED_FOR_1BT`)
-2. Fail-closed target gating blocking `alpha63` from `1B-T` and `blind64` unless explicitly
-   authorized via `allow_disqualified_negctrl=True`.
+     (d) `leadspace_canon_219`                         (219 tok, dormant Path B fallback, `' S{a} S{b} ='`, bare+\\n safe)
+     (e) `arrow_signed_aligned_209`                    (209 tok, `S{a}>S{b}=`, diagnostic clash control only)
+     (f) `bang_signed_decimal_191`                     (191 tok, replaces broken `piped_signed_decimal_186`)
+     (g) `space_alpha_bijective_63_archived_negctrl`   (63 tok, `OOD_CLIFF_DISQUALIFIED_FOR_1BT`)
+2. Fail-closed target gating enforcing `allow_for_1bt`, `allow_for_blind64`, `allow_for_blind128_v2`,
+   `DIAGNOSTIC_CLASH_CONTROL_ONLY`, and `OOD_CLIFF_DISQUALIFIED_FOR_1BT` across `1B-T`, `blind64`,
+   and `blind128_v2` unless explicitly authorized via `allow_disqualified_negctrl=True`.
 3. `audit_codec_merges(...)` with both real local-cache `Qwen/Qwen3.5-4B` tokenizer loader
    (`local_files_only=True`, zero network) and deterministic `MockQwen35CodecTokenizer`.
 4. `audit_snr_shift_token_coverage(...)` across synthetic `0 / 5 / 10 / 20 dB` physical
@@ -28,7 +30,7 @@ from dataclasses import dataclass
 import hashlib
 from pathlib import Path
 import re
-from typing import Any, Callable, Mapping, Sequence
+from typing import Any, Callable, Literal, Mapping, Sequence
 
 import numpy as np
 
@@ -58,11 +60,13 @@ from . import (
     S22V2_CLASH_CTRL_CODEC,
     S22V2_DEFAULT_SNR_GRID_DB,
     S22V2_DISQUALIFICATION_TAG_ALPHA63,
+    S22V2_DORMANT_PATH_B_CODEC,
     S22V2_EXPECTED_TOKENS,
     S22V2_NEGCTRL_CODEC,
     S22V2_OPTION_LETTERS,
     S22V2_SUFFIX_CANON_SPEC_ID,
     S22V2_SUFFIX_V1_SPEC_ID,
+    S22V2_SUFFIX_V1_TICKET_ALIAS,
     S22V2_SUPPORTED_CODECS,
     S22V2_VALID_STATUS_HEADERS,
 )
@@ -88,16 +92,66 @@ _ARROW_SLOT_RE = re.compile(r"^S([0-3])=([01]) ([0-9]{2}) ([0-9]{4}) ([0-9]{4})$
 _ARROW_PAIR_RE_TEMPLATE = r"^S([0-3]){sep}S([0-3])=([01]) ([+-][0-9]{{3}}) ([+-][0-9]{{3}}) ([+-][0-9]{{3}}) ([+-][0-9]{{3}})$"
 _ARROW_COLON_PAIR_RE = re.compile(_ARROW_PAIR_RE_TEMPLATE.format(sep=":"))
 _ARROW_GT_PAIR_RE = re.compile(_ARROW_PAIR_RE_TEMPLATE.format(sep=">"))
+_LEADSPACE_SLOT_RE = re.compile(r"^ S([0-3]) = ([01]) ([0-9]{2}) ([0-9]{4}) ([0-9]{4})$")
+_LEADSPACE_PAIR_RE = re.compile(
+    r"^ S([0-3]) S([0-3]) = ([01]) ([+-][0-9]{3}) ([+-][0-9]{3}) ([+-][0-9]{3}) ([+-][0-9]{3})$"
+)
 _EXPR_ARROW_RE = re.compile(r"([A-Za-z0-9_]+)\s*>\s*([A-Za-z0-9_]+)")
+_UNSPACED_EXPR_ARROW_RE = re.compile(r"[A-Za-z0-9_]>|>[A-Za-z0-9_]")
 
-# Targets where disqualified codecs (alpha63) MUST be hard-blocked by default
-_RESTRICTED_TARGET_PATTERNS: tuple[str, ...] = ("1b-t", "1bt", "blind64", "blind_64")
+# Targets where per-target codec gates MUST be enforced fail-closed
+_RESTRICTED_TARGET_PATTERNS: tuple[str, ...] = (
+    "1b-t",
+    "1bt",
+    "blind64",
+    "blind_64",
+    "blind128",
+    "blind_128",
+)
+
+# Canonical codec & suffix alias tables unifying runtime and governance/ticket namespaces
+CANONICAL_CODEC_ALIASES: dict[str, str] = {
+    "base352": "base352",
+    "base_352": "base352",
+    "legacy_352": "base352",
+    "table_352": "base352",
+    "dense_signed_no_delim_155": "dense_signed_no_delim_155",
+    "arrow_colon_209": "arrow_colon_209",
+    "leadspace_canon_219": "leadspace_canon_219",
+    "arrow_signed_aligned_209": "arrow_signed_aligned_209",
+    "bang_signed_decimal_191": "bang_signed_decimal_191",
+    "space_alpha_bijective_63_archived_negctrl": S22V2_NEGCTRL_CODEC,
+    "space_alpha_bijective_63": S22V2_NEGCTRL_CODEC,
+    "alpha63": S22V2_NEGCTRL_CODEC,
+    "compact63": S22V2_NEGCTRL_CODEC,
+}
+RUNTIME_TO_TICKET_CODEC_NAMES: dict[str, str] = {
+    "base352": "table_352",
+    "dense_signed_no_delim_155": "dense_signed_no_delim_155",
+    "arrow_colon_209": "arrow_colon_209",
+    "leadspace_canon_219": "leadspace_canon_219",
+    "arrow_signed_aligned_209": "arrow_signed_aligned_209",
+    "bang_signed_decimal_191": "bang_signed_decimal_191",
+    S22V2_NEGCTRL_CODEC: "space_alpha_bijective_63",
+}
+CANONICAL_SUFFIX_ALIASES: dict[str, str] = {
+    S22V2_SUFFIX_V1_SPEC_ID: S22V2_SUFFIX_V1_SPEC_ID,
+    S22V2_SUFFIX_V1_TICKET_ALIAS: S22V2_SUFFIX_V1_SPEC_ID,
+    "SUFFIX-V1": S22V2_SUFFIX_V1_SPEC_ID,
+    "suffix_v1": S22V2_SUFFIX_V1_SPEC_ID,
+    S22V2_SUFFIX_CANON_SPEC_ID: S22V2_SUFFIX_CANON_SPEC_ID,
+    "CANON-v1": S22V2_SUFFIX_CANON_SPEC_ID,
+    "canon_v1": S22V2_SUFFIX_CANON_SPEC_ID,
+    "SUFFIX-CANON-v1": S22V2_SUFFIX_CANON_SPEC_ID,
+}
 
 # Certified empirical token IDs on `Qwen/Qwen3.5-4B @ 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`
 QWEN35_KNOWN_MERGED_IDS: dict[str, int] = {
     "|-": 49143,
     ">S": 25013,
     ":S": 72799,
+    " S": 326,
+    " =": 283,
     " +": 478,
     " -": 471,
     "++": 992,
@@ -106,6 +160,60 @@ QWEN35_KNOWN_MERGED_IDS: dict[str, int] = {
     "!!": 2834,
     "||": 8224,
 }
+
+
+def resolve_canonical_codec_name(
+    codec_name: str,
+    *,
+    domain: Literal["runtime", "ticket"] = "runtime",
+) -> str:
+    """Resolve codec aliases (`base352`/`table_352`/`legacy_352`/`base_352`) deterministically."""
+    raw = str(codec_name).strip()
+    runtime_name = CANONICAL_CODEC_ALIASES.get(raw)
+    if runtime_name is None:
+        runtime_name = CANONICAL_CODEC_ALIASES.get(raw.lower())
+    if runtime_name is None:
+        raise ValueError(
+            f"Unknown codec {codec_name!r}; expected one of {S22V2_SUPPORTED_CODECS} "
+            f"or canonical aliases {sorted(CANONICAL_CODEC_ALIASES)}"
+        )
+    if domain == "runtime":
+        return runtime_name
+    if domain == "ticket":
+        return RUNTIME_TO_TICKET_CODEC_NAMES[runtime_name]
+    raise ValueError(f"Unsupported alias domain={domain!r}; expected 'runtime' or 'ticket'")
+
+
+def resolve_canonical_suffix_id(
+    suffix_id: str,
+    *,
+    domain: Literal["runtime", "ticket"] = "runtime",
+) -> str:
+    """Resolve suffix spec aliases between runtime (`EMFF_STAGE22_HOST_1A_V1`) and ticket (`EMFF-S22A-SUFFIX-V1`)."""
+    raw = str(suffix_id).strip()
+    runtime_id = CANONICAL_SUFFIX_ALIASES.get(raw)
+    if runtime_id is None:
+        raise ValueError(
+            f"Unsupported suffix_spec_id={suffix_id!r}; expected {S22V2_SUFFIX_V1_SPEC_ID!r}, "
+            f"{S22V2_SUFFIX_V1_TICKET_ALIAS!r}, or {S22V2_SUFFIX_CANON_SPEC_ID!r}"
+        )
+    if domain == "runtime":
+        return runtime_id
+    if domain == "ticket":
+        return S22V2_SUFFIX_V1_TICKET_ALIAS if runtime_id == S22V2_SUFFIX_V1_SPEC_ID else runtime_id
+    raise ValueError(f"Unsupported alias domain={domain!r}; expected 'runtime' or 'ticket'")
+
+
+def default_suffix_for_codec(
+    codec_name: str,
+    *,
+    domain: Literal["runtime", "ticket"] = "runtime",
+) -> str:
+    """Return canonical default suffix for a codec (`SUFFIX-V1` for `base352`, `CANON-v1` for V2 compact codecs)."""
+    runtime_codec = resolve_canonical_codec_name(codec_name, domain="runtime")
+    if runtime_codec == "base352":
+        return resolve_canonical_suffix_id(S22V2_SUFFIX_V1_SPEC_ID, domain=domain)
+    return resolve_canonical_suffix_id(S22V2_SUFFIX_CANON_SPEC_ID, domain=domain)
 
 
 # ---------------------------------------------------------------------------
@@ -270,7 +378,8 @@ class SignedCodecSpec:
     alphabet_kind: str
     requires_newline_wrap: bool = False
     allow_for_1bt: bool = True
-    allow_for_blind64: bool = True
+    allow_for_blind64: bool = False
+    allow_for_blind128_v2: bool = False
     disqualification_tag: str | None = None
     uses_gt_char: bool = False
     uses_pipe_char: bool = False
@@ -367,6 +476,7 @@ def _build_base352_codec() -> SignedCodecSpec:
         requires_newline_wrap=False,
         allow_for_1bt=True,
         allow_for_blind64=True,
+        allow_for_blind128_v2=False,
         uses_gt_char=False,
         uses_pipe_char=True,
         conv1d_pure_signed_4tok=False,
@@ -430,7 +540,8 @@ def _build_dense_signed_no_delim_155_codec() -> SignedCodecSpec:
         alphabet_kind="signed_decimal",
         requires_newline_wrap=False,
         allow_for_1bt=True,
-        allow_for_blind64=True,
+        allow_for_blind64=False,
+        allow_for_blind128_v2=True,
         uses_gt_char=False,
         uses_pipe_char=False,
         conv1d_pure_signed_4tok=True,
@@ -445,6 +556,9 @@ def _build_arrow_keyed_209_codec(
     pair_sep: str,
     diagnostic_role: str,
     uses_gt_char: bool,
+    allow_for_1bt: bool,
+    allow_for_blind64: bool,
+    allow_for_blind128_v2: bool,
     notes: str,
 ) -> SignedCodecSpec:
     pair_re = _ARROW_COLON_PAIR_RE if pair_sep == ":" else _ARROW_GT_PAIR_RE
@@ -507,13 +621,90 @@ def _build_arrow_keyed_209_codec(
         diagnostic_role=diagnostic_role,
         alphabet_kind="signed_decimal",
         requires_newline_wrap=True,
-        allow_for_1bt=True,
-        allow_for_blind64=True,
+        allow_for_1bt=allow_for_1bt,
+        allow_for_blind64=allow_for_blind64,
+        allow_for_blind128_v2=allow_for_blind128_v2,
         uses_gt_char=uses_gt_char,
         uses_pipe_char=False,
         conv1d_pure_signed_4tok=True,
         pair_row_stride_dp=23,
         notes=notes,
+    )
+
+
+def _build_leadspace_canon_219_codec() -> SignedCodecSpec:
+    """(d) Dormant Path B fallback `leadspace_canon_219`: 219 tok, 16/16 `(326, ' S')` match to CANON-v1."""
+
+    def _enc(state: QuantizedOperatorState) -> str:
+        slots, pairs = _validate_state_fields(state)
+        lines: list[str] = []
+        for s_idx, (v, sb, p0, p1) in enumerate(slots):
+            lines.append(f" S{s_idx} = {v:1d} {_fmt_sb_offset(sb)} {p0:04d} {p1:04d}")
+        for (a, b), (v, r0, m0, r1, m1) in zip(PAIR_INDICES, pairs):
+            lines.append(
+                f" S{a} S{b} = {v:1d} "
+                f"{_fmt_coord_s4(r0)} {_fmt_coord_s4(m0)} {_fmt_coord_s4(r1)} {_fmt_coord_s4(m1)}"
+            )
+        return "\n".join(lines)
+
+    def _dec(text: str) -> DecodedState:
+        lines = text.split("\n")
+        if len(lines) != 10:
+            raise ValueError(f"{S22V2_DORMANT_PATH_B_CODEC} expected 10 lines, got {len(lines)}")
+        slots: list[SlotRow] = []
+        for idx, ln in enumerate(lines[:4]):
+            m = _LEADSPACE_SLOT_RE.match(ln)
+            if not m or int(m.group(1)) != idx:
+                raise ValueError(f"{S22V2_DORMANT_PATH_B_CODEC} malformed slot row {idx}: {ln!r}")
+            v = int(m.group(2))
+            sb = _parse_sb_offset(m.group(3))
+            p0 = _parse_uint_digits(m.group(4), 4, 0, 9999, "p0")
+            p1 = _parse_uint_digits(m.group(5), 4, 0, 9999, "p1")
+            slots.append((v, sb, p0, p1))
+        pairs: list[PairRow] = []
+        for idx, (ln, (ei, ej)) in enumerate(zip(lines[4:], PAIR_INDICES)):
+            m = _LEADSPACE_PAIR_RE.match(ln)
+            if not m or (int(m.group(1)), int(m.group(2))) != (ei, ej):
+                raise ValueError(f"{S22V2_DORMANT_PATH_B_CODEC} malformed pair row {idx}: {ln!r}")
+            v = int(m.group(3))
+            r0 = _parse_coord_s4(m.group(4))
+            m0 = _parse_coord_s4(m.group(5))
+            r1 = _parse_coord_s4(m.group(6))
+            m1 = _parse_coord_s4(m.group(7))
+            pairs.append((v, r0, m0, r1, m1))
+        return tuple(slots), tuple(pairs)
+
+    return SignedCodecSpec(
+        name=S22V2_DORMANT_PATH_B_CODEC,
+        description=(
+            "Dormant Path B fallback 10-row leading-space keyed explicit-sign decimal layout "
+            "` S{a} S{b} =` (219 tokens, s_len=18, p_len=23, dp=24, 16/16 (326,' S') match to CANON-v1, bare+\\n safe)"
+        ),
+        expected_signal_tokens=219,
+        baseline_signal_tokens=S22V2_BASELINE_TABLE_TOKENS,
+        signal_compression_ratio=round(float(S22V2_BASELINE_TABLE_TOKENS) / 219.0, 6),
+        field_token_width={
+            "v_slot": 1, "sb": 2, "p0": 4, "p1": 4,
+            "v_pair": 1, "re_h0": 4, "im_h0": 4, "re_h1": 4, "im_h1": 4,
+        },
+        encode_state=_enc,
+        decode_state=_dec,
+        encode_fields_exhaustive=lambda: _build_exhaustive_signed_fields(include_space_prefix=True),
+        diagnostic_role="dormant_v2_1_fallback_candidate",
+        alphabet_kind="signed_decimal",
+        requires_newline_wrap=False,
+        allow_for_1bt=True,
+        allow_for_blind64=False,
+        allow_for_blind128_v2=True,
+        uses_gt_char=False,
+        uses_pipe_char=False,
+        conv1d_pure_signed_4tok=True,
+        pair_row_stride_dp=24,
+        notes=(
+            "Dormant Path B fallback if dense_signed_no_delim_155 and arrow_colon_209 both fail Q4 at 10 dB. "
+            "Uses leading space on every row (' S' id=326, ' =' id=283) for 16/16 BPE identity with "
+            "EMFF-S22A-SUFFIX-CANON-v1, zero '>S' (25013) merges, zero ':S' (72799) merges, and zero bare splice."
+        ),
     )
 
 
@@ -575,7 +766,8 @@ def _build_bang_signed_decimal_191_codec() -> SignedCodecSpec:
         alphabet_kind="signed_decimal",
         requires_newline_wrap=False,
         allow_for_1bt=True,
-        allow_for_blind64=True,
+        allow_for_blind64=False,
+        allow_for_blind128_v2=False,
         uses_gt_char=False,
         uses_pipe_char=False,
         replaces_codec="piped_signed_decimal_186",
@@ -617,6 +809,7 @@ def _build_alpha63_archived_negctrl_codec() -> SignedCodecSpec:
         requires_newline_wrap=False,
         allow_for_1bt=False,
         allow_for_blind64=False,
+        allow_for_blind128_v2=False,
         disqualification_tag=S22V2_DISQUALIFICATION_TAG_ALPHA63,
         uses_gt_char=False,
         uses_pipe_char=False,
@@ -631,7 +824,7 @@ def _build_alpha63_archived_negctrl_codec() -> SignedCodecSpec:
 
 
 def build_codec_registry() -> dict[str, SignedCodecSpec]:
-    """Build the complete immutable registry of Stage 22 V2 codecs (a)-(f)."""
+    """Build the complete immutable registry of Stage 22 V2 codecs (a)-(g)."""
     specs = (
         _build_base352_codec(),
         _build_dense_signed_no_delim_155_codec(),
@@ -640,6 +833,9 @@ def build_codec_registry() -> dict[str, SignedCodecSpec]:
             pair_sep=":",
             diagnostic_role="primary_candidate",
             uses_gt_char=False,
+            allow_for_1bt=True,
+            allow_for_blind64=False,
+            allow_for_blind128_v2=True,
             notes=(
                 "Requires '\\n' wrapper before S0 to prevent '<iq_signal>S0' -> '>S' merge. "
                 "Zero '>S' (id 25013) merges and zero '>' query collisions. Note empirical "
@@ -647,14 +843,18 @@ def build_codec_registry() -> dict[str, SignedCodecSpec]:
                 "yielding exact 209 tokens (slot=17, pair=22, stride dp=23) with 0 colon-digit merges."
             ),
         ),
+        _build_leadspace_canon_219_codec(),
         _build_arrow_keyed_209_codec(
             name=S22V2_CLASH_CTRL_CODEC,
             pair_sep=">",
             diagnostic_role="DIAGNOSTIC_CLASH_CONTROL_ONLY",
             uses_gt_char=True,
+            allow_for_1bt=False,
+            allow_for_blind64=False,
+            allow_for_blind128_v2=False,
             notes=(
                 "DIAGNOSTIC_CLASH_CONTROL_ONLY: uses 'S{a}>S{b}=' which emits '>S' (id 25013) "
-                "and shares '>' with query 'alias1>alias2'. Requires '\\n' wrapper."
+                "and shares '>' with query 'alias1>alias2'. Blocked on 1B-T/blind64/blind128_v2."
             ),
         ),
         _build_bang_signed_decimal_191_codec(),
@@ -692,16 +892,35 @@ def validate_codec_for_target(
     target: str | None = None,
     allow_disqualified_negctrl: bool = False,
 ) -> SignedCodecSpec:
-    """Fail-closed codec lookup enforcing `OOD_CLIFF_DISQUALIFIED_FOR_1BT` blocking."""
-    if codec_name not in CODEC_REGISTRY:
-        raise ValueError(f"Unknown codec {codec_name!r}; expected one of {S22V2_SUPPORTED_CODECS}")
-    spec = CODEC_REGISTRY[codec_name]
-    if spec.disqualification_tag is not None and is_restricted_target(target):
-        if not allow_disqualified_negctrl:
+    """Fail-closed codec lookup enforcing target gates (`1B-T`, `blind64`, `blind128_v2`)."""
+    canonical_name = resolve_canonical_codec_name(codec_name, domain="runtime")
+    spec = CODEC_REGISTRY[canonical_name]
+    if is_restricted_target(target) and not allow_disqualified_negctrl:
+        t = _normalize_target_name(target)
+        if spec.disqualification_tag is not None:
             raise ValueError(
-                f"Codec {codec_name!r} is tagged {spec.disqualification_tag} and is blocked "
+                f"Codec {spec.name!r} is tagged {spec.disqualification_tag} and is blocked "
                 f"for target={target!r}. Pass allow_disqualified_negctrl=True only for explicit "
                 "negative-control diagnostics."
+            )
+        if spec.diagnostic_role == "DIAGNOSTIC_CLASH_CONTROL_ONLY":
+            raise ValueError(
+                f"Codec {spec.name!r} has diagnostic_role=DIAGNOSTIC_CLASH_CONTROL_ONLY and is "
+                f"blocked for target={target!r}. Pass allow_disqualified_negctrl=True only for "
+                "explicit clash-control diagnostics."
+            )
+        if ("blind64" in t or "blind_64" in t) and not spec.allow_for_blind64:
+            raise ValueError(
+                f"Codec {spec.name!r} has allow_for_blind64=False and is blocked for target={target!r} "
+                "(stage22_blind64 is locked strictly to base352/table_352)."
+            )
+        if ("blind128" in t or "blind_128" in t) and not spec.allow_for_blind128_v2:
+            raise ValueError(
+                f"Codec {spec.name!r} has allow_for_blind128_v2=False and is blocked for target={target!r}."
+            )
+        if ("1b-t" in t or "1bt" in t) and not spec.allow_for_1bt:
+            raise ValueError(
+                f"Codec {spec.name!r} has allow_for_1bt=False and is blocked for target={target!r}."
             )
     return spec
 
@@ -758,6 +977,28 @@ def wrap_signal_table_for_prompt(
             )
     body = f"{status_header}\n{table_text}" if status_header is not None else table_text
     return f"{prefix_text}{body}{suffix_text}"
+
+
+def build_codec_binding_probe_text(
+    spec: SignedCodecSpec,
+    table_text: str,
+    *,
+    status_header: str | None = None,
+    suffix_text: str = "\n</iq_signal>",
+) -> str:
+    """Build a binding-probe wrapped table preserving explicit `\\n` boundaries (zero `>S` splice)."""
+    if not suffix_text.startswith("\n"):
+        raise ValueError(
+            f"Binding probe suffix_text must start with '\\n' to preserve boundary safety; got {suffix_text[:16]!r}"
+        )
+    return wrap_signal_table_for_prompt(
+        spec,
+        table_text,
+        prefix_text="<iq_signal>\n",
+        suffix_text=suffix_text,
+        newline_wrapped=True,
+        status_header=status_header,
+    )
 
 
 def render_signal_table(
@@ -1164,6 +1405,23 @@ def audit_codec_merges(
             for d in "01":
                 if _encode_ids(tokenizer, sp_sgn + d) != sp_sgn_ids + _encode_ids(tokenizer, d):
                     legal_char_merge_failures += 1
+    elif spec.name == S22V2_DORMANT_PATH_B_CODEC:
+        sp_s_ids = _encode_ids(tokenizer, " S")
+        sp_eq_ids = _encode_ids(tokenizer, " =")
+        for d in "0123":
+            if _encode_ids(tokenizer, " S" + d) != sp_s_ids + _encode_ids(tokenizer, d):
+                legal_char_merge_failures += 1
+            if _encode_ids(tokenizer, d + " =") != _encode_ids(tokenizer, d) + sp_eq_ids:
+                legal_char_merge_failures += 1
+            if _encode_ids(tokenizer, d + " S") != _encode_ids(tokenizer, d) + sp_s_ids:
+                legal_char_merge_failures += 1
+        if _encode_ids(tokenizer, "\n S") != _encode_ids(tokenizer, "\n") + sp_s_ids:
+            legal_char_merge_failures += 1
+        for sp_sgn in (" +", " -"):
+            sp_sgn_ids = _encode_ids(tokenizer, sp_sgn)
+            for d in "01":
+                if _encode_ids(tokenizer, sp_sgn + d) != sp_sgn_ids + _encode_ids(tokenizer, d):
+                    legal_char_merge_failures += 1
 
     const_width_ok = bool(observed_lens) and set(observed_lens) == {spec.expected_signal_tokens}
     return {
@@ -1284,7 +1542,11 @@ def _extract_coord_and_power_token_ids(
                 power_ids.append(_encode_ids(tokenizer, toks[idx])[0])
         return coord_ids, power_ids, coord_strs
 
-    sign_prefix = " " if spec.name in ("base352", "arrow_colon_209", S22V2_CLASH_CTRL_CODEC) else ""
+    sign_prefix = (
+        " "
+        if spec.name in ("base352", "arrow_colon_209", S22V2_DORMANT_PATH_B_CODEC, S22V2_CLASH_CTRL_CODEC)
+        else ""
+    )
     coord_ids = []
     coord_strs = []
     for c in coord_vals:
@@ -1353,7 +1615,11 @@ def audit_snr_shift_token_coverage(
         max_opt_collision = 0.0
 
         alpha_toks = [s for _, s in CERTIFIED_SPACE_ALPHA_255] if spec.name == S22V2_NEGCTRL_CODEC else None
-        maj_sign_prefix = " " if spec.name in ("base352", "arrow_colon_209", S22V2_CLASH_CTRL_CODEC) else ""
+        maj_sign_prefix = (
+            " "
+            if spec.name in ("base352", "arrow_colon_209", S22V2_DORMANT_PATH_B_CODEC, S22V2_CLASH_CTRL_CODEC)
+            else ""
+        )
 
         for fsnr, ev_states in ev_by_snr.items():
             total_tbl = 0
@@ -1530,25 +1796,53 @@ def format_s22a_user_suffix_isolated(
     opts_line: str,
 ) -> str:
     """Explicitly version-dispatched suffix formatter refusing cross-contract mixing."""
-    if suffix_spec_id == S22V2_SUFFIX_V1_SPEC_ID:
+    canonical_suffix_id = resolve_canonical_suffix_id(suffix_spec_id, domain="runtime")
+    if canonical_suffix_id == S22V2_SUFFIX_V1_SPEC_ID:
         return format_s20_user_suffix(
             is_sealed=is_sealed,
             alias_to_slot=alias_to_slot,
             expr=expr,
             opts_line=opts_line,
         )
-    if suffix_spec_id == S22V2_SUFFIX_CANON_SPEC_ID:
+    if canonical_suffix_id == S22V2_SUFFIX_CANON_SPEC_ID:
         return format_s22a_user_suffix_canon_v1(
             is_sealed=is_sealed,
             alias_to_slot=alias_to_slot,
             expr=expr,
             opts_line=opts_line,
-            spec_id=suffix_spec_id,
+            spec_id=canonical_suffix_id,
         )
     raise ValueError(
         f"Unsupported suffix_spec_id={suffix_spec_id!r}; expected {S22V2_SUFFIX_V1_SPEC_ID!r} "
         f"or {S22V2_SUFFIX_CANON_SPEC_ID!r}"
     )
+
+
+def validate_suffix_canon_v1_format(late_query_suffix: str) -> None:
+    """Validate that a rendered late-query suffix conforms to `EMFF-S22A-SUFFIX-CANON-v1` without `>S` splice."""
+    if not late_query_suffix.startswith(S20_SIGNAL_CLOSE):
+        raise ValueError(
+            f"EMFF-S22A-SUFFIX-CANON-v1 suffix must start with {S20_SIGNAL_CLOSE!r} to preserve '\\n' boundary; "
+            f"got {late_query_suffix[:24]!r}"
+        )
+    body = late_query_suffix[len(S20_SIGNAL_CLOSE) :]
+    lines = body.split("\n")
+    if len(lines) < 3:
+        raise ValueError(f"EMFF-S22A-SUFFIX-CANON-v1 suffix malformed (too few lines): {late_query_suffix!r}")
+    bind_line = lines[0]
+    task_line = lines[1]
+    if not (bind_line.startswith("Bindings: ") or bind_line.startswith("Registry: ")):
+        raise ValueError(f"EMFF-S22A-SUFFIX-CANON-v1 missing Bindings:/Registry: line: {bind_line!r}")
+    if " = S" not in bind_line:
+        raise ValueError(
+            f"EMFF-S22A-SUFFIX-CANON-v1 requires spaced 'alias = S{{i}}' bindings (got {bind_line!r})"
+        )
+    if ">S" in body:
+        raise ValueError(f"EMFF-S22A-SUFFIX-CANON-v1 suffix contains forbidden '>S' splice sequence: {body!r}")
+    if _UNSPACED_EXPR_ARROW_RE.search(task_line):
+        raise ValueError(
+            f"EMFF-S22A-SUFFIX-CANON-v1 requires spaced ' > ' arrows in task line (got {task_line!r})"
+        )
 
 
 def _count_subseq(seq: Sequence[int], sub: Sequence[int]) -> int:
@@ -1637,9 +1931,7 @@ class PromptBlindCodecRenderHook:
         )
         self.target: str = str(target)
         self.allow_disqualified_negctrl: bool = bool(allow_disqualified_negctrl)
-        if suffix_spec_id not in (S22V2_SUFFIX_V1_SPEC_ID, S22V2_SUFFIX_CANON_SPEC_ID):
-            raise ValueError(f"Unsupported suffix_spec_id={suffix_spec_id!r}")
-        self.suffix_spec_id: str = suffix_spec_id
+        self.suffix_spec_id: str = resolve_canonical_suffix_id(suffix_spec_id, domain="runtime")
 
     @property
     def codec_name(self) -> str:
@@ -1701,6 +1993,8 @@ class PromptBlindCodecRenderHook:
         """Wrap `frontend_1bt.attach_late_query` returning decoupled canonical + rendered hashes."""
         from research.stage22_phys_1b.frontend_1bt import attach_late_query
 
+        if self.suffix_spec_id == S22V2_SUFFIX_CANON_SPEC_ID:
+            validate_suffix_canon_v1_format(late_query_suffix)
         envelope = attach_late_query(sealed_table, late_query_suffix)
         rendered = self.render_sealed_table(
             sealed_table,
@@ -1724,20 +2018,25 @@ class PromptBlindCodecRenderHook:
 
 
 __all__ = [
+    "CANONICAL_CODEC_ALIASES",
+    "CANONICAL_SUFFIX_ALIASES",
     "CODEC_REGISTRY",
     "MockQwen35CodecTokenizer",
     "PromptBlindCodecRenderHook",
     "QWEN35_KNOWN_MERGED_IDS",
+    "RUNTIME_TO_TICKET_CODEC_NAMES",
     "RenderedSignalTable",
     "SignedCodecSpec",
     "assert_roundtrip",
     "audit_alias_bpe_consistency",
     "audit_codec_merges",
     "audit_snr_shift_token_coverage",
+    "build_codec_binding_probe_text",
     "build_codec_registry",
     "canonicalize_expr_arrows_v1",
     "compute_canonical_table_sha256",
     "compute_rendered_sha256",
+    "default_suffix_for_codec",
     "format_alias_map_canon_v1",
     "format_options_line_canon_v1",
     "format_s22a_user_suffix_canon_v1",
@@ -1748,7 +2047,10 @@ __all__ = [
     "is_restricted_target",
     "make_operator_state",
     "render_signal_table",
+    "resolve_canonical_codec_name",
+    "resolve_canonical_suffix_id",
     "try_load_local_qwen35_tokenizer",
     "validate_codec_for_target",
+    "validate_suffix_canon_v1_format",
     "wrap_signal_table_for_prompt",
 ]

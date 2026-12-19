@@ -320,6 +320,61 @@ def verify_split_registry_v2(
     }
 
 
+def verify_external_roots_disjoint_from_registry_v2(
+    external_root_groups: dict[str, list[str]],
+    registry_path: Path = DEFAULT_REGISTRY_V2_PATH,
+) -> dict[str, Any]:
+    """Verify external dev/train splits (e.g., `A-S2-v2.1`) have ZERO overlap with ALL `SPLIT_REGISTRY_V2.json` splits.
+
+    Read-only audit: leaves `stage22_blind64` untouched and asserts `stage22_blind128_v2` stays unminted.
+    """
+    raw_bytes = registry_path.read_bytes()
+    if b"\r" in raw_bytes or raw_bytes.startswith(b"\xef\xbb\xbf"):
+        raise SplitRegistryVerificationError(f"Non-LF or BOM detected in {registry_path.name}")
+    reg = json.loads(raw_bytes.decode("utf-8"))
+    check_finite_json(reg, registry_path.name)
+    base_report = verify_split_registry_v2(reg)
+
+    split_id_map: dict[str, list[str]] = {}
+    for entry in reg["legacy_splits"]:
+        key = f"legacy::{entry['split_id']}"
+        ids = entry.get("root_ids")
+        if isinstance(ids, list) and ids:
+            split_id_map[key] = [str(x) for x in ids]
+        else:
+            split_id_map[key] = [
+                f"LEGACY_REF|{entry['domain_prefix']}|{entry['split_id']}|{entry.get('manifest_sha256') or 'UNHASHED'}"
+            ]
+    for entry in reg["new_splits"]:
+        sid = str(entry["split_id"])
+        ids = entry.get("root_ids")
+        if isinstance(ids, list) and ids:
+            split_id_map[f"v2::{sid}"] = [str(x) for x in ids]
+        ctrl_ids = entry.get("ctrl_root_ids")
+        if isinstance(ctrl_ids, list) and ctrl_ids:
+            split_id_map[f"v2::{sid}_ctrl"] = [str(x) for x in ctrl_ids]
+        if sid == "stage22_blind128_v2":
+            if entry.get("minted") is not False:
+                raise SplitRegistryVerificationError("stage22_blind128_v2 must remain unminted!")
+            split_id_map["v2::stage22_blind128_v2_policy_ns"] = [
+                f"RESERVED_NS|{entry['domain_prefix']}|stage22_blind128_v2"
+            ]
+
+    for gname, gids in sorted(external_root_groups.items()):
+        if not gids:
+            raise SplitRegistryVerificationError(f"External root group {gname!r} must be non-empty")
+        split_id_map[f"external::{gname}"] = [str(x) for x in gids]
+
+    overlap_report = verify_no_pairwise_overlap(split_id_map)
+    return {
+        "passed": True,
+        "registry_verified": bool(base_report["passed"]),
+        "blind128_v2_minted": bool(base_report["blind128_v2_minted"]),
+        "external_groups_checked": sorted(external_root_groups.keys()),
+        "overlap_report": overlap_report,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify Stage 22 R2 Disjoint Split Registry v2.")
     parser.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY_V2_PATH)

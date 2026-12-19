@@ -67,6 +67,8 @@ from research.stage22_host_1a.data_s22a import (
 )
 
 from . import (
+    S22A_V2_1_DOMAIN_PREFIX,
+    S22A_V2_1_OFF_AXIS_MAX_DEG,
     S22A_V2_BANNED_MULTISNR_CODECS,
     S22A_V2_CF_OPS,
     S22A_V2_DOMAIN_PREFIX,
@@ -80,6 +82,7 @@ from . import (
 
 EvalViewOp = Literal["CLEAN", "T1", "T2", "T12"]
 CounterfactualOp = Literal["T1", "T2", "T12"]
+DeltaDomain = Literal["fin4", "binary"]
 
 
 # ---------------------------------------------------------------------------
@@ -144,8 +147,10 @@ def _s22a_v2_provenance(
     pilot_bytes: list[bytes],
     noise_bytes: list[bytes],
     extra: dict[str, Any] | None = None,
+    *,
+    prefix: str = S22A_V2_DOMAIN_PREFIX,
 ) -> dict[str, Any]:
-    master_hex = derive_s22a_v2_digest(split, panel, root_index, "master").hex()
+    master_hex = derive_s22a_v2_digest(split, panel, root_index, "master", prefix=prefix).hex()
     hp = hashlib.sha256()
     for b in pilot_bytes:
         hp.update(b)
@@ -153,8 +158,8 @@ def _s22a_v2_provenance(
     for b in noise_bytes:
         hn.update(b)
     prov: dict[str, Any] = {
-        "domain_prefix": S22A_V2_DOMAIN_PREFIX,
-        "lineage": f"{S22A_V2_DOMAIN_PREFIX}|{split}|{panel}|r{int(root_index):06d}",
+        "domain_prefix": prefix,
+        "lineage": f"{prefix}|{split}|{panel}|r{int(root_index):06d}",
         "master_digest": master_hex,
         "pilot_sha256": hp.hexdigest(),
         "noise_sha256": hn.hexdigest(),
@@ -169,11 +174,11 @@ def _s22a_v2_provenance(
 # ---------------------------------------------------------------------------
 
 def validate_multisnr_codec(codec_name: str) -> str:
-    """Fail-closed guard: allow multi-SNR g=0 ONLY on signed-decimal codecs (NEVER alpha63!)."""
+    """Fail-closed guard: allow multi-SNR g=0 ONLY on signed-decimal codecs (NEVER alpha63 or clash ctrl!)."""
     norm = str(codec_name).strip()
-    if norm in S22A_V2_BANNED_MULTISNR_CODECS:
+    if norm in S22A_V2_BANNED_MULTISNR_CODECS or norm.lower() in S22A_V2_BANNED_MULTISNR_CODECS:
         raise ValueError(
-            f"Multi-SNR g=0 training is strictly BANNED for cipher codec {norm!r}; "
+            f"Multi-SNR g=0 training is strictly BANNED for codec {norm!r}; "
             f"allowed signed-decimal codecs: {sorted(S22A_V2_SIGNED_DECIMAL_CODECS)}"
         )
     if norm not in S22A_V2_SIGNED_DECIMAL_CODECS:
@@ -181,6 +186,8 @@ def validate_multisnr_codec(codec_name: str) -> str:
             f"Unsupported codec {norm!r} for multi-SNR g=0; "
             f"allowed signed-decimal codecs: {sorted(S22A_V2_SIGNED_DECIMAL_CODECS)}"
         )
+    if norm in ("table_352", "base_352", "legacy_352"):
+        return "base352"
     return norm
 
 
@@ -264,6 +271,37 @@ def _synthesize_scaled_burst_checked(
     return _synthesize_base0_quantized_burst(pilot_fp64, noise_fp64, amp=float(amp))
 
 
+def compute_snr_coupled_offaxis_max_deg(
+    snr_db: float,
+    *,
+    off_axis_max_deg: float = S22A_V2_1_OFF_AXIS_MAX_DEG,
+) -> float:
+    """Quadrant-safe SNR-coupled off-axis envelope (`~24.8 deg` at 0 dB, `~31.8 deg` at 5 dB, `35 deg` at >=10 dB)."""
+    sigma2 = 10.0 ** (-float(snr_db) / 10.0)
+    sigma_ang_deg = (180.0 / math.pi) * math.sqrt((2.0 * sigma2 + sigma2 * sigma2) / 512.0)
+    return min(float(off_axis_max_deg), max(5.0, 38.0 - 3.0 * sigma_ang_deg))
+
+
+def _draw_hetero_slot_noise_bursts_fp64(
+    rng: np.random.Generator,
+    starts: Sequence[int],
+    slot_snrs_db: Sequence[float],
+) -> list[np.ndarray]:
+    """Draw per-slot AWGN bursts with independent per-slot SNRs from the canonical page noise layout."""
+    from research.stage20_rcg_rnd.data_s20 import PAGE_SAMPLES, SAMPLES_PER_BLOCK
+
+    re_unit = rng.normal(0.0, 1.0, size=PAGE_SAMPLES)
+    im_unit = rng.normal(0.0, 1.0, size=PAGE_SAMPLES)
+    bursts: list[np.ndarray] = []
+    for sb, s_db in zip(starts, slot_snrs_db):
+        sigma = math.sqrt(0.5 * (10.0 ** (-float(s_db) / 10.0)))
+        off = int(sb) * SAMPLES_PER_BLOCK
+        bursts.append(
+            (sigma * re_unit[off : off + BURST_LEN] + 1j * sigma * im_unit[off : off + BURST_LEN]).astype(np.complex128)
+        )
+    return bursts
+
+
 def _sample_valid_multisnr_base0(
     *,
     num_slots: int,
@@ -275,11 +313,12 @@ def _sample_valid_multisnr_base0(
     panel: str,
     idx: int,
     max_retries: int = 16,
+    domain_prefix: str = S22A_V2_DOMAIN_PREFIX,
 ) -> tuple[list[tuple[np.ndarray, np.ndarray]], list[np.ndarray], int]:
     """Generate quantized base0 bursts at `(snr_db, amp)` ensuring B0 detects all slots cleanly."""
     for retry in range(max_retries):
         stream_tag = "noise" if retry == 0 else f"noise_retry_{retry}"
-        rng_noi = derive_s22a_v2_rng(split, panel, idx, stream_tag)
+        rng_noi = derive_s22a_v2_rng(split, panel, idx, stream_tag, prefix=domain_prefix)
         noises = _draw_page_noise_bursts_fp64(rng_noi, starts, snr_db)
         base0_iq = [
             _synthesize_scaled_burst_checked(slot_pilots[s], noises[s], amp=amp)
@@ -296,6 +335,61 @@ def _sample_valid_multisnr_base0(
     raise RuntimeError(
         f"Failed to synthesize valid multi-SNR burst page for {split}/{panel}/r{idx} "
         f"(snr_db={snr_db:.2f}, amp={amp:.2f}) in {max_retries} retries"
+    )
+
+
+def _sample_valid_multisnr_offaxis_base0(
+    *,
+    num_slots: int,
+    starts: Sequence[int],
+    slot_pilots: Sequence[np.ndarray],
+    slot_snrs_db: Sequence[float],
+    slot_amps: Sequence[float],
+    slot_phase_deg: Sequence[float],
+    split: str,
+    panel: str,
+    idx: int,
+    domain_prefix: str = S22A_V2_1_DOMAIN_PREFIX,
+    check_shared_pair_indices: Sequence[tuple[int, int]] = (),
+    max_retries: int = 24,
+) -> tuple[list[tuple[np.ndarray, np.ndarray]], list[np.ndarray], int]:
+    """Generate pre-ADC off-axis + multi-SNR quantized base0 bursts preserving bit-exact C4 power & quadrant truth."""
+    from research.stage20_rcg_rnd.data_s20 import PAIR_INDICES
+
+    pair_pos = {p: pi for pi, p in enumerate(PAIR_INDICES)}
+    rot_pilots = [
+        slot_pilots[s] * np.exp(1j * math.radians(float(slot_phase_deg[s])))
+        for s in range(num_slots)
+    ]
+    for retry in range(max_retries):
+        stream_tag = "noise" if retry == 0 else f"noise_retry_{retry}"
+        rng_noi = derive_s22a_v2_rng(split, panel, idx, stream_tag, prefix=domain_prefix)
+        noises = _draw_hetero_slot_noise_bursts_fp64(rng_noi, starts, slot_snrs_db)
+        base0_iq = [
+            _synthesize_scaled_burst_checked(rot_pilots[s], noises[s], amp=float(slot_amps[s]))
+            for s in range(num_slots)
+        ]
+        pg_probe = _place_int16_bursts(starts, base0_iq)
+        st = extract_s20_operator_state(pg_probe, mode="full")
+        if not (
+            st.detection_status == "OK"
+            and st.num_detected == num_slots
+            and all(0 <= row[2] <= 9999 and 0 <= row[3] <= 9999 for row in st.slot_rows[:num_slots])
+        ):
+            continue
+        quadrant_ok = True
+        for u, v in check_shared_pair_indices:
+            a, b = (u, v) if u < v else (v, u)
+            row = st.pair_rows[pair_pos[(a, b)]]
+            # For identical base pilots (base0 k=0), both h0 and h1 MUST remain strictly in k=0 quadrant (re > |im|)
+            if row[0] != 1 or not (row[1] > abs(row[2]) and row[3] > abs(row[4])):
+                quadrant_ok = False
+                break
+        if quadrant_ok:
+            return base0_iq, noises, retry
+    raise RuntimeError(
+        f"Failed to synthesize valid off-axis multi-SNR burst page for {split}/{panel}/r{idx} "
+        f"(slot_snrs_db={list(slot_snrs_db)}, slot_phase_deg={list(slot_phase_deg)}) in {max_retries} retries"
     )
 
 
@@ -956,18 +1050,23 @@ def build_s22a_v2_b2_eval_panel(
     n_roots: int,
     *,
     snr_db: float = DEFAULT_SNR_DB,
+    delta_domain: DeltaDomain = "fin4",
+    domain_prefix: str = S22A_V2_DOMAIN_PREFIX,
     verify_oracles: bool = True,
 ) -> list[S20B2Root]:
+    if delta_domain not in ("fin4", "binary"):
+        raise ValueError(f"Unsupported delta_domain={delta_domain!r}; expected 'fin4' or 'binary'")
+    delta_hi = 4 if delta_domain == "fin4" else 2
     roots: list[S20B2Root] = []
     for idx in range(int(n_roots)):
-        rng_lay = derive_s22a_v2_rng(split, "B2", idx, "layout")
-        rng_pil = derive_s22a_v2_rng(split, "B2", idx, "pilot")
-        rng_noi = derive_s22a_v2_rng(split, "B2", idx, "noise")
-        rng_pha = derive_s22a_v2_rng(split, "B2", idx, "phase")
-        rng_adr = derive_s22a_v2_rng(split, "B2", idx, "address")
-        rng_ali = derive_s22a_v2_rng(split, "B2", idx, "alias")
-        rng_del = derive_s22a_v2_rng(split, "B2", idx, "delta")
-        rng_aug = derive_s22a_v2_rng(split, "B2", idx, "augment")
+        rng_lay = derive_s22a_v2_rng(split, "B2", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "B2", idx, "pilot", prefix=domain_prefix)
+        rng_noi = derive_s22a_v2_rng(split, "B2", idx, "noise", prefix=domain_prefix)
+        rng_pha = derive_s22a_v2_rng(split, "B2", idx, "phase", prefix=domain_prefix)
+        rng_adr = derive_s22a_v2_rng(split, "B2", idx, "address", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "B2", idx, "alias", prefix=domain_prefix)
+        rng_del = derive_s22a_v2_rng(split, "B2", idx, "delta", prefix=domain_prefix)
+        rng_aug = derive_s22a_v2_rng(split, "B2", idx, "augment", prefix=domain_prefix)
 
         starts = sample_s22a_slot_starts(4, rng_lay)
         pilot = _unit_qpsk_pilot_fp64(rng_pil, BURST_LEN)
@@ -976,30 +1075,30 @@ def build_s22a_v2_b2_eval_panel(
         phases = tuple(int(x) for x in rng_pha.integers(0, 4, size=4))
         pi = tuple(int(x) for x in rng_adr.permutation(4))
         aliases = _draw_aliases_s22a(4, rng_ali)
-        delta1 = int(rng_del.integers(0, 2))
-        delta2 = int(rng_del.integers(0, 2))
+        delta1 = int(rng_del.integers(0, delta_hi))
+        delta2 = int(rng_del.integers(0, delta_hi))
         clean_iq = [rot_q4_int16(base0_iq[s][0], base0_iq[s][1], phases[s]) for s in range(4)]
         pg_clean = _place_int16_bursts(starts, clean_iq)
         pages_by_tag: dict[str, np.ndarray] = {"CLEAN": pg_clean}
         for s_j in range(4):
             pages_by_tag[f"S{s_j}"] = rotate_page_slot_c64(pg_clean, starts[s_j], 2, half_only="h1")
 
-        om_jump = _shuffle_options(("CLEAN", aliases[0], aliases[1], aliases[2], aliases[3]), derive_s22a_v2_rng(split, "B2", idx, "choice:q:0"))
+        om_jump = _shuffle_options(("CLEAN", aliases[0], aliases[1], aliases[2], aliases[3]), derive_s22a_v2_rng(split, "B2", idx, "choice:q:0", prefix=domain_prefix))
         v2l_j = {val: ltr for ltr, val in om_jump}
-        om_c1 = _shuffle_options(("0", "1", "2", "3"), derive_s22a_v2_rng(split, "B2", idx, "choice:q:1"))
-        om_c2 = _shuffle_options(("0", "1", "2", "3"), derive_s22a_v2_rng(split, "B2", idx, "choice:q:2"))
+        om_c1 = _shuffle_options(("0", "1", "2", "3"), derive_s22a_v2_rng(split, "B2", idx, "choice:q:1", prefix=domain_prefix))
+        om_c2 = _shuffle_options(("0", "1", "2", "3"), derive_s22a_v2_rng(split, "B2", idx, "choice:q:2", prefix=domain_prefix))
         e1_c1, e2_c1 = (pi[0], pi[1]), (pi[2], pi[3])
         e1_c2, e2_c2 = (pi[0], pi[2]), (pi[3], pi[2])
 
         q_c1 = make_s22a_sum_query(
             qid=f"s22av2_b2_{split}_{idx:06d}_comp1", ptag="CLEAN", aliases=aliases,
             e1=e1_c1, e2=e2_c1, delta=delta1, phases=phases, om=om_c1,
-            meta={"task": "comp", "comp_name": "comp1", "pi": list(pi)},
+            meta={"task": "comp", "comp_name": "comp1", "pi": list(pi), "delta_domain": delta_domain},
         )
         q_c2 = make_s22a_sum_query(
             qid=f"s22av2_b2_{split}_{idx:06d}_comp2", ptag="CLEAN", aliases=aliases,
             e1=e1_c2, e2=e2_c2, delta=delta2, phases=phases, om=om_c2,
-            meta={"task": "comp", "comp_name": "comp2", "pi": list(pi)},
+            meta={"task": "comp", "comp_name": "comp2", "pi": list(pi), "delta_domain": delta_domain},
         )
         queries_by_page: dict[str, tuple[S20QuerySpec, ...]] = {}
         for ptag in ("CLEAN", "S0", "S1", "S2", "S3"):
@@ -1023,12 +1122,12 @@ def build_s22a_v2_b2_eval_panel(
         for tag, sh in (("c1_T1_p1", {pi[1]: 1}), ("c1_T2_p1", {pi[3]: 1}), ("c1_T1_p1_T2_m1", {pi[1]: 1, pi[3]: 3})):
             cf_pages[tag] = _rot_pg(sh)
             cf_qs.append(make_s22a_sum_query(qid=f"s22av2_b2_{split}_{idx:06d}_cf_{tag}", ptag=tag, aliases=aliases, e1=e1_c1, e2=e2_c1, delta=delta1, phases=_rot_ph(phases, sh), om=om_c1, meta={"task": "cf", "comp_name": "comp1", "cf_kind": tag}))
-        cf_qs.append(make_s22a_sum_query(qid=f"s22av2_b2_{split}_{idx:06d}_cf_c1_flip_delta", ptag="CLEAN", aliases=aliases, e1=e1_c1, e2=e2_c1, delta=1 - delta1, phases=phases, om=om_c1, meta={"task": "cf", "comp_name": "comp1", "cf_kind": "c1_flip_delta"}))
+        cf_qs.append(make_s22a_sum_query(qid=f"s22av2_b2_{split}_{idx:06d}_cf_c1_flip_delta", ptag="CLEAN", aliases=aliases, e1=e1_c1, e2=e2_c1, delta=(delta1 ^ 1), phases=phases, om=om_c1, meta={"task": "cf", "comp_name": "comp1", "cf_kind": "c1_flip_delta"}))
         cf_qs.append(make_s22a_sum_query(qid=f"s22av2_b2_{split}_{idx:06d}_cf_c1_shift_opts", ptag="CLEAN", aliases=aliases, e1=e1_c1, e2=e2_c1, delta=delta1, phases=phases, om=cyclic_left_shift_option_map(om_c1), meta={"task": "cf", "comp_name": "comp1", "cf_kind": "c1_shift_opts"}))
         for tag, sh in (("c2_T1_p1", {pi[0]: 3}), ("c2_T2_p1", {pi[3]: 3}), ("c2_T1_p1_T2_m1", {pi[0]: 3, pi[3]: 1}), ("c2_shared_pi2_p1", {pi[2]: 1})):
             cf_pages[tag] = _rot_pg(sh)
             cf_qs.append(make_s22a_sum_query(qid=f"s22av2_b2_{split}_{idx:06d}_cf_{tag}", ptag=tag, aliases=aliases, e1=e1_c2, e2=e2_c2, delta=delta2, phases=_rot_ph(phases, sh), om=om_c2, meta={"task": "cf", "comp_name": "comp2", "cf_kind": tag}))
-        cf_qs.append(make_s22a_sum_query(qid=f"s22av2_b2_{split}_{idx:06d}_cf_c2_flip_delta", ptag="CLEAN", aliases=aliases, e1=e1_c2, e2=e2_c2, delta=1 - delta2, phases=phases, om=om_c2, meta={"task": "cf", "comp_name": "comp2", "cf_kind": "c2_flip_delta"}))
+        cf_qs.append(make_s22a_sum_query(qid=f"s22av2_b2_{split}_{idx:06d}_cf_c2_flip_delta", ptag="CLEAN", aliases=aliases, e1=e1_c2, e2=e2_c2, delta=(delta2 ^ 1), phases=phases, om=om_c2, meta={"task": "cf", "comp_name": "comp2", "cf_kind": "c2_flip_delta"}))
         cf_qs.append(make_s22a_sum_query(qid=f"s22av2_b2_{split}_{idx:06d}_cf_c2_shift_opts", ptag="CLEAN", aliases=aliases, e1=e1_c2, e2=e2_c2, delta=delta2, phases=phases, om=cyclic_left_shift_option_map(om_c2), meta={"task": "cf", "comp_name": "comp2", "cf_kind": "c2_shift_opts"}))
 
         train_comp_t = {
@@ -1052,7 +1151,7 @@ def build_s22a_v2_b2_eval_panel(
                 aliases=(aliases[0], aliases[1], aliases[2], aliases[3]),
                 pages_by_tag=pages_by_tag, queries_by_page=queries_by_page,
                 cf_pages_by_tag=cf_pages, cf_queries=tuple(cf_qs), train_comp_t=train_comp_t,
-                provenance=_s22a_v2_provenance(split, "B2", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises]),
+                provenance=_s22a_v2_provenance(split, "B2", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises], prefix=domain_prefix),
             )
         )
     return roots
@@ -1430,17 +1529,21 @@ def build_s22a_v2_s2_pools(
     multisnr_codec: str | None = None,
     snr_range_db: tuple[float, float] = (0.0, 20.0),
     amp_range: tuple[float, float] = (0.7, 2.2),
+    delta_domain: DeltaDomain = "fin4",
+    domain_prefix: str = S22A_V2_DOMAIN_PREFIX,
     verify_oracles: bool = True,
 ) -> dict[str, list[S22APairRoot]]:
     """Build Stack v2 `A-S2` 4 balanced flows (`B1, B_ABST, B2-jump, B2-comp`).
 
-    Default `n_per_flow=288` (`32 * 9 = 96 * 3 = 16 * 18`) simultaneously achieves:
-    - Exact 32-combo `(k1, k2, d)` base balance (`9` roots/combo).
-    - Exact `1:1:1` `{T1, T2, T12}` dual-flip counterfactual balance (`96 / 96 / 96`).
+    Default `n_per_flow=384` (`64 * 6 = 128 * 3 = 16 * 24`) with `delta_domain='fin4'` simultaneously achieves:
+    - Exact 64-combo `(k1, k2, d)` base balance covering full `Fin 4` `delta in {0, 1, 2, 3}` (`6` roots/combo).
+    - Exact `1:1:1` `{T1, T2, T12}` dual-flip counterfactual balance (`128 / 128 / 128`).
     - Exact uniform `Z4 x Z4` `page_a` shift entropy (`H(a) = H(b) = H(b|a) = ln 4 = 1.3863` nats).
     """
+    if delta_domain not in ("fin4", "binary"):
+        raise ValueError(f"Unsupported delta_domain={delta_domain!r}; expected 'fin4' or 'binary'")
     if multisnr_codec is not None:
-        validate_multisnr_codec(multisnr_codec)
+        multisnr_codec = validate_multisnr_codec(multisnr_codec)
     n = int(n_per_flow)
     if n < 1:
         raise ValueError(f"n_per_flow must be >= 1, got {n}")
@@ -1449,7 +1552,7 @@ def build_s22a_v2_s2_pools(
     def _draw_snr_amp(panel_tag: str, idx: int) -> tuple[float, float]:
         if multisnr_codec is None:
             return float(snr_db), 1.0
-        rng_s = derive_s22a_v2_rng(split, panel_tag, idx, "multisnr")
+        rng_s = derive_s22a_v2_rng(split, panel_tag, idx, "multisnr", prefix=domain_prefix)
         return (
             float(rng_s.uniform(snr_range_db[0], snr_range_db[1])),
             float(rng_s.uniform(amp_range[0], amp_range[1])),
@@ -1457,18 +1560,19 @@ def build_s22a_v2_s2_pools(
 
     # Flow 1: B1
     for idx in range(n):
-        rng_lay = derive_s22a_v2_rng(split, "S2_B1", idx, "layout")
-        rng_pil = derive_s22a_v2_rng(split, "S2_B1", idx, "pilot")
-        rng_pha = derive_s22a_v2_rng(split, "S2_B1", idx, "phase")
-        rng_ali = derive_s22a_v2_rng(split, "S2_B1", idx, "alias")
-        rng_ch = derive_s22a_v2_rng(split, "S2_B1", idx, "choice:q:0")
-        rng_ord = derive_s22a_v2_rng(split, "S2_B1", idx, "order")
+        rng_lay = derive_s22a_v2_rng(split, "S2_B1", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "S2_B1", idx, "pilot", prefix=domain_prefix)
+        rng_pha = derive_s22a_v2_rng(split, "S2_B1", idx, "phase", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "S2_B1", idx, "alias", prefix=domain_prefix)
+        rng_ch = derive_s22a_v2_rng(split, "S2_B1", idx, "choice:q:0", prefix=domain_prefix)
+        rng_ord = derive_s22a_v2_rng(split, "S2_B1", idx, "order", prefix=domain_prefix)
         r_snr, r_amp = _draw_snr_amp("S2_B1", idx)
         starts = sample_s22a_slot_starts(3, rng_lay)
         pilot = _unit_qpsk_pilot_fp64(rng_pil, BURST_LEN)
         base0_iq, noises, _ = _sample_valid_multisnr_base0(
             num_slots=3, starts=starts, slot_pilots=[pilot] * 3,
             snr_db=r_snr, amp=r_amp, split=split, panel="S2_B1", idx=idx,
+            domain_prefix=domain_prefix,
         )
         anchor = idx % 3
         leaves = [s for s in range(3) if s != anchor]
@@ -1503,8 +1607,8 @@ def build_s22a_v2_s2_pools(
                 num_slots=3, starts=starts, pairwise_distances=pairwise_distances(starts), aliases=aliases,
                 snr_db=r_snr, page_a=pg0, page_b=pg1, query_a=qa, query_b=qb,
                 is_first_id_diff=(qa.truth_output[0] != qb.truth_output[0]),
-                meta={"u": qu, "v": qv, "is_stab": is_stab, "amp_scale": r_amp, "multisnr_codec": multisnr_codec},
-                provenance=_s22a_v2_provenance(split, "S2_B1", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises]),
+                meta={"u": qu, "v": qv, "is_stab": is_stab, "amp_scale": r_amp, "multisnr_codec": multisnr_codec, "curriculum_mode": "v2_fixed10", "curriculum_stratum": "clean_exact", "domain_prefix": domain_prefix},
+                provenance=_s22a_v2_provenance(split, "S2_B1", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises], prefix=domain_prefix),
             )
         )
 
@@ -1512,11 +1616,11 @@ def build_s22a_v2_s2_pools(
     ab_all_pairs = ABST_CROSS_PHASE_PAIRS + ((0, 2),)
     k_to_lbl = {0: "NON_ORTHO", 1: "POS", 2: "NON_ORTHO", 3: "NEG"}
     for idx in range(n):
-        rng_lay = derive_s22a_v2_rng(split, "S2_AB", idx, "layout")
-        rng_pil = derive_s22a_v2_rng(split, "S2_AB", idx, "pilot")
-        rng_ali = derive_s22a_v2_rng(split, "S2_AB", idx, "alias")
-        rng_ch = derive_s22a_v2_rng(split, "S2_AB", idx, "choice:q:0")
-        rng_ord = derive_s22a_v2_rng(split, "S2_AB", idx, "order")
+        rng_lay = derive_s22a_v2_rng(split, "S2_AB", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "S2_AB", idx, "pilot", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "S2_AB", idx, "alias", prefix=domain_prefix)
+        rng_ch = derive_s22a_v2_rng(split, "S2_AB", idx, "choice:q:0", prefix=domain_prefix)
+        rng_ord = derive_s22a_v2_rng(split, "S2_AB", idx, "order", prefix=domain_prefix)
         r_snr, r_amp = _draw_snr_amp("S2_AB", idx)
         starts = sample_s22a_slot_starts(3, rng_lay)
         qu, qv = ORDERED_PAIRS_3_BALANCED[idx % len(ORDERED_PAIRS_3_BALANCED)]
@@ -1527,6 +1631,7 @@ def build_s22a_v2_s2_pools(
         base0_iq, noises, _ = _sample_valid_multisnr_base0(
             num_slots=3, starts=starts, slot_pilots=slot_pilots,
             snr_db=r_snr, amp=r_amp, split=split, panel="S2_AB", idx=idx,
+            domain_prefix=domain_prefix,
         )
         pg_k0 = _place_int16_bursts(starts, base0_iq)
         ka, kb = ab_all_pairs[idx % len(ab_all_pairs)]
@@ -1550,25 +1655,26 @@ def build_s22a_v2_s2_pools(
                 num_slots=3, starts=starts, pairwise_distances=pairwise_distances(starts), aliases=aliases,
                 snr_db=r_snr, page_a=pg0, page_b=pg1, query_a=qa, query_b=qb,
                 is_first_id_diff=(qa.truth_output[0] != qb.truth_output[0]),
-                meta={"u": qu, "v": qv, "ka": ka, "kb": kb, "amp_scale": r_amp, "multisnr_codec": multisnr_codec},
-                provenance=_s22a_v2_provenance(split, "S2_AB", idx, [p_sh.tobytes(), p_dc.tobytes()], [ns.tobytes() for ns in noises]),
+                meta={"u": qu, "v": qv, "ka": ka, "kb": kb, "amp_scale": r_amp, "multisnr_codec": multisnr_codec, "curriculum_mode": "v2_fixed10", "curriculum_stratum": "clean_exact", "domain_prefix": domain_prefix},
+                provenance=_s22a_v2_provenance(split, "S2_AB", idx, [p_sh.tobytes(), p_dc.tobytes()], [ns.tobytes() for ns in noises], prefix=domain_prefix),
             )
         )
 
     # Flow 3: B2-jump
     for idx in range(n):
-        rng_lay = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "layout")
-        rng_pil = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "pilot")
-        rng_pha = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "phase")
-        rng_ali = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "alias")
-        rng_ch = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "choice:q:0")
-        rng_ord = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "order")
+        rng_lay = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "pilot", prefix=domain_prefix)
+        rng_pha = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "phase", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "alias", prefix=domain_prefix)
+        rng_ch = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "choice:q:0", prefix=domain_prefix)
+        rng_ord = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "order", prefix=domain_prefix)
         r_snr, r_amp = _draw_snr_amp("S2_B2JUMP", idx)
         starts = sample_s22a_slot_starts(4, rng_lay)
         pilot = _unit_qpsk_pilot_fp64(rng_pil, BURST_LEN)
         base0_iq, noises, _ = _sample_valid_multisnr_base0(
             num_slots=4, starts=starts, slot_pilots=[pilot] * 4,
             snr_db=r_snr, amp=r_amp, split=split, panel="S2_B2JUMP", idx=idx,
+            domain_prefix=domain_prefix,
         )
         phases = tuple(int(x) for x in rng_pha.integers(0, 4, size=4))
         pg_clean = _place_int16_bursts(starts, [rot_q4_int16(base0_iq[s][0], base0_iq[s][1], phases[s]) for s in range(4)])
@@ -1594,27 +1700,30 @@ def build_s22a_v2_s2_pools(
                 num_slots=4, starts=starts, pairwise_distances=pairwise_distances(starts), aliases=aliases,
                 snr_db=r_snr, page_a=pg0, page_b=pg1, query_a=qa, query_b=qb,
                 is_first_id_diff=(qa.truth_output[0] != qb.truth_output[0]),
-                meta={"jump_slot": j_slot, "amp_scale": r_amp, "multisnr_codec": multisnr_codec},
-                provenance=_s22a_v2_provenance(split, "S2_B2JUMP", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises]),
+                meta={"jump_slot": j_slot, "amp_scale": r_amp, "multisnr_codec": multisnr_codec, "curriculum_mode": "v2_fixed10", "curriculum_stratum": "clean_exact", "domain_prefix": domain_prefix},
+                provenance=_s22a_v2_provenance(split, "S2_B2JUMP", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises], prefix=domain_prefix),
             )
         )
 
-    # Flow 4: B2-comp — EXACT 1:1:1 {T1, T2, T12} + random-Z4 page_a + 32-combo balance!
-    all_32_combos = [(k1, k2, d) for k1 in range(4) for k2 in range(4) for d in (0, 1)]
-    rng_z4 = derive_s22a_v2_rng(split, "S2_B2COMP_Z4", 0, "page_a_shifts")
+    # Flow 4: B2-comp — EXACT 1:1:1 {T1, T2, T12} + random-Z4 page_a + FULL 64-combo Fin-4 (delta in {0,1,2,3})!
+    delta_vals = (0, 1, 2, 3) if delta_domain == "fin4" else (0, 1)
+    all_combos = [(k1, k2, d) for k1 in range(4) for k2 in range(4) for d in delta_vals]
+    n_combos = len(all_combos)
+    op_cycle_mod = n_combos * 3
+    rng_z4 = derive_s22a_v2_rng(split, "S2_B2COMP_Z4", 0, "page_a_shifts", prefix=domain_prefix)
     z4_shifts = _stratified_z4_pairs(n, rng_z4) if random_z4_page_a else [(0, 0)] * n
 
     for idx in range(n):
-        combo_idx = idx % 32
-        rep_idx = idx // 32
-        k1, k2, delta = all_32_combos[combo_idx]
+        combo_idx = idx % n_combos
+        rep_idx = idx // n_combos
+        k1, k2, delta = all_combos[combo_idx]
 
-        rng_lay = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "layout")
-        rng_pil = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "pilot")
-        rng_pha = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "phase")
-        rng_adr = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "address")
-        rng_ali = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "alias")
-        rng_ch = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "choice:q:0")
+        rng_lay = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "pilot", prefix=domain_prefix)
+        rng_pha = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "phase", prefix=domain_prefix)
+        rng_adr = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "address", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "alias", prefix=domain_prefix)
+        rng_ch = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "choice:q:0", prefix=domain_prefix)
         r_snr, r_amp = _draw_snr_amp("S2_B2COMP", idx)
 
         starts = sample_s22a_slot_starts(4, rng_lay)
@@ -1622,6 +1731,7 @@ def build_s22a_v2_s2_pools(
         base0_iq, noises, _ = _sample_valid_multisnr_base0(
             num_slots=4, starts=starts, slot_pilots=[pilot] * 4,
             snr_db=r_snr, amp=r_amp, split=split, panel="S2_B2COMP", idx=idx,
+            domain_prefix=domain_prefix,
         )
         pi = ALL_S4_PERMS[(idx * 5 + int(rng_adr.integers(0, 24))) % 24]
         aliases = _draw_aliases_s22a(4, rng_ali, forced_s4_perm=ALL_S4_PERMS[(idx + 11) % 24])
@@ -1655,8 +1765,8 @@ def build_s22a_v2_s2_pools(
         assert classify_sum_edge_structure(e1, e2) in ("four_distinct", "shared_node")
         pg_base = _place_int16_bursts(starts, [rot_q4_int16(base0_iq[s][0], base0_iq[s][1], phases_base[s]) for s in range(4)])
 
-        # Exact 1:1:1 {T1, T2, T12} cycle per combo (when n % 96 == 0) AND globally (when n % 3 == 0)!
-        op_name: CounterfactualOp = S22A_V2_CF_OPS[rep_idx % 3] if (n % 96 == 0) else S22A_V2_CF_OPS[idx % 3]
+        # Exact 1:1:1 {T1, T2, T12} cycle per combo (when n % (n_combos*3) == 0) AND globally (when n % 3 == 0)!
+        op_name: CounterfactualOp = S22A_V2_CF_OPS[rep_idx % 3] if (n % op_cycle_mod == 0) else S22A_V2_CF_OPS[idx % 3]
         t1_step = +1 if (((rep_idx // 3) + combo_idx) % 2 == 0) else -1
         t2_step = +1 if (((rep_idx // 3) + (combo_idx // 2)) % 2 == 0) else -1
         ta, tb = z4_shifts[idx]
@@ -1678,7 +1788,7 @@ def build_s22a_v2_s2_pools(
             op_name=op_name,
             om=om,
             da=da, db=db,
-            provenance=_s22a_v2_provenance(split, "S2_B2COMP", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises]),
+            provenance=_s22a_v2_provenance(split, "S2_B2COMP", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises], prefix=domain_prefix),
             extra_meta={
                 "flow": "B2-comp",
                 "k1": k1,
@@ -1687,6 +1797,10 @@ def build_s22a_v2_s2_pools(
                 "t_step": t1_step,
                 "amp_scale": r_amp,
                 "multisnr_codec": multisnr_codec,
+                "delta_domain": delta_domain,
+                "curriculum_mode": "v2_fixed10",
+                "curriculum_stratum": "clean_exact",
+                "domain_prefix": domain_prefix,
             },
             verify_oracles=verify_oracles,
         )
@@ -1701,6 +1815,8 @@ def build_s22a_v2_multisnr_g0_pools(
     n_per_flow: int = S22A_V2_S2_ROOTS_PER_FLOW,
     snr_range_db: tuple[float, float] = (0.0, 20.0),
     amp_range: tuple[float, float] = (0.7, 2.2),
+    delta_domain: DeltaDomain = "fin4",
+    domain_prefix: str = S22A_V2_DOMAIN_PREFIX,
     random_z4_page_a: bool = True,
     verify_oracles: bool = True,
 ) -> dict[str, list[S22APairRoot]]:
@@ -1717,8 +1833,620 @@ def build_s22a_v2_multisnr_g0_pools(
         multisnr_codec=validated_codec,
         snr_range_db=snr_range_db,
         amp_range=amp_range,
+        delta_domain=delta_domain,
+        domain_prefix=domain_prefix,
         verify_oracles=verify_oracles,
     )
+
+
+def _draw_v2_1_stratum_params(
+    *,
+    idx: int,
+    num_slots: int,
+    queried_pair: tuple[int, int],
+    split: str,
+    panel_tag: str,
+    domain_prefix: str,
+    snr_range_db: tuple[float, float],
+    amp_range: tuple[float, float],
+    off_axis_max_deg: float,
+) -> tuple[str, float, list[float], list[float], list[float], float]:
+    """Deterministic 35/35/30 curriculum drawer for `A-S2-v2.1`:
+      - `35%` Clean Anchor (`idx % 20 in 0..6`): half exact 10 dB, half `+-2 deg` / `+-4 LSB` jitter.
+      - `35%` Multi-SNR On-Axis (`idx % 20 in 7..13`): `0-20 dB` (half grid, half uniform), `amp in [0.7, 2.2]`.
+      - `30%` Dipolar Off-Axis `+-35 deg` (`idx % 20 in 14..19`): SNR-coupled envelope + 50% hetero slot SNRs.
+    """
+    rng = derive_s22a_v2_rng(split, panel_tag, idx, "v2_1_curriculum", prefix=domain_prefix)
+    slot20 = idx % 20
+    u_q, v_q = int(queried_pair[0]), int(queried_pair[1])
+
+    if slot20 < 7:
+        clean_counter = (idx // 20) * 7 + slot20
+        if clean_counter % 2 == 0:
+            return (
+                "clean_exact",
+                float(DEFAULT_SNR_DB),
+                [float(DEFAULT_SNR_DB)] * num_slots,
+                [1.0] * num_slots,
+                [0.0] * num_slots,
+                0.0,
+            )
+        # Clean Anchor +-2 deg phase jitter + +-4 LSB amplitude/SNR micro-jitter around 10 dB
+        jitter_deg = [float(rng.uniform(-2.0, 2.0)) for _ in range(num_slots)]
+        lsb_amp_delta = 4.0 / 127.0
+        jitter_amps = [float(1.0 + rng.uniform(-lsb_amp_delta, lsb_amp_delta)) for _ in range(num_slots)]
+        jitter_snrs = [float(DEFAULT_SNR_DB + rng.uniform(-0.4, 0.4)) for _ in range(num_slots)]
+        eff_diff = float(jitter_deg[v_q] - jitter_deg[u_q])
+        return (
+            "clean_jitter",
+            float(sum(jitter_snrs) / float(num_slots)),
+            jitter_snrs,
+            jitter_amps,
+            jitter_deg,
+            eff_diff,
+        )
+
+    if slot20 < 14:
+        ms_counter = (idx // 20) * 7 + (slot20 - 7)
+        grid = (0.0, 3.0, 5.0, 10.0, 15.0, 20.0)
+        if ms_counter % 2 == 0:
+            r_snr = float(min(max(grid[(ms_counter // 2) % len(grid)], snr_range_db[0]), snr_range_db[1]))
+        else:
+            r_snr = float(rng.uniform(snr_range_db[0], snr_range_db[1]))
+        r_amp = float(rng.uniform(amp_range[0], amp_range[1]))
+        return (
+            "multisnr_onaxis",
+            r_snr,
+            [r_snr] * num_slots,
+            [r_amp] * num_slots,
+            [0.0] * num_slots,
+            0.0,
+        )
+
+    # Stratum 3 (30%): Dipolar Off-Axis +-35 deg with SNR-coupled envelope & 50% heterogeneous slot SNRs
+    oa_counter = (idx // 20) * 6 + (slot20 - 14)
+    hetero = (oa_counter % 2 == 1)
+    r_amp = float(rng.uniform(amp_range[0], amp_range[1]))
+    if hetero:
+        lo_hi = min(5.0, snr_range_db[1])
+        lo_snr = float(rng.uniform(snr_range_db[0], max(snr_range_db[0] + 0.1, lo_hi)))
+        hi_lo = min(15.0, snr_range_db[1])
+        hi_snr = float(rng.uniform(min(hi_lo, snr_range_db[1]), snr_range_db[1]))
+        slot_snrs = [lo_snr if s in (u_q, v_q) else hi_snr for s in range(num_slots)]
+        nom_snr = lo_snr
+    else:
+        nom_snr = float(rng.uniform(snr_range_db[0], snr_range_db[1]))
+        slot_snrs = [nom_snr] * num_slots
+
+    phi_cap = compute_snr_coupled_offaxis_max_deg(min(slot_snrs), off_axis_max_deg=off_axis_max_deg)
+    sgn = 1.0 if int(rng.integers(0, 2)) == 0 else -1.0
+    phi_deg = sgn * float(rng.uniform(5.0, max(5.1, phi_cap)))
+    slot_phases = [0.0] * num_slots
+    slot_phases[u_q] = -0.5 * phi_deg
+    slot_phases[v_q] = +0.5 * phi_deg
+    return (
+        "dipolar_offaxis",
+        nom_snr,
+        slot_snrs,
+        [r_amp] * num_slots,
+        slot_phases,
+        phi_deg,
+    )
+
+
+def build_s22a_v2_1_multisnr_offaxis_pools(
+    *,
+    codec_name: str = "base352",
+    split: str = "a_s2_v2_1_fit",
+    domain_prefix: str = S22A_V2_1_DOMAIN_PREFIX,
+    n_per_flow: int = S22A_V2_S2_ROOTS_PER_FLOW,
+    snr_range_db: tuple[float, float] = (0.0, 20.0),
+    amp_range: tuple[float, float] = (0.7, 2.2),
+    off_axis_max_deg: float = S22A_V2_1_OFF_AXIS_MAX_DEG,
+    delta_domain: DeltaDomain = "fin4",
+    random_z4_page_a: bool = True,
+    verify_oracles: bool = True,
+) -> dict[str, list[S22APairRoot]]:
+    """Build `A-S2-v2.1` balanced `35/35/30` curriculum pools (`Fin 4` `delta in {0,1,2,3}`, disjoint domain).
+
+    Mixture (exact deterministic 20-root blocks across every flow):
+    - `35%` Clean Anchor (`10 dB`, half exact / half `+-2 deg` + `+-4 LSB` micro-jitter)
+    - `35%` Multi-SNR On-Axis (`0-20 dB`, `amp in [0.7, 2.2]`)
+    - `30%` Dipolar Off-Axis `+-35 deg` (SNR-coupled quadrant-safe envelope + 50% hetero slot SNRs)
+    """
+    validated_codec = validate_multisnr_codec(codec_name)
+    if delta_domain not in ("fin4", "binary"):
+        raise ValueError(f"Unsupported delta_domain={delta_domain!r}; expected 'fin4' or 'binary'")
+    if snr_range_db[0] < 0.0 or snr_range_db[1] <= snr_range_db[0]:
+        raise ValueError(f"Invalid snr_range_db={snr_range_db}")
+    if amp_range[0] <= 0.0 or amp_range[1] <= amp_range[0]:
+        raise ValueError(f"Invalid amp_range={amp_range}")
+    if not (0.0 <= float(off_axis_max_deg) <= 38.0):
+        raise ValueError(f"off_axis_max_deg must be in [0, 38], got {off_axis_max_deg}")
+    n = int(n_per_flow)
+    if n < 1:
+        raise ValueError(f"n_per_flow must be >= 1, got {n}")
+
+    pools: dict[str, list[S22APairRoot]] = {flow: [] for flow in S22A_V2_S2_FLOWS}
+
+    # Flow 1: B1
+    for idx in range(n):
+        rng_lay = derive_s22a_v2_rng(split, "S2_B1", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "S2_B1", idx, "pilot", prefix=domain_prefix)
+        rng_pha = derive_s22a_v2_rng(split, "S2_B1", idx, "phase", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "S2_B1", idx, "alias", prefix=domain_prefix)
+        rng_ch = derive_s22a_v2_rng(split, "S2_B1", idx, "choice:q:0", prefix=domain_prefix)
+        rng_ord = derive_s22a_v2_rng(split, "S2_B1", idx, "order", prefix=domain_prefix)
+
+        anchor = idx % 3
+        leaves = [s for s in range(3) if s != anchor]
+        target_leaf = leaves[(idx // 3) % 2]
+        other_leaf = leaves[1] if target_leaf == leaves[0] else leaves[0]
+        rev = ((idx // 6) % 2 == 1)
+        qu, qv = (target_leaf, anchor) if rev else (anchor, target_leaf)
+
+        stratum, nom_snr, slot_snrs, slot_amps, slot_phases, off_deg = _draw_v2_1_stratum_params(
+            idx=idx, num_slots=3, queried_pair=(qu, qv),
+            split=split, panel_tag="S2_B1", domain_prefix=domain_prefix,
+            snr_range_db=snr_range_db, amp_range=amp_range, off_axis_max_deg=off_axis_max_deg,
+        )
+        starts = sample_s22a_slot_starts(3, rng_lay)
+        pilot = _unit_qpsk_pilot_fp64(rng_pil, BURST_LEN)
+        base0_iq, noises, _ = _sample_valid_multisnr_offaxis_base0(
+            num_slots=3, starts=starts, slot_pilots=[pilot] * 3,
+            slot_snrs_db=slot_snrs, slot_amps=slot_amps, slot_phase_deg=slot_phases,
+            split=split, panel="S2_B1", idx=idx, domain_prefix=domain_prefix,
+            check_shared_pair_indices=((qu, qv),),
+        )
+        s_t = 1 if int(rng_pha.integers(0, 2)) == 0 else -1
+        s_o = 1 if int(rng_pha.integers(0, 2)) == 0 else -1
+        k_map = {anchor: 0, target_leaf: (1 if s_t > 0 else 3), other_leaf: (1 if s_o > 0 else 3)}
+        pg0 = _place_int16_bursts(starts, [rot_q4_int16(base0_iq[s][0], base0_iq[s][1], k_map[s]) for s in range(3)])
+        is_stab = (idx % 6 == 5)
+        pg1 = rotate_page_slot_c64(pg0, starts[other_leaf if is_stab else target_leaf], 2, half_only="full")
+        eff0 = -s_t if rev else s_t
+        lbl0 = "POS" if eff0 > 0 else "NEG"
+        lbl1 = lbl0 if is_stab else ("NEG" if eff0 > 0 else "POS")
+        if int(rng_ord.integers(0, 2)) == 1:
+            pg0, pg1 = pg1, pg0
+            lbl0, lbl1 = lbl1, lbl0
+        aliases = _draw_aliases_s22a(3, rng_ali)
+        om = _shuffle_options(("POS", "NEG"), rng_ch)
+        v2l = {val: ltr for ltr, val in om}
+        qa = _build_s22a_query(query_id=f"s22av2_1_{split}_S2_B1_{idx:06d}_a", page_tag="a", task_type="SIGN", aliases=aliases, expr=f"SIGN {aliases[qu]}>{aliases[qv]}", option_map=om, truth_output=v2l[lbl0], truth_fields={"label": lbl0}, expr_spec={"u": qu, "v": qv}, meta={"flow": "B1", "is_stab": is_stab})
+        qb = _build_s22a_query(query_id=f"s22av2_1_{split}_S2_B1_{idx:06d}_b", page_tag="b", task_type="SIGN", aliases=aliases, expr=f"SIGN {aliases[qu]}>{aliases[qv]}", option_map=om, truth_output=v2l[lbl1], truth_fields={"label": lbl1}, expr_spec={"u": qu, "v": qv}, meta={"flow": "B1", "is_stab": is_stab})
+        verify_c4_power_equal(pg0, pg1)
+        if verify_oracles:
+            verify_dual_oracles_for_query(pg0, starts, qa, aliases_by_slot=aliases)
+            verify_dual_oracles_for_query(pg1, starts, qb, aliases_by_slot=aliases)
+        pools["B1"].append(
+            S22APairRoot(
+                root_id=f"s22av2_1_{split}_S2_B1_{idx:06d}", split=split, flow_name="B1", root_index=idx,
+                num_slots=3, starts=starts, pairwise_distances=pairwise_distances(starts), aliases=aliases,
+                snr_db=nom_snr, page_a=pg0, page_b=pg1, query_a=qa, query_b=qb,
+                is_first_id_diff=(qa.truth_output[0] != qb.truth_output[0]),
+                meta={
+                    "u": qu, "v": qv, "is_stab": is_stab,
+                    "amp_scale": slot_amps[0], "slot_amps": list(slot_amps),
+                    "slot_snrs_db": list(slot_snrs), "off_axis_deg": float(off_deg),
+                    "curriculum_mode": "v2_1_multisnr_offaxis", "curriculum_stratum": stratum,
+                    "multisnr_codec": validated_codec, "domain_prefix": domain_prefix,
+                },
+                provenance=_s22a_v2_provenance(split, "S2_B1", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises], prefix=domain_prefix),
+            )
+        )
+
+    # Flow 2: B_ABST
+    ab_all_pairs = ABST_CROSS_PHASE_PAIRS + ((0, 2),)
+    k_to_lbl = {0: "NON_ORTHO", 1: "POS", 2: "NON_ORTHO", 3: "NEG"}
+    for idx in range(n):
+        rng_lay = derive_s22a_v2_rng(split, "S2_AB", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "S2_AB", idx, "pilot", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "S2_AB", idx, "alias", prefix=domain_prefix)
+        rng_ch = derive_s22a_v2_rng(split, "S2_AB", idx, "choice:q:0", prefix=domain_prefix)
+        rng_ord = derive_s22a_v2_rng(split, "S2_AB", idx, "order", prefix=domain_prefix)
+
+        starts = sample_s22a_slot_starts(3, rng_lay)
+        qu, qv = ORDERED_PAIRS_3_BALANCED[idx % len(ORDERED_PAIRS_3_BALANCED)]
+        d_slot = next(s for s in range(3) if s not in (qu, qv))
+        stratum, nom_snr, slot_snrs, slot_amps, slot_phases, off_deg = _draw_v2_1_stratum_params(
+            idx=idx, num_slots=3, queried_pair=(qu, qv),
+            split=split, panel_tag="S2_AB", domain_prefix=domain_prefix,
+            snr_range_db=snr_range_db, amp_range=amp_range, off_axis_max_deg=off_axis_max_deg,
+        )
+        p_sh = _unit_qpsk_pilot_fp64(rng_pil, BURST_LEN)
+        p_dc = _unit_qpsk_pilot_fp64(rng_pil, BURST_LEN)
+        slot_pilots = [p_dc if s == d_slot else p_sh for s in range(3)]
+        base0_iq, noises, _ = _sample_valid_multisnr_offaxis_base0(
+            num_slots=3, starts=starts, slot_pilots=slot_pilots,
+            slot_snrs_db=slot_snrs, slot_amps=slot_amps, slot_phase_deg=slot_phases,
+            split=split, panel="S2_AB", idx=idx, domain_prefix=domain_prefix,
+            check_shared_pair_indices=((qu, qv),),
+        )
+        pg_k0 = _place_int16_bursts(starts, base0_iq)
+        ka, kb = ab_all_pairs[idx % len(ab_all_pairs)]
+        if int(rng_ord.integers(0, 2)) == 1:
+            ka, kb = kb, ka
+        pg0 = rotate_page_slot_c64(pg_k0, starts[qv], ka, half_only="full")
+        pg1 = rotate_page_slot_c64(pg_k0, starts[qv], kb, half_only="full")
+        aliases = _draw_aliases_s22a(3, rng_ali)
+        om = _shuffle_options(("POS", "NEG", "NON_ORTHO"), rng_ch)
+        v2l = {val: ltr for ltr, val in om}
+        lbl0, lbl1 = k_to_lbl[ka], k_to_lbl[kb]
+        qa = _build_s22a_query(query_id=f"s22av2_1_{split}_S2_AB_{idx:06d}_a", page_tag="a", task_type="AXIS", aliases=aliases, expr=f"AXIS {aliases[qu]}>{aliases[qv]}", option_map=om, truth_output=v2l[lbl0], truth_fields={"label": lbl0}, expr_spec={"u": qu, "v": qv}, meta={"flow": "B_ABST", "ka": ka, "kb": kb})
+        qb = _build_s22a_query(query_id=f"s22av2_1_{split}_S2_AB_{idx:06d}_b", page_tag="b", task_type="AXIS", aliases=aliases, expr=f"AXIS {aliases[qu]}>{aliases[qv]}", option_map=om, truth_output=v2l[lbl1], truth_fields={"label": lbl1}, expr_spec={"u": qu, "v": qv}, meta={"flow": "B_ABST", "ka": ka, "kb": kb})
+        verify_c4_power_equal(pg0, pg1)
+        if verify_oracles:
+            verify_dual_oracles_for_query(pg0, starts, qa, aliases_by_slot=aliases)
+            verify_dual_oracles_for_query(pg1, starts, qb, aliases_by_slot=aliases)
+        pools["B_ABST"].append(
+            S22APairRoot(
+                root_id=f"s22av2_1_{split}_S2_AB_{idx:06d}", split=split, flow_name="B_ABST", root_index=idx,
+                num_slots=3, starts=starts, pairwise_distances=pairwise_distances(starts), aliases=aliases,
+                snr_db=nom_snr, page_a=pg0, page_b=pg1, query_a=qa, query_b=qb,
+                is_first_id_diff=(qa.truth_output[0] != qb.truth_output[0]),
+                meta={
+                    "u": qu, "v": qv, "ka": ka, "kb": kb,
+                    "amp_scale": slot_amps[0], "slot_amps": list(slot_amps),
+                    "slot_snrs_db": list(slot_snrs), "off_axis_deg": float(off_deg),
+                    "curriculum_mode": "v2_1_multisnr_offaxis", "curriculum_stratum": stratum,
+                    "multisnr_codec": validated_codec, "domain_prefix": domain_prefix,
+                },
+                provenance=_s22a_v2_provenance(split, "S2_AB", idx, [p_sh.tobytes(), p_dc.tobytes()], [ns.tobytes() for ns in noises], prefix=domain_prefix),
+            )
+        )
+
+    # Flow 3: B2-jump
+    for idx in range(n):
+        rng_lay = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "pilot", prefix=domain_prefix)
+        rng_pha = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "phase", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "alias", prefix=domain_prefix)
+        rng_ch = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "choice:q:0", prefix=domain_prefix)
+        rng_ord = derive_s22a_v2_rng(split, "S2_B2JUMP", idx, "order", prefix=domain_prefix)
+
+        j_slot = idx % 4
+        partner_slot = (j_slot + 1) % 4
+        stratum, nom_snr, slot_snrs, slot_amps, slot_phases, off_deg = _draw_v2_1_stratum_params(
+            idx=idx, num_slots=4, queried_pair=(j_slot, partner_slot),
+            split=split, panel_tag="S2_B2JUMP", domain_prefix=domain_prefix,
+            snr_range_db=snr_range_db, amp_range=amp_range, off_axis_max_deg=off_axis_max_deg,
+        )
+        starts = sample_s22a_slot_starts(4, rng_lay)
+        pilot = _unit_qpsk_pilot_fp64(rng_pil, BURST_LEN)
+        base0_iq, noises, _ = _sample_valid_multisnr_offaxis_base0(
+            num_slots=4, starts=starts, slot_pilots=[pilot] * 4,
+            slot_snrs_db=slot_snrs, slot_amps=slot_amps, slot_phase_deg=slot_phases,
+            split=split, panel="S2_B2JUMP", idx=idx, domain_prefix=domain_prefix,
+            check_shared_pair_indices=((0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)),
+        )
+        phases = tuple(int(x) for x in rng_pha.integers(0, 4, size=4))
+        pg_clean = _place_int16_bursts(starts, [rot_q4_int16(base0_iq[s][0], base0_iq[s][1], phases[s]) for s in range(4)])
+        pg_jump = rotate_page_slot_c64(pg_clean, starts[j_slot], 2, half_only="h1")
+        aliases = _draw_aliases_s22a(4, rng_ali, forced_s4_perm=ALL_S4_PERMS[idx % 24])
+        om = _shuffle_options(("CLEAN", aliases[0], aliases[1], aliases[2], aliases[3]), rng_ch)
+        v2l = {val: ltr for ltr, val in om}
+        lbl0, lbl1 = "CLEAN", aliases[j_slot]
+        pg0, pg1 = pg_clean, pg_jump
+        if int(rng_ord.integers(0, 2)) == 1:
+            pg0, pg1 = pg1, pg0
+            lbl0, lbl1 = lbl1, lbl0
+        qa = _build_s22a_query(query_id=f"s22av2_1_{split}_S2_B2JUMP_{idx:06d}_a", page_tag="a", task_type="JUMP", aliases=aliases, expr="JUMP", option_map=om, truth_output=v2l[lbl0], truth_fields={"label": lbl0}, expr_spec={}, meta={"flow": "B2-jump", "jump_slot": j_slot})
+        qb = _build_s22a_query(query_id=f"s22av2_1_{split}_S2_B2JUMP_{idx:06d}_b", page_tag="b", task_type="JUMP", aliases=aliases, expr="JUMP", option_map=om, truth_output=v2l[lbl1], truth_fields={"label": lbl1}, expr_spec={}, meta={"flow": "B2-jump", "jump_slot": j_slot})
+        verify_c4_power_equal(pg0, pg1)
+        if verify_oracles:
+            verify_dual_oracles_for_query(pg0, starts, qa, aliases_by_slot=aliases)
+            verify_dual_oracles_for_query(pg1, starts, qb, aliases_by_slot=aliases)
+        pools["B2-jump"].append(
+            S22APairRoot(
+                root_id=f"s22av2_1_{split}_S2_B2JUMP_{idx:06d}", split=split, flow_name="B2-jump", root_index=idx,
+                num_slots=4, starts=starts, pairwise_distances=pairwise_distances(starts), aliases=aliases,
+                snr_db=nom_snr, page_a=pg0, page_b=pg1, query_a=qa, query_b=qb,
+                is_first_id_diff=(qa.truth_output[0] != qb.truth_output[0]),
+                meta={
+                    "jump_slot": j_slot,
+                    "amp_scale": slot_amps[0], "slot_amps": list(slot_amps),
+                    "slot_snrs_db": list(slot_snrs), "off_axis_deg": float(off_deg),
+                    "curriculum_mode": "v2_1_multisnr_offaxis", "curriculum_stratum": stratum,
+                    "multisnr_codec": validated_codec, "domain_prefix": domain_prefix,
+                },
+                provenance=_s22a_v2_provenance(split, "S2_B2JUMP", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises], prefix=domain_prefix),
+            )
+        )
+
+    # Flow 4: B2-comp — FULL 64-combo Fin-4 (delta in {0,1,2,3}) + 1:1:1 {T1,T2,T12} + random-Z4 + 35/35/30!
+    delta_vals = (0, 1, 2, 3) if delta_domain == "fin4" else (0, 1)
+    all_combos = [(k1, k2, d) for k1 in range(4) for k2 in range(4) for d in delta_vals]
+    n_combos = len(all_combos)
+    op_cycle_mod = n_combos * 3
+    rng_z4 = derive_s22a_v2_rng(split, "S2_B2COMP_Z4", 0, "page_a_shifts", prefix=domain_prefix)
+    z4_shifts = _stratified_z4_pairs(n, rng_z4) if random_z4_page_a else [(0, 0)] * n
+
+    for idx in range(n):
+        combo_idx = idx % n_combos
+        rep_idx = idx // n_combos
+        k1, k2, delta = all_combos[combo_idx]
+
+        rng_lay = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "pilot", prefix=domain_prefix)
+        rng_pha = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "phase", prefix=domain_prefix)
+        rng_adr = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "address", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "alias", prefix=domain_prefix)
+        rng_ch = derive_s22a_v2_rng(split, "S2_B2COMP", idx, "choice:q:0", prefix=domain_prefix)
+
+        starts = sample_s22a_slot_starts(4, rng_lay)
+        pilot = _unit_qpsk_pilot_fp64(rng_pil, BURST_LEN)
+        pi = ALL_S4_PERMS[(idx * 5 + int(rng_adr.integers(0, 24))) % 24]
+        aliases = _draw_aliases_s22a(4, rng_ali, forced_s4_perm=ALL_S4_PERMS[(idx + 11) % 24])
+        om = _shuffle_options(("0", "1", "2", "3"), rng_ch)
+
+        phases_base = [0, 0, 0, 0]
+        if rep_idx % 2 == 0:
+            e1, e2 = (pi[0], pi[1]), (pi[2], pi[3])
+            p0, p2 = int(rng_pha.integers(0, 4)), int(rng_pha.integers(0, 4))
+            phases_base[pi[0]], phases_base[pi[1]] = p0, (p0 + k1) % 4
+            phases_base[pi[2]], phases_base[pi[3]] = p2, (p2 + k2) % 4
+            t1_slot, t1_sign, t2_slot, t2_sign = pi[1], +1, pi[3], +1
+            topo_sub = "four_distinct_disjoint"
+        elif (rep_idx // 2) % 2 == 0:
+            e1, e2 = (pi[0], pi[2]), (pi[3], pi[2])
+            pw = int(rng_pha.integers(0, 4))
+            phases_base[pi[2]] = pw
+            phases_base[pi[0]], phases_base[pi[3]] = (pw - k1) % 4, (pw - k2) % 4
+            phases_base[pi[1]] = int(rng_pha.integers(0, 4))
+            t1_slot, t1_sign, t2_slot, t2_sign = pi[0], -1, pi[3], -1
+            topo_sub = "shared_node_target"
+        else:
+            e1, e2 = (pi[0], pi[1]), (pi[0], pi[2])
+            pw = int(rng_pha.integers(0, 4))
+            phases_base[pi[0]] = pw
+            phases_base[pi[1]], phases_base[pi[2]] = (pw + k1) % 4, (pw + k2) % 4
+            phases_base[pi[3]] = int(rng_pha.integers(0, 4))
+            t1_slot, t1_sign, t2_slot, t2_sign = pi[1], +1, pi[2], +1
+            topo_sub = "shared_node_source"
+
+        assert classify_sum_edge_structure(e1, e2) in ("four_distinct", "shared_node")
+        dipolar_edge = e1 if (idx % 2 == 0) else e2
+        stratum, nom_snr, slot_snrs, slot_amps, slot_phases, off_deg = _draw_v2_1_stratum_params(
+            idx=idx, num_slots=4, queried_pair=dipolar_edge,
+            split=split, panel_tag="S2_B2COMP", domain_prefix=domain_prefix,
+            snr_range_db=snr_range_db, amp_range=amp_range, off_axis_max_deg=off_axis_max_deg,
+        )
+        base0_iq, noises, _ = _sample_valid_multisnr_offaxis_base0(
+            num_slots=4, starts=starts, slot_pilots=[pilot] * 4,
+            slot_snrs_db=slot_snrs, slot_amps=slot_amps, slot_phase_deg=slot_phases,
+            split=split, panel="S2_B2COMP", idx=idx, domain_prefix=domain_prefix,
+            check_shared_pair_indices=(e1, e2),
+        )
+        pg_base = _place_int16_bursts(starts, [rot_q4_int16(base0_iq[s][0], base0_iq[s][1], phases_base[s]) for s in range(4)])
+
+        op_name: CounterfactualOp = S22A_V2_CF_OPS[rep_idx % 3] if (n % op_cycle_mod == 0) else S22A_V2_CF_OPS[idx % 3]
+        t1_step = +1 if (((rep_idx // 3) + combo_idx) % 2 == 0) else -1
+        t2_step = +1 if (((rep_idx // 3) + (combo_idx // 2)) % 2 == 0) else -1
+        ta, tb = z4_shifts[idx]
+        da = (ta - k1) % 4 if random_z4_page_a else 0
+        db = (tb - k2) % 4 if random_z4_page_a else 0
+
+        pair = _build_b2_comp_pair_with_z4_shift(
+            root_id=f"s22av2_1_{split}_S2_B2COMP_{idx:06d}",
+            split=split,
+            root_index=idx,
+            starts=starts,
+            aliases=aliases,
+            snr_db=nom_snr,
+            pg_base=pg_base,
+            phases_base=phases_base,
+            e1=e1, e2=e2, delta=delta,
+            t1_slot=t1_slot, t1_sign=t1_sign, t1_step=t1_step,
+            t2_slot=t2_slot, t2_sign=t2_sign, t2_step=t2_step,
+            op_name=op_name,
+            om=om,
+            da=da, db=db,
+            provenance=_s22a_v2_provenance(split, "S2_B2COMP", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises], prefix=domain_prefix),
+            extra_meta={
+                "flow": "B2-comp",
+                "k1": k1,
+                "k2": k2,
+                "topo_sub": topo_sub,
+                "t_step": t1_step,
+                "amp_scale": slot_amps[0],
+                "slot_amps": list(slot_amps),
+                "slot_snrs_db": list(slot_snrs),
+                "off_axis_deg": float(off_deg),
+                "multisnr_codec": validated_codec,
+                "delta_domain": delta_domain,
+                "curriculum_mode": "v2_1_multisnr_offaxis",
+                "curriculum_stratum": stratum,
+                "domain_prefix": domain_prefix,
+            },
+            verify_oracles=verify_oracles,
+        )
+        pools["B2-comp"].append(pair)
+    return pools
+
+
+def build_s22a_v2_1_val64_stress(
+    split: str = "a_s2_val64_stress",
+    n_roots: int = 64,
+    *,
+    domain_prefix: str = S22A_V2_1_DOMAIN_PREFIX,
+    delta_domain: DeltaDomain = "fin4",
+    verify_oracles: bool = True,
+) -> dict[str, Any]:
+    """Build disjoint `a_s2_val64_stress` validation panel (4 equal strata: `0 dB`, `5 dB`, `10 dB 33.54 deg (0.50,1.00)`, `20 dB`)."""
+    if split in ("dev_gate64", "b2_nondeg64", "a_s2_fit", "a_s2_v2_1_fit", "a_d0r_fit", "a_s2_val64"):
+        raise ValueError(f"a_s2_val64_stress must use a disjoint split name, got {split!r}")
+    use_n = int(n_roots)
+    if use_n < 4 or (use_n % 4 != 0):
+        raise ValueError(f"a_s2_val64_stress n_roots must be a positive multiple of 4, got {use_n}")
+    delta_hi = 4 if delta_domain == "fin4" else 2
+    stress_slices = (
+        ("snr_0db", (0.0, 0.0, 0.0, 0.0), 0.0),
+        ("snr_5db", (5.0, 5.0, 5.0, 5.0), 0.0),
+        ("hol_a_10db_33p54deg_hetero", (0.0, 0.0, 20.0, 20.0), 33.54),
+        ("snr_20db", (20.0, 20.0, 20.0, 20.0), 0.0),
+    )
+
+    b2_roots: list[S20B2Root] = []
+    slice_by_root_id: dict[str, str] = {}
+    for idx in range(use_n):
+        slice_name, base_snrs, phi_mag = stress_slices[idx % 4]
+        rng_lay = derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "layout", prefix=domain_prefix)
+        rng_pil = derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "pilot", prefix=domain_prefix)
+        rng_pha = derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "phase", prefix=domain_prefix)
+        rng_adr = derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "address", prefix=domain_prefix)
+        rng_ali = derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "alias", prefix=domain_prefix)
+        rng_del = derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "delta", prefix=domain_prefix)
+        rng_aug = derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "augment", prefix=domain_prefix)
+
+        starts = sample_s22a_slot_starts(4, rng_lay)
+        pilot = _unit_qpsk_pilot_fp64(rng_pil, BURST_LEN)
+        phases = tuple(int(x) for x in rng_pha.integers(0, 4, size=4))
+        pi = tuple(int(x) for x in rng_adr.permutation(4))
+        aliases = _draw_aliases_s22a(4, rng_ali)
+        delta1 = int(idx % delta_hi) if use_n < 16 else int(rng_del.integers(0, delta_hi))
+        delta2 = int((idx + 1) % delta_hi) if use_n < 16 else int(rng_del.integers(0, delta_hi))
+        e1_c1, e2_c1 = (pi[0], pi[1]), (pi[2], pi[3])
+        e1_c2, e2_c2 = (pi[0], pi[2]), (pi[3], pi[2])
+
+        slot_snrs = [0.0] * 4
+        slot_phases = [0.0] * 4
+        if phi_mag > 0.0:
+            # Put low SNR (~0.50 edge mag) + +-33.54 deg dipolar split on e1_c1, high SNR (~1.00) on e2_c1
+            for s in range(4):
+                slot_snrs[s] = base_snrs[0] if s in e1_c1 else base_snrs[2]
+            sgn = 1.0 if (idx // 4) % 2 == 0 else -1.0
+            slot_phases[e1_c1[0]] = -0.5 * sgn * phi_mag
+            slot_phases[e1_c1[1]] = +0.5 * sgn * phi_mag
+        else:
+            slot_snrs = list(base_snrs)
+
+        base0_iq, noises, _ = _sample_valid_multisnr_offaxis_base0(
+            num_slots=4, starts=starts, slot_pilots=[pilot] * 4,
+            slot_snrs_db=slot_snrs, slot_amps=[1.0] * 4, slot_phase_deg=slot_phases,
+            split=split, panel="VAL64_STRESS", idx=idx, domain_prefix=domain_prefix,
+            check_shared_pair_indices=(e1_c1, e2_c1, e1_c2, e2_c2),
+        )
+        clean_iq = [rot_q4_int16(base0_iq[s][0], base0_iq[s][1], phases[s]) for s in range(4)]
+        pg_clean = _place_int16_bursts(starts, clean_iq)
+        pages_by_tag: dict[str, np.ndarray] = {"CLEAN": pg_clean}
+        for s_j in range(4):
+            pages_by_tag[f"S{s_j}"] = rotate_page_slot_c64(pg_clean, starts[s_j], 2, half_only="h1")
+
+        om_jump = _shuffle_options(("CLEAN", aliases[0], aliases[1], aliases[2], aliases[3]), derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "choice:q:0", prefix=domain_prefix))
+        v2l_j = {val: ltr for ltr, val in om_jump}
+        om_c1 = _shuffle_options(("0", "1", "2", "3"), derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "choice:q:1", prefix=domain_prefix))
+        om_c2 = _shuffle_options(("0", "1", "2", "3"), derive_s22a_v2_rng(split, "VAL64_STRESS", idx, "choice:q:2", prefix=domain_prefix))
+        q_c1 = make_s22a_sum_query(
+            qid=f"s22av2_1_stress_{split}_{idx:06d}_comp1", ptag="CLEAN", aliases=aliases,
+            e1=e1_c1, e2=e2_c1, delta=delta1, phases=phases, om=om_c1,
+            meta={"task": "comp", "comp_name": "comp1", "pi": list(pi), "stress_slice": slice_name, "delta_domain": delta_domain},
+        )
+        q_c2 = make_s22a_sum_query(
+            qid=f"s22av2_1_stress_{split}_{idx:06d}_comp2", ptag="CLEAN", aliases=aliases,
+            e1=e1_c2, e2=e2_c2, delta=delta2, phases=phases, om=om_c2,
+            meta={"task": "comp", "comp_name": "comp2", "pi": list(pi), "stress_slice": slice_name, "delta_domain": delta_domain},
+        )
+        queries_by_page: dict[str, tuple[S20QuerySpec, ...]] = {}
+        for ptag in ("CLEAN", "S0", "S1", "S2", "S3"):
+            lbl = "CLEAN" if ptag == "CLEAN" else aliases[int(ptag[1])]
+            jq = _build_s22a_query(
+                query_id=f"s22av2_1_stress_{split}_{idx:06d}_jump_{ptag}", page_tag=ptag, task_type="JUMP",
+                aliases=aliases, expr="JUMP", option_map=om_jump, truth_output=v2l_j[lbl],
+                truth_fields={"label": lbl}, expr_spec={}, meta={"task": "jump", "target": ptag, "stress_slice": slice_name},
+            )
+            queries_by_page[ptag] = (jq, q_c1, q_c2) if ptag == "CLEAN" else (jq,)
+
+        if verify_oracles:
+            st_cache: dict[str, Any] = {}
+            for ptag, qs in queries_by_page.items():
+                for q in qs:
+                    st_cache[ptag] = verify_dual_oracles_for_query(pages_by_tag[ptag], starts, q, aliases_by_slot=aliases, precomputed_state=st_cache.get(ptag))
+
+        rid = f"s22av2_1_STRESS_B2_{split}_{idx:06d}"
+        slice_by_root_id[rid] = slice_name
+        b2_roots.append(
+            S20B2Root(
+                root_id=rid, split=split, panel="VAL64_STRESS", root_index=idx,
+                starts=(starts[0], starts[1], starts[2], starts[3]), pairwise_distances=pairwise_distances(starts),
+                phases_z4=phases, pi=pi, deltas=(delta1, delta2),
+                aliases=(aliases[0], aliases[1], aliases[2], aliases[3]),
+                pages_by_tag=pages_by_tag, queries_by_page=queries_by_page,
+                cf_pages_by_tag={}, cf_queries=(),
+                train_comp_t={
+                    "comp1": (1 if int(rng_aug.integers(0, 2)) == 0 else -1, 1 if int(rng_aug.integers(0, 2)) == 0 else -1),
+                    "comp2": (1 if int(rng_aug.integers(0, 2)) == 0 else -1, 1 if int(rng_aug.integers(0, 2)) == 0 else -1),
+                },
+                provenance=_s22a_v2_provenance(
+                    split, "VAL64_STRESS", idx, [pilot.tobytes()], [ns.tobytes() for ns in noises],
+                    extra={"stress_slice": slice_name, "slot_snrs_db": list(slot_snrs), "off_axis_deg": float(phi_mag)},
+                    prefix=domain_prefix,
+                ),
+            )
+        )
+    slice_counts = Counter(slice_by_root_id.values())
+    return {
+        "split": split,
+        "domain_prefix": domain_prefix,
+        "panel_role": "A_S2_V2_1_STRESS_SELECTION_PANEL_DISJOINT_FROM_TRAIN_AND_BLIND",
+        "n_roots": use_n,
+        "delta_domain": delta_domain,
+        "slice_counts": dict(sorted(slice_counts.items())),
+        "slice_by_root_id": slice_by_root_id,
+        "B2": b2_roots,
+    }
+
+
+def build_a_s2_v2_1_dev_manifest(
+    s2_pools: dict[str, list[S22APairRoot]],
+    *,
+    split: str,
+    domain_prefix: str = S22A_V2_1_DOMAIN_PREFIX,
+    codec_name: str = "base352",
+    suffix_version: str = "EMFF_STAGE22_HOST_1A_V1",
+    val64_stress: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Emit D10-safe `a_s2_v2_1_dev_manifest.json` pinning curriculum composition & root hashes."""
+    import json as _json
+
+    root_ids: list[str] = []
+    stratum_counts: dict[str, dict[str, int]] = {}
+    for flow in sorted(s2_pools.keys()):
+        c: Counter[str] = Counter()
+        for r in s2_pools[flow]:
+            root_ids.append(str(r.root_id))
+            c[str(r.meta.get("curriculum_stratum", "unknown"))] += 1
+        stratum_counts[flow] = dict(sorted(c.items()))
+    root_ids_sorted = sorted(root_ids)
+    ids_sha = hashlib.sha256("\n".join(root_ids_sorted).encode("utf-8")).hexdigest()
+    bal = audit_s22a_v2_s2_balance(s2_pools)
+    manifest: dict[str, Any] = {
+        "schema": "stage22a_v2_1_dev_manifest",
+        "domain_prefix": str(domain_prefix),
+        "split": str(split),
+        "codec_name": str(codec_name),
+        "suffix_version": str(suffix_version),
+        "delta_domain": str(bal["delta_domain"]),
+        "n_per_flow": {k: len(v) for k, v in sorted(s2_pools.items())},
+        "curriculum_stratum_counts": stratum_counts,
+        "b2_comp_combos_present": int(bal["b2_comp_combos_present"]),
+        "b2_comp_deltas_present": list(bal["b2_comp_deltas_present"]),
+        "b2_comp_op_counts": dict(bal["b2_comp_op_counts"]),
+        "sorted_root_ids_sha256": ids_sha,
+    }
+    if val64_stress is not None:
+        stress_ids = sorted(str(r.root_id) for r in val64_stress["B2"])
+        manifest["val64_stress"] = {
+            "split": str(val64_stress["split"]),
+            "domain_prefix": str(val64_stress["domain_prefix"]),
+            "n_roots": int(val64_stress["n_roots"]),
+            "slice_counts": dict(val64_stress["slice_counts"]),
+            "sorted_root_ids_sha256": hashlib.sha256("\n".join(stress_ids).encode("utf-8")).hexdigest(),
+        }
+    manifest["manifest_sha256"] = hashlib.sha256(
+        _json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    return manifest
 
 
 # ---------------------------------------------------------------------------
@@ -1926,30 +2654,58 @@ def audit_s22a_v2_b2_comp_entropy(comp_roots: Sequence[S22APairRoot]) -> dict[st
     }
 
 
-def audit_s22a_v2_s2_balance(s2_pools: dict[str, list[S22APairRoot]]) -> dict[str, Any]:
-    """Audit Stack v2 `A-S2` 4-flow independence, exact 32-combo balance & exact 1:1:1 {T1,T2,T12}."""
+def audit_s22a_v2_s2_balance(
+    s2_pools: dict[str, list[S22APairRoot]],
+    *,
+    delta_domain: DeltaDomain | None = None,
+) -> dict[str, Any]:
+    """Audit Stack v2 `A-S2` 4-flow independence, exact 64-combo Fin-4 (or 32-combo binary) balance & 1:1:1 {T1,T2,T12}."""
     comp_roots = s2_pools["B2-comp"]
+    eff_domain: DeltaDomain = (
+        delta_domain
+        if delta_domain is not None
+        else (
+            "binary"
+            if comp_roots and str(comp_roots[0].meta.get("delta_domain", "fin4")) == "binary"
+            else "fin4"
+        )
+    )
     combo_counts: Counter[tuple[int, int, int]] = Counter()
+    delta_counts: Counter[int] = Counter()
     struct_counts: Counter[str] = Counter()
     for r in comp_roots:
-        combo_counts[(int(r.meta["k1"]), int(r.meta["k2"]), int(r.meta["delta"]))] += 1
+        d_val = int(r.meta["delta"])
+        combo_counts[(int(r.meta["k1"]), int(r.meta["k2"]), d_val)] += 1
+        delta_counts[d_val] += 1
         struct_counts[str(r.meta["structural_class"])] += 1
     expected_32 = [(k1, k2, d) for k1 in range(4) for k2 in range(4) for d in (0, 1)]
-    vals = [combo_counts[c] for c in expected_32]
-    balanced_32 = (len(comp_roots) % 32 == 0) and (set(vals) == {len(comp_roots) // 32})
+    expected_64 = [(k1, k2, d) for k1 in range(4) for k2 in range(4) for d in (0, 1, 2, 3)]
+    expected = expected_64 if eff_domain == "fin4" else expected_32
+    vals = [combo_counts[c] for c in expected]
+    n_expected = len(expected)
+    balanced_exact = (len(comp_roots) > 0) and (len(comp_roots) % n_expected == 0) and (set(vals) == {len(comp_roots) // n_expected})
+    vals_32 = [combo_counts[c] for c in expected_32]
+    balanced_32 = (len(comp_roots) > 0) and (len(comp_roots) % 32 == 0) and (set(vals_32) == {len(comp_roots) // 32})
+    vals_64 = [combo_counts[c] for c in expected_64]
+    balanced_64 = (len(comp_roots) > 0) and (len(comp_roots) % 64 == 0) and (set(vals_64) == {len(comp_roots) // 64})
     ent_aud = audit_s22a_v2_b2_comp_entropy(comp_roots)
     return {
+        "delta_domain": eff_domain,
         "flow_counts": {k: len(v) for k, v in s2_pools.items()},
+        "b2_comp_combos_expected": n_expected,
         "b2_comp_combos_present": sum(1 for v in vals if v > 0),
+        "b2_comp_deltas_present": sorted(delta_counts.keys()),
+        "b2_comp_delta_counts": {str(k): int(v) for k, v in sorted(delta_counts.items())},
         "b2_comp_combo_min_count": min(vals),
         "b2_comp_combo_max_count": max(vals),
         "b2_comp_exact_32_balanced": balanced_32,
+        "b2_comp_exact_64_balanced": balanced_64,
         "b2_comp_structural_classes": dict(sorted(struct_counts.items())),
         "b2_comp_op_counts": ent_aud["op_counts"],
         "b2_comp_op_exact_111": ent_aud["op_exact_111"],
         "b2_comp_entropy_audit": ent_aud,
         "passed": bool(
-            balanced_32
+            balanced_exact
             and ent_aud["passed"]
             and struct_counts.get("degenerate", 0) == 0
         ),
@@ -1964,6 +2720,7 @@ def audit_s22a_v2_isolation(root_groups: dict[str, Sequence[Any]]) -> dict[str, 
 
 __all__ = [
     "CounterfactualOp",
+    "DeltaDomain",
     "EvalViewOp",
     "FORBIDDEN_SIGNAL_TABLE_COMPOSITE_TOKENS",
     "S22AB2NonDegRoot",
@@ -1975,6 +2732,9 @@ __all__ = [
     "audit_s22a_v2_isolation",
     "audit_s22a_v2_s2_balance",
     "build_4view_sum_items_from_b2_roots",
+    "build_a_s2_v2_1_dev_manifest",
+    "build_s22a_v2_1_multisnr_offaxis_pools",
+    "build_s22a_v2_1_val64_stress",
     "build_s22a_v2_ab_eval_panel",
     "build_s22a_v2_b1_eval_panel",
     "build_s22a_v2_b2_eval_panel",
@@ -1988,6 +2748,7 @@ __all__ = [
     "build_s22a_v2_s2_pools",
     "build_s22a_v2_s2_val64",
     "classify_sum_edge_structure",
+    "compute_snr_coupled_offaxis_max_deg",
     "derive_s22a_v2_digest",
     "derive_s22a_v2_rng",
     "derive_s22a_v2_seed128",

@@ -80,8 +80,10 @@ from . import (
     V1_ARCHIVED_BASELINE_CODEC,
     V1_BLIND_SPLIT,
     V1_SUFFIX_VERSION,
+    V2_1_ALL_CANDIDATE_CODECS,
     V2_BLIND_SPLIT,
     V2_CANDIDATE_CODECS,
+    V2_OPTIONAL_CLASH_CHECK_CODECS,
     V2_SUFFIX_VERSION,
 )
 from .build_ticket_v2 import (
@@ -696,26 +698,63 @@ def evaluate_a_d0r_3seed_gate(payload: Any) -> GateDecision:
 # 7. A-S2, Blind Domain Isolation & confirm128 Lock
 # ---------------------------------------------------------------------------
 
+def resolve_ticket_codec_alias(codec_name: str) -> str:
+    """Resolve recognized canonical codec aliases to ticket namespace (`base352`/`legacy_352` -> `table_352`).
+
+    Unknown strings (e.g. poison pill `'compact_v2'`) are returned verbatim so downstream
+    fail-closed checks reject them with exact diagnostic tags.
+    """
+    from research.stage22_codecs_v2.codecs_signed_s22r2 import (
+        CANONICAL_CODEC_ALIASES,
+        RUNTIME_TO_TICKET_CODEC_NAMES,
+    )
+
+    raw = str(codec_name).strip()
+    runtime_name = CANONICAL_CODEC_ALIASES.get(raw) or CANONICAL_CODEC_ALIASES.get(raw.lower())
+    if runtime_name is None:
+        return raw
+    return RUNTIME_TO_TICKET_CODEC_NAMES[runtime_name]
+
+
+def resolve_ticket_suffix_alias(suffix_version: str) -> str:
+    """Resolve recognized canonical suffix aliases to ticket namespace (`EMFF_STAGE22_HOST_1A_V1` -> `EMFF-S22A-SUFFIX-V1`)."""
+    from research.stage22_codecs_v2.codecs_signed_s22r2 import CANONICAL_SUFFIX_ALIASES
+    from research.stage22_codecs_v2 import S22V2_SUFFIX_V1_SPEC_ID
+
+    raw = str(suffix_version).strip()
+    runtime_suf = CANONICAL_SUFFIX_ALIASES.get(raw)
+    if runtime_suf is None:
+        return raw
+    return V1_SUFFIX_VERSION if runtime_suf == S22V2_SUFFIX_V1_SPEC_ID else runtime_suf
+
+
 def verify_blind_domain_isolation(
     *,
     codec_name: str,
     suffix_version: str,
     target_blind_split: str,
+    normalize_aliases: bool = True,
+    allow_v2_1_dormant_codec: bool = False,
 ) -> tuple[bool, list[str]]:
-    """Enforce strict V1 blind64 vs V2 blind isolation and alpha63 1B-T/blind ban."""
+    """Enforce strict V1 blind64 vs V2 blind isolation and alpha63 / clash-control 1B-T/blind ban."""
+    eff_codec = resolve_ticket_codec_alias(codec_name) if normalize_aliases else str(codec_name)
+    eff_suffix = resolve_ticket_suffix_alias(suffix_version) if normalize_aliases else str(suffix_version)
     errs: list[str] = []
-    if codec_name in ARCHIVED_NEG_CTRL_CODECS:
-        errs.append(f"CODEC_BLOCKED_NEGATIVE_CONTROL_ONLY:{codec_name}")
+    if eff_codec in ARCHIVED_NEG_CTRL_CODECS:
+        errs.append(f"CODEC_BLOCKED_NEGATIVE_CONTROL_ONLY:{eff_codec}")
+    if eff_codec in V2_OPTIONAL_CLASH_CHECK_CODECS:
+        errs.append(f"CODEC_BLOCKED_DIAGNOSTIC_CLASH_CONTROL_ONLY:{eff_codec}")
     if target_blind_split == V1_BLIND_SPLIT:
-        if codec_name != V1_ARCHIVED_BASELINE_CODEC:
-            errs.append(f"V2_CODEC_FORBIDDEN_ON_V1_BLIND64:{codec_name}")
-        if suffix_version != V1_SUFFIX_VERSION:
-            errs.append(f"V2_SUFFIX_FORBIDDEN_ON_V1_BLIND64:{suffix_version}")
+        if eff_codec != V1_ARCHIVED_BASELINE_CODEC:
+            errs.append(f"V2_CODEC_FORBIDDEN_ON_V1_BLIND64:{eff_codec}")
+        if eff_suffix != V1_SUFFIX_VERSION:
+            errs.append(f"V2_SUFFIX_FORBIDDEN_ON_V1_BLIND64:{eff_suffix}")
     elif target_blind_split == V2_BLIND_SPLIT:
-        if codec_name not in V2_CANDIDATE_CODECS:
-            errs.append(f"NON_V2_CANDIDATE_CODEC_ON_V2_BLIND:{codec_name}")
-        if suffix_version != V2_SUFFIX_VERSION:
-            errs.append(f"V2_BLIND_REQUIRES_V2_SUFFIX:{suffix_version}")
+        allowed_v2 = V2_1_ALL_CANDIDATE_CODECS if allow_v2_1_dormant_codec else V2_CANDIDATE_CODECS
+        if eff_codec not in allowed_v2:
+            errs.append(f"NON_V2_CANDIDATE_CODEC_ON_V2_BLIND:{eff_codec}")
+        if eff_suffix != V2_SUFFIX_VERSION:
+            errs.append(f"V2_BLIND_REQUIRES_V2_SUFFIX:{eff_suffix}")
     else:
         errs.append(f"UNKNOWN_BLIND_TARGET:{target_blind_split!r}")
     return len(errs) == 0, errs
