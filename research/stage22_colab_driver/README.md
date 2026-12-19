@@ -12,7 +12,8 @@ Self-contained, disconnect-proof launcher and telemetry driver for Stage 22 Wave
 | :--- | :--- |
 | `__init__.py` | Locked Choice-A constants, pinned `Qwen/Qwen3.5-4B` revision, SHA-256 and pure-LF finite JSON helpers. |
 | `remote_stage_templates.py` | Remote Colab script renderers: `render_bootstrap_script`, `render_stage_script`, and `render_kernel_probe_script`. |
-| `colab_waveb_driver.py` | `--dry-run` (default) and `--live` orchestrator with `_kernel_probe` reconnect recovery, receipt tarball verification, `colab usage` polling, CU ceiling guard, and guaranteed `try ... finally` `colab stop` + `0.00/hr` / `Active assignments: 0` verification. |
+| `colab_waveb_driver.py` | `--dry-run` (default) and `--live` orchestrator with `classify_stage_abort`, OOB HTTP `<stage>_status.json` polling, `_kernel_probe` reconnect recovery, Ruling M-10 `compute_abi_sha256` vs exact `backend_tuple_sha256` validation, `--halt-on-serial-fallback`, `colab usage` polling, wall-clock `est_cu` primary guard, bounded `<=45s` pre-stop champion vault salvage, and guaranteed `try ... finally` `colab stop` + bounded `<=60s` release-settle verification (`0.00/hr` & `Active assignments: 0`). |
+| `checkpoint_vault.py` | Git-isolated (`assert_outside_git_repo`), chunked (`<=16 MiB`, default `8 MiB`, per-chunk + whole-file SHA-256 verified) LoRA-only (`a_s2_lora_only.pt`) & wheel (`causal_conv1d*.whl`) vault emitting D10-clean `champion_vault_manifest.json` (zero host paths/usernames). |
 | `tests/__init__.py` | Test package marker. |
 | `tests/test_colab_driver.py` | Offline unit test suite covering Choice-A guards, `--dry-run` zero-subprocess generation, `finally` GPU stop on failure, WebSocket drop recovery (including already-completed remote stages), tarball checkpoint exclusion, usage parsing, and pure-LF hygiene. |
 | `SHA256SUMS` | Sorted POSIX relative-path SHA-256 manifest (pure LF). |

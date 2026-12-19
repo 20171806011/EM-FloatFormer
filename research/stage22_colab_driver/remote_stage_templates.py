@@ -28,10 +28,14 @@ from typing import Sequence
 from . import (
     BANNED_CODEC_ALIASES,
     BLIND64_HOLD_STATUS,
+    CHAMPION_LORA_ONLY_FILENAME,
+    CHAMPION_LORA_VAULT_TAR_NAME,
     COLAB_DRIVER_SCHEMA_VERSION,
     COLAB_DRIVER_SPEC_ID,
     DEFAULT_HF_CACHE_DIR,
     DEFAULT_REMOTE_REPO_DIR,
+    DETACHED_LAUNCH_BEGIN_MARKER,
+    DETACHED_LAUNCH_END_MARKER,
     FORBIDDEN_SESSION_TOKENS,
     MIN_L4_VRAM_GIB,
     PINNED_QWEN35_REPO_ID,
@@ -39,6 +43,7 @@ from . import (
     PROBE_BEGIN_MARKER,
     PROBE_END_MARKER,
     Q2_FROZEN_LIVE_MIN_STEPS,
+    STAGE_STATUS_SCHEMA_VERSION,
     WAVEB_COMPUTE_STAGES,
 )
 
@@ -47,6 +52,7 @@ _SAFE_POSIX_PATH_RE = re.compile(r"^/[A-Za-z0-9._/\-]+$")
 _SAFE_BRANCH_RE = re.compile(r"^[A-Za-z0-9._/\-]+$")
 _SAFE_REPO_URL_RE = re.compile(r"^https://[A-Za-z0-9._:/\-]+$")
 _SAFE_EXTRA_ARG_RE = re.compile(r"^[A-Za-z0-9._:/=,+\-]+$")
+_SAFE_NONCE_RE = re.compile(r"^[A-Za-z0-9._\-]{1,64}$")
 _INT_RE = re.compile(r"^-?[0-9]+$")
 _FORBIDDEN_EXTRA_FLAGS: frozenset[str] = frozenset(
     {
@@ -253,15 +259,17 @@ import sys
 import tarfile
 import time
 import traceback
+import uuid
 
 CFG = json.loads(__CFG_JSON_EXPR__)
 STAGE_DIR = Path(CFG["out_root"]) / "bootstrap"
 LOG_PATH = STAGE_DIR / "bootstrap.log"
 RC_PATH = STAGE_DIR / "bootstrap.rc"
+STATUS_PATH = STAGE_DIR / "bootstrap_status.json"
 MANIFEST_PATH = STAGE_DIR / "bootstrap_env_manifest.json"
 TELEMETRY_PATH = STAGE_DIR / "bootstrap_telemetry.json"
 TAR_PATH = STAGE_DIR / "bootstrap_receipts.tar.gz"
-EXCLUDED_SUFFIXES = frozenset({".pt", ".pth", ".safetensors", ".bin", ".ckpt", ".onnx", ".gguf"})
+EXCLUDED_SUFFIXES = frozenset({".pt", ".pth", ".safetensors", ".bin", ".ckpt", ".onnx", ".gguf", ".whl", ".npz"})
 
 
 def _log(msg: str) -> None:
@@ -350,7 +358,7 @@ def _check_qwen35_arch() -> dict:
 def _receipt_file_digests() -> dict[str, str]:
     digests: dict[str, str] = {}
     for path in sorted(STAGE_DIR.rglob("*")):
-        if not path.is_file() or path in (TAR_PATH, TELEMETRY_PATH):
+        if not path.is_file() or path in (TAR_PATH, TELEMETRY_PATH, STATUS_PATH):
             continue
         if path.suffix.lower() in EXCLUDED_SUFFIXES:
             continue
@@ -378,9 +386,34 @@ def _tar_receipts() -> tuple[str, int, list[str]]:
 
 def main() -> int:
     t0 = time.monotonic()
+    run_nonce = uuid.uuid4().hex[:12]
     STAGE_DIR.mkdir(parents=True, exist_ok=True)
-    if LOG_PATH.exists():
-        LOG_PATH.unlink()
+    for stale_p in (LOG_PATH, RC_PATH, STATUS_PATH, TELEMETRY_PATH, TAR_PATH):
+        if stale_p.is_file():
+            stale_p.unlink()
+    _write_json_lf(
+        STATUS_PATH,
+        {
+            "schema_version": CFG["status_schema_version"],
+            "spec_id": CFG["spec_id"],
+            "stage": "bootstrap",
+            "run_nonce": run_nonce,
+            "state": "RUNNING",
+            "pid": int(os.getpid()),
+            "pid_alive": True,
+            "rc": None,
+            "error": None,
+            "tar_ready": False,
+            "tar_sha256": None,
+            "vault_tar_ready": False,
+            "vault_tar_sha256": None,
+            "peak_vram_gib": 0.0,
+            "elapsed_seconds": 0.0,
+            "log_bytes": 0,
+            "last_ckpt_relpath": None,
+            "updated_unix": round(time.time(), 3),
+        },
+    )
     rc = 1
     manifest: dict = {
         "schema_version": CFG["schema_version"],
@@ -531,7 +564,9 @@ def main() -> int:
         telemetry = {
             "schema_version": CFG["schema_version"],
             "stage": "bootstrap",
+            "run_nonce": run_nonce,
             "exit_code": int(rc),
+            "error": manifest.get("error") if rc != 0 else None,
             "wall_seconds": round(time.monotonic() - t0, 3),
             "peak_cuda_allocated_gib": manifest.get("peak_cuda_allocated_gib", 0.0),
             "peak_cuda_reserved_gib": manifest.get("peak_cuda_reserved_gib", 0.0),
@@ -542,6 +577,29 @@ def main() -> int:
         tar_sha, tar_bytes, tar_members = _tar_receipts()
         (STAGE_DIR / "bootstrap_receipts.tar.gz.sha256").write_bytes(
             f"{tar_sha}  bootstrap_receipts.tar.gz\n".encode("utf-8")
+        )
+        _write_json_lf(
+            STATUS_PATH,
+            {
+                "schema_version": CFG["status_schema_version"],
+                "spec_id": CFG["spec_id"],
+                "stage": "bootstrap",
+                "run_nonce": run_nonce,
+                "state": "COMPLETED" if rc == 0 else "FAILED",
+                "pid": int(os.getpid()),
+                "pid_alive": False,
+                "rc": int(rc),
+                "error": manifest.get("error") if rc != 0 else None,
+                "tar_ready": TAR_PATH.is_file(),
+                "tar_sha256": tar_sha,
+                "vault_tar_ready": False,
+                "vault_tar_sha256": None,
+                "peak_vram_gib": float(manifest.get("peak_cuda_allocated_gib", 0.0)),
+                "elapsed_seconds": round(time.monotonic() - t0, 3),
+                "log_bytes": int(LOG_PATH.stat().st_size) if LOG_PATH.is_file() else 0,
+                "last_ckpt_relpath": None,
+                "updated_unix": round(time.time(), 3),
+            },
         )
         _log(f"Packaged {len(tar_members)} receipt files ({tar_bytes} bytes, sha256={tar_sha})")
     if rc != 0:
@@ -563,12 +621,14 @@ import math
 import os
 from pathlib import Path
 import queue
+import shutil
 import subprocess
 import sys
 import tarfile
 import threading
 import time
 import traceback
+import uuid
 
 CFG = json.loads(__CFG_JSON_EXPR__)
 STAGE = str(CFG["stage"])
@@ -577,11 +637,29 @@ STAGE_DIR = OUT_ROOT / STAGE
 LOG_PATH = STAGE_DIR / f"{STAGE}.log"
 RC_PATH = STAGE_DIR / f"{STAGE}.rc"
 PID_PATH = STAGE_DIR / f"{STAGE}.pid"
+STATUS_PATH = STAGE_DIR / f"{STAGE}_status.json"
 VRAM_PATH = STAGE_DIR / f"{STAGE}_vram_child.json"
 TRAMPOLINE_PATH = STAGE_DIR / f"_run_{STAGE}_trampoline.py"
+SUPERVISOR_PATH = STAGE_DIR / f"_supervisor_{STAGE}.py"
 TELEMETRY_PATH = STAGE_DIR / f"{STAGE}_telemetry.json"
 TAR_PATH = STAGE_DIR / f"{STAGE}_receipts.tar.gz"
-EXCLUDED_SUFFIXES = frozenset({".pt", ".pth", ".safetensors", ".bin", ".ckpt", ".onnx", ".gguf"})
+VAULT_TAR_PATH = STAGE_DIR / str(CFG["vault_tar_name"])
+LORA_ONLY_PATH = STAGE_DIR / str(CFG["lora_only_filename"])
+EXCLUDED_SUFFIXES = frozenset({".pt", ".pth", ".safetensors", ".bin", ".ckpt", ".onnx", ".gguf", ".whl", ".npz"})
+LORA_ONLY_STRIP_KEYS = frozenset(
+    {
+        "optimizer_state",
+        "weighter_state",
+        "wsd_state",
+        "rng_torch_cpu",
+        "rng_torch_cuda",
+        "base_model_state",
+        "model_state_dict",
+    }
+)
+FORBIDDEN_BASE_WEIGHT_MARKERS = ("embed_tokens", "lm_head", "model.norm.weight", "visual.")
+MAX_LORA_ONLY_BYTES = 256 * 1024 * 1024
+MAX_WHEEL_BYTES = 64 * 1024 * 1024
 
 CHILD_TRAMPOLINE_SOURCE = """import json
 import os
@@ -685,10 +763,155 @@ def _pid_is_alive(pid: int) -> bool:
         return False
 
 
+def _latest_ckpt_relpath() -> str | None:
+    newest_p: Path | None = None
+    newest_mt = -1.0
+    if not STAGE_DIR.is_dir():
+        return None
+    for path in STAGE_DIR.rglob("*.pt"):
+        if not path.is_file():
+            continue
+        try:
+            mt = float(path.stat().st_mtime)
+        except OSError:
+            continue
+        if mt > newest_mt:
+            newest_mt = mt
+            newest_p = path
+    if newest_p is None:
+        return None
+    try:
+        return newest_p.relative_to(OUT_ROOT).as_posix()
+    except ValueError:
+        return newest_p.name
+
+
+def _write_status(
+    run_nonce: str,
+    state: str,
+    *,
+    pid: int | None,
+    pid_alive: bool,
+    rc_val: int | None = None,
+    err: str | None = None,
+    tar_ready: bool = False,
+    tar_sha: str | None = None,
+    vault_tar_ready: bool = False,
+    vault_tar_sha: str | None = None,
+    peak_vram_gib: float = 0.0,
+    elapsed_s: float = 0.0,
+) -> None:
+    payload = {
+        "schema_version": CFG["status_schema_version"],
+        "spec_id": CFG["spec_id"],
+        "stage": STAGE,
+        "run_nonce": run_nonce,
+        "state": state,
+        "pid": pid,
+        "pid_alive": bool(pid_alive),
+        "rc": rc_val,
+        "error": err,
+        "tar_ready": bool(tar_ready),
+        "tar_sha256": tar_sha,
+        "vault_tar_ready": bool(vault_tar_ready),
+        "vault_tar_sha256": vault_tar_sha,
+        "peak_vram_gib": round(float(peak_vram_gib), 6),
+        "elapsed_seconds": round(float(elapsed_s), 3),
+        "log_bytes": int(LOG_PATH.stat().st_size) if LOG_PATH.is_file() else 0,
+        "last_ckpt_relpath": _latest_ckpt_relpath(),
+        "updated_unix": round(time.time(), 3),
+    }
+    _write_json_lf(STATUS_PATH, payload)
+
+
+def _find_champion_pt_source() -> Path | None:
+    q4_rec_p = OUT_ROOT / "q4" / "q4_receipt.json"
+    if q4_rec_p.is_file():
+        try:
+            q4_rec = json.loads(q4_rec_p.read_text(encoding="utf-8"))
+            win_rel = q4_rec.get("winning_ckpt_relpath")
+            if not win_rel and isinstance(q4_rec.get("champion_selection_ticket"), dict):
+                win_rel = q4_rec["champion_selection_ticket"].get("winning_ckpt_relpath")
+            if isinstance(win_rel, str) and win_rel.strip():
+                rel_clean = win_rel.strip().lstrip("/")
+                for base in (OUT_ROOT / "q4", OUT_ROOT):
+                    cand = base / rel_clean
+                    if cand.is_file():
+                        return cand
+        except Exception:
+            pass
+    for fallback in (
+        STAGE_DIR / "checkpoints" / "a_s2_final.pt",
+        STAGE_DIR / "a_s2" / "checkpoints" / "a_s2_final.pt",
+        OUT_ROOT / "q3" / "a_s2" / "checkpoints" / "a_s2_final.pt",
+    ):
+        if fallback.is_file():
+            return fallback
+    return None
+
+
+def _package_champion_lora_vault() -> tuple[str | None, int, list[str], str | None]:
+    src_pt = _find_champion_pt_source()
+    if src_pt is None:
+        return None, 0, [], "No champion .pt checkpoint found on remote disk"
+    try:
+        import torch
+
+        loaded = torch.load(src_pt, map_location="cpu", weights_only=False)
+        if isinstance(loaded, dict):
+            lora_st = loaded.get("lora_state")
+            if isinstance(lora_st, dict):
+                for k in lora_st.keys():
+                    if any(bad in str(k) for bad in FORBIDDEN_BASE_WEIGHT_MARKERS):
+                        raise ValueError(f"Forbidden base-model key inside lora_state: {k!r}")
+            for k in loaded.keys():
+                if any(bad in str(k) for bad in FORBIDDEN_BASE_WEIGHT_MARKERS):
+                    raise ValueError(f"Forbidden base-model key in checkpoint: {k!r}")
+            clean = {k: v for k, v in loaded.items() if k not in LORA_ONLY_STRIP_KEYS}
+            tmp_pt = LORA_ONLY_PATH.with_name(f".{LORA_ONLY_PATH.name}.tmp")
+            torch.save(clean, tmp_pt)
+            os.replace(tmp_pt, LORA_ONLY_PATH)
+        else:
+            if int(src_pt.stat().st_size) > MAX_LORA_ONLY_BYTES:
+                raise ValueError("Refusing to package oversized non-dict checkpoint")
+            shutil.copyfile(src_pt, LORA_ONLY_PATH)
+    except Exception as exc:
+        return None, 0, [], f"Failed to extract LoRA-only checkpoint: {type(exc).__name__}: {exc}"
+
+    pt_size = int(LORA_ONLY_PATH.stat().st_size) if LORA_ONLY_PATH.is_file() else 0
+    if pt_size <= 0 or pt_size > MAX_LORA_ONLY_BYTES:
+        if LORA_ONLY_PATH.is_file():
+            LORA_ONLY_PATH.unlink()
+        return None, 0, [], f"Extracted LoRA-only checkpoint size {pt_size} outside (0, {MAX_LORA_ONLY_BYTES}]"
+
+    members: list[str] = []
+    tmp_tar = VAULT_TAR_PATH.with_name(f".{VAULT_TAR_PATH.name}.tmp")
+    with tarfile.open(tmp_tar, "w:gz") as tf:
+        tf.add(LORA_ONLY_PATH, arcname=LORA_ONLY_PATH.name, recursive=False)
+        members.append(LORA_ONLY_PATH.name)
+        seen_wheels: set[str] = set()
+        for whl_dir in (OUT_ROOT / "wheels", STAGE_DIR / "wheels"):
+            if not whl_dir.is_dir():
+                continue
+            for whl_p in sorted(whl_dir.glob("causal_conv1d*.whl")):
+                if not whl_p.is_file() or whl_p.name in seen_wheels:
+                    continue
+                if int(whl_p.stat().st_size) <= MAX_WHEEL_BYTES:
+                    tf.add(whl_p, arcname=f"wheels/{whl_p.name}", recursive=False)
+                    members.append(f"wheels/{whl_p.name}")
+                    seen_wheels.add(whl_p.name)
+    os.replace(tmp_tar, VAULT_TAR_PATH)
+    digest = hashlib.sha256(VAULT_TAR_PATH.read_bytes()).hexdigest()
+    (STAGE_DIR / f"{VAULT_TAR_PATH.name}.sha256").write_bytes(
+        f"{digest}  {VAULT_TAR_PATH.name}\n".encode("utf-8")
+    )
+    return digest, int(VAULT_TAR_PATH.stat().st_size), members, None
+
+
 def _receipt_file_digests() -> dict[str, str]:
     digests: dict[str, str] = {}
     for path in sorted(STAGE_DIR.rglob("*")):
-        if not path.is_file() or path in (TAR_PATH, TELEMETRY_PATH):
+        if not path.is_file() or path in (TAR_PATH, TELEMETRY_PATH, VAULT_TAR_PATH, STATUS_PATH):
             continue
         if path.suffix.lower() in EXCLUDED_SUFFIXES:
             continue
@@ -706,7 +929,7 @@ def _tar_receipts() -> tuple[str, int, list[str]]:
     members: list[str] = []
     with tarfile.open(TAR_PATH, "w:gz") as tf:
         for path in sorted(STAGE_DIR.rglob("*")):
-            if not path.is_file() or path == TAR_PATH:
+            if not path.is_file() or path in (TAR_PATH, VAULT_TAR_PATH):
                 continue
             if path.suffix.lower() in EXCLUDED_SUFFIXES:
                 continue
@@ -723,7 +946,7 @@ def _tar_receipts() -> tuple[str, int, list[str]]:
     return digest, int(TAR_PATH.stat().st_size), members
 
 
-def main() -> int:
+def _run_stage_body(run_nonce: str) -> int:
     STAGE_DIR.mkdir(parents=True, exist_ok=True)
     if PID_PATH.is_file():
         try:
@@ -732,10 +955,11 @@ def main() -> int:
             existing_pid = -1
         if _pid_is_alive(existing_pid):
             raise RuntimeError(f"Stage {STAGE} already running with live PID {existing_pid}; refusing duplicate GPU launch")
-    if RC_PATH.is_file():
-        RC_PATH.unlink()
-    if VRAM_PATH.is_file():
-        VRAM_PATH.unlink()
+    for stale_p in (RC_PATH, VRAM_PATH, TELEMETRY_PATH, TAR_PATH, STATUS_PATH, VAULT_TAR_PATH, LORA_ONLY_PATH):
+        if stale_p.is_file():
+            stale_p.unlink()
+
+    _write_status(run_nonce, "STARTING", pid=None, pid_alive=False, elapsed_s=0.0)
 
     repo_dir = Path(CFG["repo_dir"])
     if not repo_dir.is_dir():
@@ -780,6 +1004,7 @@ def main() -> int:
     timed_out = False
     error_detail: str | None = None
     line_q: "queue.Queue[str | None]" = queue.Queue()
+    child_pid: int | None = None
 
     with LOG_PATH.open("w", encoding="utf-8", newline="\n") as log_fh:
         header = f"[stage:{STAGE}] CMD: {CFG['canonical_command']}\n"
@@ -788,16 +1013,24 @@ def main() -> int:
         sys.stdout.write(header)
         sys.stdout.flush()
 
+        popen_kwargs: dict = {
+            "cwd": str(repo_dir),
+            "env": env,
+            "stdin": subprocess.DEVNULL,
+            "stdout": subprocess.PIPE,
+            "stderr": subprocess.STDOUT,
+            "text": True,
+            "bufsize": 1,
+        }
+        if os.name != "nt":
+            popen_kwargs["start_new_session"] = True
         proc = subprocess.Popen(
             [sys.executable, "-B", "-u", str(TRAMPOLINE_PATH)],
-            cwd=str(repo_dir),
-            env=env,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            bufsize=1,
+            **popen_kwargs,
         )
-        PID_PATH.write_bytes(f"{proc.pid}\n".encode("utf-8"))
+        child_pid = int(proc.pid)
+        PID_PATH.write_bytes(f"{child_pid}\n".encode("utf-8"))
+        _write_status(run_nonce, "RUNNING", pid=child_pid, pid_alive=True, elapsed_s=0.0)
 
         def _pump() -> None:
             assert proc.stdout is not None
@@ -829,11 +1062,19 @@ def main() -> int:
                     item = line_q.get(timeout=min(1.0, hb_interval))
                 except queue.Empty:
                     if (time.monotonic() - last_emit) >= hb_interval:
-                        hb_line = f"[HEARTBEAT stage={STAGE} elapsed_s={time.monotonic() - t0:.1f} pid={proc.pid}]\n"
+                        elapsed_now = time.monotonic() - t0
+                        hb_line = f"[HEARTBEAT stage={STAGE} elapsed_s={elapsed_now:.1f} pid={child_pid}]\n"
                         sys.stdout.write(hb_line)
                         sys.stdout.flush()
                         log_fh.write(hb_line)
                         log_fh.flush()
+                        _write_status(
+                            run_nonce,
+                            "RUNNING",
+                            pid=child_pid,
+                            pid_alive=(proc.poll() is None),
+                            elapsed_s=elapsed_now,
+                        )
                         last_emit = time.monotonic()
                     continue
                 if item is None:
@@ -843,7 +1084,15 @@ def main() -> int:
                 log_fh.flush()
                 sys.stdout.write(item)
                 sys.stdout.flush()
-                last_emit = time.monotonic()
+                if (time.monotonic() - last_emit) >= hb_interval:
+                    _write_status(
+                        run_nonce,
+                        "RUNNING",
+                        pid=child_pid,
+                        pid_alive=(proc.poll() is None),
+                        elapsed_s=time.monotonic() - t0,
+                    )
+                    last_emit = time.monotonic()
             rc = int(proc.wait(timeout=30))
         except Exception as exc:
             error_detail = f"{type(exc).__name__}: {exc}"
@@ -865,17 +1114,55 @@ def main() -> int:
     if VRAM_PATH.is_file():
         vram_info = json.loads(VRAM_PATH.read_text(encoding="utf-8"))
 
+    # Propagate child VRAM/exception error into telemetry["error"] when rc != 0 (prevents OOM masking).
+    if rc != 0 and not error_detail:
+        vram_err = vram_info.get("error")
+        if isinstance(vram_err, str) and vram_err.strip():
+            error_detail = vram_err.strip()
+    if rc != 0 and not error_detail:
+        stop_safety_p = OUT_ROOT / "gpu_stop_safety_receipt.json"
+        if stop_safety_p.is_file():
+            try:
+                ss_obj = json.loads(stop_safety_p.read_text(encoding="utf-8"))
+                for key in ("error", "reason", "trigger_reason", "message"):
+                    val = ss_obj.get(key)
+                    if isinstance(val, str) and val.strip():
+                        error_detail = val.strip()
+                        break
+            except Exception:
+                pass
+    if rc != 0 and not error_detail and LOG_PATH.is_file():
+        try:
+            tail_lines = [
+                ln.strip()
+                for ln in LOG_PATH.read_text(encoding="utf-8", errors="replace").splitlines()[-20:]
+                if ln.strip()
+            ]
+            if tail_lines:
+                error_detail = " | ".join(tail_lines[-5:])[-800:]
+        except Exception:
+            pass
+
     wall_s = round(time.monotonic() - t0, 3)
     RC_PATH.write_bytes(f"{rc}\n".encode("utf-8"))
+
+    vault_tar_sha: str | None = None
+    vault_tar_bytes = 0
+    vault_members: list[str] = []
+    vault_err: str | None = None
+    if bool(CFG.get("package_champion_vault")) and rc == 0:
+        vault_tar_sha, vault_tar_bytes, vault_members, vault_err = _package_champion_lora_vault()
 
     telemetry = {
         "schema_version": CFG["schema_version"],
         "spec_id": CFG["spec_id"],
         "stage": STAGE,
+        "run_nonce": run_nonce,
         "canonical_command": CFG["canonical_command"],
         "exit_code": int(rc),
         "timed_out": bool(timed_out),
         "error": error_detail,
+        "vram_child_error": vram_info.get("error"),
         "wall_seconds": wall_s,
         "peak_cuda_allocated_bytes": int(vram_info.get("peak_cuda_allocated_bytes", 0)),
         "peak_cuda_reserved_bytes": int(vram_info.get("peak_cuda_reserved_bytes", 0)),
@@ -886,13 +1173,46 @@ def main() -> int:
         "allow_tf32_cudnn": vram_info.get("allow_tf32_cudnn"),
         "excluded_suffixes": sorted(EXCLUDED_SUFFIXES),
         "checkpoints_kept_on_remote": True,
+        "vault_tar_ready": vault_tar_sha is not None,
+        "vault_tar_sha256": vault_tar_sha,
+        "vault_tar_bytes": int(vault_tar_bytes),
+        "vault_tar_members": vault_members,
+        "vault_package_error": vault_err,
         "blind64_status": CFG["blind64_status"],
         "receipt_files_sha256": _receipt_file_digests(),
     }
+    _write_status(
+        run_nonce,
+        "COMPLETED" if rc == 0 else "FAILED",
+        pid=child_pid,
+        pid_alive=False,
+        rc_val=int(rc),
+        err=error_detail,
+        tar_ready=False,
+        tar_sha=None,
+        vault_tar_ready=(vault_tar_sha is not None),
+        vault_tar_sha=vault_tar_sha,
+        peak_vram_gib=float(vram_info.get("peak_cuda_allocated_gib", 0.0)),
+        elapsed_s=wall_s,
+    )
     _write_json_lf(TELEMETRY_PATH, telemetry)
     tar_sha, tar_bytes, tar_members = _tar_receipts()
     (STAGE_DIR / f"{STAGE}_receipts.tar.gz.sha256").write_bytes(
         f"{tar_sha}  {STAGE}_receipts.tar.gz\n".encode("utf-8")
+    )
+    _write_status(
+        run_nonce,
+        "COMPLETED" if rc == 0 else "FAILED",
+        pid=child_pid,
+        pid_alive=False,
+        rc_val=int(rc),
+        err=error_detail,
+        tar_ready=TAR_PATH.is_file(),
+        tar_sha=tar_sha,
+        vault_tar_ready=(vault_tar_sha is not None),
+        vault_tar_sha=vault_tar_sha,
+        peak_vram_gib=float(vram_info.get("peak_cuda_allocated_gib", 0.0)),
+        elapsed_s=wall_s,
     )
     sys.stdout.write(
         f"[stage:{STAGE}] Packaged {len(tar_members)} receipt files ({tar_bytes} bytes, sha256={tar_sha})\n"
@@ -902,6 +1222,59 @@ def main() -> int:
     if rc != 0:
         raise RuntimeError(f"Wave-B stage {STAGE} failed rc={rc} error={error_detail}")
     return rc
+
+
+def main() -> int:
+    run_nonce = str(os.environ.get("EMFF_RUN_NONCE") or CFG.get("run_nonce") or uuid.uuid4().hex[:12])
+    if bool(CFG.get("detached")) and os.environ.get("EMFF_DETACHED_WORKER") != "1":
+        STAGE_DIR.mkdir(parents=True, exist_ok=True)
+        if PID_PATH.is_file():
+            try:
+                existing_pid = int(PID_PATH.read_text(encoding="utf-8").strip())
+            except ValueError:
+                existing_pid = -1
+            if _pid_is_alive(existing_pid):
+                raise RuntimeError(
+                    f"Stage {STAGE} already running with live PID {existing_pid}; refusing duplicate GPU launch"
+                )
+        src_path = Path(__file__).resolve() if "__file__" in globals() else None
+        if src_path is not None and src_path.is_file():
+            SUPERVISOR_PATH.write_bytes(src_path.read_bytes())
+        else:
+            raise RuntimeError("Detached launch requires a file-backed stage script")
+        worker_env = dict(os.environ)
+        worker_env["EMFF_DETACHED_WORKER"] = "1"
+        worker_env["EMFF_RUN_NONCE"] = run_nonce
+        worker_log = STAGE_DIR / f"{STAGE}_supervisor.log"
+        sup_fh = worker_log.open("w", encoding="utf-8", newline="\n")
+        try:
+            sup_kwargs: dict = {
+                "env": worker_env,
+                "stdin": subprocess.DEVNULL,
+                "stdout": sup_fh,
+                "stderr": subprocess.STDOUT,
+            }
+            if os.name != "nt":
+                sup_kwargs["start_new_session"] = True
+            sup_proc = subprocess.Popen([sys.executable, "-B", "-u", str(SUPERVISOR_PATH)], **sup_kwargs)
+        finally:
+            sup_fh.close()
+        deadline = time.monotonic() + 2.0
+        while time.monotonic() < deadline and not STATUS_PATH.is_file():
+            time.sleep(0.05)
+        launch_info = {
+            "ok": True,
+            "stage": STAGE,
+            "detached": True,
+            "run_nonce": run_nonce,
+            "supervisor_pid": int(sup_proc.pid),
+            "status_path": str(STATUS_PATH),
+        }
+        print(CFG["detached_begin"])
+        print(json.dumps(launch_info, sort_keys=True, ensure_ascii=True, allow_nan=False))
+        print(CFG["detached_end"])
+        return 0
+    return _run_stage_body(run_nonce)
 
 
 if __name__ == "__main__":
@@ -947,6 +1320,8 @@ def main() -> None:
         "pid_alive": False,
         "tar_exists": False,
         "tar_bytes": 0,
+        "status_exists": False,
+        "status": None,
         "log_bytes": 0,
         "log_tail": [],
     }
@@ -970,6 +1345,7 @@ def main() -> None:
         rc_p = st_dir / f"{st}.rc"
         pid_p = st_dir / f"{st}.pid"
         tar_p = st_dir / f"{st}_receipts.tar.gz"
+        status_p = st_dir / f"{st}_status.json"
         log_p = st_dir / f"{st}.log"
         if rc_p.is_file():
             info["rc_exists"] = True
@@ -988,6 +1364,12 @@ def main() -> None:
         if tar_p.is_file():
             info["tar_exists"] = True
             info["tar_bytes"] = int(tar_p.stat().st_size)
+        if status_p.is_file():
+            info["status_exists"] = True
+            try:
+                info["status"] = json.loads(status_p.read_text(encoding="utf-8"))
+            except Exception:
+                info["status"] = None
         if log_p.is_file():
             info["log_bytes"] = int(log_p.stat().st_size)
             lines = log_p.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -1042,6 +1424,7 @@ def render_bootstrap_script(
         "hf_revision": clean_hf_rev,
         "min_vram_gib": float(min_vram_gib),
         "blind64_status": BLIND64_HOLD_STATUS,
+        "status_schema_version": STAGE_STATUS_SCHEMA_VERSION,
     }
     rendered = _BOOTSTRAP_TEMPLATE.replace("__CFG_JSON_EXPR__", _embed_config_json(cfg))
     return _normalize_lf(rendered)
@@ -1057,6 +1440,9 @@ def render_stage_script(
     expected_commit_sha: str | None = None,
     heartbeat_interval_s: float = 25.0,
     stage_timeout_s: float | None = None,
+    detached: bool = False,
+    package_champion_vault: bool = False,
+    run_nonce: str | None = None,
 ) -> str:
     """Render a remote Colab execution script for one Choice-A stage (`q0`..`q5`)."""
     st = str(stage).strip().lower()
@@ -1069,6 +1455,11 @@ def render_stage_script(
     clean_hf_cache = _validate_posix_path(hf_cache_dir, "hf_cache_dir")
     clean_extra = list(validate_extra_args(extra_args, stage=st))
     clean_sha = _validate_commit_sha(expected_commit_sha) if expected_commit_sha is not None else None
+    clean_nonce: str | None = None
+    if run_nonce is not None:
+        if not isinstance(run_nonce, str) or not _SAFE_NONCE_RE.fullmatch(run_nonce.strip()):
+            raise TemplateValidationError(f"Invalid run_nonce: {run_nonce!r}")
+        clean_nonce = run_nonce.strip()
     hb_s = float(heartbeat_interval_s)
     if hb_s <= 0.0:
         raise TemplateValidationError(f"heartbeat_interval_s must be > 0, got {heartbeat_interval_s!r}")
@@ -1084,6 +1475,7 @@ def render_stage_script(
     cfg: dict[str, object] = {
         "schema_version": COLAB_DRIVER_SCHEMA_VERSION,
         "spec_id": COLAB_DRIVER_SPEC_ID,
+        "status_schema_version": STAGE_STATUS_SCHEMA_VERSION,
         "stage": st,
         "out_root": clean_out,
         "repo_dir": clean_repo_dir,
@@ -1093,6 +1485,13 @@ def render_stage_script(
         "canonical_command": canonical_cli,
         "heartbeat_interval_s": hb_s,
         "stage_timeout_s": to_s,
+        "detached": bool(detached),
+        "package_champion_vault": bool(package_champion_vault),
+        "vault_tar_name": CHAMPION_LORA_VAULT_TAR_NAME,
+        "lora_only_filename": CHAMPION_LORA_ONLY_FILENAME,
+        "run_nonce": clean_nonce,
+        "detached_begin": DETACHED_LAUNCH_BEGIN_MARKER,
+        "detached_end": DETACHED_LAUNCH_END_MARKER,
         "blind64_status": BLIND64_HOLD_STATUS,
     }
     rendered = _STAGE_TEMPLATE.replace("__STAGE_NAME__", st).replace(

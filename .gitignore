@@ -3,7 +3,15 @@ __pycache__/
 *.py[cod]
 *.pt
 *.pth
+*.safetensors
+*.bin
 *.ckpt
+*.whl
+*.npz
+*.onnx
+*.gguf
+*.tar.zst
+ckpt_vault/
 *.log
 *.zip
 *.bundle
