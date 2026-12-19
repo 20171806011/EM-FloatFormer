@@ -333,6 +333,11 @@ class TestStage22FormalSync(unittest.TestCase):
             self.assertTrue(rec.get("cert_verified"))
         else:
             rebuilt = build_formal_theorem_map_v2(REPO_ROOT)
+        # working_tree_eol reflects host git checkout EOL (LF on Linux vs CRLF on Windows);
+        # compare all deterministic digests, counts, declarations, and receipts identically.
+        for doc in (loaded, rebuilt):
+            for mod in doc.get("stage22_modules", []):
+                mod.pop("working_tree_eol", None)
         self.assertEqual(loaded, rebuilt)
         self.assertFalse(math.isnan(loaded["crt_256_255_policy_split"]["noisy_reliability_hypothesis"]["bezout_margin_rad"]))
 

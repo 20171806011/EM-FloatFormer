@@ -42,6 +42,14 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PKG_DIR = Path(__file__).resolve().parent
 
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+try:
+    from research.stage22_formal_sync.sync_formal_theorem_map_v3 import load_formal_ssot_counts
+except Exception:  # pragma: no cover - defensive fallback
+    load_formal_ssot_counts = None  # type: ignore[assignment]
+
 C1_C5_FILES = (
     ("C1", "Stage12Math.C1", "research/stage12_math/formal/C1_RMSNormSaturation.lean", "docs/ci_certs/stage12_math/stage12_math_C1.json"),
     ("C2", "Stage12Math.C2", "research/stage12_math/formal/C2_NumeralManifold.lean", "docs/ci_certs/stage12_math/stage12_math_C2.json"),
@@ -70,6 +78,13 @@ MAIN_TEX_INTERNAL_LEAK_PATTERNS = (
     (r"\b29[,\{]*\}*991\b", "whole-repo LOC inflation"),
     (r"\b519\s+(?:raw|public)\b", "whole-repo declaration inflation"),
     (r"\b342\s+raw\b", "unverified declaration inflation"),
+    (r"https?://github\.com/[^\s}]+/actions/runs/\d+", "raw GitHub Actions Run-ID URL"),
+    (r"(?i)\b312[34][0-9a-f]{3}\b", "raw 7-char ORACLE USRP serial"),
+    (r"\bWave-?B\b", "internal wave codename"),
+    (r"\b78\.53\s*\\?%", "stale hardcoded 139/177 denominator percentage"),
+    (r"\b(?:139|38)\s*/\s*177\b", "stale hardcoded 177 denominator fraction"),
+    (r"\bof\s+the\s+177\b", "stale hardcoded 177 total reference"),
+    (r"\bStage22_CFO_Unwrap\b|\bStage22_Stats_BnB_Proofs\b|\bP04-[1-8]\b", "Paper A Stage 22 theorem/module leak"),
 )
 
 # Paper B and Main ML Paper tokens that must never appear in main.tex.
@@ -404,13 +419,14 @@ def check_theorem_manifest_and_parity(repo_root: Path, pkg_dir: Path) -> tuple[l
 
         raw_bytes = (repo_root / fpath).read_bytes()
         lf_bytes = raw_bytes.replace(b"\r\n", b"\n")
-        sha_raw = hashlib.sha256(raw_bytes).hexdigest()
+        crlf_bytes = lf_bytes.replace(b"\n", b"\r\n")
         sha_lf = hashlib.sha256(lf_bytes).hexdigest()
+        sha_crlf = hashlib.sha256(crlf_bytes).hexdigest()
 
         if mod["sha256_lf"] != sha_lf or sha_lf != m_entry["sha256"]:
             errors.append(f"{cid}: LF SHA-256 mismatch")
-        if mod["sha256_raw_crlf"] != sha_raw or sha_raw != fe["sha256"]:
-            errors.append(f"{cid}: raw CRLF SHA-256 mismatch")
+        if mod["sha256_raw_crlf"] != sha_crlf or sha_crlf != fe["sha256"]:
+            errors.append(f"{cid}: canonical CRLF SHA-256 mismatch")
         if mod["public_theorem_count"] != m_entry["public_theorem_count"] or mod["public_theorem_count"] != fe["audited_count"]:
             errors.append(f"{cid}: public theorem count mismatch")
         if mod["private_lemma_count"] != m_entry["private_lemma_count"]:
@@ -452,8 +468,29 @@ def check_theorem_manifest_and_parity(repo_root: Path, pkg_dir: Path) -> tuple[l
     if manifest["totals"]["public_theorem_count"] != tot_pub or manifest["totals"]["private_lemma_count"] != tot_priv:
         errors.append("Manifest totals block disagrees with module sums")
     pp = manifest["portfolio_partition"]
-    if pp["companion_note_public_theorems"] != 139 or pp["other_cloud_ci_public_theorems"] != other_ci_total or pp["total_cloud_ci_public_theorems"] != 177:
-        errors.append(f"Portfolio partition mismatch: {pp}")
+    if (
+        pp.get("companion_note_public_theorems") != 139
+        or pp.get("frozen_11file_other_public_theorems") != other_ci_total
+        or pp.get("frozen_11file_total_public_theorems") != cloud_ci_total
+    ):
+        errors.append(f"Portfolio frozen 11-file partition mismatch: {pp}")
+
+    v3_total = None
+    v3_paper_a = None
+    if load_formal_ssot_counts is not None:
+        ssot = load_formal_ssot_counts(repo_root)
+        v3_total = int(ssot.get("verified_public_declarations_count", 0))
+        v3_paper_a = int(ssot.get("paper_a_total_verified", 0))
+        if int(ssot.get("companion_note_frozen_baseline", 0)) != 139:
+            errors.append(f"V3 SSOT companion_note_frozen_baseline mismatch: {ssot}")
+        if pp.get("v3_ssot_paper_a_public_declarations") != v3_paper_a:
+            errors.append(
+                f"Manifest v3_ssot_paper_a_public_declarations ({pp.get('v3_ssot_paper_a_public_declarations')}) != V3 SSOT ({v3_paper_a})"
+            )
+        if pp.get("v3_ssot_total_verified_public_declarations") != v3_total:
+            errors.append(
+                f"Manifest v3_ssot_total_verified_public_declarations ({pp.get('v3_ssot_total_verified_public_declarations')}) != V3 SSOT ({v3_total})"
+            )
 
     return errors, {
         "public_theorems": tot_pub,
@@ -461,7 +498,9 @@ def check_theorem_manifest_and_parity(repo_root: Path, pkg_dir: Path) -> tuple[l
         "total_loc": tot_loc,
         "code_loc": tot_code,
         "unique_theorem_ids_in_tex": len(seen_theorems),
-        "other_cloud_ci_theorems": other_ci_total,
+        "frozen_11file_other_theorems": other_ci_total,
+        "v3_ssot_paper_a_declarations": v3_paper_a,
+        "v3_ssot_total_verified": v3_total,
     }
 
 
@@ -471,67 +510,75 @@ def check_zero_overlap(repo_root: Path, pkg_dir: Path) -> tuple[list[str], dict[
     main_plain = _unescape_tex_code(main_tex)
     cn_labels = set(re.findall(chr(92)*2 + "label" + r"\{([^}]+)\}", _strip_tex_comments(main_tex)))
 
-    # 1. Zero overlap with the 38 non-stage12 Cloud-CI theorem identifiers.
+    # 1. Zero overlap with ALL Paper A Cloud-CI theorem/declaration identifiers (frozen 38 + Unwrap 16 + P04 8 = 62).
     tmap = load_strict_json(repo_root / "research/stage22_evidence/FORMAL_THEOREM_MAP.json")
-    paper_a_core_thms: list[str] = []
+    paper_a_core_thms: set[str] = set()
     for x in tmap["files"]:
         if x["ci_status"] == "VERIFIED_IN_CLOUD_CI" and "stage12_math" not in x["file_path"]:
-            paper_a_core_thms.extend(x["public_theorem_names"])
+            paper_a_core_thms.update(x["public_theorem_names"])
+    v3_map_path = repo_root / "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V3.json"
+    if v3_map_path.exists():
+        v3_map = load_strict_json(v3_map_path)
+        for decl in v3_map.get("declarations", []):
+            if (
+                decl.get("visibility") == "public"
+                and decl.get("ci_status") == "VERIFIED_IN_CLOUD_CI"
+                and "stage12_math" not in str(decl.get("file_path", ""))
+            ):
+                name = decl.get("name")
+                if isinstance(name, str) and name:
+                    paper_a_core_thms.add(name)
     leaked_thms = sorted(t for t in paper_a_core_thms if re.search(rf"\b{re.escape(t)}\b", main_plain))
     if leaked_thms:
-        errors.append(f"Paper A core theorem identifiers leaked into main.tex: {leaked_thms}")
+        errors.append(f"Paper A core/Stage22 theorem identifiers leaked into main.tex: {leaked_thms}")
 
-    # 2. Zero shared LaTeX labels with Paper A and Paper B.
-    pa_tex = (repo_root / "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex").read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
-    pb_tex = (repo_root / "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex").read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
-    ml_md = (repo_root / "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md").read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+    # 2. Zero shared LaTeX labels & 10-word prose shingles across the 3 canonical v2 sibling manuscripts.
+    pa_v2_path = repo_root / "publication/stage22_paper_a_v2/main.tex"
+    pb_v2_path = repo_root / "publication/stage22_paper_b_v2/PAPER_B_V2_MANUSCRIPT.tex"
+    ml_v2_path = repo_root / "publication/stage22_main_ml_v2/main.tex"
+
+    pa_tex = pa_v2_path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+    pb_tex = pb_v2_path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+    ml_tex = ml_v2_path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
 
     pa_labels = set(re.findall(chr(92)*2 + "label" + r"\{([^}]+)\}", _strip_tex_comments(pa_tex)))
     pb_labels = set(re.findall(chr(92)*2 + "label" + r"\{([^}]+)\}", _strip_tex_comments(pb_tex)))
+    ml_labels = set(re.findall(chr(92)*2 + "label" + r"\{([^}]+)\}", _strip_tex_comments(ml_tex)))
     shared_pa_labels = sorted(cn_labels & pa_labels)
     shared_pb_labels = sorted(cn_labels & pb_labels)
+    shared_ml_labels = sorted(cn_labels & ml_labels)
     if shared_pa_labels:
-        errors.append(f"Shared labels with Paper A: {shared_pa_labels}")
+        errors.append(f"Shared labels with Paper A v2: {shared_pa_labels}")
     if shared_pb_labels:
-        errors.append(f"Shared labels with Paper B: {shared_pb_labels}")
+        errors.append(f"Shared labels with Paper B v2: {shared_pb_labels}")
+    if shared_ml_labels:
+        errors.append(f"Shared labels with Main ML v2: {shared_ml_labels}")
 
-    # 3. 10-word verbatim prose overlap against Paper A (non-Stage12 sections), Paper B, Main ML.
+    # 3. 10-word verbatim prose overlap against Paper A v2, Paper B v2, Main ML v2.
     cn_grams = _word_ngrams(_normalize_prose_words(main_tex), 10)
-    # Exclude frozen Paper A's Stage12Math summary section (lines between Stage12 and Lean audit).
-    pa_non_s12 = re.sub(
-        chr(92)*2 + "section" + r"\{Representation and Readout Bottlenecks.*?" + chr(92)*2 + "section" + r"\{Machine-Checked Lean",
-        r"\\section{Machine-Checked Lean",
-        pa_tex,
-        flags=re.DOTALL,
-    )
-    pa_core_grams = _word_ngrams(_normalize_prose_words(pa_non_s12), 10)
-    pa_full_grams = _word_ngrams(_normalize_prose_words(pa_tex), 10)
+    pa_grams = _word_ngrams(_normalize_prose_words(pa_tex), 10)
     pb_grams = _word_ngrams(_normalize_prose_words(pb_tex), 10)
-    ml_words = [w for w in re.sub(r"[^A-Za-z0-9]+", " ", ml_md).lower().split() if len(w) >= 2]
-    ml_grams = _word_ngrams(ml_words, 10)
+    ml_grams = _word_ngrams(_normalize_prose_words(ml_tex), 10)
 
-    ov_pa_core = len(cn_grams & pa_core_grams)
-    ov_pa_full = len(cn_grams & pa_full_grams)
+    ov_pa = len(cn_grams & pa_grams)
     ov_pb = len(cn_grams & pb_grams)
     ov_ml = len(cn_grams & ml_grams)
-    if ov_pa_core > 0:
-        errors.append(f"Verbatim 10-gram overlap with Paper A non-C1..C5 core: {ov_pa_core}")
+    if ov_pa > 0:
+        errors.append(f"Verbatim 10-gram overlap with Paper A v2: {ov_pa}")
     if ov_pb > 0:
-        errors.append(f"Verbatim 10-gram overlap with Paper B: {ov_pb}")
+        errors.append(f"Verbatim 10-gram overlap with Paper B v2: {ov_pb}")
     if ov_ml > 0:
-        errors.append(f"Verbatim 10-gram overlap with Main ML Paper skeleton: {ov_ml}")
-    if ov_pa_full > 0:
-        errors.append(f"Verbatim 10-gram overlap with frozen Paper A Stage12 section: {ov_pa_full}")
+        errors.append(f"Verbatim 10-gram overlap with Main ML v2: {ov_ml}")
 
     return errors, {
         "paper_a_core_theorems_checked": len(paper_a_core_thms),
         "paper_a_core_theorem_leaks": len(leaked_thms),
         "shared_labels_pa": len(shared_pa_labels),
         "shared_labels_pb": len(shared_pb_labels),
-        "shingle10_pa_core": ov_pa_core,
-        "shingle10_pa_full": ov_pa_full,
-        "shingle10_pb": ov_pb,
-        "shingle10_ml": ov_ml,
+        "shared_labels_ml": len(shared_ml_labels),
+        "shingle10_pa_v2": ov_pa,
+        "shingle10_pb_v2": ov_pb,
+        "shingle10_ml_v2": ov_ml,
         "cn_shingle10_total": len(cn_grams),
     }
 
@@ -716,8 +763,9 @@ def run_all_checks(repo_root: Path = REPO_ROOT, pkg_dir: Path = PKG_DIR, verify_
     e2, s_overlap = check_zero_overlap(repo_root, pkg_dir)
     all_errors.extend(e2)
 
-    # 3. Internal leaks & scope boundary
+    # 3. Internal leaks & scope boundary (audit BOTH main.tex AND refs.bib)
     all_errors.extend(scan_internal_leaks(main_tex, check_cross_paper=True))
+    all_errors.extend(scan_internal_leaks(refs_bib, check_cross_paper=False))
     all_errors.extend(scan_host_and_user_leaks(readme_md, "README.md"))
     all_errors.extend(check_scope_boundary_claims(main_tex))
 

@@ -1,0 +1,308 @@
+{
+  "schema_version": "stage22_d12_corpus_policy_v2",
+  "policy_id": "EMFF-S22-D12-FIREWALL-V2",
+  "contract_ref": "FEDERATION_MASTER_CONTINGENCY_BOOK Section 3.1 Contract #7 / CM-P0-07",
+  "canonical_v2_manuscripts": {
+    "paper_a_formal": {
+      "tex_rel": "publication/stage22_paper_a_v2/main.tex",
+      "bib_rel": "publication/stage22_paper_a_v2/refs.bib",
+      "day0_release_eligible": true
+    },
+    "companion_frozen_note": {
+      "tex_rel": "publication/stage22_companion_note/main.tex",
+      "bib_rel": "publication/stage22_companion_note/refs.bib",
+      "day0_release_eligible": true
+    },
+    "paper_b_real_rf": {
+      "tex_rel": "publication/stage22_paper_b_v2/PAPER_B_V2_MANUSCRIPT.tex",
+      "bib_rel": "publication/stage22_paper_b_v2/references.bib",
+      "day0_release_eligible": false
+    },
+    "main_ml_paper": {
+      "tex_rel": "publication/stage22_main_ml_v2/main.tex",
+      "bib_rel": "publication/stage22_main_ml_v2/refs.bib",
+      "day0_release_eligible": false
+    }
+  },
+  "day0_roles": [
+    "paper_a_formal",
+    "companion_frozen_note"
+  ],
+  "all_portfolio_roles": [
+    "paper_a_formal",
+    "companion_frozen_note",
+    "paper_b_real_rf",
+    "main_ml_paper"
+  ],
+  "cryptographic_three_way_corpus_partition": {
+    "main_ml_paper": {
+      "description": "Exclusively owns ORACLE TX 1-8 plus synthetic/LLM Stage 22 benchmark splits.",
+      "oracle_tx_indices": [1, 2, 3, 4, 5, 6, 7, 8],
+      "oracle_usrp_serials_audit_only": [
+        "3123D52",
+        "3123D54",
+        "3123D58",
+        "3123D64",
+        "3123D65",
+        "3123D70",
+        "3123D76",
+        "3123D78"
+      ],
+      "exclusive_corpora": [
+        "ORACLE TX 1-8",
+        "pub128",
+        "s22_1bt_pub128_v1",
+        "s22_1bt_pub128_p2_v1",
+        "dev_gate64",
+        "confirm128",
+        "q4_calib64",
+        "stage22_blind64",
+        "stage22_blind128_v2",
+        "track1d_hard100",
+        "track1d_hard_open30",
+        "B2_NONDEG64"
+      ]
+    },
+    "paper_b_real_rf": {
+      "description": "Exclusively owns ORACLE TX 9-16, CTTC, Pluto, POWDER-RENEW, WiSig Days 1-3 + odd RX, LoRa, RadioML, and LV5-ANG-v1.1.",
+      "oracle_tx_indices": [9, 10, 11, 12, 13, 14, 15, 16],
+      "oracle_usrp_serials_audit_only": [
+        "3123D79",
+        "3123D7B",
+        "3123D7D",
+        "3123D7E",
+        "3123D80",
+        "3123D89",
+        "3123EFE",
+        "3124E4A"
+      ],
+      "wisig_days": [1, 2, 3],
+      "wisig_rx_parity": "odd",
+      "exclusive_corpora": [
+        "ORACLE TX 9-16",
+        "CTTC",
+        "CTTC_USRP_X310",
+        "Pluto",
+        "ADALM_PLUTO",
+        "POWDER-RENEW",
+        "POWDER_RENEW",
+        "POWDER_GENESYS",
+        "WiSig Days 1-3 + odd RX",
+        "LoRa",
+        "LoRa_RFFI_Shen2022",
+        "RadioML",
+        "RadioML_2018_01A",
+        "LV5-ANG-v1.1",
+        "TIER3_COAX_ONLY",
+        "CONTROLLED_CABLED_RF",
+        "EMULATED_MCHEM_RF"
+      ]
+    },
+    "stage24_paper_c": {
+      "description": "Exclusively reserved for Stage-24 Paper C (held out from all Stage-22 manuscripts).",
+      "wisig_days": [4],
+      "wisig_rx_parity": "even",
+      "exclusive_corpora": [
+        "WiSig Day 4 + even RX",
+        "POWDER_STAGE24_DISJOINT_UUIDS"
+      ]
+    },
+    "paper_a_formal": {
+      "description": "Formal verification and gauge-identifiability theory only; owns zero empirical RF or LLM benchmark corpora.",
+      "exclusive_corpora": []
+    },
+    "companion_frozen_note": {
+      "description": "Frozen-interface geometric obstructions (Stage12Math.C1..C5, 139 theorems) only; owns zero empirical RF or LLM benchmark corpora.",
+      "exclusive_corpora": []
+    }
+  },
+  "global_tex_and_bib_regex_bans": {
+    "oracle_usrp_serial_tex_ban_regex": "(?i)\\b312[34][0-9a-f]{3}\\b",
+    "raw_github_actions_run_url_regex": "https?://github\\.com/[^\\s}]+/actions/runs/\\d+",
+    "raw_hex_digest_regex": "\\b[0-9a-f]{40,64}\\b"
+  },
+  "role_forbidden_corpus_regexes": {
+    "main_ml_paper": [
+      {
+        "id": "MAIN_ML_FORBIDS_ORACLE_TX_9_16",
+        "pattern": "(?i)\\bORACLE\\s+TX\\s*(?:9(?:\\s*[-–—]\\s*16)?|1[0-6])\\b",
+        "owner": "paper_b_real_rf",
+        "message": "ORACLE TX 9-16 belongs exclusively to Paper B (Real RF)."
+      },
+      {
+        "id": "MAIN_ML_FORBIDS_CTTC",
+        "pattern": "(?i)\\bCTTC(?:_USRP_X310)?\\b",
+        "owner": "paper_b_real_rf",
+        "message": "CTTC belongs exclusively to Paper B (Real RF)."
+      },
+      {
+        "id": "MAIN_ML_FORBIDS_PLUTO",
+        "pattern": "(?i)\\b(?:ADALM[-_ ]?PLUTO|PlutoSDR)\\b",
+        "owner": "paper_b_real_rf",
+        "message": "Pluto / ADALM-PLUTO belongs exclusively to Paper B (Real RF)."
+      },
+      {
+        "id": "MAIN_ML_FORBIDS_POWDER_RENEW",
+        "pattern": "(?i)\\bPOWDER[-_ ](?:RENEW|GENESYS)\\b",
+        "owner": "paper_b_real_rf",
+        "message": "POWDER-RENEW belongs exclusively to Paper B (Real RF)."
+      },
+      {
+        "id": "MAIN_ML_FORBIDS_WISIG",
+        "pattern": "(?i)\\bWiSig\\s+(?:Days?\\s*[1-4]|odd\\s+RX|even\\s+RX)\\b",
+        "owner": "paper_b_real_rf_or_stage24_paper_c",
+        "message": "WiSig splits belong exclusively to Paper B (Days 1-3 + odd RX) or Stage-24 Paper C (Day 4 + even RX)."
+      },
+      {
+        "id": "MAIN_ML_FORBIDS_LORA_RF",
+        "pattern": "(?i)\\bLoRa[-_ ]RFFI(?:_Shen2022)?\\b|\\bLoRa\\s+(?:IQ|RFFI|RF\\s+fingerprint|chirp)\\b",
+        "owner": "paper_b_real_rf",
+        "message": "LoRa RFFI corpus belongs exclusively to Paper B (Real RF)."
+      },
+      {
+        "id": "MAIN_ML_FORBIDS_RADIOML",
+        "pattern": "(?i)\\bRadioML(?:[-_ ]?2018(?:[._ ]?01A)?)?\\b",
+        "owner": "paper_b_real_rf",
+        "message": "RadioML belongs exclusively to Paper B (Real RF)."
+      },
+      {
+        "id": "MAIN_ML_FORBIDS_LV5_ANG",
+        "pattern": "(?i)\\bLV5[-_ ]ANG[-_ ]v1\\.1\\b|\\bTIER3_COAX_ONLY\\b|\\bCONTROLLED_CABLED_RF\\b|\\bEMULATED_MCHEM_RF\\b",
+        "owner": "paper_b_real_rf",
+        "message": "LV5-ANG-v1.1 / controlled cabled RF belongs exclusively to Paper B (Real RF)."
+      }
+    ],
+    "paper_b_real_rf": [
+      {
+        "id": "PAPER_B_FORBIDS_ORACLE_TX_1_8",
+        "pattern": "(?i)\\bORACLE\\s+TX\\s*(?:[1-8](?:\\s*[-–—]\\s*[1-8])?)\\b",
+        "owner": "main_ml_paper",
+        "message": "ORACLE TX 1-8 belongs exclusively to Main ML Paper."
+      },
+      {
+        "id": "PAPER_B_FORBIDS_WISIG_DAY4_OR_EVEN_RX",
+        "pattern": "(?i)\\bWiSig\\s+Day\\s*4\\b|\\bWiSig\\b[^.\\n]{0,40}\\beven\\s+RX\\b",
+        "owner": "stage24_paper_c",
+        "message": "WiSig Day 4 and even RX belong exclusively to Stage-24 Paper C."
+      },
+      {
+        "id": "PAPER_B_FORBIDS_MAIN_ML_SPLITS",
+        "pattern": "(?i)\\b(?:s22_1bt_pub128(?:_p2)?_v1|stage22_blind64|stage22_blind128_v2|blind128_v2|track1d_hard100|track1d_hard_open30|dev_gate64|confirm128|q4_calib64)\\b",
+        "owner": "main_ml_paper",
+        "message": "Main ML Stage 22 splits belong exclusively to Main ML Paper."
+      }
+    ],
+    "paper_a_formal": [
+      {
+        "id": "PAPER_A_FORBIDS_ORACLE_CORPUS",
+        "pattern": "(?i)\\bORACLE\\s+TX\\s*(?:[1-9]|1[0-6])\\b",
+        "owner": "main_ml_paper_or_paper_b_real_rf",
+        "message": "Paper A (Formal) owns zero empirical ORACLE corpora."
+      },
+      {
+        "id": "PAPER_A_FORBIDS_PAPER_B_CORPORA",
+        "pattern": "(?i)\\b(?:CTTC(?:_USRP_X310)?|ADALM[-_ ]?PLUTO|PlutoSDR|POWDER[-_ ](?:RENEW|GENESYS)|WiSig\\s+Days?\\s*[1-4]|LoRa[-_ ]RFFI|RadioML|LV5[-_ ]ANG[-_ ]v1\\.1)\\b",
+        "owner": "paper_b_real_rf",
+        "message": "Paper A (Formal) must not incorporate Paper B empirical RF corpora."
+      },
+      {
+        "id": "PAPER_A_FORBIDS_MAIN_ML_SEALED_SPLITS",
+        "pattern": "(?i)\\b(?:stage22_blind64|stage22_blind128_v2|blind64|blind128_v2|s22_1bt_pub128|track1d_hard100)\\b",
+        "owner": "main_ml_paper",
+        "message": "Paper A (Formal) must not reference Main ML empirical splits."
+      }
+    ],
+    "companion_frozen_note": [
+      {
+        "id": "COMPANION_FORBIDS_ORACLE_CORPUS",
+        "pattern": "(?i)\\bORACLE\\s+TX\\s*(?:[1-9]|1[0-6])\\b",
+        "owner": "main_ml_paper_or_paper_b_real_rf",
+        "message": "Companion Note owns zero empirical ORACLE corpora."
+      },
+      {
+        "id": "COMPANION_FORBIDS_PAPER_B_CORPORA",
+        "pattern": "(?i)\\b(?:CTTC(?:_USRP_X310)?|ADALM[-_ ]?PLUTO|PlutoSDR|POWDER[-_ ](?:RENEW|GENESYS)|WiSig\\s+Days?\\s*[1-4]|LoRa[-_ ]RFFI|RadioML|LV5[-_ ]ANG[-_ ]v1\\.1|USRP\\s+X310)\\b",
+        "owner": "paper_b_real_rf",
+        "message": "Companion Note must not incorporate Paper B empirical RF corpora."
+      },
+      {
+        "id": "COMPANION_FORBIDS_MAIN_ML_SEALED_SPLITS",
+        "pattern": "(?i)\\b(?:stage22_blind64|stage22_blind128_v2|blind64|blind128_v2|pub128|dev_gate64|confirm128|B2_NONDEG64|track1d_hard100)\\b",
+        "owner": "main_ml_paper",
+        "message": "Companion Note must not reference Main ML empirical splits."
+      }
+    ]
+  },
+  "paper_b_soft_mrc_quarantine": {
+    "policy_name": "PAPER_B_SOFT_MRC_QUARANTINE",
+    "description": "Soft-MRC / Wilson-weighted decoding claims in Paper B require explicit empirical provenance and cannot be asserted as Lean-proved or fresh shielded OTA.",
+    "quarantined_patterns": [
+      "(?i)\\bsoft[- ]?MRC\\b[^.\\n]{0,80}\\b(?:Lean[- ]?verified|formally\\s+proved|fresh\\s+shielded\\s+OTA)\\b",
+      "(?i)\\b(?:Lean[- ]?verified|formally\\s+proved|fresh\\s+shielded\\s+OTA)\\b[^.\\n]{0,80}\\bsoft[- ]?MRC\\b"
+    ]
+  },
+  "can_cannot_rules": {
+    "ORACLE_TX_1_8": {
+      "allowed_roles": ["main_ml_paper"],
+      "forbidden_roles": ["paper_b_real_rf", "paper_a_formal", "companion_frozen_note", "stage24_paper_c"]
+    },
+    "ORACLE_TX_9_16": {
+      "allowed_roles": ["paper_b_real_rf"],
+      "forbidden_roles": ["main_ml_paper", "paper_a_formal", "companion_frozen_note", "stage24_paper_c"]
+    },
+    "CTTC_PLUTO_POWDER_RENEW_LORA_RADIOML_LV5": {
+      "allowed_roles": ["paper_b_real_rf"],
+      "forbidden_roles": ["main_ml_paper", "paper_a_formal", "companion_frozen_note", "stage24_paper_c"]
+    },
+    "WISIG_DAYS_1_3_ODD_RX": {
+      "allowed_roles": ["paper_b_real_rf"],
+      "forbidden_roles": ["main_ml_paper", "paper_a_formal", "companion_frozen_note", "stage24_paper_c"]
+    },
+    "WISIG_DAY_4_EVEN_RX": {
+      "allowed_roles": ["stage24_paper_c"],
+      "forbidden_roles": ["main_ml_paper", "paper_b_real_rf", "paper_a_formal", "companion_frozen_note"]
+    }
+  },
+  "allowlisted_math_constants": [
+    "0.0001",
+    "0.0010",
+    "0.012272",
+    "0.024544",
+    "0.038435",
+    "0.0500",
+    "0.0564",
+    "0.062277",
+    "0.121787",
+    "0.122180",
+    "0.149975",
+    "0.157528",
+    "0.212251",
+    "0.2500",
+    "0.250687",
+    "0.3406",
+    "0.366428",
+    "0.5772",
+    "0.6893",
+    "0.927295",
+    "0.993574",
+    "1.854590",
+    "2.03718327",
+    "3.14159",
+    "6.103051",
+    "6.2088",
+    "894.4227"
+  ],
+  "paper_b_empirical_metric_fingerprints": [
+    "0.999171",
+    "0.973132",
+    "0.166814",
+    "0.181838",
+    "0.915398",
+    "0.017781",
+    "0.015909",
+    "0.069093",
+    "0.087135",
+    "0.6386",
+    "-0.002594"
+  ]
+}

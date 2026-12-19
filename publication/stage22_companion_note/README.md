@@ -11,11 +11,11 @@
 
 ## Purpose & Portfolio Separation
 
-This directory decouples the **`139` public theorems** (`158` private lemmas, `297` total declarations, `13,259` physical LOC, `11,827` comment-stripped code LOC) of **`Stage12Math.C1..C5`** (`78.53%` of the `177` Cloud-CI-verified public theorems) into a standalone, double-blind-clean short theory note.
+This directory stands as a self-contained Day-0 short theory note isolating the **`139` public theorems** (`158` private lemmas, `297` total declarations, `13,259` physical LOC, `11,827` comment-stripped code LOC) of **`Stage12Math.C1..C5`** across five Cloud-CI-verified Lean `4.36.0` modules. Program-wide theorem totals across all verified modules are tracked dynamically in `research/stage22_formal_sync/FORMAL_THEOREM_MAP_V3.json` (zero hardcoded total denominators in manuscript prose).
 
-- **Zero overlap with Paper A (Signal-Level Formal Theory):** Paper A retains exclusively the remaining **`38/177`** Cloud-CI-verified theorems across six separate modules (`Stage10TheoremSuite.lean`, `ObservationOperator.lean`, `Routing.lean`, `Stage20_Locked.lean`, `Stage21_LV5.lean`, `Stage22_CFO_NonDeg.lean`). Zero theorem identifiers, labels, or main tables are shared.
-- **Zero overlap with Paper B (Hardware Archive Replay):** Zero real-SDR corpus inventories, AUROC/ECE/Brier/matched-`k` replay tables, or hardware figures appear here.
-- **Zero overlap with Main ML Paper:** Zero end-to-end empirical adaptation results, codec/curriculum runs, or sealed-split evaluations appear here.
+- **Zero overlap with Paper A v2 (Signal-Level Formal Theory):** Paper A v2 (`publication/stage22_paper_a_v2/`) holds the separate signal-level, CFO-unwrapping, and exact statistical gate formal modules tracked in `FORMAL_THEOREM_MAP_V3.json`. Zero theorem identifiers, labels, or main tables are shared.
+- **Zero overlap with Paper B v2 (Hardware Archive Replay):** Zero real-SDR corpus inventories, AUROC/ECE/Brier/matched-`k` replay tables, or hardware figures appear here.
+- **Zero overlap with Main ML Paper v2:** Zero end-to-end empirical adaptation results, codec/curriculum runs, or sealed-split evaluations appear here.
 - **Zero overlap with Prior Five Finite-State Memory Preprints:** None of `01-online-memory` through `05-safe-revision` (or reversible-clock retention/recomputation) proves any `C1..C5` theorem.
 
 ## Explicit Scope Boundary (Not a LoRA Impossibility Result)

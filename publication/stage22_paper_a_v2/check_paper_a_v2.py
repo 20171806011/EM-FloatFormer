@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LaTeX hygiene, citation integrity, zero-leak, and optional compile checker for Paper A v2."""
+"""LaTeX hygiene, citation integrity, dynamic SSOT, zero-leak, and optional compile checker for Paper A v2."""
 
 from __future__ import annotations
 
@@ -16,11 +16,22 @@ import tempfile
 from collections import Counter
 
 PKG_DIR = pathlib.Path(__file__).resolve().parent
+REPO_ROOT = PKG_DIR.parents[1]
 MAIN_TEX = PKG_DIR / "main.tex"
 REFS_BIB = PKG_DIR / "refs.bib"
+PROV_MD = PKG_DIR / "ARTIFACT_PROVENANCE.md"
 SHA_FILE = PKG_DIR / "SHA256SUMS"
 
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+try:
+    from research.stage22_formal_sync.sync_formal_theorem_map_v3 import load_formal_ssot_counts
+except Exception:  # pragma: no cover - defensive fallback
+    load_formal_ssot_counts = None  # type: ignore[assignment]
+
 INTERNAL_BIB_KEYS = {
+    "stage22statsbnb",
     "stage22unwrap",
     "stage22cfo",
     "stage2021ci",
@@ -46,6 +57,10 @@ FORBIDDEN_SUBSTRINGS = [
     "Fleet-",
     "Dot2API",
     "dot2api",
+    "Dot #",
+    "Track 1A",
+    "T_ORACLE",
+    "rsLoRA",
     "Colab",
     "colab",
     "CU/hr",
@@ -53,6 +68,7 @@ FORBIDDEN_SUBSTRINGS = [
     "b4ef0414",
     "CAMERA_READY_PASS",
     "blind64",
+    "blind128_v2",
     "A-S1",
     "A-D0R",
     "A-S2",
@@ -65,6 +81,12 @@ FORBIDDEN_SUBSTRINGS = [
     "PENDING_CLOUD_CI",
     "coprime_two_lag_crt",
     "193 new theorems",
+    "201 new theorems",
+    "0.6386",
+    "-0.002594",
+    "f2450_snr20_QPSK",
+    "f708_snr10_QPSK",
+    "USRP X310",
     chr(67) + ":" + chr(92),
     "/" + "Users/",
     "/" + "home/",
@@ -73,16 +95,20 @@ FORBIDDEN_SUBSTRINGS = [
 
 FORBIDDEN_REGEX = [
     (r"\b185\b", "must not claim 185 verified theorems"),
-    (r"\b193\s+new\s+theorems\b", "must not claim 193 new theorems"),
+    (r"\b(?:193|201)\s+new\s+theorems\b", "must not claim 193/201 new theorems"),
     (r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "email address leak"),
     (r"\b[0-9]+\.[0-9]+\s*CU\b", "CU balance leak"),
     (r"Users[/\\][^\s\"']+", "host path username leak"),
     (r"\bC1\.\.C5\b|\bC1--C5\b", "Stage12Math C1..C5 reference"),
     (r"\b(?:wait|Wait)\s*[:\-—]", "draft note left inside prose"),
+    (r"https?://github\.com/[^\s}]+/actions/runs/\d+", "raw GitHub Actions Run-ID URL leak"),
+    (r"(?i)\b312[34][0-9a-f]{3}\b", "raw 7-char ORACLE USRP serial leak"),
 ]
 
-TEX_ONLY_REGEX = [
+TEX_BIB_ONLY_REGEX = [
     (r"\*\*", "stray Markdown bold syntax"),
+    (r"\b(?:46439135970|47431585826|50237236911|50266044723|50314913121|50444329180|50444329234|50447271747|50456494325|155202368183|155647741376)\b", "raw Cloud-CI Run/Job ID must live in ARTIFACT_PROVENANCE.md, not main.tex/refs.bib"),
+    (r"\b[0-9a-f]{40,64}\b", "raw full commit/SHA digest must live in ARTIFACT_PROVENANCE.md"),
 ]
 
 
@@ -157,7 +183,6 @@ def parse_bib(bib_text: str) -> list[dict]:
 def check_balanced_env_and_braces(tex: str) -> list[str]:
     errs = []
     clean = strip_latex_comments(tex)
-    # Remove escaped braces
     clean_b = re.sub(r"\\[{}]", "", clean)
     depth = 0
     for ch in clean_b:
@@ -196,6 +221,7 @@ def check_hygiene(pkg_dir: pathlib.Path) -> tuple[list[str], list[pathlib.Path]]
         rel = p.relative_to(pkg_dir).as_posix()
         if "__pycache__" in rel or p.suffix == ".pyc":
             errs.append(f"forbidden cache artifact: {rel}")
+            continue
         raw = p.read_bytes()
         if raw.startswith(b"\xef\xbb\xbf"):
             errs.append(f"UTF-8 BOM present: {rel}")
@@ -222,9 +248,19 @@ def check_hygiene(pkg_dir: pathlib.Path) -> tuple[list[str], list[pathlib.Path]]
                 for mm in re.finditer(pat, scan_text):
                     errs.append(f"forbidden pattern ({reason}) in {rel}: {mm.group(0)!r}")
             if p.name in {"main.tex", "refs.bib"}:
-                for pat, reason in TEX_ONLY_REGEX:
+                for pat, reason in TEX_BIB_ONLY_REGEX:
                     for mm in re.finditer(pat, scan_text):
                         errs.append(f"forbidden pattern ({reason}) in {rel}: {mm.group(0)!r}")
+        elif p.name == "ARTIFACT_PROVENANCE.md":
+            # Provenance supplement holds Run/Job IDs and commit hashes, but must stay host/email/URL-clean.
+            for pat, reason in [
+                (r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "email address leak"),
+                (r"Users[/\\][^\s\"']+", "host path username leak"),
+                (r"https?://github\.com/[^\s}]+/actions/runs/\d+", "raw GitHub Actions Run-ID URL leak"),
+                (r"(?i)\b312[34][0-9a-f]{3}\b", "raw 7-char ORACLE USRP serial leak"),
+            ]:
+                for mm in re.finditer(pat, text):
+                    errs.append(f"forbidden pattern ({reason}) in {rel}: {mm.group(0)!r}")
     return errs, files
 
 
@@ -248,6 +284,8 @@ def check_sha256sums(pkg_dir: pathlib.Path, files: list[pathlib.Path]) -> list[s
         p.relative_to(pkg_dir).as_posix()
         for p in files
         if p.relative_to(pkg_dir).as_posix() != "SHA256SUMS"
+        and "__pycache__" not in p.parts
+        and p.suffix != ".pyc"
     ]
     if names != expected_files:
         errs.append(f"SHA256SUMS file list mismatch: got={names}, expected={expected_files}")
@@ -294,28 +332,67 @@ def compile_latex(pkg_dir: pathlib.Path) -> tuple[list[str], str]:
             errs.append("undefined citations in main.log/main.blg")
         if "Warning--empty" in blg:
             errs.append("empty field warning in main.blg")
-        overfull = len(re.findall(r"Overfull \\hbox", log))
+        overfull_lines = [ln for ln in log.splitlines() if "Overfull \\hbox" in ln]
+        overfull = len(overfull_lines)
         if overfull > 0:
-            errs.append(f"Overfull \\hbox warnings present: {overfull}")
+            errs.append(f"Overfull \\hbox warnings present ({overfull}): {overfull_lines[:5]}")
         pages_m = re.search(r"Output written on main\.pdf \((\d+) page", log)
         pages = pages_m.group(1) if pages_m else "?"
         pdf_size = (tdir / "main.pdf").stat().st_size if (tdir / "main.pdf").exists() else 0
         return errs, f"PASS ({pages} pages, {pdf_size} bytes, overfull_hbox={overfull})"
 
 
-def check_math_invariants() -> list[str]:
-    errs = []
-    # 1. Exact cloud-CI count: 177 baseline (38 core + 139 companion) + 16 unwrap = 193 (190 thm + 1 lem + 2 prop)
+def check_math_and_ssot_invariants() -> tuple[list[str], dict]:
+    errs: list[str] = []
+    ssot: dict = {}
+    if load_formal_ssot_counts is None:
+        errs.append("unable to import load_formal_ssot_counts from research.stage22_formal_sync")
+    else:
+        ssot = load_formal_ssot_counts(REPO_ROOT)
+        baseline_11 = int(ssot.get("frozen_11file_baseline", 0))
+        approved_e1 = int(ssot.get("approved_e1_baseline", 0))
+        p04_supp = int(ssot.get("supplemental_p04_cloud_ci", 0))
+        total_verified = int(ssot.get("verified_public_declarations_count", 0))
+        paper_a_total = int(ssot.get("paper_a_total_verified", 0))
+        companion_total = int(ssot.get("companion_note_frozen_baseline", 0))
+        priv_total = int(ssot.get("verified_private_lemma_count", 0))
+        hw_excluded = int(ssot.get("hardware_assumptions_excluded", 0))
+        by_kind = ssot.get("verified_public_by_kind", {}) or {}
+        thm_cnt = int(by_kind.get("theorem", 0))
+        lem_cnt = int(by_kind.get("lemma", 0))
+        prop_cnt = int(by_kind.get("proposition", 0))
+        p04_sec34 = int(ssot.get("p04_sec34_eval_cert_bridge", 0))
+        p04_app = int(ssot.get("p04_appendix_optimizer_micro_lemmas", 0))
+
+        if approved_e1 != baseline_11 + 16:
+            errs.append(f"SSOT approved_e1 ({approved_e1}) != baseline_11 ({baseline_11}) + 16")
+        if p04_sec34 + p04_app != p04_supp:
+            errs.append(f"SSOT P04 split ({p04_sec34} + {p04_app}) != supplemental ({p04_supp})")
+        if total_verified != approved_e1 + p04_supp:
+            errs.append(f"SSOT total_verified ({total_verified}) != approved_e1 ({approved_e1}) + p04_supp ({p04_supp})")
+        if paper_a_total + companion_total != total_verified:
+            errs.append(f"SSOT partition ({paper_a_total} + {companion_total}) != total_verified ({total_verified})")
+        if thm_cnt + lem_cnt + prop_cnt != total_verified:
+            errs.append(f"SSOT editorial roles ({thm_cnt}+{lem_cnt}+{prop_cnt}) != {total_verified}")
+        if (baseline_11, approved_e1, p04_supp, total_verified, paper_a_total, companion_total, priv_total, hw_excluded) != (
+            177, 193, 8, 201, 62, 139, 456, 6
+        ):
+            errs.append(f"SSOT counts drifted from Paper A v2 split-promote contract: {ssot}")
+
+    # 1. Exact split-promote arithmetic: 177 + 16 = 193 approved baseline; + 8 P04 (4 Sec. 3.4 + 4 App. B) = 201
     if (
         5 + 7 + 5 + 7 + 3 + 11 != 38
         or 38 + 139 != 177
         or 14 + 1 + 1 != 16
         or 38 + 16 != 54
         or 177 + 16 != 193
-        or 54 + 139 != 193
-        or 190 + 1 + 2 != 193
-        or 345 + 109 != 454
-        or 57 + 109 != 166
+        or 4 + 4 != 8
+        or 54 + 8 != 62
+        or 193 + 8 != 201
+        or 62 + 139 != 201
+        or 198 + 1 + 2 != 201
+        or 345 + 109 + 2 != 456
+        or 57 + 109 + 2 != 168
     ):
         errs.append("theorem/declaration count arithmetic mismatch")
     # 2. Alias ratio 0.05 / (pi/128)
@@ -338,7 +415,7 @@ def check_math_invariants() -> list[str]:
     margin_30 = (math.pi / 256.0) / (1.0 / (16.0 * math.sqrt(1000.0)))
     if abs(margin_30 - 6.2088) > 1e-3:
         errs.append(f"CRT 30dB margin mismatch: {margin_30}")
-    return errs
+    return errs, ssot
 
 
 def main() -> int:
@@ -350,6 +427,8 @@ def main() -> int:
     errors: list[str] = []
     tex = MAIN_TEX.read_text(encoding="utf-8")
     bib = REFS_BIB.read_text(encoding="utf-8")
+    if not PROV_MD.exists():
+        errors.append("missing ARTIFACT_PROVENANCE.md supplement")
 
     # 1. Word count (report both strict prose and expanded detex)
     wc_prose = count_words_prose(tex)
@@ -403,25 +482,60 @@ def main() -> int:
     h_errs, files = check_hygiene(PKG_DIR)
     errors.extend(h_errs)
 
-    # 6. Numeric invariants
-    errors.extend(check_math_invariants())
+    # 6. Numeric & dynamic SSOT invariants
+    m_errs, ssot = check_math_and_ssot_invariants()
+    errors.extend(m_errs)
+    if ssot:
+        print(
+            f"[INFO] Dynamic SSOT ({ssot.get('source')}): "
+            f"approved_e1={ssot.get('approved_e1_baseline')}, "
+            f"p04={ssot.get('supplemental_p04_cloud_ci')}, "
+            f"total={ssot.get('verified_public_declarations_count')} "
+            f"(paper_a={ssot.get('paper_a_total_verified')}, companion={ssot.get('companion_note_frozen_baseline')})"
+        )
 
-    # 7. Required content assertions
+    # 7. Required content assertions (split-promoted 193 + 8 = 201, segregated provenance)
+    norm_tex = tex.replace("\\_", "_")
     for req in [
         "177",
         "193",
-        "190",
+        "201",
+        "198",
+        "456",
+        "62",
+        "139",
         "109",
-        "50444329180",
-        "155647741376",
+        "P04-1",
+        "P04-4",
+        "P04-5",
+        "P04-8",
+        "Stage22_Stats_BnB_Proofs.lean",
         "stage22_cfo_unwrap_cert.json",
-        "50314913121",
+        "FORMAL_THEOREM_MAP_V3.json",
+        "ARTIFACT_PROVENANCE.md",
         "Proposition",
         "CRT(256,255)",
         "30",
+        "\\anonymizetrue",
     ]:
-        if req not in tex.replace("\\_", "_"):
+        if req not in norm_tex:
             errors.append(f"required string missing in main.tex: {req}")
+
+    if PROV_MD.exists():
+        prov_text = PROV_MD.read_text(encoding="utf-8")
+        for req_prov in [
+            "50444329180",
+            "155647741376",
+            "50456494325",
+            "50314913121",
+            "50237236911",
+            "50266044723",
+            "46439135970",
+            "47431585826",
+            "FORMAL_THEOREM_MAP_V3.json",
+        ]:
+            if req_prov not in prov_text:
+                errors.append(f"required provenance anchor missing in ARTIFACT_PROVENANCE.md: {req_prov}")
 
     # 8. SHA256SUMS
     if not args.skip_sha:
@@ -437,7 +551,7 @@ def main() -> int:
         for e in errors:
             print(f"[FAIL] {e}")
         return 1
-    print("[PASS] All Paper A v2 hygiene, citation, invariant, and build checks passed.")
+    print("[PASS] All Paper A v2 hygiene, citation, dynamic SSOT, invariant, and build checks passed.")
     return 0
 
 

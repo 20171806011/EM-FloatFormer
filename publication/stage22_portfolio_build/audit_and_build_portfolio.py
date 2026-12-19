@@ -1901,6 +1901,19 @@ def run_portfolio_audit_and_build(
                 "details": overlap_audit["by_rule"],
             }
         )
+    if v31_summary.get("executed") and int(v31_summary.get("blocker_count", 0)) > 0:
+        blockers.append(
+            {
+                "blocker_id": "V31_CROSS_PAPER_CONSISTENCY_BLOCKED",
+                "path": None,
+                "role": "portfolio",
+                "details": {
+                    "verdict": v31_summary.get("verdict"),
+                    "blocker_count": v31_summary.get("blocker_count"),
+                    "blocker_ids": v31_summary.get("blocker_ids", []),
+                },
+            }
+        )
 
     if blockers:
         verdict = f"AUDIT_BLOCKED ({len(blockers)}_BLOCKERS)"

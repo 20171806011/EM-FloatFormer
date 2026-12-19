@@ -16,14 +16,17 @@ class TestCompanionNoteIntegrity(unittest.TestCase):
         self.assertEqual(report["status"], "PASS", msg=f"Errors: {report['errors']}")
         self.assertEqual(report["manifest"]["public_theorems"], 139)
         self.assertEqual(report["manifest"]["private_lemmas"], 158)
-        self.assertEqual(report["manifest"]["other_cloud_ci_theorems"], 38)
+        self.assertEqual(report["manifest"]["frozen_11file_other_theorems"], 38)
+        self.assertEqual(report["manifest"]["v3_ssot_paper_a_declarations"], 62)
+        self.assertEqual(report["manifest"]["v3_ssot_total_verified"], 201)
+        self.assertEqual(report["overlap"]["paper_a_core_theorems_checked"], 62)
         self.assertEqual(report["overlap"]["paper_a_core_theorem_leaks"], 0)
         self.assertEqual(report["overlap"]["shared_labels_pa"], 0)
         self.assertEqual(report["overlap"]["shared_labels_pb"], 0)
-        self.assertEqual(report["overlap"]["shingle10_pa_core"], 0)
-        self.assertEqual(report["overlap"]["shingle10_pa_full"], 0)
-        self.assertEqual(report["overlap"]["shingle10_pb"], 0)
-        self.assertEqual(report["overlap"]["shingle10_ml"], 0)
+        self.assertEqual(report["overlap"]["shared_labels_ml"], 0)
+        self.assertEqual(report["overlap"]["shingle10_pa_v2"], 0)
+        self.assertEqual(report["overlap"]["shingle10_pb_v2"], 0)
+        self.assertEqual(report["overlap"]["shingle10_ml_v2"], 0)
         self.assertGreaterEqual(report["latex"]["bib_ge_2022"], 20)
         self.assertGreaterEqual(report["latex"]["bib_ge_2022_pct"], 65.0)
 
@@ -31,9 +34,13 @@ class TestCompanionNoteIntegrity(unittest.TestCase):
         self.assertEqual(ccn.check_math_spotchecks(), [])
 
     def test_poison_pill_internal_and_cross_paper_leaks(self) -> None:
-        bad = "We used Dot2API and Fleet-R with 2430.99 CU at commit ea054e42 on B2_NONDEG64 and 0.999171."
+        bad = (
+            "We used Dot2API and Fleet-R with 2430.99 CU at commit ea054e42 on B2_NONDEG64, "
+            "0.999171, 78.53%, 139/177, P04-1, 3123d52, and "
+            "https://github.com/org/repo/actions/runs/50456494325."
+        )
         hits = ccn.scan_internal_leaks(bad, check_cross_paper=True)
-        self.assertGreaterEqual(len(hits), 5, msg=f"Expected >=5 leaks, got {hits}")
+        self.assertGreaterEqual(len(hits), 10, msg=f"Expected >=10 leaks, got {hits}")
 
     def test_poison_pill_host_path_and_email_and_user(self) -> None:
         bad = "Path " + chr(67) + ":" + chr(92) + "Users" + chr(92) + "sample" + chr(92) + "file.txt and " + "/" + "home/sample/x and contact test" + "@" + "example.org sample"
