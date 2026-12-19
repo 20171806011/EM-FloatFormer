@@ -1,0 +1,736 @@
+{
+  "spec_id": "EMFF-S22-Q26-REALRF-LIVE-AUDIT-v1",
+  "package": "research/stage21_realrf_live_audit",
+  "status": "CACHE_ABSENT_ARCHIVE_FORENSICS_ONLY",
+  "PROVENANCE": "HISTORICAL_OFFLINE_ARCHIVE",
+  "EVAL_MODE": "ARCHIVE_FORENSIC_AUDIT",
+  "FRESH_BENCH_STATUS": "FRESH_SHIELDED_OTA_8_4_8_PENDING",
+  "FRESH_SHIELDED_OTA_8_4_8_PENDING": true,
+  "STAGE21_GATE_STATUS": "BLOCKED_NOT_AUTHORIZED_FOR_FRESH_OTA_CLAIMS",
+  "ZERO_FABRICATED_JOULES": true,
+  "ZERO_FABRICATED_RF_DATA": true,
+  "REAL_RF_VERIFIED": false,
+  "live_pb_v2_replay_executed": false,
+  "reason": "EMFF_DATA_CACHE is unset and no raw SDR archive (.mat/.iq/QPSKlink.mat/source_QPSK.dat/file_1.dat/file_2.dat) was found on this host; emitting honest archive-forensics-only manifest with ZERO fabricated RF data.",
+  "timestamp_utc": "2026-12-19T04:09:42Z",
+  "total_wall_sec": 19.503122399997665,
+  "runtime_versions": {
+    "python": "3.12.7",
+    "numpy": "1.26.4"
+  },
+  "cache_discovery": {
+    "env_flags": {
+      "EMFF_DATA_CACHE_set": false,
+      "EMFF_STAGE9A_DIR_set": false,
+      "EMFF_REPO_ROOT_set": false
+    },
+    "pb_v2_detect_real_rf_archive": {
+      "real_archive_available": false,
+      "data_cache_found": false,
+      "stage9a_manifests_found": true,
+      "env_emff_data_cache_set": false
+    },
+    "target_filenames": [
+      "file_1.dat",
+      "file_2.dat",
+      "ofdm_valset_4_8_sdr.pth",
+      "qpsklink.mat",
+      "source_qpsk.dat"
+    ],
+    "target_extensions": [
+      ".iq",
+      ".mat"
+    ],
+    "n_logical_roots_scanned": 14,
+    "total_raw_sdr_hits": 0,
+    "raw_sdr_files_present_locally": false,
+    "full_30file_archive_ready": false,
+    "logical_root_scans": [
+      {
+        "logical_root": "repo_root",
+        "exists": true,
+        "max_depth": 4,
+        "match_count": 0,
+        "truncated": false,
+        "matches": []
+      },
+      {
+        "logical_root": "repo_data_cache",
+        "exists": false,
+        "max_depth": 4,
+        "match_count": 0,
+        "matches": []
+      },
+      {
+        "logical_root": "repo_research_data_cache",
+        "exists": false,
+        "max_depth": 4,
+        "match_count": 0,
+        "matches": []
+      },
+      {
+        "logical_root": "sibling_scratch",
+        "exists": true,
+        "max_depth": 3,
+        "match_count": 0,
+        "truncated": false,
+        "matches": []
+      },
+      {
+        "logical_root": "user_downloads",
+        "exists": true,
+        "max_depth": 3,
+        "match_count": 0,
+        "truncated": false,
+        "matches": []
+      },
+      {
+        "logical_root": "user_documents",
+        "exists": true,
+        "max_depth": 3,
+        "match_count": 0,
+        "truncated": false,
+        "matches": []
+      },
+      {
+        "logical_root": "home_data_cache",
+        "exists": false,
+        "max_depth": 3,
+        "match_count": 0,
+        "matches": []
+      },
+      {
+        "logical_root": "home_emff_data_cache",
+        "exists": false,
+        "max_depth": 3,
+        "match_count": 0,
+        "matches": []
+      },
+      {
+        "logical_root": "home_sdr_cache",
+        "exists": false,
+        "max_depth": 3,
+        "match_count": 0,
+        "matches": []
+      },
+      {
+        "logical_root": "home_rf_cache",
+        "exists": false,
+        "max_depth": 3,
+        "match_count": 0,
+        "matches": []
+      },
+      {
+        "logical_root": "fs_root_0_data_cache",
+        "exists": false,
+        "max_depth": 3,
+        "match_count": 0,
+        "matches": []
+      },
+      {
+        "logical_root": "fs_root_1_emff_data_cache",
+        "exists": false,
+        "max_depth": 3,
+        "match_count": 0,
+        "matches": []
+      },
+      {
+        "logical_root": "fs_root_2_sdr_cache",
+        "exists": false,
+        "max_depth": 3,
+        "match_count": 0,
+        "matches": []
+      },
+      {
+        "logical_root": "fs_root_3_rf_cache",
+        "exists": false,
+        "max_depth": 3,
+        "match_count": 0,
+        "matches": []
+      }
+    ],
+    "privacy_note": "Host paths, drive letters, and usernames are intentionally omitted."
+  },
+  "sibling_package_sha256_integrity": {
+    "stage21_realrf_archive": {
+      "package": "research/stage21_realrf_archive",
+      "manifest_present": true,
+      "require_raw_lf": false,
+      "no_bom": true,
+      "pure_lf_raw": false,
+      "checkout_crlf_file_count": 9,
+      "posix_sorted": false,
+      "expected_count": 9,
+      "raw_match_count": 0,
+      "lf_normalized_match_count": 9,
+      "verified_count": 9,
+      "mismatches": [],
+      "all_digests_verified": true,
+      "all_verified": false
+    },
+    "stage21_realrf_v2": {
+      "package": "research/stage21_realrf_v2",
+      "manifest_present": true,
+      "require_raw_lf": false,
+      "no_bom": true,
+      "pure_lf_raw": false,
+      "checkout_crlf_file_count": 7,
+      "posix_sorted": true,
+      "expected_count": 7,
+      "raw_match_count": 0,
+      "lf_normalized_match_count": 7,
+      "verified_count": 7,
+      "mismatches": [],
+      "all_digests_verified": true,
+      "all_verified": true
+    }
+  },
+  "required_files_manifest": {
+    "manifest_ref": "research/stage9a/inputs.json",
+    "anchors_ref": "research/stage9a/routing_anchors.json",
+    "sources": {
+      "pluto": "https://doi.org/10.17632/k72b4pnc5g.1",
+      "cttc": "https://doi.org/10.5281/zenodo.4895133",
+      "ofdm": "https://github.com/rikluost/sdr_ofdm_dataset_v1/tree/6f9821d6390d212884fea3d6621267ebe70c7246"
+    },
+    "total_required_files": 30,
+    "total_required_bytes": 4019724575,
+    "counts_by_role": {
+      "cttc_capture_config": 9,
+      "cttc_iq_file1_pre_rrc": 9,
+      "cttc_iq_file2_post_rrc": 9,
+      "cttc_source_bits": 1,
+      "ofdm_excluded_from_qpsk": 1,
+      "pluto_qpsk_mat": 1
+    },
+    "expected_complex_entries": {
+      "pluto_complex128_entries": 53645760,
+      "cttc_file1_complex64_entries": 198017172,
+      "cttc_file2_complex64_entries": 198017172,
+      "cttc_total_complex64_entries": 396034344,
+      "combined_total_complex_entries": 449680104
+    },
+    "files": [
+      {
+        "relative_path": "cttc/work/data/f2450_snr0_QPSK/config.txt",
+        "bytes": 287,
+        "sha256": "111e8a12b35d5529e8e49c781de80d2ad05172e73ef2e65f747229ad0f63bf07",
+        "role": "cttc_capture_config",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f2450_snr0_QPSK/file_1.dat",
+        "bytes": 176015264,
+        "sha256": "14cdb93e54351c5d9b2ac254a4f670863dd4a83bfa7ed48695186d64bf2460d2",
+        "role": "cttc_iq_file1_pre_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f2450_snr0_QPSK/file_2.dat",
+        "bytes": 176015264,
+        "sha256": "7c390cdf2a55f800c2a1ad46e0cdf732630cc9cc3a48ab763d6f39184c3ff615",
+        "role": "cttc_iq_file2_post_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133",
+        "bit_alignment": 0
+      },
+      {
+        "relative_path": "cttc/work/data/f2450_snr10_QPSK/config.txt",
+        "bytes": 287,
+        "sha256": "b9dde9083a6b228929913b577f2bfc2e2e9e50a61638a0dbe68bc7fccf6cd221",
+        "role": "cttc_capture_config",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f2450_snr10_QPSK/file_1.dat",
+        "bytes": 176015264,
+        "sha256": "3d56b0f14b97755ecdfae2011f011165a6837c2caa363a9cbfaedc0dfcd53d0c",
+        "role": "cttc_iq_file1_pre_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f2450_snr10_QPSK/file_2.dat",
+        "bytes": 176015264,
+        "sha256": "b91aba4447771e7dfd149515067ee64e1303ae44c6669d65504f17899070f331",
+        "role": "cttc_iq_file2_post_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133",
+        "bit_alignment": 0
+      },
+      {
+        "relative_path": "cttc/work/data/f2450_snr20_QPSK/config.txt",
+        "bytes": 287,
+        "sha256": "7e9e6ff2af0f10f2cf0a47679394a6443a1fb8051c6e0c61acacd29c55a5389e",
+        "role": "cttc_capture_config",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f2450_snr20_QPSK/file_1.dat",
+        "bytes": 176015264,
+        "sha256": "c6596f98fd9705c475b8b07340facb6ad7dbc4906e6f196ac2f207a275544ab1",
+        "role": "cttc_iq_file1_pre_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f2450_snr20_QPSK/file_2.dat",
+        "bytes": 176015264,
+        "sha256": "20c521344958acda0cd30dcd0449a41ab16d472e6942bee0d5e539c788c7a4db",
+        "role": "cttc_iq_file2_post_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133",
+        "bit_alignment": 0
+      },
+      {
+        "relative_path": "cttc/work/data/f433_snr0_QPSK/config.txt",
+        "bytes": 285,
+        "sha256": "8f9b54ba0153ae3f9e53a6ba6e231708934c7a1b42957120ee122ebe5ec9aeca",
+        "role": "cttc_capture_config",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f433_snr0_QPSK/file_1.dat",
+        "bytes": 176015264,
+        "sha256": "84f47c34c7daac92412742af7133ac984b2e713408b8b6e57665708c07a64e43",
+        "role": "cttc_iq_file1_pre_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f433_snr0_QPSK/file_2.dat",
+        "bytes": 176015264,
+        "sha256": "98d19a36fbc990d9fd7214eb7855482703f76650b5fca7ef1d513730e9541d54",
+        "role": "cttc_iq_file2_post_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133",
+        "bit_alignment": 1
+      },
+      {
+        "relative_path": "cttc/work/data/f433_snr10_QPSK/config.txt",
+        "bytes": 285,
+        "sha256": "a68edb1cd13814063a1c2036722cc57209f60868a4517dfe884eefd31cf51c42",
+        "role": "cttc_capture_config",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f433_snr10_QPSK/file_1.dat",
+        "bytes": 176015264,
+        "sha256": "d635beed43c87efd7cbf6988157296d8259c556c34c6c3594d345eec539bf085",
+        "role": "cttc_iq_file1_pre_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f433_snr10_QPSK/file_2.dat",
+        "bytes": 176015264,
+        "sha256": "103d64391bd4dd85ac249bc6f75a5503c92a365e99e7d43bbe4a7d8774786b00",
+        "role": "cttc_iq_file2_post_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133",
+        "bit_alignment": 0
+      },
+      {
+        "relative_path": "cttc/work/data/f433_snr20_QPSK/config.txt",
+        "bytes": 285,
+        "sha256": "8c9a105246bcb27949fd1717029edaa1079264868316248fbab8825fa1087ab2",
+        "role": "cttc_capture_config",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f433_snr20_QPSK/file_1.dat",
+        "bytes": 176015264,
+        "sha256": "058e3fa662941648faac9512e2b0695a81fd5d9cdcab62bfb6c245d394c4a01c",
+        "role": "cttc_iq_file1_pre_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f433_snr20_QPSK/file_2.dat",
+        "bytes": 176015264,
+        "sha256": "379753c9b2f1d151d3228b7d8661a9d79e2ac182116ceb22f5b26275483b3e17",
+        "role": "cttc_iq_file2_post_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133",
+        "bit_alignment": 1
+      },
+      {
+        "relative_path": "cttc/work/data/f708_snr0_QPSK/config.txt",
+        "bytes": 285,
+        "sha256": "4312bb95378d0d9c4fe67f57267a256de9834459a59e6d636e58edcd8ab52a6d",
+        "role": "cttc_capture_config",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f708_snr0_QPSK/file_1.dat",
+        "bytes": 176015264,
+        "sha256": "6f67ca836a315aafa5e00328a54fae5a0e350dac96d4e9070012205fb24062dd",
+        "role": "cttc_iq_file1_pre_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f708_snr0_QPSK/file_2.dat",
+        "bytes": 176015264,
+        "sha256": "1b7815e226e3ececc50f9a9027a5e15f3fbd09514bb86889b912ba51596c4b85",
+        "role": "cttc_iq_file2_post_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133",
+        "bit_alignment": 0
+      },
+      {
+        "relative_path": "cttc/work/data/f708_snr10_QPSK/config.txt",
+        "bytes": 285,
+        "sha256": "e9133b9cf31bcee6c36eb5f10e4da78cf60129f2fce22de1f0d9e4cd3917b0c3",
+        "role": "cttc_capture_config",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f708_snr10_QPSK/file_1.dat",
+        "bytes": 176015264,
+        "sha256": "962c8e5a41d8d4b6827dc8c6ef09bb7a931d1ae4c19c89203794bf1b482cb21e",
+        "role": "cttc_iq_file1_pre_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f708_snr10_QPSK/file_2.dat",
+        "bytes": 176015264,
+        "sha256": "6a7cd6c531d9125a2baa66c391de06d83d1079deebb4cf240a6bf2755051c1d9",
+        "role": "cttc_iq_file2_post_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133",
+        "bit_alignment": 0
+      },
+      {
+        "relative_path": "cttc/work/data/f708_snr20_QPSK/config.txt",
+        "bytes": 285,
+        "sha256": "a4569e6bce65a47dc227470f36b7d1607db32a1049011bda3440d296cc1b21e5",
+        "role": "cttc_capture_config",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f708_snr20_QPSK/file_1.dat",
+        "bytes": 176015264,
+        "sha256": "1f2b2b22c2345df8b2e67f0a7a44e525a65615723cf878eb63f231dc302e2436",
+        "role": "cttc_iq_file1_pre_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "cttc/work/data/f708_snr20_QPSK/file_2.dat",
+        "bytes": 176015264,
+        "sha256": "8d05494ec48bae4456f4f96cbfb3a648fc81c9bf161388432e82d05f89b8a361",
+        "role": "cttc_iq_file2_post_rrc",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133",
+        "bit_alignment": 0
+      },
+      {
+        "relative_path": "cttc/work/sources/source_QPSK.dat",
+        "bytes": 1000000,
+        "sha256": "6dc9635b72b34f2d792f7ec6522a0450181397fb616262b629ee593e35f3f1cb",
+        "role": "cttc_source_bits",
+        "source_ref": "https://doi.org/10.5281/zenodo.4895133"
+      },
+      {
+        "relative_path": "ofdm/ofdm_valset_4_8_sdr.pth",
+        "bytes": 27684430,
+        "sha256": "e760079a888f37d8c33b21f327646930b4f2cb4511e8a309bcde22c6b1332058",
+        "role": "ofdm_excluded_from_qpsk",
+        "source_ref": "https://github.com/rikluost/sdr_ofdm_dataset_v1/tree/6f9821d6390d212884fea3d6621267ebe70c7246"
+      },
+      {
+        "relative_path": "pluto/QPSKlink.mat",
+        "bytes": 822762822,
+        "sha256": "c029532908f9702fea4be3ce37d0e1de9138019e12dd06e228abb1b83525f2b7",
+        "role": "pluto_qpsk_mat",
+        "source_ref": "https://doi.org/10.17632/k72b4pnc5g.1"
+      }
+    ]
+  },
+  "stage21_o_forensic_audit": {
+    "n_checks": 26,
+    "n_passed": 26,
+    "n_failed": 0,
+    "all_passed": true,
+    "failed_names": [],
+    "checks": [
+      {
+        "name": "top_level_provenance_flags",
+        "passed": true
+      },
+      {
+        "name": "part1_manifest_30of30_exact_match",
+        "passed": true,
+        "detail": {
+          "n_files": 30
+        }
+      },
+      {
+        "name": "part1_total_verified_bytes_exact",
+        "passed": true,
+        "detail": {
+          "inputs_sum_bytes": 4019724575,
+          "json_total_verified_bytes": 4019724575
+        }
+      },
+      {
+        "name": "part1_routing_anchors_9of9_sha256_match",
+        "passed": true
+      },
+      {
+        "name": "part1_complex_entry_counts_exact",
+        "passed": true
+      },
+      {
+        "name": "part1_fixtures_and_zero_ofdm_contamination",
+        "passed": true
+      },
+      {
+        "name": "part1_cttc_odd_alignment_captures",
+        "passed": true,
+        "detail": {
+          "odd_alignment_captures": [
+            "f433_snr0_QPSK",
+            "f433_snr20_QPSK"
+          ]
+        }
+      },
+      {
+        "name": "part2a_m2_reproduction_consistency",
+        "passed": true
+      },
+      {
+        "name": "part2b_cttc_9fold_cyclic_loco_schedule",
+        "passed": true
+      },
+      {
+        "name": "part2b_cttc_r_equals_r_mag_exact",
+        "passed": true,
+        "detail": {
+          "ser05_pairs": 1033595,
+          "ser05_discordant": 0.0,
+          "ser05_auroc_diff": 0.0,
+          "fer_pairs": 1126163,
+          "fer_discordant_approx": 2.999999999972374,
+          "fer_auroc_diff": 2.6639127728156353e-06,
+          "ece_equal": 0.017781205412856996,
+          "brier_equal": 0.015908678151473055,
+          "all_3_freqs_equal": true,
+          "all_9_folds_equal": true
+        }
+      },
+      {
+        "name": "part2b_cttc_r_phi_bin0_ece_trap",
+        "passed": true,
+        "detail": {
+          "f433_snr0_r_phi_ece": 0.8272838011538577,
+          "pooled_r_phi_ece": 0.23861272874519754,
+          "pooled_b4_r_phi_ece": 0.024604940096158136,
+          "sec83_bin0": [
+            0.0,
+            0.05
+          ]
+        }
+      },
+      {
+        "name": "part2b_cttc_coverage_and_f708_snr0_fail_closed",
+        "passed": true
+      },
+      {
+        "name": "part2b_cttc_matched_k_saturation_reconciled",
+        "passed": true,
+        "detail": {
+          "k_billed": 1416,
+          "n_total": 2124,
+          "n_full_236": 6,
+          "n_zero_0": 3,
+          "trigger_rate": 0.6666666666666666
+        }
+      },
+      {
+        "name": "part2c_pluto_natural_unmodified",
+        "passed": true
+      },
+      {
+        "name": "part2c_pluto_r_vs_r_mag_discordant_pairs",
+        "passed": true,
+        "detail": {
+          "ser05_pairs": 966959,
+          "ser05_discordant_approx": -3.000000000066311,
+          "ser05_auroc_diff": -3.102510034103112e-06,
+          "fer_pairs": 762671,
+          "fer_discordant_approx": 3.9999999999884785,
+          "fer_auroc_diff": 5.244725445163745e-06
+        }
+      },
+      {
+        "name": "part2c_pluto_dd_evm_brier_tradeoff",
+        "passed": true,
+        "detail": {
+          "r_brier_ser05": 0.08713489154780546,
+          "dd_evm_brier_ser05": 0.06909306118692911,
+          "dd_evm_brier_reduction_pct": -20.705632428517948,
+          "r_brier_relative_increase_vs_dd_evm_pct": 26.112362154666652
+        }
+      },
+      {
+        "name": "part2c_pluto_wilson_fer_tradeoff_and_truncation",
+        "passed": true,
+        "detail": {
+          "ser_delta_pp": -1.5023834826899507,
+          "fer_delta_pp": 3.022556678921573,
+          "y05_delta_pp": 3.363683363970593,
+          "serialized_batches": 10,
+          "omitted_batches": 92,
+          "wor_draws_serialized": false
+        }
+      },
+      {
+        "name": "part2d_two_level_antishortcut_audit",
+        "passed": true,
+        "detail": {
+          "pluto_l2_ser05_zero_phase_auroc": 0.4650104089211642,
+          "pluto_l2_fer_zero_phase_auroc": 0.46564180360863333,
+          "pluto_phase_pure_missing_in_stage21_o": true
+        }
+      },
+      {
+        "name": "part2d_digital_c4_twins_and_5page_stars",
+        "passed": true
+      },
+      {
+        "name": "part3_r22_operating_points_identities",
+        "passed": true
+      },
+      {
+        "name": "part3_r26_bh_and_frechet_certificates",
+        "passed": true,
+        "detail": {
+          "note_alpha_1_600_d0p50_ceil_margin": -0.004785173548953026
+        }
+      },
+      {
+        "name": "part3_r27_exact_counterexample_and_common_fault",
+        "passed": true
+      },
+      {
+        "name": "part3_real_usrp_r27_r26_and_r22_reversal",
+        "passed": true,
+        "detail": {
+          "world_H_d_hat": 0.6386186632792258,
+          "world_H_B": -0.0025944456018518513,
+          "weak_signal_status": "MODEL_UNKNOWN",
+          "f433_snr0_d0_late_minus_early_pp": 4.478236607142856,
+          "frechet_caps_satisfied": "9/9"
+        }
+      },
+      {
+        "name": "source_audit_l996_l1014_l1018_confirmed",
+        "passed": true,
+        "detail": {
+          "source_ref": "research/stage21_realrf_archive/lv5_identifiability_and_frechet.py",
+          "ram_flip_y_new_neg_lines": [
+            996
+          ],
+          "early_3loop_mean_preseal_lines": [
+            1014
+          ],
+          "late_1loop_read_lines": [
+            1018
+          ],
+          "early_loop_iter_lines": [
+            1004
+          ],
+          "l996_confirmed": true,
+          "l1014_confirmed": true,
+          "l1018_confirmed": true,
+          "legacy_early_loops": 3,
+          "legacy_late_loops": 1,
+          "legacy_snr_advantage_db": 4.771212547196624,
+          "all_source_confounds_confirmed": true
+        }
+      },
+      {
+        "name": "pb_v2_honest_disclosures_exact_match_archive_json",
+        "passed": true,
+        "detail": {
+          "primary_metrics_exact_tol": 1e-12,
+          "derived_pct_literal_tol": 1e-05,
+          "pb_v2_dd_evm_reduction_pct_literal_minus_exact": 2.322496584383771e-06,
+          "pb_v2_r_increase_pct_literal_minus_exact": -7.658728051751496e-08,
+          "note": "Minor 7th-digit rounding delta recorded read-only; stage21_realrf_v2 left untouched."
+        }
+      },
+      {
+        "name": "pb_v2_replay_six_fix_api_contracts",
+        "passed": true
+      }
+    ],
+    "key_forensic_findings": {
+      "cttc_r_minus_r_mag_ser05": 0.0,
+      "cttc_discordant_ser05": "0/1033595",
+      "cttc_discordant_fer": "+3/1126163",
+      "pluto_discordant_ser05": "-3/966959",
+      "pluto_discordant_fer": "+4/762671",
+      "pluto_dd_evm_brier_reduction_pct": -20.705632428517948,
+      "pluto_r_brier_increase_vs_dd_evm_pct": 26.112362154666652,
+      "pb_v2_dd_evm_reduction_pct_literal_minus_exact": 2.322496584383771e-06,
+      "pb_v2_r_increase_pct_literal_minus_exact": -7.658728051751496e-08,
+      "pluto_wilson_replay_ser_delta_pp": -1.5023834826899507,
+      "pluto_wilson_replay_fer_delta_pp": 3.022556678921573,
+      "pluto_wilson_replay_y05_delta_pp": 3.363683363970593,
+      "cttc_f433_snr0_r_phi_ece_fixed_sec83": 0.8272838011538577,
+      "cttc_pooled_r_phi_ece_fixed_sec83": 0.23861272874519754,
+      "cttc_pooled_b4_r_phi_ece_fixed_sec83": 0.024604940096158136,
+      "l1014_legacy_early_snr_advantage_db": 4.771212547196624,
+      "l1014_f433_snr0_d0_gap_pp": 4.478236607142856,
+      "l996_ram_negate_confirmed": true,
+      "pluto_archive_batches_omitted": 92,
+      "pluto_archive_wor_draws_serialized": false,
+      "pluto_archive_phase_pure_l2_present": false,
+      "archive_readme_byte_count_typo_present": true,
+      "archive_readme_byte_count_typo_delta": 225
+    }
+  },
+  "pb_v2_synthetic_parity_verification": {
+    "n_checks": 8,
+    "n_passed": 8,
+    "n_failed": 0,
+    "all_passed": true,
+    "failed_names": [],
+    "checks": [
+      {
+        "name": "v2_artifact_honest_synthetic_stamps",
+        "passed": true
+      },
+      {
+        "name": "v2_fix_a_loop_matched_1loop_vs_legacy_3loop",
+        "passed": true
+      },
+      {
+        "name": "v2_fix_b_pluto_l2_phase_pure_pass",
+        "passed": true
+      },
+      {
+        "name": "v2_fix_c_102_batches_1024_wor_wilcoxon",
+        "passed": true
+      },
+      {
+        "name": "v2_fix_d_9x2_estimator_binning_matrix",
+        "passed": true
+      },
+      {
+        "name": "v2_fix_e_nested_5fold_pareto_voi",
+        "passed": true
+      },
+      {
+        "name": "v2_lv5_ang_v1_all_checks_passed",
+        "passed": true
+      },
+      {
+        "name": "v2_live_synthetic_parity_bit_exact_fix_a",
+        "passed": true
+      }
+    ],
+    "label": "SYNTHETIC_PARITY_CHECK_ONLY_ZERO_FABRICATED_RF_DATA",
+    "REAL_RF_VERIFIED": false,
+    "v2_artifact_checkout_eol": "crlf_from_gitattributes",
+    "live_fast_parity_check": {
+      "executed": true,
+      "elapsed_sec": 17.264722699997947,
+      "n_test_batches_synth": 15,
+      "n_wor_draws": 128,
+      "n_boot": 500,
+      "real_rf_verified": false,
+      "fix_a_bit_exact_match_committed": true,
+      "fix_b_phase_pure_pass": true,
+      "fix_e_claim_status": "SER_AND_FER_VERIFIED",
+      "live_parity_passed": true
+    }
+  }
+}

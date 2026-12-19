@@ -1,0 +1,43 @@
+"""Stage 21 Live Local Real-RF PB-v2 Data Discovery & Forensic Audit Package.
+
+Read-only forensic verification layer under research/stage21_realrf_live_audit/.
+Leaves research/stage21_realrf_archive/, research/stage21_realrf_v2/, and
+research/stage9a/ completely untouched.
+
+Locked provenance & honesty constants:
+  - PROVENANCE = "HISTORICAL_OFFLINE_ARCHIVE"
+  - CACHE_ABSENT_STATUS = "CACHE_ABSENT_ARCHIVE_FORENSICS_ONLY"
+  - LIVE_REPLAY_STATUS = "LIVE_PB_V2_REPLAY_VERIFIED"
+  - FRESH_SHIELDED_OTA_8_4_8_PENDING = True
+  - ZERO_FABRICATED_JOULES = True
+  - ZERO_FABRICATED_RF_DATA = True
+"""
+from __future__ import annotations
+
+SPEC_ID: str = "EMFF-S22-Q26-REALRF-LIVE-AUDIT-v1"
+LEGACY_SPEC_ID: str = "EMFF-S20-21-A63-v1"
+PB_V2_SPEC_ID: str = "EMFF-S22-PBV2-LV5ANG-v1"
+PROVENANCE: str = "HISTORICAL_OFFLINE_ARCHIVE"
+EVAL_MODE: str = "ARCHIVE_FORENSIC_AUDIT"
+CACHE_ABSENT_STATUS: str = "CACHE_ABSENT_ARCHIVE_FORENSICS_ONLY"
+LIVE_REPLAY_STATUS: str = "LIVE_PB_V2_REPLAY_VERIFIED"
+FRESH_BENCH_STATUS: str = "FRESH_SHIELDED_OTA_8_4_8_PENDING"
+FRESH_SHIELDED_OTA_8_4_8_PENDING: bool = True
+STAGE21_GATE_STATUS: str = "BLOCKED_NOT_AUTHORIZED_FOR_FRESH_OTA_CLAIMS"
+ZERO_FABRICATED_JOULES: bool = True
+ZERO_FABRICATED_RF_DATA: bool = True
+
+__all__ = [
+    "CACHE_ABSENT_STATUS",
+    "EVAL_MODE",
+    "FRESH_BENCH_STATUS",
+    "FRESH_SHIELDED_OTA_8_4_8_PENDING",
+    "LEGACY_SPEC_ID",
+    "LIVE_REPLAY_STATUS",
+    "PB_V2_SPEC_ID",
+    "PROVENANCE",
+    "SPEC_ID",
+    "STAGE21_GATE_STATUS",
+    "ZERO_FABRICATED_JOULES",
+    "ZERO_FABRICATED_RF_DATA",
+]
