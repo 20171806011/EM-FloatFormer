@@ -15,12 +15,19 @@ binding four merged Stage 22 modules:
     cross-term benchmark, 6-criterion batch-vs-serial gradient parity certifier,
     per-flow clip-order / WSD / rsLoRA diagnostics).
 
-Hard epistemic guardrails (Dot2API #58 & Round-3 Council Rulings):
-  - Track 1C (`Q6`) CANNOT preempt Track 1B-T (`Q5`).
+Hard epistemic guardrails (Dot2API #58, Dot2API #59 & Round-3 Council Rulings):
+  - Track 1C (`Q6`) CANNOT preempt Track 1B-T (`Q5`), CANNOT run live without a
+    verified post-Q5 / Checkpoint E1 authorization receipt (`e1_authorized==True`,
+    `is_mock==False`, `confirm32==SPENT`, `blind64==SEALED_UNTOUCHED`), and CANNOT
+    piggyback inside a `Q0-Q5` session (Dot #59 Choice A).
   - Exploratory `dev` screening runs strictly on `atomic_dev32` (never touches
     `stage22_r2_atomic_confirm128`).
   - Confirmation on `stage22_r2_atomic_confirm128` is strictly ONE-SHOT via an
-    exclusive-create atomic lock ledger; `stage22_atomic_confirm32 = SPENT`.
+    exclusive-create atomic lock ledger (checking both `confirm128_oneshot_lock.json`
+    and `confirm128_lock.json`) and verifies all dev invariants before invoking the
+    `confirm128` evaluator; `stage22_atomic_confirm32 = SPENT`.
+  - Wires F1 certified BnB global supremum (`certified_global_supremum==True`) and
+    root-ID-deduplicated `evaluate_independent_control_events` into the gate.
   - `K=16` split-locked balanced derangements NEVER inflate `n=128` to `2048`.
   - `blind64` remains `SEALED_UNTOUCHED`; zero Colab/GPU/network or Lean calls.
 """
@@ -65,11 +72,23 @@ DISQUALIFIED_1BT_CODECS: frozenset[str] = frozenset({
 })
 SEALED_BLIND_MARKERS: tuple[str, ...] = ("blind64", "stage22_blind64", "stage22_blind128_v2")
 EXPECTED_1BT_SCHEMA: str = "stage22_1bt_frozen_host_eval_v2"
+EXPECTED_E1_AUTH_SCHEMA: str = "stage22_e1_post_q5_q6_authorization_v1"
+EXPECTED_LIVE_PARITY_SCHEMA: str = "stage22_live_host_6criterion_parity_v1"
+POST_E1_Q6_SESSION_SCOPE: str = "POST_E1_Q6_STANDALONE"
+FORBIDDEN_Q0_Q5_SESSION_SCOPES: frozenset[str] = frozenset({
+    "Q0-Q5",
+    "Q0_Q5",
+    "Q0_TO_Q5",
+    "COMBINED_Q0_Q6",
+    "WAVE_B_Q0_Q5",
+})
+CONFIRM128_LOCK_ALIAS_FILENAME: str = "confirm128_lock.json"
 ONE_SHOT_LOCK_FILENAME: str = "confirm128_oneshot_lock.json"
 FROZEN_DEV_SELECTION_FILENAME: str = "frozen_dev_selection.json"
 
 __all__ = [
     "CONDITIONAL_HERM16_ARM",
+    "CONFIRM128_LOCK_ALIAS_FILENAME",
     "CONFIRM_ALIAS_EQ_MIN",
     "CONFIRM_JUMP_LOC_MIN_PASS_32",
     "CONFIRM_M2_MINUS_M6_LOGIT_MIN",
@@ -82,6 +101,9 @@ __all__ = [
     "DEV_SCREENING_ARMS",
     "DISQUALIFIED_1BT_CODECS",
     "EXPECTED_1BT_SCHEMA",
+    "EXPECTED_E1_AUTH_SCHEMA",
+    "EXPECTED_LIVE_PARITY_SCHEMA",
+    "FORBIDDEN_Q0_Q5_SESSION_SCOPES",
     "FROZEN_DEV_SELECTION_FILENAME",
     "GLUE_DOMAIN_PREFIX",
     "GLUE_SPEC_ID",
@@ -93,5 +115,6 @@ __all__ = [
     "HERM16_TRIGGER_STALL_PHASE_IM_DELTA",
     "HERM16_TRIGGER_STALL_SIGN_DELTA",
     "ONE_SHOT_LOCK_FILENAME",
+    "POST_E1_Q6_SESSION_SCOPE",
     "SEALED_BLIND_MARKERS",
 ]

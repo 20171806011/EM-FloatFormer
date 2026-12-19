@@ -6,25 +6,34 @@ Directly orchestrates all four merged Stage 22 packages:
   - `research.stage22_stats_v2`
   - `research.stage22_parity_strict`
 
-Enforces Dot2API #58 & Round-3 Council guardrails strictly fail-closed:
-  1. Hard `1B-T` receipt pre-condition (`PreemptionGuardError`): Wave-B `Q6`
-     (`1C-Conjugation`) CANNOT preempt `Q5` (`1B-T`), rejects `alpha63` hosts,
-     rejects mock receipts in live mode, rejects halted/incomplete Wave-B state,
-     and refuses `blind64` paths and `SPENT` `stage22_atomic_confirm32`.
+Enforces Dot2API #58, Dot2API #59 & Round-3 Council guardrails strictly fail-closed:
+  1. Hard `1B-T` + Checkpoint E1 post-Q5 receipt chain (`PreemptionGuardError`,
+     `E1AuthorizationError`, `SessionIsolationError`, `RequestedSplitForbiddenError`):
+     Wave-B `Q6` (`1C-Conjugation`) CANNOT preempt `Q5` (`1B-T`), CANNOT run live
+     without an explicit verified E1 authorization receipt (`e1_authorized == True`,
+     `is_mock == False`, `confirm32 == SPENT`, `blind64 == SEALED_UNTOUCHED`),
+     CANNOT piggyback inside a `Q0-Q5` session (Dot #59 Choice A), rejects
+     `alpha63` hosts, rejects mock receipts in live mode, rejects halted/incomplete
+     Wave-B state, refuses `blind64`/`blind128_v2` paths, and refuses `confirm32`.
   2. Strict separation of exploratory `dev` screening (`C-QGate-Bal`, `M2-act`,
      `M6-act r=30`, `C6-160-decoupled`, `C3-WSD-1024-WD`) on disjoint
      `stage22_r2_atomic_dev32` from ONE-SHOT frozen confirmation on
-     `stage22_r2_atomic_confirm128` (`Confirm128OneShotLedger` using exclusive
-     create semantics; second rounds / retries raise `Confirm128AlreadySpentError`).
-  3. Matched-exit-dtype SwiGLU parity (`Q14`) + strict batch-vs-serial gradient
-     parity & per-flow clip-order/WSD/rsLoRA diagnostics + `L4` backend locking.
+     `stage22_r2_atomic_confirm128` (`Confirm128OneShotLedger` checking both
+     `confirm128_oneshot_lock.json` and `confirm128_lock.json` with exclusive
+     create semantics; second rounds / retries or failing dev invariants raise
+     BEFORE invoking the `confirm128` evaluator).
+  3. Matched-exit-dtype SwiGLU parity (`Q14`) + strict live-vs-synthetic parity
+     scope tracking + per-flow clip-order/WSD/rsLoRA diagnostics + `L4` backend
+     locking (Dot #59 Blocker #1).
   4. Mandatory `I1-I6` anti-cheat audits (including `I6` anti-`F_evil` sweep).
   5. Split-locked `K=16` stratified `net=0` + `mod 2`-balanced derangements
-     verified cross-arm (`n_eff == n_roots`; NEVER inflating `n=128` to `2048`).
-  6. `Re`-signed `Im`-blind PGF null (with independent-calibration status guard)
-     + reproducible PCG64 Monte Carlo power (`Q12`), Tango & unconditional
-     non-zero margin inference, Holm-Bonferroni step-down, and Clopper-Pearson
-     zero-event bounds.
+     verified cross-arm (`n_eff == n_roots == 128` live; NEVER `128 * 16 = 2048`).
+  6. `Re`-signed `Im`-blind PGF null (with independent-calibration status guard),
+     F1 certified BnB global supremum (`exact_unconditional_paired_diff_test`
+     with `certified_global_supremum == True`), root-ID-deduplicated negative
+     control event accounting (`evaluate_independent_control_events`),
+     reproducible PCG64 Monte Carlo power (`Q12`), Tango inference, Holm/Bonferroni
+     step-down, and Clopper-Pearson bounds.
   7. Conditional `C-Herm16` knock-in (`B-Cont-Fixed-Herm16`) executed strictly
      on a disjoint diagnostic split (`stage22_r2_herm16_diag`) when `M2-act`
      stalls (or when explicitly requested as a diagnostic upper bound).
@@ -153,10 +162,12 @@ from research.stage22_stats_v2.multiseed_and_power_sim import (
     verify_split_locked_shuffle_plan,
 )
 from research.stage22_stats_v2.paired_nonzero_inference import (
+    CERTIFIED_BOUND_METHOD,
     assert_finite_json_obj,
     clopper_pearson_bounds,
     evaluate_bonferroni,
     evaluate_holm_stepdown,
+    evaluate_independent_control_events,
     exact_unconditional_paired_diff_test,
     shifted_sign_flip_permutation_test_and_ci,
     studentized_cluster_bootstrap_ci,
@@ -180,6 +191,7 @@ from research.stage22_parity_strict.swiglu_dtype_exit_bench import (
 
 from . import (
     CONDITIONAL_HERM16_ARM,
+    CONFIRM128_LOCK_ALIAS_FILENAME,
     CONFIRM_ALIAS_EQ_MIN,
     CONFIRM_JUMP_LOC_MIN_PASS_32,
     CONFIRM_M2_MINUS_M6_LOGIT_MIN,
@@ -192,6 +204,9 @@ from . import (
     DEV_SCREENING_ARMS,
     DISQUALIFIED_1BT_CODECS,
     EXPECTED_1BT_SCHEMA,
+    EXPECTED_E1_AUTH_SCHEMA,
+    EXPECTED_LIVE_PARITY_SCHEMA,
+    FORBIDDEN_Q0_Q5_SESSION_SCOPES,
     FROZEN_DEV_SELECTION_FILENAME,
     GLUE_DOMAIN_PREFIX,
     GLUE_SPEC_ID,
@@ -203,6 +218,7 @@ from . import (
     HERM16_TRIGGER_STALL_PHASE_IM_DELTA,
     HERM16_TRIGGER_STALL_SIGN_DELTA,
     ONE_SHOT_LOCK_FILENAME,
+    POST_E1_Q6_SESSION_SCOPE,
     SEALED_BLIND_MARKERS,
 )
 
@@ -232,6 +248,26 @@ class AntiCheatVetoError(RuntimeError):
 
 class SealedBlindAccessError(RuntimeError):
     """Raised if any input/output path references sealed `blind64` / `blind128_v2`."""
+
+
+class E1AuthorizationError(PreemptionGuardError):
+    """Raised when live `Q6` lacks a verified post-Q5 / Checkpoint E1 authorization receipt."""
+
+
+class SessionIsolationError(PreemptionGuardError):
+    """Raised when `Q6` attempts to piggyback inside a `Q0-Q5` session (Dot #59 Choice A)."""
+
+
+class DevInvariantGateError(AntiCheatVetoError):
+    """Raised when any dev invariant fails before invoking the one-shot `confirm128` evaluator."""
+
+
+class RequestedSplitForbiddenError(SpentSplitError):
+    """Raised when `confirm32` or any non-`confirm128` split is requested for `Q6` confirmation."""
+
+
+class StatisticalCertificationError(RuntimeError):
+    """Raised when BnB global supremum certification or independent-control accounting fails."""
 
 
 # ---------------------------------------------------------------------------
@@ -279,12 +315,194 @@ def read_finite_json(path: Path) -> tuple[dict[str, Any], str]:
 
 def assert_not_blind64_path(path: Path | str) -> None:
     """Refuse any path touching sealed `blind64` / `blind128_v2` splits."""
-    s = str(path).lower().replace("\\", "/")
+    s = str(path).lower().replace(chr(92), "/")
     for marker in SEALED_BLIND_MARKERS:
         if marker in s:
             raise SealedBlindAccessError(
                 f"Sealed blind split access is strictly forbidden (matched {marker!r}): {Path(s).name}"
             )
+
+
+def assert_target_split_is_confirm128(split_name: str) -> str:
+    """Fail closed on `confirm32`, `blind64`, `blind128_v2`, or any non-`confirm128` split."""
+    s = str(split_name).strip()
+    assert_not_blind64_path(s)
+    low = s.lower()
+    if "confirm32" in low:
+        raise RequestedSplitForbiddenError(
+            f"Target split {s!r} is permanently SPENT (confirm32 forbidden for Q6 confirmation); "
+            f"only {S22R2_CONFIRM_SPLIT_NAME!r} is allowed."
+        )
+    if s in SPENT_SPLITS and SPENT_SPLITS[s] == "SPENT":
+        raise RequestedSplitForbiddenError(
+            f"Target split {s!r} is permanently marked SPENT; only {S22R2_CONFIRM_SPLIT_NAME!r} is allowed."
+        )
+    if s != S22R2_CONFIRM_SPLIT_NAME:
+        raise RequestedSplitForbiddenError(
+            f"Invalid Q6 confirmation target split {s!r}; strictly expected {S22R2_CONFIRM_SPLIT_NAME!r}."
+        )
+    return s
+
+
+def _is_strict_int(val: Any) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _is_strict_finite_number(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(float(val))
+
+
+def _verify_derangement_manifest_balance(
+    manifest: Mapping[str, Any],
+    *,
+    expected_n_roots: int,
+    expected_k: int = CONFIRM128_K_SHUFFLES,
+    allow_tiny_mock_phase_exact: bool = False,
+) -> dict[str, Any]:
+    """Verify split-locked `K=16` derangements satisfy net=0 and mod-2 balance across every k.
+
+    For all real splits (`expected_n_roots >= 32`, including `dev32` and `confirm128`) and
+    all live invocations (`allow_tiny_mock_phase_exact=False`), all four flags are strictly
+    enforced. Only tiny 16-root CPU mock panels (`phase_total == 4`, where combinatorics
+    can force `2/4` exact phase matches under `mod 2` balance) may exempt the quarter cap
+    while keeping `phase_exact_match_le_quarter_all_k` reported honestly.
+    """
+    if not isinstance(manifest, Mapping):
+        raise DevInvariantGateError("Derangement manifest missing or not a mapping")
+    k_val = manifest.get("k")
+    n_val = manifest.get("n_roots")
+    if not _is_strict_int(k_val) or int(k_val) != int(expected_k):
+        raise DevInvariantGateError(f"Derangement k={k_val!r} != expected {expected_k}")
+    if not _is_strict_int(n_val) or int(n_val) != int(expected_n_roots):
+        raise DevInvariantGateError(f"Derangement n_roots={n_val!r} != expected {expected_n_roots}")
+    tiny_exempt = bool(allow_tiny_mock_phase_exact and int(expected_n_roots) < 32)
+    req_flags = [
+        "axis_no_net_zero_all_k",
+        "jump_clean_net_zero_all_k",
+        "phase_mod2_balanced_all_k",
+    ]
+    if not tiny_exempt:
+        req_flags.append("phase_exact_match_le_quarter_all_k")
+    failed = [fk for fk in req_flags if manifest.get(fk) is not True]
+    per_k = manifest.get("per_k_stats")
+    if not isinstance(per_k, list) or len(per_k) != int(expected_k):
+        failed.append("per_k_stats_len_mismatch")
+    if not isinstance(manifest.get("derangement_set_sha256"), str) or len(manifest["derangement_set_sha256"]) != 64:
+        failed.append("derangement_set_sha256_invalid")
+    if failed:
+        raise DevInvariantGateError(f"Split-locked K={expected_k} derangement balance gate failed: {failed}")
+    phase_exact_ok = manifest.get("phase_exact_match_le_quarter_all_k") is True
+    return {
+        "k": int(k_val),
+        "n_roots": int(n_val),
+        "derangement_set_sha256": str(manifest["derangement_set_sha256"]),
+        "axis_no_net_zero_all_k": True,
+        "jump_clean_net_zero_all_k": True,
+        "phase_mod2_balanced_all_k": True,
+        "phase_exact_match_le_quarter_all_k": phase_exact_ok,
+        "tiny_mock_phase_exact_exempt": bool(tiny_exempt and not phase_exact_ok),
+        "all_k_balanced": bool(phase_exact_ok),
+        "required_balance_passed": True,
+    }
+
+
+def _verify_certified_uncond_result(
+    res: Mapping[str, Any],
+    *,
+    label: str,
+    expected_n_roots: int,
+) -> dict[str, Any]:
+    """Fail closed unless `exact_unconditional_paired_diff_test` returned a certified BnB supremum."""
+    errs: list[str] = []
+    if res.get("certified_global_supremum") is not True:
+        errs.append("certified_global_supremum_not_True")
+    if res.get("bnb_converged") is not True:
+        errs.append("bnb_converged_not_True")
+    if res.get("bound_method") != CERTIFIED_BOUND_METHOD:
+        errs.append(f"unexpected_bound_method={res.get('bound_method')!r}")
+    if res.get("zero_diff_mcnemar_used") is not False:
+        errs.append("zero_diff_mcnemar_used_must_be_False")
+    n_obs = res.get("n_roots")
+    if not _is_strict_int(n_obs) or int(n_obs) != int(expected_n_roots):
+        errs.append(f"n_roots={n_obs!r}!=expected_{expected_n_roots}")
+
+    p_ub = res.get("p_value")
+    p_lb = res.get("p_value_lower_bound")
+    gap = res.get("certification_gap")
+    tol = res.get("bnb_tol")
+    for fn, fv in (("p_value", p_ub), ("p_value_lower_bound", p_lb), ("certification_gap", gap), ("bnb_tol", tol)):
+        if not _is_strict_finite_number(fv):
+            errs.append(f"{fn}_nonfinite={fv!r}")
+    if not errs:
+        p_ub_f, p_lb_f, gap_f, tol_f = float(p_ub), float(p_lb), float(gap), float(tol)
+        if not (0.0 <= p_lb_f <= p_ub_f <= 1.0):
+            errs.append(f"invalid_p_bounds=[{p_lb_f}, {p_ub_f}]")
+        if gap_f < -1e-12 or gap_f > tol_f + 1e-12:
+            errs.append(f"certification_gap={gap_f}>bnb_tol={tol_f}")
+        if abs((p_ub_f - p_lb_f) - gap_f) > 1e-9:
+            errs.append("certification_gap_mismatch")
+
+    if errs:
+        raise StatisticalCertificationError(
+            f"Certified BnB global supremum check failed for {label}: " + "; ".join(errs)
+        )
+    return {
+        "label": label,
+        "certified_global_supremum": True,
+        "bnb_converged": True,
+        "bound_method": CERTIFIED_BOUND_METHOD,
+        "n_roots": int(n_obs),
+        "p_value": float(p_ub),
+        "p_value_lower_bound": float(p_lb),
+        "certification_gap": float(gap),
+        "bnb_tol": float(tol),
+    }
+
+
+def _build_mode_control_root_events(
+    eval_roots: Sequence[S20AtomicRoot],
+    mode_recs: Sequence[Mapping[str, Any]],
+    *,
+    cache_intact: bool,
+) -> tuple[dict[str, bool], dict[str, int]]:
+    """Build per-root negative-control failure events for `evaluate_independent_control_events`.
+
+    An event fires on an independent root iff ANY of the following holds:
+      - whole-root strict hit (`strict_correct == True`),
+      - twin-page parent cache hash mismatch (phase/content leak in zeroed mode),
+      - twin-page generated token mismatch (leak across identical zeroed parents),
+      - parent cache mutation (`not cache_intact`).
+    Single-side legal truth match on identical twin outputs is tracked separately as a
+    diagnostic count because zero-phase forced-choice pages legitimately yield one-sided
+    constant-letter guesses.
+    """
+    if len(eval_roots) != len(mode_recs):
+        raise ValueError(f"Control record length mismatch: {len(eval_roots)} roots vs {len(mode_recs)} records")
+    events: dict[str, bool] = {}
+    twin_cache_mm = 0
+    twin_out_mm = 0
+    strict_hits = 0
+    single_side_diag = 0
+    for root, rec in zip(eval_roots, mode_recs):
+        rid = str(rec.get("root_id", root.root_id)).strip()
+        if not rid or rid in events:
+            raise ValueError(f"Duplicate or empty control root_id: {rid!r}")
+        c_mm = rec.get("a_parent_cache_sha256") != rec.get("b_parent_cache_sha256")
+        o_mm = list(rec.get("a_ids", [])) != list(rec.get("b_ids", []))
+        s_ok = bool(rec.get("strict_correct", False))
+        a_hit = bool(rec.get("a_legal", False)) and (rec.get("a_parsed") == root.query_a.truth_output)
+        b_hit = bool(rec.get("b_legal", False)) and (rec.get("b_parsed") == root.query_b.truth_output)
+        twin_cache_mm += int(c_mm)
+        twin_out_mm += int(o_mm)
+        strict_hits += int(s_ok)
+        single_side_diag += int(a_hit or b_hit)
+        events[rid] = bool(s_ok or c_mm or o_mm or (not cache_intact))
+    return events, {
+        "twin_cache_mismatch_count": twin_cache_mm,
+        "twin_output_mismatch_count": twin_out_mm,
+        "strict_whole_root_hit_count": strict_hits,
+        "single_side_truth_hit_diag_count": single_side_diag,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -325,7 +543,12 @@ def verify_1bt_precondition(
         errors.append(f"passed={rec.get('passed')!r} (must be True)")
 
     verdict = str(rec.get("verdict", ""))
-    is_mock_rec = bool(rec.get("is_mock", False))
+    raw_is_mock = rec.get("is_mock")
+    if type(raw_is_mock) is not bool:
+        errors.append(f"is_mock_must_be_strict_bool (got {raw_is_mock!r})")
+        is_mock_rec = True
+    else:
+        is_mock_rec = raw_is_mock
     if not mock:
         if is_mock_rec:
             errors.append("mock_1bt_receipt_rejected_in_live_mode")
@@ -338,6 +561,23 @@ def verify_1bt_precondition(
     for key in ("integrity_passed", "controls_passed", "tokenizer_contract_passed"):
         if rec.get(key) is not True:
             errors.append(f"{key}={rec.get(key)!r} (must be True)")
+
+    if rec.get("confirm32_status", "SPENT") != "SPENT" or rec.get("confirm32", "SPENT") != "SPENT":
+        errors.append("confirm32_must_remain_SPENT")
+    if rec.get("blind64_status", "SEALED_UNTOUCHED") != "SEALED_UNTOUCHED" or rec.get("blind64", "SEALED_UNTOUCHED") != "SEALED_UNTOUCHED":
+        errors.append("blind64_must_remain_SEALED_UNTOUCHED")
+    if rec.get("blind64_auto_unseal_allowed") is True:
+        errors.append("blind64_auto_unseal_forbidden")
+
+    indep_ctrl = rec.get("independent_control_event_summary")
+    if isinstance(indep_ctrl, dict):
+        if indep_ctrl.get("controls_passed") is False:
+            errors.append("independent_control_event_summary.controls_passed is False")
+        union_blk = indep_ctrl.get("union_all_controls")
+        if isinstance(union_blk, dict):
+            k_ev = union_blk.get("k_any_false_admission_or_leak_events")
+            if _is_strict_int(k_ev) and int(k_ev) > 0:
+                errors.append(f"independent_control_events_nonzero={k_ev}")
 
     host = rec.get("host")
     if not isinstance(host, dict) or host.get("frozen_weights_immutable") is not True:
@@ -372,6 +612,7 @@ def verify_1bt_precondition(
 
     # Optional Wave-B DAG manifest & resumable state check (Q5 must precede Q6 and be completed!)
     dag_checked = False
+    manifest_q6_e1_flag: bool | None = None
     if wave_b_manifest_path is not None:
         mp = Path(wave_b_manifest_path)
         assert_not_blind64_path(mp)
@@ -382,6 +623,13 @@ def verify_1bt_precondition(
         order = list(val.get("stage_order", ()))
         if "Q5" not in order or "Q6" not in order or order.index("Q6") <= order.index("Q5"):
             errors.append("wave_b_manifest violates strict Q5 -> Q6 ordering")
+        stages_list = manifest.get("stages")
+        if isinstance(stages_list, list):
+            for st_ent in stages_list:
+                if isinstance(st_ent, dict) and st_ent.get("stage_id") == "Q6":
+                    manifest_q6_e1_flag = bool(st_ent.get("requires_e1_signoff", False))
+                    if st_ent.get("same_session_as_q5") is True or st_ent.get("pre_authorized_in_q0_q5") is True:
+                        errors.append("wave_b_manifest Q6 cannot piggyback in Q0-Q5 session")
         if expected_backend_tuple is not None:
             m_bt = manifest.get("backend_tuple")
             if m_bt != expected_backend_tuple.to_dict():
@@ -394,12 +642,25 @@ def verify_1bt_precondition(
         st, _ = read_finite_json(sp)
         if st.get("halted", False) is True:
             errors.append(f"wave_b_state halted: {st.get('halt_reason')!r}")
+        if st.get("q0_q5_session_active") is True:
+            raise SessionIsolationError(
+                "Q6 cannot piggyback inside an active Q0-Q5 session (Dot #59 Choice A)."
+            )
+        active_scope = str(st.get("active_session_scope", "")).strip().upper()
+        if active_scope in FORBIDDEN_Q0_Q5_SESSION_SCOPES:
+            raise SessionIsolationError(
+                f"Q6 blocked from running inside active_session_scope={active_scope!r} (Dot #59 Choice A)."
+            )
         done = st.get("completed_stages", {})
         q5_entry = done.get("Q5") if isinstance(done, dict) else None
         if not isinstance(q5_entry, dict) or q5_entry.get("passed") is not True:
             errors.append("wave_b_state missing passing completed Q5 (1B-T) stage")
-        elif q5_entry.get("receipt_sha256") and str(q5_entry["receipt_sha256"]) != rec_sha:
-            errors.append("wave_b_state Q5 receipt_sha256 does not match supplied 1B-T receipt")
+        else:
+            q5_sha = q5_entry.get("receipt_sha256")
+            if not mock and (not isinstance(q5_sha, str) or not q5_sha.strip()):
+                errors.append("wave_b_state Q5 missing required receipt_sha256 in live mode")
+            elif q5_sha and str(q5_sha) != rec_sha:
+                errors.append("wave_b_state Q5 receipt_sha256 does not match supplied 1B-T receipt")
         if expected_backend_tuple is not None:
             s_bt = st.get("backend_tuple")
             if s_bt != expected_backend_tuple.to_dict():
@@ -423,8 +684,398 @@ def verify_1bt_precondition(
         "base_split": str(rec.get("base_split", "")),
         "split_tier": str(rec.get("split_tier", "")),
         "wave_b_dag_checked": dag_checked,
+        "manifest_q6_requires_e1_signoff_flag": manifest_q6_e1_flag,
+        "post_e1_receipt_always_required_live": True,
         "confirm32_status": SPENT_SPLITS["stage22_atomic_confirm32"],
         "blind64_policy": "HOLD_BLIND_SEALED_UNTOUCHED",
+    }
+
+
+def verify_e1_authorization_receipt(
+    e1_auth_receipt_path: Path | str | None,
+    *,
+    precondition_1bt_receipt_sha256: str,
+    mock: bool,
+    current_session_id: str | None = None,
+    wave_b_state: Mapping[str, Any] | None = None,
+    expected_backend_tuple: BackendTuple | None = None,
+) -> dict[str, Any]:
+    """Fail-closed Checkpoint E1 post-Q5 authorization receipt validator (Dot #59 Choice A).
+
+    In live mode (`mock=False`), Q6 CANNOT start unless an explicit E1 authorization receipt
+    verifies ALL of:
+      - `schema == EXPECTED_E1_AUTH_SCHEMA`
+      - `e1_authorized is True` and `e1_sixpack_verified is True`
+      - `is_mock is False`
+      - `confirm32 == "SPENT"` and `blind64 == "SEALED_UNTOUCHED"` (and `blind128_v2` untouched)
+      - `q5_completed is True`, `l4_released_after_q5 is True`, `pre_authorized_in_q0_q5 is False`
+      - `piggyback_in_q0_q5_session is not True`, `session_scope == POST_E1_Q6_SESSION_SCOPE`
+      - distinct non-empty `q6_session_id != q0_q5_session_id` (and disjoint from `wave_b_state`)
+      - `q5_1bt_receipt_sha256 == precondition_1bt_receipt_sha256`
+      - `q6_budget_locked is True` with strictly finite positive `q6_cu_budget`
+    """
+    if wave_b_state is not None:
+        if wave_b_state.get("q0_q5_session_active") is True:
+            raise SessionIsolationError(
+                "Q6 CANNOT piggyback inside an active Q0-Q5 session (Dot #59 Choice A)."
+            )
+        wb_scope = str(wave_b_state.get("active_session_scope", "")).strip().upper()
+        if wb_scope in FORBIDDEN_Q0_Q5_SESSION_SCOPES:
+            raise SessionIsolationError(
+                f"Q6 blocked inside Q0-Q5 session scope {wb_scope!r} (Dot #59 Choice A)."
+            )
+
+    if e1_auth_receipt_path is None:
+        if not mock:
+            raise E1AuthorizationError(
+                "Missing required post-Q5 / Checkpoint E1 authorization receipt; "
+                "live Q6 CANNOT launch without E1 sign-off (Dot #59 Choice A)."
+            )
+        return {
+            "e1_authorized": False,
+            "is_mock": True,
+            "confirm32": SPENT_SPLITS["stage22_atomic_confirm32"],
+            "blind64": "SEALED_UNTOUCHED",
+            "piggyback_in_q0_q5_session": False,
+            "q5_1bt_receipt_sha256": str(precondition_1bt_receipt_sha256),
+            "receipt_sha256": None,
+            "mode": "MOCK_UNVERIFIED_CPU_ONLY",
+        }
+
+    assert_not_blind64_path(e1_auth_receipt_path)
+    p = Path(e1_auth_receipt_path)
+    if not p.is_file():
+        raise E1AuthorizationError(
+            f"Checkpoint E1 authorization receipt does not exist ({p.name}); Q6 blocked."
+        )
+    try:
+        rec, rec_sha = read_finite_json(p)
+    except Exception as exc:
+        raise E1AuthorizationError(f"E1 authorization receipt unreadable or non-finite ({p.name}): {exc}") from exc
+
+    # Session isolation errors raise SessionIsolationError explicitly!
+    scope = str(rec.get("session_scope", "")).strip().upper()
+    if rec.get("piggyback_in_q0_q5_session") is True:
+        raise SessionIsolationError("E1 receipt flags piggyback_in_q0_q5_session=True; Q6 blocked (Choice A).")
+    if rec.get("pre_authorized_in_q0_q5") is True:
+        raise SessionIsolationError("Q6 cannot be pre-authorized inside Q0-Q5 (Dot #59 Choice A).")
+    if scope in FORBIDDEN_Q0_Q5_SESSION_SCOPES or scope != POST_E1_Q6_SESSION_SCOPE:
+        raise SessionIsolationError(
+            f"Invalid Q6 session_scope={rec.get('session_scope')!r}; expected {POST_E1_Q6_SESSION_SCOPE!r}."
+        )
+    if rec.get("l4_released_after_q5") is not True:
+        raise SessionIsolationError(
+            "Checkpoint E1 Choice A violated: l4_released_after_q5 must be True before Q6 starts."
+        )
+
+    q05_sid = rec.get("q0_q5_session_id")
+    q6_sid = rec.get("q6_session_id")
+    if not isinstance(q05_sid, str) or not q05_sid.strip():
+        raise SessionIsolationError("E1 receipt missing non-empty q0_q5_session_id for isolation verification.")
+    if not isinstance(q6_sid, str) or not q6_sid.strip():
+        raise SessionIsolationError("E1 receipt missing non-empty q6_session_id for standalone Q6 session.")
+    if q6_sid.strip() == q05_sid.strip():
+        raise SessionIsolationError(
+            "Q6 session ID matches Q0-Q5 session ID; piggybacking forbidden (Dot #59 Choice A)."
+        )
+    if current_session_id is not None:
+        cur_sid = str(current_session_id).strip()
+        if not cur_sid or cur_sid == q05_sid.strip():
+            raise SessionIsolationError(
+                "Current Q6 runtime session matches Q0-Q5 session; piggybacking forbidden (Dot #59 Choice A)."
+            )
+        if cur_sid != q6_sid.strip():
+            raise SessionIsolationError(
+                f"Current session_id={cur_sid!r} does not match E1-authorized q6_session_id={q6_sid!r}."
+            )
+    if wave_b_state is not None:
+        for sid_key in ("session_id", "q0_q5_session_id"):
+            wb_sid = wave_b_state.get(sid_key)
+            if isinstance(wb_sid, str) and wb_sid.strip():
+                if wb_sid.strip() == q6_sid.strip():
+                    raise SessionIsolationError(
+                        f"Authorized q6_session_id collides with wave_b_state.{sid_key}; piggybacking forbidden."
+                    )
+                if current_session_id is not None and wb_sid.strip() == str(current_session_id).strip():
+                    raise SessionIsolationError(
+                        f"Current session collides with wave_b_state.{sid_key}; piggybacking forbidden."
+                    )
+
+    errors: list[str] = []
+    if rec.get("schema") != EXPECTED_E1_AUTH_SCHEMA:
+        errors.append(f"unexpected_schema={rec.get('schema')!r} (expected {EXPECTED_E1_AUTH_SCHEMA!r})")
+    if rec.get("e1_authorized") is not True:
+        errors.append(f"e1_authorized={rec.get('e1_authorized')!r} (must be strict True)")
+    if rec.get("e1_sixpack_verified") is not True:
+        errors.append(f"e1_sixpack_verified={rec.get('e1_sixpack_verified')!r} (must be strict True)")
+    if rec.get("q5_completed") is not True:
+        errors.append(f"q5_completed={rec.get('q5_completed')!r} (must be strict True)")
+    if rec.get("pre_authorized_in_q0_q5") is not False:
+        errors.append(f"pre_authorized_in_q0_q5={rec.get('pre_authorized_in_q0_q5')!r} (must be strict False)")
+    if rec.get("piggyback_in_q0_q5_session") is not False:
+        errors.append(
+            f"piggyback_in_q0_q5_session={rec.get('piggyback_in_q0_q5_session')!r} (must be strict False)"
+        )
+
+    raw_is_mock = rec.get("is_mock")
+    if type(raw_is_mock) is not bool:
+        errors.append(f"is_mock_must_be_strict_bool (got {raw_is_mock!r})")
+        is_mock_e1 = True
+    else:
+        is_mock_e1 = raw_is_mock
+    if not mock and is_mock_e1:
+        errors.append("mock_e1_authorization_rejected_in_live_mode")
+
+    if rec.get("confirm32") != "SPENT":
+        errors.append(f"confirm32={rec.get('confirm32')!r} (must be 'SPENT')")
+    if "confirm32_status" in rec and rec.get("confirm32_status") != "SPENT":
+        errors.append(f"confirm32_status={rec.get('confirm32_status')!r} (must be 'SPENT')")
+    if rec.get("blind64") != "SEALED_UNTOUCHED":
+        errors.append(f"blind64={rec.get('blind64')!r} (must be 'SEALED_UNTOUCHED')")
+    if "blind64_status" in rec and rec.get("blind64_status") != "SEALED_UNTOUCHED":
+        errors.append(f"blind64_status={rec.get('blind64_status')!r} (must be 'SEALED_UNTOUCHED')")
+    if rec.get("blind64_auto_unseal_allowed") is True:
+        errors.append("blind64_auto_unseal_allowed must not be True")
+    b128_st = rec.get("blind128_v2_status")
+    if b128_st is not None and str(b128_st) not in ("NOT_CREATED", "NOT_CREATED_UNTOUCHED", "SEALED_UNTOUCHED"):
+        errors.append(f"blind128_v2_status={b128_st!r} (must not be created/touched)")
+
+    if rec.get("q5_1bt_receipt_sha256") != str(precondition_1bt_receipt_sha256):
+        errors.append("q5_1bt_receipt_sha256_mismatch")
+
+    if "confirm128_target_split" in rec and rec.get("confirm128_target_split") != S22R2_CONFIRM_SPLIT_NAME:
+        errors.append(f"confirm128_target_split={rec.get('confirm128_target_split')!r}")
+
+    if rec.get("q6_budget_locked") is not True:
+        errors.append("q6_budget_locked must be strict True")
+    q6_budget = rec.get("q6_cu_budget")
+    if not _is_strict_finite_number(q6_budget) or float(q6_budget) <= 0.0:
+        errors.append(f"q6_cu_budget={q6_budget!r} must be finite positive")
+
+    if expected_backend_tuple is not None and "backend_tuple" in rec:
+        if rec.get("backend_tuple") != expected_backend_tuple.to_dict():
+            errors.append("e1_receipt_backend_tuple_mismatch")
+
+    if errors:
+        raise E1AuthorizationError(
+            "Checkpoint E1 authorization FAILED; Q6 blocked: " + "; ".join(errors)
+        )
+
+    return {
+        "e1_authorized": True,
+        "is_mock": is_mock_e1,
+        "confirm32": "SPENT",
+        "blind64": "SEALED_UNTOUCHED",
+        "piggyback_in_q0_q5_session": False,
+        "session_scope": POST_E1_Q6_SESSION_SCOPE,
+        "q0_q5_session_id": q05_sid.strip(),
+        "q6_session_id": q6_sid.strip(),
+        "q5_1bt_receipt_sha256": str(precondition_1bt_receipt_sha256),
+        "q6_cu_budget": float(q6_budget),
+        "receipt_filename": p.name,
+        "receipt_sha256": rec_sha,
+        "mode": "VERIFIED_LIVE_E1_RECEIPT" if not is_mock_e1 else "VERIFIED_MOCK_E1_RECEIPT",
+    }
+
+
+def verify_live_q14_parity_receipt(
+    live_parity_receipt_path: Path | str | None,
+    *,
+    expected_backend_tuple: BackendTuple,
+    mock: bool,
+) -> dict[str, Any]:
+    """Ensure live `Q6` never substitutes synthetic CPU FP32 parity for live 6-criterion parity."""
+    if live_parity_receipt_path is None:
+        if not mock:
+            raise PreemptionGuardError(
+                "Live Q6 requires a verified same-model 6-criterion batch-vs-serial parity receipt; "
+                "synthetic CPU FP32 run_tiny_self_check cannot substitute (Dot #59 Blocker #1)."
+            )
+        return {
+            "live_host_6criterion_certified": False,
+            "scope": "SYNTHETIC_CPU_FP32_SELF_CHECK_ONLY",
+            "receipt_sha256": None,
+        }
+    assert_not_blind64_path(live_parity_receipt_path)
+    p = Path(live_parity_receipt_path)
+    if not p.is_file():
+        raise PreemptionGuardError(f"Live 6-criterion parity receipt missing ({p.name})")
+    rec, rec_sha = read_finite_json(p)
+    errors: list[str] = []
+    if rec.get("schema") != EXPECTED_LIVE_PARITY_SCHEMA:
+        errors.append(f"unexpected_schema={rec.get('schema')!r}")
+    if rec.get("all_passed") is not True:
+        errors.append("all_passed_must_be_True")
+    if not mock and rec.get("is_mock") is not False:
+        errors.append("mock_parity_receipt_rejected_in_live_mode")
+    if rec.get("synthetic_cpu_only") is not False:
+        errors.append("synthetic_cpu_only_parity_rejected")
+    if rec.get("backend_tuple") != expected_backend_tuple.to_dict():
+        errors.append("live_parity_backend_tuple_mismatch")
+    if errors:
+        raise PreemptionGuardError("Live 6-criterion parity check FAILED: " + "; ".join(errors))
+    return {
+        "live_host_6criterion_certified": True,
+        "scope": "LIVE_HOST_6CRITERION_CERTIFIED",
+        "receipt_sha256": rec_sha,
+        "selected_mode": rec.get("selected_mode"),
+    }
+
+
+def verify_dev_selection_invariants(
+    sel_data: Mapping[str, Any],
+    *,
+    backend_tuple: BackendTuple,
+    precondition_receipt_sha256: str,
+    mock: bool,
+    live_dev_i1_i6_audits: Mapping[str, Mapping[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Enforce ALL dev invariants BEFORE reserving or invoking the `confirm128` evaluator.
+
+    Validates:
+      1. Disjoint `dev32` schema, `confirm128_touched is False`, backend & Q5 SHA lock.
+      2. Live runs refuse mock dev selections.
+      3. `I1-I6` anti-cheat invariants (`F_evil`), `bypass_passed`, `cache_intact_all`,
+         and zero negative-control hits on every screened/frozen arm.
+      4. `K=16` split-locked balanced derangements (`aligned`, `net=0`, `mod 2`, no inflation).
+      5. `Re`-signed `Im`-blind PGF null present with finite p-value and `calibrated=False`.
+      6. `M2-act` vs `M6-act (r=30)` exact active-parameter count parity (`within_1pct`).
+    """
+    errs: list[str] = []
+    if sel_data.get("schema") != "EMFF-Q6-FROZEN-DEV-SELECTION-V1":
+        errs.append(f"unexpected_dev_schema={sel_data.get('schema')!r}")
+    if sel_data.get("dev_split_name") != DEV_SPLIT_NAME or sel_data.get("dev_split_name") == S22R2_CONFIRM_SPLIT_NAME:
+        errs.append(f"invalid_dev_split_name={sel_data.get('dev_split_name')!r}")
+    if sel_data.get("confirm128_touched") is not False:
+        errs.append("confirm128_touched_must_be_False")
+    if not mock and sel_data.get("is_mock") is not False:
+        errs.append("mock_dev_selection_rejected_in_live_mode")
+    if sel_data.get("backend_tuple") != backend_tuple.to_dict():
+        errs.append("dev_backend_tuple_mismatch")
+    if sel_data.get("precondition_1bt_receipt_sha256") != str(precondition_receipt_sha256):
+        errs.append("dev_precondition_1bt_sha256_mismatch")
+
+    frozen_arms = sel_data.get("frozen_confirm_pair")
+    if not isinstance(frozen_arms, list) or len(frozen_arms) != 2 or frozen_arms[0] == frozen_arms[1]:
+        errs.append(f"invalid_frozen_confirm_pair={frozen_arms!r}")
+    else:
+        for ak in frozen_arms:
+            get_r2_arm_spec(str(ak))
+
+    # M2-act vs M6-act r=30 active parameter match (recomputed from locked constants + exact compare)
+    live_counts = compute_qwen35_4b_active_param_counts()
+    if int(S22R2_ARM_SPECS["m6_act"]["fa_rank"]) != 30:
+        errs.append(f"m6_act_rank_not_30={S22R2_ARM_SPECS['m6_act']['fa_rank']!r}")
+    if live_counts.get("within_1pct") is not True:
+        errs.append("m2_vs_m6_active_param_mismatch_exceeds_1pct")
+    sel_counts = sel_data.get("active_param_counts_4b")
+    if not isinstance(sel_counts, Mapping):
+        errs.append("missing_active_param_counts_4b")
+    else:
+        for ck in ("P0_act", "C-QGate-Bal", "M2-act", "M6-act", "within_1pct"):
+            if sel_counts.get(ck) != live_counts.get(ck):
+                errs.append(f"active_param_counts_4b.{ck}_mismatch")
+        rel_pct = sel_counts.get("m6_minus_m2_rel_pct")
+        if not _is_strict_finite_number(rel_pct) or abs(float(rel_pct)) > 1.0:
+            errs.append(f"m6_minus_m2_rel_pct_out_of_bounds={rel_pct!r}")
+
+    # K=16 split-locked balanced derangements (strictly no 128*16 inflation)
+    sa = sel_data.get("shuffle_alignment")
+    n_eff: int | None = None
+    if not isinstance(sa, Mapping):
+        errs.append("missing_shuffle_alignment")
+    else:
+        if sa.get("aligned") is not True:
+            errs.append("shuffle_alignment.aligned_must_be_True")
+        if sa.get("k_shuffle_inflated") is not False:
+            errs.append("shuffle_alignment.k_shuffle_inflated_must_be_False")
+        if not _is_strict_int(sa.get("k_shuffles")) or int(sa["k_shuffles"]) != CONFIRM128_K_SHUFFLES:
+            errs.append(f"shuffle_alignment.k_shuffles={sa.get('k_shuffles')!r}")
+        if not _is_strict_int(sa.get("effective_sample_size_roots")) or int(sa["effective_sample_size_roots"]) <= 0:
+            errs.append(f"shuffle_alignment.effective_sample_size_roots={sa.get('effective_sample_size_roots')!r}")
+        else:
+            n_eff = int(sa["effective_sample_size_roots"])
+
+    bal = sel_data.get("derangement_balance_audit")
+    if isinstance(bal, Mapping):
+        tiny_mock_bal = bool(mock and n_eff is not None and n_eff < 32)
+        req_bks = ["axis_no_net_zero_all_k", "jump_clean_net_zero_all_k", "phase_mod2_balanced_all_k"]
+        if not tiny_mock_bal:
+            req_bks.extend(["phase_exact_match_le_quarter_all_k", "all_k_balanced"])
+        for bk in req_bks:
+            if bal.get(bk) is not True:
+                errs.append(f"derangement_balance_audit.{bk}_not_True")
+        if n_eff is not None and bal.get("n_roots") != n_eff:
+            errs.append(f"derangement_balance_audit.n_roots={bal.get('n_roots')!r}!=n_eff={n_eff}")
+    elif not mock:
+        errs.append("missing_derangement_balance_audit_in_live_mode")
+
+    dev_audit = sel_data.get("dev_audit")
+    if isinstance(dev_audit, Mapping) and n_eff is not None:
+        da_n = dev_audit.get("n_roots")
+        if _is_strict_int(da_n) and int(da_n) != n_eff:
+            errs.append(f"dev_audit.n_roots={da_n}!=n_eff={n_eff}")
+
+    # Arm-level I1-I6 / F_evil, Re-signed Im-blind PGF null, bypass, cache & zero controls
+    arm_sums = sel_data.get("arm_summaries")
+    if not isinstance(arm_sums, Mapping) or not arm_sums:
+        errs.append("missing_or_empty_arm_summaries")
+    else:
+        required_arms = set(str(x) for x in (frozen_arms if isinstance(frozen_arms, list) else ()))
+        required_arms.update(str(x) for x in sel_data.get("screened_arms", ()))
+        missing_arms = sorted(required_arms - set(arm_sums.keys()))
+        if missing_arms:
+            errs.append(f"missing_arm_summaries={missing_arms}")
+        for ak, asum in sorted(arm_sums.items()):
+            if not isinstance(asum, Mapping):
+                errs.append(f"arm_summaries.{ak}_not_mapping")
+                continue
+            if asum.get("i1_i6_passed") is not True:
+                errs.append(f"arm_{ak}_i1_i6_anti_cheat_failed")
+            if asum.get("i1_i6_evil_passed", True) is not True:
+                errs.append(f"arm_{ak}_i6_f_evil_failed")
+            if asum.get("bypass_passed") is not True:
+                errs.append(f"arm_{ak}_bypass_failed")
+            if asum.get("cache_intact_all") is not True:
+                errs.append(f"arm_{ak}_cache_not_intact")
+            if not _is_strict_int(asum.get("power_68_strict")) or int(asum["power_68_strict"]) != 0:
+                errs.append(f"arm_{ak}_power_68_nonzero={asum.get('power_68_strict')!r}")
+            if not _is_strict_int(asum.get("null_68_strict")) or int(asum["null_68_strict"]) != 0:
+                errs.append(f"arm_{ak}_null_68_nonzero={asum.get('null_68_strict')!r}")
+            if "power_68_events" in asum and (not _is_strict_int(asum["power_68_events"]) or int(asum["power_68_events"]) != 0):
+                errs.append(f"arm_{ak}_power_68_events_nonzero={asum.get('power_68_events')!r}")
+            if "null_68_events" in asum and (not _is_strict_int(asum["null_68_events"]) or int(asum["null_68_events"]) != 0):
+                errs.append(f"arm_{ak}_null_68_events_nonzero={asum.get('null_68_events')!r}")
+            if asum.get("pgf_calibrated") is not False:
+                errs.append(f"arm_{ak}_dev_pgf_must_be_uncalibrated")
+            if asum.get("pgf_null_role", "arm_selected_on_same_split") != "arm_selected_on_same_split":
+                errs.append(f"arm_{ak}_dev_pgf_role_invalid={asum.get('pgf_null_role')!r}")
+            p_rs = asum.get("re_signed_im_blind_p")
+            if not _is_strict_finite_number(p_rs) or not (0.0 <= float(p_rs) <= 1.0):
+                errs.append(f"arm_{ak}_re_signed_im_blind_p_invalid={p_rs!r}")
+            if n_eff is not None:
+                a_n = asum.get("n_roots")
+                if not _is_strict_int(a_n) or int(a_n) != n_eff:
+                    errs.append(f"arm_{ak}_n_roots={a_n!r}!=n_eff={n_eff}")
+
+    if live_dev_i1_i6_audits is not None:
+        for ak, audit in sorted(live_dev_i1_i6_audits.items()):
+            if not isinstance(audit, Mapping) or audit.get("passed") is not True:
+                errs.append(f"live_dev_i1_i6_failed:{ak}")
+            elif isinstance(audit.get("I6_lipschitz_so2_anti_evil"), Mapping):
+                if audit["I6_lipschitz_so2_anti_evil"].get("passed") is not True:
+                    errs.append(f"live_dev_i6_f_evil_failed:{ak}")
+
+    if errs:
+        raise DevInvariantGateError(
+            "Dev invariant gate FAILED before confirm128 evaluator invocation: " + "; ".join(errs)
+        )
+    return {
+        "verified": True,
+        "effective_dev_n_roots": n_eff,
+        "k_shuffles": CONFIRM128_K_SHUFFLES,
+        "active_param_counts_4b": live_counts,
+        "m2_vs_m6_within_1pct": True,
     }
 
 
@@ -444,8 +1095,35 @@ class Confirm128OneShotLedger:
         assert_not_blind64_path(lock_path)
         self.lock_path = Path(lock_path)
 
+    def _all_lock_paths(self) -> tuple[Path, ...]:
+        return (
+            self.lock_path,
+            self.lock_path.parent / CONFIRM128_LOCK_ALIAS_FILENAME,
+            self.lock_path.parent / "confirm128_oneshot" / CONFIRM128_LOCK_ALIAS_FILENAME,
+        )
+
+    def _existing_lock_path(self) -> Path | None:
+        for lp in self._all_lock_paths():
+            if lp.exists():
+                return lp
+        return None
+
     def is_spent(self) -> bool:
-        return self.lock_path.exists()
+        return self._existing_lock_path() is not None
+
+    def assert_not_spent(self) -> None:
+        hit = self._existing_lock_path()
+        if hit is not None:
+            existing_status = "UNKNOWN"
+            try:
+                old, _ = read_finite_json(hit)
+                existing_status = str(old.get("status", "UNKNOWN"))
+            except Exception:
+                pass
+            raise Confirm128AlreadySpentError(
+                f"{S22R2_CONFIRM_SPLIT_NAME} is ALREADY LOCKED/SPENT via {hit.name} "
+                f"(status={existing_status!r}). Per Dot2API #58/#59, NEVER re-run confirm128."
+            )
 
     def reserve_one_shot(
         self,
@@ -458,7 +1136,9 @@ class Confirm128OneShotLedger:
         derangement_k: int,
         n_per_class: int,
         is_mock: bool,
+        e1_auth_receipt_sha256: str | None = None,
     ) -> dict[str, Any]:
+        self.assert_not_spent()
         arms = list(frozen_arms)
         seeds = [int(s) for s in frozen_seeds]
         if len(arms) != 2 or arms[0] == arms[1]:
@@ -467,6 +1147,8 @@ class Confirm128OneShotLedger:
             raise ValueError(f"One-shot confirm128 requires unique non-empty seed tuple, got {seeds}")
         if int(derangement_k) != CONFIRM128_K_SHUFFLES:
             raise ValueError(f"One-shot confirm128 requires K={CONFIRM128_K_SHUFFLES} derangements, got {derangement_k}")
+        if int(n_per_class) < 4 or int(n_per_class) % 2 != 0:
+            raise ValueError(f"One-shot confirm128 requires even n_per_class >= 4, got {n_per_class}")
 
         payload: dict[str, Any] = {
             "schema": ONE_SHOT_LEDGER_SCHEMA,
@@ -475,6 +1157,7 @@ class Confirm128OneShotLedger:
             "attempts_allowed": 1,
             "attempt_number": 1,
             "precondition_1bt_receipt_sha256": str(precondition_receipt_sha256),
+            "e1_auth_receipt_sha256": e1_auth_receipt_sha256,
             "frozen_dev_selection_sha256": str(frozen_dev_selection_sha256),
             "frozen_arms": arms,
             "frozen_seeds": seeds,
@@ -485,6 +1168,8 @@ class Confirm128OneShotLedger:
             "n_per_class": int(n_per_class),
             "n_roots_total": int(n_per_class) * 4,
             "effective_sample_size_roots": int(n_per_class) * 4,
+            "confirm32_status": SPENT_SPLITS["stage22_atomic_confirm32"],
+            "blind64_status": "SEALED_UNTOUCHED",
             "is_mock": bool(is_mock),
             "reserved_unix": round(time.time(), 3),
         }
@@ -544,9 +1229,15 @@ def run_q14_parity_and_clip_bundle(
     mock: bool,
     device: str = "cpu",
     dtype_str: str = "float32",
+    live_parity_receipt_path: Path | str | None = None,
 ) -> dict[str, Any]:
     """Run `Q14` matched-exit-dtype SwiGLU bench + batch-grad cert + clip/rsLoRA/L4 checks."""
     backend = lock_backend_tuple(device)
+    live_parity_info = verify_live_q14_parity_receipt(
+        live_parity_receipt_path,
+        expected_backend_tuple=backend,
+        mock=mock,
+    )
     swiglu_rep = run_swiglu_dtype_exit_benchmark(
         n_rows=(64 if mock else 128),
         d_ff=(32 if mock else 64),
@@ -614,6 +1305,7 @@ def run_q14_parity_and_clip_bundle(
         and rslora_match
         and l4_parity["passed"]
         and all(h6_checks.values())
+        and (mock or live_parity_info["live_host_6criterion_certified"])
     )
     return {
         "parity_strict_spec_id": PARITY_STRICT_SPEC_ID,
@@ -626,6 +1318,9 @@ def run_q14_parity_and_clip_bundle(
         "swiglu_pure_bf16_ge_fused_zero_rate": pure_bf16_degrades_or_zeroes,
         "batch_grad_parity_b4_all_passed": bool(batch_cert["all_passed"]),
         "batch_grad_parity_b4_mode": batch_cert["selected_mode"],
+        "batch_grad_parity_scope": "SYNTHETIC_CPU_FP32_SELF_CHECK_ONLY",
+        "live_host_6criterion_certified": bool(live_parity_info["live_host_6criterion_certified"]),
+        "live_parity_certification": live_parity_info,
         "adamw_beta2_diag": beta2_diag,
         "wsd_512_integrals": wsd_diag,
         "active_lora_q_rows_summary": active_rows,
@@ -1064,8 +1759,8 @@ def _train_and_eval_r2_arm_on_split(
         alias_recs, _ = _eval_panel_full_records(bundle, alias_roots, frontend, lru, mode="full")
         opt_recs, _ = _eval_panel_full_records(bundle, opt_roots, frontend, lru, mode="full")
 
-        _, pow_sum = _eval_panel_full_records(bundle, eval_roots, frontend, lru, mode="power_68")
-        _, null_sum = _eval_panel_full_records(bundle, eval_roots, frontend, lru, mode="null_68")
+        pow_recs, pow_sum = _eval_panel_full_records(bundle, eval_roots, frontend, lru, mode="power_68")
+        null_recs, null_sum = _eval_panel_full_records(bundle, eval_roots, frontend, lru, mode="null_68")
     finally:
         cache_intact = lru.verify_and_clear()
 
@@ -1164,8 +1859,20 @@ def _train_and_eval_r2_arm_on_split(
     sign_hits = hits_by_stratum.get("SIGN_b1", 0) + hits_by_stratum.get("SIGN_decoy", 0)
     phase_im_hits = hits_by_stratum.get("PHASE_IM_PURE", 0)
 
-    cp_pow = clopper_pearson_bounds(pow_sum["strict_pass"], pow_sum["n_roots"], alpha=DEFAULT_ALPHA_ONE_SIDED)
-    cp_null = clopper_pearson_bounds(null_sum["strict_pass"], null_sum["n_roots"], alpha=DEFAULT_ALPHA_ONE_SIDED)
+    pow_root_events, pow_diag = _build_mode_control_root_events(
+        eval_roots, pow_recs, cache_intact=bool(cache_intact)
+    )
+    null_root_events, null_diag = _build_mode_control_root_events(
+        eval_roots, null_recs, cache_intact=bool(cache_intact)
+    )
+    ctrl_pow = evaluate_independent_control_events(pow_root_events, alpha=DEFAULT_ALPHA_ONE_SIDED)
+    ctrl_null = evaluate_independent_control_events(null_root_events, alpha=DEFAULT_ALPHA_ONE_SIDED)
+    derange_balance = _verify_derangement_manifest_balance(
+        derange_manifest,
+        expected_n_roots=len(eval_roots),
+        expected_k=int(derangement_k),
+        allow_tiny_mock_phase_exact=bool(mock and len(eval_roots) < 32),
+    )
     shuffle_plan = _build_shuffle_plan_descriptor(
         eval_roots, derange_manifest, adapter_audit["layers_wrapped"]
     )
@@ -1207,6 +1914,7 @@ def _train_and_eval_r2_arm_on_split(
         "jump_localize_only_strict_pass": int(jump_loc_hits),
         "delta_full_minus_shuf_ci95_by_class": cls_gap_ci,
         "derangement_manifest": derange_manifest,
+        "derangement_balance_audit": derange_balance,
         "shuffle_plan_descriptor": shuffle_plan,
         "pgf_null_report": pgf_report,
         "holm4_global_blind": evaluate_holm_stepdown(cls_pvals_gb, alpha_fwer=DEFAULT_FWER_ONE_SIDED),
@@ -1224,8 +1932,18 @@ def _train_and_eval_r2_arm_on_split(
             "alias_eq_rate": float(alias_eq_hits) / float(max(1, len(alias_roots))),
             "option_remap_eq_rate": float(opt_eq_hits) / float(max(1, opt_eq_tot)),
         },
-        "power_68": {**pow_sum, "clopper_pearson_1s95_upper": float(cp_pow["one_sided_upper"])},
-        "null_68": {**null_sum, "clopper_pearson_1s95_upper": float(cp_null["one_sided_upper"])},
+        "power_68": {
+            **pow_sum,
+            **pow_diag,
+            "clopper_pearson_1s95_upper": float(ctrl_pow["one_sided_upper"]),
+            "independent_control_events": ctrl_pow,
+        },
+        "null_68": {
+            **null_sum,
+            **null_diag,
+            "clopper_pearson_1s95_upper": float(ctrl_null["one_sided_upper"]),
+            "independent_control_events": ctrl_null,
+        },
         "bypass_passed": bool(bypass["passed"] and bypass["max_abs_diff"] == 0.0),
         "bypass_max_abs_diff": float(bypass["max_abs_diff"]),
         "cache_intact_all": bool(cache_intact),
@@ -1238,6 +1956,8 @@ def _train_and_eval_r2_arm_on_split(
         "_per_root_hits": [int(bool(r["strict_correct"])) for r in full_recs],
         "_per_root_ids": [str(r["root_id"]) for r in full_recs],
         "_per_root_odd": [bool(r["is_odd_parity"]) for r in full_recs],
+        "_power_68_root_events": pow_root_events,
+        "_null_68_root_events": null_root_events,
     }
 
     disk_receipt = {k: v for k, v in receipt.items() if not k.startswith("_")}
@@ -1296,6 +2016,12 @@ def run_exploratory_dev_screening(
     dev_derangements = build_locked_k16_derangements(
         dev_roots, split_tag=DEV_SPLIT_NAME, k=CONFIRM128_K_SHUFFLES
     )
+    dev_derange_balance = _verify_derangement_manifest_balance(
+        dev_derangements[1],
+        expected_n_roots=len(dev_roots),
+        expected_k=CONFIRM128_K_SHUFFLES,
+        allow_tiny_mock_phase_exact=bool(mock and len(dev_roots) < 32),
+    )
     dev_flip_roots = build_conjugation_flip_roots(dev_roots, verify_oracles=True)
     dev_equiv = build_r2_equivariance_roots(dev_roots)
 
@@ -1330,8 +2056,10 @@ def run_exploratory_dev_screening(
         expected_k_shuffles=CONFIRM128_K_SHUFFLES,
     )
 
-    # Check active param parity note between M2-act and M6-act
+    # Check active param parity between M2-act and M6-act (r=30)
     counts_4b = compute_qwen35_4b_active_param_counts()
+    if not counts_4b.get("within_1pct"):
+        raise DevInvariantGateError("M2-act vs M6-act r=30 active parameter parity exceeded 1%")
 
     selection_payload: dict[str, Any] = {
         "schema": "EMFF-Q6-FROZEN-DEV-SELECTION-V1",
@@ -1345,6 +2073,7 @@ def run_exploratory_dev_screening(
         "frozen_confirm_pair": list(pair),
         "active_param_counts_4b": counts_4b,
         "shuffle_alignment": shuffle_alignment,
+        "derangement_balance_audit": dev_derange_balance,
         "dev_audit": summarize_confirm128_audit(dev_roots),
         "arm_summaries": {
             ak: {
@@ -1357,12 +2086,17 @@ def run_exploratory_dev_screening(
                 "phase_im_pure_delta_mean": r["phase_im_pure_delta_mean"],
                 "uv_flip_rate": r["uv_flip"]["flip_rate"],
                 "i1_i6_passed": r["invariants_i1_i6"]["passed"],
+                "i1_i6_evil_passed": bool(r["invariants_i1_i6"]["I6_lipschitz_so2_anti_evil"]["passed"]),
                 "pgf_calibrated": r["pgf_null_report"]["calibrated"],
+                "pgf_null_role": r["pgf_null_report"]["calibration_split_role"],
+                "pgf_re_signed_im_blind_present": True,
                 "re_signed_im_blind_p": r["pgf_null_report"]["stats_v2_pgf_nulls"]["re_signed_im_blind"]["exact_upper_tail_p"],
                 "bypass_passed": r["bypass_passed"],
                 "cache_intact_all": r["cache_intact_all"],
                 "power_68_strict": r["power_68"]["strict_pass"],
                 "null_68_strict": r["null_68"]["strict_pass"],
+                "power_68_events": r["power_68"]["independent_control_events"]["k_events"],
+                "null_68_events": r["null_68"]["independent_control_events"]["k_events"],
             }
             for ak, r in arm_receipts.items()
         },
@@ -1390,20 +2124,94 @@ def run_confirm128_oneshot(
     confirm_seeds: Sequence[int] | None = None,
     steps_override: int | None = None,
     mock_num_layers: int = 4,
+    target_split: str = S22R2_CONFIRM_SPLIT_NAME,
+    e1_auth_receipt_path: Path | str | None = None,
+    e1_auth_report: Mapping[str, Any] | None = None,
+    current_session_id: str | None = None,
+    wave_b_state: Mapping[str, Any] | None = None,
+    live_dev_i1_i6_audits: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Execute the SINGLE frozen comparison on `stage22_r2_atomic_confirm128`.
 
-    Hard fail-closed guarantees:
-      - Requires verified `1B-T` precondition receipt.
-      - Requires `frozen_dev_selection.json` written prior to confirmation.
-      - Acquires exclusive-create `confirm128_oneshot_lock.json` BEFORE generating
-        or evaluating `confirm128` (prevents retries or multiple rounds forever!).
-      - Enforces matching `backend_tuple` across dev selection and both confirm arms.
+    Hard fail-closed guarantees (checked BEFORE lock reservation or any evaluator call):
+      - Refuses `confirm32`, `blind64`, `blind128_v2`, or any non-`confirm128` target split.
+      - Requires verified `1B-T` precondition receipt (non-mock in live mode).
+      - Requires verified Checkpoint E1 authorization receipt (`e1_authorized==True`,
+        `is_mock==False`, `confirm32==SPENT`, `blind64==SEALED_UNTOUCHED`, no Q0-Q5
+        session piggybacking) in live mode (Dot #59 Choice A).
+      - Checks BOTH `confirm128_oneshot_lock.json` and `confirm128_lock.json` BEFORE
+        invoking `confirm128` builder or evaluator.
+      - Validates `frozen_dev_selection.json` AND ALL dev invariants (`I1-I6`/`F_evil`,
+        `K=16` split-locked balanced derangements, `Re`-signed `Im`-blind PGF null,
+        `M2-act` vs `M6-act r=30` active-param match) BEFORE reserving lock or evaluating.
+      - Wires F1 certified BnB global supremum (`certified_global_supremum == True`) and
+        root-ID-deduplicated `evaluate_independent_control_events` into the gate.
+      - Keeps `n_confirm == 128` live strictly un-inflated (never `128 * 16 = 2048`).
     """
     assert_not_blind64_path(out_dir)
-    assert_split_not_spent(S22R2_CONFIRM_SPLIT_NAME)
+    locked_split = assert_target_split_is_confirm128(target_split)
+    assert_split_not_spent(locked_split)
+    if "stage22_atomic_confirm32" not in SPENT_SPLITS or SPENT_SPLITS["stage22_atomic_confirm32"] != "SPENT":
+        raise RequestedSplitForbiddenError("Registry invariant broken: stage22_atomic_confirm32 must be SPENT")
+
     if not precondition_report.get("verified"):
         raise PreemptionGuardError("One-shot confirm128 requires a verified 1B-T precondition receipt")
+    if not mock:
+        if precondition_report.get("receipt_is_mock") is not False:
+            raise PreemptionGuardError("Mock 1B-T precondition rejected for live confirm128")
+        if precondition_report.get("receipt_verdict") != "PASS":
+            raise PreemptionGuardError("Live confirm128 requires 1B-T receipt_verdict == 'PASS'")
+
+    # Enforce Checkpoint E1 post-Q5 authorization & Choice A session isolation BEFORE any lock/eval!
+    precond_sha = str(precondition_report["receipt_sha256"])
+    if e1_auth_receipt_path is not None:
+        e1_verified = verify_e1_authorization_receipt(
+            e1_auth_receipt_path,
+            precondition_1bt_receipt_sha256=precond_sha,
+            mock=mock,
+            current_session_id=current_session_id,
+            wave_b_state=wave_b_state,
+            expected_backend_tuple=backend_tuple,
+        )
+    elif e1_auth_report is not None:
+        if wave_b_state is not None and (
+            wave_b_state.get("q0_q5_session_active") is True
+            or str(wave_b_state.get("active_session_scope", "")).strip().upper() in FORBIDDEN_Q0_Q5_SESSION_SCOPES
+        ):
+            raise SessionIsolationError("Q6 cannot piggyback inside an active Q0-Q5 session (Dot #59 Choice A).")
+        e1_verified = dict(e1_auth_report)
+        if not mock:
+            if e1_verified.get("e1_authorized") is not True or e1_verified.get("is_mock") is not False:
+                raise E1AuthorizationError("Live confirm128 requires verified non-mock e1_authorized==True")
+            if e1_verified.get("confirm32") != "SPENT" or e1_verified.get("blind64") != "SEALED_UNTOUCHED":
+                raise E1AuthorizationError("Live confirm128 requires confirm32==SPENT and blind64==SEALED_UNTOUCHED")
+            if e1_verified.get("piggyback_in_q0_q5_session") is not False:
+                raise SessionIsolationError("Q6 cannot piggyback inside a Q0-Q5 session (Dot #59 Choice A).")
+            if e1_verified.get("session_scope") != POST_E1_Q6_SESSION_SCOPE:
+                raise SessionIsolationError(
+                    f"Live confirm128 requires session_scope={POST_E1_Q6_SESSION_SCOPE!r}."
+                )
+            q05_s = e1_verified.get("q0_q5_session_id")
+            q6_s = e1_verified.get("q6_session_id")
+            if not isinstance(q05_s, str) or not isinstance(q6_s, str) or not q05_s.strip() or not q6_s.strip() or q05_s.strip() == q6_s.strip():
+                raise SessionIsolationError("Live confirm128 requires distinct non-empty q0_q5_session_id and q6_session_id.")
+            if current_session_id is not None and str(current_session_id).strip() != q6_s.strip():
+                raise SessionIsolationError("Current runtime session_id mismatch vs authorized q6_session_id.")
+            if e1_verified.get("q5_1bt_receipt_sha256") != precond_sha:
+                raise E1AuthorizationError("E1 authorization receipt SHA mismatch vs 1B-T precondition")
+    else:
+        e1_verified = verify_e1_authorization_receipt(
+            None,
+            precondition_1bt_receipt_sha256=precond_sha,
+            mock=mock,
+            current_session_id=current_session_id,
+            wave_b_state=wave_b_state,
+            expected_backend_tuple=backend_tuple,
+        )
+
+    # Check existing one-shot lock (both confirm128_oneshot_lock.json AND confirm128_lock.json) BEFORE dev read/eval!
+    ledger = Confirm128OneShotLedger(out_dir / ONE_SHOT_LOCK_FILENAME)
+    ledger.assert_not_spent()
 
     sel_path = out_dir / FROZEN_DEV_SELECTION_FILENAME
     if not sel_path.is_file():
@@ -1411,23 +2219,27 @@ def run_confirm128_oneshot(
             f"Missing {FROZEN_DEV_SELECTION_FILENAME}; run exploratory dev screening first."
         )
     sel_data, sel_sha = read_finite_json(sel_path)
-    if sel_data.get("backend_tuple") != backend_tuple.to_dict():
-        raise RuntimeError("Backend tuple mismatch between frozen dev selection and confirm128")
-    if sel_data.get("precondition_1bt_receipt_sha256") != str(precondition_report["receipt_sha256"]):
-        raise PreemptionGuardError("1B-T receipt SHA-256 mismatch vs frozen dev selection")
+    dev_inv_audit = verify_dev_selection_invariants(
+        sel_data,
+        backend_tuple=backend_tuple,
+        precondition_receipt_sha256=precond_sha,
+        mock=mock,
+        live_dev_i1_i6_audits=live_dev_i1_i6_audits,
+    )
 
     frozen_arms = list(sel_data["frozen_confirm_pair"])
-    if len(frozen_arms) != 2 or frozen_arms[0] == frozen_arms[1]:
-        raise ValueError(f"Invalid frozen_confirm_pair: {frozen_arms}")
     arm_a, arm_b = frozen_arms[0], frozen_arms[1]
 
     n_pc = int(confirm_per_class) if confirm_per_class is not None else (4 if mock else S22R2_CONFIRM_PER_CLASS)
+    if not mock and n_pc != S22R2_CONFIRM_PER_CLASS:
+        raise ValueError(
+            f"Live confirm128 requires exact n_per_class={S22R2_CONFIRM_PER_CLASS} (n_confirm=128 strictly un-inflated), got {n_pc}"
+        )
     seeds = tuple(int(s) for s in confirm_seeds) if confirm_seeds is not None else ((22100,) if mock else S22R2_CONFIRM_SEEDS)
 
     # Atomic exclusive-create ONE-SHOT reservation BEFORE touching `confirm128`!
-    ledger = Confirm128OneShotLedger(out_dir / ONE_SHOT_LOCK_FILENAME)
     lock_info = ledger.reserve_one_shot(
-        precondition_receipt_sha256=str(precondition_report["receipt_sha256"]),
+        precondition_receipt_sha256=precond_sha,
         frozen_dev_selection_sha256=sel_sha,
         frozen_arms=(arm_a, arm_b),
         frozen_seeds=seeds,
@@ -1435,6 +2247,7 @@ def run_confirm128_oneshot(
         derangement_k=CONFIRM128_K_SHUFFLES,
         n_per_class=n_pc,
         is_mock=mock,
+        e1_auth_receipt_sha256=e1_verified.get("receipt_sha256"),
     )
 
     try:
@@ -1442,11 +2255,23 @@ def run_confirm128_oneshot(
         confirm_dir.mkdir(parents=True, exist_ok=True)
         confirm_roots = build_stage22_r2_atomic_confirm128(
             n_per_class=n_pc,
-            split_name=S22R2_CONFIRM_SPLIT_NAME,
+            split_name=locked_split,
             verify_oracles=True,
         )
+        expected_n_roots = 4 * n_pc
+        if len(confirm_roots) != expected_n_roots:
+            raise ValueError(f"confirm128 root count mismatch: {len(confirm_roots)} != {expected_n_roots}")
+        if not mock and len(confirm_roots) != CONFIRM128_N_ROOTS:
+            raise ValueError(f"Live confirm128 must have exact n_roots={CONFIRM128_N_ROOTS}, got {len(confirm_roots)}")
+
         locked_derangements = build_locked_k16_derangements(
-            confirm_roots, split_tag=S22R2_CONFIRM_SPLIT_NAME, k=CONFIRM128_K_SHUFFLES
+            confirm_roots, split_tag=locked_split, k=CONFIRM128_K_SHUFFLES
+        )
+        confirm_derange_balance = _verify_derangement_manifest_balance(
+            locked_derangements[1],
+            expected_n_roots=len(confirm_roots),
+            expected_k=CONFIRM128_K_SHUFFLES,
+            allow_tiny_mock_phase_exact=bool(mock and len(confirm_roots) < 32),
         )
         locked_flip_roots = build_conjugation_flip_roots(confirm_roots, verify_oracles=True)
         locked_equiv = build_r2_equivariance_roots(confirm_roots)
@@ -1461,7 +2286,7 @@ def run_confirm128_oneshot(
                     arm_key=ak,
                     seed=s,
                     eval_roots=confirm_roots,
-                    eval_split_tag=S22R2_CONFIRM_SPLIT_NAME,
+                    eval_split_tag=locked_split,
                     calibration_split_role="independent_calibration",
                     out_dir=confirm_dir,
                     device=device,
@@ -1514,7 +2339,7 @@ def run_confirm128_oneshot(
             seed=22058,
         )
 
-        # Binary paired inference (seed 0 representative for exact Tango + unconditional non-zero check)
+        # Binary paired inference (seed 0): F1 certified BnB global supremum on ALL roots & ODD subset
         hits_a0 = by_arm_runs[arm_a][0]["_per_root_hits"]
         hits_b0 = by_arm_runs[arm_b][0]["_per_root_hits"]
         tango_all = tango_score_test_and_ci(
@@ -1525,23 +2350,71 @@ def run_confirm128_oneshot(
             hits_a0, hits_b0, margin=0.0, alpha=DEFAULT_ALPHA_ONE_SIDED, alternative="greater",
             root_ids_a=root_ids, root_ids_b=root_ids, compute_ci=False,
         )
+        uncond_cert_all = _verify_certified_uncond_result(
+            uncond_all, label=f"{arm_a}_minus_{arm_b}_all", expected_n_roots=n_roots
+        )
+
+        odd_idx = np.nonzero(odd_mask)[0].tolist()
+        odd_hits_a0 = [hits_a0[i] for i in odd_idx]
+        odd_hits_b0 = [hits_b0[i] for i in odd_idx]
+        odd_root_ids = [root_ids[i] for i in odd_idx]
+        uncond_odd = exact_unconditional_paired_diff_test(
+            odd_hits_a0, odd_hits_b0, margin=0.0, alpha=DEFAULT_ALPHA_ONE_SIDED, alternative="greater",
+            root_ids_a=odd_root_ids, root_ids_b=odd_root_ids, compute_ci=False,
+        )
+        uncond_cert_odd = _verify_certified_uncond_result(
+            uncond_odd, label=f"{arm_a}_minus_{arm_b}_odd", expected_n_roots=len(odd_idx)
+        )
+
         odd_mcnemar_a_vs_b = compute_odd_parity_mcnemar(
             [bool(x) for x in hits_a0], [bool(x) for x in hits_b0], is_odd_mask=odd_mask.tolist()
         )
 
+        # Root-ID-deduplicated independent negative-control event accounting across ALL arms x ALL seeds!
+        pow_entries: list[tuple[str, bool]] = []
+        null_entries: list[tuple[str, bool]] = []
+        union_entries: list[tuple[str, bool]] = []
+        for ak in (arm_a, arm_b):
+            for r_obj in by_arm_runs[ak]:
+                p_ev = r_obj["_power_68_root_events"]
+                n_ev = r_obj["_null_68_root_events"]
+                for rid in root_ids:
+                    pv = bool(p_ev[rid])
+                    nv = bool(n_ev[rid])
+                    pow_entries.append((rid, pv))
+                    null_entries.append((rid, nv))
+                    union_entries.append((rid, pv or nv))
+        ctrl_pow_all = evaluate_independent_control_events(pow_entries, alpha=DEFAULT_ALPHA_ONE_SIDED)
+        ctrl_null_all = evaluate_independent_control_events(null_entries, alpha=DEFAULT_ALPHA_ONE_SIDED)
+        ctrl_union_all = evaluate_independent_control_events(union_entries, alpha=DEFAULT_ALPHA_ONE_SIDED)
+        if int(ctrl_union_all["n_independent_roots"]) != n_roots:
+            raise StatisticalCertificationError(
+                f"Control root denominator mismatch: {ctrl_union_all['n_independent_roots']} != {n_roots}"
+            )
+
         # Per-arm Holm-4 global-blind & Re-signed Im-blind verification + hard vetoes
         a0 = by_arm_runs[arm_a][0]
         b0 = by_arm_runs[arm_b][0]
+        all_runs_flat = by_arm_runs[arm_a] + by_arm_runs[arm_b]
         scale_32 = float(n_pc) / 32.0
         vetoes = {
-            "power_68_zero_both": bool(a0["power_68"]["strict_pass"] == 0 and b0["power_68"]["strict_pass"] == 0),
-            "null_68_zero_both": bool(a0["null_68"]["strict_pass"] == 0 and b0["null_68"]["strict_pass"] == 0),
-            "bypass_zero_both": bool(a0["bypass_passed"] and b0["bypass_passed"]),
-            "cache_intact_both": bool(a0["cache_intact_all"] and b0["cache_intact_all"]),
-            "i1_i6_pass_both": bool(a0["invariants_i1_i6"]["passed"] and b0["invariants_i1_i6"]["passed"]),
+            "power_68_zero_all_arms": bool(ctrl_pow_all["controls_passed"]),
+            "null_68_zero_all_arms": bool(ctrl_null_all["controls_passed"]),
+            "independent_controls_union_zero": bool(ctrl_union_all["controls_passed"]),
+            "bypass_zero_all_arms": bool(all(r["bypass_passed"] for r in all_runs_flat)),
+            "cache_intact_all_arms": bool(all(r["cache_intact_all"] for r in all_runs_flat)),
+            "i1_i6_pass_all_arms": bool(all(r["invariants_i1_i6"]["passed"] for r in all_runs_flat)),
             "alias_eq_ok": bool(a0["equivariance"]["alias_eq_rate"] >= CONFIRM_ALIAS_EQ_MIN),
             "opt_remap_eq_ok": bool(a0["equivariance"]["option_remap_eq_rate"] >= CONFIRM_OPT_REMAP_EQ_MIN),
             "uv_flip_ok": bool(a0["uv_flip"]["flip_rate"] >= CONFIRM_UV_FLIP_MIN_RATE),
+            "uncond_all_certified_supremum": bool(uncond_cert_all["certified_global_supremum"]),
+            "uncond_odd_certified_supremum": bool(uncond_cert_odd["certified_global_supremum"]),
+            "n_roots_not_inflated": bool(
+                n_roots == expected_n_roots
+                and shuffle_alignment["effective_sample_size_roots"] == n_roots
+                and not shuffle_alignment["k_shuffle_inflated"]
+            ),
+            "m2_vs_m6_active_params_matched": bool(dev_inv_audit["m2_vs_m6_within_1pct"]),
         }
         hard_vetoes_ok = all(vetoes.values())
         logit_diff_mean = float(np.mean(diff_vec))
@@ -1563,19 +2436,22 @@ def run_confirm128_oneshot(
             )
         )
 
-        # Evaluate Holm & Bonferroni on the 2-component confirmatory check (logit diff + odd parity)
+        # Evaluate Holm & Bonferroni using certified BnB global-supremum p-values (no uncertified grid max!)
         confirm_family_ps = {
             f"{arm_a}_minus_{arm_b}_logit": perm_p,
-            f"{arm_a}_vs_{arm_b}_odd_mcnemar": float(odd_mcnemar_a_vs_b["p_one_sided_a_gt_b"]),
+            f"{arm_a}_minus_{arm_b}_binary_uncond_certified": float(uncond_cert_all["p_value"]),
+            f"{arm_a}_minus_{arm_b}_odd_uncond_certified": float(uncond_cert_odd["p_value"]),
         }
         summary: dict[str, Any] = {
             "schema": "EMFF-Q6-CONFIRM128-ONESHOT-SUMMARY-V1",
             "glue_spec_id": GLUE_SPEC_ID,
-            "split_name": S22R2_CONFIRM_SPLIT_NAME,
+            "split_name": locked_split,
             "is_one_shot": True,
             "lock_sha256": lock_info["lock_sha256"],
-            "precondition_1bt_receipt_sha256": str(precondition_report["receipt_sha256"]),
+            "precondition_1bt_receipt_sha256": precond_sha,
+            "e1_authorization": e1_verified,
             "frozen_dev_selection_sha256": sel_sha,
+            "dev_invariant_audit": dev_inv_audit,
             "frozen_arms": [arm_a, arm_b],
             "frozen_seeds": list(seeds),
             "backend_tuple": backend_tuple.to_dict(),
@@ -1583,6 +2459,7 @@ def run_confirm128_oneshot(
             "k_shuffles": CONFIRM128_K_SHUFFLES,
             "k_shuffle_inflated_to_2048": False,
             "confirm128_audit": summarize_confirm128_audit(confirm_roots),
+            "derangement_balance_audit": confirm_derange_balance,
             "shuffle_alignment": shuffle_alignment,
             "paired_logit_contrast": {
                 "contrast": f"{arm_a} - {arm_b}",
@@ -1594,7 +2471,20 @@ def run_confirm128_oneshot(
             "paired_binary_seed0": {
                 "tango_score_1s": tango_all,
                 "exact_unconditional_1s": uncond_all,
-                "odd_parity_mcnemar": odd_mcnemar_a_vs_b,
+                "exact_unconditional_odd_1s": uncond_odd,
+                "odd_parity_mcnemar_diag": odd_mcnemar_a_vs_b,
+            },
+            "statistical_certification": {
+                "certified_global_supremum": bool(
+                    uncond_cert_all["certified_global_supremum"] and uncond_cert_odd["certified_global_supremum"]
+                ),
+                "all_roots": uncond_cert_all,
+                "odd_parity_roots": uncond_cert_odd,
+            },
+            "independent_control_events": {
+                "power_68": ctrl_pow_all,
+                "null_68": ctrl_null_all,
+                "union_all_controls": ctrl_union_all,
             },
             "multiplicity": {
                 "holm_stepdown": evaluate_holm_stepdown(confirm_family_ps, alpha_fwer=DEFAULT_FWER_ONE_SIDED),
@@ -1611,7 +2501,11 @@ def run_confirm128_oneshot(
             "verdict": (
                 "PASS_MOCK_DIAGNOSTIC"
                 if mock
-                else ("PASS_NATIVE_CONJUGATION" if arm_a_passes_native else "FAIL_OR_STALLED")
+                else (
+                    "FAIL_CONTROLS"
+                    if not ctrl_union_all["controls_passed"]
+                    else ("PASS_NATIVE_CONJUGATION" if arm_a_passes_native else "FAIL_OR_STALLED")
+                )
             ),
             "is_mock": bool(mock),
         }
@@ -1653,6 +2547,7 @@ def run_conditional_herm16_knockin(
     mock_num_layers: int = 4,
 ) -> dict[str, Any]:
     """Run `C-Herm16` strictly segregated in `B-Cont-Fixed-Herm16` on disjoint `stage22_r2_herm16_diag`."""
+    assert_not_blind64_path(out_dir)
     trig = evaluate_herm16_trigger(confirm_summary, force_upper_bound=force_upper_bound)
     if not trig["should_run"]:
         rep = {
@@ -1728,6 +2623,10 @@ def run_full_waveb_q6_pipeline(
     mock: bool = True,
     wave_b_manifest_path: Path | str | None = None,
     wave_b_state_path: Path | str | None = None,
+    e1_auth_receipt_path: Path | str | None = None,
+    current_session_id: str | None = None,
+    target_split: str = S22R2_CONFIRM_SPLIT_NAME,
+    live_parity_receipt_path: Path | str | None = None,
     confirm_arms: Sequence[str] = DEFAULT_FROZEN_CONFIRM_PAIR,
     confirm_seeds: Sequence[int] | None = None,
     steps_override: int | None = None,
@@ -1735,12 +2634,21 @@ def run_full_waveb_q6_pipeline(
     power_mc_n: int = 1000,
     mock_num_layers: int = 4,
 ) -> dict[str, Any]:
-    """Execute complete Post-1B-T Wave-B Q6 (`1C-Conjugation`) glue pipeline."""
+    """Execute complete Post-E1 Wave-B Q6 (`1C-Conjugation`) glue pipeline."""
     t0 = time.monotonic()
     out_p = Path(out_dir)
     assert_not_blind64_path(out_p)
+    locked_split = assert_target_split_is_confirm128(target_split)
+    Confirm128OneShotLedger(out_p / ONE_SHOT_LOCK_FILENAME).assert_not_spent()
     out_p.mkdir(parents=True, exist_ok=True)
     backend = lock_backend_tuple(device)
+
+    wave_b_state_data: dict[str, Any] | None = None
+    if wave_b_state_path is not None:
+        sp = Path(wave_b_state_path)
+        assert_not_blind64_path(sp)
+        if sp.is_file():
+            wave_b_state_data, _ = read_finite_json(sp)
 
     guard = GpuStopSafetyGuard(
         receipt_path=out_p / "gpu_stop_safety_receipt.json",
@@ -1748,7 +2656,7 @@ def run_full_waveb_q6_pipeline(
         install_signal_handlers=False,
     )
     with guard:
-        # 1. Hard 1B-T precondition (cannot preempt Q5!)
+        # 1. Hard 1B-T precondition + Choice A Checkpoint E1 authorization (cannot preempt Q5 or piggyback!)
         precond = verify_1bt_precondition(
             receipt_1bt_path,
             mock=mock,
@@ -1756,8 +2664,21 @@ def run_full_waveb_q6_pipeline(
             wave_b_state_path=wave_b_state_path,
             expected_backend_tuple=backend,
         )
+        e1_auth = verify_e1_authorization_receipt(
+            e1_auth_receipt_path,
+            precondition_1bt_receipt_sha256=str(precond["receipt_sha256"]),
+            mock=mock,
+            current_session_id=current_session_id,
+            wave_b_state=wave_b_state_data,
+            expected_backend_tuple=backend,
+        )
         # 2. Q14 matched-exit-dtype SwiGLU parity + batch-grad cert + L4 microbench
-        q14_bundle = run_q14_parity_and_clip_bundle(mock=mock, device=device, dtype_str=dtype_str)
+        q14_bundle = run_q14_parity_and_clip_bundle(
+            mock=mock,
+            device=device,
+            dtype_str=dtype_str,
+            live_parity_receipt_path=live_parity_receipt_path,
+        )
         if not q14_bundle["passed"]:
             raise RuntimeError("Q14 parity / clip / L4 Phase-0 gate failed; halting before Q6 GPU work.")
         write_finite_json_lf(out_p / "q14_parity_and_clip_bundle.json", q14_bundle)
@@ -1806,6 +2727,10 @@ def run_full_waveb_q6_pipeline(
             confirm_seeds=confirm_seeds,
             steps_override=steps_override,
             mock_num_layers=mock_num_layers,
+            target_split=locked_split,
+            e1_auth_report=e1_auth,
+            current_session_id=current_session_id,
+            wave_b_state=wave_b_state_data,
         )
 
         # 7. Conditional C-Herm16 knock-in on disjoint `stage22_r2_herm16_diag`
@@ -1828,7 +2753,9 @@ def run_full_waveb_q6_pipeline(
             "is_mock": bool(mock),
             "backend_tuple": backend.to_dict(),
             "precondition_1bt": precond,
+            "e1_authorization": e1_auth,
             "q14_parity_passed": bool(q14_bundle["passed"]),
+            "q14_live_6criterion_certified": bool(q14_bundle["live_host_6criterion_certified"]),
             "q12_power_mc_effective_n": int(q12_power["effective_sample_size_roots"]),
             "q12_k_shuffle_inflated": bool(q12_power["k_shuffle_inflated_to_2048"]),
             "reply_probe_position": reply_probe["probe_position"],
@@ -1840,6 +2767,12 @@ def run_full_waveb_q6_pipeline(
             "confirm128_summary_sha256": confirm_sum["summary_sha256"],
             "confirm128_effective_n": int(confirm_sum["n_roots_effective"]),
             "confirm128_k_shuffles": int(confirm_sum["k_shuffles"]),
+            "confirm128_certified_global_supremum": bool(
+                confirm_sum["statistical_certification"]["certified_global_supremum"]
+            ),
+            "confirm128_controls_passed": bool(
+                confirm_sum["independent_control_events"]["union_all_controls"]["controls_passed"]
+            ),
             "confirm128_lock_filename": ONE_SHOT_LOCK_FILENAME,
             "herm16_executed": bool(herm16_rep["executed"]),
             "herm16_verdict": herm16_rep["verdict"],
@@ -1924,6 +2857,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     p_cf = sub.add_parser("confirm-oneshot", help="Run ONE-SHOT frozen confirmation on stage22_r2_atomic_confirm128.")
     p_cf.add_argument("--1bt-receipt", dest="receipt_1bt", type=Path, required=True)
+    p_cf.add_argument("--e1-receipt", dest="receipt_e1", type=Path, default=None)
+    p_cf.add_argument("--state", type=Path, default=None)
+    p_cf.add_argument("--session-id", dest="session_id", default=None)
+    p_cf.add_argument("--target-split", dest="target_split", default=S22R2_CONFIRM_SPLIT_NAME)
     p_cf.add_argument("--out-dir", type=Path, required=True)
     p_cf.add_argument("--confirm-seeds", default=None)
     p_cf.add_argument("--device", default="cpu")
@@ -1931,8 +2868,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_cf.add_argument("--steps", type=int, default=None)
     p_cf.add_argument("--mock", action="store_true")
 
-    p_run = sub.add_parser("run", help="Run full Wave-B Q6 pipeline (1B-T guard -> Q14 -> Q12 -> dev -> confirm -> Herm16).")
+    p_run = sub.add_parser("run", help="Run full Wave-B Q6 pipeline (1B-T/E1 guard -> Q14 -> Q12 -> dev -> confirm -> Herm16).")
     p_run.add_argument("--1bt-receipt", dest="receipt_1bt", type=Path, required=True)
+    p_run.add_argument("--e1-receipt", dest="receipt_e1", type=Path, default=None)
+    p_run.add_argument("--live-parity-receipt", dest="live_parity_receipt", type=Path, default=None)
+    p_run.add_argument("--session-id", dest="session_id", default=None)
+    p_run.add_argument("--target-split", dest="target_split", default=S22R2_CONFIRM_SPLIT_NAME)
     p_run.add_argument("--out-dir", type=Path, required=True)
     p_run.add_argument("--manifest", type=Path, default=None)
     p_run.add_argument("--state", type=Path, default=None)
@@ -1984,7 +2925,17 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.cmd == "confirm-oneshot":
         bt = lock_backend_tuple(args.device)
-        precond = verify_1bt_precondition(args.receipt_1bt, mock=bool(args.mock), expected_backend_tuple=bt)
+        wb_state_data = None
+        if args.state is not None:
+            assert_not_blind64_path(args.state)
+            if Path(args.state).is_file():
+                wb_state_data, _ = read_finite_json(Path(args.state))
+        precond = verify_1bt_precondition(
+            args.receipt_1bt,
+            mock=bool(args.mock),
+            wave_b_state_path=args.state,
+            expected_backend_tuple=bt,
+        )
         seeds = (
             [int(x.strip()) for x in str(args.confirm_seeds).split(",") if x.strip()]
             if args.confirm_seeds
@@ -1999,6 +2950,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             mock=bool(args.mock),
             confirm_seeds=seeds,
             steps_override=args.steps,
+            target_split=args.target_split,
+            e1_auth_receipt_path=args.receipt_e1,
+            current_session_id=args.session_id,
+            wave_b_state=wb_state_data,
         )
         print(json.dumps({"verdict": rep["verdict"], "summary_sha256": rep["summary_sha256"]}, indent=2, sort_keys=True))
         return 0
@@ -2017,6 +2972,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         mock=bool(args.mock),
         wave_b_manifest_path=args.manifest,
         wave_b_state_path=args.state,
+        e1_auth_receipt_path=args.receipt_e1,
+        current_session_id=args.session_id,
+        target_split=args.target_split,
+        live_parity_receipt_path=args.live_parity_receipt,
         confirm_arms=pair,
         confirm_seeds=seeds,
         steps_override=args.steps,
