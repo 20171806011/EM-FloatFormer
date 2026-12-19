@@ -1,0 +1,1105 @@
+{
+  "audit_scope": {
+    "blind128_v2_created": false,
+    "blind64_accessed": false,
+    "crlf_test_scan_glob": [
+      "research/stage22_*/tests/*.py",
+      "publication/stage22_*/tests/*.py"
+    ],
+    "local_lean_executed": false,
+    "read_only_repo_audit": true,
+    "target_packages": [
+      "research/stage22_host_1a_v2",
+      "research/stage22_codecs_v2",
+      "research/stage22_phys_1b_v2",
+      "research/stage22_stats_v2",
+      "research/stage22_parity_strict",
+      "research/stage22_glrt_calib",
+      "research/stage22_ticket_v2",
+      "research/stage22_r2_audit",
+      "research/stage22_bcont_1c_v2",
+      "research/stage22_l4_engine",
+      "research/stage22_formal_sync",
+      "publication/stage22_main_ml_v2",
+      "publication/stage22_paper_a_v2",
+      "publication/stage22_paper_b_v2",
+      "publication/stage22_companion_note"
+    ],
+    "waveb_glue_edited": false
+  },
+  "findings": [
+    {
+      "category": "semantic_cross_package",
+      "fix": "Harmonize all three validators onto one canonical `(active_q_only, isolate_q_gate)` contract with shared cross-package test.",
+      "line": 216,
+      "message": "Ruling H6 flag contradiction: `research/stage22_host_1a_v2/train_eval_s22a_v2.py:219` and `research/stage22_bcont_1c_v2/runner_1c_v2.py:189` require `(compact/p0_act=True, isolate_q_gate=True)`, whereas `l4_accel_primitives.validate_qproj_flags` rejects `(True, True)` and requires `(True, False)`.",
+      "path": "research/stage22_l4_engine/l4_accel_primitives.py",
+      "rule_id": "RT09_H6_FLAG_CONTRADICTION",
+      "severity": "P0",
+      "snippet": "def validate_qproj_flags(*, compact_q_only: bool, isolate_q_gate: bool) -> None:"
+    },
+    {
+      "category": "semantic_control_counter",
+      "fix": "Change to `total_hits = b1_hits + ab_hits + b2_comp_hits + b2_jump_hits` (and track deduplicated root IDs).",
+      "line": 2733,
+      "message": "`_summarize_control_panel_hits` omits `b2_jump_hits` from `total_hits`; B2-jump false admissions on power_68/null_68 report 0.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT10_CONTROL_COUNTER_OMISSION",
+      "severity": "P0",
+      "snippet": "total_hits = b1_hits + ab_hits + b2_comp_hits"
+    },
+    {
+      "category": "semantic_control_counter",
+      "fix": "Use `_summarize_control_panel_hits(ev_p68, count_key=\"power_68_count\")[\"hit_count\"]` (including `b2_jump_hits`) and same for `ev_n68`.",
+      "line": 3179,
+      "message": "`cmd_run_a_d0r_v2` passes only `B2.comp_strict_roots` for `power_68_count`/`null_68_count`, ignoring B1, B_ABST, and B2-jump.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT10_CONTROL_COUNTER_OMISSION",
+      "severity": "P0",
+      "snippet": "\"power_68_count\": ev_p68[\"B2\"][\"comp_strict_roots\"],"
+    },
+    {
+      "category": "file_existence_bypass",
+      "fix": "Persist `codec_name` in checkpoint payload and require `expected_codec_name` match inside `load_verified_v2_checkpoint`.",
+      "line": 2401,
+      "message": "`save_verified_v2_checkpoint` / `load_verified_v2_checkpoint` do not store or validate `codec_name`, enabling silent cross-codec checkpoint resume.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT11_UNRECEIPTED_CKPT_NO_CODEC",
+      "severity": "P0",
+      "snippet": "def load_verified_v2_checkpoint("
+    },
+    {
+      "category": "file_existence_bypass",
+      "fix": "Verify `a_s1_v2_receipt.json` status, `codec_name`, and `checkpoint_lora_sha256` before loading `a_s1_final.pt`.",
+      "line": 3134,
+      "message": "`cmd_run_a_d0r_v2` loads `a_s1_final.pt` without verifying `a_s1_v2_receipt.json` (`PASS_SIGNAL_GROUNDED`, matching `codec_name` and SHA-256).",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT11_UNRECEIPTED_CKPT_NO_CODEC",
+      "severity": "P0",
+      "snippet": "s1_ckpt_path = out_dir / \"checkpoints\" / \"a_s1_final.pt\""
+    },
+    {
+      "category": "file_existence_bypass",
+      "fix": "Verify `a_s1_v2_receipt.json` status, `codec_name`, and `checkpoint_lora_sha256` before launching A-S2.",
+      "line": 3218,
+      "message": "`cmd_run_a_s2_v2` loads `a_s1_final.pt` without verifying `a_s1_v2_receipt.json` (`PASS_SIGNAL_GROUNDED`, matching `codec_name` and SHA-256).",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT11_UNRECEIPTED_CKPT_NO_CODEC",
+      "severity": "P0",
+      "snippet": "s1_ckpt_path = source_ckpt if source_ckpt is not None else (out_dir / \"checkpoints\" / \"a_s1_final.pt\")"
+    },
+    {
+      "category": "semantic_gate_bypass",
+      "fix": "Set `\"requires_e1_signoff\": True` for `Q6` and enforce it inside `validate_wave_b_manifest`.",
+      "line": 217,
+      "message": "Stage `Q6` sets `requires_e1_signoff: False`, contradicting docstring `[E1 SIGN-OFF GATE]` and Dot #59 ruling (no pre-authorization for Q6/Q7).",
+      "path": "research/stage22_l4_engine/wave_b_l4_plan.py",
+      "rule_id": "RT12_WAVEB_E1_SIGNOFF_FALSE",
+      "severity": "P0",
+      "snippet": "\"requires_e1_signoff\": False,"
+    },
+    {
+      "category": "semantic_gate_bypass",
+      "fix": "Set `\"requires_e1_signoff\": True` for `Q7` and enforce it inside `validate_wave_b_manifest`.",
+      "line": 238,
+      "message": "Stage `Q7` sets `requires_e1_signoff: False`, contradicting docstring `[E1 SIGN-OFF GATE]` and Dot #59 ruling (no pre-authorization for Q6/Q7).",
+      "path": "research/stage22_l4_engine/wave_b_l4_plan.py",
+      "rule_id": "RT12_WAVEB_E1_SIGNOFF_FALSE",
+      "severity": "P0",
+      "snippet": "\"requires_e1_signoff\": False,"
+    },
+    {
+      "category": "semantic_gate_bypass",
+      "fix": "Include `and all(v == 0 for v in d_host_false_adm)` in `nyq_rej_ok`.",
+      "line": 2101,
+      "message": "`nyq_rej_ok` checks `d_glrt_rej_ok` and `d_rule_false_adm` but omits `d_host_false_adm`; frozen-host false admissions on `nyquist_1p15pi` do not fail `passed`.",
+      "path": "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py",
+      "rule_id": "RT13_NYQUIST_HOST_UNCHECKED",
+      "severity": "P0",
+      "snippet": "nyq_rej_ok = (len(d_glrt_rej_ok) == nd_eval) and all(v == 1 for v in d_glrt_rej_ok) and all(v == 0 for v in d_rule_false_adm)"
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Default `mock: bool = False` so live execution is the default and mock is explicit.",
+      "line": 316,
+      "message": "Live entrypoint `load_s22r2_host_bundle` defaults keyword-only `mock=True`; callers omitting `mock=False` silently run mock mode.",
+      "path": "research/stage22_bcont_1c_v2/runner_1c_v2.py",
+      "rule_id": "RT04_DEFAULT_MOCK_TRUE",
+      "severity": "P1",
+      "snippet": "def load_s22r2_host_bundle("
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Default `mock: bool = False` so live execution is the default and mock is explicit.",
+      "line": 1418,
+      "message": "Live entrypoint `run_r2_arm` defaults keyword-only `mock=True`; callers omitting `mock=False` silently run mock mode.",
+      "path": "research/stage22_bcont_1c_v2/runner_1c_v2.py",
+      "rule_id": "RT04_DEFAULT_MOCK_TRUE",
+      "severity": "P1",
+      "snippet": "def run_r2_arm("
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Default `mock: bool = False` so live execution is the default and mock is explicit.",
+      "line": 3066,
+      "message": "Live entrypoint `cmd_run_a_s1_v2` defaults keyword-only `mock=True`; callers omitting `mock=False` silently run mock mode.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT04_DEFAULT_MOCK_TRUE",
+      "severity": "P1",
+      "snippet": "def cmd_run_a_s1_v2("
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Default `mock: bool = False` so live execution is the default and mock is explicit.",
+      "line": 3122,
+      "message": "Live entrypoint `cmd_run_a_d0r_v2` defaults keyword-only `mock=True`; callers omitting `mock=False` silently run mock mode.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT04_DEFAULT_MOCK_TRUE",
+      "severity": "P1",
+      "snippet": "def cmd_run_a_d0r_v2("
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Default `mock: bool = False` so live execution is the default and mock is explicit.",
+      "line": 3205,
+      "message": "Live entrypoint `cmd_run_a_s2_v2` defaults keyword-only `mock=True`; callers omitting `mock=False` silently run mock mode.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT04_DEFAULT_MOCK_TRUE",
+      "severity": "P1",
+      "snippet": "def cmd_run_a_s2_v2("
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Default `mock: bool = False` so live execution is the default and mock is explicit.",
+      "line": 525,
+      "message": "Live entrypoint `run_phase0_parity_suite` defaults keyword-only `mock=True`; callers omitting `mock=False` silently run mock mode.",
+      "path": "research/stage22_l4_engine/parity_microbench.py",
+      "rule_id": "RT04_DEFAULT_MOCK_TRUE",
+      "severity": "P1",
+      "snippet": "def run_phase0_parity_suite("
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Require explicit validated mode/codec and raise `ValueError` instead of falling back to `'base352'`.",
+      "line": 1086,
+      "message": "Silent `or 'base352'` fallback substitutes default execution mode/codec on empty input.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT04_SILENT_LIVE_FALLBACK",
+      "severity": "P1",
+      "snippet": "cname = str(codec_name or \"base352\").strip()"
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Require explicit validated mode/codec and raise `ValueError` instead of falling back to `'base352'`.",
+      "line": 1099,
+      "message": "Silent `or 'base352'` fallback substitutes default execution mode/codec on empty input.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT04_SILENT_LIVE_FALLBACK",
+      "severity": "P1",
+      "snippet": "self._codec_name = str(codec_name or \"base352\").strip()"
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Require explicit validated mode/codec and raise `ValueError` instead of falling back to `'base352'`.",
+      "line": 1165,
+      "message": "Silent `or 'base352'` fallback substitutes default execution mode/codec on empty input.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT04_SILENT_LIVE_FALLBACK",
+      "severity": "P1",
+      "snippet": "cname = str(codec_name or \"base352\").strip()"
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Require explicit validated mode/codec and raise `ValueError` instead of falling back to `'base352'`.",
+      "line": 2787,
+      "message": "Silent `or 'base352'` fallback substitutes default execution mode/codec on empty input.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT04_SILENT_LIVE_FALLBACK",
+      "severity": "P1",
+      "snippet": "if str(codec_name or \"base352\").strip() == \"base352\":"
+    },
+    {
+      "category": "prose_overclaims",
+      "fix": "Update `dot58_note` to record the completed Run 50444329180 upgrade (177 frozen + 16 additive = 193).",
+      "line": 6,
+      "message": "Internal contradiction in `FORMAL_THEOREM_MAP_V2.json`: `ci_gate_status` is `UPGRADED_WITH_CLOUD_CI_RECEIPT` (193), yet `dot58_note` says count stays strictly at 177.",
+      "path": "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V2.json",
+      "rule_id": "RT07_FORMAL_STATUS_STALE",
+      "severity": "P1",
+      "snippet": "\"dot58_note\": \"Dot #58 clause #6 cited 177->185 for an earlier 8-headline T1-T8 sketch. The actual Stage22_CFO_Unwrap.lean module contains 16 public Lean declarations (6 flagshi..."
+    },
+    {
+      "category": "semantic_gate_bypass",
+      "fix": "Add `if sid in {\"Q6\", \"Q7\"} and st.get(\"requires_e1_signoff\") is not True: errors.append(...)`.",
+      "line": 282,
+      "message": "`validate_wave_b_manifest` never checks `requires_e1_signoff == True` for post-Q5 stages (`Q6`, `Q7`).",
+      "path": "research/stage22_l4_engine/wave_b_l4_plan.py",
+      "rule_id": "RT12_WAVEB_E1_SIGNOFF_FALSE",
+      "severity": "P1",
+      "snippet": "def validate_wave_b_manifest(manifest: dict[str, Any]) -> dict[str, Any]:"
+    },
+    {
+      "category": "semantic_stats",
+      "fix": "Replace with `research.stage22_stats_v2.paired_nonzero_inference.evaluate_primary_k2_family` (exact unconditional / Tango score inversion).",
+      "line": 1479,
+      "message": "`holm_k2_summary` feeds conditional zero-diff McNemar p-values (`delta=0`) into Holm K=2 alongside non-zero margin `lb > +0.20` and percentile bootstrap NI `> -0.05/-0.08`.",
+      "path": "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py",
+      "rule_id": "RT14_ZERO_DIFF_MCNEMAR_NONZERO_MARGIN",
+      "severity": "P1",
+      "snippet": "deg_res[\"panels\"][p][\"paired\"][\"EM2_vs_B0_PHYS\"][\"exact_mcnemar_1s_root_strict\"]["
+    },
+    {
+      "category": "metric_aliasing",
+      "fix": "Run the true `T_B0_PHYS` frontend path (or rename key to `T_EDGE_PROXY`) so `T_B0_PHYS` is never silently proxied.",
+      "line": 1785,
+      "message": "In `evaluate_1bt_hol_on_frozen_host_v2`, `T_B0_PHYS` passes `g_t` (identical to `T_EDGE`, labeled `raw_unfaded_edge_coherence`).",
+      "path": "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py",
+      "rule_id": "RT15_B0_PROXY_ALIAS",
+      "severity": "P1",
+      "snippet": "diagnostics={\"subpanel\": \"A\", \"arm\": \"T_B0_PHYS\", \"proxy_note\": \"raw_unfaded_edge_coherence\"},"
+    },
+    {
+      "category": "semantic_physics",
+      "fix": "Tighten admission to `|nu_f| < pi/256` or pair with full-burst matched-filter unwrapping and keep GLRT labeled `UNCERTIFIED`.",
+      "line": 564,
+      "message": "`abs(nu_f) > 0.05` permits 4.0744x the alias-free safe half-width `pi/256 = 0.012272 rad/sample` (2.0372 alias periods); GLRT table marks operating points `UNCERTIFIED`.",
+      "path": "research/stage22_phys_1b_v2/frontend_1bt_v2.py",
+      "rule_id": "RT15_CFO_HALFWIDTH_UNSAFE",
+      "severity": "P1",
+      "snippet": "if abs(nu_f) > float(cfo_max_rad):"
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Standardize on one canonical baseline codec ID (`base352`) with strict rejection of unknown aliases.",
+      "line": 80,
+      "message": "3-way baseline codec naming drift detected across packages: research/stage22_codecs_v2/__init__.py:base352, research/stage22_phys_1b_v2/frontend_1bt_v2.py:legacy_352, research/stage22_l4_engine/wave_b_l4_plan.py:base_352.",
+      "path": "research/stage22_l4_engine/wave_b_l4_plan.py",
+      "rule_id": "RT15_CODEC_NAMING_DRIFT",
+      "severity": "P1",
+      "snippet": "\"primary_codec\": \"base_352\","
+    },
+    {
+      "category": "semantic_fail_open",
+      "fix": "Require exact denominators `b2_n == 64`, `nondeg64_n == 64`, and `t12_n == 16` for non-mock gate evaluation.",
+      "line": 2315,
+      "message": "`evaluate_a_s2_gate_v2` accepts arbitrary denominators via proportional scaling (e.g., `1/1` passes `60/64`).",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT15_DENOMINATOR_SCALING_BYPASS",
+      "severity": "P1",
+      "snippet": "\"b2_comp_ge_60_64\": (b2_n_i > 0 and (b2_comp_strict >= 60 if b2_n_i == 64 else b2_comp_strict / float(b2_n_i) >= 60.0 / 64.0)),"
+    },
+    {
+      "category": "semantic_fail_open",
+      "fix": "Require all `impl_checks` keys explicitly and fail closed (`STOP_IMPLEMENTATION`) if any key is missing.",
+      "line": 2067,
+      "message": "`classify_a_d0r_stop_status_v2` defaults missing `impl_checks` keys (`cache_intact_all`, `bypass_passed`, `teacher_forcing`, `power_68_count`, `null_68_count`) to passing values.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT15_FAIL_OPEN_GATE_DEFAULTS",
+      "severity": "P1",
+      "snippet": "cache_ok = bool(impl_checks.get(\"cache_intact_all\", True))"
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Emit `status = \"PASS_MOCK_DIAGNOSTIC\"` when `mock=True` (matching `eval_1bt_frozen_host_v2.py`).",
+      "line": 3300,
+      "message": "`cmd_run_a_s2_v2` emits `\"status\": \"PASS\"` when `mock=True` instead of a mock-scoped status.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT15_MOCK_EMITS_PASS",
+      "severity": "P1",
+      "snippet": "status = \"PASS\""
+    },
+    {
+      "category": "semantic_fail_open",
+      "fix": "Set `status='PASS_PARTIAL_DIAGNOSTIC'` (never `passed=True` for gating) whenever `max_roots_per_subpanel` caps any subpanel.",
+      "line": 1656,
+      "message": "`evaluate_1bt_hol_on_frozen_host_v2` permits `max_roots_per_subpanel` truncation (`na_eval < na_total`) while still returning `passed=True`.",
+      "path": "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py",
+      "rule_id": "RT15_PARTIAL_SUBPANEL_PASS",
+      "severity": "P1",
+      "snippet": "max_roots_per_subpanel: int | None = None,"
+    },
+    {
+      "category": "hardcoded_cp_zero",
+      "fix": "Pass the observed deduplicated event count `k_events` (including any false admission), never literal `0`.",
+      "line": 588,
+      "message": "Call to `clopper_pearson_upper_1s` passes literal integer `0` as event count.",
+      "path": "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py",
+      "rule_id": "RT01_HARDCODED_CP_ZERO",
+      "severity": "P2",
+      "snippet": "return clopper_pearson_upper_1s(0, n_trials, alpha=alpha)"
+    },
+    {
+      "category": "hardcoded_cp_zero",
+      "fix": "Pass the observed deduplicated event count `k_events` (including any false admission), never literal `0`.",
+      "line": 156,
+      "message": "Call to `clopper_pearson_bounds` passes literal integer `0` as event count.",
+      "path": "research/stage22_stats_v2/multiseed_and_power_sim.py",
+      "rule_id": "RT01_HARDCODED_CP_ZERO",
+      "severity": "P2",
+      "snippet": "\"0/64\": clopper_pearson_bounds(0, 64, alpha=0.05)[\"one_sided_upper\"],"
+    },
+    {
+      "category": "hardcoded_cp_zero",
+      "fix": "Pass the observed deduplicated event count `k_events` (including any false admission), never literal `0`.",
+      "line": 157,
+      "message": "Call to `clopper_pearson_bounds` passes literal integer `0` as event count.",
+      "path": "research/stage22_stats_v2/multiseed_and_power_sim.py",
+      "rule_id": "RT01_HARDCODED_CP_ZERO",
+      "severity": "P2",
+      "snippet": "\"0/128\": clopper_pearson_bounds(0, 128, alpha=0.05)[\"one_sided_upper\"],"
+    },
+    {
+      "category": "hardcoded_cp_zero",
+      "fix": "Pass the observed deduplicated event count `k_events` (including any false admission), never literal `0`.",
+      "line": 158,
+      "message": "Call to `clopper_pearson_bounds` passes literal integer `0` as event count.",
+      "path": "research/stage22_stats_v2/multiseed_and_power_sim.py",
+      "rule_id": "RT01_HARDCODED_CP_ZERO",
+      "severity": "P2",
+      "snippet": "\"0/256\": clopper_pearson_bounds(0, 256, alpha=0.05)[\"one_sided_upper\"],"
+    },
+    {
+      "category": "hardcoded_cp_zero",
+      "fix": "Pass the observed deduplicated event count `k_events` (including any false admission), never literal `0`.",
+      "line": 2537,
+      "message": "Call to `clopper_pearson_bounds` passes literal integer `0` as event count.",
+      "path": "research/stage22_stats_v2/paired_nonzero_inference.py",
+      "rule_id": "RT01_HARDCODED_CP_ZERO",
+      "severity": "P2",
+      "snippet": "f\"0/{n}\": clopper_pearson_bounds(0, n, alpha=0.05)[\"one_sided_upper\"]"
+    },
+    {
+      "category": "prose_overclaims",
+      "fix": "Synchronize doc/manuscript status to Dot #59 Clause #6 (Unwrap Run 50444329180; 177 frozen + 16 additive = 193; 109 private helpers).",
+      "line": 48,
+      "message": "Stale formal-status text `Planned additive `Stage22_CFO_Unwrap.lean`` lags `FORMAL_THEOREM_MAP_V2.json` (`UPGRADED_WITH_CLOUD_CI_RECEIPT`, 193, 109 private helpers in Unwrap).",
+      "path": "publication/stage22_main_ml_v2/ARTIFACT_PROVENANCE.md",
+      "rule_id": "RT07_FORMAL_STATUS_STALE",
+      "severity": "P2",
+      "snippet": "| Planned additive `Stage22_CFO_Unwrap.lean` (`T1–T8` + HW) | `PENDING` | `PENDING` | `PENDING` | **Do NOT promote `177 -> 185` until green CI URL & per-item audit land** |"
+    },
+    {
+      "category": "prose_overclaims",
+      "fix": "Synchronize doc/manuscript status to Dot #59 Clause #6 (Unwrap Run 50444329180; 177 frozen + 16 additive = 193; 109 private helpers).",
+      "line": 23,
+      "message": "Stale formal-status text `PENDING_CLOUD_CI_RUN` lags `FORMAL_THEOREM_MAP_V2.json` (`UPGRADED_WITH_CLOUD_CI_RECEIPT`, 193, 109 private helpers in Unwrap).",
+      "path": "publication/stage22_paper_a_v2/README.md",
+      "rule_id": "RT07_FORMAL_STATUS_STALE",
+      "severity": "P2",
+      "snippet": "- **`PENDING_CLOUD_CI_RUN` (excluded from the 177 verified count):**"
+    },
+    {
+      "category": "prose_overclaims",
+      "fix": "Synchronize doc/manuscript status to Dot #59 Clause #6 (Unwrap Run 50444329180; 177 frozen + 16 additive = 193; 109 private helpers).",
+      "line": 59,
+      "message": "Stale formal-status text `PENDING_CLOUD_CI_RUN` lags `FORMAL_THEOREM_MAP_V2.json` (`UPGRADED_WITH_CLOUD_CI_RECEIPT`, 193, 109 private helpers in Unwrap).",
+      "path": "publication/stage22_paper_a_v2/main.tex",
+      "rule_id": "RT07_FORMAL_STATUS_STALE",
+      "severity": "P2",
+      "snippet": "Four main results anchor the verified core: (i) exact two-witness regime non-identifiability versus three-view skewness inversion, sharp Fr<BS>'echet paired-error variance bound..."
+    },
+    {
+      "category": "prose_overclaims",
+      "fix": "Synchronize doc/manuscript status to Dot #59 Clause #6 (Unwrap Run 50444329180; 177 frozen + 16 additive = 193; 109 private helpers).",
+      "line": 15,
+      "message": "Stale formal-status text ``92` private helper lemmas` lags `FORMAL_THEOREM_MAP_V2.json` (`UPGRADED_WITH_CLOUD_CI_RECEIPT`, 193, 109 private helpers in Unwrap).",
+      "path": "research/stage22_formal_sync/README.md",
+      "rule_id": "RT07_FORMAL_STATUS_STALE",
+      "severity": "P2",
+      "snippet": "- **Additive module (`research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean`):** `16` public Lean declarations (`6` Paper A flagship theorems `T1`–`T6`, `1` flagship lemma `T1..."
+    },
+    {
+      "category": "prose_overclaims",
+      "fix": "Synchronize doc/manuscript status to Dot #59 Clause #6 (Unwrap Run 50444329180; 177 frozen + 16 additive = 193; 109 private helpers).",
+      "line": 16,
+      "message": "Stale formal-status text `All `16` remain `PENDING_CLOUD_CI`` lags `FORMAL_THEOREM_MAP_V2.json` (`UPGRADED_WITH_CLOUD_CI_RECEIPT`, 193, 109 private helpers in Unwrap).",
+      "path": "research/stage22_formal_sync/README.md",
+      "rule_id": "RT07_FORMAL_STATUS_STALE",
+      "severity": "P2",
+      "snippet": "- **Note on Dot #58 #6 (`177 -> 185`):** Dot #58 cited `177 -> 185` for an earlier 8-headline `T1`–`T8` sketch. The landed `Stage22_CFO_Unwrap.lean` contains `16` public Lean de..."
+    },
+    {
+      "category": "prose_overclaims",
+      "fix": "Update to '177 frozen + 16 Stage22_CFO_Unwrap = 193 total public declarations (per Dot #59 Clause #6)'.",
+      "line": 95,
+      "message": "References superseded 177 -> 185 headline count rather than landed 177 + 16 = 193.",
+      "path": "publication/stage22_main_ml_v2/ARTIFACT_PROVENANCE.md",
+      "rule_id": "RT07_PROSE_177_TO_185",
+      "severity": "P2",
+      "snippet": "6. **Item 6 (Additive Lean & `PB-v2`):** `177 -> 185` is **not** automatic; `CRT(256,255)` exact existence vs `>= 30 dB` noisy coverage are separated; `PB-v2` requires matched l..."
+    },
+    {
+      "category": "prose_overclaims",
+      "fix": "Update to '177 frozen + 16 Stage22_CFO_Unwrap = 193 total public declarations (per Dot #59 Clause #6)'.",
+      "line": 16,
+      "message": "References superseded 177 -> 185 headline count rather than landed 177 + 16 = 193.",
+      "path": "research/stage22_formal_sync/README.md",
+      "rule_id": "RT07_PROSE_177_TO_185",
+      "severity": "P2",
+      "snippet": "- **Note on Dot #58 #6 (`177 -> 185`):** Dot #58 cited `177 -> 185` for an earlier 8-headline `T1`–`T8` sketch. The landed `Stage22_CFO_Unwrap.lean` contains `16` public Lean de..."
+    },
+    {
+      "category": "prose_overclaims",
+      "fix": "Update to '177 frozen + 16 Stage22_CFO_Unwrap = 193 total public declarations (per Dot #59 Clause #6)'.",
+      "line": 1221,
+      "message": "References superseded 177 -> 185 headline count rather than landed 177 + 16 = 193.",
+      "path": "research/stage22_formal_sync/sync_formal_theorem_map_v2.py",
+      "rule_id": "RT07_PROSE_177_TO_185",
+      "severity": "P2",
+      "snippet": "\"Dot #58 clause #6 cited 177->185 for an earlier 8-headline T1-T8 sketch. \""
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 117,
+      "message": "[PUBLICATION_EXEMPT] Raw CR/CRLF byte check in publication test (protected by `/publication/** -text !eol`, brittle if copied to `research/**`).",
+      "path": "publication/stage22_figures_kit/tests/test_figures_kit.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"{stem}.svg contains CR\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 206,
+      "message": "[PUBLICATION_EXEMPT] Raw CR/CRLF byte check in publication test (protected by `/publication/** -text !eol`, brittle if copied to `research/**`).",
+      "path": "publication/stage22_figures_kit/tests/test_figures_kit.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"CR found in {p.relative_to(PKG_DIR)}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 218,
+      "message": "[PUBLICATION_EXEMPT] Raw CR/CRLF byte check in publication test (protected by `/publication/** -text !eol`, brittle if copied to `research/**`).",
+      "path": "publication/stage22_figures_kit/tests/test_figures_kit.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 70,
+      "message": "[PUBLICATION_EXEMPT] Raw CR/CRLF byte check in publication test (protected by `/publication/** -text !eol`, brittle if copied to `research/**`).",
+      "path": "publication/stage22_main_ml_v2/tests/test_main_ml_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 567,
+      "message": "[PUBLICATION_EXEMPT] Raw CR/CRLF byte check in publication test (protected by `/publication/** -text !eol`, brittle if copied to `research/**`).",
+      "path": "publication/stage22_paper_a_theory/tests/test_paper_a_integrity.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"CR/CRLF line ending detected in {rel}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 307,
+      "message": "[PUBLICATION_EXEMPT] Raw CR/CRLF byte check in publication test (protected by `/publication/** -text !eol`, brittle if copied to `research/**`).",
+      "path": "publication/stage22_paper_b_hardware/tests/test_paper_b_integrity.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"CR/CRLF line ending found in {p.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 275,
+      "message": "[PUBLICATION_EXEMPT] Raw CR/CRLF byte check in publication test (protected by `/publication/** -text !eol`, brittle if copied to `research/**`).",
+      "path": "publication/stage22_review/tests/test_cross_paper_review.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"CR/CRLF line ending detected in {rel}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 404,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_1c_waveb_glue/tests/test_waveb_q6_1c_glue.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF found in {fp.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 547,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_bcont_1c/tests/test_stage22_bcont_1c.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF line ending in {p.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 445,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_bcont_1c_v2/tests/test_stage22_bcont_1c_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 273,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_c63_forensics/tests/test_c63_forensics.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"CR byte found in {fp.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 283,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_c63_forensics/tests/test_c63_forensics.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", sha_raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 322,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_circuit_probe/tests/test_circuit_probe.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 363,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_circuit_probe/tests/test_circuit_probe.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF found in {p.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 181,
+      "message": "[GENERATED_TMP] Raw CR/CRLF check targets generated/temp buffer (low checkout brittleness; enforces LF on writer output).",
+      "path": "research/stage22_codecs_v2/tests/test_codecs_signed_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(\"<CR>\", encoded)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 132,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_crossarch/tests/test_s5_crossarch.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 177,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_cu_governor/tests/test_cu_governor.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(\"<CR>\", text)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 472,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_cu_governor/tests/test_cu_governor.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 446,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_dot59_packet/tests/test_dot59_packet.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw_json)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 447,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_dot59_packet/tests/test_dot59_packet.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw_md)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 436,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_evidence/tests/test_stage22_evidence.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"CR/CRLF found in {rel}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 217,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_formal_sync/tests/test_formal_sync.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 316,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_formal_sync/tests/test_formal_sync.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 320,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_glrt_calib/tests/test_glrt_calib.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF forbidden: {path}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 697,
+      "message": "[GUARDED_OS_OR_GIT] Raw CR/CRLF check is guarded by `os.name != 'nt'` or `git check-attr` (low Windows brittleness).",
+      "path": "research/stage22_host_1a/tests/test_stage22_host_1a.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "if b\"<CRLF>\" in raw:"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 714,
+      "message": "[GUARDED_GIT_INDEX] Raw CRLF check targets git index blob (safe across Windows `.gitattributes` checkouts).",
+      "path": "research/stage22_host_1a/tests/test_stage22_host_1a.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "and blob.returncode == 0 and b\"<CRLF>\" not in blob.stdout"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 482,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_host_1a_compact/tests/test_stage22_compact_ablation.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF detected in {path.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 625,
+      "message": "[GENERATED_TMP] Raw CR/CRLF check targets generated/temp buffer (low checkout brittleness; enforces LF on writer output).",
+      "path": "research/stage22_host_1a_v2/tests/test_stage22_host_1a_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", s2_json_path.read_bytes())"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 681,
+      "message": "[GUARDED_GIT_INDEX] Raw CRLF check targets git index blob (safe across Windows `.gitattributes` checkouts).",
+      "path": "research/stage22_host_1a_v2/tests/test_stage22_host_1a_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", idx_raw, f\"CRLF found in git index for {repo_rel}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 689,
+      "message": "[GUARDED_OS_OR_GIT] Raw CR/CRLF check is guarded by `os.name != 'nt'` or `git check-attr` (low Windows brittleness).",
+      "path": "research/stage22_host_1a_v2/tests/test_stage22_host_1a_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF found in {p.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 192,
+      "message": "[GENERATED_TMP] Raw CR/CRLF check targets generated/temp buffer (low checkout brittleness; enforces LF on writer output).",
+      "path": "research/stage22_integration_audit/tests/test_integration_audit.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", payload)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 695,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_parity_strict/tests/test_parity_strict.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 396,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_phys_1b/tests/test_stage22_phys_1b.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF forbidden (pure LF required): {rel}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 732,
+      "message": "[GUARDED_OS_OR_GIT] Raw CR/CRLF check is guarded by `os.name != 'nt'` or `git check-attr` (low Windows brittleness).",
+      "path": "research/stage22_phys_1b_v2/tests/test_stage22_phys_1b_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"CRLF in {p.relative_to(PKG_ROOT)}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 734,
+      "message": "[GUARDED_OS_OR_GIT] Raw CR/CRLF check is guarded by `os.name != 'nt'` or `git check-attr` (low Windows brittleness).",
+      "path": "research/stage22_phys_1b_v2/tests/test_stage22_phys_1b_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw.replace(b\"<CRLF>\", b\"\"), f\"Lone CR in {p.relative_to(PKG_ROOT)}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 461,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_r2/tests/test_stage22_r2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF detected in {path.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 479,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_r2/tests/test_stage22_r2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", mf_raw, f\"CRLF in {pkg_dir.name}/SHA256SUMS\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 400,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_r2_audit/tests/test_stage22_r2_audit.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", manifest_bytes)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 420,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_r2_audit/tests/test_stage22_r2_audit.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, msg=f\"CRLF found in {rel}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 200,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_repro_manifest/tests/test_repro_manifest.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"CR byte found in {rel}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 435,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_scale_08b/tests/test_scale_08b.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 454,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_scale_08b/tests/test_scale_08b.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw, f\"CRLF detected in {p.relative_to(PKG_ROOT)}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 882,
+      "message": "[GUARDED_OS_OR_GIT] Raw CR/CRLF check is guarded by `os.name != 'nt'` or `git check-attr` (low Windows brittleness).",
+      "path": "research/stage22_stats_v2/tests/test_stats_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", manifest_raw, msg=\"CRLF detected in SHA256SUMS on POSIX\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 908,
+      "message": "[GUARDED_OS_OR_GIT] Raw CR/CRLF check is guarded by `os.name != 'nt'` or `git check-attr` (low Windows brittleness).",
+      "path": "research/stage22_stats_v2/tests/test_stats_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, msg=f\"CRLF detected in {rel}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 487,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_ticket_v2/tests/test_ticket_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF in {path.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 512,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_ticket_v2/tests/test_ticket_v2.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", mf_raw, \"CRLF in SHA256SUMS\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 111,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_track1d/tests/test_track1d.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 203,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_track1d_eval_suite/tests/test_track1d_hardened.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 204,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_track1d_eval_suite/tests/test_track1d_hardened.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CR>\", raw)"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 210,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_waveb_glue/tests/test_waveb_q0_q5_glue.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF detected in {jf.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Check git index blob (`git show :<path>`) or exempt clean `eol=crlf` checkouts via `git check-attr eol`, or add `/research/stage22_*/** -text !eol` (repo owner).",
+      "line": 1017,
+      "message": "[UNGUARDED_TRACKED] Brittle raw CR/CRLF byte check on tracked `research/stage22_*` file; `.gitattributes` enforces `* text=auto eol=crlf` on Windows checkouts.",
+      "path": "research/stage22_waveb_runner/tests/test_waveb_runner.py",
+      "rule_id": "RT08_CRLF_TEST_BRITTLENESS",
+      "severity": "P2",
+      "snippet": "self.assertNotIn(b\"<CRLF>\", raw, f\"CRLF found in {path.name}\")"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Verify pure LF in git index/CI or exempt signed JSON paths from `eol=crlf` in `.gitattributes`.",
+      "line": 448,
+      "message": "Runtime loader rejects CRLF bytes on tracked `research/**` JSON files affected by `.gitattributes` `* text=auto eol=crlf`.",
+      "path": "research/stage22_r2_audit/c63_negative_control_archive.py",
+      "rule_id": "RT08_RUNTIME_CRLF_REJECTION",
+      "severity": "P2",
+      "snippet": "if b\"<CR>\" in b:"
+    },
+    {
+      "category": "crlf_test_brittleness",
+      "fix": "Verify pure LF in git index/CI or exempt signed JSON paths from `eol=crlf` in `.gitattributes`.",
+      "line": 175,
+      "message": "Runtime loader rejects CRLF bytes on tracked `research/**` JSON files affected by `.gitattributes` `* text=auto eol=crlf`.",
+      "path": "research/stage22_ticket_v2/build_ticket_v2.py",
+      "rule_id": "RT08_RUNTIME_CRLF_REJECTION",
+      "severity": "P2",
+      "snippet": "if b\"<CRLF>\" in raw:"
+    },
+    {
+      "category": "semantic_cross_package",
+      "fix": "Document arm-specific H6 flags per Q6 sub-arm (`C-QGate-Bal` vs `M2-act`/`M6-act`).",
+      "line": 213,
+      "message": "Stage `Q6` sets `(compact_q_only=False, isolate_q_gate=False)` while `Q0-Q5, Q7` set `(True, False)`; align with harmonized Ruling H6.",
+      "path": "research/stage22_l4_engine/wave_b_l4_plan.py",
+      "rule_id": "RT09_H6_FLAG_CONTRADICTION",
+      "severity": "P2",
+      "snippet": "\"compact_q_only\": False,"
+    },
+    {
+      "category": "semantic_hygiene",
+      "fix": "Skip the `free_A_clamp_B` forward call explicitly when `pred_a_digit is None` and record `None` instead of substituting `gold_a`.",
+      "line": 1719,
+      "message": "`evaluate_s22a_v2_5replay_clamp` substitutes `a_for_r3 = gold_a` when `pred_a_digit is None` (later masked at L1757).",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT15_DIAGNOSTIC_HYGIENE",
+      "severity": "P2",
+      "snippet": "a_for_r3 = gold_a"
+    },
+    {
+      "category": "semantic_hygiene",
+      "fix": "Return `None` (undefined) when `c_err_a_free == 0` rather than `1.0`.",
+      "line": 1803,
+      "message": "`rescue_fraction_clamp_a` returns `1.0` when denominator `c_err_a_free == 0`.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT15_DIAGNOSTIC_HYGIENE",
+      "severity": "P2",
+      "snippet": "\"rescue_fraction_clamp_a\": (c_rescued_by_clamp_a / float(c_err_a_free)) if c_err_a_free > 0 else 1.0,"
+    },
+    {
+      "category": "semantic_hygiene",
+      "fix": "Gate on `per_view_b_given_gold_a_acc_4view` (or evaluate forced items separately).",
+      "line": 3161,
+      "message": "`cmd_run_a_d0r_v2` pools `eval_4view_sum_items + forced_b2_sum_items` in `pv_diag`, mixing forced items into `per_view_b_given_gold_a_acc`.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT15_DIAGNOSTIC_HYGIENE",
+      "severity": "P2",
+      "snippet": "pv_diag = evaluate_s22a_v2_per_view_ce(bundle, man[\"eval_4view_sum_items\"] + man[\"forced_b2_sum_items\"], micro_batch_size=eff_mb, codec_name=codec_name)"
+    },
+    {
+      "category": "semantic_stats",
+      "fix": "Set `\"certified_global_supremum\": bool(converged)` (and expose `\"valid_outer_upper_bound\": True` separately).",
+      "line": 906,
+      "message": "`\"certified_global_supremum\": True` is set unconditionally even when `bnb_converged` is `False` (still an outward enclosure UB, but label misleads readers).",
+      "path": "research/stage22_stats_v2/paired_nonzero_inference.py",
+      "rule_id": "RT15_DIAGNOSTIC_HYGIENE",
+      "severity": "P2",
+      "snippet": "\"certified_global_supremum\": True,"
+    },
+    {
+      "category": "silent_live_fallback",
+      "fix": "Keep `S22A_V2_D0R_PASS_THRESH` and emit `PASS_MOCK_DIAGNOSTIC` for mock runs.",
+      "line": 3183,
+      "message": "`cmd_run_a_d0r_v2` sets `pass_thresh=0` under `mock=True`, allowing empty/zero mock runs to emit `PASS`.",
+      "path": "research/stage22_host_1a_v2/train_eval_s22a_v2.py",
+      "rule_id": "RT15_MOCK_EMITS_PASS",
+      "severity": "P2",
+      "snippet": "pass_thresh=(0 if mock else S22A_V2_D0R_PASS_THRESH),"
+    }
+  ],
+  "gitattributes_summary": {
+    "disk_line_ending_counts": {
+      "publication_crlf_files": 0,
+      "publication_lf_files": 16,
+      "research_crlf_files": 56,
+      "research_lf_files": 0
+    },
+    "exists": true,
+    "has_global_eol_crlf": true,
+    "publication_excluded": true,
+    "research_excluded": false
+  },
+  "schema_id": "stage22_redteam_findings_v1",
+  "summary": {
+    "by_category": {
+      "crlf_test_brittleness": 53,
+      "file_existence_bypass": 3,
+      "hardcoded_cp_zero": 5,
+      "metric_aliasing": 1,
+      "prose_overclaims": 9,
+      "semantic_control_counter": 2,
+      "semantic_cross_package": 2,
+      "semantic_fail_open": 3,
+      "semantic_gate_bypass": 4,
+      "semantic_hygiene": 3,
+      "semantic_physics": 1,
+      "semantic_stats": 2,
+      "silent_live_fallback": 13
+    },
+    "by_rule": {
+      "RT01_HARDCODED_CP_ZERO": 5,
+      "RT04_DEFAULT_MOCK_TRUE": 6,
+      "RT04_SILENT_LIVE_FALLBACK": 4,
+      "RT07_FORMAL_STATUS_STALE": 6,
+      "RT07_PROSE_177_TO_185": 3,
+      "RT08_CRLF_TEST_BRITTLENESS": 51,
+      "RT08_RUNTIME_CRLF_REJECTION": 2,
+      "RT09_H6_FLAG_CONTRADICTION": 2,
+      "RT10_CONTROL_COUNTER_OMISSION": 2,
+      "RT11_UNRECEIPTED_CKPT_NO_CODEC": 3,
+      "RT12_WAVEB_E1_SIGNOFF_FALSE": 3,
+      "RT13_NYQUIST_HOST_UNCHECKED": 1,
+      "RT14_ZERO_DIFF_MCNEMAR_NONZERO_MARGIN": 1,
+      "RT15_B0_PROXY_ALIAS": 1,
+      "RT15_CFO_HALFWIDTH_UNSAFE": 1,
+      "RT15_CODEC_NAMING_DRIFT": 1,
+      "RT15_DENOMINATOR_SCALING_BYPASS": 1,
+      "RT15_DIAGNOSTIC_HYGIENE": 4,
+      "RT15_FAIL_OPEN_GATE_DEFAULTS": 1,
+      "RT15_MOCK_EMITS_PASS": 2,
+      "RT15_PARTIAL_SUBPANEL_PASS": 1
+    },
+    "by_severity": {
+      "P0": 9,
+      "P1": 20,
+      "P2": 72
+    },
+    "scanned_package_files": 103,
+    "scanned_prose_json_files": 31,
+    "scanned_python_files": 72,
+    "scanned_stage22_test_files": 72,
+    "total_findings": 101
+  }
+}
