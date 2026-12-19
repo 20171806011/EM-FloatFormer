@@ -25,9 +25,14 @@ from research.stage22_phys_1b_v2.panels_1bt_hol import ALL_PANELS_1BT_V2
 WAVEB_GLUE_SPEC_ID: str = "EMFF-STAGE22-WAVEB-GLUE-V1"
 WAVEB_GLUE_SCHEMA_VERSION: str = "stage22_waveb_q0_q5_v1"
 
-# Ordered Q0-Q5 execution stages
+# Ordered Q0-Q5 execution stages & 3-state execution mode lock
 WAVEB_STAGES: tuple[str, ...] = ("q0", "q1", "q2", "q3", "q4", "q5")
 WAVEB_CLI_STAGE_CHOICES: tuple[str, ...] = ("q0", "q1", "q2", "q3", "q4", "q5", "all")
+WAVEB_EXECUTION_MODES: tuple[str, ...] = (
+    "BATCHED_CACHED",
+    "BATCHED_B4_UNCACHED",
+    "SERIAL_B1_UNCACHED",
+)
 
 # Q0 thresholds (Step-0 archived 352 5-replay + M16 16-step SIGN probe)
 Q0_MIN_RESCUE_A_FRAC: float = 0.50
@@ -90,6 +95,7 @@ Q4_BANNED_CODEC_ALIASES: frozenset[str] = frozenset(
 )
 Q4_TORACLE_MIN_HITS_64: int = 58
 Q4_TORACLE_MAX_DROP_VS_10DB_64: int = 3
+Q4_COMPACT_PARITY_MAX_DROP_VS_BASE352_64: int = 2
 Q4_TORACLE_SNR_GRID_DB: tuple[float, ...] = (0.0, 5.0, 10.0, 20.0)
 Q4_COLON_PROMOTE_A_DELTA_PP: float = 0.03
 Q4_COLON_PROMOTE_ERR_A_REL_DROP: float = 0.30
@@ -198,6 +204,7 @@ __all__ = [
     "Q4_BANNED_CODEC_ALIASES",
     "Q4_COLON_PROMOTE_A_DELTA_PP",
     "Q4_COLON_PROMOTE_ERR_A_REL_DROP",
+    "Q4_COMPACT_PARITY_MAX_DROP_VS_BASE352_64",
     "Q4_TORACLE_MAX_DROP_VS_10DB_64",
     "Q4_TORACLE_MIN_HITS_64",
     "Q4_TORACLE_SNR_GRID_DB",
@@ -215,6 +222,7 @@ __all__ = [
     "Q5_PREREGISTERED_LIVE_N_ROOTS",
     "Q5_PREREGISTERED_LIVE_PANELS",
     "WAVEB_CLI_STAGE_CHOICES",
+    "WAVEB_EXECUTION_MODES",
     "WAVEB_GLUE_SCHEMA_VERSION",
     "WAVEB_GLUE_SPEC_ID",
     "WAVEB_STAGES",

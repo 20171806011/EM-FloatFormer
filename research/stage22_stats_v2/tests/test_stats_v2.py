@@ -894,6 +894,76 @@ class TestPairedNonZeroInference(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluate_independent_control_events(bad)  # type: ignore[arg-type]
 
+    def test_razor_edge_n128_and_n64_outward_decimal_bnb_speed_and_duality(self) -> None:
+        """Prove outward Decimal BnB passes < 4.0s bit-exact on razor-edge n=128 & n=64 tables."""
+        razor_cases = [
+            (128, 34, 0, 0.20, True),
+            (128, 3, 4, -0.05, True),
+            (64, 0, 0, -0.05, True),
+            (64, 1, 2, -0.08, True),
+        ]
+        n128_total_s = 0.0
+        for n, n10, n01, margin, exp_reject in razor_cases:
+            a, b = _make_pair(n, 0, n10, n01)
+            t0 = time.perf_counter()
+            res = exact_unconditional_paired_diff_test(
+                a,
+                b,
+                margin=margin,
+                alpha=0.05,
+                alternative="greater",
+                compute_ci=True,
+                ci_mode="one_sided_primary",
+                ci_tol=1e-4,
+            )
+            dt = time.perf_counter() - t0
+            if n == 128:
+                n128_total_s += dt
+            self.assertLess(dt, 4.0, msg=f"Razor-edge {(n, n10, n01, margin)} took {dt:.3f}s >= 4.0s")
+            self.assertEqual(res["ci_mode"], "one_sided_primary")
+            self.assertIsNone(res["one_sided_upper"])
+            self.assertIsNone(res["two_sided_ci"])
+            self.assertTrue(res["certified_global_supremum"])
+            self.assertTrue(res["valid_outer_upper_bound"])
+            self.assertTrue(res["bnb_converged"])
+            cert = res["outward_rounding_certificate"]
+            self.assertEqual(cert["method"], CERT_OUTWARD_METHOD)
+            self.assertEqual(cert["decimal_prec"], 50)
+            self.assertTrue(cert["zero_float_log_exp_used"])
+            self.assertTrue(cert["partition_covers_domain"])
+            self.assertTrue(cert["outward_float_verified"])
+            p_ub_dec = Decimal(cert["p_upper_decimal_str"])
+            p_lb_dec = Decimal(cert["p_lower_decimal_str"])
+            self.assertGreaterEqual(Decimal.from_float(res["p_value"]), p_ub_dec)
+            self.assertLessEqual(Decimal.from_float(res["p_value_lower_bound"]), p_lb_dec)
+            self.assertEqual(res["reject_null"], exp_reject)
+            self.assertEqual(
+                res["p_value"] < 0.05,
+                res["one_sided_lower"] > margin,
+                msg=f"Exact duality failed on {(n, n10, n01, margin)}: p={res['p_value']}, lb={res['one_sided_lower']}",
+            )
+            assert_finite_json_obj(res)
+
+        self.assertLess(
+            n128_total_s,
+            4.0,
+            msg=f"Combined razor-edge n=128 K=2 pair took {n128_total_s:.3f}s >= 4.0s",
+        )
+
+        # Verify bit-exact p-value agreement between one_sided_primary and compute_ci=False
+        a_ref, b_ref = _make_pair(128, 0, 3, 4)
+        r_one = exact_unconditional_paired_diff_test(
+            a_ref, b_ref, margin=-0.05, alpha=0.05, alternative="greater", compute_ci=True, ci_mode="one_sided_primary"
+        )
+        r_noci = exact_unconditional_paired_diff_test(
+            a_ref, b_ref, margin=-0.05, alpha=0.05, alternative="greater", compute_ci=False
+        )
+        self.assertEqual(r_one["p_value"], r_noci["p_value"])
+        self.assertEqual(
+            r_one["outward_rounding_certificate"]["p_upper_decimal_str"],
+            r_noci["outward_rounding_certificate"]["p_upper_decimal_str"],
+        )
+
 
 class TestMultiseedAndConfirm128PowerSim(unittest.TestCase):
     """Test Beta-Binomial 3D DP, B-condition reporter, Confirm128 power sim, PGF null, and shuffle lock."""

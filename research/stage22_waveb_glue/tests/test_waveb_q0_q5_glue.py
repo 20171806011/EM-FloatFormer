@@ -696,7 +696,8 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
             self.assertIn("hol_preregistered_ticket", q5)
             self.assertTrue(q5["q12_outward_rounding_cert_audit"]["ok"])
             self.assertTrue(q5["independent_control_event_audit"]["formal_control_gate_eligible"])
-            self.assertTrue(q5["hol_1bt_suite_a_to_d"]["passed"])
+            self.assertNotIn("hol_1bt_suite_a_to_d", q5)
+            self.assertTrue(q5["hol_frontend_synthetic_fixtures"]["passed"])
             self.assertTrue(q5["hol_frozen_host_eval"]["host_evaluated"])
             self.assertEqual(
                 q5["q12_hol_mechanism_family"]["input_mode"],

@@ -61,10 +61,17 @@ from research.stage22_waveb_glue import (
     write_finite_json_lf,
 )
 from research.stage22_waveb_glue.waveb_q0_q5_pipeline import (
+    _execution_mode_params_for,
     _extract_tokenizer_binding_metadata,
+    _map_q1_mode_to_hol_mode,
+    _run_sign_orientation_probe,
     run_stage_q1,
+    run_stage_q2,
+    run_stage_q3,
+    run_stage_q4,
     run_stage_q5,
     run_waveb_pipeline,
+    select_q4_winning_codec,
 )
 
 _MOD = "research.stage22_waveb_glue.waveb_q0_q5_pipeline"
@@ -1260,6 +1267,161 @@ class TestDot61WaveBGlueCounterexamples(unittest.TestCase):
             self.assertEqual(l3["execution_mode_executed"], "SERIAL_NO_CACHE")
             self.assertFalse(l3["used_cached_batched_path"])
             self.assertTrue(l3["q1_execution_mode_honored"])
+
+    def test_p0_1_batched_b4_uncached_propagation_q0_cap_q4_parity_canon_and_q5_hol(self) -> None:
+        """Prove BATCHED_B4_UNCACHED Q1->Q5 propagation, Q0 mbs=2 cap, Q4 -2/64 parity + CANON-v1, & Q5 HOL."""
+        # 1. 3-state execution mode parameter table & HOL mapping
+        p_b4 = _execution_mode_params_for("BATCHED_B4_UNCACHED")
+        self.assertEqual(p_b4["micro_batch_size"], 4)
+        self.assertEqual(p_b4["selected_micro_batch_size"], 4)
+        self.assertFalse(p_b4["use_prefix_cache"])
+        self.assertTrue(p_b4["use_batched_kernel"])
+        self.assertFalse(p_b4["use_batched_decode"])
+        self.assertEqual(_map_q1_mode_to_hol_mode("BATCHED_B4_UNCACHED"), "SERIAL_NO_CACHE")
+        self.assertEqual(_map_q1_mode_to_hol_mode("BATCHED_CACHED"), "BATCHED_CACHED")
+        self.assertEqual(_map_q1_mode_to_hol_mode("SERIAL_B1_UNCACHED"), "SERIAL_NO_CACHE")
+
+        # 2. Q0 _run_sign_orientation_probe caps BOTH paired & pos_only arms to micro_batch_size=2
+        probe_res = _run_sign_orientation_probe(device="cpu", dtype_str="float32", mock=True, probe_steps=2)
+        self.assertEqual(probe_res["micro_batch_size_cap"], 2)
+        self.assertEqual(probe_res["arms"]["paired"]["micro_batch_size"], 2)
+        self.assertEqual(probe_res["arms"]["pos_only"]["micro_batch_size"], 2)
+
+        # 3. Q4 -2/64 compact-codec parity guard vs base352
+        within_2 = select_q4_winning_codec(
+            {
+                "base352": {
+                    "dual_t_oracle_gate": {"passed": True, "n_roots": 64},
+                    "t_oracle_hits_by_snr": {"10dB": 64, "5dB": 63, "0dB": 62},
+                },
+                "dense_signed_no_delim_155": {
+                    "dual_t_oracle_gate": {"passed": True, "n_roots": 64},
+                    "t_oracle_hits_by_snr": {"10dB": 63, "5dB": 61, "0dB": 60},  # max drop = 2/64 <= 2/64
+                },
+            }
+        )
+        self.assertEqual(within_2["winner"], "dense_signed_no_delim_155")
+        self.assertTrue(within_2["compact_parity_guard"]["compact_arms"]["dense_signed_no_delim_155"]["within_2_of_64_parity"])
+
+        trails_3 = select_q4_winning_codec(
+            {
+                "base352": {
+                    "dual_t_oracle_gate": {"passed": True, "n_roots": 64},
+                    "t_oracle_hits_by_snr": {"10dB": 64, "5dB": 64, "0dB": 64},
+                },
+                "dense_signed_no_delim_155": {
+                    "dual_t_oracle_gate": {"passed": True, "n_roots": 64},
+                    "t_oracle_hits_by_snr": {"10dB": 64, "5dB": 61, "0dB": 61},  # max drop = 3/64 > 2/64
+                },
+            }
+        )
+        self.assertEqual(trails_3["winner"], "base352")
+        self.assertEqual(trails_3["promotion_rule"], "BASE352_COMPACT_PARITY_GUARD_FALLBACK")
+        self.assertFalse(trails_3["compact_parity_guard"]["compact_arms"]["dense_signed_no_delim_155"]["within_2_of_64_parity"])
+
+        # 4. Full Q1 -> Q2 -> Q3 -> Q4 -> Q5 propagation of BATCHED_B4_UNCACHED (use_prefix_cache=False, HOL=SERIAL_NO_CACHE)
+        bt_obj = lock_backend_tuple("cpu")
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td)
+            fake_c15_only_cert = {
+                "passed": False,
+                "c1_to_c5_passed": True,
+                "is_synthetic_toy": False,
+                "host_model_verified": True,
+                "compute_dtype": "torch.float32",
+                "serial_reference_mode": {
+                    "micro_batch_size": 1,
+                    "use_prefix_cache": False,
+                    "use_batched_kernel": False,
+                },
+                "criteria": {
+                    "1_param_bytes": {"passed": True},
+                    "2_logits": {"passed": True},
+                    "3_loss_scalar_abs_diff": {"passed": True, "serial_loss": 0.4},
+                    "4_grad_cos": {"passed": True},
+                    "5_zero_grad": {"passed": True},
+                    "6_kv_fork": {"passed": False},
+                },
+            }
+            with umock.patch(
+                f"{_MOD}.certify_live_host_batch_vs_serial_6criterion", return_value=fake_c15_only_cert
+            ):
+                q1_rec = run_stage_q1(out_dir=out_dir, device="cpu", dtype_str="float32", mock=True)
+            self.assertTrue(q1_rec["passed"])
+            self.assertEqual(q1_rec["execution_mode_locked"], "BATCHED_B4_UNCACHED")
+            self.assertEqual(q1_rec["verdict"], "PASS_BATCHED_B4_UNCACHED")
+            self.assertFalse(q1_rec["use_prefix_cache"])
+            self.assertFalse(q1_rec["fallback_to_serial_triggered"])
+            self.assertEqual(q1_rec["execution_mode_params"]["micro_batch_size"], 4)
+
+            q2_rec = run_stage_q2(out_dir=out_dir, device="cpu", dtype_str="float32", mock=True, q2_steps=1)
+            self.assertTrue(q2_rec["passed"])
+            self.assertEqual(q2_rec["execution_mode_locked"], "BATCHED_B4_UNCACHED")
+            self.assertEqual(q2_rec["micro_batch_size_used"], 4)
+            self.assertFalse(q2_rec["use_prefix_cache"])
+
+            # Verify Q3 forwards micro_batch_size=4 & use_prefix_cache=False
+            q3_rec = run_stage_q3(out_dir=out_dir, device="cpu", dtype_str="float32", mock=True)
+            self.assertEqual(q3_rec["execution_mode_locked"], "BATCHED_B4_UNCACHED")
+            self.assertEqual(q3_rec["micro_batch_size_used"], 4)
+            self.assertFalse(q3_rec["use_prefix_cache"])
+
+            # Verify Q4 wires CANON-v1 on compact arms, records wall_seconds, and respects Dot #60 mock isolation
+            q4_3arm = run_stage_q4(out_dir=out_dir, device="cpu", dtype_str="float32", mock=True)
+            self.assertEqual(q4_3arm["execution_mode_locked"], "BATCHED_B4_UNCACHED")
+            self.assertFalse(q4_3arm["use_prefix_cache"])
+            self.assertEqual(q4_3arm["q4_t_oracle_execution_mode_executed"], "SERIAL_NO_CACHE")
+            self.assertFalse(q4_3arm["arm_metrics"]["base352"]["canon_v1_wired"])
+            self.assertTrue(q4_3arm["arm_metrics"]["dense_signed_no_delim_155"]["canon_v1_wired"])
+            self.assertTrue(q4_3arm["arm_metrics"]["arrow_colon_209"]["canon_v1_wired"])
+            for cname in ("base352", "dense_signed_no_delim_155", "arrow_colon_209"):
+                self.assertIn("wall_seconds", q4_3arm["arm_metrics"][cname])
+                self.assertGreaterEqual(q4_3arm["arm_metrics"][cname]["wall_seconds"], 0.0)
+            # In mock 3-arm mode, compact winner has no mock ckpt and MUST NOT bind Q3's base352 ckpt (Dot #60)
+            self.assertIsNone(q4_3arm["champion_lora_rel_path"])
+
+            # Verify Q4 exports slim champion_lora_rel_path when winning arm owns a checkpoint (base352)
+            q4_rec = run_stage_q4(
+                out_dir=out_dir, device="cpu", dtype_str="float32", mock=True, codecs=("base352",)
+            )
+            self.assertEqual(q4_rec["winning_codec"], "base352")
+            self.assertTrue(q4_rec["champion_lora_rel_path"])
+            self.assertEqual(
+                q4_rec["champion_lora_rel_path"],
+                q4_rec["champion_selection_ticket"]["champion_lora_rel_path"],
+            )
+            lora_only_path = out_dir / q4_rec["champion_lora_rel_path"]
+            self.assertTrue(lora_only_path.is_file())
+            slim_ckpt = torch.load(lora_only_path, map_location="cpu", weights_only=False)
+            self.assertTrue(slim_ckpt.get("lora_only_export"))
+            self.assertIsNone(slim_ckpt.get("optimizer_state"))
+
+            # Verify Q5 propagates use_prefix_cache=False, keeps HOL SERIAL_NO_CACHE, drops hol_1bt_suite_a_to_d alias
+            captured_primary: dict[str, object] = {}
+            captured_hol: dict[str, object] = {}
+
+            def _spy_primary(*_a, **kw):
+                captured_primary.update(kw)
+                return _fake_eval(n_roots=4, ctrl_n=4, exec_mode="SERIAL_NO_CACHE")
+
+            def _spy_hol(*_a, **kw):
+                captured_hol.update(kw)
+                return _fake_hol(exec_mode="SERIAL_NO_CACHE")
+
+            with (
+                umock.patch(f"{_MOD}.run_frozen_host_paired_eval_v2", side_effect=_spy_primary),
+                umock.patch(f"{_MOD}.evaluate_1bt_hol_on_frozen_host_v2", side_effect=_spy_hol),
+            ):
+                q5_rec = run_stage_q5(out_dir=out_dir, device="cpu", dtype_str="float32", mock=True, n_roots=4, ctrl_n=4)
+            self.assertEqual(q5_rec["execution_mode_locked"], "BATCHED_B4_UNCACHED")
+            self.assertFalse(q5_rec["use_prefix_cache"])
+            self.assertFalse(captured_primary["use_prefix_cache"])
+            self.assertEqual(captured_primary["execution_mode_locked"], "SERIAL_NO_CACHE")
+            self.assertEqual(captured_hol["execution_mode_locked"], "SERIAL_NO_CACHE")
+            self.assertNotIn("hol_1bt_suite_a_to_d", q5_rec)
+            self.assertFalse(q5_rec["hol_frontend_synthetic_fixtures"]["is_host_evidence"])
+            self.assertTrue(q5_rec["hol_frozen_host_eval"]["host_evaluated"])
+            self.assertEqual(q5_rec["champion_lora_rel_path"], q4_rec["champion_lora_rel_path"])
 
 
 if __name__ == "__main__":

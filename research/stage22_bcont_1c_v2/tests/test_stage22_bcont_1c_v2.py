@@ -34,6 +34,7 @@ from research.stage22_bcont_1c_v2 import (
     S22R2_P0_ACT_PARAMS,
     S22R2_QGATE_BAL_PARAMS,
     S22R2_RSLORA_ALPHA,
+    S22R2_SHARED_LRU_SIZE,
 )
 from research.stage22_bcont_1c_v2.conjugation_gate_r2 import (
     SpentSplitError,
@@ -59,9 +60,13 @@ from research.stage22_bcont_1c_v2.frontend_1c_v2 import (
 from research.stage22_bcont_1c_v2.runner_1c_v2 import (
     FP32FusedSwiGLULoRAMLP,
     S22R2LoRASpec,
+    build_r2_step_batches,
+    collect_r2_lora_params,
     compute_lora_scaling,
     compute_qwen35_4b_active_param_counts,
+    compute_r2_pair_step_loss,
     evaluate_wd_canary,
+    forward_r2_view_logits,
     fp32_fused_swiglu_delta,
     inject_s22r2_adapters,
     load_s22r2_host_bundle,
@@ -469,6 +474,115 @@ class TestStage22BCont1CV2(unittest.TestCase):
             self.assertEqual(prb["layers_probed"], ["L0", "L1", "L2", "L3"])
             self.assertAlmostEqual(prb["train_u_lt_v_frac"], 0.5, places=6)
             self.assertAlmostEqual(prb["test_u_lt_v_frac"], 0.5, places=6)
+
+    def test_swiglu_lora_nonzero_grads_under_nonreentrant_checkpointing_and_modality_gate(self) -> None:
+        """Prove runner_1c_v2 produces exact non-zero SwiGLU LoRA grads under checkpointing + modality_gate_context."""
+        from research.stage20_rcg_rnd.lora_cache_s20 import resolve_primary_eos_id
+        from research.stage20_rcg_rnd.losses_rollin_s20 import weighted_view_ce
+        from research.stage22_bcont_1c_v2 import S22R2_DEFAULT_TASK_WEIGHTS
+        from research.stage22_bcont_1c_v2.runner_1c_v2 import _cuda_grad_checkpointing_ctx
+
+        # Default Q6 LRU cache locked to 32 (1.791 GiB on L4)
+        self.assertEqual(S22R2_SHARED_LRU_SIZE, 32)
+
+        bundle = load_s22r2_host_bundle(mock=True, hidden_size=64, num_layers=2)
+        lora_spec = S22R2LoRASpec(
+            rank=4,
+            alpha=4.0,
+            compact_q_only=True,
+            isolate_q_gate=True,
+            use_rslora=False,
+            swiglu_mlp_rank=4,
+            init_seed=22100,
+        )
+        inject_s22r2_adapters(bundle.model, lora_spec)
+        # Seed non-zero B weights so ALL 6 SwiGLU LoRA tensors (gate_A/B, up_A/B, down_A/B) receive grads!
+        with torch.no_grad():
+            g_init = torch.Generator().manual_seed(22199)
+            for name, p in collect_r2_lora_params(bundle.model):
+                if any(name.endswith(suf) for suf in ("_B", "lora_B", "lora_B_q")):
+                    p.copy_(torch.randn(p.shape, generator=g_init, dtype=p.dtype) * 0.02)
+
+        fe = S22R2BContFrontend.from_model(bundle.model, variant="bd_orth_constnorm", is_mock=True)
+        roots = build_s22c_at_panel("train_at", 2, verify_oracles=True)
+        eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
+        batches, _ = build_r2_step_batches(
+            bundle.tokenizer, roots, fe, pool_name="ckpt_test", total_steps=1, eos_id=eos_id
+        )
+        pairs_2 = batches[0][:2]
+        named_lora = collect_r2_lora_params(bundle.model)
+        swiglu_names = [n for n, _ in named_lora if ".mlp." in n]
+        self.assertGreaterEqual(len(swiglu_names), 12)  # 2 layers x 6 SwiGLU LoRA tensors
+
+        # 1. Reference uncheckpointed gradients
+        bundle.model.eval()
+        for _, p in named_lora:
+            p.grad = None
+        ref_out = compute_r2_pair_step_loss(
+            bundle,
+            pairs_2,
+            frontend=fe,
+            task_weights=dict(S22R2_DEFAULT_TASK_WEIGHTS),
+            backward=True,
+            enable_grad_checkpointing=False,
+        )
+        self.assertFalse(ref_out["grad_checkpointing_active"])
+        self.assertTrue(ref_out["logits_to_keep_supported"])
+        ref_grads = {n: p.grad.detach().clone() for n, p in named_lora if p.grad is not None}
+
+        # 2. Checkpointed (use_reentrant=False) gradients: MUST keep backward() inside modality_gate_context!
+        self.assertFalse(bundle.model.training)
+        self.assertFalse(bundle.model.is_gradient_checkpointing)
+        for _, p in named_lora:
+            p.grad = None
+        ckpt_out = compute_r2_pair_step_loss(
+            bundle,
+            pairs_2,
+            frontend=fe,
+            task_weights=dict(S22R2_DEFAULT_TASK_WEIGHTS),
+            backward=True,
+            enable_grad_checkpointing=True,
+        )
+        self.assertTrue(ckpt_out["grad_checkpointing_active"])
+        self.assertTrue(ckpt_out["logits_to_keep_supported"])
+        # Verify logits_to_keep was passed and eval() / checkpointing state restored cleanly in finally:
+        self.assertEqual(bundle.model.last_logits_to_keep, len(pairs_2[-1].view_b.target_ids))
+        self.assertFalse(bundle.model.training)
+        self.assertFalse(bundle.model.is_gradient_checkpointing)
+
+        for n, p in named_lora:
+            self.assertIsNotNone(p.grad, msg=f"Missing gradient on {n} under non-reentrant checkpointing")
+            assert p.grad is not None
+            self.assertTrue(torch.isfinite(p.grad).all(), msg=f"Non-finite gradient on {n}")
+            if n in swiglu_names:
+                self.assertGreater(
+                    float(p.grad.abs().max().item()),
+                    0.0,
+                    msg=f"Silent zero-grad regression on SwiGLU LoRA param {n}",
+                )
+            self.assertTrue(
+                torch.allclose(p.grad, ref_grads[n], atol=1e-5, rtol=1e-4),
+                msg=f"Checkpointed grad mismatch on {n}: max_diff={(p.grad - ref_grads[n]).abs().max().item()}",
+            )
+
+        # 3. Negative control: prove calling backward() OUTSIDE modality_gate_context breaks checkpoint recompute!
+        #    (Under use_reentrant=True this caused silent zero-grad; under use_reentrant=False PyTorch detects
+        #    that recomputation took the clean-bypass branch instead of the active SwiGLU LoRA branch!)
+        from torch.utils.checkpoint import CheckpointError
+
+        for _, p in named_lora:
+            p.grad = None
+        pr0 = pairs_2[0]
+        ra0 = [int(pr0.view_a.syntax_sets[i][0]) for i in range(len(pr0.view_a.syntax_sets))]
+        with self.assertRaises(CheckpointError):
+            with _cuda_grad_checkpointing_ctx(bundle.model, enable=True):
+                # forward_r2_view_logits exits modality_gate_context BEFORE backward()!
+                la_bug = forward_r2_view_logits(bundle, pr0.view_a, ra0, fe, use_active_gate_context=False)
+                loss_bug = weighted_view_ce(la_bug, pr0.view_a)
+                loss_bug.backward()
+        # Even after an exception inside _cuda_grad_checkpointing_ctx, finally: MUST restore eval() & ckpt state!
+        self.assertFalse(bundle.model.training)
+        self.assertFalse(bundle.model.is_gradient_checkpointing)
 
 
 if __name__ == "__main__":

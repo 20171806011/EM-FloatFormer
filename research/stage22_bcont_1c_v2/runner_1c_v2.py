@@ -11,7 +11,7 @@ Supports all 5 screening arms + conditional `C-Herm16`:
 Key upgrades over frozen Stage 22C v1:
   - Decoupled AdamW (`beta2=0.98`, `lora_clip=1.0`, `fe_clip in [0.25, 0.50]`, `wd_W=0`, `fused` on CUDA)
   - `WSD-80` LR schedule, cyclic option balance, space-padded `EMFF-S22A-SUFFIX-CANON-v1` aliases
-  - `memory_safe_single_view=False` (2-graph pair-by-pair backward), `shared_lru=64`
+  - `memory_safe_single_view=False` (2-graph pair-by-pair backward), `shared_lru=32`
   - FP32-fused SwiGLU `act_delta` eliminating BF16 +-3.91e-3 half-ULP deadzone
   - Split-locked `K=16` stratified `net=0` derangements + same-cache `u>v <-> v>u` flip
   - Full `per_root_predictions.jsonl` persistence (NO `_strip_raw_frames`)
@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 from collections import OrderedDict
+import contextlib
 from dataclasses import dataclass, replace
 import gc
 import hashlib
@@ -36,6 +37,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.utils.checkpoint import checkpoint as _torch_grad_ckpt
 
 from research.stage20_rcg_rnd.data_s20 import (
     AT_CLASSES,
@@ -274,6 +276,23 @@ class S22R2MockCausalLM(nn.Module):
         )
         self.norm = nn.LayerNorm(hidden_size)
         self.lm_head = nn.Linear(hidden_size, vocab_size, bias=False)
+        self._gradient_checkpointing: bool = False
+        self.last_logits_to_keep: int | None = None
+
+    @property
+    def is_gradient_checkpointing(self) -> bool:
+        return bool(self._gradient_checkpointing)
+
+    def gradient_checkpointing_enable(
+        self,
+        gradient_checkpointing_kwargs: dict[str, Any] | None = None,
+    ) -> None:
+        if gradient_checkpointing_kwargs is not None and gradient_checkpointing_kwargs.get("use_reentrant", False):
+            raise ValueError("S22R2MockCausalLM requires non-reentrant checkpointing (use_reentrant=False)")
+        self._gradient_checkpointing = True
+
+    def gradient_checkpointing_disable(self) -> None:
+        self._gradient_checkpointing = False
 
     def get_input_embeddings(self) -> nn.Embedding:
         return self.embed_tokens
@@ -291,6 +310,7 @@ class S22R2MockCausalLM(nn.Module):
         logits_to_keep: int = 0,
     ) -> SimpleNamespace:
         del return_dict
+        self.last_logits_to_keep = int(logits_to_keep)
         if inputs_embeds is None:
             if input_ids is None:
                 raise ValueError("Provide input_ids or inputs_embeds")
@@ -303,11 +323,25 @@ class S22R2MockCausalLM(nn.Module):
             attention_mask = torch.ones((bsz, offset + seq_len), dtype=torch.long, device=inputs_embeds.device)
         h = inputs_embeds
         next_past: list[tuple[torch.Tensor, torch.Tensor]] = []
+        use_ckpt = bool(
+            self._gradient_checkpointing
+            and self.training
+            and torch.is_grad_enabled()
+            and past_key_values is None
+            and not use_cache
+        )
         for idx, layer in enumerate(self.layers):
             pkv = past_key_values[idx] if past_key_values is not None else None
-            h, nkv = layer(h, attention_mask=attention_mask, position_ids=position_ids, past_kv=pkv)
-            if use_cache:
-                next_past.append(nkv)
+            if use_ckpt:
+                def _run_layer(h_in: torch.Tensor, _layer: nn.Module = layer) -> torch.Tensor:
+                    h_out, _ = _layer(h_in, attention_mask=attention_mask, position_ids=position_ids, past_kv=None)
+                    return h_out
+
+                h = _torch_grad_ckpt(_run_layer, h, use_reentrant=False)
+            else:
+                h, nkv = layer(h, attention_mask=attention_mask, position_ids=position_ids, past_kv=pkv)
+                if use_cache:
+                    next_past.append(nkv)
         h_out = h[:, -int(logits_to_keep) :, :] if int(logits_to_keep) > 0 else h
         logits = self.lm_head(self.norm(h_out))
         return SimpleNamespace(logits=logits, past_key_values=next_past if use_cache else None)
@@ -505,13 +539,14 @@ class FP32FusedSwiGLULoRAMLP(nn.Module):
         self.down_A, self.down_B = _mk_ab(inter, h_out, seed + 2)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        base_out = self.base_mlp(x)
         state = get_active_gate_state()
         if state is None or state.mode == "frozen" or state.clean_bypass:
-            return base_out
+            return self.base_mlp(x)
 
         g0 = self.base_mlp.gate_proj(x)
         u0 = self.base_mlp.up_proj(x)
+        act_fn = getattr(self.base_mlp, "act_fn", F.silu)
+        base_out = self.base_mlp.down_proj(act_fn(g0) * u0)
         x_f = x.to(dtype=torch.float32)
         dg = F.linear(F.linear(x_f, self.gate_A), self.gate_B) * self.scaling
         du = F.linear(F.linear(x_f, self.up_A), self.up_B) * self.scaling
@@ -873,12 +908,51 @@ def _build_ctx_embeds(
     return torch.cat([p_emb, sig, s_emb], dim=1), len(view.p_ids), int(sig.shape[1])
 
 
-def forward_r2_view_logits(
+def _cuda_grad_checkpointing_ctx(model: nn.Module, *, enable: bool):
+    """Enable non-reentrant activation checkpointing + temporary `train()`, restored in `finally:`."""
+
+    @contextlib.contextmanager
+    def _cm():
+        if not enable or not (
+            hasattr(model, "activation_checkpointing_enable")
+            or hasattr(model, "gradient_checkpointing_enable")
+        ):
+            yield False
+            return
+        was_training = bool(model.training)
+        was_gc = bool(
+            getattr(model, "is_gradient_checkpointing", False)
+            or getattr(model, "is_activation_checkpointing", False)
+        )
+        try:
+            if not was_gc:
+                if hasattr(model, "activation_checkpointing_enable"):
+                    model.activation_checkpointing_enable(
+                        activation_checkpointing_kwargs={"use_reentrant": False}
+                    )
+                else:
+                    model.gradient_checkpointing_enable(
+                        gradient_checkpointing_kwargs={"use_reentrant": False}
+                    )
+            model.train(True)
+            yield True
+        finally:
+            model.train(was_training)
+            if not was_gc:
+                if hasattr(model, "activation_checkpointing_disable"):
+                    model.activation_checkpointing_disable()
+                elif hasattr(model, "gradient_checkpointing_disable"):
+                    model.gradient_checkpointing_disable()
+
+    return _cm()
+
+
+def _prepare_r2_view_inputs(
     bundle: S20HostBundle,
     view: S20TrainViewSpec,
     rollin_prefix: Sequence[int],
     frontend: S22R2BContFrontend,
-) -> torch.Tensor:
+) -> tuple[torch.Tensor, torch.Tensor, int]:
     dev, dt = bundle.device, bundle.dtype
     k_len = len(view.target_ids)
     ctx_emb, sig_start, n_sig = _build_ctx_embeds(bundle, view, frontend, enable_fe_grad=torch.is_grad_enabled())
@@ -891,14 +965,47 @@ def forward_r2_view_logits(
     else:
         seq_emb = ctx_emb
     seq_len = int(seq_emb.shape[1])
-    attn = torch.ones((1, seq_len), dtype=torch.long, device=dev)
-    pos = torch.arange(seq_len, dtype=torch.long, device=dev).unsqueeze(0)
     sig_mask = torch.zeros((1, seq_len), dtype=torch.bool, device=dev)
     sig_mask[0, sig_start : sig_start + n_sig] = True
-    g_state, _ = build_causal_gate_mask("prefix_latched", batch_size=1, seq_len=seq_len, signal_token_mask=sig_mask, device=dev)
+    return seq_emb, sig_mask, k_len
+
+
+def forward_r2_view_logits(
+    bundle: S20HostBundle,
+    view: S20TrainViewSpec,
+    rollin_prefix: Sequence[int],
+    frontend: S22R2BContFrontend,
+    *,
+    use_active_gate_context: bool = False,
+) -> torch.Tensor:
+    dev = bundle.device
+    seq_emb, sig_mask, k_len = _prepare_r2_view_inputs(bundle, view, rollin_prefix, frontend)
+    seq_len = int(seq_emb.shape[1])
+    attn = torch.ones((1, seq_len), dtype=torch.long, device=dev)
+    pos = torch.arange(seq_len, dtype=torch.long, device=dev).unsqueeze(0)
     ltk_kw = {"logits_to_keep": k_len} if _forward_accepts_logits_to_keep_kw(bundle.model) else {}
-    with modality_gate_context(g_state):
-        out = bundle.model(inputs_embeds=seq_emb, attention_mask=attn, position_ids=pos, use_cache=False, return_dict=True, **ltk_kw)
+    if use_active_gate_context:
+        out = bundle.model(
+            inputs_embeds=seq_emb,
+            attention_mask=attn,
+            position_ids=pos,
+            use_cache=False,
+            return_dict=True,
+            **ltk_kw,
+        )
+    else:
+        g_state, _ = build_causal_gate_mask(
+            "prefix_latched", batch_size=1, seq_len=seq_len, signal_token_mask=sig_mask, device=dev
+        )
+        with modality_gate_context(g_state):
+            out = bundle.model(
+                inputs_embeds=seq_emb,
+                attention_mask=attn,
+                position_ids=pos,
+                use_cache=False,
+                return_dict=True,
+                **ltk_kw,
+            )
     return out.logits[0, -k_len:, :].to(dtype=torch.float32)
 
 
@@ -910,10 +1017,25 @@ def compute_r2_pair_step_loss(
     task_weights: dict[str, float],
     backward: bool = True,
     memory_safe_single_view: bool = False,
+    enable_grad_checkpointing: bool | None = None,
 ) -> dict[str, Any]:
-    """2-graph pair-by-pair backward (`memory_safe_single_view=False` default per Ruling 2.8)."""
+    """2-graph pair-by-pair backward (`memory_safe_single_view=False` default per Ruling 2.8).
+
+    Keeps `loss_pair.backward()` strictly INSIDE `with modality_gate_context(g_state):`
+    and enables non-reentrant activation checkpointing (`use_reentrant=False`) on CUDA
+    (or when explicitly requested) with `logits_to_keep` whenever supported — preventing
+    the silent SwiGLU LoRA zero-grad bug during checkpoint recomputation.
+    """
     if memory_safe_single_view:
         raise ValueError("Stage 22C-v2 enforces memory_safe_single_view=False (2-graph pair-by-pair backward).")
+    dev, dt = bundle.device, bundle.dtype
+    accepts_ltk = _forward_accepts_logits_to_keep_kw(bundle.model)
+    use_ckpt = (
+        bool(backward and dev.type == "cuda")
+        if enable_grad_checkpointing is None
+        else bool(enable_grad_checkpointing)
+    )
+
     n_pairs = len(pairs)
     w_sum = sum(float(task_weights.get(pr.view_a.task_type, 1.0)) for pr in pairs)
     n_diff = sum(1 for pr in pairs if pr.is_first_id_diff)
@@ -922,35 +1044,123 @@ def compute_r2_pair_step_loss(
     per_task_ce: dict[str, list[float]] = {c: [] for c in AT_CLASSES}
     flips = 0
 
-    for pr in pairs:
-        tw = float(task_weights.get(pr.view_a.task_type, 1.0)) / max(w_sum, 1e-12)
-        ra = [int(pr.view_a.syntax_sets[i][0]) for i in range(len(pr.view_a.syntax_sets))] if len(pr.view_a.syntax_sets) else []
-        rb = [int(pr.view_b.syntax_sets[i][0]) for i in range(len(pr.view_b.syntax_sets))] if len(pr.view_b.syntax_sets) else []
-        la = forward_r2_view_logits(bundle, pr.view_a, ra, frontend)
-        lb = forward_r2_view_logits(bundle, pr.view_b, rb, frontend)
-        ce_pair = 0.5 * (weighted_view_ce(la, pr.view_a) + weighted_view_ce(lb, pr.view_b))
-        loss_pair = tw * ce_pair
-        ce_val = float(ce_pair.detach().item())
-        ce_total += tw * ce_val
-        per_task_ce[pr.view_a.task_type].append(ce_val)
-        if pr.is_first_id_diff and n_diff > 0:
-            a0, b0 = pr.view_a.target_ids[0], pr.view_b.target_ids[0]
-            ma = la[0, a0] - la[0, b0]
-            mb = lb[0, a0] - lb[0, b0]
-            m_raw = float(S22R2_MARGIN_WEIGHT) * F.softplus(float(S22R2_MARGIN_TARGET) - 0.5 * (ma - mb))
-            m_term = (tw / max(1e-12, float(n_diff) / float(n_pairs))) * m_raw
-            loss_pair = loss_pair + m_term
-            m_total += float(m_term.detach().item())
-            with torch.no_grad():
-                c_a = list(pr.view_a.syntax_sets[0])
-                c_b = list(pr.view_b.syntax_sets[0])
-                pa = c_a[int(torch.argmax(la[0, c_a]).item())]
-                pb = c_b[int(torch.argmax(lb[0, c_b]).item())]
-                flips += int(pa != pb)
-        if backward:
-            if not loss_pair.requires_grad:
-                raise RuntimeError("Autograd disconnect in compute_r2_pair_step_loss")
-            loss_pair.backward()
+    with _cuda_grad_checkpointing_ctx(bundle.model, enable=use_ckpt) as ckpt_active:
+        for pr in pairs:
+            tw = float(task_weights.get(pr.view_a.task_type, 1.0)) / max(w_sum, 1e-12)
+            ra = [int(pr.view_a.syntax_sets[i][0]) for i in range(len(pr.view_a.syntax_sets))] if len(pr.view_a.syntax_sets) else []
+            rb = [int(pr.view_b.syntax_sets[i][0]) for i in range(len(pr.view_b.syntax_sets))] if len(pr.view_b.syntax_sets) else []
+
+            seq_a, sig_a, ka = _prepare_r2_view_inputs(bundle, pr.view_a, ra, frontend)
+            seq_b, sig_b, kb = _prepare_r2_view_inputs(bundle, pr.view_b, rb, frontend)
+            la_len = int(seq_a.shape[1])
+            lb_len = int(seq_b.shape[1])
+            same_gate_shape = (la_len == lb_len) and bool(torch.equal(sig_a, sig_b))
+
+            if same_gate_shape:
+                attn_1 = torch.ones((1, la_len), dtype=torch.long, device=dev)
+                pos_1 = torch.arange(la_len, dtype=torch.long, device=dev).unsqueeze(0)
+                g_state, _ = build_causal_gate_mask(
+                    "prefix_latched", batch_size=1, seq_len=la_len, signal_token_mask=sig_a, device=dev
+                )
+                ltk_a = {"logits_to_keep": ka} if accepts_ltk else {}
+                ltk_b = {"logits_to_keep": kb} if accepts_ltk else {}
+                with modality_gate_context(g_state):
+                    out_a = bundle.model(
+                        inputs_embeds=seq_a,
+                        attention_mask=attn_1,
+                        position_ids=pos_1,
+                        use_cache=False,
+                        return_dict=True,
+                        **ltk_a,
+                    )
+                    out_b = bundle.model(
+                        inputs_embeds=seq_b,
+                        attention_mask=attn_1,
+                        position_ids=pos_1,
+                        use_cache=False,
+                        return_dict=True,
+                        **ltk_b,
+                    )
+                    la = out_a.logits[0, -ka:, :].to(dtype=torch.float32)
+                    lb = out_b.logits[0, -kb:, :].to(dtype=torch.float32)
+                    ce_pair = 0.5 * (weighted_view_ce(la, pr.view_a) + weighted_view_ce(lb, pr.view_b))
+                    loss_pair = tw * ce_pair
+                    ce_val = float(ce_pair.detach().item())
+                    ce_total += tw * ce_val
+                    per_task_ce[pr.view_a.task_type].append(ce_val)
+                    if pr.is_first_id_diff and n_diff > 0:
+                        a0, b0 = pr.view_a.target_ids[0], pr.view_b.target_ids[0]
+                        ma = la[0, a0] - la[0, b0]
+                        mb = lb[0, a0] - lb[0, b0]
+                        m_raw = float(S22R2_MARGIN_WEIGHT) * F.softplus(float(S22R2_MARGIN_TARGET) - 0.5 * (ma - mb))
+                        m_term = (tw / max(1e-12, float(n_diff) / float(n_pairs))) * m_raw
+                        loss_pair = loss_pair + m_term
+                        m_total += float(m_term.detach().item())
+                        with torch.no_grad():
+                            c_a = list(pr.view_a.syntax_sets[0])
+                            c_b = list(pr.view_b.syntax_sets[0])
+                            pa = c_a[int(torch.argmax(la[0, c_a]).item())]
+                            pb = c_b[int(torch.argmax(lb[0, c_b]).item())]
+                            flips += int(pa != pb)
+                    if backward:
+                        if not loss_pair.requires_grad:
+                            raise RuntimeError("Autograd disconnect in compute_r2_pair_step_loss")
+                        loss_pair.backward()
+            else:
+                # Right-padded B=2 fallback so a single modality_gate_context wraps both forward and backward.
+                max_len = max(la_len, lb_len)
+                h_dim = int(seq_a.shape[2])
+                seq_2 = torch.zeros((2, max_len, h_dim), dtype=dt, device=dev)
+                seq_2[0, :la_len, :] = seq_a[0]
+                seq_2[1, :lb_len, :] = seq_b[0]
+                attn_2 = torch.zeros((2, max_len), dtype=torch.long, device=dev)
+                attn_2[0, :la_len] = 1
+                attn_2[1, :lb_len] = 1
+                pos_2 = torch.arange(max_len, dtype=torch.long, device=dev).unsqueeze(0).expand(2, -1).contiguous()
+                sig_2 = torch.zeros((2, max_len), dtype=torch.bool, device=dev)
+                sig_2[0, :la_len] = sig_a[0]
+                sig_2[1, :lb_len] = sig_b[0]
+                min_start = min(la_len - ka, lb_len - kb)
+                keep_b = max(1, max_len - min_start)
+                eff_min_start = min_start if accepts_ltk else 0
+                ltk_2 = {"logits_to_keep": keep_b} if accepts_ltk else {}
+                g_state, _ = build_causal_gate_mask(
+                    "prefix_latched", batch_size=2, seq_len=max_len, signal_token_mask=sig_2, device=dev
+                )
+                with modality_gate_context(g_state):
+                    out_2 = bundle.model(
+                        inputs_embeds=seq_2,
+                        attention_mask=attn_2,
+                        position_ids=pos_2,
+                        use_cache=False,
+                        return_dict=True,
+                        **ltk_2,
+                    )
+                    la = out_2.logits[0, (la_len - ka) - eff_min_start : la_len - eff_min_start, :].to(dtype=torch.float32)
+                    lb = out_2.logits[1, (lb_len - kb) - eff_min_start : lb_len - eff_min_start, :].to(dtype=torch.float32)
+                    ce_pair = 0.5 * (weighted_view_ce(la, pr.view_a) + weighted_view_ce(lb, pr.view_b))
+                    loss_pair = tw * ce_pair
+                    ce_val = float(ce_pair.detach().item())
+                    ce_total += tw * ce_val
+                    per_task_ce[pr.view_a.task_type].append(ce_val)
+                    if pr.is_first_id_diff and n_diff > 0:
+                        a0, b0 = pr.view_a.target_ids[0], pr.view_b.target_ids[0]
+                        ma = la[0, a0] - la[0, b0]
+                        mb = lb[0, a0] - lb[0, b0]
+                        m_raw = float(S22R2_MARGIN_WEIGHT) * F.softplus(float(S22R2_MARGIN_TARGET) - 0.5 * (ma - mb))
+                        m_term = (tw / max(1e-12, float(n_diff) / float(n_pairs))) * m_raw
+                        loss_pair = loss_pair + m_term
+                        m_total += float(m_term.detach().item())
+                        with torch.no_grad():
+                            c_a = list(pr.view_a.syntax_sets[0])
+                            c_b = list(pr.view_b.syntax_sets[0])
+                            pa = c_a[int(torch.argmax(la[0, c_a]).item())]
+                            pb = c_b[int(torch.argmax(lb[0, c_b]).item())]
+                            flips += int(pa != pb)
+                    if backward:
+                        if not loss_pair.requires_grad:
+                            raise RuntimeError("Autograd disconnect in compute_r2_pair_step_loss")
+                        loss_pair.backward()
 
     return {
         "ce_loss": ce_total,
@@ -959,11 +1169,13 @@ def compute_r2_pair_step_loss(
         "per_task_ce": {c: (sum(v) / float(len(v)) if v else 0.0) for c, v in per_task_ce.items()},
         "first_id_flip_rate": (float(flips) / float(n_diff)) if n_diff > 0 else 0.0,
         "n_pairs": n_pairs,
+        "grad_checkpointing_active": bool(ckpt_active),
+        "logits_to_keep_supported": bool(accepts_ltk),
     }
 
 
 # ---------------------------------------------------------------------------
-# Immutable Parent LRU (`shared_lru=64`) & Evaluation
+# Immutable Parent LRU (`shared_lru=32`, 1.791 GiB on L4) & Evaluation
 # ---------------------------------------------------------------------------
 
 class SharedParentLRU:
@@ -1626,6 +1838,7 @@ __all__ = [
     "S22R2MockCausalLM",
     "S22R2PrefixLatchedLoRALinear",
     "SharedParentLRU",
+    "_cuda_grad_checkpointing_ctx",
     "collect_r2_lora_params",
     "compute_ba_frobenius_norm",
     "compute_lora_scaling",
@@ -1635,6 +1848,7 @@ __all__ = [
     "evaluate_confirm128_gate_suite",
     "evaluate_wd_canary",
     "foreach_grad_l2_norm",
+    "forward_r2_view_logits",
     "fp32_fused_swiglu_delta",
     "get_r2_arm_spec",
     "inject_s22r2_adapters",
