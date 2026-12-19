@@ -1,0 +1,745 @@
+% EM-FloatFormer Main ML Paper v2 -- Verified External Bibliography (2022--2026)
+% Pure UTF-8 (no BOM), pure LF line endings.
+% Contains 76 external 2022--2026 ML, Systems, Reasoning, RF Foundation Model,
+% Complex-Valued Transformer, Optimization, Evaluation, and Formal-Proving references,
+% plus 3 clearly separated companion-manuscript entries at the end.
+
+% =============================================================================
+% 1. Hybrid SSM / Linear-Attention / Foundation LLM Backbones (2022--2026)
+% =============================================================================
+
+@article{hoffmann2022chinchilla,
+  title   = {Training Compute-Optimal Large Language Models},
+  author  = {Hoffmann, Jordan and Borgeaud, Sebastian and Mensch, Arthur and Buchatskaya, Elena and Cai, Trevor and Rutherford, Eliza and de Las Casas, Diego and Hendricks, Lisa Anne and Welbl, Johannes and Clark, Aidan and Hennigan, Tom and Noland, Eric and Millican, Katie and van den Driessche, George and Damoc, Bogdan and Guy, Aurelia and Osindero, Simon and Simonyan, Karen and Elsen, Erich and Rae, Jack W. and Vinyals, Oriol and Sifre, Laurent},
+  journal = {arXiv preprint arXiv:2203.15556},
+  year    = {2022},
+  eprint  = {2203.15556},
+  archivePrefix = {arXiv}
+}
+
+@article{gu2023mamba,
+  title   = {Mamba: Linear-Time Sequence Modeling with Selective State Spaces},
+  author  = {Gu, Albert and Dao, Tri},
+  journal = {arXiv preprint arXiv:2312.00752},
+  year    = {2023},
+  eprint  = {2312.00752},
+  archivePrefix = {arXiv}
+}
+
+@article{yang2023gla,
+  title   = {Gated Linear Attention Transformers with Hardware-Efficient Training},
+  author  = {Yang, Songlin and Wang, Bailin and Shen, Yikang and Panda, Rameswar and Kim, Yoon},
+  journal = {arXiv preprint arXiv:2312.06635},
+  year    = {2023},
+  eprint  = {2312.06635},
+  archivePrefix = {arXiv}
+}
+
+@article{dao2024mamba2,
+  title   = {Transformers are {SSMs}: Generalized Models and Efficient Algorithms Through Structured State Space Duality},
+  author  = {Dao, Tri and Gu, Albert},
+  journal = {arXiv preprint arXiv:2405.21060},
+  year    = {2024},
+  eprint  = {2405.21060},
+  archivePrefix = {arXiv}
+}
+
+@article{yang2024deltanet,
+  title   = {Parallelizing Linear Transformers with the Delta Rule over Sequence Length},
+  author  = {Yang, Songlin and Wang, Bailin and Zhang, Yu and Shen, Yikang and Kim, Yoon},
+  journal = {arXiv preprint arXiv:2406.06484},
+  year    = {2024},
+  eprint  = {2406.06484},
+  archivePrefix = {arXiv}
+}
+
+@article{yang2024gated,
+  title   = {Gated Delta Networks: Improving {Mamba2} with Delta Rule},
+  author  = {Yang, Songlin and Kautz, Jan and Hatamizadeh, Ali},
+  journal = {arXiv preprint arXiv:2412.06464},
+  year    = {2024},
+  eprint  = {2412.06464},
+  archivePrefix = {arXiv}
+}
+
+@article{lieber2024jamba,
+  title   = {Jamba: A Hybrid {Transformer}-{Mamba} Language Model},
+  author  = {Lieber, Opher and Lenz, Barak and Bata, Hofit and Cohen, Gal and Osin, Jhonathan and Dalmedigos, Itay and Safahi, Erez and Meirom, Shaked and Belinkov, Yonatan and Shalev-Shwartz, Shai and Abend, Omri and Alon, Raz and Asida, Tomer and Bergman, Amir and Glozman, Roman and Gokhman, Michael and Manevich, Avashalom and Ratner, Nir and Rozen, Noam and Shwartz, Erez and Zusman, Mor and Shoham, Yoav},
+  journal = {arXiv preprint arXiv:2403.19887},
+  year    = {2024},
+  eprint  = {2403.19887},
+  archivePrefix = {arXiv}
+}
+
+@article{ren2024samba,
+  title   = {Samba: Simple Hybrid State Space Models for Efficient Unlimited Context Language Modeling},
+  author  = {Ren, Liliang and Liu, Yang and Lu, Yadong and Shen, Yelong and Liang, Chen and Chen, Weizhu},
+  journal = {arXiv preprint arXiv:2406.07522},
+  year    = {2024},
+  eprint  = {2406.07522},
+  archivePrefix = {arXiv}
+}
+
+@article{de2024griffin,
+  title   = {Griffin: Mixing Gated Linear Recurrences with Local Attention for Efficient Language Models},
+  author  = {De, Soham and Smith, Samuel L. and Fernando, Anushan and Botev, Aleksandar and Cristian-Muraru, George and Gu, Albert and Haroun, Ruba and Berrada, Leonard and Chen, Yutian and Srinivasan, Srivatsan and Desjardins, Guillaume and Doucet, Arnaud and Budden, David and Teh, Yee Whye and Pascanu, Razvan and De Freitas, Nando and Gulcehre, Caglar},
+  journal = {arXiv preprint arXiv:2402.19427},
+  year    = {2024},
+  eprint  = {2402.19427},
+  archivePrefix = {arXiv}
+}
+
+@article{arora2024based,
+  title   = {Simple Linear Attention Language Models Balance the Recall-Throughput Tradeoff},
+  author  = {Arora, Simran and Eyuboglu, Sabri and Zhang, Michael and Timalsina, Aman and Alberti, Silas and Zinsley, Dylan and Zou, James and Rudra, Atri and R{\'e}, Christopher},
+  journal = {arXiv preprint arXiv:2402.18668},
+  year    = {2024},
+  eprint  = {2402.18668},
+  archivePrefix = {arXiv}
+}
+
+@article{jelassi2024repeat,
+  title   = {Repeat After Me: Transformers are Better than State Space Models at Copying},
+  author  = {Jelassi, Samy and Brandfonbrener, David and Kakade, Sham M. and Malach, Eran},
+  journal = {arXiv preprint arXiv:2402.01032},
+  year    = {2024},
+  eprint  = {2402.01032},
+  archivePrefix = {arXiv}
+}
+
+@article{behrouz2025titans,
+  title   = {Titans: Learning to Memorize at Test Time},
+  author  = {Behrouz, Ali and Zhong, Peilin and Mirrokni, Vahab},
+  journal = {arXiv preprint arXiv:2501.00663},
+  year    = {2025},
+  eprint  = {2501.00663},
+  archivePrefix = {arXiv}
+}
+
+@article{peng2025rwkv7,
+  title   = {{RWKV-7} ``Goose'' with Expressive Dynamic State Evolution},
+  author  = {Peng, Bo and Zhang, Ruichong and Goldstein, Daniel and Alcaide, Eric and Du, Xingjian and Hou, Haowen and Lin, Jiaju and Liu, Jiaxing and Lu, Janna and Merrill, William and Song, Guangyu and Tan, Kaifeng and Utpala, Saiteja and Wilce, Nathan and Wind, Johan S. and Wu, Tianyi and Wuttke, Daniel and Zhou-Zheng, Christian},
+  journal = {arXiv preprint arXiv:2503.14456},
+  year    = {2025},
+  eprint  = {2503.14456},
+  archivePrefix = {arXiv}
+}
+
+@article{grattafiori2024llama3,
+  title   = {The {Llama 3} Herd of Models},
+  author  = {Grattafiori, Aaron and Dubey, Abhimanyu and Jauhri, Abhinav and Pandey, Abhishek and Kadian, Abhishek and Al-Dahle, Ahmad and others},
+  journal = {arXiv preprint arXiv:2407.21783},
+  year    = {2024},
+  eprint  = {2407.21783},
+  archivePrefix = {arXiv}
+}
+
+@article{qwen2024qwen25,
+  title   = {{Qwen2.5} Technical Report},
+  author  = {{Qwen Team}},
+  journal = {arXiv preprint arXiv:2412.15115},
+  year    = {2024},
+  eprint  = {2412.15115},
+  archivePrefix = {arXiv}
+}
+
+@article{deepseek2024v3,
+  title   = {{DeepSeek-V3} Technical Report},
+  author  = {{DeepSeek-AI}},
+  journal = {arXiv preprint arXiv:2412.19437},
+  year    = {2024},
+  eprint  = {2412.19437},
+  archivePrefix = {arXiv}
+}
+
+@article{deepseek2025r1,
+  title   = {{DeepSeek-R1}: Incentivizing Reasoning Capability in {LLMs} via Reinforcement Learning},
+  author  = {{DeepSeek-AI}},
+  journal = {arXiv preprint arXiv:2501.12948},
+  year    = {2025},
+  eprint  = {2501.12948},
+  archivePrefix = {arXiv}
+}
+
+@article{olmo2025olmo2,
+  title   = {2 {OLMo} 2 Furious},
+  author  = {{Team OLMo}},
+  journal = {arXiv preprint arXiv:2501.00656},
+  year    = {2025},
+  eprint  = {2501.00656},
+  archivePrefix = {arXiv}
+}
+
+@article{qwen2025qwen3,
+  title   = {{Qwen3} Technical Report},
+  author  = {{Qwen Team}},
+  journal = {arXiv preprint arXiv:2505.09388},
+  year    = {2025},
+  eprint  = {2505.09388},
+  archivePrefix = {arXiv}
+}
+
+@article{qiu2025gated,
+  title   = {Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free},
+  author  = {Qiu, Zihan and Wang, Zekun and Zheng, Bo and Huang, Zeyu and Wen, Kaiyue and Yang, Songlin and Men, Rui and Yu, Le and Huang, Fei and Huang, Suozhi and Liu, Dayiheng and Zhou, Jingren and Lin, Junyang},
+  journal = {arXiv preprint arXiv:2505.06708},
+  year    = {2025},
+  eprint  = {2505.06708},
+  archivePrefix = {arXiv}
+}
+
+@article{zeng2026whoasks,
+  title   = {Who Asks, Who Answers: Linear Attention Builds the Query in Hybrid Language Models},
+  author  = {Zeng, Wenqi and Feng, Chen and Chen, YuAng},
+  journal = {arXiv preprint arXiv:2611.01909},
+  year    = {2026},
+  eprint  = {2611.01909},
+  archivePrefix = {arXiv}
+}
+
+% =============================================================================
+% 2. GPU Systems, Roofline Analysis, Attention Kernels & Low-Precision (2022--2024)
+% =============================================================================
+
+@article{dao2022flash,
+  title   = {{FlashAttention}: Fast and Memory-Efficient Exact Attention with {IO}-Awareness},
+  author  = {Dao, Tri and Fu, Daniel Y. and Ermon, Stefano and Rudra, Atri and R{\'e}, Christopher},
+  journal = {arXiv preprint arXiv:2205.14135},
+  year    = {2022},
+  eprint  = {2205.14135},
+  archivePrefix = {arXiv}
+}
+
+@article{dao2023flash2,
+  title   = {{FlashAttention-2}: Faster Attention with Better Parallelism and Work Partitioning},
+  author  = {Dao, Tri},
+  journal = {arXiv preprint arXiv:2307.08691},
+  year    = {2023},
+  eprint  = {2307.08691},
+  archivePrefix = {arXiv}
+}
+
+@article{shah2024flash3,
+  title   = {{FlashAttention-3}: Fast and Accurate Attention with Asynchrony and Low-precision},
+  author  = {Shah, Jay and Bikshandi, Ganesh and Zhang, Ying and Thakkar, Vijay and Ramani, Pradeep and Dao, Tri},
+  journal = {arXiv preprint arXiv:2407.08608},
+  year    = {2024},
+  eprint  = {2407.08608},
+  archivePrefix = {arXiv}
+}
+
+@article{kwon2023vllm,
+  title   = {Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
+  author  = {Kwon, Woosuk and Li, Zhuohan and Zhuang, Siyuan and Sheng, Ying and Zheng, Lianmin and Yu, Cody Hao and Gonzalez, Joseph E. and Zhang, Hao and Stoica, Ion},
+  journal = {arXiv preprint arXiv:2309.06180},
+  year    = {2023},
+  eprint  = {2309.06180},
+  archivePrefix = {arXiv}
+}
+
+@article{zheng2024sglang,
+  title   = {{SGLang}: Efficient Execution of Structured Language Model Programs},
+  author  = {Zheng, Lianmin and Yin, Liangsheng and Xie, Zhiqiang and Sun, Chuyue and Huang, Jeff and Yu, Cody Hao and Cao, Shiyi and Kozyrakis, Christos and Stoica, Ion and Gonzalez, Joseph E. and Barrett, Clark and Sheng, Ying},
+  journal = {arXiv preprint arXiv:2312.07104},
+  year    = {2024},
+  eprint  = {2312.07104},
+  archivePrefix = {arXiv}
+}
+
+@article{yuan2024roofline,
+  title   = {{LLM} Inference Unveiled: Survey and Roofline Model Insights},
+  author  = {Yuan, Zhihang and Shang, Yuzhang and Zhou, Yang and Dong, Zhen and Zhou, Zhe and Xue, Chenhao and Wu, Bingzhe and Li, Zhikai and Gu, Qingyi and Lee, Yong Jae and Yan, Yan and Chen, Beidi and Sun, Guangyu and Keutzer, Kurt},
+  journal = {arXiv preprint arXiv:2402.16363},
+  year    = {2024},
+  eprint  = {2402.16363},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{ansel2024pytorch2,
+  title     = {{PyTorch 2}: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation},
+  author    = {Ansel, Jason and Yang, Edward and He, Horace and Gimelshein, Natalia and Jain, Animesh and Voznesensky, Michael and Bao, Bin and Bell, Peter and Berard, David and Burovski, Evgeni and others},
+  booktitle = {Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  year      = {2024}
+}
+
+@article{kumar2024precision,
+  title   = {Scaling Laws for Precision},
+  author  = {Kumar, Tanishq and Ankner, Zachary and Spector, Benjamin F. and Bordelon, Blake and Muennighoff, Niklas and Paul, Mansheej and Pehlevan, Cengiz and R{\'e}, Christopher and Raghunathan, Aditi},
+  journal = {arXiv preprint arXiv:2411.04330},
+  year    = {2024},
+  eprint  = {2411.04330},
+  archivePrefix = {arXiv}
+}
+
+@article{xiao2023streaming,
+  title   = {Efficient Streaming Language Models with Attention Sinks},
+  author  = {Xiao, Guangxuan and Tian, Yuandong and Chen, Beidi and Han, Song and Lewis, Mike},
+  journal = {arXiv preprint arXiv:2309.17453},
+  year    = {2023},
+  eprint  = {2309.17453},
+  archivePrefix = {arXiv}
+}
+
+% =============================================================================
+% 3. Parameter-Efficient Fine-Tuning, Optimization & Multi-Task Learning (2022--2024)
+% =============================================================================
+
+@article{dettmers2023qlora,
+  title   = {{QLoRA}: Efficient Finetuning of Quantized {LLMs}},
+  author  = {Dettmers, Tim and Pagnoni, Artidoro and Holtzman, Ari and Zettlemoyer, Luke},
+  journal = {arXiv preprint arXiv:2305.14314},
+  year    = {2023},
+  eprint  = {2305.14314},
+  archivePrefix = {arXiv}
+}
+
+@article{kalajdzievski2023rslora,
+  title   = {A Rank Stabilization Scaling Factor for Fine-Tuning with {LoRA}},
+  author  = {Kalajdzievski, Damjan},
+  journal = {arXiv preprint arXiv:2312.03732},
+  year    = {2023},
+  eprint  = {2312.03732},
+  archivePrefix = {arXiv}
+}
+
+@article{liu2024dora,
+  title   = {{DoRA}: Weight-Decomposed Low-Rank Adaptation},
+  author  = {Liu, Shih-Yang and Wang, Chien-Yi and Yin, Hongxu and Molchanov, Pavlo and Wang, Yu-Chiang Frank and Cheng, Kwang-Ting and Chen, Min-Hung},
+  journal = {arXiv preprint arXiv:2402.09353},
+  year    = {2024},
+  eprint  = {2402.09353},
+  archivePrefix = {arXiv}
+}
+
+@article{hayou2024loraplus,
+  title   = {{LoRA+}: Efficient Low Rank Adaptation of Large Models},
+  author  = {Hayou, Soufiane and Ghosh, Nikhil and Yu, Bin},
+  journal = {arXiv preprint arXiv:2402.12354},
+  year    = {2024},
+  eprint  = {2402.12354},
+  archivePrefix = {arXiv}
+}
+
+@article{hu2024minicpm,
+  title   = {{MiniCPM}: Unveiling the Potential of Small Language Models with Scalable Training Strategies},
+  author  = {Hu, Shengding and Tu, Yuge and Han, Xu and He, Chaoqun and Cui, Ganqu and Long, Xiang and Zheng, Zhi and Fang, Yewei and Huang, Yuxiang and Zhao, Weilin and Zhang, Xinrong and Thai, Zheng Leng and Zhang, Kaihuo and Wang, Chongyi and Yao, Yuan and Zhao, Chenyang and Zhou, Jie and Cai, Jie and Zhai, Zhongwu and Ding, Ning and Jia, Chao and Zeng, Guoyang and Li, Dahai and Liu, Zhiyuan and Sun, Maosong},
+  journal = {arXiv preprint arXiv:2404.06395},
+  year    = {2024},
+  eprint  = {2404.06395},
+  archivePrefix = {arXiv}
+}
+
+@article{wen2024wsd,
+  title   = {Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective},
+  author  = {Wen, Kaiyue and Li, Zhiyuan and Wang, Jason and Hall, David and Liang, Percy and Ma, Tengyu},
+  journal = {arXiv preprint arXiv:2410.05192},
+  year    = {2024},
+  eprint  = {2410.05192},
+  archivePrefix = {arXiv}
+}
+
+@article{zhang2024adammini,
+  title   = {Adam-mini: Use Fewer Learning Rates To Gain More},
+  author  = {Zhang, Yushun and Chen, Congliang and Li, Ziniu and Ding, Tian and Wu, Chenwei and Kingma, Diederik P. and Ye, Yinyu and Luo, Zhi-Quan and Sun, Ruoyu},
+  journal = {arXiv preprint arXiv:2406.16793},
+  year    = {2024},
+  eprint  = {2406.16793},
+  archivePrefix = {arXiv}
+}
+
+@article{vyas2024soap,
+  title   = {{SOAP}: Improving and Stabilizing {Shampoo} using {Adam}},
+  author  = {Vyas, Nikhil and Morwani, Depen and Zhao, Rosie and Kwun, Mujin and Shapira, Itai and Brandfonbrener, David and Janson, Lucas and Kakade, Sham},
+  journal = {arXiv preprint arXiv:2409.11321},
+  year    = {2024},
+  eprint  = {2409.11321},
+  archivePrefix = {arXiv}
+}
+
+@article{navon2022nashmtl,
+  title   = {Multi-Task Learning as a Bargaining Game},
+  author  = {Navon, Aviv and Shamsian, Aviv and Achituve, Idan and Maron, Haggai and Kawaguchi, Kenji and Chechik, Gal and Fetaya, Ethan},
+  journal = {arXiv preprint arXiv:2202.01017},
+  year    = {2022},
+  eprint  = {2202.01017},
+  archivePrefix = {arXiv}
+}
+
+@article{liu2023famo,
+  title   = {{FAMO}: Fast Adaptive Multitask Optimization},
+  author  = {Liu, Bo and Feng, Yihao and Stone, Peter and Liu, Qiang},
+  journal = {arXiv preprint arXiv:2306.03792},
+  year    = {2023},
+  eprint  = {2306.03792},
+  archivePrefix = {arXiv}
+}
+
+% =============================================================================
+% 4. Grokking, Mechanistic Interpretability & Compositionality (2022--2024)
+% =============================================================================
+
+@article{power2022grokking,
+  title   = {Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets},
+  author  = {Power, Alethea and Burda, Yuri and Edwards, Harri and Babuschkin, Igor and Misra, Vedant},
+  journal = {arXiv preprint arXiv:2201.02177},
+  year    = {2022},
+  eprint  = {2201.02177},
+  archivePrefix = {arXiv}
+}
+
+@article{liu2022omnigrok,
+  title   = {Towards Understanding Grokking: An Effective Theory of Representation Learning},
+  author  = {Liu, Ziming and Kitouni, Ouail and Nolte, Niklas and Michaud, Eric J. and Tegmark, Max and Williams, Mike},
+  journal = {arXiv preprint arXiv:2205.10343},
+  year    = {2022},
+  eprint  = {2205.10343},
+  archivePrefix = {arXiv}
+}
+
+@article{thilak2022slingshot,
+  title   = {The Slingshot Mechanism: An Empirical Study of Adaptive Optimizers and the Grokking Phenomenon},
+  author  = {Thilak, Vimal and Littwin, Etai and Zhai, Shuangfei and Saremi, Omid and Paiss, Roni and Susskind, Joshua},
+  journal = {arXiv preprint arXiv:2206.04817},
+  year    = {2022},
+  eprint  = {2206.04817},
+  archivePrefix = {arXiv}
+}
+
+@article{nanda2023progress,
+  title   = {Progress Measures for Grokking via Mechanistic Interpretability},
+  author  = {Nanda, Neel and Chan, Lawrence and Lieberum, Tom and Smith, Jess and Steinhardt, Jacob},
+  journal = {arXiv preprint arXiv:2301.05217},
+  year    = {2023},
+  eprint  = {2301.05217},
+  archivePrefix = {arXiv}
+}
+
+@article{wang2024grokked,
+  title   = {Grokked Transformers are Implicit Reasoners: A Mechanistic Journey to the Edge of Generalization},
+  author  = {Wang, Boshi and Yue, Xiang and Su, Yu and Sun, Huan},
+  journal = {arXiv preprint arXiv:2405.15071},
+  year    = {2024},
+  eprint  = {2405.15071},
+  archivePrefix = {arXiv}
+}
+
+@article{olsson2022induction,
+  title   = {In-context Learning and Induction Heads},
+  author  = {Olsson, Catherine and Elhage, Nelson and Nanda, Neel and Joseph, Nicholas and DasSarma, Nova and Henighan, Tom and Mann, Ben and Askell, Amanda and Bai, Yuntao and Chen, Anna and Conerly, Tom and Drain, Dawn and Ganguli, Deep and Hatfield-Dodds, Zac and Hernandez, Danny and Johnston, Scott and Jones, Andy and Kernion, Jackson and Lovitt, Liane and Ndousse, Kamal and Amodei, Dario and Brown, Tom and Clark, Jack and Kaplan, Jared and McCandlish, Sam and Olah, Chris},
+  journal = {arXiv preprint arXiv:2209.11895},
+  year    = {2022},
+  eprint  = {2209.11895},
+  archivePrefix = {arXiv}
+}
+
+@article{kazemnejad2023nope,
+  title   = {The Impact of Positional Encoding on Length Generalization in Transformers},
+  author  = {Kazemnejad, Amirhossein and Padhi, Inkit and Natesan Ramamurthy, Karthikeyan and Das, Payel and Reddy, Siva},
+  journal = {arXiv preprint arXiv:2305.19466},
+  year    = {2023},
+  eprint  = {2305.19466},
+  archivePrefix = {arXiv}
+}
+
+@article{goyal2023pause,
+  title   = {Think Before You Speak: Training Language Models With Pause Tokens},
+  author  = {Goyal, Sachin and Ji, Ziwei and Rawat, Ankit Singh and Menon, Aditya Krishna and Kumar, Sanjiv and Nagarajan, Vaishnavh},
+  journal = {arXiv preprint arXiv:2310.02226},
+  year    = {2023},
+  eprint  = {2310.02226},
+  archivePrefix = {arXiv}
+}
+
+@article{dziri2023faith,
+  title   = {Faith and Fate: Limits of Transformers on Compositionality},
+  author  = {Dziri, Nouha and Lu, Ximing and Sclar, Melanie and Li, Xiang Lorraine and Jiang, Liwei and Lin, Bill Yuchen and West, Peter and Bhagavatula, Chandra and Le Bras, Ronan and Hwang, Jena D. and Sanyal, Soumya and Welleck, Sean and Ren, Xiang and Ettinger, Allyson and Harchaoui, Zaid and Choi, Yejin},
+  journal = {arXiv preprint arXiv:2305.18654},
+  year    = {2023},
+  eprint  = {2305.18654},
+  archivePrefix = {arXiv}
+}
+
+@article{yang2024multihop,
+  title   = {Do Large Language Models Latently Perform Multi-Hop Reasoning?},
+  author  = {Yang, Sohee and Gribovskaya, Elena and Kassner, Nora and Geva, Mor and Riedel, Sebastian},
+  journal = {arXiv preprint arXiv:2402.16837},
+  year    = {2024},
+  eprint  = {2402.16837},
+  archivePrefix = {arXiv}
+}
+
+@article{yang2024shortcuts,
+  title   = {Do Large Language Models Perform Latent Multi-Hop Reasoning without Exploiting Shortcuts?},
+  author  = {Yang, Sohee and Kassner, Nora and Gribovskaya, Elena and Riedel, Sebastian and Geva, Mor},
+  journal = {arXiv preprint arXiv:2411.16679},
+  year    = {2024},
+  eprint  = {2411.16679},
+  archivePrefix = {arXiv}
+}
+
+@article{singh2024tokenization,
+  title   = {Tokenization Counts: The Impact of Tokenization on Arithmetic in Frontier {LLMs}},
+  author  = {Singh, Aaditya K. and Strouse, DJ},
+  journal = {arXiv preprint arXiv:2402.14903},
+  year    = {2024},
+  eprint  = {2402.14903},
+  archivePrefix = {arXiv}
+}
+
+@article{berglund2023reversal,
+  title   = {The Reversal Curse: {LLMs} trained on ``{A} is {B}'' fail to learn ``{B} is {A}''},
+  author  = {Berglund, Lukas and Tong, Meg and Kaufmann, Max and Balesni, Mikita and Stickland, Asa Cooper and Korbak, Tomasz and Evans, Owain},
+  journal = {arXiv preprint arXiv:2309.12288},
+  year    = {2023},
+  eprint  = {2309.12288},
+  archivePrefix = {arXiv}
+}
+
+% =============================================================================
+% 5. Evaluation Rigor, Statistical Practice & Robustness (2023--2024)
+% =============================================================================
+
+@article{schaeffer2023mirage,
+  title   = {Are Emergent Abilities of Large Language Models a Mirage?},
+  author  = {Schaeffer, Rylan and Miranda, Brando and Koyejo, Sanmi},
+  journal = {arXiv preprint arXiv:2304.15004},
+  year    = {2023},
+  eprint  = {2304.15004},
+  archivePrefix = {arXiv}
+}
+
+@article{miller2024errorbars,
+  title   = {Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations},
+  author  = {Miller, Evan},
+  journal = {arXiv preprint arXiv:2411.00640},
+  year    = {2024},
+  eprint  = {2411.00640},
+  archivePrefix = {arXiv}
+}
+
+@article{mirzadeh2024gsmsymbolic,
+  title   = {{GSM-Symbolic}: Understanding the Limitations of Mathematical Reasoning in Large Language Models},
+  author  = {Mirzadeh, Seyed Iman and Alizadeh, Keivan and Shahrokhi, Hooman and Tuzel, Oncel and Bengio, Samy and Farajtabar, Mehrdad},
+  journal = {arXiv preprint arXiv:2410.05229},
+  year    = {2024},
+  eprint  = {2410.05229},
+  archivePrefix = {arXiv}
+}
+
+% =============================================================================
+% 6. Complex-Valued Transformers, RF/Wireless LLMs & Physics AI (2023--2026)
+% =============================================================================
+
+@article{eilers2023complex,
+  title   = {Building Blocks for a Complex-Valued Transformer Architecture},
+  author  = {Eilers, Florian and Jiang, Xiaoyi},
+  journal = {arXiv preprint arXiv:2306.09827},
+  year    = {2023},
+  eprint  = {2306.09827},
+  archivePrefix = {arXiv}
+}
+
+@article{leng2025complex,
+  title   = {Unveiling the Power of Complex-Valued Transformers in Wireless Communications},
+  author  = {Leng, Yang and Lin, Qingfeng and Yung, Long-Yin and Lei, Jingreng and Li, Yang and Wu, Yik-Chung},
+  journal = {arXiv preprint arXiv:2502.11151},
+  year    = {2025},
+  eprint  = {2502.11151},
+  archivePrefix = {arXiv}
+}
+
+@article{huang2025holographic,
+  title   = {Holographic Transformers for Complex-Valued Signal Processing: Integrating Phase Interference into Self-Attention},
+  author  = {Huang, Enhao and Zhang, Zhiyu and Xu, Tianxiang and Xia, Chunshu and Hu, Kaichun and Yang, Yuchen and Pan, Tongtong and Dong, Dong and Qin, Zhan},
+  journal = {arXiv preprint arXiv:2509.19331},
+  year    = {2025},
+  eprint  = {2509.19331},
+  archivePrefix = {arXiv}
+}
+
+@article{zhang2025rfcrate,
+  title   = {Towards White-Box Deep Wireless Sensing},
+  author  = {Zhang, Xie and Wang, Yina and Wu, Chenshu},
+  journal = {arXiv preprint arXiv:2507.21799},
+  year    = {2025},
+  eprint  = {2507.21799},
+  archivePrefix = {arXiv}
+}
+
+@article{chen2025radiollm,
+  title   = {{RadioLLM}: Introducing Large Language Model into Cognitive Radio via Hybrid Prompt and Token Reprogrammings},
+  author  = {Chen, Shuai and Zu, Yong and Feng, Zhixi and Yang, Shuyuan and Li, Mengchang},
+  journal = {arXiv preprint arXiv:2501.17888},
+  year    = {2025},
+  eprint  = {2501.17888},
+  archivePrefix = {arXiv}
+}
+
+@article{yang2025wirelessgpt,
+  title   = {{WirelessGPT}: A Generative Pre-trained Multi-task Learning Framework for Wireless Communication},
+  author  = {Yang, Tingting and Zhang, Ping and Zheng, Mengfan and Shi, Yuxuan and Jing, Liwen and Huang, Jianbo and Li, Nan},
+  journal = {arXiv preprint arXiv:2502.06877},
+  year    = {2025},
+  eprint  = {2502.06877},
+  archivePrefix = {arXiv}
+}
+
+@article{pan2025lwlm,
+  title   = {Large Wireless Localization Model ({LWLM}): A Foundation Model for Positioning in {6G} Networks},
+  author  = {Pan, Guangjin and Huang, Kaixuan and Chen, Hui and Zhang, Shunqing and H{\"a}ger, Christian and Wymeersch, Henk},
+  journal = {arXiv preprint arXiv:2505.10134},
+  year    = {2025},
+  eprint  = {2505.10134},
+  archivePrefix = {arXiv}
+}
+
+@article{mashaal2025iqfm,
+  title   = {{IQFM}: A Wireless Foundational Model for {I/Q} Streams in {AI}-Native {6G}},
+  author  = {Mashaal, Omar and Abou-Zeid, Hatem},
+  journal = {arXiv preprint arXiv:2506.06718},
+  year    = {2025},
+  eprint  = {2506.06718},
+  archivePrefix = {arXiv}
+}
+
+@article{rostami2025discamc,
+  title   = {Large Language Models Can Perform Automatic Modulation Classification via Discretized Self-supervised Candidate Retrieval},
+  author  = {Rostami, Mohammad and Faysal, Atik and Roshan, Reihaneh Gh. and Wang, Huaxia and Muralidhar, Nikhil and Yao, Yu-Dong},
+  journal = {arXiv preprint arXiv:2510.00316},
+  year    = {2025},
+  eprint  = {2510.00316},
+  archivePrefix = {arXiv}
+}
+
+@article{zou2026rfgpt,
+  title   = {{RF-GPT}: Teaching {AI} to See the Wireless World},
+  author  = {Zou, Hang and Tian, Yu and Wang, Bohao and Bariah, Lina and Lasaulce, Samson and Huang, Chongwen and Debbah, M{\'e}rouane},
+  journal = {arXiv preprint arXiv:2602.14833},
+  year    = {2026},
+  eprint  = {2602.14833},
+  archivePrefix = {arXiv}
+}
+
+@article{han2026pred,
+  title   = {{PReD}: An {LLM}-based Foundation Multimodal Model for Electromagnetic Perception, Recognition, and Decision},
+  author  = {Han, Zehua and Xiao, Jing and Duan, Yiqi and Xiang, Mengyu and Ji, Yuheng and Zheng, Xiaolong and Zhang, Chenghanyu and She, Zhendong and Shen, Junyu and Tan, Dingwei and Sun, Shichu and Cong, Zhou and Liu, Mingxuan and Wang, Fengxiang and Sun, Jinping and Sun, Yangang},
+  journal = {arXiv preprint arXiv:2603.28183},
+  year    = {2026},
+  eprint  = {2603.28183},
+  archivePrefix = {arXiv}
+}
+
+@article{zou2026rfgpts1,
+  title   = {{RFGPT-S1}: Toward System-One Radio-Frequency Language Models},
+  author  = {Zou, Hang and Zhang, Hao and Bara, Anis and Mefgouda, Brahim and Lu, Yuhuan and Lasaulce, Samson and Xu, Dongfang and Zhang, Jun and Debbah, M{\'e}rouane},
+  journal = {arXiv preprint arXiv:2612.14809},
+  year    = {2026},
+  eprint  = {2612.14809},
+  archivePrefix = {arXiv}
+}
+
+% =============================================================================
+% 7. Formal Theorem Proving with Interactive Proof Assistants (2023--2024)
+% =============================================================================
+
+@article{yang2023leandojo,
+  title   = {{LeanDojo}: Theorem Proving with Retrieval-Augmented Language Models},
+  author  = {Yang, Kaiyu and Swope, Aidan M. and Gu, Alex and Chalamala, Rahul and Song, Peiyang and Yu, Shixing and Godil, Saad and Prenger, Ryan and Anandkumar, Anima},
+  journal = {arXiv preprint arXiv:2306.15626},
+  year    = {2023},
+  eprint  = {2306.15626},
+  archivePrefix = {arXiv}
+}
+
+@article{xin2024deepseekprover,
+  title   = {{DeepSeek-Prover-V1.5}: Harnessing Proof Assistant Feedback for Reinforcement Learning and {Monte-Carlo} Tree Search},
+  author  = {Xin, Huajian and Ren, Z. Z. and Song, Junxiao and Shao, Zhihong and Zhao, Wanjia and Wang, Haocheng and Liu, Bo and Zhang, Liyue and Lu, Xuan and Du, Qiushi and Gao, Wenjun and Zhu, Qihao and Yang, Dejian and Gou, Zhibin and Wu, Z. F. and Luo, Fuli and Ruan, Chong},
+  journal = {arXiv preprint arXiv:2408.08152},
+  year    = {2024},
+  eprint  = {2408.08152},
+  archivePrefix = {arXiv}
+}
+
+% =============================================================================
+% 8. Additional Verified 2022--2025 External Systems & ML References (Completing 76)
+% =============================================================================
+
+@article{touvron2023llama2,
+  title   = {Llama 2: Open Foundation and Fine-Tuned Chat Models},
+  author  = {Touvron, Hugo and Martin, Louis and Stone, Kevin and Albert, Peter and Almahairi, Amjad and Babaei, Yasmine and Bashlykov, Nikolay and Batra, Soumya and Bhargava, Prajjwal and Bhosale, Shruti and others},
+  journal = {arXiv preprint arXiv:2307.09288},
+  year    = {2023},
+  eprint  = {2307.09288},
+  archivePrefix = {arXiv}
+}
+
+@article{jiang2023mistral,
+  title   = {Mistral 7B},
+  author  = {Jiang, Albert Q. and Sablayrolles, Alexandre and Mensch, Arthur and Bamford, Chris and Chaplot, Devendra Singh and de las Casas, Diego and Bressand, Florian and Lengyel, Gianna and Lample, Guillaume and Saulnier, Lucile and Lavaud, L{\'e}lio Renard and Lachaux, Marie-Anne and Stock, Pierre and Scao, Teven Le and Lavril, Thibaut and Wang, Thomas and Lacroix, Timoth{\'e}e and Sayed, William El},
+  journal = {arXiv preprint arXiv:2310.06825},
+  year    = {2023},
+  eprint  = {2310.06825},
+  archivePrefix = {arXiv}
+}
+
+@article{team2024gemma2,
+  title   = {Gemma 2: Improving Open Language Models at a Practical Size},
+  author  = {{Gemma Team}},
+  journal = {arXiv preprint arXiv:2408.00118},
+  year    = {2024},
+  eprint  = {2408.00118},
+  archivePrefix = {arXiv}
+}
+
+@article{karamcheti2024prismatic,
+  title   = {Prismatic {VLMs}: Investigating the Design Space of Visually-Conditioned Language Models},
+  author  = {Karamcheti, Siddharth and Nair, Suraj and Balakrishna, Ashwin and Liang, Percy and Kollar, Thomas and Sadigh, Dorsa},
+  journal = {arXiv preprint arXiv:2402.07865},
+  year    = {2024},
+  eprint  = {2402.07865},
+  archivePrefix = {arXiv}
+}
+
+@article{liu2023llava,
+  title   = {Visual Instruction Tuning},
+  author  = {Liu, Haotian and Li, Chunyuan and Wu, Qingyang and Lee, Yong Jae},
+  journal = {arXiv preprint arXiv:2304.08485},
+  year    = {2023},
+  eprint  = {2304.08485},
+  archivePrefix = {arXiv}
+}
+
+@article{su2024roformer,
+  title   = {{RoFormer}: Enhanced Transformer with Rotary Position Embedding},
+  author  = {Su, Jianlin and Ahmed, Murtadha and Lu, Yu and Pan, Shengfeng and Bo, Wen and Liu, Yunfeng},
+  journal = {Neurocomputing},
+  volume  = {568},
+  pages   = {127063},
+  year    = {2024},
+  doi     = {10.1016/j.neucom.2023.127063}
+}
+
+% =============================================================================
+% 9. Companion Program Manuscripts (Zero-Overlap; Excluded from External Count)
+% =============================================================================
+
+@unpublished{companion_paper_a,
+  title  = {Formal Theory of Bounded-State Coherent Memory, Gauge-Invariant Phase Observation, and Exact Statistical Gate Certification},
+  author = {{Anonymous Authors}},
+  note   = {Companion formal-verification manuscript (Cloud-CI Lean 4.36.0; zero theorem/table/figure overlap with this paper)},
+  year   = {2026}
+}
+
+@unpublished{companion_paper_b,
+  title  = {Two-Level Anti-Shortcut Evaluation and Real-{SDR} Angular Holonomy Audits for Coherent {QPSK} Receivers},
+  author = {{Anonymous Authors}},
+  note   = {Companion signal-processing and archive-audit manuscript (zero empirical table/figure overlap with this paper)},
+  year   = {2026}
+}
+
+@unpublished{companion_theory_note,
+  title  = {Frozen Neural-Host Representation and Readout Obstructions under {RMSNorm}, Spherical-Square Simplices, and Diagonal {U(1)} Grams},
+  author = {{Anonymous Authors}},
+  note   = {Companion short theory note isolating frozen-interface obstructions (non-LoRA scope; zero overlap with this paper)},
+  year   = {2026}
+}

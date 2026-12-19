@@ -1,0 +1,420 @@
+\documentclass[10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\emergencystretch=3em
+
+% =============================================================================
+% Explicit Pending-Metric Macro (ZERO fabricated Wave-B numbers permitted)
+% =============================================================================
+\newcommand{\PENDING}[1]{\textcolor{red!70!black}{\texttt{\textbf{[PENDING:~#1]}}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\RowZero}[2]{%
+  \textbf{Row 0:} \code{solve\_sealed\_table\_rule\_host} & \code{<0.1 ms}, 0 params & #1 & #2 \\
+}
+\newcommand{\ZtwoRev}{\mathbb{Z}_2^{\mathrm{rev}}}
+\newcommand{\GEM}{\mathcal{G}_{\mathrm{EM}}}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+% Double-blind outcome-template selection flags (all templates rendered below
+% until Wave-B empirical receipts lock exactly one outcome).
+\newif\ifshowalltemplates
+\showalltemplatestrue
+
+\title{\textbf{Separating Gauge Recovery, Multi-Hop Addressing, and Odd-Parity Conjugation\\
+in Hybrid Language Models for Electromagnetic Signal Reasoning}}
+
+\author{Anonymous Authors\\
+\small Double-Blind Submission Skeleton --- Target Venue Determined Post Wave-B (\textsc{NeurIPS / ICLR / TMLR})}
+\date{}
+
+\begin{document}
+\maketitle
+
+% =============================================================================
+% PRE-AUTHORED ABSTRACT TEMPLATES (OUTCOME ALPHA / BETA / GAMMA)
+% =============================================================================
+\ifshowalltemplates
+\begin{center}
+\fbox{\parbox{0.96\textwidth}{\small
+\textbf{Skeleton Notice.} This manuscript contains \emph{zero} unverified or projected Wave-B results. Every unexecuted metric is guarded by \PENDING{WAVE\_B\_...}. Archived Phase-1 results and live \code{space\_alpha\_bijective\_63} negative controls are reported verbatim. Internal provenance, commit hashes, formal-verification run identifiers, and compute ledgers are segregated in \code{ARTIFACT\_PROVENANCE.md}. Exactly one abstract/conclusion block below will be retained once Wave-B empirical receipts close.
+}}
+\end{center}
+
+\section*{Abstract Template --- Outcome Alpha (Constructive Flagship; \textsc{NeurIPS / ICLR Main})}
+\begin{quote}
+Large language models (LLMs) deployed on complex baseband electromagnetic (I/Q) signals routinely conflate power-envelope shortcuts, tokenizer out-of-distribution (OOD) cliffs, and optimization starvation with genuine phase-coherent reasoning. We factorize electromagnetic reasoning on a frozen hybrid Gated-DeltaNet--Transformer host (\code{Qwen3.5-4B}) across three separable barriers governed by $\GEM = (U(1)^n \times \mathbb{R}_{\mathrm{CFO}}) \rtimes (S_n \times \ZtwoRev)$: (i) multi-hop symbolic addressing over quantized operator tables (Track~1A), (ii) carrier-frequency-offset (CFO) gauge recovery coupled to a frozen strong host with explicit holonomy-preserving graph checks (Track~1B-T), and (iii) Level-2 $\ZtwoRev$-odd query-direction conjugation via continuous pre-correlated operator vectors $\mathbf{Z}_{\mathrm{corr}} \in \mathbb{R}^{10\times 24}$ (Track~1C). Resolving orthogonal clip-hijacking, dead loss weighting, memorization loopholes, and an archived alphabetic-cipher OOD regression yields \PENDING{WAVE\_B\_Q3\_ALPHA\_AS2\_SUMMARY} on Track~1A, \PENDING{WAVE\_B\_Q5\_ALPHA\_1BT\_SUMMARY} on the high-power \code{pub128} benchmark plus double dissociation on \code{1B-T-HOL}, and \PENDING{WAVE\_B\_Q6\_ALPHA\_1C\_SUMMARY} under a constant-norm linear interface (\code{BD-Orth-ConstNorm}) with FP32-fused SwiGLU adapters surpassing iso-active attention controls. On open-specification natural-language diagnostic tasks where a deterministic closed-DSL solver (\code{solve\_sealed\_table\_rule\_host}, \code{<0.1 ms}, 0 params) reaches \PENDING{WAVE\_B\_Q7\_RULEHOST\_1D}, our adapted host attains \PENDING{WAVE\_B\_Q7\_LLM\_1D}, replicated on a pure-attention \code{Qwen2.5-3B} control (\PENDING{WAVE\_B\_Q7\_S5\_SUMMARY}). Sealed V1 confirmatory evaluation logs \PENDING{WAVE\_B\_E1\_BLIND64\_ALPHA}. A hardware-calibrated L4 roofline audit refutes naive quadratic-attention speedup myths (full-attention $QK^\top{+}AV$ is $0.55$--$0.56\%$ of FLOPs), documents the exact $49.50\,$MiB/page FP32 recurrent cache cost, and establishes parity-gated \code{B=4+$S_{\mathrm{sys}}$} execution.
+\end{quote}
+
+\section*{Abstract Template --- Outcome Beta (Mechanistic Three-Barrier Split; \textsc{ICLR / NeurIPS Main})}
+\begin{quote}
+Why can a frozen hybrid LLM adapted with shallow low-rank updates solve even-parity physical gauge repair yet fail odd-parity bilinear conjugation? We formulate the \emph{three-barrier factorization} of electromagnetic LLM reasoning and evaluate it under a fail-closed, anti-shortcut protocol anchored at Row~0 by a deterministic closed-DSL ceiling (\code{solve\_sealed\_table\_rule\_host}, \code{<0.1 ms}, 0 params). Removing orthogonal gradient clip-hijacking, dead objective weight, and per-root memorization loopholes resolves Track~1A addressing (\PENDING{WAVE\_B\_Q3\_BETA\_AS2\_SUMMARY}) and enables frozen-host CFO gauge recovery on \code{pub128} (\PENDING{WAVE\_B\_Q5\_BETA\_1BT\_SUMMARY}) with holonomy diagnostics segregated on \code{1B-T-HOL}. Yet under Level-2 $\ZtwoRev$-odd query-direction binding (\code{BD-Orth-ConstNorm}, zero-leak invariants I1--I6, split-locked $K{=}16$ balanced derangements), shallow native LoRA stalls near the $\ZtwoRev$-odd zero-slope saddle (\PENDING{WAVE\_B\_Q6\_BETA\_M2\_SUMMARY}) while a non-native 16-row ordered-pair diagnostic knock-in (\code{Herm16}) recovers \PENDING{WAVE\_B\_Q6\_BETA\_HERM16\_SUMMARY}. Replication on pure-attention \code{Qwen2.5-3B} (\PENDING{WAVE\_B\_Q7\_S5\_SUMMARY}) distinguishes universal Transformer inductive bias from hybrid Gated-DeltaNet recurrence effects, and Track~1D (\PENDING{WAVE\_B\_Q7\_1D\_BETA\_SUMMARY}) quantifies open-specification transfer. We also present an L4 roofline and memory-footprint audit explaining why prefix caching plus right-padded micro-batching—not token-length reduction via OOD alphabetic ciphers—dominates practical throughput.
+\end{quote}
+
+\section*{Abstract Template --- Outcome Gamma (Diagnostic Benchmark \& Audit; \textsc{TMLR / NeurIPS D\&B})}
+\begin{quote}
+Compact multimodal benchmarks that wrap physical signals inside pretrained language models are vulnerable to silent evaluation illusions. We document six reproducible failure modes uncovered while auditing hybrid LLM reasoning over complex baseband electromagnetic tables: (1) orthogonal multi-task clip-hijacking paired with single-flip memorization loopholes that mask addressing failures; (2) an alphabetic cipher codec that causes a $100\%$ unseen-token OOD cliff across SNR shifts and degrades live base-SNR warmup (\code{1/40} strict pairs, shuffle drop $-0.025$, \code{A-D0R} \code{B2-comp = 1/16}) while achieving only $1.384\times$--$1.393\times$ wall-clock speedup; (3) fail-open harness defects producing false-green status stamps, unmatched clean/degraded splits, and underpowered $n{=}4$ negative controls ($52.71\%$ one-sided 95\% Clopper--Pearson upper bound); (4) physical-operator ceiling ties (\code{60/60} identical rows across \code{EM2}/\code{EDGE}/\code{SINGER}), $0\,$dB threshold collapse, and \code{EM2} loop-defect contraction ($1.4142 \to 0.3513$); (5) Level-2 $\ZtwoRev$ parity shortcuts, arm-dependent shuffle RNG leakage, and dead/clip-starved adaptive frontends; and (6) closed-DSL solvability by a \code{<0.1 ms}, zero-parameter rule host alongside archive-level amplitude-collapse disclosures. Across our controlled remediation suite, Track~1A reaches \PENDING{WAVE\_B\_Q3\_GAMMA\_AS2\_SUMMARY} and open-spec Track~1D reaches \PENDING{WAVE\_B\_Q7\_GAMMA\_1D\_SUMMARY}, with the sealed V1 blind domain retained untouched (\code{SEALED\_UNTOUCHED}). We release the fail-closed evaluation suite, eight-fixture poison-pill harness, signed-decimal codec audit, and L4 roofline calibration to prevent analogous illusions in AI-for-physics benchmarks.
+\end{quote}
+\fi
+
+% =============================================================================
+% 1. INTRODUCTION
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Recent wireless and electromagnetic foundation models map complex baseband I/Q streams, channel matrices, or spectrograms into Transformer backbones for perception, classification, localization, and decision support~\cite{chen2025radiollm,yang2025wirelessgpt,pan2025lwlm,mashaal2025iqfm,rostami2025discamc,zou2026rfgpt,han2026pred,zou2026rfgpts1}. Yet when a pretrained hybrid language model fails—or appears to succeed—on structured physical reasoning, benchmark aggregates routinely confound four distinct mechanisms: \emph{(i)} physical signal extraction under carrier frequency offset (CFO) and noise, \emph{(ii)} tokenization and continuous-interface geometry, \emph{(iii)} multi-task low-rank optimization dynamics, and \emph{(iv)} trivial closed-domain shortcuts.
+
+We address these confounds by decoupling electromagnetic reasoning on the hybrid Gated-DeltaNet--Transformer backbone \code{Qwen3.5-4B}~\cite{yang2024gated,qwen2025qwen3,qiu2025gated} into three empirically separable barriers—multi-hop symbolic addressing (Track~1A), strong-host CFO gauge recovery (Track~1B-T), and Level-2 $\ZtwoRev$-odd query-direction conjugation (Track~1C)—plus a pure-attention cross-architecture control (\code{Qwen2.5-3B}~\cite{qwen2024qwen25}, \code{S5}) and an open-specification natural-language diagnostic pilot (Track~1D).
+
+\paragraph{Upfront Rule-Host Baseline \& Venue Discipline.}
+On all five current closed-DSL tasks (1-hop, abstention, jump localization, 2-hop composition, and atomic pairing), a deterministic Python solver (\code{solve\_sealed\_table\_rule\_host}, \code{<0.1 ms}/page, \code{0} trainable parameters) achieves $100\%$ exact accuracy. Accordingly, we place \code{solve\_sealed\_table\_rule\_host} strictly as \textbf{Row~0} in every Track~1A, 1B-T, 1C, and 1D table. Closed-DSL experiments serve strictly as \emph{instrumented mechanistic probes} (analogous to modular-arithmetic grokking~\cite{power2022grokking,nanda2023progress,wang2024grokked}). Claims of open-ended LLM utility—and routing to a main ML venue under Outcomes Alpha/Beta—require either decisive performance on unseen natural-language specifications in Track~1D (pre-registered engineering target: \code{RuleHost} $<20\%$ vs.\ LLM $\ge 80\%$ under matched evidence and budget; note this is an internal engineering goal, not a conference acceptance threshold) or a clean mechanistic double dissociation in Track~1C accompanied by \code{S5}.
+
+\paragraph{Portfolio Partition (Zero Overlap).}
+To eliminate duplicate claims and keep this ML paper self-contained, we strictly partition prior formal and hardware work into separate companion manuscripts: (a) \emph{Companion Paper~A}~\cite{companion_paper_a} houses machine-checked \textsc{Lean~4.36.0} formal proofs ($177$ theorems verified in cloud continuous integration across its full formal corpus; any additive CFO-unwrapping module remains \PENDING{WAVE\_B\_LEAN\_CI\_CFO\_UNWRAP\_COUNT} until its cloud CI receipt lands); (b) \emph{Companion Paper~B}~\cite{companion_paper_b} houses the real-SDR archive audit, two-level anti-shortcut receiver experiments, and optional controlled cabled RF protocols; and (c) the \emph{Companion Theory Note}~\cite{companion_theory_note} isolates frozen-interface RMSNorm, spherical-square simplex, and diagonal-$U(1)$ Gram obstructions outside the LoRA regime. This paper cites them strictly as external boundaries and shares \textbf{zero} main theorems, figures, or empirical tables with any companion manuscript or prior finite-state memory preprints.
+
+\paragraph{Summary of Contributions (Verified Now vs.\ Pending Wave-B).}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Three-Barrier Formulation \& Four-Tier Interface Taxonomy (Section~\ref{sec:method}):} Exact separation of Level-2 $\ZtwoRev$ pre-correlated vector injection ($\mathbf{Z}_{\mathrm{corr}}$) from future raw-I/Q Karatsuba conjugation, plus non-overlapping regimes (\code{B-Cont-Fixed}, \code{Herm16}, \code{B-Cont-Adapt}, \code{Track~1D}) and the unique norm-preserving, decoy-linear interface \code{BD-Orth-ConstNorm}.
+  \item \textbf{Verified Diagnostic Findings \& Live Negative Controls (Section~\ref{sec:results}):} Verbatim archived Phase-1 receipts plus live \code{space\_alpha\_bijective\_63} negative-control runs (\code{a\_s1}: \code{1/40}, shuffle drop $-0.025$, false-green \code{PASS}; \code{a\_d0r}: \code{STOP\_ADDRESS}, \code{B2-comp = 1/16}, \code{B1 = 0/16}, \code{FREE\_10ID = 9/32}), isolating optimization starvation, memorization loopholes, false-green harnesses, and OOD tokenizer cliffs.
+  \item \textbf{Fail-Closed Statistical \& Anti-Shortcut Protocol (Section~\ref{sec:protocol}, Appendix~\ref{app:gates}):} Intersection-based \code{PASS\_SIGNAL\_GROUNDED} gating, eight-fixture poison-pill verification asserting blocked downstream launch tickets, pre-seal canonical table hashing, split-locked $K{=}16$ balanced derangements, root-level paired-difference inference (no query-level $p$-values), and strict V1 vs.\ V2 blind-domain isolation.
+  \item \textbf{Hardware-Calibrated L4 Roofline \& Parity-Gated Compute Stack (Section~\ref{sec:roofline}):} Analytical FLOPs refuting naive quadratic-attention speedup myths ($3.712\times$), exact $49.50\,$MiB/page FP32 recurrent cache accounting, and parity-gated right-padded \code{B=4+$S_{\mathrm{sys}}$} execution.
+  \item \textbf{Wave-B Experimental Slots (Strictly \PENDING{WAVE\_B\_...}):} Pre-registered placeholders for \code{Stack~v2}, signed-decimal codec matrix, \code{1B-T pub128} + \code{1B-T-HOL}, post-\code{1B-T} Track~1C double dissociation, \code{S5} (\code{Qwen2.5-3B}), \code{Track~1D}, and optional sealed V1 \code{blind64}.
+\end{enumerate}
+
+% =============================================================================
+% 2. PROBLEM FORMULATION, TAXONOMY & FAIL-CLOSED PROTOCOL
+% =============================================================================
+\section{Problem Formulation, Interface Taxonomy, and Evaluation Protocol}
+\label{sec:protocol}
+\label{sec:method}
+
+\subsection{Symmetry Group and Scoping of Level-1 vs.\ Level-2 Conjugation}
+A 4-slot complex baseband page with per-slot gauge phases $\phi_i \in U(1)$, continuous intra-burst CFO $\nu \in \mathbb{R}$, slot relabeling $\pi \in S_4$, and query-direction reversal $(u,v) \mapsto (v,u)$ is governed by
+\begin{equation}
+  \GEM = \bigl(U(1)^4 \times \mathbb{R}_{\mathrm{CFO}}\bigr) \rtimes \bigl(S_4 \times \ZtwoRev\bigr).
+\end{equation}
+Crucially, upstream signal processing already evaluates Level-1 complex inner products (\code{np.vdot}) over burst pairs to form undirected pairwise invariants $(r_0, m_0, r_1, m_1)$. Therefore, Track~1C \emph{does not} test raw-I/Q Karatsuba conjugation ($x_u y_v - y_u x_v$, deferred to a separate future \code{Track~1C-Raw}). Instead, we rename the current continuous Track~1C representation \textbf{Continuous Pre-Correlated Operator Vector Injection ($\mathbf{Z}_{\mathrm{corr}} \in \mathbb{R}^{10\times 24}$)}, which tests \emph{Level-2 $\ZtwoRev$-odd multiplicative query-direction parity binding} $s(u,v)\cdot m_\ell$ between the query edge direction and row imaginary component. Unsigned loop defects $|1 - W_c|$ (\emph{Level-R}, $\ZtwoRev$-even) are strictly separated from signed 3-point chirality $\operatorname{Im}(W_c)$ (\emph{Level-$\Phi$}, $\ZtwoRev$-odd).
+
+\subsection{Four-Tier Non-Overlapping Interface Taxonomy}
+To prevent incomparable frontend power from masquerading as native LLM reasoning, every arm belongs to exactly one segregated block:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.2em]
+  \item \textbf{Tier~0 (\code{B-Cont-Fixed}, Table~\ref{tab:1c_fixed}):} Zero trainable frontend parameters, degree-1 linear $\mathbf{u}_{24}$ embedded via \code{BD-Orth-ConstNorm} ($c_{\max}{=}2.0$, $\gamma{=}0.80$, $c_{\mathrm{pad}} = \gamma\sqrt{1 - \|\mathbf{p}\|^2/4}$ placed in $\mathbf{Q}_{64}[:,24]$, $\mathbf{U}_{39}$ orthogonal).
+  \item \textbf{Tier~0-Diag (\code{B-Cont-Fixed-Herm16}, Table~\ref{tab:1c_herm16}):} Non-native 16-row ordered-pair encoding ($4$ slots + $12$ ordered pairs, $22\mathrm{D} \le 24\mathrm{D}$, $G(j,i)=\overline{G(i,j)}$). Reported strictly as a diagnostic knock-in upper bound, never conflated with native 10-row conjugation.
+  \item \textbf{Tier~1 (\code{B-Cont-Adapt-Loc}, Table~\ref{tab:1c_adapt}):} Row-local adaptive frontends (e.g., 80-param $C_4$-equivariant \code{C6-160-decoupled}) required to pass invariants \textbf{I1--I6}: zero off-diagonal Jacobian (I1), prefix-hash invariance (I2), $C_4$ isometry and zero-controls (I3), $\mathbf{Q}_{24}$ orthogonality $\le 10^{-5}$ with norm cap $\le 0.25c$ (I4), pure-imaginary gate (I5), and Lipschitz plus off-axis $SO(2)$ angle sweep $\pm[15^\circ,35^\circ]$ (I6) blocking discrete $\mathbb{Z}_4$-snapping cheats.
+  \item \textbf{Quarantined Stronger Frontends (\code{Tier~0-H} / \code{Tier~2}, Table~\ref{tab:1c_adapt}):} Because $\cos(4k\pi/2) \equiv +1$ on $\mathbb{Z}_4$, $k{=}4$ harmonics are stripped outright; $k{=}2$ harmonics (\code{B-Cont-Fixed-Harm}) and any cross-row bilinear or graph-feature frontend (\code{C7-Bilin}, \code{B3-pair}) are quarantined as \code{STRONGER\_FRONTEND\_NON\_COMPARABLE} and benchmarked strictly against Row~0.
+\end{itemize}
+
+\subsection{Fail-Closed Evaluation, Statistical Testing, and Blind-Domain Isolation}
+\begin{itemize}[leftmargin=1.4em,itemsep=0.2em]
+  \item \textbf{Track~1A Official Gate \& Warmup Intersection:} The official Track~1A metric is strictly \code{B2\_comp\_strict\_roots} (paired root accuracy, never \code{FREE\_10ID\_exact}). Warmup \code{A-S1} emits \code{PASS\_SIGNAL\_GROUNDED} \emph{only} on the \textbf{intersection} of legal/finite/complete/leak-free execution plus all six conditions: $\text{drop} = \text{full}-\text{shuffle} \ge 0.30$ (fixed logit/margin definition), $\Delta\text{logit}_{\mathrm{gold}} \ge 1.0$, $\text{same\_pred} < 0.50$, $\text{PHASE} \ge 5/8$, $\text{strict} \ge 10/40$, and tail-16 $\text{single\_ans} \le 0.45$. Any failure stamps \code{FORMAT\_INIT\_ONLY} (with \code{equivariance\_status = VACUOUS\_SIGNAL\_BLIND} when $\text{drop} < 0.25$) and issues \emph{zero} automatic downstream launch tickets.
+  \item \textbf{Pre-Seal Separation \& CFO Alias Guard:} Canonical \code{SealedFrontendTable1BT} hashes (\code{table\_sha256}) are sealed \emph{before} codec rendering (\code{rendered\_sha256} logged separately). Two-half complex CFO estimation has period $\pi/128 = 0.024544\,$rad/sample, so the alias-free safe half-width is strictly $< \pi/256 = 0.012272\,$rad/sample ($\pm 0.05$ is \emph{not} alias-free). Q4 ambiguity ($\omega = \pi \mapsto \hat{\omega}=0$) is deprecated to diagnostic-only. Loop-defect labeling operates on \emph{raw} pre-\code{EM2} $G_0$, logging post-\code{EM2} smoothing into \code{CLEAN} transparently.
+  \item \textbf{Pending-Calibration GLRT Statistic:} The proposed four-part \code{MF} admission filter checks $|\hat{\nu}| \le 0.05$, $|\text{mf}_b| \ge 0.10$ (with warning telemetry below $0.15$), known-template pilot flatness $\ge 0.80$, and residual secondary peak $\le \max\bigl(0.25,\, 3\sqrt{(2\hat{\sigma}^2+\hat{\sigma}^4)\ln(16W)/W}\bigr)$. Because product noise has sub-exponential tails, overlapping windows condition the second peak on the first, plug-in $\hat{\sigma}$ differs from known $\sigma$, and the $0.25$ floor can pass high-noise bursts, this formula is treated strictly as a \emph{pending-calibration statistic} rather than a level-$\alpha$ test until calibrated per operating regime.
+  \item \textbf{Root-Level Inference (Zero Query-Level $p$-Values):} Query-level $p$-values are prohibited in headlines and main tables due to intra-root clustering ($\mathrm{DEFF} = 2.50\times$--$4.00\times$)~\cite{miller2024errorbars}. Track~1B-T pre-specifies \emph{one} primary degraded same-root contrast (\code{T\_EM2} $-$ \code{T\_B0\_PHYS} at $(g{=}4,\,5\,\mathrm{dB})$, root-level paired-difference one-sided 95\% LB $> +0.20$; note zero-difference exact McNemar does \emph{not} test non-zero margins $\delta_{\min}$) plus \emph{one} clean non-inferiority contrast at $(g{=}0,\,10\,\mathrm{dB})$ ($\delta_{\mathrm{NI}} = -0.05$ on \code{pub128}; $-0.08$ on sealed \code{blind64} only if pre-justified). Requiring both jointly is an intersection-union test; separate claims require Holm step-down ($\alpha_1=0.025$, $\alpha_2=0.05$). All other arms (\code{T\_EDGE}, \code{T\_SINGER}, \code{T\_RAW\_F}, \code{T\_B0\_PHYS\_CAL}, \code{T\_ORACLE}) are mechanistic/diagnostic comparators. Independent negative controls earn one-sided 95\% Clopper--Pearson upper bounds of $52.71\%$ ($0/4$), $4.57\%$ ($0/64$), $2.31\%$ ($0/128$), and $1.16\%$ ($0/256$) \emph{only} across independent control roots (never repeated queries on fewer roots).
+  \item \textbf{Strict Dev / Confirm / V1-Blind / V2-Blind Isolation:} Any split used for schedule selection (e.g., \code{a\_s2\_val64}) or development (any reused \code{pub128}) cannot be cited as confirmatory. In Track~1C, split-locked $K{=}16$ stratified $\text{net}{=}0$, $\bmod\,2$-balanced derangements fix prior arm-dependent RNG leakage without inflating $128$ roots to $2{,}048$, and only \emph{one} frozen comparison enters \code{confirm128}. Replacing the V1 codec or alias suffix creates a \emph{new} disjoint V2 blind split; V1 \code{blind64} remains sealed, unread, and never used to pick V2.
+\end{itemize}
+
+% =============================================================================
+% 3. ARCHITECTURE, CODECS, STACK V2 & INTERFACE GEOMETRY
+% =============================================================================
+\section{Hybrid Architecture, Codecs, Optimization, and Interface Geometry}
+\label{sec:arch}
+
+\paragraph{Hybrid Backbone and Active-Only LoRA Accounting.}
+\code{Qwen3.5-4B} interleaves $24$ GatedDeltaNet linear-attention layers~\cite{yang2024gated,yang2024deltanet,yang2023gla} with $8$ full-attention layers ($\{3,7,11,15,19,23,27,31\}$) featuring head-specific sigmoid output gating~\cite{qiu2025gated}, partial rotary embeddings~\cite{su2024roformer,kazemnejad2023nope} ($75\%$ NoPE / $25\%$ RoPE, $192$ NoPE vs.\ $32$ RoPE pairs), and vocabulary $V=248{,}320$. Prefix-latched LoRA ($r{=}16$, \code{self\_attn.\{q,k,v,o\}\_proj}) guarantees bit-exact \code{max\_abs\_diff = 0.0} on deceptive pure-text prompts containing literal \code{<iq\_signal>} markers. Under existing \code{q\_gate} isolation, $524{,}288 / 3{,}145{,}728$ ($16.67\%$) LoRA parameters are dead masked rows, leaving exactly \textbf{2,621,440 active parameters} ($0.0623\%$ of the $4.206\,$B text backbone; $1.0$ rank dim per Q-head). We separate active-only deletion (\code{compact\_q\_only}) from output-gate unmasking (\code{isolate\_q\_gate}) via mutually exclusive flags and enforce rank-stabilized scaling~\cite{kalajdzievski2023rslora} $4.0 / \sqrt{r}$ (fixing a silent $4\times$ multiplier bug from $16/\sqrt{r}$ at $r{=}16$).
+
+\paragraph{Signed-Decimal Codecs vs.\ Disqualified Alphabetic Cipher.}
+In \code{space\_alpha\_bijective\_63} (\code{alpha63}), $|c| \in [25,95]$ has $0.0\%$ training coverage on \code{A-S2}, causing $100.0\%$ unseen major-axis tokens at $0$, $5$, and $20\,$dB (plus $9.79\%$ literal option-letter collisions \code{' A'..' E'} at $5\,$dB). We archive \code{alpha63} strictly as a negative control—without claiming alphabetic encodings are universally impossible across all designs—and evaluate three decimal codecs~\cite{singh2024tokenization} passing full-prompt reversibility, tokenization, boundary-splice, SNR-coverage, and anti-shortcut preflights: \code{base352} (same-card anchor), \code{dense\_signed\_no\_delim\_155} (shortest lossless explicit-sign width, $0$ legal merges, bare+newline splice safe), and \code{arrow\_colon\_209} (\code{S\{a\}:S\{b\}=}, removing bare \code{>S} splice/query collisions; \code{bang\_signed\_decimal\_191} replaces merged \code{piped186}). Versioned space-padded aliases (\code{EMFF-S22A-SUFFIX-CANON-v1}) eliminate $16/16 \to 0/16$ BPE boundary mismatches across \code{Bindings:}/\code{Task:} inside a separate cache domain leaving V1 \code{blind64} untouched.
+
+\paragraph{\code{Stack~v2} Optimization Bundle (Single-Factor Attribution Separate).}
+To eliminate orthogonal \code{B2-jump} clip-hijacking ($176/256$ clipped steps on \code{base352}; $\cos(g_J, g_C) \in [-0.048,+0.055]$; step-201 \code{post\_C = 0.0550}), dead static loss weight ($13/24=54.17\%$ below $4\times 10^{-4}$ CE), premature Cosine-256 decay, and single-flip memorization loopholes (\code{b2\_comp\_op\_counts = \{T1:128, T2:128\}}, $0/256$ dual-flip \code{T1$\wedge$T2} pairs), \code{Stack~v2} bundles: (1) per-flow mean gradient $\to$ per-flow L2 cap $\tau_{\mathrm{flow}}{=}0.50$ $\to$ pre-specified merge weights (explicitly logging any second global clip at $1.0$); (2) dynamic training-only lagged EMA $W_{10}^{\mathrm{addr}}$ ($a{=}b{=}44.44\%$, rest $11.11\%$, fixed initialization/bounds/rebound rules) with $W_2{=}(0.5,0.5)$ inside \code{A-D0R}/\code{A-S2}; (3) balanced $1{:}1{:}1$ $\{T_1, T_2, T_1\wedge T_2\}$ dual-flips with answer-position shift plus uniform random-$\mathbb{Z}_4$ \code{page\_a}; (4) Warmup-Stable-Decay (\code{WSD-512})~\cite{hu2024minicpm,wen2024wsd} with single-trunk cooldown branching selected on \code{a\_s2\_val64} (dev, not confirmation) and $\beta_2{=}0.98$ (descriptive half-life $\approx 34.3$ steps, not sole causal proof); and (5) strict \code{A-D0R} weight isolation (\code{A-S2} warm-starts only from same-codec \code{A-S1}). Because \code{Stack~v2} is a bundle, causal attribution requires single-factor ablations.
+
+\paragraph{Exact Norm-Preserving Constant-Linear Interface (\code{BD-Orth-ConstNorm}) and FP32-Fused SwiGLU.}
+Comparing four zero-parameter block-decoupled Track~1C interfaces at $\gamma{=}1/\sqrt{2}$ (clean $\|p\|{=}\sqrt{2}$, AWGN decoy $\|p\|{=}0.0707$, raw ratio $0.0500$): \code{BD-Orth} ($\tau{=}0.05$) leaks $1.4138\times$ via RMSNorm and amplifies decoys $17.89\times$; \code{BD-Orth-Iso} fixes RMSNorm ($1.0000\times$) but amplifies decoys $16.34\times$; \code{BD-Orth-Lin} reduces decoy gain ($1.41\times$) but leaks $1.4142\times$ RMSNorm. \textbf{Only \code{BD-Orth-ConstNorm}} ($c_{\max}{=}2.0$, $c_{\mathrm{pad}} = \gamma\sqrt{1-\|p\|^2/4} \in \mathbf{Q}_{64}[:,24]$) achieves \emph{exact} $1.0000\times$ RMSNorm invariance \emph{and} exact $1.00\times$ linear decoy preservation ($0.0500$ exact; default $\gamma{=}0.80$). Actual RMSNorm $\varepsilon$, BF16 truncation rate, and boundary behavior at $c_{\max},\gamma$ are logged empirically in Wave~B. For bipolar conjugation, \code{M2-act} adds $8$L SwiGLU LoRA ($r{=}8$, $4{,}882{,}432$ active params) using FP32-fused $\operatorname{SiLU}(g_0{+}\delta g)(u_0{+}\delta u) - \operatorname{SiLU}(g_0)u_0$ to avoid the BF16 half-ULP deadzone ($\pm 3.91\times 10^{-3}$ at $|g_0|{=}1$; exit-dtype parity verified explicitly against BF16). Importantly, dead columns (implementation), zero-init $\mathbb{E}[\nabla]{=}0$ (optimization; does not imply per-sample $\nabla{=}0$), and BF16 rounding (numerical) do \emph{not} individually prove architectural impossibility.
+
+% =============================================================================
+% 4. EMPIRICAL PROTOCOL & RESULT TABLES
+% =============================================================================
+\section{Empirical Results: Archived Phase-1, Live Negative Controls, and Wave-B Slots}
+\label{sec:results}
+
+Every table below places \code{solve\_sealed\_table\_rule\_host} strictly at \textbf{Row~0}. Archived Phase-1 numbers and live \code{alpha63} negative controls are verbatim; every unexecuted Wave-B metric is marked \PENDING{WAVE\_B\_...}.
+
+% ------------------------------- TABLE 1: 1A ---------------------------------
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Track~1A — Two-Hop Addressing, Codec Matrix, and \code{Stack~v2}.} Row~0 is the deterministic closed-DSL ceiling. Engineering vetoes (\code{sum}$\ge 44/48$, \code{min}$\ge 13/16$; \code{A-S2} $\ge 60/64$) are screening thresholds, not significance tests. Exact i.i.d.\ binomial pass rates for old $[P(\mathrm{Bin}(16,q){\ge}15)]^3$ vs.\ new ($\text{sum}{\ge}44 \wedge \min{\ge}13$, excluding $B|A$): at $q{=}0.90/0.95/0.97$, old $=0.1364/0.5329/0.7742$ (false-reject $0.2258$ at $q{=}0.97$), new $=0.4633/0.9058/0.9846$; shared roots are never treated as 48 independent confirmation roots.}
+\label{tab:1a}
+\begin{tabular}{@{}p{4.3cm}p{2.0cm}p{2.6cm}p{3.9cm}p{2.4cm}@{}}
+\toprule
+\textbf{System / Arm (Codec, Backend)} & \textbf{Cost / Active} & \textbf{Split / Gate} & \textbf{Verified or Pending Metric} & \textbf{Status / Note} \\
+\midrule
+\RowZero{Closed-DSL 5/5 ($100\%$)}{Exact ceiling comparator}
+\midrule
+\multicolumn{5}{@{}l}{\textit{Archived Phase-1 Baseline (\code{base352}, serial \code{B=1}, \code{causal\_conv1d=null})}} \\
+\code{A-S1} (\code{352}, 160 steps) & 1{,}012.6\,s / 2.62M & \code{a\_s1\_val40} & strict \code{3/40} (\code{SIGN 3/8}, others \code{0/8}), drop $+0.025$, $\Delta_{\mathrm{logit}}{=}0.0$, \code{alias\_eq 0.975} & \code{FORMAT\_INIT\_ONLY} (false-green \code{PASS}) \\
+\code{A-D0R} (\code{352}, 256 steps) & 1{,}789.6\,s / 2.62M & \code{d0r\_fit16} & \code{B1 16/16}, \code{AB 16/16}, \code{jump 14/16}, \code{B2-comp 9/16}, \code{FREE\_10ID 25/32}, \code{B/S/L|gold\_A 32/32}$^\dagger$, \code{ERR\_A 7/32} & \code{STOP\_ADDRESS} (\code{bypass 0.0}) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Live \code{space\_alpha\_bijective\_63} Negative Controls (\code{alpha63}, serial \code{B=1}; archived, blocked from \code{1B-T}/\code{blind64})}} \\
+\code{c63\_a\_s1} (\code{alpha63}, 160 steps) & 726.801\,s ($1.393\times$) & \code{a\_s1\_val40} & strict \code{1/40} (\code{0.025}), \code{side0 14/40}, \code{side1 21/40}, \code{shuf 0.375}, drop $-0.025$, $\Delta_{\mathrm{logit}}{=}-0.0015625$, \code{first\_flip 0.075}, \code{alias\_eq 0.825}, \code{opt\_eq 0.5625}, \code{JUMP/SIGN 41.8$\times$} & \code{FORMAT\_INIT\_ONLY} (false-green \code{PASS}) \\
+\code{c63\_a\_d0r} (\code{alpha63}, 256 steps)$^\ddagger$ & 1{,}293.234\,s ($1.384\times$) & \code{d0r\_fit16} & \code{B1 0/16} (\code{q 0.521}), \code{AB 0/16} (\code{0.50}), \code{jump 0/16}, \code{B2-comp 1/16}, \code{joint 0/16}, \code{FREE\_10ID 9/32} (\code{0.281}), \code{A\_exact 10/32}, \code{B|gold\_A 32/32}$^\dagger$, \code{ERR\_A 23/32}, clips \code{19/256} & \code{STOP\_ADDRESS} (\code{bypass 0.0}) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Wave-B Queue (\code{backend\_tuple}-locked \code{B=4+$S_{\mathrm{sys}}$}; single-factor ladder; zero \code{A-D0R}$\to$\code{A-S2} migration)}} \\
+\code{base352} \code{B=4} anchor & \PENDING{WAVE\_B\_Q2\_TIME} & \code{d0r\_fit16} & \PENDING{WAVE\_B\_Q2\_BASE352\_B4\_ANCHOR} & Parity baseline \\
+\code{A-S1 v2} (\code{Stack v2}, 6-cond $\cap$) & \PENDING{WAVE\_B\_Q3\_AS1\_TIME} & \code{a\_s1\_val40} & \PENDING{WAVE\_B\_Q3\_AS1\_V2\_METRICS} & Gate: $\cap$ of 6 conds \\
+\code{A-D0R} 3-seed (\code{22100--22102}) & \PENDING{WAVE\_B\_Q3\_D0R\_TIME} & 3$\times$\code{d0r\_fit16} & \PENDING{WAVE\_B\_Q3\_AD0R\_3SEED\_SUM\_MIN\_B} & Veto: $\ge$44/48, min$\ge$13 \\
+\code{A-S2 WSD-512} (\code{a\_s2\_val64} dev) & \PENDING{WAVE\_B\_Q3\_AS2\_TIME} & \code{dev\_gate64} & \PENDING{WAVE\_B\_Q3\_AS2\_DEV64\_CF64\_ND64\_T12} & Veto: 60/58/58/14/0 \\
+Codec: \code{base352} vs \code{dense155} vs \code{colon209} & \PENDING{WAVE\_B\_Q4\_CODEC\_T} & \code{T\_ORACLE} 0/5/10/20 & \PENDING{WAVE\_B\_Q4\_CODEC\_MATRIX\_SNR} & $\ge$58/64 \& $\le$3/64 drop \\
+\code{SUFFIX-CANON-v1} (new V2 domain) & \PENDING{WAVE\_B\_Q4\_SUF\_T} & V2 alias split & \PENDING{WAVE\_B\_Q4\_SUFFIX\_CANON\_V1} & V1 \code{blind64} untouched \\
+Cond.\ Rungs 1--4 (\code{q\_gate}, \code{E3a/b}, \code{P2\_act}, \code{0.8B}) & \PENDING{WAVE\_B\_Q8\_TIME} & \code{dev\_gate64/ND64} & \PENDING{WAVE\_B\_Q8\_ESCALATION\_LADDER} & Triggered iff $<$60/64 \\
+\bottomrule
+\multicolumn{5}{@{}l}{\tiny $^\dagger$\code{CLEAN}-only diagnostic; does not alone establish a unique $3{:}1$ memorization mechanism without candidate-frequency/cue baselines and paired \code{CLEAN/T1/T2/T12} free-suffix interventions. $^\ddagger$Resumed from weak \code{c63\_a\_s1}; archived negative control only.}
+\end{tabular}
+\end{table*}
+
+% ------------------------------ TABLE 2: 1B-T --------------------------------
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Track~1B-T — Strong-Host Physical Coupling (\code{pub128}), \code{1B-T-HOL}, and Sealed V1 \code{blind64}.} Row~0 is \code{solve\_sealed\_table\_rule\_host}. Primary inference consists of \emph{one} pre-specified degraded same-root contrast (\code{T\_EM2}$-$\code{T\_B0\_PHYS} at $(4,5\,\mathrm{dB})$, 1s-95\% paired-diff LB $>+0.20$) plus \emph{one} clean NI contrast ($(0,10\,\mathrm{dB})$, $>-0.05$ \code{pub128} / $>-0.08$ \code{blind64}). No query-level $p$-values are reported ($\mathrm{DEFF}{=}2.50\times$--$4.00\times$).}
+\label{tab:1bt}
+\begin{tabular}{@{}p{4.3cm}p{2.0cm}p{2.6cm}p{3.9cm}p{2.4cm}@{}}
+\toprule
+\textbf{Frontend Arm / Subpanel} & \textbf{Role / Regime} & \textbf{Condition / Split} & \textbf{Verified or Pending Metric} & \textbf{Controls / Caveat} \\
+\midrule
+\RowZero{Exact ceiling (100\%)}{Closed-DSL 5/5 tasks}
+\midrule
+\multicolumn{5}{@{}l}{\textit{Archived CPU Pre-Audit \& Phase-1 Weak-Host Findings (no \code{EM2} message-passing credit on flat cells)}} \\
+CPU \code{EM2} $\equiv$ \code{EDGE} $\equiv$ \code{SINGER} $\equiv$ \code{ORACLE} & Operator check & 60/60 flat cells & \code{64/64} all 60 cells; \code{B0} $0\,$dB = \code{NULL\_68} ($\sigma^2{=}1.0 > 0.50$); $(4,5/10/20)$ \code{19,22,19/64} ($\approx 1/3$) & \code{EM2} $\lambda{=}0.157528$ ($1.414{\to}0.351$) \\
+Phase-1 \code{1B-T} (weak \code{a\_s1\_final.pt}) & Weak-host check & $(4,0\,\mathrm{dB})$, 192 roots & \code{0/192} strict roots, \code{pr\_tables\_differ=1.0}, $\Delta{=}-0.002083$ (1{,}920 q; no q-level $p$) & \code{ctrl 0/4} ($52.71\%$ UB); vacuous \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Wave-B \code{stage22\_1bt\_pub128} — Frozen Strong Host (\code{A-S2}; pre-seal \code{table\_sha256}; raw-$G_0$ labels; CFO safe $< \pi/256$)}} \\
+\code{T\_ORACLE} (0 / 5 / 10\,dB) & Readability gate & \code{pub128} & \PENDING{WAVE\_B\_Q5\_TORACLE\_0\_5\_10} & Sep.\ table/ser./host acc \\
+\code{T\_EM2} vs \code{T\_B0\_PHYS} \textbf{(Primary Deg.)} & \textbf{Primary deg.\ diff} & $(4,5\,\mathrm{dB})$, \code{pub128} & \PENDING{WAVE\_B\_Q5\_PRIMARY\_EM2\_MINUS\_B0\_4\_5} & 1s LB $>+0.20$ (paired diff) \\
+\code{T\_EM2} vs \code{T\_ORACLE} \textbf{(Primary NI)} & \textbf{Primary clean NI} & $(0,10\,\mathrm{dB})$, \code{pub128} & \PENDING{WAVE\_B\_Q5\_CLEAN\_NI\_0\_10} & LB $>-0.05$; Holm/IU noted \\
+\code{T\_EDGE}, \code{T\_SINGER}, \code{T\_RAW\_F}, \code{T\_B0\_CAL} & Diag.\ comparators & $(0,10),(4,5),(4,0)$ & \PENDING{WAVE\_B\_Q5\_DIAG\_ARMS\_PUB128} & \code{ctrl 0/128} ($2.31\%$ UB) \\
+Control Stress (\code{POWER/NULL/C3/OOD}) & Hard veto & $N{=}256$ indep.\ ctrl & \PENDING{WAVE\_B\_Q5\_CTRL\_STRESS\_256} & \code{0/256} ($1.16\%$ UB) \\
+\code{1B-T-HOL} A (sparse fade) & \code{EM2/SINGER} vs \code{EDGE} & $n{=}64$ & \PENDING{WAVE\_B\_Q5\_HOL\_A\_SPARSE\_FADE} & Raw-$G_0$ + post-\code{EM2} log \\
+\code{1B-T-HOL} B (non-closed anomaly) & \code{EM2/EDGE} vs \code{SINGER} & $n{=}64$ & \PENDING{WAVE\_B\_Q5\_HOL\_B\_ANOMALY} & Fixes \code{0.3513<0.5} flag \\
+\code{1B-T-HOL} C (\code{q127 3blk-QPSK}) & Chirality ($\pm 0.92\,$rad) & $n{=}64$/arm & \PENDING{WAVE\_B\_Q5\_HOL\_C\_CHIRALITY} & \code{CURVED(+)/(-)} iso-rad \\
+\code{1B-T-HOL} D ($1.15\pi$, Witness H/C) & Alias rejection & $n{=}32$/case & \PENDING{WAVE\_B\_Q5\_HOL\_D\_ALIAS\_STRESS} & GLRT pend.\ calibration \\
+\midrule
+Sealed V1 \code{stage22\_blind64} & One-shot V1 conf. & \code{SEALED\_UNTOUCHED} & \PENDING{WAVE\_B\_E1\_BLIND64\_PRIMARY} & $\delta_{\mathrm{NI}}{=}-0.08$; never for V2 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ---------------- TABLE 3A: B-Cont-Fixed (Non-Overlapping) -------------------
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Track~1C Block A — \code{B-Cont-Fixed} (Tier 0: \code{BD-Orth-ConstNorm}, $k{=}1$, 0 frontend params; Level-2 $\ZtwoRev$ binding).} Segregated from \code{Herm16}, \code{B-Cont-Adapt}, and \code{Track 1D}. Unsimulated power figures are omitted. Only \emph{one} frozen comparison enters \code{confirm128}; $K{=}16$ derangements do not inflate $n{=}128$ roots to $2{,}048$. Phase-1 \code{C1..C4} evaluated on distinct per-arm derangement tags.}
+\label{tab:1c_fixed}
+\begin{tabular}{@{}p{4.1cm}p{2.0cm}p{2.3cm}p{4.3cm}p{2.5cm}@{}}
+\toprule
+\textbf{Arm} & \textbf{Active Params} & \textbf{Split} & \textbf{Verified or Pending Metric} & \textbf{Null / Caveat} \\
+\midrule
+\RowZero{0 (100\% DSL)}{Exact ceiling}
+\midrule
+\code{C1} (\code{rnd\_raw}, Phase-1) & 2.62M & \code{dev32} & \code{5/32} (\code{shuf 4/32}, $\Delta_{\mathrm{logit}}{=}+2.598$, 2{,}308.5\,s) & \code{ctrl 0/32}; 5-RNG shuf \\
+\code{C2} (\code{rnd\_bal\_strong}, Phase-1) & 2.62M & \code{dev32} & \code{10/32} (\code{shuf 4/32}, $+2.674{\to}+0.164$, 2{,}286.8\,s) & Simpson-skew drop$^\S$ \\
+\code{C3} (\code{train\_256}, 512s, Phase-1) & 2.62M & \code{dev32} & \code{12/32} (\code{shuf 5/32}, $\Delta{=}+5.251$, \code{s20b 8/32}, 4{,}185.6\,s) & Even-parity collapse$^\S$ \\
+\code{C4} (\code{train\_512}, 512s, Phase-1) & 2.62M & \code{dev32} & \code{6/32} (\code{shuf 6/32}, $\Delta{=}+3.383$, \code{s20b 4/32}, 4{,}353.2\,s) & Unconverged @512s \\
+\code{C-QGate-Bal} (\code{q\_gate=False}) & 3.15M & \code{dev/confirm128} & \PENDING{WAVE\_B\_Q6\_CQGATE\_BAL} & Unipolar native gate \\
+\code{M2-act} (8L FP32-SwiGLU $r{=}8$) & 4.88M & \code{confirm128} & \PENDING{WAVE\_B\_Q6\_M2\_ACT\_3SEED} & Report FLOPs/s/dtype \\
+\code{M6-act} (8L FA\_act $r{=}30$, $+0.67\%$) & 4.92M & \code{confirm128} & \PENDING{WAVE\_B\_Q6\_M6\_ACT\_3SEED} & Compute-matched log \\
+\code{C3-WSD-1024-WD} ($\mathrm{wd}{\le}0.1$) & 2.62M & \code{dev} (canary) & \PENDING{WAVE\_B\_Q6\_C3\_WSD\_WD\_NEGCTRL} & Saddle falsifier \\
+\bottomrule
+\multicolumn{5}{@{}l}{\tiny $^\S$Reference PGF nulls on \code{dev32}: Uniform $E{=}3.71$, Global-Blind $E{=}7.70$--$8.10$, \textbf{Re-signed Im-blind} $E{=}11.20$--$11.50/32$ (\code{C3 12/32} is indistinguishable from the Re-signed null). \code{C3} \code{option\_remap} dropped $12/24{\to}7/24$ under $+1.703$ \code{null\_68} bias; \code{AXIS} is $7/8$ \code{NON\_ORTHO}$\leftrightarrow$\{\code{POS,NEG}\}; \code{PHASE} flips $k\bmod 2$ on $8/8$ pairs; \code{C3 s20b JUMP=0/8}.}
+\end{tabular}
+\end{table*}
+
+% ------------------ TABLE 3B: Herm16 (Non-Overlapping) -----------------------
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Track~1C Block B — \code{B-Cont-Fixed-Herm16} (Tier 0-Diag: 16 ordered rows, $22\mathrm{D}{\le}24\mathrm{D}$).} Non-native diagnostic knock-in upper bound; never merged with native 10-row \code{B-Cont-Fixed} (Table~\ref{tab:1c_fixed}).}
+\label{tab:1c_herm16}
+\begin{tabular}{@{}p{4.1cm}p{2.0cm}p{2.3cm}p{4.3cm}p{2.5cm}@{}}
+\toprule
+\textbf{Arm} & \textbf{Active Params} & \textbf{Split} & \textbf{Verified or Pending Metric} & \textbf{Null / Caveat} \\
+\midrule
+\RowZero{0 (100\% DSL)}{Exact ceiling}
+\midrule
+\code{C-Herm16} (1--2 seeds knock-in) & 2.62M + 0 fe & \code{confirm128} & \PENDING{WAVE\_B\_Q6\_HERM16\_KNOCKIN} & Not native 10-row \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% --------------- TABLE 3C: B-Cont-Adapt (Non-Overlapping) --------------------
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Track~1C Block C — \code{B-Cont-Adapt-Loc} (Tier 1, I1--I6) \& Quarantined \code{Tier 0-H / Tier 2}.} Adaptive and stronger-frontend arms are strictly non-comparable to native fixed-interface tables (Tables~\ref{tab:1c_fixed}--\ref{tab:1c_herm16}). Phase-1 \code{confirm32} is permanently spent.}
+\label{tab:1c_adapt}
+\begin{tabular}{@{}p{4.1cm}p{2.0cm}p{2.3cm}p{4.3cm}p{2.5cm}@{}}
+\toprule
+\textbf{Arm} & \textbf{Active Params} & \textbf{Split} & \textbf{Verified or Pending Metric} & \textbf{Null / Caveat} \\
+\midrule
+\RowZero{0 (100\% DSL)}{Exact ceiling}
+\midrule
+\code{C5} (\code{3a-orth}, 960p, Phase-1) & 2.62M + 960 & \code{dev32}/\code{conf32} & \code{dev32 5/32}; spent \code{conf32 10/32} (\code{SHUF +0.453 > FULL +0.438}) & 800/960 dead; 91.5\% clip \\
+\code{C6-160-decoupled} (80p \code{eq-orth}) & 2.62M + 80 & \code{dev} (I1--I6) & \PENDING{WAVE\_B\_Q6\_C6\_160\_DECOUPLED} & Replaces verbatim \code{C6} \\
+\code{Tier 0-H} ($k{=}2$ only; $k{=}4$ banned) & \PENDING{WAVE\_B\_Q6\_T0H\_P} & Quarantined & \PENDING{WAVE\_B\_Q6\_TIER0H\_K2\_QUAR} & \code{NON\_COMPARABLE} \\
+\code{Tier 2} (\code{C7-Bilin} / \code{B3-pair}) & \PENDING{WAVE\_B\_Q6\_T2\_P} & Quarantined & \PENDING{WAVE\_B\_Q6\_TIER2\_BILIN\_QUAR} & \code{STRONGER\_FRONTEND} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ------------------ TABLE 3D: Track 1D (Non-Overlapping) ---------------------
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{Track~1D Block — Open-Spec Natural-Language + RF Pilot \& \code{S5} Pure-Attention Control.} Kept strictly separate from closed-DSL tables (Tables~\ref{tab:1a}--\ref{tab:1c_adapt}). The $<20\%$ vs.\ $\ge 80\%$ gap is a pre-registered engineering target, not a conference acceptance threshold.}
+\label{tab:1d}
+\begin{tabular}{@{}p{4.1cm}p{2.0cm}p{2.3cm}p{4.3cm}p{2.5cm}@{}}
+\toprule
+\textbf{System / Backbone} & \textbf{Active Params} & \textbf{Split} & \textbf{Verified or Pending Metric} & \textbf{Controls / Note} \\
+\midrule
+\RowZero{Eng.\ target $<$20\%}{Strong rule baseline}
+\midrule
+\code{S5} (\code{Qwen2.5-3B}, 0 GDN, dec.) & \PENDING{WAVE\_B\_Q7\_S5\_P} & \code{1A}/\code{1C} matched & \PENDING{WAVE\_B\_Q7\_S5\_QWEN25\_3B} & Recomputed $dp^*$ \\
+\code{Track 1D} LLM (unseen NL specs) & \PENDING{WAVE\_B\_Q7\_1D\_P} & $n{=}64$--$128$ & \PENDING{WAVE\_B\_Q7\_TRACK1D\_OPEN\_SPEC} & Target $\ge$80\%; abst.\ + ctrl \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% =============================================================================
+% 5. 0.5-PAGE L4 ROOFLINE & SYSTEMS ANALYSIS
+% =============================================================================
+\section{Systems and L4 Roofline Analysis ($0.5$-Page Hardware Audit)}
+\label{sec:roofline}
+
+A recurring pitfall in multimodal hybrid-LLM engineering is extrapolating quadratic-attention speedup formulas~\cite{dao2022flash,dao2023flash2,shah2024flash3,yuan2024roofline} onto short-sequence linear-recurrent models. On \code{Qwen3.5-4B} ($24/32$ GatedDeltaNet layers, $8$ full-attention layers, $V{=}248{,}320$, linear cost $7.2153\,$GFLOPs/tok, sequence sum $L{=}615$--$616$), full-attention $QK^\top{+}AV$ accounts for only \textbf{$0.55\%$--$0.56\%$ of total forward FLOPs}. Consequently, the previously conjectured \textbf{$3.712\times$} quadratic-attention speedup from shortening the signal table from $352$ to $63$ tokens is \textbf{mathematically refuted}: analytical forward FLOPs ceiling is only $1.884\times$--$1.887\times$, and live L4 wall-clock measurements (\code{causal\_conv1d: null}) realize just \textbf{$1.393\times$} on \code{A-S1} ($726.801\,$s vs.\ $1{,}012.579\,$s; $t_{\mathrm{fixed}}{=}1.69\,$s/step = $48.0\%$ overhead; $143.0\,$s val tail) and \textbf{$1.384\times$} on \code{A-D0R} ($1{,}293.234\,$s vs.\ $1{,}789.6\,$s). By contrast, prefix-caching the immutable $187$-token system prompt ($S_{\mathrm{sys}}$)~\cite{kwon2023vllm,zheng2024sglang} pushes decimal \code{arrow\_colon\_209+$S_{\mathrm{sys}}$} ($2{,}080.1\,$GFLOPs) \textbf{$1.140\times$ ahead of uncached \code{alpha63}} ($2{,}370.6\,$GFLOPs) and \code{dense155+$S_{\mathrm{sys}}$} to $1{,}687\,$GFLOPs—with zero OOD token cliff.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{\textbf{NVIDIA L4 Roofline, Recurrent-State Memory, and \code{B=4+$S_{\mathrm{sys}}$} Parity Contract} ($22.034\,$GiB, SM~8.9, $121\,$TFLOPS BF16, $300\,$GB/s, ridge $403.3\,$F/B, \code{TF32=False}, \code{mamba\_ssm\_dtype="float32"}). Unoptimized Phase-1 software taxes—not model FLOPs—dominated wall time.}
+\label{tab:roofline}
+\begin{tabular}{@{}p{3.9cm}p{2.3cm}p{2.3cm}p{3.4cm}p{3.2cm}@{}}
+\toprule
+\textbf{Configuration / Kernel} & \textbf{Fwd FLOPs / Page} & \textbf{Mem / Overhead} & \textbf{Measured or Parity Rule} & \textbf{Wave-B Measured Cell} \\
+\midrule
+\code{base352} (uncached, \code{B=1}) & 4{,}474\,G ($1.00\times$) & $49.50\,$MiB/page$^\dagger$ & \code{A-S1} 1{,}012.6\,s; \code{A-D0R} 1{,}789.6\,s & \PENDING{WAVE\_B\_Q2\_B4\_BASE352\_S} \\
+\code{alpha63} (uncached, \code{B=1}) & 2{,}370.6\,G ($1.887\times$) & $49.50\,$MiB/page$^\dagger$ & \textbf{Myth refuted:} $3.712\times$ impossible; live \code{1.393$\times$} (\code{S1}), \code{1.384$\times$} (\code{D0R}) & Archived neg.\ ctrl only \\
+\code{dense155} / \code{colon209} (no $S_{\mathrm{sys}}$) & $1.472\times$ / $1.304\times$ & $49.50\,$MiB/page$^\dagger$ & No OOD cliff; \code{conv1d(4)}-pure & \PENDING{WAVE\_B\_Q4\_NOCACHE\_S} \\
+\textbf{\code{colon209 + $S_{\mathrm{sys}}$}} (187-tok cache) & \textbf{2{,}080.1\,G} ($2.151\times$) & $S_{\mathrm{sys}}$: $55.3\,$MiB FP32 & $1.140\times$ faster than uncached \code{alpha63} & \PENDING{WAVE\_B\_Q1\_COLON209\_SSYS} \\
+\textbf{\code{dense155 + $S_{\mathrm{sys}}$}} (187-tok cache) & \textbf{1{,}687\,G} ($2.652\times$) & $S_{\mathrm{sys}}$: $55.3\,$MiB FP32 & Shortest lossless decimal codec & \PENDING{WAVE\_B\_Q1\_DENSE155\_SSYS} \\
+\code{B=4} (\code{1A}) / \code{B=8--16} (\code{1C}) right-pad & Tensor-Core util.\ $\uparrow$ & VRAM $<19.5\,$GiB & \textbf{Never left-pad GDN}; \code{repeat\_interleave.contiguous()} (never \code{.expand()}) & \PENDING{WAVE\_B\_Q1\_BATCH\_PARITY} \\
+\code{stage22c} serial vs pair-bwd & 48 fwd + 16 bwd/step & \code{LRU=16$\to$64} & Max 2 live graphs; \code{fused=True} AdamW; \code{\_foreach\_norm} ($\sim$5 syncs/step) & \PENDING{WAVE\_B\_Q1\_1C\_STEP\_S} \\
+\code{P0\_act} active \code{lora\_B\_q} & Halves \code{q\_proj} B-GEMM & $-6.00\,$MiB AdamW & Bit-exact \code{bypass=0.0}; \code{B1c-DoRA} \textbf{banned} on L4 ($+13.1\,$GiB OOM) & \PENDING{WAVE\_B\_Q1\_P0ACT\_VRAM} \\
+\code{causal-conv1d} SM~8.9 (5\,m cap) & Conv fusion & Fallbk: PyTorch conv & Locked \code{backend\_tuple}; no cross-backend McNemar & \PENDING{WAVE\_B\_Q1\_CONV1D\_STATUS} \\
+Audit Checksums (\code{1B-T} / twins) & 286--448\,GiB $\to$ low & Keyed 128b GPU dig. & Full CPU SHA-256 on seals/ckpts/twins/start+end (or everywhere if $\le 45\,$s); \code{NULL\_68} 100\% live q-decode & \PENDING{WAVE\_B\_Q1\_CHECKSUM\_MS} \\
+\bottomrule
+\multicolumn{5}{@{}l}{\tiny $^\dagger$\textbf{Memory Model Correction:} Model config sets \code{mamba\_ssm\_dtype = "float32"}, yielding \textbf{49.50\,MiB/page} ($48.00\,$MiB FP32 recurrent state $+ 1.50\,$MiB BF16 conv state), \emph{not} $25.50\,$MiB. Parity contract: FP32 $\le 10^{-4}$ ($\cos{\ge}0.99999$), BF16 $\le 0.125$ ($0.25$ if $|z|{>}24$, $0/32$ flip), train $\cos{\ge}0.9999$ \emph{plus} norm ratio, relative error, per-layer checks, exact mask/target equality, and 1-step optimizer tolerance; any failure falls back to serial.}
+\end{tabular}
+\end{table*}
+
+\paragraph{Operational Fallback \& Precision Policy.}
+All $0.8\mathrm{B}/3\mathrm{B}/4\mathrm{B}$ runs remain on one \code{backend\_tuple}-locked L4 ($22.034\,$GiB), keeping \code{BF16} Tensor Cores on full-attention projections and FP32-fused SwiGLU residuals on \code{M2-act}/\code{P2-act} (never naive \code{DoRA}~\cite{liu2024dora}, whose saved FP32 column-norm activations add $+13.1\,$GiB and OOM L4). If \code{transformers} GDN autograd mutates the $S_{\mathrm{sys}}$ prefix cache during backward, $S_{\mathrm{sys}}$ degrades cleanly to eval-only with uncached right-padded \code{B=4} training. Larger 9B-class dense models are deferred strictly to $80\,$GB accelerators (never NF4 QLoRA~\cite{dettmers2023qlora}).
+
+% =============================================================================
+% 6. RELATED WORK (76 VERIFIED 2022--2026 EXTERNAL REFERENCES)
+% =============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Hybrid Linear-Recurrent and Foundation Language Models.}
+Modern open-weight LLMs span dense Transformer families~\cite{hoffmann2022chinchilla,touvron2023llama2,jiang2023mistral,grattafiori2024llama3,team2024gemma2,qwen2024qwen25,deepseek2024v3,olmo2025olmo2,deepseek2025r1,qwen2025qwen3} and sub-quadratic state-space or linear-attention alternatives including Mamba~\cite{gu2023mamba}, Mamba-2~\cite{dao2024mamba2}, Gated Linear Attention~\cite{yang2023gla}, DeltaNet~\cite{yang2024deltanet}, Gated Delta Networks~\cite{yang2024gated}, RWKV-7~\cite{peng2025rwkv7}, and test-time memory architectures~\cite{behrouz2025titans}. Hybrid interleavings—Jamba~\cite{lieber2024jamba}, Samba~\cite{ren2024samba}, Griffin~\cite{de2024griffin}, Based~\cite{arora2024based}, and head-gated attention~\cite{qiu2025gated}—balance associative copying advantages of softmax attention~\cite{jelassi2024repeat} with constant-memory recurrence~\cite{zeng2026whoasks}. Our \code{S5} control isolates whether hybrid GDN dynamics or general Transformer inductive bias drive our Track~1A and 1C findings.
+
+\paragraph{Systems Efficiency, Serving, and Precision.}
+IO-aware attention kernels~\cite{dao2022flash,dao2023flash2,shah2024flash3}, graph compilation~\cite{ansel2024pytorch2}, paged KV memory~\cite{kwon2023vllm}, prefix-tree reuse~\cite{zheng2024sglang}, streaming attention sinks~\cite{xiao2023streaming}, roofline serving models~\cite{yuan2024roofline}, and precision scaling laws~\cite{kumar2024precision} establish the systems framework behind Section~\ref{sec:roofline}, revealing why recurrent FP32 state bytes and kernel launch overheads dominate short-sequence hybrid runs.
+
+\paragraph{PEFT, Multi-Task Optimization, and Learning-Rate Schedules.}
+Rank-stabilized LoRA~\cite{kalajdzievski2023rslora}, weight-decomposed adaptation~\cite{liu2024dora}, asymmetric adapter rates~\cite{hayou2024loraplus}, and quantized fine-tuning~\cite{dettmers2023qlora} inform our active-parameter and memory budgets. Warmup-Stable-Decay scheduling~\cite{hu2024minicpm,wen2024wsd}, memory-efficient/preconditioned adaptive optimizers~\cite{zhang2024adammini,vyas2024soap}, and multi-task balancing methods~\cite{navon2022nashmtl,liu2023famo} contextualize our per-flow L2 cap against orthogonal clip-hijacking (distinct from anti-parallel gradient conflict).
+
+\paragraph{Grokking, Multi-Hop Composition, Tokenization, and Evaluation Rigor.}
+Our Track~1C saddle analysis contrasts directly against classical algorithmic grokking~\cite{power2022grokking,liu2022omnigrok,thilak2022slingshot,nanda2023progress,wang2024grokked}, retiring premature grokking terminology where weight decay removes $<0.1\%$ norm. Our Track~1A error decomposition builds on induction heads~\cite{olsson2022induction}, positional-encoding length generalization~\cite{kazemnejad2023nope}, pause-token compute~\cite{goyal2023pause}, compositionality limits~\cite{dziri2023faith}, latent multi-hop reasoning and shortcuts~\cite{yang2024multihop,yang2024shortcuts}, arithmetic tokenization~\cite{singh2024tokenization}, and reversal asymmetry~\cite{berglund2023reversal}. Our statistical protocol directly operationalizes evaluation critiques regarding emergent-ability artifacts~\cite{schaeffer2023mirage}, clustered standard errors~\cite{miller2024errorbars}, and template-perturbation robustness~\cite{mirzadeh2024gsmsymbolic}.
+
+\paragraph{Complex-Valued Transformers, Wireless/RF LLMs, and Formal Verification.}
+Multimodal adapter recipes~\cite{liu2023llava,karamcheti2024prismatic} and complex-valued Transformers~\cite{eilers2023complex,leng2025complex,huang2025holographic,zhang2025rfcrate} complement recent wireless/RF foundation models spanning token reprogramming~\cite{chen2025radiollm}, generative channel pretraining~\cite{yang2025wirelessgpt}, localization~\cite{pan2025lwlm}, raw I/Q self-supervision~\cite{mashaal2025iqfm}, discretized retrieval~\cite{rostami2025discamc}, spectrogram VLMs~\cite{zou2026rfgpt}, perception-decision systems~\cite{han2026pred}, and low-latency System-One heads~\cite{zou2026rfgpts1}, plus neural theorem-proving context~\cite{yang2023leandojo,xin2024deepseekprover}. Unlike prior RF-LLM benchmarks, we explicitly enforce \code{Row~0} rule-host transparency, anti-shortcut double dissociations, and strict separation from our companion formal~\cite{companion_paper_a}, real-SDR~\cite{companion_paper_b}, and frozen-interface~\cite{companion_theory_note} manuscripts.
+
+% =============================================================================
+% 7. PRE-AUTHORED CONCLUSION TEMPLATES (ALPHA / BETA / GAMMA)
+% =============================================================================
+\section{Conclusion Templates (Selected Post Wave-B)}
+\label{sec:conclusion}
+
+\paragraph{Conclusion Template --- Outcome Alpha.}
+We demonstrated that factorizing electromagnetic LLM reasoning across symbolic addressing, CFO gauge recovery, and Level-2 $\ZtwoRev$ conjugation—supported by norm-preserving linear interfaces, decimal codecs, per-flow gradient capping, and an L4 roofline-calibrated cache stack—enables a hybrid \code{Qwen3.5-4B} host to achieve \PENDING{WAVE\_B\_CONCL\_ALPHA\_1A}, \PENDING{WAVE\_B\_CONCL\_ALPHA\_1B}, \PENDING{WAVE\_B\_CONCL\_ALPHA\_1C}, and \PENDING{WAVE\_B\_CONCL\_ALPHA\_1D} over strong closed-DSL baselines on open-spec tasks, replicated on \code{Qwen2.5-3B} (\PENDING{WAVE\_B\_CONCL\_ALPHA\_S5}).
+
+\paragraph{Conclusion Template --- Outcome Beta.}
+We established an empirical and geometric split between even-parity gauge recovery and odd-parity $\ZtwoRev$ bilinear conjugation: once optimization starvation and cipher OOD cliffs are removed, frozen-backbone shallow LoRA solves Track~1A and Track~1B-T (\PENDING{WAVE\_B\_CONCL\_BETA\_1AB}), yet diverges between native \code{M2-act} (\PENDING{WAVE\_B\_CONCL\_BETA\_M2}) and the non-native \code{Herm16} knock-in (\PENDING{WAVE\_B\_CONCL\_BETA\_HERM16}) across hybrid and pure-attention backbones (\PENDING{WAVE\_B\_CONCL\_BETA\_S5}), pinpointing where architectural inductive bias beyond shallow LoRA is required.
+
+\paragraph{Conclusion Template --- Outcome Gamma.}
+Our systematic audit reveals that compact RF-LLM benchmarks can exhibit convincing yet illusory progress unless guarded by strict anti-shortcut gates, calibrated OOD checks, Rule-Host baselines, and root-level statistics. Keeping V1 \code{blind64} untouched, we release the hardened harness, eight-fixture poison-pill suite, live \code{alpha63} negative controls, signed-decimal codec audit, and L4 roofline blueprint as a reusable diagnostic standard while motivating native bidirectional/complex frontends for open-specification RF reasoning.
+
+% =============================================================================
+% 8. HONEST LIMITATIONS & MANDATORY UPFRONT DISCLOSURES
+% =============================================================================
+\section{Limitations and Mandatory Disclosures}
+\label{sec:limitations}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Closed-DSL Rule-Host Boundary:} \code{solve\_sealed\_table\_rule\_host} solves $5/5$ current closed-DSL tasks at $100\%$ in \code{<0.1 ms} with zero parameters. Deployment superiority over symbolic code is \emph{never} claimed on closed-DSL splits; open-spec Track~1D remains \PENDING{WAVE\_B\_Q7\_TRACK1D\_OPEN\_SPEC}.
+  \item \textbf{Live \code{alpha63} Negative Controls:} On live L4 runs, \code{space\_alpha\_bijective\_63} yielded \code{a\_s1 = 1/40} (drop $-0.025$, false-green \code{PASS}, $1.393\times$) and \code{a\_d0r = STOP\_ADDRESS} (\code{B2-comp = 1/16}, \code{B1 = 0/16}, \code{FREE\_10ID = 9/32}, $1.384\times$), confirming severe degradation relative to \code{base352} on this implementation; we do not assert universal impossibility of alphabetic codecs.
+  \item \textbf{Companion Real-RF Archive Disclosures~\cite{companion_paper_b}:} Hard-sliced single-antenna QPSK archive evaluations exhibit exact radial collapse ($r \equiv r_{\mathrm{mag}}$, $0/1{,}033{,}595$ discordant pairs on the CTTC archive), lower Brier error for \code{dd\_evm} ($0.069093$) than $r$ ($0.087135$, i.e., $r$ is $+26.11\%$ higher / \code{dd\_evm} is $-20.71\%$ lower), $+3.02\,$pp worse Pluto \code{FER} for \code{WILSON\_REPLAY} vs.\ \code{RANDOM\_WOR\_1024}, and an unequal $3$-loop ($+4.77\,$dB) vs.\ $1$-loop pre-seal average confound in historical \code{EARLY\_PILOT} code. Fresh shielded over-the-air hardware validation remains pending and zero energy/joule claims are made.
+  \item \textbf{Physical-Operator Scope \& Hardware Assumptions:} On flat \code{1B-T} cells, \code{EM2}, \code{EDGE}, and \code{SINGER} tie identically at $64/64$; \code{Q4} $\omega = \pi \mapsto \hat{\omega}=0$ remains an out-of-band LO hardware assumption; the four-part GLRT residual formula awaits empirical regime calibration; and formal \code{Stage22\_CFO\_Unwrap} coverage remains \PENDING{WAVE\_B\_LEAN\_CI\_CFO\_UNWRAP\_COUNT}.
+  \item \textbf{Wave-B Execution Pending:} Until Wave-B receipts pass automated verification and are linked into the separated provenance ledger, \emph{no} Wave-B cell carries an empirical claim. V1 \code{blind64} remains \code{SEALED\_UNTOUCHED}.
+\end{enumerate}
+
+% =============================================================================
+% APPENDIX A: PRE-REGISTERED POISON-PILL & STATISTICAL CONTRACT
+% =============================================================================
+\appendix
+\section{Pre-Registered Eight-Fixture Poison-Pill Gate}
+\label{app:gates}
+
+Before any Wave-B GPU run is authorized, the patched verifier must reject all eight synthetic poison-pill fixtures and assert \emph{zero downstream launch tickets emitted} (not merely status strings):
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.15em]
+  \item Wrong metric gate: \code{B2\_comp\_strict = 9/16}, \code{FREE\_10ID = 25/32} $\to$ \code{STOP\_ADDRESS}, no launch ticket.
+  \item False-green warmup: \code{A-S1} with drop $-0.025$, \code{alias\_eq = 0.825} $\to$ \code{FORMAT\_INIT\_ONLY} + \code{VACUOUS\_SIGNAL\_BLIND}, no launch ticket.
+  \item Schema corruption: missing fields, \code{NaN}/\code{Infinity}, or altered denominator $\to$ hard abort.
+  \item Split leakage: train/eval parent-root overlap $\to$ hard \code{AssertionError}.
+  \item Token/EOS fault: empty token length list or malformed EOS span $\to$ hard abort.
+  \item Cache/mask/ticket forgery: breached mask isolation or forged \code{PASS} ticket $\to$ hard abort.
+  \item Root/table tampering: swapped clean/degraded \code{root\_id} or mutated sealed table hash $\to$ hard \code{AssertionError}.
+  \item Incomplete dual-flip: \code{T12} performing only a single flip or leaving the answer slot invariant $\to$ \code{FAIL\_CAUSAL\_CHAIN}.
+\end{enumerate}
+
+\section{Exact Binomial Screening Reference}
+For reference when interpreting Table~\ref{tab:1a} engineering vetoes under an i.i.d.\ per-root assumption (strictly illustrative; shared roots invalidate independence): at per-root accuracy $q \in \{0.90, 0.95, 0.97\}$, the three-seed criterion $\sum_{s=1}^3 k_s \ge 44 \wedge \min_s k_s \ge 13$ (without the per-seed per-intervention $B|\mathrm{gold}\_A$ condition) passes with probability $0.463266 / 0.905760 / 0.984577$, compared to $0.136374 / 0.532938 / 0.774162$ under the retired $3{\times}(\ge 15/16)$ rule ($0.225838$ false-reject at $q{=}0.97$). Single-seed \code{A-S2} ($\mathrm{Bin}(64,q) \ge 60$) passes with probability $0.2205 / 0.7844 / 0.9569$.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
