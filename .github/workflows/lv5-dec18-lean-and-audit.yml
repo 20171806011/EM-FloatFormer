@@ -1,0 +1,176 @@
+name: LV5 Dec18 Cloud Lean 4 & Exact Audits
+
+on:
+  push:
+    branches:
+      - "research/dec18-lv5-*"
+    paths:
+      - "papers/lv5-dec18/**"
+      - "research/lv5-open-dec17/**"
+      - ".github/workflows/lv5-dec18-lean-and-audit.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: lv5-dec18-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-r201-persistent:
+    name: Lean 4.36.0 · R201 Persistent (162 theorems) & Zero-Sorry Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify zero sorry / admit across all 41 Lean files
+        run: |
+          set -euo pipefail
+          count=$(find research/lv5-open-dec17 -name '*.lean' | wc -l)
+          echo "Found ${count} Lean files under research/lv5-open-dec17"
+          test "${count}" -eq 41
+          if grep -rnE '\b(sorry|admit)\b' research/lv5-open-dec17 --include='*.lean'; then
+            echo "ERROR: Found sorry or admit in Lean source!"
+            exit 1
+          fi
+          echo "PASS: 0 sorry / admit across all ${count} Lean files."
+
+      - name: Install elan & Lean v4.36.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Type-check NoisyAmortizationCore.lean (162 theorems)
+        run: |
+          set -euo pipefail
+          lean --version
+          cd research/lv5-open-dec17/r201_noisy_amortization_persistent
+          lean NoisyAmortizationCore.lean > /tmp/r201_lean_axioms.txt
+          echo "Theorem/lemma count: $(grep -cE '^(theorem|lemma) ' NoisyAmortizationCore.lean)"
+          echo "Axiom report lines: $(wc -l < /tmp/r201_lean_axioms.txt)"
+          head -n 30 /tmp/r201_lean_axioms.txt
+          if grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' /tmp/r201_lean_axioms.txt; then
+            echo "ERROR: Unexpected axiom detected!"
+            exit 1
+          fi
+          echo "PASS: NoisyAmortizationCore.lean verified with standard axioms only."
+
+  lean-r279-r303:
+    name: Lean 4.37.0 · R279–R303 (25 Lean files)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean v4.37.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Type-check R303 CoupledDestructiveCore.lean & R279–R302 Finite.lean
+        run: |
+          set -euo pipefail
+          lean --version
+          echo "=== Checking R303 CoupledDestructiveCore.lean ==="
+          (cd research/lv5-open-dec17/r303_coupled_destructive_frontier && lean CoupledDestructiveCore.lean)
+          echo "=== Checking all 24 R279–R302 Finite.lean files ==="
+          checked=0
+          for f in research/lv5-open-dec17/r*/Finite.lean; do
+            echo "--- Checking $f ---"
+            lean "$f"
+            checked=$((checked + 1))
+          done
+          echo "PASS: Verified R303 + ${checked} Finite.lean files on Lean 4.37.0."
+
+  lean-r1-r47-core:
+    name: Lean 4.19.0 · R1–R47 Core (15 Lean files)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & Lean v4.19.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Type-check MenuBinaryCore, Credit, information/*, and matrix-chain
+        run: |
+          set -euo pipefail
+          lean --version
+          echo "=== MenuBinaryCore.lean ==="
+          lean research/lv5-open-dec17/MenuBinaryCore.lean
+          echo "=== adaptation/Credit.lean ==="
+          lean research/lv5-open-dec17/adaptation/Credit.lean
+          echo "=== information/*.lean ==="
+          for f in research/lv5-open-dec17/information/*.lean; do
+            echo "--- Checking $f ---"
+            lean -t 0 "$f"
+          done
+          echo "=== information/matrix-chain/MatrixChain.lean ==="
+          (
+            cd research/lv5-open-dec17/information/matrix-chain
+            export LEAN_PATH=".${LEAN_PATH:+:$LEAN_PATH}"
+            lean -t 0 -o SafeTree.olean SafeTree.lean
+            lean -t 0 -o XorBasis.olean XorBasis.lean
+            lean -t 0 MatrixChain.lean
+            rm -f SafeTree.olean XorBasis.olean
+          )
+          echo "PASS: All 15 R1–R47 core Lean files verified on Lean 4.19.0."
+
+  python-audits-and-checksums:
+    name: Python 3.12 · Exact Rational Audits & Paper SHA-256 Checksums
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify papers/lv5-dec18/SHA256SUMS.txt
+        run: |
+          set -euo pipefail
+          cd papers/lv5-dec18
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Run R201 Persistent exact rational audit (482 KB, zero float)
+        run: |
+          set -euo pipefail
+          cd research/lv5-open-dec17/r201_noisy_amortization_persistent
+          python3 -B audit.py --check
+
+      - name: Run R191–R303 exact rational audits
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, subprocess, sys
+          dirs = [
+              "research/lv5-open-dec17/r191_resource_certificate_manuscript",
+              "research/lv5-open-dec17/r195_primary_literature_stress_test",
+              "research/lv5-open-dec17/r200_law_address_milestone",
+              "research/lv5-open-dec17/r230_cognitive_resource_contract",
+              "research/lv5-open-dec17/r301_read_error_exponents",
+              "research/lv5-open-dec17/r302_destructive_archive_frontier",
+              "research/lv5-open-dec17/r303_coupled_destructive_frontier",
+          ]
+          for d in dirs:
+              p = pathlib.Path(d)
+              out = subprocess.check_output([sys.executable, "-B", "audit.py"], cwd=p).replace(b"\r\n", b"\n")
+              ref = (p / "audit.json").read_bytes().replace(b"\r\n", b"\n")
+              if out != ref:
+                  raise SystemExit(f"MISMATCH in {d}: len(out)={len(out)} len(ref)={len(ref)}")
+              print(f"PASS {d} ({len(out)} bytes exact match)")
+          print("PASS: All R191-R303 Python exact rational audits matched.")
+          PY

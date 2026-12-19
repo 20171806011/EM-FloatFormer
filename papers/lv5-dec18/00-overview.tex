@@ -1,0 +1,225 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=19mm,top=20mm,bottom=20mm,headheight=14pt,headsep=10pt,footskip=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,enumitem,caption,float,xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=lvnavy,urlcolor=lvteal,citecolor=lvnavy]{hyperref}
+\usepackage{url}
+
+\definecolor{lvnavy}{HTML}{1B365D}
+\definecolor{lvteal}{HTML}{0F5C73}
+\definecolor{lvamber}{HTML}{B45309}
+\definecolor{lvslate}{HTML}{475569}
+\definecolor{lvbg}{HTML}{F4F7FA}
+\definecolor{lvrule}{HTML}{CBD5E1}
+\definecolor{lvsoftamber}{HTML}{FEF7EC}
+
+\makeatletter
+\def\ps@lvoverview{%
+  \def\@oddhead{\small\color{lvslate}\textsf{EM-FloatFormer LV5 \textperiodcentered\ Suite Overview \& Index \textperiodcentered\ Base \texttt{882c3a5f}}\hfill\textsf{Five-Paper Monograph Suite}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\def\ps@lvtitle{%
+  \def\@oddhead{}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{lvoverview}
+
+\newsavebox{\lvbox}
+\newenvironment{abstractbox}{%
+  \par\vspace{4pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{4pt}\small
+}{%
+  \vspace{4pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvnavy}{\vrule width 2.8pt}\colorbox{lvbg}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{6pt}%
+}
+\newenvironment{calloutbox}[1]{%
+  \par\vspace{6pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{5pt}{\sffamily\bfseries\small\color{lvamber}#1}\par\vspace{3pt}\small
+}{%
+  \vspace{5pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvamber}{\vrule width 2.8pt}\colorbox{lvsoftamber}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{6pt}%
+}
+
+\captionsetup{font=small,labelfont={bf,color=lvnavy},skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt,parsep=1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{3pt}
+
+\newcommand{\repoURL}{https://github.com/20171806011/EM-FloatFormer/blob/882c3a5f}
+\newcommand{\ciWorkflowURL}{https://github.com/20171806011/EM-FloatFormer/blob/research/dec18-lv5-r201-noisy-amortization-persistent/.github/workflows/lv5-dec18-lean-and-audit.yml}
+\newcommand{\ciActionsURL}{https://github.com/20171806011/EM-FloatFormer/actions/workflows/lv5-dec18-lean-and-audit.yml}
+\newcommand{\F}{\mathbb{F}}
+
+\hypersetup{
+  pdftitle={Resource-Bounded Cognition Under Irreversible Memory: Five-Paper Monograph Suite},
+  pdfauthor={EM-FloatFormer Project}
+}
+
+\begin{document}
+\thispagestyle{lvtitle}
+
+\noindent{\sffamily\footnotesize\bfseries\color{lvteal}EM-FLOATFORMER LV5 RESEARCH SUITE \enspace|\enspace SUITE OVERVIEW \& INDEX \enspace|\enspace DECEMBER 2026}\hfill
+{\sffamily\footnotesize\color{lvslate}Base \texttt{882c3a5f}}
+\par\vspace{3pt}\noindent\textcolor{lvnavy}{\rule{\linewidth}{1.6pt}}\par\vspace{8pt}
+
+{\LARGE\bfseries\color{lvnavy}\raggedright Resource-Bounded Cognition Under Irreversible Memory:\\Five-Paper Monograph Suite\par}
+\vspace{4pt}
+{\large\color{lvslate}\raggedright Complete English edition synthesizing Rounds R1--R303 and our resolution of the R200 open question\par}
+\vspace{6pt}
+{\small\textbf{EM-FloatFormer Project} \enspace\textperiodcentered\enspace 19 December 2026 \enspace\textperiodcentered\enspace 139 Monograph Pages (Papers 01--05) \enspace\textperiodcentered\enspace \href{\ciActionsURL}{Cloud Lean~4 CI}}\par
+\vspace{4pt}
+
+\begin{abstractbox}
+\noindent{\sffamily\bfseries\small\color{lvnavy}EDITORIAL NOTE}\par\vspace{2pt}
+This five-paper English monograph suite distills our \href{\repoURL/research/lv5-open-dec17}{\texttt{research/\allowbreak lv5-open-dec17/}} mathematical program---spanning Rounds R1--R303 and our complete resolution of the R200 Priority Open Question in \href{\repoURL/research/lv5-open-dec17/r201_noisy_amortization_persistent}{\texttt{r201\_\allowbreak noisy\_\allowbreak amortization\_\allowbreak persistent/}} (commit \texttt{6101389d})---into five standalone, self-contained monographs totaling 139 pages (96 formal theorem, lemma, proposition, and corollary environments with complete proofs, 14 vector TikZ figures, and 31 structured tables). Every discrete structural, combinatorial, algebraic, and integer-arithmetic core is backed by machine-checked Lean~4 formalizations (41 files, zero \texttt{sorry}, zero Mathlib dependency) and exact rational pure-stdlib Python replays verified automatically in GitHub Actions. We claim no physical RF waveform experiment, hardware energy measurement, or native Qwen/LLM empirical evaluation.
+\end{abstractbox}
+
+\section{Five-Paper Index, Coverage, and Reading Order}
+
+Table~\ref{tab:index} catalogues all five standalone monographs in \texttt{papers/lv5-dec18/}, including exact verified page counts, source rounds, and principal theorems. All titles match the bilingual directory index (\texttt{README.md}) and individual PDF headers verbatim.
+
+\subsection*{Suggested Reading Order}
+Readers seeking the main open-problem resolution should begin with \textbf{Paper~05} (33~pp.), which is self-contained from first principles and presents the complete R201 persistent phase diagram across all 13 chapters. Readers approaching the program bottom-up should begin with \textbf{Paper~01} (30~pp.) for the four-axis resource ledger, calibration timing, private timing mixing, and online credit duality, and then proceed sequentially through \textbf{Paper~02} (24~pp., causal erasure recorders, compiler synthesis, and complexity), \textbf{Paper~03} (25~pp., coherent aperture geometry and non-divisible harmonic blocks), and \textbf{Paper~04} (27~pp., operational archive certificates, rollback, and R301--R303 coupled destructive frontiers).
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Five-Paper Monograph Suite Index (Papers 01--05, 139 pages total).}\label{tab:index}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}c >{\raggedright\arraybackslash}p{4.15cm} c >{\raggedright\arraybackslash\scriptsize}p{2.65cm} >{\raggedright\arraybackslash\footnotesize}X@{}}
+\toprule
+\textbf{\#} & \textbf{Monograph Title (PDF)} & \textbf{Pages} & \textbf{Rounds / Sources} & \textbf{Core Theorems, Proofs, and Exact Witnesses} \\
+\midrule
+01 & \href{run:01-calibration-timing-and-credit-accounting.pdf}{\emph{Calibration Timing, Private Timing Randomization, and Online Credit Accounting Under Irreversible Memory Bottlenecks}} & 30 & R1--R25; \texttt{information/}, \texttt{intervention/}, \texttt{adaptation/} & Private-coin RAC $C(m,d)\le mR(d)+O(\log(m+1))$; Adaptive Replay Lemma; sharp $p=2\epsilon+c/\sqrt{K}$ crossover; equal-MI $\Theta_\epsilon(k^a)$ separation ($n=k=7$ witness); menu-packing $B=n-\nu$; cycle-breaking converse \& private timing $<0.29945$; LP minimax credit duality, virtual debt $O(b^{3/4})$ bound, threshold shift $3/4\to 7/8$, content update $1/20$ vs.\ $5/82$. \\
+\addlinespace[4pt]
+02 & \href{run:02-causal-erasure-recorders-and-support-complexity.pdf}{\emph{Pointwise-Optimal Causal Erasure Recorders on Public Control Trees and the Complexity of Support Discovery}} & 24 & R26--R65, R215--R230; \texttt{synthesis/}, \texttt{tree-unequal/}, \texttt{gf-compiler/} & Four-address $7/9/10$-bit separation \& Mills tail audit; interval-packing nonlinear converse and pointwise-optimal causal linear recorder (Constructions~I--III, $LN(2^L+1)$ root bound); executable $\F_{2^\kappa}$ Las Vegas compiler; $\mathrm{NP}/\mathrm{FP}^{\mathrm{NP}[\log]}$-completeness of support discovery; Shamir degree-$2$ invisibility \& $\Theta(L/\lambda^2)$ active auditing; $2^{A-2}$ vs.\ $A$ non-substitutability; signed readout factorization \& $\Theta(\log N/N)$ vs.\ $\Theta(1/N)$ writer gap. \\
+\addlinespace[4pt]
+03 & \href{run:03-coherent-aperture-and-harmonic-archives.pdf}{\emph{Minimax Coherent-Aperture Delay Limits and Non-Divisible Multi-Block Harmonic Archives}} & 25 & R82--R100; \texttt{fourier-exposure/}, \texttt{harmonic-block-}\allowbreak\texttt{archive/}, \texttt{r96}--\texttt{r100} & Brownian-embedding minimax bound, carrier-shift frequency-variance geometry, Rayleigh tail bound, and exact local constant $(4/\pi^2)[\Phi^{-1}(1-\epsilon)]^2\sigma^2/(L^2\delta^2)$; Parseval collision \& maximal-coupling interval refinement proving $\Theta_\tau(K\log_2(H+1))$ without divisibility ($d_j=q^{j-1}$ counterexample); $\mathrm{PG}(r,q)$ common refinement; calibrated hint $D_2$ rate; Equitz--Cover rewrite ($7/8$ vs.\ $11/16$); $3^4=81$ $\mathrm{PG}(1,2)$ audit. \\
+\addlinespace[4pt]
+04 & \href{run:04-archive-certificates-coupled-destructive-frontiers.pdf}{\emph{Operational Archive Certificates, Paid Continuation Covers, Coupled Destructive Frontiers, and Irreversible Rollback}} & 27 & R140--R150, R184--R200, R279--R303; \texttt{r141}, \texttt{r195}, \texttt{r200}, \texttt{r303} & R141 crossed-reference overwrite law \& block refutations; R184--R195 ternary witness ($1/8$ vs.\ $7/24$), $C_5$ product-box separation ($5$ vs.\ $\ge 7$) with primary-literature attribution, R187--R190 cold collapse, nullable ticket, and rollback ($1/16$ vs.\ $7/80$); R198--R200 law/address/reply split; R301 subspace exponent ($1$ vs.\ $m/(m+1)$); R302--R303 uncertified hull, end-to-end R301$\to$R303 exponent transfer, and persistence-cut seed floor ($11/32 > 1/3$). \\
+\addlinespace[4pt]
+05 & \href{run:05-amortized-noisy-law-acquisition.pdf}{\emph{Amortized Noisy Linear Law Acquisition Under Hard Persistent Memory and Autonomous Clocks}} & 33 & R201-Persistent (\texttt{6101389d}); 162 Lean~4 theorems & Complete resolution of the R200 open question across all 13 chapters: active binary experiment lemma, finite switch $N_*$ \& 5-call reversal, forced global extractor; warm/cold capacity transitions, quadratic memory thresholds ($q=1,2$), Burnashev zero-rate feedback exponent; sub-law ($W<k$) clock exponents, $(2,2,4,2,1,1/4)$ 4-way minimax hierarchy, 2-bit 1-call optimum, unified cold formula $V_W$, $(1+\epsilon)$-DP algorithm, Matveev vanishing-bias obstruction, and \S13 literature stress test. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Architectural Synthesis and Cross-Paper Dependency Map}
+
+Across the LV5 mathematical program, an agent processes sequential observations under \emph{irreversible memory cuts} (fixed persistent archive width $B$ or $W$), \emph{charged read and query budgets} ($r, q_{\mathrm{read}}, Q, q$), and \emph{hard deadlines}. A central unifying insight of the five monographs is \emph{resource non-collapsibility}: neither classical mutual information, single-shot MAP accuracy, total read count, nor unpriced asymptotic capacity determines the true achievable risk once timing, provenance, erasure structure, and persistent state capacity are accounted for explicitly. Figure~\ref{fig:suite-map} illustrates the logical dependencies linking Papers~01--05.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  pbox/.style={
+    draw=lvnavy, thick, rounded corners=3pt, fill=lvbg,
+    text width=4.6cm, align=left, inner sep=5.5pt, font=\footnotesize
+  },
+  fbox/.style={
+    draw=lvamber, very thick, rounded corners=3pt, fill=lvsoftamber,
+    text width=9.0cm, align=left, inner sep=6pt, font=\footnotesize
+  },
+  arr/.style={-{Stealth[length=2.4mm]}, thick, color=lvteal, shorten >=1pt, shorten <=1pt},
+  darr/.style={-{Stealth[length=2.4mm]}, thick, dashed, color=lvamber, shorten >=1pt, shorten <=1pt},
+  elbl/.style={font=\scriptsize, text=lvteal, fill=white, inner sep=1.5pt, align=center}
+]
+\node[pbox] (p1) at (0,0) {
+  \textbf{\color{lvnavy}Paper 01 (30 pp.) · R1--R25}\\
+  Four-axis resource ledger; early vs.\ late calibration ($p=2\epsilon$); private timing mixing; online credit duality ($3/4\to 7/8$).
+};
+\node[pbox] (p2) at (7.8,0) {
+  \textbf{\color{lvnavy}Paper 02 (24 pp.) · R26--R65, R215--R230}\\
+  Access contracts ($7/9/10$ bits); causal linear erasure recorders; GF compiler; $\mathrm{FP}^{\mathrm{NP}[\log]}$; non-substitutability \& writer gaps.
+};
+\node[pbox] (p3) at (0,-3.3) {
+  \textbf{\color{lvnavy}Paper 03 (25 pp.) · R82--R100}\\
+  Coherent aperture delay (Brownian embedding); non-divisible harmonic archives; $\mathrm{PG}(r,q)$ common refinement \& delayed rewrite.
+};
+\node[pbox] (p4) at (7.8,-3.3) {
+  \textbf{\color{lvnavy}Paper 04 (27 pp.) · R140--R200, R279--R303}\\
+  R141 overwrites; R184--R195 covers, $C_5$, rollback; R198--R200 law/address/reply; R301--R303 coupled destructive frontiers.
+};
+\node[fbox] (p5) at (3.9,-6.4) {
+  \textbf{\color{lvamber}Paper 05 (33 pp.) · R201-Persistent (Flagship Monograph)}\\
+  Resolves the \textbf{R200 Priority Open Question}: persistent memory $W$, noisy query cap $(Q,q)$, autonomous vs.\ public clocks, 4-way minimax hierarchy, unified cold capacity $V_W$, and 162 Lean~4 theorems.
+};
+
+\draw[arr] (p1.east) -- node[elbl]{trees,\\timing} (p2.west);
+\draw[arr] (p1.south) -- node[elbl]{active reads,\\credit pricing} (p3.north);
+\draw[arr] (p2.south) -- node[elbl]{signed provenance,\\physical gate} (p4.north);
+\draw[arr] (p3.east) -- node[elbl]{delayed\\rewrite} (p4.west);
+\draw[darr] ($(p4.south)+(-1.1,0)$) -- node[elbl, text=lvamber, right=3pt]{R200 open question\\\& R301--R303 boundary} ($(p5.north)+(2.8,0)$);
+\draw[arr] (p1.west) .. controls +(-2.4,-0.6) and +(-2.4,0.4) .. node[elbl, left=3pt]{4-axis ledger\\\& coin duality} (p5.west);
+\end{tikzpicture}
+\caption{Logical architecture and dependency structure across the five LV5 monographs.}\label{fig:suite-map}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Foundational Ledger and Timing (Paper~01 $\to$ Papers~02--05):} Paper~01 introduces the sealed-memory, side-read, upload, and codebook axes; establishes the Adaptive Replay Lemma; proves polynomial memory separations at matched mutual information and MAP accuracy; shows private timing randomization strictly beats deterministic schedules; and solves online credit accounting via single-packet LP duality and virtual-debt Lyapunov bounds.
+  \item \textbf{Algebraic Recorders and Complexity Boundaries (Paper~02):} Paper~02 transitions from single-step compression to tree-structured release-and-erasure schedules, constructing a single causal linear recorder over $\F_{2^\kappa}$ that simultaneously attains the pointwise nonlinear interval-packing converse across all tree branches, compiling it in randomized polynomial time, proving succinct support discovery is $\mathrm{NP}/\mathrm{FP}^{\mathrm{NP}[\log]}$-complete, and isolating information-matched non-substitutability and writer-state separations.
+  \item \textbf{Continuous Phase Geometry and Projective Rewrites (Paper~03):} Paper~03 treats continuous complex-amplitude observations and non-divisible multi-block harmonic targets, removing dyadic divisibility assumptions via Parseval collision and interval-refinement total-correlation bounds, and unifying zero-loss $\mathrm{PG}(r,q)$ common refinement with Equitz--Cover delayed rewrite frontiers.
+  \item \textbf{Operational Certificates, Rollback, and Destructive Frontiers (Paper~04):} Paper~04 lifts the framework to operational archives that must certify, address, and route future experiments under crossed references (R141), paid continuation covers and noisy rollback (R184--R195), and coupled destructive sensing (R279--R303), including end-to-end transfer of R301 subspace read exponents into arbitrary nonlinear destructive archives (R303-B2).
+  \item \textbf{Amortized Noisy Law Acquisition (Paper~05):} Building directly on the R198--R200 ternary law/address/reply split, Paper~05 resolves the R200 open question across warm and cold starts, sub-law ($W<k$) and super-law persistent widths, public versus autonomous clocks, vanishing-bias arithmetic obstructions, and finite dynamic-programming approximations.
+\end{itemize}
+
+\clearpage
+\section{Cloud Lean~4 Verification and Exact Python Audits}
+
+All 41 Lean~4 files under \texttt{research/lv5-open-dec17/} depend exclusively on Lean core (\texttt{Std}, \texttt{Lean}, \texttt{Std.Tactic.BVDecide}, and local sibling modules) with \textbf{zero Mathlib dependency} and \textbf{zero \texttt{sorry} / \texttt{admit}}. Verification is executed automatically by the GitHub Actions workflow \href{\ciWorkflowURL}{\texttt{.github/\allowbreak workflows/\allowbreak lv5-dec18-\allowbreak lean-and-audit.yml}} (four parallel CI jobs; local \texttt{lean.exe}/\texttt{lake} execution is avoided by design):
+
+\begin{table}[H]
+\centering\small
+\caption{Cloud CI Verification Matrix Across All 41 Lean~4 Files and Exact Python Audits.}\label{tab:ci}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l l c >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{CI Job} & \textbf{Toolchain} & \textbf{Files} & \textbf{Verified Scope and Invariants} \\
+\midrule
+\texttt{lean-r1-r47-core} & Lean~4.19.0 & 15 & Zero \texttt{sorry}; \texttt{MenuBinaryCore.lean}, \texttt{adaptation/Credit.lean}, 10 \texttt{information/*.lean} modules, and 3 \texttt{information/matrix-chain/*.lean} modules (\texttt{SafeTree}, \texttt{XorBasis}, \texttt{MatrixChain}). \\
+\texttt{lean-r201-persistent} & Lean~4.36.0 & 1 & Zero \texttt{sorry}/\texttt{admit} gate across all 41 \texttt{.lean} files; type-checks \texttt{NoisyAmortizationCore.lean} (162 theorems/lemmas; axioms restricted to \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). \\
+\texttt{lean-r279-r303} & Lean~4.37.0 & 25 & Type-checks R303 \texttt{CoupledDestructiveCore.lean} (6 theorems) and all 24 \texttt{r279..r302/Finite.lean} finite-witness and parity-exponent cores. \\
+\texttt{python-audits-and-checksums} & Python~3.12 & --- & Runs \texttt{sha256sum -c SHA256SUMS.txt} across all 18 files in \texttt{papers/lv5-dec18/}; runs \texttt{r201\_noisy\_amortization\_persistent/audit.py --check} (482\,KB zero-float exact rational audit); verifies byte-exact JSON replays for \texttt{r191}, \texttt{r195}, \texttt{r200}, \texttt{r230}, \texttt{r301}, \texttt{r302}, and \texttt{r303}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Commit-Pinned Provenance and Fail-Closed Scope}
+
+Table~\ref{tab:prov} records the immutable commit SHAs of the primary mathematical milestones under \texttt{research/\allowbreak lv5-open-dec17/} merged into base commit \texttt{882c3a5f}.
+
+\begin{table}[H]
+\centering\small
+\caption{Commit-Pinned Primary Provenance Under \texttt{research/lv5-open-dec17/}.}\label{tab:prov}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright}p{3.9cm}>{\scriptsize\ttfamily}p{6.5cm}>{\raggedright\arraybackslash\footnotesize}X@{}}
+\toprule
+\textbf{Milestone} & \textnormal{\textbf{Commit SHA}} & \textnormal{\textbf{Primary Verified Artifact}} \\
+\midrule
+R47 cumulative snapshot & 4c1b98ff370788700efce501eaadc9eea8fb0e3c & \texttt{information/}, \texttt{intervention/}, \texttt{adaptation/}, \texttt{MenuBinaryCore.lean} \\
+R191 resource synthesis & 87243cced10ab6ec2daa0e1588b54f789f712d21 & \texttt{r191\_resource\_certificate\_manuscript/} \\
+R195 literature stress test & c00373331f30fb88d03bc0786dcfe5f6a4e81a6d & \texttt{r195\_primary\_literature\_stress\_test/} \\
+R200 law--address milestone & 578dac7a2b57246967544f78846271db0684f7e0 & \texttt{r200\_law\_address\_milestone/} \\
+R201 persistent monograph & 6101389dd599840d71d4200e833f35579a632027 & \texttt{r201\_noisy\_amortization\_persistent/} (162 Lean theorems) \\
+R301 read exponents & ab0fdccd80e59433bdc9b018d248be7b067f263b & \texttt{r301\_read\_error\_exponents/} (\texttt{Finite.lean}) \\
+R302 destructive frontier & 4245d996d96d82a70faff6c6483475fa8f994fbe & \texttt{r302\_destructive\_archive\_frontier/} (\texttt{Finite.lean}) \\
+R303 coupled destructive & c8ca8d105651fff7da37dbf5b199cca4ce321480 & \texttt{r303\_coupled\_destructive\_frontier/} (\texttt{CoupledDestructiveCore.lean}) \\
+Unified R1--R303 + R201 merge & 882c3a5fa161b5ad8a3f8046f8592fd9bf69a93e & Conflict-free unification of all 41 Lean~4 files and exact audits \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{calloutbox}{Fail-Closed Scope, Literature Attribution, and Non-Claims}
+Every theorem, rational threshold, and audit table in Papers~01--05 applies strictly to its explicitly declared finite or asymptotic synthetic interface. Classical foundations---including Ambainis--Nayak--Ta-Shma--Vazirani, Blackwell, Burnashev, Cover--Hellman, Equitz--Cover, Gargano--K\"orner--Vaccaro, Herbster--Warmuth, McEliece--Posner, Ahlswede--Cai, Raz, Steinke--Vadhan--Wan, Tamo--Barg, Wald--Wolfowitz, Weinberger--Ordentlich, and Witsenhausen---are explicitly attributed in the per-paper bibliographies and the R195/R201-\S13 stress tests. Lean~4 proofs formalize finite discrete, combinatorial, algebraic, and integer-arithmetic cores; continuous entropy, Gaussian, and asymptotic bounds rest on analytic proofs. \textbf{No} physical RF/I/Q waveform experiment, hardware energy measurement, or native Qwen/LLM empirical evaluation is claimed (see the physical qualification firewall in \texttt{engineering/PHYSICAL\_IQ\_ELIGIBILITY.md}).
+\end{calloutbox}
+
+\end{document}

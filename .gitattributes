@@ -11,3 +11,4 @@
 /TEST_READY.md -text !eol
 /.gitattributes -text !eol
 /publication/** -text !eol
+/papers/lv5-dec18/** -text !eol

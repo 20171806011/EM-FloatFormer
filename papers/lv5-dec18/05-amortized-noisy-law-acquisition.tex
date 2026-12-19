@@ -1,0 +1,1594 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=14pt,headsep=10pt,footskip=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{caption,enumitem,float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=lvnavy,urlcolor=lvteal,citecolor=lvnavy]{hyperref}
+\usepackage{url}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\definecolor{lvnavy}{HTML}{1B365D}
+\definecolor{lvteal}{HTML}{0F5C73}
+\definecolor{lvamber}{HTML}{B45309}
+\definecolor{lvslate}{HTML}{475569}
+\definecolor{lvbg}{HTML}{F4F7FA}
+\definecolor{lvrule}{HTML}{CBD5E1}
+\definecolor{lvsoftamber}{HTML}{FEF7EC}
+
+\makeatletter
+\def\ps@lvfive{%
+  \def\@oddhead{\small\color{lvslate}\textsf{EM-FloatFormer LV5 \textperiodcentered\ Paper 05 of 05 \textperiodcentered\ Base \texttt{882c3a5f}}\hfill\textsf{Amortized Noisy Linear Law Acquisition}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\def\ps@lvtitle{%
+  \def\@oddhead{}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{lvfive}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newsavebox{\lvbox}
+\newenvironment{abstractbox}{%
+  \par\vspace{6pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{6pt}\small
+}{%
+  \vspace{6pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvnavy}{\vrule width 2.8pt}\colorbox{lvbg}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{10pt}%
+}
+\newenvironment{calloutbox}[1]{%
+  \par\vspace{8pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{5pt}{\sffamily\bfseries\small\color{lvamber}#1}\par\vspace{3pt}\small
+}{%
+  \vspace{5pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvamber}{\vrule width 2.8pt}\colorbox{lvsoftamber}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{10pt}%
+}
+
+\captionsetup{font=small,labelfont={bf,color=lvnavy},skip=6pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{3pt}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\polylog}{\mathrm{polylog}}
+\newcommand{\repoURL}{https://github.com/20171806011/EM-FloatFormer/blob/882c3a5f}
+\newcommand{\branchURL}{https://github.com/20171806011/EM-FloatFormer/blob/research/dec18-lv5-r201-noisy-amortization-persistent}
+\newcommand{\actionsURL}{https://github.com/20171806011/EM-FloatFormer/actions/workflows/lv5-dec18-lean-and-audit.yml}
+
+\hypersetup{
+  pdftitle={Amortized Noisy Linear Law Acquisition Under Hard Persistent Memory and Autonomous Clocks},
+  pdfauthor={EM-FloatFormer Project},
+  pdfsubject={EM-FloatFormer LV5 Research Suite, Paper 05 of 05},
+  pdfkeywords={noisy law acquisition, persistent memory, autonomous clocks, minimax hierarchy, Burnashev exponent, Matveev, Lean 4}
+}
+
+\begin{document}
+\thispagestyle{lvtitle}
+
+\noindent{\sffamily\footnotesize\bfseries\color{lvteal}EM-FLOATFORMER LV5 RESEARCH SUITE \enspace|\enspace PAPER 05 OF 05 (FLAGSHIP) \enspace|\enspace DECEMBER 2026}\hfill
+{\sffamily\footnotesize\color{lvslate}Base \texttt{882c3a5f}}
+\par\vspace{3pt}\noindent\textcolor{lvnavy}{\rule{\linewidth}{1.6pt}}\par\vspace{12pt}
+
+{\LARGE\bfseries\color{lvnavy}\raggedright Amortized Noisy Linear Law Acquisition Under Hard Persistent Memory and Autonomous Clocks\par}
+\vspace{6pt}
+{\large\color{lvslate}\raggedright Complete resolution of the R200 separation question: forced global extraction, four-way minimax hierarchy, cold capacity transition, unified phase diagram, and 162-theorem Lean~4 core\par}
+\vspace{10pt}
+{\small\textbf{EM-FloatFormer Project} \enspace\textperiodcentered\enspace Pre-submission mathematical monograph \enspace\textperiodcentered\enspace 19 December 2026\\[2pt]
+\color{lvslate}Canonical source: \href{\repoURL/research/lv5-open-dec17/r201_noisy_amortization_persistent/NOISY_AMORTIZATION_FRONTIER.md}{\texttt{r201\_noisy\_amortization\_persistent/}} (Base \texttt{882c3a5f}, 13 chapters, 12{,}386 lines, 162 Lean~4 theorems) \enspace\textperiodcentered\enspace CI workflow: \href{\actionsURL}{\texttt{lv5-dec18-lean-and-audit.yml}}}\par
+\vspace{6pt}
+
+\begin{abstractbox}
+\noindent{\sffamily\bfseries\small\color{lvnavy}ABSTRACT}\par\vspace{3pt}
+\small
+We resolve the Priority Open Question of R200: how does a resource-bounded agent operating under hard persistent cross-root memory $W$, hard total noisy query budget $Q$, and hard per-root cap $q$ trade off \emph{global law acquisition} (Endpoint~A), \emph{independent per-root repetition} (Endpoint~B), and \emph{bounded-memory intermediate strategies} across $N$ independent production deadlines? At each root $i \in \{1,\dots,N\}$, a fixed unknown binary law $\theta \in \F_2^k$ persists across all deadlines; the sealed archive holds $(b_i,w_i) \sim \Unif(\F_2\times\F_2^k)$ ($B=k+1$ bits) alongside a late matched reference $Z_i \sim \Unif(\F_2)$, and the controller must emit $\widehat{Y}_i$ predicting $Y_i = b_i \oplus Z_i \oplus \langle\theta,w_i\rangle$ and update persistent state $S_{i+1} \in [2^W]$ before advancing, with no truth feedback or archive rewind. Each paid call selects an adaptive direction $u \in \F_2^k$ (one return and a $k$-bit header) and receives $\langle\theta,u\rangle \oplus F$ with fresh independent $F \sim \Bern(p)$, $p \in [1/4,1/2)$. All surviving cross-root information---partial law estimates, budget counters, seeds, and timing or phase flags under autonomy---must fit inside $W$ bits.
+
+We settle \emph{both} sides of the R200 dichotomy and chart the complete phase diagram across $(k,N,Q,q,W,p)$, distinguishing \emph{warm} ($T_{\mathrm{pre}}\le Q$) from \emph{cold} ($T_{\mathrm{pre}}=0$), \emph{public clock} (index $i$ supplied) from \emph{autonomous} (time-homogeneous root kernel), and \emph{private coins} from \emph{deterministic} controllers:
+\begin{enumerate}
+  \item \textbf{Forced global acquisition:} Whenever worst-law average risk obeys $R = o(e_h)$ (where $e_h$ is the $h$-vote majority error, $h=\min(q,T)$), or vanishes at bounded average per-root information $\Delta^2 T/N$, an explicit extractor recovers the \emph{entire} law $\theta$ from a uniformly sampled incoming state $S_I$, uniformly over all $\theta \in \F_2^k$.
+  \item \textbf{Exact finite switches and five-call reversal:} For $1\le Q\le k$, $W\ge Q$, $k>1$, $q>0$, public B ties global A at $N_* = Q\Delta(2^k-1)/((1+\Delta)^Q-1)$, whereas autonomous B switches immediately after $N=Q$. At $(2,2,5,3)$, $p=1/4$, adaptive $3$-bit A ($149/1024$) beats public B ($156/1024$), which beats both $2$-bit adaptive A and fixed-list $3$-bit A ($161/1024$), reversing at $p_* \in (0.310601649935, 0.310601649936)$.
+  \item \textbf{Exact four-way minimax hierarchy:} At $(k,N,Q,q,W,p) = (2,2,4,2,1,1/4)$, a single persistent bit strictly beats both endpoints and cleanly separates clocks from private coins:
+  \[
+    \frac{177}{1024}\ (\text{pub., rand.})
+    < \frac{1419}{8192}\ (\text{pub., det.})
+    < \frac{3739}{21504}\ (\text{aut., rand.})
+    < \frac{11631}{65536}\ (\text{aut., det.})
+    < \frac{3}{16}\ (\text{B})
+    < R_A\ (\text{A}).
+  \]
+  At $Q=q=1$, \emph{two autonomous bits} attain the unrestricted-memory optimum for every $k \ge 2$, whereas one bit strictly fails.
+  \item \textbf{Unified phase diagram and cold capacity transition:} For $W<k$, $\cL(R^*) = \ln(1/R^*) = \Theta(1+x)$ uniformly in $p$, yet public time strictly separates from autonomy in leading exponents---even at $W=1$ ($v_2^{\mathrm{aut}} \in (1.55975,1.55977)$ vs.\ $V_2^{\mathrm{pub}} \in (1.5600857,1.56192)$ at $p=1/4$), and the least public width beating $Dr$ at high spend is $\max\{k/2, k-\log_2(N/\ln(eN))\}+O(1)$. For warm $W\ge k$, $\cL(R^*) = \Theta(1+\max\{x,g\})$ uniformly, attaining Burnashev's zero-rate exponent $F_p = E_p - \ln\cosh(\lambda/6)$ via adaptive parity trees. Across cold $L\ge A_0 k$ ($\Theta(1+\min\{L,H+z\})$) and the cold capacity transition $k<L<A_0 k$, one unified formula $V_W = 1+\max\{x,\min(g,H+z,H+g_W,m)\}$ matches $\cL(R^*)$ within $(\ln(ek))^{1+o(1)}$ at fixed noise.
+  \item \textbf{Computability and vanishing-bias obstructions:} A finite algorithm computes $R^*$ within factor $1+\epsilon$ in time polynomial in $T, 1/\epsilon, \ln(N+2)$ at fixed $(k,W)$, while Matveev's linear-forms-in-logarithms bound yields a strict deterministic cap separation at tiny bias $\Delta$.
+\end{enumerate}
+The finite core is machine-checked in \textbf{162 Lean~4 theorems with zero \texttt{sorry}} (Lean~4.36.0, standard axioms only) and a \textbf{482~KB zero-float pure-stdlib Python audit} passing byte-for-byte in cloud CI.
+\end{abstractbox}
+
+\tableofcontents
+\vspace{6pt}
+
+\section{Exact Contract, Control Dimensions, and Canonical Scales}
+\label{sec:p5-contract}
+
+\subsection{The Production Game and Pathwise Resource Ledger}
+\label{subsec:p5-game}
+
+Fix positive integers $k, N \ge 1$, nonnegative integer resource bounds $Q, q, W \ge 0$, and a known binary crossover parameter $p \in [1/4, 1/2)$. Before any coins are tossed or queries made, Nature fixes a single binary linear law $\theta \in \F_2^k$. Processing proceeds sequentially across $N$ independent production roots $i \in \{1,\dots,N\}$:
+\begin{enumerate}
+  \item At root $i$, a literal archive seal $(b_i, w_i) \sim \Unif(\F_2 \times \F_2^k)$ occupying $B = k+1$ bits and a late, independently matched reference bit $Z_i \sim \Unif(\F_2)$ (at unit cost $a = 1$) arrive simultaneously with the incoming persistent state $S_i \in [2^W]$, where $[m] := \{0,1,\dots,m-1\}$.
+  \item Before advancing to root $i+1$, the controller may perform $T_i$ adaptive paid qualification queries and must emit a prediction $\widehat{Y}_i \in \F_2$ for the target label
+  \begin{equation}\label{eq:target}
+    Y_i = b_i \oplus Z_i \oplus \langle \theta, w_i \rangle,
+  \end{equation}
+  along with an updated persistent state $S_{i+1} \in [2^W]$.
+  \item No truth value $Y_i$, incurred loss, old archive $(b_j,w_j)$, reply transcript, address history, reference $Z_j$, or timing trace for $j < i$ survives into root $i+1$ outside the $W$-bit register $S_{i+1}$. Since $b_i$ and $Z_i$ are observable at root $i$, predicting $Y_i$ given $(b_i,w_i,Z_i,S_i)$ has the same error as predicting $\langle \theta, w_i \rangle$; in particular, the zero direction $w_i = 0$ is free of law uncertainty. A known-law comparator pays the identical archive and reference costs and incurs risk zero.
+\end{enumerate}
+
+Each paid qualification call chooses an arbitrary address $u \in \F_2^k$ before querying a \emph{fresh, independently matched} qualification trial. Its normalized reply is
+\[
+  R_{\mathrm{call}}(u) = \langle \theta, u \rangle \oplus F, \qquad F \sim \Bern(p),
+\]
+where $F$ is independent of all preceding variables conditional on the chosen address $u$ and law $\theta$---even if the same $u$ is queried repeatedly within the same root. This formalizes the reset-capable trusted join of R198 and the full routed menu of R199. Every call (including a dummy query $u=0$) consumes one channel return and one $k$-bit address header, so at most $kQ$ header bits are transmitted across the entire execution. Within a single root, the address $u$ may be chosen adaptively from $(b_i, w_i, S_i)$ and earlier replies at root $i$, and may coincide with $w_i$ or differ from it.
+
+\emph{Hard pathwise budgets} must hold on \emph{every supported trajectory} of coins and noise:
+\begin{equation}\label{eq:hard-budget}
+  0 \le T_i \le q \quad (\forall i \in \{1,\dots,N\}), \qquad T_{\mathrm{pre}} + \sum_{i=1}^N T_i \le Q.
+\end{equation}
+All cross-root mutable state---posterior summaries, partial law estimates, residual budget counters, carried seeds, and phase/step flags---must be encoded inside $S_i \in [2^W]$. Scratch memory within a single root may be arbitrarily large, but is completely erased upon exiting root $i$; no uncharged peripheral may maintain a remaining-budget balance.
+
+For any admissible policy $\pi$ in a specified control class, the fixed-law average risk and minimax risk are
+\begin{equation}\label{eq:minimax-risk}
+  R_\theta(\pi) = \frac{1}{N}\sum_{i=1}^N \Pr_\theta\{\widehat{Y}_i \ne Y_i\}, \qquad
+  R(\pi) = \max_{\theta \in \F_2^k} R_\theta(\pi), \qquad
+  R^* = \inf_\pi R(\pi).
+\end{equation}
+Notice the quantifier order: the worst \emph{fixed} law $\theta$ sits outside the time average over $i=1,\dots,N$. Uniform-prior Bayes error $\bar{R} = 2^{-k}\sum_{\theta} R_\theta$ serves as a lower benchmark in converses, whereas every upper bound in this monograph is proved for the worst fixed law $\max_\theta R_\theta$.
+
+\subsection{Timing, Clocks, Randomness, and Pure Endpoints}
+\label{subsec:p5-dimensions}
+
+We systematically partition the policy space along three orthogonal control axes:
+\begin{itemize}
+  \item \textbf{Cold vs.\ Warm Timing:} \emph{Cold} operation enforces $T_{\mathrm{pre}} = 0$; every root---including early acquisition roots---must answer on deadline and counts in~\eqref{eq:minimax-risk}, with no inter-root gap for extra calls. \emph{Warm} operation permits a single pre-root session of $T_{\mathrm{pre}} \le Q$ paid calls using unrestricted session scratch, with only $S_1 \in [2^W]$ surviving into production; $T_{\mathrm{pre}}$ counts against $Q$ (outside the per-root cap $q$), and if $T_{\mathrm{pre}}$ varies across paths, any residual budget information needed later must fit in $S_1$.
+  \item \textbf{Public Clock vs.\ Autonomous Kernel:} Under a \emph{public clock}, the root index $i \in \{1,\dots,N\}$ and deterministic functions of $i$ are supplied freely to the controller, though past realized call counts $T_1,\dots,T_{i-1}$ are never supplied. Under an \emph{autonomous} kernel, one single time-homogeneous transition/decision kernel executes at every root: there is no root counter, first-root indicator, progress clock, residual-budget oracle, or last-root flag. Any special initial state $S_1$ consumes one of the $2^W$ labels, and all phase or step tracking must reside in $W$.
+  \item \textbf{Private Coins vs.\ Deterministic Control:} \emph{Private} policies may draw fresh independent coins during initialization and inside each root/pre-session; persisting a coin across roots consumes space in $W$. \emph{Deterministic} policies have no extra coins, though they may still use the observed fair seal bit $b_i$ locally for tie-breaking (and then XOR $b_i$ back into $\widehat{Y}_i$ to restore the sign). Where noted, certain converses allow a public mixture over programs chosen independently of $\theta$ at the start; however, a time-indexed public random tape is forbidden under autonomy because it leaks clock index $i$.
+\end{itemize}
+Installed read-only code, integer design constants, matrices, and transition/decoder tables are fixed independently of $\theta$ and realized data; we track their sizes separately from the mutable register $W$.
+
+\begin{definition}[Pure Endpoints A and B]
+\label{def:endpoints}
+Pure \textbf{Endpoint~A} is a warm global-only policy: it executes at most $Q$ paid calls during the pre-session, forwards a $W$-bit message $S_1$, and makes zero paid calls during production ($T_i = 0$ for all $i$). Postprocessing $S_1$ online (via $S_{i+1}$) is permitted, though without new calls it yields no extra law information. Pure \textbf{Endpoint~B} has zero persistent cross-root memory ($W = 0$) and thus no useful pre-session; we optimize $B$ over all single-root query trees of depth $\le q$ under~\eqref{eq:hard-budget} (which by Lemma~\ref{lem:active-bin} reduces to repeating $w_i$).
+\end{definition}
+
+\subsection{Canonical Scales and Elementary Estimates}
+\label{subsec:p5-scales}
+
+Throughout the monograph we use base-$2$ bits for entropies and capacities and nats for error exponents ($\ln$). Set $M = 2^k$, $K = 2^W$, $d = 1 - 1/M$, $\Delta = 1 - 2p \in (0, 1/2]$, and $D_* = 2^{W-k} = K/M$. Define the single-channel information quantities:
+\begin{equation}\label{eq:channel-consts}
+  C = 1 - h_2(p), \qquad \lambda = \ln\!\left(\frac{1-p}{p}\right), \qquad D = \Delta\lambda, \qquad E_p = -\ln\!\left(2\sqrt{p(1-p)}\right),
+\end{equation}
+where $h_2(p) = -p\log_2 p - (1-p)\log_2(1-p)$ is binary entropy in bits, $D = \KL(\Bern(1-p)\,\|\,\Bern(p))$ is the binary KL divergence in nats, and $E_p$ is the Bhattacharyya exponent of $\mathrm{BSC}(p)$. Let $e_j$ denote the Bayes error of $j$ direct $\mathrm{BSC}(p)$ observations of an unbiased bit with fair tie-breaking:
+\[
+  e_j = \Pr\!\left(\Bin(j,p) > \frac{j}{2}\right) + \frac{1}{2}\Pr\!\left(\Bin(j,p) = \frac{j}{2}\right), \qquad e_0 = \frac{1}{2}.
+\]
+Conditioning on the last observation at an even count $2j$ shows that $e_{2j} = e_{2j-1}$ for all $j \ge 1$ (when tied after $2j-1$ votes, one extra flip cannot break a half-tie asymmetrically in expectation).
+
+Define the effective total budget $T$ (counting the warm pre-session), per-root max depth $h$, average spend $r$, and information scales:
+\begin{equation}\label{eq:scales}
+\begin{aligned}
+  T &= \begin{cases} Q & \text{warm},\\ \min(Q, Nq) & \text{cold},\end{cases}
+  & h &= \min(q,T), & r &= \min\!\left(q, \frac{T}{N}\right), \\
+  x &= Cr, & z &= Ch, & L &= CT, & g &= \frac{(L-k)_+^2}{L},
+\end{aligned}
+\end{equation}
+with $g = 0$ at $L = 0$ and $(u)_+ := \max(u,0)$. For cold operation, define the acquisition-fraction factor $f$, log-horizon $H$, and early-root floor $P$:
+\begin{equation}\label{eq:cold-scales}
+  f = \min\!\left\{1,\; \frac{1 + k/z}{N}\right\}, \qquad H = \ln\!\left(\frac{1}{f}\right), \qquad P = f e_h,
+\end{equation}
+with $f = 1$ at $z = 0$. Write $\cL(R) := \ln(1/R)$ for log-inverse risk. Note carefully that matching $\cL(R^*)$ up to constant or polylogarithmic factors equates error exponents up to those factors, and does \emph{not} imply bounded ratios of tiny risks unless explicitly stated.
+
+\begin{lemma}[Elementary Channel Inequalities]
+\label{lem:elem}
+For every $p \in [1/4, 1/2)$ (so $0 < \Delta \le 1/2$):
+\begin{equation}\label{eq:elem1}
+  \frac{\Delta^2}{2\ln 2} \le C \le \Delta^2, \qquad
+  2\Delta \le \lambda \le (2\ln 3)\Delta \le \frac{8}{3}\Delta, \qquad
+  \frac{1}{2}\Delta^2 \le E_p \le \frac{7}{12}\Delta^2, \qquad
+  \frac{1}{4} e^{-2jE_p} \le e_j \le \frac{1}{2} e^{-jE_p},
+\end{equation}
+and moreover, letting $U_j$ be the sum of $j$ independent Rademacher ($\pm 1$) variables,
+\begin{equation}\label{eq:elem2}
+  e_j = \frac{1}{2} e^{-jE_p}\,\E_{\mathrm{fair}}\!\left[\exp\!\left(-\frac{\lambda |U_j|}{2}\right)\right] \ge \frac{1}{2}\exp\!\left(-jE_p - \frac{\lambda\sqrt{j}}{2}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expanding $1-h_2((1-\Delta)/2) = \sum_{\ell\ge 1} \frac{\Delta^{2\ell}}{2\ell(2\ell-1)\ln 2}$ yields $\Delta^2/(2\ln 2) \le C \le \Delta^2 \sum_{\ell\ge 1} \frac{1}{2\ell(2\ell-1)} = \Delta^2$ since $\sum_{\ell\ge 1}\frac{1}{2\ell(2\ell-1)} = \ln 2$ and $\Delta \le 1/2$ bounds higher powers below $1$. Similarly, $\lambda = 2\,\mathrm{artanh}(\Delta) = \sum_{\ell\ge 0} \frac{2\Delta^{2\ell+1}}{2\ell+1}$ shows $\lambda/\Delta$ is strictly increasing on $(0,1/2]$ from $2$ to $2\,\ln 3 < 8/3$; thus $\lambda^2 \le \frac{64}{9}\Delta^2 < 15 E_p$ and $\lambda^2 \le 10 C$ (using $2\ln 3 \approx 2.1972$, $(2\ln 3)^2 \approx 4.828 \le 9.65 E_p \le 10 C$). For $E_p$, $2E_p = -\ln(1-\Delta^2) = \sum_{\ell\ge 1}\frac{\Delta^{2\ell}}{\ell}$; at $\Delta \le 1/2$, $\Delta^2 \le 2E_p \le \Delta^2 + \frac{\Delta^4}{2(1-\Delta^2)} \le \Delta^2(1 + \frac{1/4}{2\cdot 3/4}) = \frac{7}{6}\Delta^2$, giving $\frac{1}{2}\Delta^2 \le E_p \le \frac{7}{12}\Delta^2$.
+
+For the $e_j$ bounds in~\eqref{eq:elem1}, let $P_0, P_1$ be the two $j$-fold product distributions of $\Bern(p)$ and $\Bern(1-p)$. Their Bhattacharyya affinity is $A = \sum_x \sqrt{P_0(x)P_1(x)} = (2\sqrt{p(1-p)})^j = e^{-jE_p}$. The Bayes error satisfies $e_j = \frac{1}{2}\sum_x \min(P_0(x), P_1(x)) \le \frac{1}{2}A = \frac{1}{2}e^{-jE_p}$. In the opposite direction, $\TV(P_0,P_1) \le \sqrt{1-A^2}$ by Cauchy--Schwarz, so $e_j = \frac{1-\TV(P_0,P_1)}{2} \ge \frac{1-\sqrt{1-A^2}}{2} = \frac{A^2}{2(1+\sqrt{1-A^2})} \ge \frac{A^2}{4} = \frac{1}{4}e^{-2jE_p}$.
+
+For~\eqref{eq:elem2}, the probability of a reply pattern with difference $u \in \{-j,\dots,j\}$ between ones and zeros under $0$ and $1$ is $p^{(j+u)/2}(1-p)^{(j-u)/2}$ and $p^{(j-u)/2}(1-p)^{(j+u)/2}$; their geometric mean is $[p(1-p)]^{j/2} = 2^{-j} e^{-jE_p}$ and their minimum is $2^{-j} e^{-jE_p} \exp(-\lambda |u|/2)$. Summing over all $2^j$ patterns gives $e_j = \frac{1}{2} e^{-jE_p} \E_{\mathrm{fair}}[\exp(-\lambda|U_j|/2)]$. Applying Jensen's inequality with $\E[|U_j|] \le (\E[U_j^2])^{1/2} = \sqrt{j}$ yields $e_j \ge \frac{1}{2}\exp(-jE_p - \lambda\sqrt{j}/2)$, which captures the exact leading exponent $E_p$ whenever $j\Delta^2 \to \infty$.
+\end{proof}
+
+\section{Core Converse Tools, Exact Endpoint Switches, and Forced Extraction}
+\label{sec:p5-tools}
+
+\subsection{Active Binary Experiment Lemma and Exact Endpoint B}
+\label{subsec:p5-lemma1}
+
+\begin{lemma}[Active Binary Experiment]
+\label{lem:active-bin}
+Fix any pre-call information and a target bit $X \in \F_2$ whose prior minority probability is $m \in [0, 1/2]$. Any adaptive query tree of depth at most $h$ over arbitrary directions $u \in \F_2^k$ (even when all nuisance coordinates of $\theta$ remain unknown) incurs Bayes error at least that of $h$ direct $\mathrm{BSC}(p)$ observations of $X$, and hence at least $2m e_h$. Moreover, if the conditional expected number of calls under at least one value of $X$ is at most $\tau$, the Bayes error is also at least
+\begin{equation}\label{eq:active-kl}
+  \frac{m}{2} e^{-D\tau} \;\ge\; \frac{4m(1-m)}{8} e^{-D\tau}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $m = 0$ both bounds are trivial, so assume $m > 0$. Condition on the entire simulated call history up to any internal node of the adaptive query tree. Conditional on this past transcript and on $X \in \{0,1\}$, the next queried direction $u$ yields a binary reply that equals $1$ with some conditional probabilities $(v_0, v_1)$ under $(X=0, X=1)$. Because every query flips independently with probability $p \in [1/4, 1/2)$ regardless of which direction $u$ or nuisance bits of $\theta$ are involved, each $v_x$ is a convex combination of $p$ and $1-p$, so $(v_0, v_1) \in [p, 1-p]^2$.
+
+Observe that the four extreme corners of $[p,1-p]^2$ are single-bit post-processings of one direct $\mathrm{BSC}(p)$ observation $Z = X \oplus F$ ($F \sim \Bern(p)$):
+\[
+  (p, 1-p) \leftrightarrow Z, \qquad
+  (1-p, p) \leftrightarrow 1 \oplus Z, \qquad
+  (p, p) \leftrightarrow \Bern(p), \qquad
+  (1-p, 1-p) \leftrightarrow \Bern(1-p),
+\]
+where the last two ignore $Z$ and draw fresh independent Bernoulli bits. Expressing $(v_0,v_1)$ as a convex mixture of these four corners allows us to simulate the adaptive node by reading the next direct $\mathrm{BSC}(p)$ bit $Z_t$ and mixing the four kernels with fresh independent randomness. Inducting along the tree (padding terminated branches with unused direct observations) simulates the entire adaptive transcript under both $X=0$ and $X=1$ from $h$ fresh direct observations of $X$. By Blackwell dominance (data processing for Bayes error), the adaptive tree cannot beat the optimal Bayes test on $h$ direct observations, whose equal-prior error is $e_h$; weighting both conditional errors $\alpha, \beta$ by at least $m$ gives $\Pr(\text{err}) \ge m(\alpha+\beta) \ge 2me_h$.
+
+For~\eqref{eq:active-kl}, let $Q_0, Q_1$ be the transcript distributions under $X=0,1$. Along any path, the next conditional action kernels are identical given history, and the conditional binary KL divergence between two distributions in $[p,1-p]$ is maximized at opposite corners $(p,1-p)$, where it equals $D = (1-2p)\ln((1-p)/p)$. Stopping branches contribute zero KL increment. By the KL chain rule, $\KL(Q_{x}\,\|\,Q_{1-x}) \le D\,\E_x[T_{\mathrm{tree}}]$ for each $x \in \{0,1\}$. Choosing $x$ with $\E_x[T_{\mathrm{tree}}] \le \tau$ gives $\KL \le D\tau$. Writing $\alpha,\beta$ for the conditional errors of the decision rule and $A = \sum_t \sqrt{Q_0(t)Q_1(t)}$, Jensen's inequality gives $A \ge e^{-\KL/2}$, while Cauchy--Schwarz yields $\alpha+\beta \ge 1 - \TV(Q_0,Q_1) \ge 1 - \sqrt{1-A^2} \ge \frac{1}{2}A^2 \ge \frac{1}{2}e^{-D\tau}$. Multiplying by $m$ establishes~\eqref{eq:active-kl} (and $4m(1-m) \le 4m$ proves the second inequality). Notice that no passive-row assumption is made: the simulation bounds the error on the target bit $X$, without requiring preservation of nuisance information.
+\end{proof}
+
+\begin{proposition}[Exact Endpoint B]
+\label{prop:exact-B}
+Under zero persistent memory ($W = 0$), the exact minimax risks under public clock and autonomy are
+\begin{equation}\label{eq:exact-B}
+  R_{B,\mathrm{pub}} = \frac{d}{N}\min_{\substack{j_i \in \{0,\dots,q\} \cap \mathbb{Z} \\ \sum_{i=1}^N j_i \le Q}} \sum_{i=1}^N e_{j_i},
+  \qquad
+  R_{B,\mathrm{aut}} = d\,e_{\lfloor r \rfloor},
+\end{equation}
+where $r = \min(q, T/N) = \min(q, Q/N)$.
+\end{proposition}
+
+\begin{proof}
+For the lower bound, place a uniform prior on $\theta \in \F_2^k$. On each root $i$, when $w_i = 0$ (probability $1/M$) the target has zero uncertainty; when $w_i \ne 0$ (probability $d = 1 - 1/M$), $X_i = \langle\theta, w_i\rangle$ has uniform prior ($m = 1/2$) conditional on $(w_i,b_i,Z_i)$ because $W = 0$ carries no cross-root state. For any deterministic schedule (and hence any public mixture over schedules, applying the bound per schedule), let $j_i$ be the longest supported root path at root $i$. Hard budget~\eqref{eq:hard-budget} forces $j_i \le q$ and $\sum_{i=1}^N j_i \le Q$ (since maximizing paths can be concatenated across independent roots). Under autonomy, all roots share one time-homogeneous kernel, so $j_i \equiv j \le \min(q, Q/N) = r$, forcing $j \le \lfloor r \rfloor$. Lemma~\ref{lem:active-bin} gives error $\ge e_{j_i}$ on every $w_i \ne 0$, proving both lower bounds in~\eqref{eq:exact-B}.
+
+For achievability, given $w_i \ne 0$, the controller directly queries $u = w_i$ repeatedly $j_i$ times, takes majority vote using $b_i$ for tie-breaking, and outputs $b_i \oplus Z_i \oplus \text{maj}$. Because every noise bit is independent, the error is exactly $e_{j_i}$ uniformly for every $\theta \in \F_2^k$ whenever $w_i \ne 0$, and $0$ at $w_i = 0$. The public allotment table uses at most $N\lceil\log_2(q+1)\rceil$ installed read-only bits; the autonomous version embeds the constant $\lfloor r \rfloor$. In particular, for $Q < N$ and $q \ge 1$, autonomous B makes zero calls ($R_{B,\mathrm{aut}} = d/2$), whereas public B spends $Q$ single votes and achieves $R_{B,\mathrm{pub}} = d\big(\frac{1}{2} - \frac{Q\Delta}{2N}\big)$.
+\end{proof}
+
+\subsection{Exact Finite Endpoint Switches and the Five-Call Reversal}
+\label{subsec:p5-switch}
+
+Before turning to asymptotics, we characterize the finite regime $1 \le Q \le k+1$ where Endpoint~A and Endpoint~B cross, and exhibit an exact $5$-call reversal governed simultaneously by memory $W$, address adaptivity, and channel noise $p$. Define the normalized correlation $d_j = 1 - 2e_j$, $u_A = 1 - 2R_A/d$, and total correlation sum
+\[
+  H_A = 1 + (M-1)u_A = M(1 - 2R_A).
+\]
+Under Endpoint~A, $u_A$ is the optimal average correlation on a uniform nonzero direction $w \ne 0$, and is independent of $N$ whenever private coins are available: averaging the post-message response probabilities over $i \in \{1,\dots,N\}$ yields a valid single-root randomized post-rule, and conversely any single-root rule can be replicated across all $N$ roots.
+
+For Endpoint~B, the marginal gains of additional odd votes satisfy $d_1 = \Delta$ and, for $j \ge 1$,
+\begin{equation}\label{eq:marginal-pair}
+  d_{2j+1} - d_{2j-1} = \Delta \binom{2j}{j} [p(1-p)]^j,
+\end{equation}
+because an extra pair after $2j-1$ votes changes the majority decision if and only if the first $2j-1$ votes plus one of the two new votes split $j$ to $j$, or equivalently the $2j$ earlier coins tie ($2^{-2j}\binom{2j}{j}[4p(1-p)]^j$) and the deciding $(2j+1)$-st vote breaks the tie with advantage $1-2p = \Delta$. Since consecutive ratios satisfy $\binom{2j+2}{j+1}[p(1-p)]^{j+1} / \bigl(\binom{2j}{j}[p(1-p)]^j\bigr) = \frac{4j+2}{j+1}p(1-p) < 4\cdot\frac{1}{4} = 1$ for $p \in [1/4, 1/2)$, the marginal pair gains strictly decrease in $j$ (and $d_3 - d_1 = 2\Delta p(1-p) < \Delta$). Thus the public integer optimum in~\eqref{eq:exact-B} first assigns one vote to as many roots as possible, then distributes complete pairs as evenly as possible up to the largest odd cap $\le q$. Hence $u_B$ is nonincreasing in $N$ at fixed $Q,q$.
+
+\begin{theorem}[Short-Budget Switch and Five-Call Reversal]
+\label{thm:p5-switch}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Exact budget-to-dimension switch.)} For $1 \le Q \le k$ and any $W \ge 0$, Endpoint~A satisfies
+  \begin{equation}\label{eq:ha-bound}
+    H_A \le (1+\Delta)^Q - \Delta^{\max(1,Q-1)}\!\left(1 - \frac{K}{2^Q}\right)_+,
+  \end{equation}
+  with equality $H_A = (1+\Delta)^Q$ attained \emph{if and only if} $W \ge Q$. When $W \ge Q$, $k > 1$, and $q > 0$, public B ties global A at
+  \begin{equation}\label{eq:switch-nstar}
+    N_* = \frac{Q\Delta(2^k - 1)}{(1+\Delta)^Q - 1},
+  \end{equation}
+  with public B strictly winning for $N < N_*$ and global A strictly winning for $N > N_*$ (e.g.\ $N_* = 12$ at $k=4, Q=2, p=1/4$ for every $q > 0$). Under autonomy, B wins through $N = Q$ and strictly loses for every $N > Q$.
+  \item \emph{(First redundant check $Q = k+1$.)} For $Q = k+1$ ($k \ge 1$),
+  \begin{equation}\label{eq:ha-check}
+    H_A \le H_*^{\mathrm{check}} := \sum_{j=0}^k \binom{k}{j}\Delta^{\min(j,\, k+1-j)},
+  \end{equation}
+  which for $k \ge 2$ is attained \emph{if and only if} $W \ge k+1$ (at $k=1$, $W=1$ suffices and is necessary). For $Q = k+d'$ ($d'\ge 0$) and $W \ge Q$, an optimal policy front-loads all $k$ coordinate directions and adapts only the $d'$ check queries via the exact recursion~\eqref{eq:lgz} below.
+  \item \emph{(Five-call reversal across storage, adaptivity, and noise.)} Set $(k,N,Q,q) = (2,2,5,3)$ and $x = \Delta = 1-2p$. With $H_B = 4(1-2R_{B,\mathrm{pub}}) = 4 - 3(e_1+e_3)$ and
+  \begin{align*}
+    a &= x(1-x^2)(2x-1), & b &= x(1-x)(x^3+3x^2+4x-2), \\
+    c &= x(1-x)(x^3+5x^2+4x-4), & g &= -x(1-x^2),
+  \end{align*}
+  the exact minimax gap $4(H_A - H_B)$ equals $\max(a,b)$ for $W \ge 3$ adaptive A, $\max(g,c)$ for $W \ge 3$ fixed-list A, and $c$ for $W = 2$ adaptive A (allowing private coins on both sides, attained deterministically). At $p = 1/4$ ($x = 1/2$),
+  \[
+    \underbrace{\frac{149}{1024}}_{W=3,\ \text{adaptive A}} \;<\;
+    \underbrace{\frac{156}{1024}}_{\text{public B}} \;<\;
+    \underbrace{\frac{161}{1024}}_{W=2\ \text{or fixed-list }W\ge 3\text{ A}},
+  \]
+  where the optimal fixed list $(1,2,1,2,3)$ matches Dong--Yang's $(2,2,1)$ linear block code~\cite{DongYang2020}. The ranking between $W=3$ adaptive A and public B reverses exactly at $p_* = (1-x_*)/2$, where $x_*^3+3x_*^2+4x_*-2 = 0$, satisfying $0.310601649935 < p_* < 0.310601649936$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1 ($1 \le Q \le k$).} Place a uniform prior on $\theta \in \F_2^k$ and initially track the full query transcript. For any posterior distribution on $\theta$, write its Walsh coefficients $\beta_w = \E[(-1)^{\langle w,\theta\rangle}]$ (with $\beta_0 = 1$) and $\ell_1$ potential $S = \sum_{w\in\F_2^k}|\beta_w|$. By Bayes optimality, the terminal expectation $\E[S]$ upper-bounds $H_A$. If direction $u \in \F_2^k$ is queried next, the two unnormalized child Walsh vectors conditioned on reply $0$ or $1$ are $\frac{1}{2}(\beta_w \pm \Delta\beta_{w\oplus u})$. Conditioning on the reply therefore yields
+\begin{equation}\label{eq:walsh-step}
+  \E[S' \mid \text{past}] = \sum_{w\in\F_2^k} \max\{|\beta_w|,\, \Delta|\beta_{w\oplus u}|\}
+  = (1+\Delta)S - \sum_{w\in\F_2^k} \min\{|\beta_w|,\, \Delta|\beta_{w\oplus u}|\}.
+\end{equation}
+This identity also applies to a dummy query $u = 0$ (where the penalty is $\Delta S$). Any penalty incurred with $n$ remaining calls is multiplied by $(1+\Delta)^n$ in the telescoping sum from $S_0 = 1$.
+
+While the queried directions remain linearly independent, the posterior Walsh coefficients on their span have magnitudes $\Delta^{|J|}$ on subset sums indexed by $J$ (with sign equal to the parity of the corresponding replies) and vanish off the span; hence every new linearly independent query incurs zero overlap penalty and multiplies $S$ by $1+\Delta$. When $W \ge Q$, querying the $Q$ coordinate basis vectors $e_1,\dots,e_Q$ and storing their $Q$ binary replies achieves $S = (1+\Delta)^Q$, and predicting $\langle\theta, w\rangle$ by the parity of the queried bits on $\mathrm{span}(e_1,\dots,e_Q)$ (and breaking ties with $b_i$ outside) equalizes all $2^k$ fixed laws with $H_A = (1+\Delta)^Q$.
+
+Conversely, suppose a policy has $W < Q$ (or makes dependent queries). On any branch where a first linearly dependent query $u$ occurs after $j$ independent calls, $u$ lies in the $j$-dimensional span and already carries $|\beta_u| = \Delta^r$ for some $0 \le r \le j \le Q-1$ (as $j \le Q-1$), so the $w=u$ term in~\eqref{eq:walsh-step} penalizes $\min(|\beta_u|, \Delta\beta_0) = \min(\Delta^r, \Delta) \ge \Delta^{\max(1,Q-1)}$. Let $b_*$ be the probability that a dependent choice occurs. Every fully independent depth-$Q$ response word has probability $2^{-Q}$. Fixing all local/post-table coins in advance, for each message $s \in [K]$ and its associated output table, at most one fully independent reply word can match all $Q$ queried bits with its recorded signs: any two distinct words differ at a first reply bit, where they share the same queried address, so at least one of the two disagrees on that address and loses at least $2\Delta$ in $S$ (since switching sign on one coordinate bit flips $|\beta_u|=\Delta$ from $+\Delta$ to $-\Delta$, or costs $2\Delta$ relative to optimal alignment). Summing over $K$ messages leaves at least $(1 - b_* - K/2^Q)_+$ probability mass losing $2\Delta$, so total loss from $(1+\Delta)^Q$ is at least
+\[
+  b_*\Delta^{\max(1,Q-1)} + 2\Delta\!\left(1 - b_* - \frac{K}{2^Q}\right)_+ \;\ge\; \Delta^{\max(1,Q-1)}\!\left(1 - \frac{K}{2^Q}\right)_+,
+\]
+proving~\eqref{eq:ha-bound} and strict suboptimality whenever $W < Q$. For $k > 1$, $u_A = \frac{(1+\Delta)^Q - 1}{M-1} < \Delta$ follows immediately from $\frac{(1+\Delta)^Q-1}{2^k-1} \le \frac{(1+\Delta)^k-1}{2^k-1} < \Delta$, because $f(\Delta) = (1+\Delta)^k - 1 - (2^k-1)\Delta$ is strictly convex with $f(0) = f(1) = 0$ and therefore $f(\Delta) < 0$ on $(0,1)$ for every $k \ge 2$. Equating $Q\Delta / N_* = u_A$ from Proposition~\ref{prop:exact-B} gives~\eqref{eq:switch-nstar}. Under autonomy, B gets $u_B = d_1 = \Delta > u_A$ for $N \le Q$ and $u_B = 0$ for $N > Q$.
+
+\emph{Part 2 ($Q = k+1$ and $Q = k+d'$).} At $Q = k+1$, a first linear dependence must occur. If it involves $\ell$ of the $j$ preceding independent rows ($0 \le \ell \le j \le k$), its penalty in~\eqref{eq:walsh-step} normalized by $(1+\Delta)^j$ is
+\[
+  D_\ell = (1+\Delta)^{-\ell}\sum_{i=0}^\ell \binom{\ell}{i}\min\{\Delta^i,\, \Delta^{\ell+1-i}\}
+  = (1+\Delta)\, e_{\ell+1}\!\left(\frac{\Delta}{1+\Delta}\right),
+\]
+by Pascal's identity and pairing complementary indices $i$ and $\ell+1-i$. Because $e_{\ell+1}(\cdot)$ is strictly decreasing in odd $\ell+1$ and ties at $e_{2m}=e_{2m-1}$, $D_\ell$ is minimized at $\ell = k$ (and $\ell = k-1$ for odd $k$), giving terminal expectation at least $(1+\Delta)^k(1 - D_k) = H_*^{\mathrm{check}}$. Querying the $k$ coordinates followed by their sum $1^k = (1,\dots,1)$ achieves equality on every fixed law by predicting each weight-$j$ row with the shorter of its direct parity ($j$ bits) or complementary parity through the sum check ($k+1-j$ bits). For $k \ge 2$, equality requires $\ell \ge 2$ on every branch; in $\mathrm{span}$, nonzero Walsh coefficients after the check occupy $> 1/2$ of the positions (cancellation occurs only at $|J \cap I| = (\ell+1)/2$, which is empty for even $\ell$ and has fraction $\binom{\ell}{(\ell+1)/2}/2^\ell < 1/2$ for odd $\ell \ge 3$), so any subsequent dependent call incurs a second penalty, and every measured bit retains nonzero posterior bias of its recorded sign, forcing $2^{k+1}$ distinct messages ($W \ge k+1$).
+
+For $Q = k+d'$ with $d' \ge 0$ and $W \ge Q$, applying a dynamic linear change of basis along any adaptive tree turns the first $r \le k$ linearly independent queries into the coordinate basis $e_1,\dots,e_r$; once $d'$ dependent calls occur, replacing any remaining $k-r$ independent slots by unused coordinates multiplies $S$ by the maximal factor $(1+\Delta)^{k-r}$. Thus an optimal full-transcript tree front-loads all $k$ coordinates with replies $y \in \F_2^k$. Because $\theta \oplus y$ has $k$ independent $\Bern(p)$ bits under the uniform prior regardless of $y$, the optimal check tree uses only the corrected check replies $z_j = \langle v_j, \theta \oplus y\rangle \oplus F_j$; restoring $y$ at the end turns this into a fixed-law equalizer requiring $k+d'$ persistent bits. Collecting the check rows in $G \in \F_2^{d'\times k}$ and corrected check bits in $z \in \F_2^{d'}$ gives the exact terminal score
+\begin{equation}\label{eq:lgz}
+  L(G,z) = \sum_{w\in\F_2^k}\left|\sum_{a\in\F_2^{d'}} (-1)^{\langle a,z\rangle} \Delta^{|a| + |w \oplus G^\mathsf{T} a|}\right|,
+\end{equation}
+and taking the unweighted half-sum over $z \in \{0,1\}$ at internal check nodes computes $H_A$ in time polynomial in $k$ for every fixed $d'$.
+
+\emph{Part 3 (Five-call reversal at $(2,2,5,3)$).} Set $v = 2x \in [0,1]$ and represent polynomials in the nonnegative Bernstein-like basis $\{v^i(1-v)^{5-i}\}_{i=0}^5$ (without binomial coefficients). Along any depth-$5$ transcript with $r_t$ agreements with law $t \in \{0,1,2,3\}$, the likelihood numerator is $(2+v)^{r_t}(2-v)^{5-r_t}/4^5$, and each output table $m \in [8]$ (ordered over nonzero rows $1,2,3$) receives signed multiplier $s_m(t) = 1 + \sum_{w=1}^3 (-1)^{m_{w-1} + \langle w,t\rangle}$. Pruning coordinatewise-dominated vectors at every node of the exact depth-$5$ game tree over all $8$ tables (adaptive $W\ge 3$), all $56$ depth-$5$ multisets (fixed list), and all $\binom{8}{4}=70$ four-element menus ($W=2$) yields the exact nondominated polynomial sets $4(H-H_B)$:
+\begin{align*}
+  &\{a + i(b-a)/4 : 0 \le i \le 4\}\ \text{($W\ge 3$ adaptive)}, \\
+  &\{g,\; c - i(b-a)/4 : 0 \le i \le 3\}\ \text{($W\ge 3$ fixed list)}, \qquad
+  \{c\}\ \text{($W=2$)}.
+\end{align*}
+Explicit attaining deterministic rules are: (i) for $W \ge 3$ adaptive, query basis $(1,2)$ giving $y$ and run the corrected depth-$3$ binary decision tree $(1,(2,J,(2,0,6)),(1,(3,0,4),(3,1,5)))$ with $J=(3,0,4)$ (attaining $a$) or $J=(0,0,0)$ (attaining $b$), XORing $w\cdot y$ into the $3$-bit leaf before exit; (ii) for $g$, query $(1,1,1,2,3)$ with uniform-prior MAP per row; (iii) for $c$, query fixed list $(1,2,1,2,3)$ (equivalent to Dong--Yang's $(2,2,1)$ code) and store the lexicographically first $2$-bit MAP residual law (tables $\{0,3,5,6\}$). Evaluating $4H_B = 16 - 12(e_1+e_3)$ at $x=1/2$ ($p=1/4$) gives $R_{B,\mathrm{pub}} = 156/1024$, while $b(1/2) = 7/32$ gives $149/1024$ and $c(1/2) = -5/32$ gives $161/1024$. Solving $b(x_*)=0$ on $(0,1/2)$ locates $p_* \in (0.310601649935, 0.310601649936)$.
+\end{proof}
+
+\subsection{Information at the State Boundary and Forced Global Law Extraction}
+\label{subsec:p5-extractor}
+
+Let $\mu$ be the posterior distribution on $\theta \in \F_2^k$ conditioned on the incoming persistent state $S_i$ (and any supplied public context) under the uniform prior on $\theta$, with Walsh coefficients $\beta_w = \sum_t \mu(t)(-1)^{\langle t,w\rangle}$ and minority probabilities $m_w = (1 - |\beta_w|)/2$. Freshness of $w_i \sim \Unif(\F_2^k)$ implies, by character orthogonality and $1-|b| \ge (1-b^2)/2$,
+\begin{equation}\label{eq:walsh-ortho}
+  \E_w[\beta_w^2] = \sum_{t\in\F_2^k} \mu(t)^2 \le \max_t \mu(t), \qquad
+  \frac{1-\max_t\mu(t)}{4} \le \E_w[m_w] \le \frac{1-\max_t\mu(t)}{2}.
+\end{equation}
+For any $K$-valued message $S$, $\E[\max_t \mu(t)] = \sum_{s\in [K]} \max_t \Pr(S=s\mid t)/M \le K/M$. On the other hand, after $n$ paid calls (with $n_i = T$ warm and $n_i = \min(T,(i-1)q)$ cold), let $G_k(n,p)$ be the BSC sphere-packing success bound: the sum of the $2^{n-k}$ largest probabilities $p^j(1-p)^{n-j}$ over $\{0,1\}^n$ (filling Hamming shells $\binom{n}{j}$ in increasing $j$, with a fractional last string if $n<k$). Because any adaptive padded reply string is a bijective causal transform of the noise string given $\theta$, the uniform-prior probability of correctly guessing $\theta$ from $n$ calls (even with stopping and compression) is at most $G_k(n,p)$. Setting $\eta_i = 1 - \min\{1, K/M, G_k(n_i,p)\}$ and $\eta = \frac{1}{N}\sum_{i=1}^N \eta_i$, we obtain a universal finite lower bound on every policy.
+
+\begin{proposition}[Universal Finite Cut]
+\label{prop:univ-cut}
+Writing $\bar{s} = 1 - \eta$, every policy (warm or cold, public or autonomous, randomized or deterministic) satisfies
+\begin{equation}\label{eq:univ-cut}
+  R \;\ge\; \max\!\left\{d e_T,\;\; \frac{\eta e_h}{2},\;\; \frac{\eta}{8}\exp\!\left(-\frac{DT}{N\eta}\right),\;\; \frac{\eta}{4} - \frac{T}{2N},\;\; \frac{1-\sqrt{\bar{s}}}{2} - \sqrt{\frac{(\ln 2)CT}{2N}}\right\},
+\end{equation}
+with the exponential term taken as $0$ when $\eta = 0$.
+\end{proposition}
+
+\begin{proof}
+The first term grants all $T$ calls to a single independently revealed root and applies Lemma~\ref{lem:active-bin}. Averaging $2m_w e_h$ via~\eqref{eq:walsh-ortho} gives $\ge \frac{\eta e_h}{2}$ (and truncating each root after $j < h$ calls similarly gives $\frac{\eta e_j}{2} - \frac{T}{2N(j+1)}$; taking $j=0$ gives $\frac{\eta}{4} - \frac{T}{2N}$). For the exponential term, apply~\eqref{eq:active-kl} with weights $v = 1 - \beta_w^2$: their expectation over roots, states, and directions is $\ge 1 - \E[\max_t \mu(t)] \ge \eta$, while the $v$-weighted call sum divided by $N$ is $\le T/N$ since $v \le 1$; Jensen's inequality and monotonicity of $s \mapsto s e^{-a/s}$ yield $\frac{\eta}{8}\exp(-DT/(N\eta))$. Finally, by Pinsker's inequality and the binary output entropy bound ($\le C$ bits per call conditional on action history), the mean total variation shift of the bit posterior is at most $\sqrt{\frac{(\ln 2)CT}{2N}}$, while Cauchy--Schwarz in~\eqref{eq:walsh-ortho} bounds the pre-call error below by $\frac{1-\sqrt{\bar{s}}}{2}$.
+\end{proof}
+
+We now prove the forced global acquisition theorem, settling the first branch of R200's dichotomy.
+
+\begin{theorem}[Forced Global Law Extractor; eq.~(8)]
+\label{thm:extractor}
+Let $\pi$ be any policy (warm or cold, public or autonomous). Given an incoming state $S$ (and public index $i$ if in the public-clock regime), let $l_t(S,i)$ be the expected root error of the installed kernel under hypothetical law $t \in \F_2^k$ (with fresh local coins), and define the mathematical extractor
+\[
+  \widehat{t}(S,i) = \arg\min_{t\in\F_2^k} l_t(S,i)
+\]
+(breaking ties canonically; under autonomy $\widehat{t}(S)$ is independent of $i$). Draw $I \sim \Unif(\{1,\dots,N\})$ independently of the process and set $\delta_t = \Pr_t\{\widehat{t}(S_I,I) \ne t\}$. Then for every fixed law $t \in \F_2^k$,
+\begin{equation}\label{eq:eq8}
+  R_t \;\ge\; \max\!\left\{\frac{\delta_t e_h}{2},\;\;\; \frac{\delta_t}{8}\exp\!\left(-\frac{2DT}{N\delta_t}\right)\right\},
+\end{equation}
+and additionally $\delta_t \le 4R_t + 2T/N$. Consequently:
+\begin{enumerate}
+  \item Whenever $R = o(e_h)$, $\max_{t\in\F_2^k} \Pr_t\{\widehat{t}(S_I,I) \ne t\} \to 0$.
+  \item Whenever $R \to 0$ with bounded average information $\Delta^2 T/N = O(1)$, $\max_{t\in\F_2^k} \Pr_t\{\widehat{t}(S_I,I) \ne t\} \to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix any incoming state $(S,i)$ for which $\widehat{t} = \widehat{t}(S,i) \ne t$, and let $\tau_t(S,i)$ be the expected number of calls made at $(S,i)$ under law $t$. Since $\widehat{t} \ne t$, the distinct laws $t$ and $\widehat{t}$ disagree on exactly half of the $2^k$ directions $w \in \F_2^k$. On every disagreeing direction $w$, the two-point case of Lemma~\ref{lem:active-bin} (with equal prior weight $m = 1/2$ between $t$ and $\widehat{t}$) implies that the sum of errors under $t$ and $\widehat{t}$ is at least $2 e_h$ (and, via the one-sided KL divergence proof of~\eqref{eq:active-kl}, at least $\frac{1}{2}\exp(-D\,\E_t[T_i \mid w, S, i])$).
+
+Because $\widehat{t}$ minimizes $l_{t'}(S,i)$, we have $l_{\widehat{t}}(S,i) \le l_t(S,i)$, so at $(S,i)$ with $\widehat{t} \ne t$:
+\[
+  l_t(S,i) \;\ge\; \frac{l_t(S,i) + l_{\widehat{t}}(S,i)}{2} \;\ge\; \frac{e_h}{2},
+\]
+averaging the $2^{k-1}$ disagreeing directions ($1/2$ of all $w$). Moreover, the average of $\E_t[T_i \mid w, S, i]$ over the disagreeing half of $w$ is at most $2\tau_t(S,i)$, so Jensen's inequality on $\frac{1}{4}\exp(-D\,\E_t[T_i \mid w,S,i])$ averaged over the $1/2$ disagreeing fraction yields
+\[
+  l_t(S,i) \;\ge\; \frac{1}{8}\exp(-2D\tau_t(S,i)).
+\]
+Now average over $I \sim \Unif(\{1,\dots,N\})$ and the trajectory under law $t$. Because $\E_t[\tau_t(S_I,I) \mid \widehat{t}(S_I,I) \ne t] \le \frac{T}{N\delta_t}$, applying Jensen's inequality over the event $\{\widehat{t}(S_I,I) \ne t\}$ of probability $\delta_t$ yields~\eqref{eq:eq8}. Replacing the current-root branch by a fair coin guess (the $h=0$ version) increases risk by at most $T/N$ (or $T/(2N)$ per disagreeing direction, giving $\delta_t/4 \le R_t + T/(2N)$), which gives $\delta_t \le 4R_t + 2T/N$. Finally, notice that in the all-depth two-law discrete setting of `NoisyAmortizationCore.lean`, this pairwise distinguishability floor is formalized without division as the exact integer inequality
+\[
+  4\sum_{w\in\F_2^k} L(w) \;\ge\; 2^k J_h(1,1),
+\]
+where $L(w)$ is the integer-scaled two-law loss sum and $J_h(1,1)$ is the integer majority-vote sum. Note that~\eqref{eq:eq8} certifies recovery from a typical incoming state $S_I$, uniformly in $t$, without requiring recovery at $i=1$ or along every individual trajectory.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88]
+% Panel (a): 5-call reversal and Endpoint Switch
+\begin{scope}[xshift=0cm,yshift=0cm]
+  \draw[fill=lvbg,draw=lvrule] (-0.3,-0.8) rectangle (6.3,3.5);
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0.3,0.6) -- (5.9,0.6) node[right,font=\scriptsize] {$p$};
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0.3,0.6) -- (0.3,3.2) node[above,font=\scriptsize] {Risk $R^*$};
+  \draw[dashed,lvslate] (1.3,0.6) -- (1.3,3.0);
+  \node[below,font=\scriptsize,lvslate] at (1.3,0.56) {$0.25$};
+  \draw[dashed,lvamber] (3.55,0.6) -- (3.55,3.0);
+  \node[below,font=\scriptsize,lvamber] at (3.55,0.56) {$p_* \approx 0.3106$};
+  \node[below,font=\scriptsize,lvslate] at (5.4,0.56) {$0.50$};
+  % Curves (schematic monotone trajectories with exact crossing)
+  \draw[very thick,lvteal] (1.3,1.05) .. controls (2.4,1.45) and (3.1,1.92) .. (3.55,2.18) .. controls (4.2,2.52) and (4.9,2.80) .. (5.4,2.96);
+  \draw[very thick,lvnavy] (1.3,1.38) .. controls (2.4,1.72) and (3.1,1.98) .. (3.55,2.18) .. controls (4.2,2.38) and (4.9,2.56) .. (5.4,2.68);
+  \draw[thick,lvamber,densely dashed] (1.3,1.72) .. controls (2.4,2.06) and (3.5,2.44) .. (5.4,2.92);
+  \fill[lvamber] (3.55,2.18) circle (2.2pt);
+  \node[right,font=\scriptsize,lvteal,fill=lvbg,inner sep=1pt] at (1.45,0.92) {$W{=}3$ adapt.\ A ($149/1024$)};
+  \node[right,font=\scriptsize,lvnavy,fill=lvbg,inner sep=1pt] at (3.65,1.88) {Pub.\ B ($156/1024$)};
+  \node[right,font=\scriptsize,lvamber,fill=lvbg,inner sep=1pt] at (0.50,2.92) {$W{=}2$ / fixed ($161/1024$)};
+  \node[font=\footnotesize\bfseries,lvnavy] at (3.0,-0.45) {(a) Five-call reversal at $(2,2,5,3)$};
+\end{scope}
+
+% Panel (b): Blackwell simulation & Forced Extractor pipeline
+\begin{scope}[xshift=6.8cm,yshift=0cm]
+  \draw[fill=lvbg,draw=lvrule] (-0.2,-0.8) rectangle (8.2,3.5);
+  \node[draw=lvnavy,fill=white,rounded corners=2pt,font=\scriptsize,align=center,minimum width=1.7cm,minimum height=0.85cm] (state) at (1.0,2.65) {Incoming\\$S_I \in [2^W]$};
+  \node[draw=lvteal,fill=white,rounded corners=2pt,font=\scriptsize,align=center,minimum width=2.2cm,minimum height=0.85cm] (tree) at (4.0,2.65) {Adaptive tree\\$(v_0,v_1)\in[p,1-p]^2$};
+  \node[draw=lvamber,fill=lvsoftamber,rounded corners=2pt,font=\scriptsize,align=center,minimum width=1.6cm,minimum height=0.85cm] (ext) at (7.0,2.65) {Extractor\\$\widehat{t}(S_I)$};
+  \draw[-{Stealth[length=1.8mm]},thick,lvnavy] (state) -- (tree);
+  \draw[-{Stealth[length=1.8mm]},thick,lvnavy] (tree) -- (ext);
+  \node[draw=lvslate,fill=white,rounded corners=2pt,font=\scriptsize,align=center,inner sep=5pt] (bot) at (4.0,1.02) {Blackwell corner-mixing $\Rightarrow l_t \ge \max\{e_h/2,\frac{1}{8}e^{-2D\tau_t}\}$\\[2pt]
+  Forced~\eqref{eq:eq8}: $R_t \ge \max\{\delta_t e_h/2,\; \frac{\delta_t}{8}e^{-2DT/(N\delta_t)}\}$};
+  \draw[-{Stealth[length=1.8mm]},thick,lvteal] (tree) -- (bot);
+  \node[font=\footnotesize\bfseries,lvnavy] at (4.0,-0.45) {(b) Active binary simulation \& eq.~(8) extractor};
+\end{scope}
+\end{tikzpicture}
+\caption{Core converse mechanisms of Section~\ref{sec:p5-tools}: (a) exact reversal at $(k,N,Q,q)=(2,2,5,3)$ between $W=3$ adaptive A ($149/1024$ at $p=1/4$), public B ($156/1024$), and $W=2$ / fixed-list $W=3$ A ($161/1024$), crossing at $p_* \approx 0.31060165$; (b) Blackwell corner-mixing dominance in Lemma~\ref{lem:active-bin} and the forced global law extractor of Theorem~\ref{thm:extractor}.}\label{fig:p5-tools}
+\end{figure}
+
+\section{Warm and Cold Global Acquisition, Capacity Transitions, Quadratic Memory, and Zero-Rate Feedback}
+\label{sec:p5-global}
+
+We now develop the global acquisition phase diagram (Chapters~3--5 of the source monograph), covering warm operation ($W \ge k$), normal- and moderate-deviation reserve pricing, the sharp quadratic-memory boundary at $q=1,2$, high-rate multiplicative risk matching, Burnashev's zero-rate feedback exponent, cold charged-counter prefix trees, and near-capacity call sharing.
+
+\subsection{Warm Uniform Scale, Global Codes, and Moderate-Deviation Dispersion}
+\label{subsec:p5-warm-scale}
+
+\begin{theorem}[Warm Uniform Scale and Dispersion; Theorems~1(a), 1(a)-disp.]
+\label{thm:warm-scale}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Uniform scale in $p$.)} In the warm game with $W \ge k$, under either clock (public or autonomous) and already deterministically,
+  \begin{equation}\label{eq:warm-scale}
+    \cL(R^*) = \Theta(1 + \max\{x, g\})
+  \end{equation}
+  uniformly over $p \in [1/4, 1/2)$. Global~A alone satisfies $\cL(R_A) = \Theta(1 + g)$, while Endpoint~B satisfies $\cL(R_B) = \Theta(1 + x)$ by~\eqref{eq:exact-B}, Lemma~\ref{lem:elem}, and Jensen's inequality. The lower bound on \emph{risk} in the proof of~\eqref{eq:warm-scale} holds verbatim in the cold game using the cold value of $T$.
+  \item \emph{(Moderate-deviation dispersion.)} Suppose $s := L - k > 0$, $s/L \to 0$, $g = s^2/L \to \infty$, and $V := p(1-p)(\lambda/\ln 2)^2$. For Endpoint~A with $W \ge k$, and for the full warm game with $W \ge k$ and $x = o(g)$ (or cold with the split buffer~\eqref{eq:split-buf} when $H/g \to \infty$), uniformly in $p \in [1/4, 1/2)$,
+  \begin{equation}\label{eq:dispersion}
+    \cL(R^*) = (1 + o(1)) \frac{s^2}{2TV}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Global code achievability.} For $n$ calls ($L_n = nC \ge k$), sample a random $n\times k$ binary matrix with i.i.d.\ fair entries and decode by minimum Hamming distance (breaking ties canonically). For a noise string $F^n$, set $J = n + \log_2 P(F^n)$, so $\E[J] = L_n$ and each increment has range $\lambda/\ln 2 \le 4\Delta$ (by Lemma~\ref{lem:elem}). Conditional on $F^n$, every nonzero law difference $\theta' \oplus \theta$ maps to an independent uniform string; the probability it ties or beats $\theta$ is at most $2^{-J}$ by counting strings of probability $\ge P(F^n)$. Splitting at threshold $J = (L_n+k)/2$, applying a union bound over $2^k - 1$ competitors above it and Hoeffding's inequality below it (using $n(4\Delta)^2 \le 32 L_n$), yields an expected block error bounded by
+\begin{equation}\label{eq:global-uk}
+  U_k(n) := \min\!\left\{1,\; \exp\!\left(-\frac{(L_n-k)^2}{64 L_n}\right) + 2^{-(L_n-k)/2}\right\}
+\end{equation}
+(and $U_k(n) = 1$ if $L_n < k$). Because the event that \emph{some} competitor ties or beats truth depends only on the difference code and noise, choosing the lexicographically first matrix minimizing this simultaneous probability gives a fixed $nk$-bit matrix guaranteeing block error $\le U_k(n)$ uniformly for every $\theta \in \F_2^k$. An erroneous fixed law estimate misses half of fresh uniform directions $w_i$, so $R_A \le U_k(Q)/2 \le \frac{1}{2}e^{-g/64}$ when $L_Q \ge k$. Combining with Endpoint~B and the no-information fallback gives the upper bound in~\eqref{eq:warm-scale}.
+
+\emph{Converse across the capacity window.} Let $G_k(n,p)$ be the sphere-packing bound from Section~\ref{subsec:p5-extractor}. For any $a > 0$, every word with $J < k - a$ has probability $< 2^{k-a-n}$ and at most $2^{n-k}$ words are summed, giving
+\begin{equation}\label{eq:gk-tail}
+  G_k(n,p) \le \Pr\{J \ge k - a\} + 2^{-a}.
+\end{equation}
+To handle policies that adaptively reserve production calls \emph{only when the pre-session fails}, we evaluate the exact same controller kernels at a noisier channel crossover $p' \in [p, 1/2]$ chosen so that
+\[
+  L' := T C(p') = \min\{L,\; (k - 8\sqrt{k})_+\}.
+\]
+At $T = 0$ the bound is trivial; if $L' = 0$ take $p' = 1/2$, giving $G_k(T, 1/2) = 1/M \le 1/2$. Otherwise $k > 64$ and~\eqref{eq:gk-tail} at $a = 2$ yields $G_k(T, p') \le 1/4 + e^{-49/16} < 1/2$ by Hoeffding ($k - 2 - L' \ge 7\sqrt{k}$ and sum of squared ranges $\le 32 L'$). Hence $\eta \ge 1/2$ under $p'$, and the cap and mean-spend terms of Proposition~\ref{prop:univ-cut} with $A = \Delta^2 r$ yield uniform-prior error $\ge \frac{1}{16}e^{-(16/3)A}$ under $p'$ (setting $A=0$ for Endpoint~A). Applying Cauchy--Schwarz to the likelihood ratio of the entire $T$-bit padded noise tape between $p$ and $p'$ gives
+\[
+  \Pr_p(\text{err}) \;\ge\; \Pr_{p'}(\text{err})^2 \left(1 + \frac{(p'-p)^2}{p(1-p)}\right)^{-T}.
+\]
+From the power series for $C$, $\Delta'/\Delta \ge \sqrt{L'/L}$, whence $T(\Delta - \Delta')^2 \le 2(\sqrt{L} - \sqrt{L'})^2 \le 2(\sqrt{g}+8)^2$, yielding the explicit uniform lower bound
+\begin{equation}\label{eq:warm-converse}
+  R \;\ge\; \frac{1}{256}\exp\!\left(-\frac{32}{3}A - \frac{8}{3}(\sqrt{g}+8)^2\right),
+\end{equation}
+which completes the proof of~\eqref{eq:warm-scale}. For~\eqref{eq:dispersion}, replacing $k$ by $k + a$ with $a = \sqrt{gs}$ in~\eqref{eq:global-uk} and using the Chernoff binomial tail at $p + b$, $b = (s-a)/(T\lambda/\ln 2)$, gives exponent $(1+o(1))s^2/(2TV)$; in the converse, choosing $p'$ as above satisfies $p'-p = (1+o(1))s/(T\lambda/\ln 2)$, with $T\,\KL(\Bern(p')\|\Bern(p)) = (1+o(1))s^2/(2TV)$ and variance $O(g)$, so Hoeffding transfers half the error mass from $p'$ to $p$ up to $o(g)$.
+\end{proof}
+
+\subsection{Normal-Window Transitions, Erasures, and Exact \texorpdfstring{$k$}{k}-Bit Pricing}
+\label{subsec:p5-erasure}
+
+Write $J_n = n + \log_2 P(F^n)$ and $t_n(a) = \Pr\{J_n \le k - a\}$ ($a > 0$). Conditioning on the past-padded event $\{J_{n_i} \le k - a\}$ (which uses only independent fictitious flips for padding, never current replies), any pre-root decoder succeeds with probability $\le 2^{-a}/t_{n_i}(a)$ there; Cauchy--Schwarz in~\eqref{eq:walsh-ortho} and Lemma~\ref{lem:active-bin} yield the finite conditional cut
+\begin{equation}\label{eq:cond-cut}
+  R \;\ge\; \frac{e_h}{N}\sum_{i=1}^N \big(t_{n_i}(a) - \sqrt{2^{-a}t_{n_i}(a)}\big)_+,
+\end{equation}
+with $e_h$ replaced by $1/2$ for Endpoint~A. Let $F_* = \Phi((k-L)/\sqrt{TV})$ when $L\to\infty$ and $(k-L)/\sqrt{TV}$ stays bounded. When $W \ge k+1$ and $Nz(1+z) = o(L)$ (warm), an \emph{erasure linear decoder} with $n = T - Nq$ pre-calls saves a law estimate only if its score $J_n \ge k + a$ is unique and emits a single fallback label otherwise (invoking $q$ direct votes per root). Choosing $1+z \ll a \ll \sqrt{L}$ gives
+\begin{equation}\label{eq:erasure-win}
+  R \;\le\; d e_q \Pr(J_n < k+a) + 2^{-a}, \qquad R^* = e_q(F_* + o(1)),
+\end{equation}
+strictly beating both pure Endpoint~A ($F_*/2$) and Endpoint~B ($d e_q$) whenever $F_* \in (0, 2e_q)$. By contrast, at $W = k$, cold with $x=o(1)$ gives $R^* = \frac{1}{2}[\ell + (1-\ell)F_*] + o(1)$ ($\ell = T/(Nh)$). In the moderate-deviation window with $W \ge k+1$ and $Nz(g+z) = o(s^2)$ (via the two-block path-selective reserve~\eqref{eq:two-block} below), the exponents add:
+\begin{equation}\label{eq:add-mod}
+  \cL(R^*) = \ln(1/e_q) + (1+o(1))\frac{s^2}{2TV}.
+\end{equation}
+
+When $W = k$ (exact law capacity, $K = M$), there is no free erasure label. Writing $e = e_h$ and letting $(\alpha,\beta)$ be the Type~I/II errors of a binary test on $h$ direct votes against a candidate owner, define the test trade-off curve, fixed point $r_c(t)$, and threshold envelope $\Psi_c(t)$ ($c \ge 1, t \in [0,1]$):
+\begin{equation}\label{eq:psi-c}
+  G(a) = \min_{\alpha \le a} \frac{\alpha+\beta}{2}, \qquad
+  r_c(t) = t G(c\,r_c(t)), \qquad
+  \Psi_c(t) = \max\!\left\{te,\; \min\!\left(\frac{e}{2c},\, r_c(t)\right)\right\}.
+\end{equation}
+At $W = k$, setting $c = 1$ (autonomous) and $c = N$ (public clock), whenever $cR < e/2$ every label must own a distinct law with one-root error $\le cR$; conditioning on the hard past event $t = t_T(a)$ and applying Lemma~\ref{lem:active-bin} to the owner-vs.-conditional-law mixture establishes the finite converse
+\begin{equation}\label{eq:psi-conv}
+  R \;\ge\; \Psi_c(t) - \frac{1}{2}\sqrt{2^{-a}t}.
+\end{equation}
+
+\begin{theorem}[Exact $k$-Bit Normal and Moderate Windows; §3]
+\label{thm:k-bits}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Normal window at $W=k$.)} Under $L\to\infty$, $(k-L)/\sqrt{TV}=O(1)$, $Nz(1+z)=o(L)$:
+  \begin{align*}
+    R^*_{\mathrm{aut}} &= \Psi_1(F_*) + o(e), &
+    \Psi_N(F_*) - o(e) \le R^*_{\mathrm{pub}} &\le \Psi_1(F_*) + o(e),
+  \end{align*}
+  with $R^*_{\mathrm{pub}} = \Psi_N(F_*) + o(e)$ whenever $N\to\infty$, $z\to 0$, or $z\to\infty$. For bounded $N,z$, $R^*_{\mathrm{pub}} = I(F_*) + o(1)$, where $I(t) = \inf_{j\ge 1} I_j(t)$ is the value of an explicit $j$-dimensional limit game with one extra fair source $\perp$, attained at a finite dimension cutoff $j_*$ independent of $p,t$. At $N=2, q=1$, $I(t) = I_2(t)$ is solved in closed form ($I(1/4) = 55/608$ at $p=1/4$, with flat plateaus $1/16$ on $[32/211, 8/49]$ and $1/8$ on $[16/43, 1/2]$); yet at $N=2, q=1, p=1/4, t=1/40$, $I(t) = 1/82 > 1/84 = \Psi_2(t)$ because moving $\perp$ across owners incurs transition cost.
+  \item \emph{(Moderate window at $W=k$.)} With $J_0' = s^2/(2TV)$, $t = e^{-J_0'}$, $u_c = (J_0'-\ln c)_+$, and $A_c = \ln(1/r_c(t)) = J_0' + B_c$, $\cL(R^*_{\mathrm{aut}}) = A_1 + o(g)$ and $A_1 - o(g) \le \cL(R^*_{\mathrm{pub}}) \le A_N + o(g)$ (with $B_c = q\,\KL(\Bern(\frac{1}{2}+\frac{\min(u_c,qD)}{2q\lambda}) \| \Bern(1-p))+o(g)$ for $z=O(g)$ and $B_c = \ln(1/e)-u_c/2+o(g)$ for $z\gg g$). In the remaining public-clock regime ($\frac{\ln N}{m}\to a\in(0,1)$, $\frac{qD}{m}\to d\in(1-a,\infty)$, $m=J_0'$), counting displaced-owner return traffic yields the exact variational exponent
+  \[
+    \lim \frac{\cL(R^*_{\mathrm{pub}})}{m} = a + v_*, \qquad
+    v_* = \max\big(\{v_b\} \cup \{v \in [v_b,v_0] : a \le P(a)-U(v)+P(P(a)-U(v))-v\}\big),
+  \]
+  matching single-owner $1$, public $a+v_*$, and free-reassignment $a+v_0$ ($1 < 1.009903 < 1.029179$ at $p=1/4, a=0.9, d=0.27$).
+  \item \emph{(Path-selective two-block reserve.)} Splitting off $b = \max(0,\lfloor Nz-a\rfloor)$ coordinates when $D_0 = Nq \le T$ and encoding the remaining $k-b$ coordinates in $n=T-D_0$ calls (spending $D_0$ in pretraining on the $b$ suffix bits only upon acceptance, otherwise falling back to production votes) gives for $W \ge k+1$:
+  \begin{equation}\label{eq:two-block}
+    R \;\le\; d e_q \Pr(J_n < k-b+a) + 2^{-a} + \frac{1}{2}U_b(D_0),
+  \end{equation}
+  relaxing the reserve conditions to $Nz(1+z)=o(L)$ (normal) and $Nz(g+z)=o(s^2)$ (moderate).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Normal Stopping Problem and Quadratic Memory Thresholds (\texorpdfstring{$q=1,2$}{q=1,2})}
+\label{subsec:p5-quadratic}
+
+When $q = O(1)$ and $N \asymp k/C$ (so $L = k + c\sqrt{TV} + o(\sqrt{L})$ and $T/N \to \nu \in (0,\infty)$), the optimal policy must decide dynamically when to stop spending calls on global law learning and pivot to direct per-root production votes. At subquadratic memory $W = o(k^2)$ (with cold $W/(k\ln^2(ek))\to\infty$, or $W=k$ with public-clock batch rotation), Theorem~1(b)--(c) characterizes $1 - 2R^*$ by a continuous Gaussian stopping problem $\cV(A, B; c)$ with immediate reward $A(t) = \Delta\min(1,(1-t)/\nu)$ (warm) or $\Delta(1-t)/\nu$ (cold) and terminal reward $B = 1$ (warm) or $B = 1/\nu$ (cold, $\nu \ge 1$).
+
+At $q = 1$ and large memory $W = \Omega(kT)$, the learner can additionally \emph{store the actual fresh directions $w_i$ and replies} on early roots while answering them directly (earning $\Delta$ immediately!), and decode the remaining law bits at the end.
+
+\begin{theorem}[Sharp Quadratic Coefficient at $q=1$ and Intermediate Widths; Theorems~1(d)--(f)]
+\label{thm:quad-q1}
+Let $L = k + c\sqrt{TV} + o(\sqrt{L})$, $q=1$, $p\in[1/4,1/2)$ fixed, and $T/N \to \nu \in (0,\infty)$. Let $P = \Phi(-c)$, $t_0 = (1-\nu)_+$, and define $K_0(y) = (1+y^2)\Phi(-y)-y\varphi(y)$, the unique contact point $b < \Phi^{-1}(\Delta)$ solving $\varphi(b)K_0(b) = -(\Delta-\Phi(b))K_0'(b)$, and
+\[
+  v(y) = \begin{cases}
+    \Delta - \Phi(y), & y \le b,\\
+    K_0(y)(\Delta-\Phi(b))/K_0(b), & y > b.
+  \end{cases}
+\]
+\begin{enumerate}
+  \item \emph{(Unrestricted $q=1$ limit and heat-equation potential.)} The unrestricted limiting correlation $U = \lim (1-2R^*)$ equals $\frac{\Delta}{\nu} + (1-\frac{1}{\nu})P$ in the cold case ($\nu \ge 1$), and $P + \frac{1-t_0}{\nu}\E[v((\sqrt{t_0}Z-c)/\sqrt{1-t_0})]$ ($Z\sim\mathcal{N}(0,1)$) in the warm case. Here $V(t,x)=(1-t)v((x-c)/\sqrt{1-t})$ satisfies $(\partial_t + \frac{1}{2}\partial_{xx})V \le 0$ (equality in the continuation region $y > b$) and dominates every finite-grid stopping rule.
+  \item \emph{(Necessary and sufficient quadratic width; Theorem~1(e).)} Whenever there is a strict gain over the subquadratic stopping value $V_0$ (i.e.\ $\nu > 1$ cold, or outside $\{\nu=1, -c\le b\}$ warm),
+  \[
+    1 - 2R^* = U + o(1) \quad\Longleftrightarrow\quad \liminf \frac{W}{kT} \ge \min(1,\nu)^2,
+  \]
+  under either clock (necessity holds even under an independent public choice of program). At $p=1/4, q=1, T\approx k/C, N=2T$ ($\nu=2, c=0$), the certified limiting risk intervals are:
+  \begin{center}\small
+  \begin{tabular}{lcc}
+  \toprule
+  \textbf{Memory regime} & \textbf{Cold limiting $R^*$} & \textbf{Warm limiting $R^*$} \\
+  \midrule
+  $W = o(k^2)$ (normal stopping $V_0$) & $[0.35632,\, 0.35985]$ & $[0.23815,\, 0.24168]$ \\
+  $\liminf W/(kT) \ge 1$ & $1/4$ & $[0.2260630161,\, 0.2260630162]$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  \item \emph{(Intermediate quadratic widths; Theorem~1(f).)} If $W/(kT) \to \beta > 0$, letting $V_-, V_+$ be the lower/upper correlation limits and $A_0 = \Delta/\nu, B = 1 - 1/\nu$:
+  \begin{itemize}
+    \item $V_+ \le V_0 + 2\sqrt{\Delta\beta}/\nu$ ($0 < \beta \le \Delta/4$); cold satisfies $V_+ \le A_0 + P(B - A_0(1-\min(1,2\sqrt{\beta/\Delta})))_+$, so for $1 \le \nu < 1+\Delta$ any $0 < \beta \le \frac{(1+\Delta-\nu)^2}{4\Delta}$ gains \emph{nothing} over $A_0$ (e.g.\ $\nu=5/4, 0<\beta\le 1/32$ stays at $3/10$).
+    \item Conversely, cold with $V_0 > A_0$ has $V_- - V_0 \ge \frac{\Delta}{\nu}\sqrt{\beta}\frac{V_0-A_0}{B}$ (and $V_- > V_0$ for all $\beta>0$ warm when $V_0 > \Delta\min(1,1/\nu)$); e.g.\ at $p=1/4,\nu=2,c=0, W=\lceil kT/16\rceil$, $0.2683 < \liminf R^* \le \limsup R^* < 0.3332$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof structure for Theorem~\ref{thm:quad-q1}]
+Achievability in Part~1 runs a raw prefix stream (in scratch warm, or via systematic coded blocks cold) up to stopping fraction $t$, storing $k-d$ free coordinates and $(1-t)T$ unresolved fresh directions in $k+O(\ln T)+r(k-d+1) = kT((1-t)^2+o_P(1))$ bits (yielding $\min(1,\nu)^2 kT$). For the necessity converse, if $W < jm - \chi k^2$, a two-list posterior support-counting lemma shows that no collection of $2^W$ fixed decoder lists $\mathcal{D}_s$ of size $\le 2^{m-Cj+o(k)}$ can retain a subset $\mathcal{H}$ whose uniform measure has $\le \eta k$ small-bias rows ($|\beta_v| < \Delta/2$) and $\le 2^{k-m+\eta k}$ large-bias rows ($|\beta_v|\ge \Delta/4$): the proof combines a high-weight error probability bound on $\mathcal{H}$ with a moment bound on $\sum_v |\beta_v|^\ell$ via zero-sum $\ell$-tuples in $\mathcal{H}^\ell$ and subexponentially rare sampling from $\mathcal{D}_s$. Part~3's upper bound introduces a cumulative signed gain cut $\Delta G_t(1-t) > \beta'$ using the same two-list barrier, while achievability systematically encodes $(\gamma-u)k$ equations in $v(\gamma-v)k^2$ pivot-reduced bits and saves $u^2 kT$ raw directions.
+\end{proof}
+
+At $q = 2$, a second call on the same root cannot improve the immediate majority vote ($e_2 = e_1$), so its only utility is learning about global code accuracy—creating a sharp adaptive-payment separation:
+
+\begin{theorem}[Two-Call Adaptive Payment Separation; Theorem~1(g)]
+\label{thm:quad-q2}
+In the cold game (either clock) with $p = 1/4$, $q = 2$, $N = Q = T = \lfloor k/C \rceil \to \infty$, and $\beta_k = W/(kT)$:
+\begin{enumerate}
+  \item For \emph{any} width, if the total number of second payments is independent of the noise tape, $\lim R^*_{\mathrm{restricted}} = 1/4$.
+  \item Without restriction, if $\limsup \beta_k < 2^{-31}$, then still $\lim R^* = 1/4$.
+  \item If $\liminf \beta_k > (1-C)/4$, then $7/32 \le \liminf R^* \le \limsup R^* < 1/4$; and if $\liminf \beta_k \ge 0.753$, then $7/32 \le \liminf R^* \le \limsup R^* < 0.23603$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For the universal $7/32$ floor, writing $D_2$ for the number of second payments and $\mathcal{F} = \{J_T \le k - k^{1/4}\}$, early-gain concentration yields $1 - 2\bar{R} \le \frac{1}{2} + \E[\frac{D_2}{T}(\mathbf{1}_{\mathcal{F}^c} - \frac{1}{2})] + o(1)$; replacing second-payment indicators by predictable martingale probabilities and taking the Gaussian limit gives extra correlation $\le \frac{1}{2}\int_0^1 \E[(P(t,X_t)-\frac{1}{2})_+]\,dt = \frac{1}{4\pi}\int_0^1 \arcsin\sqrt{t}\,dt = \frac{1}{16}$, so $\bar{R} \ge 7/32 - o(1)$. For $\limsup \beta_k < 2^{-31}$, stopping at $m = \lfloor T/1024 \rfloor$ with an analytical deficit variable $L_0$, we apply the weight-one/weight-two affine-leaf rank lemma of Blais--Tan--Wan~\cite{BlaisTanWan2015} to prove $\E[L_0 X_{m+1}^2] \le 760\delta\E[L_0]+o(1)$, forcing $\E[L_0\mathbf{1}_{\mathcal{F}}] \ge 0.15\,\E[L_0]-o(1)$ and overriding any small-$\beta_0$ gain via the two-list cut. For $\beta_k > (1-C)/4$, systematic coded blocks using second calls drive a Gaussian stopping rule achieving correlation $\frac{1}{2} + \E[(\frac{1}{2}-(1-C)\tau)(\frac{1}{2}-P(\tau,X_\tau))]$ (evaluated at $v_1=(2-\sqrt{2})/4, v_2=(5-\sqrt{5})/8$ for $<0.23603$).
+\end{proof}
+
+\subsection{High-Rate Multiplicative Error Matching and Horizon Tests}
+\label{subsec:p5-highrate}
+
+Beyond log-scale exponents, Theorems~1(h)--(o) match the \emph{actual risk} $R^*$ up to constants or exact $(1+o(1))$ ratios above the critical rate. Set $n=T$, $D_0=2^{n-k}$, $V_j = \sum_{i=0}^j \binom{n}{i}$, $m = \min\{j : V_j \ge D_0\}$, $w_j = p^j(1-p)^{n-j}$, $B_j = \binom{n}{j}w_j$, $\rho = 1 - G_k(n,p)$, $Z = \rho + D_0 w_m$, $\epsilon = D_0 w_m / Z$, and $y = L/N$.
+
+\begin{theorem}[High-Rate Multiplicative Matching and Horizon Tests; Theorems~1(h)--(o)]
+\label{thm:highrate}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(High-rate risk matching; Theorem~1(h).)} Suppose $L\to\infty$, $(L-k)/\sqrt{L}\to\infty$, and $2\lambda_b \ge (1+\zeta)\lambda$ for fixed $\zeta>0$ ($b=m/n$, $\lambda_b = \ln((1-b)/b)$). If $\frac{y}{g}\ln(e+\min\{z,g\}) \to 0$ (or $x=O(1)$), then uniformly in $p$: $R_A \asymp_\zeta \rho$, warm $W\ge k$ satisfies $R^* \asymp_\zeta \rho$ (with $R^*/\rho \to 1/2$ as $s=(L-k)/L \to 0$), and cold with bounded $z$ gives $R^* \asymp \rho+f$. Using the capped noise law $\widetilde{P}(v) = Z^{-1}\min\{P(v), w_m\}$ and exact integer shell sums at $p=1/4, k=1600, T=10000$ ($m=2695$, $10^9\rho \in [4148, 4149)$), cold minimax risk satisfies $10^6 R^* \in (1.968, 2.448)$ at $N=10^{10}, q=10000, W=1600$ (aut.\ $1601$) and $(1.968, 2.453)$ at $N=10^{12}, q=1, W=10000$ (aut.\ $10014$).
+  \item \emph{(Sharp horizon transition at $Cq \asymp 1$; Theorems~1(i)--(k).)} In the warm moderate window ($s\to 0^+$, $g\to\infty$) with $W\ge k+1$, $R^*/\rho \to e_q$ iff $Ns^2 \to 0$, and $R^*/\rho \to 1/2$ (global A optimal) iff $Ns^2 \to \infty$ (and more generally for growing caps when $\ln(1+sx)+\ln(1+\frac{W-k}{N^2}) = o(Ns^2)$). When $Ns^2 \to \sigma_0^2 \in (0,\infty)$, $R^*/\rho = \mathcal{R}_0 + o(1)$ for $W-k = o(N^2)$, dropping to $\mathcal{R}_1 < \mathcal{R}_0$ at $q=1$ iff $\liminf \frac{W-k}{CN^2} \ge 1$. At $W=k$ with fixed $p,q$, $R^*/\rho = \min\{\frac{1}{2}, \max(\mathcal{R}_0, \frac{B_\infty}{N\rho})\} + o(1)$ ($B_\infty = \frac{1}{2}\sum_{\ell\ge 1} e_{\ell q}$). At $p=1/4, q=1, \sigma_0=1$, certified limiting ratios $R^*/\rho$ are: $1/2$ (A / aut.\ $W=k$), $[0.400264, 0.404714]$ ($W\ge k+1, W-k=o(N^2)$), and $[0.3871089186, 0.3871089187]$ ($\liminf(W-k)/(CN^2)\ge 1$).
+  \item \emph{(Single deadline $N=1$ and confidence levels; Theorems~1(l)--(m).)} For $N=1$ warm ($n=Q-h$) and $W \ge Q-h$, $R^* = \mathcal{P}_k(n,h)$ (exact full-transcript Bayes optimum, with $n=1,2$ thresholds $c_h\Delta/(2M)$ at $n=1$ even $h$, $(e_h-e_{h+2})/M$ at $n=2$ odd $h$, and $c_h(2\Delta+\Delta^2)/(2M)$ at $n=2$ even $h$). Confidence-leveled decoding~\eqref{eq:confidence} with $D$ levels around the nearest codeword attains $R^* \sim \rho_n e_h$ in the moderate window at $W \ge k + O(1+\log_2(1+\frac{\ln(1+\min(g',Ch))}{\ln(1/s')}))$, and
+  \[
+    \frac{R^*}{\rho e_q} = (1+o(1))\exp\!\left(\frac{C}{V}sCq\right) \qquad (sCq = O(1),\, W\ge k+1),
+  \]
+  certified at $p=1/4, k=1600, N=1, Q=10200, q=200, W=1602$ to $10^{20} R^* \in (7.018, 13.166)$.
+  \item \emph{(Retaining the vote factor at every horizon; Theorems~1(n)--(o).)} With $Y = sz\sqrt{N}$, $A = \min(Y,z,g)$, and $\mathfrak{R} = R^*/(\rho e_h)$ for $W \ge k+1$: $\mathfrak{R} \to 1 \iff \min(z,Y) \to 0$, while $\ln \mathfrak{R} \asymp A$ when $A\to\infty$ and $Nh \le Q$. In the boundary regime $z\to\infty, Y\to y\in(0,\infty)$, fractional call reservation achieves $\ln \mathfrak{R} = (c_p+o(1))Y$ with $c_p = \sqrt{2E_p^2/(VD)}$ ($c_{1/4} \in (0.3999179935, 0.3999179936)$) whenever $W-k=o(N^2 z)$ and $\limsup\frac{\sqrt{2VD}}{C}\frac{z}{\sqrt{N}} \le 1$.
+\end{enumerate}
+\end{theorem}
+The confidence-leveled bound used in Part~3 combines a nearest-word code at $n$ pre-calls with distance bands $(j_{\ell+1}, j_\ell]$ and vote-reversal thresholds $t_\ell = \ln(1+2A_\ell/F_\ell)$:
+\begin{equation}\label{eq:confidence}
+  R \;\le\; d e_h \sum_{i>j_1} B_i + \sum_{\ell=1}^D \left(A_\ell\alpha(t_\ell) + F_\ell\frac{\alpha(t_\ell)+\beta(t_\ell)}{2}\right),
+  \qquad e^{t/2}\alpha(t) + e^{-t/2}\beta(t) \le 2\sqrt{3}\,e_h.
+\end{equation}
+
+\subsection{Zero-Rate Burnashev Feedback Exponent and Intermediate Cold Caps}
+\label{subsec:p5-burnashev}
+
+At zero rate ($k = o(L)$, $k \ge 2$), adaptive parity queries attain the exact Burnashev feedback reliability exponent $F_p$ of a BSC with noiseless feedback, strictly outperforming every predetermined non-adaptive address list.
+
+\begin{theorem}[Zero-Rate Adaptive Parity Tree and Three-Law Converse; Theorem~1(p)]
+\label{thm:burnashev}
+Set $a_0 = \lambda/2$, $F_p = E_p - \ln\cosh(a_0/3) = -\ln(p^{1/3}(1-p)^{2/3} + p^{2/3}(1-p)^{1/3})$, and $d_M = \frac{M}{2(M-1)}$. For $k \ge 2$ ($d_M \le 2/3 < F_p/E_p < 1$) and $k = o(L)$:
+\begin{enumerate}
+  \item \emph{(Global A and warm optimum.)} At $W \ge k$, $\cL(R_A) = F_p T + o(TE_p)$, and for $N \ge 2$ the full warm minimax risk (and cold at $h=T$) satisfies $\cL(R^*) = F_p T + o(TE_p)$. Every predetermined address list (even randomized with early stopping) is capped at $d_M E_p T + o(TE_p)$. For example, at $k=W=2, p=1/4$: at $T=7$, an explicit adaptive tree achieves $1955/16384 < 2097/16384 \le R_{\mathrm{list}}$; at $T=10{,}000$, $\cL(R_{\mathrm{tree}}) > 1130$ vs.\ $\cL(R_{\mathrm{list}}) < 971$.
+  \item \emph{(Cold $h=o(T)$.)} With workspace $W \ge 1 + \max(W_{\mathrm{walk}}, W_{\mathrm{batch}})$ (where $W_{\mathrm{batch}} = k + m\lceil\log_2(1+2\lceil 16\sqrt{m/k}\rceil)\rceil + 4\lceil\log_2(T+2)\rceil + 4$ for $k \ll m \ll TE_p$),
+  \[
+    c\!\left[f e_h + \frac{e^{-F_p T}}{\sqrt{1+E_p T}}\right] \;\le\; R^* \;\le\; C_0 f e_h + \exp(-F_p T + o(E_p T)),
+  \]
+  so $\cL(R^*) \sim \min\{H + \ln(1/e_h),\, F_p T\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Smooth potential and Cut Lemma.} Let $S_t$ be the match-minus-mismatch count of law $t \in \F_2^k$ on the query tape, so the density of $t$ relative to fair replies is $\exp(-nE_p + a_0 S_t)$. For $b > 0$, define $z_t = e^{b S_t}$, $Z = \sum_t z_t$, $U = \sum_{t < v} z_t z_v$, and the smooth second-maximum majorant
+\[
+  f_b(S) := \frac{1}{3b}\ln\!\left(\frac{2U^2}{Z}\right) \;\ge\; S_{[2]},
+  \qquad f_b(0) \le \frac{\ln M}{b}.
+\]
+Because $U \ge z_{[1]}(Z - z_{[1]})$ and $v \mapsto v^2/(z_{[1]}+v)$ is increasing, substituting $v = z_{[2]}$ gives $2U^2/Z \ge z_{[2]}^3$. Next, write $w = \nabla f_b(S)$ with coordinates $w_i = \frac{1}{3}(2p_i(1-p_i)/C_2 - p_i)$ where $p_i = z_i/Z$ and $C_2 = U/Z^2$. Whenever $p_j \ge p_i$, $3(w_i - w_j) = (p_i - p_j)(\frac{2(1-p_i-p_j)}{C_2}-1) \le 1$; for the largest coordinate $p_i$ and runner-up $p_j$ ($s = p_i - p_j$), $\sum_{\ell\ne i} p_\ell^2 \le p_j(1-p_i)$ gives $2C_2 \ge (1-p_i)(1+s)$, hence $3(w_i-w_j) \le s(\frac{4}{1+s}-1) \le 1$. Thus no coordinate of $w$ exceeds every other by more than $1/3$. If every nonzero character $\chi_u$ had $|w\cdot \chi_u| > 1/3$, their majority signs on $u, v, u\oplus v$ would multiply to $+1$ (since three events of $>2/3$ mass intersect), forcing the majority signs to equal $\chi_u(t_*)$ for some $t_*$; averaging over the affine hyperplane separating $t_*$ from any $t \ne t_*$ would give $w_{t_*} - w_t > 1/3$, a contradiction. Hence there always exists $u \ne 0$ with $|\nabla f_b(S)\cdot \chi_u| \le 1/3$ (machine-checked in Lean via \texttt{separatingParity} and \texttt{gradientParity}). Because $\frac{d^2}{dt^2} f_b(S + t\chi_u) \le 8b/3$, choosing this $u$ at every step multiplies $\E_{\mathrm{fair}}[e^{a_0 f_b}]$ by at most $e^{4a_0 b/3}\cosh(a_0/3)$, yielding $\Pr_t(\text{wrong}) \le \exp(-nF_p + a_0 f_b(0) + 4a_0 b n/3)$ uniformly in $t$ (with $b = \sqrt{(\ln M)/n}$ giving $O(\sqrt{nE_p k})$ remainder, and $m$-batch quantization keeping space within $W_{\mathrm{batch}}$).
+
+\emph{Three-law tilted-walk converse.} Fix three distinct laws. Track scores $A_s - 2B_t(s)$ where at each step before any $B_t$ reaches $m = \lfloor n\rho/3\rfloor$ ($\rho = \tanh(a_0/3)$), the preference sign is the majority of the three inputs (inserting a split and simulating common replies if unanimous); once a first message hits $m$, freeze it and split the surviving pair by preferring the smaller account. Tilting $Y_i$ to mean $\rho$ and enforcing $n\rho \le A_n \le n\rho + 4/a_0$ and $\max_{s\le n} A_s < A_n + \lceil 4/a_0\rceil$ (mass $\ge c/\sqrt{nE_p}$ by reflection) forces both surviving terminal accounts to be $\ge A_n/3 - O(1/a_0)$, yielding Bayes error $\ge \frac{c}{\sqrt{1+nE_p}}e^{-nF_p}$. On any $N \ge 2$ roots, two distinct law differences form a rank-$2$ matrix with probability $3/8$, giving minimum distance $\ge N/8$ on average and $R \ge c\,e^{-F_p T}/\sqrt{1+T E_p}$.
+\end{proof}
+
+In the intermediate cold-cap regime where $c = h/T \in (0,1)$ has $\liminf c > 0$ and $\nu = (\ln N)/(TE_p) < \infty$ (Section~3.2 of the monograph), Theorem~1(q) bridges the explicit interval $[\min(c+\nu, \ell_p - \xi_p c),\, \min(c+\nu, \ell_p)]$ ($\ell_p = F_p/E_p$, $\xi_p = u/(1-u) < 1/2$ where $E_p - \ln\cosh((u-1/2)\lambda) = (1-u)F_p$) via a finite block min--max game $V_{s,m,J}$ over real score vectors $X \in \mathbb{R}^M$ with move increments $(d_p v \chi_u - (1+i_p(v))\mathbf{1})/m$:
+\[
+  Z\Gamma_{s,m,J} - b_- \;\le\; \cL(R^*) \;\le\; Z\Gamma_{s,m,J} + b_+,
+  \qquad \Gamma_{s,m,J} = \nu - V_{s,m,J},
+\]
+attained autonomously at $W_{\mathrm{game}} = 4sk + m\lceil\log_2(2J+1)\rceil + 6\lceil\log_2(4s+m+3)\rceil + 4$. Moreover, a finite non-asymptotic $20$-bit autonomous deterministic certificate at $(k,N,Q,q,W,p) = (2,1000,100000,60000,20,1/4)$ (stopping direct votes at signed count $\pm 8000$ and rounding zero-sum 4-law scores to base-$101$ labels) proves
+\[
+  \frac{3 e_{60000}}{4000} \;\le\; R^* \;\le\; R_{\mathrm{release}} \;<\; (1 + 10^{-63})\frac{3 e_{60000}}{4000}.
+\]
+
+\subsection{Cold Charged-Counter Prefix Trees and Near-Capacity Call Sharing}
+\label{subsec:p5-cold-sharing}
+
+Under cold operation ($T_{\mathrm{pre}} = 0$), every counter must be paid inside $W$, and early roots must answer on deadline. Chapter~4 of the source monograph establishes the cold large-total bound for $L \ge A_0 k$ ($A_0 = 4\cdot 10^6$):
+\begin{equation}\label{eq:cold-large}
+  cP + c e^{-aL} \;\le\; R^* \;\le\; A P + A e^{-bL}, \qquad \cL(R^*) = \Theta(1 + \min\{L, H+z\}).
+\end{equation}
+The achievability construction uses a backtracking prefix tree of depth $k$ with unary confirmation chains: each step spends $b_* = \lceil 32/\Delta^2\rceil + \lceil 8/\Delta^2\rceil \le 41/\Delta^2$ calls ($m_0$ uniform prefix-check masks with mismatch threshold $1/2-\Delta/4$, plus $m_1$ coordinate-majority calls), retreating on rejection and advancing on acceptance with error $\le e^{-s/5}$ after $s \ge 2k$ steps. To protect early answers at $u = h\Delta^2 \ge 1$, each of the first $J = \lfloor T/h\rfloor$ roots spends $n = \lceil 3h/4\rceil$ direct votes; if $|V| \ge n\Delta/2$, the early answer is emitted immediately (error $\le 13 e_h$) and the remaining $\lfloor h/4\rfloor$ calls feed the walk, otherwise all $h$ votes finish the current answer. All counters, node labels, and root indices pack into
+\begin{equation}\label{eq:wwalk}
+  W_{\mathrm{walk}} = k + \left\lceil \log_2\!\big[2(s_*+2)b_*(b_*+1)c_J\big]\right\rceil,
+  \qquad s_* = \lfloor T/b_*\rfloor, \qquad c_J = \begin{cases} 1 & \text{public},\\ J+1 & \text{auton.}\end{cases}
+\end{equation}
+When $z\to\infty$ and $L/(k+z+\ln N)\to\infty$, Section~4.4 further sharpens the leading number of early records paying full voting loss from $k/(R_0 z)$ ($R_0 = 1 - E_p/D \le 0.75$) for split service down to $k/(R_1 z)$ ($R_1 = 1 - E_p/D + \frac{1}{2}(U+F_0-1) > 0.771$) by interleaving direct voting with masked block-code frames (yielding $R^* \sim e_h/N$ vs.\ $R^*_{\mathrm{split}} \sim 2e_h/N$ at $k = \lfloor 0.76 z\rfloor$).
+
+Inside the cold capacity window ($k < L < A_0 k$), writing $S = L-k > 0$, $s = S/L$, and $J' = \lceil T/h\rceil$, a deterministic split reserving $m = \lfloor h s/2\rfloor$ votes on the first $J'-1$ roots and spending $n = T - (J'-1)m$ calls globally yields
+\begin{equation}\label{eq:split-buf}
+  R^* \;\le\; \min\!\left\{d e_{\lfloor r\rfloor},\; \frac{J'-1}{N}d e_m + \frac{N-J'+1}{2N} U_k(n)\right\},
+\end{equation}
+which brackets $1+\max\{x,\min(g,H+zs)\} \lesssim \cL(R^*) \lesssim 1+\max\{x,\min(g,H+z)\}$. Chapter~5 closes the $zs$-vs.-$z$ polynomial gap down to a polylogarithmic factor at fixed noise ($zs \ge 10^5$):
+\begin{equation}\label{eq:nested-bisect}
+  \cL(R^*) \;\gtrsim_p\; 1 + \max\!\left\{x,\; \min\!\left(g,\; H + \frac{z}{[\ln(e/s)]^{\nu_p}}\right)\right\},
+  \qquad \nu_p = 1 + 2\log_2(1/\Delta),
+\end{equation}
+by running nested complementary-half parity checks of length $A = 2^{\ell+1}-1$ (bisecting the symmetric difference $K_j = R_j \triangle K_{j-1}$ so that reached checks after $j=0$ are exactly fair under a correct tentative bit $G$, while a wrong $G$ yields bias $\le -\Delta^{\ell+1}/3$ on the event $d_{\ell-1}=1$); Section~5.2 proves a matching $\Delta^{2\ell+2}$ $\chi^2$-divergence ceiling on any exact-bisection parity family. Section~5.3 shows that reusing the unfilled coordinate buffer achieves~\eqref{eq:split-buf} in $k + O(\log(T+2) + \log(1/\Delta))$ bits for fixed $p$ using at most $k + 20000\sqrt{k(\ell+\ln(1/C))/C}$ capacity units.
+
+\section{Sub-Law Persistent Memory (\texorpdfstring{$W < k$}{W < k}), Clock-Dependent Exponents, and Exact Low-Memory Separations}
+\label{sec:p5-sublaw}
+
+We now turn to the sub-law regime $W < k$ ($K = 2^W < M = 2^k$), where the persistent state cannot store an arbitrary fixed law $\theta \in \F_2^k$, and settle both the asymptotic clock/budget phase diagram (Chapter~6) and the exact finite separations showing that even one or two bits strictly beat both pure endpoints A and B (Chapter~7).
+
+\subsection{Sub-Law Uniform Scale, Finite Horizons, and Sharp Saturation}
+\label{subsec:p5-sublaw-scale}
+
+\begin{theorem}[Sub-Law Uniform Scale and Prior No-Call Floor; Theorem~2(a)]
+\label{thm:sublaw-scale}
+For every $W < k$ ($\eta_0 := 1 - K/M \ge 1/2$), under either clock (public or autonomous) and either timing (warm or cold), uniformly in $p \in [1/4, 1/2)$,
+\begin{equation}\label{eq:sublaw-scale}
+  \max\!\left\{\frac{3}{4}\eta_0 e_h,\;\; (1-\sqrt{K/M})e_h,\;\; \frac{\eta_0}{8}e^{-DT/(N\eta_0)},\;\; \frac{3}{8}\eta_0 - \frac{T}{2N}\right\} \;\le\; R^* \;\le\; d\,e_{\lfloor r\rfloor}.
+\end{equation}
+Hence $\cL(R^*) = \Theta(1 + x)$ uniformly in $p$. At saturation ($Q \ge Nq$), Endpoint~B is within a multiplicative risk factor of at most $8/3$ (tending to $1$ as $k - W \to \infty$). Under autonomy with no shared seed, the floor also includes $e_h/2$ and $1/4 - T/(2N)$; for Endpoint~A with $W < k$ and no shared seed, $R_A \ge 1/4$ even with unlimited pre-calls.
+\end{theorem}
+
+\begin{proof}
+For any $K$-valued message, the uniform-prior no-call error is at least
+\begin{equation}\label{eq:nocall-bk}
+  B_K = \max\!\left\{\frac{3}{8}(1 - K/M),\;\; \frac{1}{2}\!\left(d - \frac{\sqrt{(M-1)(K-1)}}{M}\right)\right\}.
+\end{equation}
+The second term removes $w=0$ from~\eqref{eq:walsh-ortho} and applies Cauchy--Schwarz to the remaining $M-1$ directions. For the first term, consider any cell $A$ of $n$ distinct laws under a fixed decoder and set $X = |\sum_{t\in A}(-1)^{\langle t,w\rangle}|$, so $\E[X^2] = n$ and the cell's contribution to $M\cdot\mathrm{err}$ is $(n - \E X)/2$. We verify $4\E X \le n + 3$: for odd $n$, $(X-1)(X-3) \ge 0$ gives $\E X \le (n+3)/4$; for even $n \ge 8$, $(X-2)(X-4)\ge 0$ gives $\E X \le (n+8)/6 \le (n+3)/4$; for $n=2$, $\E X = 1$; for $n=4$, translating one law to $0$ yields $\E X = 1$ (rank $2$) or $3/2$ (rank $3$); and for $n=6$, either rank $5$ gives $\E X = 15/8 < 9/4$ or $X = 6$ with probability $\ge 1/16$ on the annihilator so $\E[(X-2)(X-4)] \ge 8/16$ and $\E X \le 9/4$. Summing $3(n-1)/(8M)$ over $K$ cells proves~\eqref{eq:nocall-bk}. Multiplying by $2e_h$ via Lemma~\ref{lem:active-bin} and applying Proposition~\ref{prop:univ-cut} yields~\eqref{eq:sublaw-scale}. Under autonomy without a shared seed, no state can achieve error $< e_h/2$ on two distinct laws by the pairwise comparison in Theorem~\ref{thm:extractor}, and $K < M$ leaves at least one law with no such state across all $N$ roots. For A without a shared seed, two distinct laws sum to $\ge 1/2$ per message, forcing some law $\ge 1/4$.
+\end{proof}
+
+When $W \ge \lceil \log_2(T_c+1)\rceil$ ($T_c = \min(Q, Nq)$), a simple balance counter tracking remaining calls and running a direct sequential vote test of $w_i$ to signed margin $\pm b_*'$, $b_*' = \lfloor(1-\epsilon)\Delta r\rfloor$ (capped at $h_c = \min(q,T_c)$ and clipping on exhaustion) achieves $R \le e^{-\lambda b_*'} + e_{h_c} + \exp(-\epsilon^2 \Delta^2 T_c/2)$, yielding $\cL(R^*) = (1+o(1))\min\{E_p q, D r\}$ whenever $k - W \to \infty$ and $N, x \to \infty$.
+
+\paragraph{Finite deadlines under one hard total (Theorems~2(a1)).}
+When $N \ge 2$ is fixed and $W < k$, rare long tests on early roots inflate later risk. Define $\varphi(u) = 1 - \ln\cosh((1/2-u)\lambda)/E_p$, $\alpha_1 = 1$, $\alpha_j = \varphi(\delta_j) = (1-\delta_j)\alpha_{j-1}$ ($j \ge 2$), and $G_j(b) = e^{-\alpha_j E_p b}/(1+E_p b)^{\alpha_j/2}$ (so $j\alpha_j \to D/E_p$). Let $J = N$ (autonomous) or $J = N - \lfloor n_0(K-1)/M\rfloor$ (public, $n_0=N$ warm, $N-1$ cold), and $Z = E_p T$. By reducing the law problem to $j$ sequential direct fair-bit tests $\mathcal{D}_{j,K}$ (simulating two complementary copies under a law $t$ and a rival $u$ on disagreeing directions) and using tilted martingales $M_t(u)$ with rounded balance lists of size $O(\sqrt{Z/U})$ around nominal targets $\mu_j$, Theorem~2(a1) proves:
+\begin{equation}\label{eq:thm2a1}
+  c_N\!\left[e_h + G_J(T)e^{c_N Z/K^2}\right] \;\le\; R^* \;\le\; C_N\!\left[e_h + G_N(T)e^{C_N Z/K^2}\right],
+\end{equation}
+establishing that $K \gtrsim \sqrt{1+L}$ is both necessary and sufficient for $R^* \asymp_N e_h + G_N(T)$ when $e_h = O(G_N(T))$ (with $s_0$ fewer bits costing $\exp(\Theta_N(4^{s_0}))$ in risk ratio). At $N=2$ (both clocks, both timings), putting $\Phi(x,y) = \max_{0\le u\le 1/2}\{x\varphi(u) + (1-u)y\}$ yields the exact exponent and polynomial prefactor for every $K$:
+\[
+  \rho_K = \max_{0\le x_1\le\dots\le x_K\le 1}\min\!\left\{1-x_1,\; x_K,\; \min_{i<K}\Phi(x_i, 1-x_{i+1})\right\},
+  \qquad R^* \asymp_K e_h + (1+Z)^{-\gamma_K} e^{-\rho_K Z},
+\]
+with $K^2(\alpha_2 - \rho_K) \to \pi^2\alpha_2^2/A_*$ ($\rho_1=1/2$, $\rho_2 \in (0.6093383949, 0.6093383951)$, $\rho_4 \in (0.6827844166,\allowbreak 0.6827844169)$, $\alpha_2 \in (0.7470403996, 0.7470403998)$ at $p=1/4$). Moreover, at $(N,Q,q,W)=(2,5,3,1)$ and every $k \ge 2, p \in [1/4,1/2)$, an autonomous $1$-bit spending flag (buying $2$ or $3$ votes on root~$1$, switching to state~$1$ on a split to spend $1$ vote on root~$2$, storing zero law bits) achieves
+\[
+  R_{\mathrm{flag}} = d[e_3 + d p(1-p)(p-e_3)] < d(p+e_3)/2 = R_{B,\mathrm{pub}},
+\]
+evaluating to $\mathbf{1041/8192} < 39/256$ at $k=2,p=1/4$ and $\mathbf{4921/32768} < 91/512$ at $k=3,p=1/4$ (and beating A at every $k\ge 2, p \in [1/4, 1/2)$).
+
+\paragraph{Sharp saturation limits (Theorem~2(a)-sharp, §§6.3--6.3e).}
+For a distribution $\pi$ on a cell $A \subseteq \F_2^k$, write $b_q(m)$ for the Bayes error of $q$ direct votes at minority prior $m$, $F_q(\pi) = \E_w[b_q(\min_{a=0,1}\Pr_\pi(\langle t,w\rangle = a))]$, $a_q(A) = \max_\pi F_q(\pi)$, and define the $K$-cell partition values
+\begin{equation}\label{eq:daut-dpub}
+  D_{\mathrm{aut}}(k,W) = \min_{\mathcal{P}}\max_{A\in\mathcal{P}} a_q(A),
+  \qquad
+  D_{\mathrm{pub}}(k,W) = \min_{\mathcal{P}}\sum_{A\in\mathcal{P}} \frac{|A|}{M} F_q(\Unif(A)).
+\end{equation}
+Whenever $Q \ge Nq$, $u = q\Delta^2 \to \infty$, and $(1+k/u)/N \to 0$ (cold or warm), we have $R^*_{\mathrm{aut}} = D_{\mathrm{aut}}(k,W) + o(e_q)$ and $R^*_{\mathrm{pub}} = D_{\mathrm{pub}}(k,W) + o(e_q)$ (attained without a validity flag via a finite-$d$ core partition and dyadic-interval suffix search tree with an override at log-likelihood $> \ln(1/\epsilon_n)$, plus public period-wise binary translations). At $W = k-1$, $D_{\mathrm{aut}} = e_q/2$; at $W = k-2$ ($k\ge 3$), $D_{\mathrm{aut}} = \min\{\frac{3}{4}e_q, \frac{3}{8}e_q + \frac{1}{2}b_q(1/4)\}$ (attained by the nonlinear cell $t_3 \oplus t_1 t_2$, giving $11/64 < 3/16$ at $q=2,p=1/4$). For fixed deficit $s = 2^{k-W}$, Gruslys' binary-cube tiling theorem~\cite{Gruslys2016} freezes $D_{\mathrm{aut}}(k,k-r')$ for all sufficiently large $k$ and yields $D_{\mathrm{pub}}/e_q = 1 - \widehat{G}(s)/s + o_k(1)$, with sharp horizon condition $N/(1+k/u) \to \infty$. Lattice effects govern parity: for odd $q$ with $(q+6)\Delta^2 \ge 3$, $D_{\mathrm{pub}} = D_{\mathrm{aut}} = (1-1/s)e_q$, whereas for even $q$ ($u\ge 100$) quadratic-form cells yield $\Theta(\rho/\sqrt{s})$ gain ($\rho = \tau_q/(2e_q)$). At $p=1/4$ and even $q$, exact rational LP majorants (2,764 simplex pivots across 112 grids) and explicit 16-law doubly-even code enumerations establish the growing-$k$ ratios $R^*/e_q$ for $s=2,4,8,16$:
+\[
+  D_{\mathrm{pub}}/e_q \to \frac{15}{32}, \;\frac{45}{64}, \;\frac{105}{128}, \;\frac{4503}{5120},
+  \qquad\text{vs.}\qquad
+  D_{\mathrm{aut}}/e_q \to \frac{1}{2}, \;\frac{3}{4}, \;\frac{27}{32}, \;\frac{57}{64}.
+\]
+
+\subsection{Clock-Dependent Exponents at Binding Total and High Spend (§§6.4--6.5)}
+\label{subsec:p5-clock-gap}
+
+At $W < k$, a public clock separates from autonomy not merely in risk constants, but in the \emph{leading error exponent}:
+
+\begin{theorem}[Binding-Total Exponents and Clock Gap; Theorems~2(c), 2(c1)--(c7), 2(d)]
+\label{thm:clock-gap}
+Assume $W < k$, $N \to \infty$, and $x = Cr \to \infty$. Write $D_0 = D/E_p$ and $X_0 = E_p r$.
+\begin{enumerate}
+  \item \emph{(Diverging width $W \to \infty$; Theorem~2(c).)} Under autonomy (warm or cold), $\cL(R^*_{\mathrm{aut}}) = (1+o(1))\min\{E_p q, D r\}$ (proved via an $O(\epsilon^{-3})$-label finite reservoir~\eqref{eq:reservoir} and an acyclic-graph path-safety converse preventing homogeneous cycle overspend). Under a public clock, $\cL(R^*_{\mathrm{pub}}) = (1+o(1))\min\{E_p q, D r/\eta_0\}$ whenever $k = o(Nx)$ (e.g.\ a $2\times$ exponent gap at $p=1/4, W=k-1, N=k^2, Q=kN, q=10k$), collapsing back to $\min\{E_p q, D r\}$ if $k - W \to \infty$ or $L \le (1+o(1))k$. Even at finite $(k,N,Q,q,W,p) = (4,16,52,7,3,1/4)$, a 5-state balance-only rule achieves $159518433057094949910106056319735377945/2^{130} < 9195/65536 < 3/16$.
+  \item \emph{(Fixed $W < k$ and $W=1$ leading clock gap; Theorems~2(c1)--(c2).)} Define the autonomous recursion $v_0 = 0$, $v_j = \Phi(1, v_{j-1})$ ($D_0 - v_j \asymp 1/j$), and the public menu infimum $V_K = 1/\tau_K$ over $K$-price ordered menus with edge weights $c(a,b) = \min_{0<u\le 1/2}(a-(1-u)b)/\varphi(u)$ ($D_0 - V_K \asymp 1/K$, $v_K \le V_K$). For fixed $K=2^W$ and $N, X_0 \to \infty$, $\cL(R^*_{\mathrm{aut}}) = (1+o(1))\min\{E_p q, v_K X_0\}$ and (for $k\to\infty$ or $K\le 2$) $\cL(R^*_{\mathrm{pub}}) = (1+o(1))\min\{E_p q, V_K X_0\}$. At $W=1$ ($K=2$), $p=1/4$, and $q/r \ge 2$, the leading normalized exponents strictly separate across all $k \ge 2$:
+  \[
+    1.55975 < v_2^{\mathrm{aut}} < 1.55977 \;<\; 1.5600857 < V_2^{\mathrm{pub}} < 1.56192,
+  \]
+  and $F_{N,2} < H_{N,2} = 1 + (N-1)/v_2$ for every fixed $N \ge 3$ ($F_{3,2} \in [2.28198624899, 2.281986249001]$ at $p=1/4$).
+  \item \emph{(Joint memory-horizon correction; Theorem~2(c4).)} Under autonomy with $m = \min(N,K)\to\infty$, $X_0/(m^2\ln(em))\to\infty$, and $q\ge 5r$, setting $A = 2p(1-p)\lambda^2/E_p$, the finite-width and finite-horizon deficits add:
+  \begin{equation}\label{eq:joint-corr}
+    D_0 - \frac{\cL(R^*_{\mathrm{aut}})}{X_0} = (A + o(1))\!\left(\frac{4}{K} + \frac{\ln N}{N}\right).
+  \end{equation}
+  \item \emph{(Width threshold to beat $Dr$; Theorems~2(c3), 2(c5).)} For public time with $k,N\to\infty$, $q\ge 20r$, and $X_0 \ge C_* 2^k$, setting $l_N = \frac{\ln(eN)}{N}$ and $K_* = \max\{\sqrt{M}, M l_N\}$, we have $D_0 - Y/X_0 \asymp \frac{1}{K} + l_N$ for $K \le c K_*$ and $Y/X_0 - D_0 \asymp K/M$ for $K \ge C K_*$; hence the critical public width strictly beating $Dr$ is
+  \begin{equation}\label{eq:wcrit}
+    W_* = \max\!\left\{\frac{k}{2},\; k - \log_2\!\left(\frac{N}{\ln(eN)}\right)\right\} + O(1),
+  \end{equation}
+  explicitly certified at $(k,W) = (6,5)$ ($p=1/4, N=10^6, Q=10^{11}, q=2\cdot 10^6$: $R(\pi) < e^{-4.11 X_0} < e^{-3.89 X_0} < R(\pi_0)$ for every law-independent machine, beating $V_{32}$ via a 3-period $(22,20,22)$ partition) and at $(k,W) = (18,15)$ ($N=65537, r=2^{28}, q=20r$: $R(\pi) < e^{-3.987 X_0} < e^{-3.821 X_0} < R(\pi_0)$).
+  \item \emph{(Fixed-$k$ variational optimum and distance automata; Theorems~2(c6)--(c7).)} For fixed $k, W < k$ and $\omega = r/q$, $\cL(R^*_{\mathrm{pub}})/X_0 = \mathcal{V}_{k,K}(p,\omega) + o(1)$, defined via finite $n$-layer $K$-label law-priced trees~\cite{ColcombetDaviaud2013}, with computable length cutoff $n_*(k,K,\delta)$ approximating $1/\mathcal{V}_{k,K}$ within $20000\delta$.
+  \item \emph{(Positive acquisition fraction; Theorem~2(d).)} When $k - W = d_0 \ge 1$ is fixed, $k/L \to \alpha \in (0,1)$, and $q/r \to \kappa \in [1,\infty]$, setting $\gamma = D/E_p$, $\Gamma = \kappa/\gamma$, $\Psi(c) = c F(\alpha/c)$ ($F(u) = d_{\mathrm{bin}}(a(u)\|p)/D$), $\min(\Gamma, y_-) \le \liminf \frac{\cL(R^*_{\mathrm{pub}})}{Dr} \le \limsup \frac{\cL(R^*_{\mathrm{pub}})}{Dr} \le \min(\Gamma, y_+)$ (ratio $\le 1.275$ warm, $\le 1.42$ cold). Using two-signed-score frames ($U > 0.79, F_0 \in (0.15, 0.28), (1-F_0)/U < \rho = 0.915$) improves $y_-$ to every $y>1$ with $(m-1)y + \alpha[1+(m-1)\rho + d(y)] < m$ at $\kappa \ge 8$ ($m = 2^{d_0}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Key elements of the finite reservoir and clock-gap proofs]
+For Part~1, the finite reservoir sets $U = \lfloor \epsilon r'/8\rfloor$, $A = \lfloor (1-\epsilon/4)r'/U\rfloor$, and $B = A + \lceil 1000 r'/(\epsilon^2 U)\rceil$ ($O(\epsilon^{-3})$ states, autonomous); subtracting $\lceil c/U\rceil$ and depositing $A$ (capped at $B$) enforces $\sum c \le nr'$, and summing Hoeffding tails over intervals since the last full balance yields error $\le 2e^{-100\Delta^2 r'}$ per root:
+\begin{equation}\label{eq:reservoir}
+  R \;\le\; e^{-\lambda\lfloor (1-\epsilon)\Delta r'\rfloor} + e_{h'} + 2e^{-100\Delta^2 r'}.
+\end{equation}
+For the autonomous converse, if $Y \ge (1+\epsilon)Dr$, every label with $\ge 2$ accurate laws has probability $\ge 1/3$ (and $\ge 1-\delta$ if $\ge b$ accurate laws) of spending $\ge (1+\epsilon/4)r$; building an auxiliary transition graph on small labels ($2 \le |A_s| < b$) yields a supported cycle repeating forever to violate $\sum T_i \le Q$. Under a public index,~\eqref{eq:wcrit} combines an average prefix-expense tail bound (showing deficit $\Omega(1/K)$ for $K \le c K_*$), a suffix graph extraction bound (showing deficit $\Omega((\ln N)/N)$), and a binary calendar search over $P = M/K$ periods carrying a clipped $J$-level balance through classification boundaries.
+\end{proof}
+
+\subsection{Exact Finite Separations: Low Memory Beats Both Pure Endpoints (§7)}
+\label{subsec:p5-exact-finite}
+
+We now prove the second half of the R200 dichotomy in full finite exactness: even a single persistent bit strictly outperforms both Endpoint~A and Endpoint~B, and separates all four clock/randomness classes.
+
+\begin{theorem}[Exact Four-Way Minimax Hierarchy and Low-Memory Witnesses; Theorem~2(b) / §7]
+\label{thm:four-way}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Exact four-way hierarchy at $(k,N,Q,q,W,p) = (2,2,4,2,1,1/4)$.)} Cold minimax risks obey
+  \begin{equation}\label{eq:four-way}
+    \underbrace{\frac{177}{1024}}_{\text{public, priv.}}
+    \;<\; \underbrace{\frac{1419}{8192}}_{\text{public, det.}}
+    \;<\; \underbrace{\frac{3739}{21504}}_{\text{auton., priv.}}
+    \;<\; \underbrace{\frac{11631}{65536}}_{\text{auton., det.}}
+    \;<\; \underbrace{\frac{93}{512}}_{\text{det.\ \eqref{eq:det-2b}}}
+    \;<\; \underbrace{\frac{3}{16}}_{\text{Endpoint B}}
+    \;<\; R_A.
+  \end{equation}
+  For general $p \in [1/4,1/2)$ and $k \ge 2$ ($\tau = 2p(1-p)$, $c_2 = \Delta+\Delta^2/2$, $c_k = \Delta+\Delta^2$ for $k>2$):
+  \begin{itemize}
+    \item Public private risk satisfies $d p - R^*_{\mathrm{pub,priv}} = I_k \le \frac{\tau c_k}{4M}$, with equality $I_2 = \frac{\tau c_2}{16}$ ($177/1024$ at $p=1/4$, equalizing all $4$ laws with split probability $\gamma = (3/2 - 2\Delta - \Delta^2)/3$) and $I_k \ge \frac{\sqrt{M}-1}{\sqrt{M}+1}\frac{\tau c_k}{4M}$ for even $k \ge 4$.
+    \item Autonomous private risk at $k=2$ is exact: $R^*_{\mathrm{aut,priv}} = \frac{3p}{4} - \frac{\tau}{16}g_{\mathrm{aut}}$, where $U=(1-p)^2$, $V=p^2+2p\Delta/3$, $\epsilon = \Delta^2/4$, $g_{\mathrm{aut}} = \frac{4c_2 - 6\epsilon U}{4-\epsilon}$ ($3739/21504$ at $p=1/4$), attained with initial minus probability $\beta = \frac{3U+V}{4-\epsilon}$ ($88/189$ at $p=1/4$).
+    \item For every $k \ge 2$ and $p \in [1/4,1/2)$, an autonomous deterministic rule with zero start (querying $w$ then $e_1$, saving $r$, and splitting on $w=e_1$ iff $4b+2Z+u < 3+4s$) achieves $R_t = dp - \frac{\tau\Delta}{8M}$ ($93/512$ at $k=2,p=1/4$).
+  \end{itemize}
+  \item \emph{(Cold zero-start tie rule and nonlinear warm witness.)} At $k\ge 2, W=1$, even $q\ge 2$, $Q=Nq$: querying $e_1$ $q$ times on $w \in \{0, e_1\}$ (keeping $s$ on a tie, answering $e_1$ from the \emph{updated} $s$) and $w$ $q-1$ times elsewhere yields exact risk
+  \begin{equation}\label{eq:cold-zero-start}
+    R_\theta = \frac{(M-2)e_q + \alpha}{M} + \frac{t(a_0 - \alpha)}{2(1-t)N}(1 - u^N),
+  \end{equation}
+  where $t = \Pr(\Bin(q,p)=q/2)$, $\alpha = \frac{e_q - t/2}{1-t}$, $u = 1 - \frac{2(1-t)}{M}$. At $(2,8,16,2,1,1/4)$ ($a_0=1$ zero start), $R = \mathbf{25022900109/137438953472} < 3/16$ (crossing $3/16$ between $N=6$ [$25534695/134217728$] and $N=7$ [$1396293063/7516192768$]; reusing a wrong flip restores $3/16$). Moreover, at $(k,N,Q,q,W,p) = (3,8,91,2,1,1/4)$ warm, storing only the nonlinear bit $t_3 \oplus t_1 t_2$ after $25$ votes per coordinate (first latency $77$) gives worst risk in $(0.17281, 0.17282) < 3/16$.
+  \item \emph{(Two autonomous bits attain the unrestricted $Q=q=1$ optimum for every $k \ge 2$.)} For $Q = q = 1$, unrestricted memory ($W \ge k+1$) attains $R^* = \frac{d}{2} - \frac{\Delta V_N}{2N}$ where $V_N = \frac{N}{M} + (1 - \frac{1}{M-1})(1 - (1 - \frac{M-1}{M})^N)$. Exactly \emph{two autonomous bits} ($4$ states) with private coins attain this unrestricted optimum for \emph{every} $k \ge 2$ and $p \in [1/4,1/2)$ (e.g.\ $1008966444517742055/2305843009213693952 < 29/64$ at $(4,15,1,1,2,1/4)$), whereas autonomous $W=1$ achieves only gain $1 - M^{-N}$ (cold) or $\max(1-M^{-N}, N/M)$ (warm), and even public $W=1$ strictly fails to reach $U_* = d + (N-1)/M$ ($1/12 \min(1, \Delta(N-1)/M) \le M(U_* - V_{\mathrm{bit}}) \le \min(H_*-1, 6\Delta(N-1)/M, 353)$).
+  \item \emph{(Exact 18-call 139-state production-paid witness; §7.4.)} At $(k,N,Q,q,W,p) = (2,256,18,1,8,1/4)$, a $139$-state cold autonomous deterministic controller taking $9$ votes per coordinate across $18$ training roots ($45$-state triangular blocks for $(t,j)$) achieves
+  \[
+    R = \frac{18(3/8) + 238[1 - (1-e_9)^2]/2}{256} = \frac{311124462449}{4398046511104} < \frac{39}{256},
+  \]
+  where $39/256 = 3/16 - 18/512$ is a hard lower bound for \emph{every} $W < 2$ policy (including public-clock adaptive competitors), and public B yields $741/2048$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1 (Four-way hierarchy).} For public private optimality at $k=2$, any first-root message $S_2 \in \{\pm 1\}$ with conditional mean $f(t)$ has $\sum_{w\ne 0}|\widehat{f}(w)| \le c_2 = \Delta + \Delta^2/2$ (padding to $2$ calls, each branch contributes $(1+y\Delta\chi_a)g_y/2$, and for $k=2$ opposite $\Delta^2/2$ terms cancel on distinct second addresses); root~$2$ gain on a split is at most $\tau c_2/16$. Mixing a basis $(a,b')$ and splitting $(1,0)$ with probability $\gamma$ equalizes all $4$ laws at $177/1024$. For autonomous private optimality, using dual priors $\mu_\sigma(t) = m_t P_t(\sigma)$ and $\nu_\sigma(t) = m_t(1+P_t(\sigma))$ ($m_0 = 1-\epsilon, m_t = 1$) forces any policy beating $g_{\mathrm{aut}}$ to follow agreement and split according to $\sigma$, where reusing state minus incurs a forced $6\epsilon$ excess in $T_-$, contradicting $\sum_\sigma \pi_\sigma(T_\sigma + \sum_t m_t G_{\sigma t}) \le (4-\epsilon)g_{\mathrm{aut}}$.
+
+For the two deterministic optima ($1419/8192$ public and $11631/65536$ autonomous), the attaining rules use $a = w$ ($w\ne 0$) or $a = 1+((2b+Z)\bmod 3)$ ($w=0$), querying $a$ then $a$ on $u=1$ or $1+(a\bmod 3)$ on $u=0$, with public gains $(2016, 1872, 1872, 1920)/256^2$ and autonomous gains $(1314, 1326, 1326, 1362)/256^2$ (vector denominator $256^2$ over $2$ roots). In the converse, every $2$-call deterministic leaf gain vector $y_t$ is coordinatewise dominated by $\{0, \pm 3\chi_w, -4\mathbf{1}\pm 8\chi_w\}$, and any state-transition event $h$ satisfies $J(h) = 3h_0 - h_1 - h_2 - h_3 \le 20$ (at most $16$ if $y=-3\chi_w$). In the public case, beating $1872$ forces $\sum A_t = 0$ and $J(P) \in \{316, 320\}$, ruling out integer solutions to $P_0 > 154 - \frac{32}{3}a_0, P_i < 50 + 32a_i$. In the autonomous case, $C_0 = A$ is forced; pruning all $55$ sorted first-vector arrays and $17^3$ second-vector triples across the $7$ pairwise inequalities leaves only $3$ arrays around $a = (-18,6,6,6)$, all violating $J(P) \le 320$. (All inequalities are certified in `audit.py` and `NoisyAmortizationCore.lean`.)
+
+\emph{Deterministic two-root rule~\eqref{eq:det-2b}:}
+\begin{equation}\label{eq:det-2b}
+  \text{Query } w \text{ then } e_1 \text{ (replies } u,r\text{); save } r; \text{ on } w=e_1 \text{ split, predict } 1 \iff 4b+2Z+u < 3+4s.
+\end{equation}
+Because $(b,Z,u)$ is uniform on $8$ values conditional on a split, the incoming bit accuracy on $e_1$ gives $R_t = dp - \frac{\tau\Delta}{8M}$ for every fixed law $t$.
+
+\emph{Part~3 (Two autonomous bits at $Q=q=1$).} Let $n=M/2$ and $r=e_k$. Define the quadratic sign $v_w = (-1)^{w_1 w_2 + \dots + w_{k-1}w_k}$ for even $k$, and the same on the first $k-1$ bits for odd $k$ with $v_r$ flipped to $-1$. Set $i(w) = w_k \in \{0,1\}$, and define the three local probabilities:
+\[
+  (x_0, x_1, x_r) = \begin{cases}
+    \big(\frac{2\Delta}{n},\; \frac{\Delta(2-x_0)}{n-1+\Delta},\; x_1\big), & k\text{ even},\\[4pt]
+    \big(\frac{6\Delta}{n},\; \frac{\Delta(3-\Delta)(2-x_0)}{n-1+2\Delta-\Delta^2},\; \Delta(2-x_0-x_1)\big), & k\text{ odd}.
+  \end{cases}
+\]
+From waiting state~$0$, on the first nonzero $w=a$, query $a$, answer $y = R_{\mathrm{call}}(a)$ (as $\pm 1$), and freeze into state $1$ if $y v_a = +1$, else state $2 + i(a)$. Thereafter, state $1$ predicts $v_w$, state $2+i(w)$ predicts $-v_w$, and the opposite negative state predicts $v_w$ with probability $x(w)$ and $-v_w$ otherwise. By the polar-form sums $A_u$ and $B_u$ on the punctured cube ($w\ne 0$), every nonconstant Fourier coefficient $\chi_u$ ($u\ne 0$) of the expected correlation vanishes identically, leaving exact correlation $\Delta/M$ per root for every fixed law $\theta$! For $W=1$ public, a dimension-free convolution identity $(a*c)(w)=0$ on $\mathrm{supp}(a)$ with $256$ special addresses in $\F_4^2 \times \F_2^{4+2+j} \times \F_2^{k-10-j}$ (formalized in Lean via XOR-convolution cancellation) bounds $M(U_* - V_{\mathrm{bit}}) \le 353$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.90]
+% Panel (a): Full hierarchy at (2,2,4,2,1,1/4)
+\begin{scope}[xshift=0cm,yshift=0cm]
+  \draw[fill=lvbg,draw=lvrule] (-0.2,-0.95) rectangle (7.0,3.85);
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0.3,0.45) -- (6.15,0.45) node[right,font=\scriptsize] {Risk};
+  \foreach \r/\lbl in {0.172/0.172, 0.177/0.177, 0.182/0.182, 0.188/0.188} {
+    \pgfmathsetmacro{\xp}{0.3 + (\r - 0.170)/0.020 * 5.4}
+    \draw[lvrule,thin] (\xp,0.45) -- (\xp,3.48);
+    \node[below,font=\scriptsize,lvslate] at (\xp,0.42) {\lbl};
+  }
+  % Bars (values: 0.17285, 0.17322, 0.17387, 0.17747, 0.18164, 0.18750)
+  \fill[lvteal]      (0.3,3.04) rectangle (1.07,3.30);
+  \fill[lvteal!65]   (0.3,2.56) rectangle (1.17,2.82);
+  \fill[lvnavy!85]   (0.3,2.08) rectangle (1.34,2.34);
+  \fill[lvamber]     (0.3,1.60) rectangle (2.31,1.86);
+  \fill[lvamber!55]  (0.3,1.12) rectangle (3.44,1.38);
+  \fill[lvslate!75]  (0.3,0.64) rectangle (5.02,0.90);
+  \draw[dashed,lvamber,thick] (5.02,0.45) -- (5.02,3.48);
+  \node[right,font=\scriptsize,lvteal,fill=lvbg,inner sep=1pt] at (1.13,3.17) {Pub., rand.\ $177/1024$};
+  \node[right,font=\scriptsize,lvnavy,fill=lvbg,inner sep=1pt] at (1.23,2.69) {Pub., det.\ $1419/8192$};
+  \node[right,font=\scriptsize,lvnavy,fill=lvbg,inner sep=1pt] at (1.40,2.21) {Aut., rand.\ $3739/21504$};
+  \node[right,font=\scriptsize,lvamber,fill=lvbg,inner sep=1pt] at (2.37,1.73) {Aut., det.\ $11631/65536$};
+  \node[right,font=\scriptsize,lvamber!90!black,fill=lvbg,inner sep=1pt] at (3.50,1.25) {Rule~\eqref{eq:det-2b} $93/512$};
+  \node[right,font=\scriptsize,lvslate,fill=lvbg,inner sep=1pt] at (5.08,0.77) {B: $3/16$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (3.4,-0.55) {(a) Exact hierarchy at $(2,2,4,2,1,\tfrac{1}{4})$};
+\end{scope}
+
+% Panel (b): Q=q=1 two autonomous bits + W=1 clock exponent gap
+\begin{scope}[xshift=7.4cm,yshift=0cm]
+  \draw[fill=lvbg,draw=lvrule] (-0.2,-0.95) rectangle (7.3,3.85);
+  \node[font=\scriptsize\bfseries,lvnavy] at (3.55,3.58) {Two autonomous bits ($Q=q=1$, all $k\ge 2$)};
+  \node[draw=lvnavy,fill=white,rounded corners=2pt,font=\scriptsize,align=center] (s0) at (1.05,2.52) {State $0$\\(wait on $w{=}0$)};
+  \node[draw=lvteal,fill=white,rounded corners=2pt,font=\scriptsize,align=center] (s1) at (5.15,3.02) {State $1$ ($y v_a{=}{+}1$)\\predict $v_w$};
+  \node[draw=lvamber,fill=lvsoftamber,rounded corners=2pt,font=\scriptsize,align=center] (s2) at (5.15,1.98) {States $2{+}i(a)$ ($y v_a{=}{-}1$)\\$-v_w$ / coin $x(w)$};
+  \draw[-{Stealth[length=1.6mm]},thick,lvteal] (s0) -- node[above,font=\tiny,sloped,midway] {$w=a\ne 0$} (s1);
+  \draw[-{Stealth[length=1.6mm]},thick,lvamber] (s0) -- (s2);
+  \draw[lvrule,thick] (0.1,1.42) -- (7.0,1.42);
+  \node[font=\scriptsize\bfseries,lvnavy] at (3.55,1.16) {Leading $W=1$ exponent gap ($p=1/4, q/r \ge 2$)};
+  \draw[-{Stealth[length=1.8mm]},thick,lvnavy] (0.3,0.40) -- (6.8,0.40);
+  \draw[lvteal,very thick] (2.0,0.28) -- (2.0,0.52);
+  \node[above,font=\tiny,lvteal] at (2.0,0.56) {$v_2^{\mathrm{aut}} \in (1.55975,1.55977)$};
+  \draw[lvamber,very thick] (5.0,0.28) -- (5.0,0.52);
+  \node[below,font=\tiny,lvamber] at (5.0,0.24) {$V_2^{\mathrm{pub}} \in (1.5600857,1.56192)$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (3.55,-0.55) {(b) Punctured-cube $W{=}2$ \& $W{=}1$ clock gap};
+\end{scope}
+\end{tikzpicture}
+\caption{Low-memory finite separations and clock gaps: (a) complete six-level risk ordering at $(k,N,Q,q,W,p) = (2,2,4,2,1,1/4)$ from Theorem~\ref{thm:four-way}; (b) two autonomous bits attaining the unrestricted $Q=q=1$ optimum for every $k \ge 2$ via punctured-cube quadratic signs $v_w$, and the strict $W=1$ leading exponent separation between autonomous $v_2^{\mathrm{aut}}$ and public $V_2^{\mathrm{pub}}$ in Theorem~\ref{thm:clock-gap}.}\label{fig:p5-sublaw}
+\end{figure}
+
+%=============================================================================
+\section{Charged Clocks, Cold Capacity Transition (\texorpdfstring{$V_W$}{V\_W}), and Sparse Public Schedules}
+\label{sec:p5-cold-clock}
+%=============================================================================
+
+Once memory reaches or exceeds the law dimension ($W \ge k$) in the cold game—where all training calls must fit within the production horizon $N$ and local latency $h = \min(q, T)$—two structural phenomena govern minimax reliability. First, an \emph{autonomous} learner receives no public root counter and must expend persistent states, error probability, or paid steps to pace its updates across time. Second, a \emph{public} clock separates state-index coordination from paid-path length, reducing the width requirement to an integer frontier recurrence $D_w(n)$ while creating a sharp startup threshold under vanishing channel bias. Between the small-budget regime $L \le k$ and the large-budget floor $L \ge A_0 k$ ($A_0 = 4 \cdot 10^6$), the unified transition scale $V_W$ bridges global code capacity, early-root directional accuracy, and within-root adaptivity.
+
+%-----------------------------------------------------------------------------
+\subsection{Charged autonomous clocks and exact square-width separations}
+\label{subsec:p5-charged-clocks}
+%-----------------------------------------------------------------------------
+
+At exact law memory $W = k$ ($K = M = 2^k$, $D_* = 1$), a cold learner can store one complete candidate law in its $K$ labels, leaving zero uncommitted state bits for an internal clock, validity flag, or retry balance.
+
+\begin{proposition}[Cold autonomous $W = k$: fixed-noise collapse and noise-uniform rate]
+\label{prop:cold-wk-aut}
+Consider the cold game at exact law width $W = k$ with autonomous clocks.
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{Fixed-noise collapse.} For any noise $p \in (0, 1/2)$ and any call budget $Q \ge 0$, every autonomous controller (including private initialization and randomization) obeys
+\begin{equation}
+  1 + F(N/k) \;\lesssim\; \cL(R^*_{\mathrm{aut}}) \;\lesssim\; 1 + F(N),
+  \qquad F(x) \asymp_p \min\{x,\, L_{\mathrm{call}}\},
+  \label{eq:cold-wk-aut}
+\end{equation}
+with logarithmic scale $\cL(R^*_{\mathrm{aut}}) = \Theta_p(1 + x)$ where $x = C r = C \min(q, T/N)$: up to fixed-noise constants, storing the law gives no order improvement over the single-root per-capita scale $x$ at \emph{any} total budget.
+\item \emph{Noise-uniform private rate.} Allowing $p$ to vary across $(0, 1/2)$ and allowing private randomization, define $v = \Delta^2 r$, $s = (L - k)_+/L$, and $t_* = \ln\bigl(1 + (1 + \min(z, k)) N / k\bigr)$. Then uniformly in $(p, k, N, Q, q)$ with $W = k$,
+\begin{equation}
+  \cL(R^*_{\mathrm{aut,priv}}) \;\asymp\; 1 + v + b_*',
+  \qquad b_*' \;=\; \min\{s\Delta r,\, \sqrt{s v t_*}\}.
+  \label{eq:cold-wk-unif}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof architecture]
+For the upper bound on $\cL$ (lower bound on risk), any stationary or transient autonomous Markov chain on $M$ labels cannot distinguish an incoming wrong label without paying enough to move; repeating a short self-loop or low-cost cycle before a costly suffix forces $R \gtrsim \exp(-O_p(1 + x))$ via the directed-cut and self-loop potential audited in \texttt{NoisyAmortizationCore.lean}. Conversely, when $s > 0$ at weak bias, the Hamming-syndrome group tree partitions the $M = 2^k$ labels using one-error Hamming syndromes~\cite{Hamming1950}, encoding each label as a law and reserving short return trips on rejected parity checks of an arbitrary group subset. Holding times inside the syndrome tree calibrate the effective update frequency without a validity bit, attaining \eqref{eq:cold-wk-unif}.
+\end{proof}
+
+Even when $W > k$, fixing the excess bits $W - k$ imposes an explicit saturation floor on cold autonomy that strictly separates it from public clocks.
+
+\begin{theorem}[Autonomous vs.\ public saturation and exact $k=W=1$ service]
+\label{thm:aut-pub-sat}
+For fixed $p \in (0, 1/2)$ in the cold game with $W \ge k$ ($D_* = 2^{W-k}$, $H = \ln_+(N/(1 + k/z))$):
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{Cold width saturation.} Under autonomous clocks,
+\begin{equation}
+  \cL(R^*_{\mathrm{aut}}) \;=\; \Theta_p\bigl(1 + z + \min\{H,\, z D_*\}\bigr),
+  \label{eq:aut-sat}
+\end{equation}
+attained via a capped random-walk test of depth $O_p(z D_*)$ with unanimous refresh resets. By contrast, a public clock attains
+\begin{equation}
+  \cL(R^*_{\mathrm{pub}}) \;=\; \Theta_p\bigl(1 + z + \min\{H,\, k\}\bigr) \quad (W = k),
+  \qquad
+  \cL(R^*_{\mathrm{pub}}) \;=\; \Theta_p(1 + z + H) \quad (W \ge k + 1).
+  \label{eq:pub-sat}
+\end{equation}
+\item \emph{Exact $k = W = 1$ binary service.} At $k = W = 1$, public time reduces leading error beyond autonomous time whenever $\ln N = hD + o(hD)$ with $hD \to \infty$, adding $h E_p$ to the leading exponent $h D$. In the finite instance $(k, N, Q, q, W, p) = (1, 6, 12, 2, 1, 1/4)$, a four-count discrete transition optimization yields the exact deterministic risks
+\begin{equation}
+  R^*_{\mathrm{aut,det}} \;=\; \frac{1234503179}{17179869184} \;\approx\; 0.0718575
+  \;>\;
+  R^*_{\mathrm{pub,det}} \;\le\; \frac{36671}{524288} \;\approx\; 0.0699444.
+  \label{eq:k1w1-exact}
+\end{equation}
+\item \emph{Sparse cold autonomy.} Whenever $N \ge (T + 2) K$ and $W \ge k + 1$, letting $\zeta = \max(z, z^{3/4})$ and accounting for acyclic graph area via a discrete curvature potential $\mathcal{A}(g)$ and budget-potential rounding with step margin $\frac{e_h}{512(T+1)}e^{-2m_*}$, the uniform scale across all noise levels and budgets is
+\begin{equation}
+  \cL(R^*_{\mathrm{aut}}) \;=\; \Theta\bigl(1 + \min\{L,\, H + z,\, \zeta\sqrt{D_*}\}\bigr)
+  \quad \text{(up to additive } O(1 + \ln(T+1)) \text{)}.
+  \label{eq:sparse-cold-aut}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+When the horizon $N$ is \emph{not} sparse relative to $K$—specifically in the autonomous retry band where a public clock is absent and retries consume excess roots—no internal clock prevents a sharp subexponential threshold. Let $B_c = r K = (T/N) K$, $d_0 = 1 + \ln_+(1/r)$, and $a = \ln(T/k)$. Outside the band $B_c \asymp_p d_0$, the autonomous scale matches \eqref{eq:sparse-cold-aut} plus $O_p(1 + \ln(T+1))$ whenever silent-root retry delays are placed before every attempt. Inside the band $B_c \asymp k$ with $a \to \infty$ and $a = o(k)$, define the silent-delay and type-transfer envelopes $U_h(m_h + F_1)$ and $U_h(m_h + F_0)$ (using projected exact-type blocks that check prefixes against a more favorable auxiliary noise law before transferring type probabilities). If $a \le c_p k / [\ln(ek)]^{\nu_p}$, the log inverse risk matches $U_h(m_h + F_0)$ up to multiplicative constants, separated from the acyclic rate by the need to put $l = \lceil J/r \rceil$ silent roots before each reset (witnessed explicitly at $q=1, T=\lceil A_0 k/C \rceil, N=\lceil k^3 \rceil, W=k+\lceil \log_2 \ln(ek) \rceil$, attaining $\Theta(\ln k)$ versus the acyclic $\sqrt{\ln k}$, and across the subexponential threshold at $q=1, W=k+\lfloor \frac{4}{5}\log_2 k \rfloor, T=\lceil \exp(k^{3/5}) \rceil$).
+
+%-----------------------------------------------------------------------------
+\subsection{The cold capacity transition (\texorpdfstring{$V_W$}{V\_W}) and adaptive address necessity}
+\label{subsec:p5-cold-trans}
+%-----------------------------------------------------------------------------
+
+Between the memory-starved boundary $L = k$ and the saturation floor $L = A_0 k$ ($A_0 = 4 \cdot 10^6$), the learner must simultaneously acquire $k$ law bits near channel capacity $C$ while still serving early production roots whose answers expire at each root deadline $h$. This forces a fundamental trade-off captured by Theorem~3 and the unified transition formula $V_W$.
+
+\begin{theorem}[Theorem 3: Cold capacity transition and shorter-parities construction]
+\label{thm:cold-trans-vw}
+Let $k < L < A_0 k$ with surplus $S = L - k$, root ratio $J_0 = T/h$, and scaled direction deficit $b = (J_0 / L)$ relative to capacity. Define the direction threshold
+\begin{equation}
+  \beta \;=\; z s \;=\; \frac{z(L-k)}{L}, \qquad \omega \;=\; \frac{W}{k J_0}, \qquad w_* \;=\; \frac{(1 - b)_+^2}{4},
+  \label{eq:thm3-thresh}
+\end{equation}
+and set
+\begin{equation}
+  F \;=\; S - J_0 + 2\min\Bigl\{\sqrt{\frac{W}{z}},\, \frac{J_0}{2}\Bigr\}, \qquad
+  g_W \;=\; \frac{(F_+)^2}{L}, \qquad
+  m \;=\; \begin{cases} \infty & \text{public time,} \\ \max(z, z^{3/4})\sqrt{D_*} & \text{autonomous time.} \end{cases}
+  \label{eq:gw-def}
+\end{equation}
+Define the unified cold transition scale
+\begin{equation}
+  \boxed{\; V_W \;=\; 1 + \max\bigl\{x,\, \min(g,\, H + z,\, H + g_W,\, m)\bigr\}. \;}
+  \label{eq:vw-unified}
+\end{equation}
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{Shorter-parities lemma.} For any block dimension $P \ge 1$ and noise bias $\Delta$, linear parity checks conditioned on a projected fair nuisance transcript admit a calibrated shorter-parity schedule of overhead
+\begin{equation}
+  L_{\mathrm{sh}} \;=\; P \exp\Bigl(C_0\bigl[\sqrt{\ln(eP)} + \Delta^{-1}\ln(e/\Delta)\bigr]\Bigr),
+  \label{eq:lsh-bound}
+\end{equation}
+requiring an initialization budget $n \Delta^2 \ge (3 - 2\sqrt{2} - o(1))\ln\bigl(1/(\mathcal{D}+\Delta^2)\bigr)$ when starting from a diffuse parity distribution of discrepancy $\mathcal{D}$.
+\item \emph{Unified matching bounds.} For public time with $W \ge k$ or autonomous time with $W \ge k + 1$, whenever $\Delta^{-1}\ln(e/\Delta) = o(\ln\ln k)$ (in particular at every fixed $p \in (0, 1/2)$), the minimax log inverse risk obeys
+\begin{equation}
+  \frac{V_W}{[\ln(ek)]^{1+o(1)}} \;\lesssim\; \cL(R^*) \;\lesssim\; V_W + \ln(ek),
+  \label{eq:vw-match}
+\end{equation}
+with no promised margin from capacity and no assumed relation between $N$ and $k$. At varying bias down to $\ln(1/\Delta) = o(\ln k)$, the ratio between the converse and the shorter-parities construction with a second expired-target estimate and RREF equation saving stays within $k^{o(1)}$.
+\item \emph{One-bit surplus example.} At $N = k$, $Q = \lceil (k + k^{2/3})/C \rceil$, $q = \lceil c k^{1/3}/C \rceil$, and public $W = k$ at fixed $p$, $\cL(R^*) = \Theta(\ln k)$ for every fixed $0 < c \le 1$, jumping to at least $k^{1/3}/(\ln k)^{1+o(1)}$ whenever $c > 1$.
+\end{enumerate}
+\end{theorem}
+
+The converse behind Theorem~3 combines a polynomial non-vanishing argument on adaptive lines over $\mathbb{F}_2^k$ (following Dvir~\cite{Dvir2008} and Li~\cite{Li2008}, extended to evolving $d$-row finite-field matrices where losing bases incurs factor $(j+1)2d\rho^{1/d}$ per Walsh kill) with an exact raw-word removal reduction so that stored past records never require uncharged workspace. Moreover, Theorem~3 exposes a strict separation between adaptive \emph{within-root} address selection and fixed-list decoders:
+
+\begin{proposition}[Strict necessity of adaptive within-root addresses]
+\label{prop:within-root-adapt}
+In the cold regime $k < L < A_0 k$, any policy whose within-root address list is fixed before observing current-root replies—even if allowed arbitrary adaptivity \emph{between} roots, arbitrary randomized list design, and arbitrary within-root stopping rules—satisfies
+\begin{equation}
+  \cL(R_{\mathrm{list}}) \;\lesssim\; 1 + x + H + \ln(1 + z) + \sqrt{z}\min(\beta, \sqrt{\beta}).
+  \label{eq:list-cap-converse}
+\end{equation}
+For the explicit family $k = N = n^3$, $Q = \lceil (n^3 + 2n^2)/C \rceil$, $q = \lceil n/C \rceil$ at fixed $p$ (or $\Delta = \exp(-(\ln k)^{4/5})$), every fixed-list strategy is capped at $\cL = O(\sqrt{n})$, whereas adaptive within-root queries at public $W = k$ or autonomous $W = k + 1$ achieve $\cL \ge n / (\ln n)^{1+o(1)}$ (and $n^{1+o(1)}$ at weak bias), forcing a growing number of within-root address deviations on a constant fraction of contexts.
+\end{proposition}
+
+%-----------------------------------------------------------------------------
+\subsection{Public clocks with \texorpdfstring{$N \gg Q$}{N >> Q}: width descent, integer frontier, and weak-bias startup}
+\label{subsec:p5-public-frontier}
+%-----------------------------------------------------------------------------
+
+When a public clock is available and the horizon $N$ vastly exceeds the call budget $Q$, serial reuse of mutable labels across disjoint public windows allows arbitrarily long schedules without memorizing which window is active.
+
+\begin{theorem}[Theorem 4: Width--path length trade-off and two-parameter integer frontier]
+\label{thm:pub-frontier}
+Work cold with $K = 2^W$, $1 \le h \le T$, $B = 1 + \ln(eT)$, and $\alpha_p = \frac{\lambda}{|\ln p| + \lambda}$.
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{Universal width--length bound.} Across both clocks and private randomization,
+\begin{equation}
+  \cL(R^*) \;\le\; \ln 4 + C_K \ln(1/p) \sqrt{h T}\, B^{2(K-1)}.
+  \label{eq:width-path-bound}
+\end{equation}
+\item \emph{Fixed public width.} For fixed $(p, k, W)$ with $W \ge k + 1$ and $K \ge 8$,
+\begin{equation}
+  1 + \min\Bigl\{H + z,\, \frac{\sqrt{hT}}{B^{1/(2\alpha_p)}}\Bigr\}
+  \;\lesssim_{p,k,W}\; \cL(R^*) \;\lesssim_{p,k,W}\;
+  1 + \min\bigl\{H + z,\, \sqrt{hT}\, B^{2(K-1)}\bigr\},
+  \label{eq:fixed-pub-k8}
+\end{equation}
+whereas at $K = 4, k = 1, W = 2$, the exact minimax power in $T/h$ drops strictly to
+\begin{equation}
+  \kappa_h \;=\; \frac{\ln(1 - p^h)}{\ln(1 - (1-p)^h)}, \qquad
+  \gamma \;=\; 1 - \kappa_h, \qquad
+  \alpha_{p,h} \;=\; \frac{\gamma}{1 + \gamma},
+  \label{eq:four-label-alpha}
+\end{equation}
+so that $\cL(R^*)$ lies within powers of $\ln(eT)$ of $1 + \min\{H + z,\, h(T/h)^{\alpha_{p,h}}\}$ (at $p = 1/4, h = 1$, $\alpha_{1/4,1} = \ln 3 / \ln 12 < 1/2$).
+\item \emph{Two-parameter integer frontier (Theorem 4).} Assume fixed $p$, $L \ge A_0 k$, $W \ge k + 1$, $K \ge 8$, $n = \lceil T/h \rceil$, and $w = K - M + 2$. Initialize the noise-free integer triple closure with permanent exits $(0, n, 0)$ and $(n, 0, 0)$ and iterate at most $w$ triples per layer under
+\begin{equation}
+  (u, v, t) \;=\; \bigl(\min(u_0, 1 + u_1),\, \min(1 + v_0, v_1),\, 1 + \max(t_0, t_1)\bigr), \qquad t \le n,
+  \label{eq:int-frontier-rec}
+\end{equation}
+letting $D_w(n)$ be the maximum $\min(u, v)$ attained. With $V = 1 + \min\{H + z, h D_w(n)\}$ and $a_p = 200 + 4/\alpha_p$,
+\begin{equation}
+  \frac{V}{C_p B^{a_p}} \;\le\; \cL(R^*_{\mathrm{pub}}) \;\le\; C_p V.
+  \label{eq:thm4-sandwich}
+\end{equation}
+In particular, whenever $K - M \ge C_p 2^d \bigl(d + (1 + \ln(1+y))^2\bigr)$ ($y \le \min(H, L)$), quantized binary vote trees recover $\cL(R^*_{\mathrm{pub}}) \gtrsim_p 1 + z + y d/k$, attaining the full scale $1 + \min(L, H + z)$ as soon as $K \ge (1 + \ln(1 + \min(H, L)))^{2+\epsilon}$.
+\item \emph{Noise-uniform catalog and weak-bias startup threshold.} Defining $A_K$ via an $N$-independent grid closure over $M$-dimensional error vectors ($\mathcal{B} = 1 + \ln(T+1)$), the noise-uniform public scale satisfies $c V_{\mathrm{unif}} - C_0 b \le \cL(R^*) \le C_0(V_{\mathrm{unif}} + b)$ with $b \in \{\mathcal{B}, \mathcal{B}^4, \mathcal{B}^2\}$. At vanishing bias $U = \max(1, z^{-1/2})$, setting $n_* = 1 + k/z + U^3/D_*$, $H_* = (\ln(N/n_*))_+$, and $Y = \min(L, H_* + z)$ yields the startup law: for $K \ge U^\epsilon$,
+\begin{equation}
+  \cL(R^*_{\mathrm{pub}}) \;=\;
+  \begin{cases}
+    \Theta_\epsilon\bigl(1 + z + \min(H_*, k + \min(h\Delta, \sqrt{z \ln\lfloor T/h \rfloor}))\bigr) & (W = k), \\
+    \Theta_\epsilon(1 + Y) & (W \ge k+1,\, K \ge [\ln(1+Y)]^{2+\epsilon}).
+  \end{cases}
+  \label{eq:startup-thresh}
+\end{equation}
+Thus at $k = n$, $\Delta = 2^{-n}$, $q = 1$, $Q = N = \lceil 2^{cn} \rceil$ ($c > 2$), $W = n + \lfloor bn \rfloor$, risk remains $\Omega(1)$ for $c \le 3 - b$ despite $L \gg k$, and drops exponentially in $n$ for $c > 3 - b$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline for Theorem 4 and the four-label exponent]
+The geometric area lemma~\eqref{eq:width-path-bound} tracks origin rectangles $[0,u]\times[0,v]$ of capped conditional log-error vectors $(u,v) = (\min\{T,-\log_{1/p}\alpha\},\min\{T,-\log_{1/p}\beta\})$ backwards from the decision axes across layers containing at most $K$ live corners over an arbitrary downward-closed base $D$. Splitting at path cost $t/2$ decouples high vertices from $K-1$ low widths; shifting rectangles toward their upper-right corners by $\epsilon$ yields a recursive area bound $F_K(T) \le c_K hT B^{4(K-1)}$. For $K = 4$ ($k=1, W=2$), postprocessing $h$ direct tests yields the exact binomial tail optimizer $\kappa_h$ in \eqref{eq:four-label-alpha}; a two-state survival comparison along rare trajectories limits the longest supported excursion between high-protection vertices, giving $h(T/h)^{\alpha_{p,h}}$. For $K \ge 8$, rounding $(u, v)$ onto mesh $b > h$ embeds any real layered experiment into \eqref{eq:int-frontier-rec} at probe cost at most $1 + T/(b-h)$, losing at most $10$ ordinary labels across a multigraph edge-ordering schedule ($D_{w-10}(n) \gtrsim B^{-160} D_w(n)$) while bounding idle training duration within $e^{-H/2}$. Finally, the weak-bias threshold $U^3/D_*$ stems from an acyclic $O(jK)$-node unrolling of the first $j$ roots ($\cL \lesssim 1 + z + z^{3/4}\sqrt{j D_*}$) matched by hierarchical signed counters whose per-level rounding errors stay unbiased up to $O_\gamma(b)$ labels and $O_\gamma(U^3/b)$ duration.
+\end{proof}
+
+%=============================================================================
+\section{Finite Optimization, Vanishing-Bias Obstructions, Phase Diagram, Verification, and Literature}
+\label{sec:p5-synth}
+%=============================================================================
+
+Where asymptotic orders leave finite constants or small-signal thresholds unresolved, the contract admits exact and relative-approximation characterizations whose optimization effort is strictly confined to \emph{offline design time}. At execution time, the persistent learner receives only its current integer state $s \in [K]$, fresh record $(b_i, w_i, Z_i)$, and sequential binary replies, erasing every auxiliary tree pointer and local choice at each root deadline.
+
+%-----------------------------------------------------------------------------
+\subsection{Relative \texorpdfstring{$(1+\epsilon)$}{(1+epsilon)} approximation in bit-polynomial horizon time (Theorem 5)}
+\label{subsec:p5-thm5}
+%-----------------------------------------------------------------------------
+
+A naive rounding of transition probabilities to precision $1/N$ appears necessary across $N$ production roots. Using the first-level Fourier growth bound of Steinke, Vadhan, and Wan~\cite{SteinkeVadhanWan2017} paired with a tilted first-hit potential, relative risk approximation decouples from exponential horizon scaling.
+
+\begin{lemma}[Relative finite-width variation estimate]
+\label{lem:rel-svw}
+Consider any inhomogeneous layered Markov chain of width $w \ge 2$ over $n$ transitions with terminal payoff in $[0, 1]$, conditional remaining expectation $Z_i$, and root value $r_0 = Z_0 > 0$. Setting $d_n = \lceil 1 + 2\log_2 n \rceil$ and $G = 4(2 d_n)^{w-2}$, a Fourier half-split representation of each transition distribution gives $\sum_{i < n} \E|Z_{i+1} - Z_i| \le G$, and tilting suffix laws across dyadic bands $b = 2^j r_0 \le 1$ by $(Z_n + b)/(x + b)$ yields
+\begin{equation}
+  \sum_{i < n} \E|Z_{i+1} - Z_i| \;\le\; 6 G\, r_0\bigl(3 + \log_2(1/r_0)\bigr).
+  \label{eq:rel-var}
+\end{equation}
+Consequently, if two transition-matrix sequences satisfy $|v - v'| \le \eta \min(v, v') + \tau$ entrywise for a terminal reward in $[a, 1]$ ($a > 0$), linear interpolation bounds smoothed expected rewards via
+\begin{equation}
+  \bigl|\ln r_{\mathrm{new}} - \ln r_{\mathrm{old}}\bigr| \;\le\; 6 G \eta\bigl(3 + \log_2(1/a)\bigr) + \frac{n w \tau}{a}.
+  \label{eq:sim-sub}
+\end{equation}
+\end{lemma}
+
+\begin{theorem}[Theorem 5: Bit-polynomial relative minimax approximation]
+\label{thm:bitpoly-approx}
+Under either clock, either timing, and either deterministic or private policies, given rational $p \in (0, 1/2)$ of bit length $l_p$ and any relative tolerance $0 < \epsilon \le 1$, a deterministic dynamic program over geometrically rounded block summaries returns a feasible persistent program and a rational certificate $U$ obeying
+\begin{equation}
+  \frac{U}{1 + \epsilon} \;\le\; R^* \;\le\; R_{\mathrm{program}} \;\le\; U,
+  \label{eq:thm5-cert}
+\end{equation}
+using at most
+\begin{equation}
+  \bigl(3 + T + l_p + \lceil\log_2(N + 2)\rceil + K + M + 1/\epsilon\bigr)^{O((K+M)^8)}
+  \label{eq:thm5-ops}
+\end{equation}
+bit operations. For fixed $(k, W)$, design complexity is polynomial in $T$ and polylogarithmic in $N$.
+\end{theorem}
+
+\begin{proof}[Algorithmic structure]
+For each production block of length $b'$, represent a candidate policy segment by $M$ exact-dimension $K \times K$ stochastic transition matrices $P_\theta$, expected error/success vectors $(e_\theta, 1 - e_\theta)$, and a single law-independent integer $K \times K$ maximum-spend matrix $c(s, t) \in \{-\infty, 0, \dots, T+1\}$ on positive-support paths. Block concatenation combines left fraction $\alpha$ via
+\begin{equation}
+  e_{12} \;=\; \alpha e_1 + (1 - \alpha) P_1 e_2, \qquad
+  c_{12}(s, t) \;=\; \max_u \bigl\{c_1(s, u) + c_2(u, t)\bigr\}.
+  \label{eq:block-concat}
+\end{equation}
+At a mesh $\eta = \epsilon / (2^{14} J G b_0)$ and $\tau = \epsilon a / (2^{10} J n w)$ with $J = 4 + \lceil\log_2(N+1)\rceil$ and $m_0 = 4^{-(T+1)}$, one-root deterministic trees (and Carath\'eodory mixtures of size at most $D_0 = M(K+2)+1$ for private coins) are compressed into one representative per exact cost matrix and geometric cell tuple. Autonomous policies raise the single root summary to power $N$ by binary squaring; public policies recursively split length $N$ into floor/ceiling halves over $O(\log N)$ levels, preserving one witness per cell and storing back-pointers in read-only program tables. Lower-rounded dyadic arithmetic across at most $2n$ internal tree nodes restricts numerical error below $\tau/16$, certifying \eqref{eq:thm5-cert} against the $K+2$-state evaluation chain via \eqref{eq:sim-sub}. For irrational $p$, coupling with rational $p'$ satisfying $T|p - p'| \le \epsilon m_0 / 16$ preserves the $1+\epsilon$ guarantee.
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{Exact dynamic programs and vanishing-bias obstructions (Theorem 6)}
+\label{subsec:p5-thm6}
+%-----------------------------------------------------------------------------
+
+When $\Delta \to 0$, $\cL(R^*) = \Theta(1)$ hides the exact phase transition at which a learner first improves strictly over the no-data random-guess floor $d/2$. Measuring instead the \emph{advantage over chance} $I = d/2 - R^*$ reveals sharp separations across clocks, private coins, and local caps.
+
+\begin{theorem}[Theorem 6: First advantage over chance at fixed width]
+\label{thm:first-adv}
+In the cold game with $T, h > 0$ and $K = 2^W \ge 2$, define $B(a, n) = \sqrt{a\min\{a, 1 + \ln n\}}$, $n_0 = T/h$, $U = B(h, n_0)(1 + \ln n_0)^{K-2}$, and $V = B(T/N, N)$. Uniformly in $(N, T, h, p)$ up to $(k, K)$-dependent constants, the minimax advantage $I = d/2 - R^*$ satisfies:
+\begin{equation}
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{l|l}
+\hline
+\textbf{Policy class} & I \;\asymp_{k,K} \\
+\hline
+\text{Public clock, deterministic or private} & \min\{1,\, \Delta U\} \\
+\text{Autonomous, } K \ge 4,\text{ deterministic or private} & \min\{1,\, \Delta(\sqrt{h} + V)\} \\
+\text{Autonomous private, } K = 2,\ T \ge \lfloor N/2 \rfloor & \min\{1,\, \Delta V\} \\
+\text{Autonomous, } K = 2,\ T < \lfloor N/2 \rfloor,\text{ either} & N^{-1}\min\{1,\, \Delta\sqrt{h}\} \\
+\hline
+\end{array}
+\label{eq:thm6-table}
+\end{equation}
+At $k = 1, K = 4, h = 1, N \ge T \to \infty$, public time achieves constant advantage at $\Delta \asymp (\ln T)^{-2}$ via a $(K-1)$-level NOR-tree of block majorities, whereas autonomy remains $O(\Delta)$. Moreover, idle horizon time cannot turn $\ln T$ into $\ln N$.
+\end{theorem}
+
+For deterministic autonomous machines at $W = 1$ ($K = 2$), eliminating private initialization introduces a provable penalty quantified both asymptotically and by Matveev's bound on linear forms in logarithms~\cite{Matveev2000}:
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{Private-initialization separation.} When $W = 1$, $T = N h$, $h = q \ge 1$, $D_0 = 2^{h+k+2}$, and $N \ge 2 D_0^2$,
+\begin{equation}
+  I_{\mathrm{det}} \;\asymp_k\; \min\bigl\{1,\, \Delta B(h, 1 + N\Delta\sqrt{h})\bigr\},
+  \qquad
+  I_{\mathrm{priv}} \;\asymp_k\; \min\{1,\, \Delta h\}.
+  \label{eq:det-priv-sep}
+\end{equation}
+At fixed $k$, $N = \lceil e^{4h} \rceil$, $\Delta = N^{-2}$, the ratio $I_{\mathrm{priv}}/I_{\mathrm{det}}$ grows as $\sqrt{h}$. Explicitly, for $(k, N, Q, q, W, p) = (1, 2^{39}, 16 \cdot 2^{39}, 16, 1, \frac{1-\Delta}{2})$ with $\Delta = N^{-4}$, exact rational bounds give $I_{\mathrm{det}} \le 3.1\Delta < 3.9\Delta \le I_{\mathrm{priv}}$.
+\item \emph{Linearized binary frontier.} For arbitrary $T \ge N$ at $K = 2$ with fixed zero start and $r = T/N$, $\delta = \Delta\sqrt{r}$, an integer recurrence tracking one-root transitions and first $\Delta$-derivatives $(v_\pm, d_\pm) \mapsto \bigl(\frac{v_+ + v_-}{2}, \frac{d_+ + d_- + (-1)^{u\cdot\theta}(v_+ - v_-)}{2}\bigr)$ defines $\Lambda = \max \min_\theta [G_\theta(0) + \Delta G_\theta'(0)]$. By bounding $|G_\theta''(t)| = O(r\ln(eN))$, deterministic gain obeys $|I_{\mathrm{det}} - \Lambda| \lesssim \delta^2\ln(eN)$ and matches $\max(\delta, \Lambda)$ for $\delta < N^{-1/2}$.
+\item \emph{Matveev obstruction and pure cap separation.} For fixed $k$, $N \to \infty$, $n = \lceil\log_2 N\rceil$, $n \le r \le h = o(N)$, and $A = \ln(1/\delta) \gg (h + \ln N)^2 \ln N$, the null average gain $G_\theta(0) = u + v(1-\gamma)^N$ uses dyadic rationals of log height $O_k(h + \ln N)$. Applying Matveev~\cite[Corollary~2.3]{Matveev2000} to $N\ln(1-\gamma) - \ln(-u/v)$ rules out near-exact transient cancellation, yielding
+\begin{equation}
+  I_{\mathrm{det}} \;\asymp_k\; \Delta B(r, 1 + N/A).
+  \label{eq:matveev-gap}
+\end{equation}
+Hence at $N = 2^n$, $W = 1$, $Q = 2 n N$, $\Delta = 2^{-N}$ ($r = 2n$), lifting \emph{only} the local cap from $q = 2n$ to $q = N$ (leaving total budget $Q$ unchanged) strictly increases deterministic gain from $\Theta_k(\Delta\sqrt{n})$ to the private rate $\Theta_k(\Delta n)$.
+\end{enumerate}
+
+For small finite parameters, exact Bayes minimax benchmarks with full history are computed via the unnormalized dynamic program ($v_{u,y}(a) = v(a)\Pr(y\mid a, u)$, $m(v, w) = \min_{z \in \{0,1\}} \sum_{a : a\cdot w = z} v(a)$):
+\begin{equation}
+\begin{aligned}
+  S(v, 0, t) &= 0, \qquad
+  S(v, n, t) \;=\; M^{-1}\sum_w A\bigl(v, w, \min(q, t), n, t\bigr), \\
+  A(v, w, j, n, t) &= \min\Bigl\{m(v, w) + S(v, n-1, t),\;
+    \mathbf{1}_{j > 0} \min_u \sum_{y=0}^1 A(v_{u,y}, w, j-1, n, t-1)\Bigr\}.
+\end{aligned}
+\label{eq:dp-rec}
+\end{equation}
+Table~\ref{tab:dp-optima} records the exact rational comparisons generated by \eqref{eq:dp-rec} together with the exact width-$1$ Bayesian optimization \texttt{one\_bit\_bayes} at $(k, N, q, Q, W, p) = (2, 2, 2, 4, 1, 1/4)$, which achieves pooled risk $177/1024$ (Theorem~\ref{thm:four-way}).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact full-history dynamic programming values from \eqref{eq:dp-rec} vs.\ universal cut \eqref{eq:univ-cut} and Endpoint~B at $p = 1/4$.}
+\label{tab:dp-optima}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(k, N, T, q)$ at $p = 1/4$ & Universal cut \eqref{eq:univ-cut} & Full-history optimum \eqref{eq:dp-rec} & Endpoint B (public) \\
+\midrule
+$(1, 5, 5, 1)$ & $53/1024$ & $469/5120$ & $1/8$ \\
+$(2, 4, 4, 1)$ & $15/128$  & $363/2048$ & $3/16$ \\
+$(2, 3, 5, 2)$ & $159/2048$ & $305/2048$ & $3/16$ \\
+$(3, 2, 2, 1)$ & $7/32$    & $7/32$     & $7/32$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------
+\subsection{Unified phase diagram, open gaps, and fail-closed non-claims}
+\label{subsec:p5-phase-diagram}
+%-----------------------------------------------------------------------------
+
+Table~\ref{tab:phase-diagram} assembles the full regime-by-regime synthesis across all parameters $(k, W, N, Q, q, p)$, timing contracts (warm vs.\ cold), and clock interfaces (autonomous vs.\ public). Throughout, a matched scale $a$ denotes $\cL(R^*) = \Theta(1 + a)$, while edge cases $Q=0$ (risk $d/2$), $q=0$ cold ($d/2$), $p=1/2$ ($d/2$), and $N=1$ cold ($d e_h$) hold across all widths.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}p{0.27\textwidth}p{0.68\textwidth}@{}}
+\caption{Complete unified phase diagram across timing, clock, width, and call-budget slices.}
+\label{tab:phase-diagram} \\
+\toprule
+\textbf{Parameter slice} & \textbf{Minimax logarithmic scale $\cL(R^*)$, exact limits, or bounding equations} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Parameter slice} & \textbf{Minimax logarithmic scale $\cL(R^*)$, exact limits, or bounding equations} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$W = 0$, every horizon & Exact Eq.~\eqref{eq:scales}; finite A/B switches and 5-call reversal $p_* \in (0.3106016, 0.3106017)$ (Theorem~\ref{thm:p5-switch}). Public B spends on $Q < N$; autonomous B cannot call. \\
+$W < k$, all timings/clocks & Uniform scale $\Theta(1 + x)$; at $Q \ge Nq$, Endpoint~B is within risk factor $8/3$ (Theorem~\ref{thm:sublaw-scale}). Sharp high-confidence $R^*_{\mathrm{aut}} \sim e_q/2$ at $W = k-1$. \\
+$W < k$, fixed $N \ge 2$ & Finite-$N$ deficit in Theorem~\ref{thm:clock-gap}; at $K, x \to \infty$, $\cL \sim \min(E_p h, \alpha_N E_p T)$ with pooled penalty $\exp(\Theta_N(L/K^2))$. \\
+$W < k$, fixed $W$, $N, x \to \infty$ & Strict clock separation: at $W=1, p=1/4, q/r \ge 2$, $\cL/(E_p r) \in [1.55975, 1.55977]$ (aut.) vs.\ $[1.5600857, 1.56192]$ (pub.); reservoir cost $A(4/K + \ln N / N)$. \\
+$W < k$, $W, N, x \to \infty$ & Aut.: $\sim \min(E_p q, D r)$; pub.: $\sim \min(E_p q, D r / \eta_0)$ when $k = o(Nx)$; least width beating $Dr$ is $\max(k/2, k - \log_2(N/\ln(eN))) + O(1)$. \\
+Warm, $W \ge k$ & Uniform scale $\Theta(1 + \max(x, g))$; normal switch at $F_* = 2 e_q$; private $W = k$ transfers uncertain laws at explicit boundary cost (Theorem~\ref{thm:warm-scale}). \\
+Zero rate, $k \ge 2$, $k = o(L)$ & Burnashev exponent $F_p = E_p - \ln\cosh(\lambda/6)$: warm $W \ge k, N \ge 2$ gives $\cL \sim F_p T$; cold $h = o(T)$ gives $\min(F_p T, H + \ln(1/e_h))$ (Theorem~\ref{thm:burnashev}). \\
+Warm moderate surplus, $s \to 0^+$ & $R^*/(\rho_Q e_h) \to 1$ iff $\min(s z \sqrt{N}, z) \to 0$; quadratic width threshold $W-k \asymp C N^2$ at $q=1$; global ratio sharp at $N s^2 \to \infty$. \\
+Normal window + production & At $p=1/4, q=1, T \approx k/C, N=2T$: $W=2k$ gives cold $[0.35632, 0.35985]$, warm $[0.23815, 0.24168]$; $W = kT$ gives warm $[0.2260630161, 0.2260630162]$ (Theorems~\ref{thm:quad-q1}--\ref{thm:quad-q2}). \\
+Cold $L \le k$, every width & Uniform scale $\Theta(1 + x)$; global acquisition cannot beat immediate per-root majority. \\
+Cold $W = k$, autonomous & Fixed-$p$: $\Theta_p(1+x)$ for \emph{all} $Q$; uniform-$p$ private: $\Theta(1 + v + \min\{s\Delta r, \sqrt{s v t_*}\})$ via Hamming-syndrome group tree (Proposition~\ref{prop:cold-wk-aut}). \\
+Cold saturation, fixed $p$, $W \ge k$ & Autonomous: $\Theta_p(1 + z + \min(H, z D_*))$; Public: $\Theta_p(1 + z + \min(H, k))$ at $W=k$, $\Theta_p(1 + z + H)$ at $W \ge k+1$ (Theorem~\ref{thm:aut-pub-sat}). \\
+Cold $L \ge A_0 k$, sparse aut. & At $N \ge (T+2)K, W \ge k+1$: $\Theta(1 + \min(L, H+z, \zeta\sqrt{D_*}))$ uniformly up to $O(1+\ln(T+1))$. Inside retry band $B_c \asymp k$: $U_h(m_h + F_0)$ (Theorem~\ref{thm:aut-pub-sat}). \\
+Cold $L \ge A_0 k$, public $K \ge 8$ & Fixed $p$: $\Theta_p(1 + \min(H+z, h D_{K-M+2}(\lceil T/h \rceil)))$ within $B^{a_p}$ (Theorem~\ref{thm:pub-frontier}); attains $1+\min(L, H+z)$ at $K \ge [\ln(1+\min(H,L))]^{2+\epsilon}$. \\
+Cold $K = 4, k = 1, W = 2$, public & Exact exponent $\alpha_{p,h} = (1-\kappa_h)/(2-\kappa_h)$ with $\kappa_h = \ln(1-p^h)/\ln(1-(1-p)^h)$; at $p=1/4, h=1$, $\alpha_{1/4,1} = \ln 3 / \ln 12 < 1/2$ (Eq.~\eqref{eq:four-label-alpha}). \\
+Cold $k < L < A_0 k$ (capacity trans.) & Public $W \ge k$ or autonomous $W \ge k+1$: $\cL \in [V_W/(\ln(ek))^{1+o(1)}, O(V_W + \ln(ek))]$ when $\Delta^{-1}\ln(e/\Delta) = o(\ln\ln k)$ (Theorem~\ref{thm:cold-trans-vw}). Fixed within-root lists capped at $O(\sqrt{n})$ vs.\ $\ge n/(\ln n)^{1+o(1)}$ adaptive (Proposition~\ref{prop:within-root-adapt}). \\
+Cold weak-bias startup ($U = z^{-1/2}$) & Threshold $n_* = 1 + k/z + U^3/D_*$: matched at $W=k$ and above $k$ when $K \ge [\ln(1+Y)]^{2+\epsilon}$; strict cutoff $c = 3 - b$ at $Q=N=2^{cn}, \Delta=2^{-n}$ (Theorem~\ref{thm:pub-frontier}). \\
+Vanishing-bias advantage ($I = d/2 - R^*$) & Four-regime minimax table \eqref{eq:thm6-table}; Matveev obstruction $I_{\mathrm{det}} \asymp_k \Delta B(r, 1+N/A)$ separates $q=2n$ vs.\ $q=N$ at fixed $Q=2nN, \Delta=2^{-N}$ (Theorem~\ref{thm:first-adv}). \\
+General finite tuples & Bit-polynomial $(1+\epsilon)$ certificate $U$ in time $(3+T+l_p+\log N+K+M+1/\epsilon)^{O((K+M)^8)}$ (Theorem~\ref{thm:bitpoly-approx}); exact full-history DP \eqref{eq:dp-rec}. \\
+\end{longtable}
+\endgroup
+
+\begin{calloutbox}{Explicit Open Analytic Gaps and Fail-Closed Non-Claims}
+To preserve strict separation between established results and open frontiers:
+\begin{itemize}[leftmargin=1.3em,itemsep=2pt]
+\item \textbf{Remaining analytic gaps.} Near capacity with rapidly vanishing bias ($\ln(1/\Delta) \gtrsim \ln k$) and $z \gg H$, $s \to 0$, uniform gaps in $V_W$ may exceed $k^{o(1)}$; intermediate quadratic-width limiting risks at $q = 2$ (bracketed in $[7/32, 0.23603)$) and intermediate-width public exponents between fixed $K$ and $K \ge B^3$ (implicit in $D_w(n)$) remain open; full reliability functions outside the stated normal/moderate/zero-rate limits are not claimed.
+\item \textbf{Fail-closed non-claims.} All theorems, finite fractions, and machine-checked bounds govern solely the synthetic hard-budget BSC linear-functional game defined in Section~\ref{sec:p5-contract}. Nothing in this monograph asserts or simulates empirical evaluation on physical neural architectures (such as Qwen or large language models), Monte Carlo estimates, hardware traces, wall-clock execution efficiency, or fast practical solvers for general POMDPs.
+\end{itemize}
+\end{calloutbox}
+
+%-----------------------------------------------------------------------------
+\subsection{Primary-literature stress test and comparative provenance}
+\label{subsec:p5-literature}
+%-----------------------------------------------------------------------------
+
+Following our comparative provenance audit across adjacent fields, the thematic synthesis below delineates exact mathematical overlaps from genuine structural boundaries under our hard-budget persistent contract.
+
+\begin{itemize}[leftmargin=1.4em]
+\item \textbf{Streaming parity learning vs.\ controlled informative queries.} Passive bounded-memory lower bounds—Raz~\cite{Raz2016,Raz2019}, Garg, Raz, and Tal~\cite{GargRazTal2018}, and the noisy matrix-extractor lower bounds of Garg, Kothari, Liu, and Raz~\cite{GargKothariLiuRaz2021} ($\Omega(k^2/\varepsilon)$ bits)—assume uniformly sampled passive rows. Importing those lower bounds directly would fail even on a scheduled coordinate learner ($O(k)$ bits): here production directions $w_i$ are uniform, yet informative queries $u$ are actively chosen. The one-state cut~\eqref{eq:univ-cut} relies only on uniformity of the next requested functional, whereas the fiber-rank converse in Theorem~\ref{thm:cold-trans-vw} exploits joint uniformity of earlier requested production directions and the learner's own accuracy on them. Similarly, Blais, Tan, and Wan~\cite{BlaisTanWan2015} isolate weight-$1,2$ correlations at parity decision-tree leaves by depth; Theorem~\ref{thm:quad-q2} augments this with orientation-rank control and an early-loss cumulative payment cut.
+
+\item \textbf{Ultrasmall codes, hypercube tilings, and finite-field polynomials.} In the five-call switch (Theorem~\ref{thm:p5-switch}), Dong and Yang~\cite{DongYang2020} (building on Chen, Lin, and Moser~\cite{ChenLinMoser2013}) show the $(2,2,1)$ linear code is ML-optimal among 4-message length-5 BSC codes, which matches our fixed list+decoder line ($161/1024$); our theorem further characterizes adaptive four-table menus and the exact $p_*$ reversal. In Section~\ref{sec:p5-sublaw}, Gruslys' hypercube isomorphism tiling~\cite{Gruslys2016}, MacWilliams identities~\cite{MacWilliams1963}, Delsarte scheme bounds~\cite{Delsarte1973}, Bland pivoting~\cite{Bland1977}, Rothaus bent functions~\cite{Rothaus1976}, and Maiorana--McFarland vectorial maps~\cite{AnbarKalayciMeidl2021} appear as structural building blocks for punctured-cube and $W=1$ equalizers, while the directional optimization over missing zero rows and exact worst-law balance under hard caps is specific to this contract. The vanishing-polynomial method of Dvir~\cite{Dvir2008} and Li~\cite{Li2008} underlies our evolving-matrix projection converse, adapted to adaptive line choices and basis-loss counts.
+
+\item \textbf{Finite-memory testing, group testing, and Hamming partitions.} Classical finite-statistic hypothesis testing (Cover~\cite{Cover1969}, Hellman--Cover~\cite{HellmanCover1970} whose 2-state formula yields $\alpha = p^2/(p^2+(1-p)^2)$, Cover--Freedman--Hellman~\cite{CoverFreedmanHellman1976}, and deterministic restrictions in Berg--Ordentlich--Shayevitz~\cite{BergOrdentlichShayevitz2020}) studies two hypotheses under i.i.d.\ stationary streams without per-root query budgets or independent evaluation rows. Hamming's one-error syndrome decomposition~\cite{Hamming1950} furnishes the exact $W=k$ autonomous group tree in Proposition~\ref{prop:cold-wk-aut}, while Blackwell's comparison of experiments~\cite{Blackwell1951}, Wald--Wolfowitz~\cite{WaldWolfowitz1948}, and Nitinawarat--Atia--Veeravalli~\cite{NitinawaratAtiaVeeravalli2013} underpin Lemma~\ref{lem:active-bin} and capped SPRT stopping. Group-testing and twenty-questions models—Feige, Raghavan, Peleg, and Upfal~\cite{FeigeRaghavanPelegUpfal1994}, Jedynak, Frazier, and Sznitman~\cite{JedynakFrazierSznitman2012}, Chung, Sadler, Zheng, and Hero~\cite{ChungSadlerZhengHero2018}, Scarlett~\cite{Scarlett2019}, Kim and Chung~\cite{KimChung2020}, Zhou and Hero~\cite{ZhouHero2021}, and Permuter and Weissman~\cite{PermuterWeissman2011}—differ either in query class (OR/membership vs.\ binary parity), feedback timing, or the absence of charged finite autonomous labels.
+
+\item \textbf{Coding, stopping, feedback, and zero-rate finite caution.} Resource-allocation and crowd-labeling frameworks (Wei~\cite{Wei2015}, Chen--Lin--Zhou~\cite{ChenLinZhou2015}), Sturmian mechanical words (Lothaire~\cite{Lothaire2002}), finite-blocklength and unequal-error-protection feedback bounds (Polyanskiy--Poor--Verd\'u~\cite{PolyanskiyPoorVerdu2010,PolyanskiyPoorVerdu2011}, Borade--Nakibo\u{g}lu--Zheng~\cite{BoradeNakibogluZheng2009}, Nakibo\u{g}lu--Gorantla--Zheng--Coleman~\cite{NakibogluGorantlaZhengColeman2011}, Nakibo\u{g}lu--Zheng~\cite{NakibogluZheng2012}, Hayashi--Tan~\cite{HayashiTan2015}, Altu\u{g}--Wagner~\cite{AltugWagner2014,AltugWagner2021}), rateless and polarized coding (Applebaum--David--Even~\cite{ApplebaumDavidEven2018}, Ar{\i}kan~\cite{Arikan2010}, Zhou--Bruck~\cite{ZhouBruck2012}, Shayevitz--Feder~\cite{ShayevitzFeder2011}), diffusion optimal stopping (Dayanik--Karatzas~\cite{DayanikKaratzas2003}, du Toit--Peskir--Shiryaev~\cite{duToitPeskirShiryaev2008}), cube inequalities (Ivanisvili--Li--van Handel--Volberg~\cite{IvanisviliLiVanHandelVolberg2020}), and differential testing games (Komiyama--Tsuchiya--Honda~\cite{KomiyamaTsuchiyaHonda2022}, Vijayan~\cite{Vijayan2025}, Vijayan--Mandal~\cite{VijayanMandal2026}) provide foundational tools. Crucially, under zero-rate feedback (Berlekamp~\cite{Berlekamp1964}, Burnashev~\cite{Burnashev1976,Burnashev2022}, Gupta--Zhang~\cite{GuptaZhang2025}), we document a verified finite prefactor caution in Burnashev~\cite[Theorem~1, Eq.~(11)]{Burnashev2022}: read literally for finite $n$, its lower bound $\tfrac{1}{2}e^{-n F_p}$ fails at $p=1/4, n=2$ (since three equiprobable messages $\{00,01,10\}$ achieve error $3/8$, whereas $(3^{1/3}+3^{2/3})^2/32 > 3/8$, machine-checked in \texttt{lengthTwoPrefactor}), while the asymptotic exponent $F_p$ remains valid. Finally, continual-learning memory bounds (Tripuraneni--Jin--Jordan~\cite{TripuraneniJinJordan2021}, Chen--Papadimitriou--Peng~\cite{ChenPapadimitriouPeng2022}), concatenated reliability (Forney~\cite{Forney1966}), branching-program coin problems (Braverman--Garg--Zamir~\cite{BravermanGargZamir2021}, Brody--Verbin~\cite{BrodyVerbin2017}, Steinberger~\cite{Steinberger2013}, Steinke--Vadhan--Wan~\cite{SteinkeVadhanWan2017}), deterministic streaming counters (Wang~\cite{Wang2025}), distance automata (Colcombet--Daviaud~\cite{ColcombetDaviaud2013}, Daviaud--Guillon--Merlet~\cite{DaviaudGuillonMerlet2017}), finite POMDP search (Meuleau--Kim--Kaelbling--Cassandra~\cite{MeuleauKimKaelblingCassandra1999}), and Matveev's linear-forms theorem~\cite{Matveev2000} round out the boundary comparison; none implies our hard-budget persistent memory or clock separations without the stated game reductions.
+\end{itemize}
+
+%-----------------------------------------------------------------------------
+\subsection{Machine-checked Lean 4.36.0 inventory and exact rational audit}
+\label{subsec:p5-lean-audit}
+%-----------------------------------------------------------------------------
+
+All discrete combinatorial inequalities, finite minimax separations, potential telescoping identities, Walsh-convolution cancellations, integer frontier reductions, and exact rational counterexamples cited in this monograph are backed by two independent machine-checked artifacts in \texttt{research/\allowbreak lv5-open-dec17/\allowbreak r201\_noisy\_amortization\_persistent/}:
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Lean 4.36.0 formal kernel (\texttt{NoisyAmortizationCore.lean}).} Importing strictly \texttt{Std} across $2{,}564$ lines with zero \texttt{sorry} placeholders, the file establishes exactly $162$ theorems verified via \texttt{\#print axioms} to depend solely on the standard Lean axiom union \texttt{\{propext, Classical.choice, Quot.sound\}} (with all finite enumerations, equalizer counts, weighted bias squares, and self-loop caps using zero axioms). Table~\ref{tab:lean-inventory} catalogs all $162$ theorems by line span and mathematical role.
+\item \textbf{Pure-stdlib exact rational audit (\texttt{audit.py} and \texttt{audit.json}).} Spanning $482{,}608$ bytes ($11{,}446$ lines) with zero floating-point arithmetic and zero Monte Carlo estimates, \texttt{audit.py} deterministically replays all $103$ structured certificates recorded in \texttt{audit.json} ($120{,}031$ bytes), verifying byte-for-byte reproducibility under \texttt{python -B audit.py --check}. Table~\ref{tab:audit-controls} summarizes representative replay suites alongside broken-contract control diagnostics.
+\end{enumerate}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}p{0.11\textwidth}p{0.34\textwidth}p{0.48\textwidth}@{}}
+\caption{Complete 162-theorem Lean 4.36.0 inventory in \texttt{NoisyAmortizationCore.lean} (2,564 lines, \texttt{import Std}, 0 \texttt{sorry}).}
+\label{tab:lean-inventory} \\
+\toprule
+\textbf{Lines (Count)} & \textbf{Theorem Identifiers} & \textbf{Formal Role in Proof Architecture} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lines (Count)} & \textbf{Theorem Identifiers} & \textbf{Formal Role in Proof Architecture} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+7--125 (7) & \texttt{mapDistinct}, \texttt{exactUnitRowsNeedWidth}, \texttt{costPotential}, \texttt{extendLoop}, \texttt{loopCap}, \texttt{menuBudget}, \texttt{allPartitions} & Width $W \ge k$ necessity for unit rows, potential telescoping, self-loop/cycle spend caps, 7-state menu bound. \\
+128--251 (9) & \texttt{oracleFloor}, \texttt{repetitionFloor}, \texttt{oneStepCounts}, \texttt{aggregate}, \texttt{massDenom}, \texttt{eightRootSeparation}, \texttt{twoRootSeparation}, \texttt{spareCounts}, \texttt{deterministicTwoRoots} & Omniscient encoder floor, two-/eight-root fresh-noise separation (denominator $64$, losses $9, 15$, outgoing masses $2, 46$). \\
+277--410 (8) & \texttt{weightedTransition}, \texttt{equalizerCounts}, \texttt{equalizerRisk}, \texttt{detRawCounts}, \texttt{detRisks}, \texttt{detComparisons}, \texttt{detLastBoxes}, \texttt{detPublicLattice} & Homogeneous equalizer ($384$-denom, weights $101, 88$) and 4-way minimax rational chain (Theorem~\ref{thm:four-way}). \\
+469--519 (4) & \texttt{depthThreePair}, \texttt{balancedGate}, \texttt{lastBlockLower}, \texttt{peakEquationCount} & Depth-three BSC joint count ($p=1/4$), balanced gates, end-block and peak quadratic inequalities (\S\ref{subsec:p5-cold-trans}). \\
+520--627 (8) & \texttt{appendPaths}, \texttt{repeatCycle}, \texttt{supportedCycleCap}, \texttt{insertedHoldingCost}, \texttt{witnessedReturn}, \texttt{creditAccounting}, \texttt{positiveFinalStock}, \texttt{sixteenRootBudget} & Cycle insertion before costly suffix, charged credit potential with final stock, $52$-call/16-root budget checks. \\
+628--765 (9) & \texttt{distanceGuarantee}, \texttt{failureAtDistance}, \texttt{meshStability}, \texttt{meshSpacing}, \texttt{stripBarrier}, \texttt{levelReturn}, \texttt{basisLoss}, \texttt{overflowUnion}, \texttt{projectionStep} & Integer frontier distances (Theorem~\ref{thm:pub-frontier}), $2$-coordinate spacing, strip barrier, basis-loss \& projection bounds. \\
+836--1007 (13) & \texttt{idealScale}, \texttt{idealSuperadd}, \texttt{directAttains}, \texttt{directDominates}, \texttt{sumConst}, \texttt{sumAdd}, \texttt{sumScale}, \texttt{sumOrder}, \texttt{halfDirections}, \texttt{mixedPairBound}, \texttt{extractionFloor}, \texttt{wrongDecodeCost}, \texttt{averageExtraction} & All-depth two-law comparison, direct-test optimality via homogeneity/superadditivity, half-cube disagreement, Extractor \eqref{eq:eq8} sum. \\
+1042--1187 (11) & \texttt{peakBudget}, \texttt{replaceJoined}, \texttt{capOverflow}, \texttt{linearZero}, \texttt{ownCopy}, \texttt{separator}, \texttt{outsideCopy}, \texttt{fairOutsideCopy}, \texttt{absorbingBudget}, \texttt{remainingPair}, \texttt{allLabelsOwned} & Path safety \& cost-domination closure (Theorem~\ref{thm:bitpoly-approx}), suffix separator over arbitrary dimensions, displaced-owner uniqueness. \\
+1239--1388 (16) & \texttt{signedSumAdd}, \texttt{signedSumNeg}, \texttt{walshAdd}, \texttt{walshButterfly}, \texttt{convolutionSplit}, \texttt{walshConvolution}, \texttt{walshPuncture}, \texttt{fixedLawEqualizer}, \texttt{spectrumTotal}, \texttt{walshWord}, \texttt{zeroSumMoments}, \texttt{xorZeroLeft}, \texttt{squareMoment}, \texttt{signedMonotone}, \texttt{signedScale}, \texttt{heavyAddresses} & Arbitrary-dimension XOR convolution, punctured-cube missing-zero cancellation (Theorem~\ref{thm:four-way}), zero-sum moments \& heavy address bounds (Theorem~\ref{thm:quad-q2}). \\
+1412--1477 (6) & \texttt{vanishingSpectrum}, \texttt{translatedHalf}, \texttt{singleFlipDepth}, \texttt{chainInvariant}, \texttt{groupLower}, \texttt{translateSupport} & Vanishing Walsh spectrum bisection, single-flip depth, and disjoint-group chain support invariants. \\
+1513--1833 (25) & \texttt{costScale}, \texttt{costSuperadd}, \texttt{costOneClass}, \texttt{costMixed}, \texttt{splitDominates}, \texttt{idealFloor}, \texttt{signedConst}, \texttt{signedSwap}, \texttt{signedCauchy}, \texttt{magnitudeSquare}, \texttt{walshAbsSquare}, \texttt{arrayBiasSquare}, \texttt{noisePermutes}, \texttt{tapeSecondMoment}, \texttt{signedCast}, \texttt{rowAtMost}, \texttt{columnSquares}, \texttt{linearizeBias}, \texttt{messageBias}, \texttt{targetTotal}, \texttt{targetDiff}, \texttt{targetRisk}, \texttt{stateRisk}, \texttt{totalMass}, \texttt{boundedWidthFloor} & General \texttt{SplitLoss} direct-test dominance, global $(1-K/M)e_h/2$ floor (\texttt{boundedWidthFloor}), causal \texttt{noisePermutes} invariance, and \texttt{tapeSecondMoment} for $b_*$. \\
+1864--2019 (13) & \texttt{flagPath}, \texttt{flagCounts}, \texttt{flagComparison}, \texttt{gridLength}, \texttt{gridComplements}, \texttt{gridRowCount}, \texttt{gridIdentity}, \texttt{gridExponent}, \texttt{referenceReduction}, \texttt{flowSum}, \texttt{tailIncrement}, \texttt{calendarPrices}, \texttt{calendarClip} & Two-root 5-call flag check ($1041/8192$ vs.\ $39/256$ and $3/16$), multi-axis tag multiplicity, calendar review ratio $\ge 7/2$ \& clip potential. \\
+2034--2340 (22) & \texttt{linearXorLeft}, \texttt{linearZeroLeft}, \texttt{xorDifference}, \texttt{majorityCharacter}, \texttt{walshNegative}, \texttt{walshInvolution}, \texttt{walshFlat}, \texttt{orientedSum}, \texttt{threeSigns}, \texttt{largeSigns}, \texttt{signedInterval}, \texttt{majorityGap}, \texttt{separatingParity}, \texttt{signedRemainder}, \texttt{signedTerm}, \texttt{signedDistinct}, \texttt{signedArgmax}, \texttt{signedRunner}, \texttt{cutTotal}, \texttt{pairBounds}, \texttt{weightGap}, \texttt{gradientParity} & Majority-character Walsh inversion, strict coordinate gap (\texttt{separatingParity}), and zero-rate gradient balance (\texttt{gradientParity}). \\
+2391--2553 (11) & \texttt{lengthTwoPrefactor}, \texttt{pairBarrier}, \texttt{survivorScores}, \texttt{releasePacking}, \texttt{releaseSpend}, \texttt{roundingSpread}, \texttt{breakOrder}, \texttt{breakBest}, \texttt{priceRepair}, \texttt{chainService}, \texttt{chainMistake} & Burnashev $n=2$ finite caution ($36/25 < 3^{1/3}$), surviving-account barriers, 20-bit release rounding, ordered \texttt{Fin K} price repair. \\
+\end{longtable}
+\endgroup
+
+\begin{table}[htbp]
+\centering
+\caption{Selected exact rational replay suites in \texttt{audit.py} (482,608 bytes, 103 JSON modules) and broken-contract controls.}
+\label{tab:audit-controls}
+\small
+\begin{tabular}{@{}p{0.28\textwidth}p{0.66\textwidth}@{}}
+\toprule
+\textbf{Verification Suite} & \textbf{Exact Scope and Verified Rational Outcome} \\
+\midrule
+Endpoint switches & $1{,}260$ allocations, $15{,}120$ switch inequalities, $80{,}790$ posterior entries; all $70$ four-table 5-call menus replayed on $384$ tapes; $p_* \in (0.310601649935, 0.310601649936)$. \\
+Full-history DP \& cuts & $270$ full-history DPs at $p \in \{1/4, 1/3, 49/100\}$, $2{,}976$ posterior trees, exact rational rows of Table~\ref{tab:dp-optima} ($469/5120$, $363/2048$, $305/2048$, $7/32$). \\
+Quadratic \& normal transitions & $64$-step / $8{,}193$-node Gaussian grid; $53{,}760$ zero-sum tuples; $197{,}424$ nested-check noise words; warm/cold normal \& $q=1$ intervals certified via outward rational bounds. \\
+Low-memory \& clock splits & $1{,}383{,}642$ public vs.\ $155{,}155$ autonomous gain arrays; 4-way $(2,2,4,2,1,1/4)$ chain; $(1,6,12,2,1,1/4)$ four-count optimum; $k=3,W=1$ nonlinear witness in $(0.17281, 0.17282)$. \\
+Public schedules \& calendars & $22{,}627{,}672$ transitions for $k=6,W=5$; $164{,}990$ review thresholds and $2{,}097{,}152$ boundary cases for $k=18,W=15$; $30{,}367$ pruned frontier sets for $D_w(n)$. \\
+Zero-rate, weak-bias \& 512-bit & $1{,}183{,}302$ signed account updates; rational Matveev-inspired $N=2^{39}, \Delta=N^{-4}$ separation; $64$-label calendar tree + 512-bit integer ledger $< 2^{-30}$ error. \\
+Broken-contract controls & Duplicate flip restores $3/16$; unrelated fair replies zero-start gives $3/8$ avg and $845407/2097152$ worst ($3/8$ uniform under fair init); wrong reference gives $1/2$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{AltugWagner2014}
+Y.~Altu\u{g} and A.~B.~Wagner, ``Moderate Deviations in Channel Coding,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~60, no.~8, 2014, \url{https://arxiv.org/pdf/1208.1924}.
+
+\bibitem{AltugWagner2021}
+Y.~Altu\u{g} and A.~B.~Wagner, ``On exact asymptotics of the error probability in channel coding -- symmetric channels,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2021, \url{https://arxiv.org/pdf/1908.11419}.
+
+\bibitem{AnbarKalayciMeidl2021}
+N.~Anbar, T.~Kalayc{\i}, and W.~Meidl, ``Determining the Walsh spectra of Maiorana--McFarland functions,'' Sabanc{\i} Univ.\ preprint, 2021, \url{https://research.sabanciuniv.edu/id/eprint/41561/1/Maiorana_McFarland_akm.pdf}.
+
+\bibitem{ApplebaumDavidEven2018}
+L.~Applebaum, O.~David, and G.~Even, ``Explicit Rateless Codes for Memoryless Binary-Input Output-Symmetric Channels,'' \emph{Theory of Computing}, vol.~14, no.~4, 2018, \url{https://www.theoryofcomputing.org/articles/v014a004/v014a004.pdf}.
+
+\bibitem{Arikan2010}
+E.~Ar{\i}kan, ``Source Polarization,'' \emph{ISIT}, 2010, \url{https://arxiv.org/pdf/1001.3087}.
+
+\bibitem{BergOrdentlichShayevitz2020}
+T.~Berg, O.~Ordentlich, and O.~Shayevitz, ``Deterministic Finite-Memory Hypothesis Testing,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2020, \url{https://arxiv.org/pdf/2005.07445}.
+
+\bibitem{Berlekamp1964}
+E.~R.~Berlekamp, ``Block Coding with Noiseless Feedback,'' Ph.D.\ thesis, MIT, 1964, \url{https://dspace.mit.edu/entities/publication/915c31ef-47f7-48f6-bf18-495b379054a0}.
+
+\bibitem{Blackwell1951}
+D.~Blackwell, ``Comparison of Experiments,'' \emph{Proc.\ Second Berkeley Symp.\ Math.\ Statist.\ Probab.}, 1951, \url{https://doi.org/10.1214/aoms/1177729032}.
+
+\bibitem{BlaisTanWan2015}
+E.~Blais, L.-Y.~Tan, and A.~Wan, ``An inequality for the Fourier spectrum of parity decision trees,'' \emph{Random Structures \& Algorithms}, 2015, \url{https://arxiv.org/pdf/1506.01055}.
+
+\bibitem{Bland1977}
+R.~G.~Bland, ``New Finite Pivoting Rules for the Simplex Method,'' \emph{Math.\ Oper.\ Res.}, vol.~2, no.~2, 1977, \url{https://web.ist.utl.pt/mcasquilho/acad/or/ftp/1977MathOR_Bland.pdf}.
+
+\bibitem{BoradeNakibogluZheng2009}
+S.~Borade, B.~Nakibo\u{g}lu, and L.~Zheng, ``Unequal Error Protection: An\\ Information-Theoretic Perspective,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2009, \url{https://arxiv.org/pdf/0803.2570}.
+
+\bibitem{BravermanGargZamir2021}
+M.~Braverman, S.~Garg, and O.~Zamir, ``Tight Space Complexity of the Coin Problem,'' \emph{FOCS}, 2021, \url{https://www.ias.edu/sites/default/files/BrGaZa21.pdf}.
+
+\bibitem{BrodyVerbin2017}
+J.~Brody and E.~Verbin, ``The Coin Problem, and Pseudorandomness for Branching Programs,'' 2010 (revised 2017), \url{https://www.cs.swarthmore.edu/~brody/papers/CoinProblemFullVersion.pdf}.
+
+\bibitem{Burnashev1976}
+M.~V.~Burnashev, ``Data Transmission over a Discrete Channel with Feedback. Random Transmission Time,'' \emph{Probl.\ Inf.\ Transm.}, vol.~12, no.~4, 1976, \url{https://m.mathnet.ru/php/archive.phtml?jrnid=ppi&option_lang=eng&paperid=1706}.
+
+\bibitem{Burnashev2022}
+M.~V.~Burnashev, ``On the Reliability Function for a BSC with Noiseless Feedback at Zero Rate,'' arXiv:2210.06751 (Oct.\ 2022), \url{https://arxiv.org/pdf/2210.06751}.
+
+\bibitem{ChenLinMoser2013}
+P.-N.~Chen, H.-Y.~Lin, and S.~M.~Moser, ``Optimal Ultrasmall Block-Codes for Binary Discrete Memoryless Channels,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2013, \url{https://moser-isi.ethz.ch/docs/papers/chen-lin-smos-2013-1.pdf}.
+
+\bibitem{ChenLinZhou2015}
+X.~Chen, Q.~Lin, and D.~Zhou, ``Statistical Decision Making for Optimal Budget Allocation in Crowd Labeling,'' \emph{JMLR}, 2015, \url{https://arxiv.org/pdf/1403.3080}.
+
+\bibitem{ChenPapadimitriouPeng2022}
+X.~Chen, C.~Papadimitriou, and B.~Peng, ``Memory Bounds for Continual Learning,'' \emph{FOCS}, 2022, \url{https://ieee-focs.org/FOCS-2022-Papers/pdfs/FOCS2022-4Bu7jGV9xIcveUWYj3oWoi/551900a519/551900a519.pdf}.
+
+\bibitem{ChungSadlerZhengHero2018}
+H.~W.~Chung, B.~M.~Sadler, L.~Zheng, and A.~O.~Hero, ``Unequal Error Protection Querying Policies for the Noisy 20 Questions Problem,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2018, \url{https://arxiv.org/pdf/1606.09233}.
+
+\bibitem{ColcombetDaviaud2013}
+T.~Colcombet and L.~Daviaud, ``Approximate Comparison of Distance Automata,'' \emph{STACS}, 2013, \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol020-stacs2013/LIPIcs.STACS.2013.574/LIPIcs.STACS.2013.574.pdf}.
+
+\bibitem{Cover1969}
+T.~M.~Cover, ``Hypothesis Testing with Finite Statistics,'' \emph{Ann.\ Math.\ Statist.}, vol.~40, no.~3, 1969, \url{https://isl.stanford.edu/~cover/papers/paper014.pdf}.
+
+\bibitem{CoverFreedmanHellman1976}
+T.~M.~Cover, M.~A.~Freedman, and M.~E.~Hellman, ``Optimal Finite Memory Learning Algorithms for the Finite Sample Problem,'' \emph{Inf.\ Control}, vol.~30, 1976, \url{https://isl.stanford.edu/~cover/papers/paper39.pdf}.
+
+\bibitem{DaviaudGuillonMerlet2017}
+L.~Daviaud, P.~Guillon, and G.~Merlet, ``Comparison of Max-Plus Automata and Joint Spectral Radius of Tropical Matrices,'' \emph{MFCS}, 2017, \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol083-mfcs2017/LIPIcs.MFCS.2017.19/LIPIcs.MFCS.2017.19.pdf}.
+
+\bibitem{DayanikKaratzas2003}
+S.~Dayanik and I.~Karatzas, ``On the Optimal Stopping Problem for One-dimensional Diffusions,'' \emph{Stochastic Process.\ Appl.}, vol.~107, 2003, \url{https://www.math.columbia.edu/~ik/DayKar.pdf}.
+
+\bibitem{Delsarte1973}
+P.~Delsarte, ``An Algebraic Approach to the Association Schemes of Coding Theory,'' \emph{Philips Res.\ Rep.\ Suppl.}, 1973, \url{https://ir.cwi.nl/pub/13078/13078D.pdf}.
+
+\bibitem{DongYang2020}
+D.~Dong and S.~Yang, ``On Optimal Finite-length Block Codes of Size Four for Binary Symmetric Channels,'' 2020, \url{https://arxiv.org/pdf/2006.07603}.
+
+\bibitem{duToitPeskirShiryaev2008}
+J.~du Toit, G.~Peskir, and A.~N.~Shiryaev, ``Predicting the Last Zero of Brownian Motion with Drift,'' \emph{Stochastics}, 2008, \url{https://arxiv.org/pdf/0712.3415}.
+
+\bibitem{Dvir2008}
+Z.~Dvir, ``On the Size of Kakeya Sets in Finite Fields,'' \emph{J.\ Amer.\ Math.\ Soc.}, 2009, \url{https://arxiv.org/pdf/0803.2336}.
+
+\bibitem{FeigeRaghavanPelegUpfal1994}
+U.~Feige, P.~Raghavan, D.~Peleg, and E.~Upfal, ``Computing with Noisy Information,'' \emph{SIAM J.\ Comput.}, vol.~23, no.~5, 1994, \url{https://cadmo.ethz.ch/education/lectures/HS18/SAADS/papers/computing_noisy_information.pdf}.
+
+\bibitem{Forney1966}
+G.~D.~Forney, Jr., \emph{Concatenated Codes}, MIT Press, 1966, \url{https://ntrs.nasa.gov/api/citations/19660011586/downloads/19660011586.pdf}.
+
+\bibitem{GargKothariLiuRaz2021}
+S.~Garg, P.~K.~Kothari, P.~Liu, and R.~Raz, ``Memory-Sample Lower Bounds for Learning with Classical-Quantum Hybrid Memory / Noisy Parity,'' \emph{APPROX/RANDOM}, 2021, \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol207-approx-random2021/LIPIcs.APPROX-RANDOM.2021.60/LIPIcs.APPROX-RANDOM.2021.60.pdf}.
+
+\bibitem{GargRazTal2018}
+S.~Garg, R.~Raz, and A.~Tal, ``Extractor-Based Time-Space Lower Bounds for Learning,'' \emph{STOC}, 2018, \url{https://par.nsf.gov/servlets/purl/10064463}.
+
+\bibitem{Gruslys2016}
+V.~Gruslys, ``Decomposing the vertex set of a hypercube into isomorphic subgraphs,'' 2016, \url{https://arxiv.org/pdf/1611.02021}.
+
+\bibitem{GuptaZhang2025}
+S.~Gupta and R.~Zhang, ``Noiseless Feedback Coding at Zero Rate,'' \emph{ITCS}, 2025, \url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol325-itcs2025/LIPIcs.ITCS.2025.60/LIPIcs.ITCS.2025.60.pdf}.
+
+\bibitem{Hamming1950}
+R.~W.~Hamming, ``Error Detecting and Error Correcting Codes,'' \emph{Bell Syst.\ Tech.\ J.}, vol.~29, no.~2, 1950, \url{https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf}.
+
+\bibitem{HayashiTan2015}
+M.~Hayashi and V.~Y.~F.~Tan, ``Asymmetric Evaluations of Erasure and Undetected Error Probabilities,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2015, \url{https://arxiv.org/pdf/1407.0142}.
+
+\bibitem{HellmanCover1970}
+M.~E.~Hellman and T.~M.~Cover, ``Learning with Finite Memory,'' \emph{Ann.\ Math.\ Statist.}, vol.~41, no.~3, 1970, \url{https://www-ee.stanford.edu/~hellman/publications/04.pdf}.
+
+\bibitem{IvanisviliLiVanHandelVolberg2020}
+P.~Ivanisvili, S.~Li, R.~van Handel, and A.~Volberg, ``Improving the cube inequality,'' 2020, \url{https://arxiv.org/pdf/1811.05584}.
+
+\bibitem{JedynakFrazierSznitman2012}
+B.~Jedynak, P.~I.~Frazier, and R.~Sznitman, ``Twenty Questions with Noise: Bayes Optimal Policies for Entropy Loss,'' \emph{J.\ Appl.\ Probab.}, vol.~49, 2012, \url{https://www.cis.jhu.edu/~bruno/JedynakPaper-02-2011.pdf}.
+
+\bibitem{KimChung2020}
+H.~Kim and H.~W.~Chung, ``Binary Classification with XOR Queries,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2020, \url{https://arxiv.org/pdf/2001.11775}.
+
+\bibitem{KomiyamaTsuchiyaHonda2022}
+J.~Komiyama, T.~Tsuchiya, and J.~Honda, ``Minimax Optimal Algorithms for Fixed-Budget Best Arm Identification,'' \emph{NeurIPS}, 2022, \url{https://papers.neurips.cc/paper_files/paper/2022/file/43c18853329c7504996b255252b6cb1f-Paper-Conference.pdf}.
+
+\bibitem{Li2008}
+X.~Li, ``On the Size of Nikodym Sets in Finite Fields,'' 2008, \url{https://arxiv.org/pdf/0803.3525}.
+
+\bibitem{Lothaire2002}
+M.~Lothaire, \emph{Algebraic Combinatorics on Words}, Cambridge Univ.\ Press, 2002 (ch.~2), \url{https://ii.uni.wroc.pl/~aje/WordEq2017/papers/Lothaire_Algebraic.pdf}.
+
+\bibitem{MacWilliams1963}
+F.~J.~MacWilliams, ``A Theorem on the Distribution of Weights in a Systematic Code,'' \emph{Bell Syst.\ Tech.\ J.}, vol.~42, no.~1, 1963, \url{https://onlinelibrary.wiley.com/doi/abs/10.1002/j.1538-7305.1963.tb04003.x}.
+
+\bibitem{Matveev2000}
+E.~M.~Matveev, ``An explicit lower bound for a homogeneous rational linear form in logarithms of algebraic numbers.\ II,'' \emph{Izv.\ Math.}, vol.~64, no.~6, 2000, \url{https://www.mathnet.ru/eng/im314}.
+
+\bibitem{MeuleauKimKaelblingCassandra1999}
+N.~Meuleau, K.-E.~Kim, L.~P.~Kaelbling, and A.~R.~Cassandra, ``Solving POMDPs by Searching the Space of Finite Policies,'' \emph{UAI}, 1999, \url{https://www.cassandra.org/arc/papers/uai99.pdf}.
+
+\bibitem{NakibogluGorantlaZhengColeman2011}
+B.~Nakibo\u{g}lu, S.~K.~Gorantla, L.~Zheng, and T.~P.~Coleman, ``Bit-wise Unequal Error Protection for Variable Length Block Codes with Feedback,'' 2011, \url{https://arxiv.org/pdf/1101.1934}.
+
+\bibitem{NakibogluZheng2012}
+B.~Nakibo\u{g}lu and L.~Zheng, ``Error-and-Erasure Decoding for Block Codes with Feedback,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2012, \url{https://arxiv.org/pdf/0903.4386}.
+
+\bibitem{NitinawaratAtiaVeeravalli2013}
+S.~Nitinawarat, G.~K.~Atia, and V.~V.~Veeravalli, ``Controlled Sensing for Multihypothesis Testing,'' \emph{IEEE Trans.\ Autom.\ Control}, 2013, \url{https://arxiv.org/pdf/1205.0858}.
+
+\bibitem{PermuterWeissman2011}
+H.~H.~Permuter and T.~Weissman, ``Source Coding With a Side Information `Vending Machine','' \emph{IEEE Trans.\ Inf.\ Theory}, 2011, \url{https://web.stanford.edu/~tsachy/pdf_files/Source%20Coding%20with%20a%20Side%20Information%20Vending%20Machine.pdf}.
+
+\bibitem{PolyanskiyPoorVerdu2010}
+Y.~Polyanskiy, H.~V.~Poor, and S.~Verd\'u, ``Channel Coding Rate in the Finite Blocklength Regime,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~56, no.~5, 2010, \url{https://people.lids.mit.edu/yp/homepage/data/finite_block.pdf}.
+
+\bibitem{PolyanskiyPoorVerdu2011}
+Y.~Polyanskiy, H.~V.~Poor, and S.~Verd\'u, ``Feedback in the Non-Asymptotic Regime,'' \emph{IEEE Trans.\ Inf.\ Theory}, vol.~57, no.~8, 2011, \url{https://web.mit.edu/6.454/www/papers/vbf_journal.pdf}.
+
+\bibitem{Raz2016}
+R.~Raz, ``Fast Learning Requires Good Memory,'' IAS Technical Report (2016), \url{https://www.ias.edu/sites/default/files/math/csdm/15-16/Raz2016.pdf}.
+
+\bibitem{Raz2019}
+R.~Raz, ``Fast Learning Requires Good Memory,'' \emph{J.\ ACM}, vol.~66, no.~1, 2019, \url{https://doi.org/10.1145/3186563}.
+
+\bibitem{Rothaus1976}
+O.~S.~Rothaus, ``On `bent' functions,'' \emph{J.\ Combin.\ Theory Ser.\ A}, vol.~20, no.~3, 1976, \url{https://doi.org/10.1016/0097-3165(76)90024-8}.
+
+\bibitem{Scarlett2019}
+J.~Scarlett, ``Noisy Adaptive Group Testing: Bounds and Algorithms,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2019, \url{https://arxiv.org/pdf/1803.05099}.
+
+\bibitem{ShayevitzFeder2011}
+O.~Shayevitz and M.~Feder, ``Optimal Feedback Communication via Posterior Matching,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2011, \url{https://arxiv.org/abs/0909.4828}.
+
+\bibitem{Steinberger2013}
+J.~Steinberger, ``The Distinguishability of Product Distributions by Read-Once Branching Programs,'' \emph{CCC}, 2013, \url{https://doi.org/10.1109/CCC.2013.33}.
+
+\bibitem{SteinkeVadhanWan2017}
+T.~Steinke, S.~Vadhan, and A.~Wan, ``Pseudorandomness and Fourier-Growth Bounds for Width-3 Branching Programs,'' \emph{Theory of Computing}, vol.~13, no.~12, 2017, \url{https://theoryofcomputing.org/articles/v013a012/v013a012.pdf}.
+
+\bibitem{TripuraneniJinJordan2021}
+N.~Tripuraneni, C.~Jin, and M.~I.~Jordan, ``Provable Meta-Learning of Linear Representations,'' \emph{ICML}, 2021, \url{https://proceedings.mlr.press/v139/tripuraneni21a/tripuraneni21a.pdf}.
+
+\bibitem{Vijayan2025}
+N.~Vijayan, ``Active Hypothesis Testing via Differential Games,'' 2025, \url{https://arxiv.org/pdf/2504.19014}.
+
+\bibitem{VijayanMandal2026}
+N.~Vijayan and S.~Mandal, ``Minimax Optimal Order-Statistic Differential Games for Hypothesis Testing,'' 2026, \url{https://arxiv.org/pdf/2610.36657}.
+
+\bibitem{WaldWolfowitz1948}
+A.~Wald and J.~Wolfowitz, ``Optimum Character of the Sequential Probability Ratio Test,'' \emph{Ann.\ Math.\ Statist.}, vol.~19, no.~3, 1948, \url{https://www.barkerstats.com/PDFs/COVID/%24AllfilesMax/perm_Wald_SPRT_Optimality.pdf}.
+
+\bibitem{Wang2025}
+Y.~Wang, ``Tight Streaming Lower Bounds for Deterministic Approximate Counting,'' \emph{SODA}, 2025, \url{https://doi.org/10.1137/1.9781611978322.66}.
+
+\bibitem{Wei2015}
+D.~Wei, ``Adaptive Sensing Resource Allocation Over Multiple Hypothesis Tests,'' \emph{IEEE Trans.\ Signal Process.}, 2015, \url{https://arxiv.org/pdf/1410.0950}.
+
+\bibitem{ZhouBruck2012}
+H.~Zhou and J.~Bruck, ``Linear Extractors for Extracting Randomness from Noisy Sources,'' \emph{ISIT}, 2012, \url{https://arxiv.org/pdf/1209.0732}.
+
+\bibitem{ZhouHero2021}
+L.~Zhou and A.~O.~Hero, ``Resolution Limits for Non-Adaptive Noisy Twenty Questions,'' \emph{IEEE Trans.\ Inf.\ Theory}, 2021, \url{https://arxiv.org/pdf/2004.07231}.
+
+\end{thebibliography}
+
+\end{document}
