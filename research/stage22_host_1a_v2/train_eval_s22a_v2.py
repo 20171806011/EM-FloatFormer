@@ -155,6 +155,7 @@ from .data_s22a_v2 import (
     audit_s22a_s1_coverage,
     audit_s22a_v2_isolation,
     audit_s22a_v2_s2_balance,
+    build_4view_sum_items_from_b2_roots,
     build_s22a_v2_b2_nondeg64_panel,
     build_s22a_v2_d0r_manifest,
     build_s22a_v2_dev_gate64,
@@ -923,11 +924,20 @@ def select_wsd_branch_blind(branch_evals: Sequence[dict[str, Any]]) -> dict[str,
             -int(r.get("total_steps", 0)),
         ),
     )
+    n_candidates = len(branch_evals)
+    selection_mode = (
+        "FIXED_SINGLE_BRANCH_NOT_MULTI_BRANCH_SELECTION"
+        if n_candidates == 1
+        else "MULTI_BRANCH_BLIND_VAL64_SELECTION"
+    )
     return {
         "selected_split": "a_s2_val64",
         "selected_s_end": int(best["s_end"]),
         "selected_total_steps": int(best["total_steps"]),
         "selected_score": int(best.get(S22A_V2_OFFICIAL_ROOT_GATE_METRIC, 0)),
+        "selection_mode": selection_mode,
+        "n_candidates": n_candidates,
+        "validated_multi_branch_selection": n_candidates > 1,
         "all_branches": [
             {
                 "s_end": int(r["s_end"]),
@@ -1799,6 +1809,42 @@ def evaluate_s22a_v2_5replay_clamp(
     }
 
 
+def _extract_u_gt_v(query: S20QuerySpec) -> bool | None:
+    """Extract `u > v` slot-index ordering from `S20QuerySpec` without guessing."""
+    for mapping in (query.expr_spec, query.meta):
+        if not isinstance(mapping, dict):
+            continue
+        e1 = mapping.get("e1")
+        if isinstance(e1, (tuple, list)) and len(e1) == 2:
+            u, v = e1[0], e1[1]
+            if (
+                u is not None
+                and v is not None
+                and not isinstance(u, bool)
+                and not isinstance(v, bool)
+            ):
+                try:
+                    return int(u) > int(v)
+                except (TypeError, ValueError):
+                    return None
+    for mapping in (query.truth_fields, query.expr_spec, query.meta):
+        if not isinstance(mapping, dict):
+            continue
+        if "u" in mapping and "v" in mapping:
+            u, v = mapping.get("u"), mapping.get("v")
+            if (
+                u is not None
+                and v is not None
+                and not isinstance(u, bool)
+                and not isinstance(v, bool)
+            ):
+                try:
+                    return int(u) > int(v)
+                except (TypeError, ValueError):
+                    return None
+    return None
+
+
 @torch.no_grad()
 def evaluate_s22a_v2_per_view_ce(
     bundle: S20HostBundle,
@@ -1808,7 +1854,7 @@ def evaluate_s22a_v2_per_view_ce(
     micro_batch_size: int = 4,
     codec_name: str = "base352",
 ) -> dict[str, Any]:
-    """Compute per-view TF CE & exact accuracy across `{CLEAN, T1, T2, T12}` plus forced `b==2` slice."""
+    """Compute per-view TF CE, exact accuracy, and raw per-root x view 0/1 records across `{CLEAN, T1, T2, T12}`."""
     eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
     st_cache: dict[tuple[int, str], tuple[QuantizedOperatorState, str]] = {}
     views = [
@@ -1827,19 +1873,53 @@ def evaluate_s22a_v2_per_view_ce(
     b_ce_by_view: dict[str, list[float]] = {v: [] for v in S22A_V2_EVAL_VIEWS}
     b_ok_by_view: dict[str, list[int]] = {v: [] for v in S22A_V2_EVAL_VIEWS}
     a_ok_by_view: dict[str, list[int]] = {v: [] for v in S22A_V2_EVAL_VIEWS}
+    b_ok_4view_by_view: dict[str, list[int]] = {v: [] for v in S22A_V2_EVAL_VIEWS}
+    b_ok_4view_by_root: dict[str, dict[str, list[int]]] = {v: defaultdict(list) for v in S22A_V2_EVAL_VIEWS}
     forced_b2_ok: list[int] = []
+    forced_b2_stratum_binary: list[int] = []
+    forced_b2_b_ok_by_view: dict[str, list[int]] = {v: [] for v in S22A_V2_EVAL_VIEWS}
+    all_a_ok: list[int] = []
+    u_gt_v_a_ok: list[int] = []
+    records: list[dict[str, Any]] = []
 
     for it, v, lg in zip(items, views, logits_list):
         ce_v, _, fdict = _per_pos_ce_and_fields(lg, v, override_weights=W_10_SUM_FRAME)
+        ce_val = float(ce_v.detach().item())
         preds = [int(x) for x in torch.argmax(lg, dim=-1).tolist()]
         ok_a = int(preds[0] == v.target_ids[0])
         ok_b = int(preds[2] == v.target_ids[2])
-        ce_by_view[it.view_op].append(float(ce_v.detach().item()))
+        ok_full = int(preds == list(v.target_ids))
+        u_gt_v = _extract_u_gt_v(it.query)
+
+        ce_by_view[it.view_op].append(ce_val)
         b_ce_by_view[it.view_op].append(float(fdict["b"]))
         a_ok_by_view[it.view_op].append(ok_a)
         b_ok_by_view[it.view_op].append(ok_b)
+        all_a_ok.append(ok_a)
+        if u_gt_v is True:
+            u_gt_v_a_ok.append(ok_a)
         if it.is_b_eq_2:
-            forced_b2_ok.append(int(preds == list(v.target_ids)))
+            forced_b2_ok.append(ok_full)
+        if it.is_forced_b2_stratum:
+            forced_b2_stratum_binary.append(ok_full)
+            forced_b2_b_ok_by_view[it.view_op].append(ok_b)
+        else:
+            b_ok_4view_by_view[it.view_op].append(ok_b)
+            b_ok_4view_by_root[it.view_op][str(it.root_id)].append(ok_b)
+
+        records.append({
+            "root_id": str(it.root_id),
+            "query_id": str(it.query.query_id),
+            "comp_name": str(it.comp_name),
+            "view_op": str(it.view_op),
+            "is_b_eq_2": bool(it.is_b_eq_2),
+            "is_forced_b2_stratum": bool(it.is_forced_b2_stratum),
+            "u_gt_v": u_gt_v,
+            "a_exact": ok_a,
+            "b_exact_given_gold_a": ok_b,
+            "full_exact": ok_full,
+            "ce": ce_val,
+        })
 
     def _mean(xs: Sequence[float | int]) -> float | None:
         return (float(sum(xs)) / float(len(xs))) if xs else None
@@ -1848,11 +1928,21 @@ def evaluate_s22a_v2_per_view_ce(
     per_view_b_ce = {v: _mean(b_ce_by_view[v]) for v in S22A_V2_EVAL_VIEWS}
     per_view_a_acc = {v: _mean(a_ok_by_view[v]) for v in S22A_V2_EVAL_VIEWS}
     per_view_b_acc = {v: _mean(b_ok_by_view[v]) for v in S22A_V2_EVAL_VIEWS}
+    per_view_b_acc_4view = {v: _mean(b_ok_4view_by_view[v]) for v in S22A_V2_EVAL_VIEWS}
+
+    root_ids_4view_by_view = {v: sorted(b_ok_4view_by_root[v].keys()) for v in S22A_V2_EVAL_VIEWS}
+    b_root_bin_4view_by_view = {
+        v: [int(all(x == 1 for x in b_ok_4view_by_root[v][rid])) for rid in root_ids_4view_by_view[v]]
+        for v in S22A_V2_EVAL_VIEWS
+    }
 
     flip_ces = [x for v in ("T1", "T2", "T12") for x in ce_by_view[v]]
     clean_ce = per_view_ce["CLEAN"]
     flip_mean = _mean(flip_ces)
     flip_minus_clean = (flip_mean - clean_ce) if (flip_mean is not None and clean_ce is not None) else 0.0
+    u_gt_v_n = len(u_gt_v_a_ok)
+    u_gt_v_a_mean = _mean(u_gt_v_a_ok)
+    u_gt_v_err_a = (1.0 - u_gt_v_a_mean) if u_gt_v_a_mean is not None else None
 
     return {
         "n_items": len(items),
@@ -1860,11 +1950,22 @@ def evaluate_s22a_v2_per_view_ce(
         "per_view_b_ce": per_view_b_ce,
         "per_view_a_acc": per_view_a_acc,
         "per_view_b_given_gold_a_acc": per_view_b_acc,
+        "per_view_b_given_gold_a_acc_4view": per_view_b_acc_4view,
+        "b_given_gold_a_binary_by_view": {v: list(b_ok_4view_by_view[v]) for v in S22A_V2_EVAL_VIEWS},
+        "b_given_gold_a_binary_by_view_4view": {v: list(b_ok_4view_by_view[v]) for v in S22A_V2_EVAL_VIEWS},
+        "b_given_gold_a_root_binary_by_view_4view": b_root_bin_4view_by_view,
+        "root_ids_4view_by_view": root_ids_4view_by_view,
+        "forced_b2_binary": forced_b2_stratum_binary,
+        "forced_b2_b_given_gold_a_binary_by_view": {v: list(forced_b2_b_ok_by_view[v]) for v in S22A_V2_EVAL_VIEWS},
+        "a_exact_overall": _mean(all_a_ok),
+        "u_gt_v_n": u_gt_v_n,
+        "u_gt_v_err_a": u_gt_v_err_a,
         "flip_mean_ce": flip_mean,
         "flip_minus_clean_ce": flip_minus_clean,
         "abs_flip_minus_clean_ce": abs(flip_minus_clean),
         "b_eq_2_n": len(forced_b2_ok),
         "b_eq_2_exact_rate": _mean(forced_b2_ok),
+        "records": records,
     }
 
 
@@ -2204,13 +2305,17 @@ def evaluate_a_s2_gate_v2(
     null_68_count: int,
     b2_n: int = 64,
     t12_n: int = 16,
+    nondeg64_n: int | None = None,
 ) -> dict[str, Any]:
     """Fail-closed `A-S2` gate: B2-comp>=60/64, CF64>=58/64, B2_NONDEG64>=58/64, T12>=14/16, ctrl=0/64."""
+    nd_n = int(b2_n) if nondeg64_n is None else int(nondeg64_n)
+    b2_n_i = int(b2_n)
+    t12_n_i = int(t12_n)
     checks = {
-        "b2_comp_ge_60_64": (b2_comp_strict >= 60 if b2_n == 64 else b2_comp_strict / max(1, b2_n) >= 60.0 / 64.0),
-        "cf64_ge_58_64": (cf64_strict >= 58 if b2_n == 64 else cf64_strict / max(1, b2_n) >= 58.0 / 64.0),
-        "nondeg64_ge_58_64": (nondeg64_strict >= 58 if b2_n == 64 else nondeg64_strict / max(1, b2_n) >= 58.0 / 64.0),
-        "t12_ge_14_16": (t12_strict >= 14 if t12_n == 16 else t12_strict / max(1, t12_n) >= 14.0 / 16.0),
+        "b2_comp_ge_60_64": (b2_n_i > 0 and (b2_comp_strict >= 60 if b2_n_i == 64 else b2_comp_strict / float(b2_n_i) >= 60.0 / 64.0)),
+        "cf64_ge_58_64": (b2_n_i > 0 and (cf64_strict >= 58 if b2_n_i == 64 else cf64_strict / float(b2_n_i) >= 58.0 / 64.0)),
+        "nondeg64_ge_58_64": (nd_n > 0 and (nondeg64_strict >= 58 if nd_n == 64 else nondeg64_strict / float(nd_n) >= 58.0 / 64.0)),
+        "t12_ge_14_16": (t12_n_i > 0 and (t12_strict >= 14 if t12_n_i == 16 else t12_strict / float(t12_n_i) >= 14.0 / 16.0)),
         "power_68_zero": int(power_68_count) == 0,
         "null_68_zero": int(null_68_count) == 0,
     }
@@ -2219,6 +2324,7 @@ def evaluate_a_s2_gate_v2(
         "passed": passed,
         "status": "PASS" if passed else "FAIL_A_S2_GATE",
         "official_root_gate_metric": S22A_V2_OFFICIAL_ROOT_GATE_METRIC,
+        "denominators": {"b2_n": b2_n_i, "nondeg64_n": nd_n, "t12_n": t12_n_i},
         "checks": checks,
     }
 
@@ -2343,19 +2449,23 @@ def evaluate_s22a_v2_sum_field_diagnostics(
     mode: S20Mode = "full",
     codec_name: str = "base352",
 ) -> dict[str, Any]:
-    """Evaluate free-run `FREE_10ID_exact` + separated gold-prefix conditional field diagnostics."""
+    """Evaluate free-run `FREE_10ID_exact` + separated gold-prefix conditional field diagnostics and `u>v` `ERR_A`."""
     eos_id = resolve_primary_eos_id(bundle.model, bundle.tokenizer)
     lru = _S22AV2CodecParentLRU(max_entries=(8 if bundle.device.type == "cuda" else 16), codec_name=codec_name)
     st_cache: dict[tuple[int, str], tuple[QuantizedOperatorState, str]] = {}
     n = len(sum_items)
     free_exact = fmt_exact = a_ex = b_ex = s_ex = r_ex = l_ex = p_ex = e_ex = 0
+    u_gt_v_a_ok: list[int] = []
+    records: list[dict[str, Any]] = []
     try:
         for pg, q in sum_items:
             st_c, _, _ = canonicalize_state_and_aliases(extract_s20_operator_state(pg, mode=mode))
             parent = lru.get_or_prefill(bundle, st_c, gate_mode=gate_mode, page_hash=page_sha256(pg))
             fr = _eval_free_run_query(bundle, parent, q)
-            free_exact += int(bool(fr["strict_correct"]))
-            fmt_exact += int(bool(fr["format_ok"]))
+            free_hit = int(bool(fr["strict_correct"]))
+            fmt_hit = int(bool(fr["format_ok"]))
+            free_exact += free_hit
+            fmt_exact += fmt_hit
             tf_v = build_s22a_v2_tf_view(
                 bundle.tokenizer, page=pg, query=q, flow_name="diag_sum", eos_id=eos_id,
                 stage_name="a_s2", w10_weights=W_10_SUM_FRAME, mode=mode, state_cache=st_cache,
@@ -2364,16 +2474,32 @@ def evaluate_s22a_v2_sum_field_diagnostics(
             tf_lg = forward_s22a_v2_tf_logits_batched(bundle, [tf_v], gate_mode=gate_mode, micro_batch_size=1)[0]
             preds = [int(x) for x in torch.argmax(tf_lg, dim=-1).tolist()]
             tgts = list(tf_v.target_ids)
-            a_ex += int(preds[0] == tgts[0])
-            b_ex += int(preds[2] == tgts[2])
+            a_hit = int(preds[0] == tgts[0])
+            b_hit = int(preds[2] == tgts[2])
+            a_ex += a_hit
+            b_ex += b_hit
             s_ex += int(preds[4] == tgts[4])
             r_ex += int(preds[6] == tgts[6])
             l_ex += int(preds[8] == tgts[8])
             p_ex += int(all(preds[i] == tgts[i] for i in (1, 3, 5, 7)))
             e_ex += int(preds[9] == tgts[9])
+            u_gt_v = _extract_u_gt_v(q)
+            if u_gt_v is True:
+                u_gt_v_a_ok.append(a_hit)
+            records.append({
+                "query_id": str(q.query_id),
+                "u_gt_v": u_gt_v,
+                "a_exact": a_hit,
+                "b_exact_given_gold_a": b_hit,
+                "free_strict_exact": free_hit,
+                "format_ok": fmt_hit,
+            })
     finally:
         cache_intact = lru.verify_and_clear()
     den = float(max(1, n))
+    u_gt_v_n = len(u_gt_v_a_ok)
+    u_gt_v_a_exact = (float(sum(u_gt_v_a_ok)) / float(u_gt_v_n)) if u_gt_v_n > 0 else None
+    u_gt_v_err_a = (1.0 - u_gt_v_a_exact) if u_gt_v_a_exact is not None else None
     return {
         "official_root_gate_metric": S22A_V2_OFFICIAL_ROOT_GATE_METRIC,
         "official_free_field_metric": "FREE_10ID_exact",
@@ -2388,7 +2514,11 @@ def evaluate_s22a_v2_sum_field_diagnostics(
         "L_exact_given_gold_prefix": l_ex / den,
         "PIPES_exact_given_gold_prefix": p_ex / den,
         "EOS_exact_given_gold_prefix": e_ex / den,
+        "u_gt_v_n": u_gt_v_n,
+        "u_gt_v_a_exact": u_gt_v_a_exact,
+        "u_gt_v_err_a": u_gt_v_err_a,
         "cache_intact_all": cache_intact,
+        "records": records,
     }
 
 
@@ -2511,6 +2641,108 @@ def evaluate_s22a_v2_main_panels(
         },
         "CF64": {"included": bool(include_cf64), "n_roots": len(cf_ok_l), "strict_roots": sum(cf_ok_l)},
         "b2_comp_field_diagnostics_only": field_diag,
+    }
+
+
+@torch.no_grad()
+def evaluate_s22a_v2_independent_t12(
+    bundle: S20HostBundle,
+    b2_roots: Sequence[S20B2Root],
+    *,
+    split: str = "a_s2_val64",
+    max_items: int = 16,
+    one_per_root: bool = True,
+    gate_mode: Literal["frozen", "prefix_latched"] = "prefix_latched",
+    mode: S20Mode = "full",
+    codec_name: str = "base352",
+) -> dict[str, Any]:
+    """Build and free-run evaluate an independent `T12` set from `B2` roots (never aliases `CF64`)."""
+    eval_4view, _ = build_4view_sum_items_from_b2_roots(b2_roots, split=split, verify_oracles=True)
+    t12_all = [it for it in eval_4view if it.view_op == "T12" and not it.is_forced_b2_stratum]
+    if one_per_root:
+        by_root: dict[str, list[S22AV2SumEvalItem]] = defaultdict(list)
+        root_order: list[str] = []
+        for it in t12_all:
+            if it.root_id not in by_root:
+                root_order.append(it.root_id)
+            by_root[it.root_id].append(it)
+        chosen: list[S22AV2SumEvalItem] = []
+        for idx, rid in enumerate(root_order[: max(0, int(max_items))]):
+            cands = by_root[rid]
+            chosen.append(cands[idx % len(cands)])
+        t12_items = chosen
+    else:
+        t12_items = t12_all[: max(0, int(max_items))]
+
+    lru = _S22AV2CodecParentLRU(max_entries=(8 if bundle.device.type == "cuda" else 16), codec_name=codec_name)
+    records: list[dict[str, Any]] = []
+    strict_cnt = 0
+    cf64_shift_match_count = 0
+    try:
+        for it in t12_items:
+            st_c, _, _ = canonicalize_state_and_aliases(extract_s20_operator_state(it.page, mode=mode))
+            parent = lru.get_or_prefill(bundle, st_c, gate_mode=gate_mode, page_hash=page_sha256(it.page))
+            res = _eval_free_run_query(bundle, parent, it.query)
+            ok_strict = int(bool(res["strict_correct"]))
+            strict_cnt += ok_strict
+            sf = res.get("sum_fields") or {}
+            matches_cf64_shift = (int(it.t_step_1) == 1 and int(it.t_step_2) == -1)
+            cf64_shift_match_count += int(matches_cf64_shift)
+            records.append({
+                "root_id": str(it.root_id),
+                "query_id": str(it.query.query_id),
+                "comp_name": str(it.comp_name),
+                "view_op": str(it.view_op),
+                "t_step_1": int(it.t_step_1),
+                "t_step_2": int(it.t_step_2),
+                "is_b_eq_2": bool(it.is_b_eq_2),
+                "u_gt_v": _extract_u_gt_v(it.query),
+                "strict_exact": ok_strict,
+                "format_ok": int(bool(res["format_ok"])),
+                "legal": int(bool(res["legal"])),
+                "a_exact": int(bool(sf.get("a_ok", False))),
+                "b_exact": int(bool(sf.get("b_ok", False))),
+                "matches_cf64_shift": bool(matches_cf64_shift),
+            })
+    finally:
+        cache_intact = lru.verify_and_clear()
+
+    n_items = len(records)
+    return {
+        "panel": "T12_INDEPENDENT_FREE_RUN",
+        "n_items": n_items,
+        "n_unique_roots": len({r["root_id"] for r in records}),
+        "strict_exact": strict_cnt,
+        "strict_exact_count": strict_cnt,
+        "strict_exact_rate": strict_cnt / float(max(1, n_items)),
+        "strict_source": "build_4view_sum_items_from_b2_roots:view_op==T12",
+        "independent_of_cf64_evaluator": True,
+        "shares_base_val64_b2_roots": True,
+        "cf64_shift_match_count": cf64_shift_match_count,
+        "cache_intact_all": cache_intact,
+        "records": records,
+    }
+
+
+def _summarize_control_panel_hits(ev: dict[str, Any], *, count_key: str) -> dict[str, Any]:
+    b1_hits = int(ev["B1"]["strict_roots"])
+    ab_hits = int(ev["B_ABST"]["strict_roots"])
+    b2_comp_hits = int(ev["B2"]["comp_strict_roots"])
+    b2_jump_hits = int(ev["B2"]["jump_strict_roots"])
+    b2_full_hits = int(ev["B2"]["strict_roots"])
+    total_hits = b1_hits + ab_hits + b2_comp_hits
+    return {
+        "mode": str(ev["mode"]),
+        count_key: total_hits,
+        "hit_count": total_hits,
+        "b1_strict_roots": b1_hits,
+        "b_abst_strict_roots": ab_hits,
+        "b2_comp_strict_roots": b2_comp_hits,
+        "b2_jump_strict_roots": b2_jump_hits,
+        "b2_strict_roots": b2_full_hits,
+        "ctrl_twin_identical_all": bool(ev["ctrl_twin_identical_all"]),
+        "cache_intact_all": bool(ev["cache_intact_all"]),
+        "panel_eval": ev,
     }
 
 
@@ -3018,21 +3250,77 @@ def cmd_run_a_s2_v2(
     val_n = 2 if mock else 64
     val64 = build_s22a_v2_s2_val64("a_s2_val64", n_roots=val_n, verify_oracles=True)
     val_ev = evaluate_s22a_v2_main_panels(bundle, b1_roots=val64["B1"], ab_roots=val64["B_ABST"], b2_roots=val64["B2"], include_cf64=True, codec_name=codec_name)
+    t12_ev = evaluate_s22a_v2_independent_t12(
+        bundle,
+        val64["B2"],
+        split="a_s2_val64",
+        max_items=(4 if mock else 16),
+        one_per_root=(not mock),
+        codec_name=codec_name,
+    )
+    ev_p68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=val64["B1"], ab_roots=val64["B_ABST"], b2_roots=val64["B2"], mode="power_68", include_cf64=False, codec_name=codec_name)
+    ev_n68 = evaluate_s22a_v2_main_panels(bundle, b1_roots=val64["B1"], ab_roots=val64["B_ABST"], b2_roots=val64["B2"], mode="null_68", include_cf64=False, codec_name=codec_name)
+    p68_eval = _summarize_control_panel_hits(ev_p68, count_key="power_68_count")
+    n68_eval = _summarize_control_panel_hits(ev_n68, count_key="null_68_count")
+    p68_count = int(p68_eval["power_68_count"])
+    n68_count = int(n68_eval["null_68_count"])
+
+    field_diag = val_ev["b2_comp_field_diagnostics_only"]
+    a_exact_val = field_diag["A_exact"]
+    u_gt_v_n_val = int(field_diag["u_gt_v_n"])
+    u_gt_v_err_a_val = field_diag["u_gt_v_err_a"]
+
     nd64 = build_s22a_v2_b2_nondeg64_panel("b2_nondeg64", n_roots=(4 if mock else 64), verify_oracles=True)
     nd_ev = evaluate_s22a_v2_b2_nondeg64(bundle, nd64, codec_name=codec_name)
+    a_s2_gate = evaluate_a_s2_gate_v2(
+        b2_comp_strict=int(val_ev["B2"]["comp_strict_roots"]),
+        cf64_strict=int(val_ev["CF64"]["strict_roots"]),
+        nondeg64_strict=int(nd_ev["strict_roots_both_queries"]),
+        t12_strict=int(t12_ev["strict_exact"]),
+        power_68_count=p68_count,
+        null_68_count=n68_count,
+        b2_n=int(val_ev["B2"]["n_roots"]),
+        t12_n=int(t12_ev["n_items"]),
+        nondeg64_n=int(nd_ev["n_roots"]),
+    )
     bypass_after = verify_deceptive_text_native_bypass_s20(bundle.model, bundle.tokenizer, device=bundle.device, ref_snapshots=ref_bypass["snapshots"])
+    integrity_ok = bool(
+        bypass_after["passed"]
+        and val_ev["cache_intact_all"]
+        and nd_ev["cache_intact_all"]
+        and t12_ev["cache_intact_all"]
+        and p68_eval["cache_intact_all"]
+        and n68_eval["cache_intact_all"]
+        and p68_eval["ctrl_twin_identical_all"]
+        and n68_eval["ctrl_twin_identical_all"]
+    )
+    if not integrity_ok:
+        status = "FAIL"
+    elif mock:
+        status = "PASS"
+    else:
+        status = str(a_s2_gate["status"])
     receipt = {
         "spec_id": S22A_V2_SPEC_ID, "domain_prefix": S22A_V2_DOMAIN_PREFIX,
         "official_root_gate_metric": S22A_V2_OFFICIAL_ROOT_GATE_METRIC,
         "stage": "run_a_s2", "codec_name": str(codec_name), "run_seed": eff_seed, "stage_tag": stage_tag,
-        "status": "PASS" if (bypass_after["passed"] and val_ev["cache_intact_all"] and nd_ev["cache_intact_all"]) else "FAIL",
+        "status": status,
         "is_mock": bool(mock), "wall_seconds": round(time.monotonic() - t0, 3),
         "resumed_from_checkpoint": s1_ckpt_path.name,
         "source_a_s1_lora_sha256": s1_ckpt["lora_sha256"],
         "d0r_weights_migrated": False,
         "checkpoint_relpath": "checkpoints/a_s2_final.pt",
         "checkpoint_lora_sha256": final_sha,
+        "a_exact": a_exact_val,
+        "u_gt_v_n": u_gt_v_n_val,
+        "u_gt_v_err_a": u_gt_v_err_a_val,
+        "power_68_count": p68_count,
+        "null_68_count": n68_count,
         "a_s2_val64_eval": val_ev, "b2_nondeg64_eval": nd_ev,
+        "t12_independent_eval": t12_ev,
+        "power_68_eval": p68_eval,
+        "null_68_eval": n68_eval,
+        "a_s2_gate_verdict": a_s2_gate,
         "deceptive_text_bypass": bypass_after, "history": history,
     }
     write_json_lf_v2(out_dir / "a_s2_v2_receipt.json", receipt)
@@ -3088,6 +3376,7 @@ __all__ = [
     "evaluate_a_s2_gate_v2",
     "evaluate_s22a_v2_5replay_clamp",
     "evaluate_s22a_v2_b2_nondeg64",
+    "evaluate_s22a_v2_independent_t12",
     "evaluate_s22a_v2_main_panels",
     "evaluate_s22a_v2_per_view_ce",
     "evaluate_s22a_v2_sum_field_diagnostics",
