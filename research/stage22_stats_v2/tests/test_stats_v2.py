@@ -1,0 +1,630 @@
+"""Comprehensive CPU unit tests for `research.stage22_stats_v2` (Dot2API #58)."""
+from __future__ import annotations
+
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+
+import numpy as np
+from scipy.optimize import minimize_scalar
+from scipy.stats import binom as scipy_binom
+
+from research.stage22_stats_v2 import (
+    CONFIRM128_N_ROOTS,
+    DEFAULT_DELTA_MIN_DEGRADED,
+    DEFAULT_DELTA_NI_BLIND,
+    DEFAULT_DELTA_NI_PUBLIC,
+)
+from research.stage22_stats_v2.multiseed_and_power_sim import (
+    Confirm128PowerConfig,
+    build_resigned_conditional_pgf_null,
+    evaluate_multiseed_b_condition,
+    exact_binomial_gate_calibration,
+    exact_seed_betabinomial_calibration,
+    exact_seed_heterogeneous_calibration,
+    exact_shared_root_betabinomial_calibration,
+    mc_verify_shared_root_calibration,
+    simulate_confirm128_binary_paired_power,
+    simulate_confirm128_power,
+    verify_split_locked_shuffle_plan,
+)
+from research.stage22_stats_v2.paired_nonzero_inference import (
+    _get_trinomial_lattice,
+    assert_finite_json_obj,
+    clopper_pearson_bounds,
+    evaluate_bonferroni,
+    evaluate_hol_mechanism_family,
+    evaluate_holm_stepdown,
+    evaluate_iut_simultaneous,
+    evaluate_primary_k2_family,
+    exact_mcnemar_zero_diff,
+    exact_unconditional_p_value_counts,
+    exact_unconditional_paired_diff_test,
+    shifted_sign_flip_permutation_test_and_ci,
+    studentized_cluster_bootstrap_ci,
+    tango_constrained_q01,
+    tango_score_statistic_counts,
+    tango_score_test_and_ci,
+    validate_endpoint_family,
+)
+
+
+def setUpModule() -> None:
+    try:
+        import torch
+
+        torch.set_num_threads(1)
+    except ImportError:
+        pass
+
+
+def _make_pair(n: int, n11: int, n10: int, n01: int) -> tuple[list[int], list[int]]:
+    n00 = n - n11 - n10 - n01
+    assert n00 >= 0
+    a = [1] * n11 + [1] * n10 + [0] * n01 + [0] * n00
+    b = [1] * n11 + [0] * n10 + [1] * n01 + [0] * n00
+    return a, b
+
+
+class TestDot58ExactIdentities(unittest.TestCase):
+    """Verify every exact numerical figure quoted in Dot2API #58 to < 1e-5."""
+
+    def test_binomial_gate_calibration_matches_dot58(self) -> None:
+        cal = exact_binomial_gate_calibration((0.90, 0.95, 0.97))
+        rows = {round(r["q"], 2): r for r in cal["rows"]}
+
+        # Old gate [Pr(Bin(16, q) >= 15)]^3.
+        self.assertAlmostEqual(rows[0.90]["old_gate_pass"], 0.136374, delta=1e-5)
+        self.assertAlmostEqual(rows[0.95]["old_gate_pass"], 0.532938, delta=1e-5)
+        self.assertAlmostEqual(rows[0.97]["old_gate_pass"], 0.774162, delta=1e-5)
+        self.assertAlmostEqual(rows[0.97]["old_gate_miss"], 0.225838, delta=1e-5)
+        self.assertGreater(abs(rows[0.97]["old_gate_miss"] - 0.592), 0.30)
+
+        # New root-count gate (sum >= 44 and min >= 13; B condition separate).
+        self.assertAlmostEqual(rows[0.90]["new_gate_pass_root_count_only"], 0.463266, delta=1e-5)
+        self.assertAlmostEqual(rows[0.95]["new_gate_pass_root_count_only"], 0.905760, delta=1e-5)
+        self.assertAlmostEqual(rows[0.97]["new_gate_pass_root_count_only"], 0.984577, delta=1e-5)
+
+        # Single-seed A-S2 60/64 i.i.d. pass rates.
+        self.assertAlmostEqual(rows[0.90]["as2_single_seed_pass_60_of_64"], 0.2205, delta=1e-4)
+        self.assertAlmostEqual(rows[0.95]["as2_single_seed_pass_60_of_64"], 0.7844, delta=1e-4)
+        self.assertAlmostEqual(rows[0.97]["as2_single_seed_pass_60_of_64"], 0.9569, delta=1e-4)
+
+        for r in rows.values():
+            self.assertFalse(r["includes_b_condition"])
+            self.assertFalse(r["independent_confirmation_roots_claimed"])
+        self.assertTrue(cal["never_claim_48_independent_confirmation_roots"])
+
+    def test_clopper_pearson_zero_bounds(self) -> None:
+        expected = {
+            4: 0.527129,
+            12: 0.220922,
+            32: 0.089368,
+            64: 0.045730,
+            128: 0.023132,
+            256: 0.011634,
+        }
+        for n, exp_ub in expected.items():
+            res = clopper_pearson_bounds(0, n, alpha=0.05)
+            self.assertAlmostEqual(res["one_sided_upper"], exp_ub, delta=1e-5)
+            self.assertEqual(res["one_sided_lower"], 0.0)
+        full = clopper_pearson_bounds(64, 64, alpha=0.05)
+        self.assertAlmostEqual(full["one_sided_lower"], 1.0 - 0.045730, delta=1e-5)
+        self.assertEqual(full["one_sided_upper"], 1.0)
+
+
+class TestPairedNonZeroInference(unittest.TestCase):
+    """Test Tango MLE, exact unconditional inversion, bootstrap-t, permutation, and multiplicity."""
+
+    def test_zero_diff_mcnemar_rejects_nonzero_margins(self) -> None:
+        a, b = _make_pair(64, 30, 16, 2)
+        ok_zero = exact_mcnemar_zero_diff(a, b, margin=0.0, alternative="greater")
+        self.assertAlmostEqual(ok_zero["p_value"], float(scipy_binom.sf(15, 18, 0.5)), delta=1e-12)
+
+        for bad_margin in (DEFAULT_DELTA_MIN_DEGRADED, DEFAULT_DELTA_NI_PUBLIC, DEFAULT_DELTA_NI_BLIND, 1e-6):
+            with self.assertRaises(ValueError):
+                exact_mcnemar_zero_diff(a, b, margin=bad_margin)
+
+        # Demonstrate concretely why zero-diff McNemar misleads for non-zero delta_min=+0.20:
+        # delta_hat = (16 - 2)/64 = 0.21875 -> strongly rejects 0.0, NOT +0.20!
+        self.assertLess(ok_zero["p_value"], 0.001)
+        tango_020 = tango_score_test_and_ci(a, b, margin=0.20, alpha=0.05, alternative="greater")
+        exact_020 = exact_unconditional_paired_diff_test(a, b, margin=0.20, alpha=0.05, alternative="greater", compute_ci=False)
+        self.assertGreater(tango_020["p_value"], 0.30)
+        self.assertGreater(exact_020["p_value"], 0.30)
+
+    def test_tango_constrained_mle_matches_numeric_opt(self) -> None:
+        cases = [
+            (64, 25, 3, 0.20),
+            (64, 25, 3, -0.05),
+            (64, 25, 3, -0.08),
+            (64, 1, 5, -0.08),
+            (64, 0, 0, 0.20),
+            (64, 0, 0, -0.05),
+            (64, 64, 0, 0.20),
+            (64, 0, 64, -0.05),
+            (128, 80, 10, 0.20),
+            (128, 4, 3, -0.05),
+            (128, 2, 10, 0.0),
+            (128, 50, 50, -0.25),
+            (128, 12, 0, 0.05),
+            (128, 0, 12, -0.05),
+        ]
+        for n, b, c, d0 in cases:
+            q_cf = tango_constrained_q01(n, b, c, d0)
+            lo = max(0.0, -d0)
+            hi = 0.5 * (1.0 - d0)
+            self.assertGreaterEqual(q_cf, lo - 1e-12)
+            self.assertLessEqual(q_cf, hi + 1e-12)
+            ad = n - b - c
+            if b > 0 and c > 0 and ad > 0:
+                def nll(th: float) -> float:
+                    return -(
+                        b * math.log(th + d0)
+                        + c * math.log(th)
+                        + ad * math.log(1.0 - 2.0 * th - d0)
+                    )
+                res = minimize_scalar(nll, bounds=(lo + 1e-12, hi - 1e-12), method="bounded", options={"xatol": 1e-12})
+                self.assertAlmostEqual(q_cf, float(res.x), delta=1e-6)
+            elif ad == 0:
+                self.assertAlmostEqual(q_cf, hi, delta=1e-12)
+
+    def test_exact_unconditional_boundary_duality(self) -> None:
+        # At n=64, n10=64, n01=0, tail set is {(64, 0)} with sup prob = ((1 + delta0)/2)^64.
+        a, b = _make_pair(64, 0, 64, 0)
+        res = exact_unconditional_paired_diff_test(
+            a, b, margin=0.20, alpha=0.05, alternative="greater", theta_grid_size=101, ci_tol=1e-4
+        )
+        self.assertAlmostEqual(res["p_value"], (0.60 ** 64), delta=1e-12)
+        expected_lb = 2.0 * (0.05 ** (1.0 / 64.0)) - 1.0  # 0.908540...
+        self.assertAlmostEqual(res["one_sided_lower"], expected_lb, delta=5e-4)
+        self.assertLess(res["one_sided_lower"], 1.0)
+        # Note: studentized bootstrap degenerates at zero SE and loudly flags it!
+        d_vec = np.asarray(a) - np.asarray(b)
+        boot = studentized_cluster_bootstrap_ci(d_vec, margin=0.20, alpha=0.05, n_boot=500, seed=7)
+        self.assertTrue(boot["obs_se_is_zero"])
+        self.assertIn("ZERO_OBSERVED_SE_USE_EXACT_UNCONDITIONAL", boot["warnings"])
+
+    def test_exact_unconditional_finite_sample_type1_control(self) -> None:
+        # Verify exact supremum Type-I error <= alpha across full nuisance grid at n=16.
+        n = 16
+        alpha = 0.05
+        b_arr, c_arr, ad_arr, log_mult = _get_trinomial_lattice(n)
+        for d0 in (0.20, -0.05, -0.08):
+            # Precompute p(b, c; d0) on the lattice for n=16 (153 states).
+            rej_mask = np.zeros(b_arr.shape[0], dtype=bool)
+            for idx in range(b_arr.shape[0]):
+                pv, _ = exact_unconditional_p_value_counts(
+                    n, int(b_arr[idx]), int(c_arr[idx]), d0,
+                    alternative="greater", theta_grid_size=81, refine_local_maxima=True,
+                )
+                rej_mask[idx] = pv <= alpha
+            lo = max(0.0, -d0)
+            hi = 0.5 * (1.0 - d0)
+            for th in np.linspace(lo, hi, 25):
+                p10 = max(0.0, float(th) + d0)
+                p01 = max(0.0, float(th))
+                pd = max(0.0, 1.0 - 2.0 * float(th) - d0)
+                valid = np.ones_like(rej_mask)
+                lp = log_mult.copy()
+                if p10 == 0.0:
+                    valid &= b_arr == 0
+                else:
+                    lp += b_arr * math.log(p10)
+                if p01 == 0.0:
+                    valid &= c_arr == 0
+                else:
+                    lp += c_arr * math.log(p01)
+                if pd == 0.0:
+                    valid &= ad_arr == 0
+                else:
+                    lp += ad_arr * math.log(pd)
+                size = float(np.sum(np.exp(lp[valid & rej_mask])))
+                self.assertLessEqual(size, alpha + 1e-6, msg=f"Type-I violation at d0={d0}, th={th}: {size}")
+
+    def test_exact_unconditional_berger_boos_valid(self) -> None:
+        a, b = _make_pair(64, 15, 25, 4)
+        full = exact_unconditional_paired_diff_test(a, b, margin=0.20, compute_ci=False, theta_grid_size=101)
+        bb = exact_unconditional_paired_diff_test(
+            a, b, margin=0.20, berger_boos_gamma=0.001, compute_ci=False, theta_grid_size=101
+        )
+        # Berger-Boos restricts the nuisance sup to the (1 - gamma) exact CP interval + gamma,
+        # so it is strictly <= full_sup + gamma (and typically tighter / more powerful!).
+        self.assertLessEqual(bb["p_value"], full["p_value"] + 0.001 + 1e-6)
+        self.assertLess(bb["p_value"], full["p_value"])
+        self.assertGreaterEqual(bb["p_value"], 0.001)
+
+        # Verify exact finite-sample Type-I error <= alpha for Berger-Boos at n=16, d0=0.20.
+        n, d0, alpha = 16, 0.20, 0.05
+        b_arr, c_arr, ad_arr, log_mult = _get_trinomial_lattice(n)
+        rej = np.zeros(b_arr.shape[0], dtype=bool)
+        for idx in range(b_arr.shape[0]):
+            pv, _ = exact_unconditional_p_value_counts(
+                n, int(b_arr[idx]), int(c_arr[idx]), d0,
+                alternative="greater", theta_grid_size=65, berger_boos_gamma=0.001,
+            )
+            rej[idx] = pv <= alpha
+        for th in np.linspace(0.0, 0.40, 17):
+            p10, p01, pd = float(th) + d0, float(th), max(0.0, 1.0 - 2.0 * float(th) - d0)
+            valid = np.ones_like(rej)
+            lp = log_mult.copy()
+            if p01 == 0.0:
+                valid &= c_arr == 0
+            else:
+                lp += c_arr * math.log(p01)
+            lp += b_arr * math.log(p10)
+            if pd == 0.0:
+                valid &= ad_arr == 0
+            else:
+                lp += ad_arr * math.log(pd)
+            self.assertLessEqual(float(np.sum(np.exp(lp[valid & rej]))), alpha + 1e-6)
+
+    def test_studentized_cluster_bootstrap_repeated_obs_deff(self) -> None:
+        # 32 roots, 4 perfectly correlated queries each -> DEFF should be exactly 4.0!
+        rng = np.random.Generator(np.random.PCG64(123))
+        root_vals = rng.normal(0.35, 0.40, size=32)
+        obs_vals = np.repeat(root_vals, 4)
+        cluster_ids = [f"r{i:02d}" for i in range(32) for _ in range(4)]
+
+        r_clust = studentized_cluster_bootstrap_ci(
+            obs_vals, margin=0.20, alpha=0.05, cluster_ids=cluster_ids, n_boot=1500, seed=99
+        )
+        r_clust_rep = studentized_cluster_bootstrap_ci(
+            obs_vals, margin=0.20, alpha=0.05, cluster_ids=cluster_ids, n_boot=1500, seed=99
+        )
+        r_root = studentized_cluster_bootstrap_ci(
+            root_vals, margin=0.20, alpha=0.05, n_boot=1500, seed=99
+        )
+        self.assertEqual(r_clust["one_sided_lower"], r_clust_rep["one_sided_lower"])
+        self.assertAlmostEqual(r_clust["one_sided_lower"], r_root["one_sided_lower"], delta=1e-12)
+        self.assertAlmostEqual(r_clust["cluster_summary"]["icc_anova"], 1.0, delta=1e-12)
+        self.assertAlmostEqual(r_clust["cluster_summary"]["deff"], 128.0 / 32.0 * (127.0 / 124.0), delta=1e-6)
+        self.assertTrue(any("REPEATED_OBS_CLUSTERED_BY_ROOT" in w for w in r_clust["warnings"]))
+
+    def test_shifted_sign_flip_exact_and_mc_plus_binary_warning(self) -> None:
+        # Exact 2^10 enumeration on smooth continuous diffs.
+        diffs = [0.25, 0.30, 0.40, 0.22, 0.35, 0.28, 0.18, 0.32, 0.27, 0.38]
+        res = shifted_sign_flip_permutation_test_and_ci(
+            diffs, margin=0.20, alpha=0.05, alternative="greater", studentized=True, compute_ci=True
+        )
+        self.assertTrue(res["exact_enumeration"])
+        self.assertEqual(res["n_permutations"], 1024)
+        self.assertTrue(res["reject_null"])
+        self.assertGreater(res["one_sided_lower"], 0.20)
+        self.assertEqual(res["warnings"], [])
+
+        # Duality check at studentized=False: margin right at one_sided_lower gives p ~ alpha.
+        res_unstud = shifted_sign_flip_permutation_test_and_ci(
+            diffs, margin=0.20, alpha=0.05, alternative="greater", studentized=False, compute_ci=True, ci_tol=1e-4
+        )
+        p_below = shifted_sign_flip_permutation_test_and_ci(
+            diffs, margin=res_unstud["one_sided_lower"] - 5e-4, alpha=0.05, studentized=False, compute_ci=False
+        )["p_value"]
+        p_above = shifted_sign_flip_permutation_test_and_ci(
+            diffs, margin=res_unstud["one_sided_lower"] + 5e-4, alpha=0.05, studentized=False, compute_ci=False
+        )["p_value"]
+        self.assertLessEqual(p_below, 0.05 + 1e-12)
+        self.assertGreater(p_above, 0.05 - 1e-12)
+
+        # MC path + binary asymmetry warning.
+        bin_diffs = [1] * 25 + [0] * 12 + [-1] * 3
+        res_mc = shifted_sign_flip_permutation_test_and_ci(
+            bin_diffs, margin=0.20, alpha=0.05, n_perm=1000, seed=42, compute_ci=False
+        )
+        self.assertFalse(res_mc["exact_enumeration"])
+        self.assertIn("mc_phipson_smyth", res_mc["method"])
+        self.assertTrue(any("ASYMMETRIC_SHIFTED_BINARY_RESIDUALS" in w for w in res_mc["warnings"]))
+
+    def test_iut_vs_holm_vs_bonferroni_separation(self) -> None:
+        # Case 1: p = (0.04, 0.04) -> IUT passes @ 0.05, Holm fails, Bonferroni fails.
+        p1 = {"deg": 0.04, "clean_ni": 0.04}
+        iut1 = evaluate_iut_simultaneous(p1, alpha=0.05)
+        holm1 = evaluate_holm_stepdown(p1, alpha_fwer=0.05)
+        bonf1 = evaluate_bonferroni(p1, alpha_fwer=0.05)
+        self.assertTrue(iut1["all_components_pass"])
+        self.assertFalse(iut1["allows_individual_discovery_claims"])
+        self.assertEqual(iut1["claim_scope"], "SIMULTANEOUS_CONJUNCTION_ONLY")
+        self.assertEqual(holm1["n_rejected"], 0)
+        self.assertEqual(bonf1["n_rejected"], 0)
+
+        # Case 2: p = (0.02, 0.04) -> Holm rejects BOTH (0.02<0.025, 0.04<0.05); Bonferroni rejects ONLY 1!
+        p2 = {"deg": 0.02, "clean_ni": 0.04}
+        holm2 = evaluate_holm_stepdown(p2, alpha_fwer=0.05)
+        bonf2 = evaluate_bonferroni(p2, alpha_fwer=0.05)
+        self.assertEqual(holm2["step_thresholds_ordered"], [0.025, 0.05])
+        self.assertTrue(holm2["all_rejected"])
+        self.assertEqual(bonf2["per_test_alpha"], 0.025)
+        self.assertEqual(bonf2["n_rejected"], 1)
+        self.assertTrue(bonf2["results"]["deg"]["rejected"])
+        self.assertFalse(bonf2["results"]["clean_ni"]["rejected"])
+
+    def test_endpoint_role_and_split_guards(self) -> None:
+        # Reject non-primary arm flagged co_primary=True.
+        with self.assertRaises(ValueError):
+            validate_endpoint_family(
+                [
+                    {"name": "deg", "role": "primary_degraded", "co_primary": True},
+                    {"name": "cln", "role": "primary_clean_ni", "co_primary": True},
+                    {"name": "T_EDGE", "role": "mechanism", "co_primary": True},
+                ],
+                split_role="public_confirm",
+                delta_ni=-0.05,
+            )
+        # Reject pub_dev_reused as confirmatory.
+        with self.assertRaises(ValueError):
+            validate_endpoint_family(
+                [
+                    {"name": "deg", "role": "primary_degraded"},
+                    {"name": "cln", "role": "primary_clean_ni"},
+                ],
+                split_role="pub_dev_reused",
+                delta_ni=-0.05,
+            )
+        # Reject blind delta_NI=-0.08 without explicit rationale.
+        with self.assertRaises(ValueError):
+            validate_endpoint_family(
+                [
+                    {"name": "deg", "role": "primary_degraded"},
+                    {"name": "cln", "role": "primary_clean_ni"},
+                ],
+                split_role="blind",
+                delta_ni=-0.08,
+                blind_ni_rationale="   ",
+            )
+        # Reject public delta_NI=-0.08.
+        with self.assertRaises(ValueError):
+            validate_endpoint_family(
+                [
+                    {"name": "deg", "role": "primary_degraded"},
+                    {"name": "cln", "role": "primary_clean_ni"},
+                ],
+                split_role="public_confirm",
+                delta_ni=-0.08,
+            )
+        # Accept blind -0.08 with rationale and mechanism arms segregated.
+        ok = validate_endpoint_family(
+            [
+                {"name": "deg", "role": "primary_degraded"},
+                {"name": "cln", "role": "primary_clean_ni"},
+                {"name": "T_EDGE", "role": "mechanism"},
+                {"name": "T_ORACLE", "role": "diagnostic"},
+            ],
+            split_role="blind",
+            delta_ni=-0.08,
+            blind_ni_rationale="Pre-registered blind64 MDE power balance (p_disc=5% -> 88.8%).",
+        )
+        self.assertTrue(ok["validated"])
+        self.assertEqual(len(ok["segregated_non_primary_arms"]), 2)
+
+        # Evaluate full bundle on n=128 (pub128 scale) & confirm n=64 (1,1) rightly fails -0.05 NI.
+        deg_e64, deg_b64 = _make_pair(64, 21, 35, 0)
+        cln_e64, cln_b64 = _make_pair(64, 61, 1, 1)
+        bundle64 = evaluate_primary_k2_family(
+            degraded_em2_ok=deg_e64,
+            degraded_b0_ok=deg_b64,
+            clean_em2_ok=cln_e64,
+            clean_b0_ok=cln_b64,
+            split_role="public_confirm",
+            n_boot=500,
+            n_perm=500,
+        )
+        self.assertFalse(bundle64["decision_frameworks"]["holm_stepdown_k2"]["all_rejected"])
+
+        deg_e, deg_b = _make_pair(128, 42, 70, 0)
+        cln_e, cln_b = _make_pair(128, 126, 1, 1)
+        bundle = evaluate_primary_k2_family(
+            degraded_em2_ok=deg_e,
+            degraded_b0_ok=deg_b,
+            clean_em2_ok=cln_e,
+            clean_b0_ok=cln_b,
+            split_role="public_confirm",
+            backend_tuple_em2=("L4", "bf16", "B4"),
+            backend_tuple_b0=("L4", "bf16", "B4"),
+            non_primary_arms=[{"name": "T_EDGE", "role": "mechanism"}],
+            n_boot=500,
+            n_perm=500,
+        )
+        self.assertFalse(bundle["zero_diff_mcnemar_used"])
+        self.assertTrue(bundle["decision_frameworks"]["holm_stepdown_k2"]["all_rejected"])
+        assert_finite_json_obj(bundle)
+
+        # Reject mismatched backend tuples.
+        with self.assertRaises(ValueError):
+            evaluate_primary_k2_family(
+                degraded_em2_ok=deg_e,
+                degraded_b0_ok=deg_b,
+                clean_em2_ok=cln_e,
+                clean_b0_ok=cln_b,
+                backend_tuple_em2=("L4", "bf16", "B4"),
+                backend_tuple_b0=("L4", "bf16", "B1"),
+            )
+
+        hol = evaluate_hol_mechanism_family({"hol_A": 0.001, "hol_B": 0.03}, method="holm")
+        self.assertFalse(hol["primary_k2_contaminated"])
+        self.assertTrue(hol["adjustment"]["all_rejected"])
+
+
+class TestMultiseedAndConfirm128PowerSim(unittest.TestCase):
+    """Test Beta-Binomial 3D DP, B-condition reporter, Confirm128 power sim, PGF null, and shuffle lock."""
+
+    def test_shared_root_betabinomial_reduces_to_iid_and_matches_mc(self) -> None:
+        iid = exact_binomial_gate_calibration((0.97,))["rows"][0]
+        bb0 = exact_shared_root_betabinomial_calibration(0.97, 0.0)
+        self.assertAlmostEqual(bb0["old_gate_pass"], iid["old_gate_pass"], delta=1e-12)
+        self.assertAlmostEqual(bb0["new_gate_pass_root_count_only"], iid["new_gate_pass_root_count_only"], delta=1e-12)
+        self.assertAlmostEqual(bb0["effective_independent_root_evals"], 48.0, delta=1e-12)
+
+        # Positive shared-root correlation rho=0.30 verified against direct Beta MC.
+        bb30 = exact_shared_root_betabinomial_calibration(0.93, 0.30)
+        mc30 = mc_verify_shared_root_calibration(0.93, 0.30, n_mc=40_000, seed=22058)
+        self.assertAlmostEqual(bb30["corr_count_across_two_seeds"], 0.30, delta=1e-10)
+        self.assertAlmostEqual(bb30["deff_shared_root"], 1.60, delta=1e-12)
+        self.assertAlmostEqual(bb30["effective_independent_root_evals"], 30.0, delta=1e-12)
+        self.assertAlmostEqual(bb30["old_gate_pass"], mc30["old_gate_pass_mc"], delta=0.01)
+        self.assertAlmostEqual(
+            bb30["new_gate_pass_root_count_only"], mc30["new_gate_pass_mc"], delta=0.01
+        )
+        self.assertIn("SHARED_ROOT_NON_INDEPENDENT", bb30["independence_status"])
+        self.assertFalse(bb30["independent_confirmation_roots_claimed"])
+
+    def test_seed_heterogeneity_and_b_condition_joint_score(self) -> None:
+        sb0 = exact_seed_betabinomial_calibration(0.95, 0.0)
+        iid95 = exact_binomial_gate_calibration((0.95,))["rows"][0]
+        self.assertAlmostEqual(sb0["new_gate_pass_root_count_only"], iid95["new_gate_pass_root_count_only"], delta=1e-12)
+
+        sb1 = exact_seed_betabinomial_calibration(0.95, 0.10)
+        self.assertAlmostEqual(sb1["pmf_sum"], 1.0, delta=1e-10)
+        self.assertLess(sb1["new_gate_pass_root_count_only"], sb0["new_gate_pass_root_count_only"])
+
+        het = exact_seed_heterogeneous_calibration((0.95, 0.95, 0.95))
+        self.assertAlmostEqual(het["old_gate_pass"], iid95["old_gate_pass"], delta=1e-12)
+
+        b_data = {
+            "s22100": {"T1": [1] * 15 + [0], "T2": [1] * 16, "T12": [1] * 15 + [0]},
+            "s22101": {"T1": [1] * 16, "T2": [1] * 16, "T12": [1] * 16},
+            "s22102": {"T1": [1] * 15 + [0], "T2": [0] + [1] * 15, "T12": [1] * 16},
+        }
+        rep = evaluate_multiseed_b_condition(b_data)
+        self.assertTrue(rep["all_seeds_x_interventions_pass"])
+        self.assertFalse(rep["clamping_replaces_free_strict"])
+        self.assertEqual(rep["per_seed"]["s22102"]["joint_all_three_interventions_count"], 14)
+
+    def test_confirm128_power_guards_reproducibility_and_monotonicity(self) -> None:
+        # Must refuse K=16 inflation to 2048.
+        with self.assertRaises(ValueError):
+            simulate_confirm128_power(Confirm128PowerConfig(inflate_k_as_n=True))
+        # Must refuse blank logit metric definition.
+        with self.assertRaises(ValueError):
+            simulate_confirm128_power(Confirm128PowerConfig(logit_metric_definition="  "))
+
+        # Reproducibility + effective n == 128.
+        c1 = Confirm128PowerConfig(n_mc=1000, seed=777, require_free_flip=True, p_flip_m2=0.89, min_flip_rate=0.85)
+        r1 = simulate_confirm128_power(c1)
+        r2 = simulate_confirm128_power(c1)
+        self.assertEqual(r1["effective_sample_size_roots"], CONFIRM128_N_ROOTS)
+        self.assertFalse(r1["k_shuffle_inflated_to_2048"])
+        self.assertEqual(r1["power_target_family_adjusted_with_flip"], r2["power_target_family_adjusted_with_flip"])
+        self.assertLessEqual(
+            r1["power_target_family_adjusted_with_flip"],
+            r1["power_target_family_adjusted_logit_only"],
+        )
+
+        # Type-I error under null (effect=0, sd_seed_shift=0, no flip gate).
+        null_res = simulate_confirm128_power(
+            Confirm128PowerConfig(
+                effect_logit=0.0, sd_seed_shift=0.0, family_adjust="none",
+                n_family=1, alpha_fwer=0.05, n_mc=2000, seed=101,
+            )
+        )
+        self.assertAlmostEqual(null_res["power_target_unadjusted"], 0.05, delta=0.015)
+
+        # Higher pairing correlation increases power.
+        low_rho = simulate_confirm128_power(
+            Confirm128PowerConfig(effect_logit=0.40, rho_pair=0.0, sd_seed_shift=0.0, family_adjust="none", n_family=1, n_mc=1200, seed=5)
+        )
+        hi_rho = simulate_confirm128_power(
+            Confirm128PowerConfig(effect_logit=0.40, rho_pair=0.80, sd_seed_shift=0.0, family_adjust="none", n_family=1, n_mc=1200, seed=5)
+        )
+        self.assertGreater(hi_rho["power_target_family_adjusted_logit_only"], low_rho["power_target_family_adjusted_logit_only"])
+
+        # Higher shared-root seed correlation reduces multi-seed power (less averaging gain).
+        ind_seed = simulate_confirm128_power(
+            Confirm128PowerConfig(effect_logit=0.35, rho_seed_root=0.0, n_seeds=3, sd_seed_shift=0.0, family_adjust="none", n_family=1, n_mc=1200, seed=6)
+        )
+        dep_seed = simulate_confirm128_power(
+            Confirm128PowerConfig(effect_logit=0.35, rho_seed_root=0.90, n_seeds=3, sd_seed_shift=0.0, family_adjust="none", n_family=1, n_mc=1200, seed=6)
+        )
+        self.assertGreater(ind_seed["power_target_family_adjusted_logit_only"], dep_seed["power_target_family_adjusted_logit_only"])
+
+        # Family adjustment ordering: Bonferroni <= Holm <= Unadjusted.
+        common_kw = dict(effect_logit=0.45, sd_seed_shift=0.0, n_family=4, n_mc=1200, seed=9, effect_other_family_logits=(0.9, 0.9, 0.0))
+        p_bonf = simulate_confirm128_power(Confirm128PowerConfig(family_adjust="bonferroni", **common_kw))
+        p_holm = simulate_confirm128_power(Confirm128PowerConfig(family_adjust="holm", **common_kw))
+        p_none = simulate_confirm128_power(Confirm128PowerConfig(family_adjust="none", **common_kw))
+        self.assertLessEqual(p_bonf["power_target_family_adjusted_logit_only"], p_holm["power_target_family_adjusted_logit_only"] + 1e-12)
+        self.assertLessEqual(p_holm["power_target_family_adjusted_logit_only"], p_none["power_target_family_adjusted_logit_only"] + 1e-12)
+
+    def test_binary_power_frechet_and_resigned_pgf_null(self) -> None:
+        # Reject infeasible Frechet-Hoeffding discordant cell probability.
+        with self.assertRaises(ValueError):
+            simulate_confirm128_binary_paired_power(p_arm1=0.8, p_arm2=0.2, p01_discordant=0.5, n_mc=200)
+        res_bin = simulate_confirm128_binary_paired_power(
+            p_arm1=0.60, p_arm2=0.25, p01_discordant=0.05, n_roots=32, margin=0.0, alpha=0.0125, n_mc=1000, seed=21
+        )
+        self.assertGreater(res_bin["empirical_power"], 0.65)
+        self.assertEqual(res_bin["effective_sample_size_roots"], 32)
+
+        # Conditional Re-signed PGF null exact mean/var and calibration warning.
+        probs = [0.25] * 16 + [0.50] * 16
+        pgf_ok = build_resigned_conditional_pgf_null(
+            probs, null_model_name="re_signed_im_blind", observed_hits=15, calibration_split_role="independent_calibration"
+        )
+        self.assertAlmostEqual(pgf_ok["expected_hits"], 12.0, delta=1e-12)
+        self.assertAlmostEqual(pgf_ok["variance_hits"], 16 * 0.1875 + 16 * 0.25, delta=1e-12)
+        self.assertAlmostEqual(sum(pgf_ok["pmf"]), 1.0, delta=1e-12)
+        self.assertTrue(pgf_ok["calibrated"])
+
+        pgf_bad = build_resigned_conditional_pgf_null(
+            probs, observed_hits=15, calibration_split_role="in_sample_estimated"
+        )
+        self.assertFalse(pgf_bad["calibrated"])
+        self.assertTrue(len(pgf_bad["warnings"]) == 1)
+
+    def test_split_locked_shuffle_plan_validator(self) -> None:
+        roots = [f"r{i:03d}" for i in range(128)]
+        layers = ["L3", "L7", "L11", "L15"]
+        hashes = [f"h{k:02d}" for k in range(16)]
+        good = {
+            "M2-act": {"root_ids": roots, "layer_ids": layers, "shuffle_derangement_hashes": hashes, "shuffle_rng_tag": "confirm128_v1_locked", "claimed_effective_n": 128},
+            "M6-act": {"root_ids": roots, "layer_ids": layers, "shuffle_derangement_hashes": hashes, "shuffle_rng_tag": "confirm128_v1_locked", "claimed_effective_n": 128},
+        }
+        rep = verify_split_locked_shuffle_plan(good)
+        self.assertTrue(rep["aligned"])
+        self.assertFalse(rep["k_shuffle_inflated"])
+
+        bad_tag = {"M2-act": good["M2-act"], "M6-act": {**good["M6-act"], "shuffle_rng_tag": "M6_shuf"}}
+        with self.assertRaises(ValueError):
+            verify_split_locked_shuffle_plan(bad_tag)
+
+        bad_n = {"M2-act": good["M2-act"], "M6-act": {**good["M6-act"], "claimed_effective_n": 2048}}
+        with self.assertRaises(ValueError):
+            verify_split_locked_shuffle_plan(bad_n)
+
+
+class TestCliAndHygiene(unittest.TestCase):
+    """Verify CLI self-checks emit strictly finite JSON and files stay pure LF."""
+
+    def test_cli_self_checks_emit_finite_json(self) -> None:
+        for mod in (
+            "research.stage22_stats_v2.paired_nonzero_inference",
+            "research.stage22_stats_v2.multiseed_and_power_sim",
+        ):
+            proc = subprocess.run(
+                [sys.executable, "-B", "-m", mod, "--self-check"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                check=True,
+                timeout=30,
+            )
+            parsed = json.loads(proc.stdout)
+            assert_finite_json_obj(parsed, mod)
+
+    def test_package_files_pure_lf_no_bom(self) -> None:
+        pkg_dir = Path(__file__).resolve().parents[1]
+        for p in sorted(pkg_dir.rglob("*")):
+            if not p.is_file() or "__pycache__" in p.parts:
+                continue
+            raw = p.read_bytes()
+            self.assertNotIn(b"\r\n", raw, msg=f"CRLF detected in {p.name}")
+            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), msg=f"UTF-8 BOM detected in {p.name}")
+
+
+if __name__ == "__main__":
+    unittest.main()
