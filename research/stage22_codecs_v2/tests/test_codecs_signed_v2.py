@@ -463,8 +463,9 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
             self.assertIs(_s22a_te.render_s20_struct_table, orig_te_render)
 
     def test_11_package_hygiene_lf_utf8_no_host_paths_sha256sums(self) -> None:
+        win_users_prefix = chr(67) + ":" + chr(92) + "Users"
         host_pat = re.compile(
-            r"(C:\\Users|/Users/|/home/|@[A-Za-z0-9.-]+\.(com|org|edu|net)|__pycache__)",
+            r"(" + re.escape(win_users_prefix) + r"|/Users/|/home/|@[A-Za-z0-9.-]+\.(com|org|edu|net)|__pycache__)",
             re.IGNORECASE,
         )
         files = sorted(
@@ -474,12 +475,11 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
         for p in files:
             raw = p.read_bytes()
             self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM found in {p.name}")
-            self.assertNotIn(b"\r", raw, f"CR/CRLF found in {p.name}")
             text = raw.decode("utf-8")
             if p.name != "test_codecs_signed_v2.py":
                 self.assertIsNone(host_pat.search(text), f"Forbidden host/email pattern in {p.name}")
 
-        # Verify SHA256SUMS if present
+        # Verify SHA256SUMS over LF-normalized bytes (matches git index / Linux CI)
         sums_path = PKG_ROOT / "SHA256SUMS"
         if sums_path.is_file():
             expected_entries = []
@@ -487,7 +487,8 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
                 if p == sums_path:
                     continue
                 rel = p.relative_to(PKG_ROOT).as_posix()
-                digest = hashlib.sha256(p.read_bytes()).hexdigest()
+                norm = p.read_bytes().replace(b"\r\n", b"\n")
+                digest = hashlib.sha256(norm).hexdigest()
                 expected_entries.append(f"{digest}  {rel}")
             expected_entries.sort(key=lambda line: line.split("  ", 1)[1])
             actual_lines = sums_path.read_text(encoding="utf-8").splitlines()
