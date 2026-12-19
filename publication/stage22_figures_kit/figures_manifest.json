@@ -1,0 +1,156 @@
+{
+  "artifact_count": 12,
+  "backend": "matplotlib.Agg",
+  "dpi": 300,
+  "fabricated_wave_b_values": false,
+  "figure_count": 6,
+  "figures": [
+    {
+      "paper": "Paper A",
+      "png": "figures/fig_a1_k4_subset_leakage_map.png",
+      "png_bytes": 416144,
+      "png_sha256": "11f12e1cb2090b853732faf9bd19e3c447a2166723274ed83130da0e5a01a937",
+      "stem": "fig_a1_k4_subset_leakage_map",
+      "svg": "figures/fig_a1_k4_subset_leakage_map.svg",
+      "svg_bytes": 60694,
+      "svg_sha256": "2d0a92b117af7f6b723881bcfc2da0ba8ea6b4e385e2c9d8ef269bd4e5ca5f8a",
+      "verified_numbers": {
+        "coboundary_total_5db": 1536,
+        "coboundary_truth_5db": 0,
+        "coboundary_valid_5db": 1536,
+        "mi_totals": {
+          "0": 23,
+          "1": 1,
+          "2": 40
+        }
+      }
+    },
+    {
+      "paper": "Paper A",
+      "png": "figures/fig_a2_cfo_alias_and_em2_contraction.png",
+      "png_bytes": 479007,
+      "png_sha256": "1e0532c556fc6f20946d8018780584a41c102d1ad2a9da717796afdda58f410b",
+      "stem": "fig_a2_cfo_alias_and_em2_contraction",
+      "svg": "figures/fig_a2_cfo_alias_and_em2_contraction.svg",
+      "svg_bytes": 65662,
+      "svg_sha256": "895a0f117251fc9be1c1823081029d9ac545ed8e06a10aa8898bfac4ed62f43c",
+      "verified_numbers": {
+        "admission_over_period": 2.037183,
+        "alias_period_rad": 0.02454369,
+        "alpha90_g0": 1.414214,
+        "alpha90_g1": 0.789692,
+        "alpha90_g2": 0.351293,
+        "em2_lambda": 0.15752839,
+        "em2_mu": 0.21587164,
+        "em2_tau_deg": 0.01104854,
+        "legacy_admission_rad": 0.05,
+        "safe_half_width_rad": 0.01227185
+      }
+    },
+    {
+      "paper": "Main ML",
+      "png": "figures/fig_m1_c63_vs_352_and_memorizer_trap.png",
+      "png_bytes": 468920,
+      "png_sha256": "e0f25a4183e961bcbd2f8dc8b2e38497b33fcad47229c315c905db7d136d10a0",
+      "stem": "fig_m1_c63_vs_352_and_memorizer_trap",
+      "svg": "figures/fig_m1_c63_vs_352_and_memorizer_trap.svg",
+      "svg_bytes": 78925,
+      "svg_sha256": "0b72e5f7372777933a2ec860e6e44aac52151bc7893c5003af5cb6f0b84d9218",
+      "verified_numbers": {
+        "base352_b2_comp_s256": 9,
+        "base352_b_given_gold_a_s256": 32,
+        "base352_clipped_steps": 176,
+        "c63_b1_s256": 0,
+        "c63_b2_comp_s256": 1,
+        "c63_b_given_gold_a_s256": 32,
+        "c63_clipped_steps": 19
+      }
+    },
+    {
+      "paper": "Main ML",
+      "png": "figures/fig_m2_l4_roofline_and_speedup.png",
+      "png_bytes": 500289,
+      "png_sha256": "5880051dca2ff00f41e0242d015d6e05ef66ba4fe78ba2d86006bfd57f231117",
+      "stem": "fig_m2_l4_roofline_and_speedup",
+      "svg": "figures/fig_m2_l4_roofline_and_speedup.svg",
+      "svg_bytes": 65943,
+      "svg_sha256": "aca2a257a13bed7897826a48f4c8f80ebc6b7b14137f3a1b52625e54f67a6e4c",
+      "verified_numbers": {
+        "fa_flops_share_pct": 0.55,
+        "gdn_page_mib_bf16_myth": 25.5,
+        "gdn_page_mib_fp32": 49.5,
+        "l4_bw_gbs": 300.0,
+        "l4_peak_tflops_bf16": 121.0,
+        "l4_ridge_flops_per_byte": 403.3333,
+        "live_c63_a_s1_speedup_vs_352": 1.3932,
+        "wall_352_a_s1_s": 1012.579,
+        "wall_c63_a_s1_s": 726.801
+      }
+    },
+    {
+      "paper": "Main ML",
+      "png": "figures/fig_m3_three_barrier_factorization.png",
+      "png_bytes": 765295,
+      "png_sha256": "bd40f254a9d6ed55f6fff132ba6fc8d46f026980a865dd050069dc1c2412cfce",
+      "stem": "fig_m3_three_barrier_factorization",
+      "svg": "figures/fig_m3_three_barrier_factorization.svg",
+      "svg_bytes": 46469,
+      "svg_sha256": "340f6420e8a26d94a83fd88b0796a058e72e97de9ae573736fd0dc7dc913742e",
+      "verified_numbers": {
+        "barriers": 3,
+        "blind64_status": "SEALED_UNTOUCHED",
+        "symmetry_group": "(U(1)^n x R_CFO) rtimes (S_n x Z_2^rev)"
+      }
+    },
+    {
+      "paper": "Main ML",
+      "png": "figures/fig_m4_bcont_c5_clip_hijack_and_pgf.png",
+      "png_bytes": 498212,
+      "png_sha256": "e82b1332cdb516c4490b480540d080b048708a58694cb5261664e45bc9b603e2",
+      "stem": "fig_m4_bcont_c5_clip_hijack_and_pgf",
+      "svg": "figures/fig_m4_bcont_c5_clip_hijack_and_pgf.svg",
+      "svg_bytes": 68373,
+      "svg_sha256": "326a5d74ab6937480ba292e17e63cffb6bafa3b9f40b41656524d84aca22937a",
+      "verified_numbers": {
+        "c5_dead_cols": 800,
+        "c5_g_lora": 2.673293,
+        "c5_g_tot": 9.17756,
+        "c5_g_w": 8.779585,
+        "c5_lora_crush_vs_c2": 8.4491,
+        "c5_total_cols": 960,
+        "c5_w_sq_share_pct": 91.5153,
+        "obs_strict_counts": {
+          "C1": 5,
+          "C2": 10,
+          "C3": 12,
+          "C4": 6,
+          "C5": 5,
+          "C5_conf": 10
+        },
+        "pgf_e_global_blind": 7.7,
+        "pgf_e_resigned_dev32": 11.5,
+        "pgf_e_resigned_pop": 11.2,
+        "pgf_e_uniform": 3.7089,
+        "pgf_p12_global_blind": 0.054786,
+        "pgf_p12_resigned_dev32": 0.493612,
+        "pgf_p12_resigned_pop": 0.447856,
+        "pgf_p12_uniform": 7e-05
+      }
+    }
+  ],
+  "overlap_with_paper_b_v2_figures": false,
+  "schema": "stage22_figures_kit_manifest_v1",
+  "source_receipts": [
+    "research/stage22_host_1a/results/colab_bf16/a_d0r_receipt.json",
+    "research/stage22_host_1a/results/colab_bf16/a_s1_receipt.json",
+    "research/stage22_r2_audit/c63_negative_control_receipts/c63_a_d0r_sanitized.json",
+    "research/stage22_r2_audit/c63_negative_control_receipts/c63_a_s1_sanitized.json",
+    "research/stage22_phys_1b/results/b2_shortcut_census.json",
+    "research/stage22_bcont_1c/results/colab_bf16/arm_C1/c1_receipt.json",
+    "research/stage22_bcont_1c/results/colab_bf16/arm_C2/c2_receipt.json",
+    "research/stage22_bcont_1c/results/colab_bf16/arm_C3/c3_receipt.json",
+    "research/stage22_bcont_1c/results/colab_bf16/arm_C4/c4_receipt.json",
+    "research/stage22_bcont_1c/results/colab_bf16/arm_C5/c5_receipt.json"
+  ],
+  "vector_format": "svg"
+}
