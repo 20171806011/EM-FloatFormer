@@ -38,6 +38,7 @@ from . import (
     PINNED_QWEN35_REVISION,
     PROBE_BEGIN_MARKER,
     PROBE_END_MARKER,
+    Q2_FROZEN_LIVE_MIN_STEPS,
     WAVEB_COMPUTE_STAGES,
 )
 
@@ -46,6 +47,7 @@ _SAFE_POSIX_PATH_RE = re.compile(r"^/[A-Za-z0-9._/\-]+$")
 _SAFE_BRANCH_RE = re.compile(r"^[A-Za-z0-9._/\-]+$")
 _SAFE_REPO_URL_RE = re.compile(r"^https://[A-Za-z0-9._:/\-]+$")
 _SAFE_EXTRA_ARG_RE = re.compile(r"^[A-Za-z0-9._:/=,+\-]+$")
+_INT_RE = re.compile(r"^-?[0-9]+$")
 _FORBIDDEN_EXTRA_FLAGS: frozenset[str] = frozenset(
     {
         "--stage",
@@ -53,6 +55,29 @@ _FORBIDDEN_EXTRA_FLAGS: frozenset[str] = frozenset(
         "--dtype",
         "--out-dir",
         "--mock",
+        "--q5-n-roots",
+        "--q5-ctrl-n",
+        "--n-roots",
+        "--ctrl-n",
+        "--base-split",
+        "--q5-base-split",
+        "--allow-exploratory-root-overlap",
+    }
+)
+_Q0_OPT_IN_FLAGS: frozenset[str] = frozenset(
+    {
+        "--allow-diagnostic-q0-no-ckpt",
+        "--allow-q0-sign-probe-only",
+    }
+)
+_ALLOWED_EXTRA_FLAGS: frozenset[str] = frozenset(
+    {
+        "--q0-ckpt",
+        "--attempt-build-causal-conv1d",
+        "--q2-steps",
+        "--q4-codecs",
+        "--allow-diagnostic-q0-no-ckpt",
+        "--allow-q0-sign-probe-only",
     }
 )
 
@@ -108,45 +133,96 @@ def _validate_commit_sha(commit_sha: str) -> str:
     return sha
 
 
+def _validate_q2_steps_value(raw_val: str) -> None:
+    if not _INT_RE.fullmatch(raw_val):
+        raise TemplateValidationError(f"--q2-steps must be an integer, got {raw_val!r}")
+    steps = int(raw_val)
+    if steps < Q2_FROZEN_LIVE_MIN_STEPS:
+        raise TemplateValidationError(
+            f"Downward tampering rejected: --q2-steps={steps} < frozen live minimum {Q2_FROZEN_LIVE_MIN_STEPS}"
+        )
+
+
+def _validate_q4_codecs_value(codec_spec: str) -> None:
+    if not codec_spec:
+        raise TemplateValidationError("--q4-codecs flag requires a non-empty codec list value")
+    parts = codec_spec.split(",")
+    for cname in parts:
+        norm = cname.strip().lower()
+        if not norm:
+            raise TemplateValidationError(f"Empty codec entry rejected in --q4-codecs: {codec_spec!r}")
+        if norm in BANNED_CODEC_ALIASES:
+            raise TemplateValidationError(
+                f"Disqualified codec alias {cname!r} is hard-banned in Q4/Q5/1B-T"
+            )
+
+
 def validate_extra_args(extra_args: Sequence[str] | None, *, stage: str) -> tuple[str, ...]:
     """Validate optional CLI arguments forwarded to `waveb_q0_q5_pipeline`."""
     if not extra_args:
         return ()
+    st = str(stage).strip().lower()
     cleaned: list[str] = []
-    expect_q4_codecs = False
+    pending_flag: str | None = None
     for raw in extra_args:
         if not isinstance(raw, str) or not raw:
             raise TemplateValidationError(f"extra_args entries must be non-empty strings, got {raw!r}")
         if not _SAFE_EXTRA_ARG_RE.fullmatch(raw):
             raise TemplateValidationError(f"Unsafe character rejected in extra_args entry: {raw!r}")
-        _assert_no_forbidden_tokens(raw, f"extra_args[{stage}]")
+        _assert_no_forbidden_tokens(raw, f"extra_args[{st}]")
+        if pending_flag is not None:
+            if raw.startswith("--"):
+                raise TemplateValidationError(f"{pending_flag} flag requires a value before {raw!r}")
+            if pending_flag == "--q4-codecs":
+                _validate_q4_codecs_value(raw)
+            elif pending_flag == "--q2-steps":
+                _validate_q2_steps_value(raw)
+            elif pending_flag == "--q0-ckpt":
+                if not raw.strip():
+                    raise TemplateValidationError("--q0-ckpt requires a non-empty checkpoint path")
+            pending_flag = None
+            cleaned.append(raw)
+            continue
+
         flag_head = raw.split("=", 1)[0]
         if flag_head in _FORBIDDEN_EXTRA_FLAGS:
             raise TemplateValidationError(
-                f"Overriding locked pipeline flag {flag_head!r} is forbidden in live Wave-B Choice A"
+                f"Overriding locked pipeline / Q5-support flag {flag_head!r} is forbidden in live Wave-B Choice A"
             )
-        if expect_q4_codecs:
-            if raw.startswith("--"):
-                raise TemplateValidationError("--q4-codecs flag requires a codec list value")
-            for cname in raw.split(","):
-                if cname.strip().lower() in BANNED_CODEC_ALIASES:
-                    raise TemplateValidationError(
-                        f"Disqualified codec alias {cname!r} is hard-banned in Q4/Q5/1B-T"
-                    )
-            expect_q4_codecs = False
+        if flag_head not in _ALLOWED_EXTRA_FLAGS:
+            raise TemplateValidationError(
+                f"Unrecognized or disallowed extra_args flag {flag_head!r} for live Choice-A stage {st!r}"
+            )
+        if flag_head in _Q0_OPT_IN_FLAGS:
+            if st != "q1":
+                raise TemplateValidationError(
+                    f"Q0 diagnostic opt-in flag {flag_head!r} is only permitted for stage='q1', got stage={st!r}"
+                )
+            if "=" in raw:
+                raise TemplateValidationError(f"Boolean flag {flag_head!r} must not take a value: {raw!r}")
+        elif flag_head == "--attempt-build-causal-conv1d":
+            if "=" in raw:
+                raise TemplateValidationError(f"Boolean flag {flag_head!r} must not take a value: {raw!r}")
         elif flag_head == "--q4-codecs":
             if "=" in raw:
-                codec_spec = raw.split("=", 1)[1]
-                for cname in codec_spec.split(","):
-                    if cname.strip().lower() in BANNED_CODEC_ALIASES:
-                        raise TemplateValidationError(
-                            f"Disqualified codec alias {cname!r} is hard-banned in Q4/Q5/1B-T"
-                        )
+                _validate_q4_codecs_value(raw.split("=", 1)[1])
             else:
-                expect_q4_codecs = True
+                pending_flag = "--q4-codecs"
+        elif flag_head == "--q2-steps":
+            if "=" in raw:
+                _validate_q2_steps_value(raw.split("=", 1)[1])
+            else:
+                pending_flag = "--q2-steps"
+        elif flag_head == "--q0-ckpt":
+            if "=" in raw:
+                ckpt_val = raw.split("=", 1)[1].strip()
+                if not ckpt_val:
+                    raise TemplateValidationError("--q0-ckpt requires a non-empty checkpoint path")
+            else:
+                pending_flag = "--q0-ckpt"
         cleaned.append(raw)
-    if expect_q4_codecs:
-        raise TemplateValidationError("--q4-codecs flag requires a codec list value")
+    if pending_flag is not None:
+        raise TemplateValidationError(f"{pending_flag} flag requires a value")
     return tuple(cleaned)
 
 
