@@ -1,6 +1,8 @@
 """Comprehensive CPU unit tests for `research.stage22_stats_v2` (Dot2API #58)."""
 from __future__ import annotations
 
+from decimal import Decimal, localcontext
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -42,9 +44,11 @@ from research.stage22_stats_v2.multiseed_and_power_sim import (
     verify_split_locked_shuffle_plan,
 )
 from research.stage22_stats_v2.paired_nonzero_inference import (
+    CERT_OUTWARD_METHOD,
     _get_trinomial_lattice,
     _tango_score_statistic_grid,
     assert_finite_json_obj,
+    certify_trinomial_supremum_directed_rounding,
     clopper_pearson_bounds,
     evaluate_bonferroni,
     evaluate_hol_mechanism_family,
@@ -546,26 +550,210 @@ class TestPairedNonZeroInference(unittest.TestCase):
             lo_exp = max(0.0, -d0)
             hi_exp = 0.5 * (1.0 - d0)
             self.assertTrue(res["certified_global_supremum"], msg=f"case={(n, n10, n01, d0, alt)}")
+            self.assertTrue(res["valid_outer_upper_bound"], msg=f"case={(n, n10, n01, d0, alt)}")
             self.assertTrue(res["bnb_converged"], msg=f"case={(n, n10, n01, d0, alt)}")
             self.assertEqual(res["bound_method"], CERTIFIED_BOUND_METHOD)
+            cert = res["outward_rounding_certificate"]
+            self.assertEqual(cert["method"], CERT_OUTWARD_METHOD)
+            self.assertTrue(cert["zero_float_log_exp_used"])
+            self.assertTrue(cert["partition_covers_domain"])
+            self.assertTrue(cert["outward_float_verified"])
+            self.assertGreaterEqual(Decimal.from_float(res["p_value"]), Decimal(cert["p_upper_decimal_str"]))
+            self.assertLessEqual(Decimal.from_float(res["p_value_lower_bound"]), Decimal(cert["p_lower_decimal_str"]))
             self.assertEqual(res["nuisance_interval"], [lo_exp, hi_exp])
             self.assertGreaterEqual(res["n_bnb_intervals"], 1)
+            # Old float64 lgamma/log/exp dense_sup has ~2e-15 drift; check both float bound
+            # (with 1e-13 oracle drift slack) and zero-slack exact 80-digit Decimal at best_u!
             self.assertGreaterEqual(
-                res["p_value"], dense_sup,
+                res["p_value"], dense_sup - 1e-13,
                 msg=f"Certified UB below 2000-pt grid at {(n, n10, n01, d0, alt)}: {res['p_value']} < {dense_sup}",
             )
+            b_arr_d, c_arr_d, ad_arr_d, _ = _get_trinomial_lattice(n)
+            zg_d = _tango_score_statistic_grid(n, b_arr_d, c_arr_d, d0)
+            zo_d = tango_score_statistic_counts(n, n10, n01, d0)
+            tol_zd = 1e-12 * max(1.0, abs(zo_d)) if math.isfinite(zo_d) else 0.0
+            if alt == "greater":
+                m_d = (zg_d == zo_d if zo_d > 0 else np.ones_like(zg_d, dtype=bool)) if math.isinf(zo_d) else (zg_d >= zo_d - tol_zd)
+            elif alt == "less":
+                m_d = (zg_d == zo_d if zo_d < 0 else np.ones_like(zg_d, dtype=bool)) if math.isinf(zo_d) else (zg_d <= zo_d + tol_zd)
+            else:
+                m_d = np.isinf(zg_d) if math.isinf(zo_d) else (np.abs(zg_d) >= abs(zo_d) - tol_zd)
+            if np.any(m_d):
+                fn_d = math.factorial(n)
+                with localcontext() as ctx_d:
+                    ctx_d.prec = 80
+                    u_chk = Decimal.from_float(res["nuisance_argmax_theta_p01"])
+                    d_chk = Decimal.from_float(d0)
+                    p1_d = u_chk + d_chk
+                    p2_d = u_chk
+                    p3_d = Decimal(1) - Decimal(2) * u_chk - d_chk
+                    if p1_d >= 0 and p2_d >= 0 and p3_d >= 0:
+                        p1pd = [Decimal(1)] * (n + 1)
+                        p2pd = [Decimal(1)] * (n + 1)
+                        p3pd = [Decimal(1)] * (n + 1)
+                        for kk in range(1, n + 1):
+                            p1pd[kk] = p1pd[kk - 1] * p1_d
+                            p2pd[kk] = p2pd[kk - 1] * p2_d
+                            p3pd[kk] = p3pd[kk - 1] * p3_d
+                        exact_at_arg = Decimal(0)
+                        for ii in np.nonzero(m_d)[0]:
+                            bi_d, ci_d, adi_d = int(b_arr_d[ii]), int(c_arr_d[ii]), int(ad_arr_d[ii])
+                            if (p1_d == 0 and bi_d) or (p2_d == 0 and ci_d) or (p3_d == 0 and adi_d):
+                                continue
+                            exact_at_arg += Decimal(
+                                fn_d // (math.factorial(bi_d) * math.factorial(ci_d) * math.factorial(adi_d))
+                            ) * p1pd[bi_d] * p2pd[ci_d] * p3pd[adi_d]
+                        self.assertGreaterEqual(
+                            Decimal.from_float(res["p_value"]),
+                            min(Decimal(1), exact_at_arg),
+                            msg=f"Certified UB below exact Decimal at argmax for {(n, n10, n01, d0, alt)}",
+                        )
             self.assertLessEqual(res["p_value_lower_bound"], res["p_value"])
             self.assertLessEqual(res["certification_gap"], 5e-4, msg=f"gap={res['certification_gap']}")
             if n == 128:
                 self.assertLess(dt, 1.0, msg=f"n=128 case {(n10, n01, d0, alt)} took {dt:.3f}s")
             assert_finite_json_obj(res)
 
-        # Verify zero overflow for n=256 via math.lgamma log-space BnB.
+        # Verify zero overflow for n=256 via directed-rounding Decimal BnB.
         res_256 = exact_unconditional_p_value_certified(256, 120, 15, 0.20, alternative="greater")
         self.assertTrue(res_256["certified_global_supremum"])
+        self.assertTrue(res_256["valid_outer_upper_bound"])
         self.assertTrue(res_256["bnb_converged"])
+        self.assertTrue(res_256["outward_rounding_certificate"]["zero_float_log_exp_used"])
+        self.assertTrue(res_256["outward_rounding_certificate"]["partition_covers_domain"])
+        self.assertTrue(res_256["outward_rounding_certificate"]["outward_float_verified"])
         self.assertLessEqual(res_256["certification_gap"], 1e-4)
         assert_finite_json_obj(res_256)
+
+    def test_directed_rounding_certificate_dominates_exact_decimal_grid(self) -> None:
+        """Prove zero underestimates against dense exact Decimal evaluation for n=16,32,64,128."""
+        def _exact_decimal_p_at_u(
+            n: int,
+            coeffs: list[tuple[int, int, int, Decimal]],
+            d0_dec: Decimal,
+            u_dec: Decimal,
+        ) -> Decimal:
+            with localcontext() as ctx:
+                ctx.prec = 80
+                p1 = u_dec + d0_dec
+                p2 = u_dec
+                p3 = Decimal(1) - Decimal(2) * u_dec - d0_dec
+                if p1 < 0 or p2 < 0 or p3 < 0:
+                    return Decimal(0)
+                p1p = [Decimal(1)] * (n + 1)
+                p2p = [Decimal(1)] * (n + 1)
+                p3p = [Decimal(1)] * (n + 1)
+                for k in range(1, n + 1):
+                    p1p[k] = p1p[k - 1] * p1
+                    p2p[k] = p2p[k - 1] * p2
+                    p3p[k] = p3p[k - 1] * p3
+                total = Decimal(0)
+                for bi, ci, adi, c_dec in coeffs:
+                    if (p1 == 0 and bi != 0) or (p2 == 0 and ci != 0) or (p3 == 0 and adi != 0):
+                        continue
+                    total += c_dec * p1p[bi] * p2p[ci] * p3p[adi]
+                return min(Decimal(1), total)
+
+        test_cases = [
+            (16, 6, 1, -0.05, "greater", 0.5),
+            (16, 6, 1, 0.0, "greater", 0.5),
+            (16, 8, 1, 0.20, "greater", 0.5),
+            (32, 12, 2, -0.05, "greater", 0.5),
+            (32, 12, 2, 0.0, "greater", 0.5),
+            (32, 16, 2, 0.20, "greater", 0.5),
+            (64, 30, 5, -0.05, "greater", 0.5),
+            (64, 20, 4, 0.0, "greater", 0.5),
+            (64, 30, 5, 0.20, "greater", 0.5),
+            (128, 10, 5, -0.05, "greater", 1.0),
+            (128, 40, 20, 0.0, "greater", 1.0),
+            (128, 70, 5, 0.20, "greater", 1.0),
+        ]
+        n_grid = 201
+        for n, n10, n01, d0, alt, dt_budget in test_cases:
+            a, b = _make_pair(n, 0, n10, n01)
+            t0 = time.perf_counter()
+            res = exact_unconditional_paired_diff_test(
+                a, b, margin=d0, alpha=0.05, alternative=alt, compute_ci=False
+            )
+            dt = time.perf_counter() - t0
+            self.assertLess(dt, dt_budget, msg=f"case={(n, n10, n01, d0)} took {dt:.3f}s > {dt_budget}s")
+
+            cert = res["outward_rounding_certificate"]
+            self.assertTrue(res["certified_global_supremum"], msg=f"case={(n, n10, n01, d0)}")
+            self.assertTrue(res["valid_outer_upper_bound"], msg=f"case={(n, n10, n01, d0)}")
+            self.assertEqual(cert["method"], CERT_OUTWARD_METHOD)
+            self.assertEqual(cert["decimal_prec"], 50)
+            self.assertTrue(cert["zero_float_log_exp_used"])
+            self.assertTrue(cert["partition_covers_domain"])
+            self.assertTrue(cert["outward_float_verified"])
+            self.assertGreaterEqual(cert["n_certified_intervals"], 1)
+            self.assertTrue(cert["max_gap_decimal_str"])
+
+            p_ub_dec = Decimal(cert["p_upper_decimal_str"])
+            p_lb_dec = Decimal(cert["p_lower_decimal_str"])
+            self.assertGreaterEqual(Decimal.from_float(res["p_value"]), p_ub_dec)
+            self.assertLessEqual(Decimal.from_float(res["p_value_lower_bound"]), p_lb_dec)
+            self.assertLessEqual(p_lb_dec, p_ub_dec)
+            assert_finite_json_obj(res)
+
+            # Build exact rejection region R and exact integer-factorial Decimal coefficients.
+            b_arr, c_arr, ad_arr, _ = _get_trinomial_lattice(n)
+            zg = _tango_score_statistic_grid(n, b_arr, c_arr, d0)
+            zo = tango_score_statistic_counts(n, n10, n01, d0)
+            tol_z = 1e-12 * max(1.0, abs(zo)) if math.isfinite(zo) else 0.0
+            mask = (zg == zo if zo > 0 else np.ones_like(zg, dtype=bool)) if math.isinf(zo) else (zg >= zo - tol_z)
+            fn = math.factorial(n)
+            coeffs = [
+                (
+                    int(b_arr[i]),
+                    int(c_arr[i]),
+                    int(ad_arr[i]),
+                    Decimal(fn // (math.factorial(int(b_arr[i])) * math.factorial(int(c_arr[i])) * math.factorial(int(ad_arr[i])))),
+                )
+                for i in np.nonzero(mask)[0]
+            ]
+
+            # Check dense exact Decimal grid for BOTH Decimal(str(d0)) and Decimal.from_float(d0)!
+            for d0_dec in (Decimal(str(d0)), Decimal.from_float(d0)):
+                with localcontext() as ctx:
+                    ctx.prec = 80
+                    lo_d = max(Decimal(0), -d0_dec)
+                    hi_d = (Decimal(1) - d0_dec) / Decimal(2)
+                    step = (hi_d - lo_d) / Decimal(n_grid - 1)
+                for gi in range(n_grid):
+                    with localcontext() as ctx:
+                        ctx.prec = 80
+                        u_d = hi_d if gi == n_grid - 1 else lo_d + step * Decimal(gi)
+                    p_exact = _exact_decimal_p_at_u(n, coeffs, d0_dec, u_d)
+                    self.assertGreaterEqual(
+                        Decimal.from_float(res["p_value"]),
+                        p_exact,
+                        msg=f"Underestimate at n={n} ({n10},{n01}) d0={d0_dec} u={u_d}: {res['p_value']} < {p_exact}",
+                    )
+                    self.assertGreaterEqual(
+                        p_ub_dec,
+                        p_exact,
+                        msg=f"Decimal UB underestimate at n={n} ({n10},{n01}) d0={d0_dec} u={u_d}: {p_ub_dec} < {p_exact}",
+                    )
+
+        # Standalone Fraction/Decimal invocation + un-converged budget keeps valid_outer_upper_bound=True.
+        n_s = 16
+        r_region = [(b_i, c_i) for b_i in range(n_s + 1) for c_i in range(n_s + 1 - b_i) if b_i - c_i >= 5]
+        s_frac = certify_trinomial_supremum_directed_rounding(
+            n_s, Fraction(1, 5), r_region, k_obs=(6, 1), tol=1e-4, decimal_prec=50
+        )
+        self.assertTrue(s_frac["certified_global_supremum"])
+        self.assertTrue(s_frac["valid_outer_upper_bound"])
+        self.assertTrue(s_frac["outward_rounding_certificate"]["partition_covers_domain"])
+        self.assertTrue(s_frac["outward_rounding_certificate"]["outward_float_verified"])
+
+        s_trunc = certify_trinomial_supremum_directed_rounding(
+            64, Decimal("-0.05"), [(b_i, c_i) for b_i in range(65) for c_i in range(65 - b_i) if b_i == c_i],
+            tol=1e-8, max_cert_subdivisions=4,
+        )
+        self.assertFalse(s_trunc["certified_global_supremum"])
+        self.assertTrue(s_trunc["valid_outer_upper_bound"])
+        self.assertTrue(s_trunc["outward_rounding_certificate"]["partition_covers_domain"])
 
     def test_evaluate_hol_paired_root_family(self) -> None:
         # Must strictly reject scalar booleans, scalars, and bool-to-0/1 fabrication.
@@ -894,7 +1082,7 @@ class TestCliAndHygiene(unittest.TestCase):
         actual_files = sorted(
             p.relative_to(pkg_dir).as_posix()
             for p in pkg_dir.rglob("*")
-            if p.is_file() and "__pycache__" not in p.parts and p.name != "SHA256SUMS"
+            if p.is_file() and "__pycache__" not in p.parts and p != pkg_dir / "SHA256SUMS"
         )
         self.assertEqual(actual_files, sorted(expected.keys()), msg="SHA256SUMS inventory mismatch")
 

@@ -118,8 +118,8 @@ For sample size `n ≥ 1`, level `alpha ∈ (0, 1)`, and event probability `p �
 if `(1 - p)^n ≤ alpha` then `1 - alpha^(1 / n) ≤ p`. -/
 theorem clopper_pearson_zero_event_tail_bound
     (n : ℕ) (p alpha : ℝ)
-    (hn : 1 ≤ n) (hα_pos : 0 < alpha) (hα_lt1 : alpha < 1)
-    (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
+    (hn : 1 ≤ n) (hα_pos : 0 < alpha) (_hα_lt1 : alpha < 1)
+    (_hp0 : 0 ≤ p) (_hp1 : p ≤ 1)
     (htail : (1 - p) ^ n ≤ alpha) :
     1 - alpha ^ (1 / (n : ℝ)) ≤ p := by
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr (by omega)
@@ -185,7 +185,7 @@ theorem per_flow_cap_norm_bound
 For any converged flow norm `0 ≤ g ≤ tau`, the downward-only cap is the identity:
 `min g tau = g`. -/
 theorem per_flow_cap_preserves_converged_flow
-    (g tau : ℝ) (hg0 : 0 ≤ g) (hgt : g ≤ tau) :
+    (g tau : ℝ) (_hg0 : 0 ≤ g) (hgt : g ≤ tau) :
     min g tau = g :=
   min_eq_left hgt
 
