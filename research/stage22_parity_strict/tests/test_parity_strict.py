@@ -21,19 +21,25 @@ from research.stage22_parity_strict import (
     write_finite_json,
 )
 from research.stage22_parity_strict.batch_gradient_cert import (
+    LIVE_HOST_6CRITERION_PARITY_SCHEMA,
+    NONZERO_LORA_B_PROBE_SEED,
+    NONZERO_LORA_B_PROBE_STD,
     BatchedSequenceMeta,
     BatchParityConfig,
     ExampleSequenceMeta,
     _collect_trainable_grads,
     _collect_trainable_params,
     _compute_masked_seq_ce,
+    _greedy_fork_vs_uncached_serial_check,
     build_live_host_parity_config,
     build_synthetic_parity_problem,
     certify_batch_vs_serial,
     certify_factor_ladder_with_fallback,
     certify_live_host_batch_vs_serial_6criterion,
     certify_or_fallback,
+    collect_unified_lora_params,
     run_tiny_self_check,
+    snapshot_unified_lora_weights,
     strict_bf16_config,
     strict_fp32_config,
 )
@@ -887,6 +893,218 @@ class TestLiveHostBatchVsSerial6Criterion(unittest.TestCase):
         self.assertFalse(res_frozen["prefix_cache_verified"])
         self.assertTrue(res_frozen["criteria"]["6_prefix_cache_immutability_and_decode_parity"]["skipped"])
         self.assertEqual(res_frozen["recommended_mode"], "BATCHED_CACHED")
+
+    def test_f1_unified_collector_p0_act_and_active_only_qproj_nonzero_lora_b_and_restore(self) -> None:
+        from research.stage20_rcg_rnd.lora_cache_s20 import build_mock_host_bundle, hash_lora_snapshot
+        from research.stage22_host_1a_v2.train_eval_s22a_v2 import inject_s22a_v2_lora
+        from research.stage22_l4_engine.l4_accel_primitives import (
+            ActiveOnlyQProjLoRA,
+            ActiveOnlyQProjLoRALinear,
+            inject_l4_lora,
+        )
+
+        self.assertIs(ActiveOnlyQProjLoRALinear, ActiveOnlyQProjLoRA)
+
+        # (1) P0ActLoRALinear (q_proj) + S20PrefixLatchedLoRALinear (k/v/o) on 8-layer host -> exact 64 tensors!
+        bundle_8l = build_mock_host_bundle(hidden_size=32, num_layers=8, dtype=torch.float32, seed=22141)
+        inject_s22a_v2_lora(bundle_8l.model, init_seed=22100, rank=4, p0_act_active_q_only=True, isolate_q_gate=True)
+        unified_8l = collect_unified_lora_params(bundle_8l.model)
+        self.assertEqual(len(unified_8l), 64)
+        q_names_8l = [n for n, _ in unified_8l if ".q_proj." in n]
+        self.assertEqual(len(q_names_8l), 16)
+        # Confirm fresh-init lora_B == 0.0 before cert
+        for n, p in unified_8l:
+            if n.endswith(".lora_B"):
+                self.assertEqual(float(p.detach().abs().max().item()), 0.0)
+
+        sha_before_8l = hash_lora_snapshot(snapshot_unified_lora_weights(bundle_8l.model))
+        views_8l = self._make_mixed_len_views(bundle_8l.tokenizer)
+        res_8l = certify_live_host_batch_vs_serial_6criterion(
+            bundle_8l,
+            views_8l,
+            batch_size=4,
+            gate_mode="prefix_latched",
+            verify_prefix_cache=True,
+        )
+        assert_finite_json(res_8l)
+        self.assertTrue(res_8l["all_passed"], msg=f"8L P0_act failed: {res_8l['failure_reasons']}")
+        self.assertTrue(res_8l["c1_to_c5_passed"])
+        self.assertTrue(res_8l["c6_passed"])
+        self.assertEqual(res_8l["recommended_execution_mode"], "BATCHED_CACHED")
+        self.assertEqual(res_8l["n_lora_params_certified"], 64)
+        self.assertTrue(res_8l["nonzero_lora_b_probe"])
+        self.assertTrue(res_8l["nonzero_lora_b_perturbation_applied"])
+        self.assertEqual(res_8l["nonzero_lora_b_probe_seed"], NONZERO_LORA_B_PROBE_SEED)
+        self.assertAlmostEqual(res_8l["nonzero_lora_b_probe_std"], NONZERO_LORA_B_PROBE_STD, places=12)
+        self.assertEqual(res_8l["criteria"]["4_lora_gradient_parity"]["n_nonzero_grad_params"], 64)
+        self.assertTrue(res_8l["lora_weights_restored_exact"])
+        self.assertEqual(res_8l["lora_weights_sha256_before"], sha_before_8l)
+        self.assertEqual(res_8l["lora_weights_sha256_after"], sha_before_8l)
+        # Q1 -> Q6 4-field bridge (verified against live Q6 consumer schema contract)
+        self.assertEqual(res_8l["schema"], LIVE_HOST_6CRITERION_PARITY_SCHEMA)
+        self.assertIs(res_8l["is_mock"], True)
+        self.assertIs(res_8l["synthetic_cpu_only"], False)
+        self.assertIsInstance(res_8l["backend_tuple"], dict)
+        with tempfile.TemporaryDirectory() as td:
+            p_rec = Path(td) / "live_parity.json"
+            write_finite_json(p_rec, res_8l)
+            from research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline import verify_live_q14_parity_receipt
+            from research.stage22_l4_engine.l4_accel_primitives import lock_backend_tuple
+
+            q6_check = verify_live_q14_parity_receipt(
+                p_rec,
+                expected_backend_tuple=lock_backend_tuple("cpu"),
+                mock=True,
+            )
+            self.assertTrue(q6_check["live_host_6criterion_certified"])
+            self.assertEqual(q6_check["selected_mode"], "BATCHED_CACHED")
+        # Verify lora_B is bit-exact 0.0 again after exit
+        for n, p in collect_unified_lora_params(bundle_8l.model):
+            if n.endswith(".lora_B"):
+                self.assertEqual(float(p.detach().abs().max().item()), 0.0)
+
+        # (2) ActiveOnlyQProjLoRALinear + RSLaRAS20LoRALinear on 2-layer host -> all 16 tensors certified
+        bundle_l4 = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32, seed=22142)
+        inject_l4_lora(bundle_l4.model, init_seed=22100, rank=4, q_gate_mode="p0_act_compact")
+        unified_l4 = collect_unified_lora_params(bundle_l4.model)
+        self.assertEqual(len(unified_l4), 16)
+        self.assertEqual(len([n for n, _ in unified_l4 if ".q_proj." in n]), 4)
+        sha_before_l4 = hash_lora_snapshot(snapshot_unified_lora_weights(bundle_l4.model))
+        views_l4 = self._make_mixed_len_views(bundle_l4.tokenizer)
+        res_l4 = certify_live_host_batch_vs_serial_6criterion(
+            bundle_l4,
+            views_l4,
+            batch_size=4,
+            gate_mode="prefix_latched",
+            verify_prefix_cache=True,
+        )
+        assert_finite_json(res_l4)
+        self.assertTrue(res_l4["all_passed"], msg=f"L4 ActiveOnlyQProj failed: {res_l4['failure_reasons']}")
+        self.assertEqual(res_l4["n_lora_params_certified"], 16)
+        self.assertTrue(res_l4["nonzero_lora_b_probe"])
+        self.assertEqual(res_l4["criteria"]["4_lora_gradient_parity"]["n_nonzero_grad_params"], 16)
+        self.assertTrue(res_l4["lora_weights_restored_exact"])
+        self.assertEqual(hash_lora_snapshot(snapshot_unified_lora_weights(bundle_l4.model)), sha_before_l4)
+
+        # (3) Full-dim gate-isolated legacy_masked builds exact zero_masks
+        bundle_mask = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32, seed=22143)
+        inject_l4_lora(bundle_mask.model, init_seed=22100, rank=4, q_gate_mode="legacy_masked")
+        res_mask = certify_live_host_batch_vs_serial_6criterion(
+            bundle_mask,
+            self._make_mixed_len_views(bundle_mask.tokenizer),
+            batch_size=4,
+            gate_mode="prefix_latched",
+            verify_prefix_cache=False,
+        )
+        self.assertTrue(res_mask["all_passed"], msg=f"legacy_masked failed: {res_mask['failure_reasons']}")
+        self.assertEqual(len(res_mask["criteria"]["4_lora_gradient_parity"]["zero_mask_keys"]), 2)
+
+    def test_f3_c6_only_failure_emits_batched_b4_uncached_and_bf16_margin_tie_filter(self) -> None:
+        from types import SimpleNamespace
+        from unittest import mock as umock
+
+        from research.stage20_rcg_rnd.lora_cache_s20 import build_mock_host_bundle
+        from research.stage22_host_1a_v2.train_eval_s22a_v2 import inject_s22a_v2_lora
+
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32, seed=22144)
+        inject_s22a_v2_lora(bundle.model, init_seed=22100, rank=4, p0_act_active_q_only=True, isolate_q_gate=True)
+        views = self._make_mixed_len_views(bundle.tokenizer)
+
+        fake_c6_fail = {
+            "checked": True,
+            "skipped": False,
+            "passed": False,
+            "query_id": views[0].query_id,
+            "parent_cache_sha256": "0" * 64,
+            "parent_cache_intact": True,
+            "cached_gen_ids": [1, 2],
+            "uncached_argmax_ids": [1, 3],
+            "argmax_exact_match": False,
+            "argmax_margin_aware_passed": False,
+            "margin_tie_flips": [],
+            "n_margin_tie_flips": 0,
+            "bf16_margin_tie_tol": 2e-4,
+            "max_step_logit_abs_diff": 0.5,
+            "min_top1_top2_margin": 1.2,
+            "tol": 1e-4,
+            "reasons": ["decode_argmax_mismatch: cached=[1, 2] vs uncached=[1, 3]"],
+        }
+        with umock.patch(
+            "research.stage22_parity_strict.batch_gradient_cert._greedy_fork_vs_uncached_serial_check",
+            return_value=fake_c6_fail,
+        ):
+            res_b4 = certify_live_host_batch_vs_serial_6criterion(
+                bundle,
+                views,
+                batch_size=4,
+                gate_mode="prefix_latched",
+                verify_prefix_cache=True,
+            )
+        assert_finite_json(res_b4)
+        self.assertTrue(res_b4["c1_to_c5_passed"])
+        self.assertFalse(res_b4["c6_passed"])
+        self.assertFalse(res_b4["all_passed"])
+        self.assertEqual(res_b4["recommended_execution_mode"], "BATCHED_B4_UNCACHED")
+        self.assertEqual(res_b4["recommended_mode"], "BATCHED_B4_UNCACHED")
+        self.assertEqual(res_b4["selected_mode"], "BATCHED_B4_UNCACHED")
+        self.assertTrue(res_b4["lora_weights_restored_exact"])
+
+        # certify_or_fallback routes to BATCHED_B4_UNCACHED when uncached_batched_fn is supplied
+        mode_3, val_3, _ = certify_or_fallback(
+            cert_fn=lambda: res_b4,
+            candidate_fn=lambda: "CACHED",
+            uncached_batched_fn=lambda: "B4_UNCACHED",
+            serial_fn=lambda: "SERIAL",
+        )
+        self.assertEqual(mode_3, "BATCHED_B4_UNCACHED")
+        self.assertEqual(val_3, "B4_UNCACHED")
+
+        # BF16 margin-aware C6 tie filter:
+        # (a) Exact tie with margin <= 2*tol (0.04 <= 0.50) and diff <= tol (0.05 <= 0.25) -> PASSES and logs flip
+        # (b) Mismatch with margin > 2*tol (1.0 > 0.50) -> FAILS CLOSED!
+        for case_name, margin_val, shift_val, expect_pass in (
+            ("bf16_near_tie_allowed", 0.04, 0.06, True),
+            ("bf16_large_margin_fails_closed", 1.0, 1.1, False),
+        ):
+            b_bf16 = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.bfloat16, seed=22145)
+            inject_s22a_v2_lora(b_bf16.model, init_seed=22100, rank=4, p0_act_active_q_only=True, isolate_q_gate=True)
+            v_bf16 = self._make_mixed_len_views(b_bf16.tokenizer)[1]  # 2-token SIGN view
+            orig_fwd = b_bf16.model.forward
+
+            def _wrapped_fwd(*args, _orig=orig_fwd, _m=margin_val, _s=shift_val, **kwargs):
+                out = _orig(*args, **kwargs)
+                # Force deterministic top-2 logits on last position: token 10 vs token 11
+                logits = out.logits.clone()
+                logits[:, -1, :] = -10.0
+                if kwargs.get("use_cache", False) and (
+                    kwargs.get("past_key_values") is not None or kwargs.get("cache") is not None
+                ):
+                    logits[:, -1, 10] = 5.0
+                    logits[:, -1, 11] = 5.0 - _m + _s  # cached picks token 11
+                else:
+                    logits[:, -1, 10] = 5.0
+                    logits[:, -1, 11] = 5.0 - _m  # uncached picks token 10 (margin = _m)
+                return SimpleNamespace(
+                    logits=logits,
+                    past_key_values=getattr(out, "past_key_values", None),
+                    cache=getattr(out, "cache", None),
+                )
+
+            with umock.patch.object(b_bf16.model, "forward", side_effect=_wrapped_fwd):
+                c6_rep = _greedy_fork_vs_uncached_serial_check(
+                    b_bf16,
+                    v_bf16,
+                    gate_mode="prefix_latched",
+                    max_logit_tol=0.25,
+                )
+            assert_finite_json(c6_rep)
+            self.assertEqual(c6_rep["passed"], expect_pass, msg=f"{case_name} unexpected result: {c6_rep}")
+            self.assertFalse(c6_rep["argmax_exact_match"])
+            if expect_pass:
+                self.assertTrue(c6_rep["argmax_margin_aware_passed"])
+                self.assertGreaterEqual(c6_rep["n_margin_tie_flips"], 1)
+            else:
+                self.assertFalse(c6_rep["argmax_margin_aware_passed"])
 
 
 if __name__ == "__main__":

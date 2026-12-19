@@ -48,7 +48,131 @@ from . import (
     write_finite_json,
 )
 
-ExecutionMode = Literal["BATCHED_CACHED", "SERIAL_B1_UNCACHED"]
+ExecutionMode = Literal["BATCHED_CACHED", "BATCHED_B4_UNCACHED", "SERIAL_B1_UNCACHED"]
+
+LIVE_HOST_6CRITERION_PARITY_SCHEMA: str = "stage22_live_host_6criterion_parity_v1"
+NONZERO_LORA_B_PROBE_SEED: int = 22141
+NONZERO_LORA_B_PROBE_STD: float = 1e-3
+
+_LORA_PROJ_ORDER_RANK: dict[str, int] = {
+    "q_proj": 0,
+    "k_proj": 1,
+    "v_proj": 2,
+    "o_proj": 3,
+    "mlp": 4,
+}
+
+
+def _is_lora_b_param_name(name: str) -> bool:
+    """Return True if parameter name is a B-side LoRA matrix (zero-initialized at fresh init)."""
+    return name.endswith((".lora_B", ".lora_B_g", ".lora_B_u", ".gate_B", ".up_B", ".down_B"))
+
+
+def _resolve_module_layer_idx(mod_name: str, mod: nn.Module) -> int:
+    raw = getattr(mod, "layer_idx", None)
+    if isinstance(raw, int) and not isinstance(raw, bool) and raw >= 0:
+        return int(raw)
+    lk = extract_layer_key(mod_name)
+    if lk.isdigit():
+        return int(lk)
+    return int(raw) if isinstance(raw, int) and not isinstance(raw, bool) else -1
+
+
+def collect_unified_lora_params(model: nn.Module) -> list[tuple[str, nn.Parameter]]:
+    """Collect ALL active LoRA parameters across S20, P0_act, ActiveOnlyQProj, S22R2, and SwiGLU wrappers.
+
+    Supports:
+    - `S20PrefixLatchedLoRALinear` / `RSLaRAS20LoRALinear`
+    - `ActiveOnlyQProjLoRA` / `ActiveOnlyQProjLoRALinear`
+    - `P0ActLoRALinear`
+    - `S22R2PrefixLatchedLoRALinear`
+    - `FP32FusedSwiGLULoRAMLP` (`gate_A/B`, `up_A/B`, `down_A/B`)
+    - `FP32FusedSwiGLULoRA` (`lora_A_g/B_g`, `lora_A_u/B_u`)
+
+    Returns parameters in deterministic `(layer_idx asc, q/k/v/o/mlp, module_name)` order
+    (exact `64` tensors on 8-layer `Qwen3.5-4B` attention adapters).
+    """
+    mod_entries: list[tuple[tuple[int, int, str], list[tuple[str, nn.Parameter]]]] = []
+    for mod_name, mod in model.named_modules():
+        direct_params = getattr(mod, "_parameters", None)
+        if not isinstance(direct_params, dict):
+            continue
+
+        pairs: list[tuple[str, nn.Parameter]] = []
+        p_a = direct_params.get("lora_A")
+        p_b = direct_params.get("lora_B")
+        if isinstance(p_a, nn.Parameter) and isinstance(p_b, nn.Parameter):
+            pairs.append((f"{mod_name}.lora_A", p_a))
+            pairs.append((f"{mod_name}.lora_B", p_b))
+            proj_name = str(getattr(mod, "proj_name", "") or mod_name.rsplit(".", 1)[-1])
+        elif all(
+            isinstance(direct_params.get(k), nn.Parameter)
+            for k in ("gate_A", "gate_B", "up_A", "up_B", "down_A", "down_B")
+        ):
+            for k in ("gate_A", "gate_B", "up_A", "up_B", "down_A", "down_B"):
+                pairs.append((f"{mod_name}.{k}", direct_params[k]))
+            proj_name = "mlp"
+        elif all(
+            isinstance(direct_params.get(k), nn.Parameter)
+            for k in ("lora_A_g", "lora_B_g", "lora_A_u", "lora_B_u")
+        ):
+            for k in ("lora_A_g", "lora_B_g", "lora_A_u", "lora_B_u"):
+                pairs.append((f"{mod_name}.{k}", direct_params[k]))
+            proj_name = "mlp"
+        else:
+            continue
+
+        layer_idx = _resolve_module_layer_idx(mod_name, mod)
+        proj_rank = _LORA_PROJ_ORDER_RANK.get(proj_name, 99)
+        mod_entries.append(((layer_idx, proj_rank, mod_name), pairs))
+
+    mod_entries.sort(key=lambda item: item[0])
+    out: list[tuple[str, nn.Parameter]] = []
+    for _, pairs in mod_entries:
+        out.extend(pairs)
+    return out
+
+
+def snapshot_unified_lora_weights(model: nn.Module) -> dict[str, torch.Tensor]:
+    """Snapshot all unified LoRA parameter tensors onto detached CPU clones."""
+    return {name: p.detach().cpu().clone() for name, p in collect_unified_lora_params(model)}
+
+
+def load_unified_lora_weights(model: nn.Module, snap: Mapping[str, torch.Tensor]) -> None:
+    """Restore all unified LoRA parameter tensors bit-for-bit from a snapshot."""
+    params = collect_unified_lora_params(model)
+    expected_keys = {name for name, _ in params}
+    if set(snap.keys()) != expected_keys:
+        raise ValueError(
+            f"Unified LoRA snapshot key mismatch: got {len(snap)} keys, expected {len(expected_keys)}"
+        )
+    with torch.no_grad():
+        for name, p in params:
+            src = snap[name]
+            if tuple(src.shape) != tuple(p.shape):
+                raise ValueError(f"Unified LoRA shape mismatch on {name}: {tuple(src.shape)} vs {tuple(p.shape)}")
+            p.copy_(src.to(device=p.device, dtype=p.dtype))
+
+
+def build_unified_lora_zero_masks(
+    model: nn.Module,
+    param_names: set[str] | Mapping[str, Any],
+) -> dict[str, torch.Tensor]:
+    """Build exact elementwise zero masks for any full-dim gate-isolated LoRA adapters."""
+    valid_names = set(param_names.keys()) if isinstance(param_names, Mapping) else set(param_names)
+    zero_masks: dict[str, torch.Tensor] = {}
+    for mod_name, mod in model.named_modules():
+        direct_params = getattr(mod, "_parameters", None)
+        if not isinstance(direct_params, dict):
+            continue
+        lora_b = direct_params.get("lora_B")
+        ocm = getattr(mod, "output_channel_mask", None)
+        if isinstance(lora_b, nn.Parameter) and ocm is not None and torch.is_tensor(ocm):
+            b_key = f"{mod_name}.lora_B"
+            if b_key in valid_names and ocm.numel() == lora_b.shape[0]:
+                row_mask = (ocm.detach().cpu().reshape(-1) == 0.0).unsqueeze(1).expand_as(lora_b).clone()
+                zero_masks[b_key] = row_mask
+    return zero_masks
 
 
 @dataclass(frozen=True)
@@ -911,8 +1035,9 @@ def certify_or_fallback(
     cert_fn: Callable[[], dict[str, Any]],
     candidate_fn: Callable[[], Any],
     serial_fn: Callable[[], Any],
+    uncached_batched_fn: Callable[[], Any] | None = None,
 ) -> tuple[ExecutionMode, Any, dict[str, Any]]:
-    """Run parity cert; execute `candidate_fn` iff all 6 criteria pass, else `serial_fn`."""
+    """Run parity cert; route to `BATCHED_CACHED`, `BATCHED_B4_UNCACHED` (when handler given), or `SERIAL_B1_UNCACHED`."""
     try:
         report = cert_fn()
         ok = bool(report.get("passed", False))
@@ -921,11 +1046,19 @@ def certify_or_fallback(
             "spec_id": PARITY_STRICT_SPEC_ID,
             "passed": False,
             "fallback_mode": "SERIAL_B1_UNCACHED",
+            "recommended_execution_mode": "SERIAL_B1_UNCACHED",
             "failure_reasons": [f"cert_exception: {type(exc).__name__}: {exc}"],
         }
         ok = False
     if ok:
         return "BATCHED_CACHED", candidate_fn(), report
+    rec_mode = report.get("recommended_execution_mode", report.get("recommended_mode"))
+    if (
+        uncached_batched_fn is not None
+        and rec_mode == "BATCHED_B4_UNCACHED"
+        and bool(report.get("c1_to_c5_passed", False))
+    ):
+        return "BATCHED_B4_UNCACHED", uncached_batched_fn(), report
     return "SERIAL_B1_UNCACHED", serial_fn(), report
 
 
@@ -1250,6 +1383,9 @@ def _greedy_fork_vs_uncached_serial_check(
         max_step_logit_diff = 0.0
         min_top1_top2_margin = float("inf")
         nonfinite_detected = False
+        margin_tie_flips: list[dict[str, Any]] = []
+        argmax_margin_aware_ok = True
+        bf16_tie_tol = 2.0 * float(max_logit_tol)
 
         for step_i, cid in enumerate(cached_gen_ids):
             seq_len = int(cur_emb.shape[1])
@@ -1284,23 +1420,50 @@ def _greedy_fork_vs_uncached_serial_check(
             diff = float((c_logits - u_logits).abs().max().item())
             max_step_logit_diff = max(max_step_logit_diff, diff)
             top2 = torch.topk(u_logits, k=min(2, int(u_logits.numel())))
-            uncached_argmax_ids.append(int(top2.indices[0].item()))
+            unc_top1_id = int(top2.indices[0].item())
+            uncached_argmax_ids.append(unc_top1_id)
+            unc_top1_val = float(top2.values[0].item())
             if int(top2.values.numel()) >= 2:
                 margin = float((top2.values[0] - top2.values[1]).item())
                 min_top1_top2_margin = min(min_top1_top2_margin, margin)
+            else:
+                margin = float("inf")
+            top1_gap = max(0.0, unc_top1_val - float(u_logits[cid].item()))
+
+            if cid != unc_top1_id:
+                if (
+                    dt == torch.bfloat16
+                    and diff <= float(max_logit_tol)
+                    and margin <= bf16_tie_tol
+                    and top1_gap <= bf16_tie_tol
+                ):
+                    margin_tie_flips.append(
+                        {
+                            "step": int(step_i),
+                            "cached_id": int(cid),
+                            "uncached_id": int(unc_top1_id),
+                            "top1_top2_margin": _safe_float(margin),
+                            "top1_gap": _safe_float(top1_gap),
+                            "step_max_logit_diff": _safe_float(diff),
+                            "tie_tol_threshold": _safe_float(bf16_tie_tol),
+                        }
+                    )
+                else:
+                    argmax_margin_aware_ok = False
 
             if step_i + 1 < len(cached_gen_ids):
                 nxt_emb = embed_layer(torch.tensor([[cid]], dtype=torch.long, device=dev)).to(dtype=dt)
                 cur_emb = torch.cat([cur_emb, nxt_emb], dim=1)
 
     argmax_exact = (not nonfinite_detected) and (cached_gen_ids == uncached_argmax_ids)
+    argmax_gate_ok = (not nonfinite_detected) and bool(argmax_margin_aware_ok)
     logit_ok = (not nonfinite_detected) and (max_step_logit_diff <= float(max_logit_tol))
     reasons: list[str] = []
     if not parent_intact:
         reasons.append("prefix_cache_mutated_during_fork_decode")
     if nonfinite_detected:
         reasons.append("nonfinite_logits_in_prefix_cache_check")
-    if not argmax_exact:
+    if not argmax_gate_ok:
         reasons.append(f"decode_argmax_mismatch: cached={cached_gen_ids} vs uncached={uncached_argmax_ids}")
     if not logit_ok:
         reasons.append(f"prefix_cache_max_logit_diff {max_step_logit_diff:.6e} > tol {float(max_logit_tol):.6e}")
@@ -1315,6 +1478,10 @@ def _greedy_fork_vs_uncached_serial_check(
         "cached_gen_ids": cached_gen_ids,
         "uncached_argmax_ids": uncached_argmax_ids,
         "argmax_exact_match": bool(argmax_exact),
+        "argmax_margin_aware_passed": bool(argmax_gate_ok),
+        "margin_tie_flips": margin_tie_flips,
+        "n_margin_tie_flips": int(len(margin_tie_flips)),
+        "bf16_margin_tie_tol": float(bf16_tie_tol),
         "max_step_logit_abs_diff": _safe_float(max_step_logit_diff),
         "min_top1_top2_margin": (
             _safe_float(min_top1_top2_margin) if math.isfinite(min_top1_top2_margin) else None
@@ -1334,23 +1501,24 @@ def certify_live_host_batch_vs_serial_6criterion(
     cfg: BatchParityConfig | None = None,
     logit_max_abs_tol: float | None = None,
     loss_max_abs_tol: float | None = None,
+    backend_tuple: Mapping[str, Any] | Any | None = None,
 ) -> dict[str, Any]:
     """Certify ALL 6 Dot #58/#59 criteria on a REAL loaded `S20HostBundle` (live CUDA BF16 or CPU mock).
 
     Compares the exact uncached serial `B=1` reference (`micro_batch_size=1, use_cache=False`,
     zero padding) against the exact right-padded batched `B=batch_size` candidate on identical
-    cloned LoRA weights, optionally verifies immutable prefix-cache fork decode parity, and
-    restores the exact original LoRA weights, gradients, and training mode on exit (zero side effects).
+    cloned LoRA weights (including `P0ActLoRALinear`, `ActiveOnlyQProjLoRA`, `S20PrefixLatchedLoRALinear`,
+    `S22R2PrefixLatchedLoRALinear`, and FP32-fused SwiGLU adapters), injects an ephemeral deterministic
+    nonzero `lora_B` probe (`seed=22141, std=1e-3`) if all B tensors are identically zero at entry so
+    `lora_A` receives genuine non-zero gradients across every adapter, optionally verifies immutable
+    prefix-cache fork decode parity, and restores the exact original LoRA weights, gradients, and
+    training mode on exit (verified by `lora_sha_after == lora_sha_before`).
     """
     from research.stage20_rcg_rnd.lora_cache_s20 import (
-        S20PrefixLatchedLoRALinear,
         _forward_accepts_logits_to_keep_kw,
         build_causal_gate_mask,
-        collect_s20_lora_params,
         hash_lora_snapshot,
-        load_s20_lora_weights,
         modality_gate_context,
-        snapshot_s20_lora_weights,
     )
 
     if gate_mode not in ("frozen", "prefix_latched"):
@@ -1367,26 +1535,75 @@ def certify_live_host_batch_vs_serial_6criterion(
     dev = bundle.device
     dt = bundle.dtype
 
-    named_lora = collect_s20_lora_params(model)
+    # Resolve backend_tuple provenance for Q1->Q6 bridge
+    bt_obj: Any = None
+    if backend_tuple is not None:
+        if hasattr(backend_tuple, "to_dict"):
+            bt_obj = backend_tuple
+            bt_dict = dict(backend_tuple.to_dict())
+        elif isinstance(backend_tuple, Mapping):
+            bt_dict = dict(backend_tuple)
+        else:
+            raise TypeError(f"Unsupported backend_tuple type: {type(backend_tuple).__name__}")
+    else:
+        from research.stage22_l4_engine.l4_accel_primitives import lock_backend_tuple
+
+        bt_obj = lock_backend_tuple(dev)
+        bt_dict = bt_obj.to_dict()
+    bt_sha256 = (
+        str(bt_obj.digest_sha256())
+        if bt_obj is not None and hasattr(bt_obj, "digest_sha256")
+        else sha256_bytes(json.dumps(bt_dict, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8"))
+    )
+    abi_sha256 = (
+        str(bt_obj.compute_abi_sha256(dtype=str(dt)))
+        if bt_obj is not None and hasattr(bt_obj, "compute_abi_sha256")
+        else None
+    )
+
+    named_lora = collect_unified_lora_params(model)
     if not named_lora:
         raise ValueError(
-            "bundle.model has no Stage 20 LoRA parameters injected; call inject_s20_lora before certification"
+            "bundle.model has no Stage 20/22 LoRA parameters injected; call inject_*_lora before certification"
         )
 
-    orig_lora_snap = snapshot_s20_lora_weights(model)
+    orig_lora_snap = snapshot_unified_lora_weights(model)
     lora_sha_before = hash_lora_snapshot(orig_lora_snap)
     orig_training = bool(model.training)
     orig_grads = {name: (p.grad.detach().clone() if p.grad is not None else None) for name, p in named_lora}
-    param_dict = {name: p.detach().cpu().to(torch.float32).clone() for name, p in named_lora}
 
-    # Build exact q_gate zero masks automatically from injected S20PrefixLatchedLoRALinear modules
-    zero_masks: dict[str, torch.Tensor] = {}
-    for mod_name, mod in model.named_modules():
-        if isinstance(mod, S20PrefixLatchedLoRALinear) and mod.output_channel_mask is not None:
-            b_key = f"{mod_name}.lora_B"
-            if b_key in param_dict:
-                row_mask = (mod.output_channel_mask.detach().cpu() == 0.0).unsqueeze(1).expand_as(mod.lora_B).clone()
-                zero_masks[b_key] = row_mask
+    # Build exact elementwise zero masks for any full-dim gate-isolated LoRA adapters
+    zero_masks = build_unified_lora_zero_masks(model, orig_lora_snap)
+
+    # F1 Nonzero lora_B Probe: if all B-side tensors are identically zero at fresh init,
+    # deterministically perturb them (seed=22141, std=1e-3) for certification only, and
+    # strictly restore orig_lora_snap in finally (verified by lora_sha_after == lora_sha_before).
+    b_params = [(name, p) for name, p in named_lora if _is_lora_b_param_name(name)]
+    all_lora_b_zero = bool(b_params) and all(
+        float(orig_lora_snap[name].abs().max().item()) == 0.0
+        for name, _ in b_params
+        if orig_lora_snap[name].numel() > 0
+    )
+    cert_lora_snap = {name: t.clone() for name, t in orig_lora_snap.items()}
+    perturbation_applied = False
+    if all_lora_b_zero:
+        probe_gen = torch.Generator(device="cpu").manual_seed(NONZERO_LORA_B_PROBE_SEED)
+        for name, p in b_params:
+            pert = torch.empty(p.shape, dtype=torch.float32).normal_(
+                mean=0.0,
+                std=NONZERO_LORA_B_PROBE_STD,
+                generator=probe_gen,
+            )
+            if name in zero_masks:
+                pert[zero_masks[name]] = 0.0
+            cert_lora_snap[name] = pert.to(dtype=p.dtype)
+        perturbation_applied = True
+    nonzero_lora_b_probe = bool(b_params) and any(
+        float(cert_lora_snap[name].abs().max().item()) > 0.0
+        for name, _ in b_params
+        if cert_lora_snap[name].numel() > 0
+    )
+    param_dict = {name: cert_lora_snap[name].detach().cpu().to(torch.float32).clone() for name, _ in named_lora}
 
     # Prepare canonical per-example unpadded sequences (strictly matching forward_s22a_tf_logits)
     serial_examples: list[ExampleSequenceMeta] = []
@@ -1485,7 +1702,7 @@ def certify_live_host_batch_vs_serial_6criterion(
         # ------------------------------------------------------------------
         # A. Exact Uncached Serial B=1 Reference (zero padding, use_cache=False)
         # ------------------------------------------------------------------
-        load_s20_lora_weights(model, orig_lora_snap)
+        load_unified_lora_weights(model, cert_lora_snap)
         for _, p in named_lora:
             p.grad = None
 
@@ -1531,7 +1748,7 @@ def certify_live_host_batch_vs_serial_6criterion(
         # ------------------------------------------------------------------
         # B. Exact Right-Padded Batched B=batch_size Candidate (identical LoRA)
         # ------------------------------------------------------------------
-        load_s20_lora_weights(model, orig_lora_snap)
+        load_unified_lora_weights(model, cert_lora_snap)
         for _, p in named_lora:
             p.grad = None
 
@@ -1631,7 +1848,7 @@ def certify_live_host_batch_vs_serial_6criterion(
         crit3_ok = loss_finite and (loss_abs_diff is not None and loss_abs_diff <= eff_loss_tol)
 
         # Criterion 6: Prefix-cache immutability & decode argmax parity vs uncached serial
-        load_s20_lora_weights(model, orig_lora_snap)
+        load_unified_lora_weights(model, cert_lora_snap)
         if verify_prefix_cache:
             crit6_report = _greedy_fork_vs_uncached_serial_check(
                 bundle,
@@ -1646,6 +1863,9 @@ def certify_live_host_batch_vs_serial_6criterion(
                 "passed": True,
                 "parent_cache_intact": None,
                 "argmax_exact_match": None,
+                "argmax_margin_aware_passed": None,
+                "margin_tie_flips": [],
+                "n_margin_tie_flips": 0,
                 "max_step_logit_abs_diff": None,
                 "reasons": [],
             }
@@ -1656,13 +1876,24 @@ def certify_live_host_batch_vs_serial_6criterion(
                 model.activation_checkpointing_disable()
             elif hasattr(model, "gradient_checkpointing_disable"):
                 model.gradient_checkpointing_disable()
-        load_s20_lora_weights(model, orig_lora_snap)
+        load_unified_lora_weights(model, orig_lora_snap)
         for name, p in named_lora:
             p.grad = orig_grads[name]
         model.train(orig_training)
 
-    lora_sha_after = hash_lora_snapshot(snapshot_s20_lora_weights(model))
+    lora_sha_after = hash_lora_snapshot(snapshot_unified_lora_weights(model))
     weights_restored = lora_sha_after == lora_sha_before
+
+    n_nonzero_grad_params = sum(
+        1
+        for name, _ in named_lora
+        if (
+            serial_grads.get(name) is not None
+            and cand_grads.get(name) is not None
+            and float(serial_grads[name].detach().abs().max().item()) > 0.0  # type: ignore[union-attr]
+            and float(cand_grads[name].detach().abs().max().item()) > 0.0  # type: ignore[union-attr]
+        )
+    )
 
     crit1_report = core_cert["criteria"]["5_target_and_mask_byte_identity"]
     crit1_ok = bool(crit1_report["passed"])
@@ -1684,6 +1915,9 @@ def certify_live_host_batch_vs_serial_6criterion(
         "n_layers": core_cert["criteria"]["3_per_layer_discrepancy"]["n_layers"],
         "zero_grad_rule_passed": core_cert["criteria"]["4_exact_zero_gradient_rule"]["passed"],
         "zero_grad_violations": core_cert["criteria"]["4_exact_zero_gradient_rule"]["violations"],
+        "n_lora_params_certified": int(len(named_lora)),
+        "n_nonzero_grad_params": int(n_nonzero_grad_params),
+        "zero_mask_keys": sorted(zero_masks.keys()),
     }
     crit5_report = core_cert["criteria"]["6_single_step_adamw_delta"]
     crit5_ok = bool(crit5_report["passed"])
@@ -1716,23 +1950,35 @@ def certify_live_host_batch_vs_serial_6criterion(
     if not crit6_ok:
         failure_reasons.extend([f"c6_prefix_cache: {r}" for r in crit6_report.get("reasons", [])])
 
-    all_passed = bool(
+    c1_to_c5_passed = bool(
         weights_restored
         and crit1_ok
         and crit2_ok
         and crit3_ok
         and crit4_ok
         and crit5_ok
-        and crit6_ok
-        and len(failure_reasons) == 0
     )
-    recommended_mode: ExecutionMode = "BATCHED_CACHED" if all_passed else "SERIAL_B1_UNCACHED"
+    c6_passed = bool(crit6_ok)
+    all_passed = bool(c1_to_c5_passed and c6_passed and len(failure_reasons) == 0)
+    if all_passed:
+        recommended_mode: ExecutionMode = "BATCHED_CACHED"
+    elif c1_to_c5_passed and not c6_passed:
+        recommended_mode = "BATCHED_B4_UNCACHED"
+    else:
+        recommended_mode = "SERIAL_B1_UNCACHED"
 
+    is_mock_flag = bool(getattr(bundle, "is_mock", False))
     return {
+        "schema": LIVE_HOST_6CRITERION_PARITY_SCHEMA,
         "spec_id": PARITY_STRICT_SPEC_ID,
         "is_synthetic_toy": False,
+        "synthetic_cpu_only": False,
         "host_model_verified": True,
-        "is_mock_host": bool(getattr(bundle, "is_mock", False)),
+        "is_mock_host": is_mock_flag,
+        "is_mock": is_mock_flag,
+        "backend_tuple": bt_dict,
+        "backend_tuple_sha256": bt_sha256,
+        "compute_abi_sha256": abi_sha256,
         "host_repo_id": str(getattr(bundle, "repo_id", "")),
         "host_revision": str(getattr(bundle, "revision", "")),
         "host_arch_name": str(getattr(bundle, "arch_name", "")),
@@ -1747,12 +1993,21 @@ def certify_live_host_batch_vs_serial_6criterion(
         },
         "prefix_cache_verified": bool(verify_prefix_cache),
         "n_lora_params": int(len(named_lora)),
+        "n_lora_params_certified": int(len(named_lora)),
+        "nonzero_lora_b_probe": bool(nonzero_lora_b_probe),
+        "nonzero_lora_b_perturbation_applied": bool(perturbation_applied),
+        "nonzero_lora_b_probe_seed": (NONZERO_LORA_B_PROBE_SEED if perturbation_applied else None),
+        "nonzero_lora_b_probe_std": (NONZERO_LORA_B_PROBE_STD if perturbation_applied else None),
         "lora_weights_sha256_before": lora_sha_before,
         "lora_weights_sha256_after": lora_sha_after,
         "lora_weights_restored_exact": bool(weights_restored),
+        "c1_to_c5_passed": c1_to_c5_passed,
+        "c6_passed": c6_passed,
         "all_passed": all_passed,
         "passed": all_passed,
         "recommended_mode": recommended_mode,
+        "recommended_execution_mode": recommended_mode,
+        "selected_mode": recommended_mode,
         "criteria": {
             "1_target_and_mask_byte_identity": crit1_report,
             "2_answer_logit_max_abs_diff": {

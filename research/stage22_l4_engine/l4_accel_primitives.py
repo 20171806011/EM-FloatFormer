@@ -29,7 +29,7 @@ import hashlib
 import importlib.metadata
 import json
 import math
-from typing import Any, Iterator, Sequence
+from typing import Any, Callable, Iterator, Literal, Sequence
 
 import torch
 import torch.nn as nn
@@ -116,6 +116,44 @@ class BackendTuple:
     def digest_sha256(self) -> str:
         payload = json.dumps(self.to_dict(), sort_keys=True, separators=(",", ":"), allow_nan=False)
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    def compute_abi_dict(self, *, dtype: str | None = None) -> dict[str, Any]:
+        """Compute-ABI fingerprint for training resumes (excludes minor host driver patches)."""
+        cudnn_ver: str | None = None
+        if hasattr(torch.backends, "cudnn"):
+            try:
+                if torch.backends.cudnn.is_available():
+                    raw_cudnn = torch.backends.cudnn.version()
+                    cudnn_ver = str(raw_cudnn) if raw_cudnn is not None else None
+            except Exception:
+                cudnn_ver = None
+        transformers_ver = _safe_pkg_version(("transformers",))
+        return {
+            "gpu_arch": self.sm_arch,
+            "torch": self.torch,
+            "cuda": self.cuda,
+            "cudnn": cudnn_ver,
+            "triton": self.triton,
+            "transformers": transformers_ver,
+            "fla": self.fla,
+            "causal_conv1d": self.causal_conv1d,
+            "tf32": False,
+            "dtype": str(dtype) if dtype is not None else None,
+        }
+
+    def compute_abi_sha256(self, *, dtype: str | None = None) -> str:
+        payload = json.dumps(
+            self.compute_abi_dict(dtype=dtype),
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def compute_abi_sha256(backend: BackendTuple, *, dtype: str | None = None) -> str:
+    """Return canonical SHA-256 of the Compute-ABI tuple for `backend` (Ruling M-10 / D9)."""
+    return backend.compute_abi_sha256(dtype=dtype)
 
 
 def lock_backend_tuple(device: torch.device | str | None = None) -> BackendTuple:
@@ -213,8 +251,134 @@ def compute_rslora_scaling(
     return a_val / float(r_int)
 
 
-def validate_qproj_flags(*, compact_q_only: bool, isolate_q_gate: bool) -> None:
-    """Enforce Ruling H6 mutual exclusion between `compact_q_only` and `isolate_q_gate`."""
+QGateMode = Literal[
+    "p0_act_compact",
+    "c_qgate_unmasked",
+    "legacy_masked",
+    "no_gate_pure_attn",
+]
+
+VALID_Q_GATE_MODES: tuple[str, ...] = (
+    "p0_act_compact",
+    "c_qgate_unmasked",
+    "legacy_masked",
+    "no_gate_pure_attn",
+)
+
+
+def resolve_q_gate_mode(
+    q_gate_mode: str | None = None,
+    *,
+    compact_q_only: bool | None = None,
+    isolate_q_gate: bool | None = None,
+    p0_act_active_q_only: bool | None = None,
+    has_interleaved_q_gate: bool = True,
+) -> QGateMode:
+    """Resolve canonical 4-way Ruling H6 `QGateMode` (Section 3.1 Contract #2).
+
+    Reconciles legacy boolean conventions across Stage 22 packages while supporting
+    explicit 4-way mode strings:
+      - `"p0_act_compact"`: compact active-only `lora_B_q[4096, r]` (physically isolates output gate;
+        accepts both `l4_engine`'s `(compact_q_only=True, isolate_q_gate=False)` and
+        `host_1a_v2`/`runner_1c_v2`'s `(p0_act_active_q_only/compact_q_only=True, isolate_q_gate=True)`).
+      - `"c_qgate_unmasked"`: full `lora_B_q[8192, r]` with unmasked output gate (`(False, False)`).
+      - `"legacy_masked"`: full `lora_B_q[8192, r]` with interleaved `output_channel_mask` (`(False, True)`).
+      - `"no_gate_pure_attn"`: pure-attention hosts without interleaved output gate (e.g. `Qwen2.5-3B`).
+    """
+    if (
+        compact_q_only is not None
+        and p0_act_active_q_only is not None
+        and bool(compact_q_only) != bool(p0_act_active_q_only)
+    ):
+        raise ValueError(
+            f"Conflicting compact_q_only={compact_q_only} and p0_act_active_q_only={p0_act_active_q_only}"
+        )
+
+    if q_gate_mode is not None:
+        mode_norm = str(q_gate_mode).strip()
+        if mode_norm not in VALID_Q_GATE_MODES:
+            raise ValueError(
+                f"Unsupported q_gate_mode={q_gate_mode!r}; expected one of {VALID_Q_GATE_MODES}"
+            )
+        if not has_interleaved_q_gate and mode_norm != "no_gate_pure_attn":
+            raise ValueError(
+                f"q_gate_mode={mode_norm!r} requires an interleaved output gate "
+                "(when has_interleaved_q_gate=False, only 'no_gate_pure_attn' is valid)"
+            )
+        c_flag = compact_q_only if compact_q_only is not None else p0_act_active_q_only
+        if c_flag is not None:
+            if mode_norm == "p0_act_compact" and not bool(c_flag):
+                raise ValueError("q_gate_mode='p0_act_compact' conflicts with compact_q_only=False")
+            if mode_norm != "p0_act_compact" and bool(c_flag):
+                raise ValueError(f"q_gate_mode={mode_norm!r} conflicts with compact_q_only=True")
+        if isolate_q_gate is not None:
+            if mode_norm == "c_qgate_unmasked" and bool(isolate_q_gate):
+                raise ValueError("q_gate_mode='c_qgate_unmasked' conflicts with isolate_q_gate=True")
+            if mode_norm == "legacy_masked" and not bool(isolate_q_gate):
+                raise ValueError("q_gate_mode='legacy_masked' conflicts with isolate_q_gate=False")
+            if mode_norm == "no_gate_pure_attn" and bool(isolate_q_gate):
+                raise ValueError("q_gate_mode='no_gate_pure_attn' conflicts with isolate_q_gate=True")
+        return mode_norm  # type: ignore[return-value]
+
+    if not has_interleaved_q_gate:
+        if bool(compact_q_only) or bool(p0_act_active_q_only) or bool(isolate_q_gate):
+            raise ValueError(
+                "has_interleaved_q_gate=False (pure-attention host) forbids "
+                "compact_q_only=True, p0_act_active_q_only=True, or isolate_q_gate=True"
+            )
+        return "no_gate_pure_attn"
+
+    if p0_act_active_q_only is not None:
+        p0 = bool(p0_act_active_q_only)
+        iso = True if (isolate_q_gate is None and p0) else bool(isolate_q_gate or False)
+        if p0 and not iso:
+            raise ValueError(
+                "p0_act_active_q_only=True requires isolate_q_gate=True under host_1a_v2 semantics "
+                "(or pass q_gate_mode='p0_act_compact' directly)"
+            )
+        if p0:
+            return "p0_act_compact"
+        return "legacy_masked" if iso else "c_qgate_unmasked"
+
+    comp = bool(compact_q_only or False)
+    iso = bool(isolate_q_gate or False)
+    if comp:
+        return "p0_act_compact"
+    return "legacy_masked" if iso else "c_qgate_unmasked"
+
+
+def q_gate_mode_to_flags(mode: QGateMode) -> dict[str, Any]:
+    """Translate canonical `QGateMode` to legacy L4-engine & host-1a-v2 boolean flags."""
+    m = resolve_q_gate_mode(mode, has_interleaved_q_gate=(mode != "no_gate_pure_attn"))
+    return {
+        "q_gate_mode": m,
+        "l4_compact_q_only": (m == "p0_act_compact"),
+        "l4_isolate_q_gate": (m == "legacy_masked"),
+        "host_p0_act_active_q_only": (m == "p0_act_compact"),
+        "host_isolate_q_gate": (m in ("p0_act_compact", "legacy_masked")),
+        "physically_isolates_q_gate": (m in ("p0_act_compact", "legacy_masked")),
+        "has_interleaved_q_gate": (m != "no_gate_pure_attn"),
+    }
+
+
+def validate_qproj_flags(
+    *,
+    compact_q_only: bool,
+    isolate_q_gate: bool,
+    q_gate_mode: QGateMode | None = None,
+) -> QGateMode:
+    """Backward-compatible Ruling H6 validator returning canonical `QGateMode`.
+
+    When `q_gate_mode` is omitted, preserves the strict mutual-exclusion check
+    between `compact_q_only` and `isolate_q_gate` expected by existing callers.
+    """
+    if q_gate_mode is not None:
+        return resolve_q_gate_mode(
+            q_gate_mode,
+            compact_q_only=compact_q_only,
+            isolate_q_gate=isolate_q_gate,
+            has_interleaved_q_gate=(q_gate_mode != "no_gate_pure_attn"),
+        )
     if bool(compact_q_only) and bool(isolate_q_gate):
         raise ValueError(
             "compact_q_only and isolate_q_gate are mutually exclusive (Ruling H6): "
@@ -222,6 +386,7 @@ def validate_qproj_flags(*, compact_q_only: bool, isolate_q_gate: bool) -> None:
             "compact_q_only=False, isolate_q_gate=False for C-QGate; "
             "compact_q_only=False, isolate_q_gate=True for legacy masked LoRA"
         )
+    return resolve_q_gate_mode(compact_q_only=compact_q_only, isolate_q_gate=isolate_q_gate)
 
 
 class RSLaRAS20LoRALinear(S20PrefixLatchedLoRALinear):
@@ -290,6 +455,7 @@ class ActiveOnlyQProjLoRA(S20PrefixLatchedLoRALinear):
         head_dim: int = 256,
         compact_q_only: bool = True,
         isolate_q_gate: bool = False,
+        q_gate_mode: QGateMode | None = None,
         use_rslora: bool = True,
         rslora_numerator: float = S22_L4_RSLORA_NUMERATOR,
         alpha: float | None = None,
@@ -302,7 +468,19 @@ class ActiveOnlyQProjLoRA(S20PrefixLatchedLoRALinear):
     ) -> None:
         # Bypass S20PrefixLatchedLoRALinear.__init__ so dead [8192, r] is NEVER allocated
         nn.Module.__init__(self)
-        validate_qproj_flags(compact_q_only=compact_q_only, isolate_q_gate=isolate_q_gate)
+        if q_gate_mode is not None:
+            resolved_mode = resolve_q_gate_mode(
+                q_gate_mode,
+                has_interleaved_q_gate=(q_gate_mode != "no_gate_pure_attn"),
+            )
+            compact_q_only = resolved_mode == "p0_act_compact"
+            isolate_q_gate = resolved_mode == "legacy_masked"
+        else:
+            resolved_mode = validate_qproj_flags(
+                compact_q_only=compact_q_only,
+                isolate_q_gate=isolate_q_gate,
+            )
+        self.q_gate_mode: QGateMode = resolved_mode
 
         if not isinstance(base_layer, nn.Linear):
             raise TypeError(f"Expected nn.Linear, got {type(base_layer).__name__}")
@@ -438,6 +616,9 @@ class ActiveOnlyQProjLoRA(S20PrefixLatchedLoRALinear):
         return torch.where(g_bool, updated, base_out)
 
 
+ActiveOnlyQProjLoRALinear = ActiveOnlyQProjLoRA
+
+
 def inject_l4_lora(
     model: nn.Module,
     *,
@@ -445,6 +626,7 @@ def inject_l4_lora(
     rank: int = S20_LORA_RANK,
     compact_q_only: bool = True,
     isolate_q_gate: bool = False,
+    q_gate_mode: QGateMode | None = None,
     use_rslora: bool = True,
     rslora_numerator: float = S22_L4_RSLORA_NUMERATOR,
     alpha: float | None = None,
@@ -452,7 +634,18 @@ def inject_l4_lora(
     allow_legacy_scaling: bool = False,
 ) -> dict[str, Any]:
     """Inject L4 LoRA (`ActiveOnlyQProjLoRA` on `q_proj`, `RSLaRAS20LoRALinear` on `k/v/o`)."""
-    validate_qproj_flags(compact_q_only=compact_q_only, isolate_q_gate=isolate_q_gate)
+    if q_gate_mode is not None:
+        resolved_mode = resolve_q_gate_mode(
+            q_gate_mode,
+            has_interleaved_q_gate=(q_gate_mode != "no_gate_pure_attn"),
+        )
+        compact_q_only = resolved_mode == "p0_act_compact"
+        isolate_q_gate = resolved_mode == "legacy_masked"
+    else:
+        resolved_mode = validate_qproj_flags(
+            compact_q_only=compact_q_only,
+            isolate_q_gate=isolate_q_gate,
+        )
     eff_scaling = compute_rslora_scaling(
         rank,
         use_rslora=use_rslora,
@@ -572,8 +765,15 @@ def inject_l4_lora(
             mod_counter += 1
 
     trainable_params = sum(int(p.numel()) for p in model.parameters() if p.requires_grad)
+    any_q_with_gate = any(r["proj"] == "q_proj" and r["q_gate_isolated"] for r in records)
+    eff_q_gate_mode: QGateMode = (
+        resolved_mode
+        if (resolved_mode != "no_gate_pure_attn" and (any_q_with_gate or resolved_mode == "c_qgate_unmasked"))
+        else ("no_gate_pure_attn" if not any_q_with_gate and resolved_mode == "no_gate_pure_attn" else resolved_mode)
+    )
     return {
         "q_proj_mode": q_mode,
+        "q_gate_mode": eff_q_gate_mode,
         "compact_q_only": bool(compact_q_only),
         "isolate_q_gate": bool(isolate_q_gate),
         "use_rslora": bool(use_rslora),
@@ -951,6 +1151,14 @@ def frozen_weights_sha256(model: nn.Module, *, include_frozen_buffers: bool = Fa
 # 5. Immutable S_sys Prefix KV Cache + repeat_interleave().contiguous() Fork
 # ---------------------------------------------------------------------------
 
+def qwen35_4b_hybrid_page_mib(seq_len: int) -> float:
+    """Exact `Qwen/Qwen3.5-4B` hybrid page VRAM in MiB: `49.50 + L / 32.0` (`num_kv_heads=4`)."""
+    l_val = int(seq_len)
+    if l_val < 0:
+        raise ValueError(f"seq_len must be >= 0, got {seq_len}")
+    return float(S22_L4_GDN_PAGE_MIB) + float(l_val) / 32.0
+
+
 def estimate_hybrid_page_memory_mib(
     *,
     num_gdn_layers: int = S22_L4_NUM_GDN_LAYERS,
@@ -965,8 +1173,10 @@ def estimate_hybrid_page_memory_mib(
 ) -> dict[str, Any]:
     """Explicitly account for hybrid GDN + Full-Attn VRAM per cached page.
 
-    Qwen3.5-4B `config.json:70` sets `mamba_ssm_dtype = "float32"`, yielding
-    **`49.50 MiB/page`** (`48.00 MiB` FP32 recurrent + `1.50 MiB` BF16 conv), NOT `25.50 MiB`.
+    Qwen3.5-4B (`config.json` `mamba_ssm_dtype = "float32"`, `num_kv_heads = 4`,
+    8 full-attention layers, `head_dim = 256`, BF16 KV = `32,768 B/tok = 1/32 MiB/tok`):
+      `PageMiB(L) = 49.50 + L / 32.0`
+    Yielding `55.34375 MiB @ L=187`, `57.3125 MiB @ L=250`, and `66.34375 MiB @ L=539`.
     """
     dtype_norm = str(mamba_ssm_dtype).lower()
     if dtype_norm == "float32":
@@ -980,17 +1190,31 @@ def estimate_hybrid_page_memory_mib(
     rec_mib = float(gdn_recurrent_mib_per_page) * layer_scale * scale
     conv_mib = float(gdn_conv_mib_per_page) * layer_scale
     gdn_mib = rec_mib + conv_mib
-    kv_bytes = int(num_full_attn_layers) * 2 * int(num_kv_heads) * int(head_dim) * int(seq_len) * int(kv_bytes_per_elem)
-    kv_mib = float(kv_bytes) / (1024.0 * 1024.0)
+    kv_bytes_per_tok = int(num_full_attn_layers) * 2 * int(num_kv_heads) * int(head_dim) * int(kv_bytes_per_elem)
+    kv_mib_per_tok = float(kv_bytes_per_tok) / (1024.0 * 1024.0)
+    kv_mib = kv_mib_per_tok * float(int(seq_len))
     total_mib = gdn_mib + kv_mib
+    is_qwen35_4b = bool(
+        num_gdn_layers == S22_L4_NUM_GDN_LAYERS
+        and dtype_norm == "float32"
+        and int(num_full_attn_layers) == 8
+        and int(num_kv_heads) == 4
+        and int(head_dim) == 256
+        and int(kv_bytes_per_elem) == 2
+        and math.isclose(gdn_mib, S22_L4_GDN_PAGE_MIB, abs_tol=1e-6)
+    )
     return {
         "mamba_ssm_dtype": dtype_norm,
+        "seq_len": int(seq_len),
+        "num_kv_heads": int(num_kv_heads),
         "gdn_recurrent_mib": float(rec_mib),
         "gdn_conv_mib": float(conv_mib),
         "gdn_total_mib": float(gdn_mib),
         "gdn_total_bytes": int(round(gdn_mib * 1024.0 * 1024.0)),
+        "kv_mib_per_token": float(kv_mib_per_tok),
         "full_attn_kv_mib": float(kv_mib),
         "total_page_mib": float(total_mib),
+        "formula": ("49.50 + L / 32.0" if is_qwen35_4b else f"{gdn_mib:.2f} + {kv_mib_per_tok:.6f} * L"),
         "matches_qwen35_4b_fp32_gdn": bool(
             num_gdn_layers == S22_L4_NUM_GDN_LAYERS
             and dtype_norm == "float32"
@@ -1006,14 +1230,22 @@ def _assert_not_expanded_view(t: torch.Tensor, label: str) -> None:
 
 def _fork_tensor_strict(t: torch.Tensor, batch_size: int, label: str) -> torch.Tensor:
     _assert_not_expanded_view(t, label)
-    forked = t.detach().repeat_interleave(int(batch_size), dim=0).contiguous()
+    q = int(batch_size)
+    if q <= 0:
+        raise ValueError(f"batch_size must be positive, got {batch_size}")
+    if q == 1:
+        # F5(a): explicitly .clone().contiguous() — never risk storage aliasing via repeat_interleave(1, 0)
+        forked = t.detach().clone().contiguous()
+    else:
+        forked = t.detach().repeat_interleave(q, dim=0).contiguous()
     if not forked.is_contiguous():
         raise RuntimeError(f"Forked tensor is not contiguous: {label}")
-    if forked.data_ptr() == t.data_ptr():
-        raise RuntimeError(f"Forked tensor aliases parent data_ptr: {label}")
-    if forked.untyped_storage().data_ptr() == t.untyped_storage().data_ptr():
-        raise RuntimeError(f"Forked tensor aliases parent storage: {label}")
-    if forked.shape[0] != t.shape[0] * int(batch_size):
+    if forked.numel() > 0:
+        if forked.data_ptr() == t.data_ptr():
+            raise RuntimeError(f"Forked tensor aliases parent data_ptr: {label}")
+        if forked.untyped_storage().data_ptr() == t.untyped_storage().data_ptr():
+            raise RuntimeError(f"Forked tensor aliases parent storage: {label}")
+    if forked.shape[0] != t.shape[0] * q:
         raise RuntimeError(f"Forked batch dimension mismatch on {label}")
     if forked.shape[0] > 1 and forked.stride(0) == 0:
         raise RuntimeError(f"Forked tensor unexpectedly has stride(0)==0 on {label}")
@@ -1027,14 +1259,85 @@ def _actual_cache_bytes(cache: Any) -> int:
     return total
 
 
-def _clone_cache_for_fork(
+def _construct_empty_cache(src_cache: Any, cfg: Any | None) -> Any:
+    """Construct an empty sibling cache instance cleanly even if `offloading` kwarg is absent (F5(b))."""
+    cache_cls = type(src_cache)
+    attempts: list[Callable[[], Any]] = []
+    if cfg is not None:
+        attempts.extend(
+            [
+                lambda: cache_cls(config=cfg, offloading=False),
+                lambda: cache_cls(config=cfg),
+                lambda: cache_cls(),
+            ]
+        )
+    else:
+        attempts.extend(
+            [
+                lambda: cache_cls(offloading=False),
+                lambda: cache_cls(),
+            ]
+        )
+    last_exc: Exception | None = None
+    for ctor in attempts:
+        try:
+            return ctor()
+        except TypeError as exc:
+            last_exc = exc
+            continue
+    raise TypeError(
+        f"Unable to instantiate empty {cache_cls.__name__} cache for fork: {last_exc}"
+    ) from last_exc
+
+
+def _check_gdn_has_previous_state(src: Any, slot_idx: int | None, layer_idx: int) -> None:
+    if not hasattr(src, "has_previous_state"):
+        return
+    hps = src.has_previous_state
+    if hps is None:
+        return
+    if isinstance(hps, bool):
+        if not hps:
+            raise ValueError(f"GDN layer {layer_idx} has_previous_state=False")
+    elif isinstance(hps, dict):
+        if slot_idx is not None and not bool(hps.get(slot_idx, False)):
+            raise ValueError(f"GDN layer {layer_idx} slot {slot_idx} has_previous_state=False")
+    elif isinstance(hps, (list, tuple)):
+        if slot_idx is not None and slot_idx < len(hps) and not bool(hps[slot_idx]):
+            raise ValueError(f"GDN layer {layer_idx} slot {slot_idx} has_previous_state=False")
+
+
+def _resolve_gdn_conv_kernel_size(src: Any, slot_idx: int | None, forked_conv: torch.Tensor) -> int:
+    ck = getattr(src, "conv_kernel_size", None)
+    if isinstance(ck, dict) and slot_idx is not None and slot_idx in ck:
+        return int(ck[slot_idx])
+    if isinstance(ck, (list, tuple)) and slot_idx is not None and slot_idx < len(ck):
+        return int(ck[slot_idx])
+    if isinstance(ck, int) and not isinstance(ck, bool):
+        return int(ck)
+    return int(forked_conv.shape[-1]) if forked_conv.ndim >= 1 else 4
+
+
+def fork_immutable_prefix_cache(
     src_cache: Any,
     *,
-    batch_size: int,
+    batch_size: int = 1,
     text_config: Any | None = None,
-    full_attn_layers: frozenset[int] = S20_FULL_ATTN_LAYERS,
+    full_attn_layers: frozenset[int] | None = None,
 ) -> Any:
-    """Deep-fork list/tuple mock KV cache OR hybrid `DynamicCache` using `repeat_interleave(Q, 0).contiguous()`."""
+    """Deep-fork an immutable prefix cache (mock list, pure-attention or hybrid `DynamicCache`, or `ImmutablePrefixKVCache`).
+
+    F5 invariants enforced:
+      (a) `batch_size == 1` explicitly uses `.clone().contiguous()` (zero parent storage aliasing).
+      (b) Handles absent `offloading` attribute/kwarg cleanly via `getattr` and constructor fallback.
+      (c) Handles `dict`, `list`/`tuple`, and direct `torch.Tensor` `conv_states`/`recurrent_states`,
+          as well as 0-GDN pure-attention models (`eff_full_attn == all layers`, e.g. `Qwen2.5-3B`).
+      (d) Does NOT require `cumulative_length_linear` (absent in `transformers 5.24.1`), copying it
+          only when present on both source and destination layers.
+    """
+    if isinstance(src_cache, ImmutablePrefixKVCache):
+        return src_cache.fork(int(batch_size))
+
     q = int(batch_size)
     if q <= 0:
         raise ValueError(f"batch_size must be positive, got {batch_size}")
@@ -1057,18 +1360,32 @@ def _clone_cache_for_fork(
         raise ValueError("Offloaded DynamicCache is forbidden for immutable prefix cache forking")
 
     cfg = text_config if text_config is not None else getattr(src_cache, "config", None)
-    if cfg is None:
-        raise ValueError("text_config is required to fork hybrid DynamicCache")
-
     n_layers = len(src_cache.layers)
-    layer_types = getattr(cfg, "layer_types", None)
+
+    layer_types = getattr(cfg, "layer_types", None) if cfg is not None else None
     if layer_types is not None:
         eff_full_attn = {i for i, lt in enumerate(layer_types) if lt == "full_attention"}
     else:
-        eff_full_attn = set(full_attn_layers)
+        # F5(c): detect 0-GDN pure-attention caches (e.g. Qwen2.5-3B with no layer_types attr)
+        gdn_layer_indices = {
+            i
+            for i, lyr in enumerate(src_cache.layers)
+            if (hasattr(lyr, "conv_states") or hasattr(lyr, "recurrent_states"))
+            and (getattr(lyr, "keys", None) is None and getattr(lyr, "values", None) is None)
+        }
+        if not gdn_layer_indices:
+            eff_full_attn = set(range(n_layers))
+        elif full_attn_layers is not None:
+            eff_full_attn = set(full_attn_layers)
+        else:
+            eff_full_attn = set(range(n_layers)) - gdn_layer_indices
 
-    fork = type(src_cache)(config=cfg, offloading=False)
-    if len(fork.layers) != n_layers:
+    has_gdn_layers = len(eff_full_attn) < n_layers
+    if cfg is None and has_gdn_layers:
+        raise ValueError("text_config is required to fork hybrid GDN DynamicCache")
+
+    fork = _construct_empty_cache(src_cache, cfg)
+    if has_gdn_layers and len(fork.layers) != n_layers:
         raise RuntimeError(f"Forked cache has {len(fork.layers)} layers, expected {n_layers}")
 
     for i, src in enumerate(src_cache.layers):
@@ -1079,38 +1396,108 @@ def _clone_cache_for_fork(
             fv = _fork_tensor_strict(src.values, q, f"layer[{i}].values")
             fork.update(fk, fv, i)
             dst = fork.layers[i]
-            if dst.keys.untyped_storage().data_ptr() == src.keys.untyped_storage().data_ptr():
+            if dst.keys.numel() > 0 and dst.keys.untyped_storage().data_ptr() == src.keys.untyped_storage().data_ptr():
                 raise RuntimeError(f"Full-attn keys storage aliased at layer {i}")
-            if dst.values.untyped_storage().data_ptr() == src.values.untyped_storage().data_ptr():
+            if dst.values.numel() > 0 and dst.values.untyped_storage().data_ptr() == src.values.untyped_storage().data_ptr():
                 raise RuntimeError(f"Full-attn values storage aliased at layer {i}")
         else:
-            for attr in ("conv_states", "recurrent_states", "has_previous_state", "record_past", "conv_kernel_size"):
+            for attr in ("conv_states", "recurrent_states"):
                 if not hasattr(src, attr):
                     raise ValueError(f"GDN layer {i} missing required attribute {attr!r}")
-            if bool(src.record_past):
+            if bool(getattr(src, "record_past", False)):
                 raise ValueError(f"GDN layer {i} invalid record_past=True")
             dst = fork.layers[i]
-            keys = sorted(src.conv_states.keys())
-            if not keys or set(src.recurrent_states.keys()) != set(keys):
-                raise ValueError(f"GDN layer {i} mismatched conv/recurrent state slots")
-            for s_idx in keys:
-                if not bool(src.has_previous_state[s_idx]):
-                    raise ValueError(f"GDN layer {i} slot {s_idx} has_previous_state=False")
-                fc = _fork_tensor_strict(src.conv_states[s_idx], q, f"layer[{i}].conv[{s_idx}]")
-                fr = _fork_tensor_strict(src.recurrent_states[s_idx], q, f"layer[{i}].recurrent[{s_idx}]")
-                dst.update_conv_state(fc, state_idx=s_idx, conv_kernel_size=src.conv_kernel_size[s_idx])
-                dst.update_recurrent_state(fr, state_idx=s_idx)
-                if dst.conv_states[s_idx].untyped_storage().data_ptr() == src.conv_states[s_idx].untyped_storage().data_ptr():
-                    raise RuntimeError(f"GDN conv state storage aliased at layer {i} slot {s_idx}")
-                if dst.recurrent_states[s_idx].untyped_storage().data_ptr() == src.recurrent_states[s_idx].untyped_storage().data_ptr():
-                    raise RuntimeError(f"GDN recurrent state storage aliased at layer {i} slot {s_idx}")
+            src_conv = src.conv_states
+            src_rec = src.recurrent_states
+
+            if isinstance(src_conv, dict) and isinstance(src_rec, dict):
+                keys = sorted(src_conv.keys())
+                if not keys or set(src_rec.keys()) != set(keys):
+                    raise ValueError(f"GDN layer {i} mismatched dict conv/recurrent state slots")
+                for s_idx in keys:
+                    _check_gdn_has_previous_state(src, s_idx, i)
+                    fc = _fork_tensor_strict(src_conv[s_idx], q, f"layer[{i}].conv[{s_idx}]")
+                    fr = _fork_tensor_strict(src_rec[s_idx], q, f"layer[{i}].recurrent[{s_idx}]")
+                    ck_sz = _resolve_gdn_conv_kernel_size(src, s_idx, fc)
+                    if hasattr(dst, "update_conv_state") and hasattr(dst, "update_recurrent_state"):
+                        dst.update_conv_state(fc, state_idx=s_idx, conv_kernel_size=ck_sz)
+                        dst.update_recurrent_state(fr, state_idx=s_idx)
+                    else:
+                        dst.conv_states[s_idx] = fc
+                        dst.recurrent_states[s_idx] = fr
+                        if isinstance(getattr(dst, "has_previous_state", None), dict):
+                            dst.has_previous_state[s_idx] = True
+                        if isinstance(getattr(dst, "conv_kernel_size", None), dict):
+                            dst.conv_kernel_size[s_idx] = ck_sz
+                    if dst.conv_states[s_idx].untyped_storage().data_ptr() == src_conv[s_idx].untyped_storage().data_ptr():
+                        raise RuntimeError(f"GDN conv state storage aliased at layer {i} slot {s_idx}")
+                    if dst.recurrent_states[s_idx].untyped_storage().data_ptr() == src_rec[s_idx].untyped_storage().data_ptr():
+                        raise RuntimeError(f"GDN recurrent state storage aliased at layer {i} slot {s_idx}")
+            elif isinstance(src_conv, (list, tuple)) and isinstance(src_rec, (list, tuple)):
+                if not src_conv or len(src_conv) != len(src_rec):
+                    raise ValueError(f"GDN layer {i} mismatched list conv/recurrent state slots")
+                forked_convs: list[torch.Tensor | None] = []
+                forked_recs: list[torch.Tensor | None] = []
+                for s_idx, (c_t, r_t) in enumerate(zip(src_conv, src_rec)):
+                    if c_t is None and r_t is None:
+                        forked_convs.append(None)
+                        forked_recs.append(None)
+                        continue
+                    if not (torch.is_tensor(c_t) and torch.is_tensor(r_t)):
+                        raise ValueError(f"GDN layer {i} list slot {s_idx} must contain tensors")
+                    _check_gdn_has_previous_state(src, s_idx, i)
+                    fc = _fork_tensor_strict(c_t, q, f"layer[{i}].conv[{s_idx}]")
+                    fr = _fork_tensor_strict(r_t, q, f"layer[{i}].recurrent[{s_idx}]")
+                    forked_convs.append(fc)
+                    forked_recs.append(fr)
+                dst.conv_states = list(forked_convs)
+                dst.recurrent_states = list(forked_recs)
+                if hasattr(src, "has_previous_state"):
+                    hps = src.has_previous_state
+                    dst.has_previous_state = list(hps) if isinstance(hps, (list, tuple)) else hps
+                if hasattr(src, "conv_kernel_size"):
+                    cks = src.conv_kernel_size
+                    dst.conv_kernel_size = list(cks) if isinstance(cks, (list, tuple)) else cks
+                for s_idx, (c_src, r_src) in enumerate(zip(src_conv, src_rec)):
+                    if torch.is_tensor(c_src) and torch.is_tensor(dst.conv_states[s_idx]):
+                        if dst.conv_states[s_idx].untyped_storage().data_ptr() == c_src.untyped_storage().data_ptr():
+                            raise RuntimeError(f"GDN conv state storage aliased at layer {i} slot {s_idx}")
+                    if torch.is_tensor(r_src) and torch.is_tensor(dst.recurrent_states[s_idx]):
+                        if dst.recurrent_states[s_idx].untyped_storage().data_ptr() == r_src.untyped_storage().data_ptr():
+                            raise RuntimeError(f"GDN recurrent state storage aliased at layer {i} slot {s_idx}")
+            elif torch.is_tensor(src_conv) and torch.is_tensor(src_rec):
+                _check_gdn_has_previous_state(src, None, i)
+                fc = _fork_tensor_strict(src_conv, q, f"layer[{i}].conv")
+                fr = _fork_tensor_strict(src_rec, q, f"layer[{i}].recurrent")
+                dst.conv_states = fc
+                dst.recurrent_states = fr
+                if hasattr(src, "has_previous_state"):
+                    dst.has_previous_state = bool(src.has_previous_state)
+                if hasattr(src, "conv_kernel_size"):
+                    dst.conv_kernel_size = src.conv_kernel_size
+                if dst.conv_states.untyped_storage().data_ptr() == src_conv.untyped_storage().data_ptr():
+                    raise RuntimeError(f"GDN conv state storage aliased at layer {i}")
+                if dst.recurrent_states.untyped_storage().data_ptr() == src_rec.untyped_storage().data_ptr():
+                    raise RuntimeError(f"GDN recurrent state storage aliased at layer {i}")
+            else:
+                raise TypeError(
+                    f"Unsupported GDN conv/recurrent state container types at layer {i}: "
+                    f"{type(src_conv).__name__}, {type(src_rec).__name__}"
+                )
+
+            # F5(d): cumulative_length_linear is optional (absent in transformers 5.24.1)
             if hasattr(src, "cumulative_length_linear") and hasattr(dst, "cumulative_length_linear"):
                 src_cl = src.cumulative_length_linear
                 dst_cl = dst.cumulative_length_linear
                 if torch.is_tensor(src_cl) and torch.is_tensor(dst_cl):
                     dst_cl.copy_(src_cl.detach().to(device=dst_cl.device, dtype=dst_cl.dtype))
+                elif torch.is_tensor(src_cl):
+                    dst.cumulative_length_linear = src_cl.detach().clone()
                 else:
                     dst.cumulative_length_linear = src_cl
+
+    if len(fork.layers) != n_layers:
+        raise RuntimeError(f"Forked cache has {len(fork.layers)} layers, expected {n_layers}")
 
     if hasattr(src_cache, "get_seq_length") and hasattr(fork, "get_seq_length"):
         if int(fork.get_seq_length()) != int(src_cache.get_seq_length()):
@@ -1118,6 +1505,22 @@ def _clone_cache_for_fork(
                 f"Fork seq_length {fork.get_seq_length()} != parent {src_cache.get_seq_length()}"
             )
     return fork
+
+
+def _clone_cache_for_fork(
+    src_cache: Any,
+    *,
+    batch_size: int,
+    text_config: Any | None = None,
+    full_attn_layers: frozenset[int] | None = None,
+) -> Any:
+    """Backward-compatible internal alias for `fork_immutable_prefix_cache`."""
+    return fork_immutable_prefix_cache(
+        src_cache,
+        batch_size=batch_size,
+        text_config=text_config,
+        full_attn_layers=full_attn_layers,
+    )
 
 
 class ImmutablePrefixKVCache:
@@ -1129,7 +1532,7 @@ class ImmutablePrefixKVCache:
         *,
         prefix_seq_len: int,
         text_config: Any | None = None,
-        full_attn_layers: frozenset[int] = S20_FULL_ATTN_LAYERS,
+        full_attn_layers: frozenset[int] | None = None,
         mamba_ssm_dtype: str = "float32",
         digest_key0: int = 0x51A7F00DCAFE1234,
         digest_key1: int = 0xA9B3C7D5E1F20468,
@@ -1138,7 +1541,7 @@ class ImmutablePrefixKVCache:
         expected_gdn_page_mib: float = S22_L4_GDN_PAGE_MIB,
     ) -> None:
         self._text_config = text_config
-        self._full_attn_layers = frozenset(full_attn_layers)
+        self._full_attn_layers = frozenset(full_attn_layers) if full_attn_layers is not None else None
         self.prefix_seq_len = int(prefix_seq_len)
         self.gate_latched = bool(gate_latched)
         self.mamba_ssm_dtype = str(mamba_ssm_dtype)
@@ -1184,13 +1587,19 @@ class ImmutablePrefixKVCache:
         return dict(self._meta_snapshot)
 
     def memory_budget_report(self, *, num_lru_pages: int = 32, max_fork_batch: int = 4) -> dict[str, Any]:
-        """Account explicitly for `49.50 MiB/page` FP32 GDN state in L4 LRU & fork budgets."""
+        """Account explicitly for `49.50 + L / 32.0 MiB/page` FP32 GDN + KV state in L4 LRU & fork budgets."""
+        est_4b = estimate_hybrid_page_memory_mib(
+            mamba_ssm_dtype=self.mamba_ssm_dtype,
+            seq_len=self.prefix_seq_len,
+        )
         page_mib = max(self.actual_cache_mib, self.expected_gdn_page_mib)
         return {
             "mamba_ssm_dtype": self.mamba_ssm_dtype,
+            "prefix_seq_len": int(self.prefix_seq_len),
             "actual_cache_mib": self.actual_cache_mib,
             "expected_gdn_page_mib": self.expected_gdn_page_mib,
             "expected_gdn_page_bytes": self.expected_gdn_page_bytes,
+            "estimated_qwen35_4b_page_mib": float(est_4b["total_page_mib"]),
             "accounting_page_mib": page_mib,
             "lru_pages": int(num_lru_pages),
             "lru_total_mib": page_mib * float(num_lru_pages),
@@ -1551,17 +1960,22 @@ def fast_grad_norm_and_fused_adamw(
 
 __all__ = [
     "ActiveOnlyQProjLoRA",
+    "ActiveOnlyQProjLoRALinear",
     "BackendTuple",
     "FP32FusedSwiGLULoRA",
     "ImmutablePrefixKVCache",
+    "QGateMode",
     "RSLaRAS20LoRALinear",
     "RightPaddedBatch",
+    "VALID_Q_GATE_MODES",
     "assert_backend_tuple_match",
     "build_right_padded_batch",
+    "compute_abi_sha256",
     "compute_rslora_scaling",
     "create_fused_adamw",
     "estimate_hybrid_page_memory_mib",
     "fast_grad_norm_and_fused_adamw",
+    "fork_immutable_prefix_cache",
     "fp32_fused_swiglu_delta",
     "frozen_weights_sha256",
     "inject_l4_lora",
@@ -1570,5 +1984,8 @@ __all__ = [
     "keyed_splitmix_digest_128_pair",
     "keyed_splitmix_digest_128_tensor",
     "lock_backend_tuple",
+    "q_gate_mode_to_flags",
+    "qwen35_4b_hybrid_page_mib",
+    "resolve_q_gate_mode",
     "validate_qproj_flags",
 ]
