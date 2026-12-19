@@ -1,0 +1,123 @@
+name: Stage 22 CFO Unwrap & Hardware Appendix Lean 4.36.0 Verification
+
+on:
+  push:
+    branches:
+      - research/stage10-obs-to-operator-v2
+      - "research/stage22*"
+      - "stage22/*"
+    paths:
+      - "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean"
+      - "research/stage22_phys_1b/formal/UNWRAP_THEOREM_INDEX.md"
+      - ".github/workflows/stage22-cfo-unwrap-lean.yml"
+  pull_request:
+    branches:
+      - research/stage10-obs-to-operator-v2
+      - main
+    paths:
+      - "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean"
+      - "research/stage22_phys_1b/formal/UNWRAP_THEOREM_INDEX.md"
+      - ".github/workflows/stage22-cfo-unwrap-lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-stage22-cfo-unwrap-lean:
+    name: Lean 4.36.0 (Stage22_CFO_Unwrap)
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Checkout pinned mathlib4 (fc4f59e5)
+        uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: mathlib
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compute module-specific Mathlib cache key
+        id: cache-key
+        shell: bash
+        run: |
+          set -euo pipefail
+          MODULES=$(python -B scripts/ci/stage12_math_lean_audit.py --repo-root "$GITHUB_WORKSPACE" --files "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean" --print-cache-modules)
+          MOD_HASH=$(printf '%s' "$MODULES" | sha256sum | cut -c1-16)
+          echo "modules=$MODULES" >> "$GITHUB_OUTPUT"
+          echo "key=stage22-cfo-unwrap-lean4.36.0-fc4f59e5-${{ runner.os }}-$MOD_HASH" >> "$GITHUB_OUTPUT"
+
+      - name: Restore elan and Mathlib olean cache
+        id: cache-restore
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/.elan
+            mathlib/.lake
+          key: ${{ steps.cache-key.outputs.key }}
+          restore-keys: |
+            stage22-cfo-unwrap-lean4.36.0-fc4f59e5-${{ runner.os }}-
+            stage22-cfo-lean4.36.0-fc4f59e5-${{ runner.os }}-
+            stage20-lean4.36.0-fc4f59e5-${{ runner.os }}-
+            stage19-em-lean4.36.0-fc4f59e5-${{ runner.os }}-
+            stage12-lean4.36.0-fc4f59e5-${{ runner.os }}-
+            stage10-lean4.36.0-fc4f59e5-${{ runner.os }}-
+
+      - name: Install elan and fetch pinned Mathlib olean cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          MODULES="${{ steps.cache-key.outputs.modules }}"
+          echo "Fetching Mathlib cache for Stage22_CFO_Unwrap: $MODULES"
+          pushd mathlib > /dev/null
+          if [ -n "$MODULES" ]; then
+            lake exe cache get $MODULES
+          fi
+          elan default "$(tr -d '\r\n' < lean-toolchain)"
+          lean --version
+          popd > /dev/null
+
+      - name: Save elan and Mathlib olean cache
+        if: steps.cache-restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.elan
+            mathlib/.lake
+          key: ${{ steps.cache-key.outputs.key }}
+
+      - name: Verify Stage22_CFO_Unwrap Lean 4.36.0 proofs (-DwarningAsError=true & strict 3-axiom whitelist)
+        shell: bash
+        run: |
+          set -euo pipefail
+          SUMMARY_ARGS=()
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            SUMMARY_ARGS=(--summary-md "$GITHUB_STEP_SUMMARY")
+          fi
+          python -B -u scripts/ci/stage12_math_lean_audit.py \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --mathlib-dir "$GITHUB_WORKSPACE/mathlib" \
+            --files "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean" \
+            --out "$RUNNER_TEMP/stage22_cfo_unwrap_cert.json" \
+            "${SUMMARY_ARGS[@]}"
+
+      - name: Upload Stage22_CFO_Unwrap verification certificate
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage22-cfo-unwrap-lean-cert
+          path: ${{ runner.temp }}/stage22_cfo_unwrap_cert.json
+          if-no-files-found: ignore
