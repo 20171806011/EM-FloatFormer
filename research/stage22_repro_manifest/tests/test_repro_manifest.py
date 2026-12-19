@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
@@ -25,8 +27,12 @@ from research.stage22_repro_manifest import (
     PENDING_STATUSES,
 )
 from research.stage22_repro_manifest.build_repro_manifest import (
+    _has_bare_cr,
+    _is_windows_crlf_checkout,
     _iter_package_files,
+    _matches_expected_lf,
     _reject_json_constant,
+    _to_lf_bytes,
     build_evidence_v2_records,
     collect_manifest_data,
     find_hygiene_violations,
@@ -37,6 +43,7 @@ from research.stage22_repro_manifest.build_repro_manifest import (
     sha256_lf_file,
     verify_blind64_locks,
     verify_own_sha256sums,
+    write_sha256sums_for_package,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -92,9 +99,12 @@ class TestReproManifest(unittest.TestCase):
             self.assertEqual(rec["status"], "PENDING_WAVE_B")
             self.assertIsNone(rec["value"])
 
-        # Ensure formal verified public declaration count stays locked at 177.
+        # Ensure formal verified public declaration count matches certified ledger state (177 frozen or 193 cert-verified).
         formal_lock = next(r for r in rows if r["record_id"] == "V2_LOCK_FORMAL_COUNT_177")
-        self.assertEqual(formal_lock["value"], BASELINE_VERIFIED_LEAN_PUBLIC_COUNT)
+        if formal_lock.get("ci_gate_status") == "UPGRADED_WITH_CLOUD_CI_RECEIPT":
+            self.assertEqual(formal_lock["value"], 193)
+        else:
+            self.assertEqual(formal_lock["value"], BASELINE_VERIFIED_LEAN_PUBLIC_COUNT)
 
     def test_finite_jsonl_and_schema_validity(self) -> None:
         rows = load_strict_jsonl(self.jsonl_path)
@@ -197,17 +207,21 @@ class TestReproManifest(unittest.TestCase):
         for rel in rel_files:
             fpath = PKG_DIR / rel
             raw = fpath.read_bytes()
-            self.assertNotIn(b"\r", raw, f"CR byte found in {rel}")
             self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"UTF-8 BOM found in {rel}")
-            text = raw.decode("utf-8")
+            self.assertFalse(_has_bare_cr(raw), f"Bare CR byte found in {rel}")
+            if not _is_windows_crlf_checkout(fpath):
+                self.assertNotIn(b"\r", raw, f"CR byte found in {rel}")
+            text = _to_lf_bytes(raw).decode("utf-8")
             violations = find_hygiene_violations(text, check_username=True)
             self.assertEqual(violations, [], f"Hygiene leak {violations} in {rel}")
 
     def test_deterministic_rebuild_and_cli_check(self) -> None:
         expected_jsonl = render_evidence_jsonl(self.records).encode("utf-8")
         expected_md = render_reproducibility_checklist(self.data, self.records).encode("utf-8")
-        self.assertEqual(self.jsonl_path.read_bytes(), expected_jsonl)
-        self.assertEqual(self.md_path.read_bytes(), expected_md)
+        ok_j, why_j = _matches_expected_lf(self.jsonl_path, expected_jsonl)
+        self.assertTrue(ok_j, f"evidence_v2_draft.jsonl mismatch: {why_j}")
+        ok_m, why_m = _matches_expected_lf(self.md_path, expected_md)
+        self.assertTrue(ok_m, f"REPRODUCIBILITY_CHECKLIST.md mismatch: {why_m}")
 
         rc = main(["--check"])
         self.assertEqual(rc, 0)
@@ -220,6 +234,51 @@ class TestReproManifest(unittest.TestCase):
             check=False,
         )
         self.assertEqual(proc.returncode, 0, f"CLI --check failed: {proc.stderr}")
+
+        # Newly written outputs must ALWAYS be strictly pure LF with exact raw SHA-256 even on Windows.
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "fresh_out"
+            rc_build = main(["--out-dir", str(out_dir), "--write-sha256sums"])
+            self.assertEqual(rc_build, 0)
+            for fname in ("evidence_v2_draft.jsonl", "REPRODUCIBILITY_CHECKLIST.md", "SHA256SUMS"):
+                raw = (out_dir / fname).read_bytes()
+                self.assertNotIn(b"\r", raw, f"Newly written {fname} must be pure LF")
+                self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM found in {fname}")
+            self.assertEqual(verify_own_sha256sums(out_dir, allow_crlf_checkout=False), [])
+
+    def test_crlf_checkout_verification_strict_guards(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            pkg = Path(tmp) / "pkg"
+            pkg.mkdir()
+            lf_body = b"alpha\nbeta\n"
+            crlf_body = b"alpha\r\nbeta\r\n"
+            digest = hashlib.sha256(lf_body).hexdigest()
+            (pkg / "a.txt").write_bytes(crlf_body)
+            (pkg / "SHA256SUMS").write_bytes(f"{digest}  a.txt\r\n".encode("utf-8"))
+
+            # Strict mode rejects CRLF bytes unconditionally.
+            strict_errs = verify_own_sha256sums(pkg, allow_crlf_checkout=False)
+            self.assertTrue(any("pure LF" in e for e in strict_errs), msg=strict_errs)
+
+            # Windows .gitattributes CRLF-checkout mode accepts exact LF-normalized SHA-256...
+            self.assertEqual(verify_own_sha256sums(pkg, allow_crlf_checkout=True), [])
+
+            # ...but still rejects content mismatch, bare CR, BOM, and non-POSIX sorting.
+            (pkg / "a.txt").write_bytes(b"alpha\r\ngamma\r\n")
+            self.assertTrue(any("SHA-256 mismatch" in e for e in verify_own_sha256sums(pkg, allow_crlf_checkout=True)))
+            (pkg / "a.txt").write_bytes(b"alpha\rbeta\n")
+            self.assertTrue(any("bare CR" in e for e in verify_own_sha256sums(pkg, allow_crlf_checkout=True)))
+            (pkg / "a.txt").write_bytes(b"\xef\xbb\xbf" + crlf_body)
+            self.assertTrue(any("BOM" in e for e in verify_own_sha256sums(pkg, allow_crlf_checkout=True)))
+            with self.assertRaises(ValueError):
+                write_sha256sums_for_package(pkg)
+
+            # Non-POSIX ordering rejected even in CRLF-checkout mode.
+            (pkg / "a.txt").write_bytes(lf_body)
+            (pkg / "Z.txt").write_bytes(lf_body)
+            d_hex = hashlib.sha256(lf_body).hexdigest()
+            (pkg / "SHA256SUMS").write_bytes(f"{d_hex}  a.txt\n{d_hex}  Z.txt\n".encode("utf-8"))
+            self.assertTrue(any("POSIX-sorted" in e for e in verify_own_sha256sums(pkg, allow_crlf_checkout=True)))
 
     def test_hygiene_detector_catches_synthetic_violations(self) -> None:
         fake_drive = "C" + chr(58) + chr(92) + "some" + chr(92) + "path"

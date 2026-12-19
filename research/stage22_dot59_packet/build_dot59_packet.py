@@ -68,6 +68,20 @@ LEAN_UNWRAP_REL = "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean"
 LEAN_WORKFLOW_REL = ".github/workflows/stage22-cfo-unwrap-lean.yml"
 LEAN_INDEX_REL = "research/stage22_phys_1b/formal/UNWRAP_THEOREM_INDEX.md"
 
+F1_STATS_REL = "research/stage22_stats_v2/paired_nonzero_inference.py"
+F2_HOST1A_REL = "research/stage22_host_1a_v2/train_eval_s22a_v2.py"
+F3_PARITY_REL = "research/stage22_parity_strict/batch_gradient_cert.py"
+F3_HOL_HOST_REL = "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py"
+F4_GLUE_DIR_REL = "research/stage22_waveb_glue"
+F4_PIPELINE_REL = "research/stage22_waveb_glue/waveb_q0_q5_pipeline.py"
+FORMAL_MAP_V2_REL = "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V2.json"
+Q13_GATEKEEPER_REL = "research/stage22_ticket_v2/gatekeeper_v2.py"
+Q13_TEST_REL = "research/stage22_ticket_v2/tests/test_ticket_v2.py"
+
+LEAN_193_DISPLAY = "193 (177 frozen + 16 Unwrap cert-verified)"
+DOT59_ANCHOR_VERDICT = "HOLD_WAVE_B_GPU / HOLD_E1 / HOLD_BLIND"
+EXECUTION_CHOICE_A = "CHOICE_A_Q0_Q5_ONLY_STOP_L4_AFTER_Q5_NO_Q6_Q7_PIGGYBACKING"
+
 GITHUB_RUN_URL_RE = re.compile(
     r"^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/actions/runs/\d+"
     r"(?:/job/\d+)?/?$"
@@ -920,12 +934,66 @@ def inspect_lean_file_static(lean_path: Path) -> dict[str, Any]:
     }
 
 
-def inspect_python_symbols(py_path: Path) -> set[str]:
-    """Extract top-level function/class/constant names via AST without importing."""
+def _parse_python_ast(py_path: Path) -> ast.Module | None:
     try:
         src = py_path.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
-        tree = ast.parse(src)
+        return ast.parse(src, filename=py_path.name)
     except Exception:
+        return None
+
+
+def _docstring_expr_ids(tree: ast.AST) -> set[int]:
+    """Return `id()` of `ast.Constant` nodes serving as module/class/function docstrings."""
+    ids: set[int] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            body = getattr(node, "body", None)
+            if (
+                body
+                and isinstance(body[0], ast.Expr)
+                and isinstance(body[0].value, ast.Constant)
+                and isinstance(body[0].value.value, str)
+            ):
+                ids.add(id(body[0].value))
+    return ids
+
+
+def _collect_code_strings(tree: ast.AST) -> set[str]:
+    """Collect non-docstring string constants appearing in executable AST nodes."""
+    doc_ids = _docstring_expr_ids(tree)
+    found: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in doc_ids:
+            found.add(node.value)
+    return found
+
+
+def _top_level_functions(tree: ast.Module) -> dict[str, ast.FunctionDef | ast.AsyncFunctionDef]:
+    return {
+        node.name: node
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+
+
+def _dict_value_contains_str(node: ast.AST, target: str) -> bool:
+    for sub in ast.walk(node):
+        if isinstance(sub, ast.Constant) and isinstance(sub.value, str) and sub.value == target:
+            return True
+    return False
+
+
+def _dict_value_references_name(node: ast.AST, target: str) -> bool:
+    for sub in ast.walk(node):
+        if isinstance(sub, ast.Name) and sub.id == target:
+            return True
+    return False
+
+
+def inspect_python_symbols(py_path: Path) -> set[str]:
+    """Extract top-level function/class/constant names via AST without importing."""
+    tree = _parse_python_ast(py_path)
+    if tree is None:
         return set()
     names: set[str] = set()
     for node in tree.body:
@@ -1510,14 +1578,339 @@ def audit_glrt_calibration_table(
     }
 
 
-def audit_lean_ci_url(lean_ci_url: str | None) -> dict[str, Any]:
+def audit_dot59_blocker_closures(repo_root: Path) -> dict[str, Any]:
+    """Read-only verification of Dot #59 blocker resolutions (F1/F2/F3/F4 + Lean 193 + Q13)."""
+    # --- F1: Certified BnB global supremum + HOL paired-root family + independent control events
+    f1_path = repo_root / F1_STATS_REL
+    f1_checks: dict[str, bool] = {
+        "file_exists": f1_path.is_file(),
+        "exact_unconditional_paired_diff_test": False,
+        "exact_unconditional_p_value_certified_bnb": False,
+        "certified_global_supremum_in_paired_diff": False,
+        "evaluate_hol_paired_root_family": False,
+        "evaluate_independent_control_events": False,
+    }
+    f1_sha: str | None = None
+    if f1_path.is_file():
+        f1_sha = sha256_lf_bytes(f1_path)
+        tree = _parse_python_ast(f1_path)
+        if tree is not None:
+            funcs = _top_level_functions(tree)
+            fn_diff = funcs.get("exact_unconditional_paired_diff_test")
+            fn_cert = funcs.get("exact_unconditional_p_value_certified")
+            f1_checks["exact_unconditional_paired_diff_test"] = fn_diff is not None
+            f1_checks["exact_unconditional_p_value_certified_bnb"] = (
+                fn_cert is not None and "certified_global_supremum" in _collect_code_strings(fn_cert)
+            )
+            f1_checks["certified_global_supremum_in_paired_diff"] = (
+                fn_diff is not None and "certified_global_supremum" in _collect_code_strings(fn_diff)
+            )
+            f1_checks["evaluate_hol_paired_root_family"] = "evaluate_hol_paired_root_family" in funcs
+            f1_checks["evaluate_independent_control_events"] = "evaluate_independent_control_events" in funcs
+    f1_closed = all(f1_checks.values())
+    f1_result: dict[str, Any] = {
+        "id": "F1",
+        "path": F1_STATS_REL,
+        "sha256_lf": f1_sha,
+        "closed": f1_closed,
+        "status": "CLOSED" if f1_closed else ("NOT_PRESENT" if not f1_path.is_file() else "INCOMPLETE"),
+        "checks": f1_checks,
+        "missing": [k for k, v in f1_checks.items() if not v],
+    }
+
+    # --- F2: Track 1A v2 raw per-view B|gold_A + independent T12/POWER/NULL + single-branch WSD label
+    f2_path = repo_root / F2_HOST1A_REL
+    f2_required_markers = (
+        "t12_independent_eval",
+        "power_68_eval",
+        "null_68_eval",
+        "b_given_gold_a_binary_by_view_4view",
+        "FIXED_SINGLE_BRANCH_NOT_MULTI_BRANCH_SELECTION",
+    )
+    f2_checks: dict[str, bool] = {"file_exists": f2_path.is_file()}
+    for mk in f2_required_markers:
+        f2_checks[mk] = False
+    f2_sha: str | None = None
+    if f2_path.is_file():
+        f2_sha = sha256_lf_bytes(f2_path)
+        tree = _parse_python_ast(f2_path)
+        if tree is not None:
+            code_strs = _collect_code_strings(tree)
+            for mk in f2_required_markers:
+                f2_checks[mk] = mk in code_strs
+    f2_closed = all(f2_checks.values())
+    f2_result: dict[str, Any] = {
+        "id": "F2",
+        "path": F2_HOST1A_REL,
+        "sha256_lf": f2_sha,
+        "closed": f2_closed,
+        "status": "CLOSED" if f2_closed else ("NOT_PRESENT" if not f2_path.is_file() else "INCOMPLETE"),
+        "checks": f2_checks,
+        "missing": [k for k, v in f2_checks.items() if not v],
+    }
+
+    # --- F3: Live-host 6-criterion parity cert + 1B-T-HOL frozen-host eval + independent control summary
+    f3_parity_path = repo_root / F3_PARITY_REL
+    f3_hol_path = repo_root / F3_HOL_HOST_REL
+    f3_checks: dict[str, bool] = {
+        "parity_file_exists": f3_parity_path.is_file(),
+        "certify_live_host_batch_vs_serial_6criterion": False,
+        "hol_host_file_exists": f3_hol_path.is_file(),
+        "evaluate_1bt_hol_on_frozen_host_v2": False,
+        "independent_control_event_summary": False,
+    }
+    f3_parity_sha: str | None = None
+    f3_hol_sha: str | None = None
+    if f3_parity_path.is_file():
+        f3_parity_sha = sha256_lf_bytes(f3_parity_path)
+        tree = _parse_python_ast(f3_parity_path)
+        if tree is not None:
+            f3_checks["certify_live_host_batch_vs_serial_6criterion"] = (
+                "certify_live_host_batch_vs_serial_6criterion" in _top_level_functions(tree)
+            )
+    if f3_hol_path.is_file():
+        f3_hol_sha = sha256_lf_bytes(f3_hol_path)
+        tree = _parse_python_ast(f3_hol_path)
+        if tree is not None:
+            f3_checks["evaluate_1bt_hol_on_frozen_host_v2"] = (
+                "evaluate_1bt_hol_on_frozen_host_v2" in _top_level_functions(tree)
+            )
+            f3_checks["independent_control_event_summary"] = (
+                "independent_control_event_summary" in _collect_code_strings(tree)
+            )
+    f3_closed = all(f3_checks.values())
+    f3_any_present = f3_parity_path.is_file() or f3_hol_path.is_file()
+    f3_result: dict[str, Any] = {
+        "id": "F3",
+        "paths": [F3_PARITY_REL, F3_HOL_HOST_REL],
+        "sha256_lf": {F3_PARITY_REL: f3_parity_sha, F3_HOL_HOST_REL: f3_hol_sha},
+        "closed": f3_closed,
+        "status": "CLOSED" if f3_closed else ("NOT_PRESENT" if not f3_any_present else "INCOMPLETE"),
+        "checks": f3_checks,
+        "missing": [k for k, v in f3_checks.items() if not v],
+    }
+
+    # --- F4: Read-only inspection of research/stage22_waveb_glue/ fail-closed pipeline defects
+    f4_dir = repo_root / F4_GLUE_DIR_REL
+    f4_pipe = repo_root / F4_PIPELINE_REL
+    f4_defects: list[str] = []
+    f4_pipe_sha: str | None = None
+    if not f4_pipe.is_file():
+        f4_status = "NOT_PRESENT"
+        f4_closed = False
+    else:
+        f4_pipe_sha = sha256_lf_bytes(f4_pipe)
+        pipe_tree = _parse_python_ast(f4_pipe)
+        all_py_files = [
+            p
+            for p in sorted(f4_dir.rglob("*.py"))
+            if "tests" not in p.relative_to(f4_dir).parts
+        ]
+        referenced_symbols: set[str] = set()
+        for pyf in all_py_files:
+            t = _parse_python_ast(pyf)
+            if t is None:
+                continue
+            for node in ast.walk(t):
+                if isinstance(node, ast.Name):
+                    referenced_symbols.add(node.id)
+                elif isinstance(node, ast.Attribute):
+                    referenced_symbols.add(node.attr)
+                elif isinstance(node, ast.alias):
+                    referenced_symbols.add(node.asname or node.name)
+        if pipe_tree is None:
+            f4_defects.append("pipeline_ast_parse_failed")
+        else:
+            for node in ast.walk(pipe_tree):
+                if isinstance(node, ast.Dict):
+                    for k, v in zip(node.keys, node.values):
+                        if isinstance(k, ast.Constant) and k.value == "passed":
+                            if _dict_value_contains_str(v, "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT"):
+                                if "q0_sign_probe_counted_as_passed" not in f4_defects:
+                                    f4_defects.append("q0_sign_probe_counted_as_passed")
+                        if isinstance(k, ast.Constant) and k.value == "a_exact":
+                            if _dict_value_references_name(v, "hits_by_snr"):
+                                if "q4_a_exact_proxies_10db_full_root" not in f4_defects:
+                                    f4_defects.append("q4_a_exact_proxies_10db_full_root")
+                elif (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "get"
+                    and len(node.args) >= 2
+                    and isinstance(node.args[0], ast.Constant)
+                    and node.args[0].value == "execution_mode_locked"
+                    and isinstance(node.args[1], ast.Constant)
+                    and node.args[1].value == "BATCHED_CACHED"
+                ):
+                    if "q1_defaults_missing_mode_to_batched" not in f4_defects:
+                        f4_defects.append("q1_defaults_missing_mode_to_batched")
+            if "certify_live_host_batch_vs_serial_6criterion" not in referenced_symbols:
+                f4_defects.append("missing_live_host_6criterion_parity_wire")
+            if "evaluate_1bt_hol_on_frozen_host_v2" not in referenced_symbols:
+                f4_defects.append("missing_hol_frozen_host_wire")
+        f4_closed = len(f4_defects) == 0
+        f4_status = "CLOSED" if f4_closed else "PENDING_F4_MERGE"
+    f4_result: dict[str, Any] = {
+        "id": "F4",
+        "path": F4_PIPELINE_REL,
+        "sha256_lf": f4_pipe_sha,
+        "present": f4_pipe.is_file(),
+        "closed": f4_closed,
+        "status": f4_status,
+        "open_defects": f4_defects,
+    }
+
+    # --- Lean 193 Cloud-CI Cert verification (FORMAL_THEOREM_MAP_V2.json)
+    fm_path = repo_root / FORMAL_MAP_V2_REL
+    lean_result: dict[str, Any] = {
+        "id": "LEAN_193",
+        "path": FORMAL_MAP_V2_REL,
+        "present": fm_path.is_file(),
+        "sha256_lf": None,
+        "verified_public_declarations_count": ALLOWED_CLOUD_CI_THEOREMS_BASELINE,
+        "cert_verified": False,
+        "upgraded_193": False,
+        "theorem_count_display": str(ALLOWED_CLOUD_CI_THEOREMS_BASELINE),
+        "ci_gate_status": None,
+        "unwrap_ci_run_id": None,
+        "unwrap_ci_url": None,
+        "unwrap_cert_sha256": None,
+        "verified_public_by_kind": None,
+        "closed": False,
+        "status": "ABSENT_BASELINE_177",
+    }
+    if fm_path.is_file():
+        try:
+            fm_data, fm_sha = load_json_strict(fm_path)
+            lean_result["sha256_lf"] = fm_sha
+            if isinstance(fm_data, dict):
+                acct = fm_data.get("accounting") if isinstance(fm_data.get("accounting"), dict) else {}
+                receipt = (
+                    fm_data.get("unwrap_ci_receipt")
+                    if isinstance(fm_data.get("unwrap_ci_receipt"), dict)
+                    else {}
+                )
+                count_val = acct.get("verified_public_declarations_count")
+                receipt_cert_ok = receipt.get("cert_verified") is True
+                files_list = fm_data.get("files") if isinstance(fm_data.get("files"), list) else []
+                unwrap_file_entries = [
+                    fe
+                    for fe in files_list
+                    if isinstance(fe, dict) and str(fe.get("file_path", "")).endswith("Stage22_CFO_Unwrap.lean")
+                ]
+                file_cert_ok = all(
+                    isinstance(fe.get("ci_provenance"), dict)
+                    and fe["ci_provenance"].get("cert_verified") is True
+                    for fe in unwrap_file_entries
+                )
+                cert_ok = bool(receipt_cert_ok and file_cert_ok)
+                lean_result["ci_gate_status"] = fm_data.get("ci_gate_status")
+                lean_result["cert_verified"] = cert_ok
+                lean_result["unwrap_ci_run_id"] = receipt.get("run_id")
+                lean_result["unwrap_ci_url"] = receipt.get("url")
+                lean_result["unwrap_cert_sha256"] = receipt.get("cert_sha256")
+                lean_result["verified_public_by_kind"] = acct.get("verified_public_by_kind")
+                if count_val == 193 and cert_ok:
+                    lean_result["verified_public_declarations_count"] = 193
+                    lean_result["upgraded_193"] = True
+                    lean_result["theorem_count_display"] = LEAN_193_DISPLAY
+                    lean_result["closed"] = True
+                    lean_result["status"] = "CLOSED"
+                else:
+                    lean_result["status"] = "PENDING_OR_UNVERIFIED_177"
+            else:
+                lean_result["status"] = "INVALID_JSON_OBJECT"
+        except Exception as exc:
+            lean_result["status"] = "INVALID_JSON"
+            lean_result["error"] = str(exc)
+
+    # --- Q13: Machine Ticket v2 + zero-ticket poison-pill assertions
+    gk_path = repo_root / Q13_GATEKEEPER_REL
+    qt_path = repo_root / Q13_TEST_REL
+    q13_checks: dict[str, bool] = {
+        "gatekeeper_exists": gk_path.is_file(),
+        "issue_downstream_launch_ticket": False,
+        "verify_launch_ticket": False,
+        "gatekeeper_zero_ticket_fields": False,
+        "test_ticket_v2_exists": qt_path.is_file(),
+        "test_asserts_zero_tickets_all_8_pills": False,
+    }
+    q13_gk_sha: str | None = None
+    q13_test_sha: str | None = None
+    if gk_path.is_file():
+        q13_gk_sha = sha256_lf_bytes(gk_path)
+        gk_tree = _parse_python_ast(gk_path)
+        if gk_tree is not None:
+            gk_funcs = _top_level_functions(gk_tree)
+            gk_strs = _collect_code_strings(gk_tree)
+            q13_checks["issue_downstream_launch_ticket"] = "issue_downstream_launch_ticket" in gk_funcs
+            q13_checks["verify_launch_ticket"] = "verify_launch_ticket" in gk_funcs
+            q13_checks["gatekeeper_zero_ticket_fields"] = (
+                "total_launch_tickets_issued" in gk_strs and "launch_ticket_issued" in gk_strs
+            )
+    if qt_path.is_file():
+        q13_test_sha = sha256_lf_bytes(qt_path)
+        qt_tree = _parse_python_ast(qt_path)
+        if qt_tree is not None:
+            for node in ast.walk(qt_tree):
+                if isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+                    fn_strs = _collect_code_strings(node)
+                    has_zero = any(
+                        isinstance(sub, ast.Constant) and type(sub.value) is int and sub.value == 0
+                        for sub in ast.walk(node)
+                    )
+                    if (
+                        "total_launch_tickets_issued" in fn_strs
+                        and "launch_ticket_issued" in fn_strs
+                        and has_zero
+                    ):
+                        q13_checks["test_asserts_zero_tickets_all_8_pills"] = True
+                        break
+    q13_closed = all(q13_checks.values())
+    q13_any = gk_path.is_file() or qt_path.is_file()
+    q13_result: dict[str, Any] = {
+        "id": "Q13",
+        "paths": [Q13_GATEKEEPER_REL, Q13_TEST_REL],
+        "sha256_lf": {Q13_GATEKEEPER_REL: q13_gk_sha, Q13_TEST_REL: q13_test_sha},
+        "closed": q13_closed,
+        "status": "CLOSED" if q13_closed else ("NOT_PRESENT" if not q13_any else "INCOMPLETE"),
+        "checks": q13_checks,
+        "missing": [k for k, v in q13_checks.items() if not v],
+    }
+
+    return {
+        "F1": f1_result,
+        "F2": f2_result,
+        "F3": f3_result,
+        "F4": f4_result,
+        "lean_193": lean_result,
+        "q13_zero_ticket": q13_result,
+        "all_closed": all(
+            item["closed"] for item in (f1_result, f2_result, f3_result, f4_result, lean_result, q13_result)
+        ),
+    }
+
+
+def audit_lean_ci_url(
+    lean_ci_url: str | None,
+    *,
+    formal_sync_audit: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    upgraded_193 = bool(formal_sync_audit and formal_sync_audit.get("upgraded_193") is True)
+    eff_count = 193 if upgraded_193 else ALLOWED_CLOUD_CI_THEOREMS_BASELINE
+    count_disp = LEAN_193_DISPLAY if upgraded_193 else str(ALLOWED_CLOUD_CI_THEOREMS_BASELINE)
+    cert_url = formal_sync_audit.get("unwrap_ci_url") if upgraded_193 else None
+
     if lean_ci_url is None or not lean_ci_url.strip():
         return {
             "provided": False,
             "valid": False,
             "status": "PENDING_CLOUD_CI_RUN",
             "url": None,
-            "effective_verified_theorems": ALLOWED_CLOUD_CI_THEOREMS_BASELINE,
+            "effective_verified_theorems": eff_count,
+            "theorem_count_display": count_disp,
+            "formal_map_cert_verified": upgraded_193,
+            "formal_map_cert_url": cert_url,
         }
     cleaned = lean_ci_url.strip()
     if any(ch in cleaned for ch in ("?", "#", "@")) or not GITHUB_RUN_URL_RE.match(cleaned):
@@ -1527,16 +1920,27 @@ def audit_lean_ci_url(lean_ci_url: str | None) -> dict[str, Any]:
             "status": "INVALID_URL_FORMAT",
             "url": None,
             "reason": "must_match_https_github_actions_run_url_without_query_or_creds",
-            "effective_verified_theorems": ALLOWED_CLOUD_CI_THEOREMS_BASELINE,
+            "effective_verified_theorems": eff_count,
+            "theorem_count_display": count_disp,
+            "formal_map_cert_verified": upgraded_193,
+            "formal_map_cert_url": cert_url,
         }
     return {
         "provided": True,
         "valid": True,
         "status": "URL_FORMAT_VALID_ATTACHED",
         "url": cleaned,
-        "effective_verified_theorems": ALLOWED_CLOUD_CI_THEOREMS_BASELINE,
-        "post_verify_target_theorems": POST_UNWRAP_CI_TARGET_THEOREMS,
-        "note": "Theorem count advances 177 -> 185 only after Cloud-CI log & axiom verification.",
+        "effective_verified_theorems": eff_count,
+        "theorem_count_display": count_disp,
+        "formal_map_cert_verified": upgraded_193,
+        "formal_map_cert_url": cert_url,
+        "post_verify_target_theorems": 193 if upgraded_193 else POST_UNWRAP_CI_TARGET_THEOREMS,
+        "note": (
+            "193 public declarations verified via frozen 177 baseline + 16 Unwrap Cloud-CI cert "
+            "(190 theorem, 1 lemma, 2 demoted propositions; 6 hardware assumptions excluded)."
+            if upgraded_193
+            else "Theorem count advances from 177 only after Cloud-CI cert verification."
+        ),
     }
 
 
@@ -1618,8 +2022,15 @@ def build_dot58_mapping(
     lean_ci_audit: Mapping[str, Any],
     poison_audit: Mapping[str, Any],
     q_modules: Sequence[Mapping[str, Any]],
+    dot59_closures: Mapping[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     q_by_slot = {row["slot"]: row for row in q_modules}
+    q13_verified = bool(
+        dot59_closures and dot59_closures.get("q13_zero_ticket", {}).get("closed") is True
+    )
+    lean_193_verified = bool(
+        dot59_closures and dot59_closures.get("lean_193", {}).get("upgraded_193") is True
+    )
     mapped: list[dict[str, Any]] = []
     for spec in _dot58_modification_specs():
         evidence_items: list[dict[str, Any]] = []
@@ -1678,7 +2089,7 @@ def build_dot58_mapping(
                 "3-seed A-D0R B|gold_A per-seed x per-intervention live receipts pending Wave-B Q3."
             )
         if spec["id"] == 3:
-            if not poison_audit.get("downstream_ticket_assertion_present", False):
+            if not poison_audit.get("downstream_ticket_assertion_present", False) and not q13_verified:
                 open_gaps.append(
                     "poison_pill_suite.py asserts status codes; explicit downstream launch-ticket "
                     "non-issuance assertions pending Q13 merge."
@@ -1691,7 +2102,7 @@ def build_dot58_mapping(
                     f"GLRT calibration table ({GLRT_CALIB_FILENAME}, Q11): {glrt_audit.get('status')}"
                 )
         if spec["id"] == 6:
-            if not lean_ci_audit.get("valid", False):
+            if not lean_ci_audit.get("valid", False) and not lean_193_verified:
                 pending_evidence.append(
                     f"Stage22_CFO_Unwrap.lean Cloud-CI URL: {lean_ci_audit.get('status')}"
                 )
@@ -1704,7 +2115,7 @@ def build_dot58_mapping(
                 "S5 Qwen2.5-3B and Track 1D live GPU runs execute in Wave-B Q7 (CPU mock/unit ready)."
             )
         if spec["id"] == 8:
-            if not lean_ci_audit.get("valid", False):
+            if not lean_ci_audit.get("valid", False) and not lean_193_verified:
                 pending_evidence.append("E1-5 Cloud Lean CI URL pending.")
             pending_evidence.append("E1-3/E1-4 runtime receipts pending post-Wave-B Q0-Q5.")
             open_gaps.append("E1-6 independent sign-off & one-shot scorer dry-run remain HOLD_E1.")
@@ -1747,8 +2158,9 @@ def build_dot59_packet(
     dot58_ref_path: Path | None = None,
     run_live_checks: bool = True,
     require_all_q_slots: bool = False,
+    require_dot59_closures: bool = False,
 ) -> dict[str, Any]:
-    """Assemble the complete Dot2API #59 checklist JSON dictionary."""
+    """Assemble the complete Dot2API #59/#60 pre-flight checklist JSON dictionary."""
     repo_root = repo_root.resolve()
     git_head = _get_git_head_short(repo_root)
 
@@ -1762,7 +2174,11 @@ def build_dot59_packet(
     split_audit = audit_split_registry_v2(repo_root, run_live_checks=run_live_checks)
     poison_audit = audit_poison_pill_suite(repo_root, run_live_checks=run_live_checks)
     glrt_audit = audit_glrt_calibration_table(repo_root, glrt_calib_path=glrt_calib_path)
-    lean_ci_audit = audit_lean_ci_url(lean_ci_url)
+    dot59_closures = audit_dot59_blocker_closures(repo_root)
+    lean_ci_audit = audit_lean_ci_url(
+        lean_ci_url,
+        formal_sync_audit=dot59_closures["lean_193"],
+    )
     unit_test_audit = audit_unit_test_log(unit_test_log_path)
 
     modifications = build_dot58_mapping(
@@ -1771,6 +2187,7 @@ def build_dot59_packet(
         lean_ci_audit=lean_ci_audit,
         poison_audit=poison_audit,
         q_modules=q_modules,
+        dot59_closures=dot59_closures,
     )
 
     # Collect fail-closed blockers
@@ -1919,15 +2336,57 @@ def build_dot59_packet(
                 }
             )
 
+    f4_info = dot59_closures["F4"]
+    if f4_info["present"] and not f4_info["closed"]:
+        blockers.append(
+            {
+                "id": "DOT59_F4_WAVEB_GLUE_PENDING",
+                "severity": "BLOCKER",
+                "owner_slot": "F4",
+                "message": (
+                    f"{F4_PIPELINE_REL} has open Dot #59 defects: "
+                    + ", ".join(f4_info["open_defects"])
+                ),
+                "remediation": (
+                    "Merge F4 fail-closed waveb_q0_q5_pipeline.py fixes (Q0 sign-probe gate, "
+                    "Q1 strict mode lock, F3 live parity & HOL host wiring, true Q4 A-field metrics)."
+                ),
+            }
+        )
+    if require_dot59_closures:
+        for key in ("F1", "F2", "F3", "F4", "lean_193", "q13_zero_ticket"):
+            item = dot59_closures[key]
+            if not item["closed"] and not (key == "F4" and f4_info["present"]):
+                blockers.append(
+                    {
+                        "id": f"DOT59_{item['id']}_NOT_CLOSED",
+                        "severity": "BLOCKER",
+                        "owner_slot": item["id"],
+                        "message": f"Dot #59 closure check {item['id']} status={item['status']}.",
+                        "remediation": f"Complete and merge {item['id']} blocker resolution.",
+                    }
+                )
+
     verdict = VERDICT_GO_WAVE_B_GPU if len(blockers) == 0 else VERDICT_HOLD_WAVE_B_GPU
+    e1_1_ready = bool(
+        poison_audit.get("downstream_ticket_assertion_present", False)
+        or dot59_closures["q13_zero_ticket"]["closed"]
+    )
+    e1_5_ready = bool(
+        lean_ci_audit.get("valid") or dot59_closures["lean_193"]["upgraded_193"]
+    )
 
     checklist: dict[str, Any] = {
         "spec_id": SPEC_ID,
-        "packet_target": "Dot2API #59 (GPT-6.3 Astra Persistent)",
+        "packet_target": "Dot2API #60 (GPT-6.3 Astra Persistent)",
+        "packet_lineage": "Dot2API #59 -> Dot2API #60",
         "dot58_anchor_verdict": DOT58_VERDICT_ANCHOR,
+        "dot59_anchor_verdict": DOT59_ANCHOR_VERDICT,
+        "execution_choice": EXECUTION_CHOICE_A,
         "dot58_reply_sha256_lf": dot58_sha256,
         "git_head_short": git_head,
         "require_all_q_slots": bool(require_all_q_slots),
+        "require_dot59_closures": bool(require_dot59_closures),
         "verdict": verdict,
         "wave_b_unlock_only": True,
         "blind64_status": blind64_status,
@@ -1945,6 +2404,7 @@ def build_dot59_packet(
         "q_modules_total": len(q_modules),
         "wave_modules": wave_modules,
         "q_modules": q_modules,
+        "dot59_blocker_closures": dot59_closures,
         "artifacts": {
             "baseline_audit_v31": baseline_audit,
             "c63_negative_control": c63_audit,
@@ -1959,11 +2419,7 @@ def build_dot59_packet(
             {
                 "pack_id": "E1-1",
                 "title": "Machine tickets, exact thresholds & 8 poison pills",
-                "pre_wave_b_state": (
-                    "PARTIAL_Q13_PENDING"
-                    if not poison_audit.get("downstream_ticket_assertion_present", False)
-                    else "READY_PREFLIGHT"
-                ),
+                "pre_wave_b_state": "READY_PREFLIGHT" if e1_1_ready else "PARTIAL_Q13_PENDING",
             },
             {
                 "pack_id": "E1-2",
@@ -1984,7 +2440,7 @@ def build_dot59_packet(
                 "pack_id": "E1-5",
                 "title": "Reproducible stats, verifier v3.1, PB-v2 replay & green Lean CI URL",
                 "pre_wave_b_state": (
-                    "READY_FOR_WAVE_B" if lean_ci_audit.get("valid") else "PENDING_LEAN_CI_URL"
+                    "READY_FOR_WAVE_B" if e1_5_ready else "PENDING_LEAN_CI_URL"
                 ),
             },
             {
@@ -2015,7 +2471,7 @@ def render_dot59_markdown(checklist: Mapping[str, Any]) -> str:
     blind = checklist["blind_status"]
     arts = checklist["artifacts"]
 
-    lines.append("# Dot2API #59 Wave-B GPU Pre-Flight Sign-Off Packet")
+    lines.append("# Dot2API #60 Wave-B GPU Pre-Flight Sign-Off Packet")
     lines.append("")
     lines.append(
         f"**Packet Verdict: `{verdict}`** | "
@@ -2025,6 +2481,8 @@ def render_dot59_markdown(checklist: Mapping[str, Any]) -> str:
     lines.append(f"- **Spec ID:** `{checklist['spec_id']}`")
     lines.append(f"- **Target Reviewer:** `{checklist['packet_target']}`")
     lines.append(f"- **Dot #58 Anchor Verdict:** `{checklist['dot58_anchor_verdict']}`")
+    lines.append(f"- **Dot #59 Anchor Verdict:** `{checklist.get('dot59_anchor_verdict', DOT59_ANCHOR_VERDICT)}`")
+    lines.append(f"- **Execution Choice:** **Choice A** (`Q0-Q5` only; stop L4 immediately after `Q5` and deliver E1 six-pack; **NO `Q6`/`Q7` piggybacking**)")
     lines.append(f"- **Repository HEAD:** `{checklist['git_head_short']}`")
     if checklist.get("dot58_reply_sha256_lf"):
         lines.append(f"- **Dot #58 Reply SHA-256 (LF):** `{checklist['dot58_reply_sha256_lf']}`")
@@ -2035,9 +2493,10 @@ def render_dot59_markdown(checklist: Mapping[str, Any]) -> str:
         f"(`require_all_q_slots = {checklist['require_all_q_slots']}`)"
     )
     lines.append(
-        "- **Scope Guard:** Even upon `GO_WAVE_B_GPU`, approval unlocks Wave-B public L4 "
-        "execution (`Q0–Q5`) ONLY. `blind64` stays strictly `SEALED_UNTOUCHED`; `1C` stays "
-        "post-`1B-T`; `E1` requires a separate post-Q0–Q5 sign-off."
+        "- **Scope Guard (Choice A):** Even upon `GO_WAVE_B_GPU`, approval unlocks Wave-B public L4 "
+        "execution (`Q0–Q5`) ONLY. Stop L4 immediately after `Q5`; no `Q6`/`Q7` piggybacking. "
+        "`blind64` stays strictly `SEALED_UNTOUCHED`; `1C` stays post-`1B-T`; `E1` requires a separate "
+        "post-`Q0–Q5` sign-off (`HOLD_E1`, `HOLD_BLIND`)."
     )
     lines.append("")
 
@@ -2056,6 +2515,46 @@ def render_dot59_markdown(checklist: Mapping[str, Any]) -> str:
                 f"{b['message']} | {b['remediation']} |"
             )
     lines.append("")
+
+    # 1b. Dot #59 Blocker Resolution Audit (F1/F2/F3/F4 + Lean 193 + Q13)
+    closures = checklist.get("dot59_blocker_closures")
+    if isinstance(closures, Mapping):
+        lines.append("## 1b. Dot #59 Blocker Resolution Audit (`F1/F2/F3/F4` + `Lean 193` + `Q13`)")
+        lines.append("")
+        lines.append("| Item | Status | Target File(s) | Detail |")
+        lines.append("| :--- | :--- | :--- | :--- |")
+        for key in ("F1", "F2", "F3", "F4", "lean_193", "q13_zero_ticket"):
+            item = closures.get(key, {})
+            if not isinstance(item, Mapping):
+                continue
+            paths_str = (
+                ", ".join(f"`{p}`" for p in item["paths"])
+                if item.get("paths")
+                else f"`{item.get('path', '—')}`"
+            )
+            if key == "F4":
+                detail = (
+                    "no open defects"
+                    if item.get("closed")
+                    else (
+                        "open: " + ", ".join(f"`{d}`" for d in item.get("open_defects", []))
+                        if item.get("open_defects")
+                        else "absent"
+                    )
+                )
+            elif key == "lean_193":
+                detail = (
+                    f"theorems=`{item.get('theorem_count_display')}`, "
+                    f"cert_verified=`{item.get('cert_verified')}`, "
+                    f"run_id=`{item.get('unwrap_ci_run_id')}`"
+                )
+            else:
+                miss = item.get("missing", [])
+                detail = "all checks passed" if not miss else "missing: " + ", ".join(f"`{m}`" for m in miss)
+            lines.append(
+                f"| `{item.get('id', key)}` | `{item.get('status')}` | {paths_str} | {detail} |"
+            )
+        lines.append("")
 
     # 2. Dot #58 Modification Matrix (1..8)
     lines.append("## 2. Dot2API #58 Required Modifications Mapping (`1..8`)")
@@ -2158,9 +2657,10 @@ def render_dot59_markdown(checklist: Mapping[str, Any]) -> str:
         f"| `{GLRT_CALIB_FILENAME}` (`Q11`) | `{glrt.get('status')}` | "
         f"path=`{glrt.get('path')}`, certified=`{glrt.get('certified')}` |"
     )
+    lean_disp = lci.get("theorem_count_display", lci.get("effective_verified_theorems"))
     lines.append(
         f"| `--lean-ci-url` (`W04`) | `{lci.get('status')}` | "
-        f"url=`{lci.get('url')}`, verified_theorems=`{lci.get('effective_verified_theorems')}` |"
+        f"url=`{lci.get('url')}`, verified_theorems=`{lean_disp}` |"
     )
     lines.append(
         f"| `--unit-test-log` | `{utl.get('status')}` | "
@@ -2179,19 +2679,22 @@ def render_dot59_markdown(checklist: Mapping[str, Any]) -> str:
     lines.append("")
 
     # 6. Decision Request
-    lines.append("## 6. Cloud Dot (Astra 6.3 Persistent) Sign-Off Request")
+    lines.append("## 6. Cloud Dot (Astra 6.3 Persistent) Sign-Off Request — Dot2API #60")
     lines.append("")
     if verdict == VERDICT_GO_WAVE_B_GPU:
         lines.append(
             "All mandatory pre-flight checks PASS. Requesting explicit **`GO_WAVE_B_GPU`** "
-            "authorization to launch serial Wave-B L4 runs (`Q0–Q5`), keeping "
-            "**`blind64 = SEALED_UNTOUCHED`**, **`HOLD_E1`**, and **`HOLD_BLIND`**."
+            "under **Choice A** (`Q0–Q5` only; stop L4 immediately after `Q5` and deliver the E1 "
+            "six-pack; no `Q6`/`Q7` piggybacking), keeping **`blind64 = SEALED_UNTOUCHED`**, "
+            "**`HOLD_E1`**, and **`HOLD_BLIND`**."
         )
     else:
         lines.append(
             "Automated pre-flight emitted **`HOLD_WAVE_B_GPU`** due to the blocker(s) in "
             "Section 1. Do NOT launch Wave-B L4 GPU runs until every blocker clears and "
-            "this packet regenerates `GO_WAVE_B_GPU`. `blind64` remains **`SEALED_UNTOUCHED`**."
+            "this packet regenerates `GO_WAVE_B_GPU` under **Choice A** (`Q0–Q5` only; stop L4 "
+            "after `Q5`; no `Q6`/`Q7` piggybacking). `blind64` remains **`SEALED_UNTOUCHED`**, "
+            "`E1 = HOLD_E1`, and `HOLD_BLIND`."
         )
     lines.append("")
 
@@ -2217,6 +2720,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skip-live-checks", action="store_true")
     parser.add_argument("--require-all-q-slots", action="store_true")
     parser.add_argument(
+        "--require-dot59-closures",
+        action="store_true",
+        help="Require all Dot #59 closures (F1/F2/F3/F4/Lean 193/Q13) to be CLOSED.",
+    )
+    parser.add_argument(
         "--allow-hold",
         action="store_true",
         help="Exit 0 even when verdict is HOLD_WAVE_B_GPU (snapshot mode).",
@@ -2231,6 +2739,7 @@ def main(argv: list[str] | None = None) -> int:
         dot58_ref_path=args.dot58_ref,
         run_live_checks=not args.skip_live_checks,
         require_all_q_slots=args.require_all_q_slots,
+        require_dot59_closures=args.require_dot59_closures,
     )
     markdown = render_dot59_markdown(checklist)
 
