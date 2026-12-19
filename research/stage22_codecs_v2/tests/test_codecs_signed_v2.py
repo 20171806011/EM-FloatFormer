@@ -464,8 +464,16 @@ class TestStage22CodecsSignedV2(unittest.TestCase):
 
     def test_11_package_hygiene_lf_utf8_no_host_paths_sha256sums(self) -> None:
         win_users_prefix = chr(67) + ":" + chr(92) + "Users"
+        mac_users_prefix = "/" + "Users" + "/"
+        lin_home_prefix = "/" + "home" + "/"
         host_pat = re.compile(
-            r"(" + re.escape(win_users_prefix) + r"|/Users/|/home/|@[A-Za-z0-9.-]+\.(com|org|edu|net)|__pycache__)",
+            r"("
+            + re.escape(win_users_prefix)
+            + r"|"
+            + re.escape(mac_users_prefix)
+            + r"|"
+            + re.escape(lin_home_prefix)
+            + r"|@[A-Za-z0-9.-]+\.(com|org|edu|net)|__pycache__)",
             re.IGNORECASE,
         )
         files = sorted(
