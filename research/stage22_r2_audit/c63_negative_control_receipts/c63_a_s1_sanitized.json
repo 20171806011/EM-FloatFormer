@@ -1,0 +1,149 @@
+{
+  "alphabet_sha256": "e41f50c3b3c4cd9a56fbd76c418b1806c8cc0484b62e496b79e6699b6a809fcd",
+  "archive_role": "LIVE_L4_NEGATIVE_CONTROL_SANITIZED",
+  "audit_spec_id": "EMFF-S22-R2-AUDIT-V1",
+  "baseline_352_wall_seconds": 1012.579,
+  "baseline_signal_tokens": 352,
+  "checkpoint_lora_sha256": "139ad90c05aea0d7e6b5f5f18a706a91a565af925fb3534d1b1df6f3cbaeaa89",
+  "codec_disposition": "OOD_CLIFF_DISQUALIFIED_FOR_1BT",
+  "codec_name": "space_alpha_bijective_63",
+  "compact_serializer_audit": {
+    "cached_sig_len_max": 63,
+    "cached_sig_len_min": 63,
+    "cached_views_checked": 1280,
+    "encode_calls": 1524,
+    "roundtrip_verified": 1524,
+    "token_len_checked": 1401
+  },
+  "controls": {
+    "NULL_68": {
+      "ctrl_twin_identical_all": true,
+      "strict_pair_acc": 0.0,
+      "strict_pair_count": 0
+    },
+    "POWER_68": {
+      "ctrl_twin_identical_all": true,
+      "strict_pair_acc": 0.0,
+      "strict_pair_count": 0
+    },
+    "cache_intact_all": true,
+    "deceptive_text_bypass_max_abs_diff": 0.0,
+    "deceptive_text_bypass_passed": true,
+    "prefix_hash_invariance_passed": true
+  },
+  "domain_prefix": "EMFF_STAGE22_HOST_1A_V1",
+  "expected_signal_tokens": 63,
+  "false_green_diagnosed": true,
+  "hardened_r2_verdict": {
+    "alias_equivariance_reported": 0.825,
+    "equivariance_status": "VACUOUS_SIGNAL_BLIND",
+    "option_remap_equivariance_reported": 0.5625,
+    "passed": false,
+    "reasons": [
+      "signal_causal_drop:-0.025000000000000022<0.3",
+      "gold_logit_delta:-0.0015625<1.0",
+      "same_pred_despite_shuffle:0.9>=0.5",
+      "phase_strict:0/8<5/8",
+      "strict_pair:1/40<10/40",
+      "tail16_single_ans_loss:1.0816352014662698>0.45"
+    ],
+    "status": "FORMAT_INIT_ONLY"
+  },
+  "history_bloat_stripped": true,
+  "history_summary": {
+    "all_steps_median_grad_norm_phase": 0.08112131496162639,
+    "all_steps_median_grad_norm_sign": 0.011503898534718362,
+    "clipped_fraction": 0.06875,
+    "clipped_steps_gt_1p0": 11,
+    "final_grad_norm_by_task": {
+      "AXIS": 0.1105750702260664,
+      "JUMP": 0.3105655515913134,
+      "PHASE": 0.14729505114123725,
+      "SEL": 0.0072680896998044715,
+      "SIGN": 0.007429751172574067
+    },
+    "final_jump_to_sign_ratio": 41.80026280526387,
+    "final_step_loss": 0.5636675246059895,
+    "final_step_lr": 2e-05,
+    "max_grad_norm_preclip": 3.2632884979248047,
+    "n_steps": 160,
+    "nonfinite_grad_count_total": 0,
+    "step_1_loss": 0.8459142409265041,
+    "step_1_lr": 1.25e-05,
+    "tail16_clipped_steps_gt_1p0": 0,
+    "tail16_median_grad_norm_phase": 0.07247394270825999,
+    "tail16_median_grad_norm_sign": 0.006573412961044963,
+    "tail16_single_ans_loss_final": 1.1273292526602745,
+    "tail16_single_ans_loss_mean": 1.0816352014662698
+  },
+  "is_mock": false,
+  "locked_train_config": {
+    "enable_thinking": false,
+    "lr_end": 2e-05,
+    "lr_peak": 0.0002,
+    "margin_loss": false,
+    "max_grad_norm": 1.0,
+    "scheduled_sampling": false,
+    "self_roll_in": false,
+    "teacher_forcing": true,
+    "warmup_steps": 16,
+    "weight_decay": 0.01
+  },
+  "matched_baseline_spec_id": "EMFF-S22A-BSTRUCT-TF-v1",
+  "metrics": {
+    "alias_equivariance": 0.825,
+    "by_flow": {
+      "AXIS": {
+        "n": 8,
+        "side0": 1,
+        "side1": 5,
+        "strict_pair": 0
+      },
+      "JUMP": {
+        "n": 8,
+        "side0": 4,
+        "side1": 4,
+        "strict_pair": 0
+      },
+      "PHASE": {
+        "n": 8,
+        "side0": 3,
+        "side1": 1,
+        "strict_pair": 0
+      },
+      "SEL": {
+        "n": 8,
+        "side0": 3,
+        "side1": 5,
+        "strict_pair": 0
+      },
+      "SIGN": {
+        "n": 8,
+        "side0": 3,
+        "side1": 6,
+        "strict_pair": 1
+      }
+    },
+    "first_id_flip_rate": 0.075,
+    "gold_logit_delta": -0.0015625,
+    "n_pairs": 40,
+    "option_remap_equivariance": 0.5625,
+    "orig_side0_acc": 0.35,
+    "same_pred_despite_shuffle_rate": 0.9,
+    "shuffled_acc": 0.375,
+    "side0_count": 14,
+    "side1_count": 21,
+    "signal_causal_drop": -0.025000000000000022,
+    "strict_pair_acc": 0.025,
+    "strict_pair_count": 1
+  },
+  "raw_legacy_status": "PASS",
+  "signal_compression_ratio": 5.587302,
+  "source_bytes": 180206,
+  "source_sha256": "e394ef5cd5eb9cc4a9b249da33117e8a809e1e1c5a2f341cda20d57808a4ee90",
+  "spec_id": "EMFF-S22A-COMPACT-ABLATION-v1",
+  "speedup_vs_352_wall": 1.3931997892132784,
+  "stage": "run_a_s1",
+  "total_steps": 160,
+  "wall_seconds": 726.801
+}
