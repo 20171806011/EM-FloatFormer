@@ -1,0 +1,2159 @@
+{
+  "audited_input_sha256_lf": {
+    "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md": "7f5c94539f9006d9db62400946b1be2eb34a0fb4c77d3df7023242d4baf3b669",
+    "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md": "fbd4edf6948c90b4953905e9648c8fac67a56445345b9e30c20d4064cff15e58",
+    "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex": "8fb7264e9324b8ae993c2a3c3153cd190b9fbd7fc9de98292f607904ec3b978a",
+    "publication/stage22_paper_a_theory/THEOREM_TO_AXIOM_MAP.json": "800874d988894ae1a0a7b167fc788a519b24a65e47551bb92f7a360ec2acdbef",
+    "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.md": "ec6f7de04635be967b9b323f1c65b1c346debff5e4dda67b1b27984339982352",
+    "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex": "fd3b00835f4791f920fd06d7aeef79c9d8841ab9dfec4c5b1d0ecf7d0a9634ec",
+    "research/stage22_evidence/CLAIM_LEDGER.md": "330b670103728d1736250411f50ad8e8f75f431cae00270bf16d36142f4f2c2a",
+    "research/stage22_evidence/FORMAL_THEOREM_MAP.json": "07ca62654c3cf8deb763832571b0d4a49a5671dfe44b46054e2eb6a5bd3affae",
+    "research/stage22_evidence/evidence.jsonl": "c3322e14f2d17fbf441d91c8d3594e8abed72fbd149aa5cbef436a8b4124c776"
+  },
+  "blockers": [
+    {
+      "blocker_id": "V31-PENDING-CLAIMS",
+      "category": "pending_revocation",
+      "details": [
+        "Stage22A_AS2_DEV64",
+        "Stage22A_B2_NONDEG64",
+        "Stage22A_CF64",
+        "Stage22A_ENG8",
+        "Stage22B_1BT_2HOP_FROZEN_HOST",
+        "Stage22C_COMPOSITION",
+        "Stage22_BLIND64"
+      ],
+      "hit_count": 7,
+      "summary": "7 PENDING claim(s) exist; CAMERA_READY_PASS revoked."
+    },
+    {
+      "blocker_id": "V31-STALE-CAMERA-READY-BADGE",
+      "category": "pending_revocation",
+      "details": [
+        {
+          "doc_key": "omnibus_index",
+          "excerpt": "| **Fleet-R Independent Referee Audit & Wave-4 Recertification** | Wave-2 `Fleet-R` → Wave-4 (`stage22/wave4-closure`) | [`REFEREE_AUDIT_REP",
+          "line": 19,
+          "path": "publication/stage22_omnibus/OMNIBUS_INDEX.md"
+        },
+        {
+          "doc_key": "omnibus_index",
+          "excerpt": "# 2. Verify cross-paper consistency & Wave-4 referee recertification (CAMERA_READY_PASS)",
+          "line": 109,
+          "path": "publication/stage22_omnibus/OMNIBUS_INDEX.md"
+        },
+        {
+          "doc_key": "referee_report_v2",
+          "excerpt": "## Executive Referee Verdict: **CAMERA_READY_PASS** (Wave-3 / Wave-4 Phase-1 Publication Suite)",
+          "line": 10,
+          "path": "publication/stage22_review/REFEREE_AUDIT_REPORT.md"
+        },
+        {
+          "doc_key": "referee_report_v2",
+          "excerpt": "| **Open Findings (`CRITICAL / MAJOR / MINOR`)** | `3 / 9 / 5` (`17` total) | **`0 / 0 / 0`** (`0` total) | **`CAMERA_READY_PASS`** |",
+          "line": 16,
+          "path": "publication/stage22_review/REFEREE_AUDIT_REPORT.md"
+        },
+        {
+          "doc_key": "cross_paper_audit_v2",
+          "excerpt": "summary.verdict=\"CAMERA_READY_PASS\"",
+          "line": 1,
+          "path": "publication/stage22_review/cross_paper_audit.json"
+        }
+      ],
+      "hit_count": 5,
+      "summary": "Stale CAMERA_READY_PASS badge remains in active docs/audit output while claims are PENDING."
+    },
+    {
+      "blocker_id": "V31-LEAN-INFLATION",
+      "category": "lean_theorem_inflation",
+      "details": {
+        "LEAN_INFLATION_CONFLATION": 1,
+        "LEAN_INFLATION_TITLE_ABSTRACT": 3,
+        "LEAN_INFLATION_UNSCOPED_BODY": 10
+      },
+      "hit_count": 14,
+      "summary": "Unscoped Lean theorem/LOC/STATIC_ONLY inflation or premature 185-theorem claim (allowed Cloud-CI verified count=177)."
+    },
+    {
+      "blocker_id": "V31-D9-BANNED-OVERCLAIMS",
+      "category": "D9",
+      "details": {
+        "D9_16p3x_overclaim": 4,
+        "D9_query_level_pvalue": 2
+      },
+      "hit_count": 6,
+      "summary": "Banned overclaim(s) or unclustered/query-level p-value(s) found in manuscript prose."
+    },
+    {
+      "blocker_id": "V31-D10-INTERNAL-TOKEN-LEAKS",
+      "category": "D10",
+      "details": {
+        "D10_colab": 8,
+        "D10_cu_balance": 5,
+        "D10_dot2api_or_internal_tag": 1,
+        "D10_fleet_codename": 1,
+        "D10_raw_commit_sha": 149
+      },
+      "hit_count": 164,
+      "summary": "Internal codenames, service tags, CU balances, commit SHAs, host paths, emails, or usernames leaked."
+    },
+    {
+      "blocker_id": "V31-D11-BIBLIOGRAPHY-FRESHNESS",
+      "category": "D11",
+      "details": [
+        {
+          "max_ext_ref_year": 2015,
+          "message": "max_ext_ref_year=2015 < 2022.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "required_min_year": 2022,
+          "role": "paper_a_formal",
+          "rule": "D11_stale_bibliography"
+        },
+        {
+          "external_ratio": 0.428571,
+          "message": "external_ratio=0.4286 < 0.65.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "required_min_ratio": 0.65,
+          "role": "paper_a_formal",
+          "rule": "D11_low_external_ratio"
+        },
+        {
+          "max_ext_ref_year": 2011,
+          "message": "max_ext_ref_year=2011 < 2022.",
+          "path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex",
+          "required_min_year": 2022,
+          "role": "paper_b_real_rf",
+          "rule": "D11_stale_bibliography"
+        },
+        {
+          "max_ext_ref_year": 2015,
+          "message": "max_ext_ref_year=2015 < 2022.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "required_min_year": 2022,
+          "role": "main_ml_paper",
+          "rule": "D11_stale_bibliography"
+        },
+        {
+          "external_ratio": 0.590909,
+          "message": "external_ratio=0.5909 < 0.65.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "required_min_ratio": 0.65,
+          "role": "main_ml_paper",
+          "rule": "D11_low_external_ratio"
+        }
+      ],
+      "hit_count": 5,
+      "summary": "Bibliography fails max_ext_ref_year >= 2022 or external ratio >= 65%."
+    },
+    {
+      "blocker_id": "V31-D12-PORTFOLIO-OVERLAP-OR-RULEHOST",
+      "category": "D12",
+      "details": {
+        "D12_missing_rule_host_row0": 2,
+        "D12_paper_a_includes_stage12_c1_c5": 2
+      },
+      "hit_count": 4,
+      "summary": "Portfolio overlap, prior Zenodo theorem overlap, Stage12 mixing, or missing Row-0 rule host."
+    }
+  ],
+  "checks": {
+    "D10_internal_tokens": {
+      "by_rule": {
+        "D10_colab": 8,
+        "D10_cu_balance": 5,
+        "D10_dot2api_or_internal_tag": 1,
+        "D10_fleet_codename": 1,
+        "D10_raw_commit_sha": 149
+      },
+      "check_id": "D10",
+      "clean": false,
+      "hit_count": 164,
+      "hits": [
+        {
+          "excerpt": "\\small Repository Base Commit: \\code{ea054e42} (branch \\code{stage22/fix-paper-a}; Stage 10--21 anchor \\code{dad4d52c})\\\\",
+          "format": "tex",
+          "line": 34,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\small Formal Verification Target: Lean \\code{4.36.0} + pinned \\code{mathlib4 @ fc4f59e5}\\\\",
+          "format": "tex",
+          "line": 35,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\textbf{Gauge-Invariant Phase Observation, Safe Complex Operator Shrinkage, Float-Free Statistical Gates, and Stage 22B CFO/Non-Degene",
+          "format": "tex",
+          "line": 48,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\textbf{Automated Static Provenance and Prior-Work Isolation}: An automated read-only mapper (\\code{build_theorem_map.py}) audits all ",
+          "format": "tex",
+          "line": 52,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "This paper consolidates the machine-checked mathematical theory developed across Stages 10, 12, 19, 20, 21, and 22B of the EM-FloatFormer re",
+          "format": "tex",
+          "line": 60,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\textbf{Strict Separation of LOC and $2 \\times 2$ Visibility-by-Keyword Declaration Counts}: The \\code{29} \\code{.lean} files on \\code",
+          "format": "tex",
+          "line": 65,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\textbf{Strict Cloud CI vs.\\ Static-Only Verification Boundary}: Across all \\code{519} public declarations, \\textbf{177 theorems acros",
+          "format": "tex",
+          "line": 67,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\textbf{Offline Archive Verification vs.\\ Fresh OTA Hardware}: Real-hardware SDR checks cited alongside Section~\\ref{sec:bounded-memor",
+          "format": "tex",
+          "line": 69,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "For early-pilot versus late-pilot timing at amplitude-to-noise ratio $A = 0.8$ (Stage 21-O Section 9.1 numerical verification in \\code{resea",
+          "format": "tex",
+          "line": 82,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Extending the gauge and fiber framework of Theorems~\\ref{thm:20f} and~\\ref{thm:20h}--\\ref{thm:20j} at commit \\code{ea054e42}, Theorem~\\ref{t",
+          "format": "tex",
+          "line": 261,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "When coherent physical quantities are injected as continuous vectors into a frozen pretrained Transformer/DeltaNet host, five mathematically",
+          "format": "tex",
+          "line": 277,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Independent real-hardware GPU experiments archived at upstream anchor \\code{dad4d52c} (Stages 10, 15, 16, 17, 18, 19, and 20) exhibit failur",
+          "format": "tex",
+          "line": 330,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\caption{Repository-wide separation of Lean LOC vs.\\ $2 \\times 2$ visibility-by-keyword declarations on \\code{HEAD @ ea054e42}.}",
+          "format": "tex",
+          "line": 339,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\caption{Strict Cloud CI vs.\\ Static-Only verification tiers on \\code{HEAD @ ea054e42}.}",
+          "format": "tex",
+          "line": 363,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Stage 22B CFO \\& \\code{B2_NONDEG64} (\\code{Stage22_CFO_NonDeg}, +57 priv.\\ lemmas)~\\cite{stage22cfo} & 1 & \\textbf{5} (5) & Run \\code{503149",
+          "format": "tex",
+          "line": 370,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Stage 20--21 Locked \\& LV5 (\\code{Stage20_Locked}, \\code{Stage21_LV5})~\\cite{stage2021ci} & 2 & \\textbf{12} (12) & Run \\code{50237236911} (\\",
+          "format": "tex",
+          "line": 371,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Stage 12 C1--C5 Bottlenecks (\\code{C1..C5})~\\cite{stage12ci} & 5 & \\textbf{139} (139) & Run \\code{47431585826} (\\code{f4a5ed8c}, \\code{stage",
+          "format": "tex",
+          "line": 372,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Stage 10 Suite \\& Baseline (\\code{Stage10TheoremSuite}, \\code{ObservationOperator})~\\cite{stage10ci} & 2 & \\textbf{10} (10) & Run \\code{5026",
+          "format": "tex",
+          "line": 373,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Stage 9 Q3 Prefix Routing (\\code{Routing.lean}) & 1 & \\textbf{11} (11) & Run \\code{46439135970} / Job \\code{141919101950} (\\code{9512732e}, ",
+          "format": "tex",
+          "line": 374,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Stage 19--20 EM Algebraic Suite (\\code{Stage19_20_EMTheorems.lean}) & 1 & 7 (7) & Wired to \\code{stage19-em-lean.yml}; no Run ID archived on",
+          "format": "tex",
+          "line": 378,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\textbf{Total Repository (\\code{HEAD @ ea054e42})} & \\textbf{29} (28) & \\textbf{519} (\\textbf{495}) & --- & \\textbf{0 banned tokens across a",
+          "format": "tex",
+          "line": 382,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\textbf{Five Prior Zenodo Preprints (\\code{origin/main:papers/lv5-dec13/}, commit \\code{a603b948}, Zenodo release \\code{2026-12-16})~\\",
+          "format": "tex",
+          "line": 393,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\code{01-online-memory.md} (\\code{5011d597...}) establishes rank-2 recursive state-width separations on coin mixtures and write-once b",
+          "format": "tex",
+          "line": 395,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\code{02-active-evidence.md} (\\code{d0a2717d...}) establishes deterministic zero-error destructive-read Hall-matching bounds (building",
+          "format": "tex",
+          "line": 396,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\code{03-freshness-budgets.md} (\\code{9e771920...}) studies discrete pre- vs.\\ post-observation replacement budgets (building on~\\cite",
+          "format": "tex",
+          "line": 397,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\code{04-causal-composition.md} (\\code{42d6374d...}) characterizes serial module-table composition $A \\diamond B$ and two-tolerance ap",
+          "format": "tex",
+          "line": 398,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\code{05-safe-revision.md} (\\code{25af147d...}) proves discrete bit-flip safe-revision scheduling and median-codebook theorems; Paper ",
+          "format": "tex",
+          "line": 399,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item Companion preprint \\code{papers/reversible-clock/retention-recomputation.pdf} (\\code{ccd53774})~\\cite{revclock} addresses reversible-c",
+          "format": "tex",
+          "line": 400,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\item \\textbf{Quarantine of Exploratory Branch \\code{lv5-open-dec17 @ b4ef0414}}:",
+          "format": "tex",
+          "line": 403,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Commit \\code{b4ef0414} (\\code{LV5 R30}, reachable via \\code{origin/research/dec17-lv5-r200-law-address-milestone}, disjoint from \\code{dad4d",
+          "format": "tex",
+          "line": 404,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "EM-FloatFormer Stage 20--21 Locked Formalization and Cloud CI (Run \\code{50237236911}, commit \\code{109ed661}): \\code{research/stage20_rcg_r",
+          "format": "tex",
+          "line": 425,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "EM-FloatFormer Stage 12 Mathematical Bottlenecks \\code{C1--C5} and Cloud CI Certificates (Run \\code{47431585826}, commit \\code{f4a5ed8c}): \\",
+          "format": "tex",
+          "line": 428,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "EM-FloatFormer Stage 10 Formal Theorem Suite (Run \\code{50266044723}, commit \\code{dad4d52c}): \\code{research/stage10/formal/Stage10TheoremS",
+          "format": "tex",
+          "line": 431,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "EM-FloatFormer Stage 22B CFO Non-Identifiability and \\code{B2_NONDEG64} Formalization and Cloud CI (Run \\code{50314913121}, Job \\code{155202",
+          "format": "tex",
+          "line": 434,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "EM-FloatFormer Stage 21-O Historical Offline Archive Verification (\\code{00ef62a4}): \\code{research/stage21_realrf_archive/lv5_identifiabili",
+          "format": "tex",
+          "line": 437,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "EM-FloatFormer Stage 20C CPU Physical Operator Pre-Audit (\\code{6c3d28ac}): \\code{research/stage20_pairformer_cpu/README.md}, \\code{research",
+          "format": "tex",
+          "line": 440,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "EM-FloatFormer Five Commit-Pinned LV5 Preprints (\\code{origin/main:papers/lv5-dec13/}, commit \\code{a603b948}, Zenodo release \\code{2026-12-",
+          "format": "tex",
+          "line": 443,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "EM-FloatFormer Companion Preprint (\\code{ccd53774}, Zenodo release \\code{2026-12-16}): \\code{papers/reversible-clock/retention-recomputation",
+          "format": "tex",
+          "line": 446,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "**Repository Base Commit:** `ea054e42` (working branch `stage22/fix-paper-a`; upstream Stage 10–21 empirical anchor `dad4d52c`)",
+          "format": "md",
+          "line": 4,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "**Formal Verification Target:** Lean `4.36.0` + pinned `mathlib4 @ fc4f59e577feb1a4956671bc04ac18aaaf8cd842`",
+          "format": "md",
+          "line": 5,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "2. **Gauge-Invariant Phase Observation, Safe Complex Operator Shrinkage, Exact Integer Gates & Stage 22B CFO/Non-Degeneracy Laws (`Stage20_L",
+          "format": "md",
+          "line": 15,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "4. **Automated Static Provenance & Prior-Work Isolation**: An automated read-only mapper (`build_theorem_map.py`) audits all `29` `.lean` fi",
+          "format": "md",
+          "line": 17,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "This paper consolidates the machine-checked mathematical theory developed across Stages 10, 12, 19, 20, 21, and 22B of the EM-FloatFormer re",
+          "format": "md",
+          "line": 25,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "2. **Strict Separation of LOC and 2×2 Visibility × Keyword Declaration Counts**: The `29` `.lean` files on `ea054e42` contain **`29,991` phy",
+          "format": "md",
+          "line": 28,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "3. **Strict Cloud CI vs. Static-Only Verification Boundary**: Across all `519` public declarations, **`177` theorems across `11` files** are",
+          "format": "md",
+          "line": 29,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "4. **Offline Archive Verification vs. Fresh OTA Hardware**: Real-hardware SDR checks cited alongside Section 2 originate exclusively from `r",
+          "format": "md",
+          "line": 30,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "For early-pilot versus late-pilot timing at amplitude-to-noise ratio $A = 0.8$ (Stage 21-O Section 9.1 numerical verification in `research/s",
+          "format": "md",
+          "line": 42,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Extending Section 3's gauge and fiber analysis at commit `ea054e42`, five newly Cloud-CI-verified public theorems (backed by `57` private he",
+          "format": "md",
+          "line": 166,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "When coherent physical quantities are injected as continuous vectors into a frozen pretrained Transformer/DeltaNet host, five mathematically",
+          "format": "md",
+          "line": 179,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Independent real-hardware GPU experiments archived at upstream anchor `dad4d52c` (Stages 10, 15, 16, 17, 18, 19, and 20) exhibit failure mod",
+          "format": "md",
+          "line": 222,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "### 5.1 Repository-Wide Separation of LOC vs. 2×2 Visibility × Keyword Declarations (`HEAD @ ea054e42`)",
+          "format": "md",
+          "line": 230,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "### 5.2 Strict Cloud CI vs. Static-Only Verification Tiers (`HEAD @ ea054e42`)",
+          "format": "md",
+          "line": 246,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| **Stage 22B CFO & `B2_NONDEG64`** (`Stage22_CFO_NonDeg.lean`, `+57` priv. lemmas) [4] | 1 | **5** (5) | Run `50314913121` / Job `155202368",
+          "format": "md",
+          "line": 250,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| **Stage 20–21 Locked & LV5** (`Stage20_Locked`, `Stage21_LV5`) [1] | 2 | **12** (12) | Run `50237236911` (`109ed661`, `.github/workflows/s",
+          "format": "md",
+          "line": 251,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| **Stage 12 C1–C5 Bottlenecks** (`C1..C5`) [2] | 5 | **139** (139) | Run `47431585826` (`f4a5ed8c`, `.github/workflows/stage12-math-lean.ym",
+          "format": "md",
+          "line": 252,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| **Stage 10 Suite & Baseline** (`Stage10TheoremSuite`, `ObservationOperator`) [3] | 2 | **10** (10) | Run `50266044723` (`dad4d52c`, `.gith",
+          "format": "md",
+          "line": 253,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| **Stage 9 Q3 Prefix Routing** (`Routing.lean`) | 1 | **11** (11) | Run `46439135970` / Job `141919101950` (`9512732e`, `.github/workflows/",
+          "format": "md",
+          "line": 254,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| Stage 19–20 EM Algebraic Suite (`Stage19_20_EMTheorems.lean`) | 1 | 7 (7) | Wired to `.github/workflows/stage19-em-lean.yml`; no Run ID ar",
+          "format": "md",
+          "line": 256,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| Stage 8–9A Supporting Modules (`Stage8Math/*`, `OneBit`, `CacheRouting`, `SharedRouting`, `FiniteEnvelope`, `U1Routing`, `M2M3Exact`) | 11",
+          "format": "md",
+          "line": 257,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| **Total Repository (`HEAD @ ea054e42`)** | **29** (**28** unique) | **519** (**495** unique) | — | **0 banned tokens across all 29 files**",
+          "format": "md",
+          "line": 259,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "1. **Five Prior Zenodo Preprints (`origin/main:papers/lv5-dec13/`, commit `a603b948`, Zenodo published `2026-12-16`) [7]**:",
+          "format": "md",
+          "line": 267,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- `01-online-memory.md` (`5011d597...`) establishes rank-2 recursive state-width separations on coin mixtures and write-once binary arrays (",
+          "format": "md",
+          "line": 268,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- `02-active-evidence.md` (`d0a2717d...`) establishes deterministic zero-error destructive-read Hall-matching bounds (building on Hall 1935 ",
+          "format": "md",
+          "line": 269,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- `03-freshness-budgets.md` (`9e771920...`) studies discrete pre- vs. post-observation replacement budgets (building on Harper 1966 [14]); P",
+          "format": "md",
+          "line": 270,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- `04-causal-composition.md` (`42d6374d...`) characterizes serial module-table composition $A \\diamond B$ and two-tolerance approximate subs",
+          "format": "md",
+          "line": 271,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- `05-safe-revision.md` (`25af147d...`) proves discrete bit-flip safe-revision scheduling and median-codebook theorems; Paper A's `S10-T1..T",
+          "format": "md",
+          "line": 272,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- Companion preprint `papers/reversible-clock/retention-recomputation.pdf` (`ccd53774`) [8] addresses reversible-clock retention vs. recompu",
+          "format": "md",
+          "line": 273,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "2. **Quarantine of Exploratory Branch `lv5-open-dec17 @ b4ef0414`**:",
+          "format": "md",
+          "line": 274,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- Commit `b4ef0414` (`LV5 R30`, reachable via `origin/research/dec17-lv5-r200-law-address-milestone`, disjoint from `dad4d52c` and `ea054e42",
+          "format": "md",
+          "line": 275,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- Forensic inspection reveals that `b4ef0414`'s `MatrixChain.lean` invokes `Std.Tactic.BVDecide` (`bv_decide`), introducing the prohibited c",
+          "format": "md",
+          "line": 276,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- Accordingly, Paper A admits **only** the R22/R26/R27 mechanisms independently re-formalized from scratch in Lean `4.36.0` inside `Stage21_",
+          "format": "md",
+          "line": 277,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "1. EM-FloatFormer Stage 20–21 Locked Formalization & Cloud CI (`Run 50237236911`, commit `109ed661`): `research/stage20_rcg_rnd/formal/Stage",
+          "format": "md",
+          "line": 293,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "2. EM-FloatFormer Stage 12 Mathematical Bottlenecks `C1–C5` & Cloud CI Certificates (`Run 47431585826`, commit `f4a5ed8c`): `research/stage1",
+          "format": "md",
+          "line": 294,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "3. EM-FloatFormer Stage 10 Formal Theorem Suite (`Run 50266044723`, commit `dad4d52c`): `research/stage10/formal/Stage10TheoremSuite.lean`, ",
+          "format": "md",
+          "line": 295,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "4. EM-FloatFormer Stage 22B CFO Non-Identifiability & `B2_NONDEG64` Formalization & Cloud CI (`Run 50314913121`, Job `155202368183`, commit ",
+          "format": "md",
+          "line": 296,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "5. EM-FloatFormer Stage 21-O Historical Offline Archive Verification (`00ef62a4`): `research/stage21_realrf_archive/lv5_identifiability_and_",
+          "format": "md",
+          "line": 297,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "6. EM-FloatFormer Stage 20C CPU Physical Operator Pre-Audit (`6c3d28ac`): `research/stage20_pairformer_cpu/README.md`, `research/stage20_pai",
+          "format": "md",
+          "line": 298,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "7. EM-FloatFormer Five Commit-Pinned LV5 Preprints (`origin/main:papers/lv5-dec13/`, commit `a603b948`, Zenodo release `2026-12-16`): `01-on",
+          "format": "md",
+          "line": 299,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "8. EM-FloatFormer Companion Preprint (`ccd53774`, Zenodo release `2026-12-16`): `papers/reversible-clock/retention-recomputation.pdf`.",
+          "format": "md",
+          "line": 300,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "\\bibitem{ofdm} SDR OFDM Dataset v1 (manifest-verified, excluded from time-domain QPSK streams), commit \\texttt{6f9821d6390d212884fea3d662126",
+          "format": "tex",
+          "line": 277,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex",
+          "role": "paper_b_real_rf",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| **OFDM Archive** (manifest-verified, excluded) [3] | SDR OFDM v1 (`6f9821d6`) | `1` | `27,684,430` | Excluded (`0` QPSK) | Strictly exclud",
+          "format": "md",
+          "line": 63,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.md",
+          "role": "paper_b_real_rf",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "3. SDR OFDM Dataset v1 (manifest-verified, excluded from QPSK time-domain streams), commit `6f9821d6390d212884fea3d6621267ebe70c7246`.",
+          "format": "md",
+          "line": 269,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.md",
+          "role": "paper_b_real_rf",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "> **Document Status**: `STAGE22_MAIN_PAPER_SKELETON` (Route 2 Backbone, Wave-4 Closure Base Commit `d0978363` / Lean Cloud CI `ea054e42` / H",
+          "format": "md",
+          "line": 3,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "> **Route 2 Companion Manuscripts**: [Paper A (Formal Theory)](../stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md) · [Paper B (Offline Hardware",
+          "format": "md",
+          "line": 6,
+          "message": "Internal fleet codename must be scrubbed to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_fleet_codename"
+        },
+        {
+          "excerpt": "> **Frozen Host Lock**: `Qwen/Qwen3.5-4B` (`revision=851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`, `BF16`, `TF32=False`, `enable_thinking=False",
+          "format": "md",
+          "line": 7,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "> **Zero-Premature-Claim Invariant**: All `10` executed Stage 22 Phase-1 live Colab L4 BF16 endpoints are auto-generated directly from `evid",
+          "format": "md",
+          "line": 8,
+          "message": "Internal notebook-service reference ('colab') must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_colab"
+        },
+        {
+          "excerpt": "> **Zero-Premature-Claim Invariant**: All `10` executed Stage 22 Phase-1 live Colab L4 BF16 endpoints are auto-generated directly from `evid",
+          "format": "md",
+          "line": 8,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "Connecting physical complex baseband electromagnetic (I/Q) waveforms to general-purpose language models requires distinguishing true cross-b",
+          "format": "md",
+          "line": 14,
+          "message": "Internal notebook-service reference ('colab') must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_colab"
+        },
+        {
+          "excerpt": "Connecting physical complex baseband electromagnetic (I/Q) waveforms to general-purpose language models requires distinguishing true cross-b",
+          "format": "md",
+          "line": 14,
+          "message": "Internal compute-unit (CU) balance/accounting must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_cu_balance"
+        },
+        {
+          "excerpt": "Connecting physical complex baseband electromagnetic (I/Q) waveforms to general-purpose language models requires distinguishing true cross-b",
+          "format": "md",
+          "line": 14,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- **`B-Struct` Constant-352-Token Serialization & Wave-2 Compact `63`-Token Ablation**: Canonical ascending-start slot/pair tables with fixe",
+          "format": "md",
+          "line": 37,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S15_C5_0P5B_GATE0A_TEXT_DIRECT` | Stage 15 · Frozen 0.5B Gate 0a (Text Direct) | `stage15_c5_blind32` | `strict_root_pass_rate` | `32/32`",
+          "format": "md",
+          "line": 55,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S15_C5_0P5B_GATE0B_TEXT_NUMERIC` | Stage 15 · Frozen 0.5B Gate 0b (Text Im) | `stage15_c5_blind32` | `strict_root_pass_rate` | `0/32` (0.",
+          "format": "md",
+          "line": 56,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S15_C5_0P5B_GATE3_ZEROSHOT` | Stage 15 · Frozen 0.5B Zero-Shot I/Q | `stage15_c5_blind32` | `strict_root_pass_rate` | `0/32` (0.00%) | `O",
+          "format": "md",
+          "line": 57,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S16_T1_4B_GATE0B_NUMERIC` | Stage 16 T1 · Frozen Qwen3.5-4B Gate 0b | `stage16_track1_3col_blind32` | `strict_root_pass_rate` | `32/32` (",
+          "format": "md",
+          "line": 58,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S16_T1_4B_ZEROSHOT_BLIND` | Stage 16 T1 · Frozen Qwen3.5-4B Zero-Shot I/Q | `stage16_track1_3col_blind32` | `strict_root_pass_rate` | `0/",
+          "format": "md",
+          "line": 59,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S16_T2_4B_BRIDGE_BLIND64` | Stage 16 T2 · Frozen 4B + 307D Per-Token Bridge | `stage16_track2_stage3b_blind64` | `strict_root_pass_rate` ",
+          "format": "md",
+          "line": 60,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S17_RB_BSTRUCT_FROZEN_B1` | Stage 17 RB · B0 B-Struct + Frozen 4B (B1) | `stage17_route_b_blind64` | `strict_root_pass_rate` | `2/64` (3.",
+          "format": "md",
+          "line": 61,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S17_RA_A1_STRICT64` | Stage 17 RA · Raw IQ + 3.15M 8L LoRA (A1) | `stage17_route_a_a1_blind64` | `strict_root_pass_rate` | `13/64` (20.31",
+          "format": "md",
+          "line": 62,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S18_RB_BDIAG1_STRICT16` | Stage 18 RB · B-Cont + 3.15M 8L LoRA (B-Diag-1) | `stage18_bdiag1_fit16` | `strict_root_pass_rate` | `3/16` (18",
+          "format": "md",
+          "line": 63,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S18_POSTHOC_TESTX_BSTRUCT_DEV16` | Stage 18 Post-Hoc Test X · B-Struct + 3.15M 8L LoRA (Exploratory) | `stage18_posthoc_dev16` | `strict_",
+          "format": "md",
+          "line": 64,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S18_POSTHOC_TESTY_BCONT32L_DEV16` | Stage 18 Post-Hoc Test Y · B-Cont 10.5x + 30.47M 32L LoRA (Exploratory Contrast) | `stage18_posthoc_d",
+          "format": "md",
+          "line": 65,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S19A_ATTN_DEV64_B1` | Stage 19A · B-Struct Attn 3.15M (B1) | `stage19_dev_gate64` | `strict_root_pass_rate` | `64/64` (100.00%) | `OBSERV",
+          "format": "md",
+          "line": 66,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S19A_ATTN_DEV64_B_ABST` | Stage 19A · B-Struct Attn 3.15M (B_ABST) | `stage19_dev_gate64` | `strict_root_pass_rate` | `64/64` (100.00%) |",
+          "format": "md",
+          "line": 67,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S19A_ATTN_DEV64_B2_JUMP` | Stage 19A · B-Struct Attn 3.15M (B2-jump) | `stage19_dev_gate64` | `strict_root_pass_rate` | `63/64` (98.438%)",
+          "format": "md",
+          "line": 68,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S19A_ATTN_DEV64_B2_COMP` | Stage 19A · B-Struct Attn 3.15M (B2-comp) | `stage19_dev_gate64` | `strict_root_pass_rate` | `3/64` (4.688%) |",
+          "format": "md",
+          "line": 69,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S19A_ATTNMLP_DEV64_B2_COMP` | Stage 19A · B-Struct AttnMLP 7.67M (B2-comp) | `stage19_dev_gate64` | `strict_root_pass_rate` | `4/64` (6.2",
+          "format": "md",
+          "line": 70,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S19A_ATTN_ENG8_STRICT` | Stage 19A · B-Struct Attn ENG-8 (Regression Stress) | `stage19_eng8` | `strict_2x2_selective_rate` | `4/8` (50.0",
+          "format": "md",
+          "line": 71,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S19B_RND_STAGE1_LOSS` | Stage 19B · Pure Continuous RND Stage-1 Loss | `stage19_atomic_fit_diag` | `stage1_mean_final_loss` | `0.022557` ",
+          "format": "md",
+          "line": 72,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S19B_SVD_STAGE1_LOSS` | Stage 19B · Pure Continuous SVD Stage-1 Loss | `stage19_atomic_fit_diag` | `stage1_mean_final_loss` | `0.239955` ",
+          "format": "md",
+          "line": 73,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S20A_D0_STEP256_AB` | Stage 20A · 10-ID SUM D0 step 256 (AB) | `stage20_d0_fit16` | `strict_root_pass_rate` | `16/16` (100.00%) | `OBSERV",
+          "format": "md",
+          "line": 74,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S20A_D0_STEP256_B1` | Stage 20A · 10-ID SUM D0 step 256 (B1) | `stage20_d0_fit16` | `strict_root_pass_rate` | `7/16` (43.75%) | `OBSERVED",
+          "format": "md",
+          "line": 75,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S20A_D0_STEP256_B2` | Stage 20A · 10-ID SUM D0 step 256 (B2) | `stage20_d0_fit16` | `strict_root_pass_rate` | `0/16` (0.00%) | `OBSERVED`",
+          "format": "md",
+          "line": 76,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S20B_ATOMIC_VAL32_STRICT` | Stage 20B · Frozen RND atomic_val32 (4x8) | `stage20_atomic_val32` | `strict_paired_pass_rate` | `9/32` (28.1",
+          "format": "md",
+          "line": 77,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S20C_EM2_MIN_JOINT_STRICT` | Stage 20C · F/MF/EM2 min joint strict (54 cells; 54/54 tie w/ SINGER & EDGE) | `stage20c_grid_18x3x64` | `64",
+          "format": "md",
+          "line": 83,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S20C_MF_VS_RAW_C2_G4_20DB_MCNEMAR_P` | Stage 20C · F/MF/EM2 vs F/RAW/EM2 at g=4.0 C2 (exact McNemar p) | `stage20c_grid_18x3x64` | `1.084",
+          "format": "md",
+          "line": 84,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S20C_F_MF_EM2_LATENCY_P50_MS` | Stage 20C · F/MF/EM2 CPU single-thread p50 latency (ms/page) | `stage20c_grid_18x3x64` | `35.21` | `OBSER",
+          "format": "md",
+          "line": 85,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S21O_COMPLEX_ENTRIES_COMBINED` | Stage 21-O · Verified Pluto + CTTC archive complex entries (non-i.i.d.) | `stage21_o_archive_intake` | `",
+          "format": "md",
+          "line": 86,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S21O_CTTC_POOLED_R_AUROC_SER05` | Stage 21-O · CTTC USRP X310 9-fold LOCO r AUROC (SER>=0.05) | `stage21_o_cttc_9fold_cyclic_loco` | `0.9",
+          "format": "md",
+          "line": 87,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S21O_CTTC_F708_SNR10_FER_AUROC` | Stage 21-O · CTTC f708_snr10 within-capture beat-spur FER AUROC | `stage21_o_cttc_9fold_cyclic_loco` | ",
+          "format": "md",
+          "line": 88,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S21O_PLUTO_STRESS_R_AUROC_SER05` | Stage 21-O · PlutoSDR calibrated stress r AUROC (SER>=0.05) | `stage21_o_pluto_stress_2040` | `0.97313",
+          "format": "md",
+          "line": 89,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S21O_PLUTO_STRESS_WILSON_REPLAY_SER` | Stage 21-O · PlutoSDR calibrated stress WILSON_REPLAY SER | `stage21_o_pluto_stress_2040` | `0.166",
+          "format": "md",
+          "line": 90,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S21O_PLUTO_STRESS_RANDOM_WOR_SER` | Stage 21-O · PlutoSDR calibrated stress RANDOM_WOR_1024 SER | `stage21_o_pluto_stress_2040` | `0.1818",
+          "format": "md",
+          "line": 91,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S21O_RECON_PLUTO_RANDOM_MINUS_WILSON_PP` | Reconciliation · Pluto RANDOM - WILSON (exact vs 6-dp display) | `stage21_o_pluto_stress_2040`",
+          "format": "md",
+          "line": 92,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S19B_RECON_SVD_OVER_RND_EXACT_VS_ROUNDED` | Reconciliation · Stage 19B SVD/RND exact vs 4-dp rounded (10.6377x vs 10.6195x) | `stage19_at",
+          "format": "md",
+          "line": 93,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S20B_RECON_ATOMIC_VAL32_EXACT_PGF_P` | Reconciliation · Stage 20B 9/32 exact PGF p-value (E[X]=1669/450) | `stage20_atomic_val32` | `0.00",
+          "format": "md",
+          "line": 94,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `S20_RECON_COLAB_L4_CU_NET` | Reconciliation · Stage 20A/B Colab L4 CU spend (2458.79 - 2453.11) | `stage20_session_accounting` | `5.68 CU",
+          "format": "md",
+          "line": 95,
+          "message": "Internal notebook-service reference ('colab') must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_colab"
+        },
+        {
+          "excerpt": "| `S20_RECON_COLAB_L4_CU_NET` | Reconciliation · Stage 20A/B Colab L4 CU spend (2458.79 - 2453.11) | `stage20_session_accounting` | `5.68 CU",
+          "format": "md",
+          "line": 95,
+          "message": "Internal compute-unit (CU) balance/accounting must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_cu_balance"
+        },
+        {
+          "excerpt": "| `S20_RECON_COLAB_L4_CU_NET` | Reconciliation · Stage 20A/B Colab L4 CU spend (2458.79 - 2453.11) | `stage20_session_accounting` | `5.68 CU",
+          "format": "md",
+          "line": 95,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `FORMAL_STAGE20_LOCKED_THEOREMS` | Cloud Lean 4.36.0 Run 50237236911 · Stage20_Locked.lean | `cloud_ci_run_50237236911` | `7/7` public the",
+          "format": "md",
+          "line": 96,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `FORMAL_STAGE21_LV5_THEOREMS` | Cloud Lean 4.36.0 Run 50237236911 · Stage21_LV5.lean | `cloud_ci_run_50237236911` | `5/5` public theorems ",
+          "format": "md",
+          "line": 97,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `FORMAL_STAGE22_CFO_NONDEG_THEOREMS` | Cloud Lean 4.36.0 Run 50314913121 · Stage22_CFO_NonDeg.lean | `cloud_ci_run_50314913121` | `5/5` pu",
+          "format": "md",
+          "line": 98,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "- **Synthetic Host & Operator Level**: Byte-identical `POWER_68`, `NULL_68`, `POWER0`, and `POWERR` controls enforce `0/N` strict pass rates",
+          "format": "md",
+          "line": 110,
+          "message": "Internal review/agent orchestration tag must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_dot2api_or_internal_tag"
+        },
+        {
+          "excerpt": "- **`VERIFIED_IN_CLOUD_CI` (`11` files, `177` public theorems, `345` private lemmas)**: Stage 20–21 `Stage20_Locked.lean` (`7` + `96`) & `St",
+          "format": "md",
+          "line": 116,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "## 5. Stage 22 Phase-1 Live Colab L4 BF16 Outcomes & Strictly `PENDING` Round-2 Endpoints",
+          "format": "md",
+          "line": 123,
+          "message": "Internal notebook-service reference ('colab') must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_colab"
+        },
+        {
+          "excerpt": "### 5.1 Stage 22 Phase-1 Live Colab L4 BF16 Results (`d0978363`, `22.12 CU` Total, `blind64 = SEALED_UNTOUCHED`)",
+          "format": "md",
+          "line": 125,
+          "message": "Internal notebook-service reference ('colab') must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_colab"
+        },
+        {
+          "excerpt": "### 5.1 Stage 22 Phase-1 Live Colab L4 BF16 Results (`d0978363`, `22.12 CU` Total, `blind64 = SEALED_UNTOUCHED`)",
+          "format": "md",
+          "line": 125,
+          "message": "Internal compute-unit (CU) balance/accounting must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_cu_balance"
+        },
+        {
+          "excerpt": "### 5.1 Stage 22 Phase-1 Live Colab L4 BF16 Results (`d0978363`, `22.12 CU` Total, `blind64 = SEALED_UNTOUCHED`)",
+          "format": "md",
+          "line": 125,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "All `10` executed Stage 22 Phase-1 live L4 BF16 endpoints (`NVIDIA L4 22.034 GB`, `BF16`, `torch 2.14.1+cu130`, `transformers 5.24.1`, verif",
+          "format": "md",
+          "line": 127,
+          "message": "Internal compute-unit (CU) balance/accounting must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_cu_balance"
+        },
+        {
+          "excerpt": "### Table S22-P1 — Stage 22 Phase-1 Live Colab L4 BF16 Outcomes (Auto-Generated from `evidence.jsonl`)",
+          "format": "md",
+          "line": 130,
+          "message": "Internal notebook-service reference ('colab') must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_colab"
+        },
+        {
+          "excerpt": "| `Stage22A_AS1` | 22A · A-S1 atomic warmup (`160` steps) | `stage22_a_s1_val40` | `3/40` strict pairs (`7.5%`; `SIGN 3/8`, others `0/8`), `",
+          "format": "md",
+          "line": 134,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `Stage22A_AD0R` | 22A · A-D0R repaired capacity (`256` steps, `STOP_ADDRESS`) | `stage22_d0r_fit16` | `B1 16/16`, `B_ABST 16/16`, `B2-jump",
+          "format": "md",
+          "line": 135,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `Stage22B_1BT_S1_WEAK_HOST` | 22B · 1B-T weak `a_s1` host (`g=4, SNR=0 dB`) | `stage22_1bt_s1_g4_snr0` | `1,920` paired queries (`2,747.4s",
+          "format": "md",
+          "line": 136,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `Stage22C_FROZEN_EARLY_PROBES` | 22C · Frozen early-layer probes (`h0`–`h3`) | `stage22_bcont_early_probes` | `h3 can_sign = 100%`, `z4_4w",
+          "format": "md",
+          "line": 137,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `Stage22C_C1` | 22C · Arm C1 (`rnd_raw 256x2`) | `stage22_atomic_dev32` | `dev32 = 5/32`, `shuffle = 4/32`, `alias = 6/32`, `s20b = 6/32`,",
+          "format": "md",
+          "line": 138,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `Stage22C_C2` | 22C · Arm C2 (`rnd_bal_strong 256x2`) | `stage22_atomic_dev32` | `dev32 = 10/32` (`AXIS 3, JUMP 3, PHASE 3, SIGN 1`), `shu",
+          "format": "md",
+          "line": 139,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `Stage22C_C3` | 22C · Arm C3 (`rnd_bal_strong train_256 512` steps) | `stage22_atomic_dev32` | `dev32 = 12/32` (`AXIS 5/8, JUMP 4/8, SIGN ",
+          "format": "md",
+          "line": 140,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `Stage22C_C4` | 22C · Arm C4 (`rnd_bal_strong train_512 512` steps) | `stage22_atomic_dev32` | `dev32 = 6/32`, `shuffle = 6/32`, `alias = ",
+          "format": "md",
+          "line": 141,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `Stage22C_C5` | 22C · Arm C5 (`960`-param `3a-orth 256x2`, `||W||_F = 0.0273`) | `stage22_atomic_dev32` | `dev32 = 5/32` (`shuffle = 1/32`",
+          "format": "md",
+          "line": 142,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "| `Stage22_PHASE1_COLAB_L4_CU` | Phase-1 Total Colab L4 CU Ledger | `stage22_phase1_session_accounting` | `2453.11 -> 2430.99 CU` (`22.12 CU",
+          "format": "md",
+          "line": 143,
+          "message": "Internal notebook-service reference ('colab') must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_colab"
+        },
+        {
+          "excerpt": "| `Stage22_PHASE1_COLAB_L4_CU` | Phase-1 Total Colab L4 CU Ledger | `stage22_phase1_session_accounting` | `2453.11 -> 2430.99 CU` (`22.12 CU",
+          "format": "md",
+          "line": 143,
+          "message": "Internal compute-unit (CU) balance/accounting must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_cu_balance"
+        },
+        {
+          "excerpt": "| `Stage22_PHASE1_COLAB_L4_CU` | Phase-1 Total Colab L4 CU Ledger | `stage22_phase1_session_accounting` | `2453.11 -> 2430.99 CU` (`22.12 CU",
+          "format": "md",
+          "line": 143,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "3. **Single Frozen Host Architecture**: Live GPU evaluations in Stages 17–22 Phase-1 are anchored to `Qwen/Qwen3.5-4B@851bf6e8` (`BF16`, `en",
+          "format": "md",
+          "line": 171,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "1. EM-FloatFormer Stage 20–21 Locked & LV5 Formalization and Cloud CI (`Run 50237236911`, commit `109ed661`, `.github/workflows/stage20-21-l",
+          "format": "md",
+          "line": 179,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "2. EM-FloatFormer Stage 22B CFO Non-Identifiability & `B2_NONDEG64` Formalization and Cloud CI (`Run 50314913121`, Job `155202368183`, commi",
+          "format": "md",
+          "line": 180,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "3. EM-FloatFormer Stage 12 Mathematical Bottlenecks `C1–C5` & Cloud CI Certificates (`Run 47431585826`, commit `f4a5ed8c`, `.github/workflow",
+          "format": "md",
+          "line": 181,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "4. EM-FloatFormer Stage 10 Formal Theorem Suite & Operator Baseline (`Run 50266044723`, commit `dad4d52c`, `.github/workflows/stage10-lean-a",
+          "format": "md",
+          "line": 182,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "5. EM-FloatFormer Stage 9 Q3 Prefix-Gated Routing Formalization (`Run 46439135970`, Job `141919101950`, commit `9512732e`, `.github/workflow",
+          "format": "md",
+          "line": 183,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "6. EM-FloatFormer Stage 21-O Historical Offline PlutoSDR & CTTC USRP X310 Archive Audit (`00ef62a4`) & Paper B (`publication/stage22_paper_b",
+          "format": "md",
+          "line": 184,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "7. EM-FloatFormer Stage 20C 3,456-Root CPU Physical Operator Pre-Audit (`6c3d28ac`): `research/stage20_pairformer_cpu/README.md`, `research/",
+          "format": "md",
+          "line": 185,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "8. EM-FloatFormer Prior Commit-Pinned Preprints (Zenodo release `2026-12-16`): Five LV5 Manuscripts (`origin/main:papers/lv5-dec13/`, commit",
+          "format": "md",
+          "line": 186,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "10. ADALM-PLUTO `850 MHz` QPSK Hardware Link Archive (`QPSKlink.mat`, Mendeley Data, DOI: `10.17632/k72b4pnc5g.1`) and SDR OFDM Dataset v1 (",
+          "format": "md",
+          "line": 188,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        },
+        {
+          "excerpt": "22. EM-FloatFormer Stage 22 Phase-1 Live Colab L4 BF16 Archived Receipts (`d0978363`): `research/stage22_host_1a/results/colab_bf16/colab_bf",
+          "format": "md",
+          "line": 200,
+          "message": "Internal notebook-service reference ('colab') must be scrubbed from manuscript.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_colab"
+        },
+        {
+          "excerpt": "22. EM-FloatFormer Stage 22 Phase-1 Live Colab L4 BF16 Archived Receipts (`d0978363`): `research/stage22_host_1a/results/colab_bf16/colab_bf",
+          "format": "md",
+          "line": 200,
+          "message": "Raw commit SHA must be moved to Artifact Provenance supplement.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D10_raw_commit_sha"
+        }
+      ],
+      "md_hit_count": 125,
+      "tex_hit_count": 39
+    },
+    "D11_bibliography_freshness": {
+      "check_id": "D11",
+      "clean": false,
+      "min_external_ratio": 0.65,
+      "min_max_ext_ref_year": 2022,
+      "per_manuscript": [
+        {
+          "external_literature_ratio": 0.428571,
+          "external_literature_refs": 6,
+          "external_ratio": 0.428571,
+          "external_refs": 6,
+          "internal_refs": 8,
+          "max_all_ref_year": 2026,
+          "max_ext_ref_year": 2015,
+          "passed": false,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "total_refs": 14
+        },
+        {
+          "external_literature_ratio": 0.6,
+          "external_literature_refs": 6,
+          "external_ratio": 0.9,
+          "external_refs": 9,
+          "internal_refs": 1,
+          "max_all_ref_year": 2011,
+          "max_ext_ref_year": 2011,
+          "passed": false,
+          "path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex",
+          "role": "paper_b_real_rf",
+          "total_refs": 10
+        },
+        {
+          "external_literature_ratio": 0.5,
+          "external_literature_refs": 11,
+          "external_ratio": 0.590909,
+          "external_refs": 13,
+          "internal_refs": 9,
+          "max_all_ref_year": 2026,
+          "max_ext_ref_year": 2015,
+          "passed": false,
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "total_refs": 22
+        }
+      ],
+      "violation_count": 5,
+      "violations": [
+        {
+          "max_ext_ref_year": 2015,
+          "message": "max_ext_ref_year=2015 < 2022.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "required_min_year": 2022,
+          "role": "paper_a_formal",
+          "rule": "D11_stale_bibliography"
+        },
+        {
+          "external_ratio": 0.428571,
+          "message": "external_ratio=0.4286 < 0.65.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "required_min_ratio": 0.65,
+          "role": "paper_a_formal",
+          "rule": "D11_low_external_ratio"
+        },
+        {
+          "max_ext_ref_year": 2011,
+          "message": "max_ext_ref_year=2011 < 2022.",
+          "path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex",
+          "required_min_year": 2022,
+          "role": "paper_b_real_rf",
+          "rule": "D11_stale_bibliography"
+        },
+        {
+          "max_ext_ref_year": 2015,
+          "message": "max_ext_ref_year=2015 < 2022.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "required_min_year": 2022,
+          "role": "main_ml_paper",
+          "rule": "D11_stale_bibliography"
+        },
+        {
+          "external_ratio": 0.590909,
+          "message": "external_ratio=0.5909 < 0.65.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "required_min_ratio": 0.65,
+          "role": "main_ml_paper",
+          "rule": "D11_low_external_ratio"
+        }
+      ]
+    },
+    "D12_portfolio_zero_overlap": {
+      "by_rule": {
+        "D12_missing_rule_host_row0": 2,
+        "D12_paper_a_includes_stage12_c1_c5": 2
+      },
+      "check_id": "D12",
+      "clean": false,
+      "owned_main_theorem_ids_by_role": {
+        "main_ml_paper": [],
+        "paper_a_formal": [
+          "20-E",
+          "20-F",
+          "20-G",
+          "20-H",
+          "20-I",
+          "20-J",
+          "20-K",
+          "21-A",
+          "21-B",
+          "21-C",
+          "21-D",
+          "21-E",
+          "22B-1",
+          "22B-5",
+          "Stage12Math.C1"
+        ],
+        "paper_b_real_rf": []
+      },
+      "present_portfolio_roles": [
+        "main_ml_paper",
+        "paper_a_formal",
+        "paper_b_real_rf"
+      ],
+      "prior_zenodo_preprints_checked": [
+        "01-online-memory",
+        "02-active-evidence",
+        "03-freshness-budgets",
+        "04-causal-composition",
+        "05-safe-revision"
+      ],
+      "rule_host_table_checks": [
+        {
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "row0_has_rule_host": false,
+          "table_id": "H1",
+          "title": "### Table H1 — Host & Continuous-Interface Empirical Progression (Stages 15–20B, Auto-Generated from"
+        },
+        {
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "row0_has_rule_host": false,
+          "table_id": "S22-P1",
+          "title": "### Table S22-P1 — Stage 22 Phase-1 Live Colab L4 BF16 Outcomes (Auto-Generated from `evidence.jsonl"
+        }
+      ],
+      "violation_count": 4,
+      "violations": [
+        {
+          "message": "Paper A includes Stage12Math.C1..C5; decouple to companion_frozen_note per zero-overlap matrix.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "D12_paper_a_includes_stage12_c1_c5"
+        },
+        {
+          "message": "Paper A includes Stage12Math.C1..C5; decouple to companion_frozen_note per zero-overlap matrix.",
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "D12_paper_a_includes_stage12_c1_c5"
+        },
+        {
+          "message": "Main ML empirical table missing Row-0 solve_sealed_table_rule_host.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D12_missing_rule_host_row0",
+          "table_id": "H1",
+          "title": "### Table H1 — Host & Continuous-Interface Empirical Progression (Stages 15–20B, Auto-Generated from"
+        },
+        {
+          "message": "Main ML empirical table missing Row-0 solve_sealed_table_rule_host.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D12_missing_rule_host_row0",
+          "table_id": "S22-P1",
+          "title": "### Table S22-P1 — Stage 22 Phase-1 Live Colab L4 BF16 Outcomes (Auto-Generated from `evidence.jsonl"
+        }
+      ]
+    },
+    "D9_banned_overclaims": {
+      "by_rule": {
+        "D9_16p3x_overclaim": 4,
+        "D9_query_level_pvalue": 2
+      },
+      "check_id": "D9",
+      "clean": false,
+      "hit_count": 6,
+      "hits": [
+        {
+          "excerpt": "Connecting physical complex baseband electromagnetic (I/Q) waveforms to general-purpose language models requires distinguishing true cross-b",
+          "line": 14,
+          "message": "Banned bare '16.3x' claim (Simpson-cancellation / donor-skew artifact, not accuracy).",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D9_16p3x_overclaim"
+        },
+        {
+          "excerpt": "3. **Q3 — Pure Continuous Signal-to-Host Injection**: Why does injecting lossless orthogonal continuous embeddings (`24 -> 64 -> 2560`, row-",
+          "line": 24,
+          "message": "Banned bare '16.3x' claim (Simpson-cancellation / donor-skew artifact, not accuracy).",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D9_16p3x_overclaim"
+        },
+        {
+          "excerpt": "| `Stage22B_1BT_S1_WEAK_HOST` | 22B · 1B-T weak `a_s1` host (`g=4, SNR=0 dB`) | `stage22_1bt_s1_g4_snr0` | `1,920` paired queries (`2,747.4s",
+          "line": 136,
+          "message": "Pooled query-level p-value lacks root-clustered inference qualifier.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D9_query_level_pvalue"
+        },
+        {
+          "excerpt": "| `Stage22C_C2` | 22C · Arm C2 (`rnd_bal_strong 256x2`) | `stage22_atomic_dev32` | `dev32 = 10/32` (`AXIS 3, JUMP 3, PHASE 3, SIGN 1`), `shu",
+          "line": 139,
+          "message": "Banned bare '16.3x' claim (Simpson-cancellation / donor-skew artifact, not accuracy).",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D9_16p3x_overclaim"
+        },
+        {
+          "excerpt": "2. **Track 22B (`1B-T` Weak-Host Empirical Confirmation of Lean Theorem 5)**: Evaluating `T_EM2` vs `T_B0_PHYS` on the frozen weak `a_s1_fin",
+          "line": 148,
+          "message": "Pooled query-level p-value lacks root-clustered inference qualifier.",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D9_query_level_pvalue"
+        },
+        {
+          "excerpt": "3. **Track 22C (Early-Layer Preservation vs. Sub-Threshold End-to-End Continuous Decoding)**: Frozen early probes (`h0–h3`) confirm strong l",
+          "line": 149,
+          "message": "Banned bare '16.3x' claim (Simpson-cancellation / donor-skew artifact, not accuracy).",
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "D9_16p3x_overclaim"
+        }
+      ]
+    },
+    "archive_integrity_v2": {
+      "archive_integrity_ok": true,
+      "broken_markdown_links_count": 0,
+      "ci_provenance_discrepancies": 0,
+      "executed": true,
+      "lean_totals_exact_parity": true,
+      "legacy_v2_open_findings": 0,
+      "legacy_v2_verdict": "CAMERA_READY_PASS",
+      "pending_ledger_violations_count": 0,
+      "stage22_phase1_live_l4_verified": true,
+      "stage9a_canonical_jsons_agree": true
+    },
+    "lean_inflation_and_ci_enum": {
+      "allowed_ci_verified_theorem_count": 177,
+      "base_ci_verified_theorem_count": 177,
+      "clean": false,
+      "invalid_ci_status_enums": [],
+      "unwrap_ci_registry": {
+        "ci_run_url": null,
+        "ci_status": "STATIC_ONLY_NEEDS_CI_CHECK",
+        "errors": [],
+        "green_unlocked": false,
+        "source": null,
+        "valid": true
+      },
+      "violations": [
+        {
+          "excerpt": "When a resource-bounded agent observes coherent physical signals, compresses history across a finite memory cut, and routes those observatio",
+          "line": null,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_TITLE_ABSTRACT",
+          "section": "abstract"
+        },
+        {
+          "excerpt": "\\item \\textbf{Automated Static Provenance and Prior-Work Isolation}: An automated read-only mapper (\\code{build_theorem_map.py}) audits all ",
+          "line": 52,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_CONFLATION",
+          "section": "body"
+        },
+        {
+          "excerpt": "\\item \\textbf{Strict Separation of LOC and $2 \\times 2$ Visibility-by-Keyword Declaration Counts}: The \\code{29} \\code{.lean} files on \\code",
+          "line": 65,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        },
+        {
+          "excerpt": "Physical Lean LOC & \\textbf{29,991} & \\textbf{29,647} & Total lines (\\code{25,872} raw / \\code{25,590} unique non-empty comment-stripped cod",
+          "line": 346,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        },
+        {
+          "excerpt": "\\textbf{Total public \\code{theorem} + \\code{lemma}} & \\textbf{519} & \\textbf{495} & Exact independent public proposition count across \\code{",
+          "line": 349,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        },
+        {
+          "excerpt": "\\textbf{Total Repository (\\code{HEAD @ ea054e42})} & \\textbf{29} (28) & \\textbf{519} (\\textbf{495}) & --- & \\textbf{0 banned tokens across a",
+          "line": 382,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        },
+        {
+          "excerpt": "When a resource-bounded agent observes coherent physical signals, compresses history across a finite memory cut, and routes those observatio",
+          "line": null,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_TITLE_ABSTRACT",
+          "section": "abstract"
+        },
+        {
+          "excerpt": "2. **Strict Separation of LOC and 2×2 Visibility × Keyword Declaration Counts**: The `29` `.lean` files on `ea054e42` contain **`29,991` phy",
+          "line": 28,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        },
+        {
+          "excerpt": "All repository-wide metrics below are auto-generated directly by [`build_theorem_map.py`](build_theorem_map.py) into [`THEOREM_TO_AXIOM_MAP.",
+          "line": 228,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        },
+        {
+          "excerpt": "| Physical Lean LOC | **29,991** | **29,647** | Total lines (`25,872` raw / `25,590` unique non-empty comment-stripped code LOC). |",
+          "line": 234,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        },
+        {
+          "excerpt": "| **Total public `theorem` + `lemma` (Visibility axis)** | **519** | **495** | Exact independent public proposition count across `research/`",
+          "line": 237,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        },
+        {
+          "excerpt": "| **Total Repository (`HEAD @ ea054e42`)** | **29** (**28** unique) | **519** (**495** unique) | — | **0 banned tokens across all 29 files**",
+          "line": 259,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "role": "paper_a_formal",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        },
+        {
+          "excerpt": "Connecting physical complex baseband electromagnetic (I/Q) waveforms to general-purpose language models requires distinguishing true cross-b",
+          "line": null,
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "LEAN_INFLATION_TITLE_ABSTRACT",
+          "section": "abstract"
+        },
+        {
+          "excerpt": "- Static parsing of all **`29` raw (`28` unique)** repository `.lean` files ([`FORMAL_THEOREM_MAP.json`](../../research/stage22_evidence/FOR",
+          "line": 114,
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "role": "main_ml_paper",
+          "rule": "LEAN_INFLATION_UNSCOPED_BODY",
+          "section": "body"
+        }
+      ]
+    },
+    "pending_and_badges": {
+      "camera_ready_pass_revoked": true,
+      "claim_ledger_pending_ids": [
+        "Stage22A_AS2_DEV64",
+        "Stage22A_B2_NONDEG64",
+        "Stage22A_CF64",
+        "Stage22A_ENG8",
+        "Stage22B_1BT_2HOP_FROZEN_HOST",
+        "Stage22C_COMPOSITION",
+        "Stage22_BLIND64"
+      ],
+      "evidence_pending_ids": [
+        "Stage22A_AS2_DEV64",
+        "Stage22A_B2_NONDEG64",
+        "Stage22A_CF64",
+        "Stage22A_ENG8",
+        "Stage22B_1BT_2HOP_FROZEN_HOST",
+        "Stage22C_COMPOSITION",
+        "Stage22_BLIND64"
+      ],
+      "ledger_evidence_pending_drift": [],
+      "non_null_pending_violations": [],
+      "pending_claim_ids": [
+        "Stage22A_AS2_DEV64",
+        "Stage22A_B2_NONDEG64",
+        "Stage22A_CF64",
+        "Stage22A_ENG8",
+        "Stage22B_1BT_2HOP_FROZEN_HOST",
+        "Stage22C_COMPOSITION",
+        "Stage22_BLIND64"
+      ],
+      "pending_count": 7,
+      "stale_camera_ready_badges": [
+        {
+          "doc_key": "omnibus_index",
+          "excerpt": "| **Fleet-R Independent Referee Audit & Wave-4 Recertification** | Wave-2 `Fleet-R` → Wave-4 (`stage22/wave4-closure`) | [`REFEREE_AUDIT_REP",
+          "line": 19,
+          "path": "publication/stage22_omnibus/OMNIBUS_INDEX.md"
+        },
+        {
+          "doc_key": "omnibus_index",
+          "excerpt": "# 2. Verify cross-paper consistency & Wave-4 referee recertification (CAMERA_READY_PASS)",
+          "line": 109,
+          "path": "publication/stage22_omnibus/OMNIBUS_INDEX.md"
+        },
+        {
+          "doc_key": "referee_report_v2",
+          "excerpt": "## Executive Referee Verdict: **CAMERA_READY_PASS** (Wave-3 / Wave-4 Phase-1 Publication Suite)",
+          "line": 10,
+          "path": "publication/stage22_review/REFEREE_AUDIT_REPORT.md"
+        },
+        {
+          "doc_key": "referee_report_v2",
+          "excerpt": "| **Open Findings (`CRITICAL / MAJOR / MINOR`)** | `3 / 9 / 5` (`17` total) | **`0 / 0 / 0`** (`0` total) | **`CAMERA_READY_PASS`** |",
+          "line": 16,
+          "path": "publication/stage22_review/REFEREE_AUDIT_REPORT.md"
+        },
+        {
+          "doc_key": "cross_paper_audit_v2",
+          "excerpt": "summary.verdict=\"CAMERA_READY_PASS\"",
+          "line": 1,
+          "path": "publication/stage22_review/cross_paper_audit.json"
+        }
+      ]
+    }
+  },
+  "discovered_manuscripts": [
+    {
+      "format": "tex",
+      "rel_path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+      "role": "paper_a_formal"
+    },
+    {
+      "format": "md",
+      "rel_path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+      "role": "paper_a_formal"
+    },
+    {
+      "format": "tex",
+      "rel_path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex",
+      "role": "paper_b_real_rf"
+    },
+    {
+      "format": "md",
+      "rel_path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.md",
+      "role": "paper_b_real_rf"
+    },
+    {
+      "format": "md",
+      "rel_path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+      "role": "main_ml_paper"
+    }
+  ],
+  "execution_policy": {
+    "allowed_lean_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "blind64_opened": false,
+    "ci_status_enum": [
+      "VERIFIED_IN_CLOUD_CI",
+      "CLOUD_CI_UNWRAP_GREEN",
+      "CI_RUN_RECORDED_NO_INREPO_CERT",
+      "STATIC_ONLY_NEEDS_CI_CHECK",
+      "ARCHIVED_STANDALONE_LEAN_PACKAGE"
+    ],
+    "gpu_invoked": false,
+    "local_lean_invoked": false,
+    "network_invoked": false,
+    "static_read_only_audit": true,
+    "strict_submission_mode": true
+  },
+  "package_id": "EMFF-S22-W09-VERIFIER-V31",
+  "schema_version": "stage22_cross_paper_audit_v31",
+  "summary": {
+    "allowed_ci_verified_theorem_count": 177,
+    "archive_integrity_ok": true,
+    "blocker_count": 7,
+    "camera_ready_pass_revoked": true,
+    "d10_clean": false,
+    "d11_clean": false,
+    "d12_clean": false,
+    "d9_clean": false,
+    "meets_min_baseline_blocker_threshold": true,
+    "pending_claim_count": 7,
+    "strict_submission_exit_code": 2,
+    "submission_ready": false,
+    "verdict": "WAVE4_ARCHIVE_INTEGRITY_PASS_ONLY (7_PENDING)",
+    "verdict_code": "WAVE4_ARCHIVE_INTEGRITY_PASS_ONLY"
+  }
+}
