@@ -74,9 +74,13 @@ F3_PARITY_REL = "research/stage22_parity_strict/batch_gradient_cert.py"
 F3_HOL_HOST_REL = "research/stage22_phys_1b_v2/eval_1bt_frozen_host_v2.py"
 F4_GLUE_DIR_REL = "research/stage22_waveb_glue"
 F4_PIPELINE_REL = "research/stage22_waveb_glue/waveb_q0_q5_pipeline.py"
+F4_CE_TEST_REL = "research/stage22_waveb_glue/tests/test_waveb_glue.py"
+COLAB_DRIVER_REL = "research/stage22_colab_driver/colab_waveb_driver.py"
+PANELS_1BT_REL = "research/stage22_phys_1b_v2/panels_1bt_hol.py"
 FORMAL_MAP_V2_REL = "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V2.json"
 Q13_GATEKEEPER_REL = "research/stage22_ticket_v2/gatekeeper_v2.py"
 Q13_TEST_REL = "research/stage22_ticket_v2/tests/test_ticket_v2.py"
+DOT60_SELF_CHECK_NOTE = "LOCAL_PREFLIGHT_ONLY_NOT_SCIENTIFIC_SIGNOFF"
 
 LEAN_193_DISPLAY = "193 (177 frozen + 16 Unwrap cert-verified)"
 DOT59_ANCHOR_VERDICT = "HOLD_WAVE_B_GPU / HOLD_E1 / HOLD_BLIND"
@@ -1891,6 +1895,130 @@ def audit_dot59_blocker_closures(repo_root: Path) -> dict[str, Any]:
     }
 
 
+def audit_dot60_blocker_closures(repo_root: Path) -> dict[str, Any]:
+    """Read-only AST audit of Dot2API #60 blocker closures (local preflight != scientific sign-off)."""
+    pipe_path = repo_root / F4_PIPELINE_REL
+    ce_path = repo_root / F4_CE_TEST_REL
+    drv_path = repo_root / COLAB_DRIVER_REL
+    panels_path = repo_root / PANELS_1BT_REL
+    hol_path = repo_root / F3_HOL_HOST_REL
+    stats_path = repo_root / F1_STATS_REL
+
+    def _file_tokens(p: Path) -> tuple[set[str], set[str], set[str]]:
+        if not p.is_file():
+            return set(), set(), set()
+        tree = _parse_python_ast(p)
+        if tree is None:
+            return set(), set(), set()
+        names: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name):
+                names.add(node.id)
+            elif isinstance(node, ast.Attribute):
+                names.add(node.attr)
+            elif isinstance(node, ast.alias):
+                names.add(node.asname or node.name)
+            elif isinstance(node, ast.arg):
+                names.add(node.arg)
+        return _top_level_functions(tree), _collect_code_strings(tree), names
+
+    pipe_fn, pipe_str, pipe_nm = _file_tokens(pipe_path)
+    ce_fn, _ce_str, _ce_nm = _file_tokens(ce_path)
+    if ce_path.is_file():
+        ce_tree = _parse_python_ast(ce_path)
+        ce_methods = {
+            n.name for n in ast.walk(ce_tree) if isinstance(n, ast.FunctionDef)
+        } if ce_tree is not None else set()
+    else:
+        ce_methods = set()
+    _drv_fn, drv_str, drv_nm = _file_tokens(drv_path)
+    panels_fn, _panels_str, _panels_nm = _file_tokens(panels_path)
+    _hol_fn, hol_str, hol_nm = _file_tokens(hol_path)
+    _stats_fn, stats_str, stats_nm = _file_tokens(stats_path)
+
+    expected_ce = (
+        "test_dot60_ce01_q0_diagnostic_ticket_blocked_by_default_before_q1",
+        "test_dot60_ce02_q4_q5_overlapping_splits_blocked_before_paid_eval",
+        "test_dot60_ce03_ckpt_codec_and_runtime_tokenizer_mismatch_blocked_before_paid_eval",
+        "test_dot60_ce04_missing_or_shrunk_control_ledger_blocks_formal_q5_gate",
+        "test_dot60_ce05_hol_partial_or_invalid_or_holm_fail_blocks_q5_formal_pass",
+        "test_dot60_ce06_q1_serial_mode_propagates_to_q5_hol_zero_cached_batched",
+        "test_dot60_ce07_missing_directed_rounding_cert_blocks_q5",
+    )
+
+    items = {
+        "item1_q0_gate": {
+            "checks": {
+                "pipe_verify_q0_gate": "_verify_q0_advancement_gate" in pipe_fn,
+                "pipe_authorized_to_advance": "authorized_to_advance" in pipe_str,
+                "pipe_production_eligible": "production_eligible" in pipe_str,
+                "pipe_opt_in_flag": "allow_diagnostic_q0_no_ckpt" in pipe_nm,
+                "driver_opt_in_flag": "allow_q0_sign_probe_only" in drv_nm,
+                "driver_authorized_to_advance": "authorized_to_advance" in drv_str,
+            }
+        },
+        "item2_q4_q5_binding_disjoint": {
+            "checks": {
+                "pipe_q4_calib_split": "STAGE22_1B_V2_Q4_CALIB_SPLIT" in pipe_nm,
+                "pipe_q5_confirm_split": "STAGE22_1B_V2_Q5_CONFIRM_SPLIT" in pipe_nm,
+                "pipe_disjoint_verifier": "verify_disjoint_physical_root_splits" in pipe_nm,
+                "pipe_codec_splice_sha256": "codec_splice_sha256" in pipe_str,
+                "pipe_q4_calib_root_ids": "q4_calibration_root_ids" in pipe_str,
+                "pipe_disjoint_audit_field": "q4_q5_root_disjoint_audit" in pipe_str,
+                "panels_disjoint_fn": "verify_disjoint_physical_root_splits" in panels_fn,
+            }
+        },
+        "item3_hol_verdict_and_mode": {
+            "checks": {
+                "pipe_mode_mapper": "_map_q1_mode_to_hol_mode" in pipe_fn,
+                "pipe_hol_ticket": "hol_preregistered_ticket" in pipe_str,
+                "pipe_e1_hol_mechanism_passed": "e1_hol_mechanism_passed" in pipe_str,
+                "pipe_serial_no_cache": "SERIAL_NO_CACHE" in pipe_str,
+                "pipe_fixture_is_host_evidence": "is_host_evidence" in pipe_str,
+                "hol_allowed_modes_const": "ALLOWED_HOL_EXECUTION_MODES_V2" in hol_nm,
+                "hol_mode_honored_field": "q1_execution_mode_honored" in hol_str,
+            }
+        },
+        "item4_raw_controls_and_decimal_cert": {
+            "checks": {
+                "pipe_formal_ctrl_eligible": "formal_control_gate_eligible" in pipe_str,
+                "pipe_diag_incomplete_verdict": "DIAGNOSTIC_ONLY_INCOMPLETE_CONTROLS" in pipe_str,
+                "pipe_decimal_cert_verifier": "_verify_q5_directed_rounding_cert" in pipe_fn,
+                "pipe_zero_float_log_exp_check": "zero_float_log_exp_used" in pipe_str,
+                "stats_cert_outward_method": "CERT_OUTWARD_METHOD" in stats_nm,
+                "stats_outward_cert_field": "outward_rounding_certificate" in stats_str,
+                "stats_valid_outer_ub_field": "valid_outer_upper_bound" in stats_str,
+            }
+        },
+        "item5_stop_guarantee_and_counterexamples": {
+            "checks": {
+                "driver_allocation_attempted": "allocation_attempted" in drv_nm,
+                "driver_allocation_in_flight": "ALLOCATION_IN_FLIGHT" in drv_str,
+                "driver_in_stage_cu_budget": "IN_STAGE_CU_BUDGET_EXCEEDED" in drv_str,
+                "driver_cleanup_failure_alert": "CLEANUP_FAILURE_ALERT" in drv_str,
+                "ce_test_file_exists": ce_path.is_file(),
+                **{f"ce_{name[11:15]}_present": (name in ce_methods) for name in expected_ce},
+            }
+        },
+    }
+    del ce_fn
+    for entry in items.values():
+        chks = entry["checks"]
+        entry["closed"] = all(chks.values())
+        entry["status"] = "CLOSED" if entry["closed"] else "OPEN"
+        entry["missing"] = [k for k, v in chks.items() if not v]
+
+    return {
+        "self_check_note": DOT60_SELF_CHECK_NOTE,
+        "disclaimer": (
+            "Static local preflight verification only; packet self-check is NOT "
+            "live GPU qualification or independent scientific sign-off."
+        ),
+        "items": items,
+        "all_closed": all(v["closed"] for v in items.values()),
+    }
+
+
 def audit_lean_ci_url(
     lean_ci_url: str | None,
     *,
@@ -2175,6 +2303,7 @@ def build_dot59_packet(
     poison_audit = audit_poison_pill_suite(repo_root, run_live_checks=run_live_checks)
     glrt_audit = audit_glrt_calibration_table(repo_root, glrt_calib_path=glrt_calib_path)
     dot59_closures = audit_dot59_blocker_closures(repo_root)
+    dot60_closures = audit_dot60_blocker_closures(repo_root)
     lean_ci_audit = audit_lean_ci_url(
         lean_ci_url,
         formal_sync_audit=dot59_closures["lean_193"],
@@ -2405,6 +2534,8 @@ def build_dot59_packet(
         "wave_modules": wave_modules,
         "q_modules": q_modules,
         "dot59_blocker_closures": dot59_closures,
+        "dot60_blocker_closures": dot60_closures,
+        "self_check_note": DOT60_SELF_CHECK_NOTE,
         "artifacts": {
             "baseline_audit_v31": baseline_audit,
             "c63_negative_control": c63_audit,
@@ -2554,6 +2685,26 @@ def render_dot59_markdown(checklist: Mapping[str, Any]) -> str:
             lines.append(
                 f"| `{item.get('id', key)}` | `{item.get('status')}` | {paths_str} | {detail} |"
             )
+        lines.append("")
+
+    # 1c. Dot #60 Blocker Closure Preflight Audit (NOT scientific sign-off)
+    d60 = checklist.get("dot60_blocker_closures")
+    if isinstance(d60, Mapping):
+        lines.append("## 1c. Dot #60 Blocker Closure Preflight (`LOCAL_PREFLIGHT_ONLY_NOT_SCIENTIFIC_SIGNOFF`)")
+        lines.append("")
+        lines.append(
+            f"> **Honest Disclaimer:** `{d60.get('self_check_note', DOT60_SELF_CHECK_NOTE)}` — "
+            f"{d60.get('disclaimer', 'Local static preflight != scientific sign-off.')}"
+        )
+        lines.append("")
+        lines.append("| Dot #60 Item | Status | Missing Checks |")
+        lines.append("| :--- | :--- | :--- |")
+        for ikey, ival in (d60.get("items") or {}).items():
+            if not isinstance(ival, Mapping):
+                continue
+            miss = ival.get("missing") or []
+            miss_txt = "none" if not miss else ", ".join(f"`{m}`" for m in miss)
+            lines.append(f"| `{ikey}` | `{ival.get('status')}` | {miss_txt} |")
         lines.append("")
 
     # 2. Dot #58 Modification Matrix (1..8)

@@ -46,6 +46,30 @@ Q3_AD0R_MIN_SUM_48: int = 44
 Q3_AD0R_MIN_SEED_16: int = 13
 Q3_AD0R_MIN_B_PER_VIEW_16: int = 15
 Q3_AD0R_MAX_CE_GAP: float = 0.25
+Q3_AD0R_EXPECTED_N_ROOTS: int = 16
+Q3_AS2_EXPECTED_B2_N: int = 64
+Q3_AS2_EXPECTED_CF64_N: int = 64
+Q3_AS2_EXPECTED_NONDEG64_N: int = 64
+Q3_AS2_EXPECTED_T12_N: int = 16
+Q3_AS2_EXPECTED_CTRL_N: int = 64
+
+# Q0 diagnostic-only verdicts (never auto-authorize live advancement)
+Q0_DIAGNOSTIC_VERDICTS: frozenset[str] = frozenset(
+    {
+        "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT",
+        "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT",
+        "PASS_MOCK_DIAGNOSTIC",
+    }
+)
+Q0_DIAGNOSTIC_OPT_IN_MODE: str = "EXPLICIT_DIAGNOSTIC_OPT_IN_NO_ARCHIVED_CKPT"
+
+# Q5 control modes locked by eval_1bt_frozen_host_v2
+Q5_EXPECTED_CONTROL_MODES: tuple[str, ...] = (
+    "power_68",
+    "null_68",
+    "text_struct",
+    "power_ood_perturb",
+)
 
 # Q4 locked 3-arm signed-decimal codec matrix & Dot #58 dual T_ORACLE gate
 Q4_ALLOWED_CODECS_3ARM: tuple[str, ...] = (
@@ -138,15 +162,23 @@ def read_json(path: Path) -> dict[str, Any]:
 
 
 __all__ = [
+    "Q0_DIAGNOSTIC_OPT_IN_MODE",
+    "Q0_DIAGNOSTIC_VERDICTS",
     "Q0_MAX_B_GOLD_A_T2_COUNT_32",
     "Q0_MIN_LEGAL_WRONG_A_COUNT_32",
     "Q0_MIN_RESCUE_A_FRAC",
     "Q0_SIGN_PROBE_STEPS",
+    "Q3_AD0R_EXPECTED_N_ROOTS",
     "Q3_AD0R_MAX_CE_GAP",
     "Q3_AD0R_MIN_B_PER_VIEW_16",
     "Q3_AD0R_MIN_SEED_16",
     "Q3_AD0R_MIN_SUM_48",
     "Q3_AD0R_SEEDS",
+    "Q3_AS2_EXPECTED_B2_N",
+    "Q3_AS2_EXPECTED_CF64_N",
+    "Q3_AS2_EXPECTED_CTRL_N",
+    "Q3_AS2_EXPECTED_NONDEG64_N",
+    "Q3_AS2_EXPECTED_T12_N",
     "Q3_AS1_MAX_SAME_PRED_RATE",
     "Q3_AS1_MAX_TAIL16_SINGLE_ANS",
     "Q3_AS1_MIN_DROP",
@@ -170,6 +202,7 @@ __all__ = [
     "Q5_DELTA_MIN_DEGRADED",
     "Q5_DELTA_NI_BLIND64",
     "Q5_DELTA_NI_PUB128",
+    "Q5_EXPECTED_CONTROL_MODES",
     "WAVEB_CLI_STAGE_CHOICES",
     "WAVEB_GLUE_SCHEMA_VERSION",
     "WAVEB_GLUE_SPEC_ID",

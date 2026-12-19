@@ -298,7 +298,10 @@ def _audit_e1_1(
             and checks.get("frozen_weights_intact") is True
         )
         verdict = str(q0.get("verdict", ""))
-        diag_only = verdict == "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT"
+        diag_only = (
+            verdict in ("PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT", "DIAGNOSTIC_ONLY_NO_ARCHIVED_CKPT")
+            or q0.get("is_diagnostic_only") is True
+        )
         if q0.get("is_mock") is not False:
             col.add_defect(
                 "q0_live_non_mock",
