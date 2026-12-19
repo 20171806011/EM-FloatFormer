@@ -27,9 +27,11 @@ from research.stage22_parity_strict.batch_gradient_cert import (
     _collect_trainable_grads,
     _collect_trainable_params,
     _compute_masked_seq_ce,
+    build_live_host_parity_config,
     build_synthetic_parity_problem,
     certify_batch_vs_serial,
     certify_factor_ladder_with_fallback,
+    certify_live_host_batch_vs_serial_6criterion,
     certify_or_fallback,
     run_tiny_self_check,
     strict_bf16_config,
@@ -694,6 +696,197 @@ class TestSwiGLUDtypeExitBench(unittest.TestCase):
             self.assertFalse(raw.startswith(b"\xef\xbb\xbf"))
             loaded = json.loads(raw.decode("utf-8"))
             assert_finite_json(loaded)
+
+
+class TestLiveHostBatchVsSerial6Criterion(unittest.TestCase):
+    def setUp(self) -> None:
+        torch.set_num_threads(1)
+
+    @staticmethod
+    def _make_mock_bundle_with_lora(
+        *,
+        dtype: torch.dtype = torch.float32,
+        nonzero_lora_b: bool = True,
+        seed: int = 20261219,
+    ):
+        from research.stage20_rcg_rnd.lora_cache_s20 import (
+            build_mock_host_bundle,
+            collect_s20_lora_params,
+            inject_s20_lora,
+        )
+
+        bundle = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=dtype, seed=seed)
+        inject_s20_lora(bundle.model, init_seed=seed + 11, rank=4, alpha=8.0, isolate_q_gate=True)
+        if nonzero_lora_b:
+            gen = torch.Generator(device="cpu").manual_seed(seed + 29)
+            with torch.no_grad():
+                for name, p in collect_s20_lora_params(bundle.model):
+                    if name.endswith(".lora_B"):
+                        p.copy_(torch.randn(p.shape, generator=gen, dtype=torch.float32) * 0.02)
+        return bundle
+
+    @staticmethod
+    def _make_mixed_len_views(tokenizer):
+        from research.stage20_rcg_rnd.lora_cache_s20 import render_s20_chat_segments
+        from research.stage22_host_1a.train_eval_s22a import S22ATFViewSpec
+
+        specs = [
+            ("v0_sum", "SUM", "SIG_BLOCK_A_001", "Bindings: Cedar=S0 Maple=S1\nTask: SUM\nReply:", "1|2|3|0|A", (10,)),
+            ("v1_sign", "SIGN", "SIG_BLOCK_B_00002", "Bindings: Cedar=S0\nTask: SIGN\nReply:", "A", (2,)),
+            ("v2_sum", "SUM", "SIG_BLOCK_C_0000003", "Bindings: Birch=S0 Aspen=S1 Pine=S2\nTask: SUM\nReply:", "0|3|3|1|B", (10,)),
+            ("v3_jump", "JUMP", "SIG_D", "Bindings: Oak=S0\nTask: JUMP\nA=CLEAN\nReply:", "B", (2,)),
+        ]
+        views = []
+        eos_id = int(tokenizer.eos_token_id)
+        for qid, task, sig_txt, suf_txt, truth, _ in specs:
+            p_ids, sig_ids, s_ids = render_s20_chat_segments(tokenizer, user_suffix=suf_txt, signal_text=sig_txt)
+            assert sig_ids is not None
+            t_ids = tuple([int(x) for x in tokenizer.encode(truth, add_special_tokens=False)] + [eos_id])
+            w_val = 1.0 / float(len(t_ids))
+            views.append(
+                S22ATFViewSpec(
+                    p_ids=tuple(p_ids),
+                    sig_ids=tuple(sig_ids),
+                    s_ids=tuple(s_ids),
+                    target_ids=t_ids,
+                    gold_prefix_ids=t_ids[:-1],
+                    weights=tuple(w_val for _ in t_ids),
+                    task_type=task,
+                    flow_name=task,
+                    query_id=qid,
+                    state_sha256="deadbeef" * 8,
+                )
+            )
+        return views
+
+    def test_live_host_6criterion_fp32_mock_passes_and_restores_weights(self) -> None:
+        from research.stage20_rcg_rnd.lora_cache_s20 import (
+            collect_s20_lora_params,
+            hash_lora_snapshot,
+            snapshot_s20_lora_weights,
+        )
+
+        for nonzero_b in (False, True):
+            bundle = self._make_mock_bundle_with_lora(dtype=torch.float32, nonzero_lora_b=nonzero_b)
+            # Attach sentinel gradient on first LoRA param to verify exact grad restoration too
+            named_lora = collect_s20_lora_params(bundle.model)
+            sentinel_grad = torch.full_like(named_lora[0][1], 0.12345)
+            named_lora[0][1].grad = sentinel_grad.clone()
+            sha_before = hash_lora_snapshot(snapshot_s20_lora_weights(bundle.model))
+            views = self._make_mixed_len_views(bundle.tokenizer)
+
+            res = certify_live_host_batch_vs_serial_6criterion(
+                bundle,
+                views,
+                batch_size=4,
+                gate_mode="prefix_latched",
+                verify_prefix_cache=True,
+            )
+            assert_finite_json(res)
+            self.assertFalse(res["is_synthetic_toy"])
+            self.assertTrue(res["host_model_verified"])
+            self.assertEqual(res["device"], "cpu")
+            self.assertEqual(res["compute_dtype"], "torch.float32")
+            self.assertEqual(res["batch_size"], 4)
+            self.assertEqual(
+                res["serial_reference_mode"],
+                {"micro_batch_size": 1, "use_prefix_cache": False, "use_batched_kernel": False},
+            )
+            self.assertTrue(res["all_passed"], msg=f"nonzero_b={nonzero_b} failed: {res['failure_reasons']}")
+            self.assertEqual(res["recommended_mode"], "BATCHED_CACHED")
+            self.assertTrue(res["lora_weights_restored_exact"])
+            self.assertEqual(res["failure_reasons"], [])
+            for ck in (
+                "1_target_and_mask_byte_identity",
+                "2_answer_logit_max_abs_diff",
+                "3_loss_scalar_abs_diff",
+                "4_lora_gradient_parity",
+                "5_single_step_adamw_delta",
+                "6_prefix_cache_immutability_and_decode_parity",
+            ):
+                self.assertTrue(res["criteria"][ck]["passed"], msg=f"{ck} failed: {res['criteria'][ck]}")
+            self.assertGreaterEqual(res["criteria"]["4_lora_gradient_parity"]["cos_sim"], 0.9999)
+            self.assertTrue(res["criteria"]["6_prefix_cache_immutability_and_decode_parity"]["parent_cache_intact"])
+            self.assertTrue(res["criteria"]["6_prefix_cache_immutability_and_decode_parity"]["argmax_exact_match"])
+
+            sha_after = hash_lora_snapshot(snapshot_s20_lora_weights(bundle.model))
+            self.assertEqual(sha_after, sha_before)
+            self.assertTrue(torch.equal(named_lora[0][1].grad, sentinel_grad))
+            self.assertIsNone(named_lora[1][1].grad)
+
+    def test_live_host_6criterion_bf16_mock_and_fail_closed_fallback(self) -> None:
+        from research.stage20_rcg_rnd.lora_cache_s20 import hash_lora_snapshot, snapshot_s20_lora_weights
+
+        bf16_cfg, bf16_logit_tol, bf16_loss_tol = build_live_host_parity_config(torch.bfloat16)
+        self.assertEqual(bf16_cfg.cos_min, 0.999)
+        self.assertEqual(bf16_logit_tol, 0.25)
+        self.assertEqual(bf16_loss_tol, 0.05)
+
+        bundle = self._make_mock_bundle_with_lora(dtype=torch.bfloat16, nonzero_lora_b=True)
+        sha_before = hash_lora_snapshot(snapshot_s20_lora_weights(bundle.model))
+        views = self._make_mixed_len_views(bundle.tokenizer)
+        res = certify_live_host_batch_vs_serial_6criterion(
+            bundle,
+            views,
+            batch_size=4,
+            gate_mode="prefix_latched",
+            verify_prefix_cache=True,
+        )
+        assert_finite_json(res)
+        self.assertFalse(res["is_synthetic_toy"])
+        self.assertTrue(res["host_model_verified"])
+        self.assertEqual(res["compute_dtype"], "torch.bfloat16")
+        self.assertEqual(
+            res["recommended_mode"],
+            "BATCHED_CACHED" if res["all_passed"] else "SERIAL_B1_UNCACHED",
+        )
+        self.assertTrue(res["lora_weights_restored_exact"])
+        self.assertEqual(hash_lora_snapshot(snapshot_s20_lora_weights(bundle.model)), sha_before)
+
+        # Fail-closed check: impossible logit tolerance must force SERIAL_B1_UNCACHED & restore weights
+        bundle_fp32 = self._make_mock_bundle_with_lora(dtype=torch.float32, nonzero_lora_b=True)
+        sha_fp_before = hash_lora_snapshot(snapshot_s20_lora_weights(bundle_fp32.model))
+        views_fp = self._make_mixed_len_views(bundle_fp32.tokenizer)
+        res_fail = certify_live_host_batch_vs_serial_6criterion(
+            bundle_fp32,
+            views_fp,
+            batch_size=4,
+            gate_mode="prefix_latched",
+            verify_prefix_cache=True,
+            logit_max_abs_tol=-1.0,
+        )
+        assert_finite_json(res_fail)
+        self.assertFalse(res_fail["all_passed"])
+        self.assertEqual(res_fail["recommended_mode"], "SERIAL_B1_UNCACHED")
+        self.assertFalse(res_fail["criteria"]["2_answer_logit_max_abs_diff"]["passed"])
+        self.assertFalse(res_fail["criteria"]["6_prefix_cache_immutability_and_decode_parity"]["passed"])
+        self.assertTrue(res_fail["lora_weights_restored_exact"])
+        self.assertEqual(hash_lora_snapshot(snapshot_s20_lora_weights(bundle_fp32.model)), sha_fp_before)
+
+    def test_live_host_6criterion_frozen_gate_skip_cache_and_validation(self) -> None:
+        from research.stage20_rcg_rnd.lora_cache_s20 import build_mock_host_bundle
+
+        bundle_no_lora = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+        views = self._make_mixed_len_views(bundle_no_lora.tokenizer)
+        with self.assertRaises(ValueError):
+            certify_live_host_batch_vs_serial_6criterion(bundle_no_lora, views, batch_size=4)
+
+        bundle = self._make_mock_bundle_with_lora(dtype=torch.float32, nonzero_lora_b=True)
+        with self.assertRaises(ValueError):
+            certify_live_host_batch_vs_serial_6criterion(bundle, views[:2], batch_size=4)
+
+        res_frozen = certify_live_host_batch_vs_serial_6criterion(
+            bundle,
+            views,
+            batch_size=4,
+            gate_mode="frozen",
+            verify_prefix_cache=False,
+        )
+        assert_finite_json(res_frozen)
+        self.assertTrue(res_frozen["all_passed"], msg=f"frozen failed: {res_frozen['failure_reasons']}")
+        self.assertFalse(res_frozen["prefix_cache_verified"])
+        self.assertTrue(res_frozen["criteria"]["6_prefix_cache_immutability_and_decode_parity"]["skipped"])
+        self.assertEqual(res_frozen["recommended_mode"], "BATCHED_CACHED")
 
 
 if __name__ == "__main__":
