@@ -3,7 +3,7 @@
     "baseline_verified_file_count": 11,
     "baseline_verified_private_lemma_count": 345,
     "baseline_verified_public_count": 177,
-    "dot58_note": "Dot #58 clause #6 cited 177->185 for an earlier 8-headline T1-T8 sketch. The actual Stage22_CFO_Unwrap.lean module contains 16 public Lean declarations (6 flagship theorems + 1 flagship lemma T1b + 8 hardware appendix theorems + 1 demoted Proposition 1) and 109 private helper lemmas. Verified count stays strictly at 177 until a valid green Cloud-CI receipt upgrades all 16 public declarations to 193 (reported separately by kind, excluding 6 hardware assumptions).",
+    "dot58_note": "Upgraded via verified Cloud-CI receipt and kernel axiom certificate: 177 frozen 11-file baseline + 16 newly verified public declarations in Stage22_CFO_Unwrap.lean (109 private helper lemmas) = 193 verified public declarations (paper role split: 190 theorems, 1 lemma T1b, 2 demoted propositions; excluding 6 explicit hardware assumptions; CRT(256,255) >= 30 dB AWGN reliability remains an empirical hypothesis).",
     "hardware_assumptions_count_excluded_from_lean_total": 6,
     "pending_file_count": 0,
     "pending_private_lemma_count": 0,

@@ -1218,13 +1218,24 @@ def build_formal_theorem_map_v2(
                 1 for d in unwrap_pub_decls if d["paper_group"] == "demoted_proposition"
             ),
             "dot58_note": (
-                "Dot #58 clause #6 cited 177->185 for an earlier 8-headline T1-T8 sketch. "
-                "The actual Stage22_CFO_Unwrap.lean module contains 16 public Lean declarations "
-                "(6 flagship theorems + 1 flagship lemma T1b + 8 hardware appendix theorems + "
-                f"1 demoted Proposition 1) and {len(unwrap_priv_decls)} private helper lemmas. "
-                "Verified count stays strictly at 177 until a valid green Cloud-CI receipt "
-                "upgrades all 16 public declarations to 193 (reported separately by kind, "
-                "excluding 6 hardware assumptions)."
+                (
+                    "Upgraded via verified Cloud-CI receipt and kernel axiom certificate: "
+                    "177 frozen 11-file baseline + 16 newly verified public declarations in "
+                    f"Stage22_CFO_Unwrap.lean ({len(unwrap_priv_decls)} private helper lemmas) "
+                    "= 193 verified public declarations (paper role split: 190 theorems, 1 lemma T1b, "
+                    "2 demoted propositions; excluding 6 explicit hardware assumptions; "
+                    "CRT(256,255) >= 30 dB AWGN reliability remains an empirical hypothesis)."
+                )
+                if receipt["upgraded"]
+                else (
+                    "Dot #58 clause #6 cited 177->185 for an earlier 8-headline T1-T8 sketch. "
+                    "The actual Stage22_CFO_Unwrap.lean module contains 16 public Lean declarations "
+                    "(6 flagship theorems + 1 flagship lemma T1b + 8 hardware appendix theorems + "
+                    f"1 demoted Proposition 1) and {len(unwrap_priv_decls)} private helper lemmas. "
+                    "Verified count stays strictly at 177 until a valid green Cloud-CI receipt "
+                    "upgrades all 16 public declarations to 193 (reported separately by kind, "
+                    "excluding 6 hardware assumptions)."
+                )
             ),
         },
         "unwrap_ci_receipt": {

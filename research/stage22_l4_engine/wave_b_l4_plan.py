@@ -77,7 +77,7 @@ def build_default_wave_b_manifest(
             "est_cu": 0.11,
             "max_cu": 0.50,
             "max_vram_gib": 18.0,
-            "primary_codec": "base_352",
+            "primary_codec": "base352",
             "padding_side": "right",
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
@@ -98,7 +98,7 @@ def build_default_wave_b_manifest(
             "est_cu": 0.68,
             "max_cu": 1.25,
             "max_vram_gib": 19.0,
-            "primary_codec": "base_352",
+            "primary_codec": "base352",
             "padding_side": "right",
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
@@ -119,7 +119,7 @@ def build_default_wave_b_manifest(
             "est_cu": 0.27,
             "max_cu": 0.75,
             "max_vram_gib": 18.5,
-            "primary_codec": "base_352",
+            "primary_codec": "base352",
             "padding_side": "right",
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
@@ -140,7 +140,7 @@ def build_default_wave_b_manifest(
             "est_cu": 3.60,
             "max_cu": 5.00,
             "max_vram_gib": 19.0,
-            "primary_codec": "base_352",
+            "primary_codec": "base352",
             "padding_side": "right",
             "use_expand_fork": False,
             "mamba_ssm_dtype": "float32",
@@ -214,7 +214,7 @@ def build_default_wave_b_manifest(
             "isolate_q_gate": False,  # C-QGate / M2-act vs M6-act
             "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
             "method": "track1c_conjugation_r2",
-            "requires_e1_signoff": False,
+            "requires_e1_signoff": True,
             "gate": "M2-act - M6-act >= +1.0 logit (p<0.025), SIGN>=15/32, PHASE_IM>=7/32, flip>=85%",
             "auto_stop_gpu_on_fail": True,
         },
@@ -235,7 +235,7 @@ def build_default_wave_b_manifest(
             "isolate_q_gate": False,
             "rslora_numerator": S22_L4_RSLORA_NUMERATOR,
             "method": "s5_crossarch_and_track1d",
-            "requires_e1_signoff": False,
+            "requires_e1_signoff": True,
             "gate": "RuleHost < 20% vs LLM >= 80% on Track 1D; S5 L7/L31 cross-arch verdict",
             "auto_stop_gpu_on_fail": True,
         },
@@ -380,6 +380,9 @@ def validate_wave_b_manifest(manifest: dict[str, Any]) -> dict[str, Any]:
 
         if not bool(st.get("auto_stop_gpu_on_fail", False)):
             errors.append(f"Stage {sid} must enable auto_stop_gpu_on_fail=True")
+
+        if sid in {"Q6", "Q7"} and st.get("requires_e1_signoff") is not True:
+            errors.append(f"Stage {sid} must require independent E1 sign-off (Dot #59 Choice A)")
 
     missing = [req for req in REQUIRED_STAGE_IDS if req not in seen_set]
     if missing:

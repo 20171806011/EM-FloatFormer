@@ -139,7 +139,7 @@ Inventoried **`33`** finite, BOM-free JSON receipts across `research/stage22_{ho
 | `W08` | `research/stage22_l4_engine` | 8 | 12 | `LF_NORMALIZED` | `PASS` | M14 parity-gated L4 engine & Wave-B Q0-Q7 planner |
 | `W09` | `publication/stage22_review_v31` | 10 | 9 | `RAW_EXACT` | `PASS` | Fail-closed cross-paper verifier v3.1 & baseline audit |
 | `W10` | `research/stage22_r2_audit` | 12 | 21 | `LF_NORMALIZED` | `PASS` | SPLIT_REGISTRY_V2, 8-fixture poison pills & c63 archive |
-| `Q12` | `research/stage22_stats_v2` | 7 | 21 | `LF_NORMALIZED` | `PASS` | Non-zero-margin inference, Beta-Binomial & confirm128 power sim |
+| `Q12` | `research/stage22_stats_v2` | 10 | 21 | `LF_NORMALIZED` | `PASS` | Non-zero-margin inference, Beta-Binomial & confirm128 power sim |
 | `Q14` | `research/stage22_parity_strict` | 8 | 17 | `LF_NORMALIZED` | `PASS` | Strict batch-grad, clip-order, EMA & SwiGLU dtype-exit suite |
 | `Q15` | `research/stage22_c63_forensics` | 7 | 8 | `LF_NORMALIZED` | `PASS` | c63 frequency/prompt-prior forensics & matched-root fixture |
 | `Q16` | `publication/stage22_paper_a_v2` | 5 | 0 | `RAW_EXACT` | `PASS` | Paper A v2 formal manuscript (Cloud-CI-only Lean) |
@@ -148,7 +148,7 @@ Inventoried **`33`** finite, BOM-free JSON receipts across `research/stage22_{ho
 | `Q19` | `publication/stage22_main_ml_v2` | 7 | 8 | `RAW_EXACT` | `PASS` | Main ML Paper v2 skeleton & provenance ledger |
 | `Q20` | `research/stage23_nextgen_proto` | 7 | 11 | `LF_NORMALIZED` | `PASS` | Stage 23 BiPrefix-GDN-v1 & Track 1C-Raw Karatsuba prototype |
 | `Q21` | `research/stage22_waveb_runner` | 7 | 7 | `LF_NORMALIZED` | `PASS` | Fail-closed Wave-B L4 orchestrator & E1 six-package bundler |
-| `Q25` | `research/stage22_dot59_packet` | 8 | 12 | `RAW_EXACT` | `PASS` | Dot #59 Wave-B GPU pre-flight packet generator |
+| `Q25` | `research/stage22_dot59_packet` | 8 | 12 | `LF_NORMALIZED` | `PASS` | Dot #59 Wave-B GPU pre-flight packet generator |
 | `Q27` | `publication/stage22_portfolio_build` | 8 | 11 | `RAW_EXACT` | `PASS` | Zero-overlap 4-manuscript LaTeX compile & audit harness |
 | `Q29` | `research/stage22_formal_sync` | 7 | 7 | `LF_NORMALIZED` | `PASS` | Static Lean 4.36.0 theorem map synchronizer & CI gate |
 | `Q30` | `research/stage22_cu_governor` | 7 | 13 | `LF_NORMALIZED` | `PASS` | L4 VRAM/Roofline/CU governor & Colab watchdog |
@@ -157,11 +157,11 @@ Inventoried **`33`** finite, BOM-free JSON receipts across `research/stage22_{ho
 
 | Frozen Package | Entries | Raw Exact | LF Norm | Missing / Mismatch / Uncovered | Pass | Note |
 | :--- | ---: | ---: | ---: | :---: | :-: | :--- |
-| `research/stage22_evidence` | 10 | 0 | 10 | `0/0/0` | `PASS` |  |
-| `research/stage22_host_1a` | 17 | 0 | 17 | `0/0/0` | `PASS` |  |
+| `research/stage22_evidence` | 10 | 1 | 9 | `0/0/0` | `PASS` |  |
+| `research/stage22_host_1a` | 17 | 6 | 11 | `0/0/0` | `PASS` |  |
 | `research/stage22_host_1a_compact` | 7 | 0 | 7 | `0/0/0` | `PASS` |  |
-| `research/stage22_phys_1b` | 19 | 0 | 19 | `0/0/0` | `PASS` | Additive W04 files tracked in `FORMAL_THEOREM_MAP_V2.json`: `formal/Stage22_CFO_Unwrap.lean`, `formal/UNWRAP_THEOREM_INDEX.md` |
-| `research/stage22_bcont_1c` | 27 | 0 | 27 | `0/0/0` | `PASS` |  |
+| `research/stage22_phys_1b` | 19 | 5 | 14 | `0/0/0` | `PASS` | Additive W04 files tracked in `FORMAL_THEOREM_MAP_V2.json`: `formal/Stage22_CFO_Unwrap.lean`, `formal/UNWRAP_THEOREM_INDEX.md` |
+| `research/stage22_bcont_1c` | 27 | 17 | 10 | `0/0/0` | `PASS` |  |
 | `research/stage22_r2` | 10 | 0 | 10 | `0/0/0` | `PASS` |  |
 | `publication/stage22_paper_a_theory` | 11 | 11 | 0 | `0/0/0` | `PASS` |  |
 | `publication/stage22_paper_b_hardware` | 17 | 17 | 0 | `0/0/0` | `PASS` |  |

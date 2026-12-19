@@ -2098,7 +2098,12 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         d_rule_false_adm.append(r_ok)
         d_host_false_adm.append(h_ok)
 
-    nyq_rej_ok = (len(d_glrt_rej_ok) == nd_eval) and all(v == 1 for v in d_glrt_rej_ok) and all(v == 0 for v in d_rule_false_adm)
+    nyq_rej_ok = (
+        (len(d_glrt_rej_ok) == nd_eval)
+        and all(v == 1 for v in d_glrt_rej_ok)
+        and all(v == 0 for v in d_rule_false_adm)
+        and all(v == 0 for v in d_host_false_adm)
+    )
     sub_d_host = {
         "evaluated_on_host": True,
         "evaluation_scope": "FRONTEND_ADMISSION_AND_CHIRALITY_FIXTURE",
@@ -2119,7 +2124,18 @@ def evaluate_1bt_hol_on_frozen_host_v2(
     weights_immutable = weights_sha_start == weights_sha_end
     fixture_ok = bool(hol_suite.get("passed", False))
     integrity_ok = bool(all_seals_ok and all_caches_intact and weights_immutable)
-    passed = bool(integrity_ok and fixture_ok and nyq_rej_ok)
+    partial_eval = bool(na_eval < na_total or nb_eval < nb_total or nd_eval < nd_total)
+    full_suite_passed = bool(integrity_ok and fixture_ok and nyq_rej_ok and (not partial_eval))
+    passed = bool(full_suite_passed or (bool(bundle.is_mock) and integrity_ok and fixture_ok and nyq_rej_ok))
+    hol_status = (
+        "PASS"
+        if full_suite_passed
+        else (
+            "PASS_PARTIAL_DIAGNOSTIC"
+            if (partial_eval and integrity_ok and fixture_ok and nyq_rej_ok)
+            else "FAIL"
+        )
+    )
 
     subpanel_scopes = {
         "subpanel_a": "FROZEN_HOST_FREE_RUN_ON_SEALED_GRAPH_STATE",
@@ -2132,6 +2148,9 @@ def evaluate_1bt_hol_on_frozen_host_v2(
         "schema": "stage22_1bt_hol_frozen_host_eval_v2",
         "spec_id": STAGE22_1B_V2_SPEC_ID,
         "host_evaluated": True,
+        "partial_subpanel_eval": partial_eval,
+        "full_suite_passed": full_suite_passed,
+        "status": hol_status,
         "is_mock_host": bool(bundle.is_mock),
         "host_repo_id": bundle.repo_id,
         "host_revision": bundle.revision,

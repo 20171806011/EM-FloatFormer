@@ -2369,6 +2369,7 @@ def save_verified_v2_checkpoint(
     wsd: WSDController | None = None,
     history: Sequence[dict[str, Any]] = (),
     source_checkpoint_sha256: str | None = None,
+    codec_name: str = "base352",
 ) -> str:
     snap = snapshot_s22a_v2_lora_weights(model)
     sha = hash_lora_snapshot(snap)
@@ -2376,6 +2377,7 @@ def save_verified_v2_checkpoint(
         "spec_id": S22A_V2_SPEC_ID,
         "domain_prefix": S22A_V2_DOMAIN_PREFIX,
         "stage": str(stage),
+        "codec_name": str(codec_name),
         "step": int(step),
         "total_steps": int(total_steps),
         "is_mock": bool(is_mock),
@@ -2405,6 +2407,7 @@ def load_verified_v2_checkpoint(
     expect_mock: bool,
     expected_config_fingerprint: str | None = None,
     forbid_stage: str | None = None,
+    expected_codec_name: str | None = None,
 ) -> dict[str, Any]:
     if not path.is_file():
         raise FileNotFoundError(f"Missing required Stack v2 checkpoint: {path.name}")
@@ -2418,6 +2421,17 @@ def load_verified_v2_checkpoint(
         raise RuntimeError(f"Checkpoint stage mismatch in {path.name}: expected {expected_stage!r}, got {actual_stage!r}")
     if bool(ckpt.get("is_mock")) != bool(expect_mock):
         raise RuntimeError(f"Checkpoint mock/real mismatch in {path.name}")
+    if expected_codec_name is not None:
+        actual_codec = ckpt.get("codec_name")
+        if actual_codec is None:
+            if not expect_mock or str(expected_codec_name) != "base352":
+                raise RuntimeError(
+                    f"Checkpoint missing codec_name metadata in {path.name} (expected {expected_codec_name!r})"
+                )
+        elif str(actual_codec) != str(expected_codec_name):
+            raise RuntimeError(
+                f"Checkpoint codec_name mismatch in {path.name}: expected {expected_codec_name!r}, got {actual_codec!r}"
+            )
     if expected_config_fingerprint is not None and str(ckpt.get("config_fingerprint")) != str(expected_config_fingerprint):
         raise RuntimeError(f"Resume config fingerprint mismatch in {path.name}")
     lora_state = ckpt.get("lora_state")
@@ -2730,7 +2744,7 @@ def _summarize_control_panel_hits(ev: dict[str, Any], *, count_key: str) -> dict
     b2_comp_hits = int(ev["B2"]["comp_strict_roots"])
     b2_jump_hits = int(ev["B2"]["jump_strict_roots"])
     b2_full_hits = int(ev["B2"]["strict_roots"])
-    total_hits = b1_hits + ab_hits + b2_comp_hits
+    total_hits = b1_hits + ab_hits + b2_comp_hits + b2_jump_hits
     return {
         "mode": str(ev["mode"]),
         count_key: total_hits,
@@ -2992,7 +3006,7 @@ def _train_loop_with_ckpt(
                 model=bundle.model, stage=stage, step=step_idx, total_steps=total_steps,
                 is_mock=mock, init_seed=init_seed, cfg=cfg,
                 optimizer=opt, weighter=weighter, wsd=wsd, history=history,
-                source_checkpoint_sha256=source_ckpt_sha,
+                source_checkpoint_sha256=source_ckpt_sha, codec_name=codec_name,
             )
 
     final_path = out_dir / "checkpoints" / f"{stage}_final.pt"
@@ -3001,7 +3015,7 @@ def _train_loop_with_ckpt(
         model=bundle.model, stage=stage, step=total_steps, total_steps=total_steps,
         is_mock=mock, init_seed=init_seed, cfg=cfg,
         optimizer=opt, weighter=weighter, wsd=wsd, history=history,
-        source_checkpoint_sha256=source_ckpt_sha,
+        source_checkpoint_sha256=source_ckpt_sha, codec_name=codec_name,
     )
     return history, weighter, wsd, opt, final_sha
 
@@ -3132,7 +3146,9 @@ def cmd_run_a_d0r_v2(
     stage_tag = f"D0R_s{eff_seed}" if run_seed is not None else "D0R"
     torch.manual_seed(eff_seed)
     s1_ckpt_path = out_dir / "checkpoints" / "a_s1_final.pt"
-    s1_ckpt = load_verified_v2_checkpoint(s1_ckpt_path, expected_stage="a_s1", expect_mock=mock)
+    s1_ckpt = load_verified_v2_checkpoint(
+        s1_ckpt_path, expected_stage="a_s1", expect_mock=mock, expected_codec_name=codec_name
+    )
 
     bundle = load_s20_host_bundle(device=device, dtype_str=dtype_str, mock=mock)
     ref_bypass = verify_deceptive_text_native_bypass_s20(bundle.model, bundle.tokenizer, device=bundle.device)
@@ -3176,8 +3192,8 @@ def cmd_run_a_d0r_v2(
             "bypass_passed": bypass_after["passed"],
             "d0r_weights_migrated": False,
             "teacher_forcing": True,
-            "power_68_count": ev_p68["B2"]["comp_strict_roots"],
-            "null_68_count": ev_n68["B2"]["comp_strict_roots"],
+            "power_68_count": _summarize_control_panel_hits(ev_p68, count_key="power_68_count")["hit_count"],
+            "null_68_count": _summarize_control_panel_hits(ev_n68, count_key="null_68_count")["hit_count"],
         },
         per_view_diag=pv_diag, clamp_5replay=clamp_5,
         pass_thresh=(0 if mock else S22A_V2_D0R_PASS_THRESH),
@@ -3216,7 +3232,13 @@ def cmd_run_a_s2_v2(
     torch.manual_seed(eff_seed)
     # STRICT ISOLATION: A-S2 resumes ONLY from A-S1, NEVER from A-D0R!
     s1_ckpt_path = source_ckpt if source_ckpt is not None else (out_dir / "checkpoints" / "a_s1_final.pt")
-    s1_ckpt = load_verified_v2_checkpoint(s1_ckpt_path, expected_stage="a_s1", expect_mock=mock, forbid_stage="a_d0r")
+    s1_ckpt = load_verified_v2_checkpoint(
+        s1_ckpt_path,
+        expected_stage="a_s1",
+        expect_mock=mock,
+        forbid_stage="a_d0r",
+        expected_codec_name=codec_name,
+    )
 
     bundle = load_s20_host_bundle(device=device, dtype_str=dtype_str, mock=mock)
     ref_bypass = verify_deceptive_text_native_bypass_s20(bundle.model, bundle.tokenizer, device=bundle.device)
