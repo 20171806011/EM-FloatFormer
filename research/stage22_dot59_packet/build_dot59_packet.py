@@ -76,6 +76,7 @@ F4_GLUE_DIR_REL = "research/stage22_waveb_glue"
 F4_PIPELINE_REL = "research/stage22_waveb_glue/waveb_q0_q5_pipeline.py"
 F4_CE_TEST_REL = "research/stage22_waveb_glue/tests/test_waveb_glue.py"
 COLAB_DRIVER_REL = "research/stage22_colab_driver/colab_waveb_driver.py"
+REMOTE_TEMPLATES_REL = "research/stage22_colab_driver/remote_stage_templates.py"
 PANELS_1BT_REL = "research/stage22_phys_1b_v2/panels_1bt_hol.py"
 FORMAL_MAP_V2_REL = "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V2.json"
 Q13_GATEKEEPER_REL = "research/stage22_ticket_v2/gatekeeper_v2.py"
@@ -2019,6 +2020,115 @@ def audit_dot60_blocker_closures(repo_root: Path) -> dict[str, Any]:
     }
 
 
+def audit_dot61_blocker_closures(repo_root: Path) -> dict[str, Any]:
+    """Read-only AST audit of Dot2API #61 blocker closures (local preflight != scientific sign-off)."""
+    pipe_path = repo_root / F4_PIPELINE_REL
+    ce_path = repo_root / F4_CE_TEST_REL
+    drv_path = repo_root / COLAB_DRIVER_REL
+    tmpl_path = repo_root / REMOTE_TEMPLATES_REL
+    eval_path = repo_root / F3_HOL_HOST_REL
+
+    def _file_tokens(p: Path) -> tuple[set[str], set[str], set[str]]:
+        if not p.is_file():
+            return set(), set(), set()
+        tree = _parse_python_ast(p)
+        if tree is None:
+            return set(), set(), set()
+        names: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name):
+                names.add(node.id)
+            elif isinstance(node, ast.Attribute):
+                names.add(node.attr)
+            elif isinstance(node, ast.alias):
+                names.add(node.asname or node.name)
+            elif isinstance(node, ast.arg):
+                names.add(node.arg)
+        return _top_level_functions(tree), _collect_code_strings(tree), names
+
+    pipe_fn, pipe_str, pipe_nm = _file_tokens(pipe_path)
+    _drv_fn, drv_str, drv_nm = _file_tokens(drv_path)
+    _tmpl_fn, tmpl_str, _tmpl_nm = _file_tokens(tmpl_path)
+    eval_fn, eval_str, _eval_nm = _file_tokens(eval_path)
+    if ce_path.is_file():
+        ce_tree = _parse_python_ast(ce_path)
+        ce_methods = (
+            {n.name for n in ast.walk(ce_tree) if isinstance(n, ast.FunctionDef)}
+            if ce_tree is not None
+            else set()
+        )
+    else:
+        ce_methods = set()
+
+    del pipe_fn
+    items = {
+        "item1_q0_end_to_end_gate": {
+            "checks": {
+                "pipe_missing_q0_error": "Q1 live mode blocked: missing q0/q0_receipt.json" in pipe_str,
+                "pipe_q0_opt_in_diag_only_key": "q0_opt_in_diagnostic_only" in pipe_str,
+                "pipe_q0_receipt_verdict_key": "q0_receipt_verdict" in pipe_str,
+                "driver_forwards_q0_opt_in": "--allow-diagnostic-q0-no-ckpt" in drv_str,
+                "driver_pre_provision_q0_gate": "q0_has_archived_ckpt" in drv_str,
+                "ce01_present": "test_dot61_ce01_live_q1_q0_end_to_end_4cases" in ce_methods,
+            }
+        },
+        "item2_serial_no_cache_all_branches": {
+            "checks": {
+                "pipe_exec_mode_honored_all": "q1_execution_mode_honored_all_branches" in pipe_str,
+                "pipe_primary_exec_mode_executed": "primary_execution_mode_executed" in pipe_str,
+                "eval_serial_no_cache_helper": "_serial_no_cache_generate_s20_strict" in eval_fn,
+                "eval_used_serial_no_cache_field": "used_serial_no_cache_path" in eval_str,
+                "ce02_present": "test_dot61_ce02_integrated_serial_no_cache_primary_controls_and_hol" in ce_methods,
+            }
+        },
+        "item3_runtime_bundle_tokenizer_binding": {
+            "checks": {
+                "pipe_verifies_runtime_bundle_tok": "verify_runtime_bundle_tokenizer_binding" in pipe_nm,
+                "pipe_primary_tok_audit_key": "primary_runtime_tokenizer_binding_audit" in pipe_str,
+                "pipe_hol_tok_audit_key": "hol_runtime_tokenizer_binding_audit" in pipe_str,
+                "eval_verify_runtime_tok_fn": "verify_runtime_bundle_tokenizer_binding" in eval_fn,
+                "ce03_present": "test_dot61_ce03_preflight_tok_ok_but_runtime_bundle_tok_changed_blocks_q5" in ce_methods,
+            }
+        },
+        "item4_frozen_pub128_support_and_verdict_separation": {
+            "checks": {
+                "pipe_frozen_live_n_roots": "Q5_PREREGISTERED_LIVE_N_ROOTS" in pipe_nm,
+                "pipe_frozen_live_ctrl_n": "Q5_PREREGISTERED_LIVE_CTRL_N" in pipe_nm,
+                "pipe_formal_pub128_verified": "formal_pub128_support_verified" in pipe_str,
+                "pipe_reduced_support_verdict": "DIAGNOSTIC_ONLY_REDUCED_SUPPORT" in pipe_str,
+                "pipe_q12_iut_verdict_key": "q12_nonzero_margin_iut_verdict" in pipe_str,
+                "pipe_pub_eval_verdict_key": "public_evaluator_gate_verdict" in pipe_str,
+                "pipe_hol_zero_margin_verdict_key": "hol_zero_margin_mechanism_verdict" in pipe_str,
+                "tmpl_locks_q5_flags": ("--q5-n-roots" in tmpl_str and "--q5-ctrl-n" in tmpl_str),
+                "ce04_present": "test_dot61_ce04_reduced_q5_support_blocks_formal_e1_and_separates_verdicts" in ce_methods,
+            }
+        },
+        "item5_deadline_independent_budget_stop": {
+            "checks": {
+                "driver_cu_safety_reserve": "cu_safety_reserve" in drv_nm,
+                "driver_usage_poll_timeout": "usage_poll_timeout_s" in drv_nm,
+                "driver_deadline_monitor": "deadline_independent_monitor" in drv_str,
+                "driver_semantics_const": "BUDGET_CONTROL_SEMANTICS" in drv_nm,
+            }
+        },
+    }
+    for entry in items.values():
+        chks = entry["checks"]
+        entry["closed"] = all(chks.values())
+        entry["status"] = "CLOSED" if entry["closed"] else "OPEN"
+        entry["missing"] = [k for k, v in chks.items() if not v]
+
+    return {
+        "self_check_note": DOT60_SELF_CHECK_NOTE,
+        "disclaimer": (
+            "Static local preflight verification only; packet self-check is NOT "
+            "live GPU qualification or independent scientific sign-off."
+        ),
+        "items": items,
+        "all_closed": all(v["closed"] for v in items.values()),
+    }
+
+
 def audit_lean_ci_url(
     lean_ci_url: str | None,
     *,
@@ -2304,6 +2414,7 @@ def build_dot59_packet(
     glrt_audit = audit_glrt_calibration_table(repo_root, glrt_calib_path=glrt_calib_path)
     dot59_closures = audit_dot59_blocker_closures(repo_root)
     dot60_closures = audit_dot60_blocker_closures(repo_root)
+    dot61_closures = audit_dot61_blocker_closures(repo_root)
     lean_ci_audit = audit_lean_ci_url(
         lean_ci_url,
         formal_sync_audit=dot59_closures["lean_193"],
@@ -2535,6 +2646,7 @@ def build_dot59_packet(
         "q_modules": q_modules,
         "dot59_blocker_closures": dot59_closures,
         "dot60_blocker_closures": dot60_closures,
+        "dot61_blocker_closures": dot61_closures,
         "self_check_note": DOT60_SELF_CHECK_NOTE,
         "artifacts": {
             "baseline_audit_v31": baseline_audit,
@@ -2700,6 +2812,26 @@ def render_dot59_markdown(checklist: Mapping[str, Any]) -> str:
         lines.append("| Dot #60 Item | Status | Missing Checks |")
         lines.append("| :--- | :--- | :--- |")
         for ikey, ival in (d60.get("items") or {}).items():
+            if not isinstance(ival, Mapping):
+                continue
+            miss = ival.get("missing") or []
+            miss_txt = "none" if not miss else ", ".join(f"`{m}`" for m in miss)
+            lines.append(f"| `{ikey}` | `{ival.get('status')}` | {miss_txt} |")
+        lines.append("")
+
+    # 1d. Dot #61 Blocker Closure Preflight Audit (NOT scientific sign-off)
+    d61 = checklist.get("dot61_blocker_closures")
+    if isinstance(d61, Mapping):
+        lines.append("## 1d. Dot #61 Blocker Closure Preflight (`LOCAL_PREFLIGHT_ONLY_NOT_SCIENTIFIC_SIGNOFF`)")
+        lines.append("")
+        lines.append(
+            f"> **Honest Disclaimer:** `{d61.get('self_check_note', DOT60_SELF_CHECK_NOTE)}` — "
+            f"{d61.get('disclaimer', 'Local static preflight != scientific sign-off.')}"
+        )
+        lines.append("")
+        lines.append("| Dot #61 Item | Status | Missing Checks |")
+        lines.append("| :--- | :--- | :--- |")
+        for ikey, ival in (d61.get("items") or {}).items():
             if not isinstance(ival, Mapping):
                 continue
             miss = ival.get("missing") or []

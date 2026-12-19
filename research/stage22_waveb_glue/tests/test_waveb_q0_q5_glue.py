@@ -12,6 +12,7 @@ import torch
 
 torch.set_num_threads(1)
 
+from research.stage20_rcg_rnd.lora_cache_s20 import S20MockTokenizer
 from research.stage22_codecs_v2 import S22V2_DISQUALIFICATION_TAG_ALPHA63
 from research.stage22_codecs_v2.codecs_signed_s22r2 import MockQwen35CodecTokenizer
 from research.stage22_host_1a_v2 import S22A_V2_DOMAIN_PREFIX, S22A_V2_SPEC_ID
@@ -106,19 +107,26 @@ def _write_live_ckpt(
     return sha
 
 
-def _make_fake_live_tokenizer(*, tok_sha: str = "tok_sha_test", eos_id: int = 248046):
-    tok = MockQwen35CodecTokenizer()
-    tok.eos_token_id = int(eos_id)  # type: ignore[attr-defined]
+def _make_fake_live_tokenizer(*, tok_sha: str = "tok_sha_test", eos_id: int = 6):
+    tok = S20MockTokenizer()
+    tok.eos_token_id = int(eos_id)
+    tok.tokenizer_json_sha256 = tok_sha  # type: ignore[attr-defined]
     meta = {
         "available": True,
         "is_real_qwen_tokenizer": True,
         "repo_id": "Qwen/Qwen3.5-4B",
         "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
         "tokenizer_json_sha256": tok_sha,
-        "vocab_size": int(tok.get_vocab_size()),
+        "vocab_size": int(tok.vocab_size),
         "eos_token_id": int(eos_id),
     }
     return tok, meta
+
+
+def _fake_hol_bundle(tok_obj: object):
+    class _FakeHolBundle:
+        tokenizer = tok_obj
+    return _FakeHolBundle()
 
 
 def _write_valid_live_q1(out_dir: Path, bt: dict, bt_sha: str) -> None:
@@ -287,6 +295,14 @@ def _fake_q5_eval_res(
         "base_split": base_split,
         "n_roots_per_panel": n_roots,
         "ctrl_n_requested": ctrl_n_indep,
+        "panels": list(eval_panels),
+        "frontends": list(COPRIMARY_FRONTENDS_V2),
+        "execution_mode_locked": "BATCHED_CACHED",
+        "execution_mode_executed": "BATCHED_CACHED",
+        "used_cached_batched_path": True,
+        "used_serial_no_cache_path": False,
+        "q1_execution_mode_honored": True,
+        "runtime_tokenizer_binding_audit": {"checked": True, "verified": True},
         "controls_passed": controls_passed,
         "integrity_passed": True,
         "c3_triangle_cut_audit": {"passed": True},
@@ -975,15 +991,15 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
                 tok_obj=tok_obj,
                 tok_meta=tok_meta,
             )
-            fake_eval = _fake_q5_eval_res(n_roots=16, ctrl_n_indep=128, ctrl_k_events=1, controls_passed=True)
+            fake_eval = _fake_q5_eval_res(n_roots=128, ctrl_n_indep=128, ctrl_k_events=1, controls_passed=True)
             with (
                 umock.patch(f"{mod}.try_load_local_qwen35_tokenizer", return_value=(tok_obj, tok_meta)),
                 umock.patch(f"{mod}.run_frozen_host_paired_eval_v2", return_value=fake_eval),
-                umock.patch(f"{mod}._load_frozen_host_for_eval", return_value=(object(), {})),
+                umock.patch(f"{mod}._load_frozen_host_for_eval", return_value=(_fake_hol_bundle(tok_obj), {})),
                 umock.patch(f"{mod}.evaluate_1bt_hol_on_frozen_host_v2", return_value=_fake_hol_host_eval(host_evaluated=True)),
             ):
                 with self.assertRaises(RuntimeError):
-                    run_stage_q5(out_dir=out_dir, device="cpu", dtype_str="float32", mock=False, n_roots=16, ctrl_n=128)
+                    run_stage_q5(out_dir=out_dir, device="cpu", dtype_str="float32", mock=False, n_roots=128, ctrl_n=128)
 
             q5_rec = read_json(out_dir / "q5" / "q5_receipt.json")
             self.assertEqual(q5_rec["verdict"], "FAIL_CONTROLS")
@@ -1019,16 +1035,16 @@ class TestWaveBQ0Q5GlueContracts(unittest.TestCase):
                     tok_obj=tok_obj,
                     tok_meta=tok_meta,
                 )
-                fake_eval = _fake_q5_eval_res(n_roots=16, ctrl_n_indep=128, ctrl_k_events=0, controls_passed=True)
+                fake_eval = _fake_q5_eval_res(n_roots=128, ctrl_n_indep=128, ctrl_k_events=0, controls_passed=True)
                 with (
                     umock.patch(f"{mod}.try_load_local_qwen35_tokenizer", return_value=(tok_obj, tok_meta)),
                     umock.patch(f"{mod}.run_frozen_host_paired_eval_v2", return_value=fake_eval),
-                    umock.patch(f"{mod}._load_frozen_host_for_eval", return_value=(object(), {})),
+                    umock.patch(f"{mod}._load_frozen_host_for_eval", return_value=(_fake_hol_bundle(tok_obj), {})),
                     umock.patch(f"{mod}.evaluate_1bt_hol_on_frozen_host_v2", return_value=hol_ret),
                 ):
                     with self.subTest(hol_ret=hol_ret):
                         with self.assertRaises(RuntimeError):
-                            run_stage_q5(out_dir=out_dir, device="cpu", dtype_str="float32", mock=False, n_roots=16, ctrl_n=128)
+                            run_stage_q5(out_dir=out_dir, device="cpu", dtype_str="float32", mock=False, n_roots=128, ctrl_n=128)
                 q5_rec = read_json(out_dir / "q5" / "q5_receipt.json")
                 self.assertEqual(q5_rec["verdict"], "FAIL_MISSING_HOL_HOST_EVAL")
                 self.assertFalse(q5_rec["e1_signoff_ready"])
