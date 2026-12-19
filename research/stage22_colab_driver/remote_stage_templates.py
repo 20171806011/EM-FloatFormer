@@ -766,6 +766,7 @@ def main() -> int:
     env["TOKENIZERS_PARALLELISM"] = "false"
     env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["PYTHONUNBUFFERED"] = "1"
+    env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     env["EMFF_REPO_DIR"] = str(repo_dir)
     _prev_pypath = env.get("PYTHONPATH", "")
     env["PYTHONPATH"] = f"{repo_dir}{os.pathsep}{_prev_pypath}" if _prev_pypath else str(repo_dir)

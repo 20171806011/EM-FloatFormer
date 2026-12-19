@@ -1317,6 +1317,8 @@ def _run_sign_orientation_probe(
         }
         del bundle, opt
         gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
     p_g = arms_out["paired"]["median_sign_grad_norm"]
     po_g = arms_out["pos_only"]["median_sign_grad_norm"]
@@ -1388,6 +1390,8 @@ def run_stage_q0(
     frozen_ok = (frozen_before == frozen_after)
     del bundle
     gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     probe_steps = Q0_SIGN_PROBE_STEPS
     sign_probe = _run_sign_orientation_probe(device=device, dtype_str=dtype_str, mock=mock, probe_steps=probe_steps)
@@ -1839,6 +1843,8 @@ def run_stage_q2(
     )
     del bundle, opt
     gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     passed = bool(
         bypass_after["passed"]

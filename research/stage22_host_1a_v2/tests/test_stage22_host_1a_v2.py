@@ -723,6 +723,94 @@ class TestStage22Host1AV2(unittest.TestCase):
         self.assertEqual(pv_none["u_gt_v_n"], 0)
         self.assertIsNone(pv_none["u_gt_v_err_a"])
 
+    def test_11_microbatch_accumulation_and_logits_to_keep_exact_parity(self) -> None:
+        from research.stage22_host_1a_v2.train_eval_s22a_v2 import (
+            DynamicEMAFieldWeighter,
+            S22AV2TrainConfig,
+            WSDController,
+            build_s22a_v2_s2_pools,
+            create_s22a_v2_optimizer,
+            forward_s22a_v2_tf_logits_batched,
+            run_s22a_v2_tf_train_step,
+            snapshot_s22a_v2_lora_weights,
+        )
+        from research.stage20_rcg_rnd.lora_cache_s20 import resolve_primary_eos_id
+
+        s2_sm = build_s22a_v2_s2_pools("smoke", n_per_flow=4, verify_oracles=True)
+        pick = list(s2_sm["B2-comp"][:2])
+
+        # Verify micro_batch_size=1 vs micro_batch_size=4 produces matching loss, cos_ga_gb & updated weights
+        results = []
+        for mb in (1, 4):
+            b = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+            inject_s22a_v2_lora(b.model, init_seed=22100, rank=16, p0_act_active_q_only=True, isolate_q_gate=True)
+            eos_id = resolve_primary_eos_id(b.model, b.tokenizer)
+            cfg = S22AV2TrainConfig(
+                stage_name="a_s1",
+                warmup_steps=2,
+                wsd_total_steps=4,
+                wsd_s_end=4,
+                ckpt_every=4,
+                cos_ab_every=1,
+                micro_batch_size=mb,
+            )
+            opt = create_s22a_v2_optimizer(b.model, cfg, device_type="cpu")
+            rec = run_s22a_v2_tf_train_step(
+                b, pick, optimizer=opt, cfg=cfg, weighter=DynamicEMAFieldWeighter(),
+                wsd=WSDController(cfg, total_steps=4), step_1based=1, eos_id=eos_id,
+            )
+            snap = snapshot_s22a_v2_lora_weights(b.model)
+            results.append((rec, snap))
+
+        rec1, snap1 = results[0]
+        rec4, snap4 = results[1]
+        self.assertAlmostEqual(float(rec1["loss"]), float(rec4["loss"]), places=5)
+        self.assertAlmostEqual(float(rec1["cos_ga_gb"]["cos_ga_gb"]), float(rec4["cos_ga_gb"]["cos_ga_gb"]), places=4)
+        self.assertAlmostEqual(float(rec1["cos_ga_gb"]["norm_g_a"]), float(rec4["cos_ga_gb"]["norm_g_a"]), places=4)
+        self.assertAlmostEqual(float(rec1["cos_ga_gb"]["norm_g_b"]), float(rec4["cos_ga_gb"]["norm_g_b"]), places=4)
+        for k in snap1:
+            max_diff = float((snap1[k] - snap4[k]).abs().max().item())
+            self.assertLessEqual(max_diff, 1e-5, f"Weight drift for {k}: {max_diff}")
+
+        # Verify logits_to_keep slicing path when model accepts logits_to_keep kwarg
+        b_ltk = build_mock_host_bundle(hidden_size=64, num_layers=2, dtype=torch.float32)
+        orig_fwd = b_ltk.model.forward
+        seen_ltk: list[int] = []
+
+        def _wrapped_fwd(
+            input_ids=None, attention_mask=None, position_ids=None, past_key_values=None,
+            inputs_embeds=None, use_cache=False, return_dict=True, logits_to_keep: int = 0, **kwargs,
+        ):
+            out = orig_fwd(
+                input_ids=input_ids, attention_mask=attention_mask, position_ids=position_ids,
+                past_key_values=past_key_values, inputs_embeds=inputs_embeds, use_cache=use_cache,
+                return_dict=return_dict, **kwargs,
+            )
+            if int(logits_to_keep) > 0:
+                seen_ltk.append(int(logits_to_keep))
+                out.logits = out.logits[:, -int(logits_to_keep) :, :]
+            return out
+
+        from research.stage22_host_1a_v2.train_eval_s22a_v2 import build_s22a_v2_tf_view, W_10_SUM_FRAME
+        eos_id = resolve_primary_eos_id(b_ltk.model, b_ltk.tokenizer)
+        views = [
+            build_s22a_v2_tf_view(
+                b_ltk.tokenizer, page=pick[0].page_a, query=pick[0].query_a, flow_name="SUM",
+                eos_id=eos_id, stage_name="a_s1", w10_weights=W_10_SUM_FRAME, mode="full",
+            ),
+            build_s22a_v2_tf_view(
+                b_ltk.tokenizer, page=pick[0].page_b, query=pick[0].query_b, flow_name="SUM",
+                eos_id=eos_id, stage_name="a_s1", w10_weights=W_10_SUM_FRAME, mode="full",
+            ),
+        ]
+        ref_out = forward_s22a_v2_tf_logits_batched(b_ltk, views, micro_batch_size=2)
+        b_ltk.model.forward = _wrapped_fwd  # type: ignore[assignment]
+        ltk_out = forward_s22a_v2_tf_logits_batched(b_ltk, views, micro_batch_size=2)
+        self.assertEqual(len(seen_ltk), 1)
+        self.assertLess(seen_ltk[0], 64)
+        for a, c in zip(ref_out, ltk_out):
+            self.assertLessEqual(float((a - c).abs().max().item()), 1e-5)
+
 
 if __name__ == "__main__":
     unittest.main()

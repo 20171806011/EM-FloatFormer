@@ -1212,6 +1212,36 @@ def build_s22a_v2_tf_view(
     )
 
 
+def _cuda_grad_checkpointing_ctx(model: nn.Module, *, enable: bool):
+    """Enable non-reentrant activation checkpointing + `train()` on CUDA, restoring state cleanly."""
+    import contextlib
+
+    @contextlib.contextmanager
+    def _cm():
+        if not enable or not (hasattr(model, "gradient_checkpointing_enable") or hasattr(model, "activation_checkpointing_enable")):
+            yield False
+            return
+        was_training = bool(model.training)
+        was_gc = bool(getattr(model, "is_gradient_checkpointing", False) or getattr(model, "is_activation_checkpointing", False))
+        try:
+            if not was_gc:
+                if hasattr(model, "activation_checkpointing_enable"):
+                    model.activation_checkpointing_enable(activation_checkpointing_kwargs={"use_reentrant": False})
+                else:
+                    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+            model.train(True)
+            yield True
+        finally:
+            model.train(was_training)
+            if not was_gc:
+                if hasattr(model, "activation_checkpointing_disable"):
+                    model.activation_checkpointing_disable()
+                elif hasattr(model, "gradient_checkpointing_disable"):
+                    model.gradient_checkpointing_disable()
+
+    return _cm()
+
+
 def forward_s22a_v2_tf_logits_batched(
     bundle: S20HostBundle,
     views: Sequence[S22ATFViewSpec],
@@ -1221,7 +1251,8 @@ def forward_s22a_v2_tf_logits_batched(
 ) -> list[torch.Tensor]:
     """Right-padded pure-causal TF forward (`B <= micro_batch_size`, NEVER left-pad!).
 
-    Gathers exact `[seq_len_i - K_i : seq_len_i]` answer logits in FP32 per item.
+    Uses `logits_to_keep` when supported so `lm_head` never materializes full-sequence
+    `[B, L, V]` logits, and gathers exact `[seq_len_i - K_i : seq_len_i]` answer logits in FP32.
     """
     if not views:
         return []
@@ -1230,6 +1261,7 @@ def forward_s22a_v2_tf_logits_batched(
     mb = max(1, int(micro_batch_size))
     pad_id = int(getattr(bundle.tokenizer, "pad_token_id", 0) or 0)
     embed_layer = bundle.model.get_input_embeddings()
+    accepts_ltk = _forward_accepts_logits_to_keep_kw(bundle.model)
     outputs: list[torch.Tensor] = []
 
     for start in range(0, len(views), mb):
@@ -1238,6 +1270,10 @@ def forward_s22a_v2_tf_logits_batched(
         seqs = [list(v.p_ids) + list(v.sig_ids) + list(v.s_ids) + list(v.gold_prefix_ids) for v in chunk]
         lens = [len(s) for s in seqs]
         max_len = max(lens)
+        min_start = min(l_i - len(v.target_ids) for v, l_i in zip(chunk, lens))
+        keep_b = max(1, max_len - min_start)
+        eff_min_start = min_start if accepts_ltk else 0
+        ltk_kw = {"logits_to_keep": keep_b} if accepts_ltk else {}
 
         ids_mat = torch.full((bsz, max_len), pad_id, dtype=torch.long, device=dev)
         attn = torch.zeros((bsz, max_len), dtype=torch.long, device=dev)
@@ -1265,11 +1301,14 @@ def forward_s22a_v2_tf_logits_batched(
                 position_ids=pos,
                 use_cache=False,
                 return_dict=True,
+                **ltk_kw,
             )
         logits_all = out.logits
         for i, (v, l_i) in enumerate(zip(chunk, lens)):
             k_len = len(v.target_ids)
-            outputs.append(logits_all[i, l_i - k_len : l_i, :].to(dtype=torch.float32))
+            rel_s = (l_i - k_len) - eff_min_start
+            rel_e = l_i - eff_min_start
+            outputs.append(logits_all[i, rel_s:rel_e, :].to(dtype=torch.float32))
     return outputs
 
 
@@ -1413,37 +1452,120 @@ def run_s22a_v2_tf_train_step(
             views_in_flow.append((va, vop_a))
             views_in_flow.append((vb, vop_b))
 
-        just_views = [v for v, _ in views_in_flow]
-        logits_list = forward_s22a_v2_tf_logits_batched(
-            bundle, just_views, gate_mode="prefix_latched", micro_batch_size=cfg.micro_batch_size
-        )
+        dev = bundle.device
+        dt = bundle.dtype
+        mb = max(1, int(cfg.micro_batch_size))
+        pad_id = int(getattr(bundle.tokenizer, "pad_token_id", 0) or 0)
+        embed_layer = bundle.model.get_input_embeddings()
+        accepts_ltk = _forward_accepts_logits_to_keep_kw(bundle.model)
 
-        sum_pp_for_cos: list[tuple[torch.Tensor, S22ATFViewSpec]] = []
-        obj_terms: list[torch.Tensor] = []
-        for (v, vop), logits_kv in zip(views_in_flow, logits_list):
-            eff_w = w10_now if v.task_type == "SUM" else get_w2_for_stage(cfg.stage_name)
-            ce_v, pp_v, fdict = _per_pos_ce_and_fields(logits_kv, v, override_weights=eff_w)
-            ce_val = float(ce_v.detach().item())
-            loss_sum += ce_val / float(n_views)
-            if v.task_type == "SUM":
-                for fk, fv in fdict.items():
-                    sum_field_accum[fk].append(fv)
-                if vop in S22A_V2_EVAL_VIEWS:
-                    per_view_ce_accum[vop].append(ce_val)
-                if want_cos_ab:
-                    sum_pp_for_cos.append((pp_v, v))
-            else:
-                for fk, fv in fdict.items():
-                    single_field_accum[fk].append(fv)
-            obj_terms.append(ce_v / float(n_views))
+        sum_ga_acc: list[torch.Tensor | None] = [None] * len(lora_params)
+        sum_gb_acc: list[torch.Tensor | None] = [None] * len(lora_params)
+        sum_cos_count = 0
 
-        if want_cos_ab and sum_pp_for_cos:
-            cos_ab_rec = compute_cos_ga_gb_from_sum_positions(sum_pp_for_cos, lora_params)
+        # Execute each micro-batch forward + backward INSIDE modality_gate_context with
+        # non-reentrant CUDA activation checkpointing & logits_to_keep (bit-exact, ~11 GiB peak).
+        with _cuda_grad_checkpointing_ctx(bundle.model, enable=(dev.type == "cuda")):
+            for start in range(0, len(views_in_flow), mb):
+                chunk_pairs = views_in_flow[start : start + mb]
+                chunk = [v for v, _ in chunk_pairs]
+                bsz = len(chunk)
+                seqs = [list(v.p_ids) + list(v.sig_ids) + list(v.s_ids) + list(v.gold_prefix_ids) for v in chunk]
+                lens = [len(s) for s in seqs]
+                max_len = max(lens)
+                min_start = min(l_i - len(v.target_ids) for v, l_i in zip(chunk, lens))
+                keep_b = max(1, max_len - min_start)
+                eff_min_start = min_start if accepts_ltk else 0
+                ltk_kw = {"logits_to_keep": keep_b} if accepts_ltk else {}
 
-        flow_obj = torch.stack(obj_terms).sum()
-        if not flow_obj.requires_grad:
-            raise RuntimeError(f"Stack v2 autograd disconnect on flow={flow_name}")
-        flow_obj.backward()
+                ids_mat = torch.full((bsz, max_len), pad_id, dtype=torch.long, device=dev)
+                attn = torch.zeros((bsz, max_len), dtype=torch.long, device=dev)
+                pos = torch.arange(max_len, dtype=torch.long, device=dev).unsqueeze(0).expand(bsz, max_len).contiguous()
+                sig_mask = torch.zeros((bsz, max_len), dtype=torch.bool, device=dev)
+                for i, (v, seq_i, l_i) in enumerate(zip(chunk, seqs, lens)):
+                    ids_mat[i, :l_i] = torch.tensor(seq_i, dtype=torch.long, device=dev)
+                    attn[i, :l_i] = 1
+                    sig_start = len(v.p_ids)
+                    sig_mask[i, sig_start : sig_start + len(v.sig_ids)] = True
+
+                with torch.no_grad():
+                    seq_emb = embed_layer(ids_mat).to(dtype=dt)
+
+                g_state, _ = build_causal_gate_mask(
+                    "prefix_latched", batch_size=bsz, seq_len=max_len, signal_token_mask=sig_mask, device=dev
+                )
+                with modality_gate_context(g_state):
+                    out = bundle.model(
+                        inputs_embeds=seq_emb,
+                        attention_mask=attn,
+                        position_ids=pos,
+                        use_cache=False,
+                        return_dict=True,
+                        **ltk_kw,
+                    )
+                    logits_all = out.logits
+                    chunk_obj_terms: list[torch.Tensor] = []
+                    chunk_sum_pp: list[torch.Tensor] = []
+                    for i, ((v, vop), l_i) in enumerate(zip(chunk_pairs, lens)):
+                        k_len = len(v.target_ids)
+                        rel_s = (l_i - k_len) - eff_min_start
+                        rel_e = l_i - eff_min_start
+                        logits_kv = logits_all[i, rel_s:rel_e, :].to(dtype=torch.float32)
+                        eff_w = w10_now if v.task_type == "SUM" else get_w2_for_stage(cfg.stage_name)
+                        ce_v, pp_v, fdict = _per_pos_ce_and_fields(logits_kv, v, override_weights=eff_w)
+                        ce_val = float(ce_v.detach().item())
+                        loss_sum += ce_val / float(n_views)
+                        if v.task_type == "SUM":
+                            for fk, fv in fdict.items():
+                                sum_field_accum[fk].append(fv)
+                            if vop in S22A_V2_EVAL_VIEWS:
+                                per_view_ce_accum[vop].append(ce_val)
+                            if want_cos_ab:
+                                chunk_sum_pp.append(pp_v)
+                        else:
+                            for fk, fv in fdict.items():
+                                single_field_accum[fk].append(fv)
+                        chunk_obj_terms.append(ce_v / float(n_views))
+
+                    if want_cos_ab and chunk_sum_pp and lora_params:
+                        sum_cos_count += len(chunk_sum_pp)
+                        loss_a_c = sum(pp[0] for pp in chunk_sum_pp)
+                        loss_b_c = sum(pp[2] for pp in chunk_sum_pp)
+                        ga_c = torch.autograd.grad(loss_a_c, lora_params, retain_graph=True, allow_unused=True)
+                        gb_c = torch.autograd.grad(loss_b_c, lora_params, retain_graph=True, allow_unused=True)
+                        for idx_p, (ga_t, gb_t) in enumerate(zip(ga_c, gb_c)):
+                            if ga_t is not None:
+                                g_cpu = ga_t.detach().to(device="cpu", dtype=torch.float32)
+                                sum_ga_acc[idx_p] = g_cpu if sum_ga_acc[idx_p] is None else (sum_ga_acc[idx_p] + g_cpu)
+                            if gb_t is not None:
+                                g_cpu = gb_t.detach().to(device="cpu", dtype=torch.float32)
+                                sum_gb_acc[idx_p] = g_cpu if sum_gb_acc[idx_p] is None else (sum_gb_acc[idx_p] + g_cpu)
+
+                    chunk_obj = torch.stack(chunk_obj_terms).sum()
+                    if not chunk_obj.requires_grad:
+                        raise RuntimeError(f"Stack v2 autograd disconnect on flow={flow_name}")
+                    chunk_obj.backward()
+                del out, logits_all, chunk_obj, chunk_obj_terms, seq_emb, ids_mat, attn, pos, sig_mask
+
+        if want_cos_ab and sum_cos_count > 0:
+            inv_n = 1.0 / float(sum_cos_count)
+            dot = 0.0
+            sq_a = 0.0
+            sq_b = 0.0
+            for ga_t, gb_t in zip(sum_ga_acc, sum_gb_acc):
+                if ga_t is not None:
+                    gaf = ga_t * inv_n
+                    sq_a += float(gaf.pow(2).sum().item())
+                if gb_t is not None:
+                    gbf = gb_t * inv_n
+                    sq_b += float(gbf.pow(2).sum().item())
+                if ga_t is not None and gb_t is not None:
+                    dot += float(((ga_t * inv_n) * (gb_t * inv_n)).sum().item())
+            na = math.sqrt(sq_a)
+            nb = math.sqrt(sq_b)
+            cos_val = (dot / (na * nb)) if (na > 1e-12 and nb > 1e-12) else 0.0
+            cos_val = max(-1.0, min(1.0, cos_val)) if math.isfinite(cos_val) else 0.0
+            cos_ab_rec = {"norm_g_a": na, "norm_g_b": nb, "cos_ga_gb": cos_val}
 
         g_snapshot = [p.grad.detach().clone() if p.grad is not None else None for p in lora_params]
         nonfinite_grad_count += _count_nonfinite_tensors(g_snapshot)

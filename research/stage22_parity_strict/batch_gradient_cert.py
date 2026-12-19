@@ -1462,10 +1462,25 @@ def certify_live_host_batch_vs_serial_6criterion(
     )
 
     accepts_ltk = _forward_accepts_logits_to_keep_kw(model)
+    gc_enabled_by_cert = False
+    was_gc = bool(
+        getattr(model, "is_gradient_checkpointing", False)
+        or getattr(model, "is_activation_checkpointing", False)
+    )
 
     try:
         model.eval()
         embed_layer = model.get_input_embeddings()
+
+        if dev.type == "cuda" and not was_gc:
+            if hasattr(model, "activation_checkpointing_enable"):
+                model.activation_checkpointing_enable(activation_checkpointing_kwargs={"use_reentrant": False})
+                gc_enabled_by_cert = True
+                model.train(True)
+            elif hasattr(model, "gradient_checkpointing_enable"):
+                model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+                gc_enabled_by_cert = True
+                model.train(True)
 
         # ------------------------------------------------------------------
         # A. Exact Uncached Serial B=1 Reference (zero padding, use_cache=False)
@@ -1501,14 +1516,14 @@ def certify_live_host_batch_vs_serial_6criterion(
                     return_dict=True,
                     **ltk_kw,
                 )
-            logits_kv = out_1.logits[0, -k_i:, :].to(dtype=torch.float32)
-            serial_logits_cpu.append(logits_kv.detach().cpu())
-            tgt_k = ex.target_ids[-k_i:].to(device=dev)
-            w_k = ex.loss_mask[-k_i:].to(device=dev, dtype=torch.float32)
-            loss_i = torch.sum(w_k * F.cross_entropy(logits_kv, tgt_k, reduction="none"))
-            serial_loss_val += float(loss_i.detach().item())
-            if loss_i.requires_grad:
-                loss_i.backward()
+                logits_kv = out_1.logits[0, -k_i:, :].to(dtype=torch.float32)
+                serial_logits_cpu.append(logits_kv.detach().cpu())
+                tgt_k = ex.target_ids[-k_i:].to(device=dev)
+                w_k = ex.loss_mask[-k_i:].to(device=dev, dtype=torch.float32)
+                loss_i = torch.sum(w_k * F.cross_entropy(logits_kv, tgt_k, reduction="none"))
+                serial_loss_val += float(loss_i.detach().item())
+                if loss_i.requires_grad:
+                    loss_i.backward()
             del out_1, logits_kv, loss_i, seq_emb
 
         serial_grads = {name: (p.grad.detach().cpu().clone() if p.grad is not None else None) for name, p in named_lora}
@@ -1547,23 +1562,31 @@ def certify_live_host_batch_vs_serial_6criterion(
                 **ltk_b_kw,
             )
 
-        batched_logits_cpu: list[torch.Tensor] = []
-        batch_loss_t = torch.zeros((), dtype=torch.float32, device=dev)
-        for i, ex in enumerate(serial_examples):
-            l_i = int(ex.input_ids.shape[0])
-            k_i = k_lens[i]
-            rel_s = (l_i - k_i) - eff_min_start
-            rel_e = l_i - eff_min_start
-            logits_i = out_b.logits[i, rel_s:rel_e, :].to(dtype=torch.float32)
-            batched_logits_cpu.append(logits_i.detach().cpu())
-            tgt_k = ex.target_ids[-k_i:].to(device=dev)
-            w_k = ex.loss_mask[-k_i:].to(device=dev, dtype=torch.float32)
-            batch_loss_t = batch_loss_t + torch.sum(w_k * F.cross_entropy(logits_i, tgt_k, reduction="none"))
+            batched_logits_cpu: list[torch.Tensor] = []
+            batch_loss_t = torch.zeros((), dtype=torch.float32, device=dev)
+            for i, ex in enumerate(serial_examples):
+                l_i = int(ex.input_ids.shape[0])
+                k_i = k_lens[i]
+                rel_s = (l_i - k_i) - eff_min_start
+                rel_e = l_i - eff_min_start
+                logits_i = out_b.logits[i, rel_s:rel_e, :].to(dtype=torch.float32)
+                batched_logits_cpu.append(logits_i.detach().cpu())
+                tgt_k = ex.target_ids[-k_i:].to(device=dev)
+                w_k = ex.loss_mask[-k_i:].to(device=dev, dtype=torch.float32)
+                batch_loss_t = batch_loss_t + torch.sum(w_k * F.cross_entropy(logits_i, tgt_k, reduction="none"))
 
-        batched_loss_val = float(batch_loss_t.detach().item())
-        if batch_loss_t.requires_grad:
-            batch_loss_t.backward()
+            batched_loss_val = float(batch_loss_t.detach().item())
+            if batch_loss_t.requires_grad:
+                batch_loss_t.backward()
         del out_b, batch_loss_t, b_emb
+
+        if gc_enabled_by_cert:
+            model.eval()
+            if hasattr(model, "activation_checkpointing_disable"):
+                model.activation_checkpointing_disable()
+            elif hasattr(model, "gradient_checkpointing_disable"):
+                model.gradient_checkpointing_disable()
+            gc_enabled_by_cert = False
 
         cand_grads = {name: (p.grad.detach().cpu().clone() if p.grad is not None else None) for name, p in named_lora}
 
@@ -1628,6 +1651,11 @@ def certify_live_host_batch_vs_serial_6criterion(
             }
         crit6_ok = bool(crit6_report["passed"])
     finally:
+        if gc_enabled_by_cert:
+            if hasattr(model, "activation_checkpointing_disable"):
+                model.activation_checkpointing_disable()
+            elif hasattr(model, "gradient_checkpointing_disable"):
+                model.gradient_checkpointing_disable()
         load_s20_lora_weights(model, orig_lora_snap)
         for name, p in named_lora:
             p.grad = orig_grads[name]
