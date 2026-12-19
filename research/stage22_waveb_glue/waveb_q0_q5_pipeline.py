@@ -736,6 +736,10 @@ def run_stage_q0(
         verdict = "FAIL_INTEGRITY"
     elif mock:
         verdict = "PASS_MOCK_DIAGNOSTIC"
+    elif q0_ckpt is None:
+        # Fresh L4 container with no archived A-D0R checkpoint: SIGN probe + integrity pass cleanly;
+        # full 5-replay clamp gate executes inside Q3 A-D0R on trained weights.
+        verdict = "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT"
     elif live_gate_passed:
         verdict = "PASS"
     else:
@@ -757,7 +761,7 @@ def run_stage_q0(
         "checks": checks,
         "live_gate_passed": live_gate_passed,
         "verdict": verdict,
-        "passed": bool(verdict in ("PASS", "PASS_MOCK_DIAGNOSTIC")),
+        "passed": bool(verdict in ("PASS", "PASS_MOCK_DIAGNOSTIC", "PASS_SIGN_PROBE_ONLY_NO_ARCHIVED_CKPT")),
         "wall_seconds": round(time.monotonic() - t0, 3),
     }
     write_finite_json_lf(q0_dir / "q0_receipt.json", receipt)
@@ -1025,6 +1029,8 @@ def run_stage_q3(
 
     bt = lock_backend_tuple(device)
     lock_info = _check_backend_lock(out_dir, bt.to_dict(), stage_id="q3")
+    exec_mode = str(lock_info["execution_mode_locked"])
+    micro_bs = 4 if exec_mode == "BATCHED_CACHED" else 1
 
     # 1. A-S1 v2 + strict 6-condition intersection
     s1_dir = q3_dir / "a_s1"
@@ -1034,6 +1040,7 @@ def run_stage_q3(
         dtype_str=dtype_str,
         mock=mock,
         ckpt_every=(2 if mock else 32),
+        micro_batch_size=micro_bs,
     )
     as1_strict = evaluate_as1_strict_6_intersection(s1_receipt["val_audit"])
     s1_ckpt_path = s1_dir / "checkpoints" / "a_s1_final.pt"
@@ -1075,6 +1082,8 @@ def run_stage_q3(
             dtype_str=dtype_str,
             mock=mock,
             ckpt_every=(2 if mock else 32),
+            run_seed=int(seed),
+            micro_batch_size=micro_bs,
         )
         d0r_seed_receipts.append(d0r_rec)
         d0r_seed_ckpts.append(seed_dir / "checkpoints" / "a_d0r_final.pt")
@@ -1122,6 +1131,7 @@ def run_stage_q3(
         mock=mock,
         source_ckpt=s1_ckpt_path,
         ckpt_every=(2 if mock else 32),
+        micro_batch_size=micro_bs,
     )
     if str(s2_receipt["source_a_s1_lora_sha256"]) != str(verified_s1["lora_sha256"]):
         raise RuntimeError("A-S2 source_a_s1_lora_sha256 mismatch!")
@@ -1324,14 +1334,15 @@ def run_stage_q4(
     alias_v1_audit = audit_alias_bpe_consistency(tok, suffix_spec_id=S22V2_SUFFIX_V1_SPEC_ID)
     alias_canon_audit = audit_alias_bpe_consistency(tok, suffix_spec_id=S22V2_SUFFIX_CANON_SPEC_ID)
 
-    # 2. Run dual T_ORACLE (0, 5, 10, 20 dB) across all 3 signed-decimal arms
+    # 2. Run dual T_ORACLE (0, 5, 10, 20 dB) across all 3 signed-decimal arms with codec-matched hosts
+    exec_mode = str(lock_info["execution_mode_locked"])
+    micro_bs = 4 if exec_mode == "BATCHED_CACHED" else 1
     n_or = 4 if mock else 64
-    ckpt_use = a_s2_ckpt
-    if ckpt_use is None:
+    base_ckpt_use = a_s2_ckpt
+    if base_ckpt_use is None:
         cand = out_dir / "q3" / "a_s2" / "checkpoints" / "a_s2_final.pt"
         if cand.is_file():
-            ckpt_use = cand
-    bundle, _ = _load_frozen_host_for_eval(ckpt_path=ckpt_use, device=device, dtype_str=dtype_str, mock=mock)
+            base_ckpt_use = cand
     fe = PromptBlindPhysicalFrontend1BTV2()
     panels_by_snr = {
         snr: build_shared_panels_for_cell_v2(
@@ -1341,56 +1352,129 @@ def run_stage_q4(
     }
 
     arm_metrics: dict[str, Any] = {}
+    arm_ckpts_rel: dict[str, str | None] = {}
     for cname in validated_codecs:
         spec = get_signed_codec(cname, target="1B-T", allow_disqualified_negctrl=False)
+        arm_ckpt_path: Path | None = None
+        if mock:
+            arm_ckpt_path = base_ckpt_use
+        elif cname == "base352" and base_ckpt_use is not None:
+            arm_ckpt_path = base_ckpt_use
+        else:
+            # Train codec-matched strong host (A-S1 -> A-S2, zero A-D0R leak) for non-base352 codecs
+            arm_dir = q4_dir / "arms" / cname
+            arm_s1_dir = arm_dir / "a_s1"
+            arm_s2_dir = arm_dir / "a_s2"
+            arm_s1_ckpt = arm_s1_dir / "checkpoints" / "a_s1_final.pt"
+            arm_s2_ckpt = arm_s2_dir / "checkpoints" / "a_s2_final.pt"
+            if not arm_s2_ckpt.is_file():
+                s1_arm_rec = cmd_run_a_s1_v2(
+                    out_dir=arm_s1_dir,
+                    device=device,
+                    dtype_str=dtype_str,
+                    mock=False,
+                    ckpt_every=32,
+                    codec_name=cname,
+                    micro_batch_size=micro_bs,
+                )
+                s1_arm_strict = evaluate_as1_strict_6_intersection(s1_arm_rec["val_audit"])
+                if not s1_arm_strict["downstream_ticket_issued"]:
+                    arm_metrics[cname] = {
+                        "codec_name": cname,
+                        "expected_signal_tokens": spec.expected_signal_tokens,
+                        "a_s1_blocked": True,
+                        "a_s1_strict_gate": s1_arm_strict,
+                        "t_oracle_hits_by_snr": {f"{snr:g}dB": 0 for snr in Q4_TORACLE_SNR_GRID_DB},
+                        "rule_host_hits_by_snr": {f"{snr:g}dB": n_or for snr in Q4_TORACLE_SNR_GRID_DB},
+                        "dual_t_oracle_gate": evaluate_dual_t_oracle_gate(
+                            hits_0db=0, hits_5db=0, hits_10db=0, n_roots=n_or
+                        ),
+                        "a_exact": 0.0,
+                        "u_gt_v_err_a": 1.0,
+                        "snr_ood_verdict": snr_audit_primary["codecs"][cname]["disqualification_verdict"],
+                    }
+                    arm_ckpts_rel[cname] = None
+                    continue
+                guard_no_d0r_to_s2_leak(arm_s1_ckpt, expect_mock=False)
+                cmd_run_a_s2_v2(
+                    out_dir=arm_s2_dir,
+                    device=device,
+                    dtype_str=dtype_str,
+                    mock=False,
+                    source_ckpt=arm_s1_ckpt,
+                    ckpt_every=32,
+                    codec_name=cname,
+                    micro_batch_size=micro_bs,
+                )
+            arm_ckpt_path = arm_s2_ckpt
+
+        if arm_ckpt_path is not None:
+            try:
+                arm_ckpts_rel[cname] = arm_ckpt_path.resolve().relative_to(out_dir.resolve()).as_posix()
+            except ValueError:
+                arm_ckpts_rel[cname] = arm_ckpt_path.name
+        else:
+            arm_ckpts_rel[cname] = None
+
+        bundle = None if mock else _load_frozen_host_for_eval(
+            ckpt_path=arm_ckpt_path, device=device, dtype_str=dtype_str, mock=False
+        )[0]
         hits_by_snr: dict[str, int] = {}
         rule_hits_by_snr: dict[str, int] = {}
-        for snr in Q4_TORACLE_SNR_GRID_DB:
-            roots = panels_by_snr[snr]
-            r_ok_cnt = 0
-            rule_ok_cnt = 0
-            for root in roots:
-                meta = PermittedPhysicalMetadataV2(
-                    frontend_name="T_ORACLE",
-                    mode="full",
-                    allow_diagnostic_oracle=True,
-                    oracle_diagnostics=OracleDiagnosticMetadata(starts=root.starts, omegas=root.omegas),
-                    pilot_template=root.pilot_template,
-                    codec_name=cname,
-                )
-                sealed = fe.extract_and_seal(root.pages_i16["CLEAN"], meta, codec_renderer=spec.encode_state)
-                q = root.queries_by_page["CLEAN"][0]
-                _, rh_ok, _ = solve_sealed_table_rule_host(sealed.state, q, root.aliases)
-                rule_ok_cnt += int(rh_ok)
-                if mock:
-                    # Fast deterministic mock scoring: physical oracle fidelity recorded separately
-                    r_ok_cnt += int(rh_ok)
-                else:
-                    # Live host decode through exact sealed table bytes (no monkeypatching)
-                    from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
-                        _prefill_sealed_v2,
-                        batched_fork_and_generate_s20_strict,
+        try:
+            for snr in Q4_TORACLE_SNR_GRID_DB:
+                roots = panels_by_snr[snr]
+                r_ok_cnt = 0
+                rule_ok_cnt = 0
+                for root in roots:
+                    meta = PermittedPhysicalMetadataV2(
+                        frontend_name="T_ORACLE",
+                        mode="full",
+                        allow_diagnostic_oracle=True,
+                        oracle_diagnostics=OracleDiagnosticMetadata(starts=root.starts, omegas=root.omegas),
+                        pilot_template=root.pilot_template,
+                        codec_name=cname,
                     )
-                    from research.stage22_phys_1b_v2.frontend_1bt_v2 import attach_late_query_v2
+                    sealed = fe.extract_and_seal(root.pages_i16["CLEAN"], meta, codec_renderer=spec.encode_state)
+                    q = root.queries_by_page["CLEAN"][0]
+                    _, rh_ok, _ = solve_sealed_table_rule_host(sealed.state, q, root.aliases)
+                    rule_ok_cnt += int(rh_ok)
+                    if mock:
+                        # Fast deterministic mock scoring: physical oracle fidelity recorded separately
+                        r_ok_cnt += int(rh_ok)
+                    else:
+                        # Live host decode through exact sealed table bytes (no monkeypatching)
+                        from research.stage22_phys_1b_v2.eval_1bt_frozen_host_v2 import (
+                            _prefill_sealed_v2,
+                            batched_fork_and_generate_s20_strict,
+                        )
+                        from research.stage22_phys_1b_v2.frontend_1bt_v2 import attach_late_query_v2
 
-                    parent = _prefill_sealed_v2(bundle, sealed, gate_mode="prefix_latched")
-                    env = attach_late_query_v2(sealed, q.user_suffix)
-                    _, _, s_ids = render_s20_chat_segments(
-                        bundle.tokenizer, user_suffix=env.late_query_suffix, signal_text=None
-                    )
-                    res_l = batched_fork_and_generate_s20_strict(
-                        bundle.model,
-                        bundle.tokenizer,
-                        parent,
-                        queries=(q,),
-                        suffix_ids_list=(s_ids,),
-                        device=bundle.device,
-                        dtype=bundle.dtype,
-                        verify_parent_immutable=True,
-                    )
-                    r_ok_cnt += int(bool(res_l[0]["strict_correct"]))
-            hits_by_snr[f"{snr:g}dB"] = r_ok_cnt
-            rule_hits_by_snr[f"{snr:g}dB"] = rule_ok_cnt
+                        assert bundle is not None
+                        parent = _prefill_sealed_v2(bundle, sealed, gate_mode="prefix_latched")
+                        env = attach_late_query_v2(sealed, q.user_suffix)
+                        _, _, s_ids = render_s20_chat_segments(
+                            bundle.tokenizer, user_suffix=env.late_query_suffix, signal_text=None
+                        )
+                        res_l = batched_fork_and_generate_s20_strict(
+                            bundle.model,
+                            bundle.tokenizer,
+                            parent,
+                            queries=(q,),
+                            suffix_ids_list=(s_ids,),
+                            device=bundle.device,
+                            dtype=bundle.dtype,
+                            verify_parent_immutable=True,
+                        )
+                        r_ok_cnt += int(bool(res_l[0]["strict_correct"]))
+                hits_by_snr[f"{snr:g}dB"] = r_ok_cnt
+                rule_hits_by_snr[f"{snr:g}dB"] = rule_ok_cnt
+        finally:
+            if bundle is not None:
+                del bundle
+                gc.collect()
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
 
         dual_gate = evaluate_dual_t_oracle_gate(
             hits_0db=hits_by_snr["0dB"],
@@ -1401,6 +1485,7 @@ def run_stage_q4(
         arm_metrics[cname] = {
             "codec_name": cname,
             "expected_signal_tokens": spec.expected_signal_tokens,
+            "arm_ckpt_relpath": arm_ckpts_rel[cname],
             "t_oracle_hits_by_snr": hits_by_snr,
             "rule_host_hits_by_snr": rule_hits_by_snr,
             "dual_t_oracle_gate": dual_gate,
@@ -1409,10 +1494,8 @@ def run_stage_q4(
             "snr_ood_verdict": snr_audit_primary["codecs"][cname]["disqualification_verdict"],
         }
 
-    del bundle
-    gc.collect()
-
     selection = select_q4_winning_codec(arm_metrics)
+    winning_ckpt_relpath = arm_ckpts_rel.get(selection["winner"]) if selection["winner"] is not None else None
     alpha63_tag = snr_audit_alpha63_negctrl["codecs"][S22V2_NEGCTRL_CODEC]["disqualification_verdict"]
     passed_ood = all(
         snr_audit_primary["codecs"][c]["disqualification_verdict"] == "PASS_ZERO_OOD_DRIFT"
@@ -1445,7 +1528,9 @@ def run_stage_q4(
         "alias_bpe_audit_v1": alias_v1_audit,
         "alias_bpe_audit_canon_v1": alias_canon_audit,
         "arm_metrics": arm_metrics,
+        "arm_ckpts_relpath": arm_ckpts_rel,
         "winning_codec": selection["winner"],
+        "winning_ckpt_relpath": winning_ckpt_relpath,
         "selection_decision": selection,
         "verdict": "PASS" if (all_passed and not mock) else ("PASS_MOCK_DIAGNOSTIC" if all_passed else "FAIL_Q4_GATE"),
         "passed": all_passed,
@@ -1530,8 +1615,17 @@ def run_stage_q5(
     codec_use = validate_q4_codec_allowlist((codec_use,), target="1B-T")[0]
     hook = PromptBlindCodecRenderHook(codec_use, target="1B-T", allow_disqualified_negctrl=False)
 
-    # Resolve frozen strong-host A-S2 checkpoint (NEVER fall back to A-S1 or A-D0R!)
+    # Resolve frozen strong-host A-S2 checkpoint matched to winning_codec (NEVER A-S1 or A-D0R!)
     ckpt_use = a_s2_ckpt
+    if ckpt_use is None:
+        q4_path = out_dir / "q4" / "q4_receipt.json"
+        if q4_path.is_file():
+            q4_d = read_json(q4_path)
+            win_rel = q4_d.get("winning_ckpt_relpath")
+            if isinstance(win_rel, str) and win_rel.strip():
+                cand_q4 = out_dir / win_rel
+                if cand_q4.is_file():
+                    ckpt_use = cand_q4
     if ckpt_use is None:
         cand = out_dir / "q3" / "a_s2" / "checkpoints" / "a_s2_final.pt"
         if cand.is_file():

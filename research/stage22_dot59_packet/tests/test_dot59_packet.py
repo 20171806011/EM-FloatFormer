@@ -250,7 +250,10 @@ class TestDot59PacketGenerator(unittest.TestCase):
         self.assertEqual(q_status["Q14"], "PRESENT_VERIFIED")
         self.assertEqual(pkt["verdict"], VERDICT_HOLD_WAVE_B_GPU)
         blocker_ids = {b["id"] for b in pkt["blockers"]}
-        self.assertIn("MISSING_GLRT_CALIBRATION_TABLE", blocker_ids)
+        if (REPO_ROOT / "research/stage22_glrt_calib/glrt_calibration_table.json").is_file():
+            self.assertTrue(pkt["artifacts"]["glrt_calibration_table"]["certified"])
+        else:
+            self.assertIn("MISSING_GLRT_CALIBRATION_TABLE", blocker_ids)
         self.assertIn("MISSING_OR_INVALID_LEAN_CI_URL", blocker_ids)
         self.assertIn("MISSING_OR_FAILING_UNIT_TEST_LOG", blocker_ids)
 

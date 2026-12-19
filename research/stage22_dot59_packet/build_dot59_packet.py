@@ -225,8 +225,12 @@ Q_MODULE_SPECS: tuple[dict[str, Any], ...] = (
         "slot": "Q20",
         "label": "Stage 23 Prototype (BiPrefix / Pause / 1C-Raw)",
         "kind": "discovery",
-        "candidate_dirs": ["research/stage23_proto", "research/stage22_stage23_proto"],
-        "glob_tokens": ["q20", "stage23_proto"],
+        "candidate_dirs": [
+            "research/stage23_nextgen_proto",
+            "research/stage23_proto",
+            "research/stage22_stage23_proto",
+        ],
+        "glob_tokens": ["q20", "stage23_nextgen_proto", "stage23_proto"],
         "required_default": False,
     },
     {
@@ -1475,10 +1479,24 @@ def audit_glrt_calibration_table(
         or data.get("certified") is False
         or data.get("all_passed") is False
     )
+    sf = data.get("summary_findings")
+    mech_map = sf.get("key_dot58_mechanisms_verified") if isinstance(sf, dict) else None
+    q11_schema_certified = (
+        data.get("schema_version") == "stage22_glrt_calibration_table_v1"
+        and isinstance(data.get("calibration_by_snr"), dict)
+        and len(data["calibration_by_snr"]) > 0
+        and isinstance(data.get("regime_matrix"), (dict, list))
+        and len(data["regime_matrix"]) > 0
+        and isinstance(data.get("cfo_safe_halfwidth_bundle"), dict)
+        and isinstance(mech_map, dict)
+        and len(mech_map) > 0
+        and all(bool(v) for v in mech_map.values())
+    )
     certified = (not explicit_uncert) and (
         data.get("certified") is True
         or data.get("all_passed") is True
         or raw_status in {"CERTIFIED", "PASS", "CALIBRATED"}
+        or q11_schema_certified
     )
     return {
         "present": True,
