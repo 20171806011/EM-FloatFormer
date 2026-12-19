@@ -1,0 +1,112 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{cite}
+\usepackage{microtype}
+
+\title{Auditing Phase-Coherent RF Holonomy on Real Software-Defined Radios: $\mathbb{CP}^0$ Collapse, Two-Level Receiver Leakage, the \texttt{PB-v2} Replay Design, and the Pre-Registered \texttt{LV5-ANG-v1} Protocol}
+
+\author{Anonymous Authors%
+\thanks{Domain~1 archive tags: \texttt{HISTORICAL\_OFFLINE\_ARCHIVE}, \texttt{ARCHIVE\_REPLAY}, \texttt{IS\_BLIND = false}, \texttt{FRESH\_SHIELDED\_OTA\_8\_4\_8\_PENDING}, \texttt{ZERO\_FABRICATED\_JOULES = true}. \texttt{PB-v2} status: \texttt{DESIGN\_FROZEN\_PENDING\_DATA\_HOST\_REPLAY}. \texttt{LV5-ANG-v1} status: \texttt{PRE\_REGISTERED\_NOT\_YET\_COLLECTED} (\texttt{CONTROLLED\_CABLED\_RF}). Zero LLM tables and zero companion formal-proof overlap.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Phase-coherent radio-frequency (RF) telemetry operators constructed from Bargmann--Wilson loops promise amplitude-free diagnostics for software-defined radio (SDR) receivers. Empirical evaluation on public single-antenna QPSK archives, however, is vulnerable to silent methodological failure: decision-directed slicing collapses phase geometry onto a trivial projective line, upstream receiver preprocessing induces real-axis sign flips, fixed histogram bins manufacture expected calibration error (ECE) explosions under prevalence shift, and monotone tail triggering trades symbol recovery against binary frame-error degradation. We present an audit-first manuscript centered on two verified public SDR corpora (30/30 files, 4{,}019{,}724{,}575 bytes, 449{,}680{,}104 raw complex entries reduced to 9 USRP X310 capture clusters / 2{,}124 test pairs and 102 ADALM-PLUTO 20-column batches / 2{,}040 test columns; OFDM strictly excluded). We disclose six audited findings upfront: (i) exact \texttt{dd\_unit} $\mathbb{CP}^0$ collapse ($r - r_{\mathrm{mag}} = 0.000000$, $0/1{,}033{,}595$ discordant pairs on CTTC $\mathrm{SER} \ge 0.05$; $-3/966{,}959$ with $r_{\mathrm{mag}} > r$ on Pluto Stress $\mathrm{SER} \ge 0.05$; $0.0026\%$--$0.138\%$ $O(1/L)$ angular energy share); (ii) Pluto Stress Brier reversal, where quantile-binned \texttt{dd\_evm} achieves $-20.71\%$ lower Brier score than fixed-bin $r$ ($0.069093$ vs.\ $0.087135$; $r$ is $+26.11\%$ higher) despite $r$ yielding $5.08\times$ lower 10-bin ECE; (iii) Pluto matched-$k$ FER inversion, where \texttt{WILSON\_REPLAY} ($k=474$) worsens binary FER by $+3.0226$~pp ($0.757843$ vs.\ $0.727618$ \texttt{RANDOM\_WOR\_1024}) despite reducing SER by $-1.5024$~pp; (iv) archive confounds including an asymmetric 3-loop ($+4.77$~dB) pre-seal average favoring \texttt{EARLY\_PILOT} (\texttt{L1014}) over 1-loop \texttt{LATE\_PILOT} (\texttt{L1018}, $+4.48$~pp on \texttt{f433\_snr0}, $+0.11$~pp on \texttt{f708\_snr10}), RAM-level antipodal flipping (\texttt{L996}), and omitted 92/102 interior Pluto batches and raw 1{,}024-draw vectors; (v) corrected Pluto Level-2 root cause proving $\operatorname{Im}(\widehat{\mathrm{dc}}_0) \equiv 0$ with real-axis zero-crossing sign flips at $100.0\%$ coverage; and (vi) \texttt{FRESH\_SHIELDED\_OTA\_8\_4\_8\_PENDING} with \texttt{ZERO\_FABRICATED\_JOULES = true}. We then specify the frozen \texttt{PB-v2} CPU replay design (102/102 batches, raw 1{,}024 WOR draws, Moose/Fitz/Kay/soft-LLR baselines, $2\times 2$ fixed vs.\ adaptive 8-quantile ECE/Brier, and nested 5-fold batch-CV Pareto $\mathrm{VoI}(r)$) and the \texttt{PRE\_REGISTERED\_NOT\_YET\_COLLECTED} \texttt{LV5-ANG-v1} single-coax protocol featuring strict triangle-by-triangle iso-radial \texttt{CURVED(+)/(-)} chiral twins ($W_c=(3\pm 4i)/27$), \texttt{FLAT(0)} strictly as a mean-iso-radial auxiliary control, an exhaustive $0/64$ real Gram non-PSD proof, and differential-CFO / envelope-perturbation test designs.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Software-defined radio, Bargmann--Wilson holonomy, anti-shortcut auditing, calibration, expected calibration error, Brier score, pre-registered hardware protocol, QPSK.
+\end{IEEEkeywords}
+
+\section{Introduction and Zero-Overlap Scope}
+Machine learning and statistical signal-processing benchmarks for wireless physical-layer telemetry—across automatic modulation classification \cite{oshea2018over,peng2022survey,boegner2022torchsig,zhang2023adaptive} and RF fingerprinting / specific emitter identification \cite{sankhe2019oracle,alshawabka2020exposing,hanna2022wisig,shen2022towards,jagannath2022comprehensive,shen2023length,shen2023deep,zeng2024multi,kong2024csirff,guo2025smorffi}—face persistent hazards from shortcut learning \cite{geirhos2020shortcut}, calibration-bin bias \cite{guo2017calibration,nixon2019measuring,kumar2019verified,roelofs2022mitigating}, and selective-prediction objective mismatch \cite{geifman2017selective,angelopoulos2023conformal,vanderlaan2024self,zollo2024selective}. While three-point Bargmann invariants \cite{bargmann1964note}, Berry phases \cite{berry1984quantal}, and Wilson loops \cite{wilson1974confinement} motivate gauge-invariant phase-synchronization estimators \cite{singer2011angular,boumal2016nonconvex,liu2023unified}, real single-antenna SDR archives expose a sharp gap between radial decoherence and true angular holonomy.
+
+\textbf{Zero-Overlap Boundary.} This manuscript covers solely real-hardware archive auditing, the \texttt{PB-v2} replay specification, and the pre-registered \texttt{LV5-ANG-v1} single-coax protocol over two public datasets: CTTC Ettus USRP X310 \cite{pastore2021cttc} and ADALM-PLUTO \cite{latha2026pluto}. It contains zero language-model evaluation tables, zero duplicated synthetic-operator benchmark grids, and zero formal theorem-prover scripts (handled in separate companion work).
+
+\section{Corpus Provenance and Upfront Disclosure Ledger}
+All empirical archive results carry strict provenance locks: \texttt{HISTORICAL\_OFFLINE\_ARCHIVE}, \texttt{ARCHIVE\_REPLAY}, \texttt{IS\_BLIND = false}, \texttt{FRESH\_SHIELDED\_OTA\_8\_4\_8\_PENDING}, and \texttt{ZERO\_FABRICATED\_JOULES = true}. Table~\ref{tab:manifest} reconciles exact SHA-256-verified corpus sizes against true cluster-robust statistical units \cite{cameron2011robust}.
+
+\begin{table}[!t]
+\centering
+\caption{Verified Corpus Inventory vs.\ Effective Statistical Units.}
+\label{tab:manifest}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Archive & Files & Exact Bytes & Raw Entries & Effective Units \\
+\midrule
+CTTC USRP X310 \cite{pastore2021cttc} & 28 & 3{,}169{,}277{,}323 & 396{,}034{,}344 & 9 caps (2{,}124 pairs) \\
+ADALM-PLUTO \cite{latha2026pluto} & 1 & 822{,}762{,}822 & 53{,}645{,}760 & 102 b. (2{,}040 cols) \\
+OFDM (excluded) & 1 & 27{,}684{,}430 & 0 admitted & Excluded \\
+\midrule
+\textbf{Total} & \textbf{30/30} & \textbf{4{,}019{,}724{,}575} & \textbf{449{,}680{,}104} & \textbf{9 caps / 102 batches} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We disclose six audited findings upfront:
+\begin{enumerate}
+\item \textbf{Exact \texttt{dd\_unit} $\mathbb{CP}^0$ collapse:} On CTTC $\mathrm{SER}\ge 0.05$, $r - r_{\mathrm{mag}} = 0.000000$ ($0/1{,}033{,}595$ pairs); CTTC FER differs by $+2.664\times 10^{-6}$ ($+3/1{,}126{,}163$); on Pluto Stress $\mathrm{SER}\ge 0.05$, $r_{\mathrm{mag}}$ exceeds $r$ by $3/966{,}959$ ($-3.103\times 10^{-6}$).
+\item \textbf{Pluto \texttt{dd\_evm} Brier reversal:} Quantile-binned \texttt{dd\_evm} yields $-20.71\%$ lower Brier score than fixed-bin $r$ ($0.069093$ vs.\ $0.087135$; $r$ is $+26.11\%$ higher), despite $r$ attaining $5.08\times$ lower 10-bin ECE ($0.002483$ vs.\ $0.012603$) \cite{brier1950verification,murphy1973new,gneiting2007strictly}.
+\item \textbf{Pluto matched-$k$ FER inversion:} At $k=474$, \texttt{WILSON\_REPLAY} lowers SER by $-1.5024$~pp vs.\ \texttt{RANDOM\_WOR\_1024} ($0.166814$ vs.\ $0.181838$, Cantelli one-sided $p\le 0.00574$ \cite{cantelli1929confini}) yet worsens binary FER by $+3.0226$~pp ($0.757843$ vs.\ $0.727618$) and $y_{05}$ by $+3.3637$~pp.
+\item \textbf{\texttt{r\_phi} bin-0 ECE explosion:} Fixed bin $[0,0.05)$ traps $|\Phi_c|\le 0.011$~rad under leave-one-capture-out (LOCO) prevalence shift ($0.3555\to 0.2749/0.3999$), spiking \texttt{f433\_snr0} ECE to $0.8273$ (pooled $0.2386$).
+\item \textbf{Stage~21 archive confounds:} \texttt{lv5\_identifiability\_and\_frechet.py:1014} applies a 3-loop ($+4.77$~dB) pre-seal average to \texttt{EARLY\_PILOT} versus 1-loop \texttt{LATE\_PILOT} (\texttt{L1018}), inflating \texttt{f433\_snr0} by $+4.48$~pp and \texttt{f708\_snr10} by $+0.11$~pp; \texttt{L996} injects $y_{\mathrm{new}} \leftarrow -y_{\mathrm{new}}$ in RAM; 92/102 interior Pluto batches and raw 1{,}024 WOR draws are omitted; \texttt{r27} \texttt{world\_H} gives $\hat{d}=0.6386$ ($B=-0.002594$) and weak-SNR matched check returns \texttt{MODEL\_UNKNOWN} ($c_{13}=-0.0049$).
+\item \textbf{Pluto Level-2 real-axis sign flip:} Coverage is $100.0\%$ (zero header erasures), and $\operatorname{Im}(\widehat{\mathrm{dc}}_0)\equiv 0$ identically; failure stems from $\sqrt{P}-\operatorname{Re}(\widehat{\mathrm{dc}}_0)<0$ flipping phase $0\mapsto\pi$.
+\end{enumerate}
+
+\section{Holonomy Decomposition, $\mathbb{CP}^0$ Mechanism, and Archived LV5 Audit}
+For four equal segments $z_0,\dots,z_3\in\mathbb{C}^L$ and normalized Gram entries $g_{ij}=\langle z_i,z_j\rangle/(\|z_i\|_2\|z_j\|_2)$, every triangle $c=(i,j,k)\in\mathcal{T}$ forms $W_c=g_{ij}g_{jk}g_{ki}$ satisfying
+\begin{equation}
+|1-W_c|^2 = \underbrace{(1-|W_c|)^2}_{r_{\mathrm{mag}}^2} + \underbrace{2|W_c|(1-\cos\Phi_c)}_{|W_c|\,r_\phi^2}, \qquad \Phi_c = \arg W_c,
+\end{equation}
+under standardized $r_\phi = |1 - W_c/|W_c|| = 2\sin(|\Phi_c|/2)\in[0,2]$. Single-antenna QPSK passed through decision-directed slicing (\texttt{dd\_unit}) collapses to $\mathbb{CP}^0$ ($\Phi_c\equiv 0$); global linear CFO is an exact unitary isometry of $W_c$; differential CFO on centered constant pilots yields real Dirichlet kernels ($\Phi_c\in\{0,\pi\}$); and isotropic residual noise yields $(1-|W_c|)^2=\Theta(\sigma^4)$ versus $2|W_c|(1-\cos\Phi_c)=\Theta(\sigma^4/L)$. Four-hundred-trial simulations confirm $0.0026\%$ (\texttt{CTTC} $L=60, 20$~dB) to $0.138\%$ (\texttt{Pluto} $L=25, 0$~dB) angular energy share ($\operatorname{corr}(r,r_{\mathrm{mag}})\ge 0.999985$; Fig.~\ref{fig:cp0}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_cp0_collapse_and_loco_ece.png}
+\caption{Offline archive audit (\texttt{HISTORICAL\_OFFLINE\_ARCHIVE} / \texttt{ARCHIVE\_REPLAY}): (A) \texttt{dd\_unit} $O(1/L)$ angular energy share vs.\ un-sliced \texttt{3blk-QPSK}; (B) CTTC 9-fold LOCO 10-bin ECE exposing fixed $[0,0.05)$ collapse on \texttt{f433\_snr0}; (C) Pluto Stress Brier ($-20.71\%$ for \texttt{dd\_evm}), ECE ($5.08\times$ lower for $r$), and matched-$k$ SER vs.\ FER ($+3.0226$~pp inversion). Vector SVG counterparts are packaged under \texttt{figures/}.}
+\label{fig:cp0}
+\end{figure*}
+
+In archived Pluto matched-$k$ evaluation ($k=474$, 102 batches), \texttt{WILSON\_REPLAY} wins $10/10$ serialized boundary batches vs.\ \texttt{RANDOM\_WOR\_1024} (exact Wilcoxon/sign $p=0.001953$ \cite{wilcoxon1945individual}), while single-capture cyclic CTTC calibration saturates $66.67\%$ ($1{,}416/2{,}124$) of reads. Real-USRP Fr\'echet checks \cite{frechet1951tableaux} hold on $9/9$ captures (pooled $\rho_{\mathrm{pair}}=+0.8289$), and 2-witness vs.\ 3-witness tests yield $p=0.5557$ vs.\ $p=0.0115$, subject to the \texttt{L1014}/\texttt{L996} disclosures above.
+
+\section{Corrected Two-Level Anti-Shortcut Audit}
+Applying \texttt{ZERO\_PHASE} ($\sqrt{P}+0i$) and canonical-$P$-seeded \texttt{RAND\_PHASE} ($\sqrt{P}e^{i\psi_t}$) with $10{,}000$ whole-cluster bootstraps \cite{cameron2011robust} and tie-aware AUROC \cite{hanley1982meaning,delong1988comparing} reveals that Level~1 passes identically ($0.500000$) even though unstripped amplitude shortcuts reach $0.9632$--$0.9955$. Literal Level~2 fails closed on CTTC ($60.97\%$ coverage, FER $0.466238$; phase-pure removal restores $0.500000/0.500000$ at $100.0\%$) and Pluto ($0.465010$ $[0.4392,0.4919]$ $\mathrm{SER}\ge 0.05$, $0.465642$ $[0.4340,0.4972]$ FER, $100.0\%$ coverage). Because the Barker-26 header is scaled by $e^{i\pi/4}$, least-squares estimation on $\sqrt{P}+0i$ guarantees $\operatorname{Im}(\widehat{\mathrm{dc}}_0)\equiv 0$ (verified to $1.11\times 10^{-16}$); negative real values after subtracting $\operatorname{Re}(\widehat{\mathrm{dc}}_0)$ flip phase $0\mapsto\pi$ as an SNR proxy (Fig.~\ref{fig:l2}A). Setting \texttt{dc=F, hdr=F, ucfo=T} (with \texttt{unit\_barker} timing) mathematically forces constant $r=0.0$ ($\mathrm{uniq}=1$, $\mathrm{AUROC}=0.500000$) on strictly positive \texttt{ZERO\_PHASE} inputs.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_pluto_l2_and_voi_design.png}
+\caption{(A) Pluto Level-2 real-axis zero-crossing sign flip ($\operatorname{Im}(\widehat{\mathrm{dc}}_0)=0$); (B) envelope perturbation ceiling $\varepsilon_{\mathrm{crit}}=0.1222$ separating matched-RC on-symbol sampling ($0.017$--$0.019$) from TX-RRC ($0.548$) and $0.5$-sample interpolation ($0.666$); (C) \texttt{3blk-QPSK} strict triangle-by-triangle iso-radial \texttt{CURVED(+)/(-)} vs.\ mean-iso-radial \texttt{FLAT(0)} auxiliary.}
+\label{fig:l2}
+\end{figure*}
+
+\section{Frozen \texttt{PB-v2} Offline Archive Replay Design}
+Status: \texttt{DESIGN\_FROZEN\_PENDING\_DATA\_HOST\_REPLAY} (leaves immutable archive receipts untouched). \texttt{PB-v2} specifies: (1) persisting all \textbf{102/102} Pluto batch rows and raw \textbf{1{,}024}-draw WOR vectors with Phipson--Smyth tail $p=(c+1)/1025$ \cite{phipson2010permutation} and 102-cluster Wilcoxon tests; (2) Pluto Level-2 remediation ablation over \texttt{(dc=F, hdr=F, ucfo=T)} with original vs.\ \texttt{unit\_barker} timing, auditing both \texttt{ZERO\_PHASE} and \texttt{RAND\_PHASE} erasure independence; (3) a $2\times 2$ estimator-by-binning matrix crossing $\{r, r_{\mathrm{mag}}, r_\phi, b_{4,r_\phi}, \text{Moose}, \text{Fitz}, \text{Kay}, \text{soft\_LLR}, \text{dd\_evm}\}$ \cite{kay1989fast,moose1994technique,fitz1994further,mengali1997data,schmidl1997robust} against fixed \texttt{SEC83} vs.\ adaptive 8-quantile bins \cite{roelofs2022mitigating}; (4) \textbf{nested 5-fold batch-grouped Pareto $\mathrm{VoI}(r)$} with pre-registered $w_{\mathrm{ser}}=0.5$ plus full $[0,1]$ sweep and mandatory downgrade to \texttt{SER\_TAIL\_ONLY} if $w_{\mathrm{ser}}=0.5$ fails paired 102-cluster Wilcoxon ($p<0.05$) on both SER and FER vs.\ \texttt{RANDOM\_WOR\_1024}; and (5) \texttt{loop\_matched\_preseal=True} (1-vs-1) plus stratified within-SNR CTTC calibration. Under bounded envelope distortion $\||p|^2-1\|_\infty\le\varepsilon_{\mathrm{ISI}}$, the wrong-branch matched-filter margin holds uniformly for $W=2H\ge 16$ iff $\varepsilon_{\mathrm{ISI}} < \varepsilon_{\mathrm{crit}} = (c_0 - 3/4)/(1+c_0) = 0.122180$, where $c_0 = 1 - (\pi/16)^2/6 = 0.993574$ (Fig.~\ref{fig:l2}B).
+
+\section{Pre-Registered \texttt{LV5-ANG-v1} Single-Coax Protocol}
+Status: \textbf{\texttt{PRE\_REGISTERED\_NOT\_YET\_COLLECTED}} (\texttt{CONTROLLED\_CABLED\_RF}; pending hardware authorization, bench calibration, and physical capture evidence; strictly separate from \texttt{FRESH\_SHIELDED\_OTA\_8\_4\_8\_PENDING}). Using one SDR (Pluto or USRP X310), a 30~dB fixed attenuator, a 0--30~dB step attenuator, and a DC block ($\approx 8{,}150$--$8{,}900$ frames, $\approx 25$--$30$~min at 500~ksym/s) under 4-process OS isolation with CRC32/SHA-256 ACK chains (Fig.~\ref{fig:lv5}):
+\begin{itemize}
+\item \textbf{Block A (Sealed Bits, $p_{\mathrm{old}}=0.10$):} \texttt{strict\_2b\_R0} vs.\ \texttt{strict\_2b\_plus\_1\_fresh} vs.\ \texttt{strict\_3b\_R0} under Holm \cite{holm1979simple} ($\alpha=0.025$ 1-sided, Fr\'echet 90\% power): $q=0.02$ ($N=1{,}184$, $\Delta=+0.0648$), $q=0.10$ ($N=1{,}200$, TOST $\pm 0.02$ \cite{schuirmann1987comparison}), $q=0.25$ ($N=462$, $\Delta=-0.1215$).
+\item \textbf{Block B (Equal-Loop Hardware TX Flip):} 1-loop \texttt{EARLY} vs.\ 1-loop \texttt{LATE}, FPGA/baseband TX $180^\circ$/$+90^\circ$ flips (zero RAM mutation), $A=0.8$, $d\in\{0.00, 0.15\,(N=1{,}005), 0.50\,(N=3{,}339)\}$.
+\item \textbf{Block C (Un-Sliced \texttt{3blk-QPSK}, $L=60$, 20~dB, $N=160$/arm, $\alpha=0.005$):} \texttt{CURVED(+)} ($[1,1,1]|[1,i,1]|[1,-1,1]|[1,-i,1]$) and \texttt{CURVED(-)} form strict triangle-by-triangle iso-radial chiral twins ($W_c=(3\pm 4i)/27$, $|W_c|=5/27$, $r_{\mathrm{mag}}=22/27$, $\Phi_c=\pm 0.9273$~rad, $r_\phi=2/\sqrt{5}$, $18.24\%$ angular share, $\mathrm{std}|W_c|=0$). \texttt{FLAT(0)} ($k=(0,4,5,29)$) is a \textbf{mean-iso-radial auxiliary} control only ($\mathrm{std}|W_c|=0.2964$); exhaustive search over all $2^6=64$ edge-sign assignments confirms $0/64$ real $K_4$ Gram matrices with $|g_{01}|=|g_{12}|=|g_{23}|=|g_{03}|=\sqrt{5}/3$ and $|g_{02}|=|g_{13}|=1/3$ are positive semidefinite (max $\lambda_{\min} = (4-2\sqrt{5})/3 = -0.157379 < 0$), proving exact per-triangle real BPSK matching is impossible. Hard-sliced \texttt{dd\_unit} (aligned by $e^{i\pi/4}$) serves as a zero-collapse negative control. Pre-registered pass gates: $|\Delta r_{\mathrm{mag}}(+,0)|\le 0.015$, $\Delta r(+,0)\ge +0.05$, $|\Delta\Phi(+,-)|\ge 1.70$~rad, $\rho_{\mathrm{rad}}\ge 0.85$.
+\item \textbf{Block D (Witnesses, CFO, and ISI):} Three independent hardware witness chains ($n_{\mathrm{cal}}=400$, Clopper--Pearson gate \cite{clopper1934use}); global CFO $\{0,0.02,0.15\}$~rad/sym; differential CFO enforcing $\Delta\omega L < 2\pi/3$ ($L\le 52$ at $\Delta\omega=0.04$ or $\Delta\omega\le 0.030$ at $L=60$); matched-RC vs.\ $0.5$-sample interpolation testing $\varepsilon_{\mathrm{crit}}=0.1222$.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig3_lv5_ang_v1_protocol.png}
+\caption{Pre-registered \texttt{LV5-ANG-v1} single-coax RF bench schematic (\texttt{CONTROLLED\_CABLED\_RF} --- \texttt{NOT YET COLLECTED}).}
+\label{fig:lv5}
+\end{figure*}
+
+\section{Non-Claims and Reproducibility}
+We make no claims of fresh shielded OTA data, collected \texttt{LV5-ANG-v1} hardware measurements, real-archive \texttt{PB-v2} execution prior to cache mounting, fabricated energy savings, or LLM performance. Deterministic offline verification is executed via \texttt{verify\_and\_build\_ledger.py --check}, \texttt{generate\_paper\_b\_v2\_figures.py}, \texttt{check\_paper\_b\_v2.py}, and \texttt{unittest}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
