@@ -78,7 +78,7 @@ When continuous physical quantities are injected into a pretrained sequence back
 \emph{(C3)}~spherical-square simplex sign-orthant non-convexity, zero-coordinate gradient spikes, sharp Frobenius Jacobian bounds versus Softmax convexity, and $S_d$-equivariance (38 theorems);
 \emph{(C4)}~final-layer additive cross-primitive write collision, unequal-norm two-window Schur collapse, and asymmetric field-weight logistic desynchronization (37 theorems); and
 \emph{(C5)}~$U(1)^d$ phase-blindness of diagonal complex Grams, exact $O(2)$ vs.\ $U(1)$ symmetry quotients, and a tight $3d-2$ chart probe count (17 theorems).
-In addition to cataloguing nine subtle draft inequalities and overclaims that were falsified and corrected during formalization, we prove an explicit \textbf{Scope-Boundary Theorem} showing via constructive escape witnesses that every family \code{C1..C5} depends on its frozen-interface hypotheses and therefore \emph{cannot} be invoked as an impossibility theorem for trainable LoRA adaptation, Softmax cross-entropy, or non-diagonal cross-token attention. This note cleanly decouples these 139 frozen-interface theorems (78.53\% of the 177-theorem verified formal suite) from separate companion manuscripts on signal-level gauge/identifiability theory, real-hardware archive replay, and empirical hybrid-backbone benchmarks.
+In addition to cataloguing nine subtle draft inequalities and overclaims that were falsified and corrected during formalization, we prove an explicit \textbf{Scope-Boundary Theorem} showing via constructive escape witnesses that every family \code{C1..C5} depends on its frozen-interface hypotheses and therefore \emph{cannot} be invoked as an impossibility theorem for trainable LoRA adaptation, Softmax cross-entropy, or non-diagonal cross-token attention. This note stands as a self-contained formalization of these 139 frozen-interface theorems, cleanly decoupled from separate signal-level gauge/identifiability theory, radio-frequency hardware archive audits, and empirical adaptation studies.
 \end{abstract}
 
 \section{Introduction and Portfolio Decoupling}
@@ -96,7 +96,7 @@ This short theory note resolves both issues by isolating the complete \code{Stag
 \end{enumerate}
 
 \paragraph{Zero-Overlap Portfolio Partition.}
-To prevent duplicate publication or theorem recycling across related manuscripts from the same broader research program, Table~\ref{cn:tab:portfolio} establishes an explicit zero-overlap partition. In particular, this note claims \emph{exclusively} the 139 frozen-interface theorems in \code{Stage12Math.C1..C5}; it shares zero main theorems, zero empirical tables, and zero figures with the signal-gauge/identifiability formal monograph (Paper~A, which holds the remaining 38 of the 177 verified theorems), the offline radio-frequency hardware replay audit (Paper~B), the empirical multi-track hybrid-LLM evaluation (Main ML Paper), or the five earlier finite-state memory preprints.
+To prevent duplicate publication or theorem recycling across related manuscripts from the same broader research program, Table~\ref{cn:tab:portfolio} establishes an explicit zero-overlap partition. In particular, this note claims \emph{exclusively} the 139 frozen-interface theorems in \code{Stage12Math.C1..C5}; it shares zero main theorems, zero empirical tables, and zero figures with the separate signal-gauge/identifiability formal monograph (Paper~A), the offline radio-frequency hardware replay audit (Paper~B), empirical hybrid-backbone evaluation studies (Main ML Paper), or the five earlier finite-state memory preprints.
 
 \begin{table}[t]
 \centering
@@ -108,10 +108,10 @@ To prevent duplicate publication or theorem recycling across related manuscripts
 \toprule
 Manuscript & Target Venue Class & Exclusive Mathematical / Empirical Scope & Shared Core \\
 \midrule
-\textbf{This Companion Note} & TMLR / Workshop (Short Theory) & \code{Stage12Math.C1..C5} (\textbf{139} / 177 verified theorems): frozen RMSNorm, numeral-manifold, spherical-simplex, write-collision, and diagonal-Gram obstructions plus LoRA scope boundary. & \textbf{None} \\
-Paper A (Formal Signal) & ITP / CPP / IEEE TIT & Remaining \textbf{38} / 177 verified theorems (6 separate modules): finite-witness identifiability, Fr\'echet bounds, gauge-invariant phase holonomy, CFO non-degeneracy, safe complex shrinkage, exact integer gates. & \textbf{None} \\
+\textbf{This Companion Note} & TMLR / Workshop (Short Theory) & \code{Stage12Math.C1..C5} (\textbf{139} Cloud-CI-verified public theorems across 5 modules): frozen RMSNorm, numeral-manifold, spherical-simplex, write-collision, and diagonal-Gram obstructions plus LoRA scope boundary. & \textbf{None} \\
+Paper A (Formal Signal) & ITP / CPP / IEEE TIT & Signal-level formal theory (separate modules): finite-witness identifiability, Fr\'echet bounds, gauge-invariant phase holonomy, CFO unwrapping, safe complex shrinkage, and exact statistical gates. & \textbf{None} \\
 Paper B (Hardware Audit) & IEEE TSP / D\&B & Offline real-SDR archive replay, two-level anti-shortcut receiver auditing, and calibration/triage analyses (no LLM tables or \code{C1..C5} proofs). & \textbf{None} \\
-Main ML Paper & NeurIPS / ICLR / TMLR & End-to-end empirical adaptation, codec/curriculum studies, cross-architecture controls, and open-specification benchmarks (cites this note via a short boundary summary). & \textbf{None} \\
+Main ML Paper & NeurIPS / ICLR / TMLR & End-to-end empirical adaptation, codec/curriculum studies, cross-architecture controls, and open-specification benchmarks (zero shared theorems or tables with this note). & \textbf{None} \\
 Five Prior Preprints & Archival Preprints & Discrete finite-state memory, destructive-read board matching, symbol-replacement budgets, module-table composition, and bit-flip safe revision. & \textbf{None} \\
 \bottomrule
 \end{tabularx}
@@ -324,7 +324,7 @@ Module & Namespace & Pub.\ Thms & Priv.\ Lemmas & Total & Phys.\ LOC & Code LOC 
 \begin{enumerate}[leftmargin=1.5em,itemsep=0.25em]
 \item \textbf{Frozen-Interface Scope Only:} Every theorem in \code{Stage12Math.C1..C5} proves a deductive consequence of $\mathcal{H}_{\mathrm{frz}}$ (Section~\ref{cn:sec:scope}). None establishes impossibility for full fine-tuning, trainable multi-layer LoRA, Softmax attention, or end-to-end complex-valued architectures.
 \item \textbf{Exact Arithmetic vs.\ Finite Precision:} Proofs operate over exact $\R$ and $\C$. Floating-point rounding (e.g., BF16 half-ULP quantization in gating layers) and symmetric integer clipping (separate real/imaginary rounding) can break exact phase invariance or alter near-tie margins, requiring separate empirical numerical audits.
-\item \textbf{No Empirical Performance Claims Here:} This short note introduces zero new GPU experiments, zero real-hardware RF benchmark results, and zero sealed-split evaluations. Empirical adaptation studies and optimization-saddle diagnostics (e.g., odd-parity zero-slope saddles under zero-initialized LoRA) belong strictly to the separate empirical companion manuscript (Table~\ref{cn:tab:portfolio}).
+\item \textbf{No Empirical Performance Claims Here:} This short note introduces zero new GPU experiments, zero real-hardware RF benchmark results, and zero sealed-split evaluations. Empirical adaptation studies and optimization-saddle diagnostics (e.g., odd-parity zero-slope saddles under zero-initialized LoRA) lie strictly outside this formal note and are out of scope here (Table~\ref{cn:tab:portfolio}).
 \item \textbf{Single-Site vs.\ Multi-Layer Dynamics:} Single-site write bounds (\code{C1}, \code{C2}, \code{C4}) apply directly to isolated residual injections; when earlier injections feed subsequent nonlinear blocks, intermediate activations become coupled functions of prior writes and must be instrumented per layer.
 \end{enumerate}
 

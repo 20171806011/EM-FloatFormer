@@ -1164,6 +1164,45 @@ def _count_by_key(items: list[dict[str, Any]], key: str) -> dict[str, int]:
     return dict(sorted(counts.items()))
 
 
+def _lean_parity_including_additive_stage22(repo_root: Path, lean_c: dict[str, Any]) -> bool:
+    """Accept exact frozen parity OR exact parity after accounting for tracked additive Stage 22 modules."""
+    if lean_c.get("all_totals_in_exact_parity"):
+        return True
+    utp = lean_c.get("unified_totals_parity", {})
+    scan = lean_c.get("independent_static_scan", {})
+    base = lean_c.get("fleet_e_json_totals", {})
+    if not (
+        utp.get("verified_ci_files_match")
+        and utp.get("verified_ci_theorems_match")
+        and utp.get("stage22_cfo_nondeg_run_50314913121_match")
+        and len(scan.get("banned_token_hits", [])) == 0
+    ):
+        return False
+    v3_path = repo_root / "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V3.json"
+    if not v3_path.is_file():
+        return False
+    try:
+        v3_data = _load_json(v3_path)
+    except Exception:
+        return False
+    acct = v3_data.get("accounting", {})
+    add_files = int(acct.get("verified_file_count", 0)) - int(acct.get("baseline_verified_file_count", 0))
+    add_pub = int(acct.get("verified_public_declarations_count", 0)) - int(acct.get("baseline_verified_public_count", 0))
+    add_priv = int(acct.get("verified_private_lemma_count", 0)) - int(acct.get("baseline_verified_private_lemma_count", 0))
+    if add_files <= 0 or add_pub <= 0:
+        return False
+    delta_files = int(scan.get("raw_lean_files", 0)) - int(base.get("lean_file_count", 0))
+    delta_pub = int(scan.get("visibility_axis", {}).get("public_total_raw", 0)) - int(base.get("public_declarations_count", 0))
+    delta_priv = int(scan.get("visibility_axis", {}).get("private_total_raw", 0)) - int(base.get("private_declarations_count", 0))
+    delta_tot = int(scan.get("raw_total_declarations", 0)) - int(base.get("total_declarations", 0))
+    return (
+        delta_files == add_files
+        and delta_pub == add_pub
+        and delta_priv == add_priv
+        and delta_tot == (add_pub + add_priv)
+    )
+
+
 def _run_optional_v2_archive_integrity(repo_root: Path) -> dict[str, Any]:
     """Reuse frozen v2 read-only archive checks when full historical tree is present."""
     required = (
@@ -1185,8 +1224,9 @@ def _run_optional_v2_archive_integrity(repo_root: Path) -> dict[str, Any]:
     p1_c = v2["checks"]["stage22_phase1_live_l4"]
     oc_c = v2["checks"]["overclaims_and_pending"]
     lx_c = v2["checks"]["latex_and_formatting"]
+    lean_parity_ok = _lean_parity_including_additive_stage22(repo_root, lean_c)
     archive_ok = bool(
-        lean_c["all_totals_in_exact_parity"]
+        lean_parity_ok
         and lean_c["ci_provenance_discrepancies"]["count"] == 0
         and bytes_c["canonical_jsons_agree"]
         and p1_c["all_verified"]
@@ -1197,7 +1237,8 @@ def _run_optional_v2_archive_integrity(repo_root: Path) -> dict[str, Any]:
         "executed": True,
         "legacy_v2_verdict": v2["summary"]["verdict"],
         "legacy_v2_open_findings": v2["summary"]["total_findings"],
-        "lean_totals_exact_parity": bool(lean_c["all_totals_in_exact_parity"]),
+        "lean_totals_exact_parity": lean_parity_ok,
+        "lean_totals_frozen_only_parity": bool(lean_c["all_totals_in_exact_parity"]),
         "ci_provenance_discrepancies": int(lean_c["ci_provenance_discrepancies"]["count"]),
         "stage9a_canonical_jsons_agree": bool(bytes_c["canonical_jsons_agree"]),
         "stage22_phase1_live_l4_verified": bool(p1_c["all_verified"]),

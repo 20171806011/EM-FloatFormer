@@ -14,7 +14,11 @@ Read-only LaTeX compilation and cross-submission audit harness for the Stage 22 
   - **(d) Isolated 2-pass `pdflatex` + `bibtex` build:** executes `pdflatex` pass 1, `bibtex` (when external `\bibliography` is present and `bibtex` is on `PATH`), and `pdflatex` pass 2 (plus optional pass 3 if rerun requested), capturing errors, warnings, undefined refs/cites, and overfull/underfull hboxes/vboxes into `portfolio_build_report.json` — or runs a clean syntax-only audit when `pdflatex` is absent or `--skip-compile` is passed.
   - **v3.1 integration:** invokes `run_audit_v31` directly when `research/stage22_evidence/` core files exist.
 - `portfolio_build_report.json` / `portfolio_build_report.md` — Deterministic baseline report generated against the current repository state (volatile compile timings and PDF byte sizes are excluded by `--check`).
-- `tests/test_portfolio_build.py` — Unit and integration test suite covering clean 4-manuscript pass, `.bib` parsing & key errors, unbalanced environments/braces, undefined refs/unused labels, pairwise and Zenodo overlaps, internal token/host-path detection & redaction, `pdflatex` absent fallback, mocked 2-pass `pdflatex`+`bibtex` log parsing & sanitization, and live repository verification.
+- `d12_corpus_policy.json` — Machine-readable D12 3-way cryptographic corpus partition (`ORACLE TX 1-8` Main ML; `ORACLE TX 9-16`, `CTTC`, `Pluto`, `POWDER-RENEW`, `WiSig Days 1-3 + odd RX`, `LoRa`, `RadioML`, `LV5-ANG-v1.1` Paper B; `WiSig Day 4 + even RX` Stage-24 Paper C), global `.tex`/`.bib` ban on raw 7-char ORACLE USRP serials `(?i)\b312[34][0-9a-f]{3}\b` and raw GitHub Actions Run-ID URLs, `can_cannot_rules`, `PAPER_B_SOFT_MRC_QUARANTINE`, and allowlisted mathematical constants.
+- `d12_firewall.py` — 3-layer zero-overlap, corpus-partition, and `.tex`/`.bib` D10 hygiene firewall (Layer 1: expanded theorem IDs, table numeric-tuple SHA-256, figure stems/SHAs, 8-word prose shingles, 5 prior Zenodo preprints; Layer 2: `d12_corpus_policy.json` enforcement + `assert_receipt_respects_can_cannot` + Soft-MRC quarantine; Layer 3: empirical high-precision metric cross-role leak check + `.bib` D10 scrub).
+- `build_and_audit_v2.py` — **Strictly fail-closed** v2 portfolio builder and auditor targeting the 4 canonical `v2` manuscripts directly (retiring legacy V1 fallbacks), propagating ALL syntax, `.bib`, D12 firewall, `v3.2`, static Lean axiom/`bv_decide`, and compile blockers to exit code `2`. Supports `--mode day0` (`paper_a_formal` + `companion_frozen_note`) and `--mode full` (all 4 `v2` manuscripts).
+- `tests/test_portfolio_v2_firewall.py` — Unit tests proving D12 corpus/serial/Run-ID rejection across `.tex` and `.bib`, D9 negation awareness, fail-closed `rc == 2` on any injected blocker, and clean live Day-0 pass.
+- `tests/test_portfolio_build.py` — Legacy v1 harness unit and integration test suite.
 - `SHA256SUMS` — POSIX-sorted pure-LF SHA-256 manifest covering all files in this directory (excluding `SHA256SUMS`).
 
 ## Usage
@@ -31,6 +35,12 @@ python -B publication/stage22_portfolio_build/audit_and_build_portfolio.py --ski
 # Deterministically verify saved report (ignoring compile duration / PDF timestamp bytes)
 python -B publication/stage22_portfolio_build/audit_and_build_portfolio.py --check
 
-# Run unit tests
-python -B -m unittest -v publication.stage22_portfolio_build.tests.test_portfolio_build
+# Fail-closed Day-0 early-ship audit + isolated pdflatex/bibtex compile (Paper A v2 + Companion Note)
+python -B publication/stage22_portfolio_build/build_and_audit_v2.py --mode day0 --compile
+
+# Fail-closed full 4-paper v2 portfolio & D12 firewall audit
+python -B publication/stage22_portfolio_build/build_and_audit_v2.py --mode full --skip-compile
+
+# Run unit tests (v1 + v2 firewall)
+python -B -m unittest -v publication.stage22_portfolio_build.tests.test_portfolio_build publication.stage22_portfolio_build.tests.test_portfolio_v2_firewall
 ```

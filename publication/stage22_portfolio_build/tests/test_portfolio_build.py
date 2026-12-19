@@ -541,9 +541,10 @@ class TestPortfolioBuildHarness(unittest.TestCase):
         report = run_portfolio_audit_and_build(REPO_ROOT, skip_compile=True)
         _assert_finite(report)
         paths = {m["rel_path"] for m in report["manuscripts"]}
-        self.assertIn("publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex", paths)
-        self.assertIn("publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex", paths)
-        self.assertIn("publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md", paths)
+        self.assertIn("publication/stage22_paper_a_v2/main.tex", paths)
+        self.assertIn("publication/stage22_companion_note/main.tex", paths)
+        self.assertIn("publication/stage22_paper_b_v2/PAPER_B_V2_MANUSCRIPT.tex", paths)
+        self.assertIn("publication/stage22_main_ml_v2/main.tex", paths)
         self.assertTrue(report["v31_cross_paper_audit"]["executed"])
         self.assertGreaterEqual(report["v31_cross_paper_audit"]["blocker_count"], 6)
         self.assertFalse(report["summary"]["audit_clean_for_strict"])

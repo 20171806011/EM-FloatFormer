@@ -12,6 +12,7 @@ Fail-closed cross-paper verification engine and zero-overlap 4-manuscript portfo
   - **(c) `D10` Internal-token scrubber:** Flags `Fleet-*`, `Dot2API` / internal review tags, `colab`, `CU` balances/units, raw commit SHAs, host paths, emails, and local OS usernames in manuscript `.tex` (and manuscript `.md`) files.
   - **(c) `D11` Bibliography freshness:** Requires `max_ext_ref_year >= 2022` and `>= 65%` external citations per submission manuscript (tracking self-preprints separately so they cannot mask stale external bibliographies).
   - **(c) `D12` Portfolio zero-overlap & Row-0 `RuleHost`:** Checks 4-manuscript portfolio (`paper_a_formal`, `companion_frozen_note`, `paper_b_real_rf`, `main_ml_paper`) + 5 prior Zenodo preprints for shared main theorem IDs, figures, primary tables, `Stage12Math.C1..C5` mixing into Paper A, and mandatory Row-0 `solve_sealed_table_rule_host` in Main ML empirical tables.
+- `check_cross_paper_consistency_v32.py` — Upgraded fail-closed v3.2 verifier targeting the 4 canonical `v2` manuscripts directly (retiring legacy V1 fallbacks), reading dynamic formal counts (`193` approved E1 baseline + `8` P04 = `201`) from `research/stage22_formal_sync/FORMAL_THEOREM_MAP_V3.json`, invoking pure-Python static Lean axiom & `bv_decide`/`ofReduceBool` auditing, auditing both `.tex` and `.bib` files, enforcing negation-aware D9 overclaim checking, integrating the 3-layer D12 firewall, and supporting `--roles` scoping for Day-0 formal verification (`paper_a_formal,companion_frozen_note`).
 - `ARTIFACT_PROVENANCE_TEMPLATE.md` — Out-of-band provenance supplement template.
 - `PORTFOLIO_ZERO_OVERLAP_MATRIX.md` — Exclusive scope matrix across the 4 manuscripts and 5 prior Zenodo preprints.
 - `baseline_audit_v31.json` / `baseline_audit_v31.md` — Live strict baseline audit output against the current unpatched repository state.
@@ -31,6 +32,9 @@ python -B publication/stage22_review_v31/check_cross_paper_consistency_v31.py --
 # Run optional audit with a registered green Cloud-CI URL for Stage22_CFO_Unwrap.lean
 python -B publication/stage22_review_v31/check_cross_paper_consistency_v31.py \
   --ci-registry path/to/ci_status_registry.json --strict-submission
+
+# Run v3.2 Day-0 formal-only strict check (exits 0 when clean, 2 on any blocker)
+python -B publication/stage22_review_v31/check_cross_paper_consistency_v32.py --roles paper_a_formal,companion_frozen_note
 
 # Run unit tests
 python -B -m unittest -v publication.stage22_review_v31.tests.test_verifier_v31
