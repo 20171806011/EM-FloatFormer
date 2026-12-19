@@ -14,14 +14,20 @@ torch.set_num_threads(1)
 
 from research.stage22_1c_waveb_glue import (
     CONFIRM128_LOCK_ALIAS_FILENAME,
+    CONFIRM_JUMP_LOC_MIN_PASS_16,
+    CONFIRM_PHASE_IM_MIN_PASS_16,
+    CONFIRM_SIGN_MIN_PASS_32,
     DEFAULT_FROZEN_CONFIRM_PAIR,
     DEV_SCREENING_ARMS,
     EXPECTED_E1_AUTH_SCHEMA,
+    EXPECTED_Q5_WAVEB_SCHEMA,
     FROZEN_DEV_SELECTION_FILENAME,
     GLUE_SPEC_ID,
     HERM16_DIAG_SPLIT_NAME,
+    HERM16_REFUTE_PHASE_IM_8,
     ONE_SHOT_LOCK_FILENAME,
     POST_E1_Q6_SESSION_SCOPE,
+    Q6_SHARED_LRU_SIZE,
 )
 from research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline import (
     AntiCheatVetoError,
@@ -40,8 +46,11 @@ from research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline import (
     _build_preflight_report,
     _verify_certified_uncond_result,
     assert_not_blind64_path,
+    build_r2_equivariance_roots,
+    compute_option_remap_equivariance_rate,
     compute_q12_pgf_and_null_report,
     evaluate_herm16_trigger,
+    is_option_remap_equivariant_pair,
     main as glue_main,
     read_finite_json,
     run_confirm128_oneshot,
@@ -1031,6 +1040,245 @@ class TestWaveBQ61CGlue(unittest.TestCase):
         self.assertFalse(leak_sum["independent_control_events"]["union_all_controls"]["controls_passed"])
         self.assertFalse(leak_sum["hard_vetoes_passed"])
         self.assertEqual(leak_sum["verdict"], "FAIL_CONTROLS")
+
+    def test_p0_9_opt_remap_semantic_ruling_m3_thresholds_lru32_and_live_q5_q14_bridge(self) -> None:
+        """Prove semantic opt_remap_eq (1.0 oracle / 0.0 'A'-memorizer), M-3 thresholds, LRU=32, & live Q5->Q6."""
+        # 1. Explicit-denominator Ruling M-3 thresholds & Q6 LRU=32
+        self.assertEqual(CONFIRM_SIGN_MIN_PASS_32, 15)
+        self.assertEqual(CONFIRM_PHASE_IM_MIN_PASS_16, 7)
+        self.assertEqual(CONFIRM_JUMP_LOC_MIN_PASS_16, 12)
+        self.assertEqual(HERM16_REFUTE_PHASE_IM_8, 3)
+        self.assertEqual(Q6_SHARED_LRU_SIZE, 32)
+
+        # 2. Semantic opt_remap_eq: oracle -> 1.00, constant-'A' memorizer -> 0.00, illegal -> 0.00
+        roots = build_stage22_r2_atomic_confirm128(n_per_class=4, split_name="test_opt_remap_sem", verify_oracles=True)
+        _, opt_roots = build_r2_equivariance_roots(roots)
+        self.assertGreater(len(opt_roots), 0)
+
+        oracle_full = [
+            {
+                "root_id": r.root_id,
+                "a_legal": True,
+                "b_legal": True,
+                "a_parsed": r.query_a.truth_output,
+                "b_parsed": r.query_b.truth_output,
+            }
+            for r in roots
+        ]
+        oracle_opt = [
+            {
+                "root_id": r.root_id,
+                "a_legal": True,
+                "b_legal": True,
+                "a_parsed": r.query_a.truth_output,
+                "b_parsed": r.query_b.truth_output,
+            }
+            for r in opt_roots
+        ]
+        hits_or, tot_or, rate_or = compute_option_remap_equivariance_rate(roots, oracle_full, opt_roots, oracle_opt)
+        self.assertEqual(hits_or, tot_or)
+        self.assertEqual(rate_or, 1.0)
+
+        const_a_full = [
+            {"root_id": r.root_id, "a_legal": True, "b_legal": True, "a_parsed": "A", "b_parsed": "A"}
+            for r in roots
+        ]
+        const_a_opt = [
+            {"root_id": r.root_id, "a_legal": True, "b_legal": True, "a_parsed": "A", "b_parsed": "A"}
+            for r in opt_roots
+        ]
+        hits_mem, tot_mem, rate_mem = compute_option_remap_equivariance_rate(roots, const_a_full, opt_roots, const_a_opt)
+        self.assertEqual(tot_mem, tot_or)
+        self.assertEqual(hits_mem, 0)
+        self.assertEqual(rate_mem, 0.0)
+
+        bad_illegal_opt = [
+            {"root_id": r.root_id, "a_legal": False, "b_legal": True, "a_parsed": r.query_a.truth_output, "b_parsed": r.query_b.truth_output}
+            for r in opt_roots
+        ]
+        self.assertEqual(
+            compute_option_remap_equivariance_rate(roots, oracle_full, opt_roots, bad_illegal_opt)[2],
+            0.0,
+        )
+
+        # 3. Ruling M-3 12/16 JUMP_LOC threshold passes at 12/16 and fails at 11/16 (fixing 15/16 cliff!)
+        bt = lock_backend_tuple("cpu")
+        for jump_hits, exp_pass in ((12, True), (11, False)):
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                r_1bt = root / "1bt_live.json"
+                q5_sha = write_finite_json_lf(r_1bt, _make_1bt_receipt(is_mock=False, verdict="PASS"))
+                precond = verify_1bt_precondition(r_1bt, mock=False, expected_backend_tuple=bt)
+                e1_p = root / "e1_live.json"
+                write_finite_json_lf(e1_p, _make_e1_auth_receipt(q5_sha, blind128_v2_status="UNMINTED_UNTOUCHED"))
+                out_dir = root / f"q6_jump_{jump_hits}"
+                write_finite_json_lf(
+                    out_dir / FROZEN_DEV_SELECTION_FILENAME,
+                    _make_valid_dev_selection(precond_sha=q5_sha, backend_tuple_dict=bt.to_dict(), is_mock=False),
+                )
+
+                def _stub_jump(**kwargs):
+                    ak = kwargs["arm_key"]
+                    ev_roots = kwargs["eval_roots"]
+                    is_a = ak == "m2_act"
+                    rids = [r.root_id for r in ev_roots]
+                    odds = [bool(r.query_a.meta.get("is_odd_parity", False)) for r in ev_roots]
+                    return {
+                        "arm_key": ak,
+                        "invariants_i1_i6": {"passed": True},
+                        "bypass_passed": True,
+                        "cache_intact_all": True,
+                        "sign_strict_pass": 15 if is_a else 10,
+                        "phase_im_pure_strict_pass": 7 if is_a else 4,
+                        "jump_localize_only_strict_pass": jump_hits if is_a else 10,
+                        "sign_delta_mean": 3.0 if is_a else 0.2,
+                        "phase_im_pure_delta_mean": 3.0 if is_a else 0.2,
+                        "uv_flip": {"flip_rate": 0.90 if is_a else 0.40},
+                        "equivariance": {"alias_eq_rate": 0.95, "option_remap_eq_rate": 0.95},
+                        "shuffle_plan_descriptor": {
+                            "root_ids": rids,
+                            "layer_ids": [3, 7, 11, 15],
+                            "shuffle_derangement_hashes": [f"{i:064x}" for i in range(16)],
+                            "shuffle_rng_tag": f"{S22R2_CONFIRM_SPLIT_NAME}::{kwargs['precomputed_derangements'][1]['derangement_set_sha256']}",
+                            "claimed_effective_n": len(rids),
+                        },
+                        "_per_root_deltas": [2.5 if is_a else 0.0 for _ in rids],
+                        "_per_root_hits": [1 if is_a else 0 for _ in rids],
+                        "_per_root_ids": rids,
+                        "_per_root_odd": odds,
+                        "_power_68_root_events": {rid: False for rid in rids},
+                        "_null_68_root_events": {rid: False for rid in rids},
+                    }
+
+                with unittest_mock.patch(
+                    "research.stage22_1c_waveb_glue.waveb_q6_1c_pipeline._train_and_eval_r2_arm_on_split",
+                    side_effect=_stub_jump,
+                ):
+                    cf_sum = run_confirm128_oneshot(
+                        out_dir=out_dir,
+                        precondition_report=precond,
+                        backend_tuple=bt,
+                        mock=False,
+                        confirm_seeds=(22100,),
+                        e1_auth_receipt_path=e1_p,
+                    )
+                self.assertEqual(cf_sum["arm_a_passes_native_conjugation"], exp_pass)
+
+        # 4. Native live Q5 Wave-B receipt, UNMINTED_UNTOUCHED/NOT_CREATED_UNTOUCHED, & live Q1 4-field parity bridge
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            live_q5 = {
+                "schema_version": EXPECTED_Q5_WAVEB_SCHEMA,
+                "stage": "q5",
+                "is_mock": False,
+                "passed": True,
+                "verdict": "PASS",
+                "e1_signoff_ready": True,
+                "codec_name": "dense_signed_no_delim_155",
+                "blind64_status": "HOLD_BLIND_SEALED_UNTOUCHED",
+                "blind64_auto_unseal_allowed": False,
+                "primary_runtime_tokenizer_binding_audit": {"checked": True, "verified": True},
+                "eval_1bt_pub128_summary": {
+                    "base_split": "s22_1bt_pub128_v1",
+                    "controls_passed": True,
+                    "integrity_passed": True,
+                    "verdict": "PASS",
+                    "passed": True,
+                },
+                "eval_1bt_pub128_full": {
+                    "schema": "stage22_1bt_frozen_host_eval_v2",
+                    "base_split": "s22_1bt_pub128_v1",
+                    "split_tier": "pub128",
+                    "passed": True,
+                    "integrity_passed": True,
+                    "controls_passed": True,
+                    "tokenizer_contract_passed": True,
+                    "host": {"frozen_weights_immutable": True},
+                    "clean": {"all_parent_caches_intact": True},
+                    "degraded": {"all_parent_caches_intact": True},
+                    "independent_control_event_summary": {
+                        "overall_unique_root_union": {
+                            "n_independent_roots": 128,
+                            "k_any_false_admission_or_leak_events": 0,
+                        }
+                    },
+                    "holm_k2_summary": {},
+                },
+                "independent_control_event_audit": {
+                    "controls_ok": True,
+                    "formal_control_gate_eligible": True,
+                    "k_any_false_admission_or_leak_events": 0,
+                },
+                "q12_nonzero_margin_iut_verdict": {
+                    "iut_all_components_pass": True,
+                    "directed_rounding_cert_ok": True,
+                },
+                "q12_bnb_global_supremum_certified": True,
+            }
+            q5_p = root / "q5_receipt.json"
+            q5_sha = write_finite_json_lf(q5_p, live_q5)
+            wb_st_p = root / "wave_b_state.json"
+            write_finite_json_lf(
+                wb_st_p,
+                {
+                    "halted": False,
+                    "backend_tuple": bt.to_dict(),
+                    "completed_stages": {"Q5": {"passed": True, "receipt_sha256": q5_sha}},
+                },
+            )
+            rep_q5 = verify_1bt_precondition(
+                q5_p, mock=False, wave_b_state_path=wb_st_p, expected_backend_tuple=bt
+            )
+            self.assertTrue(rep_q5["verified"])
+            self.assertEqual(rep_q5["receipt_sha256"], q5_sha)
+            self.assertEqual(rep_q5["receipt_schema"], EXPECTED_Q5_WAVEB_SCHEMA)
+
+            # Non-zero overall_unique_root_union event MUST fail closed!
+            bad_q5 = json.loads(json.dumps(live_q5))
+            bad_q5["eval_1bt_pub128_full"]["independent_control_event_summary"]["overall_unique_root_union"][
+                "k_any_false_admission_or_leak_events"
+            ] = 1
+            bad_q5_p = root / "q5_bad_ctrl.json"
+            write_finite_json_lf(bad_q5_p, bad_q5)
+            with self.assertRaises(PreemptionGuardError):
+                verify_1bt_precondition(bad_q5_p, mock=False)
+
+            # E1 auth accepts both UNMINTED_UNTOUCHED and NOT_CREATED_UNTOUCHED
+            for b128_st in ("UNMINTED_UNTOUCHED", "NOT_CREATED_UNTOUCHED"):
+                ep = root / f"e1_{b128_st}.json"
+                write_finite_json_lf(
+                    ep,
+                    _make_e1_auth_receipt(q5_sha, blind64="HOLD_BLIND_SEALED_UNTOUCHED", blind128_v2_status=b128_st),
+                )
+                e1_ok = verify_e1_authorization_receipt(ep, precondition_1bt_receipt_sha256=q5_sha, mock=False)
+                self.assertTrue(e1_ok["e1_authorized"])
+
+            # Live Q14 parity receipt tolerates live Wave-B q1_receipt.json (4-field bridge)
+            q1_live_p = root / "q1_receipt.json"
+            write_finite_json_lf(
+                q1_live_p,
+                {
+                    "schema_version": EXPECTED_Q5_WAVEB_SCHEMA,
+                    "stage": "q1",
+                    "is_mock": False,
+                    "is_synthetic_toy": False,
+                    "host_model_verified": True,
+                    "passed": True,
+                    "c1_to_c5_passed": True,
+                    "serial_reference_verified_uncached_unbatched": True,
+                    "execution_mode_locked": "BATCHED_B4_UNCACHED",
+                    "backend_tuple": bt.to_dict(),
+                    "q14_strict_6criterion_cert": {
+                        "passed": False,
+                        "c1_to_c5_passed": True,
+                        "is_synthetic_toy": False,
+                        "host_model_verified": True,
+                    },
+                },
+            )
+            q14_ok = verify_live_q14_parity_receipt(q1_live_p, expected_backend_tuple=bt, mock=False)
+            self.assertTrue(q14_ok["live_host_6criterion_certified"])
+            self.assertEqual(q14_ok["selected_mode"], "BATCHED_B4_UNCACHED")
 
 
 if __name__ == "__main__":

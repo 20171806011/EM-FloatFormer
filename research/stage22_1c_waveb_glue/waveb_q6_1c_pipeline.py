@@ -190,14 +190,16 @@ from research.stage22_parity_strict.swiglu_dtype_exit_bench import (
 )
 
 from . import (
+    ALLOWED_BLIND128_UNTOUCHED_STATUSES,
+    ALLOWED_BLIND64_SEALED_STATUSES,
     CONDITIONAL_HERM16_ARM,
     CONFIRM128_LOCK_ALIAS_FILENAME,
     CONFIRM_ALIAS_EQ_MIN,
-    CONFIRM_JUMP_LOC_MIN_PASS_32,
+    CONFIRM_JUMP_LOC_MIN_PASS_16,
     CONFIRM_M2_MINUS_M6_LOGIT_MIN,
     CONFIRM_M2_MINUS_M6_P_MAX,
     CONFIRM_OPT_REMAP_EQ_MIN,
-    CONFIRM_PHASE_IM_MIN_PASS_32,
+    CONFIRM_PHASE_IM_MIN_PASS_16,
     CONFIRM_SIGN_MIN_PASS_32,
     CONFIRM_UV_FLIP_MIN_RATE,
     DEFAULT_FROZEN_CONFIRM_PAIR,
@@ -206,19 +208,21 @@ from . import (
     EXPECTED_1BT_SCHEMA,
     EXPECTED_E1_AUTH_SCHEMA,
     EXPECTED_LIVE_PARITY_SCHEMA,
+    EXPECTED_Q5_WAVEB_SCHEMA,
     FORBIDDEN_Q0_Q5_SESSION_SCOPES,
     FROZEN_DEV_SELECTION_FILENAME,
     GLUE_DOMAIN_PREFIX,
     GLUE_SPEC_ID,
     HERM16_DIAG_SPLIT_NAME,
     HERM16_KNOCKIN_STRONG_DELTA,
-    HERM16_REFUTE_PHASE_IM_32,
+    HERM16_REFUTE_PHASE_IM_8,
     HERM16_REFUTE_SIGN_DELTA,
     HERM16_TRIGGER_STALL_FLIP_RATE,
     HERM16_TRIGGER_STALL_PHASE_IM_DELTA,
     HERM16_TRIGGER_STALL_SIGN_DELTA,
     ONE_SHOT_LOCK_FILENAME,
     POST_E1_Q6_SESSION_SCOPE,
+    Q6_SHARED_LRU_SIZE,
     SEALED_BLIND_MARKERS,
 )
 
@@ -537,10 +541,37 @@ def verify_1bt_precondition(
         raise PreemptionGuardError(f"1B-T receipt unreadable or non-finite ({p.name}): {exc}") from exc
 
     errors: list[str] = []
-    if rec.get("schema") != EXPECTED_1BT_SCHEMA:
-        errors.append(f"unexpected_schema={rec.get('schema')!r} (expected {EXPECTED_1BT_SCHEMA!r})")
+    is_q5_waveb = (
+        rec.get("schema_version") == EXPECTED_Q5_WAVEB_SCHEMA
+        and str(rec.get("stage", "")).strip().lower() == "q5"
+    )
+    if is_q5_waveb:
+        raw_inner = rec.get("eval_1bt_pub128_full")
+        if not isinstance(raw_inner, dict):
+            errors.append("q5_receipt_missing_eval_1bt_pub128_full")
+            inner: dict[str, Any] = {}
+        else:
+            inner = raw_inner
+            if "schema" in inner and inner.get("schema") != EXPECTED_1BT_SCHEMA:
+                errors.append(
+                    f"unexpected_inner_1bt_schema={inner.get('schema')!r} (expected {EXPECTED_1BT_SCHEMA!r})"
+                )
+        q5_summary = rec.get("eval_1bt_pub128_summary")
+        q5_summary_d = q5_summary if isinstance(q5_summary, dict) else {}
+        receipt_schema_verified = EXPECTED_Q5_WAVEB_SCHEMA
+    else:
+        inner = rec
+        q5_summary_d = {}
+        receipt_schema_verified = EXPECTED_1BT_SCHEMA
+        if rec.get("schema") != EXPECTED_1BT_SCHEMA:
+            errors.append(
+                f"unexpected_schema={rec.get('schema')!r} (expected {EXPECTED_1BT_SCHEMA!r} or {EXPECTED_Q5_WAVEB_SCHEMA!r})"
+            )
+
     if rec.get("passed") is not True:
         errors.append(f"passed={rec.get('passed')!r} (must be True)")
+    if is_q5_waveb and inner and inner.get("passed") is not True:
+        errors.append(f"eval_1bt_pub128_full.passed={inner.get('passed')!r} (must be True)")
 
     verdict = str(rec.get("verdict", ""))
     raw_is_mock = rec.get("is_mock")
@@ -554,61 +585,130 @@ def verify_1bt_precondition(
             errors.append("mock_1bt_receipt_rejected_in_live_mode")
         if verdict != "PASS":
             errors.append(f"live_verdict_must_be_PASS (got {verdict!r})")
+        if is_q5_waveb and rec.get("e1_signoff_ready") is False:
+            errors.append("q5_receipt.e1_signoff_ready is False")
     else:
         if verdict not in ("PASS", "PASS_MOCK_DIAGNOSTIC"):
             errors.append(f"mock_verdict_rejected (got {verdict!r})")
 
-    for key in ("integrity_passed", "controls_passed", "tokenizer_contract_passed"):
-        if rec.get(key) is not True:
-            errors.append(f"{key}={rec.get(key)!r} (must be True)")
+    # Resolve integrity_passed, controls_passed, tokenizer_contract_passed across direct 1B-T & Q5 Wave-B schemas
+    integrity_val = (
+        rec["integrity_passed"]
+        if "integrity_passed" in rec
+        else (inner["integrity_passed"] if "integrity_passed" in inner else q5_summary_d.get("integrity_passed"))
+    )
+    if integrity_val is not True:
+        errors.append(f"integrity_passed={integrity_val!r} (must be True)")
+
+    controls_val = (
+        rec["controls_passed"]
+        if "controls_passed" in rec
+        else (
+            q5_summary_d["controls_passed"]
+            if "controls_passed" in q5_summary_d
+            else inner.get("controls_passed")
+        )
+    )
+    if controls_val is not True:
+        errors.append(f"controls_passed={controls_val!r} (must be True)")
+
+    tok_val: Any
+    if "tokenizer_contract_passed" in rec:
+        tok_val = rec["tokenizer_contract_passed"]
+    elif "tokenizer_contract_passed" in inner:
+        tok_val = inner["tokenizer_contract_passed"]
+    else:
+        prim_tok = rec.get("primary_runtime_tokenizer_binding_audit")
+        inner_tok = inner.get("runtime_tokenizer_binding_audit")
+        if isinstance(prim_tok, dict) and "verified" in prim_tok:
+            tok_val = prim_tok.get("verified")
+        elif isinstance(inner_tok, dict) and "verified" in inner_tok:
+            tok_val = inner_tok.get("verified")
+        else:
+            tok_val = None
+    if tok_val is not True:
+        errors.append(f"tokenizer_contract_passed={tok_val!r} (must be True)")
 
     if rec.get("confirm32_status", "SPENT") != "SPENT" or rec.get("confirm32", "SPENT") != "SPENT":
         errors.append("confirm32_must_remain_SPENT")
-    if rec.get("blind64_status", "SEALED_UNTOUCHED") != "SEALED_UNTOUCHED" or rec.get("blind64", "SEALED_UNTOUCHED") != "SEALED_UNTOUCHED":
+    if (
+        str(rec.get("blind64_status", "SEALED_UNTOUCHED")) not in ALLOWED_BLIND64_SEALED_STATUSES
+        or str(rec.get("blind64", "SEALED_UNTOUCHED")) not in ALLOWED_BLIND64_SEALED_STATUSES
+    ):
         errors.append("blind64_must_remain_SEALED_UNTOUCHED")
     if rec.get("blind64_auto_unseal_allowed") is True:
         errors.append("blind64_auto_unseal_forbidden")
 
-    indep_ctrl = rec.get("independent_control_event_summary")
-    if isinstance(indep_ctrl, dict):
-        if indep_ctrl.get("controls_passed") is False:
-            errors.append("independent_control_event_summary.controls_passed is False")
-        union_blk = indep_ctrl.get("union_all_controls")
-        if isinstance(union_blk, dict):
-            k_ev = union_blk.get("k_any_false_admission_or_leak_events")
-            if _is_strict_int(k_ev) and int(k_ev) > 0:
-                errors.append(f"independent_control_events_nonzero={k_ev}")
+    # Check BOTH top-level & inner independent_control_event_summary (overall_unique_root_union & union_all_controls)
+    for src_ctrl in (rec.get("independent_control_event_summary"), inner.get("independent_control_event_summary")):
+        if isinstance(src_ctrl, dict):
+            if src_ctrl.get("controls_passed") is False:
+                errors.append("independent_control_event_summary.controls_passed is False")
+            for u_key in ("overall_unique_root_union", "union_all_controls"):
+                union_blk = src_ctrl.get(u_key)
+                if isinstance(union_blk, dict):
+                    k_ev = union_blk.get("k_any_false_admission_or_leak_events")
+                    if _is_strict_int(k_ev) and int(k_ev) > 0:
+                        errors.append(f"independent_control_events_nonzero={k_ev}")
 
-    host = rec.get("host")
+    ctrl_audit = rec.get("independent_control_event_audit")
+    if isinstance(ctrl_audit, dict):
+        if ctrl_audit.get("controls_ok") is False:
+            errors.append("independent_control_event_audit.controls_ok is False")
+        if not mock and ctrl_audit.get("formal_control_gate_eligible") is False:
+            errors.append("independent_control_event_audit.formal_control_gate_eligible is False")
+        k_aud = ctrl_audit.get("k_any_false_admission_or_leak_events")
+        if _is_strict_int(k_aud) and int(k_aud) > 0:
+            errors.append(f"independent_control_audit_events_nonzero={k_aud}")
+
+    host = rec.get("host") if isinstance(rec.get("host"), dict) else inner.get("host")
     if not isinstance(host, dict) or host.get("frozen_weights_immutable") is not True:
         errors.append("host.frozen_weights_immutable must be True")
 
-    codec = str(rec.get("codec_name", "")).strip()
+    codec = str(rec.get("codec_name") or inner.get("codec_name") or "").strip()
     if codec in DISQUALIFIED_1BT_CODECS:
         errors.append(f"disqualified_1bt_codec={codec!r} (alpha63 cannot gate Q6)")
 
     # Verify clean & degraded parent cache integrity when present
     for split_key in ("clean", "degraded"):
-        blk = rec.get(split_key)
+        blk = inner.get(split_key) if isinstance(inner.get(split_key), dict) else rec.get(split_key)
         if isinstance(blk, dict) and "all_parent_caches_intact" in blk:
             if blk["all_parent_caches_intact"] is not True:
                 errors.append(f"{split_key}.all_parent_caches_intact is not True")
 
-    # Verify non-mock Holm K=2 primary gate fields
+    # Verify non-mock primary K=2 gate (either Q12 certified BnB IUT verdict on live Q5 or holm_k2_summary)
     if not mock:
-        holm_blk = rec.get("holm_k2_summary")
-        if not isinstance(holm_blk, dict):
-            errors.append("missing holm_k2_summary in live 1B-T receipt")
+        holm_blk = inner.get("holm_k2_summary") if isinstance(inner.get("holm_k2_summary"), dict) else rec.get("holm_k2_summary")
+        q12_verdict = rec.get("q12_nonzero_margin_iut_verdict")
+        has_q12_bnb = is_q5_waveb and isinstance(q12_verdict, dict)
+        if has_q12_bnb:
+            if q12_verdict.get("iut_all_components_pass") is not True:
+                errors.append("q12_nonzero_margin_iut_verdict.iut_all_components_pass is not True")
+            if q12_verdict.get("directed_rounding_cert_ok") is not True:
+                errors.append("q12_nonzero_margin_iut_verdict.directed_rounding_cert_ok is not True")
+            if rec.get("q12_bnb_global_supremum_certified") is not True:
+                errors.append("q12_bnb_global_supremum_certified is not True")
+            if isinstance(holm_blk, dict) and holm_blk:
+                if "clean_ni_passed" in holm_blk and holm_blk.get("clean_ni_passed") is not True:
+                    errors.append("holm_k2_summary.clean_ni_passed is not True")
+                tests_map = holm_blk.get("tests")
+                if isinstance(tests_map, dict):
+                    for tname, tinfo in tests_map.items():
+                        if not isinstance(tinfo, dict) or tinfo.get("passed_gate") is not True:
+                            errors.append(f"holm_k2_summary.tests.{tname}.passed_gate is not True")
         else:
-            if holm_blk.get("clean_ni_passed") is not True:
-                errors.append("holm_k2_summary.clean_ni_passed is not True")
-            tests_map = holm_blk.get("tests")
-            if not isinstance(tests_map, dict) or not tests_map:
-                errors.append("holm_k2_summary.tests missing or empty")
+            if not isinstance(holm_blk, dict):
+                errors.append("missing holm_k2_summary in live 1B-T receipt")
             else:
-                for tname, tinfo in tests_map.items():
-                    if not isinstance(tinfo, dict) or tinfo.get("passed_gate") is not True:
-                        errors.append(f"holm_k2_summary.tests.{tname}.passed_gate is not True")
+                if holm_blk.get("clean_ni_passed") is not True:
+                    errors.append("holm_k2_summary.clean_ni_passed is not True")
+                tests_map = holm_blk.get("tests")
+                if not isinstance(tests_map, dict) or not tests_map:
+                    errors.append("holm_k2_summary.tests missing or empty")
+                else:
+                    for tname, tinfo in tests_map.items():
+                        if not isinstance(tinfo, dict) or tinfo.get("passed_gate") is not True:
+                            errors.append(f"holm_k2_summary.tests.{tname}.passed_gate is not True")
 
     # Optional Wave-B DAG manifest & resumable state check (Q5 must precede Q6 and be completed!)
     dag_checked = False
@@ -677,12 +777,12 @@ def verify_1bt_precondition(
         "verified": True,
         "receipt_filename": p.name,
         "receipt_sha256": rec_sha,
-        "receipt_schema": EXPECTED_1BT_SCHEMA,
+        "receipt_schema": receipt_schema_verified,
         "receipt_verdict": verdict,
         "receipt_is_mock": is_mock_rec,
         "codec_name": codec,
-        "base_split": str(rec.get("base_split", "")),
-        "split_tier": str(rec.get("split_tier", "")),
+        "base_split": str(rec.get("base_split") or inner.get("base_split") or ""),
+        "split_tier": str(rec.get("split_tier") or inner.get("split_tier") or ""),
         "wave_b_dag_checked": dag_checked,
         "manifest_q6_requires_e1_signoff_flag": manifest_q6_e1_flag,
         "post_e1_receipt_always_required_live": True,
@@ -830,14 +930,14 @@ def verify_e1_authorization_receipt(
         errors.append(f"confirm32={rec.get('confirm32')!r} (must be 'SPENT')")
     if "confirm32_status" in rec and rec.get("confirm32_status") != "SPENT":
         errors.append(f"confirm32_status={rec.get('confirm32_status')!r} (must be 'SPENT')")
-    if rec.get("blind64") != "SEALED_UNTOUCHED":
+    if str(rec.get("blind64", "")) not in ALLOWED_BLIND64_SEALED_STATUSES:
         errors.append(f"blind64={rec.get('blind64')!r} (must be 'SEALED_UNTOUCHED')")
-    if "blind64_status" in rec and rec.get("blind64_status") != "SEALED_UNTOUCHED":
+    if "blind64_status" in rec and str(rec.get("blind64_status", "")) not in ALLOWED_BLIND64_SEALED_STATUSES:
         errors.append(f"blind64_status={rec.get('blind64_status')!r} (must be 'SEALED_UNTOUCHED')")
     if rec.get("blind64_auto_unseal_allowed") is True:
         errors.append("blind64_auto_unseal_allowed must not be True")
     b128_st = rec.get("blind128_v2_status")
-    if b128_st is not None and str(b128_st) not in ("NOT_CREATED", "NOT_CREATED_UNTOUCHED", "SEALED_UNTOUCHED"):
+    if b128_st is not None and str(b128_st) not in ALLOWED_BLIND128_UNTOUCHED_STATUSES:
         errors.append(f"blind128_v2_status={b128_st!r} (must not be created/touched)")
 
     if rec.get("q5_1bt_receipt_sha256") != str(precondition_1bt_receipt_sha256):
@@ -902,13 +1002,51 @@ def verify_live_q14_parity_receipt(
         raise PreemptionGuardError(f"Live 6-criterion parity receipt missing ({p.name})")
     rec, rec_sha = read_finite_json(p)
     errors: list[str] = []
-    if rec.get("schema") != EXPECTED_LIVE_PARITY_SCHEMA:
-        errors.append(f"unexpected_schema={rec.get('schema')!r}")
-    if rec.get("all_passed") is not True:
+    # Tolerate both legacy `stage22_live_host_6criterion_parity_v1` and live Wave-B Q1 / parity_strict schemas
+    is_legacy = rec.get("schema") == EXPECTED_LIVE_PARITY_SCHEMA
+    is_q1_waveb = (
+        rec.get("schema_version") == EXPECTED_Q5_WAVEB_SCHEMA
+        and str(rec.get("stage", "")).strip().lower() == "q1"
+    )
+    is_parity_strict = rec.get("spec_id") == PARITY_STRICT_SPEC_ID
+    if not (is_legacy or is_q1_waveb or is_parity_strict):
+        errors.append(f"unexpected_schema={rec.get('schema') or rec.get('schema_version')!r}")
+
+    q14_blk = rec.get("q14_strict_6criterion_cert") if isinstance(rec.get("q14_strict_6criterion_cert"), dict) else {}
+    selected_mode = rec.get("selected_mode") or rec.get("execution_mode_locked")
+
+    if is_legacy:
+        all_passed_ok = rec.get("all_passed") is True
+        synthetic_rejected = rec.get("synthetic_cpu_only") is not False
+    else:
+        mode_str = str(selected_mode or "")
+        if mode_str == "BATCHED_B4_UNCACHED":
+            c15_ok = bool(rec.get("c1_to_c5_passed") is True or q14_blk.get("c1_to_c5_passed") is True)
+            all_passed_ok = bool(rec.get("passed") is True and c15_ok)
+        elif mode_str == "SERIAL_B1_UNCACHED":
+            sr_ok = bool(
+                rec.get("serial_reference_verified_uncached_unbatched") is True
+                or q14_blk.get("serial_reference_verified_uncached_unbatched") is True
+            )
+            all_passed_ok = bool(rec.get("passed") is True and sr_ok)
+        else:
+            all_passed_ok = bool(
+                rec.get("all_passed") is True
+                or (rec.get("passed") is True and (not q14_blk or q14_blk.get("passed") is True))
+            )
+        synthetic_rejected = bool(
+            rec.get("synthetic_cpu_only") is True
+            or rec.get("is_synthetic_toy") is True
+            or q14_blk.get("is_synthetic_toy") is True
+            or rec.get("host_model_verified") is False
+            or q14_blk.get("host_model_verified") is False
+        )
+
+    if not all_passed_ok:
         errors.append("all_passed_must_be_True")
     if not mock and rec.get("is_mock") is not False:
         errors.append("mock_parity_receipt_rejected_in_live_mode")
-    if rec.get("synthetic_cpu_only") is not False:
+    if synthetic_rejected:
         errors.append("synthetic_cpu_only_parity_rejected")
     if rec.get("backend_tuple") != expected_backend_tuple.to_dict():
         errors.append("live_parity_backend_tuple_mismatch")
@@ -918,7 +1056,7 @@ def verify_live_q14_parity_receipt(
         "live_host_6criterion_certified": True,
         "scope": "LIVE_HOST_6CRITERION_CERTIFIED",
         "receipt_sha256": rec_sha,
-        "selected_mode": rec.get("selected_mode"),
+        "selected_mode": selected_mode,
     }
 
 
@@ -1570,6 +1708,65 @@ def build_r2_equivariance_roots(roots: Sequence[S20AtomicRoot]) -> tuple[list[S2
     return alias_roots, opt_roots
 
 
+def is_option_remap_equivariant_pair(
+    orig_root: S20AtomicRoot,
+    orig_rec: Mapping[str, Any],
+    opt_root: S20AtomicRoot,
+    opt_rec: Mapping[str, Any],
+) -> bool:
+    """Compare decoded SEMANTIC target labels under cyclic option remap (NOT raw letters!).
+
+    - Semantic oracle: raw letter shifts with `option_map` so decoded semantic labels match -> True (1.00).
+    - Constant-'A' memorizer: raw letter stays 'A', decoded semantic label shifts -> False (0.00).
+    - Any illegal/INVALID output -> False.
+    """
+    if not (
+        bool(orig_rec.get("a_legal", False))
+        and bool(orig_rec.get("b_legal", False))
+        and bool(opt_rec.get("a_legal", False))
+        and bool(opt_rec.get("b_legal", False))
+    ):
+        return False
+    om_orig_a = {str(ltr): str(val) for ltr, val in orig_root.query_a.option_map}
+    om_orig_b = {str(ltr): str(val) for ltr, val in orig_root.query_b.option_map}
+    om_opt_a = {str(ltr): str(val) for ltr, val in opt_root.query_a.option_map}
+    om_opt_b = {str(ltr): str(val) for ltr, val in opt_root.query_b.option_map}
+    orig_a = str(orig_rec.get("a_parsed", "")).strip()
+    orig_b = str(orig_rec.get("b_parsed", "")).strip()
+    opt_a = str(opt_rec.get("a_parsed", "")).strip()
+    opt_b = str(opt_rec.get("b_parsed", "")).strip()
+    if orig_a not in om_orig_a or orig_b not in om_orig_b or opt_a not in om_opt_a or opt_b not in om_opt_b:
+        return False
+    return om_opt_a[opt_a] == om_orig_a[orig_a] and om_opt_b[opt_b] == om_orig_b[orig_b]
+
+
+def compute_option_remap_equivariance_rate(
+    eval_roots: Sequence[S20AtomicRoot],
+    full_recs: Sequence[Mapping[str, Any]],
+    opt_roots: Sequence[S20AtomicRoot],
+    opt_recs: Sequence[Mapping[str, Any]],
+) -> tuple[int, int, float]:
+    """Compute `(hits, total, rate)` for semantic option-remap equivariance across roots."""
+    orig_by_id = {r.root_id: r for r in eval_roots}
+    opt_by_src = {
+        str(r.provenance["source_root_id"]): (r, rec)
+        for r, rec in zip(opt_roots, opt_recs)
+    }
+    hits = 0
+    tot = 0
+    for rec in full_recs:
+        rid = str(rec["root_id"])
+        pair_opt = opt_by_src.get(rid)
+        orig_root = orig_by_id.get(rid)
+        if pair_opt is None or orig_root is None:
+            continue
+        opt_root, o_rec = pair_opt
+        tot += 1
+        if is_option_remap_equivariant_pair(orig_root, rec, opt_root, o_rec):
+            hits += 1
+    return hits, tot, float(hits) / float(max(1, tot))
+
+
 # ---------------------------------------------------------------------------
 # 6. Core Arm Training & Split-Locked `K=16` Evaluation Engine
 # ---------------------------------------------------------------------------
@@ -1730,7 +1927,7 @@ def _train_and_eval_r2_arm_on_split(
             eval_roots, split_tag=eval_split_tag, k=int(derangement_k)
         )
 
-    lru = SharedParentLRU(max_entries=S22R2_SHARED_LRU_SIZE)
+    lru = SharedParentLRU(max_entries=Q6_SHARED_LRU_SIZE)
     try:
         full_recs, full_sum = _eval_panel_full_records(bundle, eval_roots, frontend, lru, mode="full")
         shuf_deltas_by_root: list[list[float]] = [[] for _ in range(len(eval_roots))]
@@ -1773,10 +1970,10 @@ def _train_and_eval_r2_arm_on_split(
     )
 
     alias_by_src = {r.provenance["source_root_id"]: rec for r, rec in zip(alias_roots, alias_recs)}
-    opt_by_src = {r.provenance["source_root_id"]: rec for r, rec in zip(opt_roots, opt_recs)}
+    opt_eq_hits, opt_eq_tot, _ = compute_option_remap_equivariance_rate(
+        eval_roots, full_recs, opt_roots, opt_recs
+    )
     alias_eq_hits = 0
-    opt_eq_hits = 0
-    opt_eq_tot = 0
     flip_cache_match = 0
     flip_ok_cnt = 0
     flip_tot_cnt = 0
@@ -1816,11 +2013,6 @@ def _train_and_eval_r2_arm_on_split(
         a_rec = alias_by_src.get(rec["root_id"])
         if a_rec is not None and (a_rec["a_ids"] == rec["a_ids"] and a_rec["b_ids"] == rec["b_ids"]):
             alias_eq_hits += 1
-        o_rec = opt_by_src.get(rec["root_id"])
-        if o_rec is not None:
-            opt_eq_tot += 1
-            if o_rec["a_parsed"] == rec["a_parsed"] and o_rec["b_parsed"] == rec["b_parsed"]:
-                opt_eq_hits += 1
 
         jsonl_records.append({
             **rec,
@@ -2422,8 +2614,8 @@ def run_confirm128_oneshot(
         arm_a_passes_native = bool(
             hard_vetoes_ok
             and a0["sign_strict_pass"] >= math.ceil(CONFIRM_SIGN_MIN_PASS_32 * scale_32)
-            and a0["phase_im_pure_strict_pass"] >= math.ceil(CONFIRM_PHASE_IM_MIN_PASS_32 * scale_32)
-            and a0["jump_localize_only_strict_pass"] >= math.ceil(CONFIRM_JUMP_LOC_MIN_PASS_32 * scale_32)
+            and a0["phase_im_pure_strict_pass"] >= math.ceil(CONFIRM_PHASE_IM_MIN_PASS_16 * scale_32)
+            and a0["jump_localize_only_strict_pass"] >= math.ceil(CONFIRM_JUMP_LOC_MIN_PASS_16 * scale_32)
             and logit_diff_mean >= CONFIRM_M2_MINUS_M6_LOGIT_MIN
             and perm_p < CONFIRM_M2_MINUS_M6_P_MAX
         )
@@ -2583,12 +2775,12 @@ def run_conditional_herm16_knockin(
         derangement_k=CONFIRM128_K_SHUFFLES,
         mock_num_layers=mock_num_layers,
     )
-    scale_32 = float(n_pc) / 32.0
+    scale_16 = float(n_pc) / 16.0
     sign_d = float(rec["sign_delta_mean"])
     phase_im_hits = int(rec["phase_im_pure_strict_pass"])
     m2_stalled = bool(confirm_summary.get("m2_stalled_for_herm16_trigger", False))
 
-    if sign_d < HERM16_REFUTE_SIGN_DELTA and phase_im_hits <= math.floor(HERM16_REFUTE_PHASE_IM_32 * scale_32):
+    if sign_d < HERM16_REFUTE_SIGN_DELTA and phase_im_hits <= math.floor(HERM16_REFUTE_PHASE_IM_8 * scale_16):
         verdict = "Z2_REV_HYPOTHESIS_REFUTED_AUDIT_SYM_AND_BF16"
     elif m2_stalled and sign_d >= HERM16_KNOCKIN_STRONG_DELTA:
         verdict = "UNLOCK_BIPREFIX_GDN_V1_ESCALATION"

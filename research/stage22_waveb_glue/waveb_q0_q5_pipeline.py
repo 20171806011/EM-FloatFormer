@@ -32,7 +32,9 @@ if __package__ in (None, ""):
     __package__ = "research.stage22_waveb_glue"
 
 import argparse
+from dataclasses import replace as _dc_replace
 import gc
+import inspect
 import json
 import math
 import time
@@ -77,6 +79,12 @@ from research.stage22_codecs_v2.codecs_signed_s22r2 import (
     try_load_local_qwen35_tokenizer,
     validate_codec_for_target,
 )
+try:
+    from research.stage22_codecs_v2.codecs_signed_s22r2 import (
+        format_s22a_user_suffix_canon_v1 as _format_s22a_user_suffix_canon_v1,
+    )
+except ImportError:  # pragma: no cover - graceful fallback when CANON-v1 helper absent
+    _format_s22a_user_suffix_canon_v1 = None
 from research.stage22_host_1a_v2 import (
     S22A_V2_DOMAIN_PREFIX,
     S22A_V2_INIT_SEEDS_3,
@@ -223,6 +231,7 @@ from . import (
     Q4_BANNED_CODEC_ALIASES,
     Q4_COLON_PROMOTE_A_DELTA_PP,
     Q4_COLON_PROMOTE_ERR_A_REL_DROP,
+    Q4_COMPACT_PARITY_MAX_DROP_VS_BASE352_64,
     Q4_TORACLE_MAX_DROP_VS_10DB_64,
     Q4_TORACLE_MIN_HITS_64,
     Q4_TORACLE_SNR_GRID_DB,
@@ -240,6 +249,7 @@ from . import (
     Q5_PREREGISTERED_LIVE_N_ROOTS,
     Q5_PREREGISTERED_LIVE_PANELS,
     WAVEB_CLI_STAGE_CHOICES,
+    WAVEB_EXECUTION_MODES,
     WAVEB_GLUE_SCHEMA_VERSION,
     WAVEB_GLUE_SPEC_ID,
     WAVEB_STAGES,
@@ -441,6 +451,112 @@ def _is_finite_number(val: Any) -> bool:
         return False
 
 
+def _call_with_supported_kwargs(fn: Any, /, *args: Any, **kwargs: Any) -> Any:
+    """Invoke `fn` forwarding optional kwargs (e.g. `use_prefix_cache`) only when supported."""
+    try:
+        sig = inspect.signature(fn)
+    except (TypeError, ValueError):
+        return fn(*args, **kwargs)
+    params = sig.parameters
+    if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+        return fn(*args, **kwargs)
+    filtered = {k: v for k, v in kwargs.items() if k in params}
+    return fn(*args, **filtered)
+
+
+def _q14_c1_to_c5_passed(q14: Mapping[str, Any]) -> bool:
+    """Check whether Q14 criteria C1..C5 all passed (sufficient for `BATCHED_B4_UNCACHED`)."""
+    if q14.get("c1_to_c5_passed") is False or q14.get("c1_to_c5_ok") is False:
+        return False
+    if q14.get("c1_to_c5_passed") is True or q14.get("c1_to_c5_ok") is True:
+        return True
+    if q14.get("passed") is True:
+        return True
+    crit = q14.get("criteria")
+    if isinstance(crit, Mapping):
+        c15 = [
+            v
+            for k, v in crit.items()
+            if isinstance(k, str)
+            and len(k) >= 2
+            and k[0] in ("1", "2", "3", "4", "5")
+            and k[1] == "_"
+            and isinstance(v, Mapping)
+        ]
+        if len(c15) >= 5:
+            return all(v.get("passed") is True for v in c15)
+    return False
+
+
+def _render_q4_query_for_codec(
+    query: Any,
+    aliases: Sequence[str],
+    codec_name: str,
+) -> tuple[Any, str]:
+    """Render CANON-v1 user suffix for V2 compact codecs while keeping V1 immutable for `base352`."""
+    if codec_name == "base352" or _format_s22a_user_suffix_canon_v1 is None:
+        return query, S22V2_SUFFIX_V1_SPEC_ID
+    alias_to_slot = {str(a): int(i) for i, a in enumerate(aliases)}
+    opts_line = ";".join(f"{ltr}={val}" for ltr, val in query.option_map)
+    is_sealed = bool(getattr(query, "is_sealed", False)) or ("Registry:" in str(query.user_suffix))
+    canon_suffix = _format_s22a_user_suffix_canon_v1(
+        is_sealed=is_sealed,
+        alias_to_slot=alias_to_slot,
+        expr=str(query.expr),
+        opts_line=opts_line,
+        spec_id=S22V2_SUFFIX_CANON_SPEC_ID,
+        canonicalize_expr_arrows=True,
+    )
+    return _dc_replace(query, user_suffix=canon_suffix), S22V2_SUFFIX_CANON_SPEC_ID
+
+
+def _export_champion_lora_only(src_ckpt: Path, dst_ckpt: Path) -> bool:
+    """Export lightweight LoRA-only `.pt` (~10 MiB, stripping optimizer state) for Checkpoint Vault."""
+    if not src_ckpt.is_file():
+        return False
+    payload = torch.load(src_ckpt, map_location="cpu", weights_only=False)
+    if not isinstance(payload, dict) or "lora_state" not in payload:
+        return False
+    slim = dict(payload)
+    slim["optimizer_state"] = None
+    slim["weighter_state"] = None
+    slim["wsd_state"] = None
+    slim["rng_torch_cpu"] = None
+    slim["history"] = []
+    slim["lora_only_export"] = True
+    dst_ckpt.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst_ckpt.with_name(f".{dst_ckpt.name}.tmp")
+    torch.save(slim, tmp)
+    os.replace(tmp, dst_ckpt)
+    return True
+
+
+def _extract_t_oracle_rates_for_parity(arm: Mapping[str, Any]) -> tuple[dict[str, float], int] | None:
+    """Extract normalized T_ORACLE hit rates across `{10dB, 5dB, 0dB}` for `-2/64` parity comparison."""
+    gate = arm.get("dual_t_oracle_gate")
+    gate_map = gate if isinstance(gate, Mapping) else {}
+    l1 = arm.get("layer1_physical_oracle_table")
+    l1_map = l1 if isinstance(l1, Mapping) else {}
+    raw_n = gate_map.get("n_roots") or l1_map.get("n_roots_per_snr")
+    n_roots = int(raw_n) if (isinstance(raw_n, int) and not isinstance(raw_n, bool) and raw_n > 0) else 64
+
+    hits = arm.get("t_oracle_hits_by_snr")
+    rates: dict[str, float] = {}
+    if isinstance(hits, Mapping):
+        for snr_key in ("10dB", "5dB", "0dB"):
+            val = hits.get(snr_key)
+            if _is_finite_number(val):
+                rates[snr_key] = float(val) / float(n_roots)
+    if not rates:
+        for snr_key, g_key in (("10dB", "hits_10db"), ("5dB", "hits_5db"), ("0dB", "hits_0db")):
+            val = gate_map.get(g_key)
+            if _is_finite_number(val):
+                rates[snr_key] = float(val) / float(n_roots)
+    if not rates:
+        return None
+    return rates, n_roots
+
+
 def select_q4_winning_codec(
     arm_metrics: Mapping[str, Mapping[str, Any]],
 ) -> dict[str, Any]:
@@ -449,6 +565,9 @@ def select_q4_winning_codec(
     - Hard-rejects any `alpha63` alias.
     - Requires passing A-S1/A-S2 qualification (not blocked) AND Dot #58 dual `T_ORACLE` gate
       (`>=58/64 & <=3/64 drop vs 10 dB`).
+    - Enforces `-2/64` compact-codec parity guard vs `base352`: promotes a compact V2 codec
+      whenever it clears dual `T_ORACLE` AND finishes within `<= 2/64` of `base352`; if a
+      compact codec trails `base352` by `> 2/64`, falls back to `base352`.
     - Promotes `arrow_colon_209` over `dense_signed_no_delim_155` iff measured `A_exact >= +3 pp`
       or measured `u>v ERR_A` drops `>= 30%`; NEVER promotes on missing (`None`) data.
     """
@@ -471,7 +590,47 @@ def select_q4_winning_codec(
             "promotion_rule": "FAIL_CLOSED_NONE",
         }
 
-    if "arrow_colon_209" in passing and "dense_signed_no_delim_155" in passing:
+    # `-2/64` compact-codec parity guard against passing `base352` whenever hit counts are present
+    max_drop_frac = float(Q4_COMPACT_PARITY_MAX_DROP_VS_BASE352_64) / 64.0
+    parity_audit: dict[str, Any] = {
+        "max_allowed_drop_vs_base352_64": int(Q4_COMPACT_PARITY_MAX_DROP_VS_BASE352_64),
+        "max_allowed_drop_rate": max_drop_frac,
+        "evaluated": False,
+        "compact_arms": {},
+    }
+    eligible_passing = list(passing)
+    base_rates_info = (
+        _extract_t_oracle_rates_for_parity(arm_metrics["base352"])
+        if "base352" in passing
+        else None
+    )
+    if base_rates_info is not None:
+        base_rates, base_n = base_rates_info
+        for cname in list(passing):
+            if cname == "base352":
+                continue
+            c_info = _extract_t_oracle_rates_for_parity(arm_metrics[cname])
+            if c_info is None:
+                continue
+            c_rates, c_n = c_info
+            common_snrs = [k for k in ("10dB", "5dB", "0dB") if k in base_rates and k in c_rates]
+            if not common_snrs:
+                continue
+            parity_audit["evaluated"] = True
+            drops_by_snr = {k: round(base_rates[k] - c_rates[k], 6) for k in common_snrs}
+            max_drop_obs = max(base_rates[k] - c_rates[k] for k in common_snrs)
+            within_parity = bool(max_drop_obs <= max_drop_frac + 1e-12)
+            parity_audit["compact_arms"][cname] = {
+                "base_n_roots": int(base_n),
+                "compact_n_roots": int(c_n),
+                "drops_vs_base352_by_snr": drops_by_snr,
+                "max_drop_rate": round(float(max_drop_obs), 6),
+                "within_2_of_64_parity": within_parity,
+            }
+            if not within_parity:
+                eligible_passing.remove(cname)
+
+    if "arrow_colon_209" in eligible_passing and "dense_signed_no_delim_155" in eligible_passing:
         col = arm_metrics["arrow_colon_209"]
         den = arm_metrics["dense_signed_no_delim_155"]
         a_col = col.get("a_exact")
@@ -500,6 +659,7 @@ def select_q4_winning_codec(
                 "promotion_rule": "COLON209_OVER_DENSE155",
                 "a_delta": a_delta,
                 "u_gt_v_err_a_rel_drop": rel_err_drop,
+                "compact_parity_guard": parity_audit,
             }
         if a_delta is None and rel_err_drop is None:
             reason = (
@@ -520,21 +680,35 @@ def select_q4_winning_codec(
             "promotion_rule": rule,
             "a_delta": a_delta,
             "u_gt_v_err_a_rel_drop": rel_err_drop,
+            "compact_parity_guard": parity_audit,
         }
 
     for pref in ("dense_signed_no_delim_155", "arrow_colon_209", "base352"):
-        if pref in passing:
+        if pref in eligible_passing:
+            if pref == "base352" and len(eligible_passing) < len(passing):
+                return {
+                    "winner": "base352",
+                    "reason": (
+                        "base352 retained: compact V2 arm(s) trailed base352 by > 2/64 "
+                        "under Q4 compact-codec parity guard"
+                    ),
+                    "passing_arms": sorted(passing),
+                    "promotion_rule": "BASE352_COMPACT_PARITY_GUARD_FALLBACK",
+                    "compact_parity_guard": parity_audit,
+                }
             return {
                 "winner": pref,
                 "reason": f"Selected highest-priority passing signed-decimal codec {pref!r}",
                 "passing_arms": sorted(passing),
                 "promotion_rule": "PRIORITY_PASSING_ARM",
+                "compact_parity_guard": parity_audit,
             }
     return {
-        "winner": sorted(passing)[0],
+        "winner": sorted(eligible_passing)[0],
         "reason": "Selected first passing validated codec",
         "passing_arms": sorted(passing),
         "promotion_rule": "FALLBACK_PASSING_ARM",
+        "compact_parity_guard": parity_audit,
     }
 
 
@@ -546,6 +720,14 @@ def _execution_mode_params_for(exec_mode: str) -> dict[str, Any]:
             "use_prefix_cache": True,
             "use_batched_kernel": True,
             "use_batched_decode": True,
+        }
+    if exec_mode == "BATCHED_B4_UNCACHED":
+        return {
+            "selected_micro_batch_size": 4,
+            "micro_batch_size": 4,
+            "use_prefix_cache": False,
+            "use_batched_kernel": True,
+            "use_batched_decode": False,
         }
     if exec_mode == "SERIAL_B1_UNCACHED":
         return {
@@ -610,15 +792,26 @@ def _check_backend_lock(
         )
 
     exec_mode = q1.get("execution_mode_locked")
-    if exec_mode not in ("BATCHED_CACHED", "SERIAL_B1_UNCACHED"):
+    if exec_mode not in WAVEB_EXECUTION_MODES:
         raise RuntimeError(
             f"Q1 execution_mode_locked={exec_mode!r} is invalid before stage={stage_id}; "
-            "expected 'BATCHED_CACHED' or 'SERIAL_B1_UNCACHED'"
+            f"expected one of {WAVEB_EXECUTION_MODES}"
         )
     if exec_mode == "BATCHED_CACHED" and q14.get("passed") is not True:
         raise RuntimeError(
             f"Q1 locked BATCHED_CACHED without passing 6-criterion host cert before stage={stage_id}"
         )
+    if exec_mode == "BATCHED_B4_UNCACHED":
+        c15_ok = bool(_q14_c1_to_c5_passed(q14) or q1.get("c1_to_c5_passed") is True)
+        serial_verified = bool(
+            q1.get("serial_reference_verified_uncached_unbatched") is True
+            and q14.get("serial_reference_verified_uncached_unbatched", True) is True
+        )
+        if not (c15_ok and serial_verified):
+            raise RuntimeError(
+                f"Q1 BATCHED_B4_UNCACHED lock requires C1..C5 pass and "
+                f"serial_reference_verified_uncached_unbatched=True before stage={stage_id}"
+            )
     if exec_mode == "SERIAL_B1_UNCACHED":
         serial_verified = bool(
             q1.get("serial_reference_verified_uncached_unbatched") is True
@@ -747,14 +940,17 @@ def _extract_tokenizer_binding_metadata(
 
 
 def _map_q1_mode_to_hol_mode(exec_mode: str) -> str:
-    """Map Q1 locked execution mode to `evaluate_1bt_hol_on_frozen_host_v2` mode (fail closed)."""
+    """Map Q1 locked execution mode to `evaluate_1bt_hol_on_frozen_host_v2` mode (fail closed).
+
+    `BATCHED_B4_UNCACHED` MUST keep HOL strictly `SERIAL_NO_CACHE` (uncached serial decode).
+    """
     if exec_mode == "BATCHED_CACHED":
         return "BATCHED_CACHED"
-    if exec_mode in ("SERIAL_B1_UNCACHED", "SERIAL_NO_CACHE"):
+    if exec_mode in ("BATCHED_B4_UNCACHED", "SERIAL_B1_UNCACHED", "SERIAL_NO_CACHE"):
         return "SERIAL_NO_CACHE"
     raise RuntimeError(
         f"Unsupported Q1 execution_mode_locked={exec_mode!r} for HOL propagation; "
-        "expected 'BATCHED_CACHED', 'SERIAL_B1_UNCACHED', or 'SERIAL_NO_CACHE'"
+        "expected 'BATCHED_CACHED', 'BATCHED_B4_UNCACHED', 'SERIAL_B1_UNCACHED', or 'SERIAL_NO_CACHE'"
     )
 
 
@@ -1283,7 +1479,7 @@ def _run_sign_orientation_probe(
             wsd_total_steps=probe_steps,
             wsd_s_end=max(2, probe_steps),
             ckpt_every=probe_steps,
-            micro_batch_size=4 if arm_name == "paired" else 2,
+            micro_batch_size=2,
         )
         opt = create_s22a_v2_optimizer(bundle.model, cfg, device_type=bundle.device.type)
         weighter = DynamicEMAFieldWeighter()
@@ -1308,6 +1504,7 @@ def _run_sign_orientation_probe(
         hidden_diff_post = _measure_layer_hidden_diff_ratio(bundle, sign_roots[0], eos_id=eos_id, state_cache=st_cache)
         arms_out[arm_name] = {
             "steps_run": probe_steps,
+            "micro_batch_size": 2,
             "initial_loss": losses[0],
             "final_loss": losses[-1],
             "median_sign_grad_norm": float(np.median(sign_norms)),
@@ -1324,6 +1521,7 @@ def _run_sign_orientation_probe(
     po_g = arms_out["pos_only"]["median_sign_grad_norm"]
     return {
         "probe_steps": probe_steps,
+        "micro_batch_size_cap": 2,
         "arms": arms_out,
         "pos_only_to_paired_grad_ratio": (po_g / (p_g + 1e-12)) if math.isfinite(p_g) else 0.0,
     }
@@ -1633,6 +1831,7 @@ def run_stage_q1(
                 return {
                     "spec_id": PARITY_STRICT_SPEC_ID,
                     "is_synthetic_toy": False,
+                    "is_mock_host": bool(mock),
                     "host_model_verified": bool(serial_ref_ok),
                     "compute_dtype": compute_dtype_str,
                     "serial_reference_mode": {
@@ -1641,6 +1840,7 @@ def run_stage_q1(
                         "use_batched_kernel": False,
                     },
                     "serial_reference_verified_uncached_unbatched": bool(serial_ref_ok),
+                    "c1_to_c5_passed": False,
                     "passed": False,
                     "fallback_mode": "SERIAL_B1_UNCACHED",
                     "failure_reasons": ["SIMULATED_PARITY_FAILURE_TRIGGERING_SERIAL_FALLBACK"],
@@ -1665,15 +1865,25 @@ def run_stage_q1(
                 and sr_mode.get("use_batched_kernel") is False
                 and serial_loss_finite
             )
+            c15_ok = _q14_c1_to_c5_passed(live_cert)
+            if bool(live_cert.get("passed", False)):
+                resolved_mode = "BATCHED_CACHED"
+            elif (
+                live_cert.get("fallback_mode") == "BATCHED_B4_UNCACHED"
+                or (c15_ok and serial_ref_ok)
+            ):
+                resolved_mode = "BATCHED_B4_UNCACHED"
+            else:
+                resolved_mode = "SERIAL_B1_UNCACHED"
             return {
                 **live_cert,
                 "is_synthetic_toy": False,
+                "is_mock_host": bool(live_cert.get("is_mock_host", mock)),
                 "host_model_verified": bool(live_cert.get("host_model_verified", False)),
                 "compute_dtype": str(live_cert.get("compute_dtype", compute_dtype_str)),
                 "serial_reference_verified_uncached_unbatched": serial_ref_ok,
-                "fallback_mode": (
-                    "BATCHED_CACHED" if bool(live_cert.get("passed", False)) else "SERIAL_B1_UNCACHED"
-                ),
+                "c1_to_c5_passed": bool(c15_ok),
+                "fallback_mode": resolved_mode,
             }
 
         exec_mode, mode_details, q14_report = certify_or_fallback(
@@ -1681,6 +1891,16 @@ def run_stage_q1(
             candidate_fn=lambda: _execution_mode_params_for("BATCHED_CACHED"),
             serial_fn=lambda: _execution_mode_params_for("SERIAL_B1_UNCACHED"),
         )
+        # Upgrade 2-state certify_or_fallback to 3-state `BATCHED_B4_UNCACHED` when C1..C5 passed & only C6 failed
+        if (
+            (not simulate_q1_parity_failure)
+            and exec_mode == "SERIAL_B1_UNCACHED"
+            and q14_report.get("fallback_mode") == "BATCHED_B4_UNCACHED"
+            and _q14_c1_to_c5_passed(q14_report)
+            and bool(q14_report.get("serial_reference_verified_uncached_unbatched", False))
+        ):
+            exec_mode = "BATCHED_B4_UNCACHED"
+            mode_details = _execution_mode_params_for("BATCHED_B4_UNCACHED")
     finally:
         del bundle
         gc.collect()
@@ -1709,17 +1929,23 @@ def run_stage_q1(
         and q14_report.get("is_synthetic_toy") is False
     )
     serial_ref_verified = bool(q14_report.get("serial_reference_verified_uncached_unbatched", False))
+    c15_passed = _q14_c1_to_c5_passed(q14_report)
     if exec_mode == "BATCHED_CACHED":
         mode_cert_ok = bool(host_verified and q14_report.get("passed") is True)
+    elif exec_mode == "BATCHED_B4_UNCACHED":
+        mode_cert_ok = bool(host_verified and c15_passed and serial_ref_verified)
     else:
         mode_cert_ok = bool(host_verified and serial_ref_verified)
 
     passed = bool(m14_ok and jump_ok and manifest_val["passed"] and mode_cert_ok)
-    verdict = (
-        "PASS"
-        if (passed and exec_mode == "BATCHED_CACHED")
-        else ("PASS_FALLBACK_SERIAL" if (passed and exec_mode == "SERIAL_B1_UNCACHED") else "FAIL_Q1_PARITY")
-    )
+    if passed and exec_mode == "BATCHED_CACHED":
+        verdict = "PASS"
+    elif passed and exec_mode == "BATCHED_B4_UNCACHED":
+        verdict = "PASS_BATCHED_B4_UNCACHED"
+    elif passed and exec_mode == "SERIAL_B1_UNCACHED":
+        verdict = "PASS_FALLBACK_SERIAL"
+    else:
+        verdict = "FAIL_Q1_PARITY"
 
     receipt = {
         "schema_version": WAVEB_GLUE_SCHEMA_VERSION,
@@ -1730,6 +1956,7 @@ def run_stage_q1(
         "host_model_verified": host_verified,
         "compute_dtype": compute_dtype_str,
         "serial_reference_verified_uncached_unbatched": serial_ref_verified,
+        "c1_to_c5_passed": bool(c15_passed),
         "backend_tuple": bt.to_dict(),
         "backend_tuple_sha256": bt.digest_sha256(),
         "ruling_h6_flag_mapping": flag_map,
@@ -1737,6 +1964,7 @@ def run_stage_q1(
         "m14_phase0_parity": m14_receipt,
         "q14_strict_6criterion_cert": q14_report,
         "execution_mode_locked": exec_mode,
+        "use_prefix_cache": bool(mode_details["use_prefix_cache"]),
         "fallback_to_serial_triggered": bool(exec_mode == "SERIAL_B1_UNCACHED"),
         "execution_mode_params": mode_details,
         "per_flow_jump_spike_audit": jump_audit,
@@ -1779,6 +2007,7 @@ def run_stage_q2(
     lock_info = _check_backend_lock(out_dir, bt.to_dict(), stage_id="q2", mock=mock)
     exec_mode = str(lock_info["execution_mode_locked"])
     micro_bs = int(lock_info["execution_mode_params"]["micro_batch_size"])
+    use_prefix_cache = bool(lock_info["execution_mode_params"]["use_prefix_cache"])
 
     # Verify canonical base352 codec contract
     base352 = get_signed_codec("base352", target="1A")
@@ -1863,8 +2092,10 @@ def run_stage_q2(
         "backend_tuple": bt.to_dict(),
         "backend_tuple_sha256": bt.digest_sha256(),
         "backend_lock_check": lock_info,
+        "execution_mode_locked": exec_mode,
         "execution_mode_used": exec_mode,
         "micro_batch_size_used": micro_bs,
+        "use_prefix_cache": use_prefix_cache,
         "steps_run": steps,
         "nonfinite_grad_count": nonfinite_total,
         "frozen_weights_immutable": fw_ok,
@@ -1965,16 +2196,19 @@ def run_stage_q3(
     lock_info = _check_backend_lock(out_dir, bt.to_dict(), stage_id="q3", mock=mock)
     exec_mode = str(lock_info["execution_mode_locked"])
     micro_bs = int(lock_info["execution_mode_params"]["micro_batch_size"])
+    use_prefix_cache = bool(lock_info["execution_mode_params"]["use_prefix_cache"])
 
     # 1. A-S1 v2 + strict 6-condition intersection
     s1_dir = q3_dir / "a_s1"
-    s1_receipt = cmd_run_a_s1_v2(
+    s1_receipt = _call_with_supported_kwargs(
+        cmd_run_a_s1_v2,
         out_dir=s1_dir,
         device=device,
         dtype_str=dtype_str,
         mock=mock,
         ckpt_every=(2 if mock else 32),
         micro_batch_size=micro_bs,
+        use_prefix_cache=use_prefix_cache,
     )
     as1_strict = evaluate_as1_strict_6_intersection(s1_receipt["val_audit"])
     s1_ckpt_path = s1_dir / "checkpoints" / "a_s1_final.pt"
@@ -2017,7 +2251,8 @@ def run_stage_q3(
         ckpt_dst.parent.mkdir(parents=True, exist_ok=True)
         # Copy verified A-S1 checkpoint bytes into seed dir so cmd_run_a_d0r_v2 runs unmodified
         ckpt_dst.write_bytes(s1_ckpt_path.read_bytes())
-        d0r_rec = cmd_run_a_d0r_v2(
+        d0r_rec = _call_with_supported_kwargs(
+            cmd_run_a_d0r_v2,
             out_dir=seed_dir,
             device=device,
             dtype_str=dtype_str,
@@ -2025,6 +2260,7 @@ def run_stage_q3(
             ckpt_every=(2 if mock else 32),
             run_seed=int(seed),
             micro_batch_size=micro_bs,
+            use_prefix_cache=use_prefix_cache,
         )
         d0r_seed_receipts.append(d0r_rec)
         d0r_seed_ckpts.append(seed_dir / "checkpoints" / "a_d0r_final.pt")
@@ -2214,7 +2450,8 @@ def run_stage_q3(
     # 3. WSD-512 A-S2 strictly from A-S1 (ZERO A-D0R -> A-S2 leak!)
     verified_s1 = guard_no_d0r_to_s2_leak(s1_ckpt_path, expect_mock=mock)
     s2_dir = q3_dir / "a_s2"
-    s2_receipt = cmd_run_a_s2_v2(
+    s2_receipt = _call_with_supported_kwargs(
+        cmd_run_a_s2_v2,
         out_dir=s2_dir,
         device=device,
         dtype_str=dtype_str,
@@ -2222,6 +2459,7 @@ def run_stage_q3(
         source_ckpt=s1_ckpt_path,
         ckpt_every=(2 if mock else 32),
         micro_batch_size=micro_bs,
+        use_prefix_cache=use_prefix_cache,
     )
     if str(s2_receipt["source_a_s1_lora_sha256"]) != str(verified_s1["lora_sha256"]):
         raise RuntimeError("A-S2 source_a_s1_lora_sha256 mismatch!")
@@ -2381,6 +2619,9 @@ def run_stage_q3(
         "backend_tuple": bt.to_dict(),
         "backend_tuple_sha256": bt.digest_sha256(),
         "backend_lock_check": lock_info,
+        "execution_mode_locked": exec_mode,
+        "micro_batch_size_used": micro_bs,
+        "use_prefix_cache": use_prefix_cache,
         "a_s1_v2_receipt_summary": {
             "raw_status": s1_receipt["status"],
             "checkpoint_relpath": "a_s1/checkpoints/a_s1_final.pt",
@@ -2454,11 +2695,21 @@ def _blocked_q4_arm_entry(
     a_s1_strict: Mapping[str, Any] | None,
     a_s2_gate: Mapping[str, Any] | None,
     snr_ood_verdict: str,
+    wall_seconds: float = 0.0,
+    suffix_spec_id: str | None = None,
 ) -> dict[str, Any]:
+    eff_suffix = suffix_spec_id or (
+        S22V2_SUFFIX_V1_SPEC_ID
+        if (cname == "base352" or _format_s22a_user_suffix_canon_v1 is None)
+        else S22V2_SUFFIX_CANON_SPEC_ID
+    )
     return {
         "codec_name": cname,
         "expected_signal_tokens": expected_tokens,
         "arm_ckpt_relpath": None,
+        "suffix_spec_id": eff_suffix,
+        "canon_v1_wired": bool(eff_suffix == S22V2_SUFFIX_CANON_SPEC_ID),
+        "wall_seconds": round(float(wall_seconds), 3),
         "qualified": False,
         "a_s1_blocked": bool(a_s1_blocked),
         "a_s2_blocked": bool(a_s2_blocked),
@@ -2612,6 +2863,7 @@ def run_stage_q4(
     exec_mode = str(lock_info["execution_mode_locked"])
     q4_eval_mode = _map_q1_mode_to_hol_mode(exec_mode)
     micro_bs = int(lock_info["execution_mode_params"]["micro_batch_size"])
+    use_prefix_cache = bool(lock_info["execution_mode_params"]["use_prefix_cache"])
     n_or = 4 if mock else 64
     base_ckpt_use = a_s2_ckpt
     if base_ckpt_use is None:
@@ -2640,9 +2892,16 @@ def run_stage_q4(
 
     arm_metrics: dict[str, Any] = {}
     arm_ckpts_rel: dict[str, str | None] = {}
+    arm_ckpt_paths: dict[str, Path | None] = {}
     arm_lineage: dict[str, dict[str, str | None]] = {}
 
     for cname in validated_codecs:
+        arm_t0 = time.monotonic()
+        arm_suffix_spec_id = (
+            S22V2_SUFFIX_V1_SPEC_ID
+            if (cname == "base352" or _format_s22a_user_suffix_canon_v1 is None)
+            else S22V2_SUFFIX_CANON_SPEC_ID
+        )
         spec = get_signed_codec(cname, target="1B-T", allow_disqualified_negctrl=False)
         ood_verdict = str(snr_audit_primary["codecs"][cname]["disqualification_verdict"])
         arm_ckpt_path: Path | None = None
@@ -2682,7 +2941,8 @@ def run_stage_q4(
 
             # Train A-S1 only for non-base352 arms that lack both receipt and ckpt
             if cname != "base352" and (not s1_rec_path.is_file() or not arm_s1_ckpt.is_file()):
-                cmd_run_a_s1_v2(
+                _call_with_supported_kwargs(
+                    cmd_run_a_s1_v2,
                     out_dir=arm_s1_dir,
                     device=device,
                     dtype_str=dtype_str,
@@ -2690,6 +2950,8 @@ def run_stage_q4(
                     ckpt_every=32,
                     codec_name=cname,
                     micro_batch_size=micro_bs,
+                    use_prefix_cache=use_prefix_cache,
+                    suffix_spec_id=arm_suffix_spec_id,
                 )
 
             if not s1_rec_path.is_file() or not arm_s1_ckpt.is_file():
@@ -2704,8 +2966,11 @@ def run_stage_q4(
                     a_s1_strict=None,
                     a_s2_gate=None,
                     snr_ood_verdict=ood_verdict,
+                    wall_seconds=time.monotonic() - arm_t0,
+                    suffix_spec_id=arm_suffix_spec_id,
                 )
                 arm_ckpts_rel[cname] = None
+                arm_ckpt_paths[cname] = None
                 arm_lineage[cname] = {"a_s1_lora_sha256": None, "a_s2_lora_sha256": None}
                 continue
 
@@ -2735,8 +3000,11 @@ def run_stage_q4(
                     a_s1_strict=s1_arm_strict,
                     a_s2_gate=None,
                     snr_ood_verdict=ood_verdict,
+                    wall_seconds=time.monotonic() - arm_t0,
+                    suffix_spec_id=arm_suffix_spec_id,
                 )
                 arm_ckpts_rel[cname] = None
+                arm_ckpt_paths[cname] = None
                 arm_lineage[cname] = {"a_s1_lora_sha256": None, "a_s2_lora_sha256": None}
                 continue
 
@@ -2745,7 +3013,8 @@ def run_stage_q4(
 
             # Train A-S2 only for non-base352 arms lacking both receipt and ckpt
             if cname != "base352" and (not s2_rec_path.is_file() or not arm_s2_ckpt_p.is_file()):
-                cmd_run_a_s2_v2(
+                _call_with_supported_kwargs(
+                    cmd_run_a_s2_v2,
                     out_dir=arm_s2_dir,
                     device=device,
                     dtype_str=dtype_str,
@@ -2754,6 +3023,8 @@ def run_stage_q4(
                     ckpt_every=32,
                     codec_name=cname,
                     micro_batch_size=micro_bs,
+                    use_prefix_cache=use_prefix_cache,
+                    suffix_spec_id=arm_suffix_spec_id,
                 )
 
             if not s2_rec_path.is_file() or not arm_s2_ckpt_p.is_file():
@@ -2768,8 +3039,11 @@ def run_stage_q4(
                     a_s1_strict=s1_arm_strict,
                     a_s2_gate=None,
                     snr_ood_verdict=ood_verdict,
+                    wall_seconds=time.monotonic() - arm_t0,
+                    suffix_spec_id=arm_suffix_spec_id,
                 )
                 arm_ckpts_rel[cname] = None
+                arm_ckpt_paths[cname] = None
                 arm_lineage[cname] = {"a_s1_lora_sha256": arm_s1_sha, "a_s2_lora_sha256": None}
                 continue
 
@@ -2808,8 +3082,11 @@ def run_stage_q4(
                     a_s1_strict=s1_arm_strict,
                     a_s2_gate=s2_gate_d,
                     snr_ood_verdict=ood_verdict,
+                    wall_seconds=time.monotonic() - arm_t0,
+                    suffix_spec_id=arm_suffix_spec_id,
                 )
                 arm_ckpts_rel[cname] = None
+                arm_ckpt_paths[cname] = None
                 arm_lineage[cname] = {"a_s1_lora_sha256": arm_s1_sha, "a_s2_lora_sha256": None}
                 continue
 
@@ -2817,6 +3094,7 @@ def run_stage_q4(
             arm_s2_rec = s2_arm_rec
             arm_ckpt_path = arm_s2_ckpt_p
 
+        arm_ckpt_paths[cname] = arm_ckpt_path
         if arm_ckpt_path is not None:
             try:
                 arm_ckpts_rel[cname] = arm_ckpt_path.resolve().relative_to(out_dir.resolve()).as_posix()
@@ -2831,6 +3109,7 @@ def run_stage_q4(
         )[0]
         hits_by_snr: dict[str, int] = {}
         rule_hits_by_snr: dict[str, int] = {}
+        canon_v1_queries_rendered = 0
         try:
             for snr in Q4_TORACLE_SNR_GRID_DB:
                 roots = panels_by_snr[snr]
@@ -2846,7 +3125,10 @@ def run_stage_q4(
                         codec_name=cname,
                     )
                     sealed = fe.extract_and_seal(root.pages_i16["CLEAN"], meta, codec_renderer=spec.encode_state)
-                    q = root.queries_by_page["CLEAN"][0]
+                    q_raw = root.queries_by_page["CLEAN"][0]
+                    q, q_suffix_spec = _render_q4_query_for_codec(q_raw, root.aliases, cname)
+                    if q_suffix_spec == S22V2_SUFFIX_CANON_SPEC_ID:
+                        canon_v1_queries_rendered += 1
                     _, rh_ok, _ = solve_sealed_table_rule_host(sealed.state, q, root.aliases)
                     rule_ok_cnt += int(rh_ok)
                     if mock:
@@ -2908,10 +3190,15 @@ def run_stage_q4(
         )
         # Genuine field-level A_exact and u>v ERR_A from the arm's a_s2_v2_receipt.json (NEVER 10dB strict!)
         a_exact_val, u_gt_v_n_val, u_gt_v_err_a_val = _extract_field_metrics_from_s2_receipt(arm_s2_rec)
+        arm_wall_s = round(time.monotonic() - arm_t0, 3)
         arm_metrics[cname] = {
             "codec_name": cname,
             "expected_signal_tokens": spec.expected_signal_tokens,
             "arm_ckpt_relpath": arm_ckpts_rel[cname],
+            "suffix_spec_id": arm_suffix_spec_id,
+            "canon_v1_wired": bool(canon_v1_queries_rendered > 0),
+            "canon_v1_queries_rendered": int(canon_v1_queries_rendered),
+            "wall_seconds": arm_wall_s,
             "qualified": True,
             "a_s1_blocked": False,
             "a_s2_blocked": False,
@@ -2949,6 +3236,12 @@ def run_stage_q4(
     selection = select_q4_winning_codec(arm_metrics)
     win_codec = selection["winner"]
     winning_ckpt_relpath = arm_ckpts_rel.get(win_codec) if win_codec is not None else None
+    win_ckpt_path = arm_ckpt_paths.get(win_codec) if win_codec is not None else None
+    champion_lora_rel_path: str | None = winning_ckpt_relpath
+    if win_ckpt_path is not None and win_ckpt_path.is_file():
+        lora_only_dst = q4_dir / "champion" / "a_s2_lora_only.pt"
+        if _export_champion_lora_only(win_ckpt_path, lora_only_dst):
+            champion_lora_rel_path = lora_only_dst.resolve().relative_to(out_dir.resolve()).as_posix()
     win_lin = arm_lineage.get(win_codec, {}) if win_codec is not None else {}
     win_dual_passed = (
         bool(arm_metrics[win_codec]["dual_t_oracle_gate"]["passed"])
@@ -2973,9 +3266,16 @@ def run_stage_q4(
         if win_codec is not None and win_codec in tok_bindings_by_codec
         else first_tok_bind
     )
+    win_suffix_spec_id = (
+        arm_metrics[win_codec]["suffix_spec_id"]
+        if win_codec is not None and win_codec in arm_metrics
+        else None
+    )
     champion_ticket = {
         "winning_codec": win_codec,
         "winning_ckpt_relpath": winning_ckpt_relpath,
+        "champion_lora_rel_path": champion_lora_rel_path,
+        "suffix_spec_id": win_suffix_spec_id,
         "a_s1_lora_sha256": win_lin.get("a_s1_lora_sha256"),
         "a_s2_lora_sha256": win_lin.get("a_s2_lora_sha256"),
         "tokenizer_json_sha256": win_tok_bind["tokenizer_json_sha256"],
@@ -3002,6 +3302,9 @@ def run_stage_q4(
         "backend_tuple": bt.to_dict(),
         "backend_tuple_sha256": bt.digest_sha256(),
         "backend_lock_check": lock_info,
+        "execution_mode_locked": exec_mode,
+        "micro_batch_size_used": micro_bs,
+        "use_prefix_cache": use_prefix_cache,
         "q4_t_oracle_execution_mode_executed": q4_eval_mode,
         "q4_t_oracle_used_cached_batched_path": (q4_eval_mode == "BATCHED_CACHED"),
         "q4_t_oracle_used_serial_no_cache_path": (q4_eval_mode == "SERIAL_NO_CACHE"),
@@ -3016,9 +3319,12 @@ def run_stage_q4(
         "alias_bpe_audit_v1": alias_v1_audit,
         "alias_bpe_audit_canon_v1": alias_canon_audit,
         "arm_metrics": arm_metrics,
+        "arm_wall_seconds": {c: arm_metrics[c]["wall_seconds"] for c in validated_codecs},
+        "suffix_spec_id_by_codec": {c: arm_metrics[c]["suffix_spec_id"] for c in validated_codecs},
         "arm_ckpts_relpath": arm_ckpts_rel,
         "winning_codec": win_codec,
         "winning_ckpt_relpath": winning_ckpt_relpath,
+        "champion_lora_rel_path": champion_lora_rel_path,
         "champion_selection_ticket": champion_ticket,
         "selection_decision": selection,
         "downstream_ticket_issued": bool(champion_ticket["downstream_ticket_issued"]),
@@ -3320,9 +3626,11 @@ def run_stage_q5(
     # Consume verified Q1 AND Q4 champion tickets (incl. codec + runtime tokenizer binding) BEFORE paid calls!
     bt = lock_backend_tuple(device)
     lock_info = _check_backend_lock(out_dir, bt.to_dict(), stage_id="q5", mock=mock)
-    hol_exec_mode = _map_q1_mode_to_hol_mode(str(lock_info["execution_mode_locked"]))
+    exec_mode = str(lock_info["execution_mode_locked"])
+    use_prefix_cache = bool(lock_info["execution_mode_params"]["use_prefix_cache"])
+    hol_exec_mode = _map_q1_mode_to_hol_mode(exec_mode)
     use_batched = bool(
-        lock_info["execution_mode_locked"] == "BATCHED_CACHED"
+        exec_mode == "BATCHED_CACHED"
         and lock_info["execution_mode_params"]["use_batched_decode"]
     )
     codec_use, ckpt_use, ckpt_meta, q4_ticket, rt_tok_binding = _verify_q4_champion_for_q5(
@@ -3338,6 +3646,15 @@ def run_stage_q5(
     )
     ckpt_sha = str(ckpt_meta["lora_sha256"]) if ckpt_meta is not None else None
     ckpt_name = ckpt_use.name if ckpt_use is not None else None
+    champion_lora_rel_path: str | None = None
+    raw_q4_lora_rel = q4_ticket.get("champion_lora_rel_path") or q4_ticket.get("winning_ckpt_relpath")
+    if isinstance(raw_q4_lora_rel, str) and raw_q4_lora_rel.strip():
+        champion_lora_rel_path = raw_q4_lora_rel.strip()
+    elif ckpt_use is not None:
+        try:
+            champion_lora_rel_path = ckpt_use.resolve().relative_to(out_dir.resolve()).as_posix()
+        except ValueError:
+            champion_lora_rel_path = ckpt_use.name
     hook = PromptBlindCodecRenderHook(codec_use, target="1B-T", allow_disqualified_negctrl=False)
 
     eff_n = int(n_roots) if n_roots is not None else (4 if mock else Q5_PREREGISTERED_LIVE_N_ROOTS)
@@ -3444,7 +3761,8 @@ def run_stage_q5(
         }
 
     # 1. Run hardened W03 eval_1bt_frozen_host_v2 (monkeypatch-free via hook.spec.encode_state!)
-    eval_res = run_frozen_host_paired_eval_v2(
+    eval_res = _call_with_supported_kwargs(
+        run_frozen_host_paired_eval_v2,
         lora_ckpt=(None if mock else ckpt_use),
         device=device,
         dtype_str=dtype_str,
@@ -3462,6 +3780,7 @@ def run_stage_q5(
         include_controls=True,
         verify_parent_immutable=True,
         use_batched_decode=use_batched,
+        use_prefix_cache=use_prefix_cache,
         execution_mode_locked=hol_exec_mode,
         codec_name=codec_use,
         codec_renderer=hook.spec.encode_state,
@@ -3521,7 +3840,8 @@ def run_stage_q5(
             codec_renderer=hook.spec.encode_state,
             require_file_sha256=(not mock),
         )
-        hol_frozen_host_eval = evaluate_1bt_hol_on_frozen_host_v2(
+        hol_frozen_host_eval = _call_with_supported_kwargs(
+            evaluate_1bt_hol_on_frozen_host_v2,
             hol_bundle,
             hol_suite_raw,
             codec_name=codec_use,
@@ -3801,6 +4121,8 @@ def run_stage_q5(
         "backend_tuple": bt.to_dict(),
         "backend_tuple_sha256": bt.digest_sha256(),
         "backend_lock_check": lock_info,
+        "execution_mode_locked": exec_mode,
+        "use_prefix_cache": use_prefix_cache,
         "q1_execution_mode_honored_all_branches": bool(primary_mode_ok and hol_q1_mode_honored),
         "primary_execution_mode_executed": eval_res.get("execution_mode_executed"),
         "primary_runtime_tokenizer_binding_audit": eval_res.get("runtime_tokenizer_binding_audit"),
@@ -3830,6 +4152,7 @@ def run_stage_q5(
         "codec_name": codec_use,
         "strong_host_ckpt_name": ckpt_name,
         "strong_host_lora_sha256": ckpt_sha,
+        "champion_lora_rel_path": champion_lora_rel_path,
         "blind64_status": Q5_BLIND64_STATUS,
         "blind64_auto_unseal_allowed": False,
         "q12_nonzero_margin_iut_verdict": {
@@ -3893,7 +4216,6 @@ def run_stage_q5(
         "hol_frontend_synthetic_fixtures": hol_frontend_fixtures,
         "hol_frozen_host_eval": hol_frozen_host_eval,
         "hol_preregistered_ticket": hol_preregistered_ticket,
-        "hol_1bt_suite_a_to_d": hol_frontend_fixtures,
         "q12_nonzero_margin_k2_inference": q12_k2,
         "q12_bnb_global_supremum_certified": bnb_cert_ok,
         "q12_outward_rounding_cert_audit": bnb_cert_audit,
