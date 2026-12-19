@@ -598,9 +598,13 @@ mod_argv = json.loads(os.environ["EMFF_STAGE_ARGV"])
 cuda_ok = bool(torch.cuda.is_available())
 dev_name = None
 if cuda_ok:
+    torch.cuda.init()
+    torch.cuda.set_device(0)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     torch.backends.cudnn.benchmark = False
+    _init_t = torch.empty(1, device="cuda:0")
+    del _init_t
     torch.cuda.reset_peak_memory_stats(0)
     dev_name = str(torch.cuda.get_device_properties(0).name)
 
@@ -618,8 +622,8 @@ except Exception as exc:
     rc = 1
     err = f"{type(exc).__name__}: {exc}"
 finally:
-    alloc_b = int(torch.cuda.max_memory_allocated(0)) if cuda_ok else 0
-    resv_b = int(torch.cuda.max_memory_reserved(0)) if cuda_ok else 0
+    alloc_b = int(torch.cuda.max_memory_allocated(0)) if (cuda_ok and torch.cuda.is_initialized()) else 0
+    resv_b = int(torch.cuda.max_memory_reserved(0)) if (cuda_ok and torch.cuda.is_initialized()) else 0
     payload = {
         "cuda_available": cuda_ok,
         "cuda_device_name": dev_name,

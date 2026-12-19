@@ -537,6 +537,10 @@ def run_phase0_parity_suite(
     dev = torch.device(device)
     backend = lock_backend_tuple(dev)
     if dev.type == "cuda" and torch.cuda.is_available():
+        torch.cuda.init()
+        torch.cuda.set_device(dev)
+        _init_t = torch.empty(1, device=dev)
+        del _init_t
         torch.cuda.reset_peak_memory_stats(dev)
 
     conv_probe = probe_or_build_causal_conv1d(
