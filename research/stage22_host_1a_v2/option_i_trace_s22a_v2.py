@@ -881,8 +881,8 @@ def build_option_i_target_and_weights(tokenizer: Any, gt: Mapping[str, Any], eos
         dots_csv = ",".join(str(x) for x in gt["dots_str"])
         degs_csv = ",".join(str(d) for d in gt["neg_degrees"])
         segs: list[tuple[str, str]] = [
-            ("header", "JUMP|"),
-            ("dots", dots_csv),
+            ("header", "JUMP"),
+            ("dots", f"|{dots_csv}"),
             ("degs", f"|{degs_csv}|"),
             ("sem", str(gt["sem"])),
             ("opt", f"|{gt['opt']}"),

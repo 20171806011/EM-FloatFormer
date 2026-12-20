@@ -418,6 +418,15 @@ class TestOptionIBalancePerturbationsAndGates(unittest.TestCase):
             self.assertTrue(real_audit["zero_cross_group_merges_all_five_tasks"])
             self.assertEqual(real_audit["probes"]["JUMP_STAR"]["n_tokens_incl_eos"], 53)
             self.assertEqual(real_audit["probes"]["JUMP_CLEAN"]["n_tokens_incl_eos"], 53)
+            # Explicit negative-D01 regression test (`JUMP|-13572,...` merges `|-` cleanly inside `dots`!)
+            gt_neg_d01 = {
+                "task": "JUMP",
+                "dots_str": ["-13572", "-13455", "-13225", "+13344", "+13573", "+13456"],
+                "neg_degrees": [3, 1, 1, 1], "sem": "S0", "opt": "B",
+                "target_str": "JUMP|-13572,-13455,-13225,+13344,+13573,+13456|3,1,1,1|S0|B",
+            }
+            enc_neg = build_option_i_target_and_weights(tok, gt_neg_d01, int(tok.eos_token_id))
+            self.assertEqual(enc_neg["n_tokens_incl_eos"], 52)
             self.assertGreater(RECOMMENDED_MAX_NEW_TOKENS_BY_TASK["JUMP"], real_audit["probes"]["JUMP_STAR"]["n_tokens_incl_eos"])
             self.assertGreater(RECOMMENDED_MAX_NEW_TOKENS_BY_TASK["AXIS"], real_audit["probes"]["AXIS_NON_ORTHO"]["n_tokens_incl_eos"])
 
