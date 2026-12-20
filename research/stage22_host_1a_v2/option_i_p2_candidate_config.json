@@ -1,0 +1,116 @@
+{
+  "base_commit_sha": "23f935dabd524a54dce05e27d5764d462afb582e",
+  "candidate_branch": "research/stage22-option-i-p2-candidate",
+  "default_enabled": false,
+  "execution_mode": "SERIAL_B1_UNCACHED",
+  "five_task_qwen35_bpe_budget_audit": {
+    "probes": {
+      "AXIS_NON_ORTHO": {
+        "est_l4_b1_uncached_sec_per_page": 8.74,
+        "n_tokens_incl_eos": 38,
+        "total_weight": 2.535
+      },
+      "AXIS_POS": {
+        "est_l4_b1_uncached_sec_per_page": 8.28,
+        "n_tokens_incl_eos": 36,
+        "total_weight": 2.535
+      },
+      "JUMP_CLEAN": {
+        "est_l4_b1_uncached_sec_per_page": 12.19,
+        "n_tokens_incl_eos": 53,
+        "total_weight": 2.120833
+      },
+      "JUMP_STAR": {
+        "est_l4_b1_uncached_sec_per_page": 12.19,
+        "n_tokens_incl_eos": 53,
+        "total_weight": 2.120833
+      },
+      "PHASE": {
+        "est_l4_b1_uncached_sec_per_page": 5.29,
+        "n_tokens_incl_eos": 23,
+        "total_weight": 2.434167
+      },
+      "SIGN": {
+        "est_l4_b1_uncached_sec_per_page": 5.98,
+        "n_tokens_incl_eos": 26,
+        "total_weight": 2.455
+      }
+    },
+    "recommended_max_new_tokens": {
+      "AXIS": 44,
+      "JUMP": 64,
+      "PHASE": 36,
+      "SEL": 44,
+      "SIGN": 36
+    },
+    "sec_per_gen_token_l4_b1_ref": 0.23,
+    "zero_cross_group_merges_all_five_tasks": true
+  },
+  "frozen_p2_1_weights": {
+    "aux_row_group": 0.0625,
+    "axis_opt": 0.45,
+    "axis_raw_each": 0.14,
+    "axis_sem": 0.5,
+    "eos": 0.05,
+    "jump_degs_group": 0.4,
+    "jump_dots_group": 0.6,
+    "jump_header": 0.05,
+    "jump_opt": 0.45,
+    "jump_sem": 0.55,
+    "phase_sem": 0.95,
+    "raw_group": 0.24,
+    "rev_key_digit": 0.5,
+    "sign_opt": 0.45,
+    "sign_sem": 0.5,
+    "uv_slot_digit": 0.15,
+    "uv_struct_tok": 0.025
+  },
+  "gate_mode": "prefix_latched",
+  "hold_flags": {
+    "HOLD_BLIND": true,
+    "HOLD_E1": true,
+    "HOLD_Q4": true,
+    "HOLD_Q5": true
+  },
+  "host_repo_id": "Qwen/Qwen3.5-4B",
+  "host_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "lora_recipe": {
+    "grad_checkpointing": false,
+    "isolate_q_gate": true,
+    "layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "lr_end": 2e-05,
+    "lr_peak": 0.00025,
+    "p0_act_active_q_only": true,
+    "pages_per_step": 16,
+    "plateau_end_step": 30,
+    "rank": 16,
+    "rslora_scaling": 1.0,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "total_steps": 39,
+    "trainable_params": 2621440,
+    "warmup_steps": 3
+  },
+  "recommended_max_new_tokens_by_task": {
+    "AXIS": 44,
+    "JUMP": 64,
+    "PHASE": 36,
+    "SEL": 44,
+    "SIGN": 36
+  },
+  "spec_id": "EMFF-STAGE22-OPTION-I-V1",
+  "unlocks_downstream_gates": false
+}
