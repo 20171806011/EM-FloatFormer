@@ -12,14 +12,30 @@ raw bytes 9493372
 raw sha256 60123eb1358c306765c1ded51309d3e02e4812d2d0521b1c4a7a903998826a92
 xz  bytes 3668528
 xz  sha256 dcb718d41b280acc70141087d645d6517aba64aaf9ab0e7bb9809bb003f3340c
-Length and SHA-256 matched. See the original verifier results in supplements/44.md.
+$ python3 -B repro/s44/link_verify.py repro/s44/link.json 2
+9493372 60123eb1358c306765c1ded51309d3e02e4812d2d0521b1c4a7a903998826a92
+goal 659/10000 cost slack > 1.5061030022845855e-09
+nonzero at origin, max ratio 0.9857524043456846
+projection 150 -2.360520552022067e-05
+ordered tag pairs 11 minimum paired slack 2.374552782288e-09
+cases, states, probabilities, multipliers 1613 774064 4041560 140601
+maximum 3.228.6.0.2.-1/1/1:1#0 -2.7215771414356644e-05 exact fraction -1670371372527565799952190562213/61375125000000000000000000000000000
+RETURN OK
 
 [supplement 45] repro/s45/ready.json.xz
 raw bytes 9512918
 raw sha256 d8a901ccf8af33bfc920fd833cd99ac323e0a7f42b53625427b04d28100beda9
 xz  bytes 3681276
 xz  sha256 e4cfa1a65b19b29d3171f9249633ea16504c8029900313e5f68483e4c775a24b
-Length and SHA-256 matched. See the original verifier results in supplements/45.md.
+$ python3 -B repro/s45/ready_verify.py repro/s45/ready.json 2
+9512918 d8a901ccf8af33bfc920fd833cd99ac323e0a7f42b53625427b04d28100beda9
+goal 6597/100000 cost slack > 1.7098997905085855e-09
+nonzero at origin, max ratio 0.9858949882797373
+projection 150 -2.2481528391594988e-05
+ordered tag pairs 11 minimum paired slack 2.9296240582816948e-09
+cases, states, probabilities, multipliers 1613 774064 4068666 142775
+maximum 3.78.5.0.0.2/1/0#0 -1.986460126248585e-05 exact fraction -23170445021033739400138598394501366701237/1166418832921200000000000000000000000000000000
+RETURN OK
 
 [supplement 48] repro/s48-49/distinct.json.xz
 raw bytes 17785002
