@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、63 个编号入口、相对路径、Python 语法、五份压缩见证的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、64 个编号入口、相对路径、Python 语法、五份压缩见证的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -153,4 +153,13 @@ python3 -B repro/s62/search.py > candidate.json
 python3 -B repro/s31-36/negative.py
 python3 -B repro/s63/paths.py
 python3 -B repro/s63/search.py > candidate63.json
+```
+
+## 9　单向输出密度
+
+先按第 8 节检查前置结论。[增补 64](supplements/64.md) 复用 [27](repro/s27/reciprocal.py) 的原表和取整程序，另有两张反向抵消的[系数表](repro/s64/charges.json)。第一行只需标准库，预期末行是 `PASS 7074 247 998683288395`。各组最大值见[运行记录](repro/s64/run.txt)。可选的第二行需 NumPy 和 SciPy。改用 `--fresh` 则从 27 的系数开始搜索，可能需要增加轮数。候选文件仅在通过精确检查后创建。
+
+```bash
+python3 -B repro/s64/verify.py 6
+python3 -B repro/s64/fit.py --workers 6 --output candidate64.json
 ```

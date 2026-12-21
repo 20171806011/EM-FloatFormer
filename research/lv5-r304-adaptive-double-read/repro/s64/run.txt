@@ -1,0 +1,83 @@
+R304 / 64
+Python 3.12.16, NumPy 2.3.5, SciPy 1.17
+In-memory execution. Modules loaded from the archived sources with paths
+replaced by their input contents. The floating scan uses the saved charges.
+The exact checker receives the same integers. 6 workers.
+scan 132198 in 27.38
+round 0 max excess -5.9523
+maxima -0.001396919225271621 0.0012942650836863614
+kept True
+cycle four 99302022792043 (4, 2, 4, 2)
+cycle six 99430649877175 2 4
+K33 13824 98185566790490 / 100000000000000
+stars, bulk, border, corrections 13113 10664 121534 3186
+border 6 101028366757967
+border 8 100660579982686
+border 9 100698785423778
+border 10 100623180976263
+border 11 100564401392170
+border 12 100517513163482
+border 15 100387200614382
+border 16 100295752986768
+border 18 100239711192529
+border 24 99919740365366
+bulk 6 98893067470711
+bulk 9 99259693420532
+bulk 10 99329407463309
+bulk 12 99442790519697
+bulk 15 99549272869991
+bulk 18 99612678981929
+PASS 7074 247 998683288395
+
+Independent fit from the unmodified table in 27. Initial phase, 13 rounds.
+round 0 max excess 1361.2327
+round 1 max excess 466.3017
+round 2 max excess 263.0387
+round 3 max excess 171.7302
+round 4 max excess 121.7594
+round 5 max excess 91.5775
+round 6 max excess 78.5486
+round 7 max excess 62.8003
+round 8 max excess 50.3272
+round 9 max excess 37.8899
+round 10 max excess 27.2123
+round 11 max excess 16.7048
+round 12 max excess 8.7454
+maxima -0.0013901089657631573 0.001310642069573042
+Intermediate result failed the integer check at
+((2, 18, ((3, 228, 1), (2, 36, 0))), (0, 1, 2), 10, 99334855456120, True).
+Restart with the rounded coefficients from round 13, as in --fresh.
+scan 132198 in 28.4
+round 0 max excess 1.4994
+n 1013 iters 220 234 dt 7.34 top 11.6 nz 44 fun 0.0003521 step 0.00197 max 0.00073
+screen 0 1026 11.625
+n 1026 iters 220 243 dt 8.3 top 10.8 nz 46 fun 0.0002778 step 0.00216 max 0.00099
+screen 1 1030 10.805
+n 1030 iters 220 261 dt 8.21 top 9.2 nz 35 fun 0.0002288 step 0.00142 max 0.00057
+screen 2 1031 9.236
+n 1031 iters 220 258 dt 7.22 top 8.7 nz 36 fun 0.0001866 step 0.00165 max 0.00063
+screen 3 1031 8.724
+scan 132198 in 29.15
+round 1 max excess -3.2761
+maxima -0.0013942430554861115 0.0013054471769895926
+cycle four 99302022792043 (4, 2, 4, 2)
+cycle six 99430649877175 2 4
+K33 13824 98185566790490 / 100000000000000
+stars, bulk, border, corrections 13113 10664 121534 3554
+border 6 101042016980191
+border 8 100724202658643
+border 9 100697153691624
+border 10 100628581977561
+border 11 100571506376671
+border 12 100521246922860
+border 15 100408607372657
+border 16 100393216844533
+border 18 100347674564430
+border 24 100043399910725
+bulk 6 98889690359771
+bulk 9 99259078993263
+bulk 10 99332997752186
+bulk 12 99443803186265
+bulk 15 99543421541146
+bulk 18 99604301693113
+PASS 5768 194 998683288395
