@@ -26,3 +26,9 @@ certified budget minus peak 1.5847411633123762e-07
 PASS
 elapsed 783.434
 
+Second full generation starting with the published final master, 3 workers
+secs 2252 cases 18001 exceptions 0 peak 0.0002963725556850723
+elapsed 2262.178 count 18436 exceptions 0 peak 0.0002963725556850723
+[('2.2.1.0.1.1/1/2#8@10~M-', np.float64(0.0002963725556850723)), ('3.228.7.0.2.-1/1/0:2#16@0~AMA', np.float64(0.00029623871270022055)), ('3.228.6.0.2.1/1/1#0@9~-BA', np.float64(0.0002961030838179623)), ('2.2.3.0.1.0/1/0:1#0@0~MR', np.float64(0.000296089114683442)), ('2.2.3.0.1.0/0/0:1#0@0~BR', np.float64(0.00029594528402455993))]
+canonical bytes and SHA-256 65082938 59a4db658be8e94718619b4ee30d87554399a6a42e8dc46ff4e5823e7edb0381
+same digest

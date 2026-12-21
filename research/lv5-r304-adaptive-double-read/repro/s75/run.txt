@@ -1,0 +1,16 @@
+Python 3.12.16, assertions enabled
+python3 -B repro/s75/verify.py
+control factor upper 0.9984212693279604 declared 0.998422
+single mass 0.18884637186460604 0.18884637203325766 two-copy upper 0.699550758 0.100298323 0.06744654
+unary, bridge, constant and diagonal two-leaf tests passed
+envelope 0.819224607 0.375429706 0.375429706 0.227510779 norm <= 1.00139 det ratio 0.045308917
+envelope 0.799196006 0.416602385 0.416602385 0.142813299 norm <= 1.00139 det ratio 0.05925688
+envelope 0.931506328 0.144519527 0.144519527 0.702464874 norm <= 1.00139 det ratio 0.631707215
+envelope 0.783199642 0.402785907 0.430721943 0.178411472 norm <= 1.0 det ratio 0.033756928
+with bridge, length 2 upper 0.9996680114620533
+with bridge, length 3 upper 0.9989499286004483
+direct triangle, hits 0 upper 0.9997718181393973
+direct triangle, hits 1 upper 0.9998458198519335
+long cycles, length four majorant 0.9998190401803712
+per control 0.99998
+PASS
