@@ -74,7 +74,7 @@ def check():
     if len(expected) != 39 or len(witness_rows) != 39 or witness_rows != set(expected):
         fail('Missing or altered JSON witness')
     check_recovery(seen)
-    wanted = {'supplements/%02d.md' % i for i in range(1,88)}
+    wanted = {'supplements/%02d.md' % i for i in range(1,89)}
     if not wanted.issubset(seen):
         fail('Missing supplement entries')
     print('PASS', len(seen), 'files,', sources, 'Python sources,', links,
