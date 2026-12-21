@@ -1,0 +1,17 @@
+J 0 k 0 cases 16 strict upper (rounded up) 1.00000002
+J 0 k 1 cases 48 strict upper (rounded up) 1.00238479
+J 0 k 2 cases 136 strict upper (rounded up) 1.00333151
+J 0 k 3 cases 96 strict upper (rounded up) 0.99176944
+J 1 k 0 cases 192 strict upper (rounded up) 1.00685145
+J 1 k 1 cases 552 strict upper (rounded up) 1.00621482
+J 1 k 2 cases 696 strict upper (rounded up) 1.00333152
+J 1 k 3 cases 288 strict upper (rounded up) 0.99176945
+J 2 k 0 cases 1240 strict upper (rounded up) 1.00685146
+J 2 k 1 cases 2080 strict upper (rounded up) 1.00621484
+J 2 k 2 cases 1640 strict upper (rounded up) 1.00333154
+J 2 k 3 cases 480 strict upper (rounded up) 0.99176947
+J 3 k 0 cases 664 strict upper (rounded up) 0.99567268
+J 3 k 1 cases 744 strict upper (rounded up) 0.99649352
+J 3 k 2 cases 424 strict upper (rounded up) 0.99448955
+J 3 k 3 cases 96 strict upper (rounded up) 0.98302937
+All J=3 bounds verified. Non-J=3 rows, if printed, are relaxed diagnostics.

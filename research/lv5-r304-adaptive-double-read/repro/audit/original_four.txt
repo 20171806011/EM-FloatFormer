@@ -1,0 +1,15 @@
+oracle d in 0.11002786443835 0.11002786443837
+full-read regret b in 0.0623792733382 0.0623792733383
+H_lower per pair, D0, Dk: 1.0000000002507 0.1768148426678 0.0667869791886
+one-probe lower and upper 0.06678697876960574 0.06678697918864133
+H_lower per pair, D0, Dk: 1.0000000180118 0.1766822870612 0.0666544764069
+two-probe achievable upper 0.06665447640691127
+strict improvement at least (percentage points) 0.013250236269445336
+two-by-two disjoint block class lower 0.06665445259773739
+Rational test points passed. Global k=2 converse remains open.
+Balanced point: regret enclosed by 0.06665445259664465 0.06665445259883808
+Verified balanced-point inequality for size 1 survivors: 1
+Verified balanced-point inequality for size 2 survivors: 2
+Verified balanced-point inequality for size 3 survivors: 4
+4+4 orbits, covered sorted maps, survivors: 1376602 32795126 3
+Exact upper bound verified for all disjoint mixtures of sizes 1 through 4.

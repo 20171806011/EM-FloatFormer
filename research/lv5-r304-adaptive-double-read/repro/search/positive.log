@@ -1,0 +1,6 @@
+pair activation <= 0.0719778479888591 loss in 6.5e-05 6.7e-05
+three-path total <= 0.9951590998059009 double activity <= 0.03800703376205788
+path length >=4 total <= 0.999509229295402 single/double activity <= 0.040035946742911145 0.005182883756091597
+reciprocal cycles length >=6 total <= 0.9735376981227017 T^8 < T^7 entrywise
+free roots, three-path roots, longer paths, pair-only cycles: 0.9999523899294402 0.9995113969187958 0.9997311718149502 0.9999387782882024
+PASS. Exact rational comparisons, 18 nontrivial upper sets.

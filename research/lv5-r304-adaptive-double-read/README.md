@@ -1,0 +1,113 @@
+# EM-FloatFormer R304 研究索引
+
+**全局问题仍未解决。** 对独立均匀的两个 n 位库，档案只能写一次，容量为 n 位。写完才知道销毁哪一库、目标位与能否补读。对逐次可换址、不同查询任意交叠、每条路径至多两读的同一档案，现有结论为
+
+```math
+0.066100\ \le\ \Gamma_2\ \le\ \gamma_* =
+0.066654452597741451924\ldots .
+```
+
+下界对每个块长成立，见[增补 51](supplements/51.md)。上界由复制对 P 和四位全与块 A 的渐近混合编码达到，见[主稿第 3 节](MANUSCRIPT.md)。两端相差不到 0.055446 个百分点。至多一读的最优值是 0.0667869787696100…，故第二读实际能节约的最坏遗憾介于 0.0132526 与 0.0686979 个百分点之间。这些是模型内的平均误码率结果。
+
+| 要查的内容 | 仓库入口 |
+|---|---|
+| 精确定义与原始草案 | [提案技术部分](repro/original/EMF_R304_Codex.md) · [配套检查器](repro/original/r304_check.py) |
+| 下界、构造及反例判据 | [独立研究主稿](MANUSCRIPT.md)第 1 至 6 节 · [固定读取次数的严格差距](repro/audit/FIXED_K.md) |
+| 当前最强一般下界 | [证明及检查量](supplements/51.md) · [生成器](repro/s51/joint_generate.py) · [整数检查](repro/s51/joint_verify.py) |
+| 一侧整库放宽的严格反例 | [构造、读法和约束](repro/inequality/one_way.md) · [区间证书](repro/inequality/oneway.py) |
+| 有限穷举 | [七位审计](search/seven.md) · [256 个分片](repro/search/seven-full.log) · [枚举内核](repro/search/seven.cpp) |
+| 复算入口 | [环境与命令](REPRODUCE.md) · [静态校验](verify_archive.py) · [文件摘要](SHA256SUMS) · [历史存档导览](repro/README.md) |
+
+## 判据与限制
+
+将每个零读预测移到零，F 由 Y 预测 X，G 由 X 预测 Y。交点参数下，记 E₀、E₂ 为相应总误位数，N 是两库总位数，c²=1+q²+2qr²。主稿说明何时 Ω=∑q^E₀ r^E₂/c^N 的严格越界能通过扰动配对构造给出合法严格改进。**两侧每个预测都必须能由深度至多二的决策树实现。** 增补 51 的下界使用另一组参数，不应拿该证书替代交点处的等号论证。
+
+- **已经推翻的放宽命题。** 每库 55 位的显式例子满足 Ω>1.0002169118，反向阈值门需要 54 个本质输入。它排除了普遍放宽反向预测的证明路线。没有由它得到合法两读改进。
+- **已知任意长度的精确子类。** [两固定地址任意交叠](supplements/02.md)、[全部本质依赖都互读](supplements/27.md)、[一侧每个输入至多被两扇门使用](supplements/41.md)都得到 γ∗。最后一项允许另一侧读取整库。故严格反例必须使用真换址，在两侧均出现至少三次复用，并含单向依赖。另见[互读比例的必要条件](supplements/56.md)。
+- **有限与一般结论分开。** 单侧整库放宽在每库至多七位的完整枚举尚无越界，七位共 507,185,296,824 个输入置换轨道，六个留存者全为 P/A。按等长库逐阶枚举，下一项为每侧八位。启发式搜索的存档与计数都不能代替全块长证明。
+- **高复用位的条件。** [42](supplements/42.md)列出单读控制位的两类例外。[52 至 55](supplements/52.md)分情形处理一对和三个地址。[57](supplements/57.md)、[58](supplements/58.md)与 [59](supplements/59.md)分别处理私有负输入及部分换址共享。[60](supplements/60.md)、[61](supplements/61.md)给出双侧控制和条件边缘界。各篇的支撑、分组与剩余图假设仍需逐一检查。
+
+## 版本次序
+
+[主稿](MANUSCRIPT.md)第 7 节的 0.06378242965 是历史下界。下表按通用界的证明进度排列，后行取代前行的数值。早期结构不等式和反例仍各自适用。
+
+| 来源 | Γ₂ 下界 | 来源 | Γ₂ 下界 |
+|---|---:|---|---:|
+| [1](supplements/01.md) | 0.06403 | [6](supplements/06.md) | 0.06470 |
+| [9](supplements/09.md) | 0.06505 | [10](supplements/10.md) | 0.06525 |
+| [14](supplements/14.md) | 0.065440 | [21](supplements/21.md) | 0.065700 |
+| [30](supplements/30.md) | 0.065850 | [44](supplements/44.md) | 0.065900 |
+| [45](supplements/45.md) | 0.065970 | [48](supplements/48.md) 与 [49](supplements/49.md) | 0.066000 |
+| [51](supplements/51.md) | **0.066100** | 52 至 61 | 新的条件界，未取代 51 的通用数值 |
+
+复查增补 51 的理论推导可依次阅读 [30](supplements/30.md)、[44](supplements/44.md)、[45](supplements/45.md)、[48](supplements/48.md)、[49](supplements/49.md)、[51](supplements/51.md)。数值复算只需第 51 篇的程序。增补 56 的附带端点比较已按[增补 57 第 7 节](supplements/57.md)修正。保留历史索引至 [47](history/through-47.md) 和 [55](history/through-55.md)，以及 [0.066000 恢复点](history/checkpoint-066000.md)。恢复点中的局部试算不承担新下界的证明。
+
+## 合法反例搜索与完整记录
+
+[环形分块](search/panel.md) · [跨段共享控制位](search/hub.md) · [每侧三至五个共享位置](search/hubs3.md) · [分支结构和强连通图](search/scc-branch.md) · [首轮搜索索引](repro/search/INDEX.md) · [完整七位枚举](search/seven.md)
+
+## 61 篇增补及其程序
+
+| 编号 | 研究稿 | 程序与数据 |
+|---:|---|---|
+| 01 | [任意交叠的两读下界提高到 0.06403](supplements/01.md) | [check_chain.py](repro/audit/check_chain.py) · [generate_chain.py](repro/audit/generate_chain.py) |
+| 02 | [两个固定地址任意交叠的精确前沿](supplements/02.md) | [binary_local.py](repro/s02/binary_local.py) · [binary_states.py](repro/s02/binary_states.py) · [binary_unpack.py](repro/s02/binary_unpack.py) |
+| 03 | [任意变化的循环近邻两读树](supplements/03.md) | [ladder.py](repro/s03/ladder.py) |
+| 04 | [任意三正则二分图上的全互读换址树](supplements/04.md) | [reciprocal.py](repro/s04/reciprocal.py) |
+| 05 | [任意三入三出的有向换址图](supplements/05.md) | [regular3.py](repro/s05/regular3.py) |
+| 06 | [联合生成与翻转证书把任意交叠下界提高到 0.06470](supplements/06.md) | [pair_verify.py](repro/s06/pair_verify.py) · [pair_unpack.py](repro/s06/pair_unpack.py) |
+| 07 | [删去互读匹配后的长环定理与严格遗憾差距](supplements/07.md) | [external_cycles.py](repro/s07/external_cycles.py) |
+| 08 | [任意方向的复制配对、多叶星与一读前沿](supplements/08.md) | [stars_verify.py](repro/s08/stars_verify.py) · [stars_unpack.py](repro/s08/stars_unpack.py) · [shell_check.py](repro/s08/shell_check.py) |
+| 09 | [按槽位先后次序编码的通用下界](supplements/09.md) | [rank_verify.py](repro/s09/rank_verify.py) · 分片 [1](certificates/09-1.md) |
+| 10 | [按输入角色分摊熵的通用下界 0.06525](supplements/10.md) | [role_verify.py](repro/s10/role_verify.py) · 分片 [1](certificates/10-1.md) [2](certificates/10-2.md) [3](certificates/10-3.md) |
+| 11 | [备用分支任意时的主数据互读比例](supplements/11.md) | [primary.py](repro/s11/primary.py) |
+| 12 | [主数据配对与高复用备用位](supplements/12.md) | [pins.py](repro/s12/pins.py) |
+| 13 | [单向置换、备用位复用与反向整库放宽](supplements/13.md) | [reverse.py](repro/s13/reverse.py) |
+| 14 | [按边缘概率排序的通用下界 0.065440](supplements/14.md) | [priority_verify.py](repro/s14/priority_verify.py) · 分片 [1](certificates/14-1.md) [2](certificates/14-2.md) [3](certificates/14-3.md) [4](certificates/14-4.md) [5](certificates/14-5.md) |
+| 15 | [仙人掌图精确前沿与一般反例的六点链归约](supplements/15.md) | [cactus_verify.py](repro/s15-20/cactus_verify.py) · [cactus_unpack.py](repro/s15-20/cactus_unpack.py) |
+| 16 | [两个分岔点与任意平行路径的精确前沿](supplements/16.md) | [parallel.py](repro/s15-20/parallel.py) · [parallel_unpack.py](repro/s15-20/parallel_unpack.py) |
+| 17 | [分岔点沿任意长路径或环排列时的精确前沿](supplements/17.md) | [bundle.py](repro/s15-20/bundle.py) · [ring.py](repro/s15-20/ring.py) · [bundle_unpack.py](repro/s15-20/bundle_unpack.py) |
+| 18 | [按二边割重建的任意分岔图](supplements/18.md) | [pendant.py](repro/s15-20/pendant.py) |
+| 19 | [任意三正则图的细分与挂树](supplements/19.md) | [subdivide.py](repro/s15-20/subdivide.py) · [branch.py](repro/s15-20/branch.py) |
+| 20 | [三度点允许直接配对的全长证明](supplements/20.md) | [matching.py](repro/s15-20/matching.py) · [matching_unpack.py](repro/s15-20/matching_unpack.py) |
+| 21 | [单向读取的熵分摊与互读条件分布，通用下界 0.065700](supplements/21.md) | [joint_verify.py](repro/s21/joint_verify.py) · 分片 [1](certificates/21-1.md) [2](certificates/21-2.md) [3](certificates/21-3.md) [4](certificates/21-4.md) [5](certificates/21-5.md) [6](certificates/21-6.md) |
+| 22 | [无四环的混合度数互读图](supplements/22.md) | [mixed_degree.py](repro/s22/mixed_degree.py) |
+| 23 | [混合度数全互读图允许任意四环](supplements/23.md) | [mixed_cycles.py](repro/s23/mixed_cycles.py) |
+| 24 | [全互读图允许二度点成对相邻](supplements/24.md) | [adjacent.py](repro/s24/adjacent.py) |
+| 25 | [连续三个二度点和 Gibbs 条件修正](supplements/25.md) | [three.py](repro/s25/three.py) |
+| 26 | [互读图的任意二度链与等号分类](supplements/26.md) | [mixed.py](repro/s26/mixed.py) |
+| 27 | [所有互读树的最优前沿与等号分类](supplements/27.md) | [reciprocal.py](repro/s27/reciprocal.py) |
+| 28 | [单向输出数和互读路径的必要条件](supplements/28.md) | [directed.py](repro/s28/directed.py) |
+| 29 | [七类门的边缘概率与控制二环排除](supplements/29.md) | [controls.py](repro/s29/controls.py) |
+| 30 | [任意交叠下界 0.065850 与提前可见的读取](supplements/30.md) | [early_verify.py](repro/s30/early_verify.py) · 分片 [1](certificates/30-1.md) [2](certificates/30-2.md) [3](certificates/30-3.md) [4](certificates/30-4.md) [5](certificates/30-5.md) [6](certificates/30-6.md) [7](certificates/30-7.md) |
+| 31 | [极值实例中排除的 75 种读取关系](supplements/31.md) | [edges.py](repro/s31-36/edges.py) |
+| 32 | [排除或门并限制异或门入度](supplements/32.md) | [xor.py](repro/s31-36/xor.py) |
+| 33 | [两种与门及反向备用主数据的读取限制](supplements/33.md) | [ands.py](repro/s31-36/ands.py) |
+| 34 | [反向备用门与唯一使用者的限制](supplements/34.md) | [negative.py](repro/s31-36/negative.py) |
+| 35 | [只有一个使用者时的输入限制](supplements/35.md) | [sole.py](repro/s31-36/sole.py) |
+| 36 | [入度一的位置与唯一使用者组成匹配](supplements/36.md) | [low_degree.py](repro/s31-36/low_degree.py) |
+| 37 | [单侧输入至多复用两次的真换址门](supplements/37.md) | [occurrence.py](repro/s37/occurrence.py) |
+| 38 | [单侧允许混用不同支撑大小的门](supplements/38.md) | [mixed_occurrence.py](repro/s38/mixed_occurrence.py) |
+| 39 | [整库反向放宽下的两次使用与复制限制](supplements/39.md) | [unilateral.py](repro/s39/unilateral.py) |
+| 40 | [整库反向放宽的三输出联合证书](supplements/40.md) | [unilateral_triples.py](repro/s40/unilateral_triples.py) |
+| 41 | [单侧每位至多用两次的全长前沿、等号与稳定性](supplements/41.md) | [occurrence.py](repro/s41/occurrence.py) |
+| 42 | [单读控制位和其余反向预测全放宽的交叠前沿](supplements/42.md) | [controlled.py](repro/s42/controlled.py) |
+| 43 | [负输入只用一次时的局部替换与控制位前沿](supplements/43.md) | [private_input.py](repro/s43/private_input.py) |
+| 44 | [任意交叠下界 0.065900 与独立复算程序](supplements/44.md) | [link_generate.py](repro/s44/link_generate.py) · [link_verify.py](repro/s44/link_verify.py) |
+| 45 | [择时生成伙伴与任意交叠下界 0.065970](supplements/45.md) | [ready_generate.py](repro/s45/ready_generate.py) · [ready_verify.py](repro/s45/ready_verify.py) |
+| 46 | [高复用位各读一对地址时的前沿和冲突损失](supplements/46.md) | [two_marked.py](repro/s46/two_marked.py) |
+| 47 | [三地址控制位的严格损失和两两边缘证书](supplements/47.md) | [three_marked.py](repro/s47/three_marked.py) |
+| 48 | [任意交叠下界 0.066000 与双位删除证书](supplements/48.md) | [distinct_generate.py](repro/s48-49/distinct_generate.py) · [distinct_verify.py](repro/s48-49/distinct_verify.py) |
+| 49 | [0.066000 的整数核验与两次生成记录](supplements/49.md) | [distinct_integer.py](repro/s48-49/distinct_integer.py) |
+| 50 | [带负文字的控制位与随机依赖环的严格损失](supplements/50.md) | [control_cycles.py](repro/s50/control_cycles.py) |
+| 51 | [任意交叠下界 0.066100 与多位删除证书](supplements/51.md) | [joint_generate.py](repro/s51/joint_generate.py) · [joint_verify.py](repro/s51/joint_verify.py) |
+| 52 | [任意剩余换址下的高复用或门和异或门](supplements/52.md) | [bivariate_generate.py](repro/s52-55/bivariate_generate.py) · [bivariate_verify.py](repro/s52-55/bivariate_verify.py) |
+| 53 | [同一地址对任意复用与有限例外表](supplements/53.md) | [repeat.py](repro/s52-55/repeat.py) |
+| 54 | [重复地址对的五位阈值与随机顺序熵界](supplements/54.md) | [typed_repeat.py](repro/s52-55/typed_repeat.py) |
+| 55 | [高复用位共用三个地址的交叠定理](supplements/55.md) | [triple.py](repro/s52-55/triple.py) |
+| 56 | [达到配对候选需要超过半数位置参与互读](supplements/56.md) | [return_rate.py](repro/s56/return_rate.py) |
+| 57 | [任意重叠反向两读与私有负输入的九次矩界](supplements/57.md) | [private_moment.py](repro/s57/private_moment.py) |
+| 58 | [私有负输入的反馈计数与 0.99710 严格收缩](supplements/58.md) | [private_feedback.py](repro/s58/private_feedback.py) |
+| 59 | [换址门有一个私有输入及两门共用输入的界](supplements/59.md) | [switch_private.py](repro/s59/switch_private.py) |
+| 60 | [双侧控制、条件一读与边缘的十六分之十五对偶界](supplements/60.md) | [two_sided.py](repro/s60/two_sided.py) |
+| 61 | [三输出分量的双边缘界与全与块参照](supplements/61.md) | [three_outputs.py](repro/s61/three_outputs.py) |

@@ -1,0 +1,17 @@
+path prefix, suffix upper numerators over 10000000000 : 10043838718 9955847738
+All path lengths certified once the three-letter contraction is checked.
+words 3 blocks 2 failed AM-GM count 232
+words 3 blocks 3 failed AM-GM count 19
+words 3 blocks 4 failed AM-GM count 2
+word length 3 max c,alpha,beta over 10000000000 : (9999333914, 5072139252, 4557981805)
+words 4 blocks 2 failed AM-GM count 42
+words 4 blocks 3 failed AM-GM count 0
+words 4 blocks 4 failed AM-GM count 0
+word length 4 max c,alpha,beta over 10000000000 : (9978347064, 3648084768, 3531438902)
+length 6 screened 232000 unresolved with multiplicity 18458 direct orbits 1925 max upper 295193477703 strict cutoff 298985237662
+length 7 screened 2362000 unresolved with multiplicity 849 direct orbits 67 max upper 376364399351 strict cutoff 382012929886
+length 8 screened 420000 unresolved with multiplicity 25 direct orbits 6 max upper 378500613715 strict cutoff 488097271093
+length 9 screened 19000000 unresolved with multiplicity 1 direct orbits 1 max upper 468773094999 strict cutoff 623641053510
+length 10 screened 39507 unresolved with multiplicity 0 direct orbits 0 max upper 0 strict cutoff 796825113880
+length 11 screened 6 unresolved with multiplicity 0 direct orbits 0 max upper 0 strict cutoff 1018102093401
+One-sided incidence paths and cycles verified, using five.py for cycle lengths 2 through 5.

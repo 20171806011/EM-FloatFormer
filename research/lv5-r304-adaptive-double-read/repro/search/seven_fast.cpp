@@ -1,0 +1,266 @@
+// Independent R304 7+7 certificate. C++17 and exact integer arithmetic.
+// Use seven.py, which computes the input and checks the resulting census.
+#include <algorithm>
+#include <array>
+#include <bitset>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#if defined(__AVX512BW__)
+#include <immintrin.h>
+using Vec=__m512i;
+static inline Vec get(const uint16_t*a){return _mm512_load_si512(a);}
+static inline void put(uint16_t*a,Vec x){_mm512_store_si512(a,x);}
+static inline Vec calc(Vec x,unsigned c){
+    return _mm512_add_epi16(_mm512_set1_epi16(1),_mm512_mulhi_epu16(x,_mm512_set1_epi16((short)c)));
+}
+static inline Vec plusv(Vec a,Vec b){return _mm512_add_epi16(a,b);}
+static inline Vec smaller(Vec a,Vec b){return _mm512_min_epu16(a,b);}
+static inline Vec larger(Vec a,Vec b){return _mm512_max_epu16(a,b);}
+#endif
+using namespace std;
+using U=uint64_t;
+constexpr int M=7,N=128,D=533,K=5040;
+using Mask=bitset<D>;
+using Pref=array<int,M>;
+template<int n> struct alignas(n*2) Row { uint16_t a[n]; };
+template<int n> using Table=Row<n>[M+1][n];
+static Table<16> T4;
+static Table<32> T5;
+static Table<64> T6,H[15];
+static Table<128> T7;
+static int wt[N];
+static unsigned R,Q,RQ,Rfine,chord[3][2];
+static U V[15][15],target[6],tt[D][2];
+static int perm[K][D], invperm[K][D];
+static Mask ge[K][D],canon[K],tail[D];
+static unsigned parts,part;
+static U p3=0,p4=0,cover4=0,f4=0,p5=0,f5=0,d5=0,p6=0,f6=0,p7=0,f7=0,hits=0;
+
+static inline unsigned mul(unsigned x,unsigned c) {return 1+((x*c)>>16);}
+template<int n> static inline Row<n> phi(const Row<n>& a,const Row<n>&b) {
+    Row<n> z;
+    #if defined(__AVX512BW__)
+    if constexpr(n%32==0){
+        for(int i=0;i<n;i+=32){
+            Vec x=get(a.a+i),y=get(b.a+i);
+            put(z.a+i,plusv(larger(x,y),calc(smaller(x,y),R)));
+        }
+        return z;
+    }
+    #endif
+    for(int i=0;i<n;i++){
+        unsigned lo=min(a.a[i],b.a[i]),hi=max(a.a[i],b.a[i]);
+        z.a[i]=hi+mul(lo,R);
+    }
+    return z;
+}
+template<int n> static inline U top(const int (&F)[N],const Table<n>&T){
+    Row<n> t[N];
+    for(int y=0;y<N;y++)t[y]=T[wt[y]][F[y]];
+    for(int h=N/2;h;h/=2)
+        for(int y=0;y<h;y++)t[y]=phi(t[y],t[y+h]);
+    U s=0;
+    for(int x=0;x<n;x++)s+=t[0].a[x];
+    return s;
+}
+using J=Row<64>;
+static inline J paired(const J &a,const J& b,
+                       const J& c,const J& d,const J&e,const J&f,unsigned rate){
+    J z;
+    #if defined(__AVX512BW__)
+    for(int i=0;i<64;i+=32){
+        Vec x=get(a.a+i),y=get(b.a+i);
+        Vec same=plusv(larger(x,y),calc(smaller(x,y),R));
+        Vec l=plusv(get(c.a+i),calc(get(f.a+i),rate));
+        Vec r=plusv(get(d.a+i),calc(get(e.a+i),rate));
+        put(z.a+i,larger(same,larger(l,r)));
+    }
+    return z;
+    #endif
+    for(int i=0;i<64;i++){
+        unsigned lo=min(a.a[i],b.a[i]),hi=max(a.a[i],b.a[i]);
+        unsigned same=hi+mul(lo,R);
+        unsigned opp1=c.a[i]+mul(f.a[i],rate);
+        unsigned opp2=d.a[i]+mul(e.a[i],rate);
+        z.a[i]=max(same,max(opp1,opp2));
+    }
+    return z;
+}
+static inline U lastgate(const int (&F)[N]){
+    // An upper bound allowing a different final gate for each first-six x.
+    J t[2][15][N];
+    for(int y=0;y<N;y++)for(int j=0;j<15;j++)t[0][j][y]=H[j][wt[y]][F[y]];
+    for(int l=1;l<=M;l++){
+        int h=N>>l;
+        auto &src=t[(l-1)&1],&dst=t[l&1];
+        for(int j=l;j<=14-l;j++){
+            int u=j>=7? j+1:j-1;
+            int v=j>=7? j-1:j+1;
+            unsigned scale=j==7?Q:(j==6?RQ:R);
+            for(int y=0;y<h;y++){
+                dst[j][y]=paired(src[j][y],src[j][y+h],src[u][y],src[u][y+h],
+                                 src[v][y],src[v][y+h],scale);
+            }
+        }
+    }
+    U z=0;
+    for(int x=0;x<64;x++)z+=t[1][7][0].a[x];
+    return z;
+}
+template<int n> static inline Row<n> psi(const Row<n> &a,const Row<n> &b) {
+    Row<n> z;
+    #if defined(__AVX512BW__)
+    if constexpr(n%32==0){
+        for(int i=0;i<n;i+=32){
+            Vec x=get(a.a+i),y=get(b.a+i);
+            Vec lo=smaller(x,y),hi=larger(x,y);
+            Vec best=plusv(hi,calc(lo,R));
+            for(int k=0;k<3;k++)
+                best=larger(best,plusv(calc(hi,chord[k][0]),calc(lo,chord[k][1])));
+            put(z.a+i,best);
+        }
+        return z;
+    }
+    #endif
+    for(int i=0;i<n;i++){
+        unsigned lo=min(a.a[i],b.a[i]),hi=max(a.a[i],b.a[i]);
+        unsigned best=hi+mul(lo,R);
+        for(int k=0;k<3;k++){
+            unsigned x=mul(hi,chord[k][0])+mul(lo,chord[k][1]);
+            best=max(best,x);
+        }
+        z.a[i]=best;
+    }
+    return z;
+}
+template<int n> static inline U hull(const int (&F)[N],const Table<n>&T){
+    Row<n> t[N];
+    for(int y=0;y<N;y++)t[y]=T[wt[y]][F[y]];
+    for(int h=N/2;h;h/=2)
+        for(int y=0;y<h;y++)t[y]=psi(t[y],t[y+h]);
+    U s=0;
+    for(int x=0;x<n;x++)s+=t[0].a[x];
+    return s;
+}
+static inline U fine(U a) {return 1+((a*Rfine)>>24);}
+static U direct(const int (&F)[N]){
+    U z=0;
+    for(int x=0;x<N;x++){
+        U a[N];
+        for(int y=0;y<N;y++)a[y]=V[wt[x]+wt[y]][wt[x^F[y]]];
+        for(int h=1;h<N;h*=2)for(int j=0;j<N;j+=2*h)for(int t=j;t<j+h;t++){
+            U u=a[t],v=a[t+h];
+            a[t]=u+fine(v);
+            a[t+h]=v+fine(u);
+        }
+        z+=*max_element(a,a+N);
+    }
+    return z;
+}
+static inline int bit(int j,int y){return int((tt[j][y>>6]>>(y&63))&1);}
+static void eval4(Pref p) {
+    int A[N],B[N],C[N],Z[N];
+    for(int y=0;y<N;y++){
+        int v=0;
+        for(int j=0;j<4;j++)v|=bit(p[j],y)<<j;
+        A[y]=v;
+    }
+    if(hull(A,T4)<target[0])return;
+    ++f4;
+    for(int a=p[3];a<D;a++){
+        ++p5;
+        for(int y=0;y<N;y++)B[y]=A[y]|(bit(a,y)<<4);
+        if(hull(B,T5)<target[1])continue;
+        ++f5;
+        for(int b=a;b<D;b++){
+            ++p6;
+            for(int y=0;y<N;y++)C[y]=B[y]|(bit(b,y)<<5);
+            if(hull(C,T6)<target[2])continue;
+            ++f6;
+            if(lastgate(C)<target[3])continue;
+            ++d5;
+            for(int d=b;d<D;d++){
+                ++p7;
+                for(int y=0;y<N;y++)Z[y]=C[y]|(bit(d,y)<<6);
+                if(top(Z,T7)<target[3+1])continue;
+                ++f7;
+                U z=direct(Z);
+                if(z<target[5])continue;
+                ++hits;
+                cout<<"candidate";
+                for(int i=0;i<4;i++)cout<<' '<<p[i];
+                cout<<' '<<a<<' '<<b<<' '<<d<<' '<<z<<'\n';
+            }
+        }
+    }
+}
+static void enumerate(Pref p,int d){
+    if(d==3 && (p3++%parts)!=part)return;
+    Mask allowed;
+    if(!d)allowed.set();else allowed=tail[p[d-1]];
+    int fix[D]={};
+    for(int k=0;k<K;k++){
+        Pref a{};
+        for(int i=0;i<d;i++){
+            int x=perm[k][p[i]],j=i;
+            while(j>0&&a[j-1]>x){a[j]=a[j-1];--j;}
+            a[j]=x;
+        }
+        int j=0;while(j<d&&a[j]==p[j])++j;
+        if(j==d){
+            allowed&=canon[k];
+            if(d==3)for(int t=p[2];t<D;t++)if(perm[k][t]==t)++fix[t];
+        }else{
+            assert(a[j]>p[j]);
+            allowed&=ge[k][p[j]];
+            int t=invperm[k][p[j]];
+            if(allowed[t]){
+                int i=j;while(i<d-1&&a[i]==p[i+1])++i;
+                int s=i<d-1?p[i+1]:t;
+                if(a[i]<s)allowed.reset(t);
+                else if(a[i]==s&&d==3)++fix[t];
+            }
+        }
+    }
+    for(int t=(d?p[d-1]:0);t<D;t++)if(allowed[t]){
+        p[d]=t;
+        if(d!=3)enumerate(p,d+1);
+        else{
+            assert(fix[t]>0&&K%fix[t]==0);
+            ++p4;cover4+=K/fix[t];
+            eval4(p);
+        }
+    }
+}
+template<int n> static void readtab(Table<n>&T){
+    for(auto &h:T)for(auto &r:h)for(auto &v:r.a)cin>>v;
+}
+int main(){
+    ios_base::sync_with_stdio(false);cin.tie(nullptr);
+    for(int x=0;x<N;x++)wt[x]=__builtin_popcount((unsigned)x);
+    if(!(cin>>part>>parts>>R>>Q>>RQ)||part>=parts)return 2;
+    cin>>Rfine;
+    for(auto &v:chord)for(auto &c:v)cin>>c;
+    for(auto &a:target)cin>>a;
+    readtab(T4);readtab(T5);readtab(T6);readtab(T7);
+    for(auto &T:H)readtab(T);
+    for(auto &v:V)for(auto &a:v)cin>>a;
+    for(auto &v:tt)cin>>v[0]>>v[1];
+    for(int t=0;t<D;t++)for(int j=t;j<D;j++)tail[t].set(j);
+    for(int k=0;k<K;k++){
+        for(int t=0;t<D;t++){
+            int j;if(!(cin>>j)||j<0||j>=D)return 2;
+            perm[k][t]=j;invperm[k][j]=t;
+            if(j>=t)canon[k].set(t);
+        }
+        Mask b;
+        for(int j=D-1;j>=0;j--){
+            int t=invperm[k][j];assert(perm[k][t]==j);
+            b.set(t);ge[k][j]=b;
+        }
+    }
+    enumerate(Pref{},0);
+    cout<<"total "<<part<<' '<<parts<<' '<<p3<<' '<<p4<<' '<<cover4<<' '<<f4
+        <<' '<<p5<<' '<<f5<<' '<<p6<<' '<<f6<<' '<<d5<<' '<<p7<<' '<<f7<<' '<<hits<<endl;
+}

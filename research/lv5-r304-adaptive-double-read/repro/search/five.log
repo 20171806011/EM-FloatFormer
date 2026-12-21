@@ -1,0 +1,14 @@
+scalar functions 352 canonical length-4 prefixes 5537757
+5+5 orbits 387968082 sorted F maps 46325246176 adaptive-filter survivors 22649 direct survivors 9
+tree indices [0, 176, 176, 273, 273] other Z_relax/P^5 approx. 0.9965040028
+tree indices [0, 176, 176, 288, 322] other Z_relax/P^5 approx. 0.9965040028
+tree indices [0, 202, 246, 288, 322] other Z_relax/P^5 approx. 0.9965040028
+tree indices [5, 225, 225, 322, 342] B Z_relax/P^5 approx. 0.9969947738
+tree indices [5, 246, 288, 322, 342] B Z_relax/P^5 approx. 0.9969947738
+tree indices [176, 176, 184, 184, 322] S Z_relax/P^5 approx. 0.9977927665
+tree indices [176, 176, 273, 273, 342] PA Z_relax/P^5 approx. 1.0000000000
+tree indices [176, 176, 288, 322, 342] PA Z_relax/P^5 approx. 1.0000000000
+tree indices [202, 246, 288, 322, 342] PA Z_relax/P^5 approx. 1.0000000000
+Only aligned P/A products attain P^5 at the crossing.
+Second legal value divided by P^5 = Z_B/P^2 in (0.99699477,0.99699478).
+Best relaxed value off P/A divided by P^5 in (0.99779276,0.99779277).

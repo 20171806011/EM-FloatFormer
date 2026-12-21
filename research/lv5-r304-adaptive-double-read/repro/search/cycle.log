@@ -1,0 +1,10 @@
+row generators 28 rounded polar vertices 95
+length 2 extensions 255 unresolved subwords 189
+length 3 extensions 2282 unresolved subwords 1018
+length 4 extensions 6685 unresolved subwords 799
+length 5 extensions 1179 unresolved subwords 301
+length 6 extensions 240 unresolved subwords 76
+length 7 extensions 44 unresolved subwords 8
+length 8 extensions 0 unresolved subwords 0
+Certified all even cycles and paths of length >=3 without adjacent (10,12).
+Only the four-AND cyclic word needs the A=P^2 identity at the crossing.

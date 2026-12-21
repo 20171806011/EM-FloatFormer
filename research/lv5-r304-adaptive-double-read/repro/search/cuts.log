@@ -1,0 +1,4 @@
+length 1 witnesses 5 upper mass 986524363072 / 1000000000000 uncovered [(2,), (4,), (6,), (8,), (14,)]
+length 2 witnesses 16 upper mass 999902549277 / 1000000000000 uncovered [(2, 2), (2, 8), (4, 2), (4, 4), (4, 8), (6, 6), (8, 2), (8, 4), (8, 8)]
+length 3 witnesses 22 upper mass 999923878944 / 1000000000000 uncovered []
+PASS
