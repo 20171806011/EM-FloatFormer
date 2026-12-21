@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、78 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72、77 篇共二十六份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、79 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72、77、79 篇共三十四份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -361,4 +361,43 @@ python3 -B repro/s77/verify.py proof77-new.json 4
 
 ~~~sh
 python3 -B repro/s78/verify.py
+~~~
+
+## 24　全局交点定理与取等分类
+
+先读[增补 79](supplements/79.md)及三个证明附录。以下核验只用 Python 3.10 以上标准库。运行时保留断言。前三条复查交点、结构证书、目录、可见信息和分摊。第四条对每个键运行两套算术，参数 4 为进程数，内存受限时可改成 1。
+
+~~~sh
+python3 -B repro/s79/support.py
+python3 -B repro/s79/lemmas.py
+python3 -B repro/s79/visibility.py
+python3 -B repro/s79/compare.py repro/s79 4
+python3 -B repro/s78/verify.py
+~~~
+
+[完整记录](repro/s79/run.txt)含两套核验的最坏键、精确分数及所有行的联合摘要。最后一条用于有限块长常数，取交点参数时不需用旧的一般下界确定参数。也可把第四条换成分别运行两套程序。
+
+~~~sh
+python3 -B repro/s79/verify.py repro/s79 4
+python3 -B repro/s79/secondary.py repro/s79 4
+~~~
+
+共核对 17,782 个键、4,082,376 个局部列、68,054,953 个参考概率、2,076,284 项非零乘子。两套程序各自的归一化上界均严格小于 $-6.54725\cdot 10^{-7}$。
+
+八个 XZ 文件按键的字典序轮分，每个解压为一个 JSON 字典。合并为 cases，与 [master.json](repro/s79/master.json) 共同按键排序、去掉多余空白的规范 JSON 为 67,184,816 字节。SHA-256 为 `643bc4b97b6d55a8a4dd454d3618be9cb0a41e3c66cad9b25aa104278e75fa8f`。
+
+[00](repro/s79/proof-00.json.xz) · [01](repro/s79/proof-01.json.xz) · [02](repro/s79/proof-02.json.xz) · [03](repro/s79/proof-03.json.xz) · [04](repro/s79/proof-04.json.xz) · [05](repro/s79/proof-05.json.xz) · [06](repro/s79/proof-06.json.xz) · [07](repro/s79/proof-07.json.xz)
+
+也可按片单独核验。以下两条分别检查前四片和后四片。命令中可换成任意片号，全部覆盖才完成数值复核。每片从全局目录按键重建应有集合，逐键执行两套算术，先验严格上界，再与[分片记录](repro/s79/shards.json)对照。分片记录不能代替实际计算。各次执行可独立进行，已核对的片无需重跑。
+
+~~~sh
+python3 -B repro/s79/parts.py 0 1 2 3
+python3 -B repro/s79/parts.py 4 5 6 7
+~~~
+
+可选地从[全局表](repro/s79/master.json)重新求局部见证。此步骤才使用 NumPy、SciPy，需要保留 [51 数值内核](repro/s51/joint_generate.py) 和 [77 分片](repro/s77/)。选择尚不存在的输出文件名。浮点求解依赖环境，若见证字节不同应以精确核验为准。
+
+~~~sh
+python3 -B repro/s79/generate.py proof79-new.json 4
+python3 -B repro/s79/compare.py proof79-new.json 4
 ~~~

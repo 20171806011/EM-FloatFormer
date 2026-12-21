@@ -1,0 +1,206 @@
+R304  增补 79  交点处的全局配分上界
+环境为 CPython 3.12.16，断言开启，核验仅用标准库。
+数值生成用 NumPy 2.3.5、SciPy 1.17.0。命令见 REPRODUCE.md 第 24 节。
+
+复算说明
+
+从交点参数的有理包围、固定全局表和旧的结构见证出发。两套局部算术使用同一份局部键、操作编号与结构限制。第二套改写了概率和条件核的计算，采用不同的整数尺度和对数算法。两套各自通过才接受。见证生成使用浮点数，判定只用有理上界。
+
+第一轮求解的筛选有一个键未达到目标
+3.228.6.4.2.0/1/1:2#2@8~-BT|!
+在该键用完整行细化后，名义值由约 0.00308316 变为 -0.00992142。已把这个细化步骤收入 generate.py。全体的最差名义值为 -6.548754576608625e-07。单个求解器失败或达到浮点目标均不作为结论。
+
+在开发第二套核验器时，用人工权重作对照，发现并修正了第二套的首提示优先顺序。主程序未改动该顺序。修正后的开发抽查覆盖 180 个案例，41,416 列。该项只作调试，采用下面的完整结果判定。先前有两次长复算中断，未用其中任何未完成的部分补表。
+
+另起生成和核验过程，重新调用 generate.py 的分组与求解函数，两进程生成，逐批送给另外两个进程。17,782 项无遗漏或重复。规范合并 JSON 的长度、SHA-256、八片的解压与压缩摘要均与首轮一致。对每项使用 compare.setup 和 compare.one 完整复算，按由目录生成的顺序合并，用 compare.canonical 和 compare.report 汇总。以下记录去除进度行。分片复算使用 parts.py，分片表另存 shards.json。相对目录从本研究目录算起。
+
+支持检查  support.py
+
+P/A crossing [0.4526356943074320169129337, 0.4526356943074320169129338] [0.2836179172583445630474547, 0.2836179172583445630474548] [0.2040694971273743342890509, 0.2040694971273743342890510] [0.06665445259774145192403842, 0.06665445259774145192403843]
+PASS independent case reconstruction 17782
+PASS transfer totals and posterior masses 66 48
+PASS rank probabilities, monotonicity, disjoint extra event
+PASS physical hints 74
+thousandths 1 2 [203, 190, 113, -188, -133, -56, 476]
+thousandths 2 2 [201, 169, 113, -126, -23, 0, 469]
+thousandths 2 8 [150, 64, 113, -115, -2, -53, 326]
+thousandths 2 6 [272, 283, 113, -223, -196, -45, 668]
+thousandths 2 14 [283, 316, 113, -253, -249, -50, 697]
+thousandths 3 228 [236, 227, 113, -128, -26, 0, 566]
+thousandths 3 78 [280, 310, 113, -184, -115, 0, 690]
+projection rows 307 minimum margin 1.9974167054194143e-05
+reciprocal 1 ruled out 44 coefficients 600 assignments 1312 slack 1.147465450869025e-05
+  PBRAXOTUMNDI
+P ..------.---
+B ..------...-
+R --..--.---..
+A --..--......
+X ----------.-
+O ----------.-
+T --..--.---..
+U ---.----.-.-
+M ..-.---....-
+N -.-.----...-
+D -...........
+I --..--.---..
+reciprocal 0 ruled out 31 coefficients 319 assignments 1112 slack 7.771567997056485e-05
+  PBAXOTU
+P -------
+B -.---..
+R .......
+A .......
+X -.---..
+O -----.-
+T .......
+U -..--..
+M -..--..
+N -.---..
+D .......
+I .......
+PASS reciprocal table, marginal boxes and role labels
+O D1 D1 any rows 34 columns 128 slack 0.002949634303426548
+O T0 D1 any rows 21 columns 256 slack 0.00016267380680832155
+O T0 T0 any rows 13 columns 512 slack 0.002565363151009897
+X B0 D1 any rows 19 columns 128 slack 0.0006536643811814452
+X B0 B0 any rows 9 columns 128 slack 0.0008101385585099662
+X B0 U0 any rows 28 columns 256 slack 0.008448367150040758
+X U0 D1 any rows 45 columns 256 slack 1.1687700424396742e-06
+X D1 D1 0 rows 56 columns 128 slack 0.0005132140841014947
+X B0 T0 1 rows 84 columns 256 slack 6.0272020263277996e-05
+X T0 D1 0 rows 126 columns 256 slack 0.00022274048118612984
+X U0 U0 0 rows 131 columns 512 slack 0.0006576068484775271
+X T0 U0 1 rows 136 columns 512 slack 3.967680758986556e-06
+X T0 T0 0 rows 131 columns 512 slack 0.0006576068484775271
+joint columns 3840
+one user R 0 rows 20 columns 32 slack 0.001541378189651376
+one user R 1 rows 28 columns 32 slack 0.00034897660991644333
+one user A 0 rows 12 columns 32 slack 0.005529719061043228
+one user A 1 rows 14 columns 32 slack 0.00020675929964472975
+one user T 0 rows 23 columns 64 slack 0.0004734944392948586
+one user D 0 rows 36 columns 64 slack 0.000761908357261479
+one user D 1 rows 16 columns 64 slack 0.0010140301237746528
+one user I 0 rows 36 columns 64 slack 0.000761908357261479
+linked I 1 rows 12 columns 1024 slack 0.004800621372960308
+linked T 1 rows 31 columns 1024 slack 0.0040486377537754204
+B 0 45 rows 2052 cols 8800 gap 2.0514499474139628e-06
+B 99 16 rows 224 cols 1344 gap 3.843338685789695e-05
+A 0 38 rows 1336 cols 7200 gap 3.734580662026921e-05
+A 99 27 rows 442 cols 3264 gap 4.343881076334143e-05
+B 99 remaining 72 B0B0 B0D1 B0I1 B0P0 B0R1 B0T0 B0T1 B0U0 B0X0 B1A0 B1B0 B1D1 B1I1 B1P0 B1R1 B1T0 B1T1 B1U0 B1X0 D1A0 D1B0 D1D1 D1I1 D1P0 D1R1 D1T0 D1T1 D1U0 D1X0 M1A0 M1B0 M1D1 M1I1 M1P0 M1R1 M1T0 M1T1 M1U0 M1X0 N1A0 N1B0 N1D1 N1I1 N1P0 N1R1 N1T0 N1T1 N1U0 N1X0 P1B0 P1I1 P1R1 P1T0 P1U0 T0A0 T0B0 T0D1 T0I1 T0P0 T0R1 T0T0 T0T1 T0U0 T0X0 U0B0 U0I1 U0P0 U0R1 U0T0 U0T1 U0U0 U0X0
+B 0 remaining 27 B1A0 B1B0 B1I1 B1P0 B1R1 B1T0 B1T1 B1U0 B1X0 D1I1 D1R1 D1T1 M1A0 M1B0 M1D1 M1I1 M1P0 M1R1 M1T0 M1T1 M1U0 M1X0 N1I1 N1R1 N1T1 P1I1 P1R1
+A 99 remaining 64 A0A0 A0A1 A0D1 A0I1 A0T0 A0T1 A0U0 A0X0 A1A1 A1D1 A1T0 A1T1 A1U0 A1X0 B0A0 B0A1 B0B0 B0D1 B0I1 B0T0 B0T1 B0U0 B0X0 D1D1 D1I1 I1I1 M1D1 M1M1 P0A0 P0A1 P0B0 P0D1 P0I1 P0P0 P0T0 P0T1 P0U0 P0X0 T0D1 T0I1 T0M1 T0T0 T0T1 T0U0 T0U1 T1D1 T1I1 T1T1 T1U0 U0D1 U0I1 U0M1 U0U0 U0U1 U1D1 U1M1 U1U1 X0D1 X0I1 X0M1 X0T0 X0T1 X0U0 X0X0
+A 0 remaining 26 A0A1 A0D1 A0T1 A1A1 A1D1 A1T0 A1T1 A1U0 A1X0 B0A1 B0D1 B0T1 D1D1 D1I1 P0A1 P0D1 P0T1 T0D1 T0T1 T1D1 T1I1 T1T1 T1U0 U0D1 X0D1 X0T1
+checking 99
+patterns 93 terms/edge columns/central columns [3007, 15392, 10640] gap 4.037084369648267e-05
+checking 0
+patterns 130 terms/edge columns/central columns [2190, 31424, 14112] gap 2.3376878494958352e-05
+checking 1
+patterns 6 terms/edge columns/central columns [277, 1760, 416] gap 3.3750580887260595e-05
+99 remain 191 by mutual counts [35, 82, 61, 13]
+1 remain 185 by mutual counts [30, 81, 61, 13]
+0 remain 26 by mutual counts [0, 0, 15, 11]
+k=0 B0B1I1 B0M1I1 D1B1B0 D1B1D1 D1B1I1 D1B1P0 D1B1R1 D1B1T0 D1B1T1 D1B1U0 D1B1X0 D1D1I1 D1D1R1 D1D1T1 D1M1B0 D1M1D1 D1M1I1 D1M1P0 D1M1R1 D1M1T0 D1M1T1 D1M1U0 D1M1X0 T0B1I1 T0M1I1 U0M1I1
+one user BB rows 16 columns 32 slack 0.0012646934019687629
+one user BT rows 27 columns 64 slack 0.0009000394127399053
+one user BU rows 36 columns 64 slack 0.00019877924206965686
+one user RU rows 36 columns 64 slack 9.720602317114071e-05
+one user AB rows 21 columns 32 slack 0.00043799024797559923
+one user AA rows 11 columns 32 slack 0.0003483652955787037
+one user AT rows 38 columns 64 slack 0.00012172285248195997
+one user AU rows 20 columns 64 slack 0.0007274707433272945
+one user XB rows 17 columns 32 slack 0.0009535388753657781
+one user XT rows 32 columns 64 slack 2.5898371123645597e-05
+one user XU rows 36 columns 64 slack 0.00152305326876676
+one user TU rows 73 columns 128 slack 1.642781914295972e-05
+one user UB rows 44 columns 64 slack 9.365931867351036e-06
+one user UA rows 40 columns 64 slack 8.005032381786012e-05
+one user UT rows 54 columns 128 slack 3.0496051478594852e-05
+one user UU rows 69 columns 128 slack 0.00024894674382905006
+one user MB rows 36 columns 64 slack 5.420003764843703e-06
+one user MA rows 37 columns 64 slack 0.00045082098002525897
+one user MT rows 70 columns 128 slack 3.507844328836867e-05
+one user MU rows 70 columns 128 slack 0.0010049691397498522
+one user NB rows 38 columns 64 slack 0.0005372675673372709
+one user NT rows 71 columns 128 slack 6.684572387858082e-06
+one user NU rows 69 columns 128 slack 0.00045647545519544354
+one user DU rows 40 columns 128 slack 0.00016622338055221638
+one user IU rows 68 columns 128 slack 8.246023738689044e-05
+single-user open 12 ['DA', 'DB', 'DT', 'IA', 'IB', 'IT', 'RA', 'RB', 'RT', 'TA', 'TB', 'TT']
+pair 100 3560 5896 4.519348957594251e-06
+stars 15 722 1344 2.3698059097846586e-06
+one-way, both indegree one, before U bound [(11, 3)]
+degree-one matching OK
+PASS structural restrictions
+AAA 15 64 690927815
+BR 15 64 19473607
+R4 14 64 172681453
+HH 14 64 1283413182
+HL 13 64 316757937
+LL 10 64 625822652
+PH 5 8 1014071577
+PL 4 8 1243634123
+CT 6 8 696350502
+CD 4 8 12125665398
+PASS 100 416
+triple operations, polar vertices, masks, exceptions 16 67 4096 [(2, 10, 4), (10, 10, 12)]
+PASS three-site reduction, direct AND mixture and five-site closure
+closed B4 and A5 upper bounds, units of 1e-12 993020227921 984404943117
+PASS support
+
+单独重建结构列  lemmas.py
+
+verified gate boxes {'P': (203, 190, 113, -188, -133, -56, 476), 'B': (201, 169, 113, -126, -23, 0, 469), 'A': (150, 64, 113, -115, -2, -53, 326), 'X': (272, 283, 113, -223, -196, -45, 668), 'O': (283, 316, 113, -253, -249, -50, 697), 'T': (236, 227, 113, -128, -26, 0, 566), 'U': (280, 310, 113, -184, -115, 0, 690)}
+directed exclusions 75 reciprocal partners ['PBM', 'PBMND', 'RATDI', 'RATUMNDI', 'D', 'D', 'RATDI', 'AMD', 'PBAUMND', 'BAMND', 'BRAXOTUMNDI', 'RATDI']
+U cases / remaining / remaining without a unilateral user 539 191 26
+PASS open A triple, B4 and A5
+columns and minimum certified gaps in units 1e-12
+projection 2848 19999489
+two endpoints 2424 11474654
+two neighbors 24448 1168770
+unique unilateral 1408 16427819
+linked xor 2048 4048637753
+U projection 10640 40370843
+U conditional 14528 23376878
+two low inputs 864 29001961
+B chain HH 64 1283413182
+B chain HL 64 316757937
+B chain LL 64 625822652
+PASS independent structural arithmetic
+
+可见性检查  visibility.py
+
+arrival alias patterns, strict rank orders 909 297008
+PASS extra hint with first, second or distinct address
+observer shapes, local columns, prefix entries 2639 724352 8463776
+PASS visibility audit
+
+全表  compare.py
+
+canonical bytes and SHA-256 67184816 643bc4b97b6d55a8a4dd454d3618be9cb0a41e3c66cad9b25aa104278e75fa8f
+cases, states, probabilities, multipliers 17782 4082376 68054953 2076284
+primary maximum 2.8.3.3.0.0/1/0:1#0@8~TT -46444667825612247328928941259/70937620544507904000000000000000000 -6.54725482319664e-07
+secondary maximum 2.8.3.3.0.0/1/0:1#0@8~TT -27867592244548024872388985744885294339699433529/42560438239328281424216064000000000000000000000000000 -6.547769101399142e-07
+largest absolute difference 1.2.1.0.1.2/0/0#8@0~M 3449678797712738529062900216849352078756667/9457875164295173649825792000000000000000000000000000 3.6474141789646025e-10
+1.2. cases 16 states 160 joint upper bound in units of 1e-12 -44709781
+2.2. cases 659 states 29632 joint upper bound in units of 1e-12 -6268812
+2.6. cases 15 states 648 joint upper bound in units of 1e-12 -1392118255
+2.8. cases 235 states 11504 joint upper bound in units of 1e-12 -654725
+3.228. cases 15626 states 3727808 joint upper bound in units of 1e-12 -772236
+3.78. cases 1231 states 312624 joint upper bound in units of 1e-12 -11485186
+table SHA-256 0cf8587609bb052ae2256595bafcc0d94982458153f96cbd99c13f40afe1dbb5
+PASS both arithmetic checks
+row tolerance for pressure -1e-8 2.2.3.2.1.0/1/0:1#0@8~BT 4445453680975853224738831142773/11932231331820928743014400000000000000000 3.7255845594618145e-10
+maximum sum of multipliers 4330669608585337/12500000000
+
+八片的压缩与解压摘要
+
+part xz_bytes json_bytes cases sha256_json sha256_xz git_blob_xz
+
+0 2713248 8107645 2223 988b37f4152d05f4c2c2ddf50c87bdad480c7ecc20cdb584fa15f11f2ff9e074 3b3d4f18e681a22607131c26ca54b08add0f6c2d4e1364baa95a09bb9fc43cfe f61edff26e2a632bfea3422f5c68c04b5097ffbe
+1 2779124 8210315 2223 7b7e916e865feeafd07d627381807b7e460f3da772a94b9bd7d3f4b37534c2ee f3789f421f691a24a09c73a86250b3c3819a55fbfd241fd08f2a2f29ad22a008 6c2b2d9b75942aef554e0fe4fc10f69aadb48d53
+2 2891704 8580759 2223 6b9d5fc6f9323bb24d2c7c8682cd2210ccab5c56d52e6727affd1ca28f72f1de f1fb94504785513bd01699016858b83ae5e2d0911091952f264a45164b7601a7 3384f4285767eb73ebd9f8943d2748d1d882775d
+3 2834728 8427670 2223 6715f00424d2d0d85f68c1ec89cb00b74d3067527881bdd723a55d52bb02fda8 a21c5196463ba7db0a342f6e432fa09f5ee3763a9136e34418a9bf8a4e5c7236 b53a0a17a5a5c9c5e53c59b2f770ab9f0da85113
+4 2809584 8374040 2223 320f154a3e1c56d2544159e3c052aea124829478f0859ba306244f01d5e49a8f c42960ac3a60e1786077827da5365852933337cd4a8bbd62df4389dcd01dba27 8c7d2f584b218be831b9e97c6ac2cfb8ca466bc4
+5 2863216 8412667 2223 8c9bc2c223a12c4313629d0c373b8b9f3f91bc80aadb9f23e1d59e60eec67a7b 0168655705dfba6304940f1ed76f2067913aee05c298fb0c6df3edd7fd9c773a 6b94f9e9bcb1b49708fd6887e4fcf207d7ab0e83
+6 2988236 8854479 2222 83b9f2c5ddeb51cb5009d8ff042318ec937899bf2d455796150c9d71d4689c01 7b0deea6755369761be521f8b15108a4a8b780ab5a47439f47c06dc95a122fd7 98d7d4432a8c1a964442050ac54e15f53d1d4242
+7 2714052 8103022 2222 23820ceb68a9283f29be501cf4d9a56712cd8c15733f8658594a461c16141749 59e26fa70a1400322a2bcf44b9b00a033d8881c3d1ac0dfb45caaeb6fda170fd f202754070de58986b66c1000401fe09eb023757
