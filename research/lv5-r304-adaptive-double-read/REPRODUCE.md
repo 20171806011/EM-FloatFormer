@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、65 个编号入口、相对路径、Python 语法、五份压缩见证的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、66 个编号入口、相对路径、Python 语法、五份压缩见证的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -171,4 +171,19 @@ python3 -B repro/s64/fit.py --workers 6 --output candidate64.json
 ```bash
 python3 -B repro/s65/audit.py 6
 python3 -B repro/s65/search.py --workers 6 --output candidate65.json
+```
+
+## 11　带换址主数据的控制二环
+
+复核[增补 66](supplements/66.md) 只需 Python 标准库。程序从同目录读取见证，重新核查覆盖、代入合法性与有向取整。应见 400 个组合、39 份证明、1,599 个非零乘子、4,792 次比较。见[复算记录](repro/s66/run.txt)。
+
+```sh
+python3 -B repro/s66/verify.py
+```
+
+若要重新寻找乘子，另需 NumPy、SciPy。指定一个未占用的输出路径。
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B repro/s66/generate.py cycles-new.json
+python3 -B repro/s66/verify.py cycles-new.json
 ```

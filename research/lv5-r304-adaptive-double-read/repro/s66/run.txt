@@ -1,0 +1,8 @@
+Generated with generate.py in memory, then decoded and checked in a separate process.
+Python 3.12.16 NumPy 2.3.5 SciPy 1.17.0
+cycles.json bytes 101649
+SHA256 6ec83bb32bb152ed8d3ca6fe7eb8cf798499fa345f5e6aa40f0cdf256c7028f9
+type/degree combinations 400
+families, proofs, multipliers, checks 33 39 1599 4792
+minimum weighted sum 25786413022170454643023533317100764625 / 1000000000000000000000000000000000000000000000
+PASS

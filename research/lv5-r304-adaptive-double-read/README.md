@@ -20,6 +20,8 @@
 
 ## 近期进展
 
+- **[增补 66](supplements/66.md) 将控制二环排除扩展到一批真换址配对。** 对侧搭档单向使用选择位时，在主数据所在库画控制边。若起点入度至多二、自身为复制或带负文字的与门、或对侧用取反备用数据，满足其一即可选中。两条选中边不能构成二环。相应的熵链权重可同时取 2/3，未选中边取 1/3。
+
 - **[增补 65](supplements/65.md) 将 N < 345s 收紧到 N < 35s。** 这里 s 是使用至少一个单向地址的输出数。保留原门并按物理地址合并重复真值，91,495 项局部不等式通过整数检查。此式取代 [64](supplements/64.md) 的密度界，仍可与 [63](supplements/63.md) 联用。适用于最小规模再最大化配分的反例，未改变 [51](supplements/51.md) 的通用下界。
 
 - **[增补 64](supplements/64.md) 将不含 h 的必要条件从 N < 34117s 收紧到 N < 345s。** 在最小规模再最大化配分的反例中，单向输出占比须大于 1/345。这个结果取代 [28](supplements/28.md) 的第一条数量界，可与 [63](supplements/63.md) 同时用。全局数值范围保持不变。
@@ -48,13 +50,13 @@
 | [14](supplements/14.md) | 0.065440 | [21](supplements/21.md) | 0.065700 |
 | [30](supplements/30.md) | 0.065850 | [44](supplements/44.md) | 0.065900 |
 | [45](supplements/45.md) | 0.065970 | [48](supplements/48.md) 与 [49](supplements/49.md) | 0.066000 |
-| [51](supplements/51.md) | **0.066100** | 52 至 65 | 新的条件界，未取代 51 的通用数值 |
+| [51](supplements/51.md) | **0.066100** | 52 至 66 | 新的条件界，未取代 51 的通用数值 |
 
 复查增补 51 的理论推导可依次阅读 [30](supplements/30.md)、[44](supplements/44.md)、[45](supplements/45.md)、[48](supplements/48.md)、[49](supplements/49.md)、[51](supplements/51.md)。数值复算只需第 51 篇的程序。增补 56 的附带端点比较已按[增补 57 第 7 节](supplements/57.md)修正。保留历史索引至 [47](history/through-47.md) 和 [55](history/through-55.md)，以及 [0.066000 恢复点](history/checkpoint-066000.md)。恢复点中的局部试算不承担新下界的证明。
 
 ## 档案覆盖范围
 
-- **正文**　[主稿](MANUSCRIPT.md)与下方 65 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
+- **正文**　[主稿](MANUSCRIPT.md)与下方 66 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
 - **原始材料**　[恢复包清单](records/recovery.tsv)列有原包 207 项和 3 份配套材料。原包 206 项及 3 份配套材料保留原字节，任务书保留技术内容。历史搜索、数表、日志及恢复包独有的研究脚本在 [repro](repro/README.md)。早期失败结果按原有证据等级保留。
 - **见证与复算**　[复算指南](REPRODUCE.md)第 6 节直接还原 44、45、48、51 和 52 的五份大见证，原始 SHA-256 与原记录一致，五份均已通过相应的数值核验。另有 [12 套分片还原记录](records/unpack.txt)、[数值核验器输出](records/witnesses.txt)、[原程序与近期增补的复跑](records/replay.txt)、[工作稿复算](records/working.txt)。
 - **未随档提供的内容**　增补 1 的 `chain.json` 未随原包保存，保留[生成、校验和原摘要](supplements/01.md)。未有完整留存的探索性试算不列作可验证证书。原始交接说明、私人信息、历史压缩包外壳和运行缓存不在研究目录内。
@@ -63,7 +65,7 @@
 
 [环形分块](search/panel.md) · [跨段共享控制位](search/hub.md) · [每侧三至五个共享位置](search/hubs3.md) · [分支结构和强连通图](search/scc-branch.md) · [首轮搜索索引](repro/search/INDEX.md) · [完整七位枚举](search/seven.md)
 
-## 65 篇增补及其程序
+## 66 篇增补及其程序
 
 | 编号 | 研究稿 | 程序与数据 |
 |---:|---|---|
@@ -132,3 +134,4 @@
 | 63 | [三点互读链的接口定理](supplements/63.md) | [paths.py](repro/s63/paths.py) · [loops.py](repro/s63/loops.py) · [paths.json](repro/s63/paths.json) · [search.py](repro/s63/search.py) |
 | 64 | [极值反例中单向输出的密度下界](supplements/64.md) | [verify.py](repro/s64/verify.py) · [charges.json](repro/s64/charges.json) · [fresh.json](repro/s64/fresh.json) · [fit.py](repro/s64/fit.py) · [run.txt](repro/s64/run.txt) |
 | 65 | [保留原预测的条件熵分摊与单向密度](supplements/65.md) | [audit.py](repro/s65/audit.py) · [costs.json](repro/s65/costs.json) · [search.py](repro/s65/search.py) · [run.txt](repro/s65/run.txt) |
+| 66 | [带换址主数据的控制二环](supplements/66.md) | [verify.py](repro/s66/verify.py) · [cycles.json](repro/s66/cycles.json) · [generate.py](repro/s66/generate.py) · [run.txt](repro/s66/run.txt) |
