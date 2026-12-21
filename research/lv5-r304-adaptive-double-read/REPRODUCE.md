@@ -2,7 +2,72 @@
 
 [总索引](README.md) · [主稿](MANUSCRIPT.md) · [恢复包清单](records/recovery.tsv)
 
-以下命令以本文件所在的目录为起点，使用 Bash。先在本地克隆独立分支。代码与数据都在分支内，不需要外部文件分享权限。复算会生成 JSON、临时可执行文件或新日志，建议在可写副本上运行。已有断言是检查器的一部分，勿用 `-O` 或 `PYTHONOPTIMIZE`。
+以下命令以本文件所在的目录为起点，使用 Bash。先在本地克隆独立分支。代码与数据都在分支内，不需要外部文件分享权限。部分历史实验会生成 JSON、临时可执行文件或新日志，建议在可写副本上运行。已有断言是检查器的一部分，勿用 `-O` 或 `PYTHONOPTIMIZE`。
+
+## 从全局定理开始
+
+[证明路线与复核要点](FRONTIER.md) · [定理和三个附录](supplements/79.md) · [完整复算记录](records/frontier.txt)
+
+复核现行结论仅需 Python 3.10 以上标准库和分支内的文件。下面从研究目录运行，不写入解压文件，无需安装求解器。第一条核对存档，第二条只查看两个关键情形。第三条独立复查操作和边费用。第四条执行双算术全表核验，同时复查结构、可见性、稳定性及操作与第 78、81 至 90 篇的数值步骤。只需完整复算时，可以跳过中间两条命令。
+
+~~~sh
+python3 -B verify_archive.py
+python3 -B repro/frontier.py --peak
+python3 -B repro/s79/legality.py
+python3 -B repro/frontier.py -j 3
+~~~
+
+最后一条用三个工作进程。省略 `-j 3` 则为单进程。收到 `PASS complete numerical checks, Supplements 79-90` 表示该命令的全部数值检查通过。只读部分表时会明确报告 `PARTIAL`。以下各条分别用于辅助核对、选片、查看某一指定键。命令中的单引号用于保留键名里的特殊字符。
+
+~~~sh
+python3 -B repro/frontier.py --support
+python3 -B repro/frontier.py --shard 0 --shard 1
+python3 -B repro/frontier.py --case '2.8.3.3.0.0/1/0:1#0@8~TT'
+~~~
+
+[统一入口](repro/frontier.py)先从局部规则生成 17,782 个键，再按编号从八片原见证读取数据。每个键独立运行[主算术](repro/s79/verify.py)和[第二套算术](repro/s79/secondary.py)，按键上界和乘子和检查[第 80 篇](supplements/80.md)的扰动余量。两套程序共享门型、操作编号和理论归约，分别进行数值判定。证明中的图论、条件熵、无限尾部以及渐近编码论证需要与正文一同复核。
+
+[操作复核](repro/s79/legality.py)按见证编号检查所有非零行的使用条件，对新门作首地址分解，检查代入的同库文字和同时删位的地址约束。对共同使用的物理位，要求不同真值时相容事件为空。另按付款方向重算 4,082,376 列的逐边转移，对照第二套算术。见[输出](repro/s79/legality.txt)。折线费用和行上界的算术见第 24 节。
+
+[前缀与报告复核](repro/s79/chains.py)从首次标记时刻的概率及可见物理位重算边缘链和三轮报告，另有[换址秩与打平](repro/s79/visibility.py)复查两种穿插顺序。两项均包含在统一入口内。单独运行时用下列命令。对照[前缀输出](repro/s79/chains.txt)与[熵证明](supplements/proof79/entropy.md)可看到每项核验的范围。
+
+~~~sh
+python3 -B repro/s79/chains.py
+python3 -B repro/s79/visibility.py
+~~~
+
+### 验证核验器会拒绝哪些错误
+
+~~~sh
+python3 -B repro/negative_controls.py
+~~~
+
+[对照程序](repro/negative_controls.py)只改变内存中的副本。它检查四类文件改动、未知键和零进程数能否被拦住。随后直接把负乘子、越界行号分别交给两套算术，要求各自拒绝。最后在最接近零的键上去掉第 1214 行，确定上界确实转正，再把原见证复算一次。该行的[手算说明](FRONTIER.md)和[测试输出](records/frontier.txt)可用来核对结果。这个短测试不包含全表复算。
+
+### 逐行结果表
+
+[压缩表](repro/s79/bounds.txt.xz)解压后为 4,022,675 字节的 ASCII 文本，SHA-256 为 `0cf8587609bb052ae2256595bafcc0d94982458153f96cbd99c13f40afe1dbb5`。按键的字典序排列，每行七项，用一个空格分开，行尾为 LF。两种上界允许因向上取整方式不同而略有差别。末列以 $10^{-11}$ 为单位。该表只作比对和查阅，局部键、行号、乘子和概率均由目录及原始见证确定。
+
+| 列 | 内容 |
+|---:|---|
+| 1 | 局部键，编码见[结构附录第 6 节](supplements/proof79/structure.md) |
+| 2、3 | 两套算术各自给出的归一化上界，精确分数 |
+| 4、5、6 | 真值列数、主程序参考概率数、非零局部乘子数 |
+| 7 | 非负乘子总和乘以 $10^{11}$，用于扰动估计 |
+
+仅查看最接近零的十行时，可执行下列命令。它不运行校验。
+
+~~~sh
+python3 -B - <<'PY'
+from fractions import Fraction
+import lzma
+with lzma.open("repro/s79/bounds.txt.xz", "rt", encoding="ascii") as f:
+    rows = [s.split() for s in f]
+rows.sort(key=lambda r: max(map(Fraction, r[1:3])), reverse=True)
+for row in rows[:10]:
+    print(*row)
+PY
+~~~
 
 ## 1　先核对文件
 
@@ -10,7 +75,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、92 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72、77、79 篇共三十四份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、92 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72、77、79 篇共三十四份分片的还原摘要和恢复包中逐字保留的文件。另核对第 79 篇逐行表的键顺序、解压摘要和八份分片摘要。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -27,7 +92,7 @@ python3 -B verify_archive.py
 
 ## 3　历史一般下界 0.066100
 
-全局等号见第 24 节。第 22 节的 0.066584 是增补 77 当时证明的下界。
+全局等号见本指南开头和第 24 节。第 22 节的 0.066584 是增补 77 当时证明的下界。
 
 [增补 51](supplements/51.md)阐明如何从局部检查推到任意长度。严格核验只需 Python 标准库。仓库已附[压缩见证](repro/s51/joint.json.xz)，可直接按第 6 节还原后核验。生成见证用到原计算平台的数值库。建议用独立 Linux 环境，Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0。早期 [增补 1](supplements/01.md) 等求解过程还需 Clarabel 0.11.1。部分生成器依赖特定版本的 SciPy 内部接口。不同平台的求解轨迹可能变化。
 
@@ -69,7 +134,7 @@ export OMP_NUM_THREADS=1
 )
 ```
 
-## 5　最新结构界与有限反例搜索
+## 5　增补 56 至 61 的结构界与有限反例搜索
 
 ```bash
 python3 -B repro/s56/return_rate.py
@@ -84,7 +149,7 @@ python3 -B repro/s61/three_outputs.py
 
 在 [examples](repro/examples) 中，`*_check.py` 对已保存对象核验，`*_search.py` 用于重做搜索。两种模式所需时间和证明含义不同。原始搜索资料还包括 [search](repro/search) 中的 C++ 内核、各批日志、整数表和样本。仅用检查模式即可核对现有存档。
 
-## 6　从仓库还原历史见证和第 67、70、72、77 篇分片
+## 6　从仓库还原历史见证和第 67、70、72、77、79 篇分片
 
 [见证的原文摘要](records/witnesses.sha256) · [核验器实跑记录](records/witnesses.txt) · [还原其他分片的记录](records/unpack.txt)
 
@@ -98,7 +163,7 @@ python3 -B repro/s61/three_outputs.py
 | [51](supplements/51.md) | [joint.json.xz](repro/s51/joint.json.xz) | 18,322,047 | [joint_verify.py](repro/s51/joint_verify.py) |
 | [52](supplements/52.md) 至 [55](supplements/55.md) | [bivariate.json.xz](repro/s52-55/bivariate.json.xz) | 7,542,801 | [bivariate_verify.py](repro/s52-55/bivariate_verify.py) |
 
-以下命令用标准库还原见证并检查原始摘要。若目标已存在，只核对摘要，不覆盖。此命令也会还原第 67、70 篇的各六份分片以及第 72、77 篇的各七份分片。若只核验全局等号，直接执行第 24 节的检查命令。
+以下命令用标准库还原见证并检查原始摘要。若目标已存在，只核对摘要，不覆盖。此命令也会还原第 67、70 篇的各六份分片、第 72、77 篇的各七份分片以及第 79 篇的八份分片。只核验全局等号时可直接运行本指南开头的命令。
 
 ```bash
 python3 -B verify_archive.py
@@ -190,7 +255,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B repro/s66/generate.py cycles
 python3 -B repro/s66/verify.py cycles-new.json
 ```
 
-## 12　任意交叠下界 0.066352
+## 12　历史任意交叠下界 0.066352
 
 [增补 67](supplements/67.md) 说明解析引理和局部计算的分工。核验器从目录直接读取全局系数和分片，无须先解压。保留断言。以下使用四个进程，内存有限时改成 1。
 
@@ -241,7 +306,7 @@ python3 -B repro/s69/generate.py candidate69.json
 python3 -B repro/s69/verify.py candidate69.json
 ```
 
-## 15　通用下界 0.066464
+## 15　历史通用下界 0.066464
 
 [增补 70](supplements/70.md) 给出了自适应生成和两个计数不等式。直接用 Python 3.10 以上标准库核对[全局表](repro/s70/master.json)和六个 XZ 分片，不需要预先解压。末尾是进程数，内存有限时可改为 1。
 
@@ -271,7 +336,7 @@ python3 -B repro/s71/verify.py
 
 [运行记录](repro/s71/run.txt)中，三点区域 4,096 种掩码余两种，固定输入检查覆盖 312、22,984、52,728 个组合，最后一层检查 65 组门。末行应为 PASS shared input closure。
 
-## 17　通用下界 0.066510
+## 17　历史通用下界 0.066510
 
 [增补 72](supplements/72.md) 用三轮条件熵估计和加强的同址计数。从目录读取[全局表](repro/s72/master.json)和七份 XZ 文件，用 Python 3.10 以上标准库直接核对。请保持断言开启，末尾数字为进程数。
 
@@ -335,7 +400,7 @@ python3 -B repro/s76/verify.py
 
 按首地址的两种开关方向分组，检查 12,155 个端点、12,820,500 项和组长至少 110 的解析尾。应与[运行记录](repro/s76/run.txt)的整数计数一致，末行为 PASS。
 
-## 22　通用下界 0.066584
+## 22　历史通用下界 0.066584
 
 [增补 77](supplements/77.md) 按轮次和目标秩分配熵。从目录读取[全局表](repro/s77/master.json)和七份 XZ 文件，用 Python 3.10 以上标准库直接核对。请保持断言开启，末尾数字为进程数。
 
@@ -357,7 +422,7 @@ python3 -B repro/s77/verify.py proof77-new.json 4
 
 ## 23　有限块长代价
 
-[增补 78](supplements/78.md) 的[核验器](repro/s78/verify.py)使用 Python 3.10 以上标准库。通用下界的依赖见第 22 节。以下命令复查四个测试分布给出的参数范围、反链估计中的常数与配对构造的首项系数。末行应为 PASS finite length constants，见[运行记录](repro/s78/run.txt)。
+[增补 78](supplements/78.md) 的[核验器](repro/s78/verify.py)使用 Python 3.10 以上标准库。该篇历史一般下界的依赖见第 22 节。现行交点结论采用第 24 节。以下命令复查四个测试分布给出的参数范围、反链估计中的常数与配对构造的首项系数。末行应为 PASS finite length constants，见[运行记录](repro/s78/run.txt)。
 
 ~~~sh
 python3 -B repro/s78/verify.py
@@ -441,13 +506,19 @@ python3 -B repro/s87/cap.py
 
 [第 86 篇](supplements/86.md)核对选择位代价、切点与复用率的必要下界。[第 87 篇](supplements/87.md)再按有理区间核对两条曲线、转折收益、上限取整和环匹配的实例。下界的熵估计与上界的随机线性子空间论证见正文。
 
+第 87 篇的[两幅曲线](repro/s87/tradeoff.svg)可用[绘图程序](repro/s87/plot.py)重画。输出 SVG 到标准输出，另存即可。图形只作辅助阅读，数值以区间核验为准。
+
+~~~sh
+python3 -B repro/s87/plot.py > tradeoff-local.svg
+~~~
+
 ## 29　全真换址与强连通的复用曲线
 
 ~~~sh
 python3 -B repro/s88/switches.py
 ~~~
 
-[增补 88](supplements/88.md)的程序核对三个类的最小代价、收益、接触点和示例，并检查 15 张不同大小与限制的地址表。输出见[记录](repro/s88/run.txt)。任意长度的同步分量估计、最优性与码本存在性由正文论证。
+[增补 88](supplements/88.md)的程序核对三个类的最小代价、收益、接触点和示例，并检查 15 张不同大小与限制的地址表。输出见[记录](repro/s88/run.txt)。这一项也已包含在前述统一入口中。任意长度的同步分量估计、最优性与码本存在性由正文论证。
 
 ## 30　真换址、单向首读与同档案收益的联合界
 
@@ -455,7 +526,7 @@ python3 -B repro/s88/switches.py
 python3 -B repro/s89-90/density.py
 ~~~
 
-[第 89 篇](supplements/89.md)和[第 90 篇](supplements/90.md)共用这一项独立检查。程序核对整数插值下界、五个端点与代价恒等式，并生成 90 张地址表。表中 t 为环上数据比例相对该类允许最大值的比。模式 0 到 4 分别选用最少的真换址 A 门、增加一半可改的 A 门、增加全部可改的 A 门、再增加一半可改的复制门、全部真换址。rawU 与 rawV 给出按实际反向树计数的数量，twoLow 是需要两个不同辅助地址的复制门数。见[输出](repro/s89-90/run.txt)。
+[第 89 篇](supplements/89.md)和[第 90 篇](supplements/90.md)共用这一项检查，已纳入统一入口。程序核对整数插值下界、五个端点与代价恒等式，并生成 90 张地址表。表中 t 为环上数据比例相对该类允许最大值的比。模式 0 到 4 分别选用最少的真换址 A 门、增加一半可改的 A 门、增加全部可改的 A 门、再增加一半可改的复制门、全部真换址。rawU 与 rawV 给出按实际反向树计数的数量，twoLow 是需要两个不同辅助地址的复制门数。见[输出](repro/s89-90/run.txt)。
 
 ## 31　按目标库分别规定读法比例
 
@@ -471,4 +542,4 @@ python3 -B repro/s91/directions.py
 python3 -B repro/s92/imbalance.py
 ~~~
 
-[增补 92](supplements/92.md)的程序核实不等长单位代价的严格区间、物理出口门的分类、两侧请求数与地址上限，例子中每库分别为 26,003 和 41,501 位。使用的三对一块只是构造测试，常数的上界来自单点。见[核验记录](repro/s92/run.txt)。
+[增补 92](supplements/92.md)的程序核实不等长单位代价的严格区间、物理出口门的分类、两侧请求数与地址上限，例子中每库分别为 26,003 和 41,501 位。使用的三对一块只是构造测试，常数的上界来自单点。见[核验记录](repro/s92/run.txt)。第 31、32 节为独立命令，统一入口的通过信息只覆盖到第 90 篇。

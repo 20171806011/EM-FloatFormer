@@ -35,6 +35,34 @@ def check_recovery(seen):
     print('PASS recovery sources', counts)
 
 
+
+def check_frontier(seen):
+    needed = {'FRONTIER.md', 'repro/frontier.py', 'repro/negative_controls.py',
+              'records/frontier.txt',
+              'repro/s79/legality.py', 'repro/s79/legality.txt',
+              'repro/s79/chains.py', 'repro/s79/chains.txt',
+              'repro/s89-90/density.py', 'repro/s89-90/run.txt',
+              'repro/s79/bounds.txt.xz', 'repro/s79/shards.json'}
+    if not needed <= seen:
+        fail('Missing frontier files')
+    payload = lzma.decompress((ROOT / 'repro/s79/bounds.txt.xz').read_bytes())
+    if len(payload) != 4022675 or sha256(payload).hexdigest() != (
+            '0cf8587609bb052ae2256595bafcc0d94982458153f96cbd99c13f40afe1dbb5'):
+        fail('Incorrect bound transcript')
+    lines = payload.splitlines(keepends=True)
+    keys = [line.split(b' ')[0] for line in lines]
+    if len(lines) != 17782 or keys != sorted(set(keys)):
+        fail('Incorrect key count or order')
+    expected = json.loads((ROOT / 'repro/s79/shards.json').read_bytes())
+    if len(expected) != 8:
+        fail('Incorrect shard count')
+    for i, entry in enumerate(expected):
+        block = lines[i::8]
+        if len(block) != entry['cases'] or sha256(b''.join(block)).hexdigest() != entry['sha256']:
+            fail('Bound table mismatch for shard ' + str(i))
+    print('PASS transcript', len(lines), 'rows and', len(expected), 'shard digests')
+
+
 def check():
     manifest = ROOT / 'SHA256SUMS'
     seen = set()
@@ -74,6 +102,7 @@ def check():
     if len(expected) != 39 or len(witness_rows) != 39 or witness_rows != set(expected):
         fail('Missing or altered JSON witness')
     check_recovery(seen)
+    check_frontier(seen)
     wanted = {'supplements/%02d.md' % i for i in range(1,93)}
     if not wanted.issubset(seen):
         fail('Missing supplement entries')

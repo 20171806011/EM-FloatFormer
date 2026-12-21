@@ -1,5 +1,7 @@
 # EM-FloatFormer R304 研究索引
 
+[证明路线与复核要点](FRONTIER.md) · [统一复算入口](repro/frontier.py) · [逐行有理数表](repro/s79/bounds.txt.xz) · [回读与复算记录](records/frontier.txt)
+
 **主猜想得到计算机辅助证明。** 两个库各有 n 个独立均匀位。一次写入容量为 n 位的档案，此后才揭示被毁库、目标位和能否补读。两库和下标都均匀。对无跨查询缓存、双向每条路径至多两读的完整模型，有
 
 ```math
@@ -14,6 +16,8 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 \frac{1}{4S_*}=0.1217851762796899\ldots .
 ```
 
+由[两项误差的定量估计](supplements/79.md)，任意渐近最优序列的零读与两读误码率都收敛，极限分别约为 17.66823% 和 6.66545%。
+
 一读最优值约为 0.0667869787696100。原模型中第二读使最坏遗憾降低约 **0.01325261719 个百分点**。这里比较允许分别优化档案的两种预算。有限 n 的逐项精确最优值、余项是否收敛与带噪读取仍未确定。
 
 | 要查的内容 | 仓库入口 |
@@ -24,10 +28,11 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 | 定量稳定性 | [最少固定位数与真实赋值](supplements/80.md) · [核验](repro/s80/stability.py) |
 | 同一档案上换址值多少 | [最坏损失](supplements/81.md) · [全部位置真换址的构造](supplements/82.md) |
 | 有限长度与换址收益 | [逐个 n 的下界](supplements/83.md) · [余项常数](supplements/84.md) · [高精度最优时的收益限制](supplements/85.md) |
-| 双侧复用与单向依赖 | [复用率的必要下界](supplements/86.md) · [逐索引和平均上限的两条最优曲线](supplements/87.md) · [全真换址与强连通](supplements/88.md) |
+| 双侧复用与单向依赖 | [复用率的必要下界](supplements/86.md) · [逐索引和平均上限的两条最优曲线](supplements/87.md) · [图](repro/s87/tradeoff.svg) · [全真换址与强连通](supplements/88.md) |
 | 三项指标能否同时出现 | [真换址、单向首读与同档案收益](supplements/89.md) · [规定两种比例后的最优复用代价](supplements/90.md) · [构造核验](repro/s89-90/density.py) · [分方向的刚性与可达域](supplements/91.md) · [不对称复用代价](supplements/92.md) |
 | 一侧整库放宽的严格反例 | [构造、读法和约束](repro/inequality/one_way.md) · [区间证书](repro/inequality/oneway.py) |
 | 有限穷举 | [七位审计](search/seven.md) · [256 个分片](repro/search/seven-full.log) · [枚举内核](repro/search/seven.cpp) |
+| 独立复查 | [前缀与三轮报告](repro/s79/chains.py) · [输出](repro/s79/chains.txt) · [两读改写与逐边转移](repro/s79/legality.py) · [输出](repro/s79/legality.txt) · [错误输入与删行对照](repro/negative_controls.py) · [局部情形和全表用法](REPRODUCE.md) |
 | 复算入口 | [环境与命令](REPRODUCE.md) · [静态校验](verify_archive.py) · [文件摘要](SHA256SUMS) · [历史存档导览](repro/README.md) |
 
 ## 近期进展
