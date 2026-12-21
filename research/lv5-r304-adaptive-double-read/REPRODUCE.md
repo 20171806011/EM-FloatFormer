@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、68 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67 篇六份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、69 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67 篇六份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -224,4 +224,19 @@ python3 -B repro/s68/verify.py
 ```bash
 python3 -B repro/s68/generate.py candidate68.json
 python3 -B repro/s68/verify.py candidate68.json
+```
+
+## 14　每条互读边都有仅被搭档读取的一端
+
+[增补 69](supplements/69.md) 先沿用第 13 节的交点检查。局部证书只需标准库，有 32 项私有组检查、28,664 列和四位放宽实例的双向核对，结束时输出 PASS。结果见[复算记录](repro/s69/run.txt)。
+
+```bash
+python3 -B repro/s69/verify.py
+```
+
+重新生成时额外用 NumPy、SciPy 和 [68 的表](repro/s68/prices.json)。使用未占用的文件名，不覆盖存档。
+
+```bash
+python3 -B repro/s69/generate.py candidate69.json
+python3 -B repro/s69/verify.py candidate69.json
 ```
