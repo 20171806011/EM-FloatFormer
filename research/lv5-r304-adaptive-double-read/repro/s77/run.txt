@@ -1,0 +1,48 @@
+R304 / supplement 77
+Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 during numerical search
+The proof verifier requires only the Python standard library.
+
+Numerical construction
+Initial sweep 2452.905 s, three exceptions in DD, modes @0, @8 and @8!
+D/X signed transfer adjusted by 0.002 on 24 entries.
+Recomputed 752 affected cases. Final floating maximum 0.00014448924728338475.
+
+Full integer check, 4 workers
+canonical bytes and SHA-256 68883641 72d3b054d8326e144e00a76dc0da1d84465040d8e2fc32f15f3e0f7a126c187f
+goal 8323/125000 pressure budget > 0.00014462428708564786
+ordered tag pairs 11 minimum paired slack 1.1536204996026179e-11
+cases, states, probabilities, multipliers 18436 4220520 69181654 2092702
+largest local bound 3.228.3.1.2.1/1/0#0@8~TN-! 0.0001444893519779245 969999072555478815074088050779/6713291043783475200000000000000000
+certified budget minus peak 1.3493510772334557e-07
+PASS
+elapsed 500.744
+
+Reassembly and second full integer check, 3 workers
+7 XZ shards, 25345536 bytes in total
+same canonical SHA-256, counts, peak and margin
+PASS
+elapsed 744.581
+
+Shards, in order
+compressed bytes, uncompressed bytes, case count, SHA-256 of uncompressed JSON
+3600608 9756121 2634 ef2c9d540f7452ca4a1b30b4031d5d8a6a69043bcf5e6db84c4f19bb34ade5ba
+3625744 9836697 2634 c1188325357e20e8dcfc300b3935bee2347d7864ae37f49690336eb408806c1e
+3654640 9914956 2634 e866478b00893d16d38fadaa558df904353055870a2b09ea5de9cdb0861f57e4
+3623492 9829853 2634 eb45486cb872dde164752d4e94fa5ca5f8e6b698c574183103d29106b76fa9de
+3622728 9833327 2634 563b83eafea42b007ae2718e239ded49fb021da1091243ebe7b97cd6a5dabed2
+3622892 9835158 2633 2eb0efd218326f5dd2ef1e183dfa9c4263ac00e8dc4df66578fed8ae439fc3c7
+3595432 9763649 2633 94095b72cf780dd99b2ae934217deb2af3a2233cfd26bc5b0c480bae62530bd1
+
+After reloading all shards from Git, the canonical SHA-256 was identical.
+The numerical code and verifier were reconstructed from Supplement 72 and the saved changes.
+Six test cases regenerated identically. All claims above concern the archived proof.
+
+Independent replay with the reconstructed verifier on the reloaded shards, 3 workers
+canonical bytes and SHA-256 68883641 72d3b054d8326e144e00a76dc0da1d84465040d8e2fc32f15f3e0f7a126c187f
+goal 8323/125000 pressure budget > 0.00014462428708564786
+ordered tag pairs 11 minimum paired slack 1.1536204996026179e-11
+cases, states, probabilities, multipliers 18436 4220520 69181654 2092702
+largest local bound 3.228.3.1.2.1/1/0#0@8~TN-! 0.0001444893519779245 969999072555478815074088050779/6713291043783475200000000000000000
+certified budget minus peak 1.3493510772334557e-07
+PASS
+elapsed 784.853

@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、76 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72 篇共十九份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、77 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72、77 篇共二十六份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -27,7 +27,7 @@ python3 -B verify_archive.py
 
 ## 3　历史一般下界 0.066100
 
-当前通用下界 0.066510 见本指南第 17 节。
+当前通用下界 0.066584 见本指南第 22 节。
 
 [增补 51](supplements/51.md)阐明如何从局部检查推到任意长度。严格核验只需 Python 标准库。仓库已附[压缩见证](repro/s51/joint.json.xz)，可直接按第 6 节还原后核验。生成见证用到原计算平台的数值库。建议用独立 Linux 环境，Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0。早期 [增补 1](supplements/01.md) 等求解过程还需 Clarabel 0.11.1。部分生成器依赖特定版本的 SciPy 内部接口。不同平台的求解轨迹可能变化。
 
@@ -84,7 +84,7 @@ python3 -B repro/s61/three_outputs.py
 
 在 [examples](repro/examples) 中，`*_check.py` 对已保存对象核验，`*_search.py` 用于重做搜索。两种模式所需时间和证明含义不同。原始搜索资料还包括 [search](repro/search) 中的 C++ 内核、各批日志、整数表和样本。仅用检查模式即可核对现有存档。
 
-## 6　从仓库还原历史见证和第 67、70、72 篇分片
+## 6　从仓库还原历史见证和第 67、70、72、77 篇分片
 
 [见证的原文摘要](records/witnesses.sha256) · [核验器实跑记录](records/witnesses.txt) · [还原其他分片的记录](records/unpack.txt)
 
@@ -98,7 +98,7 @@ python3 -B repro/s61/three_outputs.py
 | [51](supplements/51.md) | [joint.json.xz](repro/s51/joint.json.xz) | 18,322,047 | [joint_verify.py](repro/s51/joint_verify.py) |
 | [52](supplements/52.md) 至 [55](supplements/55.md) | [bivariate.json.xz](repro/s52-55/bivariate.json.xz) | 7,542,801 | [bivariate_verify.py](repro/s52-55/bivariate_verify.py) |
 
-以下命令用标准库还原见证并检查原始摘要。若目标已存在，只核对摘要，不覆盖。此命令也会还原第 67、70 篇的各六份分片以及第 72 篇的七份分片。若只核验当前最强下界，可直接执行第 17 节的检查命令。
+以下命令用标准库还原见证并检查原始摘要。若目标已存在，只核对摘要，不覆盖。此命令也会还原第 67、70 篇的各六份分片以及第 72、77 篇的各七份分片。若只核验当前最强下界，可直接执行第 22 节的检查命令。
 
 ```bash
 python3 -B verify_archive.py
@@ -334,3 +334,23 @@ python3 -B repro/s76/verify.py
 ~~~
 
 按首地址的两种开关方向分组，检查 12,155 个端点、12,820,500 项和组长至少 110 的解析尾。应与[运行记录](repro/s76/run.txt)的整数计数一致，末行为 PASS。
+
+## 22　通用下界 0.066584
+
+[增补 77](supplements/77.md) 按轮次和目标秩分配熵。从目录读取[全局表](repro/s77/master.json)和七份 XZ 文件，用 Python 3.10 以上标准库直接核对。请保持断言开启，末尾数字为进程数。
+
+~~~bash
+python3 -B repro/s77/verify.py repro/s77 4
+~~~
+
+合并的规范 JSON 为 68,883,641 字节。应有 18,436 个局部情形、4,220,520 个真值列、69,181,654 个上下文概率和 2,092,702 个非零乘子。最大压力上界小于 0.00014448936，末行应为 PASS。见[运行记录](repro/s77/run.txt)。
+
+- [整数核验器](repro/s77/verify.py) · [数值生成器](repro/s77/generate.py)
+- 分片按局部键排序，依次轮分。[00](repro/s77/proof-00.json.xz) · [01](repro/s77/proof-01.json.xz) · [02](repro/s77/proof-02.json.xz) · [03](repro/s77/proof-03.json.xz) · [04](repro/s77/proof-04.json.xz) · [05](repro/s77/proof-05.json.xz) · [06](repro/s77/proof-06.json.xz)
+
+按全局表重建证书需安装 NumPy、SciPy，并保留 [51 数值程序](repro/s51/joint_generate.py)。输出路径需未被占用。
+
+~~~bash
+python3 -B repro/s77/generate.py proof77-new.json 6
+python3 -B repro/s77/verify.py proof77-new.json 4
+~~~
