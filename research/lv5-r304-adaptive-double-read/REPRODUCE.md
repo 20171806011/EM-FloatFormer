@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、79 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72、77、79 篇共三十四份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、80 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72、77、79 篇共三十四份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -401,3 +401,14 @@ python3 -B repro/s79/parts.py 4 5 6 7
 python3 -B repro/s79/generate.py proof79-new.json 4
 python3 -B repro/s79/compare.py proof79-new.json 4
 ~~~
+
+## 25　稳定性与实际固定值
+
+[第 80 篇](supplements/80.md)的结构部分重读前期见证。完整检查会再跑第 79 篇的双核验，逐键加入改写扰动。要一次完成两篇的算术部分，可直接用下面第二条代替第 24 节的 compare.py。第 24 节的 support.py、lemmas.py、visibility.py 与第 78 篇常数检查仍可分别运行。
+
+~~~sh
+python3 -B repro/s80/stability.py --structure
+python3 -B repro/s80/stability.py repro/s79 4
+~~~
+
+[记录](repro/s80/run.txt)含两套上界和扰动后的最坏键。数值部分验证的是正文中指定的不等式，固定集合的比较论证见[正文](supplements/80.md)。
