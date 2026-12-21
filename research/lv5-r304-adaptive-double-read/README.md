@@ -20,6 +20,8 @@
 
 ## 近期进展
 
+- **[增补 68](supplements/68.md) 证明一类双侧高复用、真换址并含单向环的图满足交点配分界。** 指定配对可先消去只被搭档读取的主数据，剩余图无互读。未配对的位置可用任意合法两读树。8,277 列已通过整数检查。仍有互读边留在高复用位之间的情形尚未覆盖。
+
 - **[增补 67](supplements/67.md) 将通用下界从 0.066100 提高到 0.066352。** 条件生成时，把一部分只有一名使用者的主数据放在最后，利用精确条件概率，并根据实际输入角色重新分配熵。18,436 个局部情形已通过整数检查，未决区间缩小约 45.45%。这项结果不要求入度上界或地址不重叠。
 
 - **[增补 66](supplements/66.md) 将控制二环排除扩展到一批真换址配对。** 对侧搭档单向使用选择位时，在主数据所在库画控制边。若起点入度至多二、自身为复制或带负文字的与门、或对侧用取反备用数据，满足其一即可选中。两条选中边不能构成二环。相应的熵链权重可同时取 2/3，未选中边取 1/3。
@@ -58,7 +60,7 @@
 
 ## 档案覆盖范围
 
-- **正文**　[主稿](MANUSCRIPT.md)与下方 67 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
+- **正文**　[主稿](MANUSCRIPT.md)与下方 68 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
 - **原始材料**　[恢复包清单](records/recovery.tsv)列有原包 207 项和 3 份配套材料。原包 206 项及 3 份配套材料保留原字节，任务书保留技术内容。历史搜索、数表、日志及恢复包独有的研究脚本在 [repro](repro/README.md)。早期失败结果按原有证据等级保留。
 - **见证与复算**　[复算指南](REPRODUCE.md)第 12 节说明第 67 篇六个分片的复算。第 6 节直接还原 44、45、48、51 和 52 的五份大见证，原始 SHA-256 与原记录一致，五份均已通过相应的数值核验。另有 [12 套分片还原记录](records/unpack.txt)、[数值核验器输出](records/witnesses.txt)、[原程序与近期增补的复跑](records/replay.txt)、[工作稿复算](records/working.txt)。
 - **未随档提供的内容**　增补 1 的 `chain.json` 未随原包保存，保留[生成、校验和原摘要](supplements/01.md)。未有完整留存的探索性试算不列作可验证证书。原始交接说明、私人信息、历史压缩包外壳和运行缓存不在研究目录内。
@@ -67,7 +69,7 @@
 
 [环形分块](search/panel.md) · [跨段共享控制位](search/hub.md) · [每侧三至五个共享位置](search/hubs3.md) · [分支结构和强连通图](search/scc-branch.md) · [首轮搜索索引](repro/search/INDEX.md) · [完整七位枚举](search/seven.md)
 
-## 67 篇增补及其程序
+## 68 篇增补及其程序
 
 | 编号 | 研究稿 | 程序与数据 |
 |---:|---|---|
@@ -138,3 +140,4 @@
 | 65 | [保留原预测的条件熵分摊与单向密度](supplements/65.md) | [audit.py](repro/s65/audit.py) · [costs.json](repro/s65/costs.json) · [search.py](repro/s65/search.py) · [run.txt](repro/s65/run.txt) |
 | 66 | [带换址主数据的控制二环](supplements/66.md) | [verify.py](repro/s66/verify.py) · [cycles.json](repro/s66/cycles.json) · [generate.py](repro/s66/generate.py) · [run.txt](repro/s66/run.txt) |
 | 67 | [任意交叠下界 0.066352 与延后生成的条件熵](supplements/67.md) | [压缩分片](repro/s67/) · [verify.py](repro/s67/verify.py) · [master.json](repro/s67/master.json) · [generate.py](repro/s67/generate.py) · [run.txt](repro/s67/run.txt) |
+| 68 | [配对的一端只用一次与剩余单向换址](supplements/68.md) | [verify.py](repro/s68/verify.py) · [prices.json](repro/s68/prices.json) · [generate.py](repro/s68/generate.py) · [run.txt](repro/s68/run.txt) |

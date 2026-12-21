@@ -1,0 +1,29 @@
+R304 supplement 68
+CPython 3.12.16, NumPy 2.3.5, SciPy 1.17.0
+In-memory imports of the two source modules. No training data.
+
+Independent construction of the price table
+prep 8277
+variables 8277 comparisons 11064 codes 399
+LP 0 (15290, 8676) 0.00036350804528789617
+LP 1 (15689, 8676) 7.71859979363243e-05
+LP 2 (16088, 8676) 1.7359689515585397e-05
+LP 3 (16487, 8676) -1.2411232237161568e-05
+columns {'root': 576, 'flag': 672, 'free': 12, 'form': 6912, 'field': 105}
+upper numerators {'root': -12410614602238280002163699, 'flag': -12400118885163113608421133, 'free': -13901444865309201769366762, 'form': -12410314114317819280409621, 'field': -12411219654053050695930348} denominator 1000000000000000000000000000000
+prices 1391 binary codes 399
+PASS
+seconds 163.45373702049255 canonical 60182 b44f46ddecb5244427f3ea3e5a2b953291d63ef0a65ffdbab1fd4d47b89e4568
+
+The table after the input relabeling check is byte-identical to the
+initial construction. The archived verifier also checks the minima
+1/5 and 1/12 by exact rational arithmetic. Final integer pass on the
+stored table, 26 two-input and 32 three-input truth table / mask orbits
+columns {'root': 576, 'flag': 672, 'free': 12, 'form': 6912, 'field': 105}
+upper numerators {'root': -12410614602238280002163699, 'flag': -12400118885163113608421133, 'free': -13901444865309201769366762, 'form': -12410314114317819280409621, 'field': -12411219654053050695930348} denominator 1000000000000000000000000000000
+prices 1391 binary codes 399
+PASS
+vtime 8.680670499801636
+
+The LP values are not part of the proof. Each upper numerator is
+strictly negative. Their denominator is 10^30.

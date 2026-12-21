@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、67 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67 篇六份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、68 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67 篇六份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -208,4 +208,20 @@ python3 -B repro/s67/verify.py repro/s67 4
 ```bash
 python3 -B repro/s67/generate.py proof-new.json 6
 python3 -B repro/s67/verify.py proof-new.json 4
+```
+
+## 13　消去配对后无互读的混合图
+
+[增补 68](supplements/68.md) 的整数核验器只用标准库。先核对主稿交点，再重建局部列并检查 1,391 个非零乘子和 399 个二元概率。最后应见 8,277 列分为五组，五项上端点均为负，输出 PASS。附[复算记录](repro/s68/run.txt)。
+
+```bash
+python3 -B repro/audit/crossings.py
+python3 -B repro/s68/verify.py
+```
+
+用 NumPy、SciPy 重新搜索表时，选一个未占用的输出路径。所得表可单独核验。
+
+```bash
+python3 -B repro/s68/generate.py candidate68.json
+python3 -B repro/s68/verify.py candidate68.json
 ```
