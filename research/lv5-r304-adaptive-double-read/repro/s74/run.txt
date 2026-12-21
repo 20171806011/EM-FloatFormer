@@ -1,0 +1,9 @@
+R304 / supplement 74
+Python 3.12.16, standard library. Comparisons use rational bounds.
+
+nonsimple tests 28
+cofactor tests [3, 157, 14, 11]
+pi(1) 0.18884637186460604 0.18884637203325766 off diagonals 0.3975199601458759 0.7728624515496577
+C upper, -log L lower, log rho lower 0.2508494953544289 0.0017510611577308862 6.999975500114333e-06
+R, ratio upper 151787 38076.692351362704
+PASS
