@@ -1,0 +1,19 @@
+R304 / 65
+Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0.
+In-memory replay of the sources with file reads replaced by their contents.
+The numerical search reconstructs the saved tables with zero additional
+rounds. Values on the second output line are counts of positive excesses
+and maximum excesses in millionths of a natural log unit by class.
+The remaining lines are the exact checker with 5 workers.
+A separate check with 6 workers gave identical integer results.
+
+91495 15934 build 7.057962656021118
+0/-7.0 0/-7.1 0/-7.0 0/-7.1 peak (0, ((3, 228, ((2, 2, 1), (2, 18, 0), (3, 228, 2))), 6))
+data unchanged True
+stars, classes, aliases, corrections, multipliers 1404 25142 19546 44688 2119 28014 2527 15934
+class 0 [(0, 6, 98837894304509), (0, 9, 99223060347956), (0, 10, 99297804800334), (0, 12, 99414493419828), (0, 15, 99522844753047), (0, 18, 99585562270040)]
+class 1 [(0, 6, 100658358814830), (0, 8, 100345128073003), (0, 9, 100464786517529), (0, 10, 100420167473476), (0, 11, 100382987524639), (0, 12, 100350351792041), (0, 15, 99912993596566), (0, 16, 100262381237090), (0, 18, 100232840290580)]
+class 2 [(0, 6, 102980833557225), (0, 8, 101108486297366), (0, 9, 102294901141926), (0, 10, 102059753510123), (0, 11, 101872278481756), (0, 12, 101934897387768), (0, 15, 100996943237565), (0, 16, 101257177805848), (0, 18, 101263123856603)]
+class 3 [(1, 12, 105032584273420), (1, 16, 103022134498601), (1, 18, 102660073935018), (1, 24, 101879356430695), (2, 18, 105536462397444), (2, 24, 103140134384248), (3, 24, 101886218297269)]
+PASS 3918 371 1420 15934
+N < 35 s, ratio x 10^12 <= 999948005769

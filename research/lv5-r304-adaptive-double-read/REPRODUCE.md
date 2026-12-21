@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、64 个编号入口、相对路径、Python 语法、五份压缩见证的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、65 个编号入口、相对路径、Python 语法、五份压缩见证的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -162,4 +162,13 @@ python3 -B repro/s63/search.py > candidate63.json
 ```bash
 python3 -B repro/s64/verify.py 6
 python3 -B repro/s64/fit.py --workers 6 --output candidate64.json
+```
+
+## 10　保留原门的局部检查
+
+[增补 65](supplements/65.md) 复用 27、64 的程序。第 8 节给出链长和局部限制的复算入口。第一行只需 Python 3.10 以上标准库，整数结果应以 `PASS 3918 371 1420 15934` 和 `N < 35 s, ratio x 10^12 <= 999948005769` 结束。可选的第二行需 NumPy 和 SciPy，默认从存档重建所有局部项目，附[复算记录](repro/s65/run.txt)。启用优化的参数见文末。
+
+```bash
+python3 -B repro/s65/audit.py 6
+python3 -B repro/s65/search.py --workers 6 --output candidate65.json
 ```
