@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、72 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72 篇共十九份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、73 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72 篇共十九份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -290,3 +290,17 @@ python3 -B repro/s72/verify.py repro/s72 4
 python3 -B repro/s72/generate.py proof72-new.json 6
 python3 -B repro/s72/verify.py proof72-new.json 4
 ~~~
+
+## 18　单侧稳定性和跨输出字比较
+
+[增补 73](supplements/73.md) 需要原有第 39 至 41 篇的覆盖及簇证书。前四行只需 Python 3.10 以上标准库，末行用 NumPy、SciPy 仅按选中行重求五张表的乘子，所得数值仍需通过整数检查。
+
+~~~bash
+python3 -B repro/s39/unilateral.py
+python3 -B repro/s40/unilateral_triples.py
+python3 -B repro/s41/occurrence.py
+python3 -B repro/s73/verify.py
+python3 -B repro/s73/refit.py
+~~~
+
+[存档表](repro/s73/weights.json) 对应 83 个问题、4,617 项、13,016 列，最小单位余量为 7,229,646 个万亿分之一。[检查器](repro/s73/verify.py)与[重新拟合](repro/s73/refit.py)的结果见[记录](repro/s73/run.txt)。
