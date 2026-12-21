@@ -18,6 +18,10 @@
 | 有限穷举 | [七位审计](search/seven.md) · [256 个分片](repro/search/seven-full.log) · [枚举内核](repro/search/seven.cpp) |
 | 复算入口 | [环境与命令](REPRODUCE.md) · [静态校验](verify_archive.py) · [文件摘要](SHA256SUMS) · [历史存档导览](repro/README.md) |
 
+## 近期进展
+
+- **[增补 62](supplements/62.md) 把反例的规模限制收紧到 N ≤ min{10s+8h, 11s+6h, (23s+11h)/2}。** 在最小规模再最大化配分，s 计使用单向地址的输出，h 计有三名互读邻居的位置。无单向边出入的二度互读链至多保留三个内部位置。此项加强 [28](supplements/28.md) 的结构归约，[51](supplements/51.md) 的通用数值下界保持不变。
+
 ## 判据与限制
 
 将每个零读预测移到零，F 由 Y 预测 X，G 由 X 预测 Y。交点参数下，记 E₀、E₂ 为相应总误位数，N 是两库总位数，c²=1+q²+2qr²。主稿说明何时 Ω=∑q^E₀ r^E₂/c^N 的严格越界能通过扰动配对构造给出合法严格改进。**两侧每个预测都必须能由深度至多二的决策树实现。** 增补 51 的下界使用另一组参数，不应拿该证书替代交点处的等号论证。
@@ -38,13 +42,13 @@
 | [14](supplements/14.md) | 0.065440 | [21](supplements/21.md) | 0.065700 |
 | [30](supplements/30.md) | 0.065850 | [44](supplements/44.md) | 0.065900 |
 | [45](supplements/45.md) | 0.065970 | [48](supplements/48.md) 与 [49](supplements/49.md) | 0.066000 |
-| [51](supplements/51.md) | **0.066100** | 52 至 61 | 新的条件界，未取代 51 的通用数值 |
+| [51](supplements/51.md) | **0.066100** | 52 至 62 | 新的条件界，未取代 51 的通用数值 |
 
 复查增补 51 的理论推导可依次阅读 [30](supplements/30.md)、[44](supplements/44.md)、[45](supplements/45.md)、[48](supplements/48.md)、[49](supplements/49.md)、[51](supplements/51.md)。数值复算只需第 51 篇的程序。增补 56 的附带端点比较已按[增补 57 第 7 节](supplements/57.md)修正。保留历史索引至 [47](history/through-47.md) 和 [55](history/through-55.md)，以及 [0.066000 恢复点](history/checkpoint-066000.md)。恢复点中的局部试算不承担新下界的证明。
 
 ## 档案覆盖范围
 
-- **正文**　[主稿](MANUSCRIPT.md)与下方 61 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
+- **正文**　[主稿](MANUSCRIPT.md)与下方 62 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
 - **原始材料**　[恢复包清单](records/recovery.tsv)列有原包 207 项和 3 份配套材料。原包 206 项及 3 份配套材料保留原字节，任务书保留技术内容。历史搜索、数表、日志及恢复包独有的研究脚本在 [repro](repro/README.md)。早期失败结果按原有证据等级保留。
 - **见证与复算**　[复算指南](REPRODUCE.md)第 6 节直接还原 44、45、48、51 和 52 的五份大见证，原始 SHA-256 与原记录一致，五份均已通过相应的数值核验。另有 [12 套分片还原记录](records/unpack.txt)、[数值核验器输出](records/witnesses.txt)、[原程序与近期增补的复跑](records/replay.txt)、[工作稿复算](records/working.txt)。
 - **未随档提供的内容**　增补 1 的 `chain.json` 未随原包保存，保留[生成、校验和原摘要](supplements/01.md)。未有完整留存的探索性试算不列作可验证证书。原始交接说明、私人信息、历史压缩包外壳和运行缓存不在研究目录内。
@@ -53,7 +57,7 @@
 
 [环形分块](search/panel.md) · [跨段共享控制位](search/hub.md) · [每侧三至五个共享位置](search/hubs3.md) · [分支结构和强连通图](search/scc-branch.md) · [首轮搜索索引](repro/search/INDEX.md) · [完整七位枚举](search/seven.md)
 
-## 61 篇增补及其程序
+## 62 篇增补及其程序
 
 | 编号 | 研究稿 | 程序与数据 |
 |---:|---|---|
@@ -118,3 +122,4 @@
 | 59 | [换址门有一个私有输入及两门共用输入的界](supplements/59.md) | [switch_private.py](repro/s59/switch_private.py) |
 | 60 | [双侧控制、条件一读与边缘的十六分之十五对偶界](supplements/60.md) | [two_sided.py](repro/s60/two_sided.py) |
 | 61 | [三输出分量的双边缘界与全与块参照](supplements/61.md) | [three_outputs.py](repro/s61/three_outputs.py) |
+| 62 | [最小反例中互读链的长度与单向输出数](supplements/62.md) | [ports.py](repro/s62/ports.py) · [search.py](repro/s62/search.py) |
