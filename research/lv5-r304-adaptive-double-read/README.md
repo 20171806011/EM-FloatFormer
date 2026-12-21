@@ -25,12 +25,14 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 | 同一档案上换址值多少 | [最坏损失](supplements/81.md) · [全部位置真换址的构造](supplements/82.md) |
 | 有限长度与换址收益 | [逐个 n 的下界](supplements/83.md) · [余项常数](supplements/84.md) · [高精度最优时的收益限制](supplements/85.md) |
 | 双侧复用与单向依赖 | [复用率的必要下界](supplements/86.md) · [逐索引和平均上限的两条最优曲线](supplements/87.md) · [全真换址与强连通](supplements/88.md) |
-| 三项指标能否同时出现 | [真换址、单向首读与同档案收益](supplements/89.md) · [规定两种比例后的最优复用代价](supplements/90.md) · [构造核验](repro/s89-90/density.py) · [分方向的刚性与可达域](supplements/91.md) |
+| 三项指标能否同时出现 | [真换址、单向首读与同档案收益](supplements/89.md) · [规定两种比例后的最优复用代价](supplements/90.md) · [构造核验](repro/s89-90/density.py) · [分方向的刚性与可达域](supplements/91.md) · [不对称复用代价](supplements/92.md) |
 | 一侧整库放宽的严格反例 | [构造、读法和约束](repro/inequality/one_way.md) · [区间证书](repro/inequality/oneway.py) |
 | 有限穷举 | [七位审计](search/seven.md) · [256 个分片](repro/search/seven-full.log) · [枚举内核](repro/search/seven.cpp) |
 | 复算入口 | [环境与命令](REPRODUCE.md) · [静态校验](verify_archive.py) · [文件摘要](SHA256SUMS) · [历史存档导览](repro/README.md) |
 
 ## 近期进展
+
+- **[增补 92](supplements/92.md)　不对称复用代价。** 分别指定两侧的真换址比例和单向首读比例。复用上限下，两侧总请求密度相等时得到显式公式。不相等时把剩余项归约到每类一个不等长图的配分常数。常数有严格上下界，精确值未定。它们只涉及这个附加约束，原题的渐近值已在第 79 篇确定。
 
 - **[增补 91](supplements/91.md)　两库分别计数的精确条件。** 渐近最优时，给定同一档案，两方向换址收益之差的绝对值期望趋零，即使读法高度不对称。给出四个读法比例和收益的联合可达域，以及每侧需要两个低概率辅助位时的有限余项下界。
 
@@ -118,7 +120,7 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 
 ## 档案覆盖范围
 
-- **正文**　[主稿](MANUSCRIPT.md)与下方 91 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
+- **正文**　[主稿](MANUSCRIPT.md)与下方 92 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
 - **原始材料**　[恢复包清单](records/recovery.tsv)列有原包 207 项和 3 份配套材料。原包 206 项及 3 份配套材料保留原字节，任务书保留技术内容。历史搜索、数表、日志及恢复包独有的研究脚本在 [repro](repro/README.md)。早期失败结果按原有证据等级保留。
 - **见证与复算**　[复算指南](REPRODUCE.md)第 12、15、17、22、24 节分别说明第 67、70、72、77、79 篇分片的复算。第 6 节直接还原 44、45、48、51 和 52 的五份大见证，原始 SHA-256 与原记录一致，五份均已通过相应的数值核验。另有 [12 套分片还原记录](records/unpack.txt)、[数值核验器输出](records/witnesses.txt)、[原程序与近期增补的复跑](records/replay.txt)、[工作稿复算](records/working.txt)。
 - **未随档提供的内容**　增补 1 的 `chain.json` 未随原包保存，保留[生成、校验和原摘要](supplements/01.md)。未有完整留存的探索性试算不列作可验证证书。原始交接说明、私人信息、历史压缩包外壳和运行缓存不在研究目录内。
@@ -127,7 +129,7 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 
 [环形分块](search/panel.md) · [跨段共享控制位](search/hub.md) · [每侧三至五个共享位置](search/hubs3.md) · [分支结构和强连通图](search/scc-branch.md) · [首轮搜索索引](repro/search/INDEX.md) · [完整七位枚举](search/seven.md)
 
-## 91 篇增补及其程序
+## 92 篇增补及其程序
 
 | 编号 | 研究稿 | 程序与数据 |
 |---:|---|---|
@@ -222,3 +224,4 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 | 89 | [真换址、单向首读与同档案收益的联合可达域](supplements/89.md) | [density.py](repro/s89-90/density.py) · [记录](repro/s89-90/run.txt) |
 | 90 | [规定两种比例时的精确复用代价](supplements/90.md) | [density.py](repro/s89-90/density.py) · [记录](repro/s89-90/run.txt) |
 | 91 | [两库的收益与单向首读比例](supplements/91.md) | [directions.py](repro/s91/directions.py) · [记录](repro/s91/run.txt) |
+| 92 | [不对称复用代价与不等长图的配分](supplements/92.md) | [imbalance.py](repro/s92/imbalance.py) · [记录](repro/s92/run.txt) |
