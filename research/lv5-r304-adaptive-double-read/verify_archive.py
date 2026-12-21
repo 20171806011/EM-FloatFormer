@@ -71,10 +71,10 @@ def check():
             witness_rows.add(row)
             archives += 1
     expected = (ROOT / 'records' / 'witnesses.sha256').read_text(encoding='utf-8').splitlines()
-    if len(expected) != 17 or len(witness_rows) != 17 or witness_rows != set(expected):
+    if len(expected) != 24 or len(witness_rows) != 24 or witness_rows != set(expected):
         fail('Missing or altered JSON witness')
     check_recovery(seen)
-    wanted = {'supplements/%02d.md' % i for i in range(1,72)}
+    wanted = {'supplements/%02d.md' % i for i in range(1,73)}
     if not wanted.issubset(seen):
         fail('Missing supplement entries')
     print('PASS', len(seen), 'files,', sources, 'Python sources,', links,
