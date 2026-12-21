@@ -22,11 +22,16 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 | 下界、构造及反例判据 | [独立研究主稿](MANUSCRIPT.md)第 1 至 6 节 · [固定读取次数的严格差距](repro/audit/FIXED_K.md) |
 | 全局证明和数值见证 | [主定理](supplements/79.md) · [图结构](supplements/proof79/structure.md) · [熵估计](supplements/proof79/entropy.md) · [合并与尾项](supplements/proof79/bounds.md) · [八份见证及复算程序](repro/s79/) · [核验输出](repro/s79/run.txt) |
 | 定量稳定性 | [最少固定位数与真实赋值](supplements/80.md) · [核验](repro/s80/stability.py) |
+| 同一档案上换址值多少 | [最坏损失](supplements/81.md) · [全部位置真换址的构造](supplements/82.md) |
 | 一侧整库放宽的严格反例 | [构造、读法和约束](repro/inequality/one_way.md) · [区间证书](repro/inequality/oneway.py) |
 | 有限穷举 | [七位审计](search/seven.md) · [256 个分片](repro/search/seven-full.log) · [枚举内核](repro/search/seven.cpp) |
 | 复算入口 | [环境与命令](REPRODUCE.md) · [静态校验](verify_archive.py) · [文件摘要](SHA256SUMS) · [历史存档导览](repro/README.md) |
 
 ## 近期进展
+
+- **[增补 82](supplements/82.md)　全部位置真换址、双侧线性复用及强连通构造。** 两种合法构造达到第 81 篇的两条界。每个目标都需要换址才能实现原预测。两侧都有被线性多名用户复用的地址和线性多条单向边。第二种图还强连通。
+
+- **[增补 81](supplements/81.md)　同一档案上预选两地址的最坏损失。** 允许另选档案时，预选两地址已能达到渐近值。固定近优档案再重选解码器时，换址最多可节约约 5.24733 个百分点的可读误码率。原图强连通时最多约 4.57464 个百分点。
 
 - **[增补 80](supplements/80.md)　任意图的定量稳定性与实际赋值。** 将全部预测化为复制对 P 和全与块 A 所需固定的最少位数 D，与配分损失 −ln Ω 相差至多常数倍。若档案达到有限块长展开的有界余项，平均只需固定 O(1) 位，代入真实值后，孤立 P、A 之外也平均只有 O(1) 位。
 
@@ -94,7 +99,7 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 
 ## 档案覆盖范围
 
-- **正文**　[主稿](MANUSCRIPT.md)与下方 80 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
+- **正文**　[主稿](MANUSCRIPT.md)与下方 82 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
 - **原始材料**　[恢复包清单](records/recovery.tsv)列有原包 207 项和 3 份配套材料。原包 206 项及 3 份配套材料保留原字节，任务书保留技术内容。历史搜索、数表、日志及恢复包独有的研究脚本在 [repro](repro/README.md)。早期失败结果按原有证据等级保留。
 - **见证与复算**　[复算指南](REPRODUCE.md)第 12、15、17、22、24 节分别说明第 67、70、72、77、79 篇分片的复算。第 6 节直接还原 44、45、48、51 和 52 的五份大见证，原始 SHA-256 与原记录一致，五份均已通过相应的数值核验。另有 [12 套分片还原记录](records/unpack.txt)、[数值核验器输出](records/witnesses.txt)、[原程序与近期增补的复跑](records/replay.txt)、[工作稿复算](records/working.txt)。
 - **未随档提供的内容**　增补 1 的 `chain.json` 未随原包保存，保留[生成、校验和原摘要](supplements/01.md)。未有完整留存的探索性试算不列作可验证证书。原始交接说明、私人信息、历史压缩包外壳和运行缓存不在研究目录内。
@@ -103,7 +108,7 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 
 [环形分块](search/panel.md) · [跨段共享控制位](search/hub.md) · [每侧三至五个共享位置](search/hubs3.md) · [分支结构和强连通图](search/scc-branch.md) · [首轮搜索索引](repro/search/INDEX.md) · [完整七位枚举](search/seven.md)
 
-## 80 篇增补及其程序
+## 82 篇增补及其程序
 
 | 编号 | 研究稿 | 程序与数据 |
 |---:|---|---|
@@ -187,3 +192,5 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 | 78 | [有限块长代价与配对构造的精确首项](supplements/78.md) | [常数核验](repro/s78/verify.py) · [记录](repro/s78/run.txt) |
 | 79 | [任意交叠的双向自适应两读最优值](supplements/79.md) | [结构](supplements/proof79/structure.md) · [熵](supplements/proof79/entropy.md) · [合并](supplements/proof79/bounds.md) · [程序和见证](repro/s79/) · [运行记录](repro/s79/run.txt) |
 | 80 | [任意图的定量稳定性与实际赋值](supplements/80.md) | [stability.py](repro/s80/stability.py) · [记录](repro/s80/run.txt) |
+| 81 | [同一档案上预选两地址的最坏损失](supplements/81.md) | [verify.py](repro/s81/verify.py) · [记录](repro/s81/run.txt) |
+| 82 | [全部位置真换址、双侧线性复用及强连通构造](supplements/82.md) | [check.py](repro/s82/check.py) · [记录](repro/s82/run.txt) |
