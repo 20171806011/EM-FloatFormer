@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、77 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72、77 篇共二十六份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、78 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67、70、72、77 篇共二十六份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -353,4 +353,12 @@ python3 -B repro/s77/verify.py repro/s77 4
 ~~~bash
 python3 -B repro/s77/generate.py proof77-new.json 6
 python3 -B repro/s77/verify.py proof77-new.json 4
+~~~
+
+## 23　有限块长代价
+
+[增补 78](supplements/78.md) 的[核验器](repro/s78/verify.py)使用 Python 3.10 以上标准库。通用下界的依赖见第 22 节。以下命令复查四个测试分布给出的参数范围、反链估计中的常数与配对构造的首项系数。末行应为 PASS finite length constants，见[运行记录](repro/s78/run.txt)。
+
+~~~sh
+python3 -B repro/s78/verify.py
 ~~~
