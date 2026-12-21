@@ -3,22 +3,24 @@
 **全局问题仍未解决。** 对独立均匀的两个 n 位库，档案只能写一次，容量为 n 位。写完才知道销毁哪一库、目标位与能否补读。对逐次可换址、不同查询任意交叠、每条路径至多两读的同一档案，现有结论为
 
 ```math
-0.066100\ \le\ \Gamma_2\ \le\ \gamma_* =
+0.066352\ \le\ \Gamma_2\ \le\ \gamma_* =
 0.066654452597741451924\ldots .
 ```
 
-下界对每个块长成立，见[增补 51](supplements/51.md)。上界由复制对 P 和四位全与块 A 的渐近混合编码达到，见[主稿第 3 节](MANUSCRIPT.md)。两端相差不到 0.055446 个百分点。至多一读的最优值是 0.0667869787696100…，故第二读实际能节约的最坏遗憾介于 0.0132526 与 0.0686979 个百分点之间。这些是模型内的平均误码率结果。
+下界对每个块长成立，见[增补 67](supplements/67.md)。上界由复制对 P 和四位全与块 A 的渐近混合编码达到，见[主稿第 3 节](MANUSCRIPT.md)。两端相差不到 0.030246 个百分点。至多一读的最优值是 0.0667869787696100…，故第二读实际能节约的最坏遗憾介于 0.0132526 与 0.0434979 个百分点之间。这些是模型内的平均误码率结果。
 
 | 要查的内容 | 仓库入口 |
 |---|---|
 | 精确定义与原始草案 | [提案技术部分](repro/original/EMF_R304_Codex.md) · [配套检查器](repro/original/r304_check.py) |
 | 下界、构造及反例判据 | [独立研究主稿](MANUSCRIPT.md)第 1 至 6 节 · [固定读取次数的严格差距](repro/audit/FIXED_K.md) |
-| 当前最强一般下界 | [证明及检查量](supplements/51.md) · [压缩见证](repro/s51/joint.json.xz) · [生成器](repro/s51/joint_generate.py) · [整数检查](repro/s51/joint_verify.py) |
+| 当前最强一般下界 | [证明及检查量](supplements/67.md) · [全局系数](repro/s67/master.json) · [六份压缩见证](repro/s67/) · [生成器](repro/s67/generate.py) · [整数检查](repro/s67/verify.py) |
 | 一侧整库放宽的严格反例 | [构造、读法和约束](repro/inequality/one_way.md) · [区间证书](repro/inequality/oneway.py) |
 | 有限穷举 | [七位审计](search/seven.md) · [256 个分片](repro/search/seven-full.log) · [枚举内核](repro/search/seven.cpp) |
 | 复算入口 | [环境与命令](REPRODUCE.md) · [静态校验](verify_archive.py) · [文件摘要](SHA256SUMS) · [历史存档导览](repro/README.md) |
 
 ## 近期进展
+
+- **[增补 67](supplements/67.md) 将通用下界从 0.066100 提高到 0.066352。** 条件生成时，把一部分只有一名使用者的主数据放在最后，利用精确条件概率，并根据实际输入角色重新分配熵。18,436 个局部情形已通过整数检查，未决区间缩小约 45.45%。这项结果不要求入度上界或地址不重叠。
 
 - **[增补 66](supplements/66.md) 将控制二环排除扩展到一批真换址配对。** 对侧搭档单向使用选择位时，在主数据所在库画控制边。若起点入度至多二、自身为复制或带负文字的与门、或对侧用取反备用数据，满足其一即可选中。两条选中边不能构成二环。相应的熵链权重可同时取 2/3，未选中边取 1/3。
 
@@ -32,7 +34,7 @@
 
 ## 判据与限制
 
-将每个零读预测移到零，F 由 Y 预测 X，G 由 X 预测 Y。交点参数下，记 E₀、E₂ 为相应总误位数，N 是两库总位数，c²=1+q²+2qr²。主稿说明何时 Ω=∑q^E₀ r^E₂/c^N 的严格越界能通过扰动配对构造给出合法严格改进。**两侧每个预测都必须能由深度至多二的决策树实现。** 增补 51 的下界使用另一组参数，不应拿该证书替代交点处的等号论证。
+将每个零读预测移到零，F 由 Y 预测 X，G 由 X 预测 Y。交点参数下，记 E₀、E₂ 为相应总误位数，N 是两库总位数，c²=1+q²+2qr²。主稿说明何时 Ω=∑q^E₀ r^E₂/c^N 的严格越界能通过扰动配对构造给出合法严格改进。**两侧每个预测都必须能由深度至多二的决策树实现。** [67](supplements/67.md) 在交点附近使用有理参数，允许严格为正的每位对数配分上限，因而尚不能判定交点处的全局等号。
 
 - **已经推翻的放宽命题。** 每库 55 位的显式例子满足 Ω>1.0002169118，反向阈值门需要 54 个本质输入。它排除了普遍放宽反向预测的证明路线。没有由它得到合法两读改进。
 - **已知任意长度的精确子类。** [两固定地址任意交叠](supplements/02.md)、[全部本质依赖都互读](supplements/27.md)、[一侧每个输入至多被两扇门使用](supplements/41.md)都得到 γ∗。最后一项允许另一侧读取整库。故严格反例必须使用真换址，在两侧均出现至少三次复用，并含单向依赖。另见[互读比例的必要条件](supplements/56.md)。
@@ -50,22 +52,22 @@
 | [14](supplements/14.md) | 0.065440 | [21](supplements/21.md) | 0.065700 |
 | [30](supplements/30.md) | 0.065850 | [44](supplements/44.md) | 0.065900 |
 | [45](supplements/45.md) | 0.065970 | [48](supplements/48.md) 与 [49](supplements/49.md) | 0.066000 |
-| [51](supplements/51.md) | **0.066100** | 52 至 66 | 新的条件界，未取代 51 的通用数值 |
+| [51](supplements/51.md) | 0.066100 | [67](supplements/67.md) | **0.066352** |
 
-复查增补 51 的理论推导可依次阅读 [30](supplements/30.md)、[44](supplements/44.md)、[45](supplements/45.md)、[48](supplements/48.md)、[49](supplements/49.md)、[51](supplements/51.md)。数值复算只需第 51 篇的程序。增补 56 的附带端点比较已按[增补 57 第 7 节](supplements/57.md)修正。保留历史索引至 [47](history/through-47.md) 和 [55](history/through-55.md)，以及 [0.066000 恢复点](history/checkpoint-066000.md)。恢复点中的局部试算不承担新下界的证明。
+复查增补 67 时，结构限制见 [31](supplements/31.md) 至 [34](supplements/34.md)。熵展开和删位计算的推导可依次阅读 [30](supplements/30.md)、[44](supplements/44.md)、[45](supplements/45.md)、[48](supplements/48.md)、[49](supplements/49.md)、[51](supplements/51.md)。第 67 篇附有独立的整数检查器。第 52 至 66 篇的条件结论仍保留。增补 56 的附带端点比较已按[增补 57 第 7 节](supplements/57.md)修正。保留历史索引至 [47](history/through-47.md) 和 [55](history/through-55.md)，以及 [0.066000 恢复点](history/checkpoint-066000.md)。恢复点中的局部试算不承担新下界的证明。
 
 ## 档案覆盖范围
 
-- **正文**　[主稿](MANUSCRIPT.md)与下方 66 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
+- **正文**　[主稿](MANUSCRIPT.md)与下方 67 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
 - **原始材料**　[恢复包清单](records/recovery.tsv)列有原包 207 项和 3 份配套材料。原包 206 项及 3 份配套材料保留原字节，任务书保留技术内容。历史搜索、数表、日志及恢复包独有的研究脚本在 [repro](repro/README.md)。早期失败结果按原有证据等级保留。
-- **见证与复算**　[复算指南](REPRODUCE.md)第 6 节直接还原 44、45、48、51 和 52 的五份大见证，原始 SHA-256 与原记录一致，五份均已通过相应的数值核验。另有 [12 套分片还原记录](records/unpack.txt)、[数值核验器输出](records/witnesses.txt)、[原程序与近期增补的复跑](records/replay.txt)、[工作稿复算](records/working.txt)。
+- **见证与复算**　[复算指南](REPRODUCE.md)第 12 节说明第 67 篇六个分片的复算。第 6 节直接还原 44、45、48、51 和 52 的五份大见证，原始 SHA-256 与原记录一致，五份均已通过相应的数值核验。另有 [12 套分片还原记录](records/unpack.txt)、[数值核验器输出](records/witnesses.txt)、[原程序与近期增补的复跑](records/replay.txt)、[工作稿复算](records/working.txt)。
 - **未随档提供的内容**　增补 1 的 `chain.json` 未随原包保存，保留[生成、校验和原摘要](supplements/01.md)。未有完整留存的探索性试算不列作可验证证书。原始交接说明、私人信息、历史压缩包外壳和运行缓存不在研究目录内。
 
 ## 合法反例搜索与完整记录
 
 [环形分块](search/panel.md) · [跨段共享控制位](search/hub.md) · [每侧三至五个共享位置](search/hubs3.md) · [分支结构和强连通图](search/scc-branch.md) · [首轮搜索索引](repro/search/INDEX.md) · [完整七位枚举](search/seven.md)
 
-## 66 篇增补及其程序
+## 67 篇增补及其程序
 
 | 编号 | 研究稿 | 程序与数据 |
 |---:|---|---|
@@ -135,3 +137,4 @@
 | 64 | [极值反例中单向输出的密度下界](supplements/64.md) | [verify.py](repro/s64/verify.py) · [charges.json](repro/s64/charges.json) · [fresh.json](repro/s64/fresh.json) · [fit.py](repro/s64/fit.py) · [run.txt](repro/s64/run.txt) |
 | 65 | [保留原预测的条件熵分摊与单向密度](supplements/65.md) | [audit.py](repro/s65/audit.py) · [costs.json](repro/s65/costs.json) · [search.py](repro/s65/search.py) · [run.txt](repro/s65/run.txt) |
 | 66 | [带换址主数据的控制二环](supplements/66.md) | [verify.py](repro/s66/verify.py) · [cycles.json](repro/s66/cycles.json) · [generate.py](repro/s66/generate.py) · [run.txt](repro/s66/run.txt) |
+| 67 | [任意交叠下界 0.066352 与延后生成的条件熵](supplements/67.md) | [压缩分片](repro/s67/) · [verify.py](repro/s67/verify.py) · [master.json](repro/s67/master.json) · [generate.py](repro/s67/generate.py) · [run.txt](repro/s67/run.txt) |

@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、66 个编号入口、相对路径、Python 语法、五份压缩见证的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、67 个编号入口、相对路径、Python 语法、五份历史压缩见证和第 67 篇六份分片的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -25,7 +25,9 @@ python3 -B verify_archive.py
 
 最后一条审计存档的计数和命中者。重新跑完整整数内核需要较长时间，见[七位审计](search/seven.md)和 [SEVEN.md](repro/search/SEVEN.md)。在 `repro/search` 中将新输出重定向到 `seven-new.log`，再运行 `python3 -B seven_digest.py` 核对排序后的摘要。请保留现有的 `seven-full.log`。历史 `seven.log` 只含部分分片。
 
-## 3　一般下界 0.066100
+## 3　历史一般下界 0.066100
+
+当前通用下界 0.066352 见本指南第 12 节。
 
 [增补 51](supplements/51.md)阐明如何从局部检查推到任意长度。严格核验只需 Python 标准库。仓库已附[压缩见证](repro/s51/joint.json.xz)，可直接按第 6 节还原后核验。生成见证用到原计算平台的数值库。建议用独立 Linux 环境，Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0。早期 [增补 1](supplements/01.md) 等求解过程还需 Clarabel 0.11.1。部分生成器依赖特定版本的 SciPy 内部接口。不同平台的求解轨迹可能变化。
 
@@ -82,7 +84,7 @@ python3 -B repro/s61/three_outputs.py
 
 在 [examples](repro/examples) 中，`*_check.py` 对已保存对象核验，`*_search.py` 用于重做搜索。两种模式所需时间和证明含义不同。原始搜索资料还包括 [search](repro/search) 中的 C++ 内核、各批日志、整数表和样本。仅用检查模式即可核对现有存档。
 
-## 6　从仓库直接还原五份大见证
+## 6　从仓库还原历史见证和第 67 篇分片
 
 [见证的原文摘要](records/witnesses.sha256) · [核验器实跑记录](records/witnesses.txt) · [还原其他分片的记录](records/unpack.txt)
 
@@ -96,7 +98,7 @@ python3 -B repro/s61/three_outputs.py
 | [51](supplements/51.md) | [joint.json.xz](repro/s51/joint.json.xz) | 18,322,047 | [joint_verify.py](repro/s51/joint_verify.py) |
 | [52](supplements/52.md) 至 [55](supplements/55.md) | [bivariate.json.xz](repro/s52-55/bivariate.json.xz) | 7,542,801 | [bivariate_verify.py](repro/s52-55/bivariate_verify.py) |
 
-以下命令用标准库还原见证并检查原始摘要。若目标已存在，只核对摘要，不覆盖。若只核验最强下界，在还原后执行第三节的 `joint_verify.py` 命令即可。
+以下命令用标准库还原见证并检查原始摘要。若目标已存在，只核对摘要，不覆盖。此命令也会还原第 67 篇的六份分片。若只核验当前最强下界，可直接执行第 12 节的检查命令。
 
 ```bash
 python3 -B verify_archive.py
@@ -186,4 +188,24 @@ python3 -B repro/s66/verify.py
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B repro/s66/generate.py cycles-new.json
 python3 -B repro/s66/verify.py cycles-new.json
+```
+
+## 12　任意交叠下界 0.066352
+
+[增补 67](supplements/67.md) 说明解析引理和局部计算的分工。核验器从目录直接读取全局系数和分片，无须先解压。保留断言。以下使用四个进程，内存有限时改成 1。
+
+```bash
+python3 -B repro/s67/verify.py repro/s67 4
+```
+
+应见 18,436 个情形、4,220,520 个状态和局部上界 0.0006206442426914769，最终输出 PASS。见[复算记录](repro/s67/run.txt)。
+
+- [全局系数](repro/s67/master.json) · [整数核验器](repro/s67/verify.py) · [数值生成器](repro/s67/generate.py)
+- 六份 XZ 分片按局部键排序后依次轮分。[00](repro/s67/proof-00.json.xz) · [01](repro/s67/proof-01.json.xz) · [02](repro/s67/proof-02.json.xz) · [03](repro/s67/proof-03.json.xz) · [04](repro/s67/proof-04.json.xz) · [05](repro/s67/proof-05.json.xz)
+
+如需从全局表重新搜索各局部见证，使用第三节的 NumPy 和 SciPy 环境。生成器同时读取第 51 篇的本地数值程序。选择一个未被占用的输出文件名。不同求解器版本可能生成不同乘子。
+
+```bash
+python3 -B repro/s67/generate.py proof-new.json 6
+python3 -B repro/s67/verify.py proof-new.json 4
 ```

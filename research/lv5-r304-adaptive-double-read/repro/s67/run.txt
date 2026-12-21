@@ -1,0 +1,26 @@
+R304 / supplement 67
+Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 for numerical search.
+The proof check uses Python integers and the standard library.
+
+First construction, 7 workers
+Initial numerical sweep 319.888 s, 18436 jobs. Three cases needed
+postprocessing (two alternative seeds and one infeasibility witness).
+First full integer sweep, 7 workers, 121.626 s.
+
+Fresh construction with the archived generator, 5 workers
+elapsed 490.206 count 18436 exceptions 0 peak 0.0006206440909410776
+rerun 60491637 e9feef2d49293831e33da0b9916bd21c70d8b323f5f8c4f45f68aa103a42f61b
+
+The packed JSON before sharding has the same length and SHA-256
+in both constructions. The last numerical peak is diagnostic only.
+
+Reassembly from all six XZ files and separate integer pass, 4 workers
+6 payloads checked 22404952
+canonical bytes and SHA-256 60491637 e9feef2d49293831e33da0b9916bd21c70d8b323f5f8c4f45f68aa103a42f61b
+goal 4147/62500 pressure budget > 0.0006208727252929309
+ordered tag pairs 11 minimum paired slack 7.47028270110415e-11
+cases, states, probabilities, multipliers 18436 4220520 20899919 1417813
+largest local bound 3.228.3.1.2.0/1/0#2@8~TB-! 0.0006206442426914769 834145862177344882679304397/1344000000000000000000000000000
+certified budget minus peak 2.2848260145407256e-07
+PASS
+elapsed 298.89

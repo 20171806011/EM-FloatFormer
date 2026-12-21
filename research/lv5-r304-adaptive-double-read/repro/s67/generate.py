@@ -1,0 +1,387 @@
+"""R304 Supplement 67. Search for local certificates with the published master.
+Run with Python 3.12 and NumPy/SciPy. The CPU solver may vary across builds.
+The verifier uses only the Python standard library and the mathematical tables.
+"""
+import os
+from pathlib import Path
+for thread_count in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ[thread_count] = '1'
+import sys, math, json, time, lzma, base64, hashlib, itertools, types, copy
+import numpy as np
+import scipy.sparse as sp
+from fractions import Fraction as Q
+from collections import defaultdict
+import verify as v
+
+# Use the menu and entropy optimizer from Supplement 51 with the new constants.
+def attach51(src):
+    src = src.replace('.11575', '.115').replace('1.1308', '1.13035').replace('.694,', '.697,')
+    lib = types.ModuleType('numeric51')
+    sys.modules['numeric51'] = lib
+    exec(compile(src, 'joint_generate.py', 'exec'), lib.__dict__)
+    lib.pair = lib.Pair168(lib.meta['pairs'], q=q, r=r)
+    return lib
+q, r, c = map(float, v.PARAMS)
+gamma = (math.log(c) - 0.5 * math.log(2) - 0.110027864438 * math.log(q)) / math.log(q * r)
+
+# Layer pairs of Supplement 51 are indexed before splitting the two orders.
+def order_indices(L):
+    start, end, t = (L.onlinelen, L.tra, L.tagN)
+    ns = end + (L.k << L.d)
+    own = set(range(start + 1, end, 2))
+    if L.split == 1:
+        own.update(range(ns + 1, ns + end - start, 2))
+    if L.split in (-1, 2):
+        own.add(ns + 1)
+    nt = t + (L.tag.bit_count() << L.d)
+    if L.DK[8] == 1 and L.k >= 2:
+        own.add(nt + 1)
+        if L.split == 1:
+            own.add(nt + 3)
+    return sorted(own)
+
+def base(name):
+    L = g.init188((name, [], q, r, gamma, 99))
+    L.f0 = L.x * np.log(q) + (L.x ^ L.f) * np.log(r) - np.log(c)
+    L.DK = groupkey(name)
+    g.field188(L, Z[:805])
+    return L
+
+def add_fees(L, rev, host, blocked):
+    d, m, u, t, h, s, recv, tag, var, mask, inc, mode = L.DK
+    key = L.DK[:6]
+    gate = v.FORMS[d, m]
+    delayed = v.is_delayed(key, recv, mask)
+    for j, w in enumerate(gate):
+        a = m >> (L.y & ~(1 << j)) & 1
+        b = m >> (L.y | 1 << j) & 1
+        if u >> j & 1:
+            left = L.x + 2 * a + 4 * b
+            right = L.Y[j] + 2 * L.B[j] + 4 * L.E[j]
+            table = np.zeros((8, 8))
+            for l in v.TOKENS[w]:
+                for k in v.TOKENS[rev[j]]:
+                    table[l, k] = v.signed(Z, (w, l), (rev[j], k))
+            L.C += table[left, right]
+            if delayed:
+                L.C += Z[1523 + 8 * left + right]
+            if host and j == (0 if d == 2 else 1):
+                L.C -= Z[1523 + 8 * right + left]
+        if host and inc >> j & 1 and (j == (1 if d == 2 else 0)):
+            i = 3 * (2 * L.Y[j] + L.G[j]) + 1 + (a ^ b) * (1 - 2 * (L.x ^ a))
+            L.C += Z[1587 + i]
+    if blocked:
+        f = L.f[::2]
+        for k in range(3):
+            L.price[k] += L.P[k] * Z[1587 + 3 * f + k] + (1 - L.P[k]) * Z[1593 + 3 * f + k]
+
+# Freely choose rates at individual roles. Delayed and blocked are separate flags.
+def update_rates(L, rev, host, blocked):
+    d, m, u, t, h, s, recv, tag, var, mask, inc, mode = L.DK
+    key = L.DK[:6]
+    own = order_indices(L)
+    pars = np.r_[Z[:31], Z[1599:]]
+    A, B = map(np.array, zip(*(v.fractions67(key, pars, recv, mode, y) for y in range(1 << d))))
+    for i in own:
+        j = i - 1
+        if np.max(abs(L.ng[j, 1, :])) > 1e-15:
+            L.lam[j] = -L.ng[j, 1] * (1.0 - pars[0] - A[L.y] - (pars[31] if s != 0 else 0.0))
+        else:
+            L.lam[j] *= pars[31] / 0.158
+        L.lam[i] = 0.0
+    for j in range(d):
+        if u >> j & 1:
+            w = rev[j]
+            offset = L.tra + list(L.mt).index(j) * (1 << d)
+            p = v.rate67(pars, w)
+            t0 = L.x + 2 * L.B[j] + 4 * L.E[j]
+            b = np.array([v.rate67(pars, w, 1 + k) for k in range(8)])[t0]
+        elif tag >> j & 1:
+            offset = L.tagN + [l for l in range(d) if tag >> l & 1].index(j) * (1 << d)
+            unit = inc >> j & 1
+            p = (pars[28] + unit * pars[32]) / (2 - unit)
+            b = (pars[29 + L.B[j]] + unit * pars[33 + L.B[j]]) / (2 - unit)
+        else:
+            continue
+        for i, y0 in enumerate((k for k in range(1 << d) if not k >> j & 1)):
+            k = offset + i * 2
+            coef = 0.5 / (d * math.comb(d - 1, y0.bit_count()))
+            L.lam[k] = coef * p
+            L.lam[k + 1] = coef * b
+            if host:
+                g0 = 0 if d == 2 else 1
+                yy = (1 << d) - 1 if g0 == j else y0
+                ctx = (L.y & (yy & ~(1 << g0))) + (L.x << d) + (L.b << d + 1) + (L.e << 2 * d + 1)
+                L.subsets[k + 1] = (L.Y[j], np.unique(ctx, return_inverse=True)[1])
+    exact = v.exact67(key, recv, mask, var, mode, blocked) / v.R0
+    residual = 0.5 * (1.0 - pars[0] - B[L.y])
+    if not v.is_delayed(key, recv, mask):
+        groups = conditional_layers(L)
+        hist, p = groups[-1]
+        groups[-1] = (hist, p - exact)
+        for context, wt in groups:
+            L.subsets.append((L.x, np.unique(context, return_inverse=True)[1]))
+        L.lam = np.vstack([L.lam] + [residual * p for ctx, p in groups])
+    if exact:
+        P = L.P
+        assert np.min(P) > 0 and np.max(P) < 1.0
+        L.price += exact * (P * np.log(P) + (1 - P) * np.log1p(-P)) * residual[None, ::2]
+    assert L.lam.min() > -1e-10
+    L.lam = L.lam.clip(0.0)
+
+def configure(B, name):
+    L = copy.copy(B)
+    L.price = B.price.copy()
+    L.C = B.C.copy()
+    L.lam = B.lam.copy()
+    L.subsets = list(B.subsets)
+    rev = name.split('~')[1].rstrip('|!')
+    host = '|' in name
+    blocked = '!' in name
+    add_fees(L, rev, host, blocked)
+    update_rates(L, rev, host, blocked)
+    ok = np.ones(B.n, bool)
+    if L.DK[8] == 2:
+        a, b = v.guards(L.DK[:6])[:2]
+        ok &= g.type279(B, a) == g.type279(B, b)
+    for j in L.mt:
+        h = L.Y[j] + 2 * L.B[j] + 4 * L.E[j]
+        ok &= np.isin(h, list(v.TOKENS[rev[j]]))
+    rows = bound_rows(L, {i: s for i, s in enumerate(rev) if s != '-'})
+    L.nbase = len(B.R)
+    L.R = np.vstack([B.R[:, ok]] + [a[ok] for a in rows])
+    assert (ok[::2] == ok[1::2]).all()
+    L.P = L.P[:, ok[::2]].copy()
+    L.dp = L.dp[:, ok[::2], :].copy()
+    L.price = L.price[:, ok[::2]].copy()
+    L.n = int(sum(ok))
+    L.C = L.C[ok]
+    L.lam = L.lam[:, ok]
+    L.subsets = [(a[ok], np.unique(b[ok], return_inverse=True)[1]) for a, b in L.subsets]
+    L.name = name
+    L.ok = ok
+    L.perm = np.lexsort((L.x[ok], L.e[ok], L.b[ok], L.y[ok]))
+    return L
+
+def groupkey(k):
+    h, t, o = k.split('/')
+    d, m, u, a, b, s = map(int, h.split('.'))
+    tag, xx = o.split('#')
+    mask, flags = map(int, xx.split('@'))
+    return (d, m, u, a, b, s, int(t), int(tag.split(':')[0]), int(tag.split(':')[1]) if ':' in tag else 0, mask, flags & 7, flags >> 3)
+marginal_bounds = {'P': (188, 203, 133, 190, 56, 113, 476), 'B': (126, 201, 23, 169, 0, 113, 469), 'A': (115, 150, 2, 64, 53, 113, 326), 'X': (223, 272, 196, 283, 45, 113, 668), 'T': (128, 236, 26, 227, 0, 113, 566), 'U': (184, 280, 115, 310, 0, 113, 690)}
+for ll in ['BR', 'TMD', 'UNI']:
+    for hh in ll[1:]:
+        marginal_bounds[hh] = marginal_bounds[ll[0]]
+
+def ports(d, m):
+    return 'P' if d == 1 else {2: 'BR', 6: 'XX', 8: 'AA', 14: 'OO', 228: 'TMD', 78: 'UNI'}[m]
+
+def bound_rows(L, rev):
+    rows = []
+    for j, w in [(-1, ports(L.d, L.m)[0])] + list(rev.items()):
+        if w not in marginal_bounds:
+            continue
+        z = L.lbl[j + 1]
+        y = L.val[j + 1]
+        bb = marginal_bounds[w]
+        for i, col in enumerate([z, y, z ^ y]):
+            if bb[2 * i]:
+                rows.append(0.001 * bb[2 * i] - col)
+            rows.append(col - 0.001 * bb[2 * i + 1])
+        rows.append(z + y + (z ^ y) - 0.001 * bb[6])
+        if j >= 0 and L.u >> j & 1:
+            b = L.B[j]
+            e = L.E[j]
+            if w in ('U', 'T'):
+                rows.extend([0.115 - (e ^ (w == 'U')), (e ^ (w == 'U')) - 0.283])
+            if w in ('M', 'N', 'B'):
+                rows.extend([0.115 - (1 - (1 - b) * e), 1 - (1 - b) * e - 0.283])
+            if w in ('I', 'D'):
+                rows.extend([b * e - 0.283, 0.115 - ((b ^ e) + b * e)])
+    return rows
+
+# Weighted prefixes in the conditional order. See Supplement 67, section 3.
+def conditional_layers(L, kind=0):
+    d, m, u, t, h, split, recv, tag, variant, mask, inc, mode = L.DK
+    Q = []
+    ext = []
+    for j in sorted(L.mt, key=lambda j: (d == 3 and j != 1, j)):
+        b, e = (L.B[j], L.E[j])
+        if t >> j & 1:
+            Q.append(b)
+            ext.append(e)
+        else:
+            Q.append((b ^ e) * (1 + 2 * b))
+    wt = 1.0
+    C = L.y
+    out = []
+    if variant and len(Q) > 1:
+        a, b = Q[:2]
+        if variant == 1:
+            out.extend([(C, 1 / 3.0), (C * 4 + a, 1 / 6.0), (C * 4 + b, 1 / 6.0)])
+            wt = 1 / 3.0
+        else:
+            out.append((C, 0.5))
+            wt = 0.5
+        Q = Q[2:]
+        C = C * 16 + a * 4 + b
+    elif len(Q) == 1 and ext:
+        a, b = (Q[0], ext[0])
+        out.extend([(C, 1 / 3.0), (C * 4 + a, 1 / 6.0), (C * 4 + b, 1 / 6.0)])
+        wt = 1 / 3.0
+        Q = []
+        ext = []
+        C = C * 16 + a * 4 + b
+    for a in Q + ext:
+        t = wt / (1.0 + wt)
+        out.append((C, wt - t))
+        C = C * 4 + a
+        wt = t
+    out.append((C, wt))
+    return out
+
+# Encode positive binary32 weights as unsigned integers for exact decoding.
+def project(L, order, lam, p):
+    statew = np.clip(p / max(p), 1e-36, 1.0).astype(np.float32)
+    w = statew.astype(float)
+    Y = np.round(lam.clip(0), 11)
+    H = np.zeros_like(w)
+    for (a, b), rate in zip(L.subsets, L.lam):
+        ids = int(np.max(b)) + 1
+        mass = np.bincount(2 * b + a, weights=w * rate, minlength=2 * ids).reshape(-1, 2).clip(1e-80)
+        prob = np.clip(mass[:, 1] / mass.sum(1), 1e-18, 1.0)
+        prob0 = np.clip(mass[:, 0] / mass.sum(1), 1e-18, 1.0)
+        H -= rate * np.log(np.where(a, prob[b], prob0[b]))
+    U = L.C + H - Y @ L.R[order]
+    values = U[::2] * L.P + U[1::2] * (1 - L.P) - L.dp @ L.u0 - L.price
+    dual = [[int(i), round(float(a) * 100000000000.0)] for i, a in zip(order, Y) if a > 0.0]
+    return (values, [statew.view(np.uint32)[L.perm].tolist(), dual])
+TARGET = 0.0006207
+
+def solve_case(L, ids, steps=5, tol=7.5e-07, cap=48, goal=TARGET, imax=70, reg=3e-15):
+    keep = set(ids)
+    best = 1000.0
+    wit = None
+    carry = []
+    for step in range(steps):
+        order = sorted(keep)
+        R = L.R[order]
+        _, it, w = g.fast162(L, R, tol=tol, imax=imax, lim=L.lim, reg=reg)
+        if w is None:
+            break
+        mass, b, sl, dual, pval, p = w
+        if not np.isfinite(dual).all() or np.max(dual, initial=0.0) > 100000.0:
+            break
+        vals, wr = project(L, order, dual, p)
+        top = float(vals.max())
+        if top < best:
+            best = top
+            wit = wr
+            carry = [i for i, d in wr[1] if i < L.nbase and d > 50]
+        if best < goal:
+            break
+        err = L.R @ p
+        ix = np.argsort(-err)[:cap]
+        gain = set(map(int, ix[err[ix] > tol * 0.3])) - keep
+        if not gain:
+            break
+        keep |= gain
+    return (best, wit, carry)
+
+def work(item):
+    key, names = item
+    B = base(key)
+    ans = []
+    seed = g.sel[key]
+    for name in names:
+        L = configure(B, name)
+        top, wit, _ = solve_case(L, seed)
+        if top >= TARGET:
+            for init, steps, tol, cap in [([], 7, 5e-07, 30), (seed, 8, 3e-07, 25), (range(L.nbase, len(L.R)), 8, 3e-07, 54)]:
+                q0, w0, _ = solve_case(L, init, steps, tol, cap)
+                if q0 < top:
+                    top = q0
+                    wit = w0
+                if top < TARGET:
+                    break
+        if name in WARM:
+            t, w, _ = solve_case(L, WARM[name], steps=7, tol=1.2e-06, cap=48, goal=0.00062067)
+            if t < top:
+                top = t
+                wit = w
+        if top >= TARGET:
+            t, w = separate(L)
+            if t < top:
+                top = t
+                wit = w
+        ans.append((name, top, wit))
+    return ans
+
+def items(jobs):
+    block = defaultdict(list)
+    for j in jobs:
+        block[j[1].split('~')[0]].append(j[1])
+
+    def score(row):
+        key, names = row
+        d, m, u, t, h, s, recv, *_ = groupkey(key)
+        return -(len(names) + 1) * (1 << 2 * (d + u.bit_count() + recv))
+    return sorted(block.items(), key=score)
+
+def collect(jobs, n=6, log=500):
+    todo = items(jobs)
+    sol = {}
+    hits = {}
+    t0 = time.time()
+    z = 0
+    import multiprocessing as mp
+    with mp.Pool(n, initializer=setup) as pool:
+        for out in pool.imap_unordered(work, todo, chunksize=1):
+            for k, t, w in out:
+                sol[k] = w
+                hits[k] = t
+            if log and len(sol) // log > z:
+                z = len(sol) // log
+                print('secs', round(time.time() - t0), 'cases', len(sol), 'exceptions', sum((x >= TARGET for x in hits.values())), 'peak', max(hits.values()), flush=True, file=sys.stderr)
+    print('elapsed', round(time.time() - t0, 3), 'count', len(sol), 'exceptions', sum((x >= TARGET for x in hits.values())), 'peak', max(hits.values()), flush=True, file=sys.stderr)
+    return (sol, hits)
+
+# An impossible local law may admit a much simpler linear certificate.
+def separate(L):
+    from scipy.optimize import linprog
+    res = linprog(np.ones(len(L.R)), A_ub=-L.R.T, b_ub=-np.full(L.n, 2.0), method='highs')
+    if not res.success:
+        return (1000.0, None)
+    non = np.flatnonzero(res.x > 1e-11)
+    vals, w = project(L, non, res.x[non], np.ones(L.n))
+    return (float(vals.max()), w)
+WARM = {"3.78.7.0.2.2/1/0#0@0~DBR":[107,117,118,389,399,572,614,621,659,662,671,687,753,847,855,857,866,868,870,876,878,881,913,921,955,958,963,966,971,974,975,995,997,998,1003,1005,1006,1009,1047,1048,1123,1161,1183,1203,1249,1251,1289,1306,1561,1563,1593,1595,1627,1635,1649,1681,1719,1767,1803,1811,1821,1829,1843,1875,1897,1905,1913,1915,1916,1929,1948,1961,1969,1985,1993,1994,1995,1999,2052,2064,2066,2068,2069,2074,2092,2093,2096,2098,2100,2101,2104,2105,2110,2116,2117,2132,2144,2146,2148,2152,2153,2158,2160,2188,2189,2192,2202,2208,2226,2228,2233,2264,2276,2312,2324,2331,2334,2336,2340,2342,2346,2348,2350,2351,2361,2363,2366,2374,2382,2384,2388,2398,2399,2409,2412,2414,2422,2424,2425,2430,2432,2434,2435,2437,2456,2458,2459,2462,2468,3105,3106,3107,3108,3109,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3124,3125,3126,3127,3128,3129,3130,3131,3132,3133,3134,3135,3136,3137,3138,3139,3140,3149,3159,3161,3188,3207,3208,3212,3306,3323,3356,3357,3385,3389,3409,3417,3431,3455,3461,3465,3471,3475,3483,3487,3489,3491,3495,3497,3595,3612,3630,3664,3665,3777,3779,3783,3785,3787,3789,3795,3799,3807,3811,3813,3815,3819,3821,3838,3855,3873,3907,3908,4013,4015],
+        "3.78.7.0.2.2/1/0#0@0~DMR":[107,117,118,389,399,572,614,659,662,671,687,753,847,855,857,868,870,876,878,881,913,921,963,966,971,974,975,995,997,998,1003,1005,1006,1009,1047,1048,1123,1161,1183,1203,1249,1251,1289,1306,1561,1563,1593,1595,1627,1635,1649,1681,1719,1767,1803,1811,1821,1829,1843,1875,1897,1905,1913,1915,1916,1929,1948,1961,1969,1985,1993,1994,1995,1999,2052,2064,2066,2068,2069,2074,2092,2093,2098,2100,2101,2104,2105,2110,2116,2117,2132,2144,2146,2148,2153,2158,2160,2177,2180,2188,2189,2192,2202,2208,2226,2228,2233,2264,2276,2312,2324,2334,2336,2340,2342,2346,2348,2350,2351,2363,2374,2382,2384,2388,2398,2414,2422,2424,2425,2430,2432,2434,2435,2456,2458,2459,2462,2468,3105,3106,3107,3108,3109,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3124,3125,3126,3127,3128,3129,3130,3131,3132,3133,3134,3135,3136,3137,3138,3139,3140,3149,3159,3161,3188,3207,3208,3212,3249,3306,3323,3356,3357,3380,3385,3389,3409,3417,3431,3455,3461,3465,3471,3475,3483,3487,3489,3491,3495,3497,3595,3612,3630,3664,3665,3777,3779,3783,3785,3787,3789,3795,3799,3807,3811,3813,3815,3819,3821,3838,3855,3873,3874,3907,3908,4013,4015]}
+HERE = Path(__file__).resolve().parent
+
+def setup():
+    global g, Z, config
+    src = (HERE.parent / 's51' / 'joint_generate.py').read_text(encoding='utf-8')
+    assert hashlib.sha256(src.encode()).hexdigest() == '6dae06fd8db65a43861560a421a9de0d3ee096fdeb2165eeabe287a4fcce5b03'
+    g = attach51(src)
+    config = json.loads((HERE / 'master.json').read_bytes())
+    assert config['layout'] == sorted(g.K)
+    Z = np.array([float(Q(i, v.S)) for i in config['master']])
+
+def write_witness(output, proof):
+    raw = json.dumps(proof, sort_keys=True, separators=(',', ':')).encode()
+    print('canonical bytes and SHA-256', len(raw), hashlib.sha256(raw).hexdigest(), file=sys.stderr)
+    with open(output, 'xb') as file:
+        file.write(raw)
+if __name__ == '__main__':
+    setup()
+    output = sys.argv[1]
+    if Path(output).exists():
+        raise FileExistsError(output)
+    workers = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    tasks = list(v.jobs(set(config['groups']), set(config['layout'])))
+    sols, hits = collect(tasks, n=workers)
+    if max(hits.values()) >= TARGET:
+        raise ArithmeticError(sorted(hits.items(), key=lambda item: -item[1])[:5])
+    write_witness(output, dict(config, cases=sols))
