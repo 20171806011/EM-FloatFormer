@@ -14,7 +14,7 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 \frac{1}{4S_*}=0.1217851762796899\ldots .
 ```
 
-一读最优值约为 0.0667869787696100。原模型中第二读使最坏遗憾降低约 **0.01325261719 个百分点**。这里比较允许分别优化档案的两种预算。有限 n 的逐项精确最优值、余项常数与带噪读取仍未确定。
+一读最优值约为 0.0667869787696100。原模型中第二读使最坏遗憾降低约 **0.01325261719 个百分点**。这里比较允许分别优化档案的两种预算。有限 n 的逐项精确最优值、余项是否收敛与带噪读取仍未确定。
 
 | 要查的内容 | 仓库入口 |
 |---|---|
@@ -23,11 +23,18 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 | 全局证明和数值见证 | [主定理](supplements/79.md) · [图结构](supplements/proof79/structure.md) · [熵估计](supplements/proof79/entropy.md) · [合并与尾项](supplements/proof79/bounds.md) · [八份见证及复算程序](repro/s79/) · [核验输出](repro/s79/run.txt) |
 | 定量稳定性 | [最少固定位数与真实赋值](supplements/80.md) · [核验](repro/s80/stability.py) |
 | 同一档案上换址值多少 | [最坏损失](supplements/81.md) · [全部位置真换址的构造](supplements/82.md) |
+| 有限长度与换址收益 | [逐个 n 的下界](supplements/83.md) · [余项常数](supplements/84.md) · [高精度最优时的收益限制](supplements/85.md) |
 | 一侧整库放宽的严格反例 | [构造、读法和约束](repro/inequality/one_way.md) · [区间证书](repro/inequality/oneway.py) |
 | 有限穷举 | [七位审计](search/seven.md) · [256 个分片](repro/search/seven-full.log) · [枚举内核](repro/search/seven.cpp) |
 | 复算入口 | [环境与命令](REPRODUCE.md) · [静态校验](verify_archive.py) · [文件摘要](SHA256SUMS) · [历史存档导览](repro/README.md) |
 
 ## 近期进展
+
+- **[增补 85](supplements/85.md)　换址收益与 1/n 尺度最优性的冲突。** 距最优值只有 o(1/n) 时，指定一个方向全真换址、双向全真换址、强连通这三类的渐近换址收益分别至多为 4.942733、3.932820、3.428650 个百分点。第 82 篇的两个构造都能达到最优首项，且必有正的 1/n 尺度损失。
+
+- **[增补 84](supplements/84.md)　有限块长余项的两个常数。** 将 n(Rₙ−γ∗)−ln n/(4S∗) 的下极限与上极限夹在 −0.042217833592 与 0.060759895965 之间。允许未知的格距，未假定两个对数之比无理。
+
+- **[增补 83](supplements/83.md)　每一个有限 n 的显式代价。** 把第 79 篇对每个 n 的严格性量化为至少 0.00250231194/n，再用均匀字集相对乘积律的散度得到保留最优对数首项的全长度下界。
 
 - **[增补 82](supplements/82.md)　全部位置真换址、双侧线性复用及强连通构造。** 两种合法构造达到第 81 篇的两条界。每个目标都需要换址才能实现原预测。两侧都有被线性多名用户复用的地址和线性多条单向边。第二种图还强连通。
 
@@ -99,7 +106,7 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 
 ## 档案覆盖范围
 
-- **正文**　[主稿](MANUSCRIPT.md)与下方 82 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
+- **正文**　[主稿](MANUSCRIPT.md)与下方 85 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
 - **原始材料**　[恢复包清单](records/recovery.tsv)列有原包 207 项和 3 份配套材料。原包 206 项及 3 份配套材料保留原字节，任务书保留技术内容。历史搜索、数表、日志及恢复包独有的研究脚本在 [repro](repro/README.md)。早期失败结果按原有证据等级保留。
 - **见证与复算**　[复算指南](REPRODUCE.md)第 12、15、17、22、24 节分别说明第 67、70、72、77、79 篇分片的复算。第 6 节直接还原 44、45、48、51 和 52 的五份大见证，原始 SHA-256 与原记录一致，五份均已通过相应的数值核验。另有 [12 套分片还原记录](records/unpack.txt)、[数值核验器输出](records/witnesses.txt)、[原程序与近期增补的复跑](records/replay.txt)、[工作稿复算](records/working.txt)。
 - **未随档提供的内容**　增补 1 的 `chain.json` 未随原包保存，保留[生成、校验和原摘要](supplements/01.md)。未有完整留存的探索性试算不列作可验证证书。原始交接说明、私人信息、历史压缩包外壳和运行缓存不在研究目录内。
@@ -108,7 +115,7 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 
 [环形分块](search/panel.md) · [跨段共享控制位](search/hub.md) · [每侧三至五个共享位置](search/hubs3.md) · [分支结构和强连通图](search/scc-branch.md) · [首轮搜索索引](repro/search/INDEX.md) · [完整七位枚举](search/seven.md)
 
-## 82 篇增补及其程序
+## 85 篇增补及其程序
 
 | 编号 | 研究稿 | 程序与数据 |
 |---:|---|---|
@@ -194,3 +201,6 @@ R_n=\gamma_*+\frac{\ln n}{4S_* n}+O(1/n),\qquad
 | 80 | [任意图的定量稳定性与实际赋值](supplements/80.md) | [stability.py](repro/s80/stability.py) · [记录](repro/s80/run.txt) |
 | 81 | [同一档案上预选两地址的最坏损失](supplements/81.md) | [verify.py](repro/s81/verify.py) · [记录](repro/s81/run.txt) |
 | 82 | [全部位置真换址、双侧线性复用及强连通构造](supplements/82.md) | [check.py](repro/s82/check.py) · [记录](repro/s82/run.txt) |
+| 83 | [每一个有限 n 的显式代价](supplements/83.md) | [finite.py](repro/s83/finite.py) · [记录](repro/s83/run.txt) |
+| 84 | [有限块长余项的两个常数](supplements/84.md) | [precision.py](repro/s84/precision.py) · [记录](repro/s84/run.txt) |
+| 85 | [换址收益与 1/n 尺度最优性的冲突](supplements/85.md) | [selectors.py](repro/s85/selectors.py) · [记录](repro/s85/run.txt) |
