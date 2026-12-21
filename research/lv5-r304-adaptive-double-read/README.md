@@ -13,7 +13,7 @@
 |---|---|
 | 精确定义与原始草案 | [提案技术部分](repro/original/EMF_R304_Codex.md) · [配套检查器](repro/original/r304_check.py) |
 | 下界、构造及反例判据 | [独立研究主稿](MANUSCRIPT.md)第 1 至 6 节 · [固定读取次数的严格差距](repro/audit/FIXED_K.md) |
-| 当前最强一般下界 | [证明及检查量](supplements/51.md) · [生成器](repro/s51/joint_generate.py) · [整数检查](repro/s51/joint_verify.py) |
+| 当前最强一般下界 | [证明及检查量](supplements/51.md) · [压缩见证](repro/s51/joint.json.xz) · [生成器](repro/s51/joint_generate.py) · [整数检查](repro/s51/joint_verify.py) |
 | 一侧整库放宽的严格反例 | [构造、读法和约束](repro/inequality/one_way.md) · [区间证书](repro/inequality/oneway.py) |
 | 有限穷举 | [七位审计](search/seven.md) · [256 个分片](repro/search/seven-full.log) · [枚举内核](repro/search/seven.cpp) |
 | 复算入口 | [环境与命令](REPRODUCE.md) · [静态校验](verify_archive.py) · [文件摘要](SHA256SUMS) · [历史存档导览](repro/README.md) |
@@ -41,6 +41,13 @@
 | [51](supplements/51.md) | **0.066100** | 52 至 61 | 新的条件界，未取代 51 的通用数值 |
 
 复查增补 51 的理论推导可依次阅读 [30](supplements/30.md)、[44](supplements/44.md)、[45](supplements/45.md)、[48](supplements/48.md)、[49](supplements/49.md)、[51](supplements/51.md)。数值复算只需第 51 篇的程序。增补 56 的附带端点比较已按[增补 57 第 7 节](supplements/57.md)修正。保留历史索引至 [47](history/through-47.md) 和 [55](history/through-55.md)，以及 [0.066000 恢复点](history/checkpoint-066000.md)。恢复点中的局部试算不承担新下界的证明。
+
+## 档案覆盖范围
+
+- **正文**　[主稿](MANUSCRIPT.md)与下方 61 篇增补保留推导、假设、反例判据与局限。原文中的长源码、分片已拆到对应目录，入口均指向本分支。另收[未编号工作稿](working/README.md)，含环形分段、小分量、共用负输入及第二扇门四项记录和八个程序。这些材料没有改变一般下界。
+- **原始材料**　[恢复包清单](records/recovery.tsv)列有原包 207 项和 3 份配套材料。原包 206 项及 3 份配套材料保留原字节，任务书保留技术内容。历史搜索、数表、日志及恢复包独有的研究脚本在 [repro](repro/README.md)。早期失败结果按原有证据等级保留。
+- **见证与复算**　[复算指南](REPRODUCE.md)第 6 节直接还原 44、45、48、51 和 52 的五份大见证，原始 SHA-256 与原记录一致。另有 [12 套分片还原记录](records/unpack.txt)、[数值核验器输出](records/witnesses.txt)、[原程序与近期增补的复跑](records/replay.txt)、[工作稿复算](records/working.txt)。
+- **未随档提供的内容**　增补 1 的 `chain.json` 未随原包保存，保留[生成、校验和原摘要](supplements/01.md)。未有完整留存的探索性试算不列作可验证证书。原始交接说明、私人信息、历史压缩包外壳和运行缓存不在研究目录内。
 
 ## 合法反例搜索与完整记录
 

@@ -10,7 +10,7 @@
 python3 -B verify_archive.py
 ```
 
-这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、61 个编号入口、相对路径、Python 语法和压缩见证的还原摘要。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
+这会核验 [SHA256SUMS](SHA256SUMS) 所列文件、61 个编号入口、相对路径、Python 语法、五份压缩见证的还原摘要和恢复包中逐字保留的文件。完整性检查不替代数学核验。各篇原来的长源码块已经提取成单独的程序文件，按对应文章顶部的复算目录运行。文内若仍写“保存为”，该步骤在此分支已经完成。原恢复包中间文件带有历史数值。
 
 ## 2　原证书及独立实现
 
@@ -27,7 +27,9 @@ python3 -B verify_archive.py
 
 ## 3　一般下界 0.066100
 
-[增补 51](supplements/51.md)阐明如何从局部检查推到任意长度。严格核验只需 Python 标准库。生成见证用到原计算平台的数值库。建议用独立 Linux 环境，Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0。早期 [增补 1](supplements/01.md) 等求解过程还需 Clarabel 0.11.1。部分生成器依赖特定版本的 SciPy 内部接口。不同平台的求解轨迹可能变化。
+[增补 51](supplements/51.md)阐明如何从局部检查推到任意长度。严格核验只需 Python 标准库。仓库已附[压缩见证](repro/s51/joint.json.xz)，可直接按第 6 节还原后核验。生成见证用到原计算平台的数值库。建议用独立 Linux 环境，Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0。早期 [增补 1](supplements/01.md) 等求解过程还需 Clarabel 0.11.1。部分生成器依赖特定版本的 SciPy 内部接口。不同平台的求解轨迹可能变化。
+
+若从头生成见证，在尚未还原同名文件的工作副本中执行以下命令。
 
 ```bash
 python3 -m pip install numpy==2.3.5 scipy==1.17.0 clarabel==0.11.1
@@ -79,3 +81,57 @@ python3 -B repro/s61/three_outputs.py
 这些脚本连同单侧放宽反例、原版默认模式的交付复跑输出见 [replay.txt](records/replay.txt)。其中增补 56 已采用 57 第 7 节给出的端点勘误。增补 61 检查 181,758 个分量代表及 365 个附加标记项，适用范围见原文。交付检查没有重新启动长周期反例搜索，也没有重跑七位全量枚举。
 
 在 [examples](repro/examples) 中，`*_check.py` 对已保存对象核验，`*_search.py` 用于重做搜索。两种模式所需时间和证明含义不同。原始搜索资料还包括 [search](repro/search) 中的 C++ 内核、各批日志、整数表和样本。仅用检查模式即可核对现有存档。
+
+## 6　从仓库直接还原五份大见证
+
+[见证的原文摘要](records/witnesses.sha256) · [核验器实跑记录](records/witnesses.txt) · [还原其他分片的记录](records/unpack.txt)
+
+以下五份见证由各篇的原有生成器复算。解压后合计 62,656,140 字节，压缩文件共 22,887,836 字节。每份的原始长度和 SHA-256 均与文章所记一致。直接验证这些存档无需数值求解器。
+
+| 增补 | XZ 文件 | 解压后字节数 | 数学核验器 |
+|---|---|---:|---|
+| [44](supplements/44.md) | [link.json.xz](repro/s44/link.json.xz) | 9,493,372 | [link_verify.py](repro/s44/link_verify.py) |
+| [45](supplements/45.md) | [ready.json.xz](repro/s45/ready.json.xz) | 9,512,918 | [ready_verify.py](repro/s45/ready_verify.py) |
+| [48](supplements/48.md)、[49](supplements/49.md) | [distinct.json.xz](repro/s48-49/distinct.json.xz) | 17,785,002 | [distinct_integer.py](repro/s48-49/distinct_integer.py) |
+| [51](supplements/51.md) | [joint.json.xz](repro/s51/joint.json.xz) | 18,322,047 | [joint_verify.py](repro/s51/joint_verify.py) |
+| [52](supplements/52.md) 至 [55](supplements/55.md) | [bivariate.json.xz](repro/s52-55/bivariate.json.xz) | 7,542,801 | [bivariate_verify.py](repro/s52-55/bivariate_verify.py) |
+
+以下命令用标准库还原见证并检查原始摘要。若目标已存在，只核对摘要，不覆盖。若只核验最强下界，在还原后执行第三节的 `joint_verify.py` 命令即可。
+
+```bash
+python3 -B verify_archive.py
+python3 -B - <<'PY'
+from pathlib import Path
+from hashlib import sha256
+import lzma
+for line in Path("records/witnesses.sha256").read_text(encoding="utf-8").splitlines():
+    digest, name = line.split("  ", 1)
+    path = Path(name)
+    raw = lzma.decompress(Path(name + ".xz").read_bytes())
+    if sha256(raw).hexdigest() != digest:
+        raise SystemExit("Bad archive " + name)
+    if path.exists():
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise SystemExit("Different local file " + name)
+    else:
+        with path.open("xb") as out:
+            out.write(raw)
+    print(len(raw), digest, name)
+PY
+```
+
+```bash
+(cd repro/s51 && python3 -B joint_verify.py joint.json 3)
+(cd repro/s44 && python3 -B link_verify.py link.json 2)
+(cd repro/s45 && python3 -B ready_verify.py ready.json 2)
+(cd repro/s48-49 && python3 -B distinct_integer.py distinct.json 4)
+(cd repro/s52-55 && python3 -B bivariate_verify.py bivariate.json)
+```
+
+核验器最后的可选整数为工作进程数。需要时可改为 1。增补 44 和 45 使用有理数逐项检查，耗时较长。增补 48 与 49 存有两种检查器，这里选用整数版。最后一条只核对共用数表和第 52 篇的界，后续复用该表的三条命令见第 4 节，另附[增补 53 至 55 的实跑记录](records/reuse.txt)。
+
+增补 1 的历史数表 `chain.json` 未随原恢复包保存。仓库含[原有生成器](repro/audit/generate_chain.py)、[检查器](repro/audit/check_chain.py)、[依赖及当时的长度和摘要](supplements/01.md)。这一项需按文中命令另行生成。交付时未取得原始字节副本，也未重跑该求解过程。原有较早下界可按各自入口复查。
+
+## 7　未编号工作稿
+
+[分段、控制位和共享输入的工作稿](working/README.md)附八个独立程序和[复算记录](records/working.txt)。各项条件性结论需要分别核对其支撑、输入身份和真实查询树限制。工作稿没有取代增补 51 的通用界。

@@ -1,0 +1,74 @@
+R304 | Numerical witness replay
+Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0 for generation.
+The original Python checkers use the standard library with assertions enabled.
+Each uncompressed file matched the article byte count and SHA-256.
+The commands below use repository paths from the R304 directory. In the read-only replay,
+open() for the data file was backed by the same decompressed bytes in memory.
+The optional worker count in each reproduction command can be changed independently.
+RETURN OK marks successful completion after the displayed checker output.
+
+[supplement 44] repro/s44/link.json.xz
+raw bytes 9493372
+raw sha256 60123eb1358c306765c1ded51309d3e02e4812d2d0521b1c4a7a903998826a92
+xz  bytes 3668528
+xz  sha256 dcb718d41b280acc70141087d645d6517aba64aaf9ab0e7bb9809bb003f3340c
+Length and SHA-256 matched. See the original verifier results in supplements/44.md.
+
+[supplement 45] repro/s45/ready.json.xz
+raw bytes 9512918
+raw sha256 d8a901ccf8af33bfc920fd833cd99ac323e0a7f42b53625427b04d28100beda9
+xz  bytes 3681276
+xz  sha256 e4cfa1a65b19b29d3171f9249633ea16504c8029900313e5f68483e4c775a24b
+Length and SHA-256 matched. See the original verifier results in supplements/45.md.
+
+[supplement 48] repro/s48-49/distinct.json.xz
+raw bytes 17785002
+raw sha256 f92c93b712efca8acd11e7003f54a697f6bb4bd03086eb4721f1c4019cc52f2a
+xz  bytes 7000352
+xz  sha256 92d43d73a2e96603d5537eac6ecd3819aff538214d8aa17cb72ca6a78f90592d
+$ python3 -B repro/s48-49/distinct_integer.py repro/s48-49/distinct.json 4
+17785002 f92c93b712efca8acd11e7003f54a697f6bb4bd03086eb4721f1c4019cc52f2a
+goal 33/500 cost slack > 2.0137503426045856e-09
+nonzero at origin, max ratio 0.9859561022068158
+projection 150 -3.00000059729829e-06
+ordered tag pairs 11 minimum paired slack 5.182967411696369e-09
+cases, states, probabilities, multipliers 3678 1560416 8270608 172206
+maximum 3.78.1.0.0.2/1/0#0@8 -7.660646257723001e-06 exact fraction -8579923808649762170425051/1120000000000000000000000000000
+RETURN OK
+
+[supplement 51] repro/s51/joint.json.xz
+raw bytes 18322047
+raw sha256 daf9ac25e210070166c99642c6533c968afc36bdf0be8fca626c7ec33719ada9
+xz  bytes 7176068
+xz  sha256 1c5edb7bf0a6bac0fa3fa18c9634c6da5fecd15b81aa9d068dbb351e57bf2b5e
+$ python3 -B repro/s51/joint_verify.py repro/s51/joint.json 3
+18322047 daf9ac25e210070166c99642c6533c968afc36bdf0be8fca626c7ec33719ada9
+goal 661/10000 cost slack > 1.8983071829245857e-09
+nonzero at origin, max ratio 0.9863362481068368
+projection 150 -2.1999918379508875e-05
+ordered tag pairs 11 minimum paired slack 4.596307242359129e-09
+cases, states, probabilities, multipliers 3678 1560416 8270608 219590
+maximum 2.2.1.0.1.0/1/0#0@8 -4.041987687604989e-06 exact fraction -20371617945529147430835521/5040000000000000000000000000000
+RETURN OK
+
+[supplement 52] repro/s52-55/bivariate.json.xz
+raw bytes 7542801
+raw sha256 34ab2bd0476b9afadaec94e9a180fba9dd108eb3f7f8c5ed3a612ba0242e68d4
+xz  bytes 1361612
+xz  sha256 8729a3408ac0ef83bb7825eddc33f7acdd04a85839a220e00b546756c3f9e746
+$ python3 -B repro/s52-55/bivariate_verify.py repro/s52-55/bivariate.json
+bytes, sha256 7542801 34ab2bd0476b9afadaec94e9a180fba9dd108eb3f7f8c5ed3a612ba0242e68d4
+OR OR with XOR=1, common inputs 0 1 2 0.6150130832506 0.5077441688134 0.3980822119595
+tables, terms, columns, maximum added identity/1e13 1474 146211 275344 33275864
+gate neg upper_e6 exact_worst/1e13 argmax exceptions
+2 0 1021070 10210616286109 ((2, 2), (2, 14), (2, 14), (2, 2)) 117
+2 1 795820 7958139367826 ((2, 14), (2, 2), (2, 2), (2, 14)) 0
+4 0 1021070 10210616286109 ((2, 14), (2, 2), (2, 2), (2, 14)) 117
+4 1 795820 7958139367826 ((2, 2), (2, 14), (2, 14), (2, 2)) 0
+8 0 1019550 10195495632683 ((2, 2), (2, 2), (2, 14), (2, 14)) 110
+8 1 716440 7164332903859 ((2, 14), (2, 14), (2, 2), (2, 2)) 0
+6 0 996530 9965292659582 ((2, 2), (2, 2), (2, 14), (2, 14)) 0
+6 1 900410 9004004023708 ((3, 78), (2, 14), (3, 78), (2, 2)) 0
+14 0 992850 9928478620346 ((2, 2), (2, 2), (2, 14), (2, 14)) 0
+14 1 926010 9260020852382 ((2, 14), (2, 14), (2, 2), (2, 2)) 0
+RETURN OK
