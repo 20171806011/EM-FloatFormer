@@ -645,6 +645,7 @@ private def resAssignEquiv {n : ℕ} (S : CodingScheme n) (u : S.U) (m : S.M) :
 lemma CodingScheme.piLaw_nonneg {n : ℕ} (S : CodingScheme n) (u : S.U) (m : S.M)
     (z : (S.resGraph u m).Assign) : 0 ≤ S.piLaw u m z := by
   unfold CodingScheme.piLaw
+  dsimp only
   split_ifs <;> try exact le_rfl
   exact div_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) (2 * n)) (S.pM_nonneg u m)
 
@@ -1055,7 +1056,7 @@ private lemma coding_logW_sum (enc : CrossingEnclosure) {n : ℕ} (hn : 0 < n) (
     congr 1
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun xy _ => ?_
-    field_simp [h2n_ne] <;> ring
+    field_simp [h2n_ne]
   have hD2_eq :
       (∑ u : S.U, S.pU u * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
         ((∑ i : Fin n, if xy.1 i ≠ evalTree (S.dec2X u (S.encMap u xy.1 xy.2) i) xy.2 then (1 : ℝ) else 0) +
@@ -1068,7 +1069,7 @@ private lemma coding_logW_sum (enc : CrossingEnclosure) {n : ℕ} (hn : 0 < n) (
     congr 1
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun xy _ => ?_
-    field_simp [h2n_ne] <;> ring
+    field_simp [h2n_ne]
   have h_pull : ∀ u : S.U,
       S.pU u * (2 * (n : ℝ) * Real.log enc.c +
         a_star * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
