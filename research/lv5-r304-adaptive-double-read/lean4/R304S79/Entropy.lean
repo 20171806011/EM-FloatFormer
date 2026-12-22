@@ -352,8 +352,7 @@ private lemma perm_fiber_prob {α : Type*} [Fintype α] [DecidableEq α] (x₀ y
     have : Nonempty α := ⟨x₀⟩
     exact_mod_cast Fintype.card_pos (α := α)
   have hfib_pos : (0 : ℝ) < #{σ : Equiv.Perm α | σ x₀ = y₀} := by
-    have hmem : Equiv.swap x₀ y₀ ∈ {σ : Equiv.Perm α | σ x₀ = y₀} := by simp
-    exact_mod_cast Finset.card_pos.mpr ⟨Equiv.swap x₀ y₀, hmem⟩
+    exact_mod_cast Finset.card_pos.mpr ⟨Equiv.swap x₀ y₀, by simp⟩
   push_cast
   field_simp [hcard_pos.ne', hfib_pos.ne']
 
@@ -474,7 +473,10 @@ theorem y_root_union_bound {α β : Type*} [DecidableEq α] [DecidableEq β]
       let fJ := (Finset.univ : Finset (Equiv.Perm (Fin (j + 1))))
       have hevA_eq : evA = fA ×ˢ (fI ×ˢ fJ) := by
         ext ⟨σ, τ, ρ⟩
-        simp only [evA, fA, fI, fJ, Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and]
+        dsimp only [evA, fA, fI, fJ, Ω]
+        rw [Finset.mem_filter, Finset.mem_product, Finset.mem_product,
+          Finset.mem_filter, Finset.mem_filter]
+        simp only [Finset.mem_univ, true_and]
         rw [← Equiv.eq_symm_apply]
       rw [hevA_eq, Finset.card_product, Finset.card_product, Finset.card_univ, mul_assoc]
     rw [hfilt, Fintype.card_prod, Fintype.card_prod]
@@ -509,7 +511,10 @@ theorem y_root_union_bound {α β : Type*} [DecidableEq α] [DecidableEq β]
       let fJ := Finset.univ.filter (fun τ : Equiv.Perm (Fin (j + 1)) => τ 0 = Fin.last j)
       have hevD_eq : evD = fD ×ˢ (fI ×ˢ fJ) := by
         ext ⟨σ, τ, ρ⟩
-        simp only [evD, fD, fI, fJ, Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and]
+        dsimp only [evD, fD, fI, fJ, Ω]
+        rw [Finset.mem_filter, Finset.mem_product, Finset.mem_product,
+          Finset.mem_filter, Finset.mem_filter]
+        simp only [Finset.mem_univ, true_and]
         rw [← Equiv.eq_symm_apply]
       rw [hevD_eq, Finset.card_product, Finset.card_product, Finset.card_univ, mul_assoc]
     rw [hfilt, Fintype.card_prod, Fintype.card_prod]
@@ -587,9 +592,9 @@ theorem x_root_extra_hint_prob :
         exact Fin.ext (by omega)
       ext i
       rcases i with ⟨_ | _ | _ | k, hi⟩
-      · exact h0
-      · exact h1
-      · exact h2
+      · exact congrArg Fin.val h0
+      · exact congrArg Fin.val h1
+      · exact congrArg Fin.val h2
       · omega
     · intro h
       subst h

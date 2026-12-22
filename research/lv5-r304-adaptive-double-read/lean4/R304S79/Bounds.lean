@@ -439,11 +439,9 @@ lemma p_of_int_neg_tail {r R_H : ℝ} (hr0 : 0 < r) (hrRH : r ≤ R_H) (hRH : R_
     have hinv_a : r ^ a = (r ^ (-a))⁻¹ := by
       have := zpow_neg r (-a)
       simp at this ⊢
-      exact this.symm
     have hinv_RH : R_H ^ (-2 : ℤ) = (R_H ^ 2)⁻¹ := by
       have := zpow_neg R_H (2 : ℕ)
       simp at this ⊢
-      exact this
     rw [hinv_a, hinv_RH]
     have hpos : 0 < r ^ (-a) := zpow_pos hr0 (-a)
     rw [inv_le_inv₀ (by positivity) hpos]
@@ -642,10 +640,10 @@ theorem tail_pos_step (V0 V1 a0 b0 a1 b1 τ r C_pos U : ℝ) (C : ℤ → ℝ) (
     have hposMj : max ((M : ℝ) + (j : ℝ)) 0 = (M : ℝ) + (j : ℝ) :=
       max_eq_left (by positivity)
     have hpow : r ^ ((M : ℤ) + (j : ℤ)) = r ^ j * r ^ M := by
-      rw [← Int.ofNat_add, zpow_natCast, Nat.add_comm M j, pow_add]
+      rw [← Int.natCast_add, zpow_natCast, Nat.add_comm M j, pow_add]
     have hpowM : r ^ (M : ℤ) = r ^ M := zpow_natCast r M
     rw [hC_aff j]
-    simp only [Int.cast_natCast, Nat.cast_add, hnegM, hposM]
+    simp only [Int.cast_natCast, Int.cast_add, Nat.cast_add, hnegM, hposM]
     rw [hnegMj, hposMj, hpow, hpowM]
     have hdrop_a0 : 0 ≤ (j : ℝ) * a0 := mul_nonneg (Nat.cast_nonneg j) ha0
     have hdrop_b1 : 0 ≤ τ * r ^ M * r ^ j * (j : ℝ) * b1 := by positivity
@@ -738,7 +736,7 @@ theorem tail_neg_step (V0 V1 a0 b0 a1 b1 τ r C_neg U : ℝ) (C : ℤ → ℝ) (
       rw [zpow_neg, zpow_natCast, Nat.add_comm M j, pow_add]
       field_simp [hτ.ne', hrj_pos.ne', (pow_pos hr0 M).ne']
     rw [hH_eval (-((M + j : ℕ) : ℤ)), hH_eval (-(M : ℤ)), hC_aff j, hinvM, hinvMj]
-    simp only [Int.cast_neg, Int.cast_natCast, Nat.cast_add, neg_neg]
+    simp only [Int.cast_neg, Int.cast_natCast, Int.cast_add, Nat.cast_add, neg_neg]
     rw [hposM, hnegM, hposMj, hnegMj]
     have hdrop_a1 : 0 ≤ (j : ℝ) * a1 := mul_nonneg (Nat.cast_nonneg j) ha1
     have hdrop_b0 : 0 ≤ τ⁻¹ * r ^ M * r ^ j * (j : ℝ) * b0 := by positivity
