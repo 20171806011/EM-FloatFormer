@@ -1451,33 +1451,17 @@ theorem reducible_eq_one_decomposition (enc : CrossingEnclosure)
                   rfl
             _ = (restrictGraph G W u₀_ext).eval v (fun v' => z (restrictVertexEquiv G W u₀_ext v').1) := h2
         have hb_P_ext : ∀ k₁ : Fin d_ext.nP,
-            eBlock.symm (Sum.inl (finSumFinEquiv (Sum.inl k₁))) = Sum.inl (Sum.inl k₁) := by
-          intro k₁
-          change (match finSumFinEquiv.symm (finSumFinEquiv (Sum.inl k₁)) with
-            | Sum.inl k₁ => Sum.inl (Sum.inl k₁)
-            | Sum.inr k₂ => Sum.inr (Sum.inl k₂)) = Sum.inl (Sum.inl k₁)
-          rw [finSumFinEquiv.symm_apply_apply]
+            eBlock.symm (Sum.inl (finSumFinEquiv (Sum.inl k₁))) = Sum.inl (Sum.inl k₁) :=
+          fun k₁ => eBlock.symm_apply_apply (Sum.inl (Sum.inl k₁))
         have hb_P_W : ∀ k₂ : Fin d_W.nP,
-            eBlock.symm (Sum.inl (finSumFinEquiv (Sum.inr k₂))) = Sum.inr (Sum.inl k₂) := by
-          intro k₂
-          change (match finSumFinEquiv.symm (finSumFinEquiv (Sum.inr k₂)) with
-            | Sum.inl k₁ => Sum.inl (Sum.inl k₁)
-            | Sum.inr k₂ => Sum.inr (Sum.inl k₂)) = Sum.inr (Sum.inl k₂)
-          rw [finSumFinEquiv.symm_apply_apply]
+            eBlock.symm (Sum.inl (finSumFinEquiv (Sum.inr k₂))) = Sum.inr (Sum.inl k₂) :=
+          fun k₂ => eBlock.symm_apply_apply (Sum.inr (Sum.inl k₂))
         have hb_A_ext : ∀ (k₁ : Fin d_ext.nA) (s : Bool),
-            eBlock.symm (Sum.inr (finSumFinEquiv (Sum.inl k₁), s)) = Sum.inl (Sum.inr (k₁, s)) := by
-          intro k₁ s
-          change (match finSumFinEquiv.symm (finSumFinEquiv (Sum.inl k₁)) with
-            | Sum.inl k₁ => Sum.inl (Sum.inr (k₁, s))
-            | Sum.inr k₂ => Sum.inr (Sum.inr (k₂, s))) = Sum.inl (Sum.inr (k₁, s))
-          rw [finSumFinEquiv.symm_apply_apply]
+            eBlock.symm (Sum.inr (finSumFinEquiv (Sum.inl k₁), s)) = Sum.inl (Sum.inr (k₁, s)) :=
+          fun k₁ s => eBlock.symm_apply_apply (Sum.inl (Sum.inr (k₁, s)))
         have hb_A_W : ∀ (k₂ : Fin d_W.nA) (s : Bool),
-            eBlock.symm (Sum.inr (finSumFinEquiv (Sum.inr k₂), s)) = Sum.inr (Sum.inr (k₂, s)) := by
-          intro k₂ s
-          change (match finSumFinEquiv.symm (finSumFinEquiv (Sum.inr k₂)) with
-            | Sum.inl k₁ => Sum.inl (Sum.inr (k₁, s))
-            | Sum.inr k₂ => Sum.inr (Sum.inr (k₂, s))) = Sum.inr (Sum.inr (k₂, s))
-          rw [finSumFinEquiv.symm_apply_apply]
+            eBlock.symm (Sum.inr (finSumFinEquiv (Sum.inr k₂), s)) = Sum.inr (Sum.inr (k₂, s)) :=
+          fun k₂ s => eBlock.symm_apply_apply (Sum.inr (Sum.inr (k₂, s)))
         have hX_P_ext : ∀ k₁ : Fin d_ext.nP,
             equivX.symm (Sum.inl (finSumFinEquiv (Sum.inl k₁))) =
               ((subFinEquiv (fun x => Sum.inl x ∈ Wᶜ)).symm (d_ext.equivX.symm (Sum.inl k₁))).1 := by
