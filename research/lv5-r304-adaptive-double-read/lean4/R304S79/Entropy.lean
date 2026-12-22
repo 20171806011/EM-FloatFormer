@@ -51,6 +51,7 @@ theorem gibbs_variational_identity (enc : CrossingEnclosure) (G : TwoBankGraph) 
       rw [Real.log_prod (fun i _ => (W_weight_pos enc G i z).ne')]
     rw [hlog_mu, ← Finset.mul_sum]
     ring
+  symm
   calc (∑ z : G.Assign, -gibbsLaw enc G z * Real.log (gibbsLaw enc G z)) +
         ∑ i : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z * Real.log (W_weight enc G i z)
       = (∑ z : G.Assign, -gibbsLaw enc G z * Real.log (gibbsLaw enc G z)) +
@@ -65,7 +66,6 @@ theorem gibbs_variational_identity (enc : CrossingEnclosure) (G : TwoBankGraph) 
         rw [← Finset.sum_mul]
     _ = Real.log (Omega_part enc G) := by
         rw [sum_gibbsLaw enc G, one_mul]
-    _ = Real.log (Omega_part enc G) := rfl
 
 /-- Adaptive binary generation tree over coordinate set `S : Finset V`, assigning every bit once. -/
 inductive AdaptiveGenTree (V : Type*) [DecidableEq V] : Finset V → Type _
@@ -88,7 +88,8 @@ noncomputable def genProb {V : Type*} [DecidableEq V] :
 lemma genProb_pos {V : Type*} [DecidableEq V] :
     ∀ {S : Finset V} (t : AdaptiveGenTree V S), ValidGenTree t → ∀ z : V → Bool, 0 < genProb t z
   | _, .leaf, _, _ => zero_lt_one
-  | _, .node i _ p onFalse onTrue, ⟨⟨hp0, hp1⟩, hf, ht⟩, z => by
+  | _, .node i _ p onFalse onTrue, hvalid, z => by
+      rcases hvalid with ⟨⟨hp0, hp1⟩, hf, ht⟩
       dsimp [genProb]
       by_cases hzi : z i = true
       · simp only [hzi, ↓reduceIte]
@@ -195,10 +196,10 @@ theorem adaptive_order_entropy_le_logloss {V : Type*} [Fintype V] [DecidableEq V
       (∑ z : V → Bool, μ z * Real.log (μ z)) ≤ 0 := by
     calc (∑ z : V → Bool, μ z * Real.log (genProb t z)) -
           (∑ z : V → Bool, μ z * Real.log (μ z))
-        = ∑ z : V → Bool, (μ z * Real.log (genProb t z) - μ z * Real.log (μ z)) :=
-          (Finset.sum_sub_distrib).symm
+        = ∑ z : V → Bool, (μ z * Real.log (genProb t z) - μ z * Real.log (μ z)) := by
+          rw [Finset.sum_sub_distrib]
       _ ≤ ∑ z : V → Bool, (genProb t z - μ z) := Finset.sum_le_sum fun z _ => hpoint z
-      _ = (∑ z : V → Bool, genProb t z) - (∑ z : V → Bool, μ z) := Finset.sum_sub_distrib
+      _ = (∑ z : V → Bool, genProb t z) - (∑ z : V → Bool, μ z) := Finset.sum_sub_distrib _ _
       _ = 1 - 1 := by rw [sum_genProb_eq_one t, hμ_sum]
       _ = 0 := sub_self 1
   have hneg1 : (∑ z : V → Bool, -μ z * Real.log (μ z)) =
@@ -241,8 +242,9 @@ theorem reporting_channel_loss_identity (a a' p : ℝ)
   refine ⟨hP_flag_pos, hP_silent_pos, ?_, by ring⟩
   by_cases ha'0 : a' = 0
   · have hlam0 : lam = 0 := by simp [lam, ha'0]
-    simp only [hlam0, sub_zero, zero_mul, Real.log_zero, mul_zero, add_zero, sub_self, neg_zero]
-    simp [P_flag]
+    dsimp [P_flag, ell0]
+    rw [hlam0]
+    simp
   · have hlam_pos : 0 < lam := div_pos (lt_of_le_of_ne ha' (Ne.symm ha'0)) ha_pos
     have h1p_pos : 0 < 1 - p := sub_pos.mpr hp1
     have h1lam_pos : 0 < 1 - lam := sub_pos.mpr hlam_lt_one
@@ -351,7 +353,7 @@ private lemma perm_fiber_prob {α : Type*} [Fintype α] [DecidableEq α] (x₀ y
     exact_mod_cast Fintype.card_pos (α := α)
   have hfib_pos : (0 : ℝ) < #{σ : Equiv.Perm α | σ x₀ = y₀} := by
     have hmem : Equiv.swap x₀ y₀ ∈ {σ : Equiv.Perm α | σ x₀ = y₀} := by simp
-    exact_mod_cast Finset.card_pos.mpr ⟨_, hmem⟩
+    exact_mod_cast Finset.card_pos.mpr ⟨Equiv.swap x₀ y₀, hmem⟩
   push_cast
   field_simp [hcard_pos.ne', hfib_pos.ne']
 
@@ -419,13 +421,19 @@ theorem y_root_union_bound {α β : Type*} [DecidableEq α] [DecidableEq β]
     omega
   have hbiUnion_diff : ((M.biUnion P) \ {a, d}).card + i + j ≤ 2 * m := by
     have hsub : (M.biUnion P) \ {a, d} = M.biUnion (fun u => P u \ {a, d}) := by
-      ext x; simp [Finset.mem_sdiff, Finset.mem_biUnion]
+      ext x
+      simp only [Finset.mem_sdiff, Finset.mem_biUnion]
+      constructor
+      · rintro ⟨⟨u, huM, hxu⟩, hnot⟩
+        exact ⟨u, huM, hxu, hnot⟩
+      · rintro ⟨u, huM, hxu, hnot⟩
+        exact ⟨⟨u, huM, hxu⟩, hnot⟩
     have hcard_bi : (M.biUnion (fun u => P u \ {a, d})).card ≤
         ∑ u ∈ M, (P u \ {a, d}).card := Finset.card_biUnion_le
-    have hi_sum : i = ∑ u ∈ M, (if a ∈ P u then 1 else 0) := by
-      simp [i, Finset.card_filter]
-    have hj_sum : j = ∑ u ∈ M, (if d ∈ P u then 1 else 0) := by
-      simp [j, Finset.card_filter]
+    have hi_sum : i = ∑ u ∈ M, (if a ∈ P u then 1 else 0) :=
+      Finset.card_filter _ _
+    have hj_sum : j = ∑ u ∈ M, (if d ∈ P u then 1 else 0) :=
+      Finset.card_filter _ _
     have hsum_le : (∑ u ∈ M, ((P u \ {a, d}).card +
         (if a ∈ P u then 1 else 0) + (if d ∈ P u then 1 else 0))) ≤ ∑ _u ∈ M, 2 :=
       Finset.sum_le_sum hP_diff
@@ -465,9 +473,9 @@ theorem y_root_union_bound {α β : Type*} [DecidableEq α] [DecidableEq β]
       let fI := Finset.univ.filter (fun τ : Equiv.Perm (Fin (i + 1)) => τ 0 = Fin.last i)
       let fJ := (Finset.univ : Finset (Equiv.Perm (Fin (j + 1))))
       have hevA_eq : evA = fA ×ˢ (fI ×ˢ fJ) := by
-        ext ω
+        ext ⟨σ, τ, ρ⟩
         simp only [evA, fA, fI, fJ, Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and]
-        rw [Equiv.apply_eq_iff_eq_symm_apply]
+        rw [← Equiv.eq_symm_apply]
       rw [hevA_eq, Finset.card_product, Finset.card_product, Finset.card_univ, mul_assoc]
     rw [hfilt, Fintype.card_prod, Fintype.card_prod]
     push_cast
@@ -500,9 +508,9 @@ theorem y_root_union_bound {α β : Type*} [DecidableEq α] [DecidableEq β]
       let fI := (Finset.univ : Finset (Equiv.Perm (Fin (i + 1))))
       let fJ := Finset.univ.filter (fun τ : Equiv.Perm (Fin (j + 1)) => τ 0 = Fin.last j)
       have hevD_eq : evD = fD ×ˢ (fI ×ˢ fJ) := by
-        ext ω
+        ext ⟨σ, τ, ρ⟩
         simp only [evD, fD, fI, fJ, Finset.mem_filter, Finset.mem_product, Finset.mem_univ, true_and]
-        rw [Equiv.apply_eq_iff_eq_symm_apply]
+        rw [← Equiv.eq_symm_apply]
       rw [hevD_eq, Finset.card_product, Finset.card_product, Finset.card_univ, mul_assoc]
     rw [hfilt, Fintype.card_prod, Fintype.card_prod]
     push_cast
@@ -579,9 +587,9 @@ theorem x_root_extra_hint_prob :
         exact Fin.ext (by omega)
       ext i
       rcases i with ⟨_ | _ | _ | k, hi⟩
-      · simpa [Fin.ext_iff] using congrArg Fin.val h0
-      · simpa [Fin.ext_iff] using congrArg Fin.val h1
-      · simpa [Fin.ext_iff] using congrArg Fin.val h2
+      · exact h0
+      · exact h1
+      · exact h2
       · omega
     · intro h
       subst h
@@ -602,7 +610,7 @@ noncomputable def thinningChooseProb (a w : ℕ → ℝ) (j : ℕ) : ℝ :=
 noncomputable def thinningMassGe {Ω : Type*} [DecidableEq Ω] (E : ℕ → Finset Ω)
     (a w : ℕ → ℝ) (s : ℕ) : ℕ → Ω → ℝ
   | j, ω =>
-      if h : j ≤ s then
+      if _h : j ≤ s then
         let mg := thinningMassGe E a w s (j + 1) ω
         mg + (if ω ∈ E j then thinningChooseProb a w j * (1 - mg) else 0)
       else 0
@@ -668,12 +676,10 @@ theorem thinning_layer_regularity {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
         have hnot : ¬ (s + 1 ≤ s) := by omega
         have hzero : ∀ ω, thinningMassGe E a w s (s + 1) ω = 0 := fun ω => by
           rw [thinningMassGe]
-          split_ifs
-          · omega
-          · rfl
+          simp only [hnot, ↓reduceDIte]
+        simp only [hj_eq, hw_end]
         refine ⟨fun ω => by rw [hzero]; exact ⟨le_rfl, zero_le_one⟩,
                 fun ω _ => hzero ω, ?_⟩
-        simp only [hj_eq, hw_end]
         simp [hzero]
     | succ k ih =>
         intro hk
@@ -688,9 +694,7 @@ theorem thinning_layer_regularity {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
         have hstep : ∀ ω, thinningMassGe E a w s j ω =
             thinningMassGe E a w s (j + 1) ω + thinningMassAt E a w s j ω := fun ω => by
           conv_lhs => rw [thinningMassGe]
-          split_ifs with hcond
-          · simp [thinningMassAt, hj_le]
-          · exact absurd hj_le hcond
+          simp only [hj_le, ↓reduceDIte, thinningMassAt, ↓reduceIte]
         have hat_eq : ∀ ω, thinningMassAt E a w s j ω =
             if ω ∈ E j then thinningChooseProb a w j * (1 - thinningMassGe E a w s (j + 1) ω) else 0 := fun ω => by
           simp [thinningMassAt, hj_le]
@@ -771,9 +775,7 @@ theorem thinning_layer_regularity {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
   have hstep : ∀ ω, thinningMassGe E a w s j ω =
       thinningMassGe E a w s (j + 1) ω + thinningMassAt E a w s j ω := fun ω => by
     conv_lhs => rw [thinningMassGe]
-    split_ifs with hcond
-    · simp [thinningMassAt, hj]
-    · exact absurd hj hcond
+    simp only [hj, ↓reduceDIte, thinningMassAt, ↓reduceIte]
   have hsum_j := (hge_all j (Nat.le_succ_of_le hj)).2.2
   have hsum_j1 := (hge_all (j + 1) (Nat.succ_le_succ hj)).2.2
   have hsplit : ∑ ω : Ω, P ω * thinningMassGe E a w s j ω =

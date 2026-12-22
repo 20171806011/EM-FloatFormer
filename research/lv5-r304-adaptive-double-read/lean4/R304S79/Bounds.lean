@@ -73,10 +73,10 @@ theorem unilateral_edge_charge_bound {H : Type*} [Fintype H] [DecidableEq H]
       · have hswap : u h = f1 h ↔ u h ≠ f0 h := by
           cases hu : u h <;> cases hf0 : f0 h <;> cases hf1 : f1 h <;> simp_all
         by_cases heq : u h = f0 h
-        · have : u h ≠ f1 h := by rw [hswap]; exact not_not.mpr heq
-          simp [hact, heq, this]
-        · have : u h = f1 h := hswap.mpr heq
-          simp [hact, heq, this]
+        · have hne1 : u h ≠ f1 h := fun h1 => hswap.mp h1 heq
+          simp [hact, heq, hne1]
+        · have heq1 : u h = f1 h := hswap.mpr heq
+          simp [hact, hact.symm, heq1]
       · simp [hact]
     simp_rw [hsplit, Finset.sum_add_distrib, ← Finset.sum_filter, Finset.filter_mem_eq_inter,
       Finset.univ_inter, Finset.sum_const, nsmul_eq_mul]
@@ -216,7 +216,9 @@ theorem two_site_cond_expectation {q r w_ext : ℝ} (hq : 0 < q) (hr : 0 < r) (h
   have hw_pos : ∀ xy : Bool × Bool, 0 < w_cond xy := fun xy => by
     dsimp [w_cond]
     have hK := K_pair_pos hq hr A B xy.1 xy.2
-    cases xy.1 <;> cases xy.2 <;> simp <;> positivity
+    have ha_if : 0 < (if xy.1 then r ^ a else 1) := by cases xy.1 <;> simp [hra_pos]
+    have hb_if : 0 < (if xy.2 then r ^ b else 1) := by cases xy.2 <;> simp [hrb_pos]
+    exact mul_pos (mul_pos (mul_pos hw hK) ha_if) hb_if
   have hZ_pos : 0 < Z_cond := Finset.sum_pos (fun xy _ => hw_pos xy) ⟨(false, false), Finset.mem_univ _⟩
   refine ⟨hZ_pos, hDa, hDb, ?_⟩
   congr 1
@@ -436,10 +438,12 @@ lemma p_of_int_neg_tail {r R_H : ℝ} (hr0 : 0 < r) (hrRH : r ≤ R_H) (hRH : R_
   have hra_ge : R_H ^ (-2 : ℤ) ≤ r ^ a := by
     have hinv_a : r ^ a = (r ^ (-a))⁻¹ := by
       have := zpow_neg r (-a)
-      simpa using this.symm
+      simp at this ⊢
+      exact this.symm
     have hinv_RH : R_H ^ (-2 : ℤ) = (R_H ^ 2)⁻¹ := by
       have := zpow_neg R_H (2 : ℕ)
-      simpa using this
+      simp at this ⊢
+      exact this
     rw [hinv_a, hinv_RH]
     have hpos : 0 < r ^ (-a) := zpow_pos hr0 (-a)
     rw [inv_le_inv₀ (by positivity) hpos]
@@ -461,7 +465,7 @@ Together with `τ r^t = (K_{1s}/K_{0s}) r^{t+d_e}`, `(1 + τ r^t) C(t)` is affin
 positive tail (`t = M + j`) and `((1 + τ r^t)/(τ r^t)) C(t)` is affine in `r^j` on the negative
 tail (`t = -(M + j)`). -/
 theorem two_site_tail_affine_of_grid7 (q r R_H τ : ℝ)
-    (hq : 0 < q) (hr0 : 0 < r) (hrRH : r ≤ R_H) (hRH_half : R_H < 1 / 2) (hτ : 0 < τ)
+    (hq : 0 < q) (hr0 : 0 < r) (hrRH : r ≤ R_H) (hRH_half : R_H < 1 / 2) (_hτ : 0 < τ)
     (A B : Bool → Bool) (s : Bool) (d_e : ℤ) (hd_lo : -2 ≤ d_e) (hd_hi : d_e ≤ 2)
     (g : Fin 7 → ℝ) (hg0 : g 0 = 1)
     (hg1 : g 1 = R_H ^ (-2 : ℤ) / (1 + R_H ^ (-2 : ℤ)))
@@ -633,16 +637,16 @@ theorem tail_pos_step (V0 V1 a0 b0 a1 b1 τ r C_pos U : ℝ) (C : ℤ → ℝ) (
     unfold F_tail
     have hnegM : max (-(M : ℝ)) 0 = 0 := max_eq_right (by linarith [show (0 : ℝ) ≤ M from Nat.cast_nonneg M])
     have hposM : max (M : ℝ) 0 = (M : ℝ) := max_eq_left (Nat.cast_nonneg M)
-    have hnegMj : max (-((M + j : ℕ) : ℝ)) 0 = 0 :=
-      max_eq_right (by linarith [show (0 : ℝ) ≤ ((M + j : ℕ) : ℝ) from Nat.cast_nonneg (M + j)])
-    have hposMj : max ((M + j : ℕ) : ℝ) 0 = ((M + j : ℕ) : ℝ) :=
-      max_eq_left (Nat.cast_nonneg (M + j))
-    have hpow : r ^ ((M + j : ℕ) : ℤ) = r ^ j * r ^ (M : ℤ) := by
-      rw [zpow_natCast, zpow_natCast, Nat.add_comm M j, pow_add]
+    have hnegMj : max (-((M : ℝ) + (j : ℝ))) 0 = 0 :=
+      max_eq_right (neg_nonpos.mpr (by positivity))
+    have hposMj : max ((M : ℝ) + (j : ℝ)) 0 = (M : ℝ) + (j : ℝ) :=
+      max_eq_left (by positivity)
+    have hpow : r ^ ((M : ℤ) + (j : ℤ)) = r ^ j * r ^ M := by
+      rw [← Int.ofNat_add, zpow_natCast, Nat.add_comm M j, pow_add]
     have hpowM : r ^ (M : ℤ) = r ^ M := zpow_natCast r M
     rw [hC_aff j]
-    simp only [Int.cast_natCast, Nat.cast_add, hnegM, hposM, hnegMj, hposMj]
-    rw [hpow, hpowM]
+    simp only [Int.cast_natCast, Nat.cast_add, hnegM, hposM]
+    rw [hnegMj, hposMj, hpow, hpowM]
     have hdrop_a0 : 0 ≤ (j : ℝ) * a0 := mul_nonneg (Nat.cast_nonneg j) ha0
     have hdrop_b1 : 0 ≤ τ * r ^ M * r ^ j * (j : ℝ) * b1 := by positivity
     linarith [show
@@ -671,8 +675,7 @@ theorem tail_pos_step (V0 V1 a0 b0 a1 b1 τ r C_pos U : ℝ) (C : ℤ → ℝ) (
           mul_le_mul_of_nonneg_left hX_le h1r_pos.le
   have h_eq1 : (1 - r) * (-(τ * a1 * (r ^ (M + 1) / (1 - r)))) = -(τ * r ^ M * r * a1) := by
     rw [pow_succ]
-    field_simp [h1r_pos.ne']
-    ring
+    field_simp [h1r_pos.ne'] <;> ring
   have h_prod2 : τ * r ^ M * ((j : ℝ) * r ^ j) * a1 ≤ τ * r ^ M * r * a1 := by
     have hcoeff : 0 ≤ τ * r ^ M := by positivity
     calc τ * r ^ M * ((j : ℝ) * r ^ j) * a1
@@ -715,15 +718,11 @@ theorem tail_neg_step (V0 V1 a0 b0 a1 b1 τ r C_neg U : ℝ) (C : ℤ → ℝ) (
     linarith
   have h_diff_le : H (-((M + j : ℕ) : ℤ)) - r ^ j * H (-(M : ℤ)) ≤
       (1 - r ^ j) * (V1 + C_neg - (M : ℝ) * a1 - U) + τ⁻¹ * r ^ M * ((j : ℝ) * r ^ j) * a0 := by
-    dsimp [H, F_tail]
-    have hposM : max (-(-(M : ℤ) : ℝ)) 0 = (M : ℝ) := by
-      simp [max_eq_left (Nat.cast_nonneg M)]
-    have hnegM : max ((-(M : ℤ) : ℝ)) 0 = 0 := by
-      simp [max_eq_right (by linarith [show (0 : ℝ) ≤ M from Nat.cast_nonneg M])]
-    have hposMj : max (-(-((M + j : ℕ) : ℤ) : ℝ)) 0 = ((M + j : ℕ) : ℝ) := by
-      simp [max_eq_left (Nat.cast_nonneg (M + j))]
-    have hnegMj : max ((-((M + j : ℕ) : ℤ) : ℝ)) 0 = 0 := by
-      simp [max_eq_right (by linarith [show (0 : ℝ) ≤ (M + j : ℕ) from Nat.cast_nonneg (M + j)])]
+    have hposM : max (M : ℝ) 0 = (M : ℝ) := max_eq_left (Nat.cast_nonneg M)
+    have hnegM : max (-(M : ℝ)) 0 = 0 := max_eq_right (neg_nonpos.mpr (Nat.cast_nonneg M))
+    have hposMj : max ((M : ℝ) + (j : ℝ)) 0 = (M : ℝ) + (j : ℝ) := max_eq_left (by positivity)
+    have hnegMj : max (-((M : ℝ) + (j : ℝ))) 0 = 0 :=
+      max_eq_right (neg_nonpos.mpr (by positivity))
     have hH_eval : ∀ k : ℤ, H k =
         (τ * r ^ k)⁻¹ * (V0 - a0 * (k : ℝ) - b0 * max (-(k : ℝ)) 0) +
         (V1 + a1 * (k : ℝ) - b1 * max (k : ℝ) 0) +
@@ -731,8 +730,7 @@ theorem tail_neg_step (V0 V1 a0 b0 a1 b1 τ r C_neg U : ℝ) (C : ℤ → ℝ) (
       intro k
       have hk := (hτr_pos k).ne'
       dsimp [H, F_tail]
-      field_simp [hk]
-      ring
+      field_simp [hk] <;> ring
     have hinvM : (τ * r ^ (-(M : ℤ)))⁻¹ = τ⁻¹ * r ^ M := by
       rw [zpow_neg, zpow_natCast]
       field_simp [hτ.ne', (pow_pos hr0 M).ne']
@@ -740,7 +738,8 @@ theorem tail_neg_step (V0 V1 a0 b0 a1 b1 τ r C_neg U : ℝ) (C : ℤ → ℝ) (
       rw [zpow_neg, zpow_natCast, Nat.add_comm M j, pow_add]
       field_simp [hτ.ne', hrj_pos.ne', (pow_pos hr0 M).ne']
     rw [hH_eval (-((M + j : ℕ) : ℤ)), hH_eval (-(M : ℤ)), hC_aff j, hinvM, hinvMj]
-    simp only [Int.cast_neg, Int.cast_natCast, Nat.cast_add, hposM, hnegM, hposMj, hnegMj]
+    simp only [Int.cast_neg, Int.cast_natCast, Nat.cast_add, neg_neg]
+    rw [hposM, hnegM, hposMj, hnegMj]
     have hdrop_a1 : 0 ≤ (j : ℝ) * a1 := mul_nonneg (Nat.cast_nonneg j) ha1
     have hdrop_b0 : 0 ≤ τ⁻¹ * r ^ M * r ^ j * (j : ℝ) * b0 := by positivity
     linarith [show
@@ -771,8 +770,7 @@ theorem tail_neg_step (V0 V1 a0 b0 a1 b1 τ r C_neg U : ℝ) (C : ℤ → ℝ) (
           mul_le_mul_of_nonneg_left hX_le h1r_pos.le
   have h_eq1 : (1 - r) * (-(τ⁻¹ * a0 * (r ^ (M + 1) / (1 - r)))) = -(τ⁻¹ * r ^ M * r * a0) := by
     rw [pow_succ]
-    field_simp [h1r_pos.ne']
-    ring
+    field_simp [h1r_pos.ne'] <;> ring
   have h_prod2 : τ⁻¹ * r ^ M * ((j : ℝ) * r ^ j) * a0 ≤ τ⁻¹ * r ^ M * r * a0 := by
     have hcoeff : 0 ≤ τ⁻¹ * r ^ M := by positivity
     calc τ⁻¹ * r ^ M * ((j : ℝ) * r ^ j) * a0

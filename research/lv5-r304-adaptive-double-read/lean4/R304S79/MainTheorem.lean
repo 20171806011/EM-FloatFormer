@@ -358,8 +358,9 @@ theorem extremal_scc_impossible (enc : CrossingEnclosure) (sc : StructuralCert e
           rw [← Finset.sum_mul]
       _ = (∑ z : G.Assign, gibbsLaw enc G z) * ((1 + cb.β_ent) * cb.ε_cert) := by
           congr 1
-          rw [← Equiv.sum_comp (vertexAssignEquiv G v).symm, Fintype.sum_prod_type_right]
-          rfl
+          exact (Fintype.sum_prod_type_right fun p =>
+            gibbsLaw enc G ((vertexAssignEquiv G v).symm p)).symm.trans
+            (Equiv.sum_comp (vertexAssignEquiv G v).symm (gibbsLaw enc G))
       _ = (1 + cb.β_ent) * cb.ε_cert := by rw [sum_gibbsLaw enc G, one_mul]
   have hSum_le :
       (∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z *
@@ -669,7 +670,7 @@ lemma CodingScheme.sum_piLaw {n : ℕ} (S : CodingScheme n) (u : S.U) (m : S.M)
       congrArg Prod.fst hinv
     have h2 : (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inr i)) (S.dec0Y u m i)) = xy.2 :=
       congrArg Prod.snd hinv
-    rw [if_neg hm.ne', h1, h2]
+    rw [ite_eq_right.mpr (fun h => absurd h hm.ne'), h1, h2]
   simp_rw [hterm]
   have hdiv : (∑ xy : (Fin n → Bool) × (Fin n → Bool),
       if S.encMap u xy.1 xy.2 = m then (1 / 2 : ℝ) ^ (2 * n) / S.pM u m else 0) =
@@ -781,7 +782,7 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
                 congrArg Prod.fst hinv
               have h2 : (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inr i)) (S.dec0Y u m i)) = xy.2 :=
                 congrArg Prod.snd hinv
-              rw [if_neg hm_pos.ne', h1, h2]
+              rw [ite_eq_right.mpr (fun h => absurd h hm_pos.ne'), h1, h2]
               by_cases henc : S.encMap u xy.1 xy.2 = m
               · simp only [henc, ↓reduceIte, hlog_half]
                 ring
@@ -824,8 +825,8 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
         calc (∑ m : S.M, -S.pM u m * Real.log (S.pM u m)) - Real.log cM
             = (∑ m : S.M, -S.pM u m * Real.log (S.pM u m)) - ∑ m : S.M, S.pM u m * Real.log cM := by
               rw [← Finset.sum_mul, S.sum_pM u, one_mul]
-          _ = ∑ m : S.M, (-S.pM u m * Real.log (S.pM u m) - S.pM u m * Real.log cM) :=
-              (Finset.sum_sub_distrib).symm
+          _ = ∑ m : S.M, (-S.pM u m * Real.log (S.pM u m) - S.pM u m * Real.log cM) := by
+              rw [Finset.sum_sub_distrib]
           _ ≤ ∑ _m : S.M, (1 / cM) - ∑ m : S.M, S.pM u m := by
               rw [← Finset.sum_sub_distrib]
               exact Finset.sum_le_sum fun m _ => hpoint m
@@ -875,8 +876,8 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
       calc (0 : ℝ) = (∑ z : (S.resGraph u m).Assign, S.piLaw u m z) -
               ∑ z : (S.resGraph u m).Assign, gibbsLaw enc (S.resGraph u m) z := by
             rw [S.sum_piLaw u m hm_pos, sum_gibbsLaw enc (S.resGraph u m), sub_self]
-        _ = ∑ z : (S.resGraph u m).Assign, (S.piLaw u m z - gibbsLaw enc (S.resGraph u m) z) :=
-            (Finset.sum_sub_distrib).symm
+        _ = ∑ z : (S.resGraph u m).Assign, (S.piLaw u m z - gibbsLaw enc (S.resGraph u m) z) := by
+            rw [Finset.sum_sub_distrib]
         _ ≤ ∑ z : (S.resGraph u m).Assign,
               S.piLaw u m z * Real.log (S.piLaw u m z / gibbsLaw enc (S.resGraph u m) z) :=
             Finset.sum_le_sum fun z _ => hpoint z
@@ -1052,8 +1053,7 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
       congr 1
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun xy _ => ?_
-      field_simp [h2n_ne]
-      ring
+      field_simp [h2n_ne] <;> ring
     have hD2_eq :
         (∑ u : S.U, S.pU u * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
           ((∑ i : Fin n, if xy.1 i ≠ evalTree (S.dec2X u (S.encMap u xy.1 xy.2) i) xy.2 then (1 : ℝ) else 0) +
@@ -1066,8 +1066,7 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
       congr 1
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun xy _ => ?_
-      field_simp [h2n_ne]
-      ring
+      field_simp [h2n_ne] <;> ring
     simp_rw [mul_add]
     calc ∑ u : S.U, (S.pU u * (2 * (n : ℝ) * Real.log enc.c) +
             S.pU u * (a_star * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
