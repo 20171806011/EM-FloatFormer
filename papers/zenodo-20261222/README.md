@@ -4,7 +4,7 @@
 
 | No. | Preprint PDF | Source | Pages | Zenodo DOI |
 |---|---|---|---:|---|
-| 01 | [Calibration Timing, Private Timing Randomization, and Online Credit Accounting Under Irreversible Memory Bottlenecks](01-calibration-timing-and-credit-accounting.pdf) | [TeX](01-calibration-timing-and-credit-accounting.tex) | 30 | — |
+| 01 | [Calibration Timing, Private Timing Randomization, and Online Credit Accounting Under Irreversible Memory Bottlenecks](01-calibration-timing-and-credit-accounting.pdf) | [TeX](01-calibration-timing-and-credit-accounting.tex) | 30 | [10.5281/zenodo.25519844](https://doi.org/10.5281/zenodo.25519844) |
 | 02 | [Pointwise-Optimal Causal Erasure Recorders on Public Control Trees and the Complexity of Support Discovery](02-causal-erasure-recorders-and-support-complexity.pdf) | [TeX](02-causal-erasure-recorders-and-support-complexity.tex) | 24 | [10.5281/zenodo.25520026](https://doi.org/10.5281/zenodo.25520026) |
 | 03 | [Minimax Coherent-Aperture Delay Limits and Non-Divisible Multi-Block Harmonic Archives](03-coherent-aperture-and-harmonic-archives.pdf) | [TeX](03-coherent-aperture-and-harmonic-archives.tex) | 25 | [10.5281/zenodo.25520077](https://doi.org/10.5281/zenodo.25520077) |
 | 04 | [Operational Archive Certificates, Paid Continuation Covers, Coupled Destructive Frontiers, and Irreversible Rollback](04-archive-certificates-coupled-destructive-frontiers.pdf) | [TeX](04-archive-certificates-coupled-destructive-frontiers.tex) | 27 | [10.5281/zenodo.25520112](https://doi.org/10.5281/zenodo.25520112) |
