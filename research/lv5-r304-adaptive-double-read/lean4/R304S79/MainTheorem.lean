@@ -645,27 +645,26 @@ private def resAssignEquiv {n : ℕ} (S : CodingScheme n) (u : S.U) (m : S.M) :
 lemma CodingScheme.piLaw_nonneg {n : ℕ} (S : CodingScheme n) (u : S.U) (m : S.M)
     (z : (S.resGraph u m).Assign) : 0 ≤ S.piLaw u m z := by
   unfold CodingScheme.piLaw
-  split_ifs <;> first | exact le_rfl | exact div_nonneg (pow_nonneg (by norm_num) _) (S.pM_nonneg u m)
+  split_ifs <;> try exact le_rfl
+  exact div_nonneg (pow_nonneg (by norm_num : (0 : ℝ) ≤ 1 / 2) (2 * n)) (S.pM_nonneg u m)
+
+private lemma coding_piLaw_symm_apply {n : ℕ} (S : CodingScheme n) (u : S.U) (m : S.M)
+    (hm : 0 < S.pM u m) (xy : (Fin n → Bool) × (Fin n → Bool)) :
+    S.piLaw u m ((resAssignEquiv S u m).symm xy) =
+      if S.encMap u xy.1 xy.2 = m then (1 / 2 : ℝ) ^ (2 * n) / S.pM u m else 0 := by
+  unfold CodingScheme.piLaw
+  have hinv := (resAssignEquiv S u m).apply_symm_apply xy
+  have h1 : (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inl i)) (S.dec0X u m i)) = xy.1 :=
+    congrArg Prod.fst hinv
+  have h2 : (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inr i)) (S.dec0Y u m i)) = xy.2 :=
+    congrArg Prod.snd hinv
+  simp only [hm.ne', ↓reduceIte]
+  erw [h1, h2]
 
 lemma CodingScheme.sum_piLaw {n : ℕ} (S : CodingScheme n) (u : S.U) (m : S.M)
     (hm : 0 < S.pM u m) : ∑ z : (S.resGraph u m).Assign, S.piLaw u m z = 1 := by
-  unfold CodingScheme.piLaw
   rw [← Equiv.sum_comp (resAssignEquiv S u m).symm]
-  have hterm : ∀ xy : (Fin n → Bool) × (Fin n → Bool),
-      (if S.pM u m = 0 then (0 : ℝ) else
-        if S.encMap u (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inl i)) (S.dec0X u m i))
-            (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inr i)) (S.dec0Y u m i)) = m
-        then (1 / 2 : ℝ) ^ (2 * n) / S.pM u m else 0) =
-      if S.encMap u xy.1 xy.2 = m then (1 / 2 : ℝ) ^ (2 * n) / S.pM u m else 0 := by
-    intro xy
-    have hinv := (resAssignEquiv S u m).apply_symm_apply xy
-    have h1 : (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inl i)) (S.dec0X u m i)) = xy.1 :=
-      congrArg Prod.fst hinv
-    have h2 : (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inr i)) (S.dec0Y u m i)) = xy.2 :=
-      congrArg Prod.snd hinv
-    simp only [hm.ne', ↓reduceIte]
-    rw [h1, h2]
-  simp_rw [hterm]
+  simp_rw [coding_piLaw_symm_apply S u m hm]
   have hdiv : (∑ xy : (Fin n → Bool) × (Fin n → Bool),
       if S.encMap u xy.1 xy.2 = m then (1 / 2 : ℝ) ^ (2 * n) / S.pM u m else 0) =
       (∑ xy : (Fin n → Bool) × (Fin n → Bool),
@@ -715,19 +714,6 @@ private lemma bool_xor_ne_self_left (a b : Bool) : (xor a b = true) ↔ a ≠ b 
 
 private lemma bool_xor_ne_iff (a b c : Bool) : (xor a c ≠ xor b c) ↔ a ≠ b := by
   cases a <;> cases b <;> cases c <;> decide
-
-private lemma coding_piLaw_symm_apply {n : ℕ} (S : CodingScheme n) (u : S.U) (m : S.M)
-    (hm : 0 < S.pM u m) (xy : (Fin n → Bool) × (Fin n → Bool)) :
-    S.piLaw u m ((resAssignEquiv S u m).symm xy) =
-      if S.encMap u xy.1 xy.2 = m then (1 / 2 : ℝ) ^ (2 * n) / S.pM u m else 0 := by
-  unfold CodingScheme.piLaw
-  have hinv := (resAssignEquiv S u m).apply_symm_apply xy
-  have h1 : (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inl i)) (S.dec0X u m i)) = xy.1 :=
-    congrArg Prod.fst hinv
-  have h2 : (fun i => xor ((resAssignEquiv S u m).symm xy (Sum.inr i)) (S.dec0Y u m i)) = xy.2 :=
-    congrArg Prod.snd hinv
-  simp only [hm.ne', ↓reduceIte]
-  erw [h1, h2]
 
 private lemma coding_H_chain {n : ℕ} (S : CodingScheme n) :
     S.H_Z_given_MU = 2 * (n : ℝ) * Real.log 2 - S.H_M_given_U := by
@@ -798,7 +784,7 @@ private lemma coding_H_le {n : ℕ} (S : CodingScheme n) :
         rw [Real.log_div (one_div_pos.mpr hcM_pos).ne' hm_pos.ne', one_div, Real.log_inv] at hlog
         have hmul := mul_le_mul_of_nonneg_left hlog hm_pos.le
         have h_rhs : S.pM u m * (cM⁻¹ / S.pM u m - 1) = 1 / cM - S.pM u m := by
-          field_simp [hm_pos.ne', hcM_pos.ne'] <;> ring
+          field_simp [hm_pos.ne', hcM_pos.ne']
         linarith
     have hsum : (∑ m : S.M, -S.pM u m * Real.log (S.pM u m)) - Real.log cM ≤ 0 := by
       calc (∑ m : S.M, -S.pM u m * Real.log (S.pM u m)) - Real.log cM
@@ -855,7 +841,7 @@ private lemma coding_E_KL_nonneg (enc : CrossingEnclosure) {n : ℕ} (S : Coding
         rw [Real.log_div hz_pos.ne' hμ_pos.ne']
         have h_rhs : S.piLaw u m z * (gibbsLaw enc (S.resGraph u m) z / S.piLaw u m z - 1) =
             gibbsLaw enc (S.resGraph u m) z - S.piLaw u m z := by
-          field_simp [hz_pos.ne'] <;> ring
+          field_simp [hz_pos.ne']
         linarith
     calc (0 : ℝ) = (∑ z : (S.resGraph u m).Assign, S.piLaw u m z) -
             ∑ z : (S.resGraph u m).Assign, gibbsLaw enc (S.resGraph u m) z := by
@@ -887,11 +873,11 @@ private lemma coding_logW_sum (enc : CrossingEnclosure) {n : ℕ} (hn : 0 < n) (
         -(a_star * (if z v then (1 : ℝ) else 0) +
           b_star * (if z v ≠ (S.resGraph u m).eval v z then (1 : ℝ) else 0)) := by
       cases hz : z v <;> cases hev : (S.resGraph u m).eval v z
-      · simp [bitWeight, hz, hev, a_star, b_star]
-      · simp [bitWeight, hz, hev, a_star, b_star]
-      · simp [bitWeight, hz, hev, a_star, b_star, Real.log_mul enc.hq_pos.ne' enc.hr_pos.ne']
+      · simp [bitWeight, a_star, b_star]
+      · simp [bitWeight, a_star, b_star]
+      · simp [bitWeight, a_star, b_star, Real.log_mul enc.hq_pos.ne' enc.hr_pos.ne']
         ring
-      · simp [bitWeight, hz, hev, a_star, b_star]
+      · simp [bitWeight, a_star, b_star]
     rw [Real.log_div hbw_pos.ne' enc.hc_pos.ne', hlog_bw]
     ring
   have h_inner_u : ∀ u : S.U,
@@ -944,13 +930,11 @@ private lemma coding_logW_sum (enc : CrossingEnclosure) {n : ℕ} (hn : 0 < n) (
               xor (evalTree (S.dec2X u m i) xy.2) (S.dec0X u m i) := fun i => by
           simp only [CodingScheme.resGraph, TwoBankGraph.eval, evalTree_translate]
           congr 2
-          exact h2
         have hev_inr : ∀ i : Fin n,
             (S.resGraph u m).eval (Sum.inr i) z =
               xor (evalTree (S.dec2Y u m i) xy.1) (S.dec0Y u m i) := fun i => by
           simp only [CodingScheme.resGraph, TwoBankGraph.eval, evalTree_translate]
           congr 2
-          exact h1
         have hsum_v :
             (∑ v : (S.resGraph u m).Vertex, Real.log (W_weight enc (S.resGraph u m) v z)) =
             -(2 * (n : ℝ) * Real.log enc.c +
@@ -1040,7 +1024,23 @@ private lemma coding_logW_sum (enc : CrossingEnclosure) {n : ℕ} (hn : 0 < n) (
     have hterm1 : (∑ _xy : (Fin n → Bool) × (Fin n → Bool),
         (1 / 2 : ℝ) ^ (2 * n) * (2 * (n : ℝ) * Real.log enc.c)) = 2 * (n : ℝ) * Real.log enc.c := by
       rw [← Finset.sum_mul, hcard_xy, one_mul]
-    rw [hterm1, ← Finset.mul_sum, ← Finset.mul_sum]
+    have hterm2 : (∑ xy : (Fin n → Bool) × (Fin n → Bool),
+        a_star * ((1 / 2 : ℝ) ^ (2 * n) *
+          ((∑ i : Fin n, if xy.1 i ≠ S.dec0X u (S.encMap u xy.1 xy.2) i then (1 : ℝ) else 0) +
+           (∑ i : Fin n, if xy.2 i ≠ S.dec0Y u (S.encMap u xy.1 xy.2) i then (1 : ℝ) else 0)))) =
+        a_star * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
+          ((∑ i : Fin n, if xy.1 i ≠ S.dec0X u (S.encMap u xy.1 xy.2) i then (1 : ℝ) else 0) +
+           (∑ i : Fin n, if xy.2 i ≠ S.dec0Y u (S.encMap u xy.1 xy.2) i then (1 : ℝ) else 0)) :=
+      (Finset.mul_sum _ _ _).symm
+    have hterm3 : (∑ xy : (Fin n → Bool) × (Fin n → Bool),
+        b_star * ((1 / 2 : ℝ) ^ (2 * n) *
+          ((∑ i : Fin n, if xy.1 i ≠ evalTree (S.dec2X u (S.encMap u xy.1 xy.2) i) xy.2 then (1 : ℝ) else 0) +
+           (∑ i : Fin n, if xy.2 i ≠ evalTree (S.dec2Y u (S.encMap u xy.1 xy.2) i) xy.1 then (1 : ℝ) else 0)))) =
+        b_star * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
+          ((∑ i : Fin n, if xy.1 i ≠ evalTree (S.dec2X u (S.encMap u xy.1 xy.2) i) xy.2 then (1 : ℝ) else 0) +
+           (∑ i : Fin n, if xy.2 i ≠ evalTree (S.dec2Y u (S.encMap u xy.1 xy.2) i) xy.1 then (1 : ℝ) else 0)) :=
+      (Finset.mul_sum _ _ _).symm
+    rw [hterm1, hterm2, hterm3]
   simp_rw [h_inner_u, mul_neg, Finset.sum_neg_distrib]
   congr 1
   have hD0_eq :
@@ -1085,8 +1085,24 @@ private lemma coding_logW_sum (enc : CrossingEnclosure) {n : ℕ} (hn : 0 < n) (
           ((∑ i : Fin n, if xy.1 i ≠ evalTree (S.dec2X u (S.encMap u xy.1 xy.2) i) xy.2 then (1 : ℝ) else 0) +
            (∑ i : Fin n, if xy.2 i ≠ evalTree (S.dec2Y u (S.encMap u xy.1 xy.2) i) xy.1 then (1 : ℝ) else 0))) := by
     intro u; ring
-  simp_rw [h_pull, Finset.sum_add_distrib, ← Finset.sum_mul, ← Finset.mul_sum,
-    S.hpU_sum, one_mul, hD0_eq, hD2_eq]
+  have h_u_sum :
+      (∑ u : S.U, S.pU u * (2 * (n : ℝ) * Real.log enc.c +
+        a_star * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
+          ((∑ i : Fin n, if xy.1 i ≠ S.dec0X u (S.encMap u xy.1 xy.2) i then (1 : ℝ) else 0) +
+           (∑ i : Fin n, if xy.2 i ≠ S.dec0Y u (S.encMap u xy.1 xy.2) i then (1 : ℝ) else 0)) +
+        b_star * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
+          ((∑ i : Fin n, if xy.1 i ≠ evalTree (S.dec2X u (S.encMap u xy.1 xy.2) i) xy.2 then (1 : ℝ) else 0) +
+           (∑ i : Fin n, if xy.2 i ≠ evalTree (S.dec2Y u (S.encMap u xy.1 xy.2) i) xy.1 then (1 : ℝ) else 0)))) =
+      (∑ u : S.U, S.pU u * (2 * (n : ℝ) * Real.log enc.c)) +
+        a_star * (∑ u : S.U, S.pU u * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
+          ((∑ i : Fin n, if xy.1 i ≠ S.dec0X u (S.encMap u xy.1 xy.2) i then (1 : ℝ) else 0) +
+           (∑ i : Fin n, if xy.2 i ≠ S.dec0Y u (S.encMap u xy.1 xy.2) i then (1 : ℝ) else 0))) +
+        b_star * (∑ u : S.U, S.pU u * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
+          ((∑ i : Fin n, if xy.1 i ≠ evalTree (S.dec2X u (S.encMap u xy.1 xy.2) i) xy.2 then (1 : ℝ) else 0) +
+           (∑ i : Fin n, if xy.2 i ≠ evalTree (S.dec2Y u (S.encMap u xy.1 xy.2) i) xy.1 then (1 : ℝ) else 0))) := by
+    simp_rw [h_pull, Finset.sum_add_distrib]
+    rw [Finset.mul_sum, Finset.mul_sum]
+  rw [h_u_sum, ← Finset.sum_mul, S.hpU_sum, one_mul, hD0_eq, hD2_eq]
   ring
 
 private lemma coding_kl_rel (enc : CrossingEnclosure) {n : ℕ} (hn : 0 < n) (S : CodingScheme n) :
