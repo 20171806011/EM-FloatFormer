@@ -2,15 +2,15 @@
 
 22 December 2026 · LV5 01–05 and R304 I–II · 180 pages
 
-| No. | Preprint PDF | Source | Pages |
-|---|---|---|---:|
-| 01 | [Calibration Timing, Private Timing Randomization, and Online Credit Accounting Under Irreversible Memory Bottlenecks](01-calibration-timing-and-credit-accounting.pdf) | [TeX](01-calibration-timing-and-credit-accounting.tex) | 30 |
-| 02 | [Pointwise-Optimal Causal Erasure Recorders on Public Control Trees and the Complexity of Support Discovery](02-causal-erasure-recorders-and-support-complexity.pdf) | [TeX](02-causal-erasure-recorders-and-support-complexity.tex) | 24 |
-| 03 | [Minimax Coherent-Aperture Delay Limits and Non-Divisible Multi-Block Harmonic Archives](03-coherent-aperture-and-harmonic-archives.pdf) | [TeX](03-coherent-aperture-and-harmonic-archives.tex) | 25 |
-| 04 | [Operational Archive Certificates, Paid Continuation Covers, Coupled Destructive Frontiers, and Irreversible Rollback](04-archive-certificates-coupled-destructive-frontiers.pdf) | [TeX](04-archive-certificates-coupled-destructive-frontiers.tex) | 27 |
-| 05 | [Amortized Noisy Linear Law Acquisition Under Hard Persistent Memory and Autonomous Clocks](05-amortized-noisy-law-acquisition.pdf) | [TeX](05-amortized-noisy-law-acquisition.tex) | 33 |
-| 06 | [Two Adaptive Reads Suffice at the Exact Pairing Frontier: Global Partition Closure, Unilateral Counterexamples, and Fixed-Budget Separations in Post-Sealing Dual-Bank Coding](06-r304-cap-core.pdf) | [TeX](06-r304-cap-core.tex) | 29 |
-| 07 | [Quantitative Stability, Second-Order Asymptotics, and Reuse Phase Transitions for Two-Bank Adaptive Double-Read Archival Coding](07-r304-analytical.pdf) | [TeX](07-r304-analytical.tex) | 12 |
+| No. | Preprint PDF | Source | Pages | Zenodo DOI |
+|---|---|---|---:|---|
+| 01 | [Calibration Timing, Private Timing Randomization, and Online Credit Accounting Under Irreversible Memory Bottlenecks](01-calibration-timing-and-credit-accounting.pdf) | [TeX](01-calibration-timing-and-credit-accounting.tex) | 30 | — |
+| 02 | [Pointwise-Optimal Causal Erasure Recorders on Public Control Trees and the Complexity of Support Discovery](02-causal-erasure-recorders-and-support-complexity.pdf) | [TeX](02-causal-erasure-recorders-and-support-complexity.tex) | 24 | [10.5281/zenodo.25520026](https://doi.org/10.5281/zenodo.25520026) |
+| 03 | [Minimax Coherent-Aperture Delay Limits and Non-Divisible Multi-Block Harmonic Archives](03-coherent-aperture-and-harmonic-archives.pdf) | [TeX](03-coherent-aperture-and-harmonic-archives.tex) | 25 | [10.5281/zenodo.25520077](https://doi.org/10.5281/zenodo.25520077) |
+| 04 | [Operational Archive Certificates, Paid Continuation Covers, Coupled Destructive Frontiers, and Irreversible Rollback](04-archive-certificates-coupled-destructive-frontiers.pdf) | [TeX](04-archive-certificates-coupled-destructive-frontiers.tex) | 27 | [10.5281/zenodo.25520112](https://doi.org/10.5281/zenodo.25520112) |
+| 05 | [Amortized Noisy Linear Law Acquisition Under Hard Persistent Memory and Autonomous Clocks](05-amortized-noisy-law-acquisition.pdf) | [TeX](05-amortized-noisy-law-acquisition.tex) | 33 | [10.5281/zenodo.25520136](https://doi.org/10.5281/zenodo.25520136) |
+| 06 | [Two Adaptive Reads Suffice at the Exact Pairing Frontier: Global Partition Closure, Unilateral Counterexamples, and Fixed-Budget Separations in Post-Sealing Dual-Bank Coding](06-r304-cap-core.pdf) | [TeX](06-r304-cap-core.tex) | 29 | [10.5281/zenodo.25520013](https://doi.org/10.5281/zenodo.25520013) |
+| 07 | [Quantitative Stability, Second-Order Asymptotics, and Reuse Phase Transitions for Two-Bank Adaptive Double-Read Archival Coding](07-r304-analytical.pdf) | [TeX](07-r304-analytical.tex) | 12 | [10.5281/zenodo.25519897](https://doi.org/10.5281/zenodo.25519897) |
 
 ## What was checked
 
