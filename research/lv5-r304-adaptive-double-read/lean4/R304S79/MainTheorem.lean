@@ -229,8 +229,9 @@ private lemma certificate_all_t_le (enc : CrossingEnclosure) (cb : CertificateBr
             (1 - enc.r ^ j) * cb.C_pos w +
             enc.r ^ j * ((1 + cb.τ_coeff w * enc.r ^ (4 : ℤ)) * cb.C_fn w 4) := by
         intro j
-        rw [cb.hC_fn_def, cb.hC_fn_def, cb.hC_pos_def, Finset.mul_sum, Finset.mul_sum,
-          Finset.mul_sum, ← Finset.sum_add_distrib]
+        rw [cb.hC_fn_def, cb.hC_fn_def, cb.hC_pos_def]
+        simp_rw [Finset.mul_sum]
+        rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun e _ => ?_
         exact (hslot_aff e).1 j
       have hC_neg_aff : ∀ j : ℕ,
@@ -240,8 +241,9 @@ private lemma certificate_all_t_le (enc : CrossingEnclosure) (cb : CertificateBr
             enc.r ^ j * (((1 + cb.τ_coeff w * enc.r ^ (-(4 : ℤ))) /
               (cb.τ_coeff w * enc.r ^ (-(4 : ℤ)))) * cb.C_fn w (-(4 : ℤ))) := by
         intro j
-        rw [cb.hC_fn_def, cb.hC_fn_def, cb.hC_neg_def, Finset.mul_sum, Finset.mul_sum,
-          Finset.mul_sum, ← Finset.sum_add_distrib]
+        rw [cb.hC_fn_def, cb.hC_fn_def, cb.hC_neg_def]
+        simp_rw [Finset.mul_sum]
+        rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun e _ => ?_
         exact (hslot_aff e).2 j
       rw [cb.hF_key_def] at hM_pos hM_neg ⊢
@@ -447,7 +449,8 @@ private lemma exists_graphAt_eq {N : ℕ} (G : TwoBankGraph) (hN : G.N = N) :
   rw [← Equiv.prod_comp eV.symm]
   refine Finset.prod_congr rfl fun v _ => ?_
   have hz : eA.symm z (eV.symm v) = z v := by
-    simp [eA]
+    change z (eV (eV.symm v)) = z v
+    rw [eV.apply_symm_apply]
   have heval : g.toGraph.eval (eV.symm v) (eA.symm z) = G.eval v z := by
     cases v with
     | inl x =>
@@ -455,14 +458,16 @@ private lemma exists_graphAt_eq {N : ℕ} (G : TwoBankGraph) (hN : G.N = N) :
         simp only [TwoBankGraph.eval, GraphAt.toGraph, g, evalTree_map]
         congr 1
         ext y
-        simp [eA, eV, eNY]
+        change z (eV (Sum.inr (Fin.cast hNY y))) = z (Sum.inr y)
+        exact congrArg z (congrArg Sum.inr (Fin.ext rfl))
     | inr y =>
         change g.toGraph.eval (Sum.inr (Fin.cast hNY y)) (eA.symm z) = G.eval (Sum.inr y) z
         simp only [TwoBankGraph.eval, GraphAt.toGraph, g]
         congr 1
         · exact congrArg G.treeY (Fin.ext rfl)
         · ext x
-          simp [eA, eV]
+          change z (eV (Sum.inl x)) = z (Sum.inl x)
+          rfl
   simp [W_weight, hz, heval]
 
 /-- **Global partition inequality `Ω(G) ≤ 1`** (`79.md` §1, `SPEC.md` §4.4)
@@ -886,11 +891,19 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
             b_star * (if z v ≠ (S.resGraph u m).eval v z then (1 : ℝ) else 0) +
             Real.log enc.c) := by
       intro u m v z
-      unfold W_weight bitWeight
+      unfold W_weight
       have hbw_pos := bitWeight_pos enc.hq_pos enc.hr_pos (z v) ((S.resGraph u m).eval v z)
-      rw [Real.log_div hbw_pos.ne' enc.hc_pos.ne']
-      cases hz : z v <;> cases he : (z v ≠ (S.resGraph u m).eval v z) <;>
-        simp [bitWeight, hz, he, a_star, b_star] <;> ring
+      have hlog_bw : Real.log (bitWeight enc.q enc.r (z v) ((S.resGraph u m).eval v z)) =
+          -(a_star * (if z v then (1 : ℝ) else 0) +
+            b_star * (if z v ≠ (S.resGraph u m).eval v z then (1 : ℝ) else 0)) := by
+        cases hz : z v <;> by_cases he : z v ≠ (S.resGraph u m).eval v z
+        · simp [bitWeight, hz, he, a_star, b_star]
+        · simp [bitWeight, hz, he, a_star, b_star]
+        · simp [bitWeight, hz, he, a_star, b_star, Real.log_mul enc.hq_pos.ne' enc.hr_pos.ne']
+          ring
+        · simp [bitWeight, hz, he, a_star, b_star]
+      rw [Real.log_div hbw_pos.ne' enc.hc_pos.ne', hlog_bw]
+      ring
     have h_inner_u : ∀ u : S.U,
         (∑ m : S.M, S.pM u m * ∑ z : (S.resGraph u m).Assign, S.piLaw u m z *
           ∑ v : (S.resGraph u m).Vertex, Real.log (W_weight enc (S.resGraph u m) v z)) =
@@ -962,14 +975,14 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
             rw [Fintype.sum_sum_type]
             simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
               Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-            have h0x : (∑ i : Fin n, if z (Sum.inl i) = true then (1 : ℝ) else 0) =
+            have h0x : (∑ i : Fin n, if z (Sum.inl i) then (1 : ℝ) else 0) =
                 ∑ i : Fin n, if xy.1 i ≠ S.dec0X u m i then (1 : ℝ) else 0 := by
               refine Finset.sum_congr rfl fun i _ => ?_
-              rw [hz_inl i, bool_xor_ne_self_left]
-            have h0y : (∑ i : Fin n, if z (Sum.inr i) = true then (1 : ℝ) else 0) =
+              cases h1 : xy.1 i <;> cases h2 : S.dec0X u m i <;> simp [hz_inl i, h1, h2]
+            have h0y : (∑ i : Fin n, if z (Sum.inr i) then (1 : ℝ) else 0) =
                 ∑ i : Fin n, if xy.2 i ≠ S.dec0Y u m i then (1 : ℝ) else 0 := by
               refine Finset.sum_congr rfl fun i _ => ?_
-              rw [hz_inr i, bool_xor_ne_self_left]
+              cases h1 : xy.2 i <;> cases h2 : S.dec0Y u m i <;> simp [hz_inr i, h1, h2]
             have h2x : (∑ i : Fin n, if z (Sum.inl i) ≠ (S.resGraph u m).eval (Sum.inl i) z then (1 : ℝ) else 0) =
                 ∑ i : Fin n, if xy.1 i ≠ evalTree (S.dec2X u m i) xy.2 then (1 : ℝ) else 0 := by
               refine Finset.sum_congr rfl fun i _ => ?_
@@ -1055,7 +1068,7 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
       refine Finset.sum_congr rfl fun xy _ => ?_
       field_simp [h2n_ne]
       ring
-    simp only [mul_add, Finset.sum_add_distrib, ← Finset.mul_sum, S.hpU_sum, one_mul]
+    simp_rw [mul_add]
     calc ∑ u : S.U, (S.pU u * (2 * (n : ℝ) * Real.log enc.c) +
             S.pU u * (a_star * ∑ xy : (Fin n → Bool) × (Fin n → Bool), (1 / 2 : ℝ) ^ (2 * n) *
               ((∑ i : Fin n, if xy.1 i ≠ S.dec0X u (S.encMap u xy.1 xy.2) i then (1 : ℝ) else 0) +

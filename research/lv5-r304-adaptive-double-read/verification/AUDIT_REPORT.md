@@ -1,6 +1,6 @@
 # R304 Gate 1 Audit & Cloud CI Report (FAIL)
 
-- **Timestamp (UTC)**: 2026-12-22T04:32:16Z
+- **Timestamp (UTC)**: 2026-12-22T04:53:07Z
 - **Authoring Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\r304_formalization_and_papers`
 - **Worktree Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization`
 
@@ -14,12 +14,12 @@
 - CI workflow present and valid: .github/workflows/r304-lean-and-audit.yml
 
 ### [PASS] LaTeX Build & Parity
-- paper1_cap_core: 2-pass pdflatex OK (PDF 635848 bytes, sha256=a72e119d604bfd04..., overfull>10pt=0)
-- Parity OK: paper1_cap_core/main.tex (110123 bytes, sha256=4de17b5c5911...)
-- Parity OK: paper1_cap_core/main.pdf (635848 bytes, sha256=ec2e3abfc09a...)
-- paper2_analytical: 2-pass pdflatex OK (PDF 585662 bytes, sha256=45d2dd6557a17300..., overfull>10pt=0)
-- Parity OK: paper2_analytical/main.tex (84714 bytes, sha256=5bbce12d1a52...)
-- Parity OK: paper2_analytical/main.pdf (585662 bytes, sha256=45a723d971e4...)
+- paper1_cap_core: 2-pass pdflatex OK (PDF 636968 bytes, sha256=61ca1a817a42ff08..., overfull>10pt=0)
+- Parity OK: paper1_cap_core/main.tex (110373 bytes, sha256=2de3cf1b2370...)
+- Parity OK: paper1_cap_core/main.pdf (636968 bytes, sha256=3f4f2c786a63...)
+- paper2_analytical: 2-pass pdflatex OK (PDF 587148 bytes, sha256=b3fcef9158eeba3d..., overfull>10pt=0)
+- Parity OK: paper2_analytical/main.tex (85334 bytes, sha256=420c26adbd0b...)
+- Parity OK: paper2_analytical/main.pdf (587148 bytes, sha256=5a8cc5afda5b...)
 
 ### [PASS] Cross-Deliverable Consistency
 - All 4 `R304S79.*` citations in Paper 1 exist verbatim in `.lean` sources.
