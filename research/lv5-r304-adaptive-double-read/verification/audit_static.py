@@ -815,17 +815,21 @@ def parse_ci_log(log_path: Path) -> CheckResult:
 
     raw = log_path.read_text(encoding="utf-8", errors="replace")
 
-    # Strip GitHub Actions log prefix (`job\tstep\ttimestamp `) if present
+    # Strip GitHub Actions log prefix (`job\tstep\ttimestamp `) and skip echoed shell commands (`\x1b[36;1m` or literal `^[[36;1m`)
     cleaned_lines: List[str] = []
     ts_prefix = re.compile(r"^.*?\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+Z\s?")
+    ansi_re = re.compile(r"(?:\x1b|\^\[)\[[0-9;]*m")
     for line in raw.splitlines():
-        cleaned_lines.append(ts_prefix.sub("", line))
+        rest = ts_prefix.sub("", line)
+        if rest.startswith("\x1b[36;1m") or rest.startswith("^[[36;1m") or rest.startswith("[command]"):
+            continue
+        cleaned_lines.append(ansi_re.sub("", rest))
     cleaned = "\n".join(cleaned_lines)
 
     for bad in ("sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"):
         if re.search(rf"\b{re.escape(bad)}\b", cleaned):
             res.passed = False
-            res.details.append(f"Forbidden axiom `{bad}` detected in CI log!")
+            res.details.append(f"Forbidden axiom `{bad}` detected in CI output!")
 
     # Parse Lean `#print axioms` output blocks:
     # Format in Lean 4: `'R304S79.MainTheorem.omega_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]`
@@ -838,13 +842,16 @@ def parse_ci_log(log_path: Path) -> CheckResult:
     )
 
     found_axioms: Dict[str, List[str]] = {}
+    axiom_lines: List[str] = []
     for m in dep_pat.finditer(cleaned):
         name = m.group(1).strip()
         axs = [a.strip() for a in m.group(2).split(",") if a.strip()]
         found_axioms[name] = axs
+        axiom_lines.append(f"'{name}' depends on axioms: [{', '.join(axs)}]")
     for m in nodep_pat.finditer(cleaned):
         name = m.group(1).strip()
         found_axioms[name] = []
+        axiom_lines.append(f"'{name}' does not depend on any axioms")
 
     all_theorems = [
         f"{mod}.{thm}"
@@ -884,6 +891,7 @@ def parse_ci_log(log_path: Path) -> CheckResult:
         res.details.append(
             f"All {len(all_theorems)} §4.5 theorems verified in CI log with axioms subset of {sorted(ALLOWED_AXIOMS)}."
         )
+        res.details.extend(axiom_lines)
 
     return res
 
