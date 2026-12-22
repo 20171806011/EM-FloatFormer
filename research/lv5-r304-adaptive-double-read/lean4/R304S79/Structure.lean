@@ -1247,7 +1247,6 @@ theorem reducible_eq_one_decomposition (enc : CrossingEnclosure)
                 evalTree ((restrictGraph G W u₀_ext).treeY y) v := by
             intro y v
             dsimp only [restrictGraph, u_mix] at y v ⊢
-            rfl
           have h_step1_YX : ∀ (x : Fin (restrictGraph G W u₀_ext).NX)
               (w : Fin (restrictGraph G W u₀_ext).NY → Bool),
               evalTree ((restrictGraph G W u_mix).treeX x) w =
@@ -1261,7 +1260,6 @@ theorem reducible_eq_one_decomposition (enc : CrossingEnclosure)
                 evalTree ((restrictGraph G W u_mix).treeX x) w := by
             intro x w
             dsimp only [restrictGraph, u_mix] at x w ⊢
-            rfl
           have h_step2_XY : ∀ (y : Fin (restrictGraph G W u).NY)
               (v : Fin (restrictGraph G W u).NX → Bool),
               evalTree ((restrictGraph G W u).treeY y) v =
@@ -1450,6 +1448,7 @@ theorem reducible_eq_one_decomposition (enc : CrossingEnclosure)
               = (restrictGraph G W u).eval v (fun v' => w (restrictVertexEquiv G W u v')) := h1'.symm
             _ = (restrictGraph G W u).eval v (fun v' => z (restrictVertexEquiv G W u₀_ext v').1) := by
                   rw [← h3]
+                  rfl
             _ = (restrictGraph G W u₀_ext).eval v (fun v' => z (restrictVertexEquiv G W u₀_ext v').1) := h2
         have hb_P_ext : ∀ k₁ : Fin d_ext.nP,
             eBlock.symm (Sum.inl (finSumFinEquiv (Sum.inl k₁))) = Sum.inl (Sum.inl k₁) := by
@@ -1752,6 +1751,7 @@ theorem extremal_no_unary_const (enc : CrossingEnclosure) (G : TwoBankGraph)
           simp [eA, (restrictVertexEquiv G W (uOf x₀) v).2]
         rw [harg]
         simp only [W_weight, hevV, ← hev, hbit]
+        rfl
     rw [hbranch false, hbranch true, add_comm]
   have hvalid : ∀ x₀ : Bool, ValidRewrite G (deleteVertexGraph G i₀ x₀) := fun x₀ => by
     rw [ValidRewrite, deleteVertexGraph_card]
@@ -2467,7 +2467,9 @@ theorem sum_GA_nonneg (enc : CrossingEnclosure) (sc : StructuralCert enc) (G : T
     have hzero : ∀ v : G.Vertex, v ∉ M → v ∉ U → GA_charge G v = 0 := by
       intro v hvM hvU
       simp only [M, U, Finset.mem_filter, Finset.mem_univ, true_and] at hvM hvU
-      simp [GA_charge, hvM, fun h => hvU ⟨hvM, h⟩]
+      have hnot : ¬ (isA_G G v ∧ indegGe2A_G G v ∧ ∃ u, mutualA_G G v u) :=
+        fun h => hvU ⟨hvM, h⟩
+      simp only [GA_charge, hvM, hnot, ↓reduceIte]
     have hsum_all : (∑ v : G.Vertex, GA_charge G v) =
         (∑ v ∈ M, GA_charge G v) + ∑ v ∈ U, GA_charge G v := by
       rw [← Finset.sum_union hdisj_MU]
