@@ -94,25 +94,43 @@ structure CertificateBridge (enc : CrossingEnclosure) where
   /-- Finite integer check `|t| ≤ M_key k` on each key and local word. -/
   key_local_finite_ok : ∀ {k : LocalKey} (w : LocalWord k) (t : ℤ),
     Int.natAbs t ≤ M_key k → F_key w t / (1 + τ_coeff w * enc.r ^ t) ≤ ε_cert
-  /-- Affine end-segment property of `C_fn` for `M_key = 4` (`t ≥ 4` and `t ≤ -4`). -/
-  key_tail_pos_aff : ∀ {k : LocalKey} (w : LocalWord k), M_key k = 4 → ∀ j : ℕ,
-    (1 + τ_coeff w * enc.r ^ ((4 + j : ℕ) : ℤ)) * C_fn w (4 + j : ℕ) =
-      (1 - enc.r ^ j) * C_pos w + enc.r ^ j * ((1 + τ_coeff w * enc.r ^ (4 : ℤ)) * C_fn w 4)
-  key_tail_neg_aff : ∀ {k : LocalKey} (w : LocalWord k), M_key k = 4 → ∀ j : ℕ,
-    ((1 + τ_coeff w * enc.r ^ (-((4 + j : ℕ) : ℤ))) /
-      (τ_coeff w * enc.r ^ (-((4 + j : ℕ) : ℤ)))) * C_fn w (-((4 + j : ℕ) : ℤ)) =
-      (1 - enc.r ^ j) * C_neg w +
-        enc.r ^ j * (((1 + τ_coeff w * enc.r ^ (-(4 : ℤ))) /
-          (τ_coeff w * enc.r ^ (-(4 : ℤ)))) * C_fn w (-(4 : ℤ)))
   /-- Two tail inequalities verified at `M_key = 4`. -/
   key_tail_ok : ∀ {k : LocalKey} (w : LocalWord k), M_key k = 4 →
     V0 w + C_pos w - 4 * a0 k + τ_coeff w * a1 k * (enc.r ^ 5 / (1 - enc.r)) ≤ ε_cert ∧
     V1 w + C_neg w - 4 * a1 k + (τ_coeff w)⁻¹ * a0 k * (enc.r ^ 5 / (1 - enc.r)) ≤ ε_cert
-  /-- 7-node decreasing grid and 11 piecewise-linear bilinear tables (`bounds.md` §2). -/
+  /-- 7-node decreasing grid anchored to `enc.R_H` (`bounds.md` §2–§3.1). -/
   grid7 : Fin 7 → ℝ
   hgrid0 : grid7 0 = 1
+  hgrid1 : grid7 1 = enc.R_H ^ (-2 : ℤ) / (1 + enc.R_H ^ (-2 : ℤ))
+  hgrid5 : grid7 5 = enc.R_H ^ 2 / (1 + enc.R_H ^ 2)
   hgrid6 : grid7 6 = 0
   hgrid_mono : ∀ i : Fin 6, grid7 i.succ ≤ grid7 i.castSucc
+  /-- 2-site conditional slots forming `C_fn w t` (`bounds.md` §2, §3.1). -/
+  SlotIdx : ∀ {k : LocalKey}, LocalWord k → Type
+  instFintypeSlot : ∀ {k : LocalKey} (w : LocalWord k), Fintype (SlotIdx w)
+  slotA : ∀ {k : LocalKey} {w : LocalWord k}, SlotIdx w → Bool → Bool
+  slotB : ∀ {k : LocalKey} {w : LocalWord k}, SlotIdx w → Bool → Bool
+  slotS : ∀ {k : LocalKey} {w : LocalWord k}, SlotIdx w → Bool
+  slotShift : ∀ {k : LocalKey} {w : LocalWord k}, SlotIdx w → ℤ
+  hslotShift : ∀ {k : LocalKey} {w : LocalWord k} (e : SlotIdx w),
+    -2 ≤ slotShift e ∧ slotShift e ≤ 2
+  slotU : ∀ {k : LocalKey} {w : LocalWord k}, SlotIdx w → ℝ → ℝ
+  hslotU_PL : ∀ {k : LocalKey} {w : LocalWord k} (e : SlotIdx w),
+    PiecewiseLinearOn7 grid7 (slotU e)
+  hslot_tau : ∀ {k : LocalKey} {w : LocalWord k} (e : SlotIdx w) (t : ℤ),
+    τ_coeff w * enc.r ^ t =
+      (K_pair enc.q enc.r (slotA e) (slotB e) true (slotS e) /
+       K_pair enc.q enc.r (slotA e) (slotB e) false (slotS e)) *
+      enc.r ^ (t + slotShift e)
+  hC_fn_def : ∀ {k : LocalKey} (w : LocalWord k) (t : ℤ),
+    C_fn w t =
+      ∑ e : SlotIdx w,
+        slotU e (p_of_int enc.r (t + slotShift e)) /
+        D_AB enc.q enc.r (slotA e) (slotB e) (slotS e) (p_of_int enc.r (t + slotShift e))
+  hC_pos_def : ∀ {k : LocalKey} (w : LocalWord k),
+    C_pos w = ∑ e : SlotIdx w, slotU e 0 / D_AB enc.q enc.r (slotA e) (slotB e) (slotS e) 0
+  hC_neg_def : ∀ {k : LocalKey} (w : LocalWord k),
+    C_neg w = ∑ e : SlotIdx w, slotU e 1 / D_AB enc.q enc.r (slotA e) (slotB e) (slotS e) 1
   U_AB0 : Fin 11 → ℝ → ℝ
   U_AB1 : Fin 11 → ℝ → ℝ
   U_BA0 : Fin 11 → ℝ → ℝ
@@ -129,7 +147,7 @@ structure CertificateBridge (enc : CrossingEnclosure) where
   ties the 3-order entropy upper bound, zero-sum edge charges, rewrite expectations,
   bilinear 2-site expectations, and `G_A / G_B` counts to `F_key w t / (1 + τ r^t)`. -/
   key_assignment_bridge :
-    ∀ (sc : StructuralCert enc) (G : TwoBankGraph),
+    ∀ (G : TwoBankGraph),
       IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G → ExtremalRewriteBound enc G →
       ∃ (L : G.Vertex → G.Assign → ℝ)
         (rewTerm : G.Vertex → G.Assign → ℝ)
@@ -154,9 +172,11 @@ structure CertificateBridge (enc : CrossingEnclosure) where
               ((1 + β_ent) * Real.log (W_weight enc G v (mergeVertex v b z_ext)) +
                 L v (mergeVertex v b z_ext) + zeroSum v (mergeVertex v b z_ext) -
                 rewTerm v (mergeVertex v b z_ext) + bilinTerm v (mergeVertex v b z_ext) +
-                (gA_coeff * (GA_charge sc G v : ℝ) + gB_coeff * (GB_charge sc G v : ℝ)))) ≤
+                (gA_coeff * (GA_charge G v : ℝ) + gB_coeff * (GB_charge G v : ℝ)))) ≤
             (∑ b : Bool, gibbsLaw enc G (mergeVertex v b z_ext)) *
               ((1 + β_ent) * (F_key w t / (1 + τ_coeff w * enc.r ^ t))))
+
+attribute [instance] CertificateBridge.instFintypeSlot
 
 private lemma certificate_all_t_le (enc : CrossingEnclosure) (cb : CertificateBridge enc)
     {k : cb.LocalKey} (w : cb.LocalWord k) (t : ℤ)
@@ -174,8 +194,58 @@ private lemma certificate_all_t_le (enc : CrossingEnclosure) (cb : CertificateBr
         cb.key_local_finite_ok w 4 (by rw [hM4]; decide)
       have hM_neg : cb.F_key w (-4) / (1 + cb.τ_coeff w * enc.r ^ (-(4 : ℤ))) ≤ cb.ε_cert :=
         cb.key_local_finite_ok w (-4) (by rw [hM4]; decide)
+      have hslot_aff : ∀ e : cb.SlotIdx w,
+          (∀ j : ℕ,
+            (1 + cb.τ_coeff w * enc.r ^ ((4 + j : ℕ) : ℤ)) *
+              (cb.slotU e (p_of_int enc.r (((4 + j : ℕ) : ℤ) + cb.slotShift e)) /
+                D_AB enc.q enc.r (cb.slotA e) (cb.slotB e) (cb.slotS e)
+                  (p_of_int enc.r (((4 + j : ℕ) : ℤ) + cb.slotShift e))) =
+              (1 - enc.r ^ j) *
+                (cb.slotU e 0 / D_AB enc.q enc.r (cb.slotA e) (cb.slotB e) (cb.slotS e) 0) +
+              enc.r ^ j * ((1 + cb.τ_coeff w * enc.r ^ (4 : ℤ)) *
+                (cb.slotU e (p_of_int enc.r ((4 : ℤ) + cb.slotShift e)) /
+                  D_AB enc.q enc.r (cb.slotA e) (cb.slotB e) (cb.slotS e)
+                    (p_of_int enc.r ((4 : ℤ) + cb.slotShift e))))) ∧
+          (∀ j : ℕ,
+            ((1 + cb.τ_coeff w * enc.r ^ (-((4 + j : ℕ) : ℤ))) /
+              (cb.τ_coeff w * enc.r ^ (-((4 + j : ℕ) : ℤ)))) *
+              (cb.slotU e (p_of_int enc.r (-((4 + j : ℕ) : ℤ) + cb.slotShift e)) /
+                D_AB enc.q enc.r (cb.slotA e) (cb.slotB e) (cb.slotS e)
+                  (p_of_int enc.r (-((4 + j : ℕ) : ℤ) + cb.slotShift e))) =
+              (1 - enc.r ^ j) *
+                (cb.slotU e 1 / D_AB enc.q enc.r (cb.slotA e) (cb.slotB e) (cb.slotS e) 1) +
+              enc.r ^ j * (((1 + cb.τ_coeff w * enc.r ^ (-(4 : ℤ))) /
+                (cb.τ_coeff w * enc.r ^ (-(4 : ℤ)))) *
+                (cb.slotU e (p_of_int enc.r (-(4 : ℤ) + cb.slotShift e)) /
+                  D_AB enc.q enc.r (cb.slotA e) (cb.slotB e) (cb.slotS e)
+                    (p_of_int enc.r (-(4 : ℤ) + cb.slotShift e))))) := fun e =>
+        two_site_tail_affine_of_grid7 enc.q enc.r enc.R_H (cb.τ_coeff w)
+          enc.hq_pos enc.hr_pos enc.hr_box.2 enc.hR_H_lt_half (cb.hτ_pos w)
+          (cb.slotA e) (cb.slotB e) (cb.slotS e) (cb.slotShift e)
+          (cb.hslotShift e).1 (cb.hslotShift e).2 cb.grid7 cb.hgrid0 cb.hgrid1
+          cb.hgrid5 cb.hgrid6 (cb.slotU e) (cb.hslotU_PL e) 4 le_rfl (cb.hslot_tau e)
+      have hC_pos_aff : ∀ j : ℕ,
+          (1 + cb.τ_coeff w * enc.r ^ ((4 + j : ℕ) : ℤ)) * cb.C_fn w (4 + j : ℕ) =
+            (1 - enc.r ^ j) * cb.C_pos w +
+            enc.r ^ j * ((1 + cb.τ_coeff w * enc.r ^ (4 : ℤ)) * cb.C_fn w 4) := by
+        intro j
+        rw [cb.hC_fn_def, cb.hC_fn_def, cb.hC_pos_def, Finset.mul_sum, Finset.mul_sum,
+          Finset.mul_sum, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun e _ => ?_
+        exact (hslot_aff e).1 j
+      have hC_neg_aff : ∀ j : ℕ,
+          ((1 + cb.τ_coeff w * enc.r ^ (-((4 + j : ℕ) : ℤ))) /
+            (cb.τ_coeff w * enc.r ^ (-((4 + j : ℕ) : ℤ)))) * cb.C_fn w (-((4 + j : ℕ) : ℤ)) =
+            (1 - enc.r ^ j) * cb.C_neg w +
+            enc.r ^ j * (((1 + cb.τ_coeff w * enc.r ^ (-(4 : ℤ))) /
+              (cb.τ_coeff w * enc.r ^ (-(4 : ℤ)))) * cb.C_fn w (-(4 : ℤ))) := by
+        intro j
+        rw [cb.hC_fn_def, cb.hC_fn_def, cb.hC_neg_def, Finset.mul_sum, Finset.mul_sum,
+          Finset.mul_sum, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun e _ => ?_
+        exact (hslot_aff e).2 j
       rw [cb.hF_key_def] at hM_pos hM_neg ⊢
-      rcases Int.lt_or_ge 4 t with hgt | _hle
+      rcases lt_or_ge 4 t with hgt | _hle
       · have hex : ∃ j : ℕ, t = ((4 + j : ℕ) : ℤ) := by
           refine ⟨(t - 4).toNat, ?_⟩
           omega
@@ -184,7 +254,7 @@ private lemma certificate_all_t_le (enc : CrossingEnclosure) (cb : CertificateBr
           (cb.τ_coeff w) enc.r (cb.C_pos w) cb.ε_cert (cb.C_fn w) 4
           enc.hr_pos enc.hr_lt_half (cb.hτ_pos w)
           (cb.ha0 k) (cb.hb0 k) (cb.ha1 k) (cb.hb1 k)
-          hM_pos htail.1 (cb.key_tail_pos_aff w hM4) j
+          hM_pos htail.1 hC_pos_aff j
       · have hlt : t < -4 := by omega
         have hex : ∃ j : ℕ, t = -((4 + j : ℕ) : ℤ) := by
           refine ⟨(-t - 4).toNat, ?_⟩
@@ -194,14 +264,14 @@ private lemma certificate_all_t_le (enc : CrossingEnclosure) (cb : CertificateBr
           (cb.τ_coeff w) enc.r (cb.C_neg w) cb.ε_cert (cb.C_fn w) 4
           enc.hr_pos enc.hr_lt_half (cb.hτ_pos w)
           (cb.ha0 k) (cb.hb0 k) (cb.ha1 k) (cb.hb1 k)
-          hM_neg htail.2 (cb.key_tail_neg_aff w hM4) j
+          hM_neg htail.2 hC_neg_aff j
 
 /-- **Impossibility of extremal strongly connected non-P/A counterexamples** (`79.md` §2.1–§2.3). -/
 theorem extremal_scc_impossible (enc : CrossingEnclosure) (sc : StructuralCert enc)
     (cb : CertificateBridge enc) (G : TwoBankGraph)
     (hscc : IsSCC G) (hge : 1 ≤ Omega_part enc G) (hnotPA : ¬ IsPADecomp G)
     (hext : ExtremalRewriteBound enc G) : False := by
-  rcases cb.key_assignment_bridge sc G hscc hge hnotPA hext with
+  rcases cb.key_assignment_bridge G hscc hge hnotPA hext with
     ⟨L, rewTerm, zeroSum, bilinTerm, EIdx, hFinE, ew, em, ep, ew_p,
      hEnt, hRew, hZero, hEdgeB, hBilin, hLocal⟩
   let _ := hFinE
@@ -224,13 +294,13 @@ theorem extremal_scc_impossible (enc : CrossingEnclosure) (sc : StructuralCert e
       (cb.U_AB0 (em e)) (cb.U_AB1 (em e)) (cb.U_BA0 (em e)) (cb.U_BA1 (em e))
       (cb.hPL0 (em e)) (cb.hPL1 (em e)) (cb.hPL2 (em e)) (cb.hPL3 (em e))
       (cb.bilinear_nodes_nonneg (em e)) (ep e) (ew_p e) hep0 hep1 hew0 hew1
-  have hGA_nonneg : 0 ≤ ∑ v : G.Vertex, (GA_charge sc G v : ℝ) := by
+  have hGA_nonneg : 0 ≤ ∑ v : G.Vertex, (GA_charge G v : ℝ) := by
     exact_mod_cast sum_GA_nonneg enc sc G hscc hge hnotPA hext
-  have hGB_nonneg : 0 ≤ ∑ v : G.Vertex, (GB_charge sc G v : ℝ) := by
+  have hGB_nonneg : 0 ≤ ∑ v : G.Vertex, (GB_charge G v : ℝ) := by
     exact_mod_cast sum_GB_nonneg enc sc G hscc hge hnotPA hext
   have hG_sum_nonneg :
-      0 ≤ ∑ v : G.Vertex, (cb.gA_coeff * (GA_charge sc G v : ℝ) +
-        cb.gB_coeff * (GB_charge sc G v : ℝ)) := by
+      0 ≤ ∑ v : G.Vertex, (cb.gA_coeff * (GA_charge G v : ℝ) +
+        cb.gB_coeff * (GB_charge G v : ℝ)) := by
     simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum]
     exact add_nonneg (mul_nonneg cb.hgA_nonneg hGA_nonneg) (mul_nonneg cb.hgB_nonneg hGB_nonneg)
   have hZero_sum : ∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z * zeroSum v z = 0 := by
@@ -239,12 +309,12 @@ theorem extremal_scc_impossible (enc : CrossingEnclosure) (sc : StructuralCert e
     rw [← Finset.mul_sum, hZero z, mul_zero]
   have hG_exp_nonneg :
       0 ≤ ∑ v : G.Vertex, ∑ z : G.Assign,
-        gibbsLaw enc G z * (cb.gA_coeff * (GA_charge sc G v : ℝ) +
-          cb.gB_coeff * (GB_charge sc G v : ℝ)) := by
+        gibbsLaw enc G z * (cb.gA_coeff * (GA_charge G v : ℝ) +
+          cb.gB_coeff * (GB_charge G v : ℝ)) := by
     have hconst : ∀ v : G.Vertex,
-        (∑ z : G.Assign, gibbsLaw enc G z * (cb.gA_coeff * (GA_charge sc G v : ℝ) +
-          cb.gB_coeff * (GB_charge sc G v : ℝ))) =
-        cb.gA_coeff * (GA_charge sc G v : ℝ) + cb.gB_coeff * (GB_charge sc G v : ℝ) := by
+        (∑ z : G.Assign, gibbsLaw enc G z * (cb.gA_coeff * (GA_charge G v : ℝ) +
+          cb.gB_coeff * (GB_charge G v : ℝ))) =
+        cb.gA_coeff * (GA_charge G v : ℝ) + cb.gB_coeff * (GB_charge G v : ℝ) := by
       intro v
       rw [← Finset.sum_mul, sum_gibbsLaw enc G, one_mul]
     simp_rw [hconst]
@@ -253,7 +323,7 @@ theorem extremal_scc_impossible (enc : CrossingEnclosure) (sc : StructuralCert e
       (∑ z : G.Assign, gibbsLaw enc G z *
         ((1 + cb.β_ent) * Real.log (W_weight enc G v z) + L v z + zeroSum v z -
           rewTerm v z + bilinTerm v z +
-          (cb.gA_coeff * (GA_charge sc G v : ℝ) + cb.gB_coeff * (GB_charge sc G v : ℝ)))) ≤
+          (cb.gA_coeff * (GA_charge G v : ℝ) + cb.gB_coeff * (GB_charge G v : ℝ)))) ≤
       (1 + cb.β_ent) * cb.ε_cert := by
     intro v
     rw [← Equiv.sum_comp (vertexAssignEquiv G v).symm, Fintype.sum_prod_type_right]
@@ -264,7 +334,7 @@ theorem extremal_scc_impossible (enc : CrossingEnclosure) (sc : StructuralCert e
             zeroSum v ((vertexAssignEquiv G v).symm (b, z_ext)) -
             rewTerm v ((vertexAssignEquiv G v).symm (b, z_ext)) +
             bilinTerm v ((vertexAssignEquiv G v).symm (b, z_ext)) +
-            (cb.gA_coeff * (GA_charge sc G v : ℝ) + cb.gB_coeff * (GB_charge sc G v : ℝ)))) ≤
+            (cb.gA_coeff * (GA_charge G v : ℝ) + cb.gB_coeff * (GB_charge G v : ℝ)))) ≤
         (∑ b : Bool, gibbsLaw enc G (mergeVertex v b z_ext)) * ((1 + cb.β_ent) * cb.ε_cert) := by
       intro z_ext
       rcases hLocal v z_ext with ⟨w, t, ht0, ht1, hle⟩
@@ -293,7 +363,7 @@ theorem extremal_scc_impossible (enc : CrossingEnclosure) (sc : StructuralCert e
       (∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z *
         ((1 + cb.β_ent) * Real.log (W_weight enc G v z) + L v z + zeroSum v z -
           rewTerm v z + bilinTerm v z +
-          (cb.gA_coeff * (GA_charge sc G v : ℝ) + cb.gB_coeff * (GB_charge sc G v : ℝ)))) ≤
+          (cb.gA_coeff * (GA_charge G v : ℝ) + cb.gB_coeff * (GB_charge G v : ℝ)))) ≤
       (1 + cb.β_ent) * (G.N : ℝ) * cb.ε_cert := by
     calc (∑ v : G.Vertex, _)
         ≤ ∑ _v : G.Vertex, ((1 + cb.β_ent) * cb.ε_cert) :=
@@ -305,14 +375,14 @@ theorem extremal_scc_impossible (enc : CrossingEnclosure) (sc : StructuralCert e
       (∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z *
         ((1 + cb.β_ent) * Real.log (W_weight enc G v z) + L v z + zeroSum v z -
           rewTerm v z + bilinTerm v z +
-          (cb.gA_coeff * (GA_charge sc G v : ℝ) + cb.gB_coeff * (GB_charge sc G v : ℝ)))) =
+          (cb.gA_coeff * (GA_charge G v : ℝ) + cb.gB_coeff * (GB_charge G v : ℝ)))) =
       (1 + cb.β_ent) * (∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z * Real.log (W_weight enc G v z)) +
         (∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z * L v z) +
         (∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z * zeroSum v z) -
         (∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z * rewTerm v z) +
         (∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z * bilinTerm v z) +
         (∑ v : G.Vertex, ∑ z : G.Assign, gibbsLaw enc G z *
-          (cb.gA_coeff * (GA_charge sc G v : ℝ) + cb.gB_coeff * (GB_charge sc G v : ℝ))) := by
+          (cb.gA_coeff * (GA_charge G v : ℝ) + cb.gB_coeff * (GB_charge G v : ℝ))) := by
     simp only [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
     congr 1; congr 1; congr 1; congr 1; congr 1
     refine Finset.sum_congr rfl fun v _ => Finset.sum_congr rfl fun z _ => by ring
@@ -359,12 +429,17 @@ private lemma exists_graphAt_eq {N : ℕ} (G : TwoBankGraph) (hN : G.N = N) :
   let nx : Fin (N + 1) := ⟨G.NX, Nat.lt_succ_of_le hNX⟩
   let g : GraphAt N :=
     ⟨nx,
-      (fun x => mapReadTree (Fin.cast hNY.symm) (G.treeX x),
-       fun y => mapReadTree (Fin.cast hNX.symm) (G.treeY (Fin.cast hNY.symm y)))⟩
+      (fun x => mapReadTree (Fin.cast hNY) (G.treeX x),
+       fun y => G.treeY (Fin.cast hNY.symm y))⟩
   refine ⟨g, rfl, hNY.symm, ?_⟩
   intro enc
+  let eNY : Fin (N - G.NX) ≃ Fin G.NY :=
+    { toFun := Fin.cast hNY.symm
+      invFun := Fin.cast hNY
+      left_inv := fun i => by ext; rfl
+      right_inv := fun i => by ext; rfl }
   let eV : g.toGraph.Vertex ≃ G.Vertex :=
-    Equiv.sumCongr (Equiv.refl (Fin G.NX)) (Equiv.cast (congrArg Fin hNY.symm))
+    Equiv.sumCongr (Equiv.refl (Fin G.NX)) eNY
   let eA : g.toGraph.Assign ≃ G.Assign := Equiv.arrowCongr eV (Equiv.refl Bool)
   unfold Omega_part
   rw [← Equiv.sum_comp eA.symm]
@@ -376,17 +451,18 @@ private lemma exists_graphAt_eq {N : ℕ} (G : TwoBankGraph) (hN : G.N = N) :
   have heval : g.toGraph.eval (eV.symm v) (eA.symm z) = G.eval v z := by
     cases v with
     | inl x =>
-        simp only [eV, Equiv.sumCongr_symm, Equiv.refl_symm, Equiv.symm_apply_apply,
-          Equiv.sumCongr_apply, Sum.map_inl, Equiv.refl_apply, TwoBankGraph.eval,
-          GraphAt.toGraph, g, evalTree_map]
+        change g.toGraph.eval (Sum.inl x) (eA.symm z) = G.eval (Sum.inl x) z
+        simp only [TwoBankGraph.eval, GraphAt.toGraph, g, evalTree_map]
         congr 1
+        ext y
+        simp [eA, eV, eNY]
     | inr y =>
-        simp only [eV, Equiv.sumCongr_symm, Equiv.refl_symm, Equiv.cast_symm,
-          Equiv.sumCongr_apply, Sum.map_inr, Equiv.cast_apply, TwoBankGraph.eval,
-          GraphAt.toGraph, g, evalTree_map]
+        change g.toGraph.eval (Sum.inr (Fin.cast hNY y)) (eA.symm z) = G.eval (Sum.inr y) z
+        simp only [TwoBankGraph.eval, GraphAt.toGraph, g]
         congr 1
-        · ext y'; simp
-        · exact congrArg G.treeY (by simp)
+        · exact congrArg G.treeY (Fin.ext rfl)
+        · ext x
+          simp [eA, eV]
   simp [W_weight, hz, heval]
 
 /-- **Global partition inequality `Ω(G) ≤ 1`** (`79.md` §1, `SPEC.md` §4.4)
@@ -396,14 +472,14 @@ theorem omega_le_one (enc : CrossingEnclosure) (sc : StructuralCert enc)
     Omega_part enc G ≤ 1 := by
   classical
   by_contra hgt
-  push_neg at hgt
+  push Not at hgt
   have hex : ∃ n : ℕ, ∃ H : TwoBankGraph, H.N = n ∧ 1 < Omega_part enc H := ⟨G.N, G, rfl, hgt⟩
   let n₀ := Nat.find hex
   have hn₀_spec : ∃ H : TwoBankGraph, H.N = n₀ ∧ 1 < Omega_part enc H := Nat.find_spec hex
   have hn₀_min : ∀ H : TwoBankGraph, H.N < n₀ → Omega_part enc H ≤ 1 := by
     intro H hlt
     by_contra hH
-    push_neg at hH
+    push Not at hH
     exact Nat.find_min hex hlt ⟨H, rfl, hH⟩
   rcases hn₀_spec with ⟨H₀, hH₀_N, hH₀_gt⟩
   rcases exists_graphAt_eq H₀ hH₀_N with ⟨g₀, _, _, hΩ₀⟩
@@ -845,8 +921,10 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
           · exfalso
             have hle : (1 / 2 : ℝ) ^ (2 * n) ≤ S.pM u m := by
               unfold CodingScheme.pM
-              refine Finset.single_le_sum (fun xy' _ => by split_ifs <;> positivity)
-                (Finset.mem_univ xy) |>.trans_eq' (by simp [henc])
+              have hmem := Finset.single_le_sum (f := fun xy' : (Fin n → Bool) × (Fin n → Bool) =>
+                if S.encMap u xy'.1 xy'.2 = m then (1 / 2 : ℝ) ^ (2 * n) else 0)
+                (fun _ _ => by split_ifs <;> positivity) (Finset.mem_univ xy)
+              simpa [henc] using hmem
             have hpos : (0 : ℝ) < (1 / 2 : ℝ) ^ (2 * n) := by positivity
             linarith
           · simp [henc]
@@ -1069,9 +1147,9 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
       linarith
     have hlin : 0 ≤ a_star * (S.D0 - d - γ_star) + b_star * (S.D2 - γ_star) := by
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hneg : 2 * (n : ℝ) * (a_star * (S.D0 - d - γ_star) + b_star * (S.D2 - γ_star)) < 0 :=
-        mul_neg_of_pos_of_neg (by positivity) hlt
+        mul_neg_of_pos_of_neg (mul_pos (by norm_num) hn_pos) hlt
       linarith
     have hmax1 : S.D0 - d - γ_star ≤ max (S.D0 - d) S.D2 - γ_star := by
       linarith [le_max_left (S.D0 - d) S.D2]

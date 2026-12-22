@@ -1,7 +1,8 @@
-import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.BigOperators
@@ -31,7 +32,7 @@ Faithful Lean 4.36.0 formalization of `supplements/79.md` (§1, §2.1, §2.4) an
 
 namespace R304S79.Structure
 
-open scoped BigOperators
+open scoped BigOperators Finset
 
 section PolynomialsAndCrossing
 
@@ -72,7 +73,8 @@ lemma CrossingEnclosure.hc_gt_one (enc : CrossingEnclosure) : 1 < enc.c := by
   have hsq : 1 < enc.c ^ 2 := by
     rw [enc.hc_sq, P_poly]
     have hq2 : 0 < enc.q ^ 2 := sq_pos_of_pos enc.hq_pos
-    have h2qr : 0 < 2 * enc.q * enc.r ^ 2 := by positivity
+    have h2qr : 0 < 2 * enc.q * enc.r ^ 2 :=
+      mul_pos (mul_pos (by norm_num) enc.hq_pos) (sq_pos_of_pos enc.hr_pos)
     linarith
   nlinarith [enc.hc_pos]
 
@@ -427,7 +429,7 @@ lemma isPADecomp_empty (G : TwoBankGraph) (hN : G.N = 0) : IsPADecomp G := by
 
 private lemma P_pair_weight_sum (q r : ℝ) :
     ∑ p : Bool × Bool, bitWeight q r p.1 p.2 * bitWeight q r p.2 p.1 = P_poly q r := by
-  simp only [Fintype.sum_prod_type, Fintype.sum_bool, bitWeight, P_poly]
+  simp [Fintype.sum_prod_type, Fintype.sum_bool, bitWeight, P_poly]
   ring
 
 private lemma A_quad_weight_sum (q r : ℝ) :
@@ -436,7 +438,7 @@ private lemma A_quad_weight_sum (q r : ℝ) :
       bitWeight q r a.1.2 (a.2.1 && a.2.2) *
       bitWeight q r a.2.1 (a.1.1 && a.1.2) *
       bitWeight q r a.2.2 (a.1.1 && a.1.2) = A_poly q r := by
-  simp only [Fintype.sum_prod_type, Fintype.sum_bool, bitWeight, A_poly]
+  simp [Fintype.sum_prod_type, Fintype.sum_bool, bitWeight, A_poly]
   ring
 
 /-- Every P/A-decomposable graph has partition value `Ω(G) = 1`. -/
@@ -514,9 +516,15 @@ theorem Omega_part_eq_one_of_isPADecomp (enc : CrossingEnclosure) {G : TwoBankGr
                 rw [this]
             | inr ks =>
                 rcases ks with ⟨k, s⟩
-                cases s <;> dsimp <;>
-                · have : d.equivX.symm (Sum.inr (k, _)) = x := by rw [← hx, Equiv.symm_apply_apply]
-                  rw [this]
+                cases s with
+                | false =>
+                    dsimp
+                    have : d.equivX.symm (Sum.inr (k, false)) = x := by rw [← hx, Equiv.symm_apply_apply]
+                    rw [this]
+                | true =>
+                    dsimp
+                    have : d.equivX.symm (Sum.inr (k, true)) = x := by rw [← hx, Equiv.symm_apply_apply]
+                    rw [this]
         | inr y =>
             dsimp [eV]
             cases hy : d.equivY y with
@@ -526,9 +534,15 @@ theorem Omega_part_eq_one_of_isPADecomp (enc : CrossingEnclosure) {G : TwoBankGr
                 rw [this]
             | inr ks =>
                 rcases ks with ⟨k, s⟩
-                cases s <;> dsimp <;>
-                · have : d.equivY.symm (Sum.inr (k, _)) = y := by rw [← hy, Equiv.symm_apply_apply]
-                  rw [this]
+                cases s with
+                | false =>
+                    dsimp
+                    have : d.equivY.symm (Sum.inr (k, false)) = y := by rw [← hy, Equiv.symm_apply_apply]
+                    rw [this]
+                | true =>
+                    dsimp
+                    have : d.equivY.symm (Sum.inr (k, true)) = y := by rw [← hy, Equiv.symm_apply_apply]
+                    rw [this]
       right_inv := fun f => by
         ext k <;> simp [eV] }
   unfold Omega_part
@@ -551,16 +565,23 @@ theorem Omega_part_eq_one_of_isPADecomp (enc : CrossingEnclosure) {G : TwoBankGr
     congr 1
     · refine Finset.prod_congr rfl fun k _ => ?_
       rw [Fintype.prod_bool]
-      simp only [eV, Equiv.coe_fn_symm_mk]
+      have hv0 : eV.symm (Sum.inl (k, false)) = Sum.inl (d.equivX.symm (Sum.inl k)) := rfl
+      have hv1 : eV.symm (Sum.inl (k, true)) = Sum.inr (d.equivY.symm (Sum.inl k)) := rfl
       have hx : z (Sum.inl (d.equivX.symm (Sum.inl k))) = (f.1 k).1 :=
         congrArg (fun p => (p.1 k).1) hz
       have hy : z (Sum.inr (d.equivY.symm (Sum.inl k))) = (f.1 k).2 :=
         congrArg (fun p => (p.1 k).2) hz
-      simp only [W_weight, d.p_evalX k z, d.p_evalY k z, hx, hy]
+      rw [hv0, hv1]
+      dsimp [W_weight]
+      rw [d.p_evalX k z, d.p_evalY k z, hx, hy]
       ring
     · refine Finset.prod_congr rfl fun k _ => ?_
-      rw [Fintype.prod_bool]
-      simp only [Fintype.prod_prod_type, Fintype.prod_bool, eV, Equiv.coe_fn_symm_mk]
+      rw [Fintype.prod_prod_type]
+      simp only [Fintype.prod_bool]
+      have hff : eV.symm (Sum.inr (k, (false, false))) = Sum.inl (d.equivX.symm (Sum.inr (k, false))) := rfl
+      have hft : eV.symm (Sum.inr (k, (false, true))) = Sum.inl (d.equivX.symm (Sum.inr (k, true))) := rfl
+      have htf : eV.symm (Sum.inr (k, (true, false))) = Sum.inr (d.equivY.symm (Sum.inr (k, false))) := rfl
+      have htt : eV.symm (Sum.inr (k, (true, true))) = Sum.inr (d.equivY.symm (Sum.inr (k, true))) := rfl
       have hx0 : z (Sum.inl (d.equivX.symm (Sum.inr (k, false)))) = (f.2 k).1.1 :=
         congrArg (fun p => (p.2 k).1.1) hz
       have hx1 : z (Sum.inl (d.equivX.symm (Sum.inr (k, true)))) = (f.2 k).1.2 :=
@@ -569,13 +590,15 @@ theorem Omega_part_eq_one_of_isPADecomp (enc : CrossingEnclosure) {G : TwoBankGr
         congrArg (fun p => (p.2 k).2.1) hz
       have hy1 : z (Sum.inr (d.equivY.symm (Sum.inr (k, true)))) = (f.2 k).2.2 :=
         congrArg (fun p => (p.2 k).2.2) hz
-      simp only [W_weight, d.a_evalX k false z, d.a_evalX k true z,
-        d.a_evalY k false z, d.a_evalY k true z, hx0, hx1, hy0, hy1]
+      rw [hff, hft, htf, htt]
+      dsimp [W_weight]
+      rw [d.a_evalX k false z, d.a_evalX k true z, d.a_evalY k false z, d.a_evalY k true z,
+        hx0, hx1, hy0, hy1]
       ring
   simp_rw [hprod]
   have hPsum : (∑ f1 : Fin d.nP → Bool × Bool, ∏ k : Fin d.nP,
       (bitWeight enc.q enc.r (f1 k).1 (f1 k).2 * bitWeight enc.q enc.r (f1 k).2 (f1 k).1) / enc.c ^ 2) = 1 := by
-    rw [← Fintype.piFinset_univ, Finset.sum_prod_piFinset]
+    rw [Fintype.sum_prod]
     refine Finset.prod_eq_one fun k _ => ?_
     rw [← Finset.sum_div, P_pair_weight_sum, ← enc.hc_sq, div_self (pow_ne_zero 2 enc.hc_pos.ne')]
   have hAsum : (∑ f2 : Fin d.nA → (Bool × Bool) × (Bool × Bool), ∏ k : Fin d.nA,
@@ -583,7 +606,7 @@ theorem Omega_part_eq_one_of_isPADecomp (enc : CrossingEnclosure) {G : TwoBankGr
        bitWeight enc.q enc.r (f2 k).1.2 ((f2 k).2.1 && (f2 k).2.2) *
        bitWeight enc.q enc.r (f2 k).2.1 ((f2 k).1.1 && (f2 k).1.2) *
        bitWeight enc.q enc.r (f2 k).2.2 ((f2 k).1.1 && (f2 k).1.2)) / enc.c ^ 4) = 1 := by
-    rw [← Fintype.piFinset_univ, Finset.sum_prod_piFinset]
+    rw [Fintype.sum_prod]
     refine Finset.prod_eq_one fun k _ => ?_
     rw [← Finset.sum_div, A_quad_weight_sum, enc.hc_pow4, div_self (pow_ne_zero 4 enc.hc_pos.ne')]
   rw [Fintype.sum_prod_type]
@@ -593,19 +616,19 @@ theorem Omega_part_eq_one_of_isPADecomp (enc : CrossingEnclosure) {G : TwoBankGr
 private lemma copy_ne_and_distinct {nx : ℕ} {x x₀ x₁ : Fin nx} (hne : x₀ ≠ x₁) :
     ¬ (∀ v : Fin nx → Bool, v x = (v x₀ && v x₁)) := by
   intro h
-  by_cases hx : x = x₀
-  · subst hx
-    have hv := h (fun i => decide (i = x))
-    simp [hne] at hv
-  · have hv := h (fun i => decide (i = x))
-    simp [Ne.symm hx] at hv
+  have hv := h (fun i => decide (i = x))
+  simp only [decide_true] at hv
+  rcases Bool.and_eq_true.mp hv.symm with ⟨h0, h1⟩
+  have hx0 : x = x₀ := (of_decide_eq_true h0).symm
+  have hx1 : x = x₁ := (of_decide_eq_true h1).symm
+  exact hne (hx0.symm.trans hx1)
 
 private lemma and_pair_eq_and_pair {nx : ℕ} {x₀ x₁ x₀' x₁' : Fin nx}
     (hne : x₀ ≠ x₁) (hne' : x₀' ≠ x₁')
     (h : ∀ v : Fin nx → Bool, (v x₀ && v x₁) = (v x₀' && v x₁')) :
     (x₀ = x₀' ∧ x₁ = x₁') ∨ (x₀ = x₁' ∧ x₁ = x₀') := by
   have h1 := h (fun i => decide (i = x₀ ∨ i = x₁))
-  simp only [decide_true, Bool.true_and, or_true, true_or, decide_eq_true_eq] at h1
+  simp only [decide_true, Bool.true_and, or_true, true_or] at h1
   have hx₀' : x₀' = x₀ ∨ x₀' = x₁ := by
     have := Eq.symm h1
     simp [Bool.and_eq_true] at this
@@ -615,10 +638,10 @@ private lemma and_pair_eq_and_pair {nx : ℕ} {x₀ x₁ x₀' x₁' : Fin nx}
     simp [Bool.and_eq_true] at this
     exact this.2
   rcases hx₀' with rfl | rfl <;> rcases hx₁' with h' | h'
-  · exact (hne' h').elim
+  · exact (hne' h'.symm).elim
   · exact Or.inl ⟨rfl, h'.symm⟩
   · exact Or.inr ⟨h'.symm, rfl⟩
-  · exact (hne' h').elim
+  · exact (hne' h'.symm).elim
 
 private theorem pa_forward_determines_backward_same_dims {nx ny : ℕ}
     (treeX₁ treeX₂ : Fin nx → ReadTree (Fin ny))
@@ -659,10 +682,11 @@ private theorem pa_forward_determines_backward_same_dims {nx ny : ℕ}
             simpa using hv
           let z₁ : G₁.Assign := fun a => match a with | Sum.inl _ => false | Sum.inr j => w j
           let z₂ : G₂.Assign := fun a => match a with | Sum.inl _ => false | Sum.inr j => w j
+          have hx₂_sym : d₂.equivX.symm (Sum.inl k₂) = x := hx'_eq
           have hp₁ := d₁.p_evalX k₁ z₁
           have hp₂ := d₂.p_evalX k₂ z₂
-          simp only [G₁, TwoBankGraph.eval, hx₁_sym, z₁, y] at hp₁
-          simp only [G₂, TwoBankGraph.eval, hx'_eq, hy₂_sym, z₂] at hp₂
+          simp only [G₁, TwoBankGraph.eval, hx₁_sym, z₁] at hp₁
+          simp only [G₂, TwoBankGraph.eval, hx₂_sym, hy₂_sym, z₂] at hp₂
           exact hp₁.trans hp₂.symm
       | inr ks₂ =>
           rcases ks₂ with ⟨k₂, s₂⟩
@@ -726,7 +750,7 @@ private theorem pa_forward_determines_backward_same_dims {nx ny : ℕ}
         have h1 := hy_eval false v
         let z : G₂.Assign := fun a => match a with | Sum.inl i => v i | Sum.inr _ => false
         have h2 := d₂.a_evalY k₂₀ s₂₀ z
-        simp only [G₂, TwoBankGraph.eval, hy₀_sym, x₀', x₁', z] at h2
+        simp only [G₂, TwoBankGraph.eval, hy₀_sym, z] at h2
         exact h1.symm.trans h2)
       let x₀'' := d₂.equivX.symm (Sum.inr (k₂₁, false))
       let x₁'' := d₂.equivX.symm (Sum.inr (k₂₁, true))
@@ -735,15 +759,15 @@ private theorem pa_forward_determines_backward_same_dims {nx ny : ℕ}
         have h1 := hy_eval true v
         let z : G₂.Assign := fun a => match a with | Sum.inl i => v i | Sum.inr _ => false
         have h2 := d₂.a_evalY k₂₁ s₂₁ z
-        simp only [G₂, TwoBankGraph.eval, hy₁_sym, x₀'', x₁'', z] at h2
+        simp only [G₂, TwoBankGraph.eval, hy₁_sym, z] at h2
         exact h1.symm.trans h2)
       have hk_eq : k₂₀ = k₂₁ := by
         have hx₀_mem' : x₀ = x₀' ∨ x₀ = x₁' := by rcases hpair₀ with ⟨h, _⟩ | ⟨h, _⟩ <;> [exact Or.inl h; exact Or.inr h]
         have hx₀_mem'' : x₀ = x₀'' ∨ x₀ = x₁'' := by rcases hpair₁ with ⟨h, _⟩ | ⟨h, _⟩ <;> [exact Or.inl h; exact Or.inr h]
         rcases hx₀_mem' with h1 | h1 <;> rcases hx₀_mem'' with h2 | h2
         · have := congrArg d₂.equivX (h1.symm.trans h2); simp [x₀', x₀''] at this; exact this
-        · have := congrArg d₂.equivX (h1.symm.trans h2); simp [x₀', x₁''] at this; exact this
-        · have := congrArg d₂.equivX (h1.symm.trans h2); simp [x₁', x₀''] at this; exact this
+        · have := congrArg d₂.equivX (h1.symm.trans h2); simp [x₀', x₁''] at this; exact this.elim
+        · have := congrArg d₂.equivX (h1.symm.trans h2); simp [x₁', x₀''] at this; exact this.elim
         · have := congrArg d₂.equivX (h1.symm.trans h2); simp [x₁', x₁''] at this; exact this
       subst hk_eq
       have hs_ne : s₂₀ ≠ s₂₁ := by
@@ -757,9 +781,9 @@ private theorem pa_forward_determines_backward_same_dims {nx ny : ℕ}
           cases s₁ <;> [exact Or.inl hx₁_sym.symm; exact Or.inr hx₁_sym.symm]
         rcases hx_is with rfl | rfl <;> rcases hpair₀ with ⟨hA, hB⟩ | ⟨hA, hB⟩
         · exact ⟨false, hA.symm⟩
+        · exact ⟨true, hA.symm⟩
         · exact ⟨true, hB.symm⟩
-        · exact ⟨true, hB.symm⟩
-        · exact ⟨false, hA.symm⟩
+        · exact ⟨false, hB.symm⟩
       rcases hx_in_k₂ with ⟨s', hx'_sym⟩
       let y₀' := d₂.equivY.symm (Sum.inr (k₂₀, false))
       let y₁' := d₂.equivY.symm (Sum.inr (k₂₀, true))
@@ -773,9 +797,10 @@ private theorem pa_forward_determines_backward_same_dims {nx ny : ℕ}
       let z₂ : G₂.Assign := fun a => match a with | Sum.inl _ => false | Sum.inr j => w j
       have ha₁ := d₁.a_evalX k₁ s₁ z₁
       have ha₂ := d₂.a_evalX k₂₀ s' z₂
-      simp only [G₁, TwoBankGraph.eval, hx₁_sym, z₁, y₀, y₁] at ha₁
-      simp only [G₂, TwoBankGraph.eval, hx'_sym, z₂, y₀', y₁'] at ha₂
+      simp only [G₁, TwoBankGraph.eval, hx₁_sym, z₁] at ha₁
+      simp only [G₂, TwoBankGraph.eval, hx'_sym, z₂] at ha₂
       rw [ha₁, ha₂]
+      change (w y₀ && w y₁) = (w y₀' && w y₁')
       rcases hy_set with ⟨hA, hB⟩ | ⟨hA, hB⟩
       · rw [hA, hB]
       · rw [hA, hB, Bool.and_comm]
@@ -848,10 +873,20 @@ private lemma evalTree_restrictTree {α β : Type*} (p : α → Prop) [Decidable
   | branch j t0 t1 =>
       simp only [restrictTree]
       split_ifs with h
-      · simp only [evalTree, dif_pos h]
+      · dsimp [evalTree]
+        have hval : (if h' : p j then v' (toSub j h') else u j h') = v' (toSub j h) := by
+          split_ifs
+          · rfl
+          · contradiction
+        rw [hval]
         cases v' (toSub j h) <;> simp [evalTree1_restrictTree1]
       · rw [evalTree_promoteReadTree1]
-        simp only [evalTree, dif_neg h]
+        dsimp [evalTree]
+        have hval : (if h' : p j then v' (toSub j h') else u j h') = u j h := by
+          split_ifs
+          · contradiction
+          · rfl
+        rw [hval]
         cases u j h <;> simp [evalTree1_restrictTree1]
 
 /-- Equivalence between a subtype `{x : Fin n // p x}` and `Fin (Fintype.card {x // p x})`. -/
@@ -923,8 +958,16 @@ private noncomputable def restrictVertexEquiv (G : TwoBankGraph) (W : Finset G.V
     invFun := fun ⟨j, hj⟩ => match j with
       | Sum.inl x => Sum.inl (eX ⟨x, hj⟩)
       | Sum.inr y => Sum.inr (eY ⟨y, hj⟩)
-    left_inv := fun v => by cases v <;> simp [eX, eY]
-    right_inv := fun ⟨j, hj⟩ => by cases j <;> simp [eX, eY] }
+    left_inv := fun v => by
+      cases v with
+      | inl x' => exact congrArg Sum.inl (eX.apply_symm_apply x')
+      | inr y' => exact congrArg Sum.inr (eY.apply_symm_apply y')
+    right_inv := fun ⟨j, hj⟩ => by
+      cases j with
+      | inl x =>
+          exact Subtype.ext (congrArg Sum.inl (congrArg Subtype.val (eX.symm_apply_apply ⟨x, hj⟩)))
+      | inr y =>
+          exact Subtype.ext (congrArg Sum.inr (congrArg Subtype.val (eY.symm_apply_apply ⟨y, hj⟩))) }
 
 private lemma restrictGraph_eval (G : TwoBankGraph) (W : Finset G.Vertex)
     (u : { i : G.Vertex // i ∉ W } → Bool) (w : { j : G.Vertex // j ∈ W } → Bool)
@@ -933,17 +976,25 @@ private lemma restrictGraph_eval (G : TwoBankGraph) (W : Finset G.Vertex)
       G.eval (restrictVertexEquiv G W u v).1 (mergeAssign G W u w) := by
   cases v with
   | inl x' =>
-      simp only [restrictGraph, TwoBankGraph.eval, restrictVertexEquiv, Equiv.coe_fn_mk]
+      simp only [restrictGraph, TwoBankGraph.eval, restrictVertexEquiv]
       rw [evalTree_restrictTree]
       congr 1
       ext y
-      by_cases hy : Sum.inr y ∈ W <;> simp [hy, mergeAssign]
+      by_cases hy : Sum.inr y ∈ W
+      · simp only [hy, ↓reduceDIte, mergeAssign]
+        congr 2
+        exact congrArg Subtype.val ((subFinEquiv (fun y => Sum.inr y ∈ W)).symm_apply_apply ⟨y, hy⟩)
+      · simp [hy, mergeAssign]
   | inr y' =>
-      simp only [restrictGraph, TwoBankGraph.eval, restrictVertexEquiv, Equiv.coe_fn_mk]
+      simp only [restrictGraph, TwoBankGraph.eval, restrictVertexEquiv]
       rw [evalTree_restrictTree]
       congr 1
       ext x
-      by_cases hx : Sum.inl x ∈ W <;> simp [hx, mergeAssign]
+      by_cases hx : Sum.inl x ∈ W
+      · simp only [hx, ↓reduceDIte, mergeAssign]
+        congr 2
+        exact congrArg Subtype.val ((subFinEquiv (fun x => Sum.inl x ∈ W)).symm_apply_apply ⟨x, hx⟩)
+      · simp [hx, mergeAssign]
 
 /-- **Factorization of `Ω(G)` on a vertex subset `W` with no incoming `essDep` edges** (`structure.md` §1, `79.md` §2.4). -/
 theorem no_incoming_scc_factorization (enc : CrossingEnclosure) (G : TwoBankGraph)
@@ -966,16 +1017,21 @@ theorem no_incoming_scc_factorization (enc : CrossingEnclosure) (G : TwoBankGrap
     { toFun := fun i => if hi : i ∈ W then Sum.inr ⟨i, hi⟩ else Sum.inl ⟨i, hi⟩
       invFun := fun s => match s with | Sum.inl ⟨i, _⟩ => i | Sum.inr ⟨j, _⟩ => j
       left_inv := fun i => by by_cases hi : i ∈ W <;> simp [hi]
-      right_inv := fun s => by rcases s with ⟨i, hi⟩ | ⟨j, hj⟩ <;> simp [hi, hj] }
+      right_inv := fun s => by
+        rcases s with ⟨i, hi⟩ | ⟨j, hj⟩
+        · simp [hi]
+        · simp [hj] }
   unfold Omega_part
   rw [← Equiv.sum_comp eAssign.symm, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun u _ => ?_
-  rw [Finset.mul_sum]
+  rw [← Equiv.sum_comp (Equiv.arrowCongr (restrictVertexEquiv G W u).symm (Equiv.refl Bool)),
+    Finset.mul_sum]
   refine Finset.sum_congr rfl fun w _ => ?_
   change (∏ i : G.Vertex, W_weight enc G i (mergeAssign G W u w)) =
     (∏ i : { i : G.Vertex // i ∉ W }, W_weight enc G i.1 (extendExt G W u)) *
       ∏ v : (restrictGraph G W u).Vertex,
-        W_weight enc (restrictGraph G W u) v (fun v' => w (restrictVertexEquiv G W u v'))
+        W_weight enc (restrictGraph G W u) v
+          ((Equiv.arrowCongr (restrictVertexEquiv G W u).symm (Equiv.refl Bool)) w)
   rw [← Equiv.prod_comp eVert.symm, Fintype.prod_sum_type]
   congr 1
   · refine Finset.prod_congr rfl fun ⟨i, hi⟩ _ => ?_
@@ -989,6 +1045,9 @@ theorem no_incoming_scc_factorization (enc : CrossingEnclosure) (G : TwoBankGrap
   · rw [← Equiv.prod_comp (restrictVertexEquiv G W u)]
     refine Finset.prod_congr rfl fun v _ => ?_
     have hev := restrictGraph_eval G W u w v
+    have harg : (Equiv.arrowCongr (restrictVertexEquiv G W u).symm (Equiv.refl Bool)) w =
+        fun v' => w (restrictVertexEquiv G W u v') := rfl
+    rw [harg] at hev ⊢
     simp only [W_weight, hev]
     rfl
 
@@ -1021,9 +1080,9 @@ private lemma ext_prod_sum_eq_Omega_ext (enc : CrossingEnclosure) (G : TwoBankGr
       simp [mergeAssign, extendExt, hk]
     exact h1.trans h2
   have hbit : (eU u) v = extendExt G W u (eV v).1 := by
-    simp [eU, extendExt, (eV v).2]
+    dsimp [eU]
+    simp [Equiv.arrowCongr_apply, extendExt, (eV v).2]
   simp only [W_weight, hev_ext, hbit]
-  rfl
 
 /-- Every size-minimal counterexample (`Ω > 1`, `∀ H, H.N < G.N → Ω(H) ≤ 1`) is strongly connected. -/
 theorem extremal_is_scc (enc : CrossingEnclosure) (G : TwoBankGraph)
@@ -1040,10 +1099,12 @@ theorem extremal_is_scc (enc : CrossingEnclosure) (G : TwoBankGraph)
     linarith
   refine ⟨hne, ?_⟩
   by_contra hnot
-  push_neg at hnot
+  push Not at hnot
   rcases hnot with ⟨u₀, v₀, hnoreach⟩
   let W : Finset G.Vertex := Finset.univ.filter (fun x => Relation.ReflTransGen (essDep G) x v₀)
-  have hv₀ : v₀ ∈ W := by simp [W]
+  have hv₀ : v₀ ∈ W := by
+    simp only [W, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact Relation.ReflTransGen.refl
   have hu₀ : u₀ ∉ W := by simp [W, hnoreach]
   have hno : ∀ i, i ∉ W → ∀ j ∈ W, ¬ essDep G i j := by
     intro i hi j hj hdep
@@ -1083,7 +1144,7 @@ theorem reducible_eq_one_decomposition (enc : CrossingEnclosure)
     h G.N G rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro G hGN hG1
     by_cases hN0 : G.N = 0
     · exact isPADecomp_empty G hN0
@@ -1095,10 +1156,12 @@ theorem reducible_eq_one_decomposition (enc : CrossingEnclosure)
           rw [← G.card_vertex]
           exact @Fintype.card_eq_zero _ _ (not_nonempty_iff.mp hEmpty)
         have hnot : ¬ ∀ u v : G.Vertex, Relation.ReflTransGen (essDep G) u v := fun h => hscc ⟨hne, h⟩
-        push_neg at hnot
+        push Not at hnot
         rcases hnot with ⟨u₀, v₀, hnoreach⟩
         let W : Finset G.Vertex := Finset.univ.filter (fun x => Relation.ReflTransGen (essDep G) x v₀)
-        have hv₀ : v₀ ∈ W := by simp [W]
+        have hv₀ : v₀ ∈ W := by
+          simp only [W, Finset.mem_filter, Finset.mem_univ, true_and]
+          exact Relation.ReflTransGen.refl
         have hu₀ : u₀ ∉ W := by simp [W, hnoreach]
         have hno : ∀ i, i ∉ W → ∀ j ∈ W, ¬ essDep G i j := by
           intro i hi j hj hdep
@@ -1150,8 +1213,8 @@ theorem reducible_eq_one_decomposition (enc : CrossingEnclosure)
             (restrictGraph G W u).eval j w = (restrictGraph G W u₀_ext).eval j w := by
           intro u
           let u_mix : { i : G.Vertex // i ∉ W } → Bool := fun ⟨i, hi⟩ => match i with
-            | Sum.inl x => u ⟨Sum.inl x, hi⟩
-            | Sum.inr _ => u₀_ext ⟨i, hi⟩
+            | Sum.inl x => u₀_ext ⟨Sum.inl x, hi⟩
+            | Sum.inr y => u ⟨Sum.inr y, hi⟩
           have h_step1_XY : ∀ (y : Fin (restrictGraph G W u_mix).NY)
               (v : Fin (restrictGraph G W u_mix).NX → Bool),
               evalTree ((restrictGraph G W u_mix).treeY y) v =
@@ -1466,8 +1529,8 @@ theorem rewrite_expectation_le_zero (enc : CrossingEnclosure) (G G' : TwoBankGra
     calc (∑ z : G.Assign, gibbsLaw enc G z * (K z - 1))
         = ∑ z : G.Assign, (gibbsLaw enc G z * K z - gibbsLaw enc G z) := by
           refine Finset.sum_congr rfl fun z _ => by ring
-      _ = (∑ z : G.Assign, gibbsLaw enc G z * K z) - ∑ z : G.Assign, gibbsLaw enc G z :=
-          Finset.sum_sub_distrib
+      _ = (∑ z : G.Assign, gibbsLaw enc G z * K z) - ∑ z : G.Assign, gibbsLaw enc G z := by
+          rw [Finset.sum_sub_distrib]
       _ = (∑ z : G.Assign, gibbsLaw enc G z * K z) - 1 := by rw [sum_gibbsLaw]
   linarith
 
@@ -1506,16 +1569,18 @@ theorem extremal_no_unary_const (enc : CrossingEnclosure) (G : TwoBankGraph)
         · simp }
   let eV : G.Vertex ≃ Option { j : G.Vertex // j ∈ W } :=
     { toFun := fun j => if hj : j ∈ W then some ⟨j, hj⟩ else none
-      invFun := fun o => match o with | none => i₀ | some ⟨j, _⟩ => j
+      invFun := fun (o : Option { j : G.Vertex // j ∈ W }) => match o with
+        | none => i₀
+        | some ⟨j, _⟩ => j
       left_inv := fun j => by
         by_cases hj : j ∈ W
         · simp [hj]
         · have hji : j = i₀ := by simpa [W] using hj
           simp [hj, hji]
       right_inv := fun o => by
-        cases o with
-        | none => simp [hi₀_not]
-        | some ⟨j, hj⟩ => simp [hj] }
+        rcases o with _ | ⟨j, hj⟩
+        · simp [hi₀_not]
+        · simp [hj] }
   have hfact : Omega_part enc G =
       (bitWeight enc.q enc.r false b₀ / enc.c) * Omega_part enc (deleteVertexGraph G i₀ false) +
       (bitWeight enc.q enc.r true b₀ / enc.c) * Omega_part enc (deleteVertexGraph G i₀ true) := by
@@ -1526,20 +1591,28 @@ theorem extremal_no_unary_const (enc : CrossingEnclosure) (G : TwoBankGraph)
           ∏ i : G.Vertex, W_weight enc G i (eA.symm (x₀, w))) =
         (bitWeight enc.q enc.r x₀ b₀ / enc.c) * Omega_part enc (deleteVertexGraph G i₀ x₀) := by
       intro x₀
-      rw [Finset.mul_sum]
+      unfold Omega_part deleteVertexGraph
+      rw [← Equiv.sum_comp (Equiv.arrowCongr (restrictVertexEquiv G W (uOf x₀)).symm (Equiv.refl Bool)),
+        Finset.mul_sum]
       refine Finset.sum_congr rfl fun w _ => ?_
       rw [← Equiv.prod_comp eV.symm, Fintype.prod_option]
       congr 1
       · have hxi : eA.symm (x₀, w) i₀ = x₀ := by simp [eA, hi₀_not]
-        simp [W_weight, eV, hxi, hconst]
-      · unfold Omega_part
-        rw [← Equiv.prod_comp (restrictVertexEquiv G W (uOf x₀))]
+        have hev_i0 : eV.symm none = i₀ := rfl
+        simp [W_weight, hev_i0, hxi, hconst]
+      · rw [← Equiv.prod_comp (restrictVertexEquiv G W (uOf x₀))]
         refine Finset.prod_congr rfl fun v _ => ?_
         have hev := restrictGraph_eval G W (uOf x₀) w v
         have hm : mergeAssign G W (uOf x₀) w = eA.symm (x₀, w) := by
           ext j; by_cases hj : j ∈ W <;> simp [mergeAssign, eA, uOf, hj]
         rw [hm] at hev
-        simp [W_weight, deleteVertexGraph, hev, eV, restrictVertexEquiv]
+        have hevV : eV.symm (some (restrictVertexEquiv G W (uOf x₀) v)) =
+            (restrictVertexEquiv G W (uOf x₀) v).1 := rfl
+        have hbit : (Equiv.arrowCongr (restrictVertexEquiv G W (uOf x₀)).symm (Equiv.refl Bool)) w v =
+            eA.symm (x₀, w) (restrictVertexEquiv G W (uOf x₀) v).1 := by
+          simp [Equiv.arrowCongr_apply, eA, (restrictVertexEquiv G W (uOf x₀) v).2]
+        simp only [W_weight, hev, hevV, hbit]
+        rfl
     rw [hbranch false, hbranch true, add_comm]
   have hvalid : ∀ x₀ : Bool, ValidRewrite G (deleteVertexGraph G i₀ x₀) := fun x₀ => by
     rw [ValidRewrite, deleteVertexGraph_card]
@@ -1578,143 +1651,670 @@ end RewritesAndUnary
 
 section StructuralCertificateAndCounts
 
-/-- Finite structural certificate (`S31–S34, S36, S62, S71`) for an extremal SCC non-P/A graph (`SPEC.md` §4.0). -/
+open Classical
+
+/-- Canonical `P` copy gate: `G.eval v z = z b` for all `z`. -/
+def isCopyGate (G : TwoBankGraph) (v b : G.Vertex) : Prop :=
+  ∀ z : G.Assign, G.eval v z = z b
+
+/-- Canonical `B` gate (`b(1 - a)`): `pos ≠ neg` and `G.eval v z = (z pos && !(z neg))`. -/
+def isBGate (G : TwoBankGraph) (v pos neg : G.Vertex) : Prop :=
+  pos ≠ neg ∧ ∀ z : G.Assign, G.eval v z = (z pos && !(z neg))
+
+/-- Canonical `A` gate (`bc`): `x₀ ≠ x₁` and `G.eval v z = (z x₀ && z x₁)`. -/
+def isAGate (G : TwoBankGraph) (v x₀ x₁ : G.Vertex) : Prop :=
+  x₀ ≠ x₁ ∧ ∀ z : G.Assign, G.eval v z = (z x₀ && z x₁)
+
+/-- Canonical `X` gate (`b ⊕ c`): `x₀ ≠ x₁` and `G.eval v z = xor (z x₀) (z x₁)`. -/
+def isXGate (G : TwoBankGraph) (v x₀ x₁ : G.Vertex) : Prop :=
+  x₀ ≠ x₁ ∧ ∀ z : G.Assign, G.eval v z = xor (z x₀) (z x₁)
+
+/-- Canonical `T` gate (`(1 - a)b + ac`): distinct `sel, b, c` and mux evaluation. -/
+def isTGate (G : TwoBankGraph) (v sel b c : G.Vertex) : Prop :=
+  sel ≠ b ∧ sel ≠ c ∧ b ≠ c ∧
+    ∀ z : G.Assign, G.eval v z = ((!(z sel) && z b) || (z sel && z c))
+
+/-- Canonical `U` gate (`(1 - a)b + a(1 - c)`): distinct `sel, b, c` and mux-neg evaluation. -/
+def isUGate (G : TwoBankGraph) (v sel b c : G.Vertex) : Prop :=
+  sel ≠ b ∧ sel ≠ c ∧ b ≠ c ∧
+    ∀ z : G.Assign, G.eval v z = ((!(z sel) && z b) || (z sel && !(z c)))
+
+/-- Input roles across the 6 canonical depth-2 gate families (`structure.md` §2). -/
+inductive GateRole : Type
+  | P | B | A | X | T | U | R | M | D | N | I
+  deriving DecidableEq
+
+/-- Vertex `u` reads `v` with canonical role `r` (`structure.md` §2). -/
+def usesWithRole (G : TwoBankGraph) (u v : G.Vertex) : GateRole → Prop
+  | .P => isCopyGate G u v
+  | .B => ∃ neg, isBGate G u v neg
+  | .R => ∃ pos, isBGate G u pos v
+  | .A => ∃ other, isAGate G u v other
+  | .X => ∃ other, isXGate G u v other
+  | .T => ∃ sel c, isTGate G u sel v c
+  | .M => ∃ b c, isTGate G u v b c
+  | .D => ∃ sel b, isTGate G u sel b v
+  | .U => ∃ sel c, isUGate G u sel v c
+  | .N => ∃ b c, isUGate G u v b c
+  | .I => ∃ sel b, isUGate G u sel b v
+
+/-- Mutual-neighbor count `k = |U₀(v)|` (`structure.md` §2). -/
+noncomputable def mutualCount (G : TwoBankGraph) (v : G.Vertex) : ℕ :=
+  #{u : G.Vertex | essDep G v u ∧ essDep G u v}
+
+/-- Unilateral incoming-user count `l` (`u` reads `v`, `v` does not read `u`, `structure.md` §2). -/
+noncomputable def unidirCount (G : TwoBankGraph) (v : G.Vertex) : ℕ :=
+  #{w : G.Vertex | essDep G w v ∧ ¬ essDep G v w}
+
+/-- Total indegree `k + l` (users `w` essentially reading `v`, `structure.md` §2). -/
+noncomputable def inDegCount (G : TwoBankGraph) (v : G.Vertex) : ℕ :=
+  #{w : G.Vertex | essDep G w v}
+
+/-- Gibbs marginal probability `p = μ(z_v = 1)`. -/
+noncomputable def probTrue (enc : CrossingEnclosure) (G : TwoBankGraph) (v : G.Vertex) : ℝ :=
+  ∑ z : G.Assign, if z v = true then gibbsLaw enc G z else 0
+
+/-- Gibbs prediction marginal `s = μ(eval_v(z) = 1)`. -/
+noncomputable def probPredTrue (enc : CrossingEnclosure) (G : TwoBankGraph) (v : G.Vertex) : ℝ :=
+  ∑ z : G.Assign, if G.eval v z = true then gibbsLaw enc G z else 0
+
+/-- Gibbs error marginal `e = μ(eval_v(z) ≠ z_v)`. -/
+noncomputable def probErr (enc : CrossingEnclosure) (G : TwoBankGraph) (v : G.Vertex) : ℝ :=
+  ∑ z : G.Assign, if G.eval v z ≠ z v then gibbsLaw enc G z else 0
+
+/-- Closed 5-vertex `A`-graph `A_5` (`structure.md` §5.1, `S71`). -/
+def IsClosedA5 (G : TwoBankGraph) : Prop :=
+  ∃ (v₁ v₂ u x₁ x₂ : G.Vertex),
+    v₁ ≠ v₂ ∧ u ≠ x₁ ∧ u ≠ x₂ ∧ x₁ ≠ x₂ ∧
+    (∀ w : G.Vertex, w = v₁ ∨ w = v₂ ∨ w = u ∨ w = x₁ ∨ w = x₂) ∧
+    isAGate G v₁ u x₁ ∧ isAGate G v₂ u x₂ ∧
+    isAGate G u v₁ v₂ ∧ isAGate G x₁ v₁ v₂ ∧ isAGate G x₂ v₁ v₂
+
+/-- Closed 4-vertex `B`-graph `B_4` (`structure.md` §5.2, `S62`). -/
+def IsClosedB4 (G : TwoBankGraph) : Prop :=
+  ∃ (x y u v : G.Vertex),
+    x ≠ y ∧ u ≠ v ∧ x ≠ u ∧ x ≠ v ∧ y ≠ u ∧ y ≠ v ∧
+    (∀ w : G.Vertex, w = x ∨ w = y ∨ w = u ∨ w = v) ∧
+    isBGate G x y u ∧ isBGate G y x v ∧ isBGate G u v x ∧ isBGate G v u y
+
+/-- Concrete `A`-gate predicate derived from `G.eval`. -/
+def isA_G (G : TwoBankGraph) (v : G.Vertex) : Prop :=
+  ∃ x₀ x₁, isAGate G v x₀ x₁
+
+/-- Concrete mutual `A`-neighbor relation derived from `G.eval` and `essDep`. -/
+def mutualA_G (G : TwoBankGraph) (v u : G.Vertex) : Prop :=
+  isA_G G v ∧ isA_G G u ∧ essDep G v u ∧ essDep G u v
+
+/-- Concrete unilateral-user indicator (`l > 0`) for `A`-roots. -/
+def hasUnidirA_G (G : TwoBankGraph) (v : G.Vertex) : Prop :=
+  0 < unidirCount G v
+
+/-- Concrete indegree-`≥ 2` predicate for `A`-gates. -/
+def indegGe2A_G (G : TwoBankGraph) (v : G.Vertex) : Prop :=
+  2 ≤ inDegCount G v
+
+/-- Concrete marked `A`-root predicate (`structure.md` §5.1): an `A`-gate whose two inputs are
+mutual `A`-gates sharing a common other address `w ≠ v`. -/
+def isMarkedA_G (G : TwoBankGraph) (v : G.Vertex) : Prop :=
+  ∃ x₀ x₁, isAGate G v x₀ x₁ ∧ isA_G G x₀ ∧ isA_G G x₁ ∧
+    essDep G x₀ v ∧ essDep G x₁ v ∧ ∃ w, w ≠ v ∧ essDep G x₀ w ∧ essDep G x₁ w
+
+/-- Concrete `B`-gate predicate derived from `G.eval`. -/
+def isB_G (G : TwoBankGraph) (v : G.Vertex) : Prop :=
+  ∃ pos neg, isBGate G v pos neg
+
+/-- Concrete `S`-mark predicate (`structure.md` §4): a `B`-gate whose select bit does not read back. -/
+def hasSMark_G (G : TwoBankGraph) (y : G.Vertex) : Prop :=
+  ∃ pos neg, isBGate G y pos neg ∧ ¬ essDep G neg y
+
+/-- Concrete marked `B`-root predicate (`structure.md` §5.2): `l = 0`, reverse roles `BR`,
+and positive input without `S`-mark. -/
+def isMarkedB_G (G : TwoBankGraph) (x : G.Vertex) : Prop :=
+  unidirCount G x = 0 ∧
+    ∃ pos neg, isBGate G x pos neg ∧ usesWithRole G pos x .B ∧
+      usesWithRole G neg x .R ∧ ¬ hasSMark_G G pos
+
+/-- Concrete `+1` unmarked `B`-gate (`structure.md` §5.2). -/
+def unmarkedB_pos1_G (G : TwoBankGraph) (y : G.Vertex) : Prop :=
+  ¬ isMarkedB_G G y ∧
+    ∃ pos neg, isBGate G y pos neg ∧ essDep G pos y ∧ essDep G neg y ∧
+      usesWithRole G pos y .B
+
+/-- Concrete `+2` `B`-gate (`structure.md` §5.2): `l > 0` with negative input reading back as `R`. -/
+def hasUnidirB_pos2_G (G : TwoBankGraph) (w : G.Vertex) : Prop :=
+  0 < unidirCount G w ∧
+    ∃ pos neg, isBGate G w pos neg ∧ usesWithRole G neg w .R
+
+lemma essDep_of_isAGate {G : TwoBankGraph} {v x₀ x₁ b : G.Vertex} (h : isAGate G v x₀ x₁) :
+    essDep G v b ↔ b = x₀ ∨ b = x₁ := by
+  constructor
+  · rintro ⟨z, hz⟩
+    by_contra hne
+    rw [not_or] at hne
+    apply hz
+    rw [h.2, h.2, flipAt_ne _ hne.1, flipAt_ne _ hne.2]
+  · rintro (rfl | rfl)
+    · refine ⟨fun _ => true, ?_⟩
+      simp [h.2, flipAt, h.1]
+    · refine ⟨fun _ => true, ?_⟩
+      simp [h.2, flipAt, h.1.symm]
+
+lemma essDep_of_isBGate {G : TwoBankGraph} {v pos neg b : G.Vertex} (h : isBGate G v pos neg) :
+    essDep G v b ↔ b = pos ∨ b = neg := by
+  constructor
+  · rintro ⟨z, hz⟩
+    by_contra hne
+    rw [not_or] at hne
+    apply hz
+    rw [h.2, h.2, flipAt_ne _ hne.1, flipAt_ne _ hne.2]
+  · rintro (rfl | rfl)
+    · refine ⟨fun j => decide (j = pos), ?_⟩
+      simp [h.2, flipAt, h.1.symm]
+    · refine ⟨fun j => decide (j = pos), ?_⟩
+      simp [h.2, flipAt, h.1]
+
+lemma isAGate_symm {G : TwoBankGraph} {v x₀ x₁ : G.Vertex} (h : isAGate G v x₀ x₁) :
+    isAGate G v x₁ x₀ :=
+  ⟨h.1.symm, fun z => by rw [h.2 z, Bool.and_comm]⟩
+
+lemma isAGate_unique {G : TwoBankGraph} {v x₀ x₁ x₀' x₁' : G.Vertex}
+    (h1 : isAGate G v x₀ x₁) (h2 : isAGate G v x₀' x₁') :
+    (x₀ = x₀' ∧ x₁ = x₁') ∨ (x₀ = x₁' ∧ x₁ = x₀') := by
+  have h12 : ∀ z : G.Assign, (z x₀ && z x₁) = (z x₀' && z x₁') := fun z =>
+    (h1.2 z).symm.trans (h2.2 z)
+  have hz := h12 (fun j => decide (j = x₀ ∨ j = x₁))
+  simp only [decide_true, Bool.true_and, or_true, true_or] at hz
+  have hx₀' : x₀' = x₀ ∨ x₀' = x₁ := by
+    have := Eq.symm hz
+    simp [Bool.and_eq_true] at this
+    exact this.1
+  have hx₁' : x₁' = x₀ ∨ x₁' = x₁ := by
+    have := Eq.symm hz
+    simp [Bool.and_eq_true] at this
+    exact this.2
+  rcases hx₀' with rfl | rfl <;> rcases hx₁' with h' | h'
+  · exact (h2.1 h'.symm).elim
+  · exact Or.inl ⟨rfl, h'.symm⟩
+  · exact Or.inr ⟨h'.symm, rfl⟩
+  · exact (h2.1 h'.symm).elim
+
+lemma isBGate_unique {G : TwoBankGraph} {v pos neg pos' neg' : G.Vertex}
+    (h1 : isBGate G v pos neg) (h2 : isBGate G v pos' neg') :
+    pos = pos' ∧ neg = neg' := by
+  have h12 : ∀ z : G.Assign, (z pos && !(z neg)) = (z pos' && !(z neg')) := fun z =>
+    (h1.2 z).symm.trans (h2.2 z)
+  have hpos : pos = pos' := by
+    have hz := h12 (fun j => decide (j = pos))
+    have hne : neg ≠ pos := h1.1.symm
+    simp only [decide_true, decide_eq_false hne, Bool.not_false, Bool.and_true] at hz
+    have hR := Eq.symm hz
+    simp [Bool.and_eq_true] at hR
+    exact hR.1.symm
+  have hneg : neg = neg' := by
+    have hz := h12 (fun j => decide (j ≠ neg))
+    have hpos_ne : pos ≠ neg := h1.1
+    simp only [ne_eq, decide_not, decide_eq_false hpos_ne, Bool.not_false, decide_true,
+      Bool.not_true, Bool.and_true] at hz
+    have hR := Eq.symm hz
+    simp [Bool.and_eq_true] at hR
+    exact hR.2.symm
+  exact ⟨hpos, hneg⟩
+
+/-- Canonical positive input of a `B`-gate. -/
+noncomputable def posOfB (G : TwoBankGraph) (x : G.Vertex) : G.Vertex :=
+  if h : isB_G G x then Classical.choose h else x
+
+/-- Canonical negative/select input of a `B`-gate. -/
+noncomputable def negOfB (G : TwoBankGraph) (w : G.Vertex) : G.Vertex :=
+  if h : isB_G G w then Classical.choose (Classical.choose_spec h) else w
+
+lemma posOfB_eq {G : TwoBankGraph} {x y u : G.Vertex} (h : isBGate G x y u) :
+    posOfB G x = y := by
+  have hB : isB_G G x := ⟨y, u, h⟩
+  rw [posOfB]
+  split_ifs with hif
+  · rcases Classical.choose_spec hif with ⟨u', h'⟩
+    exact (isBGate_unique h' h).1
+  · exact absurd hB hif
+
+lemma negOfB_eq {G : TwoBankGraph} {w p n : G.Vertex} (h : isBGate G w p n) :
+    negOfB G w = n := by
+  have hB : isB_G G w := ⟨p, n, h⟩
+  rw [negOfB]
+  split_ifs with hif
+  · have h' := Classical.choose_spec (Classical.choose_spec hif)
+    exact (isBGate_unique h' h).2
+  · exact absurd hB hif
+
+private lemma closed_subset_eq_univ_of_isSCC {G : TwoBankGraph} (hscc : IsSCC G)
+    (S : Set G.Vertex) (hv₀ : ∃ v₀, v₀ ∈ S)
+    (hclosed : ∀ a ∈ S, ∀ b, essDep G a b → b ∈ S) : ∀ t : G.Vertex, t ∈ S := by
+  rcases hv₀ with ⟨v₀, hv₀⟩
+  intro t
+  have hreach := hscc.2 v₀ t
+  induction hreach with
+  | refl => exact hv₀
+  | tail _ hbc ih => exact hclosed _ ih _ hbc
+
+private lemma isPADecomp_of_A4_inl {G : TwoBankGraph} (vx vw : Fin G.NX) (yx₀ yx₁ : Fin G.NY)
+    (hneX : vx ≠ vw) (hneY : yx₀ ≠ yx₁)
+    (hX : ∀ x : Fin G.NX, x = vx ∨ x = vw) (hY : ∀ y : Fin G.NY, y = yx₀ ∨ y = yx₁)
+    (hvx : isAGate G (Sum.inl vx) (Sum.inr yx₀) (Sum.inr yx₁))
+    (hvw : isAGate G (Sum.inl vw) (Sum.inr yx₀) (Sum.inr yx₁))
+    (hy₀ : isAGate G (Sum.inr yx₀) (Sum.inl vx) (Sum.inl vw))
+    (hy₁ : isAGate G (Sum.inr yx₁) (Sum.inl vx) (Sum.inl vw)) :
+    IsPADecomp G := by
+  refine ⟨{
+    nP := 0
+    nA := 1
+    equivX := {
+      toFun := fun x => if x = vx then Sum.inr (0, false) else Sum.inr (0, true)
+      invFun := fun s => match s with
+        | Sum.inl k => Fin.elim0 k
+        | Sum.inr (_, false) => vx
+        | Sum.inr (_, true) => vw
+      left_inv := fun x => by
+        rcases hX x with rfl | rfl
+        · simp
+        · simp [hneX.symm]
+      right_inv := fun s => by
+        rcases s with k | ⟨k, b⟩
+        · exact Fin.elim0 k
+        · have hk : k = 0 := Subsingleton.elim k 0
+          subst hk
+          cases b <;> simp [hneX.symm]
+    }
+    equivY := {
+      toFun := fun y => if y = yx₀ then Sum.inr (0, false) else Sum.inr (0, true)
+      invFun := fun s => match s with
+        | Sum.inl k => Fin.elim0 k
+        | Sum.inr (_, false) => yx₀
+        | Sum.inr (_, true) => yx₁
+      left_inv := fun y => by
+        rcases hY y with rfl | rfl
+        · simp
+        · simp [hneY.symm]
+      right_inv := fun s => by
+        rcases s with k | ⟨k, b⟩
+        · exact Fin.elim0 k
+        · have hk : k = 0 := Subsingleton.elim k 0
+          subst hk
+          cases b <;> simp [hneY.symm]
+    }
+    p_evalY := fun k => Fin.elim0 k
+    p_evalX := fun k => Fin.elim0 k
+    a_evalY := fun k s z => by
+      have hk : k = 0 := Subsingleton.elim k 0
+      subst hk
+      cases s
+      · exact hy₀.2 z
+      · exact hy₁.2 z
+    a_evalX := fun k s z => by
+      have hk : k = 0 := Subsingleton.elim k 0
+      subst hk
+      cases s
+      · exact hvx.2 z
+      · exact hvw.2 z
+  }⟩
+
+private lemma isAGate_swap {G : TwoBankGraph} {a b c : G.Vertex} (h : isAGate G a b c) :
+    isAGate G.swap (match a with | Sum.inl x => Sum.inr x | Sum.inr y => Sum.inl y)
+      (match b with | Sum.inl x => Sum.inr x | Sum.inr y => Sum.inl y)
+      (match c with | Sum.inl x => Sum.inr x | Sum.inr y => Sum.inl y) := by
+  refine ⟨fun heq => h.1 ?_, fun z => ?_⟩
+  · cases b <;> cases c <;> simp_all
+  · let z' : G.Assign := fun v => match v with | Sum.inl x => z (Sum.inr x) | Sum.inr y => z (Sum.inl y)
+    have hev : ∀ u : G.Vertex,
+        G.swap.eval (match u with | Sum.inl x => Sum.inr x | Sum.inr y => Sum.inl y) z = G.eval u z' :=
+      fun u => by cases u <;> rfl
+    rw [hev a, h.2 z']
+    cases b <;> cases c <;> rfl
+
+private lemma isPADecomp_of_A4 {G : TwoBankGraph} (v w x₀ x₁ : G.Vertex)
+    (hneVW : v ≠ w) (hneX : x₀ ≠ x₁)
+    (hall : ∀ t : G.Vertex, t = v ∨ t = w ∨ t = x₀ ∨ t = x₁)
+    (hv : isAGate G v x₀ x₁) (hw : isAGate G w x₀ x₁)
+    (hx₀ : isAGate G x₀ v w) (hx₁ : isAGate G x₁ v w) :
+    IsPADecomp G := by
+  cases hv_bank : v with
+  | inl vx =>
+      have hx₀_opp : ∃ yx₀ : Fin G.NY, x₀ = Sum.inr yx₀ := by
+        have hd := (essDep_of_isAGate hv).mpr (Or.inl rfl)
+        rcases essDep_opposite_bank hd with ⟨_, y, h1, h2⟩ | ⟨_, _, h1, _⟩
+        · exact ⟨y, h2⟩
+        · rw [hv_bank] at h1; cases h1
+      have hx₁_opp : ∃ yx₁ : Fin G.NY, x₁ = Sum.inr yx₁ := by
+        have hd := (essDep_of_isAGate hv).mpr (Or.inr rfl)
+        rcases essDep_opposite_bank hd with ⟨_, y, h1, h2⟩ | ⟨_, _, h1, _⟩
+        · exact ⟨y, h2⟩
+        · rw [hv_bank] at h1; cases h1
+      rcases hx₀_opp with ⟨yx₀, rfl⟩
+      rcases hx₁_opp with ⟨yx₁, rfl⟩
+      have hw_same : ∃ vw : Fin G.NX, w = Sum.inl vw := by
+        have hd := (essDep_of_isAGate hx₀).mpr (Or.inr rfl)
+        rcases essDep_opposite_bank hd with ⟨_, _, h1, _⟩ | ⟨_, x, _, h2⟩
+        · cases h1
+        · exact ⟨x, h2⟩
+      rcases hw_same with ⟨vw, rfl⟩
+      subst hv_bank
+      have hX : ∀ x : Fin G.NX, x = vx ∨ x = vw := fun x => by
+        rcases hall (Sum.inl x) with h | h | h | h
+        · exact Or.inl (Sum.inl.inj h)
+        · exact Or.inr (Sum.inl.inj h)
+        · cases h
+        · cases h
+      have hY : ∀ y : Fin G.NY, y = yx₀ ∨ y = yx₁ := fun y => by
+        rcases hall (Sum.inr y) with h | h | h | h
+        · cases h
+        · cases h
+        · exact Or.inl (Sum.inr.inj h)
+        · exact Or.inr (Sum.inr.inj h)
+      exact isPADecomp_of_A4_inl vx vw yx₀ yx₁ (fun h => hneVW (congrArg Sum.inl h))
+        (fun h => hneX (congrArg Sum.inr h)) hX hY hv hw hx₀ hx₁
+  | inr vy =>
+      have hx₀_opp : ∃ xx₀ : Fin G.NX, x₀ = Sum.inl xx₀ := by
+        have hd := (essDep_of_isAGate hv).mpr (Or.inl rfl)
+        rcases essDep_opposite_bank hd with ⟨_, _, h1, _⟩ | ⟨_, x, h1, h2⟩
+        · rw [hv_bank] at h1; cases h1
+        · exact ⟨x, h2⟩
+      have hx₁_opp : ∃ xx₁ : Fin G.NX, x₁ = Sum.inl xx₁ := by
+        have hd := (essDep_of_isAGate hv).mpr (Or.inr rfl)
+        rcases essDep_opposite_bank hd with ⟨_, _, h1, _⟩ | ⟨_, x, h1, h2⟩
+        · rw [hv_bank] at h1; cases h1
+        · exact ⟨x, h2⟩
+      rcases hx₀_opp with ⟨xx₀, rfl⟩
+      rcases hx₁_opp with ⟨xx₁, rfl⟩
+      have hw_same : ∃ vw : Fin G.NY, w = Sum.inr vw := by
+        have hd := (essDep_of_isAGate hx₀).mpr (Or.inr rfl)
+        rcases essDep_opposite_bank hd with ⟨_, y, _, h2⟩ | ⟨_, _, h1, _⟩
+        · exact ⟨y, h2⟩
+        · cases h1
+      rcases hw_same with ⟨vw, rfl⟩
+      subst hv_bank
+      have hX : ∀ x : Fin G.swap.NX, x = vy ∨ x = vw := fun x => by
+        rcases hall (Sum.inr x) with h | h | h | h
+        · exact Or.inl (Sum.inr.inj h)
+        · exact Or.inr (Sum.inr.inj h)
+        · cases h
+        · cases h
+      have hY : ∀ y : Fin G.swap.NY, y = xx₀ ∨ y = xx₁ := fun y => by
+        rcases hall (Sum.inl y) with h | h | h | h
+        · cases h
+        · cases h
+        · exact Or.inl (Sum.inl.inj h)
+        · exact Or.inr (Sum.inl.inj h)
+      have hswap_pa : IsPADecomp G.swap :=
+        isPADecomp_of_A4_inl vy vw xx₀ xx₁ (fun h => hneVW (congrArg Sum.inr h))
+          (fun h => hneX (congrArg Sum.inl h)) hX hY
+          (by simpa using isAGate_swap hv) (by simpa using isAGate_swap hw)
+          (by simpa using isAGate_swap hx₀) (by simpa using isAGate_swap hx₁)
+      rcases hswap_pa with ⟨d⟩
+      exact ⟨d.swap⟩
+
+/-- Finite structural certificate (`S31–S34, S36, S62, S71`) anchored directly to `G.eval`, `essDep G`,
+and `gibbsLaw enc G` (`SPEC.md` §4.0). No `→ True` stubs or unconstrained gate/role oracle fields. -/
 structure StructuralCert (enc : CrossingEnclosure) where
-  /-- Gate-type and role classification on an extremal SCC non-P/A graph. -/
-  isA : (G : TwoBankGraph) → G.Vertex → Bool
-  isMarkedA : (G : TwoBankGraph) → G.Vertex → Bool
-  hasUnidirA : (G : TwoBankGraph) → G.Vertex → Bool
-  indegGe2A : (G : TwoBankGraph) → G.Vertex → Bool
-  mutualA : (G : TwoBankGraph) → G.Vertex → G.Vertex → Bool
-  isB : (G : TwoBankGraph) → G.Vertex → Bool
-  isMarkedB : (G : TwoBankGraph) → G.Vertex → Bool
-  posInB : (G : TwoBankGraph) → G.Vertex → G.Vertex
-  unmarkedB_pos1 : (G : TwoBankGraph) → G.Vertex → Bool
-  hasUnidirB_pos2 : (G : TwoBankGraph) → G.Vertex → Bool
-  negSlotR_target : (G : TwoBankGraph) → G.Vertex → G.Vertex
   /-- `S31` gate marginal bounds (`0.115 ≤ p ≤ 0.283`, `s ≤ 0.318`, `p + s + e ≤ 0.697`). -/
   gate_marginal_ok : ∀ G : TwoBankGraph, IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G →
-    ExtremalRewriteBound enc G → True
-  /-- `S31/S33/S34` 75 directed reciprocal exclusions & `B/A/U` `l=0` restrictions. -/
+    ExtremalRewriteBound enc G → ∀ v : G.Vertex,
+      (115 : ℝ) / 1000 ≤ probTrue enc G v ∧ probTrue enc G v ≤ (283 : ℝ) / 1000 ∧
+      probPredTrue enc G v ≤ (318 : ℝ) / 1000 ∧
+      probTrue enc G v + probPredTrue enc G v + probErr enc G v ≤ (697 : ℝ) / 1000
+  /-- `S31/S33/S34` directed reciprocal exclusions & `B/A/U` `l=0` restrictions (`structure.md` §3). -/
   directed_exclusions_ok : ∀ G : TwoBankGraph, IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G →
-    ExtremalRewriteBound enc G → True
+    ExtremalRewriteBound enc G →
+    (∀ v u, isCopyGate G v u → usesWithRole G u v .P) ∧
+    (∀ v u, ¬ (usesWithRole G v u .A ∧
+      (usesWithRole G u v .R ∨ usesWithRole G u v .N ∨
+       usesWithRole G u v .U ∨ usesWithRole G u v .I))) ∧
+    (∀ v pos neg, isBGate G v pos neg → unidirCount G v = 0 →
+      essDep G pos v ∧ (mutualCount G v = 1 → usesWithRole G pos v .B ∨ usesWithRole G pos v .M)) ∧
+    (∀ v x₀ x₁, isAGate G v x₀ x₁ → unidirCount G v = 0 →
+      (usesWithRole G x₀ v .A ∨ usesWithRole G x₀ v .T ∨ usesWithRole G x₀ v .D ∨
+       usesWithRole G x₁ v .A ∨ usesWithRole G x₁ v .T ∨ usesWithRole G x₁ v .D) ∧
+      (¬ usesWithRole G x₀ v .M ∧ ¬ usesWithRole G x₁ v .M)) ∧
+    (∀ v sel b c, isUGate G v sel b c → unidirCount G v = 0 →
+      (usesWithRole G b v .D ∧ (usesWithRole G sel v .B ∨ usesWithRole G sel v .M)) ∨
+      (usesWithRole G sel v .D ∧
+        (usesWithRole G c v .R ∨ usesWithRole G c v .T ∨ usesWithRole G c v .I)) ∨
+      (¬ essDep G b v ∧ (usesWithRole G sel v .B ∨ usesWithRole G sel v .M) ∧
+        usesWithRole G c v .I))
   /-- `S32` `X`-gate indegree lower bounds (`k = 2 → l ≥ 1`, `k ≤ 1 → l ≥ 2`). -/
   x_indegree_ok : ∀ G : TwoBankGraph, IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G →
-    ExtremalRewriteBound enc G → True
+    ExtremalRewriteBound enc G → ∀ v x₀ x₁, isXGate G v x₀ x₁ →
+      (mutualCount G v = 2 → 1 ≤ unidirCount G v) ∧
+      (mutualCount G v ≤ 1 → 2 ≤ unidirCount G v)
   /-- `S34` `U`-gate indegree lower bound (`k + l ≥ 2`). -/
   u_indegree_ok : ∀ G : TwoBankGraph, IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G →
-    ExtremalRewriteBound enc G → True
-  /-- `S36` no gate uses two indegree-1 inputs: any marked `A`-gate has two `mutualA`-neighbors,
-  and at most one of them fails `indegGe2A`. -/
+    ExtremalRewriteBound enc G → ∀ v sel b c, isUGate G v sel b c → 2 ≤ inDegCount G v
+  /-- `S36` no gate uses two indegree-1 inputs: a marked `A`-gate cannot have both inputs
+  of indegree `< 2`. -/
   no_two_indeg1_ok : ∀ G : TwoBankGraph, IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G →
-    ExtremalRewriteBound enc G →
-    ∀ v, isMarkedA G v = true →
-      ∃ u₁ u₂, u₁ ≠ u₂ ∧ mutualA G v u₁ = true ∧ mutualA G v u₂ = true ∧
-        (indegGe2A G u₁ = true ∨ indegGe2A G u₂ = true)
-  /-- `S71` 3-site open `A` triple exclusion: an `l=0` marked `A`-gate (`¬ hasUnidirA`)
-  has both mutual `A`-neighbors of indegree `≥ 2`. -/
+    ExtremalRewriteBound enc G → ∀ v x₀ x₁,
+      isMarkedA_G G v → isAGate G v x₀ x₁ →
+      indegGe2A_G G x₀ ∨ indegGe2A_G G x₁
+  /-- `S71` 3-site open `A` triple exclusion: an `l = 0` marked `A`-gate has both mutual
+  `A`-neighbors of indegree `≥ 2`. -/
   a_triple_open_impossible : ∀ G : TwoBankGraph, IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G →
-    ExtremalRewriteBound enc G →
-    ∀ v, isMarkedA G v = true → hasUnidirA G v = false →
-      ∀ u, mutualA G v u = true → indegGe2A G u = true
-  /-- `S71` closed `A_5 < 0.984406 < 1` & `A_4 = PA`: mutual `A`-neighbors of a marked `A`-gate
-  are unmarked, and an unmarked `A`-gate is `mutualA`-adjacent to at most one marked `A`-gate. -/
-  closed_A5_lt_one : ∀ G : TwoBankGraph, IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G →
-    ExtremalRewriteBound enc G →
-    (∀ v u, mutualA G v u = true → isA G u = true ∧ mutualA G u v = true) ∧
-    (∀ v u, isMarkedA G v = true → mutualA G v u = true → isMarkedA G u = false) ∧
-    (∀ u v₁ v₂, isMarkedA G v₁ = true → isMarkedA G v₂ = true →
-      mutualA G v₁ u = true → mutualA G v₂ u = true → v₁ = v₂)
-  /-- `S62` closed `B_4 < 0.993021 < 1` & `HH/HL/LL` 4-site `B`-chain exclusion:
-  every marked `B`-gate points to a distinct `B`-gate `y = posInB v`; if `y` is unmarked then
-  `unmarkedB_pos1 y` holds and `posInB y = v`; if `y` is marked then `posInB y = v` and some
-  `w` with `hasUnidirB_pos2 w` reads `v` or `y` via `negSlotR_target`. -/
-  closed_B4_lt_one : ∀ G : TwoBankGraph, IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G →
-    ExtremalRewriteBound enc G →
-    (∀ v, isMarkedB G v = true →
-      let y := posInB G v
-      y ≠ v ∧ isB G y = true ∧
-      (isMarkedB G y = false → unmarkedB_pos1 G y = true ∧ posInB G y = v) ∧
-      (isMarkedB G y = true → posInB G y = v)) ∧
-    (∀ y v, unmarkedB_pos1 G y = true → isMarkedB G v = true → posInB G v = y → posInB G y = v) ∧
-    (∀ w₁ w₂, hasUnidirB_pos2 G w₁ = true → hasUnidirB_pos2 G w₂ = true →
-      negSlotR_target G w₁ = negSlotR_target G w₂ → w₁ = w₂)
+    ExtremalRewriteBound enc G → ∀ v,
+      isMarkedA_G G v → ¬ hasUnidirA_G G v →
+      ∀ u, mutualA_G G v u → indegGe2A_G G u
+  /-- `S71` closed 5-vertex `A`-graph bound (`Ω(A_5) < 0.984406`). -/
+  closed_A5_lt_one : ∀ H : TwoBankGraph, IsClosedA5 H →
+    Omega_part enc H < (984406 : ℝ) / 1000000
+  /-- `S62` closed 4-vertex `B`-graph bound (`Ω(B_4) < 0.993021`). -/
+  closed_B4_lt_one : ∀ H : TwoBankGraph, IsClosedB4 H →
+    Omega_part enc H < (993021 : ℝ) / 1000000
+  /-- `S62` `HH/HL/LL` 4-site open `B`-chain exclusion under `ExtremalRewriteBound enc G`. -/
   b_chain_4_impossible : ∀ G : TwoBankGraph, IsSCC G → 1 ≤ Omega_part enc G → ¬ IsPADecomp G →
-    ExtremalRewriteBound enc G →
-    ∀ x, isMarkedB G x = true → isMarkedB G (posInB G x) = true →
-      ∃ w, hasUnidirB_pos2 G w = true ∧ (negSlotR_target G w = x ∨ negSlotR_target G w = posInB G x)
+    ExtremalRewriteBound enc G → ∀ x y u v p_u p_v : G.Vertex,
+      isMarkedB_G G x → isMarkedB_G G y →
+      isBGate G x y u → isBGate G y x v →
+      isBGate G u p_u x → isBGate G v p_v y →
+      unidirCount G u = 0 → unidirCount G v = 0 →
+      (p_u ≠ v ∨ p_v ≠ u) → False
 
-/-- Integer `G_A(v)` charge (`structure.md` §5.1). -/
-def GA_charge {enc : CrossingEnclosure} (sc : StructuralCert enc) (G : TwoBankGraph)
-    (v : G.Vertex) : ℤ :=
-  if sc.isMarkedA G v = true then (if sc.hasUnidirA G v = true then -1 else -2)
-  else if sc.isA G v = true ∧ sc.indegGe2A G v = true ∧ ∃ u, sc.mutualA G v u = true then 1
+/-- Integer `G_A(v)` charge (`structure.md` §5.1), determined directly from `G`. -/
+noncomputable def GA_charge (G : TwoBankGraph) (v : G.Vertex) : ℤ :=
+  if isMarkedA_G G v then (if hasUnidirA_G G v then -1 else -2)
+  else if isA_G G v ∧ indegGe2A_G G v ∧ ∃ u, mutualA_G G v u then 1
   else 0
 
-/-- Integer `G_B(v)` charge (`structure.md` §5.2). -/
-def GB_charge {enc : CrossingEnclosure} (sc : StructuralCert enc) (G : TwoBankGraph)
-    (v : G.Vertex) : ℤ :=
-  (if sc.isMarkedB G v = true then -1 else 0) +
-  (if sc.unmarkedB_pos1 G v = true then 1 else 0) +
-  (if sc.hasUnidirB_pos2 G v = true then 2 else 0)
+/-- Integer `G_B(v)` charge (`structure.md` §5.2), determined directly from `G`. -/
+noncomputable def GB_charge (G : TwoBankGraph) (v : G.Vertex) : ℤ :=
+  (if isMarkedB_G G v then -1 else 0) +
+  (if unmarkedB_pos1_G G v then 1 else 0) +
+  (if hasUnidirB_pos2_G G v then 2 else 0)
+
+private lemma isAGate_of_two_deps {G : TwoBankGraph} {a b c : G.Vertex}
+    (hA : isA_G G a) (hne : b ≠ c) (hb : essDep G a b) (hc : essDep G a c) :
+    isAGate G a b c := by
+  rcases hA with ⟨x₀, x₁, ha⟩
+  rcases (essDep_of_isAGate ha).mp hb with rfl | rfl <;>
+    rcases (essDep_of_isAGate ha).mp hc with h | h
+  · exact (hne rfl).elim
+  · subst h; exact ha
+  · subst h; exact isAGate_symm ha
+  · exact (hne rfl).elim
+
+private lemma a_diamond_closed_contradiction (G : TwoBankGraph)
+    (hscc : IsSCC G) (hnotPA : ¬ IsPADecomp G)
+    {v u other w : G.Vertex}
+    (hv : isAGate G v u other) (hw_ne : w ≠ v)
+    (hother_v : essDep G other v) (hother_w : essDep G other w) (hotherA : isA_G G other)
+    (hu_marked : isMarkedA_G G u) (huv : essDep G u v) (hu_w : essDep G u w) : False := by
+  rcases hu_marked with ⟨y₀, y₁, huA, hy₀A, hy₁A, hy₀u, hy₁u, z, hzne, hy₀z, hy₁z⟩
+  have huAG : isAGate G u v w := isAGate_of_two_deps ⟨y₀, y₁, huA⟩ hw_ne.symm huv hu_w
+  have hwA : isA_G G w := by
+    rcases (essDep_of_isAGate huA).mp hu_w with rfl | rfl
+    · exact hy₀A
+    · exact hy₁A
+  have hwu : essDep G w u := by
+    rcases (essDep_of_isAGate huA).mp hu_w with rfl | rfl
+    · exact hy₀u
+    · exact hy₁u
+  have hvz : essDep G v z := by
+    rcases (essDep_of_isAGate huA).mp huv with rfl | rfl
+    · exact hy₀z
+    · exact hy₁z
+  have hwz : essDep G w z := by
+    rcases (essDep_of_isAGate huA).mp hu_w with rfl | rfl
+    · exact hy₀z
+    · exact hy₁z
+  have hz_eq : z = other := by
+    rcases (essDep_of_isAGate hv).mp hvz with rfl | rfl
+    · exact (hzne rfl).elim
+    · rfl
+  subst hz_eq
+  have hwAG : isAGate G w u z := isAGate_of_two_deps hwA hv.1 hwu hwz
+  have hoAG : isAGate G z v w := isAGate_of_two_deps hotherA hw_ne.symm hother_v hother_w
+  let S : Set G.Vertex := {a | a = v ∨ a = w ∨ a = u ∨ a = z}
+  have hall : ∀ t : G.Vertex, t = v ∨ t = w ∨ t = u ∨ t = z := by
+    refine closed_subset_eq_univ_of_isSCC hscc S ⟨v, Or.inl rfl⟩ ?_
+    intro a ha b hab
+    rcases ha with rfl | rfl | rfl | rfl
+    · rcases (essDep_of_isAGate hv).mp hab with rfl | rfl
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · exact Or.inr (Or.inr (Or.inr rfl))
+    · rcases (essDep_of_isAGate hwAG).mp hab with rfl | rfl
+      · exact Or.inr (Or.inr (Or.inl rfl))
+      · exact Or.inr (Or.inr (Or.inr rfl))
+    · rcases (essDep_of_isAGate huAG).mp hab with rfl | rfl
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+    · rcases (essDep_of_isAGate hoAG).mp hab with rfl | rfl
+      · exact Or.inl rfl
+      · exact Or.inr (Or.inl rfl)
+  exact hnotPA (isPADecomp_of_A4 v w u z hw_ne.symm hv.1 hall hv hwAG huAG hoAG)
+
+private lemma marked_A_other_of_pair {G : TwoBankGraph} {v₁ v₂ u : G.Vertex}
+    (hv₁ : isMarkedA_G G v₁) (hne : v₁ ≠ v₂) (hvu : essDep G v₁ u)
+    (huAG : isAGate G u v₁ v₂) :
+    ∃ other, isAGate G v₁ u other ∧ isAGate G other v₁ v₂ := by
+  rcases hv₁ with ⟨x₀, x₁, hvA, hx₀A, hx₁A, hx₀v, hx₁v, w, hw_ne, hx₀w, hx₁w⟩
+  rcases (essDep_of_isAGate hvA).mp hvu with rfl | rfl
+  · have hw_v₂ : w = v₂ := by
+      rcases (essDep_of_isAGate huAG).mp hx₀w with h | h
+      · exact (hw_ne h).elim
+      · exact h
+    subst hw_v₂
+    exact ⟨x₁, hvA, isAGate_of_two_deps hx₁A hne hx₁v hx₁w⟩
+  · have hw_v₂ : w = v₂ := by
+      rcases (essDep_of_isAGate huAG).mp hx₁w with h | h
+      · exact (hw_ne h).elim
+      · exact h
+    subst hw_v₂
+    exact ⟨x₀, isAGate_symm hvA, isAGate_of_two_deps hx₀A hne hx₀v hx₀w⟩
 
 /-- **Global `A`-gate count sum is nonnegative** (`structure.md` §5.1). -/
 theorem sum_GA_nonneg (enc : CrossingEnclosure) (sc : StructuralCert enc) (G : TwoBankGraph)
     (hscc : IsSCC G) (hge : 1 ≤ Omega_part enc G) (hnotPA : ¬ IsPADecomp G)
     (hext : ExtremalRewriteBound enc G) :
-    (0 : ℤ) ≤ ∑ v : G.Vertex, GA_charge sc G v := by
-  classical
+    (0 : ℤ) ≤ ∑ v : G.Vertex, GA_charge G v := by
   have hS36 := sc.no_two_indeg1_ok G hscc hge hnotPA hext
   have hS71_open := sc.a_triple_open_impossible G hscc hge hnotPA hext
-  have ⟨h_sym, h_unmarked, h_uniq⟩ := sc.closed_A5_lt_one G hscc hge hnotPA hext
-  let M : Finset G.Vertex := Finset.univ.filter (fun v => sc.isMarkedA G v = true)
+  have h_unmarked : ∀ v u, isMarkedA_G G v → mutualA_G G v u → ¬ isMarkedA_G G u := by
+    intro v u hv hmut hu
+    rcases hv with ⟨x₀, x₁, hvA, hx₀A, hx₁A, hx₀v, hx₁v, w, hw_ne, hx₀w, hx₁w⟩
+    rcases (essDep_of_isAGate hvA).mp hmut.2.2.1 with rfl | rfl
+    · exact a_diamond_closed_contradiction G hscc hnotPA hvA hw_ne hx₁v hx₁w hx₁A hu hmut.2.2.2 hx₀w
+    · exact a_diamond_closed_contradiction G hscc hnotPA (isAGate_symm hvA) hw_ne hx₀v hx₀w hx₀A hu hmut.2.2.2 hx₁w
+  have h_uniq : ∀ u v₁ v₂, isMarkedA_G G v₁ → isMarkedA_G G v₂ →
+      mutualA_G G v₁ u → mutualA_G G v₂ u → v₁ = v₂ := by
+    intro u v₁ v₂ hv₁ hv₂ hm₁ hm₂
+    by_contra hne
+    have huAG : isAGate G u v₁ v₂ := isAGate_of_two_deps hm₁.2.1 hne hm₁.2.2.2 hm₂.2.2.2
+    rcases marked_A_other_of_pair hv₁ hne hm₁.2.2.1 huAG with ⟨other₁, hv₁AG, ho₁AG⟩
+    rcases marked_A_other_of_pair hv₂ (Ne.symm hne) hm₂.2.2.1 (isAGate_symm huAG) with
+      ⟨other₂, hv₂AG, ho₂AG⟩
+    have ho₂AG' : isAGate G other₂ v₁ v₂ := isAGate_symm ho₂AG
+    let S : Set G.Vertex := {a | a = v₁ ∨ a = v₂ ∨ a = u ∨ a = other₁ ∨ a = other₂}
+    have hall : ∀ t : G.Vertex, t = v₁ ∨ t = v₂ ∨ t = u ∨ t = other₁ ∨ t = other₂ := by
+      refine closed_subset_eq_univ_of_isSCC hscc S ⟨v₁, Or.inl rfl⟩ ?_
+      intro a ha b hab
+      rcases ha with rfl | rfl | rfl | rfl | rfl
+      · rcases (essDep_of_isAGate hv₁AG).mp hab with rfl | rfl
+        · exact Or.inr (Or.inr (Or.inl rfl))
+        · exact Or.inr (Or.inr (Or.inr (Or.inl rfl)))
+      · rcases (essDep_of_isAGate hv₂AG).mp hab with rfl | rfl
+        · exact Or.inr (Or.inr (Or.inl rfl))
+        · exact Or.inr (Or.inr (Or.inr (Or.inr rfl)))
+      · rcases (essDep_of_isAGate huAG).mp hab with rfl | rfl
+        · exact Or.inl rfl
+        · exact Or.inr (Or.inl rfl)
+      · rcases (essDep_of_isAGate ho₁AG).mp hab with rfl | rfl
+        · exact Or.inl rfl
+        · exact Or.inr (Or.inl rfl)
+      · rcases (essDep_of_isAGate ho₂AG').mp hab with rfl | rfl
+        · exact Or.inl rfl
+        · exact Or.inr (Or.inl rfl)
+    by_cases h12 : other₁ = other₂
+    · subst h12
+      have hall4 : ∀ t : G.Vertex, t = v₁ ∨ t = v₂ ∨ t = u ∨ t = other₁ := fun t => by
+        rcases hall t with h | h | h | h | h
+        · exact Or.inl h
+        · exact Or.inr (Or.inl h)
+        · exact Or.inr (Or.inr (Or.inl h))
+        · exact Or.inr (Or.inr (Or.inr h))
+        · exact Or.inr (Or.inr (Or.inr h))
+      exact hnotPA (isPADecomp_of_A4 v₁ v₂ u other₁ hne hv₁AG.1 hall4 hv₁AG hv₂AG huAG ho₁AG)
+    · have hA5 : IsClosedA5 G :=
+        ⟨v₁, v₂, u, other₁, other₂, hne, hv₁AG.1, hv₂AG.1, h12, hall,
+          hv₁AG, hv₂AG, huAG, ho₁AG, ho₂AG'⟩
+      have hlt := sc.closed_A5_lt_one G hA5
+      linarith
+  let M : Finset G.Vertex := Finset.univ.filter (fun v => isMarkedA_G G v)
   let U : Finset G.Vertex := Finset.univ.filter (fun u =>
-    sc.isMarkedA G u ≠ true ∧ sc.isA G u = true ∧ sc.indegGe2A G u = true ∧
-      ∃ v, sc.mutualA G u v = true)
+    ¬ isMarkedA_G G u ∧ isA_G G u ∧ indegGe2A_G G u ∧ ∃ v, mutualA_G G u v)
   let S : G.Vertex → Finset G.Vertex := fun v =>
-    Finset.univ.filter (fun u => sc.mutualA G v u = true ∧ sc.indegGe2A G u = true)
+    Finset.univ.filter (fun u => mutualA_G G v u ∧ indegGe2A_G G u)
   have hS_sub : ∀ v ∈ M, S v ⊆ U := by
     intro v hv u hu
     simp only [M, Finset.mem_filter, Finset.mem_univ, true_and] at hv
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hu
     simp only [U, Finset.mem_filter, Finset.mem_univ, true_and]
-    have ⟨hA_u, hmut_uv⟩ := h_sym v u hu.1
-    have hnotM : sc.isMarkedA G u ≠ true := by
-      have := h_unmarked v u hv hu.1; simp [this]
-    exact ⟨hnotM, hA_u, hu.2, ⟨v, hmut_uv⟩⟩
+    have hmut_uv : mutualA_G G u v := ⟨hu.1.2.1, hu.1.1, hu.1.2.2.2, hu.1.2.2.1⟩
+    exact ⟨h_unmarked v u hv hu.1, hu.1.2.1, hu.2, ⟨v, hmut_uv⟩⟩
   have hS_disj : (M : Set G.Vertex).PairwiseDisjoint S := by
     intro v₁ hv₁ v₂ hv₂ hne
     simp only [Finset.mem_coe, M, Finset.mem_filter, Finset.mem_univ, true_and] at hv₁ hv₂
+    dsimp [Function.onFun]
     rw [Finset.disjoint_left]
     intro u hu₁ hu₂
     simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hu₁ hu₂
     exact hne (h_uniq u v₁ v₂ hv₁ hv₂ hu₁.1 hu₂.1)
   have hneed : ∀ v ∈ M,
-      (if sc.hasUnidirA G v = true then (1 : ℤ) else 2) ≤ (S v).card := by
+      (if hasUnidirA_G G v then (1 : ℤ) else 2) ≤ (S v).card := by
     intro v hv
     simp only [M, Finset.mem_filter, Finset.mem_univ, true_and] at hv
-    rcases hS36 v hv with ⟨u₁, u₂, hne, hm₁, hm₂, hind⟩
-    by_cases hun : sc.hasUnidirA G v = true
-    · simp only [hun, ↓reduceIte]
+    rcases hv with ⟨u₁, u₂, hvA, hu₁A, hu₂A, hu₁v, hu₂v, w, hw_ne, hu₁w, hu₂w⟩
+    have hv_marked : isMarkedA_G G v :=
+      ⟨u₁, u₂, hvA, hu₁A, hu₂A, hu₁v, hu₂v, w, hw_ne, hu₁w, hu₂w⟩
+    have hm₁ : mutualA_G G v u₁ :=
+      ⟨⟨u₁, u₂, hvA⟩, hu₁A, (essDep_of_isAGate hvA).mpr (Or.inl rfl), hu₁v⟩
+    have hm₂ : mutualA_G G v u₂ :=
+      ⟨⟨u₁, u₂, hvA⟩, hu₂A, (essDep_of_isAGate hvA).mpr (Or.inr rfl), hu₂v⟩
+    by_cases hun : hasUnidirA_G G v
+    · simp only [if_pos hun]
+      have hind := hS36 v u₁ u₂ hv_marked hvA
       have hne_S : (S v).Nonempty := by
         rcases hind with h1 | h2
         · exact ⟨u₁, by simp [S, hm₁, h1]⟩
         · exact ⟨u₂, by simp [S, hm₂, h2]⟩
       exact_mod_cast Finset.card_pos.mpr hne_S
-    · simp only [hun, ↓reduceIte]
-      have hfalse : sc.hasUnidirA G v = false := Bool.eq_false_iff.mpr hun
-      have h1 : sc.indegGe2A G u₁ = true := hS71_open v hv hfalse u₁ hm₁
-      have h2 : sc.indegGe2A G u₂ = true := hS71_open v hv hfalse u₂ hm₂
+    · simp only [if_neg hun]
+      have h1 : indegGe2A_G G u₁ := hS71_open v hv_marked hun u₁ hm₁
+      have h2 : indegGe2A_G G u₂ := hS71_open v hv_marked hun u₂ hm₂
       have hpair_sub : ({u₁, u₂} : Finset G.Vertex) ⊆ S v := by
         intro x hx
         simp only [Finset.mem_insert, Finset.mem_singleton] at hx
         rcases hx with rfl | rfl <;> simp [S, hm₁, hm₂, h1, h2]
       have hcard2 : 2 ≤ (S v).card := by
-        calc 2 = ({u₁, u₂} : Finset G.Vertex).card := (Finset.card_pair hne).symm
+        calc 2 = ({u₁, u₂} : Finset G.Vertex).card := (Finset.card_pair hvA.1).symm
           _ ≤ (S v).card := Finset.card_le_card hpair_sub
       exact_mod_cast hcard2
-  have hsum_neg : (∑ v ∈ M, if sc.hasUnidirA G v = true then (1 : ℤ) else 2) ≤ (U.card : ℤ) := by
-    calc (∑ v ∈ M, if sc.hasUnidirA G v = true then (1 : ℤ) else 2)
+  have hsum_neg : (∑ v ∈ M, if hasUnidirA_G G v then (1 : ℤ) else 2) ≤ (U.card : ℤ) := by
+    calc (∑ v ∈ M, if hasUnidirA_G G v then (1 : ℤ) else 2)
         ≤ ∑ v ∈ M, ((S v).card : ℤ) := Finset.sum_le_sum hneed
       _ = ((M.biUnion S).card : ℤ) := by
           norm_cast
@@ -1722,42 +2322,43 @@ theorem sum_GA_nonneg (enc : CrossingEnclosure) (sc : StructuralCert enc) (G : T
       _ ≤ (U.card : ℤ) := by
           norm_cast
           exact Finset.card_le_card (Finset.biUnion_subset.mpr hS_sub)
-  have hsplit : (∑ v : G.Vertex, GA_charge sc G v) =
-      (U.card : ℤ) - ∑ v ∈ M, if sc.hasUnidirA G v = true then (1 : ℤ) else 2 := by
+  have hsplit : (∑ v : G.Vertex, GA_charge G v) =
+      (U.card : ℤ) - ∑ v ∈ M, if hasUnidirA_G G v then (1 : ℤ) else 2 := by
     have hdisj_MU : Disjoint M U := by
       rw [Finset.disjoint_left]
       intro v hvM hvU
       simp only [M, Finset.mem_filter, Finset.mem_univ, true_and] at hvM
       simp only [U, Finset.mem_filter, Finset.mem_univ, true_and] at hvU
       exact hvU.1 hvM
-    have hzero : ∀ v : G.Vertex, v ∉ M → v ∉ U → GA_charge sc G v = 0 := by
+    have hzero : ∀ v : G.Vertex, v ∉ M → v ∉ U → GA_charge G v = 0 := by
       intro v hvM hvU
-      simp only [M, Finset.mem_filter, Finset.mem_univ, true_and] at hvM
-      simp only [U, Finset.mem_filter, Finset.mem_univ, true_and, not_and] at hvU
-      simp only [GA_charge, hvM, ↓reduceIte]
-      split_ifs with h
-      · exact (hvU hvM h.1 h.2.1 h.2.2).elim
-      · rfl
-    have hsum_all : (∑ v : G.Vertex, GA_charge sc G v) =
-        (∑ v ∈ M, GA_charge sc G v) + ∑ v ∈ U, GA_charge sc G v := by
+      simp only [M, U, Finset.mem_filter, Finset.mem_univ, true_and] at hvM hvU
+      unfold GA_charge
+      rw [if_neg hvM, if_neg]
+      intro h
+      exact hvU ⟨hvM, h⟩
+    have hsum_all : (∑ v : G.Vertex, GA_charge G v) =
+        (∑ v ∈ M, GA_charge G v) + ∑ v ∈ U, GA_charge G v := by
       rw [← Finset.sum_union hdisj_MU]
       refine (Finset.sum_subset (Finset.subset_univ _) fun v _ hnotin => ?_).symm
       rw [Finset.mem_union, not_or] at hnotin
       exact hzero v hnotin.1 hnotin.2
     rw [hsum_all]
-    have hM_sum : (∑ v ∈ M, GA_charge sc G v) =
-        - ∑ v ∈ M, if sc.hasUnidirA G v = true then (1 : ℤ) else 2 := by
+    have hM_sum : (∑ v ∈ M, GA_charge G v) =
+        - ∑ v ∈ M, if hasUnidirA_G G v then (1 : ℤ) else 2 := by
       rw [← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl fun v hv => ?_
       simp only [M, Finset.mem_filter, Finset.mem_univ, true_and] at hv
-      simp only [GA_charge, hv, ↓reduceIte]
-      split_ifs <;> ring
-    have hU_sum : (∑ v ∈ U, GA_charge sc G v) = (U.card : ℤ) := by
-      calc (∑ v ∈ U, GA_charge sc G v)
+      unfold GA_charge
+      rw [if_pos hv]
+      by_cases hun : hasUnidirA_G G v <;> simp [hun]
+    have hU_sum : (∑ v ∈ U, GA_charge G v) = (U.card : ℤ) := by
+      calc (∑ v ∈ U, GA_charge G v)
           = ∑ _v ∈ U, (1 : ℤ) := by
             refine Finset.sum_congr rfl fun v hv => ?_
             simp only [U, Finset.mem_filter, Finset.mem_univ, true_and] at hv
-            simp [GA_charge, hv.1, hv.2.1, hv.2.2.1, hv.2.2.2]
+            unfold GA_charge
+            rw [if_neg hv.1, if_pos hv.2]
         _ = (U.card : ℤ) := by simp
     rw [hM_sum, hU_sum]
     ring
@@ -1767,78 +2368,161 @@ theorem sum_GA_nonneg (enc : CrossingEnclosure) (sc : StructuralCert enc) (G : T
 theorem sum_GB_nonneg (enc : CrossingEnclosure) (sc : StructuralCert enc) (G : TwoBankGraph)
     (hscc : IsSCC G) (hge : 1 ≤ Omega_part enc G) (hnotPA : ¬ IsPADecomp G)
     (hext : ExtremalRewriteBound enc G) :
-    (0 : ℤ) ≤ ∑ v : G.Vertex, GB_charge sc G v := by
-  classical
-  have ⟨hB_m, hB_pos1_uniq, _hB_pos2_uniq⟩ := sc.closed_B4_lt_one G hscc hge hnotPA hext
-  have hB_chain := sc.b_chain_4_impossible G hscc hge hnotPA hext
-  let M : Finset G.Vertex := Finset.univ.filter (fun v => sc.isMarkedB G v = true)
-  let M₁ : Finset G.Vertex := M.filter (fun v => sc.isMarkedB G (sc.posInB G v) = false)
-  let M₂ : Finset G.Vertex := M.filter (fun v => sc.isMarkedB G (sc.posInB G v) = true)
-  let U₁ : Finset G.Vertex := Finset.univ.filter (fun y => sc.unmarkedB_pos1 G y = true)
-  let U₂ : Finset G.Vertex := Finset.univ.filter (fun w => sc.hasUnidirB_pos2 G w = true)
+    (0 : ℤ) ≤ ∑ v : G.Vertex, GB_charge G v := by
+  have hS33 := (sc.directed_exclusions_ok G hscc hge hnotPA hext).2.2.1
+  let M : Finset G.Vertex := Finset.univ.filter (fun v => isMarkedB_G G v)
+  let M₁ : Finset G.Vertex := M.filter (fun v => ¬ isMarkedB_G G (posOfB G v))
+  let M₂ : Finset G.Vertex := M.filter (fun v => isMarkedB_G G (posOfB G v))
+  let U₁ : Finset G.Vertex := Finset.univ.filter (fun y => unmarkedB_pos1_G G y)
+  let U₂ : Finset G.Vertex := Finset.univ.filter (fun w => hasUnidirB_pos2_G G w)
   have hM_part : M.card = M₁.card + M₂.card := by
     have hdisj : Disjoint M₁ M₂ := by
       rw [Finset.disjoint_left]
       intro v hv₁ hv₂
       simp only [M₁, M₂, Finset.mem_filter] at hv₁ hv₂
-      rw [hv₁.2] at hv₂
-      simp at hv₂
+      exact hv₁.2 hv₂.2
     have hunion : M₁ ∪ M₂ = M := by
       ext v
       simp only [M₁, M₂, Finset.mem_union, Finset.mem_filter]
-      cases h : sc.isMarkedB G (sc.posInB G v) <;> simp [h]
+      by_cases h : isMarkedB_G G (posOfB G v) <;> simp [h]
     rw [← hunion, Finset.card_union_of_disjoint hdisj]
   have hM₁_le : M₁.card ≤ U₁.card := by
-    refine Finset.card_le_card_of_injOn (sc.posInB G) ?_ ?_
-    · intro v hv
-      simp only [Finset.mem_coe, M₁, M, Finset.mem_filter, Finset.mem_univ, true_and] at hv
-      have hprop := (hB_m v hv.1).2.2.1 hv.2
+    refine Finset.card_le_card_of_injOn (posOfB G) ?_ ?_
+    · intro x hx
+      simp only [Finset.mem_coe, M₁, M, Finset.mem_filter, Finset.mem_univ, true_and] at hx
+      rcases hx.1 with ⟨_, y, u, hxB, hyxB, _, hynoS⟩
+      rw [posOfB_eq hxB] at hx ⊢
+      rcases hyxB with ⟨v, hyB⟩
+      have hv_dep : essDep G v y := by
+        by_contra hnot
+        exact hynoS ⟨x, v, hyB, hnot⟩
+      have hx_dep : essDep G x y := (essDep_of_isBGate hxB).mpr (Or.inl rfl)
       simp only [Finset.mem_coe, U₁, Finset.mem_filter, Finset.mem_univ, true_and]
-      exact hprop.1
-    · intro v₁ hv₁ v₂ hv₂ heq
-      simp only [Finset.mem_coe, M₁, M, Finset.mem_filter, Finset.mem_univ, true_and] at hv₁ hv₂
-      let y := sc.posInB G v₁
-      have hyU : sc.unmarkedB_pos1 G y = true := ((hB_m v₁ hv₁.1).2.2.1 hv₁.2).1
-      have h1 := hB_pos1_uniq y v₁ hyU hv₁.1 rfl
-      have h2 := hB_pos1_uniq y v₂ hyU hv₂.1 heq.symm
-      exact h1.symm.trans h2
+      exact ⟨hx.2, x, v, hyB, hx_dep, hv_dep, ⟨u, hxB⟩⟩
+    · intro x₁ hx₁ x₂ hx₂ heq
+      simp only [Finset.mem_coe, M₁, M, Finset.mem_filter, Finset.mem_univ, true_and] at hx₁ hx₂
+      rcases hx₁.1 with ⟨_, y₁, u₁, hx₁B, hy₁x₁B, _, _⟩
+      rcases hx₂.1 with ⟨_, y₂, u₂, hx₂B, hy₂x₂B, _, _⟩
+      have hy_eq : y₁ = y₂ := by
+        rw [← posOfB_eq hx₁B, ← posOfB_eq hx₂B]
+        exact heq
+      subst hy_eq
+      rcases hy₁x₁B with ⟨v₁, hyB₁⟩
+      rcases hy₂x₂B with ⟨v₂, hyB₂⟩
+      exact (isBGate_unique hyB₁ hyB₂).1
   have hM₂_le : M₂.card ≤ 2 * U₂.card := by
-    have h_exist : ∀ x ∈ M₂, ∃ w ∈ U₂, sc.negSlotR_target G w = x ∨ sc.negSlotR_target G w = sc.posInB G x := by
+    have h_exist : ∀ x ∈ M₂, ∃ w ∈ U₂, negOfB G w = x ∨ negOfB G w = posOfB G x := by
       intro x hx
       simp only [M₂, M, Finset.mem_filter, Finset.mem_univ, true_and] at hx
-      rcases hB_chain x hx.1 hx.2 with ⟨w, hw2, hwt⟩
-      exact ⟨w, by simp [U₂, hw2], hwt⟩
-    have hfiber : ∀ w ∈ U₂, #{x ∈ M₂ | sc.negSlotR_target G w = x ∨ sc.negSlotR_target G w = sc.posInB G x} ≤ 2 := by
+      have hx_marked : isMarkedB_G G x := hx.1
+      rcases hx.1 with ⟨_, y, u, hxB, hyxB, huxR, _⟩
+      have hpos_x : posOfB G x = y := posOfB_eq hxB
+      have hy_marked : isMarkedB_G G y := hpos_x ▸ hx.2
+      rcases hyxB with ⟨v, hyB⟩
+      rcases huxR with ⟨p_u, huB⟩
+      rcases hy_marked with ⟨_, y', v', hyB', _, hvyR', _⟩
+      have hy_uniq := isBGate_unique hyB' hyB
+      have hv_eq : v' = v := hy_uniq.2
+      subst hv_eq
+      rcases hvyR' with ⟨p_v, hvB⟩
+      by_cases hu0 : 0 < unidirCount G u
+      · have hw : hasUnidirB_pos2_G G u := ⟨hu0, p_u, x, huB, ⟨y, hxB⟩⟩
+        exact ⟨u, by simp [U₂, hw], Or.inl (negOfB_eq huB)⟩
+      · by_cases hv0 : 0 < unidirCount G v
+        · have hw : hasUnidirB_pos2_G G v := ⟨hv0, p_v, y, hvB, ⟨x, hyB⟩⟩
+          exact ⟨v, by simp [U₂, hw], Or.inr ((negOfB_eq hvB).trans hpos_x.symm)⟩
+        · have hu_zero : unidirCount G u = 0 := by omega
+          have hv_zero : unidirCount G v = 0 := by omega
+          by_cases hloop : p_u = v ∧ p_v = u
+          · exfalso
+            rcases hloop with ⟨rfl, rfl⟩
+            let isBankX : G.Vertex → Bool := fun z => match z with | Sum.inl _ => true | Sum.inr _ => false
+            have hbank_ne : ∀ {a b : G.Vertex}, essDep G a b → isBankX a ≠ isBankX b := by
+              intro a b hd
+              rcases essDep_opposite_bank hd with ⟨_, _, rfl, rfl⟩ | ⟨_, _, rfl, rfl⟩ <;> decide
+            have hxy : x ≠ y := by
+              intro heq; subst heq
+              exact hbank_ne ((essDep_of_isBGate hxB).mpr (Or.inl rfl)) rfl
+            have hxu : x ≠ u := by
+              intro heq; subst heq
+              exact hbank_ne ((essDep_of_isBGate hxB).mpr (Or.inr rfl)) rfl
+            have hyv : y ≠ v := by
+              intro heq; subst heq
+              exact hbank_ne ((essDep_of_isBGate hyB).mpr (Or.inr rfl)) rfl
+            have huv : u ≠ v := by
+              intro heq; subst heq
+              have h1 := hbank_ne ((essDep_of_isBGate hxB).mpr (Or.inr rfl))
+              have h2 := hbank_ne ((essDep_of_isBGate hyB).mpr (Or.inr rfl))
+              have h3 := hbank_ne ((essDep_of_isBGate hxB).mpr (Or.inl rfl))
+              cases isBankX x <;> cases isBankX y <;> cases isBankX u <;> simp_all
+            have hxv : x ≠ v := by
+              intro heq
+              subst heq
+              exact hxB.1 (isBGate_unique hxB hvB).1
+            have hyu : y ≠ u := by
+              intro heq
+              subst heq
+              exact hyB.1 (isBGate_unique hyB huB).1
+            let S : Set G.Vertex := {a | a = x ∨ a = y ∨ a = u ∨ a = v}
+            have hall : ∀ w : G.Vertex, w = x ∨ w = y ∨ w = u ∨ w = v := by
+              refine closed_subset_eq_univ_of_isSCC hscc S ⟨x, Or.inl rfl⟩ ?_
+              intro a ha b hab
+              rcases ha with rfl | rfl | rfl | rfl
+              · rcases (essDep_of_isBGate hxB).mp hab with rfl | rfl
+                · exact Or.inr (Or.inl rfl)
+                · exact Or.inr (Or.inr (Or.inl rfl))
+              · rcases (essDep_of_isBGate hyB).mp hab with rfl | rfl
+                · exact Or.inl rfl
+                · exact Or.inr (Or.inr (Or.inr rfl))
+              · rcases (essDep_of_isBGate huB).mp hab with rfl | rfl
+                · exact Or.inr (Or.inr (Or.inr rfl))
+                · exact Or.inl rfl
+              · rcases (essDep_of_isBGate hvB).mp hab with rfl | rfl
+                · exact Or.inr (Or.inr (Or.inl rfl))
+                · exact Or.inr (Or.inl rfl)
+            have hB4 : IsClosedB4 G :=
+              ⟨x, y, u, v, hxy, huv, hxu, hxv, hyu, hyv, hall, hxB, hyB, huB, hvB⟩
+            have hlt := sc.closed_B4_lt_one G hB4
+            linarith
+          · exfalso
+            exact sc.b_chain_4_impossible G hscc hge hnotPA hext x y u v p_u p_v
+              hx_marked hy_marked hxB hyB huB hvB hu_zero hv_zero (not_and_or.mp hloop)
+    have hfiber : ∀ w ∈ U₂, #{x ∈ M₂ | negOfB G w = x ∨ negOfB G w = posOfB G x} ≤ 2 := by
       intro w _
-      let t := sc.negSlotR_target G w
-      have hsub : {x ∈ M₂ | t = x ∨ t = sc.posInB G x} ⊆ {t, sc.posInB G t} := by
+      let t := negOfB G w
+      have hsub : {x ∈ M₂ | t = x ∨ t = posOfB G x} ⊆ {t, posOfB G t} := by
         intro x hx
         simp only [Finset.mem_filter, M₂, M, Finset.mem_univ, true_and] at hx
         rcases hx.2 with htx | hty
         · simp [htx]
-        · have hx_pos : sc.posInB G (sc.posInB G x) = x := (hB_m x hx.1.1).2.2.2 hx.1.2
-          rw [← hty] at hx_pos
-          simp [hx_pos]
+        · rcases hx.1.1 with ⟨_, y, u, hxB, hyxB, _, _⟩
+          rcases hyxB with ⟨v, hyB⟩
+          have hpos_x : posOfB G x = y := posOfB_eq hxB
+          have hpos_y : posOfB G y = x := posOfB_eq hyB
+          have htx_eq : posOfB G t = x := by
+            dsimp [t]
+            rw [hty, hpos_x, hpos_y]
+          simp [htx_eq]
       exact (Finset.card_le_card hsub).trans ((Finset.card_insert_le _ _).trans (by simp))
     calc M₂.card
-        ≤ (U₂.biUnion fun w => {x ∈ M₂ | sc.negSlotR_target G w = x ∨ sc.negSlotR_target G w = sc.posInB G x}).card := by
+        ≤ (U₂.biUnion fun w => {x ∈ M₂ | negOfB G w = x ∨ negOfB G w = posOfB G x}).card := by
           refine Finset.card_le_card fun x hx => ?_
           rcases h_exist x hx with ⟨w, hw, hwt⟩
           exact Finset.mem_biUnion.mpr ⟨w, hw, Finset.mem_filter.mpr ⟨hx, hwt⟩⟩
-      _ ≤ ∑ w ∈ U₂, #{x ∈ M₂ | sc.negSlotR_target G w = x ∨ sc.negSlotR_target G w = sc.posInB G x} :=
+      _ ≤ ∑ w ∈ U₂, #{x ∈ M₂ | negOfB G w = x ∨ negOfB G w = posOfB G x} :=
           Finset.card_biUnion_le
       _ ≤ ∑ _w ∈ U₂, 2 := Finset.sum_le_sum hfiber
       _ = 2 * U₂.card := by simp [mul_comm]
-  have hsum_eq : (∑ v : G.Vertex, GB_charge sc G v) =
+  have hsum_eq : (∑ v : G.Vertex, GB_charge G v) =
       (U₁.card : ℤ) + 2 * (U₂.card : ℤ) - (M.card : ℤ) := by
     simp only [GB_charge, Finset.sum_add_distrib]
-    have h1 : (∑ v : G.Vertex, if sc.isMarkedB G v = true then (-1 : ℤ) else 0) = -(M.card : ℤ) := by
+    have h1 : (∑ v : G.Vertex, if isMarkedB_G G v then (-1 : ℤ) else 0) = -(M.card : ℤ) := by
       rw [← Finset.sum_filter]
       simp [M]
-    have h2 : (∑ v : G.Vertex, if sc.unmarkedB_pos1 G v = true then (1 : ℤ) else 0) = (U₁.card : ℤ) := by
+    have h2 : (∑ v : G.Vertex, if unmarkedB_pos1_G G v then (1 : ℤ) else 0) = (U₁.card : ℤ) := by
       rw [← Finset.sum_filter]
       simp [U₁]
-    have h3 : (∑ v : G.Vertex, if sc.hasUnidirB_pos2 G v = true then (2 : ℤ) else 0) = 2 * (U₂.card : ℤ) := by
+    have h3 : (∑ v : G.Vertex, if hasUnidirB_pos2_G G v then (2 : ℤ) else 0) = 2 * (U₂.card : ℤ) := by
       rw [← Finset.sum_filter]
       simp [U₂, mul_comm]
     rw [h1, h2, h3]
@@ -1849,3 +2533,4 @@ theorem sum_GB_nonneg (enc : CrossingEnclosure) (sc : StructuralCert enc) (G : T
 end StructuralCertificateAndCounts
 
 end R304S79.Structure
+

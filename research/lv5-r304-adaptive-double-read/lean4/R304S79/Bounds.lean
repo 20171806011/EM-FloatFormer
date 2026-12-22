@@ -393,6 +393,213 @@ private lemma nat_mul_pow_le_self {r : ℝ} (hr0 : 0 ≤ r) (hrhalf : r < 1 / 2)
           _ ≤ ((j + 1 : ℕ) : ℝ) * r ^ (j + 1) := mul_le_mul_of_nonneg_right hratio hpow_nonneg
       exact hstep.trans ih
 
+lemma p_of_int_pos_tail {r R_H : ℝ} (hr0 : 0 < r) (hrRH : r ≤ R_H) (hRH : R_H < 1)
+    {a : ℤ} (ha : (2 : ℤ) ≤ a) :
+    0 ≤ p_of_int r a ∧ p_of_int r a ≤ R_H ^ 2 / (1 + R_H ^ 2) := by
+  have hr1 : r < 1 := lt_of_le_of_lt hrRH hRH
+  have hRH0 : 0 < R_H := lt_of_lt_of_le hr0 hrRH
+  let k : ℕ := (a - 2).toNat
+  have ha_eq : a = 2 + (k : ℤ) := by omega
+  have hrk_le : r ^ k ≤ 1 := pow_le_one₀ hr0.le hr1.le
+  have hra_le : r ^ a ≤ R_H ^ 2 := by
+    rw [ha_eq, zpow_add₀ hr0.ne', zpow_natCast]
+    have hr2 : r ^ (2 : ℤ) = r ^ 2 := by norm_cast
+    have hr2_le : r ^ 2 ≤ R_H ^ 2 := sq_le_sq' (by linarith) hrRH
+    calc r ^ (2 : ℤ) * r ^ k = r ^ 2 * r ^ k := by rw [hr2]
+      _ ≤ r ^ 2 * 1 := mul_le_mul_of_nonneg_left hrk_le (sq_nonneg r)
+      _ = r ^ 2 := mul_one _
+      _ ≤ R_H ^ 2 := hr2_le
+  have hra_pos : 0 < r ^ a := zpow_pos hr0 a
+  have hden1 : 0 < 1 + r ^ a := by linarith
+  have hden2 : 0 < 1 + R_H ^ 2 := by positivity
+  refine ⟨(p_of_int_bounds hr0 a).1.le, ?_⟩
+  unfold p_of_int
+  rw [div_le_div_iff₀ hden1 hden2]
+  linarith
+
+lemma p_of_int_neg_tail {r R_H : ℝ} (hr0 : 0 < r) (hrRH : r ≤ R_H) (hRH : R_H < 1)
+    {a : ℤ} (ha : a ≤ (-2 : ℤ)) :
+    R_H ^ (-2 : ℤ) / (1 + R_H ^ (-2 : ℤ)) ≤ p_of_int r a ∧ p_of_int r a ≤ 1 := by
+  have hr1 : r < 1 := lt_of_le_of_lt hrRH hRH
+  have hRH0 : 0 < R_H := lt_of_lt_of_le hr0 hrRH
+  let k : ℕ := (-a - 2).toNat
+  have ha_eq : -a = 2 + (k : ℤ) := by omega
+  have hrk_le : r ^ k ≤ 1 := pow_le_one₀ hr0.le hr1.le
+  have hrneg_le : r ^ (-a) ≤ R_H ^ 2 := by
+    rw [ha_eq, zpow_add₀ hr0.ne', zpow_natCast]
+    have hr2 : r ^ (2 : ℤ) = r ^ 2 := by norm_cast
+    have hr2_le : r ^ 2 ≤ R_H ^ 2 := sq_le_sq' (by linarith) hrRH
+    calc r ^ (2 : ℤ) * r ^ k = r ^ 2 * r ^ k := by rw [hr2]
+      _ ≤ r ^ 2 * 1 := mul_le_mul_of_nonneg_left hrk_le (sq_nonneg r)
+      _ = r ^ 2 := mul_one _
+      _ ≤ R_H ^ 2 := hr2_le
+  have hra_ge : R_H ^ (-2 : ℤ) ≤ r ^ a := by
+    have hinv_a : r ^ a = (r ^ (-a))⁻¹ := by
+      have := zpow_neg r (-a)
+      simpa using this.symm
+    have hinv_RH : R_H ^ (-2 : ℤ) = (R_H ^ 2)⁻¹ := by
+      have := zpow_neg R_H (2 : ℕ)
+      simpa using this
+    rw [hinv_a, hinv_RH]
+    have hpos : 0 < r ^ (-a) := zpow_pos hr0 (-a)
+    rw [inv_le_inv₀ (by positivity) hpos]
+    exact hrneg_le
+  have hRH2_pos : 0 < R_H ^ (-2 : ℤ) := zpow_pos hRH0 (-2)
+  have hra_pos : 0 < r ^ a := zpow_pos hr0 a
+  have hden1 : 0 < 1 + R_H ^ (-2 : ℤ) := by linarith
+  have hden2 : 0 < 1 + r ^ a := by linarith
+  refine ⟨?_, (p_of_int_bounds hr0 a).2.le⟩
+  unfold p_of_int
+  rw [div_le_div_iff₀ hden1 hden2]
+  linarith
+
+/-- **Shift & end-segment affine derivation (`bounds.md` §3.1, `SPEC.md` §4.3)**:
+Under `a = t + d_e` with `|d_e| ≤ 2`, `0 < r ≤ R_H < 1/2`, `M ≥ 4`, and `PiecewiseLinearOn7 g U_ABy`
+with `g 0 = 1`, `g 1 = R_H^(-2)/(1+R_H^(-2))`, `g 5 = R_H^2/(1+R_H^2)`, `g 6 = 0`,
+`p_of_int r (t + d_e)` lies in the end segment `[0, g 5]` for `t ≥ M` and `[g 1, 1]` for `t ≤ -M`.
+Together with `τ r^t = (K_{1s}/K_{0s}) r^{t+d_e}`, `(1 + τ r^t) C(t)` is affine in `r^j` on the
+positive tail (`t = M + j`) and `((1 + τ r^t)/(τ r^t)) C(t)` is affine in `r^j` on the negative
+tail (`t = -(M + j)`). -/
+theorem two_site_tail_affine_of_grid7 (q r R_H τ : ℝ)
+    (hq : 0 < q) (hr0 : 0 < r) (hrRH : r ≤ R_H) (hRH_half : R_H < 1 / 2) (hτ : 0 < τ)
+    (A B : Bool → Bool) (s : Bool) (d_e : ℤ) (hd_lo : -2 ≤ d_e) (hd_hi : d_e ≤ 2)
+    (g : Fin 7 → ℝ) (hg0 : g 0 = 1)
+    (hg1 : g 1 = R_H ^ (-2 : ℤ) / (1 + R_H ^ (-2 : ℤ)))
+    (hg5 : g 5 = R_H ^ 2 / (1 + R_H ^ 2)) (hg6 : g 6 = 0)
+    (U_ABy : ℝ → ℝ) (hPL : PiecewiseLinearOn7 g U_ABy)
+    (M : ℕ) (hM_ge : 4 ≤ M)
+    (htau_ratio : ∀ t : ℤ, τ * r ^ t = (K_pair q r A B true s / K_pair q r A B false s) * r ^ (t + d_e)) :
+    let C : ℤ → ℝ := fun t => U_ABy (p_of_int r (t + d_e)) / D_AB q r A B s (p_of_int r (t + d_e))
+    (∀ j : ℕ, (1 + τ * r ^ ((M + j : ℕ) : ℤ)) * C (M + j : ℕ) =
+      (1 - r ^ j) * (U_ABy 0 / D_AB q r A B s 0) + r ^ j * ((1 + τ * r ^ (M : ℤ)) * C M)) ∧
+    (∀ j : ℕ, ((1 + τ * r ^ (-((M + j : ℕ) : ℤ))) / (τ * r ^ (-((M + j : ℕ) : ℤ)))) * C (-((M + j : ℕ) : ℤ)) =
+      (1 - r ^ j) * (U_ABy 1 / D_AB q r A B s 1) +
+        r ^ j * (((1 + τ * r ^ (-(M : ℤ))) / (τ * r ^ (-(M : ℤ)))) * C (-(M : ℤ)))) := by
+  intro C
+  have hRH0 : 0 < R_H := lt_of_lt_of_le hr0 hrRH
+  have hRH1 : R_H < 1 := by linarith
+  have hK0_pos : 0 < K_pair q r A B false s := K_pair_pos hq hr0 A B false s
+  have hK1_pos : 0 < K_pair q r A B true s := K_pair_pos hq hr0 A B true s
+  have hg5_pos : 0 < g 5 := by
+    rw [hg5]
+    exact div_pos (sq_pos_of_pos hRH0) (by positivity)
+  have hg1_lt : g 1 < 1 := by
+    rw [hg1]
+    have hRH2 : 0 < R_H ^ (-2 : ℤ) := zpow_pos hRH0 (-2)
+    rw [div_lt_one (by linarith)]
+    linarith
+  have h1g1_pos : 0 < 1 - g 1 := sub_pos.mpr hg1_lt
+  have hpos_eval : ∀ t : ℤ, (4 : ℤ) ≤ t →
+      (1 + τ * r ^ t) * C t =
+        (U_ABy 0 + (U_ABy 0 + (U_ABy (g 5) - U_ABy 0) / g 5) * r ^ (t + d_e)) /
+          K_pair q r A B false s := by
+    intro t ht
+    have ha : (2 : ℤ) ≤ t + d_e := by omega
+    have hpb := p_of_int_pos_tail hr0 hrRH hRH1 ha
+    have hp_le : p_of_int r (t + d_e) ≤ g 5 := by rw [hg5]; exact hpb.2
+    let u : ℝ := p_of_int r (t + d_e) / g 5
+    have hu0 : 0 ≤ u := div_nonneg hpb.1 hg5_pos.le
+    have hu1 : u ≤ 1 := (div_le_one hg5_pos).mpr hp_le
+    have hcomb : (1 - u) * g (5 : Fin 6).succ + u * g (5 : Fin 6).castSucc = p_of_int r (t + d_e) := by
+      have hsucc : (5 : Fin 6).succ = 6 := rfl
+      have hcast : (5 : Fin 6).castSucc = 5 := rfl
+      rw [hsucc, hcast, hg6]
+      dsimp [u]
+      field_simp [hg5_pos.ne']
+      ring
+    have hU := hPL 5 u hu0 hu1
+    have hsucc : (5 : Fin 6).succ = 6 := rfl
+    have hcast : (5 : Fin 6).castSucc = 5 := rfl
+    rw [hcomb, hsucc, hcast, hg6] at hU
+    have hU_lin : U_ABy (p_of_int r (t + d_e)) =
+        U_ABy 0 + ((U_ABy (g 5) - U_ABy 0) / g 5) * p_of_int r (t + d_e) := by
+      rw [hU]
+      dsimp [u]
+      field_simp [hg5_pos.ne']
+      ring
+    have hra_pos : 0 < r ^ (t + d_e) := zpow_pos hr0 (t + d_e)
+    have h1ra : 0 < 1 + r ^ (t + d_e) := by linarith
+    have hK_den : 0 < K_pair q r A B false s + K_pair q r A B true s * r ^ (t + d_e) := by
+      have : 0 < K_pair q r A B true s * r ^ (t + d_e) := mul_pos hK1_pos hra_pos
+      linarith
+    have hD_rw : D_AB q r A B s (p_of_int r (t + d_e)) =
+        (K_pair q r A B false s + K_pair q r A B true s * r ^ (t + d_e)) / (1 + r ^ (t + d_e)) := by
+      dsimp [D_AB, p_of_int]
+      field_simp [h1ra.ne']
+      ring
+    dsimp [C]
+    rw [htau_ratio t, hU_lin, hD_rw]
+    dsimp [p_of_int]
+    field_simp [hK0_pos.ne', h1ra.ne', hK_den.ne', hg5_pos.ne']
+    ring
+  have hneg_eval : ∀ t : ℤ, t ≤ (-4 : ℤ) →
+      ((1 + τ * r ^ t) / (τ * r ^ t)) * C t =
+        (U_ABy 1 + (U_ABy 1 - (U_ABy 1 - U_ABy (g 1)) / (1 - g 1)) * r ^ (-(t + d_e))) /
+          K_pair q r A B true s := by
+    intro t ht
+    have ha : t + d_e ≤ (-2 : ℤ) := by omega
+    have hpb := p_of_int_neg_tail hr0 hrRH hRH1 ha
+    have hg1_le : g 1 ≤ p_of_int r (t + d_e) := by rw [hg1]; exact hpb.1
+    let u : ℝ := (p_of_int r (t + d_e) - g 1) / (1 - g 1)
+    have hu0 : 0 ≤ u := div_nonneg (sub_nonneg.mpr hg1_le) h1g1_pos.le
+    have hu1 : u ≤ 1 := (div_le_one h1g1_pos).mpr (by linarith [hpb.2])
+    have hcomb : (1 - u) * g (0 : Fin 6).succ + u * g (0 : Fin 6).castSucc = p_of_int r (t + d_e) := by
+      have hsucc : (0 : Fin 6).succ = 1 := rfl
+      have hcast : (0 : Fin 6).castSucc = 0 := rfl
+      rw [hsucc, hcast, hg0]
+      dsimp [u]
+      field_simp [h1g1_pos.ne']
+      ring
+    have hU := hPL 0 u hu0 hu1
+    have hsucc : (0 : Fin 6).succ = 1 := rfl
+    have hcast : (0 : Fin 6).castSucc = 0 := rfl
+    rw [hcomb, hsucc, hcast, hg0] at hU
+    have hU_lin : U_ABy (p_of_int r (t + d_e)) =
+        U_ABy 1 - ((U_ABy 1 - U_ABy (g 1)) / (1 - g 1)) * (1 - p_of_int r (t + d_e)) := by
+      rw [hU]
+      dsimp [u]
+      field_simp [h1g1_pos.ne']
+      ring
+    have hra_pos : 0 < r ^ (t + d_e) := zpow_pos hr0 (t + d_e)
+    have h1ra : 0 < 1 + r ^ (t + d_e) := by linarith
+    have hK_den : 0 < K_pair q r A B false s + K_pair q r A B true s * r ^ (t + d_e) := by
+      have : 0 < K_pair q r A B true s * r ^ (t + d_e) := mul_pos hK1_pos hra_pos
+      linarith
+    have hD_rw : D_AB q r A B s (p_of_int r (t + d_e)) =
+        (K_pair q r A B false s + K_pair q r A B true s * r ^ (t + d_e)) / (1 + r ^ (t + d_e)) := by
+      dsimp [D_AB, p_of_int]
+      field_simp [h1ra.ne']
+      ring
+    have hτ_pos : 0 < (K_pair q r A B true s / K_pair q r A B false s) * r ^ (t + d_e) :=
+      mul_pos (div_pos hK1_pos hK0_pos) hra_pos
+    have hneg_pow : r ^ (-(t + d_e)) = (r ^ (t + d_e))⁻¹ := zpow_neg r (t + d_e)
+    dsimp [C]
+    rw [htau_ratio t, hU_lin, hD_rw, hneg_pow]
+    dsimp [p_of_int]
+    field_simp [hK0_pos.ne', hK1_pos.ne', hra_pos.ne', h1ra.ne', hK_den.ne', h1g1_pos.ne', hτ_pos.ne']
+    ring
+  constructor
+  · intro j
+    have htM : (4 : ℤ) ≤ (M : ℤ) := by omega
+    have htMj : (4 : ℤ) ≤ ((M + j : ℕ) : ℤ) := by omega
+    rw [hpos_eval _ htMj, hpos_eval _ htM]
+    have hpow : r ^ (((M + j : ℕ) : ℤ) + d_e) = r ^ j * r ^ ((M : ℤ) + d_e) := by
+      have hexp : (((M + j : ℕ) : ℤ) + d_e) = (j : ℤ) + ((M : ℤ) + d_e) := by omega
+      rw [hexp, zpow_add₀ hr0.ne', zpow_natCast]
+    have hD0 : D_AB q r A B s 0 = K_pair q r A B false s := by simp [D_AB]
+    rw [hpow, hD0]
+    ring
+  · intro j
+    have htM : -(M : ℤ) ≤ (-4 : ℤ) := by omega
+    have htMj : -((M + j : ℕ) : ℤ) ≤ (-4 : ℤ) := by omega
+    rw [hneg_eval _ htMj, hneg_eval _ htM]
+    have hpow : r ^ (-(-((M + j : ℕ) : ℤ) + d_e)) = r ^ j * r ^ (-(-(M : ℤ) + d_e)) := by
+      have hexp : -(-((M + j : ℕ) : ℤ) + d_e) = (j : ℤ) + -(-(M : ℤ) + d_e) := by omega
+      rw [hexp, zpow_add₀ hr0.ne', zpow_natCast]
+    have hD1 : D_AB q r A B s 1 = K_pair q r A B true s := by simp [D_AB]
+    rw [hpow, hD1]
+    ring
+
 /-- **Positive infinite-tail affine elimination** (`bounds.md` §3.1, `SPEC.md` §4.3):
 For general threshold `U : ℝ`, if `F(M)/(1 + τ r^M) ≤ U`, `(1 + τ r^t) C(t)` is affine in `r^t`
 for `t = M + j` (`j ≥ 0`) with intercept `C_+`, and `V₀ + C_+ - M a₀ + τ a₁ r^{M+1}/(1 - r) ≤ U`,

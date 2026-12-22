@@ -82,7 +82,7 @@ We prove why unilateral relaxations (bounding only one bank's read depth while a
 
 In post-sealing storage and associative memory retrieval, an encoder compresses two correlated or independent data banks into a capacity-limited archive \emph{before} knowing the retrieval mode or target coordinate. When the decoder may query a limited number of bits from a surviving bank after erasure, a fundamental tension arises: an archive optimized solely for zero-read reconstruction wastes correlation structure that could aid probed decoding, whereas an archive storing pure parity $X \oplus Y$ enables zero-error recovery with one read but leaves zero-read reconstruction at maximum uncertainty.
 
-This monograph solves the symmetric dual-bank problem with stateless adaptive bit probes of depth $k \le 2$ (model R304) and establishes the complete hierarchy from $k=0$ and $k=1$ through $k=2$ to whole-bank successive refinement ($k=n$).
+This monograph solves the symmetric dual-bank problem with stateless adaptive bit probes of depth $k \le 2$ (model R304~\cite{R304Archive}) and establishes the complete hierarchy from $k=0$ and $k=1$ through $k=2$ to whole-bank successive refinement ($k=n$).
 
 \subsection{Problem Formulation}
 \label{subsec:model}
@@ -498,7 +498,7 @@ Certified interval evaluation (\texttt{crossings.py}, outward-rounded at $10^{-4
 (q_1, r_1, w_{\blockO}) &\simeq (0.448655379350732,\; 0.289204199620688,\; 0.142479412523939), \\
 (q_*, r_*, w_A) &\simeq (0.4526356943074320169,\; 0.2836179172583445630,\; 0.204069497127374334289),
 \end{align*}
-with $c_* = \sqrt{P(q_*,r_*)} = \sqrt[4]{A(q_*,r_*)} \simeq 1.13035317859$ ($P_* = c_*^2 \simeq 1.277698308329255$), enclosed in the rational boxes
+with $c_* = \sqrt{P(q_*,r_*)} = \sqrt[4]{A(q_*,r_*)} \simeq 1.13035317858$ ($P_* = c_*^2 \simeq 1.277698308329255$), enclosed in the rational boxes
 \begin{align}
 [Q_L, Q_H] &= [0.452635694306432,\; 0.452635694308432], \nonumber\\
 [R_L, R_H] &= [0.283617917258245,\; 0.283617917258445], \label{eq:rational_boxes}\\
@@ -567,7 +567,7 @@ H_{\mathrm{bit}}(X\mid Y,W) + H_{\mathrm{bit}}(Y\mid X,W) \le 2n\,h_2(D_n).
 \]
 Hence $1 \le h_2(D_0) + h_2(D_n)$. If $\max\{D_0 - d, D_n\} < \bwhole$, then $D_0 < \bwhole + d = \awhole < 1/2$ and $D_n < \bwhole < 1/2$; since $h_2$ is strictly increasing on $[0,1/2]$, this gives $h_2(D_0) + h_2(D_n) < h_2(\awhole) + h_2(\bwhole) = 1$, a contradiction.
 
-For achievability (via Equitz--Cover successive refinement on each bank), draw a symmetric Markov chain on a large blocklength $m$ where the fine reconstruction bit $\tilde{X}$ is uniform, the source $X$ is obtained by passing $\tilde{X}$ through $\mathrm{BSC}(\bwhole)$, and the coarse reconstruction $\hat{X}_0$ is independently obtained by passing $\tilde{X}$ through $\mathrm{BSC}\bigl(\frac{\awhole - \bwhole}{1 - 2\bwhole}\bigr)$. Then $X$--$\tilde{X}$--$\hat{X}_0$ is a Markov chain, and the marginal crossover between $X$ and $\hat{X}_0$ is
+For achievability (via Equitz--Cover successive refinement~\cite{EquitzCover1991} on each bank), draw a symmetric Markov chain on a large blocklength $m$ where the fine reconstruction bit $\tilde{X}$ is uniform, the source $X$ is obtained by passing $\tilde{X}$ through $\mathrm{BSC}(\bwhole)$, and the coarse reconstruction $\hat{X}_0$ is independently obtained by passing $\tilde{X}$ through $\mathrm{BSC}\bigl(\frac{\awhole - \bwhole}{1 - 2\bwhole}\bigr)$. Then $X$--$\tilde{X}$--$\hat{X}_0$ is a Markov chain, and the marginal crossover between $X$ and $\hat{X}_0$ is
 \[
 \bwhole\left(1 - \frac{\awhole - \bwhole}{1 - 2\bwhole}\right) + (1-\bwhole)\frac{\awhole - \bwhole}{1 - 2\bwhole} = \awhole.
 \]
@@ -575,7 +575,7 @@ Using typical-set covering at slightly inflated distortions $(\awhole + \epsilon
 \[
 2(1 - h_2(\awhole)) + (h_2(\awhole) - h_2(\bwhole)) = 2 - h_2(\awhole) - h_2(\bwhole) = 1 \text{ bit/symbol}.
 \]
-In zero-read mode, the decoder recovers $\hat{X}_0$ or $\hat{Y}_0$ with error $\approx \awhole = d + \bwhole$. When the surviving bank (say $Y$) is read in full, the decoder uses a deterministic covering rule to recompute $Y$'s fine index from $Y$ and $Y$'s coarse index, XORs with the stored refinement parity to recover $X$'s fine index, and outputs $\tilde{X}$ with error $\approx \bwhole$. Repeating this scheme across independent blocks of fixed size $m \le k$ yields $\limsup_{n\to\infty} R_{n,k} \le \bwhole + o_m(1) \to \bwhole$ as $k \to \infty$.
+In zero-read mode, the decoder recovers $\hat{X}_0$ or $\hat{Y}_0$ with error $\approx \awhole = d + \bwhole$. When the surviving bank (say $Y$) is read in full, the decoder uses a deterministic covering rule to recompute $Y$'s fine index from $Y$ and $Y$'s coarse index, XORs with the stored refinement parity to recover $X$'s fine index, and outputs $\tilde{X}$ with error $\approx \bwhole$. Repeating this scheme across independent blocks of fixed size $m \le k$ yields $\limsup_{n\to\infty} R_{n,k} \le \bwhole + o_m(1) \to \bwhole$ as $k \to \infty$. (While complementary delivery schemes~\cite{KimuraUyematsu2008,Kuzuoka2008} address full side information at the decoder, they do not establish the bit-probe frontier at fixed budget $k$.)
 \end{proof}
 
 We now prove the quantitative separation showing that for every fixed probe budget $k \ge 1$ and every finite blocklength $n \ge 1$, the whole-bank limit $\bwhole$ cannot be approached closer than $\Omega(\bwhole^{2k}/k)$.
@@ -1121,7 +1121,7 @@ Subtracting the crossing equation $n\ln 2 - 2n\ln c_* = 2n(a_* d + (a_* + b_*)\g
 \section{Archive Provenance and Lean 4 Formalization Interface}
 \label{sec:provenance}
 
-All constants, rational intervals, structural certificates, and key-table checks in this paper correspond verbatim to the read-only research archive at commit \texttt{7e0530139c809a635365}\allowbreak\texttt{b05af8cb982a094f0959} on branch \texttt{research/r304-adaptive-double-read}. Key file digests from \texttt{SHA256SUMS} and \texttt{repro/s79/run.txt} are recorded in \cref{tab:provenance}.
+All constants, rational intervals, structural certificates, and key-table checks in this paper correspond verbatim to the read-only research archive~\cite{R304Archive} at commit \texttt{7e0530139c809a635365}\allowbreak\texttt{b05af8cb982a094f0959} on branch \texttt{research/r304-adaptive-double-read}. Key file digests from \texttt{SHA256SUMS} and \texttt{repro/s79/run.txt} are recorded in \cref{tab:provenance}.
 
 \begin{table}[ht]
 \centering

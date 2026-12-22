@@ -2,7 +2,7 @@ import R304S79.Structure
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.Finset.Intervals
+import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.Finset.Prod
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Ring
@@ -25,7 +25,7 @@ Faithful Lean 4.36.0 formalization of `supplements/proof79/entropy.md`:
 
 namespace R304S79.Entropy
 
-open scoped BigOperators
+open scoped BigOperators Finset
 open R304S79.Structure
 
 section GibbsAndAdaptiveLogLoss
@@ -577,6 +577,7 @@ theorem x_root_extra_hint_prob :
         have : (σ 2 : ℕ) < 3 := (σ 2).isLt
         rw [h1] at h12
         exact Fin.ext (by omega)
+      ext i
       rcases i with ⟨_ | _ | _ | k, hi⟩
       · simpa [Fin.ext_iff] using congrArg Fin.val h0
       · simpa [Fin.ext_iff] using congrArg Fin.val h1
@@ -666,7 +667,10 @@ theorem thinning_layer_regularity {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
         have hj_eq : s + 1 - 0 = s + 1 := rfl
         have hnot : ¬ (s + 1 ≤ s) := by omega
         have hzero : ∀ ω, thinningMassGe E a w s (s + 1) ω = 0 := fun ω => by
-          rw [thinningMassGe, dif_neg hnot]
+          rw [thinningMassGe]
+          split_ifs
+          · omega
+          · rfl
         refine ⟨fun ω => by rw [hzero]; exact ⟨le_rfl, zero_le_one⟩,
                 fun ω _ => hzero ω, ?_⟩
         simp only [hj_eq, hw_end]
@@ -683,8 +687,10 @@ theorem thinning_layer_regularity {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
         have hp_j := hp_bounds j hj_le
         have hstep : ∀ ω, thinningMassGe E a w s j ω =
             thinningMassGe E a w s (j + 1) ω + thinningMassAt E a w s j ω := fun ω => by
-          conv_lhs => rw [thinningMassGe, dif_pos hj_le]
-          simp [thinningMassAt, hj_le]
+          conv_lhs => rw [thinningMassGe]
+          split_ifs with hcond
+          · simp [thinningMassAt, hj_le]
+          · exact absurd hj_le hcond
         have hat_eq : ∀ ω, thinningMassAt E a w s j ω =
             if ω ∈ E j then thinningChooseProb a w j * (1 - thinningMassGe E a w s (j + 1) ω) else 0 := fun ω => by
           simp [thinningMassAt, hj_le]
@@ -764,8 +770,10 @@ theorem thinning_layer_regularity {Ω : Type*} [Fintype Ω] [DecidableEq Ω]
   refine ⟨hzero_denom j hj, ?_⟩
   have hstep : ∀ ω, thinningMassGe E a w s j ω =
       thinningMassGe E a w s (j + 1) ω + thinningMassAt E a w s j ω := fun ω => by
-    conv_lhs => rw [thinningMassGe, dif_pos hj]
-    simp [thinningMassAt, hj]
+    conv_lhs => rw [thinningMassGe]
+    split_ifs with hcond
+    · simp [thinningMassAt, hj]
+    · exact absurd hj hcond
   have hsum_j := (hge_all j (Nat.le_succ_of_le hj)).2.2
   have hsum_j1 := (hge_all (j + 1) (Nat.succ_le_succ hj)).2.2
   have hsplit : ∑ ω : Ω, P ω * thinningMassGe E a w s j ω =

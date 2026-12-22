@@ -160,7 +160,7 @@ Equating the per-bit normalizing factors $P(q,r)^{1/2} = A(q,r)^{1/4}$ along wit
     \rs &\in [R_L, R_H] := [0.283617917258245, 0.283617917258445], \label{eq:rbox}\\
     \cs &\in [C_L, C_H] := [1.1303531785, 1.1303531790], \label{eq:cbox}
 \end{align}
-where $\qs \simeq 0.452635694307432017$, $\rs \simeq 0.283617917258344563$, $\cs = \sqrt{P(\qs,\rs)} = \sqrt[4]{A(\qs,\rs)} \simeq 1.13035317859$ ($P_* := \cs^2 \simeq 1.277698308329255$), $w \simeq 0.204069497127374334$, and
+where $\qs \simeq 0.452635694307432017$, $\rs \simeq 0.283617917258344563$, $\cs = \sqrt{P(\qs,\rs)} = \sqrt[4]{A(\qs,\rs)} \simeq 1.13035317858$ ($P_* := \cs^2 \simeq 1.277698308329255$), $w \simeq 0.204069497127374334$, and
 \begin{multline}
     0.06665445259774145192403842 < \gammas \\
     < 0.06665445259774145192403843.
@@ -467,7 +467,7 @@ whose cross-product difference is exactly $1$. Any rational approximation strict
 \end{multline}
 since non-resonant bands decay exponentially in $N$ and resonant bands $\lambda_0 \in \cU\setminus\{0\}$ carry Schur-complement damping $e^{-J_{\mathrm{schur}}(\lambda_0 t)^2/2} \le 1$.
 
-For any scheme with $N\Ss(\Rscheme_n - \gammas) \le \frac{1}{2}\ln N + O(1)$, Theorem~\ref{thm:s80_archive_actual} gives $D_M := n\ln 2 - H(M\mid U) = O(1)$. Reveal the record $T$ consisting of: (i)~$z_C$ on an optimal pinning set $C$, (ii)~all exception vertices $B_{z_C}$ in $G_{z_C}$, and (iii)~all isolated blocks in $G_{z_C}$ referenced by $C$ ($\le 12|C|$ vertices). Then $\Eop[|T|] = O(1)$ and, conditioned on $(W, T)$ with $W=(U,M)$, the remaining $m = N - R$ vertices are exact independent $\Pblock/\Ablock$ blocks under the Gibbs law $\nu'$. Because $s_{\Ablock} \ne s_{\Pblock}$, the conditional KL bound implies $\Eop|A' - wm| = O(\sqrt{N\ln N})$, so typical layers satisfy $R \le N^{7/8}$ and $|A' - wm| \le N^{7/8}$ outside probability $o(1/\ln N)$. Applying \eqref{eq:s84_local_limit} to the one-sided truncated exponential $f(x) = (1-x)_+ e^x$ ($\widehat{f}(\lambda) = e^{1-i\lambda}/(1-i\lambda)^2$) and combining with $\psi(z) := \ln\frac{1+\delta_0}{e^{-z^2/(2v)}+\delta_0} \ge 0$ yields the joint loss lower bound
+For any scheme with $N\Ss(\Rscheme_n - \gammas) \le \frac{1}{2}\ln N + O(1)$, Theorem~\ref{thm:s80_archive_actual} gives $D_M := n\ln 2 - H(M\mid U) = O(1)$. Reveal the record $T$ consisting of: (i)~$z_C$ on an optimal pinning set $C$, (ii)~all exception vertices $B_{z_C}$ in $G_{z_C}$, and (iii)~all isolated blocks in $G_{z_C}$ referenced by $C$ ($\le 12|C|$ vertices). Then $\Eop[r_T] = O(1)$ for $r_T := |T|$ and, conditioned on $(W, T)$ with $W=(U,M)$, the remaining $m = N - r_T$ vertices are exact independent $\Pblock/\Ablock$ blocks under the Gibbs law $\nu'$. Because $s_{\Ablock} \ne s_{\Pblock}$, the conditional KL bound implies $\Eop|A' - wm| = O(\sqrt{N\ln N})$, so typical layers satisfy $r_T \le N^{7/8}$ and $|A' - wm| \le N^{7/8}$ outside probability $o(1/\ln N)$. Applying \eqref{eq:s84_local_limit} to the one-sided truncated exponential $f(x) = (1-x)_+ e^x$ ($\widehat{f}(\lambda) = e^{1-i\lambda}/(1-i\lambda)^2$) and combining with $\psi(z) := \ln\frac{1+\delta_0}{e^{-z^2/(2v)}+\delta_0} \ge 0$ yields the joint loss lower bound
 \begin{align}
     N\Ss(\Rscheme_n - \gammas) &- \tfrac{1}{2}\ln(2\pi N v) \ge -1 - \ln(1+\delta_0) + D_M \nonumber\\
     &+ \Eop\bigl[-\ln\Omega(G) + K_T\bigr] \nonumber\\
@@ -563,7 +563,7 @@ where $d_1 = c_1$ (SCC) or $u_1$ (general). Fix an $(m-1)$-dimensional linear su
 \begin{equation}
     M = \bigl(V \oplus R_{S,K},\; X_s \oplus Y_s,\; X_j \oplus J,\; Y_j \oplus J\bigr),
 \end{equation}
-where $V \oplus R_{S,K} \in L$ uses $m - 1$ basis bits, so $M \in \Ftwo^n$ is uniform and independent of $(S, K)$ (making $(z_s, z_j) = (S, J)$ across both banks, with $S \sim \mathrm{Ber}(1/2)$ independent of $J \sim \mathrm{Ber}(\lceil Q/m\rceil / Q)$). Representatives $R_{S,K}$ are chosen via the second-moment coset-hitting bound $\frac{2^{m-1}-1}{2^{2m}-1} < \frac{1}{Q}$ and deterministic sign-balancing to match the Supplement~78 energy band $T_0 + \frac{1}{2}\ln m + O(1)$, while reserving $O(m^2)$ disjoint cosets for all words $(b,0),(0,b)$ ($J=0$) and $(b,g),(g,b)$ ($J=1$) with $\mathrm{wt}(b)\le 2, \mathrm{wt}(g)=3$. This guarantees that for \emph{every} $M$, all $8$ truth assignments on the $3$ inputs of every tree appear on the realized support. Since $C = \{s_X, s_Y, j_X, j_Y\}$ is an exact minimum pinning set of size $4$ and ring nodes switch between $p_i$ and $p_{i\pm 1}$ with probability $1/2$ each, \eqref{eq:s81_formula} gives $\Dpre = \gammas + \frac{l}{2n}\Dsw + O(n^{-1/2})$, matching \eqref{eq:s81_general} and \eqref{eq:s81_scc}.
+where $V \oplus R_{S,K} \in L$ uses $m - 1$ basis bits, so $M \in \Ftwo^n$ is uniform and independent of $(S, K)$ (making $(z_s, z_j) = (S, J)$ across both banks, with $S \sim \mathrm{Ber}(1/2)$ independent of $J \sim \mathrm{Ber}(\lceil Q/m\rceil / Q)$). Representatives $R_{S,K}$ are chosen via the second-moment coset-hitting bound $\frac{2^{m-1}-1}{2^{2m}-1} < \frac{1}{Q}$ and deterministic sign-balancing to match the Supplement~78 energy band $T_0 + \frac{1}{2}\ln m + O(1)$, while reserving $O(m^2)$ disjoint cosets for all words $(b,0),(0,b)$ ($J=0$) and $(b,g),(g,b)$ ($J=1$) with $\mathrm{wt}(b)\le 2$ and a fixed word $g \in \Ftwo^m$ satisfying $\mathrm{wt}(g)=3$. This guarantees that for \emph{every} $M$, all $8$ truth assignments on the $3$ inputs of every tree appear on the realized support. Since $C = \{s_X, s_Y, j_X, j_Y\}$ is an exact minimum pinning set of size $4$ and ring nodes switch between $p_i$ and $p_{i\pm 1}$ with probability $1/2$ each, \eqref{eq:s81_formula} gives $\Dpre = \gammas + \frac{l}{2n}\Dsw + O(n^{-1/2})$, matching \eqref{eq:s81_general} and \eqref{eq:s81_scc}.
 \end{IEEEproof}
 
 \subsection{Precision Conflict at \texorpdfstring{$R_n + o(1/n)$}{Rn + o(1/n)}}
@@ -689,13 +689,13 @@ Let $B_n \to \infty$, $B_n = o(n)$, and $\Asw = \rho\Dsw x$ with $x \in [0, 1/2]
     (1.0, 0.00561785)
     (1.5, 0.00842677)
     (2.0, 0.01123570)
-    (2.280935, 0.01281397)
+    (2.280935, 0.01281395)
     (2.5, 0.01428746)
     (3.0, 0.01935571)
-    (3.120906, 0.02096443)
-    (3.5, 0.02685360)
+    (3.120906, 0.02091412)
+    (3.5, 0.02658721)
     (4.0, 0.03580353)
-    (4.5, 0.04687402)
+    (4.5, 0.04688921)
     (5.0, 0.05977455)
     (5.247325, 0.06680218)
 };
@@ -710,10 +710,10 @@ Let $B_n \to \infty$, $B_n = o(n)$, and $\Asw = \rho\Dsw x$ with $x \in [0, 1/2]
     (2.0, 0.00858891)
     (2.5, 0.01342017)
     (3.0, 0.01932505)
-    (3.120906, 0.02096443)
-    (3.5, 0.02685360)
+    (3.120906, 0.02091412)
+    (3.5, 0.02658721)
     (4.0, 0.03580353)
-    (4.5, 0.04687402)
+    (4.5, 0.04688921)
     (5.0, 0.05977455)
     (5.247325, 0.06680218)
 };
@@ -725,14 +725,15 @@ Let $B_n \to \infty$, $B_n = o(n)$, and $\Asw = \rho\Dsw x$ with $x \in [0, 1/2]
     (0.3, 0.02733885)
     (0.6, 0.02483299)
     (1.0, 0.02149184)
-    (1.055102, 0.02103067)
+    (1.055102, 0.02103158)
+    (1.094804, 0.02071538)
     (1.2, 0.02002128)
     (1.5, 0.01907587)
     (1.555755, 0.01905342)
     (2.0, 0.02037207)
-    (2.5, 0.02418910)
-    (3.0, 0.03039270)
-    (3.5, 0.03915020)
+    (2.5, 0.02464852)
+    (3.0, 0.03147997)
+    (3.5, 0.04060986)
     (4.0, 0.05188231)
     (4.574642, 0.06737403)
 };
@@ -744,14 +745,15 @@ Let $B_n \to \infty$, $B_n = o(n)$, and $\Asw = \rho\Dsw x$ with $x \in [0, 1/2]
     (0.3, 0.02717775)
     (0.6, 0.02463560)
     (1.0, 0.02144020)
-    (1.094804, 0.02073981)
+    (1.055102, 0.02101740)
+    (1.094804, 0.02071538)
     (1.2, 0.02002128)
     (1.5, 0.01907587)
     (1.555755, 0.01905342)
     (2.0, 0.02037207)
-    (2.5, 0.02418910)
-    (3.0, 0.03039270)
-    (3.5, 0.03915020)
+    (2.5, 0.02464852)
+    (3.0, 0.03147997)
+    (3.5, 0.04060986)
     (4.0, 0.05188231)
     (4.574642, 0.06737403)
 };
@@ -759,8 +761,8 @@ Let $B_n \to \infty$, $B_n = o(n)$, and $\Asw = \rho\Dsw x$ with $x \in [0, 1/2]
 
 % Key markers
 \addplot[only marks, mark=*, mark size=1.5pt, black] coordinates {
-    (2.280935, 0.01281397)
-    (3.120906, 0.02096443)
+    (2.280935, 0.01281395)
+    (3.120906, 0.02091412)
     (5.247325, 0.06680218)
     (1.555755, 0.01905342)
 };
@@ -776,9 +778,9 @@ Let $B_n \to \infty$, $B_n = o(n)$, and $\Asw = \rho\Dsw x$ with $x \in [0, 1/2]
 \end{figure}
 
 \begin{IEEEproof}[Proof Outline]
-In the converse, for $B_n(\Rscheme_n - R_n)$ bounded ($z := n/B_n \to \infty$), Theorem~\ref{thm:s80_archive_actual} bounds $\Eop[|C| + B_t] = O(z)$, while the revealed-layer bound \eqref{eq:s84_joint_loss} gives $\Eop[\mathcal{L}] \le 2n\Ss(\Rscheme_n - R_n) + O(\ln(1+z))$ and $R' \to \rho$ in $L^1$ for the average-cap case (via $s_{\Ablock} \ne s_{\Pblock}$). Choosing $\tau = B_n^{-1/4}$ and summing selector synchronization costs together with $t(1-\alpha)$ low-probability demands ($t \in \{0,1,2\}$) per $W$ yields $\frac{D Q}{n} + e(W) \ge H_R(Y/R)$ with $\Eop[e] = o(1)$, whose expectation (resp.\ square-root Cauchy--Schwarz bound) matches the per-index (resp.\ average) curve.
+In the converse, for $B_n(\Rscheme_n - R_n)$ bounded ($z := n/B_n \to \infty$), Theorem~\ref{thm:s80_archive_actual} bounds $\Eop[|C| + B_t] = O(z)$, while the revealed-layer bound \eqref{eq:s84_joint_loss} gives $\Eop[\mathcal{L}] \le 2n\Ss(\Rscheme_n - R_n) + O(\ln(1+z))$. Let $D := D_{\max}(W)$ be the maximum address fanout, $\alpha := |V_2(H)|/(2n)$ be the degree-$2$ fraction, $R_{\mathrm{eff}} := \max(\alpha, \rho)$ (satisfying $R_{\mathrm{eff}} \to \rho$ in $L^1$ via $s_{\Ablock} \ne s_{\Pblock}$), and $Q(W) := \frac{1}{2}\sum_{s \in J} f(x_s)$ be the total selector/helper information cost over the synchronized address set $J \subseteq C$. Choosing $\tau = B_n^{-1/4}$ and summing selector synchronization costs together with $t(1-\alpha)$ low-probability demands ($t \in \{0,1,2\}$) per $W$ yields $\frac{D Q}{n} + e(W) \ge H_{R_{\mathrm{eff}}}(Y/R_{\mathrm{eff}})$ with $\Eop[e] = o(1)$, whose expectation (resp.\ square-root Cauchy--Schwarz bound) matches the per-index (resp.\ average) curve.
 
-For achievability, select $k = \lceil \alpha n/(B_n - 16)\rceil$ selector bits and $l = \lceil t(1-\alpha)n/(2(B_n - 16))\rceil$ helper bits per bank, splitting the $r$-bit ring budget evenly across $k$ small rings of length $\le B_n - 16$ (each served by one selector pair $s_i$), and cycling $\Ablock$/connector helper requests across the $l$ helper pairs $j_i$. A single $\Ftwo^{2n}$ coset codebook with fixed weight $j = \lfloor pk\rfloor$ on $S_X = S_Y$ achieves $\limsup B_n(\Rscheme_n - R_n) \le \frac{t(1-\alpha)\ellc + \alpha f(p)}{2\Ss}$ and $G_n \to \alpha p \Dsw$, while the uniform-subset KL bound on the data given $(S_X, S_Y)$ prevents concentrating the $j$ ones on fixed coordinates ($k^{-1}\sum_i |p_i - p| \to 0$). Convexifying via public-coin time-sharing over two sub-caps proportional to $\sqrt{L}$ and $\sqrt{F(p_2)}$ (or $D \le 2$ $\Pblock/\Ablock$) achieves the exact average-cap curves $\Phi(x)^2$ and $K(x)^2$. Figure~\ref{fig:phase_transition} plots the resulting phase transitions.
+For achievability, select $k = \lceil \alpha n/(B_n - 16)\rceil$ selector bits and $l = \lceil t(1-\alpha)n/(2(B_n - 16))\rceil$ helper bits per bank, splitting the $r_0$-bit ring budget ($r_0 \approx \alpha m$) evenly across $k$ small rings of length $\le B_n - 16$ (each served by one selector pair $s_i$), and cycling $\Ablock$/connector helper requests across the $l$ helper pairs $j_i$. A single $\Ftwo^{2n}$ coset codebook with fixed weight $j = \lfloor pk\rfloor$ on $S_X = S_Y$ achieves $\limsup B_n(\Rscheme_n - R_n) \le \frac{t(1-\alpha)\ellc + \alpha f(p)}{2\Ss}$ and $G_n \to \alpha p \Dsw$, while the uniform-subset KL bound on the data given $(S_X, S_Y)$ prevents concentrating the $j$ ones on fixed coordinates ($k^{-1}\sum_i |p_i - p| \to 0$). Convexifying via public-coin time-sharing over two sub-caps proportional to $\sqrt{\ellc}$ and $\sqrt{F(p_2)}$ (or $D \le 2$ $\Pblock/\Ablock$) achieves the exact average-cap curves $\Phi(x)^2$ and $K(x)^2$. Figure~\ref{fig:phase_transition} plots the resulting phase transitions.
 \end{IEEEproof}
 
 \subsection{3D Joint Achievable Region and 5-Vertex Minimization}
@@ -846,7 +848,7 @@ Let $\Rscheme_n \to \gammas$, $z := 1 + n(\Rscheme_n - R_n)$, and $\eta := \sqrt
         &\quad - (1 - \gammaE + 2\epsilon).
         \label{eq:s91_penalty}
     \end{align}
-    Whenever $v_X(W)$ and $v_Y(W)$ converge in probability strictly above $w$, $m_X = m_Y = 2$, forcing $\liminf n(\Rscheme_n - R_n) \ge \frac{4\ellc - (1 - \gammaE + 2\epsilon)}{2\Ss} > 0.01640109$.
+    Moreover, whenever $v_X(W)$ and $v_Y(W)$ converge in probability strictly above $w$---without requiring $u_i(W)$ to converge---the two-branch endpoint argument yields two distinct low-probability helper pins on each side ($4$ pins total), forcing $\liminf n(\Rscheme_n - R_n) \ge \frac{4\ellc - (1 - \gammaE + 2\epsilon)}{2\Ss} > 0.01640109$.
 \end{enumerate}
 \end{theorem}
 

@@ -17,9 +17,9 @@ Faithful, zero-sorry Lean 4.36.0 + Mathlib v4.36.0 (`fc4f59e5`) formalization of
 ## Anti-Vacuity Contract
 
 - **No `sorry`, `admit`, `native_decide`, `implemented_by`, or custom `axiom` declarations** anywhere in `R304S79/`.
-- **Non-vacuous `CrossingEnclosure`**: Stores explicit rational/real bounds `(q_star, r_star, alpha, beta, gamma_star, eps_min)` together with real algebraic inequalities (`q_star + r_star = 1`, `P_poly q_star r_star > 1`, `1 + alpha ≤ A_poly q_star r_star`, etc.).
-- **Non-vacuous `StructuralCert`**: Carries finite explicit `n_keys` (`17782 ≤ n_keys`), real-valued `tau`, `kappa` arrays, `d_B`, `d_X`, `b`, `m`, and explicit positivity/balance inequalities matching `supplements/proof79/structure.md` §5.
-- **Non-vacuous `CertificateBridge`**: Encapsulates the verified bridge from finite certificate invariants (`17,782`-key partition & `7 × 7` bilinear grid) and entropy/bound lemmas to the absence of extremal strongly connected non-P/A counterexamples (`extremal_scc_impossible`), rather than assuming the conclusion directly.
+- **Non-vacuous `CrossingEnclosure`**: Stores crossing parameters `(q, r, c)` inside rational/real enclosure boxes `(Q_L, Q_H, R_L, R_H, C_L, C_H)` with `0 < q < 1`, `0 < r ≤ R_H < 1/2`, `c^2 = P_poly q r`, `A_poly q r = (P_poly q r)^2`, `(1 + q * r) / c < 1`, and `q + r < 1 + q * r`.
+- **Non-vacuous `StructuralCert`**: Anchored directly to `G.eval`, `essDep G`, and `gibbsLaw enc G` via concrete gate/role predicates (`isCopyGate`, `isBGate`, `isAGate`, `isXGate`, `isTGate`, `isUGate`, `usesWithRole`, `isMarkedA_G`, `isMarkedB_G`, `unmarkedB_pos1_G`, `hasUnidirB_pos2_G`, `IsClosedA5`, `IsClosedB4`); encodes S31 marginal bounds (`gate_marginal_ok`), S31/S33/S34 directed exclusions (`directed_exclusions_ok`), S32/S34 indegree bounds (`x_indegree_ok`, `u_indegree_ok`), S36 (`no_two_indeg1_ok`), S71 (`a_triple_open_impossible`, `closed_A5_lt_one` `< 0.984406`), and S62 (`closed_B4_lt_one` `< 0.993021`, `b_chain_4_impossible`).
+- **Non-vacuous `CertificateBridge`**: Links the 17,782-key finite checks (`M_key ∈ {0, 1, 4}`, `key_local_finite_ok`, `key_tail_ok`), `7 × 7` piecewise-linear bilinear tables (`grid7` anchored to `enc.R_H`, `bilinear_nodes_nonneg`), and 2-site conditional slots (`SlotIdx`, `|slotShift| ≤ 2`, `two_site_tail_affine_of_grid7`) via `Entropy` + `Bounds` + `Structure` (`GA_charge`, `GB_charge`) to `extremal_scc_impossible` without assuming `Ω ≤ 1` or affine tail identities directly.
 
 ## 1-to-1 Alignment Map (`supplements/79.md` & `proof79/*.md` ↔ Lean 4)
 
@@ -31,8 +31,8 @@ Faithful, zero-sorry Lean 4.36.0 + Mathlib v4.36.0 (`fc4f59e5`) formalization of
 | `essDep`, `IsSCC` | `79.md` §2.1 | Essential dependency digraph (`essDep`) and strong connectivity (`IsSCC`) |
 | `IsPADecomp` | `79.md` §1, §2.4 | Extensional `P`/`A` block decomposition (copy-pair `P` and symmetric 4-cycle `A`) |
 | `ValidRewrite`, `ExtremalRewriteBound` | `79.md` §2.1; `structure.md` §2–§4 | Local graph/tree rewrites preserving/controlling `Ω(G)` |
-| `CrossingEnclosure` | `79.md` §1.1 | Strict crossing parameter enclosure `(q_*, r_*, α, β, γ_*, ε_min)` |
-| `StructuralCert` | `structure.md` §5 | Finite structural certificate (`n_keys ≥ 17782`, `τ`, `κ`, `d_B`, `d_X`, `b`, `m`) |
+| `CrossingEnclosure` | `79.md` §1.1 | Crossing `(q, r, c)` and enclosure box `(Q_L..C_H)` (`c^2 = P(q,r)`, `A = P^2`, `r ≤ R_H < 1/2`) |
+| `StructuralCert` | `structure.md` §3–§5 | Concrete S31–S34, S36, S62, S71 certificate (`Ω(A_5) < 0.984406`, `Ω(B_4) < 0.993021`, `G_A`/`G_B`) |
 | `Z_part`, `W_weight`, `Omega_part`, `gibbsLaw` | `79.md` §1, §2.2 | Vertex factor `W_i(z)`, partition `Z(G)`, `Ω(G)`, and Gibbs distribution `μ` |
 | `no_incoming_scc_factorization` | `79.md` §2.1 | Source-SCC conditional expectation factorization of `Z(G)` |
 | `extremal_is_scc` | `79.md` §2.1 | Minimal counterexample `(n_x + n_y minimal)` with `Ω(G) ≥ 1` is strongly connected |
