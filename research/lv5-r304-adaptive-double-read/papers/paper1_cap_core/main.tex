@@ -1,0 +1,1201 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+
+\emergencystretch=1.5em
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Canonical non-colliding macros (SPEC Section 3.2)
+\newcommand{\bwhole}{b_{\mathrm{whole}}}
+\newcommand{\awhole}{a_{\mathrm{whole}}}
+\newcommand{\Lend}{L_{\mathrm{end}}}
+\newcommand{\aent}{\alpha_{\mathrm{ent}}}
+\newcommand{\bent}{\beta_{\mathrm{ent}}}
+\newcommand{\Bent}{B_{\mathrm{ent}}}
+\newcommand{\blockO}{\mathsf{O}}
+\newcommand{\blockP}{\mathsf{P}}
+\newcommand{\blockA}{\mathsf{A}}
+\newcommand{\gateB}{\mathsf{B}}
+\newcommand{\gateR}{\mathsf{R}}
+\newcommand{\gateX}{\mathsf{X}}
+\newcommand{\gateT}{\mathsf{T}}
+\newcommand{\gateU}{\mathsf{U}}
+\newcommand{\gateM}{\mathsf{M}}
+\newcommand{\gateN}{\mathsf{N}}
+\newcommand{\gateD}{\mathsf{D}}
+\newcommand{\gateI}{\mathsf{I}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\DTV}[1]{\|#1\|_{\mathrm{TV}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\essdep}{\to}
+\DeclareMathOperator{\Tr}{Tr}
+
+\title{\textbf{Two Adaptive Reads Suffice at the Exact Pairing Frontier:}\\
+Global Partition Closure, Unilateral Counterexamples,\\
+and Fixed-Budget Separations in Post-Sealing Dual-Bank Coding}
+
+\author{EM-FloatFormer R304 Formalization Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact asymptotic minimax bit-error regret for one-shot dual-bank archival coding when the encoder commits to an $n$-bit sealed archive of two independent uniform $n$-bit banks $X, Y \in \{0,1\}^n$ before learning which bank is destroyed, which target bit is queried, and whether the decoder receives zero reads or at most $k$ stateless adaptive bit reads from the surviving bank. Letting $d = h_2^{-1}(1/2) \approx 0.11002786443836$ denote the zero-read rate-distortion baseline and $\Gamma_k = \liminf_{n\to\infty}\inf\max\{D_0 - d, D_k\}$ the minimax excess regret, we establish the exact two-read frontier
+\[
+\Gamma_2 = \gamma_* \in (0.06665445259774145192403842,\; 0.06665445259774145192403843),
+\]
+achieved by sharing a single random codebook across a mixture of reciprocal copy pairs ($\blockP$) and four-bit all-AND blocks ($\blockA$). This strictly improves the exact one-read frontier $\Gamma_1 \in (0.06678697876961001664087342, 0.06678697876961001664087343)$ by $\Gamma_1 - \gamma_* > 0.01325261718$ percentage points ($\approx 0.01325261719$ pp), while for every fixed budget $k \ge 1$ and blocklength $n \ge 1$, $\max\{D_0 - d, D_k\} \ge \bwhole + \bwhole^{2k}/(850k)$ separates $k$ reads from the whole-bank successive-refinement endpoint $\bwhole \approx 0.06237927333824$.
+
+We prove why unilateral relaxations (bounding only one bank's read depth while allowing full-bank inspection on the opposite bank) fail exponentially by constructing explicit $55$-bit simple ($Z/P^{55} \in [1.0002169118, 1.0002169121]$) and $106$-bit split ($Z/P^{106} \in [1.0319454206, 1.0319454211]$, asymptotic log-excess $\liminf \ge 0.0002966582$ nats/pair) threshold counterexamples whose backward decoder requires $54$ essential inputs, contrasting sharply with $7$-bit exhaustive closure. Finally, we give the complete proof of the global finite-graph partition inequality $\Omega(G) \le 1$ and equality rigidity ($\Omega(G) = 1$ if and only if $G$ decomposes into disjoint $\blockP$ and $\blockA$ blocks) across arbitrary overlap, adaptive address switching, unbounded bilateral reuse, and mixed one-way dependencies, combining extremal strongly connected component reduction, global structural charge conservation, three-order adaptive entropy decomposition with backward thinning, bilinear grid interpolation, infinite-tail affine elimination, and dual-arithmetic verification over $17{,}782$ local keys ($4{,}082{,}376$ columns), together with the formal Lean~4 verification architecture (\texttt{R304S79}).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction, Model, and Main Results}
+\label{sec:intro}
+
+In post-sealing storage and associative memory retrieval, an encoder compresses two correlated or independent data banks into a capacity-limited archive \emph{before} knowing the retrieval mode or target coordinate. When the decoder may query a limited number of bits from a surviving bank after erasure, a fundamental tension arises: an archive optimized solely for zero-read reconstruction wastes correlation structure that could aid probed decoding, whereas an archive storing pure parity $X \oplus Y$ enables zero-error recovery with one read but leaves zero-read reconstruction at maximum uncertainty.
+
+This monograph solves the symmetric dual-bank problem with stateless adaptive bit probes of depth $k \le 2$ (model R304) and establishes the complete hierarchy from $k=0$ and $k=1$ through $k=2$ to whole-bank successive refinement ($k=n$).
+
+\subsection{Problem Formulation}
+\label{subsec:model}
+
+Let $X = (X_1,\dots,X_n)$ and $Y = (Y_1,\dots,Y_n)$ be independent, uniformly distributed random vectors in $\{0,1\}^n$. An encoding-decoding scheme of blocklength $n$ and probe budget $k \in \{0,1,\dots,n\}$ consists of:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Shared randomness and one-shot sealed archive.} An independent random seed $U \in \mathcal{U}$ with distribution $p_U$, and a deterministic encoder $\mathrm{enc} : \mathcal{U} \times \{0,1\}^n \times \{0,1\}^n \to \mathcal{M}$ producing an archive $M = \mathrm{enc}(U, X, Y)$ with $|\mathcal{M}| \le 2^n$ ($n$ bits of storage).
+    \item \textbf{Post-sealing reveal.} After $M$ is sealed, nature reveals:
+    \begin{enumerate}[label=(\roman*)]
+        \item which bank ($X$ or $Y$) is destroyed, uniformly at random;
+        \item a target coordinate $i \in \{1,\dots,n\}$, uniformly at random;
+        \item the retrieval mode: either the \emph{zero-read mode} ($0$ probes) or the \emph{$k$-read mode} (at most $k$ bit probes into the surviving bank).
+    \end{enumerate}
+    \item \textbf{Stateless adaptive decoding.}
+    \begin{itemize}
+        \item In the zero-read mode, the decoder outputs $\hat{X}_{0,i}(M,U)$ (if $X$ is destroyed) or $\hat{Y}_{0,i}(M,U)$ (if $Y$ is destroyed).
+        \item In the $k$-read mode, the decoder executes a binary decision tree of depth at most $k$ whose queries inspect individual raw bits of the surviving bank. Each query address may depend adaptively on $(M,U)$, the destroyed bank, the target index $i$, and the answers to prior queries in the same tree. Queries are stateless across tasks (no cross-query cache). Note that reading $M$ itself and performing local computation are uncharged; only external probes to the surviving bank are budgeted.
+    \end{itemize}
+\end{enumerate}
+
+Let $D_0$ and $D_k$ denote the average bit-error probabilities in the zero-read and $k$-read modes, respectively, averaged over $(X,Y)$, the seed $U$, the uniform destroyed bank, and the uniform target index $i$:
+\[
+D_0 = \frac{1}{2n}\sum_{i=1}^n \bigl(\Prob[\hat{X}_{0,i}(M,U) \ne X_i] + \Prob[\hat{Y}_{0,i}(M,U) \ne Y_i]\bigr),
+\]
+and analogously for $D_k$. Let $h_2(p) = -p\log_2 p - (1-p)\log_2(1-p)$ be the binary entropy function in bits, and let $h_2^{-1} : [0,1] \to [0,1/2]$ be its low-error inverse. All other entropies, KL divergences, and logarithms in this paper are in natural units (nats) unless explicitly stated otherwise; we write $h_0 = \frac{1}{2}\ln 2$.
+
+If the retrieval mode were known \emph{prior} to sealing, the zero-read mode would compress $2n$ uniform bits into $n$ bits with asymptotic optimal bit error
+\begin{equation}
+\begin{split}
+d := h_2^{-1}(1/2) \in \bigl(&0.11002786443835955126181170433498945,\\
+&0.11002786443835955126181170433498947\bigr),
+\end{split}
+\end{equation}
+whereas for any $k \ge 1$ known at sealing, storing $M = X \oplus Y$ yields $D_k = 0$ by probing the corresponding bit of the surviving bank. When a single archive $M$ must serve both modes, we measure performance by the worst-case minimax excess regret
+\begin{equation}
+R_{n,k} := \inf_{\text{schemes of length } n} \max\{D_0 - d,\; D_k\}, \qquad
+\Gamma_k := \liminf_{n\to\infty} R_{n,k}.
+\end{equation}
+For the principal case $k=2$, we abbreviate $R_n := R_{n,2}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners=2pt, minimum width=2.2cm, minimum height=0.85cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=2.2mm]}, thick}
+]
+\node[box] (X) at (-2.8, 1.3) {Bank $X \in \{0,1\}^n$\\[-1pt]{\scriptsize uniform}};
+\node[box] (Y) at ( 2.8, 1.3) {Bank $Y \in \{0,1\}^n$\\[-1pt]{\scriptsize uniform}};
+\node[box] (Enc) at (0, 0) {One-shot Encoder\\[-1pt]{\scriptsize $M = \mathrm{enc}(U,X,Y)$, $|\mathcal{M}|\le 2^n$}};
+\node[box, minimum width=5.6cm] (Rev) at (0, -1.5) {Post-Sealing Reveal: erased bank, index $i$, budget $0$ or $\le k$};
+\node[box] (Dec0) at (-2.8, -3.0) {Zero-Read Decoder\\[-1pt]{\scriptsize $\hat{X}_{0,i}(M,U)$ or $\hat{Y}_{0,i}(M,U)$}};
+\node[box] (DecK) at ( 2.8, -3.0) {Adaptive $k$-Read Tree\\[-1pt]{\scriptsize $\le k$ stateless probes on survivor}};
+
+\draw[arr] (X) -- (Enc);
+\draw[arr] (Y) -- (Enc);
+\draw[arr] (Enc) -- (Rev);
+\draw[arr] (Rev) -| (Dec0);
+\draw[arr] (Rev) -| (DecK);
+\end{tikzpicture}
+\caption{Post-sealing dual-bank coding model. The $n$-bit archive $M$ is sealed before learning the erased bank, target coordinate $i$, or whether $0$ or $\le k$ adaptive probes are permitted.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Summary of Main Theorems and Quantitative Frontier}
+\label{subsec:main_results}
+
+Our main results resolve the two-read frontier $\Gamma_2$ across all nonlinear archives, arbitrary address overlap, adaptive address switching, unbounded bilateral address reuse, and mixed one-way dependencies, while situating $\Gamma_2$ against the one-read closure $\Gamma_1$, the whole-bank limit $\bwhole$, and fixed-$k$ separations.
+
+\begin{table}[ht]
+\centering
+\caption{Exact minimax regrets and separations across probe budgets in post-sealing dual-bank coding.}
+\label{tab:frontier_comparison}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Probe Regime / Constraint & Optimal Minimax Regret $\max\{D_0-d, D_k\}$ & Reference \\
+\midrule
+Whole-bank readable ($k=n$) & $\bwhole \approx 0.06237927333824287$ & \cref{thm:whole_and_fixed_k} \\
+Fixed finite budget $k \ge 1$ & $\ge \bwhole + \bwhole^{2k}/(850k)$ ($\forall\, n \ge 1$) & \cref{thm:whole_and_fixed_k} \\
+At most $1$ read ($\Gamma_1$, arbitrary reuse) & $\Gamma_1 \in (0.06678697876961001664087342,\; \dots 43)$ & \cref{thm:one_read} \\
+At most $2$ reads, $\le 7$-bit grouped & $\gamma_* \in (0.06665445259774145192403842,\; \dots 43)$ & \cref{thm:seven_bit_closure} \\
+At most $2$ reads ($\Gamma_2$, arbitrary overlap) & $\Gamma_2 = \gamma_*$ (strictly optimal) & \cref{thm:main_gamma2} \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Second-read gain:} $\Gamma_1 - \gamma_* > 0.01325261718$ percentage points ($\approx 0.01325261719$ pp).}\\
+\multicolumn{3}{@{}l}{\textbf{Balanced 2-read limit:} $(D_0, D_2) \to (d + \gamma_*, \gamma_*) \approx (0.176682317036101,\; 0.066654452597741)$.}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Global Two-Read Frontier]
+\label{thm:main_gamma2}
+In the full post-sealing adaptive two-read model with arbitrary nonlinear encoders, arbitrary address overlap, unbounded bilateral address reuse, and adaptive address switching,
+\begin{equation}
+\Gamma_2 = \gamma_*, \qquad
+0.06665445259774145192403842 < \gamma_* < 0.06665445259774145192403843.
+\end{equation}
+Furthermore, every asymptotically optimal sequence of schemes satisfies $D_0 \to d + \gamma_* \approx 0.176682317036101$ and $D_2 \to \gamma_* \approx 0.066654452597741$, and the second read strictly improves upon the one-read optimum by $\Gamma_1 - \gamma_* > 0.01325261718$ percentage points ($\approx 0.01325261719$ percentage points).
+\end{theorem}
+
+Theorem~\ref{thm:main_gamma2} follows by combining the archive-to-graph variational reduction (\cref{sec:reduction}), the pairing crossing construction (\cref{sec:one_read_and_crossing}), and the global finite-graph partition theorem below (\cref{sec:global_omega}).
+
+\begin{theorem}[Global Partition Inequality and $\blockP/\blockA$ Rigidity]
+\label{thm:global_omega}
+Let $(q_*, r_*, c_*)$ be the unique $\blockP/\blockA$ crossing parameters of \cref{sec:one_read_and_crossing}, with $c_*^2 = P(q_*, r_*) = \sqrt{A(q_*, r_*)}$. For every finite two-bank residual graph $G = (N_X, N_Y)$ of total bit length $N = N_X + N_Y$ (allowing $N_X \ne N_Y$) whose predictors $f_i$ on each bank are implemented by depth-$\le 2$ adaptive decision trees reading the opposite bank, the normalized Gibbs partition function satisfies
+\begin{equation}
+\Omega(G) := \frac{1}{c_*^N} \sum_{z \in \{0,1\}^N} q_*^{|z|} r_*^{\sum_i \Ind[z_i \ne f_i(z)]} \le 1.
+\end{equation}
+Moreover, $\Omega(G) = 1$ if and only if $G$ decomposes extensionally (ignoring redundant dummy reads in decision trees) into a disjoint union of reciprocal copy pairs ($\blockP$) and four-bit mutual-AND blocks ($\blockA$), with the empty graph ($N=0$) included as the empty product.
+\end{theorem}
+
+We emphasize three distinct comparisons often conflated in archival memory design:
+\begin{itemize}[leftmargin=2em]
+    \item \emph{Separately optimized archives ($k=1$ vs.\ $k=2$):} Allowing the encoder to re-optimize for each budget lowers minimax regret from $\Gamma_1$ to $\gamma_*$ ($\approx 0.01325261719$ pp).
+    \item \emph{Pre-selected vs.\ adaptive two-read decoding with archive re-optimization:} Both achieve the same asymptotic value $\gamma_*$, since the optimal $(\blockP,\blockA)$ mixture uses non-adaptive pairs and AND blocks.
+    \item \emph{Fixed archive, re-optimizing decoders:} Freezing a near-optimal adaptive archive and restricting its decoders to pre-selected (non-adaptive) two-read addresses can cost up to $\approx 5.24732544$ pp in readable error rate (or $\approx 4.57464167$ pp under strong connectivity).
+\end{itemize}
+
+The remainder of the paper proves every component of this picture in full rigor: \cref{sec:reduction} develops the Gibbs reduction, random-codebook achievability, and perturbation criterion; \cref{sec:one_read_and_crossing} proves the exact one-read closure and uniqueness of the $\blockP/\blockA$ crossing; \cref{sec:fixed_k} establishes the whole-bank endpoint and quantitative fixed-$k$ separation; \cref{sec:unilateral} presents the $55$-bit and $106$-bit unilateral threshold counterexamples alongside $7$-bit closure; \cref{sec:global_omega} delivers the complete proof of \cref{thm:global_omega} and \cref{thm:main_gamma2}; and \cref{sec:provenance} records the archive provenance digests and exact Lean~4 formalization interface.
+
+\section{Archive-to-Finite-Graph Reduction and Type-Covering Achievability}
+\label{sec:reduction}
+
+\subsection{Residualization and the Gibbs Variational Lower Bound}
+\label{subsec:gibbs_lower}
+
+Fix a coding scheme of blocklength $n$ and budget $k$. Collect the archive and shared randomness into $W = (M, U)$. Because $U$ is independent of $(X,Y)$ and $|\mathcal{M}| \le 2^n$,
+\[
+H(X, Y \mid W) = H(X,Y \mid U) - I(X,Y; M \mid U) \ge 2n\ln 2 - H(M \mid U) \ge n\ln 2.
+\]
+(If the encoder uses private randomness, revealing it in $U$ can only decrease $D_0$ and $D_k$ while preserving $H(X,Y\mid W) \ge n\ln 2$.)
+
+Fix a realization $w = (m,u)$ of $W$. Let $\hat{x}_0(w), \hat{y}_0(w) \in \{0,1\}^n$ denote the zero-read prediction vectors of the decoder. Define the residual vectors
+\[
+u_{\mathrm{res}} := X \oplus \hat{x}_0(w), \qquad v_{\mathrm{res}} := Y \oplus \hat{y}_0(w).
+\]
+Conditioned on $W=w$, the map $(X,Y) \mapsto (u_{\mathrm{res}}, v_{\mathrm{res}})$ is a bijection, so $H(u_{\mathrm{res}}, v_{\mathrm{res}} \mid W=w) = H(X,Y \mid W=w)$. Moreover, reading a raw bit $Y_j$ of the surviving bank and XORing with the known bit $\hat{y}_{0,j}(w)$ recovers the residual bit $(v_{\mathrm{res}})_j$, and adding $\hat{x}_{0,i}(w)$ to the $k$-read prediction yields a depth-$\le k$ residual predictor $F_i(v_{\mathrm{res}})$ for $(u_{\mathrm{res}})_i$, and symmetrically $G_i(u_{\mathrm{res}})$ for $(v_{\mathrm{res}})_i$. Writing $(u,v)$ for $(u_{\mathrm{res}}, v_{\mathrm{res}})$, the per-archive error counts are
+\begin{equation}
+E_0(u,v) := |u| + |v|, \qquad
+E_k(u,v) := |u \oplus F(v)| + |v \oplus G(u)|,
+\end{equation}
+where $|\cdot|$ denotes Hamming weight. For parameters $0 < q, r < 1$, define the residual partition function
+\begin{equation}
+Z_{F,G}(q,r) := \sum_{u,v \in \{0,1\}^n} q^{E_0(u,v)} r^{E_k(u,v)}.
+\end{equation}
+
+\begin{lemma}[Gibbs Variational Lower Bound]
+\label{lem:gibbs_lower}
+Fix $0 < q, r < 1$ and set $\lambda_0 := -\ln q > 0$, $\lambda_2 := -\ln r > 0$. If every permissible residual pair $(F,G)$ of blocklength $n$ satisfies $Z_{F,G}(q,r) \le C^n$, then any coding scheme of blocklength $n$ satisfies
+\begin{equation}
+n\ln 2 \le n\ln C + 2n(\lambda_0 D_0 + \lambda_2 D_k),
+\end{equation}
+and consequently
+\begin{equation}
+\label{eq:gibbs_regret_lb}
+\max\{D_0 - d,\; D_k\} \ge \frac{\ln 2 - \ln C - 2\lambda_0 d}{2(\lambda_0 + \lambda_2)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $W = w$, and let $\pi_w$ denote the conditional distribution of $(u,v)$ given $W = w$, with associated Gibbs law
+\[
+\mu_w(u,v) := \frac{q^{E_0(u,v)} r^{E_k(u,v)}}{Z_{F_w, G_w}(q,r)}.
+\]
+Expanding the non-negative relative entropy $\DKL(\pi_w \,\|\, \mu_w) \ge 0$ gives
+\begin{align*}
+0 \le \DKL(\pi_w \,\|\, \mu_w)
+&= -H(\pi_w) - \sum_{u,v} \pi_w(u,v) \ln \mu_w(u,v) \\
+&= -H(X,Y \mid W=w) + \ln Z_{F_w, G_w}(q,r) + \lambda_0\,\E_{\pi_w}[E_0] + \lambda_2\,\E_{\pi_w}[E_k].
+\end{align*}
+Rearranging and using $Z_{F_w, G_w}(q,r) \le C^n$, we obtain
+\[
+H(X,Y \mid W=w) \le n\ln C + \lambda_0\,\E_{\pi_w}[E_0] + \lambda_2\,\E_{\pi_w}[E_k].
+\]
+Taking the expectation over $W$, and noting that $\E[E_0] = 2n D_0$, $\E[E_k] = 2n D_k$, and $\E_W[H(X,Y\mid W)] = H(X,Y \mid W) \ge n\ln 2$, we obtain $n\ln 2 \le n\ln C + 2n(\lambda_0 D_0 + \lambda_2 D_k)$. Finally, letting $\gamma := \max\{D_0 - d, D_k\}$, we have $D_0 \le d + \gamma$ and $D_k \le \gamma$, so $\frac{1}{2}\ln 2 \le \frac{1}{2}\ln C + \lambda_0(d + \gamma) + \lambda_2 \gamma$, which yields \eqref{eq:gibbs_regret_lb}.
+\end{proof}
+
+\subsection{Single-Codebook Achievability via Type Covering}
+\label{subsec:achievability}
+
+We now show that any finite mixture of valid block residual distributions whose average per-pair entropy exceeds $\ln 2$ is asymptotically achievable by a single shared random codebook.
+
+\begin{lemma}[Type-Covering Achievability]
+\label{lem:achievability}
+Suppose we are given a finite family of block types indexed by $t \in \mathcal{T}$. Each type $t$ consists of a pair of valid depth-$\le k$ residual predictors $(F_t, G_t)$ on $m_t$ bits per bank, a distribution $\mu_t$ on $\{0,1\}^{2m_t}$, and a positive weight $w_t > 0$ with $\sum_{t\in\mathcal{T}} w_t = 1$. Define the per-pair entropy (in nats) and average bit error rates
+\[
+s := \sum_{t\in\mathcal{T}} w_t \frac{H(\mu_t)}{m_t}, \qquad
+e_0 := \sum_{t\in\mathcal{T}} w_t \frac{\E_{\mu_t}[E_0]}{2m_t}, \qquad
+e_k := \sum_{t\in\mathcal{T}} w_t \frac{\E_{\mu_t}[E_k]}{2m_t}.
+\]
+If $s \ge \ln 2$, then for every $\eta > 0$ and all sufficiently large $n$ there exists a deterministic coding scheme of blocklength $n$ using an $n$-bit archive ($|\mathcal{M}| \le 2^n$) with $D_0 \le e_0 + \eta$ and $D_k \le e_k + \eta$.
+\end{lemma}
+
+\begin{proof}
+First assume $s > \ln 2$. Let $m_t$ be the per-bank block length of type $t$. For large $n$, partition $\{1,\dots,n\}$ into contiguous blocks of types $t \in \mathcal{T}$, allocating $N_t = \lfloor n w_t / m_t \rfloor$ copies of block type $t$, and leaving at most $\sum_t m_t = O(1)$ leftover coordinates (predicted arbitrarily, contributing $O(1/n)$ error). Within each type $t$, pick a rational empirical type $\hat{\mu}_t$ (with denominator $N_t$) within total variation $O(1/N_t)$ of $\mu_t$. By continuity of entropy and boundedness of Hamming weight, the type entropies and expected error rates satisfy
+\[
+\hat{s} := \sum_{t\in\mathcal{T}} \frac{N_t m_t}{n} \frac{H(\hat{\mu}_t)}{m_t} = s - o(1) > \ln 2 + \delta_0
+\]
+for some $\delta_0 > 0$ and all large $n$, while the corresponding empirical error rates are $e_0 + o(1)$ and $e_k + o(1)$.
+
+Generate a codebook $\mathcal{C} = \{(\hat{x}^{(1)}, \hat{y}^{(1)}), \dots, (\hat{x}^{(2^n)}, \hat{y}^{(2^n)})\}$ of $2^n$ independent uniformly random center pairs in $\{0,1\}^n \times \{0,1\}^n$. For a fixed source pair $(x,y)$ and a single random center $(\hat{x}^{(c)}, \hat{y}^{(c)})$, the residual vector $(u,v) = (x \oplus \hat{x}^{(c)}, y \oplus \hat{y}^{(c)})$ is uniformly distributed on $\{0,1\}^{2n}$. Within type $t$, the number of assignments matching the empirical type $\hat{\mu}_t$ across the $N_t$ blocks is $\exp\{N_t H(\hat{\mu}_t) - O(\log N_t)\}$ by Stirling's bound on multinomial coefficients. Multiplying across $t \in \mathcal{T}$, the probability that a random center places every type $t$ into its target empirical type $\hat{\mu}_t$ is
+\[
+p_{\mathrm{hit}} = 2^{-2n} \prod_{t\in\mathcal{T}} \exp\bigl\{N_t H(\hat{\mu}_t) - O(\log N_t)\bigr\} = \exp\bigl\{n(\hat{s} - 2\ln 2) - o(n)\bigr\}.
+\]
+Because the $2^n$ centers are independent, the probability that no center hits the target joint type is
+\[
+(1 - p_{\mathrm{hit}})^{2^n} \le \exp(-2^n p_{\mathrm{hit}}) = \exp\bigl\{-\exp\bigl(n(\hat{s} - \ln 2) - o(n)\bigr)\bigr\} \to 0
+\]
+exponentially fast in $n$, since $\hat{s} - \ln 2 > \delta_0 > 0$.
+
+When at least one qualifying center exists, the encoder stores its $n$-bit index $c \in \{1,\dots,2^n\}$; if none exists, it stores a default index $1$ (contributing at most $1$ error per bit). In zero-read mode, the decoder outputs $\hat{x}^{(c)}_i$ or $\hat{y}^{(c)}_i$; in $k$-read mode, it evaluates the block predictor $F_t$ or $G_t$ on the residual bits of the surviving bank (which equals raw bits XORed with the stored center) and adds the center bit. Averaging over the random codebook $\mathcal{C}$, the expected error rates are $e_0 + o(1)$ and $e_k + o(1)$; hence by the probabilistic method there exists a deterministic codebook achieving $D_0 \le e_0 + \eta$ and $D_k \le e_k + \eta$ for all sufficiently large $n$.
+
+Finally, at the boundary $s = \ln 2$, pick $\zeta \in (0,1)$ sufficiently small and replace each $\mu_t$ by $\tilde{\mu}_t := (1-\zeta)\mu_t + \zeta \mathrm{Unif}(\{0,1\}^{2m_t})$. Unless every $\mu_t$ is already uniform (in which case $s = 2\ln 2 > \ln 2$), strict concavity of entropy gives $\tilde{s} > (1-\zeta)\ln 2 + \zeta \cdot 2\ln 2 > \ln 2$, while changing $e_0, e_k$ by at most $\zeta$. Applying the $s > \ln 2$ construction and sending $\zeta \to 0$ completes the proof.
+\end{proof}
+
+\subsection{The Perturbation Lemma}
+\label{subsec:perturbation}
+
+Let $(q_*, r_*, w_A)$ be the crossing of the $\blockP$ and $\blockA$ blocks constructed in \cref{sec:one_read_and_crossing}, with $c_* = \sqrt{P(q_*, r_*)}$, $a_* = -\ln q_*$, $b_* = -\ln r_*$, and $\gamma_*$ the balanced regret. In the $\blockP$ block ($m_{\blockP}=1$), the Gibbs weights of the four assignments $(u,v) \in \{0,1\}^2$ at $(q_*, r_*)$ fall into three energy levels $(E_0, E_2)$:
+\[
+(0,0) \text{ with mass } \frac{1}{P_*}, \qquad
+(2,0) \text{ with mass } \frac{q_*^2}{P_*}, \qquad
+(1,2) \text{ (two atoms) with total mass } \frac{2q_* r_*^2}{P_*}.
+\]
+Every one of these three energy levels has strictly positive mass in the interior Gibbs law $\mu_{\blockP}$. This yields the exact equivalence criterion for $\Gamma_2 = \gamma_*$.
+
+\begin{lemma}[Perturbation Criterion]
+\label{lem:perturbation}
+Let $k=2$. We have
+\[
+\Gamma_2 = \gamma_* \quad\Longleftrightarrow\quad Z_{F,G}(q_*, r_*) \le c_*^{2m} \;\;\text{for all finite } m \ge 1 \text{ and all valid two-read } (F,G).
+\]
+\end{lemma}
+
+\begin{proof}
+($\Leftarrow$) If $Z_{F,G}(q_*, r_*) \le c_*^{2m}$ for all finite $(m, F, G)$ (in particular $m=n$), \cref{lem:gibbs_lower} with $C = c_*^2 = P_*$, $\lambda_0 = a_*$, $\lambda_2 = b_*$ yields $\max\{D_0 - d, D_2\} \ge \frac{\ln 2 - \ln P_* - 2a_* d}{2(a_*+b_*)} = \gamma_*$ (by the crossing identity \eqref{eq:crossing_dual} in \cref{sec:one_read_and_crossing}). Conversely, applying \cref{lem:achievability} to the $(\blockP, \blockA)$ crossing mixture gives $\Gamma_2 \le \gamma_*$.
+
+($\Rightarrow$) Suppose for contradiction that there exists a finite valid two-read pair $(F,G)$ on $m$ bits per bank with
+\[
+\delta := \frac{\ln Z_{F,G}(q_*, r_*)}{m} - \ln P_* > 0.
+\]
+Let $\mu_{\mathrm{cand}}$ be its Gibbs law at $(q_*, r_*)$. For any mixture $(\mu_t, m_t, w_t)$, define the Lagrangian
+\[
+\mathcal{L} := s - 2a_* e_0 - 2b_* e_2 = \sum_t \frac{w_t}{m_t} \bigl(H(\mu_t) - a_*\,\E_{\mu_t}[E_0] - b_*\,\E_{\mu_t}[E_2]\bigr).
+\]
+By the Gibbs variational identity, each block evaluated at its own $(q_*, r_*)$ Gibbs law contributes $\frac{\ln Z_t(q_*,r_*)}{m_t}$ to $\mathcal{L}$. At the $(\blockP, \blockA)$ crossing mixture (where $\blockP$ has weight $1 - w_A > 0$ and $\blockA$ has weight $w_A$), $\mathcal{L} = \ln P_*$, $s = \ln 2$, $e_0 = d + \gamma_*$, and $e_2 = \gamma_*$.
+
+Now replace a fraction $\varepsilon \in (0, 1-w_A)$ of coordinate pairs in the $(\blockP, \blockA)$ mixture by $\mu_{\mathrm{cand}}$, scaling the $\blockP$ and $\blockA$ shares to $v := (1-\varepsilon)(1 - w_A)$ and $(1-\varepsilon)w_A$. Let $s', e_0', e_2'$ be the resulting entropy and errors. Then $\mathcal{L}$ increases by exactly $\varepsilon \delta$:
+\[
+s' - 2a_* e_0' - 2b_* e_2' = \ln P_* + \varepsilon\delta.
+\]
+We wish to shift the final error rates to $(e_0^{\mathrm{new}}, e_2^{\mathrm{new}}) = (d + \gamma_* - c\varepsilon,\; \gamma_* - c\varepsilon)$ for a constant $c > 0$ to be chosen. To reach these targets from $(e_0', e_2')$, we must add offsets $t_0 := (d + \gamma_* - c\varepsilon) - e_0' = O(\varepsilon)$ and $t_2 := (\gamma_* - c\varepsilon) - e_2' = O(\varepsilon)$ solely within the remaining $\blockP$ component (whose per-pair bit share is $v > 0$). Inside $\mu_{\blockP}$, each pair contributes $E_0/2$ and $E_2/2$ to $e_0$ and $e_2$. Perturbing the three energy masses of $\mu_{\blockP}$ by
+\[
+\Delta p_{(1,2)} = \frac{t_2}{v}, \qquad
+\Delta p_{(2,0)} = \frac{t_0 - t_2/2}{v}, \qquad
+\Delta p_{(0,0)} = -\frac{t_0 + t_2/2}{v}
+\]
+(splitting $\Delta p_{(1,2)}$ equally between the two $(1,2)$ atoms) shifts $\frac{1}{2}\E[E_2]$ by $t_2/v$ and $\frac{1}{2}\E[E_0]$ by $\frac{t_2/2 + (t_0 - t_2/2)}{v} = t_0/v$, matching $(e_0^{\mathrm{new}}, e_2^{\mathrm{new}})$ exactly! For sufficiently small $\varepsilon > 0$, all perturbed probabilities remain strictly positive.
+
+Because the unperturbed $\mu_{\blockP}$ is an interior Gibbs distribution at $(q_*, r_*)$, expanding its entropy around $\mu_{\blockP}$ gives
+\[
+\bigl[H(\tilde{\mu}_{\blockP}) - a_*\,\E_{\tilde{\mu}_{\blockP}}[E_0] - b_*\,\E_{\tilde{\mu}_{\blockP}}[E_2]\bigr] - \ln P_* = -\DKL(\tilde{\mu}_{\blockP} \,\|\, \mu_{\blockP}) = O(\varepsilon^2).
+\]
+Consequently, the perturbed mixture has $\mathcal{L}_{\mathrm{new}} = \ln P_* + \varepsilon\delta + O(\varepsilon^2)$, so its entropy satisfies
+\begin{align*}
+s_{\mathrm{new}}
+&= \mathcal{L}_{\mathrm{new}} + 2a_* e_0^{\mathrm{new}} + 2b_* e_2^{\mathrm{new}} \\
+&= \ln P_* + 2a_*(d + \gamma_*) + 2b_*\gamma_* + \varepsilon\bigl[\delta - 2(a_* + b_*)c\bigr] + O(\varepsilon^2) \\
+&= \ln 2 + \varepsilon\bigl[\delta - 2(a_* + b_*)c\bigr] + O(\varepsilon^2).
+\end{align*}
+Choosing $0 < c < \frac{\delta}{2(a_* + b_*)}$ and fixing $\varepsilon > 0$ sufficiently small makes $s_{\mathrm{new}} > \ln 2$. By \cref{lem:achievability}, $\Gamma_2 \le \gamma_* - c\varepsilon < \gamma_*$, completing the proof.
+\end{proof}
+
+\section{Exact One-Read Closure and the Two-Read Crossing}
+\label{sec:one_read_and_crossing}
+
+\subsection{One-Read Partition Closure via Frobenius Norm}
+\label{subsec:one_read}
+
+When the probe budget is $k=1$, every residual predictor $f_i$ queries at most one bit of the opposite bank and outputs a Boolean function of that bit: either a constant ($0$ or $1$), a copy ($z_j$), or a negation ($\neg z_j$).
+
+\begin{theorem}[Exact One-Read Closure]
+\label{thm:one_read}
+For all $0 < q, r < 1$ and all $n \ge 1$, every valid one-read pair $(F,G)$ satisfies
+\begin{equation}
+Z_{F,G}(q,r) \le \max\bigl\{(1+qr)^2,\; 1 + q^2 + 2qr^2\bigr\}^n.
+\end{equation}
+In particular, $\Gamma_1 = \gamma_1 \in (0.06678697876961001664087342,\; 0.06678697876961001664087343)$ is determined uniquely by the crossing
+\[
+(q_1, r_1, w_{\blockO}) \approx (0.448655379350732,\; 0.289204199620688,\; 0.142479412523939)
+\]
+of the constant pair $\blockO$ and copy pair $\blockP$.
+\end{theorem}
+
+\begin{proof}
+Consider the bipartite directed dependency graph on the $2n$ vertices (two banks of size $n$), where each non-constant predictor $i$ has a single directed edge $i \to j$ to the opposite-bank coordinate $j$ it queries; constant predictors have out-degree $0$.
+
+We first peel vertices of in-degree $0$ iteratively. If vertex $i$ has in-degree $0$, its value $z_i \in \{0,1\}$ appears only in its own factor $q^{z_i} r^{\Ind[z_i \ne f_i]}$. Conditioned on all other coordinates $z_{-i}$, the prediction $f_i \in \{0,1\}$ is fixed, so summing over $z_i \in \{0,1\}$ gives $1 + qr$ if $f_i = 0$ and $q + r$ if $f_i = 1$. Since $(1 + qr) - (q + r) = (1-q)(1-r) > 0$, summing out an in-degree-$0$ vertex multiplies the partition sum by a factor at most $B(q,r) := 1 + qr$.
+
+Once no in-degree-$0$ vertex remains, every remaining vertex has in-degree at least $1$ and out-degree at most $1$. Because the sum of in-degrees equals the sum of out-degrees, every surviving vertex has in-degree $1$ and out-degree $1$. Thus the surviving core is a disjoint union of directed cycles $C_1, \dots, C_s$, each of length $L_m \ge 2$ (in fact even, by bipartiteness).
+
+On a directed cycle $(v_1 \to v_2 \to \dots \to v_L \to v_1)$, split each vertex's $q$-weight $q^{z_{v_\ell}}$ equally between its incoming and outgoing edges, defining the $2 \times 2$ transfer matrix for edge $(v_\ell \to v_{\ell+1})$ with predictor $f_\ell : \{0,1\} \to \{0,1\}$ by
+\[
+T_{f_\ell}(x,y) := q^{(x+y)/2} r^{\Ind[x \ne f_\ell(y)]}, \qquad x,y \in \{0,1\}.
+\]
+The cycle partition sum is exactly $\Tr\bigl(\prod_{\ell=1}^L T_{f_\ell}\bigr)$. By the Cauchy--Schwarz inequality for the Frobenius inner product and submultiplicativity of the Frobenius norm $\|A\|_F^2 = \sum_{x,y} A(x,y)^2$ (since $L \ge 2$),
+\[
+\Bigl|\Tr\Bigl(\prod_{\ell=1}^L T_{f_\ell}\Bigr)\Bigr|
+\le \bigl\|T_{f_1}\bigr\|_F \cdot \Bigl\|\prod_{\ell=2}^L T_{f_\ell}\Bigr\|_F
+\le \prod_{\ell=1}^L \|T_{f_\ell}\|_F.
+\]
+(Notice that the same bound holds even for $L=2$ directly from $|\Tr(AB)| \le \|A\|_F \|B\|_F$, and for $L \ge 3$ by induction using $\|AB\|_F \le \|A\|_F \|B\|_F$.) Evaluating $\|T_f\|_F^2$ for copy ($f(y)=y$) and negation ($f(y) = 1-y$) yields
+\[
+\|T_{\mathrm{id}}\|_F^2 = 1 + q^2 + 2qr^2 =: P(q,r), \qquad
+\|T_{\mathrm{neg}}\|_F^2 = 2q + (1+q^2)r^2.
+\]
+Their difference is
+\[
+P(q,r) - \|T_{\mathrm{neg}}\|_F^2 = (1 - 2q + q^2)(1 - r^2) = (1-q)^2(1-r^2) \ge 0.
+\]
+Hence each cycle of length $L$ contributes at most $P(q,r)^{L/2}$. Multiplying across all $2n$ vertices (peeled vertices contribute $\le B(q,r)$ per vertex, i.e., $B(q,r)^2$ per pair; cycle vertices contribute $\le P(q,r)^{1/2}$ per vertex, i.e., $P(q,r)$ per pair) gives $Z_{F,G}(q,r) \le \max\{B(q,r)^2, P(q,r)\}^n$, covering arbitrary reuse and negations.
+
+The matching lower bound at the crossing $(q_1, r_1)$ where $P(q_1, r_1) = B(q_1, r_1)^2$ and the upper bound via a mixture of $\blockO$ and $\blockP$ follow identically to \cref{subsec:crossing} below.
+\end{proof}
+
+\subsection{Canonical Polynomials, Crossing Construction, and Uniqueness}
+\label{subsec:crossing}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+    bit/.style={circle, draw, minimum size=6.5mm, inner sep=0pt, font=\small},
+    arr/.style={-{Stealth[length=2mm]}, thick}
+]
+% P block
+\node[font=\small\bfseries] at (-4.2, 1.35) {$\blockP$ (Copy Pair)};
+\node[bit] (px) at (-5.0, 0.3) {$x$};
+\node[bit] (py) at (-3.4, 0.3) {$y$};
+\draw[arr] (px) to[bend left=22] (py);
+\draw[arr] (py) to[bend left=22] (px);
+\node[font=\scriptsize] at (-4.2, -0.55) {$f_x = y,\; f_y = x$};
+
+% A block
+\node[font=\small\bfseries] at (0.0, 1.35) {$\blockA$ (4-Bit Mutual AND)};
+\node[bit] (ax0) at (-1.0, 0.75) {$x_0$};
+\node[bit] (ax1) at (-1.0, -0.15) {$x_1$};
+\node[bit] (ay0) at ( 1.0, 0.75) {$y_0$};
+\node[bit] (ay1) at ( 1.0, -0.15) {$y_1$};
+\draw[arr] (ax0) -- (ay0);
+\draw[arr] (ax0) -- (ay1);
+\draw[arr] (ax1) -- (ay0);
+\draw[arr] (ax1) -- (ay1);
+\draw[arr] (ay0) -- (ax0);
+\draw[arr] (ay0) -- (ax1);
+\draw[arr] (ay1) -- (ax0);
+\draw[arr] (ay1) -- (ax1);
+\node[font=\scriptsize] at (0.0, -0.75) {$f_{x_s} = y_0 y_1,\; f_{y_s} = x_0 x_1$};
+
+% T gate
+\node[font=\small\bfseries] at (4.5, 1.35) {Adaptive $\gateT$-Tree};
+\node[bit] (r) at (4.5, 0.75) {$a$};
+\node[bit] (l0) at (3.7, -0.15) {$b$};
+\node[bit] (l1) at (5.3, -0.15) {$c$};
+\draw[arr] (r) -- node[left, font=\scriptsize] {$0$} (l0);
+\draw[arr] (r) -- node[right, font=\scriptsize] {$1$} (l1);
+\node[font=\scriptsize] at (4.5, -0.75) {$(1-a)b + ac$};
+\end{tikzpicture}
+\caption{Canonical equality blocks ($\blockP$ and $\blockA$) and an adaptive depth-$2$ switching tree ($\gateT$), where arrows run from a predictor vertex to the opposite-bank bits it queries.}
+\label{fig:blocks}
+\end{figure}
+
+We consider three basic block families:
+\begin{itemize}[leftmargin=2em]
+    \item $\blockO$ ($m_{\blockO} = 1$ bit per bank): constant zero predictors $F(v) = 0, G(u) = 0$.
+    \item $\blockP$ ($m_{\blockP} = 1$ bit per bank): reciprocal copy predictors $F(v) = v, G(u) = u$.
+    \item $\blockA$ ($m_{\blockA} = 2$ bits per bank): mutual all-AND predictors $F_1(v)=F_2(v) = v_1 v_2$ and $G_1(u)=G_2(u) = u_1 u_2$.
+\end{itemize}
+By direct enumeration over $2^2=4$ (for $\blockO,\blockP$) and $2^4=16$ (for $\blockA$) residual assignments, their partition functions are
+\begin{align}
+O(q,r) &= B(q,r)^2 = (1 + qr)^2 = 1 + 2qr + q^2 r^2, \\
+P(q,r) &= 1 + q^2 + 2qr^2, \\
+A(q,r) &= 1 + 4qr + 4q^2r^2 + 2q^2r^4 + 4q^3r^3 + q^4.
+\end{align}
+These satisfy the exact algebraic factorizations:
+\begin{align}
+P(q,r) - O(q,r) &= q(1-r)\bigl[q(1+r) - 2r\bigr], \\
+A(q,r) - P(q,r)^2 &= 2q(r-1)\bigl[2q^2r^2 + q(1-r)(1+r)^2 - 2r\bigr].
+\end{align}
+Thus, for $r \in (0,1)$:
+\begin{itemize}[leftmargin=2em]
+    \item $P = O$ holds along the curve $q = \frac{2r}{1+r}$ (one-read curve);
+    \item $A = P^2$ holds along the positive root $q = \frac{4r}{t + \sqrt{t^2 + 16r^3}}$ where $t := (1-r)(1+r)^2$ (two-read curve).
+\end{itemize}
+
+For a block type $W \in \{\blockO, \blockP, \blockA\}$ of $m_W$ bits per bank ($m_{\blockO}=m_{\blockP}=1$, $m_{\blockA}=2$), under its Gibbs distribution at $(q,r)$ with $a_q = -\ln q, b_r = -\ln r$, the per-bit expected errors and per-pair entropy (in nats) are
+\[
+D_{0,W} = \frac{q\,\partial_q \ln Z_W}{2 m_W}, \qquad
+D_{k,W} = \frac{r\,\partial_r \ln Z_W}{2 m_W}, \qquad
+s_W = \frac{\ln Z_W}{m_W} + 2a_q D_{0,W} + 2b_r D_{k,W}.
+\]
+Setting $\Delta_W := D_{0,W} - D_{k,W}$ and mixing $\blockP$ (share $1-w$) with $T \in \{\blockO, \blockA\}$ (share $w$) so that the two regrets balance ($(1-w)\Delta_{\blockP} + w \Delta_T = d$) gives
+\[
+w = \frac{\Delta_{\blockP} - d}{\Delta_{\blockP} - \Delta_T},
+\]
+and the rate-threshold condition $(1-w)s_{\blockP} + w s_T = \ln 2$. Along $Z_T = P^{m_T}$, we have $\frac{\ln Z_T}{m_T} = \ln P$, so
+\begin{equation}
+\label{eq:crossing_dual}
+\ln 2 = (1-w)s_{\blockP} + w s_T = \ln P + 2a_q(d + \gamma) + 2b_r \gamma,
+\end{equation}
+where $\gamma := (1-w)D_{k,\blockP} + w D_{k,T} = \frac{\ln 2 - \ln P - 2a_q d}{2(a_q + b_r)}$ coincides exactly with the dual lower bound \eqref{eq:gibbs_regret_lb} at $C = P$.
+
+Certified interval evaluation (\texttt{crossings.py}, outward-rounded at $10^{-42}$ precision) verifies opposite signs of $(1-w)s_{\blockP} + w s_T - \ln 2$ at the endpoints of $10^{-31}$-half-width intervals around $r_1$ and $r_*$, with $\Delta_{\blockP} - \Delta_T > 0$ and $0 < w < 1$ across the entire intervals, proving existence by the Intermediate Value Theorem at:
+\begin{align*}
+(q_1, r_1, w_{\blockO}) &\simeq (0.448655379350732,\; 0.289204199620688,\; 0.142479412523939), \\
+(q_*, r_*, w_A) &\simeq (0.4526356943074320169,\; 0.2836179172583445630,\; 0.204069497127374334289),
+\end{align*}
+with $c_* = \sqrt{P(q_*,r_*)} = \sqrt[4]{A(q_*,r_*)} \simeq 1.13035317859$ ($P_* = c_*^2 \simeq 1.277698308329255$), enclosed in the rational boxes
+\begin{align}
+[Q_L, Q_H] &= [0.452635694306432,\; 0.452635694308432], \nonumber\\
+[R_L, R_H] &= [0.283617917258245,\; 0.283617917258445], \label{eq:rational_boxes}\\
+[C_L, C_H] &= [1.1303531785,\; 1.1303531790]. \nonumber
+\end{align}
+This yields the strict bounds
+\begin{align*}
+0.06678697876961001664087342 < \Gamma_1 &< 0.06678697876961001664087343, \\
+0.06665445259774145192403842 < \gamma_* &< 0.06665445259774145192403843,
+\end{align*}
+and hence $\Gamma_1 - \gamma_* > 0.01325261718$ percentage points ($\approx 0.01325261719$ pp). We write $a_* := -\ln q_*$, $b_* := -\ln r_*$, and $S_* := a_* + b_* = -\ln(q_* r_*)$, noting $\frac{1}{4S_*} = 0.12178517627968990891\ldots$.
+
+\begin{lemma}[Uniqueness of the Crossing]
+\label{lem:crossing_unique}
+For either pair $(\blockP, \blockO)$ or $(\blockP, \blockA)$, there is at most one interior balanced solution $(q, r, w)$ with $q, r \in (0,1)$, $w \in (0,1)$, $Z_T(q,r) = P(q,r)^{m_T}$, $(1-w)\Delta_{\blockP} + w \Delta_T = d$, and $(1-w)s_{\blockP} + w s_T = \ln 2$.
+\end{lemma}
+
+\begin{proof}
+Suppose $(q, r, w)$ and $(q', r', w')$ are two such interior solutions for the same pair $(\blockP, T)$. Let $\mu_{\blockP}, \mu_T$ be the Gibbs laws of $(q,r)$ and $\mu'_{\blockP}, \mu'_T$ be the Gibbs laws of $(q',r')$, with regrets $\gamma$ and $\gamma'$. Applying the non-negativity of KL divergence relative to $(\mu_{\blockP}, \mu_T)$ on the second mixture $((1-w')\mu'_{\blockP}, w'\mu'_T)$ gives, with $a_q = -\ln q$, $b_r = -\ln r$,
+\begin{align*}
+0 &\le (1-w')\,\DKL(\mu'_{\blockP} \,\|\, \mu_{\blockP}) + \frac{w'}{m_T}\,\DKL(\mu'_T \,\|\, \mu_T) \\
+&= -\ln 2 + \ln P(q,r) + 2a_q(d + \gamma') + 2b_r \gamma' \\
+&= 2(a_q + b_r)(\gamma' - \gamma),
+\end{align*}
+using $(1-w')s'_{\blockP} + w' s'_T = \ln 2$, $Z_T(q,r) = P(q,r)^{m_T}$, $(1-w')\Delta'_{\blockP} + w' \Delta'_T = d$, and \eqref{eq:crossing_dual}. Since $a_q + b_r > 0$, we get $\gamma' \ge \gamma$. Interchanging the roles of $(q,r,w)$ and $(q',r',w')$ yields $\gamma \ge \gamma'$, so $\gamma = \gamma'$.
+
+Consequently, equality holds in the KL bound above. Since $0 < w' < 1$, both $1 - w' > 0$ and $w' > 0$, forcing $\DKL(\mu'_{\blockP} \,\|\, \mu_{\blockP}) = 0$, i.e., $\mu'_{\blockP} = \mu_{\blockP}$. Comparing the probability ratios of the $(2,0)$ and $(1,2)$ atoms against $(0,0)$ in $\mu_{\blockP}$ yields
+\[
+(q')^2 = \frac{\mu'_{\blockP}(11,11)}{\mu'_{\blockP}(00,00)} = \frac{\mu_{\blockP}(11,11)}{\mu_{\blockP}(00,00)} = q^2, \qquad
+q'(r')^2 = \frac{\mu'_{\blockP}(10,00)}{\mu'_{\blockP}(00,00)} = \frac{\mu_{\blockP}(10,00)}{\mu_{\blockP}(00,00)} = q r^2.
+\]
+Since $q, q', r, r' > 0$, we have $q' = q$ and $r' = r$. Finally, $\Delta_{\blockP} - \Delta_T \ne 0$ (since $w = \frac{\Delta_{\blockP} - d}{\Delta_{\blockP} - \Delta_T}$ would otherwise fail to determine a unique balance; indeed $\Delta_{\blockP} \ne \Delta_T$ as $d \ne \Delta_{\blockP}$ at $w \in (0,1)$), so $w' = w$ as well.
+\end{proof}
+
+\section{Whole-Bank Endpoint and Quantitative Fixed-\texorpdfstring{$k$}{k} Separation}
+\label{sec:fixed_k}
+
+When the decoder may read the entire surviving bank ($k=n$), the minimax frontier drops to $\bwhole$, defined as the low-error root ($0 < \bwhole < 1/2$) of
+\begin{equation}
+h_2(\bwhole + d) + h_2(\bwhole) = 1, \qquad \awhole := \bwhole + d.
+\end{equation}
+Interval arithmetic (\texttt{crossings.py}) yields
+\begin{align*}
+\bwhole &= 0.06237927333824287177366802862640413\ldots, \\
+\awhole &= 0.17240713777660242303547973296139359\ldots,
+\end{align*}
+and total log-odds slope
+\[
+\Lend := \ln\!\left(\frac{1 - \awhole}{\awhole}\right) + \ln\!\left(\frac{1 - \bwhole}{\bwhole}\right) < 4.3.
+\]
+
+\begin{proposition}[Whole-Bank Endpoint]
+\label{prop:whole_bank}
+For every $n \ge 1$ and $k = n$, $\max\{D_0 - d, D_n\} \ge \bwhole$, and $\lim_{n\to\infty} R_{n,n} = \bwhole$. Moreover, for any fixed $k \ge 1$, $\Gamma_k \to \bwhole$ as $k \to \infty$.
+\end{proposition}
+
+\begin{proof}
+For the lower bound, let $W = (M,U)$ and compute in bits:
+\[
+2n \le 2 H_{\mathrm{bit}}(X,Y \mid W) = H_{\mathrm{bit}}(X\mid W) + H_{\mathrm{bit}}(Y\mid W) + H_{\mathrm{bit}}(X\mid Y,W) + H_{\mathrm{bit}}(Y\mid X,W).
+\]
+By Fano's inequality for binary coordinate reconstruction and concavity of $h_2$,
+\[
+H_{\mathrm{bit}}(X\mid W) + H_{\mathrm{bit}}(Y\mid W) \le 2n\,h_2(D_0), \qquad
+H_{\mathrm{bit}}(X\mid Y,W) + H_{\mathrm{bit}}(Y\mid X,W) \le 2n\,h_2(D_n).
+\]
+Hence $1 \le h_2(D_0) + h_2(D_n)$. If $\max\{D_0 - d, D_n\} < \bwhole$, then $D_0 < \bwhole + d = \awhole < 1/2$ and $D_n < \bwhole < 1/2$; since $h_2$ is strictly increasing on $[0,1/2]$, this gives $h_2(D_0) + h_2(D_n) < h_2(\awhole) + h_2(\bwhole) = 1$, a contradiction.
+
+For achievability (via Equitz--Cover successive refinement on each bank), draw a symmetric Markov chain on a large blocklength $m$ where the fine reconstruction bit $\tilde{X}$ is uniform, the source $X$ is obtained by passing $\tilde{X}$ through $\mathrm{BSC}(\bwhole)$, and the coarse reconstruction $\hat{X}_0$ is independently obtained by passing $\tilde{X}$ through $\mathrm{BSC}\bigl(\frac{\awhole - \bwhole}{1 - 2\bwhole}\bigr)$. Then $X$--$\tilde{X}$--$\hat{X}_0$ is a Markov chain, and the marginal crossover between $X$ and $\hat{X}_0$ is
+\[
+\bwhole\left(1 - \frac{\awhole - \bwhole}{1 - 2\bwhole}\right) + (1-\bwhole)\frac{\awhole - \bwhole}{1 - 2\bwhole} = \awhole.
+\]
+Using typical-set covering at slightly inflated distortions $(\awhole + \epsilon, \bwhole + \epsilon)$, the coarse codebook for $X$ requires rate $1 - h_2(\awhole)$ bits/symbol, and the conditional fine codebook given $\hat{X}_0$ requires rate $h_2(\awhole) - h_2(\bwhole)$ bits/symbol; symmetrically for $Y$. The encoder seals both coarse indices and the bitwise XOR of the two equal-length fine refinement indices, for a total storage rate approaching
+\[
+2(1 - h_2(\awhole)) + (h_2(\awhole) - h_2(\bwhole)) = 2 - h_2(\awhole) - h_2(\bwhole) = 1 \text{ bit/symbol}.
+\]
+In zero-read mode, the decoder recovers $\hat{X}_0$ or $\hat{Y}_0$ with error $\approx \awhole = d + \bwhole$. When the surviving bank (say $Y$) is read in full, the decoder uses a deterministic covering rule to recompute $Y$'s fine index from $Y$ and $Y$'s coarse index, XORs with the stored refinement parity to recover $X$'s fine index, and outputs $\tilde{X}$ with error $\approx \bwhole$. Repeating this scheme across independent blocks of fixed size $m \le k$ yields $\limsup_{n\to\infty} R_{n,k} \le \bwhole + o_m(1) \to \bwhole$ as $k \to \infty$.
+\end{proof}
+
+We now prove the quantitative separation showing that for every fixed probe budget $k \ge 1$ and every finite blocklength $n \ge 1$, the whole-bank limit $\bwhole$ cannot be approached closer than $\Omega(\bwhole^{2k}/k)$.
+
+\begin{theorem}[Quantitative Fixed-$k$ Separation]
+\label{thm:whole_and_fixed_k}
+For every fixed integer $k \ge 1$ and every blocklength $n \ge 1$, every coding scheme satisfies
+\begin{equation}
+\label{eq:fixed_k_gap}
+\max\{D_0 - d,\; D_k\} \ge \bwhole + \frac{\bwhole^{2k}}{850\,k}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $k = 1$, \cref{thm:one_read} together with \cref{lem:gibbs_lower} holds for every finite $n \ge 1$ at $(q_1, r_1)$, giving $\max\{D_0 - d, D_1\} \ge \Gamma_1 > 0.06678 > \bwhole + \bwhole^2 / 850$. Thus assume $k \ge 2$, and note the verified coarse enclosures $0.062 < \bwhole < 0.063$, $0.1724 < \awhole < 0.1725$, $d > 0.1100$, and $\Lend < 4.3$. Set $\gamma := \max\{D_0 - d, D_k\}$, $\tau_V := 0.24\,\bwhole^{2k}$, and $\tau_U := 0.01\,\bwhole^{2k}$.
+
+\medskip
+\noindent\textbf{Step 1: Total divergence bound.}
+Write $W = (M,U)$ and pass to residuals $(u,v) \in \{0,1\}^{2n}$ centered at the zero-read predictors as in \cref{subsec:gibbs_lower}, with depth-$\le k$ predictors $F(v), G(u)$. Define the joint conditional KL divergences
+\begin{align*}
+K_0^U &:= \E_W\bigl[\DKL\bigl(P_{u \mid W} \,\big\|\, \mathrm{Bern}(\awhole)^{\otimes n}\bigr)\bigr], \\
+K_1^U &:= \E_{W,v}\bigl[\DKL\bigl(P_{u \mid W, v} \,\big\|\, \textstyle\prod_{i=1}^n \mathrm{Bern}(\bwhole)^{F_i(v)}\bigr)\bigr],
+\end{align*}
+where $\mathrm{Bern}(b)^c$ denotes $\mathrm{Bern}(b)$ if $c=0$ and $\mathrm{Bern}(1-b)$ if $c=1$. Define $K_0^V$ and $K_1^V$ symmetrically, and set $K_0 := K_0^U + K_0^V$, $K_1 := K_1^U + K_1^V$. Expanding the cross-entropies gives the exact identities
+\begin{align*}
+K_0^U &= -H(u \mid W) - n\ln(1-\awhole) + n D_{0,X} \ln\frac{1-\awhole}{\awhole}, \\
+K_1^U &= -H(u \mid W,v) - n\ln(1-\bwhole) + n D_{k,X} \ln\frac{1-\bwhole}{\bwhole}.
+\end{align*}
+Adding the symmetric $V$-side identities and using $H(u\mid W) + H(v\mid W) + H(u\mid W,v) + H(v\mid W,u) = 2 H(u,v \mid W) \ge 2n\ln 2$, together with the defining identity $h_2(\awhole) + h_2(\bwhole) = 1$ (which in nats reads $-\ln 2 - \ln(1-\awhole) - \ln(1-\bwhole) = -\awhole\ln\frac{1-\awhole}{\awhole} - \bwhole\ln\frac{1-\bwhole}{\bwhole}$), we obtain
+\begin{equation}
+\label{eq:fixed_k_div}
+K_0 + K_1 \le 2n(D_0 - \awhole)\ln\frac{1-\awhole}{\awhole} + 2n(D_k - \bwhole)\ln\frac{1-\bwhole}{\bwhole} \le 2n \Lend (\gamma - \bwhole),
+\end{equation}
+since $D_0 - \awhole = (D_0 - d) - \bwhole \le \gamma - \bwhole$ and $D_k - \bwhole \le \gamma - \bwhole$.
+
+\medskip
+\noindent\textbf{Step 2: Adaptive revealing of high-divergence $\le k$-bit projections.}
+Fix an index $i \in \{1,\dots,n\}$ on the $U$-side. Starting from the initial conditioning $W$, construct an adaptive revealing tree over $v$: at the current node (determined by $W$ and the already-revealed coordinates of $v$), if there exists a non-empty subset $S$ of at most $k$ unrevealed coordinates of $v$ such that the conditional KL divergence of $v_S$ (given the revealed history and $u$, averaged over $u$) relative to $\prod_{j \in S} \mathrm{Bern}(\bwhole)^{G_j(u)}$ is at least $\tau_V$, pick the lexicographically first such subset $S$, reveal $v_S$, and iterate. Crucially, the choice of $S$ depends only on $W$ and previously revealed $v$-bits, never on the actual $u$.
+
+Let $W'$ denote $W$ together with the sequence of revealed $(S, v_S)$ answers up to termination. By the chain rule for KL divergence applied step-by-step along the revealed subsets and noting that the reference law conditioned on $(W,u)$ is a product over coordinates of $v$, the expected number of revealing steps is at most $K_1^V / \tau_V$. Each step records at most $k$ binary answers (and the stopping/next-subset choice is deterministic from the history), so the discrete entropy of the added record satisfies
+\[
+H(W' \mid W) \le \frac{k\ln 2}{\tau_V} K_1^V.
+\]
+Moreover, at every terminal node $W'$ of positive conditional probability, \emph{every} remaining subset $S$ of at most $k$ coordinates of $v$ has conditional KL divergence (averaged over $u$) strictly less than $\tau_V$. Since $W'$ is a deterministic function of $(W,v)$, conditioning on $W'$ preserves $H(u \mid W', v) = H(u \mid W, v)$, so the average target conditional KL of $u_i \mid (W',v)$ relative to $\mathrm{Bern}(\bwhole)^{F_i(v)}$ summed over $i=1,\dots,n$ remains at most $K_1^U$ (by the same subadditivity argument for $u \mid (W',v)$). Meanwhile, by subadditivity of entropy $H(u \mid W') \le \sum_{i=1}^n H(u_i \mid W')$ and the identity $\E_{W'}[\DKL(P_{u\mid W'} \,\|\, \mathrm{Bern}(\awhole)^{\otimes n})] = K_0^U + I(u; W' \mid W)$, the sum of single-coordinate zero-read KLs satisfies
+\[
+\sum_{i=1}^n \E_{W'}\bigl[\DKL\bigl(P_{u_i \mid W'} \,\big\|\, \mathrm{Bern}(\awhole)\bigr)\bigr]
+\le \E_{W'}\bigl[\DKL\bigl(P_{u\mid W'} \,\big\|\, \mathrm{Bern}(\awhole)^{\otimes n}\bigr)\bigr]
+\le K_0^U + H(W' \mid W).
+\]
+
+\medskip
+\noindent\textbf{Step 3: Deepest-path contradiction at a terminal node.}
+Fix a terminal node $W'$ for coordinate $i$ (omitting $W'$ from the notation) and write $X := u_i$, $p := \Prob(X = 1)$. Suppose that
+\[
+|p - \awhole| \le 0.10 \qquad\text{and}\qquad
+\E_v\bigl[\DKL\bigl(P_{X \mid v} \,\big\|\, \mathrm{Bern}(\bwhole)^{F_i(v)}\bigr)\bigr] < \tau_U.
+\]
+If the residual tree $F_i(v)$ is constant ($0$ or $1$), then $p$ differs from $\bwhole$ or $1-\bwhole$ by at least $d - 0.10 > 0.01$, so by Pinsker's inequality the conditional KL is at least $2(0.01)^2 = 2\times 10^{-4} > \tau_U$ (since $\bwhole < 0.063$ and $k \ge 2$), a contradiction.
+
+Otherwise, prune duplicate queries and redundant nodes from $F_i(v)$ so every path visits distinct coordinates and every internal node has distinct subtrees. Pick a deepest internal node of the pruned tree; let $E$ be the event on $v$ specifying the path of at most $k-1$ bits leading to this node, and let $v_j$ be the final bit queried there. Since the two leaves below $v_j$ are distinct, flipping $v_j$ if necessary to a bit $Z \in \{v_j, 1 - v_j\}$, the predictor on event $E$ equals $Z$, and let $G'_j(u)$ be the corresponding (possibly flipped) opposite-bank predictor. Let $S$ denote the set of at most $k$ coordinates of $v$ comprising the path bits of $E$ and the final coordinate $v_j$.
+
+Compare two local distributions on $(X, v_S)$:
+\begin{itemize}[leftmargin=2em]
+    \item Table $P'$: sample $v$ from its true distribution (given $W'$), flip $F_i(v)$ independently with probability $\bwhole$ to generate $X$, and output $(X, v_S)$.
+    \item Table $Q'$: sample $u$ from its true distribution (given $W'$), retain $X = u_i$, generate $v_S$ independently across $S$ by flipping $G_S(u)$ with probability $\bwhole$, and output $(X, v_S)$.
+\end{itemize}
+By the data-processing inequality and Pinsker's inequality, the total variation distances from both $P'$ and $Q'$ to the true distribution of $(X, v_S)$ are bounded by $\sqrt{\tau_U/2}$ and $\sqrt{\tau_V/2}$, respectively. Hence
+\[
+\delta := \DTV{P' - Q'} \le \sqrt{\frac{\tau_U}{2}} + \sqrt{\frac{\tau_V}{2}}
+= \bigl(\sqrt{0.005} + \sqrt{0.12}\bigr)\bwhole^k < 0.418\,\bwhole^k.
+\]
+
+Let $R := \frac{1-\bwhole}{\bwhole}$ and $\varepsilon := \Prob(G'_j(u) \ne X)$. Evaluate the first test function
+\[
+\phi_1(X, v_S) := \Ind_E \bigl(R\,\Ind[X \ne Z] - \Ind[X = Z]\bigr).
+\]
+Under $P'$, conditioned on any $v \in E$, we have $F_i(v) = Z$ and $\Prob_{P'}(X \ne Z \mid v) = \bwhole$, so $\E_{P'}[\phi_1] = 0$. Under $Q'$, conditioned on $u$, the path event $E$ involves at most $k-1$ independent flips (other than $Z$), so $\Prob_{Q'}(E \mid u) \ge \bwhole^{k-1}$; further conditioned on $(u, E)$, $Z$ is flipped from $G'_j(u)$ with probability $\bwhole$. If $G'_j(u) = X$, the conditional expectation of the bracket is $0$; if $G'_j(u) \ne X$, it is $R(1-\bwhole) - \bwhole = \frac{1-2\bwhole}{\bwhole}$. Because $\phi_1 \in [-1, R]$ has range $R + 1 = 1/\bwhole$, we obtain
+\[
+\varepsilon\,\bwhole^{k-1}\frac{1-2\bwhole}{\bwhole} \le \E_{Q'}[\phi_1] - \E_{P'}[\phi_1] \le \frac{\delta}{\bwhole}
+\quad\Longrightarrow\quad
+\varepsilon \le \frac{\delta}{(1-2\bwhole)\bwhole^{k-1}}.
+\]
+
+Next evaluate the second test function
+\[
+\phi_2(X, v_S) := \Ind_{Z=0}\bigl(\Ind[X=0] - R\,\Ind[X=1]\bigr),
+\]
+which takes values in $[-R, 1]$ and also has range $1 + R = 1/\bwhole$. Under $P'$, for every $v$, $\Prob_{P'}(X=1\mid v) \ge \bwhole$ and $\Prob_{P'}(X=0\mid v) \le 1-\bwhole$, so $\E_{P'}[\phi_2] \le 0$. Under $Q'$, if $G'_j(u)$ were replaced by $X$, then $\Prob(Z=0 \mid u)$ would be $1-\bwhole$ when $X=0$ and $\bwhole$ when $X=1$, giving expectation $(1-\bwhole)(1-p) - R\bwhole p = (1-\bwhole)(1-2p)$. Whenever $G'_j(u) \ne X$, restoring the true center $G'_j(u)$ reduces the conditional expectation by $(1-2\bwhole)$ if $X=0$ or $R(1-2\bwhole)$ if $X=1$, hence by at most $R(1-2\bwhole)\varepsilon$. Therefore,
+\[
+(1-\bwhole)(1-2p) - R(1-2\bwhole)\varepsilon \le \E_{Q'}[\phi_2] - \E_{P'}[\phi_2] \le \frac{\delta}{\bwhole}.
+\]
+Substituting the bound for $\varepsilon$ and using $R = (1-\bwhole)/\bwhole$ gives
+\begin{align*}
+\delta\left(\frac{1}{\bwhole} + \frac{1-\bwhole}{\bwhole^k}\right) &\ge (1-\bwhole)(1-2p) \\
+\Longrightarrow\quad
+\delta \ge \frac{\bwhole^k(1-\bwhole)(1-2p)}{\bwhole^{k-1} + 1 - \bwhole}
+&\ge \bwhole^k(1-\bwhole)(1-2p) > 0.426\,\bwhole^k,
+\end{align*}
+since $k \ge 2$ gives $\bwhole^{k-1} + 1 - \bwhole \le 1$, $\bwhole < 0.063$, and $p \le \awhole + 0.10 < 0.2725$. This contradicts $\delta < 0.418\,\bwhole^k$.
+
+\medskip
+\noindent\textbf{Step 4: Combining both directions.}
+Consequently, for every $i \in \{1,\dots,n\}$ and every terminal node $W'$, either $|p - \awhole| > 0.10$ (so by Pinsker's inequality $\DKL(P_{u_i \mid W'} \| \mathrm{Bern}(\awhole)) \ge 2(0.10)^2 = 0.02$) or the target conditional KL given $v$ is at least $\tau_U$. Averaging over $W'$ and summing over $i = 1,\dots,n$ gives
+\[
+n \le 50\bigl(K_0^U + H(W'\mid W)\bigr) + \frac{K_1^U}{\tau_U}
+\le 50 K_0^U + \frac{50 k\ln 2}{\tau_V} K_1^V + \frac{K_1^U}{\tau_U}.
+\]
+Repeating the identical analysis with the roles of $U$ and $V$ interchanged and adding the two bounds yields, for all $k \ge 2$,
+\[
+2n \le 50 K_0 + \frac{50 k \ln 2 / 0.24 + 100}{\bwhole^{2k}} K_1 \le \frac{195 k}{\bwhole^{2k}}(K_0 + K_1),
+\]
+using $50 \ln 2 / 0.24 + 50 < 195$ (in fact $50\ln 2 / 0.24 \approx 144.406$, so $144.406 + 50 < 195$ for $k \ge 2$). Substituting \eqref{eq:fixed_k_div} and $195 \Lend < 195 \times 4.3 = 838.5 < 850$ yields \eqref{eq:fixed_k_gap}.
+\end{proof}
+
+\section{Why Unilateral Relaxation Fails: 55-Bit and 106-Bit Counterexamples}
+\label{sec:unilateral}
+
+A natural proof strategy for $\Gamma_2 = \gamma_*$ would relax the problem asymmetrically: fix a blocklength $m$, require $F$ on the forward side to use depth-$\le 2$ trees, and allow the opposite-bank predictor $G(u)$ to be an \emph{arbitrary} function of the entire row $u \in \{0,1\}^m$:
+\begin{equation}
+R(F) := \sum_{u \in \{0,1\}^m} \max_{g \in \{0,1\}^m} \sum_{v \in \{0,1\}^m} q^{|u|+|v|} r^{|u \oplus F(v)| + |v \oplus g|}.
+\end{equation}
+Notice that if $F$ decomposes into disjoint blocks $(F^{(1)}, F^{(2)})$ on $m_1 + m_2 = m$ bits, then for each fixed $u = (u^{(1)}, u^{(2)})$ the inner sum and maximization factor across the two blocks, so $R(F) = R(F^{(1)}) R(F^{(2)})$ regardless of whether $G$ reads across block boundaries. Moreover, padding any small block with $\blockP$ pairs multiplies $R(F)$ by $P(q,r)$ per pair.
+
+\begin{theorem}[Seven-Bit Exhaustive Closure]
+\label{thm:seven_bit_closure}
+For any equal-length block of $m \le 7$ bits per bank ($N = 2m \le 14$) with forward depth-$\le 2$ predictor $F : \{0,1\}^m \to \{0,1\}^m$, even under the unilateral relaxation permitting an arbitrary backward map $G : \{0,1\}^m \to \{0,1\}^m$, we have $R(F) \le P(q,r)^m$ throughout the crossing box \eqref{eq:rational_boxes}. Equality $R(F) = P(q_*, r_*)^m$ holds if and only if $F$ is a disjoint union of $\blockP$-copies and $\blockA$-pairs (up to coordinate permutation), for which the optimal backward map $G$ is uniquely the matching $\blockP/\blockA$ depth-$2$ predictor.
+\end{theorem}
+
+\begin{proof}[Proof outline (exhaustive integer audit, \texttt{search/seven.py})]
+Out of $1{,}066$ two-read scalar functions on $7$ bits, a Hellinger-affinity bound at the all-zero leaf (comparing the product distribution of initial bit bias $a = Q_H^2/(1+Q_H^2)$ and opposite-bank flip rate $b = R_H^2/(1+R_H^2)$ against the swapped direction, whose affinity equals $Z/[(1+Q_H^2)(1+R_H^2)]^7$, while marginal projection at a non-zero-preserving output yields affinity $< 0.865839$) eliminates all $533$ non-zero-preserving functions on the rational box \eqref{eq:rational_boxes}. Partitioning the $533$ zero-preserving functions by input-permutation symmetry gives $2{,}521{,}748{,}829{,}261{,}662$ multisets across $507{,}185{,}296{,}824$ orbits ($11{,}388$ three-output and $910{,}518$ four-output canonical prefixes, with four-prefix orbit sum $3{,}400{,}758{,}530$). Extending to $7$ outputs screens $6{,}826{,}653{,}622$ labeled candidates via H\"older exponents $7/4$ and $7/3$ and convex chordal envelopes, passing $1{,}242{,}892$ candidates to exact $7$-dimensional tensor-product maximization with integer rounding. Exactly $6$ equality hits remain (containing $0, 1, 2, 3$ $\blockA$-blocks, respectively $1, 3, 1, 1$ hits accounting for multiplicities), all disjoint unions of $\blockP$ and $\blockA$. By multiplicativity of $R(F)$ and $\blockP$-padding ($R(F \oplus \blockP) = R(F) P$), the $7$-bit closure immediately implies the same result for every $m \le 7$.
+\end{proof}
+
+However, this unilateral inequality fails dramatically at larger $m$, proving that any valid global proof \emph{must} enforce the depth-$2$ constraint simultaneously on both banks.
+
+\begin{theorem}[55-Bit and 106-Bit Unilateral Counterexamples]
+\label{thm:unilateral_counterexamples}
+On the parameter box $|q - 0.452635694307432| \le 10^{-12}$, $|r - 0.283617917258345| \le 10^{-13}$ (which contains $(q_*, r_*)$), define for $m = n + j$ bits per bank ($2m$ total bits) with $j \in \{1,2\}$ the forward depth-$2$ map $F^{(j)} : \{0,1\}^m \to \{0,1\}^m$ by
+\[
+F^{(j)}_i(v) := v_i(1 - v_0) \quad (1 \le i < m), \qquad
+F^{(j)}_0(v) := \begin{cases} 0 & \text{if } j=1 \text{ (simple family)}, \\ v_0 v_1 & \text{if } j=2 \text{ (split family)}. \end{cases}
+\]
+With threshold $\tau \in \mathbb{N}$ and $t(u) := \sum_{i=1}^{m-1} u_i - (j-1)u_0$, define the row-wise backward decoder $G^{(j,\tau)}(u)$ by $G_0(u) = \Ind[t(u) < \tau]$ and
+\[
+G_i(u) = \begin{cases}
+u_i & \text{for all } 1 \le i < m \text{ if } G_0(u) = 0,\\
+0 & \text{for all } 1 \le i < m \text{ if } G_0(u) = 1,\; j=1,\\
+u_0 \Ind[i=1] & \text{for all } 1 \le i < m \text{ if } G_0(u) = 1,\; j=2.
+\end{cases}
+\]
+Then:
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+    \item $Z_{F^{(j)}, G^{(j,\tau)}}(q,r) / P(q,r)^m$ is given by the exact binomial convolution \eqref{eq:unilateral_conv}, and exceeds $1$ for $55 \le m \le 302$ (simple, $j=1$) and $55 \le m \le 304$ (split, $j=2$), with explicit witnesses reported in \cref{tab:unilateral}.
+    \item In particular, at $(j, m, \tau) = (1, 55, 7)$, $Z/P^{55} \in [1.0002169118, 1.0002169121]$, and at $(j, m, \tau) = (2, 106, 14)$, $Z/P^{106} \in [1.0319454206, 1.0319454211]$; repeating the $106$-bit split block yields an asymptotic exponential violation $\liminf_{N\to\infty} \frac{2}{N} \ln(Z/P^{N/2}) \ge 0.0002966582$ nats/pair.
+    \item The backward decoder $G_0$ in every threshold witness of \cref{tab:unilateral} is essentially sensitive to all $m-1 \ge 54$ coordinates $u_1, \dots, u_{m-1}$ (whereas any depth-$2$ binary tree reads at most $3$ distinct inputs), so none of these witnesses produces a valid two-read improvement.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Certified outward-rounded rational bounds ($10^{-155}$ grid, \texttt{oneway.py}) for the unilateral counterexamples.}
+\label{tab:unilateral}
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+Family & $m$ & $\tau$ & $Z/P^m$ & $m^{-1}\ln(Z/P^m)$ (nats/pair) \\
+\midrule
+Simple ($j=1$) & $55$  & $7$  & $[1.0002169118,\; 1.0002169121]$ & $[0.0000039434,\; 0.0000039435]$ \\
+Simple ($j=1$) & $105$ & $14$ & $[1.0299611053,\; 1.0299611058]$ & $[0.0002811527,\; 0.0002811528]$ \\
+Simple ($j=1$) & $147$ & $20$ & $[1.0350886572,\; 1.0350886578]$ & $[0.0002346060,\; 0.0002346061]$ \\
+Split ($j=2$)  & $55$  & $7$  & $[1.0017608547,\; 1.0017608550]$ & $[0.0000319873,\; 0.0000319874]$ \\
+Split ($j=2$)  & $106$ & $14$ & $[1.0319454206,\; 1.0319454211]$ & $[0.0002966582,\; 0.0002966583]$ \\
+Split ($j=2$)  & $141$ & $19$ & $[1.0364693532,\; 1.0364693538]$ & $[0.0002540431,\; 0.0002540432]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Treat $b := v_0 \in \{0,1\}$ as the common control bit, coordinates $0,\dots,j-1$ as the \emph{core}, and the remaining $n = m - j$ coordinates $j,\dots,m-1$ as \emph{leaves}. Let $x \in \{0,1\}^j$ be the core input row, $h \in \{0,1\}^j$ the core backward guess, and $f_{\mathrm{core}}$ the core restriction of $F^{(j)}$. For $b \in \{0,1\}$, define the core weight
+\[
+D_{b,h,x} := P^{-j} \sum_{w \in \{0,1\}^j : w_0 = b} q^{|x| + |w|} r^{|x \oplus f_{\mathrm{core}}(w)| + |w \oplus h|}.
+\]
+For a single leaf bit $a \in \{0,1\}$ and a backward multiplier $c \in \{0,1\}$ (guessing $ca$), define the leaf factor
+\[
+L_{b,c}(a) := P^{-1} \sum_{y=0}^1 q^{a+y} r^{(a \oplus (1-b)y) + (y \oplus ca)}.
+\]
+Notice that when $a = 0$, guessing $0$ strictly beats guessing $1$ in both branches $b=0$ and $b=1$: the differences are proportional to $(1-r)(1-qr) > 0$ (for $b=0$) and $(1-r)(1-q) > 0$ (for $b=1$). Thus every optimal row-wise $g$ sets $g_i = 0$ whenever $u_i = 0$.
+
+Now fix $x$, core guess $h$, and the number $s \in \{0,\dots,n\}$ of leaf coordinates with $u_i = 1$. Suppose $g$ guesses $1$ on $k \in \{0,\dots,s\}$ of those $s$ leaf coordinates and $0$ on the remaining $s-k$. The row's total normalized weight is
+\[
+\sum_{b=0}^1 D_{b,h,x}\, L_{b,0}(0)^{n-s} L_{b,1}(1)^k L_{b,0}(1)^{s-k}
+= \sum_{b=0}^1 D_{b,h,x}\, L_{b,0}(0)^{n-s} L_{b,0}(1)^s \left(\frac{L_{b,1}(1)}{L_{b,0}(1)}\right)^k.
+\]
+Since $0 < r < q < 1$, both ratios $L_{b,1}(1)/L_{b,0}(1)$ are positive and distinct from $1$. Consequently, the continuous extension of this expression as a function of $k \in [0,s]$ is a sum of two positive exponentials, hence convex (and strictly convex whenever $s > 1$). Its maximum over $k \in \{0,\dots,s\}$ is therefore attained at one of the two endpoints $k=0$ ($c=0$, guess all leaves $0$) or $k=s$ ($c=1$, copy all leaves). Summing over $x$ and $s$ via $\binom{n}{s}$ yields the exact polynomial-time evaluation
+\begin{equation}
+\label{eq:unilateral_conv}
+R_j(n) := \frac{R(F^{(j)})}{P^{n+j}}
+= \sum_{x \in \{0,1\}^j} \sum_{s=0}^n \binom{n}{s} \max_{h \in \{0,1\}^j,\, c \in \{0,1\}}
+\sum_{b=0}^1 D_{b,h,x}\, L_{b,0}(0)^{n-s} L_{b,c}(1)^s.
+\end{equation}
+(Note that $L_{b,0}(0) = L_{b,1}(0)$ because $c\cdot 0 = 0$.) Checking the six witnesses in \cref{tab:unilateral} via integer binomial convolution on a $10^{-155}$ grid (\texttt{oneway.py}) establishes (a) and (b) directly; moreover, revealing $b = v_0$ for free and letting the core guess $b$ perfectly gives total core weight $B$ ($j=1$) or $PB$ ($j=2$) times $q^b$, while each leaf gives $P$ ($b=0$) or $B^2$ ($b=1$), so $R_j(n) \le \frac{B}{P}[1 + q(B^2/P)^n] < 1$ for all $n \ge 352$, bounding the finite search to $n < 352$.
+
+For (c), fix $u_0 = 0$ and any $i \in \{1,\dots,m-1\}$. Setting exactly $\tau - 1$ coordinates among $\{1,\dots,m-1\} \setminus \{i\}$ to $1$ yields $t(u) = \tau - 1 < \tau$ when $u_i = 0$ (so $G_0 = 1$) and $t(u) = \tau$ when $u_i = 1$ (so $G_0 = 0$). Hence $G_0$ essentially depends on all $m-1 \ge 54$ coordinates. By contrast, any depth-$\le 2$ decision tree has at most $1 + 2 = 3$ internal query nodes, so it depends on at most $3$ coordinates. (Furthermore, \texttt{pivot.py} proves that restricting $G_0$ alone to depth $2$ already restores $Z \le P^m$ for the $F^{(j)}$ family even with arbitrary $G_1,\dots,G_{m-1}$.)
+\end{proof}
+
+\begin{remark}[Failure of Forward History Conditioning]
+A related inductive relaxation fails even at $m=2$: if $F_2$ were permitted to inspect the target-side coordinate $u_1$ alongside $(v_1, v_2)$, taking $F_1 = v_1 v_2$, $F_2 = u_1 v_1 v_2$, and $G_1 = G_2 = u_1 u_2$ matches the $\blockA$ block everywhere except at $u_1=0, v_1=v_2=1$, where $Z$ increases by $q^2 r^3(1-q)(1-r) > 0$, strictly exceeding $A = P^2$.
+\end{remark}
+
+\section{Global Two-Read Partition Inequality and Equality Classification}
+\label{sec:global_omega}
+
+We now deliver the complete proof of \cref{thm:global_omega} and \cref{thm:main_gamma2}, following the three-stage architecture of \texttt{supplements/79.md} and \texttt{proof79/structure.md}, \texttt{entropy.md}, and \texttt{bounds.md}. Throughout this section, all parameters $(q_*, r_*, c_*)$ are fixed at the crossing of \cref{sec:one_read_and_crossing} (enclosed by \eqref{eq:rational_boxes}).
+
+\subsection{Finite-Graph Model, Extremal SCC Reduction, and Rewrite Bounds}
+\label{subsec:structure_reduction}
+
+Allow the two banks $X$ and $Y$ to have arbitrary finite lengths $N_X, N_Y \ge 0$, with $N := N_X + N_Y$ vertices in total. Each vertex $i$ carries a depth-$\le 2$ adaptive binary decision tree $f_i$ reading bits from the opposite bank. For any assignment $z \in \{0,1\}^N$, define the local vertex factor and normalized partition sum
+\[
+W_i(z) := \frac{q_*^{z_i} r_*^{\Ind[z_i \ne f_i(z)]}}{c_*}, \qquad
+\Omega(G) := \sum_{z \in \{0,1\}^N} \prod_{i} W_i(z), \qquad
+\mu(z) := \frac{\prod_i W_i(z)}{\Omega(G)}.
+\]
+Draw a directed essential-dependency edge $i \essdep j$ whenever there exists an assignment $z$ at which flipping $z_j$ changes $f_i(z)$.
+
+\begin{lemma}[Extremal SCC Reduction]
+\label{lem:extremal_scc}
+Suppose there exists a valid two-bank depth-$\le 2$ graph $G$ with $\Omega(G) > 1$. Let $G^*$ be a graph minimizing $N = N_X + N_Y$ among all graphs with $\Omega > 1$, and maximizing $\Omega$ among all such graphs of that minimal size $N$. Then:
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+    \item $G^*$ is strongly connected ($\mathrm{IsSCC}(G^*)$) with $N_X > 0$ and $N_Y > 0$, and is neither $\blockP$ nor $\blockA$.
+    \item Every non-size-increasing legal rewrite $G^*$ $\mapsto$ $G'$ satisfies $\Omega(G') \le \Omega(G^*)$.
+    \item No vertex of $G^*$ has a constant output function $f_i(z) \equiv 0$ or $1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) holds by minimality of $N$ (if $N' < N$, $\Omega(G') \le 1 < \Omega(G^*)$) and maximality of $\Omega$ at size $N$.
+
+For (c), if $f_i \equiv 0$, conditioning on $z_i \in \{0,1\}$ and deleting vertex $i$ produces valid graphs $G'_0, G'_1$ of size $N-1$ (hence $\Omega(G'_0), \Omega(G'_1) \le 1$ by minimality of $N$). Summing over $z_i \in \{0,1\}$ gives
+\[
+\Omega(G^*) = \frac{1}{c_*}\Omega(G'_0) + \frac{q_* r_*}{c_*}\Omega(G'_1) \le \frac{1 + q_* r_*}{c_*} < 1,
+\]
+since $(1 + q_* r_*)^2 = 1 + 2q_* r_* + q_*^2 r_*^2 < 1 + q_*^2 + 2q_* r_*^2 = c_*^2$ (as $q_* = 0.4526\ldots$, $r_* = 0.2836\ldots$ satisfy $(1-r_*)[q_*(1+r_*)-2r_*] > 0$, i.e., $q_*(1+r_*) > 2r_*$). Similarly, if $f_i \equiv 1$, $\Omega(G^*) \le \frac{q_* + r_*}{c_*} < \frac{1 + q_* r_*}{c_*} < 1$ since $1 + q_* r_* - q_* - r_* = (1-q_*)(1-r_*) > 0$. This rules out unary constants, and hence also rules out $N_X = 0$ or $N_Y = 0$ (where all vertices on the non-empty bank would be constant).
+
+For (a), if $G^*$ were not strongly connected, its condensation DAG would contain a sink-in-dependencies component $W \subsetneq V(G^*)$ with \emph{no incoming essential-dependency edges} ($\forall i \notin W,\; \forall j \in W,\; \neg(i \essdep j)$). Equivalently, no predictor outside $W$ essentially depends on any bit inside $W$. Conditioning on the assignment $u$ outside $W$ turns external inputs of vertices in $W$ into constants, yielding a valid depth-$\le 2$ graph $G^*|_W(u)$ of size $|W| < N$, and factoring:
+\[
+\Omega(G^*) = \sum_{u} \left(\prod_{i \notin W} W_i(u)\right) \Omega\bigl(G^*|_W(u)\bigr).
+\]
+By minimality of $N$, $\Omega(G^*|_W(u)) \le 1$ for every $u$, and $\sum_u \prod_{i\notin W} W_i(u) = \Omega(G^* \setminus W) \le 1$ because $G^* \setminus W$ has size $N - |W| < N$ and has no edges into $W$ (after fixing dummy reads to constants if any non-essential dummy read enters $W$). Hence $\Omega(G^*) \le 1$, contradicting $\Omega(G^*) > 1$. Finally, $\Omega(\blockP) = \Omega(\blockA) = 1$, so $G^*$ is neither $\blockP$ nor $\blockA$.
+\end{proof}
+
+Notice that once we rule out $\Omega > 1$, any strongly connected graph $G$ with $\Omega(G) = 1$ that is neither $\blockP$ nor $\blockA$ automatically satisfies property (b) ($\Omega(G') \le 1 = \Omega(G)$ for all legal $G'$) and (c), so the same local contradiction eliminates non-$\blockP/\blockA$ strongly connected graphs with $\Omega = 1$ without circularity. We call any graph satisfying (a)--(c) an \emph{extremal graph}.
+
+\begin{lemma}[Rewrite Expectation Inequality]
+\label{lem:rewrite_exp}
+Let $G'$ be any valid depth-$\le 2$ graph with $|V(G')| \le |V(G)|$ on an extremal graph $G$. Suppose $\mathcal{C} \subseteq \{0,1\}^N$ is a set of compatible assignments and $\varphi : \mathcal{C} \to \{0,1\}^{|V(G')|}$ is an injective map such that a non-negative function $K : \{0,1\}^N \to \mathbb{R}_{\ge 0}$ satisfies $K(z) = 0$ for $z \notin \mathcal{C}$ and
+\[
+K(z) \le \frac{\prod_{j \in V(G')} W'_j(\varphi(z))}{\prod_{i \in V(G)} W_i(z)} \qquad (z \in \mathcal{C}).
+\]
+Then $\E_\mu[K - 1] \le \Omega(G')/\Omega(G) - 1 \le 0$.
+\end{lemma}
+
+\begin{proof}
+Multiplying by $\prod_i W_i(z)$ and summing over $z \in \mathcal{C}$, injectivity of $\varphi$ yields
+\[
+\Omega(G)\,\E_\mu[K] = \sum_{z \in \mathcal{C}} K(z) \prod_{i \in V(G)} W_i(z) \le \sum_{z \in \mathcal{C}} \prod_{j \in V(G')} W'_j(\varphi(z)) \le \Omega(G') \le \Omega(G). \qedhere
+\]
+\end{proof}
+
+\subsection{Gate Taxonomy, Structural Exclusions, and Global Charges}
+\label{subsec:structural_charges}
+
+Any depth-$\le 2$ Boolean function that is non-constant and zero-preserving (after excluding $f(0)=1$ via the seven root-at-origin-1 rewrite certificates in \texttt{S31}) has at most three essential inputs and belongs to one of six gate families (after \texttt{S32} eliminates the OR gate $\blockO$):
+\begin{table}[ht]
+\centering
+\caption{Depth-$\le 2$ gate families, truth-table masks (bit $y$ is input word $y$, slot 0 is LSB), and input roles.}
+\label{tab:gates}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Gate & Formula & Mask & Input Roles (slots $0, 1, \dots$) \\
+\midrule
+$\blockP$ (copy) & $b$ & $2$ & $\blockP$ \\
+$\gateB$ (mixed-sign AND) & $b(1-a)$ & $2$ & $\gateB, \gateR$ \\
+$\blockA$ (positive AND) & $bc$ & $8$ & $\blockA, \blockA$ \\
+$\gateX$ (XOR) & $b \oplus c$ & $6$ & $\gateX, \gateX$ \\
+$\gateT$ (forward mux) & $(1-a)b + ac$ & $228$ & $\gateT, \gateM, \gateD$ \\
+$\gateU$ (negated-alt mux) & $(1-a)b + a(1-c)$ & $78$ & $\gateU, \gateN, \gateI$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We call the positive input of $\gateB$ or slot~1 of $\gateT, \gateU$ ($\gateM, \gateN$) the \emph{primary data}, and the negative input of $\gateB$ or slot~0 of $\gateT, \gateU$ ($\gateB\text{-neg}=\gateR, \gateT, \gateU$) the \emph{selector}. For any root $x$, let $k = |U_0|$ be its number of reciprocal neighbors (slots $j$ where $x$ reads $y_j$ and $y_j$ reads $x$), and $l$ be the number of unilateral users (vertices $h \notin U_0$ reading $x$).
+
+The finite structural certificates (\texttt{S31}--\texttt{S34}, \texttt{S36}, \texttt{S62}, \texttt{S71}), reverified independently in \texttt{support.py} and \texttt{lemmas.py} on the crossing box \eqref{eq:rational_boxes}, establish the following properties for every extremal graph $G^*$:
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Gate marginal bounds (\texttt{S31}):} Under $\mu$, every vertex has bit probability $0.115 \le p \le 0.283$, prediction-one probability $s \le 0.318$, and $p + s + e \le 0.697$.
+    \item \textbf{75 directed exclusions (\texttt{S31}, \texttt{S33}, \texttt{S34}):} $44$ unordered reciprocal role pairs and $31$ one-way (role, user-gate) pairs are impossible. In particular: $\blockP$ must read back $\blockP$ (and $\blockP\blockP$ is a closed 2-vertex component, impossible in an extremal graph); $\blockA\gateR$, $\blockA\gateN$, $\blockA\gateU$, $\blockA\gateI$ and their reverses are excluded; for $\gateB$ with $l=0$, its primary input must be reciprocal, and if $k=1$ the partner reads back with $\gateB$ or $\gateM$; for $\blockA$ with $l=0$, at least one neighbor reads back with $\blockA, \gateT$, or $\gateD$, and none with $\gateM$.
+    \item \textbf{$\gateX$ and $\gateU$ indegree bounds (\texttt{S32}, \texttt{S34}):} An $\gateX$-gate satisfies $k=2 \implies l \ge 1$ and $k \le 1 \implies l \ge 2$. A $\gateU$-gate satisfies $k + l \ge 2$, and its $l=0$ reciprocal patterns are restricted to two specific configurations.
+    \item \textbf{No two indegree-1 inputs (\texttt{S36}):} No gate uses two inputs each of total indegree $k+l = 1$.
+    \item \textbf{Delayed bits $L$ and receiving gates (\texttt{proof79/structure.md} \S4):} On a reciprocal edge, a vertex is \emph{marked} ($\mathsf{S}$ for $\gateB$, $\mathsf{D}$-type for $\gateT, \gateU$) if it uses the partner as primary data and its selector is not reciprocal with itself. A vertex belongs to the delayed set $L$ if it has $\ge 2$ slots, $k=1, l=0$, the unique reciprocal edge is mutually primary, and the partner is marked. Every $v \in L$ has a unique user (its reciprocal partner $h$, called a \emph{receiving gate}), and $L$ is an independent set with at most one delayed bit per receiver. Two receiver configurations are impossible: $h$ cannot read $v$ as $\gateN$ (else $v$ is $\gateU$ with $k+l=1$), and a $\gateU$-receiver cannot receive a $\gateB$-gate (else $\gateB$ has $k=1,l=0$ and partner $\gateN$, violating \texttt{S33}). When $l=1$, root $x$ carries a \emph{blocking} flag if its unique unilateral user $h$ is either in $L$ or is a receiving gate using $x$ as its selector.
+\end{enumerate}
+
+To compensate local deficits on two-input $\blockA$ and $\gateB$ gates without assuming $G^*$ has any predetermined density of one-way edges, we introduce two integer-valued global vertex charges $G_A(v)$ and $G_B(v)$.
+
+\begin{theorem}[Global Nonnegativity of $G_A$ and $G_B$]
+\label{thm:GA_GB_nonneg}
+In any extremal graph $G^*$:
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+    \item Define $G_A(v) = -1$ if $v$ is a marked colocalized $\blockA$-root (both neighbors are reciprocal $\blockA$-gates sharing a common external address) with $l > 0$, $G_A(v) = -2$ if such a marked $\blockA$-root has $l = 0$, $G_A(v) = +1$ if $v$ is an unmarked $\blockA$-gate with indegree $k+l \ge 2$ and at least one reciprocal $\blockA$-neighbor, and $G_A(v) = 0$ otherwise. Then $\sum_{v \in V(G^*)} G_A(v) \ge 0$.
+    \item Define $G_B(v) = -1$ if $v$ is a marked $\gateB$-root ($l=0$, reciprocal string $\gateB\gateR$, primary neighbor $y$ lacks an $\mathsf{S}$-mark); add $+1$ if $v$ is an unmarked $\gateB$-gate with both slots reciprocal whose primary neighbor reads back with role $\gateB$; add $+2$ if $v$ is a $\gateB$-gate with $l > 0$ whose negative neighbor reads back with role $\gateR$; and set $G_B(v) = 0$ otherwise. Then $\sum_{v \in V(G^*)} G_B(v) \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Every marked $\blockA$-root $x$ has two reciprocal $\blockA$-neighbors $y_0, y_1$. If any unmarked $\blockA$-gate $y$ (with $G_A(y) = +1$) had \emph{two} marked $\blockA$-neighbors $x_0, x_1$, then since $\blockA$ has fan-in $2$, both $x_0$ and $x_1$ would share their other neighbor (either the same vertex, forming a closed $4$-vertex $\blockA$ graph, or a pair of adjacent vertices, forming a closed $5$-vertex $\blockA$ graph). Strong connectivity would force $G^*$ to equal that closed component; however, $\blockA_4$ is excluded by \cref{lem:extremal_scc}(a) and $\blockA_5$ satisfies $\Omega < 0.984406 < 1$ (\texttt{S71}, \texttt{support.py}). Hence each $+1$ vertex has at most one marked $\blockA$-neighbor.
+
+For a marked $\blockA$-root $x$, by \texttt{S36} at least one of its two neighbors $y_0, y_1$ has indegree $\ge 2$. If $x$ has $l > 0$, it needs only $+1$, supplied by that high-indegree neighbor (which cannot be marked itself because the $3$-site open $\blockA$-triple is excluded by \texttt{S71}). If $x$ has $l = 0$ and the other neighbor had indegree $1$, then $\{x, y_0, y_1\}$ would form a $3$-site open $\blockA$-region with unique external input equal to their common external address and only one neighbor used externally, which is strictly dominated by a $4$-term convex combination of legal rewrites (\texttt{S71}). Thus when $l=0$, \emph{both} neighbors have indegree $\ge 2$ and are unmarked, supplying $+1 + 1 = +2$. Since $+1$ vertices are never shared between distinct marked roots, $\sum_v G_A(v) \ge 0$.
+
+(b) Let $x$ be a marked $\gateB$-root ($G_B(x) = -1$), with primary neighbor $y$ (unmarked, reading $x$ with role $\gateB$) and negative neighbor $u$ (reading $x$ with role $\gateR$). Because $y$'s primary slot is $x$ and $y$ is unmarked, both slots of $y$ are reciprocal; since $x$ is the unique primary input of $y$, charging $+1$ to $y$ if $y$ is unmarked ($G_B(y) \ge +1$) uniquely covers $x$. If instead $y$ is itself a marked $\gateB$-root, let $u$ and $v$ be the negative neighbors of $x$ and $y$, respectively; $u$ and $v$ lie in opposite banks and are distinct $\gateB$-gates reading $x$ and $y$ via their negative slots. If either $u$ or $v$ has $l > 0$, that vertex receives $+2$ (covering both $-1$ charges on $x$ and $y$ without collision, as its negative slot belongs exclusively to this pair). If both $u$ and $v$ have $l = 0$, then by \texttt{S33} both have both slots reciprocal. If $u$ and $v$ mutually use each other as primary inputs, $\{u, x, y, v\}$ forms a closed $4$-vertex $\gateB$-component, impossible since $\Omega(B_4) < 0.993021 < 1$ (\texttt{S62}). Otherwise $u$--$x$--$y$--$v$ forms a $4$-bit chain of masks $(2,4,2,4)$ between distinct external endpoints in opposite banks with no external reads into the four internal bits; every possible external role combination ($\blockP, \gateB, \gateM, \gateN, \gateD$) falls into the $HH, HL, LL$ chain classes ruled out by \texttt{S62} local rewrites. Hence $\sum_v G_B(v) \ge 0$.
+\end{proof}
+
+\subsection{Three-Order Entropy Decomposition, Reporting, and Thinning}
+\label{subsec:entropy_decomp}
+
+By the Gibbs variational identity at $\mu$,
+\[
+\ln\Omega(G) = H_\mu(Z) + \sum_{i} \E_\mu\bigl[\ln W_i(Z)\bigr].
+\]
+We upper bound $(1 + \bent) H_\mu(Z)$ using a convex-weighted combination of three adaptive generation orders (each symmetrized equally across $X \leftrightarrow Y$), with weights $1$, $\aent = 0.32279928771$, and $\bent - \aent$ where $\bent = 0.74936919351$ ($\Bent := 1 + \bent$):
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Order 1 (weight $1$): marginal $H(X)$ + $3$-round reporting $H(Y\mid X)$.} Bank $X$ is generated first along independent continuous uniform ranks $R_i \sim \mathrm{Unif}(0,1)$, amortizing each target's chain entropy to its users (using rank-based early/late tables $P_h = \frac{1}{1+h}$ and $E_h = \frac{2^{-1-h}}{1+h}$ for $h$ prior ranks, plus the $1/6$ split in \cref{lem:x_extra_hint} when the first two reciprocal hints are distinct). Then $Y \setminus L$ is generated via $3$-round reporting (\cref{lem:reporting}) followed by $L$ with the exact single-site posterior $1:\rho$.
+    \item \textbf{Order 2 (weight $\aent$): full interleaved adaptive order.} All bits of $X$ are ordered by independent continuous uniform ranks; whenever a $Y$-bit's active arrival requirements (both inputs for $2$-input gates, selector plus selected data bit for $3$-input gates, one input plus an independent virtual rank for $\blockP$) have appeared, that $Y$-bit is generated immediately (ties broken by independent continuous priorities).
+    \item \textbf{Order 3 (weight $\bent - \aent$): delayed interleaved adaptive order.} All delayed bits $L$ are removed from both banks; the remaining bits are generated in interleaved adaptive order (with receiving gates waiting on all non-$L$ inputs), and $L$ is generated at the end with the exact single-site conditional ratio $1:\rho$.
+\end{enumerate}
+For any adaptive generation tree that, given the visible history and independent random ranks/priorities, specifies the next coordinate to generate and a positive binary reference probability $p_{\mathrm{ref}} \in (0,1)$, the product of $p_{\mathrm{ref}}$ along root-to-leaf paths sums to $1$ over $\{0,1\}^N$ by induction on tree depth, so by nonnegativity of KL divergence the expected log-loss upper bounds the joint entropy:
+\[
+\Bent\,\ln\Omega(G) \le \sum_{i} \E_\mu\bigl[\Bent\,\ln W_i(Z) + L_i(Z)\bigr],
+\]
+where $L_i(Z)$ collects the amortized log-loss terms assigned to root $i$.
+
+We establish the four key lemmas underlying this entropy decomposition.
+
+\begin{lemma}[Three-Round Reporting Loss Identity]
+\label{lem:reporting}
+In the $3$-round reporting scheme, each true-$0$ bit in $Y \setminus L$ selects its first-flagging round independently with survival probabilities $(1, 0.35, 0.08, 0)$ (so flagging probabilities $(0.65, 0.27, 0.08)$ across rounds $1,2,3$), while true-$1$ bits never flag. In a round with pre- and post-round survival probabilities $0 < a$ and $0 \le a' < a$, let $\lambda := a'/a \in [0,1)$ and let $p \in (0,1)$ be a visible binary reference probability. Defining $P_{\mathrm{flag}} := (1-p)(1-\lambda) > 0$ and $P_{\mathrm{silent}} := \lambda(1-p) + p > 0$, the expected cross-entropy of the induced report minus the truth-conditioned reporting noise equals $a\,\ell_0 + 1\,\ell_1$ weighted by true-$0$ and true-$1$ indicators, where
+\begin{equation}
+\ell_0 = -\ln(1-p) + \lambda \ln\frac{\lambda(1-p)}{\lambda(1-p)+p}, \qquad
+\ell_1 = -\ln\bigl(\lambda(1-p) + p\bigr),
+\end{equation}
+with the convention $0 \ln 0 = 0$ when $\lambda = 0$.
+\end{lemma}
+
+\begin{proof}
+Conditioned on the bit being unflagged before the round, a true-$0$ bit flags with probability $1 - \lambda$ and stays silent with probability $\lambda$, whereas a true-$1$ bit stays silent with probability $1$. Under reference probability $(1-p, p)$, the predicted flagging and silence probabilities are $P_{\mathrm{flag}}$ and $P_{\mathrm{silent}}$. For a true-$0$ bit (which reaches this round with probability $a$), the expected reporting cross-entropy minus its known-truth noise $-(1-\lambda)\ln(1-\lambda) - \lambda\ln\lambda$ is
+\begin{align*}
+-(1-\lambda)\ln P_{\mathrm{flag}} - \lambda\ln P_{\mathrm{silent}} &+ (1-\lambda)\ln(1-\lambda) + \lambda\ln\lambda \\
+&= -(1-\lambda)\ln(1-p) - \lambda\ln\bigl(\lambda(1-p)+p\bigr) + \lambda\ln\lambda \\
+&= -\ln(1-p) + \lambda\ln\frac{\lambda(1-p)}{\lambda(1-p)+p} = \ell_0,
+\end{align*}
+and for a true-$1$ bit (which always survives to the round with probability $1$) the noise is $0$ and the cross-entropy is $-\ln P_{\mathrm{silent}} = \ell_1$. When $\lambda = 0$, the $\lambda$-terms vanish continuously, yielding $\ell_0 = -\ln(1-p)$.
+\end{proof}
+
+Note also that when $n$ independent observation ranks are tested against a target rank $R$, the event that a specific subset of $j$ ranks precedes $R$ has probability $P(n,j) = \frac{1}{(n+1)\binom{n}{j}}$, and its early mass ($R < 1/2$) admits the exact algebraic form
+\[
+E(n,j) = \int_0^{1/2} s^j (1-s)^{n-j}\,ds = P(n,j)\,2^{-(n+1)} \sum_{i=j+1}^{n+1} \binom{n+1}{i},
+\]
+as follows from the beta-binomial identity $\int_0^{1/2} (n+1)\binom{n}{j} s^j (1-s)^{n-j}\,ds = \Prob[\mathrm{Bin}(n+1, 1/2) \ge j+1]$.
+
+\begin{lemma}[$Y$-Root Union and Tie-Breaking Bound]
+\label{lem:y_union}
+Let a $Y$-root have two distinct $X$-arrival ranks $a \ne d$, and let $b \in \{0,1\}$ denote whether an extra $X$-check (distinct from $\{a,d\}$) is required. Suppose a prefix requires $m$ distinct $Y$-bits, each depending on two $X$-arrival ranks (padded with independent virtual ranks), of which $i$ share $a$ and $j$ share $d$ ($0 \le i,j \le m$). Then the union of all required $X$-ranks has size at most $2 + 2m + b - i - j$, and the probability of the event that all required $X$-ranks precede the $Y$-root (resolving ties in favor of the other $Y$-bits) is at least
+\begin{equation}
+w(m, b) := \min_{0 \le i,j \le m} \frac{\frac{1}{1+i} + \frac{1}{1+j}}{2 + 2m + b - i - j} \ge w(n, b) \quad (\forall\, n \ge m).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each of the $m$ required $Y$-bits contributes at most $2$ new $X$-ranks, minus $1$ for each of the $i$ occurrences of $a$ and $j$ occurrences of $d$; adding $a, d$ and $b$ gives a union $U_{\mathrm{rk}}$ of size $|U_{\mathrm{rk}}| \le 2 + 2m + b - i - j$. All $X$-ranks are continuous independent uniform variables, so all $|U_{\mathrm{rk}}|$ distinct values in $U_{\mathrm{rk}}$ are equally likely to be the maximum. Because the $Y$-root's arrival time is $\max\{a, d\}$, all required $Y$-bits arrive strictly before (or tie and precede) the $Y$-root in two disjoint events:
+\begin{enumerate}[leftmargin=2em]
+    \item $a$ is the maximum element of $U_{\mathrm{rk}}$ (so $d < a$ and the $b$ extra check precedes $a$), AND all $i$ priority-ties at $a$ place the $i$ other $Y$-bits before the root (independent probability $\frac{1}{1+i}$);
+    \item $d$ is the maximum element of $U_{\mathrm{rk}}$, AND all $j$ priority-ties at $d$ precede the root (independent probability $\frac{1}{1+j}$).
+\end{enumerate}
+Since $a \ne d$, these two events are disjoint, giving total probability $\frac{1/(1+i) + 1/(1+j)}{|U_{\mathrm{rk}}|} \ge w(m,b)$. Finally, $w(m,b)$ is non-increasing in $m$ (extending from $m$ to $n \ge m$ shrinks the fraction for every $(i,j) \le m$ since the numerator is fixed and the denominator increases by $2(n-m) \ge 0$).
+\end{proof}
+
+\begin{lemma}[$X$-Root $1/6$ Extra-Hint Split]
+\label{lem:x_extra_hint}
+Suppose an $X$-root of rank $R$ has a non-reciprocal slot with first-read rank $a$ and adaptive second-read rank $d$ (which may depend on the bit at $a$), and a reciprocal hint of rank $v$. Define the event $E_{\mathrm{extra}} := \{v < R < a\}$ if $v \ne a$, and $E_{\mathrm{extra}} := \{a < R < d\}$ if $v = a$. Then $E_{\mathrm{extra}}$ is disjoint from the event $E_1$ (that the first non-reciprocal slot arrives before $R$), ensures the first reciprocal hint is visible while the non-reciprocal slot is not, and satisfies $\Prob(E_{\mathrm{extra}}) = 1/6$.
+\end{lemma}
+
+\begin{proof}
+In the case $v \ne a$, $R, v, a$ are three distinct independent uniform ranks, so $\Prob(v < R < a) = 1/6$, and $R < a$ excludes $E_1 = \{\max\{a,d\} < R\}$. In the case $v = a$, $R$ and $a$ are independent of $d$ (which is determined once $z_a$ is fixed; if $d = a$ or $d$ is a virtual rank, $d$ is distinct or $a < R < d$ still holds), giving $\Prob(a < R < d) = 1/6$ conditioned on $z_a$, again disjoint from $E_1 = \{a < R \text{ and } d < R\}$.
+\end{proof}
+
+\begin{lemma}[Backward Thinning Regularity]
+\label{lem:thinning}
+Let $E_0 \supseteq E_1 \supseteq \dots \supseteq E_s$ be nested measurable events with $E_0$ certain ($a_0 = 1$) and $a_j := \Prob(E_j) \ge w_j$, where $1 = w_0 \ge w_1 \ge \dots \ge w_s \ge w_{s+1} = 0$ are deterministic lower bounds. Testing layers in backward order $j = s, s-1, \dots, 0$, if no layer $> j$ has been chosen and $E_j$ holds, choose layer $j$ with independent probability $q_j := \frac{w_j - w_{j+1}}{a_j - w_{j+1}}$ if $a_j > w_{j+1}$, and $0$ if $a_j = w_{j+1}$. Then $\Prob(\text{chosen} = j) = w_j - w_{j+1}$ for every $j \in \{0,\dots,s\}$.
+\end{lemma}
+
+\begin{proof}
+Note that $q_j \in [0,1]$ because $a_j \ge w_j \ge w_{j+1}$. We prove by backward induction on $j = s, s-1, \dots, 0$ that $\{\text{chosen} \ge j\} \subseteq E_j$ and $\Prob(\text{chosen} \ge j) = w_j$. For $j = s+1$, the event is empty and $w_{s+1} = 0$. Given the claim for $j+1$, we have $\{\text{chosen} \ge j+1\} \subseteq E_{j+1} \subseteq E_j$, so $\Prob(E_j \setminus \{\text{chosen} \ge j+1\}) = a_j - w_{j+1}$. If $a_j > w_{j+1}$, then $\Prob(\text{chosen} = j) = (a_j - w_{j+1}) \cdot \frac{w_j - w_{j+1}}{a_j - w_{j+1}} = w_j - w_{j+1}$. If $a_j = w_{j+1}$, then $w_{j+1} \le w_j \le a_j = w_{j+1}$ forces $w_j = w_{j+1}$, and $\Prob(\text{chosen} = j) = 0 = w_j - w_{j+1}$. Thus $\Prob(\text{chosen} \ge j) = w_{j+1} + (w_j - w_{j+1}) = w_j$, and $\{\text{chosen} \ge j\} \subseteq E_j$ holds by construction.
+\end{proof}
+
+By \cref{lem:thinning}, the true data-dependent visibility probabilities $a_j$ collapse to fixed, data-independent layer weights $w_j - w_{j+1}$ at every assignment $z$, enabling evaluation on a single local key table per vertex.
+
+\subsection{Edge Charges, Bilinear Interpolation, and Infinite-Tail Elimination}
+\label{subsec:bounds_tails}
+
+Fix a root vertex $x$, and let $(y, b, e)$ denote the neighbor truths and counterfactual predictions (with $x$ set to $0$ or $1$) across its local neighborhood. Flipping $x \in \{0,1\}$ leaves $(y, b, e)$ unchanged. Let $t = \sum_h \Delta_h \in \mathbb{Z}$ be the total error change across all unilateral users $h$ of $x$ when $x$ flips from $0$ to $1$. Then the single-site conditional mass ratio of $x=1$ vs.\ $x=0$ given all external bits is
+\[
+\rho = q_* r_*^{T + t}, \qquad T := 1 - 2 f_x(y) + |e \oplus y| - |b \oplus y|.
+\]
+
+To bound the sum over all roots without fixing an a priori degree cap on unilateral users, we combine four types of zero-sum or non-negative global terms (\texttt{bounds.md} \S1--\S3):
+\begin{enumerate}[leftmargin=2em]
+    \item \textbf{Unilateral edge-charge bounds:} For each $(x, f_x)$, allocate non-negative slopes $a_x, b_x \ge 0$. At every unilateral user $h$ whose prediction changes when $x$ flips, add $a_x$ if $h$'s prediction is currently right and $b_x - a_x$ if wrong, subtracting the same from $x$. Letting $P_{\mathrm{ok}}, D_{\mathrm{err}}$ be the counts of active users right/wrong at $x=0$ (so $P_{\mathrm{ok}} - D_{\mathrm{err}} = t$, swapped at $x=1$), the total root deductions satisfy
+    \[
+    I_0 = a_0 t + b_0 D_{\mathrm{err}} \ge a_0 t + b_0 (-t)_+, \qquad
+    I_1 = -a_1 t + b_1 P_{\mathrm{ok}} \ge -a_1 t + b_1 (t)_+,
+    \]
+    and the global sum over all unilateral edges is identically $0$.
+    \item \textbf{Antisymmetric reciprocal and delayed-host transfers:} Pairwise role/label transfers along reciprocal edges are antisymmetric and sum to $0$; delayed-bit vs.\ receiving-gate transfers (plus $\pm 0.112(\bent - \aent)$) also telescope to $0$.
+    \item \textbf{Non-negative rewrite rows and conditional receiver equalities:} Every rewrite row $\lambda_r (K_r - 1)$ with $\lambda_r \ge 0$ has $\E_\mu \le 0$ by \cref{lem:rewrite_exp}; at a receiving gate with delayed slot $j$, varying $y_j$ gives conditional ratio $h = q_* r_*^{1 - 2g_j + [x \ne f(y^{j=1})] - [x \ne f(y^{j=0})]}$ and $\E_\mu[J(h/(1+h) - y_j)] = 0$.
+    \item \textbf{2-Site conditional kernel and bilinear grid interpolation:} Along any reciprocal edge $(x,y)$ with $2$-bit truth tables $A, B$ (augmented by role class), fixing all external bits yields conditional joint mass proportional to
+    \[
+    K_{xy} r_*^{a x + b y}, \qquad K_{xy} := q_*^{x+y} r_*^{\Ind[x \ne A_y] + \Ind[y \ne B_x]},
+    \]
+    where $a = t + d_e$, $d_e := \sum_{j \in U_0 \setminus \{\text{slot}\}} (\Ind[y_j \ne e_j] - \Ind[y_j \ne b_j])$, so $|d_e| \le 2$ (since $|U_0| \le 3$). Define $p_i := \frac{r_*^i}{1+r_*^i}$ and $D_{ABs}(p) := (1-p)K_{0s} + p K_{1s} > 0$, and add charge $C_{xy} := \frac{U_{ABy}(p_a)}{D_{ABy}(p_a)}$ at endpoint $x$ (using piecewise-linear $U_{ABs}$ over $11$ ordered role/table pairs).
+\end{enumerate}
+
+\begin{lemma}[Two-Site Bilinear Grid Nonnegativity]
+\label{lem:bilinear_grid}
+Conditioned on external bits, the expected sum of the two endpoint charges $C_{xy} + C_{yx}$ along a reciprocal edge has positive denominator and numerator
+\[
+\Phi(p_a, p_b) := (1 - p_b)U_{AB0}(p_a) + p_b U_{AB1}(p_a) + (1 - p_a)U_{BA0}(p_b) + p_a U_{BA1}(p_b).
+\]
+If each $U_{ABs}$ is piecewise-linear on the $7$ ordered grid nodes $1 = g_0 > g_1 > \dots > g_5 > g_6 = 0$ (where $g_1,\dots,g_5 = R_H^j/(1+R_H^j)$ for $j=-2,\dots,2$) and $\Phi(g_u, g_v) \ge 0$ for all $7 \times 7$ grid nodes $(g_u, g_v)$, then $\Phi(p, w) \ge 0$ for all $(p, w) \in [0,1]^2$.
+\end{lemma}
+
+\begin{proof}
+Because $D_{ABy}(p_a) = (1 - p_a) K_{0y} + p_a K_{1y}$ and $(1-p_a) : p_a = 1 : r_*^a$, we have
+\[
+\frac{r_*^{ax+by} K_{xy}}{Z_{\mathrm{edge}}} \cdot \frac{U_{ABy}(p_a)}{D_{ABy}(p_a)}
+= \frac{p_a^x (1-p_a)^{1-x} p_b^y (1-p_b)^{1-y} K_{xy}}{\tilde{Z}_{\mathrm{edge}}} \cdot \frac{U_{ABy}(p_a)}{D_{ABy}(p_a)}.
+\]
+Summing $x \in \{0,1\}$ cancels $D_{ABy}(p_a)$ identically, leaving $\sum_y p_b^y (1-p_b)^{1-y} U_{ABy}(p_a) / \tilde{Z}_{\mathrm{edge}}$. Adding the symmetric $y$-endpoint charge yields $\Phi(p_a, p_b)/\tilde{Z}_{\mathrm{edge}}$ with $\tilde{Z}_{\mathrm{edge}} > 0$. On each grid cell $[g_{u+1}, g_u] \times [g_{v+1}, g_v]$, $\Phi(p,w)$ is affine in $p$ for fixed $w$ and affine in $w$ for fixed $p$, hence equal to the bilinear convex combination of its four corners, which are all $\ge 0$.
+\end{proof}
+
+Let $V_0$ and $V_1$ denote the root's local upper bounds at $x=0$ and $x=1$ (excluding $I_x$ and $C_{xy}$, after subtracting non-negative rewrite rows), let $\tau := q_* r_*^T$, and let $C(t)$ be the sum of $C_{xy}$ across reciprocal slots of $x$. Then the conditional expected local objective at $x$ (which we must bound by $U := \Bent \varepsilon_{\mathrm{cert}} < 0$) is at most $\frac{F(t)}{1 + \tau r_*^t}$, where
+\begin{equation}
+F(t) := V_0 - a_0 t - b_0 (-t)_+ + \tau r_*^t \bigl[V_1 + a_1 t - b_1 (t)_+\bigr] + (1 + \tau r_*^t) C(t).
+\end{equation}
+
+\begin{theorem}[Infinite-Tail Affine Elimination]
+\label{thm:tail_elim}
+Let $M = 4$, and let $C_+, C_-$ be the values of $C(t)$ obtained by evaluating every piecewise-linear $U_{ABy}$ at $0$ and $1$, respectively. Suppose $U \in \mathbb{R}$ satisfies:
+\begin{enumerate}[leftmargin=2em,label=(\arabic*)]
+    \item $F(t) / (1 + \tau r_*^t) \le U$ for all $t \in \{-M, \dots, M\}$;
+    \item $V_0 + C_+ - M a_0 + \tau a_1 \frac{r_*^{M+1}}{1 - r_*} \le U$;
+    \item $V_1 + C_- - M a_1 + \tau^{-1} a_0 \frac{r_*^{M+1}}{1 - r_*} \le U$.
+\end{enumerate}
+Then $F(t) / (1 + \tau r_*^t) \le U$ holds for all $t \in \mathbb{Z}$.
+\end{theorem}
+
+\begin{proof}
+Replacing $(V_0, V_1)$ by $(V_0 - U, V_1 - U)$ shifts $F(t)/(1+\tau r_*^t)$ by $-U$, so without loss of generality $U = 0$.
+
+For $t \ge M = 4$, since $|d_e| \le 2$, we have $a = t + d_e \ge 2$, and because $0 < r_* \le R_H < 1/2$,
+\[
+0 \le p_a = \frac{r_*^a}{1 + r_*^a} \le \frac{r_*^2}{1 + r_*^2} \le \frac{R_H^2}{1 + R_H^2} = g_5.
+\]
+Hence $p_a$ lies in the final linear segment $[0, g_5]$ of every $U_{ABy}$, so $U_{ABy}(p_a) = u_0 + u_1 p_a$ for constants $u_0, u_1$. Moreover, by comparing the exponents of $r_*$ in $\tau$ and $K_{1y}/K_{0y}$, we have $\tau r_*^t = \frac{K_{1y}}{K_{0y}} r_*^a$, so
+\[
+(1 + \tau r_*^t) C_{xy}(t) = \frac{1 + r_*^a}{K_{0y}} U_{ABy}(p_a) = \frac{(1+r_*^a)u_0 + u_1 r_*^a}{K_{0y}},
+\]
+which is affine in $r_*^a = r_*^{d_e} r_*^t$, and thus $(1+\tau r_*^t)C(t) = A_0 + A_1 r_*^t$ for constants $A_0, A_1$ for all $t \ge M$. Taking $t \to \infty$ gives $p_a \to 0$ and $(1+\tau r_*^t)C(t) \to C_+$, so $A_0 = C_+$.
+
+Now let $j \ge 1$ and evaluate $F(M+j) - r_*^j F(M)$. The $A_1 r_*^{M+j}$ and $\tau r_*^{M+j} V_1$ terms cancel identically, and using $a_0 \ge 0$, $b_1 \ge 0$, we obtain
+\begin{align*}
+F(M+j) - r_*^j F(M)
+&= (1 - r_*^j)(V_0 + C_+ - M a_0) - j a_0 + \tau r_*^M j r_*^j (a_1 - b_1) \\
+&\le (1 - r_*^j)(V_0 + C_+ - M a_0) + \tau r_*^M j r_*^j a_1.
+\end{align*}
+Since $0 < r_* < 1/2$, we have $j r_*^j \le r_*$ for all $j \ge 1$ (as $(j+1)r_*/j \le \frac{3}{2}r_* < \frac{3}{4} < 1$) and $1 - r_*^j \ge 1 - r_* > 0$. By hypothesis (2) ($V_0 + C_+ - M a_0 \le -\tau a_1 \frac{r_*^{M+1}}{1-r_*} \le 0$), it follows that
+\[
+F(M+j) - r_*^j F(M) \le (1 - r_*)(V_0 + C_+ - M a_0) + \tau r_*^{M+1} a_1 \le 0.
+\]
+Since $F(M) \le 0$ by (1), we conclude $F(M+j) \le r_*^j F(M) \le 0$ for all $j \ge 1$.
+
+For $t \le -M$, dividing by $\tau r_*^t$ exchanges $0 \leftrightarrow 1$, $V_0 \leftrightarrow V_1$, $C_+ \leftrightarrow C_-$, $a_0 \leftrightarrow a_1$, $\tau \leftrightarrow \tau^{-1}$, and $r_*^t \leftrightarrow r_*^{-t}$; since $a = t + d_e \le -2$ gives $p_a \ge \frac{R_H^{-2}}{1+R_H^{-2}} = g_1$ on the initial linear segment $[g_1, 1]$, the symmetric argument yields $F(t) \le 0$ for all $t \le -M$.
+\end{proof}
+
+\subsection{Certificate Verification, Equality Classification, and KL Identity}
+\label{subsec:cert_and_equality}
+
+Each vertex of an extremal graph $G^*$ is classified by a graph-only local key encoding its gate type, reciprocal roles, user flags, delayed/blocking status, marginal group, and colocalization layout. Applying \cref{lem:bilinear_grid} and \cref{thm:tail_elim} across all $17{,}782$ local keys ($4{,}082{,}376$ local truth columns, $68{,}054{,}953$ reference probabilities, and $2{,}076{,}284$ nonzero rewrite multipliers), two independent exact-arithmetic verifiers (\texttt{verify.py} using rational series expansion and \texttt{secondary.py} using $48$-digit decimal grids and distinct scaling) independently confirm (\texttt{repro/s79/run.txt}):
+\begin{itemize}[leftmargin=2em]
+    \item Tightest key: \texttt{2.8.3.3.0.0/1/0:1\#0@8\textasciitilde TT} ($128$ columns, $116$ nonzero multipliers);
+    \item Primary arithmetic maximum: $-\frac{46444667825612247328928941259}{70937620544507904000000000000000000} \approx -6.547254823 \times 10^{-7}$;
+    \item Secondary arithmetic maximum: $\approx -6.547769101 \times 10^{-7}$; both strictly $< -6.54725 \times 10^{-7} < 0$.
+\end{itemize}
+Summarizing by root gate family (upper bounds in units of $10^{-12}$): $\blockP$ ($16$ keys, $-44{,}709{,}781$), $\gateB$ ($659$ keys, $-6{,}268{,}812$), $\gateX$ ($15$ keys, $-1{,}392{,}118{,}255$), $\blockA$ ($235$ keys, $-654{,}725$), $\gateT$ ($15{,}626$ keys, $-772{,}236$), and $\gateU$ ($1{,}231$ keys, $-11{,}485{,}186$).
+
+\begin{proof}[Proof of \cref{thm:global_omega}]
+If $\Omega(G) > 1$ for some graph $G$, \cref{lem:extremal_scc} yields an extremal strongly connected graph $G^*$ of size $N \ge 1$. Combining the three-order entropy bound (\cref{subsec:entropy_decomp}), the global charges $G_A, G_B$ (\cref{thm:GA_GB_nonneg}), the zero-sum transfers and bilinear edge bounds (\cref{lem:bilinear_grid}), and the finite-and-tail local check (\cref{thm:tail_elim}) gives $\Bent \ln\Omega(G^*) \le \Bent N \varepsilon_{\mathrm{cert}} < 0$, contradicting $\Omega(G^*) > 1$. Hence $\Omega(G) \le 1$ for all graphs $G$.
+
+For the equality classification, first note that any strongly connected graph $G$ with $\Omega(G) = 1$ that is not $\blockP$ or $\blockA$ automatically satisfies $\Omega(G') \le 1 = \Omega(G)$ for all legal $G'$ (by the global bound just proved), so the identical contradiction applies; hence every strongly connected graph with $\Omega(G) = 1$ is $\blockP$, $\blockA$, or empty.
+
+We now prove $\Omega(G) = 1 \implies \text{$G$ is a $\blockP/\blockA$ decomposition}$ for general (possibly reducible) graphs by strong induction on $N = N_X + N_Y$. The base $N=0$ is the empty product ($\Omega = 1$). For $N \ge 1$, if $G$ is strongly connected, it is $\blockP$ or $\blockA$. Otherwise, pick a component $W \subsetneq V(G)$ with no incoming essential dependency edges ($\forall i \notin W,\; \forall j \in W,\; \neg(i \essdep j)$). As in \cref{lem:extremal_scc},
+\[
+1 = \Omega(G) = \sum_{u} \left(\prod_{i \notin W} W_i(u)\right) \Omega\bigl(G|_W(u)\bigr).
+\]
+Since every $W_i(u) > 0$, $\Omega(G|_W(u)) \le 1$ for all $u$, and $\sum_u \prod_{i \notin W} W_i(u) = \Omega(G \setminus W) \le 1$, equality forces $\Omega(G \setminus W) = 1$ and $\Omega(G|_W(u)) = 1$ for every external assignment $u$. By the induction hypothesis, $G \setminus W$ and every restricted graph $G|_W(u)$ (which need not be strongly connected) are $\blockP/\blockA$ decompositions.
+
+Observe that in any $\blockP/\blockA$ decomposition, the $X \to Y$ prediction functions uniquely determine the $Y \to X$ prediction functions: every copy output $y_j = x_i$ forces $x_i$ to copy $y_j$ in a $\blockP$-pair, and every two-input AND output $y_j = x_{i_0} \wedge x_{i_1}$ shares its support $\{x_{i_0}, x_{i_1}\}$ with a unique twin output $y_{j'}$, forcing both $x_{i_0}$ and $x_{i_1}$ to predict $y_j \wedge y_{j'}$ in an $\blockA$-quad.
+
+Now fix the $X$-coordinates $u_X$ of $u$ and vary $u_Y$. The $X \to Y$ functions inside $W$ depend only on bits in $X \cap W$ and $u_X$, hence do not change as $u_Y$ varies. By the uniqueness property above, the $Y \to X$ functions inside $W$ do not depend on $u_Y$ either! Symmetrically, fixing $u_Y$ and varying $u_X$ leaves the $Y \to X$ functions on $W$ unchanged, hence also the $X \to Y$ functions on $W$. Therefore no vertex in $W$ has any essential dependency on $V(G) \setminus W$, so the $\blockP/\blockA$ decompositions of $W$ and $G \setminus W$ are independent and merge into a $\blockP/\blockA$ decomposition of $G$. Conversely, if $G$ is a disjoint union of $\blockP$ and $\blockA$ blocks, $\Omega(G) = 1$ by multiplicativity and $P_* = c_*^2$, $A_* = c_*^4$.
+\end{proof}
+
+Finally, returning from finite graphs to one-shot coding schemes gives the exact KL/partition decomposition (\texttt{supplements/79.md} \S1.2) and proves \cref{thm:main_gamma2}.
+
+\begin{theorem}[One-Shot Converse and KL/Partition Identity]
+\label{thm:kl_identity}
+For every coding scheme of blocklength $n \ge 1$ with archive $M$, randomness $U$, residual distribution $\pi_{M,U}$, and crossing Gibbs law $\mu_{M,U}$ on the induced $2n$-bit graph of $(M,U)$ with normalized partition $\Omega_{M,U} \le 1$,
+\begin{equation}
+\label{eq:kl_partition_identity}
+n\ln 2 - H(M\mid U) + \E\bigl[-\ln \Omega_{M,U}\bigr] + \E\,\DKL\bigl(\pi_{M,U} \,\big\|\, \mu_{M,U}\bigr)
+= 2n\bigl[a_*(D_0 - d - \gamma_*) + b_*(D_2 - \gamma_*)\bigr].
+\end{equation}
+Writing $\epsilon := \max\{D_0 - d, D_2\} - \gamma_*$, we have $\epsilon \ge 0$ for every $n \ge 1$, and
+\[
+-\frac{b_*}{a_*}\,\epsilon \le D_0 - d - \gamma_* \le \epsilon, \qquad
+-\frac{a_*}{b_*}\,\epsilon \le D_2 - \gamma_* \le \epsilon.
+\]
+\end{theorem}
+
+\begin{proof}
+Since $M = \mathrm{enc}(U, X, Y)$ is deterministic given $U$, $H(z \mid M,U) = H(X,Y \mid M,U) = 2n\ln 2 - H(M \mid U)$. Expanding $\E[\DKL(\pi_{M,U} \,\|\, \mu_{M,U})]$ as in \cref{lem:gibbs_lower} at $(q_*, r_*, c_*)$ gives
+\[
+\E\,\DKL(\pi_{M,U} \,\|\, \mu_{M,U}) = -2n\ln 2 + H(M\mid U) + 2n\ln c_* + \E[\ln \Omega_{M,U}] + 2n(a_* D_0 + b_* D_2).
+\]
+Subtracting the crossing equation $n\ln 2 - 2n\ln c_* = 2n(a_* d + (a_* + b_*)\gamma_*)$ from \eqref{eq:crossing_dual} yields \eqref{eq:kl_partition_identity} directly. Because $|\mathcal{M}| \le 2^n$, $\Omega_{M,U} \le 1$ (\cref{thm:global_omega}), and $\DKL \ge 0$, every term on the left-hand side of \eqref{eq:kl_partition_identity} is non-negative, giving $a_*(D_0 - d - \gamma_*) + b_*(D_2 - \gamma_*) \ge 0$, whence $\epsilon \ge 0$. Combining $a_*(D_0 - d - \gamma_*) + b_*(D_2 - \gamma_*) \ge 0$ with $D_0 - d - \gamma_* \le \epsilon$ and $D_2 - \gamma_* \le \epsilon$ yields the two-sided error bounds, forcing $(D_0, D_2) \to (d + \gamma_*, \gamma_*)$ whenever $\epsilon \to 0$.
+\end{proof}
+
+\section{Archive Provenance and Lean 4 Formalization Interface}
+\label{sec:provenance}
+
+All constants, rational intervals, structural certificates, and key-table checks in this paper correspond verbatim to the read-only research archive at commit \texttt{7e0530139c809a635365}\allowbreak\texttt{b05af8cb982a094f0959} on branch \texttt{research/r304-adaptive-double-read}. Key file digests from \texttt{SHA256SUMS} and \texttt{repro/s79/run.txt} are recorded in \cref{tab:provenance}.
+
+\begin{table}[ht]
+\centering
+\caption{Cryptographic provenance (SHA-256 digests) of primary archive manuscripts and S79 certificates (\texttt{proof-00..05} contain $2{,}223$ keys each; \texttt{proof-06..07} contain $2{,}222$ keys each).}
+\label{tab:provenance}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Artifact Path & Size (bytes) & SHA-256 Digest \\
+\midrule
+\texttt{MANUSCRIPT.md} & $32{,}651$ & \texttt{b2a8aee83d2a439a7b5983a68a0430abfbc7505a67d969375b4588746215c1b3} \\
+\texttt{supplements/79.md} & --- & \texttt{c31c33ca65b60de8b303191bf84e0fb463c8248ffcb47ae27eb755188ea2c1a1} \\
+\texttt{supplements/proof79/structure.md} & --- & \texttt{27e0ce0c95d65a2fd6a08a331007d3653a96f94e58ec9401892415d324fd0757} \\
+\texttt{supplements/proof79/entropy.md} & --- & \texttt{63393dbba437f4685a348cadf059f1a9b7eb376d166ead68063bb45f0e34e89c} \\
+\texttt{supplements/proof79/bounds.md} & --- & \texttt{e13cc6763a108b992c4f8fe68e529b1b42bdf3543ff52bbf7dc3665c34c72008} \\
+\texttt{repro/audit/FIXED\_K.md} & --- & \texttt{1e5f36711c9e775d888f69041ebcb59fba509920153af10723a163e783958bfa} \\
+\texttt{repro/inequality/one\_way.md} & --- & \texttt{4bab97f3cc230b7f029029e6c27c1a610390a2c59354f2c5ceedb174faf01be4} \\
+\texttt{repro/s79/bounds.txt.xz} (comp.) & --- & \texttt{c49a3d94046000f73b45376254414c26f726266f2de7830fbdfdb32e4ee1a7b1} \\
+\texttt{bounds.txt} (decomp.) & $4{,}022{,}675$ & \texttt{0cf8587609bb052ae2256595bafcc0d94982458153f96cbd99c13f40afe1dbb5} \\
+Canonical merged JSON & $67{,}184{,}816$ & \texttt{643bc4b97b6d55a8a4dd454d3618be9cb0a41e3c66cad9b25aa104278e75fa8f} \\
+\texttt{repro/s79/proof-00.json.xz} & $2{,}713{,}248$ & \texttt{3b3d4f18e681a22607131c26ca54b08add0f6c2d4e1364baa95a09bb9fc43cfe} \\
+\texttt{repro/s79/proof-01.json.xz} & $2{,}779{,}124$ & \texttt{f3789f421f691a24a09c73a86250b3c3819a55fbfd241fd08f2a2f29ad22a008} \\
+\texttt{repro/s79/proof-02.json.xz} & $2{,}891{,}704$ & \texttt{f1fb94504785513bd01699016858b83ae5e2d0911091952f264a45164b7601a7} \\
+\texttt{repro/s79/proof-03.json.xz} & $2{,}834{,}728$ & \texttt{a21c5196463ba7db0a342f6e432fa09f5ee3763a9136e34418a9bf8a4e5c7236} \\
+\texttt{repro/s79/proof-04.json.xz} & $2{,}809{,}584$ & \texttt{c42960ac3a60e1786077827da5365852933337cd4a8bbd62df4389dcd01dba27} \\
+\texttt{repro/s79/proof-05.json.xz} & $2{,}863{,}216$ & \texttt{0168655705dfba6304940f1ed76f2067913aee05c298fb0c6df3edd7fd9c773a} \\
+\texttt{repro/s79/proof-06.json.xz} & $2{,}988{,}236$ & \texttt{7b0deea6755369761be521f8b15108a4a8b780ab5a47439f47c06dc95a122fd7} \\
+\texttt{repro/s79/proof-07.json.xz} & $2{,}714{,}052$ & \texttt{59e26fa70a1400322a2bcf44b9b00a033d8881c3d1ac0dfb45caaeb6fda170fd} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The deductive spine of \cref{thm:global_omega} and \cref{thm:kl_identity} is formalized in Lean~4 (toolchain \texttt{leanprover/lean4:v4.36.0}, package \texttt{r304\_s79}, library \texttt{R304S79}). To ensure strict anti-vacuity and kernel hygiene (zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom global axioms; only standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), external finite certificates and parameter enclosures are passed explicitly via structured hypothesis records (\texttt{CrossingEnclosure}, \texttt{StructuralCert}, \texttt{CertificateBridge}) rather than bundled with any global conclusion. \cref{tab:lean_registry} maps the exported symbols of \texttt{R304S79} to the theorems proved in \cref{sec:global_omega}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact exported Lean 4 module and symbol registry for \texttt{R304S79}.}
+\label{tab:lean_registry}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Module & Exported Definitions, Structures, and Theorems \\
+\midrule
+\texttt{R304S79.Structure} &
+\emph{Types/Predicates:} \texttt{TwoBankGraph}, \texttt{ReadTree}, \texttt{evalTree}, \texttt{essDep}, \texttt{IsSCC}, \texttt{IsPADecomp}, \texttt{ValidRewrite}, \texttt{ExtremalRewriteBound}, \texttt{CrossingEnclosure}, \texttt{StructuralCert}, \texttt{Z\_part}, \texttt{W\_weight}, \texttt{Omega\_part}, \texttt{gibbsLaw}.\newline
+\emph{Theorems:} \texttt{no\_incoming\_scc\_factorization}, \texttt{extremal\_is\_scc}, \texttt{pa\_forward\_determines\_backward}, \texttt{reducible\_eq\_one\_decomposition}, \texttt{rewrite\_expectation\_le\_zero}, \texttt{extremal\_no\_unary\_const}, \texttt{sum\_GA\_nonneg}, \texttt{sum\_GB\_nonneg}. \\
+\midrule
+\texttt{R304S79.Entropy} &
+\emph{Definitions:} \texttt{rankP}, \texttt{rankE}, \texttt{binomP}, \texttt{binomE}, \texttt{yUnionWeight}.\newline
+\emph{Theorems:} \texttt{gibbs\_variational\_identity}, \texttt{adaptive\_order\_entropy\_le\_logloss}, \texttt{reporting\_channel\_loss\_identity}, \texttt{y\_root\_union\_bound}, \texttt{x\_root\_extra\_hint\_prob}, \texttt{thinning\_layer\_regularity}. \\
+\midrule
+\texttt{R304S79.Bounds} &
+\emph{Theorems:} \texttt{unilateral\_edge\_charge\_bound}, \texttt{reciprocal\_pair\_sum\_zero}, \texttt{delayed\_host\_sum\_zero}, \texttt{two\_site\_cond\_expectation}, \texttt{bilinear\_grid\_nonneg}, \texttt{tail\_pos\_step}, \texttt{tail\_neg\_step}. \\
+\midrule
+\texttt{R304S79.MainTheorem} &
+\emph{Types:} \texttt{CertificateBridge}, \texttt{CodingScheme}.\newline
+\emph{Theorems:} \texttt{extremal\_scc\_impossible}, \texttt{omega\_le\_one}, \texttt{scc\_eq\_one\_is\_PA}, \texttt{omega\_eq\_one\_iff\_PA}, \texttt{one\_shot\_converse\_and\_kl\_decomposition}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{EquitzCover1991}
+W.~H.~R. Equitz and T.~M. Cover, ``Successive refinement of information,'' \emph{IEEE Trans. Inf. Theory}, vol.~37, no.~2, pp.~269--275, Mar. 1991.
+
+\bibitem{KimuraUyematsu2008}
+A.~Kimura and T.~Uyematsu, ``Multiterminal source coding with complementary delivery,'' in \emph{Proc. IEEE Int. Symp. Inf. Theory (ISIT)}, 2008.
+
+\bibitem{Kuzuoka2008}
+S.~Kuzuoka, T.~Ogawa, and T.~Uyematsu, ``Coding for complementary delivery of correlated sources,'' \emph{IEICE Trans. Fundamentals}, 2008.
+
+\bibitem{R304Archive}
+EM-FloatFormer R304 Research Archive, \texttt{research/lv5-r304-adaptive-double-read} (commit \texttt{7e0530139c809a635365b05af8cb982a094f0959}), including \texttt{MANUSCRIPT.md}, \texttt{supplements/78.md}, \texttt{supplements/79.md}, \texttt{supplements/proof79/structure.md}, \texttt{entropy.md}, \texttt{bounds.md}, \texttt{repro/audit/FIXED\_K.md}, and \texttt{repro/inequality/one\_way.md}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,941 @@
+% Map IEEEtran's default ptm family to locally installed URW Times (utm)
+% so pdflatex compiles offline without missing-psnfss delays or font warnings.
+\DeclareFontFamily{OT1}{ptm}{}
+\DeclareFontShape{OT1}{ptm}{m}{n}{<-> utmr7t}{}
+\DeclareFontShape{OT1}{ptm}{m}{sc}{<-> utmrc7t}{}
+\DeclareFontShape{OT1}{ptm}{m}{sl}{<-> utmro7t}{}
+\DeclareFontShape{OT1}{ptm}{m}{it}{<-> utmri7t}{}
+\DeclareFontShape{OT1}{ptm}{b}{n}{<-> utmb7t}{}
+\DeclareFontShape{OT1}{ptm}{b}{sc}{<-> utmbc7t}{}
+\DeclareFontShape{OT1}{ptm}{b}{sl}{<-> utmbo7t}{}
+\DeclareFontShape{OT1}{ptm}{b}{it}{<-> utmbi7t}{}
+\DeclareFontShape{OT1}{ptm}{bx}{n}{<-> ssub * ptm/b/n}{}
+\DeclareFontShape{OT1}{ptm}{bx}{sc}{<-> ssub * ptm/b/sc}{}
+\DeclareFontShape{OT1}{ptm}{bx}{sl}{<-> ssub * ptm/b/sl}{}
+\DeclareFontShape{OT1}{ptm}{bx}{it}{<-> ssub * ptm/b/it}{}
+\DeclareFontFamily{T1}{ptm}{}
+\DeclareFontShape{T1}{ptm}{m}{n}{<-> utmr8t}{}
+\DeclareFontShape{T1}{ptm}{m}{sc}{<-> utmrc8t}{}
+\DeclareFontShape{T1}{ptm}{m}{sl}{<-> utmro8t}{}
+\DeclareFontShape{T1}{ptm}{m}{it}{<-> utmri8t}{}
+\DeclareFontShape{T1}{ptm}{b}{n}{<-> utmb8t}{}
+\DeclareFontShape{T1}{ptm}{b}{sc}{<-> utmbc8t}{}
+\DeclareFontShape{T1}{ptm}{b}{sl}{<-> utmbo8t}{}
+\DeclareFontShape{T1}{ptm}{b}{it}{<-> utmbi8t}{}
+\DeclareFontShape{T1}{ptm}{bx}{n}{<-> ssub * ptm/b/n}{}
+\DeclareFontShape{T1}{ptm}{bx}{sc}{<-> ssub * ptm/b/sc}{}
+\DeclareFontShape{T1}{ptm}{bx}{sl}{<-> ssub * ptm/b/sl}{}
+\DeclareFontShape{T1}{ptm}{bx}{it}{<-> ssub * ptm/b/it}{}
+
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\renewcommand{\rmdefault}{utm}
+\renewcommand{\sfdefault}{uhv}
+\renewcommand{\ttdefault}{ucr}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+% Standard IEEEtran theorem environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}{Remark}
+
+% Canonical non-colliding macros (SPEC §3.2)
+\newcommand{\Pblock}{\mathsf{P}}
+\newcommand{\Ablock}{\mathsf{A}}
+\newcommand{\Tgate}{\mathsf{T}}
+\newcommand{\Ugate}{\mathsf{U}}
+\newcommand{\Bgate}{\mathsf{B}}
+\newcommand{\Xgate}{\mathsf{X}}
+\newcommand{\Ogate}{\mathsf{O}}
+\newcommand{\Mgate}{\mathsf{M}}
+
+\newcommand{\as}{a_*}
+\newcommand{\bs}{b_*}
+\newcommand{\Ss}{S_*}
+\newcommand{\cs}{c_*}
+\newcommand{\qs}{q_*}
+\newcommand{\rs}{r_*}
+\newcommand{\gammas}{\gamma_*}
+\newcommand{\ellc}{\ell_*}
+\newcommand{\aent}{\alpha_{\mathrm{ent}}}
+\newcommand{\bent}{\beta_{\mathrm{ent}}}
+\newcommand{\Bent}{B_{\mathrm{ent}}}
+\newcommand{\Dsw}{\Delta_{\mathrm{sw}}}
+\newcommand{\Asw}{A_{\mathrm{sw}}}
+\newcommand{\Eop}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\Int}{\mathbb{Z}}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Rscheme}{\mathcal{R}}
+\newcommand{\Dpre}{D_{\mathrm{pre}}}
+\newcommand{\gammaE}{\gamma_{\mathrm{E}}}
+\newcommand{\Brem}{\widetilde{B}_n}
+
+\begin{document}
+
+\title{Quantitative Stability, Second-Order Asymptotics, and Reuse Phase Transitions for Two-Bank Adaptive Double-Read Archival Coding}
+
+\author{R304 Formalization Collaboration%
+\thanks{Manuscript prepared in \emph{IEEE Transactions on Information Theory} format as the analytical companion to the computer-assisted proof and Lean~4 formalization of the two-read partition inequality (Supplement~79). All numerical enclosures and structural tolerances derive from the verified interval-arithmetic certificates in Supplements~78--92.}}
+
+\maketitle
+
+\begin{abstract}
+Consider a two-bank archival storage model in which an encoder seals two independent uniform $n$-bit banks $X, Y \in \{0,1\}^n$ into an $n$-bit index $M$ using shared randomness $U$, before nature reveals the destroyed bank, a uniform target coordinate $i \in \{1,\dots,n\}$, and a per-query probe budget of $0$ or at most $2$ stateless adaptive reads from the surviving bank. While the first-order asymptotic minimax regret $\Gamma_2 = \liminf_{n\to\infty} \inf \max\{D_0 - d, D_2\} = \gamma_* \approx 0.06665445$ is governed by a computer-assisted partition bound $\Omega(G) \le 1$ (Supplement~79), treating that global partition theorem and its local certificate tolerances as a clean black-box interface unlocks a rich, purely analytical theory of finite-blocklength performance, structural stability, adaptive switching, and address reuse.
+
+We develop six interconnected analytical results: (i)~a quantitative stability theorem bounding the pinning distance $D(G)$ to a canonical $\mathsf{P}/\mathsf{A}$ decomposition via $(\ln\xi) D(G) \le -\ln\Omega(G) \le \ln\bigl(\frac{c_*}{q_*r_*}\bigr) D(G)$ with $\xi = 1 + 10^{-11}$, together with an actual-assignment exception bound $\Omega(G_t) \le 0.9997^{B_t}$; (ii)~explicit finite-blocklength lower bounds for every $n \ge 1$ via a Fourier/Poisson-kernel KL inequality and a sharp second-order remainder sandwich $n(R_n - \gamma_*) - \frac{\ln n}{4S_*} \in [-0.042217833592,\allowbreak 0.060759895965]$; (iii)~an exact per-archive adaptive switching formula showing worst-case same-archive gains of $5.24733\%$ (general) and $4.57464\%$ (strongly connected), achieved by explicit 4-special-coordinate coset codes, alongside precision conflicts at $R_n + o(1/n)$ that depress those ceilings to $4.9427\%$, $3.9328\%$, and $3.4287\%$; (iv)~simultaneous two-sided linear reuse requirements ($\liminf \mathbb{E} T \ge K A_{\mathrm{sw}}^2$) and exact $1/B_n$ reuse-cap phase transitions ($0.0668021754/B_n$ at maximum gain) plus a three-dimensional $(s,u,y)$ feasible polytope and five-vertex minimization; and (v)~directional rigidity $\mathbb{E}[|D_{0,X}-D_{0,Y}| + |D_{2,X}-D_{2,Y}| + |G_X - G_Y|] = O(\eta)$ and an asymmetric-cap reduction to unbalanced-length partition constants $\kappa_0, \kappa_1 \in [\ln(1+10^{-11}),\allowbreak \ln\frac{c_*}{1+q_*r_*}] \subset (0, 0.001751062)$.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Adaptive double-read coding, finite-blocklength asymptotics, Gibbs variational principle, local limit theorem, phase transitions, quantitative stability, switching separation.
+\end{IEEEkeywords}
+
+\section{Introduction and Black-Box Interface}
+\label{sec:intro}
+
+\subsection{Problem Formulation}
+In the two-bank post-sealing archival recovery problem, nature generates two independent, uniformly distributed $n$-bit data banks $X = (X_1,\dots,X_n) \in \Ftwo^n$ and $Y = (Y_1,\dots,Y_n) \in \Ftwo^n$, with total length $N = 2n$. Prior to seeing which bank will be lost, an encoder equipped with independent public/shared randomness $U$ computes a single sealed index $M = M(X, Y, U) \in \cM$ of at most $n$ bits, i.e., $|\cM| \le 2^n$ (equivalently $H(M \mid U) \le n \ln 2$ in nats). After sealing, a single query reveals:
+\begin{enumerate}
+    \item which bank ($X$ or $Y$, uniformly) is destroyed;
+    \item a uniformly chosen target coordinate $i \in \{1,\dots,n\}$ in the destroyed bank; and
+    \item a probe budget of either $0$ reads or at most $k = 2$ adaptive reads from the surviving bank.
+\end{enumerate}
+Queries are stateless across invocations (no cross-query caching), and in the two-read mode the second probe address in the surviving bank may depend adaptively on $(M, U)$, the destroyed-bank label, the target coordinate $i$, and the first bit read. No degree cap is imposed on how many target decoders reference a given surviving physical bit.
+
+Let $D_0$ and $D_2$ denote the resulting average bit-error probabilities under zero-read and adaptive two-read decoding, respectively, averaged over $(X, Y, U)$, the destroyed bank, and the target index $i$. Let $h_2(x) = -x\log_2 x - (1-x)\log_2(1-x)$ be the binary entropy function in bits, and let
+\begin{equation}
+    d := h_2^{-1}(1/2) \approx 0.11002786443836
+\end{equation}
+be the smaller root in $(0, 1/2)$, enclosed strictly within $(0.11002786443835955126,\allowbreak 0.11002786443835955127)$, which represents the information-theoretic zero-read baseline error when $M$ devotes its full $n$-bit capacity to one bank. Using natural logarithms throughout for Gibbs weights and entropies unless explicitly noted ($h_0 := \frac{1}{2}\ln 2$), the minimax worst-case regret at blocklength $n$ is
+\begin{equation}
+    R_n := \inf \max\{D_0 - d, \, D_2\}, \qquad \Gamma_2 := \liminf_{n\to\infty} R_n,
+\end{equation}
+where the infimum runs over all valid encoding-decoding schemes with $|\cM| \le 2^n$ and depth-$2$ adaptive read trees. For a specific scheme, we denote its realized regret by $\Rscheme_n := \max\{D_0 - d, D_2\}$.
+
+\subsection{The \texorpdfstring{$\Pblock/\Ablock$}{P/A} Crossing and Black-Box S79 Interface}
+For fixed $(U, M)$, shift each coordinate by its zero-read prediction to obtain residual vectors $z = (z_X, z_Y) \in \Ftwo^{N_X} \times \Ftwo^{N_Y}$ ($N = N_X + N_Y$; in the balanced coding model $N_X = N_Y = n$). Each vertex $v$ in bank $X$ (resp.\ $Y$) is equipped with a depth-$2$ adaptive residual decision tree $f_v$ reading only vertices in the opposite bank $Y$ (resp.\ $X$). We call this bipartite residual graph $G$ a \emph{two-bank depth-$2$ graph}. Given parameters $q, r > 0$ and normalizing factor $c > 0$, define the residual error counts $E_0(z) = \sum_v z_v$, $E_2(z) = \sum_v \ind\{z_v \ne f_v(z)\}$, the partition function
+\begin{equation}
+    Z(G) := \sum_{z \in \Ftwo^N} q^{E_0(z)} r^{E_2(z)}, \qquad \Omega(G) := \frac{Z(G)}{c^N},
+\end{equation}
+the vertex weights $W_v(z) := q^{z_v} r^{\ind\{z_v \ne f_v(z)\}}/c$, and the Gibbs measure $\mu_G(z) := \Omega(G)^{-1} \prod_v W_v(z)$.
+
+Two canonical balanced blocks govern the exact optimum:
+\begin{itemize}
+    \item A \emph{copy pair} $\Pblock$ consists of one $X$-vertex and one $Y$-vertex that mutually copy each other ($f_x(z) = z_y$, $f_y(z) = z_x$), with $2$-bit partition polynomial
+    \begin{equation}
+        P(q,r) = 1 + q^2 + 2qr^2.
+    \end{equation}
+    \item An \emph{AND quad} $\Ablock$ consists of two $X$-vertices $\{x_0,x_1\}$ and two $Y$-vertices $\{y_0,y_1\}$ where each vertex predicts the logical AND of the two opposite-bank vertices, with $4$-bit partition polynomial
+    \begin{equation}
+        A(q,r) = 1 + 4qr + 4q^2r^2 + 2q^2r^4 + 4q^3r^3 + q^4.
+    \end{equation}
+\end{itemize}
+Equating the per-bit normalizing factors $P(q,r)^{1/2} = A(q,r)^{1/4}$ along with the balanced regret-entropy conditions ($\bar{e}_0 - \bar{e}_2 = d$ and $\bar{s} = h_0$ for block Gibbs mixture weight $w \in (0,1)$ of $\Ablock$-bits) uniquely determines the crossing parameters $(\qs, \rs, \cs, w, \gammas)$:
+\begin{align}
+    \qs &\in [Q_L, Q_H] := [0.452635694306432, 0.452635694308432], \label{eq:qbox}\\
+    \rs &\in [R_L, R_H] := [0.283617917258245, 0.283617917258445], \label{eq:rbox}\\
+    \cs &\in [C_L, C_H] := [1.1303531785, 1.1303531790], \label{eq:cbox}
+\end{align}
+where $\qs \simeq 0.452635694307432017$, $\rs \simeq 0.283617917258344563$, $\cs = \sqrt{P(\qs,\rs)} = \sqrt[4]{A(\qs,\rs)} \simeq 1.13035317859$ ($P_* := \cs^2 \simeq 1.277698308329255$), $w \simeq 0.204069497127374334$, and
+\begin{multline}
+    0.06665445259774145192403842 < \gammas \\
+    < 0.06665445259774145192403843.
+\end{multline}
+Relative to the exact one-read optimum $\Gamma_1 \in (0.06678697876961001664,\allowbreak 0.06678697876961001665)$, the second adaptive read strictly lowers the minimax regret by $\Gamma_1 - \gammas > 0.01325261718$ percentage points ($\approx 0.01325261719$ pp). Define the canonical Gibbs log-odds and block log-partition constant:
+\begin{gather}
+    \as := -\ln \qs, \qquad \bs := -\ln \rs, \nonumber\\
+    \Ss := \as + \bs = -\ln(\qs \rs), \nonumber\\
+    \ellc := \ln \cs = 0.12253013130871882993\ldots, \nonumber\\
+    \frac{1}{4\Ss} = 0.12178517627968990891\ldots, \nonumber
+\end{gather}
+satisfying the fundamental crossing identity
+\begin{equation}
+    h_0 - \ellc = \as d + \Ss \gammas.
+    \label{eq:crossing_id}
+\end{equation}
+To avoid any collision with the Gibbs log-odds $(\as, \bs)$ or block normalizing constant $\cs$, we reserve $\aent := 0.32279928771$, $\bent := 0.74936919351$, and $\Bent := 1 + \bent$ strictly for the Supplement~79 entropy combination weights.
+
+The computer-assisted proof in Supplement~79~\cite{s79} (enumerating $17{,}782$ local structural keys across $4{,}082{,}376$ local truth columns) establishes the global partition inequality and equality characterization. Rather than repeating that finite enumeration, the present paper treats Supplement~79~\cite{s79} and its associated local certificate tolerances (Supplement~80, Section~2~\cite{s78_80}) as a clean \emph{black-box analytical interface}:
+
+\begin{theorem}[Black-Box S79 Global Partition Interface]
+\label{thm:s79_blackbox}
+At $(\qs, \rs, \cs)$, every finite two-bank depth-$2$ graph $G$ (possibly with unequal bank lengths $N_X \ne N_Y$, $N = N_X + N_Y$) satisfies
+\begin{equation}
+    \Omega(G) \le 1,
+\end{equation}
+with equality $\Omega(G) = 1$ if and only if the essential dependency structure of $G$ partitions into vertex-disjoint $\Pblock$-pairs and $\Ablock$-quads (up to redundant dummy reads in the decision trees). Consequently, $\Gamma_2 = \gammas$, every asymptotically optimal sequence converges to the unique error pair $(D_0, D_2) \to (d + \gammas, \gammas) \approx (0.176682317036101,\allowbreak 0.066654452597741)$, and for any scheme with realized residual law $\pi_{M,U}$ and Gibbs law $\mu_{M,U}$ at $\epsilon := \Rscheme_n - \gammas$,
+\begin{align}
+    n\ln 2 - H(M\mid U) &+ \Eop[-\ln \Omega_{M,U}] + \Eop[\KL(\pi_{M,U} \Vert \mu_{M,U})] \nonumber\\
+    &= 2n\bigl[\as(D_0 - d - \gammas) + \bs(D_2 - \gammas)\bigr] \nonumber\\
+    &\le 2n \Ss \epsilon.
+    \label{eq:s79_kl_id}
+\end{align}
+\end{theorem}
+
+To pass from $\Omega(G) \le 1$ to quantitative stability (Section~\ref{sec:stability}) and unbalanced-length reductions (Section~\ref{sec:directional}), we import the explicit perturbation tolerances verified across the Supplement~79 local certificates:
+
+\begin{theorem}[Black-Box S79 Perturbed Key and Structural Tolerances]
+\label{thm:s79_tolerances}
+Let $\xi := 1 + 10^{-11}$, $\tau := \xi^{28} - 1 < u := 10^{-7}$, and recall $c(q,r) := \max\{\sqrt{P(q,r)}, \sqrt[4]{A(q,r)}\}$ on the rational box $[Q_L, Q_H] \times [R_L, R_H]$ of \eqref{eq:qbox}--\eqref{eq:rbox}. Then:
+\begin{enumerate}
+    \item \emph{Perturbed local key gap:} For every local key $j$ in the $17{,}782$-key Supplement~79 decomposition with worst dual-arithmetic upper bound $\epsilon_j$ and nonnegative row-multiplier sum $\Lambda_j$,
+    \begin{equation}
+        \max_j \left(\epsilon_j + \frac{\tau \Lambda_j}{1 + \bent}\right) \le -6.5470794 \times 10^{-7} < 1 - \xi.
+        \label{eq:s80_key_gap}
+    \end{equation}
+    \item \emph{Uniform structural tolerances at slack $u = 10^{-7}$:} On $[Q_L,Q_H] \times [R_L,R_H]$, one has $\xi^{32}/(1 - 1250(\xi^4 - 1)) < 1 + u$, $(1+u)(1+qr)/c < 1$, and all local structural certificates survive multiplicative rewrite relaxation by $1 + u$:
+    \begin{itemize}
+        \item the $56$ gate-projection rows have non-trivial column slack $\ge 1.9999489 \times 10^{-5}$ and multiplier sum $\le 182$ (total deduction $\le 1.82 \times 10^{-5}$);
+        \item all edge, neighbor, conditional, two-low-input, and $4$-site $\Bgate$-chain ($\mathrm{HH}/\mathrm{HL}/\mathrm{LL}$) certificates have column slack $\ge 1.16877 \times 10^{-6}$ and multiplier sum $\le 2$ (total deduction $\le 2 \times 10^{-7}$);
+        \item the open $\Ablock$-triple exclusion gives a valid rewrite ratio $> 1.00073$; and
+        \item the closed $4$-$\Bgate$ and $5$-$\Ablock$ subgraphs satisfy $\Omega < 0.993021$ and $\Omega < 0.984406$, respectively.
+    \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Overview of Main Analytical Results}
+Table~\ref{tab:summary} summarizes the six analytical pillars developed in Sections~\ref{sec:stability}--\ref{sec:directional}, all derived purely analytically from Theorems~\ref{thm:s79_blackbox} and~\ref{thm:s79_tolerances}.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Summary of Analytical Results Derived from the Black-Box S79 Interface}
+\label{tab:summary}
+\begin{tabular}{@{}p{1.9cm}p{3.1cm}p{6.8cm}p{3.9cm}@{}}
+\toprule
+\textbf{Section / Supps.} & \textbf{Core Quantity / Regime} & \textbf{Sharp Analytical Result} & \textbf{Key Constants} \\
+\midrule
+II (S80~\cite{s78_80}) & Pinning distance $D(G)$ \& exceptions $B_t$ & $(\ln\xi)D(G) \le -\ln\Omega(G) \le \ln\frac{\cs}{\qs\rs} D(G)$; \newline $\Omega(G_t) \le 0.9997^{B_t}$ & $\xi = 1 + 10^{-11}$, \newline $\tau = \xi^{28}-1 < 10^{-7}$ \\
+\addlinespace[2pt]
+III (S78, S83--84~\cite{s78_80,s83_84}) & Finite-$n$ lower bound \& remainder $\Brem$ & $R_n \ge \gammas + \frac{\max\{\ln(1+\qs\rs^3),\,\frac{1}{2}\ln(1+n/1280)\}}{2n\Ss}$; \newline $n(R_n-\gammas)-\frac{\ln n}{4\Ss}$ & $[-0.042217833592,\allowbreak 0.060759895965]$ \\
+\addlinespace[2pt]
+IV (S81--82, S85~\cite{s81_82_85}) & Same-archive switching $\Dpre - D_2$ & $\gammas + \frac{\Dsw}{N}\Eop\sum \min(w_{ij_0},w_{ij_1}) + O(\eta)$; \newline $R_n + o(1/n)$ conflict & $5.24733\% / 4.57464\% \to$ \newline $4.9427\% / 3.9328\% / 3.4287\%$ \\
+\addlinespace[2pt]
+V (S86--S90~\cite{s86_88,s89_90}) & Reuse caps $B_n$ \& 3D region $(s,u,y)$ & $\liminf \Eop T \ge K\Asw^2$; $\frac{\rho g(x)}{2\Ss}$, $\frac{\rho \Phi(x)^2}{2\Ss}$; \newline 5-vertex $K(u,v,y)^2/(2\Ss)$ & $0.0668021754/B_n$; \newline $\liminf \Eop T > 0.04335708$ \\
+\addlinespace[2pt]
+VI (S91, S92~\cite{s91_92}) & Directional rigidity \& unbalanced caps & $\Eop[|D_{0,X}-D_{0,Y}|+|D_{2,X}-D_{2,Y}|+|G_X-G_Y|]=O(\eta)$; \newline $C_\kappa/(2\Ss)$ & $0.01640109/n$; \newline $\kappa_0, \kappa_1 \in (0, 0.001751062)$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Quantitative Stability and Distance to \texorpdfstring{$\Pblock/\Ablock$}{P/A} Decomposition}
+\label{sec:stability}
+
+For any two-bank depth-$2$ graph $G$ on $N = N_X + N_Y$ vertices, a \emph{pinning operation} selects a subset $C$ of vertices, assigns a constant in $\{0,1\}$ to each $v \in C$, substitutes those constants into all remaining decision trees, and deletes $C$. Let $D(G)$ be the minimum cardinality $|C|$ over all subsets $C$ and assignments $t_0 \in \{0,1\}^C$ such that the resulting reduced graph $G|_{t_0}$ decomposes (up to dummy reads) into vertex-disjoint $\Pblock$-pairs and $\Ablock$-quads (allowing the empty graph). Note that $D(G)$ requires only that \emph{some} assignment $t_0$ induces a $\Pblock/\Ablock$ decomposition; Section~\ref{sec:actual_assignments} analyzes what happens under the \emph{actual} residual assignment $t = z_C$.
+
+\subsection{Uniform Rewrite Slack and Structural Persistence}
+\begin{theorem}[Quantitative Graph Stability, Supplement~80]
+\label{thm:s80_stability}
+Let $\xi = 1 + 10^{-11}$. For every $(q,r) \in [Q_L, Q_H] \times [R_L, R_H]$ with $c = \max\{\sqrt{P(q,r)}, \sqrt[4]{A(q,r)}\}$ and every finite two-bank depth-$2$ graph $G$ (not necessarily strongly connected or balanced),
+\begin{equation}
+    \Omega(G) \le \xi^{-D(G)}.
+    \label{eq:s80_omega_xi}
+\end{equation}
+Moreover, at the exact crossing $(\qs, \rs, \cs)$,
+\begin{equation}
+    (\ln \xi) D(G) \le -\ln \Omega(G) \le \ln\!\left(\frac{\cs}{\qs \rs}\right) D(G).
+    \label{eq:s80_two_sided}
+\end{equation}
+\end{theorem}
+
+\begin{IEEEproof}
+The upper bound in \eqref{eq:s80_two_sided} follows immediately from \eqref{eq:s80_omega_xi} by retaining in $Z(G)$ only the terms matching an optimal pinning assignment $t_0 \in \{0,1\}^C$ with $|C| = D(G)$: each deleted vertex contributes a weight factor at least $\qs \rs / \cs$, while the remaining reduced graph $G|_{t_0}$ is a disjoint union of $\Pblock$- and $\Ablock$-blocks whose partition ratio is exactly $1$.
+
+To prove \eqref{eq:s80_omega_xi}, assume for contradiction that there exists a graph $G$ with $\Psi(G) := \Omega(G) \xi^{D(G)} > 1$. Choose a counterexample $G$ of minimal total vertex count $N$, and among those of size $N$, maximize $\Psi(G)$. Notice that we do not assume $G$ is strongly connected. For any non-size-increasing valid rewrite $G \mapsto G'$, extremality gives
+\begin{equation}
+    \frac{\Omega(G')}{\Omega(G)} \le \xi^{D(G) - D(G')}.
+    \label{eq:s80_rewrite_ratio}
+\end{equation}
+
+We first bound $D(G) - D(G')$ in terms of the rewrite support. Suppose a rewrite modifies $a$ vertices in $G$ into $b$ vertices in $G'$, while every surviving vertex outside this region undergoes only substitutions of external references by constants or same-bank literals in the new region. Take an optimal pinning set $C'$ of size $D(G')$ for $G'$, and augment it by fixing every remaining $\Pblock$-pair or $\Ablock$-quad in $G'|_{C'}$ that touches any vertex of the $b$-vertex new region. Because each block has size at most $4$, each of the $b$ vertices pulls in at most $3$ external vertices, adding at most $3b$ pins. Transporting these external pins back to $G$, assigning constants to the $a$ old vertices consistent with the fixed values of the new region (and arbitrarily to unreferenced old vertices), leaves all remaining prediction functions in $G$ identical to those in $G'$. Hence
+\begin{equation}
+    D(G) - D(G') \le a + 3b.
+    \label{eq:s80_radius}
+\end{equation}
+Every single-row rewrite in the Supplement~79 proof operates on a region of at most $a \le 7$ old and $b \le 7$ new vertices (specifically: $\le 4$ for gate projections and two-low-input checks; $\le 7$ for edge and multi-neighbor projections; $\le 6$ for $4$-$\Bgate$ chains; $\le 4$ for same-site $\Ablock$ triples; and $\le 6$ for final key deletions/flips/substitutions). Consequently, $D(G) - D(G') \le 28$, so every compatible rewrite row satisfies
+\begin{equation}
+    \Eop_{\mu_G}[K - 1] \le \tau = \xi^{28} - 1 < u = 10^{-7}.
+\end{equation}
+
+Next, verify that all local structural exclusions of Supplement~79 hold on $G$:
+\begin{itemize}
+    \item \emph{Constant or zero-indegree vertices:} Fixing a constant vertex to $0$ or $1$ yields $\Omega(G) \le (1+u)\frac{1+qr}{c}\Omega(G')$ when summed, contradicting extremality since $(1+u)(1+qr)/c < 1$. A zero-indegree vertex factors out directly with factor $(1+qr)/c < 1$.
+    \item \emph{Linear and structural certificates:} By Theorem~\ref{thm:s79_tolerances}(2), adding $u$ to each rewrite row reduces the 56 projection columns by at most $182 u \le 1.82\times 10^{-5} < 1.9999489 \times 10^{-5}$, and reduces the edge/neighbor/conditional/two-low-input/4-site-$\Bgate$-chain columns by at most $2 u = 2\times 10^{-7} < 1.16877 \times 10^{-6}$. The open $\Ablock$-triple rewrite ratio exceeds $1.00073 > 1 + u$. Thus all local gate-type, directed-edge, indegree, and $4$-$\Bgate$-chain exclusions hold on $G$.
+\end{itemize}
+
+Because $G$ need not be strongly connected, three global-connectivity arguments from Supplement~79 must be replaced by direct closure arguments:
+\begin{enumerate}
+    \item \emph{Closed sets without outgoing edges:} Let $H \subseteq G$ be a nonempty closed subset of $h$ vertices (with no reads leaving $H$). For each $z \in \Ftwo^h$, let $p_z = \prod_{i \in H} W_i(z)$ and $v_z = \Omega(G|_z)/\Omega(G)$, so $\sum_z p_z v_z = 1$ and $v_z \le \xi^h$ (since $D(G) \le D(G|_z) + h$). Summing gives $\sum_z p_z = \Omega(H) \ge \xi^{-h}$, which immediately rules out closed $4$-$\Bgate$ ($\Omega < 0.993021 < \xi^{-4}$) and $5$-$\Ablock$ ($\Omega < 0.984406 < \xi^{-5}$) blocks. If $H$ is a single $\Pblock$-pair or $\Ablock$-quad, then $\sum_z p_z \le 1$ and $\min_z p_z > 0.0008$ on the box, forcing
+    \begin{equation}
+        v_z \ge 1 - \frac{\xi^h - 1}{p_z} \ge 1 - 1250(\xi^4 - 1).
+    \end{equation}
+    Applying a $28$-radius rewrite on $G|_z$ incurs at most $\xi^{28+4}/(1 - 1250(\xi^4 - 1)) < 1 + u$ by Theorem~\ref{thm:s79_tolerances}(2), so every restricted graph $G|_z$ inherits all local edge and OR-gate exclusions.
+    \item \emph{Isolation of closed $\Pblock/\Ablock$ blocks:} Suppose an external vertex $x \notin H$ reads at least one vertex of a closed $\Pblock$ or $\Ablock$ block $H$. Fixing all external inputs of $x$ outside $H$ in all possible ways, $x$ must remain non-constant, vanish at the all-zero input, and never degenerate to an OR-gate across any $G|_z$. Enumerating the six allowed gate families ($\Pblock, \Bgate, \Ablock, \Xgate, \Tgate, \Ugate$) over nonempty subsets fixed in $H$ leaves only $x = \Tgate(s, y_0, y_1)$ with its selector $s \in H$ fixed. Flipping $s$ from $0$ to $1$ inside $H$ while keeping external $Y$-trees fixed switches $x$ from copying $y_0$ to copying $y_1$, forcing $y_0$ to read $x$ unilaterally with role $\Pblock$, $\Bgate$, or $\Mgate$, all of which are excluded by the Supplement~31 edge table. Hence $H$ is completely isolated; removing $H$ neither decreases $\Omega$ nor increases $D$ (as $H$ stays decomposed), contradicting minimality of $N$.
+    \item \emph{Delayed-bit receivers:} If a pair of mutually delayed primary bits only read and serve each other outside fixed external inputs, any non-copying combination has $2$-bit partition factor $Z_2 < 0.999$, and at least one selector forces a non-copying combination with Gibbs probability $\ge 0.115$. Deleting the pair yields $\Omega(G-2)/\Omega(G) = \Eop_{\mu_G}[1/Z_2] \ge 1 + 0.115(1/0.999 - 1) > \xi^2$, contradicting $D(G) - D(G-2) \le 2$.
+\end{enumerate}
+Thus all Supplement~79 global structural inequalities ($\sum G_A \ge 0$, $\sum G_B \ge 0$) hold on $G$. Adding the worst-case rewrite error $\tau \Lambda_j / (1 + \bent)$ to each key bound $\epsilon_j$ yields by \eqref{eq:s80_key_gap}:
+\begin{align}
+    \frac{\ln \Omega(G)}{N} &\le \max_j \left(\epsilon_j + \frac{\tau \Lambda_j}{1 + \bent}\right) \nonumber\\
+    &\le -6.5470794 \times 10^{-7} < 1 - \xi.
+    \label{eq:s80_key_gap_bound}
+\end{align}
+Since $D(G) \le N$ and $\ln \xi \le \xi - 1$, this gives $\ln\Omega(G) + D(G)\ln\xi < 0$, contradicting $\Psi(G) > 1$.
+\end{IEEEproof}
+
+\subsection{Archive Pinning and Actual-Assignment Exceptions}
+\label{sec:actual_assignments}
+
+Combining Theorem~\ref{thm:s80_stability} with the short-interval counting bound of Supplement~78 (refined in Section~\ref{sec:finite_n}) yields a finite-blocklength archive pinning bound and controls the number of exception vertices remaining after substituting the \emph{actual} residual bits on $C$.
+
+\begin{theorem}[Archive Pinning and Actual Assignments, Supplement~80]
+\label{thm:s80_archive_actual}
+For any valid archival coding scheme with regret $\Rscheme_n = \max\{D_0 - d, D_2\}$ at $N = 2n$, define
+\begin{equation}
+    F_N := N \Ss (\Rscheme_n - \gammas) - \tfrac{1}{2}\ln N + \ln 143 + 1.
+\end{equation}
+Then
+\begin{equation}
+    n\ln 2 - H(M\mid U) + (\ln \xi)\, \Eop[D(G)] \le F_N,
+    \label{eq:s80_pinning_expectation}
+\end{equation}
+so $\Eop[D(G)] = O(F_N)$ (and $O(1)$ whenever $\Rscheme_n \le \gammas + \frac{\ln n}{4\Ss n} + O(1/n)$).
+
+Furthermore, let $C$ be an optimal pinning set of size $k = D(G)$ (chosen purely as a function of $G$, without seeing actual residuals $z_C$). For any realized assignment $t \in \{0,1\}^C$, let $G_t$ be the reduced graph obtained by substituting $z_C = t$ and deleting $C$, and let $B_t$ be the number of vertices in $G_t$ that do not lie in an \emph{isolated} $\Pblock$-pair or $\Ablock$-quad (having no reads to or from the rest of $G_t$). Then
+\begin{align}
+    \Omega(G_t) &\le 0.9997^{B_t}, \nonumber\\
+    \Eop[B_{z_C}] &\le \frac{F_N + (\ln 2 - \ellc + \tfrac{1}{2})\,\Eop[D(G)]}{-\ln 0.9997}.
+    \label{eq:s80_actual_bt}
+\end{align}
+\end{theorem}
+
+\begin{IEEEproof}
+Given $(U, M)$ and any subset $C$ of $k$ coordinates chosen independently of the source residual $z$ (generalizing to $k = 0$ for \eqref{eq:s80_pinning_expectation}), condition on $(M=m, z_C=t)$ occurring with probability $p_{mt} = \Prob(M=m, z_C=t \mid U)$. Dropping the $k$ nonnegative energy terms on $C$, the short-interval counting estimate of Supplement~78 applied to the $N - k$ remaining coordinates shows that the number of residual words with energy $\mathcal{E}(z) = \as E_0(z) + \bs E_2(z) \le l$ on $G_t$ is at most $\frac{143}{\sqrt{\max(1,N-k)}} e^l \cs^{N-k}\Omega(G_t)$. Setting
+\begin{multline*}
+    T_{mt} := N(h_0 - \ellc) + \tfrac{1}{2}\ln N - \ln 143 + \ln(2^n p_{mt}) \\
+    - \ln\Omega(G_t) + k \ellc - \tfrac{1}{2}\ln(1+k)
+\end{multline*}
+and using $N/\max(1,N-k) \le 1 + k$ with bijection from source words to residuals given $(U, m)$ yields $\Prob(\mathcal{E} \le T_{mt} - x \mid U, M=m, z_C=t) \le e^{-x}$ for all $x \ge 0$. Integrating over $x \ge 0$ gives $\Eop[\mathcal{E}] \ge \Eop[T_{Mt}] - 1$. Subtracting $N(h_0 - \ellc) = N(\as d + \Ss \gammas)$ and upper-bounding $\Eop[\mathcal{E}] - N\as d \le N \Ss \Rscheme_n$ gives
+\begin{multline}
+    n\ln 2 - H(M\mid U) + \Eop[-\ln\Omega(G_t) + k \ellc - \tfrac{1}{2}\ln(1+k)] \\
+    \le F_N + H(z_C \mid U, M).
+    \label{eq:s80_layered_entropy}
+\end{multline}
+Taking $C = \varnothing$ ($k=0$) and applying Theorem~\ref{thm:s80_stability} yields \eqref{eq:s80_pinning_expectation}. Using $H(z_C \mid U, M) \le (\ln 2)\Eop[k]$ yields the expectation inequality in \eqref{eq:s80_actual_bt} once $\Omega(G_t) \le 0.9997^{B_t}$ is established.
+
+To prove $\Omega(G_t) \le 0.9997^{B_t}$, let $t_0 \in \{0,1\}^C$ be an assignment producing a $\Pblock/\Ablock$ decomposition of $G|_{t_0}$. Under any other assignment $t \in \{0,1\}^C$, if a vertex's first read in $G$ lies in $C$, its restricted tree is at most unary. If its first read lies outside $C$, substituting known answers along repeated reads leaves a single literal or constant on each branch:
+\begin{itemize}
+    \item A vertex that is a $\Pblock$-copier under $t_0$ remains at most unary (copying a partner or constant) under every $t$, reading at most two essential addresses outside $C$ across all $t$.
+    \item A vertex $v$ that is an $\Ablock$-gate $a \land b$ under $t_0$ must read one input $a$ first; on branch $a=1$ it must copy $b$, and on $a=0$ it outputs $0$ (possibly reading a $C$-bit to obtain $0$). Thus under arbitrary $t$ its truth table on $\{a,b\}$ can only have mask $8$ (AND), $11$, or $13$ ($\neg a \lor b$), never degenerating to unary.
+\end{itemize}
+Consequently, every original $\Ablock$-quad remains closed under every $t$. Checking all $3^4 - 1 = 80$ altered configurations of an $\Ablock$-quad verifies $\Omega < 0.742 < 0.9997^4$. Outside the $\Ablock$-quads, every vertex in $G_t$ has out-degree $\le 1$. Iteratively peeling indegree-$0$ vertices yields a factor $\le (1 + \qs\rs)/\cs < 0.9997^5$ per peeled vertex (each peeled vertex can de-isolate at most one $\Pblock$-pair or $\Ablock$-quad, accounting for at most $5$ vertices together). The remaining core decomposes into disjoint even cycles whose partition equals $\operatorname{tr}\prod T_f$ for $T_f(x,y) = \qs^{(x+y)/2}\rs^{\ind\{x \ne f(y)\}}/\cs$. A flip matrix has $\|T_{\mathrm{flip}}\|_F < 0.94$, and every matrix has operator norm $\|T_f\|_2 < 0.94$ (verified via $(0.94\cs - 1)(0.94\cs - \qs) > \qs\rs^2$ for copy). Thus every $2$-cycle containing a flip has partition $< 0.94 < 0.9997^2$, and every non-$\Pblock$ cycle of length $l \ge 4$ has partition $\le 0.94^{l-2} < 0.9997^l$. Multiplying over all connected components gives $\Omega(G_t) \le 0.9997^{B_t}$.
+\end{IEEEproof}
+
+\section{Second-Order Finite-Blocklength Asymptotics}
+\label{sec:finite_n}
+
+\subsection{Explicit Finite-\texorpdfstring{$n$}{n} Lower Bound via Fourier/Poisson-Kernel KL}
+Using Theorem~\ref{thm:s79_blackbox}, we obtain a strictly positive lower bound on $R_n - \gammas$ valid for \emph{every} integer $n \ge 1$~\cite{s83_84}.
+
+\begin{theorem}[Explicit Finite-$n$ Converse, Supplement~83]
+\label{thm:s83_finite}
+For every positive integer $n \ge 1$ ($N = 2n$),
+\begin{equation}
+    R_n - \gammas \ge \frac{\max\bigl\{\ln(1 + \qs \rs^3),\; \tfrac{1}{2}\ln(1 + n/1280)\bigr\}}{2n \Ss} > 0.
+    \label{eq:s83_bound}
+\end{equation}
+In particular, $R_n - \gammas > 0.00250231194/n$ for all $n \ge 1$. More generally, for any specific scheme with regret $\Rscheme_n$, one may add $\frac{n\ln 2 - H(M\mid U) + \Eop[-\ln\Omega(G)]}{2n\Ss}$ to the numerator of the right-hand side.
+\end{theorem}
+
+The proof rests on two analytical mechanisms: a single-coordinate sensitivity bound giving the first term in \eqref{eq:s83_bound}, and a general KL divergence lower bound between any uniform subset law and a product Gibbs law.
+
+\begin{lemma}[Uniform Subset vs.\ Product Law KL, Supplement~83]
+\label{lem:s83_kl_fourier}
+Let $\nu$ be a product measure on $\Ftwo^m$ whose $i$-th bit has energy gap $d_i > 0$ between its two states, and let $\pi$ be the uniform distribution on any nonempty subset $E \subseteq \Ftwo^m$. For $d > 0$, define $z = e^{-d}$, $v = \frac{z}{(1+z)^2}$, $C = \frac{1+z}{1-z}$, $D = \frac{2dz}{(1-z)^2}$, $K = C + D$, and $h(d) = \frac{2v}{K^2}$. Then
+\begin{equation}
+    \KL(\pi \Vert \nu) \ge \tfrac{1}{2}\ln\left(1 + \sum_{i=1}^m h(d_i)\right).
+\end{equation}
+\end{lemma}
+
+\begin{IEEEproof}
+Write $\nu(x) = e^{-X(x)}/Z$ and $t := \Eop_\pi[X]$. Since $(1-x)_+ e^x \le F(x) := (1+|x|)e^{-|x|}$ for all $x \in \Real$ (using $\ln\frac{1+x}{1-x} \ge 2x$ on $(0,1)$), we have
+\begin{align*}
+    e^{-\KL(\pi\Vert\nu)} = \frac{|E|e^{-t}}{Z} &= \Eop_\nu\bigl[\ind_E (1 + t - X) e^{X - t}\bigr] \\
+    &\le \Eop_\nu[F(X - t)].
+\end{align*}
+By Fourier inversion, $F(x) = \int_{-\infty}^\infty e^{iux}\frac{2\,du}{\pi(1+u^2)^2}$. By independence across coordinates, the characteristic function satisfies $|\Eop_\nu[e^{iuX}]| = \prod_i \bigl(1 - 4v_i \sin^2(d_i u/2)\bigr)^{1/2} \le \exp\bigl(-2\sum_i v_i \sin^2(d_i u/2)\bigr)$. Letting $H := \sum_i h(d_i)$, convexity of $e^{-x}$ with weights $h(d_i)/H$ and $e^{-x} \le (1+x)^{-1}$ give
+\begin{equation*}
+    |\Eop_\nu[e^{iuX}]| \le \sum_{i=1}^m \frac{h(d_i)}{H} \frac{1}{1 + H K_i^2 \sin^2(d_i u/2)}.
+\end{equation*}
+For each $d > 0$, set $s := (1 + H K^2)^{-1/2} \in (0,1]$ and $\rho := (1-s)/(1+s)$. Expanding via the Poisson kernel $\frac{1}{1 + HK^2\sin^2(du/2)} = s\bigl(1 + 2\sum_{j\ge 1}\rho^j\cos(jdu)\bigr)$ and integrating against $\frac{2\,du}{\pi(1+u^2)^2}$ (using $\int e^{iujd}\frac{2\,du}{\pi(1+u^2)^2} = (1+jd)z^j$) yields
+\begin{align*}
+    \int_{\Real} \frac{1}{1 + HK^2\sin^2(du/2)}&\frac{2\,du}{\pi(1+u^2)^2} \\
+    &= s\left(\frac{C+s}{1+Cs} + \frac{D(1-s^2)}{(1+Cs)^2}\right).
+\end{align*}
+Substituting $H = (s^{-2}-1)/K^2$, the desired bound $\le (1+H)^{-1/2} = s K / \sqrt{1+(K^2-1)s^2}$ is equivalent to nonnegativity on $(0,1]$ of the degree-$6$ polynomial
+\begin{multline*}
+    P(s) := K^2(1+Cs)^4 \\
+    - \bigl(1 + (K^2-1)s^2\bigr)\bigl(K + (1+C^2)s + (C-D)s^2\bigr)^2.
+\end{multline*}
+Since $C \ge 1$ and $0 < D/C = d/\sinh d \le 1$, direct expansion gives $c_0 = 0$, $c_1 = 2K(2CK - 1 - C^2) \ge 0$, $c_2 \ge 4C^4 - 3C^2 - 1 \ge 0$, while $c_4, c_5, c_6 \le 0$. Thus $P(s)$ has at most one sign change in its coefficients after $c_3$, forcing $P(s) \ge s^3 P(1) = 0$ on $(0,1]$. Averaging over $i$ completes the proof.
+\end{IEEEproof}
+
+\begin{IEEEproof}[Proof of Theorem~\ref{thm:s83_finite}]
+By \eqref{eq:s79_kl_id}, $NS_*(\Rscheme_n - \gammas) \ge n\ln 2 - H(M\mid U) + \Eop[-\ln\Omega(G) + \KL(\pi\Vert\nu)]$, where $\pi = \pi_{M,U}$ is uniform on a nonempty subset of $\Ftwo^N$ (given $(U,M)$, the encoder is deterministic). Fixing all bits except coordinate $i$, the Gibbs energy gap is $d_i = |\as + t \bs|$ with $|t| \le 1 + k_i(z)$, where $k_i(z)$ counts outputs reading $i$ on their realized path ($\sum_i k_i(z) \le 2N$). Conditional on the remaining bits, $\pi$ is either a point mass or uniform on $\{0,1\}$, giving conditional KL at least $\ln(1 + e^{-d_i})$ or $\ln\cosh(d_i/2)$, respectively. Both exceed $\ln(1+\qs\rs^3) + 0.008(2 - k_i)$ (equality at $k_i = 2, t = 3$), so averaging over $i \in \{1,\dots,N\}$ gives $\KL(\pi\Vert\nu) \ge \ln(1+\qs\rs^3)$, proving the first branch of \eqref{eq:s83_bound}.
+
+For the logarithmic branch, strip redundant reads so each tree $f_i$ has form $(1-u)g_0(v) + u g_1(w)$, decomposing the local energy $\as z_i + \bs \ind\{z_i \ne f_i\}$ into two factors supported on $\{i,u,v\}$ and $\{i,u,w\}$. Forming the dependency graph with edges inside each triple yields at most $5$ edges per vertex, degree $d'_i \le 3 + 3m_i$ (where $m_i$ counts trees using $i$), and $\sum_i m_i \le 3N$, $\sum_i d'_i \le 10N$. For any independent set $I$, conditioning on $I^c$ makes $\nu$ a product law with $d_i \in \{|\as + t \bs| : |t| \le 1 + m_i\}$ and $\pi$ uniform on a nonempty subset. Letting $h_m := \min_{|t|\le 1+m} h(|\as + t\bs|)$, selecting a fixed independent set $I$ via random-permutation local maxima guarantees
+\begin{align*}
+    \sum_{i\in I} h_{m_i} \ge \sum_{i=1}^N \frac{h_{m_i}}{1+d'_i}
+    &\ge \sum_{i=1}^N \frac{123280 - 24558 m_i - 1054 d'_i}{10^8} \\
+    &\ge \frac{39066}{10^8} N \ge \frac{N}{2560},
+\end{align*}
+verified over $0 \le m \le 5$, $0 \le d' \le 3 + 3m$ (minimum slack $> 1.74 \times 10^{-8}$). Applying Lemma~\ref{lem:s83_kl_fourier} before taking logarithms yields $\KL(\pi\Vert\nu) \ge \frac{1}{2}\ln(1 + n/1280)$.
+\end{IEEEproof}
+
+\subsection{Lattice-Spacing Exclusion and Sharp Second-Order Remainder}
+While Theorem~\ref{thm:s83_finite} holds for every $n \ge 1$, tightening the constant term $O(1/n)$ at large $n$ requires a uniform local limit estimate on mixtures of $\Pblock$- and $\Ablock$-blocks. Define the per-bit block energy-imbalance covariance matrix under the crossing Gibbs measure:
+\begin{equation}
+    \begin{pmatrix} v & c \\ c & u_{\mathrm{var}} \end{pmatrix} := (1-w)\frac{\Cov_{\Pblock}(\mathcal{E}, V)}{2} + w\frac{\Cov_{\Ablock}(\mathcal{E}, V)}{4},
+\end{equation}
+where $\mathcal{E} = \as E_0 + \bs E_2$, $V = E_0 - E_2$, and $J_{\mathrm{schur}} := u_{\mathrm{var}} - c^2/v$. Interval arithmetic gives
+\begin{gather}
+    v = 0.41574529557157792355\ldots, \qquad u_{\mathrm{var}} = 0.2710745\ldots, \nonumber\\
+    c = 0.0914826\ldots, \qquad J_{\mathrm{schur}} > 0.25094, \nonumber\\
+    s_{\Pblock} < h_0 < s_{\Ablock},
+\end{gather}
+where $s_{\Pblock} \approx 0.34404037$ and $s_{\Ablock} \approx 0.35645389$ are the per-bit Gibbs entropies of $\Pblock$ and $\Ablock$.
+
+\begin{theorem}[Second-Order Remainder Sandwich, Supplements~78 \& 84]
+\label{thm:s84_sandwich}
+Let $\Brem := N \Ss (R_n - \gammas) - \frac{1}{2}\ln(2\pi N v)$, and fix $\epsilon = 10^{-13}$. Then
+\begin{equation}
+    -1 - \epsilon \le \liminf_{n\to\infty} \Brem \le \limsup_{n\to\infty} \Brem \le -\gammaE + \epsilon,
+    \label{eq:s84_bn_tilde}
+\end{equation}
+where $\gammaE = 0.5772156649\ldots$ is the Euler--Mascheroni constant. Equivalently, in per-bank length $n = N/2$,
+\begin{align}
+    -0.042217833592 &\le \liminf_{n\to\infty}\!\left(n(R_n - \gammas) - \frac{\ln n}{4\Ss}\right) \nonumber\\
+    &\le \limsup_{n\to\infty}\!\left(n(R_n - \gammas) - \frac{\ln n}{4\Ss}\right) \nonumber\\
+    &\le 0.060759895965.
+    \label{eq:s84_sandwich}
+\end{align}
+Moreover, the upper bound in \eqref{eq:s84_sandwich} is achieved using only fixed-address $\Pblock$- and $\Ablock$-blocks sharing a single $n$-bit index, so $R_n \le R_n^{\Pblock,\Ablock} = \gammas + \frac{\ln n}{4\Ss n} + O(1/n)$.
+\end{theorem}
+
+\begin{IEEEproof}[Proof Outline]
+The proof proceeds in three analytical steps without assuming irrationality of $(\as + 2\bs)/(2\as)$:
+
+\emph{Step 1: Lattice-spacing exclusion.} The nonzero $\Pblock$-block energies are $2\as$ and $\as + 2\bs$. Rational interval enclosure yields the adjacent Farey bracket
+\begin{equation}
+    \frac{349153033007640}{167080481142311} < \frac{\as + 2\bs}{2\as} < \frac{209207035130711}{100112010446808},
+\end{equation}
+whose cross-product difference is exactly $1$. Any rational approximation strictly inside this interval must have reduced denominator at least the sum of the two denominators, so any common lattice step $h$ dividing both $2\as$ and $\as + 2\bs$ satisfies $h < h_{\max} = 6\times 10^{-15}$. Consequently, the resonance set $\cU := \{\lambda \in \Real : e^{i\lambda \mathcal{E}} = 1 \text{ on all } \Pblock,\Ablock \text{ words}\}$ satisfies
+\begin{equation}
+    \delta_0 := \sum_{\lambda \in \cU \setminus \{0\}} \lambda^{-2} \le \frac{h_{\max}^2}{12} < 4\times 10^{-30}.
+    \label{eq:s84_lattice}
+\end{equation}
+
+\emph{Step 2: Uniform local-limit estimate and converse.} For independent $\Pblock/\Ablock$ blocks of total size $N$ with $\Ablock$-share $\to w$ and tilted energy $Y_N = \sum_{\mathrm{blocks}} (\mathcal{E} + t_N V/\sqrt{N})$ ($t_N = O(1)$, mean $m_N$), Fourier inversion over intervals centered at $\lambda_j = 2\pi j / (2\as + 2t_N/\sqrt{N})$ yields, for any integrable $f$ with $|\widehat{f}(\lambda)| \le C_f/(1+\lambda^2)$ and any shift $y_N \in \Real$,
+\begin{multline}
+    \left|\sqrt{2\pi N v}\,\Eop[f(Y_N - y_N)] - \widehat{f}(0) e^{-(m_N - y_N)^2/(2Nv)}\right| \\
+    \le \sum_{\lambda \in \cU\setminus\{0\}} |\widehat{f}(\lambda)| + o(1),
+    \label{eq:s84_local_limit}
+\end{multline}
+since non-resonant bands decay exponentially in $N$ and resonant bands $\lambda_0 \in \cU\setminus\{0\}$ carry Schur-complement damping $e^{-J_{\mathrm{schur}}(\lambda_0 t)^2/2} \le 1$.
+
+For any scheme with $N\Ss(\Rscheme_n - \gammas) \le \frac{1}{2}\ln N + O(1)$, Theorem~\ref{thm:s80_archive_actual} gives $D_M := n\ln 2 - H(M\mid U) = O(1)$. Reveal the record $T$ consisting of: (i)~$z_C$ on an optimal pinning set $C$, (ii)~all exception vertices $B_{z_C}$ in $G_{z_C}$, and (iii)~all isolated blocks in $G_{z_C}$ referenced by $C$ ($\le 12|C|$ vertices). Then $\Eop[|T|] = O(1)$ and, conditioned on $(W, T)$ with $W=(U,M)$, the remaining $m = N - R$ vertices are exact independent $\Pblock/\Ablock$ blocks under the Gibbs law $\nu'$. Because $s_{\Ablock} \ne s_{\Pblock}$, the conditional KL bound implies $\Eop|A' - wm| = O(\sqrt{N\ln N})$, so typical layers satisfy $R \le N^{7/8}$ and $|A' - wm| \le N^{7/8}$ outside probability $o(1/\ln N)$. Applying \eqref{eq:s84_local_limit} to the one-sided truncated exponential $f(x) = (1-x)_+ e^x$ ($\widehat{f}(\lambda) = e^{1-i\lambda}/(1-i\lambda)^2$) and combining with $\psi(z) := \ln\frac{1+\delta_0}{e^{-z^2/(2v)}+\delta_0} \ge 0$ yields the joint loss lower bound
+\begin{align}
+    N\Ss(\Rscheme_n - \gammas) &- \tfrac{1}{2}\ln(2\pi N v) \ge -1 - \ln(1+\delta_0) + D_M \nonumber\\
+    &+ \Eop\bigl[-\ln\Omega(G) + K_T\bigr] \nonumber\\
+    &+ \Eop\left[\psi\!\left(\frac{(s_{\Ablock}-s_{\Pblock})(A'-wm)}{\sqrt{N}}\right)\right] + o(1),
+    \label{eq:s84_joint_loss}
+\end{align}
+where $K_T = \KL(\pi_{T\mid W}\Vert \nu_{T\mid W}) \ge 0$. Dropping the nonnegative terms gives $\liminf \Brem \ge -1 - \epsilon$.
+
+\emph{Step 3: Achievability via minimax random-codebook scalarization.} Place $\approx wN/4$ $\Ablock$-quads and fill the rest with $\Pblock$-pairs, sampling $2^n$ i.i.d.\ uniform centers. Let $T_0 := N(h_0 - \ellc)$, $T_N := T_0 + \frac{1}{2}\ln(2\pi N v)$, $B := V - Nd$, and $F_N^{\mathrm{cb}}(t) := \Eop\min_{1\le j\le 2^n} (\mathcal{E}_j + t B_j/\sqrt{N})$. By minimax duality over randomized index selection, $N\Ss(\Rscheme_{\mathrm{book}} - \gammas) = \max_{|t|\le \max(\as,\bs)\sqrt{N}} F_N^{\mathrm{cb}}(t) - T_0$. For $t_N \to t \in [-10, 10]$, exponentially tilting the Gibbs measure by $e^{-t_N B/\sqrt{N}}$ and applying \eqref{eq:s84_local_limit} to a piecewise-linearly smoothed exponential $f_\delta(s) \le e^s\ind_{\{s\le 0\}}$ ($\delta = 10^{-14}$) shows that the expected codebook hit count above $T_N + x$ satisfies $\liminf A_N(x) \ge e^{x + J_{\mathrm{schur}} t^2/2 - \epsilon}$. Hence $Z_N := \min_j Y_j - T_N$ is stochastically dominated by $\ln E - J_{\mathrm{schur}} t^2/2 + \epsilon$ for $E \sim \mathrm{Exp}(1)$ (with uniform upper-tail truncation from the Supplement~78 two-direction energy-band count), giving
+\begin{equation}
+    \limsup_{N\to\infty} (F_N^{\mathrm{cb}}(t_N) - T_N) \le -\gammaE - \tfrac{1}{2}J_{\mathrm{schur}} t^2 + \epsilon.
+\end{equation}
+Comparing $F_N^{\mathrm{cb}}(0) \ge T_0 + \frac{1}{2}\ln(1 + N/2560)$ (Theorem~\ref{thm:s83_finite}) against the endpoint bounds at $t = \pm 10$ confines the concave maximizer to $[-10,10]$, yielding $\limsup \Brem \le -\gammaE + \epsilon$.
+\end{IEEEproof}
+
+\begin{remark}[Joint Loss Budget at $R_n + o(1/n)$]
+Comparing the upper and lower bounds in \eqref{eq:s84_joint_loss} shows that any scheme achieving $\Rscheme_n = R_n + o(1/n)$ satisfies
+\begin{align}
+    \limsup_{n\to\infty} \Bigl(D_M &+ \Eop[-\ln\Omega(G) + K_T]\Bigr) \nonumber\\
+    &\le 1 - \gammaE + 2\epsilon < 0.422785\text{ nats},
+    \label{eq:s84_loss_budget}
+\end{align}
+which acts as the master information budget driving the switching-vs-precision conflicts in Sections~\ref{sec:switching}--\ref{sec:directional}.
+\end{remark}
+
+\section{Same-Archive Adaptive Switching Separation}
+\label{sec:switching}
+
+Although pre-selected (non-adaptive) two-read decoders achieve the same asymptotic minimax regret $\gammas$ when allowed to co-design a dedicated archive (via $\Pblock/\Ablock$ blocks), fixing an \emph{already-written} near-optimal archive and forbidding adaptive switching incurs a sharp, quantifiable penalty. Let $\Dpre$ denote the minimum two-read bit-error probability achievable when re-optimizing all decoders for the \emph{same} archive $(M, U)$ under the constraint that at most two surviving addresses are chosen \emph{before} observing any probe outcome.
+
+\subsection{Per-Archive Switching Formula and Worst-Case Ceilings}
+In the crossing Gibbs law of a copy pair $\Pblock$, a single bit equals $1$ with probability $p$, and copying incurs error $e$; their difference is the switching-gain constant $\Dsw$:
+\begin{gather}
+    p := \frac{\qs^2 + \qs \rs^2}{P_*} \approx 0.18884637, \quad e := \frac{2\qs \rs^2}{P_*} \approx 0.05699251, \nonumber\\
+    \Dsw := p - e = 0.1318538596935478608\ldots.
+\end{gather}
+Given $W = (U, M)$, fix an optimal pinning set $C$ of size $k = D(G)$ and an assignment $t_0$ yielding an initial $\Pblock/\Ablock$ decomposition with $a$ initial $\Ablock$-quads. For each pair $\{i, j\}$ of initial $\Pblock$-positions, define the conditional partner weight
+\begin{equation}
+    w_{ij} := \Prob\bigl(\{i,j\} \text{ forms an isolated } \Pblock\text{-pair in } G_{z_C} \;\big|\; W\bigr),
+\end{equation}
+and let $H$ be the bipartite graph of edges with $w_{ij} > 0$ (dropping isolated vertices). By Theorem~\ref{thm:s80_archive_actual} ($\Pblock$-restriction analysis), $H$ has maximum degree at most $2$, and every degree-$2$ vertex $i \in V_2(H)$ (with neighbors $j_0, j_1$) must first read a selector in $C$ and conditionally copy $j_0$ or $j_1$.
+
+\begin{theorem}[Per-Archive Switching Formula and Ceilings, Supplement~81]
+\label{thm:s81_switching}
+For any sequence of valid adaptive schemes with $\Rscheme_n \to \gammas$, set $\eta := \sqrt{(1 + F_N)/N} \to 0$. Then
+\begin{equation}
+    \Dpre = \gammas + \frac{\Dsw}{N} \Eop\left[\sum_{i \in V_2(H)} \min(w_{ij_0}, w_{ij_1})\right] + O(\eta).
+    \label{eq:s81_formula}
+\end{equation}
+Consequently, the same-archive switching gain $G_n := \Dpre - D_2$ satisfies the tight asymptotic ceilings:
+\begin{align}
+    \limsup_{n\to\infty} (\Dpre - D_2) &\le \frac{(1 - w)\Dsw}{2} \approx 0.052473254426, \label{eq:s81_general}\\
+    \limsup_{n\to\infty} (\Dpre - D_2) &\le \frac{(1 - 3w/2)\Dsw}{2} \approx 0.045746416715, \label{eq:s81_scc}
+\end{align}
+corresponding to $\Dpre \le 0.11912770702353$ in general~\eqref{eq:s81_general} and $\Dpre \le 0.11240086931304$ whenever the essential dependency graph given $W$ is strongly connected (SCC)~\eqref{eq:s81_scc}~\cite{s81_82_85}.
+\end{theorem}
+
+\begin{IEEEproof}[Proof Sketch]
+Two analytical ingredients establish \eqref{eq:s81_formula}:
+\begin{enumerate}
+    \item \emph{Block-Gibbs replacement at $O(\eta)$ error:} Conditioning \eqref{eq:s80_layered_entropy} on the realizations of a chosen subset $J$ of whole good blocks plus all exception vertices $B_{z_C}$, choosing $J$ via a random permutation over the $b$ good blocks (taking all exceptions and the first $h = \lceil b/2 \rceil$ blocks) places any target good block before at most two specified companion blocks with probability $\ge 1/60$. Summing chain-rule KL terms and applying Pinsker's inequality shows that replacing conditional residual laws on target blocks (given $W, t$, exceptions, and up to $2$ partner blocks) by independent Gibbs laws changes any $[0,1]$-bounded average loss by $O(\eta)$. In particular, $D_2 = e + (e_{\Ablock} - e)\frac{4\Eop[a]}{N} + O(\eta) = \gammas + O(\eta)$ gives $4\Eop[a]/N = w + O(\eta)$, where $e_{\Ablock} \approx 0.1043388351$ is the $\Ablock$-quad Gibbs error.
+    \item \emph{Two-candidate lower bound:} A pre-selected decoder can read at most two addresses. For any $i \in V_2(H)$ whose two candidates are $j_0, j_1$, if both $j_0, j_1$ lie in good $\Pblock$-pairs, replacing the joint law by two independent $\Pblock$-pairs incurs $O(\eta)$ error. Writing $s \ge w_{ij_0}$ and $1-s \ge w_{ij_1}$ for the partner-matching probabilities, each candidate bit is independent $\mathrm{Bernoulli}(p)$, while the target conditional probability of $1$ given partner bit $0$ or $1$ is $\theta_0 = \frac{\qs \rs^2}{1+\qs \rs^2} \approx 0.03513$ or $\theta_1 = \frac{\qs^2}{\qs^2+\qs \rs^2} \approx 0.84910$, with $\theta_0 + \theta_1 < 1$. At $s = 1/2$, opposite partner answers give posterior $(\theta_0 + \theta_1)/2 < 1/2$ (optimal guess $0$), yielding midpoint excess error $p(1-p)(2\theta_1 - 1) = (1-p)\Dsw$. By concavity of the Bayes error in $s$, the excess error is at least $2(1-p)\Dsw \min(s, 1-s) \ge \Dsw \min(w_{ij_0}, w_{ij_1})$. An achievable pre-selected decoder simply reads the selector in $C$ and the heavier-weight neighbor, outputting $0$ otherwise, matching \eqref{eq:s81_formula}.
+\end{enumerate}
+For \eqref{eq:s81_general}, $|V_2(H)| \le N - 4a$ and $\min(w_{ij_0}, w_{ij_1}) \le 1/2$ give $(1 - w)\Dsw/2$. Under SCC, let $H$ have $l$ path components (including single edges) and $h' \le |C| + B_{z_C}$ vertices outside $H$ and initial $\Ablock$. Every initial $\Ablock$-quad and every path component in $H$ requires at least one incoming read from outside (except at most one component spanning the whole graph). Because $\Ablock$-quads only read $C$ externally and internal $H$-vertices only read $H$-neighbors and $C$, the remaining incoming reads come from path endpoints (at most $1$ each) or $h'$-vertices (at most $3$ each), forcing $a + l - 1 \le 2l + 3h'$, i.e., $l \ge a - 3h' - 1$. Since path endpoints have degree $1$ in $H$, $|V_2(H)| \le N - 4a - 2l \le N - 6a + 6h' + 2$, yielding \eqref{eq:s81_scc}.
+\end{IEEEproof}
+
+\subsection{Explicit 4-Special-Coordinate Coset Constructions}
+\begin{theorem}[Achievability of Full Switching Ceilings, Supplement~82]
+\label{thm:s82_constructions}
+For every sufficiently large $n$, there exist two explicit deterministic-codebook schemes (general and SCC) with
+\begin{equation}
+    \Rscheme_n = \gammas + \frac{\ln n}{4\Ss n} + O(1/n)
+\end{equation}
+in which \emph{every} target tree across every archive value $M$ has three essential inputs on the realized residual support (hence strictly requires adaptive second-address switching), both banks contain linearly many addresses of linear fanout and linearly many unilateral edges, and $\Dpre - D_2$ achieves the respective ceilings \eqref{eq:s81_general} and \eqref{eq:s81_scc} (with the second scheme strongly connected for every $M$).
+\end{theorem}
+
+\begin{IEEEproof}[Construction Overview]
+Set $m = n - 2$ and designate two special coordinates $s, j$ per bank, leaving $m$ data coordinates partitioned into $a \approx wm/2$ $\Ablock$-quads ($u_h, v_h$), $b$ connector positions ($b = 0$ general; $b = a$ SCC), and $l = m - 2a - b$ ring positions $p_i$. Writing $\Tgate(u,v,w) := (1-u)v + u w$ (first reading $u$ on the surviving bank, then reading $v$ or $w$), the residual read rules are:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Destroyed bit} & \textbf{$X$ destroyed} & \textbf{$Y$ destroyed} \\
+\midrule
+$p_i$ & $\Tgate(z_s, z_{p_i}, z_{p_{i+1}})$ & $\Tgate(z_s, z_{p_i}, z_{p_{i-1}})$ \\
+$c_h$ (SCC only) & $\Tgate(z_j, z_{c_h}, z_{u_h})$ & $\Tgate(z_j, z_{c_h}, z_{c_{h+1}})$ \\
+$u_h, v_h$ & $\Tgate(z_{u_h}, z_j, z_{v_h})$ & $\Tgate(z_{u_h}, z_j, z_{v_h})$ \\
+$s$ & $\Tgate(z_s, z_j, z_{p_1})$ & $\Tgate(z_s, z_j, z_{p_1})$ \\
+$j$ & $\Tgate(z_j, z_s, z_{d_1})$ & $\Tgate(z_j, z_s, z_{d_1})$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+where $d_1 = c_1$ (SCC) or $u_1$ (general). Fix an $(m-1)$-dimensional linear subspace $L \subset \Ftwo^{2m}$ of minimum nonzero weight $> 10$, with $Q = 2^{m+1}$ cosets $K$. Pre-select a representative $R_{S,K} \in K$ for each $(S,K) \in \{0,1\}\times \Ftwo^{2m}/L$ and designate $\lceil Q/m\rceil$ cosets as $J = 1$. Given source data $V \in K$ and $S = X_s$, seal the exact $n$-bit index
+\begin{equation}
+    M = \bigl(V \oplus R_{S,K},\; X_s \oplus Y_s,\; X_j \oplus J,\; Y_j \oplus J\bigr),
+\end{equation}
+where $V \oplus R_{S,K} \in L$ uses $m - 1$ basis bits, so $M \in \Ftwo^n$ is uniform and independent of $(S, K)$ (making $(z_s, z_j) = (S, J)$ across both banks, with $S \sim \mathrm{Ber}(1/2)$ independent of $J \sim \mathrm{Ber}(\lceil Q/m\rceil / Q)$). Representatives $R_{S,K}$ are chosen via the second-moment coset-hitting bound $\frac{2^{m-1}-1}{2^{2m}-1} < \frac{1}{Q}$ and deterministic sign-balancing to match the Supplement~78 energy band $T_0 + \frac{1}{2}\ln m + O(1)$, while reserving $O(m^2)$ disjoint cosets for all words $(b,0),(0,b)$ ($J=0$) and $(b,g),(g,b)$ ($J=1$) with $\mathrm{wt}(b)\le 2, \mathrm{wt}(g)=3$. This guarantees that for \emph{every} $M$, all $8$ truth assignments on the $3$ inputs of every tree appear on the realized support. Since $C = \{s_X, s_Y, j_X, j_Y\}$ is an exact minimum pinning set of size $4$ and ring nodes switch between $p_i$ and $p_{i\pm 1}$ with probability $1/2$ each, \eqref{eq:s81_formula} gives $\Dpre = \gammas + \frac{l}{2n}\Dsw + O(n^{-1/2})$, matching \eqref{eq:s81_general} and \eqref{eq:s81_scc}.
+\end{IEEEproof}
+
+\subsection{Precision Conflict at \texorpdfstring{$R_n + o(1/n)$}{Rn + o(1/n)}}
+Requiring regret within $o(1/n)$ of $R_n$ strictly depresses the switching ceilings of Theorem~\ref{thm:s81_switching}~\cite{s81_82_85}. Define on $p \in [0, 1/2]$ the selector information cost
+\begin{align}
+    f(p) &:= 2\ellc + 2\as p - h(p), \qquad p_0 := 1 - \cs^{-2}, \nonumber\\
+    g(p) &:= \begin{cases} p f'(p_0), & 0 \le p \le p_0,\\ f(p), & p_0 \le p \le 1/2, \end{cases}
+    \label{eq:s85_fg}
+\end{align}
+where $h(p) = -p\ln p - (1-p)\ln(1-p)$ is binary entropy in nats and $f'(p_0) = \ln(1 + 2\rs^2/\qs) > 0$, making $g$ increasing, convex, and nonnegative.
+
+\begin{theorem}[Precision-Switching Tradeoff, Supplement~85]
+\label{thm:s85_conflict}
+Let $m_{\mathrm{loc}} = 0$ (unconstrained), $m_{\mathrm{loc}} = 1$ (one specified bank has all trees with $3$ essential inputs), or $m_{\mathrm{loc}} = 2$ (both banks have full $3$-input switching, or the graph is SCC), with $\rho = 1 - 3w/2$ for SCC and $\rho = 1 - w$ otherwise. Whenever $n(\Rscheme_n - R_n)$ is bounded and $\Dpre - D_2 \to \Asw$, one has $0 \le \Asw \le \rho \Dsw / 2$ and
+\begin{equation}
+    2\Ss \liminf_{n\to\infty} n(\Rscheme_n - R_n) \ge m_{\mathrm{loc}}\ellc + g\!\left(\frac{\Asw}{\rho \Dsw}\right) - (1 - \gammaE + 2\epsilon).
+    \label{eq:s85_tradeoff}
+\end{equation}
+Consequently, when $\Rscheme_n = R_n + o(1/n)$, the asymptotic switching ceilings $\limsup (\Dpre - D_2)$ strictly drop to:
+\begin{itemize}
+    \item $0.04942733$ ($4.9427\%$) for one-sided full switching ($p_1 < 0.470976326032$);
+    \item $0.03932820$ ($3.9328\%$) for two-sided full switching ($p_2 < 0.374745136358$);
+    \item $0.03428650$ ($3.4287\%$) for SCC graphs.
+\end{itemize}
+Conversely, attaining the S81 ceilings \eqref{eq:s81_general} or \eqref{eq:s81_scc} forces $\liminf n(\Rscheme_n - R_n) \ge 0.01079663$ (one-sided) and $\ge 0.04064134$ (two-sided/SCC).
+\end{theorem}
+
+\begin{IEEEproof}[Proof Outline]
+From \eqref{eq:s84_joint_loss}, $\mathcal{L}(W) := -\ln\Omega(G) + K_T$ satisfies $\Eop[\mathcal{L}(W)] \le 2n\Ss(\Rscheme_n - R_n) + (1 - \gammaE + 2\epsilon) + o(1)$ (extending to private encoder randomness via $H_\circ = N\ln 2 + \ln\Prob(M,T\mid U)$). For any subset $S \subseteq C$ selected as a function of $W$, pinning $S$ to $s \in \{0,1\}^{|S|}$ and applying Theorem~\ref{thm:s79_blackbox} to the remainder yields $\Omega(G)\nu_{W,S}(s) \le \qs^{|s|}/\cs^{|S|}$, so KL projection onto $S$ gives
+\begin{equation}
+    \mathcal{L}(W) \ge |S|\ellc + \as \Eop_{P_S}[|s|] - H(P_S),
+    \label{eq:s85_pin_cost}
+\end{equation}
+additive over disjoint subsets of $S$. Under full switching in one (resp.\ two) banks, every initial $\Ablock$-quad needs a distinct external $C$-bit whose failure destroys the quad; under SCC, incoming-edge counting ($b - 4h' - 1$ path endpoints per side) locates one low-entropy $C$-bit per bank. Choosing one candidate per bank with error probability $\le \tau^2 = N^{-1/2}$ yields $m_{\mathrm{loc}}$ low-entropy bits contributing $m_{\mathrm{loc}}\ellc - o(1)$ to \eqref{eq:s85_pin_cost}. Independently, picking the degree-$2$ vertex $i \in V_2(H)$ maximizing $p_i = \min(w_{ij_0}, w_{ij_1})$ among well-behaved vertices ($d \le \tau = N^{-1/4}$) with $P := \max p_i > 2\tau$ gives two distinct opposite-bank selectors $U', V' \in C$ whose relabeled choices agree except with probability $\le 2\tau$, contributing $2\ellc + 2\as P - h(P) - o(1) \ge g(P) - o(1)$. Since $\Dpre - D_2 \le \rho \Dsw \Eop[P] + o(1)$, convexity and monotonicity of $g$ yield \eqref{eq:s85_tradeoff}. Solving $f(p_m) = 1 - \gammaE + 2\epsilon - m\ellc$ gives the three tightened ceilings.
+\end{IEEEproof}
+
+\section{Reuse-Cap Phase Transitions and Joint Achievable Regions}
+\label{sec:reuse}
+
+\subsection{Necessary Two-Sided Linear Reuse}
+Given $W = (U, M)$, let $T_X(W)$ denote the maximum over addresses $s$ in bank $X$ of the fraction (divided by $n$) of $Y$-targets $i$ whose tree first reads $s$, has three essential inputs, and is never read back (even redundantly) by $s$'s reverse tree. Define $T_Y(W)$ symmetrically and set
+\begin{equation}
+    T(W) := \min\{T_X(W), T_Y(W)\}.
+\end{equation}
+Let $p_c \in (p_0, 1/2)$ be the unique root of $2f(p_c) = p_c f'(p_c)$ ($p_c \approx 0.29738068$), set $\chi := p_c^2 / f(p_c) \approx 0.81975762$, and define the convex lower envelope of $\sqrt{f}$:
+\begin{equation}
+    \Phi(p) := \begin{cases} p / \sqrt{\chi}, & 0 \le p \le p_c,\\ \sqrt{f(p)}, & p_c \le p \le 1/2. \end{cases}
+\end{equation}
+
+\begin{theorem}[Simultaneous Two-Sided Linear Reuse, Supplement~86]
+\label{thm:s86_reuse}
+If $n(\Rscheme_n - R_n)$ is bounded and $\Dpre - D_2 \to \Asw > 0$, then $\liminf_{n\to\infty} \Eop[T] > 0$: specifically, with $L_m := 1 - \gammaE + 2\epsilon + 2\Ss \limsup n(\Rscheme_n - R_n) - m_{\mathrm{loc}}\ellc$ and $\lambda_{\mathrm{s86}} := 2\ellc - \ln(1+\qs^2) \approx 0.05868106$,
+\begin{equation}
+    \liminf_{n\to\infty} \Eop[T] \ge \frac{\rho}{L_m}\,\Phi\!\left(\frac{\Asw}{\rho\Dsw}\right)^2 \ge \frac{\Asw^2}{\chi L_m \rho \Dsw^2} =: K \Asw^2.
+    \label{eq:s86_reuse_lb}
+\end{equation}
+At $\Rscheme_n = R_n + o(1/n)$, $K = 208.51$ (unconstrained), $293.60$ (one-bank full switching), $496.02$ (two-bank full switching), and $568.96$ (SCC), with expected major-selector count on the busier side bounded above by $7.20479$, $5.11672$, $3.02865$, and $3.02865$, respectively. At the unconstrained maximum switching gain $\Asw = (1-w)\Dsw/2$, $\liminf \Eop[T] > 0.6487$.
+\end{theorem}
+
+\begin{IEEEproof}[Proof Sketch]
+Grouping all $V_2(H)$-vertices that survive $\tau$-filtering and are not read back by their $C$-selector into a bipartite graph of \emph{major selectors} $S_X, S_Y$, edge synchronization bounds the joint entropy of each connected component of size $r$ by $h(x_s) + (r-1)h(2\tau)$ from its minimum-entropy root, yielding $\limsup \Eop\sum_{s\in S_B} g(x_s) \le L_m$ and $\limsup \lambda_{\mathrm{s86}}\Eop|S_B| \le L_m$ for $B \in \{X,Y\}$. Picking $B$ attaining $T = T_B$ and writing $Y_B = \sum_{s\in S_B} r_s x_s$ ($\Eop Y_B \to \Asw/\Dsw$, $r_s \le T$, $\sum r_s \le R \to \rho$), convexity of $g$ gives $R g(Y_B/R) \le T \sum_{s\in S_B} g(x_s)$. Taking square roots, using $\Phi \le \sqrt{g}$ and Cauchy--Schwarz gives \eqref{eq:s86_reuse_lb}.
+\end{IEEEproof}
+
+\subsection{Exact \texorpdfstring{$1/B_n$}{1/Bn} Reuse-Cap Phase Transitions}
+Now impose an explicit sublinear degree cap $B_n \to \infty$ with $B_n = o(n)$~\cite{s86_88}. Let $D_{\max}(W)$ denote the maximum number of query trees across both banks that ever read a single physical address (on either branch, even on zero-probability paths).
+
+\begin{theorem}[Reuse-Cap Phase Transitions, Supplements~87 \& 88]
+\label{thm:s87_s88_caps}
+Let $B_n \to \infty$, $B_n = o(n)$, and $\Asw = \rho\Dsw x$ with $x \in [0, 1/2]$.
+\begin{enumerate}
+    \item \emph{Unconstrained class (S87, $\rho = 1-w$):} Among schemes with $\Dpre - D_2 \to \Asw$,
+    \begin{align}
+        \min \liminf_{n\to\infty} B_n(\Rscheme_n - R_n) &= \frac{\rho\, g(x)}{2\Ss} && \text{(per-index)}, \\
+        \min \liminf_{n\to\infty} B_n(\Rscheme_n - R_n) &= \frac{\rho\, \Phi(x)^2}{2\Ss} && \text{(average)},
+    \end{align}
+    under the per-index cap $D_{\max}(W) \le B_n$ and the average cap $\Eop[D_{\max}(W)] \le B_n$, respectively.
+    The per-index curve leaves linearity at $\Asw = \rho\Dsw p_0 \approx 0.02280935$, the average-cap curve merges with it at $\Asw = \rho\Dsw p_c \approx 0.03120906$, and at maximum gain $\Asw \approx 0.05247325$ ($x = 1/2$) both equal $0.066802175409694\ldots / B_n$.
+
+    \item \emph{Structural classes (S88):} Specify $(t, \rho)$ as $(2, 1-w)$ for two-sided full switching, $(1, 1-3w/2)$ for SCC, and $(2, 1-3w/2)$ for both. Let $F(x) := t(1-\rho)\ellc + \rho f(x)$. Then the exact per-index and average-cap minima of $\liminf B_n(\Rscheme_n - R_n)$ are $H(x)/(2\Ss)$ and $K(x)^2/(2\Ss)$, where $H = K^2 = F$ when $t=2$, and when $t=1$ (with $p_1 = 1 - \cs^{-1}$ and $p_2 \in (p_1, p_*)$ solving $2F(p_2) - 2\sqrt{\ellc F(p_2)} = p_2 F'(p_2)$):
+    \begin{align*}
+        H(x) &= \begin{cases} \ellc + \rho x f'(p_1), & x < p_1,\\ F(x), & x \ge p_1, \end{cases} \\
+        K(x) &= \begin{cases} \sqrt{\ellc} + \frac{x}{p_2}\bigl(\sqrt{F(p_2)} - \sqrt{\ellc}\bigr), & x < p_2,\\ \sqrt{F(x)}, & x \ge p_2. \end{cases}
+    \end{align*}
+    Even without prescribing $\Asw$, minimizing $\liminf B_n(\Rscheme_n - R_n)$ forces $\Asw \to \rho\Dsw p_*$ with $p_* := \frac{\qs^2}{1+\qs^2} \approx 0.17004119$, giving minimum coefficients and forced switching gains:
+    \begin{center}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Class $(t,\rho)$} & \textbf{Min $1/B_n$ Coeff.} & \textbf{Forced $\Asw$ (pp)} \\
+    \midrule
+    Full switching $(2, 1-w)$ & $0.02355699604920$ & $1.78452293031\%$ \\
+    SCC $(1, 1-3w/2)$ & $0.01905341970248$ & $1.55575503180\%$ \\
+    Both $(2, 1-3w/2)$ & $0.02818901131291$ & $1.55575503180\%$ \\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=\columnwidth,
+    height=6.0cm,
+    xlabel={Same-Archive Switching Gain $A_{\mathrm{sw}}$ (percentage points)},
+    ylabel={Min.\ Excess Regret Coeff.\ $B_n(\mathcal{R}_n - R_n)$},
+    xmin=0, xmax=5.35,
+    ymin=0, ymax=0.070,
+    grid=major,
+    grid style={dashed, gray!30},
+    legend pos=north west,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.9, draw opacity=1},
+    tick label style={font=\footnotesize},
+    label style={font=\footnotesize},
+    yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=3}
+]
+% S87 Per-index curve rho*g(x)/(2S*)
+\addplot[thick, blue, mark=none] coordinates {
+    (0.0, 0.0)
+    (0.5, 0.00280892)
+    (1.0, 0.00561785)
+    (1.5, 0.00842677)
+    (2.0, 0.01123570)
+    (2.280935, 0.01281397)
+    (2.5, 0.01428746)
+    (3.0, 0.01935571)
+    (3.120906, 0.02096443)
+    (3.5, 0.02685360)
+    (4.0, 0.03580353)
+    (4.5, 0.04687402)
+    (5.0, 0.05977455)
+    (5.247325, 0.06680218)
+};
+\addlegendentry{S87 Per-index $\rho g(x)/(2S_*)$}
+
+% S87 Average curve rho*Phi(x)^2/(2S*)
+\addplot[thick, red, dashed, mark=none] coordinates {
+    (0.0, 0.0)
+    (0.5, 0.00053681)
+    (1.0, 0.00214723)
+    (1.5, 0.00483126)
+    (2.0, 0.00858891)
+    (2.5, 0.01342017)
+    (3.0, 0.01932505)
+    (3.120906, 0.02096443)
+    (3.5, 0.02685360)
+    (4.0, 0.03580353)
+    (4.5, 0.04687402)
+    (5.0, 0.05977455)
+    (5.247325, 0.06680218)
+};
+\addlegendentry{S87 Average $\rho \Phi(x)^2/(2S_*)$}
+
+% S88 SCC Per-index H(x)/(2S*)
+\addplot[thick, teal, mark=none] coordinates {
+    (0.0, 0.02984471)
+    (0.3, 0.02733885)
+    (0.6, 0.02483299)
+    (1.0, 0.02149184)
+    (1.055102, 0.02103067)
+    (1.2, 0.02002128)
+    (1.5, 0.01907587)
+    (1.555755, 0.01905342)
+    (2.0, 0.02037207)
+    (2.5, 0.02418910)
+    (3.0, 0.03039270)
+    (3.5, 0.03915020)
+    (4.0, 0.05188231)
+    (4.574642, 0.06737403)
+};
+\addlegendentry{S88 SCC Per-index $H(x)/(2S_*)$}
+
+% S88 SCC Average K(x)^2/(2S*)
+\addplot[thick, orange, dotted, line width=1.1pt, mark=none] coordinates {
+    (0.0, 0.02984471)
+    (0.3, 0.02717775)
+    (0.6, 0.02463560)
+    (1.0, 0.02144020)
+    (1.094804, 0.02073981)
+    (1.2, 0.02002128)
+    (1.5, 0.01907587)
+    (1.555755, 0.01905342)
+    (2.0, 0.02037207)
+    (2.5, 0.02418910)
+    (3.0, 0.03039270)
+    (3.5, 0.03915020)
+    (4.0, 0.05188231)
+    (4.574642, 0.06737403)
+};
+\addlegendentry{S88 SCC Average $K(x)^2/(2S_*)$}
+
+% Key markers
+\addplot[only marks, mark=*, mark size=1.5pt, black] coordinates {
+    (2.280935, 0.01281397)
+    (3.120906, 0.02096443)
+    (5.247325, 0.06680218)
+    (1.555755, 0.01905342)
+};
+\node[font=\tiny, anchor=west] at (axis cs:5.247325,0.06680218) {};
+\node[font=\tiny, anchor=north west] at (axis cs:2.28,0.0125) {$2.281\%$};
+\node[font=\tiny, anchor=south east] at (axis cs:3.12,0.0225) {$3.121\%$};
+\node[font=\tiny, anchor=north] at (axis cs:1.56,0.0185) {SCC min $1.556\%$};
+\node[font=\tiny, anchor=east] at (axis cs:5.18,0.0668) {$0.06680/B_n$};
+\end{axis}
+\end{tikzpicture}
+\caption{Exact $1/B_n$ reuse-cap phase-transition curves from Supplements~87 and~88. In the unconstrained class (S87), the per-index and average-cap curves separate below $3.1209\%$ and share the exact peak coefficient $0.0668021754/B_n$ at $5.2473\%$. Under strong connectivity (S88), any scheme achieving $\mathcal{R}_n = R_n^{\mathrm{SCC}} + o(1/B_n)$ is forced to the unique minimum at $1.5558\%$ switching gain ($0.01905342/B_n$).}
+\label{fig:phase_transition}
+\end{figure}
+
+\begin{IEEEproof}[Proof Outline]
+In the converse, for $B_n(\Rscheme_n - R_n)$ bounded ($z := n/B_n \to \infty$), Theorem~\ref{thm:s80_archive_actual} bounds $\Eop[|C| + B_t] = O(z)$, while the revealed-layer bound \eqref{eq:s84_joint_loss} gives $\Eop[\mathcal{L}] \le 2n\Ss(\Rscheme_n - R_n) + O(\ln(1+z))$ and $R' \to \rho$ in $L^1$ for the average-cap case (via $s_{\Ablock} \ne s_{\Pblock}$). Choosing $\tau = B_n^{-1/4}$ and summing selector synchronization costs together with $t(1-\alpha)$ low-probability demands ($t \in \{0,1,2\}$) per $W$ yields $\frac{D Q}{n} + e(W) \ge H_R(Y/R)$ with $\Eop[e] = o(1)$, whose expectation (resp.\ square-root Cauchy--Schwarz bound) matches the per-index (resp.\ average) curve.
+
+For achievability, select $k = \lceil \alpha n/(B_n - 16)\rceil$ selector bits and $l = \lceil t(1-\alpha)n/(2(B_n - 16))\rceil$ helper bits per bank, splitting the $r$-bit ring budget evenly across $k$ small rings of length $\le B_n - 16$ (each served by one selector pair $s_i$), and cycling $\Ablock$/connector helper requests across the $l$ helper pairs $j_i$. A single $\Ftwo^{2n}$ coset codebook with fixed weight $j = \lfloor pk\rfloor$ on $S_X = S_Y$ achieves $\limsup B_n(\Rscheme_n - R_n) \le \frac{t(1-\alpha)\ellc + \alpha f(p)}{2\Ss}$ and $G_n \to \alpha p \Dsw$, while the uniform-subset KL bound on the data given $(S_X, S_Y)$ prevents concentrating the $j$ ones on fixed coordinates ($k^{-1}\sum_i |p_i - p| \to 0$). Convexifying via public-coin time-sharing over two sub-caps proportional to $\sqrt{L}$ and $\sqrt{F(p_2)}$ (or $D \le 2$ $\Pblock/\Ablock$) achieves the exact average-cap curves $\Phi(x)^2$ and $K(x)^2$. Figure~\ref{fig:phase_transition} plots the resulting phase transitions.
+\end{IEEEproof}
+
+\subsection{3D Joint Achievable Region and 5-Vertex Minimization}
+Let $s(W)$ be the fraction of the $N = 2n$ trees having $3$ essential inputs, and $u(W)$ be the fraction of all $N$ trees whose first read is $3$-input and unilateral (its target is never read by the reverse tree of its first-read address); write $v(W) := s(W) - u(W)$.
+
+\begin{theorem}[3D Joint Region and 5-Vertex Reuse Minimization, Supplements~89 \& 90~\cite{s89_90}]
+\label{thm:s89_s90_joint}
+Define $(u_0, \delta, r(u)) = (0, 0, u)$ for general schemes and $((1-w/2)/2, w/4, 2u - 1 + w/2)$ for SCC schemes, with $\rho_0 := 1 - w$.
+\begin{enumerate}
+    \item \emph{Exact 3D achievable polytope (S89):} The set of limit points $(s, u, y)$ of $(\Eop s(W), \Eop u(W), G_n/\Dsw)$ across all schemes with $\Rscheme_n \to \gammas$ (and identically with $\Rscheme_n = R_n + O(1/n)$) is precisely
+    \begin{equation}
+        u_0 \le u \le \rho_0, \qquad u + \delta \le s \le 1, \qquad 0 \le y \le \frac{r(u)}{2}.
+        \label{eq:s89_polytope}
+    \end{equation}
+    In particular, SCC requires $u \ge 0.4489826257 + y$ and $s \ge \frac{1}{2} + y$. Moreover, under SCC with $C_* := \limsup n(\Rscheme_n - R_n) < \infty$, simultaneous two-sided linear reuse satisfies
+    \begin{align}
+        \liminf_{n\to\infty} \Eop[T] &\ge \frac{w}{2}\,\psi(M_*) > 0, \nonumber\\
+        M_* &:= \frac{1 - \gammaE + 2\epsilon + 2\Ss C_* - g(y/\rho_s)}{\ellc} - 1,
+        \label{eq:s89_scc_reuse}
+    \end{align}
+    where $\rho_s = 1 - 3w/2$ and $\psi$ linearly interpolates $1/m$ at positive integers; at $\Rscheme_n = R_n + o(1/n)$ ($C_* = 0$), $M_* \le 2.4504520$ forces $\liminf \Eop[T] > 0.04335708$.
+
+    \item \emph{Exact 5-vertex reuse minimization (S90):} Under $B_n \to \infty$, $B_n = o(n)$, and $(\Eop u(W), \Eop v(W), G_n/\Dsw) \to (u, v, y)$ in the compact domain $u_0 \le u \le \rho_0$, $\delta \le v \le 1 - u$, $0 \le y \le r(u)/2$, define
+    \begin{align}
+        C(u, v, y) &:= 2\ellc\bigl[u + v + (v - w)_+\bigr] \nonumber\\
+        &\quad + 2\as y - r(u) h\!\left(\frac{y}{r(u)}\right).
+        \label{eq:s90_cost}
+    \end{align}
+    Then $\min \liminf B_n(\Rscheme_n - R_n)$ equals $C(u,v,y)/(2\Ss)$ under per-index cap $D_{\max}(W) \le B_n$ (or average cap with $(u(W),v(W)) \stackrel{\mathbb{P}}{\to} (u,v)$), and equals $K(u,v,y)^2/(2\Ss)$ under expectation-only average cap $\Eop[D_{\max}(W)] \le B_n$, where
+    \begin{multline}
+        K(u, v, y) := \min\Biggl\{\sum_{j=1}^5 \theta_j \sqrt{C(u_j, v_j, y_j)} \;:\; \theta_j \ge 0, \\
+        \sum_{j=1}^5 \theta_j = 1,\; 0 \le y_j \le \frac{r(u_j)}{2}, \\
+        \sum_{j=1}^5 \theta_j(u_j, v_j, y_j) = (u, v, y)\Biggr\}
+        \label{eq:s90_5vertex}
+    \end{multline}
+    optimizes over the five extremal vertices $(u_j, v_j) \in \{(u_0, \delta), (\rho_0, \delta), (u_0, w), (\rho_0, w), (u_0, 1 - u_0)\}$. Without prescribing $y$, every minimizing sequence satisfies $G_n \to \Dsw r(u) \frac{\qs^2}{1+\qs^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}[Proof Sketch]
+In \eqref{eq:s90_cost}, the crucial $(v - w)_+$ surcharge arises because any $H$-endpoint with three essential inputs whose first read lies outside $C_0$ must first read its unique partner; forcing both branches to stay constant after a pin requires two \emph{distinct} low-probability helper addresses in $C_0$ (realized in the achievability construction by $\Ugate(c_h, j_i, j_{i'}) := \Tgate(c_h, j_i, 1 - j_{i'})$ with $i \ne i'$), doubling the marginal cost of $v$ once $v$ exceeds the $\Ablock$-capacity $w$. Splitting $(U, V, Y)$ across the rectangle $V \le w$ and triangle $V \ge w$ at fixed $p = Y/r(U)$ (along which $C(U, V, r(U)p)$ is affine in $(U,V)$) and using convexity of $\sqrt{C}$ in $y$ reduces the average-cap lower bound to the five vertices in \eqref{eq:s90_5vertex}, matched by five-component public-coin mixing. For \eqref{eq:s89_scc_reuse}, collecting the $J_X, J_Y$ unilateral selector sets of size $m = \max(1, |J_X|, |J_Y|)$ alongside the synchronization pair in \eqref{eq:s85_pin_cost} bounds $\limsup \Eop[m] \le M_*$ and applies Jensen's inequality to $\psi$.
+\end{IEEEproof}
+
+\section{Directional Rigidity and Unbalanced-Length Reduction}
+\label{sec:directional}
+
+\subsection{Directional Rigidity and Four-Proportion Achievable Region}
+Let $D_{0,i}(W)$, $D_{2,i}(W)$, and $G_i(W) := D_{\mathrm{pre},i}(W) - D_{2,i}(W)$ denote the per-bank error rates and same-archive switching gains conditioned on $W = (U, M)$ and destroyed bank $i \in \{X, Y\}$. Similarly, let $u_i(W)$ and $v_i(W)$ count the unilateral-first-read and reverse-read $3$-input trees with target in bank $i$, normalized by $n$ (so $u(W) = \frac{1}{2}(u_X(W) + u_Y(W))$).
+
+\begin{theorem}[Directional Rigidity and 4-Proportion Region, Supplement~91~\cite{s91_92}]
+\label{thm:s91_directional}
+Let $\Rscheme_n \to \gammas$, $z := 1 + n(\Rscheme_n - R_n)$, and $\eta := \sqrt{z/n} \to 0$. Then:
+\begin{enumerate}
+    \item \emph{Directional rigidity:} Even under arbitrarily asymmetric read rules,
+    \begin{multline}
+        \Eop\bigl[|D_{0,X}(W) - D_{0,Y}(W)| + |D_{2,X}(W) - D_{2,Y}(W)| \\
+        + |G_X(W) - G_Y(W)|\bigr] = O(\eta).
+        \label{eq:s91_rigidity}
+    \end{multline}
+    In particular, $G_X$ and $G_Y$ converge to the exact same limit $\Dsw y$ (at rate $O(n^{-1/2})$ when $\Rscheme_n = R_n + O(1/n)$).
+    \item \emph{4-proportion achievable region:} Writing $b_0 := w/2$ and $\rho_0 := 1 - w$, the limit points $(u_X, v_X, u_Y, v_Y, y)$ attainable with $\Rscheme_n = R_n + O(1/n)$ are characterized by $0 \le u_i \le \rho_0$, $0 \le v_i \le 1 - u_i$, $0 \le 2y \le r$, where $r = \min(u_X, u_Y)$ in general, and $r = u_X + u_Y - 1 + b_0$ with $v_X + v_Y \ge b_0$ under SCC.
+    \item \emph{Finite-remainder penalty:} If $(u_i(W), v_i(W)) \stackrel{\Prob}{\to} (u_i, v_i)$ and $G_n \to \Dsw y$, setting $m_i := \ind\{u_i + v_i > r\} + \ind\{v_i > w\}$ gives
+    \begin{align}
+        2\Ss \liminf_{n\to\infty} n(\Rscheme_n - R_n) &\ge (m_X + m_Y)\ellc + g(y/r) \nonumber\\
+        &\quad - (1 - \gammaE + 2\epsilon).
+        \label{eq:s91_penalty}
+    \end{align}
+    Whenever $v_X(W)$ and $v_Y(W)$ converge in probability strictly above $w$, $m_X = m_Y = 2$, forcing $\liminf n(\Rscheme_n - R_n) \ge \frac{4\ellc - (1 - \gammaE + 2\epsilon)}{2\Ss} > 0.01640109$.
+\end{enumerate}
+\end{theorem}
+
+\begin{IEEEproof}[Proof Sketch]
+Applying the single-direction block-Gibbs replacement estimate of Theorem~\ref{thm:s81_switching} to each bank separately shows $G_i(W) = \frac{\Dsw}{n}\sum_{j \in i\text{-bank }\Pblock} p_j + O_{L^1}(\eta)$. Because every $\Pblock$-edge $\{j, \ell\}$ in $H$ joins opposite banks and contributes identically to both sides, $0 \le \sum_\ell \min(w_{j\ell}, 1 - w_{j\ell}) - 2p_j \le d_j$ sums across the $X$-bank and $Y$-bank to within $\frac{1}{2}\Eop[B_t \mid W] = O(z)$, proving \eqref{eq:s91_rigidity}. The 4-proportion region allocates connectors, $\Ablock$-selector swaps, and $\Ugate$-gates asymmetrically between banks while reserving $r_0 \approx rm$ ring pairs. Finally, $u_i + v_i > r$ and $v_i > w$ each force a distinct low-probability helper address in the opposite bank, producing $m_X + m_Y$ disjoint helper pins in \eqref{eq:s85_pin_cost} and yielding \eqref{eq:s91_penalty}.
+\end{IEEEproof}
+
+\subsection{Asymmetric Reuse Caps and Unbalanced-Length Partition Constants}
+When opposite-bank request densities $M_i := u_i + v_i + (v_i - w)_+$ differ ($M_X \ne M_Y$), deleting the $\beta_i := M_i - r$ helper addresses leaves the two banks with \emph{unequal lengths}. Supplement~92 reduces the entire imbalance penalty to two intrinsic graph constants.
+
+\begin{definition}[Unbalanced-Length Partition Constants, Supplement~92~\cite{s91_92}]
+\label{def:s92_kappa}
+Over all finite strongly connected two-bank depth-$2$ graphs $H$ with $d(H) := |n_X(H) - n_Y(H)| > 0$ (including single-vertex constant graphs with one empty bank), define
+\begin{align}
+    \kappa_0 &:= \inf_{H \text{ SCC},\, d(H)>0} \frac{-\ln \Omega(H)}{d(H)}, \nonumber\\
+    \kappa_1 &:= \inf_{\substack{H \text{ SCC},\, d(H)>0\\ H \text{ has an available outlet}}} \frac{-\ln \Omega(H)}{d(H)},
+\end{align}
+where a gate has an \emph{available outlet} if it can accept an additional opposite-bank external essential input while staying depth-$2$ and recovering the original function when that input is set to $0$ (precisely constants, unary gates, and $2$-input gates with a constant branch).
+\end{definition}
+
+By Theorem~\ref{thm:s80_stability} (since $\Pblock$ and $\Ablock$ are balanced, $D(H) \ge d(H)$) and the single constant-$0$ gate (which has an available outlet and $\Omega = (1+\qs\rs)/\cs$), the constants are strictly enclosed in
+\begin{align}
+    0 < \ln(1 + 10^{-11}) &\le \kappa_0 \le \kappa_1 \nonumber\\
+    &\le \ln\!\left(\frac{\cs}{1 + \qs \rs}\right) < 0.001751062.
+    \label{eq:s92_kappa_box}
+\end{align}
+
+\begin{lemma}[Conditioning on Arbitrary Unbalanced Subsets]
+\label{lem:s92_conditioning}
+For any balanced two-bank depth-$2$ graph $G$, any vertex subset $J$ (with bank counts $|J_X|, |J_Y|$), and any assignment on $J$, the reduced graph $H$ obtained by substituting that assignment and deleting $J$ satisfies
+\begin{equation}
+    \Omega(H) \le \exp\bigl\{-\kappa \bigl||J_X| - |J_Y|\bigr|\bigr\},
+    \label{eq:s92_cond_lemma}
+\end{equation}
+with $\kappa = \kappa_0$ in general and $\kappa = \kappa_1$ whenever $G$ is strongly connected.
+\end{lemma}
+
+\begin{IEEEproof}
+Peel source strongly connected components iteratively, summing each component under fixed external values before descending (recursively splitting any component that becomes reducible after substitution). Balanced subgraphs satisfy $\Omega \le 1$ by Theorem~\ref{thm:s79_blackbox}, while unbalanced SCC subgraphs contribute $-\ln\Omega \ge \kappa d$. When $G$ is SCC, every proper nonempty subgraph $S \subset G$ contains a gate originally reading $G \setminus S$; fixing all bits in $G \setminus S$ leaves either a constant, unary, or $2$-input gate with one constant branch, guaranteeing an available outlet. Summing $|n_X - n_Y|$ across components by the triangle inequality gives \eqref{eq:s92_cond_lemma}.
+\end{IEEEproof}
+
+\begin{theorem}[Asymmetric Reuse Cost Reduction, Supplement~92]
+\label{thm:s92_asymmetric}
+In the 4-proportion feasible domain of Theorem~\ref{thm:s91_directional}, set $M_i := u_i + v_i + (v_i - w)_+$, $\beta_i := M_i - r$, and
+\begin{equation}
+    C_\kappa := \ellc(\beta_X + \beta_Y) + r f(y/r) + \kappa |\beta_X - \beta_Y|,
+\end{equation}
+with $\kappa = \kappa_0$ (general) or $\kappa = \kappa_1$ (SCC). Under $B_n \to \infty$, $B_n = o(n)$ and $(\Eop u_i(W), \Eop v_i(W), G_n/\Dsw) \to (u_i, v_i, y)$, the minimum $\liminf B_n(\Rscheme_n - R_n)$ under $D_{\max}(W) \le B_n$ (or $\Eop[D_{\max}(W)] \le B_n$ with convergence in probability of the four proportions) equals $C_\kappa/(2\Ss)$. When $M_X = M_Y$, the formula is completely explicit; when $M_X \ne M_Y$, the constant uncertainty induces width at most $0.00042651 |M_X - M_Y|$. Under expectation-only average cap $\Eop[D_{\max}(W)] \le B_n$, the minimum equals $\frac{1}{2\Ss}\bigl(\min \sum_j \theta_j \sqrt{C_\kappa(t_j, y_j)}\bigr)^2$ over the finite vertex set $\mathcal{T}$ obtained by slicing the 4-proportion polytope along $u_X = u_Y$ (general), $v_i = w$, and $M_X = M_Y$.
+\end{theorem}
+
+\begin{IEEEproof}[Proof Outline]
+Substituting Lemma~\ref{lem:s92_conditioning} into \eqref{eq:s85_pin_cost} strengthens the selector/helper entropy budget to $\widehat{Q} := \frac{1}{2}\sum_{j\in J} f(x_j) + \kappa \bigl||J_X| - |J_Y|\bigr|$, satisfying $\Eop[\widehat{Q}] \le 2n\Ss(\Rscheme_n - R_n) + o(z)$. Letting $n m_X = \sum_{j \in J_Y} a_j$ and $n m_Y = \sum_{j \in J_X} a_j$ count opposite-bank demands ($a_j \le D$), the capacity inequality $D||J_X| - |J_Y|| + \sum_{j\in J}(D - a_j) \ge n |m_X - m_Y|$ together with $\min f / 2 > \kappa$ yields $D\widehat{Q}/n + e(W) \ge C_\kappa(U_X,V_X,U_Y,V_Y,Y)$. For achievability, fix an unbalanced SCC graph $H$ with ratio $\kappa_H = -\ln\Omega(H)/d(H)$ approaching $\kappa$, tile $\lfloor |\ell_X - \ell_Y|/d(H)\rfloor$ copies of $H$ (plus $< d(H)$ constant-$0$ vertices) onto the longer residual bank, and reserve one connector pair per tile to wire an available outlet to a helper bit $j$ in the SCC case. Because the $F$-bit tile partition satisfies $\sum_x e^{-\mathcal{E}_F(x)} = \exp(F\ellc - J)$ with $J = \kappa_H |\ell_X - \ell_Y| + O_H(1)$, summing over all tile words $x$ cancels $F\ellc$ against $2m + F = N - K$ and leaves exact excess cost $z C_{\kappa_H} + o(z)$. Passing along a sequence $\kappa_{H_j} \to \kappa$ with increasing thresholds completes the reduction.
+\end{IEEEproof}
+
+\section{Conclusion and Open Analytical Problems}
+\label{sec:conclusion}
+
+By isolating the Supplement~79 computer-assisted partition theorem and its local perturbation tolerances as an axiomatic interface (Theorems~\ref{thm:s79_blackbox}--\ref{thm:s79_tolerances}), the entire fine-grained analytical theory of two-bank adaptive double-read coding—from $O(1)$ stability and second-order $\frac{\ln n}{4\Ss n}$ asymptotics to same-archive switching separations, exact $1/B_n$ reuse phase transitions, and directional rigidity—follows by purely analytical arguments. Five crisp open problems remain:
+\begin{enumerate}
+    \item \emph{Existence of the second-order constant:} Does $\lim_{n\to\infty}\bigl(n(R_n - \gammas) - \frac{\ln n}{4\Ss}\bigr)$ exist inside $[-0.042217833592,\allowbreak 0.060759895965]$, and can the factor $1 - \gammaE$ separating the uniform-subset lower bound from the random-codebook upper bound be closed?
+    \item \emph{Exact finite-$n$ minimax values:} Determining $R_n$ and the optimal coding architectures for small finite $n$, as well as extending the $\Pblock/\Ablock$ separation beyond $B_n = o(n)$ to $B_n = \Theta(n)$ or $B_n = O(1)$.
+    \item \emph{Precision-$R_n + o(1/n)$ achievability:} Establishing whether the tightened switching ceilings ($4.9427\%$, $3.9328\%$, $3.4287\%$) of Theorem~\ref{thm:s85_conflict}, or SCC schemes satisfying $\Rscheme_n = R_n + o(1/n)$ (Theorem~\ref{thm:s89_s90_joint}), are achievable.
+    \item \emph{Exact unbalanced constants:} Determining the exact values of $\kappa_0$ and $\kappa_1$ inside $(0, 0.001751062)$, and whether the constant-$0$ singleton is optimal.
+    \item \emph{Noisy reads and cross-query caching:} Extending the partition-function method when probe responses are noisy or when consecutive queries share state.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{s79}
+R304 Archive, ``Supplement 79: Tightness of the two-read adaptive partition inequality $\Omega \le 1$ and equality classification,'' \emph{EM-FloatFormer R304 Research Archive}, commit \texttt{7e05301}, 2026.
+
+\bibitem{s78_80}
+R304 Archive, ``Supplements 78 and 80: Finite-blocklength bounds and quantitative stability to $\Pblock/\Ablock$ decomposition,'' \emph{EM-FloatFormer R304 Research Archive}, commit \texttt{7e05301}, 2026.
+
+\bibitem{s81_82_85}
+R304 Archive, ``Supplements 81, 82, and 85: Same-archive switching separation, coset constructions, and precision conflict,'' \emph{EM-FloatFormer R304 Research Archive}, commit \texttt{7e05301}, 2026.
+
+\bibitem{s83_84}
+R304 Archive, ``Supplements 83 and 84: Explicit finite-$n$ KL lower bounds and second-order remainder constants,'' \emph{EM-FloatFormer R304 Research Archive}, commit \texttt{7e05301}, 2026.
+
+\bibitem{s86_88}
+R304 Archive, ``Supplements 86, 87, and 88: Necessary linear reuse and $1/B_n$ reuse-cap phase transitions,'' \emph{EM-FloatFormer R304 Research Archive}, commit \texttt{7e05301}, 2026.
+
+\bibitem{s89_90}
+R304 Archive, ``Supplements 89 and 90: Three-dimensional joint achievable region and five-vertex reuse minimization,'' \emph{EM-FloatFormer R304 Research Archive}, commit \texttt{7e05301}, 2026.
+
+\bibitem{s91_92}
+R304 Archive, ``Supplements 91 and 92: Directional rigidity and unbalanced-length partition reduction,'' \emph{EM-FloatFormer R304 Research Archive}, commit \texttt{7e05301}, 2026.
+
+\end{thebibliography}
+
+\end{document}
