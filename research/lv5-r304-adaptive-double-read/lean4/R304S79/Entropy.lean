@@ -476,7 +476,7 @@ theorem y_root_union_bound {α β : Type*} [DecidableEq α] [DecidableEq β]
         dsimp only [evA, fA, fI, fJ, Ω]
         rw [Finset.mem_filter, Finset.mem_product, Finset.mem_product,
           Finset.mem_filter, Finset.mem_filter]
-        simp only [Finset.mem_univ, true_and]
+        simp only [Finset.mem_univ, true_and, and_true]
         rw [← Equiv.eq_symm_apply]
       rw [hevA_eq, Finset.card_product, Finset.card_product, Finset.card_univ, mul_assoc]
     rw [hfilt, Fintype.card_prod, Fintype.card_prod]
