@@ -788,7 +788,7 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
               · simp [henc]
             simp_rw [hterm, ← Finset.sum_mul]
             change S.pM u m * ((2 * (n : ℝ) * Real.log 2 + Real.log (S.pM u m)) / S.pM u m) = _
-            field_simp [hm_pos.ne']
+            exact mul_div_cancel₀ _ hm_pos.ne'
           rw [hz_sum]
           ring
       simp_rw [h_m, Finset.sum_add_distrib, ← Finset.sum_mul, S.sum_pM u, one_mul]
@@ -818,7 +818,7 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
           rw [Real.log_div (one_div_pos.mpr hcM_pos).ne' hm_pos.ne', one_div, Real.log_inv] at hlog
           have hmul := mul_le_mul_of_nonneg_left hlog hm_pos.le
           have h_rhs : S.pM u m * (cM⁻¹ / S.pM u m - 1) = 1 / cM - S.pM u m := by
-            field_simp [hm_pos.ne', hcM_pos.ne']
+            field_simp [hm_pos.ne', hcM_pos.ne'] <;> ring
           linarith
       have hsum : (∑ m : S.M, -S.pM u m * Real.log (S.pM u m)) - Real.log cM ≤ 0 := by
         calc (∑ m : S.M, -S.pM u m * Real.log (S.pM u m)) - Real.log cM
@@ -870,7 +870,7 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
           rw [Real.log_div hz_pos.ne' hμ_pos.ne']
           have h_rhs : S.piLaw u m z * (gibbsLaw enc (S.resGraph u m) z / S.piLaw u m z - 1) =
               gibbsLaw enc (S.resGraph u m) z - S.piLaw u m z := by
-            field_simp [hz_pos.ne']
+            field_simp [hz_pos.ne'] <;> ring
           linarith
       calc (0 : ℝ) = (∑ z : (S.resGraph u m).Assign, S.piLaw u m z) -
               ∑ z : (S.resGraph u m).Assign, gibbsLaw enc (S.resGraph u m) z := by
@@ -1003,7 +1003,7 @@ theorem one_shot_converse_and_kl_decomposition (enc : CrossingEnclosure)
             rw [if_neg hm_pos.ne', h1, h2]
             by_cases henc : S.encMap u xy.1 xy.2 = m
             · simp only [henc, ↓reduceIte]
-              field_simp [hm_pos.ne']
+              exact mul_div_cancel₀ _ hm_pos.ne'
             · simp [henc]
           rw [← mul_assoc, hpi, hsum_v]
       simp_rw [hm_eq]

@@ -1,6 +1,6 @@
 # R304 Gate 1 Audit & Cloud CI Report (FAIL)
 
-- **Timestamp (UTC)**: 2026-12-22T04:53:07Z
+- **Timestamp (UTC)**: 2026-12-22T05:06:08Z
 - **Authoring Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\r304_formalization_and_papers`
 - **Worktree Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization`
 
@@ -14,10 +14,10 @@
 - CI workflow present and valid: .github/workflows/r304-lean-and-audit.yml
 
 ### [PASS] LaTeX Build & Parity
-- paper1_cap_core: 2-pass pdflatex OK (PDF 636968 bytes, sha256=61ca1a817a42ff08..., overfull>10pt=0)
+- paper1_cap_core: 2-pass pdflatex OK (PDF 636968 bytes, sha256=5fa3470cfd5b4c53..., overfull>10pt=0)
 - Parity OK: paper1_cap_core/main.tex (110373 bytes, sha256=2de3cf1b2370...)
 - Parity OK: paper1_cap_core/main.pdf (636968 bytes, sha256=3f4f2c786a63...)
-- paper2_analytical: 2-pass pdflatex OK (PDF 587148 bytes, sha256=b3fcef9158eeba3d..., overfull>10pt=0)
+- paper2_analytical: 2-pass pdflatex OK (PDF 587148 bytes, sha256=830ab461866b299f..., overfull>10pt=0)
 - Parity OK: paper2_analytical/main.tex (85334 bytes, sha256=420c26adbd0b...)
 - Parity OK: paper2_analytical/main.pdf (587148 bytes, sha256=5a8cc5afda5b...)
 
