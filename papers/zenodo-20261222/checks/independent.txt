@@ -1,0 +1,14 @@
+01 PASS 128 x 8 Hamming dither tests. Per-cell risk 1/16. Branch rates 0.2994489584683818 0.2989104048988636 and static witness 5/82.
+02 PASS 255 nonzero multiplication permutations in GF(256). Pentagon Mills bound 9.429294501417527e-05
+03 PASS 315 cosine/sine conditional-mean samples. For the two roots +1 and -1 the signed mean is 0, absolute mean 1.
+04 PASS t 3 fixed optimum 1/8 adaptive witness 1/16
+04 PASS t 6 fixed optimum 1/32 adaptive witness 1/128
+05 PASS analytic substitutions for randomized values and strict ordering. For Q=q=N=1 a direct probe attains V1=d without memory.
+R304-I PASS independent P/A enumeration and root solve. q r w gamma gamma1
+0.4526356943074320169129337620883102594824005967
+0.2836179172583445630474547924398654456439384389
+0.2040694971273743342890509763186593711903456201
+0.06665445259774145192403842592860496588611654735
+0.06678697876961001664087342417976873918641024278
+gain, percentage points 0.01325261718685647168349983
+R304-II PASS cap counterexample 9 symbols, entropy 0.9185644431995964 bits. Bound on kappa 0.001751061230106117354924

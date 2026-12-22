@@ -1,0 +1,13 @@
+PASS rejected master.json
+PASS rejected shards.json
+PASS rejected bounds.txt.xz
+PASS rejected proof-04.json.xz
+PASS rejected --case absent
+PASS rejected --peak -j 0
+PASS rejected by both kernels negative multiplier
+PASS rejected by both kernels out-of-range row
+operation ('star_del', 0, 0, (0, 1), (0, 0))
+PASS omitted row 1214 multiplier 3292404241/100000000000
+upper bounds after omission 32634906433045678331266947733039/3940978919139328000000000000000000 176219657885263120670585284683048929361400064665931/21280219119664140712108032000000000000000000000000000
+PASS restored original negative bounds
+PASS negative controls

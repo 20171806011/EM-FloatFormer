@@ -1,0 +1,13 @@
+Sorted distinct keys and expected table hash: 17782 0cf8587609bb052ae2256595bafcc0d94982458153f96cbd99c13f40afe1dbb5
+shard 0 size 2223 replay log matched: True
+shard 1 size 2223 replay log matched: True
+shard 2 size 2223 replay log matched: True
+shard 3 size 2223 replay log matched: True
+shard 4 size 2223 replay log matched: True
+shard 5 size 2223 replay log matched: True
+shard 6 size 2222 replay log matched: True
+shard 7 size 2222 replay log matched: True
+Independent aggregate check of signed bounds
+maximum -6.54725482319664e-07 perturbed upper -6.547079459139827e-07
+states, probabilities, multipliers 4082376 68054953 2076284
+PASS all 8 shard transcripts and aggregate bounds, 17,782 keys

@@ -1,0 +1,35 @@
+s79/support.py PASS support
+s79/visibility.py PASS visibility audit
+s79/chains.py PASS marginal shapes, columns, prefix entries 6060 1364412 24361240
+s79/legality.py PASS operation audit
+s80/structure PASS actual assignments, loss factor 9997/10000
+s78/verify.py PASS finite length constants
+s81/verify.py PASS selectivity and same-archive constants
+s82/check.py PASS archive and address examples
+s83/finite.py PASS finite block constants
+s84/precision.py PASS local-limit constants
+s85/selectors.py PASS selector costs
+s86/reuse.py PASS necessary reuse
+s87/cap.py PASS sharp cap constants and group examples
+s88/switches.py PASS address, connectivity, pin and gate checks
+s89-90/density.py PASS 90 address tables, signed gates, matching and demand counts
+shard 0 checked 500
+shard 0 checked 1000
+shard 0 checked 1500
+shard 0 checked 2000
+PASS shard 0 2223 a742fc4ea738f962f451256afcb3b7e2fc3bbfbdba22b5d9179c65144ea28169
+shard 1 checked 500
+shard 1 checked 1000
+shard 1 checked 1500
+shard 1 checked 2000
+PASS shard 1 2223 2b4d9b457524cbfa402fe0dfa14bebeb3aa8cc59df8a7d7e3f0b9b43096aaa44
+shard 2 checked 500
+shard 2 checked 1000
+shard 2 checked 1500
+shard 2 checked 2000
+PASS shard 2 2223 e4bb27dfd2c51dfa625f7869715cf084c60d18a26a78c655e2ad5f06e0a629b9
+shard 3 checked 500
+shard 3 checked 1000
+shard 3 checked 1500
+shard 3 checked 2000
+PASS shard 3 2223 4665c0981c8fb3c36e50726901437b6f222293b328ad71dd7c374c8af1bcf9d0
