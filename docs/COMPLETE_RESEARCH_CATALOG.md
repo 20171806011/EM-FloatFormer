@@ -1,8 +1,9 @@
-# EM-FloatFormer Complete Research Catalog (`main` Unified Archive)
+# EM-FloatFormer Complete Research Catalog (Epochs I–IX Master Directory)
 
-Auto-generated from the unified `main` tree, indexing **all 697 historical research branches (0 unmerged)**, **697 `research/` directories**, **5 `papers/` suites (16 PDFs)**, and **3,211 `.lean` formalization files**. Every link resolves directly inside `main`.
+Master index covering **all 697 historical research branches unified on `main` (Epochs I–VII)**, **Epoch VIII active Stage 20–22 modules** (pinned on `research/stage22-option-i-p2-candidate @ 29905aab`), and **Epoch IX Stage 23–25 production releases** ([`20171806011/Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) & Alibaba ModelScope). Includes **697+ `research/` directories**, **5 `papers/` suites (16 PDFs)**, and **3,211+ `.lean` formalization files**.
 
-- Back to Master Research Roadmap: [`README.md`](../README.md)
+- Back to Master Research Roadmap & Architecture: [`README.md`](../README.md)
+- Standalone Production Releases (Epoch IX): [`Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) · [ModelScope `v1.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0) · [ModelScope `v2.0-native-preview`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview)
 - Machine-readable branch provenance manifest: [`BRANCH_INTEGRATION_MANIFEST.json`](BRANCH_INTEGRATION_MANIFEST.json)
 - Stage progress & forensics index: [`RESEARCH_PROGRESS.md`](RESEARCH_PROGRESS.md) · [`reports/INDEX.md`](reports/INDEX.md)
 
@@ -805,6 +806,30 @@ Auto-generated from the unified `main` tree, indexing **all 697 historical resea
 | [`research/stage19_routec_bcont`](../research/stage19_routec_bcont/PREREG_CONTRACT.zh.md) | 1 | 0 | 0 | Stage 19 预注册终审：先定位断点，再谈放大 |
 
 </details>
+
+### Epoch VIII · Stage 20–22 Verification, Real-RF 4.02 GB Archive Audit, Hybrid-LLM Numerics & P3.7 Closure (`research/stage22-option-i-p2-candidate @ 29905aab`)
+
+| Module / Artifact | Scope & Key Verified Finding | Pinned Link |
+|---|---|---|
+| `research/stage20_rcg_rnd` | 12 Cloud-CI Lean 4.36.0 theorems (`Stage20_Locked.lean`, `Stage21_LV5.lean`) + Stage 20A/B L4 BF16 closure | [`stage20_rcg_rnd`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab/research/stage20_rcg_rnd) |
+| `research/stage20_pairformer_cpu` | Prompt-blind $U(1)/C_4$ `F/MF/EM2` operator: `64/64` across all 54 `(grid, panel)` cells (`35.21 ms/page` CPU) | [`stage20_pairformer_cpu`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab/research/stage20_pairformer_cpu) |
+| `research/stage21_realrf_archive` | 4.02 GB (`449,680,104` complex entries) offline ADALM-Pluto & CTTC USRP X310 archive audit (LOCO AUROC `0.999171`, beat-spur `0.9154`) | [`stage21_realrf_archive`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab/research/stage21_realrf_archive) |
+| `research/stage22_phys_1b` | `Stage22_CFO_NonDeg.lean` (5 public theorems + 57 lemmas, Run `50314913121`) + `EM2/MF` host coupling preflight | [`stage22_phys_1b`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab/research/stage22_phys_1b) |
+| `research/stage22_l4_engine` | Isolated & fixed upstream `fla#1598` BF16 GatedDeltaNet gradient corruption via IEEE FP32 `torch_chunk_gated_delta_rule` | [`l4_accel_primitives.py`](https://github.com/20171806011/EM-FloatFormer/blob/e24a5389/research/stage22_l4_engine/l4_accel_primitives.py) |
+| `research/stage22_stats_v2` | 5,191-LOC Strassen-coupled interval-certified Branch-and-Bound exact inference (`50`-digit Decimal) | [`paired_nonzero_inference.py`](https://github.com/20171806011/EM-FloatFormer/blob/1c35c54d/research/stage22_stats_v2/paired_nonzero_inference.py) |
+| `research/stage22_host_1a_v2` | Option (i) grounded 5-task trace & BPE merge guard — Stage 22 P3.7 `59/59` dev-gate pass (`79/80` pages, `0.0` bypass) | [`stage22_host_1a_v2`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab/research/stage22_host_1a_v2) |
+| `research/stage22_host_1a_compact` | Lossless `352 -> 63` token (`5.59×`) BPE-safe compression CPU preflight | [`stage22_host_1a_compact`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab/research/stage22_host_1a_compact) |
+| `research/stage22_evidence` | Canonical SHA-256 evidence ledger (`evidence.jsonl`), `FORMAL_THEOREM_MAP.json` & `CLAIM_LEDGER.md` | [`stage22_evidence`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab/research/stage22_evidence) |
+| `publication/stage22_*` | Canonical Paper A (Theory), Paper B (Hardware Archive), Omnibus Index & Cross-Paper Referee Audit | [`publication`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab/publication) |
+
+### Epoch IX · Stage 23–25 Zero-Shot Real-SDR Transfer, Native GDN Kernel & Production Releases (`2026-12-22 → 12-23`)
+
+| Deliverable / Track | Verified Metrics & Architecture | Live Links |
+|---|---|---|
+| **Standalone Production Repo (`Qwen3.5-4B-EM`)** | Clean Apache-2.0 installable SDK (`qwen35_em/`), Unified Physics Operator Frontend v2 (`.npy/.cf32/.sc16/SigMF`), CPU regression suite & HF/ModelScope uploaders | [`20171806011/Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) |
+| **Track 2 Flagship (`v1.0`, `19.54 MB`)** | Unified Frontend v2 + Prefix-Latched 8L Conditional LoRA (`4.88M` params): **`98.57% (69/70)` zero-shot real hardware SDR** (USRP X310 / Pluto / OFDM), **`98.57%` honest `ABSTAIN`** (`1.43%` hallucination), **`99.74% (383/384)` `-5..0 dB` CFO/gap**, **`100% (64/64)` ZH/EN RF JSON**, **`byte_equal = True (0.0)`** | [GitHub Release `v1.0`](https://github.com/20171806011/Qwen3.5-4B-EM/releases/tag/v1.0) · [ModelScope `v1.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0) |
+| **Track 1 Native Kernel (`v2.0-native-preview`, `35.52 MB`, Stage 24B `H_V2B`)** | **ZERO ASCII tables** — raw 256-patch complex IQ straight into modified `Qwen3.5-4B` `L0` Hermitian-Resonant + Differentiable Cross-Gap Vernier GDN + conditional `{23,27,31}` skip bridge (`8.88M` params, zero aux head at inference): **`98.70% (379/384)` strict free-gen** (`-5.0 dB = 100%`, unseen CFO band `98.56%`, **`byte_equal = True (0.0)`**) | [GitHub Release `v2.0-native-preview`](https://github.com/20171806011/Qwen3.5-4B-EM/releases/tag/v2.0-native-preview) · [ModelScope `v2.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview) |
+| **Public Launch Announcement (X)** | 3-tweet linked thread with GitHub & ModelScope live cards | [`@ZEXU141810` Thread](https://x.com/ZEXU141810/status/2135630058584670236) |
 
 ## 3. Thematic Chapter Merge Batches (630 Newly Merged + 67 Prior LV5 Snapshots = 697 Branches on `main`)
 

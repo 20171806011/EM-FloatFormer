@@ -1,9 +1,15 @@
-# EM-FloatFormer — From Physics-Native Electromagnetic Receivers to Resource-Bounded Causal Memory & Formal Lean 4 Verification
+# EM-FloatFormer — From Physics-Native Electromagnetic Receivers to Resource-Bounded Causal Memory, Formal Lean 4 Verification & Production Baseband LLMs
 
-## At a Glance — Key Verified Engineering & Research Highlights (Through Dec 2026)
+> **NEW (2026-12-23 · Epoch IX Production Ship)**: Two downloadable, open-source (**Apache-2.0**) physics-grounded **`Qwen/Qwen3.5-4B`** baseband I/Q models built directly from this program are now live on GitHub & Alibaba ModelScope — both guaranteeing **bit-exact (`byte_equal = True`, `max_abs_diff = 0.0`) zero pure-text forgetting**:
+> - **Standalone Production Repository & Releases**: **[`20171806011/Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM)** · [`v1.0` Flagship Release](https://github.com/20171806011/Qwen3.5-4B-EM/releases/tag/v1.0) · [`v2.0-native-preview` Release](https://github.com/20171806011/Qwen3.5-4B-EM/releases/tag/v2.0-native-preview)
+> - **Alibaba ModelScope (魔搭社区)**: [`Qwen3.5-4B-EM-v1.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0) (Track 2 Flagship, `19.54 MB`) · [`Qwen3.5-4B-EM-v2.0-native-preview`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview) (Track 1 Native GDN Kernel, `35.52 MB`)
+> - **Launch Thread (X)**: https://x.com/ZEXU141810/status/2135630058584670236
+
+## At a Glance — Key Verified Engineering & Research Highlights (Through Dec 23, 2026)
 
 | Pillar | Headline Verified Result | Primary Artifacts & Audit Trail |
 |---|---|---|
+| **0. Production Baseband LLMs (`Qwen3.5-4B-EM` · Epoch IX, Stages 23–25)** | Shipped **two parallel `Qwen/Qwen3.5-4B` BF16 releases** with **0 real SDR in training** and **bit-exact `0.0` pure-text bypass**: **(a) Track 2 Flagship (`v1.0`, `19.54 MB` adapter)** achieves **`98.57% (69/70)` zero-shot real hardware SDR** (USRP X310 / ADALM-Pluto / SDR-OFDM), **`98.57% (69/70)` honest uninformative `ABSTAIN`** (`1.43%` hallucination), **`99.74% (383/384)` `-5..0 dB` CFO & cross-gap**, and **`100% (64/64)` bilingual ZH/EN open RF JSON diagnosis** (warm-started from Stage 23A-v3's `140/140 = 100%` zero-shot real-SDR transfer); **(b) Track 1 Native Continuous-IQ Kernel (`v2.0-native-preview`, Stage 24B `H_V2B`, `35.52 MB`)** eliminates **all ASCII tables** — injecting raw 256-patch complex IQ straight into a modified `Qwen3.5` `L0` Hermitian-Resonant + Differentiable Cross-Gap Vernier Gated DeltaNet + conditional `{23,27,31}` skip bridge to reach **`98.70% (379/384)` strict free generation** (`-5.0 dB = 100%`, unseen CFO band `98.56%`, zero aux head at inference). | [`Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) · [Release `v1.0`](https://github.com/20171806011/Qwen3.5-4B-EM/releases/tag/v1.0) · [Release `v2.0-native-preview`](https://github.com/20171806011/Qwen3.5-4B-EM/releases/tag/v2.0-native-preview) · [ModelScope `v1.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0) · [ModelScope `v2.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview) |
 | **1. Hybrid LLM Numerics & Zero-Degradation Multimodal LoRA** | On real **`Qwen/Qwen3.5-4B`** (24 GatedDeltaNet + 8 Full-Attn layers), isolated & bypassed upstream **`fla#1598`** early-layer BF16 gradient corruption (`Layer 3 cos ~ 0.47, rel_l2 ~ 1.21`) via exact IEEE FP32 `torch_chunk_gated_delta_rule` + `TRITON_F32_DEFAULT=ieee`; engineered **Prefix-Latched 8L LoRA** (`3.15M` params) with **bit-exact `0.0` pure-text bypass** even under deceptive `<iq_signal>` prompts, immutable 64-tensor hybrid `KV + DeltaNet` cache fork, lossless `352 -> 63` token (`5.59×`) BPE-safe compression, and **`59/59` dev-gate pass** (`79/80` pages, `39/40` paired roots) on Stage 22 P3.7 *(single-seed dev screening; blind splits remain sealed)*. | [`l4_accel_primitives.py`](https://github.com/20171806011/EM-FloatFormer/blob/e24a5389/research/stage22_l4_engine/l4_accel_primitives.py) (`e24a5389`) · [`option_i_trace_s22a_v2.py`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage22_host_1a_v2/option_i_trace_s22a_v2.py) · [`p3_7_horizon_continue_audit_summary.json`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage22_host_1a_v2/evidence_option_i_p2/p3_7_horizon_continue_audit_summary.json) (`29905aab`) |
 | **2. Machine-Checked Lean 4.36.0 & Exact Anti-Shortcut Statistics** | **3,211 `.lean` files** across the unified repository, including the Stage 22 canonical formal portfolio (`28` unique files · `29,647` unique LOC · `495` unique public declarations · **`177` public theorems `VERIFIED_IN_CLOUD_CI`** under `-DwarningAsError=true` and strict `{propext, Classical.choice, Quot.sound}` whitelist, **`0` `sorry`/`axiom`/`bv_decide`**). Paired with a **5,191-LOC exact inference engine** implementing **Strassen-coupled interval-certified delta-hull Branch-and-Bound** (50-digit outward-rounded `Decimal`), Tango constrained MLE, and exact rational `30`-slot Bonferroni/McNemar gates. | [`FORMAL_THEOREM_MAP.json`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage22_evidence/FORMAL_THEOREM_MAP.json) · [`paired_nonzero_inference.py`](https://github.com/20171806011/EM-FloatFormer/blob/1c35c54d/research/stage22_stats_v2/paired_nonzero_inference.py) (`1c35c54d`) · [`Stage20_Locked.lean`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage20_rcg_rnd/formal/Stage20_Locked.lean) · [`Stage22_CFO_NonDeg.lean`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean) |
 | **3. Gauge-Equivariant RF Operators & Real-Hardware SDR Audits** | Prompt-blind $U(1)/C_4$ gauge-equivariant coherent operator (`F/MF/EM2` with matched-filter CFO derotation & triangle Wilson loops $W_{ijk}=U_{ij}U_{jk}U_{ki}$) achieves **`64/64` across all 54 `(grid, panel)` cells and 18 counterfactuals** at **`35.21 ms/page`** single-thread CPU (`g in [0, 4]` rad CFO, `0/64` on `POWER`/`NULL` controls). Audited on **`4.02 GB` (`449,680,104` complex entries)** of verified offline **ADALM-PLUTO & CTTC USRP X310** archives: CTTC 9-fold LOCO AUROC **`0.999171`**, beat-spur FER AUROC **`0.9154`** (**`+33.42 pp`** over `dd_evm`), Pluto stress `WILSON_REPLAY` **`-1.5024 pp`** SER vs matched-budget random replay *(strictly scoped as offline archive replay; prospective shielded OTA capture marked `PENDING`)*. | [`stage20_pairformer_cpu`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage20_pairformer_cpu/README.md) · [`stage21_realrf_archive`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage21_realrf_archive/README.md) · [`PAPER_B_MANUSCRIPT.md`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.md) |
@@ -11,7 +17,7 @@
 
 > **Zero-Premature-Claim Governance**: Every headline number above is bound by SHA-256 to a single canonical ledger ([`evidence.jsonl`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage22_evidence/evidence.jsonl)) and downgrade registry ([`CLAIM_LEDGER.md`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage22_evidence/CLAIM_LEDGER.md)). Sealed blind splits (`blind64`) remain cryptographically untouched (`SEALED_UNTOUCHED`); negative controls (`POWER_68 = 0/N`, `NULL_68 = 0/N`) and honest early-stop failures are published alongside passing results.
 
-> **Repository Unification on `main` & Active Epoch VIII Branch**: Every paper, Lean 4 formalization, continuous complex-baseband I/Q experiment, real-hardware SDR benchmark, and LLM host diagnostic from the **697 prior research branches** (Epochs I–VII) was **losslessly integrated onto `main`** (**16,414 files · 697 `research/` modules · 5 paper suites / 16 PDFs · 3,211 `.lean` formalization files · 17 CI workflows**), while **active Epoch VIII (Stage 20–22) development** continues on `research/stage22-option-i-p2-candidate` with all Stage 20–22 artifacts pinned via immutable commit SHA links above and in Epoch VIII.
+> **Repository Unification on `main`, Epoch VIII Branch & Epoch IX Production Release**: Every paper, Lean 4 formalization, continuous complex-baseband I/Q experiment, real-hardware SDR benchmark, and LLM host diagnostic from the **697 prior research branches** (Epochs I–VII) was **losslessly integrated onto `main`** (**16,414 files · 697 `research/` modules · 5 paper suites / 16 PDFs · 3,211 `.lean` formalization files · 17 CI workflows**); **Epoch VIII (Stages 20–22)** lives on [`research/stage22-option-i-p2-candidate`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab) (pinned via immutable SHA links below); and **Epoch IX (Stages 23–25 production models)** ships cleanly as the standalone Apache-2.0 package **[`20171806011/Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM)** and on **Alibaba ModelScope**.
 
 > **Research Scope & Scientific Integrity Notice**
 > This repository is an open scientific benchmark and formal theory program covering **receive-only synthetic and public civilian QPSK/OFDM/SDR baseband processing, pretrained LLM physical-interface diagnostics, finite-resource information theory, and Lean 4 kernel verification**. It contains **no radar, electronic-warfare logic, jamming, transmitting hardware control, or private communications traffic**. We publish **negative findings, early-stop gates, and counterexamples on equal footing with positive breakthroughs** — in this program, nearly every genuine architectural advance was forced directly out of an honest negative boundary from the preceding stage.
@@ -20,13 +26,14 @@
 
 ## Quick Navigation
 
-| Destination | Direct Links (All on `main`) |
+| Destination | Direct Links |
 |---|---|
-| **Master Research Graph (Below)** | [Dependency & Feedback Graph](#1-panoramic-research-roadmap-how-the-program-evolved-and-interlocks) · [How Everything Connects](#2-how-different-results-connect-and-reinforce-each-other) · [Eight Research Epochs](#3-the-eight-research-epochs-causal-progression) |
+| **Production Models (Epoch IX · Dec 23)** | [`Qwen3.5-4B-EM` Repo](https://github.com/20171806011/Qwen3.5-4B-EM) · [Dual-Track Architecture Diagram](#1b-dual-track-production-architecture-epoch-ix--qwen35-4b-em) · [Epoch IX Milestones (Stages 23–25)](#epoch-ix--stage-2325-zero-shot-real-sdr-transfer-native-gdn-kernel--production-ship-2026-12-22--12-23) · [ModelScope `v1.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0) · [ModelScope `v2.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview) |
+| **Master Research Graph & Directory Map** | [Dependency & Feedback Graph (Epochs I–IX)](#1-panoramic-research-roadmap-how-the-program-evolved-and-interlocks) · [How Everything Connects](#2-how-different-results-connect-and-reinforce-each-other) · [Nine Research Epochs](#3-the-nine-research-epochs-causal-progression) · [Complete Repository Directory Map](#5b-complete-repository--research-directory-map) |
 | **Papers & PDFs (5 Suites · 16 PDFs)** | [Papers Table](#4-papers-and-pdfs-click-to-read) · [`papers/lv5-dec13/`](papers/lv5-dec13/README.md) · [`papers/reversible-clock/`](papers/reversible-clock/retention-recomputation.pdf) · [`papers/finite_continuum_memory/`](papers/finite_continuum_memory/README.md) · [`papers/decision_relevant_memory/`](papers/decision_relevant_memory/README.md) · [`papers/payload_reconstruction_phase_consistent_assimilation/`](papers/payload_reconstruction_phase_consistent_assimilation/README.md) |
-| **Latest Breakthroughs (Stage 18–19 on `main` · Epoch VIII Stage 20–22)** | [Stage 18 `B-Struct + 8L LoRA` 16/16](research/stage18_operator_host/README.md) · [Stage 19 LV5 Bridge: 92 Lean 4.36.0 Theorems & 19/19 I/Q Gates](research/stage19_lv5_bridge/README.md) · [1-to-1 Prose-to-Lean Traceability Matrix](research/stage19_lv5_bridge/THEOREM_TRACEABILITY.md) · [Epoch VIII Stage 20–22 Highlights (`fla#1598`, P3.7 `59/59`, Real-RF & Lean 4)](#epoch-viii--stage-2022-verification-real-rf-archive-audit-hybrid-llm-numerics--p37-closure-2026-12-18--12-21) |
+| **Epoch VI–VIII Breakthroughs (Stages 18–22)** | [Stage 18 `B-Struct + 8L LoRA` 16/16](research/stage18_operator_host/README.md) · [Stage 19 LV5 Bridge: 92 Lean 4.36.0 Theorems & 19/19 I/Q Gates](research/stage19_lv5_bridge/README.md) · [1-to-1 Prose-to-Lean Traceability Matrix](research/stage19_lv5_bridge/THEOREM_TRACEABILITY.md) · [Epoch VIII Stage 20–22 Highlights (`fla#1598`, P3.7 `59/59`, Real-RF & Lean 4)](#epoch-viii--stage-2022-verification-real-rf-archive-audit-hybrid-llm-numerics--p37-closure-2026-12-18--12-21) |
 | **LV5 Open Cognition Track (13+ Rounds)** | [`research/lv5-open-dec17/README.md`](research/lv5-open-dec17/README.md) · [Hermite-Root Second-Order Law `MARGINALS.md`](research/lv5-open-dec17/intervention/MARGINALS.md) · [Moment Indistinguishability & Calibration Wall `MOMENTS.md`](research/lv5-open-dec17/information/MOMENTS.md) · [Correlated Fallible Reference `FALLIBLE_REFERENCE.md`](research/lv5-open-dec17/adaptation/FALLIBLE_REFERENCE.md) |
-| **Full 697-Directory Archive & Logs** | [Complete 697-Module Catalog](docs/COMPLETE_RESEARCH_CATALOG.md) · [Machine-Readable Integration Manifest](docs/BRANCH_INTEGRATION_MANIFEST.json) · [Research Progress Log](docs/RESEARCH_PROGRESS.md) · [Long-Term Research Plan](docs/LONG_TERM_RESEARCH_PLAN.md) · [Reports & Forensics Index](docs/reports/INDEX.md) |
+| **Full Archive & Master Catalog** | [Complete Research Catalog (Epochs I–IX · 697+ Modules)](docs/COMPLETE_RESEARCH_CATALOG.md) · [Machine-Readable Integration Manifest](docs/BRANCH_INTEGRATION_MANIFEST.json) · [Research Progress Log](docs/RESEARCH_PROGRESS.md) · [Long-Term Research Plan](docs/LONG_TERM_RESEARCH_PLAN.md) · [Reports & Forensics Index](docs/reports/INDEX.md) |
 
 ---
 
@@ -34,19 +41,21 @@
 
 EM-FloatFormer is not a disconnected collection of papers or an open-problem benchmark sweep. It is a single continuous closed loop — **physical engineering bottleneck $\rightarrow$ native mathematical formulation $\rightarrow$ Lean 4 kernel verification $\rightarrow$ architecture, audit gate, and compute pruning fed straight back into the next engineering stage**.
 
-The graph below traces the causal dependencies and bidirectional feedback loops across all **Eight Research Epochs (Epoch I $\to$ VIII)** (Epochs I–VII unified on `main`; Epoch VIII Stages 20–22 active on `research/stage22-option-i-p2-candidate`):
+The graph below traces the causal dependencies and bidirectional feedback loops across all **Nine Research Epochs (Epoch I $\to$ IX)** (Epochs I–VII unified on `main`; Epoch VIII Stages 20–22 pinned on `research/stage22-option-i-p2-candidate`; Epoch IX Stages 23–25 shipped in `Qwen3.5-4B-EM`):
 
 ```mermaid
 flowchart TD
-    E1["Epoch I: Physics-Native Receivers<br/>P1-P12 · Pluto/CTTC/SDR Captures<br/>Payload Reconstruction Paper"]
-    E2["Epoch II: Late-Query Cache & Feedback<br/>Stage 1-7 · LateQueryCache<br/>TriangularGaussian / UniversalToolkit"]
-    E3["Epoch III: M1-M9 Mathematical Frontier<br/>Stage 8 (117 Lean4) · Dec02-Dec08<br/>2 Papers: Finite 7/8 vs Continuum 1 Jump"]
-    E4["Epoch IV: LLM Geometric Obstructions<br/>Stage 9-12 · C1-C5 (139 Lean4)<br/>RMSNorm Saturation · Simplex Saddle · U1 Blindness"]
-    E5["Epoch V: LV5 Causal Memory Theory<br/>Zenodo Reversible Clock · 5 LV5 Papers 01-05<br/>300+ Dec06-Dec15 Theory Modules"]
-    E6["Epoch VI: Open-Signal LLM Campaign<br/>Stage 13-18 · V2-A..J · V37-V50<br/>Stage 18 Test X: B-Struct + 8L LoRA 16/16"]
-    E7A["Epoch VII-A: LV5 Safe Forgetting Track<br/>research/lv5-open-dec17 (13+ Rounds)<br/>Hermite-Root Law · Calibration Wall · Fallible Ref"]
-    E7B["Epoch VII-B: Stage 19 Formal & I/Q Bridge<br/>research/stage19_lv5_bridge (92 Lean4.36)<br/>19/19 Continuous I/Q B0 Gates · 5/5 Cloud CI"]
-    E8["Epoch VIII: Stage 20-22 Closure (Active Branch)<br/>Stage 20C CPU 64/64 · Real-RF 4.02 GB Archive<br/>fla#1598 IEEE FP32 · Stats v2 · P3.7 59/59 Dev"]
+    E1["Epoch I: Physics-Native Receivers (P1-P12, Pluto/CTTC/SDR Captures)"]
+    E2["Epoch II: Late-Query Cache & Feedback (Stage 1-7, UniversalToolkit)"]
+    E3["Epoch III: M1-M9 Mathematical Frontier (Stage 8, 117 Lean4, 7/8 vs 1 Jump)"]
+    E4["Epoch IV: LLM Geometric Obstructions (Stage 9-12, C1-C5, 139 Lean4)"]
+    E5["Epoch V: LV5 Causal Memory Theory (Zenodo Reversible Clock, 5 LV5 Papers)"]
+    E6["Epoch VI: Open-Signal LLM Campaign (Stage 13-18, B-Struct + 8L LoRA 16/16)"]
+    E7A["Epoch VII-A: LV5 Safe Forgetting Track (lv5-open-dec17, Hermite-Root Law)"]
+    E7B["Epoch VII-B: Stage 19 Formal & I/Q Bridge (92 Lean4.36, 19/19 B0 Gates)"]
+    E8["Epoch VIII: Stage 20-22 Closure (fla#1598 Fix, Real-RF 4.02 GB, P3.7 59/59)"]
+    E9A["Epoch IX Track 2: Stage 23A-v3 (100% Real SDR) -> Qwen3.5-4B-EM v1.0 Flagship"]
+    E9B["Epoch IX Track 1: Stage 24A Autopsy -> Stage 24B Native GDN 98.70% -> v2.0-preview"]
 
     E1 -->|"Multi-window compression asks: what to remember before the query?"| E2
     E2 -->|"Stage 7 exposes power trap & open barriers M1-M9"| E3
@@ -59,6 +68,29 @@ flowchart TD
     E7A -->|"Deep Lean4 formalization (92 thms) + continuous I/Q translation"| E7B
     E7B -.->|"Feeds Stage 19: drift flip / 3-layer audit gate / k=3 holonomy tax"| E6
     E7B -->|"Leads to Stage 20-22 formal portfolio, Real-RF audit & P3.7 trace closure"| E8
+    E8 -->|"Zero-shot real-SDR transfer + unified physics frontend v2 + abstain gate"| E9A
+    E8 -->|"Eliminate ASCII tables: native L0 Hermitian-Resonant+Vernier GDN + bridge"| E9B
+```
+
+### 1B. Dual-Track Production Architecture (Epoch IX — `Qwen3.5-4B-EM`)
+
+Every theoretical barrier from Epochs I–VIII directly shaped the **two production architectures** now released in **[`20171806011/Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM)**:
+
+```mermaid
+flowchart LR
+    IN["Prompt + Optional Raw Complex Baseband I/Q (.sigmf-data / .cf32 / .sc16 / .npy)"] --> GATE{"EM Payload Present?"}
+
+    GATE -->|"No (Pure Text / Deceptive Tags)"| BYPASS["Bit-Exact Bypass (All EM Adapters OFF)"]
+    BYPASS --> BASE["Frozen Qwen/Qwen3.5-4B (byte_equal = True, max_abs_diff = 0.0)"]
+
+    GATE -->|"Yes -> Track 2 Flagship (v1.0)"| FE["Unified Physics Operator Frontend v2 (U1/AGC Gram + Vernier CFO/Gap + Abstain Gate)"]
+    FE --> LORA["Prefix-Latched 8L Conditional LoRA (4.88M params, 19.54 MB safetensors)"]
+    LORA --> OUT2["Real SDR 98.57% | Abstain 98.57% | CFO/Gap 99.74% | ZH/EN RF JSON 100%"]
+
+    GATE -->|"Yes -> Track 1 Native Kernel (v2.0-preview)"| PATCH["Raw 256-Patch Complex IQ (ZERO ASCII Tables)"]
+    PATCH --> L0["Modified Qwen3.5 L0 Hermitian-Resonant + Differentiable Vernier GDN"]
+    L0 --> BRIDGE["Frozen L1-L31 Backbone + Conditional {23,27,31} Skip Bridge (8.88M params, 35.52 MB)"]
+    BRIDGE --> OUT1["Native Continuous-IQ Free-Gen 98.70% (379/384) | -5 dB 100% | Zero Aux Head"]
 ```
 
 ---
@@ -91,7 +123,7 @@ Every major theoretical cluster immediately translated back into concrete archit
 
 ---
 
-## 3. The Eight Research Epochs (Causal Progression)
+## 3. The Nine Research Epochs (Causal Progression)
 
 ### Epoch I · Physics-Native Electromagnetic Receivers & Real SDR Captures (`2026-11-14 → 11-26`)
 > **Core Question**: How should complex-baseband I/Q symmetries be built into neural receivers, and how do they compare against classical DFT/LS/LMMSE baselines on synthetic and real SDR data?
@@ -204,6 +236,23 @@ Every major theoretical cluster immediately translated back into concrete archit
 
 ---
 
+### Epoch IX · Stage 23–25 Zero-Shot Real-SDR Transfer, Native GDN Kernel & Production Ship (`2026-12-22 → 12-23`)
+> **Core Question**: Do synthetic physics-grounded traces transfer zero-shot onto real hardware SDR captures with honest noise abstention, AND can we eliminate ASCII tables altogether by surgically modifying `Qwen/Qwen3.5-4B`'s native Layer 0 Gated DeltaNet kernel while keeping pure-text behavior bit-exact (`0.0`)?
+
+- **Stage 23A-v3 · Zero-Shot Real-Hardware SDR Transfer (`140/140 = 100%`)**:
+  - Trained strictly on synthetic baseband physics traces (0 real SDR captures in training) on real `Qwen/Qwen3.5-4B` BF16; generalized **`140/140 (100.0%)` zero-shot** across held-out real hardware SDR captures (**CTTC USRP X310** 433/708/2450 MHz × 0/10/20 dB, **ADALM-Pluto**, **SDR-OFDM**) with bit-exact pure-text bypass (`byte_equal = True, 0.0`).
+- **Stage 24A / 24A-v2 · Native Operator Litmus Test & Forensic Autopsy**:
+  - Tested modifying `Qwen/Qwen3.5-4B`'s Layer 0 Gated DeltaNet directly on raw 256-patch complex IQ; initial 2-arm L4 litmus test stalled at `42.19%` (`L31` constant `'B'` collapse).
+  - Forensic layer-by-layer probing proved `L0` itself already achieved **`95%` (`TASK_A`), `100%` (`TASK_B_SIGN`), `100%` (`TASK_B_QUAD`)**, isolating the four exact root causes of downstream collapse: (1) randomized `A/B` OptionOrder XOR zero-gradient barren plateau, (2) Step-8 format-prior collapse (`1,440×` drop in `gn_ab`), (3) `L0` signal features unable to reach late query suffix tokens across frozen layers, and (4) 32-bin phase aliasing across 128-patch silent gaps.
+- **Stage 24B (`H_V2B`) · Track 1 Native Continuous-IQ Kernel Breakthrough (`379/384 = 98.70%`, ZERO ASCII Tables)**:
+  - Replaced `Qwen/Qwen3.5-4B` Layer 0 GDN with a **Hermitian-Resonant + Differentiable Cross-Gap Vernier GDN** paired with a **Conditional `{23,27,31}` Skip Bridge** (`8,875,833` params, `35.52 MB` safetensors; auxiliary warmup head completely discarded at inference).
+  - Real `Qwen/Qwen3.5-4B` BF16 L4 GPU evaluation on 384 held-out raw complex-IQ pages (strict free generation, **zero ASCII tables**): **Overall `379/384 (98.70%)`**, `TASK_A_CFO_SIGN = 64/64 (100%)`, `TASK_B_CFO_SIGN = 128/128 (100%)` (including **`-5.0 dB = 76/76 (100%)`**), `TASK_B_CFO_QUAD = 95/96 (98.96%)`, `TASK_C_GAP_PHASE = 92/96 (95.83%)`, Unseen CFO Band extrapolation **`137/139 (98.56%)`**, and pure-text **`byte_equal = True (max_abs_diff = 0.0)`**.
+- **Production Release · [`20171806011/Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) (`v1.0` & `v2.0-native-preview`, Apache-2.0)**:
+  - **Track 2 Flagship `v1.0`** ([GitHub Release](https://github.com/20171806011/Qwen3.5-4B-EM/releases/tag/v1.0) · [ModelScope](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0), `19.54 MB` `em_adapter.safetensors`): Unified Physics Operator Frontend v2 (`.npy` / `.cf32` / `.sc16` / SigMF) + Prefix-Latched 8L Conditional LoRA passes all **4 Real-GPU BF16 Release Gates** — Gate 1 Pure-Text **`byte_equal = True (0.0)`**, Gate 2 Zero-Shot Real Hardware SDR **`69/70 (98.57%)` paired answerable** + **`69/70 (98.57%)` exact uninformative `ABSTAIN`** (`1.43%` hallucination, `+21.4 pp` over Stage 23A-v3), Gate 3 Coherent CFO & Cross-Gap **`383/384 (99.74%)`**, Gate 4 Bilingual ZH/EN Open RF Diagnosis + JSON Telemetry **`64/64 (100.0%)`**.
+  - **Track 1 Native Preview `v2.0-native-preview`** ([GitHub Release](https://github.com/20171806011/Qwen3.5-4B-EM/releases/tag/v2.0-native-preview) · [ModelScope](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview), `35.52 MB` `em_native_v2_kernel.safetensors`): Full Stage 24B modified `Qwen3.5` L0 GDN + `{23,27,31}` bridge weights and source code packaged for community inspection and next-stage `v2.1` unification.
+
+---
+
 ## 4. Papers and PDFs (Click to Read)
 
 | Paper Suite / Standalone Manuscript | Core Topic | Entry & PDFs |
@@ -229,15 +278,60 @@ Flagship **Lean 4.36.0 (`mathlib4 @ fc4f59e5`)** kernel-verified suites (zero `s
 | **Stage 14 `v2j_c` Tolerance Automata** | [`research/stage14_open_signal/`](research/stage14_open_signal) (`v2j_c_*`) | 6 modules · pure `Init` (zero Mathlib) | Standalone `verify.sh --fresh` |
 | **Stage 7 Feedback & Universal Toolkit** | [`research/stage7_feedback_weighting/`](research/stage7_feedback_weighting) · [`research/universal_math_toolkit/`](research/universal_math_toolkit) | Measure-theoretic Gaussian / water-filling / quadratic flux | [`lean-and-audit.yml`](.github/workflows/lean-and-audit.yml) |
 | **Stage 10 Observation-to-Operator** | [`research/stage10/formal/`](research/stage10/formal) · [`research/observation_to_operator/formal/`](research/observation_to_operator/formal) | `Stage10TheoremSuite.lean` & routing proofs | [`stage10-lean-and-audit.yml`](.github/workflows/stage10-lean-and-audit.yml) |
+| **Stage 20–22 Locked Portfolio (Epoch VIII)** | [`Stage20_Locked.lean`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage20_rcg_rnd/formal/Stage20_Locked.lean) · [`Stage21_LV5.lean`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage20_rcg_rnd/formal/Stage21_LV5.lean) · [`Stage22_CFO_NonDeg.lean`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean) | **17 new public theorems** (`5,000+` LOC, `VERIFIED_IN_CLOUD_CI`) | Runs `50237236911` & `50314913121` |
+
+---
+
+## 5B. Complete Repository & Research Directory Map
+
+Visitors can navigate the entire program across **this research archive (`EM-FloatFormer`)** and its **companion standalone production release (`Qwen3.5-4B-EM`)**:
+
+```text
+EM-FloatFormer/  (main @ Epochs I-VII unified + Epoch VIII pinned @ 29905aab)
+├── README.md                                # Master roadmap, dual-track architecture & Epoch I-IX summary
+├── docs/
+│   ├── COMPLETE_RESEARCH_CATALOG.md         # Master index of all 697+ research modules (Epochs I-IX)
+│   ├── BRANCH_INTEGRATION_MANIFEST.json     # Exact SHA provenance of all 697 integrated branches
+│   ├── RESEARCH_PROGRESS.md                 # Chronological engineering & GPU audit log
+│   ├── LONG_TERM_RESEARCH_PLAN.md           # Six-phase foundational roadmap
+│   ├── MULTIMODAL_INTEGRATION_PLAN.md       # 3B-27B LLM multimodal host integration design
+│   ├── ci_certs/ · forensics/ · plans/ · reports/
+├── papers/                                  # 5 standalone paper suites (16 PDFs + Lean/Markdown)
+│   ├── payload_reconstruction_phase_consistent_assimilation/
+│   ├── decision_relevant_memory/            # EN & ZH PDFs
+│   ├── finite_continuum_memory/             # 7/8 vs 1 jump paper
+│   ├── reversible-clock/                    # Zenodo preprint (published 2026-12-16)
+│   └── lv5-dec13/                           # 5-paper LV5 Causal Memory series (01-05)
+├── p1*_results/ .. p12/ & P1*_REPORT.md .. P3C_REPORT.md
+│                                            # Epoch I foundational OFDM/QPSK receiver studies & audits
+├── research/                                # 697 unified modules on main (+ 35 Epoch VIII modules @ 29905aab)
+│   ├── realdata_{pluto_qpsk,cttc_qpsk,sdr_ofdm,ofdm_stress_and_theory}/  # Real SDR archives (Epoch I)
+│   ├── late_query_cache/ · stage3..7*/ · universal_math_toolkit/         # Late-query & Lean4 (Epoch II)
+│   ├── stage8_math_optimal/ · m2_m3_*/ · dec02..08*/                     # M1-M9 frontier (Epoch III)
+│   ├── stage9..12*/                                                      # LLM geometry & C1-C5 (Epoch IV)
+│   ├── causal-*/ · dec09..10*/ · lv5-*-dec14/ · reversible-clock/        # LV5 causal memory (Epoch V)
+│   ├── stage13..18*/ · emf-v42..v50*/                                    # Open-signal LLM & Test X (Epoch VI)
+│   ├── lv5-open-dec17/ · stage19_lv5_bridge/ · stage19_routec_bcont/     # Safe forgetting & 92 thms (Epoch VII)
+│   └── [branch research/stage22-option-i-p2-candidate @ 29905aab]:
+│       ├── stage20_{rcg_rnd,pairformer_cpu}/ · stage21_realrf_archive/   # 12 Lean4 thms, 64/64 CPU, 4.02 GB RF
+│       ├── stage22_{l4_engine,host_1a_v2,phys_1b,stats_v2,evidence}/     # fla#1598 fix, stats v2, P3.7 59/59
+│       └── publication/stage22_{paper_a_theory,paper_b_hardware,omnibus}/# Canonical manuscripts & audit ledger
+├── scripts/ · tests/ · .github/workflows/   # Automated Cloud Lean 4.36.0 & integrity CI pipelines
+└── [Companion Production Repository — Epoch IX]:
+    └── https://github.com/20171806011/Qwen3.5-4B-EM
+        ├── qwen35_em/                       # Installable Python SDK & Unified Physics Operator Frontend v2
+        ├── hf_release_v1_0/                 # Track 2 Flagship (19.54 MB safetensors, 4-Gate BF16 verified)
+        └── hf_release_v2_0_native_preview/  # Track 1 Native L0 Hermitian-Resonant GDN (35.52 MB, ZERO ASCII tables)
+```
 
 ---
 
 ## 6. Reader Entry Points by Background
 
-- **Wireless / Signal Processing / Multimodal LLM Engineers**: Start with the [Stage 18 `B-Struct + 8L LoRA` breakthrough](research/stage18_operator_host/README.md) and [Stage 19 continuous I/Q bridge](research/stage19_lv5_bridge/README.md), then trace back through Stage 17's $2\times 2$ decoupling, Stage 12 `C1–C5` geometric barriers, and `P1–P12` + Pluto/CTTC SDR captures.
+- **ML / RF Engineers & End Users (Want Downloadable Models First)**: Go straight to **[`20171806011/Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM)** (or **ModelScope** [`v1.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0) / [`v2.0-native-preview`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview)), then trace back through [Epoch IX](#epoch-ix--stage-2325-zero-shot-real-sdr-transfer-native-gdn-kernel--production-ship-2026-12-22--12-23), [Epoch VIII `fla#1598` & P3.7](#epoch-viii--stage-2022-verification-real-rf-archive-audit-hybrid-llm-numerics--p37-closure-2026-12-18--12-21), [Stage 18 `B-Struct + 8L LoRA`](research/stage18_operator_host/README.md), and `P1–P12` + Pluto/CTTC SDR captures.
 - **Information Theory / Learning Theory / TCS Researchers**: Start with [`papers/lv5-dec13/`](papers/lv5-dec13/README.md), [`papers/finite_continuum_memory/`](papers/finite_continuum_memory/README.md), [`research/lv5-open-dec17/`](research/lv5-open-dec17/README.md) (especially `MARGINALS.md` and `MOMENTS.md`), and [`research/stage8_math_optimal/REPORT.md`](research/stage8_math_optimal/REPORT.md).
-- **Formal Verification / Lean 4 Specialists**: Start with [`research/stage19_lv5_bridge/THEOREM_TRACEABILITY.md`](research/stage19_lv5_bridge/THEOREM_TRACEABILITY.md) (exact prose $\leftrightarrow$ Lean 4 mapping), [`research/stage12_math/formal/`](research/stage12_math/formal), and [`research/stage8_math_optimal/lean4/Stage8Math/`](research/stage8_math_optimal/lean4/Stage8Math).
-- **Complete Archive Browsing**: Inspect the auto-generated **[`docs/COMPLETE_RESEARCH_CATALOG.md`](docs/COMPLETE_RESEARCH_CATALOG.md)** (all 697 research directories) and **[`docs/BRANCH_INTEGRATION_MANIFEST.json`](docs/BRANCH_INTEGRATION_MANIFEST.json)** (exact SHA provenance of all 697 integrated branches).
+- **Formal Verification / Lean 4 Specialists**: Start with [`FORMAL_THEOREM_MAP.json`](https://github.com/20171806011/EM-FloatFormer/blob/29905aab/research/stage22_evidence/FORMAL_THEOREM_MAP.json), [`research/stage19_lv5_bridge/THEOREM_TRACEABILITY.md`](research/stage19_lv5_bridge/THEOREM_TRACEABILITY.md) (exact prose $\leftrightarrow$ Lean 4 mapping), [`research/stage12_math/formal/`](research/stage12_math/formal), and [`research/stage8_math_optimal/lean4/Stage8Math/`](research/stage8_math_optimal/lean4/Stage8Math).
+- **Complete Archive Browsing**: Inspect the master **[`docs/COMPLETE_RESEARCH_CATALOG.md`](docs/COMPLETE_RESEARCH_CATALOG.md)** (Epochs I–IX, all 697+ modules) and **[`docs/BRANCH_INTEGRATION_MANIFEST.json`](docs/BRANCH_INTEGRATION_MANIFEST.json)** (exact SHA provenance of all 697 integrated branches).
 
 ---
 
