@@ -1,0 +1,56 @@
+{
+  "min_archive_bits": 2,
+  "outer_choices": 2,
+  "per_archive_capacity": 8,
+  "safe_kernel": [
+    4,
+    8,
+    16
+  ],
+  "worlds": [
+    {
+      "blind": [
+        1,
+        2,
+        4
+      ],
+      "effective_rank": 2,
+      "joint_noise_rank": 1,
+      "low_basis_in_safe_subspace": [],
+      "quotient_extension_basis": [
+        4
+      ],
+      "return_bits": 3,
+      "signal_distinct_coordinates": 2,
+      "signal_scope_occurrences": 2,
+      "target_safe_differences": [
+        4
+      ]
+    },
+    {
+      "blind": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "effective_rank": 1,
+      "joint_noise_rank": 1,
+      "low_basis_in_safe_subspace": [
+        2,
+        4
+      ],
+      "quotient_extension_basis": [
+        8
+      ],
+      "return_bits": 3,
+      "signal_distinct_coordinates": 1,
+      "signal_scope_occurrences": 2,
+      "target_safe_differences": [
+        2,
+        4,
+        8
+      ]
+    }
+  ]
+}

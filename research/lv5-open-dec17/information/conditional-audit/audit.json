@@ -1,0 +1,12 @@
+{
+  "scalar_pair_views_exactly_null": 30,
+  "scalar_triple_likelihood_truth_checks": 2500,
+  "reduced_exact_chi_square": {
+    "L=3,n=4,p=1/5,lambda=1/4": "7825/62208",
+    "L=2,n=3,p=1/625,lambda=1/20": "579969/250000",
+    "L=1,n=5,p=1/2,lambda=1/2": "2101/1024"
+  },
+  "vector_hit_rate_null": "1/625",
+  "vector_hit_rate_pure_leak": "1",
+  "auxiliary_only_two_read_test_power_above_type_I": 0
+}

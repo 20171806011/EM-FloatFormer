@@ -1,0 +1,22 @@
+PASS gate projections, quiet replacements and pin events
+base 822298
+both 3735
+box 2927
+common 592
+constant 714
+copy 1500
+gate 8011
+helper 39744
+inhibit 1751
+marg 84248
+pr 8922
+quiet 1527
+role 21205
+star_del 309456
+sub 490873
+twin 249777
+two_del 25409
+wire 3595
+checked keys, occurrences 17782 2076284
+PASS directed payment decomposition, columns 4082376
+PASS operation audit

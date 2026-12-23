@@ -1,0 +1,24 @@
+{
+  "exhaustive_graph_pack_comparisons": 5495,
+  "rank_adaptive_star_checks": 210,
+  "per_edge_R3_to_R8": [
+    "1",
+    "9/8",
+    "7/6",
+    "75/64",
+    "75/64",
+    "75/64"
+  ],
+  "path_far_first_vs_center_first": [
+    "3/4",
+    "1/2"
+  ],
+  "overlap_success": [
+    "7/8",
+    "31/32"
+  ],
+  "disjoint_success": [
+    "5/6",
+    "9/10"
+  ]
+}

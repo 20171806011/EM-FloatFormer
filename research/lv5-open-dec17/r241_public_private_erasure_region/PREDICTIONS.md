@@ -1,0 +1,1 @@
+Enumerate n=6,k=2 for all 64 fallback strings, 15 supports, 7 shells. The exact shell fraction for zero erased mismatch equals C(6-w,2)/C(6,2). For δ=1/4, verify critical public rate 0.045566 and private-only threshold 0.311278 to six places, and total rate 0.25 at transition.

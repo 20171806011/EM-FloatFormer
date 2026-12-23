@@ -1,0 +1,9 @@
+{
+  "coupled_zeta": "1",
+  "endpoint_K_ratio": "4294967296",
+  "iid_zeta": "1/65536",
+  "latch_double": "1/16",
+  "latch_first": "1/4",
+  "optimal_six_score_two_link_K": "159949/501760",
+  "two_link_repeat_traces": 16
+}

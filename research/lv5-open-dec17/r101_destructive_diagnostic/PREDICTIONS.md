@@ -1,0 +1,2 @@
+For m=Q=3 and offset masses (0,1/2,1/2), two labels should give adaptive Bayes error 1/18 vs fixed-control 1/9; one label gives 2/9 in both. The reversible one-label counterpart has zero error with the exact same diagnostic return. Independently enumerate the archive maps and action tuples against full post-scene likelihood cells, also in the full-support case and when a reversible call has a metered surcharge. This is a synthetic structural intervention, not physical execution.
+Replay: python audit.py | cmp - audit.json

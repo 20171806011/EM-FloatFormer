@@ -1,0 +1,22 @@
+{
+  "required_asymptotic_hint_MI_at_E0": 0.0636152233,
+  "full_mask_archive_rate": 0.4542240787,
+  "same_MAP_hamming_overlap": "7/10",
+  "same_overlap_hint_fiber_cardinalities": [
+    14400,
+    924
+  ],
+  "finite_20_hint_MI_bits": [
+    3.6814805003,
+    7.6435126501
+  ],
+  "flipped_hint_dual_lower_cert": 0.4705250254,
+  "revealed_hint_feasible_J_upper": 0.4003636309,
+  "certified_marked_only_archive_counts": [
+    20,
+    16
+  ],
+  "lossy_predictor_002_pooled_rate_upper": 0.4554945127,
+  "no_hint_certified_pooled_lower": 0.4564355568,
+  "strong_predictor_asymptotic_hint_MI": 0.9791859287
+}

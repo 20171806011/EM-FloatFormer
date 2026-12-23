@@ -1,0 +1,8 @@
+{
+  "unequal_and_boundary_profiles": 1884,
+  "old_erasure_matching_tests": 20531,
+  "explicit_GF11_full_window_recoveries": 505,
+  "three_date_width": 5,
+  "naive_singletons": 4,
+  "full_raw_old_width": 7
+}

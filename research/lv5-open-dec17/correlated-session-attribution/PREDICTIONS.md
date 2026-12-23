@@ -1,0 +1,4 @@
+- The full ordered paired output law, with eligibility and source order still logged but nuisance orientation removed, is exactly the same across hypotheses.
+- Conditional signed true-response contrast at every eligible orientation equals 0 under bypass and 2sδ under use.
+- Repeated identical latched reads leave the one-root TV exactly ρsδ. A hard cap of B independent roots has exact no-coverage probability (1−ρs)^B, not a row-based expression.
+- Exact joint likelihood ordering on (N,K) agrees with the native-root generative experiment and calibrates prescribed rational type-I size, randomizing at ties.

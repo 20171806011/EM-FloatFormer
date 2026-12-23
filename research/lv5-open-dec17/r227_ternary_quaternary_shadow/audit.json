@@ -1,0 +1,14 @@
+[
+  {
+    "n": 9,
+    "query_advantage": "3/32",
+    "suffix": 1,
+    "total_signed_singletons": "27/16"
+  },
+  {
+    "n": 13,
+    "query_advantage": "441/13312",
+    "suffix": 1,
+    "total_signed_singletons": "441/512"
+  }
+]

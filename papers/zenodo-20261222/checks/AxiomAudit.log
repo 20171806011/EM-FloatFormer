@@ -1,0 +1,52 @@
+R304S79.Structure.TwoBankGraph : Type
+R304S79.Structure.ReadTree.{u_1} (α : Type u_1) : Type u_1
+R304S79.Structure.evalTree.{u_1} {α : Type u_1} (t : R304S79.Structure.ReadTree α) (v : α → Bool) : Bool
+R304S79.Structure.essDep (G : R304S79.Structure.TwoBankGraph) (i j : G.Vertex) : Prop
+R304S79.Structure.IsSCC (G : R304S79.Structure.TwoBankGraph) : Prop
+R304S79.Structure.IsPADecomp (G : R304S79.Structure.TwoBankGraph) : Prop
+R304S79.Structure.ValidRewrite (G G' : R304S79.Structure.TwoBankGraph) : Prop
+R304S79.Structure.ExtremalRewriteBound (enc : R304S79.Structure.CrossingEnclosure)
+  (G : R304S79.Structure.TwoBankGraph) : Prop
+R304S79.Structure.CrossingEnclosure : Type
+R304S79.Structure.StructuralCert (enc : R304S79.Structure.CrossingEnclosure) : Prop
+R304S79.Structure.Z_part (enc : R304S79.Structure.CrossingEnclosure) (G : R304S79.Structure.TwoBankGraph) : ℝ
+R304S79.Structure.W_weight (enc : R304S79.Structure.CrossingEnclosure) (G : R304S79.Structure.TwoBankGraph)
+  (i : G.Vertex) (z : G.Assign) : ℝ
+R304S79.Structure.Omega_part (enc : R304S79.Structure.CrossingEnclosure) (G : R304S79.Structure.TwoBankGraph) : ℝ
+R304S79.Structure.gibbsLaw (enc : R304S79.Structure.CrossingEnclosure) (G : R304S79.Structure.TwoBankGraph)
+  (z : G.Assign) : ℝ
+'R304S79.Structure.no_incoming_scc_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Structure.extremal_is_scc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Structure.pa_forward_determines_backward' depends on axioms: [propext, Quot.sound]
+'R304S79.Structure.pa_backward_determines_forward' depends on axioms: [propext, Quot.sound]
+'R304S79.Structure.Omega_part_eq_one_of_isPADecomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Structure.reducible_eq_one_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Structure.rewrite_expectation_le_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Structure.extremal_no_unary_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Structure.sum_GA_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Structure.sum_GB_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+R304S79.Entropy.rankP (k : ℕ) : ℝ
+R304S79.Entropy.rankE (k : ℕ) : ℝ
+R304S79.Entropy.binomP (n j : ℕ) : ℝ
+R304S79.Entropy.binomE (n j : ℕ) : ℝ
+R304S79.Entropy.yUnionWeight (n b : ℕ) : ℝ
+'R304S79.Entropy.gibbs_variational_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Entropy.adaptive_order_entropy_le_logloss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Entropy.reporting_channel_loss_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Entropy.y_root_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Entropy.x_root_extra_hint_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Entropy.thinning_layer_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Bounds.unilateral_edge_charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Bounds.reciprocal_pair_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Bounds.delayed_host_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Bounds.two_site_cond_expectation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Bounds.bilinear_grid_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Bounds.tail_pos_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.Bounds.tail_neg_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+R304S79.MainTheorem.CertificateBridge (enc : R304S79.Structure.CrossingEnclosure) : Type 1
+R304S79.MainTheorem.CodingScheme (n : ℕ) : Type 1
+'R304S79.MainTheorem.extremal_scc_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.MainTheorem.omega_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.MainTheorem.scc_eq_one_is_PA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.MainTheorem.omega_eq_one_iff_PA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R304S79.MainTheorem.one_shot_converse_and_kl_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+{
+  "cu_delta": 10.01,
+  "cu_end": 2430.99,
+  "cu_start": 2441.0,
+  "session": "stage22_l4",
+  "status_out": "\n[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions.\n",
+  "stop_out": "\n[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] Stopping session 'stage22_l4'...\n[colab] Session terminated.\n",
+  "stop_rc": 0,
+  "timestamp_utc": "2026-12-18T19:20:22Z",
+  "usage_out": "\n[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2430.99 compute units\nUsage rate: 0.00/hr\nActive assignments: 0\n"
+}

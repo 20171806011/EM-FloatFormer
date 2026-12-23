@@ -1,0 +1,16 @@
+{
+  "arm": "B",
+  "arm_id": "20B",
+  "blind_status": "NOT_RUN",
+  "checkpoint_sha256": null,
+  "elapsed_s": 1369.346,
+  "is_mock": false,
+  "mock": false,
+  "reason": "Failed diag S1 atomic_val / controls / bypass gate",
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "stage": "arm_closure",
+  "status": "STOP_ATOMIC_ID",
+  "trigger_stage": "diag",
+  "wall_seconds": 1369.346
+}

@@ -1,0 +1,20 @@
+{
+  "arm": "B",
+  "is_mock": false,
+  "mock": false,
+  "s1": {
+    "ordered_pair_ids_sha256": "102342f5653e980f6c3cdd07d0d9a00c78e14de76af1d683c1c4993947d4eb09",
+    "pool_sizes": {
+      "AT_AXIS": 48,
+      "AT_JUMP": 48,
+      "AT_PHASE": 48,
+      "AT_SIGN": 48
+    },
+    "stage": "diag_s1",
+    "total_pairs": 1536,
+    "total_steps": 192
+  },
+  "s2": null,
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06"
+}

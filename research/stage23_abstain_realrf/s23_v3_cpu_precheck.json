@@ -1,0 +1,50 @@
+{
+  "spec_id": "EMFF_STAGE23_ABSTAIN_TAIL_V1",
+  "mode": "cpu_precheck_plus_mock_e2e",
+  "passed": true,
+  "train_steps": 64,
+  "train_pages": 1600,
+  "train_kind_counts": {
+    "ABSTAIN_NULL68": 85,
+    "ABSTAIN_POWER68": 86,
+    "ABSTAIN_SELECTIVE": 256,
+    "ABSTAIN_SYNTH_UNCORR": 85,
+    "ANSWERABLE": 1088
+  },
+  "eval_selective_roots": 30,
+  "eval_selective_pages": 60,
+  "mock_e2e_abstain_loss": 13.6294,
+  "mock_bypass_passed": true,
+  "realrf_benchmark_summary": {
+    "spec_id": "EMFF_STAGE23B_REALRF_SDR_4B_BENCH_V1",
+    "real_rf_corpus_verified": true,
+    "verified_corpus_files": 30,
+    "n_answerable_roots": 70,
+    "n_answerable_pages": 140,
+    "n_abstain_pages": 70,
+    "total_pages": 210,
+    "answerable_by_corpus": {
+      "CTTC_X310": 30,
+      "ADALM_PLUTO": 20,
+      "SDR_OFDM": 20
+    },
+    "answerable_by_task": {
+      "SIGN": 14,
+      "AXIS": 14,
+      "JUMP": 14,
+      "PHASE": 14,
+      "SEL": 14
+    },
+    "abstain_by_kind": {
+      "REAL_UNCORRELATED": 30,
+      "REAL_POWER68": 20,
+      "REAL_NULL68": 20
+    },
+    "coherence_stats_answerable": {
+      "min": 0.5767,
+      "mean": 0.9355
+    },
+    "max_coord_abs_real_uncorrelated": 19
+  },
+  "wall_seconds": 39.03
+}

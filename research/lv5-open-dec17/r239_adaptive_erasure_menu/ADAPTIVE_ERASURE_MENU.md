@@ -1,0 +1,16 @@
+# Even exponential erasure menus cannot evade the charged archive bound
+
+In the R237 model the source is uniform on n signs and seals B bits. The hidden routing law H is independent. After sealing and before an independent uniform query arrives, the controller either selects D_E, which learns H exactly and destroys a predeclared subset E of k coordinates, or N, which preserves the source but reports H through BSC(p), 0<p<1/2. The D menu may be all k-subsets. Action identity must be decoded from the archive; no additional payload-bearing header. One exact paid target read on hit, visible NULL on miss; no rewind or helpers.
+
+## Converse by counting each label's performance region
+Condition on any independent shared seed; for a fixed encoder the expected-risk minimizing action and fallback at each label can be chosen deterministically. For N the Bayes route misses with probability p, and NULL and the noisy world report do not change the payload posterior. For D the world report itself is independent of source given the label, and only the E coordinates need fallback. Therefore a label's canonical pointwise loss (averaged over the target and diagnostic noise) is d_H(x_E,a)/n for D_E, or p d_H(x,a)/n for N. The fallback pattern a is fixed by the label. A randomized encoder cannot create another label or lower loss below the best eligible label pointwise.
+
+Let V_m(j)=sum_{i=0}^j binom(m,i), zero for j<0 and 2^m for j≥m. The D_E sublevel-set size at loss u is 2^(n−k) V_k(floor(nu)); for N it is V_n(floor(nu/p)). Neither bound depends on which support/guess is assigned to a label. If M_D and M_N are the counts of the two label types, M_D+M_N≤2^B and
+  Pr(canonical loss≤u) ≤ min(1,M_D 2^(−k)V_k(floor(nu))+M_N 2^(−n)V_n(floor(nu/p))).
+This is a union bound over labels, not over the action catalogue. Integrating the complement bounds optimal expected loss, but does not constrain a noncanonical policy's realized 0–1 loss tail.
+
+Let k/n→δ∈(0,1), B/n→R, p fixed. With d(r)=h2^{-1}((1−r)_+) on [0,1/2], any u<min{δ d(R/δ), p d(R)} gives a positive exponential defect in both terms, via V_m(floor(mt))≤2^(m h2(t)) for t≤1/2. Thus asymptotic risk is at least that minimum. The ordinary fixed-length Bernoulli Hamming codes for one fixed admissible E or N reach it; omit an unavailable action. Even exponential action menus do not change the limit if their choices still come from charged labels. Zero error needs B≥k because every D label covers at most 2^(n−k) inputs and each N label at most one; storing X_E for a fixed E suffices.
+
+A strict contrast changes the interface rather than the number of options: allow the deletion mechanism itself to inspect x and preferentially delete k zeros while the archive is empty. Guess all deleted bits as zero. When δ<1/2, fewer than k zeros occurs with exponentially small probability, so risk vanishes. This is not an implementation of the charged model: the destructive mechanism has independent payload access to choose a different E within a label. The lawful zero-bit asymptotic risk remains min(δ,p)/2. No live action, device, native host, or physical claim. Standard binomial and Bernoulli rate-distortion facts credited; the application depends on the declared label contract.
+
+Run python3 audit.py | cmp - audit.json.

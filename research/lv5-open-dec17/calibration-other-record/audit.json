@@ -1,0 +1,108 @@
+{
+  "coverage": [
+    {
+      "a": 1,
+      "A": 1,
+      "target_only": 1,
+      "cross_record": 1,
+      "dp_states": 6
+    },
+    {
+      "a": 1,
+      "A": 2,
+      "target_only": 2,
+      "cross_record": 2,
+      "dp_states": 10
+    },
+    {
+      "a": 2,
+      "A": 1,
+      "target_only": 1,
+      "cross_record": 1,
+      "dp_states": 14
+    },
+    {
+      "a": 2,
+      "A": 2,
+      "target_only": 2,
+      "cross_record": 2,
+      "dp_states": 31
+    },
+    {
+      "a": 2,
+      "A": 3,
+      "target_only": 3,
+      "cross_record": 4,
+      "dp_states": 44
+    },
+    {
+      "a": 3,
+      "A": 1,
+      "target_only": 1,
+      "cross_record": 1,
+      "dp_states": 24
+    },
+    {
+      "a": 3,
+      "A": 2,
+      "target_only": 2,
+      "cross_record": 2,
+      "dp_states": 123
+    },
+    {
+      "a": 3,
+      "A": 3,
+      "target_only": 3,
+      "cross_record": 4,
+      "dp_states": 298
+    },
+    {
+      "a": 3,
+      "A": 4,
+      "target_only": 4,
+      "cross_record": 8,
+      "dp_states": 495
+    },
+    {
+      "a": 4,
+      "A": 1,
+      "target_only": 1,
+      "cross_record": 1,
+      "dp_states": 42
+    },
+    {
+      "a": 4,
+      "A": 2,
+      "target_only": 2,
+      "cross_record": 2,
+      "dp_states": 379
+    },
+    {
+      "a": 4,
+      "A": 3,
+      "target_only": 3,
+      "cross_record": 4,
+      "dp_states": 1948
+    },
+    {
+      "a": 4,
+      "A": 4,
+      "target_only": 4,
+      "cross_record": 8,
+      "dp_states": 6549
+    },
+    {
+      "a": 4,
+      "A": 5,
+      "target_only": 5,
+      "cross_record": 16,
+      "dp_states": 16758
+    }
+  ],
+  "orbit": {
+    "size": 20,
+    "cells": 8,
+    "multiplicity": 5,
+    "tested": 512
+  }
+}

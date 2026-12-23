@@ -1,0 +1,100 @@
+{
+  "exact_posterior_quantiles": 13,
+  "mode_partition_checks": 455,
+  "max_straddling": 3,
+  "modal_union_mass": "91/284",
+  "modal_capture": "91/284",
+  "prior_union_bound": "13/71",
+  "construction_examples": [
+    {
+      "H": 8,
+      "A": 4,
+      "menu": "adaptive",
+      "coarse": 16,
+      "subcells": 1,
+      "stored_bits_per_block": 0,
+      "utility_min": 0.40528473456935116
+    },
+    {
+      "H": 8,
+      "A": 4,
+      "menu": "fixed",
+      "coarse": 5,
+      "subcells": 4,
+      "stored_bits_per_block": 2,
+      "utility_min": 0.5727866971849187
+    },
+    {
+      "H": 32,
+      "A": 6,
+      "menu": "adaptive",
+      "coarse": 64,
+      "subcells": 1,
+      "stored_bits_per_block": 0,
+      "utility_min": 0.40528473456935116
+    },
+    {
+      "H": 32,
+      "A": 6,
+      "menu": "fixed",
+      "coarse": 7,
+      "subcells": 10,
+      "stored_bits_per_block": 4,
+      "utility_min": 0.4761016133832755
+    },
+    {
+      "H": 128,
+      "A": 8,
+      "menu": "adaptive",
+      "coarse": 256,
+      "subcells": 1,
+      "stored_bits_per_block": 0,
+      "utility_min": 0.40528473456935116
+    },
+    {
+      "H": 128,
+      "A": 8,
+      "menu": "fixed",
+      "coarse": 9,
+      "subcells": 29,
+      "stored_bits_per_block": 5,
+      "utility_min": 0.42088941877288705
+    },
+    {
+      "H": 512,
+      "A": 10,
+      "menu": "adaptive",
+      "coarse": 1024,
+      "subcells": 1,
+      "stored_bits_per_block": 0,
+      "utility_min": 0.40528473456935116
+    },
+    {
+      "H": 512,
+      "A": 10,
+      "menu": "fixed",
+      "coarse": 11,
+      "subcells": 94,
+      "stored_bits_per_block": 7,
+      "utility_min": 0.4131437429100686
+    },
+    {
+      "H": 2048,
+      "A": 12,
+      "menu": "adaptive",
+      "coarse": 4096,
+      "subcells": 1,
+      "stored_bits_per_block": 0,
+      "utility_min": 0.40528473456935116
+    },
+    {
+      "H": 2048,
+      "A": 12,
+      "menu": "fixed",
+      "coarse": 13,
+      "subcells": 316,
+      "stored_bits_per_block": 9,
+      "utility_min": 0.40765434538913725
+    }
+  ]
+}

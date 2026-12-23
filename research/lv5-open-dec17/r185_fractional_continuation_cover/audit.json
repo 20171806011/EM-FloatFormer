@@ -1,0 +1,38 @@
+{
+  "exact_cover_counts": [
+    2,
+    3,
+    5
+  ],
+  "three_lane_witness": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      2,
+      2,
+      2
+    ]
+  ],
+  "six_lane_labels": 27,
+  "six_lane_bits": 5,
+  "positive_three_lane_min_cover": 2,
+  "asymptotic_hard_rate": 0.584962500721
+}

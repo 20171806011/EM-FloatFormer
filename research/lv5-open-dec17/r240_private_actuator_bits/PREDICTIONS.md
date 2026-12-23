@@ -1,0 +1,1 @@
+In a four-bit fixture with two erasures, minimizing over all fallback vectors and all menus with 1, 2 and 6 supports gives respectively 1/4, 5/32 and 3/32 risk. No menu handles the pointwise complement. At δ=1/4, J_δ(0)=h2(1/4)−1/2≈0.311278.

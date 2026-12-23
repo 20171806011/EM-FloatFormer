@@ -1,0 +1,57 @@
+{
+  "palette_count": 32,
+  "unique_treesets": 12,
+  "literal_trials": 12288,
+  "paid_read_histogram": [
+    0,
+    3968,
+    4944,
+    3376
+  ],
+  "aggregate_endpoint_ticket_errors": [
+    [
+      14,
+      16,
+      16,
+      14,
+      12,
+      12,
+      14,
+      4
+    ],
+    [
+      12,
+      16,
+      14,
+      14,
+      12,
+      12,
+      14,
+      14
+    ],
+    [
+      12,
+      14,
+      14,
+      14,
+      12,
+      12,
+      14,
+      10
+    ],
+    [
+      16,
+      16,
+      4,
+      16,
+      12,
+      16,
+      6,
+      14
+    ]
+  ],
+  "uniform_latent_risk": "113/20000",
+  "fixed19_analog_risk_bound": 0.0061133206787109375,
+  "single_table_max_endpoint_tickets": 2,
+  "color_labels": 512
+}

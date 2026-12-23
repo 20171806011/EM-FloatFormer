@@ -1,0 +1,38 @@
+# Buying nuisance information under unequal observation costs (R177)
+
+For the bounded continuous R176 archive model, a cheap unlabelled exposure and a paid truth anchor answer different questions. Near an interior storage threshold both are necessary unless a cheaper **verified** experiment substitutes for the anchor. Infinite paired exposure cannot replace a missing noise calibration.
+
+## Paid interfaces
+
+Use R176: true signs U,V, P(U≠V)=θ; two independently noisy continuous measurements yield sufficient ADC signs, each with known-form symmetric error p but unknown parameter p. Sign-conditioned magnitudes carry no truth or nuisance information. An estimator does not see deployment raw payload before qualification. Full one-bit storage risk is \(r=p+(1-2p)\theta/2\); the two-bit risk is p. Let π be the production paired sign discrepancy, \(2p(1-p)+(1-2p)^2\theta\). Then
+\[
+ r(p,\pi)=\frac{\pi-2p^2}{2(1-2p)},\quad
+ \partial_\pi r=\frac1{2(1-2p)},\quad
+ \partial_p r\big|_\pi=\frac{\pi-2p+2p^2}{(1-2p)^2}=\theta.
+\]
+Three offers are separately priced, each requiring a new independent matched root in the stated context (unless explicitly absent):
+1. Ordinary production-context continuous pair price c_pair; its complete observable Fisher/KL content is the disagreement Bernoulli(π), because orientation and magnitudes conditional on disagreement are ancillary.
+2. One production-context matched truth/ADC anchor price c_truth. A trusted independent label is compared to one ADC result, returning Bernoulli(p). The second ADC or actual sign pair is not an included read. If the trusted sign and ADC bit themselves are returned, the true sign is fair and ancillary conditional on mismatch.
+3. Optional separately verified **shared-input reference** price c_common: force both source bits equal without giving their absolute sign, apply the same p as production with independent errors, and observe mismatch Bernoulli(g(p)), g(p)=2p(1-p). This requires the common-input intervention and transport of the noise parameter to be warranted. It is not an extra unlabeled production run under θ unknown, nor does it infer source truth. Reporting both signs/magnitudes adds no information besides mismatch here.
+
+Costs include root/observation fees, not the B payload bits, installed format metadata, ADC scratch, or computation. Fix a small feasible rectangle around an interior point (p0,π0) where r=ε, with p bounded away from 0 and 1/2, θ bounded away from 0 and 1/2, and two bits always safe (p<ε). Take sufficiently small Δ>0 so two opposite choices on each parameter axis can attain target risks ε±Δ inside the rectangle. Only the binary decision one or two payload bits is required, with errors ≤δ over qualification on **both** margin classes; always choosing two bits meets safety only, not the minimum-storage task.
+
+## Joint priced-order theorem
+
+Let c_N=min(c_truth,c_common) over available genuinely valid nuisance offers (if no reference use c_truth). For δ below a fixed constant <1/2, minimax worst-case expected paid qualification cost and hard-budget order are both
+\[
+ \Theta\big((c_{\rm pair}+c_N)\,\Delta^{-2}\log(1/\delta)\big).
+\]
+Constants depend only on the fixed interior rectangle. This is a price-sensitive order, not a sharp prefactor when several offers trade off, not a boundary statement at θ≈0 or p≈1/2, and not a cost law for an anchor that also reports the second production sensor for free.
+
+**Upper.** Buy independent fixed batches of each type: production pairs to estimate π, and the cheaper valid nuisance offer to estimate p. For the shared-input reference invert g, whose derivative 2(1−2p) is bounded below on the declared p interval. Clip estimated coordinates to the declared rectangle; its partial derivatives are bounded, so O(Δ) estimation error in each coordinate gives risk estimate accurate to <Δ. Hoeffding plus a union bound gives O(Δ^−2 log(1/δ)) visits of both kinds. Compute a confidence interval on r; if its upper bound is below ε retain one bit, if its lower bound above ε retain two. If interval still intersects and resources are exhausted, assign two safely or return NO COVERAGE for exact optimal-format selection; the algorithm makes this unresolved case rare under the margin contract. This design accounts for detector sufficient counters and separate retained format ID and does not assume exact p from a fitted score.
+
+**Lower.** Along π=π0 choose p_- and p_+ with risks ε−Δ, ε+Δ. Smoothness and derivative bounded below ensure their separation is O(Δ). All ordinary production observations (including complete continuous distributions) are identical. A nuisance ticket on either offer has Bernoulli KL O(Δ²) relative to the other law, by bounded interior probabilities and smooth g; the paid anchor does not implicitly send additional raw payload. The KL chain rule for any adaptively chosen offers bounds total evidence by that constant times the expected count of nuisance calls under the first law. An optimal-format decision with both errors ≤δ needs binary KL at least (1−2δ)ln((1−δ)/δ) by data processing. Thus this alternative alone forces cost Ω(c_N Δ^−2 log(1/δ)). A second pair along p=p0 changes π to cross the margin, leaving **both** nuisance tickets identical, and requires Ω(c_pair Δ^−2 log(1/δ)). The two worst-case costs imply at least half their sum, enough to match order and valid for skewed prices. Independent selection coins do not add KL. The same inequality applies at a bounded stopping time via padding; at finite expected cost pass to the limit on the nonnegative chain-rule sum, observing the eventual decision. The two axis pairs need not be a single hardest law.
+
+## Context transfer and observable confounds
+
+At fixed p0, moving θ genuinely changes π, so cheap production pairs — with the p certificate applied to that context — detect an archive decision change. At fixed π0, moving p with adjusted θ can instead switch the optimal format while the entire continuous pair law stays unchanged. That is a different nuisance direction, not an underpowered version of the first test. The procedure chooses which experiment to buy based on this geometry, not score agreement.
+
+Remote matched anchors only certify p_remote. Unless p transfers to the relevant deployable context, local p remains uncertain. Exact counterexample: two worlds both have p_remote=1/20 and all remote observations equal; at deployment p is 1/20 or 1/10, θ is 1/5 or 77/640 respectively. The entire deployment continuous pair law matches (π=257/1000), while one-bit truth errors 7/50 and 237/1600 straddle ε=29/200, with two bits safe. No number of those particular remote anchors plus unlabelled production pairs resolves the format. If a separately justified bound |p_prod−p_remote|≤τ is available and the inference region stays feasible, the additional one-bit-risk uncertainty is ≤τ/2 by the derivative θ≤1/2 along constant π (or compute its exact monotone interval). This must be included before release. Without a stable matching relation, report no coverage or use conservative two bits. Likewise an unverified reference with θ not zero can fake g(p). One explicit confound is p=1/20 with θ=17/162 vs p=1/10 with θ=0: both yield mismatch 9/50, so common-input verification is not optional prose.
+
+No physical data, hardware, field labels, or deployed model were observed. The counts price ideal lawful independent tickets, not physical energy or RF measurement access. Replay with python3 audit.py | cmp - audit.json; small rational checks validate the two axes and exact invariance, not the asymptotic lower by brute force.

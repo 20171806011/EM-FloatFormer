@@ -1,0 +1,59 @@
+{
+  "roc": [
+    [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "3/4",
+        "1/4"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "9/16",
+        "1/16"
+      ],
+      [
+        "15/16",
+        "7/16"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ]
+  ],
+  "stable_release": "9/16",
+  "stable_expected_pairs": "7/4",
+  "fixed_mixture": [
+    "1/20",
+    "3/20",
+    "4/5"
+  ],
+  "unsafe_release_fixed": "7/80",
+  "unsafe_release_adaptive": "1/16",
+  "complete_tape_min_LR": "1/9",
+  "physical_like_fair_single_flag": "1/2",
+  "rollback_fixed": "49/640",
+  "rollback_adaptive": "7/128"
+}

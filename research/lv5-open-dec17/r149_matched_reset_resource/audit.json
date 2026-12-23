@@ -1,0 +1,11 @@
+{
+  "h64_D_1_100_independent_n_min": 6,
+  "hard_attempts": 75,
+  "expected_attempts": "4221/64",
+  "independent_six_all_jam": "1/64",
+  "shared_upstream_six_all_jam": "54814/759375",
+  "shared_pair_excess_both_jam": "1/60",
+  "shared_floor_risk_with_linear_archive": "1/32",
+  "weighted_small_scheduler_histories": 4096,
+  "wrong_root_honest_membership_rejected": true
+}

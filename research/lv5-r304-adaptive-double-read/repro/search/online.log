@@ -1,0 +1,6 @@
+t 1/2 upper pressure 1.1409638414970236 upper ratio 1.0093870333616473
+t 3/5 upper pressure 1.1285686552668508 upper ratio 0.9984212693279483
+t 7/12 upper pressure 1.1293057009769474 upper ratio 0.9990733183725438
+t 4/7 upper pressure 1.1301642336894295 upper ratio 0.9998328444470593
+B upper ratio 0.9982504710553948
+PASS. 14.464% general, 15.7% if all other two-step sets have size <=3.

@@ -1,0 +1,14 @@
+{
+  "p": "1/8",
+  "C_bsc": 0.4564355568004036,
+  "posterior_feedback_checks": 1152,
+  "maximum_posterior_intervals": 7,
+  "short_high_density_intervals": 180,
+  "finite_transfer": {
+    "Q_bad": "4/47",
+    "P_bad": "715/3008",
+    "true_high_likelihood_tail": "2401/4096",
+    "likelihood_clip": "343/256",
+    "upper_bound": "134799/192512"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "exact_interval_fixtures": [
+    {
+      "starts": [
+        1,
+        8,
+        64
+      ],
+      "sector_counts": [
+        8,
+        8,
+        8
+      ],
+      "atoms": 512,
+      "parts": [
+        {
+          "j": 0,
+          "conditional_TV": "0",
+          "boundary_bound": "1",
+          "conditional_entropy_loss": 0.0
+        },
+        {
+          "j": 1,
+          "conditional_TV": "0",
+          "boundary_bound": "9/8",
+          "conditional_entropy_loss": 0.0
+        },
+        {
+          "j": 2,
+          "conditional_TV": "0",
+          "boundary_bound": "73/64",
+          "conditional_entropy_loss": 0.0
+        }
+      ],
+      "total_correlation": 0.0
+    },
+    {
+      "starts": [
+        1,
+        17,
+        127
+      ],
+      "sector_counts": [
+        4,
+        5,
+        6
+      ],
+      "atoms": 120,
+      "parts": [
+        {
+          "j": 0,
+          "conditional_TV": "0",
+          "boundary_bound": "1",
+          "conditional_entropy_loss": 0.0
+        },
+        {
+          "j": 1,
+          "conditional_TV": "3/85",
+          "boundary_bound": "5/17",
+          "conditional_entropy_loss": 0.00336796124582995
+        },
+        {
+          "j": 2,
+          "conditional_TV": "1931/129540",
+          "boundary_bound": "90/127",
+          "conditional_entropy_loss": 0.0008233186203408838
+        }
+      ],
+      "total_correlation": 0.004191279866170835
+    },
+    {
+      "starts": [
+        1,
+        31,
+        997
+      ],
+      "sector_counts": [
+        8,
+        8,
+        8
+      ],
+      "atoms": 512,
+      "parts": [
+        {
+          "j": 0,
+          "conditional_TV": "0",
+          "boundary_bound": "1",
+          "conditional_entropy_loss": 0.0
+        },
+        {
+          "j": 1,
+          "conditional_TV": "7/248",
+          "boundary_bound": "9/31",
+          "conditional_entropy_loss": 0.003908497754730502
+        },
+        {
+          "j": 2,
+          "conditional_TV": "587/247256",
+          "boundary_bound": "257/997",
+          "conditional_entropy_loss": 1.2086350259968259e-05
+        }
+      ],
+      "total_correlation": 0.003920584104990444
+    }
+  ],
+  "longest_divisible_chains": [
+    {
+      "q": 17,
+      "K": 5,
+      "H": 16,
+      "menu": 80,
+      "longest_divisible": 9
+    },
+    {
+      "q": 11,
+      "K": 8,
+      "H": 10,
+      "menu": 80,
+      "longest_divisible": 11
+    },
+    {
+      "q": 31,
+      "K": 7,
+      "H": 28,
+      "menu": 196,
+      "longest_divisible": 11
+    }
+  ]
+}

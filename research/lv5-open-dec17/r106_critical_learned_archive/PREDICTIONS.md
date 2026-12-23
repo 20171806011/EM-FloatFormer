@@ -1,0 +1,2 @@
+Enumerate all 32,768 binary learned encoders (up to label exchange) for two length-two critical rows and compute the best posterior parity reliability. Separately implement one allowed consult, its pilot erasure, the alternative wrong-control erasure and a real checksum reconstruction over GF(3) for every source/late-query triple. The fixed complete-row policy must consult with probability 1/4 and have word-vector error 1/24. These exact finite tests do not establish a physical measurement or device behavior.
+Replay: python audit.py | cmp - audit.json

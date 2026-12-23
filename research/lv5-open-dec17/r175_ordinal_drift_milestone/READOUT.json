@@ -1,0 +1,47 @@
+{
+  "phase_histogram": {
+    "0": 2,
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2
+  },
+  "clean": {
+    "over_forms": 655360,
+    "real_raw_reads": 442368,
+    "cold_cells_available_per_query": 14,
+    "unmatched_answer_coefficients": 49152,
+    "pooled_risk": "3/80"
+  },
+  "shifted": {
+    "over_forms": 655360,
+    "real_raw_reads": 442368,
+    "cold_cells_available_per_query": 14,
+    "unmatched_answer_coefficients": 556224,
+    "pooled_risk": "8691/20480"
+  },
+  "corrected": {
+    "over_forms": 655360,
+    "real_raw_reads": 442368,
+    "cold_cells_available_per_query": 14,
+    "unmatched_answer_coefficients": 49152,
+    "pooled_risk": "3/80"
+  },
+  "ambient_aligned_coefficients": 65536,
+  "ledger": {
+    "clean": 156,
+    "anchor": 159,
+    "one_fallback_plus_anchor": 161,
+    "explicit_headers": 186,
+    "raw": 160
+  },
+  "admission": [
+    "COMPACT",
+    "COMPACT",
+    "AMBIENT",
+    "NO_COVERAGE",
+    "NO_COVERAGE"
+  ],
+  "ambient_raw_coordinate_calls": 0,
+  "ambient_cold_cells_available": 16
+}

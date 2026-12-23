@@ -1,0 +1,35 @@
+{
+  "dry_http": [
+    "DRY_HTTP_SHAPE_ONLY",
+    "NO_TRANSPORT_WIRE_CAP",
+    "ABORT_ROUTE_DRIFT",
+    "ABORT_NON_206",
+    "ABORT_HEADERS_BUDGET",
+    "ABORT_ENCODING",
+    "ABORT_CONTENT_RANGE",
+    "ABORT_SUFFIX_OR_LENGTH",
+    "ABORT_CONTENT_RANGE",
+    "ABORT_SUFFIX_OR_LENGTH"
+  ],
+  "dry_manifest": {
+    "duplicated_slot": "FAIL_DUP_RECEIVER_SLOT",
+    "legitimate_basename_reuse": "DRY_MANIFEST_ONLY",
+    "missing_directory_entry": "FAIL_MEMBER_NOT_FOUND",
+    "missing_view": "FAIL_INCOMPLETE_ROSTER",
+    "path_swapped_between_receivers": "FAIL_WRONG_SESSION_OR_RECEIVER",
+    "path_swapped_between_sessions": "FAIL_WRONG_SESSION_OR_RECEIVER",
+    "span_overrun": "FAIL_SAMPLE_BOUNDARY",
+    "split_same_session": "FAIL_SPLIT_SESSION",
+    "units_not_validated": "FAIL_UNVALIDATED_SAMPLE_UNITS"
+  },
+  "live": {
+    "archive_bytes_acquired": 0,
+    "archive_content_range": null,
+    "archive_http_status": null,
+    "csv_bytes_acquired": 0,
+    "iq_members_read": 0,
+    "metadata_head_tool_code": 28,
+    "range_attempted": false,
+    "status": "NO_COVERAGE"
+  }
+}

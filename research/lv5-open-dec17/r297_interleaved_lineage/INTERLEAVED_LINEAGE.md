@@ -1,0 +1,11 @@
+# R297 — Common path law extends the exact error to interleaving
+
+Use R296's three unit-cost locations (P,C0,C1) in each independent session, with P=C_g and g fixed and unknown. Unlike R296, a policy may suspend and revisit any number of partially read sessions, adapt and stop, with at most B reads on each path and no free session signals.
+
+Create a proof-only distribution Q: draw a fair D independently per session and set all three locations to D; run the policy under Q, preserving its action and randomization rules. On any terminal supported Q transcript, if only one distinct location is read in a session, the corresponding assignment has probability 1/2 under both P_g and Q. If two or three distinct locations are read and they agree, the transcript fixes either one or both independent anchor variables; probability under P_g is at least 1/4, while under Q it is 1/2. This statement depends on the set of observed coordinates, not when they were read. Repetitions do not add constraints. Once the transcript fixes its actions, conditioning on independent coins if needed, these local assignment probabilities multiply across sessions; action/stopping factors are identical.
+
+Let s count the sessions with two distinct reads. Then P_g(ω)≥2^(−s)Q(ω)≥2^(−floor(B/2))Q(ω) on every such path. The equal-prior Bayes error, half the overlap of the two observable distributions, is at least 2^(−floor(B/2)−1). R296's two-read-per-session rule achieves it without interleaving. Random relabeling a priori balances directional risks and makes this randomized minimax too. For zero-error certification, every Q-supported transcript must instead abstain. Abstention is therefore at least 2^(−floor(B/2)) in either world; this is only a lower bound on non-certification, not a claim of achievability or exact frontier for certification.
+
+The root check enumerates every local subset and both values under both worlds, and one actually interleaved policy with an adaptive revisit; Lean checks the local multiplicity bound. General trajectory domination and minimax arguments are analytic. No device, signal, host or Qwen was used.
+
+The verified interleaved policy in the fixture is suboptimal: its error is 3/16, versus the attainable 1/8 at B=4.

@@ -1,0 +1,9 @@
+{
+  "balanced_blackout_cases": 64,
+  "feedback_tree_bijections": 1024,
+  "pairwise_joint_checks": 21,
+  "successes_one_symbol": [
+    "109/196",
+    "695629/7529536"
+  ]
+}

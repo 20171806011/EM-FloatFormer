@@ -1,0 +1,2 @@
+Exhaust 128 distinct binary transcript encoders up to label exchange for n=2 and independently verify their mean absolute and squared biases are bounded by 1/2 and 1/4. Check even-dimensional explicit bent masks against linear descriptions, exact pairwise truth masking, and the arithmetic postchallenge selection at n=12,q=6. No physical/root measurements or empirical confidence claimed.
+Replay: python audit.py | cmp - audit.json

@@ -1,0 +1,41 @@
+# R106 — What learned knowledge must survive a later destructive query?
+
+## Finite experiment and resource contract
+
+After qualification, a binary k-column mechanism A has c designated **critical** rows, jointly independent and uniform; other rows, if present, are irrelevant to the specified future task menu. The installer sees A exactly and stores a fixed-size learned description Z with ≤2^M labels. The qualified source and logs are then inaccessible. Installed code/layout is fixed in advance; all mechanism-dependent choices that can survive installation are charged to Z. Fresh production generates r+d independent uniform words over a Q-element field, 1≤r<d and Q≥r+d. The per-root recorder receives X and Z, but not A, and seals a payload label with ≤Q^B values. Only after this cut a condition (J,S) arrives, choosing a uniform critical row J and an independently uniform feature S∈F₂^k. The safe subsequent binary action is A_J·S, unknown unless predictable from retained knowledge.
+
+There are two lawful routes. A single paid **consult** returns A_J·S before the action but permanently erases a declared group of r pilot words. The controller can then act safely. **Skip and act** avoids that consultation damage, but an incorrect action permanently erases a different group of d other words. Both groups are valued by the late task, which requests the whole payload. No scene values are read before selecting a route/control, no raw rewind, no retry within the same root. The late objective may include supplying the parity too: after skip, the known action and the later erasure flag determine it; after consult it is reported. The theorem scores whole-word-vector correctness. The decoder gets all r+d paid scene tickets including blanks and knows the declared flags. Counting lower bounds even grant the true row parity, route/action and full mechanism afterward, when it is too late to prevent damage. Route selection may depend on the learned code, archived payload label, J,S and private coins; no shared seed/external control history may carry uncharged learned bits. Budget α is an upper bound on the probability of the paid consult. This consumes a real synthetic data resource, not physical energy or a harmless hint.
+
+## 1. A bit about A is not necessarily a usable bit about a fresh parity
+
+For posterior row law P(·|Z=z), define the parity bias b_z(j,s)=E[(-1)^(A_j·s)|Z=z]. Let β=E|b_Z(J,S)|. For any integer 0<g<k, split the posterior into atoms of mass ≥2^−g (“heavy”) of total mass μ and the remaining atoms (“light”). The heavy contribution to mean absolute Fourier coefficient is ≤μ. Orthogonality of the Walsh characters and Cauchy–Schwarz bound the light contribution by sqrt(Σ_light P(a)^2)≤2^−g/2. The entropy contribution of a heavy set is bounded by g conditional bits, and the complement by k bits; thus k−H(P)≥μ(k−g)−1. Independence of the c source rows implies Σ_j I(A_j;Z)≤I(A;Z)≤M. Therefore
+```
+ β ≤ min(1, (M/c + 1)/(k−g) + 2^(−g/2)).
+```
+The bound applies to any nonlinear learned description, including randomized encoding with fixed alphabet; public coins can be conditioned on and cannot encode the qualified mechanism for free. It concerns the whole menu of random parities, not exact reconstruction of all rows. In particular the rate cannot be predicted by merely counting a few remembered coefficients along an arbitrary later S.
+
+**Hard-budget staircase for a small critical set.** Write N_heavy for the number of true source rows that lie in their posterior-heavy sets for the realized label. For any ℓ∈{1,…,c},
+```
+ Pr(N_heavy≥ℓ) ≤ min(1, choose(c,ℓ) · 2^{M−ℓ(k−g)}).
+```
+For each fixed label and choice of ℓ rows, the corresponding heavy sets have cardinalities at most 2^g, and the unconditional iid rows are uniform; union over labels and subsets. Also E N_heavy/c=E μ by conditional expectation, so β≤(ℓ−1)/c+Pr(N_heavy≥ℓ)+2^(−g/2). For fixed c and M/k→R noninteger, choose ℓ=floor(R)+1≤c and g=o(k)→∞, giving β≤floor(R)/c+o(1). Store those complete rows to attain that leading reliability. Hard-budget intermediate fractions of one row do not become fractional time-sharing slots just because the source prior is uniform; integer-boundary sequences with sublinear deficits may need this finite bound rather than rounding up. For c→∞ and M/(ck)→ρ in [0,1], the entropy bound with g≈sqrt(k) and complete-row allocation give the smooth asymptotic β≤ρ+o(1), achievable up to vanishing rounding error. All statements apply to the explicit critical set, not arbitrary possible future rows outside it.
+
+## 2. Destructive consult, rollback, and reliable control
+
+In the useful regime r≤B<d, any policy has error at least
+```
+ max(0, (1−α−β)/2 − Q^(B−d)).
+```
+Before action, the payload label is conditionally independent of A given Z because fresh X is independent and raw A has gone. Thus skipping with any guess has conditional mismatch probability at least (1−|b|)/2. Averaging over the potentially archive-dependent skip decision gives mismatch-and-skip probability ≥(1−α−β)/2 (bound the skipped confidence contribution by all of β). On those runs even the best rollback can salvage no more than average probability Q^(B−d). For this count fix learned label, mechanism, query, and independent coins; for each of the Q^B rollback labels, and each fixed surviving vector, at most one missing d-word vector can be correctly recovered. Keeping only the subset of worlds where that label selects skip and a wrong action does not increase the count. The late marker can report which mistake occurred, but not the erased value. This is a uniform-source bound and permits arbitrary joint nonlinear decode and selective archive-dependent routing.
+
+Constructively, store f=floor(M/k)/c (clipped to one) whole critical rows in a predetermined order. On a known row or S=0 act directly; on an unknown nonzero parity consult on enough cases to use α of the probability mass if available, using independent private coins only to split a boundary. In other cases use a default bit. Store B Vandermonde syndromes over the entire new payload; consult erasures are recovered when B≥r, and a wrong skip loses d words with conditional best guess chance Q^(B−d). This gives error at most
+```
+ (1−Q^(B−d)) · [(1−f)(1−2^−k)−α]_+ / 2 .
+```
+The route schedule knows J,S and installed fixed row indices, so no free mechanism-dependent header or data-dependent signal is used. The erasure flags and diagnostic result supply the declared late metadata, at their stipulated costs. Code arithmetic/solver work is separate from the B-symbol cap; no hardware measurement is implied.
+
+If B<r, consult itself is almost fatal as Q^(B−r)→0. For each mechanism, context and coin tape the same counting yields at most Q^(B−r) probability of salvaging consult cases and Q^(B−d) of salvaging wrong skip cases. Without salvage, successful skip has probability ≤(1+β)/2 regardless of consultation strategy; consult can only discard some such successes. Hence error ≥(1−β)/2−Q^(B−r)−Q^(B−d), matched to leading order by never consulting and using the whole-row code above. If B≥d, MDS alone retains both routes' possible losses, so no learned-controller bits or consult are required for zero error. Payload guesses beyond the syndrome's recovery radius are not certified reconstructions.
+
+## Leading frontier and operational scope
+
+With k,c→∞, M/(ck)→ρ, and Q^(B−d)→0 within r≤B<d, optimum error is (1−ρ−α)_+/2. Below r with both salvage terms vanishing it is (1−ρ)/2. At or above d it is exactly zero. Fixed small c with noninteger M/k has the same formulas with ρ replaced by floor(M/k)/c (clipped), by the staircase bound. If a fixed field and narrow gap leave Q^(B−d) nonnegligible, the displayed finite envelope remains valid; no matching equality is claimed there. If the task is a single requested payload word rather than the entire vector, or can choose an adversarial S after seeing the learned state, this is a different loss model. A new calibration measurement may itself damage something needed later: consult pays only if minimal rollback fits its disturbance, whereas storing complete rule sections makes some tasks safely predictable without it. No diagnosis of an actual device, RF experiment, or model was run.

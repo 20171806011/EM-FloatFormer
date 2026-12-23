@@ -1,0 +1,57 @@
+{
+  "rank_three": [
+    {
+      "d": 16,
+      "trace_pilots": [
+        0,
+        8,
+        8
+      ],
+      "average_MSE_pilots": [
+        0,
+        8,
+        8
+      ],
+      "best_average_MSE": 0.439514977,
+      "worst_floor_at_average": 0.99688716,
+      "certified_reallocated_worst": 0.898377677
+    },
+    {
+      "d": 32,
+      "trace_pilots": [
+        0,
+        16,
+        16
+      ],
+      "average_MSE_pilots": [
+        0,
+        16,
+        16
+      ],
+      "best_average_MSE": 0.419369494,
+      "worst_floor_at_average": 0.999219512,
+      "certified_reallocated_worst": 0.89959343
+    },
+    {
+      "d": 128,
+      "trace_pilots": [
+        0,
+        64,
+        64
+      ],
+      "average_MSE_pilots": [
+        0,
+        64,
+        64
+      ],
+      "best_average_MSE": 0.404770959,
+      "worst_floor_at_average": 0.999951175,
+      "certified_reallocated_worst": 0.89997457
+    }
+  ],
+  "exact_max_det": 0.232050808,
+  "grid_max_det": 0.232044,
+  "exact_rate": 1.053743688,
+  "coordinate_diagonal_rate": 2,
+  "full_rational_rotation_dimension": 4
+}

@@ -1,0 +1,3 @@
+- CRT delays 0,10,15,21 divided by 30 are separated by a depth-two adaptive bundle policy, but each fixed pair has an exact zero-noise collision and every fixed separating set uses all three bundles.
+- With per-bundle noise radius 1/5, all residue-zero vs residue-one pilot orbits are farther than 2/5 even without a handed-out scalar phase.
+- Shared-frame singleton control: t=0 vs 1/3, k=0,1,2, ν=1/2. Every pair of relative-phase arcs overlaps at one endpoint, all three are disjoint in intersection; separate per-group phase resets prevent identification with any number of these singleton bundles.

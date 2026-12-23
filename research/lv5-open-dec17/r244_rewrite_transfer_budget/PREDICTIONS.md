@@ -1,0 +1,1 @@
+At π=1/16, Δ=1/8, check b=Δ and b=Δ/2. Two-sided extreme worlds coincide in qualification at b=Δ. At b=Δ/2 the extreme classes are separated, while the safe-at-margin and just-unsafe qualification gap can approach zero. Below b=Δ/2 that last gap is positive. All conditional D and F marginals stay fair.

@@ -1,0 +1,1262 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=14pt,headsep=10pt,footskip=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{caption,enumitem,float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,shapes.geometric}
+% zero-dependency shaded boxes (MiKTeX 24.1 compatible)
+\usepackage[colorlinks=true,linkcolor=lvnavy,urlcolor=lvteal,citecolor=lvnavy]{hyperref}
+
+% --- Palette ---
+\definecolor{lvnavy}{HTML}{1B365D}
+\definecolor{lvteal}{HTML}{0F5C73}
+\definecolor{lvamber}{HTML}{B45309}
+\definecolor{lvslate}{HTML}{475569}
+\definecolor{lvbg}{HTML}{F4F7FA}
+\definecolor{lvrule}{HTML}{CBD5E1}
+\definecolor{lvsoftamber}{HTML}{FEF7EC}
+
+% --- Page style (no fancyhdr needed) ---
+\makeatletter
+\def\ps@lvfive{%
+  \def\@oddhead{\small\color{lvslate}\textsf{EM-FloatFormer LV5 Research Suite \textperiodcentered\ Paper 03 of 05}\hfill\textsf{Coherent-Aperture Limits \& Harmonic Archives}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\def\ps@lvtitle{%
+  \def\@oddhead{}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{lvfive}
+
+% --- Theorem environments ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Zero-dependency shaded boxes ---
+\newsavebox{\lvbox}
+\newenvironment{abstractbox}{%
+  \par\vspace{6pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{6pt}\small
+}{%
+  \vspace{6pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvnavy}{\vrule width 2.8pt}\colorbox{lvbg}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{10pt}%
+}
+\newenvironment{calloutbox}[1]{%
+  \par\vspace{8pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{5pt}{\sffamily\bfseries\small\color{lvamber}#1}\par\vspace{3pt}\small
+}{%
+  \vspace{5pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvamber}{\vrule width 2.8pt}\colorbox{lvsoftamber}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{10pt}%
+}
+
+\captionsetup{font=small,labelfont={bf,color=lvnavy},skip=6pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{3pt}
+
+% --- Notation macros ---
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\ReP}{\mathrm{Re}}
+\newcommand{\ImP}{\mathrm{Im}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\TC}{\mathrm{TC}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\sinc}{\mathrm{sinc}}
+\newcommand{\Bern}{\mathrm{Bern}}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\repoURL}{https://github.com/20171806011/EM-FloatFormer/blob/882c3a5f}
+\newcommand{\ciURL}{https://github.com/20171806011/EM-FloatFormer/actions/workflows/lv5-dec18-lean-and-audit.yml}
+
+\hypersetup{
+  pdftitle={Minimax Coherent-Aperture Delay Limits and Non-Divisible Multi-Block Harmonic Archives},
+  pdfauthor={EM-FloatFormer Project},
+  pdfsubject={EM-FloatFormer LV5 Research Suite, Paper 03 of 05},
+  pdfkeywords={coherent aperture, Brownian embedding, phase-invariant test, harmonic archive, total correlation, projective common refinement, Equitz-Cover}
+}
+
+\begin{document}
+\thispagestyle{lvtitle}
+
+% --- Title block ---
+\noindent{\sffamily\footnotesize\bfseries\color{lvteal}EM-FLOATFORMER LV5 RESEARCH SUITE \enspace|\enspace PAPER 03 OF 05 \enspace|\enspace DECEMBER 2026}\hfill
+{\sffamily\footnotesize\color{lvslate}Base \texttt{882c3a5f}}
+\par\vspace{3pt}\noindent\textcolor{lvnavy}{\rule{\linewidth}{1.6pt}}\par\vspace{12pt}
+
+{\LARGE\bfseries\color{lvnavy}\raggedright Minimax Coherent-Aperture Delay Limits and Non-Divisible Multi-Block Harmonic Archives\par}
+\vspace{6pt}
+{\large\color{lvslate}\raggedright Gauge-invariant frequency-spread geometry, interval-refinement total-correlation taxes, projective common refinement, and delayed-hint rewrite frontiers\par}
+\vspace{10pt}
+{\small\textbf{EM-FloatFormer Project} \enspace\textperiodcentered\enspace Pre-submission mathematical monograph \enspace\textperiodcentered\enspace 19 December 2026\\[2pt]
+\color{lvslate}Primary sources: \href{\repoURL/research/lv5-open-dec17/fourier-exposure/FOURIER_EXPOSURE.md}{\texttt{fourier-exposure/}}, \href{\repoURL/research/lv5-open-dec17/unknown-harmonic-menu/HARMONIC_ARCHIVE_MENU.md}{\texttt{unknown-harmonic-menu/}}, \href{\repoURL/research/lv5-open-dec17/harmonic-block-archive/HARMONIC_BLOCK_ARCHIVE.md}{\texttt{harmonic-block-archive/}}, \href{\repoURL/research/lv5-open-dec17/r100_timing_milestone/MILESTONE.md}{\texttt{r92}--\texttt{r100/}}\\[2pt]
+\color{lvslate}Companion suite CI (this paper uses analysis and numerical checks): \href{\ciURL}{\texttt{lv5-dec18-lean-and-audit.yml}}}\par
+\vspace{6pt}
+
+\begin{abstractbox}
+\noindent{\sffamily\bfseries\small\color{lvnavy}ABSTRACT}\par\vspace{3pt}
+\small
+When observations live in continuous complex phase or frequency space---or when a compressed archive must serve delayed harmonic and geometric queries---three distinct structural mechanisms govern minimum signal exposure and archive width: \emph{gauge-invariant aperture geometry}, \emph{weakly dependent multi-scale harmonic packing}, and \emph{projective common-refinement and rewrite timing}. We establish complete minimax theorems and deterministic finite audits across all three regimes.
+
+First (\textbf{coherent-aperture delay estimation}), we consider testing two candidate delays $t_0, t_1$ separated by $\delta = t_1 - t_0$ ($0 < |\delta| \le 1/(2L)$) via arbitrary adaptive banks of calibrated complex observations within an integer frequency aperture $[k_{\min},k_{\max}]$ of width $L = k_{\max} - k_{\min} > 0$, subject to a hard pathwise squared-amplitude exposure cap $E$, independent $\mathcal{N}(0,\sigma^2)$ noise per quadrature component, and one unknown coherent frame phase $\phi$. Embedding any finite adaptive experiment into drifted Brownian motion via predictable stopping increments and the strong Markov property yields the exact finite minimax lower bound $\Phi(-\sqrt{E}\sin(\pi L|\delta|/2)/\sigma)$---strictly sharper than KL-to-Pinsker conversion. For fixed exposures, the phase-profiled squared separation expands as $4\pi^2 E\,\Var_w(k)\,\delta^2 + O(EL^4\delta^4)$, establishing that delay information originates strictly from \emph{frequency variance}, never carrier height. Splitting $E$ equally between $k_{\min}$ and $k_{\max}$ and applying the gauge-invariant rule $\mathrm{sgn}\,\ReP(U^* V)$ is minimax for that allocation, satisfies an explicit Rayleigh-tail disk bound, and attains the exact local exposure constant $E^* = (4/\pi^2)[\Phi^{-1}(1-\epsilon)]^2\sigma^2/(L^2\delta^2)\cdot(1+o(1))$ for every fixed $\epsilon \in (0,1/2)$, preserved under $o(\sigma)$ finite-bit discretization.
+
+Second (\textbf{non-divisible multi-block harmonic archives}), for uniform phase $T \sim \Unif([0,1))$ compressed to $B$ bits prior to receiving a delayed harmonic query $k \in S = \bigcup_{j=1}^K d_j\{1,\dots,H\}$ requiring explained squared complex norm $J_k = \E|\E[e^{2\pi ikT}\mid M]|^2 \ge \tau \cdot 4/\pi^2$, we prove that whenever $d_{j+1}/d_j \ge C_\tau H$---\emph{with no divisibility hypothesis between successive starts}---the minimum archive width is $B^* = \Theta_\tau(K\log_2(H+1))$. The converse couples per-block finite Parseval collision bounds ($P = \lceil 2\pi H/\sqrt{c}\rceil$, explicit $\gamma_\tau$) with an interval-refinement total-correlation tax $\TC \le \sum_j [h(\varepsilon_j) + \varepsilon_j\ln(P-1)]$ controlled by boundary-cut count $1 + P\sum_{i<j} d_i$ rather than exponential alphabet products, and extends directly to unequal block lengths $H_j$. Prime-power starts $d_j = q^{j-1}$ demonstrate an unbounded $\Omega_\tau((\log H)^2)$ vs.\ $O(\log H)$ separation against both $\log_2|S|$ and the longest divisibility chain $K+\lfloor\log_2 H\rfloor$.
+
+Third (\textbf{projective common refinement and delayed-hint rewrite frontiers}), on projective incidence models $\PG(r,q)$ we unify: (i)~the R96 zero-loss common-refinement obstruction $1+q+\dots+q^s$ where every $r$ histories share a feasible continuation yet pairwise and $r$-wise local tests fail, alongside its $b$-bit early hint reduction to $1+q+\dots+q^{\lceil s/2^b\rceil}$; (ii)~the R97--R98 positive-risk calibrated hint rate $D_2((u-\gamma)/(1-\gamma)\,\|\,1/q)$ with weighted Bernoulli-cover existence and a deterministic small-block streaming codec; and (iii)~the R99 delayed-hint rewrite frontier via Equitz--Cover successive refinement separating rewriteable prefix archives from append-only stores ($7/8$ vs.\ $11/16$ limiting accuracy at $q=2$, $\lambda=1/2$, $\gamma=3/4$, $P=1/2$, $B=0$), validated by the R100 exhaustive $3^4=81$ factorial audit on $\PG(1,2)$ and its independent-hint shuffled control.
+\end{abstractbox}
+
+\tableofcontents
+\vspace{6pt}
+
+% =========================================================================
+\section{Introduction and Architectural Overview}
+\label{sec:intro}
+
+Resource-bounded agents that compress observations before a delayed task is disclosed confront a recurring structural question: which geometric or harmonic distinctions must be preserved across an irreversible memory cut, and how do continuous gauge invariances, weakly coupled scales, and delayed side information alter those requirements? While Papers~01 and~02 of this suite analyze discrete parity/track archives, adaptive side-reads, online credit ledgers, and public control trees, the present monograph examines continuous complex-phase apertures, multi-scale circular harmonic menus, and projective incidence geometries where \emph{phase gauge}, \emph{multi-scale correlation decay}, and \emph{prefix rewriteability} govern the exact information-theoretic and operational limits.
+
+Across all four substantive parts of this paper, three unifying principles emerge:
+\begin{enumerate}
+  \item \textbf{Gauge invariance and variance over carrier height (Section~\ref{sec:aperture}).} When an unknown coherent frame phase $\phi$ couples all samples within a complex observation bank, absolute carrier frequency carries zero delay information. Through an exact Brownian-embedding argument that dominates any adaptive sequential frequency-and-amplitude policy, delay sensitivity scales strictly with the frequency variance $\Var_w(k)$ across the aperture $[k_{\min},k_{\max}]$, isolating endpoint bundling as the uniquely optimal local geometry.
+  \item \textbf{Boundary-linear correlation decay across non-divisible scales (Section~\ref{sec:harmonic}).} For delayed circular harmonic prediction on multi-block menus $\bigcup_{j=1}^K d_j\{1,\dots,H\}$, exact independence or algebraic divisibility between block starts $d_j$ is unnecessary to force multiplicative memory $\Theta_\tau(K\log_2(H+1))$. Partitioning the unit circle by earlier sector quantizers creates only $1 + P\sum_{i<j} d_i$ boundary cuts---linear in past frequencies rather than exponential in past alphabet products---yielding an elementary finite Parseval and maximal-coupling proof.
+  \item \textbf{Simultaneous common refinement and releasable prefix escrow (Sections~\ref{sec:projective} and~\ref{sec:rewrite}).} On finite projective spaces $\PG(r,q)$, Witsenhausen's zero-error side-information graph~\cite{witsenhausen1976} generalizes from pairwise conflicts to $r$-wise compatible tuples requiring $1 + q + \dots + q^s$ archive labels. Under positive risk with calibrated noisy hints, a small-block streaming codec matches the weighted Bernoulli-cover rate $D_2((u-\gamma)/(1-\gamma)\,\|\,1/q)$, while a delayed hint arriving after a prefix cut creates a sharp separation between rewriteable prefix escrows (implemented via Equitz--Cover successive refinement~\cite{equitzcover1991}) and append-only interfaces.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{Section} & \textbf{Canonical Module} & \textbf{Core Theorem / Mechanism} & \textbf{Executable Audit} \\
+\midrule
+\S\ref{sec:aperture} & \texttt{fourier-exposure/} (R83+) & Brownian-embedding minimax lower bound; $\Var_w(k)$ geometry; Rayleigh tail \& $4/\pi^2$ local constant & \texttt{audit.py}: 4 variance fixtures, 5 quadrature rows \\
+\addlinespace
+\S\ref{sec:harmonic} & \texttt{unknown-harmonic-menu/} (R82), \texttt{harmonic-block-}\allowbreak\texttt{archive/} & Single-bit $4/\pi^2$; dense vs.\ dyadic; non-divisible Parseval + interval-cut $\TC$ bound; prime-power $q^{j-1}$ separation & \texttt{audit.py}: 65,534 cyclic partitions, 3 interval fixtures, 3 chain checks \\
+\addlinespace
+\S\ref{sec:projective} & \texttt{r92}--\texttt{r95}, \texttt{r96}, \texttt{r97}, \texttt{r98} & $\PG(r,q)$ incidence converse $v_s$ and $b$-bit hint; weighted Bernoulli cover; streaming $O(\log s)$ codec & \texttt{audit.py}: Fano $7$-cover, $2{,}401$ 2-word books, $24{,}576$ streams \\
+\addlinespace
+\S\ref{sec:rewrite} & \texttt{r99\_delayed\_hint\_}\allowbreak\texttt{frontier/}, \texttt{r100\_timing\_}\allowbreak\texttt{milestone/} & Equitz--Cover prefix rewrite vs.\ append-only ($7/8$ vs.\ $11/16$); exhaustive $3^4=81$ factorial audit & \texttt{audit.py}: 296 Markov checks, 1,296 root-hint-task crosses \\
+\bottomrule
+\end{tabularx}
+\caption{Road map of Paper~03, linking mathematical modules, exact theorems, and zero-dependency Python audits.}\label{tab:roadmap}
+\end{table}
+
+Throughout, we maintain strict accounting separation between mathematical resources: squared-amplitude exposure $E$, archive bit width $B$, accessible prefix state $P$, volatile working scratch, installed codebook tables, and raw input scans are metered as distinct entries and never collapsed into a single undifferentiated scalar.
+
+% =========================================================================
+\section{Minimax Coherent-Aperture Delay Limits}
+\label{sec:aperture}
+
+\subsection{Adaptive Experiment, Charged Resources, and Operational Separation}
+
+Consider distinguishing two known candidate delays $t_0, t_1 \in \R$ differing by $\delta = t_1 - t_0$, where $0 < |\delta| \le 1/(2L)$. Observations take place within a legal integer frequency aperture $[k_{\min}, k_{\max}] \cap \Z$ of width
+\[
+  L = k_{\max} - k_{\min} > 0.
+\]
+At each step $m = 1, 2, \dots, M$ of an adaptive experiment (with a finite hard horizon $M$), a policy chooses a bank of legal frequencies $\{k_{m,j}\}$ and calibrated complex amplitudes $\{a_{m,j}\} \subset \C$ as a measurable function of past observations and private random coins. Each complex sample $(m,j)$ at bin $k = k_{m,j}$ with amplitude $a = a_{m,j}$ yields a complex observation
+\begin{equation}\label{eq:obs-model}
+  Y_{m,j} = a\, e^{i\phi + 2\pi i k t} + Z_{m,j}, \qquad Z_{m,j} = Z_{m,j}^{(R)} + i Z_{m,j}^{(I)},
+\end{equation}
+where $Z_{m,j}^{(R)}, Z_{m,j}^{(I)} \stackrel{\text{iid}}{\sim} \mathcal{N}(0, \sigma^2)$ across all real and imaginary components and across distinct paid samples. Every observation inside the coherent frame shares a single unknown scalar gauge phase $\phi \in [0, 2\pi)$; there is no free clock, phase reference, or uncharged nuisance label.
+
+\begin{definition}[Charged Exposure and Resource Separation]
+An adaptive policy $\pi$ obeys the \emph{hard pathwise squared-amplitude exposure cap} $E > 0$ if on every realization (including any coherent anchor or calibration samples inside the frame),
+\begin{equation}\label{eq:exposure-cap}
+  \sum_{m,j} |a_{m,j}|^2 \le E \qquad \text{almost surely.}
+\end{equation}
+Here $E$ measures mathematical squared-signal exposure. Frame initialization, synchronization instrumentation, aperture span $L$, numerical quantization bit-width, and sample read count remain separate ledger entries; $E$ is neither measured physical joules nor raw hardware energy.
+\end{definition}
+
+The statistical task is minimax binary hypothesis testing over $t \in \{t_0, t_1\}$ and $\phi \in [0, 2\pi)$:
+\[
+  \mathcal{R}^*(\pi) = \sup_{t \in \{t_0,t_1\},\;\phi \in [0, 2\pi)} \Pr_{t,\phi}\!\big(\widehat{t}(\mathcal{T}) \ne t\big),
+\]
+where $\mathcal{T}$ denotes the realized transcript of chosen actions and observed complex outcomes. The lower bound proved below applies regardless of which subset of integer frequencies inside $[k_{\min}, k_{\max}]$ is actually available to the controller, whereas the matching upper bound assumes that the two endpoints $k_{\min}$ and $k_{\max}$ can be jointly observed within one coherent frame at equal amplitude weight.
+
+\subsection{Exact Brownian-Embedding Minimax Lower Bound}
+
+Before proving the exact finite testing lower bound, we note a weaker KL-to-Pinsker alternative and explain why Brownian embedding strictly improves it. Fix the aperture midpoint $k_c = (k_{\min} + k_{\max})/2$ and restrict nature to a single admissible nuisance pair $(\phi_0, \phi_1)$ satisfying
+\begin{equation}\label{eq:nuisance-pair}
+  \phi_1 - \phi_0 = -2\pi k_c \delta.
+\end{equation}
+This single pair is admissible regardless of how an adaptive policy distributes its amplitude budget across bins or time steps.
+
+\begin{lemma}[Single-Sample Separation Under Midpoint Gauge Alignment]\label{lem:sample-sep}
+Under the aligned simple pair $(t_0, \phi_0)$ vs.\ $(t_1, \phi_1)$ satisfying~\eqref{eq:nuisance-pair}, any single observation at bin $k \in [k_{\min}, k_{\max}]$ with squared amplitude $w = |a|^2$ has squared complex mean separation
+\begin{equation}\label{eq:single-sep}
+  |\mu_1 - \mu_0|^2 = 4w\sin^2\!\big(\pi(k - k_c)\delta\big) \le 4w\sin^2\!\left(\frac{\pi L\delta}{2}\right),
+\end{equation}
+and conditional Gaussian Kullback--Leibler divergence $\KL(P_1 \parallel P_0 \mid \text{past}) = |\mu_1 - \mu_0|^2 / (2\sigma^2)$.
+\end{lemma}
+
+\begin{proof}
+Because $t_1 - t_0 = \delta$ and $\phi_1 - \phi_0 = -2\pi k_c \delta$, the ratio of the two unit-amplitude mean phasors is
+\[
+  \frac{e^{i\phi_1 + 2\pi i k t_1}}{e^{i\phi_0 + 2\pi i k t_0}}
+  = \exp\!\big(i(\phi_1 - \phi_0) + 2\pi i k \delta\big)
+  = \exp\!\big(2\pi i (k - k_c)\delta\big).
+\]
+Multiplying by $|a| = \sqrt{w}$ gives $|\mu_1 - \mu_0|^2 = w |e^{2\pi i(k-k_c)\delta} - 1|^2 = 4w\sin^2(\pi(k-k_c)\delta)$. For $k \in [k_{\min}, k_{\max}]$, we have $|k - k_c| \le L/2$, and by assumption $0 < |\delta| \le 1/(2L)$, so
+\[
+  0 \le |\pi(k - k_c)\delta| \le \frac{\pi L|\delta|}{2} \le \frac{\pi}{4}.
+\]
+Since $u \mapsto \sin^2 u$ is strictly increasing on $[0, \pi/2]$, \eqref{eq:single-sep} follows immediately. For $Y \in \C \cong \R^2$ distributed as $\mathcal{N}(\mu_j, \sigma^2 I_2)$, the Gaussian KL divergence is $\frac{1}{2\sigma^2}\|\mu_1 - \mu_0\|^2$.
+\end{proof}
+
+By the conditional chain rule and the hard pathwise cap $\sum w \le E$, Lemma~\ref{lem:sample-sep} immediately bounds the full-transcript KL divergence by $2E\sin^2(\pi L\delta/2)/\sigma^2$ (note that action choices and decision labels reconstructed from prior observations add zero independent evidence). Converting KL to total variation via Pinsker's or Bretagnolle--Huber's inequality, however, loses sharp Gaussian tail constants. We obtain the exact finite Gaussian minimax constant by embedding the adaptive experiment into drifted Brownian motion.
+
+\begin{theorem}[Exact Brownian-Embedding Minimax Lower Bound]\label{thm:brownian}
+Every finite adaptive policy $\pi$ obeying the hard pathwise squared-amplitude cap~\eqref{eq:exposure-cap} satisfies
+\begin{equation}\label{eq:brownian-lb}
+  \inf_{\pi}\sup_{t\in\{t_0,t_1\},\;\phi\in[0,2\pi)} \Pr_{t,\phi}\!\big(\widehat{t} \ne t\big)
+  \ge \Phi\!\left(-\frac{\sqrt{E}}{\sigma}\sin\!\left(\frac{\pi L|\delta|}{2}\right)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Restrict nature to the equal-prior mixture over the two simple hypotheses $H_0: (t_0, \phi_0)$ and $H_1: (t_1, \phi_1)$ defined by~\eqref{eq:nuisance-pair}. Worst-case error over $(t, \phi)$ is at least Bayes error on $\{H_0, H_1\}$.
+
+Consider any step $m$ of the adaptive protocol conditioned on the past transcript and internal controller coins. The chosen bank of samples has combined mean vector $\mu_0$ under $H_0$ and $\mu_1$ under $H_1$ in $\R^{2d_m}$, with independent $\mathcal{N}(0, \sigma^2)$ noise on every real coordinate. Let
+\[
+  v_m = \frac{\|\mu_1 - \mu_0\|^2}{\sigma^2}
+  = \sum_{j} \frac{4|a_{m,j}|^2 \sin^2(\pi(k_{m,j} - k_c)\delta)}{\sigma^2}.
+\]
+Decompose the observation vector $Y_m$ orthogonally along the unit difference direction $u_m = (\mu_1 - \mu_0)/\|\mu_1 - \mu_0\|$ (when $v_m > 0$) and its orthogonal complement $u_m^\perp$.
+\begin{itemize}
+  \item Along $u_m^\perp$, the means $\mu_0$ and $\mu_1$ have identical projections; hence the orthogonal noise coordinates follow identical centered Gaussian distributions under $H_0$ and $H_1$ and carry zero likelihood information.
+  \item Along $u_m$, let $\bar{\mu}_m = (\mu_0 + \mu_1)/2$. The log-likelihood ratio increment of step $m$ is
+  \[
+    \Lambda_m = \frac{1}{\sigma^2}\langle \mu_1 - \mu_0,\; Y_m - \bar{\mu}_m\rangle
+    \sim \begin{cases} \mathcal{N}(-v_m/2, v_m) & \text{under } H_0,\\ \mathcal{N}(+v_m/2, v_m) & \text{under } H_1, \end{cases}
+  \]
+  and $Y_m$ is reconstructed exactly as $\bar{\mu}_m + \frac{\sigma^2}{\|\mu_1 - \mu_0\|}\Lambda_m u_m + Y_m^\perp$ (when $v_m = 0$, $Y_m = \mu_0 + Y_m^\perp$ uses only common randomness).
+\end{itemize}
+
+By Lemma~\ref{lem:sample-sep} and the hard pathwise exposure cap~\eqref{eq:exposure-cap}, the predictable duration increments $v_m$ satisfy the uniform pathwise budget bound
+\begin{equation}\label{eq:vmax}
+  \sum_{m=1}^M v_m \le V_{\max} := \frac{4E\sin^2(\pi L\delta/2)}{\sigma^2}.
+\end{equation}
+Now let $(B_s)_{s \ge 0}$ be a standard Brownian motion with drift $-1/2$ under $H_0$ and $+1/2$ under $H_1$, observed up to the deterministic horizon $V_{\max}$, augmented with an independent pool of auxiliary standard Gaussian variables and controller coins. We simulate the full finite adaptive transcript $\mathcal{T}$ of $\pi$ on the probability space of $(B_s)_{0 \le s \le V_{\max}}$ as follows: at step $m$, define the stopping time $S_m = \sum_{r=1}^m v_r \le V_{\max}$ (with $S_0 = 0$). Because $v_m$ is measurable with respect to the transcript up to step $m-1$ and auxiliary coins, each $S_m$ is a stopping time with respect to the filtration generated by $(B_s)$ and the independent auxiliary randomness. By independent increments and the strong Markov property of Brownian motion, the increment
+\[
+  \Delta B_m := B_{S_m} - B_{S_{m-1}}
+\]
+has exact conditional distribution $\mathcal{N}(\mp v_m/2, v_m)$ given the past up to $S_{m-1}$ and auxiliary coins, independent of the auxiliary orthogonal coordinates. Setting $\Lambda_m = \Delta B_m$ reproduces the exact joint distribution of the adaptive transcript $\mathcal{T}$ under both $H_0$ and $H_1$.
+
+Finally, any estimator $\widehat{t}(\mathcal{T})$ is a randomized measurable function of the full path $(B_s)_{0 \le s \le V_{\max}}$ and independent auxiliary randomness. Conditioned on the terminal value $B_{V_{\max}}$, the Brownian bridge $(B_s - \frac{s}{V_{\max}} B_{V_{\max}})_{0 \le s \le V_{\max}}$ is a drift-independent centered Gaussian process whose law is identical under $H_0$ and $H_1$. Therefore, by sufficiency of $B_{V_{\max}}$ for the trajectory $(B_s)_{0 \le s \le V_{\max}}$, no adaptive policy can achieve error strictly below the Neyman--Pearson equal-prior test on $B_{V_{\max}} \sim \mathcal{N}(\pm V_{\max}/2, V_{\max})$:
+\[
+  \Pr\big(\widehat{t}(\mathcal{T}) \ne t\big)
+  \ge \Phi\!\left(-\frac{\sqrt{V_{\max}}}{2}\right)
+  = \Phi\!\left(-\frac{\sqrt{E}}{\sigma}\sin\!\left(\frac{\pi L|\delta|}{2}\right)\right). \qedhere
+\]
+\end{proof}
+
+\begin{remark}[Role of the Auxiliary Brownian Path and Hard Cap]
+The comparison grants the hypothetical decoder the entire uninterrupted Brownian path up to $V_{\max}$ strictly as a dominance tool for the converse; it does not grant free Brownian observations to the real policy. Moreover, the proof relies explicitly on the \emph{hard} pathwise cap~\eqref{eq:exposure-cap} (not merely an expected-exposure cap, under which rare high-exposure realizations could exceed $V_{\max}$) and on the simple nuisance pair~\eqref{eq:nuisance-pair} chosen prior to observation. It does not by itself imply that nonadaptive endpoint allocation is optimal for the composite task at every finite signal strength, though we next prove that endpoint allocation saturates the local separation budget and achieves the exact local minimax constant.
+\end{remark}
+
+\subsection{Frequency-Variance Geometry and Carrier-Shift Invariance}
+
+We now analyze fixed coherent exposure profiles $\{w_k\}_{k=k_{\min}}^{k_{\max}}$ with $w_k \ge 0$ and $\sum_k w_k = E$. Profiling out the relative scalar phase $\Delta\phi \in [0, 2\pi)$ defines the phase-profiled squared Euclidean separation
+\[
+  d_{\mathrm{profile}}^2(w, \delta)
+  := \min_{\Delta\phi \in [0, 2\pi)} \sum_{k=k_{\min}}^{k_{\max}} w_k \left|e^{i\Delta\phi + 2\pi i k \delta} - 1\right|^2.
+\]
+Let $p_k = w_k / E$ denote the normalized exposure distribution over frequencies, with weighted mean $\bar{k}_w = \sum_k p_k k$ and frequency variance $\Var_w(k) = \sum_k p_k (k - \bar{k}_w)^2$.
+
+\begin{proposition}[Frequency-Variance Expansion, Carrier Invariance, and Endpoint Saturation]\label{prop:freq-var}
+For any fixed exposure profile $\{w_k\}$ supported on $[k_{\min}, k_{\max}]$ with $\sum_k w_k = E$:
+\begin{enumerate}
+  \item \emph{(Exact profiled separation and carrier-shift invariance.)}
+  \begin{equation}\label{eq:d-profile}
+    d_{\mathrm{profile}}^2(w, \delta)
+    = 2E - 2\left|\sum_{k=k_{\min}}^{k_{\max}} w_k e^{2\pi i k \delta}\right|
+    = 4\pi^2 E\,\Var_w(k)\,\delta^2 + O(E L^4 \delta^4) \qquad (L|\delta| \to 0).
+  \end{equation}
+  Translating all bins by a common carrier shift $k \mapsto k + k_0$ leaves $d_{\mathrm{profile}}^2$ and $\Var_w(k)$ strictly invariant. In particular, a lone carrier bin ($w_k = E\mathbf{1}\{k = k_0\}$) has $\Var_w(k) = 0$ and $d_{\mathrm{profile}}^2 = 0$ for every $\delta$, regardless of carrier height $k_0$.
+  \item \emph{(Endpoint variance optimality.)} Over all profiles on $[k_{\min}, k_{\max}]$ summing to $E$, $\Var_w(k) \le L^2/4$, attained uniquely by splitting $E$ equally between the two aperture endpoints: $w_{k_{\min}} = w_{k_{\max}} = E/2$. Moreover, across the entire local interval $0 < |\delta| \le 1/(2L)$, this equal-endpoint allocation attains
+  \begin{equation}\label{eq:endpoint-sat}
+    d_{\mathrm{profile}}^2(w_{\mathrm{end}}, \delta) = 4E\sin^2\!\left(\frac{\pi L\delta}{2}\right),
+  \end{equation}
+  saturating the simple-pair separation budget $4E\sin^2(\pi L\delta/2)$ of Theorem~\ref{thm:brownian} identically.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expanding the squared modulus gives
+\[
+  \sum_k w_k \left|e^{i\Delta\phi + 2\pi i k\delta} - 1\right|^2
+  = 2E - 2\,\ReP\!\left(e^{i\Delta\phi}\sum_k w_k e^{2\pi i k\delta}\right),
+\]
+whose minimum over $\Delta\phi \in [0, 2\pi)$ aligns $e^{i\Delta\phi}\sum_k w_k e^{2\pi i k\delta}$ along the positive real axis, yielding the exact identity $2E - 2|\sum_k w_k e^{2\pi i k\delta}|$. Replacing $k$ by $k + k_0$ multiplies the complex sum by $e^{2\pi i k_0 \delta}$ of unit modulus, leaving its magnitude strictly invariant.
+
+For the asymptotic expansion, draw $K, K' \stackrel{\text{iid}}{\sim} p$ on $[k_{\min}, k_{\max}]$. Then
+\[
+  \left|\sum_k p_k e^{2\pi i k \delta}\right|^2
+  = \E\big[e^{2\pi i (K - K')\delta}\big]
+  = \E\big[\cos(2\pi (K - K')\delta)\big].
+\]
+Since $|K - K'| \le L$, Taylor expansion $\cos u = 1 - u^2/2 + O(u^4)$ yields
+\[
+  \left|\sum_k p_k e^{2\pi i k \delta}\right|^2
+  = 1 - 2\pi^2 \E[(K - K')^2]\,\delta^2 + O(L^4 \delta^4)
+  = 1 - 4\pi^2 \Var_w(k)\,\delta^2 + O(L^4 \delta^4),
+\]
+using $\E[(K - K')^2] = 2\Var_w(k)$. Taking the square root via $\sqrt{1 - u} = 1 - u/2 + O(u^2)$ with $u = 4\pi^2\Var_w(k)\delta^2 + O(L^4\delta^4) = O(L^2\delta^2)$ gives
+\[
+  2E\left(1 - \left|\sum_k p_k e^{2\pi i k \delta}\right|\right)
+  = 4\pi^2 E\,\Var_w(k)\,\delta^2 + O(E L^4 \delta^4),
+\]
+proving~\eqref{eq:d-profile}.
+
+For endpoint optimality, every $k \in [k_{\min}, k_{\max}]$ satisfies $(k - k_{\min})(k_{\max} - k) \ge 0$, with equality iff $k \in \{k_{\min}, k_{\max}\}$. Rearranging gives $k^2 \le (k_{\min} + k_{\max})k - k_{\min}k_{\max}$. Taking expectation under $p$ and subtracting $\bar{k}_w^2$ yields
+\[
+  \Var_w(k) \le (k_{\min} + k_{\max})\bar{k}_w - k_{\min}k_{\max} - \bar{k}_w^2
+  = (\bar{k}_w - k_{\min})(k_{\max} - \bar{k}_w) \le \frac{(k_{\max} - k_{\min})^2}{4} = \frac{L^2}{4},
+\]
+with equality if and only if $p$ is supported solely on $\{k_{\min}, k_{\max}\}$ and $\bar{k}_w = k_c$, i.e.\ $w_{k_{\min}} = w_{k_{\max}} = E/2$. For that allocation,
+\[
+  2E - 2\left|\frac{E}{2}e^{2\pi i k_{\min}\delta} + \frac{E}{2}e^{2\pi i k_{\max}\delta}\right|
+  = 2E\big(1 - |\cos(\pi L\delta)|\big)
+  = 2E\big(1 - \cos(\pi L\delta)\big)
+  = 4E\sin^2\!\left(\frac{\pi L\delta}{2}\right)
+\]
+because $|\pi L\delta| \le \pi/2$ ensures $\cos(\pi L\delta) \ge 0$.
+\end{proof}
+
+\subsection{Phase-Invariant Minimaxity, Rayleigh Tail Bound, and Local Constant}
+
+We now construct an explicit gauge-invariant detector for the equal-endpoint allocation $w_{k_{\min}} = w_{k_{\max}} = E/2$ within one coherent frame and prove both finite-SNR minimaxity (for that allocation) and attainment of the exact local minimax exposure constant.
+
+Let $t_c = (t_0 + t_1)/2$ so that $t_1 = t_c + \delta/2$ and $t_0 = t_c - \delta/2$. Given the two complex endpoint observations $Y_-$ (at $k_{\min}$) and $Y_+$ (at $k_{\max}$), de-rotate each by the known center-delay phase $e^{-2\pi i k_{\pm} t_c}$:
+\[
+  \tilde{Y}_- = e^{-2\pi i k_{\min} t_c} Y_- = \sqrt{\frac{E}{2}}\,e^{i\phi' - i s\pi L\delta/2} + \tilde{Z}_-, \qquad
+  \tilde{Y}_+ = e^{-2\pi i k_{\max} t_c} Y_+ = \sqrt{\frac{E}{2}}\,e^{i\phi' + i s\pi L\delta/2} + \tilde{Z}_+,
+\]
+where $\phi' = \phi + 2\pi k_c t_c \in [0, 2\pi)$ is an unknown gauge phase and $s \in \{-1, +1\}$ encodes $t = t_0$ ($s = -1$) versus $t = t_1$ ($s = +1$). Passing to the orthonormal sum and difference modes
+\begin{equation}\label{eq:uv-modes}
+  U := \frac{\tilde{Y}_+ + \tilde{Y}_-}{\sqrt{2}} = \sqrt{E}\cos\!\left(\frac{\pi L\delta}{2}\right)e^{i\phi'} + Z_U, \qquad
+  V := \frac{\tilde{Y}_+ - \tilde{Y}_-}{i\sqrt{2}\,\mathrm{sgn}(\delta)} = s\sqrt{E}\sin\!\left(\frac{\pi L|\delta|}{2}\right)e^{i\phi'} + Z_V,
+\end{equation}
+yields independent complex Gaussian noises $Z_U, Z_V$ whose real and imaginary parts are i.i.d.\ $\mathcal{N}(0, \sigma^2)$ (since $(U, V)$ arises from $(\tilde{Y}_+, \tilde{Y}_-)$ via a unitary $2 \times 2$ transformation). Equivalently, the two unit template vectors for $(t_0, t_1)$ are aligned to have real nonnegative inner product $\cos(\pi L\delta)$, and $(U, V)$ represent the coordinates along their normalized sum and difference.
+
+Consider the phase-invariant decision statistic
+\begin{equation}\label{eq:inv-rule}
+  \widehat{s}_{\mathrm{inv}} := \mathrm{sgn}\,\ReP(U^* V).
+\end{equation}
+Equivalently, $\widehat{s}_{\mathrm{inv}}$ selects whichever of the two aligned endpoint templates produces the larger squared projection magnitude $|c\, U \pm s\, V|^2$. Under any frame rotation $\phi' \mapsto \phi' + \theta$, both $U$ and $V$ multiply by $e^{i\theta}$, leaving $U^* V$ and $\widehat{s}_{\mathrm{inv}}$ strictly invariant.
+
+\begin{theorem}[Phase-Invariant Minimaxity, Rayleigh Tail Bound, and Local Constant]\label{thm:aperture-att}
+For the equal-endpoint exposure allocation $w_{k_{\min}} = w_{k_{\max}} = E/2$ with $0 < |\delta| \le 1/(2L)$:
+\begin{enumerate}
+  \item \emph{(Minimaxity for the fixed allocation.)} The gauge-invariant rule $\widehat{s}_{\mathrm{inv}} = \mathrm{sgn}\,\ReP(U^* V)$ is minimax over $(s, \phi') \in \{-1,+1\} \times [0, 2\pi)$ among all decision rules based on $(U, V)$.
+  \item \emph{(Exact conditional error and Rayleigh tail bound.)} Its worst-case (and constant) error probability equals
+  \begin{multline}\label{eq:exact-inv-err}
+    \epsilon_{\mathrm{inv}}(E,\delta)
+    = \E\!\left[\Phi\!\left(-\frac{\sqrt{E}\sin(\pi L|\delta|/2)}{\sigma}\cos\arg\!\big(U e^{-i\phi'}\big)\right)\right] \\
+    \le \Phi\!\left(-\frac{\sqrt{3}}{2}\frac{\sqrt{E}\sin(\pi L|\delta|/2)}{\sigma}\right)
+    + \exp\!\left(-\frac{E\cos^2(\pi L\delta/2)}{8\sigma^2}\right).
+  \end{multline}
+  \item \emph{(Local minimax exposure constant and discretization.)} In the local regime $L|\delta| \to 0$ with $E L^2 \delta^2 / \sigma^2 \to C > 0$, $\epsilon_{\mathrm{inv}}(E, \delta) \to \Phi(-\pi\sqrt{C}/2)$, matching Theorem~\ref{thm:brownian} identically. Consequently, for every fixed target error $\epsilon \in (0, 1/2)$, the optimal adaptive exposure satisfies
+  \begin{equation}\label{eq:local-const}
+    E^* = \frac{4}{\pi^2}\big[\Phi^{-1}(1-\epsilon)\big]^2 \frac{\sigma^2}{L^2\delta^2}\cdot\big(1 + o(1)\big).
+  \end{equation}
+  Moreover, digitizing each real endpoint component with a suitably expanding clip range and quantization step $\Delta_q = o(\sigma)$ preserves~\eqref{eq:local-const}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1 (Minimaxity).} Let $c = \sqrt{E}\cos(\pi L\delta/2)$ and $d = \sqrt{E}\sin(\pi L|\delta|/2)$. Under hypothesis $s \in \{-1,+1\}$ and uniform prior $\phi' \sim \Unif([0,2\pi))$, the joint density of $(U, V)$ relative to Lebesgue measure on $\C^2$ is proportional to
+\[
+  f_s(U, V) = \exp\!\left(-\frac{|U|^2 + |V|^2 + c^2 + d^2}{2\sigma^2}\right)
+  \int_0^{2\pi} \exp\!\left(\frac{\ReP\!\big(e^{-i\phi'}(c U + s\, d V)\big)}{\sigma^2}\right)\frac{d\phi'}{2\pi}.
+\]
+Setting $W_s := c U + s\, d V$, rotating $\phi'$ so that $e^{-i\phi'} W_s = |W_s| e^{i\theta}$ gives
+\[
+  \frac{1}{2\pi}\int_0^{2\pi} \exp\!\left(\frac{|W_s|}{\sigma^2}\cos\theta\right)d\theta
+  = I_0\!\left(\frac{|W_s|}{\sigma^2}\right)
+  = \sum_{m=0}^\infty \frac{1}{(m!)^2}\left(\frac{|W_s|}{2\sigma^2}\right)^{2m}.
+\]
+Because every coefficient of the even power series is strictly positive, $x \mapsto I_0(x)$ is strictly increasing on $[0, \infty)$. Thus the equal-prior Bayes rule for the uniform $\phi'$ mixture selects $s = +1$ iff $|W_{+1}| > |W_{-1}|$, i.e.\ iff
+\[
+  |c U + d V|^2 - |c U - d V|^2 = 4 c d\,\ReP(U^* V) > 0,
+\]
+which reduces to $\widehat{s}_{\mathrm{inv}} = \mathrm{sgn}\,\ReP(U^* V)$ since $c, d > 0$ on $0 < |\delta| \le 1/(2L)$. By gauge invariance and symmetry ($V \mapsto -V$ exchanges $s=+1$ and $s=-1$ while preserving the noise law), the conditional error of $\widehat{s}_{\mathrm{inv}}$ is constant over all $(s, \phi')$. Hence its worst-case risk equals its Bayes risk under the uniform $\phi'$ mixture, proving minimaxity for the fixed equal-endpoint allocation.
+
+\emph{Part 2 (Rayleigh tail tangent bound).} Fix $s = +1$ and, by gauge invariance, set $\phi' = 0$ without loss of generality (writing $\alpha = \arg(U e^{-i\phi'})$ in general). Under $s = +1, \phi' = 0$, we have $U = c + Z_U$ and $V = d + Z_V$ independent. Write $U = |U| e^{i\alpha}$. Then
+\[
+  \ReP(U^* V) = |U|\,\ReP\!\big(e^{-i\alpha}(d + Z_V)\big) = |U|\big(d\cos\alpha + \tilde{Z}_{V,\alpha}\big),
+\]
+where conditioned on $U$ (hence on $\alpha$), $\tilde{Z}_{V,\alpha} = \ReP(e^{-i\alpha} Z_V) \sim \mathcal{N}(0, \sigma^2)$ because $Z_V$ is circularly symmetric complex Gaussian independent of $U$. Therefore
+\[
+  \Pr\big(\ReP(U^* V) < 0 \mid U\big) = \Phi\!\left(-\frac{d}{\sigma}\cos\alpha\right),
+\]
+and taking the expectation over $U$ yields the exact integral expression in~\eqref{eq:exact-inv-err}.
+
+To bound this expectation, define the good disk event $\mathcal{G} = \{|Z_U| \le c/2\}$ around the common-mode mean $c > 0$. By tangent geometry of the circle of radius $c/2$ centered at $(c, 0)$ in $\R^2$, every point $U = c + Z_U \in \mathcal{G}$ satisfies $\ReP(U) > 0$ and $|\sin\alpha| \le (c/2)/c = 1/2$, whence $\cos\alpha = \sqrt{1 - \sin^2\alpha} \ge \sqrt{3}/2$. On $\mathcal{G}^c$, the conditional error is trivially $\le 1$. Because $|Z_U|^2 / \sigma^2 = (Z_{U,R}^2 + Z_{U,I}^2)/\sigma^2 \sim \chi^2_2 = \mathrm{Exp}(1/2)$, the exact Rayleigh tail probability is
+\[
+  \Pr(\mathcal{G}^c) = \Pr\!\left(\frac{|Z_U|^2}{\sigma^2} > \frac{c^2}{4\sigma^2}\right)
+  = \exp\!\left(-\frac{c^2}{8\sigma^2}\right)
+  = \exp\!\left(-\frac{E\cos^2(\pi L\delta/2)}{8\sigma^2}\right).
+\]
+Combining $\Phi(-(\sqrt{3}/2)d/\sigma)$ on $\mathcal{G}$ with $\Pr(\mathcal{G}^c)$ yields~\eqref{eq:exact-inv-err}.
+
+\emph{Part 3 (Local constant and discretization).} Let $L|\delta| \to 0$ with $EL^2\delta^2/\sigma^2 \to C > 0$. Then
+\[
+  \frac{d}{\sigma} = \frac{\sqrt{E}\sin(\pi L|\delta|/2)}{\sigma} = \frac{\pi}{2}\frac{\sqrt{E} L |\delta|}{\sigma}\cdot\big(1 + O(L^2\delta^2)\big) \to \frac{\pi\sqrt{C}}{2},
+\]
+whereas the common-mode SNR satisfies
+\[
+  \frac{c}{\sigma} = \frac{\sqrt{E}\cos(\pi L\delta/2)}{\sigma} = \frac{\sqrt{E}}{\sigma}\cdot(1 - o(1)) \sim \frac{\sqrt{C}}{L|\delta|} \to \infty.
+\]
+Consequently $Z_U/c \to 0$ in probability, so $\cos\arg(Ue^{-i\phi'}) \to 1$ in probability. Since $\Phi(-d\cos\alpha/\sigma) \in [0,1]$ is bounded, bounded convergence gives $\epsilon_{\mathrm{inv}}(E, \delta) \to \Phi(-\pi\sqrt{C}/2)$. Meanwhile, Theorem~\ref{thm:brownian} has the exact same limit $\Phi(-\pi\sqrt{C}/2)$ because $\sqrt{E}\sin(\pi L|\delta|/2)/\sigma \to \pi\sqrt{C}/2$. Solving $\Phi(-\pi\sqrt{C}/2) = \epsilon$ gives $C = (4/\pi^2)[\Phi^{-1}(1-\epsilon)]^2$, establishing~\eqref{eq:local-const} for every fixed $\epsilon \in (0, 1/2)$ (no simultaneous asymptotic constant is claimed if $\epsilon \to 0$ jointly).
+
+Finally, suppose each real and imaginary component of $\tilde{Y}_\pm$ is clipped at $\pm M_n$ and uniformly quantized with step $\Delta_n$, where $M_n - \sqrt{E/2} \gg \sigma\sqrt{\ln(1/L|\delta|)}$ and $\Delta_n = o(\sigma)$ (noting that $\sqrt{E} \asymp \sigma/(L|\delta|)$ requires $M_n$ to grow with the signal scale). By Gaussian concentration, clipping occurs with probability $o(1)$ on both endpoints, and on the unclipped event the quantization perturbation to $(U, V)$ has magnitude $O(\Delta_n) = o(\sigma)$ while the common-mode mean $c \gg \sigma$ ensures $\cos\arg(U_q e^{-i\phi'}) \to 1$ in probability and $V_q/\sigma$ shifts by $o(1)$, preserving the exact limit $\Phi(-\pi\sqrt{C}/2)$ and~\eqref{eq:local-const}.
+\end{proof}
+
+\subsection{Phase Reset Collapse, External Anchors, and Numerical Audit}
+
+A coherent frame is essential to Theorem~\ref{thm:aperture-att}. We record the exact boundary conditions governing resets and auxiliary phase tags:
+\begin{itemize}
+  \item \textbf{Unlogged phase resets collapse delay information to zero.} Suppose every singleton observation resets to a fresh, unlogged uniform phase $\phi_m \stackrel{\text{iid}}{\sim} \Unif([0, 2\pi))$. For a single complex sample $Y_m = a_m e^{i\phi_m + 2\pi i k_m t} + Z_m$, the circular symmetry of $e^{i\phi_m}$ renders the marginal law of $Y_m$ identical to $|a_m|e^{i\tilde{\phi}_m} + Z_m$ with $\tilde{\phi}_m \sim \Unif([0,2\pi))$, completely independent of $t$. Even if an adaptive controller updates frequencies and amplitudes sequentially based on prior outcomes, induction over steps $m = 1, \dots, M$ shows that the entire joint transcript distribution is strictly invariant between $t_0$ and $t_1$. Coherent bundling across $\{k_{\min}, k_{\max}\}$ eliminates this reset collapse.
+  \item \textbf{Coherent anchors vs.\ independent phase tags.} Any coherent anchor sample inside the frame is a paid sample of model~\eqref{eq:obs-model}: its squared amplitude consumes part of the cap $E$, and if placed outside $[k_{\min}, k_{\max}]$ it widens the charged aperture $L$. An independently measured absolute phase tag is a different external resource: under the simple nuisance pair $(\phi_0, \phi_1)$, its conditional KL contributes an additional term $\E_1[\KL(Q_1(\cdot\mid \text{history}) \parallel Q_0(\cdot\mid \text{history}))]$; conversely, a genuinely known phase $\phi$ eliminates the nuisance pair~\eqref{eq:nuisance-pair} and makes even a lone carrier bin informative. Post-processing of already recorded transcripts contributes zero new evidence, and an experiment with a free independent clock falls outside the charged model.
+  \item \textbf{Independent repeats.} Unlike an adversarial latched replay, independent repeats in~\eqref{eq:obs-model} draw fresh noise $Z_{m,j}$ and legitimately add information, but each repeat consumes exposure from the hard cap $E$.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{2.1cm} >{\raggedleft\arraybackslash}p{1.9cm} >{\raggedleft\arraybackslash}p{2.3cm} >{\raggedleft\arraybackslash}p{2.4cm} >{\raggedleft\arraybackslash}p{2.4cm}@{}}
+\toprule
+\textbf{Gap $L|\delta|$} & \textbf{Allocated $E/\sigma^2$} & \textbf{Oracle $\Phi(-S)$} & \textbf{Invariant $\epsilon_{\mathrm{inv}}$ (quad.)} & \textbf{Rayleigh upper~\eqref{eq:exact-inv-err}} & \textbf{Excess $\epsilon_{\mathrm{inv}} - \Phi(-S)$} \\
+\midrule
+$0.5000000$ & $4.500000$ & $0.066807$ & $0.162325$ & $0.851805$ & $+0.095518$ \\
+$0.2500000$ & $15.363961$ & $0.066807$ & $0.076146$ & $0.291092$ & $+0.009339$ \\
+$0.1250000$ & $59.116820$ & $0.066807$ & $0.068593$ & $0.097784$ & $+0.001786$ \\
+$0.0312500$ & $934.526390$ & $0.066807$ & $0.066912$ & $0.096965$ & $+0.000104$ \\
+$0.0078125$ & $14941.166478$ & $0.066807$ & $0.066814$ & $0.096965$ & $+0.000007$ \\
+\bottomrule
+\end{tabularx}
+\caption{Deterministic midpoint-quadrature verification from \texttt{fourier-exposure/audit.py} (\texttt{audit.json}): fixing aligned signed-mode SNR $S = \sqrt{E}\sin(\pi L|\delta|/2)/\sigma = 1.5$ ($\Phi(-1.5) = 0.06680720$), the invariant error converges monotonically to the Brownian-embedding lower bound as $L|\delta| \to 0$. Four additional variance fixtures ($K \in \{[11,13,23], [0,2,12], [6,18], [123]\}$) verify carrier shift by $+10^5$ within $10^{-12}$, $d_{\mathrm{profile}}^2 / (4\pi^2 E\Var_w(k)\delta^2) \in [0.99999998, 1)$ at $\delta = 10^{-5}$, and $0$ distance for the lone carrier $[123]$.}\label{tab:fourier-audit}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+% Panel (a): Endpoint geometry & Rayleigh tangent disk
+\begin{scope}[xshift=0cm,yshift=0cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0.4) -- (5.1,0.4) node[right,font=\footnotesize] {$k$};
+  \draw[lvslate,thin,dashed] (0.7,0.4) -- (0.7,2.35);
+  \draw[lvslate,thin,dashed] (4.3,0.4) -- (4.3,2.35);
+  \draw[very thick,lvteal,-{Stealth[length=2mm]}] (0.7,0.4) -- (0.7,2.45) node[above,font=\footnotesize] {$E/2$};
+  \draw[very thick,lvteal,-{Stealth[length=2mm]}] (4.3,0.4) -- (4.3,2.45) node[above,font=\footnotesize] {$E/2$};
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]},thick,lvamber] (0.7,1.45) -- (4.3,1.45) node[midway,above,font=\footnotesize,lvamber] {aperture $L$};
+  \fill[lvnavy] (2.5,0.4) circle (2.2pt) node[below,font=\scriptsize] {$k_c$};
+  \node[below,font=\scriptsize,lvslate] at (0.7,0.36) {$k_{\min}$};
+  \node[below,font=\scriptsize,lvslate] at (4.3,0.36) {$k_{\max}$};
+  \node[font=\scriptsize,lvslate] at (2.5,-0.25) {$\Var_w(k) = L^2/4$ (max spread)};
+  \node[font=\footnotesize\bfseries,lvnavy] at (2.5,-0.75) {(a) Equal-endpoint aperture allocation};
+\end{scope}
+
+% Panel (b): Rayleigh tangent disk in complex plane of U*exp(-i phi')
+\begin{scope}[xshift=6.8cm,yshift=0cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (-0.2,1.75) -- (4.8,1.75) node[right,font=\scriptsize] {$\ReP(U e^{-i\phi'})$};
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0.5,0.25) -- (0.5,3.25) node[right,font=\scriptsize] {$\ImP(U e^{-i\phi'})$};
+  \coordinate (O) at (0.5,1.75);
+  \coordinate (C) at (2.4,1.75);
+  \fill[lvteal!12] (C) circle (0.95cm);
+  \draw[thick,lvteal] (C) circle (0.95cm);
+  \fill[lvnavy] (C) circle (2pt) node[below right,font=\scriptsize] {$c$};
+  % c = 1.90, r = c/2 = 0.95, half-angle = 30 deg (tan 30 = 0.57735)
+  % tangent point at x = 0.5 + 1.90*0.75 = 1.925, y = 1.75 + 1.90*0.4330 = 2.573
+  \draw[thick,lvamber,dashed] (O) -- (2.95,3.16);
+  \draw[thick,lvamber,dashed] (O) -- (2.95,0.34);
+  \draw[-{Stealth[length=1.8mm]},thick,lvnavy] (O) -- (1.925,2.573);
+  \draw[lvslate,thin] (C) -- (1.925,2.573) node[midway,above right,font=\scriptsize,lvteal] {$c/2$};
+  \node[font=\scriptsize,lvamber] at (1.52,2.03) {$\alpha \le \frac{\pi}{6}$};
+  \node[font=\scriptsize,lvslate] at (2.45,-0.25) {$|Z_U| \le c/2 \implies \cos\alpha \ge \sqrt{3}/2$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (2.45,-0.75) {(b) Rayleigh-tail disk tangent geometry};
+\end{scope}
+\end{tikzpicture}
+\caption{Geometric structure of Section~\ref{sec:aperture}: (a)~equal endpoint weights saturate frequency variance $\Var_w(k) = L^2/4$ and achieve $d_{\mathrm{profile}}^2 = 4E\sin^2(\pi L\delta/2)$; (b)~disk tangent geometry around the common-mode mean $c = \sqrt{E}\cos(\pi L\delta/2)$ yields $\cos\arg(Ue^{-i\phi'}) \ge \sqrt{3}/2$ outside Rayleigh tail $\exp(-c^2/(8\sigma^2))$.}\label{fig:aperture}
+\end{figure}
+
+% =========================================================================
+\section{Non-Divisible Multi-Block Harmonic Archives}
+\label{sec:harmonic}
+
+\subsection{Single-Mode Benchmark and Dense vs.\ Dyadic Foundations (R82)}
+
+Let $T \sim \Unif([0,1))$ represent a circular phase measured in turns. An encoder observes $T$ once and writes a compressed archive $M \in \{0,1\}^B$ of at most $N = 2^B$ labels before learning which harmonic query $k \in S \subset \Z_{>0}$ will be requested (chosen independently of $T$ and not leaked prior to sealing). For target phasor $X_k = e^{2\pi i k T}$, the Bayes-optimal predictor under squared complex error is $\E[X_k \mid M]$, and the normalized explained squared complex norm is
+\begin{equation}\label{eq:jk-def}
+  J_k := \E\!\left|\E[e^{2\pi i k T} \mid M]\right|^2 \in [0, 1].
+\end{equation}
+Equivalently, $J_k$ governs a binary prediction challenge: after $k$ is revealed, draw an independent challenge angle $A \sim \Unif([0,2\pi))$ and sample $Y \in \{-1, +1\}$ with mean $\lambda\cos(2\pi k T - A)$ ($0 \le \lambda \le 1$); because $\E_A[\cos^2(2\pi k T - A)] = \frac{1}{2}|\E[X_k \mid M]|^2$ and cross-terms average to zero, the optimal Brier/squared-error improvement over the prior given $(M, k, A)$ is exactly $\lambda^2 J_k / 2$. If an independent shared random seed $R$ is permitted between encoder and decoder, all bounds hold conditional on $R$, charging $N = 2^B$ per seed without allowing $R$ to correlate with $T$.
+
+\begin{proposition}[Single-Mode, Dense-Menu, and Dyadic-Chain Benchmarks; R82]\label{prop:r82}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Single known harmonic.)} For any single frequency $k \in \Z_{>0}$ and $B = 1$ bit ($N = 2$), the maximum attainable utility is
+  \begin{equation}\label{eq:single-bit}
+    J_{\mathrm{single}}^* = \frac{4}{\pi^2} \approx 0.405285,
+  \end{equation}
+  attained deterministically by the semicircle bit $\mathbf{1}\{\ReP(e^{2\pi i k T}) \ge 0\}$.
+  \item \emph{(Dense contiguous menu.)} For any archive of at most $N_{\mathrm{act}} \le N$ active labels,
+  \begin{equation}\label{eq:dense-parseval}
+    \sum_{k \ge 1} J_k \le \frac{N_{\mathrm{act}} - 1}{2} \le \frac{N - 1}{2},
+  \end{equation}
+  with equality in the first inequality for deterministic cells. Requiring $J_k \ge \tau \cdot 4/\pi^2$ ($\tau \in (0, 1]$) on $K$ distinct frequencies forces $N \ge 1 + 8\tau K / \pi^2$. Conversely, for $S = d\{1,\dots,H\}$, $N = 2H$ equal sectors of $\{dT\}$ achieve $J_{\ell d} = \sinc^2(\pi\ell/(2H)) \ge 4/\pi^2$ for all $1 \le \ell \le H$ in $\lceil\log_2(2H)\rceil$ bits.
+  \item \emph{(Dyadic divisibility chain.)} If $k_1 \mid k_2 \mid \dots \mid k_K$ with $k_{j+1}/k_j \in \Z_{\ge 2}$, reverse-martingale conditional Hoeffding yields
+  \begin{equation}\label{eq:dyadic-chain}
+    \sum_{j=1}^K J_{k_j} \le 2 I_{\mathrm{nats}}(T; M) \le 2 B \ln 2,
+  \end{equation}
+  forcing $B \ge [2\tau/(\pi^2 \ln 2)]K$ bits to retain $J_{k_j} \ge \tau \cdot 4/\pi^2$ across all $K$ frequencies.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), let $M \in \{0,1\}$ have marginal mass $p \in (0, 1)$ and $\mu = \E[X_k \mathbf{1}\{M=1\}]$. Since $\E X_k = 0$, $\E[X_k \mathbf{1}\{M=0\}] = -\mu$, so $J_k = |\mu|^2/p + |\mu|^2/(1-p) = |\mu|^2/[p(1-p)]$. By circular uniformity of $kT \bmod 1$, rotating along $\mu$ reduces maximizing $|\mu|$ among fractional sets of measure $p$ to selecting the upper $p$-quantile of $\cos(2\pi u)$, giving $|\mu| \le \int_{-p/2}^{p/2}\cos(2\pi u)\,du = \sin(\pi p)/\pi$. Since $\sin^2(\pi p) \le 4p(1-p)$ for $p \in [0,1]$ (equality at $p = 1/2$), $J_k \le 4/\pi^2$.
+
+For (2), let $f_m(t) = \Pr(M = m \mid T = t)$ and $p_m = \int_0^1 f_m(t)\,dt > 0$ for active labels $m$. By Fourier Parseval on $[0,1)$ applied to the real function $f_m$ with zeroth coefficient $p_m$ and $\int_0^1 f_m(t)^2\,dt \le \int_0^1 f_m(t)\,dt = p_m$,
+\[
+  2\sum_{k \ge 1} |\hat{f}_m(k)|^2 = \int_0^1 f_m(t)^2\,dt - p_m^2 \le p_m(1 - p_m).
+\]
+Dividing by $p_m$ and summing over active labels gives $\sum_{k \ge 1} J_k = \sum_m \frac{1}{p_m}\sum_{k\ge 1}|\hat{f}_m(k)|^2 \le \frac{1}{2}\sum_m (1 - p_m) = (N_{\mathrm{act}} - 1)/2$. For $N = 2H$ equal sectors of $\{dT\}$ of width $1/(2H)$, the conditional expectation of $e^{2\pi i \ell dT}$ given sector $m$ has magnitude $\big|\frac{1}{1/(2H)}\int_{-1/(4H)}^{1/(4H)} e^{2\pi i \ell u}\,du\big| = \sinc(\pi\ell/(2H))$, whose square is $\ge \sinc^2(\pi/2) = 4/\pi^2$ for all $1 \le \ell \le H$.
+
+For (3), let $U_j = \{k_j T\}$ and $q_j = k_{j+1}/k_j \in \Z_{\ge 2}$. Conditional on $U_{j+1}$, $U_j$ is uniform on the $q_j$ coset preimages $(U_{j+1} + r)/q_j$ ($r = 0, \dots, q_j - 1$), whose $q_j$-th roots of unity sum to zero; hence $\E[X_{k_j} \mid U_{j+1}, \dots, U_K] = 0$. The signed variable $Y_j=\ReP(c_j^* X_{k_j})$ has conditional mean zero (unconditional for $j=K$) and satisfies $|Y_j|\le |c_j|$. Thus Hoeffding's lemma iteratively from $j = 1$ up to $j = K$ gives $\ln \E \exp(\ReP\sum_{j=1}^K c_j^* X_{k_j}) \le \frac{1}{2}\sum_{j=1}^K |c_j|^2$. Applying the Donsker--Varadhan variational formula $\KL(P_{T\mid M=m} \parallel \Unif) \ge \E_{T\mid M=m}[\phi(T)] - \ln \E_{\Unif}[e^{\phi(T)}]$ with $\phi(T) = \ReP\sum_{j=1}^K \mu_{m,j}^* X_{k_j}$ and $\mu_{m,j} = \E[X_{k_j}\mid M=m]$ gives $\KL(P_{T\mid M=m} \parallel \Unif) \ge \frac{1}{2}\sum_{j=1}^K |\mu_{m,j}|^2$. Averaging over $M$ yields~\eqref{eq:dyadic-chain}.
+\end{proof}
+
+As audited in \texttt{unknown-harmonic-menu/audit.json}, all $65{,}534$ nonconstant binary partitions of a $16$-point cyclic grid confirm the discrete Parseval and dyadic entropy sum bounds ($\max = 0.5000000000000013$ and $0.5000000000000006$), and $5$ sector benchmarks ($H \in \{1,2,8,32,128\}$) verify minimum utility $4/\pi^2 = 0.40528473456935116$.
+
+\subsection{Separated Multi-Block Harmonic Law Without Divisibility}
+
+We now bridge the dense and sparse regimes by considering $K$ multiplicative blocks of length $H \ge 1$ with strictly increasing integer starts $1 \le d_1 < d_2 < \dots < d_K$:
+\begin{equation}\label{eq:multi-menu}
+  S = \bigcup_{j=1}^K d_j\{1, 2, \dots, H\}.
+\end{equation}
+Fixing relative fidelity $\tau \in (0, 1]$, we demand $J_k \ge c := \tau \cdot 4/\pi^2$ simultaneously for every $k \in S$.
+
+\begin{theorem}[Separated Multi-Block Harmonic Archive Law]\label{thm:harmonic}
+For every $\tau \in (0, 1]$, there exists an explicit threshold constant $C_\tau > 0$ depending solely on $\tau$ such that whenever $d_{j+1}/d_j \ge C_\tau H$ for all $j = 1, \dots, K-1$---\emph{with no divisibility assumption between successive starts}---the minimum archive width $B^*$ satisfying $J_k \ge c = \tau \cdot 4/\pi^2$ for all $k \in S$ is
+\begin{equation}\label{eq:harmonic-law}
+  B^* = \Theta_\tau\!\big(K\log_2(H + 1)\big).
+\end{equation}
+\end{theorem}
+
+The proof proceeds in three self-contained stages: deterministic upper bound, per-block finite Parseval converse, and the interval-refinement total-correlation tax.
+
+\begin{proof}[Proof of Theorem~\ref{thm:harmonic}: Upper Bound]
+For each block $j \in \{1, \dots, K\}$, quantize the fractional phase $\{d_j T\} \in [0, 1)$ into $2H$ equal sectors $\lfloor 2H\{d_j T\}\rfloor \in \{0, \dots, 2H-1\}$ and concatenate the $K$ deterministic labels. This requires $K\lceil\log_2(2H)\rceil = O(K\log_2(H+1))$ bits and uses no shared random seed. By Proposition~\ref{prop:r82}(2), conditioning on the $j$-th quantized coordinate alone achieves $\sinc^2(\pi\ell/(2H)) \ge 4/\pi^2 \ge c$ for every $1 \le \ell \le H$, and conditioning on the full archive $M$ can only increase or preserve $J_{\ell d_j}$ by Jensen's inequality.
+\end{proof}
+
+\subsubsection*{Stage 1: Per-Block Finite Parseval Lower Bound}
+
+Fix a block index $j \in \{1, \dots, K\}$ and set
+\[
+  P := \left\lceil \frac{2\pi H}{\sqrt{c}} \right\rceil, \qquad C_j := \big\lfloor P\{d_j T\}\big\rfloor \in \{0, 1, \dots, P-1\}.
+\]
+Because $d_j \in \Z_{>0}$ and $T \sim \Unif([0,1))$, $\{d_j T\} \sim \Unif([0,1))$ and $C_j$ is marginally uniform on $\{0, \dots, P-1\}$.
+
+\begin{lemma}[Per-Block Sector Information via Finite Parseval]\label{lem:block-parseval}
+Any archive $M$ achieving $J_{\ell d_j} \ge c$ for all $\ell \in \{1, \dots, H\}$ satisfies (in nats)
+\begin{equation}\label{eq:block-mi}
+  I(C_j; M) \ge \max\!\left(\frac{c}{8},\;\; \frac{c H}{4 P}\ln P - \ln 2\right) \ge \gamma_\tau \ln P,
+\end{equation}
+where $\gamma_\tau > 0$ is an explicit constant independent of $H$ and $K$, given by
+\begin{equation}\label{eq:gamma-tau}
+  \gamma_\tau := \min\!\left(\frac{\alpha}{2},\;\frac{\alpha\beta}{2\ln 2}\right), \qquad
+  \alpha := \frac{c}{4\big(2\pi/\sqrt{c} + 1\big)}, \qquad \beta := \frac{c}{8}.
+\end{equation}
+The exact same inequality holds for $I(C_j; M \mid R)$ when an independent shared seed $R$ is provided.
+\end{lemma}
+
+\begin{proof}
+For each $\ell \in \{1, \dots, H\}$, replace the true harmonic $X_{\ell d_j} = e^{2\pi i \ell d_j T}$ by its sector-center proxy
+\[
+  Y_{\ell,j} := \exp\!\left(\frac{2\pi i \ell (C_j + 1/2)}{P}\right).
+\]
+Inside sector $C_j = x$, we have $d_j T \equiv \frac{x + 1/2}{P} + \Delta \pmod 1$ with $|\Delta| \le \frac{1}{2P}$. Hence the pointwise error is bounded by
+\[
+  |X_{\ell d_j} - Y_{\ell,j}| \le 2\pi \ell |\Delta| \le \frac{\pi \ell}{P} \le \frac{\pi H}{P} \le \frac{\sqrt{c}}{2}.
+\]
+Because conditional expectation is an $L^2$ contraction,
+\[
+  \big\|\E[X_{\ell d_j} \mid M]\big\|_2 - \big\|\E[Y_{\ell,j} \mid M]\big\|_2
+  \le \big\|\E[X_{\ell d_j} - Y_{\ell,j} \mid M]\big\|_2
+  \le \|X_{\ell d_j} - Y_{\ell,j}\|_2 \le \frac{\sqrt{c}}{2}.
+\]
+Since $\|\E[X_{\ell d_j} \mid M]\|_2 = \sqrt{J_{\ell d_j}} \ge \sqrt{c}$, it follows that $\E|\E[Y_{\ell,j} \mid M]|^2 \ge (\sqrt{c}/2)^2 = c/4$.
+
+For each realization $M = m$, let $p_m(x) = \Pr(C_j = x \mid M = m)$ denote the posterior distribution on $\Z_P$, and let $\hat{p}_m(\ell) = \sum_{x=0}^{P-1} p_m(x) e^{2\pi i \ell x / P}$ denote its discrete Fourier transform. Because $Y_{\ell,j} = e^{\pi i \ell / P} e^{2\pi i \ell C_j / P}$, we have $|\E[Y_{\ell,j} \mid M = m]|^2 = |\hat{p}_m(\ell)|^2$. Moreover, $P = \lceil 2\pi H / \sqrt{c}\rceil > 6H > H$ (since $c \le 4/\pi^2 < 1$), so the $H$ frequencies $\ell \in \{1, \dots, H\}$ are distinct nonzero residues modulo $P$. By finite Parseval's identity on $\Z_P$,
+\[
+  \sum_{\ell=1}^H |\hat{p}_m(\ell)|^2 \le \sum_{\ell=0}^{P-1} |\hat{p}_m(\ell)|^2 = P \sum_{x=0}^{P-1} p_m(x)^2.
+\]
+Averaging over $M$ gives the collision-probability lower bound
+\begin{equation}\label{eq:collision-lb}
+  \E_m\!\left[\sum_{x=0}^{P-1} p_m(x)^2\right] \ge \frac{1}{P}\sum_{\ell=1}^H \E_m |\hat{p}_m(\ell)|^2 \ge \frac{c H}{4 P}.
+\end{equation}
+To extract mutual information in nats, combine two bounds on $\KL(p_m \parallel \Unif_P)$:
+\begin{enumerate}
+  \item \emph{Large-$P$ max-atom data processing.} Let $m_{\max}(m) = \max_x p_m(x) \ge \sum_x p_m(x)^2$. Applying binary data processing to the event $\{C_j = x^*(m)\}$ gives
+  \begin{align*}
+    \KL(p_m \parallel \Unif_P)
+    &\ge m_{\max}(m)\ln\!\big(m_{\max}(m) P\big) + \big(1 - m_{\max}(m)\big)\ln\!\frac{1 - m_{\max}(m)}{1 - 1/P} \\
+    &\ge m_{\max}(m)\ln P - h\big(m_{\max}(m)\big) \ge m_{\max}(m)\ln P - \ln 2,
+  \end{align*}
+  where $h(q) = -q\ln q - (1-q)\ln(1-q) \le \ln 2$ is binary entropy in nats and we dropped $-\big(1 - m_{\max}(m)\big)\ln(1 - 1/P) \ge 0$. Averaging over $m$ and substituting~\eqref{eq:collision-lb} yields $I(C_j; M) \ge \frac{cH}{4P}\ln P - \ln 2$.
+  \item \emph{Small-$P$ Pinsker bound.} Take $\ell = 1$. Since $C_j \sim \Unif(\Z_P)$ marginally, $\E[Y_{1,j}] = 0$. With $|Y_{1,j}| = 1$,
+  \begin{align*}
+    \big|\E[Y_{1,j} \mid M = m]\big|
+    &= \left|\sum_{x=0}^{P-1}\!\left(p_m(x) - \frac{1}{P}\right)Y_{1,j}(x)\right| \\
+    &\le \|p_m - \Unif_P\|_1 = 2\,\TV(p_m, \Unif_P) \le \sqrt{2\,\KL(p_m \parallel \Unif_P)}
+  \end{align*}
+  by Pinsker's inequality in nats. Squaring and averaging over $m$ gives $I(C_j; M) \ge \frac{1}{2}\E|\E[Y_{1,j}\mid M]|^2 \ge \frac{c}{8}$.
+\end{enumerate}
+This proves~\eqref{eq:block-mi}. Finally, since $P < 2\pi H/\sqrt{c} + 1 \le (2\pi/\sqrt{c} + 1)H$, we have $\frac{cH}{4P} \ge \alpha$. When $\ln P \ge (2\ln 2)/\alpha$, $\alpha\ln P - \ln 2 \ge (\alpha/2)\ln P$; when $\ln P < (2\ln 2)/\alpha$ (noting $P \ge 7$ so $\ln P > 0$), $\beta = c/8 > \frac{\alpha\beta}{2\ln 2}\ln P$. Taking $\gamma_\tau = \min(\alpha/2, \alpha\beta/(2\ln 2))$ proves $I(C_j; M) \ge \gamma_\tau \ln P$. Conditioning on an independent shared seed $R$ leaves $C_j \mid R \sim \Unif_P$ and all steps verbatim intact.
+\end{proof}
+
+\subsubsection*{Stage 2: Interval-Refinement Total-Correlation Tax and Completion of Proof}
+
+By subadditivity of conditional entropy and the data processing bound $B\ln 2 \ge H(M) \ge I(C_1, \dots, C_K; M)$,
+\begin{align}
+  B\ln 2 &\ge I(C_1, \dots, C_K; M)
+  = H(C_1, \dots, C_K) - H(C_1, \dots, C_K \mid M) \nonumber\\
+  &= \sum_{j=1}^K \big[H(C_j) - H(C_j \mid M)\big]
+  - \left(\sum_{j=1}^K H(C_j) - H(C_1, \dots, C_K)\right) \nonumber\\
+  &\qquad + \left(\sum_{j=1}^K H(C_j \mid M) - H(C_1, \dots, C_K \mid M)\right) \nonumber\\
+  &\ge \sum_{j=1}^K I(C_j; M) - \TC(C_1, \dots, C_K), \label{eq:tc-decomp}
+\end{align}
+where $\TC(C_1, \dots, C_K) := \sum_{j=1}^K H(C_j) - H(C_1, \dots, C_K) = \sum_{j=1}^K [H(C_j) - H(C_j \mid C_1, \dots, C_{j-1})]$ is the total correlation of the sector vector (in nats). In the exactly nested base-$P$ case $d_{j+1} = P d_j$, the sectors are independent base-$P$ digits and $\TC = 0$. The essence of Theorem~\ref{thm:harmonic} is that $\TC$ remains small even without divisibility, governed by the number of boundary cuts on $[0, 1)$ rather than the exponential product $P^{j-1}$ of prior alphabets.
+
+\begin{lemma}[Boundary-Count Refinement and Maximal-Coupling Entropy Bound]\label{lem:tc-tax}
+For arbitrary integer starts $1 \le d_1 < d_2 < \dots < d_K$ and sector counts $P_1, \dots, P_K \ge 2$ with $C_j = \lfloor P_j\{d_j T\}\rfloor$:
+\begin{enumerate}
+  \item \emph{(Boundary-count TV bound.)} For every $j \ge 1$, the average total variation distance between $P_{C_j \mid C_1,\dots,C_{j-1}}$ and $\Unif_{P_j}$ satisfies
+  \begin{equation}\label{eq:eps-j}
+    \varepsilon_j := \E_{C_1,\dots,C_{j-1}}\!\big[\TV\big(P_{C_j \mid C_1,\dots,C_{j-1}},\; \Unif_{P_j}\big)\big]
+    \le \min\!\left(1 - \frac{1}{P_j},\;\; \frac{1 + \sum_{i < j} P_i d_i}{d_j}\right), \qquad \varepsilon_1 = 0.
+  \end{equation}
+  \item \emph{(Maximal-coupling entropy inequality.)} For any distribution $Q$ on $\{0,\dots,P_j-1\}$ with $\TV(Q, \Unif_{P_j}) = \delta \le 1 - 1/P_j$,
+  \begin{equation}\label{eq:max-coup}
+    H(\Unif_{P_j}) - H(Q) \le h(\delta) + \delta\ln(P_j - 1),
+  \end{equation}
+  where $h(\delta) = -\delta\ln\delta - (1-\delta)\ln(1-\delta)$ is binary entropy in nats. Consequently,
+  \begin{equation}\label{eq:tc-bound}
+    \TC(C_1, \dots, C_K) \le \sum_{j=1}^K \big[h(\varepsilon_j) + \varepsilon_j\ln(P_j - 1)\big].
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), the case $j = 1$ has $\varepsilon_1 = 0$ since $C_1 \sim \Unif_{P_1}$. For $j \ge 2$, each map $t \mapsto \lfloor P_i\{d_i t\}\rfloor$ has discontinuities solely at integer multiples of $1/(P_i d_i)$ in $[0, 1)$. Across all $i < j$, there are at most $\sum_{i<j} P_i d_i$ interior jump points in $(0, 1)$ (plus $0$ and $1$), which partition $[0, 1)$ into $M_j \le 1 + \sum_{i<j} P_i d_i$ open intervals $I_1, \dots, I_{M_j}$ on each of which $(C_1, \dots, C_{j-1})$ is constant.
+
+Fix any interval $I_r = (a_r, b_r)$ of length $\ell_r = b_r - a_r > 0$. Writing $d_j \ell_r = m_r + \theta_r$ with $m_r = \lfloor d_j \ell_r\rfloor \in \Z_{\ge 0}$ and $\theta_r \in [0, 1)$, as $t$ runs over $I_r$, $\{d_j t\}$ traverses $m_r$ complete cycles of $[0, 1)$---which contribute exact uniform mass $m_r/(d_j \ell_r)$ to each of the $P_j$ sectors---plus a single remainder arc of total conditional probability $\theta_r / (d_j \ell_r) \le 1/(d_j \ell_r)$. Placing all mass outside complete cycles on one side gives
+\[
+  \TV\big(P_{C_j \mid T \in I_r},\; \Unif_{P_j}\big) \le \frac{\theta_r}{d_j \ell_r} \le \frac{1}{d_j \ell_r}.
+\]
+Because the $\sigma$-algebra generated by $(C_1, \dots, C_{j-1})$ is coarsened from the interval partition $\{I_r\}$, convexity of $Q \mapsto \TV(Q, \Unif_{P_j})$ implies
+\[
+  \varepsilon_j
+  = \E\big[\TV(P_{C_j \mid C_1,\dots,C_{j-1}}, \Unif_{P_j})\big]
+  \le \sum_{r=1}^{M_j} \ell_r\, \TV\big(P_{C_j \mid T \in I_r}, \Unif_{P_j}\big)
+  \le \sum_{r=1}^{M_j} \ell_r \cdot \frac{1}{d_j \ell_r}
+  = \frac{M_j}{d_j}
+  \le \frac{1 + \sum_{i<j} P_i d_i}{d_j}.
+\]
+Moreover, for any distribution $Q$ on $P_j$ points, $\TV(Q, \Unif_{P_j}) = \sum_{x: Q(x) < 1/P_j}(1/P_j - Q(x)) \le 1 - 1/P_j$, proving~\eqref{eq:eps-j}.
+
+For (2), let $(X, Y)$ be a maximal coupling of $X \sim Q$ and $Y \sim \Unif_{P_j}$, so that $\Pr(X \ne Y) = \TV(Q, \Unif_{P_j}) = \delta$. By the chain rule for discrete Shannon entropy,
+\[
+  H(Y) - H(X) = \big[H(X, Y) - H(X)\big] - \big[H(X, Y) - H(Y)\big] = H(Y \mid X) - H(X \mid Y) \le H(Y \mid X),
+\]
+because $H(X \mid Y) \ge 0$. By Fano's inequality predicting $Y$ from $X$ with error $\Pr(X \ne Y) = \delta$, $H(Y \mid X) \le h(\delta) + \delta\ln(P_j - 1)$, proving~\eqref{eq:max-coup}. Finally, the function $\psi(\delta) := h(\delta) + \delta\ln(P_j - 1)$ has derivative $\psi'(\delta) = \ln\frac{(1-\delta)(P_j-1)}{\delta} \ge 0$ for $\delta \le 1 - 1/P_j$ and second derivative $\psi''(\delta) = -\frac{1}{\delta(1-\delta)} < 0$, so $\psi$ is concave and nondecreasing on $[0, 1 - 1/P_j]$. Applying~\eqref{eq:max-coup} conditionally on $(C_1, \dots, C_{j-1})$ and taking expectation via Jensen's inequality yields~\eqref{eq:tc-bound}.
+\end{proof}
+
+\begin{proof}[Completion of Proof of Theorem~\ref{thm:harmonic} and Unequal-$H_j$ Extension]
+Set $P_j = P = \lceil 2\pi H/\sqrt{c}\rceil$ for all $j$. Suppose $d_{j+1}/d_j \ge R_0 \ge 2$ for every $j$. Then for $j \ge 2$, $\sum_{i < j} d_i \le d_{j-1}\sum_{m=0}^\infty 2^{-m} = 2 d_{j-1}$, and $1 \le d_{j-1} \le P d_{j-1}$, so Lemma~\ref{lem:tc-tax} gives
+\[
+  \varepsilon_j \le \frac{1 + P\sum_{i<j} d_i}{d_j} \le \frac{3 P d_{j-1}}{d_j} \le \frac{3 P}{R_0}.
+\]
+Choose $\varepsilon_* \in (0, 1/2]$ depending strictly on $\tau$ such that $\varepsilon_* \le \gamma_\tau/4$ and $h(\varepsilon_*) \le (\gamma_\tau/4)\ln 2$ (noting $P \ge 7$ implies $\ln P > \ln 2$ and $\ln(P-1) < \ln P$). Setting $R_0 = \max(2, \lceil 3P/\varepsilon_*\rceil)$ ensures $\varepsilon_j \le \varepsilon_* \le 1 - 1/P$, and by monotonicity of $\psi$,
+\[
+  \TC(C_1, \dots, C_K) \le K\big[h(\varepsilon_*) + \varepsilon_*\ln(P-1)\big]
+  \le K\left[\frac{\gamma_\tau}{4}\ln P + \frac{\gamma_\tau}{4}\ln P\right] = \frac{\gamma_\tau}{2} K\ln P.
+\]
+Since $P \le (2\pi/\sqrt{c}+1)H$ and $R_0 = \max(2, \lceil 3P/\varepsilon_*\rceil)$, there exists $C_\tau > 0$ depending only on $\tau$ such that $d_{j+1}/d_j \ge C_\tau H$ implies $d_{j+1}/d_j \ge R_0$. Substituting Lemma~\ref{lem:block-parseval} and the $\TC$ bound into~\eqref{eq:tc-decomp} gives
+\[
+  B\ln 2 \ge \gamma_\tau K \ln P - \frac{\gamma_\tau}{2} K\ln P = \frac{\gamma_\tau}{2} K\ln P = \Omega_\tau\!\big(K\log(H+1)\big),
+\]
+matching the deterministic $K\lceil\log_2(2H)\rceil$ upper bound up to a $\tau$-dependent factor.
+
+\emph{Unequal block lengths $H_j$.} When block $j$ has menu $d_j\{1, \dots, H_j\}$, the upper bound uses $\sum_{j=1}^K \lceil\log_2(2H_j)\rceil$ bits. For the converse, set $P_j = \lceil 2\pi H_j/\sqrt{c}\rceil$ per block; Lemma~\ref{lem:block-parseval} applies blockwise giving $I(C_j; M) \ge \gamma_\tau \ln P_j$, while Lemma~\ref{lem:tc-tax} gives $\varepsilon_j \le (1 + \sum_{i<j} P_i d_i)/d_j$ and entropy loss $h(\varepsilon_j) + \varepsilon_j\ln(P_j - 1)$. Whenever $d_j$ exceeds $C'_\tau (1 + \sum_{i<j} P_i d_i)$ for a $\tau$-dependent factor $C'_\tau$, $\TC$ absorbs at most half of $\sum_j \gamma_\tau \ln P_j$, yielding $B^* = \Theta_\tau(\sum_{j=1}^K \log_2(H_j + 1))$. Even without asymptotic separation, Lemma~\ref{lem:tc-tax} provides an explicit finite computable lower certificate from the exact rational interval arrangement.
+\end{proof}
+
+\subsection{Prime-Power Counterexample and Exact Interval-Refinement Audits}
+
+One might hope to predict archive memory from either the menu cardinality $\log_2|S|$ or the longest divisibility chain inside $S$ (motivated by Proposition~\ref{prop:r82}(2)--(3)). The following corollary proves that both heuristics fail unboundedly.
+
+\begin{corollary}[Prime-Power Counterexample to Cardinality and Chain-Length Heuristics]\label{cor:prime-power}
+Fix $\tau \in (0, 1]$ and $H \ge 2$. Choose a prime $q > \max(H, C_\tau H)$ and set $d_j = q^{j-1}$ for $j = 1, \dots, K$. Then:
+\begin{enumerate}
+  \item Every element of $S = \bigcup_{j=1}^K q^{j-1}\{1, \dots, H\}$ has a unique representation $\ell q^{j-1}$ with $1 \le \ell \le H$ and $1 \le j \le K$, so $|S| = KH$ and $\log_2 |S| = \log_2(KH)$.
+  \item Two elements $\ell q^{j-1}$ and $\ell' q^{j'-1}$ satisfy $\ell q^{j-1} \mid \ell' q^{j'-1}$ if and only if $j \le j'$ and $\ell \mid \ell'$. Hence the longest strictly increasing divisibility chain in $S$ has exact length
+  \begin{equation}\label{eq:max-chain}
+    L_{\mathrm{chain}}(S) = K + \lfloor\log_2 H\rfloor.
+  \end{equation}
+  \item By Theorem~\ref{thm:harmonic}, the true minimum archive width satisfies $B^* = \Theta_\tau(K\log_2(H+1))$. Setting $K = \lceil \log_2 H\rceil$, the heuristic $\max\{\log_2|S|, L_{\mathrm{chain}}(S)\}$ predicts $O(\log H)$ bits whereas true required memory grows as $\Omega_\tau((\log H)^2)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Because $q > H$ is prime, $\gcd(\ell, q) = 1$ for every $\ell \in \{1, \dots, H\}$. Thus the $q$-adic valuation of $\ell q^{j-1}$ is $j - 1$, making the decomposition $(\ell, j)$ unique and $|S| = KH$. Moreover, $\ell q^{j-1} \mid \ell' q^{j'-1}$ iff $q^{j-1} \mid q^{j'-1}$ and $\ell \mid \ell'$ (again since $\gcd(\ell, q) = \gcd(\ell', q) = 1$), i.e.\ $j \le j'$ and $\ell \mid \ell'$.
+
+Along any strictly increasing divisibility chain $\ell_1 q^{j_1-1} \mid \dots \mid \ell_m q^{j_m-1}$, both sequences $(j_r)$ and $(\ell_r)$ are nondecreasing, and each strict step increases at least one of $j_r$ or $\ell_r$. Since $j_r \in \{1, \dots, K\}$, $j_r$ can strictly increase at most $K - 1$ times; since each strict divisor increase satisfies $\ell_{r+1} \ge 2\ell_r$ and $\ell_m \le H$, $\ell_r$ can strictly increase at most $\lfloor\log_2 H\rfloor$ times. Therefore $m \le 1 + (K - 1) + \lfloor\log_2 H\rfloor = K + \lfloor\log_2 H\rfloor$. Equality is attained by taking $(2^0 q^0, 2^1 q^0, \dots, 2^{\lfloor\log_2 H\rfloor} q^0, 2^{\lfloor\log_2 H\rfloor} q^1, \dots, 2^{\lfloor\log_2 H\rfloor} q^{K-1})$. Since $d_{j+1}/d_j = q > C_\tau H$, Theorem~\ref{thm:harmonic} forces $B^* = \Theta_\tau(K\log_2(H+1))$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedleft\arraybackslash}p{2.0cm} >{\raggedleft\arraybackslash}p{2.2cm}@{}}
+\toprule
+\textbf{Starts $(d_1, d_2, d_3)$} & \textbf{Sectors} & \textbf{Stage $j$} & \textbf{Exact $\TV$} & \textbf{Bound~\eqref{eq:eps-j}} & \textbf{Cond.\ loss (nats)} \\
+\midrule
+$(1, 8, 64)$ (divisible) & $(8, 8, 8)$ & $j=2$ ($512$ atoms) & $0$ & $9/8$ & $0.000000$ \\
+$(1, 8, 64)$ (divisible) & $(8, 8, 8)$ & $j=3$ & $0$ & $73/64$ & $0.000000$ \\
+\addlinespace
+$(1, 17, 127)$ (prime) & $(4, 5, 6)$ & $j=2$ ($120$ atoms) & $3/85$ & $5/17$ & $0.003368$ \\
+$(1, 17, 127)$ (prime) & $(4, 5, 6)$ & $j=3$ ($\TC = 0.004191$) & $1931/129540$ & $90/127$ & $0.000823$ \\
+\addlinespace
+$(1, 31, 997)$ (prime) & $(8, 8, 8)$ & $j=2$ ($512$ atoms) & $7/248$ & $9/31$ & $0.003908$ \\
+$(1, 31, 997)$ (prime) & $(8, 8, 8)$ & $j=3$ ($\TC = 0.003921$) & $587/247256$ & $257/997$ & $0.000012$ \\
+\bottomrule
+\end{tabularx}
+\caption{Exact rational interval-refinement audits from \texttt{harmonic-block-archive/audit.py} (\texttt{audit.json}): exact conditional total variation and conditional entropy loss vs.\ boundary-count bound~\eqref{eq:eps-j}. Three additional prime-power chain enumerations $(q,K,H) \in \{(17,5,16), (11,8,10), (31,7,28)\}$ verify exact longest divisible chain lengths $9, 11, 11$ matching $K + \lfloor\log_2 H\rfloor$ against menu sizes $80, 80, 196$.}\label{tab:harmonic-audit}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88]
+% Panel (a): Separated multi-block menu on log axis
+\begin{scope}[xshift=0cm,yshift=0cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0.65) -- (5.55,0.65) node[right,font=\footnotesize] {$\log k$};
+  \foreach \x/\lbl in {0.20/{$d_1$}, 2.25/{$d_2$}, 4.30/{$d_3$}} {
+    \fill[lvteal!20,draw=lvteal,thick] (\x,0.65) rectangle (\x+0.80,1.75);
+    \node[above,font=\scriptsize,lvteal] at (\x+0.40,1.78) {$H$ freq.};
+    \node[below,font=\scriptsize,lvnavy] at (\x+0.40,0.62) {\lbl};
+  }
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},thick,lvamber] (1.03,1.15) -- (2.22,1.15) node[midway,above=2pt,font=\scriptsize,lvamber] {$\ge C_\tau H$};
+  \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},thick,lvamber] (3.08,1.15) -- (4.27,1.15) node[midway,above=2pt,font=\scriptsize,lvamber] {$\ge C_\tau H$};
+  \node[font=\scriptsize,lvslate] at (2.75,-0.18) {$B^* = \Theta_\tau(K\log_2(H+1))$ (no divisibility)};
+  \node[font=\footnotesize\bfseries,lvnavy] at (2.75,-0.76) {(a) Separated multi-block menu $S$};
+\end{scope}
+
+% Panel (b): Interval refinement & full turns + remainder on I_r
+\begin{scope}[xshift=7.4cm,yshift=0cm]
+  \draw[thick,lvnavy] (0,1.65) -- (5.4,1.65);
+  \foreach \x in {0, 1.1, 1.9, 3.8, 4.6, 5.4} {
+    \draw[thick,lvnavy] (\x,1.50) -- (\x,1.80);
+  }
+  \fill[lvsoftamber] (1.9,1.52) rectangle (3.8,1.78);
+  \draw[{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]},thick,lvamber] (1.9,2.02) -- (3.8,2.02) node[midway,above,font=\scriptsize,lvamber] {interval $I_r$ of length $\ell_r$};
+  \node[font=\scriptsize,lvslate] at (2.7,2.82) {$\le 1 + \sum_{i<j} P_i d_i$ cut intervals on $[0,1)$};
+  % Lower bar showing m_r complete turns + theta_r remainder of {d_j T}
+  \draw[thick,lvteal] (0.5,0.65) -- (4.9,0.65);
+  \fill[lvteal!25,draw=lvteal] (0.5,0.52) rectangle (4.2,0.78);
+  \fill[lvamber!40,draw=lvamber] (4.2,0.52) rectangle (4.9,0.78);
+  \node[font=\scriptsize,lvteal] at (2.35,0.98) {$m_r$ full uniform turns};
+  \node[font=\scriptsize,lvamber] at (4.55,0.98) {$\theta_r < 1$};
+  \draw[->,thick,lvslate] (2.85,1.45) -- (2.7,1.14);
+  \node[font=\scriptsize,lvslate] at (2.7,-0.18) {$\TV(P_{C_j \mid T\in I_r}, \Unif_{P_j}) \le \theta_r/(d_j\ell_r) \le 1/(d_j\ell_r)$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (2.7,-0.76) {(b) Interval-refinement wrapping bound};
+\end{scope}
+\end{tikzpicture}
+\caption{Non-divisible multi-block harmonic converse (Section~\ref{sec:harmonic}): (a)~separated blocks with ratio $d_{j+1}/d_j \ge C_\tau H$; (b)~prior quantizers cut $[0,1)$ into $M_j \le 1 + \sum_{i<j} P_i d_i$ intervals, and on each interval $I_r$ of length $\ell_r$ the remainder arc contributes TV $\le 1/(d_j\ell_r)$, collapsing the sum over $r$ to $M_j/d_j$.}\label{fig:harmonic}
+\end{figure}
+
+% =========================================================================
+\section{Projective Common Refinement and Calibrated Streaming Rate}
+\label{sec:projective}
+
+\subsection{Zero-Loss Common Refinement and Witsenhausen's Graph Mechanism (R96)}
+
+We now shift from continuous circular phases to discrete finite geometric incidence models. Let $x \in \mathcal{X}$ be an early history produced from precommit data, and let $c \in \mathcal{C}$ be a later observable context whose support and conditional task law given $(x, c)$ are declared in advance. After observing $x$, an encoder stores a single irreversible midpoint label $z \in \{1, \dots, M\}$, after which raw access to $x$ is permanently forbidden. Upon receiving $c$ (and not future task realizations beyond $c$), a remapper maps $z$ to a terminal label $a = a_c(z)$ in the branch decoder catalog, incurring expected task loss $L(x, c, a)$. For each supported pair $(x, c)$, define the raw-optimal action set and excess loss
+\[
+  O_c(x) := \arg\min_{a} L(x, c, a), \qquad e(x, c, a) := L(x, c, a) - \min_{a'} L(x, c, a').
+\]
+A \emph{continuation type} $t = (a_c)_c$ specifies a legal terminal action for each context $c$, with \emph{compatibility set}
+\begin{equation}\label{eq:compat-set}
+  S_t := \big\{x \in \mathcal{X} : a_c \in O_c(x) \text{ for every } c \text{ supported at } x\big\}.
+\end{equation}
+
+\begin{proposition}[Common-Refinement Covering Equivalence and Structural Benchmarks; R96]\label{prop:common-ref}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Simultaneous covering equivalence.)} A fixed portfolio of $M$ midpoint slots achieves zero excess loss on every supported pair $(x, c)$ if and only if each slot $z \in \{1, \dots, M\}$ can be assigned a legal continuation type $t_z$ such that $\bigcup_{z=1}^M S_{t_z} = \mathcal{X}$. Equivalently, for each fiber $U_z \subseteq \mathcal{X}$ and each context $c$, $\bigcap_{x \in U_z : (x,c)\text{ supp.}} O_c(x)$ must be nonempty and support a legal joint choice. Under a declared joint law $\pi(x, c)$ and fixed lawful portfolio $\{t_z\}$, the exact minimum expected excess loss is $\sum_x \min_z \sum_{c\text{ supp. at }x} \pi(x,c) e(x,c,a_c(t_z))$, which derandomizes without loss.
+  \item \emph{(Singleton-optima special cases.)} When all contexts are universally supported and every $O_c(x)$ is a singleton, minimal zero-loss slots equal the number of distinct signature tuples $(O_c(x))_c$. When contexts have partial support and singleton optima, defining an edge $\{x, x'\}$ whenever $O_c(x) \ne O_c(x')$ on some jointly supported context $c$ reduces unconstrained covering to the chromatic number of the resulting conflict graph---Witsenhausen's classical zero-error side-information mechanism~\cite{witsenhausen1976}, whose decision problem is $\mathrm{NP}$-hard by Karp~\cite{karp1972} even with binary decoders.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Adaptation, Escrow, and Certification Boundaries (R92--R95)}
+
+Four surrounding finite models isolate why neither marginal calibration nor independently optimal component archives suffice for joint certification or delayed retargeting.
+
+\begin{proposition}[Policy Certification and Joint Compositional Visibility; R92--R93]\label{prop:r92-93}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Adaptive vs.\ fixed bundle certification; R92.)} Let a frozen archive policy serve $K$ tasks with baseline error $p = 1/4$, gap $\Delta \in (0, 1/8]$, independent reset-root eligibility probability $\rho \in (0, 1]$, and up to $b \in [1, K]$ distinct tasks scored per eligible root. Distinguishing the all-null ($p_i = p$) from single-fault alternatives ($p_i = p + \Delta$) with error $\le 1/10$ under hard root cap $N$ requires
+  \[
+    N_{\mathrm{adapt}}^* = \Theta\!\left(\frac{K/b + \log(K+1)}{\rho \Delta^2}\right)
+    \quad\text{vs.}\quad
+    N_{\mathrm{fixed}}^* = \Theta\!\left(\frac{(K/b)\log(K+1)}{\rho \Delta^2}\right)
+  \]
+  for any preselected or outcome-independent randomized calendar.
+  \item \emph{(Compositional Walsh parity visibility; R93.)} On independently reset roots with signed base errors $X \in \{-1, +1\}^K$, let $G$ disjoint banks of $2d$ coordinates ($d \ge 2$) each harbor $\binom{2d}{d}$ candidate $d$-way parity alternatives $H_e$ of density $1 + \delta\chi_e(X)$ ($\chi_e(X) = \prod_{j\in e} X_j$, $\delta \in (0, 1/4]$). Any nonadaptive mask of $\le 2d$ coordinates per root reveals at most two banks of size $\ge d$, forcing $\Theta(Gd/\delta^2)$ roots even though every marginal on $< d$ same-root coordinates is strictly identical to the null.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), under fixed schedules with inclusion counts $n_i$ ($\sum_i n_i \le bN$) and diagonal moment factor $F = 1 + \rho\Delta^2/[p(1-p)]$, at most $K/4$ tasks satisfy $n_i > 4Nb/K$; replacing those terms in the uniform mixture by the null gives a truncated mixture within $\TV \le 1/4$ of the true mixture whose $\chi^2$-divergence conditional on the schedule is at most $(F^{4Nb/K} - 1)/K$, forcing $N = \Omega((K/b)\log(K+1)/(\rho\Delta^2))$ (with cross-moments equal to $1$ by independence across tasks given the eligibility flag). Conversely, adaptive sequential likelihood-ratio martingales per task (clearing at $S_i \le -\ln 20$, rejecting at $S_i \ge \ln(40K)$) have individual null completion times $T_i$ satisfying $\E\sum_i T_i = O(K/\Delta^2)$ and $\E\max_i T_i = O(\log(K+1)/\Delta^2)$; list-scheduling up to $b$ active tasks per eligible root needs $\le \sum_i T_i/b + \max_i T_i$ eligible rounds and $1/\rho$ root attempts per eligible round in expectation.
+
+For (2), any mask $B$ of size $\le 2d$ intersects at most two banks in $\ge d$ coordinates. Simulating full vectors on those at most two banks and independent uniforms on all remaining $< d$-coordinate views exactly reproduces the transcript law of every single-interaction alternative (since integrating out any missing coordinate of $\chi_e$ yields mean zero). Summing the stopped-mixture $\chi^2$ bound $((1+\delta^2)^t - 1)/m_g$ over bank mixtures of size $m_g = \binom{2d}{d} = 2^{\Theta(d)}$ forces $\Omega(Gd/\delta^2)$ roots, matched by a $c=1$ multi-stage bank filter requiring $O(\delta^{-2}[\log(m_g+1)+s])$ roots in round $s$.
+\end{proof}
+
+\begin{proposition}[Partial Escrow and Retargeted Archive Incompatibility; R94--R95]\label{prop:r94-95}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Two-cut partial escrow; R94.)} Let $X_0, X_1 \sim \Unif(\{0, \dots, Q-1\})$ ($Q = 2^n$) be independent uniform words and $\theta \in \{0, 1\}$ an independent mode with minority prior $q \in [0, 1/2]$. Between an initial $C$-bit escrow cut and a final $B$-bit seal ($n \le B \le C \le 2n$), at most $A$ independent probes each reveal $\theta$ with probability $\eta$ (and blank otherwise), so $h = 1 - (1-\eta)^A$. Setting $g_D := 1 - 2^D/Q^2$, the exact minimax prior-average word error is
+  \[
+    R^*(C, B, A) = q\big[(1 - h)g_B + h\, g_C\big].
+  \]
+  With full escrow $C = 2n$ and noisy binary probes flipped with probability $1/4$ at $q = 1/5$, one probe leaves Bayes error unchanged at $1/5$, whereas two probes break the $4:1$ prior odds and drop error to $11/80$.
+  \item \emph{(Six demanded atoms on four labels; R95.)} Let $X \in \{0,1\}^3$ be uniform, $W \subset \{1,2,3\}$ an independent uniform $2$-coordinate cue, and $(C=2, B=1)$ a two-stage archive that with probability $\alpha$ retains $C=2$ bits to answer a random coordinate of $W$ (accuracy $P_C$) and otherwise shrinks to $B=1$ bit (using only the $C$-label and $W$) to answer a uniform coordinate of $\{1,2,3\}$ (accuracy $P_B$). Then
+  \[
+    P_B \le \min\!\left(\frac{3}{4},\;\; \frac{2}{3} + \frac{2}{3}(1 - P_C)\right),
+  \]
+  with nondominated endpoints $(1, 2/3)$ and $(7/8, 3/4)$ intersecting at $\alpha = 2/5$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), a $D$-bit deterministic decoder specifies at most $2^D$ edges $(a,b) \in \{0,\dots,Q-1\}^2$ (matching both modes) while every nonedge incurs error at least $q$, giving static risk $q g_D$, achieved by the nested translation code $\{b - a \bmod Q \in \{0, \dots, 2^D/Q - 1\}\}$ preserving the MAP endpoint on nonedges. In the two-cut game, conditional on all probes returning blank, only the $B$-bit seal remains (risk $\ge q g_B$); conditional on revelation, the first $C$-bit cut never observed $\theta$ and therefore induces $2^C$ candidate pairs (risk $\ge q g_C$), attained by trimming the $C$-edge to the revealed $\theta$-endpoint inside the nested $B$-dictionary.
+
+For (2), fix $W$ and XOR-canonicalize the antipodal $B$-codewords to $000$ and $111$ (any non-antipodal pair differs in $\le 2$ coordinates and achieves $P_B \le 2/3$ even with raw access). Let $z \in \{0,1\}^2$ be the bits of $X$ on $W$ and $u \in \{0,1\}$ the raw majority of $X$. Across the $8$ equally likely inputs $X$, the demanded pair $(z, u)$ takes six distinct values: $(00,0)$, $(01,0)$, $(01,1)$, $(10,0)$, $(10,1)$, and $(11,1)$. Because each of the $4$ labels of $C$ supplies one $2$-bit prediction on $W$ and one remapped $B$-endpoint, at most $4$ of the $6$ demanded atoms can be represented simultaneously without error. Letting $E$ count wrong bits on $W$ and $L$ the weighted wrong majority choices across the $8$ inputs gives $E + L \ge 2$, while $P_C = 1 - E/16$ and $P_B = 3/4 - L/24$, yielding $P_B \le 2/3 + \frac{2}{3}(1 - P_C)$. Both endpoints are attained using the even-parity $4$-word code for $C$ and $\{000, 111\}$ for $B$ (modifying or preserving the first $W$-bit according to raw majority).
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$\PG(r,q)$}{PG(r,q)} Incidence Separation and \texorpdfstring{$b$}{b}-Bit Hint Reduction (R96)}
+
+When optimal action sets $O_c(x)$ are non-singleton, pairwise (and even bounded-order) local compatibility tests can pass universally while global common refinement still incurs exponential label growth.
+
+Let $q$ be a prime power, $r \ge 1$, and $1 \le s \le r$. In the finite projective space $\PG(r, q)$ over $\F_q$, the number of points in any projective $j$-subspace is
+\[
+  v_j := 1 + q + q^2 + \dots + q^j = \frac{q^{j+1} - 1}{q - 1} \qquad (j \ge 0).
+\]
+A history $x = (H_1, \dots, H_s)$ is an arbitrary ordered $s$-tuple of linear hyperplanes in $\PG(r, q)$. After sealing, a single universally supported branch $j \in \{1, \dots, s\}$ is requested, and the installed decoder must return a projective point $y \in \PG(r, q)$ lying in $H_j$, without observing the original hyperplane $H_j$.
+
+\begin{theorem}[Projective Common-Refinement Law and $b$-Bit Early Hint; R96]\label{thm:r96}
+In the $\PG(r, q)$ incidence task with $1 \le s \le r$ branches:
+\begin{enumerate}
+  \item \emph{(Failure of all $r$-way local tests.)} Every collection of at most $r$ histories $H^{(1)}, \dots, H^{(r)}$ with $H^{(m)} = (H_1^{(m)}, \dots, H_s^{(m)})$ admits a common feasible output tuple $(y_1, \dots, y_s)$ satisfying $y_j \in \bigcap_{m=1}^r H_j^{(m)}$ for every $j = 1, \dots, s$.
+  \item \emph{(Exact zero-loss label count.)} Allowing arbitrary nonlinear encoders and per-branch decoders, the minimum midpoint archive alphabet $T_s$ achieving zero excess loss across all $(v_r)^s$ histories is exactly
+  \begin{equation}\label{eq:r96-vs}
+    T_s = v_s = 1 + q + \dots + q^s,
+  \end{equation}
+  compared with $q + 1 = v_1$ labels when the branch $j$ is known before the cut, and $(q+1)^s$ labels from naive independent branch concatenation.
+  \item \emph{(Separately charged early branch hint.)} If a noiseless $b$-bit hint of the true branch $j$ arrives before the cut, partitioning the $s$ branches as evenly as possible yields exact archive alphabet $v_{\lceil s/2^b\rceil}$. Conversely, any full-support hint leaves $T_s = v_s$ strictly unchanged, and any hint arriving after the cut cannot alter $v_s$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1 ($r$-wise local feasibility).} Each hyperplane $H_j^{(m)} \subset \PG(r, q)$ is the kernel of one nonzero linear form in $\F_q^{r+1}$. For each coordinate $j \in \{1, \dots, s\}$, the system of at most $r$ homogeneous linear equations defining $H_j^{(1)} \cap \dots \cap H_j^{(r)}$ in $(r+1)$-dimensional space $\F_q^{r+1}$ has solution subspace of dimension at least $(r+1) - r = 1$, hence contains at least one projective point $y_j$.
+
+\emph{Part 2 (Achievability).} Fix one projective $s$-subspace $\Pi \cong \PG(s, q) \subseteq \PG(r, q)$, whose underlying vector subspace $W \subseteq \F_q^{r+1}$ has dimension $s + 1$. Given any history $(H_1, \dots, H_s)$, restricting the $s$ linear forms defining $H_1, \dots, H_s$ to $W$ yields $s$ homogeneous linear equations in $s + 1$ variables, which by rank-nullity always possess a nonzero vector $w \in W \cap \bigcap_{j=1}^s H_j$. Store the projective point $[w] \in \Pi$ using one of the $v_s$ labels of $\Pi$, and return $[w]$ for whichever branch $j$ arrives. (When $j$ is known before the cut, fixing a projective line $\PG(1,q)$ gives $q+1$ labels by the same argument with $s=1$.)
+
+\emph{Part 2 (Matching incidence double-counting converse).} Let $T_s$ be the least number of output tuples $(y_1, \dots, y_s) \in \PG(r,q)^s$ needed to hit every Cartesian product $H_1 \times \dots \times H_s$ of $s$ hyperplanes, where a tuple hits $(H_1, \dots, H_s)$ iff $y_j \in H_j$ for all $j = 1, \dots, s$. Proceed by induction on $s \ge 0$, with $T_0 = 1$.
+
+For $s \ge 1$ and any fixed first hyperplane $H_1 \subset \PG(r, q)$, consider the subset $\mathcal{U}(H_1)$ of chosen tuples $(y_1, \dots, y_s)$ satisfying $y_1 \in H_1$. Projecting every tuple in $\mathcal{U}(H_1)$ onto its trailing $s - 1$ coordinates $(y_2, \dots, y_s)$ must hit every product $H_2 \times \dots \times H_s$ of the remaining $s - 1$ hyperplanes; hence $|\mathcal{U}(H_1)| \ge T_{s-1}$ for every hyperplane $H_1$. Summing over all $v_r$ hyperplanes $H_1$ in $\PG(r, q)$ counts incidences $(H_1, y)$ where $y = (y_1, \dots, y_s)$ is one of the $T_s$ tuples and $y_1 \in H_1$:
+\[
+  \sum_{H_1} |\mathcal{U}(H_1)| \ge v_r T_{s-1}.
+\]
+By projective duality in $\PG(r, q)$, every single point $y_1$ lies on exactly $v_{r-1}$ hyperplanes (the nonzero linear forms annihilating the 1-dimensional span of $y_1$ form an $r$-dimensional subspace of $(\F_q^{r+1})^*$). Therefore each of the $T_s$ tuples contributes exactly $v_{r-1}$ to the sum, giving
+\begin{equation}\label{eq:inc-dc}
+  T_s \ge \left\lceil \frac{v_r\, T_{s-1}}{v_{r-1}} \right\rceil.
+\end{equation}
+Assuming $T_{s-1} \ge v_{s-1}$ by induction and substituting $v_r = q v_{r-1} + 1$ gives
+\[
+  \frac{v_r\, T_{s-1}}{v_{r-1}} \ge \frac{(q v_{r-1} + 1) v_{s-1}}{v_{r-1}} = q v_{s-1} + \frac{v_{s-1}}{v_{r-1}}.
+\]
+Because $1 \le s \le r$, we have $0 < v_{s-1} \le v_{r-1}$, so $0 < v_{s-1}/v_{r-1} \le 1$. Taking the ceiling strictly lifts $q v_{s-1} + v_{s-1}/v_{r-1}$ to $q v_{s-1} + 1 = v_s$, completing the induction.
+
+\emph{Part 3 (Early branch hints).} A deterministic $b$-bit hint of the true branch partitions $\{1, \dots, s\}$ into $2^b$ subsets of sizes at most $k_{\max} = \lceil s/2^b\rceil$. On each hint cell of size $k$, all $k$-tuples of hyperplanes remain jointly supported, so the same converse forces at least $v_k$ labels; preinstalling one shared projective $k_{\max}$-subspace allows all hint cells to reuse the same $v_{k_{\max}}$-label alphabet without passing the hint to the decoder. If a hint retains full support across all $s$ branches, $k = s$ and $v_s$ labels remain necessary.
+\end{proof}
+
+As verified in \texttt{r96\_causal\_common\_refinement/audit.json}, direct subspace intersection checks confirm exact hitting across all $49$ histories in $\PG(2,2)$ ($7$ labels), $3{,}375$ histories in $\PG(3,2)$ ($15$ labels), $1{,}600$ histories in $\PG(3,3)$ ($13$ labels), and $29{,}791$ histories in $\PG(4,2)$ ($15$ labels), while an independent branch-and-bound set-cover solver over the unrestricted $49$-point-pair Fano universe establishes optimum $7$ ($6$ infeasible, $7$ feasible).
+
+\subsection{Calibrated Full-Support Hints and Weighted Bernoulli Covers (R97)}
+
+Theorem~\ref{thm:r96} shows that a full-support hint cannot shrink the worst-case zero-loss archive width $v_s$. Under positive error tolerance and Bayesian branch prevalence, however, a calibrated full-support hint strictly lowers the required archive rate per branch.
+
+Fix $\PG(r, q)$ with $s \le r$ branches. Raw hyperplanes $H_1, \dots, H_s$ are independent and uniform over all $v_r$ hyperplanes, and the true requested branch $\Theta \in \{1, \dots, s\}$ is chosen independently of $(H_1, \dots, H_s)$. Before sealing, a branch-only calibrated channel emits an early hint $h$ with posterior weights $p_j(h) = \Pr(\Theta = j \mid h)$ satisfying $\sum_{j=1}^s p_j(h) = 1$. The encoder sees $(H_1, \dots, H_s, h)$ and stores one index from an installed dictionary of $M$ point tuples in $\PG(r, q)^s$ (fixed across hints, with no per-record shared seed); the decoder observes only the archive index and the true branch $\Theta$. Let $a := v_{r-1}/v_r$ be the incidence probability between a fixed point and a uniform hyperplane, and for any target posterior accuracy $u \in [0, 1]$ define the weighted Bernoulli tail
+\begin{equation}\label{eq:r97-th}
+  T_h(u) := \Pr\!\left[\sum_{j=1}^s p_j(h)\, Z_j \ge u\right], \qquad Z_1, \dots, Z_s \stackrel{\text{iid}}{\sim} \Bern(a).
+\end{equation}
+
+\begin{theorem}[Finite Weighted Bernoulli-Cover Bounds and Sharp Noisy-Hint Rate; R97]\label{thm:r97}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Finite converse and universal dictionary existence.)} For every deterministic dictionary of $M$ tuples and any hint $h$, the probability over uniform $(H_1, \dots, H_s)$ that at least one label achieves conditional posterior accuracy $\ge u$ is at most $\min(1, M\, T_h(u))$. Conversely, drawing $M$ tuples i.i.d.\ uniformly from $\PG(r, q)^s$ achieves conditional accuracy $\ge u$ on any fixed $(H, h)$ with probability $1 - (1 - T_h(u))^M$. Consequently, whenever $T_{\min}(u) := \min_h T_h(u) > 0$ and $M\, T_{\min}(u) \ge \ln(v_r^s \cdot \#\mathrm{hints} / \zeta)$, there exists a single fixed dictionary guaranteeing conditional accuracy $\ge u$ simultaneously for \emph{every} $(H, h)$ with failure probability $< \zeta$ (and universally over all $H, h$ when the RHS is $< 1$ or with a union bound).
+  \item \emph{(Asymptotic leading rate under symmetric calibrated hints.)} Let $q$ be fixed, $s \to \infty$ with $r \ge s$, $\Theta \sim \Unif(\{1, \dots, s\})$, and $h = \Theta$ with probability $\gamma \in (0, 1)$ while $h$ is uniform over the remaining $s - 1$ branches with probability $1 - \gamma$ (conditionally independent of $H$). Put $a_0 = 1/q$. The exact optimal leading archive rate $\limsup \frac{1}{s}\log_2 M$ to guarantee $\liminf \Pr(\text{hit}) \ge u$ (both averaged over i.i.d.\ $H$ and universally over adversarial fixed $H$ under calibrated $\Theta \mid h$) is
+  \begin{equation}\label{eq:r97-rate}
+    R^*(u) = \begin{cases}
+      0 & \text{if } u \le \gamma + (1-\gamma)a_0, \\
+      D_2\!\left(\dfrac{u - \gamma}{1 - \gamma} \,\middle\|\, a_0\right) & \text{if } \gamma + (1-\gamma)a_0 < u < 1, \\
+      \log_2 q & \text{if } u = 1,
+    \end{cases}
+  \end{equation}
+  where $D_2(p \| a_0) = p\log_2\frac{p}{a_0} + (1-p)\log_2\frac{1-p}{1-a_0}$ is binary relative entropy in bits.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.} Fix a single dictionary label $(y_1, \dots, y_s)$ and hint $h$. When $H_1, \dots, H_s$ are i.i.d.\ uniform, the incidence indicators $Z_j = \mathbf{1}\{y_j \in H_j\}$ are i.i.d.\ $\Bern(a)$, so the label attains posterior score $\sum_j p_j(h) Z_j \ge u$ with probability $T_h(u)$; a union bound over the $M$ labels gives $\le \min(1, M\, T_h(u))$ without requiring independence across labels. Dually, fix $H = (H_1, \dots, H_s)$ and draw $M$ label tuples independently and uniformly from $\PG(r, q)^s$. By projective point-hyperplane duality, each coordinate $y_j$ hits $H_j$ independently with probability $v_{r-1}/v_r = a$, and the $M$ tuples are independent, so the probability that none reaches score $\ge u$ is $(1 - T_h(u))^M \le \exp(-M\, T_h(u))$. Taking a union bound over all $v_r^s$ hyperplane tuples and all hint values gives failure probability $\le v_r^s \cdot \#\mathrm{hints} \cdot \exp(-M\, T_{\min}(u)) \le \zeta$.
+
+\emph{Part 2.} In the symmetric hint channel, $p_h(h) = \gamma$ and $p_j(h) = (1-\gamma)/(s-1)$ for all $j \ne h$. Conditioning on $Z_h \in \{0, 1\}$ yields
+\[
+  T_h(u) = a\,\Pr\!\left[\frac{\Bin(s-1, a)}{s-1} \ge \frac{u - \gamma}{1 - \gamma}\right]
+  + (1 - a)\,\Pr\!\left[\frac{\Bin(s-1, a)}{s-1} \ge \frac{u}{1 - \gamma}\right].
+\]
+Since $(u - \gamma)/(1 - \gamma) < u/(1 - \gamma)$, the first tail probability dominates:
+\[
+  a\,\Pr\!\left[\frac{\Bin(s-1, a)}{s-1} \ge t\right] \le T_h(u) \le \Pr\!\left[\frac{\Bin(s-1, a)}{s-1} \ge t\right], \qquad t := \frac{u - \gamma}{1 - \gamma}.
+\]
+For $t \le a_0$, $T_h(u) = \Omega(1)$ as $s \to \infty$ ($a = (q^r-1)/(q^{r+1}-1) \to 1/q = a_0$ since $r \ge s \to \infty$), so subexponential dictionary growth $M = \mathrm{poly}(s)$ already achieves universal exceedance (rate $0$), whereas at $u \le \gamma + (1-\gamma)a$ in the average case, even a deterministic projective line ($q+1$ diagonal labels) achieves $\gamma + (1-\gamma)a$ by intersecting $H_h$ with that line.
+
+For $t \in (a_0, 1)$, let $k = \lceil (s-1)t\rceil$. Comparing the binomial mass $\binom{s-1}{j} a^j (1-a)^{s-1-j}$ to the maximal mass of $\Bin(s-1, j/(s-1))$ gives
+\[
+  \frac{1}{s}\, 2^{-(s-1)D_2(k/(s-1) \| a)} \le \Pr\!\left[\Bin(s-1, a) \ge k\right] \le s\, 2^{-(s-1)D_2(k/(s-1) \| a)},
+\]
+so $-\frac{1}{s}\log_2 T_h(u) \to D_2(t \| a_0)$. By the converse bound $\min(1, M T_h(u'))$ applied for any $u' < u$, if $\limsup \frac{1}{s}\log_2 M < D_2(t \| a_0)$, the probability of achieving accuracy $\ge u'$ tends to $0$, forcing $\limsup$ expected accuracy $< u$. For universal achievability without blowing up $v_r^s$ when $r \gg s$, restrict all hyperplanes $H_1, \dots, H_s$ to a single fixed projective $s$-subspace $\Pi \cong \PG(s, q)$: if $H_j \supseteq \Pi$, conservatively replace $H_j \cap \Pi$ by any deterministic hyperplane inside $\Pi$ (any point hitting the surrogate automatically hits $H_j$). The union bound now runs over $v_s^s \cdot s$ instances, so $\ln(v_s^s \cdot s/\zeta) = O(s^2 \ln q)$ is polynomial in $s$, whereas for any archive rate strictly exceeding $D_2(t \| a_0)$ the product $M T_{\min}(u)$ grows exponentially as $2^{\Omega(s)}$ and easily exceeds $\ln(v_s^s \cdot s/\zeta)$, establishing universal dictionary existence. At $u = 1$, Theorem~\ref{thm:r96} forces $v_s$ labels and rate $\log_2 q$.
+\end{proof}
+
+As verified in \texttt{r97\_noisy\_geometric\_retargeting/audit.json}, exhaustive enumeration over $\PG(2,2)$ ($7$ points, $49$ hyperplane pairs, $2{,}401$ ordered two-word books) at posterior weights $(3/4, 1/4)$ confirms exact single-label score counts $\{0:16,\, 1/4:12,\, 3/4:12,\, 1:9\}$, exact two-label ensemble exceedance matching $1 - (1 - T_h(u))^2$ ($2145/2401$ at $u=1/4$, $33/49$ at $u=3/4$, $801/2401$ at $u=1$), best two-label mean $33/49$, and binomial exponents $0.269332, 0.238442, 0.218496, 0.206132$ for $n \in \{24, 48, 96, 192\}$ converging toward $D_2(3/4 \| 1/2) = 1 - h_2(3/4) \approx 0.188722$.
+
+\subsection{Deterministic Small-Block Streaming Codec and Timing Separation (R98)}
+
+Theorem~\ref{thm:r97} establishes existence via random dictionaries. R98 replaces random sampling by an explicit deterministic offline compiler and a streaming encoder with logarithmic volatile workspace.
+
+\begin{theorem}[Constructive Streaming Codec and Irreversible Timing Separation; R98]\label{thm:r98}
+In the R97 projective setting with fixed $q$, $s$ arriving branch records in $\PG(r, q)$ ($r \ge s$), calibrated early hint $h$ arriving before streaming begins, and any matching fraction $t \in [1/q, 1]$:
+\begin{enumerate}
+  \item \emph{(Polynomial offline greedy compiler.)} Set $d = \max(1, \lceil \log_q \log_2(s+2)\rceil)$ and block size $b \asymp c\log_q(s+2)/(d+1)$ ($db = O(\log s)$). On the fixed embedded subspace $\PG(d, q)$ ($v_d = 1+\dots+q^d$, $a_d = v_{d-1}/v_d$), the catalog of $b$-tuples has size $U = v_d^b = \mathrm{poly}(s)$, and greedy set cover produces an ordinary block book of size $L \le \lceil (1 + \ln U)/T\rceil$ where $T = \Pr[\Bin(b, a_d) \ge \lceil tb\rceil]$, satisfying
+  \begin{equation}\label{eq:r98-book}
+    \log_2 L \le b\, D_2(t \,\|\, 1/q) + O\!\big(\log(b+1) + \log\log(s+2)\big)
+  \end{equation}
+  in deterministic time $O(L U^2 b(d+1))$ field operations.
+  \item \emph{(Streaming encoder/decoder and separated resource ledger.)} Writing a $\lceil\log_2 s\rceil$-bit hint-position header, storing an exact matching local point on $H_h$ for the hinted block, and indexing the greedy book on every other block achieves worst-case posterior accuracy $\ge \gamma + (1-\gamma)t - O(b/s)$ for every $(H, h)$ using total archive bits $\le s D_2(t \| 1/q) + O((s/b)\log\log(s+2) + \log s)$, volatile scratch $O(b(d+1)\log_2 q + \log s) = O(\log s)$ bits, installed catalog $O(L b(d+1)\log q)$ bits ($L = s^{o(1)}$), $s(d+1)$ informative coefficient reads (or $s(r+1)$ if sequential transport cannot skip coefficients), and $O(s L(d+1))$ online field operations.
+  \item \emph{(Irreversible timing separation.)} If instead $h$ is delivered only \emph{after} all raw records are erased behind an accessible state $Z$, then for i.i.d.\ uniform $H$ and limiting accuracy $u > 1/q$, $\liminf \frac{1}{s}H(Z) \ge D_2(u \| 1/q)$, strictly exceeding the early-hint rate $D_2((u-\gamma)/(1-\gamma) \| 1/q)$ for every $\gamma \in (0,1)$ and $u \in (\gamma + (1-\gamma)/q, 1)$. At the baseline $u = \gamma + (1-\gamma)/q$, early hints require only sublinear archive bits and $O(\log s)$ mutable scratch, whereas delayed hints require linear accessible state.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), projecting each normal onto its first $d+1$ coordinates (substituting a deterministic nonzero normal if all $d+1$ coordinates vanish, which is conservative since a zero projection contains all points of $\PG(d,q)$) gives normalized local hyperplanes in $\PG(d, q)$. Each $b$-tuple history is covered by exactly the fraction $T = \Pr[\Bin(b, a_d) \ge \lceil tb\rceil]$ of candidate $b$-tuples in the catalog of size $U = v_d^b$. By averaging over remaining uncovered histories, at every step at least one entry covers a $T$-fraction of remaining histories, so $(1 - T)^L U < 1$ after $L \le \lceil (1 + \ln U)/T\rceil$ steps. Because $a_d - 1/q = O(q^{-d}) = O(1/\log s)$ and $b = O(\log s)$, changing $a_d$ to $1/q$ changes $b D_2(\lceil tb\rceil/b \| a_d)$ by $O(1)$, yielding~\eqref{eq:r98-book}.
+
+For (2), streaming one block of $b$ records at a time retains only $b(d+1)\log_2 q$ coordinate bits plus $O(\log s)$ counters/header buffers before flushing the chosen index to the write-only final archive. In the block containing $h$ (including an incomplete tail if $h$ falls there), linear elimination finds one local point on $H_h$ (guaranteed accuracy $1$ on $\Theta = h$); every full non-hinted block guarantees $\ge \lceil tb\rceil$ hits out of $b$ (losing at most $O(b)$ positions on an unhinted incomplete tail). Note that strict unit accuracy ($u=1$) is not claimed by this block codec because other coordinates in the hinted block are not guaranteed.
+
+For (3), if $h$ arrives only after $Z$ is sealed from $H$ alone, then $(H, Z)$ is independent of $(\Theta, h)$, so conditional on $\Theta = j$, $h$ adds zero information about $H_j$ beyond $Z$. Replacing the readout for branch $j$ by a Bayes-optimal point $U_j(Z)$ yields a static no-hint dictionary indexed by $Z$, to which the uniform-task R97 converse applies directly, forcing $\liminf \frac{1}{s}H(Z) \ge D_2(u \| 1/q)$.
+\end{proof}
+
+As verified in \texttt{r98\_streaming\_geometric\_codec/audit.json}, the deterministic greedy compiler produces a size-$6$ book over the $27$-element catalog for $(d,q,b,k)=(1,2,3,2)$ (hit incidence $7$) and a size-$16$ book over the $16$-element catalog for $(1,3,2,2)$ (hit incidence $1$), and exhaustively passes all $24{,}576$ streamed histories and hint locations ($4^6 \times 6$) with peak block buffer $3$.
+
+% =========================================================================
+\section{Delayed-Hint Rewrite Frontiers and Exhaustive \texorpdfstring{$\PG(1,2)$}{PG(1,2)} Audit}
+\label{sec:rewrite}
+
+\subsection{Delayed Mode Knowledge with a Releasable Prefix Archive (R99)}
+
+Theorem~\ref{thm:r98}(3) proves that if \emph{all} raw data expire before the hint arrives, early-hint savings vanish. What if the hint $J$ arrives \emph{mid-stream}, after fraction $\lambda \in (0, 1)$ of the input records has expired behind a releasable prefix archive of rate $P$, while the remaining fraction $1 - \lambda$ is still to arrive and the final archive is capped at rate $B$?
+
+Formally, fix a prime power $q$ and let $s \to \infty$ with $r \ge s$, i.i.d.\ uniform raw hyperplanes $H_1, \dots, H_s \subset \PG(r, q)$, and independent uniform true branch $\Theta$. The calibrated hint $J$ satisfies $\Pr(J = \Theta \mid \Theta) = \gamma \in (0, 1)$ and $\Pr(J = j \mid \Theta) = (1 - \gamma)/(s - 1)$ for $j \ne \Theta$, conditionally independent of $H$. The stream is cut after $n = \lfloor \lambda s\rfloor$ records:
+\begin{itemize}
+  \item \emph{Prefix stage (before $J$):} Reading $H_1, \dots, H_n$, the encoder retains an accessible prefix state $Z$ of at most $sP + o(s)$ bits; no raw rewind or delayed prefix recovery is allowed.
+  \item \emph{Suffix stage and rewrite (after $J$):} Observing $J$ and the remaining suffix $H_{n+1}, \dots, H_s$, the encoder may perform arbitrary joint transcoding of $(Z, H_{n+1}, \dots, H_s)$---including \emph{rewriting or freeing} provisional prefix bits---to emit a final archive $M$ of at most $sB + o(s)$ bits.
+  \item \emph{Final decoding:} Receiving $M$ and $\Theta$ (but not a free copy of $J$), the decoder outputs a point $Y_\Theta \in \PG(r, q)$ and succeeds iff $Y_\Theta \in H_\Theta$.
+\end{itemize}
+Put $a := 1/q$ and $I(t) := D_2(\Bern(t) \parallel \Bern(a))$ for $t \in [a, 1]$. Let $v$ denote priority accuracy on the hinted branch when $J$ falls in the prefix, and $x, y$ denote ordinary accuracy on the prefix and suffix respectively.
+
+\begin{theorem}[Delayed-Hint Prefix/Rewrite Frontier; R99]\label{thm:r99}
+Under arbitrary joint transcoding without raw rewind, the sharp limiting expected accuracy in the delayed-hint model is
+\begin{equation}\label{eq:r99-frontier}
+  A_{\mathrm{rewrite}}^*(P, B, \lambda, \gamma, q)
+  = \max_{\substack{a \le x \le v \le 1,\;\; a \le y \le 1 \\ \lambda I(v) \le P,\;\; \lambda I(x) + (1-\lambda)I(y) \le B}}
+  \Big[\gamma(\lambda v + 1 - \lambda) + (1 - \gamma)\big(\lambda x + (1 - \lambda)y\big)\Big].
+\end{equation}
+Evaluated explicitly in one dimension: set $v = \min(1,\, I^{-1}(P/\lambda))$; if the unconstrained balanced final solution $x_0 = y_0 = \min(1, I^{-1}(B))$ satisfies $x_0 \le v$, then $(x, y) = (x_0, y_0)$ is optimal; otherwise cap $x = v$ and allocate the remaining final budget to $y = \min(1, I^{-1}((B - \lambda I(v))/(1 - \lambda)))$.
+\end{theorem}
+
+\subsection{Complete Converse Under Arbitrary Joint Transcoding}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r99}: Converse]
+For any uniform hyperplane $H_j \subset \PG(r, q)$, any independent point hits with probability $a_r = v_{r-1}/v_r$. For any random output point $Y_j$ coupled to $H_j$, data processing applied to the binary indicator $\mathbf{1}\{Y_j \in H_j\}$ between the actual joint distribution and the product of its marginals (whose hit probability is $a_r$ regardless of the marginal law of $Y_j$) yields
+\begin{equation}\label{eq:r99-dpi}
+  I(H_j; Y_j) \ge D_2\big(\Pr(Y_j \in H_j) \parallel a_r\big).
+\end{equation}
+Because $J$ is independent of $(H_1, \dots, H_s)$, the same inequality holds conditional on $J = h$.
+
+\emph{Prefix constraint $\lambda I(v) \le P$.} For each prefix index $j \in \{1, \dots, n\}$, let $U_j(Z)$ be a Bayes-optimal point maximizing $\Pr(y \in H_j \mid Z)$. Neither $J$, the suffix $(H_{n+1}, \dots, H_s)$, nor private fresh randomness supplies additional information about $H_j$ beyond $Z$ (since $H_1, \dots, H_s, J$ are mutually independent). Therefore, for any realized hint $J = h$ and any $j \le n$, the final decoder's success probability satisfies $\Pr(Y_j \in H_j \mid J = h) \le \Pr(U_j(Z) \in H_j) =: v_j$. Defining the truncated divergence $\tilde{I}_r(t) = D_2(\max(t, a_r) \parallel a_r)$ (convex and nondecreasing) and $v_s := \max(a_r, \frac{1}{n}\sum_{j=1}^n v_j)$, independence of $H_1, \dots, H_n$, data processing through $Z$, and Jensen's inequality yield
+\[
+  sP + o(s) \ge H(Z) \ge I(H_1, \dots, H_n; Z) \ge \sum_{j=1}^n I(H_j; U_j(Z)) \ge \sum_{j=1}^n \tilde{I}_r(v_j) \ge n \tilde{I}_r(v_s).
+\]
+Dividing by $s$ and taking $s \to \infty$ (with $a_r \to a$) forces $\lambda I(v) \le P$ for the limiting hinted-prefix fidelity $v = \lim v_s$. Moreover, since $J$ is uniform on $\{1, \dots, s\}$ independently of $H$, the ordinary prefix average (over $j \le n, j \ne J$) omits each $j \le n$ equally often and hence is likewise bounded by $v_s$, enforcing $x \le v$ in the limit.
+
+\emph{Final archive constraint $\lambda I(x) + (1-\lambda)I(y) \le B$.} For the converse, grant the decoder free access to $J = h$. Conditional on $J = h$, the final archive $M$ has entropy at most $sB + o(s)$, and the remaining $s - 1$ hyperplanes $\{H_j : j \ne h\}$ remain mutually independent and uniform. Summing~\eqref{eq:r99-dpi} over $j \ne h$ and applying Jensen separately on the prefix ($j \le n, j \ne h$) and suffix ($j > n, j \ne h$), then averaging over uniform $h \in \{1, \dots, s\}$ (which weights the prefix and suffix sums by $n(1 - 1/s)/s \to \lambda$ and $(s - n)(1 - 1/s)/s \to 1 - \lambda$), gives
+\[
+  B + o(1) \ge \lambda(1 - 1/s)\tilde{I}_r(x_s) + (1 - \lambda)(1 - 1/s)\tilde{I}_r(y_s),
+\]
+where $x_s, y_s$ are the expected ordinary accuracies on prefix and suffix (replacing below-baseline averages with $a_r$ is free on an i.i.d.\ source). Finally, when $J > n$ (probability $1 - \lambda$), priority suffix accuracy is trivially at most $1$, bounding the objective by $\gamma(\lambda v + 1 - \lambda) + (1 - \gamma)(\lambda x + (1 - \lambda)y)$. (Note that if independent shared coins are permitted, conditioning on them and applying Jensen yields the same bounds.)
+\end{proof}
+
+\subsection{Equitz--Cover Successive-Refinement Achievability}
+
+Two independently optimal rate-distortion quantizers need not nest cleanly. To achieve~\eqref{eq:r99-frontier}, we exploit the exact incidence symmetry of $\PG(d, q)$ to construct an explicit optimal Markov refinement chain and invoke Equitz--Cover successive refinement~\cite{equitzcover1991}.
+
+\begin{lemma}[Markov Incidence Test Channel on $\PG(d, q)$]\label{lem:ec-channel}
+Fix a projective subspace $\PG(d, q)$ ($d \ge 1$) with $a_d = v_{d-1}/v_d$. For $t \in [a_d, 1]$, define the symmetric incidence test channel $K_t(\cdot \mid H)$ over points $y \in \PG(d, q)$ by
+\begin{equation}\label{eq:kt-channel}
+  K_t(y \mid H) := \begin{cases}
+    \dfrac{t}{v_{d-1}} & \text{if } y \in H,\\[6pt]
+    \dfrac{1 - t}{v_d - v_{d-1}} & \text{if } y \notin H.
+  \end{cases}
+\end{equation}
+Then:
+\begin{enumerate}
+  \item For uniform $H$, $Y \sim K_t(\cdot \mid H)$ has uniform marginal $\Unif(\PG(d, q))$, hits $H$ with probability $t$, and achieves exact mutual information $I(H; Y) = D_2(t \,\|\, a_d)$.
+  \item For any two targets $a_d \le x \le v \le 1$ ($v > a_d$), drawing $Y_{\mathrm{high}} \sim K_v(\cdot \mid H)$ and passing $Y_{\mathrm{high}}$ through the $q$-ary symmetric erasure-mixing channel
+  \[
+    \Pr(Y_{\mathrm{low}} = y \mid Y_{\mathrm{high}} = z) = \beta\,\mathbf{1}\{y = z\} + \frac{1 - \beta}{v_d}, \qquad \beta := \frac{x - a_d}{v - a_d} \in [0, 1],
+  \]
+  produces exact conditional law $Y_{\mathrm{low}} \mid H \sim K_x(\cdot \mid H)$. Thus $H \to Y_{\mathrm{high}} \to Y_{\mathrm{low}}$ is a genuine Markov refinement pair achieving the rate-distortion optimum at both levels simultaneously.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), summing $K_t(y \mid H)$ over all $v_d$ hyperplanes $H$ uses the fact that every point $y$ lies on $v_{d-1}$ hyperplanes and off $v_d - v_{d-1}$ hyperplanes:
+\[
+  \frac{1}{v_d}\sum_H K_t(y \mid H) = \frac{1}{v_d}\left(v_{d-1}\frac{t}{v_{d-1}} + (v_d - v_{d-1})\frac{1-t}{v_d - v_{d-1}}\right) = \frac{1}{v_d}.
+\]
+The conditional hit probability is $v_{d-1}\cdot (t/v_{d-1}) = t$, and computing $I(H; Y) = \sum_{H, y} \frac{1}{v_d} K_t(y \mid H)\log_2(v_d K_t(y \mid H)) = t\log_2(t/a_d) + (1-t)\log_2((1-t)/(1-a_d)) = D_2(t \| a_d)$.
+
+For (2), rowwise composition of $K_v$ with $\beta I + (1-\beta)\frac{1}{v_d}\mathbf{1}\mathbf{1}^T$ gives, for $y \in H$,
+\[
+  \beta K_v(y \mid H) + \frac{1-\beta}{v_d}
+  = \frac{\beta v + (1-\beta) a_d}{v_{d-1}}
+  = \frac{\frac{x - a_d}{v - a_d}v + \frac{v - x}{v - a_d}a_d}{v_{d-1}} = \frac{x}{v_{d-1}} = K_x(y \mid H),
+\]
+and similarly $(1-x)/(v_d - v_{d-1})$ for $y \notin H$.
+\end{proof}
+
+\begin{proof}[Completion of Proof of Theorem~\ref{thm:r99}: Achievability]
+Fix local dimension $d \ge 1$ and project all raw hyperplanes in $\PG(r, q)$ onto a fixed $\PG(d, q)$ (replacing any zero projection by a privately generated independent uniform local hyperplane in $\PG(d, q)$, which is conservative). By Lemma~\ref{lem:ec-channel}, the incidence distortion problem is successively refinable in the sense of Equitz--Cover~\cite{equitzcover1991}. Consequently, for any strict rate slack $\eta > 0$ and sufficiently large block length $b$, there exists a fixed two-stage nested block code over $\PG(d, q)^b$ with coarse index rate $\le D_2(x \| a_d) + \eta$ bits/record and refinement index rate $\le D_2(v \| a_d) - D_2(x \| a_d) + \eta$ bits/record, whose joint fine+coarse reproduction hits at rate $\ge v - \eta$ and coarse reproduction alone hits at rate $\ge x - \eta$.
+
+Streaming the prefix ($n = \lfloor \lambda s\rfloor$ records) in blocks of length $b$ writes the coarse and refinement indices into the provisional prefix escrow, consuming total prefix rate $\lambda D_2(v \| a_d) + O(\eta) \le P$. When the delayed hint $J$ arrives at record $n$:
+\begin{itemize}
+  \item \emph{Case 1 ($J \le n$, hint in prefix):} Use the coarse and refinement indices of $J$'s block to decode the single high-fidelity point $y_J^*$ ($O(d\log q)$ bits) along with the explicit index $J$ ($\lceil\log_2 s\rceil$ bits), \emph{erase} all refinement indices across the prefix, and retain only the coarse prefix indices (rate $\lambda D_2(x \| a_d) + O(\eta)$).
+  \item \emph{Case 2 ($J > n$, hint in suffix):} Erase all prefix refinement indices immediately (retaining coarse prefix indices), and as the suffix streams in, compute and store an exact matching local point $y_J^* \in H_J$ when record $J$ arrives (rate $1$ on $J$), while coding all other suffix positions at target fidelity $y$ using rate $(1 - \lambda)D_2(y \| a_d) + O(\eta)$.
+\end{itemize}
+In-place deletion compacts the coarse prefix before appending the suffix, keeping peak persistent payload at most $\max(sP, sB) + o(s)$. Because $J$ is uniform and independent of $H$, the decoded point $y_J^*$ hits with the average block fidelity $\ge v - \eta$ when $J \le n$ and $1$ when $J > n$, while all non-hinted coordinates attain $\ge x - \eta$ on the prefix and $\ge y - \eta$ on the suffix. Taking a slow diagonal sequence $d \to \infty$ (so $a_d \to a = 1/q$), $b \to \infty$, and $\eta \to 0$ achieves~\eqref{eq:r99-frontier}. Notice that the one-dimensional optimum follows immediately by convexity and nonnegativity of $I'(t)$: increasing $v$ strictly helps $\gamma\lambda v$ and loosens $x \le v$, while for fixed $v$, $\lambda x + (1-\lambda)y$ under $\lambda I(x) + (1-\lambda)I(y) \le B$ equalizes slopes $I'(x) = I'(y)$ (i.e.\ $x = y$) until hitting the cap $x \le v$.
+\end{proof}
+
+\subsection{Strict Contrast with Append-Only and Exact \texorpdfstring{$7/8$}{7/8} vs.\ \texorpdfstring{$11/16$}{11/16} Derivation}
+
+Suppose instead that the storage interface is \emph{append-only}: every bit preserved across the prefix cut at $\lambda s$ must remain permanently inside the final $sB$-bit archive, with no erasure or rewriting of provisional prefix state. Then ordinary prefix fidelity may take $x = v$ (since the high-rate prefix representation remains stored), but the final budget must pay the entire prefix rate $\lambda I(v)$ permanently:
+\begin{equation}\label{eq:append-only}
+  A_{\mathrm{append}}^*(P, B, \lambda, \gamma, q)
+  = \max_{\substack{a \le v \le 1,\;\; a \le y \le 1 \\ \lambda I(v) \le P,\;\; \lambda I(v) + (1-\lambda)I(y) \le B}}
+  \Big[\gamma(\lambda v + 1 - \lambda) + (1 - \gamma)\big(\lambda v + (1 - \lambda)y\big)\Big].
+\end{equation}
+Necessity follows because the retained prefix state consumes $\lambda I(v)$ of $B$, leaving at most $B - \lambda I(v)$ for the suffix conditional on the prefix state and $J$; sufficiency retains the high-fidelity prefix directly and appends a suffix code.
+
+\begin{corollary}[Sharp Leading Separation at $q=2, \lambda=1/2, \gamma=3/4, P=1/2, B=0$]\label{cor:7-8-vs-11-16}
+Set $q = 2$ ($a = 1/2$), $\lambda = 1/2$, $\gamma = 3/4$, $P = 1/2$, and final leading rate $B = 0$ (permitting $o(s)$ header/point bits). Then:
+\begin{enumerate}
+  \item \emph{With prefix rewrite (Theorem~\ref{thm:r99}):} $I(v) = 1 - h_2(v)$ allows $v = 1$ since $\lambda I(1) = \frac{1}{2}\cdot 1 = P$, while $B = 0$ forces $I(x) = I(y) = 0 \implies x = y = 1/2$. Hence
+  \[
+    A_{\mathrm{rewrite}}^* = \frac{3}{4}\left(\frac{1}{2}\cdot 1 + \frac{1}{2}\right) + \frac{1}{4}\left(\frac{1}{2}\cdot\frac{1}{2} + \frac{1}{2}\cdot\frac{1}{2}\right)
+    = \frac{3}{4} + \frac{1}{8} = \frac{7}{8} = 0.875.
+  \]
+  \item \emph{Append-only interface~\eqref{eq:append-only}:} $B = 0$ forces $\lambda I(v) + (1-\lambda)I(y) = 0 \implies v = y = 1/2$. Hence
+  \[
+    A_{\mathrm{append}}^* = \frac{3}{4}\left(\frac{1}{2}\cdot\frac{1}{2} + \frac{1}{2}\right) + \frac{1}{4}\left(\frac{1}{2}\cdot\frac{1}{2} + \frac{1}{2}\cdot\frac{1}{2}\right)
+    = \frac{3}{4}\cdot\frac{3}{4} + \frac{1}{8} = \frac{9}{16} + \frac{2}{16} = \frac{11}{16} = 0.6875.
+  \]
+\end{enumerate}
+\end{corollary}
+
+In \texttt{r99\_delayed\_hint\_frontier/audit.json}, exact rational arithmetic verifies all $296$ entries of the Markov composition identity $K_x = K_v \circ (\beta I + (1-\beta)\Unif)$ across $(q,d) \in \{(2,1),(2,2),(3,1)\}$ and $(v,x)$ pairs, confirms the finite $\PG(1,2)$ two-coordinate rewrite accuracy $\gamma + (1-\gamma)/3 = 5/6$, and validates $(7/8, 11/16)$.
+
+\subsection{Exhaustive \texorpdfstring{$3^4 = 81$}{3\textasciicircum{}4 = 81} \texorpdfstring{$\PG(1,2)$}{PG(1,2)} Factorial Audit and Empirical Firewall (R100)}
+
+To test all five timing regimes on an exact finite model with separated hardware/logical registers, R100 executes an exhaustive deterministic audit (\texttt{r100\_timing\_milestone/audit.py}) over all $3^4 = 81$ four-record tuples on the projective line $\PG(1,2)$ ($3$ points: $(0,1), (1,0), (1,1)$). Each truth point maps to its orthogonal binary normal via an evaluation-side map; the recorder observes only the four two-bit normals ($8$ raw coefficient bits per run) and recovers candidate points via an installed $6$-bit point table and explicit $\F_2$ dot products. The late cut sits after record $2$ ($\lambda = 1/2$), the symmetric calibrated hint $h \in \{0,1,2,3\}$ has conditional weight $\gamma = 3/4$ on $\Theta = h$ and $1/12$ on each $j \ne h$, and the shuffled control crosses all $4$ hint positions independently within each raw root and query ($81 \times 4 \times 4 = 1{,}296$ root--hint--task crosses).
+
+Five fixed protocols are evaluated with no training or post-hoc threshold selection:
+\begin{enumerate}
+  \item \textbf{Early direct capture (\texttt{early}):} receives $h$ at $t=0$, captures only record $h$ via dot-product search, and writes the $4$-bit packet $(h, \mathrm{pt}_h)$ directly (final $4$ bits; calibrated accuracy $5/6$, shuffled $1/2$).
+  \item \textbf{Late hint, no escrow (\texttt{late\_no\_escrow}):} retains $0$ cut bits; if $h < 2$ was already discarded, emits fallback $(h, 0)$; if $h \ge 2$, searches record $h$ and writes $(h, \mathrm{pt}_h)$ (final $4$ bits; calibrated $7/12$, shuffled $5/12$).
+  \item \textbf{Late hint, fine prefix + rewrite (\texttt{late\_rewrite}):} stores both prefix points ($4$ provisional cut bits), receives $h$ at record $2$, extracts $\mathrm{pt}_h$ via a $2$-bit volatile handoff if $h < 2$, \emph{clears the escrow}, and commits the $4$-bit final packet $(h, \mathrm{pt}_h)$---matching early direct capture at $5/6$ calibrated ($1/2$ shuffled) while maintaining $4$-bit peak persistent payload!
+  \item \textbf{Append-only at equal final cap (\texttt{append\_cap}):} retains both prefix points permanently in the $4$-bit final archive with no space for $(h, \mathrm{pt}_h)$ in the $4$-bit framing, scoring $2/3$ calibrated and $2/3$ shuffled.
+  \item \textbf{Append-only reference at larger cap (\texttt{append\_large}):} retains both $4$-bit prefix points plus the $4$-bit $(h, \mathrm{pt}_h)$ packet ($8$ final bits, $8$ peak persistent bits), achieving $11/12$ calibrated and $3/4$ shuffled.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X rrrrrrrr@{}}
+\toprule
+\textbf{Frozen protocol (R100)} & \textbf{Calib.} & \textbf{Shuf.} & \textbf{Cut} & \textbf{Final} & \textbf{Peak} & \textbf{Scratch} & \textbf{Avg dots} & \textbf{Avg writes} \\
+\midrule
+\texttt{early} (early direct) & $5/6$ & $1/2$ & $0$ & $4$ & $4$ & $12$ & $2$ & $4$ \\
+\texttt{late\_no\_escrow} & $7/12$ & $5/12$ & $0$ & $4$ & $4$ & $12$ & $1$ & $4$ \\
+\texttt{late\_rewrite} & $5/6$ & $1/2$ & $4$ & $4$ & $4$ & $12$ & $5$ & $8$ \\
+\texttt{append\_cap} (equal cap) & $2/3$ & $2/3$ & $4$ & $4$ & $4$ & $12$ & $4$ & $4$ \\
+\texttt{append\_large} (8-bit ref.) & $11/12$ & $3/4$ & $4$ & $8$ & $8$ & $12$ & $5$ & $8$ \\
+\bottomrule
+\end{tabularx}
+\caption{Exhaustive $3^4=81$ root factorial audit on $\PG(1,2)$ (\texttt{r100\_timing\_milestone/audit.py}, \texttt{audit.json}): all five protocols consume $8$ raw coefficient bits per run and use a $6$-bit installed candidate-point table plus a $12$-bit conservative logical volatile scratch bound (record normal $2$, point index $2$, chosen point $2$, dot accumulator $1$, coordinate counter $1$, hint $2$, two control flags $2$). Note \texttt{early} has average cut payload $2$ bits (peak $4$ bits across runs where $h < 2$ already wrote the final archive before $i=2$).}\label{tab:pg-audit}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92]
+% Panel (a): Rewrite vs Append-Only Dataflow (R99/R100)
+\begin{scope}[xshift=0cm,yshift=4.3cm]
+  \node[draw=lvnavy,fill=lvbg,rounded corners=2pt,font=\scriptsize,minimum width=1.9cm,minimum height=0.7cm,align=center] (pref) at (1.0,1.4) {Prefix $H_{1..n}$\\($\lambda s$ records)};
+  \node[draw=lvteal,fill=lvteal!12,rounded corners=2pt,font=\scriptsize,minimum width=2.1cm,minimum height=0.7cm,align=center] (escrow) at (3.6,1.4) {Nested Escrow $Z$\\($\le sP$ bits)};
+  \node[draw=lvamber,fill=lvsoftamber,rounded corners=2pt,font=\scriptsize,minimum width=1.9cm,minimum height=0.7cm,align=center] (hint) at (6.2,2.2) {Delayed Hint $J$\\($\gamma$ accurate)};
+  \node[draw=lvnavy,fill=lvbg,rounded corners=2pt,font=\scriptsize,minimum width=1.9cm,minimum height=0.7cm,align=center] (suf) at (6.2,0.5) {Suffix $H_{n+1..s}$\\($(1-\lambda)s$ rec.)};
+  \node[draw=lvteal,very thick,fill=lvteal!15,rounded corners=2pt,font=\scriptsize,minimum width=2.8cm,minimum height=0.8cm,align=center] (fin) at (9.5,1.4) {\textbf{Rewrite} ($B$ bits):\\keep $y_J^*$, free fine layer};
+
+  \draw[-{Stealth[length=1.8mm]},thick,lvnavy] (pref) -- (escrow);
+  \draw[-{Stealth[length=1.8mm]},thick,lvamber] (hint) -- (escrow.north east);
+  \draw[-{Stealth[length=1.8mm]},thick,lvteal] (escrow) -- (fin);
+  \draw[-{Stealth[length=1.8mm]},thick,lvnavy] (suf) -- (fin.south west);
+  \node[font=\footnotesize\bfseries,lvnavy] at (5.3,-0.25) {(a) Delayed-hint Equitz--Cover prefix rewrite architecture (R99)};
+\end{scope}
+
+% Panel (b): Exhaustive PG(1,2) Calibrated vs Shuffled Accuracy (R100)
+\begin{scope}[xshift=0.6cm,yshift=0cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (10.2,0);
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (0,3.0) node[above,font=\footnotesize] {Accuracy};
+  \foreach \v/\y in {0.50/1.25, 0.75/1.875, 1.00/2.50} {
+    \draw[lvrule,thin] (0,\y) -- (10.0,\y);
+    \node[left,font=\scriptsize,lvslate] at (0,\y) {\v};
+  }
+  % Pairs of bars (Calibrated, Shuffled) for each of the 5 protocols
+  % 1: early: 5/6=2.083, 1/2=1.25
+  \fill[lvnavy] (0.55,0) rectangle (1.15,2.083);
+  \fill[lvnavy!35] (1.20,0) rectangle (1.80,1.250);
+  \node[above,font=\scriptsize\bfseries,lvnavy] at (0.85,2.09) {$5/6$};
+  \node[above,font=\scriptsize,lvslate] at (1.50,1.26) {$1/2$};
+  \node[below,font=\scriptsize,align=center] at (1.175,-0.04) {Early direct\\(4b)};
+
+  % 2: late_no_escrow: 7/12=1.458, 5/12=1.042
+  \fill[lvslate!85] (2.45,0) rectangle (3.05,1.458);
+  \fill[lvslate!35] (3.10,0) rectangle (3.70,1.042);
+  \node[above,font=\scriptsize\bfseries,lvslate!90!black] at (2.75,1.47) {$7/12$};
+  \node[above,font=\scriptsize,lvslate] at (3.40,1.05) {$5/12$};
+  \node[below,font=\scriptsize,align=center] at (3.075,-0.04) {Late, no\\escrow (4b)};
+
+  % 3: late_rewrite: 5/6=2.083, 1/2=1.25
+  \fill[lvteal] (4.35,0) rectangle (4.95,2.083);
+  \fill[lvteal!35] (5.00,0) rectangle (5.60,1.250);
+  \node[above,font=\scriptsize\bfseries,lvteal] at (4.65,2.09) {$5/6$};
+  \node[above,font=\scriptsize,lvslate] at (5.30,1.26) {$1/2$};
+  \node[below,font=\scriptsize,align=center] at (4.975,-0.04) {Late,\\rewrite (4b)};
+
+  % 4: append_cap: 2/3=1.667, 2/3=1.667
+  \fill[lvamber] (6.25,0) rectangle (6.85,1.667);
+  \fill[lvamber!35] (6.90,0) rectangle (7.50,1.667);
+  \node[above,font=\scriptsize\bfseries,lvamber] at (6.55,1.68) {$2/3$};
+  \node[above,font=\scriptsize,lvslate] at (7.20,1.68) {$2/3$};
+  \node[below,font=\scriptsize,align=center] at (6.875,-0.04) {Append\\cap (4b)};
+
+  % 5: append_large: 11/12=2.292, 3/4=1.875
+  \fill[lvnavy!65] (8.15,0) rectangle (8.75,2.292);
+  \fill[lvnavy!25] (8.80,0) rectangle (9.40,1.875);
+  \node[above,font=\scriptsize\bfseries,lvnavy!70!black] at (8.45,2.30) {$11/12$};
+  \node[above,font=\scriptsize,lvslate] at (9.10,1.89) {$3/4$};
+  \node[below,font=\scriptsize,align=center] at (8.775,-0.04) {Append\\ref. (8b)};
+
+  % Legend (well above 1.00 line and spaced cleanly)
+  \fill[lvnavy] (5.5,2.76) rectangle (5.8,2.94);
+  \node[right,font=\scriptsize] at (5.85,2.85) {Calibrated};
+  \fill[lvnavy!30] (8.0,2.76) rectangle (8.3,2.94);
+  \node[right,font=\scriptsize] at (8.35,2.85) {Shuffled};
+
+  \node[font=\footnotesize\bfseries,lvnavy] at (5.0,-0.98) {(b) Exhaustive $\PG(1,2)$ factorial audit ($3^4 = 81$ roots, $1{,}296$ crosses)};
+\end{scope}
+\end{tikzpicture}
+\caption{Projective delayed-hint rewrite frontier (Section~\ref{sec:rewrite}): (a)~Equitz--Cover prefix escrow releases fine refinement bits after hint arrival, matching early direct capture ($5/6$) at $4$ final bits in $\PG(1,2)$ and attaining $7/8$ vs.\ $11/16$ asymptotically; (b)~calibrated accuracy (dark) vs.\ independent-hint shuffled control (light) across all five R100 protocols.}\label{fig:r100}
+\end{figure}
+
+% =========================================================================
+\section{Verification Inventory, Literature Attribution, and Scope Firewall}
+\label{sec:verify}
+
+All results in this paper rest strictly on analytic proofs paired with deterministic, zero-dependency Python~3.12 verification suites under \texttt{research/lv5-open-dec17/} (Table~\ref{tab:audits}).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Module} & \textbf{Replay Script} & \textbf{Verified Exact Checks} \\
+\midrule
+Coherent aperture & \texttt{fourier-exposure/audit.py} & $4$ variance fixtures, $+10^5$ carrier invariance, endpoint saturation, $5$ $L\delta$ midpoint-quadrature integrals approaching $\Phi(-1.5)$ \\
+Single/dense/dyadic menu & \texttt{unknown-harmonic-menu/}\allowbreak\texttt{audit.py} & $5$ sector benchmarks ($4/\pi^2$), $18$ exact preimage cosets, all $65{,}534$ nonconstant binary partitions on $16$-point grid \\
+Separated multi-block menu & \texttt{harmonic-block-archive/}\allowbreak\texttt{audit.py} & Exact rational interval arrangements for $(1,8,64)$, $(1,17,127)$, $(1,31,997)$; longest divisible chains $9, 11, 11$ \\
+R92--R95 context audits & \texttt{r92..r95/audit.py} & $2{,}500$ R92 schedules; $1{,}956$ R93 marginal checks; $30$ R94 two-cut cases ($11/80$, $11/90$); $35{,}640$ R95 policies \\
+R96 common refinement & \texttt{r96\_causal\_common\_}\allowbreak\texttt{refinement/audit.py} & $\PG(2,2), \PG(3,2), \PG(3,3), \PG(4,2)$ diagonal hits; exact Fano $7$-cover optimum; R94 ($16$) and R95 ($6$) signatures \\
+R97 noisy retargeting & \texttt{r97\_noisy\_geometric\_}\allowbreak\texttt{retargeting/audit.py} & $2{,}401$ 2-word books on $\PG(2,2)$ matching $1-(1-T_h(u))^2$; best mean $33/49$; binomial exponents \\
+R98 streaming codec & \texttt{r98\_streaming\_geometric\_}\allowbreak\texttt{codec/audit.py} & Greedy compilers ($6$ words on $\PG(1,2)$, $16$ on $\PG(1,3)$); $24{,}576$ exhaustive streams \\
+R99 delayed hint & \texttt{r99\_delayed\_hint\_}\allowbreak\texttt{frontier/audit.py} & $296$ exact rational Markov channel entries; finite $5/6$ mean; limiting $7/8$ vs.\ $11/16$ \\
+R100 timing milestone & \texttt{r100\_timing\_}\allowbreak\texttt{milestone/audit.py} & Exhaustive $3^4 = 81$ roots ($1{,}296$ crosses) across all $5$ protocols + shuffled controls + 12-bit scratch ledger \\
+\bottomrule
+\end{tabularx}
+\caption{Complete Python~3.12 verification inventory for Paper~03 (reproduced via \texttt{python audit.py | cmp - audit.json}).}\label{tab:audits}
+\end{table}
+
+\begin{calloutbox}{Primary Literature Attribution and Fail-Closed Non-Claims}
+\textbf{Classical attribution.} Zero-error side-information graph coding traces to Witsenhausen~\cite{witsenhausen1976} and Karp~\cite{karp1972}; successive refinement of information to Equitz and Cover~\cite{equitzcover1991} (with side-information extensions by Heegard--Berger~\cite{heegardberger1985} and Slepian--Wolf~\cite{slepianwolf1973}); and minimax testing/asymptotic rate-distortion foundations to Neyman--Pearson~\cite{neymanpearson1933}, Wald~\cite{wald1945}, and Shannon~\cite{shannon1959}. The separated multi-block harmonic converse uses elementary finite Parseval, interval lengths, and Fano/maximal coupling rather than imported lacunary series theorems.
+
+\textbf{Non-claims and empirical firewall.} (1)~All theorems hold strictly for the declared finite and asymptotic mathematical models. (2)~Squared-amplitude exposure $E$ and logical volatile register bounds ($12$ bits in R100) are formal mathematical resource contracts---not physical joules, Python RSS, or hardware energy measurements. (3)~No physical RF/I/Q waveform dataset is qualified or tested, and no native Qwen/LLM empirical evaluation is claimed. Any prospective empirical transfer requires predeclared independent roots, frozen schedules, full hint$\times$truth confusion matrices, and shuffled-hint controls.
+\end{calloutbox}
+
+\begin{thebibliography}{99}\small
+\bibitem{witsenhausen1976} H.~S.~Witsenhausen, \emph{The zero-error side information problem and chromatic numbers}, IEEE Trans.\ Inf.\ Theory 22(5):592--593, 1976.
+\bibitem{karp1972} R.~M.~Karp, \emph{Reducibility among combinatorial problems}, in \emph{Complexity of Computer Computations}, Plenum Press, pp.~85--103, 1972.
+\bibitem{equitzcover1991} W.~H.~R.~Equitz and T.~M.~Cover, \emph{Successive refinement of information}, IEEE Trans.\ Inf.\ Theory 37(2):269--275, 1991.
+\bibitem{shannon1959} C.~E.~Shannon, \emph{Coding theorems for a discrete source with a fidelity criterion}, IRE Nat.\ Conv.\ Rec.\ 7(4):142--163, 1959.
+\bibitem{slepianwolf1973} D.~Slepian and J.~K.~Wolf, \emph{Noiseless coding of correlated information sources}, IEEE Trans.\ Inf.\ Theory 19(4):471--480, 1973.
+\bibitem{heegardberger1985} C.~Heegard and T.~Berger, \emph{Rate distortion when side information may be absent}, IEEE Trans.\ Inf.\ Theory 31(6):727--734, 1985.
+\bibitem{neymanpearson1933} J.~Neyman and E.~S.~Pearson, \emph{On the problem of the most efficient tests of statistical hypotheses}, Phil.\ Trans.\ R.\ Soc.\ Lond.\ A 231:289--337, 1933.
+\bibitem{wald1945} A.~Wald, \emph{Sequential tests of statistical hypotheses}, Ann.\ Math.\ Statist.\ 16(2):117--186, 1945.
+\end{thebibliography}
+
+\end{document}

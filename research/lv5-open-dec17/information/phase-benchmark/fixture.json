@@ -1,0 +1,10 @@
+{
+  "payload_bits": 6,
+  "noise_bits": 2,
+  "tasks": [[3,16],[12,32]],
+  "signal_rows": [1,2,4,8,0],
+  "noise_menus": {"paired":[1,1,2,2,1], "crossed":[1,2,1,2,1]},
+  "late_task_archives": {"paired":[16,32], "crossed":[2,16,32]},
+  "early_task_archives": {"paired":[[16],[32]],"crossed":[[2,16],[2,32]]},
+  "amp_archive": [3,16,12,32]
+}

@@ -1,0 +1,1 @@
+T6, r=1/2, one audit. Full exposure minimizes at (2,4) with cost 129/64; balanced full costs 153/64. Initial partial-service candidate 33/32 at (1,5) did not survive the exhaustive replay; corrected minimum at four planned units is 49/64, tied at (2,4) and (3,3). At one unit the proved unique optimum uses (5,1) and costs 1/64. In restarted accounting (1,5) at U4 costs 21/8.

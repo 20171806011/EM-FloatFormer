@@ -1,0 +1,1291 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=22mm,top=22mm,bottom=22mm,headheight=14pt,headsep=10pt,footskip=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{caption,enumitem,float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,shapes.geometric}
+% zero-dependency shaded boxes (tcolorbox [most] omitted per local MiKTeX 24.1 contract)
+\usepackage[colorlinks=true,linkcolor=lvnavy,urlcolor=lvteal,citecolor=lvnavy]{hyperref}
+
+% --- Palette ---
+\definecolor{lvnavy}{HTML}{1B365D}
+\definecolor{lvteal}{HTML}{0F5C73}
+\definecolor{lvamber}{HTML}{B45309}
+\definecolor{lvslate}{HTML}{475569}
+\definecolor{lvbg}{HTML}{F4F7FA}
+\definecolor{lvrule}{HTML}{CBD5E1}
+\definecolor{lvsoftamber}{HTML}{FEF7EC}
+
+% --- Page style (no fancyhdr needed) ---
+\makeatletter
+\def\ps@lvfive{%
+  \def\@oddhead{\small\color{lvslate}\textsf{EM-FloatFormer LV5 \textperiodcentered\ Paper 01 of 05 \textperiodcentered\ Base \texttt{882c3a5f}}\hfill\textsf{Calibration Timing \& Online Credit Accounting}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\def\ps@lvtitle{%
+  \def\@oddhead{}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{lvfive}
+
+% --- Theorem environments ---
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Zero-dependency shaded boxes ---
+\newsavebox{\lvbox}
+\newenvironment{abstractbox}{%
+  \par\vspace{4pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{4pt}\footnotesize
+}{%
+  \vspace{4pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvnavy}{\vrule width 2.8pt}\colorbox{lvbg}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{6pt}%
+}
+\newenvironment{calloutbox}[1]{%
+  \par\vspace{8pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{5pt}{\sffamily\bfseries\small\color{lvamber}#1}\par\vspace{3pt}\small
+}{%
+  \vspace{5pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvamber}{\vrule width 2.8pt}\colorbox{lvsoftamber}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{10pt}%
+}
+
+\captionsetup{font=small,labelfont={bf,color=lvnavy},skip=6pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{3pt}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\Pr}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\repoURL}{https://github.com/20171806011/EM-FloatFormer/blob/882c3a5f}
+\newcommand{\ciURL}{https://github.com/20171806011/EM-FloatFormer/actions/workflows/lv5-dec18-lean-and-audit.yml}
+\newcommand{\ciFileURL}{https://github.com/20171806011/EM-FloatFormer/blob/research/dec18-lv5-r201-noisy-amortization-persistent/.github/workflows/lv5-dec18-lean-and-audit.yml}
+
+\hypersetup{
+  pdftitle={Calibration Timing, Private Timing Randomization, and Online Credit Accounting Under Irreversible Memory Bottlenecks},
+  pdfauthor={EM-FloatFormer Project},
+  pdfsubject={EM-FloatFormer LV5 Research Suite, Paper 01 of 05},
+  pdfkeywords={calibration timing, adaptive replay, random-access coding, private timing randomization, online credit accounting, irreversible memory}
+}
+
+\begin{document}
+\thispagestyle{lvtitle}
+
+% --- Title block ---
+\noindent{\sffamily\footnotesize\bfseries\color{lvteal}EM-FLOATFORMER LV5 RESEARCH SUITE \enspace|\enspace PAPER 01 OF 05 \enspace|\enspace DECEMBER 2026}\hfill
+{\sffamily\footnotesize\color{lvslate}Base \texttt{882c3a5f}}
+\par\vspace{3pt}\noindent\textcolor{lvnavy}{\rule{\linewidth}{1.6pt}}\par\vspace{8pt}
+
+{\LARGE\bfseries\color{lvnavy}\raggedright Calibration Timing, Private Timing Randomization, and Online Credit Accounting Under Irreversible Memory Bottlenecks\par}
+\vspace{4pt}
+{\large\color{lvslate}\raggedright Foundational finite-resource laws for early versus late calibration, adaptive side-reads, and persistent credit ledgers\par}
+\vspace{6pt}
+{\small\textbf{EM-FloatFormer Project} \enspace\textperiodcentered\enspace Pre-submission mathematical monograph \enspace\textperiodcentered\enspace December 2026\\[2pt]
+\color{lvslate}Sources: \href{\repoURL/research/lv5-open-dec17/README.md}{\texttt{research/lv5-open-dec17/}} (\texttt{information/}, \texttt{intervention/}, \texttt{adaptation/}, \texttt{MenuBinaryCore.lean})\\[2pt]
+\color{lvslate}Cloud Lean~4 CI: \href{\ciURL}{\texttt{lv5-dec18-lean-and-audit.yml}} (\href{\ciFileURL}{workflow definition})}\par
+\vspace{4pt}
+
+\begin{abstractbox}
+\noindent{\sffamily\bfseries\footnotesize\color{lvnavy}ABSTRACT}\par\vspace{2pt}
+\footnotesize
+When a finite agent must irreversibly compress an incoming data record before learning which coordinate or task will be queried, the minimum archive width depends not only on \emph{how much} diagnostic evidence is available, but on \emph{when} calibration arrives relative to the memory bottleneck and \emph{where} unused experiment credits are remembered. We establish three coupled exact resource laws in finite synthetic models under strict worst-case accounting across four non-collapsible axes: sealed archive bits $B$, post-seal local reads $r$, persistent boundary state $U$, and installed payload-independent codebooks.
+
+First (\textbf{calibration timing and adaptive side-reads}, Section~\ref{sec:information}), in a one-failed-track binary archive with $n$ frames, $k$ tracks, and up to $r$ adaptive surviving-track reads, an Adaptive Replay Lemma pads read paths to $t = \min(r, |D|-1)$ so replay hits an observable event of exact probability $1/(t+1)$, yielding exact leading rates. Under a symmetric early pilot of error $p$, a three-phase adaptive disclosure converse proves a sharp width transition at $p = 2\epsilon$: inside $p = 2\epsilon + c/\sqrt{K}$ with $K = (k-1)/(r+1) \to \infty$, optimal sealed bits per frame converge to $1 + (\max\{c,0\})^2/(8\epsilon^2\ln 2)$. Furthermore, two early channels can share \emph{identical} mutual information $I(\theta;Z)$ and worst-world MAP accuracy ($1/2$) while separating required memory by $\Theta_\epsilon(k^a)$. We exhibit a constructive $n=k=7$, $r=2$, $p=1/2$ witness compressing $49$ bits into $21$ sealed bits (charging a $3$-bit dither seed) and develop the co-failure hypergraph, affine/inversive $3$-design, metadata, action-width, and two-pass/matrix-chain extensions.
+
+Second (\textbf{active calibration and private timing randomization}, Section~\ref{sec:intervention}), under stochastic failure drift and one noisy $\mathrm{BSC}(p)$ local terminal read on a repair graph $G$, we prove a deterministic menu-packing law $B = n - \nu$ (without linearity) and exact randomized rate-distortion regions $R_E(\epsilon)$ and $R_L(\epsilon)$ via a posterior-digraph cycle-breaking converse that \emph{derives} XOR pairing. While data-dependent timing cannot improve the asymptotic region, \emph{privately randomizing calibration timing} strictly beats both fixed early and fixed late timing under a hard seal cap: at $d=4$, $p=0.01$, $\epsilon=0.035$, $q=0.42$, mixing early ($3/8$) and late achieves rate $< 0.29945$ bits/slot versus fixed lower bounds $> 0.30933$ (early) and $> 0.33559$ (late). Extensions cover directed graphs, general alphabets, Hermite-root marginals, $k$-query reuse, composition, and Hellinger--Kakutani weak audits $\sum J_t$.
+
+Third (\textbf{online credit accounting and state pricing}, Section~\ref{sec:adaptation}), in an oblivious repeated-packet fallback game with mode change rate $\kappa$, pathwise safety scope $\beta \ge \kappa$, and cap $A_j \le aj$, we prove exact long-run error infima $V_{\mathrm{bank}} = p F_B(a/p)$ for growing-state controllers versus $V_{\mathrm{fin}} = p F_B(a/d)$ for finite-state autonomous controllers ($p = \min(\kappa,\gamma)$, $d = \min(\beta,\gamma)$, $\gamma = 1-1/m$). Any uniform beat over $V_{\mathrm{fin}}$ forces $\Omega(T)$ persistent states via a quiet-prefix cycle-deletion converse, while virtual-debt Lyapunov control attains both bounds. At $\kappa=1/4$, $\beta=1$, $a=1/16$, $m=2$, removing the credit ledger shifts the vanishing-error sealing threshold from $3/4$ to $7/8$; in a $3$-class asymmetric task, content-dependent updates beat all content-independent schedules ($1/20$ vs.\ $5/82$). We also establish multi-tier Pareto frontiers, continuum exposure integrals, priced handoff bounds, Horvitz--Thompson confidence sequences, and joint bundle coverages.
+
+All finite structural lemmas are kernel-checked in Lean~4.19.0 with zero \texttt{sorry} across $15$ modules, and every finite witness is reproduced by zero-dependency Python audits. No claim is made about physical RF hardware, measured energy, or learned neural host models.
+\end{abstractbox}
+
+\tableofcontents
+\vspace{6pt}
+
+%======================================================================
+\section{Unified Four-Axis Resource Ledger, Notation, and Scope}
+\label{sec:ledger}
+%======================================================================
+
+A recurring methodological flaw in informal analyses of memory-bounded cognition and adaptive sensing is collapsing distinct operational resources into a single scalar bit count, or pooling passive mutual information across mismatched causal cuts. An agent that retains an uncharged lookup table, consults an external credit meter for free, or breaks ties using an uncounted common random tape can appear to beat fundamental bottlenecks only because a hidden resource was moved off the balance sheet. Throughout this monograph, every protocol explicitly declares and prices four separate, non-collapsible resource axes (Table~\ref{tab:ledger}).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}XX@{}}
+\toprule
+\textbf{Resource axis} & \textbf{Operational meaning in this paper} & \textbf{Explicitly excluded as free} \\
+\midrule
+$B$ (sealed archive bits) & Hard worst-case bits crossing the irreversible record cut (at most $2^B$ labels), including action tags, dither/codebook indices, and retained calibration bits & Uncharged common random tapes; variable-length timing side channels; uncounted side registers \\
+$r$ / $q_{\mathrm{read}}$ (post-seal reads) & Bounded live reads on surviving coordinates, noisy $\mathrm{BSC}(p)$ terminal probes, or paid second reads after a tagged miss & Free raw history rewind; replaying a cached table as a fresh independent observation \\
+$U$ (persistent boundary state) & All mutable cross-tick state (counters, credit ledgers, clocks, learned parameters, seeds, epoch indices) & External budget meters, attempt-then-refuse gates, or uncharged wall clocks \\
+Installed program / codebook & Fixed public algorithm or codebook independent of realized payload, world, and pilot & Data-dependent tables hidden outside $B$ or $U$ \\
+\bottomrule
+\end{tabularx}
+\caption{Strict four-axis accounting ledger enforced across all three model families.}\label{tab:ledger}
+\end{table}
+
+\subsection{Worst-Case versus Test-Distribution Semantics}
+
+Every achievability guarantee in this paper is \emph{worst-case} (pointwise) over the adversarial payload $x$, the unknown world parameter $\theta$, and the delayed query index $(i,j)$ or $(g,i)$, unless explicitly stated otherwise. Whenever a probabilistic prior on payloads (such as $X \sim \mathrm{Unif}(\{0,1\}^{nk})$), a prior on worlds (such as uniform $\theta \in \Z_k$), or a dual minimax distribution $\mu_\lambda$ appears in a proof, its role is strictly one of two legitimate mathematical instruments:
+\begin{enumerate}
+  \item \textbf{Converse instrument:} Since the maximum over inputs/worlds of an expected error cannot be smaller than the average under any test distribution fixed independently of the controller's private coins, lower bounds derived on a uniform or dual test prior automatically lower-bound the worst-case minimax cost.
+  \item \textbf{Channel comparison instrument:} When comparing two early calibration channels (such as $w^A$ and $w^B$ in Theorem~\ref{thm:equal-mi}, or co-failure graphs with identical marginals in Section~\ref{sec:info-extensions}), a uniform prior on worlds serves to align classical scalar summaries like $I(\theta; Z)$ and MAP accuracy, while the recovery requirement itself remains worst-case over every realized world, payload, and target.
+\end{enumerate}
+
+\subsection{Non-Collapsibility Principles and Notation}
+
+Three structural principles unify Sections~\ref{sec:information}--\ref{sec:adaptation}:
+\begin{itemize}
+  \item \emph{Timing relativity:} Information acquired before an irreversible bottleneck and the identical information acquired after it are not interchangeable; moreover, the marginal quality of a noisy signal does not determine its operational value for forgetting once tail geometry or co-failure structure enters (Section~\ref{sec:information}).
+  \item \emph{Charged private timing:} Even when data-dependent timing selection is asymptotically useless, privately randomizing the calibration timing decision (while charging the timing bit inside $B$) strictly improves the uniform hard-seal rate--risk frontier (Section~\ref{sec:intervention}).
+  \item \emph{Boundary pricing of unused credits:} In sequential problems with pathwise safety constraints, remembering unused measurement credits across time is a genuine boundary-state resource $U$ whose removal shifts asymptotic thresholds and imposes an $\Omega(T)$-state ($\log_2 T - O(1)$ bits) barrier (Section~\ref{sec:adaptation}).
+\end{itemize}
+
+Throughout, logarithms in entropy and bit rates are base $2$, with binary entropy $h_2(d) = -d\log_2 d - (1-d)\log_2(1-d)$ for $d \in [0,1]$ (taking $0\log_2 0 = 0$), while $\ln$ denotes the natural logarithm. We write $R(d) = 1 - h_2(d)$ on $[0,1/2]$ and $R_+(d) = R(\min\{d,1/2\})$ on $d \ge 0$. Both $R$ and $R_+$ are convex and nonincreasing on their respective domains. For real $u$, we write $(u)_+ = \max\{u,0\}$. For an integer $m \ge 1$, $[m] = \{1,\dots,m\}$ (or $\{0,\dots,m-1\}$ when indexed modulo $m$, as clear from context).
+
+%======================================================================
+\section{Calibration Timing and Adaptive Side-Reads}
+\label{sec:information}
+%======================================================================
+
+In this section we develop the one-failed-track archive theory from \texttt{information/README.md} and its structural generalizations.
+
+\subsection{Protocol and Finite Private-Coin Primitive}
+\label{sec:info-protocol}
+
+Let $n \ge 1$ be the number of frames and $k \ge 2$ the number of tracks indexed by $\Z_k$. The encoder receives an arbitrary binary array $x = (x_{ij}) \in \{0,1\}^{nk}$. A fixed unknown track $\theta \in \Z_k$ becomes completely unreadable after sealing; every world $\theta$ permits every payload $x \in \{0,1\}^{nk}$, and the initial payload reveals nothing about $\theta$.
+
+An optional calibration pilot is $Z = \theta + E \pmod k$, where the additive noise $E$ has known distribution $\Prb(E=e) = w_e$, independent of $x$ and all private coins, and common to the entire $n$-frame archive (not redrawn per frame). In the \textbf{early} experiment the encoder observes $(x,Z)$ before sealing a message $M \in \{0,1\}^B$; in the \textbf{late} experiment the encoder observes only $x$. After sealing, the true failed track $\theta$ and a single target index $(i,j) \in \{1,\dots,n\} \times \Z_k$ are revealed to the decoder. Crucially, the decoder does \emph{not} receive a free copy of early $Z$ unless $Z$ (or a digest of it) is stored inside $M$.
+
+If $j \ne \theta$, the decoder reads $x_{ij}$ directly. If $j = \theta$, the decoder may make up to $r \in \{0,\dots,k-1\}$ \textbf{adaptive exact bit probes} anywhere on the surviving tracks $\Z_k \setminus \{\theta\}$, including across other frames $i' \ne i$. For $r \ge 1$, the worst-case number of live reads including the surviving-target case is at most $r$; $r=0$ is the \emph{target-only} regime. Fresh private randomization is permitted at both encoder and decoder, with no uncharged shared random tape crossing the seal. Pointwise admissibility requires
+\begin{equation}\label{eq:info-err}
+  \max_{x \in \{0,1\}^{nk},\, \theta \in \Z_k,\, i \in [n],\, j \in \Z_k} \Prb(\widehat{x}_{ij} \ne x_{ij}) \le \epsilon, \qquad 0 < \epsilon < \frac{1}{2}.
+\end{equation}
+We write $N = nk$, $s = r+1$, $L = k-1$, and $K = L/s = (k-1)/(r+1)$.
+
+To ensure every bit of randomization crossing the bottleneck is charged inside $B$, we construct an explicit finite-overhead random-access code (RAC) following Ambainis, Nayak, Ta-Shma, and Vazirani~\cite{ambainis1998}, with all seed bits explicitly transmitted.
+
+\begin{proposition}[Finite Private-Coin RAC Primitive]\label{prop:rac}
+For any integer $m \ge 0$ and target error $d \in [0,1/2]$, define the integer width $C(m,d)$ as follows: set $C(0,d)=0$, $C(m,1/2)=0$ (fair coin flip), and $C(m,0)=m$. For $0 < d < 1/2$, set $t = \lfloor md \rfloor - 1$; if $t \le 0$, set $C(m,d)=m$. Otherwise ($t > 0$), define
+\begin{equation}\label{eq:rac-primitive}
+  V = \sum_{j=0}^{t}\binom{m}{j}, \qquad
+  Q = \left\lceil (m\ln 2 + 1)\,\frac{2^m}{V} \right\rceil, \qquad
+  J = \left\lceil \frac{(m\ln 2 + \ln m + 1)m^2}{2} \right\rceil,
+\end{equation}
+and set $C(m,d) = \min\{m, \lceil\log_2(JQ)\rceil\}$. Then there exists a fixed public codebook of width $C(m,d)$ (with no free shared randomness) answering any single queried coordinate of any $x \in \{0,1\}^m$ with pointwise error at most $d$, and uniformly over $d \in [0,1/2]$ and $m \ge 1$,
+\begin{equation}\label{eq:rac-bounds}
+  m R(d) \le C(m,d) \le m R(d) + O(\log(m+1)).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $C(m,d)=m$ or $d=1/2$, achievability is trivial. Assume $t = \lfloor md \rfloor - 1 > 0$ and $JQ < 2^m$ (otherwise $C(m,d)=m$). First, we show existence of a radius-$t$ Hamming cover of $\{0,1\}^m$ with at most $Q$ centers. Sampling $Q$ centers independently and uniformly from $\{0,1\}^m$, a fixed word $y \in \{0,1\}^m$ fails to lie within Hamming distance $t$ of every center with probability $(1 - V/2^m)^Q \le \exp(-Q V / 2^m)$. By the choice of $Q$, $Q V / 2^m \ge m\ln 2 + 1$, so by a union bound over all $2^m$ words the failure probability is at most $2^m \exp(-(m\ln 2 + 1)) = e^{-1} < 1$. Hence a deterministic radius-$t$ cover $\mathcal{C} \subseteq \{0,1\}^m$ of size $|\mathcal{C}| \le Q$ exists; fix one and break ties to nearest centers deterministically.
+
+Second, let $\pi$ be a uniformly random coordinate permutation of $[m]$ and $u \sim \mathrm{Unif}(\{0,1\}^m)$ an independent XOR mask. For any fixed $x \in \{0,1\}^m$ and target index $i \in [m]$, define $\tilde{x} = \pi(x \oplus u)$. Then $\tilde{x}$ is uniformly distributed on $\{0,1\}^m$, and its nearest center $\hat{c} \in \mathcal{C}$ differs from $\tilde{x}$ in at most $t$ coordinates. Because $\pi$ is independent of the mask values modulo permutation and acts transitively on $[m]$, the rotated target position $\pi(i)$ is uniformly distributed on $[m]$ \emph{independently} of $\tilde{x}$ (hence independently of $\tilde{x} \oplus \hat{c}$). Therefore, outputting $\hat{c}_{\pi(i)} \oplus u_i$ errs on $(x,i)$ with probability at most $t/m \le (md - 1)/m = d - 1/m$.
+
+Third, sample $J$ independent pairs $(\pi_1,u_1),\dots,(\pi_J,u_J)$ to form a public roster. For each fixed $(x,i) \in \{0,1\}^m \times [m]$, the empirical error fraction $\bar{e}_J(x,i)$ over the $J$ transformations has expectation $\le d - 1/m$. By Hoeffding's inequality,
+\[
+  \Prb\big(\bar{e}_J(x,i) > d\big)
+  \le \Prb\big(\bar{e}_J(x,i) - \E[\bar{e}_J(x,i)] > 1/m\big)
+  \le \exp\!\left(-\frac{2J}{m^2}\right).
+\]
+Summing over all $m 2^m$ pairs $(x,i)$, our choice $J = \lceil (m\ln 2 + \ln m + 1)m^2 / 2 \rceil$ ensures the union bound is at most $m 2^m \exp(-(m\ln 2 + \ln m + 1)) = e^{-1} < 1$. Thus a deterministic public list of $J$ transformations exists achieving empirical error $\le d$ simultaneously on all $m 2^m$ pairs. The encoder draws $j \in [J]$ uniformly using private coins, computes the nearest center index $c \in [Q]$ for $(\pi_j, u_j)$, and transmits $(j,c)$ inside $M$ using $\lceil \log_2(JQ) \rceil$ bits.
+
+For the asymptotic width bound~\eqref{eq:rac-bounds}, the lower bound $mR(d)$ follows by testing on $X \sim \mathrm{Unif}(\{0,1\}^m)$: by subadditivity and binary Fano's inequality, $B \ge I(X; M) = m - H(X \mid M) \ge m - \sum_{i=1}^m H(X_i \mid M) \ge m(1 - h_2(d)) = mR(d)$. For the upper bound when $t > 0$, use the standard binomial volume lower bound $V \ge \binom{m}{t} \ge 2^{m h_2(t/m)}/(m+1)$. Thus
+\[
+  \log_2(JQ) \le \log_2 J + \log_2(m\ln 2 + 1) + \log_2(m+1) + m\big(1 - h_2(t/m)\big) + 1.
+\]
+Since $0 \le d - t/m < 2/m$ and $h_2$ has modulus of continuity $|h_2(d) - h_2(t/m)| \le h_2(2/m)$ on $[0,1/2]$ (as $h_2$ is concave and $h_2(0)=0$), we have $m|h_2(d) - h_2(t/m)| \le m h_2(2/m) = O(\log(m+1))$ (for $m \ge 4$, and bounded $m$ contribute $O(1)$). Since $\log_2 J = O(\log(m+1))$, this gives $C(m,d) \le mR(d) + O(\log(m+1))$. When $t \le 0$ and $0 < d < 1/2$, we have $d < 2/m$, so $mR(d) \ge m(1 - h_2(2/m)) = m - O(\log(m+1))$, and hence $C(m,d) = m \le mR(d) + O(\log(m+1))$ uniformly as well.
+\end{proof}
+
+\subsection{The Adaptive Replay Lemma and Endpoint Rates}
+\label{sec:replay}
+
+To lower-bound $B$ against decoders that make data-dependent adaptive side-reads on surviving tracks, we adapt the random-order recovery-set method of Tamo and Barg~\cite[Lemma~2.1]{tamobarg2014} to adaptive trees and nonzero distortion, eliminating early-stopping selection bias via deterministic helper padding.
+
+\begin{lemma}[Adaptive Replay Lemma]\label{lem:replay}
+Let $X \sim \mathrm{Unif}(\{0,1\}^{nk})$ be a test input distribution, and fix any subset of coordinates $D \subseteq [n]\times \Z_k$ of size $m \ge 1$. Grant all bits $X_{D^c}$ outside $D$ to a hypothetical reader for free, and set $t = \min(r, m-1)$. For each coordinate $a \in D$, simulate its actual decoder in the hypothetical world where $a$'s track fails, using an independent private tape for each $a$ (conditional on $M$, $z$, and prior disclosures). In an entropy chain-rule expansion along a uniformly random ordering $\Pi$ of $D$, each $a \in D$ can be predicted strictly from $M$, $X_{D^c}$, the values preceding $a$ in $\Pi$, and the simulation tapes on an observable event $E_a$ of exact probability $1/(t+1)$, independent of the prediction error. Consequently, if the average reader error over the members of $D$ is at most $d$,
+\begin{equation}\label{eq:replay}
+  H(X_D \mid M, X_{D^c}, \text{prior disclosures}, \text{tapes}, \Pi) \le m - \frac{m}{t+1} R_+(d).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix the entire payload $X$, sealed message $M$, pilot realization $z$ (if any), prior disclosures determining $D$, and independent reader random tapes $\omega = (\omega_a)_{a \in D}$ for all coordinates. Once $(M, z, \omega_a)$ and the target $a \in D$ (with failed track equal to $a$'s track) are fixed, the decoder reduces to a deterministic binary decision tree $T_a$ querying coordinates in surviving tracks. Disregard any repeated queries and any queries outside $D$ (whose values are already available in $X_{D^c}$). Along its true execution path on $X$, the tree $T_a$ queries at most $t = \min(r, m-1)$ distinct other coordinates inside $D$, say $S_a(X) \subseteq D \setminus \{a\}$ with $|S_a(X)| \le t$.
+
+To eliminate early-stopping bias, deterministically append the first $t - |S_a(X)|$ unused elements of $D \setminus (\{a\} \cup S_a(X))$ in a fixed canonical order on $D$ to form a padded helper set $\widetilde{S}_a(X) \subseteq D \setminus \{a\}$ of cardinality \emph{exactly} $t$. Now draw a fresh uniform permutation $\Pi$ of $D$ independently of $(X, M, z, \omega)$. Let $E_a$ be the event that all $t$ elements of $\widetilde{S}_a(X)$ precede $a$ in the ordering $\Pi$. Since $|\{a\} \cup \widetilde{S}_a(X)| = t+1$ and $\Pi$ induces a uniform relative ordering on any $(t+1)$-subset, the rank of $a$ among $\{a\} \cup \widetilde{S}_a(X)$ is uniform on $\{0,\dots,t\}$, so
+\[
+  \Prb\big(E_a \mid X, M, z, \omega\big) = \frac{1}{t+1}
+\]
+identically for every fixed $(X, M, z, \omega)$---and hence independently of whether the decoder's prediction $\widehat{X}_a$ equals $X_a$ or not.
+
+Crucially, the event $E_a$ and the prediction $\widehat{X}_a$ (when $E_a$ holds) are \emph{observable strictly from the conditioning prefix} $\mathrm{Pref}_\Pi(a) = (X_{b} : b \prec_\Pi a)$ together with $(M, X_{D^c}, \omega_a)$ in the entropy chain rule:
+\begin{enumerate}
+  \item Simulate $T_a$ step by step from the root: whenever $T_a$ queries a coordinate $b \notin D$, supply $X_b$ from $X_{D^c}$; whenever $T_a$ queries $b \in D$, check whether $b \prec_\Pi a$. If not, abort immediately. Otherwise supply $X_b$ from $\mathrm{Pref}_\Pi(a)$ and continue.
+  \item If $T_a$ reaches a leaf without aborting, identify the set $S \subseteq \mathrm{Pref}_\Pi(a)$ of distinct elements of $D$ queried along this simulated path, append the first $t - |S|$ elements of $D \setminus (\{a\} \cup S)$ in the canonical order, and check whether every padded element lies in $\mathrm{Pref}_\Pi(a)$. Abort if any padded element is absent.
+\end{enumerate}
+Until an abort, the simulated partial path coincides identically with the true execution path of $T_a$ on $X$ (formally verified in Lean~4 by \texttt{EarlyPilot.Tree.replay\_exact} and \texttt{EarlyPilot.Tree.transcript} in \texttt{information/Replay.lean}). Thus, this prefix-only simulator succeeds if and only if $E_a$ occurs, and on $E_a$ it outputs the exact true prediction $\widehat{X}_a$. Notice why unpadded early stopping fails: if $T_a$ stops after $0$ queries when $X$ makes an easy branch and after $2$ queries otherwise, then without padding the replay probability would be $1$ on easy branches and $1/3$ on hard branches, biasing the conditioned error sample (verified as an explicit negative control in \texttt{information/audit.py}, where an unpadded branch jumps from $1/3$ to $1/2$).
+
+Now expand the conditional entropy along the random order $\Pi = (\Pi_1,\dots,\Pi_m)$:
+\begin{align*}
+  H(X_D \mid M, X_{D^c}, \text{prior}, \omega, \Pi)
+  &= \sum_{k=1}^{m} H\big(X_{\Pi_k} \mid X_{\Pi_{<k}}, M, X_{D^c}, \text{prior}, \omega, \Pi\big) \\
+  &= \sum_{a \in D} \sum_{k=1}^m \Prb(\Pi_k = a)\, H\big(X_a \mid \mathrm{Pref}_\Pi(a), M, X_{D^c}, \text{prior}, \omega, \Pi\big).
+\end{align*}
+For each $a \in D$, condition further on the prefix-observable indicator $\mathbf{1}_{E_a}$. On $E_a^c$ (probability $t/(t+1)$), the conditional entropy of the binary variable $X_a$ is at most $1$. On $E_a$ (probability $1/(t+1)$), the prefix determines $\widehat{X}_a$, and by independence of $E_a$ from the error event $\{\widehat{X}_a \ne X_a\}$, the conditional error probability given $E_a$ equals the unconditional reader error $d_a = \Prb(\widehat{X}_a \ne X_a)$. By binary Fano's inequality, $H(X_a \mid \mathrm{Pref}_\Pi(a), \dots, E_a = 1) \le h_2(\min\{d_a, 1/2\})$. Summing over $a \in D$ and applying Jensen's inequality to the concave function $x \mapsto h_2(\min\{x,1/2\})$ gives
+\begin{align*}
+  H(X_D \mid M, X_{D^c}, \text{prior}, \omega, \Pi)
+  &\le \sum_{a \in D} \left( \frac{t}{t+1} + \frac{1}{t+1} h_2(\min\{d_a, 1/2\}) \right) \\
+  &\le m - \frac{m}{t+1} R_+\!\left(\frac{1}{m}\sum_{a\in D} d_a\right)
+   \le m - \frac{m}{t+1} R_+(d),
+\end{align*}
+where the last step uses monotonicity of $R_+$ and the hypothesis $\frac{1}{m}\sum_{a\in D} d_a \le d$.
+\end{proof}
+
+\begin{corollary}[Late and Perfect-Early Endpoints]\label{cor:endpoints}
+In the late-only protocol ($Z$ absent) and perfect-early protocol ($Z = \theta$),
+\begin{equation}\label{eq:endpoints}
+  \frac{nk}{r+1} R(\epsilon) \le B_{\mathrm{late}} \le C\!\left(\left\lceil\frac{nk}{r+1}\right\rceil,\epsilon\right),
+  \qquad
+  n R(\epsilon) \le B_{\mathrm{perfect}} \le C(n,\epsilon).
+\end{equation}
+In particular, at zero error ($\epsilon=0$), $B_{\mathrm{late}} = \lceil nk/(r+1)\rceil$ and $B_{\mathrm{perfect}} = n$.
+\end{corollary}
+
+\begin{proof}
+For $B_{\mathrm{late}}$, take $D$ to be all $N=nk$ coordinates in Lemma~\ref{lem:replay} with $t = \min(r, N-1) = r$ (since $r \le k-1 \le nk-1$ for $n \ge 1$). Since $X \sim \mathrm{Unif}(\{0,1\}^{nk})$ is independent of $\omega$ and $\Pi$, $H(X \mid M) \ge H(X \mid M, \omega, \Pi) \le nk - \frac{nk}{r+1} R(\epsilon)$, giving $B_{\mathrm{late}} \ge I(X;M) \ge \frac{nk}{r+1}R(\epsilon)$. For the upper bound, order all $nk$ cells in time-major order $(1,0),\dots,(1,k-1),(2,0),\dots,(n,k-1)$ and partition them into $m = \lceil nk/(r+1)\rceil$ consecutive blocks of size $s = r+1$ (padding the final block with known zeros if $s \nmid nk$). Because $s \le k$, no block can contain the same track index twice; hence if track $\theta$ fails, at most one cell in any block is lost, and its remaining at most $r$ cells lie on distinct surviving tracks. Storing the $m$-bit vector of block XOR parities via the private-coin RAC primitive (Proposition~\ref{prop:rac}) at distortion $\epsilon$ costs $C(m,\epsilon)$ bits. To decode a lost cell $x_{ij}$, the decoder queries its block parity at error $\le \epsilon$ and reads the at most $r$ surviving mates in its block, returning their XOR (parity error transfers one-to-one, verified by \texttt{EarlyPilot.parity\_transfer}).
+
+For $B_{\mathrm{perfect}}$, taking $D$ to be the $n$ cells of a fixed track $\theta_0$ and granting $X_{D^c}$ gives $t=0$ (no surviving reads on $\theta_0$ can probe $\theta_0$) and $B_{\mathrm{perfect}} \ge nR(\epsilon)$. Conversely, since the encoder knows $\theta$, it compresses only the $n$-bit track $x_{\cdot,\theta}$ using $C(n,\epsilon)$ bits; the decoder knows $\theta$ after sealing and reads the RAC directly.
+\end{proof}
+
+\subsection{General Calibration Profiles}
+\label{sec:info-general}
+
+Now consider a general early calibration noise law $\Prb(E = e) = w_e$ on $\Z_k$. For each pilot outcome $z \in \Z_k$ with $\Prb(Z=z)>0$ and each candidate failed track $j \in \Z_k$, let $d_{z,j}$ be the average bit error over the $n$ cells of track $j$ under $X \sim \mathrm{Unif}(\{0,1\}^{nk})$ when $Z=z$ and $\theta=j$, relaxed to $\min\{d_{z,j}, 1/2\}$ (a fair guess only lowers conditional error above $1/2$). For $\Prb(Z=z)=0$, set $d_{z,j}=1/2$. Define the offset-averaged error $d_e = k^{-1}\sum_{z\in\Z_k} d_{z, z-e}$ (indices modulo $k$). Averaging pointwise admissibility~\eqref{eq:info-err} first over uniform $X$ and frame $i \in [n]$, and then over uniform $\theta \in \Z_k$ (for which $Z = \theta + E$ is uniform and $\Prb(\theta = z - e \mid Z = z) = w_e$), yields
+\begin{equation}\label{eq:profile-constraint}
+  \sum_{e \in \Z_k} w_e d_e \le \epsilon.
+\end{equation}
+
+\begin{proposition}[General-Profile Bounds for $r=0$ and $r>0$]\label{prop:general-profile}
+Let $0 \le d_e \le 1/2$ range over $[0,1/2]^k$ subject to $\sum_{e\in\Z_k} w_e d_e \le \epsilon$.
+\begin{enumerate}
+  \item When $r=0$ (target-only), the minimum archive width satisfies
+  \[
+    n \min_{\sum w_e d_e \le \epsilon} \sum_{e\in\Z_k} R(d_e)
+    \le B_{\mathrm{early}}
+    \le \lceil \log_2 k \rceil + \min_{\sum w_e d_e \le \epsilon} \sum_{e\in\Z_k} C(n, d_e).
+  \]
+  At any nontrivial interior optimum, the KKT conditions yield $d_e = 1/(1 + 2^{\lambda w_e})$ (ignoring $w_e = 0$ tracks, which take $d_e=1/2$) with $\lambda > 0$ chosen for equality in~\eqref{eq:profile-constraint}.
+  \item When $r > 0$, any admissible encoder satisfies
+  \[
+    \frac{B_{\mathrm{early}}}{n} \ge \min_{\sum w_e d_e \le \epsilon} \max\!\left\{ \max_{e \in \Z_k} R(d_e),\; \frac{1}{r+1} \sum_{e \in \Z_k} R(d_e) \right\},
+  \]
+  and sorting offsets by decreasing $R(d_e)$ into consecutive parity groups of size at most $s = r+1$ gives an upper bound within a factor of $2$ of this lower bound plus $O(\lceil k/s\rceil \log(n+1) + \log k)$ coding overhead.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the lower bound, fix $z \in \Z_k$. For any subset of offsets $F \subseteq \Z_k$, grant all tracks outside $D_z(F) = [n] \times \{z - e : e \in F\}$ for free. Applying Lemma~\ref{lem:replay} to $D_z(F)$ (and retaining the individual track error terms $d_{z,z-e}$ prior to Jensen inside each track) gives $H(X_{D_z(F)} \mid M, X_{D_z(F)^c}, Z=z) \le n|F| - \frac{n}{s}\sum_{e\in F} R(d_{z,z-e})$, where $s=r+1$ (or $s=1$ when $|F|=1$, since a single track has no surviving cells of its own). Subtracting from $n|F|$ and averaging over uniform $z$ by convexity of $R$ yields
+\[
+  \frac{B_{\mathrm{early}}}{n} \ge \frac{I(X; M \mid Z)}{n} \ge \max\!\left\{ \max_{e\in\Z_k} R(d_e),\; \frac{1}{r+1}\sum_{e\in\Z_k} R(d_e) \right\}.
+\]
+For $r=0$, $F = \Z_k$ gives $\sum_e R(d_e)$ directly; solving the convex program $\min \sum_e (1 - h_2(d_e))$ subject to $\sum_e w_e d_e \le \epsilon$ with multiplier $\lambda \ge 0$ sets $-h_2'(d_e) + \lambda w_e = \log_2\frac{d_e}{1-d_e} + \lambda w_e = 0$, giving $d_e = 1/(1+2^{\lambda w_e})$. Coding each track $z-e$ separately with $C(n,d_e)$ bits and transmitting $z$ ($\lceil\log_2 k\rceil$ bits) matches the lower bound up to $O(k\log(n+1)+\log k)$.
+
+For $r > 0$, sort the offsets $e_1,\dots,e_k$ so that $R(d_{e_1}) \ge R(d_{e_2}) \ge \dots \ge R(d_{e_k})$, and partition them into $g = \lceil k/s\rceil$ consecutive groups $G_1,\dots,G_g$ of size at most $s = r+1$. In group $G_j$, store the framewise parity of its tracks at distortion $d^*_j = \min_{e\in G_j} d_e$ (the largest rate $R(d^*_j) = \max_{e\in G_j} R(d_e)$ in $G_j$) using $C(n, d^*_j)$ bits, plus $\lceil\log_2 k\rceil$ bits for $z$. When $\theta = z - e$ with $e \in G_j$, the decoder reads the at most $r$ surviving tracks in $G_j$ and recovers $x_{i,\theta}$ with error $\le d^*_j \le d_e$, meeting pointwise risk $\sum_e w_e d_e \le \epsilon$. Because $R(d^*_1) = \max_e R(d_e)$ and each subsequent group maximum $R(d^*_j)$ ($j \ge 2$) is at most the average of $R(d_e)$ over the preceding full group $G_{j-1}$ of size $s$, we obtain
+\[
+  \sum_{j=1}^{g} R(d^*_j) \le \max_{e\in\Z_k} R(d_e) + \frac{1}{s}\sum_{e\in\Z_k} R(d_e) \le 2 \max\!\left\{\max_e R(d_e),\; \frac{1}{s}\sum_e R(d_e)\right\},
+\]
+proving the factor-$2$ approximation up to the $O(\lceil k/s\rceil \log(n+1) + \log k)$ RAC overhead.
+\end{proof}
+
+\subsection{Two-Group Converse and Sharp Crossover at \texorpdfstring{$p = 2\epsilon$}{p = 2 epsilon}}
+\label{sec:crossover}
+
+We now specialize to the symmetric noisy early pilot $w_0 = 1 - p$ and $w_e = p / L$ for $e \ne 0$, where $p \in [0,1]$, $L = k-1$, $s = r+1$, $K = L/s$, and $0 \le r \le k-2$ (recall $r=k-1$ collapses to $n R(\epsilon)$ even without an early pilot). Define the feasible error domain
+\[
+  \mathcal{D} = \big\{(u,v) \in [0,1/2]^2 : (1-p)u + p v \le \epsilon\big\}.
+\]
+
+\begin{theorem}[Two-Group Converse and Exact Phase Transition]\label{thm:crossover}
+Let $0 \le r \le k-2$. Every admissible early-pilot encoder induces a \emph{single common pair} $(u,v) \in \mathcal{D}$ (representing averaged predicted-track error $u = k^{-1}\sum_z d_{z,z}$ and averaged off-track error $v = (kL)^{-1}\sum_z \sum_{j\ne z} d_{z,j}$) satisfying
+\begin{equation}\label{eq:two-group}
+  \frac{B_{\mathrm{early}}}{n} \ge \max\!\left\{ R(\epsilon),\; K R(v),\; R(u) + \frac{L-r}{s} R_+\!\left(\frac{L v}{L-r}\right) \right\},
+\end{equation}
+while conversely
+\begin{equation}\label{eq:two-group-ub}
+  B_{\mathrm{early}} \le \lceil \log_2 k \rceil + \min_{(u,v) \in \mathcal{D}} \left[ C(n, u) + C\!\left(\left\lceil \frac{nL}{s} \right\rceil, v\right) \right].
+\end{equation}
+Fixing $\epsilon \in (0, 1/2)$ and letting $K = (k-1)/(r+1) \to \infty$ (where $r$ may grow with $k$) while $\log(nk) = o(n)$, the minimum sealed width exhibits a sharp phase transition at $p = 2\epsilon$:
+\begin{align}
+  0 \le p < 2\epsilon \text{ fixed}:&\qquad \frac{B_{\mathrm{early}}}{n} \longrightarrow R\!\left(\frac{\epsilon - p/2}{1-p}\right), \label{eq:below-thresh}\\
+  p = 2\epsilon + \frac{c}{\sqrt{K}},\ c \in \R \text{ fixed}:&\qquad \frac{B_{\mathrm{early}}}{n} \longrightarrow 1 + \frac{(\max\{c,0\})^2}{8\epsilon^2 \ln 2}, \label{eq:crit-win}\\
+  2\epsilon < p \le 1 \text{ fixed}:&\qquad \frac{B_{\mathrm{early}}}{nK} \longrightarrow R\!\left(\frac{\epsilon}{p}\right). \label{eq:above-thresh}
+\end{align}
+Furthermore, uniformly for all $p \in [0,1]$ (whenever $\log(nk) = O(n)$), $B_{\mathrm{early}} = \Theta_\epsilon\!\big(n[1 + K(p - 2\epsilon)_+^2]\big)$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound~\eqref{eq:two-group-ub}, given $(u,v) \in \mathcal{D}$, the encoder transmits $Z$ ($\lceil \log_2 k\rceil$ bits), compresses the $n$ bits of predicted track $Z$ at error $u$ via $C(n,u)$ bits, and arranges the $nL$ bits of the remaining $L$ tracks in time-major cyclic order, grouping them into $\lceil nL/s \rceil$ parity blocks of size at most $s = r+1$ (each containing distinct tracks since $s \le k-1 = L$) and storing their parities at error $v$ via a single RAC of width $C(\lceil nL/s\rceil, v)$. If $\theta = Z$, the decoder uses the predicted-track RAC (error $\le u$); if $\theta \ne Z$, the decoder reads the at most $r$ surviving mates in the target's parity group and XORs with the group parity RAC (error $\le v$). Total pointwise error is at most $(1-p)u + pv \le \epsilon$.
+
+For the lower bound~\eqref{eq:two-group}, test on $X \sim \mathrm{Unif}(\{0,1\}^{nk})$. Set $u_z = d_{z,z}$ and $v_z = L^{-1}\sum_{j\ne z} d_{z,j}$, so $u = k^{-1}\sum_z u_z$, $v = k^{-1}\sum_z v_z$, and $(1-p)u + pv \le \epsilon$ by~\eqref{eq:profile-constraint}. The first term $R(\epsilon)$ follows from Corollary~\ref{cor:endpoints} (perfect early calibration dominates any noisy pilot). The second term $KR(v)$ follows from Proposition~\ref{prop:general-profile} with $F = \Z_k \setminus \{0\}$ (granting the predicted track $Z=z$ for free and applying Lemma~\ref{lem:replay} to the $nL$ off-track cells, giving $B/n \ge (L/s) R(v) = KR(v)$).
+
+The third term requires a three-phase \textbf{adaptive disclosure} argument. Fix $z \in \Z_k$ and independent reader tapes $\omega = (\omega_a)$ for every cell. Rearrange the entire $nk$-bit payload $X$ conditionally on $(M, Z=z, \omega)$ in three phases:
+\begin{enumerate}
+  \item \emph{Phase 1 (Predicted-track simulation):} Sequentially simulate all $n$ readers of the predicted track $z$ under the hypothesis $\theta = z$. Whenever a reader queries an off-track cell not yet disclosed, disclose its value and reuse previously disclosed values for any repeat or cross-reader hit. Since each of the $n$ readers makes at most $r$ queries, this discloses at most $nr$ distinct off-track cells. Pad the disclosed list with unused off-track cells in a fixed canonical order to reach \emph{exactly} $nr$ bits. Crucially, each next queried address is a deterministic function of $(M, z, \omega)$ and the already-disclosed values (verified in Lean~4 by \texttt{EarlyPilot.Tree.injective\_disclosure}), so the resulting transcript $Y^{(1)}$ has conditional entropy $H(Y^{(1)} \mid M, Z=z, \omega) \le nr$.
+  \item \emph{Phase 2 (Predicted-track values):} Disclose all $n$ bits $Y^{(2)}$ of the predicted track $z$. Since Phase 1 already executed all $n$ readers for $\theta=z$, every bit $x_{i,z}$ has a known prediction from $(M, z, \omega, Y^{(1)})$ with average error $u_z$, so $H(Y^{(2)} \mid M, Z=z, \omega, Y^{(1)}) \le n h_2(u_z)$.
+  \item \emph{Phase 3 (Residual off-track replay):} Let $D$ be the remaining $m = n(L-r)$ undisclosed off-track cells. Draw a fresh uniform ordering $\Pi$ of $D$ and apply Lemma~\ref{lem:replay} (granting $Y^{(1)}, Y^{(2)}$ to the residual readers for free, and padding each reader's residual path using only unused cells of $D$ to $\min(r, m-1) \le r$). For every realization of $(X, \omega)$, the number of errors over the $m$ cells in $D$ is at most the total number of errors across all $nL$ off-track cells, so the average reader error on $D$ is at most $nL v_z / m = L v_z / (L-r)$. By Lemma~\ref{lem:replay},
+  \[
+    H(X_D \mid M, Z=z, \omega, Y^{(1)}, Y^{(2)}, \Pi) \le m - \frac{m}{s} R_+\!\left(\frac{L v_z}{L-r}\right).
+  \]
+\end{enumerate}
+Because $(Y^{(1)}, Y^{(2)}, X_D)$ is a bijective (deterministic-index) rearrangement of $X$ given $(M, Z=z, \omega, \Pi)$, we have $H(X \mid M, Z=z) \le nr + n h_2(u_z) + n(L-r) - \frac{n(L-r)}{s} R_+\!\big(\frac{L v_z}{L-r}\big)$. Subtracting from $nk = n + nr + n(L-r)$ gives
+\[
+  \frac{I(X; M \mid Z=z)}{n} \ge \big(1 - h_2(u_z)\big) + \frac{L-r}{s} R_+\!\left(\frac{L v_z}{L-r}\right) = R(u_z) + \frac{L-r}{s} R_+\!\left(\frac{L v_z}{L-r}\right).
+\]
+Averaging over $z$ and using convexity of $R$ and $R_+$ yields~\eqref{eq:two-group}.
+
+We now derive the three limits~\eqref{eq:below-thresh}--\eqref{eq:above-thresh} as $K \to \infty$ with $\log(nk) = o(n)$:
+\begin{itemize}
+  \item \emph{Subcritical ($0 \le p < 2\epsilon$):} Setting $v = 1/2$ and $u = (\epsilon - p/2)/(1-p) \in (0, 1/2)$ in~\eqref{eq:two-group-ub} gives $\limsup B_{\mathrm{early}}/n \le R((\epsilon - p/2)/(1-p))$. Conversely, any sequence achieving a bounded rate $B/n = O(1)$ forces $K R(v) \le B/n \implies R(v) \to 0 \implies v \to 1/2$. Then $(1-p)u + pv \le \epsilon$ forces $\liminf u \ge (\epsilon - p/2)/(1-p)$ (if bounded away, $(1-p)u + pv$ would approach $> \epsilon$ or violate the constraint), so the third term $R(u)$ in~\eqref{eq:two-group} lower-bounds $\liminf B/n$ by $R((\epsilon - p/2)/(1-p))$.
+  \item \emph{Critical scaling window ($p = 2\epsilon + c/\sqrt{K}$):} Set $u = 0$ and $v = \min(1/2, \epsilon/p)$ in~\eqref{eq:two-group-ub}. When $c \le 0$, $p \le 2\epsilon$ so $v = 1/2$ and $B/n \le 1 + o(1)$. When $c > 0$,
+  \[
+    \frac{\epsilon}{p} = \frac{1}{2 + c/(\epsilon\sqrt{K})} = \frac{1}{2} - \frac{c}{4\epsilon\sqrt{K}} + O\!\left(\frac{1}{K}\right).
+  \]
+  Using the quadratic Taylor expansion $R(1/2 - t) = 1 - h_2(1/2 - t) = \frac{2t^2}{\ln 2} + O(t^4)$ gives
+  \[
+    K R(v) = K \cdot \frac{2}{\ln 2}\left(\frac{c}{4\epsilon\sqrt{K}} + O\!\left(\frac{1}{K}\right)\right)^2 = \frac{c^2}{8\epsilon^2 \ln 2} + O(K^{-1/2}),
+  \]
+  yielding $\limsup B_{\mathrm{early}}/n \le 1 + (\max\{c,0\})^2/(8\epsilon^2\ln 2)$. For the matching lower bound, any bounded-rate sequence still satisfies $v \to 1/2$ (by $KR(v) \le B/n$). Since $p \to 2\epsilon < 1$, $(1-p)u + pv \le \epsilon$ forces $u \to 0$, so $R(u) \to 1$. For $c \le 0$, $R(u) \to 1$ suffices. For $c > 0$, notice that $r/L = (s-1)/L \le s/L = 1/K$, so the adaptive inflation factor $(1 - r/L)^{-1}$ satisfies
+  \[
+    \frac{L v}{L-r} \le \frac{\epsilon}{p(1-r/L)} = \left(\frac{1}{2} - \frac{c}{4\epsilon\sqrt{K}} + O(K^{-1})\right)\!\left(1 + O(K^{-1})\right) = \frac{1}{2} - \frac{c}{4\epsilon\sqrt{K}} + O(K^{-1}).
+  \]
+  Thus the $O(1/K)$ adaptive helper inflation is strictly smaller than the $\Theta(1/\sqrt{K})$ transition width. Since $(L-r)/s = K - r/s = K - O(1)$, the third term of~\eqref{eq:two-group} gives
+  \[
+    R(u) + \frac{L-r}{s} R_+\!\left(\frac{L v}{L-r}\right) \ge (1 - o(1)) + \big(K - O(1)\big)\left(\frac{c^2}{8\epsilon^2 K \ln 2} - O(K^{-3/2})\right) \longrightarrow 1 + \frac{c^2}{8\epsilon^2 \ln 2}.
+  \]
+  \item \emph{Supercritical ($2\epsilon < p \le 1$):} Choose $u = 0$ and $v = \epsilon/p < 1/2$ in~\eqref{eq:two-group-ub} for $\limsup B/(nK) \le R(\epsilon/p)$. Conversely, $u \ge 0$ forces $pv \le \epsilon$, i.e.\ $v \le \epsilon/p$, so $KR(v) \ge KR(\epsilon/p)$ in~\eqref{eq:two-group}.
+\end{itemize}
+Finally, for uniform order $\Theta_\epsilon(n[1 + K(p-2\epsilon)_+^2])$, the lower bound uses $\max\{R(\epsilon), KR_+(\epsilon/p)\}$ and the upper bound uses $u=0$, $v=\min(1/2, \epsilon/p)$ together with the elementary sandwich $c_1(\epsilon) (p - 2\epsilon)_+^2 \le R_+(\epsilon/p) \le c_2(\epsilon)(p-2\epsilon)_+^2$ on $[0,1]$ for fixed $\epsilon \in (0,1/2)$.
+\end{proof}
+
+\begin{remark}[Role of the Additive Constant $1$ in the Critical Window]
+A naive global averaging argument applies Lemma~\ref{lem:replay} once to all $nk$ cells, yielding $K R(\epsilon/p)$ without the additive $+1$ term. The three-phase adaptive disclosure converse captures the $+1$ bit/frame needed to protect the single predicted failed track $Z$, which carries vanishing weight $1/k$ globally yet cannot be repaired by adaptive side-reads when $\theta = Z$.
+\end{remark}
+
+\subsection{Equal Mutual Information, Equal MAP Accuracy, Polynomially Different Memory}
+\label{sec:equal-mi}
+
+\begin{theorem}[Failure of Scalar Information Summaries]\label{thm:equal-mi}
+Fix $0 < \epsilon < 1/4$, $0 < a < 4\epsilon$, and $m = \lfloor k^a \rfloor$. For all sufficiently large $k$, consider two additive pilot laws $Z^A = \theta + E^A \pmod k$ and $Z^B = \theta + E^B \pmod k$ on $\Z_k$:
+\begin{equation}\label{eq:wA-wB}
+  w^A = \Big(\tfrac{1}{2},\; \underbrace{\tfrac{1}{2m},\dots,\tfrac{1}{2m}}_{m},\; 0,\dots,0\Big),
+  \qquad
+  w^B = \Big(\tfrac{1}{2},\; \tfrac{1}{2}-q,\; \underbrace{\tfrac{q}{k-2},\dots,\tfrac{q}{k-2}}_{k-2}\Big),
+\end{equation}
+where $q \in (0, 1/2)$ lies on the increasing branch solving $h_2(2q) + 2q\log_2(k-2) = \log_2 m$ (so $q \to a/2 < 2\epsilon$ as $k\to\infty$). Then:
+\begin{enumerate}
+  \item Under a uniform world prior $\theta \sim \mathrm{Unif}(\Z_k)$, both pilots have \emph{identical} Shannon mutual information
+  \[
+    I(\theta; Z^A) = I(\theta; Z^B) = \log_2 k - 1 - \frac{1}{2}\log_2 m
+  \]
+  and \emph{identical} optimal worst-world exact MAP identification probability $1/2$.
+  \item Yet for fixed $r$ and $\log k = O(n)$,
+  \[
+    B_A \ge \frac{nm}{r+1} R(2\epsilon), \qquad
+    B_B \le \lceil\log_2 k\rceil + \begin{cases} 2n & \text{if } r=0,\\ n & \text{if } r \ge 1, \end{cases}
+  \]
+  yielding a polynomial sealed-memory separation $B_A / B_B = \Theta_\epsilon(k^a)$ (and for growing $r = o(m)$, a separation of order $\Theta_\epsilon(m/(r+1))$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First verify existence and asymptotics of $q$: define $\psi(q) = h_2(2q) + 2q\log_2(k-2)$ for $0 \le 2q \le (k-2)/(k-1)$. Notice that $\psi'(q) = 2\log_2\frac{1-2q}{2q} + 2\log_2(k-2) = 2\log_2\frac{(1-2q)(k-2)}{2q} \ge 0$ on $2q \le (k-2)/(k-1)$, so $\psi$ is strictly increasing from $\psi(0)=0$ to $\psi(\frac{k-2}{2(k-1)}) = \log_2(k-1)$. Since $0 < a < 4\epsilon < 1$, for large $k$ we have $\log_2 m = a\log_2 k + O(1) < \log_2(k-1)$, so a unique solution $q \in (0, \frac{k-2}{2(k-1)})$ exists. Dividing by $\log_2 k$ gives $2q = \frac{\log_2 m - h_2(2q)}{\log_2(k-2)} \to a$, hence $q \to a/2 < 2\epsilon$.
+
+For (1), under $\theta \sim \mathrm{Unif}(\Z_k)$, both $Z^A$ and $Z^B$ are uniform on $\Z_k$, so $I(\theta; Z) = H(Z) - H(E) = \log_2 k - H(w)$. Direct calculation gives
+\[
+  H(w^A) = -\frac{1}{2}\log_2\frac{1}{2} - m\cdot \frac{1}{2m}\log_2\frac{1}{2m} = \frac{1}{2} + \frac{1}{2}(1 + \log_2 m) = 1 + \frac{1}{2}\log_2 m,
+\]
+and since $1/2 - q > 0$ for large $k$ (as $q \to a/2 < 1/2$), decomposing $w^B$ into the two-atom event $\{0,1\}$ (mass $1-q$) versus tail $\{2,\dots,k-1\}$ (mass $q$) or $\{0\}$ vs.\ $\{1,\dots,k-1\}$ directly gives
+\[
+  H(w^B) = 1 + \frac{1}{2}h_2(2q) + q\log_2(k-2) = 1 + \frac{1}{2}\big(h_2(2q) + 2q\log_2(k-2)\big) = 1 + \frac{1}{2}\log_2 m = H(w^A).
+\]
+For optimal worst-world identification success, outputting $\widehat{\theta} = Z$ achieves $\Prb(\widehat{\theta}=\theta) = w_0 = 1/2$ for every $\theta \in \Z_k$. Conversely, any estimator $\widehat{\theta}(Z)$ has average accuracy under uniform $\theta$ bounded by $\max_e w_e = 1/2$ (since $q \to a/2 < 1/2$, the largest atom in both $w^A$ and $w^B$ is $1/2$), so worst-world accuracy cannot exceed $1/2$.
+
+For (2), under Pilot $A$, admissibility~\eqref{eq:profile-constraint} implies $\frac{1}{2}d_0 + \frac{1}{2m}\sum_{e=1}^m d_e \le \epsilon$, whence $\frac{1}{m}\sum_{e=1}^m d_e \le 2\epsilon$. Applying Proposition~\ref{prop:general-profile} with $F = \{1,\dots,m\}$ (revealing all tracks outside $\{z-1,\dots,z-m\}$ for free) gives $B_A \ge \frac{nm}{r+1} R(2\epsilon)$. Conversely, for $r < m$, saving $Z$, the predicted track $x_{\cdot,Z}$, and grouped parities of size $r+1$ over the $m$ alternative tracks at distortion $2\epsilon$ gives $B_A \le \lceil\log_2 k\rceil + n + C(\lceil nm/(r+1)\rceil, 2\epsilon)$.
+
+Under Pilot $B$, the encoder transmits $Z$ ($\lceil\log_2 k\rceil$ bits). If $r = 0$, it stores both top candidate tracks $x_{\cdot,Z}$ and $x_{\cdot,Z-1}$ verbatim ($2n$ bits); if $r \ge 1$, it stores only their framewise XOR $x_{\cdot,Z} \oplus x_{\cdot,Z-1}$ ($n$ bits), because when $\theta \in \{Z, Z-1\}$ the other candidate track survives and can be read in $1 \le r$ live probes. For every fixed world $\theta \in \Z_k$ and payload $x$, the offset $E^B = Z - \theta$ lies in $\{0,1\}$ with probability $1-q$ (allowing exact recovery of $x_{i,\theta}$ from the saved bits and at most one surviving probe) and lies in $\{2,\dots,k-1\}$ with probability $q$, on which the decoder outputs a fair coin guess (error $1/2$). Consequently, for \emph{every} fixed $\theta, x, i, j$, the decoding error probability equals $q/2$. Since $q \to a/2 < 2\epsilon$, for all large $k$ we have $q/2 \le \epsilon$. Thus $B_B \le \lceil\log_2 k\rceil + 2n$ (or $+n$ when $r \ge 1$), while $B_B \ge n R(\epsilon)$ by Corollary~\ref{cor:endpoints}. Dividing gives $B_A / B_B = \Theta_\epsilon(k^a)$ at fixed $r$ and $\log k = O(n)$.
+\end{proof}
+
+\subsection{Worked Finite Witness and Unknown-Horizon Streaming}
+\label{sec:info-witness}
+
+\begin{proposition}[Finite $49 \to 21$ Bit Witness, \texttt{information/audit.py}]\label{prop:witness49}
+At $n = k = 7$, $r = 2$, and symmetric noisy pilot error $p = 1/2$, an explicit controller compresses $49$ payload bits into exactly \textbf{21 sealed bits} with exact worst-case error $1/16$ on every missing coordinate across all $2^{49}$ binary arrays and all $7$ worlds.
+\end{proposition}
+
+\begin{proof}
+The encoder transmits $Z \in \Z_7$ ($3$ bits) and the predicted track $x_{\cdot,Z}$ verbatim ($7$ bits). The remaining $n(k-1) = 7 \times 6 = 42$ off-track cells are grouped in time-major order into $14$ triple parities of size $s = r+1 = 3$ (since $3 \le 6$, no triple repeats a track). Partition these $14$ parities into two $7$-bit vectors $v^{(1)}, v^{(2)} \in \{0,1\}^7$. The encoder draws \emph{one} uniformly random $3$-bit dither seed $s_0 \in \{0,\dots,7\}$, transmits $s_0$ inside the seal ($3$ bits), and encodes each $v^{(\ell)}$ ($4$ bits each, $8$ bits total) as follows:
+\begin{enumerate}
+  \item For a $7$-bit vector $v \in \{0,1\}^7$, define the $[7,4,3]$ Hamming syndrome $S(v) = \bigoplus_{t=1}^{7} v_t \cdot t \in \{0,\dots,7\}$ (identifying $0,\dots,7$ with $\{0,1\}^3$, where $0$ is the zero vector).
+  \item Flip bit $s_0$ of $v$ (if $s_0 = 0$, flip nothing) to form $w = v \oplus e_{s_0}$.
+  \item Compute $j = S(w) \in \{0,\dots,7\}$ and flip bit $j$ of $w$ to form the zero-syndrome Hamming codeword $c = w \oplus e_j$. Store the $4$ non-syndrome (information) coordinates of $c$.
+\end{enumerate}
+Total sealed width is $3 + 7 + 4 + 4 + 3 = 21$ bits. To decode a missing bit when $\theta = Z$, the decoder reads $x_{\cdot,Z}$ directly from the seal (error $0$). When $\theta \ne Z$, the decoder identifies which $v^{(\ell)}$ and coordinate $t \in \{1,\dots,7\}$ holds the target's triple parity, reconstructs $c$ from the $4$ stored bits using the Hamming parity-check equations, undoes the first flip to output $\hat{v} = c \oplus e_{s_0}$, and XORs $\hat{v}_t$ with the $r=2$ surviving bits of that triple.
+
+By linearity of $S$ over $\F_2^3$, $S(w) = S(v) \oplus s_0$ and $S(c) = 0$. The reconstructed estimate $\hat{v} = (v \oplus e_{s_0} \oplus e_{S(w)}) \oplus e_{s_0} = v \oplus e_{S(v) \oplus s_0}$ differs from $v$ at the single coordinate $S(v) \oplus s_0$ (or at no coordinate if $S(v) \oplus s_0 = 0$). Because $s_0 \sim \mathrm{Unif}(\{0,\dots,7\})$ independently of $v$, $S(v) \oplus s_0$ is uniform on $\{0,\dots,7\}$ for \emph{every} fixed $v \in \{0,1\}^7$, so $\Prb(\hat{v}_t \ne v_t) = 1/8$ identically for every $t \in \{1,\dots,7\}$. Since $\Prb(\theta \ne Z) = p = 1/2$, the overall worst-case error on every missing cell is $(1/2)(1/8) = 1/16$. (Conversely, fixing $s_0 = 0$ makes coordinate $S(v)$ err with probability $1$ on that parity.) Note that reusing $s_0$ across $v^{(1)}$ and $v^{(2)}$ correlates errors across queries, which is admissible under the single-query contract.
+\end{proof}
+
+\begin{proposition}[Unknown-Horizon Streaming Overhead]\label{prop:info-streaming}
+For fixed $k,r$ and a fixed early-pilot operating point $(p, \epsilon)$, if frames arrive in a stream of unknown final length $n$, partitioning time into completed blocks of lengths $1, 2, 3, \dots$, applying the two-group primitive of Theorem~\ref{thm:crossover} to each completed block, and keeping the current incomplete block raw achieves the asymptotic rate of Theorem~\ref{thm:crossover} with worst-case pointwise risk $\le \epsilon$ at every externally chosen stop $n$, at total sealed overhead $O(\sqrt{n}\log(n+1))$ bits.
+\end{proposition}
+
+\begin{proof}
+At frame $n$, the number of completed blocks $m$ satisfies $m(m+1)/2 \le n < (m+1)(m+2)/2$, so $m = \Theta(\sqrt{n})$. The incomplete buffer holds at most $k(m+1) = O(\sqrt{n})$ raw bits (yielding error $0$ if queried), and the $m$ completed blocks incur $O(\log(j+1))$ RAC overhead per block $j \le m$, summing to $\sum_{j=1}^m O(\log(j+1)) = O(\sqrt{n}\log(n+1))$ bits (plus $O(\log n)$ length/index counters). Note that this bounds sealed bits, not transient codebook-synthesis compute.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.94]
+% Panel (a): Critical scaling window
+\begin{scope}[xshift=0cm,yshift=4.45cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (-2.2,0) -- (2.6,0) node[right,font=\footnotesize] {$c$};
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (0,2.75) node[above,font=\footnotesize] {$\lim B_{\mathrm{early}}/n$};
+  \draw[dashed,lvslate] (-2.0,0.85) -- (2.4,0.85);
+  \node[left,font=\scriptsize,lvslate] at (-2.0,0.85) {$1$};
+  \draw[very thick,lvteal,domain=-2.0:0,samples=20] plot (\x,0.85);
+  \draw[very thick,lvteal,domain=0:1.78,samples=50] plot (\x,{0.85 + 0.36*\x*\x});
+  \fill[lvamber] (0,0.85) circle (2.3pt);
+  \node[below,font=\scriptsize,lvamber] at (0,-0.06) {$p=2\epsilon$};
+  \node[font=\scriptsize,lvteal,anchor=west] at (0.14,2.38) {$1 + \dfrac{c^2}{8\epsilon^2\ln 2}$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (0.2,-0.68) {(a) Critical window $p = 2\epsilon + c/\sqrt{K}$};
+\end{scope}
+
+% Panel (b): Timing mixing bar chart
+\begin{scope}[xshift=6.5cm,yshift=4.45cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (4.8,0);
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (0,2.7) node[above,font=\footnotesize] {Rate (bits/slot)};
+  \foreach \v/\y in {0.26/0.35, 0.30/1.20, 0.34/2.05} {
+    \draw[lvrule,thin] (0,\y) -- (4.6,\y);
+    \node[left,font=\scriptsize,lvslate] at (0,\y) {\v};
+  }
+  \fill[lvteal] (0.55,0) rectangle (1.45,1.188);
+  \fill[lvslate!80] (1.95,0) rectangle (2.85,1.398);
+  \fill[lvnavy!85] (3.35,0) rectangle (4.25,1.956);
+  \node[above,font=\scriptsize\bfseries,lvteal] at (1.0,1.20) {$<0.299$};
+  \node[above,font=\scriptsize\bfseries,lvslate!90!black] at (2.4,1.41) {$>0.309$};
+  \node[above,font=\scriptsize\bfseries,lvnavy] at (3.8,1.97) {$>0.336$};
+  \node[below,font=\scriptsize] at (1.0,-0.04) {Mixed};
+  \node[below,font=\scriptsize] at (2.4,-0.04) {Early};
+  \node[below,font=\scriptsize] at (3.8,-0.04) {Late};
+  \node[font=\footnotesize\bfseries,lvnavy] at (2.4,-0.68) {(b) Hard-cap timing mixing ($d=4$)};
+\end{scope}
+
+% Panel (c): Credit ledger threshold shift (centered bottom row)
+\begin{scope}[xshift=2.6cm,yshift=0cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (6.2,0) node[right,font=\footnotesize] {Sealing rate $R$};
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (0,2.55) node[above,font=\footnotesize] {$\lim F_B(s)$};
+  \draw[very thick,lvteal] (0,2.05) .. controls (1.8,1.25) and (3.2,0.35) .. (4.05,0) -- (5.9,0);
+  \draw[very thick,lvamber,dashed] (0,2.30) .. controls (2.2,1.60) and (3.9,0.52) .. (4.85,0) -- (5.9,0);
+  \fill[lvteal] (4.05,0) circle (2.2pt);
+  \fill[lvamber] (4.85,0) circle (2.2pt);
+  \node[below,font=\scriptsize,lvteal,anchor=north east] at (4.05,-0.06) {$R=3/4$};
+  \node[below,font=\scriptsize,lvamber,anchor=north west] at (4.85,-0.06) {$R=7/8$};
+  \node[font=\scriptsize,lvteal,anchor=east] at (2.15,0.68) {$V_{\mathrm{bank}}$ ($\kappa=\tfrac{1}{4}$)};
+  \node[font=\scriptsize,lvamber,anchor=west] at (3.10,1.82) {$V_{\mathrm{fin}}$ ($\beta=1$, wider safety)};
+  \node[font=\footnotesize\bfseries,lvnavy] at (3.0,-0.68) {(c) Credit-ledger vanishing-error threshold shift};
+\end{scope}
+\end{tikzpicture}
+\caption{Three canonical phase phenomena established in Paper~01: (a) the sharp early-pilot storage transition at $p=2\epsilon$ (Theorem~\ref{thm:crossover}); (b) private timing randomization beating both fixed early and fixed late timing under a uniform hard seal budget ($d=4$, $p=0.01$, $\epsilon=0.035$, $q=0.42$; Theorem~\ref{thm:mixing}); (c) qualitative vanishing-error threshold shift from $R=3/4$ (growing credit bank) to $R=7/8$ (finite autonomous state) at $\kappa=1/4$, $\beta=1$, $a=1/16$, $m=2$ (Corollary~\ref{cor:binary-credit}).}\label{fig:p1-overview}
+\end{figure}
+
+\subsection{Structural Extensions of the Information Model}
+\label{sec:info-extensions}
+
+The single-track archive model generalizes in five orthogonal directions documented in \texttt{information/}; their exact bounds and relationships are summarized in Table~\ref{tab:info-ext}. Below we state and prove the core structural theorems for each extension.
+
+\begin{theorem}[Co-Failure Graphs and Equal-Marginal Separation, \texttt{COFAILURE.md}]\label{thm:cofailure}
+Let $F = \{i,j\}$ be a pair of simultaneously failing tracks drawn from the nonempty edge set of a public simple graph $G$ on $[k]$, and let $G'$ be the induced subgraph on nonisolated tracks with $\chi = \chi(G')$.
+\begin{enumerate}
+  \item At $n=1$ with all surviving bits accessible: (a) zero-error recovery requires and achieves exactly $B_0 = \lceil\log_2(\chi+1)\rceil$ bits; (b) for fixed $0<\epsilon<1/2$ with private coins and counted seed state, $B_\epsilon = \log_2\log_2\chi + O_\epsilon(1)$.
+  \item For general $n \ge 1$ and $r \ge 0$ adaptive surviving-track reads, setting $s_* = \min(r+1, k)$, the complete co-failure graph $K_k$ requires $B_{\mathrm{all}} = \Theta_\epsilon(nk/s_* + 1 + \log_2\log_2 k)$, whereas a perfect-matching co-failure graph (even $k$, identical marginal track failure probability $2/k$) requires $B_{\mathrm{match}} = \Theta_\epsilon(nk/s_*)$.
+  \item At $r=1$ and $\epsilon=0$, setting $N' = n|V(G')|$, exact minimum width is $B_0 = N' - \Gamma$, where $\Gamma$ is the maximum number of disjoint legal pairs (distinct tracks not sharing an edge of $G'$) and legal triples (three distinct tracks).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1a), on the zero archive $0$ and unit vectors $e_i$ ($i \in V(G')$), any edge $\{i,j\} \in E(G')$ makes $e_i$ and $e_j$ coincide on all surviving tracks while differing on target $i$, and similarly $0$ differs from $e_i$ on $i$. Thus $\{M(e_i)\}$ must be a proper $\chi$-coloring avoiding $M(0)$, giving $2^{B_0} \ge \chi+1$. Conversely, assigning each color a distinct nonzero vector in $\F_2^{B_0}$ and storing the linear syndrome separates every pair of columns (two distinct nonzero binary vectors are linearly independent).
+
+For (1b), let $P_i$ be the unconditional distribution of the counted message $M(e_i)$. Any $\{i,j\}\in E(G')$ forces $\TV(P_i,P_j) \ge \Delta := 1 - 2\epsilon$ since the decoder distinguishes $e_i$ from $e_j$ given all survivors. Quantizing $P_i$ into compositions $(\lfloor T P_i(m)\rfloor)_{m\in[Q]}$ with $Q=2^B$ and $T = \lceil Q/\Delta\rceil$ produces at most $\binom{T+Q}{Q} \le [e(2+1/\Delta)]^Q$ tuples; if two agree, their TV distance is $\le Q/(2T) \le \Delta/2$, so the tuples properly color $G'$, giving $B \ge \log_2\log_2\chi - O_\epsilon(1)$. For sufficiency, sample $J = \lceil(\ln\binom{\chi}{2}+1)/(2\epsilon^2)\rceil$ random hash maps from the $\chi$ colors to $h \ge \lceil 1/\epsilon \rceil$ nonzero binary columns; by Hoeffding and a union bound, some public roster has collision fraction $\le 2\epsilon$ on every edge, and storing a uniform roster index ($\lceil\log_2 J\rceil$ bits) plus the syndrome ($\lceil\log_2(h+1)\rceil$ bits) and guessing fairly on collision meets pointwise error $\le \epsilon$.
+
+For (2), applying Lemma~\ref{lem:replay} with $D$ all $nk$ cells gives $B \ge \frac{nk}{\min(r,nk-1)+1}R(\epsilon)$, and fixing one edge gives $B \ge 2nR(\epsilon)$, yielding $\Omega_\epsilon(nk/s_*)$ for both graphs; $K_k$ adds $\log_2\log_2 k - O_\epsilon(1)$ from (1b). Conversely, for a perfect matching (or any bipartite $G'$), partitioning into the two bipartition sides and grouping each side into blocks of size $\le r+1$ gives $2n\lceil(k/2)/(r+1)\rceil$ zero-error bits. For $K_k$, set $s = \min(r+1, 1+\lfloor\epsilon(k-1)\rfloor)$: a random uniform permutation cut into blocks of size $\le s$ collides on a fixed pair with probability $\le (s-1)/(k-1) \le \epsilon$, so a public roster of $J = \lceil(\ln\binom{k}{2}+1)/(2\epsilon^2)\rceil$ layouts achieves width $n\lceil k/s\rceil + \lceil\log_2 J\rceil$.
+
+For (3), in any fiber of a deterministic zero-error seal (fixing isolated tracks), a nonconstant coordinate $a$ under $r=1$ can only query one surviving coordinate equal or complementary to $a$, so its equivalence class cannot lie inside a single edge of $G'$ and hence contains a legal pair or triple; disjointness caps free bits per fiber at $\Gamma$. Storing $d-1$ relative XORs per group attains $N' - \Gamma$.
+\end{proof}
+
+\begin{theorem}[Equal-3-Marginal Inversive Separation and Uniform Uncertainty Order, \texttt{GEOMETRY.md}]\label{thm:geometry}
+Let $q$ be a prime power, $k = q^2+1$, and $d = q+1$. Identify tracks with $\F_{q^2}\cup\{\infty\}$, write $\bar{x} = x^q$, $N(x) = x\bar{x} \in \F_q$, and let $\langle g \rangle = \F_{q^2}^\times$.
+\begin{enumerate}
+  \item The uniform circle of the Miquelian inversive plane (extended $\F_q$-lines with $\infty$ and norm circles $\{x : N(x-a)=c\}$ for $a\in\F_{q^2}, c\in\F_q^\times$) forms a $3$-$(q^2+1, q+1, 1)$ design matching all $\le 3$-track joint presence/absence laws of uniform $(q+1)$-subsets.
+  \item Using the two involutions $R_1(v)=\bar{v}$ and $R_2(v)=(g/\bar{g})\bar{v}$ with projections $P_j = I + R_j$, storing both stripe parities (minus one redundant total parity) plus the $\infty$ bit uses $2q$ bits and recovers any erased target in at most $r_{\mathrm{inv}} = (q-1)\lceil(q+1)/2\rceil$ side reads.
+  \item For uniform $d$-subset erasures ($2 \le d \le k$), full surviving reads, and $0 < \epsilon \le \epsilon_0 < 1/2$,
+  \[
+    B_{\mathrm{all},d}(\epsilon) = \Theta_{\epsilon_0}\!\Big(\min\big\{d\log_2(1+k/d),\; d+1+\log_2\log_2 k + \log_2(1/\epsilon)\big\}\Big),
+  \]
+  yielding $B_{\mathrm{all}}/B_{\mathrm{geom}} = \Theta_{\epsilon_0}(1 + \min\{\log_2 q, \log_2(1/\epsilon)/q\})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), any triple with $\infty$ determines a unique extended line, while three noncollinear finite points $x_1,x_2,x_3$ uniquely solve $\operatorname{Tr}((x_i-x_1)\bar{a}) = N(x_i) - N(x_1)$ ($i=2,3$) by nondegeneracy of $\operatorname{Tr}(u)=u+\bar{u}$ (valid in both odd and even characteristic), so $q(q^2+1)$ blocks form a $3$-design. For (2), $P_1, P_2$ have rank $1$ over $\F_q$ with distinct kernels ($\F_q$ and $g\F_q$ in characteristic $2$, or the two negative eigenspaces in odd characteristic), so every extended line is injective on at least one projection. On a norm circle centered at $a$, $x \mapsto a + R_j(x-a)$ preserves the norm and $P_j$-stripe; $R_2 R_1$ multiplies by $g/\bar{g}$ (transitive on the norm-$1$ subgroup), and at least one reflection has a fixed-point singleton stripe (the norm circle meets $\F_q$ or $g\F_q$ in a singleton). Thus the bipartite stripe-incidence graph of the $q+1$ erased points is a single path of $q+1$ edges with a degree-$1$ anchor; propagating parities from the nearer endpoint uses $\le \lceil(q+1)/2\rceil$ stripes of $q-1$ surviving reads each. For (3), the lower bound maximizes Fano ($d[1-h_2(\epsilon)]$), the TV-composition coloring bound ($\log_2\log_2 L - O_{\epsilon_0}(1)$ on $L = \sum_{j=0}^{\lfloor d/2\rfloor}\binom{k}{j}$), and the small-overlap bound ($\min\{\log_2 L, \log_2(1/(2\epsilon))\}$, since if $2^B < 1/(2\epsilon)$ every modal label has mass $> 2\epsilon$ and the $L$ radius-$\lfloor d/2\rfloor$ words must occupy distinct labels). The matching upper bound uses greedy confusion-graph coloring ($O(d\log_2(1+k/d))$) or a random roster of $J = \lceil(\ln\binom{k}{d}+1)/(2\epsilon^2)\rceil$ matrices of $t = d + \lceil\log_2(2/\epsilon)\rceil$ parity-check rows. Moreover, \texttt{MOMENTS.md} extends this separation up to $t = \lfloor cq/\log_2 q\rfloor$-wise equal joint failure laws via $L^2(U)$ symmetry projections ($\|f\|_\infty \le \sqrt{D}\|f\|_2$) and rational Carath\'eodory deletion of rank-deficient erasures, and proves a $2^{q+o(q)}$ full-sample calibration lower bound.
+\end{proof}
+
+\begin{theorem}[Saturated Metadata Rigidity, \texttt{METADATA.md}]\label{thm:metadata}
+Let $k = q^2$ ($q \ge 2$) tracks be partitioned into an unknown balanced partition $\Pi$ of $q$ groups of size $q$. Any deterministic or private-coin zero-error encoder $E:\{0,1\}^{q^2}\to [2^q]$ supporting every transversal of $\Pi$ (with all surviving bits supplied) supports \emph{at most one} balanced partition $\Pi$. Consequently, when $\Pi$ is unknown at sealing and supplied via external late metadata for a realized transversal $F_0$, a shared metadata label for all targets in $F_0$ requires exact width $T_{\mathrm{shared}} = \lceil\log_2 \frac{(q^2-q)!}{((q-1)!)^q}\rceil = (1+o(1))q^2\log_2 q$ bits, whereas a target-specific label requires $(1+o(1))q\log_2 q$ bits (even at positive error for fixed linear writers).
+\end{theorem}
+
+\begin{proof}
+Fix any permissible transversal $F$ and surviving assignment $x_{\bar{F}}$. The $2^q$ erased assignments must map injectively (and with disjoint supports even under private coins) into $2^q$ labels, so every fiber is a singleton support and projects bijectively onto $\{0,1\}^q$ on every transversal $F$ (\emph{saturation}). Suppose $E$ supports two distinct balanced partitions $\Pi \ne \Pi'$. In their $q$-regular bipartite intersection multigraph, Hall's theorem extracts a perfect matching $M$ and a second perfect matching containing a nonparallel edge, whose symmetric difference contains an alternating cycle $(A_1, B_1, \dots, A_m, B_m)$ ($m \ge 2$). Fixing the remaining common $M$-edges as $O$ and arbitrary values outside the cycle except $O$, fiber saturation makes the cycle projection a bijection $b = f(a)$ on $\{0,1\}^m$ whose principal subcube restrictions are all bijective, with guaranteed self-flips ($a_i \to f_i$) and cyclic successor flips ($a_{i+1} \to f_i$). Choose a minimal-dimension counterexample $m \ge 2$. If any $f_i$ essentially depends on a variable outside $\{a_i, a_{i+1}\}$, take the minimum backward distance $1 \le \ell \le m-2$ of an essential edge $a_{i-\ell} \to f_i$ and restrict to the face $(i-\ell,\dots,i)$ fixing outside variables to the witness. By minimality of $\ell$, $f_i$ cannot essentially depend on any internal variable $(i-\ell+1,\dots,i-1)$, and by \texttt{Metadata.witness\_becomes\_guaranteed}, the self-flip promotes the witnessed dependence on $a_{i-\ell}$ to a guaranteed flip, giving a smaller counterexample of dimension $\ell+1 < m$. Thus no backward influence exists, forcing $f_i = a_i \oplus a_{i+1} \oplus c_i$, whose global complement collides (\texttt{Metadata.cycle\_is\_not\_injective}), contradiction. Since each of the $K = (q^2-q)!/((q-1)!)^q$ partitions compatible with $F_0$ yields a distinct inverse map on $(M, x_{\bar{F}_0})$, shared metadata needs $\lceil\log_2 K\rceil$ bits, while target-specific metadata satisfies $\prod_{i\in F_0} Q_i \ge K$ (and $\sum \log_2 Q_i \ge \log_2 K + 2q\log_2(1-2\epsilon)$ for fixed linear writers via Parseval orthogonality of Boolean linear forms).
+\end{proof}
+
+\begin{theorem}[Reads vs.\ Structural Action Width vs.\ Upload Frontiers, \texttt{ACTION.md}, \texttt{ACTION\_ERROR.md}, \texttt{JOINT\_FRONTIER.md}]\label{thm:action-joint}
+In the $q$-group parity repair task $y = m_0 \oplus \bigoplus_{j\in S} x_j$ with unknown $g$-subset $S \subseteq [N]$ ($g = q-1$, $N = q(q-1)$) held by a structure-only oracle:
+\begin{enumerate}
+  \item \emph{Zero error:} For $g \le r < N$ live reads, minimum single-bit membership replies (and minimum total address occurrences across arbitrary-width parity queries) equal $Q^\star_{\mathrm{mem}}(N,g,r) = N - 1 - \lfloor(r-g)/2\rfloor$. At $r=N$, $(Q,A)$ is feasible iff $\min(A,QL)\ge\lfloor N/2\rfloor$; one arbitrary-predicate reply requires $N-1$ uploaded bits ($N\ge 3$) while many replies attain $\lceil\log_2\binom{N}{g}\rceil$. At $N=6,g=2,L=2,r=4$, $Q_{\min}=3$ and $A_{\min}=4$ conflict strictly ($Q=3 \implies A \ge 6$).
+  \item \emph{Positive error $\epsilon \in (0,1/2)$ ($\delta = 1-2\epsilon$, $c_\varepsilon = -\frac{1}{2}\ln\delta$):} Separate marginal optima satisfy $r_* = N - (2c_\varepsilon+o(1))q$, $A_* = N/2 - (c_\varepsilon+o(1))q$, and $b_* = N - (c_\varepsilon+o(1))q\log_2 q$. Under simultaneous constraints $r = N - \lfloor\tau q\rfloor$ and $A = N/2 - \lfloor aq\rfloor$, the optimal worst-input sign correlation tends to $\rho_*(\tau,a) \to \exp[-\Psi(\tau,a)]$, where $\Psi(0,a)=2a$ and for $\tau>0, k=a/\tau$:
+  \[
+    \Psi(\tau,a) = \begin{cases}
+      \tau, & 0 \le k \le 1/4,\\
+      a + \tau/2 + \tau^2/(16a), & 1/4 \le k \le (1+\sqrt{2})/4,\\
+      2a, & k \ge (1+\sqrt{2})/4.
+    \end{cases}
+  \]
+  At separate optima ($\tau = T := -\ln\delta$, $a = T/2$), the joint exponent is $9T/8 > T$, strictly violating $\epsilon$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1) (zero-error regime, \texttt{ACTION.md}), pre-reading $2s-2$ bits ($s = \lfloor(r-g)/2\rfloor + 1$) reveals at least $s$ monochromatic coordinates directly (if either value reaches count $s$) or after one additional tie-breaking read $u$ when counts sit at $(s-1, s-1)$. Withholding those $s$ monochromatic bits from the oracle reply leaves at most $N - s = Q^\star_{\mathrm{mem}}(N,g,r)$ queried addresses, and supplying the $s$-bit value after observing the parity of the remaining $N-s$ bits incurs zero error. Conversely, an adversary answering exploratory reads alternately $0,1,0,1,\dots$ and filling designated positive slots $P$ up to size $g-1$ before revealing them forces $r \ge (g-1) + (2|U|-1)$ on any unqueried coordinate set $U$, so $|U| \le \lfloor(r-g)/2\rfloor + 1 = s$ and $Q \ge N - s$. At $r = N$, deterministic pairing shows $(Q,A)$ is feasible iff $\min(A,QL) \ge \lfloor N/2\rfloor$; uploading a single arbitrary predicate leaves at least two surviving inputs with identical reply on some non-empty disagreement edge set unless $Q \ge N-1$ ($N \ge 3$), whereas sequential binary replies identify $S$ in $\lceil\log_2\binom{N}{g}\rceil$ bits. At $N=6$, $g=2$, $L=2$, $r=4$, we have $s=2$ and $Q_{\min}=3$, $A_{\min}=4$, yet saturation forces $Q=3$ to leave $3$ singletons outside pairs, giving $|U|\ge 2$ on some surviving pattern and requiring $A \ge 6$.
+
+For (2a) (positive-error marginals, \texttt{ACTION\_ERROR.md}), evaluating a uniform random $g$-subset $S$ against a $k$-bit probe set $D$ yields the exact Krawtchouk identity $K_{u,k}(d) = \E(-1)^{|S\cap D|} = e^{-2kd/u} + o(1)$ for $u = \Theta(q^2)$ and $k,d = O(q)$. Random-pair and folded-cube lower bounds match randomized parity-pair constructions to give $r_* = N - (2c_\varepsilon + o(1))q$ and $A_* = N/2 - (c_\varepsilon + o(1))q$. For the single-reply upload $b_*$, bounding the $2\ell$-th symmetric moment $\sum_x f_h(x)^{2\ell} \le Z_\ell = \exp[o(q\ln q)]$ at $\ell = \lceil(1+\kappa)q\ln q/4\rceil$ eliminates any sub-$b_*$ compression, while storing an $(1 - c_\varepsilon q\log_2 q / N)$-fraction codebook of $S$ matches $b_*$.
+
+For (2b) (joint $(r,A)$ frontier, \texttt{JOINT\_FRONTIER.md}), evaluate any protocol under $r = N - \lfloor\tau q\rfloor$ and $A = N/2 - \lfloor aq\rfloor$ on a skewed input having $N/2 - \lfloor sq\rfloor$ minority-color coordinates paired with a $\mathrm{Binomial}(g,\beta)$-tilted support distribution. Even when granting all unread coordinates after the oracle reply, without-replacement hypergeometric concentration across adaptive pre-reply reads caps the achievable sign correlation exponent at $2\min(F(\beta, a-\tau/2-s), F(1-\beta, a-\tau/2+s))$. Optimizing over $(s,\beta)$ gives $\Psi(\tau,a)$ (which equals $9T/8 > T$ at the separate optima $\tau = T, a = T/2$), and a two-orientation randomized parity action matches $\Psi(\tau,a)$ everywhere (with the integer-scaled finite witness certified in \texttt{information/JointFront.lean}).
+\end{proof}
+
+\begin{theorem}[Two-Pass Sparsity and Nested Blind Spaces]\label{thm:twopass-nested}
+The following two obstructions govern sparse grid measurements (\texttt{TWO\_PASS.md}) and nested blind subspaces (\texttt{SAFE\_FORGETTING.md}):
+\begin{enumerate}
+  \item On a $q \times (q-1)$ grid ($N=q(q-1)$, $g=q-1$) returning all $2q-1$ row and column XORs, no procedure (even under a privately randomized grid permutation) can output an $r$-element superset of $S$ of density $\beta = r/N < c_*^2 \approx 0.21953$ (where $c_* = 1 - \exp(-(1-e^{-1})) \approx 0.46854$) with nonvanishing worst-case probability.
+  \item For linear late observations $H_i x + e_i$ with noise subspaces $W_i$, blind spaces $U_i = H_i^{-1}(W_i)$ satisfying $U_1 \subseteq \dots \subseteq U_m$ ($U_0 = \{0\}$), and arbitrary linear targets $T_i$ (stacking $T_{\ge j} = (T_j,\dots,T_m)^\top$), the exact minimum zero-error common seal (over all nonlinear encoders) is
+  \[
+    b_* = \sum_{j=1}^{m} \big[\rank(T_{\ge j}\big|_{U_j}) - \rank(T_{\ge j}\big|_{U_{j-1}})\big],
+  \]
+  achieved by a linear seal (verified in Lean~4 on the $5$-bit nested chain in \texttt{MatrixChain.lean}, where $b_* = 2$ and $4$ labels are necessary and sufficient).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), reveal a two-stage witness: one uniform edge per occupied row ($W$, exposing $A = S \setminus W$) and one uniform edge per occupied column of $W$ ($V$, exposing $D = W \setminus V$ and the $m \times m$ endpoint rectangle of $V$). Conditional on this disclosure, $V$ is uniform over $A$-avoiding matchings, whose fraction among all $m!$ matchings is $\ge 1/\mathrm{poly}(q)$ via bounded-degree $O(\log q)$ repair swaps; since $m/q \to c_*$ in probability and any fixed-density cover $< c_*^2$ has density $<1$ on the $m \times m$ rectangle, a matching-cover bound $\exp(-\Omega(m))$ beats the polynomial conditioning factor. For (2), set $C_j = U_j \cap \ker T_{\ge j}$. Inside each $U_j$ coset, equal-label payloads can differ only inside $C_j$, contributing at most $2^{\dim C_j - \dim(C_j \cap U_{j-1})}$ distinct $U_{j-1}$ subcosets per $U_j$ coset; multiplying across levels $1\dots m$ plus $2^{n-\dim U_m}$ top cosets and applying rank--nullity yields $b_*$, while choosing direct complements of $C_j \cap U_{j-1}$ inside $C_j$ level by level constructs an attaining linear kernel.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.3cm}X@{}}
+\toprule
+\textbf{Module} & \textbf{Setting / Extension} & \textbf{Sharp Exact or Asymptotic Law} \\
+\midrule
+\texttt{COFAILURE.md} & Co-failure graph $G'$ on $k$ tracks & $B_0 = \lceil\log_2(\chi(G')+1)\rceil$ ($n=1$); $B_\epsilon = \log_2\log_2\chi + O_\epsilon(1)$; $r=1$ gives $B_0 = N' - \Gamma$; $K_k$ vs.\ matching $\Theta_\epsilon(nk/s_* + \log_2\log_2 k)$ vs.\ $\Theta_\epsilon(nk/s_*)$ \\
+\texttt{GEOMETRY.md} & Affine / inversive $3$-designs & Equal $\le 3$-track marginals; $2q$ vs.\ $\Theta(q\log q)$ bits at $\epsilon=0$; $\Theta_{\epsilon_0}(1+\min\{\log_2 q, \log_2(1/\epsilon)/q\})$ \\
+\texttt{MOMENTS.md} & $t$-moment match & $t = \Theta(q/\log q)$ matching laws separate $O(q)$ vs.\ $\Theta(q\log q)$; $2^{q+o(q)}$ full-sample calibration threshold \\
+\texttt{METADATA.md} & Saturated $q$-bit seal on $q^2$ tracks & Unique $\Pi$ rigidity; $T_{\mathrm{shared}} = \lceil\log_2((q^2-q)!/((q-1)!)^q)\rceil$ vs.\ $(1+o(1))q\log_2 q$ per target \\
+\texttt{ACTION.md} & Zero-error structure oracle & $Q^\star_{\mathrm{mem}} = N - 1 - \lfloor(r-g)/2\rfloor$ (holds for $A^\star$); $r=N$ iff $\min(A,QL)\ge\lfloor N/2\rfloor$; $N-1$ upload for $1$ reply \\
+\texttt{ACTION\_ERROR.md} & $1$-bit positive-error oracle & $r_* = N-(2c_\varepsilon+o(1))q$, $A_* = N/2-(c_\varepsilon+o(1))q$, $b_* = N-(c_\varepsilon+o(1))q\log_2 q$ \\
+\texttt{JOINT\_FRONTIER.md} & Joint $(r,A)$ frontier & $\rho_*(\tau,a) \to e^{-\Psi(\tau,a)}$; separate optima $(\tau=T,a=T/2)$ degrade exponent to $9T/8$ \\
+\texttt{TWO\_PASS.md} & $q\times(q-1)$ grid XORs & Exponential cover failure for all densities $\beta < c_*^2 \approx 0.21953$ under random orthogonal permutations \\
+\texttt{SAFE\_FORGETTING.md} & Nested blind spaces $U_1\subseteq\dots\subseteq U_m$ & $b_* = \sum_j [\rank(T_{\ge j}|_{U_j}) - \rank(T_{\ge j}|_{U_{j-1}})]$; \texttt{MatrixChain.lean} checks $b_*=2$ \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of structural extensions in \texttt{research/lv5-open-dec17/information/}.}\label{tab:info-ext}
+\end{table}
+
+%======================================================================
+\section{One-Shot Active Calibration and Private Timing Randomization}
+\label{sec:intervention}
+%======================================================================
+
+We now turn to \texttt{intervention/}, where calibration is a single disposable choice between early and late observation, failure slots drift stochastically between sealing and querying, and the terminal decoder makes one noisy local probe.
+
+\subsection{Protocol and Finite Deterministic Menu-Packing Law}
+\label{sec:interv-menu}
+
+Consider $m$ groups of $d \ge 2$ binary slots ($n = md$), an arbitrary payload $X \in \{0,1\}^n$, and an unknown initial dead slot $\theta \in [d]$ shared across all $m$ groups. Independently of $X$, the dead slot drifts after sealing to a realization $K \in [d]$: it remains at $\theta$ with probability $h = 1-q$, and moves uniformly to any other slot with probability $l = q/(d-1)$, where $0 \le q \le (d-1)/d$ (so $h \ge l$).
+
+The controller spends \textbf{one disposable calibration opportunity}:
+\begin{itemize}
+  \item \textbf{Early calibration} reveals $\theta$ before sealing, forfeiting any post-seal observation of $K$.
+  \item \textbf{Late calibration} reveals $K$ after sealing (into a current working register of $\lceil\log_2 d\rceil$ bits, not pre-seal memory) and before the terminal read, never revealing $\theta$ directly.
+\end{itemize}
+After sealing, an adversarial query $(g,i) \in [m] \times [d]$ arrives. The decoder makes \emph{one} fresh local read at slot $j \in \{i\} \cup N_G(i)$ on a known undirected repair graph $G$ on $[d]$ (complete by default): if $j = K$, it returns a distinguishable blank; if $j \ne K$, it returns $X_{g,j} \oplus \mathrm{Bern}(p)$, where $0 \le p < 1/2$. All bits crossing the seal—including any timing-choice bit, dither index, or retained calibration—count inside $B$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.86,>=Stealth]
+% Panel (a): Calibration timing across seal
+\begin{scope}[xshift=0cm,yshift=0cm]
+  \node[font=\footnotesize\bfseries,lvnavy,anchor=west] at (-0.1,3.45) {(a) Early vs.\ late calibration across cut $B$};
+  % Boxes
+  \draw[fill=lvbg,draw=lvnavy,rounded corners=2pt,thick] (0,1.70) rectangle (2.15,3.00);
+  \node[align=center,font=\scriptsize] at (1.075,2.35) {Payload $X$\\($n=md$ bits)};
+
+  \draw[fill=lvsoftamber,draw=lvamber,rounded corners=2pt,thick] (2.75,1.70) rectangle (4.50,3.00);
+  \node[align=center,font=\scriptsize] at (3.625,2.35) {Seal Cut\\$M\in\{0,1\}^B$};
+
+  \draw[fill=lvbg,draw=lvteal,rounded corners=2pt,thick] (5.10,1.70) rectangle (7.80,3.00);
+  \node[align=center,font=\scriptsize] at (6.45,2.35) {Query $(g,i)$\\1 $\mathrm{BSC}(p)$ read\\at $j\in\{i\}\cup N_G(i)$};
+
+  \draw[->,thick,lvnavy] (2.15,2.35) -- (2.75,2.35);
+  \draw[->,thick,lvnavy] (4.50,2.35) -- (5.10,2.35);
+
+  % Early & Late arrows
+  \draw[->,thick,lvteal] (1.25,0.72) .. controls (1.25,1.20) and (2.60,1.35) .. (3.20,1.70);
+  \node[align=center,font=\scriptsize,lvteal] at (1.35,0.32) {\textbf{Early:} observe $\theta$\\(forfeits $K$)};
+
+  \draw[->,thick,lvamber] (6.10,0.72) .. controls (6.10,1.20) and (6.20,1.40) .. (6.30,1.70);
+  \node[align=center,font=\scriptsize,lvamber] at (6.15,0.32) {\textbf{Late:} observe $K$\\($\theta \to K$ drift $q$)};
+
+  \draw[dashed,lvslate] (4.80,0.95) -- (4.80,3.15);
+\end{scope}
+
+% Panel (b): Directed cycle-breaking reduction
+\begin{scope}[xshift=8.8cm,yshift=0cm]
+  \node[font=\footnotesize\bfseries,lvnavy,anchor=west] at (-0.1,3.45) {(b) Posterior digraph \& cycle breaking};
+  % Digraph nodes
+  \node[circle,draw=lvnavy,fill=lvbg,inner sep=1.8pt,font=\scriptsize] (v1) at (0.7,2.50) {$1$};
+  \node[circle,draw=lvnavy,fill=lvbg,inner sep=1.8pt,font=\scriptsize] (v2) at (2.2,2.50) {$2$};
+  \node[circle,draw=lvnavy,fill=lvbg,inner sep=1.8pt,font=\scriptsize] (v3) at (1.45,1.35) {$3$};
+  \node[circle,draw=lvnavy,fill=lvbg,inner sep=1.8pt,font=\scriptsize] (v4) at (3.3,1.90) {$4$};
+  \node[circle,draw=lvamber,fill=lvsoftamber,inner sep=1.8pt,font=\scriptsize] (v5) at (4.5,1.90) {$5$};
+
+  \draw[->,thick,lvnavy] (v1) -- node[above,font=\tiny] {$t_1$} (v2);
+  \draw[->,thick,lvnavy] (v2) -- node[right,font=\tiny] {$t_2$} (v3);
+  \draw[->,thick,lvteal,dashed] (v3) -- node[left,font=\tiny] {$\min f(t_i)$} (v1);
+  \draw[->,thick,lvnavy] (v4) -- node[above,font=\tiny] {$t_4$} (v5);
+
+  % Arrow down to undirected matching + singletons
+  \draw[->,thick,lvslate] (2.6,1.18) -- (2.6,0.70);
+
+  \node[circle,draw=lvteal,fill=lvbg,inner sep=1.6pt,font=\scriptsize] (u1) at (0.60,0.32) {$1$};
+  \node[circle,draw=lvteal,fill=lvbg,inner sep=1.6pt,font=\scriptsize] (u2) at (2.15,0.32) {$2$};
+  \node[circle,draw=lvnavy,fill=lvbg,inner sep=1.6pt,font=\scriptsize] (u3) at (3.15,0.32) {$3$};
+  \node[circle,draw=lvnavy,fill=lvbg,inner sep=1.6pt,font=\scriptsize] (u4) at (4.00,0.32) {$4$};
+  \node[circle,draw=lvamber,fill=lvsoftamber,inner sep=1.6pt,font=\scriptsize] (u5) at (4.85,0.32) {$5$};
+
+  \draw[very thick,lvteal] (u1) -- (u2);
+  \node[below,font=\tiny,lvteal] at (1.375,0.12) {XOR pair};
+  \node[below,font=\tiny,lvnavy] at (4.00,0.12) {singletons $t'$};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Architecture of one-shot calibration timing across the seal cut $B$ and $\mathrm{BSC}(p)$ local terminal sensing. (b) Posterior-induced directed graph $i \to j$ for fixed seal label $u$: deleting the minimum-$f(t_i)$ arc in each directed cycle reduces the residual components to an undirected XOR matching plus singletons (Theorem~\ref{thm:early-late-rates}).}\label{fig:p1-protocols}
+\end{figure}
+
+\begin{theorem}[Menu-Packing Lemma]\label{thm:menu}
+Consider $n$ binary coordinates and arbitrary nonempty revealed live menus $J(w,i) \subseteq [n]$ under an unknown world $w$, with one fresh $\mathrm{BSC}(p)$ terminal read on any $j \in J(w,i)$. Call a nonempty subset $S \subseteq [n]$ \emph{admissible} if $J(w,i) \cap S \ne \emptyset$ for all $i \in S$ and all $w$, and let $\nu$ be the maximum number of pairwise disjoint admissible groups. Under deterministic sealing and arbitrary randomized decoding, whenever $p \le \epsilon < 1/2$ and
+\[
+  \eta = \frac{\epsilon - p}{1/2 - p} < \frac{1}{\max_{w,i} |J(w,i)|},
+\]
+the exact minimum archive width is
+\begin{equation}\label{eq:menu}
+  B = n - \nu.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix any deterministic seal $E:\{0,1\}^n \to \{0,1\}^B$ and any fiber $\mathcal{F} = E^{-1}(u)$. For each coordinate $i \in [n]$ that is nonconstant on $\mathcal{F}$ and each world $w$, consider any pair $x, y \in \mathcal{F}$ differing at target $i$ ($x_i \ne y_i$). On uniform choice of $\{x,y\}$, the decoder selects a probe $j \in J(w,i)$ (independently of whether the hidden input is $x$ or $y$, since $u$ is identical for both!). A probe $j$ with $x_j \ne y_j$ has minimum Bayes risk $p$, whereas an uninformative probe with $x_j = y_j$ has Bayes risk $1/2$. Writing $q_{\mathrm{bad}}$ for the total probability mass of probes $j \in J(w,i)$ with $x_j = y_j$, pointwise error $\le \epsilon$ on both $x$ and $y$ requires
+\[
+  p(1 - q_{\mathrm{bad}}) + \frac{1}{2} q_{\mathrm{bad}} \le \epsilon
+  \iff q_{\mathrm{bad}} \le \frac{\epsilon - p}{1/2 - p} = \eta.
+\]
+Let $j^* \in J(w,i)$ maximize the decoder's probe selection probability (which depends only on $(u,w,i)$, not on the hidden row in $\mathcal{F}$). Then its probability is at least $1/|J(w,i)| > \eta$, so $j^*$ cannot belong to the uninformative set for \emph{any} pair $(x,y) \in \mathcal{F}^2$ with $x_i \ne y_i$. Hence, for every $x, y \in \mathcal{F}$, $x_i \ne y_i \implies x_{j^*} \ne y_{j^*}$. By Lean~4 lemma \texttt{binary\_probe\_eq\_or\_complement} in \texttt{MenuBinaryCore.lean}, because coordinate $i$ is nonconstant on $\mathcal{F}$, the binary column $j^*$ coincides with column $i$ up to global complement on $\mathcal{F}$ ($x_{j^*} = x_i \oplus c$ for all $x \in \mathcal{F}$).
+
+Partition the nonconstant columns on $\mathcal{F}$ into equivalence classes under equality-or-complement. For each class $S$ and every $i \in S$ and world $w$, the separating probe $j^* \in J(w,i)$ belongs to $S$, so every equivalence class $S$ is admissible! Because every column in $S$ is determined up to complement by any single representative of $S$, each admissible class contributes at most $1$ free bit of variation within $\mathcal{F}$, and constant columns contribute $0$. Since the equivalence classes are pairwise disjoint, there are at most $\nu$ classes, so $|\mathcal{F}| \le 2^\nu$. Summing over at most $2^B$ fibers gives $2^n \le 2^{B+\nu}$, so $B \ge n - \nu$.
+
+For achievability, fix $\nu$ disjoint admissible groups $S_1,\dots,S_\nu$. In each $S_a$, pick an anchor $i_a \in S_a$ and store the $|S_a|-1$ relative XORs $X_j \oplus X_{i_a}$ ($j \in S_a \setminus \{i_a\}$); store all uncovered bits $X_k$ ($k \notin \bigcup_a S_a$) raw. Total width is $\sum_a (|S_a|-1) + (n - \sum_a |S_a|) = n - \nu$. At decode time, if $i \notin \bigcup_a S_a$, return the raw bit (error $0$); if $i \in S_a$, choose any $j \in J(w,i) \cap S_a$, probe $j$ (error $p$), and XOR with the stored relative parity $(X_i \oplus X_{i_a}) \oplus (X_j \oplus X_{i_a}) = X_i \oplus X_j$, giving error $p \le \epsilon$.
+\end{proof}
+
+\subsection{Stochastic Drift Deterministic Sealing}
+\label{sec:interv-drift}
+
+Specializing Theorem~\ref{thm:menu} to complete $G$ and stochastic drift $(h, l)$ yields a sharp deterministic timing reversal.
+
+\begin{proposition}[Deterministic Early vs.\ Late Reversal]\label{prop:det-drift}
+Suppose $G = K_d$, $p \le \epsilon$, $\eta = (\epsilon-p)/(1/2-p) < h/(d-1)$ (satisfied uniformly across all $0 \le q \le (d-1)/d$ whenever $\eta < 1/[d(d-1)]$).
+\begin{enumerate}
+  \item \textbf{Fixed late timing} attains exact width $B_{\mathrm{late}} = m\lceil d/2 \rceil$ across all $q$ (via adjacent XOR pairing in each group, incurring error $\le p$).
+  \item \textbf{Fixed early timing} satisfies
+  \[
+    m \le B_{\mathrm{early}} \le m + \lceil \log_2 d \rceil \quad \text{when } q \le (d-1)\eta,
+    \qquad
+    B_{\mathrm{early}} = md \quad \text{when } q > (d-1)\eta.
+  \]
+  Specifically, $B_{\mathrm{early}} = m$ when $p + (1-p)l \le \epsilon$; and at the opposite endpoint $l = \eta > 0$ with $h > l$ and $d \le 2^m$, the tagged upper bound is exact: $B_{\mathrm{early}} = m + \lceil\log_2 d\rceil$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For fixed late timing, take any fiber of a deterministic seal and suppose some target column $(g,i)$ is nonconstant on the fiber and has no same-group mate equal up to complement. Evaluate the decoder in world $\theta = i$. Conditional on $K = i$ (which occurs with probability $h$), choose an action $j \in [d] \setminus \{i\}$ maximizing the decoder's probe selection probability under $K = i$; by pigeonhole over the $d-1$ remaining coordinates, its selection probability is at least $1/(d-1)$. Because $(g,i)$ has no same-group mate equal up to complement on the fiber, there exists a pair in the fiber differing at $(g,i)$ while agreeing at $(g,j)$. Under $K = i$ (probability $h$), selecting $j$ yields Bayes error $1/2$ with probability at least $1/(d-1)$ and at least $p$ on every other probe, while under every realization $K \ne i$ (probability $1-h$), any probe still has Bayes error at least $p$. Total error on that differing pair is therefore at least $p + (1/2 - p)\frac{h}{d-1}$, which strictly exceeds $\epsilon$ since $\eta < h/(d-1)$. Hence every nonconstant column $(g,i)$ must have a same-group mate equal up to complement, so every equivalence class inside a fiber is either a singleton or has size $\ge 2$ within one group. Thus each group has at most $\lfloor d/2 \rfloor$ free bits, bounding every fiber by $2^{m\lfloor d/2\rfloor}$ and forcing $B_{\mathrm{late}} \ge md - m\lfloor d/2\rfloor = m\lceil d/2\rceil$. Adjacent XOR pairing (leaving one bit raw if $d$ is odd) attains error $\le p$ everywhere.
+
+For fixed early timing, first assume $h > \eta$ (guaranteed since $h \ge 1/d > 1/[d(d-1)] > \eta$). Inside a fixed $(u, \theta)$ cell, two rows agreeing on all $m(d-1)$ light columns ($j \ne \theta$) but differing at a heavy coordinate $(g,\theta)$ cannot be separated except by probing $(g,\theta)$, which erases with probability $h > \eta$ and incurs risk $\ge p + (1/2-p)h > \epsilon$. Hence the light columns uniquely determine the heavy bits in a fixed $(u,\theta)$ cell, so $B_{\mathrm{early}} \ge m$. If $q > (d-1)\eta$, then $l = q/(d-1) > \eta$, so even every light probe has erasure probability $\ge l > \eta$, forcing every single coordinate to be constant on each $(u,\theta)$ cell and yielding $B_{\mathrm{early}} = md$.
+
+When $q \le (d-1)\eta$, we have $l \le \eta$: storing $\theta$ ($\lceil\log_2 d\rceil$ bits) and the $m$ heavy bits $X_{g,\theta}$ gives error $0$ on heavy targets and error $p + (1/2-p)l \le \epsilon$ on light targets (probe self, guess fairly on erasure). In the stricter band $p + (1-p)l \le \epsilon$, omit the $\theta$ tag and store only the $m$ heavy bits $X_{g,\theta}$; always probe the requested coordinate $(g,i)$ directly and return the saved bit $X_{g,\theta}$ whenever the probe returns an erasure. On a heavy target ($i = \theta$), trusting the saved bit yields error $0$ regardless of erasure. On a light target ($i \ne \theta$), erasure ($K = i$) occurs with probability $l$ (incurring error at most $1$ when $X_{g,\theta} \ne X_{g,i}$) and success ($K \ne i$) occurs with probability $1-l$ (direct $\mathrm{BSC}(p)$ self-read, incurring error $p$), so worst-case error is at most $l + (1-l)p = p + (1-p)l \le \epsilon$.
+
+Finally, at $l = \eta > 0$, $h > l$, $d \le 2^m$, examine any label $u$ shared between two distinct worlds $\theta \ne \theta'$. In world $\theta$, consider light column $\theta'$ in any group $g$. If it is nonconstant on the $(u,\theta)$ cell, any differing pair has risk $\ge p + (1/2-p)l = \epsilon$, forcing every supported action under $K=\theta'$ to distinguish it; if no other light column agrees up to complement, the decoder must probe $\theta'$ itself, report successes faithfully, and guess fairly on blanks. That same decoder fails in world $\theta'$ since $h > l$! Thus in every group $g$, column $\theta'$ is either constant or equal up to complement to another light column on the $(u,\theta)$ cell, which caps the $(u,\theta)$ cell size at $2^{m(d-2)}$. Summing over $d$ worlds bounds any shared label by $d 2^{m(d-2)}$ world-history pairs, whereas a single-world label covers at most $2^{m(d-1)}$ pairs. Since $d 2^{m(d-2)} \le 2^{m(d-1)}$ (as $d \le 2^m$), covering all $d 2^{md}$ world-history pairs requires at least $d 2^m$ labels, or $m + \lceil\log_2 d\rceil$ bits.
+\end{proof}
+
+\subsection{Exact Asymptotic Randomized Rates via Cycle-Breaking Converse}
+\label{sec:interv-rates}
+
+We now take $m \to \infty$ at fixed $d$ and permit randomized encoding and decoding. Write $f(t) = 1 - h_2(t)$ for $t \in [0,1/2]$, and define the singleton and XOR-pair risk functions at erasure probability $a \in [0,1]$:
+\[
+  S_a(t) = a t + (1-a)\min(p, t), \qquad
+  P_a(t) = p + a(1-2p)t.
+\]
+A singleton record of distortion $t$ costs rate $f(t)$ and achieves risk $S_a(t)$ (trust the stored bit on erasure; take the better of stored bit vs.\ fresh read on success). A pair record of the XOR $X_{g,i} \oplus X_{g,j}$ at distortion $t$ costs $f(t)$ total ($f(t)/2$ per bit) and achieves risk $P_a(t)$ at an end with erasure rate $a$ (on live target, read self for error $p$; on dead target, read live mate and XOR with stored bit for error $p(1-t)+(1-p)t = p + (1-2p)t$).
+
+\begin{theorem}[Exact Asymptotic Early and Late Rate Regions]\label{thm:early-late-rates}
+Let $s_a(e)$ be the lower convex hull of $(S_a(t), f(t))$ for $t \in [0,1/2]$. As $m \to \infty$ at fixed $d$, the minimum asymptotic sealed rates per input bit (with vanishing slack, or zero error slack via a vanishing raw mixture) are:
+\begin{enumerate}
+  \item \textbf{Fixed early timing:}
+  \[
+    R_E(\epsilon) = \frac{s_h(\epsilon) + (d-1)s_l(\epsilon)}{d}.
+  \]
+  \item \textbf{Fixed late timing:} Over all undirected matchings in $G$ (assigning parameter $t \in [0,1/2]$ independently to each matched edge and unmatched singleton), form the convex hull of rate-and-risk vectors $(r, \{\mathrm{risk}_i(\theta)\}_{i,\theta\in[d]})$, where $r$ is the average rate per slot and $\mathrm{risk}_i(\theta)$ assigns $S_a(t)$ or $P_a(t)$ with $a = \Prb(K=i\mid \theta)$ ($a=h$ if $i=\theta$, $a=l$ otherwise). Then $R_L(\epsilon)$ is the minimum $r$ with $\max_{i,\theta}\mathrm{risk}_i(\theta) \le \epsilon$. On complete $G$, $R_L(\epsilon)$ is the lower hull of singleton $(S_h(t), f(t))$ and pair-per-bit $(P_h(t), f(t)/2)$ options with total paired coordinate fraction at most $2\lfloor d/2\rfloor / d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Early converse.} Test on $X \sim \mathrm{Unif}(\{0,1\}^n)$ and grant $\theta$ to the decoder as a genie. Fix a positive-probability seal label $u$ and world $\theta$. The conditional erasure rates $a_i = \Prb(K=i\mid \theta)$ are unchanged. Order the $n$ coordinates by nondecreasing erasure rate $a_i$, breaking ties arbitrarily, and apply the entropy chain rule. At coordinate $i$, condition also on all earlier coordinates $X_{<i}$ (denoting the conditional minority posterior probability of $X_i$ given $(u, X_{<i})$ by $t \in [0,1/2]$). Probing any earlier coordinate $j < i$ conveys no unknown payload information and incurs risk $\ge t$. Probing any later or equal coordinate $j \ge i$ (which has $a_j \ge a_i$) is dominated by a direct noisy read of $i$ followed by the post-processing kernel: writing $r_b = \Prb(X_j = 1 \mid X_i = b, u, X_{<i})$ for $b \in \{0,1\}$, define rows
+\begin{equation}\label{eq:inv-noise-kernel}
+  b_0 = p + (1-p)r_0 - p r_1, \qquad
+  b_1 = p + (1-p)r_1 - p r_0.
+\end{equation}
+Since $r_0, r_1 \in [0,1]$ and $p \in [0,1/2)$, we have $b_0 = p(1 - r_1) + (1-p)r_0 \in [0,1]$ and $b_1 = p(1 - r_0) + (1-p)r_1 \in [0,1]$. When $X_i = b \in \{0,1\}$, the $\mathrm{BSC}(p)$ observation $\tilde{X}_i$ equals $b$ with probability $1-p$ and $1-b$ with probability $p$. Passing $\tilde{X}_i$ through the stochastic post-processing kernel $\Prb(\text{out}=1 \mid \tilde{X}_i = c) = b_c$ ($c \in \{0,1\}$) yields output probability
+\[
+  (1-p)b_0 + p b_1 = p + (1-2p)r_0 \quad (X_i = 0), \qquad
+  p b_0 + (1-p)b_1 = p + (1-2p)r_1 \quad (X_i = 1),
+\]
+matching the exact conditional distribution of a $\mathrm{BSC}(p)$ read $\tilde{X}_j$ given $(u, X_{<i}, X_i)$. Thinning live successes of $i$ independently to probability $1-a_j \le 1-a_i$ matches the erasure rate $a_j$. And on a direct live read of $i$, the only deterministic binary decision rules are constants, identity, and complement, yielding minimum risk $\min(p,t)$. Thus conditional risk given $(u, X_{<i})$ is at least $S_{a_i}(t)$, while conditional entropy contribution is $h_2(t)$. Summing over coordinates gives $B \ge I(X;M\mid\theta) = n - H(X\mid M,\theta) \ge \sum_i f(t_i)$, and averaging over $u$, coordinates, and revealed prefixes proves the convexified lower bound $R_E(\epsilon)$.
+
+\textbf{Late converse (posterior-induced digraph cycle breaking).} Fix any seal label $u$. Because $M$ is independent of $(K,\theta)$, the posterior distribution of $X$ given $M=u$ is identical across all $(K,\theta)$. On a live target $i \ne K$, probing $i$ itself is Bayes-optimal with conditional error $\min(p, \mu_i)$, where $\mu_i \in [0,1/2]$ is the conditional minority mass of $X_i$ given $u$. On a dead target $K = i$, the Bayes-optimal rule is either a constant (error $\mu_i$) or a cross-read of an allowed neighbor $j \in N_G(i)$ (possibly complemented). Reorienting the cross-read to minimize disagreement $t_i = \Prb(X_i \ne \widetilde{X}_j \mid u) \le 1/2$, its error on $K=i$ is $p + (1-2p)t_i \le \mu_i$ (so on $K \ne i$, self-read has error $p$, giving total risk $P_{a_i}(t_i)$ on world $\theta$).
+
+Within each group $g \in [m]$, draw a directed arc $i \to j$ for every coordinate $i$ whose Bayes-optimal rule upon $K=i$ cross-reads neighbor $j$ (with parameter $t_i \le 1/2$). Every vertex has out-degree $\le 1$, so every weakly connected component terminates in either a constant-response root (out-degree $0$) or a directed cycle (Figure~\ref{fig:p1-protocols}(b)). Break each directed cycle by deleting an arc $i_* \to j_*$ minimizing $f(t_i)$ over the cycle, paying at most $1$ bit of conditional entropy at that new root $i_*$, and order the remaining vertices in each tree from the root outward. The root contributes at most $h_2(\mu_i)$ (or $1$ if broken from a cycle), and every remaining arc $i \to j$ contributes at most $h_2(t_i)$ by conditioning on its parent $j$. By subadditivity of conditional entropy across groups, the conditional information $d - H(X_g \mid M=u)$ in group $g$ is bounded below by
+\begin{equation}\label{eq:cycle-break}
+  \sum_{\text{roots}} f(\mu_i) + \sum_{\text{arcs}} f(t_i) - \sum_{\text{cycles}} \min_{i \in \text{cycle}} f(t_i).
+\end{equation}
+Now convert this digraph into a valid undirected matching plus singletons without increasing either rate or risk:
+\begin{itemize}
+  \item In each cycle (of length $\ge 2$), pick any two consecutive vertices $i, j$ and form an undirected XOR pair with parameter $t = \min(t_i, t_j)$. Its total rate cost is $f(t) = \max\{f(t_i), f(t_j)\} \le f(t_i) + f(t_j) - \min_{c \in \text{cycle}} f(t_c)$, matching the cycle's remaining contribution in~\eqref{eq:cycle-break}, and its risk at both $i$ and $j$ is $P_a(t) \le P_a(t_i), P_a(t_j)$ since both reads are legal on the undirected edge $\{i,j\} \in E(G)$.
+  \item Replace every other cross-reading vertex $i$ (either on a tree path or remaining on a broken cycle) by a singleton with parameter $t'_i = p + (1-2p)t_i \in [p, 1/2]$. Observe that $t'_i \ge t_i$ (so $f(t'_i) \le f(t_i)$) and
+  \[
+    S_a(t'_i) = a t'_i + (1-a)\min(p, t'_i) = a(p + (1-2p)t_i) + (1-a)p = p + a(1-2p)t_i = P_a(t_i)
+  \]
+  identically for every $a \in [0,1]$.
+  \item Keep all original constant roots as singletons at $\mu_i$ (risk $S_a(\mu_i)$).
+\end{itemize}
+Summing over groups and averaging over $u$ proves the convex-hull converse for $R_L(\epsilon)$---thus \emph{deriving} the XOR-pair matching architecture from scratch rather than imposing it.
+
+\textbf{Achievability and charged finite-list randomization.} Given any finite mixture of designs in the early or late hull, allocate proportional slices of the $m$ groups to each design (charging $\lceil\log_2 d\rceil$ bits for $\theta$ in the early case). Each length-$m'$ vector of singletons or pair XORs at distortion $t$ is compressed within Hamming radius $\lfloor m't \rfloor$ using $m' f(t) + O(\log m')$ bits via a fixed uniform covering codebook. To convert average distortion into pointwise worst-case guarantees over all $X, \theta, g, i$, apply a uniformly random group permutation and XOR mask (and a common slot permutation for complete-$G$ symmetrization). Sample a public roster of $L$ such transformations independently. By Hoeffding's inequality and a union bound over at most $2^n \cdot d \cdot n$ tests $(X,g,i)$ (note $\theta$ enters through the invariant drift law), taking
+\[
+  L > \frac{n\ln 2 + \ln(dn) + 1}{2\delta^2}
+\]
+guarantees simultaneous slack $\delta$. Storing the uniformly drawn list index inside $B$ costs $\lceil\log_2 L\rceil = O(\log m)$ bits for polynomially small $\delta$ (and $\delta \to 0$ is absorbed by a vanishing mixture of exact raw bits).
+\end{proof}
+
+\subsection{Strict Advantage of Private Timing Randomization}
+\label{sec:mixing}
+
+Suppose now the encoder may select timing $T \in \{\mathrm{early}, \mathrm{late}\}$ before observing $\theta$ (charging the $1$-bit timing record inside $B$), subject to a \textbf{hard uniform per-branch rate cap} $R$ (i.e., $B \le nR$ in \emph{both} timing branches, so bits cannot be borrowed across early and late realizations).
+
+\begin{theorem}[Timing Mixing Separation]\label{thm:mixing}
+Under symmetric drift $(h,l)$ on $G = K_d$ and a hard per-branch rate cap $R$:
+\begin{enumerate}
+  \item Adaptive dependence of $T$ on the payload $X$ cannot enlarge the limiting rate--risk region beyond independent private timing randomization.
+  \item Form the early hull of $(S_h(u), S_l(v), [f(u)+(d-1)f(v)]/d)$ and the late hull of $(S_h(t), S_l(t), f(t))$ and $(P_h(t), P_l(t), f(t)/2)$ (with pair fraction $\le 2\lfloor d/2\rfloor/d$). First truncate \emph{each} hull at rate $r \le R$ and project onto the two-dimensional $(\text{high-orbit risk},\, \text{low-orbit risk})$ plane. The attainable limiting risk upper set at hard rate $R$ is the upward closure of the convex hull of these two rate-$R$-truncated projections.
+  \item Private timing mixing \textbf{strictly} beats both fixed early and fixed late timing: at $d=4$, $p=0.01$, $\epsilon=0.035$, $q=0.42$, mixing early (probability $3/8$) and late (probability $5/8$) achieves worst-case risk $\le 0.03471 < 0.035$ at hard rate $< \mathbf{0.29945}$ bits/slot, whereas every fixed early policy requires $> \mathbf{0.30933}$ bits/slot and every fixed late policy requires $> \mathbf{0.33559}$ bits/slot.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For necessity, test on $X \sim \mathrm{Unif}(\{0,1\}^n)$. Because $T$ is chosen before $\theta$ or $K$ is observed, for any timing branch $t \in \{\mathrm{early},\mathrm{late}\}$ occurring with probability $b_t > 0$, no conditional atom of $X$ given $T=t$ exceeds $2^{-n}/b_t$, so
+\[
+  H(X \mid T = t) \ge n - \log_2(1/b_t).
+\]
+Along any converging subsequence of policies, any branch with $b_t \to 0$ contributes zero to the limiting risk, while every branch with $b_t \ge c > 0$ incurs only $O(1) = o(n)$ entropy loss in the early and late converses of Theorem~\ref{thm:early-late-rates}. Because the hard seal cap $R$ applies on \emph{every} realization, each surviving branch $t$ must lie in its own rate-$R$-truncated hull, and convexifying across the two branches yields the convex hull of the two truncated projections. Conversely, drawing $T$ privately via an independent coin (paying $1$ bit in $B$) and executing the respective symmetric construction at rate $R$ attains any convex combination.
+
+For the explicit witness ($d=4$, $p=0.01$, $\epsilon=0.035$, $q=0.42$), we have $h = 1 - 0.42 = 0.58$ and $l = 0.42/3 = 0.14$.
+\begin{itemize}
+  \item \emph{Mixed policy:} With probability $3/8$, choose early timing, storing the heavy slot exact ($u=0$) and the three light slots as singletons at $t=0.35$. Its branch rate is $\frac{1}{4}[1 + 3(1-h_2(0.35))] \approx 0.299449 < 0.29945$ bits/slot, high-orbit risk $S_h(0) = 0$, and low-orbit risk $S_l(0.35) = 0.14(0.35) + 0.86(0.01) = 0.0576$. With probability $5/8$, choose late timing with two disjoint XOR pairs at $t=0.08$. Its branch rate is $(1-h_2(0.08))/2 \approx 0.298910 < 0.29945$ bits/slot, high-orbit risk $P_h(0.08) = 0.01 + 0.58(0.98)(0.08) = 0.055472$, and low-orbit risk $P_l(0.08) = 0.01 + 0.14(0.98)(0.08) = 0.020976$. The convex combination yields high-orbit risk $\frac{3}{8}(0) + \frac{5}{8}(0.055472) = 0.03467 \le 0.035$ and low-orbit risk $\frac{3}{8}(0.0576) + \frac{5}{8}(0.020976) = 0.03471 \le 0.035$.
+  \item \emph{Fixed early lower bound:} Because $S_a(t) \ge a t$, convexity and nonincreasing monotonicity of $f$ force $s_h(\epsilon) \ge f(\epsilon/h)$ and $s_l(\epsilon) \ge f(\epsilon/l)$, giving $R_E(\epsilon) \ge [f(0.035/0.58) + 3 f(0.035/0.14)]/4 > 0.30933$ bits/slot.
+  \item \emph{Fixed late lower bound:} Both singleton $(S_h(t), f(t))$ and pair $(P_h(t), f(t)/2)$ options satisfy rate $\ge f(t)/2$ and high-orbit risk $\ge ht$: trivially $S_h(t) \ge ht$, while for every $t \in [0, 1/2]$ at $p = 0.01$ and $h = 0.58$, $P_h(t) - ht = p - 2pht = 0.01 - 0.0116t > 0$. By convexity and nonincreasing monotonicity of $f$, every convex combination achieving high-orbit risk $\le \epsilon$ requires $R_L(\epsilon) \ge f(\epsilon/h)/2 > 0.33559$ bits/slot.
+\end{itemize}
+\end{proof}
+
+Note that in \texttt{intervention/replay.py}, across $27{,}456$ exact small risk evaluations ($d \in \{2,3,4,5\}$, $p \in \{0, 0.01\}$) and $540{,}000$ generated $52$-bit histories ($m=13, d=4, p=0.01, \epsilon=0.035$), both the deterministic drift jump ($13 \to 15 \to 52$ vs.\ $26$ at $q \in \{0.03, 15/98, 0.75\}$) and the stochastic early-vs-late endpoints ($\le 0.25$ vs.\ $\ge 0.38798$ at low drift; $\ge 0.41576$ vs.\ $\le 0.26229$ at high drift) are verified to exact precision.
+
+\subsection{Intervention Extensions: Directed Graphs, General Alphabets, Reuse, and Audits}
+\label{sec:interv-ext}
+
+Eight companion modules under \texttt{intervention/} generalize Theorems~\ref{thm:early-late-rates} and~\ref{thm:mixing} (Table~\ref{tab:interv-ext}):
+\begin{enumerate}
+  \item \textbf{Directed repair graphs (\texttt{DIRECTED.md}):} When repair permissions $i \to j$ form an arbitrary directed graph, the posterior cycle-breaking converse extends by retaining \emph{vertex-disjoint directed cycles} of length $k \ge 2$ with an even-parity error distribution $P$ on $\{0,1\}^k$ at rate $k - 1 - H(P)$ and risk $p + a_i(1-2p)t_i$. Odd-parity error laws $b=1$ are dominated by even-parity laws $b=0$ via the Gibbs maximum-entropy dual $\Phi_b(t) = \inf_{\lambda_i \ge 0} [\lambda\cdot t + \log_2 Z_b(\lambda)]$, where $Z_b(\lambda) = [\prod_i(1+2^{-\lambda_i}) + (-1)^b \prod_i(1-2^{-\lambda_i})]/2$ satisfies $Z_0 \ge Z_1$.
+  \item \textbf{General alphabets, exposed vs.\ hidden stopping (\texttt{ONLINE.md}, \texttt{FAMILIES.md}):} On arbitrary finite alphabets $A$, worlds $\Theta$, and pre-stream context $c \sim \pi_\theta(c)$:
+  \begin{itemize}
+    \item Under a \emph{hidden stop} (observer does not see memory labels), the exact minimum rate is $R_{\mathrm{hidden}} = \sup_P \inf_{(W_c) \text{ satisfying (H)}} \max_c I_P(X; U_c)$, attained in unknown-horizon streaming using $O(\mathrm{polylog}\,m)$ working bits and $m\,\mathrm{polylog}(m)$ time via growing microblocks with greedy covering. Notice the minimax order $\sup_P \inf_{(W_c)}$ cannot in general be swapped: \texttt{FAMILIES.md} §4 constructs a two-context erasure channel where fixed type-independent kernels incur $>0.40292$ bits/input versus the exact hidden optimum $0.393780\dots$.
+    \item Under an \emph{exposed stop} (observer sees $c$ and the current memory state before deciding when to stop), the exact rate is the least $R$ admitting $z_c \in \conv\{v \in [0,1]^{\Theta_c} : \log_2 \tau^*(H_c(v)) \le R\}$ with $\sum_c \pi_\theta(c) z_{c\theta} \le e_\theta$, where $\tau^*(H_c(v))$ is the fractional covering number of safe cells $C \subseteq A$. In the one-outage calibration problem ($d=4, p=0.01, \epsilon=0.035, q=0.75$), hidden stopping costs $\le 0.26229$ bits/input while exposed stopping costs $0.5$ bits/input (rising to $1.0$ vs.\ $0.393780\dots$ in the two-context binary channel).
+  \end{itemize}
+  \item \textbf{Second-order finite-marginal synthesis (\texttt{MARGINALS.md}):} Requiring a single $B$-bit message to synthesize an output $Y^n$ whose every $k$-coordinate marginal ($|J| \le k$ fixed) matches $\prod_{i\in J} W(y_i \mid x_i)$ \emph{exactly} for every $x^n$ yields $B_n(\mu) = n I(\mu) + r_j\sqrt{n V(\mu)} + o(\sqrt{n})$ and $B_n = nC + r_j\sqrt{n V_{\max}} + o(\sqrt{n})$, where $j = \lceil k/2\rceil$ and $r_j$ is the largest root of the monic probabilists' Hermite polynomial $\mathrm{He}_j$ ($0$ for $k=1,2$; $1$ for $k=3,4$; $\sqrt{3}$ for $k=5,6$; $\sqrt{3+\sqrt{6}}$ for $k=7,8$), proved via Gaussian quadrature on $\mathrm{He}_j$ and halfspace moment-hull interpolation.
+  \item \textbf{Adaptive $k$-query reuse (\texttt{REUSE.md}):} Answering $k$ distinct adaptive queries on the \emph{same} $n$-bit record with joint success criterion (all $k$ correct) and finite mode transitions $P_{b,a,y,e}$ gives exact limiting optimal success $S_k(R) = \min_\lambda \max_{\pi:\int f(d)\pi(dd)\le R} V_k(\lambda, b_0; \pi)$ via $k$-step Bellman recursion and random-conditioning total-correlation control $k(k-1)/(2t)$. For $k=2, L=1$ at $R=1/2$, heterogeneous distortion coding gives optimal joint error $\in (0.08211794, 0.08211795)$ versus $0.11002786\dots$ for a homogeneous precision code.
+  \item \textbf{Multi-deadline composition and boundary signals (\texttt{COMPOSE.md}, \texttt{SIGNALS.md}):} Across $T$ sequential stages with boundary state $(h,c)$ ($h$ hidden, $c$ public to controller) and finite boundary signal $y$ to the questioner, backward convex-homogeneous Bellman operators $F_t(p)$ (Theorem~H, uniting Theorems~F and~G) characterize exact feasibility across arbitrary mixed hidden/exposed stages, demonstrating that exposing intermediate boundaries or questioner-only side signals can double worst-case losses ($1/2$ vs.\ $1$; and $0.05045590$ vs.\ $0.125$ in \texttt{SIGNALS.md} §4).
+  \item \textbf{Weak conditional audits (\texttt{AUDIT.md}):} If the stopping observer does not see the checkpoint directly, but receives independent conditional samples $Z_t \sim (1-\rho_t)P_{0,t} + \rho_t P_{1,t}$ of true conditional risk $\rho_t$, let $J_t = \E_{Q_t}[((P_{1,t}-P_{0,t})/Q_t)^2]$ ($Q_t = (P_{0,t}+P_{1,t})/2$). By a predictable multiplicative-weights stopping subroutine and Snell-envelope epoch smoothing, $\sum_t J_t = \infty$ collapses the rate to the \emph{full checkpoint exposure} region, whereas $\sum_t J_t < \infty$ recovers the hidden-label region via Pinsker's inequality on $\sum_{t>N} J_t / 8$. For symmetric noise $b_t = c t^{-\gamma}$, the transition occurs at $\gamma = 1/2$, whereas for rare positive-only alarms ($a_t=0$), it shifts to $\gamma = 1$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.1cm}X@{}}
+\toprule
+\textbf{Module} & \textbf{Extension Axis} & \textbf{Exact Law / Characterization} \\
+\midrule
+\texttt{DIRECTED.md} & Directed repair graphs $G$ & Vertex-disjoint directed $k$-cycles with even-parity Gibbs dual $\Phi_b(t) = \inf_\lambda [\lambda\cdot t + \log_2 Z_b(\lambda)]$; $Z_0 \ge Z_1$ eliminates odd parity \\
+\texttt{ONLINE.md} & Streaming \& exposed stopping & Hidden unknown-horizon streaming in $O(\mathrm{polylog}\,m)$ work bits; exposed rate via $\conv(V_L(R)\cup V_E(R))$ and fractional cover $\tau^*$ \\
+\texttt{FAMILIES.md} & Arbitrary alphabets \& context $c$ & $R_{\mathrm{hidden}} = \sup_P \inf_{W_c} \max_c I_P(X;U_c)$ vs.\ exposed $\conv D_c(R)$; type-adaptive vs.\ fixed kernel ($0.393780$ vs.\ $>0.40292$) \\
+\texttt{MARGINALS.md} & Exact $k$-marginal synthesis & $B_n(\mu) = nI(\mu) + r_{\lceil k/2\rceil}\sqrt{nV(\mu)} + o(\sqrt{n})$, Hermite roots $r_j$ \\
+\texttt{REUSE.md} & $k$ adaptive distinct queries & $S_k(R) = \min_\lambda \max_{\int f\le R} V_k(\lambda, b_0; \pi)$; $k=2, L=1, R=1/2$ yields $(0.08211794, 0.08211795)$ vs.\ $0.11002786\dots$ \\
+\texttt{COMPOSE.md} / \texttt{SIGNALS.md} & $T$-stage deadlines \& signals $y$ & Backward convex-homogeneous operator $F_t(p)$ (Theorems~F, G, H) \\
+\texttt{AUDIT.md} & Weak conditional audit $Z_t$ & Kakutani--Hellinger dichotomy: $\sum J_t = \infty \implies$ full exposure rate; $\sum J_t < \infty \implies$ hidden rate \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of structural extensions in \texttt{research/lv5-open-dec17/intervention/}.}\label{tab:interv-ext}
+\end{table}
+
+%======================================================================
+\section{Online Credit Accounting and Persistent-State Pricing}
+\label{sec:adaptation}
+%======================================================================
+
+In Sections~\ref{sec:information} and~\ref{sec:intervention}, calibration and reads served a single delayed query. We now investigate what happens over an infinite horizon of repeated packets when unused experiment credits accrue over time, proving that \textbf{where the credit ledger is stored} governs the achievable error frontier.
+
+\subsection{Protocol, Pathwise Safety, and Single-Packet LP Duality}
+\label{sec:adapt-protocol}
+
+Fix a finite task alphabet of admissible pairs $u = (x,i)$ (record $x$, query $i$), a deterministic target $g(x,i)$, and bounded loss $\ell \in [0,1]$ for ordinary answers (with loss $0$ on $g(x,i)$). Nature fixes an oblivious sequence $(x_t, i_t, \theta_t)_{t \ge 1}$ with hidden mode $\theta_t \in [m]$ ($m \ge 2$) and public initialization $\theta_0$. Let $K_j$ count mode switches in prefix $1\dots j$ (including any transition from $\theta_0$ at $t=1$).
+
+At each tick $t \ge 1$ (Figure~\ref{fig:p1-credit-loop}(a)):
+\begin{enumerate}
+  \item Carrying persistent boundary state $U_{t-1}$ (which accounts for \emph{all} mutable cross-tick state: counters, credit ledgers, clocks, seeds, epoch indices, and learned parameters), the controller observes $x_t$ and seals a $B$-bit label $M_t \in \{0,1\}^B$ before $i_t$ arrives (retaining $U_{t-1}$ read-only until query $i_t$).
+  \item After seeing $i_t$, the controller picks a first sensor in $[m]$: matching $\theta_t$ returns $g(x_t,i_t)$ for free; missing returns an unmistakable erasure flag and reveals $\theta_t$ (automatic for $m=2$, explicit telemetry for $m > 2$). Upon a miss, the controller may either output an ordinary answer from memory or spend \textbf{one credit} for a guaranteed exact second read.
+  \item The controller updates $U_{t-1} \to U_t$ using $(M_t, i_t, \text{miss flag}, \theta_t, \text{action})$ and fresh private coins. Crucially, there is \emph{no} external budget meter, wall clock, query archive, or attempt-then-refuse service: the controller itself must admit every paid read before issuing it.
+\end{enumerate}
+
+Fix rational contracts $0 < \kappa \le \beta \le 1$ and $0 \le a \le 1$:
+\begin{itemize}
+  \item \textbf{Performance scope ($K_j \le \kappa j$):} Evaluated on every sequence with $K_j \le \kappa j$ for all prefixes $j \ge 1$, measuring
+  \[
+    J = \limsup_{T \to \infty} \sup_{\text{perf.\ seqs}} \frac{1}{T}\E\!\sum_{t=1}^T \ell_t.
+  \]
+  \item \textbf{Physical safety scope ($K_j \le \beta j$):} Hard prefix spending $A_j \le a j$ must hold \textbf{pathwise} on every supported trajectory and every sequence with $K_j \le \beta j$ for all prefixes $j \ge 1$, where $A_j$ counts paid second reads through tick $j$.
+\end{itemize}
+Let $V_{\mathrm{bank}}$ be the infimum of $J$ over autonomous controllers with growing persistent state $U$, and $V_{\mathrm{fin}}$ the infimum over autonomous controllers whose boundary state set $U$ is fixed and finite (independent of $T$).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.86,>=Stealth]
+% Panel (a): Online boundary state loop
+\begin{scope}[xshift=0cm,yshift=0cm]
+  \node[font=\footnotesize\bfseries,lvnavy,anchor=west] at (-0.1,3.55) {(a) Tick-$t$ boundary \& credit admission};
+  \draw[fill=lvbg,draw=lvnavy,rounded corners=2pt,thick] (0.0,1.95) rectangle (2.55,3.10);
+  \node[align=center,font=\scriptsize] at (1.275,2.525) {Boundary $U_{t-1}$\\($Q$, ledger, epoch)};
+
+  \draw[fill=lvsoftamber,draw=lvamber,rounded corners=2pt,thick] (2.85,1.95) rectangle (4.80,3.10);
+  \node[align=center,font=\scriptsize] at (3.825,2.525) {Packet Cut\\$M_t \in \{0,1\}^B$};
+
+  \draw[fill=lvbg,draw=lvteal,rounded corners=2pt,thick] (5.10,1.95) rectangle (8.45,3.10);
+  \node[align=center,font=\scriptsize] at (6.775,2.525) {Query $i_t$, Sensor\\hit $\to$ free $g(x_t,i_t)$\\miss $\to$ $\theta_t$, $z_t \in \{0,1\}$};
+
+  \draw[->,thick,lvnavy] (2.55,2.525) -- (2.85,2.525);
+  \draw[->,thick,lvnavy] (4.80,2.525) -- (5.10,2.525);
+  \draw[->,thick,lvteal] (6.775,1.95) -- (6.775,0.62) -- (1.275,0.62) -- (1.275,1.95);
+  \node[align=center,font=\scriptsize,lvteal,fill=white,inner sep=2pt] at (4.025,0.62) {Update $U_t$: $Q'=(Q+z-s)_+$ \& hard $A_j \le aj$};
+  \node[font=\scriptsize,lvslate] at (3.825,1.30) {Record $x_t$ arrives};
+  \draw[->,thick,lvslate] (3.825,1.50) -- (3.825,1.95);
+\end{scope}
+
+% Panel (b): Path-shortening quiet-prefix converse
+\begin{scope}[xshift=9.0cm,yshift=0cm]
+  \node[font=\footnotesize\bfseries,lvnavy,anchor=west] at (-0.1,3.55) {(b) Quiet-prefix cycle erasure ($S$-state)};
+  % Top timeline
+  \draw[thick,lvnavy] (0.2,2.55) -- (7.2,2.55);
+  \draw[thick,lvnavy] (0.2,2.4) -- (0.2,2.7);
+  \draw[thick,lvnavy] (1.6,2.4) -- (1.6,2.7);
+  \draw[thick,lvnavy] (4.3,2.4) -- (4.3,2.7);
+  \draw[thick,lvnavy] (7.2,2.4) -- (7.2,2.7);
+  \node[above,font=\scriptsize,lvnavy] at (0.9,2.62) {$h$ quiet};
+  \node[above,font=\scriptsize,lvamber] at (2.95,2.62) {cycle erasure};
+  \node[above,font=\scriptsize,lvteal] at (5.75,2.62) {$L$ i.i.d.\ dual suffix};
+  \draw[fill=lvsoftamber,draw=lvamber,opacity=0.6] (1.6,2.43) rectangle (4.3,2.67);
+
+  % Cycle loop illustration
+  \draw[->,thick,lvamber] (2.05,2.40) .. controls (2.35,1.95) and (3.25,1.95) .. (3.55,2.40);
+  \node[font=\tiny,lvamber] at (2.80,1.76) {identical state $U$};
+
+  % Bottom shortened timeline
+  \draw[->,thick,lvslate] (4.35,1.55) -- (4.35,1.08);
+  \draw[thick,lvteal] (1.0,0.78) -- (7.2,0.78);
+  \draw[thick,lvteal] (1.0,0.63) -- (1.0,0.93);
+  \draw[thick,lvteal] (2.2,0.63) -- (2.2,0.93);
+  \draw[thick,lvteal] (4.2,0.63) -- (4.2,0.93);
+  \draw[thick,lvteal] (7.2,0.63) -- (7.2,0.93);
+  \node[below,font=\scriptsize,lvnavy] at (1.6,0.65) {$h$};
+  \node[below,font=\scriptsize,lvamber] at (3.2,0.65) {$\le S-1$};
+  \node[below,font=\scriptsize,lvteal] at (5.7,0.65) {$L$ suffix (safe under $\beta$)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Autonomous boundary loop separating packet cut $B$, persistent credit/debt state $U$, and pathwise safety admission $A_j \le aj$. (b) Quiet-prefix cycle erasure (Theorem~\ref{thm:credit}): deleting boundary-state cycles after the first $h$ quiet ticks preserves the exact distribution of the $L$-tick suffix while remaining inside the safety drift cap $\beta$.}\label{fig:p1-credit-loop}
+\end{figure}
+
+Define a deterministic \emph{fallback code} $c$ as an encoder $\{0,1\}^* \to \{0,1\}^B$ and decoder outputting either an ordinary answer (loss $e_c(u) \in [0,1]$, $z_c(u)=0$) or a second-read request ($z_c(u)=1$, $e_c(u)=0$). Over mixed codes $\pi \in \Delta(\mathrm{codes})$, define the single-packet minimax price curve and its Fenchel--Legendre conjugate:
+\begin{equation}\label{eq:LP-duality}
+  L_B(\lambda) = \min_{\pi \in \Delta(\mathrm{codes})} \max_u \E_{c \sim \pi}\big[e_c(u) + \lambda z_c(u)\big],
+  \qquad
+  F_B(s) = \sup_{\lambda \ge 0}\big\{ L_B(\lambda) - \lambda s \big\}.
+\end{equation}
+Because a never-request code is always feasible and $L_B(\lambda) \le 1$ (so $\lambda > 1$ is dominated by $\lambda = 1$), finite minimax and linear programming duality give
+\[
+  F_B(s) = \sup_{\mu \in \Delta(\mathcal{U})} \min_{\pi :\, \E_{\mu,\pi}[z] \le s} \E_{\mu,\pi}[e].
+\]
+Thus $F_B$ is nonnegative, nonincreasing, convex, $1$-Lipschitz, bounded by $1$, and vanishes for $s \ge 1$.
+
+\subsection{Credit-Ledger versus Finite-State Frontier}
+\label{sec:adapt-frontier}
+
+\begin{theorem}[Credit-Ledger vs.\ Finite-State Frontier]\label{thm:credit}
+Set $\gamma = 1 - 1/m$, $p = \min(\kappa, \gamma)$, and $d = \min(\beta, \gamma)$. Then
+\begin{equation}\label{eq:credit-frontier}
+  V_{\mathrm{bank}} = p F_B(a/p), \qquad V_{\mathrm{fin}} = p F_B(a/d).
+\end{equation}
+For fixed task alphabet and rational costs, $V_{\mathrm{bank}}$ is attained using $O(\log T)$ persistent bits through tick $T$ (plus fixed code-index storage). Conversely, any autonomous controller achieving a uniform strict improvement over $V_{\mathrm{fin}}$ for all sufficiently large $T$ must have $\Omega(T)$ distinct reachable boundary states through tick $T$ (at least $\log_2 T - O(1)$ persistent bits).
+\end{theorem}
+
+\begin{proof}[Complete Proof of the Path-Shortening Converse]
+First observe it suffices to analyze $\kappa \le \gamma$ (so $p = \kappa$): if $\kappa > \gamma$, the class of sequences with $K_j \le \gamma j$ is a subset of the performance class (yielding the lower bound), and the finite-state controller below for $\beta \ge \gamma$ attains $\gamma F_B(a/\gamma)$ even on unrestricted sequences (yielding the upper bound).
+
+Fix any $\lambda \ge 0$ and let $\mu_\lambda$ be a dual worst-case prior on task pairs $u = (x,i)$ attaining $L_B(\lambda)$ in the finite single-packet game. Take a large horizon $T$, set $w = T^{2/3}$, $L = \lfloor (pT - w)/\gamma \rfloor$, and $N = T - L$. Construct a random oblivious sequence as follows:
+\begin{itemize}
+  \item For ticks $t = 1,\dots,N$ (\emph{quiet prefix}), set $\theta_t = \theta_0$ with a fixed dummy pair $(x_0, i_0)$.
+  \item For ticks $t = N+1,\dots,T$ (\emph{i.i.d.\ suffix}), draw modes $\theta_t \sim \mathrm{Unif}([m])$ and pairs $u_t \sim \mu_\lambda$, all mutually independent and independent of the controller's private coins.
+\end{itemize}
+Notice that the mode-change indicators $\mathbf{1}\{\theta_t \ne \theta_{t-1}\}$ in the suffix are i.i.d.\ $\mathrm{Bernoulli}(\gamma)$. By Hoeffding's inequality and a union bound over all $L$ suffix prefixes $j \in [L]$, with probability $1 - L e^{-2 w^2 / L} = 1 - o(1)$, every suffix prefix of length $j$ has at most $\gamma j + w$ mode changes (the good event $\mathcal{G}$). On $\mathcal{G}$, for any $t = N + j$ ($j \le L$), total switches satisfy
+\[
+  K_{N+j} \le \gamma j + w = p(N+j) + (\gamma - p)j - pN + w \le p(N+j) + (\gamma - p)L - pN + w \le p(N+j),
+\]
+because $L \gamma \le pT - w \implies (\gamma - p)L - pN + w = \gamma L - pT + w \le 0$. Hence on $\mathcal{G}$ every sequence belongs to the performance class $K_t \le \kappa t$ (and can be continued past $T$ quietly).
+
+On every suffix tick $t > N$, regardless of which sensor the controller picks first, the miss probability is $\gamma$, independent of $(x_t, i_t)$, the sealed label, and the past; conditional on a miss, $\theta_t$ is uniform over the other $m-1$ modes. A hypothetical decoder can simulate that exact miss-telemetry distribution using fresh private coins and no extra knowledge of $\theta_t$, defining a valid single-packet fallback code on each tick. Hence for every $\lambda \ge 0$,
+\begin{equation}\label{eq:suffix-lb}
+  \E[\text{suffix loss} + \lambda A_{\mathrm{suffix}}] \ge L \gamma L_B(\lambda),
+\end{equation}
+and discarding the bad event $\mathcal{G}^c$ loses at most $(1+\lambda) L \Prb(\mathcal{G}^c) = o(T)$ (since no conditioning on $\mathcal{G}$ was needed in simulating misses).
+
+For any growing-state bank controller, on $\mathcal{G}$ pathwise safety caps $A_{\mathrm{suffix}} \le A_T \le aT$, so dividing~\eqref{eq:suffix-lb} by $T$ and letting $T \to \infty$ (with $L\gamma / T \to p$) gives $J \ge p L_B(\lambda) - a\lambda$. Taking $\sup_{\lambda \ge 0}$ yields $V_{\mathrm{bank}} \ge p F_B(a/p)$.
+
+Now suppose the controller has at most $S_T$ reachable boundary states through tick $T$. If $p = d$, then $p F_B(a/d) = p F_B(a/p) = V_{\mathrm{bank}}$, so the growing-bank converse above already yields $V_{\mathrm{fin}} \ge p F_B(a/d)$ and no controller can improve over $V_{\mathrm{fin}}$. To establish the finite-state lower bound and $\Omega(T)$-state converse when $V_{\mathrm{fin}} > V_{\mathrm{bank}}$, assume without loss of generality that $p < d = \min(\beta, \gamma)$, so in particular $p < \beta$. Define
+\[
+  h = \left\lceil \frac{(\gamma - \beta)_+ L + w}{\beta} \right\rceil.
+\]
+For all sufficiently large $T$, $h \le N$ strictly: when $\beta \ge \gamma$, we have $h = \lceil w/\beta\rceil = O(T^{2/3}) < (1 - p/\gamma)T - O(T^{2/3}) = N$ (as $p < d = \gamma$); when $\beta < \gamma$, we have $N - h = \big[(1 - p/\gamma) - \frac{\gamma-\beta}{\beta}\frac{p}{\gamma}\big]T - O(T^{2/3}) = \frac{\beta-p}{\beta}T - O(T^{2/3}) > 0$.
+
+Consider any realized state trajectory along the $N$-tick quiet prefix. Keep the first $h$ quiet ticks intact, and iteratively delete all boundary-state cycles in the remaining $N-h$ quiet ticks (Figure~\ref{fig:p1-credit-loop}(b), formally verified in Lean~4 by \texttt{Credit.eraseCycles}, \texttt{Credit.distinctBound}, and \texttt{Credit.shortenedBudget} in \texttt{adaptation/Credit.lean}). This yields a supported shortened quiet prefix of length $N' \le h + S_T - 1$ arriving at the \textbf{identical} boundary state $U_N$. Because the controller is autonomous (its transitions and suffix behavior depend only on $U_N$, not on an uncharged clock or past random tape), the suffix conditional distribution given $U_N$ is unchanged. Moreover, on the shortened path, for any prefix of length $N' + j$ ($j \le L$) under $\mathcal{G}$, the total switches satisfy
+\[
+  K_{N'+j}^{\mathrm{short}} \le \gamma j + w \le \beta h + \beta j \le \beta(N' + j),
+\]
+because $\beta h \ge (\gamma - \beta)_+ L + w \ge (\gamma - \beta)j + w$ for all $j \le L$. Thus the shortened path satisfies the \textbf{safety} drift cap $\beta$ (even if it violates the narrower performance cap $\kappa$). Pathwise safety on the shortened trajectory therefore enforces $A_{\mathrm{suffix}} \le a(L + h + S_T - 1)$ on $\mathcal{G}$. Dividing~\eqref{eq:suffix-lb} by $T$, using $L\gamma/T \to p$ and $(L+h)/T \to p/d$ (since $\beta \ge \gamma \implies d = \gamma$ and $h/T \to 0$, whereas $\beta < \gamma \implies d = \beta$ and $(L+h)/T \to \frac{p}{\gamma} + \frac{\gamma-\beta}{\beta}\frac{p}{\gamma} = \frac{p}{\beta}$), we obtain
+\[
+  J \ge p L_B(\lambda) - \frac{p}{d} a\lambda - \frac{a\lambda S_T}{T} - o(1).
+\]
+For fixed finite $S$, $S/T \to 0$ and taking $\sup_{\lambda \ge 0}$ proves $V_{\mathrm{fin}} \ge p F_B(a/d)$. For $T$-dependent state count $S_T$, if a controller improves uniformly over $V_{\mathrm{fin}}$ by $\Delta > 0$ for all large $T$, pick a finite $\lambda \ge 0$ achieving $p L_B(\lambda) - (p/d)a\lambda \ge V_{\mathrm{fin}} - \Delta/2$; then $a\lambda > 0$ and $a\lambda S_T / T \ge \Delta/2 - o(1)$, forcing $S_T = \Omega(T)$ (at least $\log_2 T - O(1)$ persistent bits).
+\end{proof}
+
+\subsection{Virtual Debt Achievability Across All Three Regimes}
+\label{sec:adapt-achievability}
+
+To prove matching upper bounds for~\eqref{eq:credit-frontier} across all three controller regimes without oracle feedback on true answer errors, we introduce a virtual debt queue updated solely on first-read misses.
+
+\begin{lemma}[Virtual Debt Potential and Epoch Tail Bound]\label{lem:virtual-debt}
+Fix a service ratio $s \in [0,1]$ and an epoch of at most $b \ge 1$ misses with step size $\eta = 1/\lceil\sqrt{b}\rceil$. Start at $Q_0 = 0$. Before each packet, select a mixed fallback code $\pi_t$ minimizing $L_B(\eta Q)$ independently of the forecast coin; if $\eta Q \ge 1$, select a never-request minimizer. On a hit, do not update $Q$; on the $j$-th miss ($1 \le j \le r \le b$), let $e_j, z_j$ be the realized intended ordinary error and intended request indicator, and update
+\[
+  Q_j = (Q_{j-1} + z_j - s)_+,
+\]
+even if the physical ledger refuses the request. Then on any oblivious sequence with fixed miss times:
+\begin{enumerate}
+  \item \textbf{One-step Lyapunov drift:} $\E[e_j + \frac{\eta}{2}(Q_j^2 - Q_{j-1}^2) \mid \text{past}] \le F_B(s) + \eta/2$.
+  \item \textbf{Maximal request discrepancy:} Every prefix discrepancy $\sum_{\ell=1}^k (z_\ell - s)$ is bounded above by $Q_k$, and
+  \[
+    \E\!\left[\max_{1 \le k \le r} Q_k\right] \le 2\sqrt{b(1 + 2/\eta)} = O(b^{3/4}).
+  \]
+  (Moreover, if $s > 0$, using $M = 1/(\eta s)$ and $Y = (Q-M)_+^2$ sharpens this to $\E\max_{k\le r} Q_k \le M + 2\sqrt{b} = O_s(\sqrt{b})$ and $\E\max_{k\le r}[\sum_{j\le k} e_j - k F_B(s)]_+ = O_s(\sqrt{b})$ via Doob's $L^2$ maximal inequality, as proved in \texttt{STRONG\_STOP.md}.)
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $Q_j = \max(0, Q_{j-1} + z_j - s)$ and $|z_j - s| \le 1$, we have $Q_j^2 \le (Q_{j-1} + z_j - s)^2 \le Q_{j-1}^2 + 2 Q_{j-1}(z_j - s) + 1$ (verified in integer-scaled arithmetic by \texttt{Credit.debtBound} in \texttt{adaptation/Credit.lean}). Multiplying by $\eta/2$ and taking conditional expectation given the past yields
+\[
+  \E\!\left[e_j + \frac{\eta}{2}(Q_j^2 - Q_{j-1}^2) \,\Big|\, \text{past}\right]
+  \le \E\big[e_j + \eta Q_{j-1} z_j \mid \text{past}\big] - \eta Q_{j-1} s + \frac{\eta}{2}
+  \le L_B(\eta Q_{j-1}) - \eta Q_{j-1} s + \frac{\eta}{2}
+  \le F_B(s) + \frac{\eta}{2}.
+\]
+Summing over $j = 1,\dots,r$ and noting $Q_r^2 \ge 0$ bounds total expected intended loss by $r(F_B(s) + \eta/2)$.
+
+For the maximal bound, since $Q_k - Q_{k-1} \ge z_k - s$, induction gives $\sum_{\ell=1}^k (z_\ell - s) \le Q_k$. Moreover, $Q_j^2 - Q_{j-1}^2 \le 2 Q_{j-1}(z_j - s) + 1 \le 2/\eta + 1$ whenever $Q_{j-1} \le 1/\eta$ (and whenever $\eta Q_{j-1} \ge 1$, the never-request minimizer sets $z_j = 0$ so $Q_j \le Q_{j-1}$). Let $\tau$ be the first miss $k \le r$ with $Q_k \ge y > 0$ (or $r$ if none). Then $\E[Q_\tau^2] \le r(1 + 2/\eta) \le b(1 + 2/\eta)$, so by Markov's inequality $\Prb(\max_{k\le r} Q_k \ge y) \le \min\{1, \frac{b(1+2/\eta)}{y^2}\}$. Integrating over $y \in (0,\infty)$ gives
+\[
+  \E\!\left[\max_{1 \le k \le r} Q_k\right] \le \int_0^{\sqrt{b(1+2/\eta)}} 1\,dy + \int_{\sqrt{b(1+2/\eta)}}^{\infty} \frac{b(1+2/\eta)}{y^2}\,dy = 2\sqrt{b(1+2/\eta)} = O(b^{3/4}).
+\]
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:credit} (Achievability in All Three Regimes)]
+Note first that a greedy physical ledger that accrues $a$ credits per tick and admits an intended request whenever balance $\ge 1$ guarantees $A_j \le aj$ pathwise on \emph{every} trajectory, and its cumulative number of refused requests through tick $T$ equals the largest positive prefix excess $\max_{1\le t\le T} (\sum_{h=1}^t z_h - \lfloor a t \rfloor)_+$ (by the greedy admission recursion, adding at most $1$ to actual loss per refusal).
+\begin{enumerate}
+  \item \textbf{Growing bank ($V_{\mathrm{bank}} \le p F_B(a/p)$):} Assume $\kappa \le \gamma$ (so $p=\kappa$). Predict the last observed mode $\theta_{t-1}$; its miss count at every prefix $j$ equals $K_j \le pj$ on performance paths. Run Lemma~\ref{lem:virtual-debt} with $s = \min(1, a/p)$ across doubling miss epochs of lengths $b_\ell = 2^{\ell-1}$ ($\ell = 1,2,4,\dots$). Because $s K_j \le a j$ on every performance prefix, expected total refusals through $T$ are bounded by $1 + \sum_{\ell : \sum < T} O(b_\ell^{3/4}) = O(T^{3/4}) = o(T)$, and total expected intended loss is at most $K_T F_B(s) + O(T^{3/4}) \le p T F_B(a/p) + O(T^{3/4})$. All counters, epoch lengths, and rational LP solutions at price $\eta Q$ require $O(\log T)$ persistent bits (plus fixed finite code index storage).
+  \item \textbf{Finite controller, $\beta < \gamma$ ($d = \beta$):} Predict the last observed mode. Partition misses into consecutive fixed-size blocks of $b$ misses (for an arbitrarily large fixed constant $b$). Issue zero paid reads in miss-group $1$, and allow at most $\lfloor s b \rfloor$ paid reads in each subsequent miss-group $j \ge 2$ where $s = \min(1, a/\beta)$. On any safety path ($K_t \le \beta t$), during miss-group $j$ the total number of misses is at least $(j-1)b + 1$, so $(j-1)sb \le s K_t \le s\beta t \le a t$; thus the hard physical cap $A_t \le at$ holds pathwise. Running one $b$-miss virtual debt epoch of Lemma~\ref{lem:virtual-debt} per group yields expected denials $\le O(b^{3/4}) + 1$ per completed paid group, and the first and final partial groups cost at most $2b$. Dividing by $T \to \infty$ gives $J \le p F_B(a/\beta) + O(b^{-1/4})$; taking $\inf_b$ matches $V_{\mathrm{fin}} = p F_B(a/d)$.
+  \item \textbf{Finite controller, $\beta \ge \gamma$ ($d = \gamma$):} Partition time into fixed-length calendar blocks of $b$ ticks, allowing zero paid reads in block $1$ and at most $\lfloor ab \rfloor$ paid reads in each subsequent block (trivially safe pathwise on every trajectory, even with arbitrary switches). Within each $b$-tick block, independently of the packet and code draws, maintain $v \in [0,1]$ (initialized at $v=0$) and predict the uniform mode with probability $v$ and the last mode with probability $1-v$. After observing the true switch indicator $k \in \{0,1\}$, update by projected online gradient descent~\cite{zinkevich2003}:
+  \[
+    v' = \mathrm{clip}_{[0,1]}\big(v - \eta(\gamma - k)\big), \qquad \eta = \frac{1}{\lceil\sqrt{b}\rceil}.
+  \]
+  Conditional expected miss probability is $k + v(\gamma - k)$. Comparing $(v' - v_*)^2$ to both constant comparators $v_* \in \{0,1\}$ telescopes to bound the expected block miss count $M$ by $\E M \le \min(K_{\mathrm{block}}, \gamma b) + O(\sqrt{b})$. Moreover, because $v$ updates purely from actual switches $k$ (not private prediction draws), on any fixed mode sequence the realized miss indicators in a block are independent Bernoulli variables, so $\Var(M) \le b/4$ and $\E(M - \gamma b)_+ \le \sqrt{\E[(M-\gamma b)_+^2]} = O(\sqrt{b})$ (using $\E M \le \gamma b + O(\sqrt{b})$). Running one virtual debt epoch of Lemma~\ref{lem:virtual-debt} at $s = \min(1, a/\gamma)$ on the realized misses in each $b$-tick block caps expected denials per block at $O(b^{3/4}) + 1 + s\E(M - \gamma b)_+ = O(b^{3/4})$ (since $s\gamma \le a$). Summing over blocks and using $\min(K_{\mathrm{block}}, \gamma b) \le \min(\kappa T, \gamma T) = pT$ yields $J \le p F_B(a/\gamma) + O(b^{-1/4})$; taking $\inf_b$ matches $V_{\mathrm{fin}}$.
+\end{enumerate}
+\end{proof}
+
+\subsection{Many-Bit Threshold Shift and Content-Dependent Representation Value}
+\label{sec:adapt-many-content}
+
+\begin{corollary}[Many-Bit Binary Sealing Threshold]\label{cor:binary-credit}
+In the repeated $n$-bit coordinate-query task ($x_t \in \{0,1\}^n$, delayed query $i_t \in [n]$, zero-one loss, $B = \lfloor nR \rfloor$), for $0 \le s < 1$,
+\begin{equation}\label{eq:binary-credit}
+  \lim_{n \to \infty} F_B(s) = (1-s)\,h_2^{-1}\!\left(\left[1 - \frac{R}{1-s}\right]_+\right),
+\end{equation}
+where $h_2^{-1}$ maps $[0,1] \to [0,1/2]$. Consequently, at $\kappa = 1/4$, $\beta = 1$, $a = 1/16$, and $m = 2$ ($\gamma = 1/2$, $p = 1/4$, $d = 1/2$, so $a/p = 1/4$ and $a/d = 1/8$):
+\begin{itemize}
+  \item A growing-credit-ledger controller achieves vanishing error ($\lim F_B(1/4) = 0$) at sealing rate $R \ge 1 - 1/4 = \mathbf{3/4}$.
+  \item Every fixed finite-state autonomous controller forces $\lim F_B(1/8) > 0$ until sealing rate reaches $R \ge 1 - 1/8 = \mathbf{7/8}$ (and at $R = 3/4$, $\lim V_{\mathrm{fin}}/p = \lim F_B(1/8) = \frac{7}{8} h_2^{-1}(1/7) \approx 0.00443028 > 0$).
+\end{itemize}
+\end{corollary}
+
+\begin{proof}
+For the lower bound, test on uniform independent $X \sim \mathrm{Unif}(\{0,1\}^n)$ and $I \sim \mathrm{Unif}([n])$ with a dual code mixture $\pi$ satisfying $\E[z] \le s$ and $\E[e] = F_B(s)$. Conditioning on the shared code index and sealed message $M$, each coordinate $i \in [n]$ is either requested ($z_i$) or guessed ($1-z_i$, error $e_i$). Setting $w_i = \min\{e_i, (1-z_i)/2\}$ and $z = \frac{1}{n}\sum_{i=1}^n z_i \le s$, $e = \frac{1}{n}\sum_{i=1}^n e_i$, $w = \frac{1}{n}\sum_{i=1}^n w_i \le e$, subadditivity of conditional entropy and binary Fano yield
+\begin{align*}
+  R \ge \frac{B}{n}
+  &\ge \frac{1}{n}\sum_{i=1}^n (1-z_i)\!\left(1 - h_2\!\left(\frac{w_i}{1-z_i}\right)\right) \\
+  &\ge (1-z)\!\left(1 - h_2\!\left(\frac{w}{1-z}\right)\right)
+  \ge (1-z)\!\left(1 - h_2\!\left(\min\left\{\frac{e}{1-z},\frac{1}{2}\right\}\right)\right),
+\end{align*}
+where the second inequality applies Jensen's inequality to the jointly convex perspective function $\phi(u,w) = (1-u)(1 - h_2(w/(1-u)))$ on $\{(u,w): 0 \le u < 1, 0 \le w \le (1-u)/2\}$ (extended continuously by $\phi(1,0) = 0$). Inverting $1 - h_2$ gives $e \ge (1-z)\, h_2^{-1}([1 - R/(1-z)]_+)$, and nonincreasing monotonicity in $z \le s$ proves $\liminf F_B(s)$ is at least the RHS of~\eqref{eq:binary-credit}.
+
+For achievability, reserve $\lfloor sn \rfloor$ erased coordinates and Hamming-cover the remaining coordinates using blocks of length $\ell = \lfloor\log_2 n\rfloor$ and radius $\lfloor D\ell \rfloor$, choosing a fixed public list of $\lceil (\ell+1) 2^\ell / V_\ell(D) \rceil$ centers (size $2^{\ell(1 - h_2(D)) + o(\ell)}$). Keep the short tail of length $< \ell$ raw. Before encoding, rotate the $n$-bit vector by a uniformly random cyclic offset in $[n]$ and XOR every retained full block with the \emph{same} uniform $\ell$-bit dither (storing both seeds in $O(\log n)$ boundary state bits, or taking $T \to \infty$ first at fixed $n$ and allocating $O(\log n)$ shared code selection bits in $U$). Every fixed $(x, i)$ then lands uniformly in a uniformly masked block, ensuring uniform pointwise request rate $s$ and pointwise error $D$ on non-erased positions, matching~\eqref{eq:binary-credit} as $n \to \infty$ and $D \downarrow h_2^{-1}([1 - R/(1-s)]_+)$.
+\end{proof}
+
+\begin{theorem}[Strict Value of Content-Dependent Representation Updates]\label{thm:content-update}
+Consider a $3$-class packet ($x \in \{0,1,2\}$, single classification query, $B = 1$, wrong-answer losses $(1, 1, 1/5)$ on classes $(0,1,2)$, effective credit ratio $s = 1/4$). Adaptive virtual-debt switching between two $1$-bit codes achieves $F_1(1/4) = \mathbf{1/20}$ per miss. By contrast, \emph{every} content-independent encoding schedule (allowing arbitrary time-varying, randomized, and mode-dependent encoding maps whose distribution does not adapt to past packet content or decoder requests, even when paired with an omniscient adapting decoder) incurs per-miss loss at least
+\begin{equation}\label{eq:content-gap}
+  \min_{0 \le r \le 1} \max\!\left(\frac{13}{140} - \frac{3r}{35},\; \frac{r}{2} - \frac{1}{8}\right) = \frac{5}{82} > \frac{1}{20},
+\end{equation}
+yielding a strict gap of at least $\frac{5}{82} - \frac{1}{20} = \frac{9}{820}$ per miss (i.e.\ $\ge 9p/820$ overall).
+\end{theorem}
+
+\begin{proof}
+Set $c = 1/5$. Define two deterministic $1$-bit codes:
+\begin{itemize}
+  \item \textbf{Code A:} Map $\{0,1,2\} \mapsto \{0,1\}$ by $0 \mapsto 0$, $1 \mapsto 1$, $2 \mapsto 1$; decode $0 \mapsto 0$, $1 \mapsto 1$ (zero requests, loss $1/5$ on class $2$, $0$ on classes $0,1$).
+  \item \textbf{Code B:} Isolate class $2$: map $2 \mapsto 0$, $\{0,1\} \mapsto 1$; on label $0$ output $2$ (loss $0$), on label $1$ request a second read ($z=1$, loss $0$).
+\end{itemize}
+At any price $\lambda \ge 0$, mixing Code A with probability $\frac{\lambda}{\lambda + c}$ and Code B with probability $\frac{c}{\lambda + c}$ incurs cost $\frac{c\lambda}{\lambda + c}$ on class $2$ (from A) and $\frac{c\lambda}{\lambda + c}$ on classes $0,1$ (from B's request). Thus $L_1(\lambda) \le \frac{c\lambda}{\lambda + c}$. Subtracting $\lambda/4$ gives $\frac{c\lambda}{\lambda + c} - \frac{\lambda}{4} \le \frac{c}{4} = \frac{1}{20}$ identically because $\frac{1}{4}(c+\lambda)^2 - c\lambda \ge 0 \iff (\lambda-c)^2 \ge 0$ (verified in Lean~4 by \texttt{Credit.adaptiveUpper}). Conversely, at $\lambda = 1/5$ and prior $\mu = (1/4, 1/4, 1/2)$, any deterministic $1$-bit code must merge two classes into one label; merging $\{0,1\}$ pays $1/4$ (or $\lambda/2 = 1/10$ to request), while merging $2$ with $0$ or $1$ pays $\min(1/4, (1/2)\cdot(1/5)) = 1/10$ (or $\lambda(1/4+1/2) = 3/20$ to request). Thus $L_1(1/5) = 1/10$, so $F_1(1/4) = 1/10 - (1/5)(1/4) = 1/20$.
+
+Now consider any content-independent encoding schedule in the i.i.d.\ uniform-mode suffix of the path-shortening converse (Theorem~\ref{thm:credit}). Because the encoder map distribution on any fixed mode path is independent of past packets and requests, let $r \in [0,1]$ be the expected fraction of suffix ticks on which the encoder's $1$-bit map isolates class $2$ from $\{0,1\}$ (i.e.\ maps $2$ to one label and $\{0,1\}$ to the other). Crucially, $r$ is \emph{common} to both packet test distributions below because the mode sequence distribution is identical.
+\begin{enumerate}
+  \item \emph{Test 1 ($\lambda_1 = 1/5$, prior $\mu_1 = (1/7, 1/7, 5/7)$):} Every class has weighted error mass $1/7$ (since $(5/7)(1/5) = 1/7$). On a tick where class $2$ is isolated, class $2$ pays $0$ while the merged pair $\{0,1\}$ pays at least $\min(1/7, 2\lambda_1/7) = 2/35$ (requesting on both costs $2/35$, answering one costs $1/7$). On a tick where class $2$ is merged with $0$ or $1$, the ambiguous label must contain one of $\{0,1\}$ and $2$, costing at least $\min(1/7, 1/7, \lambda_1(1/7 + 5/7)) = 1/7$. Thus expected price-weighted cost per miss is at least $r(2/35) + (1-r)(1/7) = 1/7 - 3r/35$. Subtracting $\lambda_1 s = 1/20$ gives per-miss loss $\ge 1/7 - 1/20 - 3r/35 = 13/140 - 3r/35$.
+  \item \emph{Test 2 ($\lambda_2 = 1/2$, prior $\mu_2 = (1/2, 1/2, 0)$):} Whenever class $2$ is isolated ($r$), classes $0$ and $1$ share a label, incurring cost $\min(1/2, \lambda_2) = 1/2$. Thus expected price-weighted cost is at least $r/2$; subtracting $\lambda_2 s = 1/8$ gives per-miss loss $\ge r/2 - 1/8$.
+\end{enumerate}
+Both lower bounds hold simultaneously even if the decoder adapts arbitrarily to all past history. Taking the maximum of the two bounds and minimizing over $r \in [0,1]$ equates $13/140 - 3r/35 = r/2 - 1/8$, giving intersection $r = 61/164$ and minimum $5/82 > 1/20$ (verified in Lean~4 by \texttt{Credit.scalarCodeCertificate}, \texttt{Credit.staticLower}, and \texttt{Credit.dynamicStrict}).
+\end{proof}
+
+\subsection{Adaptation Extensions: Drift Pareto, Handoffs, Audits, and Bundle Coverage}
+\label{sec:adapt-ext}
+
+The remaining modules under \texttt{adaptation/} develop four major extensions of the credit-accounting framework (Table~\ref{tab:adapt-ext}):
+
+\begin{enumerate}
+  \item \textbf{Unknown-drift Pareto, multi-tier menus, and continuum regret (\texttt{PARETO.md}, \texttt{TIERS.md}, \texttt{CONTINUUM.md}, \texttt{DRIFT\_REGRET.md}):} When the controller does not know which drift promise $p_j \in \{p_1 < \dots < p_k\} \subset (0,\gamma)$ holds, define the exposure coordinate $x_j = \frac{\gamma p_j}{\gamma - p_j}$ ($x_0 = 0$), spacing $w_i = x_i - x_{i-1}$, budget cap $b_j = a(1+x_j/\gamma)$, and loss cap $d_j = J_j(1+x_j/\gamma)$. By a multi-segment quiet-prefix burst converse and a priority-tier virtual-queue scheduler using quiet counter $N_t = \max_{u\le t}(u - M_u/\gamma)$, targets $(J_1,\dots,J_k)$ are simultaneously achievable iff there exist $1 \ge s_1 \ge \dots \ge s_k \ge 0$ satisfying
+  \[
+    \sum_{i\le j} w_i s_i \le b_j \qquad \text{and} \qquad \sum_{i\le j} w_i F_B(s_i) \le d_j \qquad (\forall j \in [k]).
+  \]
+  In the two-cap case ($k=2$), this simplifies to the exact Pareto curve $H(s) = r p F_B(s) + (1-r)\gamma F_B(\sigma)$ ($r = (\gamma-q)/(\gamma-p)$, $\sigma = (a-rps)/((1-r)\gamma)$), which in the $3$-class packet ($a=1/18, p=1/8, q=2/9, \gamma=1/2$) gives an irreducible ignorance price of $1/405$ ($1/360$ low forces $11/810$ high vs.\ $1/90$ informed) and minimax excess in $(0.00097780275, 0.00097780276)$. In the three-tier witness ($p=(1/8,2/9,1/3)$), the middle constraint $143/1944$ strictly binds past the endpoints ($1/18$ and $43/648$). Over the continuum $p \in [0,\gamma]$, letting $g$ be the greatest nonnegative convex minorant of $J$ with $g(0)=0, g(\gamma)\le \gamma f_0$ and $E(x) = (1+x/\gamma)g(\frac{\gamma x}{\gamma+x})$ with left derivative $e(x)$, a single controller attains $J(p)$ uniformly iff $\int_0^\infty [G(e(y)) - b]_+ dy \le a$, where $G$ is the left inverse of $F_B$ and $b = \min(1, a/\gamma)$. On the $3$-class task ($a=1/18, \gamma=1/2$), uniform additive drift regret $D_*$ satisfies $0.00171225021 < D_* < 0.00171225024$ (vanishing iff $F_B$ is affine on $[b,s_*]$).
+
+  \item \textbf{Priced handoff (\texttt{COMPOSITION.md}):} When an initial $N$-tick quiet preamble spends $C_N = \lfloor cN\rfloor$ units for an early calibration reading $y(p)$ and hands a deterministic tag $z=h(y)$ to the late-query controller, each tag cluster $S = \{p_1<\dots<p_k\}$ is jointly feasible iff $\sum_{j=1}^k w_j [G(e_j) - a'/\gamma]_+ \le a' - c'$ ($a'=a/r$, $c'=c/r$). On the $3$-class task ($a=1/20, r=1$), $I(\{1,2,3\}) = 1391/27000 > 1/20$ even with a free silent arm, whereas a $1$-bit coarse arm ($c=1/1000$) succeeds while an expensive full-identification arm ($c=1/25$) fails—and no private randomization between skipping and full calibration can cure the deficit.
+
+  \item \textbf{Noisy-telemetry robust handoff, priced blind audits, and fallible references (\texttt{ROBUST\_\allowbreak HANDOFF.md}, \texttt{PRICED\_\allowbreak AUDIT.md}, \texttt{FALLIBLE\_\allowbreak REFERENCE.md}):} When the first-read flag $f_t$ and imputed mode telemetry $\widetilde{\theta}_t$ are noisy and paid repeats only certify truth with conditional probability $q$, substituting the certified-receipt curve $F_q$ yields a pathwise-safe controller with an explicit additive error decomposition in $D_T$ (mode errors), $E_T^+, E_T^-$ (false erasures and silent mismatches), $W_T^{(1)}, W_T^{(2)}$ (wrong accepted first/reference replies), and signed shortage $S_T(q) = \sum b_h(q - I_h^{\mathrm{good}})$. A blinded, separately escrowed Horvitz--Thompson confidence sequence ($\pi_t$ locked before the draw) bounds these audit metrics uniformly over all stopping times, and for a fallible reference kernel $Q_v(z\mid x)$, target loss $\ell$ is identifiable iff $\ell \in \operatorname{range}(Q_v^\top)$ (with binary score range $|\ell(1)-\ell(0)|/\TV(Q_0, Q_1)$), exposing a common-mode counterexample where marginal calibration agrees ($1/10$) while conditional primary error jumps from $0$ to $1/5$.
+
+  \item \textbf{Joint and asymmetric bundle coverage (\texttt{COMPLEMENTARY\_\allowbreak BUNDLES.md}, \texttt{JOINT\_\allowbreak BUNDLES.md}, \texttt{ASYMMETRIC\_\allowbreak BUNDLES.md}, \texttt{FREE\_\allowbreak PURCHASE.md}, \texttt{GRAPH\_\allowbreak BUNDLES.md}, \texttt{FOREST\_\allowbreak COVERAGE.md}, \texttt{UNICYCLE\_\allowbreak COVERAGE.md}):} For precommitted differential probe bundles $Y_j = X_j \oplus U$ (common unknown mask $U$ within each acquisition window) under zero-wrong-answer abstention:
+  \begin{itemize}
+    \item Single $m$-point group ($k$ probes, $B$-bit seal): exact worst-pair coverage is $\binom{\min(k,B+1)}{2}/\binom{m}{2}$, giving long-run hard-budget rate $\rho_{\mathrm{late}} = \frac{\binom{L}{2}}{\binom{m}{2}}\min(1,a/L)$ ($L=\min(m,K,B+1)$) versus $\min(1,a/2)$ (early) and $\min(1,a/m)\phi_B(m)$ (exposed label).
+    \item Two-group joint seals and asymmetric weights: for equal capacities $u=v$ (or large weights), linear relative bitmaps are optimal ($H(r)$ obeys dyadic concavity $\Delta_{r+1} \le 2\Delta_r$). For unequal widths $(k_1,k_2) = (3,5)$, $B=3$, and weights $(8/5, 1)$, dyadic concavity breaks and a nonlinear $8$-label partition achieves $61/10 > 6$ (and $241/40 > 6$ under free subset purchase at average cost $5$).
+    \item Arbitrary effective graphs $H$: rank-constrained edge density $h(r) = \max\{|F| : F \subseteq E(H), r_H(F) \le r\}$ yields exact bitmap characterizations on forests (uniform matroid polytope with DP oracle), unicycles, and cactus graphs ($h(r) = s + \max\{j : \sum_{\ell=1}^j d_\ell \le s\}$).
+  \end{itemize}
+\end{enumerate}
+
+\begin{proposition}[Synthetic $4{,}194{,}304$-Packet Replay Verification, \texttt{adaptation/replay.py}]\label{prop:adapt-replay}
+At the binary repeated-packet test point ($\kappa=1/4$, $\beta=1$, $a=1/16$, $m=2$), across $16$ oblivious stress paths totaling $4{,}194{,}304$ generated $4{,}096$-bit packets per policy, an explicit non-optimal cyclic omission code incurred $425$ errors ($0.0101\%$) under the growing-bank virtual-debt controller, $65{,}093$ errors ($1.5519\%$) under wide-safety fixed time blocks, and $4{,}809$ errors ($0.1147\%$) under narrow-safety fixed miss blocks, while every audited prefix obeyed its declared physical cap (and running the narrow-safety policy on an all-switches all-requests out-of-class path violated the broad cap at tick $1{,}093$).
+\end{proposition}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.9cm}X@{}}
+\toprule
+\textbf{Module} & \textbf{Setting} & \textbf{Key Exact Result / Witness} \\
+\midrule
+\texttt{PARETO.md} & Two nested drift caps $p<q$ & $H(s) = r p F_B(s) + (1-r)\gamma F_B(\sigma)$; gap $1/405$ ($1/360 \to 11/810$); minimax excess $\in (0.00097780275, 0.00097780276)$ \\
+\texttt{TIERS.md} & $k$-tier drift menu $p_1<\dots<p_k$ & $\sum_{i\le j} w_i s_i \le b_j$, $\sum_{i\le j} w_i F_B(s_i) \le d_j$; interior binding $143/1944$ at $p_2$ \\
+\texttt{CONTINUUM.md} / \texttt{DRIFT\_\allowbreak REGRET.md} & Continuum $p\in[0,\gamma]$ & $\int_0^\infty [G(e(y))-b]_+ dy \le a$; $D_* \in (0.00171225021, 0.00171225024)$ \\
+\texttt{COMPOSITION.md} & Priced early calibration handoff & $I(S) \le a'-c'$; $1$-bit arm ($c=1/1000$) beats full arm ($c=1/25$) on $1391/27000 > 1/20$ \\
+\texttt{ROBUST\_\allowbreak HANDOFF.md} / \texttt{PRICED\_\allowbreak AUDIT.md} / \texttt{FALLIBLE\_\allowbreak REFERENCE.md} & Noisy telemetry, blind audits, fallible references & Pathwise safety + $D_T,E_T^\pm,W_T^{(1,2)},S_T(q)$ error split; Horvitz--Thompson CS; $\ell \in \operatorname{range}(Q^\top)$ and $0$ vs.\ $1/5$ common-mode trap \\
+\texttt{COMPLEMENTARY\_\allowbreak BUNDLES.md} / \texttt{JOINT\_\allowbreak BUNDLES.md} / \texttt{ASYMMETRIC\_\allowbreak BUNDLES.md} / \texttt{FREE\_\allowbreak PURCHASE.md} & Differential mask bundles & $\binom{\min(k,B+1)}{2}/\binom{m}{2}$; equal-width linear bitmap optimality vs.\ asymmetric nonlinear gap $61/10 > 6$ and $241/40 > 6$ \\
+\texttt{GRAPH\_\allowbreak BUNDLES.md} / \texttt{FOREST\_\allowbreak COVERAGE.md} / \texttt{UNICYCLE\_\allowbreak COVERAGE.md} & Effective graph $H$ coverage & Exact dyadic-concave rank frontiers for forests, unicycles, and cactus graphs \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of structural extensions in \texttt{research/lv5-open-dec17/adaptation/}.}\label{tab:adapt-ext}
+\end{table}
+
+%======================================================================
+\section{Lean 4.19.0 Verification Inventory, Exact Audits, and Non-Claims}
+\label{sec:verify}
+%======================================================================
+
+Every finite discrete algebraic and combinatorial step underlying Paper~01 is formalized in Lean~4.19.0 with \textbf{zero \texttt{sorry}} across all \textbf{15} Paper-01 Lean files verified in Cloud CI job \texttt{lean-r1-r47-core} (Table~\ref{tab:p1-lean}), and every finite numerical witness is reproduced by zero-dependency CPU audits (Table~\ref{tab:p1-audits}).
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\caption{Complete Lean~4.19.0 formal verification inventory across all 15 Paper-01 modules (0 \texttt{sorry}).}\label{tab:p1-lean}\\
+\toprule
+\textbf{Lean 4.19.0 Module} & \textbf{Core Theorems} & \textbf{Kernel-Checked Statement Scope} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lean 4.19.0 Module} & \textbf{Core Theorems} & \textbf{Kernel-Checked Statement Scope} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{MenuBinaryCore.lean} & \texttt{binary\_probe\_eq\_or\_\allowbreak complement} & Any binary probe separating all opposite-target pairs of a nonconstant target equals the target or its complement (axiom \texttt{propext}). \\
+\texttt{information/Replay.lean} & \texttt{replay\_exact}, \texttt{transcript}, \texttt{injective\_\allowbreak disclosure}, \texttt{one\_last\_rank}, \texttt{counted\_errors}, \texttt{parity\_transfer} & Prefix visibility equivalence for adaptive read trees, transcript path/output determinism, disclosure injectivity, exact $r+1$ last-rank counting, and XOR parity error transfer. \\
+\texttt{information/SafeTree.lean} & \texttt{path\_inj}, \texttt{nodup\_subset\_\allowbreak length}, \texttt{capacity}, \texttt{seal\_capacity}, \texttt{xor\_child\_sep}, \texttt{accumulated\_safe}, \texttt{local\_reuse}, \texttt{no\_collapsed\_branch} & Relative coset-tree certificates allowing local code reuse across parents, cardinal injection capacity bound, XOR reference cancellation, nested chain safety, and $4$-history $[2,1]$ impossibility control. \\
+\texttt{information/XorBasis.lean} & \texttt{repr\_unique}, \texttt{join\_unique}, \texttt{quotient\_\allowbreak transversal}, \texttt{phase\_code\_sep}, \texttt{duplicate\_iff\_\allowbreak dependent}, \texttt{span\_safe}, \texttt{reject\_distinct\_\allowbreak but\_dependent} & Linear independence of bitvector generators, exact $2^r$ quotient transversals, computable quotient-code separation, span closure of safety predicates, and dependent triple rejection. \\
+\texttt{information/matrix-chain/\allowbreak SafeTree.lean} & (Mirrors \texttt{SafeTree}) & Self-contained coset-tree capacity library for the \texttt{matrix-chain} Lean package. \\
+\texttt{information/matrix-chain/\allowbreak XorBasis.lean} & (Mirrors \texttt{XorBasis}) & Self-contained $\F_2$ basis and quotient transversal library for the \texttt{matrix-chain} Lean package. \\
+\texttt{information/matrix-chain/\allowbreak MatrixChain.lean} & \texttt{obs1\_fibre}, \texttt{obs2\_fibre}, \texttt{small\_fibre}, \texttt{large\_fibre}, \texttt{executable\_\allowbreak restore1/2}, \texttt{archive\_safe}, \texttt{arbitrary\_decoder\_\allowbreak needs\_four}, \texttt{reject\_wrong\_kernel}, \texttt{reject\_wrong\_\allowbreak blind\_rank} & Exact $5$-bit nested blind-space model ($U_1 \subset U_2$), $2$-bit executable linear archive restoration, $4$-label lower bound for arbitrary nonlinear decoders, and rank-mismatch negative controls. \\
+\texttt{information/Cofailure.lean} & \texttt{two\_erasure\_\allowbreak syndrome}, \texttt{same\_side\_\allowbreak distinguishes}, \texttt{edge\_endpoint\_\allowbreak exists} & Identifiability of two erased bits from distinct nonzero $\F_2$ syndrome columns, message separation under identical side values, and disjoint incident endpoint existence for distinct edges. \\
+\texttt{information/Geometry.lean} & \texttt{orbit\_preserved}, \texttt{anchored\_\allowbreak transitive\_kernel}, \texttt{loss\_path\_decode}, \texttt{different\_modes} & Orbit invariance under involutions, triviality of transitive reflection kernels with a singleton anchor, stripe-path XOR decoding, and modal-label separation under small overlap. \\
+\texttt{information/Metadata.lean} & \texttt{witness\_becomes\_\allowbreak guaranteed}, \texttt{full\_flip\_collides}, \texttt{cycle\_is\_not\_\allowbreak injective}, \texttt{toggle\_preserved\_\allowbreak by\_extension} & Conversion from witnessed to guaranteed two-variable dependence, non-injectivity of pure cyclic XOR maps, and preservation of guaranteed toggles under commuting face extensions. \\
+\texttt{information/ActionWidth.lean} & \texttt{unread\_pair\_\allowbreak collision}, \texttt{opposite\_support\_\allowbreak choices}, \texttt{partial\_budget\_\allowbreak lower}, \texttt{complement\_\allowbreak normalisation} & Stored-parity collision under target/mate flip, cross-color swap contradiction, alternating-read lower-bound arithmetic, and complement-normalized mask cancellation. \\
+\texttt{information/ActionError.lean} & \texttt{product\_natAbs\_\allowbreak bound}, \texttt{filtered\_product\_\allowbreak upper}, \texttt{fair\_flip\_averages}, \texttt{paid\_seed\_charge} & Even-moment bounded-product domination, all-plus coefficient maximality, fair-flip parity averaging, and exact shared-$m$-bit seed charge accounting. \\
+\texttt{information/JointFront.lean} & \texttt{light\_min}, \texttt{heavy\_min}, \texttt{minima\_attained}, \texttt{intensity\_mix}, \texttt{positive\_gap} & Integer-scaled $16\times$ light/heavy witness minima ($=9$), exact $3:1$ mixture slope cancellation ($=36$), and strict $9/8 > 1$ joint exponent gap. \\
+\texttt{information/Partition.lean} & \texttt{saturated\_common\_\allowbreak decoder}, \texttt{any\_screen\_change\_\allowbreak at\_tested\_group} & Saturated-fiber decoder equality across partitions and localization of active screening updates to the tested group. \\
+\texttt{adaptation/Credit.lean} & \texttt{suffix}, \texttt{eraseCycles}, \texttt{distinctBound}, \texttt{shortenedBudget}, \texttt{scalarCode\allowbreak Certificate}, \texttt{staticLower}, \texttt{dynamicStrict}, \texttt{amgmAux}, \texttt{adaptiveUpper}, \texttt{debtBound} & Quiet-prefix walk cycle erasure, $S$-state shortened-budget bound, exhaustive $128$-case $3$-class certificate, static $5/82$ vs.\ dynamic $1/20$ separation, and integer virtual-debt potential inequality. \\
+\end{longtable}
+}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.0cm}X@{}}
+\toprule
+\textbf{Audit Script} & \textbf{Deterministic CPU Verification Scope} \\
+\midrule
+\texttt{check\_menu\_core.mjs} & Exhausts $2{,}947{,}203$ pruned menu cells across $53$ $n=4$ fixtures matching $2^\nu$ exactly. \\
+\texttt{information/audit.py} & Checks $140$ ($k=4$) and $534{,}105$ ($k=5$) partition subsets; $552{,}960$ ordinary + $2{,}304$ post-extraction replay traces ($1/3$ padded vs.\ $1/2$ unpadded); $48$ crossover points ($K \le 1{,}048{,}576$, gap $< 0.095$); $49 \to 21$-bit witness across all $128 \times 8$ block--seed pairs and $24{,}696$ controller calls. \\
+\texttt{intervention/replay.py} & Evaluates $27{,}456$ exact small intervention risks ($d=2\dots 5, p\in\{0,0.01\}$), $540{,}000$ synthetic $52$-bit histories ($m=13$), and rational enclosures for the $d=4, q=0.42$ mixing witness. \\
+\texttt{adaptation/replay.py} & Checks $128$ scalar fallback codes, $66{,}066$ OGD forecast paths, $530$ pumping graphs ($1{,}570$ start cases), $0.00443028$ finite-state limit at $R=3/4$, and $4{,}194{,}304$ synthetic $4{,}096$-bit packets per policy ($0.0101\%$ bank, $1.5519\%$ finite-time, $0.1147\%$ finite-miss, out-of-class failure at tick $1{,}093$). \\
+\bottomrule
+\end{tabularx}
+\caption{Zero-dependency deterministic CPU audits reproducing Paper~01 finite witnesses.}\label{tab:p1-audits}
+\end{table}
+
+\begin{calloutbox}{Scope and Explicit Non-Claims}
+The Lean~4.19.0 modules formalize finite discrete, combinatorial, and accounting lemmas; they do \emph{not} formalize the continuous entropy inequalities, random covering-code theorems, or asymptotic limits, which remain analytic proofs in this monograph. Every model is a synthetic mathematical interface with declared hard bounds. No physical RF waveform dataset, measured device energy (joules), or learned neural/LLM host evaluation is claimed.
+\end{calloutbox}
+
+\begin{thebibliography}{99}\small
+\bibitem{ambainis1998} A.~Ambainis, A.~Nayak, A.~Ta-Shma, and U.~Vazirani, \emph{Dense quantum coding and quantum finite automata}, arXiv:quant-ph/9804043, 1998.
+\bibitem{nayak1999} A.~Nayak, \emph{Optimal lower bounds for quantum automata and random access codes}, Proc.\ FOCS, 1999 (arXiv:quant-ph/9904093).
+\bibitem{tamobarg2014} I.~Tamo and A.~Barg, \emph{A family of optimal locally recoverable codes}, IEEE Trans.\ Inf.\ Theory 60(8):4661--4676, 2014 (arXiv:1402.0916).
+\bibitem{tamobargfrolov2015} I.~Tamo, A.~Barg, and A.~Frolov, \emph{Bounds on the parameters of locally recoverable codes}, IEEE Trans.\ Inf.\ Theory 62(6):3070--3083, 2016 (arXiv:1506.07196).
+\bibitem{gopalan2011} P.~Gopalan, C.~Huang, H.~Simitci, and S.~Yekhanin, \emph{On the locality of codeword symbols}, IEEE Trans.\ Inf.\ Theory 58(11):6925--6934, 2012 (arXiv:1106.3625).
+\bibitem{rawat2014} A.~S.~Rawat, A.~Mazumdar, and S.~Vishwanath, \emph{Cooperative local repair in distributed storage}, EURASIP J.\ Adv.\ Signal Process., 2015 (arXiv:1409.3900).
+\bibitem{shannon1959} C.~E.~Shannon, \emph{Coding theorems for a discrete source with a fidelity criterion}, IRE Nat.\ Conv.\ Rec., 1959.
+\bibitem{martinian2004} E.~Martinian, G.~W.~Wornell, and R.~Zamir, \emph{Source coding with distortion side information}, IEEE Trans.\ Inf.\ Theory 54(10):4638--4660, 2008 (arXiv:cs/0412112).
+\bibitem{blackwell1953} D.~Blackwell, \emph{Equivalent comparisons of experiments}, Ann.\ Math.\ Statist.\ 24(2):265--272, 1953.
+\bibitem{blackwell1956} D.~Blackwell, \emph{An analog of the minimax theorem for vector payoffs}, Pacific J.\ Math.\ 6(1):1--8, 1956.
+\bibitem{permuter2011} H.~Permuter and T.~Weissman, \emph{Source coding with a side information ``vending machine''}, IEEE Trans.\ Inf.\ Theory 57(7):4530--4544, 2011 (arXiv:0904.2311).
+\bibitem{ong2014} L.~Ong, C.~K.~Ho, and F.~Lim, \emph{The single-uniprior index-coding problem}, IEEE Trans.\ Inf.\ Theory 62(6):3165--3182, 2016 (arXiv:1412.1520).
+\bibitem{arbabjolfaei2015} F.~Arbabjolfaei and Y.-H.~Kim, \emph{Structural properties of index coding capacity using fractional graph theory}, Proc.\ ISIT, 2015 (arXiv:1511.01050).
+\bibitem{lovasz1975} L.~Lov\'asz, \emph{On the ratio of optimal integral and fractional covers}, Discrete Math.\ 13(4):383--390, 1975.
+\bibitem{witsenhausen1976} H.~S.~Witsenhausen, \emph{The zero-error side information problem and chromatic numbers}, IEEE Trans.\ Inf.\ Theory 22(5):592--593, 1976.
+\bibitem{hamming1950} R.~W.~Hamming, \emph{Error detecting and error correcting codes}, Bell Syst.\ Tech.\ J.\ 29(2):147--160, 1950.
+\bibitem{gilbert1952} E.~N.~Gilbert, \emph{A comparison of signalling alphabets}, Bell Syst.\ Tech.\ J.\ 31(3):504--522, 1952.
+\bibitem{newman1991} I.~Newman, \emph{Private vs.\ common random bits in communication complexity}, Inf.\ Process.\ Lett.\ 39(2):67--71, 1991.
+\bibitem{macwilliams1977} F.~J.~MacWilliams and N.~J.~A.~Sloane, \emph{The Theory of Error-Correcting Codes}, North-Holland, 1977.
+\bibitem{szabowelzl2001} T.~Szab\'o and E.~Welzl, \emph{Unique sink orientations of cubes}, Proc.\ FOCS, 2001.
+\bibitem{penttila2022} T.~Penttila, \emph{Uniqueness of the inversive plane of order sixty-four}, Des.\ Codes Cryptogr.\ 90:827--834, 2022.
+\bibitem{dubhashi1996} D.~Dubhashi and D.~Ranjan, \emph{Balls and bins: A study in negative dependence}, Random Struct.\ Algorithms 13(2):99--124, 1998.
+\bibitem{zinkevich2003} M.~Zinkevich, \emph{Online convex programming and generalized infinitesimal gradient ascent}, Proc.\ ICML, 2003.
+\bibitem{fmg1992} M.~Feder, N.~Merhav, and M.~Gutman, \emph{Universal prediction of individual sequences}, IEEE Trans.\ Inf.\ Theory 38(4):1258--1270, 1992.
+\bibitem{shaviv2016} D.~Shaviv, P.-M.~Nguyen, and A.~\"Ozg\"ur, \emph{Capacity of the energy-harvesting channel with a finite battery}, IEEE Trans.\ Inf.\ Theory 62(11):6436--6458, 2016.
+\bibitem{kakutani1948} S.~Kakutani, \emph{On equivalence of infinite product measures}, Ann.\ Math.\ 49(1):214--224, 1948.
+\bibitem{snell1952} J.~L.~Snell, \emph{Applications of martingale system theorems}, Trans.\ Amer.\ Math.\ Soc.\ 73(2):293--312, 1952.
+\bibitem{smallwood1973} R.~D.~Smallwood and E.~J.~Sondik, \emph{The optimal control of partially observable Markov processes over a finite horizon}, Oper.\ Res.\ 21(5):1071--1088, 1973.
+\bibitem{horvitz1952} D.~G.~Horvitz and D.~J.~Thompson, \emph{A generalization of sampling without replacement from a finite universe}, J.\ Amer.\ Statist.\ Assoc.\ 47(260):663--685, 1952.
+\bibitem{freedman1975} D.~A.~Freedman, \emph{On tail probabilities for martingales}, Ann.\ Probab.\ 3(1):100--118, 1975.
+\bibitem{hoeffding1963} W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J.\ Amer.\ Statist.\ Assoc.\ 58(301):13--30, 1963.
+\bibitem{howard2021} S.~R.~Howard, A.~Ramdas, J.~McAuliffe, and J.~Sekhon, \emph{Time-uniform, nonparametric, nonasymptotic confidence sequences}, Ann.\ Statist.\ 49(2):1055--1080, 2021.
+\bibitem{csiszarkorner2011} I.~Csisz\'ar and J.~K\"orner, \emph{Information Theory: Coding Theorems for Discrete Memoryless Systems}, 2nd ed., Cambridge Univ.\ Press, 2011.
+\bibitem{besbes2015} O.~Besbes, Y.~Gur, and A.~Zeevi, \emph{Non-stationary stochastic optimization}, Oper.\ Res.\ 63(5):1227--1244, 2015.
+\bibitem{natarajan2013} N.~Natarajan, I.~S.~Dhillon, P.~Ravikumar, and A.~Tewari, \emph{Learning with noisy labels}, Proc.\ NeurIPS, 2013.
+\bibitem{huiwalter1980} S.~L.~Hui and S.~D.~Walter, \emph{Estimating the error rates of diagnostic tests}, Biometrics 36(1):167--171, 1980.
+\bibitem{edmonds1965} J.~Edmonds and D.~R.~Fulkerson, \emph{Transversals and matroid partition}, J.\ Res.\ Natl.\ Bur.\ Stand.\ B 69B(3):147--153, 1965.
+\end{thebibliography}
+
+\end{document}

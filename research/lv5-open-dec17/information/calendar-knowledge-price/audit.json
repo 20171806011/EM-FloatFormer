@@ -1,0 +1,21 @@
+{
+  "exact_circular_support_checks": 3550,
+  "partition_r_candidates": 1558,
+  "noiseless_optima": 84,
+  "delayed_hint_checks": 728,
+  "erasure_expected_widths_L8_p_1_3": {
+    "0": "8",
+    "1": "16/3",
+    "2": "32/9",
+    "3": "64/27",
+    "4": "136/81",
+    "5": "320/243"
+  },
+  "full_support_bitflip_transcript_counts": {
+    "0": 1,
+    "1": 2,
+    "2": 4,
+    "3": 8,
+    "4": 16
+  }
+}

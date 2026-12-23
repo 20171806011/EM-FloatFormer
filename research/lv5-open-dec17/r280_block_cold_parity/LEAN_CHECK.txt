@@ -1,0 +1,5 @@
+Lean 4.37.0; run: lean Finite.lean
+'oneWitness' does not depend on any axioms
+'oneReadGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'twoWitness' does not depend on any axioms
+'twoReadGrid' depends on axioms: [propext, Classical.choice, Quot.sound]

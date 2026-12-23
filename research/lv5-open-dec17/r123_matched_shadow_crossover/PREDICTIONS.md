@@ -1,0 +1,2 @@
+Exhaust N=4 raw/late/paired and independently shadow-shuffled roots. For one bucket, balanced two buckets, unbalanced two buckets and singleton buckets, independently compute the per-flip likelihood second moment and verify different flip contexts have cross moment one. Same-source shadow bias rises for smaller matching buckets; independently shuffled shadow remains λ/N for every visible label. Sparse v=0 transcript law must be exactly unchanged when v=3 is flipped. Synthetic arithmetic only.
+Replay: python audit.py | cmp - audit.json

@@ -1,0 +1,23 @@
+{
+  "colab_status_returncode": 0,
+  "colab_status_stdout": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\n[colab] No active sessions.",
+  "colab_usage_returncode": 0,
+  "colab_usage_stdout": "[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.8.0)\n[colab] Run 'colab update' to update.\n[colab] To silence this check, set \"enable_update_check\": false in ~/.config/colab-cli/settings.json\n\nCurrent balance: 2453.11 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+  "cu_balance_end": 2453.11,
+  "cu_balance_start": 2458.79,
+  "cu_consumed_net": 5.68,
+  "dry_run": false,
+  "gpu_tier": "L4",
+  "is_mock": false,
+  "mock": false,
+  "no_active_sessions_verified": true,
+  "released_utc": "2026-12-18T09:23:49Z",
+  "schema": "stage20_colab_gpu_release_receipt_v1",
+  "session_name": "stage20_l4",
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "started_utc": "2026-12-18T07:14:27Z",
+  "stop_attempts": 1,
+  "total_wall_seconds": 7762.16,
+  "zero_billing_verified": true
+}

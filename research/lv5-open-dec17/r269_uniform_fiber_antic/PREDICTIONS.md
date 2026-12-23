@@ -1,0 +1,1 @@
+Shell control only: at density 1/4 product surprisal is constant on the full shell, so its product mass q^w(1-q)^(n-w) times shell size gives affinity squared, and −2 log₂ affinity exactly equals KL from the uniform shell. Test for n16,32,64,128. This is not a general anti-concentration validation.

@@ -1,0 +1,16 @@
+{
+  "mask_cardinality_n16_k8": 12870,
+  "exact_bad_code_error": "1/4",
+  "score_errors_good_bad": [
+    "1/32",
+    "17/64"
+  ],
+  "finite_early_archive_upper": 14,
+  "finite_late_archive_lower": 16,
+  "bad_branch_checks": 1536,
+  "good_parity_checks": 1536,
+  "small_late_clique_and_coloring": 4,
+  "small_early_one_selected_bit_archive": 1,
+  "interior_early_exact": 0.5200768422,
+  "interior_late_lower": 0.6627099334
+}

@@ -1,0 +1,15 @@
+# Exact block region for a biased qualified resend mask
+
+Use R260's two independent fair source columns P,Q aligned by the public forecast; after sealing a hard nR-bit message, the actual mode per pair resends P with probability 1−p or Q with probability p, and queries the other bit later. The mode differences are independent of the payload and seal given preview. The joint reset port can use M and known public modes, but cannot rewrite M or send new payload to the reader. The entropy price is L=H(resend block | M,public modes and previews)/n in the permitted ideal joint conditional reset model; e is uniform late prediction's mean Hamming loss.
+
+With d(u)=h2^(-1)(u) on [0,1/2], exact closed asymptotic budget region is existence of u,v∈[0,1] with
+  u+v≥2−R,
+  L≥(1−p)u+pv,
+  e≥p d(u)+(1−p)d(v).
+This bounds budgets from above, not an assertion that every deliberately inefficient realization has exactly these achieved losses. Rate and tolerance limits are allowed.
+
+Converse: fix any public-chain order of the 2n raw bits and set t_l=H(X_l|M,preview,X_<l), with u,v their means in respective columns. Then entropy chain rule and hard width give u+v≥2−R. For a fixed mask, expand the conditional resend-block entropy, then separately give each term every earlier raw bit rather than only selected predecessors. This cannot increase entropy; mask independence lets the conditional entropy now equal t_l averaged over public preview/modes. Averaging the selected rows gives L≥(1−p)u+pv. Independently give each late decoder the entire earlier prefix as a genie; minimum error with it is no larger, while binary Fano lower bounds that error by d(t_l). Average by selection probabilities and apply convexity of d within each column. Both inequalities use the same ordered t_l, no assumption that residuals or decoder errors are independent. Any independent shared seed may be conditioned on throughout; still charge its availability.
+
+Achievability: separately fixed-length Hamming-rate-distortion code the two preview-refolded columns at rates 1−u,1−v using Shannon's classical theorem (1959, https://gwern.net/doc/cs/algorithm/information/1959-shannon.pdf). The concatenated indices fit asymptotic width and give late error ≤p d(u)+(1−p)d(v)+o(1). Predicted resend bits in either column have the same column-average error as their reconstructions (mask independent); subadditivity and per-column Fano bound aggregate conditional port entropy above by (1−p)u+pv+o(1). This closes the region at biased p under joint erase and offline coding, not memory-limited streaming or actual heat.
+
+For p=1/4,R=1, minimum L=1/4 forces u=0,v=1, with best late e=3/8. Pure preference for the more frequently asked column (u=1,v=0) gives error 1/8, worse than balanced d(1/2)≈0.110028; moving from balanced to u>1/2 further reduces error since its derivative along v=1−u is (2p−1)d'(1/2)<0. Thus error-optimal allocation is genuinely asymmetric but not exclusive. No physical data, devices, native model or actual energy.

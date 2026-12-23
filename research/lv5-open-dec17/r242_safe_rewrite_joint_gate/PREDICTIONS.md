@@ -1,0 +1,1 @@
+Eight equiprobable demand/preview-noise atoms. Identical demand/preview joint law and identical failure marginal. Paired equality probabilities 1 and 0. Aligned excesses 1/8 and 3/8; anti-aligned both 0. Tight cap 1/10 yields keep both versus rewrite both. At cap 1/6 the preview is worth 1/16 in aligned, zero in anti-aligned.

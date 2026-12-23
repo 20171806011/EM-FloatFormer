@@ -1,0 +1,46 @@
+{
+  "design": {
+    "basis": {
+      "exact_null": true,
+      "first_pair_equal": "1/2",
+      "predict_second_basis": "3/4",
+      "row_recovery": "9/16"
+    },
+    "coded_repeat": {
+      "exact_null": false,
+      "first_pair_equal": "5/8",
+      "predict_second_basis": "27/32",
+      "row_recovery": "729/1024"
+    },
+    "repeat": {
+      "exact_null": false,
+      "first_pair_equal": "5/8",
+      "predict_second_basis": "1/2",
+      "row_recovery": "3/8"
+    },
+    "single_check": {
+      "exact_null": false,
+      "first_pair_equal": "1/2",
+      "predict_second_basis": "3/4",
+      "row_recovery": "9/16"
+    }
+  },
+  "production": {
+    "(0, 1)": {
+      "minority": [
+        "1/2",
+        "1/2"
+      ],
+      "no_archive": "9/16",
+      "one_parity": "7/8"
+    },
+    "(1, 0)": {
+      "minority": [
+        "1/10",
+        "1/10"
+      ],
+      "no_archive": "361/400",
+      "one_parity": "199/200"
+    }
+  }
+}

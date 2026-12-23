@@ -1,0 +1,1 @@
+The 4096 phase machines yield absolute correlation integer ceiling 10. On the complete 96-atom panel raw, bounded legal, offline, bypass and wrong-root score 96,68,72,48,48. These are exact conditional contract predictions; do not replace a failed precondition with a fabricated 96.

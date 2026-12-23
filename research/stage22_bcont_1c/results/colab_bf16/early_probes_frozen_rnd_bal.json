@@ -1,0 +1,769 @@
+{
+  "checkpoint": null,
+  "domain_prefix": "EMFF_STAGE22_BCONT_1C_V1",
+  "is_mock": false,
+  "passed": true,
+  "probes": {
+    "extracted_layers": [
+      "Z",
+      "X",
+      "h0",
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "frontend_regime": "B-Cont-Fixed",
+    "frontend_trainable_params": 0,
+    "frontend_variant": "rnd_bal_strong",
+    "gate_mode": "frozen",
+    "layers": {
+      "X": {
+        "atomic_physical_state": {
+          "continuous_phase_4d_reg": {
+            "n_test": 576,
+            "n_train": 1152,
+            "test_mae": 0.0074401054033615315,
+            "test_mse": 0.0002625019245574544,
+            "test_r2": 0.9992686633463961,
+            "train_mae": 0.007706156425696615,
+            "train_r2": 0.9992673881013932
+          },
+          "jump_edge_reversal_binary": {
+            "chance": 0.5,
+            "n_test": 192,
+            "n_train": 384,
+            "num_classes": 2,
+            "test_acc": 0.75,
+            "test_correct": 144,
+            "train_acc": 0.75
+          }
+        },
+        "counterfactual_flip": {
+          "jump_slot_localization_4way": {
+            "chance": 0.25,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 4,
+            "test_acc": 0.375,
+            "test_correct": 6,
+            "train_acc": 0.75
+          },
+          "sign_flip_direction_2way": {
+            "chance": 0.5,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 2,
+            "test_acc": 0.5,
+            "test_correct": 8,
+            "train_acc": 0.59375
+          },
+          "test_cf_rel_l2_pair_rows_mean": 0.787676470821804,
+          "test_cf_target_cos_dist_mean": 0.9331241130518417
+        },
+        "directed_edge": {
+          "canonical_pair_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 32,
+            "train_acc": 1.0
+          },
+          "directed_axis_3way": {
+            "chance": 0.3333333333333333,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 3,
+            "test_acc": 0.3125,
+            "test_correct": 10,
+            "train_acc": 0.40625
+          },
+          "directed_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 0.4375,
+            "test_correct": 14,
+            "train_acc": 0.53125
+          }
+        },
+        "feature_dim": 2560,
+        "phase_class": {
+          "directed_phase_4way": {
+            "chance": 0.25,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 4,
+            "test_acc": 0.65625,
+            "test_correct": 21,
+            "train_acc": 0.71875
+          },
+          "pair_row_z4_4way": {
+            "chance": 0.25,
+            "n_test": 568,
+            "n_train": 1130,
+            "num_classes": 4,
+            "test_acc": 0.9278169014084507,
+            "test_correct": 527,
+            "train_acc": 0.9150442477876106
+          }
+        },
+        "slot": {
+          "row_identity_10way": {
+            "chance": 0.1,
+            "n_test": 1280,
+            "n_train": 2560,
+            "num_classes": 10,
+            "test_acc": 1.0,
+            "test_correct": 1280,
+            "train_acc": 1.0
+          },
+          "slot_start_blk_reg": {
+            "n_test": 448,
+            "n_train": 896,
+            "test_mae": 0.004370404167931733,
+            "test_mse": 4.865256507637255e-05,
+            "test_r2": 0.9993234782421445,
+            "train_mae": 0.004321160399042909,
+            "train_r2": 0.9993002974241784
+          },
+          "slot_validity_binary": {
+            "chance": 0.5,
+            "n_test": 512,
+            "n_train": 1024,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 512,
+            "train_acc": 1.0
+          }
+        }
+      },
+      "Z": {
+        "atomic_physical_state": {
+          "continuous_phase_4d_reg": {
+            "n_test": 576,
+            "n_train": 1152,
+            "test_mae": 0.007439686684398953,
+            "test_mse": 0.0002624877685558621,
+            "test_r2": 0.9992687027853558,
+            "train_mae": 0.007707790196525405,
+            "train_r2": 0.9992673808273997
+          },
+          "jump_edge_reversal_binary": {
+            "chance": 0.5,
+            "n_test": 192,
+            "n_train": 384,
+            "num_classes": 2,
+            "test_acc": 0.75,
+            "test_correct": 144,
+            "train_acc": 0.75
+          }
+        },
+        "counterfactual_flip": {
+          "jump_slot_localization_4way": {
+            "chance": 0.25,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 4,
+            "test_acc": 0.375,
+            "test_correct": 6,
+            "train_acc": 0.75
+          },
+          "sign_flip_direction_2way": {
+            "chance": 0.5,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 2,
+            "test_acc": 0.5,
+            "test_correct": 8,
+            "train_acc": 0.59375
+          },
+          "test_cf_rel_l2_pair_rows_mean": 0.7876774829961358,
+          "test_cf_target_cos_dist_mean": 0.9331274464105567
+        },
+        "directed_edge": {
+          "canonical_pair_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 32,
+            "train_acc": 1.0
+          },
+          "directed_axis_3way": {
+            "chance": 0.3333333333333333,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 3,
+            "test_acc": 0.3125,
+            "test_correct": 10,
+            "train_acc": 0.40625
+          },
+          "directed_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 0.4375,
+            "test_correct": 14,
+            "train_acc": 0.53125
+          }
+        },
+        "feature_dim": 24,
+        "phase_class": {
+          "directed_phase_4way": {
+            "chance": 0.25,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 4,
+            "test_acc": 0.65625,
+            "test_correct": 21,
+            "train_acc": 0.71875
+          },
+          "pair_row_z4_4way": {
+            "chance": 0.25,
+            "n_test": 568,
+            "n_train": 1130,
+            "num_classes": 4,
+            "test_acc": 0.9278169014084507,
+            "test_correct": 527,
+            "train_acc": 0.9150442477876106
+          }
+        },
+        "slot": {
+          "row_identity_10way": {
+            "chance": 0.1,
+            "n_test": 1280,
+            "n_train": 2560,
+            "num_classes": 10,
+            "test_acc": 1.0,
+            "test_correct": 1280,
+            "train_acc": 1.0
+          },
+          "slot_start_blk_reg": {
+            "n_test": 448,
+            "n_train": 896,
+            "test_mae": 0.0043748303480202035,
+            "test_mse": 4.8721185029460507e-05,
+            "test_r2": 0.9993225240706386,
+            "train_mae": 0.00432106323543654,
+            "train_r2": 0.9992996776125529
+          },
+          "slot_validity_binary": {
+            "chance": 0.5,
+            "n_test": 512,
+            "n_train": 1024,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 512,
+            "train_acc": 1.0
+          }
+        }
+      },
+      "h0": {
+        "atomic_physical_state": {
+          "continuous_phase_4d_reg": {
+            "n_test": 576,
+            "n_train": 1152,
+            "test_mae": 0.16150114831369894,
+            "test_mse": 0.0505458819790095,
+            "test_r2": 0.8591779612956789,
+            "train_mae": 0.1524294347831091,
+            "train_r2": 0.8669998864524703
+          },
+          "jump_edge_reversal_binary": {
+            "chance": 0.5,
+            "n_test": 192,
+            "n_train": 384,
+            "num_classes": 2,
+            "test_acc": 0.8645833333333334,
+            "test_correct": 166,
+            "train_acc": 0.8880208333333334
+          }
+        },
+        "counterfactual_flip": {
+          "jump_slot_localization_4way": {
+            "chance": 0.25,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 4,
+            "test_acc": 0.5625,
+            "test_correct": 9,
+            "train_acc": 0.9375
+          },
+          "sign_flip_direction_2way": {
+            "chance": 0.5,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 2,
+            "test_acc": 0.625,
+            "test_correct": 10,
+            "train_acc": 0.6875
+          },
+          "test_cf_rel_l2_pair_rows_mean": 1.06627571805616,
+          "test_cf_target_cos_dist_mean": 0.9079333866490439
+        },
+        "directed_edge": {
+          "canonical_pair_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 32,
+            "train_acc": 1.0
+          },
+          "directed_axis_3way": {
+            "chance": 0.3333333333333333,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 3,
+            "test_acc": 0.53125,
+            "test_correct": 17,
+            "train_acc": 0.796875
+          },
+          "directed_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 0.625,
+            "test_correct": 20,
+            "train_acc": 0.703125
+          }
+        },
+        "feature_dim": 2560,
+        "phase_class": {
+          "directed_phase_4way": {
+            "chance": 0.25,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 4,
+            "test_acc": 0.625,
+            "test_correct": 20,
+            "train_acc": 0.875
+          },
+          "pair_row_z4_4way": {
+            "chance": 0.25,
+            "n_test": 568,
+            "n_train": 1130,
+            "num_classes": 4,
+            "test_acc": 0.903169014084507,
+            "test_correct": 513,
+            "train_acc": 0.9141592920353983
+          }
+        },
+        "slot": {
+          "row_identity_10way": {
+            "chance": 0.1,
+            "n_test": 1280,
+            "n_train": 2560,
+            "num_classes": 10,
+            "test_acc": 0.95546875,
+            "test_correct": 1223,
+            "train_acc": 0.969921875
+          },
+          "slot_start_blk_reg": {
+            "n_test": 448,
+            "n_train": 896,
+            "test_mae": 0.04071795140380175,
+            "test_mse": 0.002785682433995511,
+            "test_r2": 0.9612646368364044,
+            "train_mae": 0.03918175218007659,
+            "train_r2": 0.9631758761368784
+          },
+          "slot_validity_binary": {
+            "chance": 0.5,
+            "n_test": 512,
+            "n_train": 1024,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 512,
+            "train_acc": 1.0
+          }
+        }
+      },
+      "h1": {
+        "atomic_physical_state": {
+          "continuous_phase_4d_reg": {
+            "n_test": 576,
+            "n_train": 1152,
+            "test_mae": 0.1462512326474364,
+            "test_mse": 0.04400845277108078,
+            "test_r2": 0.8773913957615768,
+            "train_mae": 0.13572728245231896,
+            "train_r2": 0.8883163928668374
+          },
+          "jump_edge_reversal_binary": {
+            "chance": 0.5,
+            "n_test": 192,
+            "n_train": 384,
+            "num_classes": 2,
+            "test_acc": 0.890625,
+            "test_correct": 171,
+            "train_acc": 0.9348958333333334
+          }
+        },
+        "counterfactual_flip": {
+          "jump_slot_localization_4way": {
+            "chance": 0.25,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 4,
+            "test_acc": 0.5625,
+            "test_correct": 9,
+            "train_acc": 0.9375
+          },
+          "sign_flip_direction_2way": {
+            "chance": 0.5,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 2,
+            "test_acc": 0.625,
+            "test_correct": 10,
+            "train_acc": 0.71875
+          },
+          "test_cf_rel_l2_pair_rows_mean": 1.0718920619019627,
+          "test_cf_target_cos_dist_mean": 0.9118777909231236
+        },
+        "directed_edge": {
+          "canonical_pair_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 32,
+            "train_acc": 1.0
+          },
+          "directed_axis_3way": {
+            "chance": 0.3333333333333333,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 3,
+            "test_acc": 0.5625,
+            "test_correct": 18,
+            "train_acc": 0.796875
+          },
+          "directed_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 0.625,
+            "test_correct": 20,
+            "train_acc": 0.703125
+          }
+        },
+        "feature_dim": 2560,
+        "phase_class": {
+          "directed_phase_4way": {
+            "chance": 0.25,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 4,
+            "test_acc": 0.6875,
+            "test_correct": 22,
+            "train_acc": 0.875
+          },
+          "pair_row_z4_4way": {
+            "chance": 0.25,
+            "n_test": 568,
+            "n_train": 1130,
+            "num_classes": 4,
+            "test_acc": 0.9102112676056338,
+            "test_correct": 517,
+            "train_acc": 0.9203539823008849
+          }
+        },
+        "slot": {
+          "row_identity_10way": {
+            "chance": 0.1,
+            "n_test": 1280,
+            "n_train": 2560,
+            "num_classes": 10,
+            "test_acc": 0.96171875,
+            "test_correct": 1231,
+            "train_acc": 0.974609375
+          },
+          "slot_start_blk_reg": {
+            "n_test": 448,
+            "n_train": 896,
+            "test_mae": 0.03903449819722419,
+            "test_mse": 0.0026356220817690883,
+            "test_r2": 0.9633512502166706,
+            "train_mae": 0.03748328626101871,
+            "train_r2": 0.9652557078262055
+          },
+          "slot_validity_binary": {
+            "chance": 0.5,
+            "n_test": 512,
+            "n_train": 1024,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 512,
+            "train_acc": 1.0
+          }
+        }
+      },
+      "h2": {
+        "atomic_physical_state": {
+          "continuous_phase_4d_reg": {
+            "n_test": 576,
+            "n_train": 1152,
+            "test_mae": 0.14463651621528667,
+            "test_mse": 0.04352706047471698,
+            "test_r2": 0.878732566237515,
+            "train_mae": 0.13238744085688928,
+            "train_r2": 0.8932108909227404
+          },
+          "jump_edge_reversal_binary": {
+            "chance": 0.5,
+            "n_test": 192,
+            "n_train": 384,
+            "num_classes": 2,
+            "test_acc": 0.9010416666666666,
+            "test_correct": 173,
+            "train_acc": 0.9401041666666666
+          }
+        },
+        "counterfactual_flip": {
+          "jump_slot_localization_4way": {
+            "chance": 0.25,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 4,
+            "test_acc": 0.5,
+            "test_correct": 8,
+            "train_acc": 1.0
+          },
+          "sign_flip_direction_2way": {
+            "chance": 0.5,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 2,
+            "test_acc": 0.625,
+            "test_correct": 10,
+            "train_acc": 0.71875
+          },
+          "test_cf_rel_l2_pair_rows_mean": 1.0954175685136671,
+          "test_cf_target_cos_dist_mean": 0.9115117184677122
+        },
+        "directed_edge": {
+          "canonical_pair_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 32,
+            "train_acc": 1.0
+          },
+          "directed_axis_3way": {
+            "chance": 0.3333333333333333,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 3,
+            "test_acc": 0.5625,
+            "test_correct": 18,
+            "train_acc": 0.796875
+          },
+          "directed_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 0.625,
+            "test_correct": 20,
+            "train_acc": 0.703125
+          }
+        },
+        "feature_dim": 2560,
+        "phase_class": {
+          "directed_phase_4way": {
+            "chance": 0.25,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 4,
+            "test_acc": 0.65625,
+            "test_correct": 21,
+            "train_acc": 0.875
+          },
+          "pair_row_z4_4way": {
+            "chance": 0.25,
+            "n_test": 568,
+            "n_train": 1130,
+            "num_classes": 4,
+            "test_acc": 0.9102112676056338,
+            "test_correct": 517,
+            "train_acc": 0.9194690265486726
+          }
+        },
+        "slot": {
+          "row_identity_10way": {
+            "chance": 0.1,
+            "n_test": 1280,
+            "n_train": 2560,
+            "num_classes": 10,
+            "test_acc": 0.96484375,
+            "test_correct": 1235,
+            "train_acc": 0.97578125
+          },
+          "slot_start_blk_reg": {
+            "n_test": 448,
+            "n_train": 896,
+            "test_mae": 0.037073931775472795,
+            "test_mse": 0.002338078327523185,
+            "test_r2": 0.9674886440692942,
+            "train_mae": 0.03554934507283076,
+            "train_r2": 0.9689827446308809
+          },
+          "slot_validity_binary": {
+            "chance": 0.5,
+            "n_test": 512,
+            "n_train": 1024,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 512,
+            "train_acc": 1.0
+          }
+        }
+      },
+      "h3": {
+        "atomic_physical_state": {
+          "continuous_phase_4d_reg": {
+            "n_test": 576,
+            "n_train": 1152,
+            "test_mae": 0.14872636330141562,
+            "test_mse": 0.04587039111353674,
+            "test_r2": 0.872203990911558,
+            "train_mae": 0.1349265274459163,
+            "train_r2": 0.8911913780403393
+          },
+          "jump_edge_reversal_binary": {
+            "chance": 0.5,
+            "n_test": 192,
+            "n_train": 384,
+            "num_classes": 2,
+            "test_acc": 0.890625,
+            "test_correct": 171,
+            "train_acc": 0.9322916666666666
+          }
+        },
+        "counterfactual_flip": {
+          "jump_slot_localization_4way": {
+            "chance": 0.25,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 4,
+            "test_acc": 0.4375,
+            "test_correct": 7,
+            "train_acc": 1.0
+          },
+          "sign_flip_direction_2way": {
+            "chance": 0.5,
+            "n_test": 16,
+            "n_train": 32,
+            "num_classes": 2,
+            "test_acc": 0.625,
+            "test_correct": 10,
+            "train_acc": 0.71875
+          },
+          "test_cf_rel_l2_pair_rows_mean": 1.1181183626810276,
+          "test_cf_target_cos_dist_mean": 0.882248085157092
+        },
+        "directed_edge": {
+          "canonical_pair_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 32,
+            "train_acc": 1.0
+          },
+          "directed_axis_3way": {
+            "chance": 0.3333333333333333,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 3,
+            "test_acc": 0.53125,
+            "test_correct": 17,
+            "train_acc": 0.796875
+          },
+          "directed_sign_2way": {
+            "chance": 0.5,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 2,
+            "test_acc": 0.625,
+            "test_correct": 20,
+            "train_acc": 0.703125
+          }
+        },
+        "feature_dim": 2560,
+        "phase_class": {
+          "directed_phase_4way": {
+            "chance": 0.25,
+            "n_test": 32,
+            "n_train": 64,
+            "num_classes": 4,
+            "test_acc": 0.5625,
+            "test_correct": 18,
+            "train_acc": 0.859375
+          },
+          "pair_row_z4_4way": {
+            "chance": 0.25,
+            "n_test": 568,
+            "n_train": 1130,
+            "num_classes": 4,
+            "test_acc": 0.9014084507042254,
+            "test_correct": 512,
+            "train_acc": 0.9212389380530973
+          }
+        },
+        "slot": {
+          "row_identity_10way": {
+            "chance": 0.1,
+            "n_test": 1280,
+            "n_train": 2560,
+            "num_classes": 10,
+            "test_acc": 0.959375,
+            "test_correct": 1228,
+            "train_acc": 0.9703125
+          },
+          "slot_start_blk_reg": {
+            "n_test": 448,
+            "n_train": 896,
+            "test_mae": 0.03051238969387102,
+            "test_mse": 0.001468386298176382,
+            "test_r2": 0.9795818518901563,
+            "train_mae": 0.03137332690116252,
+            "train_r2": 0.9782312033823911
+          },
+          "slot_validity_binary": {
+            "chance": 0.5,
+            "n_test": 512,
+            "n_train": 1024,
+            "num_classes": 2,
+            "test_acc": 1.0,
+            "test_correct": 512,
+            "train_acc": 1.0
+          }
+        }
+      }
+    },
+    "n_probe_test_roots": 64,
+    "n_probe_train_roots": 128,
+    "offline_diagnostic_only": true,
+    "ridge_lambda": 1.0,
+    "wall_seconds": 42.471
+  },
+  "spec_id": "EMFF-S22C-BCONT-1C-V1",
+  "stage": "run_early_probes",
+  "tag": "frozen_rnd_bal",
+  "wall_seconds": 55.726
+}

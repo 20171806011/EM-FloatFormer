@@ -1,0 +1,180 @@
+{
+  "all_checks_passed": true,
+  "elapsed_seconds": 10.849,
+  "generated_utc": "2026-12-18T06:17:34Z",
+  "grammar_and_boundary_audit": {
+    "atomic_failures": [],
+    "atomic_symbol_ids": {
+      "0": 15,
+      "1": 16,
+      "2": 17,
+      "3": 18,
+      "A": 32,
+      "B": 33,
+      "C": 34,
+      "D": 35,
+      "E": 36,
+      "|": 91
+    },
+    "eos_token": "<|im_end|>",
+    "eos_token_id": 248046,
+    "eos_verified": true,
+    "passed": true,
+    "per_task_boundary_audit": {
+      "AXIS": {
+        "boundary_merges": 0,
+        "prompt_target_checks": 144,
+        "templates_checked": 48
+      },
+      "JUMP": {
+        "boundary_merges": 0,
+        "prompt_target_checks": 2400,
+        "templates_checked": 480
+      },
+      "PHASE": {
+        "boundary_merges": 0,
+        "prompt_target_checks": 16,
+        "templates_checked": 4
+      },
+      "SIGN": {
+        "boundary_merges": 0,
+        "prompt_target_checks": 32,
+        "templates_checked": 16
+      },
+      "SUM": {
+        "boundary_merges": 0,
+        "prompt_target_checks": 11136,
+        "templates_checked": 192
+      }
+    },
+    "single_target_mismatches": 0,
+    "sum_combos_total": 1024,
+    "sum_decode_reversibility_mismatches": 0,
+    "sum_expected_content_tokens": 9,
+    "sum_expected_total_tokens_with_eos": 10,
+    "sum_standalone_mismatches": 0,
+    "sum_with_eos_mismatches": 0,
+    "tail_single_9_boundary_merges": 0,
+    "tail_sum_1024_boundary_merges": 0,
+    "template_tail_failures": 0,
+    "think_close_tail": "</think>\n\n",
+    "think_close_tail_ids": [
+      248069,
+      271
+    ],
+    "total_prompt_target_boundary_checks": 13728,
+    "total_prompt_target_boundary_merges": 0
+  },
+  "is_mock": false,
+  "mock": false,
+  "schema": "stage20_bpe_audit_receipt_v1",
+  "signal_table_constant_length_audit": {
+    "derived_total_tokens": 352,
+    "expected_signal_tokens": 352,
+    "full_tables_checked": 512,
+    "full_tables_unique_lengths": [
+      352
+    ],
+    "negative_contrast_literal_minus1_null_tokens": 348,
+    "p0_exhaustive_0_9999_checked": 10000,
+    "p0_field_splice_mismatches": 0,
+    "p0_unique_lengths": [
+      23
+    ],
+    "p1_exhaustive_0_9999_checked": 10000,
+    "p1_field_splice_mismatches": 0,
+    "p1_unique_lengths": [
+      23
+    ],
+    "p_standalone_0_9999_unique_lengths": [
+      4
+    ],
+    "pair_exhaustive_rows_checked": 12240,
+    "pair_field_splice_mismatches": 0,
+    "pair_header_nl_tokens": 50,
+    "pair_row_standalone_unique_lengths": [
+      30
+    ],
+    "pair_row_with_leading_nl_tokens": 31,
+    "pair_trailing_nl_merges": 0,
+    "pair_unique_lengths": [
+      31
+    ],
+    "passed": true,
+    "signed_coord_m127_p127_unique_lengths": [
+      4
+    ],
+    "signed_coord_space_prefixed_unique_lengths": [
+      4
+    ],
+    "slot_header_tokens": 24,
+    "slot_meta_combos_checked": 520,
+    "slot_meta_field_splice_mismatches": 0,
+    "slot_meta_unique_lengths": [
+      23
+    ],
+    "slot_prefix_unique_lengths": [
+      13
+    ],
+    "slot_row_standalone_unique_lengths": [
+      22
+    ],
+    "slot_row_with_leading_nl_tokens": 23,
+    "slot_trailing_nl_merges": 0,
+    "table_line_splice_mismatches": 0
+  },
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "status": "PASS",
+  "three_segment_splice_audit": {
+    "n_prompts_checked": 200,
+    "passed": true,
+    "per_task_counts": {
+      "AXIS": 40,
+      "JUMP": 40,
+      "PHASE": 40,
+      "SIGN": 40,
+      "SUM": 40
+    },
+    "public_prompts": 100,
+    "sealed_prompts": 100,
+    "seed": 20261218,
+    "signal_blinding_mismatches": 0,
+    "signal_length_mismatches": 0,
+    "splice_mismatches": 0,
+    "target_boundary_mismatches": 0
+  },
+  "tokenizer_class": "Qwen3_5Tokenizer",
+  "tokenizer_fingerprints": {
+    "files": {
+      "chat_template.jinja": {
+        "bytes": 7756,
+        "present": true,
+        "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      },
+      "config.json": {
+        "bytes": 3161,
+        "present": true,
+        "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+      },
+      "tokenizer.json": {
+        "bytes": 12807982,
+        "present": true,
+        "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+      },
+      "tokenizer_config.json": {
+        "bytes": 16710,
+        "present": true,
+        "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      }
+    },
+    "missing_required_files": [],
+    "passed": true,
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "snapshot_id": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "tokenizer_bundle_sha256": "3e831ceedcb44781dc01170993aa1a880757dd36a14aedc74dbf97bb1e381c90"
+  },
+  "tokenizer_len": 248077,
+  "tokenizer_vocab_size": 248044
+}

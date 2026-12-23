@@ -1,0 +1,679 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{tt}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\/\do\.\do\-\do\:\do\*}
+\makeatother
+\emergencystretch=3em
+
+% Double-blind Day-0 submission toggle (enabled by default; raw CI run/job IDs
+% and commit digests reside exclusively in ARTIFACT_PROVENANCE.md).
+\newif\ifanonymize
+\anonymizetrue
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\pdfstringdefDisableCommands{%
+  \def\code#1{#1}%
+}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Acc}{\operatorname{Acc}}
+\newcommand{\MI}{\mathrm{MI}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SNR}{\mathrm{SNR}}
+
+\definecolor{emblue}{HTML}{1B4F72}
+\definecolor{emteal}{HTML}{117864}
+\definecolor{emorange}{HTML}{AF601A}
+\definecolor{emred}{HTML}{922B21}
+\definecolor{emgray}{HTML}{566573}
+\definecolor{emlight}{HTML}{EBF5FB}
+
+\title{\textbf{Machine-Checked Gauge Identifiability, Phase-Unwrapping Boundaries, and Exact Statistical Gate Certification for Coherent Signal Pipelines}\\[0.4em]
+\large Formal Verification in Lean~4.36.0 with Strict Kernel Axiom Auditing}
+\ifanonymize
+\author{Anonymous Submission\\
+\small Lean~\code{4.36.0} + pinned \code{mathlib4} (commit and Cloud~CI run anchors in \code{ARTIFACT\_PROVENANCE.md})\\
+\small Kernel axiom whitelist: \texttt{\{propext, Classical.choice, Quot.sound\}}}
+\else
+\author{EM-FloatFormer Research Program\\
+\small Lean~\code{4.36.0} + pinned \code{mathlib4} (commit and Cloud~CI run anchors in \code{ARTIFACT\_PROVENANCE.md})\\
+\small Kernel axiom whitelist: \texttt{\{propext, Classical.choice, Quot.sound\}}}
+\fi
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Coherent physical-signal pipelines that compress history across finite memory cuts, enforce gauge-invariant phase interfaces, and route observations into downstream estimators or frozen hosts frequently fail because of structural obstructions rather than insufficient data or training scale. This paper develops a unified, machine-checked theory of identifiability, gauge symmetry breaking, safe complex operator updates, and float-free finite-sample certification verified in Lean~4.36.0 with strict kernel axiom auditing (\texttt{\{propext, Classical.choice, Quot.sound\}}; \code{-DwarningAsError=true}; zero \code{sorry}, \code{admit}, \code{native\_decide}, \code{bv\_decide}, \code{Lean.ofReduceBool}, or \code{Lean.trustCompiler}). Across the program-wide verification suite, \textbf{201 Cloud-CI-verified public declarations} span 13 modules---strictly separated with zero count-padding into the \textbf{193} approved baseline declarations across 12 modules (\textbf{177} frozen 11-file baseline plus \textbf{16} in \code{Stage22\_CFO\_Unwrap.lean}, backed by \code{stage22\_cfo\_unwrap\_cert.json}) plus \textbf{8} supplemental Cloud-CI-verified declarations in \code{Stage22\_Stats\_BnB\_Proofs.lean} (\textbf{4} evaluation-certification bridge theorems \code{P04-1}--\code{P04-4} in Section~\ref{sec:eval-cert} and \textbf{4} engineering gate/norm micro-lemmas \code{P04-5}--\code{P04-8} segregated in Appendix~\ref{app:provenance})---classified by paper editorial role as \textbf{198 theorems}, \textbf{1 lemma} (\code{T1b}), and \textbf{2 demoted propositions}, backed by \textbf{456} private helper lemmas and strictly excluding \textbf{6} explicit hardware assumptions. This self-contained manuscript presents \textbf{62 verified declarations} across eight modules (\textbf{54} core baseline declarations plus \textbf{8} split-promoted statistical/gate declarations; 59 theorems, 1 lemma, 2 demoted propositions), while keeping 139 disjoint frozen-interface theorems in a separate companion theory note with zero shared theorems, figures, or tables.
+
+Five results anchor the verified corpus: (i) exact two-witness regime non-identifiability versus three-view skewness inversion, sharp Fr\'echet paired-error variance bounds, inductive non-refundable paid-read ledger invariants, and coupling-$\TV$ loss-gap transport (\code{Stage21\_LV5.lean}); (ii) multi-anchor complex-Hilbert safe operator shrinkage with zero negative transfer (\code{Stage10TheoremSuite.lean} and \code{ObservationOperator.lean}) alongside prefix-routing erasure non-commutativity (\code{Routing.lean}); (iii) exact integer $C_4$ power invariance (including signed \code{int16} closure failure at $-32768$), 256-state $\mathbb{Z}_4^4$ fiber censuses, canonical ascending-start Hermitian relabeling, rooted-tree $U(1)$ gauge fixing with a non-collinear $1+i$ Bargmann--Wilson witness, gauge-covariant EM2 triangle updates, float-free integer Bonferroni certificates at $\alpha_{\mathrm{slot}}=1/600$ (\code{Stage20\_Locked.lean}), and certified branch-and-bound trinomial interval enclosures paired with exact zero-event Clopper--Pearson monotonicity (\code{Stage22\_Stats\_BnB\_Proofs.lean}, \code{P04-1}--\code{P04-4}); (iv) continuous CFO--node-gauge non-identifiability, real-valued intra-burst two-half gauge breaking with Nyquist $\pi$-inversion, exact zero single-edge mutual information on four-distinct-node $\mathbb{Z}_4^4/\mathbb{Z}_4$ pairs, and the exact $144=72+48+24$ collapsible pair census (\code{Stage22\_CFO\_NonDeg.lean}), with the frontend--host accuracy inequality demoted to \textbf{Proposition~1}; and (v) the Cloud-CI-verified complex-unwrapping suite \code{Stage22\_CFO\_Unwrap.lean}, covering two-half complex aliasing at $\pi/128 < 0.05$, zero-slip margin lemma~\code{T1b}, full-burst matched-filter global identifiability and $8W$-FFT concavity, the $2^6=64$ $K_4(\mathbb{Z}_4)$ subset census, EM2 holonomy contraction ($\lambda_{\mathrm{EM2}}=0.157528$), eight hardware-physics theorems, and noiseless algebraic \code{CRT(256,255)} existence kept strictly separate from the non-formalized $\ge 30$\,dB AWGN reliability hypothesis. Lean certificates establish deductive consequences of formal hypotheses only and make no GPU, real-RF, or downstream empirical performance claim.
+\end{abstract}
+
+\section{Introduction and Scope Boundaries}
+\label{sec:intro}
+
+Reliable inference from coherent electromagnetic observations combines four fragile layers: a bounded-state memory channel that compresses temporal history, a phase-sensitive frontend that removes carrier frequency offset (CFO) and local-oscillator node gauges, a combinatorial query interface that prevents single-edge leakage, and a statistical decision gate certifying differences across finite evaluation samples. In practice, failures in one layer often masquerade as deficiencies in another. An unidentifiable two-witness mixture mimics sample-size insufficiency; an edge-only phase estimator absorbs linear frequency drift into unobservable node potentials and still passes internal cocycle checks with $100\%$ validity at $0\%$ ground-truth accuracy; and floating-point tail approximations perturb discrete Bonferroni and unconditional exact boundaries near critical pass thresholds.
+
+Formal verification in Lean~4~\cite{demoura2021lean4} backed by Mathlib~\cite{mathlib2020,carneiro2019type} has rapidly expanded into measure-theoretic probability, real and complex analysis, and certified decision procedures, including martingale convergence~\cite{ying2023doob}, sphere eversion~\cite{massot2023sphere}, complete discrete valuation rings~\cite{defrutos2024dvr}, coalition-logic completeness~\cite{obendrauf2024coalition}, divided powers~\cite{chambertloir2025divided}, canonical automated proof search~\cite{norman2025canonical}, ATP interfaces~\cite{qian2025leanauto}, the Ionescu--Tulcea construction~\cite{marion2025ionescu}, Brownian motion~\cite{degenne2025brownian}, and Rademacher generalization bounds~\cite{sonoda2025rademacher}. While verified bit-blasting tactics such as \code{bv\_decide}~\cite{boving2025bvdecide} accelerate finite Boolean reasoning by compiling SAT proofs, reflection-based compiler-trust axioms can widen the trusted computing base. Our verification policy therefore forbids \code{sorry}, \code{admit}, \code{native\_decide}, \code{bv\_decide}, \code{Lean.ofReduceBool}, and \code{Lean.trustCompiler} entirely: every verified theorem cited in this paper reduces strictly inside the Lean~4.36.0 kernel to \texttt{\{propext, Classical.choice, Quot.sound\}}.
+
+\paragraph{Contributions.}
+This paper consolidates the formal foundations of identifiability, gauge symmetry, phase unwrapping, and exact statistical certification across four coupled contributions:
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.25em]
+\item \textbf{Bounded-Memory Identifiability, Fr\'echet Certification, and Accounting} (Section~\ref{sec:bounded-memory}): Machine-checked two-witness non-identifiability, three-view skewness inversion, sharp Fr\'echet paired-error variance bounds, inductive non-refundable paid-read ledger safety, majority/$\TV$ transport~\cite{stage2021ci}, and prefix-routing erasure non-commutativity~\cite{stage9q3ci}.
+\item \textbf{Safe Complex Operator Shrinkage, Discrete Invariants, and Verified Evaluation Certification} (Section~\ref{sec:gauge-and-gates}): Multi-anchor Hilbert-space projection visibility and zero-negative-transfer shrinkage~\cite{stage10ci}; exact integer $C_4$ power invariance with asymmetric \code{int16} failure, 256-state $\mathbb{Z}_4^4$ fiber censuses, canonical ascending-start Hermitian relabeling, rooted-tree $U(1)$ gauge fixing, gauge-covariant EM2 updates, and float-free exact integer gates at $\alpha_{\mathrm{slot}}=1/600$~\cite{stage2021ci}; bridged directly in Section~\ref{sec:eval-cert} to branch-and-bound trinomial interval enclosures and exact zero-event Clopper--Pearson bounds (\code{P04-1}--\code{P04-4}~\cite{stage22statsbnb}), with four supplemental engineering micro-lemmas (\code{P04-5}--\code{P04-8}) segregated strictly in Appendix~\ref{app:provenance}.
+\item \textbf{Continuous CFO--Node-Gauge Breaking and Frontend--Host Coupling} (Section~\ref{sec:stage22b}): Full Cloud-CI-verified exposition of \code{Stage22\_CFO\_NonDeg.lean}~\cite{stage22cfo} (4 theorems + 1 demoted proposition + 57 private helpers), exposing exact scope boundaries (real-phase uniqueness vs.\ complex wrapping; single-edge $k=1$ independence vs.\ multi-edge subsets), and demoting the deterministic frontend--host inequality to Proposition~\ref{prop:coupling} with its Cloud-CI-verified $\varepsilon$-faithful lower bound and finite-precision $\TV$ perturbation~\cite{stage22unwrap}.
+\item \textbf{Cloud-CI-Verified Complex Unwrapping and Provenance Isolation} (Sections~\ref{sec:unwrap-spec}--\ref{sec:provenance}): Standalone Cloud-CI verification of \code{Stage22\_CFO\_Unwrap.lean}~\cite{stage22unwrap} (16 public declarations in role split $14+1+1$ backed by 109 private helper lemmas) covering complex aliasing at $\pi/128 < 0.05$, zero-slip margin lemma~\code{T1b}, full-burst matched-filter global identifiability and $8W$-FFT concavity, the $2^6=64$ $K_4(\mathbb{Z}_4)$ subset census, EM2 holonomy contraction, the noiseless-vs.-noisy \code{CRT(256,255)} split, and eight hardware-physics theorems (Appendix~\ref{app:hw-physics}), paired with automated static axiom auditing and strict prior-work isolation.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Epistemic and verification boundaries enforced throughout this paper.}
+\label{tab:scope}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Boundary Axis} & \textbf{Exact Contract Enforced Here} \\
+\midrule
+Cloud-CI accounting and split-promote policy & \textbf{201} Cloud-CI-verified public Lean~4.36.0 declarations across 13 modules, explicitly separated with zero count-padding into \textbf{193} approved baseline declarations across 12 modules (\textbf{177} frozen 11-file baseline + \textbf{16} in \code{Stage22\_CFO\_Unwrap.lean}) plus \textbf{8} supplemental Cloud-CI-verified declarations in \code{Stage22\_Stats\_BnB\_Proofs.lean} (\textbf{4} evaluation-certification bridge theorems \code{P04-1}--\code{P04-4} in Section~\ref{sec:eval-cert} + \textbf{4} engineering micro-lemmas \code{P04-5}--\code{P04-8} in Appendix~\ref{app:provenance}). Editorial role split: \textbf{198} theorems, \textbf{1} lemma (\code{T1b}), \textbf{2} demoted propositions; \textbf{456} private helpers ($345+109+2$). This paper presents \textbf{62} declarations ($54+8$) across 8 modules; \textbf{139} disjoint theorems sit in a separate companion note. \textbf{6} explicit hardware assumptions are excluded from the 201 total. \\
+Kernel axiom policy & Every verified declaration passes 1:1 \texttt{\#print axioms} checks under \code{-DwarningAsError=true} and \texttt{\{propext, Classical.choice, Quot.sound\}}; zero \code{sorry}, \code{admit}, \code{native\_decide}, \code{bv\_decide}, \code{Lean.ofReduceBool}, or \code{Lean.trustCompiler} (enforced by static source/cert auditing and backed by \code{stage22\_cfo\_unwrap\_cert.json} and \code{FORMAL\_THEOREM\_MAP\_V3.json}). \\
+Deductive vs.\ empirical scope & Lean theorems establish consequences of explicit formal hypotheses only (not GPU, real-RF, or downstream empirical model performance verification). Noiseless \code{CRT(256,255)} uniqueness is formally verified; its $\ge 30$\,dB AWGN reliability remains an empirical/model hypothesis. \\
+Hardware archive provenance & Illustrative offline-archive context cites strictly historical replay~\cite{stage21o} without reproducing companion empirical RF tables. No fresh shielded over-the-air (OTA) captures and no energy/joule claims are made. \\
+Portfolio non-duplication & Zero shared main theorems, figures, or tables with the five prior discrete-combinatorial preprints~\cite{emffprior}, the disjoint frozen-interface companion note, or external empirical/RF studies. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:scope} summarizes our five epistemic guardrails. Every declaration identifier and file line reference reported in Sections~\ref{sec:bounded-memory}--\ref{sec:unwrap-spec} and Appendices~\ref{app:hw-physics}--\ref{app:provenance} corresponds to an archived green GitHub Actions Cloud~CI verification on the pinned \code{mathlib4} revision (exact run identifiers and commit anchors are segregated in \code{ARTIFACT\_PROVENANCE.md} for double-blind hygiene), while keeping the 6 explicit hardware assumptions---including the $\ge 30$\,dB AWGN reliability hypothesis for \code{CRT(256,255)}---strictly outside the 201 verified Lean total.
+
+\section{Bounded-Memory Identifiability, Fr\'echet Bounds, and Transport}
+\label{sec:bounded-memory}
+
+\subsection{Regime Reversal and the Need for Identifiability}
+
+Consider a coherent receiver compressing an early observation across a finite memory cut (e.g., 2-bit sealed state, 2-bit plus one paid late read, or 3-bit sealed state without late reading) while a latent binary regime indicator $D \sim \mathrm{Bernoulli}(d)$ controls whether the phase state persists ($D=0$) or resets ($D=1$). Under pilot timing models at amplitude-to-noise ratio $A=0.8$~\cite{stage21o}, early-pilot risk ($a_{\mathrm{early}} = 0.149975$) beats late-pilot risk ($b_{\mathrm{late}} = 0.212251$) at low reset rate $d=0.15$ ($\Delta = 0.062277$), crosses at $d^* = 0.366428$, and reverses at $d=0.50$ ($a_{\mathrm{early}} = 0.250687 > 0.212251$, $\Delta = 0.038435$). Operating-point selection therefore depends critically on identifying $d$ from noisy binary witnesses and certifying paired arm comparisons without assuming error coupling. All five theorems in \code{Stage21\_LV5.lean}~\cite{stage2021ci} govern this layer.
+
+\subsection{Two-Witness Non-Identifiability and Three-View Inversion}
+
+Let binary witnesses $W_i \in \{\mathrm{false}, \mathrm{true}\}$ be conditionally independent given $D$, with false-positive probability $a_i = \mathbb{P}(W_i = 1 \mid D = 0)$ and true-positive probability $a_i + k_i = \mathbb{P}(W_i = 1 \mid D = 1)$ ($k_i > 0$). In the homogeneous two-witness case, the 4-cell law is $p(w_1, w_2) = (1-d) b_a(w_1) b_a(w_2) + d b_{a+k}(w_1) b_{a+k}(w_2)$, where $b_p(\mathrm{true}) = p$ and $b_p(\mathrm{false}) = 1-p$.
+
+\begin{theorem}[Two-Witness Non-Identifiability, \code{21-A}]
+\label{thm:21a}
+(\code{Stage21\_LV5.two\_witness\_equal\_law}, line~116~\cite{stage2021ci}.)
+Set $L = (d_L, a_L, k_L) = \bigl(\frac{3}{20}, \frac{13}{40}, \frac{1}{2}\bigr)$ and $H = (d_H, a_H, k_H) = \bigl(\frac{1}{2}, \frac{2}{5} - \frac{\sqrt{51}}{40}, \frac{\sqrt{51}}{20}\bigr)$. Then:
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.2em]
+\item Both worlds satisfy $d, a \in (0,1)$, $a < \frac{1}{2} < a + k < 1$, and $k > 0$, with distinct reset rates $d_L = 0.15 \neq 0.50 = d_H$.
+\item Both induce the identical 4-cell joint law
+\[
+\bigl(p(1,1),\, p(1,0),\, p(0,1),\, p(0,0)\bigr) = \left(\frac{307}{1600},\, \frac{333}{1600},\, \frac{333}{1600},\, \frac{627}{1600}\right).
+\]
+\item For every codomain $\beta$, every deterministic map $F : \mathrm{Bool}^2 \to \beta$, every observable $g : \beta \to \mathbb{R}$, and every $y \in \beta$, the pushforward point masses and expectations agree identically under $L$ and $H$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:21a} shows that no sample size or decision rule acting solely on $(W_1, W_2)$ can separate the two regimes across which early and late pilot strategies reverse optimality. In latent-class theory, restoring identifiability requires three conditionally independent views~\cite{kruskal1977threeway,dawid1979observer,allman2009identifiability}; Theorem~\ref{thm:21b} machine-checks the exact closed-form skewness inverse and a trusted-baseline two-witness alternative.
+
+\begin{theorem}[Three-View Skewness Inversion, \code{21-B}]
+\label{thm:21b}
+(\code{Stage21\_LV5.three\_view\_inverse}, line~230~\cite{stage2021ci}.)
+For a 2-state conditionally independent 3-witness mixture with $d \in (0,1)$ and positive slopes $k_1, k_2, k_3 > 0$, put $v = d(1-d)$, $m_i = a_i + d k_i$, $C_{ij} = \mathbb{E}[(W_i - m_i)(W_j - m_j)]$ ($i < j$), and $B = \mathbb{E}[\prod_{i=1}^3 (W_i - m_i)]$. Then:
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.2em]
+\item $C_{ij} = v k_i k_j$ and $B = v(1-2d) k_1 k_2 k_3$.
+\item Defining $z := B / \sqrt{C_{12} C_{13} C_{23}}$, we have
+\[
+z = \frac{1-2d}{\sqrt{v}}, \qquad 4 + z^2 = \frac{1}{d(1-d)}, \qquad d = \frac{1}{2}\!\left(1 - \frac{z}{\sqrt{4 + z^2}}\right).
+\]
+\item Given trusted baseline rates $a_1, a_2$ with $h_i = m_i - a_i$, $h_1 h_2 + C_{12} > 0$ and $d = h_1 h_2 / (h_1 h_2 + C_{12})$.
+\item On the worlds of Theorem~\ref{thm:21a}, adding a third conditionally independent witness yields $B_L = \frac{357}{32000} \neq 0 = B_H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Common-Fault Failure and Offline Archive Context]
+Theorem~\ref{thm:21b} hinges strictly on conditional independence. Triplicating a single correlated witness into three identical copies violates the conditional-independence hypothesis and induces spurious moment inversion unless guarded fail-closed as \code{MODEL\_UNKNOWN}. Empirical radio-frequency illustrations of two-witness indistinguishability versus three-witness separation under historical offline archive replay (\code{ARCHIVE\_REPLAY}; zero fresh shielded OTA) are reported separately in~\cite{stage21o} and are cited here solely as domain context without duplicating hardware-archive metrics.
+\end{remark}
+
+\subsection{Sharp Fr\'echet Paired-Error Bounds, Ledger Safety, and Transport}
+
+Evaluating paired tests such as McNemar's test~\cite{mcnemar1947note} prior to observing joint error overlap $t = p_{11}$ requires worst-case bounds over all couplings consistent with marginal error rates $a = p_{10}+p_{11}$ and $b' = p_{01}+p_{11}$, extending the classical Fr\'echet correlation-table inequalities~\cite{frechet1951tableaux}.
+
+\begin{theorem}[Sharp Fr\'echet Paired-Error Bounds, \code{21-C}]
+\label{thm:21c}
+(\code{Stage21\_LV5.frechet\_paired\_error}, line~378~\cite{stage2021ci}.)
+For any nonnegative 4-cell distribution $(p_{00}, p_{01}, p_{10}, p_{11})$ summing to $1$ with marginals $a, b' \in [0,1]$, overlap $t = p_{11}$, disagreement $q_d = p_{10}+p_{01}$, and gap $\Delta = |a - b'|$:
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.2em]
+\item $q_d = a + b' - 2t$, $\max(0, a+b'-1) \le t \le \min(a, b')$, and $\Delta \le q_d \le \min(a+b',\, 2-a-b') =: Q$.
+\item For either orientation $s \in \{-1, +1\}$, the paired difference $Y \in \{-s, 0, +s\}$ has exact variance $\Var(Y) = q_d - \Delta^2$.
+\item For every $(a, b') \in [0,1]^2$, explicit valid couplings attain both endpoints $q_d = \Delta$ and $q_d = Q$.
+\end{enumerate}
+\end{theorem}
+
+Because $\Var(Y)$ increases linearly in $q_d$, worst-case paired variance occurs sharply at $Q$. Exact integer Pascal computation certifies Fr\'echet-interval $90\%$-power McNemar minimums of $N=1{,}005$ ($d=0.15$) and $N=3{,}339$ ($d=0.50$) at $\alpha=0.025$ (and $1{,}681 / 5{,}614$ at Bonferroni $\alpha=1/600$)~\cite{stage21o}. Figure~\ref{fig:identifiability} visualizes the two-witness collision, three-view skewness separation, and sharp Fr\'echet variance envelope.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel A: 2-witness non-identifiability -> 3-view separation
+  \begin{scope}[xshift=0cm]
+    \node[font=\bfseries\small, anchor=west] at (-0.2, 3.05) {(a) Two-Witness Law Collision (\code{21-A}) vs.\ 3-View Separation (\code{21-B})};
+    \node[draw=emblue, fill=emlight, rounded corners=2pt, minimum width=2.3cm, minimum height=0.82cm, align=center] (L) at (1.0, 2.0) {$L: \; d = 0.15$\\[-1pt]\scriptsize $a=0.325,\, k=0.50$};
+    \node[draw=emred, fill=red!6, rounded corners=2pt, minimum width=2.3cm, minimum height=0.82cm, align=center] (H) at (1.0, 0.7) {$H: \; d = 0.50$\\[-1pt]\scriptsize $a=\frac{2}{5}-\frac{\sqrt{51}}{40}$};
+    \node[draw=emgray, fill=gray!8, rounded corners=2pt, minimum width=2.5cm, minimum height=1.2cm, align=center] (law) at (4.35, 1.35) {Identical 2-View Law\\[-1pt]\scriptsize $(307,333,333,627)/1600$\\[-1pt]\scriptsize $\forall F: \mathrm{Bool}^2\to\beta$};
+    \draw[->, thick, emblue] (L.east) -- (law.west |- 0, 1.65);
+    \draw[->, thick, emred] (H.east) -- (law.west |- 0, 1.05);
+    \node[draw=emteal, fill=emteal!8, rounded corners=2pt, minimum width=2.5cm, minimum height=1.2cm, align=center] (sep) at (7.55, 1.35) {3rd View Moment $B$\\[-1pt]\scriptsize $B_L = \mathbf{357/32000}$\\[-1pt]\scriptsize $B_H = \mathbf{0}$ (separated)};
+    \draw[->, thick, emteal, dashed] (law.east) -- node[above, font=\scriptsize]{$+W_3$} (sep.west);
+    \node[font=\scriptsize, text=emgray, anchor=west] at (-0.1, 0.0) {Crossing: early/late pilot risk flips at $d^* = 0.366428$ ($A=0.8$).};
+  \end{scope}
+
+  % Panel B: Frechet paired-error envelope
+  \begin{scope}[xshift=9.65cm]
+    \node[font=\bfseries\small, anchor=west] at (-0.1, 3.05) {(b) Fr\'echet Envelope (\code{21-C})};
+    \draw[->] (0,0.35) -- (5.0,0.35) node[right, font=\scriptsize] {$q_d$};
+    \draw[->] (0,0.35) -- (0,2.55) node[above, font=\scriptsize] {$\Var(Y)$};
+    % Line from (Delta, 0) to (Q, Q - Delta^2)
+    \fill[emlight] (1.1,0.35) -- (3.9,2.15) -- (3.9,0.35) -- cycle;
+    \draw[very thick, emblue] (1.1,0.35) -- (3.9,2.15);
+    \draw[dashed, emgray] (1.1,0.35) -- (1.1,0.18) node[below, font=\scriptsize, text=black] {$\Delta=|a-b'|$};
+    \draw[dashed, emgray] (3.9,2.15) -- (3.9,0.18) node[below, font=\scriptsize, text=black] {$Q$};
+    \draw[dashed, emgray] (3.9,2.15) -- (0,2.15) node[left, font=\scriptsize, text=black] {$Q-\Delta^2$};
+    \fill[emteal] (1.1,0.35) circle (2.2pt);
+    \fill[emred] (3.9,2.15) circle (2.2pt);
+    \node[font=\scriptsize, text=emteal, anchor=south west] at (1.15,0.42) {max overlap};
+    \node[font=\scriptsize, text=emred, anchor=south east] at (3.85,2.18) {worst case};
+    \node[font=\scriptsize, text=emblue, rotate=32] at (2.4,1.5) {$q_d - \Delta^2$};
+    \node[font=\scriptsize, text=emgray, anchor=west] at (-0.1, -0.22) {$Q = \min(a+b',\, 2-a-b')$.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Bounded-state identifiability and paired-error geometry verified in \code{Stage21\_LV5.lean}~\cite{stage2021ci}. (a) Worlds $L$ and $H$ induce the exact same two-witness law yet separate cleanly under a conditionally independent third view. (b) Exact paired-difference variance $\Var(Y)=q_d-\Delta^2$ attains both Fr\'echet endpoints sharply.}
+\label{fig:identifiability}
+\end{figure}
+
+To enforce causal accounting across paid late reads without free retries or retroactive timestamps, and to transport ideal loss gaps across physically perturbed binary observations, \code{Stage21\_LV5.lean} proves two further theorems:
+
+\begin{theorem}[Paid Late-Read Ledger Invariants, \code{21-D}]
+\label{thm:21d}
+(\code{Stage21\_LV5.receipt\_charge\_and\_budget}, line~705~\cite{stage2021ci}.)
+From \code{initLedger} (\code{paid = 0}, \code{remaining = 16}), every finite trace \code{LedgerTrace initLedger evs s} satisfies: (i) every \code{request} pre-charges exactly $1$ unit, and neither \code{failOrReject} nor \code{validRead} refunds; (ii) \code{s.paid = requestCount evs}, \code{s.paid + s.remaining = 16}, \code{s.paid <= 16}, and \code{s.validReceipts.length <= s.paid}; (iii) every accepted receipt enforces strict precedence \code{tCommit < tStart} and pairwise distinct nonces; and (iv) every prefix preserves \code{paid <= 16}, with exhaustion blocking all subsequent requests.
+\end{theorem}
+
+\begin{theorem}[Majority Decoding and Coupling-$\TV$ Transport, \code{21-E}]
+\label{thm:21e}
+(\code{Stage21\_LV5.same\_target\_majority\_and\_transport}, line~894~\cite{stage2021ci}.)
+(i) For any $b \in \mathbb{N}$, target bit $y$, and $2b+1$ binary reports $r$, $\mathrm{errorCount}(y,r) \le b$ implies $\mathrm{strictMajority}(r) = y$, whereas $\mathrm{errorCount}(y,r) \ge b+1$ implies $\mathrm{strictMajority}(r) = \neg y$. (ii) On any finite space $\mathrm{Fin}\,N$ with $[0,1]$-valued losses $\ell_E, \ell_L$, if $\TV(P_E, Q_E) \le \varepsilon_E$ and $\TV(P_L, Q_L) \le \varepsilon_L$ (or couplings achieve disagreement masses $\le \varepsilon_E, \varepsilon_L$), then
+\[
+\bigl|(\mathbb{E}_{P_E}[\ell_E] - \mathbb{E}_{P_L}[\ell_L]) - (\mathbb{E}_{Q_E}[\ell_E] - \mathbb{E}_{Q_L}[\ell_L])\bigr| \le \varepsilon_E + \varepsilon_L.
+\]
+\end{theorem}
+
+Supporting the bounded-state memory-cut abstraction, \code{Routing.lean} (11 theorems~\cite{stage9q3ci}) formalizes non-expansive prefix-routing erasure energy, key-increment dynamics, strict non-commutativity witnesses (\code{strict\_witness\_noncommutes}), and exact replay characterizations (\code{replay\_iff}, \code{index\_cardinality}); \code{ObservationOperator.lean} (3 theorems~\cite{stage10ci}) proves exact identifiability (\code{identifiable\_iff}) and write-recovery guarantees for minimal observation-to-operator updates.
+
+\section{Gauge-Invariant Phase Observation, Safe Shrinkage, and Verified Evaluation Gates}
+\label{sec:gauge-and-gates}
+
+\subsection{Multi-Anchor Complex Operator Shrinkage (\code{Stage10TheoremSuite.lean})}
+
+Given disclosed complex anchor subcarriers $x \in \mathbb{C}^K$ and new anchor observations $y \in \mathbb{C}^K$, seven Cloud-CI-verified theorems in \code{Stage10TheoremSuite.lean}~\cite{stage10ci} characterize when updating an old reference operator $W$ to a target $C_E$ guarantees zero negative transfer relative to a fallback $b_E$:
+\begin{itemize}[leftmargin=1.5em, itemsep=0.25em]
+\item \textbf{\code{S10-T1}} (\code{single\_anchor\_unidentifiability\_and\_counterexample}, line~85): At $K=1$ on $C_0=(1,1)$ vs.\ $C_1=(1,M)$ ($M \ge 1$), every single-anchor rule suffers worst-case unseen-bin error $\ge (M-1)/2$, while exact scaling incurs relative $L_2$ error $(M-1)/\sqrt{2}$ against $0$ for \code{flatFromLate}.
+\item \textbf{\code{S10-T2} and \code{S10-T2c}} (lines~374, 431): For $x \neq 0$, projection residual $Q = \|y - c_0 x\|_2^2$ ($c_0 = \langle x, y\rangle / \|x\|_2^2$) vanishes iff $y \in \operatorname{span}_{\mathbb{C}}\{x\}$, forcing $Q \equiv 0$ at $K=1$. Under whole-band phase jump $y = e^{i\theta} x$, $Q=0$ remains blind for every $K \ge 1$, whereas innovation satisfies $c_0 - 1 = e^{i\theta}-1$ ($-2 \neq 0$ at $\theta=\pi$).
+\item \textbf{\code{S10-T3}} (\code{robust\_shrinkage\_relative\_to\_fallback}, line~523): Under bounded errors $\|e_A\|_2 \le B_A$ and $\|e_E\|_2 \le B_E$, prediction $p = c_\lambda W_E$, $d = \|p - b_E\|_2$, and radius $D = B_E + \|W_E\|_2(|c_\lambda - c_0| + \sqrt{B_A^2 - Q}/\|x\|_2)$, setting $\hat{\alpha}_{\mathrm{safe}} = \max(0, 1 - D/d)$ and $\hat{C}_E = b_E + \hat{\alpha}_{\mathrm{safe}}(p - b_E)$ guarantees exact zero negative transfer,
+\[
+\|\hat{C}_E - C_E\|_2^2 - \|b_E - C_E\|_2^2 \le -(\hat{\alpha}_{\mathrm{safe}}\, d)^2 \le 0,
+\]
+exact fallback reversion for $d \le D$, and sharp boundary attainment.
+\item \textbf{\code{S10-T4}} (line~771): Complex error $\|z-\hat{z}\| \le \varepsilon$ preserves left-closed 3-class amplitude quantization ($t_1 < t_2$) when $\min(|\|\hat{z}\|-t_1|, |\|\hat{z}\|-t_2|) > \varepsilon$, and preserves pairwise order when $\|\hat{z}_i\| - \|\hat{z}_j\| > 2\varepsilon$.
+\item \textbf{\code{S10-T5} and \code{S10-T5c}} (lines~892, 941): On a $d$-dimensional reachable subspace ($d > r$), distinct scalar decay gates $g_1 \neq g_0$ induce full-rank difference $(g_1 - g_0)\mathrm{id}$ separated from every rank-$\le r$ linear map $L$, with a unit kernel witness $u \in \ker(UV^\top)$ attaining exact Euclidean gap $|g_1 - g_0| > 0$.
+\end{itemize}
+
+\subsection{Discrete \texorpdfstring{$C_4$}{C4} Invariance, Fiber Censuses, and Canonical Relabeling}
+
+In multi-slot phase benchmarks, floating-point rotations leak rounding energy and uncanonical slot ordering induces reversal mismatches. \code{Stage20\_Locked.lean} (7 public theorems~\cite{stage2021ci}) locks down these discrete symmetries exactly:
+
+\begin{theorem}[Exact Integer $C_4$ Power Invariance, \code{20-E}]
+\label{thm:20e}
+(\code{Stage20\_Locked.c4\_exact\_power}, line~215~\cite{stage2021ci}.)
+The quarter-turn action \code{c4Act} on $\mathbb{Z}^2$ ($k \in \{0,1,2,3\}$) is an exact cyclic group action of order $4$ preserving $I^2+Q^2$, $(\min(I^2,Q^2),\max(I^2,Q^2))$, and the symmetric \code{int16} box $[-32767,32767]^2$, while asymmetric $-32768$ fails closure for $k \in \{1,2,3\}$.
+\end{theorem}
+
+\begin{theorem}[256-State $\mathbb{Z}_4^4$ Fiber Census and Edge-$0\to 3$ Leak, \code{20-F}]
+\label{thm:20f}
+(\code{Stage20\_Locked.comp\_fiber\_and\_interventions}, line~899~\cite{stage2021ci}.)
+Across all $4^4 = 256$ potentials $\phi : \mathrm{Fin}\,4 \to \mathrm{Fin}\,4$: (i) every residue pair $(x_1, x_2) = (k_{01}+k_{23}+\delta_1,\, k_{02}+k_{32}+\delta_2)\bmod 4$ has fiber size $16$; (ii) fixing any directed edge leaves $16$ preimages per $x_1$; (iii) for $x_2$, fixing $0 \to 3$ (or $3 \to 0$) yields $32$ parity-compatible and $0$ incompatible preimages ($x_2 \equiv c+\delta_2 \bmod 2$), explaining an exact $1/2$ single-edge shortcut baseline, while all other $10$ directed edges leave $16$; and (iv) single-operand interventions, compensating pairs, shared-node rotations, and option permutations behave exactly as specified.
+\end{theorem}
+
+\begin{theorem}[Canonical Ascending-Start Relabeling, \code{20-G}]
+\label{thm:20g}
+(\code{Stage20\_Locked.canonical\_relabel\_conjugate}, line~1305~\cite{stage2021ci}.)
+For any permutation $\sigma \in S_4$, pairwise distinct starts $s : \mathrm{Fin}\,4 \to \mathbb{Z}$, and real-diagonal upper-triangular Hermitian matrix $U$, ascending-start relabeling with reversal conjugation yields unique strictly ascending starts, Hermitian canonical form, and permutation-invariant query endpoints. Dropping distinctness permits identical start vectors to carry opposite phases ($+i \neq -i$).
+\end{theorem}
+
+\subsection{Rooted-Tree Gauge Fixing, Bargmann--Wilson Loops, and EM2 Covariance}
+
+Group and angular synchronization recover global node potentials from noisy pairwise relative phases modulo global $U(1)$ gauge freedom~\cite{singer2011angular,boumal2016nonconvex,bandeira2017tightness,rosen2019sesync}. Recent work characterizes landscape tightness on orthogonal groups~\cite{ling2023orthogonal}, multi-frequency joint synchronization~\cite{wang2023multifreq}, global synchronization of expander graphs~\cite{abdalla2022expander}, Riemannian geometry~\cite{boumal2023manifolds}, nonlinear circle/sphere synchronization~\cite{criscitiello2024sync}, and uncertainty quantification~\cite{zhong2024uqsync}. On the geometric-invariant side, gauge-invariant cycle products originate in lattice gauge theory as Wilson loops~\cite{wilson1974confinement} and reappear in quantum information as multivariate Bargmann invariants witnessing imaginarity and relational geometry~\cite{oszmaniec2024relational,fernandes2024imaginarity,zhang2025bargmann,li2025imaginarity}. Theorems~\ref{thm:20h}--\ref{thm:20j} formalize these invariants for Hermitian burst-operator graphs.
+
+\begin{theorem}[Rooted-Tree Gauge Fixing and Wilson-Loop Witness, \code{20-H}]
+\label{thm:20h}
+(\code{Stage20\_Locked.tree\_gauge\_and\_cycle}, line~1545~\cite{stage2021ci}.)
+On any finite rooted tree $T$ with unit-modulus Hermitian edge matrix $U$, the node potential $d = \mathrm{treePotential}(T, U)$ ($d_{\mathrm{root}}=1$) trivializes every tree edge to $1$ and concentrates all gauge-invariant cycle products on chords. Every collinear nonzero triple has normalized Wilson loop $1$, whereas $z_1=(1,0)$, $z_2=(1,1)$, $z_3=(1,i)$ yields raw loop $1+i$ and strictly positive normalized imaginary part ($\neq 1$).
+\end{theorem}
+
+\begin{theorem}[Centered-Window CFO Phase Envelope, \code{20-I}]
+\label{thm:20i}
+(\code{Stage20\_Locked.centered\_phase\_bound}, line~1744~\cite{stage2021ci}.)
+For burst length $L \ge 1$, index $0 \le t < L$, centered coordinate $\tau = t - (L-1)/2$, residual frequency error $\delta \in \mathbb{R}$, and $x \in \mathbb{C}$, $|\delta\tau| \le |\delta|(L-1)/2$, $\|e^{i\theta}-1\| \le |\theta|$, and $\|e^{i\delta\tau} x - x\| \le |\delta|\frac{L-1}{2}\|x\|$.
+\end{theorem}
+
+\begin{theorem}[EM2 Triangle Covariance and Loop Sign Blindness, \code{20-J}]
+\label{thm:20j}
+(\code{Stage20\_Locked.triangle\_covariance}, line~1849~\cite{stage2021ci}.)
+Under any diagonal unit-modulus gauge $d$ ($|d_k|^2=1$), the degree-normalized 2-hop product $G D_{\mathrm{deg}}^{-1} G$, degree vector, support-masked step, RMS denominator, and RMS-normalized EM2 layer are strictly gauge-covariant ($H \mapsto D^* H D$) and preserve Hermitian symmetry for real symmetric masks and scales. Every 3-point Wilson loop $G_{ij}G_{jk}G_{ki}$ is gauge-invariant; opposite-sign witnesses ($\operatorname{Im}(G_{01})=\pm 1$, linked by $d=(1,-1,1)$) induce identical loop tensors, so loop-only classifiers cannot distinguish signed edge phases without covariant edge features.
+\end{theorem}
+
+\subsection{Verified Evaluation Certification and Exact Integer Gates}
+\label{sec:eval-cert}
+
+For a 30-slot sequentially controlled or Bonferroni family~\cite{holm1979simple} at exact rational threshold $\alpha_{\mathrm{slot}} = 0.05/30 = 1/600$, Theorem~\ref{thm:20k} certifies every discrete decision boundary in natural-number Pascal arithmetic, eliminating floating-point rounding near binomial~\cite{clopper1934confidence} and paired McNemar~\cite{mcnemar1947note} cutoffs.
+
+\begin{theorem}[Float-Free Exact Integer Gate Certificates, \code{20-K}]
+\label{thm:20k}
+(\code{Stage20\_Locked.integer\_gate\_certificates}, line~2427~\cite{stage2021ci}.)
+Scaled by $600$ in exact natural-number arithmetic:
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.2em]
+\item $\mathrm{Binom}(64, 4/5)$: $600\cdot\mathrm{upperBinom64}(61) \le 5^{64} < 600\cdot\mathrm{upperBinom64}(60)$ and $600\cdot\mathrm{lowerBinom64}(40) \le 5^{64} < 600\cdot\mathrm{lowerBinom64}(41)$, certifying $\ge 61/64$ PASS and $\le 40/64$ FAIL.
+\item McNemar ($w+l \le 64$, $l \le w$): \code{11:0} passes while \code{10:0} fails; for every $l \in \{0,\dots,19\}$, $\mathrm{mcnemarPass}(w,l) \iff \mathrm{mcnemarThresh}(l) \le w$ with tight boundary witnesses; for every $l \ge 20$, passing is infeasible.
+\item Directional panel ($f = 48+k \in \{48,\dots,64\}$, $y_2 \le f$): $\mathrm{dirPass}(f,y_2) \iff \mathrm{dirThresh}(k) \le y_2$ with tight boundary witnesses.
+\end{enumerate}
+\end{theorem}
+
+Note that in confirmatory evaluation, exact two-sided or one-sided tail conventions must be locked explicitly prior to unblinding: for $n=64$, exact one-sided McNemar $(w:0)$ thresholds are $5{:}0$ ($\alpha=0.05$), $6{:}0$ (Holm-2 at FWER~$0.05$, $\alpha=0.025$), $7{:}0$ (Holm-2 at FWER~$0.025$, $\alpha=0.0125$), and $10{:}0$ (one-sided $\alpha=1/600$), whereas the two-sided $\alpha=1/600$ cutoff certified in Theorem~\ref{thm:20k} is $11{:}0$. Similarly, exact one-sided $95\%$ Clopper--Pearson upper bounds for zero-error negative controls ($0/N$)~\cite{clopper1934confidence} drop sharply with control count: $52.71\%$ ($N=4$), $8.94\%$ ($N=32$), $4.57\%$ ($N=64$), $2.31\%$ ($N=128$), and $1.16\%$ ($N=256$).
+
+To bridge Theorem~\ref{thm:20k}'s discrete zero-margin cutoffs to non-zero superiority and non-inferiority paired-difference margins $d \neq 0$ (as well as exact negative-control sample-size certification), the additive Cloud-CI module \code{Stage22\_Stats\_BnB\_Proofs.lean}~\cite{stage22statsbnb} machine-checks four evaluation-certification primitives (\code{P04-1}--\code{P04-4}; four additional engineering micro-lemmas \code{P04-5}--\code{P04-8} are segregated in Appendix~\ref{app:provenance}):
+
+\begin{theorem}[Branch-and-Bound Trinomial Enclosure and Clopper--Pearson Certification, \code{P04-1}--\code{P04-4}]
+\label{thm:p04-eval}
+(\code{Stage22\_Stats\_BnB\_Proofs.lean}, lines~81, 104, 119, 140~\cite{stage22statsbnb}.)
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.2em]
+\item \textbf{Monotone Trinomial Enclosure (\code{P04-1}, \code{trinomial\_monotone\_interval\_enclosure}):} For any feasible nuisance sub-interval $[a, b]$ ($0 \le a \le u \le b$, $0 \le a + d$, $0 \le 1 - 2b - d$, including negative non-inferiority margins $d < 0$) and counts $k_{10}, k_{01}, k_{\mathrm{tie}} \in \mathbb{N}$,
+\[
+(u + d)^{k_{10}} u^{k_{01}} (1 - 2u - d)^{k_{\mathrm{tie}}} \;\le\; (b + d)^{k_{10}} b^{k_{01}} (1 - 2a - d)^{k_{\mathrm{tie}}}.
+\]
+\item \textbf{Adaptive Split Soundness (\code{P04-2}, \code{bnb\_partition\_supremum\_sound}):} If $f : \mathbb{R} \to \mathbb{R}$ obeys $f(x) \le U_1$ on $[a, m]$ and $f(x) \le U_2$ on $[m, b]$, then $f(u) \le \max(U_1, U_2)$ for every $u \in [a, b]$.
+\item \textbf{Zero-Event Clopper--Pearson Bound (\code{P04-3}, \code{clopper\_pearson\_zero\_event\_tail\_bound}):} For independent root count $n \ge 1$, level $\alpha \in (0, 1)$, and error rate $p \in [0, 1]$, $(1 - p)^n \le \alpha$ implies $1 - \alpha^{1/n} \le p$.
+\item \textbf{Sample-Size Monotonicity (\code{P04-4}, \code{clopper\_pearson\_zero\_event\_monotone\_in\_n}):} For $p \in [0, 1]$ and $m \le n$, the zero-event survival tail is antitone: $(1 - p)^n \le (1 - p)^m$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:p04-eval} isolates the exact algebraic core of unconditional paired-difference supremum bounding and zero-event control tightening without invoking any reflection tactic, while keeping the supplemental optimizer/gate micro-lemmas (\code{P04-5}--\code{P04-8}) explicitly separated in Appendix~\ref{app:provenance}.
+
+\section{CFO--Node-Gauge Breaking and Non-Degenerate Quotients}
+\label{sec:stage22b}
+
+Classical discrete-time frequency estimation~\cite{rife1974single,kay1989fast,fitz1994further,moose1994ofdm,mengali1997data,morelli2007ofdma} separates carrier frequency offset from constant phase offset within a single burst. When multiple bursts sit at distinct slot centroids $\tau_i$, however, restricting observation to a single inter-burst edge phase collapses CFO into an unobservable linear node gauge. All results in this section are verified in \code{Stage22\_CFO\_NonDeg.lean} (5 public declarations: 4 theorems + 1 demoted proposition, backed by 57 private helper lemmas, \code{-DwarningAsError=true})~\cite{stage22cfo}.
+
+\subsection{Edge-Only Gauge Degeneracy and Real-Phase Two-Half Breaking}
+
+\begin{theorem}[Edge-Only CFO--Node-Gauge Non-Identifiability, \code{22B-1}]
+\label{thm:22b1}
+(\code{Stage22\_CFO\_NonDeg.edge\_only\_cfo\_gauge\_nonidentifiability}, line~119~\cite{stage22cfo}.)
+For slot centroids $\tau : \mathrm{Fin}\,n \to \mathbb{R}$, potentials $\phi$, common CFO $g \in \mathbb{R}$, edge amplitudes $\rho$, optional defects $\alpha$, and edge phases $\theta_{ij}(\phi, g) = (\phi_j - \phi_i) + g(\tau_j - \tau_i) + \alpha_{ij}$: shifting $\phi'_i = \phi_i - \delta\tau_i$ and $g' = g + \delta$ leaves every directed edge phase, triangle holonomy sum, complex \code{edgeObs}/\code{unitEdge}/\code{triangleHolonomy}, and deterministic edge-only operator $F(\mathrm{edgeObs})$ identically invariant for all $\delta \in \mathbb{R}$ (and analogously for per-slot single-half shifts $\phi'_m = \phi_m - \delta_m \tau_0$, $\omega'_m = \omega_m + \delta_m$). Whenever $\delta \neq 0$, $g + \delta \neq g$ (and $\phi' \neq \phi$ if $\tau$ is non-constant).
+\end{theorem}
+
+\begin{theorem}[Intra-Burst Two-Half Gauge Breaking and Nyquist Inversion, \code{22B-2}]
+\label{thm:22b2}
+(\code{Stage22\_CFO\_NonDeg.intraburst\_two\_half\_breaks\_gauge}, line~333~\cite{stage22cfo}.)
+Evaluating intra-burst half-window phases at centered offsets $\pm\Delta\tau$ yields $\theta_{ij}^{(+)} - \theta_{ij}^{(-)} = 2g\Delta\tau$, $(\theta_{ij}^{(+)}+\theta_{ij}^{(-)})/2 = \theta_{ij}$, and $\overline{U^{(-)}} U^{(+)} = \exp(i\cdot 2g\Delta\tau)$. For $\Delta\tau \neq 0$, $g$ and $\phi_j - \phi_i$ are uniquely recovered as real numbers and every shift $\delta \neq 0$ strictly alters both $\theta^{(+)}$ and $\theta^{(+)} - \theta^{(-)}$. On any even centered grid $\tau[t] = t - H + \frac{1}{2}$, a $2\pi$ Nyquist alias multiplies every sample by $\exp(i\cdot 2\pi\tau[t]) = -1$.
+\end{theorem}
+
+\begin{remark}[Scope Limitation of Real-Phase Uniqueness]
+Theorem~\ref{thm:22b2} proves \emph{unwrapped real-phase} identifiability of $g$. Once observations wrap modulo $2\pi$ inside $\exp(i\cdot 2g\Delta\tau)$, two-half estimation aliases at period $\pi/|\Delta\tau|$ (Section~\ref{sec:unwrap-spec}). Real-phase uniqueness must therefore never be cited as complex global identifiability over $(-\pi,\pi)$.
+\end{remark}
+
+\subsection{Non-Degenerate \texorpdfstring{$\mathbb{Z}_4^4/\mathbb{Z}_4$}{Z4\^{}4/Z4} Quotient and Collapsible Pair Census}
+
+To eliminate the edge $0 \to 3$ parity leak identified in Theorem~\ref{thm:20f}, non-degenerate queries restrict pairs $(u \to v, w \to z)$ to four distinct vertices on $K_4(\mathbb{Z}_4)$.
+
+\begin{theorem}[\code{B2\_NONDEG64} Zero Single-Edge MI, \code{22B-3}]
+\label{thm:22b3}
+(\code{Stage22\_CFO\_NonDeg.b2\_nondeg64\_zero\_single\_edge\_mi}, line~947~\cite{stage22cfo}.)
+On $\mathbb{Z}_4^4$ ($256$ states) and canonical quotient $\mathbb{Z}_4^4/\mathbb{Z}_4 \cong \mathbb{Z}_4^3$ ($64$ states), for every four-distinct-node pair $(u\to v, w\to z)$ and every non-self-loop edge $a\to b$, fixing $k(a\to b)=c$ leaves target $r = k(u\to v) + k(w\to z) + d \bmod 4$ uniform (marginals $64/256$ and $16/64$; joint fibers $16/256$ and $4/64$). Thus $\MI_{\mathrm{single}} = 0$ identically, and every deterministic single-edge predictor $f : \mathrm{Fin}\,4 \to \mathrm{Fin}\,4$ attains exact $1/4$ Bayes accuracy.
+\end{theorem}
+
+\begin{theorem}[Exact $E_{12}\times E_{12}$ Collapsible Pair Census, \code{22B-4}]
+\label{thm:22b4}
+(\code{Stage22\_CFO\_NonDeg.b2\_collapsible\_edge\_pairs\_exact\_count}, line~1109~\cite{stage22cfo}.)
+Across all $144$ ordered pairs of non-self-loop directed edges on $4$ vertices, exactly $72/144$ ($50\%$) are collapsible ($12$ reverse, $12$ duplicate, $48$ telescoping) and reduce algebraically on $\mathbb{Z}_4^4$ to at most one directed edge; $48/144$ ($1/3$) are shared-node non-telescoping; and $24/144$ ($1/6$) satisfy \code{FourDistinct}.
+\end{theorem}
+
+Crucially, Theorem~\ref{thm:22b3} certifies single-edge ($k=1$) independence only; multi-edge subsets ($k \ge 2$) on $K_4(\mathbb{Z}_4)$ are analyzed in Section~\ref{sec:unwrap-spec}, where $40$ of $64$ subsets leak $2$ full bits.
+
+\subsection{Coupling Between Frontend Error and Deterministic Host Accuracy}
+
+In the original \code{Stage22\_CFO\_NonDeg.lean} suite, \code{deterministic\_frontend\_host\_bound} stood alongside Theorems~\ref{thm:22b1}--\ref{thm:22b4}. Because it is a generic Lipschitz/coupling inequality that supplies an \emph{upper} bound only---and is satisfied vacuously ($0 \le d$) by any constant or signal-blind host---we demote it here to Proposition~\ref{prop:coupling} and pair it with an operational $\varepsilon$-faithful lower bound and finite-precision total-variation term.
+
+\begin{proposition}[Frontend--Host Coupling Bound with $\varepsilon$-Faithful Lower Bound]
+\label{prop:coupling}
+(Part~(i) verified: \code{Stage22\_CFO\_NonDeg.\allowbreak deterministic\_frontend\_host\_bound}, line~1362~\cite{stage22cfo}; conditional lower bound in~(ii), constant-host collapse, weighted $\TV$ perturbation in~(iii), and dual \code{FourDistinct} parity coupling verified: \code{Stage22\_CFO\_Unwrap.\allowbreak deterministic\_frontend\_host\_prop1}, line~3363~\cite{stage22unwrap}; demoted proposition, not a headline theorem.)
+Let $s$ be a finite evaluation set, $T_E, T_* : \Omega \to \mathcal{T}$ two frontends with disagreement rate $d := \Pr_{\omega \sim s}(T_E(\omega) \neq T_*(\omega))$, $y : \Omega \to \mathcal{Y}$ ground-truth labels, and $H : \mathcal{Q} \times \mathcal{T} \to \mathcal{Y}$ a deterministic (possibly paired-query) host with nonnegative weights $w \ge 0$.
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.2em]
+\item \textbf{Verified upper bound and sharpness:} $|\Acc(H\circ T_E) - \Acc(H\circ T_*)| \le d$ holds in exact $\mathbb{N}/\mathbb{Z}$ counting, uniform empirical $\mathbb{R}$, and $w$-weighted paired-query forms, with exact equality at $d=0$ and universal sharpness when $H=\mathrm{id}$, $y=T_*$.
+\item \textbf{$\varepsilon$-faithful lower bound:} Let $A_* := \{H(q, T_*) = y\}$ and $A_E := \{H(q, T_E) = y\}$. Suppose the host fails to preserve correctness on at most an $\eta$-fraction of frontend disagreements, $\Pr(A_E \wedge T_E \neq T_*) \le \eta d$, and define host sensitivity $\gamma_{\mathrm{host}} := \Pr(A_* \wedge A_E^c \mid T_E \neq T_*)$. Under conditional $\varepsilon$-faithfulness $\Pr(A_*^c \mid T_E \neq T_*) \le \varepsilon$, the signed accuracy drop $\Delta := \Acc(H\circ T_*) - \Acc(H\circ T_E)$ satisfies
+\[
+d(1 - \varepsilon - \eta) \;\le\; \Delta \;\le\; d.
+\]
+(Under the weaker unconditional bound $\Pr(A_*^c) \le \varepsilon$, one obtains $\Delta \ge d(1-\eta) - \varepsilon$.)
+\item \textbf{Finite-precision $\TV$ perturbation:} For a stochastic or BF16-rounded host $\widetilde{H}$ satisfying $\TV(\widetilde{H}(q, t), H(q, t)) \le \delta_{\mathrm{fp}}$ uniformly over evaluated pairs, the bound shifts by at most $2\delta_{\mathrm{fp}}$: $|\Acc(\widetilde{H}\circ T_E) - \Acc(\widetilde{H}\circ T_*)| \le d + 2\delta_{\mathrm{fp}}$, and $\Delta \ge d(1-\varepsilon-\eta) - 2\delta_{\mathrm{fp}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof sketch for parts (ii)--(iii)]
+Write $\Delta = \Pr(A_* \setminus A_E) - \Pr(A_E \setminus A_*)$. Because $A_*$ and $A_E$ coincide identically on $\{T_E = T_*\}$, decomposing over $\{T_E \neq T_*\}$ yields
+\[\Delta \;=\; \Pr(A_* \wedge T_E \neq T_*) - \Pr(A_E \wedge T_E \neq T_*) \;=\; d - \Pr(A_*^c \wedge T_E \neq T_*) - \Pr(A_E \wedge T_E \neq T_*).\]
+Substituting $\Pr(A_E \wedge T_E \neq T_*) \le \eta d$ and conditional $\varepsilon$-faithfulness $\Pr(A_*^c \wedge T_E \neq T_*) \le \varepsilon d$ yields $\Delta \ge d(1-\varepsilon-\eta)$ directly, while the weaker unconditional bound $\Pr(A_*^c \wedge T_E \neq T_*) \le \Pr(A_*^c) \le \varepsilon$ yields $\Delta \ge d(1-\eta) - \varepsilon$. Part~(iii) follows from Theorem~\ref{thm:21e}(ii) applied to both arms with $\varepsilon_E = \varepsilon_L = \delta_{\mathrm{fp}}$.
+\end{proof}
+
+Notice the exact hygiene gain of Proposition~\ref{prop:coupling}(ii): on a constant host ($H \equiv c$), $\gamma_{\mathrm{host}} = 0$ and $\eta \approx 1$, so the lower bound collapses to $0$, exposing why a weak host observing $0/192$ strict hits satisfies part~(i) vacuously without validating the frontend coupling. Note carefully the distinction between conditional faithfulness $\Pr(H(q,T_*)\neq y \mid T_E\neq T_*)\le \varepsilon$ (yielding $d(1-\varepsilon-\eta)$) and unconditional faithfulness $\Pr(H(q,T_*)\neq y)\le \varepsilon$ (yielding $d(1-\eta)-\varepsilon$).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel A: Wrapping vs Admission vs Full-W MF
+  \begin{scope}[xshift=0cm]
+    \node[font=\bfseries\small, anchor=west] at (-0.1, 3.15) {(a) Complex CFO Limits ($W{=}512, H{=}256$)};
+    \draw[->, thick] (0, 1.35) -- (6.3, 1.35) node[right, font=\scriptsize] {$|\nu|$};
+    % Scale: 1 unit = 0.01 rad
+    \fill[emteal!22] (0, 1.35) rectangle (1.23, 2.2);
+    \draw[very thick, emteal] (1.23, 1.15) -- (1.23, 2.45);
+    \node[font=\scriptsize, text=emteal, align=center] at (0.62, 2.58) {safe\\[-1pt]$\frac{\pi}{256}$};
+    \draw[very thick, emorange, dashed] (2.45, 1.15) -- (2.45, 2.45);
+    \node[font=\scriptsize, text=emorange, align=center] at (2.45, 2.58) {alias\\[-1pt]$\frac{\pi}{128}$};
+    \draw[very thick, emred] (5.00, 1.15) -- (5.00, 2.45);
+    \node[font=\scriptsize, text=emred, align=center] at (5.00, 2.58) {admit\\[-1pt]$0.05$};
+    \draw[<->, thick, emred] (2.45, 1.78) -- node[above, font=\scriptsize]{$2.0372\times$ gap} (5.00, 1.78);
+    \node[font=\scriptsize] at (0, 1.02) {$0$};
+    \node[font=\scriptsize] at (1.23, 1.02) {$0.0123$};
+    \node[font=\scriptsize] at (2.45, 1.02) {$0.0245$};
+    \node[font=\scriptsize] at (5.00, 1.02) {$0.0500$};
+    \fill[emblue!18] (0, 0.25) rectangle (6.1, 0.62);
+    \draw[thick, emblue] (0, 0.25) rectangle (6.1, 0.62);
+    \node[font=\scriptsize, text=emblue] at (3.05, 0.435) {Full-$W$ MF ($8W$-FFT): global $(-\pi,\pi)$, $0.9936$ vs.\ $0.750$};
+  \end{scope}
+
+  % Panel B: K4(Z4) 64-subset MI histogram
+  \begin{scope}[xshift=7.6cm]
+    \node[font=\bfseries\small, anchor=west] at (-0.1, 3.15) {(b) All $2^6{=}64$ Subsets of $K_4(\mathbb{Z}_4)$};
+    \draw[->] (0, 0.35) -- (5.0, 0.35) node[right, font=\scriptsize] {MI};
+    \draw[->] (0, 0.35) -- (0, 2.65) node[above, font=\scriptsize] {subsets};
+    \fill[emteal!75] (0.45, 0.35) rectangle (1.45, 0.35 + 1.15);
+    \node[font=\scriptsize, above] at (0.95, 1.50) {\textbf{23}};
+    \node[font=\scriptsize, below] at (0.95, 0.35) {$0$ b};
+    \node[font=\tiny, text=emgray] at (0.95, 0.92) {$k{=}1, C_3$};
+
+    \fill[emorange!80] (1.95, 0.35) rectangle (2.95, 0.35 + 0.08);
+    \node[font=\scriptsize, above] at (2.45, 0.43) {\textbf{1}};
+    \node[font=\scriptsize, below] at (2.45, 0.35) {$1$ b};
+    \node[font=\tiny, text=emgray] at (2.45, 0.92) {$M_3$};
+
+    \fill[emred!78] (3.45, 0.35) rectangle (4.45, 0.35 + 2.00);
+    \node[font=\scriptsize, above] at (3.95, 2.35) {\textbf{40}};
+    \node[font=\scriptsize, below] at (3.95, 0.35) {$2$ b};
+    \node[font=\tiny, text=white, align=center] at (3.95, 1.35) {incl.\\[-1pt]$M_2$};
+    \node[font=\scriptsize, text=emgray, anchor=west] at (-0.1, -0.25) {$M_2=\{(u,z),(w,v)\}$: Bayes $=1.00$.};
+  \end{scope}
+\end{tikzpicture}
+\caption{Key structural boundaries verified in \code{Stage22\_CFO\_Unwrap.lean} (Section~\ref{sec:unwrap-spec}~\cite{stage22unwrap}). (a) Two-half complex estimation aliases at $\pi/128 = 0.024544$\,rad/sample, $2.0372\times$ narrower than the nominal $0.05$ admission limit; full-$W$ matched-filter estimation resolves $(-\pi,\pi)$ globally with a $0.2436$ margin. (b) Exact mutual-information census over all $64$ edge subsets of $K_4(\mathbb{Z}_4)$ for a four-distinct-node target: single-edge and $C_3$ subsets carry $0$ bits, whereas $40$ subsets (including non-queried matching $M_2$) leak $2$ bits.}
+\label{fig:cfo-unwrap}
+\end{figure}
+
+\section{Cloud-CI-Verified Complex Unwrapping and Multi-Edge Boundaries}
+\label{sec:unwrap-spec}
+
+\begin{remark}[Standalone Cloud-CI Provenance and Role Accounting]
+Every declaration cited in this section and in Appendix~\ref{app:hw-physics} belongs to the additive module \code{Stage22\_CFO\_Unwrap.lean}~\cite{stage22unwrap}, verified in its standalone GitHub Actions Cloud~CI workflow (Lean~\code{4.36.0}, pinned \code{mathlib4} revision, \code{-DwarningAsError=true}; exact run and job identifiers in \code{ARTIFACT\_PROVENANCE.md}). Its 16 public declarations (backed by 109 private helper lemmas) all pass 1:1 \texttt{\#print axioms} auditing strictly within \texttt{\{propext, Classical.choice, Quot.sound\}} in \code{stage22\_cfo\_unwrap\_cert.json} with zero prohibited reflection or placeholder tokens. Although all 16 use Lean's \code{theorem} keyword in source, by paper editorial role they split \textbf{$14+1+1$}: 14 theorems (6 flagship + 8 hardware appendix), 1 supporting lemma (\code{T1b}), and 1 demoted proposition (\code{deterministic\_frontend\_host\_prop1}), establishing the \textbf{193} approved baseline ($177+16=193$). Adding the \textbf{8} separately tracked P04 declarations in \code{Stage22\_Stats\_BnB\_Proofs.lean}~\cite{stage22statsbnb} yields \textbf{201} total Cloud-CI-verified declarations ($193+8=201$), while the 6 explicit hardware assumptions (including $\ge 30$\,dB AWGN reliability for \code{CRT(256,255)}) remain strictly excluded from all Lean totals.
+\end{remark}
+
+We summarize the seven flagship declarations (\code{T1}, \code{T1b}, \code{T2}--\code{T6}; 6 theorems + 1 supporting lemma) and their verified quantitative bounds:
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.35em]
+\item \textbf{Two-Half Complex Aliasing and Zero-Slip Lemma (\code{T1}, \code{T1b}):} Theorem~\code{two\_half\_complex\_alias\_iff} (line~604) proves that under complex wrapping $\exp(i\cdot 2g\Delta\tau)$, two frequencies $g, g'$ produce identical two-half cross-products iff $g' - g \in \frac{\pi}{\Delta\tau}\mathbb{Z}$, so zero-centered uniqueness holds iff $|g| < \frac{\pi}{2|\Delta\tau|}$. At $W=512$, $H=256$, and $\Delta\tau = 128$, the alias period is $\pi/128 \approx 0.024544$\,rad/sample and the safe half-width is $\pi/256 \approx 0.012272$\,rad/sample---narrower by a factor of $0.05/(\pi/128) = 2.0372\times$ than a nominal $0.05$\,rad/sample admission threshold (Figure~\ref{fig:cfo-unwrap}a). Complementing \code{T1}, supporting lemma \code{wrapped\_phase\_zero\_slip\_margin} (\code{T1b}, line~671; editorial role: lemma) defines the principal-branch wrapper $\mathrm{wrapAngle}:\mathbb{R}\to[-\pi,\pi)$, proves $\exp(i\,\mathrm{wrapAngle}(x))=\exp(ix)$ and exact zero-slip preservation $\mathrm{wrapAngle}(2g\Delta\tau+\varepsilon)=2g\Delta\tau+\varepsilon$ whenever $|g|\le \nu_{\mathrm{admit}} < \pi/(2\Delta\tau)$ and $|\varepsilon| < \pi - 2\Delta\tau\nu_{\mathrm{admit}}$, and evaluates the Stage~22B margin ($g=4$, $W=512$, $\Delta\tau=128$) as $\pi-2 > 1.1415$\,rad.
+
+\item \textbf{Full-Burst Matched-Filter Global Identifiability (\code{T2}, \code{T3}):} Theorems \code{full\_burst\_mf\_global\_identifiability} (line~761) and \code{mf\_8w\_grid\_branch\_margin\_and\_concavity} (line~1415) operate under the \emph{explicit} flat-fading, non-vanishing-pilot hypothesis $\forall t \in \{0,\dots,W-1\},\; p[t] \neq 0$ (normalized to $|p[t]|^2 = 1$). Then the intra-burst cross-correlation $c_{ij}[t] = \overline{F_i[t]} F_j[t]$ satisfies $c_{ij}[t] = \exp(i(\Delta\phi_{ij} + \nu_{ij}\tau[t])) q_{ij}^{\mathbf{1}_{t \ge H}}$ with $q_{ij} \in \{+1,-1\}$, identifying $\nu_{ij} \in (-\pi,\pi)$ uniquely from any two consecutive samples. On even $W = 2H \ge 16$, an $8W$-point FFT nearest-bin initializer achieves normalized mainlobe score
+\[
+\frac{|S(\delta_*, +1)|}{W} \;\ge\; 1 - \frac{(\pi/16)^2}{6} \;\approx\; 0.993574,
+\]
+whereas the incorrect half-window sign branch $q = -q_0$ obeys $|S(\delta, -1)|/W \le 3/4 = 0.75$ (at $W=512$, numerically $0.724614$). The objective is strictly concave ($J''(\delta) < 0$) on $|\delta| \le \pi/(8W)$, yielding deterministic Newton lock-in without ambiguity. \emph{Proof sketch:} Since $\tau[t] = t - (W-1)/2$ satisfies $\frac{1}{W}\sum_{t=0}^{W-1} \tau[t]^2 = (W^2-1)/12 < W^2/12$ and $\cos u \ge 1 - u^2/2$, the nearest $8W$-FFT bin ($|\delta_*| \le \pi/(8W)$) obeys $\frac{1}{W}\sum_t \cos(\delta_*\tau[t]) \ge 1 - \frac{\delta_*^2}{2}\frac{W^2-1}{12} > 1 - \frac{\pi^2}{1536} = 1 - (\pi/16)^2/6 \approx 0.993574$ (at $W=16$, $0.993612$; at $W=512$, $0.993587$). On the negated half-window sign branch $q=-q_0$, pairing the two halves collapses the normalized sum to the antisymmetric Dirichlet modulus $|S(\delta,-1)|/W = \sin^2(H\delta/2)/(H|\sin(\delta/2)|)$, which approaches $\sup_{x>0}\sin^2(x)/x \approx 0.724611$ as $W\to\infty$ ($0.727190$ at $W=16$, $0.724614$ at $W=512$, strictly below $3/4$ for all even $W\ge 16$). Note that the flat-pilot hypothesis $\forall t,\, p[t]\neq 0$ is necessary: dispersive multipath channels violate $|p[t]|^2 = 1$.
+
+\item \textbf{Exact $K_4(\mathbb{Z}_4)$ Subset Census and Coboundary Blindness (\code{T4}, \code{T5}):} Theorem~\code{b2\_ksubset\_component\_homomorphism} (line~2224) enumerates all $2^6 = 64$ undirected-edge subsets of $K_4(\mathbb{Z}_4)$ for a four-distinct-node target $(u\to v, w\to z)$, yielding exactly \textbf{23} zero-bit subsets (including all $k=1$ single edges and all $C_3$ triangles), \textbf{1} one-bit subset ($M_3 = \{(u,w),(v,z)\}$), and \textbf{40} two-bit subsets---critically including the non-queried opposite matching $M_2 = \{(u,z),(w,v)\}$ with $\MI = 2.0$\,bits and exact Bayes accuracy $1.00$ (Figure~\ref{fig:cfo-unwrap}b). Theorem~\code{discrete\_coboundary\_blindness} (line~2598) further shows that discrete $\mathbb{Z}_4$ coboundaries satisfy $100\%$ triangle consistency ($1536/1536$ triples valid at $g=4.0$, $\SNR=5$\,dB) while yielding $0/1536$ ground-truth exact triples~\cite{stage22cfo}, formally disqualifying internal cocycle validators as CFO-safety gates.
+
+\item \textbf{EM2 $K_4$ Holonomy Contraction (\code{T6}):} Theorem~\code{em2\_k4\_holonomy\_contraction\_factor} (line~2660) proves that for the 2-layer EM2 operator with step scale $\alpha = 0.65$, degree stabilizer $\tau_{\mathrm{deg}} = 0.25/\sqrt{W}$, $W=512$, and $\mu = \alpha/(3 + \tau_{\mathrm{deg}}) \approx 0.215872$ on $K_4$, small-angle triangle holonomy defects contract by the exact 2-layer linearized eigenvalue
+\[
+\lambda_{\mathrm{EM2}} \;=\; \left(\frac{1 - 2\mu}{1 + 2\mu}\right)^2 \;\approx\; 0.157528.
+\]
+Under exact nonlinear execution on a single-edge anomaly $\alpha_{01}=\pi/2$, the maximum holonomy error $\max|1 - W_{ijk}|$ shrinks from $\sqrt{2} \approx 1.414214$ to $0.351293$ (dropping below a $0.50$ defect threshold; similarly $\alpha_{01}=\pi/4$ shrinks from $0.765367$ to $0.134825$, Figure~\ref{fig:em2-gates}a). Loop-defect detection must therefore execute on the \emph{raw pre-EM2} operator $G_0$, logging post-EM2 residuals strictly as diagnostics.
+
+\item \textbf{Separation of Noiseless \code{CRT(256,255)} Existence from $\ge 30$\,dB AWGN Reliability (\code{HW6}):} Recent multi-frequency and multidimensional Chinese Remainder Theorem (CRT) work addresses probabilistic phase unwrapping~\cite{uhlig2022unwrapping} and robust vector reconstruction from erroneous remainders~\cite{xiao2024robustcrt,guo2025gencrt}. Here we enforce an explicit epistemic separation between \emph{verified noiseless algebra} and \emph{non-formalized AWGN reliability}. Formally, \code{Stage22\_CFO\_Unwrap.dyadic\_ladder\_unwrapping} (line~3107~\cite{stage22unwrap}; cataloged in Appendix~\ref{app:hw-physics}) proves general coprime two-lag CRT uniqueness for exact complex exponentials, its explicit $(L_1, L_2) = (256, 255)$ instantiation (\code{Nat.Coprime 256 255} and B\'ezout identity $1\cdot 256 + (-1)\cdot 255 = 1$ on $[-\pi,\pi)$), and the constant $\pi/2$-margin dyadic lag-doubling ladder $\{1,2,4,\dots,2^k\}$. Separately---and \emph{not} derived from the algebraic Lean theorem---under AWGN, plug-in unwrapping of the fine lag $d_1=256$ suffers a cycle slip whenever $|\delta\theta_1 - \delta\theta_2| \ge \pi/256 \approx 0.012272$\,rad. Under the effective differential phase standard deviation model $\sigma_\Delta = (16\sqrt{\SNR})^{-1}$ (two length-$H=256$ lag estimators), the slip boundary equals only $0.20\sigma_\Delta$ at $0$\,dB, $0.62\sigma_\Delta$ at $10$\,dB, and $1.96\sigma_\Delta$ at $20$\,dB, reaching $6.21\sigma_\Delta$ only at \textbf{$\SNR \ge 30$\,dB} (Table~\ref{tab:crt-snr}). Consequently, the $\ge 30$\,dB \code{CRT(256,255)} reliability threshold is tracked strictly as a non-formalized empirical/model hypothesis (\code{HIGH\_SNR\_ONLY}, excluded from the 201 Lean total), while low-SNR unwrapping relies on full-burst matched-filter search or a dyadic lag ladder $\{1,2,4,\dots,256\}$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit split between Cloud-CI-verified noiseless algebraic \code{CRT(256,255)} existence (\code{dyadic\_ladder\_unwrapping}) and the non-formalized AWGN cycle-slip empirical/model hypothesis ($\Delta_{\mathrm{slip}} = \pi/256 \approx 0.012272$\,rad, $\sigma_\Delta = (16\sqrt{\SNR})^{-1}$; excluded from the 201 Lean total).}
+\label{tab:crt-snr}
+\footnotesize
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+\textbf{SNR (dB)} & \textbf{Linear SNR} & \textbf{$\sigma_\Delta$ (rad)} & \textbf{Margin $\Delta_{\mathrm{slip}}/\sigma_\Delta$} & \textbf{Operational Regime} \\
+\midrule
+$0$ & $1$ & $0.062500$ & $0.20\sigma_\Delta$ & Unsafe (frequent slips) \\
+$10$ & $10$ & $0.019764$ & $0.62\sigma_\Delta$ & Unsafe (frequent slips) \\
+$20$ & $100$ & $0.006250$ & $1.96\sigma_\Delta$ & Marginal ($< 3\sigma_\Delta$) \\
+$30$ & $1000$ & $0.001976$ & $6.21\sigma_\Delta$ & \code{HIGH\_SNR\_ONLY} (safe) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small, >=Latex]
+  % Panel A: EM2 exact 2-layer holonomy contraction
+  \begin{scope}[xshift=0cm]
+    \node[font=\bfseries\small, anchor=west] at (-0.1, 3.05) {(a) Exact EM2 Contraction ($K_4, \alpha{=}0.65$)};
+    \draw[->] (0, 0.35) -- (5.0, 0.35) node[right, font=\scriptsize] {$\ell$};
+    \draw[->] (0, 0.35) -- (0, 2.65) node[above, font=\scriptsize] {$\max|1{-}W_{ijk}|$};
+    % Scale: y = 0.35 + val * 1.4
+    \draw[dashed, emred, thick] (0, 0.35 + 0.70) -- (4.6, 0.35 + 0.70) node[right, font=\scriptsize, text=emred] {$0.50$};
+    \node[font=\scriptsize, left] at (0, 0.35 + 1.98) {$1.41$};
+    \node[font=\scriptsize, left] at (0, 0.35 + 1.07) {$0.77$};
+    \node[font=\scriptsize, left] at (0, 0.35 + 0.49) {$0.35$};
+    % alpha=pi/2: exact [1.414214, 0.789692, 0.351293]
+    \draw[very thick, emblue] (0.5, 0.35+1.980) -- (2.4, 0.35+1.106) -- (4.3, 0.35+0.492);
+    \fill[emblue] (0.5, 0.35+1.980) circle (2.3pt);
+    \fill[emblue] (2.4, 0.35+1.106) circle (2.3pt);
+    \fill[emblue] (4.3, 0.35+0.492) circle (2.3pt);
+    \node[font=\scriptsize, text=emblue, anchor=south west] at (0.55, 0.35+1.90) {$\pi/2$};
+    \node[font=\scriptsize, text=emblue, anchor=south] at (2.4, 0.35+1.14) {$0.790$};
+    \node[font=\scriptsize, text=emblue, anchor=north] at (4.3, 0.35+0.45) {$0.351$};
+    % alpha=pi/4: exact [0.765367, 0.331937, 0.134825]
+    \draw[very thick, emteal, dashed] (0.5, 0.35+1.072) -- (2.4, 0.35+0.465) -- (4.3, 0.35+0.189);
+    \fill[emteal] (0.5, 0.35+1.072) circle (2.1pt);
+    \fill[emteal] (2.4, 0.35+0.465) circle (2.1pt);
+    \fill[emteal] (4.3, 0.35+0.189) circle (2.1pt);
+    \node[font=\scriptsize, text=emteal, anchor=south west] at (0.55, 0.35+1.08) {$\pi/4$};
+    \node[font=\scriptsize, text=emteal, anchor=north] at (2.4, 0.35+0.43) {$0.332$};
+    \node[font=\scriptsize, text=emteal, anchor=west] at (4.36, 0.35+0.189) {$0.135$};
+    \node[font=\scriptsize, below] at (0.5, 0.35) {$0$};
+    \node[font=\scriptsize, below] at (2.4, 0.35) {$1$};
+    \node[font=\scriptsize, below] at (4.3, 0.35) {$2$};
+  \end{scope}
+
+  % Panel B: 20-K Exact Integer Bonferroni Gate Frontier (exact 2-sided alpha=1/600)
+  \begin{scope}[xshift=7.35cm]
+    \node[font=\bfseries\small, anchor=west] at (-0.1, 3.05) {(b) Exact Gate Frontier (\code{20-K}, $\alpha{=}1/600$)};
+    \draw[->] (0, 0.35) -- (5.1, 0.35) node[right, font=\scriptsize] {$l$};
+    \draw[->] (0, 0.35) -- (0, 2.65) node[above, font=\scriptsize] {$w$};
+    % Scale: x = l * 0.21, y = 0.35 + w * 0.036
+    \draw[dashed, emgray] (0, 0.35 + 64*0.036) -- (20*0.21, 0.35 + 44*0.036);
+    \node[font=\tiny, text=emgray, anchor=south west] at (1.55, 0.35 + 56*0.036) {$w{+}l{=}64$};
+    \draw[very thick, emblue]
+      (0*0.21, 0.35+11*0.036) -- (1*0.21, 0.35+14*0.036) -- (2*0.21, 0.35+16*0.036) --
+      (3*0.21, 0.35+18*0.036) -- (4*0.21, 0.35+20*0.036) -- (5*0.21, 0.35+22*0.036) --
+      (6*0.21, 0.35+24*0.036) -- (7*0.21, 0.35+26*0.036) -- (8*0.21, 0.35+28*0.036) --
+      (9*0.21, 0.35+29*0.036) -- (10*0.21, 0.35+31*0.036) -- (11*0.21, 0.35+33*0.036) --
+      (12*0.21, 0.35+34*0.036) -- (13*0.21, 0.35+36*0.036) -- (14*0.21, 0.35+38*0.036) --
+      (15*0.21, 0.35+39*0.036) -- (16*0.21, 0.35+41*0.036) -- (17*0.21, 0.35+42*0.036) --
+      (18*0.21, 0.35+44*0.036) -- (19*0.21, 0.35+45*0.036);
+    \fill[emteal] (0, 0.35 + 11*0.036) circle (2.2pt);
+    \fill[emred] (0, 0.35 + 10*0.036) circle (2.0pt);
+    \node[font=\scriptsize, text=emteal, anchor=west] at (0.12, 0.35 + 11*0.036 + 0.14) {$11{:}0$ pass};
+    \node[font=\scriptsize, text=emred, anchor=west] at (0.12, 0.35 + 10*0.036 - 0.18) {$10{:}0$ fail};
+    \draw[dotted, emorange, thick] (20*0.21, 0.35) -- (20*0.21, 2.35);
+    \node[font=\scriptsize, text=emorange, anchor=north] at (20*0.21, 0.35) {$20$};
+    \node[font=\scriptsize, below] at (0, 0.35) {$0$};
+    \node[font=\scriptsize, below] at (10*0.21, 0.35) {$10$};
+    \node[font=\tiny, text=emorange, rotate=90] at (20*0.21 + 0.18, 1.35) {infeasible};
+    \node[font=\scriptsize, text=emblue, anchor=west] at (0.10, 2.48) {$\mathrm{Binom}(64,\tfrac{4}{5})$: ${\ge}61$ / ${\le}40$};
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) Exact nonlinear 2-layer EM2 holonomy contraction on $K_4$ ($\alpha=0.65$, $W=512$; linearized $\lambda_{\mathrm{EM2}}=0.157528$), suppressing both $\pi/2$ ($1.414\to 0.790\to 0.351$) and $\pi/4$ ($0.765\to 0.332\to 0.135$) single-edge defects below the $0.50$ detector threshold. (b) Exact two-sided McNemar pass threshold $w(l)$ and $l\ge 20$ infeasibility boundary certified in \code{Stage20\_Locked.lean} (\code{20-K}, $\alpha_{\mathrm{slot}}=1/600$~\cite{stage2021ci}).}
+\label{fig:em2-gates}
+\end{figure}
+
+Appendix~\ref{app:hw-physics} details the eight hardware-physics theorems verified inside \code{Stage22\_CFO\_Unwrap.lean}~\cite{stage22unwrap}. Notice also that \code{MF} admission requires SNR-normalized residual testing rather than a fixed raw $R^2$ cutoff: for cross-correlated noisy bursts $c = (p+n_u)^*(p+n_v)$ with $|p|=1$ and complex noise variance $\sigma^2 = \SNR^{-1}$, exact expected single-tone fit satisfies $\mathbb{E}[R^2] = (1+\sigma^2)^{-2}$, equal to $0.2500$ at $0$\,dB and $0.5772$ at $5$\,dB. A raw cutoff $R^2 \ge 0.70$ would therefore reject valid $0/5$\,dB bursts systematically, whereas an SNR-normalized residual peak floor $\max(0.25,\, 3\sqrt{(2\hat\sigma^2 + \hat\sigma^4)\ln(16W)/W})$ scales cleanly from $0.6893$ ($0$\,dB) and $0.3406$ ($5$\,dB) down to $0.2500$ ($10/20$\,dB; raw $0.0564$ at $20$\,dB), while requiring explicit finite-sample calibration rather than asserting a distribution-free false-alarm rate $\alpha$.
+
+\section{Cloud-CI Provenance and Prior-Work Isolation}
+\label{sec:provenance}
+
+Table~\ref{tab:ci-ledger} enumerates the exact Cloud~CI ledger for the \textbf{201} public Lean~4.36.0 declarations---explicitly separated into the \textbf{193} approved baseline declarations ($177$ frozen 11-file baseline + $16$ in \code{Stage22\_CFO\_Unwrap.lean}) plus \textbf{8} supplemental Cloud-CI-verified P04 declarations in \code{Stage22\_Stats\_BnB\_Proofs.lean} ($4$ evaluation-certification bridge theorems in Section~\ref{sec:eval-cert} + $4$ engineering micro-lemmas in Appendix~\ref{app:provenance})---backed by archived green GitHub Actions runs on the pinned \code{mathlib4} revision (exact run identifiers and commit anchors are recorded in \code{ARTIFACT\_PROVENANCE.md} and \code{FORMAL\_THEOREM\_MAP\_V3.json}). Classified by paper editorial role, the 201 verified declarations comprise \textbf{198 theorems}, \textbf{1 lemma} (\code{T1b}: \code{wrapped\_phase\_zero\_slip\_margin}), and \textbf{2 demoted propositions} (\code{Stage22\_CFO\_NonDeg.deterministic\_frontend\_host\_bound} and \code{Stage22\_CFO\_Unwrap.deterministic\_frontend\_host\_prop1}), backed by $456 = 345 + 109 + 2$ private helper lemmas and strictly excluding \textbf{6} explicit hardware assumptions. Note explicitly that Lean certificates make no GPU, real-RF, or downstream empirical model performance claim.
+
+\begin{table}[htbp]
+\centering
+\caption{Cloud~CI Lean~4.36.0 verification ledger (strict axiom whitelist \texttt{\{propext, Classical.choice, Quot.sound\}}; \code{-DwarningAsError=true}; zero prohibited reflection or placeholder tokens; counts reflect paper editorial role with explicit baseline vs.\ supplemental P04 separation).}
+\label{tab:ci-ledger}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.8cm}rr>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Module / Verification Scope} & \textbf{Files} & \textbf{Public Decls} & \textbf{Editorial Role / Provenance Tier} \\
+\midrule
+\code{Stage22\_CFO\_Unwrap.lean} (+109 priv.)~\cite{stage22unwrap} & 1 & \textbf{16} & Standalone Cloud~CI (14~thm, 1~lem, 1~prop; cert JSON) \\
+\code{Stage22\_CFO\_NonDeg.lean} (+57 priv.)~\cite{stage22cfo} & 1 & \textbf{5} & Frozen baseline Cloud~CI (4~thm, 1~prop) \\
+\code{Stage20\_Locked.lean}, \code{Stage21\_LV5.lean}~\cite{stage2021ci} & 2 & \textbf{12} & Frozen baseline Cloud~CI (12~thm) \\
+\code{Stage10TheoremSuite.lean}, \code{ObservationOperator.lean}~\cite{stage10ci} & 2 & \textbf{10} & Frozen baseline Cloud~CI (10~thm) \\
+\code{Routing.lean}~\cite{stage9q3ci} & 1 & \textbf{11} & Frozen baseline Cloud~CI (11~thm) \\
+\midrule
+\textbf{Subtotal: Paper A Approved Core Baseline} & \textbf{7} & \textbf{54} & \textbf{51~thm, 1~lem, 2~prop} ($38{+}16$) \\
+Disjoint Companion Note (frozen interfaces) & 5 & 139 & Frozen baseline Cloud~CI (139~thm); separate manuscript \\
+\midrule
+\textbf{Approved Program Baseline Subtotal} & \textbf{12} & \textbf{193} & \textbf{190~thm, 1~lem, 2~prop} ($177{+}16$; 454 priv.) \\
+\midrule
+\code{Stage22\_Stats\_BnB\_Proofs.lean} (+2 priv.)~\cite{stage22statsbnb} & 1 & \textbf{+8} & Supplemental Cloud~CI (\code{P04-1}--\code{P04-4} in \S\ref{sec:eval-cert}; \code{P04-5}--\code{P04-8} in App.~\ref{app:provenance}) \\
+\midrule
+\textbf{Total Program \code{VERIFIED\_IN\_CLOUD\_CI}} & \textbf{13} & \textbf{201} & \textbf{198~thm, 1~lem, 2~prop} ($193{+}8$; 62 Paper A + 139 Companion; 456 priv.) \\
+\midrule
+Hardware assumptions (App.~\ref{app:hw-physics}) & --- & (6) & \textbf{Excluded} from 201 total (incl.\ \code{CRT(256,255)} $\ge 30$\,dB AWGN hypothesis) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Proof Engineering and Kernel Audit Architecture.}
+All 62 declarations presented in this paper ($54$ core baseline + $8$ split-promoted P04 declarations) compile under \code{leanprover/lean4:v4.36.0} with the pinned \code{mathlib4} revision and strict \code{-DwarningAsError=true} enforcement. Rather than relying on SAT reflection (\code{bv\_decide}~\cite{boving2025bvdecide}) or native-code evaluation (\code{native\_decide}), proofs decompose continuous identities into ring/linear-arithmetic goals (\code{ring}, \code{linarith}, \code{norm\_num}) and finite combinatorial censuses into symmetry-reduced kernel reductions (\code{Fin.sum\_univ\_four}, \code{omega}, and pure kernel \code{decide}). Across the three Stage~22 modules, 168 private helper lemmas (57 in \code{Stage22\_CFO\_NonDeg.lean}, 109 in \code{Stage22\_CFO\_Unwrap.lean}, and 2 in \code{Stage22\_Stats\_BnB\_Proofs.lean}) isolate algebraic and finite-case reductions so that all 29 exported Stage~22 public declarations pass 1:1 \texttt{\#print axioms} auditing strictly within \texttt{\{propext, Classical.choice, Quot.sound\}} with zero compiler-trust axioms. Automated static source and certificate checks additionally enforce UTF-8/LF hygiene, banned-token absence (\code{sorry}, \code{admit}, \code{axiom}, \code{unsafe}, \code{native\_decide}, \code{bv\_decide}, \code{Lean.ofReduceBool}, \code{Lean.trustCompiler}), and exact LF SHA-256 provenance recorded in \code{FORMAL\_THEOREM\_MAP\_V3.json} and \code{ARTIFACT\_PROVENANCE.md}.
+
+\paragraph{Non-Duplication Against Prior Bounded-Memory Preprints.}
+Five prior commit-pinned preprints (\code{01-online-memory} through \code{05-safe-revision}~\cite{emffprior}) address discrete finite-state memory separations and combinatorial revision budgets---building on finite-statistic hypothesis testing~\cite{cover1969hypothesis} and write-once memory reuse~\cite{rivest1982wom}. Table~\ref{tab:nondup} makes the non-duplication boundary explicit for every prior work, while phase-retrieval injectivity~\cite{conca2015phase} likewise belongs to the disjoint frozen-interface companion note and is cited here purely as comparative context.
+
+\begin{table}[htbp]
+\centering
+\caption{Explicit non-duplication matrix separating prior discrete-combinatorial preprints~\cite{emffprior} from the Cloud-CI-verified theorems presented in this paper.}
+\label{tab:nondup}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Prior Preprint} & \textbf{Claimed in Prior Work} & \textbf{Distinct New Result in This Paper} \\
+\midrule
+\code{01-online-memory} & Clocked state-width separations on coin mixtures and write-once arrays~\cite{cover1969hypothesis,rivest1982wom}. & No stream state-width or write-once array claims; focuses on mixture identifiability, gauge symmetry, and exact gates. \\
+\code{02-active-evidence} & Zero-error destructive-read matching lower bounds with repair quotas. & Theorem~\ref{thm:21d}: inductive non-refundable accounting ledger (\code{paid + remaining = 16}, causal nonces). \\
+\code{03-freshness-budgets} & Discrete pre- vs.\ post-observation symbol-replacement games. & Theorems~\ref{thm:21a}--\ref{thm:21c}: latent reset-rate non-identifiability, 3-view skewness recovery, sharp Fr\'echet variance. \\
+\code{04-causal-composition} & Serial module-table composition and two-tolerance substitution. & Theorem~\ref{thm:21e}: direct $2b+1$ majority and single-stage coupling-$\TV$ loss-gap transport; \code{Routing.lean} erasure non-commutativity. \\
+\code{05-safe-revision} & Discrete bit-flip revision scheduling and median codebooks. & Section~\ref{sec:gauge-and-gates}: continuous complex-Hilbert projection visibility, zero-negative-transfer shrinkage~\cite{stage10ci}, and certified BnB/Clopper--Pearson bounds~\cite{stage22statsbnb}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations and Conclusions}
+\label{sec:limitations}
+
+Four substantive limitations bound every claim in this paper:
+\begin{enumerate}[leftmargin=1.5em, itemsep=0.25em]
+\item \textbf{Flat-Fading Pilot Assumption:} Full-burst matched-filter global identifiability in Section~\ref{sec:unwrap-spec} explicitly assumes $\forall t,\, p[t]\neq 0$ and frequency-flat per-burst phase drift. Dispersive multipath channels and severe inter-symbol interference degrade the $3/4$ branch margin (bounded explicitly in Appendix~\ref{app:hw-physics}).
+\item \textbf{Hardware Out-of-Band LO Aliasing:} On quarter-period-aligned block layouts, frequency offsets differing by multiples of $\pi/2$---in particular exact $\omega = \pi$---alias to $\hat{\omega} = 0$, bypassing any software admission threshold. Preventing such aliases requires physical front-end filtering or non-aligned slot timing.
+\item \textbf{Conditional Independence and Statistical Assumptions:} Theorem~\ref{thm:21b} requires conditionally independent witnesses; common-fault duplication defeats moment inversion unless guarded fail-closed. Exact Clopper--Pearson, McNemar, and branch-and-bound certificates assume independent root-level sampling units; repeated queries sharing a root cannot be treated as independent trials.
+\item \textbf{Strict Archive, Assumption, and Deductive Boundaries:} Historical offline-replay context~\cite{stage21o} involves zero fresh shielded OTA captures and zero energy/joule claims. Lean~4.36.0 Cloud~CI certificates (\textbf{201} verified public declarations = \textbf{193} approved baseline + \textbf{8} supplemental P04 declarations, strictly separated with zero count-padding) establish deductive implications of formal hypotheses only; they do \emph{not} constitute GPU, real-RF, or downstream empirical model verification, and the 6 explicit hardware assumptions (including $\ge 30$\,dB AWGN reliability for \code{CRT(256,255)}) remain outside the verified count.
+\end{enumerate}
+
+In summary, by consolidating Cloud-CI-verified kernel declarations (\textbf{62} in this paper = $54$ core baseline + $8$ split-promoted P04; \textbf{201} program-wide = $193$ approved baseline + $8$ supplemental P04; editorial role split \textbf{198} theorems, \textbf{1} lemma, \textbf{2} demoted propositions; excluding \textbf{6} hardware assumptions), separating noiseless \code{CRT(256,255)} algebra from its $\ge 30$\,dB AWGN reliability hypothesis, isolating discrete-combinatorial prior work from continuous gauge geometry, demoting generic coupling bounds to $\varepsilon$-faithful operational propositions, and replacing raw $R^2$ or float-approximated gates with exact integer and branch-and-bound criteria, this paper establishes a self-contained, audit-grade mathematical foundation for coherent physical-signal pipelines.
+
+\appendix
+
+\section{Hardware-Physics Theorems (\code{Stage22\_CFO\_Unwrap.lean})}
+\label{app:hw-physics}
+
+The following eight hardware-appendix theorems (\code{HW1}--\code{HW8}) are Cloud-CI verified inside \code{Stage22\_CFO\_Unwrap.lean}~\cite{stage22unwrap} (\code{-DwarningAsError=true}, strict 3-axiom whitelist in \code{stage22\_cfo\_unwrap\_cert.json}; exact run anchors in \code{ARTIFACT\_PROVENANCE.md}). They contain zero empirical hardware tables and establish deductive counterparts to the physical mechanisms analyzed in Section~\ref{sec:unwrap-spec} without claiming GPU or real-RF verification.
+
+\begin{itemize}[leftmargin=1.5em, itemsep=0.3em]
+\item \textbf{\code{HW1}: Unitary CFO Bargmann Invariance (\code{unitary\_cfo\_bargmann\_invariance}, line~2727):} For any burst sequence $x_m \in \mathbb{C}^K$ under common linear CFO $x_m[t] \mapsto e^{i\omega_0 t} x_m[t]$, the pairwise Hermitian inner product $\langle x_a, x_b\rangle$ is strictly invariant because $D_{\omega_0} = \diag(e^{i\omega_0 t})$ is unitary. Hence scalar global CFO cannot introduce nonzero imaginary triangle holonomy.
+\item \textbf{\code{HW2}: Centered Differential-CFO Dichotomy (\code{centered\_diff\_cfo\_real\_holonomy\_dichotomy}, line~2803):} For scalar constant-modulus bursts under distinct centered CFOs $\omega_m$, each edge inner product yields a real Dirichlet kernel $D_L((\omega_b-\omega_a)/2)$, forcing every 3-point Bargmann invariant to be real ($\Phi_c \in \{0,\pi\}$). Principal-branch sign flips are avoided when $\Delta\omega \cdot L < 2\pi/3$.
+\item \textbf{\code{HW3}: Hard-Slice $\mathbb{CP}^0$ Collapse (\code{dd\_unit\_cp0\_holonomy\_zero}, line~2854):} Projecting single-antenna QPSK observations to unit-modulus hard decisions eliminates inter-symbol radial and relative-phase variation, collapsing every triangle holonomy phase onto $\mathbb{CP}^0$ ($\Phi_c \equiv 0$).
+\item \textbf{\code{HW4}: Non-Collinear Pythagorean Witness (\code{qpsk\_3blk\_pythagorean\_witness}, line~2894):} Consider four 3-block complex pilot vectors $v_0=(1,1,1)$, $v_1=(1,i,1)$, $v_2=(1,-1,1)$, $v_3=(1,-i,1) \in \mathbb{C}^3$ with normalized inner product $\langle a,b\rangle = \frac{1}{3}\sum_{r=1}^3 \overline{a_r} b_r$. Then $\langle v_0,v_1\rangle = (2+i)/3$, $\langle v_1,v_2\rangle = (2+i)/3$, and $\langle v_2,v_0\rangle = 1/3$, yielding exact triangle holonomy
+\[
+W_{012} \;=\; \frac{(2+i)^2}{27} \;=\; \frac{3 + 4i}{27}, \qquad |W_{012}| = \frac{5}{27}, \qquad \arg(W_{012}) \approx +0.927295\,\mathrm{rad},
+\]
+with uniform magnitude $5/27$ across all four triangles of $K_4$ (and negated angle $-0.927295$\,rad under conjugation, yielding chirality separation $2\arg(W_{012}) \approx 1.854590$\,rad).
+\item \textbf{\code{HW5}: ISI-Perturbed Matched-Filter Margin (\code{mf\_wrong\_branch\_isi\_perturbed}, line~2977):} Let $g_W := 1 - (\pi/16)^2/6 \approx 0.993574$ denote the noiseless $8W$-FFT mainlobe lower bound ($W \ge 16$). Under multiplicative envelope distortion $|p[t]|^2 \in [1-\varepsilon_{\mathrm{ISI}},\, 1+\varepsilon_{\mathrm{ISI}}]$ relative to unit modulus, the true-branch score obeys $\ge g_W(1-\varepsilon_{\mathrm{ISI}})$ while the wrong branch obeys $\le \frac{3}{4} + \varepsilon_{\mathrm{ISI}}$, so strict separation holds whenever
+\[
+\varepsilon_{\mathrm{ISI}} \;<\; \frac{g_W - 3/4}{1 + g_W} \;\approx\; 0.122180.
+\]
+(Under the additive bound $\||p|^2 - 1\|_\infty \le \varepsilon$ on both branches, the symmetric threshold is $(g_W - 3/4)/2 \approx 0.121787$.)
+\item \textbf{\code{HW6}: Coprime Two-Lag CRT and Dyadic Ladder (\code{dyadic\_ladder\_unwrapping}, line~3107):} For any coprime lags $\mathrm{Nat.Coprime}(L_1, L_2)$---explicitly instantiated at $(256, 255)$ with B\'ezout identity $1\cdot 256 + (-1)\cdot 255 = 1$---noiseless wrapped exponentials $\exp(iL_k\nu)$ identify $\nu \in [-\pi,\pi)$ uniquely, alongside the constant $\pi/2$-margin dyadic lag-doubling ladder $\{1,2,4,\dots,2^k\}$. Practical AWGN reliability at $\SNR \ge 30$\,dB is strictly separated as an unformalized empirical/model hypothesis (Section~\ref{sec:unwrap-spec}, Table~\ref{tab:crt-snr}).
+\item \textbf{\code{HW7}: Q4 Aligned-Start Blinding (\code{q4\_aliasing\_and\_aligned\_start\_blinding}, line~3181):} Whenever burst start indices satisfy $4 \mid s_m$, shifting $\omega \mapsto \omega + k\pi/2$ leaves slot-aligned phase observables invariant; in particular, $\omega = \pi$ aliases to $\hat{\omega} = 0$, defeating software threshold checks.
+\item \textbf{\code{HW8}: $S_4$ Two-Negative/Two-Positive Pairing Law (\code{s4\_two\_neg\_two\_pos\_cfo\_pairing\_law}, line~3254):} For a 4-slot assignment with two negative-CFO nodes and two positive-CFO nodes, enumerating all $24$ permutations of $S_4$ yields for four-distinct-node pairs $(u,v,w,z)$ exactly $8$ same-sign/same-sign ($1/3$), $0$ mixed, $8$ cross-same-sign ($1/3$), and $8$ cross-opposite-sign ($1/3$) pairs (explaining the exact $1/3$ accidental-cancellation baseline under uncompensated CFO $|g|/4 > \pi/4$), whereas shared-node pairs yield $(0, 16, 8, 0)/24$.
+\end{itemize}
+
+\paragraph{Explicit Hardware Assumptions Excluded from the 201 Lean Total.}
+Six physical modeling hypotheses are explicitly tracked outside the 201 Cloud-CI declaration count: (1) flat fading across the burst window with non-vanishing pilot $\forall t,\, p[t]\neq 0$ (\code{T2}); (2) even window $W=2H\ge 16$ with unit-modulus pilot $|p[t]|^2=1$ (\code{T3}); (3) bounded envelope perturbation $\varepsilon_{\mathrm{ISI}} < \varepsilon_{\mathrm{crit}} \approx 0.122180$ (\code{HW5}); (4) the non-formalized empirical/model AWGN reliability hypothesis $\SNR \ge 30$\,dB for \code{CRT(256,255)} (\code{HW6}); (5) single-antenna hard-sliced QPSK $\mathbb{CP}^0$ / centered differential-CFO modeling (\code{HW3}); and (6) un-sliced 3-block complex pilot observation preserving chirality sign (\code{HW4}).
+
+\section{CI Provenance and Supplemental Optimizer/Gate Micro-Lemmas}
+\label{app:provenance}
+
+\paragraph{Supplemental Optimizer and Gate Micro-Lemmas (\code{P04-5}--\code{P04-8}).}
+To avoid count-padding the main evaluation-certification theory in Section~\ref{sec:eval-cert}, the remaining four Cloud-CI-verified declarations in \code{Stage22\_Stats\_BnB\_Proofs.lean}~\cite{stage22statsbnb} are recorded strictly as supplemental engineering invariants:
+\begin{itemize}[leftmargin=1.5em, itemsep=0.25em]
+\item \textbf{\code{P04-5}: Per-Stream Norm Clipping Bound (\code{per\_flow\_cap\_norm\_bound}, line~169):} For any cap $\tau > 0$ and $K$ nonnegative stream norms $g : \mathrm{Fin}\,K \to \mathbb{R}$ ($g_i \ge 0$), the clipped sum satisfies $0 \le \sum_{i=0}^{K-1} \min(g_i, \tau) \le K\tau$, isolating arbitrary single-stream divergence.
+\item \textbf{\code{P04-6}: Converged-Stream Preservation (\code{per\_flow\_cap\_preserves\_converged\_flow}, line~187):} For every converged stream norm satisfying $0 \le g \le \tau$, the downward-only cap acts as the exact identity $\min(g, \tau) = g$.
+\item \textbf{\code{P04-7}: Piecewise Integer Accuracy-Floor Equivalence (\code{dual\_t\_oracle\_effective\_floor}, line~195):} For integer counts $h_0, h_5, h_{10} \in \mathbb{Z}$, the coupled absolute-floor and relative-drop conditions $h_0 \ge 58 \wedge h_5 \ge 58 \wedge h_{10} - h_0 \le 3 \wedge h_{10} - h_5 \le 3$ hold if and only if $h_0 \ge \max(58, h_{10} - 3) \wedge h_5 \ge \max(58, h_{10} - 3)$.
+\item \textbf{\code{P04-8}: Inverse-Square-Root Rank Scaling (\code{rslora\_scaling\_monotonicity\_and\_r16}, line~211):} The rank-stabilized scaling factor $4/\sqrt{r}$ evaluates to $1$ at $r = 16$ and is antitone on $(0, \infty)$: $0 < r_1 \le r_2 \implies 4/\sqrt{r_2} \le 4/\sqrt{r_1}$.
+\end{itemize}
+
+\paragraph{Double-Blind Provenance Segregation.}
+Raw repository commit hashes, pinned \code{mathlib4} revisions, and GitHub Actions Cloud~CI workflow run and job identifiers (covering the 193 approved baseline declarations across 12 modules, the 8 supplemental P04 declarations in \code{Stage22\_Stats\_BnB\_Proofs.lean}, the kernel axiom certificate \code{stage22\_cfo\_unwrap\_cert.json}, the dynamic SSOT ledger \code{FORMAL\_THEOREM\_MAP\_V3.json}, and the commit-pinned prior bounded-memory preprint archive~\cite{emffprior}) are omitted from the submission body for double-blind hygiene and archived in the accompanying \code{ARTIFACT\_PROVENANCE.md} supplement.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

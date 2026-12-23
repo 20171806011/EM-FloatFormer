@@ -1,0 +1,1104 @@
+{
+  "audited_input_sha256_lf": {
+    "docs/RESEARCH_PROGRESS.md": "cf2870304ea92a12f0256801963d332ed2d0159ba6a38e097abe3c55f5128f2a",
+    "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md": "7f5c94539f9006d9db62400946b1be2eb34a0fb4c77d3df7023242d4baf3b669",
+    "publication/stage22_omnibus/OMNIBUS_INDEX.md": "3650667932d7da21dd15046b42d69a1cd42fa5aefa0049dd2e1e961730a59079",
+    "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md": "fbd4edf6948c90b4953905e9648c8fac67a56445345b9e30c20d4064cff15e58",
+    "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex": "8fb7264e9324b8ae993c2a3c3153cd190b9fbd7fc9de98292f607904ec3b978a",
+    "publication/stage22_paper_a_theory/THEOREM_TO_AXIOM_MAP.json": "800874d988894ae1a0a7b167fc788a519b24a65e47551bb92f7a360ec2acdbef",
+    "publication/stage22_paper_a_theory/ZENODO_5PAPER_OVERLAP_MATRIX.md": "f0857b172842953d509e7c0e6cd9013f049c4392f3906431c7479646d6037740",
+    "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.md": "ec6f7de04635be967b9b323f1c65b1c346debff5e4dda67b1b27984339982352",
+    "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex": "fd3b00835f4791f920fd06d7aeef79c9d8841ab9dfec4c5b1d0ecf7d0a9634ec",
+    "publication/stage22_paper_b_hardware/generate_paper_b_figures.py": "873acb9f81486210c1184a0d24ee523c5e656f70ba23e545588d8a57e4ec6665",
+    "publication/stage22_paper_b_hardware/verified_paper_b_tables.json": "5d14f8e4e9359ab5341557c6c1c0b5d9f781fa9d31f918a7f11a3461d286b85a",
+    "research/stage21_realrf_archive/README.md": "ae4a636c9d521b9f9a884a56817692e496f47007376d27fb66cd247a0ce42c24",
+    "research/stage22_bcont_1c/results/colab_bf16/colab_bf16_summary.json": "c4aac071338e1f56dd9cf8f087985a32c74d22514fc8ed1b044719cca7e19e53",
+    "research/stage22_evidence/BASELINE_MANIFEST.json": "b00e8a046e719eb62fe2832ba671d867296108fa344668cd1a0d9e090df4a4f7",
+    "research/stage22_evidence/CLAIM_LEDGER.md": "330b670103728d1736250411f50ad8e8f75f431cae00270bf16d36142f4f2c2a",
+    "research/stage22_evidence/FORMAL_THEOREM_MAP.json": "07ca62654c3cf8deb763832571b0d4a49a5671dfe44b46054e2eb6a5bd3affae",
+    "research/stage22_evidence/evidence.jsonl": "c3322e14f2d17fbf441d91c8d3594e8abed72fbd149aa5cbef436a8b4124c776",
+    "research/stage22_host_1a/results/colab_bf16/colab_bf16_summary.json": "6ec00ca47ff3d45d162d3b1aa6b2603b0d5052de09787f66585dda0630fa708d",
+    "research/stage22_phys_1b/results/colab_bf16/colab_bf16_summary.json": "a4cde6c8dbd06f70620d4f76fd0c088c66ad5a0947348693676d0d65d3637534",
+    "research/stage9a/inputs.json": "8221e41549b77f304b25a2982fed45c517e9e44c9f29ad08d48b678247163199"
+  },
+  "base_commit": "d0978363",
+  "baseline_host_lock": {
+    "evidence_record_count": 108,
+    "observed_record_count": 91,
+    "pending_record_count": 7,
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "stage22_phase1_observed_count": 10
+  },
+  "checks": {
+    "headline_numbers": {
+      "presence_and_agreement": {
+        "cttc_auroc_0p999171": {
+          "evidence_jsonl": 0.9991708551221706,
+          "json_exact_match": true,
+          "main_paper_skeleton": true,
+          "omnibus_index": true,
+          "paper_b_md": true,
+          "paper_b_tables_json": 0.9991708551221706,
+          "paper_b_tex": true,
+          "research_progress": true
+        },
+        "pluto_matched_k_ser": {
+          "diff_evidence_jsonl": 0.015023834826899507,
+          "diff_paper_b_tables": 0.015023834826899507,
+          "json_exact_match": true,
+          "main_paper_skeleton_has_both": true,
+          "omnibus_index_has_both": true,
+          "paper_b_md_has_both": true,
+          "paper_b_tex_has_both": true,
+          "random_wor_evidence_jsonl": 0.18183756031709558,
+          "random_wor_paper_b_tables": 0.18183756031709558,
+          "research_progress_has_both": true,
+          "wilson_evidence_jsonl": 0.16681372549019607,
+          "wilson_paper_b_tables": 0.16681372549019607
+        },
+        "stage19b_svd_over_rnd": {
+          "claim_ledger": true,
+          "displayed_4dp_ratio": 10.619469026548673,
+          "evidence_jsonl_ratio": 10.637717781619896,
+          "exact_ratio": 10.637717781619896,
+          "json_exact_match": true,
+          "main_paper_skeleton": true,
+          "omnibus_index": true,
+          "research_progress": true
+        },
+        "stage20_colab_cu": {
+          "claim_ledger_has_5p68_and_5p72": true,
+          "main_paper_skeleton_has_5p68": true,
+          "main_paper_skeleton_mentions_5p72": true,
+          "net_cu_evidence_jsonl": 5.68,
+          "omnibus_index_has_5p68": true,
+          "omnibus_index_mentions_5p72": true,
+          "research_progress_has_5p68_and_5p72": true,
+          "total_cu_with_retry": 5.72
+        },
+        "stage20b_9_of_32_and_pgf_p": {
+          "evidence_jsonl_p": 0.00663716271062806,
+          "exact_pgf": {
+            "expected_float": 3.7088888888888887,
+            "expected_fraction": "1669/450",
+            "k_obs": 9,
+            "n_total": 32,
+            "p_tail_6dp": "0.006637",
+            "p_tail_float": 0.00663716271062806
+          },
+          "json_exact_match": true,
+          "main_paper_skeleton_has_9_32_and_pgf_p": true,
+          "omnibus_index_has_9_32_and_pgf_p": true,
+          "paper_a_md_has_9_32_and_pgf_p": true,
+          "paper_a_tex_has_9_32_and_pgf_p": true,
+          "research_progress_has_9_32_and_pgf_p": true
+        }
+      },
+      "subtle_numerical_defects": {
+        "claim_ledger_s17a_sign_test_10dp_typo": {
+          "abs_error": 0.0,
+          "claim_ledger_lines": [],
+          "claim_ledger_printed": null,
+          "evidence_jsonl_value": 0.8388197422027588,
+          "exact_value": {
+            "exact_10dp": "0.8388197422",
+            "exact_6dp": "0.838820",
+            "exact_float": 0.8388197422027588,
+            "exact_fraction": "3518265/4194304",
+            "k_neg": 11,
+            "k_pos": 13,
+            "n": 24
+          }
+        },
+        "paper_b_cantelli_downward_rounding": {
+          "exact_upper_bound": 0.005738454509272762,
+          "invalid_downward_rounded_hits": [],
+          "safe_4dp_upper_bound": "0.0058",
+          "safe_5dp_upper_bound": "0.00574",
+          "safe_6dp_upper_bound": "0.005739"
+        },
+        "paper_b_cttc_r_vs_rmag_float64_identity": {
+          "cttc_brier_identical": true,
+          "cttc_ece_identical": true,
+          "cttc_f708_fer_identical": true,
+          "cttc_ser05_auroc_identical": true
+        },
+        "paper_b_orep_caveat_k297_vs_k294_conflict": {
+          "caveat_string_mentions_297": true,
+          "clarified_m2_297_vs_orep_294": true,
+          "detected": false,
+          "reported_nominal_20pct_actual_k": 294,
+          "reported_nominal_20pct_random_k": 292
+        },
+        "paper_b_selective_pluto_brier_omission": {
+          "dd_evm_beats_r_on_pluto_brier": true,
+          "mentioned_in_paper_b_md": true,
+          "mentioned_in_paper_b_tex": true,
+          "pluto_brier_dd_evm": 0.06909306118692911,
+          "pluto_brier_r": 0.08713489154780546
+        },
+        "paper_b_tex_bolds_non_maximum_pluto_auroc": {
+          "paper_b_tex_lines": [],
+          "r_auroc_ser05": 0.9731322631052609,
+          "r_mag_auroc_ser05": 0.973135365615295,
+          "r_mag_strictly_greater_than_r": true
+        }
+      }
+    },
+    "latex_and_formatting": {
+      "broken_markdown_links": [],
+      "latex_manuscripts": {
+        "paper_a_tex": {
+          "all_figures_exist": true,
+          "bibitems": [
+            "stage2021ci",
+            "stage12ci",
+            "stage10ci",
+            "stage22cfo",
+            "stage21o",
+            "stage20c",
+            "zenodo5",
+            "revclock",
+            "conca2015",
+            "vinzant2015",
+            "cover1969",
+            "rivest1982",
+            "hall1935",
+            "harper1966"
+          ],
+          "caption_panel_anomalies": [],
+          "cited_keys": [
+            "conca2015",
+            "cover1969",
+            "hall1935",
+            "harper1966",
+            "revclock",
+            "rivest1982",
+            "stage10ci",
+            "stage12ci",
+            "stage2021ci",
+            "stage20c",
+            "stage21o",
+            "stage22cfo",
+            "vinzant2015",
+            "zenodo5"
+          ],
+          "environment_errors": [],
+          "environments_balanced": true,
+          "figure_numbering_inverted": false,
+          "figure_stem_numbers_in_appearance_order": [],
+          "includegraphics": [],
+          "labels": [
+            "sec:bounded-memory",
+            "thm:21a",
+            "thm:21b",
+            "thm:21c",
+            "thm:21d",
+            "thm:21e",
+            "sec:gauge-and-gates",
+            "thm:20e",
+            "thm:20f",
+            "thm:20g",
+            "thm:20h",
+            "thm:20i",
+            "thm:20j",
+            "thm:20k",
+            "thm:22b",
+            "sec:stage12-bottlenecks",
+            "sec:lean-audit",
+            "tab:loc-vs-decls",
+            "tab:ci-tiers",
+            "sec:prior-work",
+            "sec:limitations"
+          ],
+          "md_companion_path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "md_inline_numeric_citations_count": 54,
+          "md_table_count": 2,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "referenced_labels": [
+            "sec:bounded-memory",
+            "sec:gauge-and-gates",
+            "sec:lean-audit",
+            "sec:limitations",
+            "sec:prior-work",
+            "sec:stage12-bottlenecks",
+            "tab:ci-tiers",
+            "tab:loc-vs-decls",
+            "thm:20e",
+            "thm:20f",
+            "thm:20g",
+            "thm:20h",
+            "thm:20i",
+            "thm:20j",
+            "thm:20k",
+            "thm:21a",
+            "thm:21b",
+            "thm:21c",
+            "thm:21d",
+            "thm:21e",
+            "thm:22b"
+          ],
+          "resizebox_table_count": 0,
+          "table_count_parity": true,
+          "tex_table_count": 2,
+          "uncited_bibitems": [],
+          "undefined_citations": [],
+          "undefined_refs": [],
+          "unreferenced_labels": []
+        },
+        "paper_b_tex": {
+          "all_figures_exist": true,
+          "bibitems": [
+            "cttc",
+            "pluto",
+            "ofdm",
+            "repo",
+            "wilson1974",
+            "singer2011",
+            "cantelli1929",
+            "frechet1951",
+            "wilcoxon1945",
+            "cgm2011"
+          ],
+          "caption_panel_anomalies": [],
+          "cited_keys": [
+            "cantelli1929",
+            "cgm2011",
+            "cttc",
+            "frechet1951",
+            "ofdm",
+            "pluto",
+            "repo",
+            "singer2011",
+            "wilcoxon1945",
+            "wilson1974"
+          ],
+          "environment_errors": [],
+          "environments_balanced": true,
+          "figure_numbering_inverted": false,
+          "figure_stem_numbers_in_appearance_order": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "includegraphics": [
+            {
+              "exists": true,
+              "path": "figures/fig1_level2_antishortcut_audit.png"
+            },
+            {
+              "exists": true,
+              "path": "figures/fig2_cttc_pluto_hardware_replay.png"
+            },
+            {
+              "exists": true,
+              "path": "figures/fig3_usrp_lv5_early_late_and_r27.png"
+            },
+            {
+              "exists": true,
+              "path": "figures/fig4_stage20c_synthetic_phase_diagram.png"
+            }
+          ],
+          "labels": [
+            "tab:corpus",
+            "eq:wilson_decomp",
+            "tab:antishortcut",
+            "fig:antishortcut",
+            "tab:cttc_pluto",
+            "tab:pluto_matched_k",
+            "fig:replay",
+            "fig:lv5",
+            "tab:stage20c_suites",
+            "fig:stage20c"
+          ],
+          "md_companion_path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.md",
+          "md_inline_numeric_citations_count": 31,
+          "md_table_count": 5,
+          "path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex",
+          "referenced_labels": [
+            "eq:wilson_decomp",
+            "fig:antishortcut",
+            "fig:lv5",
+            "fig:replay",
+            "fig:stage20c",
+            "tab:antishortcut",
+            "tab:corpus",
+            "tab:cttc_pluto",
+            "tab:pluto_matched_k",
+            "tab:stage20c_suites"
+          ],
+          "resizebox_table_count": 0,
+          "table_count_parity": true,
+          "tex_table_count": 5,
+          "uncited_bibitems": [],
+          "undefined_citations": [],
+          "undefined_refs": [],
+          "unreferenced_labels": []
+        }
+      },
+      "omnibus_and_skeleton_structural_checks": {
+        "main_paper_skeleton_has_references_section": true,
+        "omnibus_index_links_paper_a": true,
+        "omnibus_index_links_paper_b": true
+      },
+      "paper_b_md_vs_tex_parity": {
+        "b4_r_phi_dropped_in_tex": false,
+        "b4_r_phi_in_md": true,
+        "b4_r_phi_in_tex": true,
+        "md_figure_numbering_inverted": false,
+        "md_figure_numbers_in_order": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "lean_metrics_and_ci": {
+      "all_totals_in_exact_parity": true,
+      "ci_provenance_discrepancies": {
+        "count": 0,
+        "items": [],
+        "observation_operator_misattributed_by_fleet_e": false,
+        "stage19_20_status_contradiction": false
+      },
+      "document_lean_mentions": {
+        "claim_ledger": {
+          "mentions_177_verified": true,
+          "mentions_28_unique": true,
+          "mentions_29991_loc": true,
+          "mentions_29_raw_files": true,
+          "mentions_495_unique_pub": true,
+          "mentions_519_raw_pub": true,
+          "mentions_run_50314913121": true,
+          "path": "research/stage22_evidence/CLAIM_LEDGER.md"
+        },
+        "main_paper_skeleton": {
+          "mentions_177_verified": true,
+          "mentions_28_unique": true,
+          "mentions_29991_loc": true,
+          "mentions_29_raw_files": true,
+          "mentions_495_unique_pub": true,
+          "mentions_519_raw_pub": true,
+          "mentions_run_50314913121": true,
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md"
+        },
+        "omnibus_index": {
+          "mentions_177_verified": true,
+          "mentions_28_unique": true,
+          "mentions_29991_loc": true,
+          "mentions_29_raw_files": true,
+          "mentions_495_unique_pub": true,
+          "mentions_519_raw_pub": true,
+          "mentions_run_50314913121": true,
+          "path": "publication/stage22_omnibus/OMNIBUS_INDEX.md"
+        },
+        "paper_a_md": {
+          "mentions_177_verified": true,
+          "mentions_28_unique": true,
+          "mentions_29991_loc": true,
+          "mentions_29_raw_files": true,
+          "mentions_495_unique_pub": true,
+          "mentions_519_raw_pub": true,
+          "mentions_run_50314913121": true,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md"
+        },
+        "paper_a_tex": {
+          "mentions_177_verified": true,
+          "mentions_28_unique": true,
+          "mentions_29991_loc": true,
+          "mentions_29_raw_files": true,
+          "mentions_495_unique_pub": true,
+          "mentions_519_raw_pub": true,
+          "mentions_run_50314913121": true,
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex"
+        },
+        "research_progress": {
+          "mentions_177_verified": true,
+          "mentions_28_unique": true,
+          "mentions_29991_loc": true,
+          "mentions_29_raw_files": true,
+          "mentions_495_unique_pub": true,
+          "mentions_519_raw_pub": true,
+          "mentions_run_50314913121": true,
+          "path": "docs/RESEARCH_PROGRESS.md"
+        }
+      },
+      "fleet_e_json_totals": {
+        "banned_token_hits": 0,
+        "duplicate_file_count": 1,
+        "lean_file_count": 29,
+        "lemma_count": 385,
+        "non_empty_code_loc": 25872,
+        "non_empty_loc": 28386,
+        "private_declarations_count": 383,
+        "private_lemma_count": 375,
+        "private_theorem_count": 8,
+        "protected_declarations_count": 0,
+        "protected_lemma_count": 0,
+        "protected_theorem_count": 0,
+        "public_declarations_count": 519,
+        "public_lemma_count": 10,
+        "public_theorem_count": 509,
+        "static_sorry_hits": 0,
+        "theorem_count": 517,
+        "total_declarations": 902,
+        "total_loc": 29991,
+        "unique_lean_file_count": 28
+      },
+      "fleet_e_json_unique_totals": {
+        "banned_token_hits": 0,
+        "lean_file_count": 28,
+        "lemma_count": 385,
+        "non_empty_code_loc": 25590,
+        "non_empty_loc": 28091,
+        "private_declarations_count": 383,
+        "private_lemma_count": 375,
+        "private_theorem_count": 8,
+        "protected_declarations_count": 0,
+        "protected_lemma_count": 0,
+        "protected_theorem_count": 0,
+        "public_declarations_count": 495,
+        "public_lemma_count": 10,
+        "public_theorem_count": 485,
+        "static_sorry_hits": 0,
+        "theorem_count": 493,
+        "total_declarations": 878,
+        "total_loc": 29647
+      },
+      "fleet_t_json_summary": {
+        "static_only_needs_ci_check_files": 18,
+        "static_only_needs_ci_check_theorems_raw": 342,
+        "static_only_needs_ci_check_theorems_unique": 318,
+        "total_declarations_raw": 902,
+        "total_declarations_unique": 878,
+        "total_lean_files": 29,
+        "total_lean_loc": 29991,
+        "total_nonempty_code_loc": 25872,
+        "total_private_theorems_and_lemmas": 383,
+        "total_public_lemmas": 10,
+        "total_public_theorems": 509,
+        "total_public_theorems_and_lemmas": 519,
+        "unique_lean_files": 28,
+        "unique_lean_loc": 29647,
+        "unique_nonempty_code_loc": 25590,
+        "unique_public_theorems_and_lemmas": 495,
+        "verified_in_cloud_ci_files": 11,
+        "verified_in_cloud_ci_theorems": 177
+      },
+      "independent_static_scan": {
+        "banned_token_hits": [],
+        "duplicate_files": [
+          {
+            "duplicate_of": "research/stage14_open_signal/v2j_c_fork_lean/ForkCert.lean",
+            "file": "research/stage14_open_signal/v2j_c_fork_lean_tight/ForkCert.lean",
+            "loc": 344,
+            "sha256_lf": "f219a35a26d4c259fe4b97767e100d9594c1edf9f07a6c5aed4cebe99ac316fb"
+          }
+        ],
+        "eight_private_theorems": [
+          {
+            "file": "research/one_bit_evidence_routing/CacheRouting.lean",
+            "line": 33,
+            "name": "decompose"
+          },
+          {
+            "file": "research/one_bit_evidence_routing/CacheRouting.lean",
+            "line": 51,
+            "name": "total_nonneg"
+          },
+          {
+            "file": "research/one_bit_evidence_routing/CacheRouting.lean",
+            "line": 60,
+            "name": "total_pos_iff"
+          },
+          {
+            "file": "research/one_bit_evidence_routing/OneBit.lean",
+            "line": 24,
+            "name": "bestAt"
+          },
+          {
+            "file": "research/one_bit_evidence_routing/OneBit.lean",
+            "line": 81,
+            "name": "coordinateSplit"
+          },
+          {
+            "file": "research/one_bit_evidence_routing/OneBit.lean",
+            "line": 86,
+            "name": "wordSplit"
+          },
+          {
+            "file": "research/stage9a/SharedRouting.lean",
+            "line": 42,
+            "name": "weightedMonotone"
+          },
+          {
+            "file": "research/stage9a/SharedRouting.lean",
+            "line": 72,
+            "name": "addRow"
+          }
+        ],
+        "exact_2x2_contingency": {
+          "private_lemma": 375,
+          "private_theorem": 8,
+          "protected_lemma": 0,
+          "protected_theorem": 0,
+          "public_lemma": 10,
+          "public_theorem": 509
+        },
+        "keyword_axis": {
+          "lemma_count_raw": 385,
+          "sum": 902,
+          "theorem_count_raw": 517
+        },
+        "non_empty_code_loc_stripped_raw": 25872,
+        "non_empty_code_loc_stripped_unique": 25590,
+        "non_empty_loc_including_comments": 28386,
+        "raw_lean_files": 29,
+        "raw_total_declarations": 902,
+        "ten_public_lemmas": [
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 695,
+            "name": "dot_comm"
+          },
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 699,
+            "name": "dot_add_left"
+          },
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 702,
+            "name": "dot_add_right"
+          },
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 705,
+            "name": "dot_sub_left"
+          },
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 708,
+            "name": "dot_sub_right"
+          },
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 711,
+            "name": "dot_smul_left"
+          },
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 714,
+            "name": "dot_smul_right"
+          },
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 717,
+            "name": "normSq_nonneg"
+          },
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 721,
+            "name": "normSq_add"
+          },
+          {
+            "file": "research/stage8_math_optimal/lean4/Stage8Math/Prelude.lean",
+            "line": 727,
+            "name": "normSq_smul"
+          }
+        ],
+        "total_loc_raw": 29991,
+        "unique_lean_files": 28,
+        "unique_loc": 29647,
+        "unique_total_declarations": 878,
+        "visibility_axis": {
+          "private_lemma_raw": 375,
+          "private_theorem_raw": 8,
+          "private_total_raw": 383,
+          "public_lemma_raw": 10,
+          "public_theorem_raw": 509,
+          "public_total_raw": 519,
+          "public_total_unique": 495,
+          "sum": 902
+        }
+      },
+      "paper_a_sec33_four_theorems_bug": {
+        "actual_count": 3,
+        "actual_theorems_in_section_3_3": [
+          "20-H",
+          "20-I",
+          "20-J"
+        ],
+        "paper_a_md_hit": false,
+        "paper_a_tex_hit": false
+      },
+      "progress_stage12_five_theorems_bug": {
+        "actual_modules": 5,
+        "actual_private_lemmas": 158,
+        "actual_public_theorems": 139,
+        "hit": false
+      },
+      "r2_m05_precision": {
+        "claim_ledger_has_reduced_1669_450": true,
+        "claim_ledger_unreduced_3338_900_bug": false,
+        "zenodo_overlap_has_unified_stage9_phrase": true,
+        "zenodo_overlap_stage9a_33_bug": false
+      },
+      "unified_totals_parity": {
+        "private_match": true,
+        "raw_code_loc_match": true,
+        "raw_files_match": true,
+        "raw_grand_total_match": true,
+        "raw_loc_match": true,
+        "raw_public_match": true,
+        "stage22_cfo_nondeg_run_50314913121_match": true,
+        "unique_code_loc_match": true,
+        "unique_files_match": true,
+        "unique_grand_total_match": true,
+        "unique_loc_match": true,
+        "unique_public_match": true,
+        "verified_ci_files_match": true,
+        "verified_ci_theorems_match": true
+      }
+    },
+    "overclaims_and_pending": {
+      "downgrade_compliance_violations": [],
+      "hard_overclaim_hits": [],
+      "hard_overclaims_clean": true,
+      "main_paper_abstract_missing_pending_ids": [],
+      "pending_doc_violations": [],
+      "pending_ledger_violations": []
+    },
+    "stage22_phase1_live_l4": {
+      "all_verified": true,
+      "archived_file_sha256_checks_passed": 23,
+      "blind64_status_all_tracks": {
+        "research/stage22_bcont_1c/results/colab_bf16": "SEALED_UNTOUCHED",
+        "research/stage22_host_1a/results/colab_bf16": "SEALED_UNTOUCHED",
+        "research/stage22_phys_1b/results/colab_bf16": "SEALED_UNTOUCHED"
+      },
+      "hard_controls_and_gpu_stop_verified": true,
+      "observed_claim_count": 10,
+      "per_claim_verification": {
+        "Stage22A_AD0R": {
+          "source_artifact": "research/stage22_host_1a/results/colab_bf16/a_d0r_receipt.json",
+          "source_sha256_lf": "6219e86e11089d60fee01559709674ae9f4b2f3135adc0cebb479d9deb917201",
+          "value": 0.5625,
+          "verified": true
+        },
+        "Stage22A_AS1": {
+          "source_artifact": "research/stage22_host_1a/results/colab_bf16/a_s1_receipt.json",
+          "source_sha256_lf": "295ff0110e24686ed91d88067b12b11c3746d840878990d487d724cbfbc082dc",
+          "value": 0.075,
+          "verified": true
+        },
+        "Stage22B_1BT_S1_WEAK_HOST": {
+          "source_artifact": "research/stage22_phys_1b/results/colab_bf16/eval_1bt_s1_g4_snr0.json",
+          "source_sha256_lf": "95bd99e5f2a275c5bace303cdaca308dbb4888f58c68ec05cb39b9f946eb66b1",
+          "value": -0.0020833333333333814,
+          "verified": true
+        },
+        "Stage22C_C1": {
+          "source_artifact": "research/stage22_bcont_1c/results/colab_bf16/arm_C1/c1_receipt.json",
+          "source_sha256_lf": "a58771b2db19af414be6995daf943cc3df4e29cc5333e2322a7e0927e68aa5ba",
+          "value": 0.15625,
+          "verified": true
+        },
+        "Stage22C_C2": {
+          "source_artifact": "research/stage22_bcont_1c/results/colab_bf16/arm_C2/c2_receipt.json",
+          "source_sha256_lf": "bda11dc0ba8afa25d21301ba6e7053b380ccdcd932011bfd5b80465d2d7aaf62",
+          "value": 0.3125,
+          "verified": true
+        },
+        "Stage22C_C3": {
+          "source_artifact": "research/stage22_bcont_1c/results/colab_bf16/arm_C3/c3_receipt.json",
+          "source_sha256_lf": "0e45fb3262d82664753b40f8966052693bf2a8557366587adb26da3710c62fc2",
+          "value": 0.375,
+          "verified": true
+        },
+        "Stage22C_C4": {
+          "source_artifact": "research/stage22_bcont_1c/results/colab_bf16/arm_C4/c4_receipt.json",
+          "source_sha256_lf": "45d39ae8e9573973f481b5acca737ef7e188536dd774a00d24544ddd17fcfe29",
+          "value": 0.1875,
+          "verified": true
+        },
+        "Stage22C_C5": {
+          "source_artifact": "research/stage22_bcont_1c/results/colab_bf16/arm_C5/c5_receipt.json",
+          "source_sha256_lf": "47908e54f63407b2bc1d00986c255c3ffc53eedc5edd7c96068617cdfb579e49",
+          "value": 0.15625,
+          "verified": true
+        },
+        "Stage22C_FROZEN_EARLY_PROBES": {
+          "source_artifact": "research/stage22_bcont_1c/results/colab_bf16/colab_bf16_summary.json",
+          "source_sha256_lf": "c4aac071338e1f56dd9cf8f087985a32c74d22514fc8ed1b044719cca7e19e53",
+          "value": 0.882248085157092,
+          "verified": true
+        },
+        "Stage22_PHASE1_COLAB_L4_CU": {
+          "source_artifact": "research/stage22_host_1a/results/colab_bf16/colab_bf16_summary.json",
+          "source_sha256_lf": "6ec00ca47ff3d45d162d3b1aa6b2603b0d5052de09787f66585dda0630fa708d",
+          "value": 22.12,
+          "verified": true
+        }
+      },
+      "prose_sync": {
+        "claim_ledger": true,
+        "main_paper_skeleton": true,
+        "omnibus_index": true,
+        "research_progress": true
+      },
+      "violations": []
+    },
+    "stage9a_bytes": {
+      "active_doc_unreconciled_4019724800": [],
+      "canonical_jsons_agree": true,
+      "delta_rounded_minus_exact": 225,
+      "evidence_jsonl_exact_bytes": 4019724575,
+      "frozen_historical_readme_4019724800": [
+        {
+          "doc_key": "stage21_readme",
+          "excerpt": "- **Cryptographic Manifest (`30/30` files)**: Every file listed in `research/stage9a/inputs.json` (`4,019,724,800` bytes total) passed read-",
+          "line": 34,
+          "path": "research/stage21_realrf_archive/README.md"
+        }
+      ],
+      "inputs_json_exact_bytes": 4019724575,
+      "inputs_json_file_count": 30,
+      "paper_b_tables_exact_bytes": 4019724575,
+      "per_document_scan": {
+        "claim_ledger": {
+          "exact_4019724575_lines": [
+            38,
+            57,
+            59
+          ],
+          "path": "research/stage22_evidence/CLAIM_LEDGER.md",
+          "rounded_4019724800_hits": [
+            {
+              "excerpt": "| **Stage 9A Corpus Exact Byte Sum** | `S9A_SDR_CORPUS_EXACT_BYTES` | `4,019,724,575 B` (exact sum of 30 entries in `inputs.json` & `stage21",
+              "is_reconciliation_note": true,
+              "line": 57
+            },
+            {
+              "excerpt": "> **Read-Only Historical Reconciliation Note (`R2-M08`)**: [`research/stage21_realrf_archive/README.md`](../stage21_realrf_archive/README.md",
+              "is_reconciliation_note": true,
+              "line": 59
+            }
+          ]
+        },
+        "main_paper_skeleton": {
+          "exact_4019724575_lines": [
+            14
+          ],
+          "path": "publication/stage22_omnibus/EM_FLOATFORMER_MAIN_PAPER_SKELETON.md",
+          "rounded_4019724800_hits": []
+        },
+        "omnibus_index": {
+          "exact_4019724575_lines": [
+            18,
+            31,
+            43
+          ],
+          "path": "publication/stage22_omnibus/OMNIBUS_INDEX.md",
+          "rounded_4019724800_hits": [
+            {
+              "excerpt": "| **Stage 21-O · Historical Offline PlutoSDR / CTTC USRP X310 Archive Audit** | `ARCHIVED_OFFLINE_ONLY` (`0.0 CU`, CI `50232398323`) | [`res",
+              "is_reconciliation_note": true,
+              "line": 43
+            }
+          ]
+        },
+        "paper_a_md": {
+          "exact_4019724575_lines": [],
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.md",
+          "rounded_4019724800_hits": []
+        },
+        "paper_a_overlap": {
+          "exact_4019724575_lines": [],
+          "path": "publication/stage22_paper_a_theory/ZENODO_5PAPER_OVERLAP_MATRIX.md",
+          "rounded_4019724800_hits": []
+        },
+        "paper_a_tex": {
+          "exact_4019724575_lines": [],
+          "path": "publication/stage22_paper_a_theory/PAPER_A_MANUSCRIPT.tex",
+          "rounded_4019724800_hits": []
+        },
+        "paper_b_fig_gen": {
+          "exact_4019724575_lines": [],
+          "path": "publication/stage22_paper_b_hardware/generate_paper_b_figures.py",
+          "rounded_4019724800_hits": []
+        },
+        "paper_b_md": {
+          "exact_4019724575_lines": [
+            14,
+            33,
+            55,
+            64
+          ],
+          "path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.md",
+          "rounded_4019724800_hits": [
+            {
+              "excerpt": "Every input file listed in `research/stage9a/inputs.json` (`30/30` files across [1, 2, 3, 4]) passed fail-closed byte-length and SHA-256 ver",
+              "is_reconciliation_note": true,
+              "line": 55
+            }
+          ]
+        },
+        "paper_b_tex": {
+          "exact_4019724575_lines": [
+            50,
+            71,
+            87
+          ],
+          "path": "publication/stage22_paper_b_hardware/PAPER_B_MANUSCRIPT.tex",
+          "rounded_4019724800_hits": [
+            {
+              "excerpt": "All $30/30$ files in \\code{research/stage9a/inputs.json}~\\cite{cttc,pluto,ofdm,repo} passed fail-closed byte-length and SHA-256 verification",
+              "is_reconciliation_note": true,
+              "line": 71
+            }
+          ]
+        },
+        "research_progress": {
+          "exact_4019724575_lines": [
+            5,
+            115
+          ],
+          "path": "docs/RESEARCH_PROGRESS.md",
+          "rounded_4019724800_hits": []
+        },
+        "stage21_readme": {
+          "exact_4019724575_lines": [],
+          "path": "research/stage21_realrf_archive/README.md",
+          "rounded_4019724800_hits": [
+            {
+              "excerpt": "- **Cryptographic Manifest (`30/30` files)**: Every file listed in `research/stage9a/inputs.json` (`4,019,724,800` bytes total) passed read-",
+              "is_reconciliation_note": false,
+              "line": 34
+            }
+          ]
+        }
+      },
+      "r2_m08_reconciliation": {
+        "policy_note": "research/stage21_realrf_archive/README.md is a SHA-256-sealed immutable historical Stage 21 artifact; its informal +225 B rounding (4,019,724,800 B) is explicitly reconciled against exact 4,019,724,575 B in Paper B (.md & .tex), CLAIM_LEDGER.md, and OMNIBUS_INDEX.md without retroactively mutating historical Stage 21 archives.",
+        "reconciled_in_claim_ledger": true,
+        "reconciled_in_omnibus": true,
+        "reconciled_in_paper_b_md": true,
+        "reconciled_in_paper_b_tex": true,
+        "status": "RECONCILED_IMMUTABLE_ARCHIVE"
+      }
+    }
+  },
+  "execution_policy": {
+    "allowed_lean_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "external_escrow_read": false,
+    "gpu_invoked": false,
+    "local_lean_invoked": false,
+    "static_read_only_audit": true
+  },
+  "findings": [],
+  "historical_anchor_commit": "dad4d52c",
+  "lean_stage22_commit": "ea054e42",
+  "package_id": "EMFF-S22-FLEET-R-REVIEW-V2",
+  "schema_version": "stage22_cross_paper_audit_v2",
+  "summary": {
+    "all_latex_environments_balanced": true,
+    "all_latex_figures_exist": true,
+    "all_markdown_links_resolve": true,
+    "canonical_json_core_numbers_match": true,
+    "hard_overclaims_clean": true,
+    "severity_counts": {
+      "CRITICAL": 0,
+      "MAJOR": 0,
+      "MINOR": 0
+    },
+    "stage22_phase1_live_l4_verified": true,
+    "total_findings": 0,
+    "verdict": "CAMERA_READY_PASS",
+    "wave2_findings_closed": 17,
+    "wave2_findings_total": 17
+  },
+  "upstream_ledger_commit": "d0978363",
+  "wave2_referee_resolution_table": [
+    {
+      "evidence": "Unified 2x2 schema across 29 raw / 28 unique .lean files (29,991 LOC, 519 raw / 495 unique public, 177 VERIFIED_IN_CLOUD_CI incl. Run 50314913121); 0 per-file discrepancies between FORMAL_THEOREM_MAP.json and THEOREM_TO_AXIOM_MAP.json.",
+      "finding_id": "R2-C01",
+      "original_severity": "CRITICAL",
+      "remediation_commits": [
+        "44e9c284",
+        "1e1d9b5e"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "Paper B .tex cites 100% of bibitems, references 100% of labels, and embeds figures in natural [1, 2, 3, 4] order across both .md and .tex.",
+      "finding_id": "R2-C02",
+      "original_severity": "CRITICAL",
+      "remediation_commits": [
+        "408f7ea9"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "Paper B Fig. 2C, .md, and .tex all ceiling-round the Cantelli upper bound (>= exact 0.0057384545; 0 downward hits).",
+      "finding_id": "R2-C03",
+      "original_severity": "CRITICAL",
+      "remediation_commits": [
+        "408f7ea9"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "Paper B bolds true Pluto max r_mag (0.973135), discloses Pluto Stress Brier (dd_evm 0.069093 vs r 0.087135) in .md & .tex, and explains radial-vs-angular holonomy.",
+      "finding_id": "R2-M01",
+      "original_severity": "MAJOR",
+      "remediation_commits": [
+        "408f7ea9"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "Paper A Sec. 4.6 replaces 6x/6.25x multiples with exact omnibus PGF p=0.006637 (E[X]=3.7089/32) and explicit D4/D6 caveats.",
+      "finding_id": "R2-M02",
+      "original_severity": "MAJOR",
+      "remediation_commits": [
+        "44e9c284"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "docs/RESEARCH_PROGRESS.md rectifies Stage 15 verdict to UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE, corrects 5/7 truncated probes, and downgrades exploratory Test X.",
+      "finding_id": "R2-M03",
+      "original_severity": "MAJOR",
+      "remediation_commits": [
+        "1e1d9b5e"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "Paper A .tex cites 100% of bibitems and references 100% of labels; .md companion mirrors inline citations.",
+      "finding_id": "R2-M04",
+      "original_severity": "MAJOR",
+      "remediation_commits": [
+        "44e9c284"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "Paper A Sec. 3.3 corrected to 'Three theorems in Stage20_Locked.lean' (20-H, 20-I, 20-J) in both .md and .tex.",
+      "finding_id": "R2-M05",
+      "original_severity": "MAJOR",
+      "remediation_commits": [
+        "44e9c284"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "Paper B .tex matches all 5 Markdown tables, restores b4_r_phi, and cites peer-reviewed literature.",
+      "finding_id": "R2-M06",
+      "original_severity": "MAJOR",
+      "remediation_commits": [
+        "408f7ea9"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "CLAIM_LEDGER.md prints exact 0.8388197422 (3518265/4194304; 6-dp 0.838820) matching evidence.jsonl.",
+      "finding_id": "R2-M07",
+      "original_severity": "MAJOR",
+      "remediation_commits": [
+        "1e1d9b5e"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "Frozen immutable research/stage21_realrf_archive/README.md +225 B rounding (4,019,724,800 B vs exact 4,019,724,575 B) is explicitly reconciled in Paper B (.md/.tex), CLAIM_LEDGER.md, and OMNIBUS_INDEX.md (0 active violations).",
+      "finding_id": "R2-M08",
+      "original_severity": "MAJOR",
+      "remediation_commits": [
+        "408f7ea9",
+        "1e1d9b5e"
+      ],
+      "status": "RECONCILED_IMMUTABLE_ARCHIVE",
+      "verified": true
+    },
+    {
+      "evidence": "OMNIBUS_INDEX.md indexes Paper A/B/Fleet-R/Fleet-L/Fleet-A2; Main Paper Skeleton includes full References, Test Y contrast, Stage 20A/20B, Stage 22 Phase-1 live L4 results, and all Round-2 PENDING IDs.",
+      "finding_id": "R2-M09",
+      "original_severity": "MAJOR",
+      "remediation_commits": [
+        "1e1d9b5e"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "verified_paper_b_tables.json explicitly clarifies M2 original k=297 vs Stage 21-O O-reproduction k=294.",
+      "finding_id": "R2-m01",
+      "original_severity": "MINOR",
+      "remediation_commits": [
+        "408f7ea9"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "Paper B Fig. 4 uses (A)/(B)/(C) panel labeling and replaces \\resizebox with uniform tabularx typography (0 resizebox calls).",
+      "finding_id": "R2-m02",
+      "original_severity": "MINOR",
+      "remediation_commits": [
+        "408f7ea9"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "docs/RESEARCH_PROGRESS.md distinguishes 5 Stage 12 Lean modules (139 public theorems + 158 private lemmas) and adopts D1 'compatible with' wording.",
+      "finding_id": "R2-m03",
+      "original_severity": "MINOR",
+      "remediation_commits": [
+        "1e1d9b5e"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "OMNIBUS_INDEX.md and Main Paper Skeleton both report 5.68 CU net (+0.04 CU retry = 5.72 CU total) and exact Pluto diff 0.01502383 (1.502383 pp).",
+      "finding_id": "R2-m04",
+      "original_severity": "MINOR",
+      "remediation_commits": [
+        "1e1d9b5e"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    },
+    {
+      "evidence": "ZENODO_5PAPER_OVERLAP_MATRIX.md separates Stage 9 Q1/Q1-U1 & 9A (33 public theorems across 5 files; 9 in SharedRouting.lean) and CLAIM_LEDGER.md uses reduced 1669/450.",
+      "finding_id": "R2-m05",
+      "original_severity": "MINOR",
+      "remediation_commits": [
+        "44e9c284",
+        "1e1d9b5e"
+      ],
+      "status": "RESOLVED",
+      "verified": true
+    }
+  ]
+}

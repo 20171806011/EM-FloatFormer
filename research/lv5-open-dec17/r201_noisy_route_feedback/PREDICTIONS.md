@@ -1,0 +1,5 @@
+# Exact synthetic replay plan
+- Tagged clean control: D_4(0)=1/2, D_4(1)=5/16, D_4(2)=3/16 from exhaustive best binary-word reproduction sets. B=1, m=1, pilot p=1/4, N=4: first 5/64 in either arm, pooled frozen 5/64 and lawful receipt-learning 5/256.
+- Silent model, same p=1/4 for pilots and receipts; N=4, m=1, at most h=2 independently adjudicated production truth labels after commit: frozen first/pool 3/8; lawful pooled 45/128, per-root [3/8,3/8,21/64,21/64] in **each** fixed law. Ordinary receipts and mispaired truth do not improve frozen risk.
+- m=3 independent pilots: frozen 21/64, audited pooled 645/2048. Three fully common-flip pilot repeats instead remain equivalent to one independent pilot, with 3/8 frozen and 45/128 audited, though each labelled pilot marginal conditioned on the true law is unchanged.
+- Independently check optimal adaptive truth-label placement by posterior rational DP (including every delay/buy decision); no access to scorer truth before the current decision is committed. This verifies the instance and not the general theorem by simulation.

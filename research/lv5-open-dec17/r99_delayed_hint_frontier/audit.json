@@ -1,0 +1,6 @@
+{
+  "finite_rewrite_mean": "5/6",
+  "limiting_append_only": "11/16",
+  "limiting_rewrite": "7/8",
+  "markov_channel_entries": 296
+}

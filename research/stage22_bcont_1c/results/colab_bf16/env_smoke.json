@@ -1,0 +1,19 @@
+{
+  "allow_tf32_cudnn": false,
+  "allow_tf32_matmul": false,
+  "device": "cuda",
+  "domain_prefix": "EMFF_STAGE22_BCONT_1C_V1",
+  "dtype": "torch.bfloat16",
+  "flash_linear_attention_available": true,
+  "global_torch_seed": 22000,
+  "gpu_name": "NVIDIA L4",
+  "host_repo": "Qwen/Qwen3.5-4B",
+  "host_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "is_mock": false,
+  "numpy_version": "2.4.6",
+  "python_version": "3.13.18",
+  "spec_id": "EMFF-S22C-BCONT-1C-V1",
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.24.1",
+  "vram_total_gb": 22.034
+}

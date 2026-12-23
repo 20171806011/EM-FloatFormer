@@ -1,0 +1,21 @@
+$ python3 -B repro/s71/verify.py
+triple operations, polar vertices, masks, exceptions 16 67 4096 [(2, 10, 4), (10, 10, 12)]
+PASS three-site reduction, direct AND mixture and five-site closure
+frozen hull generators, polar vertices 30 100
+frozen children, products, exact 1 312 42
+frozen children, products, exact 2 22984 0
+frozen children, products, exact 3 52728 0
+output polar vertices, mixed 70 64
+coarse children, masks 1 12
+coarse children, masks 2 34
+coarse children, masks 3 3
+pairs, mixed directions needing refinement [((1, 1), 14), ((1, 2), 18), ((1, 6), 2), ((1, 10), 2), ((2, 92), 2), ((2, 202), 2), ((2, 216), 12)]
+fixed child groups 65
+one child, refined mask 1
+one child, refined mask 2
+one child, refined mask 6
+one child, refined mask 10
+named pairs 2 nested [(2, 8)]
+third vertex cases, unresolved 135 [((1, False, 8), 3)]
+fourth vertex groups 65
+PASS shared input closure

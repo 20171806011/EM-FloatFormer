@@ -1,0 +1,22 @@
+{
+  "best_no_escalation_one_bit": "1/4",
+  "deterministic_policy_pair_count": 21,
+  "dual_intercept": "1/4",
+  "error_by_backup_and_label_cap": [
+    [
+      "7/16",
+      "5/16",
+      "9/32"
+    ],
+    [
+      "7/32",
+      "5/32",
+      "3/32"
+    ],
+    [
+      "0",
+      "0",
+      "0"
+    ]
+  ]
+}

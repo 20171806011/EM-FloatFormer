@@ -1,0 +1,2 @@
+With two threatened words in GF(2) and report flip 1/4, exhaust all 1,024 zero-archive controllers, including actions conditional on the earlier erase flag. Expected best success 49/64. Directly run both fallback enumeration and one-parity recovery on all root/input combinations: same-root feedback 49/64 and 31/32 at zero/one symbol; fixed and truly independent shuffled reports 9/16 and 7/8. This uses the same three paid diagnostic calls per arm and always reads both final slots including blanks.
+Replay: python audit.py | cmp - audit.json

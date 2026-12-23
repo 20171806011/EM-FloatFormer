@@ -1,0 +1,45 @@
+{
+  "clean": {
+    "d": [
+      "1/2",
+      "5/16",
+      "3/16"
+    ],
+    "first": "5/64",
+    "frozen": "5/64",
+    "pooled_feedback": "5/256"
+  },
+  "silent_one_pilot": {
+    "by_root": [
+      "3/8",
+      "3/8",
+      "21/64",
+      "21/64"
+    ],
+    "frozen": "3/8",
+    "opt": "45/128"
+  },
+  "silent_three_independent": {
+    "by_root": [
+      "21/64",
+      "21/64",
+      "309/1024",
+      "309/1024"
+    ],
+    "frozen": "21/64",
+    "opt": "645/2048"
+  },
+  "silent_three_latched_common_flip": {
+    "by_root": [
+      "3/8",
+      "3/8",
+      "21/64",
+      "21/64"
+    ],
+    "frozen": "3/8",
+    "opt": "45/128"
+  },
+  "wrong_truth": {
+    "frozen": "3/8"
+  }
+}

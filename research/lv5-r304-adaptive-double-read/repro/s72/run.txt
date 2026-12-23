@@ -1,0 +1,34 @@
+R304 / supplement 72
+Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 for numerical search.
+The verifier uses only Python integers, rational arithmetic and the standard library.
+
+First construction, 6 workers
+Initial B count coefficient 0.00025100347. Final coefficient 0.00024635347.
+The graph-dependent adjustment leaves every local witness unchanged.
+adjusted [('2.2.1.0.1.1/1/2#8@10~M-', np.float64(0.0002963725556850723)), ('3.228.7.0.2.-1/1/0:2#16@0~AMA', np.float64(0.00029623871270022055)), ('3.228.6.0.2.1/1/1#0@9~-BA', np.float64(0.0002961030838179623)), ('2.2.3.0.1.0/1/0:1#0@0~MR', np.float64(0.0002960891146834419)), ('2.2.3.0.1.0/0/0:1#0@0~BR', np.float64(0.00029594528402455993))]
+canonical bytes and SHA-256 65082938 59a4db658be8e94718619b4ee30d87554399a6a42e8dc46ff4e5823e7edb0381
+goal 6651/100000 pressure budget > 0.000296531116513833
+ordered tag pairs 11 minimum paired slack 1.1536204996026179e-11
+cases, states, probabilities, multipliers 18436 4220520 69181654 1792401
+largest local bound 2.2.1.0.1.1/1/2#8@10~M- 0.0002963726423975017 1862138532854502108769531643/6283098594360000000000000000000
+certified budget minus peak 1.5847411633123762e-07
+PASS
+integer secs 377.6011071205139
+
+Reassembly of all seven XZ payloads and separate integer pass, 4 workers
+7 payloads checked 24092632
+canonical bytes and SHA-256 65082938 59a4db658be8e94718619b4ee30d87554399a6a42e8dc46ff4e5823e7edb0381
+goal 6651/100000 pressure budget > 0.000296531116513833
+ordered tag pairs 11 minimum paired slack 1.1536204996026179e-11
+cases, states, probabilities, multipliers 18436 4220520 69181654 1792401
+largest local bound 2.2.1.0.1.1/1/2#8@10~M- 0.0002963726423975017 1862138532854502108769531643/6283098594360000000000000000000
+certified budget minus peak 1.5847411633123762e-07
+PASS
+elapsed 783.434
+
+Second full generation starting with the published final master, 3 workers
+secs 2252 cases 18001 exceptions 0 peak 0.0002963725556850723
+elapsed 2262.178 count 18436 exceptions 0 peak 0.0002963725556850723
+[('2.2.1.0.1.1/1/2#8@10~M-', np.float64(0.0002963725556850723)), ('3.228.7.0.2.-1/1/0:2#16@0~AMA', np.float64(0.00029623871270022055)), ('3.228.6.0.2.1/1/1#0@9~-BA', np.float64(0.0002961030838179623)), ('2.2.3.0.1.0/1/0:1#0@0~MR', np.float64(0.000296089114683442)), ('2.2.3.0.1.0/0/0:1#0@0~BR', np.float64(0.00029594528402455993))]
+canonical bytes and SHA-256 65082938 59a4db658be8e94718619b4ee30d87554399a6a42e8dc46ff4e5823e7edb0381
+same digest

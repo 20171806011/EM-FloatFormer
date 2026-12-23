@@ -1,0 +1,37 @@
+{
+  "audit_spec_id": "EMFF-S22-R2-AUDIT-V1",
+  "c63_a_d0r": {
+    "B1": "0/16",
+    "B2_comp": "1/16",
+    "B2_jump": "0/16",
+    "B_ABST": "0/16",
+    "B_given_gold_A": "32/32",
+    "ERR_A": "23/32",
+    "FREE_10ID_exact": "9/32",
+    "clean_only_cf64_evaluated": false,
+    "hardened_r2_status": "STOP_ADDRESS",
+    "raw_legacy_status": "STOP_ADDRESS",
+    "sanitized_sha256": "eaf702603911445d3da17e3b37e947c1439c15e495e1967f8792d38004ff733f",
+    "source_sha256": "103e64c30950a53157ccc50182736dc692166e4638a5da60b4cf756389905176",
+    "speedup_vs_352_wall": 1.3838176231061046,
+    "wall_seconds": 1293.234
+  },
+  "c63_a_s1": {
+    "equivariance_status": "VACUOUS_SIGNAL_BLIND",
+    "false_green_diagnosed": true,
+    "gold_logit_delta": -0.0015625,
+    "hardened_r2_status": "FORMAT_INIT_ONLY",
+    "raw_legacy_status": "PASS",
+    "sanitized_sha256": "c23c66e9032d18ae11d0b727540cc85233e7371c0242554c665e19745ba3cf65",
+    "signal_causal_drop": -0.025000000000000022,
+    "source_sha256": "e394ef5cd5eb9cc4a9b249da33117e8a809e1e1c5a2f341cda20d57808a4ee90",
+    "speedup_vs_352_wall": 1.3931997892132784,
+    "strict_pair": "1/40",
+    "wall_seconds": 726.801
+  },
+  "codec_disposition": "OOD_CLIFF_DISQUALIFIED_FOR_1BT",
+  "codec_name": "space_alpha_bijective_63",
+  "history_bloat_stripped": true,
+  "lineage_lora_sha256_match": true,
+  "privacy_hygiene_verified": true
+}

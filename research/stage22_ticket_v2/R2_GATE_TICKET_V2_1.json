@@ -1,0 +1,120 @@
+{
+  "a_s2_v2_1_curriculum_policy": {
+    "amp_range": [
+      0.7,
+      2.2
+    ],
+    "b2_comp_combo_count": 64,
+    "curriculum_mixture_pct": {
+      "clean_anchor_10db_half_jitter": 35,
+      "dipolar_offaxis_pm35deg_hetero50": 30,
+      "multisnr_onaxis_0_20db": 35
+    },
+    "curriculum_mode": "v2_1_multisnr_offaxis",
+    "delta_domain": "fin4",
+    "delta_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "domain_prefix": "EMFF_STAGE22_HOST_1A_V2_1_DEV",
+    "n_per_flow": 384,
+    "off_axis_max_deg": 35.0,
+    "snr_range_db": [
+      0.0,
+      20.0
+    ],
+    "stress_val_gate": {
+      "denominator": 64,
+      "hol_a_smoke_min_comp_strict": 14,
+      "hol_a_smoke_slice_denom": 16,
+      "min_total_comp_strict": 58
+    },
+    "stress_val_role": "DEV_ONLY",
+    "stress_val_split": "a_s2_val64_stress",
+    "train_split": "a_s2_v2_1_fit"
+  },
+  "activation_trigger": {
+    "base352_min_10db_of_64": 60,
+    "condition": "Q4_BOTH_PRIMARY_COMPACT_CODECS_FAIL_10DB_WHILE_BASE352_GE_60_OF_64",
+    "fallback_codec": "leadspace_canon_219",
+    "primary_compact_codecs_tested": [
+      "dense_signed_no_delim_155",
+      "arrow_colon_209"
+    ],
+    "requires_explicit_activation_commit": true
+  },
+  "active_for_launch": false,
+  "blind_domain_isolation_v2_1": {
+    "allow_v1_blind64_reuse": false,
+    "allow_v1_escrow_key_reuse": false,
+    "v1_allowed_codecs": [
+      "table_352"
+    ],
+    "v1_allowed_suffix": "EMFF-S22A-SUFFIX-V1",
+    "v1_blind_split": "stage22_blind64",
+    "v1_minted_status": "SEALED_DO_NOT_TOUCH",
+    "v2_allowed_codecs_when_activated": [
+      "dense_signed_no_delim_155",
+      "arrow_colon_209",
+      "leadspace_canon_219"
+    ],
+    "v2_allowed_suffix": "EMFF-S22A-SUFFIX-CANON-v1",
+    "v2_blind_split": "stage22_blind128_v2",
+    "v2_minted_status": "UNMINTED_POLICY_RESERVATION_ONLY_DO_NOT_MINT"
+  },
+  "codec_governance_v2_1": {
+    "all_v2_1_candidate_codecs_when_activated": [
+      "dense_signed_no_delim_155",
+      "arrow_colon_209",
+      "leadspace_canon_219"
+    ],
+    "baseline_canonical_aliases": [
+      "base352",
+      "base_352",
+      "legacy_352",
+      "table_352"
+    ],
+    "blocked_from_1bt_and_blind": [
+      "space_alpha_bijective_63",
+      "arrow_signed_aligned_209"
+    ],
+    "dormant_path_b_fallback_codecs": [
+      "leadspace_canon_219"
+    ],
+    "leadspace_canon_219_spec": {
+      "allow_for_1bt": true,
+      "allow_for_blind128_v2": true,
+      "allow_for_blind64": false,
+      "bare_prefix_splice_merges": 0,
+      "canonical_space_eq_token_id": 283,
+      "canonical_space_s_matches_canon_v1": 16,
+      "canonical_space_s_token_id": 326,
+      "colon_s_merges": 0,
+      "expected_signal_tokens": 219,
+      "gt_s_merges": 0,
+      "name": "leadspace_canon_219",
+      "pair_row_stride_dp": 24,
+      "pair_row_tokens": 23,
+      "pipe_minus_merges": 0,
+      "requires_newline_wrap": false,
+      "slot_row_tokens": 18
+    },
+    "primary_v2_candidate_codecs": [
+      "dense_signed_no_delim_155",
+      "arrow_colon_209"
+    ],
+    "same_card_baseline_codec": "table_352",
+    "suffix_version_v1_runtime": "EMFF_STAGE22_HOST_1A_V1",
+    "suffix_version_v1_ticket": "EMFF-S22A-SUFFIX-V1",
+    "suffix_version_v2_canon": "EMFF-S22A-SUFFIX-CANON-v1",
+    "suffix_version_v2_canon_runtime": "EMFF-S22A-SUFFIX-CANON-v1"
+  },
+  "parent_ticket_v2_schema": "stage22_r2_gate_ticket_v2",
+  "parent_ticket_v2_sha256": "bf957df185fc0eedcec88447910811ad72701c3f21ad991f177fcaba1ac29883",
+  "reject_null_thresholds": true,
+  "schema": "stage22_r2_gate_ticket_v2_1",
+  "spec_id": "EMFF-S22-R2-DOT58-TICKET-V2.1-DORMANT",
+  "status": "DORMANT_PATH_B_CONTINGENCY_NOT_ACTIVE"
+}

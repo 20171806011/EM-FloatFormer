@@ -1,0 +1,2 @@
+Enumerate short schedules directly against every possible hidden-lane/hidden-time switch and compare to the per-lane cheap-gap characterization. For D=3 and h=2 both prevalence sequences have horizon 12; brute all one-audit positions and fallback masks. Exact minimum numbers of silent fallbacks on early-spend and wait cases should be A:(2,4), B:(4,2), giving minimax mixed excess one over offline. No actual device, live diagnostic, or empirical production root.
+Replay: python audit.py | cmp - audit.json

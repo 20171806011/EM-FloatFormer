@@ -1,0 +1,5 @@
+Lean 4.37.0; run: lean Finite.lean
+'d4' does not depend on any axioms
+'d6' does not depend on any axioms
+'d8' does not depend on any axioms
+'d10' does not depend on any axioms

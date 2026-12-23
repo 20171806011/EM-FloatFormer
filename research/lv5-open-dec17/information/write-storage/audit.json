@@ -1,0 +1,8 @@
+{
+  "r3_exhaustive_support_fixture_optima": 8,
+  "numeric_matrix_fixtures": 94,
+  "literal_erasure_mask_recoveries": 4324,
+  "B4_L7_r3_exact_writes": 12,
+  "B4_L7_all_singleton_first_strategy_writes": 13,
+  "uniform_GF4_changed_bits_per_nonzero_coefficient": "1"
+}

@@ -1,0 +1,1 @@
+Exact terminal overlap obeys the common warm-start bound on a commuting reversible three-state pair. A noncommuting reversible pair satisfies the weaker diagonal-return bound. An exact rare-Bernoulli two-state competitor demonstrates unbounded pointwise terminal likelihood ratio despite fixed one-step comparability, laziness, reversibility, and common invariant law.

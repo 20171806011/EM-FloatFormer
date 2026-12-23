@@ -1,0 +1,55 @@
+{
+  "local_max_cell_fixtures": {
+    "(2, 1, 1)": [
+      3,
+      2
+    ],
+    "(3, 1, 3)": [
+      10,
+      27
+    ],
+    "(4, 2, 3)": [
+      18,
+      216
+    ],
+    "(4, 1, 2)": [
+      7,
+      16
+    ],
+    "(5, 3, 3)": [
+      26,
+      1000
+    ]
+  },
+  "binary_T3_three_label_sets_rejected": 41664,
+  "binary_prefix_omission_profiles_tested": 65536,
+  "prefix_profiles_with_two_label_availability": 576,
+  "streaming": [
+    {
+      "alphabet_pairs": 4,
+      "T": 3,
+      "terminal_labels": 4,
+      "states_by_time": [
+        1,
+        4,
+        6,
+        4
+      ],
+      "causal_prefix_recoveries": 384
+    },
+    {
+      "alphabet_pairs": 6,
+      "T": 5,
+      "terminal_labels": 6,
+      "states_by_time": [
+        1,
+        6,
+        15,
+        20,
+        15,
+        6
+      ],
+      "causal_prefix_recoveries": 116640
+    }
+  ]
+}

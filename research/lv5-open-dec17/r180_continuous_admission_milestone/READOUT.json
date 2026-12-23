@@ -1,0 +1,97 @@
+{
+  "cases": {
+    "safe_matched": {
+      "route": "PROJECTED",
+      "pair_roots": 65536,
+      "physical_like_adc_samples": 132096,
+      "anchor_roots": 1024,
+      "abstract_paid_cost": 140288,
+      "ci": [
+        0.1861298,
+        0.22197595
+      ],
+      "committed_bits": 1,
+      "heldout_scored": 32768,
+      "heldout_errors": 6521,
+      "analytic_risk": "79/400",
+      "calibrated_failure_bound": 0.01
+    },
+    "unsafe_matched": {
+      "route": "RAW_FORMAT",
+      "pair_roots": 65536,
+      "physical_like_adc_samples": 132096,
+      "anchor_roots": 1024,
+      "abstract_paid_cost": 140288,
+      "ci": [
+        0.23267918,
+        0.25615329
+      ],
+      "committed_bits": 2,
+      "heldout_scored": 32768,
+      "heldout_errors": 6588,
+      "analytic_risk": "1/5",
+      "calibrated_failure_bound": 0.01
+    },
+    "visible_remote": {
+      "route": "NO_COVERAGE",
+      "pair_roots": 0,
+      "physical_like_adc_samples": 0,
+      "anchor_roots": 0,
+      "abstract_paid_cost": 0,
+      "ci": null,
+      "committed_bits": 0,
+      "heldout_scored": 0,
+      "heldout_errors": null,
+      "analytic_risk": null,
+      "calibrated_failure_bound": null
+    },
+    "missing_with_reserve": {
+      "route": "RAW_SAFE_FALLBACK",
+      "pair_roots": 0,
+      "physical_like_adc_samples": 0,
+      "anchor_roots": 0,
+      "abstract_paid_cost": 0,
+      "ci": null,
+      "committed_bits": 2,
+      "heldout_scored": 32768,
+      "heldout_errors": 6588,
+      "analytic_risk": "1/5",
+      "calibrated_failure_bound": null
+    },
+    "forged_remote_negative": {
+      "route": "PROJECTED",
+      "pair_roots": 65536,
+      "physical_like_adc_samples": 132096,
+      "anchor_roots": 1024,
+      "abstract_paid_cost": 140288,
+      "ci": [
+        0.1861298,
+        0.22197595
+      ],
+      "committed_bits": 1,
+      "heldout_scored": 32768,
+      "heldout_errors": 8286,
+      "analytic_risk": "1/4",
+      "calibrated_failure_bound": null
+    },
+    "budget_capped": {
+      "route": "NO_COVERAGE",
+      "pair_roots": 1024,
+      "physical_like_adc_samples": 2304,
+      "anchor_roots": 256,
+      "abstract_paid_cost": 4352,
+      "ci": [
+        0.18454777,
+        0.29868922
+      ],
+      "committed_bits": 0,
+      "heldout_scored": 0,
+      "heldout_errors": null,
+      "analytic_risk": null,
+      "calibrated_failure_bound": null
+    }
+  },
+  "paired_observation_law": "19/50",
+  "scorer_tape_roots": 32768,
+  "calibration_stage_counts_only": true
+}

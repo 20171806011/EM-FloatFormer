@@ -1,0 +1,124 @@
+===== repro/s56/return_rate.py =====
+('no mutual', 4, 0.07271461474) gap x 10^15 7005
+('no mutual', 3, 0.07522760389) gap x 10^15 17202
+('no mutual', 2, 0.07935680104) gap x 10^15 20450
+('no mutual', 1, 0.08740428911) gap x 10^15 19360
+('static', 4, 0.4914146, 0.06678697877) gap x 10^15 1825819
+('static', 4, 0.5, 0.06669729125) gap x 10^15 21652
+('static', 4, 0.5041177, 0.066654452598) gap x 10^15 1430215
+('static', 3, 0.5646316, 0.066654452598) gap x 10^15 2307886
+('static', 2, 0.6126419, 0.066654452598) gap x 10^15 2298638
+('static', 1, 0.6249725, 0.066654452598) gap x 10^15 3384147
+('dynamic', 4, 0.213011, 0.066654452598) gap x 10^15 9924945
+('dynamic', 4, 0.2082503, 0.06678697877) gap x 10^15 6159940
+('dynamic', 6, 0.153548, 0.066654452598) gap x 10^15 8110195
+('dynamic', 6, 0.1470101, 0.06678697877) gap x 10^15 635212
+mutual cost gap x 10^15 6576610
+free cost gap x 10^15 673110
+partition static gap x 10^15 2191730
+partition dynamic gap x 10^15 3849382
+RETURN OK
+===== repro/s57/private_moment.py =====
+norm gap x 10^10 1519565
+norm gap x 10^10 1289675
+norm gap x 10^10 1289675
+norm gap x 10^10 1760941
+unit bound x 10^10 9992270023
+no retained input 0 0.99999997993246
+no retained input 1 0.99999997993246
+no retained input 2 1.00280983838292
+no retained input 3 1.00280983838292
+at least two retained 0 0.99999997993247
+at least two retained 1 0.99999997993247
+one retained 0 4 0.99394490215342
+tail 0 1.00028684120341
+one retained 1 4 1.00133489542583
+tail 1 1.00028684120341
+one retained 2 4 1.00583377479359
+tail 2 1.00712051249224
+PASS
+RETURN OK
+===== repro/s58/private_feedback.py =====
+0 minimum gap x 10^12 109774
+attachment upper 0 0.9860634507062676
+attachment upper 1 0.9672462347432603
+factor 0.9935738024115974
+1 minimum gap x 10^12 68095
+attachment upper 0 0.9860635977930795
+attachment upper 1 0.9746780771976571
+factor 0.9970945491539488
+PASS
+RETURN OK
+===== repro/s59/switch_private.py =====
+switch 8 0.9101824769 1.409723742711886e-08
+switch 11 0.485371355 4.974941806734191e-08
+switch 13 0.4831612322 1.5755319026131827e-08
+pair (0, 0) 0.9879229656621431
+pair (0, 1) 0.9900066004396372
+pair (1, 1) 0.9909729274334869
+pair (0, 2) 0.9979146098412449
+pair (1, 2) 0.9991808512987435
+double False 0.9942396154823586
+double True 0.9952364799422156
+PASS
+RETURN OK
+===== repro/s60/two_sided.py =====
+length 3 F-squared 0.9915784130717084 trace 0.9328349222859832
+length 4 F-squared 0.9458065202809269 trace 0.9096115871748042
+0 0 0.99813395 0.99962236
+1 1 0.78292317 0.81563742
+2 0 0.96780047 0.98166717
+2 1 0.73329543 0.75034036
+2 2 0.66661162 0.70575064
+3 0 0.94174493 0.95774238
+3 1 0.68291128 0.699512
+3 2 0.56185059 0.58846361
+3 3 0.56460276 0.61404666
+PASS
+RETURN OK
+===== repro/s61/three_outputs.py =====
+1 1 2 0 783017290 783017338
+1 2 8 0 993027630 994806605
+1 3 4 0 985019119 988792526
+2 1 3 0 967882659 967703999
+2 2 75 5 997189080 999836391
+2 3 664 0 992573157 993981094
+2 4 696 0 984780764 987984305
+2 5 144 0 976792460 981825637
+3 1 4 0 941894235 940699653
+3 2 400 84 995681723 994989166
+3 3 12962 204 997530398 998200498
+3 4 54428 72 990007671 994464823
+3 5 73776 0 985505441 988306494
+3 6 33408 0 977083288 981868135
+3 7 5184 0 969126726 975565513
+PASS 181758 365
+RETURN OK
+===== repro/inequality/oneway.py =====
+family j=1  first m=55, last m=302, max Z/P^m at 147, max normalized log at 105
+interior nonviolations []
+  m=55 tau=7  Z/P^m in [1.0002169118,1.0002169121]  ln(Z/P^m)/m in [0.0000039434,0.0000039435]
+  m=105 tau=14  Z/P^m in [1.0299611053,1.0299611058]  ln(Z/P^m)/m in [0.0002811527,0.0002811528]
+  m=147 tau=20  Z/P^m in [1.0350886572,1.0350886578]  ln(Z/P^m)/m in [0.0002346060,0.0002346061]
+family j=2  first m=55, last m=304, max Z/P^m at 141, max normalized log at 106
+interior nonviolations []
+  m=55 tau=7  Z/P^m in [1.0017608547,1.0017608550]  ln(Z/P^m)/m in [0.0000319873,0.0000319874]
+  m=106 tau=14  Z/P^m in [1.0319454206,1.0319454211]  ln(Z/P^m)/m in [0.0002966582,0.0002966583]
+  m=141 tau=19  Z/P^m in [1.0364693532,1.0364693538]  ln(Z/P^m)/m in [0.0002540431,0.0002540432]
+PASS (G unrestricted, not the legal two-probe problem)
+RETURN OK
+===== repro/original/r304_check.py =====
+oracle d in 0.11002786443835 0.11002786443837
+full-read regret b in 0.0623792733382 0.0623792733383
+H_lower per pair, D0, Dk: 1.0000000002507 0.1768148426678 0.0667869791886
+one-probe lower and upper 0.06678697876960574 0.06678697918864133
+H_lower per pair, D0, Dk: 1.0000000180118 0.1766822870612 0.0666544764069
+two-probe achievable upper 0.06665447640691127
+strict improvement at least (percentage points) 0.013250236269445336
+two-by-two disjoint block class lower 0.06665445259773739
+Rational test points passed. Global k=2 converse remains open.
+Balanced point: regret enclosed by 0.06665445259664465 0.06665445259883808
+Verified balanced-point inequality for size 1 survivors: 1
+Verified balanced-point inequality for size 2 survivors: 2
+Verified balanced-point inequality for size 3 survivors: 4
+RETURN OK

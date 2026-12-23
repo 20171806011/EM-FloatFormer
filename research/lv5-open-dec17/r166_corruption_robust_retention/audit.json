@@ -1,0 +1,16 @@
+{
+  "compatible_five": [
+    0,
+    4
+  ],
+  "six_receipt_multiplicity": {
+    "1": 56,
+    "0": 8
+  },
+  "fixed_and_adaptive_exact_calls": 6,
+  "union_archive_cells": 12,
+  "one_read_checks": 512,
+  "pooled_error_lower_at_eight": "1/12",
+  "pairing_changed_laws": 4,
+  "pairing_any_root_error_at_theta_half": "1/4"
+}

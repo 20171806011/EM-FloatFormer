@@ -1,0 +1,9 @@
+{
+  "payload_bits": 5,
+  "noise_bits": 1,
+  "worlds": [
+    {"signal_rows":[16,8,0], "noise_rows":[1,1,1], "target_rows":[3,8]},
+    {"signal_rows":[16,0,16], "noise_rows":[1,1,1], "target_rows":[1,16]}
+  ],
+  "candidate_archive_rows":[1,2]
+}

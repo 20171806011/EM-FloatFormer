@@ -1,0 +1,7 @@
+# Locked finite predictions
+Residual k=3; uniform root signature (b,w) among 16, uniform residual law for converse, worst fixed law for attained score; a=3/4 same-root reference delivery. The protected signed interaction needs clean late law, not production truth in the control tape.
+- One binary law reply routed by a hard width 3 archive achieves pooled and worst-law error 5/16; one globally fixed clean law row, 13/32; one wrong-root law row, 29/64.
+- Width 4 is necessary to recover exactly given reference delivery; it is sufficient with one routed row (unconditional 1/8) or all three fixed independent rows, but a single fixed row stays at 13/32 regardless of archive.
+- Width 3 with only two enrolled nonzero address choices (plus ignoring the reply) attains 23/64, corresponding to three recovered frequencies instead of four. A width-3 route compiler must reliably have the address before the only call; forcing it to commit before seeing the archive reduces it to fixed-row 13/32.
+- Same-root signed reference replaced by independent otherwise identical reference gives 1/2 even with complete law and raw information; clean vs wrong-root normalized qualification rows have identical unpaired raw truth marginal.
+- Independently enumerate every nonempty predictor subset on k=2 (255 total) under an exact Hamming/MAP objective; separately compute k=3 attained risks by the actual finite lookup path and withheld truth, including repeated preseal predictor rows chosen independently via private random coins on unresolved words.

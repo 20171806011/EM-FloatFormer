@@ -1,0 +1,1 @@
+Var per pair no tag is 5/8 and early tag 3/4. Finite convolution at n=4,8 induces distinct offline direct absolute moments; equality or reverse would falsify the asserted finite illustration, though the strict asymptotic statement uses CLT.

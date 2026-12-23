@@ -1,0 +1,294 @@
+name: R304 Supplement 79 · Cloud Lean 4.36.0 & Audit
+
+on:
+  push:
+    branches:
+      - "research/r304-formalization-and-papers"
+  workflow_dispatch:
+
+concurrency:
+  group: r304-lean-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-r304-s79:
+    name: Lean 4.36.0 · R304S79 Build & Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Static hygiene, UTF-8 without BOM & zero-cheat check
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re
+
+          lean_root = pathlib.Path("research/lv5-r304-adaptive-double-read/lean4")
+          if not lean_root.is_dir():
+              raise SystemExit(f"Missing directory: {lean_root}")
+
+          def strip_lean_comments(src: str) -> str:
+              out = []
+              i = 0
+              n = len(src)
+              depth = 0
+              in_str = False
+              while i < n:
+                  if in_str:
+                      if depth == 0:
+                          out.append(src[i])
+                      if src[i] == "\\" and i + 1 < n:
+                          if depth == 0:
+                              out.append(src[i + 1])
+                          i += 2
+                          continue
+                      if src[i] == '"':
+                          in_str = False
+                      i += 1
+                      continue
+                  if src[i:i+2] == "/-":
+                      depth += 1
+                      i += 2
+                      continue
+                  if src[i:i+2] == "-/" and depth > 0:
+                      depth -= 1
+                      i += 2
+                      continue
+                  if depth > 0:
+                      if src[i] == "\n":
+                          out.append("\n")
+                      i += 1
+                      continue
+                  if src[i:i+2] == "--":
+                      while i < n and src[i] != "\n":
+                          i += 1
+                      continue
+                  if src[i] == '"':
+                      in_str = True
+                  out.append(src[i])
+                  i += 1
+              return "".join(out)
+
+          checked_files = (
+              list(lean_root.rglob("*.lean"))
+              + list(lean_root.rglob("*.toml"))
+              + list(lean_root.rglob("*.json"))
+              + list(lean_root.rglob("*.md"))
+              + [lean_root / "lean-toolchain", pathlib.Path(".github/workflows/r304-lean-and-audit.yml")]
+          )
+          for p in checked_files:
+              raw = p.read_bytes()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  raise SystemExit(f"UTF-8 BOM detected in {p}")
+              try:
+                  raw.decode("utf-8")
+              except UnicodeDecodeError as exc:
+                  raise SystemExit(f"Invalid UTF-8 in {p}: {exc}")
+
+          lean_files = sorted(lean_root.rglob("*.lean"))
+          if not lean_files:
+              raise SystemExit("No .lean files found!")
+
+          forbidden = re.compile(
+              r"\b(sorry|admit|native_decide|implemented_by|axiom|sorryAx|ofReduceBool|trustCompiler)\b"
+          )
+          umbrella = re.compile(r"^\s*import\s+Mathlib(?:\.Tactic)?\s*$", re.MULTILINE)
+          for p in lean_files:
+              text = p.read_text(encoding="utf-8")
+              code = strip_lean_comments(text)
+              m = forbidden.search(code)
+              if m:
+                  raise SystemExit(f"Forbidden token '{m.group(1)}' in {p}")
+              if umbrella.search(code):
+                  raise SystemExit(f"Umbrella Mathlib import in {p}")
+
+          print(f"PASS: Static hygiene & UTF-8 (no BOM) verified across {len(lean_files)} .lean files.")
+          PY
+
+      - name: Install elan & Lean v4.36.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache, build R304S79, and run AxiomAudit
+        run: |
+          set -euo pipefail
+          lean --version
+          cd research/lv5-r304-adaptive-double-read/lean4
+          lake exe cache get
+          lake build
+          lake env lean R304S79/AxiomAudit.lean > /tmp/r304_axioms.txt 2>&1
+          cat /tmp/r304_axioms.txt
+
+      - name: Verify all registry theorems & standard-only axioms
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re
+
+          report = pathlib.Path("/tmp/r304_axioms.txt").read_text(encoding="utf-8")
+          for bad in ("sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler", "error:"):
+              if bad in report:
+                  raise SystemExit(f"Disallowed marker '{bad}' found in AxiomAudit output!")
+
+          allowed_axioms = {"propext", "Classical.choice", "Quot.sound"}
+          required_theorems = [
+              "R304S79.Structure.no_incoming_scc_factorization",
+              "R304S79.Structure.extremal_is_scc",
+              "R304S79.Structure.pa_forward_determines_backward",
+              "R304S79.Structure.reducible_eq_one_decomposition",
+              "R304S79.Structure.rewrite_expectation_le_zero",
+              "R304S79.Structure.extremal_no_unary_const",
+              "R304S79.Structure.sum_GA_nonneg",
+              "R304S79.Structure.sum_GB_nonneg",
+              "R304S79.Entropy.gibbs_variational_identity",
+              "R304S79.Entropy.adaptive_order_entropy_le_logloss",
+              "R304S79.Entropy.reporting_channel_loss_identity",
+              "R304S79.Entropy.y_root_union_bound",
+              "R304S79.Entropy.x_root_extra_hint_prob",
+              "R304S79.Entropy.thinning_layer_regularity",
+              "R304S79.Bounds.unilateral_edge_charge_bound",
+              "R304S79.Bounds.reciprocal_pair_sum_zero",
+              "R304S79.Bounds.delayed_host_sum_zero",
+              "R304S79.Bounds.two_site_cond_expectation",
+              "R304S79.Bounds.bilinear_grid_nonneg",
+              "R304S79.Bounds.tail_pos_step",
+              "R304S79.Bounds.tail_neg_step",
+              "R304S79.MainTheorem.extremal_scc_impossible",
+              "R304S79.MainTheorem.omega_le_one",
+              "R304S79.MainTheorem.scc_eq_one_is_PA",
+              "R304S79.MainTheorem.omega_eq_one_iff_PA",
+              "R304S79.MainTheorem.one_shot_converse_and_kl_decomposition",
+          ]
+
+          seen = set()
+          dep_re = re.compile(r"^'([^']+)' depends on axioms: \[([^\]]*)\]\s*$")
+          nodep_re = re.compile(r"^'([^']+)' does not depend on any axioms\s*$")
+          for line in report.splitlines():
+              m = dep_re.match(line.strip())
+              if m:
+                  thm = m.group(1)
+                  axs = {a.strip() for a in m.group(2).split(",") if a.strip()}
+                  extra = axs - allowed_axioms
+                  if extra:
+                      raise SystemExit(f"Non-standard axioms on {thm}: {sorted(extra)}")
+                  seen.add(thm)
+                  continue
+              m2 = nodep_re.match(line.strip())
+              if m2:
+                  seen.add(m2.group(1))
+
+          missing = [t for t in required_theorems if t not in seen]
+          if missing:
+              raise SystemExit(f"Missing #print axioms output for: {missing}")
+
+          print(f"PASS: Verified all {len(required_theorems)} registry theorems use only standard axioms {sorted(allowed_axioms)}.")
+          PY
+
+  python-registry-and-papers-audit:
+    name: Python 3.12 · Frozen Registry & Papers Presence Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify frozen §4.5 symbol registry & papers directory (if present)
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, subprocess
+
+          lean_root = pathlib.Path("research/lv5-r304-adaptive-double-read/lean4")
+          registry = {
+              "R304S79/Structure.lean": [
+                  "TwoBankGraph", "ReadTree", "evalTree", "essDep", "IsSCC", "IsPADecomp",
+                  "ValidRewrite", "ExtremalRewriteBound", "CrossingEnclosure", "StructuralCert",
+                  "Z_part", "W_weight", "Omega_part", "gibbsLaw",
+                  "no_incoming_scc_factorization", "extremal_is_scc",
+                  "pa_forward_determines_backward", "reducible_eq_one_decomposition",
+                  "rewrite_expectation_le_zero", "extremal_no_unary_const",
+                  "sum_GA_nonneg", "sum_GB_nonneg",
+              ],
+              "R304S79/Entropy.lean": [
+                  "rankP", "rankE", "binomP", "binomE", "yUnionWeight",
+                  "gibbs_variational_identity", "adaptive_order_entropy_le_logloss",
+                  "reporting_channel_loss_identity", "y_root_union_bound",
+                  "x_root_extra_hint_prob", "thinning_layer_regularity",
+              ],
+              "R304S79/Bounds.lean": [
+                  "unilateral_edge_charge_bound", "reciprocal_pair_sum_zero",
+                  "delayed_host_sum_zero", "two_site_cond_expectation",
+                  "bilinear_grid_nonneg", "tail_pos_step", "tail_neg_step",
+              ],
+              "R304S79/MainTheorem.lean": [
+                  "CertificateBridge", "CodingScheme",
+                  "extremal_scc_impossible", "omega_le_one", "scc_eq_one_is_PA",
+                  "omega_eq_one_iff_PA", "one_shot_converse_and_kl_decomposition",
+              ],
+          }
+
+          for rel, symbols in registry.items():
+              text = (lean_root / rel).read_text(encoding="utf-8")
+              for sym in symbols:
+                  if not re.search(rf"\b{re.escape(sym)}\b", text):
+                      raise SystemExit(f"Missing frozen symbol '{sym}' in {rel}")
+              print(f"PASS {rel}: all {len(symbols)} frozen symbols present.")
+
+          audit_text = (lean_root / "R304S79/AxiomAudit.lean").read_text(encoding="utf-8")
+          for thm in (
+              "R304S79.Structure.no_incoming_scc_factorization",
+              "R304S79.Structure.extremal_is_scc",
+              "R304S79.Structure.pa_forward_determines_backward",
+              "R304S79.Structure.reducible_eq_one_decomposition",
+              "R304S79.Structure.rewrite_expectation_le_zero",
+              "R304S79.Structure.extremal_no_unary_const",
+              "R304S79.Structure.sum_GA_nonneg",
+              "R304S79.Structure.sum_GB_nonneg",
+              "R304S79.Entropy.gibbs_variational_identity",
+              "R304S79.Entropy.adaptive_order_entropy_le_logloss",
+              "R304S79.Entropy.reporting_channel_loss_identity",
+              "R304S79.Entropy.y_root_union_bound",
+              "R304S79.Entropy.x_root_extra_hint_prob",
+              "R304S79.Entropy.thinning_layer_regularity",
+              "R304S79.Bounds.unilateral_edge_charge_bound",
+              "R304S79.Bounds.reciprocal_pair_sum_zero",
+              "R304S79.Bounds.delayed_host_sum_zero",
+              "R304S79.Bounds.two_site_cond_expectation",
+              "R304S79.Bounds.bilinear_grid_nonneg",
+              "R304S79.Bounds.tail_pos_step",
+              "R304S79.Bounds.tail_neg_step",
+              "R304S79.MainTheorem.extremal_scc_impossible",
+              "R304S79.MainTheorem.omega_le_one",
+              "R304S79.MainTheorem.scc_eq_one_is_PA",
+              "R304S79.MainTheorem.omega_eq_one_iff_PA",
+              "R304S79.MainTheorem.one_shot_converse_and_kl_decomposition",
+          ):
+              if f"#print axioms {thm}" not in audit_text:
+                  raise SystemExit(f"Missing `#print axioms {thm}` in R304S79/AxiomAudit.lean")
+
+          papers_dir = pathlib.Path("research/lv5-r304-adaptive-double-read/papers")
+          if papers_dir.is_dir():
+              files = sorted(p for p in papers_dir.rglob("*") if p.is_file())
+              print(f"Found papers/ directory with {len(files)} file(s).")
+              sha = papers_dir / "SHA256SUMS.txt"
+              if sha.is_file():
+                  subprocess.run(["sha256sum", "-c", "SHA256SUMS.txt"], cwd=papers_dir, check=True)
+                  print("PASS: papers/SHA256SUMS.txt verified.")
+          else:
+              print("INFO: research/lv5-r304-adaptive-double-read/papers/ not yet present on this branch (skipped).")
+          PY

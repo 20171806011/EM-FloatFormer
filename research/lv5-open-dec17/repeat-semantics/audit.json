@@ -1,0 +1,36 @@
+{
+  "binary_task": [
+    {
+      "menu": "fresh",
+      "support_overlap": 8,
+      "minimax": "5/32"
+    },
+    {
+      "menu": "latched_adjusted",
+      "support_overlap": 2,
+      "minimax": "1/4"
+    },
+    {
+      "menu": "per_level_two",
+      "support_overlap": 4,
+      "minimax": "1/4"
+    },
+    {
+      "menu": "same_root_guard",
+      "support_overlap": 0,
+      "minimax": "0"
+    },
+    {
+      "menu": "different_root_guard",
+      "support_overlap": 4,
+      "minimax": "1/4"
+    }
+  ],
+  "exact_dwell_partitions": 511,
+  "pure_three_read_power": "9/16",
+  "roots_exact_min": 8,
+  "dwell_each": 13,
+  "random_admit_probability": 0.969677942678262,
+  "power_exact": "4/5",
+  "false_exact": "6561/81920"
+}

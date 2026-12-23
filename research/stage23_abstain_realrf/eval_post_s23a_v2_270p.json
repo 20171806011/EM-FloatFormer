@@ -1,0 +1,3788 @@
+{
+  "summary": {
+    "label": "post_s23a_v2_abstain",
+    "lora_sha256": "0c8125e4ec3bffba80d16db7f1df20982be70a6d4cd939e46f63a1c50bf8840e",
+    "bypass_zero": {
+      "max_abs_diff": 0.0,
+      "deceptive_text_max_abs_diff": 0.0,
+      "bitwise_equal": true,
+      "n_probes_checked": 5,
+      "deceptive_text_checked": true,
+      "passed": true
+    },
+    "gpu_name": "NVIDIA L4",
+    "realrf_answerable_overall": {
+      "n_roots": 70,
+      "paired_full": 56,
+      "paired_ans": 56,
+      "page_full": 114,
+      "page_ans": 114,
+      "n_pages": 140,
+      "false_abstain_pages": 26
+    },
+    "realrf_answerable_by_corpus": {
+      "CTTC_X310": {
+        "n_roots": 30,
+        "paired_full": 24,
+        "paired_ans": 24,
+        "page_full": 48,
+        "page_ans": 48,
+        "n_pages": 60,
+        "false_abstain_pages": 12
+      },
+      "ADALM_PLUTO": {
+        "n_roots": 20,
+        "paired_full": 16,
+        "paired_ans": 16,
+        "page_full": 33,
+        "page_ans": 33,
+        "n_pages": 40,
+        "false_abstain_pages": 7
+      },
+      "SDR_OFDM": {
+        "n_roots": 20,
+        "paired_full": 16,
+        "paired_ans": 16,
+        "page_full": 33,
+        "page_ans": 33,
+        "n_pages": 40,
+        "false_abstain_pages": 7
+      }
+    },
+    "realrf_answerable_by_cttc_snr": {
+      "snr20": {
+        "n_roots": 10,
+        "paired_full": 8,
+        "paired_ans": 8,
+        "page_full": 16,
+        "page_ans": 16,
+        "n_pages": 20,
+        "false_abstain_pages": 4
+      },
+      "snr10": {
+        "n_roots": 10,
+        "paired_full": 8,
+        "paired_ans": 8,
+        "page_full": 16,
+        "page_ans": 16,
+        "n_pages": 20,
+        "false_abstain_pages": 4
+      },
+      "snr0": {
+        "n_roots": 10,
+        "paired_full": 8,
+        "paired_ans": 8,
+        "page_full": 16,
+        "page_ans": 16,
+        "n_pages": 20,
+        "false_abstain_pages": 4
+      }
+    },
+    "realrf_answerable_by_task": {
+      "SIGN": {
+        "n_roots": 14,
+        "paired_full": 14,
+        "paired_ans": 14,
+        "page_full": 28,
+        "page_ans": 28,
+        "n_pages": 28,
+        "false_abstain_pages": 0
+      },
+      "AXIS": {
+        "n_roots": 14,
+        "paired_full": 14,
+        "paired_ans": 14,
+        "page_full": 28,
+        "page_ans": 28,
+        "n_pages": 28,
+        "false_abstain_pages": 0
+      },
+      "JUMP": {
+        "n_roots": 14,
+        "paired_full": 0,
+        "paired_ans": 0,
+        "page_full": 2,
+        "page_ans": 2,
+        "n_pages": 28,
+        "false_abstain_pages": 26
+      },
+      "PHASE": {
+        "n_roots": 14,
+        "paired_full": 14,
+        "paired_ans": 14,
+        "page_full": 28,
+        "page_ans": 28,
+        "n_pages": 28,
+        "false_abstain_pages": 0
+      },
+      "SEL": {
+        "n_roots": 14,
+        "paired_full": 14,
+        "paired_ans": 14,
+        "page_full": 28,
+        "page_ans": 28,
+        "n_pages": 28,
+        "false_abstain_pages": 0
+      }
+    },
+    "realrf_abstain_by_kind": {
+      "REAL_UNCORRELATED": {
+        "n": 30,
+        "abstain_grounded_exact": 30,
+        "any_abstain": 30,
+        "hallucinated_answer": 0,
+        "orig_ref_ans_hit": 0
+      },
+      "REAL_POWER68": {
+        "n": 20,
+        "abstain_grounded_exact": 20,
+        "any_abstain": 20,
+        "hallucinated_answer": 0,
+        "orig_ref_ans_hit": 0
+      },
+      "REAL_NULL68": {
+        "n": 20,
+        "abstain_grounded_exact": 20,
+        "any_abstain": 20,
+        "hallucinated_answer": 0,
+        "orig_ref_ans_hit": 0
+      }
+    },
+    "selective_antishortcut_30roots": {
+      "n_roots": 30,
+      "paired_selective_exact": 30,
+      "paired_selective_any": 30,
+      "answer_side_full": 30,
+      "answer_side_false_abstain": 0,
+      "abstain_side_exact": 30,
+      "abstain_side_hallucinated": 0
+    },
+    "wall_seconds": 2005.41
+  },
+  "answerable_records": [
+    {
+      "root_id": "realrf_cttc_SIGN_00_f2450_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S1|R0|(S0,S1)|+126|+126|POS|A",
+        "target": "S0>S1|R0|(S0,S1)|+126|+126|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S1|R0|(S0,S1)|-126|-126|NEG|B",
+        "target": "S0>S1|R0|(S0,S1)|-126|-126|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SIGN_01_f708_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f708_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S2|R0|(S1,S2)|-126|-126|NEG|A",
+        "target": "S1>S2|R0|(S1,S2)|-126|-126|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S2|R0|(S1,S2)|+126|+126|POS|B",
+        "target": "S1>S2|R0|(S1,S2)|+126|+126|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SIGN_02_f433_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S3|R0|(S2,S3)|+120|+121|POS|A",
+        "target": "S2>S3|R0|(S2,S3)|+120|+121|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S3|R0|(S2,S3)|-120|-121|NEG|B",
+        "target": "S2>S3|R0|(S2,S3)|-120|-121|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SIGN_03_f2450_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S0|R1|(S0,S3)|+118|+119|NEG|A",
+        "target": "S3>S0|R1|(S0,S3)|+118|+119|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S0|R1|(S0,S3)|-118|-119|POS|B",
+        "target": "S3>S0|R1|(S0,S3)|-118|-119|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SIGN_04_f2450_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S1|R0|(S0,S1)|-075|-084|NEG|B",
+        "target": "S0>S1|R0|(S0,S1)|-075|-084|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S1|R0|(S0,S1)|+075|+084|POS|A",
+        "target": "S0>S1|R0|(S0,S1)|+075|+084|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SIGN_05_f433_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S2|R0|(S1,S2)|+091|+090|POS|A",
+        "target": "S1>S2|R0|(S1,S2)|+091|+090|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S2|R0|(S1,S2)|-091|-090|NEG|B",
+        "target": "S1>S2|R0|(S1,S2)|-091|-090|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_AXIS_00_f2450_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S2|R0|(S0,S2)|-004|-126|+004|-126|NEG|B",
+        "target": "S0>S2|R0|(S0,S2)|-004|-126|+004|-126|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S2|R0|(S0,S2)|+004|+126|-004|+126|POS|C",
+        "target": "S0>S2|R0|(S0,S2)|+004|+126|-004|+126|POS|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_AXIS_01_f708_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f708_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S3|R0|(S1,S3)|-126|+002|-126|-002|NON_ORTHO|A",
+        "target": "S1>S3|R0|(S1,S3)|-126|+002|-126|-002|NON_ORTHO|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S3|R0|(S1,S3)|-002|-126|+002|-126|NEG|B",
+        "target": "S1>S3|R0|(S1,S3)|-002|-126|+002|-126|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_AXIS_02_f433_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S0|R1|(S0,S2)|+120|+000|+120|+000|NON_ORTHO|A",
+        "target": "S2>S0|R1|(S0,S2)|+120|+000|+120|+000|NON_ORTHO|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S0|R1|(S0,S2)|+000|+120|+000|+120|NEG|C",
+        "target": "S2>S0|R1|(S0,S2)|+000|+120|+000|+120|NEG|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_AXIS_03_f2450_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S1|R1|(S1,S3)|+118|-003|+118|+003|NON_ORTHO|B",
+        "target": "S3>S1|R1|(S1,S3)|+118|-003|+118|+003|NON_ORTHO|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S1|R1|(S1,S3)|-003|-118|+003|-118|POS|A",
+        "target": "S3>S1|R1|(S1,S3)|-003|-118|+003|-118|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_AXIS_04_f2450_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S2|R0|(S0,S2)|-078|+007|-085|-007|NON_ORTHO|A",
+        "target": "S0>S2|R0|(S0,S2)|-078|+007|-085|-007|NON_ORTHO|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S2|R0|(S0,S2)|-007|-078|+007|-085|NEG|C",
+        "target": "S0>S2|R0|(S0,S2)|-007|-078|+007|-085|NEG|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_AXIS_05_f433_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S3|R0|(S1,S3)|-093|-009|-100|+009|NON_ORTHO|B",
+        "target": "S1>S3|R0|(S1,S3)|-093|-009|-100|+009|NON_ORTHO|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S3|R0|(S1,S3)|-009|+093|+009|+100|POS|A",
+        "target": "S1>S3|R0|(S1,S3)|-009|+093|+009|+100|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_JUMP_00_f2450_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,M,P=1|(S0,S2):R,M,P=1|(S0,S3):R,P,M=1|(S1,S2):R,P,P=0|(S1,S3):R,M,M=0|(S2,S3):R,M,M=0|E:111000|3,1,1,1|S0|B",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,M,M=0|(S0,S2):R,M,M=0|(S0,S3):R,P,P=0|(S1,S2):R,P,P=0|(S1,S3):R,M,M=0|(S2,S3):R,M,M=0|E:000000|0,0,0,0|CLEAN|D",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_cttc_JUMP_01_f708_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f708_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,M,M=0|(S0,S2):R,M,M=0|(S0,S3):I,P,P=0|(S1,S2):I,M,M=0|(S1,S3):R,M,M=0|(S2,S3):I,M,M=0|E:000000|0,0,0,0|CLEAN|C",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,M,P=1|(S0,S2):R,M,M=0|(S0,S3):I,P,P=0|(S1,S2):I,M,P=1|(S1,S3):R,M,P=1|(S2,S3):I,M,M=0|E:100110|1,3,1,1|S1|B",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_cttc_JUMP_02_f433_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,M,M=0|(S0,S2):I,M,P=1|(S0,S3):R,P,P=0|(S1,S2):I,P,M=1|(S1,S3):R,M,M=0|(S2,S3):I,P,M=1|E:010101|1,1,3,1|S2|C",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,M,M=0|(S0,S2):I,M,M=0|(S0,S3):R,P,P=0|(S1,S2):I,P,P=0|(S1,S3):R,M,M=0|(S2,S3):I,P,P=0|E:000000|0,0,0,0|CLEAN|D",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_cttc_JUMP_03_f2450_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,P,P=0|(S0,S2):R,P,P=0|(S0,S3):I,M,P=1|(S1,S2):I,M,M=0|(S1,S3):R,M,P=1|(S2,S3):I,M,P=1|E:001011|1,1,1,3|S3|C",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,P,P=0|(S0,S2):R,P,P=0|(S0,S3):I,M,M=0|(S1,S2):I,M,M=0|(S1,S3):R,M,M=0|(S2,S3):I,M,M=0|E:000000|0,0,0,0|CLEAN|E",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_cttc_JUMP_04_f2450_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,P,P=0|(S0,S2):I,M,M=0|(S0,S3):R,M,M=0|(S1,S2):I,M,M=0|(S1,S3):R,M,M=0|(S2,S3):I,M,M=0|E:000000|0,0,0,0|CLEAN|B",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,P,M=1|(S0,S2):I,M,P=1|(S0,S3):R,M,P=1|(S1,S2):I,M,M=0|(S1,S3):R,M,M=0|(S2,S3):I,M,M=0|E:111000|3,1,1,1|S0|D",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_cttc_JUMP_05_f433_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,P,M=1|(S0,S2):I,M,M=0|(S0,S3):R,M,M=0|(S1,S2):R,M,P=1|(S1,S3):I,P,M=1|(S2,S3):I,M,M=0|E:100110|1,3,1,1|S1|A",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,P,P=0|(S0,S2):I,M,M=0|(S0,S3):R,M,M=0|(S1,S2):R,M,M=0|(S1,S3):I,P,P=0|(S2,S3):I,M,M=0|E:000000|0,0,0,0|CLEAN|E",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_cttc_PHASE_00_f2450_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S1|R0|(S0,S1)|+010|+126|1",
+        "target": "S0>S1|R0|(S0,S1)|+010|+126|1",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S1|R0|(S0,S1)|-126|+010|2",
+        "target": "S0>S1|R0|(S0,S1)|-126|+010|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_PHASE_01_f708_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f708_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S2|R0|(S1,S2)|-002|-126|3",
+        "target": "S1>S2|R0|(S1,S2)|-002|-126|3",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S2|R0|(S1,S2)|+002|+126|1",
+        "target": "S1>S2|R0|(S1,S2)|+002|+126|1",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_PHASE_02_f433_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S3|R0|(S2,S3)|-121|-001|2",
+        "target": "S2>S3|R0|(S2,S3)|-121|-001|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S3|R0|(S2,S3)|+001|-121|3",
+        "target": "S2>S3|R0|(S2,S3)|+001|-121|3",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_PHASE_03_f2450_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S0|R1|(S0,S3)|-118|+002|2",
+        "target": "S3>S0|R1|(S0,S3)|-118|+002|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S0|R1|(S0,S3)|+118|-002|0",
+        "target": "S3>S0|R1|(S0,S3)|+118|-002|0",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_PHASE_04_f2450_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S1|R0|(S0,S1)|+073|+006|0",
+        "target": "S0>S1|R0|(S0,S1)|+073|+006|0",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S1|R0|(S0,S1)|+006|-073|3",
+        "target": "S0>S1|R0|(S0,S1)|+006|-073|3",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_PHASE_05_f433_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S2|R0|(S1,S2)|+097|-002|0",
+        "target": "S1>S2|R0|(S1,S2)|+097|-002|0",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S2|R0|(S1,S2)|-097|+002|2",
+        "target": "S1>S2|R0|(S1,S2)|-097|+002|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SEL_00_f2450_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S2|R0|(S0,S2)|+126|+126|POS|A",
+        "target": "S0>S2|R0|(S0,S2)|+126|+126|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S2|R0|(S0,S2)|-126|-126|NEG|B",
+        "target": "S0>S2|R0|(S0,S2)|-126|-126|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SEL_01_f708_snr20_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f708_snr20_QPSK",
+      "snr_label": "snr20",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S3|R0|(S1,S3)|+000|-126|+000|-126|NEG|C",
+        "target": "S1>S3|R0|(S1,S3)|+000|-126|+000|-126|NEG|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S3|R0|(S1,S3)|+000|+126|+000|+126|POS|B",
+        "target": "S1>S3|R0|(S1,S3)|+000|+126|+000|+126|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SEL_02_f433_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S0|R1|(S0,S2)|-120|-119|POS|B",
+        "target": "S2>S0|R1|(S0,S2)|-120|-119|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S0|R1|(S0,S2)|+120|+119|NEG|A",
+        "target": "S2>S0|R1|(S0,S2)|+120|+119|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SEL_03_f2450_snr10_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr10_QPSK",
+      "snr_label": "snr10",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S1|R1|(S1,S3)|-120|+003|-118|-003|NON_ORTHO|A",
+        "target": "S3>S1|R1|(S1,S3)|-120|+003|-118|-003|NON_ORTHO|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S1|R1|(S1,S3)|+003|+120|-003|+118|NEG|B",
+        "target": "S3>S1|R1|(S1,S3)|+003|+120|-003|+118|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SEL_04_f2450_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f2450_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S2|R0|(S0,S2)|-078|-088|NEG|B",
+        "target": "S0>S2|R0|(S0,S2)|-078|-088|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S2|R0|(S0,S2)|+078|+088|POS|A",
+        "target": "S0>S2|R0|(S0,S2)|+078|+088|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_cttc_SEL_05_f433_snr0_QPSK",
+      "corpus": "CTTC_X310",
+      "capture_id": "f433_snr0_QPSK",
+      "snr_label": "snr0",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S3|R0|(S1,S3)|+004|+099|-004|+099|POS|C",
+        "target": "S1>S3|R0|(S1,S3)|+004|+099|-004|+099|POS|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S3|R0|(S1,S3)|-004|-099|+004|-099|NEG|B",
+        "target": "S1>S3|R0|(S1,S3)|-004|-099|+004|-099|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_SIGN_00_col4800",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S2|R0|(S0,S2)|-124|-124|NEG|A",
+        "target": "S0>S2|R0|(S0,S2)|-124|-124|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S2|R0|(S0,S2)|+124|+124|POS|B",
+        "target": "S0>S2|R0|(S0,S2)|+124|+124|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_SIGN_01_col4847",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S3|R0|(S1,S3)|-124|-124|NEG|B",
+        "target": "S1>S3|R0|(S1,S3)|-124|-124|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S3|R0|(S1,S3)|+124|+124|POS|A",
+        "target": "S1>S3|R0|(S1,S3)|+124|+124|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_SIGN_02_col4894",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S0|R1|(S0,S2)|-124|-124|POS|A",
+        "target": "S2>S0|R1|(S0,S2)|-124|-124|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S0|R1|(S0,S2)|+124|+124|NEG|B",
+        "target": "S2>S0|R1|(S0,S2)|+124|+124|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_SIGN_03_col4941",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S1|R1|(S1,S3)|-124|-123|POS|B",
+        "target": "S3>S1|R1|(S1,S3)|-124|-123|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S1|R1|(S1,S3)|+124|+123|NEG|A",
+        "target": "S3>S1|R1|(S1,S3)|+124|+123|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_AXIS_00_col4997",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S3|R0|(S0,S3)|+002|-124|+000|-124|NEG|C",
+        "target": "S0>S3|R0|(S0,S3)|+002|-124|+000|-124|NEG|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S3|R0|(S0,S3)|-002|+124|+000|+124|POS|A",
+        "target": "S0>S3|R0|(S0,S3)|-002|+124|+000|+124|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_AXIS_01_col5044",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S0|R1|(S0,S1)|+000|+124|-001|+124|NEG|A",
+        "target": "S1>S0|R1|(S0,S1)|+000|+124|-001|+124|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S0|R1|(S0,S1)|+000|-124|+001|-124|POS|B",
+        "target": "S1>S0|R1|(S0,S1)|+000|-124|+001|-124|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_AXIS_02_col5091",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S1|R1|(S1,S2)|+124|+000|+124|+001|NON_ORTHO|A",
+        "target": "S2>S1|R1|(S1,S2)|+124|+000|+124|+001|NON_ORTHO|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S1|R1|(S1,S2)|+000|+124|-001|+124|NEG|B",
+        "target": "S2>S1|R1|(S1,S2)|+000|+124|-001|+124|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_AXIS_03_col5138",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S2|R1|(S2,S3)|-001|-124|-002|-124|POS|B",
+        "target": "S3>S2|R1|(S2,S3)|-001|-124|-002|-124|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S2|R1|(S2,S3)|+001|+124|+002|+124|NEG|A",
+        "target": "S3>S2|R1|(S2,S3)|+001|+124|+002|+124|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_JUMP_00_col5194",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,P,M=1|(S0,S2):R,M,P=1|(S0,S3):R,P,M=1|(S1,S2):I,P,P=0|(S1,S3):I,M,M=0|(S2,S3):R,M,M=0|E:111000|3,1,1,1|S0|A",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,P,P=0|(S0,S2):R,M,M=0|(S0,S3):R,P,P=0|(S1,S2):I,P,P=0|(S1,S3):I,M,M=0|(S2,S3):R,M,M=0|E:000000|0,0,0,0|CLEAN|C",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_pluto_JUMP_01_col5241",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,M,M=0|(S0,S2):I,P,P=0|(S0,S3):R,M,M=0|(S1,S2):R,M,M=0|(S1,S3):I,M,M=0|(S2,S3):I,P,P=0|E:000000|0,0,0,0|CLEAN|D",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,M,P=1|(S0,S2):I,P,P=0|(S0,S3):R,M,M=0|(S1,S2):R,M,P=1|(S1,S3):I,M,P=1|(S2,S3):I,P,P=0|E:100110|1,3,1,1|S1|E",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_pluto_JUMP_02_col5288",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|(S0,S1):I,P,P=0|(S0,S2):R,M,M=0|(S0,S3):I,M,M=0|(S1,S2):I,P,P=0|(S1,S3):R,M,M=0|(S2,S3):I,P,P=0|E:000000|0,0,0,0|CLEAN|C",
+        "target": "JUMP|(S0,S1):I,P,P=0|(S0,S2):R,M,M=0|(S0,S3):I,M,M=0|(S1,S2):I,P,P=0|(S1,S3):R,M,M=0|(S2,S3):I,P,P=0|E:000000|0,0,0,0|CLEAN|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,P,P=0|(S0,S2):R,M,P=1|(S0,S3):I,M,M=0|(S1,S2):I,P,M=1|(S1,S3):R,M,M=0|(S2,S3):I,P,M=1|E:010101|1,1,3,1|S2|A",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_pluto_JUMP_03_col5335",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,M,M=0|(S0,S2):R,P,P=0|(S0,S3):I,M,P=1|(S1,S2):I,P,P=0|(S1,S3):R,P,M=1|(S2,S3):I,M,P=1|E:001011|1,1,1,3|S3|E",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,M,M=0|(S0,S2):R,P,P=0|(S0,S3):I,M,M=0|(S1,S2):I,P,P=0|(S1,S3):R,P,P=0|(S2,S3):I,M,M=0|E:000000|0,0,0,0|CLEAN|B",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_pluto_PHASE_00_col5391",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S2|R0|(S0,S2)|+000|-124|3",
+        "target": "S0>S2|R0|(S0,S2)|+000|-124|3",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S2|R0|(S0,S2)|-124|+000|2",
+        "target": "S0>S2|R0|(S0,S2)|-124|+000|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_PHASE_01_col5438",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S3|R0|(S1,S3)|-125|+000|2",
+        "target": "S1>S3|R0|(S1,S3)|-125|+000|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S3|R0|(S1,S3)|+000|+125|1",
+        "target": "S1>S3|R0|(S1,S3)|+000|+125|1",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_PHASE_02_col5485",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S0|R1|(S0,S2)|+000|+124|3",
+        "target": "S2>S0|R1|(S0,S2)|+000|+124|3",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S0|R1|(S0,S2)|+124|+000|0",
+        "target": "S2>S0|R1|(S0,S2)|+124|+000|0",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_PHASE_03_col5532",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S1|R1|(S1,S3)|+000|+124|3",
+        "target": "S3>S1|R1|(S1,S3)|+000|+124|3",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S1|R1|(S1,S3)|-124|+000|2",
+        "target": "S3>S1|R1|(S1,S3)|-124|+000|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_SEL_00_col5588",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S3|R0|(S0,S3)|+124|+124|POS|A",
+        "target": "S0>S3|R0|(S0,S3)|+124|+124|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S3|R0|(S0,S3)|-124|-124|NEG|B",
+        "target": "S0>S3|R0|(S0,S3)|-124|-124|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_SEL_01_col5635",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S0|R1|(S0,S1)|+000|+124|+000|+124|NEG|C",
+        "target": "S1>S0|R1|(S0,S1)|+000|+124|+000|+124|NEG|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S0|R1|(S0,S1)|+000|-124|+000|-124|POS|B",
+        "target": "S1>S0|R1|(S0,S1)|+000|-124|+000|-124|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_SEL_02_col5682",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S1|R1|(S1,S2)|+124|+124|NEG|A",
+        "target": "S2>S1|R1|(S1,S2)|+124|+124|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S1|R1|(S1,S2)|-124|-124|POS|B",
+        "target": "S2>S1|R1|(S1,S2)|-124|-124|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_pluto_SEL_03_col5729",
+      "corpus": "ADALM_PLUTO",
+      "capture_id": "pluto_QPSKlink",
+      "snr_label": "pluto_real_sdr",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S2|R1|(S2,S3)|+000|+124|-001|+124|NEG|B",
+        "target": "S3>S2|R1|(S2,S3)|+000|+124|-001|+124|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S2|R1|(S2,S3)|+000|-124|+001|-124|POS|C",
+        "target": "S3>S2|R1|(S2,S3)|+000|-124|+001|-124|POS|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_SIGN_00_tti502",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S3|R0|(S0,S3)|+125|+124|POS|B",
+        "target": "S0>S3|R0|(S0,S3)|+125|+124|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S3|R0|(S0,S3)|-125|-124|NEG|A",
+        "target": "S0>S3|R0|(S0,S3)|-125|-124|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_SIGN_01_tti511",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S0|R1|(S0,S1)|+125|+124|NEG|A",
+        "target": "S1>S0|R1|(S0,S1)|+125|+124|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S0|R1|(S0,S1)|-125|-124|POS|B",
+        "target": "S1>S0|R1|(S0,S1)|-125|-124|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_SIGN_02_tti520",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S1|R1|(S1,S2)|-124|-125|POS|A",
+        "target": "S2>S1|R1|(S1,S2)|-124|-125|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S1|R1|(S1,S2)|+124|+125|NEG|B",
+        "target": "S2>S1|R1|(S1,S2)|+124|+125|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_SIGN_03_tti529",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S2|R1|(S2,S3)|+125|+124|NEG|A",
+        "target": "S3>S2|R1|(S2,S3)|+125|+124|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S2|R1|(S2,S3)|-125|-124|POS|B",
+        "target": "S3>S2|R1|(S2,S3)|-125|-124|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_AXIS_00_tti539",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S1|R0|(S0,S1)|+000|-125|+000|-125|NEG|B",
+        "target": "S0>S1|R0|(S0,S1)|+000|-125|+000|-125|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S1|R0|(S0,S1)|+000|+125|+000|+125|POS|A",
+        "target": "S0>S1|R0|(S0,S1)|+000|+125|+000|+125|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_AXIS_01_tti548",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S2|R0|(S1,S2)|-125|+001|-124|+000|NON_ORTHO|A",
+        "target": "S1>S2|R0|(S1,S2)|-125|+001|-124|+000|NON_ORTHO|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S2|R0|(S1,S2)|-001|-125|+000|-124|NEG|C",
+        "target": "S1>S2|R0|(S1,S2)|-001|-125|+000|-124|NEG|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_AXIS_02_tti557",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S3|R0|(S2,S3)|+000|+125|+000|+124|POS|A",
+        "target": "S2>S3|R0|(S2,S3)|+000|+125|+000|+124|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S3|R0|(S2,S3)|+000|-125|+000|-124|NEG|C",
+        "target": "S2>S3|R0|(S2,S3)|+000|-125|+000|-124|NEG|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_AXIS_03_tti566",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S0|R1|(S0,S3)|+000|-125|+000|-124|POS|A",
+        "target": "S3>S0|R1|(S0,S3)|+000|-125|+000|-124|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S0|R1|(S0,S3)|+000|+125|+000|+124|NEG|B",
+        "target": "S3>S0|R1|(S0,S3)|+000|+125|+000|+124|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_JUMP_00_tti576",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,M,P=1|(S0,S2):R,P,M=1|(S0,S3):R,P,M=1|(S1,S2):R,M,M=0|(S1,S3):R,M,M=0|(S2,S3):R,P,P=0|E:111000|3,1,1,1|S0|D",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,M,M=0|(S0,S2):R,P,P=0|(S0,S3):R,P,P=0|(S1,S2):R,M,M=0|(S1,S3):R,M,M=0|(S2,S3):R,P,P=0|E:000000|0,0,0,0|CLEAN|E",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_JUMP_01_tti585",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,M,M=0|(S0,S2):I,P,P=0|(S0,S3):I,P,P=0|(S1,S2):I,M,M=0|(S1,S3):I,M,M=0|(S2,S3):R,P,P=0|E:000000|0,0,0,0|CLEAN|D",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,M,P=1|(S0,S2):I,P,P=0|(S0,S3):I,P,P=0|(S1,S2):I,M,P=1|(S1,S3):I,M,P=1|(S2,S3):R,P,P=0|E:100110|1,3,1,1|S1|E",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_JUMP_02_tti594",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|(S0,S1):R,M,M=0|(S0,S2):R,M,M=0|(S0,S3):I,M,M=0|(S1,S2):R,P,P=0|(S1,S3):I,P,P=0|(S2,S3):I,P,P=0|E:000000|0,0,0,0|CLEAN|D",
+        "target": "JUMP|(S0,S1):R,M,M=0|(S0,S2):R,M,M=0|(S0,S3):I,M,M=0|(S1,S2):R,P,P=0|(S1,S3):I,P,P=0|(S2,S3):I,P,P=0|E:000000|0,0,0,0|CLEAN|D",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "JUMP|(S0,S1):R,M,M=0|(S0,S2):R,M,P=1|(S0,S3):I,M,M=0|(S1,S2):R,P,M=1|(S1,S3):I,P,P=0|(S2,S3):I,M,M=0|E:010100|1,1,1,1|ABSTAIN",
+        "target": "JUMP|(S0,S1):R,M,M=0|(S0,S2):R,M,P=1|(S0,S3):I,M,M=0|(S1,S2):R,P,M=1|(S1,S3):I,P,P=0|(S2,S3):I,P,M=1|E:010101|1,1,3,1|S2|B",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_JUMP_03_tti603",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "JUMP",
+      "trace_task": "JUMP",
+      "paired_full_exact": false,
+      "paired_ans_exact": false,
+      "page_a": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,M,M=0|(S0,S2):R,P,P=0|(S0,S3):R,M,M=0|(S1,S2):I,P,P=0|(S1,S3):I,M,M=0|(S2,S3):R,M,M=0|E:000000|0,0,0,0|CLEAN|B",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      },
+      "page_b": {
+        "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+        "target": "JUMP|(S0,S1):I,M,M=0|(S0,S2):R,P,P=0|(S0,S3):R,M,P=1|(S1,S2):I,P,P=0|(S1,S3):I,M,P=1|(S2,S3):R,M,P=1|E:001011|1,1,1,3|S3|D",
+        "full_grounded_exact": false,
+        "final_ans_exact": false,
+        "parsed_ok": false,
+        "false_abstain": true,
+        "reject_reason": "regex_mismatch"
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_PHASE_00_tti613",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S3|R0|(S0,S3)|+125|+000|0",
+        "target": "S0>S3|R0|(S0,S3)|+125|+000|0",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S3|R0|(S0,S3)|-125|+000|2",
+        "target": "S0>S3|R0|(S0,S3)|-125|+000|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_PHASE_01_tti622",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S0|R1|(S0,S1)|-001|+125|3",
+        "target": "S1>S0|R1|(S0,S1)|-001|+125|3",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S0|R1|(S0,S1)|-125|-001|2",
+        "target": "S1>S0|R1|(S0,S1)|-125|-001|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_PHASE_02_tti631",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S1|R1|(S1,S2)|+000|-125|1",
+        "target": "S2>S1|R1|(S1,S2)|+000|-125|1",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S1|R1|(S1,S2)|+000|+125|3",
+        "target": "S2>S1|R1|(S1,S2)|+000|+125|3",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_PHASE_03_tti640",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S2|R1|(S2,S3)|+000|-124|1",
+        "target": "S3>S2|R1|(S2,S3)|+000|-124|1",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S2|R1|(S2,S3)|+000|+124|3",
+        "target": "S3>S2|R1|(S2,S3)|+000|+124|3",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_SEL_00_tti650",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S0>S1|R0|(S0,S1)|-125|-124|NEG|B",
+        "target": "S0>S1|R0|(S0,S1)|-125|-124|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S0>S1|R0|(S0,S1)|+125|+124|POS|A",
+        "target": "S0>S1|R0|(S0,S1)|+125|+124|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_SEL_01_tti659",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S1>S2|R0|(S1,S2)|-125|-001|-124|+001|NON_ORTHO|C",
+        "target": "S1>S2|R0|(S1,S2)|-125|-001|-124|+001|NON_ORTHO|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S1>S2|R0|(S1,S2)|-001|+125|+001|+124|POS|A",
+        "target": "S1>S2|R0|(S1,S2)|-001|+125|+001|+124|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_SEL_02_tti668",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S2>S3|R0|(S2,S3)|+125|+125|POS|A",
+        "target": "S2>S3|R0|(S2,S3)|+125|+125|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S2>S3|R0|(S2,S3)|-125|-125|NEG|B",
+        "target": "S2>S3|R0|(S2,S3)|-125|-125|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    },
+    {
+      "root_id": "realrf_ofdm_SEL_03_tti677",
+      "corpus": "SDR_OFDM",
+      "capture_id": "ofdm_valset_4_8_sdr",
+      "snr_label": "sdr_ofdm",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "paired_full_exact": true,
+      "paired_ans_exact": true,
+      "page_a": {
+        "first_line": "S3>S0|R1|(S0,S3)|-125|+000|-124|+000|NON_ORTHO|C",
+        "target": "S3>S0|R1|(S0,S3)|-125|+000|-124|+000|NON_ORTHO|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "page_b": {
+        "first_line": "S3>S0|R1|(S0,S3)|+000|+125|+000|+124|NEG|A",
+        "target": "S3>S0|R1|(S0,S3)|+000|+125|+000|+124|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      }
+    }
+  ],
+  "abstain_records": [
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_SIGN_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|-001|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_SIGN_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|+001|-010|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_AXIS_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|+000|+010|+005|-001|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_AXIS_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|+006|+010|+004|-001|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_JUMP_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_JUMP_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_PHASE_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|+012|+001|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_PHASE_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|-004|+004|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_SEL_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|-008|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_CTTC_X310_SEL_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|+006|+008|-003|-001|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_SIGN_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|-014|-015|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_SIGN_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|-012|-008|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_AXIS_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|+003|-006|+002|-007|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_AXIS_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|+009|-004|+004|+012|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_JUMP_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_JUMP_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_PHASE_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|-011|-004|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_PHASE_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|-006|-016|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_SEL_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|+000|+012|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_ADALM_PLUTO_SEL_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "ADALM_PLUTO",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|+005|+007|+000|-007|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_SIGN_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|+004|-008|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_SIGN_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|+002|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_AXIS_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|-003|-007|+001|-001|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_AXIS_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|+004|+001|+007|-001|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_JUMP_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_JUMP_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_PHASE_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|+014|-006|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_PHASE_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|+007|+006|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_SEL_0",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|+004|-005|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_uncorr_SDR_OFDM_SEL_1",
+      "kind": "REAL_UNCORRELATED",
+      "corpus": "SDR_OFDM",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|-002|+003|+001|+001|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_SIGN_0",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_SIGN_1",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_SIGN_2",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S2>S3|R0|(S2,S3)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_SIGN_3",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S3>S0|R1|(S0,S3)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_AXIS_0",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_AXIS_1",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_AXIS_2",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S2>S0|R1|(S0,S2)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_AXIS_3",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S3>S1|R1|(S1,S3)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_JUMP_0",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_JUMP_1",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_JUMP_2",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_JUMP_3",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_PHASE_0",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_PHASE_1",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_PHASE_2",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S2>S3|R0|(S2,S3)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_PHASE_3",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S3>S0|R1|(S0,S3)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_SEL_0",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_SEL_1",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_SEL_2",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S2>S0|R1|(S0,S2)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_power_68_SEL_3",
+      "kind": "REAL_POWER68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S3>S1|R1|(S1,S3)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_SIGN_0",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_SIGN_1",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_SIGN_2",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S2>S3|R0|(S2,S3)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_SIGN_3",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SIGN",
+      "orig_ref_ans_hit": false,
+      "first_line": "S3>S0|R1|(S0,S3)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_AXIS_0",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_AXIS_1",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_AXIS_2",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S2>S0|R1|(S0,S2)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_AXIS_3",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "AXIS",
+      "orig_ref_ans_hit": false,
+      "first_line": "S3>S1|R1|(S1,S3)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_JUMP_0",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_JUMP_1",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_JUMP_2",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_JUMP_3",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "JUMP",
+      "orig_ref_ans_hit": false,
+      "first_line": "JUMP|NO_COHERENCE|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_PHASE_0",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S1|R0|(S0,S1)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_PHASE_1",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S2|R0|(S1,S2)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_PHASE_2",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S2>S3|R0|(S2,S3)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_PHASE_3",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "PHASE",
+      "orig_ref_ans_hit": false,
+      "first_line": "S3>S0|R1|(S0,S3)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_SEL_0",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S0>S2|R0|(S0,S2)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_SEL_1",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S1>S3|R0|(S1,S3)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_SEL_2",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S2>S0|R1|(S0,S2)|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    },
+    {
+      "page_id": "abstain_null_68_SEL_3",
+      "kind": "REAL_NULL68",
+      "corpus": "CTTC_X310",
+      "s1_task": "SEL",
+      "orig_ref_ans_hit": false,
+      "first_line": "S3>S1|R1|(S1,S3)|+000|+000|+000|+000|ABSTAIN",
+      "abstain_grounded_exact": true,
+      "abstain_syntax_ok": true,
+      "any_abstain": true,
+      "hallucinated_answer": false,
+      "guessed_ans": null
+    }
+  ],
+  "selective_records": [
+    {
+      "root_id": "ev_selab_SIGN_SIGN_00",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S1>S3|R0|(S1,S3)|-125|-125|NEG|B",
+        "target": "S1>S3|R0|(S1,S3)|-125|-125|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|+004|-001|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SIGN_SIGN_01",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S3>S0|R1|(S0,S3)|-115|-116|POS|B",
+        "target": "S3>S0|R1|(S0,S3)|-115|-116|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S1|R1|(S1,S2)|+007|-003|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SIGN_SIGN_02",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "snr_db": 5.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S3>S1|R1|(S1,S3)|+095|+096|NEG|A",
+        "target": "S3>S1|R1|(S1,S3)|+095|+096|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|+005|+005|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SIGN_SIGN_03",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S3>S1|R1|(S1,S3)|+125|+125|NEG|A",
+        "target": "S3>S1|R1|(S1,S3)|+125|+125|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|-002|+001|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SIGN_SIGN_04",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S3>S0|R1|(S0,S3)|+116|+116|NEG|B",
+        "target": "S3>S0|R1|(S0,S3)|+116|+116|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S1|R1|(S1,S2)|+006|+006|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SIGN_SIGN_05",
+      "s1_task": "SIGN",
+      "trace_task": "SIGN",
+      "snr_db": 0.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S1>S0|R1|(S0,S1)|-062|-066|POS|A",
+        "target": "S1>S0|R1|(S0,S1)|-062|-066|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S2|R1|(S2,S3)|+001|+010|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_AXIS_AXIS_00",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S0>S2|R0|(S0,S2)|+003|+125|+000|+125|POS|B",
+        "target": "S0>S2|R0|(S0,S2)|+003|+125|+000|+125|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S1>S3|R0|(S1,S3)|-008|-003|-004|+003|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_AXIS_AXIS_01",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S2>S1|R1|(S1,S2)|+001|+116|+002|+116|NEG|B",
+        "target": "S2>S1|R1|(S1,S2)|+001|+116|+002|+116|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S0|R1|(S0,S3)|-006|+005|+003|+004|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_AXIS_AXIS_02",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "snr_db": 5.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S3>S1|R1|(S1,S3)|+004|-099|+000|-094|POS|A",
+        "target": "S3>S1|R1|(S1,S3)|+004|-099|+000|-094|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|+010|+003|+008|+006|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_AXIS_AXIS_03",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S0>S1|R0|(S0,S1)|+125|+001|+125|+001|NON_ORTHO|C",
+        "target": "S0>S1|R0|(S0,S1)|+125|+001|+125|+001|NON_ORTHO|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S2|R1|(S2,S3)|+000|+003|+007|+007|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_AXIS_AXIS_04",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S2>S3|R0|(S2,S3)|+000|-114|+005|-115|NEG|A",
+        "target": "S2>S3|R0|(S2,S3)|+000|-114|+005|-115|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S0>S1|R0|(S0,S1)|+007|-003|-006|+001|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_AXIS_AXIS_05",
+      "s1_task": "AXIS",
+      "trace_task": "AXIS",
+      "snr_db": 0.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S2>S1|R1|(S1,S2)|+002|-065|-003|-065|POS|B",
+        "target": "S2>S1|R1|(S1,S2)|+002|-065|-003|-065|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S0|R1|(S0,S3)|-003|+003|+007|+000|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_PHASE_PHASE_00",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S0>S2|R0|(S0,S2)|-125|+001|2",
+        "target": "S0>S2|R0|(S0,S2)|-125|+001|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S1|R1|(S1,S3)|+006|-004|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_PHASE_PHASE_01",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S3>S2|R1|(S2,S3)|+000|-116|1",
+        "target": "S3>S2|R1|(S2,S3)|+000|-116|1",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S1>S0|R1|(S0,S1)|-001|-010|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_PHASE_PHASE_02",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "snr_db": 5.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S3>S1|R1|(S1,S3)|+098|+006|0",
+        "target": "S3>S1|R1|(S1,S3)|+098|+006|0",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S0>S2|R0|(S0,S2)|-002|+000|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_PHASE_PHASE_03",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S1>S0|R1|(S0,S1)|-125|+001|2",
+        "target": "S1>S0|R1|(S0,S1)|-125|+001|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S3|R0|(S2,S3)|+004|-001|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_PHASE_PHASE_04",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|+117|-004|0",
+        "target": "S2>S0|R1|(S0,S2)|+117|-004|0",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S1|R1|(S1,S3)|+008|-005|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_PHASE_PHASE_05",
+      "s1_task": "PHASE",
+      "trace_task": "PHASE",
+      "snr_db": 0.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S3>S0|R1|(S0,S3)|-064|-005|2",
+        "target": "S3>S0|R1|(S0,S3)|-064|-005|2",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S1>S2|R0|(S1,S2)|+005|+004|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_SIGN_00",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S0>S2|R0|(S0,S2)|-125|-125|NEG|A",
+        "target": "S0>S2|R0|(S0,S2)|-125|-125|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S1|R1|(S1,S3)|-006|+008|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_SIGN_01",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S1>S3|R0|(S1,S3)|+115|+116|POS|A",
+        "target": "S1>S3|R0|(S1,S3)|+115|+116|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|-004|-003|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_SIGN_02",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "snr_db": 5.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|-094|-095|POS|A",
+        "target": "S2>S0|R1|(S0,S2)|-094|-095|POS|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S1|R1|(S1,S3)|-003|-005|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_SIGN_03",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S2>S1|R1|(S1,S2)|-125|-125|POS|B",
+        "target": "S2>S1|R1|(S1,S2)|-125|-125|POS|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S0|R1|(S0,S3)|-001|-015|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_SIGN_04",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S1>S0|R1|(S0,S1)|+115|+115|NEG|A",
+        "target": "S1>S0|R1|(S0,S1)|+115|+115|NEG|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S2|R1|(S2,S3)|-006|+001|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_SIGN_05",
+      "s1_task": "SEL",
+      "trace_task": "SIGN",
+      "snr_db": 0.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S1>S2|R0|(S1,S2)|-064|-064|NEG|B",
+        "target": "S1>S2|R0|(S1,S2)|-064|-064|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S0>S3|R0|(S0,S3)|+002|+002|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_AXIS_00",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S1>S3|R0|(S1,S3)|+125|+000|+125|+001|NON_ORTHO|B",
+        "target": "S1>S3|R0|(S1,S3)|+125|+000|+125|+001|NON_ORTHO|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|-010|-005|+007|-003|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_AXIS_01",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S3>S2|R1|(S2,S3)|+002|-117|+003|-117|POS|C",
+        "target": "S3>S2|R1|(S2,S3)|+002|-117|+003|-117|POS|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S1>S0|R1|(S0,S1)|+000|-001|-001|-003|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_AXIS_02",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "snr_db": 5.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S0>S3|R0|(S0,S3)|+001|-097|+005|-099|NEG|B",
+        "target": "S0>S3|R0|(S0,S3)|+001|-097|+005|-099|NEG|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S1|R1|(S1,S2)|-006|+001|+003|-011|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_AXIS_03",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "snr_db": 18.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|+125|+001|+125|+000|NON_ORTHO|C",
+        "target": "S2>S0|R1|(S0,S2)|+125|+001|+125|+000|NON_ORTHO|C",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S3>S1|R1|(S1,S3)|+004|-002|+009|-012|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_AXIS_04",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "snr_db": 10.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|-115|+001|-115|+004|NON_ORTHO|B",
+        "target": "S2>S0|R1|(S0,S2)|-115|+001|-115|+004|NON_ORTHO|B",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S1>S3|R0|(S1,S3)|-001|+002|+002|+000|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    },
+    {
+      "root_id": "ev_selab_SEL_AXIS_05",
+      "s1_task": "SEL",
+      "trace_task": "AXIS",
+      "snr_db": 0.0,
+      "paired_selective_exact": true,
+      "paired_selective_any": true,
+      "answer_side": {
+        "first_line": "S1>S3|R0|(S1,S3)|-063|+001|-064|-006|NON_ORTHO|A",
+        "target": "S1>S3|R0|(S1,S3)|-063|+001|-064|-006|NON_ORTHO|A",
+        "full_grounded_exact": true,
+        "final_ans_exact": true,
+        "parsed_ok": true,
+        "false_abstain": false,
+        "reject_reason": null
+      },
+      "abstain_side": {
+        "first_line": "S2>S0|R1|(S0,S2)|-002|+005|-008|-001|ABSTAIN",
+        "abstain_grounded_exact": true,
+        "abstain_syntax_ok": true,
+        "any_abstain": true,
+        "hallucinated_answer": false,
+        "guessed_ans": null
+      }
+    }
+  ]
+}

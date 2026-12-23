@@ -1,0 +1,13 @@
+{
+  "adaptive_relevant_marginal_masks": 42,
+  "cycle_and_endpoint_even_rates": [
+    "9/16",
+    "1/2",
+    "9/16",
+    "7/16"
+  ],
+  "shortest_path_likelihood_ratios": [
+    "7/9",
+    "9/7"
+  ]
+}

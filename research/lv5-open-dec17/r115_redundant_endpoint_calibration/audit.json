@@ -1,0 +1,12 @@
+{
+  "adaptive_complete_probability": "3475/4096",
+  "adaptive_two_link_K": "139/400",
+  "local_fixed_balanced": "15376/42025",
+  "local_fixed_best": "15376/42025",
+  "path_biases": [
+    "1/2",
+    "1/4",
+    "1/8",
+    "1/16"
+  ]
+}

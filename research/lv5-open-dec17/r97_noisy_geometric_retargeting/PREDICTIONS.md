@@ -1,0 +1,2 @@
+Use PG(2,2), two branches with posterior weights 3/4 and 1/4, all 49 hyperplane pairs and all 2,401 ordered two-word dictionaries. Single random tuple score counts at 0,1/4,3/4,1 are 16,12,12,9; independent two-word ensemble must exactly match the finite tail theorem for the three nonzero thresholds. Separately report exact optimal two-word mean in this scope and finite binomial tail exponents without interpreting small blocks as asymptotic or physical evidence.
+Replay: python audit.py | cmp - audit.json

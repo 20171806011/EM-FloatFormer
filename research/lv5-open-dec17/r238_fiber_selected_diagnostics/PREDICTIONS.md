@@ -1,0 +1,1 @@
+Exhaust binary deterministic archives for n=4,k=2,p=1/3. Fixed D gives 1/8, fixed N 5/48, per-message diagnostic also 5/48. Branch restricted to two prescribed erased-bit values has probability 1/4 and loses both entropy bits on conditioning.

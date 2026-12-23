@@ -1,0 +1,49 @@
+{
+  "all_passed": false,
+  "elapsed_s": 113.08,
+  "hf_precheck": {
+    "gate3_byte_equal_post_step": {
+      "byte_equal_ctx_em_off": true,
+      "byte_equal_ctx_none": true,
+      "max_abs_diff_em_off": 0.0,
+      "max_abs_diff_none": 0.0,
+      "n_prompts": 8,
+      "passed": true
+    },
+    "grad_summary": {
+      "complex_proj_grad_max": 0.0005159153370186687,
+      "enc_grad_max": 0.03676503896713257,
+      "env_g_grad_max": 0.0001367224904242903,
+      "omega_grad_max": 0.0004537049389909953
+    },
+    "inject_info": {
+      "added_hermitian_l0_params": 45896,
+      "layer": "model.layers.0",
+      "use_resonant_bank": true
+    },
+    "passed": true
+  },
+  "physics": {
+    "agc_scale_invariance_max_err": 0.026205062866210938,
+    "l0_v2_params_on_4b": 1835556,
+    "passed": false,
+    "step0_zero_train_physics_readout": {
+      "TASK_A_CFO_SIGN": {
+        "n_pages": 20,
+        "step0_zero_train_norot_im_acc": 1.0,
+        "step0_zero_train_resonant_bank_acc": 1.0
+      },
+      "TASK_B_CFO_QUAD": {
+        "n_pages": 20,
+        "step0_zero_train_norot_im_acc": null,
+        "step0_zero_train_resonant_bank_acc": 0.95
+      },
+      "TASK_B_CFO_SIGN": {
+        "n_pages": 20,
+        "step0_zero_train_norot_im_acc": 1.0,
+        "step0_zero_train_resonant_bank_acc": 1.0
+      }
+    },
+    "u1_phase_invariance_max_err": 1.52587890625e-05
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "r5_p25_maj_error": "53/512",
+  "visited_state_progress_checks": 14644,
+  "small_h_steps_exact_fail_binomial_upper": [
+    [
+      1,
+      4,
+      0.0557636118,
+      0.235645473
+    ],
+    [
+      2,
+      8,
+      0.0148539433,
+      0.0933203593
+    ],
+    [
+      3,
+      12,
+      0.0187042381,
+      0.127099145
+    ],
+    [
+      4,
+      16,
+      0.0060701539,
+      0.0587351862
+    ]
+  ],
+  "fresh_h32_attempt_upper": 1280,
+  "fresh_h32_payload_upper": 32,
+  "fresh_h32_explicit_path_metadata_bits": 32,
+  "static_same_attempt_lower": 749,
+  "jammed_arbitrary_attempt_lower": 3745,
+  "jammed_explicit_h32_payload_upper": 131102
+}

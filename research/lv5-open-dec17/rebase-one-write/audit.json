@@ -1,0 +1,34 @@
+{
+  "small_uniform_means_q3_L3_by_r": {
+    "1": "2",
+    "2": "2",
+    "3": "2"
+  },
+  "adversarial_large_fixtures": [
+    {
+      "L": 7,
+      "r": 2,
+      "field": 11,
+      "worst_case_writes": 7,
+      "prior_summary_reads": 11,
+      "mask_checks": 29
+    },
+    {
+      "L": 7,
+      "r": 3,
+      "field": 11,
+      "worst_case_writes": 7,
+      "prior_summary_reads": 15,
+      "mask_checks": 64
+    },
+    {
+      "L": 8,
+      "r": 5,
+      "field": 11,
+      "worst_case_writes": 8,
+      "prior_summary_reads": 25,
+      "mask_checks": 219
+    }
+  ],
+  "exact_recoveries": 825
+}

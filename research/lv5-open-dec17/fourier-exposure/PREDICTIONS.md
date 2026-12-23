@@ -1,0 +1,3 @@
+- For a fixed local delay separation, equal exposure at aperture endpoints saturates the aligned-phase complete Gaussian likelihood-time budget. Translating all bin frequencies changes neither profiled distance nor weighted frequency variance at leading order.
+- With endpoint allocation E chosen to give known-phase signed-mode SNR 1.5, the invariant test approaches Φ(−1.5) as Lδ→0. At a nonzero separation, the phase estimation penalty is nonnegative.
+- A single bin of uncalibrated scalar phase has zero profiled separation at every delay; a single calibrated phase observation is a different experiment and must be charged.

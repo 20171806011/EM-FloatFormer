@@ -1,0 +1,13 @@
+{
+  "two_date_profiles": 350,
+  "literal_early_erasures_recovered": 9228,
+  "literal_late_erasures_recovered": 9228,
+  "max_synthetic_matrix_trials": 2,
+  "known_exclusive_profile_widths": [
+    2,
+    2
+  ],
+  "unknown_profile_width": 4,
+  "mixed_early_window_example_width": 3,
+  "mixed_rows_save_example_width": 4
+}

@@ -1,0 +1,104 @@
+{
+  "cloud_lean_ci": {
+    "commit": "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
+    "jobs_passed": [
+      "Lean 4.36.0 (Stage20_Locked)",
+      "Lean 4.36.0 (Stage21_LV5)"
+    ],
+    "run_id": 50237236911,
+    "status": "FORMAL_OK",
+    "theorems_verified": 12,
+    "workflow": "Stage 20-21 Locked & LV5 Lean 4.36.0 Verification"
+  },
+  "cloud_receipts": {
+    "lean_ci_commit": "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
+    "lean_ci_run_id": 50237236911,
+    "lean_ci_status": "FORMAL_OK",
+    "stage20c_commit": "6c3d28ac",
+    "stage21o_commit": "00ef62a4"
+  },
+  "code_commit": {
+    "baseline_branch": "research/stage10-obs-to-operator-v2",
+    "baseline_head_sha": "65d31e4b7e9071fab8dfb942f483ac53508186f6",
+    "stage20_impl_commit": "PENDING_WAVE2_INTEGRATION_COMMIT"
+  },
+  "container_digest": "PENDING_COLAB_L4_BOOTSTRAP_ENV_MANIFEST",
+  "created_utc": "2026-12-18T06:17:35Z",
+  "domain_prefix": "EMFF_STAGE20_RCG_RND_V1",
+  "independent_custodian": {
+    "custodian_role": "stage20_escrow_custodian_v1",
+    "separation_of_duties": "custodian_vault != trainer_vm != blind_scorer",
+    "vault_storage_policy": "EXTERNAL_LOCAL_ONLY_NEVER_COMMITTED"
+  },
+  "key_commitments": {
+    "bundle_commitment_sha256": "4da306318e8e6501d3a29246608ffdec25c04aea48085e1e4c9e201b316fd821",
+    "key_commitments_file_sha256": "818081b78a84e5e1f99d80cc84ee998af98c7f5c0bc4a4bd3521d535b8526570",
+    "scopes": {
+      "blind": "9566a5d24c2eb7856c2601906ae4579584383e511cee2cd6cce20e5cfc11420a",
+      "dir_64": "e8a394305a400a094f778460153e450a17df1e73bf34a3da706b7fa3ddb89a2e",
+      "eng_8": "cffab513ec8c2766c272a032c1a79f1ddf7e9d6291cd47dc2bba1891b3eb602e"
+    }
+  },
+  "model_tokenizer_digest": {
+    "bpe_audit_receipt_sha256": "3b6256f9d2fdc9fc7f6d92404b0ba8a81099f8e9b7bc0deccdbcb1c14c3b4321",
+    "bpe_audit_status": "PASS",
+    "model_repo": "Qwen/Qwen3.5-4B",
+    "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "tokenizer_bundle_sha256": "3e831ceedcb44781dc01170993aa1a880757dd36a14aedc74dbf97bb1e381c90",
+    "tokenizer_files": {
+      "chat_template.jinja": {
+        "bytes": 7756,
+        "present": true,
+        "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      },
+      "config.json": {
+        "bytes": 3161,
+        "present": true,
+        "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+      },
+      "tokenizer.json": {
+        "bytes": 12807982,
+        "present": true,
+        "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+      },
+      "tokenizer_config.json": {
+        "bytes": 16710,
+        "present": true,
+        "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      }
+    }
+  },
+  "public_fixture_digest": "PENDING_CPU_PREFLIGHT_RECEIPT",
+  "release_scope": {
+    "stage20_ab_host_rcg_rnd": "AUTHORIZED_INDEPENDENT_SUCCESSOR",
+    "stage20_c_cpu_pairformer": "SEPARATE_CPU_PREREVIEW_0_CU",
+    "stage21_f_fresh_ota_8_4_8": "BLOCKED_REQUIRES_SEPARATE_BENCH_SIGNOFF",
+    "stage21_o_offline_archive": "SEPARATE_OFFLINE_REPLAY_ONLY"
+  },
+  "release_status": "PRE_FREEZE_PENDING_RUNTIME_DIGESTS_AND_CI",
+  "review_approval": {
+    "approved": true,
+    "approved_utc": "2026-12-18T06:17:35Z",
+    "contract_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+    "note": "Locked against Astra 6.3 pre-registration contract EMFF-S20-21-A63-v1 (SHA-256 158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06).",
+    "reviewer_role": "preregistration_contract_reviewer_astra63"
+  },
+  "schema": "stage20_lock_manifest_v1",
+  "scorer_digest": "PENDING_SCORER_FREEZE",
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "supersession_of_PREP_G2_G3": {
+    "acknowledged_stage19_g2_failed": true,
+    "independent_successor_authorized": true,
+    "legacy_blind_dir_eng_retired": true,
+    "legacy_stage19_g2_verdict": "FAILED_EARLY_GATE_PRESERVED_VERBATIM",
+    "legacy_stage19_g3_verdict": "NOT_RUN_PRESERVED_VERBATIM",
+    "supersession_policy": "EXPLICIT_INDEPENDENT_SUCCESSOR_NO_HISTORY_REWRITE"
+  },
+  "user_approval": {
+    "approved": true,
+    "approved_utc": "2026-12-18T06:17:35Z",
+    "note": "Operator explicitly authorized independent Stage 20A/B successor experiment under EMFF-S20-21-A63-v1, superseding legacy PREP_INDEX.md G2/G3 without altering Stage 19 early-stop verdict.",
+    "operator_role": "principal_investigator_operator"
+  }
+}

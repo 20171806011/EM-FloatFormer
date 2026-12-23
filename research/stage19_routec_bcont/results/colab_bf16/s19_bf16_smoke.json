@@ -1,0 +1,222 @@
+{
+  "all_smoke_checks_passed": true,
+  "attn_lora_audit": {
+    "arch_variant": "attn",
+    "audit_passed": true,
+    "forbidden_hits": [],
+    "non_lora_trainable": [],
+    "num_wrapped_modules": 32,
+    "q_gate_isolated_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "role_lora_params": {
+      "full_attn": 3145728,
+      "mlp": 0,
+      "other": 0
+    },
+    "role_module_counts": {
+      "full_attn": 32,
+      "mlp": 0,
+      "other": 0
+    },
+    "total_model_params": 4542411264,
+    "total_trainable_params": 3145728
+  },
+  "attn_mlp_lora_audit": {
+    "arch_variant": "attn_mlp",
+    "audit_passed": true,
+    "forbidden_hits": [],
+    "non_lora_trainable": [],
+    "num_wrapped_modules": 56,
+    "q_gate_isolated_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "role_lora_params": {
+      "full_attn": 3145728,
+      "mlp": 4521984,
+      "other": 0
+    },
+    "role_module_counts": {
+      "full_attn": 32,
+      "mlp": 24,
+      "other": 0
+    },
+    "total_model_params": 4546933248,
+    "total_trainable_params": 7667712
+  },
+  "bcont_2step_grad_telemetry": {
+    "step0": {
+      "ce_loss": 0.6325006559491158,
+      "counterfactual_both_correct_rate": 0.0,
+      "counterfactual_flip_count": 0,
+      "counterfactual_flip_rate": 0.0,
+      "margin_loss": 0.24210864678025246,
+      "margin_only_grad_norm": 0.15860319127896436,
+      "n_diff_pairs": 6,
+      "n_pairs": 6,
+      "total_loss": 0.8746093027293682
+    },
+    "step1": {
+      "ce_loss": 0.5851450860500336,
+      "counterfactual_both_correct_rate": 0.0,
+      "counterfactual_flip_count": 0,
+      "counterfactual_flip_rate": 0.0,
+      "margin_loss": 0.23261767998337746,
+      "margin_only_grad_norm": 0.14279600956858485,
+      "n_diff_pairs": 6,
+      "n_pairs": 6,
+      "total_loss": 0.817762766033411
+    }
+  },
+  "bcont_audit_rnd": {
+    "audit": {
+      "analytic_u24_recovery_max_err": 0.0003266334533691406,
+      "dtype": "torch.bfloat16",
+      "embed_c": 0.6592190364684776,
+      "inv_tol": 0.05,
+      "min_counterfactual_max_abs_diff": 0.03350830078125,
+      "null_68_max_abs_diff": 0.0,
+      "padding_cols_24_63_max_abs": 0.0,
+      "passed": true,
+      "power_68_max_abs_diff": 0.0,
+      "proj_variant": "rnd",
+      "zero_vocab_or_op_sidechannels": true
+    },
+    "telemetry": {
+      "algorithm": "build_nested_orthogonal_matrix_qr_positive",
+      "hidden_size": 2560,
+      "orthonormality_err_l2": 3.3314025067853394e-07,
+      "precision": "float32_qr",
+      "proj_dim": 64,
+      "proj_variant": "rnd",
+      "seed": 19201
+    }
+  },
+  "bcont_audit_svd": {
+    "audit": {
+      "analytic_u24_recovery_max_err": 0.0006126761436462402,
+      "dtype": "torch.bfloat16",
+      "embed_c": 0.6592190364684776,
+      "inv_tol": 0.05,
+      "min_counterfactual_max_abs_diff": 0.0408935546875,
+      "null_68_max_abs_diff": 0.0,
+      "padding_cols_24_63_max_abs": 0.0,
+      "passed": true,
+      "power_68_max_abs_diff": 0.0,
+      "proj_variant": "svd",
+      "zero_vocab_or_op_sidechannels": true
+    },
+    "measured_embed_c": 0.6592190364684776,
+    "telemetry": {
+      "algorithm": "cpu_fp64_eigh_centered_gram_top64_canonical_sign",
+      "hidden_size": 2560,
+      "normalized_frob_residual": 0.9522962498401512,
+      "orthonormality_err_l2": 3.667672678459428e-15,
+      "precision": "float64",
+      "proj_dim": 64,
+      "proj_variant": "svd",
+      "seed": null,
+      "sigma_1": 49.84520694933427,
+      "sigma_64": 8.18378750812351,
+      "sigma_65": 8.180791109981326,
+      "vocab_size": 248320
+    }
+  },
+  "cache_telemetry": {
+    "cache_class": "DynamicCache",
+    "cache_seq_length": 388,
+    "cache_sha256": "320f1ffc1d85b679b91930e6832b64ec1864b95e2d6dd13a2d65d73b821939af",
+    "full_attention_layers_count": 8,
+    "gate_latched": false,
+    "gate_mode": "frozen",
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_attention_layers_count": 24,
+    "n_hashed_cache_tensors": 64,
+    "n_layers": 32,
+    "parent_id": "parent_572ec61bbb29",
+    "parent_seq_len": 388
+  },
+  "deceptive_text_native_bypass": {
+    "cache_bytes_identical": true,
+    "logits_bytes_identical": true,
+    "max_abs_diff": 0.0,
+    "n_prompts": 2,
+    "passed": true
+  },
+  "env_telemetry": {
+    "allow_tf32_matmul": false,
+    "device": "cuda",
+    "dtype": "torch.bfloat16",
+    "flash_linear_attention_available": true,
+    "flash_linear_attention_version": "0.6.1",
+    "gpu_name": "NVIDIA L4",
+    "hidden_size": 2560,
+    "is_mock": false,
+    "num_layers": 32,
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "vram_total_gb": 22.034
+  },
+  "parity_bcont_lora": {
+    "argmax_match": true,
+    "max_choice_logit_diff": 0.125,
+    "parent_cache_intact": true,
+    "passed": true
+  },
+  "parity_struct_nothink": {
+    "argmax_match": true,
+    "max_choice_logit_diff": 0.0,
+    "parent_cache_intact": true,
+    "passed": true
+  },
+  "peak_vram_gb": 18.022,
+  "suite": "stage19_bf16_smoke_v1",
+  "wall_seconds": 302.759
+}

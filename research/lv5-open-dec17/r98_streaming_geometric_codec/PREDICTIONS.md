@@ -1,0 +1,2 @@
+Greedy covers all 27 length-three projective-line (PG(1,2)) histories at two matches, testing exact averaging per chosen row; separately compile PG(1,3) two-symbol exact matches. Exhaust all 4^6 source projections (including the zero projection sentinel) and all 6 private hint locations at fixed online raw block buffer three; final readout receives the paid header, encoded blocks, and requested index only. Analytic rate and complexity proofs are distinct from these small arithmetic tests.
+Replay: python audit.py | cmp - audit.json

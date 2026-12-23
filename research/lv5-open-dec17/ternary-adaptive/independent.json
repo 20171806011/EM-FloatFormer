@@ -1,0 +1,11 @@
+{
+  "independent_Hall_witness_sizes": {
+    "1": 96,
+    "2": 96
+  },
+  "ternary_Latin_squares": 12,
+  "orthogonal_ordered_pairs": 72,
+  "endpoint_partitions": 104,
+  "separable_endpoint_partitions": 32,
+  "explicit_upper_full_mask_cases": 891
+}

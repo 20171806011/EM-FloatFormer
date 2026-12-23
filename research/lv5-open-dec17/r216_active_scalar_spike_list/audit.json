@@ -1,0 +1,48 @@
+{
+  "stages": [
+    [
+      256,
+      32,
+      [
+        3,
+        49
+      ]
+    ],
+    [
+      320,
+      16,
+      [
+        3,
+        49
+      ]
+    ],
+    [
+      384,
+      8,
+      [
+        3,
+        49
+      ]
+    ],
+    [
+      448,
+      4,
+      [
+        3,
+        49
+      ]
+    ]
+  ],
+  "adaptive_scalar_calls_and_roots": 36352,
+  "illustrative_fixed_cost": 28672,
+  "final_list": [
+    49,
+    3,
+    35,
+    17
+  ],
+  "scrambled_common_gaussian_mixture_weights": [
+    "31/32",
+    "1/32"
+  ]
+}

@@ -1,0 +1,6 @@
+R304 forest certificate rays 22 potentials 41 adaptive True
+star checks passed, terminal cap 1000002000000 / 1000000000000
+local operation counts [6, 30, 91]
+upper bounds in units 1/ 1000000000000 [999999000010, 999980748110, 999987904762]
+witnesses 4961 pointwise checks 1832864
+PASS

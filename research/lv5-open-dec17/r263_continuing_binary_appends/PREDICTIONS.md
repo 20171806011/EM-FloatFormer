@@ -1,0 +1,1 @@
+Enumerate all 256 deterministic binary state updates on one fresh pair, starting at the higher of two signed start labels. Over a two-pair segment all exact terminal signed correlations sum no more than 4. Check the classical all-input majority correlate bound at m=9.

@@ -1,0 +1,3779 @@
+{
+  "audit_spec_id": "EMFF-S22-R2-AUDIT-V1",
+  "blind64_mde_banner": {
+    "delta_ni_clean": -0.08,
+    "n_units": 64,
+    "one_sided_95_cp_ub_at_zero": 0.045724,
+    "power_80pct_min_delta_p01_0p00": 0.15,
+    "power_80pct_min_delta_p01_0p02": 0.2,
+    "status": "SEALED_UNTOUCHED"
+  },
+  "governance_rules": [
+    "Stage 19 blind64 and dir64 are permanently retired untouched and never reused in Stage 22.",
+    "ENG-8 is permanently classified as a regression-only stress set, never an inferential primary endpoint.",
+    "Stage 20B atomic_val32 (9/32) is permanently frozen as a historical regression split.",
+    "Stage 22 introduces strictly fresh disjoint domains: B2_NONDEG64, CF64, atomic_dev32, atomic_confirm32, and sealed blind64.",
+    "Stage 21-O archive splits are strictly non-blind HISTORICAL_OFFLINE_ARCHIVE / ARCHIVE_REPLAY and never authorize fresh OTA claims.",
+    "Legacy research/stage22_evidence/SPLIT_REGISTRY.json is strictly immutable and hash-locked.",
+    "stage22_blind64 remains SEALED_UNTOUCHED for one-shot V1 confirmation only.",
+    "stage22_atomic_confirm32 is permanently SPENT and replaced by stage22_r2_atomic_confirm128.",
+    "stage22_1bt_pub128 shares one constant base_split (s22_1bt_pub128_v1) across all (g, SNR) cells with ctrl_n=128.",
+    "a_s2_val64 is strictly disjoint from dev_gate64 and blind64 and used solely for blind WSD branch selection.",
+    "stage22_blind128_v2 is a policy reservation only (MINT_ONLY_IF_V2_SUPERSEDES_V1) and may never reuse V1 blind64 keys or roots."
+  ],
+  "legacy_base_commit": "d0978363",
+  "legacy_split_count": 35,
+  "legacy_split_registry_relpath": "research/stage22_evidence/SPLIT_REGISTRY.json",
+  "legacy_split_registry_sha256": "f1ecd5104b158f65d1879a5ba006f2b4e88a127930f936a0031f168217704831",
+  "legacy_splits": [
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "stage15_track_ca_c5",
+      "is_blind": true,
+      "legacy_entry_sha256": "3bb457127180bea72d47208811118ebfbe95b3b42105781745ff83dc22c3cc0e",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 32,
+      "notes": "Frozen Qwen2.5-0.5B-Instruct C5 byte-equal power blind test (rectified verdict UNRESOLVED_NUMERIC_TO_ANSWER_OR_NATIVE_USE).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "CONFIRMATORY_HISTORICAL",
+      "split_id": "stage15_c5_blind32",
+      "stage": "Stage 15",
+      "unit": "independent_roots"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "stage15_track_ca_8db",
+      "is_blind": false,
+      "legacy_entry_sha256": "5b6c38a83c8e57641e2a45aa29dbcbcbf88fa6e16c7da5dd64374b4544fc181d",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 32,
+      "notes": "Same-input 8 dB comparator contrast (Panels A/B sps=4 vs Panel C sps=1).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "DIAGNOSTIC_COMPARATOR_BENCH",
+      "split_id": "stage15_8db_edit2_32",
+      "stage": "Stage 15",
+      "unit": "edit2_roots_x_3_panels"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "stage15_lv5_sealed",
+      "is_blind": false,
+      "legacy_entry_sha256": "aefcb496bb5a067eb7321f8c9bef783fd62077890b337622137d821ffecfd00b",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 12000,
+      "notes": "Strict SHA-256 sealed-bit 2b vs 2b+1 vs 3b Monte Carlo bench (soft MRC quarantined).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "SIMULATION_SEALED_BENCH",
+      "split_id": "stage15_lv5_sealed_12000",
+      "stage": "Stage 15",
+      "unit": "episodes_per_regime"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "STAGE16_TRACK1_SEED_1663000",
+      "is_blind": true,
+      "legacy_entry_sha256": "abaa6dd1bfce691da9779b4cea106543a38162b6f22cf1b345acab66e18b54ea",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 32,
+      "notes": "Frozen 0.5B / 3B / Qwen3.5-4B A100 BF16 blind C5 contrast (0/32 across all 3 columns).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "CONFIRMATORY_HISTORICAL",
+      "split_id": "stage16_track1_3col_blind32",
+      "stage": "Stage 16",
+      "unit": "independent_roots_x_3_hosts"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "STAGE16_TRACK2_RAW_ONLY",
+      "is_blind": true,
+      "legacy_entry_sha256": "1fc6f67e0a46a04662bff08286d4f74cd55c9796adefa36e534943d19239df0b",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 64,
+      "notes": "Frozen host per-token 307D Rank-32 bridge L4 BF16 blind test (0/64 across 0.5B / 3B / 4B).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "CONFIRMATORY_HISTORICAL",
+      "split_id": "stage16_track2_stage3b_blind64",
+      "stage": "Stage 16",
+      "unit": "independent_roots_x_3_hosts"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "STAGE16_TRACK3_OS_ISOLATED",
+      "is_blind": false,
+      "legacy_entry_sha256": "1e03da5e8ec10f0c12d3e4dc99abb6e63870724157aa38003a3ddbda91d551b1",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 4000,
+      "notes": "Four-process OS-isolated LV5 bench (is_hardware_rf=false; NO_HARDWARE_SDR_ATTACHED).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "OS_ISOLATED_SIMULATION_BENCH",
+      "split_id": "stage16_track3_lv5_4proc_4000",
+      "stage": "Stage 16",
+      "unit": "episodes_per_regime"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "STAGE17_ROUTE_AB",
+      "is_blind": true,
+      "legacy_entry_sha256": "a692361a64b91f838474544326c285acccbc2b8336db862f4cf77ea9e138c5eb",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 64,
+      "notes": "Frozen Qwen3.5-4B on B0 physical operator outputs (B1, B_ABST, B2).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "CONFIRMATORY_HISTORICAL",
+      "split_id": "stage17_route_b_blind64",
+      "stage": "Stage 17",
+      "unit": "independent_roots_x_3_panels"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "STAGE17_ROUTE_AB",
+      "is_blind": true,
+      "legacy_entry_sha256": "0420a64263359942394eb92c964eb1c4e57805772988bad8d0a1308da8018c4e",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 64,
+      "notes": "Unlocked 8L Full-Attn LoRA on raw 68-token IQ (13/64 FAIL; A2 stopped NOT_RUN).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "CONFIRMATORY_HISTORICAL",
+      "split_id": "stage17_route_a_a1_blind64",
+      "stage": "Stage 17",
+      "unit": "independent_roots"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "STAGE18_OPERATOR_HOST",
+      "is_blind": false,
+      "legacy_entry_sha256": "7d036e1c7c3af040c0fe5c561ef816d3287a2b3772665cec613c883553adc334",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 16,
+      "notes": "Route B early capacity gate (3/16 < 15/16; halted before production).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "EARLY_CAPACITY_GATE",
+      "split_id": "stage18_bdiag1_fit16",
+      "stage": "Stage 18",
+      "unit": "roots_96_queries"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "STAGE18_OPERATOR_HOST",
+      "is_blind": false,
+      "legacy_entry_sha256": "9e90162af89df26d6b503807e6b6f95898245e3f613b52c96982be4983de7274",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 8,
+      "notes": "Route A thinking<=128 smoke (136/136 truncated; halted NOT_RUN_THINK_TRUNCATION_STOP).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "THINK_SMOKE_GATE",
+      "split_id": "stage18_route_a_smoke8",
+      "stage": "Stage 18",
+      "unit": "roots_per_panel_136_queries"
+    },
+    {
+      "canonical_state": "HISTORICAL_EXPLORATORY_ONLY",
+      "domain_prefix": "STAGE18_POSTHOC_EXPLORATORY",
+      "is_blind": false,
+      "legacy_entry_sha256": "0dd03b348fcff0c05acfa68290b1d5fbc61c5caaa88bc3fcd3aec83ad7e67846",
+      "legacy_lifecycle_status": "HISTORICAL_EXPLORATORY_ONLY",
+      "lifecycle_status": "HISTORICAL_EXPLORATORY_ONLY",
+      "n_units": 16,
+      "notes": "Post-hoc Test X (B-Struct + 3.15M 8L LoRA = 16/16) vs Test Y (B-Cont 32L 30.47M = 0/16).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "EXPLORATORY_NON_CONFIRMATORY",
+      "split_id": "stage18_posthoc_dev16",
+      "stage": "Stage 18",
+      "unit": "disjoint_spacing_roots"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "EMFF_STAGE19_ROUTEC_BCONT_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "df1a6f6c04b2ed25d095d603485048d7100960cbfb35b7c38e99e29775d39d42",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 64,
+      "notes": "Stage 19A Diag2 gate (B1=64/64, B_ABST=64/64, B2-jump=63/64, B2-comp=3/64 Attn / 4/64 AttnMLP).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "DEV_EARLY_GATE",
+      "split_id": "stage19_dev_gate64",
+      "stage": "Stage 19",
+      "unit": "roots_x_3_panels"
+    },
+    {
+      "canonical_state": "RETIRED_UNTOUCHED",
+      "domain_prefix": "EMFF_STAGE19_ROUTEC_BCONT_V1",
+      "is_blind": true,
+      "legacy_entry_sha256": "7ff98480dbc7eda0d30276c433c634d94f974943d6d711861e9c27a1b9d4f7ed",
+      "legacy_lifecycle_status": "RETIRED_UNTOUCHED",
+      "lifecycle_status": "RETIRED_UNTOUCHED",
+      "n_units": 64,
+      "notes": "Never evaluated in Stage 19; permanently retired (not reused in Stage 22) due to B2 edge 0->3 single-edge parity leak.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "RETIRED_BLIND",
+      "split_id": "stage19_blind64",
+      "stage": "Stage 19",
+      "unit": "independent_roots"
+    },
+    {
+      "canonical_state": "RETIRED_UNTOUCHED",
+      "domain_prefix": "EMFF_STAGE19_ROUTEC_BCONT_V1",
+      "is_blind": true,
+      "legacy_entry_sha256": "5bee6101f6364b49c8c7e36f03826f35f6e5ed50360f11083fc9ccbd4bb0cf31",
+      "legacy_lifecycle_status": "RETIRED_UNTOUCHED",
+      "lifecycle_status": "RETIRED_UNTOUCHED",
+      "n_units": 64,
+      "notes": "Never evaluated in Stage 19; permanently retired with Stage 19 domain.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "RETIRED_DIR",
+      "split_id": "stage19_dir64",
+      "stage": "Stage 19",
+      "unit": "independent_roots"
+    },
+    {
+      "canonical_state": "RETIRED_FROM_CONFIRMATORY_REGRESSION_ONLY",
+      "domain_prefix": "EMFF_STAGE19_ROUTEC_BCONT_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "e150e06d12310c1d121216dec5b4ce5dc242b08d6cae23d99ee982ff7d7a0c00",
+      "legacy_lifecycle_status": "RETIRED_FROM_CONFIRMATORY_REGRESSION_ONLY",
+      "lifecycle_status": "RETIRED_FROM_CONFIRMATORY_REGRESSION_ONLY",
+      "n_units": 8,
+      "notes": "ENG-8 (Stage 19A Attn 4/8, AttnMLP 1/8). Permanently classified as regression-only stress set, never an inferential primary endpoint.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "REGRESSION_ONLY_STRESS_SET",
+      "split_id": "stage19_eng8",
+      "stage": "Stage 19",
+      "unit": "orthogonal_2x2_selective_roots"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "EMFF_STAGE20_RCG_RND_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "017f41399d6cec72c7bd2c1086497fd22664fe36a4e7f8957ce2ff8ff1327420",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 16,
+      "notes": "Arm 20A D0 capacity gate stopped at step 256 (AB=16/16, B1=7/16, B2=0/16).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "CAPACITY_GATE",
+      "split_id": "stage20_d0_fit16",
+      "stage": "Stage 20A",
+      "unit": "roots_x_3_panels"
+    },
+    {
+      "canonical_state": "HISTORICAL_REGRESSION_FROZEN",
+      "domain_prefix": "EMFF_STAGE20_RCG_RND_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "c5f11a7f6b68111b6f1eb8b9f0aba70156bf7c190430282d0a39be390e655f8b",
+      "legacy_lifecycle_status": "HISTORICAL_REGRESSION_FROZEN",
+      "lifecycle_status": "HISTORICAL_REGRESSION_FROZEN",
+      "n_units": 32,
+      "notes": "Exposed once to Stage 20B S1 (9/32 = 28.125%, exact PGF p=0.006637). Permanently frozen as historical regression only; Stage 22C must use fresh atomic_dev32 and atomic_confirm32.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "HISTORICAL_REGRESSION_ONLY",
+      "split_id": "stage20_atomic_val32",
+      "stage": "Stage 20B",
+      "unit": "paired_atomic_roots_4x8"
+    },
+    {
+      "canonical_state": "RETIRED_UNTOUCHED",
+      "domain_prefix": "EMFF_STAGE20_RCG_RND_V1",
+      "is_blind": true,
+      "legacy_entry_sha256": "76fc6fcfd86476a3524bf5cf9934f2b5616621d27e4dceebe481545e96937f5e",
+      "legacy_lifecycle_status": "RETIRED_UNTOUCHED",
+      "lifecycle_status": "RETIRED_UNTOUCHED",
+      "n_units": 64,
+      "notes": "100% untouched (blind_instantiated=false, sealed_keys_released=false); retired cleanly upon transition to Stage 22 domain.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "RETIRED_SEALED_BLIND",
+      "split_id": "stage20_blind64",
+      "stage": "Stage 20A/B",
+      "unit": "independent_roots"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "EMFF_STAGE20_PAIR_CPU_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "306bf618f1a980d6828dda24c1db09cce3ac64b697ce109f0b3e2c6dd41cc8f0",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 3456,
+      "notes": "Locked 3,456-root CPU physical operator pre-audit (C_READY; 54/54 ceiling ties EM2=SINGER=EDGE=64/64).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "SYNTHETIC_CPU_OPERATOR_PREAUDIT",
+      "split_id": "stage20c_grid_18x3x64",
+      "stage": "Stage 20C",
+      "unit": "synthetic_roots_18_cells_x_3_panels_x_64"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED",
+      "domain_prefix": "EMFF_STAGE20_PAIR_CPU_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "2d94795c5bba31f597d749f1c171d94e9637b69f50cc06dbf574fefa94206f4b",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED",
+      "lifecycle_status": "CLOSED_EVALUATED",
+      "n_units": 64,
+      "notes": "Suites 1-4 hard pass gates; Suite 5 explicitly marked no-gate honest stress map.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "ADVERSARIAL_NEGATIVE_AND_STRESS",
+      "split_id": "stage20c_neg_suites_1_to_5",
+      "stage": "Stage 20C",
+      "unit": "roots_per_suite_case"
+    },
+    {
+      "canonical_state": "CLOSED_ARCHIVE_REPLAY",
+      "domain_prefix": "HISTORICAL_OFFLINE_ARCHIVE_CTTC_X310",
+      "is_blind": false,
+      "legacy_entry_sha256": "8ef755071fea18bc93d970e2f40a8b2a36cea8171bf7d62c43d69dc16687a186",
+      "legacy_lifecycle_status": "CLOSED_ARCHIVE_REPLAY",
+      "lifecycle_status": "CLOSED_ARCHIVE_REPLAY",
+      "n_units": 2124,
+      "notes": "CTTC USRP X310 9-fold cyclic LOCO (disjoint TX slices, non-reused loop pairs, offline 16-sym ref).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "ARCHIVE_REPLAY_NONBLIND",
+      "split_id": "stage21_o_cttc_9fold_cyclic_loco",
+      "stage": "Stage 21-O",
+      "unit": "test_packet_pairs_9_captures"
+    },
+    {
+      "canonical_state": "CLOSED_ARCHIVE_REPLAY",
+      "domain_prefix": "HISTORICAL_OFFLINE_ARCHIVE_PLUTO_850",
+      "is_blind": false,
+      "legacy_entry_sha256": "a965a166885eca73407f59b2755f5b2bc37c0e50d47e41031b7a13d25fef6ed1",
+      "legacy_lifecycle_status": "CLOSED_ARCHIVE_REPLAY",
+      "lifecycle_status": "CLOSED_ARCHIVE_REPLAY",
+      "n_units": 2040,
+      "notes": "Natural unmodified PlutoSDR test split [5040,7080); SER=0%, FER=0%, AUROC strictly NA.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "ARCHIVE_REPLAY_NONBLIND",
+      "split_id": "stage21_o_pluto_natural_2040",
+      "stage": "Stage 21-O",
+      "unit": "test_columns_102_batches_x_20"
+    },
+    {
+      "canonical_state": "CLOSED_ARCHIVE_REPLAY",
+      "domain_prefix": "HISTORICAL_OFFLINE_ARCHIVE_PLUTO_850",
+      "is_blind": false,
+      "legacy_entry_sha256": "3abe3b094232894673ab1013e5d63340335fa48e8a06a4b37be8bae48eadda6b",
+      "legacy_lifecycle_status": "CLOSED_ARCHIVE_REPLAY",
+      "lifecycle_status": "CLOSED_ARCHIVE_REPLAY",
+      "n_units": 2040,
+      "notes": "Calibrated physical stress PlutoSDR test split [5040,7080), strictly separated from natural.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "ARCHIVE_REPLAY_NONBLIND",
+      "split_id": "stage21_o_pluto_stress_2040",
+      "stage": "Stage 21-O",
+      "unit": "test_columns_102_batches_x_20"
+    },
+    {
+      "canonical_state": "PENDING",
+      "domain_prefix": "FRESH_SHIELDED_OTA_PENDING",
+      "is_blind": true,
+      "legacy_entry_sha256": "4dbefe592bcaf5001493a132d94441d1c12fb1bf649b018f3ad8b776721dbd15",
+      "legacy_lifecycle_status": "PENDING",
+      "lifecycle_status": "PENDING",
+      "n_units": null,
+      "notes": "FRESH_SHIELDED_OTA_8_4_8_PENDING; BLOCKED_NOT_AUTHORIZED_FOR_FRESH_OTA_CLAIMS.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": true,
+      "role": "FUTURE_PROSPECTIVE_HARDWARE",
+      "split_id": "stage21_fresh_shielded_ota_8_4_8",
+      "stage": "Stage 21-Fresh",
+      "unit": "shielded_ota_sessions"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED_PHASE1",
+      "domain_prefix": "EMFF_STAGE22_HOST_1A_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "ff2b4b8076d719a65e8fcf689b91b52bbeafb4f89cf3952949e56c8c9dbfb66b",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "n_units": 40,
+      "notes": "Phase-1 live L4 BF16 A-S1 atomic warmup evaluation (3/40 strict pairs, SIGN 3/8, POWER_68=0/40, NULL_68=0/40, bypass=0.0, 1,012.6s).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "PHASE1_ATOMIC_WARMUP_VAL",
+      "split_id": "stage22_a_s1_val40",
+      "stage": "Stage 22A Phase-1",
+      "unit": "paired_atomic_probes_5x8"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED_PHASE1",
+      "domain_prefix": "EMFF_STAGE22_HOST_1A_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "a488e4e7f5535f90b72da68c9856be912704c34237b722a4b81508852d99b29c",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "n_units": 16,
+      "notes": "Phase-1 live L4 BF16 A-D0R gate stopped with STOP_ADDRESS at step 256 (B1=16/16, B_ABST=16/16, B2-jump=14/16, B2-comp=9/16, FREE_10ID_exact=25/32, B/S/L|gold_A=32/32, ERR_A=7/32, bypass=0.0, 1,789.6s).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "PHASE1_REPAIRED_CAPACITY_GATE",
+      "split_id": "stage22_d0r_fit16",
+      "stage": "Stage 22A Phase-1",
+      "unit": "roots_x_3_panels"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED_PHASE1",
+      "domain_prefix": "EMFF_STAGE22_PHYS_1B_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "38bef6c3cac95d31fb658158e44bd3b78e5a96eae537e7ebef26cc0d921dba78",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "n_units": 1920,
+      "notes": "Phase-1 live L4 BF16 1B-T paired evaluation on frozen weak a_s1_final.pt host (pr_tables_differ_root=1.0, degraded pooled delta=-0.002083, p=0.917, POWER_68=0/4, NULL_68=0/4); empirically confirms Lean Theorem 5 in weak-host regime.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "PHASE1_WEAK_HOST_PAIRED_EVAL",
+      "split_id": "stage22_1bt_s1_g4_snr0",
+      "stage": "Stage 22B Phase-1",
+      "unit": "paired_queries_192_roots_x_2_conditions"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED_PHASE1",
+      "domain_prefix": "EMFF_STAGE22_BCONT_1C_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "1c8d34b629e821b6a4b296839bf29383700c2883f87f57ba4fe7bcf646b483b2",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "n_units": 1280,
+      "notes": "Frozen Qwen3.5-4B h0..h3 linear probes comparing rnd_raw vs rnd_bal_strong (h3 can_sign=100%, z4_4way=90.1%-91.0%, phase_R2=0.861-0.879, cf_cosD 0.6544 -> 0.8822, row_identity_10way 0.9984 -> 0.9594).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "PHASE1_FROZEN_EARLY_LAYER_PROBES",
+      "split_id": "stage22_bcont_early_probes",
+      "stage": "Stage 22C Phase-1",
+      "unit": "probe_rows_h0_to_h3"
+    },
+    {
+      "canonical_state": "PENDING",
+      "domain_prefix": "EMFF_STAGE22_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "23f525cb89bca6c80a6a9652f52626b4c935975278d439ff219f729677bd7806",
+      "legacy_lifecycle_status": "PENDING",
+      "lifecycle_status": "PENDING",
+      "n_units": 64,
+      "notes": "Round-2 A-S2 2-hop dev64 gate and 2-hop 1B-T frozen-host comparison (unexecuted; strictly PENDING).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "ROUND2_DEV_GATE",
+      "split_id": "stage22_dev_gate64",
+      "stage": "Stage 22A/B Round-2",
+      "unit": "independent_dev_roots"
+    },
+    {
+      "canonical_state": "PENDING",
+      "domain_prefix": "EMFF_STAGE22_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "ab8814bc28885179eb315a3c7edeb9d6892793a0dfa6141780e8eae8a823f012",
+      "legacy_lifecycle_status": "PENDING",
+      "lifecycle_status": "PENDING",
+      "n_units": 64,
+      "notes": "New Stage 22 B2_NONDEG64 split eliminating single-edge parity shortcut; disjoint from Stages 15-20; untouched Round-2 PENDING.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "NEW_NONDEG_DIAGNOSTIC_GATE",
+      "split_id": "stage22_b2_nondeg64",
+      "stage": "Stage 22A/C Round-2",
+      "unit": "independent_nondeg_roots"
+    },
+    {
+      "canonical_state": "PENDING",
+      "domain_prefix": "EMFF_STAGE22_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "0f77f4be978f2edb07579d2800152d9d0b3fb3b81527bda924e5aee5db808143",
+      "legacy_lifecycle_status": "PENDING",
+      "lifecycle_status": "PENDING",
+      "n_units": 64,
+      "notes": "New Stage 22 counterfactual intervention split paired with B2/nondeg evaluation; untouched Round-2 PENDING.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "NEW_COUNTERFACTUAL_GATE",
+      "split_id": "stage22_cf64",
+      "stage": "Stage 22A Round-2",
+      "unit": "independent_cf_roots"
+    },
+    {
+      "canonical_state": "PENDING",
+      "domain_prefix": "EMFF_STAGE22_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "e5ac6c66c3c98f1d6b079d5a8d737945e77deac87fb41805246ed443d784d132",
+      "legacy_lifecycle_status": "PENDING",
+      "lifecycle_status": "PENDING",
+      "n_units": 8,
+      "notes": "ENG-8 selective invariance stress set explicitly designated regression-only (never standalone confirmatory power claim); untouched Round-2 PENDING.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "REGRESSION_ONLY_STRESS_SET",
+      "split_id": "stage22_eng8_regression",
+      "stage": "Stage 22A Round-2",
+      "unit": "orthogonal_2x2_selective_roots"
+    },
+    {
+      "canonical_state": "CLOSED_EVALUATED_PHASE1",
+      "domain_prefix": "EMFF_STAGE22_BCONT_1C_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "f470ce9aaf598f5928ada26c9f0785173f4ab3f60c59f71535e1e9242f0a8fb2",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "n_units": 32,
+      "notes": "Fresh Stage 22C continuous-interface atomic dev32 evaluated across Phase-1 Arms C1-C5 (5/32, 10/32, 12/32, 6/32, 5/32; dev_gate_passed=false across all 5 arms; strictly disjoint from stage20_atomic_val32).",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "PHASE1_DEV_SPLIT",
+      "split_id": "stage22_atomic_dev32",
+      "stage": "Stage 22C Phase-1",
+      "unit": "paired_atomic_roots_4x8"
+    },
+    {
+      "canonical_state": "SPENT",
+      "domain_prefix": "EMFF_STAGE22_BCONT_1C_V1",
+      "is_blind": false,
+      "legacy_entry_sha256": "30dbf9a087a16e244048beb809e1ce49ae17a06f5416b8ee781bec27887f20ce",
+      "legacy_lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "lifecycle_status": "CLOSED_EVALUATED_PHASE1",
+      "n_units": 32,
+      "notes": "Evaluated in Phase-1 Arm C5 (10/32 strict paired: AXIS 5/8, PHASE 3/8, JUMP 1/8, SIGN 1/8; shuffle 6/32; POWER_68=0/32; NULL_68=0/32; dev_gate_passed=false). Now spent; any Round-2 continuous confirmatory test requires a newly minted disjoint split.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "PHASE1_SUBTHRESHOLD_CONFIRM_EVAL",
+      "split_id": "stage22_atomic_confirm32",
+      "stage": "Stage 22C Phase-1",
+      "unit": "paired_atomic_roots_4x8"
+    },
+    {
+      "canonical_state": "SEALED_UNTOUCHED",
+      "domain_prefix": "EMFF_STAGE22_V1",
+      "is_blind": true,
+      "legacy_entry_sha256": "9166b2eb035e8d7d03604d2c44f8fff2fc05a28ba5f5b8acdbb5af7e8a924d34",
+      "legacy_lifecycle_status": "SEALED_PENDING",
+      "lifecycle_status": "SEALED_PENDING",
+      "n_units": 64,
+      "notes": "Freshly minted Stage 22 HMAC-escrowed sealed blind64 split; verified SEALED_UNTOUCHED in all 3 Phase-1 live L4 summaries; strictly one-shot, zero overlap with Stages 15-20.",
+      "registry_origin": "LEGACY_V1_FROZEN",
+      "reusable_in_stage22_confirmatory": true,
+      "role": "SEALED_CONFIRMATORY_BLIND",
+      "split_id": "stage22_blind64",
+      "stage": "Stage 22A/B/C Round-2",
+      "unit": "independent_sealed_roots"
+    }
+  ],
+  "new_split_count": 4,
+  "new_splits": [
+    {
+      "base_split": "s22_1bt_pub128_v1",
+      "canonical_state": "REGISTERED_PENDING_EVAL",
+      "ctrl_manifest_sha256": "3e0192f0f48e0b7d27b3d7ecfe3f709dac6237922f9bc02bb64b7bc50ba5eb8a",
+      "ctrl_n": 128,
+      "ctrl_one_sided_95_cp_ub_at_zero": 0.023134,
+      "ctrl_records": [
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 0,
+          "paired_primary_root_id": "s22r2_1bt_pub128_7748ca28358af32e",
+          "root_id": "s22r2_1bt_ctrl128_15e4edbbfc7ba1d2"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 1,
+          "paired_primary_root_id": "s22r2_1bt_pub128_1aa979820219eebc",
+          "root_id": "s22r2_1bt_ctrl128_664f68f29ec46433"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 2,
+          "paired_primary_root_id": "s22r2_1bt_pub128_2ae0c3e738ea49f0",
+          "root_id": "s22r2_1bt_ctrl128_8dd87311c9cc3822"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 3,
+          "paired_primary_root_id": "s22r2_1bt_pub128_2a31b1825676cb04",
+          "root_id": "s22r2_1bt_ctrl128_4498b90a9e0dc01c"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 4,
+          "paired_primary_root_id": "s22r2_1bt_pub128_ae07392931deecf9",
+          "root_id": "s22r2_1bt_ctrl128_d1b277320f79a7bd"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 5,
+          "paired_primary_root_id": "s22r2_1bt_pub128_2e56b3fdc0ff99cb",
+          "root_id": "s22r2_1bt_ctrl128_32d00af0e969887d"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 6,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9754a0e4b2516e8e",
+          "root_id": "s22r2_1bt_ctrl128_18252752b0ed0c59"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 7,
+          "paired_primary_root_id": "s22r2_1bt_pub128_ec9356bf4c51be6c",
+          "root_id": "s22r2_1bt_ctrl128_6eb1a98644a4193b"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 8,
+          "paired_primary_root_id": "s22r2_1bt_pub128_27be01818f4af64b",
+          "root_id": "s22r2_1bt_ctrl128_24847f0ff700c362"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 9,
+          "paired_primary_root_id": "s22r2_1bt_pub128_110a2f7299af20ee",
+          "root_id": "s22r2_1bt_ctrl128_7d82ea1c72b323e4"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 10,
+          "paired_primary_root_id": "s22r2_1bt_pub128_b83b3e2eb16fb23e",
+          "root_id": "s22r2_1bt_ctrl128_8cf7b1c74a8c03f3"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 11,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9ab71ab5c20d8b6d",
+          "root_id": "s22r2_1bt_ctrl128_e0c6ab7229b85a4b"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 12,
+          "paired_primary_root_id": "s22r2_1bt_pub128_e63793b7f4921f1b",
+          "root_id": "s22r2_1bt_ctrl128_16ee536d6559454a"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 13,
+          "paired_primary_root_id": "s22r2_1bt_pub128_40457839e1a98c7e",
+          "root_id": "s22r2_1bt_ctrl128_d3a639b8919136b7"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 14,
+          "paired_primary_root_id": "s22r2_1bt_pub128_df4e8e03cef313de",
+          "root_id": "s22r2_1bt_ctrl128_6fcec735bb470c1b"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 15,
+          "paired_primary_root_id": "s22r2_1bt_pub128_ff59837a91491b3b",
+          "root_id": "s22r2_1bt_ctrl128_d841e1ddcbf06eed"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 16,
+          "paired_primary_root_id": "s22r2_1bt_pub128_225a385a27441cbb",
+          "root_id": "s22r2_1bt_ctrl128_502f2c42a2b90beb"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 17,
+          "paired_primary_root_id": "s22r2_1bt_pub128_1eb77dc02125f576",
+          "root_id": "s22r2_1bt_ctrl128_73e755711b660ffd"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 18,
+          "paired_primary_root_id": "s22r2_1bt_pub128_e1ce25e3ae7bd8d1",
+          "root_id": "s22r2_1bt_ctrl128_d114fa4a8f8e43b0"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 19,
+          "paired_primary_root_id": "s22r2_1bt_pub128_021ca9d90a454c64",
+          "root_id": "s22r2_1bt_ctrl128_67396b5495b077eb"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 20,
+          "paired_primary_root_id": "s22r2_1bt_pub128_ab7eabda464dbd93",
+          "root_id": "s22r2_1bt_ctrl128_871fc4273dbda57e"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 21,
+          "paired_primary_root_id": "s22r2_1bt_pub128_13d046c5f9e47591",
+          "root_id": "s22r2_1bt_ctrl128_99c8f6e078d47cc1"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 22,
+          "paired_primary_root_id": "s22r2_1bt_pub128_78a1c677b7378b2d",
+          "root_id": "s22r2_1bt_ctrl128_64cdc4db208d541e"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 23,
+          "paired_primary_root_id": "s22r2_1bt_pub128_5e4ec25e8e01fcaa",
+          "root_id": "s22r2_1bt_ctrl128_d934e80f75a80fd7"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 24,
+          "paired_primary_root_id": "s22r2_1bt_pub128_cc51df3c4e323205",
+          "root_id": "s22r2_1bt_ctrl128_b914b209e86596f9"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 25,
+          "paired_primary_root_id": "s22r2_1bt_pub128_a71f266cead54f2b",
+          "root_id": "s22r2_1bt_ctrl128_52d1d6ba458613d1"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 26,
+          "paired_primary_root_id": "s22r2_1bt_pub128_fc8604a61aecc2ff",
+          "root_id": "s22r2_1bt_ctrl128_e6ac993680c748a2"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 27,
+          "paired_primary_root_id": "s22r2_1bt_pub128_4710f48716a97294",
+          "root_id": "s22r2_1bt_ctrl128_6f49c280b53a4211"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 28,
+          "paired_primary_root_id": "s22r2_1bt_pub128_6a4392fe836bd47b",
+          "root_id": "s22r2_1bt_ctrl128_19b7ecd08a92c6a2"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 29,
+          "paired_primary_root_id": "s22r2_1bt_pub128_dc782686bcecafe9",
+          "root_id": "s22r2_1bt_ctrl128_e8234dd330c85dfd"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 30,
+          "paired_primary_root_id": "s22r2_1bt_pub128_3993cd9007e3f26e",
+          "root_id": "s22r2_1bt_ctrl128_7517ab5c800520ef"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 31,
+          "paired_primary_root_id": "s22r2_1bt_pub128_33068ab8abbbb8b3",
+          "root_id": "s22r2_1bt_ctrl128_042b469b2353c6e2"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 32,
+          "paired_primary_root_id": "s22r2_1bt_pub128_40e78e843ddc5ae9",
+          "root_id": "s22r2_1bt_ctrl128_0c8b9a4d240e1dc0"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 33,
+          "paired_primary_root_id": "s22r2_1bt_pub128_1e28fc52a1a615ef",
+          "root_id": "s22r2_1bt_ctrl128_f29c96ef5a65d4c1"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 34,
+          "paired_primary_root_id": "s22r2_1bt_pub128_922ad50785737a28",
+          "root_id": "s22r2_1bt_ctrl128_3b73d5f6b9d5983b"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 35,
+          "paired_primary_root_id": "s22r2_1bt_pub128_22d039aadd656a90",
+          "root_id": "s22r2_1bt_ctrl128_3be5052c086984d5"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 36,
+          "paired_primary_root_id": "s22r2_1bt_pub128_071c064b7e41548c",
+          "root_id": "s22r2_1bt_ctrl128_b898c8265b05b5a9"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 37,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9b8182cb4954cb70",
+          "root_id": "s22r2_1bt_ctrl128_2e32104b56941da7"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 38,
+          "paired_primary_root_id": "s22r2_1bt_pub128_4f2b302149272145",
+          "root_id": "s22r2_1bt_ctrl128_ce435d71bc3d5cc1"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 39,
+          "paired_primary_root_id": "s22r2_1bt_pub128_625170c1bd6b83ba",
+          "root_id": "s22r2_1bt_ctrl128_5c141c1df3d4e134"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 40,
+          "paired_primary_root_id": "s22r2_1bt_pub128_0e5a9fdd2d05633c",
+          "root_id": "s22r2_1bt_ctrl128_482340432a245218"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 41,
+          "paired_primary_root_id": "s22r2_1bt_pub128_18e873091575ff86",
+          "root_id": "s22r2_1bt_ctrl128_e85b06cfbf11a46c"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 42,
+          "paired_primary_root_id": "s22r2_1bt_pub128_c4f3076dccde9677",
+          "root_id": "s22r2_1bt_ctrl128_4d23655e43134c0a"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 43,
+          "paired_primary_root_id": "s22r2_1bt_pub128_c5ed84489bc292a5",
+          "root_id": "s22r2_1bt_ctrl128_0ec3b2818d298ea9"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 44,
+          "paired_primary_root_id": "s22r2_1bt_pub128_be79df01023cb1d9",
+          "root_id": "s22r2_1bt_ctrl128_5fad7b6bc8e29654"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 45,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9d330e670450a715",
+          "root_id": "s22r2_1bt_ctrl128_19eb850d5e3aa1dd"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 46,
+          "paired_primary_root_id": "s22r2_1bt_pub128_11e0dd97518a34a6",
+          "root_id": "s22r2_1bt_ctrl128_610e34cdcc977c3c"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 47,
+          "paired_primary_root_id": "s22r2_1bt_pub128_f44cd8b732275065",
+          "root_id": "s22r2_1bt_ctrl128_0063021f3ff7741f"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 48,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9bcc63a0bd9db2c2",
+          "root_id": "s22r2_1bt_ctrl128_fc559f130d9e7af3"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 49,
+          "paired_primary_root_id": "s22r2_1bt_pub128_761b1f5ac1b6f306",
+          "root_id": "s22r2_1bt_ctrl128_b80eff9307f3a268"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 50,
+          "paired_primary_root_id": "s22r2_1bt_pub128_247693ccd9ecd5ec",
+          "root_id": "s22r2_1bt_ctrl128_33c6dc2de26cdb28"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 51,
+          "paired_primary_root_id": "s22r2_1bt_pub128_bb500f9def1e54c5",
+          "root_id": "s22r2_1bt_ctrl128_1a64e0c22dcc10b0"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 52,
+          "paired_primary_root_id": "s22r2_1bt_pub128_d1e84cc6e497fdca",
+          "root_id": "s22r2_1bt_ctrl128_b6921014d17dde15"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 53,
+          "paired_primary_root_id": "s22r2_1bt_pub128_b03830407801ac27",
+          "root_id": "s22r2_1bt_ctrl128_425bd73cc255107a"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 54,
+          "paired_primary_root_id": "s22r2_1bt_pub128_c4e21f6f302ddfc8",
+          "root_id": "s22r2_1bt_ctrl128_47ff44a15bfcd7c3"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 55,
+          "paired_primary_root_id": "s22r2_1bt_pub128_89a2383a83802186",
+          "root_id": "s22r2_1bt_ctrl128_39e5122737cca324"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 56,
+          "paired_primary_root_id": "s22r2_1bt_pub128_6b589ded5f3193b4",
+          "root_id": "s22r2_1bt_ctrl128_9c4364dbc6f7351d"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 57,
+          "paired_primary_root_id": "s22r2_1bt_pub128_0b31775238c8a7ff",
+          "root_id": "s22r2_1bt_ctrl128_e8ebd66c4f7e9282"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 58,
+          "paired_primary_root_id": "s22r2_1bt_pub128_e78e360448673237",
+          "root_id": "s22r2_1bt_ctrl128_fd6a9c62dcabea66"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 59,
+          "paired_primary_root_id": "s22r2_1bt_pub128_73358471abd0e712",
+          "root_id": "s22r2_1bt_ctrl128_83f8f7cbec8fc7f3"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 60,
+          "paired_primary_root_id": "s22r2_1bt_pub128_a4629d74acf45fed",
+          "root_id": "s22r2_1bt_ctrl128_0f54c27ad87d9a1e"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 61,
+          "paired_primary_root_id": "s22r2_1bt_pub128_1f6c93b8931ee831",
+          "root_id": "s22r2_1bt_ctrl128_1f2f4af74f2d2154"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 62,
+          "paired_primary_root_id": "s22r2_1bt_pub128_50173c7bd35e4bde",
+          "root_id": "s22r2_1bt_ctrl128_76aa05bd615b1ced"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 63,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9f84aa0f38c2a215",
+          "root_id": "s22r2_1bt_ctrl128_9faad42fba26b07c"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 64,
+          "paired_primary_root_id": "s22r2_1bt_pub128_414aa41397345ea2",
+          "root_id": "s22r2_1bt_ctrl128_f8983716937b95aa"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 65,
+          "paired_primary_root_id": "s22r2_1bt_pub128_4f3bd2b9630f279e",
+          "root_id": "s22r2_1bt_ctrl128_2e3b20034677d663"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 66,
+          "paired_primary_root_id": "s22r2_1bt_pub128_0e324922c8ac7327",
+          "root_id": "s22r2_1bt_ctrl128_02351837b169c61c"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 67,
+          "paired_primary_root_id": "s22r2_1bt_pub128_955885e522d33247",
+          "root_id": "s22r2_1bt_ctrl128_cf58ec74f992afec"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 68,
+          "paired_primary_root_id": "s22r2_1bt_pub128_273858d7b4cfd940",
+          "root_id": "s22r2_1bt_ctrl128_16b3990ebc1b968e"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 69,
+          "paired_primary_root_id": "s22r2_1bt_pub128_7de50e55a174bd67",
+          "root_id": "s22r2_1bt_ctrl128_25da18418b57973d"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 70,
+          "paired_primary_root_id": "s22r2_1bt_pub128_e611e2ba1f6d7d74",
+          "root_id": "s22r2_1bt_ctrl128_58416831231698c0"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 71,
+          "paired_primary_root_id": "s22r2_1bt_pub128_dcea84eed749d4ea",
+          "root_id": "s22r2_1bt_ctrl128_878c0b773f511b97"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 72,
+          "paired_primary_root_id": "s22r2_1bt_pub128_49a016631456eb6c",
+          "root_id": "s22r2_1bt_ctrl128_c056f3340312e3ca"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 73,
+          "paired_primary_root_id": "s22r2_1bt_pub128_6c57a0e2df6cf1ee",
+          "root_id": "s22r2_1bt_ctrl128_c64133fc57f1577e"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 74,
+          "paired_primary_root_id": "s22r2_1bt_pub128_113ac7eb732f3480",
+          "root_id": "s22r2_1bt_ctrl128_7d362fb2e2223fb2"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 75,
+          "paired_primary_root_id": "s22r2_1bt_pub128_29dccaebff2ff7c7",
+          "root_id": "s22r2_1bt_ctrl128_89f06512b29758e9"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 76,
+          "paired_primary_root_id": "s22r2_1bt_pub128_129f10ce1a1436f6",
+          "root_id": "s22r2_1bt_ctrl128_468513c0902b9e9f"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 77,
+          "paired_primary_root_id": "s22r2_1bt_pub128_73fdfb667e29f195",
+          "root_id": "s22r2_1bt_ctrl128_81ec9ef5cdda29c9"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 78,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9abdbea8e7162aa1",
+          "root_id": "s22r2_1bt_ctrl128_5738bcdc7173a6aa"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 79,
+          "paired_primary_root_id": "s22r2_1bt_pub128_fc36b658619ab8b0",
+          "root_id": "s22r2_1bt_ctrl128_c0f386403edbc774"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 80,
+          "paired_primary_root_id": "s22r2_1bt_pub128_69cc1dd98ec18f18",
+          "root_id": "s22r2_1bt_ctrl128_2fb5312e6038d5b2"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 81,
+          "paired_primary_root_id": "s22r2_1bt_pub128_6b1dc5fc568a0713",
+          "root_id": "s22r2_1bt_ctrl128_b50ae0dfb8d48092"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 82,
+          "paired_primary_root_id": "s22r2_1bt_pub128_fd83eb10799771ee",
+          "root_id": "s22r2_1bt_ctrl128_478710e048b5d10e"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 83,
+          "paired_primary_root_id": "s22r2_1bt_pub128_10557ba0d2fbf9c1",
+          "root_id": "s22r2_1bt_ctrl128_98daf40cf4c672e8"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 84,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9e061fa5e72089d9",
+          "root_id": "s22r2_1bt_ctrl128_76983e3bbe50f800"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 85,
+          "paired_primary_root_id": "s22r2_1bt_pub128_2105f4f2b0f5a5dd",
+          "root_id": "s22r2_1bt_ctrl128_a0b705da5466a6a6"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 86,
+          "paired_primary_root_id": "s22r2_1bt_pub128_6a21d931a3cc372a",
+          "root_id": "s22r2_1bt_ctrl128_beefa7e7432b6357"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 87,
+          "paired_primary_root_id": "s22r2_1bt_pub128_3feb8c52a1e73edb",
+          "root_id": "s22r2_1bt_ctrl128_e7251a49be250bdd"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 88,
+          "paired_primary_root_id": "s22r2_1bt_pub128_98846e214e6b22f4",
+          "root_id": "s22r2_1bt_ctrl128_b9be7a92fc2c14b3"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 89,
+          "paired_primary_root_id": "s22r2_1bt_pub128_5026fdde2437f92f",
+          "root_id": "s22r2_1bt_ctrl128_d038b5ad01242db1"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 90,
+          "paired_primary_root_id": "s22r2_1bt_pub128_06e17f35b28fd042",
+          "root_id": "s22r2_1bt_ctrl128_cc6509f38e05fe94"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 91,
+          "paired_primary_root_id": "s22r2_1bt_pub128_72039fce3ee553cc",
+          "root_id": "s22r2_1bt_ctrl128_ec1ab6d11c2f45bc"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 92,
+          "paired_primary_root_id": "s22r2_1bt_pub128_1b3035fe3cd99627",
+          "root_id": "s22r2_1bt_ctrl128_c5f80a693134579b"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 93,
+          "paired_primary_root_id": "s22r2_1bt_pub128_2592b3271ab97d02",
+          "root_id": "s22r2_1bt_ctrl128_c43d91f3cba8dfcb"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 94,
+          "paired_primary_root_id": "s22r2_1bt_pub128_7d841a97eebc903a",
+          "root_id": "s22r2_1bt_ctrl128_5f3edda3727baffa"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 95,
+          "paired_primary_root_id": "s22r2_1bt_pub128_ef7bc4a44ee24477",
+          "root_id": "s22r2_1bt_ctrl128_09946076077de810"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 96,
+          "paired_primary_root_id": "s22r2_1bt_pub128_08c56a755857a64e",
+          "root_id": "s22r2_1bt_ctrl128_8f30e38f6333bf4c"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 97,
+          "paired_primary_root_id": "s22r2_1bt_pub128_972484549fb142c0",
+          "root_id": "s22r2_1bt_ctrl128_66c36002cb0d1b7d"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 98,
+          "paired_primary_root_id": "s22r2_1bt_pub128_5ab547f21d8e647d",
+          "root_id": "s22r2_1bt_ctrl128_d933a03e7cb10eef"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 99,
+          "paired_primary_root_id": "s22r2_1bt_pub128_3d4d2dab906c0c87",
+          "root_id": "s22r2_1bt_ctrl128_825a419fcf9401cb"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 100,
+          "paired_primary_root_id": "s22r2_1bt_pub128_0593406568c2deaf",
+          "root_id": "s22r2_1bt_ctrl128_4a7bed3193583f15"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 101,
+          "paired_primary_root_id": "s22r2_1bt_pub128_486d76cf38a21dac",
+          "root_id": "s22r2_1bt_ctrl128_43cbe0582c7d5938"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 102,
+          "paired_primary_root_id": "s22r2_1bt_pub128_d7885f2dad63e5ba",
+          "root_id": "s22r2_1bt_ctrl128_e69f19bb1eaad3a8"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 103,
+          "paired_primary_root_id": "s22r2_1bt_pub128_59db4e85344548f0",
+          "root_id": "s22r2_1bt_ctrl128_b6e523db1410729c"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 104,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9d9cc327309d6407",
+          "root_id": "s22r2_1bt_ctrl128_de7d0bbc77e26ed3"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 105,
+          "paired_primary_root_id": "s22r2_1bt_pub128_71bdcc6ff454a43e",
+          "root_id": "s22r2_1bt_ctrl128_3b9668a606f9aa9a"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 106,
+          "paired_primary_root_id": "s22r2_1bt_pub128_34469764e71bc6fb",
+          "root_id": "s22r2_1bt_ctrl128_61438560a75ff13d"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 107,
+          "paired_primary_root_id": "s22r2_1bt_pub128_baaff28981a25411",
+          "root_id": "s22r2_1bt_ctrl128_bd1fbd8570c8af31"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 108,
+          "paired_primary_root_id": "s22r2_1bt_pub128_02a08313f7da06a2",
+          "root_id": "s22r2_1bt_ctrl128_6e26de38ee9d24d3"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 109,
+          "paired_primary_root_id": "s22r2_1bt_pub128_3015fa2b3a7eec10",
+          "root_id": "s22r2_1bt_ctrl128_0cf57517caccd44e"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 110,
+          "paired_primary_root_id": "s22r2_1bt_pub128_48c519f50b7378ce",
+          "root_id": "s22r2_1bt_ctrl128_d37eeaad1b438823"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 111,
+          "paired_primary_root_id": "s22r2_1bt_pub128_b7f35517453cdc4e",
+          "root_id": "s22r2_1bt_ctrl128_3208268ffc2c206c"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 112,
+          "paired_primary_root_id": "s22r2_1bt_pub128_c41c0ddee6026ede",
+          "root_id": "s22r2_1bt_ctrl128_84c60eb90154b4f5"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 113,
+          "paired_primary_root_id": "s22r2_1bt_pub128_f516177d02549c68",
+          "root_id": "s22r2_1bt_ctrl128_37f6ff249e41c5fa"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 114,
+          "paired_primary_root_id": "s22r2_1bt_pub128_9d98100a52d0c4f7",
+          "root_id": "s22r2_1bt_ctrl128_6f74c386a405a75a"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 115,
+          "paired_primary_root_id": "s22r2_1bt_pub128_472779fbf117a589",
+          "root_id": "s22r2_1bt_ctrl128_2850697d2c6c84e5"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 116,
+          "paired_primary_root_id": "s22r2_1bt_pub128_59458935e54f9f13",
+          "root_id": "s22r2_1bt_ctrl128_57ff4844bfc7d090"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 117,
+          "paired_primary_root_id": "s22r2_1bt_pub128_f0d2f8e16a5a9780",
+          "root_id": "s22r2_1bt_ctrl128_ead3e00e6a1f8275"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 118,
+          "paired_primary_root_id": "s22r2_1bt_pub128_d64fa580237d0c8e",
+          "root_id": "s22r2_1bt_ctrl128_9842645a97faaf4a"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 119,
+          "paired_primary_root_id": "s22r2_1bt_pub128_621d8c56d093a245",
+          "root_id": "s22r2_1bt_ctrl128_e8bb685e2785bf49"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 120,
+          "paired_primary_root_id": "s22r2_1bt_pub128_f09de6e7c2c2439c",
+          "root_id": "s22r2_1bt_ctrl128_5650a0ab61aea95c"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 121,
+          "paired_primary_root_id": "s22r2_1bt_pub128_eaa0fc712b855123",
+          "root_id": "s22r2_1bt_ctrl128_6469015c26e0dc3e"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 122,
+          "paired_primary_root_id": "s22r2_1bt_pub128_7d196acb64028f4e",
+          "root_id": "s22r2_1bt_ctrl128_d242e41a16cc01fb"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 123,
+          "paired_primary_root_id": "s22r2_1bt_pub128_ebd97c2024e9e868",
+          "root_id": "s22r2_1bt_ctrl128_cb8a364f165d9f47"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 124,
+          "paired_primary_root_id": "s22r2_1bt_pub128_b0a5884eb9a07c7a",
+          "root_id": "s22r2_1bt_ctrl128_0b64a40d55e7170f"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 125,
+          "paired_primary_root_id": "s22r2_1bt_pub128_f6a45d1c9d0b5d0f",
+          "root_id": "s22r2_1bt_ctrl128_c19b0268ef8a8f7b"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 126,
+          "paired_primary_root_id": "s22r2_1bt_pub128_0471cf167e6e3994",
+          "root_id": "s22r2_1bt_ctrl128_927028e7e9bc8361"
+        },
+        {
+          "control_panel_pairing": "POWER_68_AND_NULL_68",
+          "index": 127,
+          "paired_primary_root_id": "s22r2_1bt_pub128_970645d534158a31",
+          "root_id": "s22r2_1bt_ctrl128_45a08e44ebc01d4d"
+        }
+      ],
+      "ctrl_root_ids": [
+        "s22r2_1bt_ctrl128_15e4edbbfc7ba1d2",
+        "s22r2_1bt_ctrl128_664f68f29ec46433",
+        "s22r2_1bt_ctrl128_8dd87311c9cc3822",
+        "s22r2_1bt_ctrl128_4498b90a9e0dc01c",
+        "s22r2_1bt_ctrl128_d1b277320f79a7bd",
+        "s22r2_1bt_ctrl128_32d00af0e969887d",
+        "s22r2_1bt_ctrl128_18252752b0ed0c59",
+        "s22r2_1bt_ctrl128_6eb1a98644a4193b",
+        "s22r2_1bt_ctrl128_24847f0ff700c362",
+        "s22r2_1bt_ctrl128_7d82ea1c72b323e4",
+        "s22r2_1bt_ctrl128_8cf7b1c74a8c03f3",
+        "s22r2_1bt_ctrl128_e0c6ab7229b85a4b",
+        "s22r2_1bt_ctrl128_16ee536d6559454a",
+        "s22r2_1bt_ctrl128_d3a639b8919136b7",
+        "s22r2_1bt_ctrl128_6fcec735bb470c1b",
+        "s22r2_1bt_ctrl128_d841e1ddcbf06eed",
+        "s22r2_1bt_ctrl128_502f2c42a2b90beb",
+        "s22r2_1bt_ctrl128_73e755711b660ffd",
+        "s22r2_1bt_ctrl128_d114fa4a8f8e43b0",
+        "s22r2_1bt_ctrl128_67396b5495b077eb",
+        "s22r2_1bt_ctrl128_871fc4273dbda57e",
+        "s22r2_1bt_ctrl128_99c8f6e078d47cc1",
+        "s22r2_1bt_ctrl128_64cdc4db208d541e",
+        "s22r2_1bt_ctrl128_d934e80f75a80fd7",
+        "s22r2_1bt_ctrl128_b914b209e86596f9",
+        "s22r2_1bt_ctrl128_52d1d6ba458613d1",
+        "s22r2_1bt_ctrl128_e6ac993680c748a2",
+        "s22r2_1bt_ctrl128_6f49c280b53a4211",
+        "s22r2_1bt_ctrl128_19b7ecd08a92c6a2",
+        "s22r2_1bt_ctrl128_e8234dd330c85dfd",
+        "s22r2_1bt_ctrl128_7517ab5c800520ef",
+        "s22r2_1bt_ctrl128_042b469b2353c6e2",
+        "s22r2_1bt_ctrl128_0c8b9a4d240e1dc0",
+        "s22r2_1bt_ctrl128_f29c96ef5a65d4c1",
+        "s22r2_1bt_ctrl128_3b73d5f6b9d5983b",
+        "s22r2_1bt_ctrl128_3be5052c086984d5",
+        "s22r2_1bt_ctrl128_b898c8265b05b5a9",
+        "s22r2_1bt_ctrl128_2e32104b56941da7",
+        "s22r2_1bt_ctrl128_ce435d71bc3d5cc1",
+        "s22r2_1bt_ctrl128_5c141c1df3d4e134",
+        "s22r2_1bt_ctrl128_482340432a245218",
+        "s22r2_1bt_ctrl128_e85b06cfbf11a46c",
+        "s22r2_1bt_ctrl128_4d23655e43134c0a",
+        "s22r2_1bt_ctrl128_0ec3b2818d298ea9",
+        "s22r2_1bt_ctrl128_5fad7b6bc8e29654",
+        "s22r2_1bt_ctrl128_19eb850d5e3aa1dd",
+        "s22r2_1bt_ctrl128_610e34cdcc977c3c",
+        "s22r2_1bt_ctrl128_0063021f3ff7741f",
+        "s22r2_1bt_ctrl128_fc559f130d9e7af3",
+        "s22r2_1bt_ctrl128_b80eff9307f3a268",
+        "s22r2_1bt_ctrl128_33c6dc2de26cdb28",
+        "s22r2_1bt_ctrl128_1a64e0c22dcc10b0",
+        "s22r2_1bt_ctrl128_b6921014d17dde15",
+        "s22r2_1bt_ctrl128_425bd73cc255107a",
+        "s22r2_1bt_ctrl128_47ff44a15bfcd7c3",
+        "s22r2_1bt_ctrl128_39e5122737cca324",
+        "s22r2_1bt_ctrl128_9c4364dbc6f7351d",
+        "s22r2_1bt_ctrl128_e8ebd66c4f7e9282",
+        "s22r2_1bt_ctrl128_fd6a9c62dcabea66",
+        "s22r2_1bt_ctrl128_83f8f7cbec8fc7f3",
+        "s22r2_1bt_ctrl128_0f54c27ad87d9a1e",
+        "s22r2_1bt_ctrl128_1f2f4af74f2d2154",
+        "s22r2_1bt_ctrl128_76aa05bd615b1ced",
+        "s22r2_1bt_ctrl128_9faad42fba26b07c",
+        "s22r2_1bt_ctrl128_f8983716937b95aa",
+        "s22r2_1bt_ctrl128_2e3b20034677d663",
+        "s22r2_1bt_ctrl128_02351837b169c61c",
+        "s22r2_1bt_ctrl128_cf58ec74f992afec",
+        "s22r2_1bt_ctrl128_16b3990ebc1b968e",
+        "s22r2_1bt_ctrl128_25da18418b57973d",
+        "s22r2_1bt_ctrl128_58416831231698c0",
+        "s22r2_1bt_ctrl128_878c0b773f511b97",
+        "s22r2_1bt_ctrl128_c056f3340312e3ca",
+        "s22r2_1bt_ctrl128_c64133fc57f1577e",
+        "s22r2_1bt_ctrl128_7d362fb2e2223fb2",
+        "s22r2_1bt_ctrl128_89f06512b29758e9",
+        "s22r2_1bt_ctrl128_468513c0902b9e9f",
+        "s22r2_1bt_ctrl128_81ec9ef5cdda29c9",
+        "s22r2_1bt_ctrl128_5738bcdc7173a6aa",
+        "s22r2_1bt_ctrl128_c0f386403edbc774",
+        "s22r2_1bt_ctrl128_2fb5312e6038d5b2",
+        "s22r2_1bt_ctrl128_b50ae0dfb8d48092",
+        "s22r2_1bt_ctrl128_478710e048b5d10e",
+        "s22r2_1bt_ctrl128_98daf40cf4c672e8",
+        "s22r2_1bt_ctrl128_76983e3bbe50f800",
+        "s22r2_1bt_ctrl128_a0b705da5466a6a6",
+        "s22r2_1bt_ctrl128_beefa7e7432b6357",
+        "s22r2_1bt_ctrl128_e7251a49be250bdd",
+        "s22r2_1bt_ctrl128_b9be7a92fc2c14b3",
+        "s22r2_1bt_ctrl128_d038b5ad01242db1",
+        "s22r2_1bt_ctrl128_cc6509f38e05fe94",
+        "s22r2_1bt_ctrl128_ec1ab6d11c2f45bc",
+        "s22r2_1bt_ctrl128_c5f80a693134579b",
+        "s22r2_1bt_ctrl128_c43d91f3cba8dfcb",
+        "s22r2_1bt_ctrl128_5f3edda3727baffa",
+        "s22r2_1bt_ctrl128_09946076077de810",
+        "s22r2_1bt_ctrl128_8f30e38f6333bf4c",
+        "s22r2_1bt_ctrl128_66c36002cb0d1b7d",
+        "s22r2_1bt_ctrl128_d933a03e7cb10eef",
+        "s22r2_1bt_ctrl128_825a419fcf9401cb",
+        "s22r2_1bt_ctrl128_4a7bed3193583f15",
+        "s22r2_1bt_ctrl128_43cbe0582c7d5938",
+        "s22r2_1bt_ctrl128_e69f19bb1eaad3a8",
+        "s22r2_1bt_ctrl128_b6e523db1410729c",
+        "s22r2_1bt_ctrl128_de7d0bbc77e26ed3",
+        "s22r2_1bt_ctrl128_3b9668a606f9aa9a",
+        "s22r2_1bt_ctrl128_61438560a75ff13d",
+        "s22r2_1bt_ctrl128_bd1fbd8570c8af31",
+        "s22r2_1bt_ctrl128_6e26de38ee9d24d3",
+        "s22r2_1bt_ctrl128_0cf57517caccd44e",
+        "s22r2_1bt_ctrl128_d37eeaad1b438823",
+        "s22r2_1bt_ctrl128_3208268ffc2c206c",
+        "s22r2_1bt_ctrl128_84c60eb90154b4f5",
+        "s22r2_1bt_ctrl128_37f6ff249e41c5fa",
+        "s22r2_1bt_ctrl128_6f74c386a405a75a",
+        "s22r2_1bt_ctrl128_2850697d2c6c84e5",
+        "s22r2_1bt_ctrl128_57ff4844bfc7d090",
+        "s22r2_1bt_ctrl128_ead3e00e6a1f8275",
+        "s22r2_1bt_ctrl128_9842645a97faaf4a",
+        "s22r2_1bt_ctrl128_e8bb685e2785bf49",
+        "s22r2_1bt_ctrl128_5650a0ab61aea95c",
+        "s22r2_1bt_ctrl128_6469015c26e0dc3e",
+        "s22r2_1bt_ctrl128_d242e41a16cc01fb",
+        "s22r2_1bt_ctrl128_cb8a364f165d9f47",
+        "s22r2_1bt_ctrl128_0b64a40d55e7170f",
+        "s22r2_1bt_ctrl128_c19b0268ef8a8f7b",
+        "s22r2_1bt_ctrl128_927028e7e9bc8361",
+        "s22r2_1bt_ctrl128_45a08e44ebc01d4d"
+      ],
+      "domain_prefix": "EMFF_STAGE22_R2_1BT_PUB128_V2",
+      "holm_family": {
+        "delta_min_root": 0.2,
+        "delta_ni_clean": -0.05,
+        "endpoints": [
+          "B2_NONDEG64",
+          "B2_COMP"
+        ],
+        "fwer_alpha_one_sided": 0.05,
+        "k": 2,
+        "worst_rank_alpha_one_sided": 0.025
+      },
+      "is_blind": false,
+      "lifecycle_status": "REGISTERED_PENDING",
+      "manifest_sha256": "3f01f6199b1f39cbdb238bb26aab838d2bc5dbedd5baa84af42aad13796f435a",
+      "n_units": 128,
+      "notes": "Primary high-power public 1B-T paired evaluation split shared identically across (g=0,10dB), (g=4,5dB), and (g=4,0dB) with full ctrl_n=128 control coverage (0/128 -> 2.31% 1s-95% CP UB). Strictly disjoint from dev_gate64 and sealed blind64.",
+      "registry_origin": "NEW_V2_ROUND2",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "ROUND2_HIGH_POWER_PUBLIC_1BT",
+      "root_ids": [
+        "s22r2_1bt_pub128_7748ca28358af32e",
+        "s22r2_1bt_pub128_1aa979820219eebc",
+        "s22r2_1bt_pub128_2ae0c3e738ea49f0",
+        "s22r2_1bt_pub128_2a31b1825676cb04",
+        "s22r2_1bt_pub128_ae07392931deecf9",
+        "s22r2_1bt_pub128_2e56b3fdc0ff99cb",
+        "s22r2_1bt_pub128_9754a0e4b2516e8e",
+        "s22r2_1bt_pub128_ec9356bf4c51be6c",
+        "s22r2_1bt_pub128_27be01818f4af64b",
+        "s22r2_1bt_pub128_110a2f7299af20ee",
+        "s22r2_1bt_pub128_b83b3e2eb16fb23e",
+        "s22r2_1bt_pub128_9ab71ab5c20d8b6d",
+        "s22r2_1bt_pub128_e63793b7f4921f1b",
+        "s22r2_1bt_pub128_40457839e1a98c7e",
+        "s22r2_1bt_pub128_df4e8e03cef313de",
+        "s22r2_1bt_pub128_ff59837a91491b3b",
+        "s22r2_1bt_pub128_225a385a27441cbb",
+        "s22r2_1bt_pub128_1eb77dc02125f576",
+        "s22r2_1bt_pub128_e1ce25e3ae7bd8d1",
+        "s22r2_1bt_pub128_021ca9d90a454c64",
+        "s22r2_1bt_pub128_ab7eabda464dbd93",
+        "s22r2_1bt_pub128_13d046c5f9e47591",
+        "s22r2_1bt_pub128_78a1c677b7378b2d",
+        "s22r2_1bt_pub128_5e4ec25e8e01fcaa",
+        "s22r2_1bt_pub128_cc51df3c4e323205",
+        "s22r2_1bt_pub128_a71f266cead54f2b",
+        "s22r2_1bt_pub128_fc8604a61aecc2ff",
+        "s22r2_1bt_pub128_4710f48716a97294",
+        "s22r2_1bt_pub128_6a4392fe836bd47b",
+        "s22r2_1bt_pub128_dc782686bcecafe9",
+        "s22r2_1bt_pub128_3993cd9007e3f26e",
+        "s22r2_1bt_pub128_33068ab8abbbb8b3",
+        "s22r2_1bt_pub128_40e78e843ddc5ae9",
+        "s22r2_1bt_pub128_1e28fc52a1a615ef",
+        "s22r2_1bt_pub128_922ad50785737a28",
+        "s22r2_1bt_pub128_22d039aadd656a90",
+        "s22r2_1bt_pub128_071c064b7e41548c",
+        "s22r2_1bt_pub128_9b8182cb4954cb70",
+        "s22r2_1bt_pub128_4f2b302149272145",
+        "s22r2_1bt_pub128_625170c1bd6b83ba",
+        "s22r2_1bt_pub128_0e5a9fdd2d05633c",
+        "s22r2_1bt_pub128_18e873091575ff86",
+        "s22r2_1bt_pub128_c4f3076dccde9677",
+        "s22r2_1bt_pub128_c5ed84489bc292a5",
+        "s22r2_1bt_pub128_be79df01023cb1d9",
+        "s22r2_1bt_pub128_9d330e670450a715",
+        "s22r2_1bt_pub128_11e0dd97518a34a6",
+        "s22r2_1bt_pub128_f44cd8b732275065",
+        "s22r2_1bt_pub128_9bcc63a0bd9db2c2",
+        "s22r2_1bt_pub128_761b1f5ac1b6f306",
+        "s22r2_1bt_pub128_247693ccd9ecd5ec",
+        "s22r2_1bt_pub128_bb500f9def1e54c5",
+        "s22r2_1bt_pub128_d1e84cc6e497fdca",
+        "s22r2_1bt_pub128_b03830407801ac27",
+        "s22r2_1bt_pub128_c4e21f6f302ddfc8",
+        "s22r2_1bt_pub128_89a2383a83802186",
+        "s22r2_1bt_pub128_6b589ded5f3193b4",
+        "s22r2_1bt_pub128_0b31775238c8a7ff",
+        "s22r2_1bt_pub128_e78e360448673237",
+        "s22r2_1bt_pub128_73358471abd0e712",
+        "s22r2_1bt_pub128_a4629d74acf45fed",
+        "s22r2_1bt_pub128_1f6c93b8931ee831",
+        "s22r2_1bt_pub128_50173c7bd35e4bde",
+        "s22r2_1bt_pub128_9f84aa0f38c2a215",
+        "s22r2_1bt_pub128_414aa41397345ea2",
+        "s22r2_1bt_pub128_4f3bd2b9630f279e",
+        "s22r2_1bt_pub128_0e324922c8ac7327",
+        "s22r2_1bt_pub128_955885e522d33247",
+        "s22r2_1bt_pub128_273858d7b4cfd940",
+        "s22r2_1bt_pub128_7de50e55a174bd67",
+        "s22r2_1bt_pub128_e611e2ba1f6d7d74",
+        "s22r2_1bt_pub128_dcea84eed749d4ea",
+        "s22r2_1bt_pub128_49a016631456eb6c",
+        "s22r2_1bt_pub128_6c57a0e2df6cf1ee",
+        "s22r2_1bt_pub128_113ac7eb732f3480",
+        "s22r2_1bt_pub128_29dccaebff2ff7c7",
+        "s22r2_1bt_pub128_129f10ce1a1436f6",
+        "s22r2_1bt_pub128_73fdfb667e29f195",
+        "s22r2_1bt_pub128_9abdbea8e7162aa1",
+        "s22r2_1bt_pub128_fc36b658619ab8b0",
+        "s22r2_1bt_pub128_69cc1dd98ec18f18",
+        "s22r2_1bt_pub128_6b1dc5fc568a0713",
+        "s22r2_1bt_pub128_fd83eb10799771ee",
+        "s22r2_1bt_pub128_10557ba0d2fbf9c1",
+        "s22r2_1bt_pub128_9e061fa5e72089d9",
+        "s22r2_1bt_pub128_2105f4f2b0f5a5dd",
+        "s22r2_1bt_pub128_6a21d931a3cc372a",
+        "s22r2_1bt_pub128_3feb8c52a1e73edb",
+        "s22r2_1bt_pub128_98846e214e6b22f4",
+        "s22r2_1bt_pub128_5026fdde2437f92f",
+        "s22r2_1bt_pub128_06e17f35b28fd042",
+        "s22r2_1bt_pub128_72039fce3ee553cc",
+        "s22r2_1bt_pub128_1b3035fe3cd99627",
+        "s22r2_1bt_pub128_2592b3271ab97d02",
+        "s22r2_1bt_pub128_7d841a97eebc903a",
+        "s22r2_1bt_pub128_ef7bc4a44ee24477",
+        "s22r2_1bt_pub128_08c56a755857a64e",
+        "s22r2_1bt_pub128_972484549fb142c0",
+        "s22r2_1bt_pub128_5ab547f21d8e647d",
+        "s22r2_1bt_pub128_3d4d2dab906c0c87",
+        "s22r2_1bt_pub128_0593406568c2deaf",
+        "s22r2_1bt_pub128_486d76cf38a21dac",
+        "s22r2_1bt_pub128_d7885f2dad63e5ba",
+        "s22r2_1bt_pub128_59db4e85344548f0",
+        "s22r2_1bt_pub128_9d9cc327309d6407",
+        "s22r2_1bt_pub128_71bdcc6ff454a43e",
+        "s22r2_1bt_pub128_34469764e71bc6fb",
+        "s22r2_1bt_pub128_baaff28981a25411",
+        "s22r2_1bt_pub128_02a08313f7da06a2",
+        "s22r2_1bt_pub128_3015fa2b3a7eec10",
+        "s22r2_1bt_pub128_48c519f50b7378ce",
+        "s22r2_1bt_pub128_b7f35517453cdc4e",
+        "s22r2_1bt_pub128_c41c0ddee6026ede",
+        "s22r2_1bt_pub128_f516177d02549c68",
+        "s22r2_1bt_pub128_9d98100a52d0c4f7",
+        "s22r2_1bt_pub128_472779fbf117a589",
+        "s22r2_1bt_pub128_59458935e54f9f13",
+        "s22r2_1bt_pub128_f0d2f8e16a5a9780",
+        "s22r2_1bt_pub128_d64fa580237d0c8e",
+        "s22r2_1bt_pub128_621d8c56d093a245",
+        "s22r2_1bt_pub128_f09de6e7c2c2439c",
+        "s22r2_1bt_pub128_eaa0fc712b855123",
+        "s22r2_1bt_pub128_7d196acb64028f4e",
+        "s22r2_1bt_pub128_ebd97c2024e9e868",
+        "s22r2_1bt_pub128_b0a5884eb9a07c7a",
+        "s22r2_1bt_pub128_f6a45d1c9d0b5d0f",
+        "s22r2_1bt_pub128_0471cf167e6e3994",
+        "s22r2_1bt_pub128_970645d534158a31"
+      ],
+      "shared_conditions": [
+        {
+          "g_rad": 0.0,
+          "snr_db": 10.0
+        },
+        {
+          "g_rad": 4.0,
+          "snr_db": 5.0
+        },
+        {
+          "g_rad": 4.0,
+          "snr_db": 0.0
+        }
+      ],
+      "split_id": "stage22_1bt_pub128",
+      "stage": "Stage 22B Round-2",
+      "unit": "independent_paired_roots_plus_128_controls"
+    },
+    {
+      "canonical_state": "REGISTERED_PENDING_EVAL",
+      "class_counts": {
+        "AXIS_IM_PURE": 32,
+        "JUMP_LOC": 32,
+        "PHASE_IM_PURE": 32,
+        "SIGN": 32
+      },
+      "classes": [
+        "SIGN",
+        "AXIS_IM_PURE",
+        "PHASE_IM_PURE",
+        "JUMP_LOC"
+      ],
+      "domain_prefix": "EMFF_STAGE22_R2_ATOMIC_CONFIRM128_V2",
+      "is_blind": false,
+      "lifecycle_status": "REGISTERED_PENDING",
+      "loc_bin_counts": {
+        "L0": 32,
+        "L1": 32,
+        "L2": 32,
+        "L3": 32
+      },
+      "manifest_sha256": "fb67da63e3afd577acc990110fb68ff92d0329f6cd5972a5f3b5069fb26bfa82",
+      "n_strata": 8,
+      "n_units": 128,
+      "notes": "Fresh Round-2 Track 1C confirmatory split (32/class x 4 classes = 128, 8 balanced parity/loc strata x 16 roots each, k_mod2 and option_rot balanced within every stratum). Replaces spent stage22_atomic_confirm32.",
+      "parity_counts": {
+        "P0_U_LT_V": 64,
+        "P1_U_GT_V": 64
+      },
+      "registry_origin": "NEW_V2_ROUND2",
+      "replaces_spent_split": "stage22_atomic_confirm32",
+      "reusable_in_stage22_confirmatory": true,
+      "role": "ROUND2_TRACK1C_CONFIRMATORY",
+      "root_ids": [
+        "s22r2_c128_33c1a75a9fba0393",
+        "s22r2_c128_4c12bcd528501a7e",
+        "s22r2_c128_407635ee8e775077",
+        "s22r2_c128_57d5fef2c83ce162",
+        "s22r2_c128_b9ee9f35a9ab9200",
+        "s22r2_c128_d7cb629c2bb3c430",
+        "s22r2_c128_3567cae78a05a9b9",
+        "s22r2_c128_3b8c48199a9a9477",
+        "s22r2_c128_e3fb17a13a2c8c64",
+        "s22r2_c128_eeec37ad826f26ef",
+        "s22r2_c128_e384cd9e15d01e4e",
+        "s22r2_c128_187f6382944e104c",
+        "s22r2_c128_316943ec4e92edd7",
+        "s22r2_c128_f516e19516ca5366",
+        "s22r2_c128_d8a770174587e671",
+        "s22r2_c128_93cc079dd7a66140",
+        "s22r2_c128_002d77bc15ac2004",
+        "s22r2_c128_017852745b152058",
+        "s22r2_c128_924fe7d791d5e4aa",
+        "s22r2_c128_7024aa852490bb04",
+        "s22r2_c128_ac4a89bfb769035a",
+        "s22r2_c128_7f7b21f0eabfce2d",
+        "s22r2_c128_70ba11f7ebc8d7f0",
+        "s22r2_c128_9fe39f3b11f0609a",
+        "s22r2_c128_57da1352e921b0a3",
+        "s22r2_c128_efba5bec108069c7",
+        "s22r2_c128_7f84b59fe799dfec",
+        "s22r2_c128_e7dab9d88a063bd1",
+        "s22r2_c128_03dffe2fbbe8fbda",
+        "s22r2_c128_a451a088736a20fc",
+        "s22r2_c128_56c0075b73cf194c",
+        "s22r2_c128_0ba0e78da216c946",
+        "s22r2_c128_d6c2e05de0fe2f74",
+        "s22r2_c128_65a20fb4dc5d42d4",
+        "s22r2_c128_0896d613673ff009",
+        "s22r2_c128_21125e26f29dde37",
+        "s22r2_c128_0b10c75c781cf985",
+        "s22r2_c128_21b4c7e2411e3658",
+        "s22r2_c128_3bd3130f0ded5627",
+        "s22r2_c128_2692b3649e7b632a",
+        "s22r2_c128_22155c775d3e45aa",
+        "s22r2_c128_dbd4a7f05f65130d",
+        "s22r2_c128_a68e929c9dda8159",
+        "s22r2_c128_0409f5f2f9f52386",
+        "s22r2_c128_ba5d8b5028c217a4",
+        "s22r2_c128_9958970d3d4087eb",
+        "s22r2_c128_c6635f42fd51e19d",
+        "s22r2_c128_eb7e4e29ad984a69",
+        "s22r2_c128_5b1a0487d4b9ca67",
+        "s22r2_c128_2dc74237d8b80d4a",
+        "s22r2_c128_dd4c92b582ad9459",
+        "s22r2_c128_0940fd9b4c22512b",
+        "s22r2_c128_7830aa4b5a73435c",
+        "s22r2_c128_6773e3cc9b34b76b",
+        "s22r2_c128_818f138e90bb3783",
+        "s22r2_c128_d0ec0ca1b29a9434",
+        "s22r2_c128_7c6ee4f0201da46e",
+        "s22r2_c128_8d4b5410b57cc817",
+        "s22r2_c128_d4ee22cd64ec5fc8",
+        "s22r2_c128_b83c672be47d5384",
+        "s22r2_c128_78f6f784c7b51850",
+        "s22r2_c128_9de4c40e257ca17d",
+        "s22r2_c128_e8fe12a9d5a37f8f",
+        "s22r2_c128_c5a6eecb00ffd292",
+        "s22r2_c128_a7a3a9315f673e0e",
+        "s22r2_c128_c7a8998b1ad9db0a",
+        "s22r2_c128_6463c1e050ce436b",
+        "s22r2_c128_00716fbd5bf788b1",
+        "s22r2_c128_dad5c775ee03e337",
+        "s22r2_c128_c88735f9202619e3",
+        "s22r2_c128_ba8d883fb7a0ed06",
+        "s22r2_c128_fedab01dc642fb74",
+        "s22r2_c128_80cbece3fa94ed7e",
+        "s22r2_c128_852acb142a28a793",
+        "s22r2_c128_79b32c2939f6175f",
+        "s22r2_c128_6d823ca06685957b",
+        "s22r2_c128_7ecaca27ce381dbc",
+        "s22r2_c128_1bc2bb66d9c3d583",
+        "s22r2_c128_dfd282b2c1a2241a",
+        "s22r2_c128_3ba5e983c523e260",
+        "s22r2_c128_3a36f08c5183784e",
+        "s22r2_c128_4820bcaeea673e57",
+        "s22r2_c128_fc96d3d9e3330e21",
+        "s22r2_c128_e83b4153b5aeb141",
+        "s22r2_c128_c0bcabcd9eda6d08",
+        "s22r2_c128_398293e75630f953",
+        "s22r2_c128_49cccff46fcc3c75",
+        "s22r2_c128_15e1e42fa1b4ca56",
+        "s22r2_c128_e9e09f3ce405b983",
+        "s22r2_c128_bde370a0ceebed8d",
+        "s22r2_c128_75a848f4000d193c",
+        "s22r2_c128_b2797b1c79ab0cd0",
+        "s22r2_c128_58d7a0bc07748416",
+        "s22r2_c128_229a7b0548e803a8",
+        "s22r2_c128_7cff7a3f1c19c9fb",
+        "s22r2_c128_b47c6336b060d5c1",
+        "s22r2_c128_6d422233612d8f18",
+        "s22r2_c128_b3e5aaeeddeaaa93",
+        "s22r2_c128_82f57cee80bf8840",
+        "s22r2_c128_33435f4a1e3ec8f1",
+        "s22r2_c128_55b54c0b2d424c12",
+        "s22r2_c128_30d2cd8947cdac8e",
+        "s22r2_c128_62c3d2c3cac57e20",
+        "s22r2_c128_c243513efad615f0",
+        "s22r2_c128_c7c48c69a379598a",
+        "s22r2_c128_9ecd8a27a5f8e125",
+        "s22r2_c128_7348b7e48499b182",
+        "s22r2_c128_729de8e92f673060",
+        "s22r2_c128_8a4c4aeb48bd8f38",
+        "s22r2_c128_bafd538031ffb831",
+        "s22r2_c128_51fa03c23b7aae67",
+        "s22r2_c128_d8edfb8a536e8630",
+        "s22r2_c128_e97a1e75842148b0",
+        "s22r2_c128_15a16fd870e9d5a7",
+        "s22r2_c128_f1edb4cd3083db9f",
+        "s22r2_c128_881788b92d64d79d",
+        "s22r2_c128_2bd33ff38e932c56",
+        "s22r2_c128_a4b9203ff3a9d416",
+        "s22r2_c128_edcdec41f31832ac",
+        "s22r2_c128_e84ea7177b5f8da9",
+        "s22r2_c128_1aeb831ac617cb29",
+        "s22r2_c128_b8598f1e95159cd4",
+        "s22r2_c128_cc252dbd95e87ef6",
+        "s22r2_c128_2b1d577824c890c2",
+        "s22r2_c128_4726c95a8b5bac11",
+        "s22r2_c128_34bc4f09e7940148",
+        "s22r2_c128_f0c9c8bbc0443058",
+        "s22r2_c128_8dced6b3f8bccaa5"
+      ],
+      "root_records": [
+        {
+          "class_name": "SIGN",
+          "index": 0,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_33c1a75a9fba0393",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 1,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_4c12bcd528501a7e",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 2,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_407635ee8e775077",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 3,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_57d5fef2c83ce162",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 4,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_b9ee9f35a9ab9200",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 5,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_d7cb629c2bb3c430",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 6,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_3567cae78a05a9b9",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 7,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_3b8c48199a9a9477",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 8,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_e3fb17a13a2c8c64",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 9,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_eeec37ad826f26ef",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 10,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_e384cd9e15d01e4e",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 11,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_187f6382944e104c",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 12,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_316943ec4e92edd7",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 13,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_f516e19516ca5366",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 14,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_d8a770174587e671",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 15,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_93cc079dd7a66140",
+          "stratum_id": "SIGN:P0_U_LT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 16,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_002d77bc15ac2004",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 17,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_017852745b152058",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 18,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_924fe7d791d5e4aa",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 19,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_7024aa852490bb04",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 20,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_ac4a89bfb769035a",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 21,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_7f7b21f0eabfce2d",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 22,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_70ba11f7ebc8d7f0",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 23,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_9fe39f3b11f0609a",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 24,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_57da1352e921b0a3",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 25,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_efba5bec108069c7",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 26,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_7f84b59fe799dfec",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 27,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_e7dab9d88a063bd1",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 28,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_03dffe2fbbe8fbda",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 29,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_a451a088736a20fc",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 30,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_56c0075b73cf194c",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "SIGN",
+          "index": 31,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_0ba0e78da216c946",
+          "stratum_id": "SIGN:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 32,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_d6c2e05de0fe2f74",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 33,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_65a20fb4dc5d42d4",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 34,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_0896d613673ff009",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 35,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_21125e26f29dde37",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 36,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_0b10c75c781cf985",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 37,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_21b4c7e2411e3658",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 38,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_3bd3130f0ded5627",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 39,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_2692b3649e7b632a",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 40,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_22155c775d3e45aa",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 41,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_dbd4a7f05f65130d",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 42,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_a68e929c9dda8159",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 43,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_0409f5f2f9f52386",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 44,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_ba5d8b5028c217a4",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 45,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_9958970d3d4087eb",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 46,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_c6635f42fd51e19d",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 47,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_eb7e4e29ad984a69",
+          "stratum_id": "AXIS_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 48,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_5b1a0487d4b9ca67",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 49,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_2dc74237d8b80d4a",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 50,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_dd4c92b582ad9459",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 51,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_0940fd9b4c22512b",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 52,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_7830aa4b5a73435c",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 53,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_6773e3cc9b34b76b",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 54,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_818f138e90bb3783",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 55,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_d0ec0ca1b29a9434",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 56,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_7c6ee4f0201da46e",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 57,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_8d4b5410b57cc817",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 58,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_d4ee22cd64ec5fc8",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 59,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_b83c672be47d5384",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 60,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_78f6f784c7b51850",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 61,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_9de4c40e257ca17d",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 62,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_e8fe12a9d5a37f8f",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "AXIS_IM_PURE",
+          "index": 63,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_c5a6eecb00ffd292",
+          "stratum_id": "AXIS_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 64,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_a7a3a9315f673e0e",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 65,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_c7a8998b1ad9db0a",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 66,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_6463c1e050ce436b",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 67,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_00716fbd5bf788b1",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 68,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_dad5c775ee03e337",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 69,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_c88735f9202619e3",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 70,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_ba8d883fb7a0ed06",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 71,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_fedab01dc642fb74",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 72,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_80cbece3fa94ed7e",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 73,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_852acb142a28a793",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 74,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_79b32c2939f6175f",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 75,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_6d823ca06685957b",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 76,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_7ecaca27ce381dbc",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 77,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_1bc2bb66d9c3d583",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 78,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_dfd282b2c1a2241a",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 79,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_3ba5e983c523e260",
+          "stratum_id": "PHASE_IM_PURE:P0_U_LT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 80,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_3a36f08c5183784e",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 81,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_4820bcaeea673e57",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 82,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_fc96d3d9e3330e21",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 83,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_e83b4153b5aeb141",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 84,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_c0bcabcd9eda6d08",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 85,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_398293e75630f953",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 86,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_49cccff46fcc3c75",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 87,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_15e1e42fa1b4ca56",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 88,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_e9e09f3ce405b983",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 89,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_bde370a0ceebed8d",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 90,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_75a848f4000d193c",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 91,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_b2797b1c79ab0cd0",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 92,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_58d7a0bc07748416",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 93,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_229a7b0548e803a8",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 94,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_7cff7a3f1c19c9fb",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "PHASE_IM_PURE",
+          "index": 95,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_b47c6336b060d5c1",
+          "stratum_id": "PHASE_IM_PURE:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 96,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_6d422233612d8f18",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 97,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_b3e5aaeeddeaaa93",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 98,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_82f57cee80bf8840",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 99,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_33435f4a1e3ec8f1",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 100,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_55b54c0b2d424c12",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 101,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_30d2cd8947cdac8e",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 102,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_62c3d2c3cac57e20",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 103,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_c243513efad615f0",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 104,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_c7c48c69a379598a",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 105,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_9ecd8a27a5f8e125",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 106,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_7348b7e48499b182",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 107,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_729de8e92f673060",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 108,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_8a4c4aeb48bd8f38",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 109,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_bafd538031ffb831",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 110,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_51fa03c23b7aae67",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 111,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 0,
+          "parity_tag": "P0_U_LT_V",
+          "root_id": "s22r2_c128_d8edfb8a536e8630",
+          "stratum_id": "JUMP_LOC:P0_U_LT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 112,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_e97a1e75842148b0",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 113,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_15a16fd870e9d5a7",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 114,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_f1edb4cd3083db9f",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 115,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_881788b92d64d79d",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 116,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_2bd33ff38e932c56",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 117,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_a4b9203ff3a9d416",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 118,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_edcdec41f31832ac",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 119,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_e84ea7177b5f8da9",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 120,
+          "k_mod2": 0,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_1aeb831ac617cb29",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 121,
+          "k_mod2": 0,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_b8598f1e95159cd4",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 122,
+          "k_mod2": 0,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_cc252dbd95e87ef6",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 123,
+          "k_mod2": 0,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_2b1d577824c890c2",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 124,
+          "k_mod2": 1,
+          "loc_bin": "L0",
+          "option_rot": 0,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_4726c95a8b5bac11",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 125,
+          "k_mod2": 1,
+          "loc_bin": "L1",
+          "option_rot": 1,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_34bc4f09e7940148",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 126,
+          "k_mod2": 1,
+          "loc_bin": "L2",
+          "option_rot": 2,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_f0c9c8bbc0443058",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        },
+        {
+          "class_name": "JUMP_LOC",
+          "index": 127,
+          "k_mod2": 1,
+          "loc_bin": "L3",
+          "option_rot": 3,
+          "parity_bin": 1,
+          "parity_tag": "P1_U_GT_V",
+          "root_id": "s22r2_c128_8dced6b3f8bccaa5",
+          "stratum_id": "JUMP_LOC:P1_U_GT_V"
+        }
+      ],
+      "shuffle_protocol": "K16_stratified_net0_mod2_balanced",
+      "split_id": "stage22_r2_atomic_confirm128",
+      "stage": "Stage 22C Round-2",
+      "stratum_counts": {
+        "AXIS_IM_PURE:P0_U_LT_V": 16,
+        "AXIS_IM_PURE:P1_U_GT_V": 16,
+        "JUMP_LOC:P0_U_LT_V": 16,
+        "JUMP_LOC:P1_U_GT_V": 16,
+        "PHASE_IM_PURE:P0_U_LT_V": 16,
+        "PHASE_IM_PURE:P1_U_GT_V": 16,
+        "SIGN:P0_U_LT_V": 16,
+        "SIGN:P1_U_GT_V": 16
+      },
+      "unit": "paired_atomic_roots_4x32_8strata"
+    },
+    {
+      "canonical_state": "REGISTERED_PENDING_EVAL",
+      "disjoint_from": [
+        "stage22_dev_gate64",
+        "stage22_blind64",
+        "stage22_a_s1_val40",
+        "stage22_d0r_fit16",
+        "stage22_b2_nondeg64",
+        "stage22_cf64"
+      ],
+      "domain_prefix": "EMFF_STAGE22_R2_AS2_VAL64_V2",
+      "flow_counts": {
+        "B1": 16,
+        "B2-comp": 16,
+        "B2-jump": 16,
+        "B_ABST": 16
+      },
+      "is_blind": false,
+      "lifecycle_status": "REGISTERED_PENDING",
+      "manifest_sha256": "ee0b7733a428181ca1f21fd8e69bfd49d4f68539db8c457f0849caf0b1ee1158",
+      "n_units": 64,
+      "notes": "Blind WSD branch-selection split (S=204/307/410 -> T=256/384/512) used exclusively to select the A-S2 checkpoint before one-shot evaluation on dev_gate64. Strictly disjoint from dev_gate64 and sealed blind64.",
+      "registry_origin": "NEW_V2_ROUND2",
+      "reusable_in_stage22_confirmatory": false,
+      "role": "ROUND2_WSD_BRANCH_SELECTION_VAL",
+      "root_ids": [
+        "s22r2_as2v64_386299be314894ca",
+        "s22r2_as2v64_b58a9b62496ee5b3",
+        "s22r2_as2v64_8c6afb80d5487b1d",
+        "s22r2_as2v64_3e1a3ad47b3e97f6",
+        "s22r2_as2v64_bbb5256d0f0ddf4b",
+        "s22r2_as2v64_311afd06895b0dc2",
+        "s22r2_as2v64_b5318a4a1732ca69",
+        "s22r2_as2v64_fb165a6cb0bb63ab",
+        "s22r2_as2v64_3208b4142e01db19",
+        "s22r2_as2v64_e78f0914d4b8e6f1",
+        "s22r2_as2v64_05cb3d3c0230d74f",
+        "s22r2_as2v64_f6083aace96c196b",
+        "s22r2_as2v64_0ee66a12a29d183d",
+        "s22r2_as2v64_6590fc50f1341e14",
+        "s22r2_as2v64_d29cca9eba33e8b4",
+        "s22r2_as2v64_95fcff8c34730a6e",
+        "s22r2_as2v64_fbe5d099eb300680",
+        "s22r2_as2v64_014bbc5fad454940",
+        "s22r2_as2v64_c164c984092c6395",
+        "s22r2_as2v64_9a38b1514b0698d0",
+        "s22r2_as2v64_b707ac01e12f7cff",
+        "s22r2_as2v64_6bbd57b7baa09da3",
+        "s22r2_as2v64_0e81b3eea8a5d323",
+        "s22r2_as2v64_aebc6dde7d4bac1f",
+        "s22r2_as2v64_a0bca4188d547d2e",
+        "s22r2_as2v64_e8a8b46361d9d244",
+        "s22r2_as2v64_6cd2e7a0b7be9e84",
+        "s22r2_as2v64_f5463bc6554910df",
+        "s22r2_as2v64_0fb5f803fd3fc306",
+        "s22r2_as2v64_af21e08e460f1fd5",
+        "s22r2_as2v64_2cf5e4c0eabc2c7f",
+        "s22r2_as2v64_1047dc5c27cc32a0",
+        "s22r2_as2v64_8a49398a59401b8a",
+        "s22r2_as2v64_3381905c16c8c34d",
+        "s22r2_as2v64_336a39301f685ac7",
+        "s22r2_as2v64_0372990cba8f5f51",
+        "s22r2_as2v64_cc384061689ed086",
+        "s22r2_as2v64_b451568f445d6656",
+        "s22r2_as2v64_06f5077694b7ed84",
+        "s22r2_as2v64_48b592b083437bad",
+        "s22r2_as2v64_ebdcb6dac0c31a18",
+        "s22r2_as2v64_09f6dcda6a0ff05b",
+        "s22r2_as2v64_f0aad09d530f148d",
+        "s22r2_as2v64_818560363ca7bcaf",
+        "s22r2_as2v64_776010a0f3ee667f",
+        "s22r2_as2v64_887837833171ebec",
+        "s22r2_as2v64_8ed9ec618b5530cb",
+        "s22r2_as2v64_5a6ea37721af47a3",
+        "s22r2_as2v64_b5533afc044f4030",
+        "s22r2_as2v64_b55825fb345de415",
+        "s22r2_as2v64_64d9f8675fe39c04",
+        "s22r2_as2v64_b87c7b6e16d4888c",
+        "s22r2_as2v64_7ad42bff1c78b6bc",
+        "s22r2_as2v64_3e793e605e7dc5d2",
+        "s22r2_as2v64_4f649f1f7cc08110",
+        "s22r2_as2v64_9d4b2ded64abf2dd",
+        "s22r2_as2v64_7074f05fe9b1c309",
+        "s22r2_as2v64_7226921aa001d23f",
+        "s22r2_as2v64_3883d0a9a940c777",
+        "s22r2_as2v64_0cbf259dd1b616a0",
+        "s22r2_as2v64_76a9f3ce7a4fff75",
+        "s22r2_as2v64_403bb005bf1d4a19",
+        "s22r2_as2v64_1dcb24552d5c5286",
+        "s22r2_as2v64_2651845d34aecb84"
+      ],
+      "root_records": [
+        {
+          "flow": "B1",
+          "index": 0,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_386299be314894ca"
+        },
+        {
+          "flow": "B1",
+          "index": 1,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_b58a9b62496ee5b3"
+        },
+        {
+          "flow": "B1",
+          "index": 2,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_8c6afb80d5487b1d"
+        },
+        {
+          "flow": "B1",
+          "index": 3,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_3e1a3ad47b3e97f6"
+        },
+        {
+          "flow": "B1",
+          "index": 4,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_bbb5256d0f0ddf4b"
+        },
+        {
+          "flow": "B1",
+          "index": 5,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_311afd06895b0dc2"
+        },
+        {
+          "flow": "B1",
+          "index": 6,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_b5318a4a1732ca69"
+        },
+        {
+          "flow": "B1",
+          "index": 7,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_fb165a6cb0bb63ab"
+        },
+        {
+          "flow": "B1",
+          "index": 8,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_3208b4142e01db19"
+        },
+        {
+          "flow": "B1",
+          "index": 9,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_e78f0914d4b8e6f1"
+        },
+        {
+          "flow": "B1",
+          "index": 10,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_05cb3d3c0230d74f"
+        },
+        {
+          "flow": "B1",
+          "index": 11,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_f6083aace96c196b"
+        },
+        {
+          "flow": "B1",
+          "index": 12,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_0ee66a12a29d183d"
+        },
+        {
+          "flow": "B1",
+          "index": 13,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_6590fc50f1341e14"
+        },
+        {
+          "flow": "B1",
+          "index": 14,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_d29cca9eba33e8b4"
+        },
+        {
+          "flow": "B1",
+          "index": 15,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_95fcff8c34730a6e"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 16,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_fbe5d099eb300680"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 17,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_014bbc5fad454940"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 18,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_c164c984092c6395"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 19,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_9a38b1514b0698d0"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 20,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_b707ac01e12f7cff"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 21,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_6bbd57b7baa09da3"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 22,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_0e81b3eea8a5d323"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 23,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_aebc6dde7d4bac1f"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 24,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_a0bca4188d547d2e"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 25,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_e8a8b46361d9d244"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 26,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_6cd2e7a0b7be9e84"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 27,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_f5463bc6554910df"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 28,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_0fb5f803fd3fc306"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 29,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_af21e08e460f1fd5"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 30,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_2cf5e4c0eabc2c7f"
+        },
+        {
+          "flow": "B_ABST",
+          "index": 31,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_1047dc5c27cc32a0"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 32,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_8a49398a59401b8a"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 33,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_3381905c16c8c34d"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 34,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_336a39301f685ac7"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 35,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_0372990cba8f5f51"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 36,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_cc384061689ed086"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 37,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_b451568f445d6656"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 38,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_06f5077694b7ed84"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 39,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_48b592b083437bad"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 40,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_ebdcb6dac0c31a18"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 41,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_09f6dcda6a0ff05b"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 42,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_f0aad09d530f148d"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 43,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_818560363ca7bcaf"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 44,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_776010a0f3ee667f"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 45,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_887837833171ebec"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 46,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_8ed9ec618b5530cb"
+        },
+        {
+          "flow": "B2-jump",
+          "index": 47,
+          "op_type": "NONE",
+          "root_id": "s22r2_as2v64_5a6ea37721af47a3"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 48,
+          "op_type": "T1",
+          "root_id": "s22r2_as2v64_b5533afc044f4030"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 49,
+          "op_type": "T2",
+          "root_id": "s22r2_as2v64_b55825fb345de415"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 50,
+          "op_type": "T1_AND_T2",
+          "root_id": "s22r2_as2v64_64d9f8675fe39c04"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 51,
+          "op_type": "T1",
+          "root_id": "s22r2_as2v64_b87c7b6e16d4888c"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 52,
+          "op_type": "T2",
+          "root_id": "s22r2_as2v64_7ad42bff1c78b6bc"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 53,
+          "op_type": "T1_AND_T2",
+          "root_id": "s22r2_as2v64_3e793e605e7dc5d2"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 54,
+          "op_type": "T1",
+          "root_id": "s22r2_as2v64_4f649f1f7cc08110"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 55,
+          "op_type": "T2",
+          "root_id": "s22r2_as2v64_9d4b2ded64abf2dd"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 56,
+          "op_type": "T1_AND_T2",
+          "root_id": "s22r2_as2v64_7074f05fe9b1c309"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 57,
+          "op_type": "T1",
+          "root_id": "s22r2_as2v64_7226921aa001d23f"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 58,
+          "op_type": "T2",
+          "root_id": "s22r2_as2v64_3883d0a9a940c777"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 59,
+          "op_type": "T1_AND_T2",
+          "root_id": "s22r2_as2v64_0cbf259dd1b616a0"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 60,
+          "op_type": "T1",
+          "root_id": "s22r2_as2v64_76a9f3ce7a4fff75"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 61,
+          "op_type": "T2",
+          "root_id": "s22r2_as2v64_403bb005bf1d4a19"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 62,
+          "op_type": "T1_AND_T2",
+          "root_id": "s22r2_as2v64_1dcb24552d5c5286"
+        },
+        {
+          "flow": "B2-comp",
+          "index": 63,
+          "op_type": "T1",
+          "root_id": "s22r2_as2v64_2651845d34aecb84"
+        }
+      ],
+      "split_id": "a_s2_val64",
+      "stage": "Stage 22A Round-2",
+      "unit": "independent_wsd_selection_roots_4x16"
+    },
+    {
+      "canonical_state": "MINT_ONLY_IF_V2_SUPERSEDES_V1",
+      "disjoint_from": [
+        "stage22_blind64",
+        "stage22_1bt_pub128",
+        "stage22_dev_gate64",
+        "a_s2_val64"
+      ],
+      "domain_prefix": "EMFF_STAGE22_R2_BLIND128_V2_RESERVED",
+      "forbidden_legacy_prefixes": [
+        "EMFF_STAGE22_V1"
+      ],
+      "is_blind": true,
+      "lifecycle_status": "RESERVED_POLICY_ONLY_NOT_MINTED",
+      "manifest_sha256": null,
+      "mint_policy": {
+        "allow_v1_blind64_reuse": false,
+        "allow_v1_escrow_key_reuse": false,
+        "delta_ni_clean": -0.05,
+        "one_sided_95_cp_ub_at_zero": 0.023134,
+        "required_prereqs": [
+          "P0-1_poison_pill_8_of_8",
+          "P0-2_eval_1bt_v2_and_glrt_gate",
+          "P0-3_lean_unwrap_cloud_ci_green",
+          "Dot2API_58_joint_signoff"
+        ],
+        "trigger": "MINT_ONLY_IF_V2_CODEC_OR_SUFFIX_CANON_SUPERSEDES_V1"
+      },
+      "minted": false,
+      "n_units": 128,
+      "notes": "Policy reservation ONLY. Do NOT mint roots or escrow keys unless a V2 codec/architecture (e.g., colon209/dense155 + EMFF-S22A-SUFFIX-CANON-v1) formally supersedes V1. Strictly disjoint from untouched V1 stage22_blind64.",
+      "registry_origin": "NEW_V2_ROUND2",
+      "reusable_in_stage22_confirmatory": true,
+      "role": "RESERVED_BLIND_V2_POLICY_ONLY",
+      "root_ids": [],
+      "split_id": "stage22_blind128_v2",
+      "stage": "Stage 22/23 V2 Reservation",
+      "unit": "independent_sealed_roots_reserved_not_minted"
+    }
+  ],
+  "schema_version": "stage22_split_registry_v2",
+  "total_split_count": 39
+}

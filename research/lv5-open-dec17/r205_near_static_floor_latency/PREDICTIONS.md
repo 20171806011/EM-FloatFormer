@@ -1,0 +1,4 @@
+# Frozen R205 controls
+- For S=3,4 and p=1/4, matched opposite-law audit votes, smaller positive endpoint acceptance yields stable error approaching the classical floors 1/10,1/28 and longer mean old-equilibrium-to-first-correct delay. Multiplying delay by the stable excess should tend to a finite positive limit. Degenerate S=2 follow-last reaches its floor 1/4 with old-equilibrium mean delay 1.
+- Independently build transition matrices, solve stationary and transient linear systems and verify the likelihood-ratio, cut-flow and survival inequalities exactly on endpoint machines and unrelated finite homogeneous randomized matrices. Include fractional decision splits.
+- No global Pareto claim away from the floor; lower bound applies to first-correct latency under one switch from the old equilibrium, not repeated-drift stationary error. Do not fit constants using output fixture.

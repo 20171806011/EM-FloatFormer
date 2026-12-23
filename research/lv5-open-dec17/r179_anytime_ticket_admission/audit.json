@@ -1,0 +1,98 @@
+{
+  "far": {
+    "choice": "ONE",
+    "stage": 4,
+    "nuisance_proxy": 0,
+    "intervals": []
+  },
+  "unsafe": {
+    "choice": "TWO",
+    "stage": 5,
+    "nuisance_proxy": 256,
+    "intervals": [
+      [
+        5,
+        "1/16"
+      ]
+    ]
+  },
+  "safe_by_nuisance": {
+    "choice": "ONE",
+    "stage": 9,
+    "nuisance_proxy": 16384,
+    "intervals": [
+      [
+        5,
+        "1/16"
+      ],
+      [
+        6,
+        "1/32"
+      ],
+      [
+        7,
+        "1/32"
+      ],
+      [
+        8,
+        "1/64"
+      ],
+      [
+        9,
+        "1/128"
+      ]
+    ]
+  },
+  "at_threshold": {
+    "choice": "NO_COVERAGE",
+    "stage": 14,
+    "nuisance_proxy": 65536,
+    "intervals": [
+      [
+        5,
+        "1/16"
+      ],
+      [
+        6,
+        "1/16"
+      ],
+      [
+        7,
+        "1/32"
+      ],
+      [
+        8,
+        "1/32"
+      ],
+      [
+        9,
+        "1/64"
+      ],
+      [
+        10,
+        "1/64"
+      ],
+      [
+        11,
+        "1/128"
+      ],
+      [
+        12,
+        "1/128"
+      ],
+      [
+        13,
+        "1/256"
+      ],
+      [
+        14,
+        "1/256"
+      ]
+    ]
+  },
+  "controlled_same_stage": {
+    "h": "1/4096",
+    "boundary_b": "1/128",
+    "interior_b": "1/512"
+  }
+}

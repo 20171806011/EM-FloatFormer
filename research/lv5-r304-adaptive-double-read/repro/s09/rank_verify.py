@@ -1,0 +1,395 @@
+"""Two adaptive reads.  Proof checker, Python >=3.10, standard library only."""
+from itertools import product,permutations,combinations
+from functools import lru_cache
+from fractions import Fraction as Q
+import sys,json,hashlib
+if not __debug__:raise RuntimeError('enable assertions')
+S=10**11
+D=10**16
+P0=10**10
+dplus=Q(110027865,10**9)
+
+# Upper integer log bounds.  z=(t-1)/(t+1) lies in [0,1/3] for 1<=t<=2.
+def core(a,b):
+    assert 0<b<=a<=2*b
+    u,v=a-b,a+b
+    x=D*u//v
+    l=0
+    for i in range(1,48,2):
+        l+=2*x//i
+        x=x*(u*u)//(v*v)
+    # loss in each x < 9/8, each summand < 4 units, tail < 1 unit
+    assert 18*D < 8*49*3**49
+    return l,l+97
+L2,U2=core(2,1)
+@lru_cache(None)
+def lu(t):
+    assert t>0
+    a,b=t.numerator,t.denominator
+    k=a.bit_length()-b.bit_length()
+    if k>=0:b<<=k
+    else:a<<=-k
+    if a<b:a*=2;k-=1
+    return Q(core(a,b)[1]+k*(U2 if k>=0 else L2),D)
+def ld(t):return -lu(1/Q(t))
+
+def bits(i,j):return (i>>j)&1
+def table(v):return sum(z<<i for i,z in enumerate(v))
+@lru_cache(None)
+def gates(d):
+    n=1<<d
+    b=[tuple(bits(i,j) for i in range(n)) for j in range(d)]
+    w=[(0,)*n,(1,)*n]+b+[tuple(1-z for z in a) for a in b]
+    h=set(w)
+    for a,x,y in product(b,w,w):
+        h.add(tuple(y[i] if a[i] else x[i] for i in range(n)))
+    return [table(v) for v in sorted(h)]
+ms=[(1,2),(2,2),(2,8),(2,6),(2,14),(3,228),(3,78)]
+def labels():
+    result=[]
+    for d in (1,2,3):
+        allpairs=set()
+        n=1<<d
+        for j,g in ms:
+            if j!=d:continue
+            for u in range(n):
+                if g in (6,8,14) and u==2:continue
+                result.append((d,g,u))
+                for p in permutations(range(d)):
+                    def perm(y):return sum(bits(y,p[i])<<i for i in range(d))
+                    f=table(bits(g,perm(y)) for y in range(n))
+                    allpairs.add((f,next(y for y in range(n) if perm(y)==u)))
+        target={(m,u) for m in gates(d) if not m&1 and
+                all(any(bits(m,y)!=bits(m,y^(1<<i)) for y in range(n)) for i in range(d))
+                for u in range(n)}
+        assert target==allpairs
+    assert len(result)==31
+    return result
+
+def delete(d,live,dead):
+    # labels 0,1 are constants, labels 2*i and 2*i+1 copy/negate live i>0
+    choices=[(0,1)+tuple(2*i+k for i in live if i*j for k in (0,1)) for j in dead]
+    yield from product(*choices)
+@lru_cache(None)
+def recipes(d):
+    result=[]
+    for s in range(2<<(d)):
+        dead=[i for i in range(d+1) if bits(s,i)]
+        live=[i for i in range(d+1) if i not in dead]
+        choices=list(delete(d,live,dead))
+        for v in choices:
+            result.append((tuple(zip(dead,v)),-1,None))
+        if 0 in live:
+            for v in choices:
+                for h in gates(len(live)-1):
+                    result.append((tuple(zip(dead,v)),0,(tuple(live[1:]),h)))
+        for j in live:
+            if j:
+                for v in choices:
+                    for h in range(6 if 0 in live else 4):
+                        result.append((tuple(zip(dead,v)),j,h))
+    return result
+def read(v,a):return v if v<2 else a[v>>1]^(v&1)
+
+# Exclusion of a gate that outputs 1 at the origin.
+def zero_rows(d,q,c):
+    for s in range(1<<d):
+        dead=[i+1 for i in range(d) if bits(s,i)]
+        live=[i+1 for i in range(d) if not bits(s,i)]
+        for v in delete(d,live,dead):
+            for flips in product((0,1),repeat=len(live)):
+                row=[]
+                for y in range(1<<d):
+                    a=[0]+[bits(y,i) for i in range(d)]
+                    if not all(a[i]==read(w,a) for i,w in zip(dead,v)):row.append(Q(0));continue
+                    t=sum((1-2*a[i])*k for i,k in zip(live,flips))-sum(a[i] for i in dead)
+                    row.append(c**len(dead)*q**t)
+                yield row
+def zero(q,r,c,proof):
+    mx=Q(0)
+    for d,m in ms:
+        rows=list(zero_rows(d,q,c))
+        score=Q(0)
+        for x in range(2):
+            a=proof[f'{d}.{m}.{x}']
+            coeff=[(i,Q(t,S)) for i,t in a]
+            assert all(0<=i<len(rows) and t>=0 for i,t in coeff)
+            for y in range(1<<d):
+                assert sum(rows[i][y]*t for i,t in coeff)>=r**(x^1^bits(m,y))
+            score+=q**x*sum(t for _,t in coeff)
+        mx=max(mx,score)
+    assert mx<c
+    return mx
+
+def families():
+    result=[]
+    for d,m,u in labels():
+        for v in range(1<<d):
+            if v&~u:continue
+            if m in (6,8,14) and u==3 and v==2:continue
+            result.append((d,m,u,v))
+    assert len(result)==84
+    for d in (1,2,3):
+        actual=set()
+        each=[(m,u,v) for k,m,u,v in result if k==d]
+        for m,u,v in each:
+            for p in permutations(range(d)):
+                def perm(y):return sum(bits(y,p[i])<<i for i in range(d))
+                actual.add((table(bits(m,perm(y)) for y in range(1<<d)),
+                            sum(bits(u,i)<<p[i] for i in range(d)),sum(bits(v,i)<<p[i] for i in range(d))))
+        expect={(m,u,v) for m in gates(d) if not m&1 and all(any(bits(m,y)!=bits(m,y^(1<<i)) for y in range(1<<d)) for i in range(d))
+                for u in range(1<<d) for v in range(1<<d) if not v&~u}
+        assert actual==expect
+    return result
+def layers(key,z,pars):
+    d,m,u,v=key
+    x,y,b,e=z
+    th,A,B=pars
+    mut=[j for j in range(d) if bits(u,j)]
+    k=len(mut);f=bits(m,y)
+    if d==3:
+        small=(u&1)*int(f==bits(m,y^1))
+        active=bits(u,1+(y&1))
+        yield x,f,th*small/6
+        yield x,y,th*(2-(u&1)-active)/6
+        yield x,2*(y&1)+f,th*(2-active)/12
+    elif d==2:
+        for j in range(2):
+            if j in mut:
+                quiet=int(f==bits(m,y^(1<<j)))
+                yield x,bits(y,1-j),th*quiet/4
+            else:yield x,y,th/4
+    else:yield x,y,th*(2-u)/4
+    def n(j):return 2-bits(b^e,j)*(1-bits(v,j))
+    def pieces(order,t,hist):
+        h=sum(n(j) for j in order[:t])
+        if t==d:
+            yield hist,Q(1,h+1)
+            return
+        j=order[t]
+        if j not in mut:
+            yield hist,Q(1,h+1)-Q(1,h+3)
+        else:
+            yield hist,Q(1,h+1)-Q(1,h+2)
+            val=bits(b if bits(v,j) else b^e,j)
+            yield 2*hist+val,Q(1,h+2)-Q(1,h+1+n(j))
+    order=sorted(range(d),key=lambda j:(bits(u,j),d==3 and j!=1))
+    pref=0
+    for t in range(d+1):
+        for hist,prob in pieces(order,t,pref):
+            yield x,hist,th*prob/2
+            aux=2*hist+x
+            for j in order[:t]:
+                if j in mut:
+                    act=bits(b^e,j)
+                    yield bits(y,j),aux*act,th*prob*act/2
+                    aux=2*aux+bits(y,j)
+        if t<d:
+            j=order[t]
+            pref=8*pref+2*bits(b,j)+4*bits(e,j)+(1-bits(b^e,j))*bits(y,j)
+    for i,j in enumerate(order):
+        if i and j in mut:
+            act=bits(b^e,j)
+            p=Q(1,2+bits(v,j))-Q(1,1+sum(n(l) for l in order[:i+1]))
+            yield bits(y,j),act*(4*x+2*bits(b,j)+bits(e,j)),th*act*p/2
+    order=sorted(range(d),key=lambda j:(1-bits(u,j),d==3 and j!=1))
+    pref=0
+    for t in range(d+1):
+        for hist,prob in pieces(order,t,pref):
+            yield x,hist,(1-th-k*A)*prob/2
+            yield x,y+(hist<<d),(1-th-k*B)*prob/2
+        if t<d:
+            j=order[t]
+            pref|=(2*bits(b,j)+bits(e,j))<<(2*j)
+    if k==d:
+        hist=0
+        for j in mut:
+            yield bits(y,j),hist,A/2
+            yield bits(y,j),hist+(x<<d)+(b<<(d+1))+(e<<(2*d+1)),B/2
+            hist|=y&(1<<j)
+    else:
+        from math import comb
+        for j in mut:
+            for s in range(1<<d):
+                if bits(s,j):continue
+                p=Q(1,2*d*comb(d-1,s.bit_count()))
+                yield bits(y,j),y&s,p*A
+                yield bits(y,j),(y&s)+(x<<d)+(b<<(d+1))+(e<<(2*d+1)),p*B
+def states(key):
+    d,m,u,*_=key
+    for y,b,e in product(range(1<<d),repeat=3):
+        if (b^e)&~u:continue
+        for x in range(2):yield x,y,b,e
+
+def ratio(recipe,a,fg,b,e,W,r):
+    removed,j,h=recipe
+    val=Q(1)
+    for i,v in removed:
+        if a[i]!=read(v,a):return Q(0)
+        val/=W[a[i],fg[i]]
+    if j==-1:return val
+    if j==0:
+        live,table=h
+        new=bits(table,sum(a[i]<<t for t,i in enumerate(live)))
+    else:new=(0,1,bits(b,j-1),bits(e,j-1),a[0],1-a[0])[h]
+    return val*r**((a[j]^new)-(a[j]^fg[j]))
+
+
+def projected(key,x,b,e):
+    d,m,u,t=key
+    args=[x]
+    for j in range(d):
+        if bits(u,j):
+            if bits(t,j):args.extend((bits(b,j),bits(e,j)))
+            else:args.append(bits(b^e,j))
+    return args
+
+@lru_cache(None)
+def book(key):
+    d,m,u,t=key
+    n=len(projected(key,0,0,0))
+    result=[('base',a) for a in recipes(d)]
+    if n==1:return result
+    choices=range(2,2*n)
+    for v in choices:
+        result.append(('sub',v,()))
+        for i in range(d):result.append(('copy',v,i+1))
+    for s in range(1,1<<d):
+        dead=[i+1 for i in range(d) if bits(s,i)]
+        live=[i+1 for i in range(d) if not bits(s,i)]
+        for seq in delete(d,live,dead):
+            for v in choices:result.append(('sub',v,tuple(zip(dead,seq))))
+    for j in range(d):
+        if bits(u,j) and not bits(t,j):
+            for v in range(2*n+2):result.append(('quiet',v,j+1))
+    if n<=5:
+        for j in range(d):
+            for f in gates(n):result.append(('gate',f,j+1))
+    for j in range(d):
+        for a in choices:
+            for b in choices:result.append(('both',a,j+1,b))
+    return result
+
+def factor(recipe,a,fg,b,e,W,r,key):
+    if recipe[0]=='base':return ratio(recipe[1],a,fg,b,e,W,r)
+    v=projected(key,a[0],b,e)
+    op,f,j=recipe[:3]
+    def proj(i):return v[i>>1]^(i&1)
+    if op=='sub':
+        if a[0]!=proj(f):return Q(0)
+        return ratio((((0,a[0]),)+j,-1,None),a,fg,b,e,W,r)
+    mul=Q(1)
+    if op=='both':
+        if a[0]!=proj(recipe[3]):return Q(0)
+        mul/=W[a[0],fg[0]]
+    if op=='quiet':
+        if bits(b^e,j-1):return Q(1)
+        new=f if f<2 else proj(f-2)
+    elif op=='gate':new=bits(f,table(v))
+    else:
+        assert op in ('both','copy')
+        new=proj(f)
+    return mul*r**((a[j]^new)-(a[j]^fg[j]))
+
+def verify_case(key,data,master,q,r,c,M):
+    d,m,u,typ=key
+    rates=master[:3]
+    fee=master[123:131]
+    assert min(fee)>=0 and min(rates)>=0
+    assert rates[0]+3*max(rates[1:])<=1
+    flow={}
+    for i,(t,v) in enumerate(combinations(range(16),2)):
+        flow[t,t]=flow[v,v]=Q(0)
+        flow[t,v]=master[3+i]
+        flow[v,t]=-master[3+i]
+    W={(a,g):q**a*r**(a^g)/c for a,g in product((0,1),repeat=2)}
+    logW={k:lu(t) for k,t in W.items()}
+    ks,dual=data
+    terms=[]
+    for i,t in dual:
+        assert t>=0 and 0<=i<len(book(key))
+        terms.append((book(key)[i],Q(t,S)))
+    state=list(states(key))
+    layers0=[list(layers(key,z,rates)) for z in state]
+    keep=[i for i,col in enumerate(zip(*layers0)) if any(c for _,_,c in col)]
+    layers0=[[g[i] for i in keep] for g in layers0]
+    assert all(len(group)==len(ks) for group in layers0)
+    K=[]
+    for group,probs in zip(zip(*layers0),ks):
+        cs=sorted({ctx for _,ctx,_ in group})
+        assert len(cs)==len(probs)
+        row={}
+        for ctx,p in zip(cs,probs):
+            assert type(p)==int and 0<p<P0
+            row[ctx]=(lu(Q(P0,P0-p)),lu(Q(P0,p)))
+        K.append(row)
+    vals=[]
+    for z,group in zip(state,layers0):
+        x,y,b,e=z
+        f=bits(m,y)
+        a=(x,)+tuple(bits(y,j) for j in range(d))
+        fg=(f,)+tuple(bits(e if x else b,j) for j in range(d))
+        V=logW[x,f]
+        for (v,ctx,t),row in zip(group,K):
+            assert t>=0
+            V+=t*row[ctx][v]
+        for j in range(d):
+            yj=a[j+1]
+            if bits(u,j):
+                l=x+2*bits(m,y&~(1<<j))+4*bits(m,y|(1<<j))
+                h=yj+2*bits(b,j)+4*bits(e,j)
+                V+=flow[l+8*int(d==3 and j==0),h+8*bits(typ,j)]
+            elif f!=bits(m,y^(1<<j)):
+                i=4*yj+2*fg[j+1]
+                V+=fee[i] if x==f else fee[i+1]-fee[i]
+        for recipe,t in terms:
+            V-=t*(factor(recipe,a,fg,b,e,W,r,key)-1)
+        vals.append(V)
+    peak=-100
+    for i in range(0,len(state),2):
+        x,y,b,e=state[i]
+        assert not x and state[i+1]==(1,y,b,e)
+        f=bits(m,y)
+        T=q*r**(1-2*f+(e^y).bit_count()-(b^y).bit_count())
+        A,B=fee[2*f:2*f+2]
+        C,E=fee[4+2*f:6+2*f]
+        v,w=vals[i:i+2]
+        for t in range(-M,M+1):
+            R=T*r**t
+            peak=max(peak,((v-A*t-B*max(0,-t))+R*(w+C*t-E*max(0,t)))/(1+R))
+        extra=r**(M+1)/(1-r)
+        peak=max(peak,v-A*M+T*C*extra,w-C*M+A*extra/T)
+    assert peak<0,(key,float(peak))
+    return peak,len(state),sum(map(len,ks)),len(terms)
+
+def verify(proof):
+    q,r,c,goal=map(Q,proof['params'])
+    assert (q,r,c,goal)==tuple(map(Q,["0.458","0.269","1.13251884","0.06505"]))
+    assert 0<q<1 and 0<r<Q(1,2) and c>1+q*r and goal>0
+    assert -dplus*lu(dplus)-(1-dplus)*lu(1-dplus)>lu(Q(2))/2
+    bound=ld(Q(2))/2+(dplus+goal)*ld(q)+goal*ld(r)
+    assert lu(c)<bound
+    print('goal',goal,'cost slack >',float(bound-lu(c)))
+    mx=zero(q,r,c,proof['zero'])
+    print('nonzero at origin, max ratio',float(mx/c))
+    M=proof['M']
+    assert type(M)==int and M>0
+    master=[Q(i,S) for i in proof['master']]
+    assert len(master)==131
+    count=states_n=probs=coeffs=0
+    peak=-100
+    for k in families():
+        key='.'.join(map(str,k))
+        t,n,h,coef=verify_case(k,proof[key],master,q,r,c,M)
+        count+=1
+        states_n+=n
+        probs+=h
+        coeffs+=coef
+        if t>peak:top=key;peak=t
+    print('cases, states, probabilities, multipliers:',count,states_n,probs,coeffs)
+    print('maximum',top,float(peak),'exact fraction',peak)
+    return peak
+if __name__=='__main__':
+    raw=open(sys.argv[1],'rb').read()
+    print(len(raw),hashlib.sha256(raw).hexdigest())
+    verify(json.loads(raw))

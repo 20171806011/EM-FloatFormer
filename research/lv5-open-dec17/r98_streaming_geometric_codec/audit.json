@@ -1,0 +1,16 @@
+{
+  "books": [
+    {
+      "catalog": 27,
+      "hit_incidence": 7,
+      "size": 6
+    },
+    {
+      "catalog": 16,
+      "hit_incidence": 1,
+      "size": 16
+    }
+  ],
+  "max_block_records": 3,
+  "streamed_cases": 24576
+}

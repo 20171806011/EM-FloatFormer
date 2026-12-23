@@ -1,0 +1,11 @@
+{
+  "controller_tables": 16384,
+  "cover_counts": {
+    "1": 0,
+    "2": 6
+  },
+  "fresh_width_2_average_success": "51/64",
+  "fresh_width_3_minimax_success": "27/32",
+  "latched_minimax_success": "3/4",
+  "width_2_maximizers": 64
+}

@@ -1,0 +1,1102 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=14pt,headsep=10pt,footskip=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{caption,enumitem,float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=lvnavy,urlcolor=lvteal,citecolor=lvnavy]{hyperref}
+\usepackage{cleveref}
+
+\definecolor{lvnavy}{HTML}{1B365D}
+\definecolor{lvteal}{HTML}{0F5C73}
+\definecolor{lvamber}{HTML}{B45309}
+\definecolor{lvslate}{HTML}{475569}
+\definecolor{lvbg}{HTML}{F4F7FA}
+\definecolor{lvrule}{HTML}{CBD5E1}
+\definecolor{lvsoftamber}{HTML}{FEF7EC}
+
+\makeatletter
+\def\ps@lvfive{%
+  \def\@oddhead{\small\color{lvslate}\textsf{EM-FloatFormer LV5 Research Suite \textperiodcentered\ Paper 04 of 05}\hfill\textsf{Archive Certificates \& Coupled Destructive Frontiers}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\def\ps@lvtitle{%
+  \def\@oddhead{}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\color{lvslate}\rule{\linewidth}{0.3pt}\llap{\raisebox{-11pt}{\makebox[\linewidth][c]{\thepage}}}}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
+\pagestyle{lvfive}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newsavebox{\lvbox}
+\newenvironment{abstractbox}{%
+  \par\vspace{6pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{6pt}\small
+}{%
+  \vspace{6pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvnavy}{\vrule width 2.8pt}\colorbox{lvbg}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{10pt}%
+}
+\newenvironment{calloutbox}[1]{%
+  \par\vspace{8pt}\noindent
+  \begin{lrbox}{\lvbox}\begin{minipage}{\dimexpr\linewidth-24.8pt\relax}%
+  \vspace{5pt}{\sffamily\bfseries\small\color{lvamber}#1}\par\vspace{3pt}\small
+}{%
+  \vspace{5pt}\end{minipage}\end{lrbox}%
+  \noindent\textcolor{lvamber}{\vrule width 2.8pt}\colorbox{lvsoftamber}{\hspace{8pt}\usebox{\lvbox}\hspace{8pt}}%
+  \par\vspace{10pt}%
+}
+
+\captionsetup{font=small,labelfont={bf,color=lvnavy},skip=6pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{3pt}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\proj}{\mathrm{proj}}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\conv}{\mathrm{conv}}
+\newcommand{\bin}{\mathrm{Bin}}
+\newcommand{\bern}{\mathrm{Bern}}
+\newcommand{\BSC}{\mathrm{BSC}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\repoURL}{https://github.com/20171806011/EM-FloatFormer/blob/882c3a5f}
+\newcommand{\ciFileURL}{https://github.com/20171806011/EM-FloatFormer/blob/research/dec18-lv5-r201-noisy-amortization-persistent/.github/workflows/lv5-dec18-lean-and-audit.yml}
+\newcommand{\ciActionsURL}{https://github.com/20171806011/EM-FloatFormer/actions/workflows/lv5-dec18-lean-and-audit.yml}
+
+\hypersetup{
+  pdftitle={Operational Archive Certificates, Paid Continuation Covers, Coupled Destructive Frontiers, and Irreversible Rollback},
+  pdfauthor={EM-FloatFormer Project},
+  pdfsubject={EM-FloatFormer LV5 Research Suite, Paper 04 of 05},
+  pdfkeywords={archive certificates, continuation covers, McEliece-Posner, Ahlswede, irreversible rollback, destructive sensing, Lean 4}
+}
+
+\begin{document}
+\thispagestyle{lvtitle}
+
+\noindent{\sffamily\footnotesize\bfseries\color{lvteal}EM-FLOATFORMER LV5 RESEARCH SUITE \enspace|\enspace PAPER 04 OF 05 \enspace|\enspace DECEMBER 2026}\hfill
+{\sffamily\footnotesize\color{lvslate}Base \texttt{882c3a5f}}
+\par\vspace{3pt}\noindent\textcolor{lvnavy}{\rule{\linewidth}{1.6pt}}\par\vspace{12pt}
+
+{\LARGE\bfseries\color{lvnavy}\raggedright Operational Archive Certificates, Paid Continuation Covers, Coupled Destructive Frontiers, and Irreversible Rollback\par}
+\vspace{6pt}
+{\large\color{lvslate}\raggedright Complete Monograph Synthesis of R140--R150, R184--R200, and R279--R303: Crossed Overwrites, Cartesian Covers, Provenance, Rollback Deadlines, and Coupled Destructive Sensing\par}
+\vspace{10pt}
+{\small\textbf{EM-FloatFormer Project} \enspace\textperiodcentered\enspace Pre-submission mathematical monograph \enspace\textperiodcentered\enspace 19 December 2026\\[2pt]
+\color{lvslate}Sources: \href{\repoURL/research/lv5-open-dec17/r141_trusted_timing_manuscript/MANUSCRIPT.md}{\texttt{r141}}, \href{\repoURL/research/lv5-open-dec17/r191_resource_certificate_manuscript/RESOURCE_CERTIFICATE_MANUSCRIPT.md}{\texttt{r191}}, \href{\repoURL/research/lv5-open-dec17/r195_primary_literature_stress_test/PRIMARY_LITERATURE_STRESS_TEST.md}{\texttt{r195}}, \href{\repoURL/research/lv5-open-dec17/r200_law_address_milestone/LAW_ADDRESS_MILESTONE.md}{\texttt{r200}}, \texttt{r279..r302/Finite.lean}, \href{\repoURL/research/lv5-open-dec17/r303_coupled_destructive_frontier/COUPLED_DESTRUCTIVE_FRONTIER.md}{\texttt{r303\_coupled\_destructive\_frontier/}} \enspace\textperiodcentered\enspace \href{\ciActionsURL}{Cloud Lean 4 CI}}\par
+\vspace{6pt}
+
+\begin{abstractbox}
+\noindent{\sffamily\bfseries\small\color{lvnavy}ABSTRACT}\par\vspace{3pt}
+\small
+In sequential decision systems under irreversible memory cuts, destructive sensing, and hard deadlines, a stored archive exists not merely to reconstruct raw symbols, but to \emph{certify, address, and route executable future experiments}. Synthesizing Rounds R140--R150, R184--R200, and R279--R303---including the R195 primary-literature audit and the R303 coupled destructive frontiers---we establish five interlocked results under explicit provenance, cold-read, and persistence accounting.
+
+First (\textbf{crossed-reference overwrites and positive-noise timing; R140--R141, R150}), with late affine mask drift $W_c$ and $K$ adaptive exact audits, the exact zero-error common archive width against arbitrary nonlinear encoders is $m + \max_c[e_c + (r_c - K)_+]$; under adversarial half-overwrites, no $b$-word pre-certificate beats $m + (m - \lfloor b/2\rfloor - K)_+$, refuting diminishing returns at $t=1, K=0$. We pair Gaussian persistence ($\pm(2/\pi)\arcsin\rho$) and grouped tags ($(1-\alpha)2^{-K+\lceil K/L\rceil}$) with the exact one-shot timing law ($\E_h\min(\delta_h,1/4)$ vs.\ $\min(\E_h\delta_h,1/4)$), $4$-block ($3/16$) and $64$-block ($9/64+1/1000 < 5/32$) refutations, and R140's paired fault twins.
+
+Second (\textbf{continuation covers, cold reads, and rollback; R184--R197}), zero-excess continuation on lane-local tasks reduces to Cartesian covering, instantiating McEliece--Posner (1971) and Ahlswede (1971/2006)---distinct from Witsenhausen's normal square ($C_5$: $5$ vs.\ $\ge 7$ OR-box colors)---and is realized causally on $6$ lanes in $5$ cold bits ($3{,}969$ table, $23$ register bits). Under $\le 2$ fixed cold probes, affine descent forces $B \ge n$ (R187); a matched nullable ticket reduces risk from $1/9$ to $1/18$ vs.\ $2/9$ for a blind equal-marginal decoy (R188); and adaptive noisy rollback stopping achieves unsafe release \textbf{$1/16$} vs.\ \textbf{$\ge 7/80$} for all fixed counts (R189--R190).
+
+Third (\textbf{global law, address archive, and routed reply; R198--R200}), in $b \oplus w\cdot t$, universal safe archiving needs $k+1$ bits, whereas one routed reply achieves $(1 - a\min(K,2L)/2^{k+1})/2$---replacing a $k$-bit law \emph{only} when the archive preserves the routing address before commitment.
+
+Fourth (\textbf{subspace exponents and coupled destructive frontiers; R279--R303}), we synthesize R279--R300, prove R301's adaptive-vs-open-loop subspace gap ($1$ vs.\ $m/(m+1)$), and replace R302's certified $\min(x,\eta)$---which collapses under unauthenticated polarity ($0$ predicted vs.\ $1/2$ minimax)---with a three-rule profile hull (A1) and exact pilot/certification curves (A2). We prove R301's exponent gap transfers end-to-end into two-bank destructive storage against \emph{every} nonlinear $B$-bit archive (B1--B2) and price persistence-cut mixing at $\lceil\log_2 m\rceil$ bits and $(1-\lfloor 2^s/m\rfloor/2^s)/2$ (C). All $25$ Lean~4.37.0 files across R279--R303 verify with zero \texttt{sorry}, and all stdlib Python audits match byte-for-byte. No physical RF/I/Q, hardware energy, or native Qwen/LLM empirical evaluation is claimed.
+\end{abstractbox}
+
+\newpage
+\tableofcontents
+\vspace{8pt}
+
+%======================================================================
+\section{Introduction and Unified Operational Resource Ledger}
+\label{sec:intro}
+%======================================================================
+
+Classical source coding and rate-distortion theory evaluate a compressed archive $M$ by its ability to reconstruct raw past symbols $X$ given fixed decoder side information. In sequential decision systems operating under irreversible memory truncation, destructive diagnostic probing, and hard rollback deadlines, raw symbol reconstruction is neither necessary nor sufficient. An operational archive exists to preserve three distinct, non-interchangeable capabilities:
+\begin{enumerate}
+  \item \textbf{Action-compatibility certification:} retaining enough structural evidence from early history $H$ to select an executable future experiment or continuation policy before raw inputs vanish (R184--R186);
+  \item \textbf{Address and routing preservation:} retaining the local pointer, residual direction $w$, or physical slot coordinate required to aim a paid post-seal probe before query commitment (R187, R199--R200, R281--R285, R303-B);
+  \item \textbf{Provenance and polarity anchoring:} retaining enough reference identity or matched calibration bits to distinguish genuine same-root signals from equal-marginal decoys, stale latches, and silent global polarity inversions (R140, R188--R190, R286--R288, R295--R297, R303-A).
+\end{enumerate}
+
+\subsection{The Ten-Component Operational Ledger}
+Following R141, R150, R191, R200, and R303, every model in this monograph accounts separately for storage, probing, live working state, installation overhead, and temporal deadlines rather than collapsing them into a single unpriced bit count or energy proxy:
+\begin{equation}\label{eq:ledger}
+  \big(B,\; W,\; K_{\mathrm{inst}},\; C_{\mathrm{enc}},\; C_{\mathrm{dec}},\; q_{\mathrm{cold}},\; q_{\mathrm{side}},\; q_{\mathrm{ans}},\; D_{\mathrm{late}},\; \mathcal{L}\big),
+\end{equation}
+augmented by a lease's held payload-time product (bit-ticks) whenever rollback deletion latency is explicitly charged (R189--R190). Each component has a strict operational meaning:
+\begin{itemize}
+  \item $B$ denotes hard committed per-record archive bits (fixed width; shorter outputs are zero-padded so label lengths never act as unpriced prefix codes);
+  \item $W$ denotes maximum live data-bearing working bits crossing a causal streaming cut or literal persistence barrier (R186, R303-C);
+  \item $K_{\mathrm{inst}}$ denotes offline-installed codebook, parity-check matrix, or action-table bits (separate from per-record $B$, preventing hidden table overhead from masquerading as small runtime memory);
+  \item $C_{\mathrm{enc}}, C_{\mathrm{dec}}$ count declared field operations, table lookups, and register updates at sealing and decoding;
+  \item $q_{\mathrm{cold}}$ counts binary probes into the frozen archive $M$;
+  \item $q_{\mathrm{side}}$ counts paid pre-action calibration, pilot, or diagnostic queries (including physical coordinate reads $t$ in R301/R303-B2 and matched pairs in R189--R190);
+  \item $q_{\mathrm{ans}}$ counts the downstream target-answering or production-reference query;
+  \item $D_{\mathrm{late}}$ is the hard deadline tick after which unrecovered payload cannot be rescued;
+  \item $\mathcal{L}$ is the declared task excess loss, minimax error probability, or unsafe-release probability.
+\end{itemize}
+Across all rounds, independent roots, payload-dependent routing headers, reset authorizations, and resynchronization flags are never treated as uncharged side channels. Logical bit counts and bit-tick leases are mathematical units, not measured device joules.
+
+\subsection{Architecture of the Monograph}
+Section~\ref{sec:r141} develops the crossed-reference overwrite frontier (R141), Gaussian persistence calibration and grouped-polarity selective tags, the one-shot positive-noise timing law together with its four-block and $64$-block counterexamples and scoped conditional-entropy lower bound, R140's paired selection-vs-abstraction fault twins, and the R150 three-contract clip. Section~\ref{sec:r184} treats R184--R197 in full: endogenous continuation sufficiency, the McEliece--Posner and Ahlswede Cartesian covering reduction (with the R195 $C_5$ normal-vs-OR product-box proof), the R186 one-pass causal codec, R187 cold-read affine descent, R188 matched nullable tickets, R189--R190 irreversible rollback and adaptive noisy stopping, and R194--R197 expected-cost vs.\ hard-cap separations. Section~\ref{sec:r200} proves the R198--R200 law--address--reply separations, analyzes the full $64$-tuple counterfactual ledger, and states the R200 open question solved in Paper~05. Section~\ref{sec:r303} synthesizes and proves the key mechanisms across R279--R300, proves R301's adaptive subspace exponent gap, R302's certified destructive frontier, and all five parts (A1, A2, B1, B2, C) of R303's coupled destructive frontier. Section~\ref{sec:p4-verify} provides the complete Lean~4.37.0 theorem inventory across all $25$ R279--R303 files, the Python exact rational audit matrix, and the fail-closed empirical firewall.
+
+%======================================================================
+\section{Crossed-Reference Overwrite Frontiers and Trusted Evidence Timing (R140, R141, R150)}
+\label{sec:r141}
+%======================================================================
+
+\subsection{Crossed-Reference Model and Archive--Audit Law (R141 §2)}
+Let $A, B \in \F_Q^m$ be two payload streams over a finite field $\F_Q$. Before seeing $(A,B)$ or the late operating mode $c$, an encoder may receive a payload-independent early certificate $h$ (e.g., partial certified information about an old phase mask). Using $h$, the encoder compresses $(A,B)$ into a single common archive $M$ of $B^*$ field words and then loses all direct access to $(A,B)$.
+
+After sealing, a late case $c$ compatible with $h$ is revealed to the decoder. The case $c$ specifies: (i) which stream ($A$ or $B$) is requested; (ii) a subset of visible coordinate positions $V_c \subseteq [m]$ with $e_c := m - |V_c|$ erased coordinates; and (iii) an affine legal phase-mask space $z_c + W_c \subseteq \F_Q^m$, with projected dimension $r_c := \dim(\proj_{V_c} W_c)$. If stream $A$ is requested, the receiver observes the opposite-stream masked ticket
+\[
+  U_A = B_{V_c} + z_{V_c}, \qquad z \in z_c + W_c,
+\]
+and symmetrically if $B$ is requested the receiver observes $U_B = A_{V_c} + z_{V_c}$. In addition, the receiver may purchase up to $K$ \emph{adaptive} exact coordinate audits of the phase vector $z$: each audit queries one coordinate $i \in [m]$ (chosen adaptively as a deterministic or randomized function of $M$, $h$, $c$, the visible ticket $U$, and prior audit replies) and receives $z_i$. Every legal $(h,c)$ pair must support all $(A,B) \in \F_Q^m \times \F_Q^m$ with zero error, and case metadata $c$ cannot smuggle payload bits.
+
+\begin{theorem}[Crossed-Reference Archive--Audit Law; R141 Theorem 1]\label{thm:r141-main}
+Against arbitrary nonlinear archive encoders and arbitrary adaptive $K$-audit strategies, the exact zero-error common archive width is
+\begin{equation}\label{eq:r141-bstar}
+  B^* = m + \max_c \big[e_c + (r_c - K)_+\big] \quad \text{field words},
+\end{equation}
+attained over sufficiently large $\F_Q$ ($Q - 1 > \#\text{cases}$) by a single linear seal $M = (A + B,\, H B)$ where $H$ is injective on all residual uncertainty subspaces.
+\end{theorem}
+
+\begin{proof}
+\emph{Converse.} Fix a legal pair $(h,c)$ and place an independent uniform prior over payloads $(A,B) \in \F_Q^m \times \F_Q^m$ and phase masks $z \in z_c + W_c$. Without loss of generality, suppose case $c$ requests stream $A$, so the receiver sees $U_A = B_{V_c} + z_{V_c}$ (the $B$-request case is symmetric). Since $z$ is uniform on the affine space $z_c + W_c$ and $B$ is uniform on $\F_Q^m$ independently of $A$, conditioned on a single realized visible ticket $U_A = u$, the visible projection $z_{V_c}$ can take $Q^{r_c}$ equally likely values (fixing $B_{V_c} = u - z_{V_c}$ uniquely once $z_{V_c}$ is fixed), while the $e_c$ erased coordinates $B_{V_c^c}$ remain completely free and uniform over $\F_Q^{e_c}$, and $A \in \F_Q^m$ remains completely free. Hence the conditional joint uncertainty of $(A,B)$ given $U_A = u$ is exactly $m + e_c + r_c$ field words.
+
+Now suppose an arbitrary encoder/decoder pair (possibly randomized with shared independent coins, which we may condition on and fix for a zero-error finite family) achieves zero error on $(h,c)$ using an archive $M$ of $B^*$ words and an adaptive audit transcript of $K$ field words. Given $(A, M)$ and the visible ticket $U_A$, a mathematical verifier can \emph{simulate one legal counterpart audit transcript} by setting the opposite payload to the already-recovered $A$, selecting any phase mask $\tilde{z} \in z_c + W_c$ compatible with $U_A$ and the already-observed audit answers, and feeding the resulting deterministic coordinate replies to the decoder's adaptive query rule. Notice that these simulated audit answers are purely deterministic functions of $(A, M, h, c, U_A)$ and the fixed coins; this does not grant access to a second physical ticket. By zero-error correctness of the decoder on the legal instance $(A, \tilde{z})$, the simulated execution must recover $B$ uniquely. Consequently, the archive $M$ plus the padded $K$-word audit-answer transcript determines $(A, B)$ given $U_A$ (adaptive query addresses generated sequentially from already-known quantities cannot inject additional entropy). Thus
+\[
+  B^* + K \ge m + e_c + r_c \implies B^* \ge m + e_c + r_c - K.
+\]
+Even if all phase uncertainty were granted for free (reducing $r_c$ to $0$), the $e_c$ erased coordinates of $B$ and the $m$ coordinates of $A$ still leave joint uncertainty $m + e_c$ given $U_A$, so $B^* \ge m + e_c$. Combining both bounds yields $B^* \ge m + e_c + (r_c - K)_+$ for every case $c$, and maximizing over $c$ establishes the converse. (For any non-affine legal phase family $\mathcal{Z}_c$, the identical uniform-prior argument replaces $r_c$ by $\log_Q |\proj_{V_c} \mathcal{Z}_c|$.)
+
+\emph{Achievability.} Let $k := \max_c [e_c + (r_c - K)_+]$. For each case $c$, choose a basis of $\proj_{V_c} W_c$ and select $\min(K, r_c)$ coordinate pivots in $V_c$ whose audit values uniquely determine a maximal linearly independent subset of visible phase directions. Auditing those $\min(K, r_c)$ coordinates leaves an affine residual uncertainty subspace $U_c^{\mathrm{res}} \subseteq \F_Q^m$ for the opposite payload (comprising the $e_c$ erased coordinates plus the $(r_c - K)_+$ residual visible phase directions) of dimension $d_c := e_c + (r_c - K)_+ \le k$. We seek a single $k \times m$ matrix $H$ over $\F_Q$ whose kernel intersects every $U_c^{\mathrm{res}}$ trivially, i.e., $\ker(H) \cap U_c^{\mathrm{res}} = \{0\}$ for all $c$.
+
+Draw $H \in \F_Q^{k \times m}$ uniformly at random. Fix a case $c$ and any nonzero vector $v \in U_c^{\mathrm{res}} \setminus \{0\}$; since $\Prb(Hv = 0) = Q^{-k}$ and scalar multiples of $v$ share the same null event, union-bounding over the $(Q^{d_c} - 1)/(Q - 1)$ one-dimensional subspaces of $U_c^{\mathrm{res}}$ gives failure probability at most
+\[
+  \frac{Q^{d_c} - 1}{Q - 1} \cdot Q^{-k} \le \frac{Q^k - 1}{(Q-1) Q^k} < \frac{1}{Q - 1}.
+\]
+Union-bounding over all cases $c$, if $Q - 1 > \#\text{cases}$ then at least one matrix $H$ is simultaneously injective on every $U_c^{\mathrm{res}}$.
+
+The encoder seals $M := (A + B,\, H B) \in \F_Q^m \times \F_Q^k$, totaling $m + k = m + \max_c[e_c + (r_c - K)_+]$ words. Notice that the choice of $H$ and the sealed archive $M$ do not depend on the late case $c$. At decoding time:
+\begin{itemize}
+  \item If $A$ is requested, the receiver uses its visible ticket $B_{V_c} + z_{V_c}$ and $\min(K,r_c)$ phase audits to locate $B$ in a coset $b_0 + U_c^{\mathrm{res}}$, then recovers $B$ uniquely from $HB = H b_0 + H(B - b_0)$ since $H$ is injective on $U_c^{\mathrm{res}}$, and finally outputs $A = (A + B) - B$.
+  \item If $B$ is requested, the receiver computes $HA = H(A + B) - HB$ directly from $M$, recovers $A$ from its coset in $U_c^{\mathrm{res}}$ and $HA$, and outputs $B = (A + B) - A$. \qedhere
+\end{itemize}
+\end{proof}
+
+Note the explicit accounting boundary of Theorem~\ref{thm:r141-main}: the installed matrix $H$, case/audit addresses, audit reply transmission, and linear-system solve scratch are separately accounted and excluded from the ``archive words'' count $B^*$.
+
+\subsection{Exact Overwrite Corollary and Failure of Diminishing Returns (R141 §2)}
+\begin{corollary}[Exact Overwrite Corollary; R141]\label{cor:r141-overwrite}
+Partition $m = 2t$ into two $t$-word halves (left and right), and allow \emph{any} (possibly nonlinear) payload-independent early certificate $h$ of at most $b \le m$ field words about the old phase $z_{\mathrm{old}} \in \F_Q^m$, available to both encoder and receiver. After sealing, an adversary may overwrite either half of $z_{\mathrm{old}}$ with an arbitrary fresh $t$-word mask, disclosing in $c$ which half was overwritten, while the full masked ticket ($V_c = [m]$, $e_c = 0$) is visible.
+\begin{enumerate}
+  \item Over \emph{every} finite field $\F_Q$, the exact worst-case zero-error archive width is
+  \begin{equation}\label{eq:r141-late-overwrite}
+    B^*_{\mathrm{late\text{-}ov}}(m, b, K) = m + \big(m - \lfloor b/2 \rfloor - K\big)_+.
+  \end{equation}
+  \item If the half-to-be-overwritten is disclosed \emph{before} issuing the same $b$-word certificate $h$, the exact optimum drops to
+  \begin{equation}\label{eq:r141-early-overwrite}
+    B^*_{\mathrm{early\text{-}ov}}(m, b, K) = m + \big(\max(t, m - b) - K\big)_+.
+  \end{equation}
+  \item At $t = 1, K = 0$ ($m = 2$), a $1$-word early certificate yields \emph{zero} worst-case savings ($2 + 2 = 4$ words), whereas a $2$-word certificate saves $1$ full word ($2 + 1 = 3$ words)---an exact finite refutation of diminishing returns.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\emph{Converse for \eqref{eq:r141-late-overwrite}.} Since $h$ maps $\F_Q^m$ into at most $Q^b$ certificate values, by pigeonhole there exists a certificate fiber $S \subseteq \F_Q^m$ of size $|S| \ge Q^{m-b}$. Let $S_L, S_R \subseteq \F_Q^t$ be the projections of $S$ onto the left and right $t$-word halves. Because $S \subseteq S_L \times S_R$, we have $|S_L| \cdot |S_R| \ge |S| \ge Q^{m-b}$, so $\max(|S_L|, |S_R|) \ge Q^{(m-b)/2}$. Since $|S_L|$ and $|S_R|$ are integers, if the adversary leaves the larger half intact and overwrites the other half completely (multiplying by $Q^t$), at least one of the two overwrite cases $c \in \{L, R\}$ faces a non-affine legal mask family $\mathcal{Z}_c$ of cardinality at least $Q^{t + (m-b)/2}$. Applying the non-affine version of Theorem~\ref{thm:r141-main} requires $B^* \ge m + \lceil t + (m-b)/2 \rceil - K$ whenever positive. Because $m = 2t$, $\lceil t + (2t - b)/2 \rceil = 2t - \lfloor b/2 \rfloor = m - \lfloor b/2 \rfloor$, proving the lower bound $m + (m - \lfloor b/2 \rfloor - K)_+$.
+
+\emph{Converse for \eqref{eq:r141-early-overwrite}.} When the overwritten half is disclosed before issuing $h$, say the left half is overwritten, the right-half projection $S_R$ of the largest fiber $S$ satisfies $|S_R| \ge |S| / Q^t \ge Q^{m-b-t} = Q^{t-b}$, and of course $|S_R| \ge 1$. Overwriting the left half multiplies the residual family by $Q^t$, giving size at least $Q^t \max(1, Q^{t-b}) = Q^{\max(t, m-b)}$, which proves $m + (\max(t, m-b) - K)_+$.
+
+\emph{Achievability over \emph{every} field $\F_Q$.} In the late-overwrite contract, the early certificate $h$ simply reports $\lfloor b/2 \rfloor$ coordinates of the left half of $z_{\mathrm{old}}$ and $\lfloor b/2 \rfloor$ coordinates of the right half. In the early-overwrite contract, $h$ reports $\min(b, t)$ coordinates of the surviving half. In either case, after the adversary overwrites one half and the receiver performs $K$ audits on the uncertified coordinates (prioritizing the surviving uncertified slots if $K \le m - \lfloor b/2 \rfloor$ or $\max(t,m-b)$), only two coordinate-subspace uncertainty sets $U_L, U_R \subseteq \F_Q^m$ can occur, each of dimension $d = (m - \lfloor b/2 \rfloor - K)_+$ (late) or $d = (\max(t,m-b)-K)_+$ (early). Unlike general multi-case Theorem~\ref{thm:r141-main}, \emph{two} coordinate subspaces $U_L, U_R$ of equal dimension $d$ always admit a common injective $d \times m$ matrix $H$ over \emph{every} field $\F_Q$ (including $\F_2$): assign one identity row to each coordinate in $U_L \cap U_R$, and pair each exclusive coordinate of $U_L \setminus U_R$ with a distinct exclusive coordinate of $U_R \setminus U_L$ on the remaining $d - |U_L \cap U_R|$ rows (summing the paired coordinates). Evaluating at $t=1, K=0$ gives $B^*_{\mathrm{late\text{-}ov}}(2,b,0) = 4, 4, 3$ for $b=0,1,2$ respectively, verified exhaustively in \texttt{r141/reproduce.py} (\texttt{t1\_late\_overwrite\_widths}, Table~\ref{tab:r141-overwrite}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact $t=1$ ($m=2$) late-overwrite vs.\ early-overwrite archive widths (words) from \texttt{r141/reproduce.py}.}\label{tab:r141-overwrite}
+\begin{tabular}{@{}c ccc ccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Late overwrite ($c$ after $h$)}} & \multicolumn{3}{c}{\textbf{Early overwrite ($c$ before $h$)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Early cert.\ $b$} & $K=0$ & $K=1$ & $K=2$ & $K=0$ & $K=1$ & $K=2$ \\
+\midrule
+$b=0$ & $4$ & $3$ & $2$ & $4$ & $3$ & $2$ \\
+$b=1$ & $\mathbf{4}$ & $3$ & $2$ & $\mathbf{3}$ & $2$ & $2$ \\
+$b=2$ & $\mathbf{3}$ & $2$ & $2$ & $\mathbf{3}$ & $2$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Certificate Provenance: Gaussian Persistence and Grouped Polarity Tags (R141 §3)}
+Theorem~\ref{thm:r141-main} assumes that the early certificate $h$ and late audits genuinely describe the active phase regime. R141 §3 establishes how trusted qualification certificates are earned and priced in two distinct models.
+
+\begin{proposition}[Persistence Identification via Gaussian Sign Products; R141 §3]\label{prop:r141-gauss}
+Suppose each fresh root yields a standardized pair $(Y, U)$ jointly normal with correlation $\theta\rho$ ($0 < \rho \le 1/2$), where $U \sim \mathcal{N}(0,1)$ is nuisance-only, and $\theta \in \{\pm 1\}$ is either one fixed unknown persistent sign across all roots (world $H_{\mathrm{pers}}$) or an independently redrawn fair Rademacher sign on each root (world $H_{\mathrm{reset}}$).
+\begin{enumerate}
+  \item Under a fair prior on $\theta$, every single-root marginal distribution $(Y, U)$ in $H_{\mathrm{pers}}$ is identical to $H_{\mathrm{reset}}$; unmatched single-channel roots are uninformative in both worlds.
+  \item Across $n$ independently matched pairs $(Y_i, U_i)$, the sign-product statistic $S_i := \mathrm{sgn}(Y_i)\,\mathrm{sgn}(U_i) \in \{\pm 1\}$ satisfies $\E[S_i] = \pm \frac{2}{\pi}\arcsin\rho$ in $H_{\mathrm{pers}}$ versus $0$ in $H_{\mathrm{reset}}$. Hence Hoeffding's inequality certifies persistence to error $\delta$ using $n = O(\rho^{-2}\log(1/\delta))$ matched roots.
+  \item Conversely, a symmetric KL bound gives $D(P_+ \,\|\, \frac{1}{2}(P_+ + P_-)) \le \rho^2 / (1-\rho^2)$, yielding a matching $\Omega(\rho^{-2}\log(1/\delta))$ sample lower bound for testing the persistence declaration event.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), under $H_{\mathrm{reset}}$ the joint density of $(Y, U)$ on a single root is $\frac{1}{2} P_+ + \frac{1}{2} P_-$, where $P_\pm$ is the bivariate normal density $\mathcal{N}(0, [\begin{smallmatrix}1&\pm\rho\\\pm\rho&1\end{smallmatrix}])$; under $H_{\mathrm{pers}}$ with a fair prior on $\theta$, the marginal law of any single root is identically $\frac{1}{2}P_+ + \frac{1}{2}P_-$. Meanwhile, $Y$ and $U$ individually have marginal $\mathcal{N}(0,1)$ regardless of $\theta$, so unmatched single-channel observations carry zero Fisher or KL divergence.
+
+For (2), write $Y_i = \theta\rho U_i + \sqrt{1-\rho^2}\,Z_i$ with $Z_i \sim \mathcal{N}(0,1)$ independent of $U_i$. By circular symmetry of $(U_i, Z_i)$ in polar coordinates $(r,\phi)$, $\mathrm{sgn}(Y_i)\mathrm{sgn}(U_i) = +1$ iff the polar angle $\phi$ avoids the wedge of angular width $2\arccos(\rho)$ where $\theta\rho\cos\phi + \sqrt{1-\rho^2}\sin\phi$ has opposite sign to $\cos\phi$; more directly, Sheppard's quadrant theorem gives $\Prb(\mathrm{sgn}(Y_i) = \mathrm{sgn}(U_i) \mid \theta) = \frac{1}{2} + \frac{1}{\pi}\arcsin(\theta\rho)$, whence $\E[S_i \mid \theta] = \frac{2}{\pi}\theta\arcsin\rho$. Under $H_{\mathrm{reset}}$, $\E[S_i] = 0$. Since $S_i \in \{\pm 1\}$ are independent across $n$ matched roots, $|\frac{1}{n}\sum_{i=1}^n S_i|$ concentrates around $|\frac{2}{\pi}\arcsin\rho| \ge \frac{2}{\pi}\rho$ (vs.\ $0$ under $H_{\mathrm{reset}}$); Hoeffding's inequality gives failure probability $\le 2\exp(-n \cdot (\frac{1}{\pi}\arcsin\rho)^2 / 2) \le \delta$ at $n = O(\rho^{-2}\log(1/\delta))$.
+
+For (3), let $M = \frac{1}{2}(P_+ + P_-)$. Writing $L := \ln(P_+/P_-)$ for the Gaussian log-likelihood ratio, direct quadratic-form integration gives $\E_{P_+}[L] = D(P_+ \| P_-) = \frac{2\rho^2}{1-\rho^2}$. Moreover, AM--GM yields $\frac{P_+ + P_-}{2} \ge \sqrt{P_+ P_-}$, hence $\ln\frac{P_+}{M} \le \ln\frac{P_+}{\sqrt{P_+ P_-}} = \frac{1}{2} L$ pointwise; taking expectation under $P_+$ gives $D(P_+ \| M) \le \frac{1}{2} D(P_+ \| P_-) = \frac{\rho^2}{1-\rho^2}$. For $n$ i.i.d.\ roots, data processing for the binary persistence test $\mathcal{E}$ yields $n D(P_+ \| M) \ge d(\Prb_{H_{\mathrm{pers}}}(\mathcal{E}) \| \Prb_{H_{\mathrm{reset}}}(\mathcal{E})) = \Omega(\log(1/\delta))$, forcing $n = \Omega(\rho^{-2}\log(1/\delta))$. Note that matching before opening each root is mandatory, and a qualification log cannot predict arbitrary drift occurring after the last audited root.
+\end{proof}
+
+\begin{proposition}[Selective Historical Polarity Tags; R141 §3]\label{prop:r141-tags}
+In a grouped-polarity model, an independent fair hidden sign $S_g \in \{\pm 1\}$ flips all opposite-stream tickets in group $g$, while ticket vector $U_g$ is independent of $S_g$.
+\begin{enumerate}
+  \item Purchasing $K$ exact historical tags $S_g$ after observing $U$ yields conditional group mutual information $I_g(U) = I(S_g ; \text{opposite signs in } g \mid U_g) \le 1$ bit beyond the known-polarity conditional entropy. Conditioned on $U$ and revealed tags, unaudited groups remain independent, so selecting the $K$ groups with largest $I_g(U)$ minimizes remaining conditional entropy exactly.
+  \item With a common bin, decoding succeeds under either legal contract at rate $1 + \max_m H_m$ (where $H_m$ is the mode-conditional entropy per record), whereas a wrong per-record-reset approximation can demand $2$ bits/root despite identical individual marginals (while unknown coherent polarity costs only $1$ extra bit per group).
+  \item Separately, for $K$ distinct qualification tags placed across independent groups of maximum length $L$ with grouped false-withholding cap $\alpha$, any adaptive past-dependent tag placement spans at least $\lceil K/L \rceil$ distinct groups and achieves optimal reset false-certification probability $(1-\alpha)2^{-K + \lceil K/L\rceil}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), group independence of $(S_g, \text{opposite signs in } g, U_g)$ ensures that revealing $S_g$ changes the entropy of group $g$ alone by $-I_g(U)$ and leaves all other groups unaffected; because $H(S_g) = 1$, $I_g(U) \le 1$, and tag outcomes cannot alter the ranking of $I_g(U)$ across unqueried independent groups. For (3), within any group $g$ visited $k_g \le L$ times at distinct positions, the first query inside $g$ fixes $S_g$ under the persistent hypothesis and matches the reset hypothesis with probability $1$, whereas each of the remaining $k_g - 1$ compatible independent positions doubles the likelihood ratio under persistent vs.\ reset (reset draws an independent fair coin on each position, matching probability $1/2$). Over $r \ge \lceil K/L \rceil$ visited groups with $\sum_{g=1}^r k_g = K$, there are $\sum_{g=1}^r (k_g - 1) = K - r \le K - \lceil K/L \rceil$ confirming repetitions, so any accepting transcript occurs under reset with likelihood $\ge 2^{-(K - r)} \ge 2^{-K + \lceil K/L \rceil}$ relative to persistent acceptance mass $1-\alpha$, attained by packing full size-$L$ groups.
+\end{proof}
+
+\subsection{One-Shot Positive-Noise Timing Law and Block Counterexamples (R141 §4, R140, R150)}
+We now move from worst-case zero error to expected $0$--$1$ risk under positive phase noise. Let $A, B$ be independent fair bits, and let late side information be $U = B \oplus P$ (when $A$ is requested) or $U = A \oplus P$ (when $B$ is requested), where $P \in \{0,1\}$ is independent of $(A,B)$ conditional on a context $H = h$ with $p_h := \Prb(P=1 \mid H=h) \le 1/2$. One optional paid noisy phase flag returns $W = P \oplus N$, $N \sim \bern(\varepsilon)$, $\varepsilon \in [0, 1/2]$. A single \emph{one-shot} bit $M \in \{0,1\}$ must be sealed before knowing whether $A$ or $B$ is requested. The context $H$ is revealed to both encoder and decoder either \emph{before} sealing (early-$H$) or \emph{after} sealing (late-$H$). Write $\delta_h := \E[\min(\Prb(P=1\mid h, W),\, 1-\Prb(P=1\mid h, W)) \mid h]$ for the post-seal MAP phase error ($\delta_h = \min(p_h, \varepsilon)$ for one $\BSC(\varepsilon)$ tag, or $p_h$ with no tag).
+
+\begin{theorem}[One-Shot Positive-Noise Archive Timing Law; R141 Theorem 2 / R140]\label{thm:r141-oneshot}
+Under a single $1$-bit archive ($B = 1$) and worst-mode $0$--$1$ expected risk over the two modes $\{A\text{-req}, B\text{-req}\}$:
+\begin{equation}\label{eq:r141-oneshot}
+  R^*_{\mathrm{early}\text{-}H} = \E_h\big[\min(\delta_h,\, 1/4)\big], \qquad
+  R^*_{\mathrm{late}\text{-}H} = \min\!\big(\E_h[\delta_h],\, 1/4\big).
+\end{equation}
+Archiving two bits ($B=2$) reduces risk to $0$ without any phase audit.
+\end{theorem}
+
+\begin{proof}
+Every deterministic Boolean map $f : \{0,1\}^2 \to \{0,1\}$ on $(A,B)$ falls into one of four symmetry classes (up to relabeling $0 \leftrightarrow 1$ of $M$):
+\begin{enumerate}
+  \item \emph{Constant} ($M \equiv 0$): no payload information is retained; both modes suffer risk $(1/2, 1/2)$.
+  \item \emph{Single-bit copy} ($M = A$ or $M = B$): one mode gets exact recovery ($0$ risk) while the other receives only $U$ about the wrong bit (risk $1/2$), yielding $(0, 1/2)$ or $(1/2, 0)$.
+  \item \emph{Parity} ($M = A \oplus B$ or $A \oplus B \oplus 1$): decoding computes $M \oplus U = \text{target} \oplus P$ and applies the MAP estimate of $P$ given $(h, W)$, yielding exact symmetric risk $(\delta_h, \delta_h)$.
+  \item \emph{Singleton / OR / AND} ($M = \mathbf{1}\{A=B=1\}$ and symmetric variants): if $M = 1$, both bits are $1$ (risk $0$); if $M = 0$, the remaining three equiprobable pairs $(0,0),(0,1),(1,0)$ leave the target bit equal to $0$ with probability $2/3$ and $1$ with probability $1/3$. Even with full knowledge of $(U, h, W)$ about the opposite bit, the joint mass where the target equals $0$ given $(M=0, U, h, W)$ is at least the joint mass where it equals $1$: specifically, conditioned on $M=0$ and $P=p$, $(A,B) \in \{(0,0), (0,1), (1,0)\}$; if $U \oplus p = 1$ (opposite bit is $1$), the target must be $0$, whereas if $U \oplus p = 0$ (opposite bit is $0$), $(0,0)$ and $(1,0)$ give equal $1/2$ mass for target $0$ vs.\ $1$. Averaged over $(h, W)$ and $(A,B)$, predicting $0$ on $M=0$ errs only on the single pair $(1,0)$ (for mode $A$) or $(0,1)$ (for mode $B$), giving exact risk $(1/4, 1/4)$ independent of $\delta_h$.
+\end{enumerate}
+Since the worst-case risk over the two modes is at least their average $\frac{1}{2}(R_A + R_B)$, constant and copy maps both have average risk $\ge 1/4$, while parity achieves $(\delta_h, \delta_h)$ and singleton achieves $(1/4, 1/4)$. Even if the encoder and decoder share an independent random seed, conditioning on the seed reduces the randomized scheme to a mixture of deterministic maps; under early-$H$, the encoder may pick parity when $\delta_h < 1/4$ and singleton when $\delta_h \ge 1/4$, achieving $\E_h \min(\delta_h, 1/4)$. Under late-$H$, the archive choice $M(A,B)$ is independent of $H$, so any mixture over deterministic maps gives average risk $\ge \min(\E_h[\delta_h], 1/4)$, achieved by committing globally to parity if $\E_h[\delta_h] \le 1/4$ and to singleton otherwise.
+\end{proof}
+
+Table~\ref{tab:r140-frontier} compiles the concrete finite separations verified in \texttt{r140/harness.py} and \texttt{r141/reproduce.py} for equiprobable contexts $p_C \in \{1/16, 3/8\}$ ($\E_h[p_h] = 7/32$). When $H$ flips with probability $1/4$ (noisy context classifier, no phase tag), posterior risks become $\frac{3}{4}\cdot\frac{1}{16} + \frac{1}{4}\cdot\frac{3}{8} = \frac{9}{64}$ and $\frac{1}{4}\cdot\frac{1}{16} + \frac{3}{4}\cdot\frac{3}{8} = \frac{19}{64}$, raising early-$H$ from $5/32 = 20/128$ to $\frac{1}{2}(\frac{9}{64} + \frac{1}{4}) = 25/128$ while late-$H$ remains $7/32$.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Exact R140/R141 one-shot positive-noise frontier ($B=1$, equiprobable $p_C \in \{1/16, 3/8\}$).}\label{tab:r140-frontier}
+\begin{tabularx}{\linewidth}{@{}l cc X@{}}
+\toprule
+\textbf{Phase-audit / context regime} & \textbf{Early-$H$ minimax} & \textbf{Late-$H$ minimax} & \textbf{Optimal early vs.\ late map} \\
+\midrule
+No phase tag ($W$ absent) & $\mathbf{5/32}$ & $\mathbf{7/32}$ & Early: parity / singleton; Late: parity \\
+Weak phase tag ($\varepsilon = 3/10$) & $\mathbf{5/32}$ & $\mathbf{29/160}$ & Early: parity / singleton; Late: parity \\
+Strong phase tag ($\varepsilon = 1/8$) & $\mathbf{3/32}$ & $\mathbf{3/32}$ & Both: parity everywhere \\
+Trusted perfect paid tag ($\varepsilon = 0$) & $\mathbf{0}$ & $\mathbf{0}$ & Both: parity everywhere \\
+No phase tag, noisy $H$ (flip $1/4$) & $\mathbf{25/128}$ & $\mathbf{7/32}$ & Posterior risks $9/64, 19/64$ \\
+Two-bit raw archive ($B=2$, no tag) & $\mathbf{0}$ & $\mathbf{0}$ & Store $(A,B)$ directly \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Crucially, Theorem~\ref{thm:r141-oneshot} is a \emph{one-shot per-root deadline theorem}, not a per-symbol rate-1 converse over multi-root blocks. R141 §4 proves two explicit block counterexamples and one scoped conditional-entropy lower bound:
+
+\begin{proposition}[Block Counterexamples and Scoped Block Lower Bound; R141 §4]\label{prop:r141-block}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Four-root deterministic block ($m=4, R=1$):} Group $4$ independent pairs $(A_1,\dots,A_4)$ and $(B_1,\dots,B_4)$ and seal $2$ bits per stream: $(\mathrm{maj}(A_1,A_2,A_3), A_4)$ and $(\mathrm{maj}(B_1,B_2,B_3), B_4)$, totaling $4$ bits (rate $1$) with zero $H$ or $W$ usage. Decoding outputs three copies of the majority bit plus the exact fourth bit. A fair triple incurs $1$ mistake with probability $3/4$ and $0$ otherwise, so the mean per-bit error in both modes is $\frac{1}{4} \cdot \frac{3}{4} = \mathbf{3/16} < 7/32$ (breaking the late-$H$ one-shot optimum).
+  \item \emph{64-root Hamming covering existence ($m=64, R=1$):} For $m=64$, use separate $32$-bit indices into a random binary covering code of radius $9$ for each stream. The radius-$9$ Hamming ball has volume $V = \sum_{i=0}^{9}\binom{64}{i} = 32{,}671{,}244{,}073 > 7 \cdot 2^{32}$. For any fixed $64$-bit word, a uniform random codeword misses the ball with probability $1 - V/2^{64}$, so across $2^{32}$ codewords the miss probability is $\le (1 - V/2^{64})^{2^{32}} \le \exp(-V/2^{32}) < e^{-7} < 1/1000$ (since $e > 2.7$ and $2.7^7 > 1000$). Thus there exists a fixed $32$-bit codebook achieving per-bit risk $< 9/64 + 1/1000 < \mathbf{5/32}$ on both streams (breaking even the early-$H$ one-shot optimum; asymptotically $h_2^{-1}(1/2) \approx 0.11003$).
+  \item \emph{Scoped block lower bound:} For i.i.d.\ roots with stationary side law $Q_B = (U_B, H, W_B)$ and $Q_A = (U_A, H, W_A)$ where $h_{\mathrm{eff}} := H(P \mid H, W)$, independence yields $H(A^m, B^m \mid Q_B^m) = m(1 + h_{\mathrm{eff}})$. Any archive $M$ of $mR$ bits with average bit errors $D_A, D_B \le 1/2$ satisfies $H(A^m \mid M, Q_B^m) \le m h_2(D_A)$. Conditioning on the \emph{true} $(A^m, H^m)$, $Q_B^m$ depends only on $(A^m, H^m)$ and payload-independent noise, so $H(B^m \mid M, A^m, Q_B^m) \le H(B^m \mid M, A^m, H^m) \le H(B^m \mid M, Q_A^m) \le m h_2(D_B)$ (because side channels are not pooled). Hence
+  \[
+    R \ge 1 + h_{\mathrm{eff}} - h_2(D_A) - h_2(D_B).
+  \]
+  At $p_C \in \{1/16, 3/8\}$, $R=1$, no audit, this gives symmetric lower bound $0.05886705$ (leaving optimal early-vs-late block gap open in R141).
+\end{enumerate}
+\end{proposition}
+
+\subsection{Paired Adversarial Fault Twins (R140) and Three-Contract Clip (R150)}
+In R140, two distinct structural faults produce \emph{identical} observed transcripts $(U, W)$ and identical $1/2$ pooled error on $M = A \oplus B$ across all $128$ fault atoms:
+\begin{enumerate}
+  \item \textbf{Selection failure:} the supplied opposite source is a twin $B'$ from a different root, passing the valid phase abstraction relative to $B'$ ($U = B' \oplus P$). The evaluator checks demanded root ID vs.\ selected source ID, yielding \texttt{SOURCE\_MISMATCH} $= 1$ and relative phase residual $U \oplus B_{\mathrm{selected}} \oplus P = 0$.
+  \item \textbf{Abstraction failure:} the supplied source $B$ has the right root, but an unmodeled latent perturbation $F = B \oplus B'$ corrupts the phase abstraction ($U = B \oplus P \oplus F$). Here \texttt{SOURCE\_MISMATCH} $= 0$ while the phase residual $U \oplus B_{\mathrm{selected}} \oplus P = F$ equals $1$ with frequency $1/2$ (\texttt{ABSTRACTION\_RESIDUAL} $= 1/2$, \texttt{VALID\_ON\_ROOT} $= 1/2$).
+\end{enumerate}
+Whenever either independent truth log is missing, R140 mandates returning \texttt{NO\_COVERAGE} rather than attributing failure to representation or inference.
+
+Complementarily, R150 (\texttt{r150\_causal\_resource\_clip/}) bundles three distinct executable contracts under one frozen replay (\texttt{replay.py} matching \texttt{readout.json}):
+\begin{itemize}
+  \item \textbf{Timing-only crossed signs:} $m=4, k=2$, $2$ stored bits, $4$ paid opposite requests; early-mask parity achieves $1/4$ vs.\ fixed-pair late $3/8$ (and named-target control $1/4$ under both timings), contrasting with R144's asymptotic $D = 7/40$ separation (early $0.4542240787\dots$ vs.\ late $\ge 0.4564355568\dots$, and named target $1-h_2(D) = 0.3309841649\dots$).
+  \item \textbf{Adaptive balanced-path hierarchy:} $h=4$, $3$ membership calls (cap $4$), pooled marked error $1/8$; adaptive retains $3$ parity bits vs.\ static prefix $4$, mirroring R147's asymptotic separation $h + 2^{(1-2D)h}/(K+1)$ vs.\ linear adaptive at $K=h$ ($h=K=32, D=1/8$: certified static $\ge 29{,}052$ bits vs.\ adaptive $\le 24$ bits).
+  \item \textbf{Noisy membership vs.\ authorized matched reset:} $h=3$ authentic jam-then-honest ($2$ sessions, $6$ calls), wrong-root honest simulator rejected with $0$ calls, shared jam \texttt{NO\_PASS}, fresh-noise tape with $1$ backtrack ($70$ attempts under cap $120$), mirroring R148--R149 ($q^n$ all-jam event; at $h=64, q=0.5, D=0.01 \implies n=6$, $\le 75$ calls; shared upstream $\alpha=1/16$ gives linear floor $\alpha/2 = 0.03125$).
+\end{itemize}
+
+%======================================================================
+\section{Continuation Covers, Cold Addressing, and Irreversible Rollback (R184--R197)}
+\label{sec:r184}
+%======================================================================
+
+\subsection{Endogenous Continuation Sufficiency and Ternary Witness (R184)}
+Let $H$ be an observed early history (with unobserved environment variables $W$), irreversibly sealed into an archive $Z$, after which a late task $x$ arrives. A finite catalog $\mathcal{T}$ specifies syntactically executable \emph{continuation trees} $t$ (sequences of priced queries, outcome-dependent branches, refusals, and terminal actions). Let $L(h,x,t)$ denote the expected task loss plus declared query prices of executing $t$ given $(h,x)$, and let $\ell_*(h,x) := \min_{t \in \mathcal{T}(h,x)} L(h,x,t)$ be the full-history optimum. Because omitting data from $Z$ may remove a physical key or permission, the admissible catalog at $(z,x)$ must satisfy $\mathcal{T}(z,x) \subseteq \bigcap_{h:\Prb(h\mid z,x)>0} \mathcal{T}(h,x)$.
+
+\begin{proposition}[Two-Stage Excess-Regret Decomposition; R184]\label{prop:r184-excess}
+Define the pointwise regret $\reg_{h,x}(t) := L(h,x,t) - \ell_*(h,x)$. Against the full-history benchmark, any sealed archive $Z$ incurs exact Bayes cost excess
+\begin{equation}\label{eq:r184-excess}
+  \Delta(Z) = \E_{Z,x}\min_{t \in \mathcal{T}(Z,x)} \E\big[\reg_{H,x}(t) \mid Z, x\big].
+\end{equation}
+In particular, $\Delta(Z) = 0$ (zero excess) if and only if every positive-probability pair $(z,x)$ admits a \emph{single} lawful continuation tree $t^* \in \mathcal{T}(z,x)$ that is simultaneously optimal for every $h$ in the conditional support $\{h : \Prb(h\mid z,x) > 0\}$.
+\end{proposition}
+
+\begin{proof}
+Once $(Z,x)$ is observed, any decoder policy may randomize over $\mathcal{T}(Z,x)$, but since expected conditional cost is linear in mixture weights, a deterministic minimizer $t \in \mathcal{T}(Z,x)$ attains the conditional minimum $\min_{t \in \mathcal{T}(Z,x)} \E[L(H,x,t) \mid Z,x]$. Subtracting the full-history optimum $\E[\ell_*(H,x) \mid Z,x]$---which does not depend on $t$---inside the minimum and applying the law of total expectation yields \eqref{eq:r184-excess}. Because $\reg_{h,x}(t) \ge 0$ for all $t \in \mathcal{T}(Z,x) \subseteq \mathcal{T}(h,x)$, the nonnegative expectation $\Delta(Z)$ vanishes if and only if on every $(z,x)$ with $\Prb(z,x) > 0$, some $t^* \in \mathcal{T}(z,x)$ achieves $\reg_{h,x}(t^*) = 0$ on all $h$ with $\Prb(h \mid z,x) > 0$.
+\end{proof}
+
+\begin{example}[Ternary Witness Defeating Pairwise Compatibility; R184]\label{ex:r184-ternary}
+Let $H \in \{0,1,2\}$ be uniform, with no role in any past task, and let $W \in \{0,1\}$ be a fair hidden future bit. Three experiments $e_0, e_1, e_2$ each cost $c = 1/8$ (more generally $0 < c < 1/2$): in history $H = j$, experiment $e_j$ returns an independent fair coin, whereas both $e_a$ ($a \ne j$) report $W$ without error. At most one experiment may be bought (or the agent may abstain and guess at cost $1/2$).
+\begin{itemize}
+  \item Every single history has full-history optimum $c = 1/8$, and every \emph{pair} of histories $\{i,j\}$ shares an optimal experiment ($e_k$ for $k \notin \{i,j\}$); moreover, all experiment response marginals are fair $\{0,1\}$ in every history.
+  \item Yet no single experiment is optimal across all three histories $\{0,1,2\}$. Storing $1$ bit ($e_1$ if $H=0$, $e_0$ otherwise) achieves $c = 1/8$. Erasing $H$ ($B=0$) forces any bought experiment to return an unattached fair coin with probability $1/3$ (incurring error $1/2$ on that $1/3$ event, hence expected cost $c + 1/6 = 7/24 < 1/2$), raising optimal cost from $\mathbf{1/8}$ to $\mathbf{7/24}$.
+\end{itemize}
+\end{example}
+
+\subsection{Cartesian Covering Reduction, \texorpdfstring{$C_5$}{C5} Graph-Product Separation, and Literature Attribution (R185, R195)}
+Consider $n$ i.i.d.\ histories $H^n = (H_1,\dots,H_n) \in \mathcal{H}^n$ sealed into a hard archive $Z$. After sealing, an exogenous lane index $I \in [n]$ (with positive probability on every lane) and a local task context $x$ from lane $I$'s support are revealed, independent of hidden histories on other lanes. Let $\mathcal{C} \subseteq 2^{\mathcal{H}}$ be the downward-closed family of \emph{compatible} single-lane sets (sets $C$ admitting a single common optimal continuation tree for every local $x$ compatible with $C$).
+
+\begin{proposition}[Cartesian Product-Box Reduction and Primary-Literature Attribution; R185, R195]\label{prop:r185-cover}
+\leavevmode
+\begin{enumerate}
+  \item For $n$ exogenous lane-local copies, the exact minimum number of archive labels $M_n$ achieving zero excess ($\Delta(Z)=0$) is the integral cover number of $\mathcal{H}^n$ by Cartesian product boxes $C_1 \times \dots \times C_n$ with $C_i \in \mathcal{C}$.
+  \item Let $\tau^*$ be the fractional cover LP optimum of $(\mathcal{H}, \mathcal{C})$:
+  \[
+    \tau^* = \min\Big\{\sum_{C\in\mathcal{C}} u_C : u_C \ge 0,\; \sum_{C \ni h} u_C \ge 1\;\forall h\Big\}
+    = \max\Big\{\sum_{h\in\mathcal{H}} v_h : v_h \ge 0,\; \sum_{h\in C} v_h \le 1\;\forall C\Big\}.
+  \]
+  Then the asymptotic zero-excess archive rate is $\lim_{n\to\infty} \frac{\log_2 M_n}{n} = \log_2 \tau^*$ (specifically $\log_2(3/2) \approx 0.5849625$ bits/lane on the ternary witness where maximal compatible sets are $\{0,1\},\{0,2\},\{1,2\}$).
+  \item \emph{(Positive-excess ternary frontier.)} For uniform i.i.d.\ ternary histories and uniform exogenous lane selection at excess $D \in [0, 1/6]$ above $c$ ($p = 2D \in [0,1/3]$), the exact asymptotic rate is
+  \[
+    R(D) = \log_2 3 - h_2(2D) - (1 - 2D), \qquad 0 \le D \le 1/6 \quad (R(D)=0\text{ for } D \ge 1/6).
+  \]
+  \item \emph{(R195 exact attribution.)} This rate directly instantiates McEliece--Posner~\cite{mp1971} (Theorem~1: $\log_2(1/v)$ where $v = 1/\tau^*$ is the hide-and-seek game value) and Ahlswede~\cite{ahlswede1971} (Theorem~1 and §2B), with Ahlswede--Cai~\cite{ahlswedecai} Example~3 giving the identical two-lane ternary $3$-label cover $\{0,1\}^2, \{0,2\}^2, \{1,2\}^2$ (and positive average-error rate matching Shannon~\cite{shannon1959} with equality-indicator distortion).
+  \item \emph{(OR product-box vs.\ Witsenhausen normal/strong graph product.)} On the $5$-cycle $C_5$, the chromatic number of Witsenhausen's normal/strong square $C_5 \boxtimes C_5$ is $\mathbf{5}$, whereas the OR product-box square requires at least $\mathbf{7}$ labels.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1)} By Proposition~\ref{prop:r184-excess}, every fiber $F_z \subseteq \mathcal{H}^n$ of a zero-excess archive must serve every lane $i \in [n]$ and local context $x$. Since lane $i$'s local compatibility does not depend on other lanes, the coordinate projection $\proj_i(F_z)$ must lie in $\mathcal{C}$, so $F_z \subseteq \prod_{i=1}^n \proj_i(F_z)$ is contained in a compatible product box. Conversely, given any cover $\{B_1,\dots,B_M\}$ of $\mathcal{H}^n$ by compatible product boxes, assigning each $h^n \in \mathcal{H}^n$ the index of the first covering box $B_m$ yields a zero-excess $M$-label archive (independent private coins cannot beat deterministic covers for zero excess by fixing a valid coin outcome).
+
+\emph{(2)} For the lower bound, assign each $h^n \in \mathcal{H}^n$ weight $\prod_{i=1}^n v^*_{h_i}$ using an optimal dual vector $v^*$. Every product box $C_1 \times \dots \times C_n$ carries weight $\prod_{i=1}^n \sum_{h\in C_i} v^*_h \le 1$, whereas $\mathcal{H}^n$ carries total weight $(\sum_h v^*_h)^n = (\tau^*)^n$, forcing $M_n \ge (\tau^*)^n$. For the upper bound, normalize an optimal primal vector $u^*$ into a probability distribution $\mu(C) := u^*_C / \tau^*$ on $\mathcal{C}$ and draw $M = \lceil (\tau^*)^n (n \ln|\mathcal{H}| + 1)\rceil$ i.i.d.\ product boxes from $\mu^{\otimes n}$. Each fixed $h^n$ falls in a drawn box with probability $\prod_{i=1}^n \sum_{C\ni h_i} \mu(C) \ge (\tau^*)^{-n}$, so the expected number of uncovered words is at most $|\mathcal{H}|^n (1 - (\tau^*)^{-n})^M \le |\mathcal{H}|^n e^{-M (\tau^*)^{-n}} < 1$. Thus a deterministic cover of size $M$ exists, giving $\log_2 M_n \le n \log_2 \tau^* + O(\log n)$.
+
+\emph{(3)} On the ternary witness ($0 < c < 1/3$), abstaining can be replaced by a uniform random action without increasing averaged cost, so any decoded action vector $A^n$ incurs excess $D = \frac{1}{2n}\sum_{i=1}^n p_i$ where $p_i := \Prb(H_i = A_i)$. Conditioned on $A_i$, matching $H_i = A_i$ leaves $1$ value while mismatching leaves $2$ values, giving $H(H_i \mid A_i) \le h_2(p_i) + (1 - p_i)$. By independence of $H^n$, $I(H^n; M) \ge I(H^n; A^n) = n\log_2 3 - H(H^n \mid A^n) \ge \sum_{i=1}^n (\log_2 3 - h_2(p_i) - (1-p_i))$, and concavity of $h_2$ plus Jensen on $\frac{1}{n}\sum p_i = 2D$ gives the converse $R(D)$. For achievability, draw independent uniform action words $a \in \{0,1,2\}^n$; for any fixed $h^n$, the mismatch-bad count $N_{\mathrm{bad}}(a, h^n) = |\{i : a_i = h_i\}| \sim \bin(n, 1/3)$ satisfies $\Prb(N_{\mathrm{bad}} \le \lfloor 2Dn \rfloor) = 2^{-n[D_2(2D \| 1/3) + o(1)]}$ for $2D \le 1/3$. Direct algebra expands the binary KL divergence:
+\[
+  D_2(2D \,\|\, 1/3) = 2D\log_2\frac{2D}{1/3} + (1-2D)\log_2\frac{1-2D}{2/3} = \log_2 3 - h_2(2D) - (1-2D) = R(D),
+\]
+so random covering plus union bound over $3^n$ words achieves $R(D)$ for every history word simultaneously!
+
+\emph{(4)} For any probability law $\mu$ on $\mathcal{C}$, $v(\mu) := \min_h \sum_{C \ni h} \mu(C)$ satisfies $u_C := \mu(C)/v(\mu) \ge 0$ and $\sum_{C\ni h} u_C \ge 1$, giving $\tau^* \le 1/\max_\mu v(\mu)$; conversely normalizing any feasible cover $u$ yields $\max_\mu v(\mu) \ge 1/\tau^*$, proving $\tau^* = 1/v$ identically.
+
+\emph{(5)} On $C_5 = \{0,1,2,3,4\}$ (adjacent iff $(a-b)\bmod 5 \in \{\pm 1\}$), an independent set in the normal/strong square $C_5 \boxtimes C_5$ forbids two vertices from coinciding or being adjacent in both coordinates simultaneously. The five-coloring $c(w_0,w_1) = (w_0 + 2w_1) \bmod 5$ partitions $C_5^2$ into five independent sets of size $5$ (each of the form $\{(j, 2j+r \bmod 5)\}$), so $\chi(C_5 \boxtimes C_5) = 5$ (the classical Lov\'asz~\cite{lovasz1979} $\vartheta(C_5) = \sqrt{5}$ square). By contrast, a product-box cover of $C_5^2$ uses boxes $C_1 \times C_2$ where each $C_i \subseteq C_5$ is an independent set of $C_5$. Because $\alpha(C_5) = 2$, every product box covers at most $2 \times 2 = 4$ vertices of $C_5^2$, requiring at least $\lceil 25 / 4 \rceil = \mathbf{7}$ boxes (verified in \texttt{r195/audit.py}). Thus OR product-box covering strictly separates from Witsenhausen's~\cite{witsenhausen1976} normal graph product~\cite{koulgi2003} and Orlitsky--Roche~\cite{or2001}.
+\end{proof}
+
+Finite integral box covers on $n=1,2,3$ lanes require $[2, 3, 5]$ labels respectively (\texttt{r185/audit.json}), with $3$-lane witness $\{000, 110, 101, 011, 222\}$ and $6$-lane product-of-pairs witness $\{(x,x,y,y,z,z)\}$ using $27$ labels ($5$ bits vs.\ $6$).
+
+\subsection{One-Pass Causal Continuation Codec and Streaming Converse (R186)}
+\begin{proposition}[One-Pass Chunk Compiler and Zero-Carry Barrier; R186]\label{prop:r186-codec}
+For the $n$-lane ternary witness ($N$ lanes, chunk length $m$):
+\begin{enumerate}
+  \item A greedy set-cover compiler over $3^m$ action words covers at least a $(2/3)^m$ fraction of uncovered $3^m$ ternary words at each step, terminating in $M_m \le \lceil m (3/2)^m \ln 3\rceil + 1$ labels, with $b_m = \lceil\log_2 M_m\rceil \le m\log_2(3/2) + O(\log(m+1))$ bits per chunk (offline compilation $O(m \cdot 9^m)$ time, installed tables $3^m b_m + 2 M_m m$ bits). Choosing $m = \max(1, \lfloor \log_3\log_2 N \rfloor)$ achieves sealed length $N\log_2(3/2) + O(N\frac{\log(m+1)}{m} + m)$ in one pass with $O(\log\log N)$ local data-bearing register bits (maintaining radix-$3$ rank $z \leftarrow 3z + h$).
+  \item On $m = 6$ lanes using the R185 product-of-pairs cover, $M_6 = 27$ labels pack into $b_6 = 5$ archive bits/chunk (vs.\ $6$), with explicit ledger (\texttt{r186/audit.json}): $3{,}969$ installed table bits, $23$ conservative local logical register bits ($10$ rank + $2$ input + $3$ tick + $5$ label + $3$ output cursor), $729$ forward table lookups, $3{,}645$ committed writes, $21{,}870$ late cold-bit reads, and $4{,}374$ late lane accesses.
+  \item \emph{(Scoped streaming converse.)} With zero payload carry between arrivals and fixed per-tick output widths $w_i$ (no free variable-timing delimiters), $w_i \ge 1$ is forced. More generally, over any $m$-arrival burst emitting $t$ committed bits while holding $W$ live data-bearing bits, zero excess forces $t + W \ge m \log_2(3/2)$ (indeed $\ge \log_2 M_m$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), each ternary word $h \in \{0,1,2\}^m$ is covered by exactly $2^m$ action words $a$ (satisfying $a_j \ne h_j\;\forall j$). Thus across all remaining uncovered words $U_t$, the average number of words covered by a uniform action word is $|U_t| (2/3)^m$; picking a maximizer leaves $|U_{t+1}| \le (1 - (2/3)^m)|U_t| \le 3^m e^{-t(2/3)^m}$, which drops below $1$ once $t > m(3/2)^m \ln 3$. Table~\ref{tab:r186-ledger} gives the exact audited resource counts for $m = 2, 3, 4$ (greedy) and $m = 6$ (product-of-pairs). For (3), fix a prefix trajectory before the burst and any common future suffix after the burst; all $3^m$ burst words share at most $2^{t+W}$ distinct joint pairs of (emitted $t$-bit window, surviving $W$-bit live state). Each fiber must have single-coordinate projection size $\le 2$ (otherwise three incompatible choices share the identical future view), forcing each fiber to have size $\le 2^m$ and hence $2^{t+W} \ge M_m \ge (3/2)^m$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact R186 one-pass causal codec resource accounting (\texttt{r186/audit.json}).}\label{tab:r186-ledger}
+\begin{tabular}{@{}l r r r r r r r r@{}}
+\toprule
+\textbf{Chunk $m$} & \textbf{Labels} & $b_m$ & \textbf{Inst.\ bits} & \textbf{Rank} & \textbf{Lookups} & \textbf{Writes} & \textbf{Cold reads} & \textbf{Act.\ reads} \\
+\midrule
+$m=2$ (greedy) & $3$ & $2$ & $30$ & $4$ & $9$ & $18$ & $36$ & $36$ \\
+$m=3$ (greedy) & $6$ & $3$ & $117$ & $5$ & $27$ & $81$ & $243$ & $162$ \\
+$m=4$ (greedy) & $9$ & $4$ & $396$ & $7$ & $81$ & $324$ & $1{,}296$ & $648$ \\
+$m=6$ (pair-prod.) & $27$ & $5$ & $3{,}969$ & $10$ & $729$ & $3{,}645$ & $21{,}870$ & $8{,}748$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Hard Cold Addressing Collapse (R187)}
+The asymptotic rate $\log_2(3/2) \approx 0.585$ bits/lane assumes the decoder can read $O(m)$ bits of a block. What happens under a hard cold-read cap $q$ per late lane?
+
+\begin{theorem}[Nonlinear Affine-Descent Cold-Read Converse; R187]\label{thm:r187-cold}
+On the $n$-lane zero-excess ternary witness with an arbitrary (possibly nonlinear) $B$-bit archive:
+\begin{enumerate}
+  \item Every decoder limited to $\le 2$ \emph{nonadaptive} fixed-position cold probes per lane (or an adaptive depth-$2$ tree addressing at most $2$ total fixed coordinates across both branches) forces $B \ge n$ (attained by $1$ bit per lane).
+  \item If $s$ lanes may use three distinct addressed cells across adaptive branches while the remaining $n-s$ lanes use $\le 2$ fixed probes, then $B \ge n - s + \lceil \log_2 C_s \rceil$ (where $C_s$ is R185's unrestricted $s$-lane cover number; since $C_1, C_2, C_3 = 2, 3, 5$, any $s \le 3$ still forces $B \ge n$).
+  \item For $B = 3, n = 4$, exhaustive exact search over all $72$ non-constant depth-$2$ ternary partitions leaves $5{,}816$ surviving $3$-lane prefixes and $0$ surviving $4$-lane prefixes ($84{,}635$ candidates pruned), proving that unrestricted adaptive $2$-read probing still forces $B \ge n$ through $n \le 4$. Conversely, at $q = 4$ cold reads, combining $2$-lane ($3$ labels) and $3$-lane ($5$ labels) covers gives a $15$-label ($B=4$) archive for $n=5$ lanes ($1{,}215$ queries verified in \texttt{r187/audit.json}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Consider the full $B$-dimensional binary cube $F_0 = \F_2^B$ as the initial set of candidate archive states (enlarging reachable states only strengthens the converse). Proceeding lane by lane for $i = 1,\dots,n$, assume $F_{i-1} \subseteq \F_2^B$ is a nonempty affine subspace of codimension at most $i-1$ (dimension $\ge B - i + 1$) consisting of all archive states consistent with previously assigned histories $h_1,\dots,h_{i-1}$. Lane $i$'s decoder probes at most $2$ fixed coordinates $S_i \subseteq [B]$ ($|S_i| \le 2$), inducing a linear projection $\pi_i : F_{i-1} \to \F_2^{|S_i|}$. Because $F_{i-1}$ is affine, its image $\pi_i(F_{i-1})$ is an affine subspace of $\F_2^{|S_i|}$, hence has cardinality $1$, $2$, or $4$. Assign $h_i \in \{0,1,2\}$ to be a most frequent output action of lane $i$'s decoder across the points in $\pi_i(F_{i-1})$. By ternary pigeonhole:
+\begin{itemize}
+  \item If $|\pi_i(F_{i-1})| = 1$, forbidding the majority action empties the fiber ($F_i = \emptyset$, contradiction if $i \le n$).
+  \item If $|\pi_i(F_{i-1})| = 2$, at least $1$ point is forbidden, leaving at most $1$ allowed image point (a $0$-dimensional affine subspace of the image).
+  \item If $|\pi_i(F_{i-1})| = 4$, the most frequent of $3$ actions appears at least $\lceil 4/3 \rceil = 2$ times, leaving at most $2$ allowed image points; every subset of size $1$ or $2$ in $\F_2^2$ is an affine subspace of codimension $\ge 1$ inside $\pi_i(F_{i-1})$.
+\end{itemize}
+Taking the preimage under $\pi_i$, $F_i$ is either empty or an affine subspace of $F_{i-1}$ of dimension strictly smaller by at least $1$. Thus after $B$ lanes, $\dim(F_B) \le 0$ ($|F_B| \le 1$), and lane $B+1$ kills $F_B$, proving $B \ge n$. For part (2), apply the descent to the $n-s$ fixed-probe lanes first, leaving an affine survivor $F_{n-s}$ of size at most $2^{B-(n-s)}$ that must cover all $3^s$ histories on the remaining $s$ lanes ($|F_{n-s}| \ge C_s$). Note why adaptive depth-$2$ trees do not obey affine descent directly: the $3$-bit tree outputting $x_1$ if $x_0=0$ and $2x_2$ if $x_0=1$ forbids action $0$ to leave $\{2, 5, 6, 7\}$, containing $2,5,6$ while $2\oplus 5\oplus 6 = 1$ is excluded---a non-affine surviving set.
+\end{proof}
+
+\subsection{Paid Matched Nullable Auxiliary Tickets (R188)}
+Relaxing zero excess to pooled bad-action probability on $n$ uniform ternary lanes ($h_i \in \{0,1,2\}$), suppose a decoder reads $q$ cold bits and may also purchase one explicitly priced same-root nullable ticket on the queried lane $i$, which returns $\mathrm{NULL}$ with probability $a_0 \in (0,1]$ and otherwise returns the exact binary predicate $\mathbf{1}\{h_i = 0\}$ (which immediately certifies a safe action: choose $1$ if $h_i=0$, else $0$).
+
+\begin{theorem}[Zero-Loss Invariance and Pooled Lazy-Walk Optimum; R188]\label{thm:r188-nullable}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Zero-loss invariance.)} For any $a_0 \in (0,1]$, the nullable auxiliary ticket leaves the exact zero-loss $(B, q)$ feasibility frontier completely unchanged, even under arbitrary nonlinear archives and adaptive cold probes.
+  \item \emph{(Exact pooled frontier at $q=1$.)} Without the ticket, for $1 \le B \le n$ and balanced group sizes $m_1+\dots+m_B = n$ ($|m_j - m_k| \le 1$), the exact minimax/pooled bad-action probability over all nonlinear encoders with $q=1$ fixed-position cold read is
+  \begin{equation}\label{eq:r188-walk}
+    D_{B,1} = \frac{1}{3} - \frac{1}{2n}\sum_{j=1}^B \E|S_{m_j}|,
+  \end{equation}
+  where $S_m = \sum_{r=1}^m \xi_r$ is an $m$-step lazy symmetric random walk ($\xi_r \in \{-1, 0, +1\}$ uniform). Buying the matched ticket everywhere multiplies risk by $a_0$, yielding $a_0 D_{B,1}$ (and $a_0/3$ at $q=0$).
+  \item \emph{(Exact $n=4, B=2, a_0=1/2$ decision separation.)} At $q=1$, purchasing the matched nullable ticket achieves bad-action risk $\mathbf{1/18}$; withholding the ticket or optimally ignoring a same-marginal wrong-root decoy gives $\mathbf{1/9}$; dropping to $q=0$ with ticket gives $\mathbf{1/6}$; widening storage to $B=3, q=1$ without ticket gives $\mathbf{1/18}$; increasing cold probes to $q=2$ at $B=2$ without ticket attains only $\mathbf{1/12}$ (optimal codebook $[0000, 0011, 1101, 2222]$); and blindly trusting an equal-marginal wrong-root decoy worsens risk to $\mathbf{2/9}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), simulate any zero-loss scheme by feeding $\mathrm{NULL}$ whenever the nullable ticket is requested; because $\Prb(\mathrm{NULL}) = a_0 > 0$ independently of payload and cold probes, every history word must still be served with zero error along the all-$\mathrm{NULL}$ branch using at most $q$ cold probes.
+
+For (2), fix decoder randomness (or condition on it). For $q=1$, each lane $i$ reads one predetermined archive bit $j \in [B]$ and chooses between two actions $a_i^{(0)}, a_i^{(1)} \in \{0,1,2\}$. Partition lanes into groups $G_j$ reading archive bit $j$ ($|G_j| = m_j$). Within group $G_j$, the encoder sets bit $j$ to whichever of $0, 1$ produces fewer bad actions $a_i^{(b)} = h_i$. Across $m_j$ independent uniform ternary lanes, let $C_0, C_1$ be the mismatch counts under $b=0$ and $b=1$; then $\E[C_0 + C_1] = 2m_j/3$ (when $a_i^{(0)} \ne a_i^{(1)}$) and $\min(C_0, C_1) = \frac{1}{2}(C_0 + C_1 - |C_0 - C_1|)$. When $a_i^{(0)} \ne a_i^{(1)}$, the per-lane difference $\mathbf{1}\{h_i = a_i^{(0)}\} - \mathbf{1}\{h_i = a_i^{(1)}\}$ is uniform on $\{-1, 0, +1\}$, whereas $a_i^{(0)} = a_i^{(1)}$ gives $0$; adding independent symmetric mean-zero increments strictly increases $\E|S|$, so choosing $a_i^{(0)} \ne a_i^{(1)}$ everywhere maximizes $\E|C_0 - C_1| = \E|S_{m_j}|$. Summing over $j=1,\dots,B$ yields \eqref{eq:r188-walk} (including nonlinear global encoders, because every encoder can optimize each bit independently once decoders read only $1$ bit per lane). Unimodality of $S_m$ makes $\E|S_{m+1}| - \E|S_m| = \Prb(S_m = 0)/3$ nonincreasing in $m$, proving balanced $m_j$ are optimal. Buying the matched ticket everywhere leaves non-null outcomes (probability $1-a_0$) with zero bad-action error and independent $\mathrm{NULL}$ outcomes (probability $a_0$) with $D_{B,1}$.
+
+For (3), at $n=4, B=2$, balanced sizes $[2,2]$ give $\E|S_2| = (0\cdot 3 + 1\cdot 4 + 2\cdot 2)/9 = 8/9$, so $D_{2,1} = \frac{1}{3} - \frac{1}{8}\cdot\frac{16}{9} = \mathbf{1/9}$ and $a_0 D_{2,1} = \mathbf{1/18}$; $B=3$ gives $[2,1,1]$ with $\E|S_1| = 2/3$, $D_{3,1} = \frac{1}{3} - \frac{1}{8}(\frac{8}{9}+\frac{4}{3}) = \mathbf{1/18}$. At $B=2, q=2$, the decoder reads all $2$ bits, so an arbitrary nonlinear archive partitions $\{0,1,2\}^4$ into $4$ nearest-neighbor cells around $4$ action vectors $w_0,w_1,w_2,w_3$; exhaustive enumeration of all $\binom{80}{3} = 82{,}160$ triples (fixing $w_0 = 0000$ by symmetry) in \texttt{r188/audit.py} finds minimum total mismatches $27$ out of $81 \times 4 = 324$, i.e., $27/324 = \mathbf{1/12}$. Finally, blindly trusting a wrong-root ticket on non-null events ($\frac{1}{2}$ probability, each wrong-root guess errs with probability $1/3$) gives $\frac{1}{2}\cdot\frac{1}{9} + \frac{1}{2}\cdot\frac{1}{3} = \mathbf{2/9}$.
+\end{proof}
+
+\subsection{Irreversible Deletion Guard and Adaptive Noisy Rollback Stopping (R189--R190)}
+Suppose at tick $0$ a guard holds a full $n$-bit old payload word and may either retain it until hard deadline $D$ or irreversibly shrink it to a $b$-bit rollback archive ($b < n$, penalty $\gamma := 1 - 2^{b-n}$ if full recovery is later demanded under an unsafe regime shift). In the stable world, deletion by $D$ must occur with probability at least $r = 1 - \alpha$; in the unsafe world, a shift occurs at some unknown tick $\tau \in \{1,\dots,\tau_*\}$ ($\tau_* \le D$). At each tick, the guard may pay $c$ for one matched pair $(A, B) = (U, U \oplus J)$ with $U$ fresh fair and $J$ independent across ticks.
+
+\begin{theorem}[One-Sided Deletion Guard and Noisy Adaptive Rollback; R189--R190]\label{thm:r189-190}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(One-sided matched witness; R189.)} If $J \equiv 0$ before shift and $J \sim \bern(\lambda)$ ($0 < \lambda < 1$) at/after shift, any policy achieving stable release probability $\ge 1 - \alpha$ suffers worst-shift old-word failure probability at least
+  \begin{equation}\label{eq:r189-guard}
+    \beta \ge \gamma(1-\alpha)(1-\lambda)^{J_{\max}}, \qquad J_{\max} := (D - \tau_* + 1)_+,
+  \end{equation}
+  attained by a release lottery of mass $1-\alpha$ that tests all $J_{\max}$ post-$\tau_*$ ticks and deletes at $D$ iff no $J=1$ witness appears. Under holding cost $h$ per tick and pair cost $c$, the exact stable minimum over release masses $\mu_t$ ($t$ post-$\tau_*$ checks, completion tick $T(0)=0, T(t)=\tau_*-1+t$) and retain mass $\mu_*$ is the finite $2$-constraint LP
+  \[
+    \min\Big\{c\sum_{t=0}^{J_{\max}} t\mu_t + h\Big(\sum_{t=0}^{J_{\max}} T(t)\mu_t + D\mu_*\Big) : \sum_t \mu_t + \mu_* = 1,\; \sum_t \mu_t \ge 1-\alpha,\; \gamma\sum_t \rho^t \mu_t \le \beta,\; \mu \ge 0\Big\},
+  \]
+  whose optimal fixed-$r$ lottery can mix \emph{non-adjacent} deletion times (e.g., $n=4, b=1, \tau_*=4, D=5, \lambda=1/2, r=1, \beta=7/16$: immediate-delete/2-check lottery $(1/3, 0, 2/3)$ uses $10/3$ hold ticks and $4/3$ checks vs.\ $1$-check policy $(0, 1, 0)$'s $4$ hold ticks and $1$ check, switching at $c = 2h$).
+  \item \emph{(Noisy rollback checks; R190.)} Now allow stable false witnesses: $J \sim \bern(p_0)$ before shift/stable and $J \sim \bern(p_1)$ at/after shift ($0 < p_0 < p_1 < 1$). For any fixed post-$\tau_*$ count $t \le J_{\max}$, the exact minimax unsafe-release probability $U_t(r)$ at stable release $r$ is given by the finite Neyman--Pearson lower-tail test on $\bin(t, p_0)$ vs.\ $\bin(t, p_1)$ (accepting smallest $k$ with boundary randomization).
+  \item \emph{(Strict adaptive superiority at identical expected checks and lease; R190.)} Let $p_0 = 1/4$, $p_1 = 3/4$, $J_{\max} = 2$ (common lease through tick $2$), $r \ge 9/16$, and expected stable pair count $\le 7/4$. The adaptive policy---buy check $1$; if $J_1=1$ retain and stop, else buy check $2$ and release iff $J_2=0$---achieves exact optimal unsafe release probability \textbf{$1/16$} (attaining the full-tape likelihood-ratio lower bound $r/9 \ge 1/16$), whereas \emph{every} pre-randomized fixed sample count $t \in \{0,1,2\}$ incurs unsafe release probability at least \textbf{$7/80$} (attained by weights $(1/20, 3/20, 4/5)$). Even granting a fixed-count comparator up to $2h$ stable hold savings, adaptive stopping stays strictly superior whenever $c > 8h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), couple the stable all-zero tape, private coins, and any unpaired telemetry with the latest-shift world $\tau = \tau_*$. Along any stable trajectory that deletes after $N \le J_{\max}$ post-$\tau_*$ matched checks, all $N$ checks returned $0$, which occurs in the shifted world with relative likelihood $(1-\lambda)^N \ge (1-\lambda)^{J_{\max}}$. Summing over all deleted trajectories yields $\beta \ge \gamma\,\E_0[\mathbf{1}_{\mathrm{delete}}(1-\lambda)^N] \ge \gamma(1-\alpha)(1-\lambda)^{J_{\max}}$. For the LP, any path executing $t$ useful tickets must pay $ct$ and hold at least until $T(t)$; conversely, sampling $t \sim \mu_t$ at start, running $t$ consecutive trials from $\tau_*$, retaining if any $J=1$, and deleting at $T(t)$ otherwise achieves the LP objective. At $n=4,b=1,\tau_*=4,D=5,\lambda=1/2,r=1,\beta=7/16$, $\gamma=7/8$, so $\sum_t 2^{-t}\mu_t \le 1/2$: the vertex $(1/3,0,2/3)$ achieves $\frac{1}{3}(1) + \frac{2}{3}(1/4) = 1/2$ with hold $(2/3)\cdot 5 = 10/3$ and checks $4/3$, beating $(0,1,0)$ (hold $4$, checks $1$) iff $\frac{4}{3}c + \frac{10}{3}h < c + 4h \iff c < 2h$ (audited in \texttt{r189/audit.json} for $c=1,2,3$).
+
+For (2), under $\tau = \tau_*$, the binomial likelihood ratio $b_1(k)/b_0(k) = (p_1/p_0)^k ((1-p_1)/(1-p_0))^{t-k}$ is strictly increasing in $k$ since $p_1 > p_0$, so finite Neyman--Pearson minimizes $u_{\tau_*}$ at fixed $r$ by releasing on the smallest counts $k$; because $U_t$ is monotone decreasing in $k$ and earlier shifts $\tau < \tau_*$ only replace pre-$\tau_*$ $p_0$ coins, latest shift $\tau_*$ is worst.
+
+For (3), embed any adaptive randomized policy into the complete $4$-point tape $(J_1, J_2) \in \{0,1\}^2$ (even if check $2$ is skipped). Under stable $p_0=1/4$ vs.\ latest-shift $p_1=3/4$, the four likelihood ratios $P_1(J_1,J_2)/P_0(J_1,J_2)$ are $(1/4)^2 / (3/4)^2 = \mathbf{1/9}$ at $(0,0)$, $1$ at $(0,1)$ and $(1,0)$, and $9$ at $(1,1)$. Hence every legal policy satisfies $u \ge \frac{1}{9} r \ge \frac{1}{9}\cdot\frac{9}{16} = \mathbf{1/16}$, attained by the adaptive rule ($r = (3/4)^2 = 9/16$, $\E_0[\text{checks}] = 1 + 3/4 = 7/4$, $u = (1/4)^2 = 1/16$). By contrast, for each fixed $t \in \{0,1,2\}$, checking the Neyman--Pearson ROC vertices $(r_t, u_t)$:
+\begin{itemize}
+  \item $t=0$: $(0,0), (1,1)$ satisfy $u \ge \frac{7}{15}r$;
+  \item $t=1$: $(0,0), (3/4, 1/4), (1,1)$ satisfy $u \ge \frac{7}{15}r - \frac{1}{10}$ (tight at $(3/4, 1/4)$ since $\frac{7}{15}\cdot\frac{3}{4} - \frac{1}{10} = \frac{1}{4}$);
+  \item $t=2$: $(0,0), (9/16, 1/16), (15/16, 7/16), (1,1)$ satisfy $u \ge \frac{7}{15}r - \frac{1}{5}$ (tight at $(9/16, 1/16)$, since $\frac{7}{15}\cdot\frac{9}{16} - \frac{1}{5} = \frac{21}{80} - \frac{16}{80} = \frac{1}{16}$, while at $(15/16, 7/16)$ we have $\frac{7}{15}\cdot\frac{15}{16} - \frac{1}{5} = \frac{19}{80} < \frac{7}{16}$).
+\end{itemize}
+Thus $u_t \ge \frac{7}{15}r_t - \frac{t}{10}$ holds across all convexified ROC curves for $t=0,1,2$. Averaging over any distribution on $t$ with $\E[r_t] \ge 9/16$ and $\E[t] \le 7/4$ yields $\E[u_t] \ge \frac{7}{15}\cdot\frac{9}{16} - \frac{1}{10}\cdot\frac{7}{4} = \frac{21}{80} - \frac{14}{80} = \mathbf{7/80}$, with equality attained by mixing $(t=0,\text{retain})$ weight $1/20$, $(t=1,\text{release on } 0)$ weight $3/20$, and $(t=2,\text{release on } 00)$ weight $4/5$. Multiplying by $\gamma = 1 - 2^{b-n}$ ($7/8$ for $n=4,b=1$) gives rollback risk $7/128$ vs.\ $49/640$. If a fixed-count comparator saves up to $2h$ in holding cost, matching expected total cost forces $\E_0[t] \le 7/4 + 2h/c$, yielding $u \ge 7/80 - h/(5c) > 1/16$ whenever $c > 8h$.
+\end{proof}
+
+\subsection{Expected-Cost Chord Reduction vs.\ Hard-Width Separation (R194--R197)}
+Under an \emph{expected} per-bit archive charge $cB$ plus whole-word miss loss $n(1 - 2^{B-n})$ on uniform $X_t \in \{0,1\}^n$ with delayed mode reveal $Z_{t-d}$ ($S$ switches, horizon $T$, $M = \min(T, d(S+1))$, $0 < c < \gamma := 1 - 2^{-n}$), R194 and R195 prove the chord inequality
+\[
+  1 - 2^{B-n} \ge \Big(1 - \frac{B}{n}\Big)(1 - 2^{-n}), \qquad B \in \{0, 1, \dots, n\},
+\]
+because $f(B) := 1 - 2^{B-n}$ is concave on $[0,n]$. Thus any randomized width $B$ with mean $\bar{B}$ is dominated in expected cost by the binary KEEP/DROP lottery keeping $n$ bits with probability $\bar{B}/n$ and $0$ bits otherwise, reducing the model to binary KEEP (loss $(cn, cn)$) vs.\ DROP (loss $(0, n\gamma)$) against delayed switching comparators~\cite{wo2002,hw1998,joulani2013,wan2024}.
+
+\begin{proposition}[Delayed Switching Regret and Hard-Width Endpoint Failure; R194--R197]\label{prop:r194-197}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Delayed switching regret; R194.)} For fixed $c \in (0,\gamma)$, minimax expected cumulative regret against the mode-aware oracle is $\Theta(n M)$ with $M = \min(T, d(S+1))$. Specifically, copying $n$ bits iff $Z_{t-d}=1$ achieves $\le n\max(c,\gamma-c)M$, while partitioning $M$ epochs into length-$d$ blind blocks with independent Bernoulli($p_* := c/\gamma$) mode forces expected regret $\ge cn(1-p_*)M$ (no growing-memory agent is uniformly no-regret when $M = \Omega(T)$). Adding one matched prospective block ticket (cost $\kappa$, mode reveal probability $a$) reduces block regret to $\min\{G, \kappa + (1-a)G\}$ ($G = \ell c n(1-p_*)$), while a provisional $nd$-bit escrow removes mode regret at a separately priced $n\cdot d$ bit-epoch transient peak.
+  \item \emph{(Hard-width failure of chord lotteries; R195--R196.)} At $n=2, c=1/4, B=1$ (R195), hard active cost is $\frac{1}{4} + 2(1-\frac{1}{2}) = \mathbf{5/4}$, whereas the same-mean lottery costs $\mathbf{1}$. In R196 (uniform $N$-word root $X$, late mode $j \in \{1,\dots,N-1\}$, hard $K = \min(2^B, N)$ labels, optional matched partition ticket $\{0,j\}$ with delivery $a$ and purchase budget $c \in [0,1]$), exact minimax error is $1 - \frac{1}{N} - ac\frac{N-2}{N}$ ($K=1$) and $1 - \frac{K}{N} - a(1-\frac{1}{m})\min(c, \frac{m}{N})$ ($2 \le K \le N$, $m = N-K+1$), vs.\ $1 - K/N$ for wrong-root. At $N=4, a=3/4, B=1$ ($K=2$), the degree-2 Boolean code $\mathbf{1}\{X=0\}$ achieves $\mathbf{1/8}$, beating full/drop lotteries ($3/16$), every fixed affine code ($5/16$ worst / $3/16$ mean), and wrong-root ($1/2$).
+  \item \emph{(Binary matched interaction; R197.)} For $n = d + 4$ bits $(A,B,C,Z,Y)$ ($d \ge 2$ even), target $T_j = (-1)^{A+BC + Z + j\cdot Y}$, hard $B=1$ bit, and one paid reference $L_j$ with delivery $a \in [1/2,1]$, sealing the nonlinear interaction $F = (-1)^{A+BC}$ achieves exact minimax error $(1-a)/2$ ($1/8$ at $d=2, a=3/4$). Every archive $S \in \{\pm 1\}$ satisfies $|u|+|v_j| \le 1$ and $|v_j|+|v_k| \le 1$ ($u=\E[FS], v_j=\E[FL_jS]$), bounding mode bias $b_j = a\max(|u|,|v_j|) + (1-a)|v_j|$ on average by $a$. By contrast, all $128$ affine codes achieve $\ge (1-a/2)/2 = 5/16$, full/drop lotteries achieve $(1-1/n)/2 = 5/12$, retuned wrong-root achieves $1/2 - 1/(2\cdot 2^{d/2}) = 1/4$ (via Bessel + 2-bit bent $H(Y)$), and frozen wrong-root incurs $1/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Summary of hard-read, provenance, and irreversible-rollback separations (R184--R197).}\label{tab:r187}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.9cm} X >{\raggedright\arraybackslash}p{3.3cm} @{}}
+\toprule
+\textbf{Mechanism (round)} & \textbf{Matched invariant} & \textbf{Exact proved separation} & \textbf{Operational lesson} \\
+\midrule
+Ternary continuation (R184--R186) & Fair experiment marginals; $6$ lanes & Erased $7/24$ vs.\ $1$-bit $1/8$; $6$-lane $27$ labels ($5$ bits), $3{,}969$ table / $23$ reg.\ bits & Pairwise tests fail; block rates hide table \& register costs \\
+Hard cold addressing (R187) & Same $n$-lane ternary zero-excess task & $\le 2$ fixed cold probes $\implies B \ge n$ (affine descent); $B=3, n=4$ adaptive fails & Fractional rate $\log_2(3/2)$ collapses under $2$-probe caps \\
+Matched nullable ticket (R188) & $n=4, B=2, a_0=1/2$, identical marginal & Matched: $\mathbf{1/18}$; no ticket / ignored wrong root: $\mathbf{1/9}$; $q=2$ no ticket: $\mathbf{1/12}$; blind decoy: $\mathbf{2/9}$ & Equal ticket marginals never certify same-root provenance \\
+Deletion guard (R189) & Guard $n\to b$ bits ($\gamma=1-2^{b-n}$), post-shift $\lambda$, deadline $D$ & Exact failure lower $\gamma r (1-\lambda)^{(D-\tau_*+1)_+}$; non-adjacent hold/check LP & Evidence past deadline $D$ cannot undo irreversible truncation \\
+Noisy rollback check (R190) & $p_0=0.25, p_1=0.75, r=9/16$, $\E[\text{checks}]=7/4$ & Adaptive stop on first `1': unsafe $\mathbf{1/16}$; every fixed count: $\mathbf{\ge 7/80}$ & Adaptive verification order strictly beats fixed-count testing \\
+Hard vs.\ expected width (R194--R197) & Same mean width $B=1$ vs.\ KEEP/DROP & R195: $5/4$ vs.\ $1$; R196: $1/8$ vs.\ $3/16$; R197: $1/8$ vs.\ $5/16$ affine / $5/12$ lottery & Expected-width lotteries cannot emulate hard width caps \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%======================================================================
+\section{Global Law, Address Archive, and Routed One-Bit Reply (R198--R200)}
+\label{sec:r200}
+%======================================================================
+
+Consider a fixed unknown global law $\theta \in \F_2^d$ across trials. An initial qualification phase collects $r$ clean independent global trials (verified same-root truth labels $\theta \cdot u$), leaving a $k := d - r$ dimensional residual affine set $\theta_0 + V$ parametrized by $t \in \F_2^k$. Each fresh production root draws $(A, B, C, U)$ uniformly on $\F_2^3 \times \F_2^d$, reducing to a uniform operative signature $(b, w) \in \F_2 \times \F_2^k$ ($b = A \oplus BC \oplus \theta_0 \cdot U$, $w$ the projection of $U$ onto $V$'s dual basis) and target $Y = b \oplus w \cdot t \oplus Z$, where $Z$ is an independent fair reference delivered by a paid same-root ticket with probability $a$ ($\mathrm{NULL}$ otherwise). After sealing a hard $B$-bit archive $M$, the decoder may make one paid, trusted post-seal law query returning $t \cdot \alpha$ for an address $\alpha$ chosen from an installed menu $\mathcal{M} \subseteq \F_2^k \setminus \{0\}$ ($L := 1 + |\mathcal{M}|$ including the ignored constant predictor). The R198--R200 resource vector is $(G_{\mathrm{pre}}, G_{\mathrm{post}}, Q, B, H, R)$: pre-seal global trials, post-seal global trials, per-root law calls, hard archive bits, law-address header bits, and production reference attempts.
+
+\begin{theorem}[Law--Address--Reply Separation; R198--R200]\label{thm:r200}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Universal safe archive; R198.)} Zero error conditional on reference delivery ($Z$ present) under full trustworthy late law completion requires and is attained by $B = k + 1$ archive bits, against arbitrary nonlinear encoders (and for non-affine compatible $\Theta$, $k$ is replaced by $\dim \mathrm{span}(\Theta - \theta_0)$).
+  \item \emph{(One routed law reply; R199--R200.)} Let $N = 2^k$ ($k \ge 1$), $K = \min(2^B, 2N)$, and $L = 1 + |\mathcal{M}|$. For $K \ge 2$, the exact worst-law minimax (and uniform-law pooled) whole-sign error with one post-seal law reply is
+  \begin{equation}\label{eq:r200-routed}
+    R^*(B, \mathcal{M}, a) = \frac{1}{2}\!\left(1 - \frac{a\min(K, 2L)}{2N}\right),
+  \end{equation}
+  and $1/2$ when $K=1$. In particular, a \emph{routed} reply using a full address menu ($L=N$) and full backup ($B = k+1$, $K = 2N$) attains the reference-only floor $(1-a)/2$, whereas a \emph{fixed} pre-committed row ($L=2$) is strictly bounded away from $(1-a)/2$ whenever $k \ge 2$.
+  \item \emph{(Backup without late law vs.\ one-bit bent completion; R198.)} With $G_{\mathrm{post}} = Q = 0$ (no late law acquisition), even full raw backup ($B = k+1$) achieves Bayes error $(1 - a \cdot 2^{-k})/2$ (attained across all laws by a $3$-label contrast-or-abstain code, whereas $B=1$ attains it only in prior mean; with $t$ predeclared post-seal global rows, the full-raw Bayes lower replaces $k$ by $k-t$). Conversely, under full late law revelation ($G_{\mathrm{post}} = k$) and $B = 1$ bit, Bessel's inequality bounds pre-$\mathrm{NULL}$ bias by $2^{-k/2}$, attained in every law when $k$ is even by $b \oplus \sum_{i=1}^{k/2} w_{2i-1} w_{2i}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Under any fixed reference $Z$, two distinct signatures $(b,w) \ne (b',w')$ disagree on $b \oplus w\cdot t$ for at least one compatible law $t \in \F_2^k$. If they mapped to the same archive label, every sequence of law-only queries on $t$ would produce the identical transcript, making zero-error separation impossible. Hence $2^B \ge 2^{k+1}$, attained by storing $(b,w)$.
+
+\emph{(2)} Fix delivered $Z$ and any independent coin tape; we lower-bound worst-case error by uniform-$t$ average error. Under one law call, each of the $\le K$ archive labels selects an address $\alpha \in \mathcal{M}$ and maps the binary reply $t \cdot \alpha$ to a predicted unsigned contrast, which is an affine function $c \oplus u \cdot t$ with $u \in \{0, \alpha\}$ (constant if the reply is ignored). Thus the decoder can install at most $\min(K, 2L)$ distinct affine predictors $(c,u)$ across all labels. Each predictor $(c,u)$ matches $(b,w)$ for all $t$ iff $(c,u) = (b,w)$, mismatches for all $t$ if $u=w, c\ne b$, and matches for exactly half of uniform $t$ if $u \ne w$. Therefore at most $\min(K, 2L)$ of the $2N = 2^{k+1}$ root signatures achieve uniform-$t$ error below $1/2$ (and on $\mathrm{NULL}$, error is $1/2$ independently of all inputs). Averaging over uniform $(b,w)$ gives error at least $\frac{1}{2}(1 - a \min(K,2L)/(2N))$. For attainment in every fixed $t$, let $q = \min(K/2, L)$ and select $q$ distinct directions $\{0 = u_0, u_1, \dots, u_{q-1}\} \subseteq \{0\} \cup \mathcal{M}$. For any covered root signature $(b, u_j)$, store $(b, j)$ ($2q$ labels), query $\alpha = u_j$ (or ignore reply for $u_0=0$), and output $b \oplus (t \cdot u_j) \oplus Z$. For uncovered $w$, choose $0$ or $1$ with an independent private fair coin at sealing and assign it to $(0, 0)$ or $(1, 0)$, incurring exact error $1/2$ for every fixed $t$. When $K=1$, $b$ is uniform and unrecoverable, giving $1/2$.
+
+\emph{(3)} Without late law info, under uniform $t \in \F_2^k$, $b \oplus w \cdot t$ is fair unless $w = 0$ (probability $2^{-k}$), giving Bayes error $\frac{1}{2}(1 - a \cdot 2^{-k})$. With full late law revelation $t$ and $1$-bit archive sign $S \in \{\pm 1\}$ on the $(b,w)$ quotient, the target signs $G_t(b,w) := (-1)^{b \oplus w \cdot t}$ form an orthonormal family of size $2^k$ under uniform $(b,w)$. The Bayes success bias given $Z$ under law $t$ is $|\E[S G_t]|$; by Bessel's inequality, $\sum_{t \in \F_2^k} |\E[S G_t]|^2 \le \E[S^2] \le 1$, forcing $\min_t |\E[S G_t]| \le \frac{1}{2^k}\sum_t |\E[S G_t]| \le 2^{-k/2}$. When $k$ is even, $S = (-1)^b \prod_{i=1}^{k/2} (-1)^{w_{2i-1} w_{2i}}$ factorizes into $k/2$ two-bit bent signs each having flat Walsh spectrum $\pm 1/2$, attaining $|\E[S G_t]| = 2^{-k/2}$ for every $t$.
+\end{proof}
+
+Table~\ref{tab:r200} compiles the exact $d=3, a=3/4$ counterfactual ledger replayed across all $64$ early tuples in \texttt{r200\_law\_address\_milestone/audit.py} (plus an exhaustive $k=2$ enumeration over all $255$ nonempty predictor sets). Notice how rows $1$ and $8$ both reach $1/8$ yet charge different resources ($3$ global pre-seal trials vs.\ $4$ archive bits + $1$ routed per-root law call with $3$-bit header), and rows $3$ and $5$ both reach $5/16$ ($2$ post-seal global trials + $1$ archive bit vs.\ $3$ archive bits + $1$ routed per-root call).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact $d=3, a=3/4$ counterfactual ledger replayed across all $64$ early tuples (\texttt{r200/audit.py}), plus supplemental R194/R196/R197 exact controls.}\label{tab:r200}
+\begin{tabularx}{\linewidth}{@{}c r >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Global (early/late)} & $B$ & \textbf{Per-root call / header} & \textbf{Reference \& law provenance} & \textbf{Exact error} \\
+\midrule
+$3/0$ & $1$ & none & known law, matched reference & $1/8$ \\
+$1/0$ & $1$ & none & no late call; compatible-contrast code & $13/32$ mean ($1/2$ worst) \\
+$1/2$ & $1$ & none & trusted completion; bent residual code & $5/16$ \\
+$1/2$ & $3$ & none & trusted completion; full residual backup & $1/8$ \\
+$0/0$ & $3$ & $1$ \textbf{routed} / $3$-bit addr & address chosen after reading archive & $5/16$ \\
+$0/0$ & $3$ & $1$ \textbf{fixed} / $3$-bit addr & address committed before reading archive & $13/32$ \\
+$0/0$ & $3$ & $1$ wrong-root law & ignored by safe fallback & $29/64$ \\
+$0/0$ & $4$ & $1$ \textbf{routed} / $3$-bit addr & full direction retained & $1/8$ \\
+$0/0$ & $4$ & $1$ routed & wrong-root \textbf{production reference} & $1/2$ \\
+\midrule
+\multicolumn{5}{@{}p{\dimexpr\linewidth-4pt\relax}@{}}{\footnotesize\emph{Supplemental interface controls (\texttt{r200/audit.py}):} R194 4 blind 3-tick blocks exact Bayes regret $4$, last-available worst $9$ (464 paths), relaxed escrow peak $6$ bits; R196 hard nonlinear $1/8$, mean-width endpoint $3/16$, wrong-root $1/2$; R197 nonlinear $1/8$, best affine $5/16$, wrong $1/4$.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Handoff to Paper~05 (The R200 Priority Open Question).}
+Keep $B = k+1$, $a = 1$, and $\theta \in \F_2^k$ fixed across $N$ independent production roots with uniform $w$, but replace noiseless law replies by fresh $\BSC(p)$ returns ($p \in [1/4, 1/2)$), subject to a hard total budget $Q$ across the $N$ roots, per-root cap $q$, and $W$ persistent learning bits crossing between roots (separate from $B$ and installed code, with no truth feedback and no archive rewind). R200 posed the exact minimax rate and persistent-memory transition between global pre-learning and per-root row repetition; Paper~05 resolves this open question completely across all clock, capacity, and vanishing-bias regimes.
+
+%======================================================================
+\section{Subspace Read Exponents and Coupled Destructive Frontiers (R279--R303)}
+\label{sec:r303}
+%======================================================================
+
+\subsection{Structured Synthesis and Key Proofs of Rounds R279--R300}
+Rounds R279--R300 systematically map cold-read parity limits, layout qualification bounds, attribution panels, screened/fault-group error exponents, and single- vs.\ multi-session linear subspace overlaps that culminate in R301--R303. Table~\ref{tab:r279-r300} summarizes all $22$ rounds, followed by concise proofs of the foundational pillars feeding R301--R303.
+
+{\small
+\begin{longtable}{@{}p{1.2cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{4.6cm}@{}}
+\caption{Structured synthesis of Rounds R279--R300 leading into R301--R303.}\label{tab:r279-r300}\\
+\toprule
+\textbf{Round} & \textbf{Model \& regime} & \textbf{Exact proved theorem / rate} & \textbf{Key finite witness / boundary} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Round} & \textbf{Model \& regime} & \textbf{Exact proved theorem / rate} & \textbf{Key finite witness / boundary} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+R279 & Cold-read parity on $k$-cube, $B$-bit archive, ref.\ $\kappa=a(1-2\eta)$ & Parseval + degree-$q$ Walsh bound: $\mathrm{Adv} \le \frac{\kappa}{2}\sqrt{\sum_{j=1}^{\min(q,B)}\binom{B}{j}/(2^k-1)}$; 1-read bent/repaired achieves $\Theta(\kappa\sqrt{B/2^k})$ & $k=3, B=2$: $1/4$ grid forces $\le 1/2$; $f_s=(-1)^{s\cdot P}g(T)$ attains $1/2$ \\
+R280 & $q$ cold reads, $1\le q\le B\le k$, $k\ge 2q$ & Nonadaptive $q$-block partitioning attains adaptive order $\Theta_q(\kappa\sqrt{B^q/2^k})$ & $k=3, B=2$: $2$-read grid $\sqrt{3/7}$ gives zero improvement over $1$-read ($1/2$) \\
+R281 & Frozen permuted cells $(A,X,Y)$ vs.\ $(A,Y,X)$, $\le 2$ reads & Adaptive reading attains $1$; every nonadaptive pair scores $3/4$ & Redesigning to identity $(A,X,Y)$ makes $1$ read exact \\
+R282 & Layout permutation $\pi$, $|C_i|$ candidates & Exact named-bit impossible for $|C_i|\ge 2$; exact unanimity/abstention costs $|C_i|$ reads & $d=4, q=2$: $3$ binary tickets suffice, $2$ impossible ($4 < 24$ leaves) \\
+R283 & Balanced layout qualification $|C_i|\le q$ & Br\'egman permanent bound gives $K \ge \lceil\log_2(d!) - \frac{d}{q}\log_2(q!)\rceil$ & Tight at $d=4,6,8$ ($3,5,7$ tickets); $d=10$ in $8$--$9$ \\
+R284 & Known layout posterior $p_j$, unit-cost fair cells & Top-$q$ fixed subset is Bayes optimal over all adaptive trees: $\frac{1}{2}+\frac{1}{2}\E|\sum_{j\le q} p_{(j)}\varepsilon_j|$ & Wrong-root calibration drops score to $1/2 + 1/(2d)$ \\
+R285 & Unequal hard cell costs, budget $6$ & Unequal costs break R284: adaptive beats fixed & Weights $(2,2,4,3,3)$, costs $(1,1,4,2,2)$: adaptive $37/56$ vs.\ fixed $9/14$ \\
+R286 & Split address vs.\ reader repair, $32$ atoms & Two binary interventions separate layout, reader, and erased worlds & Layout $(32,16,32,16,16)$, reader $(32,16,16,32,16)$, erased $(32,16,\dots)$ \\
+R287 & Crossed repairs ($00,10,01,11$), same-root reads & Proper subset reads on parity vs.\ uniform have identical likelihoods & Mixed $(16,16,16,32)$; reading all bits distinguishes distributed ($32$ vs.\ $16$) \\
+R288 & Six-arm frozen-archive preregistration & Operational attribution logic for RAW, $00, 10, 01, 11$, WRONG arms & $[32,16,16,16,32,16]$ exact scoreboard; invariance alone is not a certificate \\
+R289 & Screened parity roots, open flag $\bern(\pi)$, budget $B$ & Greedy completion maximizes $M \sim \bin(\min(N,B-km),\pi)$; $\E M = \Theta(\Delta^{-2}\log(1/\alpha))$ & $16$-tape histogram $[1,7,8]$ verified in Python and Lean \\
+R290 & Heterogeneous weak vs.\ strong screen & Optimal switch from completing weak to skipping for strong at $z=3/5$ & $z=1/2$: $7/10 > 13/20$; $z=25/34$: $261/340 > 25/34$ \\
+R291 & Fault groups $Y_g = H \oplus C_g$, $C_g \sim \bern(p)$ & Repeating same group caps error at $p$; $m$ distinct groups give majority tail & $p=1/4$: $5$ same-group $1/4$, $5$ groups $53/512$, $1$ group $+ 3$ $\eta=1/8$ anchors $11/256$ \\
+R292 & Preselected group configs $(Y,T)$, cost $c$ & Affinity $\beta = \E_T[2\sqrt{r(1-r)}]$, $I=-\log\beta$; optimal exponent $\max I/c$ & $p=1/8, \eta=1/4$: $1$ anchor stays $1/8$ ($\text{LR}=3 < 7$), $2$ flags drop to $7/64$ \\
+R293 & Adaptive choice of complete symmetric groups & Midpoint martingale $Q_a \propto \sqrt{P_0 P_1}$ proves adaptive cannot beat $\max I_a/c_a$ & Partial-group $Y=0$ contingent anchor breaks zero-mean LLR ($(3/8-\sqrt{3}/4)\log 3 \ne 0$) \\
+R294 & $3$ hypotheses, $4$ $\BSC(1/4)$ assays, budget $t$ & Backward induction shows exact adaptive gain at $t=4$ ($t \le 3$ ties) & $t=4$: adaptive mass $558$ ($93/128$) vs.\ best fixed $540$ ($45/64$) \\
+R295 & Blind anchor routing $Y_i = X_i \oplus C_g$ & Blind joined logs have identical law; $m$ controlled sessions give $2^{-m}$ unresolved & Uncontrolled dual-anchor guessing scores $3/4$ \\
+R296 & Single-session no-revisit $(P,C_0,C_1)$, budget $B$ & Exact Bayes \& minimax error $2^{-\lfloor B/2\rfloor - 1}$ by residual min induction & Match trace on $(P,C_0)$ does not certify $g=0$ \\
+R297 & Interleaved session revisits $(P,C_0,C_1)$ & Proof-only common law $Q$ ($P=C_0=C_1=D$) extends $2^{-\lfloor B/2\rfloor - 1}$ to interleaving & Suboptimal interleaved fixture gives $3/16$ vs.\ $1/8$ at $B=4$ \\
+R298 & Global subspace intersection $I = S_0 \cap S_1$ & $Q$ uniform on $I$ yields Bayes error $\ge 2^{-D_B - 1}$ ($d_h(A)=\dim\pr_A S_h - \dim\pr_A I$) & Non-nested $n$-parity vs.\ $(n-1)$-parity makes $I$-bound vacuous ($D_B=B$ vs.\ error $1/4$ at $B=n-1$) \\
+R299 & Budget-local common law $C_A = V_0(A)\cap V_1(A)$ & Trap-free telescoping gives $P_h/Q = 2^{-\sum(\dim V_h - \dim C)}$ & Trap witness $S_0=\{00,11\}, S_1=\{00,10\}$: prefix $1$ forces disagreement \\
+R300 & Minimal adaptive linear separation, $t \le 2$ & $H_0=(A,A,0), H_1=(B,0,C)$: adaptive $1/8$ vs.\ fixed $1/4$ in one session & Disappears once independent sessions can open freely (R301) \\
+\end{longtable}
+}
+
+\begin{proposition}[Key Analytical Pillars of R279--R300]\label{prop:r279-300-pillars}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Degree-$q$ Walsh cold-read bound \& $q$-block attainment; R279--R280.)} On uniform $X \in \F_2^k$ compressed into a $B$-bit archive, any $q$-read adaptive tree on the archive computes an output whose extension to the formal uniform $B$-cube has Walsh degree $\le q$ and squared norm $\le 1$. Its correlation with a late nonzero parity $\chi_u(X)$ is the inner product of its degree-$\le q$ coefficients with the source correlations of the $\sum_{j=1}^{\min(q,B)} \binom{B}{j}$ archive monomials; Cauchy--Schwarz and Parseval across the $2^k-1$ nonzero parities yield worst-query advantage $\le \frac{\kappa}{2}\sqrt{\sum_{j=1}^{\min(q,B)}\binom{B}{j}/(2^k-1)}$. Partitioning $k$ bits into $q$ equal blocks with budgets $B_i \ge B/(2q)$ and using R279's 1-read bent/repaired code in each nonzero block matches the adaptive order $\Theta_q(\kappa\sqrt{B^q/2^k})$ nonadaptively.
+  \item \emph{(Layout qualification, unequal-cost adaptivity, and screened completion; R282--R290.)} In R282 ($d=4, q=2$), $3$ fixed binary tests suffice, whereas $2$ tickets cannot cover $4! = 24$ layouts because any bipartite degree-$\le 2$ leaf decomposes into forced degree-1 edges and 2-regular cycles (at least two rows per cycle, allowing at most $4$ matchings per leaf). In R283, Br\'egman's permanent inequality~\cite{radhakrishnan1997} bounds each row-degree-$\le q$ leaf by $\prod_i (r_i!)^{1/r_i} \le (q!)^{d/q}$ permutations, forcing depth $K \ge \lceil \log_2(d!) - \frac{d}{q}\log_2(q!)\rceil$. In R284--R285, equal cell costs make top-$q$ fixed reads Bayes optimal ($\frac{1}{2}|z+b|+\frac{1}{2}|z-b| = \max(|z|,b)$), whereas unequal costs $(1,1,4,2,2)$ and weights $(2,2,4,3,3)$ at hard budget $6$ allow adaptive branching (reading both weight-$2$ cells first, spending $4$ on cancellation or $2+2$ on reinforcement) to reach $\E|S| = 9/2$ ($37/56$ accuracy) vs.\ fixed optimum $4$ ($9/14$). In R289, greedy immediate completion of screened parity roots maximizes completed count $M \sim \bin(\min(N, B-km), \pi)$ via an oracle tape simulation of unopened slots, forcing $\E M = \Theta(\Delta^{-2}\log(1/\alpha))$; in R290, heterogeneous weak ($7/10$, cost $2$) vs.\ strong ($4/5$, cost $1$, prob.\ $1/2$) roots switch optimality at prior $z = 3/5$.
+  \item \emph{(Midpoint martingale invariance and 3-hypothesis backward induction; R292--R294.)} For any finite menu of symmetric complete group configurations $(P_{0,a}, P_{1,a})$ with affinity $\beta_a = \sum_y \sqrt{P_{0,a}(y)P_{1,a}(y)} = e^{-I_a}$ and cost $c_a > 0$, define the proof-only midpoint law $Q_a(y) := \sqrt{P_{0,a}(y)P_{1,a}(y)} / \beta_a$ while preserving the adaptive strategy and stopping rule. Under $Q$, strategy factors cancel in $P_h/Q$, yielding Bayes error $\frac{1}{2}\E_Q[\exp(-\sum I_a - |L|/2)]$ where the LLR $L$ is a zero-mean bounded-increment martingale with $\Var_Q(L) = O(B)$. Chebyshev gives $\Prb_Q(|L|=O(\sqrt{B})) = \Omega(1)$ while $\sum I_a \le B \max_a I_a/c_a$, proving adaptive group choice cannot improve the leading exponent. In R294 ($3$ hypotheses, $\BSC(1/4)$ membership assays), unnormalized posterior triples scale by $3$ on the named/complement coordinates upon Yes/No; exact backward induction gives adaptive masses $[6,30,126,558]$ for $t=1..4$, strictly beating all fixed partitions ($432,540,504,540$) at $t=4$ ($93/128$ vs.\ $45/64$).
+  \item \emph{(Interleaved common path law \& budget-local overlaps; R296--R299.)} In R297, setting $P = C_0 = C_1 = D$ ($D$ fair) defines a common session law $Q$ with $P_g(\omega) \ge 2^{-s} Q(\omega) \ge 2^{-\lfloor B/2\rfloor} Q(\omega)$ on every interleaved path visiting $s$ multi-read sessions, extending R296's $2^{-\lfloor B/2\rfloor-1}$ bound to arbitrary interleaving. In R298--R299, $Q$ uniform on the global intersection $I = S_0 \cap S_1$ gives Bayes error $\ge 2^{-D_B - 1}$, while the budget-local common law $C_A = \pr_A S_0 \cap \pr_A S_1$ telescopes as $P_h/Q = 2^{-\sum_j(\dim \pr_{A_j} S_h - \dim C_{A_j})}$ whenever $\pr_A C_{A'} = C_A$ (trap-free); extension traps occur precisely when a prefix forces deterministic disagreement at the next coordinate (as in R300).
+\end{enumerate}
+\end{proposition}
+
+\subsection{Strict Physical-Read Error-Exponent Gap (R301)}
+In R301, independent sessions draw uniform vectors from one of two known linear subspaces $S_0, S_1 \subseteq \F_2^{m+1}$ under a fixed unknown binary hypothesis $W \in \{0,1\}$ (equal prior). Each physical coordinate read costs $1$ unit under a hard total budget $t$ (no session-opening fee, no noise, no free reads). Open-loop policies commit all read subsets $A_j$ across sessions before seeing outcomes; adaptive policies may interleave, revisit, and stop arbitrarily. For any subset $A \subseteq \{0,\dots,m\}$, define the \emph{projection deficit}
+\[
+  d_h(A) := \dim(\proj_A S_h) - \dim(\proj_A S_0 \cap \proj_A S_1).
+\]
+
+\begin{theorem}[Adaptive vs.\ Open-Loop Subspace Exponent Gap; R301]\label{thm:r301}
+For any odd $m \ge 3$, let $S_0 = \{0^{m+1}, 1^{m+1}\}$ and $S_1 = \{x \in \F_2^{m+1} : x_1 \oplus \dots \oplus x_m = 0\}$ ($x_0$ free, $\dim S_1 = m$). Then:
+\begin{enumerate}
+  \item Every open-loop coordinate schedule has exact Bayes error $2^{-(t - \lceil t/(m+1)\rceil) - 1}$, i.e., exact leading base-$2$ exponent $\mathbf{m/(m+1)}$ per read.
+  \item Every adaptive policy has leading exponent at most $\mathbf{1}$, because for every fixed coin tape the common all-zero stopped trace has probability at least $2^{-t}$ under both $S_0$ and $S_1$.
+  \item An explicit depth-$m$ adaptive tree repeated across independent sessions attains exact leading exponent $\mathbf{1}$ (matching the universal lower bound whenever $m \mid t$). At $m=3$ and $t=3,6$, fixed errors are $\mathbf{1/8, 1/32}$ versus adaptive optima $\mathbf{1/16, 1/128}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For independent open-loop sessions reading subsets $A_1, \dots, A_r$ ($\sum_j |A_j| \le t$), the two product distributions are uniform on $\prod_j \proj_{A_j} S_h$, so half their $L^1$ overlap equals $\frac{1}{2} \max_h \prod_j \frac{|\proj_{A_j} S_0 \cap \proj_{A_j} S_1|}{|\proj_{A_j} S_h|} = 2^{-\max_h \sum_j d_h(A_j) - 1}$. Let $s = |A| \in \{1,\dots,m+1\}$ for a single subset $A$.
+\begin{itemize}
+  \item If $s < m+1$ and $A$ omits at least one constrained coordinate $\{1,\dots,m\}$, then $\proj_A S_1 = \F_2^s$ ($\dim s$) while $\proj_A S_0$ has dimension $1$ (since $s \ge 1$), so $\proj_A S_0 \subseteq \proj_A S_1$, giving $d_0(A) = 0$ and $d_1(A) = s - 1$.
+  \item If $s = m$ and $A = \{1,\dots,m\}$, then $\proj_A S_1$ is the even-parity hyperplane ($\dim m-1$), while $\proj_A S_0 = \{0^m, 1^m\}$ ($\dim 1$). Since $m$ is \emph{odd}, $1^m \notin \proj_A S_1$, so $\proj_A S_0 \cap \proj_A S_1 = \{0^m\}$ ($\dim 0$), giving $d_0(A) = 1$ and $d_1(A) = m - 1 = s - 1$.
+  \item If $s = m+1$ ($A = \{0,\dots,m\}$), $\proj_A S_1$ has $\dim m$ and $S_0 \cap S_1 = \{0^{m+1}\}$ (odd $m$), giving $d_1(A) = m = s - 1$.
+\end{itemize}
+Hence $\max_h d_h(A) = |A| - 1$ for every nonempty $A$, and summing over $r$ nonempty sessions yields $\sum_{j=1}^r (|A_j| - 1) \le t - r$. Minimizing the session count $r \ge \lceil t/(m+1)\rceil$ gives maximum rank $t - \lceil t/(m+1)\rceil$ and exact open-loop Bayes error $2^{-(t - \lceil t/(m+1)\rceil) - 1}$ (including $t=0$), proving exponent $m/(m+1)$.
+
+For any adaptive policy (fixing independent coins), follow the branch on which every queried coordinate returns $0$. Because $0^{m+1} \in S_0 \cap S_1$, this all-zero path terminates with the same stopped coordinate sets $A_1,\dots,A_r$ ($\sum_j |A_j| \le t$) under both worlds. In each session $j$, the probability of observing all zeros in $A_j$ under $S_h$ is $|\proj_{A_j} S_h|^{-1} \ge 2^{-|A_j|}$. Multiplying across sessions gives probability $\ge 2^{-\sum_j |A_j|} \ge 2^{-t}$ under both $S_0$ and $S_1$, bounding Bayes error from below by $\frac{1}{2} \cdot 2^{-t} = 2^{-t-1}$ (exponent $\le 1$).
+
+Finally, the depth-$m$ adaptive tree within one session reads constrained slot $x_1$ first:
+\begin{itemize}
+  \item If $x_1 = 1$, read all remaining $m-1$ constrained slots $\{2,\dots,m\}$ ($m$ reads total): $1^m$ is unique to $S_0$ (odd $m$), whereas any other outcome has odd weight or $x_1=1$ mismatching $S_0$, so error on $x_1=1$ is $0$.
+  \item If $x_1 = 0$, read free slot $x_0$ and $m-2$ remaining constrained slots $\{2,\dots,m-1\}$ ($m$ reads total): under $S_0$ the vector must be $0^m$ (probability $1/2$), while under $S_1$ the $m$ queried slots $(x_0, 0, x_2,\dots,x_{m-1})$ are completely independent uniform ($\dim m$ projection, probability $2^{-m}$).
+\end{itemize}
+Thus the sole common terminal transcript is the all-zero trace, with probability $1/2$ under $S_0$ and $2^{-m}$ under $S_1$ (verified in Lean~4 by \texttt{r301/Finite.lean: adaptiveCommonLeaf}). Repeating this $m$-read tree $k$ times at budget $t = km$ reduces common-leaf mass to $2^{-km}$ under $S_1$ (vs.\ $2^{-k}$ under $S_0$, with Bayes error $\frac{1}{2} \cdot 2^{-t}$), attaining exact leading exponent $1$.
+\end{proof}
+
+Note the contrast with R300: R300's $(A,A,0)$ vs.\ $(B,0,C)$ separation disappears once independent sessions may open freely, because a fixed plan reading coordinate $1$ ($x_1$) across fresh sessions already achieves $2^{-B-1}$ (exponent $1$). Odd $m \ge 3$ in R301 blocks that single-coordinate shortcut.
+
+\subsection{Certified vs.\ Uncertified Destructive Archive Frontiers (R302 \& R303-A)}
+In R302, $d$ independent $n$-bit fair libraries $X = (X^{(1)},\dots,X^{(d)})$ are compressed by a one-pass encoder into a hard $B$-bit archive $M$ ($R = B/n$). Given early public history $h$, a finite hard-budget post-seal control tree $g$ runs exogenous diagnostic experiments (which may permanently destroy libraries or alter future eligibility, but whose outcomes prior to the final target query are independent of payload given world $w$ and control path). After $g$ finishes, a library $J \in [d]$ and uniform coordinate $i \in [n]$ are requested, accompanied by at most one optional final $\BSC(\eta)$ read of that target coordinate.
+
+\begin{theorem}[Certified Multi-World Destructive Frontier; R302]\label{thm:r302}
+When the terminal target-read quality $\eta$ is \emph{authenticated} and known at decoding, the set of asymptotically achievable worst-world risk vectors $(\mathrm{error}_w)_w$ at fixed $h$ (allowing exogenous public randomization over $g$) is the upward closure of the convex hull over allowed hard-budget trees $g$ and coordinate-crossover distributions $\nu_j$ on $[0, 1/2]$ satisfying
+\begin{equation}\label{eq:r302-hull}
+  \sum_{j=1}^d \int (1 - h_2(x))\,d\nu_j(x) \le R, \qquad
+  \mathrm{error}_w = \sum_{j=1}^d \int \E_{w,g}\big[\mathbf{1}\{J = j\}\min(x, \eta)\big]\,d\nu_j(x).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Converse.} Fix $h$ and any shared random tape. For any encoder (even randomized), every archive message $m$ satisfies $\Prb(X = v \mid M = m) \le 2^{-dn} / \Prb(M = m)$, whence $H(X \mid M=m) \ge dn + \log_2 \Prb(M=m)$. Since there are at most $2^B$ messages, the total probability of rare messages with $\Prb(M=m) < 2^{-B-n\varepsilon}$ is at most $2^{-n\varepsilon}$. On every typical message $m$, $H(X \mid M=m) \ge dn - B - n\varepsilon$; by subadditivity of conditional entropy, if $x_{j,i}(m) \in [0, 1/2]$ denotes the archive-only MAP error of bit $(j,i)$ given $m$,
+\[
+  \sum_{j=1}^d \sum_{i=1}^n \big(1 - h_2(x_{j,i}(m))\big) \le dn - H(X \mid M=m) \le B + n\varepsilon.
+\]
+Crucially, conditioning on $m$ \emph{before} applying this entropy bound preserves validity even when $M$ itself selects the post-seal control tree $g_m$. Conditional on $(m, h)$, payload-ancillary diagnostics do not alter any bit's posterior, and fusing the archive MAP bit (error $x$) with an independent $\BSC(\eta)$ read (error $\eta$) yields exact Bayes fusion error $\min((1-x)(1-\eta)+x\eta,\, (1-x)\eta + x(1-\eta)) = \min(x,\eta)$ (verified algebraically in Lean~4 by \texttt{r302/Finite.lean: numericalFusion}). Because $\Prb(M=m \mid h, w)$ is independent of $w$, averaging the empirical laws of $x_{j,i}(m)$ and $g_m$ over typical $m$ gives a single world-independent mixture; vanishing rare mass ($2^{-n\varepsilon}$) and compactness yield \eqref{eq:r302-hull} as $\varepsilon \to 0$.
+
+\emph{Achievability.} Discretize each $\nu_j$ into finitely many predetermined coordinate subblocks, block-encode each subblock at its binary Hamming rate-distortion bound $1 - h_2(x) + o(1)$, and at decoding output either the archive block reconstruction (when $x \le \eta$) or the authenticated $\BSC(\eta)$ read (when $\eta < x$).
+\end{proof}
+
+R302 also checks two separate quantitative demos (\texttt{r302/audit.py}):
+\begin{enumerate}
+  \item \emph{Destruction demo:} Two libraries ($J \in \{0,1\}$ uniform), where one diagnostic opens library $1-J_0$ and permanently destroys library $J_0$. Before $J$ is revealed, opening the right library costs $1$ extra unit; after $J$ is revealed, opening costs $2$. With no archive ($R=0$) at extra budgets $0,1,2$, optimal errors are $1/2, 1/4, 0$. At extra budget $1$ and $R \le 1$, optimal error is $\frac{1}{2} d(R)$ (backing up the destroyed library), whereas ignoring destruction falsely predicts $0$ error at budget $1$ with $R=0$.
+  \item \emph{Noise tangent demo:} One library with a guaranteed $\BSC(p)$ target read at $p = 0.2$ and $R = 0.25$. Uniform rate-distortion gives error $\min(0.2, h_2^{-1}(0.75)) = 0.2$ (since $h_2^{-1}(0.75) \approx 0.2145 > 0.2$); literal $25\%$ uncompressed archiving gives $0.75 \cdot 0.2 = 0.15$. By contrast, the lower convex hull of $r \mapsto \min(p, h_2^{-1}(1-r))$ mixes $r=0$ with the tangent point $x_* \in (0,p)$ solving
+  \[
+    p = x_* + \frac{1 - h_2(x_*)}{h_2'(x_*)} = x_* + \frac{1 - h_2(x_*)}{\log_2\!\big((1-x_*)/x_*\big)},
+  \]
+  allocating subblock rate $r_* = 1 - h_2(x_*)$ to fraction $R/r_*$ of coordinates and $0$ to the remainder, attaining exact risk $p + R\frac{x_* - p}{1 - h_2(x_*)} \approx \mathbf{0.147189267}$ ($< 0.15 < 0.20$).
+\end{enumerate}
+
+However, when $\eta_w \in [0,1]$ and polarity are \emph{unauthenticated}, R302's scalar fusion fails completely:
+
+\begin{theorem}[Uncertified Polarity Breakdown, Vector Hull, and Matched-Pilot Regimes; R303-A1 \& A2]\label{thm:r303a}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Uncertified fusion breakdown and profile hull; R303-A1.)} When a terminal binary ticket is $\BSC(\eta_w)$ without an authenticated quality or polarity tag, a decoder must commit to the \emph{same} decoding rule across all worlds compatible with a public prefix. Under a silent global polarity flip ($w \in \{0,1\}$, $\eta_0 = 0, \eta_1 = 1$, $B=0$), R302's world-wise $\min(x,\eta_w)$ predicts risk $0$, whereas every decoder incurs sum of world risks $= 1$ and minimax risk $\mathbf{1/2}$ (verified in Lean~4 by \texttt{fusion\_obstruction}). Replacing $\min(x,\eta)$ by the three undominated deterministic profiles relative to the archive MAP sign---ignore ticket ($x$), follow ticket ($\eta_w$), reverse ticket ($1-\eta_w$)---yields the exact asymptotic multi-world risk hull over laws $\nu_j$ on $(x, \mathrm{profile})$ satisfying $\sum_j \E_{\nu_j}[1-h_2(x)] \le R$ and $\sum_j \E_{\nu_j}[\Phi(w,g,j,x,\mathrm{profile})]$.
+  \item \emph{(Blind vs.\ paired pilot vs.\ destructive certification; R303-A2.)} Let $X$ be one $n$-bit bank under unknown polarity $W \in \{0,1\}$, intact target ticket $X_i \oplus W \oplus \bern(\eta)$ ($\eta \le 1/2$), and $m$ writer-known fair pilot bits $P_1,\dots,P_m$ with independent $\BSC(\zeta)$ pilot tickets ($P_l \oplus W \oplus E_l$). Let $d(R) := h_2^{-1}((1-R)_+)$.
+  \begin{itemize}
+    \item \emph{Blind or wrong-root pilot:} exact asymptotic minimax error is $d(R)$ (tickets carry zero information).
+    \item \emph{Paired matched pilot ($B \ge m$, $B/n \to R$):} exact asymptotic minimax error equals the lower convex envelope at $R$ of $f(r) := \E_T[\min(d(r),\, \eta + (1-2\eta)\rho(T))]$, where $T_l = \text{ticket}_l \oplus P_l$ is the calibrated vote vector and $\rho(T)$ is the posterior minority polarity probability under a fair prior.
+    \item \emph{Destructive certification} (certifies $W$ while burning fraction $\delta$ of target coordinates, no pilots): exact minimax error is $\min_{\delta r_0 + (1-\delta) r_1 \le R}\big[\delta d(r_0) + (1-\delta)\conv(\min(d(r_1),\eta))\big]$.
+  \end{itemize}
+  At $R=0, \eta=0$, a clean matched pilot with $1$ charged archive bit reaches limiting error $0$, destructive certification incurs $\delta/2$, and blind hedging incurs $1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), relative to the archive MAP sign $\hat{x}_i(m)$ of bit $i$, any deterministic Boolean fusion map $\{0,1\} \to \{0,1\}$ receiving the single binary ticket must be one of four functions: ignore ticket ($x$), invert archive ($1-x$, dominated since $x \le 1/2$), follow ticket ($\eta_w$), or reverse ticket ($1-\eta_w$). On an erasure outcome, only the archive MAP bit is available (error $x$). Applying R302's typical-fiber bound $H(X \mid M=m) \ge dn - B - n\varepsilon$ and subadditivity per message $m$ before averaging---with the crucial restriction that the same profile map on each terminal prefix governs all worlds compatible with that prefix---yields the converse; discretizing into predeclared subblocks with Bernoulli rate-distortion codes achieves every vector in the hull. Under silent flip $\eta_0=0, \eta_1=1$ at $B=0$, $X_i \oplus W$ is uniform independent of $W$, so any fixed rule on $(0,1)$ gets $W=0$ right and $W=1$ wrong (or vice versa), forcing $e_0 + e_1 = 1$.
+
+For (2), under blind or wrong-root pilots with fair $W$, $(X_i \oplus W \oplus E)$ is independent of $(X,M)$, so fiber entropy $H(X\mid M) \ge n - B - n\varepsilon$ forces error $\ge d(R)$. Under paired matched pilots, grant all $m$ pilot truths $P_1,\dots,P_m$ to the decoder for free in the converse; conditioned on $(P^m, T)$, the calibrated vote vector $T$ is independent of $(X, M)$, and MAP correction of $W$ gives effective target-ticket crossover $\eta + (1-2\eta)\rho(T)$, reducing to R302's certified fusion conditional on $T$ (and randomizing vote ties equates risks across $W=0,1$, proving minimax). Achievability uses $m$ bits of $B$ to seal $P_1,\dots,P_m$ and divides the remaining $B-m$ bits across subblocks realizing the convex envelope of $f(r)$ (since $m$ is fixed, $m/n \to 0$). For destructive certification, the burned $\delta n$ coordinates have no usable ticket (error $d(r_0)$) while the surviving $(1-\delta)n$ coordinates have certified $\BSC(\eta)$ tickets (error $\conv(\min(d(r_1),\eta))$), optimizing the rate split $\delta r_0 + (1-\delta)r_1 \le R$.
+\end{proof}
+
+\subsection{End-to-End Transfer of R301 Exponents to Nonlinear Destructive Archives (R303-B)}
+Consider two independent $n$-bit fair banks $X_0, X_1$ sealed into a hard $B$-bit archive $M$. After sealing, a mandatory unlock permanently destroys a uniformly chosen bank $D \in \{0,1\}$ (revealing $D$ publicly), and a uniform coordinate $i \in [n]$ of the \emph{destroyed} bank $X_D$ is queried. Hardware supplies \emph{one} one-shot helper port attempt into the surviving bank $X_{1-D}$; a hidden fair bit $W \in \{0,1\}$ selects which of two ports works (the wrong port returns a marked $\mathrm{NULL}$ with no retry).
+
+\begin{theorem}[Coupled Destructive Cross-Bank Storage and End-to-End R301 Transfer; R303-B1 \& B2]\label{thm:r303b}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Three-call routing separation; B1.)} When unlock reveals a fair switch $U \in \{0,1\}$ and one chosen diagnostic $j \in \{0,1\}$ returns $W$ iff $j = U$ (else independent fair noise):
+  \begin{itemize}
+    \item Adaptive routing (read $U$, then read diagnostic $U$) attains exact asymptotic error $d(R) := h_2^{-1}((1-R)_+)$ ($0$ at $R = B/n = 1$ via $M = X_0 \oplus X_1$), against \emph{every} nonlinear $B$-bit archive.
+    \item Fixed-diagnostic routing (choosing $j$ before seeing $U$, even if allowed $U$ and the reply before selecting the helper port, hitting with probability $3/4$) incurs error $\ge \frac{1}{4} d(R/2) > 0$ at $R=1$.
+    \item Target-only decoding (no helper) incurs exact error $d(R/2)$, and literal-subset archives incur $\ge (1 - B/(2n))/2$ ($B \le 2n$). Under helper noise $\BSC(\eta)$ with $\eta \le 1/64$, XOR still strictly beats fixed-diagnostic at $R=1$ ($\eta < \frac{1}{4}d(1/2)$).
+  \end{itemize}
+  \item \emph{(End-to-end exponent transfer; B2.)} Replace the diagnostic by $t$ coordinate reads across independent R301 linear-subspace sessions ($S_0, S_1$ with odd $m \ge 3$) under the same hidden $W$, at $B = n$ ($R=1$) and noiseless helpers. For \emph{any} nonlinear $n$-bit archive $M$ (even one that chooses routes using $M$ and tries to hedge target bits directly),
+  \begin{equation}\label{eq:r303b-transfer}
+    e_{\mathrm{route}}^*(t)\, d(1/2) \le e_{\mathrm{end\text{-}to\text{-}end}}^*(t) \le \frac{1}{2}\, e_{\mathrm{route}}^*(t),
+  \end{equation}
+  where $e_{\mathrm{route}}^*(t)$ is R301's optimal Bayes routing error ($2^{-(t-\lceil t/(m+1)\rceil)-1}$ for open-loop vs.\ $\approx 2^{-t-1}$ for adaptive), attained by storing $M = X_0 \oplus X_1$. Thus R301's adaptive-vs-fixed exponent separation ($\mathbf{1}$ vs.\ $\mathbf{m/(m+1)}$, vs.\ $\mathbf{0}$ target-only) transfers identically end-to-end into joint archive-and-action optimization.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (1), grant the entire surviving bank $X_{1-D}$ and $W$ to the decoder for the converse: because $X_D$ is independent of $X_{1-D}$ before sealing, $H(X_D \mid M, X_{1-D}, D) \ge H(X_D, X_{1-D} \mid M, D) - n \ge n - B$, so Fano + Jensen lower-bounds uniform coordinate error by $d(R)$. Storing $X_0 \oplus X_1$ compressed at rate $R$ and XORing the surviving helper bit $(X_{1-D})_i$ attains $d(R)$ ($0$ at $R=1$; verified in Lean~4 by \texttt{shielding} and \texttt{routed\_read}). For a fixed diagnostic, $(W, U)$ are independent of $(M, D, i)$, so even optimizing the helper port using $(U, \text{diagnostic})$ misses with conditional probability $1/4$ for every $(M, D, i)$; on a miss ($\mathrm{NULL}$), the decoder sees only $(M, D, i)$, leaving $H(X_0, X_1 \mid M) \ge 2n - B$ ($R/2$ rate per bank) and error $\ge d(R/2)$, hence overall error $\ge \frac{1}{4}d(R/2)$. Target-only sees no helper at all, getting $d(R/2)$. Under helper noise $\eta \le 1/64$, $h_2(1/16) \approx 0.337 < 1/2 \implies d(1/2) > 1/16 \implies \frac{1}{4}d(1/2) > 1/64 \ge \eta$.
+
+For (2), take $B = n$ ($R=1$). Fix \emph{any} nonlinear $n$-bit archive $M$, bank $D$, and target coordinate $i$. Because the R301 diagnostic sessions have a fair prior on $W$ completely independent of $(X_0, X_1, M, D, i)$, conditional on $(M, D, i)$ the policy's $t$-read routing rule is an admissible R301 strategy of budget $t$, so its helper-miss probability is at least $e_{\mathrm{route}}^*(t)$. Moreover, conditional on $(M, D, i)$ and a helper miss ($\mathrm{NULL}$), the diagnostic transcript is independent of the payload $(X_0, X_1)$, so the expected target-bit error on misses equals the archive-only error of $M$ at $(D, i)$. Averaging over $(D, i)$, every $n$-bit archive $M$ has unconditional archive-only error at least $d(1/2)$ (since $H(X_0, X_1 \mid M) \ge 2n - n = n$, i.e., rate $1/2$ per bank). Multiplying gives $e_{\mathrm{end\text{-}to\text{-}end}}^*(t) \ge e_{\mathrm{route}}^*(t) \cdot d(1/2)$. Conversely, storing $M = X_0 \oplus X_1$ and running R301's optimal routing policy recovers $(X_D)_i$ with error $0$ on a helper hit and $1/2$ on a helper miss (because $X_D$ is fair conditional on $X_0 \oplus X_1$), achieving exact error $\frac{1}{2} e_{\mathrm{route}}^*(t)$. Because $d(1/2) \approx 0.11003$ and $1/2$ are constants independent of $t$ and $n$, the base-$2$ per-read exponents of $e_{\mathrm{end\text{-}to\text{-}end}}^*(t)$ and $e_{\mathrm{route}}^*(t)$ are identical ($1$ adaptive vs.\ $m/(m+1)$ open-loop vs.\ $0$ target-only).
+\end{proof}
+
+Table~\ref{tab:r303-finite} collects all exact finite enumerations verified by \texttt{r303/audit.py} ($256$ Boolean archives for A2, $16$ Boolean archives for B1, and $m=3,5,7$ B2 fixtures).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact finite enumerations and rational witnesses for R303-A2, B1, B2, and C (\texttt{r303/audit.py}).}\label{tab:r303-finite}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textbf{Submodel} & \textbf{Regime / parameters} & \textbf{Exact witness / mechanism} & \textbf{Exact risk / exp.} \\
+\midrule
+A2 ($256$ archives) & $n=2, B=1, \eta=0$, blind / wrong-root & Store $1$ literal target bit ($X_0$) & $1/4$ \\
+A2 ($256$ archives) & $n=2, B=1, \eta=0$, clean matched ($\zeta=0$) & Store pilot truth $P$ (XOR both tickets) & $\mathbf{0}$ \\
+A2 ($256$ archives) & $n=2, B=1, \eta=0$, noisy matched ($\zeta=1/8$) & Store pilot truth $P$ & $1/8$ \\
+A2 ($256$ archives) & $n=2, B=0, \eta=0$, clean matched & No archive bit for $P$ & $1/2$ \\
+A2 ($16$ archives) & Destructive burn of both target bits ($B=1$) & Store $1$ literal target bit & $1/4$ \\
+\midrule
+B1 ($16$ archives) & $n=1, B=1$, adaptive routing + helper & Store $X_0 \oplus X_1$; hit prob.\ $1$ & $\mathbf{0}$ \\
+B1 ($16$ archives) & $n=1, B=1$, fixed diagnostic + opt.\ port & Store $X_0 \oplus X_1$; hit prob.\ $3/4$ & $1/8$ \\
+B1 ($16$ archives) & $n=1, B=1$, target-only (no helper) & Store $X_0$; hit prob.\ $0$ & $1/4$ \\
+\midrule
+B2 ($m=3,5,7$) & Open-loop vs.\ adaptive ($t$-read R301 $\to$ R303) & Common leaf $H_0=1/2$, $H_1=2^{-m}$ & $m/(m+1)$ vs.\ $\mathbf{1}$ \\
+C ($m=2,3$) & $m=2, s=1$ / $m=3, s=2$ / $m=3, s=4$ / $W\le 1$ & Fair-seed quantization across cut & $1/4$, $3/8$, $11/32$, $1/2$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Pricing Convex-Hull Randomization Across a Persistence Cut (R303-C)}
+Suppose $m \ge 2$ worlds each correspond to a private library of independent fair bits ($B = 0$), with identical histories prior to an irrevocable action $i \in [m]$ that preserves library $i$ and destroys all others (the late requested library $w \in [m]$ is revealed only after $i$). With unrestricted randomization over $i \sim \lambda$, the world-$w$ error vector is $e_w = (1 - \lambda_w)/2$, giving minimax risk $(1 - 1/m)/2$ at $\lambda_w = 1/m$.
+
+\begin{theorem}[Persistence-Cut State and Fair-Seed Quantization Bound; R303-C]\label{thm:r303c}
+Across a literal persistence cut carrying at most $2^W$ live deterministic states (no post-barrier fresh coins, pre-barrier action commitments, or payload-dependent clocks):
+\begin{enumerate}
+  \item Every controller with $2^W < m$ leaves at least one world with $\lambda_w = 0$ and incurs worst-case risk $1/2$. Exact minimum state capacity to attain the free convex hull (and minimax $(1-1/m)/2$) is $W = \lceil\log_2 m\rceil$ bits.
+  \item If pre-barrier randomness is restricted to at most $s$ independent fair seed bits, the exact minimax risk is
+  \begin{equation}\label{eq:r303c-seed}
+    R^*(m, W, s) = \begin{cases}
+      \dfrac{1}{2}\!\left(1 - \dfrac{\lfloor 2^s / m \rfloor}{2^s}\right), & 2^W \ge m,\\[6pt]
+      \dfrac{1}{2}, & 2^W < m.
+    \end{cases}
+  \end{equation}
+  In particular, whenever $m$ is not a power of two (e.g., $m = 3, s = 2 \implies 3/8 > 1/3$, and $m = 3, s = 4 \implies 11/32 > 1/3$), no finite fair-bit seed recovers exact uniform mixing.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because no fresh coins or observations occur after the barrier, the post-barrier deterministic rule maps each of the $\le 2^W$ live states to a single action $i \in [m]$. If $2^W < m$, at most $2^W < m$ actions are reachable, so at least one world $w$ has $\lambda_w = 0$ and risk $1/2$ (verified in Lean~4 by \texttt{fewer\_seeds\_than\_worlds} at $m=3, W=1$). Conversely, when $2^W \ge m$ ($\iff W \ge \lceil\log_2 m\rceil$), a pre-barrier sampler can draw $i \sim \lambda$ into a $\lceil\log_2 m\rceil$-bit live register, realizing every point of the free convex hull. When pre-barrier randomness is capped at $s$ independent fair bits (yielding $2^s$ equiprobable atoms), any partition of those $2^s$ atoms into $m$ action classes leaves the smallest class with size at most $\lfloor 2^s / m \rfloor$ (verified at $m=3, s=2$ by \texttt{three\_worlds\_four\_fair\_seeds}), forcing $\min_w \lambda_w \le \lfloor 2^s / m \rfloor / 2^s$ and minimax risk $\ge \frac{1}{2}(1 - \lfloor 2^s/m\rfloor / 2^s)$, attained by assigning $\lfloor 2^s / m \rfloor$ atoms to each world and any remainder arbitrarily. Table~\ref{tab:r303c-seeds} exhibits the quantized staircase for $m=3$ across $s=1,\dots,6$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\caption{R303-C persistence-cut minimax risk $R^*(3, W\ge 2, s)$ for $m=3$ worlds vs.\ $s$ pre-barrier fair seed bits.}\label{tab:r303c-seeds}
+\begin{tabular}{@{}c cccccc@{}}
+\toprule
+\textbf{Fair seed bits $s$} & $s=1$ & $s=2$ & $s=3$ & $s=4$ & $s=5$ & $s=6$ \\
+\midrule
+$\lfloor 2^s / 3 \rfloor$ & $0$ & $1$ & $2$ & $5$ & $10$ & $21$ \\
+$R^*(3, W\ge 2, s)$ & $1/2$ & $\mathbf{3/8}$ & $3/8$ & $\mathbf{11/32}$ & $11/32$ & $43/128$ \\
+Gap above $1/3$ & $1/6$ & $1/24$ & $1/24$ & $1/96$ & $1/96$ & $1/384$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88]
+% Panel (a): R188 & R190 risks
+\begin{scope}[xshift=0cm,yshift=4.7cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (5.5,0);
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (0,2.55) node[above,font=\footnotesize] {Risk / Prob.};
+  \foreach \v/\y in {0.05/0.55, 0.10/1.10, 0.20/2.20} {
+    \draw[lvrule,thin] (0,\y) -- (5.3,\y);
+    \node[left,font=\scriptsize,lvslate] at (0,\y) {\v};
+  }
+  \fill[lvteal] (0.28,0) rectangle (0.94,0.611);
+  \fill[lvslate!75] (1.14,0) rectangle (1.80,1.222);
+  \fill[lvamber] (2.00,0) rectangle (2.66,2.444);
+  \draw[dashed,lvrule,thick] (2.98,0) -- (2.98,2.45);
+  \fill[lvteal] (3.30,0) rectangle (3.96,0.688);
+  \fill[lvnavy!85] (4.16,0) rectangle (4.82,0.963);
+  \node[below,font=\scriptsize,align=center] at (0.61,-0.03) {Match\\$1/18$};
+  \node[below,font=\scriptsize,align=center] at (1.47,-0.03) {None\\$1/9$};
+  \node[below,font=\scriptsize,align=center] at (2.33,-0.03) {Blind\\$2/9$};
+  \node[below,font=\scriptsize,align=center] at (3.63,-0.03) {Adapt.\\$1/16$};
+  \node[below,font=\scriptsize,align=center] at (4.49,-0.03) {Fixed\\$7/80$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (2.65,-1.08) {(a) R188 Provenance \& R190 Rollback};
+\end{scope}
+
+% Panel (b): R301/R303 end-to-end exponent
+\begin{scope}[xshift=7.8cm,yshift=4.7cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (5.0,0) node[right,font=\footnotesize] {$m$ (odd)};
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (0,2.55) node[above,font=\footnotesize] {Exponent / read};
+  \foreach \v/\y in {0.50/1.15, 0.75/1.725, 1.00/2.30} {
+    \draw[lvrule,thin] (0,\y) -- (4.8,\y);
+    \node[left,font=\scriptsize,lvslate] at (0,\y) {\v};
+  }
+  \draw[very thick,lvteal] (0.4,2.30) -- (4.4,2.30);
+  \draw[very thick,lvamber,dashed] plot coordinates {(0.4,1.725) (1.4,1.917) (2.4,2.0125) (3.4,2.070) (4.4,2.108)};
+  \draw[very thick,lvslate] (0.4,0.03) -- (4.4,0.03);
+  \foreach \x/\lbl in {0.4/3, 1.4/5, 2.4/7, 3.4/9, 4.4/11} {
+    \node[below,font=\scriptsize,lvslate] at (\x,-0.03) {\lbl};
+  }
+  \node[font=\scriptsize,lvteal,anchor=south east] at (4.4,2.33) {Adaptive: $1$};
+  \node[font=\scriptsize,lvamber,anchor=north east] at (4.4,1.82) {Open-loop: $m/(m+1)$};
+  \node[font=\scriptsize,lvslate,anchor=south west] at (0.45,0.10) {Target-only: $0$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (2.4,-1.08) {(b) End-to-end R301$\to$R303-B2 exponents};
+\end{scope}
+
+% Panel (c): R303-C persistence cut (wide centered bottom row)
+\begin{scope}[xshift=3.1cm,yshift=0cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (6.3,0) node[right,font=\footnotesize] {Pre-barrier fair seed bits $s$};
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (0,2.45) node[right,font=\footnotesize,yshift=-4pt] {Minimax risk ($m=3$)};
+  \draw[dashed,lvteal,thick] (0,0.333) -- (6.0,0.333);
+  \node[left,font=\scriptsize,lvteal] at (0,0.333) {$1/3$};
+  \draw[lvrule,thin] (0,2.00) -- (6.0,2.00);
+  \node[left,font=\scriptsize,lvslate] at (0,2.00) {$1/2$};
+  \draw[line width=1.4pt,lvamber] (0.7,2.0) -- (1.7,0.75) -- (2.7,0.75) -- (3.7,0.4375) -- (4.7,0.4375) -- (5.7,0.359);
+  \foreach \x/\y/\s in {0.7/2.0/1, 1.7/0.75/2, 2.7/0.75/3, 3.7/0.4375/4, 4.7/0.4375/5, 5.7/0.359/6} {
+    \fill[lvamber] (\x,\y) circle (2.4pt);
+    \node[below,font=\scriptsize,lvslate] at (\x,-0.03) {\s};
+  }
+  \node[font=\footnotesize,lvamber] at (3.9,1.38) {$R^*(3,W\ge 2,s) = \dfrac{1}{2}\!\left(1-\dfrac{\lfloor 2^s/3\rfloor}{2^s}\right)$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (3.15,-0.72) {(c) R303-C fair-seed quantization floor across persistence cut ($W\ge 2$)};
+\end{scope}
+\end{tikzpicture}
+\caption{Exact quantitative separations in Paper~04: (a) R188 matched vs.\ blind-decoy provenance risk and R190 adaptive vs.\ fixed rollback stopping; (b) R303-B2 end-to-end transfer of R301's exponent gap ($1$ vs.\ $m/(m+1)$ vs.\ $0$) against arbitrary nonlinear archives; (c) R303-C persistence-cut seed quantization floor approaching $1/3$ without attaining it at any finite $s$.}\label{fig:p4-overview}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.86, every node/.style={font=\scriptsize}, >=Stealth]
+  \node[draw=lvnavy,fill=lvbg,rounded corners=2pt,minimum width=1.6cm,minimum height=0.8cm,align=center] (banks) {\textbf{Banks} $X_0,X_1$\\($n$ bits each)};
+  \node[draw=lvnavy,fill=lvbg,rounded corners=2pt,minimum width=1.75cm,minimum height=0.8cm,align=center,right=0.75cm of banks] (seal) {\textbf{Nonlinear Seal}\\$M \in \{0,1\}^B$};
+  \node[draw=lvamber,fill=lvsoftamber,rounded corners=2pt,minimum width=1.95cm,minimum height=0.8cm,align=center,right=0.75cm of seal] (unlock) {\textbf{Destructive Unlock}\\Burns $X_D$, reveals $D$};
+  \node[draw=lvteal,fill=lvbg,rounded corners=2pt,minimum width=2.25cm,minimum height=0.85cm,align=center,right=1.95cm of unlock] (diag) {\textbf{R301 Sessions ($t$ reads)}\\Adaptive $1$ vs.\ Open $\frac{m}{m+1}$};
+
+  \node[draw=lvnavy,fill=lvbg,rounded corners=2pt,minimum width=2.1cm,minimum height=0.8cm,align=center,below=1.05cm of unlock] (helper) {\textbf{One-Shot Helper Port}\\Reads $(X_{1-D})_i$ iff port$=W$};
+  \node[draw=lvteal,fill=lvbg,rounded corners=2pt,minimum width=2.45cm,minimum height=0.8cm,align=center,below=1.05cm of diag] (dec) {\textbf{Decoder Output} $\widehat{(X_D)_i}$\\Risk $\in [e_{\mathrm{route}}^* d(1/2),\, \frac{1}{2}e_{\mathrm{route}}^*]$};
+
+  \draw[->,thick,lvnavy] (banks) -- (seal);
+  \draw[->,thick,lvnavy] (seal) -- (unlock);
+  \draw[->,thick,lvamber] (unlock) -- (diag);
+  \draw[->,thick,lvteal] (diag) -- node[right,font=\scriptsize] {port $\hat{W}$} (dec);
+  \draw[->,thick,lvnavy] (unlock) -- node[left,font=\scriptsize] {surviving $1-D$} (helper);
+  \draw[->,thick,lvnavy] (helper) -- node[above=2pt,font=\scriptsize] {$(X_{1-D})_i$} node[below=2pt,font=\scriptsize] {or $\mathrm{NULL}$} (dec);
+  \draw[->,thick,lvslate,dashed] (seal.south) -- ($(seal.south |- dec.south)+(0,-0.45cm)$) -| (dec.south);
+  \node[font=\scriptsize,lvslate,below] at ($(seal.south |- dec.south)+(3.4,-0.50cm)$) {Archive $M$ (e.g., $M = X_0 \oplus X_1$) feeds decoder};
+\end{tikzpicture}
+\caption{End-to-end coupled destructive architecture (R303-B2): R301's $t$-read subspace diagnostic routes a one-shot helper port into the surviving bank $X_{1-D}$, transferring the adaptive-vs-open-loop exponent separation into joint optimization over arbitrary nonlinear $B$-bit archives.}\label{fig:r303-arch}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.80]
+% Panel (a): R140/R141 one-shot timing bars
+\begin{scope}[xshift=0cm,yshift=0cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (7.2,0);
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (0,2.55) node[above,font=\footnotesize] {Minimax error};
+  \foreach \v/\y in {0.10/1.00, 0.15/1.50, 0.20/2.00} {
+    \draw[lvrule,thin] (0,\y) -- (7.0,\y);
+    \node[left,font=\scriptsize,lvslate] at (0,\y) {\v};
+  }
+  % No tag: early 5/32=0.15625, late 7/32=0.21875
+  \fill[lvteal] (0.30,0) rectangle (0.74,1.5625);
+  \fill[lvamber] (0.80,0) rectangle (1.24,2.1875);
+  % Weak tag: early 5/32, late 29/160=0.18125
+  \fill[lvteal] (1.80,0) rectangle (2.24,1.5625);
+  \fill[lvamber] (2.30,0) rectangle (2.74,1.8125);
+  % Strong tag: 3/32=0.09375 both
+  \fill[lvteal] (3.28,0) rectangle (3.72,0.9375);
+  \fill[lvamber] (3.78,0) rectangle (4.22,0.9375);
+  % 4-block & 64-block refutations
+  \draw[dashed,lvrule,thick] (4.55,0) -- (4.55,2.40);
+  \fill[lvnavy!85] (4.85,0) rectangle (5.35,1.875);
+  \fill[lvslate!75] (6.10,0) rectangle (6.60,1.416);
+  \node[below,font=\scriptsize,align=center] at (0.77,-0.03) {No tag\\$\frac{5}{32}/\frac{7}{32}$};
+  \node[below,font=\scriptsize,align=center] at (2.27,-0.03) {Weak\\$\frac{5}{32}/\frac{29}{160}$};
+  \node[below,font=\scriptsize,align=center] at (3.75,-0.03) {Strong\\$\frac{3}{32}$};
+  \node[below,font=\scriptsize,align=center] at (5.10,-0.03) {$m=4$\\$\frac{3}{16}$};
+  \node[below,font=\scriptsize,align=center] at (6.35,-0.03) {$m=64$\\$\frac{9}{64}{+}\frac{1}{1000}$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (3.55,-1.18) {(a) R140/R141 timing \& block refutations};
+\end{scope}
+
+% Panel (b): R303-A2 256-archive risks
+\begin{scope}[xshift=8.9cm,yshift=0cm]
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (6.0,0);
+  \draw[-{Stealth[length=2mm]},thick,lvnavy] (0,0) -- (0,2.55) node[above,font=\footnotesize] {Bayes / minimax ($n=2,B=1$)};
+  \foreach \v/\y in {0.125/0.55, 0.25/1.10, 0.50/2.20} {
+    \draw[lvrule,thin] (0,\y) -- (5.8,\y);
+    \node[left,font=\scriptsize,lvslate] at (0,\y) {\v};
+  }
+  \fill[lvteal] (0.35,0) rectangle (0.95,0.06);
+  \fill[lvnavy!85] (1.45,0) rectangle (2.05,0.55);
+  \fill[lvslate!75] (2.55,0) rectangle (3.15,1.10);
+  \fill[lvamber] (3.65,0) rectangle (4.25,1.10);
+  \fill[lvamber!55] (4.75,0) rectangle (5.35,2.20);
+  \node[below,font=\scriptsize,align=center] at (0.65,-0.03) {Clean\\$0$};
+  \node[below,font=\scriptsize,align=center] at (1.75,-0.03) {Noisy\\$1/8$};
+  \node[below,font=\scriptsize,align=center] at (2.85,-0.03) {Blind\\$1/4$};
+  \node[below,font=\scriptsize,align=center] at (3.95,-0.03) {Wrong\\$1/4$};
+  \node[below,font=\scriptsize,align=center] at (5.05,-0.03) {$B=0$\\$1/2$};
+  \node[font=\footnotesize\bfseries,lvnavy] at (2.95,-1.18) {(b) R303-A2 $256$-archive pilot comparison};
+\end{scope}
+\end{tikzpicture}
+\caption{Exact timing and provenance comparisons: (a) R140/R141 one-shot early-$H$ (teal) vs.\ late-$H$ (amber) timing gaps and the $4$-block ($3/16$) and $64$-block ($<9/64+1/1000$) refutations; (b) R303-A2 exact $256$-archive risks for clean paired, noisy paired ($\zeta=1/8$), blind, wrong-root, and $B=0$ pilots.}\label{fig:r141-r303a}
+\end{figure}
+
+%======================================================================
+\section{Lean 4.37.0 Verification Inventory, Exact Audits, and Fail-Closed Boundaries}
+\label{sec:p4-verify}
+%======================================================================
+
+All $25$ Lean~4.37.0 files across R279--R303 (\texttt{r279..r302/Finite.lean} and \texttt{r303\_coupled\_\allowbreak destructive\_\allowbreak frontier/\allowbreak CoupledDestructiveCore.lean}) compile cleanly in the cloud CI job \texttt{lean-r279-r303} (\href{\ciFileURL}{\texttt{lv5-dec18-lean-and-audit.yml}}) with zero \texttt{sorry} and zero custom axioms (each file checks \texttt{\#print axioms} directly on Lean's core kernel). As explicitly stated in the canonical Lean headers, Lean verifies the finite combinatorial, algebraic, and integer-arithmetic witnesses, while continuous-entropy, Chernoff/Hoeffding, and asymptotic rate-distortion proofs are analytic. Table~\ref{tab:lean-inventory} lists every verified theorem across all $25$ files, and Table~\ref{tab:python-audits} summarizes the pure-stdlib Python exact rational audits matching their pinned JSON baselines byte-for-byte.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{5.8cm}@{}}
+\caption{Complete Lean 4.37.0 theorem inventory across all $25$ R279--R303 files (0 \texttt{sorry}, 0 axioms).}\label{tab:lean-inventory}\\
+\toprule
+\textbf{Lean module} & \textbf{Verified theorem names} & \textbf{Kernel-checked finite statement} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Lean module} & \textbf{Verified theorem names} & \textbf{Kernel-checked finite statement} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{r279\_cold\_read\_parity} & \texttt{oneWitness}, \texttt{oneReadGrid} & $7$-query correlation magnitudes $[4,4,4,4,4,4,4]$; $7n^2 \le 128 \implies n \le 4$ \\
+\texttt{r280\_block\_cold\_parity} & \texttt{oneWitness}, \texttt{oneReadGrid}, \texttt{twoWitness}, \texttt{twoReadGrid} & $2$-read Bayes numerators $[4,4,4,8,4,4,4]$; $7n^2 \le 192 \implies n \le 4$ \\
+\texttt{r281\_frozen\_address} & \texttt{pairScores}, \texttt{adaptiveScores} & All $6$ fixed pairs score $6/8$; adaptive routed scores $8/8$ on both targets \\
+\texttt{r282\_layout\_qualification} & \texttt{notIdentified}, \texttt{oppositeIsAmbiguous}, \texttt{agreementIsIdentified} & Non-identifiability across layouts; exact unanimity/abstention witness \\
+\texttt{r283\_permanent\_qualification} & \texttt{d4}, \texttt{d6}, \texttt{d8}, \texttt{d10} & Br\'egman permanent bounds $2^k (q!)^2$ bracketing $d!$ for $d=4,6,8,10$ \\
+\texttt{r284\_layout\_bayes} & \texttt{exchange} & $|z+b| + |z-b| = 2\max(|z|, b)$ for integer weights ($b \ge 0$) \\
+\texttt{r285\_unequal\_cold} & \texttt{fixedBest}, \texttt{adaptiveBest} & Hard budget $6$: fixed optimum $128$ vs.\ adaptive optimum $144$ ($9/14$ vs.\ $37/56$) \\
+\texttt{r286\_attribution\_panel} & \texttt{panelCorrect} & $3$-world $\times$ $5$-path scoreboard ($32$ atoms) separating layout vs.\ reader \\
+\texttt{r287\_crossed\_attribution} & \texttt{crossed}, \texttt{jointCoverage} & $4$-arm crossed repair $[16,16,16,32]$ and full-parity $[16, 32]$ \\
+\texttt{r288\_qualification\_protocol} & \texttt{exactCounts} & $6$-arm preregistered scoreboard $[32,16,16,16,32,16]$ \\
+\texttt{r289\_screened\_completion} & \texttt{counts} & $16$-tape completion histogram $[1,7,8]$ at budget $7, k=2$ \\
+\texttt{r290\_heterogeneous\_screen} & \texttt{reversal} & Switch between finish ($238, 250$) and pass ($221, 261$) at $z=170, 250$ \\
+\texttt{r291\_common\_offset} & \texttt{counts} & Exact majority error numerators ($106$ for $5$ groups, $22$ for $3$ anchors) \\
+\texttt{r292\_anchor\_exponent} & \texttt{counterexample} & Anchor error counts $1, 4, 14$ for $a=0,1,2$ at $7:1$ odds \\
+\texttt{r293\_adaptive\_group\_exponent} & \texttt{midpointFirst}, \texttt{midpointContinue}, \texttt{asymmetric} & Midpoint identities ($9=3^2$, $36=6^2$) and asymmetric $9 < 12$ \\
+\texttt{r294\_three\_hypotheses} & \texttt{adaptiveCounts}, \texttt{fixedFour} & Adaptive masses $[6,30,126,558]$ vs.\ $t=4$ fixed $[432,540,504,540]$ \\
+\texttt{r295\_blind\_anchor\_routing} & \texttt{exactlyTwo}, \texttt{differingDirectZero} & Exact $2$-out-of-$4$ certification truth table and mismatch filter \\
+\texttt{r296\_single\_session\_read} & \texttt{twoReadBudget}, \texttt{threeReadBudget}, \texttt{smallDenominators} & $\lfloor(b-2)/2\rfloor + 1 = \lfloor b/2\rfloor$ and powers $2^{\lfloor b/2\rfloor + 1}$ \\
+\texttt{r297\_interleaved\_lineage} & \texttt{localAll} & Local coordinate subset multiplicity $\ge 2$ ($|A|=1$) or $\ge 1$ ($|A|\ge 2$) \\
+\texttt{r298\_linear\_overlap} & \texttt{threeReadProjected} & $4$-coordinate parity projections $[[8,8],[8,8],[8,8],[8,4]]$ \\
+\texttt{r299\_projected\_overlap} & \texttt{firstBoth}, \texttt{sharedProjection} & $S_0=\{0,3\}, S_1=\{0,1\}$ prefix projection $[0,1]$ vs.\ intersection $[0]$ \\
+\texttt{r300\_linear\_adaptivity} & \texttt{fixedMass}, \texttt{adaptiveMass} & Fixed $[2,2,2]$ vs.\ adaptive $[1,2,2]$ error mass \\
+\texttt{r301\_read\_error\_exponents} & \texttt{adaptiveCommonLeaf}, \texttt{largerSupport} & $m=3$ common leaf $[0]$ out of $8$-element $S_1$ support \\
+\texttt{r302\_destructive\_\allowbreak archive\_frontier} & \texttt{numericalFusion} & $\min((16-x)(16-e),xe) + \min((16-x)e,x(16-e)) = 16\min(x,e)$ \\
+\texttt{r303/\allowbreak CoupledDestructiveCore.lean} & \texttt{fusion\_obstruction}, \texttt{certified\_fusion}, \texttt{shielding}, \texttt{routed\_read}, \texttt{fewer\_seeds\_than\_worlds}, \texttt{three\_worlds\_four\_fair\_seeds} & Blind flip sum $=2$; known-polarity XOR inversion; $X_0\oplus X_1$ shielding; gated routing; pigeonhole $n_0+n_1+n_2 \le 2 \implies \exists n_i=0$ and $\le 4 \implies \exists n_i \le 1$ \\
+\end{longtable}
+}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Pure-stdlib Python exact rational audits reproduced against pinned JSON digests.}\label{tab:python-audits}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Audit script} & \textbf{Pinned JSON} & \textbf{Verified exact enumerations \& rational checks} \\
+\midrule
+\texttt{r140/harness.py} & \texttt{audit.json} & One-shot timing frontier ($5/32, 7/32, 29/160, 3/32, 25/128$); $128$ paired fault atoms \\
+\texttt{r141/reproduce.py} & \texttt{expected.json} & $4$-root code ($3/16$); $m=64$ ball $32{,}671{,}244{,}073$ ($<1133/8000$); $t=1$ overwrite widths \\
+\texttt{r150/replay.py} & \texttt{readout.json} & Three-contract clip ($m=4$ timing, $h=4$ hierarchy, $h=3$ jam-vs-reset) \\
+\texttt{r185/audit.py} & \texttt{audit.json} & Exact box covers $[2,3,5]$; $6$-lane $27$-label cover; $\log_2(3/2)$ \\
+\texttt{r186/audit.py} & \texttt{audit.json} & Greedy $m=2,3,4$ compilers; $6$-lane $3{,}969$ table bits, $23$ reg.\ bits, $4{,}374$ reads \\
+\texttt{r187/audit.py} & \texttt{audit.json} & $B=3,n=4$ exhaustive $72$ partitions ($5{,}816 \to 0$); $\{2,5,6\}$ non-affine tree \\
+\texttt{r188/audit.py} & \texttt{audit.json} & $n=4,B=2$ risks ($1/9, 1/18, 2/9, 1/12$ over $82{,}160$ triples) \\
+\texttt{r189/audit.py} & \texttt{audit.json} & Lease LP vertices ($10/3$ vs.\ $4$ hold ticks at $c=1,2,3$); $\gamma = 7/8$ \\
+\texttt{r190/audit.py} & \texttt{audit.json} & Fixed ROC $u_t \ge \frac{7}{15}r_t - \frac{t}{10}$; $4$-point tape LR $\ge 1/9$; $1/16$ vs.\ $7/80$ \\
+\texttt{r191/audit.py} & \texttt{audit.json} & Integrated R184--R190 witness cross-checks \\
+\texttt{r195/audit.py} & \texttt{audit.json} & $C_5$ strong ($5$) vs.\ OR ($\ge 7$) squares; hard $5/4$ vs.\ lottery $1$ \\
+\texttt{r200/audit.py} & \texttt{audit.json} & $64$-tuple $d=3$ table (all $9$ rows); R194 ($4$ vs.\ $9$), R196 ($1/8,3/16,1/2$), R197 \\
+\texttt{r301/audit.py} & \texttt{audit.json} & $m=3,5,7$ open-loop DP $B - \lceil B/(m+1)\rceil$ and adaptive common leaf $[0]$ \\
+\texttt{r302/audit.py} & \texttt{audit.json} & Fusion identity, destruction $[1/2,1/4,0]$, noise demo $0.147189267$ vs.\ $0.15$ \\
+\texttt{r303/audit.py} & \texttt{audit.json} & $256$-archive A2, $16$-archive B1, $m=3,5,7$ B2 fixtures, C seed quantization \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{calloutbox}{Primary Literature Attribution and Fail-Closed Empirical Firewall}
+Per R195 and R303, classical pillars are explicitly credited without priority claims: Blackwell~\cite{blackwell1951,blackwell1953}, Shannon~\cite{shannon1959}, McEliece--Posner~\cite{mp1971}, Ahlswede~\cite{ahlswede1971} and Ahlswede--Cai~\cite{ahlswedecai}, Smallwood--Sondik~\cite{smallwood1973}, Slepian--Wolf~\cite{sw1973}, Witsenhausen~\cite{witsenhausen1976}, Heegard--Berger~\cite{hb1985}, Orlitsky--Roche~\cite{or2001}, Koulgi--Tuncel--Regunathan--Rose~\cite{koulgi2003}, Kuzuoka--Kimura--Uyematsu~\cite{kuzuoka2008}, Permuter--Weissman~\cite{permuter2011}, Nitinawarat--Atia--Veeravalli~\cite{nav2013}, Tamo--Barg~\cite{tamobarg2014}, Lov\'asz~\cite{lovasz1979}, Radhakrishnan~\cite{radhakrishnan1997}, and delayed online learning (Weinberger--Ordentlich~\cite{wo2002}, Herbster--Warmuth~\cite{hw1998}, Joulani--Gy\"orgy--Szepesv\'ari~\cite{joulani2013}, Wan--Yao--Song--Zhang~\cite{wan2024}). Physical RF/I/Q evaluation and native Qwen/LLM empirical evaluation remain unexecuted behind the fail-closed structural manifest and blinded root-level qualification gates of R191--R193; no physical waveform experiment, hardware energy measurement, or native Qwen/LLM empirical run is claimed.
+\end{calloutbox}
+
+\begin{thebibliography}{99}\small
+\bibitem{blackwell1951} D.~Blackwell, \emph{Comparison of experiments}, Proc.\ Second Berkeley Symp.\ Math.\ Statist.\ Probab., pp.~93--102, 1951.
+\bibitem{blackwell1953} D.~Blackwell, \emph{Equivalent comparisons of experiments}, Ann.\ Math.\ Statist.\ 24(2):265--272, 1953.
+\bibitem{shannon1959} C.~E.~Shannon, \emph{Coding theorems for a discrete source with a fidelity criterion}, IRE Nat.\ Conv.\ Rec.\ 7(4):142--163, 1959.
+\bibitem{mp1971} R.~J.~McEliece and E.~C.~Posner, \emph{Hide and seek, data storage, and entropy}, Ann.\ Math.\ Statist.\ 42(5):1706--1716, 1971.
+\bibitem{ahlswede1971} R.~Ahlswede, \emph{On set coverings in Cartesian product spaces}, 1971 manuscript (published 2006).
+\bibitem{ahlswedecai} R.~Ahlswede and N.~Cai, \emph{On extremal set partitions in Cartesian product spaces}, Comb.\ Probab.\ Comput.\ 15(5):635--648, 2006.
+\bibitem{smallwood1973} R.~D.~Smallwood and E.~J.~Sondik, \emph{The optimal control of partially observable Markov processes over a finite horizon}, Oper.\ Res.\ 21(5):1071--1088, 1973.
+\bibitem{sw1973} D.~Slepian and J.~K.~Wolf, \emph{Noiseless coding of correlated information sources}, IEEE Trans.\ Inf.\ Theory 19(4):471--480, 1973.
+\bibitem{witsenhausen1976} H.~S.~Witsenhausen, \emph{The zero-error side information problem and chromatic numbers}, IEEE Trans.\ Inf.\ Theory 22(5):592--593, 1976.
+\bibitem{lovasz1979} L.~Lov\'asz, \emph{On the Shannon capacity of a graph}, IEEE Trans.\ Inf.\ Theory 25(1):1--7, 1979.
+\bibitem{hb1985} C.~Heegard and T.~Berger, \emph{Rate distortion when side information may be absent}, IEEE Trans.\ Inf.\ Theory 31(6):727--734, 1985.
+\bibitem{radhakrishnan1997} J.~Radhakrishnan, \emph{An entropy proof of Br\'egman's theorem}, J.\ Combin.\ Theory Ser.\ A 77(1):161--164, 1997.
+\bibitem{hw1998} M.~Herbster and M.~K.~Warmuth, \emph{Tracking the best expert}, Machine Learning 32(2):151--178, 1998.
+\bibitem{or2001} A.~Orlitsky and J.~R.~Roche, \emph{Coding for computing}, IEEE Trans.\ Inf.\ Theory 47(3):903--917, 2001.
+\bibitem{wo2002} M.~J.~Weinberger and E.~Ordentlich, \emph{On delayed prediction of individual sequences}, IEEE Trans.\ Inf.\ Theory 48(7):1959--1976, 2002.
+\bibitem{koulgi2003} P.~Koulgi, E.~Tuncel, S.~L.~Regunathan, and K.~Rose, \emph{On zero-error source coding with decoder side information}, IEEE Trans.\ Inf.\ Theory 49(1):99--111, 2003.
+\bibitem{kuzuoka2008} S.~Kuzuoka, A.~Kimura, and T.~Uyematsu, \emph{On the complementary delivery problem}, Proc.\ IEEE ISIT / arXiv:0802.1567, 2008.
+\bibitem{permuter2011} H.~Permuter and T.~Weissman, \emph{Source coding with a side information ``vending machine''}, IEEE Trans.\ Inf.\ Theory 57(7):4530--4544, 2011 (arXiv:0904.2311).
+\bibitem{joulani2013} P.~Joulani, A.~Gy\"orgy, and C.~Szepesv\'ari, \emph{Online learning under delayed feedback}, Proc.\ ICML, 2013.
+\bibitem{nav2013} S.~Nitinawarat, G.~K.~Atia, and V.~V.~Veeravalli, \emph{Controlled sensing for multihypothesis testing}, IEEE Trans.\ Autom.\ Control 58(10):2451--2464, 2013 (arXiv:1205.0858).
+\bibitem{tamobarg2014} I.~Tamo and A.~Barg, \emph{A family of optimal locally recoverable codes}, IEEE Trans.\ Inf.\ Theory 60(8):4661--4676, 2014.
+\bibitem{wan2024} Y.~Wan, C.~Yao, M.~Song, and L.~Zhang, \emph{Non-stationary online convex optimization with delayed feedback}, Proc.\ ICML, 2024.
+\end{thebibliography}
+
+\end{document}

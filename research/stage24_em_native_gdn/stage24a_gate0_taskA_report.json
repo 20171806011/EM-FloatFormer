@@ -1,0 +1,191 @@
+{
+  "all_passed": true,
+  "elapsed_seconds": 28.516,
+  "gate0_1_fp64_gauge_equivalence": {
+    "cases": {
+      "adjacent_per_head": {
+        "max_m_final_err": 7.771561172376096e-16,
+        "max_y_err": 1.1102230246251565e-15,
+        "seg_strategy1_gauge_cache_y_err": 1.1102230246251565e-15,
+        "seg_strategy2_physical_restore_m_err": 2.7755575615628914e-16,
+        "seg_strategy2_physical_restore_y_err": 1.0547118733938987e-15
+      },
+      "adjacent_per_plane": {
+        "max_m_final_err": 1.0269562977782698e-15,
+        "max_y_err": 9.992007221626409e-16,
+        "seg_strategy1_gauge_cache_y_err": 1.0269562977782698e-15,
+        "seg_strategy2_physical_restore_m_err": 3.469446951953614e-16,
+        "seg_strategy2_physical_restore_y_err": 8.049116928532385e-16
+      },
+      "half_split_per_head": {
+        "max_m_final_err": 9.506284648352903e-16,
+        "max_y_err": 7.216449660063518e-16,
+        "seg_strategy1_gauge_cache_y_err": 8.881784197001252e-16,
+        "seg_strategy2_physical_restore_m_err": 3.885780586188048e-16,
+        "seg_strategy2_physical_restore_y_err": 1.2212453270876722e-15
+      },
+      "half_split_per_plane": {
+        "max_m_final_err": 1.2212453270876722e-15,
+        "max_y_err": 8.552186736565659e-16,
+        "seg_strategy1_gauge_cache_y_err": 8.187894806610529e-16,
+        "seg_strategy2_physical_restore_m_err": 4.753142324176451e-16,
+        "seg_strategy2_physical_restore_y_err": 5.551115123125783e-16
+      }
+    },
+    "max_err_overall_fp64": 1.2212453270876722e-15,
+    "passed": true,
+    "qkv_simultaneous_gauge": {
+      "max_m_final_diff": 9.992007221626409e-16,
+      "max_y_diff": 8.881784197001252e-16
+    },
+    "threshold": 1e-10
+  },
+  "gate0_2_3_dissipation_and_theta_zero": {
+    "homogeneous_dissipation_invariance": {
+      "final_norm_rot_mean": 0.02564827602991748,
+      "final_norm_unrot_mean": 0.025648276029917486,
+      "max_frobenius_norm_diff": 1.7763568394002505e-15,
+      "max_state_entry_diff_nonzero_rotation": 3.885414854332304
+    },
+    "passed": true,
+    "theta_zero_m_max_diff": 0.0,
+    "theta_zero_y_max_diff": 0.0
+  },
+  "gate0_4_fp32_bf16_precision": {
+    "passed": true,
+    "precision": {
+      "bf16": {
+        "max_abs_err_vs_fp64_direct": 0.0045721035840533,
+        "mean_abs_err_vs_fp64_direct": 0.0005003478921175202,
+        "rel_l2_err": 0.0039923502363400296
+      },
+      "fp32": {
+        "max_abs_err_vs_fp64_direct": 1.971974509934471e-07,
+        "mean_abs_err_vs_fp64_direct": 2.1977387044461193e-08,
+        "rel_l2_err": 1.7559660445796896e-07
+      }
+    },
+    "seq_len": 64
+  },
+  "gate0_5_autograd_and_patch_encoder": {
+    "complex_isometry_max_err": 2.523791592379254e-10,
+    "gdn_ab_and_phase_gradcheck_fp64": true,
+    "passed": true,
+    "patch_encoder_gradcheck_fp64": true,
+    "patch_encoder_out_shape": [
+      2,
+      256,
+      2560
+    ],
+    "patch_encoder_params_32_to_2560": 81920,
+    "patch_encoder_token_rms": 0.028145097196102142,
+    "u1_equivariance_max_err": 3.725290298461914e-08
+  },
+  "gate0_6_dual_gate_decode_and_checkpointing": {
+    "checkpoint_non_reentrant_gphase_err": 0.0,
+    "checkpoint_non_reentrant_gx_err": 0.0,
+    "checkpoint_non_reentrant_y_err": 0.0,
+    "gphase_nonzero_max": 0.006401153281331062,
+    "passed": true,
+    "prefill_physical_restore_then_native_decode_max_err": 1.6391277313232422e-07
+  },
+  "gate0_7_phase_cache_sidecar": {
+    "negative_fault_detectors_caught": {
+      "batch_phase_misalignment": true,
+      "dropped_phase_sidecar": true,
+      "fork_pollution_hash_changed": true,
+      "nonzero_theta_in_physical_frame": true,
+      "unrestored_gauge_frame": true
+    },
+    "parent_immutable_after_fork_and_reorder": true,
+    "passed": true,
+    "physical_restore_verified": true,
+    "reset_clean": true,
+    "rollback_exact_sha256": true
+  },
+  "gate0_8_byte_equal_non_em_bypass": {
+    "dtypes": {
+      "bf16": {
+        "byte_equal_after_em_session_off_ctx": true,
+        "byte_equal_clean_none_ctx": true,
+        "byte_equal_deceptive_none_ctx": true,
+        "cache_raw_bytes_sha_equal": true
+      },
+      "fp32": {
+        "byte_equal_after_em_session_off_ctx": true,
+        "byte_equal_clean_none_ctx": true,
+        "byte_equal_deceptive_none_ctx": true,
+        "cache_raw_bytes_sha_equal": true
+      }
+    },
+    "passed": true
+  },
+  "spec_id": "EMFF-STAGE24A-GATE0-AND-TASKA-AUDIT-V1",
+  "task_a_same_gram_opposite_cfo": {
+    "block_starts_exact_4_20_36_52": "62/62",
+    "detected_4_slots": "62/62",
+    "dsp_coherent_ml_noiseless_page_acc": 1.0,
+    "dsp_coherent_ml_noiseless_pair_exact": 1.0,
+    "dsp_lag32_noiseless_page_acc": 1.0,
+    "dsp_lag32_noiseless_pair_exact": 1.0,
+    "exact_quantized_state_matches": "62/62",
+    "exact_qwen35_token_id_matches": "62/62",
+    "exact_rendered_table_matches": "62/62",
+    "gate1_witness_passed": true,
+    "k_range": [
+      1,
+      31
+    ],
+    "low_snr_dsp_preview": {
+      "snr_+0.0dB": {
+        "coherent_ml_acc": 1.0,
+        "lag32_acc": 1.0,
+        "pages": 128
+      },
+      "snr_+5.0dB": {
+        "coherent_ml_acc": 1.0,
+        "lag32_acc": 1.0,
+        "pages": 128
+      },
+      "snr_-2.5dB": {
+        "coherent_ml_acc": 1.0,
+        "lag32_acc": 1.0,
+        "pages": 128
+      },
+      "snr_-5.0dB": {
+        "coherent_ml_acc": 1.0,
+        "lag32_acc": 0.9609,
+        "pages": 128
+      }
+    },
+    "mismatches_count": 0,
+    "mismatches_head": [],
+    "observed_table_token_lengths": [
+      352
+    ],
+    "sample_witness": {
+      "k_cfo": 7,
+      "lag32_neg_imag": -2888.252,
+      "lag32_pos_imag": 2888.252,
+      "ml_neg_nu_hat": -0.107422,
+      "ml_pos_nu_hat": 0.111328,
+      "root_id": 12,
+      "slot_starts_blocks": [
+        4,
+        20,
+        36,
+        52
+      ],
+      "state_sha256": "ca840271d6bcefca9038f6b231953d0175fe9fdfa2593a983fdb0b424d3ad761",
+      "table_sha256": "17b9e4c4ff10ba9c2fcb880f19d4ded305b29a45e68c04060f24b9882f03a3c7",
+      "table_token_len": 352,
+      "true_nu": 0.109375
+    },
+    "theoretical_352tok_deterministic_pair_exact": 0.0,
+    "theoretical_352tok_upper_bound_acc": 0.5,
+    "tokenizer_loaded": true,
+    "tokenizer_path": "C:\\Users\\\u674e\u5219\u5f90\\.cache\\huggingface\\hub\\models--Qwen--Qwen3.5-4B\\snapshots\\851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a\\tokenizer.json",
+    "total_pages": 124,
+    "total_pairs": 62
+  }
+}

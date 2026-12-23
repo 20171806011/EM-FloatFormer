@@ -1,0 +1,1528 @@
+{
+  "schema_version": "1.0",
+  "package_id": "stage22-companion-frozen-note-v1",
+  "target_venue_tier": "TMLR / Workshop Short Theory Note",
+  "scope_classification": "FROZEN_INTERFACE_ONLY",
+  "implies_lora_impossibility": false,
+  "local_lean_invoked": false,
+  "lean_version": "4.36.0",
+  "mathlib4_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "ci_status": "VERIFIED_IN_CLOUD_CI",
+  "cloud_ci_run_id": 47431585826,
+  "cloud_ci_commit": "f4a5ed8ccd600c6291027b78af9cf9ae9eb8e63a",
+  "ci_workflow": ".github/workflows/stage12-math-lean.yml",
+  "axiom_whitelist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "hash_reconciliation_note": "FORMAL_THEOREM_MAP.json records LF-normalized SHA-256 (sha256_lf); docs/ci_certs/stage12_math/stage12_math_C1..C5.json record raw CRLF checkout SHA-256 (sha256_raw_crlf). Both match 5/5.",
+  "portfolio_partition": {
+    "companion_note_public_theorems": 139,
+    "frozen_11file_other_public_theorems": 38,
+    "frozen_11file_total_public_theorems": 177,
+    "formal_ssot_map": "research/stage22_formal_sync/FORMAL_THEOREM_MAP_V3.json",
+    "v3_ssot_paper_a_public_declarations": 62,
+    "v3_ssot_total_verified_public_declarations": 201,
+    "paper_a_theorem_overlap": 0,
+    "paper_b_table_or_figure_overlap": 0,
+    "main_ml_paper_table_or_figure_overlap": 0,
+    "prior_zenodo_5paper_overlap": 0
+  },
+  "totals": {
+    "module_count": 5,
+    "public_theorem_count": 139,
+    "private_lemma_count": 158,
+    "total_declarations": 297,
+    "total_loc": 13259,
+    "non_empty_code_loc": 11827,
+    "banned_token_hits": 0
+  },
+  "modules": [
+    {
+      "id": "C1",
+      "namespace": "Stage12Math.C1",
+      "lean_file": "research/stage12_math/formal/C1_RMSNormSaturation.lean",
+      "ci_cert_file": "docs/ci_certs/stage12_math/stage12_math_C1.json",
+      "public_theorem_count": 38,
+      "private_lemma_count": 47,
+      "total_declarations": 85,
+      "total_loc": 4292,
+      "non_empty_code_loc": 3906,
+      "banned_token_hits": 0,
+      "warning_as_error": true,
+      "sha256_lf": "3f3aa6a804e521e8e441311e829192ba7a18e09409820e58338929ba13e2ee32",
+      "sha256_raw_crlf": "3c8a3cc33c76c6fdf076208b6bc8a0622513c7ecfdff7fb3857c994e660a9872",
+      "frozen_interface_hypothesis": "Parameter-free RMSNorm on affine scalar/2-column writes with fixed Lipschitz readout",
+      "trainable_adaptation_escape": "Paired quadrature / constant-norm multi-knot basis and learned rescaling break ray saturation; LoRA weight adaptation is outside H_C1.",
+      "theorems": [
+        {
+          "name": "centered_ray_decomposition",
+          "full_name": "Stage12Math.C1.centered_ray_decomposition",
+          "line": 442,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ray_circle_or_ellipse",
+          "full_name": "Stage12Math.C1.ray_circle_or_ellipse",
+          "line": 469,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "collinear_ray_cases",
+          "full_name": "Stage12Math.C1.collinear_ray_cases",
+          "line": 611,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ray_difference_quotient_tendsto",
+          "full_name": "Stage12Math.C1.ray_difference_quotient_tendsto",
+          "line": 913,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ray_speed_sq",
+          "full_name": "Stage12Math.C1.ray_speed_sq",
+          "line": 1075,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ray_speed_le_envelope",
+          "full_name": "Stage12Math.C1.ray_speed_le_envelope",
+          "line": 1168,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "lagrange_two_point",
+          "full_name": "Stage12Math.C1.lagrange_two_point",
+          "line": 1238,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ray_speed_product",
+          "full_name": "Stage12Math.C1.ray_speed_product",
+          "line": 1248,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ray_speed_product_eq_iff",
+          "full_name": "Stage12Math.C1.ray_speed_product_eq_iff",
+          "line": 1302,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "readout_sensitivity_product",
+          "full_name": "Stage12Math.C1.readout_sensitivity_product",
+          "line": 1572,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "center_leverage_tradeoff",
+          "full_name": "Stage12Math.C1.center_leverage_tradeoff",
+          "line": 1605,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "one_power_lipschitz_counterexample",
+          "full_name": "Stage12Math.C1.one_power_lipschitz_counterexample",
+          "line": 1767,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "normalized_chord_identity",
+          "full_name": "Stage12Math.C1.normalized_chord_identity",
+          "line": 1947,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ray_chord_global",
+          "full_name": "Stage12Math.C1.ray_chord_global",
+          "line": 2048,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ray_chord_same_side",
+          "full_name": "Stage12Math.C1.ray_chord_same_side",
+          "line": 2213,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ray_chord_to_endpoint",
+          "full_name": "Stage12Math.C1.ray_chord_to_endpoint",
+          "line": 2361,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "threshold_head_optimal",
+          "full_name": "Stage12Math.C1.threshold_head_optimal",
+          "line": 2526,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "threshold_slope_and_tail",
+          "full_name": "Stage12Math.C1.threshold_slope_and_tail",
+          "line": 2754,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "two_write_radial_limit",
+          "full_name": "Stage12Math.C1.two_write_radial_limit",
+          "line": 2976,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "two_write_crowding",
+          "full_name": "Stage12Math.C1.two_write_crowding",
+          "line": 3036,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "two_write_threshold_iff",
+          "full_name": "Stage12Math.C1.two_write_threshold_iff",
+          "line": 3122,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "thermometer_sqnorm",
+          "full_name": "Stage12Math.C1.thermometer_sqnorm",
+          "line": 3226,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "skew_antipodal_zero",
+          "full_name": "Stage12Math.C1.skew_antipodal_zero",
+          "line": 3248,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "bipolar_extremes_indistinguishable",
+          "full_name": "Stage12Math.C1.bipolar_extremes_indistinguishable",
+          "line": 3277,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "paired_sqnorm",
+          "full_name": "Stage12Math.C1.paired_sqnorm",
+          "line": 3302,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "paired_step_margin",
+          "full_name": "Stage12Math.C1.paired_step_margin",
+          "line": 3359,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "paired_ramp_sign",
+          "full_name": "Stage12Math.C1.paired_ramp_sign",
+          "line": 3399,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "quadrature_order",
+          "full_name": "Stage12Math.C1.quadrature_order",
+          "line": 3558,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "paired_skew_isometry",
+          "full_name": "Stage12Math.C1.paired_skew_isometry",
+          "line": 3609,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "paired_order_bound",
+          "full_name": "Stage12Math.C1.paired_order_bound",
+          "line": 3645,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "paired_order_pos_iff",
+          "full_name": "Stage12Math.C1.paired_order_pos_iff",
+          "line": 3659,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "paired_step_order_exact",
+          "full_name": "Stage12Math.C1.paired_step_order_exact",
+          "line": 3692,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "augmented_step_gram",
+          "full_name": "Stage12Math.C1.augmented_step_gram",
+          "line": 3712,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "augmented_step_order",
+          "full_name": "Stage12Math.C1.augmented_step_order",
+          "line": 3843,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "scaled_write_norm",
+          "full_name": "Stage12Math.C1.scaled_write_norm",
+          "line": 3987,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "scaled_write_chord",
+          "full_name": "Stage12Math.C1.scaled_write_chord",
+          "line": 4016,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "write_gain_perturbation",
+          "full_name": "Stage12Math.C1.write_gain_perturbation",
+          "line": 4080,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "perturbed_step_margin",
+          "full_name": "Stage12Math.C1.perturbed_step_margin",
+          "line": 4175,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "namespace": "Stage12Math.C2",
+      "lean_file": "research/stage12_math/formal/C2_NumeralManifold.lean",
+      "ci_cert_file": "docs/ci_certs/stage12_math/stage12_math_C2.json",
+      "public_theorem_count": 9,
+      "private_lemma_count": 50,
+      "total_declarations": 59,
+      "total_loc": 2021,
+      "non_empty_code_loc": 1793,
+      "banned_token_hits": 0,
+      "warning_as_error": true,
+      "sha256_lf": "ca05d40ac7af7c30a11f747da0e37a1424d19ce17578cb554d11222327cab884",
+      "sha256_raw_crlf": "a919924fc6c5efa845962f3d37f69bc2fce1c26d60999907c17492306021417d",
+      "frozen_interface_hypothesis": "Rank-<=1 affine writes against curved manifolds under fixed readout normals",
+      "trainable_adaptation_escape": "Curvature in readout nullspace incurs zero error; rank-2 or nonlinear/barycentric writes realize band indicators and escape fixed-normal obstructions.",
+      "theorems": [
+        {
+          "name": "rank1_affine_three_knot_minimax_error",
+          "full_name": "Stage12Math.C2.rank1_affine_three_knot_minimax_error",
+          "line": 339,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "helical_three_knot_affine_lower_bound",
+          "full_name": "Stage12Math.C2.helical_three_knot_affine_lower_bound",
+          "line": 469,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "arbitrary_line_quarter_turn_lower_bound",
+          "full_name": "Stage12Math.C2.arbitrary_line_quarter_turn_lower_bound",
+          "line": 558,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "rank1_monotone_threshold_counterexamples",
+          "full_name": "Stage12Math.C2.rank1_monotone_threshold_counterexamples",
+          "line": 717,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "rank1_band_indicator_impossibility",
+          "full_name": "Stage12Math.C2.rank1_band_indicator_impossibility",
+          "line": 862,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "frozen_positive_dependence_readout_obstruction",
+          "full_name": "Stage12Math.C2.frozen_positive_dependence_readout_obstruction",
+          "line": 913,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "zero_bias_semicircle_three_yes_four_no",
+          "full_name": "Stage12Math.C2.zero_bias_semicircle_three_yes_four_no",
+          "line": 1089,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "barycentric_knot_interpolation_exact_and_quadratic_bound",
+          "full_name": "Stage12Math.C2.barycentric_knot_interpolation_exact_and_quadratic_bound",
+          "line": 1583,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "barycentric_dual_linear_separability_and_band_realization",
+          "full_name": "Stage12Math.C2.barycentric_dual_linear_separability_and_band_realization",
+          "line": 1842,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "namespace": "Stage12Math.C3",
+      "lean_file": "research/stage12_math/formal/C3_SimplexSaddleSoftmax.lean",
+      "ci_cert_file": "docs/ci_certs/stage12_math/stage12_math_C3.json",
+      "public_theorem_count": 38,
+      "private_lemma_count": 21,
+      "total_declarations": 59,
+      "total_loc": 2831,
+      "non_empty_code_loc": 2545,
+      "banned_token_hits": 0,
+      "warning_as_error": true,
+      "sha256_lf": "e04141372c2ed8fe5c5facb2fa49d7c9111cc706a13f8c71da2901f2de9c978e",
+      "sha256_raw_crlf": "f57b9339bcf7bef91c0ac106e510f8938280ef4803ce3b5644f4eb6855f92380",
+      "frozen_interface_hypothesis": "Spherical-square simplex parametrization with smoothed CE and fixed linear S_d head",
+      "trainable_adaptation_escape": "Softmax CE removes sign-orthant non-convexity and the u_k=0 wall; weight-tied cross-attention supplies key-reindexing equivariance (and prompt-renaming under covariance).",
+      "theorems": [
+        {
+          "name": "sqSimplex_mem_simplex",
+          "full_name": "Stage12Math.C3.sqSimplex_mem_simplex",
+          "line": 426,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqSimplex_sign_scale_invariant",
+          "full_name": "Stage12Math.C3.sqSimplex_sign_scale_invariant",
+          "line": 442,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqSimplex_fiber_equiv_signs",
+          "full_name": "Stage12Math.C3.sqSimplex_fiber_equiv_signs",
+          "line": 466,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqSimplex_fiber_card",
+          "full_name": "Stage12Math.C3.sqSimplex_fiber_card",
+          "line": 550,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "smoothCE_min_iff_threshold",
+          "full_name": "Stage12Math.C3.smoothCE_min_iff_threshold",
+          "line": 595,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "smoothCE_self_min_iff",
+          "full_name": "Stage12Math.C3.smoothCE_self_min_iff",
+          "line": 805,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqCE_midpoint_gap",
+          "full_name": "Stage12Math.C3.sqCE_midpoint_gap",
+          "line": 864,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqCE_flip_argmax_strict",
+          "full_name": "Stage12Math.C3.sqCE_flip_argmax_strict",
+          "line": 999,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqCE_nonmax_flip_counterexample",
+          "full_name": "Stage12Math.C3.sqCE_nonmax_flip_counterexample",
+          "line": 1142,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "linearHead_midpoint_witness",
+          "full_name": "Stage12Math.C3.linearHead_midpoint_witness",
+          "line": 1244,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqSimplex_partial",
+          "full_name": "Stage12Math.C3.sqSimplex_partial",
+          "line": 1303,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqSimplex_radial_null",
+          "full_name": "Stage12Math.C3.sqSimplex_radial_null",
+          "line": 1347,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqCE_partial",
+          "full_name": "Stage12Math.C3.sqCE_partial",
+          "line": 1369,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqCE_spike_eval",
+          "full_name": "Stage12Math.C3.sqCE_spike_eval",
+          "line": 1433,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqCE_wall_second_deriv",
+          "full_name": "Stage12Math.C3.sqCE_wall_second_deriv",
+          "line": 1477,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqCE_wall_positive_curv_counterexample",
+          "full_name": "Stage12Math.C3.sqCE_wall_positive_curv_counterexample",
+          "line": 1573,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqCE_stationary_iff",
+          "full_name": "Stage12Math.C3.sqCE_stationary_iff",
+          "line": 1609,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqLoss_grad_bound",
+          "full_name": "Stage12Math.C3.sqLoss_grad_bound",
+          "line": 1707,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "affine_energy_bounds",
+          "full_name": "Stage12Math.C3.affine_energy_bounds",
+          "line": 1780,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqJac_frob_sq",
+          "full_name": "Stage12Math.C3.sqJac_frob_sq",
+          "line": 1813,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sqJac_vertex_bound",
+          "full_name": "Stage12Math.C3.sqJac_vertex_bound",
+          "line": 1857,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softmaxJac_frob_sq",
+          "full_name": "Stage12Math.C3.softmaxJac_frob_sq",
+          "line": 1907,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softmaxJac_vertex_bound",
+          "full_name": "Stage12Math.C3.softmaxJac_vertex_bound",
+          "line": 1948,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softmaxJac_binary_counterexample_sqrt2",
+          "full_name": "Stage12Math.C3.softmaxJac_binary_counterexample_sqrt2",
+          "line": 2017,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "lse_convex",
+          "full_name": "Stage12Math.C3.lse_convex",
+          "line": 2053,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "lse_strict_convex_mod_const",
+          "full_name": "Stage12Math.C3.lse_strict_convex_mod_const",
+          "line": 2123,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softmaxCE_convex",
+          "full_name": "Stage12Math.C3.softmaxCE_convex",
+          "line": 2218,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softmaxCE_linear_empirical_convex",
+          "full_name": "Stage12Math.C3.softmaxCE_linear_empirical_convex",
+          "line": 2235,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softmaxCE_partial",
+          "full_name": "Stage12Math.C3.softmaxCE_partial",
+          "line": 2297,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softmaxCE_firstOrderGap",
+          "full_name": "Stage12Math.C3.softmaxCE_firstOrderGap",
+          "line": 2319,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softmaxCE_critical_iff",
+          "full_name": "Stage12Math.C3.softmaxCE_critical_iff",
+          "line": 2378,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softmaxCE_sparse_no_finite_stationary",
+          "full_name": "Stage12Math.C3.softmaxCE_sparse_no_finite_stationary",
+          "line": 2408,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "uniformKL_logit_grad",
+          "full_name": "Stage12Math.C3.uniformKL_logit_grad",
+          "line": 2457,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "uniformKL_stationary_floor",
+          "full_name": "Stage12Math.C3.uniformKL_stationary_floor",
+          "line": 2512,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "intertwiner_iff_rows",
+          "full_name": "Stage12Math.C3.intertwiner_iff_rows",
+          "line": 2666,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "invariant_input_constant",
+          "full_name": "Stage12Math.C3.invariant_input_constant",
+          "line": 2709,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sharedScorer_reindex",
+          "full_name": "Stage12Math.C3.sharedScorer_reindex",
+          "line": 2766,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sharedScorer_rename",
+          "full_name": "Stage12Math.C3.sharedScorer_rename",
+          "line": 2778,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "namespace": "Stage12Math.C4",
+      "lean_file": "research/stage12_math/formal/C4_WriteCollisionWindow.lean",
+      "ci_cert_file": "docs/ci_certs/stage12_math/stage12_math_C4.json",
+      "public_theorem_count": 37,
+      "private_lemma_count": 5,
+      "total_declarations": 42,
+      "total_loc": 1370,
+      "non_empty_code_loc": 1146,
+      "banned_token_hits": 0,
+      "warning_as_error": true,
+      "sha256_lf": "2b95279588718608805d026beae11b52612ecec58869d45b34a337edc3781ac9",
+      "sha256_raw_crlf": "3ec1e851bee4e5e8fa2e5018cfc1774e093bb6e7251a1a559b70d34c44bf35b2",
+      "frozen_interface_hypothesis": "Final pre-RMSNorm additive write, static 2-column window, and asymmetric-weight L2-regularized logistic loss",
+      "trainable_adaptation_escape": "Prompt-routed writes decouple slopes; norm-balanced orthogonal columns attain kappa_2(G)=1; equalized weights collapse the common-prior desynchronization band to empty.",
+      "theorems": [
+        {
+          "name": "rms_scale_pos",
+          "full_name": "Stage12Math.C4.rms_scale_pos",
+          "line": 84,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "rms_affine_logits",
+          "full_name": "Stage12Math.C4.rms_affine_logits",
+          "line": 94,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "rms_order_invariance",
+          "full_name": "Stage12Math.C4.rms_order_invariance",
+          "line": 103,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "takeover_pos_iff",
+          "full_name": "Stage12Math.C4.takeover_pos_iff",
+          "line": 130,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "takeover_neg_iff",
+          "full_name": "Stage12Math.C4.takeover_neg_iff",
+          "line": 148,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "strict_grammar_vertex_iff",
+          "full_name": "Stage12Math.C4.strict_grammar_vertex_iff",
+          "line": 173,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "simultaneous_grammar_iff",
+          "full_name": "Stage12Math.C4.simultaneous_grammar_iff",
+          "line": 261,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "knife_edge_equal_slope_and_mean",
+          "full_name": "Stage12Math.C4.knife_edge_equal_slope_and_mean",
+          "line": 302,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "knife_edge_intercept_counterexample",
+          "full_name": "Stage12Math.C4.knife_edge_intercept_counterexample",
+          "line": 309,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "routed_write_separation",
+          "full_name": "Stage12Math.C4.routed_write_separation",
+          "line": 333,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "window_schur_decomposition",
+          "full_name": "Stage12Math.C4.window_schur_decomposition",
+          "line": 350,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "window_common_differential_equal_norm",
+          "full_name": "Stage12Math.C4.window_common_differential_equal_norm",
+          "line": 362,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "window_selective_readout_bound",
+          "full_name": "Stage12Math.C4.window_selective_readout_bound",
+          "line": 373,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "window_selective_readout_attained",
+          "full_name": "Stage12Math.C4.window_selective_readout_attained",
+          "line": 393,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "window_kernel_iff",
+          "full_name": "Stage12Math.C4.window_kernel_iff",
+          "line": 433,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "window_nonidentifiable_iff",
+          "full_name": "Stage12Math.C4.window_nonidentifiable_iff",
+          "line": 457,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "gram_trace_det_gap",
+          "full_name": "Stage12Math.C4.gram_trace_det_gap",
+          "line": 479,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "gram_condition_optimal_iff",
+          "full_name": "Stage12Math.C4.gram_condition_optimal_iff",
+          "line": 488,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "decision_weight_ratio",
+          "full_name": "Stage12Math.C4.decision_weight_ratio",
+          "line": 517,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "equal_decision_weight_ratio",
+          "full_name": "Stage12Math.C4.equal_decision_weight_ratio",
+          "line": 535,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "gradient_sign_dominance",
+          "full_name": "Stage12Math.C4.gradient_sign_dominance",
+          "line": 545,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "weighted_gradient_sign_dominance",
+          "full_name": "Stage12Math.C4.weighted_gradient_sign_dominance",
+          "line": 569,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sigNeg_range",
+          "full_name": "Stage12Math.C4.sigNeg_range",
+          "line": 614,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "sigNeg_strictAnti",
+          "full_name": "Stage12Math.C4.sigNeg_strictAnti",
+          "line": 621,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "softplus_support",
+          "full_name": "Stage12Math.C4.softplus_support",
+          "line": 632,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "kkt_exists_unique",
+          "full_name": "Stage12Math.C4.kkt_exists_unique",
+          "line": 710,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "l2_reg_min_gap",
+          "full_name": "Stage12Math.C4.l2_reg_min_gap",
+          "line": 757,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "l2_reg_min_iff_kkt",
+          "full_name": "Stage12Math.C4.l2_reg_min_iff_kkt",
+          "line": 779,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "l2_reg_margin_sign_iff",
+          "full_name": "Stage12Math.C4.l2_reg_margin_sign_iff",
+          "line": 811,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "twofield_min_iff",
+          "full_name": "Stage12Math.C4.twofield_min_iff",
+          "line": 914,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "twofield_desync_rectangle_iff",
+          "full_name": "Stage12Math.C4.twofield_desync_rectangle_iff",
+          "line": 942,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "equal_prior_desync_band",
+          "full_name": "Stage12Math.C4.equal_prior_desync_band",
+          "line": 956,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "equal_prior_band_nonempty_iff",
+          "full_name": "Stage12Math.C4.equal_prior_band_nonempty_iff",
+          "line": 967,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "ball_min_from_multiplier",
+          "full_name": "Stage12Math.C4.ball_min_from_multiplier",
+          "line": 992,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "opposed_leverage_exists_unique",
+          "full_name": "Stage12Math.C4.opposed_leverage_exists_unique",
+          "line": 1067,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "opposed_leverage_min_iff_kkt",
+          "full_name": "Stage12Math.C4.opposed_leverage_min_iff_kkt",
+          "line": 1204,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "opposed_leverage_margin_iff",
+          "full_name": "Stage12Math.C4.opposed_leverage_margin_iff",
+          "line": 1256,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "namespace": "Stage12Math.C5",
+      "lean_file": "research/stage12_math/formal/C5_PhaseBlindCoherentLift.lean",
+      "ci_cert_file": "docs/ci_certs/stage12_math/stage12_math_C5.json",
+      "public_theorem_count": 17,
+      "private_lemma_count": 35,
+      "total_declarations": 52,
+      "total_loc": 2745,
+      "non_empty_code_loc": 2437,
+      "banned_token_hits": 0,
+      "warning_as_error": true,
+      "sha256_lf": "04bcd0450725b259d2405f1f949bb553901a8f7540f4188b02ec2b56dbff0358",
+      "sha256_raw_crlf": "2d8b47f6b3717f74811262bec1197ea7b551dbb66fb80b7ab8855466f2401ba2",
+      "frozen_interface_hypothesis": "Diagonal complex operators W=diag(w), Gram-factoring readouts, and self/real-probe intensities",
+      "trainable_adaptation_escape": "Any matrix row with support >=2 breaks entrywise phase-blindness; mixed complex probes and non-Hermitian quadratic forms break O(2) conjugation blindness.",
+      "theorems": [
+        {
+          "name": "diagGram_phaseRotate_invariant",
+          "full_name": "Stage12Math.C5.diagGram_phaseRotate_invariant",
+          "line": 451,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "diagGram_eq_iff_coordU1Equiv",
+          "full_name": "Stage12Math.C5.diagGram_eq_iff_coordU1Equiv",
+          "line": 488,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "gram_factoring_readout_phase_blind",
+          "full_name": "Stage12Math.C5.gram_factoring_readout_phase_blind",
+          "line": 576,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "crossWindowGram_eq_iff_mode_products",
+          "full_name": "Stage12Math.C5.crossWindowGram_eq_iff_mode_products",
+          "line": 594,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "matrixGram_eq_iff_normal_matrix_eq",
+          "full_name": "Stage12Math.C5.matrixGram_eq_iff_normal_matrix_eq",
+          "line": 652,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "entrywise_phase_blind_iff_row_support_le_one",
+          "full_name": "Stage12Math.C5.entrywise_phase_blind_iff_row_support_le_one",
+          "line": 709,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "coherent_scaling_and_u1_invariance",
+          "full_name": "Stage12Math.C5.coherent_scaling_and_u1_invariance",
+          "line": 777,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "self_and_real_probe_conjugation_blind",
+          "full_name": "Stage12Math.C5.self_and_real_probe_conjugation_blind",
+          "line": 841,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "self_and_real_probe_exact_o2_quotient",
+          "full_name": "Stage12Math.C5.self_and_real_probe_exact_o2_quotient",
+          "line": 924,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "symQuad_breaks_conjugation",
+          "full_name": "Stage12Math.C5.symQuad_breaks_conjugation",
+          "line": 1164,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "mixed_probe_polarization_recovery",
+          "full_name": "Stage12Math.C5.mixed_probe_polarization_recovery",
+          "line": 1216,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "all_complex_intensity_eq_iff_globalU1Equiv",
+          "full_name": "Stage12Math.C5.all_complex_intensity_eq_iff_globalU1Equiv",
+          "line": 1259,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "star_intensity_and_u3_quotient_recovery",
+          "full_name": "Stage12Math.C5.star_intensity_and_u3_quotient_recovery",
+          "line": 1336,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "edge_graph_identifiability_and_zero_anchor_breakdown",
+          "full_name": "Stage12Math.C5.edge_graph_identifiability_and_zero_anchor_breakdown",
+          "line": 1467,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "fixed_intensity_chart_lower_bound",
+          "full_name": "Stage12Math.C5.fixed_intensity_chart_lower_bound",
+          "line": 1920,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "crossCoherent_basis_and_simplex_complete",
+          "full_name": "Stage12Math.C5.crossCoherent_basis_and_simplex_complete",
+          "line": 2385,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "name": "fixed_dual_simplex_heads_projected_fiber_and_collision",
+          "full_name": "Stage12Math.C5.fixed_dual_simplex_heads_projected_fiber_and_collision",
+          "line": 2469,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+For d=2,3,5 singleton menus give exact ranks (d,2d); two-cell menus give (2,4). Both d=2 target couplings yield fair receipts and 8/16 no-query accuracy. The charged noisy query yields 12/16 for coupling and 8/16 for independence. At cost 2/16 only coupling buys.

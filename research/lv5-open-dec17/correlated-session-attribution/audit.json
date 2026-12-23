@@ -1,0 +1,36 @@
+{
+  "single_root_tv": "1/24",
+  "root_atoms": 17,
+  "unoriented_atoms": 9,
+  "replay_row_counts": [
+    1,
+    2,
+    50
+  ],
+  "roc": [
+    {
+      "B": 1,
+      "no_coverage": "2/3",
+      "size": "1/20",
+      "power": "1/16"
+    },
+    {
+      "B": 3,
+      "no_coverage": "8/27",
+      "size": "1/20",
+      "power": "1105/13824"
+    },
+    {
+      "B": 6,
+      "no_coverage": "64/729",
+      "size": "1/20",
+      "power": "18147395/191102976"
+    },
+    {
+      "B": 12,
+      "no_coverage": "4096/531441",
+      "size": "1/20",
+      "power": "1501645703610425/12173449145352192"
+    }
+  ]
+}

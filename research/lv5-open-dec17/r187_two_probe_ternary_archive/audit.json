@@ -1,0 +1,30 @@
+{
+  "adaptive_two": {
+    "bits": 3,
+    "lanes": 4,
+    "partitions": 72,
+    "visits": [
+      0,
+      72,
+      2628,
+      49199,
+      84635
+    ],
+    "prefix_survivors": [
+      1,
+      72,
+      2163,
+      5816,
+      0
+    ],
+    "solution": null
+  },
+  "non_affine_filter": [
+    2,
+    5,
+    6,
+    7
+  ],
+  "four_read_construct_labels": 15,
+  "four_read_construct_queries": 1215
+}

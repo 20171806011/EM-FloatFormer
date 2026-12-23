@@ -1,0 +1,126 @@
+{
+  "all_passed": true,
+  "arm_checks": {
+    "D": {
+      "added_gdn_params_tiny": 1536,
+      "enc_grad_max": 0.23615175485610962,
+      "gate3_byte_equal_post_step": {
+        "byte_equal_ctx_em_off": true,
+        "byte_equal_ctx_none": true,
+        "max_abs_diff_em_off": 0.0,
+        "max_abs_diff_none": 0.0,
+        "n_prompts": 8,
+        "passed": true
+      },
+      "gdn_grad_max": 0.0002233932464150712,
+      "passed": true,
+      "phase_grad_max": 0.0,
+      "step1_loss": 12.3512,
+      "trainable_params_tiny": 7936
+    },
+    "I": {
+      "added_gdn_params_tiny": 2304,
+      "enc_grad_max": 0.23615175485610962,
+      "gate3_byte_equal_post_step": {
+        "byte_equal_ctx_em_off": true,
+        "byte_equal_ctx_none": true,
+        "max_abs_diff_em_off": 0.0,
+        "max_abs_diff_none": 0.0,
+        "n_prompts": 8,
+        "passed": true
+      },
+      "gdn_grad_max": 0.0002233932464150712,
+      "passed": true,
+      "phase_grad_max": 0.00017867014685180038,
+      "step1_loss": 12.3512,
+      "trainable_params_tiny": 8704
+    },
+    "R0": {
+      "added_gdn_params_tiny": 0,
+      "enc_grad_max": 0.23615175485610962,
+      "gate3_byte_equal_post_step": {
+        "byte_equal_ctx_em_off": true,
+        "byte_equal_ctx_none": true,
+        "max_abs_diff_em_off": 0.0,
+        "max_abs_diff_none": 0.0,
+        "n_prompts": 8,
+        "passed": true
+      },
+      "gdn_grad_max": 0.0,
+      "passed": true,
+      "phase_grad_max": 0.0,
+      "step1_loss": 12.3512,
+      "trainable_params_tiny": 6400
+    },
+    "T0": {
+      "added_gdn_params_tiny": 0,
+      "enc_grad_max": 0.0,
+      "gate3_byte_equal_post_step": {
+        "byte_equal_ctx_em_off": true,
+        "byte_equal_ctx_none": true,
+        "max_abs_diff_em_off": 0.0,
+        "max_abs_diff_none": 0.0,
+        "n_prompts": 8,
+        "passed": true
+      },
+      "gdn_grad_max": 0.0,
+      "passed": true,
+      "phase_grad_max": 0.0,
+      "step1_loss": 12.3574,
+      "trainable_params_tiny": 4352
+    },
+    "V": {
+      "added_gdn_params_tiny": 2304,
+      "enc_grad_max": 0.23615175485610962,
+      "gate3_byte_equal_post_step": {
+        "byte_equal_ctx_em_off": true,
+        "byte_equal_ctx_none": true,
+        "max_abs_diff_em_off": 0.0,
+        "max_abs_diff_none": 0.0,
+        "n_prompts": 8,
+        "passed": true
+      },
+      "gdn_grad_max": 0.0002233932464150712,
+      "passed": true,
+      "phase_grad_max": 9.281407983507961e-05,
+      "step1_loss": 12.3512,
+      "trainable_params_tiny": 8704
+    }
+  },
+  "dsp_eval_baselines": {
+    "TASK_A_CFO_SIGN": {
+      "dsp_coherent_ml_acc": 1.0,
+      "dsp_lag32_acc": 1.0,
+      "n_pages": 64
+    },
+    "TASK_B_CFO_QUAD": {
+      "dsp_coherent_ml_acc": 1.0,
+      "dsp_lag32_acc": 1.0,
+      "n_pages": 96
+    },
+    "TASK_B_CFO_SIGN": {
+      "dsp_coherent_ml_acc": 1.0,
+      "dsp_lag32_acc": 1.0,
+      "n_pages": 128
+    },
+    "TASK_C_GAP_PHASE": {
+      "dsp_coherent_ml_acc": 1.0,
+      "dsp_lag32_acc": 0.5,
+      "n_pages": 96
+    }
+  },
+  "elapsed_seconds": 128.88,
+  "eval_pages": 384,
+  "eval_task_a_identical_352tok_pairs": "32/32",
+  "real_qwen35_tokenizer": true,
+  "spec_id": "EMFF-STAGE24A-REAL-HF-CPU-PRECHECK-V1",
+  "step0_continuity_max_diff_vs_R0": {
+    "D": 0.0,
+    "I": 0.0,
+    "V": 0.0
+  },
+  "step0_continuity_ok": true,
+  "torch_version": "2.12.1+cpu",
+  "train_pages": 768,
+  "transformers_version": "5.27.1"
+}

@@ -1,0 +1,4 @@
+- At h=2 use three bundles; every fixed pair remains confusable, the adaptive cost is two bundles. At h=7 verify all 128 distinct leaves and all 127 exclusive witness pairs exactly.
+- The least possible common-grid denominator is D; each leaf denominator is a product of just its right-step primes. In breadth-first prime order the worst individual denominator is much smaller than D.
+- The two root witness delays' root character can be made exactly identical by opposite ±1/(4 k_root) continuous perturbations (one anchor and one frequency).
+- Uniform noise radius 1/5 leaves a strict margin from the smallest profiled bit-orbit gap regardless of prime size.

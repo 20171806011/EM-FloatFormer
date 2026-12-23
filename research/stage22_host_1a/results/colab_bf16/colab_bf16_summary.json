@@ -1,0 +1,123 @@
+{
+  "a_d0r": {
+    "b1_strict_roots": 16,
+    "b2_comp_by_structural_class": {
+      "four_distinct": {
+        "a_exact": 12,
+        "b_exact": 16,
+        "free_exact": 12,
+        "n": 16
+      },
+      "shared_node": {
+        "a_exact": 13,
+        "b_exact": 16,
+        "free_exact": 13,
+        "n": 16
+      }
+    },
+    "b2_comp_counts": {
+      "A_exact": 25,
+      "B_exact_given_gold_A": 32,
+      "EOS_exact_given_gold_prefix": 32,
+      "FORMAT_exact": 32,
+      "FREE_10ID_exact": 25,
+      "L_exact_given_gold_prefix": 32,
+      "PIPES_exact_given_gold_prefix": 32,
+      "R_exact_given_gold_prefix": 32,
+      "S_exact_given_gold_AB": 32
+    },
+    "b2_comp_free_10id_exact": 0.78125,
+    "b2_comp_strict_roots": 9,
+    "b2_jump_strict_roots": 14,
+    "b_abst_strict_roots": 16,
+    "bypass_max_abs_diff": 0.0,
+    "free_run_first_error_codes": {
+      "ERR_A": 7,
+      "OK": 25
+    },
+    "gate_step": 256,
+    "joint_strict_roots": 9,
+    "n_roots": 16,
+    "pass_threshold_joint_roots": 15,
+    "status": "STOP_ADDRESS",
+    "verdict_reason": "Slot/edge addressing or extraction bottleneck: A_exact=0.781, B_exact_given_gold_A=1.000, B1=16/16, AB=16/16, B2-jump=14/16",
+    "wall_seconds": 1789.632
+  },
+  "a_s1": {
+    "by_flow": {
+      "AXIS": {
+        "n": 8,
+        "side0": 2,
+        "side1": 5,
+        "strict_pair": 0
+      },
+      "JUMP": {
+        "n": 8,
+        "side0": 4,
+        "side1": 4,
+        "strict_pair": 0
+      },
+      "PHASE": {
+        "n": 8,
+        "side0": 3,
+        "side1": 1,
+        "strict_pair": 0
+      },
+      "SEL": {
+        "n": 8,
+        "side0": 4,
+        "side1": 3,
+        "strict_pair": 0
+      },
+      "SIGN": {
+        "n": 8,
+        "side0": 3,
+        "side1": 6,
+        "strict_pair": 3
+      }
+    },
+    "bypass_max_abs_diff": 0.0,
+    "checkpoint_lora_sha256": "5eac8bd44bbccf19564f1b32b363a25d685f4e03d2b8527eb9844ab3a0a25908",
+    "matched_signal_shuffle": {
+      "all_swaps_matched_template_slot_snr": true,
+      "n_checked": 40,
+      "orig_side0_acc": 0.4,
+      "same_pred_despite_shuffle_rate": 0.925,
+      "shuffled_acc": 0.375,
+      "signal_causal_drop": 0.025000000000000022
+    },
+    "n_pairs": 40,
+    "null_68_strict_pair_count": 0,
+    "power_68_strict_pair_count": 0,
+    "status": "PASS",
+    "strict_pair_acc": 0.075,
+    "strict_pair_count": 3,
+    "total_steps": 160,
+    "wall_seconds": 1012.579
+  },
+  "archived_file_sha256": {
+    "a_d0r_receipt.json": "6219e86e11089d60fee01559709674ae9f4b2f3135adc0cebb479d9deb917201",
+    "a_s1_receipt.json": "295ff0110e24686ed91d88067b12b11c3746d840878990d487d724cbfbc082dc",
+    "bootstrap_env_manifest.json": "0e9397da210bda9a0ec5ebb6778099d1bba80c2d20fca16fae68ec8e528f5175",
+    "gpu_release_receipt.json": "cfa62fd7b4241953d041022116bb0961b19d8cc23daf8ff33d56c0f34af53fa2",
+    "smoke_receipt.json": "96a6b3d8a9563632037eb7701b49c14b3c03d451b4a663280e449b6d619432d9"
+  },
+  "blind64_status": "SEALED_UNTOUCHED",
+  "execution_commit": "bfcb035bbaa1aebb98a77f743728316d561a2fd8",
+  "gpu_release": {
+    "active_assignments_after_stop": 0,
+    "cu_balance_after_stop": 2430.99,
+    "stage22_phase1_total_cu_from_s20_baseline_2453_11": 22.12,
+    "stop_rc": 0
+  },
+  "hardware": {
+    "cuda": "13.0",
+    "dtype": "bfloat16",
+    "gpu_name": "NVIDIA L4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "vram_gb": 22.034
+  },
+  "schema": "stage22_host_1a_colab_bf16_summary_v1",
+  "spec_id": "EMFF-S22A-BSTRUCT-TF-v1"
+}

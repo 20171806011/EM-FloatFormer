@@ -1,0 +1,278 @@
+{
+  "good": {
+    "counts": {
+      "contacts": 4,
+      "calls_all": {
+        "raw": 18,
+        "selected": 18,
+        "native": 18
+      }
+    },
+    "confirm_roots": 2,
+    "metrics": {
+      "raw": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      },
+      "selected": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      },
+      "native": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      }
+    },
+    "verdict": "PANEL_PASS"
+  },
+  "bypass": {
+    "counts": {
+      "contacts": 4,
+      "calls_all": {
+        "raw": 18,
+        "selected": 18,
+        "native": 18
+      }
+    },
+    "confirm_roots": 2,
+    "metrics": {
+      "raw": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      },
+      "selected": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      },
+      "native": {
+        "n": 12,
+        "correct": 8,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 0
+      }
+    },
+    "verdict": "NATIVE_USE_FAILURE_ON_PANEL"
+  },
+  "erasure": {
+    "counts": {
+      "contacts": 4,
+      "calls_all": {
+        "raw": 18,
+        "selected": 18,
+        "native": 18
+      }
+    },
+    "confirm_roots": 2,
+    "metrics": {
+      "raw": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      },
+      "selected": {
+        "n": 12,
+        "correct": 8,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 0
+      },
+      "native": {
+        "n": 12,
+        "correct": 8,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 0
+      }
+    },
+    "verdict": "RETENTION_COLLISION",
+    "witness": [
+      [
+        "C0",
+        0,
+        "A"
+      ],
+      [
+        "C0",
+        1,
+        "A"
+      ]
+    ]
+  },
+  "weak_reader": {
+    "counts": {
+      "contacts": 4,
+      "calls_all": {
+        "raw": 18,
+        "selected": 18,
+        "native": 18
+      }
+    },
+    "confirm_roots": 2,
+    "metrics": {
+      "raw": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      },
+      "selected": {
+        "n": 12,
+        "correct": 8,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 0
+      },
+      "native": {
+        "n": 12,
+        "correct": 8,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 0
+      }
+    },
+    "verdict": "UNRESOLVED_READOUT"
+  },
+  "root_alias": {
+    "verdict": "LEDGER_REJECT",
+    "reason": "reused_origin"
+  },
+  "rare_zero": {
+    "verdict": "NO_COVERAGE",
+    "counts": {
+      "contacts": 4,
+      "calls_all": {
+        "raw": 6,
+        "selected": 6,
+        "native": 6
+      }
+    }
+  },
+  "rare_one": {
+    "verdict": "INSUFFICIENT_SUPPORT",
+    "counts": {
+      "contacts": 4,
+      "calls_all": {
+        "raw": 12,
+        "selected": 12,
+        "native": 12
+      }
+    }
+  },
+  "rare_nuisance": {
+    "verdict": "INSUFFICIENT_NUISANCE_COVERAGE",
+    "counts": {
+      "contacts": 4,
+      "calls_all": {
+        "raw": 18,
+        "selected": 18,
+        "native": 18
+      }
+    }
+  },
+  "bad_raw": {
+    "counts": {
+      "contacts": 4,
+      "calls_all": {
+        "raw": 18,
+        "selected": 18,
+        "native": 18
+      }
+    },
+    "confirm_roots": 2,
+    "metrics": {
+      "raw": {
+        "n": 12,
+        "correct": 4,
+        "absent_true": 4,
+        "reference_switches": 0,
+        "source_switches": 0
+      },
+      "selected": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      },
+      "native": {
+        "n": 12,
+        "correct": 8,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 0
+      }
+    },
+    "verdict": "RAW_FEASIBILITY_NOT_SHOWN"
+  },
+  "weak_reader_strong_replay": {
+    "counts": {
+      "contacts": 4,
+      "calls_all": {
+        "raw": 18,
+        "selected": 18,
+        "native": 18
+      }
+    },
+    "confirm_roots": 2,
+    "metrics": {
+      "raw": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      },
+      "selected": {
+        "n": 12,
+        "correct": 12,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 4
+      },
+      "native": {
+        "n": 12,
+        "correct": 8,
+        "absent_true": 4,
+        "reference_switches": 4,
+        "source_switches": 0
+      }
+    },
+    "verdict": "NATIVE_USE_FAILURE_ON_PANEL",
+    "incremental_selected_replay_calls": 18
+  },
+  "extra_access": {
+    "verdict": "LEDGER_REJECT",
+    "reason": "access_violation"
+  },
+  "altered_seal": {
+    "verdict": "LEDGER_REJECT",
+    "reason": "seal_changed"
+  },
+  "missing_case": {
+    "verdict": "LEDGER_REJECT",
+    "reason": "panel_not_exact"
+  },
+  "order_violation": {
+    "verdict": "LEDGER_REJECT",
+    "reason": "matched_order_mismatch"
+  }
+}

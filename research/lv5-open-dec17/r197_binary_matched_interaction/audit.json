@@ -1,0 +1,49 @@
+{
+  "best_affine_pooled": "5/16",
+  "best_affine_worst": "5/16",
+  "exact_checked_affine_codes": 128,
+  "matched_minimax": [
+    "1/8",
+    "1/8",
+    "1/8",
+    "1/8"
+  ],
+  "mean_width_lottery": "5/12",
+  "per_mode_ticket_counts": [
+    [
+      32,
+      32
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      32,
+      32
+    ]
+  ],
+  "sign_moment_cases": 16,
+  "wrong_root_frozen_matched_code": [
+    "1/2",
+    "1/2",
+    "1/2",
+    "1/2"
+  ],
+  "wrong_root_retuned_minimax": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+  ],
+  "zero_archive": [
+    "1/2",
+    "1/2",
+    "1/2",
+    "1/2"
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "sources": {
+    "track19a_file": null,
+    "track19a_status": "NOT_RUN",
+    "track19b_file": null,
+    "track19b_status": "NOT_RUN"
+  },
+  "stats_30slot": {
+    "absolute_12_slots": [
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "A_B1",
+        "p_value": 1.0,
+        "slot_id": "A_B1_upper",
+        "status": "NOT_RUN",
+        "tail": "upper",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "A_B1",
+        "p_value": 1.0,
+        "slot_id": "A_B1_lower",
+        "status": "NOT_RUN",
+        "tail": "lower",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "A_B_ABST",
+        "p_value": 1.0,
+        "slot_id": "A_B_ABST_upper",
+        "status": "NOT_RUN",
+        "tail": "upper",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "A_B_ABST",
+        "p_value": 1.0,
+        "slot_id": "A_B_ABST_lower",
+        "status": "NOT_RUN",
+        "tail": "lower",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "A_B2",
+        "p_value": 1.0,
+        "slot_id": "A_B2_upper",
+        "status": "NOT_RUN",
+        "tail": "upper",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "A_B2",
+        "p_value": 1.0,
+        "slot_id": "A_B2_lower",
+        "status": "NOT_RUN",
+        "tail": "lower",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "B_B1",
+        "p_value": 1.0,
+        "slot_id": "B_B1_upper",
+        "status": "NOT_RUN",
+        "tail": "upper",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "B_B1",
+        "p_value": 1.0,
+        "slot_id": "B_B1_lower",
+        "status": "NOT_RUN",
+        "tail": "lower",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "B_B_ABST",
+        "p_value": 1.0,
+        "slot_id": "B_B_ABST_upper",
+        "status": "NOT_RUN",
+        "tail": "upper",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "B_B_ABST",
+        "p_value": 1.0,
+        "slot_id": "B_B_ABST_lower",
+        "status": "NOT_RUN",
+        "tail": "lower",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "B_B2",
+        "p_value": 1.0,
+        "slot_id": "B_B2_upper",
+        "status": "NOT_RUN",
+        "tail": "upper",
+        "verdict": "NOT_RUN"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "endpoint": "B_B2",
+        "p_value": 1.0,
+        "slot_id": "B_B2_lower",
+        "status": "NOT_RUN",
+        "tail": "lower",
+        "verdict": "NOT_RUN"
+      }
+    ],
+    "absolute_panels": {
+      "A_B1": {
+        "alpha_slot": 0.0016666666666666668,
+        "ci_95_exact": null,
+        "endpoint": "A_B1",
+        "hard_controls_ok": false,
+        "k_pass_observed": null,
+        "n_roots": 0,
+        "p0": 0.8,
+        "p_lower": 1.0,
+        "p_upper": 1.0,
+        "power_at_observed_rate": null,
+        "power_at_p090": 0.106291,
+        "status": "NOT_RUN",
+        "strict_rate": null,
+        "verdict": "NOT_RUN"
+      },
+      "A_B2": {
+        "alpha_slot": 0.0016666666666666668,
+        "ci_95_exact": null,
+        "endpoint": "A_B2",
+        "hard_controls_ok": false,
+        "k_pass_observed": null,
+        "n_roots": 0,
+        "p0": 0.8,
+        "p_lower": 1.0,
+        "p_upper": 1.0,
+        "power_at_observed_rate": null,
+        "power_at_p090": 0.106291,
+        "status": "NOT_RUN",
+        "strict_rate": null,
+        "verdict": "NOT_RUN"
+      },
+      "A_B_ABST": {
+        "alpha_slot": 0.0016666666666666668,
+        "ci_95_exact": null,
+        "endpoint": "A_B_ABST",
+        "hard_controls_ok": false,
+        "k_pass_observed": null,
+        "n_roots": 0,
+        "p0": 0.8,
+        "p_lower": 1.0,
+        "p_upper": 1.0,
+        "power_at_observed_rate": null,
+        "power_at_p090": 0.106291,
+        "status": "NOT_RUN",
+        "strict_rate": null,
+        "verdict": "NOT_RUN"
+      },
+      "B_B1": {
+        "alpha_slot": 0.0016666666666666668,
+        "ci_95_exact": null,
+        "endpoint": "B_B1",
+        "hard_controls_ok": false,
+        "k_pass_observed": null,
+        "n_roots": 0,
+        "p0": 0.8,
+        "p_lower": 1.0,
+        "p_upper": 1.0,
+        "power_at_observed_rate": null,
+        "power_at_p090": 0.106291,
+        "status": "NOT_RUN",
+        "strict_rate": null,
+        "verdict": "NOT_RUN"
+      },
+      "B_B2": {
+        "alpha_slot": 0.0016666666666666668,
+        "ci_95_exact": null,
+        "endpoint": "B_B2",
+        "hard_controls_ok": false,
+        "k_pass_observed": null,
+        "n_roots": 0,
+        "p0": 0.8,
+        "p_lower": 1.0,
+        "p_upper": 1.0,
+        "power_at_observed_rate": null,
+        "power_at_p090": 0.106291,
+        "status": "NOT_RUN",
+        "strict_rate": null,
+        "verdict": "NOT_RUN"
+      },
+      "B_B_ABST": {
+        "alpha_slot": 0.0016666666666666668,
+        "ci_95_exact": null,
+        "endpoint": "B_B_ABST",
+        "hard_controls_ok": false,
+        "k_pass_observed": null,
+        "n_roots": 0,
+        "p0": 0.8,
+        "p_lower": 1.0,
+        "p_upper": 1.0,
+        "power_at_observed_rate": null,
+        "power_at_p090": 0.106291,
+        "status": "NOT_RUN",
+        "strict_rate": null,
+        "verdict": "NOT_RUN"
+      }
+    },
+    "alpha_slot": 0.0016666666666666668,
+    "ce_text_baselines": {
+      "balanced_binary_unseen_half_eos": 0.346574,
+      "balanced_formula": "0.5 * ln(2)",
+      "empirical_formula": "0.5 * h(2/3) = 0.5 * (-(2/3)*ln(2/3) - (1/3)*ln(1/3))",
+      "empirical_known_2_to_1_half_eos": 0.318257,
+      "note": "0.318257 applies to a known 2:1 question group with equal-weight letter + perfect EOS; 0.346574 applies to independent balanced binary marginal labels on unseen roots."
+    },
+    "confirmatory_decisions": {
+      "arm_19A_confirmatory_pass": false,
+      "arm_19A_eng8_pass": false,
+      "arm_19A_hard_controls_ok": false,
+      "arm_19A_status": "NOT_RUN",
+      "arm_19B_confirmatory_pass": false,
+      "arm_19B_eng8_pass": false,
+      "arm_19B_hard_controls_ok": false,
+      "arm_19B_status": "NOT_RUN"
+    },
+    "direction_2_slots": {
+      "A_DIR_64": {
+        "Y2": null,
+        "Yinv": null,
+        "Yrev": null,
+        "Ysame": null,
+        "alpha_slot": 0.0016666666666666668,
+        "arm": "A_DIR_64",
+        "n_roots": 0,
+        "p_one_sided_direction": 1.0,
+        "status": "NOT_RUN",
+        "verdict": "NOT_RUN"
+      },
+      "B_DIR_64": {
+        "Y2": null,
+        "Yinv": null,
+        "Yrev": null,
+        "Ysame": null,
+        "alpha_slot": 0.0016666666666666668,
+        "arm": "B_DIR_64",
+        "n_roots": 0,
+        "p_one_sided_direction": 1.0,
+        "status": "NOT_RUN",
+        "verdict": "NOT_RUN"
+      }
+    },
+    "min_mcnemar_advantage": 8,
+    "p0": 0.8,
+    "paired_9_slots": {
+      "A_vs_A0_B1": {
+        "alpha_slot": 0.0016666666666666668,
+        "bonferroni_significant_and_material": false,
+        "contrast": "A_vs_A0_B1",
+        "l_a_only": null,
+        "min_advantage_roots": 8,
+        "n_roots": 0,
+        "net_b_minus_a": null,
+        "p_two_sided": 1.0,
+        "status": "NOT_RUN",
+        "superior_arm": null,
+        "w_b_only": null
+      },
+      "A_vs_A0_B2": {
+        "alpha_slot": 0.0016666666666666668,
+        "bonferroni_significant_and_material": false,
+        "contrast": "A_vs_A0_B2",
+        "l_a_only": null,
+        "min_advantage_roots": 8,
+        "n_roots": 0,
+        "net_b_minus_a": null,
+        "p_two_sided": 1.0,
+        "status": "NOT_RUN",
+        "superior_arm": null,
+        "w_b_only": null
+      },
+      "A_vs_A0_B_ABST": {
+        "alpha_slot": 0.0016666666666666668,
+        "bonferroni_significant_and_material": false,
+        "contrast": "A_vs_A0_B_ABST",
+        "l_a_only": null,
+        "min_advantage_roots": 8,
+        "n_roots": 0,
+        "net_b_minus_a": null,
+        "p_two_sided": 1.0,
+        "status": "NOT_RUN",
+        "superior_arm": null,
+        "w_b_only": null
+      },
+      "B_vs_A_B1": {
+        "alpha_slot": 0.0016666666666666668,
+        "bonferroni_significant_and_material": false,
+        "contrast": "B_vs_A_B1",
+        "l_a_only": null,
+        "min_advantage_roots": 8,
+        "n_roots": 0,
+        "net_b_minus_a": null,
+        "p_two_sided": 1.0,
+        "status": "NOT_RUN",
+        "superior_arm": null,
+        "w_b_only": null
+      },
+      "B_vs_A_B2": {
+        "alpha_slot": 0.0016666666666666668,
+        "bonferroni_significant_and_material": false,
+        "contrast": "B_vs_A_B2",
+        "l_a_only": null,
+        "min_advantage_roots": 8,
+        "n_roots": 0,
+        "net_b_minus_a": null,
+        "p_two_sided": 1.0,
+        "status": "NOT_RUN",
+        "superior_arm": null,
+        "w_b_only": null
+      },
+      "B_vs_A_B_ABST": {
+        "alpha_slot": 0.0016666666666666668,
+        "bonferroni_significant_and_material": false,
+        "contrast": "B_vs_A_B_ABST",
+        "l_a_only": null,
+        "min_advantage_roots": 8,
+        "n_roots": 0,
+        "net_b_minus_a": null,
+        "p_two_sided": 1.0,
+        "status": "NOT_RUN",
+        "superior_arm": null,
+        "w_b_only": null
+      },
+      "B_vs_B0_B1": {
+        "alpha_slot": 0.0016666666666666668,
+        "bonferroni_significant_and_material": false,
+        "contrast": "B_vs_B0_B1",
+        "l_a_only": null,
+        "min_advantage_roots": 8,
+        "n_roots": 0,
+        "net_b_minus_a": null,
+        "p_two_sided": 1.0,
+        "status": "NOT_RUN",
+        "superior_arm": null,
+        "w_b_only": null
+      },
+      "B_vs_B0_B2": {
+        "alpha_slot": 0.0016666666666666668,
+        "bonferroni_significant_and_material": false,
+        "contrast": "B_vs_B0_B2",
+        "l_a_only": null,
+        "min_advantage_roots": 8,
+        "n_roots": 0,
+        "net_b_minus_a": null,
+        "p_two_sided": 1.0,
+        "status": "NOT_RUN",
+        "superior_arm": null,
+        "w_b_only": null
+      },
+      "B_vs_B0_B_ABST": {
+        "alpha_slot": 0.0016666666666666668,
+        "bonferroni_significant_and_material": false,
+        "contrast": "B_vs_B0_B_ABST",
+        "l_a_only": null,
+        "min_advantage_roots": 8,
+        "n_roots": 0,
+        "net_b_minus_a": null,
+        "p_two_sided": 1.0,
+        "status": "NOT_RUN",
+        "superior_arm": null,
+        "w_b_only": null
+      }
+    },
+    "placeholder_7_slots": [
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "p_value": 1.0,
+        "slot_id": "PERMANENT_PLACEHOLDER_1",
+        "status": "PERMANENT_PLACEHOLDER"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "p_value": 1.0,
+        "slot_id": "PERMANENT_PLACEHOLDER_2",
+        "status": "PERMANENT_PLACEHOLDER"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "p_value": 1.0,
+        "slot_id": "PERMANENT_PLACEHOLDER_3",
+        "status": "PERMANENT_PLACEHOLDER"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "p_value": 1.0,
+        "slot_id": "PERMANENT_PLACEHOLDER_4",
+        "status": "PERMANENT_PLACEHOLDER"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "p_value": 1.0,
+        "slot_id": "PERMANENT_PLACEHOLDER_5",
+        "status": "PERMANENT_PLACEHOLDER"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "p_value": 1.0,
+        "slot_id": "PERMANENT_PLACEHOLDER_6",
+        "status": "PERMANENT_PLACEHOLDER"
+      },
+      {
+        "alpha_slot": 0.0016666666666666668,
+        "p_value": 1.0,
+        "slot_id": "PERMANENT_PLACEHOLDER_7",
+        "status": "PERMANENT_PLACEHOLDER"
+      }
+    ],
+    "power_at_p090_k61_n64": 0.106291,
+    "slot_breakdown": {
+      "absolute": 12,
+      "direction": 2,
+      "paired_mcnemar": 9,
+      "permanent_placeholders": 7
+    },
+    "total_bonferroni_slots": 30
+  },
+  "suite": "stage19_final_report_v1"
+}

@@ -1,0 +1,3 @@
+- In the adverse→favorable policy, observations only arrive in H episodes; every verifier sample uses three paid actions in the worst case; LR update at −/+ has opposite drift.
+- Exhaust finite change dates through horizon 24 including no change. At every tick exact state mass is one; deterministic direct-only no-change regret is zero under p+ and ΔT under p−.
+- Under favorable p− the probability of exiting a newly started H episode by 24 ticks is ≤1/2 when the LR exit boundary is 1/2.

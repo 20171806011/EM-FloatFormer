@@ -1,0 +1,2 @@
+# Locked finite audit
+For n=8, k=2 and group sizes 3,3,2, the best uniformly mixed two-layout family has worst balanced-cut expected error 3/32 (fix the first layout by coordinate symmetry); the best single-layout hard error is 1/8. With a reactive partition the same two layouts suffer 1/8 each. Full permutation mixture gives 5/112. The large-n constant seed guarantee below is existential offline; replay only solves the small exact instance.

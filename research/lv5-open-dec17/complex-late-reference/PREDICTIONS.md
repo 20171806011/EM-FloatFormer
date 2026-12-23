@@ -1,0 +1,4 @@
+- Exact payload pair at separation 4γ will swap the unique winning coherent reference and cross match/no-match when one reference is replaced by a fixed dummy.
+- Unknown phase can make two distinct true reports produce identical complex raw tickets; independently calibrated derotation restores distinction in the exact fixture.
+- Exact independently digitized reference collision changes match/no-match for fixed known x at separation 8γ and can be hidden by radius-4γ error.
+- With Gaussian σ=2γ the optimal binary swap decision fails with probability Φ(−1) ≈ .158655 even before archiving.

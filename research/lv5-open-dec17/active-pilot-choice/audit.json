@@ -1,0 +1,79 @@
+{
+  "delay_numerators": [
+    0,
+    10,
+    15,
+    21
+  ],
+  "residues": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "10": [
+      0,
+      1,
+      0
+    ],
+    "15": [
+      1,
+      0,
+      0
+    ],
+    "21": [
+      1,
+      0,
+      1
+    ]
+  },
+  "fixed_pair_collisions": [
+    [
+      [
+        0,
+        1
+      ],
+      [
+        15,
+        21
+      ]
+    ],
+    [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    [
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        15
+      ]
+    ]
+  ],
+  "adaptive_leaves": {
+    "00": 0,
+    "01": 10,
+    "10": 15,
+    "11": 21
+  },
+  "exact_complex_sample_costs": {
+    "adaptive": 4,
+    "fixed": 6
+  },
+  "profile_fixture_checks": 72,
+  "pairwise_closed_arc_overlap_sizes": [
+    1,
+    1,
+    1
+  ],
+  "triple_overlap": 0
+}

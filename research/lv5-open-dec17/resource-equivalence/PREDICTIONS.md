@@ -1,0 +1,3 @@
+# Audit contract
+The pairwise-complete compatibility example has zero one-set covers and six two-set covers (among distinct achievable sets). The three-response fresh width-two Bayes optimum is 51/64: exact finite bound from time-varying deterministic tables, not an asymptotic result. Fresh width three and one latched root have exact minimax 27/32 and 3/4 respectively by majority and the single-observation argument. Width-two enumeration scores all 16^3 transition choices and 4 output tables on both truths and all 8 response tapes, using integer BSC likelihood numerators. The audit compares resources within a synthetic mathematical model, not measurements.
+Replay: python audit.py | cmp - audit.json

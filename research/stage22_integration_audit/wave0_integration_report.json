@@ -1,0 +1,399 @@
+{
+  "blind64_check": {
+    "attestations_checked": [
+      {
+        "ok": true,
+        "source": "research/stage22_evidence/SPLIT_REGISTRY.json"
+      },
+      {
+        "ok": true,
+        "source": "research/stage22_evidence/evidence.jsonl"
+      },
+      {
+        "blind64_status": "SEALED_UNTOUCHED",
+        "ok": true,
+        "source": "research/stage22_host_1a/results/colab_bf16/colab_bf16_summary.json"
+      },
+      {
+        "blind64_status": "SEALED_UNTOUCHED",
+        "ok": true,
+        "source": "research/stage22_phys_1b/results/colab_bf16/colab_bf16_summary.json"
+      },
+      {
+        "blind64_status": "SEALED_UNTOUCHED",
+        "ok": true,
+        "source": "research/stage22_bcont_1c/results/colab_bf16/colab_bf16_summary.json"
+      },
+      {
+        "blind64_status": "HOLD_BLIND_SEALED_UNTOUCHED",
+        "ok": true,
+        "source": "research/stage22_r2/R2_GATE_TICKET.json"
+      }
+    ],
+    "blind64_status": "SEALED_UNTOUCHED",
+    "sealed_filenames_found": [],
+    "status": "PASS",
+    "violations": []
+  },
+  "discovered_package_count": 11,
+  "discovered_packages": [
+    "publication/stage22_omnibus",
+    "publication/stage22_paper_a_theory",
+    "publication/stage22_paper_b_hardware",
+    "publication/stage22_review",
+    "research/stage22_bcont_1c",
+    "research/stage22_evidence",
+    "research/stage22_host_1a",
+    "research/stage22_host_1a_compact",
+    "research/stage22_integration_audit",
+    "research/stage22_phys_1b",
+    "research/stage22_r2"
+  ],
+  "dot58_wave0_readiness": {
+    "checks": {
+      "a_s2_dual_flip_coverage": {
+        "b2_comp_op_counts": {
+          "T1": 128,
+          "T2": 128
+        },
+        "has_dual_flip_t12": false
+      },
+      "cfo_unwrap_additive": {
+        "path": "research/stage22_phys_1b/formal/Stage22_CFO_Unwrap.lean",
+        "status": "PENDING_WAVE0"
+      },
+      "cross_paper_badge": {
+        "badge": "CAMERA_READY_PASS",
+        "legacy_camera_ready_with_pending": true
+      },
+      "evidence_baseline_drift": {
+        "current_stage22_host_1a_lf_sha256": "6f751e2cb1d49136a1a7f1ff6a0237ec39ce406e472ddfcbd4c9039b7b4d910d",
+        "matches_d0978363_baseline": false,
+        "pinned_stage22_host_1a_sha256": "f07046747f3f96017267b3996f8da55903f3f4b7754187aa1086667c34f66172"
+      },
+      "evidence_pending_endpoints": {
+        "pending_count": 7
+      },
+      "optional_wave0_packages_present": [],
+      "phase1_a_s1_audit": {
+        "a_d0r_status": "STOP_ADDRESS",
+        "archived_status": "PASS",
+        "legacy_false_green_detected": true,
+        "signal_causal_drop": 0.025000000000000022,
+        "strict_pair_acc": 0.075
+      },
+      "r2_gate_ticket": {
+        "a_s2_dev_gate64_thresholds_null": true,
+        "blind64_status": "HOLD_BLIND_SEALED_UNTOUCHED",
+        "legacy_compact63_first": true,
+        "never_from_a_d0r": true,
+        "root_gate_metric": "comp_strict_roots"
+      }
+    },
+    "dot58_verdict": "GO_WAVE0_CODE_AND_CLOUD_LEAN_CI / HOLD_WAVE_B_GPU / HOLD_E1 / HOLD_BLIND",
+    "open_wave0_item_count": 7,
+    "open_wave0_items": [
+      "Stage22_CFO_Unwrap.lean additive Cloud-CI module not yet landed",
+      "A-S2 dev_gate64 numeric thresholds still null in R2_GATE_TICKET.json",
+      "R2_GATE_TICKET execution_order still lists compact63 first (Dot #58 item 1)",
+      "A-S2 schedule has zero T1&T2 dual-flip pairs (Dot #58 item 2-3)",
+      "Phase-1 A-S1 archived receipt has legacy PASS status below Dot #58 signal gate",
+      "research/stage22_evidence/BASELINE_MANIFEST.json pins d0978363 stage22_host_1a/SHA256SUMS; post-1155372a update drifted",
+      "cross_paper_audit.json still carries CAMERA_READY_PASS while PENDING endpoints remain"
+    ]
+  },
+  "hard_integrity_passed": true,
+  "head_commit": "1155372a",
+  "immutable_check": {
+    "baseline_ref_checked": "1155372a",
+    "committed_diff_paths": [],
+    "dirty_paths": [],
+    "immutable_target_count": 21,
+    "immutable_targets": [
+      "research/stage10",
+      "research/stage11_pilot",
+      "research/stage12_math",
+      "research/stage12_pilot",
+      "research/stage13_pilot",
+      "research/stage14_open_signal",
+      "research/stage15_track_ca",
+      "research/stage16_three_tracks",
+      "research/stage17_route_ab",
+      "research/stage18_operator_host",
+      "research/stage19_routec_bcont",
+      "research/stage20_pairformer_cpu",
+      "research/stage20_rcg_rnd",
+      "research/stage21_realrf_archive",
+      "research/stage22_phys_1b/formal/Stage22_CFO_NonDeg.lean",
+      "research/stage8_experiments",
+      "research/stage8_math_optimal",
+      "research/stage9a",
+      "research/stage9b_4b_dissection",
+      "research/stage9b_sdr_soft_routing",
+      "scripts/ci"
+    ],
+    "is_git_repo": true,
+    "nondeg_lf_sha256_actual": "a2924313147a83b1c84c7265848202407113fabe2340eb61eafc5812c578b235",
+    "nondeg_lf_sha256_expected": "a2924313147a83b1c84c7265848202407113fabe2340eb61eafc5812c578b235",
+    "nondeg_pin_verified": true,
+    "status": "PASS",
+    "violations": []
+  },
+  "overall_status": "FAIL",
+  "packages": [
+    {
+      "files_scanned": 3,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 2,
+      "manifest_posix_sorted": true,
+      "package": "publication/stage22_omnibus",
+      "raw_crlf_clean_checkout_files": 0,
+      "sha256_mode": "raw_exact",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 12,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 11,
+      "manifest_posix_sorted": true,
+      "package": "publication/stage22_paper_a_theory",
+      "raw_crlf_clean_checkout_files": 0,
+      "sha256_mode": "raw_exact",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 18,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 17,
+      "manifest_posix_sorted": true,
+      "package": "publication/stage22_paper_b_hardware",
+      "raw_crlf_clean_checkout_files": 0,
+      "sha256_mode": "raw_exact",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 8,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 7,
+      "manifest_posix_sorted": true,
+      "package": "publication/stage22_review",
+      "raw_crlf_clean_checkout_files": 0,
+      "sha256_mode": "raw_exact",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 28,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 27,
+      "manifest_posix_sorted": true,
+      "package": "research/stage22_bcont_1c",
+      "raw_crlf_clean_checkout_files": 28,
+      "sha256_mode": "git_blob_lf_exact_clean_crlf_checkout",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 11,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 10,
+      "manifest_posix_sorted": true,
+      "package": "research/stage22_evidence",
+      "raw_crlf_clean_checkout_files": 11,
+      "sha256_mode": "git_blob_lf_exact_clean_crlf_checkout",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 18,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 17,
+      "manifest_posix_sorted": true,
+      "package": "research/stage22_host_1a",
+      "raw_crlf_clean_checkout_files": 18,
+      "sha256_mode": "git_blob_lf_exact_clean_crlf_checkout",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 8,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 7,
+      "manifest_posix_sorted": true,
+      "package": "research/stage22_host_1a_compact",
+      "raw_crlf_clean_checkout_files": 8,
+      "sha256_mode": "git_blob_lf_exact_clean_crlf_checkout",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 6,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 0,
+      "manifest_posix_sorted": false,
+      "package": "research/stage22_integration_audit",
+      "raw_crlf_clean_checkout_files": 0,
+      "sha256_mode": "raw_exact",
+      "sha256_status": "SKIPPED_SELF_BOOTSTRAP",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 20,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 19,
+      "manifest_posix_sorted": true,
+      "package": "research/stage22_phys_1b",
+      "raw_crlf_clean_checkout_files": 20,
+      "sha256_mode": "git_blob_lf_exact_clean_crlf_checkout",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    },
+    {
+      "files_scanned": 11,
+      "hygiene_status": "PASS",
+      "hygiene_violations": [],
+      "manifest_entries": 10,
+      "manifest_posix_sorted": true,
+      "package": "research/stage22_r2",
+      "raw_crlf_clean_checkout_files": 11,
+      "sha256_mode": "git_blob_lf_exact_clean_crlf_checkout",
+      "sha256_status": "PASS",
+      "sha256_violations": []
+    }
+  ],
+  "schema_version": "stage22_wave0_dot58_integration_audit_v1",
+  "sha_mode": "auto",
+  "summary": {
+    "blind64_status": "SEALED_UNTOUCHED",
+    "dot58_open_wave0_items": 7,
+    "hygiene_failed_packages": [],
+    "immutable_status": "PASS",
+    "sha256_failed_packages": [],
+    "unittest_status": "FAIL"
+  },
+  "unittests": {
+    "discovered_count": 10,
+    "failed_count": 2,
+    "passed_count": 3,
+    "skipped_count": 1,
+    "status": "FAIL",
+    "suite_timeout_seconds": 90,
+    "suites": [
+      {
+        "duration_seconds": 10.406,
+        "module": "publication.stage22_paper_a_theory.tests.test_paper_a_integrity",
+        "package": "publication/stage22_paper_a_theory",
+        "returncode": 0,
+        "status": "PASS",
+        "summary_tail": ".............\n----------------------------------------------------------------------\nRan 13 tests in 4.714s\nOK",
+        "tests_run": 13,
+        "torch_num_threads_forced": 1
+      },
+      {
+        "duration_seconds": 10.312,
+        "module": "publication.stage22_paper_b_hardware.tests.test_paper_b_integrity",
+        "package": "publication/stage22_paper_b_hardware",
+        "returncode": 0,
+        "status": "PASS",
+        "summary_tail": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.414s\nOK",
+        "tests_run": 8,
+        "torch_num_threads_forced": 1
+      },
+      {
+        "duration_seconds": 12.016,
+        "module": "publication.stage22_review.tests.test_cross_paper_review",
+        "package": "publication/stage22_review",
+        "returncode": 0,
+        "status": "PASS",
+        "summary_tail": ".......\n----------------------------------------------------------------------\nRan 7 tests in 4.266s\nOK",
+        "tests_run": 7,
+        "torch_num_threads_forced": 1
+      },
+      {
+        "duration_seconds": 90.172,
+        "module": "research.stage22_bcont_1c.tests.test_stage22_bcont_1c",
+        "package": "research/stage22_bcont_1c",
+        "returncode": null,
+        "status": "TIMEOUT",
+        "summary_tail": "Exceeded suite timeout of 90s",
+        "tests_run": 0,
+        "torch_num_threads_forced": 1
+      },
+      {
+        "duration_seconds": 12.484,
+        "module": "research.stage22_evidence.tests.test_stage22_evidence",
+        "package": "research/stage22_evidence",
+        "returncode": 1,
+        "status": "FAIL",
+        "summary_tail": "  File \"<REPO_ROOT>/research/stage22_evidence/tests/test_stage22_evidence.py\", line 436, in test_hygiene_lf_bom_links_and_sha256sums\n    self.assertNotIn(b\"/r\", raw, f\"CR/CRLF found in {rel}\")\nAssertionError: b'/r' unexpectedly found in b'# EM-FloatFormer /xe7/xa0/x94/xe7/xa9/xb6/xe8/xbf/x9b/xe5/xb1/x95/r/n/r/n/xe6/x9b/xb4/xe6/x96/xb0/xe4/xba/x8e 2026 /xe5/xb9/xb4 12 /xe6/x9c/x88 19 /xe6/x97/xa5/xef/xbc/x88Wave-4 /xe6/x94/xb6/xe5/xae/x98/xe5/x9f/xba/xe7/xba/xbf `d0978363` / Stage 22 Lean /xe4/xba/x91/xe7/xab/xaf CI /xe5/x9f/xba/xe7/xba/xbf `ea054e42` / /xe5/x8e/x86/xe5/x8f/xb2/xe5/xae/x9e/xe6/",
+        "tests_run": 7,
+        "torch_num_threads_forced": 1
+      },
+      {
+        "duration_seconds": 90.078,
+        "module": "research.stage22_host_1a.tests.test_stage22_host_1a",
+        "package": "research/stage22_host_1a",
+        "returncode": null,
+        "status": "TIMEOUT",
+        "summary_tail": "Exceeded suite timeout of 90s",
+        "tests_run": 0,
+        "torch_num_threads_forced": 1
+      },
+      {
+        "duration_seconds": 90.156,
+        "module": "research.stage22_host_1a_compact.tests.test_stage22_compact_ablation",
+        "package": "research/stage22_host_1a_compact",
+        "returncode": null,
+        "status": "TIMEOUT",
+        "summary_tail": "Exceeded suite timeout of 90s",
+        "tests_run": 0,
+        "torch_num_threads_forced": 1
+      },
+      {
+        "duration_seconds": 0.0,
+        "module": "research.stage22_integration_audit.tests.test_integration_audit",
+        "package": "research/stage22_integration_audit",
+        "returncode": null,
+        "status": "SKIPPED_SELF_RECURSION",
+        "summary_tail": "Skipped to prevent recursive self-invocation",
+        "tests_run": 0,
+        "torch_num_threads_forced": 1
+      },
+      {
+        "duration_seconds": 73.547,
+        "module": "research.stage22_phys_1b.tests.test_stage22_phys_1b",
+        "package": "research/stage22_phys_1b",
+        "returncode": 1,
+        "status": "FAIL",
+        "summary_tail": "  File \"<REPO_ROOT>/research/stage22_phys_1b/tests/test_stage22_phys_1b.py\", line 396, in test_zero_hygiene_violations_in_package\n    self.assertNotIn(b\"/r/n\", raw, f\"CRLF forbidden (pure LF required): {rel}\")\nAssertionError: b'/r/n' unexpectedly found in b'\"\"\"Stage 22B Deliverable 1: B2-comp Algebraic Shortcut Census & B2_NONDEG64 Certification./r/n/r/nImplements Astra 6.3 Max Audit Section 2.1:/r/n1. Exact analytical & brute-force enumeration of ALL 4-node directed edge-pair spaces:/r/n   - 12-edge no-self-loop space E_12 x E_12 (144 ordered pairs):/r/n       * reverse: 12/144 (1/12) -> 0-ed",
+        "tests_run": 12,
+        "torch_num_threads_forced": 1
+      },
+      {
+        "duration_seconds": 90.078,
+        "module": "research.stage22_r2.tests.test_stage22_r2",
+        "package": "research/stage22_r2",
+        "returncode": null,
+        "status": "TIMEOUT",
+        "summary_tail": "Exceeded suite timeout of 90s",
+        "tests_run": 0,
+        "torch_num_threads_forced": 1
+      }
+    ],
+    "timeout_count": 4,
+    "torch_num_threads_forced": 1
+  }
+}

@@ -1,0 +1,4 @@
+# Before replay
+At p0=1/10, pi0=17/50, r*=1/5, moving p from 2/25 to 3/25 at fixed pi crosses storage threshold but all cheap production sensor pairs match. Moving pi around 17/50 at fixed p crosses it but all nuisance tickets match. The R176 hidden failure has exact production pi=257/1000 and both models can share remote p=1/20 while deployment one-bit risks are 7/50 and 237/1600. Trusted common-input disagreement is 9/50 at p=1/10; models with p=1/20 and p=2/25 can have identical common-input disagreement 9/50 if the first unverified reference actually has theta=17/162. No actual sensors were queried.
+
+Fixture clarification: the unverified reference with p=1/20 and theta=17/162 matches the verified reference at p=1/10, not p=2/25. The latter was an axis value copied into this prediction; the independently specified common-input analytic target 9/50 is unchanged.

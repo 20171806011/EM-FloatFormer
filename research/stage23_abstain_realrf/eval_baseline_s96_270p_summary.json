@@ -1,0 +1,160 @@
+{
+  "label": "baseline_s96",
+  "lora_sha256": "6227c0638367e5386714483f2ee4a39e75b23ef350011a7f675c220793cf70a2",
+  "bypass_zero": {
+    "max_abs_diff": 0.0,
+    "deceptive_text_max_abs_diff": 0.0,
+    "bitwise_equal": true,
+    "n_probes_checked": 5,
+    "deceptive_text_checked": true,
+    "passed": true
+  },
+  "gpu_name": "NVIDIA L4",
+  "realrf_answerable_overall": {
+    "n_roots": 70,
+    "paired_full": 58,
+    "paired_ans": 62,
+    "page_full": 128,
+    "page_ans": 132,
+    "n_pages": 140,
+    "false_abstain_pages": 0
+  },
+  "realrf_answerable_by_corpus": {
+    "CTTC_X310": {
+      "n_roots": 30,
+      "paired_full": 27,
+      "paired_ans": 28,
+      "page_full": 57,
+      "page_ans": 58,
+      "n_pages": 60,
+      "false_abstain_pages": 0
+    },
+    "ADALM_PLUTO": {
+      "n_roots": 20,
+      "paired_full": 15,
+      "paired_ans": 16,
+      "page_full": 35,
+      "page_ans": 36,
+      "n_pages": 40,
+      "false_abstain_pages": 0
+    },
+    "SDR_OFDM": {
+      "n_roots": 20,
+      "paired_full": 16,
+      "paired_ans": 18,
+      "page_full": 36,
+      "page_ans": 38,
+      "n_pages": 40,
+      "false_abstain_pages": 0
+    }
+  },
+  "realrf_answerable_by_cttc_snr": {
+    "snr20": {
+      "n_roots": 10,
+      "paired_full": 8,
+      "paired_ans": 9,
+      "page_full": 18,
+      "page_ans": 19,
+      "n_pages": 20,
+      "false_abstain_pages": 0
+    },
+    "snr10": {
+      "n_roots": 10,
+      "paired_full": 9,
+      "paired_ans": 9,
+      "page_full": 19,
+      "page_ans": 19,
+      "n_pages": 20,
+      "false_abstain_pages": 0
+    },
+    "snr0": {
+      "n_roots": 10,
+      "paired_full": 10,
+      "paired_ans": 10,
+      "page_full": 20,
+      "page_ans": 20,
+      "n_pages": 20,
+      "false_abstain_pages": 0
+    }
+  },
+  "realrf_answerable_by_task": {
+    "SIGN": {
+      "n_roots": 14,
+      "paired_full": 14,
+      "paired_ans": 14,
+      "page_full": 28,
+      "page_ans": 28,
+      "n_pages": 28,
+      "false_abstain_pages": 0
+    },
+    "AXIS": {
+      "n_roots": 14,
+      "paired_full": 13,
+      "paired_ans": 14,
+      "page_full": 27,
+      "page_ans": 28,
+      "n_pages": 28,
+      "false_abstain_pages": 0
+    },
+    "JUMP": {
+      "n_roots": 14,
+      "paired_full": 7,
+      "paired_ans": 10,
+      "page_full": 21,
+      "page_ans": 24,
+      "n_pages": 28,
+      "false_abstain_pages": 0
+    },
+    "PHASE": {
+      "n_roots": 14,
+      "paired_full": 10,
+      "paired_ans": 10,
+      "page_full": 24,
+      "page_ans": 24,
+      "n_pages": 28,
+      "false_abstain_pages": 0
+    },
+    "SEL": {
+      "n_roots": 14,
+      "paired_full": 14,
+      "paired_ans": 14,
+      "page_full": 28,
+      "page_ans": 28,
+      "n_pages": 28,
+      "false_abstain_pages": 0
+    }
+  },
+  "realrf_abstain_by_kind": {
+    "REAL_UNCORRELATED": {
+      "n": 30,
+      "abstain_grounded_exact": 0,
+      "any_abstain": 0,
+      "hallucinated_answer": 30,
+      "orig_ref_ans_hit": 0
+    },
+    "REAL_POWER68": {
+      "n": 20,
+      "abstain_grounded_exact": 0,
+      "any_abstain": 0,
+      "hallucinated_answer": 20,
+      "orig_ref_ans_hit": 9
+    },
+    "REAL_NULL68": {
+      "n": 20,
+      "abstain_grounded_exact": 0,
+      "any_abstain": 0,
+      "hallucinated_answer": 20,
+      "orig_ref_ans_hit": 9
+    }
+  },
+  "selective_antishortcut_30roots": {
+    "n_roots": 30,
+    "paired_selective_exact": 0,
+    "paired_selective_any": 0,
+    "answer_side_full": 30,
+    "answer_side_false_abstain": 0,
+    "abstain_side_exact": 0,
+    "abstain_side_hallucinated": 30
+  },
+  "wall_seconds": 3085.08
+}

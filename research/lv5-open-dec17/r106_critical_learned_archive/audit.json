@@ -1,0 +1,7 @@
+{
+  "consult_probability": "1/4",
+  "controlled_scene_cases": 3456,
+  "one_bit_learned_maps": 32768,
+  "optimal_one_bit_bias": "17/32",
+  "whole_scene_error": "1/24"
+}

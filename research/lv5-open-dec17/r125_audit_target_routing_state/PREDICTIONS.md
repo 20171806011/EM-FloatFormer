@@ -1,0 +1,2 @@
+At eight named contexts and four singleton slots, exhaust exact first-useful-match recursion for immediate, half-batch, and full cohort. Verify FIFO active masks at each fixed public epoch against binomial counts and exhaustive identity-message sets for batches of size 1,2,4. If h=8, retaining 0,1,2,3 bits of the emitted receipt must leave exactly 3,2,1,0 ID bits to transmit at a matched pulse. Synchronization remains separately charged. No physical trial or model work.
+Replay: python audit.py | cmp - audit.json

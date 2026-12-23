@@ -1,0 +1,22 @@
+{
+  "feasible_binary_transition_architectures": 192,
+  "optimal_uniform_mean_reads": "1",
+  "mean_read_histogram_for_optimized_logic": {
+    "2": 64,
+    "1": 64,
+    "3/2": 32,
+    "5/2": 32
+  },
+  "flip_full_mask_checks": 56,
+  "raw_prefix_predecessor_geometry_fixtures": {
+    "r2_q2": 1,
+    "r2_q3": 0,
+    "r2_q4": 0,
+    "r3_q2": 0,
+    "r3_q3": 0,
+    "r3_q4": 0,
+    "r4_q2": 0,
+    "r4_q3": 0,
+    "r4_q4": 0
+  }
+}

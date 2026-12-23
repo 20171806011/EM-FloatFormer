@@ -1,0 +1,27 @@
+{
+  "roots": 128,
+  "familywise_alpha": "1/20",
+  "raw_min": "4/5",
+  "equivalence_margin": "2/25",
+  "gap_margin": "3/20",
+  "total_paid_caps_per_root": {
+    "raw": 2,
+    "evidence": 4,
+    "native": 4
+  },
+  "expected": {
+    "raw_no_coverage": "RAW_NO_COVERAGE",
+    "reader_gap": "ARM_GAP",
+    "underuse": "NATIVE_UNDERUSE_ON_PANEL",
+    "equal_arms": "INSUFFICIENT",
+    "same_marginal_aligned": "NATIVE_UNDERUSE_ON_PANEL",
+    "same_marginal_discordant": "INSUFFICIENT",
+    "missing_reference": "INVALID_PANEL",
+    "reused_block": "INVALID_PANEL",
+    "over_budget": "INVALID_PANEL",
+    "missing_arm": "INVALID_PANEL",
+    "reused_root": "INVALID_PANEL",
+    "negative_cost": "INVALID_PANEL"
+  },
+  "synthetic_only": true
+}

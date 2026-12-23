@@ -1,0 +1,85 @@
+{
+  "arm_20A": {
+    "blind_status": "NOT_RUN",
+    "d0_step128": {
+      "AB": 2,
+      "B1": 0,
+      "B2": 0,
+      "passed": false,
+      "threshold": 15
+    },
+    "d0_step256": {
+      "AB": 16,
+      "B1": 7,
+      "B2": 0,
+      "passed": false,
+      "threshold": 15
+    },
+    "elapsed_s": 5736.474,
+    "status": "STOP_D0"
+  },
+  "arm_20B": {
+    "atomic_val_null_68": 0,
+    "atomic_val_per_class": {
+      "AXIS": 1,
+      "JUMP": 2,
+      "PHASE": 3,
+      "SIGN": 3
+    },
+    "atomic_val_power_68": 0,
+    "atomic_val_strict": "9/32",
+    "blind_status": "NOT_RUN",
+    "bypass_max_abs_diff": 0.0,
+    "elapsed_s": 1369.346,
+    "s1_mean_last_16_ce_loss": 0.2679061218026675,
+    "s1_mean_last_16_total_loss": 0.3338928067029595,
+    "status": "STOP_ATOMIC_ID"
+  },
+  "blind_instantiated": false,
+  "bonferroni_30_slots_all_p1": true,
+  "cu_accounting": {
+    "balance_end": 2453.11,
+    "balance_start": 2458.79,
+    "net_consumed": 5.68,
+    "no_active_sessions_verified": true,
+    "prior_bootstrap_retry_cu": 0.04,
+    "total_stage20_cu": 5.72,
+    "zero_billing_verified": true
+  },
+  "formal_cloud_ci": {
+    "commit": "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
+    "run_id": 50237236911,
+    "status": "FORMAL_OK",
+    "theorems_verified": 12,
+    "workflow": "Stage 20-21 Locked & LV5 Lean 4.36.0 Verification"
+  },
+  "gpu_name": "NVIDIA L4",
+  "gpu_vram_gb": 22.034,
+  "host_model": "Qwen/Qwen3.5-4B",
+  "host_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "is_mock": false,
+  "preflight_public": "PASS",
+  "sealed_keys_released": false,
+  "smoke_l4": {
+    "deceptive_bypass_max_abs_diff": 0.0,
+    "elapsed_s": 405.342,
+    "rnd_blind_anchor_recovery_max_err": 0.00037407875061035156,
+    "signal_table_token_len": 352,
+    "status": "PASS",
+    "sum_1024_bad_count": 0
+  },
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "stage20c_cpu_verdict": {
+    "commit": "6c3d28ac",
+    "controls_power0_powerr_null": "0/64",
+    "min_cell_score": "64/64",
+    "roots_evaluated": 3456,
+    "status": "C_READY"
+  },
+  "stage21_o_archive_verdict": {
+    "commit": "00ef62a4",
+    "samples_verified": 449680104,
+    "status": "ARCHIVED_OFFLINE_ONLY"
+  }
+}

@@ -1,0 +1,1 @@
+Independent rational replay: top-weight shadow equals offline best literal assigned subset on every prefix; Lagrangian difference is nondecreasing in likelihood for a weighted five-commit panel, and R224's unnormalized price-five intercept is 1/4. A causal bit computing (Y1 AND Y2) OR Y3 has average sign-query error 7/24, beating literal 1/3 without rewind or metadata.

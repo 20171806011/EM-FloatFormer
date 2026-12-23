@@ -1,0 +1,29 @@
+{
+  "paired_score_bias": "1/4",
+  "two_root_product_stable_reset": [
+    "1/16",
+    "0"
+  ],
+  "smallest_symmetric_score_threshold": [
+    "n",
+    "positive_count_cutoff",
+    "reset_false_install",
+    "stable_wrong_or_missed_install"
+  ],
+  "exact_threshold_values": [
+    210,
+    120,
+    0.0451140879,
+    0.0478980117
+  ],
+  "fixed_512_errors": [
+    0.0053147774,
+    0.0016328657
+  ],
+  "gains": {
+    "reset_routed": 0.160889562,
+    "safe": 0.168204127,
+    "stable_linear": 0.175518692,
+    "stable_Bayes": 0.175708715
+  }
+}

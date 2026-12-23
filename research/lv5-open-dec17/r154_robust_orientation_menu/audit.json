@@ -1,0 +1,21 @@
+{
+  "full_rank2_menu_m7_count": 2611,
+  "all_binary_rank2_planes": 2667,
+  "m7_adaptive_archive_K0_K1_K2": [
+    7,
+    4,
+    0
+  ],
+  "m7_linear_archive_K0_K1_K2": [
+    7,
+    5,
+    0
+  ],
+  "m7_K1_fixed_address_before_Y_archive": 5,
+  "coordinate_rank2_K1_archive": 1,
+  "one_ball_affine_cosets_checked": 83552,
+  "two_candidate_queries_verified": 1596,
+  "translated_fixed_address_negative_controls": 16,
+  "rank3_linear_kernels_checked": 11811,
+  "max_late_affine_candidates": 2
+}

@@ -1,0 +1,24 @@
+{
+  "calibration_profiles": {
+    "basis": {
+      "found_transcripts": 16,
+      "likelihood_ratio": 1,
+      "reset_admission": "1"
+    },
+    "basis_plus_repeat": {
+      "found_transcripts": 16,
+      "likelihood_ratio": 4,
+      "reset_admission": "1/4"
+    },
+    "repeat": {
+      "found_transcripts": 4,
+      "likelihood_ratio": 4,
+      "reset_admission": "1/4"
+    }
+  },
+  "posterior_production_success": {
+    "0": "59/80",
+    "1": "37/40"
+  },
+  "production_span_coverage": "1/2"
+}

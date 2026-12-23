@@ -1,0 +1,20 @@
+{
+  "binary_exact_nonlinear_table_candidates": 16,
+  "binary_baseline_certificate_checks": 128,
+  "binary_minimum_certificate_sum": 2,
+  "C4_full_mask_checks": 448,
+  "C4_relative_row_orders": [
+    1,
+    2,
+    4
+  ],
+  "F4_affine_relative_row_orders": [
+    1,
+    2
+  ],
+  "optional_retention_q3_L4": {
+    "mean_reads": "10/3",
+    "mean_writes": "8/3",
+    "worst_reads": 4
+  }
+}

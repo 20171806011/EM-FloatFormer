@@ -1,0 +1,2 @@
+Independent, partially correlated and fully canceling weak modes at θ=β=1/4. Exhaust four signs and all score outcomes for four roots with 0,1,2,4 truth anchors, comparing fixed schedule exact Bayes errors to adaptive purchase after observing agreement/disagreement. Without truth all errors remain precisely 1/2 even though agreement can be visible. Check exact conditional mean formula and never give selective policy fewer observations than fixed. Computational result synthetic only.
+Replay: python audit.py | cmp - audit.json

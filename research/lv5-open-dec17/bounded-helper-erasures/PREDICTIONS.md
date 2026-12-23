@@ -1,0 +1,4 @@
+- Full exact DP on 2 or 4 digit-indexed worlds matches min(m,max(A,2^(A−e−1))) for all tested budgets.
+- At A=4,e=1 the capacity is 4, not 5, and on three-digit worlds no size-five subset is feasible.
+- At A=5,e=1, a three-digit retry policy captures all 8 selectors, with at most 5 actions even when the first, a middle, or the final attempted helper read is erased.
+- With a single nonconstant helper splitting five worlds 4+1, A=4,e=0, all five are feasible by splitting then using three target attempts only if the large branch had ≤3 worlds. It has four, so the size-five set must instead be rejected (the exact checker should find maximum four).

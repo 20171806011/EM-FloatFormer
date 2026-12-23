@@ -1,0 +1,4 @@
+activation <= 0.2873689429773419 forced one <= 0.1137702673691452
+two or more new vertices success <= 0.16091266607740323
+cycle increment <= 0.0017049016488337482
+squared ratio <= 0.999904781982332 PASS < (0.999953)^2

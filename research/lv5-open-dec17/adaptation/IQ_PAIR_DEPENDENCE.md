@@ -1,0 +1,8 @@
+# Paired timing with unknown within-session coupling
+One IID pair per session in each fixed regime. For arm error marginals a,b let Δ=|a−b| and signed difference Y point in the nominated direction. Sharp discordance bounds Δ≤q≤Q=min(a+b,2−a−b) and Var(Y)=q−Δ² follow from Fréchet. Assign error events to intervals [0,a],[0,b] of one shared uniform draw to attain the minimum, or [0,a],[1−b,1] to attain the maximum. Thus changing dependence changes precision without changing ranking.
+
+A=.8,d=.15: explicit ideal risks .149974651845/.212251388758; q [.062276736913,.362226040603], variance [.058398345,.358347649]. d=.50: .250686665779/.212251388758; q [.038435277021,.462938054537], variance [.036958007,.461460784]. These explicit differences are not measured risks and are not the .01429 low genie margin.
+
+Fixed-N exact McNemar at .025: M~Bin(N,q); favorable K|M=m~Bin(m,(1+Δ/q)/2) under the nominated alternative. Exact power is the average over M of alternative conditional rejection probabilities, using the upper-tail Bin(m,1/2) cutoff. For precise worst-case design minimize over the whole feasible q interval; no upper endpoint extremality is claimed. Test validity does not assume a specific within-pair coupling.
+
+Let L=log(20). With simultaneous probability ≥.90, Hoeffding gives M≤m*=min(N,NQ+sqrt(NL/2)); Bernstein gives sum(Y)≥NΔ−sqrt(2NQL)−4L/3 using variance≤Q and centered range bound 2. Exact rejection is implied by sum(Y)>sqrt(2m*log(40)) via conditional null Hoeffding. At nominal effects this verifies ≥90% per endpoint (≥80% joint) with 2703 and 8689 pairs. Unknown physical effects require credible minimum gaps; no finite N guarantees power for arbitrarily small effects. No hardware, GPU, host or blind data.

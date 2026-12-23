@@ -1,0 +1,28 @@
+{
+  "checked_binary_quotient_encoders": 256,
+  "completed_late_law_one_bit": "5/16",
+  "completed_late_law_three_bits": "1/8",
+  "completed_late_wrong_ref": "1/2",
+  "exact_quotient_best": "5/16",
+  "no_late_law_bayes": "13/32",
+  "observed_label_join": [
+    [
+      32,
+      16
+    ],
+    [
+      32,
+      16
+    ],
+    [
+      32,
+      16
+    ],
+    [
+      32,
+      16
+    ]
+  ],
+  "raw_count": 64,
+  "signature_classes": 8
+}

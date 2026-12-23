@@ -1,0 +1,2 @@
+At n=4 balanced lanes and flip 1/4, enumerate all normalized report tapes up to three roots, all compatible truths and all control vectors (including unbalanced guesses). Check exact mean coordinate-majority errors against the binomial law; report posterior-ball optima for rollback radii zero and one. With no qualification these posterior-ball maxima must be 1/6 and 1/2, respectively. These finite computations do not substitute for the asymptotic proof or attest a real sensor.
+Replay: python audit.py | cmp - audit.json

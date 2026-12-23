@@ -1,0 +1,32 @@
+{
+  "bundle_commitment_sha256": "4da306318e8e6501d3a29246608ffdec25c04aea48085e1e4c9e201b316fd821",
+  "commitment_formula": "SHA256(utf8(domain_prefix) || utf8(scope) || raw_32B(K_scope))",
+  "contains_raw_keys": false,
+  "created_utc": "2026-12-18T05:04:40Z",
+  "domain_prefix": "EMFF_STAGE20_RCG_RND_V1",
+  "key_byte_length": 32,
+  "schema": "stage20_key_commitments_v1",
+  "scopes": {
+    "blind": {
+      "commitment_sha256": "9566a5d24c2eb7856c2601906ae4579584383e511cee2cd6cce20e5cfc11420a",
+      "key_bytes": 32,
+      "key_name": "K_blind",
+      "scope": "blind"
+    },
+    "dir_64": {
+      "commitment_sha256": "e8a394305a400a094f778460153e450a17df1e73bf34a3da706b7fa3ddb89a2e",
+      "key_bytes": 32,
+      "key_name": "K_dir_64",
+      "scope": "dir_64"
+    },
+    "eng_8": {
+      "commitment_sha256": "cffab513ec8c2766c272a032c1a79f1ddf7e9d6291cd47dc2bba1891b3eb602e",
+      "key_bytes": 32,
+      "key_name": "K_eng_8",
+      "scope": "eng_8"
+    }
+  },
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "vault_storage_policy": "EXTERNAL_LOCAL_ONLY_NEVER_COMMITTED"
+}

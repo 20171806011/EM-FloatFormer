@@ -1,0 +1,14 @@
+{
+  "actual_head": "bfcb035bbaa1aebb98a77f743728316d561a2fd8",
+  "bf16_supported": true,
+  "causal_conv1d": null,
+  "cuda": "13.0",
+  "flash_linear_attention": "0.6.2",
+  "gpu_name": "NVIDIA L4",
+  "hf_snapshot_present": true,
+  "numpy": "2.4.6",
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "vram_gb": 22.034
+}

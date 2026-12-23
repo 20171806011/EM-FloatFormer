@@ -1,0 +1,1 @@
+All randomized one-step threshold counters satisfy FP >= TP/C^(S-1) on a fixed final read. A 2-state fixed-terminal control can beat the stationary error floor. Check both in exact arithmetic; unrestricted recurrent machines are not covered.

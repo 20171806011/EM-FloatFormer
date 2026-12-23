@@ -1,0 +1,2 @@
+There are exactly two four-word books with all pair projections full and neither contains an antipodal pair. For each W, exhaust two-codeword fallback books and four projected-pair/remap types, relaxing the C book to depend on W for the upper check. Compare five weighted operating points to the analytic curve; separately execute the shared fixed parity/antipodal codebooks for both endpoints. This is finite arithmetic, not a physical run.
+Replay: python audit.py | cmp - audit.json

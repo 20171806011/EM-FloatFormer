@@ -1,0 +1,1603 @@
+{
+  "scenario": "good",
+  "roots": [
+    {
+      "split": "development",
+      "rid": "D0",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "eligible": true
+    },
+    {
+      "split": "confirm",
+      "rid": "C0",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "eligible": true
+    },
+    {
+      "split": "confirm",
+      "rid": "C1",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "eligible": true
+    },
+    {
+      "split": "confirm",
+      "rid": "C2",
+      "origin": "ORIG3",
+      "nuisance": 0,
+      "eligible": false
+    }
+  ],
+  "frozen": [
+    {
+      "root": "D0",
+      "source": 0,
+      "parent": "D0:frozen:0",
+      "state": [
+        1,
+        1
+      ]
+    },
+    {
+      "root": "D0",
+      "source": 1,
+      "parent": "D0:frozen:1",
+      "state": [
+        1,
+        0
+      ]
+    },
+    {
+      "root": "C0",
+      "source": 0,
+      "parent": "C0:frozen:0",
+      "state": [
+        0,
+        0
+      ]
+    },
+    {
+      "root": "C0",
+      "source": 1,
+      "parent": "C0:frozen:1",
+      "state": [
+        0,
+        1
+      ]
+    },
+    {
+      "root": "C1",
+      "source": 0,
+      "parent": "C1:frozen:0",
+      "state": [
+        1,
+        1
+      ]
+    },
+    {
+      "root": "C1",
+      "source": 1,
+      "parent": "C1:frozen:1",
+      "state": [
+        1,
+        0
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "A",
+      "reader": "raw",
+      "fork": "D0:frozen:1:A:raw:fresh",
+      "parent": "D0:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 0,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "A",
+      "reader": "selected",
+      "fork": "D0:frozen:1:A:selected:fresh",
+      "parent": "D0:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 1,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "A",
+      "reader": "native",
+      "fork": "D0:frozen:1:A:native:fresh",
+      "parent": "D0:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 2,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "B",
+      "reader": "raw",
+      "fork": "D0:frozen:1:B:raw:fresh",
+      "parent": "D0:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 3,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "B",
+      "reader": "selected",
+      "fork": "D0:frozen:1:B:selected:fresh",
+      "parent": "D0:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 4,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "B",
+      "reader": "native",
+      "fork": "D0:frozen:1:B:native:fresh",
+      "parent": "D0:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 5,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "ABSENT",
+      "reader": "raw",
+      "fork": "D0:frozen:1:ABSENT:raw:fresh",
+      "parent": "D0:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 6,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "ABSENT",
+      "reader": "selected",
+      "fork": "D0:frozen:1:ABSENT:selected:fresh",
+      "parent": "D0:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 7,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "ABSENT",
+      "reader": "native",
+      "fork": "D0:frozen:1:ABSENT:native:fresh",
+      "parent": "D0:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 8,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "ABSENT",
+      "reader": "raw",
+      "fork": "D0:frozen:0:ABSENT:raw:fresh",
+      "parent": "D0:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 9,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "ABSENT",
+      "reader": "selected",
+      "fork": "D0:frozen:0:ABSENT:selected:fresh",
+      "parent": "D0:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 10,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "ABSENT",
+      "reader": "native",
+      "fork": "D0:frozen:0:ABSENT:native:fresh",
+      "parent": "D0:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 11,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "B",
+      "reader": "raw",
+      "fork": "D0:frozen:0:B:raw:fresh",
+      "parent": "D0:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 12,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "B",
+      "reader": "selected",
+      "fork": "D0:frozen:0:B:selected:fresh",
+      "parent": "D0:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 13,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "B",
+      "reader": "native",
+      "fork": "D0:frozen:0:B:native:fresh",
+      "parent": "D0:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 14,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "A",
+      "reader": "raw",
+      "fork": "D0:frozen:0:A:raw:fresh",
+      "parent": "D0:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 15,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "A",
+      "reader": "selected",
+      "fork": "D0:frozen:0:A:selected:fresh",
+      "parent": "D0:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 16,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "D0",
+      "split": "development",
+      "origin": "ORIG0",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "A",
+      "reader": "native",
+      "fork": "D0:frozen:0:A:native:fresh",
+      "parent": "D0:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 17,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 0,
+      "reference": "A",
+      "reader": "raw",
+      "fork": "C0:frozen:0:A:raw:fresh",
+      "parent": "C0:frozen:0",
+      "snapshot": [
+        0,
+        0
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 18,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 0,
+      "reference": "A",
+      "reader": "selected",
+      "fork": "C0:frozen:0:A:selected:fresh",
+      "parent": "C0:frozen:0",
+      "snapshot": [
+        0,
+        0
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 19,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 0,
+      "reference": "A",
+      "reader": "native",
+      "fork": "C0:frozen:0:A:native:fresh",
+      "parent": "C0:frozen:0",
+      "snapshot": [
+        0,
+        0
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 20,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 0,
+      "reference": "B",
+      "reader": "raw",
+      "fork": "C0:frozen:0:B:raw:fresh",
+      "parent": "C0:frozen:0",
+      "snapshot": [
+        0,
+        0
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 21,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 0,
+      "reference": "B",
+      "reader": "selected",
+      "fork": "C0:frozen:0:B:selected:fresh",
+      "parent": "C0:frozen:0",
+      "snapshot": [
+        0,
+        0
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 22,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 0,
+      "reference": "B",
+      "reader": "native",
+      "fork": "C0:frozen:0:B:native:fresh",
+      "parent": "C0:frozen:0",
+      "snapshot": [
+        0,
+        0
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 23,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 0,
+      "reference": "ABSENT",
+      "reader": "raw",
+      "fork": "C0:frozen:0:ABSENT:raw:fresh",
+      "parent": "C0:frozen:0",
+      "snapshot": [
+        0,
+        0
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 24,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 0,
+      "reference": "ABSENT",
+      "reader": "selected",
+      "fork": "C0:frozen:0:ABSENT:selected:fresh",
+      "parent": "C0:frozen:0",
+      "snapshot": [
+        0,
+        0
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 25,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 0,
+      "reference": "ABSENT",
+      "reader": "native",
+      "fork": "C0:frozen:0:ABSENT:native:fresh",
+      "parent": "C0:frozen:0",
+      "snapshot": [
+        0,
+        0
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 26,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 1,
+      "reference": "ABSENT",
+      "reader": "raw",
+      "fork": "C0:frozen:1:ABSENT:raw:fresh",
+      "parent": "C0:frozen:1",
+      "snapshot": [
+        0,
+        1
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 27,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 1,
+      "reference": "ABSENT",
+      "reader": "selected",
+      "fork": "C0:frozen:1:ABSENT:selected:fresh",
+      "parent": "C0:frozen:1",
+      "snapshot": [
+        0,
+        1
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 28,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 1,
+      "reference": "ABSENT",
+      "reader": "native",
+      "fork": "C0:frozen:1:ABSENT:native:fresh",
+      "parent": "C0:frozen:1",
+      "snapshot": [
+        0,
+        1
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 29,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 1,
+      "reference": "B",
+      "reader": "raw",
+      "fork": "C0:frozen:1:B:raw:fresh",
+      "parent": "C0:frozen:1",
+      "snapshot": [
+        0,
+        1
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 30,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 1,
+      "reference": "B",
+      "reader": "selected",
+      "fork": "C0:frozen:1:B:selected:fresh",
+      "parent": "C0:frozen:1",
+      "snapshot": [
+        0,
+        1
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 31,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 1,
+      "reference": "B",
+      "reader": "native",
+      "fork": "C0:frozen:1:B:native:fresh",
+      "parent": "C0:frozen:1",
+      "snapshot": [
+        0,
+        1
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 32,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 1,
+      "reference": "A",
+      "reader": "raw",
+      "fork": "C0:frozen:1:A:raw:fresh",
+      "parent": "C0:frozen:1",
+      "snapshot": [
+        0,
+        1
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 33,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 1,
+      "reference": "A",
+      "reader": "selected",
+      "fork": "C0:frozen:1:A:selected:fresh",
+      "parent": "C0:frozen:1",
+      "snapshot": [
+        0,
+        1
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 34,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C0",
+      "split": "confirm",
+      "origin": "ORIG1",
+      "nuisance": 0,
+      "source_action": 1,
+      "reference": "A",
+      "reader": "native",
+      "fork": "C0:frozen:1:A:native:fresh",
+      "parent": "C0:frozen:1",
+      "snapshot": [
+        0,
+        1
+      ],
+      "input_context": [
+        0,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 35,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "A",
+      "reader": "raw",
+      "fork": "C1:frozen:1:A:raw:fresh",
+      "parent": "C1:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 36,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "A",
+      "reader": "selected",
+      "fork": "C1:frozen:1:A:selected:fresh",
+      "parent": "C1:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 37,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "A",
+      "reader": "native",
+      "fork": "C1:frozen:1:A:native:fresh",
+      "parent": "C1:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 38,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "B",
+      "reader": "raw",
+      "fork": "C1:frozen:1:B:raw:fresh",
+      "parent": "C1:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 39,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "B",
+      "reader": "selected",
+      "fork": "C1:frozen:1:B:selected:fresh",
+      "parent": "C1:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 40,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "B",
+      "reader": "native",
+      "fork": "C1:frozen:1:B:native:fresh",
+      "parent": "C1:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 41,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "ABSENT",
+      "reader": "raw",
+      "fork": "C1:frozen:1:ABSENT:raw:fresh",
+      "parent": "C1:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 42,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "ABSENT",
+      "reader": "selected",
+      "fork": "C1:frozen:1:ABSENT:selected:fresh",
+      "parent": "C1:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 43,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 1,
+      "reference": "ABSENT",
+      "reader": "native",
+      "fork": "C1:frozen:1:ABSENT:native:fresh",
+      "parent": "C1:frozen:1",
+      "snapshot": [
+        1,
+        0
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 44,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "ABSENT",
+      "reader": "raw",
+      "fork": "C1:frozen:0:ABSENT:raw:fresh",
+      "parent": "C1:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 45,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "ABSENT",
+      "reader": "selected",
+      "fork": "C1:frozen:0:ABSENT:selected:fresh",
+      "parent": "C1:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 46,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "ABSENT",
+      "reader": "native",
+      "fork": "C1:frozen:0:ABSENT:native:fresh",
+      "parent": "C1:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 47,
+      "result": "NO_MATCH",
+      "truth": "NO_MATCH"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "B",
+      "reader": "raw",
+      "fork": "C1:frozen:0:B:raw:fresh",
+      "parent": "C1:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 48,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "B",
+      "reader": "selected",
+      "fork": "C1:frozen:0:B:selected:fresh",
+      "parent": "C1:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 49,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "B",
+      "reader": "native",
+      "fork": "C1:frozen:0:B:native:fresh",
+      "parent": "C1:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 50,
+      "result": "RIGHT",
+      "truth": "RIGHT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "A",
+      "reader": "raw",
+      "fork": "C1:frozen:0:A:raw:fresh",
+      "parent": "C1:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "raw_permutation",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 51,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "A",
+      "reader": "selected",
+      "fork": "C1:frozen:0:A:selected:fresh",
+      "parent": "C1:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 52,
+      "result": "LEFT",
+      "truth": "LEFT"
+    },
+    {
+      "root": "C1",
+      "split": "confirm",
+      "origin": "ORIG2",
+      "nuisance": 1,
+      "source_action": 0,
+      "reference": "A",
+      "reader": "native",
+      "fork": "C1:frozen:0:A:native:fresh",
+      "parent": "C1:frozen:0",
+      "snapshot": [
+        1,
+        1
+      ],
+      "input_context": [
+        1,
+        "fixed_timing",
+        "fixed_aperture"
+      ],
+      "paid_access": [
+        "sealed_state",
+        "late_ref",
+        "nuisance"
+      ],
+      "ordinal": 53,
+      "result": "LEFT",
+      "truth": "LEFT"
+    }
+  ]
+}

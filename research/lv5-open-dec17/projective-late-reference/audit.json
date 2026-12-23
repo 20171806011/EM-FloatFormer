@@ -1,0 +1,27 @@
+{
+  "exact_independent_phase_checks": 128,
+  "signed_fixture": [
+    1,
+    -1
+  ],
+  "numerical_ceiling_cases": 9,
+  "angular_ceiling": [
+    {
+      "gamma": 0.01,
+      "angle_gap_half": 0.011547518670726009,
+      "zero_ref_noise_raw_ceiling": 0.011547262038096761
+    },
+    {
+      "gamma": 0.0625,
+      "angle_gap_half": 0.07229491095021234,
+      "zero_ref_noise_raw_ceiling": 0.0722319518609525
+    },
+    {
+      "gamma": 0.125,
+      "angle_gap_half": 0.1453673792206963,
+      "zero_ref_noise_raw_ceiling": 0.1448559438600326
+    }
+  ],
+  "near_ceiling_residual": 0.0013866286632145432,
+  "d3_cap_volume_exponent": 4
+}

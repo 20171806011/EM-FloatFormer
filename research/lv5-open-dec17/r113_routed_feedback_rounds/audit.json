@@ -1,0 +1,8 @@
+{
+  "clean_batch_mask_checks": 16384,
+  "two_round_exact_by_depth": [
+    2,
+    4,
+    6
+  ]
+}

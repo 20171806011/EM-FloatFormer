@@ -1,0 +1,5 @@
+# Frozen synthetic predictions
+- Four states, p=1/4, stable gate η=1/50, mark f=1/50,v=1/2, paid conditional cap β=1/2. Exact maximal transient gate 17/66, with unguided acceptance 1/99. Stable orientation risk 53/1412 both before switch and after mark fade.
+- Infinite-transient comparator worst-endpoint mean 140/17 (not a steady deployment); no useful transient has mean 812/9. Finite W=32 expected first-correct time lies between those values and below 12 even at the wrong endpoint, without any state reset or known timer.
+- Replacing the evidence by a stale/wrong-reference draw with the same stable f law gives no transient gain. Measure accepted false marks as paid eligible steady trials times f (not raw label attempts nor first hits).
+- Replay constructs independent matrix transitions, irreversible scored first-hit law and exact finite mark-fade effects; distinguish steady unnecessary actions and old-equilibrium from worst endpoint. Analytic statements are not inferred from the fixture.

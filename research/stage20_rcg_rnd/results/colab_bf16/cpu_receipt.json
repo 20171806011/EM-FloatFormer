@@ -1,0 +1,67 @@
+{
+  "comp_orbit_passed": true,
+  "elapsed_s": 8.174,
+  "is_mock": false,
+  "isolation_passed": true,
+  "key_commitments_loaded": true,
+  "mock": false,
+  "spacing_passed": true,
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "stage": "preflight_public",
+  "status": "PASS",
+  "tokenizer_audits": {
+    "mock_tokenizer": {
+      "pair_row_token_len_with_nl": 38,
+      "passed": true,
+      "power_0_9999_cell_token_len": 9,
+      "power_0_9999_exhaustive_checked": true,
+      "primary_eos_id": 6,
+      "signal_table_token_len": 498,
+      "slot_row_token_len_with_nl": 28,
+      "splice_verified_all_modes": true,
+      "sum_1024_bad_count": 0,
+      "sum_content_len": 9,
+      "sum_total_with_eos": 10,
+      "symbol_token_ids": {
+        "0": 64,
+        "1": 65,
+        "2": 66,
+        "3": 67,
+        "A": 81,
+        "B": 82,
+        "C": 83,
+        "D": 84,
+        "E": 85,
+        "|": 140
+      }
+    },
+    "qwen35_4b_tokenizer": {
+      "chat_template_jinja_present": true,
+      "pair_row_token_len_with_nl": 31,
+      "passed": true,
+      "power_0_9999_cell_token_len": 7,
+      "power_0_9999_exhaustive_checked": true,
+      "primary_eos_id": 248046,
+      "signal_table_token_len": 352,
+      "slot_row_token_len_with_nl": 23,
+      "splice_verified_all_modes": true,
+      "sum_1024_bad_count": 0,
+      "sum_content_len": 9,
+      "sum_total_with_eos": 10,
+      "symbol_token_ids": {
+        "0": 15,
+        "1": 16,
+        "2": 17,
+        "3": 18,
+        "A": 32,
+        "B": 33,
+        "C": 34,
+        "D": 35,
+        "E": 36,
+        "|": 91
+      }
+    }
+  },
+  "wall_seconds": 8.174
+}

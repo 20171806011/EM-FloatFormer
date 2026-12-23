@@ -1,0 +1,30 @@
+{
+  "exhaustive_tree_catalog": 14,
+  "binary_archives_per_price": 8,
+  "examples": [
+    {
+      "price": "1/8",
+      "erased": "7/24",
+      "best_binary": "1/8",
+      "full": "1/8"
+    },
+    {
+      "price": "2/5",
+      "erased": "1/2",
+      "best_binary": "2/5",
+      "full": "2/5"
+    },
+    {
+      "price": "3/5",
+      "erased": "1/2",
+      "best_binary": "1/2",
+      "full": "1/2"
+    }
+  ],
+  "pairwise_shared": [
+    1,
+    1,
+    1
+  ],
+  "all_shared": 0
+}

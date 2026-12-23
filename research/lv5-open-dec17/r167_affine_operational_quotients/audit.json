@@ -1,0 +1,43 @@
+{
+  "shapes": [
+    {
+      "menu": "shared_input",
+      "rank": {
+        "0": 1,
+        "1": 15
+      },
+      "q1": 136,
+      "q2_lower": 16,
+      "q2_constructed": 32,
+      "reads": 139264
+    },
+    {
+      "menu": "shared_output",
+      "rank": {
+        "0": 1,
+        "1": 15
+      },
+      "q1": 31,
+      "q2_lower": 8,
+      "q2_constructed": 12,
+      "reads": 3968
+    }
+  ],
+  "full_map_profiles": [
+    {
+      "operational_probes": 0,
+      "full_map_completions": 512,
+      "safe_q1": 13
+    },
+    {
+      "operational_probes": 1,
+      "full_map_completions": 64,
+      "safe_q1": 10
+    },
+    {
+      "operational_probes": 2,
+      "full_map_completions": 8,
+      "safe_q1": 4
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+uniform joint table M,S,K 6 4096 one source per entry
+m, a, support sizes 64 7 4161 4162 small-word probability bound below 2^-17
+strong, ring, connectors, reachable both ways, unilateral, patterns False 50 0 (108, 132) 124 1056
+strong, ring, connectors, reachable both ways, unilateral, patterns True 43 7 (132, 132) 138 1056
+m, a, support sizes 127 13 16257 16258 small-word probability bound below 2^-70
+strong, ring, connectors, reachable both ways, unilateral, patterns False 101 0 (210, 258) 250 2064
+strong, ring, connectors, reachable both ways, unilateral, patterns True 88 13 (258, 258) 276 2064
+m, a, support sizes 256 26 65793 65794 small-word probability bound below 2^-188
+strong, ring, connectors, reachable both ways, unilateral, patterns False 204 0 (416, 516) 508 4128
+strong, ring, connectors, reachable both ways, unilateral, patterns True 178 26 (516, 516) 560 4128
+PASS archive and address examples

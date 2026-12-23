@@ -1,0 +1,5 @@
+{
+ "slots":32,"banks":2,"copies_per_link":3,"missing_transport":[6,25],
+ "duplicate_slot":30,"duplicate_root":0,"truth_anchor_period":3,"truth_missing_period":5,
+ "weak_missing_period":4,"stale_partner_xor":16,"seed_base":118000
+}

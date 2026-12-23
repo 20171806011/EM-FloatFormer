@@ -1,0 +1,9 @@
+# R200 freeze plan
+This is a synthesis and independent interface replay, not a new capture or a universality theorem.
+- Common fixture: d=3, six fair early raw bits (A,B,C,U), a=3/4, one independent signed late reference; globally shared residual law fixed before the root and coins. Match and mispair explicitly. Separate per-root archive width, one reference attempt, global qualification ranks/attempts, routed per-root law attempts, and a route header. Expected accuracy is exact rational uniform-root risk, not a measured probability.
+- All 3 clean labels before seal, B1: 1/8. One clean early label, no late law, B1 prior average: 13/32; two clean late global labels and B1: 5/16; same labels and B3: 1/8.
+- No early global labels, B3 and one late law read routed from the seal: 5/16, versus predetermined single nonzero row 13/32, or wrong-root law read 29/64. B4 routed: 1/8; wrong signed reference with B4: 1/2.
+- Separate scope controls from prior rounds: R194 concatenated blind-block Bayes regret 4, last-visible mode's worst 9; R196 four-valued partition at a=3/4 nonlinear hard-bit 1/8 vs same-mean all-or-drop 3/16, wrong-root 1/2; R197 six-bit narrow reference whole signed contrast hard-bit 1/8, best affine 5/16, retuned wrong-root 1/4.
+- The replay will integrate actual lookup/score paths for the common fixture, grouping exact distributions for the R196/197 interface contrasts, plus finite path enumeration for R194. No imports from prior artifacts or external dependencies. Each counterfactual is an interface intervention, not proof these environments form one observed empirical system.
+
+Replay correction: R194 γ=3/4 is the effective full-drop whole-word error, already contained in 1−2^(B−n). The first replay counted γ twice in the intermediate-width loss and failed the preregistered regret assertion. This was a code correction against the published loss, not a changed expected outcome.

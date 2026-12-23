@@ -1,0 +1,4 @@
+- Balanced linear sign achieves J1=2/π and J2=0; balanced quadratic sector has (0,16/π²), not the absolute best one-bit J2.
+- Quadratic threshold t=0.8 strictly improves J2 over t=0; no numerical maximizing threshold is claimed.
+- Same fixed bit sign[X(Y+t)] has the analytic joint moments and obeys J1+J2/4≤1; t=1/√2 meets the explicit normalized worst-task lower guarantee.
+- Two individual optimum benchmarks cannot fit in one bit by orthogonality even when the later task flag is a separate free input; finer two-bit conditioning can meet both.

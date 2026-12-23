@@ -1,0 +1,2 @@
+Projective diagonal constructions over GF(2), GF(3) and several dimensions must hit every history tuple in the finite fixtures. Independently solve the Fano two-branch cover at budgets six and seven directly in the unrestricted 49-point-pair universe. Check the earlier finite raw-optimal signatures (R94: 16 at four-symbol payload alphabet; R95: six at three bits). Finite checking is not formal proof, physical capture or a complexity claim.
+Replay: python audit.py | cmp - audit.json

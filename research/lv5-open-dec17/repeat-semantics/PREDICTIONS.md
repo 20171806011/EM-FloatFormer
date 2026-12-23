@@ -1,0 +1,4 @@
+- For the binary phase fixture, all-latched informative levels overlap completely between hypotheses even as levels vary; a same-root known guard makes the two supports disjoint in two observations.
+- A correcting tag with raw marginal p yields exact inversion on one comparison; discarding the tag restores the overlap.
+- Under a pure fresh-v-latch check, the exact zero-false admission power from three repeats is 1−p³−q³, and splitting a fixed repeat budget across roots cannot increase it.
+- For p=1/4, possible latch fraction ζ=1/4, false admit α=1/10, missed pure fresh β=1/5, minimum independent roots is 8; verify the finite dwell and independent random boundary decision exactly.

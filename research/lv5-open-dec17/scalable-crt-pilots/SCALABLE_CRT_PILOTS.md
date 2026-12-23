@@ -1,0 +1,44 @@
+# Binary adaptive pilot trees are possible, but not from a bounded aperture by this construction
+
+## The admissible experiment
+
+One of m=2^h candidate delays on the unit circle is present. h≥1, and the output is its exact candidate label. A measurement bundle at integer frequency k returns only the two calibrated unit pilots at frequencies 0 and k:
+```
+exp(iφ) (1,exp(2πikt)) + w,       ||w||₂ ≤ ν=1/5.
+```
+The anchor and partner are both read and each costs one complex sample on every call. Noise balls are adversarial on every bundle, with constant worst-case radius; no repeated-sample averaging or privately observed phase is assumed. The scalar phase can be common across bundles, and the attaining strategy still works if it resets between bundles, provided anchor and partner share their frame inside each bundle. All compared strategies get the same fixed finite menu of bundles and declared delay set; no unpriced access to bin 1, an anchorless read, or extra timing metadata is implicit. Frequencies are mathematical integer bins, not hardware configuration suggestions.
+
+## Exact scalable separation with constant analog contrast
+
+Label the J=m−1 internal nodes of a complete depth-h binary tree. Assign them distinct primes p_j, take D=∏p_j, and define frequencies k_j=D/p_j. For leaf ℓ choose the unique CRT residue n_ℓ mod D with
+```
+n_ℓ mod p_j = floor(p_j/2)  if ℓ is in node j's right subtree,
+             0             otherwise.
+```
+The true candidate delay is t_ℓ=n_ℓ/D. At frequency k_j the bundle sees precisely the character of that residue, with two possible noiseless phases separated on the shorter arc by at least 2π/3, for every p_j. The Euclidean distance between their two unknown-scalar-phase orbits in the two-sample bundle is
+```
+sqrt(4 − 4cos(Δphase/2)) ≥ sqrt(2) > 2ν.
+```
+Thus the two bit values are unambiguously recoverable despite positive noise and unmeasured scalar phase, by nearest profiled bundle. A constant finite ADC resolution suffices in this mathematical model: rounding all four real components to a quarter-unit grid adds at most 1/4 in vector norm, so the enlarged total radius ≤0.45 is still less than half the profile gap. Component range is uniformly bounded by 1+ν and clip-free rounding is assumed. The enormous cost below is not increasingly fine **readout-amplitude** quantization.
+
+Start at the root, read its bundle and follow its branch; repeat at most h times. At each queried node the existing transcript has already restricted the leaf to that node, so the bundle bit is exactly the branching test. This identifies all leaves with h bundles / 2h complex samples. No exact adaptive policy has better worst-case depth: fix scalar phase zero and noise zero on all reads; each chosen action then has at most two possible outcomes, even if it was selected adaptively. A depth less than h cannot have m leaves.
+
+For a fixed-set lower bound, consider the leftmost leaf of the left child subtree of node j and the leftmost leaf of its right child subtree. Ancestor outcomes agree, at node j they differ, and every descendant along either subsequent path is a left choice so carries zero; all off-path bits also carry zero. Thus the pair differs in precisely one menu entry, j. Without that entry their complete noiseless observations coincide with the **same** phase, so observations at other entries or repeats cannot repair it. Every node must be in the fixed set, and the full set works. Exact fixed cost is J bundles / 2J complex samples. Thus the exponential gap in bundle count is genuine in this declared menu; it is not a general fixed-versus-adaptive comparison after freely redesigning observations.
+
+## Hidden frequency burden and temporal precision
+
+The largest frequency is D/min p_j; for the first J primes this is D/2. Standard prime bounds p_j=O(j log(j+1)) (see [Rosser–Schoenfeld](https://doi.org/10.1215/ijm/1255631807)) and the elementary p_j≥j+1 give log₂D=Θ(J log(J+1))=Θ(m log m). This is the common unit-period **bin index** scale; a physically represented aperture would be exponential in that many bits. Program descriptions may use the CRT rule rather than explicitly listing all frequencies, but do not reduce their actual numerical frequencies.
+
+Distinguish two timing resources:
+1. Every common uniform time grid of denominator Q accommodating all candidate differences must have D|Q. For each node's witness pair, the CRT difference vanishes at all primes except p_j, so its reduced time denominator is exactly p_j. This remains true up to a common arbitrary origin shift. Q=D is possible.
+2. An individual leaf's reduced rational denominator is only the product of primes on its right choices. There are at most h such primes. In breadth-first order the rightmost path encounters node indices 1,3,7,…,2^h−1, so the maximal individual denominator has bit length Θ(h²) (lower from p_j≥j+1; upper from the stated prime bound). One can describe each candidate as its leaf label in h bits plus the fixed public program. Thus neither a rational point description nor a candidate label intrinsically requires log₂D bits. The least circular separation among our rational candidates is ≥Q_max^−2 by distinct reduced fractions, and is at most 1/m by circular packing. The common grid spacing 1/D is not asserted to be their actual minimum separation.
+
+If the true admitted delay can deviate from a candidate by unknown |ξ|≤η, the mean of a frequency-k bundle moves by at most 2π|k|η. The fixed strict detection slack therefore tolerates η=O(1/K) uniformly, K=max|k|. Conversely the root bundle with p=2, k=K, cannot reliably output its prescribed bit once η≥1/(4K): its root witness pair has exactly opposite character phases, and opposite allowed perturbations ±1/(4K) put their root characters at the same phase modulo a full turn (identical anchor as well). This failure is for that root decision under widened delay support; it does not show that all alternate probe trees fail at that jitter. In particular the full candidate set may be separated much more than 1/K. Minute changes at high-index bins, not just describing rational times, are the served-action fragility.
+
+## Two aperture impossibilities, with distinct scopes
+
+**General positive-noise bound.** Suppose every legal anchor-plus-unit-partner bundle has |k|≤K and adversarial radius ν>0. A pair of candidate delays at circular distance δ≤ν/(πK) has bundle means at distance at most 2π|k|δ≤2ν at the same scalar phase. For each allowed bundle return the midpoint of the two means. This is one legal common response policy under both hypotheses, for any adaptive sequence; repeats can be identical too. No policy can distinguish that pair. Hence exact identification requires δ_min>ν/(πK), and packing a full unit period yields m<πK/ν for m≥2. An imposed minimum allowed delay separation δ0 also limits m to floor(1/δ0) independently of the pilot menu. These bounds apply whether phase is known or not under the same adversarial balls; the common-phase ambiguity was constructed using identical phases. They do not imply the exponential aperture below without the exact witness structure.
+
+**Restricted exact private-witness bound.** Consider J≥2 distinct essential nonzero bundle frequencies k_1,…,k_J with the following structure: for every j there is a delay pair agreeing exactly on all bundles except j, but not on j. Agreement here means noiseless scalar-phase-profile equality of the two-bin anchored bundle, equivalently its partner characters agree. Write the witness time difference as a/b_j in lowest terms modulo one; it is rational since a different nonzero frequency annihilates it. Then b_i divides k_j for every i≠j but b_j does not divide k_j. So b_j fails to divide lcm_{i≠j} b_i; at least one prime exponent in b_j strictly exceeds that prime's exponent in every other denominator. These private primes are distinct across j. For each j, k_j is divisible by all J−1 other private primes, implying |k_j|≥J! and thus J=O(log K/log log K) for large K. This applies to exact private witnesses in any such one-frequency anchored Fourier menu, not just the CRT construction; it does not rule out other adaptive separations using only approximate/noisy witness agreement, wider groups, or different observations. It explains why this exact exponential bundle-saving mechanism cannot be packed into bounded aperture by merely choosing smarter CRT labels.
+
+Run `python audit.py` for exact CRT decoder paths, 247 exclusive node-witness checks through 128 leaves, reduced versus common denominator checks, and exact root-character jitter alignment. The h=7 fixture uses 14 adaptive versus 254 fixed complex samples and a 981-bit common denominator, while the largest single reduced delay denominator has 38 bits. Numerical minimum-separation displays are labelled as such. There was no physical signal, I/Q, hardware, host execution, training, or outside send.

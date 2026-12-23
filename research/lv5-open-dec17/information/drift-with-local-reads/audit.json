@@ -1,0 +1,30 @@
+{
+  "extensions": 1092,
+  "free_target_insertions": 2005,
+  "helper_only_full_histories": 1536,
+  "helper_only_trace_sizes": [
+    13,
+    16
+  ],
+  "reads": {
+    "2": 912,
+    "3": 624
+  },
+  "supporting_tickets_fixed_first_B": [
+    0,
+    2,
+    2,
+    0,
+    0
+  ],
+  "target_gap2": [
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ]
+  ]
+}

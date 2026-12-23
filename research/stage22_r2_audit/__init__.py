@@ -1,0 +1,84 @@
+"""Stage 22 Round-2 Audit Package (`research/stage22_r2_audit`).
+
+Disjoint Split Registry v2, 8-Fixture Fail-Closed Poison-Pill Gate Suite,
+and Privacy-Sanitized Live `compact63` Negative-Control Archive.
+
+Strictly read-only with respect to frozen historical packages, `blind64`,
+and private escrow keys.
+"""
+from __future__ import annotations
+
+S22_R2_AUDIT_SPEC_ID: str = "EMFF-S22-R2-AUDIT-V1"
+LEGACY_SPLIT_REGISTRY_RELPATH: str = "research/stage22_evidence/SPLIT_REGISTRY.json"
+LEGACY_SPLIT_REGISTRY_SHA256: str = (
+    "f1ecd5104b158f65d1879a5ba006f2b4e88a127930f936a0031f168217704831"
+)
+LEGACY_EXPECTED_SPLIT_COUNT: int = 35
+
+# Cryptographically disjoint V2 domain prefixes (zero overlap with Stages 15-22 V1)
+V2_PUB128_DOMAIN_PREFIX: str = "EMFF_STAGE22_R2_1BT_PUB128_V2"
+V2_CONFIRM128_DOMAIN_PREFIX: str = "EMFF_STAGE22_R2_ATOMIC_CONFIRM128_V2"
+V2_AS2_VAL64_DOMAIN_PREFIX: str = "EMFF_STAGE22_R2_AS2_VAL64_V2"
+V2_BLIND128_POLICY_PREFIX: str = "EMFF_STAGE22_R2_BLIND128_V2_RESERVED"
+
+# Canonical 1B-T shared base_split identifier (harmonized with MASTER_BLUEPRINT P0-2)
+V2_1BT_SHARED_BASE_SPLIT: str = "s22_1bt_pub128_v1"
+
+# Locked admission & gate thresholds (harmonized with MASTER_BLUEPRINT H1/H3/H4)
+ABS_CFO_ADMISSION_RAD: float = 0.05
+MIN_MF_B_ABS: float = 0.10
+LOW_CONTRAST_MF_B_WARN: float = 0.15
+MIN_PILOT_FLATNESS_TMPL: float = 0.80
+GLRT_MIN_FLOOR: float = 0.25
+GLRT_SIGMA_MULTIPLIER: float = 3.0
+GLRT_DEFAULT_WINDOW_LEN: int = 512
+
+A_S1_MIN_DROP: float = 0.30
+A_S1_VACUOUS_DROP_CUTOFF: float = 0.25
+A_S1_MIN_GOLD_LOGIT_DELTA: float = 1.0
+A_S1_MAX_SAME_PRED_RATE: float = 0.50
+A_S1_MIN_PHASE_STRICT: int = 5
+A_S1_PHASE_TOTAL: int = 8
+A_S1_MIN_STRICT_TOTAL: int = 10
+A_S1_STRICT_TOTAL: int = 40
+A_S1_MAX_TAIL16_SINGLE_ANS_LOSS: float = 0.45
+
+A_D0R_PASS_THRESH: int = 15
+A_D0R_ROOTS_PER_PANEL: int = 16
+A_D0R_OFFICIAL_GATE_METRIC: str = "B2_comp_strict_roots"
+
+BASELINE_352_A_S1_WALL_SECONDS: float = 1012.579
+BASELINE_352_A_D0R_WALL_SECONDS: float = 1789.6
+
+__all__ = [
+    "ABS_CFO_ADMISSION_RAD",
+    "A_D0R_OFFICIAL_GATE_METRIC",
+    "A_D0R_PASS_THRESH",
+    "A_D0R_ROOTS_PER_PANEL",
+    "A_S1_MAX_SAME_PRED_RATE",
+    "A_S1_MAX_TAIL16_SINGLE_ANS_LOSS",
+    "A_S1_MIN_DROP",
+    "A_S1_MIN_GOLD_LOGIT_DELTA",
+    "A_S1_MIN_PHASE_STRICT",
+    "A_S1_MIN_STRICT_TOTAL",
+    "A_S1_PHASE_TOTAL",
+    "A_S1_STRICT_TOTAL",
+    "A_S1_VACUOUS_DROP_CUTOFF",
+    "BASELINE_352_A_D0R_WALL_SECONDS",
+    "BASELINE_352_A_S1_WALL_SECONDS",
+    "GLRT_DEFAULT_WINDOW_LEN",
+    "GLRT_MIN_FLOOR",
+    "GLRT_SIGMA_MULTIPLIER",
+    "LEGACY_EXPECTED_SPLIT_COUNT",
+    "LEGACY_SPLIT_REGISTRY_RELPATH",
+    "LEGACY_SPLIT_REGISTRY_SHA256",
+    "LOW_CONTRAST_MF_B_WARN",
+    "MIN_MF_B_ABS",
+    "MIN_PILOT_FLATNESS_TMPL",
+    "S22_R2_AUDIT_SPEC_ID",
+    "V2_1BT_SHARED_BASE_SPLIT",
+    "V2_AS2_VAL64_DOMAIN_PREFIX",
+    "V2_BLIND128_POLICY_PREFIX",
+    "V2_CONFIRM128_DOMAIN_PREFIX",
+    "V2_PUB128_DOMAIN_PREFIX",
+]

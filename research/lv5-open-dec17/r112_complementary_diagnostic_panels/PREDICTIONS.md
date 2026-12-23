@@ -1,0 +1,2 @@
+All single paid report panels have exact target guess accuracy 1/2 over 48 roots. Enumerating every set of panels gives resolved fractions 0,0,1/3,2/3,1 for 0–4 calls. Header-to-index feedback gives exact recovery and independent cross-root header shuffle gives 1/2 using the same call itinerary. Exhaust all static block allocations at six blocks and ≤12 calls: the best expected loss is 8 words/block; feedback uses 6. Code checks the mode/loss primitives, not an RF dataset or positive experimental evidence.
+Replay: python audit.py | cmp - audit.json

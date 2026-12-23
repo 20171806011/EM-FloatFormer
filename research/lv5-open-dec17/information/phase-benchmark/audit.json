@@ -1,0 +1,478 @@
+{
+  "bad_abs_control": {
+    "archive_rows": [
+      2,
+      16,
+      32
+    ],
+    "clique_size": 16,
+    "lower": 4,
+    "rejected_example": [
+      "paired",
+      0,
+      1,
+      0
+    ],
+    "upper": null,
+    "witness": [
+      "paired",
+      [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        0,
+        1,
+        4,
+        5,
+        16,
+        17,
+        20,
+        21,
+        32,
+        33,
+        36,
+        37,
+        48,
+        49,
+        52,
+        53
+      ]
+    ]
+  },
+  "late_menu_and_late_task": {
+    "archive_rows": [
+      2,
+      16,
+      32
+    ],
+    "clique_size": 8,
+    "lower": 3,
+    "rejected_example": null,
+    "upper": 3,
+    "witness": [
+      "crossed",
+      [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        0,
+        10,
+        16,
+        26,
+        32,
+        42,
+        48,
+        58
+      ]
+    ]
+  },
+  "local_signed_marginals": 320,
+  "menus": {
+    "crossed": {
+      "early_task": [
+        {
+          "archive_rows": [
+            2,
+            16
+          ],
+          "clique_size": 4,
+          "lower": 2,
+          "rejected_example": null,
+          "upper": 2,
+          "witness": [
+            "crossed",
+            [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0,
+              10,
+              16,
+              26
+            ]
+          ]
+        },
+        {
+          "archive_rows": [
+            2,
+            32
+          ],
+          "clique_size": 4,
+          "lower": 2,
+          "rejected_example": null,
+          "upper": 2,
+          "witness": [
+            "crossed",
+            [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0,
+              10,
+              32,
+              42
+            ]
+          ]
+        }
+      ],
+      "late_abs_IQ_only": {
+        "archive_rows": [
+          3,
+          16,
+          12,
+          32
+        ],
+        "clique_size": 16,
+        "lower": 4,
+        "rejected_example": null,
+        "upper": 4,
+        "witness": [
+          "crossed",
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            0,
+            1,
+            4,
+            5,
+            16,
+            17,
+            20,
+            21,
+            32,
+            33,
+            36,
+            37,
+            48,
+            49,
+            52,
+            53
+          ]
+        ]
+      },
+      "late_task": {
+        "archive_rows": [
+          2,
+          16,
+          32
+        ],
+        "clique_size": 8,
+        "lower": 3,
+        "rejected_example": null,
+        "upper": 3,
+        "witness": [
+          "crossed",
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            0,
+            10,
+            16,
+            26,
+            32,
+            42,
+            48,
+            58
+          ]
+        ]
+      }
+    },
+    "paired": {
+      "early_task": [
+        {
+          "archive_rows": [
+            16
+          ],
+          "clique_size": 2,
+          "lower": 1,
+          "rejected_example": null,
+          "upper": 1,
+          "witness": [
+            "paired",
+            [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0,
+              16
+            ]
+          ]
+        },
+        {
+          "archive_rows": [
+            32
+          ],
+          "clique_size": 2,
+          "lower": 1,
+          "rejected_example": null,
+          "upper": 1,
+          "witness": [
+            "paired",
+            [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            [
+              0,
+              32
+            ]
+          ]
+        }
+      ],
+      "late_abs_IQ_only": {
+        "archive_rows": [
+          3,
+          16,
+          12,
+          32
+        ],
+        "clique_size": 16,
+        "lower": 4,
+        "rejected_example": null,
+        "upper": 4,
+        "witness": [
+          "paired",
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            0,
+            1,
+            4,
+            5,
+            16,
+            17,
+            20,
+            21,
+            32,
+            33,
+            36,
+            37,
+            48,
+            49,
+            52,
+            53
+          ]
+        ]
+      },
+      "late_task": {
+        "archive_rows": [
+          16,
+          32
+        ],
+        "clique_size": 4,
+        "lower": 2,
+        "rejected_example": null,
+        "upper": 2,
+        "witness": [
+          "paired",
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            0,
+            16,
+            32,
+            48
+          ]
+        ]
+      }
+    }
+  },
+  "scope": "integer finite phase symbols only; signed waveform construction not noise measurement",
+  "wrong_correlation_test": {
+    "errors": 256,
+    "trials": 512
+  }
+}

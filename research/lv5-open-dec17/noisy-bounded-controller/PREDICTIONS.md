@@ -1,0 +1,3 @@
+- Two-state transition probabilities at every informative layer are uniformly contractive on prior state variation, even though threshold and update may depend on prior state/clock and different true noise paths.
+- Clocked rare-run threshold test needs only an accepted/viable/failed state and performs the exact repeated-run probability law; a three-state scan can store the previous harmonic sign without adding a counter.
+- At W≈2^(AC), the joint layerwise cut count is strictly smaller than the minimum of separate noiseless width and noisy unrestricted ceilings, with normalized growth O(√A) rather than O(A).

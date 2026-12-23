@@ -1,0 +1,3 @@
+- Rademacher phase increments with known mean ρ on a globally uniform phase produce Γ_fg=ρ^|f−g|. The endpoint-angle π covariance-gap squared norm is exactly 8Q.
+- Three online accumulators reproduce the dense exponentially weighted statistic on several exact rational trajectories. Charged rounding stays within the declared worst-case error.
+- Independent frames and hidden relative sign frames can share Γ exactly while their second-lag-harmonic moments differ. For equal tiny exposures at angle gap π/2, carrier L² gap in the sign case approaches (ab)²/8, not a quadratic pair-correlation term.

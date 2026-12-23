@@ -1,0 +1,3 @@
+- At small total normalized exposure e, exact Gaussian-carrier L² gap divided by 2ab sin²(ω/2) approaches 1; numerical KL divided by ab sin²(ω/2) approaches 1 even for tiny phase gaps.
+- Zero exposure at either endpoint makes the two phase-reset local laws exactly identical. Keep both endpoint amplitudes in every nonzero weak bundle.
+- For fixed e, equal split maximizes the leading KL; under a bundle cap, use full bundles before a lone remainder for the leading total coefficient.

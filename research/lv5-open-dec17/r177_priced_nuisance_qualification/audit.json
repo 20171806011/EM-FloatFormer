@@ -1,0 +1,17 @@
+{
+  "p_unknown_axis_fixed_pair": "17/50",
+  "p_axis_risks": [
+    "409/2100",
+    "389/1900"
+  ],
+  "pi_unknown_axis_fixed_truth": "1/10",
+  "pair_axis_risks": [
+    "39/200",
+    "41/200"
+  ],
+  "remote_truth_untransferable_local_risks": [
+    "7/50",
+    "237/1600"
+  ],
+  "confounded_common_reference_disagreement": "9/50"
+}

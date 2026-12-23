@@ -1,0 +1,16 @@
+{
+  "suffix_cycle": 125,
+  "blowup_cycle": 625,
+  "hard_chi": 313,
+  "wrong_chi": 315,
+  "minimum_switch_worst_small": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2
+  ],
+  "explicit_rho_1over32_upper": 2.069265602280305
+}

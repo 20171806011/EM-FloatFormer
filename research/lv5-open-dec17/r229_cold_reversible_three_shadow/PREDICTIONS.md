@@ -1,0 +1,1 @@
+Verify exact terminal singleton insertion on two reversible cold-start families with stationary cold mass tending to zero: rare exchange and nearly alternating hot states. Also verify row-norm projector identity using trace/determinant on one rational spectral pair. These finite checks do not prove the uniform theorem; no simulation extrapolation.

@@ -1,0 +1,53 @@
+R304 Supplement 80.  CPython 3.12.16, standard library, assertions enabled.
+
+Structural checks
+
+verified gate boxes {'P': (203, 190, 113, -188, -133, -56, 476), 'B': (201, 169, 113, -126, -23, 0, 469), 'A': (150, 64, 113, -115, -2, -53, 326), 'X': (272, 283, 113, -223, -196, -45, 668), 'O': (283, 316, 113, -253, -249, -50, 697), 'T': (236, 227, 113, -128, -26, 0, 566), 'U': (280, 310, 113, -184, -115, 0, 690)}
+directed exclusions 75 reciprocal partners ['PBM', 'PBMND', 'RATDI', 'RATUMNDI', 'D', 'D', 'RATDI', 'AMD', 'PBAUMND', 'BAMND', 'BRAXOTUMNDI', 'RATDI']
+U cases / remaining / remaining without a unilateral user 539 191 26
+PASS open A triple, B4 and A5
+columns and minimum certified gaps in units 1e-12
+projection 2848 19999489
+two endpoints 2424 11474654
+two neighbors 24448 1168770
+unique unilateral 1408 16427819
+linked xor 2048 4048637753
+U projection 10640 40370843
+U conditional 14528 23376878
+two low inputs 864 29001961
+B chain HH 64 1283413182
+B chain HL 64 316757937
+B chain LL 64 625822652
+PASS independent structural arithmetic
+structural multiplier counts and maxima 56 9095701390487/50000000000 496 50000000187/50000000000
+PASS structural rows at tolerance 1/10000000
+lower masses in units of 1e-12 [28496256134, 812036613]
+conditional error, upper in units of 1e-12 50321
+noncopy pair upper in units of 1e-12 996504002963
+PASS fixed blocks and two private main inputs
+PASS closed-block users [('T', 1)] ['P', 'B', 'M']
+restricted masks P, A [0, 1, 2, 3] [0, 3, 5, 10, 12, 15] [8, 11, 13]
+altered A configurations and upper in units of 1e-12 80 741714277318
+PASS actual assignments, loss factor 9997/10000
+
+Combined check. The full table is the one verified in Supplement 79.
+
+canonical bytes and SHA-256 67184816 643bc4b97b6d55a8a4dd454d3618be9cb0a41e3c66cad9b25aa104278e75fa8f
+cases, states, probabilities, multipliers 17782 4082376 68054953 2076284
+primary maximum 2.8.3.3.0.0/1/0:1#0@8~TT -46444667825612247328928941259/70937620544507904000000000000000000 -6.54725482319664e-07
+secondary maximum 2.8.3.3.0.0/1/0:1#0@8~TT -27867592244548024872388985744885294339699433529/42560438239328281424216064000000000000000000000000000 -6.547769101399142e-07
+largest absolute difference 1.2.1.0.1.2/0/0#8@0~M 3449678797712738529062900216849352078756667/9457875164295173649825792000000000000000000000000000 3.6474141789646025e-10
+1.2. cases 16 states 160 joint upper bound in units of 1e-12 -44709781
+2.2. cases 659 states 29632 joint upper bound in units of 1e-12 -6268812
+2.6. cases 15 states 648 joint upper bound in units of 1e-12 -1392118255
+2.8. cases 235 states 11504 joint upper bound in units of 1e-12 -654725
+3.228. cases 15626 states 3727808 joint upper bound in units of 1e-12 -772236
+3.78. cases 1231 states 312624 joint upper bound in units of 1e-12 -11485186
+table SHA-256 0cf8587609bb052ae2256595bafcc0d94982458153f96cbd99c13f40afe1dbb5
+PASS both arithmetic checks
+row tolerance for pressure -1e-8 2.2.3.2.1.0/1/0:1#0@8~BT 4445453680975853224738831142773/11932231331820928743014400000000000000000 3.7255845594618145e-10
+maximum sum of multipliers 4330669608585337/12500000000
+
+pressure after row errors 2.8.3.3.0.0/1/0:1#0@8~TT
+upper bound in units of 1e-14 -65470794
+PASS stability with base 100000000001/100000000000

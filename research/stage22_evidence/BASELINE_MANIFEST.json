@@ -1,0 +1,309 @@
+{
+  "archived_package_sha256_roots": [
+    {
+      "bytes": 2401,
+      "entry_count": 25,
+      "path": "research/stage8_math_optimal/MANIFEST.sha256",
+      "sha256": "22fb2372a10a77df7b2977e6acb4e6304362f660c6e6a461e2744cd1987fafe1"
+    },
+    {
+      "bytes": 1719,
+      "entry_count": 18,
+      "path": "research/stage8_experiments/MANIFEST.sha256",
+      "sha256": "2ccd93fd878577249fe0efd354417d17db7bb4025b517d592abed791737b1c28"
+    },
+    {
+      "bytes": 4179,
+      "entry_count": 50,
+      "path": "research/stage9a/SHA256SUMS",
+      "sha256": "d5eaa5ec83f56062fbcc08ed7ea7c747daeeb8c33866c8fb72fa2de6382eb4cc"
+    },
+    {
+      "bytes": 5585,
+      "entry_count": 30,
+      "path": "research/stage9a/inputs.json",
+      "sha256": "8221e41549b77f304b25a2982fed45c517e9e44c9f29ad08d48b678247163199"
+    },
+    {
+      "bytes": 1702,
+      "entry_count": 19,
+      "path": "research/stage9b_4b_dissection/SHA256SUMS",
+      "sha256": "e12a49b0791e35c2f0d118e3acae211c7d5f4f14c0bf5504d1a313523f1be2bb"
+    },
+    {
+      "bytes": 6573,
+      "entry_count": 74,
+      "path": "research/stage9b_sdr_soft_routing/SHA256SUMS",
+      "sha256": "100b5ee93677bbeb02d99b76e40f4cd11ca35a720b98459ed27c6547ff674f8a"
+    },
+    {
+      "bytes": 2529,
+      "entry_count": 27,
+      "path": "research/stage15_track_ca/SHA256SUMS",
+      "sha256": "a39637738f83f6ec601b93e88d02d198a9edd4fb490ee9489131e5bc2abf90df"
+    },
+    {
+      "bytes": 4387,
+      "entry_count": 43,
+      "path": "research/stage16_three_tracks/SHA256SUMS",
+      "sha256": "6f9033ea3566e7f4fa5c265ce9798d755638e8d3df1b80904845ec33949f7d1c"
+    },
+    {
+      "bytes": 1373,
+      "entry_count": 15,
+      "path": "research/stage17_route_ab/SHA256SUMS",
+      "sha256": "5469bec5eb0f0e66e51cbd1d38ad6eb0092a21fb283cc5df87ae16c2b9857690"
+    },
+    {
+      "bytes": 1473,
+      "entry_count": 15,
+      "path": "research/stage18_operator_host/SHA256SUMS",
+      "sha256": "1aad4b16aa2e5689bb5aeaff26ee60c32d9e6cb3716da7ac5a60d96392f6b19d"
+    },
+    {
+      "bytes": 1650,
+      "entry_count": 18,
+      "path": "research/stage19_routec_bcont/SHA256SUMS",
+      "sha256": "99ddde6a01370c0d555596b5e02a8bf893d59268982063b859142efbc31e21d0"
+    },
+    {
+      "bytes": 3271,
+      "entry_count": 34,
+      "path": "research/stage20_rcg_rnd/SHA256SUMS",
+      "sha256": "a54e34c2f13cc03ac018980b56bb51236151f714355e287788ba6a7e4517456a"
+    },
+    {
+      "bytes": 767,
+      "entry_count": 9,
+      "path": "research/stage20_pairformer_cpu/SHA256SUMS",
+      "sha256": "135ed098be2646ddc8755859c0219b02c4a76f3c945329d500c543052929f32c"
+    },
+    {
+      "bytes": 791,
+      "entry_count": 9,
+      "path": "research/stage21_realrf_archive/SHA256SUMS",
+      "sha256": "c2d49e1db03a583afa33ec501a918745982e7cd65e8cb649187e4fc5c5b94a89"
+    },
+    {
+      "bytes": 1609,
+      "entry_count": 17,
+      "path": "research/stage22_host_1a/SHA256SUMS",
+      "sha256": "f07046747f3f96017267b3996f8da55903f3f4b7754187aa1086667c34f66172"
+    },
+    {
+      "bytes": 627,
+      "entry_count": 7,
+      "path": "research/stage22_host_1a_compact/SHA256SUMS",
+      "sha256": "1f898ef37b7f5c6132af8edbe033851b7a2151ada1ebab60f6a056952fb1e292"
+    },
+    {
+      "bytes": 1766,
+      "entry_count": 19,
+      "path": "research/stage22_phys_1b/SHA256SUMS",
+      "sha256": "4652d527489978e26f09e8f92b10db4b6276b5b6ee5e9de759b9bafa3735de50"
+    },
+    {
+      "bytes": 2734,
+      "entry_count": 27,
+      "path": "research/stage22_bcont_1c/SHA256SUMS",
+      "sha256": "6b616644991820e738b1701fe164c8f1ebb173fc179235f340f06fd54d706aa2"
+    }
+  ],
+  "cloud_ci_runs": [
+    {
+      "conclusion": "success",
+      "head_sha": "ea054e4268fa4391f0ef6ac6d2a1adc9a676f6e3",
+      "job_id": 155202368183,
+      "run_id": 50314913121,
+      "scope": "VERIFIED_IN_CLOUD_CI: Stage22_CFO_NonDeg.lean (5 public theorems + 57 private lemmas, 1,486 LOC), -DwarningAsError=true, strict 3-axiom whitelist",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
+      "workflow_file": ".github/workflows/stage22-cfo-nondeg-lean.yml",
+      "workflow_name": "Stage 22B CFO Non-Identifiability & B2_NONDEG64 Lean 4.36.0 Verification"
+    },
+    {
+      "conclusion": "success",
+      "created_at_utc": "2026-12-18T09:25:34Z",
+      "head_sha": "dad4d52cc301e2cb288dadebe894aa4a3dbc91d2",
+      "run_id": 50266044723,
+      "scope": "VERIFIED_IN_CLOUD_CI: Stage10TheoremSuite.lean (7 public theorems + 21 private lemmas) + ObservationOperator.lean (3 public theorems) via scripts/ci/stage10_audit.py, plus Stage 20A/B archival hygiene & Stage 9A immutability",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
+      "workflow_file": ".github/workflows/stage10-lean-and-audit.yml",
+      "workflow_name": "Stage 10 Lean 4.36.0 & Audit CI"
+    },
+    {
+      "conclusion": "success",
+      "created_at_utc": "2026-12-18T06:05:56Z",
+      "head_sha": "109ed6611a2f5e4f8b92e6f22915f7c0942e9285",
+      "run_id": 50237236911,
+      "scope": "VERIFIED_IN_CLOUD_CI: 12 public theorems (Stage20_Locked 7 + Stage21_LV5 5) + 109 private lemmas, strict 3-axiom whitelist, -DwarningAsError=true",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
+      "workflow_file": ".github/workflows/stage20-21-lean.yml",
+      "workflow_name": "Stage 20-21 Locked & LV5 Lean 4.36.0 Verification"
+    },
+    {
+      "conclusion": "success",
+      "created_at_utc": "2026-12-18T05:26:30Z",
+      "head_sha": "6c3d28ac6c1e12f3262a1b20c03d7fba410482fb",
+      "run_id": 50232253697,
+      "scope": "Stage 20C 3,456-root CPU physical operator pre-audit (C_READY) hygiene & CI gate",
+      "verification_tier": "CI_HYGIENE_AND_AUDIT_PASS",
+      "workflow_file": ".github/workflows/stage10-lean-and-audit.yml",
+      "workflow_name": "Stage 10 Lean 4.36.0 & Audit CI"
+    },
+    {
+      "conclusion": "success",
+      "created_at_utc": "2026-12-18T05:27:42Z",
+      "head_sha": "00ef62a40e66543fa687d73da653cc1c2b531a19",
+      "run_id": 50232398323,
+      "scope": "Stage 21-O historical offline PlutoSDR/CTTC USRP X310 archive audit hygiene & CI gate",
+      "verification_tier": "CI_HYGIENE_AND_AUDIT_PASS",
+      "workflow_file": ".github/workflows/stage10-lean-and-audit.yml",
+      "workflow_name": "Stage 10 Lean 4.36.0 & Audit CI"
+    },
+    {
+      "conclusion": "success",
+      "created_at_utc": "2026-12-17T21:12:07Z",
+      "head_sha": "65d31e4b7e9071fab8dfb942f483ac53508186f6",
+      "run_id": 50158766356,
+      "scope": "Stage 19 Route C (19A) & pure continuous B-Cont (19B) L4 BF16 closure hygiene & CI gate",
+      "verification_tier": "CI_HYGIENE_AND_AUDIT_PASS",
+      "workflow_file": ".github/workflows/stage10-lean-and-audit.yml",
+      "workflow_name": "Stage 10 Lean 4.36.0 & Audit CI"
+    },
+    {
+      "conclusion": "success",
+      "created_at_utc": "2026-12-17T14:19:26Z",
+      "head_sha": "b46171b4c2f72254ff0e89d78a652817f17ccca6",
+      "run_id": 50074071574,
+      "scope": "CI_RUN_RECORDED_NO_INREPO_CERT: Stage19_20_EMTheorems.lean (7 public theorems + 9 private lemmas); Run ID recorded without committed in-repo JSON certificate (harmonized with Paper A)",
+      "verification_tier": "CI_RUN_RECORDED_NO_INREPO_CERT",
+      "workflow_file": ".github/workflows/stage19-em-lean.yml",
+      "workflow_name": "Stage 19-20 EM Theorems Lean 4.36.0 Verification"
+    },
+    {
+      "conclusion": "success",
+      "created_at_utc": "2026-12-04T21:44:48Z",
+      "head_sha": "f4a5ed8ccd600c6291027b78af9cf9ae9eb8e63a",
+      "run_id": 47431585826,
+      "scope": "VERIFIED_IN_CLOUD_CI: Stage 12 C1-C5 Lean 4.36.0 theorem suite (139 public theorems + 158 private lemmas) with committed JSON certs in docs/ci_certs/stage12_math/",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
+      "workflow_file": ".github/workflows/stage12-math-lean.yml",
+      "workflow_name": "Stage 12 Math Conjectures (C1-C5) Lean 4.36.0 Verification"
+    },
+    {
+      "conclusion": "success",
+      "created_at_utc": "2026-12-01T23:16:58Z",
+      "head_sha": "9a5e05c5da2464c98fa47371024408b27bb398bc",
+      "run_id": 46768239682,
+      "scope": "CI_RUN_RECORDED_NO_INREPO_CERT: 11 Stage 8/9A Lean modules (no committed in-repo JSON cert; harmonized with Paper A)",
+      "verification_tier": "CI_RUN_RECORDED_NO_INREPO_CERT",
+      "workflow_file": ".github/workflows/lean-and-audit.yml",
+      "workflow_name": "Lean 4.36.0 & Audit CI"
+    },
+    {
+      "conclusion": "success",
+      "head_sha": "9512732ed8295527c3e488d8ea098aee81f64f90",
+      "job_id": 141919101950,
+      "run_id": 46439135970,
+      "scope": "VERIFIED_IN_CLOUD_CI: research/prefix_routing_dynamics/Routing.lean (11 public theorems) backed by in-repo LEAN_CHECK.txt",
+      "verification_tier": "VERIFIED_IN_CLOUD_CI",
+      "workflow_file": ".github/workflows/lean-and-audit.yml",
+      "workflow_name": "Lean 4.36.0 & Audit CI"
+    }
+  ],
+  "frozen_host": {
+    "arch": "Qwen3_5ForConditionalGeneration",
+    "deltanet_linear_attention_layers": 24,
+    "dtype": "bfloat16",
+    "enable_thinking": false,
+    "full_attention_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "hidden_size": 2560,
+    "measured_embed_entry_rms": 0.013028960201137443,
+    "measured_embed_row_l2_rms_c": 0.6592190364684776,
+    "num_layers": 32,
+    "param_fingerprint_sha256": "b283897723e6558a1f80a5a662feeeebfcddd1f31b6e383d3e3fc1022f36b397",
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "revision_short": "851bf6e8",
+    "stage20_signal_table_token_len": 352,
+    "tf32_enabled": false
+  },
+  "git_baseline": {
+    "base_commit_full": "d0978363f3a9755cc5289c4159c57b900a7d14cf",
+    "base_commit_short": "d0978363",
+    "historical_anchor_commit_full": "dad4d52cc301e2cb288dadebe894aa4a3dbc91d2",
+    "historical_anchor_commit_short": "dad4d52c",
+    "lean_stage22_commit_full": "ea054e4268fa4391f0ef6ac6d2a1adc9a676f6e3",
+    "lean_stage22_commit_short": "ea054e42",
+    "source_branch": "research/stage10-obs-to-operator-v2",
+    "stage9a_frozen_tree_oid": "3ea7965fe6fc6add59525401cccd5c1f39ff05e5",
+    "worktree_branch": "stage22/wave4-closure"
+  },
+  "schema_version": "stage22_baseline_manifest_v2",
+  "sdr_archive_corpus_lock": {
+    "complex_entries_combined": 449680104,
+    "complex_entries_cttc_complex64": 396034344,
+    "complex_entries_pluto_complex128": 53645760,
+    "exact_total_bytes": 4019724575,
+    "file_count": 30,
+    "fresh_bench_status": "FRESH_SHIELDED_OTA_8_4_8_PENDING",
+    "gate_status": "BLOCKED_NOT_AUTHORIZED_FOR_FRESH_OTA_CLAIMS",
+    "manifest_path": "research/stage9a/inputs.json",
+    "manifest_sha256": "8221e41549b77f304b25a2982fed45c517e9e44c9f29ad08d48b678247163199",
+    "provenance_lock": "HISTORICAL_OFFLINE_ARCHIVE",
+    "sources": {
+      "cttc": "https://doi.org/10.5281/zenodo.4895133",
+      "ofdm": "https://github.com/rikluost/sdr_ofdm_dataset_v1/tree/6f9821d6390d212884fea3d6621267ebe70c7246",
+      "pluto": "https://doi.org/10.17632/k72b4pnc5g.1"
+    }
+  },
+  "spec_id": "EMFF-S22-FLEET-E-LEDGER-V1",
+  "stage22_phase1_live_l4_receipts": {
+    "blind64_status_all_tracks": {
+      "stage22_bcont_1c": "SEALED_UNTOUCHED",
+      "stage22_host_1a": "SEALED_UNTOUCHED",
+      "stage22_phys_1b": "SEALED_UNTOUCHED"
+    },
+    "execution_commit": "bfcb035bbaa1aebb98a77f743728316d561a2fd8",
+    "gpu_release": {
+      "active_assignments_after_stop": 0,
+      "cu_balance_after_stop": 2430.99,
+      "stage22_phase1_total_cu_from_s20_baseline_2453_11": 22.12,
+      "stop_rc": 0
+    },
+    "hardware": {
+      "cuda": "13.0",
+      "dtype": "bfloat16",
+      "gpu_name": "NVIDIA L4",
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1",
+      "vram_gb": 22.034
+    },
+    "receipt_sha256_lf": {
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C1/c1_receipt.json": "a58771b2db19af414be6995daf943cc3df4e29cc5333e2322a7e0927e68aa5ba",
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C2/c2_receipt.json": "bda11dc0ba8afa25d21301ba6e7053b380ccdcd932011bfd5b80465d2d7aaf62",
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C3/c3_receipt.json": "0e45fb3262d82664753b40f8966052693bf2a8557366587adb26da3710c62fc2",
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C4/c4_receipt.json": "45d39ae8e9573973f481b5acca737ef7e188536dd774a00d24544ddd17fcfe29",
+      "research/stage22_bcont_1c/results/colab_bf16/arm_C5/c5_receipt.json": "47908e54f63407b2bc1d00986c255c3ffc53eedc5edd7c96068617cdfb579e49",
+      "research/stage22_bcont_1c/results/colab_bf16/colab_bf16_summary.json": "c4aac071338e1f56dd9cf8f087985a32c74d22514fc8ed1b044719cca7e19e53",
+      "research/stage22_bcont_1c/results/colab_bf16/early_probes_frozen_rnd_bal.json": "389d76f1ae605c5959e8ca96db5ae526834010b1920257920894490a787dee23",
+      "research/stage22_bcont_1c/results/colab_bf16/early_probes_frozen_rnd_raw.json": "3cb148178885bbf9a00ad07d58ed48a7a10eb3fb82a02bb140ff7d3bd2b4768e",
+      "research/stage22_bcont_1c/results/colab_bf16/gpu_release_receipt.json": "cfa62fd7b4241953d041022116bb0961b19d8cc23daf8ff33d56c0f34af53fa2",
+      "research/stage22_host_1a/results/colab_bf16/a_d0r_receipt.json": "6219e86e11089d60fee01559709674ae9f4b2f3135adc0cebb479d9deb917201",
+      "research/stage22_host_1a/results/colab_bf16/a_s1_receipt.json": "295ff0110e24686ed91d88067b12b11c3746d840878990d487d724cbfbc082dc",
+      "research/stage22_host_1a/results/colab_bf16/colab_bf16_summary.json": "6ec00ca47ff3d45d162d3b1aa6b2603b0d5052de09787f66585dda0630fa708d",
+      "research/stage22_host_1a/results/colab_bf16/gpu_release_receipt.json": "cfa62fd7b4241953d041022116bb0961b19d8cc23daf8ff33d56c0f34af53fa2",
+      "research/stage22_phys_1b/results/colab_bf16/colab_bf16_summary.json": "a4cde6c8dbd06f70620d4f76fd0c088c66ad5a0947348693676d0d65d3637534",
+      "research/stage22_phys_1b/results/colab_bf16/eval_1bt_s1_g4_snr0.json": "95bd99e5f2a275c5bace303cdaca308dbb4888f58c68ec05cb39b9f946eb66b1"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "enumeration": [
+    {
+      "n": 1,
+      "alpha_fixed_untagged": 1,
+      "alpha_fixed_tagged": 1
+    },
+    {
+      "n": 2,
+      "alpha_fixed_untagged": 1,
+      "alpha_fixed_tagged": 5
+    },
+    {
+      "n": 3,
+      "alpha_fixed_untagged": 2,
+      "alpha_fixed_tagged": 7
+    },
+    {
+      "n": 4,
+      "alpha_fixed_untagged": 5,
+      "alpha_fixed_tagged_theta_and_code": 25
+    }
+  ],
+  "outer_sparse_differences": 180,
+  "exact_untagged_fixed_colors": [
+    5,
+    25,
+    63,
+    125
+  ]
+}

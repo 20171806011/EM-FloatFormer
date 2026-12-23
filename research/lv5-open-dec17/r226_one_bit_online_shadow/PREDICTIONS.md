@@ -1,0 +1,1 @@
+Exact deterministic state/score DP: one-bit online absolute total correlation never above 2, sample-one reaches 1, and three-tick AND→OR beats sample-one. Offline majority square-root advantage independently verified from binomial identities. No escalation, retrospective fitted motion, or free storage.

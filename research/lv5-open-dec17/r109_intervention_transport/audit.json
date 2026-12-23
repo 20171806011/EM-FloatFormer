@@ -1,0 +1,15 @@
+{
+  "adaptive_live_games": 534,
+  "balanced_unlearned": [
+    12,
+    10,
+    9,
+    7
+  ],
+  "calibration_depths": [
+    0,
+    1,
+    2,
+    2
+  ]
+}

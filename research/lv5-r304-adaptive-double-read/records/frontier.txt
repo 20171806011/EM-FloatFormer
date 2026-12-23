@@ -1,0 +1,130 @@
+R304　统一核验及仓库回读
+
+复算根目录为 research/lv5-r304-adaptive-double-read。所有数值核验均开启断言。
+这里节选终止摘要和关键输出，省略中间进度及重复行。EXIT 与 fresh 行由运行环境记录，
+其中 fresh 行末的数字统计主进程读过的项目文件，包含入口。常规命令只需看到各自的 PASS 行。
+
+一　输入来源和检查范围
+
+从 c0e56b232af352c24ef601d04b0f04402731647c 回读第 79 篇的四个算术及分片程序、
+两个配置和八片 XZ 见证。以 Git 对象摘要和字节比对，逐片用 repro/s79/parts.py 检验。
+其中第 6 号分片有一次中断，已从该片开头完整重跑。第 0 至 7 号八行摘要与第二节完全相同。
+
+对照 ee0bea8ae86a38f7fd73c07d2c15677ad59c859a 的 37 个文件，含上述 14 个文件及
+支撑第 79 至 90 篇所需的早期结构程序、交点算术和其他辅助项。下列四项在本次提交中加入。
+用 SHA-256 表示本轮实际使用的字节。
+
+13f958622261ab8381117a3e346a7bf29ad8856f7bd5bf55af42b03636867eab  repro/frontier.py
+8ce3e459005b065962fa33e17a9b8c0dc82df0c235e835ac9e9791099eb4d5ad  repro/s79/legality.py
+862b0c9abf30bf28c8c42da3be7df8edfe9ed5bf1cfc0eb2117ebaa7316bf84c  repro/s79/chains.py
+c49a3d94046000f73b45376254414c26f726266f2de7830fbdfdb32e4ee1a7b1  repro/s79/bounds.txt.xz
+
+运行环境为只读文件系统，另起解释器，将原程序、数据与路径按内存只读目录提供。
+-B 禁写字节码，-S 禁用 site。没有加载优化器或求解器。读者可在检出目录直接执行下列命令。
+全局结论依赖第 79 篇和三个附录中的数学归约。两套算术共用门型、键、操作编号和见证，
+逐项分别给出有理上界。本记录只核实有限步骤，不能单独证明任意图的归约。
+
+二　完整运行
+
+python3.12 -B -S repro/frontier.py -j 3
+
+Python 3.12.16 site disabled 1 assertions True
+s79/support.py PASS support
+s79/visibility.py PASS visibility audit
+s79/chains.py PASS marginal shapes, columns, prefix entries 6060 1364412 24361240
+s79/legality.py PASS operation audit
+s80/structure PASS actual assignments, loss factor 9997/10000
+s78/verify.py PASS finite length constants
+s81/verify.py PASS selectivity and same-archive constants
+s82/check.py PASS archive and address examples
+s83/finite.py PASS finite block constants
+s84/precision.py PASS local-limit constants
+s85/selectors.py PASS selector costs
+s86/reuse.py PASS necessary reuse
+s87/cap.py PASS sharp cap constants and group examples
+s88/switches.py PASS address, connectivity, pin and gate checks
+s89-90/density.py PASS 90 address tables, signed gates, matching and demand counts
+PASS shard 0 2223 a742fc4ea738f962f451256afcb3b7e2fc3bbfbdba22b5d9179c65144ea28169
+PASS shard 1 2223 2b4d9b457524cbfa402fe0dfa14bebeb3aa8cc59df8a7d7e3f0b9b43096aaa44
+PASS shard 2 2223 e4bb27dfd2c51dfa625f7869715cf084c60d18a26a78c655e2ad5f06e0a629b9
+PASS shard 3 2223 4665c0981c8fb3c36e50726901437b6f222293b328ad71dd7c374c8af1bcf9d0
+PASS shard 4 2223 077a9177178243e870c6c501ec3c759e6c8e5be8eb8213c4f8e0b59ecc4bcb68
+PASS shard 5 2223 7544651717764aecaf7609ca5eef52f417cf18bd319a0432dabb37c35981fca9
+PASS shard 6 2222 9c3a5a4d2b66b0a2964360b489783111e1d57a65bb2adb65db422a47c851255d
+PASS shard 7 2222 cf46d6900cb954e6e93e77ab37da128eb7abdb6361cf4a923735ab68e0d07209
+PASS arithmetic, both methods, all 17782 keys
+recomputed table 4022675 0cf8587609bb052ae2256595bafcc0d94982458153f96cbd99c13f40afe1dbb5
+maximum 2.8.3.3.0.0/1/0:1#0@8~TT -46444667825612247328928941259/70937620544507904000000000000000000 -27867592244548024872388985744885294339699433529/42560438239328281424216064000000000000000000000000000 128 1313 116 10956302807
+stable maximum in units of 1e-14 2.8.3.3.0.0/1/0:1#0@8~TT -65470794
+states, probabilities, multipliers 4082376 68054953 2076284
+PASS complete numerical checks, Supplements 79-90
+PASS fresh standard-library interpreter 41
+EXIT 0
+
+两套算术的上界详见 repro/s79/run.txt。第 79 篇的 17,782 行由本轮全部重算生成。
+程序同时比较每行和八片摘要，最后以键的字典序排序、拼接并与 bounds.txt.xz 的解压摘要比较。
+对全部行还按第 80 篇的公式检查扰动余量。最后一项统计按真值列、主程序参考概率、
+非零局部乘子的次序列出。操作核验和前缀核验的明细见 repro/s79/legality.txt 与 chains.txt。
+
+三　交叉运行
+
+较早的 3.12.16 统一入口含至第 87 篇的辅助项。下列 3.13.5 全表运行含至第 88 篇的辅助项和
+操作核验。两次运行的八行分片摘要、完整重算表摘要、最接近零的键及其精确两界、
+稳定性上界和三项总数均与第二节逐行一致。3.13.5 首次尝试退出 137，未采纳中断前的结果。
+改用运行所需的文件集合后从第 0 片重新执行至第 7 片。
+
+Python 3.13.5 site disabled 1 assertions True
+recomputed table 4022675 0cf8587609bb052ae2256595bafcc0d94982458153f96cbd99c13f40afe1dbb5
+PASS complete numerical checks, Supplements 79-88
+PASS fresh standard-library interpreter 39
+EXIT 0
+
+另以 3.13.5 使用本轮完整入口。第 89 至 92 篇的对应程序字节与
+213760817a08edc784da7d19190eb658e958b66b 比对。诊断键和支撑检查单独运行，
+支撑检查的 15 行均同第二节。第 91、92 篇两例的标准输出摘要分别与其 run.txt 的 SHA-256 相同。
+
+python3.13 -B -S repro/frontier.py --peak -j 2
+python3.13 -B -S repro/frontier.py --support
+python3.13 -B -S repro/s91/directions.py
+python3.13 -B -S repro/s92/imbalance.py
+
+shard 4 case 2.8.3.3.0.0/1/0:1#0@8~TT -46444667825612247328928941259/70937620544507904000000000000000000 -27867592244548024872388985744885294339699433529/42560438239328281424216064000000000000000000000000000 128 1313 116 10956302807
+stable upper in units of 1e-14 -65470794
+shard 6 case 2.2.3.2.1.0/1/0:1#0@8~BT -4446446807663476335394831142773/99312668762311065600000000000000000 -1905528228509252557395585136704879160492358616419/42560438239328281424216064000000000000000000000000000 64 722 83 21018343542534949
+stable upper in units of 1e-14 -1113072529
+PARTIAL selected cases 2 of 17782
+PARTIAL auxiliary checks only
+PASS example output s91/directions.py 1dddd50c4b835f0735bc8e7d8ba0c151add457ce23ed380326ee1abff949289b
+PASS example output s92/imbalance.py 334c6802d0c8d43ec93682aa8590611cf42e7e8bb70324035ed658c51b0a656c
+PASS current standard-library checks 43
+
+四　错误输入和删行对照
+
+python3.12 -B -S repro/negative_controls.py
+python3.13 -B -S repro/negative_controls.py
+
+两版输出逐字相同。四个文件各改动一次，压缩文件先解压再改变末字节并重新压缩。
+随后跳过摘要层直接对两套算术分别测试，校验负乘子和无效编号都会被拒绝。
+在最靠近零的键中去掉最大乘子所对应的约束，其他输入一律不动，报告改后的上界。
+改后正值仅说明原来的其余乘子不足以给出负上界。没有把该值作为新图的配分。
+
+PASS rejected master.json
+PASS rejected shards.json
+PASS rejected bounds.txt.xz
+PASS rejected proof-04.json.xz
+PASS rejected --case absent
+PASS rejected --peak -j 0
+PASS rejected by both kernels negative multiplier
+PASS rejected by both kernels out-of-range row
+operation ('star_del', 0, 0, (0, 1), (0, 0))
+PASS omitted row 1214 multiplier 3292404241/100000000000
+upper bounds after omission 32634906433045678331266947733039/3940978919139328000000000000000000 176219657885263120670585284683048929361400064665931/21280219119664140712108032000000000000000000000000000
+PASS restored original negative bounds
+PASS negative controls
+
+五　复用曲线图
+
+python3.12 -B -S repro/s87/plot.py
+
+标准输出为 SVG。按 UTF-8 字节比对存档，长度及 SHA-256 如下。
+PLOT 16043 6a34e2772973b2fb8350f62f6f216dbb66b4e3c59cb11c539c03ae2e9b6cc927

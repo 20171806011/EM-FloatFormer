@@ -1,0 +1,32 @@
+R304 / supplement 70
+Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 for numerical search.
+Proof verification uses Python integers and the standard library.
+
+First construction with the published master, 6 workers
+elapsed 569.892 count 18436 exceptions 0 peak 0.00039084639497949717
+canonical bytes and SHA-256 63746617 61db6d4d8a69a626fba2e12842e85acf41a23de0c70ad05c865ecb720c3e7d7a
+goal 2077/31250 pressure budget > 0.00039095968615838046
+ordered tag pairs 11 minimum paired slack 3.296058570293194e-11
+cases, states, probabilities, multipliers 18436 4220520 23842234 1683246
+largest local bound 3.228.6.0.2.-1/1/0:1#0@8~-PD 0.0003908464815623236 9492567075612013287108409849/24287201045452800000000000000000
+certified budget minus peak 1.1320459605691813e-07
+PASS
+integer secs 225.29779028892517
+
+Fresh construction with the archived generator, 4 workers
+elapsed 860.892 count 18436 exceptions 0 peak 0.00039084639497949717
+regeneration 63746617 61db6d4d8a69a626fba2e12842e85acf41a23de0c70ad05c865ecb720c3e7d7a
+PASS second construction
+
+Both searches gave byte-identical canonical objects. Search scores use floating point. Only the integer comparisons establish the bound.
+
+Reassembly of all six XZ shards and separate integer pass, 4 workers
+6 payloads checked 23154284
+canonical bytes and SHA-256 63746617 61db6d4d8a69a626fba2e12842e85acf41a23de0c70ad05c865ecb720c3e7d7a
+goal 2077/31250 pressure budget > 0.00039095968615838046
+ordered tag pairs 11 minimum paired slack 3.296058570293194e-11
+cases, states, probabilities, multipliers 18436 4220520 23842234 1683246
+largest local bound 3.228.6.0.2.-1/1/0:1#0@8~-PD 0.0003908464815623236 9492567075612013287108409849/24287201045452800000000000000000
+certified budget minus peak 1.1320459605691813e-07
+PASS
+elapsed 304.133

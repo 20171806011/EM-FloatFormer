@@ -1,0 +1,4 @@
+Lean 4.37.0; run: lean Finite.lean
+'midpointFirst' does not depend on any axioms
+'midpointContinue' does not depend on any axioms
+'asymmetric' does not depend on any axioms

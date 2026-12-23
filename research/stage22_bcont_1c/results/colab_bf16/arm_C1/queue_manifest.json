@@ -1,0 +1,19 @@
+{
+  "domain_prefix": "EMFF_STAGE22_BCONT_1C_V1",
+  "max_exposures_per_seen_pair": 2,
+  "min_exposures_per_seen_pair": 2,
+  "mode": "full",
+  "n_unique_pairs_in_pool": 1024,
+  "ordered_pair_ids_sha256": "48619a66cf9476e02eecce1c72e6b5b4275b29590fd87d98c15d7ed55ff80864",
+  "pairs_per_step": 8,
+  "pool_name": "train_256",
+  "pool_sizes_by_class": {
+    "AT_AXIS": 256,
+    "AT_JUMP": 256,
+    "AT_PHASE": 256,
+    "AT_SIGN": 256
+  },
+  "total_pair_exposures": 2048,
+  "total_steps": 256,
+  "unique_pairs_seen": 1024
+}

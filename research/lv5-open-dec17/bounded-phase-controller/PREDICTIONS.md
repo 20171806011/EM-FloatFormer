@@ -1,0 +1,4 @@
+- Startup cut budget is Λ−1=Σ_{t=0}^{A−1}min(W,2^t), not simply AW when A≈log₂ W.
+- Pipelined age/state decoder reproduces arbitrary ordered cell labels in its claimed capacity with no more than W states at any step.
+- Two-state scanning computes a periodic sign without retaining an absolute phase bin; its fixed-time output bit matches the same utility as storing the sign before queries.
+- Explicit archived coarse-subinterval cases correctly recover the requested harmonic sign and the largest tested instantaneous state count obeys the declared cap.

@@ -1,0 +1,34 @@
+{
+  "sector_examples": [
+    {
+      "H": 1,
+      "alphabet": 2,
+      "least_power": 0.40528473456935116
+    },
+    {
+      "H": 2,
+      "alphabet": 4,
+      "least_power": 0.40528473456935116
+    },
+    {
+      "H": 8,
+      "alphabet": 16,
+      "least_power": 0.40528473456935116
+    },
+    {
+      "H": 32,
+      "alphabet": 64,
+      "least_power": 0.40528473456935116
+    },
+    {
+      "H": 128,
+      "alphabet": 256,
+      "least_power": 0.40528473456935116
+    }
+  ],
+  "exact_preimage_cosets": 18,
+  "cyclic_partitions_checked": 65534,
+  "max_sampled_parseval_positive": 0.5000000000000013,
+  "max_sampled_dyadic_sum": 0.5000000000000006,
+  "discrete_grid_period": 16
+}

@@ -1,0 +1,34 @@
+{
+  "arm": "A",
+  "arm_id": "20A",
+  "checks": {
+    "128": {
+      "AB": 2,
+      "B1": 0,
+      "B2": 0,
+      "passed": false,
+      "threshold": 15
+    },
+    "256": {
+      "AB": 16,
+      "B1": 7,
+      "B2": 0,
+      "passed": false,
+      "threshold": 15
+    }
+  },
+  "d0_weights_migrated": false,
+  "elapsed_s": 5736.474,
+  "first_two_margin_only_grad_norms": [
+    0.10023038612933423,
+    0.12283358207082601
+  ],
+  "is_mock": false,
+  "mock": false,
+  "spec_id": "EMFF-S20-21-A63-v1",
+  "spec_sha256": "158ff41a02776caf51e13ee6e64b8e85d075d8b744b8c54f34f5bafffd743f06",
+  "stage": "run_arm_d0",
+  "status": "STOP_D0",
+  "stopped_step": 256,
+  "wall_seconds": 5736.474
+}
