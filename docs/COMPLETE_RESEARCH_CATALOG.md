@@ -1,6 +1,6 @@
 # EM-FloatFormer Complete Research Catalog (Epochs I–IX Master Directory)
 
-Master index covering **all 697 historical research branches unified on `main` (Epochs I–VII)**, **Epoch VIII active Stage 20–22 modules** (pinned on `research/stage22-option-i-p2-candidate @ 29905aab`), and **Epoch IX Stage 23–25 production releases** ([`20171806011/Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) & Alibaba ModelScope). Includes **697+ `research/` directories**, **5 `papers/` suites (16 PDFs)**, and **3,211+ `.lean` formalization files**.
+Complete master index of the **100% unified `main` tree** covering **all 951 / 951 remote branches (`0` unmerged)** across **Epochs I–IX**: **18,928 files**, **739 `research/` directories**, **12 `publication/` suites**, **7 `papers/` suites (31 PDFs, including 7 live Zenodo 2026-12-22 DOIs)**, **3,253 `.lean` files**, and **24 Cloud CI workflows**. Every single path below now lives directly on `main`.
 
 - Back to Master Research Roadmap & Architecture: [`README.md`](../README.md)
 - Standalone Production Releases (Epoch IX): [`Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) · [ModelScope `v1.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0) · [ModelScope `v2.0-native-preview`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview)
@@ -807,7 +807,11 @@ Master index covering **all 697 historical research branches unified on `main` (
 
 </details>
 
-### Epoch VIII · Stage 20–22 Verification, Real-RF 4.02 GB Archive Audit, Hybrid-LLM Numerics & P3.7 Closure (`research/stage22-option-i-p2-candidate @ 29905aab`)
+### Epoch VIII · LV5 R14–R304 + 7 Zenodo 2026-12-22 Preprints + Stage 20–22 Verification & P3.7 Closure (Integrated Directly on `main`)
+
+- **New Paper Suites on `main`**: [`papers/zenodo-20261222/`](../papers/zenodo-20261222/README.md) (7 revised Zenodo preprints with live DOIs, 180 pp) · [`papers/lv5-dec18/`](../papers/lv5-dec18/README.md) (5 standalone English monographs + overview PDF, 139 pp)
+- **New LV5 R14–R304 Research Modules on `main`**: [`research/lv5-open-dec17/`](../research/lv5-open-dec17/README.md) (`+1,218` files, R1–R303 + R201-Persistent) · [`research/lv5-r304-adaptive-double-read/`](../research/lv5-r304-adaptive-double-read/README.md) (`634` files, $\Gamma_2 = \gamma_*$ theorem + Cloud Lean 4 CI Run `50989024963`)
+- **Stage 20–23 Direct `main` Modules (41 directories + 12 `publication/` suites)** — key highlights:
 
 | Module / Artifact | Scope & Key Verified Finding | Pinned Link |
 |---|---|---|
@@ -823,6 +827,8 @@ Master index covering **all 697 historical research branches unified on `main` (
 | `publication/stage22_*` | Canonical Paper A (Theory), Paper B (Hardware Archive), Omnibus Index & Cross-Paper Referee Audit | [`publication`](https://github.com/20171806011/EM-FloatFormer/tree/29905aab/publication) |
 
 ### Epoch IX · Stage 23–25 Zero-Shot Real-SDR Transfer, Native GDN Kernel & Production Releases (`2026-12-22 → 12-23`)
+
+- **Direct `main` Sanitized Code & Verified JSON Audits**: [`research/stage23_abstain_realrf/`](../research/stage23_abstain_realrf/README.md) (`140/140 = 100%` zero-shot real SDR) · [`research/stage24_em_native_gdn/`](../research/stage24_em_native_gdn/README.md) (`379/384 = 98.70%` native GDN, ZERO ASCII tables)
 
 | Deliverable / Track | Verified Metrics & Architecture | Live Links |
 |---|---|---|
