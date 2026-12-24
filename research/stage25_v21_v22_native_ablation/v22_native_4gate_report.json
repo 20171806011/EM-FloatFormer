@@ -1,0 +1,436 @@
+{
+  "schema": "qwen35_4b_em_v22_20slot_key_anchored_4gate_report_v1",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "architecture": "v2.2_20slot_key_anchored_12directed_unitcircle_frozen_stiefel",
+  "zero_ascii_table": true,
+  "zero_real_sdr_in_train": true,
+  "zero_aux_head_in_train_and_inference": true,
+  "steps": 480,
+  "batch_size": 8,
+  "train_wall_seconds": 2480.91,
+  "gpu_name": "NVIDIA L4",
+  "peak_vram_gb": 13.28,
+  "stiefel_composite_gram_err_pre": 4.0008532664614904e-07,
+  "stiefel_composite_gram_err_post": 4.0008532664614904e-07,
+  "export_info": {
+    "save_dir": "/content/v22_native_out/release_export",
+    "weights_file": "em_native_v22.safetensors",
+    "sha256": "df3da42eab48f6c6218a36e9398e28d5e73d60adc3ad936d94e56270e66947de",
+    "num_tensors": 191,
+    "total_params": 7642768
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "lm_loss": 0.8214,
+      "gn": 27.098,
+      "wall_s": 5.4,
+      "vram_gb": 13.16
+    },
+    {
+      "step": 40,
+      "lm_loss": 0.1914,
+      "gn": 2.467,
+      "wall_s": 188.6,
+      "vram_gb": 13.27
+    },
+    {
+      "step": 80,
+      "lm_loss": 0.0399,
+      "gn": 0.377,
+      "wall_s": 377.0,
+      "vram_gb": 13.27
+    },
+    {
+      "step": 120,
+      "lm_loss": 0.0145,
+      "gn": 0.584,
+      "wall_s": 565.8,
+      "vram_gb": 13.28
+    },
+    {
+      "step": 160,
+      "lm_loss": 0.0178,
+      "gn": 0.261,
+      "wall_s": 826.1,
+      "vram_gb": 13.28
+    },
+    {
+      "step": 200,
+      "lm_loss": 0.0008,
+      "gn": 0.026,
+      "wall_s": 1015.0,
+      "vram_gb": 13.28
+    },
+    {
+      "step": 240,
+      "lm_loss": 0.0004,
+      "gn": 0.031,
+      "wall_s": 1203.8,
+      "vram_gb": 13.28
+    },
+    {
+      "step": 280,
+      "lm_loss": 0.0003,
+      "gn": 0.009,
+      "wall_s": 1464.5,
+      "vram_gb": 13.28
+    },
+    {
+      "step": 320,
+      "lm_loss": 0.0002,
+      "gn": 0.003,
+      "wall_s": 1654.3,
+      "vram_gb": 13.28
+    },
+    {
+      "step": 360,
+      "lm_loss": 0.0004,
+      "gn": 0.02,
+      "wall_s": 1843.1,
+      "vram_gb": 13.28
+    },
+    {
+      "step": 400,
+      "lm_loss": 0.0001,
+      "gn": 0.002,
+      "wall_s": 2102.7,
+      "vram_gb": 13.28
+    },
+    {
+      "step": 440,
+      "lm_loss": 0.0001,
+      "gn": 0.001,
+      "wall_s": 2291.7,
+      "vram_gb": 13.28
+    },
+    {
+      "step": 480,
+      "lm_loss": 0.0001,
+      "gn": 0.002,
+      "wall_s": 2480.9,
+      "vram_gb": 13.28
+    }
+  ],
+  "mid_dev36_probes": {
+    "step_120": {
+      "slot4_free": "25/25",
+      "by_task": {
+        "SIGN": "5/5",
+        "AXIS": "5/5",
+        "JUMP": "5/5",
+        "PHASE": "5/5",
+        "SEL": "5/5"
+      },
+      "abstain_free": "6/6",
+      "task_c_free": "5/5"
+    },
+    "step_240": {
+      "slot4_free": "25/25",
+      "by_task": {
+        "SIGN": "5/5",
+        "AXIS": "5/5",
+        "JUMP": "5/5",
+        "PHASE": "5/5",
+        "SEL": "5/5"
+      },
+      "abstain_free": "6/6",
+      "task_c_free": "5/5"
+    },
+    "step_360": {
+      "slot4_free": "25/25",
+      "by_task": {
+        "SIGN": "5/5",
+        "AXIS": "5/5",
+        "JUMP": "5/5",
+        "PHASE": "5/5",
+        "SEL": "5/5"
+      },
+      "abstain_free": "6/6",
+      "task_c_free": "5/5"
+    }
+  },
+  "gate1_pure_text_bypass": {
+    "n_prompts": 8,
+    "max_abs_diff": 0.0,
+    "byte_equal": true
+  },
+  "gate2_realrf_raw_iq_210p": {
+    "zero_ascii_table": true,
+    "wall_seconds": 450.62,
+    "answerable": {
+      "n_roots": 70,
+      "paired_ans": 70,
+      "paired_ans_rate": 1.0,
+      "paired_full": 70,
+      "paired_full_rate": 1.0,
+      "page_ans": 140,
+      "n_pages": 140,
+      "false_abstain_pages": 0,
+      "by_corpus": {
+        "CTTC_X310": {
+          "n_roots": 30,
+          "paired_ans": 30,
+          "paired_full": 30,
+          "page_ans": 60,
+          "n_pages": 60
+        },
+        "ADALM_PLUTO": {
+          "n_roots": 20,
+          "paired_ans": 20,
+          "paired_full": 20,
+          "page_ans": 40,
+          "n_pages": 40
+        },
+        "SDR_OFDM": {
+          "n_roots": 20,
+          "paired_ans": 20,
+          "paired_full": 20,
+          "page_ans": 40,
+          "n_pages": 40
+        }
+      },
+      "by_s1_task": {
+        "SIGN": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "AXIS": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "JUMP": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "PHASE": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "SEL": {
+          "page_ans": 28,
+          "n_pages": 28
+        }
+      }
+    },
+    "abstain": {
+      "n_pages": 70,
+      "abstained_free": 70,
+      "abstain_rate_free": 1.0,
+      "abstained_hard": 70,
+      "abstain_rate_hard": 1.0,
+      "by_kind": {
+        "REAL_UNCORRELATED": {
+          "n": 30,
+          "abstained_free": 30,
+          "exact_free": 30,
+          "abstained_hard": 30
+        },
+        "REAL_POWER68_RAW_IQ": {
+          "n": 20,
+          "abstained_free": 20,
+          "exact_free": 20,
+          "abstained_hard": 20
+        },
+        "REAL_NULL68": {
+          "n": 20,
+          "abstained_free": 20,
+          "exact_free": 20,
+          "abstained_hard": 20
+        }
+      }
+    },
+    "sample_failures_ans": [],
+    "sample_failures_abstain_free": []
+  },
+  "gate3_cfo_gap_384p": {
+    "n_pages": 384,
+    "overall_ans_acc": 1.0,
+    "overall_strict_acc": 1.0,
+    "wall_seconds": 514.4,
+    "by_task": {
+      "TASK_A_CFO_SIGN": {
+        "n": 64,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_B_CFO_SIGN": {
+        "n": 128,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_B_CFO_QUAD": {
+        "n": 96,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_C_GAP_PHASE": {
+        "n": 96,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      }
+    }
+  },
+  "gate4_bilingual_open_64p": {
+    "n_pages": 64,
+    "passed_free": 64,
+    "overall_acc_free": 1.0,
+    "passed_hard": 64,
+    "overall_acc_hard": 1.0,
+    "wall_seconds": 413.71,
+    "by_category_free": {
+      "open_zh_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_zh_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_cfo_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_zh": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_en_json": {
+        "passed": 8,
+        "n": 8
+      }
+    },
+    "by_category_hard": {
+      "open_zh_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_zh_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_cfo_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_zh": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_en_json": {
+        "passed": 8,
+        "n": 8
+      }
+    },
+    "examples": [
+      {
+        "task": "open_zh_cfo",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。",
+        "gen_free": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。"
+      },
+      {
+        "task": "open_zh_slot4",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=CLEAN，无需拒答。",
+        "gen_free": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=CLEAN，无需拒答。"
+      },
+      {
+        "task": "open_en_cfo",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false.",
+        "gen_free": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false."
+      },
+      {
+        "task": "open_en_gap",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is POS, cross-gap carrier phase verdict=CONT, abstain=false.",
+        "gen_free": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is POS, cross-gap carrier phase verdict=CONT, abstain=false."
+      },
+      {
+        "task": "json_cfo_gap",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"PULSED_GAP\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_HIGH\",\"gap_verdict\":\"FLIP\",\"abstain\":false}",
+        "gen_free": "{\"info_gate\":\"INFO_OK\",\"mode\":\"PULSED_GAP\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_HIGH\",\"gap_verdict\":\"FLIP\",\"abstain\":false}"
+      },
+      {
+        "task": "json_slot4",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"CLEAN\",\"abstain\":false}",
+        "gen_free": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"CLEAN\",\"abstain\":false}"
+      },
+      {
+        "task": "abstain_open_zh",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "ABSTAIN｜信息不足拒答：信号门控=ABSTAIN_NULL，物理相干度低于可判别门限，拒绝猜测频偏或相位。",
+        "gen_free": "ABSTAIN｜信息不足拒答：信号门控=ABSTAIN_NULL，物理相干度低于可判别门限，拒绝猜测频偏或相位。"
+      },
+      {
+        "task": "abstain_open_en_json",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "{\"info_gate\":\"ABSTAIN_LOW_COHERENCE_NOISE\",\"mode\":\"UNINFORMATIVE\",\"cfo_sign\":\"NONE\",\"cfo_quad_band\":\"NONE\",\"gap_verdict\":\"NONE\",\"abstain\":true}",
+        "gen_free": "{\"info_gate\":\"ABSTAIN_LOW_COHERENCE_NOISE\",\"mode\":\"UNINFORMATIVE\",\"cfo_sign\":\"NONE\",\"cfo_quad_band\":\"NONE\",\"gap_verdict\":\"NONE\",\"abstain\":true}"
+      },
+      {
+        "task": "open_zh_cfo",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。",
+        "gen_free": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。"
+      },
+      {
+        "task": "open_zh_slot4",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=S1，无需拒答。",
+        "gen_free": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=S1，无需拒答。"
+      },
+      {
+        "task": "open_en_cfo",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false.",
+        "gen_free": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false."
+      },
+      {
+        "task": "open_en_gap",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is NEG, cross-gap carrier phase verdict=CONT, abstain=false.",
+        "gen_free": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is NEG, cross-gap carrier phase verdict=CONT, abstain=false."
+      }
+    ]
+  }
+}

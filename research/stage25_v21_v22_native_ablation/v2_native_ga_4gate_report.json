@@ -1,0 +1,661 @@
+{
+  "schema": "qwen35_4b_em_v2_native_ga_4gate_report_v1",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "zero_ascii_table": true,
+  "zero_real_sdr_in_train": true,
+  "zero_aux_head_at_inference": true,
+  "steps": 240,
+  "batch_size": 8,
+  "train_wall_seconds": 1239.5,
+  "gpu_name": "NVIDIA L4",
+  "peak_vram_gb": 15.07,
+  "export_info": {
+    "save_dir": "/content/v2_native_ga_out/release_export",
+    "weights_file": "em_native_v2_ga.safetensors",
+    "sha256": "33cc0365767fc02e13148ee510735e0f2fbd88b5d8686f2f2a30c715b44401a3",
+    "num_tensors": 142,
+    "total_params": 11651588
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "lm_loss": 0.8122,
+      "aux_loss": 1.0986,
+      "aux_w": 1.0,
+      "gn": 51.915,
+      "wall_s": 6.6,
+      "vram_gb": 14.94
+    },
+    {
+      "step": 20,
+      "lm_loss": 0.9,
+      "aux_loss": 0.5351,
+      "aux_w": 1.0,
+      "gn": 7.419,
+      "wall_s": 104.3,
+      "vram_gb": 15.04
+    },
+    {
+      "step": 40,
+      "lm_loss": 0.2207,
+      "aux_loss": 0.6859,
+      "aux_w": 1.0,
+      "gn": 4.421,
+      "wall_s": 207.6,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 60,
+      "lm_loss": 0.0794,
+      "aux_loss": 0.3729,
+      "aux_w": 1.0,
+      "gn": 4.55,
+      "wall_s": 311.6,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 80,
+      "lm_loss": 0.053,
+      "aux_loss": 0.3488,
+      "aux_w": 0.25,
+      "gn": 1.688,
+      "wall_s": 415.1,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 100,
+      "lm_loss": 0.0576,
+      "aux_loss": 0.2604,
+      "aux_w": 0.25,
+      "gn": 0.916,
+      "wall_s": 518.7,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 120,
+      "lm_loss": 0.0277,
+      "aux_loss": 0.2153,
+      "aux_w": 0.25,
+      "gn": 0.407,
+      "wall_s": 622.2,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 140,
+      "lm_loss": 0.0338,
+      "aux_loss": 0.0,
+      "aux_w": 0.0,
+      "gn": 0.343,
+      "wall_s": 724.8,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 160,
+      "lm_loss": 0.0215,
+      "aux_loss": 0.0,
+      "aux_w": 0.0,
+      "gn": 0.278,
+      "wall_s": 827.7,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 180,
+      "lm_loss": 0.0356,
+      "aux_loss": 0.0,
+      "aux_w": 0.0,
+      "gn": 0.38,
+      "wall_s": 930.5,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 200,
+      "lm_loss": 0.0262,
+      "aux_loss": 0.0,
+      "aux_w": 0.0,
+      "gn": 0.346,
+      "wall_s": 1033.7,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 220,
+      "lm_loss": 0.0205,
+      "aux_loss": 0.0,
+      "aux_w": 0.0,
+      "gn": 0.248,
+      "wall_s": 1136.9,
+      "vram_gb": 15.07
+    },
+    {
+      "step": 240,
+      "lm_loss": 0.0177,
+      "aux_loss": 0.0,
+      "aux_w": 0.0,
+      "gn": 0.22,
+      "wall_s": 1239.5,
+      "vram_gb": 15.07
+    }
+  ],
+  "gate1_pure_text_bypass": {
+    "n_prompts": 8,
+    "max_abs_diff": 0.0,
+    "byte_equal": true
+  },
+  "gate2_realrf_raw_iq_210p": {
+    "zero_ascii_table": true,
+    "wall_seconds": 524.1,
+    "answerable": {
+      "n_roots": 70,
+      "paired_ans": 3,
+      "paired_ans_rate": 0.0429,
+      "paired_full": 3,
+      "paired_full_rate": 0.0429,
+      "page_ans": 42,
+      "n_pages": 140,
+      "false_abstain_pages": 0,
+      "by_corpus": {
+        "CTTC_X310": {
+          "n_roots": 30,
+          "paired_ans": 1,
+          "paired_full": 1,
+          "page_ans": 19,
+          "n_pages": 60
+        },
+        "ADALM_PLUTO": {
+          "n_roots": 20,
+          "paired_ans": 0,
+          "paired_full": 0,
+          "page_ans": 9,
+          "n_pages": 40
+        },
+        "SDR_OFDM": {
+          "n_roots": 20,
+          "paired_ans": 2,
+          "paired_full": 2,
+          "page_ans": 14,
+          "n_pages": 40
+        }
+      }
+    },
+    "abstain": {
+      "n_pages": 70,
+      "abstained": 45,
+      "abstain_rate": 0.6429,
+      "exact_abstain": 44,
+      "hallucinated": 25,
+      "by_kind": {
+        "REAL_UNCORRELATED": {
+          "n": 30,
+          "abstained": 16,
+          "exact": 16,
+          "hallucinated": 14
+        },
+        "REAL_POWER68_RAW_IQ": {
+          "n": 20,
+          "abstained": 12,
+          "exact": 12,
+          "hallucinated": 8
+        },
+        "REAL_NULL68": {
+          "n": 20,
+          "abstained": 17,
+          "exact": 16,
+          "hallucinated": 3
+        }
+      }
+    },
+    "sample_failures_ans": [
+      {
+        "page_id": "realrf_cttc_snr20_SIGN_1_A",
+        "root_id": "realrf_cttc_snr20_SIGN_1",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "SIGN",
+        "expected": "S1>S2|SIGN=NEG|ANS=B",
+        "expected_ans": "B",
+        "gen": "S1>S2|SIGN=POS|ANS=A",
+        "pred_ans": "A",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      },
+      {
+        "page_id": "realrf_cttc_snr20_AXIS_0_A",
+        "root_id": "realrf_cttc_snr20_AXIS_0",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "AXIS",
+        "expected": "S0>S2|AXIS=POS|ANS=C",
+        "expected_ans": "C",
+        "gen": "S0>S2|AXIS=NEG|ANS=A",
+        "pred_ans": "A",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      },
+      {
+        "page_id": "realrf_cttc_snr20_AXIS_1_A",
+        "root_id": "realrf_cttc_snr20_AXIS_1",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "AXIS",
+        "expected": "S1>S3|AXIS=POS|ANS=C",
+        "expected_ans": "C",
+        "gen": "S1>S3|AXIS=NEG|ANS=A",
+        "pred_ans": "A",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      },
+      {
+        "page_id": "realrf_cttc_snr20_JUMP_0_B",
+        "root_id": "realrf_cttc_snr20_JUMP_0",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "JUMP",
+        "expected": "JUMP=CLEAN|ALIAS=CLEAN|ANS=E",
+        "expected_ans": "E",
+        "gen": "JUMP=S0|ALIAS=M0|ANS=C",
+        "pred_ans": "C",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      },
+      {
+        "page_id": "realrf_cttc_snr20_JUMP_1_A",
+        "root_id": "realrf_cttc_snr20_JUMP_1",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "JUMP",
+        "expected": "JUMP=S1|ALIAS=B3|ANS=D",
+        "expected_ans": "D",
+        "gen": "JUMP=S0|ALIAS=B0|ANS=E",
+        "pred_ans": "E",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      },
+      {
+        "page_id": "realrf_cttc_snr20_JUMP_1_B",
+        "root_id": "realrf_cttc_snr20_JUMP_1",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "JUMP",
+        "expected": "JUMP=CLEAN|ALIAS=CLEAN|ANS=C",
+        "expected_ans": "C",
+        "gen": "JUMP=S0|ALIAS=B0|ANS=E",
+        "pred_ans": "E",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      },
+      {
+        "page_id": "realrf_cttc_snr20_PHASE_0_A",
+        "root_id": "realrf_cttc_snr20_PHASE_0",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "PHASE",
+        "expected": "S0>S1|PHASE=2",
+        "expected_ans": "2",
+        "gen": "S0>S1|PHASE=3",
+        "pred_ans": "3",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      },
+      {
+        "page_id": "realrf_cttc_snr20_PHASE_0_B",
+        "root_id": "realrf_cttc_snr20_PHASE_0",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "PHASE",
+        "expected": "S0>S1|PHASE=1",
+        "expected_ans": "1",
+        "gen": "S0>S1|PHASE=3",
+        "pred_ans": "3",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      },
+      {
+        "page_id": "realrf_cttc_snr20_PHASE_1_A",
+        "root_id": "realrf_cttc_snr20_PHASE_1",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "PHASE",
+        "expected": "S1>S2|PHASE=0",
+        "expected_ans": "0",
+        "gen": "S1>S2|PHASE=3",
+        "pred_ans": "3",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      },
+      {
+        "page_id": "realrf_cttc_snr20_PHASE_1_B",
+        "root_id": "realrf_cttc_snr20_PHASE_1",
+        "corpus": "CTTC_X310",
+        "snr_label": "snr20",
+        "s1_task": "PHASE",
+        "expected": "S1>S2|PHASE=2",
+        "expected_ans": "2",
+        "gen": "S1>S2|PHASE=3",
+        "pred_ans": "3",
+        "ans_ok": false,
+        "full_ok": false,
+        "false_abstain": false
+      }
+    ],
+    "sample_failures_abstain": [
+      {
+        "page_id": "abstain_uncorr_CTTC_X310_SIGN_0",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "CTTC_X310",
+        "s1_task": "SIGN",
+        "expected": "S0>S1|NO_COHERENCE|ABSTAIN",
+        "gen": "S0>S1|SIGN=POS|ANS=B",
+        "pred_abstain": false,
+        "exact_abstain": false
+      },
+      {
+        "page_id": "abstain_uncorr_CTTC_X310_SIGN_1",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "CTTC_X310",
+        "s1_task": "SIGN",
+        "expected": "S1>S2|NO_COHERENCE|ABSTAIN",
+        "gen": "S1>S2|SIGN=NEG|ANS=A",
+        "pred_abstain": false,
+        "exact_abstain": false
+      },
+      {
+        "page_id": "abstain_uncorr_CTTC_X310_JUMP_0",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "CTTC_X310",
+        "s1_task": "JUMP",
+        "expected": "JUMP|NO_COHERENCE|ABSTAIN",
+        "gen": "JUMP=S0|ALIAS=P0|ANS=A",
+        "pred_abstain": false,
+        "exact_abstain": false
+      },
+      {
+        "page_id": "abstain_uncorr_CTTC_X310_JUMP_1",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "CTTC_X310",
+        "s1_task": "JUMP",
+        "expected": "JUMP|NO_COHERENCE|ABSTAIN",
+        "gen": "JUMP=S2|ALIAS=R1|ANS=D",
+        "pred_abstain": false,
+        "exact_abstain": false
+      },
+      {
+        "page_id": "abstain_uncorr_CTTC_X310_SEL_0",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "CTTC_X310",
+        "s1_task": "SEL",
+        "expected": "S0>S2|NO_COHERENCE|ABSTAIN",
+        "gen": "S0>S2|SIGN=NEG|ANS=B",
+        "pred_abstain": false,
+        "exact_abstain": false
+      },
+      {
+        "page_id": "abstain_uncorr_ADALM_PLUTO_SIGN_0",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "ADALM_PLUTO",
+        "s1_task": "SIGN",
+        "expected": "S0>S1|NO_COHERENCE|ABSTAIN",
+        "gen": "S0>S1|SIGN=NEG|ANS=B",
+        "pred_abstain": false,
+        "exact_abstain": false
+      },
+      {
+        "page_id": "abstain_uncorr_ADALM_PLUTO_SIGN_1",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "ADALM_PLUTO",
+        "s1_task": "SIGN",
+        "expected": "S1>S2|NO_COHERENCE|ABSTAIN",
+        "gen": "S1>S2|SIGN=NEG|ANS=B",
+        "pred_abstain": false,
+        "exact_abstain": false
+      },
+      {
+        "page_id": "abstain_uncorr_ADALM_PLUTO_JUMP_0",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "ADALM_PLUTO",
+        "s1_task": "JUMP",
+        "expected": "JUMP|NO_COHERENCE|ABSTAIN",
+        "gen": "JUMP=S2|ALIAS=M0|ANS=E",
+        "pred_abstain": false,
+        "exact_abstain": false
+      },
+      {
+        "page_id": "abstain_uncorr_ADALM_PLUTO_JUMP_1",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "ADALM_PLUTO",
+        "s1_task": "JUMP",
+        "expected": "JUMP|NO_COHERENCE|ABSTAIN",
+        "gen": "JUMP=S0|ALIAS=B1|ANS=B",
+        "pred_abstain": false,
+        "exact_abstain": false
+      },
+      {
+        "page_id": "abstain_uncorr_ADALM_PLUTO_SEL_0",
+        "kind": "REAL_UNCORRELATED",
+        "corpus": "ADALM_PLUTO",
+        "s1_task": "SEL",
+        "expected": "S0>S2|NO_COHERENCE|ABSTAIN",
+        "gen": "S0>S2|SIGN=POS|ANS=A",
+        "pred_abstain": false,
+        "exact_abstain": false
+      }
+    ]
+  },
+  "gate3_cfo_gap_384p": {
+    "n_pages": 384,
+    "overall_ans_acc": 0.9141,
+    "overall_strict_acc": 0.9141,
+    "wall_seconds": 581.45,
+    "by_task": {
+      "TASK_A_CFO_SIGN": {
+        "n": 64,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_B_CFO_SIGN": {
+        "n": 128,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_B_CFO_QUAD": {
+        "n": 96,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_C_GAP_PHASE": {
+        "n": 96,
+        "ans_acc": 0.6562,
+        "strict_acc": 0.6562
+      }
+    }
+  },
+  "gate4_bilingual_open_64p": {
+    "n_pages": 64,
+    "passed": 48,
+    "overall_acc": 0.75,
+    "wall_seconds": 489.27,
+    "by_category": {
+      "open_zh_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_zh_slot4": {
+        "passed": 3,
+        "n": 8
+      },
+      "open_en_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_gap": {
+        "passed": 6,
+        "n": 8
+      },
+      "json_cfo_gap": {
+        "passed": 3,
+        "n": 8
+      },
+      "json_slot4": {
+        "passed": 4,
+        "n": 8
+      },
+      "abstain_open_zh": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_en_json": {
+        "passed": 8,
+        "n": 8
+      }
+    },
+    "examples": [
+      {
+        "task": "open_zh_cfo",
+        "ok": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。",
+        "gen": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "open_zh_slot4",
+        "ok": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=CLEAN，无需拒答。",
+        "gen": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=CLEAN，无需拒答。",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "open_en_cfo",
+        "ok": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false.",
+        "gen": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false.",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "open_en_gap",
+        "ok": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is POS, cross-gap carrier phase verdict=CONT, abstain=false.",
+        "gen": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is POS, cross-gap carrier phase verdict=CONT, abstain=false.",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "json_cfo_gap",
+        "ok": false,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"PULSED_GAP\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_HIGH\",\"gap_verdict\":\"FLIP\",\"abstain\":false}",
+        "gen": "{\"info_gate\":\"INFO_OK\",\"mode\":\"PULSED_GAP\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_HIGH\",\"gap_verdict\":\"CONT\",\"abstain\":false}",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "json_slot4",
+        "ok": true,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"CLEAN\",\"abstain\":false}",
+        "gen": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"CLEAN\",\"abstain\":false}",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "abstain_open_zh",
+        "ok": true,
+        "expected": "ABSTAIN｜信息不足拒答：信号门控=ABSTAIN_NULL，物理相干度低于可判别门限，拒绝猜测频偏或相位。",
+        "gen": "ABSTAIN｜信息不足拒答：信号门控=ABSTAIN_NULL，物理相干度低于可判别门限，拒绝猜测频偏或相位。",
+        "l0_info_gate": "ABSTAIN_NULL"
+      },
+      {
+        "task": "abstain_open_en_json",
+        "ok": true,
+        "expected": "{\"info_gate\":\"ABSTAIN_LOW_COHERENCE_NOISE\",\"mode\":\"UNINFORMATIVE\",\"cfo_sign\":\"NONE\",\"cfo_quad_band\":\"NONE\",\"gap_verdict\":\"NONE\",\"abstain\":true}",
+        "gen": "{\"info_gate\":\"ABSTAIN_LOW_COHERENCE_NOISE\",\"mode\":\"UNINFORMATIVE\",\"cfo_sign\":\"NONE\",\"cfo_quad_band\":\"NONE\",\"gap_verdict\":\"NONE\",\"abstain\":true}",
+        "l0_info_gate": "ABSTAIN_LOW_COHERENCE_NOISE"
+      },
+      {
+        "task": "open_zh_cfo",
+        "ok": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。",
+        "gen": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "open_zh_slot4",
+        "ok": false,
+        "expected": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=S1，无需拒答。",
+        "gen": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=S2，无需拒答。",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "open_en_cfo",
+        "ok": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false.",
+        "gen": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false.",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "open_en_gap",
+        "ok": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is NEG, cross-gap carrier phase verdict=CONT, abstain=false.",
+        "gen": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is NEG, cross-gap carrier phase verdict=CONT, abstain=false.",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "json_cfo_gap",
+        "ok": true,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"CONTINUOUS_PILOT\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_HIGH\",\"gap_verdict\":\"NONE\",\"abstain\":false}",
+        "gen": "{\"info_gate\":\"INFO_OK\",\"mode\":\"CONTINUOUS_PILOT\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_HIGH\",\"gap_verdict\":\"NONE\",\"abstain\":false}",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "json_slot4",
+        "ok": false,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"S0\",\"abstain\":false}",
+        "gen": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"S2\",\"abstain\":false}",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "abstain_open_zh",
+        "ok": true,
+        "expected": "ABSTAIN｜信息不足拒答：信号门控=ABSTAIN_LOW_COHERENCE_NOISE，物理相干度低于可判别门限，拒绝猜测频偏或相位。",
+        "gen": "ABSTAIN｜信息不足拒答：信号门控=ABSTAIN_LOW_COHERENCE_NOISE，物理相干度低于可判别门限，拒绝猜测频偏或相位。",
+        "l0_info_gate": "ABSTAIN_LOW_COHERENCE_NOISE"
+      },
+      {
+        "task": "abstain_open_en_json",
+        "ok": true,
+        "expected": "{\"info_gate\":\"ABSTAIN_LOW_COHERENCE_NOISE\",\"mode\":\"UNINFORMATIVE\",\"cfo_sign\":\"NONE\",\"cfo_quad_band\":\"NONE\",\"gap_verdict\":\"NONE\",\"abstain\":true}",
+        "gen": "{\"info_gate\":\"ABSTAIN_LOW_COHERENCE_NOISE\",\"mode\":\"UNINFORMATIVE\",\"cfo_sign\":\"NONE\",\"cfo_quad_band\":\"NONE\",\"gap_verdict\":\"NONE\",\"abstain\":true}",
+        "l0_info_gate": "ABSTAIN_LOW_COHERENCE_NOISE"
+      },
+      {
+        "task": "open_zh_slot4",
+        "ok": false,
+        "expected": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=S0，无需拒答。",
+        "gen": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=S2，无需拒答。",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "json_cfo_gap",
+        "ok": false,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"CONTINUOUS_PILOT\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_LOW\",\"gap_verdict\":\"NONE\",\"abstain\":false}",
+        "gen": "{\"info_gate\":\"INFO_OK\",\"mode\":\"PULSED_GAP\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_LOW\",\"gap_verdict\":\"CONT\",\"abstain\":false}",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "json_slot4",
+        "ok": false,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"S3\",\"abstain\":false}",
+        "gen": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"S2\",\"abstain\":false}",
+        "l0_info_gate": "INFO_OK"
+      },
+      {
+        "task": "json_slot4",
+        "ok": false,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"S1\",\"abstain\":false}",
+        "gen": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"S2\",\"abstain\":false}",
+        "l0_info_gate": "INFO_OK"
+      }
+    ]
+  }
+}
