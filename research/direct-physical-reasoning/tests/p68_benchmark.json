@@ -1,0 +1,179 @@
+{
+  "scope": "synthetic 2D dyadic arithmetic; E and T are dimensionless tariffs",
+  "costs": {
+    "bridge": {
+      "E": 4,
+      "T": 2
+    },
+    "nodes": [
+      [
+        "bias",
+        6,
+        1,
+        5,
+        2
+      ],
+      [
+        "diffuse",
+        8,
+        2,
+        6,
+        2
+      ],
+      [
+        "damp",
+        6,
+        1,
+        5,
+        2
+      ],
+      [
+        "rectify",
+        5,
+        2,
+        3,
+        2
+      ],
+      [
+        "active-affine",
+        9,
+        5,
+        6,
+        4
+      ],
+      [
+        "mix+bias",
+        7,
+        2,
+        5,
+        2
+      ]
+    ]
+  },
+  "input": "all 4225 lattice points (i/32,j/32), -32<=i,j<=32; proofs cover full input square",
+  "operations": 6,
+  "tube_bound": 1.10546875,
+  "L": [
+    1,
+    1,
+    0.5,
+    1,
+    1.5,
+    1
+  ],
+  "downstream": [
+    0.75,
+    0.75,
+    1.5,
+    1.5,
+    1,
+    1
+  ],
+  "errorTicks": [
+    12,
+    12,
+    12,
+    24,
+    64,
+    16
+  ],
+  "budgetChecks": 5076,
+  "certificateChecks": 270400,
+  "largest_empirical_to_certificate_ratio": 1,
+  "frontier_plan_energy_time_ticks": [
+    [
+      "PPPPPP",
+      21,
+      18,
+      140
+    ],
+    [
+      "PPPPPD",
+      26,
+      21,
+      124
+    ],
+    [
+      "PPPPDD",
+      30,
+      23,
+      60
+    ],
+    [
+      "PPPDDD",
+      33,
+      24,
+      36
+    ],
+    [
+      "DPPDDD",
+      38,
+      27,
+      24
+    ],
+    [
+      "DDDDDD",
+      41,
+      30,
+      0
+    ]
+  ],
+  "baseline": {
+    "plan": "DDDDDD",
+    "E": 41,
+    "T": 30,
+    "r": 0
+  },
+  "allAlternative": {
+    "plan": "PPPPPP",
+    "E": 21,
+    "T": 18,
+    "r": 0.13671875
+  },
+  "selected": {
+    "budget": {
+      "ticks": 72,
+      "time": 33
+    },
+    "plan": "PPPPDD",
+    "E": 30,
+    "T": 23,
+    "r": 0.05859375,
+    "max_observed": 0.021484375
+  },
+  "remove_cross_tariffs": {
+    "estimated": {
+      "plan": "PPPDDP",
+      "E": 20,
+      "T": 17,
+      "r": 0.05078125
+    },
+    "correct_rebill": {
+      "plan": "PPPDDP",
+      "E": 36,
+      "T": 25,
+      "r": 0.05078125
+    }
+  },
+  "threshold": {
+    "value": 0.125,
+    "published": 3005,
+    "fallback": 1220,
+    "raw_sign_disagreements": 110,
+    "wrong_published": 0,
+    "total": 4225,
+    "expected_E_with_clean_recompute": 41.83905325443787,
+    "worst_T_with_clean_recompute": 53,
+    "note": "assumes original input retained free; priced checkpoints, checks and overhead would be additional"
+  },
+  "resources": {
+    "holding_energy_independent": 1299.5418714498185,
+    "holding_energy_unknown_corr": 4747.096769290382,
+    "rms": 0.125,
+    "attained_var_at_rho_0_375": 0.7558593749999998,
+    "Jordan_n_10_first_component": 15.496819560000004,
+    "thermal_ratio_per_bit": 4,
+    "awgn_bits_s_example": 2000,
+    "cover_example": 64
+  }
+}
