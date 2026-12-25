@@ -18,6 +18,31 @@ const ir=[
  mk("active-affine",[[1,-1/2],[1/2,1]],zero,1/8,9,5,6,4),
  mk("mix+bias",[[1/2,1/2],[-1/4,3/4]],make(1/16,-1/8),1/32,7,2,5,2)
 ];
+// Lower into an explicit two-coordinate primitive program, not a physical experiment.
+// Every target family must specify capabilities; active gains/rectification are not passive mixing.
+const lower=v=>{
+  const rows=v.A;
+  const common=[];
+  const ident=rows[0][0]===1&&rows[0][1]===0&&rows[1][0]===0&&rows[1][1]===1;
+  const diagonal=rows[0][1]===0&&rows[1][0]===0;
+  const noBias=v.b[0]===0&&v.b[1]===0;
+  if(v.family==="bias"){assert(ident&&!v.rectify,"invalid bias");}
+  else if(v.family==="diffuse"){
+    assert(noBias&&!v.rectify&&rows.every(row=>row.every(x=>x>=0)&&row[0]+row[1]===1)
+       &&rows[0][1]===rows[1][0],"invalid symmetric diffusion");
+    common.push(["mix",rows[0][1]]);
+  }else if(v.family==="damp"){
+    assert(noBias&&!v.rectify&&diagonal&&rows[0][0]===rows[1][1]&&rows[0][0]>=0&&rows[0][0]<=1,"invalid damping");
+    common.push(["scale",rows[0][0]]);
+  }else if(v.family==="rectify"){assert(ident&&noBias&&v.rectify,"invalid rectify");}
+  else if(["active-affine","mix+bias"].includes(v.family)){assert(!v.rectify,"invalid generic affine");common.push(["matrix",rows]);}
+  else throw Error("no primitive mapping");
+  if(!noBias)common.push(["add",v.b]);
+  if(v.rectify)common.push(["relu"]);
+  common.push(["round",v.q]);
+  return common;
+};
+const physicalIR=ir.map(lower);
 const unit=1/1024, n=ir.length;
 function typecheck(nodes) {
  let bound=1, prior=tag;
@@ -74,14 +99,42 @@ function op(v,x,phys){
  if(phys)y=y.map(t=>Math.round(t/v.q)*v.q);
  return y;
 }
-function evaluate(plan,x){for(let i=0;i<n;i++)x=op(ir[i],x,plan[i]==="P");return x;}
+function targetProgram(program,x){
+ for(const [tag,v] of program) {
+  if(tag==="mix") {const [a,b]=x;x=[(1-v)*a+v*b,v*a+(1-v)*b];}
+  else if(tag==="scale")x=x.map(t=>t*v);
+  else if(tag==="matrix")x=v.map(row=>row[0]*x[0]+row[1]*x[1]);
+  else if(tag==="add")x=x.map((t,j)=>t+v[j]);
+  else if(tag==="relu")x=x.map(t=>Math.max(0,t));
+  else if(tag==="round")x=x.map(t=>Math.round(t/v)*v);
+  else throw Error("unknown primitive");
+ }
+ return x;
+}
+function evaluate(plan,x){for(let i=0;i<n;i++)x=plan[i]==="P"?targetProgram(physicalIR[i],x):op(ir[i],x,false);return x;}
+// Legal digital fusion in this ideal dyadic graph. One dense affine costs 9 energy/6 time
+// tokens in the optional fixed dense-op tariff; ReLU is priced as in the original graph.
+const fuseSeq=vs=>{
+ let A=id,b=[0,0];
+ for(const z of vs){
+   assert(!z.rectify,"do not move fusion across ReLU");
+   b=z.A.map((row,j)=>row[0]*b[0]+row[1]*b[1]+z.b[j]);
+   A=z.A.map(row=>[0,1].map(c=>row[0]*A[0][c]+row[1]*A[1][c]));
+ }
+ return {A,b,rectify:false};
+};
+const fused=[fuseSeq(ir.slice(0,3)),ir[3],fuseSeq(ir.slice(4))];let fusionChecks=0;
 const cap={ticks:72,time:33};const sel=choose(dp,cap.ticks,cap.time);
 assert(sel&&sel.plan.includes("P")&&sel.plan.includes("D"),"selection must be hybrid");
 const nocross=choose(compileAll({E:0,T:0}),cap.ticks,cap.time);
 const billWithCross=all.find(s=>s.plan===nocross.plan);let wrongPublished=0,published=0,fallback=0,disagree=0,maxObserved=0,checks=0,tightest=0;
 const byPlan=new Map(all.map(s=>[s.plan,0]));
+let actualLoweringChecks=0;
 for(let i=-32;i<=32;i++)for(let j=-32;j<=32;j++){
  const x=make(i/32,j/32), ref=evaluate(digital.plan,x);
+ const yf=fused.reduce((v,z)=>op(z,v,false),x);
+ assert(yf[0]===ref[0]&&yf[1]===ref[1],"digital fusion");fusionChecks++;
+ for(let k=0;k<n;k++){const y=op(ir[k],x,true),z=targetProgram(physicalIR[k],x);assert(y[0]===z[0]&&y[1]===z[1],"lowering mismatch");actualLoweringChecks++;}
  for(const s of all){
    const y=evaluate(s.plan,x),actual=norm(y.map((v,k)=>v-ref[k])),bound=s.ticks*unit;
    assert(actual<=bound,"certificate violated"); checks++; byPlan.set(s.plan,Math.max(byPlan.get(s.plan),actual));
@@ -97,6 +150,8 @@ for(let i=-32;i<=32;i++)for(let j=-32;j<=32;j++){
 const total=65**2;assert(published+fallback===total&&!wrongPublished,"interval gate");
 function reject(v){try{typecheck(v);return false;}catch(e){return true;}}
 assert(reject([{...ir[0],inType:"meter"}])&&reject([{...ir[0],range:1/2}]),"type/range negatives");
+let lowerRejected=false;
+try{lower({...ir[4],family:"damp"});}catch(e){lowerRejected=true;}assert(lowerRejected,"gain mislabeled as damping");
 const a=[.5,1,2,.75],b=[2,.25,1,3],eps=.125;
 const sum=x=>x.reduce((w,v)=>w+v,0), idx=a.map((_,i)=>i);
 const S0=sum(idx.map(i=>a[i]*Math.sqrt(b[i]))), S1=sum(idx.map(i=>a[i]**(2/3)*b[i]**(1/3)));
@@ -116,8 +171,8 @@ const thermalRatioForExtraBit=4**11/4**10,awgnBitsPerS=1000*Math.log2(1+3),packi
 const pick=z=>({plan:z.plan,E:z.energy,T:z.time,r:z.ticks*unit});
 return {scope:"synthetic 2D dyadic arithmetic; E and T are dimensionless tariffs",costs:{bridge,nodes:ir.map(v=>[v.family,v.de,v.pe,v.dt,v.pt])},
  input:"all 4225 lattice points (i/32,j/32), -32<=i,j<=32; proofs cover full input square",operations:n,tube_bound:tube,L,downstream:weight,errorTicks:errTick,budgetChecks,
- certificateChecks:checks,largest_empirical_to_certificate_ratio:tightest,frontier_plan_energy_time_ticks:frontier,
- baseline:pick(digital),allAlternative:pick(physical),selected:{budget:cap,...pick(sel),max_observed:maxObserved},
+ loweringChecks:actualLoweringChecks,primitive_programs:physicalIR.map(arr=>arr.map(x=>x[0])),certificateChecks:checks,largest_empirical_to_certificate_ratio:tightest,frontier_plan_energy_time_ticks:frontier,
+ baseline:pick(digital),optional_dense_digital_fused:{E:2*9+ir[3].de,T:2*6+ir[3].dt,r:0,fusionChecks,tariff:"two dense affine calls at (9,6) each plus the original rectifier; larger rewrite library, not in 64 placement search"},allAlternative:pick(physical),selected:{budget:cap,...pick(sel),max_observed:maxObserved},
  remove_cross_tariffs:{estimated:pick(nocross),correct_rebill:pick(billWithCross)},threshold:{value:1/8,published,fallback,raw_sign_disagreements:disagree,wrong_published:wrongPublished,
  total,expected_E_with_clean_recompute:sel.energy+fallback/total*digital.energy,worst_T_with_clean_recompute:sel.time+digital.time,
  note:"assumes original input retained free; priced checkpoints, checks and overhead would be additional"},
