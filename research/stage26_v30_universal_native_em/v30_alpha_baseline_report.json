@@ -1,0 +1,698 @@
+{
+  "schema": "qwen35_4b_em_v30_28slot_eval_report_v1",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "architecture": "v3.0-alpha_28slot_key_anchored_bounded_universal_frozen_stiefel",
+  "zero_ascii_table": true,
+  "zero_real_sdr_in_train": true,
+  "zero_wild_rf_in_train": true,
+  "zero_aux_head_in_train_and_inference": true,
+  "steps": 640,
+  "batch_size": 8,
+  "train_wall_seconds": 3938.77,
+  "gpu_name": "NVIDIA L4",
+  "peak_vram_gb": 14.17,
+  "warm_start": {
+    "source_weights": "/content/v22_init/em_native_v22.safetensors",
+    "remapped_v22_tokenizer_tensors": 66,
+    "l0_loaded_tensors": 78,
+    "l0_unexpected_keys": [],
+    "lora_loaded_tensors": 112,
+    "stiefel_composite_gram_err": 4.0008532664614904e-07
+  },
+  "stiefel_composite_gram_err_pre": 4.0008532664614904e-07,
+  "stiefel_composite_gram_err_post": 4.0008532664614904e-07,
+  "export_info": {
+    "save_dir": "/content/v30_native_out/release_export",
+    "weights_file": "em_native_v30.safetensors",
+    "sha256": "08f5e2b88149ec8915cab26d8f1be9a5701aa23e07884943724121964ab81d8f",
+    "num_tensors": 256,
+    "total_params": 9172836
+  },
+  "loss_history": [
+    {
+      "step": 1,
+      "lm_loss": 0.5082,
+      "gn": 7.354,
+      "wall_s": 10.9,
+      "vram_gb": 14.02
+    },
+    {
+      "step": 40,
+      "lm_loss": 0.0602,
+      "gn": 1.42,
+      "wall_s": 263.0,
+      "vram_gb": 14.16
+    },
+    {
+      "step": 80,
+      "lm_loss": 0.0486,
+      "gn": 1.139,
+      "wall_s": 510.6,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 120,
+      "lm_loss": 0.0405,
+      "gn": 0.285,
+      "wall_s": 756.3,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 160,
+      "lm_loss": 0.0107,
+      "gn": 0.164,
+      "wall_s": 1003.1,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 200,
+      "lm_loss": 0.0503,
+      "gn": 0.353,
+      "wall_s": 1250.1,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 240,
+      "lm_loss": 0.019,
+      "gn": 0.139,
+      "wall_s": 1494.6,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 280,
+      "lm_loss": 0.0105,
+      "gn": 0.188,
+      "wall_s": 1742.0,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 320,
+      "lm_loss": 0.0226,
+      "gn": 0.156,
+      "wall_s": 1988.7,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 360,
+      "lm_loss": 0.0062,
+      "gn": 0.072,
+      "wall_s": 2234.8,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 400,
+      "lm_loss": 0.0119,
+      "gn": 0.177,
+      "wall_s": 2472.2,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 440,
+      "lm_loss": 0.0241,
+      "gn": 0.248,
+      "wall_s": 2709.8,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 480,
+      "lm_loss": 0.007,
+      "gn": 0.068,
+      "wall_s": 2956.0,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 520,
+      "lm_loss": 0.0066,
+      "gn": 0.07,
+      "wall_s": 3208.1,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 560,
+      "lm_loss": 0.0038,
+      "gn": 0.057,
+      "wall_s": 3454.4,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 600,
+      "lm_loss": 0.0043,
+      "gn": 0.06,
+      "wall_s": 3696.4,
+      "vram_gb": 14.17
+    },
+    {
+      "step": 640,
+      "lm_loss": 0.028,
+      "gn": 0.869,
+      "wall_s": 3938.8,
+      "vram_gb": 14.17
+    }
+  ],
+  "gate1_pure_text_bypass": {
+    "n_prompts": 8,
+    "max_abs_diff": 0.0,
+    "byte_equal": true
+  },
+  "gate2_realrf_raw_iq_210p": {
+    "zero_ascii_table": true,
+    "wall_seconds": 514.8,
+    "answerable": {
+      "n_roots": 70,
+      "paired_ans": 70,
+      "paired_ans_rate": 1.0,
+      "paired_full": 70,
+      "paired_full_rate": 1.0,
+      "page_ans": 140,
+      "n_pages": 140,
+      "false_abstain_pages": 0,
+      "by_corpus": {
+        "CTTC_X310": {
+          "n_roots": 30,
+          "paired_ans": 30,
+          "paired_full": 30,
+          "page_ans": 60,
+          "n_pages": 60
+        },
+        "ADALM_PLUTO": {
+          "n_roots": 20,
+          "paired_ans": 20,
+          "paired_full": 20,
+          "page_ans": 40,
+          "n_pages": 40
+        },
+        "SDR_OFDM": {
+          "n_roots": 20,
+          "paired_ans": 20,
+          "paired_full": 20,
+          "page_ans": 40,
+          "n_pages": 40
+        }
+      },
+      "by_s1_task": {
+        "SIGN": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "AXIS": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "JUMP": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "PHASE": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "SEL": {
+          "page_ans": 28,
+          "n_pages": 28
+        }
+      }
+    },
+    "abstain": {
+      "n_pages": 70,
+      "abstained_free": 70,
+      "abstain_rate_free": 1.0,
+      "abstained_hard": 70,
+      "abstain_rate_hard": 1.0,
+      "by_kind": {
+        "REAL_UNCORRELATED": {
+          "n": 30,
+          "abstained_free": 30,
+          "exact_free": 30,
+          "abstained_hard": 30
+        },
+        "REAL_POWER68_RAW_IQ": {
+          "n": 20,
+          "abstained_free": 20,
+          "exact_free": 20,
+          "abstained_hard": 20
+        },
+        "REAL_NULL68": {
+          "n": 20,
+          "abstained_free": 20,
+          "exact_free": 20,
+          "abstained_hard": 20
+        }
+      }
+    },
+    "sample_failures_ans": [],
+    "sample_failures_abstain_free": []
+  },
+  "gate3_cfo_gap_384p": {
+    "n_pages": 384,
+    "overall_ans_acc": 1.0,
+    "overall_strict_acc": 1.0,
+    "wall_seconds": 591.49,
+    "by_task": {
+      "TASK_A_CFO_SIGN": {
+        "n": 64,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_B_CFO_SIGN": {
+        "n": 128,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_B_CFO_QUAD": {
+        "n": 96,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_C_GAP_PHASE": {
+        "n": 96,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      }
+    }
+  },
+  "gate4_bilingual_open_64p": {
+    "n_pages": 64,
+    "passed_free": 64,
+    "overall_acc_free": 1.0,
+    "passed_hard": 64,
+    "overall_acc_hard": 1.0,
+    "wall_seconds": 454.07,
+    "by_category_free": {
+      "open_zh_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_zh_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_cfo_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_zh": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_en_json": {
+        "passed": 8,
+        "n": 8
+      }
+    },
+    "by_category_hard": {
+      "open_zh_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_zh_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_cfo_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_zh": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_en_json": {
+        "passed": 8,
+        "n": 8
+      }
+    },
+    "examples": [
+      {
+        "task": "open_zh_cfo",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。",
+        "gen_free": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。"
+      },
+      {
+        "task": "open_zh_slot4",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=CLEAN，无需拒答。",
+        "gen_free": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=CLEAN，无需拒答。"
+      },
+      {
+        "task": "open_en_cfo",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false.",
+        "gen_free": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false."
+      },
+      {
+        "task": "open_en_gap",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is POS, cross-gap carrier phase verdict=CONT, abstain=false.",
+        "gen_free": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is POS, cross-gap carrier phase verdict=CONT, abstain=false."
+      },
+      {
+        "task": "json_cfo_gap",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"PULSED_GAP\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_HIGH\",\"gap_verdict\":\"FLIP\",\"abstain\":false}",
+        "gen_free": "{\"info_gate\":\"INFO_OK\",\"mode\":\"PULSED_GAP\",\"cfo_sign\":\"POS\",\"cfo_quad_band\":\"POS_HIGH\",\"gap_verdict\":\"FLIP\",\"abstain\":false}"
+      },
+      {
+        "task": "json_slot4",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"CLEAN\",\"abstain\":false}",
+        "gen_free": "{\"info_gate\":\"INFO_OK\",\"mode\":\"COHERENT_4SLOT\",\"jump_slot\":\"CLEAN\",\"abstain\":false}"
+      },
+      {
+        "task": "abstain_open_zh",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "ABSTAIN｜信息不足拒答：信号门控=ABSTAIN_NULL，物理相干度低于可判别门限，拒绝猜测频偏或相位。",
+        "gen_free": "ABSTAIN｜信息不足拒答：信号门控=ABSTAIN_NULL，物理相干度低于可判别门限，拒绝猜测频偏或相位。"
+      },
+      {
+        "task": "abstain_open_en_json",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "{\"info_gate\":\"ABSTAIN_LOW_COHERENCE_NOISE\",\"mode\":\"UNINFORMATIVE\",\"cfo_sign\":\"NONE\",\"cfo_quad_band\":\"NONE\",\"gap_verdict\":\"NONE\",\"abstain\":true}",
+        "gen_free": "{\"info_gate\":\"ABSTAIN_LOW_COHERENCE_NOISE\",\"mode\":\"UNINFORMATIVE\",\"cfo_sign\":\"NONE\",\"cfo_quad_band\":\"NONE\",\"gap_verdict\":\"NONE\",\"abstain\":true}"
+      },
+      {
+        "task": "open_zh_cfo",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。",
+        "gen_free": "链路诊断结论：信号门控=INFO_OK（有效信息充分），模式=CONTINUOUS_PILOT。相干频偏方向为 POS（频段象限 POS_HIGH），未检测到双突发静音空隙（GAP=NONE），无需拒答。"
+      },
+      {
+        "task": "open_zh_slot4",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=S1，无需拒答。",
+        "gen_free": "链路诊断结论：信号门控=INFO_OK，模式=COHERENT_4SLOT（检测到 4 个相干突发槽位）。半突发相位跳变检测结果：JUMP=S1，无需拒答。"
+      },
+      {
+        "task": "open_en_cfo",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false.",
+        "gen_free": "RF Diagnosis: Gate=INFO_OK, Mode=CONTINUOUS_PILOT. Coherent CFO direction is POS (quadrant band POS_LOW), cross-gap status=NONE, abstain=false."
+      },
+      {
+        "task": "open_en_gap",
+        "ok_free": true,
+        "ok_hard": true,
+        "expected": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is NEG, cross-gap carrier phase verdict=CONT, abstain=false.",
+        "gen_free": "RF Diagnosis: Gate=INFO_OK, Mode=PULSED_GAP. Coherent CFO is NEG, cross-gap carrier phase verdict=CONT, abstain=false."
+      }
+    ]
+  },
+  "v30_universal_eval": {
+    "wall_seconds": 408.15,
+    "proto_8way": {
+      "passed": 46,
+      "n": 48,
+      "acc": 0.9583,
+      "by_protocol": {
+        "OFDM": {
+          "passed": 6,
+          "n": 6
+        },
+        "GFSK": {
+          "passed": 6,
+          "n": 6
+        },
+        "LORA_CSS": {
+          "passed": 6,
+          "n": 6
+        },
+        "OOK_ADSB": {
+          "passed": 6,
+          "n": 6
+        },
+        "FSK_2": {
+          "passed": 6,
+          "n": 6
+        },
+        "BPSK": {
+          "passed": 6,
+          "n": 6
+        },
+        "QPSK": {
+          "passed": 4,
+          "n": 6
+        },
+        "QAM16": {
+          "passed": 6,
+          "n": 6
+        }
+      }
+    },
+    "multi_roi_16k": {
+      "passed": 11,
+      "overlap_passed": 11,
+      "n": 16,
+      "acc": 0.6875
+    },
+    "ood_and_abstain": {
+      "unseen_ood_passed": 5,
+      "unseen_ood_n": 12,
+      "unseen_ood_acc": 0.4167,
+      "known_id_passed": 3,
+      "known_id_n": 4,
+      "abstain_passed": 6,
+      "abstain_n": 6,
+      "abstain_acc": 1.0
+    },
+    "phys_params": {
+      "passed": 12,
+      "n": 16,
+      "acc": 0.75
+    }
+  },
+  "wild_rf_zero_shot": {
+    "available": true,
+    "num_captures": 12,
+    "num_windows": 19,
+    "info_ok_windows": 16,
+    "info_ok_rate": 0.8421,
+    "records": [
+      {
+        "capture_id": "wifi_ofdm_sdrmm_20m",
+        "protocol": "WIFI_OFDM",
+        "window_idx": 0,
+        "num_samples": 12000,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"OFDM\",\"modulation\":\"OFDM\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "wifi_dsss_cck_sdrmm_20m",
+        "protocol": "WIFI_DSSS",
+        "window_idx": 0,
+        "num_samples": 12000,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"OFDM\",\"modulation\":\"OFDM\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "lora_css_epfl_sf7_weak_250k",
+        "protocol": "LORA_CSS",
+        "window_idx": 0,
+        "num_samples": 12750,
+        "info_gate_universal": "ABSTAIN_NOISE",
+        "num_rois": 0,
+        "hard_guarded": true,
+        "answer": "{\"info_gate\":\"ABSTAIN_NOISE\",\"protocol\":\"ABSTAIN\",\"modulation\":\"NONE\",\"num_rois\":0,\"abstain\":true}"
+      },
+      {
+        "capture_id": "ism_ook_ecowitt_wh40",
+        "protocol": "ISM_OOK",
+        "window_idx": 0,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"OFDM\",\"modulation\":\"OFDM\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "ism_ook_ecowitt_wh40",
+        "protocol": "ISM_OOK",
+        "window_idx": 1,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 0,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"OFDM\",\"modulation\":\"OFDM\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "ism_fsk_ecoeye",
+        "protocol": "ISM_FSK",
+        "window_idx": 0,
+        "num_samples": 16384,
+        "info_gate_universal": "ABSTAIN_NOISE",
+        "num_rois": 0,
+        "hard_guarded": true,
+        "answer": "{\"info_gate\":\"ABSTAIN_NOISE\",\"protocol\":\"ABSTAIN\",\"modulation\":\"NONE\",\"num_rois\":0,\"abstain\":true}"
+      },
+      {
+        "capture_id": "ism_fsk_ecoeye",
+        "protocol": "ISM_FSK",
+        "window_idx": 1,
+        "num_samples": 16384,
+        "info_gate_universal": "ABSTAIN_NOISE",
+        "num_rois": 0,
+        "hard_guarded": true,
+        "answer": "{\"info_gate\":\"ABSTAIN_NOISE\",\"protocol\":\"ABSTAIN\",\"modulation\":\"NONE\",\"num_rois\":0,\"abstain\":true}"
+      },
+      {
+        "capture_id": "ais_gmsk_offair_24k",
+        "protocol": "AIS_GMSK",
+        "window_idx": 0,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"OFDM\",\"modulation\":\"OFDM\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "nxdn_fsk_48_12k",
+        "protocol": "NXDN_FSK",
+        "window_idx": 0,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"QPSK\",\"modulation\":\"PSK\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "tetra_dqpsk_scbs_50k",
+        "protocol": "TETRA_DQPSK",
+        "window_idx": 0,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"OFDM\",\"modulation\":\"OFDM\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "tetra_dqpsk_scbs_50k",
+        "protocol": "TETRA_DQPSK",
+        "window_idx": 1,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"OFDM\",\"modulation\":\"OFDM\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "ble_gfsk_sdrmm_4m",
+        "protocol": "BLE_GFSK",
+        "window_idx": 0,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"OOK_ADSB\",\"modulation\":\"OOK\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "ble_gfsk_sdrmm_4m",
+        "protocol": "BLE_GFSK",
+        "window_idx": 1,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"GFSK\",\"modulation\":\"GFSK\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "p25_fsk_p2_idle_48k",
+        "protocol": "P25_FSK",
+        "window_idx": 0,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"QAM16\",\"modulation\":\"QAM\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "p25_fsk_p2_idle_48k",
+        "protocol": "P25_FSK",
+        "window_idx": 1,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"QPSK\",\"modulation\":\"PSK\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "sat_psk_inmarsat_aero_48k",
+        "protocol": "SAT_PSK",
+        "window_idx": 0,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"GFSK\",\"modulation\":\"GFSK\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "sat_psk_inmarsat_aero_48k",
+        "protocol": "SAT_PSK",
+        "window_idx": 1,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"GFSK\",\"modulation\":\"GFSK\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "dmr_fsk_sdrmm_48k",
+        "protocol": "DMR_FSK",
+        "window_idx": 0,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"FSK_2\",\"modulation\":\"FSK\",\"num_rois\":1,\"abstain\":false}"
+      },
+      {
+        "capture_id": "dmr_fsk_sdrmm_48k",
+        "protocol": "DMR_FSK",
+        "window_idx": 1,
+        "num_samples": 16384,
+        "info_gate_universal": "INFO_OK",
+        "num_rois": 1,
+        "hard_guarded": false,
+        "answer": "{\"info_gate\":\"INFO_OK\",\"protocol\":\"QAM16\",\"modulation\":\"QAM\",\"num_rois\":1,\"abstain\":false}"
+      }
+    ]
+  }
+}

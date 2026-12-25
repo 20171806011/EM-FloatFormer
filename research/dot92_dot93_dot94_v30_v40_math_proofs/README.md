@@ -1,0 +1,16 @@
+# Dot #92, #93 & #94 — Mathematical Foundations for Universal Open-Spectrum Native EM LLMs (`v3.0` GA $\to$ `v4.0` EM-L3/L4)
+
+**Date**: 2026-12-24 $\to$ 2026-12-25 · **Provenance**: Multi-agent independent mathematical derivations & numerical double-precision counterexample verifications extending [Dot #91's Four-Pillar Proofs](../dot91_four_pillar_math_proofs/README.md) from coherent 4-slot baseband (`v2.0 GA`) to universal multi-protocol open-spectrum sensing (`v3.0 GA`) and hardware-deconfounded arbitrary-length streaming (`v4.0`).
+
+## Contents
+
+| Archive Document | Scope & Stage Target | Core Theorems, Counterexamples & Architectural Consequences |
+|---|---|---|
+| [`DOT92_SYNTHESIS.md`](DOT92_SYNTHESIS.md) | **Dot #92** (`v2.5 -> v3.0-alpha` 3-Track Mathematical Audit) | Exact $U(1) \times \mathbb{R}_+$ & complex-conjugation parity classification of universal RF invariants, bounded `log1p`/odd-channel compression preventing gradient blow-up, and dual-gate (`v2.2` coherent vs `v3.0` universal) separation conditions. Directly shaped Stage 26 `v3.0-alpha` & `v3.0 GA`. |
+| [`DOT93_SYNTHESIS.md`](DOT93_SYNTHESIS.md) | **Dot #93** (`v3.0-alpha -> v3.0 GA` Cut 1 Independent Review) | 3-pillar proof audit covering: **(Q1)** Multi-resolution CFAR detection bounds & SNR-observable thresholds (`cfar_peak_snr_db`); **(Q2)** Finite-sample cumulant MSE/bias and Shrinkage Mahalanobis OOD calibration across SNR ladders; **(Q3)** Blind 1-SPS / CPM (`MSK` vs `GFSK`) indistinguishability boundaries under unknown sample rate. Directly motivated `v3.0 GA`'s 24-d `U_GATE` + frozen Mahalanobis OOD + active-window selection. |
+| [`DOT94_V40_FIVE_PILLARS_SYNTHESIS.md`](DOT94_V40_FIVE_PILLARS_SYNTHESIS.md) | **Dot #94** (`v4.0` EM-L3/L4 Five-Pillar Mathematical Foundations, 5 parallel proofs + independent numerical checks) | Complete theoretical blueprint for `v4.0`: **(Pillar A)** Contractive streaming complex GDN $S_n = z a S_{n-1} + [z(b-a)S_{n-1}k + gv]k^\dagger$ with $\|S_n\|_F \le \max(\|S_0\|_F, \bar\eta\sup\|v\|)$ & $O(N)$ scaling for $N \in [10^3, 10^7]$; **(Pillar B)** Exact 16-point 6th-order Gaussian moment-collision counterexample (`2.18e-15`) proving `OVERLAP_UNIDENTIFIABLE` is an information-theoretic boundary; **(Pillar C)** $K$-tap band-limiting cumulant attenuation ($1/K$ at 4th order, $1/K^2$ at 6th order), first-order I/Q imbalance $x \mapsto \alpha x + \beta x^*$ deconfounding, and 8-bit quantization Stirling amplification constants ($T_2=2, T_4=26, T_6=1082$); **(Pillar D)** Finite-sample hierarchical Mondrian conformal lower bounds ($m \ge 19$ single-level, $m \ge 59$ 3-level $\alpha/3$) requiring `FAMILY_OK + LEAF_UNRESOLVED` for long-tail $m_c \in [2,10]$; **(Pillar E)** Exact Softmax slot-separation bound $D \ge \log((M+L-1)(1-\varepsilon)/\varepsilon)$, Welch bound for $M > r$, and two-point CRLB model/unit prerequisites. |
+
+## Empirical Link
+
+- Stage 26 real-GPU verification of Dot #92 & Dot #93 interventions (`v3.0-alpha` $\to$ `v3.0 GA`): [`../stage26_v30_universal_native_em/README.md`](../stage26_v30_universal_native_em/README.md).
+- Companion production model repository: [`20171806011/Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) (`v3.0` GA Release & ModelScope).

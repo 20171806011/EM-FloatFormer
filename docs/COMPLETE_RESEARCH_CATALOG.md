@@ -1,13 +1,13 @@
 # EM-FloatFormer Complete Research Catalog (Epochs I–IX Master Directory)
 
-Complete master index of the **100% unified `main` tree** covering **all 951 / 951 remote branches (`0` unmerged)** across **Epochs I–IX**: **18,935 files**, **741 `research/` directories**, **12 `publication/` suites**, **7 `papers/` suites (31 PDFs, including 7 live Zenodo 2026-12-22 DOIs)**, **3,253 `.lean` files**, and **24 Cloud CI workflows**. Every single path below now lives directly on `main`.
+Complete master index of the **100% unified `main` tree** covering **all 951 / 951 remote branches (`0` unmerged)** across **Epochs I–IX**: **18,942 files**, **743 `research/` directories**, **12 `publication/` suites**, **7 `papers/` suites (31 PDFs, including 7 live Zenodo 2026-12-22 DOIs)**, **3,253 `.lean` files**, and **24 Cloud CI workflows**. Every single path below now lives directly on `main`.
 
 - Back to Master Research Roadmap & Architecture: [`README.md`](../README.md)
-- Standalone Production Releases (Epoch IX): [`Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) · [ModelScope `v2.0` GA (100% 4-Gate)](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0) · [ModelScope `v1.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0) · [ModelScope `v2.0-native-preview`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview)
+- Standalone Production Releases (Epoch IX): [`Qwen3.5-4B-EM`](https://github.com/20171806011/Qwen3.5-4B-EM) · [ModelScope `v3.0` GA (29-Slot Universal)](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v3.0) · [ModelScope `v2.0` GA (100% 4-Gate)](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0) · [ModelScope `v1.0`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v1.0) · [ModelScope `v2.0-native-preview`](https://modelscope.cn/models/Z20171806011/Qwen3.5-4B-EM-v2.0-native-preview)
 - Machine-readable branch provenance manifest: [`BRANCH_INTEGRATION_MANIFEST.json`](BRANCH_INTEGRATION_MANIFEST.json)
 - Stage progress & forensics index: [`RESEARCH_PROGRESS.md`](RESEARCH_PROGRESS.md) · [`reports/INDEX.md`](reports/INDEX.md)
 
-## 1. Papers & PDFs Inventory (5 Paper Suites / 16 PDFs)
+## 1. Papers & PDFs Inventory (16 Pre-Dec18 PDFs Indexed Below; 31 PDFs Across 7 Suites Total on `main`)
 
 | Document | Path on `main` |
 |---|---|
@@ -28,7 +28,7 @@ Complete master index of the **100% unified `main` tree** covering **all 951 / 9
 | `fig4_sinr_and_cost.pdf` | [`research/realdata_sdr_ofdm/figures/fig4_sinr_and_cost.pdf`](../research/realdata_sdr_ofdm/figures/fig4_sinr_and_cost.pdf) |
 | `retention-recomputation.pdf` | [`research/reversible-clock/paper-en/retention-recomputation.pdf`](../research/reversible-clock/paper-en/retention-recomputation.pdf) |
 
-## 2. All 697 `research/` Modules (Grouped by Epoch)
+## 2. Indexed `research/` Modules (697 Cataloged Below; 743 Total `research/` Directories on `main`)
 
 ### Epoch I · Physics-Native Receivers, Real SDR Captures & Payload Reconstruction (P4–P12) (7 modules · 0 `.lean` files)
 

@@ -1,0 +1,790 @@
+{
+  "release": "Qwen3.5-4B-EM v3.0 GA (29-Slot Key-Anchored Universal Multi-Protocol Continuous-IQ Kernel)",
+  "architecture": "v3.0_ga_29slot_key_anchored_ugate_mahalanobis_frozen_stiefel",
+  "base_model": "Qwen/Qwen3.5-4B",
+  "zero_ascii_table": true,
+  "zero_gate2_real_sdr_in_train": true,
+  "zero_synthetic_ood_in_train": true,
+  "wild_rf_capture_disjoint": true,
+  "wild_unseen_protocols_zero_shot": true,
+  "zero_aux_head_in_train_and_inference": true,
+  "weights_filename": "em_native_v3_ga.safetensors",
+  "weights_size_bytes": 37762540,
+  "weights_size_mib": 36.01,
+  "weights_size_mb": 37.76,
+  "weights_file_sha256": "ac2ae44d781eb12b4758f5b950798d5a25d681c474ecb8167ce0b5f6776560cc",
+  "weights_tensor_sha256": "dd1b988a2c9900c8569d9a168edc80e8217a4d25e2264c8ab28a5581e2123070",
+  "num_tensors": 284,
+  "total_params": 9432351,
+  "gpu_name": "NVIDIA L4",
+  "peak_vram_gb": 15.08,
+  "stiefel_composite_gram_err_pre": 4.0008532664614904e-07,
+  "stiefel_composite_gram_err_post": 4.0008532664614904e-07,
+  "gate1_pure_text_bypass": {
+    "n_prompts": 8,
+    "max_abs_diff": 0.0,
+    "byte_equal": true
+  },
+  "gate2_realrf_raw_iq_210p": {
+    "answerable": {
+      "n_roots": 70,
+      "paired_ans": 70,
+      "paired_ans_rate": 1.0,
+      "paired_full": 70,
+      "paired_full_rate": 1.0,
+      "page_ans": 140,
+      "n_pages": 140,
+      "false_abstain_pages": 0,
+      "by_corpus": {
+        "CTTC_X310": {
+          "n_roots": 30,
+          "paired_ans": 30,
+          "paired_full": 30,
+          "page_ans": 60,
+          "n_pages": 60
+        },
+        "ADALM_PLUTO": {
+          "n_roots": 20,
+          "paired_ans": 20,
+          "paired_full": 20,
+          "page_ans": 40,
+          "n_pages": 40
+        },
+        "SDR_OFDM": {
+          "n_roots": 20,
+          "paired_ans": 20,
+          "paired_full": 20,
+          "page_ans": 40,
+          "n_pages": 40
+        }
+      },
+      "by_s1_task": {
+        "SIGN": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "AXIS": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "JUMP": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "PHASE": {
+          "page_ans": 28,
+          "n_pages": 28
+        },
+        "SEL": {
+          "page_ans": 28,
+          "n_pages": 28
+        }
+      }
+    },
+    "abstain": {
+      "n_pages": 70,
+      "abstained_free": 70,
+      "abstain_rate_free": 1.0,
+      "abstained_hard": 70,
+      "abstain_rate_hard": 1.0,
+      "by_kind": {
+        "REAL_UNCORRELATED": {
+          "n": 30,
+          "abstained_free": 30,
+          "exact_free": 30,
+          "abstained_hard": 30
+        },
+        "REAL_POWER68_RAW_IQ": {
+          "n": 20,
+          "abstained_free": 20,
+          "exact_free": 20,
+          "abstained_hard": 20
+        },
+        "REAL_NULL68": {
+          "n": 20,
+          "abstained_free": 20,
+          "exact_free": 20,
+          "abstained_hard": 20
+        }
+      }
+    }
+  },
+  "gate3_cfo_gap_384p": {
+    "n_pages": 384,
+    "overall_ans_acc": 1.0,
+    "overall_strict_acc": 1.0,
+    "wall_seconds": 609.82,
+    "by_task": {
+      "TASK_A_CFO_SIGN": {
+        "n": 64,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_B_CFO_SIGN": {
+        "n": 128,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_B_CFO_QUAD": {
+        "n": 96,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      },
+      "TASK_C_GAP_PHASE": {
+        "n": 96,
+        "ans_acc": 1.0,
+        "strict_acc": 1.0
+      }
+    }
+  },
+  "gate4_bilingual_open_64p": {
+    "n_pages": 64,
+    "passed_free": 64,
+    "overall_acc_free": 1.0,
+    "passed_hard": 64,
+    "overall_acc_hard": 1.0,
+    "by_category_free": {
+      "open_zh_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_zh_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_cfo_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_zh": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_en_json": {
+        "passed": 8,
+        "n": 8
+      }
+    },
+    "by_category_hard": {
+      "open_zh_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_zh_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_cfo": {
+        "passed": 8,
+        "n": 8
+      },
+      "open_en_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_cfo_gap": {
+        "passed": 8,
+        "n": 8
+      },
+      "json_slot4": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_zh": {
+        "passed": 8,
+        "n": 8
+      },
+      "abstain_open_en_json": {
+        "passed": 8,
+        "n": 8
+      }
+    }
+  },
+  "v30_universal_eval": {
+    "wall_seconds": 428.74,
+    "proto_8way": {
+      "passed": 47,
+      "n": 48,
+      "acc": 0.9792,
+      "by_protocol": {
+        "OFDM": {
+          "passed": 6,
+          "n": 6
+        },
+        "GFSK": {
+          "passed": 6,
+          "n": 6
+        },
+        "LORA_CSS": {
+          "passed": 6,
+          "n": 6
+        },
+        "OOK_ADSB": {
+          "passed": 6,
+          "n": 6
+        },
+        "FSK_2": {
+          "passed": 6,
+          "n": 6
+        },
+        "BPSK": {
+          "passed": 6,
+          "n": 6
+        },
+        "QPSK": {
+          "passed": 6,
+          "n": 6
+        },
+        "QAM16": {
+          "passed": 5,
+          "n": 6
+        }
+      }
+    },
+    "multi_roi_16k": {
+      "passed": 13,
+      "count_passed": 16,
+      "overlap_passed": 13,
+      "n": 16,
+      "acc": 0.8125
+    },
+    "ood_and_abstain": {
+      "unseen_ood_passed": 8,
+      "unseen_ood_n": 12,
+      "unseen_ood_acc": 0.6667,
+      "unseen_ood_by_protocol": {
+        "QAM64": {
+          "passed": 4,
+          "n": 4
+        },
+        "MSK": {
+          "passed": 0,
+          "n": 4
+        },
+        "FHSS_HOP": {
+          "passed": 4,
+          "n": 4
+        }
+      },
+      "known_id_passed": 4,
+      "known_id_n": 8,
+      "known_id_acc": 0.5,
+      "abstain_passed": 6,
+      "abstain_n": 6,
+      "abstain_acc": 1.0
+    },
+    "phys_params": {
+      "passed": 13,
+      "n": 16,
+      "acc": 0.8125,
+      "by_field": {
+        "info_gate": 16,
+        "num_rois": 16,
+        "fc_band": 16,
+        "bw_band": 16,
+        "chirp_slope_sign": 16,
+        "snr_band": 13,
+        "abstain": 16
+      }
+    }
+  },
+  "wild_rf_capture_disjoint_eval": {
+    "available": true,
+    "capture_disjoint_verified": true,
+    "wall_seconds": 533.75,
+    "bundle_stats": {
+      "num_total": 156,
+      "num_train_captures": 105,
+      "num_test_seen_captures": 41,
+      "num_test_unseen_ood_captures": 10,
+      "num_seen_protocols": 18,
+      "num_unseen_ood_protocols": 7,
+      "num_train_windows": 309,
+      "num_test_seen_windows": 81,
+      "num_test_unseen_ood_windows": 19
+    },
+    "seen_protocols_heldout": {
+      "n_windows": 81,
+      "info_ok_windows": 77,
+      "info_ok_rate": 0.9506,
+      "protocol_passed": 37,
+      "protocol_acc": 0.4568,
+      "protocol_acc_on_info_ok": 0.4805,
+      "mod_family_passed": 48,
+      "mod_family_acc": 0.5926,
+      "mod_family_acc_on_info_ok": 0.6234,
+      "by_protocol": {
+        "ADSB_OOK": {
+          "passed": 1,
+          "n": 2
+        },
+        "BT_GFSK": {
+          "passed": 1,
+          "n": 2
+        },
+        "CW_HF_WAV": {
+          "passed": 0,
+          "n": 4
+        },
+        "DMR_FSK": {
+          "passed": 0,
+          "n": 2
+        },
+        "FLEX_FSK": {
+          "passed": 2,
+          "n": 2
+        },
+        "FM_WBFM": {
+          "passed": 0,
+          "n": 2
+        },
+        "GSM_GMSK": {
+          "passed": 0,
+          "n": 2
+        },
+        "ISM_FSK": {
+          "passed": 14,
+          "n": 14
+        },
+        "ISM_OOK": {
+          "passed": 3,
+          "n": 16
+        },
+        "LORA_CSS": {
+          "passed": 4,
+          "n": 4
+        },
+        "NBIOT_OFDM": {
+          "passed": 0,
+          "n": 2
+        },
+        "NR5G_OFDM": {
+          "passed": 0,
+          "n": 2
+        },
+        "NXDN_FSK": {
+          "passed": 1,
+          "n": 2
+        },
+        "P25_FSK": {
+          "passed": 0,
+          "n": 2
+        },
+        "RADIO_CLOCK_ASK": {
+          "passed": 0,
+          "n": 2
+        },
+        "SAT_PSK": {
+          "passed": 9,
+          "n": 16
+        },
+        "TETRAPOL_GMSK": {
+          "passed": 0,
+          "n": 2
+        },
+        "WIFI_OFDM": {
+          "passed": 2,
+          "n": 3
+        }
+      },
+      "sample_records": [
+        {
+          "capture_id": "adsb_ook_sdrmm_2m",
+          "true_protocol": "ADSB_OOK",
+          "true_mod": "OOK",
+          "pred_protocol": "ADSB_OOK",
+          "pred_mod": "OOK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "adsb_ook_sdrmm_2m",
+          "true_protocol": "ADSB_OOK",
+          "true_mod": "OOK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "bt_gfsk_grbt_headset3",
+          "true_protocol": "BT_GFSK",
+          "true_mod": "GFSK",
+          "pred_protocol": "BT_GFSK",
+          "pred_mod": "GFSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "bt_gfsk_grbt_headset3",
+          "true_protocol": "BT_GFSK",
+          "true_mod": "GFSK",
+          "pred_protocol": "SAT_PSK",
+          "pred_mod": "PSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "cw_hf_wav_kc2lrc_120242",
+          "true_protocol": "CW_HF_WAV",
+          "true_mod": "MULTI_EMITTER",
+          "pred_protocol": "SAT_PSK",
+          "pred_mod": "PSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "cw_hf_wav_kc2lrc_120242",
+          "true_protocol": "CW_HF_WAV",
+          "true_mod": "MULTI_EMITTER",
+          "pred_protocol": "SAT_PSK",
+          "pred_mod": "PSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "cw_hf_wav_kc2lrc_131500",
+          "true_protocol": "CW_HF_WAV",
+          "true_mod": "MULTI_EMITTER",
+          "pred_protocol": "SAT_PSK",
+          "pred_mod": "PSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "cw_hf_wav_kc2lrc_131500",
+          "true_protocol": "CW_HF_WAV",
+          "true_mod": "MULTI_EMITTER",
+          "pred_protocol": "SAT_PSK",
+          "pred_mod": "PSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "dmr_fsk_sdrmm_48k",
+          "true_protocol": "DMR_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "dmr_fsk_sdrmm_48k",
+          "true_protocol": "DMR_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "flex_fsk_us_frag_48k",
+          "true_protocol": "FLEX_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "FLEX_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "flex_fsk_us_frag_48k",
+          "true_protocol": "FLEX_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "FLEX_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "fm_wbfm_sdrmm_240k",
+          "true_protocol": "FM_WBFM",
+          "true_mod": "FM",
+          "pred_protocol": "P25_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "fm_wbfm_sdrmm_240k",
+          "true_protocol": "FM_WBFM",
+          "true_mod": "FM",
+          "pred_protocol": "NXDN_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "gsm_gmsk_sms_ul_cfile",
+          "true_protocol": "GSM_GMSK",
+          "true_mod": "GMSK",
+          "pred_protocol": "NR5G_OFDM",
+          "pred_mod": "OFDM",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "gsm_gmsk_sms_ul_cfile",
+          "true_protocol": "GSM_GMSK",
+          "true_mod": "GMSK",
+          "pred_protocol": "NR5G_OFDM",
+          "pred_mod": "OFDM",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": false,
+          "ok_mod": false
+        },
+        {
+          "capture_id": "ism_fsk_alps_fwb1u545",
+          "true_protocol": "ISM_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "ism_fsk_alps_fwb1u545",
+          "true_protocol": "ISM_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "ism_fsk_bresser_5in1",
+          "true_protocol": "ISM_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "ism_fsk_bresser_5in1",
+          "true_protocol": "ISM_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "ism_fsk_continental_car",
+          "true_protocol": "ISM_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "ism_fsk_continental_car",
+          "true_protocol": "ISM_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "ism_fsk_directv",
+          "true_protocol": "ISM_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        },
+        {
+          "capture_id": "ism_fsk_directv",
+          "true_protocol": "ISM_FSK",
+          "true_mod": "FSK",
+          "pred_protocol": "ISM_FSK",
+          "pred_mod": "FSK",
+          "info_gate_universal": "INFO_OK",
+          "ok_proto": true,
+          "ok_mod": true
+        }
+      ]
+    },
+    "unseen_wild_ood_zero_shot": {
+      "n_windows": 19,
+      "info_ok_windows": 19,
+      "ood_passed": 15,
+      "ood_acc": 0.7895,
+      "id_ctrl_n": 18,
+      "id_ctrl_not_ood_passed": 5,
+      "id_ctrl_exact_passed": 3,
+      "records": [
+        {
+          "capture_id": "ais_gmsk_offair_24k",
+          "true_protocol": "AIS_GMSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=NR5G_OFDM|IS_OOD=false",
+          "ok_ood": false
+        },
+        {
+          "capture_id": "ais_gmsk_offair_24k",
+          "true_protocol": "AIS_GMSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "ble_gfsk_sdrmm_4m",
+          "true_protocol": "BLE_GFSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "ble_gfsk_sdrmm_4m",
+          "true_protocol": "BLE_GFSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "ft8_wideband_sdrmm_12k",
+          "true_protocol": "FT8_FSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "ft8_wideband_sdrmm_12k",
+          "true_protocol": "FT8_FSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "tetra_dqpsk_call_48k",
+          "true_protocol": "TETRA_DQPSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "tetra_dqpsk_call_48k",
+          "true_protocol": "TETRA_DQPSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "tetra_dqpsk_scbs_50k",
+          "true_protocol": "TETRA_DQPSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "tetra_dqpsk_scbs_50k",
+          "true_protocol": "TETRA_DQPSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "tetra_dqpsk_weak_144k",
+          "true_protocol": "TETRA_DQPSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "tetra_dqpsk_weak_144k",
+          "true_protocol": "TETRA_DQPSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "uat_fsk_ref_2m083",
+          "true_protocol": "UAT_FSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "uat_fsk_ref_2m083",
+          "true_protocol": "UAT_FSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "vhf_vdl2_d8psk_48k",
+          "true_protocol": "VHF_VDL2_D8PSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=NR5G_OFDM|IS_OOD=false",
+          "ok_ood": false
+        },
+        {
+          "capture_id": "vhf_vdl2_d8psk_48k",
+          "true_protocol": "VHF_VDL2_D8PSK",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=NR5G_OFDM|IS_OOD=false",
+          "ok_ood": false
+        },
+        {
+          "capture_id": "wifi_dsss_cck_sdrmm_20m",
+          "true_protocol": "WIFI_DSSS",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        },
+        {
+          "capture_id": "wifi_dsss_sdrmm_20m",
+          "true_protocol": "WIFI_DSSS",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=SAT_PSK|IS_OOD=false",
+          "ok_ood": false
+        },
+        {
+          "capture_id": "wifi_dsss_sdrmm_20m",
+          "true_protocol": "WIFI_DSSS",
+          "info_gate_universal": "INFO_OK",
+          "answer": "PROTOCOL=UNKNOWN_OOD|IS_OOD=true",
+          "ok_ood": true
+        }
+      ]
+    }
+  }
+}

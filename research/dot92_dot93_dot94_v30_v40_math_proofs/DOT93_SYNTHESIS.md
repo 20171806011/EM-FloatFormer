@@ -1,0 +1,129 @@
+# #93: Qwen3.5-4B-EM v3.0-alpha Cut 1 — independent mathematical review
+Execution: three fresh gpt-6.3-astra/persistent launches all failed with the explicit account-path error "The 'gpt-6.3-astra' model is not supported when using Codex with a ChatGPT account." Three independent gpt-6.2-astra/ultra fallback workers subsequently completed Q1/Q2/Q3. The actual inference tier was not separately telemetered. No GPU, training, repository modification, commit, real IQ capture test or benchmark execution. The root independently checked all six K_eff values by the Gram trace identity (matches to displayed digits). Other numeric results below came from workers' mathematical calculation, not a measured repository result. Scope: generic civilian communication and statistical models; interface mapping is a specification based on the ticket, not a claim of inspection of particular code.
+
+Executive verdict: the finite smoothing null is a weighted exponential law; median/quartile corrections are not gamma(K_eff) approximations. Exact low false-alarm power is model-dependent, and neither emitter identities nor arbitrary structured signals are identifiable from segmentation alone. Preserve raw cumulants; optional noise correction changes variance as well as bias and cannot ensure a universal F1 increase. Square-law timing phase is in symbol units, not samples; timing lines are not by themselves protocol identities. Numerical values are conditional on explicit conventions.
+
+## Q1 — Gaussian windows and statistical limits
+
+### Q1.1 Exact population law
+For proper complex unit white Gaussian x and 15 atoms A on a 3×5 interior neighborhood, let G=AA*/15 with rows normalized to energy one, H=L/4, local support L+2H. Diagonalization gives Y=P_smooth ~ sum_i λ_i E_i, iid Exp(1), λ nonzero eigenvalues G. m=sum λ=1, v=sum λ², K_eff=m²/v. Laplace transform product(1+sλ)^-1. Distinct roots: survival sum_i exp(-y/λ_i) product_{j≠i} λ_i/(λ_i-λ_j); repeated roots use continuous limits or stable inversion. gamma_q=F_λ^-1(q)/m. Exact gamma only for equal nonzero eigenvalues (pole structure). Effective real df=2K_eff. This is population single-cell law, not independent smoothed cells.
+
+Periodic windows (not symmetric L-1 denominator), normalized L2, unpadded full kernel. Numerical table: window,L,K_eff,gamma_.25,gamma_.50,ENBW bins,first one-sided minimum bins,peak sidelobe dB:
+BH4,64,5.00326951983,.674999077780,.927808226334,2.00435293822,4,-92.01434
+BH4,512,5.00326950930,.674999077404,.927808226261,2.00435293822,4,-92.01005
+Kaiser9,64,5.05107389582,.676653131054,.928332073596,1.75758607175,3.03541038,-66.44665
+Kaiser9,512,5.05107170940,.676653051694,.928332053854,1.75756085762,3.03432366,-66.33085
+Hann,64,5.17341110079,.680751529548,.929654705971,1.5,2,-31.46739
+Hann,512,5.17341127418,.680751534969,.929654707082,1.5,2,-31.46731
+Rounded eigenvalues descending:
+BH64: .2626677187,.2430762374,.2077625469,.1405802801,.08339366201,.04042452147,.01567750625,.004997510443,.001172182387,.0002168910630,.00002836633639,.000002424157886,1.499081940e-7,2.670999212e-9,1.854696841e-10
+BH512: .2626677179,.2430762390,.2077625470,.1405802792,.08339366535,.04042451847,.01567750408,.004997512335,.001172181958,.0002168915145,.00002836625675,.000002424140510,1.499119080e-7,2.670847930e-9,1.677372597e-10
+K64: .2627700634,.2429186069,.2015854338,.1413741296,.08468443377,.04238469422,.01723370515,.005490819955,.001302598772,.0002263462809,.00002703861681,.000002048323292,6.281890258e-8,1.677669429e-8,1.607169488e-9
+K512: .2627700184,.2429185199,.2015859273,.1413739285,.08468472311,.04238430509,.01723350549,.005490819396,.001302739936,.0002263511111,.00002703501214,.000002048849253,6.289691755e-8,1.332263316e-8,1.657750714e-9
+H64: .2618601059,.2390424361,.1942541517,.1390015989,.08770679645,.04826733603,.02136666987,.006858096663,.001459261925,.0001623558929,.00001932939263,.000001502453361,3.486653583e-7,7.353081961e-9,2.744465402e-9
+H512: .2618601080,.2390424208,.1942541535,.1390016039,.08770677373,.04826735378,.02136666835,.006858090198,.001459277619,.0001623550607,.00001933316228,.000001502222994,3.495475534e-7,7.345809669e-9,2.774141333e-9
+
+Reproducible generic population calculation (mathematical specification):
+```python
+import numpy as np
+from scipy.signal.windows import get_window
+from scipy.optimize import brentq
+def population(L,spec):
+    H=L//4
+    w=get_window(spec,L,fftbins=True)
+    enbw=L*(w@w)/w.sum()**2
+    w=w/np.linalg.norm(w)
+    A=np.zeros((15,L+2*H),complex)
+    n=np.arange(L)
+    for t in range(3):
+        for i,f in enumerate(range(-2,3)):
+            A[5*t+i,t*H:t*H+L]=w*np.exp(-2j*np.pi*f*n/L)
+    lam=np.linalg.eigvalsh(A@A.conj().T/15)[::-1]
+    coef=np.array([np.prod(a/(a-np.delete(lam,i))) for i,a in enumerate(lam)])
+    def q(p):
+        return brentq(lambda y: np.dot(coef,np.exp(-y/lam))-(1-p),0,10*lam.sum())/lam.sum()
+    return lam,lam.sum()**2/(lam@lam),q(.25),q(.5),enbw
+# spec = "blackmanharris", ("kaiser",9.), or "hann"
+```
+Periodic BH coefficients (.35875,.48829,.14128,.01168), alternating signs; Kaiser I0(9 sqrt(1-(2n/L-1)^2))/I0(9). ENBW=L sum w²/(sum w)². Window response exact |sum w[n]exp(-2πibn/L)/sum w|; two-sided mainlobe width twice one-sided minimum, Kaiser minima not exact zeros (troughs ~-108.28 and -126.61 dB). Peak sidelobe is not a constant floor. BH4 has lowest sidelobes, broadest mainlobe, highest variance of the three. Hann narrowest; Kaiser intermediate. At 12 kHz/512 bin width 23.4375 Hz; 50 Hz *center separation* (not occupied width) equals 2.133 bins, inside BH/Kaiser first minimum even before smoothing. This is not a proof of separation or impossibility. No unique best window follows from reported aggregate ROI metrics. Source Harris https://doi.org/10.1109/PROC.1978.10837.
+
+### Q1.2 Floor and exact/conservative null calibration
+Let l_j(z)=min(1,min_{1≤h≤15} z^h/(h! product_{i≤h}λ_ji)) sorted descending. Dropping exponential terms and integrating first h densities over simplex bounds lower-tail F_j(z). For ceil(q n)-th sample statistic, event quantile <b gamma_q implies ≥qn cells below that level, so Markov upper bound l_j(b gamma_q)/q holds without independence. For global median, global quartile, L_j local circular-frequency quartiles divided by corresponding population constants, a union bound for ANY denominator <b true power:
+B(b)=sum_j [2 l_j(b gamma_.5,j)+4(1+L_j) l_j(b gamma_.25,j)].
+Chernoff upper bound for ANY numerator>u true power, N≤16384:
+U(u)=sum_j L_j [1+floor((16384-L_j)/H_j)] inf_{0<s<1/λ_j1} exp(-su) product_i(1-s λ_ji)^-1.
+Proof: exponential mgf then union over all cells/configurations; if floors≥b and all numerators≤u then every ratio≤u/b. Across all six specified interior configs, numerical B(.067977208396)≈.005, U(7.14621020947)≈.005. Conservative b=.0679,u=7.15 implies ratio threshold 106 suffices for ≤1% any above-threshold cell, **only** with complete interior normalization, stated order statistics, and every ROI requiring such a cell. This is a deliberately conservative null bound, not useful-power guarantee or sharp production threshold. Fine branch 512+15*128=2432 for 16 RAW frames; 16 fully smoothed time frames needs 18 raw or N≥2688. Any clamp, partial edge, scale or other proposal trigger must be included anew; otherwise do not claim coverage. Exact smallest value per known N is .99 quantile of full max ratio; uniform bound sup_N quantile. For homogeneous processing write x=C^1/2 v with v complex Haar; exact joint tail is sphere integral, independent of scale. No exact smallest numerical threshold follows without implementation boundary, tie, clamp, and selection conventions.
+Quantile concentration known C: cell Y_i=g*B_i g where B_i=C^1/2 A_i* A_i C^1/2 /15, g∼CN(0,I); indicator J_i=1[Y_i≤t] count variance sum_{ik}(F_ik(t,t)-F_i(t)F_k(t)). Exact two-cell Laplace transform det(I+s B_i+s' B_k)^-1 by Gaussian integral. One-sided Cantelli on counts; exact sample quantile expected bias ∫_0∞Pr(#{i:Y_i≤y}<ceil(qn))dy - F^-1(q). Independent beta order statistics inapplicable to overlapping cells. Minimum of scale estimates is generally biased, with mutually dependent numerators and denominators. Practical frozen full-pipeline null ranks p=(1+#T_i≥Tobs)/(m+1), ≤.01 trigger under exchangeability; m≥99 minimum, m999 gives .001 resolution. Guarantees marginal over calibration/test and not for untested conditions or fixed threshold without validation.
+
+AR(1) proper unit variance C_ij=.85^|i-j|; PSD (1-.85²)/|1-.85 e^-2πif|² ∈[.08108108108,12.3333333333]. Toeplitz eigenvalues same bounds by integrating |test-vector Fourier transform|². Actual colored local Gram A_f C A_f*/15; white factors not correct. Loewner order yields s_min λ_i≤λ_i,col≤s_max λ_i, providing very conservative spectral range bounds; no uniform colored-noise guarantee from white calibration. Prefer known covariance or separately matched colored null bank. For mixture contamination fraction ε, from (1-ε)F0≤Fmix≤(1-ε)F0+ε,
+Q_q within [F0^-1(max(0,(q-ε)/(1-ε))),F0^-1(min(1,q/(1-ε)))].
+At .6 upper-only large contamination q=.25 maps to clean .625 quantile, median unbounded. Dividing by clean quartile does not remove this bias. A persistent narrow signal cancels in a temporal quantile of its own bin; neighborhood helps only with demonstrably low post-smoothing/leakage contamination. F/4 neighborhood does not bound occupied fraction. Coherent interference can be nonmonotone; no universal bias numeric from percentages. Min floors can cause excess false positives or still cancel heavy occupancy.
+
+### Q1.3 Grouping/overlap
+One intermittent process and two alternating coincident-band processes can have the identical full observation law. Likewise one multicarrier source and two additive sources can generate same subband samples. Thus no universal emitter-count or overlap statistic from valley/peak/rank, and for laws P1,P2 and event E, P2(E)≤P1(E)+TV(P1,P2). Conditional grouping: if same-source drift ≤d, pair center errors ≤e each, distinct-source minimum separation s, triangle inequalities yield same observed distance≤d+2e, different≥s-2e. A threshold exists iff s>d+4e for this sufficient interval. Assumptions not inferred from spectrogram; chains require joint model feasibility, selection-adjusted joint confidence. OVERLAP_UNRESOLVED should describe segmentation ambiguity not certify distinct physical sources. Freeze score comparing specified alternate models; calibrate maximum over all selected regions/scales per independent parent record against matched single-source references. No uniform overlap power.
+
+## Q2 — debiasing, shrinkage and duty fraction
+### Q2.1 Population vs estimator
+x=s+w independent centered proper Gaussian w, P_t=P_s+P_w, r=P_s/P_t=γ/(1+γ), k=p/2, θ=C_pq(s)/P_s^k, K=C_pq(x)/P_t^k. Multilinearity/additivity and zero higher Gaussian cumulants yield K=r^kθ for p>2, including full C63 (not mixed radial shortcut in #92). Temporal Gaussian color preserves marginal identity but changes variance. r is power fraction not time duty or occupied TF fraction. Empirical normalization is not unbiased. Numeric r, raw correction 1/r²,1/r³: -5dB (.24025307335,17.32455532,72.10960958); 0dB (.5,4,8); +5dB (.75974692665,1.73245553,2.28030607); +20dB (.99009900990,1.02010000,1.03030100). At -5dB variance amplification relative to raw estimator 300.14021705,5199.79579410 even if r known. Observed F1 cannot be causally attributed to this effect without controlled ablation.
+Let u=1-W/T (estimated noise and total power), h(u)=w(u) max(r_min,u)^-k with w(u)=w_snr(u/(1-u)) on (0,1); define extensions/missing outside. On eligible smooth interior, joint CLT with b_K,b_r first-order biases: E Khat=K+b_K/N+o(1/N), E u=r+b_r/N+o(1/N). v_K=lim N E|Khat-EKhat|², v_r=lim N Var(u), c=lim N E[(Khat-EKhat)(u-Eu)]. h real, c complex possible. Taylor:
+V_h=h² v_K+|K|² h'² v_r+2hh' Re(conj(K)c).
+B_h=h b_K+K h'b_r+h'c+K h''v_r/2.
+D0=hK-θ.
+Var_C(hKhat)=V_h/N+o(1/N);
+MSE=|D0|²+[V_h+2Re(conj(D0) B_h)]/N+o(1/N).
+Derivatives unclipped h'=w'r^-k- k w r^-k-1, h''=w''r^-k-2kw'r^-k-1+k(k+1)w r^-k-2. For w=1:
+N MSE=r^-2k v_K+k²|θ|² v_r/r²-2k Re(conj θ c) r^-k-1+o(1).
+Same-record covariance essential. If stochastic gate G, numeric zero output risk E[G|hKhat-θ|²]+E[(1-G)|θ|²]; missing output report coverage and conditional risk instead.
+d u= -dW/P_t+P_w dT/P_t²:
+v_r=v_W/P_t²+P_w²v_T/P_t⁴-2P_w c_WT/P_t³;
+c=-c_KW/P_t+P_w c_KT/P_t². For regular homogeneous quantile W=Qhat_q/g_q, g_q=Q_q/P_w, f_Y(Q_q)>0, influence [q-1(Y≤Q_q)]/(g_q f_Y(Q_q)). Use average indicator per frame then lag covariance, actual frame count, convert to N scaling; include cross covariance with moments/power. For raw monomial vector through degree p, Jacobian of centering, cumulant partitions and normalization determines variance with moments through 2p. Stationary mixing long-run covariance sum lags; independent record replicates alternative. Dependence and quantile regularity needed https://arxiv.org/abs/math/0508313. At equal-population tie min floors leading fluctuation min of correlated fluctuations, O(N^-1/2) mean bias possible. At r=r_min with √N(u-r)→Z, √N(max(u,r_min)-r_min)→max(Z,0), not interior derivatives. Inconsistent u→r_* gives D0=h(r_*)r^kθ-θ; longer record does not cure contamination. 60% occupied may meet <.65 but clean .625 quantile bias remains.
+
+### Q2.2 Shrinkage and null
+B=Khat/max(r_min,u)^k. Within specified stratum X, optimal real scalar w*=clip_[0,1](Re E[B conj θ|X]/E[|B|²|X]) by quadratic minimization, zero denom → zero. Oracle homoscedastic model Khat=r^kθ+e, E(e|θ,r)=0, E|e|²=V, E|θ|²=τ², known r:
+w*=r^(2k)τ²/(r^(2k)τ²+V),
+h*=τ² r^k/(r^(2k)τ²+V)→0 as r→0 (V>0). Linear MSE optimum only, not universal F1/NP/Bayes classifier. Use development data only for moments and freeze before independent validation. Known fixed SNR multiplying feature/noise same factor does not improve standardized within-stratum separation. Gain cap A_max≥1 implies r_min≥A_max^-1/k without shrinkage; cap h directly otherwise. For cap8, floors ≥.35355339,.5 fourth/sixth; incompatible with full inversion at -5dB. Proposed γ²/(γ²+λ) near null net r^(2-k)/λ, nonzero fourth and divergent sixth when unclipped. No universally optimal λ or r_min, no universal zero false amplification.
+Keep raw channels 0..9 and L0 status algebraically unaffected by optional extras; no extra feedback to raw calculation, scale or abstention. Missing mask for invalid, report extra_value/extra_valid/rho_hat/gain_used/calibration_id. Original decisions unchanged is not evidence they actually meet targets. Separate activation test against independent matched nulls: p_j=(1+#S_ji≥Sobs)/(m_j+1). Activate only if p_white≤.01 AND p_AR≤.05. Under respective exchangeability size bounded by that null's level; union not needed for intersection. m_white≥99,m_AR≥19. Fixed-threshold verification: zero errors 299 or 59 independent held-out captures gives 95% one-sided upper bound 1-.05^(1/n) below .01/.05. This does not imply arbitrary AR coefficients or distribution shift valid. Bounded h yields E_noise[G|hKhat|²]≤A_max² E_noise[G|Khat|²]; selection prevents factoring. Null/calibration choice must be independent of held-out tests.
+
+### Q2.3 Active mask
+Known fixed uncontaminated mask b_n, M=dN, active centered signal P_a, stationary noise P_w. Whole-record γ_g=dP_a/P_w, active γ_a=γ_g/d; not a new gain if SNR already active-only. On-mask variance O(1/(dN)) under finite dependence; coefficients depend on SNR. Pooled global cumulant generally not d times conditional active: raw no-noise moments d m_pq,a; products acquire extra powers. C40,g=d m40,a-3d²m20,a², C42,g=d m42,a-d²(2P_a²+|m20,a|²). For proper symmetric unit-power active signal, normalized C63,g=m63,a/d²-9m42,a/d+12. QPSK active C42=-1, global=1/d-2, zero at d=.5; scalar d correction cannot restore absent cumulant. Gaussian noise leaves unnormalized higher cumulants same and dilutes relative to relevant power.
+Same target oracle comparison: vector Y of observed monomials, active/inactive means m1,m0 and cov Σ1,Σ0. Fixed independent samples, known m0,d. Compare active mean vs unbiased demixed global (bar Y-(1-d)m0)/d. Difference Cov_global-Cov_active=[dΣ1+(1-d)Σ0]/(Nd²)-Σ1/(Nd)=(1-d)Σ0/(Nd²) PSD. Propagate through smooth J, strict wherever projected off-noise variance positive for every d<1, no interior critical d*. Example proper off-noise Var Re(w⁴)=12P_w⁴, extra variance 12P_w⁴(1-d)/(Nd²). Random iid masks adds mixture variance d(1-d)(m1-m0)(m1-m0)^T before demixing. Estimated mask biases law (thresholding noise magnitude selects non-Gaussian conditional data), uncertain d/m0, short bursts, dependencies, edge effects. No universal numerical d*; compare full risk of chosen detector and mask. No new empirical tolerance or F1 demonstration.
+
+## Q3 — timing and ideal symbol statistics
+
+### Q3.1 Square-law null and identifiability
+J={ceil(N/32)..floor(.40N)}, K=|J|. P_k(y)=|sum_n(y_n-bar y) e^-2πikn/N|²; homogeneous T=max_J P_k/S where S defined mean/median over chosen bins. Zero denominator = uninformative. IID proper AWGN at known physical zero: y=|x|² independent exponential; shares p=y/sum y Dirichlet(1,...,1) since gamma change of variables. Exact finite F_T(t)=(N-1)!∫_simplex 1[max_J P_k(p)≤t S(p)]dp. Nonzero integer bin DC subtraction cancels. DFT of centered exponentials not independent exponential powers in finite N. K exp(-t) not exact; common sample median gamma correction not exact. If mean over same K, deterministic T≤K vacuous. Actual complex centering use x=Hv, H=I-11*/N, v complex Haar, simulate actual function including preprocessing outliers and difference endpoints; scale cancels. |x_n-x_(n-1)|² correlated in white noise, same sphere method, not simplex.
+Exact Bonferroni choose maximum across actual bin/branch marginal ratio quantiles at 1-.01/sum_b K_b, strict exceedance; dependencies allowed. Or full pipeline frozen ranks p=(1+#T_i≥Tobs)/(m+1), level floor(.01(m+1))/(m+1) by exchangeable ranks incl ties (minimum m99). For null union take supremum valid family p or worst threshold. Pooled calibration not per-family. No nontrivial N,K-only universal OFDM/low CV guarantee: two tones in one OFDM symbol have difference-frequency line; y_n=1+εcos(2πkn/N) arbitrarily small CV has a timing line; envelope pulses may carry genuine clock. A line does not identify Nyquist symbols. Need independent validation of model; return ambiguity if other models fit. Constant envelope square-law has no nonzero line. No unconditional method of rejecting all pulse/OFDM lines while retaining timing power.
+
+### Q3.2 Oerder–Meyr phase and units
+x(t)=Σ_m a_m g(t-t0-mT), iid centered symbols power P_a. E|x(t)|²=P_aΣ_m|g(t-t0-mT)|². Unfolding periodic integral and Plancherel:
+A1=e^-2πit0/T (P_a/T)∫|g(t)|²e^-2πit/T dt
+=e^-2πit0/T (P_a/T)∫G(f)conj(G(f-1/T))df.
+Centered ideal real-even RRC, positive spectrum overlap, first coefficient real positive apart from time shift. Unit-energy RRC overlap ratio β/π: overlap width β/T, sin and cos factors integrate accordingly. At β=0 vanishes; effective receive filter/pulse changes magnitude and phase. Group delay not separately identifiable. -arg(A1)/(2π) mod1 = e **in symbols**, not samples. For true normalized f=1/(T f_s), sample time n_j=(e+j)/f; compensate known effective pulse phase. Requires correct harmonic/rate, physical time origin, nonzero line, no alias; finite FFT/off-grid/noisy estimate not exact. Transmit RRC alone need not have zero ISI; ideal matched pair has raised cosine Nyquist zeros. Cubic interpolation not exact arbitrary-grid invariance.
+Phase/gain cancel normalized envelope at nonzero power; |exp(i(φ+δn))x_n|²=|x_n|² exact before complex recentering/filtering; |x'_n-mean(x')|² not invariant, e.g. nonzero constant offset. Differenced energy cross term acquires e^{iδ}. Same physical aperture and bandlimited interpolation under resampling f→f/r, n_j→rn_j; finite crop/FFT/cubic does not preserve it exactly. Residual angular CFO per-symbol δ/f, strobe phase exp(iδ e/f) exp(ijδ/f), charge-h raw coherence D_M(hδ/f); retiming does not reset accrued phase. No universal exact residual tolerance for classifier. Primary reference Oerder & Meyr https://doi.org/10.1109/26.1476.
+
+### Q3.3 Ideal constellation table
+IID correctly timed/phase-aligned equiprobable symbols E|a|²=1. Axis QPSK {1,i,-1,-i}, square QAM odd levels normalized sqrt(2(M-1)/3). Rows C40,C42,C63,E|a|⁸,E|a|⁴, E I⁴/(E I²)²:
+QPSK (1,-1,4,1,1,2), rotated π/4 C40=-1, marginal kurtosis 1.
+16QAM (-17/25,-17/25,52/25,1953/625,33/25,41/25).
+64QAM (-13/21,-13/21,5548/3087,107/27,29/21,37/21).
+Proper Gaussian (0,0,0,24,2,3).
+Quarter-turn/sign symmetry M20=M30=M31=0; hence C40=Ea⁴, C42=E|a|⁴-2, C63=E|a|⁶-9E|a|⁴+12. Sum odd Cartesian levels; Gaussian radius² unit exponential. Squared rings/counts: QPSK 1 mass1; 16 (2,10,18)/10 counts (4,8,4); 64 (2,10,18,26,34,50,58,74,98)/42 counts (4,8,4,8,8,12,8,4,4). Max/min squared ring ratios 1,9,49 in ideal populations, not stable sample extreme ratio in noise.
+z=√ρ a+√(1-ρ)w, proper unit Gaussian w, ρ=γ/(1+γ). Let r_j=E|z|^(2j), U_j=|z|^(2j)-r_j-jr_j(|z|²-1), q=Re Ez⁴. Influence vector for (Re C40,C42,C63,M84) = (Re z⁴-q-2q(|z|²-1), U2,U3-9U2,U4), differentiating empirical RMS ratios; extra central/noncircular terms first derivative zero by symmetry. Full cov E[VV^T]/M, not independent. Exact mixed raw moment
+Ez^i conj(z)^j = Σ_{h=0}^{min(i,j)} binom(i,h)binom(j,h)h!(1-ρ)^h ρ^((i+j)/2-h) Ea^(i-h)conj(a)^(j-h).
+Leading SEs M=512 in same four-feature order, 0/10/20 dB:
+QPSK (.10993,.05741,.17009,2.73328) / (.02447,.01132,.05956,.13188) / (.00276,.00124,.00732,.00812)
+16QAM (.12222,.06460,.18050,3.50000) / (.06165,.02833,.13672,.44289) / (.04712,.02199,.12370,.19563)
+64QAM (.12474,.06631,.18332,3.72167) / (.06875,.03162,.14276,.58918) / (.05504,.02478,.12976,.28712).
+For M1024 divide √2, M2048 divide2. These are delta-method approximations, not exact finite SE, require phase alignment and independent symbol decisions. For specified finite plug-in S and finite constellation M_const, exact moment E S^l = M_const^-M sum_{a-vector}∫ S(√ρ a+√(1-ρ)w)^l π^-M exp(-||w||²) d^{2M}w, l=1,2; variance difference. Correlated/selected symbols require joint law. At 0dB C42 gap .01524 < both SE .0646,.0663, weak feature. Known fixed constellation pair, Gaussian noise/phase/gain/timing, full product-mixture likelihood ratio NP optimal; with only squared radius r, density sum_j p_j/v exp[-(r+ρR_j)/v] I0(2√(rρR_j)/v), v=1-ρ. This is diagnostic simple hypothesis pair, NOT universal OOD; tuning on held-out QAM64 is leakage. Freeze features on known groups and test genuinely held-out captures. No universal best summary or AUROC follows.
+
+### Q3.4 Binary continuous-phase ideal models
+Unit-envelope binary iid fair MSK, t/T=k+u, u∈[0,1), a_k∈±1, fixed initial phase φ and aligned clock, zero CFO:
+s²=e^{2iφ}(-1)^k[cos(πu)+i a_k sin(πu)].
+Complete symbols contribute e^{iπ sum a_j}=(-1)^k; current exponent expands into cosine/sine. Coherent term e^{2iφ}cos(πt/T), Fourier masses 1/4 each at ±1/(2T) (total .5). IID zero-mean random term no coherent line in long record. Uniform initial phase removes ensemble mean not line power; constant data one tone counterexample. CFO translates squared signal spectrum by twice offset; finite length broadens.
+GMSK filters frequency pulses before nonlinear exponentiation; not direct multiplicative Gaussian attenuation law for s². Under continuous untruncated unit-area Gaussian, |H(B)|=1/√2, s0=σ/T=√ln2/(2π BT). Let G(x)=xΦ(x/s0)+s0 φ_normal(x/s0), Q(x)=G(x)-G(x-1) integrated Gaussian-smoothed rectangular pulse, Q→0,1. Conditional fixed-phase parity removed:
+F(u)=product_{j∈Z} cos(π[Q(u-j)-1_{j<0}]), A_±=e^{2iφ}∫_0^1F(u)e^∓iπu du.
+Independent fair bits mean exponential equals cosine; tails ensure convergent product; alternating parity and ergodicity give line coefficients. Numerical midpoint quadrature 2048 nodes, j=-5..5 with -3..3 comparison: BT=.30 amplitude .36528834575, each mass .13343557554; BT=.50 amplitude .45287111366, each .20509224558. Approximation, not certified rounding or generalized measurement. In impulse limit Q=clip(x,0,1), F=cos πu, amplitude .5. Pulse truncation/coding/phase/channel/BT convention matter.
+For ideal instantaneous f(t)=A Σ_j a_j p(t/T-j), A=1/(4T), rectangular or Gaussian-smoothed rectangular p. At ε=Δt/T, c_j(u)=p(u-j)-p(u-ε-j), Δf=AΣ c_j a_j. EΔf²=A²V, EΔf⁴=A⁴(3V²-2Σ c_j⁴), V=Σ c_j², independent Rademacher expansions. Pooled kurtosis averages second/fourth separately over clock phases. Peak possible increment AΣ|c_j|; E|Δf|=(2A/π)∫_0∞ [1-product cos(tc_j)]dt/t², identity for absolute moment. Aligned noiseless point frequency S samples/symbol MSK a jump magnitude 2A with fraction1/(2S); kurtosis2S, crest√(2S), expected total variation A per symbol. Actual phase-difference estimates interval average frequency; use interval-averaged pulse. Gaussian convolution contracts total variation by integrated triangle inequality, not strict every sequence (constant data both zero). Finite SNR phase wrapping, nonlinear near-zero noise and adjacent-error correlation prevent universal crest/kurtosis ordering or threshold. No benchmark performance claim.
+
+## Final implementation decision
+Maintain window-law constants conditional on exact conventions and actual null calibration, not extrapolated operational thresholds. Retain raw channels and separate optional shrinkage block with validity and uncertainty. Timing/shape assumptions must be valid before asserting symbol identities; use insufficient-information or ambiguity states. Test all changes with frozen independent parent-capture splits, same inputs, capture-level null and class-specific error rates; never substitute the ideal calculations for measured transfer F1/AUROC. No Git changes or compute purchase.
