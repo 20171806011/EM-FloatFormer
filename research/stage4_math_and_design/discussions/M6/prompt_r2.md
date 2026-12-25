@@ -1,6 +1,6 @@
 # Track M6 (Round 2): Final Converged Tier-0/1/2 Ledger, M1/M4 Reconciliation & Master Stage 4–6 Execution DAG
 
-You are resuming persistent Codex session **Track M6** (`01a2194c-3b55-7c13-89f6-3ed11a482246`) in `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M6/` and run Python ONLY via `uv run --python 3.12 ...`.
+You are resuming persistent Codex session **Track M6** (`01a2194c-3b55-7c13-89f6-3ed11a482246`) in `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M6/` and run Python ONLY via `uv run --python 3.12 ...`.
 
 ## 1. Full Round-1 Cross-Track Picture to Synthesize & Lock
 Look across ALL 5 companion tracks (`M1..M5`) + your own Round 1 analysis:

@@ -1,10 +1,10 @@
 ﻿[CmdletBinding()]
 param(
-    [string]$AuthorRoot = "C:\Users\李则徐\.gemini\antigravity\scratch\r304_formalization_and_papers",
-    [string]$WorktreeRoot = "C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization",
+    [string]$AuthorRoot = "<USER_HOME>\.gemini\antigravity\scratch\r304_formalization_and_papers",
+    [string]$WorktreeRoot = "<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization",
     [string]$Branch = "research/r304-formalization-and-papers",
     [string]$ProxyUrl = "http://127.0.0.1:10808",
-    [string]$GateResultPath = "C:\Users\李则徐\.gemini\antigravity\scratch\teamwork\4eb56f46-57d9-4886-a3f5-885befd5594b\.agents\teamwork\orchestrator\GATE_RESULT.md",
+    [string]$GateResultPath = "<USER_HOME>\.gemini\antigravity\scratch\teamwork\4eb56f46-57d9-4886-a3f5-885befd5594b\.agents\teamwork\orchestrator\GATE_RESULT.md",
     [switch]$StaticOnly,
     [switch]$SkipLatex,
     [switch]$SkipCommitAndPush

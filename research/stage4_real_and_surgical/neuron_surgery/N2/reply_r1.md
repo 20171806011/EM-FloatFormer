@@ -6,8 +6,8 @@ Running `verify_n2.py` with full GQA group-1 isolation; waiting for completion.
 Running `verify_n2.py` with candidate-orthogonal residual bus ($\mathcal{B}_{\text{EM}} \subset \mathcal{N}_{\text{text}} \cap V_{\text{cand}}^\perp$); waiting for completion.
 Track **N2 (Round 1)** is complete and machine-verified. Both deliverables have been written strictly inside `research/stage4_real_and_surgical/neuron_surgery/N2/`:
 
-- [THEOREM_N2.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N2/THEOREM_N2.md)
-- [verify_n2.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N2/verify_n2.py) (verified via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B ...` — **exit `0`**, all 6 verification blocks passing strict assertions in `52.21s`).
+- [THEOREM_N2.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N2/THEOREM_N2.md)
+- [verify_n2.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N2/verify_n2.py) (verified via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B ...` — **exit `0`**, all 6 verification blocks passing strict assertions in `52.21s`).
 
 ### Summary of Proved & Verified Results
 

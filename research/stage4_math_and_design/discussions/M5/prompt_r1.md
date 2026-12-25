@@ -3,7 +3,7 @@
 You are **Track M5**, added to our parallel mathematical design team specifically to examine the **long-term ultimate goal** in GitHub (`docs/LONG_TERM_RESEARCH_PLAN.md` + `docs/MULTIMODAL_INTEGRATION_PLAN.md`) from **first principles and information theory**, ensuring that the representations and architectures we build in Stage 4 generalize cleanly through **Stage 5 (event/trajectory model selection & jump localization)** and **Stage 6 (Ultimate Blind Test active window selection + multi-host 4B/9B/27B transfer + LEMMO comparison)** without dead-end rework or trial-and-error!
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/M5/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete any files outside `research/stage4_math_and_design/M5/`.
 - **Python Environment Guardrail**: System/Anaconda `python` crashes with MKL `libiomp5md.dll` conflicts on this machine. **ALWAYS** execute Python scripts via:

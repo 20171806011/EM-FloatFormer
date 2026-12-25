@@ -1,6 +1,6 @@
 # EM-FloatFormer P9 整合研究计划书（融合 P8-C 与 `p8_manifold` 实证）
 
-> **编制依据**：整合 [EM_FloatFormer_P9_Antigravity.md](file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/Downloads/EM_FloatFormer_P9_Antigravity.md)、远端基线 `P8-C` (`ce2ff50e81f6b529ec0311393da0013b0a85b801`) 与刚刚完成的 `p8_manifold` (`e76c61eef26151985963460b0ab03684cd562e3e`) 全部正式证据。
+> **编制依据**：整合 [EM_FloatFormer_P9_Antigravity.md](<USER_HOME>/Downloads/EM_FloatFormer_P9_Antigravity.md)、远端基线 `P8-C` (`ce2ff50e81f6b529ec0311393da0013b0a85b801`) 与刚刚完成的 `p8_manifold` (`e76c61eef26151985963460b0ab03684cd562e3e`) 全部正式证据。
 
 ---
 
@@ -11,7 +11,7 @@
 | **`P8-C` 跨波形经典基线** | `origin/research/p8c-ofdm-single-carrier` (`ce2ff50e81f6b529ec0311393da0013b0a85b801`) | 9 dB OFDM → CP-SC 稀疏 1 训练块：继承同链路 BLER `54.84%` vs 清空 `89.47%` vs 错配 `98.71%`（Holm `p=0.0078125`）；净正确交付 `+175` 块（`+7.06%`）。真信道参考 BLER 仍高达 `38.93%`（`1,993/5,120`）；稀疏共有 BLER 仍比密集清空高 `+3.24 pp`（超 `+1.00 pp` 非劣界限）。 | 1. 需拆解 `38.93%` 真信道错误的来源（噪声 vs 线性均衡 vs LDPC）并给出严格 ML 下界证书；<br>2. 需让接收机自主辨认历史何时失效（连续 / 部分变化 / 完全变化）；<br>3. 需逐层消除 `p8/link.py` 硬编码 `N0`。 |
 | **`p8_manifold` 无字典几何流形线** | `research/p8-coherent-transport-manifold` (`e76c61eef26151985963460b0ab03684cd562e3e`) | `N=10` 冻结正式实验（`5,760` 块/条件，`40/40` 重放通过，`3,240` 次 $\mathbb{C}^*$ 变换 `0` 翻转）：<br>• `O1` BCE 上 `EM8-Transport` 首次显著击败等参 `EM8-Local`（`9/10`, `p_holm=0.02344`），但硬 BLER 持平（`81.67%` vs `81.61%`）；<br>• `O0` 出现双分离：`Transport` 赢 BCE（`p_holm=0.0156`）而 `AbsNoTransport` 赢 BLER（`p_holm=0.0176`），揭示共享单标量 `omega_h` 在多径异号多普勒叠加时的过旋风险；<br>• `O2` 盲 Student-$t$ 重降门实现 **143.8×** 拒绝比（`10/10`, `p_holm=0.00586`）；<br>• `O3` 匹配温度 Schur 补同化全部 6 组正向改善（BCE 与 `4.92x` 选择性均为 `10/10`, `p_holm=0.00781`）；<br>• Scaling Ladder 证实固定训练预算存在 Chinchilla 最优容量（`2K > 13K > 40K`）。 | 1. **直接升级 P9-C**：弃用 `p7/routing_operator.py` 的无符号复注意力，引入 `p8_manifold` 的**有符号 $U(1)$ 平行输运 + 多尺度测地距离先验 + 精确 $\mathbb{C}^*$ 不变 Jeffreys 散度 `D_J(p_inherit || p_clear)`**，同时保留等参 `AbsNoTransport` 与 `Local` 三向对照，且采用 Chinchilla 紧凑容量（`~1K–3K` 实参数、`4` 头避免双头过旋）；<br>2. **直接增强 P9-B**：用预更新 Jeffreys 散度与 Student-$t$ 连续门控补强“部分路径变化（机制 ②）”处理。 |
 
-- **P9 独立研究分支与工作树**：从 `ce2ff50` 创建 `research/p9-cross-waveform-trust-gating`（工作树 `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-p9`，与 `p8_manifold` 完全隔离，不触碰 `main`）。
+- **P9 独立研究分支与工作树**：从 `ce2ff50` 创建 `research/p9-cross-waveform-trust-gating`（工作树 `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-p9`，与 `p8_manifold` 完全隔离，不触碰 `main`）。
 - **基线核实已完成（P9 验收项 #1）**：在独立工作树中运行 `p8/tests`（`9/9 OK`）、`p8c/tests`（`7/7 OK`）并重放 `P8-C` 第 1 与第 10 组全部 64 条链路（512 单元），跨平台整数字段差异严格为 **`0`**，最大浮点差异 `8.527e-11`（纯 Windows/Linux OpenBLAS ULP）。
 
 ---

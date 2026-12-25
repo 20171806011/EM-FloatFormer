@@ -1,8 +1,8 @@
 # R304 Gate 1 Audit & Cloud CI Report (PASS)
 
 - **Timestamp (UTC)**: 2026-12-22T06:21:39Z
-- **Authoring Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\r304_formalization_and_papers`
-- **Worktree Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization`
+- **Authoring Root**: `<USER_HOME>\.gemini\antigravity\scratch\r304_formalization_and_papers`
+- **Worktree Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization`
 
 ## Static Pre-Flight, LaTeX & Cross-Deliverable Audit Summary
 

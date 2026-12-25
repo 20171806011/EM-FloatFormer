@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-AGY_BIN = Path(r"C:\Users\李则徐\AppData\Local\agy\bin\agy-bin.exe")
+AGY_BIN = Path(r"<USER_HOME>\AppData\Local\agy\bin\agy-bin.exe")
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 

@@ -1,6 +1,6 @@
 node.exe : 2026-11-26T19:17:47.631994Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed t
-o find expected lines in C:\Users\李则徐\.codex\memories\MEMORY.md:
-At C:\Users\李则徐\AppData\Roaming\npm\codex.ps1:22 char:14
+o find expected lines in <USER_HOME>\.codex\memories\MEMORY.md:
+At <USER_HOME>\AppData\Roaming\npm\codex.ps1:22 char:14
 + ...    $input | & "node$exe"  "$basedir/node_modules/@openai/codex/bin/co ...
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (2026-11-26T19:1...ries\MEMORY.md::String) [], RemoteException
@@ -10,7 +10,7 @@ At C:\Users\李则徐\AppData\Roaming\npm\codex.ps1:22 char:14
 
 scope: Authorized removal of 360 browser/components and system remnants while preserving official Chrome, personal brow
 ser data, and Windows protection.
-applies_to: cwd=C:\Users\李则徐\Documents\Codex\2026-10-25\360; system=the audited Windows PC; reuse_rule=Reuse the audit,
+applies_to: cwd=<USER_HOME>\Documents\Codex\2026-10-25\360; system=the audited Windows PC; reuse_rule=Reuse the audit,
  authorization, elevated-cleanup, and independent-verification sequence, but treat installed paths, signatures, service
 s, and results as machine- and time-specific.
 
@@ -18,8 +18,8 @@ s, and results as machine- and time-specific.
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-10-25T15-23-45-eNEI-windows_360_software_cleanup_and_verification.md (cwd=\\?\C:\Users\李则徐\Doc
-uments\Codex\2026-10-25\360, rollout_path=C:\Users\李则徐\.codex\sessions\2026\10\25\rollout-2026-10-25T15-23-45-01a173a9-
+- rollout_summaries/2026-10-25T15-23-45-eNEI-windows_360_software_cleanup_and_verification.md (cwd=\\?\<USER_HOME>\Doc
+uments\Codex\2026-10-25\360, rollout_path=<USER_HOME>\.codex\sessions\2026\10\25\rollout-2026-10-25T15-23-45-01a173a9-
 1f1f-7033-a9df-7bc239754f40.jsonl, updated_at=2026-10-25T15:34:04+00:00, thread_id=01a173a9-1f1f-7033-a9df-7bc239754f40
 )
 
@@ -62,7 +62,7 @@ sk 1]
 
 scope: Continue the user-directed, chapter-by-chapter reading of the “锡安儿女” arc with auditable notes and clear reading-
 status boundaries.
-applies_to: cwd=C:\Users\李则徐\Documents\Codex\2026-10-25\cnc-reading (rollout shell cwd was C:\Windows\System32); reuse_
+applies_to: cwd=<USER_HOME>\Documents\Codex\2026-10-25\cnc-reading (rollout shell cwd was C:\Windows\System32); reuse_
 rule=Reuse the retrieval and note-taking workflow for this book/17K pages; do not treat downloaded chapters or one chap
 ter's appraisal as full-book reading.
 
@@ -71,7 +71,7 @@ ter's appraisal as full-book reading.
 ### rollout_summary_files
 
 - rollout_summaries/2026-10-25T15-20-32-3GDJ-cnc_novel_chapter_reading_review.md (cwd=\\?\C:\Windows\System32, rollout_
-path=\\?\C:\Users\李则徐\.codex\sessions\2026\10\25\rollout-2026-10-25T15-20-32-01a173a6-2bd6-7bb0-aabc-aa7bd0c98fff.jsonl
+path=\\?\<USER_HOME>\.codex\sessions\2026\10\25\rollout-2026-10-25T15-20-32-01a173a6-2bd6-7bb0-aabc-aa7bd0c98fff.jsonl
 , updated_at=2026-10-25T15:55:07+00:00, thread_id=01a173a6-2bd6-7bb0-aabc-aa7bd0c98fff)
 
 ### keywords
@@ -110,7 +110,7 @@ n the promised full-book start. [Task 1]
 
 scope: Local background assistant for the user's own QQ/WeChat accounts, selected conversations, and ChatGPT OAuth-back
 ed model drafts; records verified QQ success and unresolved WeChat login.
-applies_to: cwd=C:\Users\李则徐\Documents\Codex\2026-10-23\deepseek-qq-chatgpt-deepseek-api-api; reuse_rule=Reuse architec
+applies_to: cwd=<USER_HOME>\Documents\Codex\2026-10-23\deepseek-qq-chatgpt-deepseek-api-api; reuse_rule=Reuse architec
 ture and least-authority controls for local self-use only; platform policy, OAuth eligibility, account state, tokens, a
 nd live-message outcomes are time-specific.
 
@@ -119,7 +119,7 @@ nd live-message outcomes are time-specific.
 ### rollout_summary_files
 
 - rollout_summaries/2026-10-23T15-32-36-awiv-background_personal_qq_wechat_assistant_partial_verification.md (cwd=\\?\C
-:\Users\李则徐\Documents\Codex\2026-10-23\deepseek-qq-chatgpt-deepseek-api-api, rollout_path=\\?\C:\Users\李则徐\.codex\sessi
+:\Users/<USER>\Documents\Codex\2026-10-23\deepseek-qq-chatgpt-deepseek-api-api, rollout_path=\\?\<USER_HOME>\.codex\sessi
 ons\2026\10\23\rollout-2026-10-23T16-32-36-01a16964-7f4d-7750-9193-aa3eb9fc37db.jsonl, updated_at=2026-10-24T15:12:01+0
 0:00, thread_id=01a16964-7f4d-7750-9193-aa3eb9fc37db)
 
@@ -132,7 +132,7 @@ ons\2026\10\23\rollout-2026-10-23T16-32-36-01a16964-7f4d-7750-9193-aa3eb9fc37db.
 ### rollout_summary_files
 
 - rollout_summaries/2026-10-23T15-32-36-awiv-background_personal_qq_wechat_assistant_partial_verification.md (cwd=\\?\C
-:\Users\李则徐\Documents\Codex\2026-10-23\deepseek-qq-chatgpt-deepseek-api-api, rollout_path=\\?\C:\Users\李则徐\.codex\sessi
+:\Users/<USER>\Documents\Codex\2026-10-23\deepseek-qq-chatgpt-deepseek-api-api, rollout_path=\\?\<USER_HOME>\.codex\sessi
 ons\2026\10\23\rollout-2026-10-23T16-32-36-01a16964-7f4d-7750-9193-aa3eb9fc37db.jsonl, updated_at=2026-10-24T15:12:01+0
 0:00, thread_id=01a16964-7f4d-7750-9193-aa3eb9fc37db)
 
@@ -146,7 +146,7 @@ aded, Host, Origin
 ### rollout_summary_files
 
 - rollout_summaries/2026-10-23T15-32-36-awiv-background_personal_qq_wechat_assistant_partial_verification.md (cwd=\\?\C
-:\Users\李则徐\Documents\Codex\2026-10-23\deepseek-qq-chatgpt-deepseek-api-api, rollout_path=\\?\C:\Users\李则徐\.codex\sessi
+:\Users/<USER>\Documents\Codex\2026-10-23\deepseek-qq-chatgpt-deepseek-api-api, rollout_path=\\?\<USER_HOME>\.codex\sessi
 ons\2026\10\23\rollout-2026-10-23T16-32-36-01a16964-7f4d-7750-9193-aa3eb9fc37db.jsonl, updated_at=2026-10-24T15:12:01+0
 0:00, thread_id=01a16964-7f4d-7750-9193-aa3eb9fc37db)
 
@@ -197,7 +197,7 @@ please`, `connected=false`, `account=null` prove WeChat was not connected. Do no
 
 scope: Read-only PC performance and installed-software audit, user-approved uninstall, browser identity verification an
 d recovery after mistaken removal.
-applies_to: cwd=C:\Users\李则徐\Documents\Codex\2026-10-21\c-users-downloads-momentumconservation-initial-report-4; system
+applies_to: cwd=<USER_HOME>\Documents\Codex\2026-10-21\c-users-downloads-momentumconservation-initial-report-4; system
 =Windows PC; reuse_rule=Reuse approval and verification procedures for similar maintenance; installed software, paths, 
 resource samples, security findings and versions are machine- and time-specific.
 
@@ -206,8 +206,8 @@ resource samples, security findings and versions are machine- and time-specific.
 ### rollout_summary_files
 
 - rollout_summaries/2026-10-21T22-29-47-hS0q-windows_software_audit_esbrowser_misidentification_chrome_in.md (cwd=\\?\C
-:\Users\李则徐\Documents\Codex\2026-10-21\c-users-downloads-momentumconservation-initial-report-4, rollout_path=\\?\C:\Use
-rs\李则徐\.codex\sessions\2026\10\21\rollout-2026-10-21T23-29-47-01a16095-b7f1-7103-9898-61ecb854027a.jsonl, updated_at=20
+:\Users/<USER>\Documents\Codex\2026-10-21\c-users-downloads-momentumconservation-initial-report-4, rollout_path=\\?\C:\Use
+rs\<USER>\.codex\sessions\2026\10\21\rollout-2026-10-21T23-29-47-01a16095-b7f1-7103-9898-61ecb854027a.jsonl, updated_at=20
 26-10-22T17:25:23+00:00, thread_id=01a16095-b7f1-7103-9898-61ecb854027a)
 
 ### keywords
@@ -220,8 +220,8 @@ sure
 ### rollout_summary_files
 
 - rollout_summaries/2026-10-21T22-29-47-hS0q-windows_software_audit_esbrowser_misidentification_chrome_in.md (cwd=\\?\C
-:\Users\李则徐\Documents\Codex\2026-10-21\c-users-downloads-momentumconservation-initial-report-4, rollout_path=\\?\C:\Use
-rs\李则徐\.codex\sessions\2026\10\21\rollout-2026-10-21T23-29-47-01a16095-b7f1-7103-9898-61ecb854027a.jsonl, updated_at=20
+:\Users/<USER>\Documents\Codex\2026-10-21\c-users-downloads-momentumconservation-initial-report-4, rollout_path=\\?\C:\Use
+rs\<USER>\.codex\sessions\2026\10\21\rollout-2026-10-21T23-29-47-01a16095-b7f1-7103-9898-61ecb854027a.jsonl, updated_at=20
 26-10-22T17:25:23+00:00, thread_id=01a16095-b7f1-7103-9898-61ecb854027a)
 
 ### keywords
@@ -254,7 +254,7 @@ ent. Backups still occupy disk space. [Task 1]
 r registrations, executable company/signature and user reliance before proposing removal; explain the identity and ask 
 for specific confirmation. [Task 2]
 - The original executable was found in a shadow copy with a matching recorded hash, but Defender quarantined it as `Tro
-jan:Win32/Kepavll!rfn` (severe). Its profile at `C:\Users\李则徐\AppData\Local\ESBrowser\User Data` remained untouched. Th
+jan:Win32/Kepavll!rfn` (severe). Its profile at `<USER_HOME>\AppData\Local\ESBrowser\User Data` remained untouched. Th
 e user then selected official Chrome; a Google LLC-signed enterprise MSI installed and launched successfully. The versi
 on and installation state are historical. [Task 2]
 
@@ -283,7 +283,7 @@ aved_max_diff -ne 0.0 -or $receipt.multi_timestamp.independent_low_diffusion_fol
 "` rejected: blocked by policy\")" }
 2026-11-26T19:33:34.590026Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejec
 ted(\"`\\\"C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\" -NoProfile 
--Command \\\"Remove-Item -LiteralPath 'C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_m
+-Command \\\"Remove-Item -LiteralPath '<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_m
 ath_and_design/M3/.uv-cache' -Recurse -Force -ErrorAction Stop\\\"` rejected: blocked by policy\")" }
 2026-11-26T19:34:02.942970Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejec
 ted(\"`\\\"C:\\\\\\\\WINDOWS\\\\\\\\System32\\\\\\\\WindowsPowerShell\\\\\\\\v1.0\\\\\\\\powershell.exe\\\" -NoProfile 

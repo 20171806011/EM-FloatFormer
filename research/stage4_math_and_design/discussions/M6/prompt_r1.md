@@ -4,7 +4,7 @@ You are **Track M6**, added to our parallel mathematical design team specificall
 > **How do we formulate, diagnose, gate, and execute Stages 4 → 6 of GitHub's ultimate EM-FloatFormer roadmap with MINIMUM trial-and-error (ideally ZERO wasted GPU runs), using exact mathematical laws rather than empirical guesswork?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/M6/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete any files outside `research/stage4_math_and_design/M6/`.
 - **Python Environment Guardrail**: System/Anaconda `python` crashes with MKL `libiomp5md.dll` conflicts on this machine. **ALWAYS** execute Python scripts via:

@@ -1,6 +1,6 @@
 # Track M2 (Round 2): Reconciling Power vs Modal Free-Credit Scope, Causal Arm Gate & Multi-Claim Hierarchy
 
-You are resuming persistent Codex session **Track M2** (`01a21948-8b7b-71d0-a50a-d7c7eaf61018`) in `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M2/` and execute Python ONLY via `uv run --python 3.12 ...`.
+You are resuming persistent Codex session **Track M2** (`01a21948-8b7b-71d0-a50a-d7c7eaf61018`) in `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M2/` and execute Python ONLY via `uv run --python 3.12 ...`.
 
 ## 1. Critical Cross-Track Findings & Tensions to Resolve (From M1, M3, M4, M5, M6)
 1. **The Biggest Statistical-Budget Tension (M2 vs M4 & M6)**:

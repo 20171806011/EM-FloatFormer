@@ -9,9 +9,9 @@ Running the upgraded `verify_w1.py` (all 3 core arms + Theorem W1.3 constructive
 `verify_w1.py` is at 14/16 runs (currently finishing the final two `deltanet_attn_lora_warmgate` seeds at `L_gap = 64`); waiting for completion to inspect the final `results_w1.json`.
 Track **W1 (Round 1)** deliverables are complete, verified strictly via `uv run`, and written exclusively inside `research/stage4_math_and_design/weight_mod/W1/`:
 
-- [THEOREM_W1.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W1/THEOREM_W1.md) — Expressivity & routing separation theorems, constructive Gated-DeltaNet $\leftrightarrow$ Complex Kalman-RLS isomorphism, $\beta\in(0,1)$ vs. $\beta\in(0,2)$ spectral dichotomy, 8-neuron SwiGLU complex multiplier, and targeted `Qwen3.5-4B / 9B` & `Qwen3.8-27B` editing blueprint.
-- [verify_w1.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W1/verify_w1.py) — Deterministic CPU PyTorch verifier (FP64 constructive proofs + exact parallel WY Gated-DeltaNet kernel + 4-layer 3:1 `[GDN×3, FullAttn×1]` hybrid host evaluated on exact Stage 3D `G1..G4` and `Q2` C4 distributions).
-- [results_w1.json](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W1/results_w1.json) — Full numerical receipt (`allow_nan=False` verified, 16 runs across `L_gap ∈ {16, 64}` × 4 arms × 2 seeds).
+- [THEOREM_W1.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W1/THEOREM_W1.md) — Expressivity & routing separation theorems, constructive Gated-DeltaNet $\leftrightarrow$ Complex Kalman-RLS isomorphism, $\beta\in(0,1)$ vs. $\beta\in(0,2)$ spectral dichotomy, 8-neuron SwiGLU complex multiplier, and targeted `Qwen3.5-4B / 9B` & `Qwen3.8-27B` editing blueprint.
+- [verify_w1.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W1/verify_w1.py) — Deterministic CPU PyTorch verifier (FP64 constructive proofs + exact parallel WY Gated-DeltaNet kernel + 4-layer 3:1 `[GDN×3, FullAttn×1]` hybrid host evaluated on exact Stage 3D `G1..G4` and `Q2` C4 distributions).
+- [results_w1.json](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W1/results_w1.json) — Full numerical receipt (`allow_nan=False` verified, 16 runs across `L_gap ∈ {16, 64}` × 4 arms × 2 seeds).
 
 ---
 

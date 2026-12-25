@@ -6,8 +6,8 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
 All Experiment 4A–4E assertions passed in isolated validation. Now running the complete `verify_n4.py` suite (Experiments 1–4 end-to-end, `task-212`) to lock exact final receipts and confirm exit `0`.
 Track **N4 (Round 2)** cross-track reconciliation and convergence is complete. Both deliverables strictly inside `N4/` have been updated and verified end-to-end:
 
-- [THEOREM_N4.md](file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L313-L392): Appended **Section 5 — Round 2 Cross-Track Reconciliation & Converged Implementation Spec (`N1 + N2 + N3 + N4`)**.
-- [verify_n4.py](file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py#L2500-L3272): Added **Experiment 4 (`4A–4E`)** validating every unified cross-track safeguard under both `BF16` (`4B`) and `Mixed-NF4` (`27B`), executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` with **exit code `0`** (`wall = 57.93 s`, `ALL_ASSERTIONS_PASSED`).
+- [THEOREM_N4.md](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L313-L392): Appended **Section 5 — Round 2 Cross-Track Reconciliation & Converged Implementation Spec (`N1 + N2 + N3 + N4`)**.
+- [verify_n4.py](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py#L2500-L3272): Added **Experiment 4 (`4A–4E`)** validating every unified cross-track safeguard under both `BF16` (`4B`) and `Mixed-NF4` (`27B`), executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` with **exit code `0`** (`wall = 57.93 s`, `ALL_ASSERTIONS_PASSED`).
 
 ---
 

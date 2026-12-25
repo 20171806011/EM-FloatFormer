@@ -3,7 +3,7 @@
 You are **Track M3**, part of a 4-track mathematical & architectural multi-agent collaboration preparing **EM-FloatFormer Stage 4** (and diagnosing Stage 3D's Q2 reference-fusion collapse).
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/M3/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete any files outside `research/stage4_math_and_design/M3/`.
 - **Python Environment Guardrail**: System/Anaconda `python` crashes with MKL `libiomp5md.dll` conflicts on this machine. **ALWAYS** execute Python scripts via:

@@ -3,7 +3,7 @@
 You are **Track M4**, part of a 4-track mathematical & architectural multi-agent collaboration preparing **EM-FloatFormer Stage 4** (`docs/LONG_TERM_RESEARCH_PLAN.md` Stage 4: real SDR data validation on ADALM-PLUTO 850 MHz + CTTC 433/708/2450 MHz paired with frozen Qwen3.5-4B / fixed encoder alignment).
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/M4/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete any files outside `research/stage4_math_and_design/M4/`. (To inspect real-data code on remote git branches, use read-only `git show origin/research/...` — do NOT check out other branches or alter git HEAD!)
 - **Python Environment Guardrail**: System/Anaconda `python` crashes with MKL `libiomp5md.dll` conflicts on this machine. **ALWAYS** execute Python scripts via:

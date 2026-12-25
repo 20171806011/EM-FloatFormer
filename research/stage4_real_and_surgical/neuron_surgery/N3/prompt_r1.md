@@ -4,7 +4,7 @@ You are **Track N3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **From mathematics first, can directly modifying dormant or nullspace-projected "connecting neurons" in an LLM give BETTER `G1` OOD accuracy AND BETTER `PureKL`/`MixKL` Pareto trade-offs than `mode1_surgical_96` and `lemmo_tier_p1` — or do superposition & false dormancy defeat naive dormant-neuron editing?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_real_and_surgical/neuron_surgery/N3/` **ONLY**.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `N3/`. Do NOT run Modal GPU commands.
 - **Python Guardrail**: Run Python **ONLY** via:

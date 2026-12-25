@@ -1,6 +1,6 @@
 # Track M4 (Round 2): Unified A100-Safe Modal Budget, Dual `s17`+`16-bit` Causal Frontend & Full M1/M2/M3 Real-Data Lock
 
-You are resuming persistent Codex session **Track M4** (`01a21948-980b-7413-a967-3074c32be83a`) in `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M4/` and run Python ONLY via `uv run --python 3.12 ...`.
+You are resuming persistent Codex session **Track M4** (`01a21948-980b-7413-a967-3074c32be83a`) in `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M4/` and run Python ONLY via `uv run --python 3.12 ...`.
 
 ## 1. Cross-Track Tensions & Contracts to Reconcile (From M1, M2, M3, M5, M6)
 1. **Reconciling Modal GPU Schedule Between M4 (`$8.44` pure A100-80GB) and M6 (`$9.50` mixing L4/A10G + 173-step pilot)**:

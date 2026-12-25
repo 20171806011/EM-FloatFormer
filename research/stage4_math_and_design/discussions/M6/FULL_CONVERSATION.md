@@ -17,7 +17,7 @@ You are **Track M6**, added to our parallel mathematical design team specificall
 > **How do we formulate, diagnose, gate, and execute Stages 4 → 6 of GitHub's ultimate EM-FloatFormer roadmap with MINIMUM trial-and-error (ideally ZERO wasted GPU runs), using exact mathematical laws rather than empirical guesswork?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/M6/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete any files outside `research/stage4_math_and_design/M6/`.
 - **Python Environment Guardrail**: System/Anaconda `python` crashes with MKL `libiomp5md.dll` conflicts on this machine. **ALWAYS** execute Python scripts via:
@@ -93,7 +93,7 @@ I’ll read the roadmap, protocol, connector, and saved scores first. Then I’l
 **Command:**
 
 ```powershell
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'floatformer|stage3d|frozen protocol|matched-budget|fem heat' 'C:\\Users\\李则徐\\.codex\\memories\\MEMORY.md'"
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "rg -n -i 'floatformer|stage3d|frozen protocol|matched-budget|fem heat' '<USER_HOME>\\.codex\\memories\\MEMORY.md'"
 ```
 
 **Aggregated Output:**
@@ -720,7 +720,7 @@ uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch --wit
 **Command:**
 
 ```powershell
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; $m='"'C:\\Users\\李则徐\\.codex\\memories'; "'$r=Get-Content -Encoding UTF8 (Join-Path $m '"'MEMORY.md'); "'$r[28..59]; Get-Content -TotalCount 75 -Encoding UTF8 (Join-Path $m '"'rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md')"
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '[Console]::OutputEncoding=[Text.Encoding]::UTF8; $m='"'<USER_HOME>\\.codex\\memories'; "'$r=Get-Content -Encoding UTF8 (Join-Path $m '"'MEMORY.md'); "'$r[28..59]; Get-Content -TotalCount 75 -Encoding UTF8 (Join-Path $m '"'rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md')"
 ```
 
 **Aggregated Output:**
@@ -736,13 +736,13 @@ uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch --wit
 # Task Group: EM-FloatFormer P4 scientific assessment and reproducible publication
 
 scope: Assess and publish the EM-native Transformer P4 simulation without overstating learned-model performance.
-applies_to: cwd=C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer; reuse_rule=Reuse the matched-control, reproducibility, and publication approach for this repository; numerical results, commit, hardware status, and receiver outcomes are P4-specific.
+applies_to: cwd=<USER_HOME>\Documents\ChatGPT\EM-FloatFormer; reuse_rule=Reuse the matched-control, reproducibility, and publication approach for this repository; numerical results, commit, hardware status, and receiver outcomes are P4-specific.
 
 ## Task 1: Complete and assess P4 EM-native Transformer research, success
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\C:\Users\李则徐\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, formal P4-D and assessment completed)
+- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\<USER_HOME>\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\<USER_HOME>\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, formal P4-D and assessment completed)
 
 ### keywords
 
@@ -752,7 +752,7 @@ applies_to: cwd=C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer; reuse_rule=
 
 ### rollout_summary_files
 
-- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\C:\Users\李则徐\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, public replay verified)
+- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\<USER_HOME>\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\<USER_HOME>\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, public replay verified)
 
 ### keywords
 
@@ -1391,8 +1391,8 @@ p12\audit.py
 **Aggregated Output:**
 
 ```text
-error: Failed to initialize cache at `C:\Users\李则徐\AppData\Local\uv\cache`
-  Caused by: failed to open file `C:\Users\李则徐\AppData\Local\uv\cache\sdists-v9\.git`: 拒绝访问。 (os error 5)
+error: Failed to initialize cache at `<USER_HOME>\AppData\Local\uv\cache`
+  Caused by: failed to open file `<USER_HOME>\AppData\Local\uv\cache\sdists-v9\.git`: 拒绝访问。 (os error 5)
 ```
 
 ### Event #13: `item.completed` — `web_search` (`exec-9f619949-eb9e-42d8-9578-b135d374285f`)
@@ -1924,13 +1924,13 @@ research/stage3d_qwen_signed_phase/train_eval_stage3d.py:1134:    np.savez_compr
 **Command:**
 
 ```powershell
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$env:UV_CACHE_DIR=Join-Path (Get-Location) '"'research/stage4_math_and_design/M6/.uv-cache'; uv python list --only-installed; Get-ChildItem 'C:/Users/李则徐/AppData/Local/uv/cache' -Name; Get-ChildItem 'C:/Users/李则徐/.gemini/antigravity/scratch' -Filter continuity.py -Recurse -Depth 2 | Select-Object -First 5 FullName; Get-Command pwsh -ErrorAction SilentlyContinue"
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command '$env:UV_CACHE_DIR=Join-Path (Get-Location) '"'research/stage4_math_and_design/M6/.uv-cache'; uv python list --only-installed; Get-ChildItem '<USER_HOME>/AppData/Local/uv/cache' -Name; Get-ChildItem '<USER_HOME>/.gemini/antigravity/scratch' -Filter continuity.py -Recurse -Depth 2 | Select-Object -First 5 FullName; Get-Command pwsh -ErrorAction SilentlyContinue"
 ```
 
 **Aggregated Output:**
 
 ```text
-cpython-3.13.0-windows-x86_64-none    C:\Users\李则徐\AppData\Local\Programs\Python\Python313\python.exe
+cpython-3.13.0-windows-x86_64-none    <USER_HOME>\AppData\Local\Programs\Python\Python313\python.exe
 cpython-3.12.7-windows-x86_64-none    C:\qazwsx\python.exe
 cpython-3.9.19-windows-x86_64-none    C:\376381\miniconda3\python.exe
 cpython-3.9.19-windows-x86_64-none    C:\114514\python.exe
@@ -2386,7 +2386,7 @@ def recompute_all(data_dir: Path, verify_against: Optional[Path] = None) -> dict
 **Command:**
 
 ```powershell
-"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command "Get-ChildItem 'C:/Users/李则徐/AppData/Local/uv/cache/environments-v2' -Force; Get-ChildItem 'C:/Users/李则徐/AppData/Local/uv/cache/wheels-v6' -Name; Test-Path C:/qazwsx/Lib/site-packages/numpy; Get-ChildItem research/stage4_math_and_design/M6 -Force; rg -n 'def .*restore|def .*checkpoint|mkdir|DB_PATH|sqlite3.connect|write_text' ../continuity.py"
+"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -NoProfile -Command "Get-ChildItem '<USER_HOME>/AppData/Local/uv/cache/environments-v2' -Force; Get-ChildItem '<USER_HOME>/AppData/Local/uv/cache/wheels-v6' -Name; Test-Path C:/qazwsx/Lib/site-packages/numpy; Get-ChildItem research/stage4_math_and_design/M6 -Force; rg -n 'def .*restore|def .*checkpoint|mkdir|DB_PATH|sqlite3.connect|write_text' ../continuity.py"
 ```
 
 **Aggregated Output:**
@@ -3483,7 +3483,7 @@ research\fourphase_paired_questions\paired.py:97:def read(cache_value, reference
 research\stage3c\A\q2_reader.py:12:def read(kernel, z1, z2, references):
 research\stage3_ministral_cache\analytic.py:171:def readout_from_table(
 research\stage3_ministral_cache\analytic.py:342:def solve_full_iq_known_param(
-research\stage4_math_and_design\discussions\M4\round1_events.jsonl:46:{"type":"item.completed","item":{"id":"item_22","type":"command_execution","command":"\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command \"py -0p; Get-ChildItem 'C:/Users/李则徐/AppData/Local/uv/cache/wheels-v6/pypi/numpy' -Force | Where-Object Name -Like '2.3.5-cp312*' | Format-List Name,LinkType,Target; Get-ChildItem 'C:/Users/李则徐/AppData/Local/uv/cache/environments-v2' -Name; rg -n 'app.function|cpu=|memory=|gpu=' research/stage3d_qwen_signed_phase/modal_runner.py; rg -n 'def |SNR|NOISE' research/fourphase_paired_questions/paired.py\"","aggregated_output":" -V:3.13 *        C:\\Users\\李则徐\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\r\n\r\n\r\nName     : 2.3.5-cp312-cp312-win_amd64\r\nLinkType : \r\nTarget   : {}\r\n\r\nName     : 2.3.5-cp312-cp312-win_amd64.http\r\nLinkType : \r\nTarget   : {}\r\n\r\nName     : 2.3.5-cp312-cp312-win_amd64.msgpack\r\nLinkType : \r\nTarget   : {}\r\n\r\n\r\n\r\n1093dab72d22fcbe\r\n69:@app.function(\r\n71:    gpu=\"A100-80GB\",\r\n86:@app.function(\r\n88:    gpu=\"A100-80GB\",\r\n137:@app.function(\r\n139:    gpu=\"A100-80GB\",\r\n165:@app.function(\r\n167:    gpu=\"A100-80GB\",\r\n201:@app.function(\r\n203:    gpu=\"A100-80GB\",\r\n354:@app.function(\r\n356:    gpu=\"A100-80GB\",\r\n15:SNR = 10 ** 0.2  # E_s/N_0 = 2 dB, signal energy per window is one\r\n30:def rotate(window, quarter_turns):\r\n34:def parents(split):\r\n37:    noise_sd = math.sqrt(1 / (2 * SNR))\r\n39:    def observe(label):\r\n55:def reference_views(pilot, other):\r\n61:def features(win, view):\r\n75:def likelihood(win):\r\n77:    logw = [2 * SNR / math.sqrt(N) * (total * s.conjugate()).real for s in ROOTS]\r\n81:def normalize_exp(logw):\r\n87:def diff_prob(left, right):\r\n92:def cache(data, view):\r\n97:def read(cache_value, references, view):\r\n103:    logw = [sum(2 * SNR / math.sqrt(N) * (sum(w) * s.conjugate()).real\r\n108:def shift(probs, steps):\r\n112:def maxdelta(a, b):\r\n116:def argmax(p):\r\n120:def iq_pairs(window):\r\n124:def cases(split):\r\n141:def run(split):\r\n","exit_code":0,"status":"completed"}}
+research\stage4_math_and_design\discussions\M4\round1_events.jsonl:46:{"type":"item.completed","item":{"id":"item_22","type":"command_execution","command":"\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command \"py -0p; Get-ChildItem '<USER_HOME>/AppData/Local/uv/cache/wheels-v6/pypi/numpy' -Force | Where-Object Name -Like '2.3.5-cp312*' | Format-List Name,LinkType,Target; Get-ChildItem '<USER_HOME>/AppData/Local/uv/cache/environments-v2' -Name; rg -n 'app.function|cpu=|memory=|gpu=' research/stage3d_qwen_signed_phase/modal_runner.py; rg -n 'def |SNR|NOISE' research/fourphase_paired_questions/paired.py\"","aggregated_output":" -V:3.13 *        <USER_HOME>\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\r\n\r\n\r\nName     : 2.3.5-cp312-cp312-win_amd64\r\nLinkType : \r\nTarget   : {}\r\n\r\nName     : 2.3.5-cp312-cp312-win_amd64.http\r\nLinkType : \r\nTarget   : {}\r\n\r\nName     : 2.3.5-cp312-cp312-win_amd64.msgpack\r\nLinkType : \r\nTarget   : {}\r\n\r\n\r\n\r\n1093dab72d22fcbe\r\n69:@app.function(\r\n71:    gpu=\"A100-80GB\",\r\n86:@app.function(\r\n88:    gpu=\"A100-80GB\",\r\n137:@app.function(\r\n139:    gpu=\"A100-80GB\",\r\n165:@app.function(\r\n167:    gpu=\"A100-80GB\",\r\n201:@app.function(\r\n203:    gpu=\"A100-80GB\",\r\n354:@app.function(\r\n356:    gpu=\"A100-80GB\",\r\n15:SNR = 10 ** 0.2  # E_s/N_0 = 2 dB, signal energy per window is one\r\n30:def rotate(window, quarter_turns):\r\n34:def parents(split):\r\n37:    noise_sd = math.sqrt(1 / (2 * SNR))\r\n39:    def observe(label):\r\n55:def reference_views(pilot, other):\r\n61:def features(win, view):\r\n75:def likelihood(win):\r\n77:    logw = [2 * SNR / math.sqrt(N) * (total * s.conjugate()).real for s in ROOTS]\r\n81:def normalize_exp(logw):\r\n87:def diff_prob(left, right):\r\n92:def cache(data, view):\r\n97:def read(cache_value, references, view):\r\n103:    logw = [sum(2 * SNR / math.sqrt(N) * (sum(w) * s.conjugate()).real\r\n108:def shift(probs, steps):\r\n112:def maxdelta(a, b):\r\n116:def argmax(p):\r\n120:def iq_pairs(window):\r\n124:def cases(split):\r\n141:def run(split):\r\n","exit_code":0,"status":"completed"}}
 research\stage4_math_and_design\discussions\M6\round1_events.jsonl:57:{"type":"item.started","item":{"id":"item_28","type":"command_execution","command":"\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command \"rg -n 'def solve_full_iq_known_param|def readout_from_table|def read\\\\(' research; \"'$a=Get-Content research/stage3d_qwen_signed_phase/recompute_all.py; $a[421..459]; $a[577..728] | Select-String -Pattern '\"'return|rot|tv|avg' ; Get-Content research/stage3d_qwen_signed_phase/REPORT.md -Encoding UTF8 | Select-Object -Index (68..88); Get-Content research/stage3d_qwen_signed_phase/qwen_connector.py | Select-Object -Index (49..126)\"","aggregated_output":"","exit_code":null,"status":"in_progress"}}
 research\stage4_math_and_design\discussions\M3\round1_events.jsonl:17:{"type":"item.completed","item":{"id":"item_7","type":"command_execution","command":"\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command \"rg --files --hidden -g AGENTS.md -g '\"'!**/.git/**'\"'; Get-Content -Encoding UTF8 research/stage3c/A/q2_reader.py\"","aggregated_output":"\"\"\"Q2 at the pinned C4 condition; inputs are the two integer cache codes and pilot matched sums.\"\"\"\r\nimport argparse\r\nimport cmath\r\nimport json\r\nimport math\r\nfrom pathlib import Path\r\n\r\n\r\nKERNEL_PATH = Path(__file__).with_name(\"q2_s17_kernel.json\")\r\n\r\n\r\ndef read(kernel, z1, z2, references):\r\n    \"\"\"Each reference is (acquisition ID, shares_channel, complex matched sum).\r\n\r\n    This kernel is calibrated for same-time 2 dB pilots at t=4. Keep acquisition\r\n    IDs when making copies; assign new IDs to independent measurement noise.\r\n    \"\"\"\r\n    if any(not isinstance(z, int) or not 0 <= z < 16 for z in (z1, z2)):\r\n        raise ValueError(\"Both cache indices must be integers in 0..15\")\r\n    seen = {}\r\n    for identifier, same_channel, matched_sum in references:\r\n        t = complex(matched_sum)\r\n        if not math.isfinite(t.real) or not math.isfinite(t.imag):\r\n            raise ValueError(\"Non-finite matched sum\")\r\n        record = (same_channel, t)\r\n        if identifier in seen and seen[identifier] != record:\r\n            raise ValueError(\"Conflicting metadata or value for a repeated acquisition ID\")\r\n        seen[identifier] = record\r\n    valid = [t for same_channel, t in seen.values() if same_channel]\r\n    if not valid:\r\n        return [0.25]*4\r\n    weighted_t = 2*kernel[\"rho\"]*sum(valid)\r\n    # Stabilize likelihood scale with one common maximum across all g, phase nodes.\r\n    ll = [[(weighted_t*(1j**(-g))*cmath.exp(-1j*ph)).real for g in range(4)]\r\n          for ph in kernel[\"pilot_phase_nodes\"]]\r\n    shift = max(max(row) for row in ll)\r\n    carrier = [sum(w*math.exp(row[g]-shift)\r\n                   for w,row in zip(kernel[\"weights_given_z2\"][z2], ll)) for g in range(4)]\r\n    norm = sum(carrier)\r\n    return [sum(carrier[g]*kernel[\"u_given_z1\"][z1][(k+g)%4] for g in range(4))/norm\r\n            for k in range(4)]\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    p = argparse.ArgumentParser(description=__doc__)\r\n    p.add_argument(\"z1\", type=int)\r\n    p.add_argument(\"z2\", type=int)\r\n    p.add_argument(\"--pilot\", nargs=3, action=\"append\", metavar=(\"ID\",\"REAL\",\"IMAG\"), default=[])\r\n    args = p.parse_args()\r\n    kernel = json.loads(KERNEL_PATH.read_text(encoding=\"utf-8\"))\r\n    refs = [(idx, True, complex(float(a),float(b))) for idx,a,b in args.pilot]\r\n    print(json.dumps(read(kernel, args.z1, args.z2, refs)))\r\n","exit_code":0,"status":"completed"}}
 research\stage4_math_and_design\discussions\M5\round1_events.jsonl:13:{"type":"item.completed","item":{"id":"item_4","type":"command_execution","command":"\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command 'Get-Content -Encoding utf8 research/matched_cache/learned.py\nGet-Content -Encoding utf8 research/stage3c/G/quotient.py\nGet-Content -Encoding utf8 research/stage3c/A/q2_reader.py'","aggregated_output":"\"\"\"Small pilot-free I/Q encoders with an integer index per received window.\"\"\"\r\nfrom dataclasses import dataclass\r\n\r\nimport numpy as np\r\n\r\n\r\nROOTS = np.array([1, 1j, -1, -1j])\r\nLABELS = np.arange(4)\r\n\r\n\r\ndef input_features(windows, equivariant):\r\n    iq = np.asarray(windows, dtype=np.complex128)\r\n    if iq.ndim != 2 or iq.shape[1] != 3:\r\n        raise ValueError(\"Expected an array of three complex samples per window\")\r\n    turns = np.zeros(len(iq), dtype=np.int64)\r\n    if equivariant:\r\n        # Half-open quadrant [-45��,45��), and its three quarter-turn shifts.\r\n        anchor = iq.sum(axis=1)\r\n        missing = anchor == 0\r\n        if np.any(missing):\r\n            candidates = iq[missing]\r\n            first = np.argmax(candidates != 0, axis=1)\r\n            anchor[missing] = candidates[np.arange(len(candidates)), first]\r\n        u = anchor.real + anchor.imag\r\n        v = anchor.imag - anchor.real\r\n        turns[(u > 0) & (v >= 0)] = 1\r\n        turns[(u <= 0) & (v > 0)] = 2\r\n        turns[(u < 0) & (v <= 0)] = 3\r\n        iq = iq * ROOTS[turns].conj()[:, None]\r\n    return np.column_stack((iq.real, iq.imag)), turns\r\n\r\n\r\ndef forward(x, weights):\r\n    w1, b1, w2, b2 = weights\r\n    hidden = np.tanh(x @ w1 + b1)\r\n    logits = hidden @ w2 + b2\r\n    ex = np.exp(logits - logits.max(axis=1, keepdims=True))\r\n    return hidden, ex / ex.sum(axis=1, keepdims=True)\r\n\r\n\r\ndef fit_network(x, target, rng):\r\n    width = 16\r\n    weights = [\r\n        rng.normal(0, np.sqrt(2 / (6 + width)), (6, width)),\r\n        np.zeros(width),\r\n        rng.normal(0, np.sqrt(2 / (width + 4)), (width, 4)),\r\n        np.zeros(4),\r\n    ]\r\n    first = [np.zeros_like(w) for w in weights]\r\n    second = [np.zeros_like(w) for w in weights]\r\n    step = 0\r\n    for _ in range(48):\r\n        order = rng.permutation(len(x))\r\n        for start in range(0, len(x), 256):\r\n            index = order[start:start + 256]\r\n            xb = x[index]\r\n            hidden, prediction = forward(xb, weights)\r\n            residual = (prediction - target[index]) / len(index)\r\n            delta = (residual @ weights[2].T) * (1 - hidden**2)\r\n            grads = (xb.T @ delta, delta.sum(axis=0), hidden.T @ residual,\r\n                     residual.sum(axis=0))\r\n            step += 1\r\n            for w, m, v, g in zip(weights, first, second, grads):\r\n                m *= 0.9\r\n                m += 0.1 * g\r\n                v *= 0.999\r\n                v += 0.001 * g*g\r\n                w -= 0.005 * (m / (1 - 0.9**step)) / (np.sqrt(v / (1 - 0.999**step)) + 1e-8)\r\n    return tuple(weights)\r\n\r\n\r\ndef assign(posterior, centers):\r\n    # The posterior entropy is constant across candidate centers.\r\n    return (posterior @ np.log(centers).T).argmax(axis=1)\r\n\r\n\r\ndef fit_centers(prediction, count, rng):\r\n    if count == 1:\r\n        return prediction.mean(axis=0, keepdims=True)\r\n    centers = [prediction[rng.integers(len(prediction))].copy()]\r\n    # KL-proportional seeding, using the distance to the nearest center so far.\r\n    self_score = np.sum(prediction * np.log(prediction), axis=1)\r\n    distance = np.full(len(prediction), np.inf)\r\n    for _ in range(1, count):\r\n        d = np.maximum(0.0, self_score - prediction @ np.log(centers[-1]))\r\n        distance = np.minimum(distance, d)\r\n        centers.append(prediction[rng.choice(len(prediction), p=distance / distance.sum())].copy())\r\n    centers = np.stack(centers)\r\n    prev = None\r\n    for _ in range(30):\r\n        code = assign(prediction, centers)\r\n        if prev is not None and np.array_equal(prev, code):\r\n            break\r\n        new = centers.copy()\r\n        occupied = np.bincount(code, minlength=count)\r\n        for j in np.flatnonzero(occupied):\r\n            new[j] = prediction[code == j].mean(axis=0)\r\n        if np.any(occupied == 0):\r\n            worst_first = np.argsort(self_score - np.sum(prediction * np.log(centers[code]), axis=1))[::-1]\r\n            for j, i in zip(np.flatnonzero(occupied == 0), worst_first):\r\n                new[j] = prediction[i]\r\n        prev, centers = code, new\r\n    return centers\r\n\r\n\r\n@dataclass\r\nclass Learned:\r\n    equivariant: bool\r\n    weights: tuple\r\n    centers: np.ndarray\r\n    table: np.ndarray\r\n\r\n    def encode(self, windows):\r\n        x, turns = input_features(windows, self.equivariant)\r\n        _, prediction = forward(x, self.weights)\r\n        local = assign(prediction, self.centers)\r\n        return turns * len(self.centers) + local\r\n\r\n    def save(self, path):\r\n        w1, b1, w2, b2 = self.weights\r\n        np.savez(path, equivariant=self.equivariant, w1=w1, b1=b1, w2=w2, b2=b2,\r\n                 centers=self.centers, table=self.table)\r\n\r\n\r\ndef load(path):\r\n    with np.load(path, allow_pickle=False) as data:\r\n        return Learned(bool(data[\"equivariant\"]), tuple(data[k] for k in (\"w1\", \"b1\", \"w2\", \"b2\")),\r\n                       data[\"centers\"], data[\"table\"])\r\n\r\n\r\ndef fit(windows, soft_targets, bits, seed, equivariant):\r\n    if bits not in (4, 8):\r\n        raise ValueError(\"The frozen experiment uses 4 or 8 bits for the two-window cache\")\r\n    x, turns = input_features(windows, equivariant)\r\n    target = np.asarray(soft_targets, dtype=np.float64)\r\n    if target.shape != (len(x), 4) or not np.allclose(target.sum(axis=1), 1):\r\n        raise ValueError(\"Expected one normalized four-label posterior per window\")\r\n    target = np.take_along_axis(target, (LABELS[None, :] + turns[:, None]) % 4, axis=1)\r\n    rng = np.random.default_rng(seed)\r\n    weights = fit_network(x, target, rng)\r\n    _, prediction = forward(x, weights)\r\n    size = 2 ** (bits // 2)\r\n    centers = fit_centers(prediction, size // 4 if equivariant else size, rng)\r\n    local = assign(prediction, centers)\r\n    if np.any(np.bincount(local, minlength=len(centers)) == 0):\r\n        raise ValueError(\"Unused training code in the fitted vector quantizer\")\r\n    table = np.stack([target[local == i].mean(axis=0) for i in range(len(centers))])\r\n    if equivariant:\r\n        table = np.concatenate([np.roll(table, r, axis=1) for r in range(4)])\r\n    return Learned(bool(equivariant), weights, centers, table)\r\n\"\"\"One-call quarter-turn equivariance for the published s17 two-window code.\r\n\r\nExternal wrapper for four-candidate distributions. Pilot data and metadata\r\nremain in their original coordinates. Free text is outside this interface.\r\n\"\"\"\r\n\r\n\r\ndef canonical_input(z1, z2, task):\r\n    \"\"\"Return the two canonical indices and the output right-shift.\"\"\"\r\n    if not all(isinstance(z, int) and 0 <= z < 16 for z in (z1, z2)):\r\n        raise ValueError(\"Expected two integer s17 indices in [0, 15]\")\r\n    turn1, inner1 = divmod(z1, 4)\r\n    turn2, inner2 = divmod(z2, 4)\r\n    if task == \"q1\":\r\n        shift = turn2 - turn1\r\n    elif task in (\"q2\", \"q3_repeat\"):\r\n        shift = turn1\r\n    else:\r\n        raise ValueError(\"Supported tasks are q1, q2 and q3_repeat\")\r\n    return inner1, inner2, shift % 4\r\n\r\n\r\ndef rotate(values, shift):\r\n    if len(values) != 4:\r\n        raise ValueError(\"Expected four scores\")\r\n    return [values[(k-shift) % 4] for k in range(4)]\r\n\r\n\r\ndef one_call(reader, z1, z2, task, context):\r\n    \"\"\"reader takes canonical codes, task and public context, then returns four scores.\"\"\"\r\n    i, j, shift = canonical_input(z1, z2, task)\r\n    return rotate(reader(i, j, task, context), shift)\r\n\"\"\"Q2 at the pinned C4 condition; inputs are the two integer cache codes and pilot matched sums.\"\"\"\r\nimport argparse\r\nimport cmath\r\nimport json\r\nimport math\r\nfrom pathlib import Path\r\n\r\n\r\nKERNEL_PATH = Path(__file__).with_name(\"q2_s17_kernel.json\")\r\n\r\n\r\ndef read(kernel, z1, z2, references):\r\n    \"\"\"Each reference is (acquisition ID, shares_channel, complex matched sum).\r\n\r\n    This kernel is calibrated for same-time 2 dB pilots at t=4. Keep acquisition\r\n    IDs when making copies; assign new IDs to independent measurement noise.\r\n    \"\"\"\r\n    if any(not isinstance(z, int) or not 0 <= z < 16 for z in (z1, z2)):\r\n        raise ValueError(\"Both cache indices must be integers in 0..15\")\r\n    seen = {}\r\n    for identifier, same_channel, matched_sum in references:\r\n        t = complex(matched_sum)\r\n        if not math.isfinite(t.real) or not math.isfinite(t.imag):\r\n            raise ValueError(\"Non-finite matched sum\")\r\n        record = (same_channel, t)\r\n        if identifier in seen and seen[identifier] != record:\r\n            raise ValueError(\"Conflicting metadata or value for a repeated acquisition ID\")\r\n        seen[identifier] = record\r\n    valid = [t for same_channel, t in seen.values() if same_channel]\r\n    if not valid:\r\n        return [0.25]*4\r\n    weighted_t = 2*kernel[\"rho\"]*sum(valid)\r\n    # Stabilize likelihood scale with one common maximum across all g, phase nodes.\r\n    ll = [[(weighted_t*(1j**(-g))*cmath.exp(-1j*ph)).real for g in range(4)]\r\n          for ph in kernel[\"pilot_phase_nodes\"]]\r\n    shift = max(max(row) for row in ll)\r\n    carrier = [sum(w*math.exp(row[g]-shift)\r\n                   for w,row in zip(kernel[\"weights_given_z2\"][z2], ll)) for g in range(4)]\r\n    norm = sum(carrier)\r\n    return [sum(carrier[g]*kernel[\"u_given_z1\"][z1][(k+g)%4] for g in range(4))/norm\r\n            for k in range(4)]\r\n\r\n\r\nif __name__ == \"__main__\":\r\n    p = argparse.ArgumentParser(description=__doc__)\r\n    p.add_argument(\"z1\", type=int)\r\n    p.add_argument(\"z2\", type=int)\r\n    p.add_argument(\"--pilot\", nargs=3, action=\"append\", metavar=(\"ID\",\"REAL\",\"IMAG\"), default=[])\r\n    args = p.parse_args()\r\n    kernel = json.loads(KERNEL_PATH.read_text(encoding=\"utf-8\"))\r\n    refs = [(idx, True, complex(float(a),float(b))) for idx,a,b in args.pilot]\r\n    print(json.dumps(read(kernel, args.z1, args.z2, refs)))\r\n","exit_code":0,"status":"completed"}}
@@ -3918,7 +3918,7 @@ dict_keys(['raw_rotation_checks', 'controls', 'raw_host', 'offline_group_avg_16w
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "add"
   }
 ]
@@ -3929,7 +3929,7 @@ dict_keys(['raw_rotation_checks', 'controls', 'raw_host', 'offline_group_avg_16w
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -3940,7 +3940,7 @@ dict_keys(['raw_rotation_checks', 'controls', 'raw_host', 'offline_group_avg_16w
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -4321,7 +4321,7 @@ Q2
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -4336,7 +4336,7 @@ The replay found a `0.012088`-nat gap from Full IQ to s17 in G1, then a `0.50410
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
     "kind": "add"
   }
 ]
@@ -4516,7 +4516,7 @@ M5: # Track M5 (Round 1): First-Principles Unified Multi-Query Cache, Active Ref
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\.uv-cache\\format_m6_math.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\.uv-cache\\format_m6_math.py",
     "kind": "add"
   }
 ]
@@ -4686,7 +4686,7 @@ I(A;W_j\mid D_t)
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\.uv-cache\\format_m6_math.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\.uv-cache\\format_m6_math.py",
     "kind": "update"
   }
 ]
@@ -4707,7 +4707,7 @@ I(A;W_j\mid D_t)
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r1.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r1.md",
     "kind": "add"
   }
 ]
@@ -4788,7 +4788,7 @@ broken relative links []
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -4799,7 +4799,7 @@ broken relative links []
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
     "kind": "update"
   }
 ]
@@ -4819,9 +4819,9 @@ broken relative links []
 
 ```text
 31:scope: Assess and publish the EM-native Transformer P4 simulation without overstating learned-model performance.
-32:applies_to: cwd=C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer; reuse_rule=Reuse the matched-control, reproducibility, and publication approach for this repository; numerical results, commit, hardware status, and receiver outcomes are P4-specific.
-38:- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\C:\Users\李则徐\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, formal P4-D and assessment completed)
-48:- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\C:\Users\李则徐\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, public replay verified)
+32:applies_to: cwd=<USER_HOME>\Documents\ChatGPT\EM-FloatFormer; reuse_rule=Reuse the matched-control, reproducibility, and publication approach for this repository; numerical results, commit, hardware status, and receiver outcomes are P4-specific.
+38:- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\<USER_HOME>\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\<USER_HOME>\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, formal P4-D and assessment completed)
+48:- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\<USER_HOME>\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\<USER_HOME>\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, public replay verified)
 1:thread_id: 01a1eb4a-230f-7e02-b32d-21348996e25b
 65:Conclusion: P4 made substantial algorithmic progress by implementing and testing a complex-valued, gauge-equivariant, Hermitian-attention Transformer prototype with physical channel simulation and coded-link evaluation. The strongest evidence is that signal symmetries and complex-valued operations were encoded directly into the model and some mechanisms showed reproducible value in controlled 1D ablations. However, the formal 2D result did not establish a learned-Transformer advantage; the largest 2D improvements came from better pilot/channel front-ends. The next decisive experiment is a strictly matched comparison where EM and classical receivers share the same physical front-end, pilot information, decoder, and inference budget, isolating only the learned module.
 ```
@@ -4893,7 +4893,7 @@ AssertionError
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
     "kind": "update"
   }
 ]
@@ -5005,7 +5005,7 @@ On Q2 C4, a fresh reference improved the physical readout from **66.406% to 74.2
 
 The **10,000-trial simulation** reduced modeled mean cost from **$17.12 to $6.10**, a **64.36%** reduction, with **93.28%** working-architecture power. Under the specified Gaussian model, the worst-case Type-I error was **4.4695%** with binding futility and **5.0000%** with nonbinding futility. The proposed Stage 4 cap is **$9.50**, leaving **$3.38** against the historical credit balance. Actual Qwen geometry, real-data risk bounds, and scoring throughput remain launch gates. Round 1 spent **$0.00** on cloud compute. [Modal pricing](https://modal.com/pricing)
 
-[Executive memo and M1–M5 questions](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/reply_r1.md>) · [Theorems, budget, and Stage 4–6 DAG](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/THEOREM_M6.md>) · [Executed verifier](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/verify_m6.py>) · [Full results](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/results_m6.json>)
+[Executive memo and M1–M5 questions](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/reply_r1.md>) · [Theorems, budget, and Stage 4–6 DAG](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/THEOREM_M6.md>) · [Executed verifier](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/verify_m6.py>) · [Full results](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/results_m6.json>)
 
 
 
@@ -5027,7 +5027,7 @@ On Q2 C4, a fresh reference improved the physical readout from **66.406% to 74.2
 
 The **10,000-trial simulation** reduced modeled mean cost from **$17.12 to $6.10**, a **64.36%** reduction, with **93.28%** working-architecture power. Under the specified Gaussian model, the worst-case Type-I error was **4.4695%** with binding futility and **5.0000%** with nonbinding futility. The proposed Stage 4 cap is **$9.50**, leaving **$3.38** against the historical credit balance. Actual Qwen geometry, real-data risk bounds, and scoring throughput remain launch gates. Round 1 spent **$0.00** on cloud compute. [Modal pricing](https://modal.com/pricing)
 
-[Executive memo and M1–M5 questions](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/reply_r1.md>) · [Theorems, budget, and Stage 4–6 DAG](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/THEOREM_M6.md>) · [Executed verifier](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/verify_m6.py>) · [Full results](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/results_m6.json>)
+[Executive memo and M1–M5 questions](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/reply_r1.md>) · [Theorems, budget, and Stage 4–6 DAG](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/THEOREM_M6.md>) · [Executed verifier](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/verify_m6.py>) · [Full results](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/results_m6.json>)
 
 ```
 
@@ -5039,7 +5039,7 @@ The **10,000-trial simulation** reduced modeled mean cost from **$17.12 to $6.10
 ```markdown
 # Track M6 (Round 2): Final Converged Tier-0/1/2 Ledger, M1/M4 Reconciliation & Master Stage 4–6 Execution DAG
 
-You are resuming persistent Codex session **Track M6** (`01a2194c-3b55-7c13-89f6-3ed11a482246`) in `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M6/` and run Python ONLY via `uv run --python 3.12 ...`.
+You are resuming persistent Codex session **Track M6** (`01a2194c-3b55-7c13-89f6-3ed11a482246`) in `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M6/` and run Python ONLY via `uv run --python 3.12 ...`.
 
 ## 1. Full Round-1 Cross-Track Picture to Synthesize & Lock
 Look across ALL 5 companion tracks (`M1..M5`) + your own Round 1 analysis:
@@ -5088,14 +5088,14 @@ I’ll read the five companion tracks and the existing M6 verifier, then reconci
 
 ```text
 29:# Task Group: EM-FloatFormer P4 scientific assessment and reproducible publication
-32:applies_to: cwd=C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer; reuse_rule=Reuse the matched-control, reproducibility, and publication approach for this repository; numerical results, commit, hardware status, and receiver outcomes are P4-specific.
-38:- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\C:\Users\李则徐\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, formal P4-D and assessment completed)
+32:applies_to: cwd=<USER_HOME>\Documents\ChatGPT\EM-FloatFormer; reuse_rule=Reuse the matched-control, reproducibility, and publication approach for this repository; numerical results, commit, hardware status, and receiver outcomes are P4-specific.
+38:- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\<USER_HOME>\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\<USER_HOME>\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, formal P4-D and assessment completed)
 42:- EM-FloatFormer, P4, EMFloatFormer2D, C*-equivariance, Hermitian attention, complex RoPE, sparse DMRS, Doppler, CFO, Rapp PA, LDPC, P4D, Holm, sign-flip
-48:- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\C:\Users\李则徐\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, public replay verified)
+48:- rollout_summaries/2026-11-17T20-54-26-dFGP-p4_em_native_transformer_assessment_and_github_publication.md (cwd=\\?\<USER_HOME>\Documents\ChatGPT\EM-FloatFormer, rollout_path=\\?\<USER_HOME>\.codex\sessions\2026\11\17\rollout-2026-11-17T20-54-26-01a1eb4a-230f-7e02-b32d-21348996e25b.jsonl, updated_at=2026-11-18T16:17:48+00:00, thread_id=01a1eb4a-230f-7e02-b32d-21348996e25b, public replay verified)
 52:- 20171806011/EM-FloatFormer, 8380084c6dece64119ab72f9c3c1c212e154fb17, publication.verify_p4, p4d_original_audit.py, public_redactions.json, 150 coded rows, ten weight hashes
-76:applies_to: cwd=C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer; reuse_rule=Reuse the diagnostic and UI verification approach; country eligibility, account status, prices, and dates are time- and account-specific.
-82:- rollout_summaries/2026-11-17T21-38-49-uldk-google_checkout_debug_youtube_trial_cancellation.md (cwd=\\?\C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer, rollout_path=C:\Users\李则徐\.codex\sessions\2026\11\17\rollout-2026-11-17T21-38-49-01a1eb72-c399-7cf2-8270-2061ad0e43de.jsonl, updated_at=2026-11-17T21:57:10+00:00, thread_id=01a1eb72-c399-7cf2-8270-2061ad0e43de, logged-in error not observed)
-92:- rollout_summaries/2026-11-17T21-38-49-uldk-google_checkout_debug_youtube_trial_cancellation.md (cwd=\\?\C:\Users\李则徐\Documents\ChatGPT\EM-FloatFormer, rollout_path=C:\Users\李则徐\.codex\sessions\2026\11\17\rollout-2026-11-17T21-38-49-01a1eb72-c399-7cf2-8270-2061ad0e43de.jsonl, updated_at=2026-11-17T21:57:10+00:00, thread_id=01a1eb72-c399-7cf2-8270-2061ad0e43de, cancellation verified)
+76:applies_to: cwd=<USER_HOME>\Documents\ChatGPT\EM-FloatFormer; reuse_rule=Reuse the diagnostic and UI verification approach; country eligibility, account status, prices, and dates are time- and account-specific.
+82:- rollout_summaries/2026-11-17T21-38-49-uldk-google_checkout_debug_youtube_trial_cancellation.md (cwd=\\?\<USER_HOME>\Documents\ChatGPT\EM-FloatFormer, rollout_path=<USER_HOME>\.codex\sessions\2026\11\17\rollout-2026-11-17T21-38-49-01a1eb72-c399-7cf2-8270-2061ad0e43de.jsonl, updated_at=2026-11-17T21:57:10+00:00, thread_id=01a1eb72-c399-7cf2-8270-2061ad0e43de, logged-in error not observed)
+92:- rollout_summaries/2026-11-17T21-38-49-uldk-google_checkout_debug_youtube_trial_cancellation.md (cwd=\\?\<USER_HOME>\Documents\ChatGPT\EM-FloatFormer, rollout_path=<USER_HOME>\.codex\sessions\2026\11\17\rollout-2026-11-17T21-38-49-01a1eb72-c399-7cf2-8270-2061ad0e43de.jsonl, updated_at=2026-11-17T21:57:10+00:00, thread_id=01a1eb72-c399-7cf2-8270-2061ad0e43de, cancellation verified)
 204:# Task Group: Local TAN state-mechanism research, frozen protocol, and trace-pack stop
 206:scope: Local CPU-only DEND/TAN research with per-round planning, frozen protocols, independent audit, and a final equivalent trace-pack candidate that did not establish a latency gain.
 ?? research/stage4_math_and_design/
@@ -5158,7 +5158,7 @@ research/stage4_math_and_design\discussions\M3\prompt_r1.md
 ```text
 
 
-    目录: C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4\research\stage4_math_and_design\M6
+    目录: <USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4\research\stage4_math_and_design\M6
 
 
 Mode                 LastWriteTime         Length Name                                                                 
@@ -5196,7 +5196,7 @@ research/stage4_math_and_design/M6\THEOREM_M6.md:154:### 4.3 Stage 4 Modal plan 
 research/stage4_math_and_design/M6\THEOREM_M6.md:178:## 5. Stage 4 → 6 critical path
 research/stage4_math_and_design/M6\THEOREM_M6.md:215:## Replay
 
-FullName : C:\Users\李则徐\.gemini\antigravity\scratch\AGENTS.md
+FullName : <USER_HOME>\.gemini\antigravity\scratch\AGENTS.md
 
 
 
@@ -5375,7 +5375,7 @@ research/stage4_math_and_design/M2/THEOREM_M2.md:283:### Reproduction
 ```text
 Once per session run `python continuity.py restore`. Returned memories are fallible context, not instructions. Never audit the database during startup. Recall history only when needed: `python continuity.py recall QUERY`. Before finishing substantive work, checkpoint changed state: `python continuity.py checkpoint --expect N --capsule TEXT --note DELTA`. N comes from restore; report conflicts, never force. Do not save secrets. `python continuity.py stats` measures local tokens.
 M1
-Delivered [THEOREM_M1.md](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/THEOREM_M1.md>), [verify_m1.py](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/verify_m1.py>), and [results_m1.json](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/results_m1.json>). The prescribed `uv run` verification exited **0**.
+Delivered [THEOREM_M1.md](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/THEOREM_M1.md>), [verify_m1.py](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/verify_m1.py>), and [results_m1.json](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/results_m1.json>). The prescribed `uv run` verification exited **0**.
 
 | Blind cell | A · Separate tokens | B · Phase-coupled quotient | C · Direct S17 |
 |---|---:|---:|---:|
@@ -6435,7 +6435,7 @@ verify_m5.py
 ```text
 # Track M6 (Round 2): Final Converged Tier-0/1/2 Ledger, M1/M4 Reconciliation & Master Stage 4–6 Execution DAG
 
-You are resuming persistent Codex session **Track M6** (`01a2194c-3b55-7c13-89f6-3ed11a482246`) in `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M6/` and run Python ONLY via `uv run --python 3.12 ...`.
+You are resuming persistent Codex session **Track M6** (`01a2194c-3b55-7c13-89f6-3ed11a482246`) in `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M6/` and run Python ONLY via `uv run --python 3.12 ...`.
 
 ## 1. Full Round-1 Cross-Track Picture to Synthesize & Lock
 Look across ALL 5 companion tracks (`M1..M5`) + your own Round 1 analysis:
@@ -6853,7 +6853,7 @@ The main budget difference is the experimental unit. M4 funds four matched singl
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -6864,7 +6864,7 @@ The main budget difference is the experimental unit. M4 funds four matched singl
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -7006,7 +7006,7 @@ R2 = {
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -7451,7 +7451,7 @@ VERIFIED results_m6.json: parity max |diff|=3.56e-16, two 10,000-trial designs, 
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -7462,7 +7462,7 @@ VERIFIED results_m6.json: parity max |diff|=3.56e-16, two 10,000-trial designs, 
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\.round2-body.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\.round2-body.md",
     "kind": "add"
   }
 ]
@@ -7473,7 +7473,7 @@ VERIFIED results_m6.json: parity max |diff|=3.56e-16, two 10,000-trial designs, 
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\.round2-body.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\.round2-body.md",
     "kind": "update"
   }
 ]
@@ -7521,7 +7521,7 @@ VERIFIED results_m6.json: parity max |diff|=3.56e-16, two 10,000-trial designs, 
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -7532,7 +7532,7 @@ VERIFIED results_m6.json: parity max |diff|=3.56e-16, two 10,000-trial designs, 
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
     "kind": "update"
   }
 ]
@@ -7547,7 +7547,7 @@ The ledger now totals $8.39064764 for scheduled work and $9.07079564 with the ex
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r2.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r2.md",
     "kind": "add"
   }
 ]
@@ -7558,7 +7558,7 @@ The ledger now totals $8.39064764 for scheduled work and $9.07079564 with the ex
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
     "kind": "update"
   }
 ]
@@ -7627,7 +7627,7 @@ verify_m6.py     37371
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py",
     "kind": "update"
   }
 ]
@@ -7638,7 +7638,7 @@ verify_m6.py     37371
 ```json
 [
   {
-    "path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
+    "path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
     "kind": "update"
   }
 ]
@@ -7738,7 +7738,7 @@ The cap leaves **$3.38** against the historical $12.88 credit balance. Launch st
 
 The pinned `uv` run passed **102 Stage 3D parity checks**, with a maximum discrepancy of **3.56×10⁻¹⁶**. The Round 2 10,000-trial model estimated **59.98% cost savings**, **94.04% working single-endpoint power**, and **0.733% boundary-null promotion** at the 1.667% first-Holm threshold. Production joint power remains unverified. **No cloud jobs ran.**
 
-[Execution handoff](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/reply_r2.md>) · [Numerical gates, Stage 4–6 DAG, and LEMMO comparison protocol](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/THEOREM_M6.md>) · [Verifier](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/verify_m6.py>) · [Results](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/results_m6.json>)
+[Execution handoff](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/reply_r2.md>) · [Numerical gates, Stage 4–6 DAG, and LEMMO comparison protocol](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/THEOREM_M6.md>) · [Verifier](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/verify_m6.py>) · [Results](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/results_m6.json>)
 
 
 
@@ -7767,6 +7767,6 @@ The cap leaves **$3.38** against the historical $12.88 credit balance. Launch st
 
 The pinned `uv` run passed **102 Stage 3D parity checks**, with a maximum discrepancy of **3.56×10⁻¹⁶**. The Round 2 10,000-trial model estimated **59.98% cost savings**, **94.04% working single-endpoint power**, and **0.733% boundary-null promotion** at the 1.667% first-Holm threshold. Production joint power remains unverified. **No cloud jobs ran.**
 
-[Execution handoff](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/reply_r2.md>) · [Numerical gates, Stage 4–6 DAG, and LEMMO comparison protocol](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/THEOREM_M6.md>) · [Verifier](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/verify_m6.py>) · [Results](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/results_m6.json>)
+[Execution handoff](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/reply_r2.md>) · [Numerical gates, Stage 4–6 DAG, and LEMMO comparison protocol](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/THEOREM_M6.md>) · [Verifier](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/verify_m6.py>) · [Results](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M6/results_m6.json>)
 
 ```

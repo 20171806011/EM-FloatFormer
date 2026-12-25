@@ -1,6 +1,6 @@
 # Track M1 (Round 2): Cross-Track Convergence — Pure-Host vs Physical-Residual Ablation, 16-Bit/s17 Dual Cache & Real-Data Group Action
 
-You are resuming persistent Codex session **Track M1** (`01a21948-8b7b-7ec0-bb98-65a487a5ce22`) in `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M1/` and run all Python scripts ONLY via `uv run --python 3.12 ...`.
+You are resuming persistent Codex session **Track M1** (`01a21948-8b7b-7ec0-bb98-65a487a5ce22`) in `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M1/` and run all Python scripts ONLY via `uv run --python 3.12 ...`.
 
 ## 1. Cross-Track Summary From Round 1 (M2, M3, M4, M5, M6)
 1. **M2 (Stage 3D Forensics)**: On `blind_q3_scores.npz`, `G1` locked `NLL(zero) - NLL(phase) = +0.035650` splits into `+0.036543` scalar temperature mismatch and **`-0.001017` reverse-conditional KL**; after seedwise scalar recalibration, **`zero` beats `phase` across all 5 cells** (`G1: -0.000893`, `G2: -0.027716`, `G3: -0.000430`, `G4: -0.026351`, `H: -0.003695`), despite `0.3631 nats` signed CFO MI available in `s17`! M2's Stage 4 gate requires post-dev-calibration NLL/Acc/NIG ($\eta_{\min}=0.10$), ECE $\le 0.05$, equivariance defect $\le 10^{-5}$, and fixed-text slot interventions.

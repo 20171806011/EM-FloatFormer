@@ -1,6 +1,6 @@
 ﻿[CmdletBinding()]
 param(
-    [string]$WorktreeRoot = "C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization",
+    [string]$WorktreeRoot = "<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization",
     [string]$Branch = "research/r304-formalization-and-papers",
     [string]$WorkflowFile = "r304-lean-and-audit.yml",
     [string]$ProxyUrl = "http://127.0.0.1:10808",

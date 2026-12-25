@@ -12,7 +12,7 @@ M3 Round 1 is complete. The CPU verifier exited 0 through the requested `uv run`
 
 At pilot times `(1, 7)`, full Brownian pooling reduced NLL versus coherent pooling by **0.000105, 0.018603, and 0.102467 nats** at diffusion `0.05`, `0.20`, and `0.40`. The initial low-diffusion run was inconclusive and is retained alongside the independent 524,288-mother follow-up.
 
-Round 2 questions cover M1’s canonical evidence slots and sector relabeling, M2’s paired fresh-pilot and invariance gates, and M4’s acquisition IDs, clock calibration, and noise estimates. [Executive summary](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M3/reply_r1.md)
+Round 2 questions cover M1’s canonical evidence slots and sector relabeling, M2’s paired fresh-pilot and invariance gates, and M4’s acquisition IDs, clock calibration, and noise estimates. [Executive summary](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M3/reply_r1.md)
 
-[Theorems and design](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M3/THEOREM_M3.md) · [CPU verifier](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M3/verify_m3.py) · [Results](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M3/results_m3.json)
+[Theorems and design](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M3/THEOREM_M3.md) · [CPU verifier](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M3/verify_m3.py) · [Results](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M3/results_m3.json)
 

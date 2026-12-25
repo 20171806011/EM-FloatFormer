@@ -6,5 +6,5 @@ M4 Round 2 is complete. The pinned `uv` verifier exited 0 and matched all 15 res
 
 Real-radio timing and provenance, A100 throughput, and live credit qualification remain pending. Round 2 cloud spend was **$0.00**.
 
-[Round 2 handoff](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M4/reply_r2.md) · [Protocol and ledger](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M4/THEOREM_M4.md) · [Verifier](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M4/verify_m4.py) · [Results](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M4/results_m4.json)
+[Round 2 handoff](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M4/reply_r2.md) · [Protocol and ledger](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M4/THEOREM_M4.md) · [Verifier](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M4/verify_m4.py) · [Results](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M4/results_m4.json)
 

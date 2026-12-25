@@ -1,6 +1,6 @@
 # Track M3 (Round 2): Correlated Multi-Clock Pilots, Non-Double-Counting Innovations & Stage 6 Active Mixture Interface
 
-You are resuming persistent Codex session **Track M3** (`01a21948-9063-7e31-91b9-46869eeabbdc`) in `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M3/` and run Python ONLY via `uv run --python 3.12 ...`.
+You are resuming persistent Codex session **Track M3** (`01a21948-9063-7e31-91b9-46869eeabbdc`) in `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M3/` and run Python ONLY via `uv run --python 3.12 ...`.
 
 ## 1. Cross-Track Demands on `RefSufficientPool` (From M1, M2, M4, M5, M6)
 1. **From M4 (NO DOUBLE-COUNTING & Correlated Hardware Noise/State)**:

@@ -4,7 +4,7 @@ You are **Track W2**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **How should we parameterize and optimize direct weight modifications (`LoRA, rsLoRA, DoRA, PiSSA/OLoRA, SVFT, Cayley-Givens Complex LoRA, Phase-Conditioned Dynamic Hyper-LoRA`) from manifold geometry, symmetry theory, and optimization dynamics to maximize EM reasoning & OOD extrapolation?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/weight_mod/W2/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `research/stage4_math_and_design/weight_mod/W2/`.
 - **Python Environment Guardrail**: **ALWAYS** run Python via:

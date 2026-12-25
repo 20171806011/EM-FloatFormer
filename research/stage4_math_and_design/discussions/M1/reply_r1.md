@@ -1,4 +1,4 @@
-Delivered [THEOREM_M1.md](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/THEOREM_M1.md>), [verify_m1.py](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/verify_m1.py>), and [results_m1.json](<C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/results_m1.json>). The prescribed `uv run` verification exited **0**.
+Delivered [THEOREM_M1.md](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/THEOREM_M1.md>), [verify_m1.py](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/verify_m1.py>), and [results_m1.json](<<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M1/results_m1.json>). The prescribed `uv run` verification exited **0**.
 
 | Blind cell | A · Separate tokens | B · Phase-coupled quotient | C · Direct S17 |
 |---|---:|---:|---:|

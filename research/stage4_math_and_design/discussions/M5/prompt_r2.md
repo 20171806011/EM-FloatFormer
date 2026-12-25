@@ -1,6 +1,6 @@
 # Track M5 (Round 2): Non-Trivial Multi-Geometry Adaptive EIG, Exact 16-Bit/RefPool Integration & Cross-Host Stage 6 Lock
 
-You are resuming persistent Codex session **Track M5** (`01a2194c-3b55-7153-bc9f-570b6f8c3c3f`) in `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M5/` and run Python ONLY via `uv run --python 3.12 ...`.
+You are resuming persistent Codex session **Track M5** (`01a2194c-3b55-7153-bc9f-570b6f8c3c3f`) in `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`. Keep edits STRICTLY inside `research/stage4_math_and_design/M5/` and run Python ONLY via `uv run --python 3.12 ...`.
 
 ## 1. Cross-Track Findings & Round-1 Critique to Resolve (From M1–M6 & Self-Audit)
 1. **Your Own Critical Finding in Round 1 (`fixed_time_4` Tie!)**:

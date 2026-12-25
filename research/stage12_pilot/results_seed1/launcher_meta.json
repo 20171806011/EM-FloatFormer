@@ -6,7 +6,7 @@
   "micro_batch_size": 16,
   "eval_bucket_bs": 32,
   "gate0_decode_steps": 8,
-  "out_dir": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer\\research\\stage12_pilot\\results_seed1",
+  "out_dir": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer\\research\\stage12_pilot\\results_seed1",
   "remote_rc": 0,
   "probe_log": [
     {

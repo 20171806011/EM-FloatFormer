@@ -25,10 +25,10 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 
 DEFAULT_AUTHOR_ROOT = Path(
-    r"C:\Users\李则徐\.gemini\antigravity\scratch\r304_formalization_and_papers"
+    r"<USER_HOME>\.gemini\antigravity\scratch\r304_formalization_and_papers"
 )
 DEFAULT_WORKTREE_ROOT = Path(
-    r"C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization"
+    r"<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-r304-formalization"
 )
 WORKTREE_SUBDIR = Path("research") / "lv5-r304-adaptive-double-read"
 SOURCE_COMMIT = "7e0530139c809a635365b05af8cb982a094f0959"

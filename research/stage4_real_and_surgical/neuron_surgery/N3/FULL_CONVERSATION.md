@@ -17,7 +17,7 @@ You are **Track N3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **From mathematics first, can directly modifying dormant or nullspace-projected "connecting neurons" in an LLM give BETTER `G1` OOD accuracy AND BETTER `PureKL`/`MixKL` Pareto trade-offs than `mode1_surgical_96` and `lemmo_tier_p1` — or do superposition & false dormancy defeat naive dormant-neuron editing?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_real_and_surgical/neuron_surgery/N3/` **ONLY**.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `N3/`. Do NOT run Modal GPU commands.
 - **Python Guardrail**: Run Python **ONLY** via:
@@ -69,7 +69,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
 
 ### Session Init (conversation_id=`ae187adf-d975-4509-aaee-b28c185f6180`, model=`gemini-4-neon-xhigh`)
 
-- CWD: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
+- CWD: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
 
 ### Step `0` (`user_input`, state=`DONE`)
 
@@ -90,7 +90,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py"
       }
     }
   },
@@ -99,7 +99,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py"
       },
       "output": "751 lines, 31829 bytes"
     }
@@ -120,7 +120,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py"
       }
     }
   },
@@ -129,7 +129,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py"
       },
       "output": "1398 lines, 62054 bytes"
     }
@@ -150,7 +150,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surgical_vs_lemmo.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surgical_vs_lemmo.json"
       }
     }
   },
@@ -159,7 +159,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surgical_vs_lemmo.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surgical_vs_lemmo.json"
       },
       "output": "136 lines, 5237 bytes"
     }
@@ -180,7 +180,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synthetic_blind_results.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synthetic_blind_results.json"
       }
     }
   },
@@ -189,7 +189,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synthetic_blind_results.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synthetic_blind_results.json"
       },
       "output": "669 lines, 20413 bytes"
     }
@@ -210,7 +210,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md"
       }
     }
   },
@@ -219,7 +219,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md"
       },
       "output": "118 lines, 24152 bytes"
     }
@@ -251,7 +251,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "parameters": {
         "CommandLine": "Get-ChildItem -Recurse -Depth 2 research/stage4_real_and_surgical | Select-Object FullName, Mode"
       },
-      "output": "Created At: 2026-11-27T02:49:08Z\nCompleted At: 2026-11-27T02:49:11Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results               \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\modal_stage4.py       \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\packet_c16.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py    \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\real_sdr_and_stage6...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\real_sdr_causal.py    \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\sdr_real_pipeline.py  \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py   \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\test_stage4_cpu.py    \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py  \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\__init__.py           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\run_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\p...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\p...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\p...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\p...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384s...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surg...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\pilot_69ste...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synt...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_v...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_v...\r\n\r\n\r\n"
+      "output": "Created At: 2026-11-27T02:49:08Z\nCompleted At: 2026-11-27T02:49:11Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results               \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\modal_stage4.py       \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\packet_c16.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py    \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\real_sdr_and_stage6...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\real_sdr_causal.py    \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\sdr_real_pipeline.py  \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py   \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\test_stage4_cpu.py    \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py  \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\__init__.py           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\run_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\p...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\p...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\p...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\p...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384s...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surg...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\pilot_69ste...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synt...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_v...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_v...\r\n\r\n\r\n"
     }
   }
 ]
@@ -275,7 +275,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 450,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py",
         "StartLine": 1
       }
     }
@@ -286,7 +286,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 450,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py",
         "StartLine": 1
       },
       "output": "663 lines, 29930 bytes"
@@ -309,7 +309,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 500,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py",
         "StartLine": 1
       }
     }
@@ -320,7 +320,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 500,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py",
         "StartLine": 1
       },
       "output": "1061 lines, 45603 bytes"
@@ -343,7 +343,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 400,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
         "StartLine": 1
       }
     }
@@ -354,7 +354,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 400,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
         "StartLine": 1
       },
       "output": "459 lines, 79328 bytes"
@@ -377,7 +377,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 400,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
         "StartLine": 1
       }
     }
@@ -388,7 +388,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 400,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
         "StartLine": 1
       },
       "output": "340 lines, 47252 bytes"
@@ -444,7 +444,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe_4b.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe_4b.json"
       }
     }
   },
@@ -453,7 +453,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe_4b.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe_4b.json"
       },
       "output": "38 lines, 1095 bytes"
     }
@@ -474,7 +474,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_voi_readout_384.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_voi_readout_384.json"
       }
     }
   },
@@ -483,7 +483,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_voi_readout_384.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_voi_readout_384.json"
       },
       "output": "100 lines, 3676 bytes"
     }
@@ -505,7 +505,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 663,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py",
         "StartLine": 451
       }
     }
@@ -516,7 +516,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 663,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py",
         "StartLine": 451
       },
       "output": "663 lines, 29930 bytes"
@@ -539,7 +539,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 200,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM_W2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM_W2.md",
         "StartLine": 1
       }
     }
@@ -550,7 +550,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "name": "read_file",
       "parameters": {
         "EndLine": 200,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM_W2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM_W2.md",
         "StartLine": 1
       },
       "output": "482 lines, 88408 bytes"
@@ -610,7 +610,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384step_4arms.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384step_4arms.json"
       }
     }
   },
@@ -619,7 +619,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384step_4arms.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384step_4arms.json"
       },
       "output": "182 lines, 7927 bytes"
     }
@@ -647,7 +647,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -656,7 +656,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -680,7 +680,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -689,7 +689,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -720,7 +720,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Created At: 2026-11-27T03:00:14Z\nCompleted At: 2026-11-27T03:00:24Z\nCommand exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1765, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1743, in main\r\n    b2 = run_block2_swiglu_kl_bounds()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 539, in run_block2_swiglu_kl_bounds\r\n    assert curves[\"antipodal_nullspace_swiglu\"][idx_01] <= curves[\"single_nullspace_swiglu_2x\"][idx_01]\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+      "output": "Created At: 2026-11-27T03:00:14Z\nCompleted At: 2026-11-27T03:00:24Z\nCommand exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1765, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1743, in main\r\n    b2 = run_block2_swiglu_kl_bounds()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 539, in run_block2_swiglu_kl_bounds\r\n    assert curves[\"antipodal_nullspace_swiglu\"][idx_01] <= curves[\"single_nullspace_swiglu_2x\"][idx_01]\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
     }
   }
 ]
@@ -743,7 +743,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -752,7 +752,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -783,7 +783,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Created At: 2026-11-27T03:00:43Z\nCompleted At: 2026-11-27T03:00:53Z\nCommand exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1770, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1748, in main\r\n    b2 = run_block2_swiglu_kl_bounds()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 622, in run_block2_swiglu_kl_bounds\r\n    assert memit_ood_mse > 0.01, \"Frozen-key MEMIT must fail OOD bilinear phase rotation!\"\r\n           ^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Frozen-key MEMIT must fail OOD bilinear phase rotation!\r\n"
+      "output": "Created At: 2026-11-27T03:00:43Z\nCompleted At: 2026-11-27T03:00:53Z\nCommand exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1770, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1748, in main\r\n    b2 = run_block2_swiglu_kl_bounds()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 622, in run_block2_swiglu_kl_bounds\r\n    assert memit_ood_mse > 0.01, \"Frozen-key MEMIT must fail OOD bilinear phase rotation!\"\r\n           ^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Frozen-key MEMIT must fail OOD bilinear phase rotation!\r\n"
     }
   }
 ]
@@ -806,7 +806,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -815,7 +815,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -846,7 +846,7 @@ Think deeply and verify every theorem numerically. Keep all outputs strictly ins
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1=59.77% / 1.0811\r\n\r\n  Arm                            | Params |      G1 Acc/NLL | G3 Acc | G5 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  59.8% / 1.0950 |  55.5% |   6.6% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  59.8% / 1.0936 |  55.5% |   6.6% | 9.94e-04 (0.306) | 1.65e-03 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  59.8% / 1.0933 |  55.5% |   6.6% | 3.66e-03 (2.144) | 3.56e-03 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  59.8% / 1.0934 |  55.5% |   6.6% | 0.00e+00 (0.000) | 4.51e-04 [PASS]\r\n  5_nullspace_single_swiglu      |  10582 |  59.8% / 1.0880 |  55.5% |   8.6% | 0.00e+00 (0.000) | 5.66e-04 [PASS]\r\n  6_spec_cayley_antipodal_lin    |  10582 |  59.8% / 1.0884 |  55.5% |   8.6% | 0.00e+00 (0.000) | 4.50e-04 [PASS]\r\n  7_pareto_optimal_al_hinge      |  10714 |  59.8% / 1.0897 |  55.5% |   6.6% | 0.00e+00 (0.000) | 9.73e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=59.8%/1.093', 'MixKL=8.41e-04'), (2.5, 'G1=59.8%/1.093', 'MixKL=4.51e-04'), (10.0, 'G1=59.8%/1.093', 'MixKL=1.39e-04'), (40.0, 'G1=59.8%/1.093', 'MixKL=2.95e-05')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=59.8%/1.090', 'MixKL=1.07e-03'), (0.0004, 'G1=59.8%/1.090', 'MixKL=9.73e-04'), (0.0008, 'G1=59.8%/1.090', 'MixKL=1.03e-03'), (0.002, 'G1=59.8%/1.090', 'MixKL=1.07e-03')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1777, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1757, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1730, in run_block4_pareto_benchmark\r\n    assert r_m1[\"mix_kl\"] > 1e-3, f\"Expected mode1_surgical_repro MixKL > 1e-3, got {r_m1['mix_kl']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected mode1_surgical_repro MixKL > 1e-3, got 0.00045080830670539375\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1=59.77% / 1.0811\r\n\r\n  Arm                            | Params |      G1 Acc/NLL | G3 Acc | G5 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  59.8% / 1.0950 |  55.5% |   6.6% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  59.8% / 1.0936 |  55.5% |   6.6% | 9.94e-04 (0.306) | 1.65e-03 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  59.8% / 1.0933 |  55.5% |   6.6% | 3.66e-03 (2.144) | 3.56e-03 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  59.8% / 1.0934 |  55.5% |   6.6% | 0.00e+00 (0.000) | 4.51e-04 [PASS]\r\n  5_nullspace_single_swiglu      |  10582 |  59.8% / 1.0880 |  55.5% |   8.6% | 0.00e+00 (0.000) | 5.66e-04 [PASS]\r\n  6_spec_cayley_antipodal_lin    |  10582 |  59.8% / 1.0884 |  55.5% |   8.6% | 0.00e+00 (0.000) | 4.50e-04 [PASS]\r\n  7_pareto_optimal_al_hinge      |  10714 |  59.8% / 1.0897 |  55.5% |   6.6% | 0.00e+00 (0.000) | 9.73e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=59.8%/1.093', 'MixKL=8.41e-04'), (2.5, 'G1=59.8%/1.093', 'MixKL=4.51e-04'), (10.0, 'G1=59.8%/1.093', 'MixKL=1.39e-04'), (40.0, 'G1=59.8%/1.093', 'MixKL=2.95e-05')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=59.8%/1.090', 'MixKL=1.07e-03'), (0.0004, 'G1=59.8%/1.090', 'MixKL=9.73e-04'), (0.0008, 'G1=59.8%/1.090', 'MixKL=1.03e-03'), (0.002, 'G1=59.8%/1.090', 'MixKL=1.07e-03')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1777, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1757, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1730, in run_block4_pareto_benchmark\r\n    assert r_m1[\"mix_kl\"] > 1e-3, f\"Expected mode1_surgical_repro MixKL > 1e-3, got {r_m1['mix_kl']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected mode1_surgical_repro MixKL > 1e-3, got 0.00045080830670539375\r\n"
     }
   }
 ]
@@ -895,7 +895,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
         "Action": "status",
         "TaskId": "ae187adf-d975-4509-aaee-b28c185f6180/task-34"
       },
-      "output": "Created At: 2026-11-27T03:04:53Z\nCompleted At: 2026-11-27T03:04:53Z\nTask: ae187adf-d975-4509-aaee-b28c185f6180/task-34\nStatus: RUNNING\nLog: file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/tasks/task-34.log\n"
+      "output": "Created At: 2026-11-27T03:04:53Z\nCompleted At: 2026-11-27T03:04:53Z\nTask: ae187adf-d975-4509-aaee-b28c185f6180/task-34\nStatus: RUNNING\nLog: <USER_HOME>/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/tasks/task-34.log\n"
     }
   }
 ]
@@ -921,7 +921,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\tasks\\task-34.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\tasks\\task-34.log"
       }
     }
   },
@@ -930,7 +930,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\tasks\\task-34.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\tasks\\task-34.log"
       }
     }
   }
@@ -989,7 +989,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -998,7 +998,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1018,7 +1018,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1027,7 +1027,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1047,7 +1047,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1056,7 +1056,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1083,7 +1083,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1092,7 +1092,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1112,7 +1112,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1121,7 +1121,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1141,7 +1141,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1150,7 +1150,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1170,7 +1170,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1179,7 +1179,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1199,7 +1199,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1208,7 +1208,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1243,7 +1243,7 @@ Running `verify_n3.py` through all four verification blocks (geometry & paramete
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1=59.77% / 1.0811\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1790, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1770, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1629, in run_block4_pareto_benchmark\r\n    assert float((chk_full - chk_cached).abs().max().item()) == 0.0\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1=59.77% / 1.0811\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1790, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1770, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1629, in run_block4_pareto_benchmark\r\n    assert float((chk_full - chk_cached).abs().max().item()) == 0.0\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
     }
   }
 ]
@@ -1279,7 +1279,7 @@ Running the optimized `verify_n3.py` (with Mode-I Layer-1 activation caching, ba
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1288,7 +1288,7 @@ Running the optimized `verify_n3.py` (with Mode-I Layer-1 activation caching, ba
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1370,7 +1370,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
         "Action": "status",
         "TaskId": "ae187adf-d975-4509-aaee-b28c185f6180/task-60"
       },
-      "output": "Created At: 2026-11-27T03:12:18Z\nCompleted At: 2026-11-27T03:12:18Z\nTask: ae187adf-d975-4509-aaee-b28c185f6180/task-60\nStatus: RUNNING\nLog: file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/tasks/task-60.log\nLog output:\n<truncated 57 lines>\n   G1 Acc/NLL | G3 Acc | G5 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  59.8% / 1.1495 |  55.5% |   6.6% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  59.8% / 1.1120 |  55.5% |   6.6% | 1.97e-03 (0.460) | 3.08e-03 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  59.8% / 1.1142 |  55.5% |   6.6% | 6.21e-03 (1.161) | 7.66e-03 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  59.8% / 1.1079 |  55.5% |   6.6% | 0.00e+00 (0.000) | 4.76e-04 [PASS]\r\n  5_nullspace_single_swiglu      |   6614 |  59.8% / 1.1080 |  55.5% |   6.6% | 0.00e+00 (0.000) | 4.82e-04 [PASS]\r\n  6_spec_cayley_antipodal_lin    |   6614 |  59.8% / 1.1095 |  55.5% |   6.6% | 0.00e+00 (0.000) | 4.55e-04 [PASS]\r\n  7_pareto_optimal_al_hinge      |   6746 |  59.8% / 1.1123 |  55.5% |   6.6% | 0.00e+00 (0.000) | 5.87e-04 [PASS]\r\n\nLast progress: 59s ago\n"
+      "output": "Created At: 2026-11-27T03:12:18Z\nCompleted At: 2026-11-27T03:12:18Z\nTask: ae187adf-d975-4509-aaee-b28c185f6180/task-60\nStatus: RUNNING\nLog: <USER_HOME>/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/tasks/task-60.log\nLog output:\n<truncated 57 lines>\n   G1 Acc/NLL | G3 Acc | G5 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  59.8% / 1.1495 |  55.5% |   6.6% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  59.8% / 1.1120 |  55.5% |   6.6% | 1.97e-03 (0.460) | 3.08e-03 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  59.8% / 1.1142 |  55.5% |   6.6% | 6.21e-03 (1.161) | 7.66e-03 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  59.8% / 1.1079 |  55.5% |   6.6% | 0.00e+00 (0.000) | 4.76e-04 [PASS]\r\n  5_nullspace_single_swiglu      |   6614 |  59.8% / 1.1080 |  55.5% |   6.6% | 0.00e+00 (0.000) | 4.82e-04 [PASS]\r\n  6_spec_cayley_antipodal_lin    |   6614 |  59.8% / 1.1095 |  55.5% |   6.6% | 0.00e+00 (0.000) | 4.55e-04 [PASS]\r\n  7_pareto_optimal_al_hinge      |   6746 |  59.8% / 1.1123 |  55.5% |   6.6% | 0.00e+00 (0.000) | 5.87e-04 [PASS]\r\n\nLast progress: 59s ago\n"
     }
   }
 ]
@@ -1389,7 +1389,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\tasks\\task-60.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\tasks\\task-60.log"
       }
     }
   },
@@ -1398,7 +1398,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\tasks\\task-60.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\tasks\\task-60.log"
       },
       "output": "65 lines, 5955 bytes"
     }
@@ -1455,7 +1455,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1464,7 +1464,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1484,7 +1484,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1493,7 +1493,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1513,7 +1513,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1522,7 +1522,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1542,7 +1542,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1551,7 +1551,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1578,7 +1578,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1587,7 +1587,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1618,7 +1618,7 @@ Waiting for `verify_n3.py` (`task-60`) to complete the 7-arm Pareto benchmark an
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1=60.94% / 1.0752\r\n\r\n  Arm                            | Params |      G1 Acc/NLL | G3 Acc | G5 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  25.2% / 1.3551 |  27.0% |   5.5% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  58.0% / 1.1354 |  49.2% |   7.0% | 1.90e-02 (1.292) | 1.84e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1483 |  56.2% |   7.0% | 2.96e-02 (3.150) | 3.37e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  57.4% / 1.1414 |  49.2% |   7.0% | 0.00e+00 (0.000) | 2.65e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6808 |  59.6% / 1.1391 |  50.8% |   7.4% | 0.00e+00 (0.000) | 2.95e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6808 |  59.6% / 1.1405 |  50.4% |   7.4% | 0.00e+00 (0.000) | 2.44e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6940 |  57.2% / 1.1434 |  49.6% |   8.2% | 0.00e+00 (0.000) | 3.13e-03 [FAIL]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=57.4%/1.140', 'MixKL=3.81e-03'), (2.5, 'G1=57.4%/1.141', 'MixKL=2.65e-03'), (20.0, 'G1=57.4%/1.143', 'MixKL=1.35e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=57.2%/1.144', 'MixKL=2.97e-03'), (0.0004, 'G1=57.2%/1.143', 'MixKL=3.28e-03'), (0.001, 'G1=57.2%/1.145', 'MixKL=3.78e-03')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1820, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1800, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1776, in run_block4_pareto_benchmark\r\n    assert r_n3[\"passes_mix_1e3\"], f\"Track N3 must pass MixKL <= 1e-3, got {r_n3['mix_kl']}\"\r\n           ~~~~^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 must pass MixKL <= 1e-3, got 0.0031286598548095784\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1=60.94% / 1.0752\r\n\r\n  Arm                            | Params |      G1 Acc/NLL | G3 Acc | G5 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  25.2% / 1.3551 |  27.0% |   5.5% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  58.0% / 1.1354 |  49.2% |   7.0% | 1.90e-02 (1.292) | 1.84e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1483 |  56.2% |   7.0% | 2.96e-02 (3.150) | 3.37e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  57.4% / 1.1414 |  49.2% |   7.0% | 0.00e+00 (0.000) | 2.65e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6808 |  59.6% / 1.1391 |  50.8% |   7.4% | 0.00e+00 (0.000) | 2.95e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6808 |  59.6% / 1.1405 |  50.4% |   7.4% | 0.00e+00 (0.000) | 2.44e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6940 |  57.2% / 1.1434 |  49.6% |   8.2% | 0.00e+00 (0.000) | 3.13e-03 [FAIL]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=57.4%/1.140', 'MixKL=3.81e-03'), (2.5, 'G1=57.4%/1.141', 'MixKL=2.65e-03'), (20.0, 'G1=57.4%/1.143', 'MixKL=1.35e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=57.2%/1.144', 'MixKL=2.97e-03'), (0.0004, 'G1=57.2%/1.143', 'MixKL=3.28e-03'), (0.001, 'G1=57.2%/1.145', 'MixKL=3.78e-03')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1820, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1800, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1776, in run_block4_pareto_benchmark\r\n    assert r_n3[\"passes_mix_1e3\"], f\"Track N3 must pass MixKL <= 1e-3, got {r_n3['mix_kl']}\"\r\n           ~~~~^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 must pass MixKL <= 1e-3, got 0.0031286598548095784\r\n"
     }
   }
 ]
@@ -1654,7 +1654,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1663,7 +1663,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1683,7 +1683,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1692,7 +1692,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1712,7 +1712,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1721,7 +1721,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1741,7 +1741,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1750,7 +1750,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1770,7 +1770,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1779,7 +1779,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1810,7 +1810,7 @@ Running `verify_n3.py` (`task-76`) with the full 16-state $C_4 \times SO(2)$ bil
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1=60.94% / 1.0752\r\n\r\n  Arm                            | Params |      G1 Acc/NLL | G3 Acc | G5 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  29.3% |   5.9% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  56.2% |   9.8% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  54.3% |   9.8% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  55.9% |   9.8% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   7576 |  60.9% / 1.1176 |  56.2% |   5.9% | 0.00e+00 (0.000) | 1.29e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   7576 |  60.9% / 1.1160 |  56.2% |   7.4% | 0.00e+00 (0.000) | 1.79e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   7708 |  60.9% / 1.1197 |  56.2% |   7.8% | 0.00e+00 (0.000) | 8.86e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.122', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.123', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.125', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.120', 'MixKL=8.11e-04'), (0.0004, 'G1=60.9%/1.120', 'MixKL=1.16e-03'), (0.001, 'G1=60.9%/1.120', 'MixKL=1.77e-03')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1893, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1873, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1850, in run_block4_pareto_benchmark\r\n    assert r_n3[\"G1_acc\"] > r_m1[\"G1_acc\"], f\"Track N3 G1_acc {r_n3['G1_acc']} must beat mode1 {r_m1['G1_acc']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 G1_acc 0.609375 must beat mode1 0.609375\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1=60.94% / 1.0752\r\n\r\n  Arm                            | Params |      G1 Acc/NLL | G3 Acc | G5 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  29.3% |   5.9% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  56.2% |   9.8% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  54.3% |   9.8% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  55.9% |   9.8% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   7576 |  60.9% / 1.1176 |  56.2% |   5.9% | 0.00e+00 (0.000) | 1.29e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   7576 |  60.9% / 1.1160 |  56.2% |   7.4% | 0.00e+00 (0.000) | 1.79e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   7708 |  60.9% / 1.1197 |  56.2% |   7.8% | 0.00e+00 (0.000) | 8.86e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.122', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.123', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.125', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.120', 'MixKL=8.11e-04'), (0.0004, 'G1=60.9%/1.120', 'MixKL=1.16e-03'), (0.001, 'G1=60.9%/1.120', 'MixKL=1.77e-03')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1893, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1873, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1850, in run_block4_pareto_benchmark\r\n    assert r_n3[\"G1_acc\"] > r_m1[\"G1_acc\"], f\"Track N3 G1_acc {r_n3['G1_acc']} must beat mode1 {r_m1['G1_acc']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 G1_acc 0.609375 must beat mode1 0.609375\r\n"
     }
   }
 ]
@@ -1849,7 +1849,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1858,7 +1858,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1878,7 +1878,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1887,7 +1887,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1907,7 +1907,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1916,7 +1916,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1936,7 +1936,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1945,7 +1945,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -1965,7 +1965,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -1974,7 +1974,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2005,7 +2005,7 @@ Running `verify_n3.py` (`task-85`) with the anisotropic lexical spectrum, 1-pass
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=54.88% / 1.1194\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  20.9% / 1.4463 |  27.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1271 |  49.2% / 1.3148 |  59.4% | 1.96e-02 (1.603) | 1.43e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1195 |  52.1% / 1.2977 |  58.6% | 2.55e-02 (2.497) | 3.49e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1194 |  50.0% / 1.3089 |  58.6% | 0.00e+00 (0.000) | 6.04e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5076 |  60.9% / 1.1411 |  49.8% / 1.3211 |  59.4% | 0.00e+00 (0.000) | 4.74e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5076 |  60.9% / 1.1503 |  52.1% / 1.3367 |  56.2% | 0.00e+00 (0.000) | 5.05e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5208 |  60.9% / 1.1478 |  44.5% / 1.3593 |  48.0% | 0.00e+00 (0.000) | 1.40e-03 [FAIL]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1186', 'MixKL=8.72e-03'), (2.5, 'G1=60.9%/1.1194', 'MixKL=6.04e-03'), (20.0, 'G1=60.9%/1.1231', 'MixKL=2.98e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1485', 'MixKL=1.53e-03'), (0.0002, 'G1=60.9%/1.1478', 'MixKL=1.40e-03'), (0.0006, 'G1=60.9%/1.1470', 'MixKL=2.78e-03')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1898, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1878, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1855, in run_block4_pareto_benchmark\r\n    assert r_n3[\"passes_mix_1e3\"], f\"Track N3 must pass MixKL <= 1e-3, got {r_n3['mix_kl']}\"\r\n           ~~~~^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 must pass MixKL <= 1e-3, got 0.0013969933195142874\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=54.88% / 1.1194\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  20.9% / 1.4463 |  27.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1271 |  49.2% / 1.3148 |  59.4% | 1.96e-02 (1.603) | 1.43e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1195 |  52.1% / 1.2977 |  58.6% | 2.55e-02 (2.497) | 3.49e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1194 |  50.0% / 1.3089 |  58.6% | 0.00e+00 (0.000) | 6.04e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5076 |  60.9% / 1.1411 |  49.8% / 1.3211 |  59.4% | 0.00e+00 (0.000) | 4.74e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5076 |  60.9% / 1.1503 |  52.1% / 1.3367 |  56.2% | 0.00e+00 (0.000) | 5.05e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5208 |  60.9% / 1.1478 |  44.5% / 1.3593 |  48.0% | 0.00e+00 (0.000) | 1.40e-03 [FAIL]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1186', 'MixKL=8.72e-03'), (2.5, 'G1=60.9%/1.1194', 'MixKL=6.04e-03'), (20.0, 'G1=60.9%/1.1231', 'MixKL=2.98e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1485', 'MixKL=1.53e-03'), (0.0002, 'G1=60.9%/1.1478', 'MixKL=1.40e-03'), (0.0006, 'G1=60.9%/1.1470', 'MixKL=2.78e-03')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1898, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1878, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1855, in run_block4_pareto_benchmark\r\n    assert r_n3[\"passes_mix_1e3\"], f\"Track N3 must pass MixKL <= 1e-3, got {r_n3['mix_kl']}\"\r\n           ~~~~^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 must pass MixKL <= 1e-3, got 0.0013969933195142874\r\n"
     }
   }
 ]
@@ -2041,7 +2041,7 @@ Running the parameter-matched `verify_n3.py` (`task-95`, adding `G1_hard` $|\the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2050,7 +2050,7 @@ Running the parameter-matched `verify_n3.py` (`task-95`, adding `G1_hard` $|\the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2070,7 +2070,7 @@ Running the parameter-matched `verify_n3.py` (`task-95`, adding `G1_hard` $|\the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2079,7 +2079,7 @@ Running the parameter-matched `verify_n3.py` (`task-95`, adding `G1_hard` $|\the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2099,7 +2099,7 @@ Running the parameter-matched `verify_n3.py` (`task-95`, adding `G1_hard` $|\the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2108,7 +2108,7 @@ Running the parameter-matched `verify_n3.py` (`task-95`, adding `G1_hard` $|\the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2128,7 +2128,7 @@ Running the parameter-matched `verify_n3.py` (`task-95`, adding `G1_hard` $|\the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2137,7 +2137,7 @@ Running the parameter-matched `verify_n3.py` (`task-95`, adding `G1_hard` $|\the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2168,7 +2168,7 @@ Running the parameter-matched `verify_n3.py` (`task-95`, adding `G1_hard` $|\the
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=54.88% / 1.1194\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  20.9% / 1.4463 |  27.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1271 |  49.2% / 1.3148 |  59.4% | 1.96e-02 (1.603) | 1.43e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1195 |  52.1% / 1.2977 |  58.6% | 2.55e-02 (2.497) | 3.49e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1194 |  50.0% / 1.3089 |  58.6% | 0.00e+00 (0.000) | 6.04e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5268 |  60.9% / 1.1292 |  53.5% / 1.3071 |  59.4% | 0.00e+00 (0.000) | 5.71e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5268 |  60.9% / 1.1232 |  52.1% / 1.3066 |  59.4% | 0.00e+00 (0.000) | 5.24e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5270 |  60.9% / 1.1374 |  46.5% / 1.3323 |  53.5% | 0.00e+00 (0.000) | 2.92e-03 [FAIL]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1186', 'MixKL=8.72e-03'), (2.5, 'G1=60.9%/1.1194', 'MixKL=6.04e-03'), (20.0, 'G1=60.9%/1.1231', 'MixKL=2.98e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1380', 'MixKL=2.68e-03'), (0.0002, 'G1=60.9%/1.1374', 'MixKL=2.92e-03'), (0.0006, 'G1=60.9%/1.1373', 'MixKL=4.64e-03')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1912, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1892, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1869, in run_block4_pareto_benchmark\r\n    assert r_n3[\"passes_mix_1e3\"], f\"Track N3 must pass MixKL <= 1e-3, got {r_n3['mix_kl']}\"\r\n           ~~~~^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 must pass MixKL <= 1e-3, got 0.0029230718109885044\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=54.88% / 1.1194\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  20.9% / 1.4463 |  27.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1271 |  49.2% / 1.3148 |  59.4% | 1.96e-02 (1.603) | 1.43e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1195 |  52.1% / 1.2977 |  58.6% | 2.55e-02 (2.497) | 3.49e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1194 |  50.0% / 1.3089 |  58.6% | 0.00e+00 (0.000) | 6.04e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5268 |  60.9% / 1.1292 |  53.5% / 1.3071 |  59.4% | 0.00e+00 (0.000) | 5.71e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5268 |  60.9% / 1.1232 |  52.1% / 1.3066 |  59.4% | 0.00e+00 (0.000) | 5.24e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5270 |  60.9% / 1.1374 |  46.5% / 1.3323 |  53.5% | 0.00e+00 (0.000) | 2.92e-03 [FAIL]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1186', 'MixKL=8.72e-03'), (2.5, 'G1=60.9%/1.1194', 'MixKL=6.04e-03'), (20.0, 'G1=60.9%/1.1231', 'MixKL=2.98e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1380', 'MixKL=2.68e-03'), (0.0002, 'G1=60.9%/1.1374', 'MixKL=2.92e-03'), (0.0006, 'G1=60.9%/1.1373', 'MixKL=4.64e-03')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1912, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1892, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1869, in run_block4_pareto_benchmark\r\n    assert r_n3[\"passes_mix_1e3\"], f\"Track N3 must pass MixKL <= 1e-3, got {r_n3['mix_kl']}\"\r\n           ~~~~^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 must pass MixKL <= 1e-3, got 0.0029230718109885044\r\n"
     }
   }
 ]
@@ -2204,7 +2204,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2213,7 +2213,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2233,7 +2233,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2242,7 +2242,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2262,7 +2262,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2271,7 +2271,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2291,7 +2291,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2300,7 +2300,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2320,7 +2320,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2329,7 +2329,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2349,7 +2349,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2358,7 +2358,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2378,7 +2378,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2387,7 +2387,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2407,7 +2407,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2416,7 +2416,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2436,7 +2436,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2445,7 +2445,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2476,7 +2476,7 @@ Running `verify_n3.py` (`task-103`) with `r_qkv = 2`, $SO(2)$-invariant calibrat
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  49.0% / 1.3456 |  56.2% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  40.8% / 1.3743 |  55.9% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5268 |  60.9% / 1.1284 |  51.2% / 1.3616 |  56.2% | 0.00e+00 (0.000) | 1.17e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5268 |  60.9% / 1.1254 |  49.0% / 1.3666 |  56.2% | 0.00e+00 (0.000) | 1.36e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5270 |  60.9% / 1.1364 |  47.5% / 1.3756 |  55.1% | 0.00e+00 (0.000) | 1.09e-03 [FAIL]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1216', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.1228', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.1250', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1371', 'MixKL=9.67e-04'), (0.0002, 'G1=60.9%/1.1364', 'MixKL=1.09e-03'), (0.0006, 'G1=60.9%/1.1358', 'MixKL=1.54e-03')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1934, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1914, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1891, in run_block4_pareto_benchmark\r\n    assert r_n3[\"passes_mix_1e3\"], f\"Track N3 must pass MixKL <= 1e-3, got {r_n3['mix_kl']}\"\r\n           ~~~~^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 must pass MixKL <= 1e-3, got 0.0010866036401508729\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  49.0% / 1.3456 |  56.2% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  40.8% / 1.3743 |  55.9% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5268 |  60.9% / 1.1284 |  51.2% / 1.3616 |  56.2% | 0.00e+00 (0.000) | 1.17e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5268 |  60.9% / 1.1254 |  49.0% / 1.3666 |  56.2% | 0.00e+00 (0.000) | 1.36e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5270 |  60.9% / 1.1364 |  47.5% / 1.3756 |  55.1% | 0.00e+00 (0.000) | 1.09e-03 [FAIL]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1216', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.1228', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.1250', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1371', 'MixKL=9.67e-04'), (0.0002, 'G1=60.9%/1.1364', 'MixKL=1.09e-03'), (0.0006, 'G1=60.9%/1.1358', 'MixKL=1.54e-03')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1934, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1914, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1891, in run_block4_pareto_benchmark\r\n    assert r_n3[\"passes_mix_1e3\"], f\"Track N3 must pass MixKL <= 1e-3, got {r_n3['mix_kl']}\"\r\n           ~~~~^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 must pass MixKL <= 1e-3, got 0.0010866036401508729\r\n"
     }
   }
 ]
@@ -2515,7 +2515,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2524,7 +2524,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2544,7 +2544,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2553,7 +2553,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2573,7 +2573,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2582,7 +2582,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2602,7 +2602,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2611,7 +2611,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2631,7 +2631,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2640,7 +2640,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2671,7 +2671,7 @@ Running `verify_n3.py` (`task-116`) with Mode-I stationary Layer-1 $SO(2)$-invar
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  49.0% / 1.3456 |  56.2% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  40.8% / 1.3743 |  55.9% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5268 |  60.9% / 1.1267 |  47.5% / 1.3709 |  56.2% | 0.00e+00 (0.000) | 1.64e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5268 |  60.9% / 1.1384 |  47.5% / 1.3840 |  56.2% | 0.00e+00 (0.000) | 1.53e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5270 |  60.9% / 1.1380 |  45.5% / 1.3871 |  56.2% | 0.00e+00 (0.000) | 8.68e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1216', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.1228', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.1250', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1380', 'MixKL=8.68e-04'), (0.0002, 'G1=60.9%/1.1381', 'MixKL=9.40e-04'), (0.0006, 'G1=60.9%/1.1390', 'MixKL=1.43e-03')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1941, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1921, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1900, in run_block4_pareto_benchmark\r\n    assert r_n3[\"G1_nll\"] < r_m1[\"G1_nll\"], f\"Track N3 G1_nll {r_n3['G1_nll']} must beat mode1 {r_m1['G1_nll']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 G1_nll 1.1379942893981934 must beat mode1 1.1227515935897827\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  49.0% / 1.3456 |  56.2% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  40.8% / 1.3743 |  55.9% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5268 |  60.9% / 1.1267 |  47.5% / 1.3709 |  56.2% | 0.00e+00 (0.000) | 1.64e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5268 |  60.9% / 1.1384 |  47.5% / 1.3840 |  56.2% | 0.00e+00 (0.000) | 1.53e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5270 |  60.9% / 1.1380 |  45.5% / 1.3871 |  56.2% | 0.00e+00 (0.000) | 8.68e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1216', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.1228', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.1250', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1380', 'MixKL=8.68e-04'), (0.0002, 'G1=60.9%/1.1381', 'MixKL=9.40e-04'), (0.0006, 'G1=60.9%/1.1390', 'MixKL=1.43e-03')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1941, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1921, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1900, in run_block4_pareto_benchmark\r\n    assert r_n3[\"G1_nll\"] < r_m1[\"G1_nll\"], f\"Track N3 G1_nll {r_n3['G1_nll']} must beat mode1 {r_m1['G1_nll']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 G1_nll 1.1379942893981934 must beat mode1 1.1227515935897827\r\n"
     }
   }
 ]
@@ -2707,7 +2707,7 @@ Running `verify_n3.py` (`task-126`) with Two-Tier Stationary Keyed SwiGLU (`m_EM
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2716,7 +2716,7 @@ Running `verify_n3.py` (`task-126`) with Two-Tier Stationary Keyed SwiGLU (`m_EM
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2736,7 +2736,7 @@ Running `verify_n3.py` (`task-126`) with Two-Tier Stationary Keyed SwiGLU (`m_EM
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2745,7 +2745,7 @@ Running `verify_n3.py` (`task-126`) with Two-Tier Stationary Keyed SwiGLU (`m_EM
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2765,7 +2765,7 @@ Running `verify_n3.py` (`task-126`) with Two-Tier Stationary Keyed SwiGLU (`m_EM
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2774,7 +2774,7 @@ Running `verify_n3.py` (`task-126`) with Two-Tier Stationary Keyed SwiGLU (`m_EM
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2794,7 +2794,7 @@ Running `verify_n3.py` (`task-126`) with Two-Tier Stationary Keyed SwiGLU (`m_EM
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2803,7 +2803,7 @@ Running `verify_n3.py` (`task-126`) with Two-Tier Stationary Keyed SwiGLU (`m_EM
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2834,7 +2834,7 @@ Running `verify_n3.py` (`task-126`) with Two-Tier Stationary Keyed SwiGLU (`m_EM
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  49.0% / 1.3456 |  56.2% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  40.8% / 1.3743 |  55.9% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5270 |  60.9% / 1.1390 |  47.5% / 1.3793 |  53.5% | 0.00e+00 (0.000) | 1.54e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5270 |  60.9% / 1.1367 |  49.0% / 1.3768 |  55.1% | 0.00e+00 (0.000) | 1.51e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5271 |  60.9% / 1.1399 |  46.7% / 1.3784 |  57.0% | 0.00e+00 (0.000) | 8.11e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1216', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.1228', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.1250', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1399', 'MixKL=8.11e-04'), (0.0002, 'G1=60.9%/1.1394', 'MixKL=9.32e-04'), (0.0006, 'G1=60.9%/1.1389', 'MixKL=1.50e-03')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1947, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1927, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1905, in run_block4_pareto_benchmark\r\n    assert r_n3[\"G1_nll\"] < r_m1[\"G1_nll\"], f\"Track N3 G1_nll {r_n3['G1_nll']} must beat mode1 {r_m1['G1_nll']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 G1_nll 1.1399489641189575 must beat mode1 1.1227515935897827\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  49.0% / 1.3456 |  56.2% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  40.8% / 1.3743 |  55.9% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5270 |  60.9% / 1.1390 |  47.5% / 1.3793 |  53.5% | 0.00e+00 (0.000) | 1.54e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5270 |  60.9% / 1.1367 |  49.0% / 1.3768 |  55.1% | 0.00e+00 (0.000) | 1.51e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5271 |  60.9% / 1.1399 |  46.7% / 1.3784 |  57.0% | 0.00e+00 (0.000) | 8.11e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1216', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.1228', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.1250', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1399', 'MixKL=8.11e-04'), (0.0002, 'G1=60.9%/1.1394', 'MixKL=9.32e-04'), (0.0006, 'G1=60.9%/1.1389', 'MixKL=1.50e-03')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1947, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1927, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1905, in run_block4_pareto_benchmark\r\n    assert r_n3[\"G1_nll\"] < r_m1[\"G1_nll\"], f\"Track N3 G1_nll {r_n3['G1_nll']} must beat mode1 {r_m1['G1_nll']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 G1_nll 1.1399489641189575 must beat mode1 1.1227515935897827\r\n"
     }
   }
 ]
@@ -2870,7 +2870,7 @@ Running `verify_n3.py` (`task-134`) with the post-FullAttn Layer-3 concentrated 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2879,7 +2879,7 @@ Running `verify_n3.py` (`task-134`) with the post-FullAttn Layer-3 concentrated 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2899,7 +2899,7 @@ Running `verify_n3.py` (`task-134`) with the post-FullAttn Layer-3 concentrated 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2908,7 +2908,7 @@ Running `verify_n3.py` (`task-134`) with the post-FullAttn Layer-3 concentrated 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -2939,7 +2939,7 @@ Running `verify_n3.py` (`task-134`) with the post-FullAttn Layer-3 concentrated 
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  49.0% / 1.3456 |  56.2% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  40.8% / 1.3743 |  55.9% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5225 |  60.9% / 1.1272 |  47.5% / 1.3612 |  56.2% | 0.00e+00 (0.000) | 1.61e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5225 |  60.9% / 1.1385 |  49.0% / 1.3802 |  56.2% | 0.00e+00 (0.000) | 1.65e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5227 |  60.9% / 1.1390 |  45.5% / 1.3873 |  56.2% | 0.00e+00 (0.000) | 9.42e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1216', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.1228', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.1250', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1390', 'MixKL=9.42e-04'), (0.0002, 'G1=60.9%/1.1388', 'MixKL=1.04e-03'), (0.0006, 'G1=60.9%/1.1395', 'MixKL=1.44e-03')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1973, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1953, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1931, in run_block4_pareto_benchmark\r\n    assert r_n3[\"G1_nll\"] < r_m1[\"G1_nll\"], f\"Track N3 G1_nll {r_n3['G1_nll']} must beat mode1 {r_m1['G1_nll']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 G1_nll 1.139037013053894 must beat mode1 1.1227515935897827\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   5392 |  60.9% / 1.1270 |  49.0% / 1.3456 |  56.2% | 1.75e-02 (1.295) | 1.06e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   5282 |  60.9% / 1.1228 |  40.8% / 1.3743 |  55.9% | 0.00e+00 (0.000) | 2.19e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   5225 |  60.9% / 1.1272 |  47.5% / 1.3612 |  56.2% | 0.00e+00 (0.000) | 1.61e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   5225 |  60.9% / 1.1385 |  49.0% / 1.3802 |  56.2% | 0.00e+00 (0.000) | 1.65e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   5227 |  60.9% / 1.1390 |  45.5% / 1.3873 |  56.2% | 0.00e+00 (0.000) | 9.42e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1216', 'MixKL=3.34e-03'), (2.5, 'G1=60.9%/1.1228', 'MixKL=2.19e-03'), (20.0, 'G1=60.9%/1.1250', 'MixKL=1.60e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1390', 'MixKL=9.42e-04'), (0.0002, 'G1=60.9%/1.1388', 'MixKL=1.04e-03'), (0.0006, 'G1=60.9%/1.1395', 'MixKL=1.44e-03')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1973, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1953, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1931, in run_block4_pareto_benchmark\r\n    assert r_n3[\"G1_nll\"] < r_m1[\"G1_nll\"], f\"Track N3 G1_nll {r_n3['G1_nll']} must beat mode1 {r_m1['G1_nll']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Track N3 G1_nll 1.139037013053894 must beat mode1 1.1227515935897827\r\n"
     }
   }
 ]
@@ -2978,7 +2978,7 @@ Running `verify_n3.py` (`task-140`) with the 2-layer SwiGLU connecting-neuron ci
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -2987,7 +2987,7 @@ Running `verify_n3.py` (`task-140`) with the 2-layer SwiGLU connecting-neuron ci
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3007,7 +3007,7 @@ Running `verify_n3.py` (`task-140`) with the 2-layer SwiGLU connecting-neuron ci
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3016,7 +3016,7 @@ Running `verify_n3.py` (`task-140`) with the 2-layer SwiGLU connecting-neuron ci
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3036,7 +3036,7 @@ Running `verify_n3.py` (`task-140`) with the 2-layer SwiGLU connecting-neuron ci
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3045,7 +3045,7 @@ Running `verify_n3.py` (`task-140`) with the 2-layer SwiGLU connecting-neuron ci
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3076,7 +3076,7 @@ Running `verify_n3.py` (`task-140`) with the 2-layer SwiGLU connecting-neuron ci
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   6352 |  60.9% / 1.1174 |  43.9% / 1.3501 |  56.2% | 1.74e-02 (1.644) | 2.20e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   6242 |  60.9% / 1.1168 |  41.2% / 1.3730 |  55.1% | 0.00e+00 (0.000) | 2.08e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6808 |  60.9% / 1.1160 |  46.9% / 1.3555 |  55.1% | 0.00e+00 (0.000) | 1.27e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6808 |  60.9% / 1.1222 |  47.1% / 1.3648 |  55.1% | 0.00e+00 (0.000) | 1.29e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6810 |  60.9% / 1.1242 |  44.5% / 1.3654 |  55.1% | 0.00e+00 (0.000) | 4.32e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1149', 'MixKL=3.08e-03'), (2.5, 'G1=60.9%/1.1168', 'MixKL=2.08e-03'), (20.0, 'G1=60.9%/1.1194', 'MixKL=1.23e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1242', 'MixKL=4.32e-04'), (0.0002, 'G1=60.9%/1.1255', 'MixKL=4.71e-04'), (0.0006, 'G1=60.9%/1.1260', 'MixKL=9.10e-04')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1960, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1940, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1913, in run_block4_pareto_benchmark\r\n    assert r_n3[\"params\"] <= r_m1[\"params\"], f\"Expected Track N3 params {r_n3['params']} <= mode1 {r_m1['params']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected Track N3 params 6810 <= mode1 6242\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   6352 |  60.9% / 1.1174 |  43.9% / 1.3501 |  56.2% | 1.74e-02 (1.644) | 2.20e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   6242 |  60.9% / 1.1168 |  41.2% / 1.3730 |  55.1% | 0.00e+00 (0.000) | 2.08e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6808 |  60.9% / 1.1160 |  46.9% / 1.3555 |  55.1% | 0.00e+00 (0.000) | 1.27e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6808 |  60.9% / 1.1222 |  47.1% / 1.3648 |  55.1% | 0.00e+00 (0.000) | 1.29e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6810 |  60.9% / 1.1242 |  44.5% / 1.3654 |  55.1% | 0.00e+00 (0.000) | 4.32e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1149', 'MixKL=3.08e-03'), (2.5, 'G1=60.9%/1.1168', 'MixKL=2.08e-03'), (20.0, 'G1=60.9%/1.1194', 'MixKL=1.23e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1242', 'MixKL=4.32e-04'), (0.0002, 'G1=60.9%/1.1255', 'MixKL=4.71e-04'), (0.0006, 'G1=60.9%/1.1260', 'MixKL=9.10e-04')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1960, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1940, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1913, in run_block4_pareto_benchmark\r\n    assert r_n3[\"params\"] <= r_m1[\"params\"], f\"Expected Track N3 params {r_n3['params']} <= mode1 {r_m1['params']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected Track N3 params 6810 <= mode1 6242\r\n"
     }
   }
 ]
@@ -3112,7 +3112,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3121,7 +3121,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3141,7 +3141,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3150,7 +3150,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3170,7 +3170,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3179,7 +3179,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3199,7 +3199,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3208,7 +3208,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3228,7 +3228,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3237,7 +3237,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3268,7 +3268,7 @@ Running `verify_n3.py` (`task-148`) with 2-layer 8-pair (`16`-neuron) SwiGLU con
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   6352 |  60.9% / 1.1174 |  43.9% / 1.3501 |  56.2% | 1.74e-02 (1.644) | 2.20e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   6242 |  60.9% / 1.1168 |  41.2% / 1.3730 |  55.1% | 0.00e+00 (0.000) | 2.08e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6038 |  60.9% / 1.1309 |  46.9% / 1.3670 |  56.2% | 0.00e+00 (0.000) | 1.11e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6038 |  60.9% / 1.1289 |  47.5% / 1.3704 |  56.2% | 0.00e+00 (0.000) | 1.40e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6308 |  60.9% / 1.1296 |  46.9% / 1.3750 |  55.1% | 0.00e+00 (0.000) | 5.86e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1149', 'MixKL=3.08e-03'), (2.5, 'G1=60.9%/1.1168', 'MixKL=2.08e-03'), (20.0, 'G1=60.9%/1.1194', 'MixKL=1.23e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1309', 'MixKL=5.45e-04'), (0.0002, 'G1=60.9%/1.1296', 'MixKL=5.86e-04'), (0.0006, 'G1=60.9%/1.1300', 'MixKL=9.09e-04')]\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1981, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1961, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1934, in run_block4_pareto_benchmark\r\n    assert r_n3[\"params\"] <= r_m1[\"params\"], f\"Expected Track N3 params {r_n3['params']} <= mode1 {r_m1['params']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected Track N3 params 6308 <= mode1 6242\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   6352 |  60.9% / 1.1174 |  43.9% / 1.3501 |  56.2% | 1.74e-02 (1.644) | 2.20e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   6242 |  60.9% / 1.1168 |  41.2% / 1.3730 |  55.1% | 0.00e+00 (0.000) | 2.08e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6038 |  60.9% / 1.1309 |  46.9% / 1.3670 |  56.2% | 0.00e+00 (0.000) | 1.11e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6038 |  60.9% / 1.1289 |  47.5% / 1.3704 |  56.2% | 0.00e+00 (0.000) | 1.40e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6308 |  60.9% / 1.1296 |  46.9% / 1.3750 |  55.1% | 0.00e+00 (0.000) | 5.86e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1149', 'MixKL=3.08e-03'), (2.5, 'G1=60.9%/1.1168', 'MixKL=2.08e-03'), (20.0, 'G1=60.9%/1.1194', 'MixKL=1.23e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1309', 'MixKL=5.45e-04'), (0.0002, 'G1=60.9%/1.1296', 'MixKL=5.86e-04'), (0.0006, 'G1=60.9%/1.1300', 'MixKL=9.09e-04')]\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1981, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1961, in main\r\n    b4 = run_block4_pareto_benchmark()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 1934, in run_block4_pareto_benchmark\r\n    assert r_n3[\"params\"] <= r_m1[\"params\"], f\"Expected Track N3 params {r_n3['params']} <= mode1 {r_m1['params']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected Track N3 params 6308 <= mode1 6242\r\n"
     }
   }
 ]
@@ -3304,7 +3304,7 @@ Running `verify_n3.py` (`task-157`) with `6,107`-param Track N3 Pareto-Optimal a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3313,7 +3313,7 @@ Running `verify_n3.py` (`task-157`) with `6,107`-param Track N3 Pareto-Optimal a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3333,7 +3333,7 @@ Running `verify_n3.py` (`task-157`) with `6,107`-param Track N3 Pareto-Optimal a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3342,7 +3342,7 @@ Running `verify_n3.py` (`task-157`) with `6,107`-param Track N3 Pareto-Optimal a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3362,7 +3362,7 @@ Running `verify_n3.py` (`task-157`) with `6,107`-param Track N3 Pareto-Optimal a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -3371,7 +3371,7 @@ Running `verify_n3.py` (`task-157`) with `6,107`-param Track N3 Pareto-Optimal a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -3402,7 +3402,7 @@ Running `verify_n3.py` (`task-157`) with `6,107`-param Track N3 Pareto-Optimal a
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/steps/164/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G\n<truncated 12638 of 22504 bytes from the middle of the output>\n3,\r\n        \"G5_acc\": 0.12109375,\r\n        \"G5_nll\": 2.026304244995117,\r\n        \"pure_kl\": 0.017367597381741394,\r\n        \"pure_max_logit_diff\": 1.6442419290542603,\r\n        \"mix_kl\": 0.022029927250170212,\r\n        \"mix_max_logit_diff\": 1.3712798357009888,\r\n        \"passes_pure_zero\": false,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6352\r\n      },\r\n      \"3_naive_dormant_overwrite\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1294920444488525,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"G1_hard_nll\": 1.354491114616394,\r\n        \"G2_acc\": 0.484375,\r\n        \"G2_nll\": 1.099757194519043,\r\n        \"G3_acc\": 0.54296875,\r\n        \"G3_nll\": 1.188745141029358,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.193408727645874,\r\n        \"pure_kl\": 0.020816386727447355,\r\n        \"pure_max_logit_diff\": 2.598025321960449,\r\n        \"mix_kl\": 0.03087245131186789,\r\n        \"mix_max_logit_diff\": 1.397112250328064,\r\n        \"passes_pure_zero\": false,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6144\r\n      },\r\n      \"4_mode1_surgical_repro\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1167621612548828,\r\n        \"G1_hard_acc\": 0.412109375,\r\n        \"G1_hard_nll\": 1.3729901313781738,\r\n        \"G2_acc\": 0.484375,\r\n        \"G2_nll\": 1.1013754606246948,\r\n        \"G3_acc\": 0.55078125,\r\n        \"G3_nll\": 1.1841546297073364,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.051401138305664,\r\n        \"pure_kl\": 0.0,\r\n        \"pure_max_logit_diff\": 0.0,\r\n        \"mix_kl\": 0.0020836966521808505,\r\n        \"mix_max_logit_diff\": 0.3867869973182678,\r\n        \"passes_pure_zero\": true,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6242\r\n      },\r\n      \"5_nullspace_single_swiglu\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1232764720916748,\r\n        \"G1_hard_acc\": 0.490234375,\r\n        \"G1_hard_nll\": 1.3517868518829346,\r\n        \"G2_acc\": 0.4765625,\r\n        \"G2_nll\": 1.1002321243286133,\r\n        \"G3_acc\": 0.5625,\r\n        \"G3_nll\": 1.188720464706421,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.0986666679382324,\r\n        \"pure_kl\": 0.0,\r\n        \"pure_max_logit_diff\": 0.0,\r\n        \"mix_kl\": 0.001381725697066652,\r\n        \"mix_max_logit_diff\": 0.39616841077804565,\r\n        \"passes_pure_zero\": true,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6038\r\n      },\r\n      \"6_spec_cayley_antipodal_lin\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.123084545135498,\r\n        \"G1_hard_acc\": 0.490234375,\r\n        \"G1_hard_nll\": 1.3547742366790771,\r\n        \"G2_acc\": 0.46875,\r\n        \"G2_nll\": 1.1014890670776367,\r\n        \"G3_acc\": 0.5625,\r\n        \"G3_nll\": 1.1977816820144653,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.1000075340270996,\r\n        \"pure_kl\": 0.0,\r\n        \"pure_max_logit_diff\": 0.0,\r\n        \"mix_kl\": 0.0017378193102125501,\r\n        \"mix_max_logit_diff\": 0.5156071782112122,\r\n        \"passes_pure_zero\": true,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6038\r\n      },\r\n      \"7_pareto_optimal_al_hinge\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1232155561447144,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"G1_hard_nll\": 1.3637341260910034,\r\n        \"G2_acc\": 0.4765625,\r\n        \"G2_nll\": 1.1027430295944214,\r\n        \"G3_acc\": 0.5625,\r\n        \"G3_nll\": 1.2124234437942505,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.0876431465148926,\r\n        \"pure_kl\": 0.0,\r\n        \"pure_max_logit_diff\": 0.0,\r\n        \"mix_kl\": 0.0008142848369020704,\r\n        \"mix_max_logit_diff\": 0.2599354386329651,\r\n        \"passes_pure_zero\": true,\r\n        \"passes_mix_1e3\": true,\r\n        \"params\": 6241\r\n      }\r\n    },\r\n    \"pareto_sweep_mode1\": [\r\n      {\r\n        \"lambda_mix\": 0.5,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1149133443832397,\r\n        \"G1_hard_acc\": 0.412109375,\r\n        \"mix_kl\": 0.003084998210898525\r\n      },\r\n      {\r\n        \"lambda_mix\": 2.5,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1167621612548828,\r\n        \"G1_hard_acc\": 0.412109375,\r\n        \"mix_kl\": 0.0020836966521808505\r\n      },\r\n      {\r\n        \"lambda_mix\": 20.0,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1193675994873047,\r\n        \"G1_hard_acc\": 0.412109375,\r\n        \"mix_kl\": 0.0012272209334240208\r\n      }\r\n    ],\r\n    \"pareto_sweep_n3\": [\r\n      {\r\n        \"tau_mix\": 0.0001,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1230840682983398,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"mix_kl\": 0.0007207965366106043\r\n      },\r\n      {\r\n        \"tau_mix\": 0.0002,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1232155561447144,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"mix_kl\": 0.0008142848369020704\r\n      },\r\n      {\r\n        \"tau_mix\": 0.0006,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1232699155807495,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"mix_kl\": 0.0011467858571439955\r\n      }\r\n    ],\r\n    \"host_bitwise_immutable\": true\r\n  }\r\n}\r\nJSON_RECEIPT_END\r\n"
+      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at <USER_HOME>/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/steps/164/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n\nCommand output:\nTrack N3 (Round 1) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G\n<truncated 12638 of 22504 bytes from the middle of the output>\n3,\r\n        \"G5_acc\": 0.12109375,\r\n        \"G5_nll\": 2.026304244995117,\r\n        \"pure_kl\": 0.017367597381741394,\r\n        \"pure_max_logit_diff\": 1.6442419290542603,\r\n        \"mix_kl\": 0.022029927250170212,\r\n        \"mix_max_logit_diff\": 1.3712798357009888,\r\n        \"passes_pure_zero\": false,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6352\r\n      },\r\n      \"3_naive_dormant_overwrite\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1294920444488525,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"G1_hard_nll\": 1.354491114616394,\r\n        \"G2_acc\": 0.484375,\r\n        \"G2_nll\": 1.099757194519043,\r\n        \"G3_acc\": 0.54296875,\r\n        \"G3_nll\": 1.188745141029358,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.193408727645874,\r\n        \"pure_kl\": 0.020816386727447355,\r\n        \"pure_max_logit_diff\": 2.598025321960449,\r\n        \"mix_kl\": 0.03087245131186789,\r\n        \"mix_max_logit_diff\": 1.397112250328064,\r\n        \"passes_pure_zero\": false,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6144\r\n      },\r\n      \"4_mode1_surgical_repro\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1167621612548828,\r\n        \"G1_hard_acc\": 0.412109375,\r\n        \"G1_hard_nll\": 1.3729901313781738,\r\n        \"G2_acc\": 0.484375,\r\n        \"G2_nll\": 1.1013754606246948,\r\n        \"G3_acc\": 0.55078125,\r\n        \"G3_nll\": 1.1841546297073364,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.051401138305664,\r\n        \"pure_kl\": 0.0,\r\n        \"pure_max_logit_diff\": 0.0,\r\n        \"mix_kl\": 0.0020836966521808505,\r\n        \"mix_max_logit_diff\": 0.3867869973182678,\r\n        \"passes_pure_zero\": true,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6242\r\n      },\r\n      \"5_nullspace_single_swiglu\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1232764720916748,\r\n        \"G1_hard_acc\": 0.490234375,\r\n        \"G1_hard_nll\": 1.3517868518829346,\r\n        \"G2_acc\": 0.4765625,\r\n        \"G2_nll\": 1.1002321243286133,\r\n        \"G3_acc\": 0.5625,\r\n        \"G3_nll\": 1.188720464706421,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.0986666679382324,\r\n        \"pure_kl\": 0.0,\r\n        \"pure_max_logit_diff\": 0.0,\r\n        \"mix_kl\": 0.001381725697066652,\r\n        \"mix_max_logit_diff\": 0.39616841077804565,\r\n        \"passes_pure_zero\": true,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6038\r\n      },\r\n      \"6_spec_cayley_antipodal_lin\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.123084545135498,\r\n        \"G1_hard_acc\": 0.490234375,\r\n        \"G1_hard_nll\": 1.3547742366790771,\r\n        \"G2_acc\": 0.46875,\r\n        \"G2_nll\": 1.1014890670776367,\r\n        \"G3_acc\": 0.5625,\r\n        \"G3_nll\": 1.1977816820144653,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.1000075340270996,\r\n        \"pure_kl\": 0.0,\r\n        \"pure_max_logit_diff\": 0.0,\r\n        \"mix_kl\": 0.0017378193102125501,\r\n        \"mix_max_logit_diff\": 0.5156071782112122,\r\n        \"passes_pure_zero\": true,\r\n        \"passes_mix_1e3\": false,\r\n        \"params\": 6038\r\n      },\r\n      \"7_pareto_optimal_al_hinge\": {\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1232155561447144,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"G1_hard_nll\": 1.3637341260910034,\r\n        \"G2_acc\": 0.4765625,\r\n        \"G2_nll\": 1.1027430295944214,\r\n        \"G3_acc\": 0.5625,\r\n        \"G3_nll\": 1.2124234437942505,\r\n        \"G5_acc\": 0.09765625,\r\n        \"G5_nll\": 2.0876431465148926,\r\n        \"pure_kl\": 0.0,\r\n        \"pure_max_logit_diff\": 0.0,\r\n        \"mix_kl\": 0.0008142848369020704,\r\n        \"mix_max_logit_diff\": 0.2599354386329651,\r\n        \"passes_pure_zero\": true,\r\n        \"passes_mix_1e3\": true,\r\n        \"params\": 6241\r\n      }\r\n    },\r\n    \"pareto_sweep_mode1\": [\r\n      {\r\n        \"lambda_mix\": 0.5,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1149133443832397,\r\n        \"G1_hard_acc\": 0.412109375,\r\n        \"mix_kl\": 0.003084998210898525\r\n      },\r\n      {\r\n        \"lambda_mix\": 2.5,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1167621612548828,\r\n        \"G1_hard_acc\": 0.412109375,\r\n        \"mix_kl\": 0.0020836966521808505\r\n      },\r\n      {\r\n        \"lambda_mix\": 20.0,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1193675994873047,\r\n        \"G1_hard_acc\": 0.412109375,\r\n        \"mix_kl\": 0.0012272209334240208\r\n      }\r\n    ],\r\n    \"pareto_sweep_n3\": [\r\n      {\r\n        \"tau_mix\": 0.0001,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1230840682983398,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"mix_kl\": 0.0007207965366106043\r\n      },\r\n      {\r\n        \"tau_mix\": 0.0002,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1232155561447144,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"mix_kl\": 0.0008142848369020704\r\n      },\r\n      {\r\n        \"tau_mix\": 0.0006,\r\n        \"G1_acc\": 0.609375,\r\n        \"G1_nll\": 1.1232699155807495,\r\n        \"G1_hard_acc\": 0.474609375,\r\n        \"mix_kl\": 0.0011467858571439955\r\n      }\r\n    ],\r\n    \"host_bitwise_immutable\": true\r\n  }\r\n}\r\nJSON_RECEIPT_END\r\n"
     }
   }
 ]
@@ -3442,7 +3442,7 @@ Running `verify_n3.py` (`task-164`) with adaptive intrinsic-rank nullspace (`k_c
       "name": "read_file",
       "parameters": {
         "EndLine": 400,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\steps\\164\\output.txt",
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\steps\\164\\output.txt",
         "StartLine": 1
       }
     }
@@ -3453,7 +3453,7 @@ Running `verify_n3.py` (`task-164`) with adaptive intrinsic-rank nullspace (`k_c
       "name": "read_file",
       "parameters": {
         "EndLine": 400,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\steps\\164\\output.txt",
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\steps\\164\\output.txt",
         "StartLine": 1
       },
       "output": "532 lines, 22504 bytes"
@@ -3479,7 +3479,7 @@ Running `verify_n3.py` (`task-164`) with adaptive intrinsic-rank nullspace (`k_c
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md"
       }
     }
   },
@@ -3488,7 +3488,7 @@ Running `verify_n3.py` (`task-164`) with adaptive intrinsic-rank nullspace (`k_c
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md"
       }
     }
   }
@@ -3541,16 +3541,16 @@ Running `verify_n3.py` (`task-164`) with adaptive intrinsic-rank nullspace (`k_c
 
 Track N3 (Round 1) deliverables are complete and numerically verified inside `research/stage4_real_and_surgical/neuron_surgery/N3/`:
 
-- **[THEOREM_N3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md)** — Full first-principles mathematical proofs (Theorems N3.1–N3.7), exact `Qwen3.5-4B` parameter & codebase diagnosis, SwiGLU vs ROME/MEMIT scaling bounds, False-Dormancy & Superposition concentration theorems, and the Pareto-optimal `Qwen3.5-4B` Phase II-D upgrade blueprint.
-- **[verify_n3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py)** — Deterministic CPU verification suite executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py` (**exit code `0`**, `103.18 s`, all assertions green).
+- **[THEOREM_N3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md)** — Full first-principles mathematical proofs (Theorems N3.1–N3.7), exact `Qwen3.5-4B` parameter & codebase diagnosis, SwiGLU vs ROME/MEMIT scaling bounds, False-Dormancy & Superposition concentration theorems, and the Pareto-optimal `Qwen3.5-4B` Phase II-D upgrade blueprint.
+- **[verify_n3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py)** — Deterministic CPU verification suite executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py` (**exit code `0`**, `103.18 s`, all assertions green).
 
 ### Key Verified Findings
 
 1. **Exact Geometric & Codebase Diagnosis of `mode1_surgical_96` (Theorem N3.1, Block 1)**:
-   - Exact integer audit reproduces `mode1_surgical_96` (`1,237,537` adapter / `1,725,937` cumulative) and `lemmo_tier_p1` (`1,154,048` / `1,642,448`) verbatim and uncovers **four live defects** in [surgical_adapter.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py) and [train_eval_stage4.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/train_eval_stage4.py):
+   - Exact integer audit reproduces `mode1_surgical_96` (`1,237,537` adapter / `1,725,937` cumulative) and `lemmo_tier_p1` (`1,154,048` / `1,642,448`) verbatim and uncovers **four live defects** in [surgical_adapter.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py) and [train_eval_stage4.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/train_eval_stage4.py):
      1. **9/9 Cayley modules had `u_c = None`** because `d_model = 2560 != o_proj.in_features = 4096 == dn.out_proj.in_features`, exposing rigid `U(m)` Cayley to **Unitary Cross-Talk Conservation** ($\|(Q(\phi)-I)p\|_2 = \|(Q(\phi)-I)e\|_2 = 2|\sin(\phi/2)|$, verified `0.348216`) while locking singular values ($\sigma_i(W_0 Q) \equiv \sigma_i(W_0)$, error `4.44e-16`) against frequency-dependent radial scaling on `G1`.
      2. **Finite-sample K-FAC rank deficiency**: calibrating `k_c = 256` from 4 prompts ($N_{\text{cal}} \approx 80\text{--}100 < 256$) excises degenerate ridge noise dimensions while leaking `2.41×` more out-of-sample prose energy.
-     3. **`in_proj_a` was accidentally masked by `m_EM(t)`** ([surgical_adapter.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py#L538)), freezing $\Delta\alpha_{\text{prose}} \equiv 0$, while unprojected `SchurIrrepReadout` wrote directly into `'0'..'3'` digit logits on mixed JSON prompts (`mix_kl_max = 0.01300`).
+     3. **`in_proj_a` was accidentally masked by `m_EM(t)`** ([surgical_adapter.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py#L538)), freezing $\Delta\alpha_{\text{prose}} \equiv 0$, while unprojected `SchurIrrepReadout` wrote directly into `'0'..'3'` digit logits on mixed JSON prompts (`mix_kl_max = 0.01300`).
      4. **Unconditional linear `MixKL` penalty** dragged interior backbone gradients while overfitting 8 train prompts.
 
 2. **SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT (Theorems N3.2–N3.3, Block 2)**:
@@ -3605,16 +3605,16 @@ Running `verify_n3.py` (`task-157`) with `6,107`-param Track N3 Pareto-Optimal a
 Running `verify_n3.py` (`task-164`) with adaptive intrinsic-rank nullspace (`k_c_d=12, k_c_o=18, k_c_m=10`), stationary-keyed nullspace Schur+SwiGLU readout (`6,241 < 6,242 mode1 < 6,352 lemmo` params), and Augmented-Lagrangian Hinge. Waiting for completion.
 Track N3 (Round 1) deliverables are complete and numerically verified inside `research/stage4_real_and_surgical/neuron_surgery/N3/`:
 
-- **[THEOREM_N3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md)** — Full first-principles mathematical proofs (Theorems N3.1–N3.7), exact `Qwen3.5-4B` parameter & codebase diagnosis, SwiGLU vs ROME/MEMIT scaling bounds, False-Dormancy & Superposition concentration theorems, and the Pareto-optimal `Qwen3.5-4B` Phase II-D upgrade blueprint.
-- **[verify_n3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py)** — Deterministic CPU verification suite executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py` (**exit code `0`**, `103.18 s`, all assertions green).
+- **[THEOREM_N3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md)** — Full first-principles mathematical proofs (Theorems N3.1–N3.7), exact `Qwen3.5-4B` parameter & codebase diagnosis, SwiGLU vs ROME/MEMIT scaling bounds, False-Dormancy & Superposition concentration theorems, and the Pareto-optimal `Qwen3.5-4B` Phase II-D upgrade blueprint.
+- **[verify_n3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py)** — Deterministic CPU verification suite executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py` (**exit code `0`**, `103.18 s`, all assertions green).
 
 ### Key Verified Findings
 
 1. **Exact Geometric & Codebase Diagnosis of `mode1_surgical_96` (Theorem N3.1, Block 1)**:
-   - Exact integer audit reproduces `mode1_surgical_96` (`1,237,537` adapter / `1,725,937` cumulative) and `lemmo_tier_p1` (`1,154,048` / `1,642,448`) verbatim and uncovers **four live defects** in [surgical_adapter.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py) and [train_eval_stage4.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/train_eval_stage4.py):
+   - Exact integer audit reproduces `mode1_surgical_96` (`1,237,537` adapter / `1,725,937` cumulative) and `lemmo_tier_p1` (`1,154,048` / `1,642,448`) verbatim and uncovers **four live defects** in [surgical_adapter.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py) and [train_eval_stage4.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/train_eval_stage4.py):
      1. **9/9 Cayley modules had `u_c = None`** because `d_model = 2560 != o_proj.in_features = 4096 == dn.out_proj.in_features`, exposing rigid `U(m)` Cayley to **Unitary Cross-Talk Conservation** ($\|(Q(\phi)-I)p\|_2 = \|(Q(\phi)-I)e\|_2 = 2|\sin(\phi/2)|$, verified `0.348216`) while locking singular values ($\sigma_i(W_0 Q) \equiv \sigma_i(W_0)$, error `4.44e-16`) against frequency-dependent radial scaling on `G1`.
      2. **Finite-sample K-FAC rank deficiency**: calibrating `k_c = 256` from 4 prompts ($N_{\text{cal}} \approx 80\text{--}100 < 256$) excises degenerate ridge noise dimensions while leaking `2.41×` more out-of-sample prose energy.
-     3. **`in_proj_a` was accidentally masked by `m_EM(t)`** ([surgical_adapter.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py#L538)), freezing $\Delta\alpha_{\text{prose}} \equiv 0$, while unprojected `SchurIrrepReadout` wrote directly into `'0'..'3'` digit logits on mixed JSON prompts (`mix_kl_max = 0.01300`).
+     3. **`in_proj_a` was accidentally masked by `m_EM(t)`** ([surgical_adapter.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py#L538)), freezing $\Delta\alpha_{\text{prose}} \equiv 0$, while unprojected `SchurIrrepReadout` wrote directly into `'0'..'3'` digit logits on mixed JSON prompts (`mix_kl_max = 0.01300`).
      4. **Unconditional linear `MixKL` penalty** dragged interior backbone gradients while overfitting 8 train prompts.
 
 2. **SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT (Theorems N3.2–N3.3, Block 2)**:
@@ -3672,7 +3672,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
 
 ### Session Init (conversation_id=`ae187adf-d975-4509-aaee-b28c185f6180`, model=`gemini-4-neon-xhigh`)
 
-- CWD: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
+- CWD: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
 
 ### Step `176` (`user_input`, state=`DONE`)
 
@@ -3696,7 +3696,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md"
       }
     }
   },
@@ -3705,7 +3705,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md"
       },
       "output": "41 lines, 8634 bytes"
     }
@@ -3726,7 +3726,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md"
       }
     }
   },
@@ -3735,7 +3735,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md"
       },
       "output": "29 lines, 5786 bytes"
     }
@@ -3756,7 +3756,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\reply_r1.md"
       }
     }
   },
@@ -3765,7 +3765,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\reply_r1.md"
       },
       "output": "30 lines, 6817 bytes"
     }
@@ -3787,7 +3787,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 1
       }
     }
@@ -3798,7 +3798,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 1
       },
       "output": "322 lines, 52912 bytes"
@@ -3821,7 +3821,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
         "StartLine": 1
       }
     }
@@ -3832,7 +3832,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
         "StartLine": 1
       },
       "output": "367 lines, 53598 bytes"
@@ -3855,7 +3855,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 1
       }
     }
@@ -3866,7 +3866,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 1
       },
       "output": "310 lines, 42055 bytes"
@@ -3969,7 +3969,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 2200,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py",
         "StartLine": 1650
       }
     }
@@ -3980,7 +3980,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 2200,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py",
         "StartLine": 1650
       },
       "output": "1983 lines, 101980 bytes"
@@ -4003,7 +4003,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 900,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
         "StartLine": 450
       }
     }
@@ -4014,7 +4014,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 900,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
         "StartLine": 450
       },
       "output": "348 lines, 46827 bytes"
@@ -4037,7 +4037,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md",
         "StartLine": 1
       }
     }
@@ -4048,7 +4048,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md",
         "StartLine": 1
       },
       "output": "41 lines, 8634 bytes"
@@ -4071,7 +4071,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md",
         "StartLine": 1
       }
     }
@@ -4082,7 +4082,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md",
         "StartLine": 1
       },
       "output": "29 lines, 5786 bytes"
@@ -4105,7 +4105,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\reply_r1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\reply_r1.md",
         "StartLine": 1
       }
     }
@@ -4116,7 +4116,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\reply_r1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\reply_r1.md",
         "StartLine": 1
       },
       "output": "30 lines, 6817 bytes"
@@ -4143,7 +4143,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 348,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
         "StartLine": 250
       }
     }
@@ -4154,7 +4154,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 348,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
         "StartLine": 250
       },
       "output": "348 lines, 46827 bytes"
@@ -4177,7 +4177,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 260,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 160
       }
     }
@@ -4188,7 +4188,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 260,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 160
       },
       "output": "310 lines, 42055 bytes"
@@ -4211,7 +4211,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 300,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 230
       }
     }
@@ -4222,7 +4222,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 300,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 230
       },
       "output": "322 lines, 52912 bytes"
@@ -4245,7 +4245,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 420,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
         "StartLine": 310
       }
     }
@@ -4256,7 +4256,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 420,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
         "StartLine": 310
       },
       "output": "367 lines, 53598 bytes"
@@ -4283,7 +4283,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 420,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 280
       }
     }
@@ -4294,7 +4294,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 420,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 280
       },
       "output": "2513 lines, 122093 bytes"
@@ -4321,7 +4321,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 720,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 560
       }
     }
@@ -4332,7 +4332,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 720,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 560
       },
       "output": "2513 lines, 122093 bytes"
@@ -4362,7 +4362,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 120,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 45
       }
     }
@@ -4373,7 +4373,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 120,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 45
       },
       "output": "2513 lines, 122093 bytes"
@@ -4396,7 +4396,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 70,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py",
         "StartLine": 1
       }
     }
@@ -4407,7 +4407,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 70,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py",
         "StartLine": 1
       },
       "output": "1983 lines, 101980 bytes"
@@ -4434,7 +4434,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 180,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 121
       }
     }
@@ -4445,7 +4445,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 180,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 121
       },
       "output": "2513 lines, 122093 bytes"
@@ -4543,7 +4543,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -4552,7 +4552,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -4572,7 +4572,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -4581,7 +4581,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -4605,7 +4605,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -4614,7 +4614,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -4634,7 +4634,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -4643,7 +4643,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -4663,7 +4663,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -4672,7 +4672,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -4692,7 +4692,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -4701,7 +4701,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -4808,7 +4808,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Rounds 1 & 2) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   6352 |  60.9% / 1.1174 |  43.9% / 1.3501 |  56.2% | 1.74e-02 (1.644) | 2.20e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   6242 |  60.9% / 1.1168 |  41.2% / 1.3730 |  55.1% | 0.00e+00 (0.000) | 2.08e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6038 |  60.9% / 1.1233 |  49.0% / 1.3518 |  56.2% | 0.00e+00 (0.000) | 1.38e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6038 |  60.9% / 1.1231 |  49.0% / 1.3548 |  56.2% | 0.00e+00 (0.000) | 1.74e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6241 |  60.9% / 1.1232 |  47.5% / 1.3637 |  56.2% | 0.00e+00 (0.000) | 8.14e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1149', 'MixKL=3.08e-03'), (2.5, 'G1=60.9%/1.1168', 'MixKL=2.08e-03'), (20.0, 'G1=60.9%/1.1194', 'MixKL=1.23e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1231', 'MixKL=7.21e-04'), (0.0002, 'G1=60.9%/1.1232', 'MixKL=8.14e-04'), (0.0006, 'G1=60.9%/1.1233', 'MixKL=1.15e-03')]\r\n\r\n==============================================================================\r\nBLOCK 5 (ROUND 2): Cross-Track Reconciliation (N1 + N2 + N3 + N4)\r\n==============================================================================\r\n  [5A] GDN Reconciliation (d_k=d_v=128, L_gap=256):\r\n       Existing masked in_proj_a (L538)       : EM_ret=1.93e-12 (erased!)\r\n       Naive unmasked all-heads + leaky b=1e-3: text_drift=0.7253, RMSNormGated amp=1652.9x\r\n       r_hd=1 single-head sibling contention  : sibling_drift=0.1367, group1_drift=0.00e+00\r\n       Head-Isolated r_hd=2 Dual-Barrier+Bal  : EM_ret=0.998721, text_drift=0.00e+00, pure_out=1.00e-10\r\n       Ballast+z=-14 noise Jacobian gain      : 1761.4x -> 1.32e-05 (1.34e+08x suppression)\r\n       Parallel Shadow GDN (Tier-1 b=0)       : EM_ret=0.998721, all_host_drift=0.0, pure_out=0.00e+00\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 2640, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 2619, in main\r\n    b5 = run_block5_round2_reconciliation()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 2179, in run_block5_round2_reconciliation\r\n    assert sibling_drift_r3 > 0.25 and untouched_g1_drift_r3 == 0.0\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTrack N3 (Rounds 1 & 2) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Oracle] G1(|th|=1.60)=60.94% / 1.0752 | G1_hard(|th|=2.00)=53.32% / 1.0858\r\n\r\n  Arm                            | Params |      G1 Acc/NLL |     G1h Acc/NLL | G3 Acc |   PureKL (max_dz) |  MixKL (<=1e-3?)\r\n  ----------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   6352 |  60.9% / 1.1174 |  43.9% / 1.3501 |  56.2% | 1.74e-02 (1.644) | 2.20e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   6242 |  60.9% / 1.1168 |  41.2% / 1.3730 |  55.1% | 0.00e+00 (0.000) | 2.08e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6038 |  60.9% / 1.1233 |  49.0% / 1.3518 |  56.2% | 0.00e+00 (0.000) | 1.38e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6038 |  60.9% / 1.1231 |  49.0% / 1.3548 |  56.2% | 0.00e+00 (0.000) | 1.74e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6241 |  60.9% / 1.1232 |  47.5% / 1.3637 |  56.2% | 0.00e+00 (0.000) | 8.14e-04 [PASS]\r\n\r\n  [Pareto Frontier Sweep]\r\n    mode1_surgical (linear lambda_mix sweep): [(0.5, 'G1=60.9%/1.1149', 'MixKL=3.08e-03'), (2.5, 'G1=60.9%/1.1168', 'MixKL=2.08e-03'), (20.0, 'G1=60.9%/1.1194', 'MixKL=1.23e-03')]\r\n    Track N3 AL-Hinge (tau_mix sweep)      : [(0.0001, 'G1=60.9%/1.1231', 'MixKL=7.21e-04'), (0.0002, 'G1=60.9%/1.1232', 'MixKL=8.14e-04'), (0.0006, 'G1=60.9%/1.1233', 'MixKL=1.15e-03')]\r\n\r\n==============================================================================\r\nBLOCK 5 (ROUND 2): Cross-Track Reconciliation (N1 + N2 + N3 + N4)\r\n==============================================================================\r\n  [5A] GDN Reconciliation (d_k=d_v=128, L_gap=256):\r\n       Existing masked in_proj_a (L538)       : EM_ret=1.93e-12 (erased!)\r\n       Naive unmasked all-heads + leaky b=1e-3: text_drift=0.7253, RMSNormGated amp=1652.9x\r\n       r_hd=1 single-head sibling contention  : sibling_drift=0.1367, group1_drift=0.00e+00\r\n       Head-Isolated r_hd=2 Dual-Barrier+Bal  : EM_ret=0.998721, text_drift=0.00e+00, pure_out=1.00e-10\r\n       Ballast+z=-14 noise Jacobian gain      : 1761.4x -> 1.32e-05 (1.34e+08x suppression)\r\n       Parallel Shadow GDN (Tier-1 b=0)       : EM_ret=0.998721, all_host_drift=0.0, pure_out=0.00e+00\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 2640, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 2619, in main\r\n    b5 = run_block5_round2_reconciliation()\r\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py\", line 2179, in run_block5_round2_reconciliation\r\n    assert sibling_drift_r3 > 0.25 and untouched_g1_drift_r3 == 0.0\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
     }
   }
 ]
@@ -4821,7 +4821,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
 
 **Response / Text:**
 
-Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py) covering the GDN `in_proj_a`/`RMSNormGated` reconciliation, hard-plateau trapezoid keying compatibility with N1/N2/N4, K-FAC $N_{\text{cal}}$ concentration sweep, and unified `4B`/`27B` parameter ledger; running the full verification suite now.
+Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py) covering the GDN `in_proj_a`/`RMSNormGated` reconciliation, hard-plateau trapezoid keying compatibility with N1/N2/N4, K-FAC $N_{\text{cal}}$ concentration sweep, and unified `4B`/`27B` parameter ledger; running the full verification suite now.
 
 
 ### Step `221` (`system_message`, state=`DONE`)
@@ -4860,7 +4860,7 @@ Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///C:/
         "Action": "status",
         "TaskId": "ae187adf-d975-4509-aaee-b28c185f6180/task-219"
       },
-      "output": "Created At: 2026-11-27T04:04:11Z\nCompleted At: 2026-11-27T04:04:11Z\nTask: ae187adf-d975-4509-aaee-b28c185f6180/task-219\nStatus: RUNNING\nLog: file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/tasks/task-219.log\nLog output:\n<truncated 58 lines>\n---------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   6352 |  60.9% / 1.1174 |  43.9% / 1.3501 |  56.2% | 1.74e-02 (1.644) | 2.20e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   6242 |  60.9% / 1.1168 |  41.2% / 1.3730 |  55.1% | 0.00e+00 (0.000) | 2.08e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6038 |  60.9% / 1.1233 |  49.0% / 1.3518 |  56.2% | 0.00e+00 (0.000) | 1.38e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6038 |  60.9% / 1.1231 |  49.0% / 1.3548 |  56.2% | 0.00e+00 (0.000) | 1.74e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6241 |  60.9% / 1.1232 |  47.5% / 1.3637 |  56.2% | 0.00e+00 (0.000) | 8.14e-04 [PASS]\r\n\nLast progress: 1m20s ago\n"
+      "output": "Created At: 2026-11-27T04:04:11Z\nCompleted At: 2026-11-27T04:04:11Z\nTask: ae187adf-d975-4509-aaee-b28c185f6180/task-219\nStatus: RUNNING\nLog: <USER_HOME>/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/tasks/task-219.log\nLog output:\n<truncated 58 lines>\n---------------------------------------------------------------------------------------------------------------------------\r\n  1_frozen_host_pure             |      0 |  32.4% / 1.3214 |  17.8% / 1.4925 |  29.3% | 0.00e+00 (0.000) | 0.00e+00 [PASS]\r\n  2_lemmo_unconstrained          |   6352 |  60.9% / 1.1174 |  43.9% / 1.3501 |  56.2% | 1.74e-02 (1.644) | 2.20e-02 [FAIL]\r\n  3_naive_dormant_overwrite      |   6144 |  60.9% / 1.1295 |  47.5% / 1.3545 |  54.3% | 2.08e-02 (2.598) | 3.09e-02 [FAIL]\r\n  4_mode1_surgical_repro         |   6242 |  60.9% / 1.1168 |  41.2% / 1.3730 |  55.1% | 0.00e+00 (0.000) | 2.08e-03 [FAIL]\r\n  5_nullspace_single_swiglu      |   6038 |  60.9% / 1.1233 |  49.0% / 1.3518 |  56.2% | 0.00e+00 (0.000) | 1.38e-03 [FAIL]\r\n  6_spec_cayley_antipodal_lin    |   6038 |  60.9% / 1.1231 |  49.0% / 1.3548 |  56.2% | 0.00e+00 (0.000) | 1.74e-03 [FAIL]\r\n  7_pareto_optimal_al_hinge      |   6241 |  60.9% / 1.1232 |  47.5% / 1.3637 |  56.2% | 0.00e+00 (0.000) | 8.14e-04 [PASS]\r\n\nLast progress: 1m20s ago\n"
     }
   }
 ]
@@ -4896,7 +4896,7 @@ Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///C:/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -4905,7 +4905,7 @@ Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///C:/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -4925,7 +4925,7 @@ Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///C:/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -4934,7 +4934,7 @@ Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///C:/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -4954,7 +4954,7 @@ Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///C:/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   },
@@ -4963,7 +4963,7 @@ Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///C:/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\verify_n3.py"
       }
     }
   }
@@ -5117,7 +5117,7 @@ Testing Block 5 (`run_block5_round2_reconciliation`) directly to validate all Ro
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py"
       },
-      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/steps/237/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n\nCommand output:\nTrack N3 (Rounds 1 & 2) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Orac\n<truncated 23126 of 32992 bytes from the middle of the output>\neak_ratio_vs_oracle\": 1.2205\r\n        },\r\n        {\r\n          \"N_cal\": 16,\r\n          \"N_tok\": 512,\r\n          \"N_eff\": 204.1,\r\n          \"emp_rank\": 128,\r\n          \"rel_op_err\": 0.1311,\r\n          \"fixed_k64_excess_rel\": 0.02173,\r\n          \"fixed_k64_kyfan_bound\": 4.1562,\r\n          \"k_adapt\": 58,\r\n          \"adapt_excess_rel\": 0.02286,\r\n          \"adapt_leak_ratio_vs_oracle\": 1.2289\r\n        },\r\n        {\r\n          \"N_cal\": 32,\r\n          \"N_tok\": 1024,\r\n          \"N_eff\": 408.2,\r\n          \"emp_rank\": 128,\r\n          \"rel_op_err\": 0.0881,\r\n          \"fixed_k64_excess_rel\": 0.01154,\r\n          \"fixed_k64_kyfan_bound\": 2.7949,\r\n          \"k_adapt\": 58,\r\n          \"adapt_excess_rel\": 0.01219,\r\n          \"adapt_leak_ratio_vs_oracle\": 1.1221\r\n        },\r\n        {\r\n          \"N_cal\": 64,\r\n          \"N_tok\": 2048,\r\n          \"N_eff\": 816.3,\r\n          \"emp_rank\": 128,\r\n          \"rel_op_err\": 0.0529,\r\n          \"fixed_k64_excess_rel\": 0.00656,\r\n          \"fixed_k64_kyfan_bound\": 1.6764,\r\n          \"k_adapt\": 58,\r\n          \"adapt_excess_rel\": 0.00669,\r\n          \"adapt_leak_ratio_vs_oracle\": 1.067\r\n        },\r\n        {\r\n          \"N_cal\": 128,\r\n          \"N_tok\": 4096,\r\n          \"N_eff\": 1632.7,\r\n          \"emp_rank\": 128,\r\n          \"rel_op_err\": 0.0385,\r\n          \"fixed_k64_excess_rel\": 0.00332,\r\n          \"fixed_k64_kyfan_bound\": 1.2216,\r\n          \"k_adapt\": 58,\r\n          \"adapt_excess_rel\": 0.00334,\r\n          \"adapt_leak_ratio_vs_oracle\": 1.0335\r\n        }\r\n      ],\r\n      \"closed_form_ncal_min\": {\r\n        \"4B_d2560_kc96_L48\": 40,\r\n        \"4B_do4096_kc128_L48\": 54,\r\n        \"4B_mlp_kc48_L48\": 20,\r\n        \"27B_d5120_kc128_L64\": 40,\r\n        \"27B_do6144_kc160_L64\": 50,\r\n        \"27B_mlp_kc64_L64\": 20\r\n      }\r\n    },\r\n    \"unified_budget_5d\": {\r\n      \"qwen35_4b_optA\": {\r\n        \"model\": \"Qwen3.5-4B (Opt A: 40n Compiled)\",\r\n        \"compiled_neurons\": 40,\r\n        \"host_params\": 4205751296,\r\n        \"connector\": 488400,\r\n        \"compiled_and_shadow_scalars\": 80,\r\n        \"trainable_swiglu_overlay\": 184320,\r\n        \"spec_cayley_matched\": 294948,\r\n        \"fa_bridge_lora\": 414720,\r\n        \"dn_bridge_lora_isolated\": 290880,\r\n        \"readout_dgammaf\": 30754,\r\n        \"carrier_calib\": 264,\r\n        \"adapter_trainable\": 1215966,\r\n        \"cumulative_trainable\": 1704366,\r\n        \"frozen_fp32_buffers\": 335360,\r\n        \"cumulative_incl_buffers\": 2039726,\r\n        \"fp32_buffer_mib\": 1.279,\r\n        \"pct_of_tier_p1\": 78.0,\r\n        \"pct_of_tier_p1_incl_buf\": 93.35,\r\n        \"pct_of_host\": 0.04052\r\n      },\r\n      \"qwen35_4b_optB\": {\r\n        \"model\": \"Qwen3.5-4B (Opt B: 64n Circuit B)\",\r\n        \"compiled_neurons\": 64,\r\n        \"host_params\": 4205751296,\r\n        \"connector\": 488400,\r\n        \"compiled_and_shadow_scalars\": 116,\r\n        \"trainable_swiglu_overlay\": 184320,\r\n        \"spec_cayley_matched\": 294948,\r\n        \"fa_bridge_lora\": 414720,\r\n        \"dn_bridge_lora_isolated\": 290880,\r\n        \"readout_dgammaf\": 30754,\r\n        \"carrier_calib\": 264,\r\n        \"adapter_trainable\": 1216002,\r\n        \"cumulative_trainable\": 1704402,\r\n        \"frozen_fp32_buffers\": 427520,\r\n        \"cumulative_incl_buffers\": 2131922,\r\n        \"fp32_buffer_mib\": 1.631,\r\n        \"pct_of_tier_p1\": 78.01,\r\n        \"pct_of_tier_p1_incl_buf\": 97.57,\r\n        \"pct_of_host\": 0.04053\r\n      },\r\n      \"qwen38_27b_optA\": {\r\n        \"model\": \"Qwen3.8-27B Mixed-NF4 (Opt A: 40n)\",\r\n        \"compiled_neurons\": 40,\r\n        \"host_params\": 26895998464,\r\n        \"connector\": 823760,\r\n        \"compiled_and_shadow_scalars\": 88,\r\n        \"trainable_swiglu_overlay\": 368640,\r\n        \"spec_cayley_matched\": 688184,\r\n        \"fa_bridge_lora\": 1130496,\r\n        \"dn_bridge_lora_isolated\": 725136,\r\n        \"readout_dgammaf\": 61474,\r\n        \"carrier_calib\": 268,\r\n        \"adapter_trainable\": 2974286,\r\n        \"cumulative_trainable\": 3798046,\r\n        \"frozen_fp32_buffers\": 834560,\r\n        \"cumulative_incl_buffers\": 4632606,\r\n        \"fp32_buffer_mib\": 3.184,\r\n        \"pct_of_tier_p1\": 173.83,\r\n        \"pct_of_tier_p1_incl_buf\": 212.02,\r\n        \"pct_of_host\": 0.01412\r\n      },\r\n      \"qwen38_27b_optB\": {\r\n        \"model\": \"Qwen3.8-27B Mixed-NF4 (Opt B: 64n)\",\r\n        \"compiled_neurons\": 64,\r\n        \"host_params\": 26895998464,\r\n        \"connector\": 823760,\r\n        \"compiled_and_shadow_scalars\": 124,\r\n        \"trainable_swiglu_overlay\": 368640,\r\n        \"spec_cayley_matched\": 688184,\r\n        \"fa_bridge_lora\": 1130496,\r\n        \"dn_bridge_lora_isolated\": 725136,\r\n        \"readout_dgammaf\": 61474,\r\n        \"carrier_calib\": 268,\r\n        \"adapter_trainable\": 2974322,\r\n        \"cumulative_trainable\": 3798082,\r\n        \"frozen_fp32_buffers\": 1018880,\r\n        \"cumulative_incl_buffers\": 4816962,\r\n        \"fp32_buffer_mib\": 3.887,\r\n        \"pct_of_tier_p1\": 173.83,\r\n        \"pct_of_tier_p1_incl_buf\": 220.46,\r\n        \"pct_of_host\": 0.01412\r\n      }\r\n    }\r\n  }\r\n}\r\nJSON_RECEIPT_END\r\n"
+      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at <USER_HOME>/.gemini/antigravity-cli/brain/ae187adf-d975-4509-aaee-b28c185f6180/.system_generated/steps/237/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n\nCommand output:\nTrack N3 (Rounds 1 & 2) Verification — Zero-Interference Dormant/Nullspace Neuron Surgery\r\n\r\n==============================================================================\r\nBLOCK 1: Exact 4B Param Audit, Finite-Sample K-FAC, Unitary Cross-Talk & SpecCayley\r\n==============================================================================\r\n  [1A] 4B Exact Params: surgical_96=1,237,537 (cum 1,725,937), lemmo=1,154,048 (cum 1,642,448)\r\n  [1A] Dimension mismatch audit: d_model=2560 != o_proj_in=4096 == dn_out_in=4096 -> 9/9 Cayley modules had u_c=None!\r\n  [1A] Track N3 Pareto-Optimal 4B Budget: adapter=1,535,534, cum=2,023,934 (92.63% of Tier-P1 cap 2,184,964)\r\n  [1B] Finite-Sample K-FAC Defect (N_cal=10 < k_c=26): signal_rank=10, degenerate_complex_dims_excised=16 (32 real dims wasted!)\r\n  [1B] Out-of-sample prose leak fraction: low-cal=0.4492 vs full-cal(k_c=26)=0.1863 (2.41x worse!), adapt(k_c=10)=0.3230\r\n  [1B] EM tangent energy retained: k_c=26 -> 0.4863 vs adapt k_c=10 -> 0.7945\r\n  [1C] Rigid U(m) Cayley: sval_lock_err=4.44e-16, cross-talk ||(Q-I)p||==||(Q-I)e||=0.348216 (exact 0.348216), prose_out_shift=0.1890, em_out_gain=1.0383\r\n  [1C] SpecCayley (M=Q_perp D_perp): sv_range=[0.4659, 2.3811] in [0.40, 2.50], ||[M,J]||=0.00e+00, prose_id_err=3.48e-17, prose_out_shift=6.98e-18\r\n  [1D] 8-Neuron Antipodal SwiGLU SO(2) max_err across [-4pi,4pi]: 4.44e-16; single-neuron 2*SiLU(-1) error at G5(cos pi=-1): 0.4621\r\n\r\n==============================================================================\r\nBLOCK 2: SwiGLU Nonlinearity Subtlety, Exact Scaling Exponents & ROME/MEMIT\r\n==============================================================================\r\n  [2A] Smooth SiLU(-0.1)*0.1 = -0.004750 (vs ReLU = 0.0)\r\n  [2A] Exact Gain-Matched Heavy-Tail Variance Identity: Single(2*SiLU)=3.7477 == Antipodal=2.2199 + ExcessGap=1.5278 (ratio=1.688x, identity_err=4.44e-16)\r\n  [2B] Scaling (gaussian, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.707e-05 | max_dz=1.206e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=8.210e-07 | max_dz=2.493e-02 | slope=4.02\r\n       antipodal_nullspace_swiglu        : KL=8.149e-07 | max_dz=2.243e-02 | slope=4.00\r\n       even_cubic_nullspace_swiglu       : KL=5.986e-09 | max_dz=3.045e-03 | slope=5.98\r\n       negbias_smooth_swiglu_tau4        : KL=4.411e-07 | max_dz=8.679e-03 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=0.000e+00 | max_dz=0.000e+00 | slope=EXACT-0-BULK\r\n  [2B] Scaling (student_t_df4.5, KL @ eps=0.10 | log-log slope):\r\n       unconstrained_lora                : KL=8.421e-03 | max_dz=1.324e+00 | slope=-0.00\r\n       linear_nullspace_lora             : KL=8.366e-05 | max_dz=2.286e-01 | slope=2.00\r\n       single_nullspace_swiglu_2x        : KL=1.407e-06 | max_dz=1.632e-01 | slope=4.03\r\n       antipodal_nullspace_swiglu        : KL=1.395e-06 | max_dz=1.467e-01 | slope=4.01\r\n       even_cubic_nullspace_swiglu       : KL=1.966e-08 | max_dz=1.651e-02 | slope=5.97\r\n       negbias_smooth_swiglu_tau4        : KL=4.866e-07 | max_dz=4.774e-02 | slope=2.02\r\n       deadzone_keyed_antipodal_tau0.6   : KL=4.783e-13 | max_dz=1.865e-04 | slope=EXACT-0-BULK\r\n  [2C] ROME/MEMIT (N_cal=64 << d_ff=384) vs 8-Neuron Antipodal Nullspace SwiGLU:\r\n       MEMIT : OOD_G1/G5_MSE=1.27703 | Pop_Prose_Drift=0.33612\r\n       SwiGLU: OOD_G1/G5_MSE=0.00000 | Pop_Prose_Drift=0.00039 (860.2x cleaner!)\r\n\r\n==============================================================================\r\nBLOCK 3: False-Dormancy & Superposition Trap (Concentration & Tail Bounds)\r\n==============================================================================\r\n  [3B] Naive Dormant Overwrite (N_cal= 12, K=32): 0-cal-fire=100.0%, mean_alpha=0.00118 | P(catastrophic spike): N_test=12-> 35.9%, N_test=100-> 96.1%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal= 64, K=32): 0-cal-fire=100.0%, mean_alpha=0.00101 | P(catastrophic spike): N_test=12-> 31.7%, N_test=100-> 94.6%, N_test=1000->100.0%\r\n  [3B] Naive Dormant Overwrite (N_cal=256, K=32): 0-cal-fire=100.0%, mean_alpha=0.00074 | P(catastrophic spike): N_test=12-> 24.7%, N_test=100-> 89.6%, N_test=1000->100.0%\r\n  [3C] Tail-Safe Keyed Dead-Zone Antipodal SwiGLU (sigma_perp=0.08, tau=0.55, B=1.0, R_max=2.0):\r\n       Pure prose (g_EM=0): PureKL=0.0, max_logit_diff=0.0 across all N_test -> inf\r\n       Mixed Gaussian   : P(cross)=0.00e+00 <= subG_bound=5.45e-11, E[out^2]=0.00e+00\r\n       Mixed Student-t  : P(cross)=2.60e-04 <= Markov4_bound=2.07e-03, E[out^2]=8.24e-12, max|out|=0.0006 <= 2.0\r\n\r\n==============================================================================\r\nBLOCK 4: End-to-End 7-Arm Hybrid EM + Heavy-Tailed Prose Pareto Benchmark\r\n==============================================================================\r\n  [Orac\n<truncated 23126 of 32992 bytes from the middle of the output>\neak_ratio_vs_oracle\": 1.2205\r\n        },\r\n        {\r\n          \"N_cal\": 16,\r\n          \"N_tok\": 512,\r\n          \"N_eff\": 204.1,\r\n          \"emp_rank\": 128,\r\n          \"rel_op_err\": 0.1311,\r\n          \"fixed_k64_excess_rel\": 0.02173,\r\n          \"fixed_k64_kyfan_bound\": 4.1562,\r\n          \"k_adapt\": 58,\r\n          \"adapt_excess_rel\": 0.02286,\r\n          \"adapt_leak_ratio_vs_oracle\": 1.2289\r\n        },\r\n        {\r\n          \"N_cal\": 32,\r\n          \"N_tok\": 1024,\r\n          \"N_eff\": 408.2,\r\n          \"emp_rank\": 128,\r\n          \"rel_op_err\": 0.0881,\r\n          \"fixed_k64_excess_rel\": 0.01154,\r\n          \"fixed_k64_kyfan_bound\": 2.7949,\r\n          \"k_adapt\": 58,\r\n          \"adapt_excess_rel\": 0.01219,\r\n          \"adapt_leak_ratio_vs_oracle\": 1.1221\r\n        },\r\n        {\r\n          \"N_cal\": 64,\r\n          \"N_tok\": 2048,\r\n          \"N_eff\": 816.3,\r\n          \"emp_rank\": 128,\r\n          \"rel_op_err\": 0.0529,\r\n          \"fixed_k64_excess_rel\": 0.00656,\r\n          \"fixed_k64_kyfan_bound\": 1.6764,\r\n          \"k_adapt\": 58,\r\n          \"adapt_excess_rel\": 0.00669,\r\n          \"adapt_leak_ratio_vs_oracle\": 1.067\r\n        },\r\n        {\r\n          \"N_cal\": 128,\r\n          \"N_tok\": 4096,\r\n          \"N_eff\": 1632.7,\r\n          \"emp_rank\": 128,\r\n          \"rel_op_err\": 0.0385,\r\n          \"fixed_k64_excess_rel\": 0.00332,\r\n          \"fixed_k64_kyfan_bound\": 1.2216,\r\n          \"k_adapt\": 58,\r\n          \"adapt_excess_rel\": 0.00334,\r\n          \"adapt_leak_ratio_vs_oracle\": 1.0335\r\n        }\r\n      ],\r\n      \"closed_form_ncal_min\": {\r\n        \"4B_d2560_kc96_L48\": 40,\r\n        \"4B_do4096_kc128_L48\": 54,\r\n        \"4B_mlp_kc48_L48\": 20,\r\n        \"27B_d5120_kc128_L64\": 40,\r\n        \"27B_do6144_kc160_L64\": 50,\r\n        \"27B_mlp_kc64_L64\": 20\r\n      }\r\n    },\r\n    \"unified_budget_5d\": {\r\n      \"qwen35_4b_optA\": {\r\n        \"model\": \"Qwen3.5-4B (Opt A: 40n Compiled)\",\r\n        \"compiled_neurons\": 40,\r\n        \"host_params\": 4205751296,\r\n        \"connector\": 488400,\r\n        \"compiled_and_shadow_scalars\": 80,\r\n        \"trainable_swiglu_overlay\": 184320,\r\n        \"spec_cayley_matched\": 294948,\r\n        \"fa_bridge_lora\": 414720,\r\n        \"dn_bridge_lora_isolated\": 290880,\r\n        \"readout_dgammaf\": 30754,\r\n        \"carrier_calib\": 264,\r\n        \"adapter_trainable\": 1215966,\r\n        \"cumulative_trainable\": 1704366,\r\n        \"frozen_fp32_buffers\": 335360,\r\n        \"cumulative_incl_buffers\": 2039726,\r\n        \"fp32_buffer_mib\": 1.279,\r\n        \"pct_of_tier_p1\": 78.0,\r\n        \"pct_of_tier_p1_incl_buf\": 93.35,\r\n        \"pct_of_host\": 0.04052\r\n      },\r\n      \"qwen35_4b_optB\": {\r\n        \"model\": \"Qwen3.5-4B (Opt B: 64n Circuit B)\",\r\n        \"compiled_neurons\": 64,\r\n        \"host_params\": 4205751296,\r\n        \"connector\": 488400,\r\n        \"compiled_and_shadow_scalars\": 116,\r\n        \"trainable_swiglu_overlay\": 184320,\r\n        \"spec_cayley_matched\": 294948,\r\n        \"fa_bridge_lora\": 414720,\r\n        \"dn_bridge_lora_isolated\": 290880,\r\n        \"readout_dgammaf\": 30754,\r\n        \"carrier_calib\": 264,\r\n        \"adapter_trainable\": 1216002,\r\n        \"cumulative_trainable\": 1704402,\r\n        \"frozen_fp32_buffers\": 427520,\r\n        \"cumulative_incl_buffers\": 2131922,\r\n        \"fp32_buffer_mib\": 1.631,\r\n        \"pct_of_tier_p1\": 78.01,\r\n        \"pct_of_tier_p1_incl_buf\": 97.57,\r\n        \"pct_of_host\": 0.04053\r\n      },\r\n      \"qwen38_27b_optA\": {\r\n        \"model\": \"Qwen3.8-27B Mixed-NF4 (Opt A: 40n)\",\r\n        \"compiled_neurons\": 40,\r\n        \"host_params\": 26895998464,\r\n        \"connector\": 823760,\r\n        \"compiled_and_shadow_scalars\": 88,\r\n        \"trainable_swiglu_overlay\": 368640,\r\n        \"spec_cayley_matched\": 688184,\r\n        \"fa_bridge_lora\": 1130496,\r\n        \"dn_bridge_lora_isolated\": 725136,\r\n        \"readout_dgammaf\": 61474,\r\n        \"carrier_calib\": 268,\r\n        \"adapter_trainable\": 2974286,\r\n        \"cumulative_trainable\": 3798046,\r\n        \"frozen_fp32_buffers\": 834560,\r\n        \"cumulative_incl_buffers\": 4632606,\r\n        \"fp32_buffer_mib\": 3.184,\r\n        \"pct_of_tier_p1\": 173.83,\r\n        \"pct_of_tier_p1_incl_buf\": 212.02,\r\n        \"pct_of_host\": 0.01412\r\n      },\r\n      \"qwen38_27b_optB\": {\r\n        \"model\": \"Qwen3.8-27B Mixed-NF4 (Opt B: 64n)\",\r\n        \"compiled_neurons\": 64,\r\n        \"host_params\": 26895998464,\r\n        \"connector\": 823760,\r\n        \"compiled_and_shadow_scalars\": 124,\r\n        \"trainable_swiglu_overlay\": 368640,\r\n        \"spec_cayley_matched\": 688184,\r\n        \"fa_bridge_lora\": 1130496,\r\n        \"dn_bridge_lora_isolated\": 725136,\r\n        \"readout_dgammaf\": 61474,\r\n        \"carrier_calib\": 268,\r\n        \"adapter_trainable\": 2974322,\r\n        \"cumulative_trainable\": 3798082,\r\n        \"frozen_fp32_buffers\": 1018880,\r\n        \"cumulative_incl_buffers\": 4816962,\r\n        \"fp32_buffer_mib\": 3.887,\r\n        \"pct_of_tier_p1\": 173.83,\r\n        \"pct_of_tier_p1_incl_buf\": 220.46,\r\n        \"pct_of_host\": 0.01412\r\n      }\r\n    }\r\n  }\r\n}\r\nJSON_RECEIPT_END\r\n"
     }
   }
 ]
@@ -5136,7 +5136,7 @@ Testing Block 5 (`run_block5_round2_reconciliation`) directly to validate all Ro
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md"
       }
     }
   },
@@ -5145,7 +5145,7 @@ Testing Block 5 (`run_block5_round2_reconciliation`) directly to validate all Ro
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md"
       }
     }
   }
@@ -5162,7 +5162,7 @@ Testing Block 5 (`run_block5_round2_reconciliation`) directly to validate all Ro
 
 **Response / Text:**
 
-Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** to [THEOREM_N3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md) while the full 5-block [verify_n3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py) verification run completes.
+Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** to [THEOREM_N3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md) while the full 5-block [verify_n3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py) verification run completes.
 
 
 ### Step `241` (`system_message`, state=`DONE`)
@@ -5257,7 +5257,7 @@ Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** 
     "tool_info": {
       "name": "run_command",
       "parameters": {
-        "CommandLine": "Get-ChildItem research/stage4_real_and_surgical/neuron_surgery/N3 | Select-Object Name, Length; git status --short; Select-String -Path 'C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\steps\\237\\output.txt' -Pattern 'ALL TRACK N3 VERIFICATION'"
+        "CommandLine": "Get-ChildItem research/stage4_real_and_surgical/neuron_surgery/N3 | Select-Object Name, Length; git status --short; Select-String -Path '<USER_HOME>\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\steps\\237\\output.txt' -Pattern 'ALL TRACK N3 VERIFICATION'"
       }
     }
   },
@@ -5266,7 +5266,7 @@ Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** 
     "tool_info": {
       "name": "run_command",
       "parameters": {
-        "CommandLine": "Get-ChildItem research/stage4_real_and_surgical/neuron_surgery/N3 | Select-Object Name, Length; git status --short; Select-String -Path 'C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\steps\\237\\output.txt' -Pattern 'ALL TRACK N3 VERIFICATION'"
+        "CommandLine": "Get-ChildItem research/stage4_real_and_surgical/neuron_surgery/N3 | Select-Object Name, Length; git status --short; Select-String -Path '<USER_HOME>\\.gemini\\antigravity-cli\\brain\\ae187adf-d975-4509-aaee-b28c185f6180\\.system_generated\\steps\\237\\output.txt' -Pattern 'ALL TRACK N3 VERIFICATION'"
       },
       "output": "Created At: 2026-11-27T04:09:36Z\nCompleted At: 2026-11-27T04:09:39Z\nCommand exited with code 0.\n\nCommand output:\n\r\n?? research/stage4_real_and_surgical/\nName                Length\r\n----                ------\r\nprompt_r1.md          6117\r\nprompt_r2.md          4034\r\nreply_r1.md           9559\r\nround1_events.jsonl 303133\r\nround1_stderr.log       60\r\nround2_events.jsonl      0\r\nround2_stderr.log        0\r\nTHEOREM_N3.md        68843\r\nverify_n3.py        137019\r\n                          \r\n\r\n\r\n"
     }
@@ -5360,15 +5360,15 @@ Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** 
 Track **N3 (Round 2 Cross-Review & Convergence)** is complete and machine-verified strictly within `research/stage4_real_and_surgical/neuron_surgery/N3/`.
 
 ### Deliverables & Verification Receipt
-- **[THEOREM_N3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md#L351-L482)**: Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** containing the unified P0–P2 bug-priority matrix, Theorems **N3.8–N3.10**, and the converged `4B` / `27B` parameter ledger.
-- **[verify_n3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py#L1968-L2610)**: Added **Block 5 (`run_block5_round2_reconciliation`, Sub-blocks 5A–5D)** and executed the complete 5-block suite via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` — **exit code `0`**, all assertions passed. Zero files touched outside `N3/`.
+- **[THEOREM_N3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md#L351-L482)**: Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** containing the unified P0–P2 bug-priority matrix, Theorems **N3.8–N3.10**, and the converged `4B` / `27B` parameter ledger.
+- **[verify_n3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py#L1968-L2610)**: Added **Block 5 (`run_block5_round2_reconciliation`, Sub-blocks 5A–5D)** and executed the complete 5-block suite via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` — **exit code `0`**, all assertions passed. Zero files touched outside `N3/`.
 
 ---
 
 ### Verified Round-2 Cross-Track Reconciliation Highlights
 
 1. **Unified Codebase Fix Priority (P0–P2) & `in_proj_a` vs. `RMSNormGated` `1,756×` Trap (`Theorem N3.8`, Block 5A)**:
-   - Reconciled N3's [`surgical_adapter.py#L538`](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py#L538) diagnosis (`in_proj_a` masked by $m_{\text{EM}}(t)$ collapses EM retention over `L_gap = 256` prose tokens to **`1.93e-12`**) with N2's `RMSNormGated` amplification trap and grouped-key sibling contention ($r_{\text{hd}} = 1 \implies$ **`148.1%`** sibling relative drift).
+   - Reconciled N3's [`surgical_adapter.py#L538`](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py#L538) diagnosis (`in_proj_a` masked by $m_{\text{EM}}(t)$ collapses EM retention over `L_gap = 256` prose tokens to **`1.93e-12`**) with N2's `RMSNormGated` amplification trap and grouped-key sibling contention ($r_{\text{hd}} = 1 \implies$ **`148.1%`** sibling relative drift).
    - Both diagnoses hold simultaneously because `dn_gate_loras` wrote indiscriminately across all `32` host heads: naive global unmasking of `in_proj_a` with mild leaky $\beta_{\text{prose}} = 10^{-3}$ and open $z = +2$ corrupts text heads (`0.7253`) and triggers **`1,652.9×–1,761.4×`** `RMSNormGated` blowup.
    - **Unified Resolution (Head-Isolated Dual-Tier / Non-Mutating Parallel Shadow GDN, $r_{\text{hd}} = G_v \in \{2, 3\}$)**: Keep all host text heads strictly untouched (`0.00e+00` drift). On dedicated/shadow EM heads ONLY, keep **`in_proj_a` unmasked (`Tier 2`, $\alpha_{\text{prose}} \ge 1 - 10^{-6}$)** with K-FAC/AL-Hinge damping, keep **`in_proj_b` strictly `Tier 1` $m_{\text{EM}}$-masked ($\beta_{\text{prose}} \equiv 0$ on Shadow GDN; or dual-barrier $b \le -20 \implies \beta \le 2.06\times 10^{-9}$)**, and pair answer-gated **`in_proj_z` ($z_{\text{prose}} \le -14$)** with N2's constant-norm ballast ($R_0 = 10$). Verified at `d_k = d_v = 128, L_gap = 256`: **`0.998721` EM retention**, **`0.00e+00` untouched text-head drift**, **`0.00e+00` pure-text output** (Shadow GDN; `1.00e-10` in-host), and **`1.34×10⁸×` suppression** of the `RMSNormGated` small-signal Jacobian (`1,761.4× -> 1.32e-05`).
 
@@ -5411,22 +5411,22 @@ Track **N3 (Round 2 Cross-Review & Convergence)** is complete and machine-verifi
 ## Round 2 — Final Output (`reply_r2.md`)
 
 ```markdown
-Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py) covering the GDN `in_proj_a`/`RMSNormGated` reconciliation, hard-plateau trapezoid keying compatibility with N1/N2/N4, K-FAC $N_{\text{cal}}$ concentration sweep, and unified `4B`/`27B` parameter ledger; running the full verification suite now.
+Added Block 5 (`run_block5_round2_reconciliation`) to [verify_n3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py) covering the GDN `in_proj_a`/`RMSNormGated` reconciliation, hard-plateau trapezoid keying compatibility with N1/N2/N4, K-FAC $N_{\text{cal}}$ concentration sweep, and unified `4B`/`27B` parameter ledger; running the full verification suite now.
 `verify_n3.py` is finishing the Block 4 Pareto frontier sweep and proceeding into Block 5; waiting for completion.
 Testing Block 5 (`run_block5_round2_reconciliation`) directly to validate all Round 2 assertions before the full end-to-end `verify_n3.py` run.
-Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** to [THEOREM_N3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md) while the full 5-block [verify_n3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py) verification run completes.
+Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** to [THEOREM_N3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md) while the full 5-block [verify_n3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py) verification run completes.
 Track **N3 (Round 2 Cross-Review & Convergence)** is complete and machine-verified strictly within `research/stage4_real_and_surgical/neuron_surgery/N3/`.
 
 ### Deliverables & Verification Receipt
-- **[THEOREM_N3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md#L351-L482)**: Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** containing the unified P0–P2 bug-priority matrix, Theorems **N3.8–N3.10**, and the converged `4B` / `27B` parameter ledger.
-- **[verify_n3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py#L1968-L2610)**: Added **Block 5 (`run_block5_round2_reconciliation`, Sub-blocks 5A–5D)** and executed the complete 5-block suite via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` — **exit code `0`**, all assertions passed. Zero files touched outside `N3/`.
+- **[THEOREM_N3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/THEOREM_N3.md#L351-L482)**: Appended **Section 7 (Round 2 Cross-Track Reconciliation & Unified Consensus)** containing the unified P0–P2 bug-priority matrix, Theorems **N3.8–N3.10**, and the converged `4B` / `27B` parameter ledger.
+- **[verify_n3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N3/verify_n3.py#L1968-L2610)**: Added **Block 5 (`run_block5_round2_reconciliation`, Sub-blocks 5A–5D)** and executed the complete 5-block suite via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` — **exit code `0`**, all assertions passed. Zero files touched outside `N3/`.
 
 ---
 
 ### Verified Round-2 Cross-Track Reconciliation Highlights
 
 1. **Unified Codebase Fix Priority (P0–P2) & `in_proj_a` vs. `RMSNormGated` `1,756×` Trap (`Theorem N3.8`, Block 5A)**:
-   - Reconciled N3's [`surgical_adapter.py#L538`](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py#L538) diagnosis (`in_proj_a` masked by $m_{\text{EM}}(t)$ collapses EM retention over `L_gap = 256` prose tokens to **`1.93e-12`**) with N2's `RMSNormGated` amplification trap and grouped-key sibling contention ($r_{\text{hd}} = 1 \implies$ **`148.1%`** sibling relative drift).
+   - Reconciled N3's [`surgical_adapter.py#L538`](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py#L538) diagnosis (`in_proj_a` masked by $m_{\text{EM}}(t)$ collapses EM retention over `L_gap = 256` prose tokens to **`1.93e-12`**) with N2's `RMSNormGated` amplification trap and grouped-key sibling contention ($r_{\text{hd}} = 1 \implies$ **`148.1%`** sibling relative drift).
    - Both diagnoses hold simultaneously because `dn_gate_loras` wrote indiscriminately across all `32` host heads: naive global unmasking of `in_proj_a` with mild leaky $\beta_{\text{prose}} = 10^{-3}$ and open $z = +2$ corrupts text heads (`0.7253`) and triggers **`1,652.9×–1,761.4×`** `RMSNormGated` blowup.
    - **Unified Resolution (Head-Isolated Dual-Tier / Non-Mutating Parallel Shadow GDN, $r_{\text{hd}} = G_v \in \{2, 3\}$)**: Keep all host text heads strictly untouched (`0.00e+00` drift). On dedicated/shadow EM heads ONLY, keep **`in_proj_a` unmasked (`Tier 2`, $\alpha_{\text{prose}} \ge 1 - 10^{-6}$)** with K-FAC/AL-Hinge damping, keep **`in_proj_b` strictly `Tier 1` $m_{\text{EM}}$-masked ($\beta_{\text{prose}} \equiv 0$ on Shadow GDN; or dual-barrier $b \le -20 \implies \beta \le 2.06\times 10^{-9}$)**, and pair answer-gated **`in_proj_z` ($z_{\text{prose}} \le -14$)** with N2's constant-norm ballast ($R_0 = 10$). Verified at `d_k = d_v = 128, L_gap = 256`: **`0.998721` EM retention**, **`0.00e+00` untouched text-head drift**, **`0.00e+00` pure-text output** (Shadow GDN; `1.00e-10` in-host), and **`1.34×10⁸×` suppression** of the `RMSNormGated` small-signal Jacobian (`1,761.4× -> 1.32e-05`).
 

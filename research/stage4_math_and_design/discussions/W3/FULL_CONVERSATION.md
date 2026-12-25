@@ -17,7 +17,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **If we directly modify model weights (`Qwen3.5-4B / 9B / 3.8-27B`) to boost EM reasoning, how do we MATHEMATICALLY GUARANTEE zero degradation on ordinary text/vision tasks, select the optimal layer subset across 4B->9B->27B, and optimize the training objectives (loss functions, Bayes distillation, equivariant regularizers, and data curriculum)?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/weight_mod/W3/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `research/stage4_math_and_design/weight_mod/W3/`.
 - **Python Environment Guardrail**: **ALWAYS** run Python via:
@@ -71,7 +71,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 
 ### Session Init (conversation_id=`cea7334d-9555-42e6-9ea5-b1e520f2d1ed`, model=`gemini-4-neon-xhigh`)
 
-- CWD: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
+- CWD: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
 
 ### Step `0` (`user_input`, state=`DONE`)
 
@@ -92,7 +92,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r1.md"
       }
     }
   },
@@ -101,7 +101,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r1.md"
       },
       "output": "53 lines, 7014 bytes"
     }
@@ -133,7 +133,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "parameters": {
         "CommandLine": "Get-ChildItem -Recurse -Depth 3 research\\stage4_math_and_design | Select-Object FullName"
       },
-      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/steps/3/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-26T20:05:43Z\nCompleted At: 2026-11-26T20:05:46Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions             \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod              \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\__pycache__             \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\transcript_utils.py     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M3          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M4          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M5          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M6          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W1          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W2          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W4          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\prompt...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\prompt...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\reply_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\reply_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round1...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round1...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round2...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round2...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\prompt...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\prompt...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\reply_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\reply_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\round1...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\round1...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\round2...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\round2...\r\nC:\\Us\n<truncated 7384 of 17252 bytes from the middle of the output>\nini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\reply_r1.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\reply_r2.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\results_m4.json      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\THEOREM_M4.md        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\verify_m4.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\archive-v0 \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\builds-v0  \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\environm...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\interpre...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\sdists-v9  \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\simple-v21 \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\wheels-v6  \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\.gitignore \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\.lock      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\CACHEDIR...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\archive-...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\archive-...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\archive-...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\environm...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\interpre...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\sdists-v...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\sdists-v...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\simple-v...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\wheels-v...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\reply_r1.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\reply_r2.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\results_m5.json      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\verify_m5.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r1.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r2.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\results_m6.json      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\__pycache__\\transcrip...\r\n\r\n\r\n"
+      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at <USER_HOME>/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/steps/3/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-26T20:05:43Z\nCompleted At: 2026-11-26T20:05:46Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions             \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod              \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\__pycache__             \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\transcript_utils.py     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M3          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M4          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M5          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M6          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W1          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W2          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W4          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\prompt...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\prompt...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\reply_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\reply_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round1...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round1...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round2...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round2...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\prompt...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\prompt...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\reply_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\reply_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\round1...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\round1...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\round2...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\round2...\r\nC:\\Us\n<truncated 7384 of 17252 bytes from the middle of the output>\nini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\reply_r1.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\reply_r2.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\results_m4.json      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\THEOREM_M4.md        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\verify_m4.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\archive-v0 \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\builds-v0  \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\environm...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\interpre...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\sdists-v9  \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\simple-v21 \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\wheels-v6  \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\.gitignore \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\.lock      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\CACHEDIR...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\archive-...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\archive-...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\archive-...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\environm...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\interpre...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\sdists-v...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\sdists-v...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\simple-v...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\.uv-m4-r2\\wheels-v...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\reply_r1.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\reply_r2.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\results_m5.json      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\verify_m5.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r1.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r2.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\results_m6.json      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\__pycache__\\transcrip...\r\n\r\n\r\n"
     }
   }
 ]
@@ -156,7 +156,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\docs\\MULTIMODAL_INTEGRATION_PLAN.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\docs\\MULTIMODAL_INTEGRATION_PLAN.md"
       }
     }
   },
@@ -165,7 +165,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\docs\\MULTIMODAL_INTEGRATION_PLAN.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\docs\\MULTIMODAL_INTEGRATION_PLAN.md"
       },
       "output": "55 lines, 11310 bytes"
     }
@@ -186,7 +186,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py"
       }
     }
   },
@@ -195,7 +195,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py"
       },
       "output": "684 lines, 32938 bytes"
     }
@@ -216,7 +216,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md"
       }
     }
   },
@@ -225,7 +225,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md"
       },
       "output": "419 lines, 67508 bytes"
     }
@@ -246,7 +246,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md"
       }
     }
   },
@@ -255,7 +255,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md"
       },
       "output": "337 lines, 57158 bytes"
     }
@@ -276,7 +276,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md"
       }
     }
   },
@@ -285,7 +285,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md"
       },
       "output": "273 lines, 59819 bytes"
     }
@@ -317,7 +317,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "parameters": {
         "CommandLine": "Get-ChildItem research\\stage3d_qwen_signed_phase, research\\stage4_math_and_design\\weight_mod\\W3 | Select-Object FullName"
       },
-      "output": "Created At: 2026-11-26T20:05:53Z\nCompleted At: 2026-11-26T20:05:58Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\checkpoints          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\results              \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\tests                \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\analysis_stage3d.py  \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\blind_seed_manifes...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\MANIFEST.sha256      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\modal_runner.py      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\PROTOCOL_LOCK.json   \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py    \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\recompute_all.py     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\REPORT.md            \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\train_eval_stage3d.py\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\__init__.py          \r\n\r\n\r\n"
+      "output": "Created At: 2026-11-26T20:05:53Z\nCompleted At: 2026-11-26T20:05:58Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\checkpoints          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\results              \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\tests                \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\analysis_stage3d.py  \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\blind_seed_manifes...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\MANIFEST.sha256      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\modal_runner.py      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\PROTOCOL_LOCK.json   \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py    \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\recompute_all.py     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\REPORT.md            \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\train_eval_stage3d.py\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\__init__.py          \r\n\r\n\r\n"
     }
   }
 ]
@@ -340,7 +340,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py"
       }
     }
   },
@@ -349,7 +349,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py"
       },
       "output": "488 lines, 18511 bytes"
     }
@@ -370,7 +370,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\train_eval_stage3d.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\train_eval_stage3d.py"
       }
     }
   },
@@ -379,7 +379,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\train_eval_stage3d.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\train_eval_stage3d.py"
       },
       "output": "1141 lines, 51040 bytes"
     }
@@ -400,7 +400,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W1\\prompt_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W1\\prompt_r1.md"
       }
     }
   },
@@ -409,7 +409,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W1\\prompt_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W1\\prompt_r1.md"
       },
       "output": "52 lines, 6995 bytes"
     }
@@ -430,7 +430,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W2\\prompt_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W2\\prompt_r1.md"
       }
     }
   },
@@ -439,7 +439,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W2\\prompt_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W2\\prompt_r1.md"
       },
       "output": "46 lines, 6111 bytes"
     }
@@ -460,7 +460,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W4\\prompt_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W4\\prompt_r1.md"
       }
     }
   },
@@ -469,7 +469,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W4\\prompt_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W4\\prompt_r1.md"
       },
       "output": "56 lines, 7614 bytes"
     }
@@ -524,7 +524,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3_ministral_cache\\schema.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3_ministral_cache\\schema.py"
       }
     }
   },
@@ -533,7 +533,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3_ministral_cache\\schema.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3_ministral_cache\\schema.py"
       },
       "output": "259 lines, 9753 bytes"
     }
@@ -554,7 +554,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\REPORT.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\REPORT.md"
       }
     }
   },
@@ -563,7 +563,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\REPORT.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\REPORT.md"
       },
       "output": "271 lines, 39065 bytes"
     }
@@ -585,7 +585,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "name": "read_file",
       "parameters": {
         "EndLine": 120,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1\\THEOREM_M1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1\\THEOREM_M1.md",
         "StartLine": 1
       }
     }
@@ -596,7 +596,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "name": "read_file",
       "parameters": {
         "EndLine": 120,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1\\THEOREM_M1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1\\THEOREM_M1.md",
         "StartLine": 1
       },
       "output": "313 lines, 48818 bytes"
@@ -633,7 +633,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "parameters": {
         "CommandLine": "Select-String -Path \"research\\stage4_math_and_design\\**\\*.md\",\"docs\\*.md\",\"research\\stage3d_qwen_signed_phase\\*.json\" -Pattern \"num_hidden_layers|DeltaNet|full_attention|layer_types|2560|4096|5120|Qwen3\\.5-9B|Qwen3\\.8-27B\" | Select-Object -First 40"
       },
-      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/steps/23/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-26T20:06:31Z\nCompleted At: 2026-11-26T20:06:35Z\nCommand exited with code 0.\n\nCommand output:\n\r\nresearch\\stage4_math_and_design\\M1\\THEOREM_M1.md:164:3. **Emit packed soft tokens.** Use a fixed 128-wide evidence vect\r\nor and a 16-wide task embedding. Map through `Linear(144,128)`, GELU, and `Linear(128,1024)`, then reshape to eight 128\r\n-wide tokens. Apply a shared `Linear(128,2560)` and `LayerNorm(2560)`. Use a fixed task prompt and canonical candidate \r\norder in the existing Qwen four-candidate scoring interface. Train through the input embeddings with host weights froze\r\nn. Equivalent items can share an evaluation when they have identical canonical evidence and context.\r\nresearch\\stage4_math_and_design\\M1\\THEOREM_M1.md:256:For a 2,560-wide frozen host, a 160-wide fused feature vector incl\r\nuding task conditioning, `Linear(160,128)`, `Linear(128,1024)`, a shared `Linear(128,2560)` and `LayerNorm(2560)`, a \\(\r\n16\\times16\\) code embedding, and a \\(5\\times16\\) task embedding total **488,400** trainable parameters. The eight emitt\r\ned tokens can occupy fixed per-arm marker slots under the same token-count budget. Phase propagation, calibrated likeli\r\nhoods, and the answer permutation do not add trainable parameters. Keep the header's signed rate convention, time unit,\r\n quantizer edges, gain and variance conventions, and acquisition/validity mask. Count metadata and addresses when compa\r\nring actual read and storage budgets. [M5 packet and decoder design](../M5/THEOREM_M5.md)\r\nresearch\\stage4_math_and_design\\M2\\reply_r1.md:3:**G1's locked phase NLL lead is entirely explained by differential sca\r\nlar-temperature mismatch along the audited decomposition.** The paired \\(L_{\\rm zero}-L_{\\rm phase}\\) is \\(+0.03565000\\\r\n) nats. Subtracting each arm's in-cell temperature regret changes it to \\(−0.00089337\\). The exact ordered split is \\(0\r\n\\) shared Bayes term, \\(+0.03654337\\) temperature, \\(+0.00012375\\) projection at the fitted temperatures, \\(+0.00000005\r\n\\) prior KL and \\(−0.00101717\\) reverse-conditional KL. Locked G1 phase/zero score 23.80%/19.41% accuracy and 1.445229/\r\n1.480879 NLL. Both are below uniform in accuracy and above it in loss. S17 direct scores 64.62% and 0.941126. The blind\r\n-fitted NLLs are 1.385472 and 1.384578, with ECE 0.025608 and 0.051229.\r\nresearch\\stage4_math_and_design\\M2\\THEOREM_M2.md:186:| G1 | phase | 1.445229 / .118604 | 1.385472 / .025608 | ∞, 10.144\r\n, 5.720 |\r\nresearch\\stage4_math_and_design\\M2\\THEOREM_M2.md:367:CTTC replays one public cyclic TX sequence. Disjoint roles/splits \r\nprevent direct observation reuse. The common fixed test range \\([334096,455000)\\) can still induce source-ordinal depen\r\ndence across captures. Scope the primary cohort estimand to the registered captures and fixed source. Justify independe\r\nnt capture innovations given the locked conditioning before nine-unit inference. If common residual randomness remains \r\nacross captures and there is no valid design-based alternative, report descriptive results. Show source-ordinal aggrega\r\ntion, capture leave-one-out and capture-by-source sensitivity. The 36/72 nested groups contribute to capture means. The\r\ny do not supply independent capture or new-source draws. [M4 benchmark and split](../M4/THEOREM_M4.md#2-hardware-benchm\r\nark-and-causality-contract)\r\nresearch\\stage4_math_and_design\\M3\\reply_r1.md:15:The fresh pilot adds **7.81 pp** for Work A and loses **2.34 pp** for\r\n Qwen phase. Qwen zero also falls from 26.63% to 25.78%. The raw copy and distractor cost Qwen phase 2.47 pp and 4.23 p\r\np. Appending the distractor moves its posterior by 0.04030 mean total variation and increases NLL by 0.01935 nats. The \r\nsource confirms four extra learned vectors plus changed prompt text per appended reference. The scores establish sensit\r\nivity to irrelevant content and failure to use fresh evidence. Isolating the contributions of RoPE positions, DeltaNet \r\nstate, and raw feature content requires a controlled frozen-host replay.\r\nresearch\\stage4_math_and_design\\M3\\THEOREM_M3.md:154:**Position and recurrence.** The prompt renders the ID, timestamp \r\nand Boolean as text. Each `<REF>` expands to four learned vectors. The smoke audit records 253 prefix tokens for valid \r\nQ2. A second reference adds four embedding vectors and changes the text, moving downstream positions and changing relat\r\nive distances for attention pairs across the insertion. Distances between two jointly shifted downstream positions stay\r\n fixed. DeltaNet consumes additional input and state transitions. The saved blind data lack per-arm prefix traces and h\r\nidden states. The training arms already include two fresh pilots, so an unseen length alone is an unsupported explanati\r\non. A causal test needs fixed prose, fixed-position payload swaps, and a position-only attention intervention. A separa\r\nte neutral insertion with a recurrent-state control can test state evolution.\n<truncated 3586 of 13454 bytes from the middle of the output>\n3.8-27B | Revision 37561816e66b5b9153b1b64c10968c18c1e6f4a0.\r\n Treat transfer as a size and generation change. [Revision history](https://huggingface.co/Qwen/Qwen3.8-27B/commits/mai\r\nn) |\r\nresearch\\stage4_math_and_design\\M6\\THEOREM_M6.md:229:    G --> H[\"6B Qwen3.5-9B\"]\r\nresearch\\stage4_math_and_design\\M6\\THEOREM_M6.md:230:    H --> I[\"6C Qwen3.8-27B\"]\r\nresearch\\stage4_math_and_design\\M6\\THEOREM_M6.md:261:For a frozen rank-16 feature projection, use one shared affine hos\r\nt map and one scalar temperature. Parameter count is $(16+1)d_h+1$ even at four slots; fixed slot IDs/positions add no \r\nlearned offsets. Public text widths $d_h=2560,4096,5120$ yield **43,521 / 69,633 / 87,041** parameters per variant, all\r\n below 100,000. This is a shape and capacity bound for the chosen adapter class. If that class fails the candidate geom\r\netry test, use a new version to revise it. The CPU verifier constructs orthogonal-frame fixtures with rank-three candid\r\nate geometry for both arms. Actual 4B/9B/27B geometry, fit quality and peak memory remain open. The 9B→27B edge changes\r\n generation along with size. [4B config](https://huggingface.co/Qwen/Qwen3.5-4B/raw/main/config.json), [9B config](http\r\ns://huggingface.co/Qwen/Qwen3.5-9B/raw/main/config.json), [27B config](https://huggingface.co/Qwen/Qwen3.8-27B/raw/main\r\n/config.json)\r\ndocs\\LONG_TERM_RESEARCH_PLAN.md:54:|6 · 第 9–12 个月，形成可追问的模态原型和论文|“给你一段新录制，请描述有依据的变化，标出证据。再给你另一段，你要修改前面哪句话？”   |在 3B、4B 原\r\n型上扩展多轮事件问答，加入 Qwen3.5-9B 和 Qwen3.8-27B，按资源增加跨家族对照。一段录制支持多轮问答，输出具体时间范围、观测依据、可辨识范围和补证后的修订。保留未见录制及未见问题组合做盲评，在共同支持的任务上与公开模型\r\n、经典方法和简化版对比。交付理论稿、可复跑的小基准和一个真实录制演示。                                        |\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:9:首个宿主选 **Ministral 3 3B Instruct（BF16）**，正式研究依次加入 **Qwen3.5-4B、Qwen3.5-9B 和 Qwen3.\r\n8-27B**。Ministral 有开放的图文权重，语言主干支持连续输入向量。我们在宿主的输入序列中插入波形向量，并为各宿主分别训练小投影层。若计划部署到托管模型，原生接入取决于服务方是否开放自定义模态输入。[Ministral 官方权\r\n重](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16) · [Transformers 语言主干接口](https://huggingface.co/d\r\nocs/transformers/model_doc/ministral3)\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:19:| **4B、9B · Qwen3.5** | 2026-03-02 | 4B 是首个领域对照。已有原生 I/Q 研究 LEMMO 使用同款 4B 语言底座并用\r\n LoRA 适配。优先在相同长度、相同问题和相同可见参考下比较。若要归因到编码方法，还要匹配训练数据、可训练参数和优化预算。4B 与 9B 可比较同代规模趋势。 [4B 权重](https://huggingface.co/Qwen/Qw\r\nen3.5-4B) · [9B 权重](https://huggingface.co/Qwen/Qwen3.5-9B) · [LEMMO 论文第三节](https://arxiv.org/html/2611.09476v1) |\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:20:| **9B · SenseNova-Loop-9B** | 2026-11-17 | 当月新增图文候选。官方记录约 9B 参数，通过复用中间层增加计算深度。与\r\n Qwen3.5-9B 使用相同波形、同一计分方法，同时记录实际延迟。 [商汤权重](https://huggingface.co/sensenova/SenseNova-Loop-9B) |\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:24:| **27B 档 · Qwen3.8-27B** | 2026-08-14 | 用户选定的大模型宿主。模型卡的 27B 指语言主干，整个仓库的 Safeten\r\nsors 统计约 28B。可以复用已有 Colab 加载笔记本，再实现 I/Q 接口并训练投影层。若要求完整模型严格不超过 27B，可采用上面的 Inkling 2 Mini 作上限。 [Qwen 权重与参数](https://huggi\r\nngface.co/Qwen/Qwen3.8-27B) · [官方发布日期](https://github.com/QwenLM/Qwen3.8) |\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:26:正式比较统一冻结电磁编码器，复用相同的 I/Q 缓存、导频、中文追问、留出采集和计分规则，每个宿主训练自己的连接层。规模对照使用相同精度，另记显存与推理时间。对\r\n每道题记录单独改变波形或补入参考后，答案是否按物理预期变化。Qwen3.5-9B 与 Qwen3.8-27B 的差异同时包含规模和代际训练差异。若研究重点是同代规模趋势，可以另加 Qwen3.5-27B，与 4B、9B 构成一组。[Qwe\r\nn3.5-27B 权重](https://huggingface.co/Qwen/Qwen3.5-27B)\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:55:本文件为接入设计。实验范围和 Qwen3.8-27B 上限档位按用户选定，其余宿主与测试顺序为本轮建议。候选权重已经核对，实际接入、训练和实测验收仍待实施。\r\n\r\n\r\n"
+      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at <USER_HOME>/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/steps/23/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-26T20:06:31Z\nCompleted At: 2026-11-26T20:06:35Z\nCommand exited with code 0.\n\nCommand output:\n\r\nresearch\\stage4_math_and_design\\M1\\THEOREM_M1.md:164:3. **Emit packed soft tokens.** Use a fixed 128-wide evidence vect\r\nor and a 16-wide task embedding. Map through `Linear(144,128)`, GELU, and `Linear(128,1024)`, then reshape to eight 128\r\n-wide tokens. Apply a shared `Linear(128,2560)` and `LayerNorm(2560)`. Use a fixed task prompt and canonical candidate \r\norder in the existing Qwen four-candidate scoring interface. Train through the input embeddings with host weights froze\r\nn. Equivalent items can share an evaluation when they have identical canonical evidence and context.\r\nresearch\\stage4_math_and_design\\M1\\THEOREM_M1.md:256:For a 2,560-wide frozen host, a 160-wide fused feature vector incl\r\nuding task conditioning, `Linear(160,128)`, `Linear(128,1024)`, a shared `Linear(128,2560)` and `LayerNorm(2560)`, a \\(\r\n16\\times16\\) code embedding, and a \\(5\\times16\\) task embedding total **488,400** trainable parameters. The eight emitt\r\ned tokens can occupy fixed per-arm marker slots under the same token-count budget. Phase propagation, calibrated likeli\r\nhoods, and the answer permutation do not add trainable parameters. Keep the header's signed rate convention, time unit,\r\n quantizer edges, gain and variance conventions, and acquisition/validity mask. Count metadata and addresses when compa\r\nring actual read and storage budgets. [M5 packet and decoder design](../M5/THEOREM_M5.md)\r\nresearch\\stage4_math_and_design\\M2\\reply_r1.md:3:**G1's locked phase NLL lead is entirely explained by differential sca\r\nlar-temperature mismatch along the audited decomposition.** The paired \\(L_{\\rm zero}-L_{\\rm phase}\\) is \\(+0.03565000\\\r\n) nats. Subtracting each arm's in-cell temperature regret changes it to \\(−0.00089337\\). The exact ordered split is \\(0\r\n\\) shared Bayes term, \\(+0.03654337\\) temperature, \\(+0.00012375\\) projection at the fitted temperatures, \\(+0.00000005\r\n\\) prior KL and \\(−0.00101717\\) reverse-conditional KL. Locked G1 phase/zero score 23.80%/19.41% accuracy and 1.445229/\r\n1.480879 NLL. Both are below uniform in accuracy and above it in loss. S17 direct scores 64.62% and 0.941126. The blind\r\n-fitted NLLs are 1.385472 and 1.384578, with ECE 0.025608 and 0.051229.\r\nresearch\\stage4_math_and_design\\M2\\THEOREM_M2.md:186:| G1 | phase | 1.445229 / .118604 | 1.385472 / .025608 | ∞, 10.144\r\n, 5.720 |\r\nresearch\\stage4_math_and_design\\M2\\THEOREM_M2.md:367:CTTC replays one public cyclic TX sequence. Disjoint roles/splits \r\nprevent direct observation reuse. The common fixed test range \\([334096,455000)\\) can still induce source-ordinal depen\r\ndence across captures. Scope the primary cohort estimand to the registered captures and fixed source. Justify independe\r\nnt capture innovations given the locked conditioning before nine-unit inference. If common residual randomness remains \r\nacross captures and there is no valid design-based alternative, report descriptive results. Show source-ordinal aggrega\r\ntion, capture leave-one-out and capture-by-source sensitivity. The 36/72 nested groups contribute to capture means. The\r\ny do not supply independent capture or new-source draws. [M4 benchmark and split](../M4/THEOREM_M4.md#2-hardware-benchm\r\nark-and-causality-contract)\r\nresearch\\stage4_math_and_design\\M3\\reply_r1.md:15:The fresh pilot adds **7.81 pp** for Work A and loses **2.34 pp** for\r\n Qwen phase. Qwen zero also falls from 26.63% to 25.78%. The raw copy and distractor cost Qwen phase 2.47 pp and 4.23 p\r\np. Appending the distractor moves its posterior by 0.04030 mean total variation and increases NLL by 0.01935 nats. The \r\nsource confirms four extra learned vectors plus changed prompt text per appended reference. The scores establish sensit\r\nivity to irrelevant content and failure to use fresh evidence. Isolating the contributions of RoPE positions, DeltaNet \r\nstate, and raw feature content requires a controlled frozen-host replay.\r\nresearch\\stage4_math_and_design\\M3\\THEOREM_M3.md:154:**Position and recurrence.** The prompt renders the ID, timestamp \r\nand Boolean as text. Each `<REF>` expands to four learned vectors. The smoke audit records 253 prefix tokens for valid \r\nQ2. A second reference adds four embedding vectors and changes the text, moving downstream positions and changing relat\r\nive distances for attention pairs across the insertion. Distances between two jointly shifted downstream positions stay\r\n fixed. DeltaNet consumes additional input and state transitions. The saved blind data lack per-arm prefix traces and h\r\nidden states. The training arms already include two fresh pilots, so an unseen length alone is an unsupported explanati\r\non. A causal test needs fixed prose, fixed-position payload swaps, and a position-only attention intervention. A separa\r\nte neutral insertion with a recurrent-state control can test state evolution.\n<truncated 3586 of 13454 bytes from the middle of the output>\n3.8-27B | Revision 37561816e66b5b9153b1b64c10968c18c1e6f4a0.\r\n Treat transfer as a size and generation change. [Revision history](https://huggingface.co/Qwen/Qwen3.8-27B/commits/mai\r\nn) |\r\nresearch\\stage4_math_and_design\\M6\\THEOREM_M6.md:229:    G --> H[\"6B Qwen3.5-9B\"]\r\nresearch\\stage4_math_and_design\\M6\\THEOREM_M6.md:230:    H --> I[\"6C Qwen3.8-27B\"]\r\nresearch\\stage4_math_and_design\\M6\\THEOREM_M6.md:261:For a frozen rank-16 feature projection, use one shared affine hos\r\nt map and one scalar temperature. Parameter count is $(16+1)d_h+1$ even at four slots; fixed slot IDs/positions add no \r\nlearned offsets. Public text widths $d_h=2560,4096,5120$ yield **43,521 / 69,633 / 87,041** parameters per variant, all\r\n below 100,000. This is a shape and capacity bound for the chosen adapter class. If that class fails the candidate geom\r\netry test, use a new version to revise it. The CPU verifier constructs orthogonal-frame fixtures with rank-three candid\r\nate geometry for both arms. Actual 4B/9B/27B geometry, fit quality and peak memory remain open. The 9B→27B edge changes\r\n generation along with size. [4B config](https://huggingface.co/Qwen/Qwen3.5-4B/raw/main/config.json), [9B config](http\r\ns://huggingface.co/Qwen/Qwen3.5-9B/raw/main/config.json), [27B config](https://huggingface.co/Qwen/Qwen3.8-27B/raw/main\r\n/config.json)\r\ndocs\\LONG_TERM_RESEARCH_PLAN.md:54:|6 · 第 9–12 个月，形成可追问的模态原型和论文|“给你一段新录制，请描述有依据的变化，标出证据。再给你另一段，你要修改前面哪句话？”   |在 3B、4B 原\r\n型上扩展多轮事件问答，加入 Qwen3.5-9B 和 Qwen3.8-27B，按资源增加跨家族对照。一段录制支持多轮问答，输出具体时间范围、观测依据、可辨识范围和补证后的修订。保留未见录制及未见问题组合做盲评，在共同支持的任务上与公开模型\r\n、经典方法和简化版对比。交付理论稿、可复跑的小基准和一个真实录制演示。                                        |\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:9:首个宿主选 **Ministral 3 3B Instruct（BF16）**，正式研究依次加入 **Qwen3.5-4B、Qwen3.5-9B 和 Qwen3.\r\n8-27B**。Ministral 有开放的图文权重，语言主干支持连续输入向量。我们在宿主的输入序列中插入波形向量，并为各宿主分别训练小投影层。若计划部署到托管模型，原生接入取决于服务方是否开放自定义模态输入。[Ministral 官方权\r\n重](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16) · [Transformers 语言主干接口](https://huggingface.co/d\r\nocs/transformers/model_doc/ministral3)\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:19:| **4B、9B · Qwen3.5** | 2026-03-02 | 4B 是首个领域对照。已有原生 I/Q 研究 LEMMO 使用同款 4B 语言底座并用\r\n LoRA 适配。优先在相同长度、相同问题和相同可见参考下比较。若要归因到编码方法，还要匹配训练数据、可训练参数和优化预算。4B 与 9B 可比较同代规模趋势。 [4B 权重](https://huggingface.co/Qwen/Qw\r\nen3.5-4B) · [9B 权重](https://huggingface.co/Qwen/Qwen3.5-9B) · [LEMMO 论文第三节](https://arxiv.org/html/2611.09476v1) |\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:20:| **9B · SenseNova-Loop-9B** | 2026-11-17 | 当月新增图文候选。官方记录约 9B 参数，通过复用中间层增加计算深度。与\r\n Qwen3.5-9B 使用相同波形、同一计分方法，同时记录实际延迟。 [商汤权重](https://huggingface.co/sensenova/SenseNova-Loop-9B) |\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:24:| **27B 档 · Qwen3.8-27B** | 2026-08-14 | 用户选定的大模型宿主。模型卡的 27B 指语言主干，整个仓库的 Safeten\r\nsors 统计约 28B。可以复用已有 Colab 加载笔记本，再实现 I/Q 接口并训练投影层。若要求完整模型严格不超过 27B，可采用上面的 Inkling 2 Mini 作上限。 [Qwen 权重与参数](https://huggi\r\nngface.co/Qwen/Qwen3.8-27B) · [官方发布日期](https://github.com/QwenLM/Qwen3.8) |\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:26:正式比较统一冻结电磁编码器，复用相同的 I/Q 缓存、导频、中文追问、留出采集和计分规则，每个宿主训练自己的连接层。规模对照使用相同精度，另记显存与推理时间。对\r\n每道题记录单独改变波形或补入参考后，答案是否按物理预期变化。Qwen3.5-9B 与 Qwen3.8-27B 的差异同时包含规模和代际训练差异。若研究重点是同代规模趋势，可以另加 Qwen3.5-27B，与 4B、9B 构成一组。[Qwe\r\nn3.5-27B 权重](https://huggingface.co/Qwen/Qwen3.5-27B)\r\ndocs\\MULTIMODAL_INTEGRATION_PLAN.md:55:本文件为接入设计。实验范围和 Qwen3.8-27B 上限档位按用户选定，其余宿主与测试顺序为本轮建议。候选权重已经核对，实际接入、训练和实测验收仍待实施。\r\n\r\n\r\n"
     }
   }
 ]
@@ -658,7 +658,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 273,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
         "StartLine": 1
       }
     }
@@ -670,7 +670,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 273,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md",
         "StartLine": 1
       },
       "output": "273 lines, 59819 bytes"
@@ -819,7 +819,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -828,7 +828,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -890,7 +890,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 419,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md",
         "StartLine": 1
       }
     }
@@ -902,7 +902,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 419,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md",
         "StartLine": 1
       },
       "output": "419 lines, 67508 bytes"
@@ -926,7 +926,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 337,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md",
         "StartLine": 1
       }
     }
@@ -938,7 +938,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 337,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md",
         "StartLine": 1
       },
       "output": "337 lines, 57158 bytes"
@@ -990,7 +990,7 @@ Running the CPU PyTorch verification suite (`verify_w3.py`) via `uv run` in the 
         "Action": "status",
         "TaskId": "cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-35"
       },
-      "output": "Created At: 2026-11-26T20:18:17Z\nCompleted At: 2026-11-26T20:18:17Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-35\nStatus: RUNNING\nLog: file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-35.log\nLog output:\n[W3] Pretraining 8-layer Hybrid Gated-DeltaNet + Full-Attention CPU host on Task A...\r\n\nLast progress: 2m40s ago\n"
+      "output": "Created At: 2026-11-26T20:18:17Z\nCompleted At: 2026-11-26T20:18:17Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-35\nStatus: RUNNING\nLog: <USER_HOME>/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-35.log\nLog output:\n[W3] Pretraining 8-layer Hybrid Gated-DeltaNet + Full-Attention CPU host on Task A...\r\n\nLast progress: 2m40s ago\n"
     }
   }
 ]
@@ -1056,7 +1056,7 @@ Running the CPU PyTorch verification suite (`verify_w3.py`) via `uv run` in the 
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B -c \"\nimport time, torch\nfor nt in (1, 2, 4, 10):\n    torch.set_num_threads(nt)\n    B, H, D, T = 64, 4, 16, 15\n    k = torch.randn(B, T, H, D, requires_grad=True)\n    v = torch.randn(B, T, H, D, requires_grad=True)\n    q = torch.randn(B, T, H, D, requires_grad=True)\n    a = torch.sigmoid(torch.randn(B, T, H, 1, 1, requires_grad=True))\n    b = torch.sigmoid(torch.randn(B, T, H, 1, requires_grad=True))\n    t0 = time.perf_count…"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTraceback (most recent call last):\r\n  File \"<string>\", line 21, in <module>\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\_tensor.py\", line 631, in backward\r\n    torch.autograd.backward(\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\autograd\\__init__.py\", line 379, in backward\r\n    _engine_run_backward(\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\autograd\\graph.py\", line 882, in _engine_run_backward\r\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call .backward() or autograd.grad(). Specify retain_graph=True if you need to backward through the graph a second time or if you need to access saved tensors after calling backward.\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTraceback (most recent call last):\r\n  File \"<string>\", line 21, in <module>\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\_tensor.py\", line 631, in backward\r\n    torch.autograd.backward(\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\autograd\\__init__.py\", line 379, in backward\r\n    _engine_run_backward(\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\autograd\\graph.py\", line 882, in _engine_run_backward\r\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call .backward() or autograd.grad(). Specify retain_graph=True if you need to backward through the graph a second time or if you need to access saved tensors after calling backward.\r\n"
     }
   }
 ]
@@ -1192,7 +1192,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -1201,7 +1201,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -1221,7 +1221,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -1230,7 +1230,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -1250,7 +1250,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -1259,7 +1259,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -1279,7 +1279,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -1288,7 +1288,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -1312,7 +1312,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -1321,7 +1321,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -1356,7 +1356,7 @@ Waiting for the parallel WY Gated-DeltaNet parity and speed benchmark (`task-56`
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_math_and_design/weight_mod/W3/verify_w3.py"
       },
-      "output": "Command exited with code 0.\n\nCommand output:\n[W3] Pretraining 8-layer Hybrid Gated-DeltaNet + Full-Attention CPU host on Task A...\r\n     Task A baseline NLL=2.6328, Acc=0.2827, SHA=43148f91791974a0\r\n     Frozen Host EM baseline: G1=0.2588/1.4476, Q2_valid=0.2480, Q2_fresh=0.2188\r\n     Exact Bayes Oracle     : G1=0.6455/0.9281, Q2_valid=0.6680, Q2_fresh=0.7344\r\n[W3] Computing True-Fisher K-FAC, Activation Nullspace & Generalized Rayleigh Layer Scores...\r\n     Self-concordance brackets all hold: True, Kron err=1.59e-12\r\n     Nullspace KL reduction vs top-dir: 147.98x, vs rand: 16.67x\r\n     Selected top-4 layers by Generalized Rayleigh Quotient: [0, 5, 6, 7]\r\n[W3] Running Controlled Study Axis 1 (Forgetting Axis, 5 methods)...\r\n     unconstrained_lora               | PureKL=6.611e-01 | MixKL=8.132e-01 | G1=0.6357/0.9552 | G1-G4=0.5452 | Q2_gain=+0.0508\r\n     layer_selected_gen_fisher_lora   | PureKL=1.028e-01 | MixKL=1.749e-01 | G1=0.6377/0.9555 | G1-G4=0.5500 | Q2_gain=+0.0625\r\n     nullspace_projected_lora         | PureKL=3.681e-03 | MixKL=1.249e-01 | G1=0.6309/0.9594 | G1-G4=0.5430 | Q2_gain=+0.0527\r\n     modality_gated_unconstrained     | PureKL=0.000e+00 | MixKL=7.518e-01 | G1=0.6406/0.9621 | G1-G4=0.5508 | Q2_gain=+0.0430\r\n     modality_gated_nullspace_hybrid  | PureKL=0.000e+00 | MixKL=1.014e-02 | G1=0.6318/0.9623 | G1-G4=0.5408 | Q2_gain=+0.0762\r\n[W3] Running Controlled Study Axis 2 (Loss Optimization Axis, 3 losses x 3 seeds)...\r\n     hard_label_ce          | Step69 G1=0.4430±0.0469 (NLL=1.2199, ECE=0.0418) | Step240 G1=0.6074±0.0010 (NLL=1.0063, ECE=0.0613, T*=0.86, flip=+1.5573, proseTV=0.0305, C4TV=0.1604)\r\n     bayes_kl_only          | Step69 G1=0.5993±0.0361 (NLL=1.0243, ECE=0.0819) | Step240 G1=0.6289±0.0078 (NLL=0.9688, ECE=0.0717, T*=0.83, flip=+1.6614, proseTV=0.0250, C4TV=0.0955)\r\n     bayes_kl_plus_cf_cal   | Step69 G1=0.6126±0.0075 (NLL=0.9942, ECE=0.0431) | Step240 G1=0.6273±0.0056 (NLL=0.9633, ECE=0.0582, T*=0.90, flip=+1.8658, proseTV=0.0193, C4TV=0.0854)\r\n[W3] Rao-Blackwell Grad Variance Ratio (CE/KL): step16=3.578x, converged=113.732x\r\n[W3] DONE in 947.39s -> wrote C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json\r\n"
+      "output": "Command exited with code 0.\n\nCommand output:\n[W3] Pretraining 8-layer Hybrid Gated-DeltaNet + Full-Attention CPU host on Task A...\r\n     Task A baseline NLL=2.6328, Acc=0.2827, SHA=43148f91791974a0\r\n     Frozen Host EM baseline: G1=0.2588/1.4476, Q2_valid=0.2480, Q2_fresh=0.2188\r\n     Exact Bayes Oracle     : G1=0.6455/0.9281, Q2_valid=0.6680, Q2_fresh=0.7344\r\n[W3] Computing True-Fisher K-FAC, Activation Nullspace & Generalized Rayleigh Layer Scores...\r\n     Self-concordance brackets all hold: True, Kron err=1.59e-12\r\n     Nullspace KL reduction vs top-dir: 147.98x, vs rand: 16.67x\r\n     Selected top-4 layers by Generalized Rayleigh Quotient: [0, 5, 6, 7]\r\n[W3] Running Controlled Study Axis 1 (Forgetting Axis, 5 methods)...\r\n     unconstrained_lora               | PureKL=6.611e-01 | MixKL=8.132e-01 | G1=0.6357/0.9552 | G1-G4=0.5452 | Q2_gain=+0.0508\r\n     layer_selected_gen_fisher_lora   | PureKL=1.028e-01 | MixKL=1.749e-01 | G1=0.6377/0.9555 | G1-G4=0.5500 | Q2_gain=+0.0625\r\n     nullspace_projected_lora         | PureKL=3.681e-03 | MixKL=1.249e-01 | G1=0.6309/0.9594 | G1-G4=0.5430 | Q2_gain=+0.0527\r\n     modality_gated_unconstrained     | PureKL=0.000e+00 | MixKL=7.518e-01 | G1=0.6406/0.9621 | G1-G4=0.5508 | Q2_gain=+0.0430\r\n     modality_gated_nullspace_hybrid  | PureKL=0.000e+00 | MixKL=1.014e-02 | G1=0.6318/0.9623 | G1-G4=0.5408 | Q2_gain=+0.0762\r\n[W3] Running Controlled Study Axis 2 (Loss Optimization Axis, 3 losses x 3 seeds)...\r\n     hard_label_ce          | Step69 G1=0.4430±0.0469 (NLL=1.2199, ECE=0.0418) | Step240 G1=0.6074±0.0010 (NLL=1.0063, ECE=0.0613, T*=0.86, flip=+1.5573, proseTV=0.0305, C4TV=0.1604)\r\n     bayes_kl_only          | Step69 G1=0.5993±0.0361 (NLL=1.0243, ECE=0.0819) | Step240 G1=0.6289±0.0078 (NLL=0.9688, ECE=0.0717, T*=0.83, flip=+1.6614, proseTV=0.0250, C4TV=0.0955)\r\n     bayes_kl_plus_cf_cal   | Step69 G1=0.6126±0.0075 (NLL=0.9942, ECE=0.0431) | Step240 G1=0.6273±0.0056 (NLL=0.9633, ECE=0.0582, T*=0.90, flip=+1.8658, proseTV=0.0193, C4TV=0.0854)\r\n[W3] Rao-Blackwell Grad Variance Ratio (CE/KL): step16=3.578x, converged=113.732x\r\n[W3] DONE in 947.39s -> wrote <USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json\r\n"
     }
   }
 ]
@@ -1408,7 +1408,7 @@ Optimized `verify_w3.py` using the exact parallel WY unit-lower-triangular Gated
         "Action": "status",
         "TaskId": "cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-67"
       },
-      "output": "Created At: 2026-11-26T20:27:22Z\nCompleted At: 2026-11-26T20:27:22Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-67\nStatus: RUNNING\nLog: file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-67.log\nLog output:\n[W3] Pretraining 8-layer Hybrid Gated-DeltaNet + Full-Attention CPU host on Task A...\r\n     Task A baseline NLL=2.6328, Acc=0.2827, SHA=43148f91791974a0\r\n     Frozen Host EM baseline: G1=0.2588/1.4476, Q2_valid=0.2480, Q2_fresh=0.2188\r\n     Exact Bayes Oracle     : G1=0.6455/0.9281, Q2_valid=0.6680, Q2_fresh=0.7344\r\n[W3] Computing True-Fisher K-FAC, Activation Nullspace & Generalized Rayleigh Layer Scores...\r\n     Self-concordance brackets all hold: True, Kron err=1.59e-12\r\n     Nullspace KL reduction vs top-dir: 147.98x, vs rand: 16.67x\r\n     Selected top-4 layers by Generalized Rayleigh Quotient: [0, 5, 6, 7]\r\n[W3] Running Controlled Study Axis 1 (Forgetting Axis, 5 methods)...\r\n     unconstrained_lora               | PureKL=6.611e-01 | MixKL=8.132e-01 | G1=0.6357/0.9552 | G1-G4=0.5452 | Q2_gain=+0.0508\r\n     layer_selected_gen_fisher_lora   | PureKL=1.028e-01 | MixKL=1.749e-01 | G1=0.6377/0.9555 | G1-G4=0.5500 | Q2_gain=+0.0625\r\n\nLast progress: 41s ago\n"
+      "output": "Created At: 2026-11-26T20:27:22Z\nCompleted At: 2026-11-26T20:27:22Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-67\nStatus: RUNNING\nLog: <USER_HOME>/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-67.log\nLog output:\n[W3] Pretraining 8-layer Hybrid Gated-DeltaNet + Full-Attention CPU host on Task A...\r\n     Task A baseline NLL=2.6328, Acc=0.2827, SHA=43148f91791974a0\r\n     Frozen Host EM baseline: G1=0.2588/1.4476, Q2_valid=0.2480, Q2_fresh=0.2188\r\n     Exact Bayes Oracle     : G1=0.6455/0.9281, Q2_valid=0.6680, Q2_fresh=0.7344\r\n[W3] Computing True-Fisher K-FAC, Activation Nullspace & Generalized Rayleigh Layer Scores...\r\n     Self-concordance brackets all hold: True, Kron err=1.59e-12\r\n     Nullspace KL reduction vs top-dir: 147.98x, vs rand: 16.67x\r\n     Selected top-4 layers by Generalized Rayleigh Quotient: [0, 5, 6, 7]\r\n[W3] Running Controlled Study Axis 1 (Forgetting Axis, 5 methods)...\r\n     unconstrained_lora               | PureKL=6.611e-01 | MixKL=8.132e-01 | G1=0.6357/0.9552 | G1-G4=0.5452 | Q2_gain=+0.0508\r\n     layer_selected_gen_fisher_lora   | PureKL=1.028e-01 | MixKL=1.749e-01 | G1=0.6377/0.9555 | G1-G4=0.5500 | Q2_gain=+0.0625\r\n\nLast progress: 41s ago\n"
     }
   }
 ]
@@ -1445,7 +1445,7 @@ Optimized `verify_w3.py` using the exact parallel WY unit-lower-triangular Gated
       "name": "read_file",
       "parameters": {
         "EndLine": 450,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json",
         "StartLine": 1
       }
     }
@@ -1456,7 +1456,7 @@ Optimized `verify_w3.py` using the exact parallel WY unit-lower-triangular Gated
       "name": "read_file",
       "parameters": {
         "EndLine": 450,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json",
         "StartLine": 1
       },
       "output": "4143 lines, 140746 bytes"
@@ -1583,7 +1583,7 @@ Optimized `verify_w3.py` using the exact parallel WY unit-lower-triangular Gated
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md"
       }
     }
   },
@@ -1592,7 +1592,7 @@ Optimized `verify_w3.py` using the exact parallel WY unit-lower-triangular Gated
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md"
       }
     }
   }
@@ -1680,9 +1680,9 @@ Optimized `verify_w3.py` using the exact parallel WY unit-lower-triangular Gated
 Track **W3 (Round 1)** is complete. All outputs were written strictly inside `research/stage4_math_and_design/weight_mod/W3/` and verified end-to-end via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` (zero edits outside `W3/`).
 
 ### Deliverables
-- [THEOREM_W3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) — Complete formal proofs (Theorems 1–7), `4B → 9B → 27B` layer budgets, and calibrated loss/curriculum specification.
-- [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) — Deterministic 8-layer 3:1 Hybrid Gated-DeltaNet (exact parallel WY formulation, `max_abs_diff = 2.38e-6` vs sequential recurrence) + Full-Attention CPU host (`tied lm_head`) dual-task verification suite.
-- [results_w3.json](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json) — Full per-block, per-method, and 3-seed (`202611, 202622, 202633`) verified metrics (`ALL W3 INTEGRITY ASSERTIONS PASSED OK`).
+- [THEOREM_W3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) — Complete formal proofs (Theorems 1–7), `4B → 9B → 27B` layer budgets, and calibrated loss/curriculum specification.
+- [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) — Deterministic 8-layer 3:1 Hybrid Gated-DeltaNet (exact parallel WY formulation, `max_abs_diff = 2.38e-6` vs sequential recurrence) + Full-Attention CPU host (`tied lm_head`) dual-task verification suite.
+- [results_w3.json](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json) — Full per-block, per-method, and 3-seed (`202611, 202622, 202633`) verified metrics (`ALL W3 INTEGRITY ASSERTIONS PASSED OK`).
 
 ---
 
@@ -1756,9 +1756,9 @@ Optimized `verify_w3.py` using the exact parallel WY unit-lower-triangular Gated
 Track **W3 (Round 1)** is complete. All outputs were written strictly inside `research/stage4_math_and_design/weight_mod/W3/` and verified end-to-end via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` (zero edits outside `W3/`).
 
 ### Deliverables
-- [THEOREM_W3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) — Complete formal proofs (Theorems 1–7), `4B → 9B → 27B` layer budgets, and calibrated loss/curriculum specification.
-- [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) — Deterministic 8-layer 3:1 Hybrid Gated-DeltaNet (exact parallel WY formulation, `max_abs_diff = 2.38e-6` vs sequential recurrence) + Full-Attention CPU host (`tied lm_head`) dual-task verification suite.
-- [results_w3.json](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json) — Full per-block, per-method, and 3-seed (`202611, 202622, 202633`) verified metrics (`ALL W3 INTEGRITY ASSERTIONS PASSED OK`).
+- [THEOREM_W3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) — Complete formal proofs (Theorems 1–7), `4B → 9B → 27B` layer budgets, and calibrated loss/curriculum specification.
+- [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) — Deterministic 8-layer 3:1 Hybrid Gated-DeltaNet (exact parallel WY formulation, `max_abs_diff = 2.38e-6` vs sequential recurrence) + Full-Attention CPU host (`tied lm_head`) dual-task verification suite.
+- [results_w3.json](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json) — Full per-block, per-method, and 3-seed (`202611, 202622, 202633`) verified metrics (`ALL W3 INTEGRITY ASSERTIONS PASSED OK`).
 
 ---
 
@@ -1861,7 +1861,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
 
 ### Session Init (conversation_id=`cea7334d-9555-42e6-9ea5-b1e520f2d1ed`, model=`gemini-4-neon-xhigh`)
 
-- CWD: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
+- CWD: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
 
 ### Step `91` (`user_input`, state=`DONE`)
 
@@ -1885,7 +1885,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r2.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r2.md"
       }
     }
   },
@@ -1894,7 +1894,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r2.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r2.md"
       },
       "output": "47 lines, 6908 bytes"
     }
@@ -1926,7 +1926,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "parameters": {
         "CommandLine": "Get-ChildItem research\\stage4_math_and_design\\weight_mod -Recurse -Depth 2 | Select-Object FullName"
       },
-      "output": "Created At: 2026-11-26T21:06:16Z\nCompleted At: 2026-11-26T21:06:19Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\results...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\verify_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\results...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\verify_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_...\r\n\r\n\r\n"
+      "output": "Created At: 2026-11-26T21:06:16Z\nCompleted At: 2026-11-26T21:06:19Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\results...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\verify_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\results...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\verify_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_...\r\n\r\n\r\n"
     }
   }
 ]
@@ -1950,7 +1950,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
         "StartLine": 1
       }
     }
@@ -1961,7 +1961,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
         "StartLine": 1
       },
       "output": "277 lines, 44310 bytes"
@@ -1984,7 +1984,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM_W2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM_W2.md",
         "StartLine": 1
       }
     }
@@ -1995,7 +1995,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM_W2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM_W2.md",
         "StartLine": 1
       },
       "output": "302 lines, 53152 bytes"
@@ -2018,7 +2018,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 300,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM_W4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM_W4.md",
         "StartLine": 1
       }
     }
@@ -2029,7 +2029,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 300,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM_W4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM_W4.md",
         "StartLine": 1
       },
       "output": "275 lines, 38299 bytes"
@@ -2052,7 +2052,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 200,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results_w4.json",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results_w4.json",
         "StartLine": 1
       }
     }
@@ -2063,7 +2063,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 200,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results_w4.json",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results_w4.json",
         "StartLine": 1
       },
       "output": "2340 lines, 87724 bytes"
@@ -2090,7 +2090,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 150,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
         "StartLine": 1
       }
     }
@@ -2101,7 +2101,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 150,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
         "StartLine": 1
       },
       "output": "1830 lines, 86441 bytes"
@@ -2128,7 +2128,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 220,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
         "StartLine": 151
       }
     }
@@ -2139,7 +2139,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
       "name": "read_file",
       "parameters": {
         "EndLine": 220,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
         "StartLine": 151
       },
       "output": "1830 lines, 86441 bytes"
@@ -2226,7 +2226,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2235,7 +2235,7 @@ Your Round-1 deliverables verified `1.59e-12` Kronecker spectral error, `147.98�
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2321,7 +2321,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
         "Action": "status",
         "TaskId": "cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-111"
       },
-      "output": "Created At: 2026-11-26T21:16:52Z\nCompleted At: 2026-11-26T21:16:53Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-111\nStatus: RUNNING\nLog: file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-111.log\nLog output:\n[W3-R2] Pretraining 8-layer 3:1 Hybrid CPU host (d=48, L=8, tied lm_head) on Task A...\r\n        Task A NLL=2.6573, Acc=0.2797, SHA=064c1f421fd59126\r\n        Frozen EM: G1=0.2500/1.4256 | Oracle: G1=0.6455/0.9281\r\n[W3-R2] Block1+2: SC_hold=True, Kron=1.59e-12, RealP_KL_cut=56.95x, CompP_KL_cut=27.83x, ||[P_C,J]||=0.00e+00 (real=4.94), CayleyQ_KL_cut=31.42x | SelLayers=[3, 5, 6, 7]\r\n[W3-R2] Running Axis 1 (6 Forgetting Architectures, 160 steps)...\r\n        unconstrained_lora               (80.5s) | PureKL=5.034e-01 | MixKL=5.542e-01 (NLLd=+0.54748) | G1=0.6270/0.9602 | Q2_gain=+0.0645\r\n\nLast progress: 15s ago\n"
+      "output": "Created At: 2026-11-26T21:16:52Z\nCompleted At: 2026-11-26T21:16:53Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-111\nStatus: RUNNING\nLog: <USER_HOME>/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-111.log\nLog output:\n[W3-R2] Pretraining 8-layer 3:1 Hybrid CPU host (d=48, L=8, tied lm_head) on Task A...\r\n        Task A NLL=2.6573, Acc=0.2797, SHA=064c1f421fd59126\r\n        Frozen EM: G1=0.2500/1.4256 | Oracle: G1=0.6455/0.9281\r\n[W3-R2] Block1+2: SC_hold=True, Kron=1.59e-12, RealP_KL_cut=56.95x, CompP_KL_cut=27.83x, ||[P_C,J]||=0.00e+00 (real=4.94), CayleyQ_KL_cut=31.42x | SelLayers=[3, 5, 6, 7]\r\n[W3-R2] Running Axis 1 (6 Forgetting Architectures, 160 steps)...\r\n        unconstrained_lora               (80.5s) | PureKL=5.034e-01 | MixKL=5.542e-01 (NLLd=+0.54748) | G1=0.6270/0.9602 | Q2_gain=+0.0645\r\n\nLast progress: 15s ago\n"
     }
   }
 ]
@@ -2413,7 +2413,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2422,7 +2422,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2442,7 +2442,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2451,7 +2451,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2471,7 +2471,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2480,7 +2480,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2500,7 +2500,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2509,7 +2509,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2529,7 +2529,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2538,7 +2538,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2562,7 +2562,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2571,7 +2571,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2591,7 +2591,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2600,7 +2600,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2620,7 +2620,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2629,7 +2629,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2649,7 +2649,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2658,7 +2658,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2678,7 +2678,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2687,7 +2687,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2712,7 +2712,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
       "name": "read_file",
       "parameters": {
         "EndLine": 1510,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1415
       }
     }
@@ -2723,7 +2723,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
       "name": "read_file",
       "parameters": {
         "EndLine": 1510,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1415
       },
       "output": "2295 lines, 111709 bytes"
@@ -2746,7 +2746,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
       "name": "read_file",
       "parameters": {
         "EndLine": 2135,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1990
       }
     }
@@ -2757,7 +2757,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
       "name": "read_file",
       "parameters": {
         "EndLine": 2135,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1990
       },
       "output": "2295 lines, 111709 bytes"
@@ -2786,7 +2786,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2795,7 +2795,7 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -2881,7 +2881,7 @@ Running the fast `d=32, L=8` Round 2 `verify_w3.py` suite (`task-140`, single-th
         "Action": "status",
         "TaskId": "cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-140"
       },
-      "output": "Created At: 2026-11-26T21:23:14Z\nCompleted At: 2026-11-26T21:23:14Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-140\nStatus: RUNNING\nLog: file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-140.log\nLog output:\n<truncated 8 lines>\njected_lora         (11.3s) | PureKL=2.154e-02 | MixKL=1.335e-01 (NLLd=+0.13006) | G1=0.5488/1.1155 | Q2_gain=-0.0078\r\n        modality_gated_unconstrained     ( 9.2s) | PureKL=0.000e+00 | MixKL=3.672e-01 (NLLd=+0.39397) | G1=0.5859/1.0505 | Q2_gain=+0.0742\r\n        modality_gated_nullspace_hybrid  (11.5s) | PureKL=0.000e+00 | MixKL=7.070e-03 (NLLd=+0.01261) | G1=0.5391/1.1045 | Q2_gain=+0.0234\r\n        two_tier_token_kv_gated_hybrid   (11.6s) | PureKL=0.000e+00 | MixKL=5.169e-03 (NLLd=+0.00660) | G1=0.5781/1.0601 | Q2_gain=+0.0977\r\n[W3-R2] Running Long-Gap (L_gap=32) W1 Slow-Head GDN Exception Study...\r\n        L_gap=32 Ret: no_wg=0.00000 -> w1_wg=0.55238 (552376000000.0x) | MixKL=2.094e-01 | G1: 0.5723 -> 0.3359 | Q2_gain: +0.0352 -> -0.0156\r\n[W3-R2] Running Axis 2 (4 Loss Modes x 3 Seeds: Step-69 vs Step-96 vs Step-160)...\r\n        hard_label_ce              ( 8.4s/sd) | s69:0.2995/1.4250 | s96:0.3431/1.3557 | s160:0.3971/1.2966 ECE=0.1067 C4max=6.5e-01 MixKL=2.701e-03 Q2g=+0.0104\r\n\nLast progress: 24s ago\n"
+      "output": "Created At: 2026-11-26T21:23:14Z\nCompleted At: 2026-11-26T21:23:14Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-140\nStatus: RUNNING\nLog: <USER_HOME>/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-140.log\nLog output:\n<truncated 8 lines>\njected_lora         (11.3s) | PureKL=2.154e-02 | MixKL=1.335e-01 (NLLd=+0.13006) | G1=0.5488/1.1155 | Q2_gain=-0.0078\r\n        modality_gated_unconstrained     ( 9.2s) | PureKL=0.000e+00 | MixKL=3.672e-01 (NLLd=+0.39397) | G1=0.5859/1.0505 | Q2_gain=+0.0742\r\n        modality_gated_nullspace_hybrid  (11.5s) | PureKL=0.000e+00 | MixKL=7.070e-03 (NLLd=+0.01261) | G1=0.5391/1.1045 | Q2_gain=+0.0234\r\n        two_tier_token_kv_gated_hybrid   (11.6s) | PureKL=0.000e+00 | MixKL=5.169e-03 (NLLd=+0.00660) | G1=0.5781/1.0601 | Q2_gain=+0.0977\r\n[W3-R2] Running Long-Gap (L_gap=32) W1 Slow-Head GDN Exception Study...\r\n        L_gap=32 Ret: no_wg=0.00000 -> w1_wg=0.55238 (552376000000.0x) | MixKL=2.094e-01 | G1: 0.5723 -> 0.3359 | Q2_gain: +0.0352 -> -0.0156\r\n[W3-R2] Running Axis 2 (4 Loss Modes x 3 Seeds: Step-69 vs Step-96 vs Step-160)...\r\n        hard_label_ce              ( 8.4s/sd) | s69:0.2995/1.4250 | s96:0.3431/1.3557 | s160:0.3971/1.2966 ECE=0.1067 C4max=6.5e-01 MixKL=2.701e-03 Q2g=+0.0104\r\n\nLast progress: 24s ago\n"
     }
   }
 ]
@@ -2904,7 +2904,7 @@ Running the fast `d=32, L=8` Round 2 `verify_w3.py` suite (`task-140`, single-th
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-140.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-140.log"
       }
     }
   },
@@ -2913,7 +2913,7 @@ Running the fast `d=32, L=8` Round 2 `verify_w3.py` suite (`task-140`, single-th
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-140.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-140.log"
       },
       "output": "16 lines, 1916 bytes"
     }
@@ -2970,7 +2970,7 @@ Running the fast `d=32, L=8` Round 2 `verify_w3.py` suite (`task-140`, single-th
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -2979,7 +2979,7 @@ Running the fast `d=32, L=8` Round 2 `verify_w3.py` suite (`task-140`, single-th
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3055,7 +3055,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
       }
     }
   },
@@ -3064,7 +3064,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
       },
       "output": "10 lines, 1136 bytes"
     }
@@ -3098,7 +3098,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
         "Action": "status",
         "TaskId": "cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-153"
       },
-      "output": "Created At: 2026-11-26T21:31:50Z\nCompleted At: 2026-11-26T21:31:51Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-153\nStatus: RUNNING\nLog: file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-153.log\nLog output:\n<truncated 2 lines>\nf0f252a9ce1\r\n        Frozen EM: G1=0.2480/1.5138 | Oracle: G1=0.6328/0.9488\r\n[W3-R2] Block1+2 (52.7s): SC=True, Kron=1.59e-12, RealP=2624.92x, CompP=373.77x, ||[P_C,J]||=0.00e+00 (real=3.43), CayleyQ=552.0x | SelLayers=[3, 5, 6, 7]\r\n[W3-R2] Running Axis 1 (6 Forgetting Architectures, 160 steps)...\r\n        unconstrained_lora               (48.9s) | PureKL=8.861e-01 | MixKL=9.914e-01 (NLLd=+1.00160) | G1=0.6270/0.9902 | Q2_gain=+0.1211\r\n        layer_selected_gen_fisher_lora   (16.4s) | PureKL=1.459e-01 | MixKL=1.850e-01 (NLLd=+0.20174) | G1=0.5762/1.0708 | Q2_gain=+0.0508\r\n        nullspace_projected_lora         (10.7s) | PureKL=5.019e-02 | MixKL=1.006e-01 (NLLd=+0.08371) | G1=0.5469/1.0889 | Q2_gain=+0.0117\r\n        modality_gated_unconstrained     ( 9.3s) | PureKL=0.000e+00 | MixKL=3.827e-01 (NLLd=+0.39007) | G1=0.5488/1.0926 | Q2_gain=+0.0391\r\n        modality_gated_nullspace_hybrid  (13.2s) | PureKL=0.000e+00 | MixKL=8.465e-03 (NLLd=+0.00826) | G1=0.5508/1.0947 | Q2_gain=+0.0000\r\n\nLast progress: 11s ago\n"
+      "output": "Created At: 2026-11-26T21:31:50Z\nCompleted At: 2026-11-26T21:31:51Z\nTask: cea7334d-9555-42e6-9ea5-b1e520f2d1ed/task-153\nStatus: RUNNING\nLog: <USER_HOME>/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/tasks/task-153.log\nLog output:\n<truncated 2 lines>\nf0f252a9ce1\r\n        Frozen EM: G1=0.2480/1.5138 | Oracle: G1=0.6328/0.9488\r\n[W3-R2] Block1+2 (52.7s): SC=True, Kron=1.59e-12, RealP=2624.92x, CompP=373.77x, ||[P_C,J]||=0.00e+00 (real=3.43), CayleyQ=552.0x | SelLayers=[3, 5, 6, 7]\r\n[W3-R2] Running Axis 1 (6 Forgetting Architectures, 160 steps)...\r\n        unconstrained_lora               (48.9s) | PureKL=8.861e-01 | MixKL=9.914e-01 (NLLd=+1.00160) | G1=0.6270/0.9902 | Q2_gain=+0.1211\r\n        layer_selected_gen_fisher_lora   (16.4s) | PureKL=1.459e-01 | MixKL=1.850e-01 (NLLd=+0.20174) | G1=0.5762/1.0708 | Q2_gain=+0.0508\r\n        nullspace_projected_lora         (10.7s) | PureKL=5.019e-02 | MixKL=1.006e-01 (NLLd=+0.08371) | G1=0.5469/1.0889 | Q2_gain=+0.0117\r\n        modality_gated_unconstrained     ( 9.3s) | PureKL=0.000e+00 | MixKL=3.827e-01 (NLLd=+0.39007) | G1=0.5488/1.0926 | Q2_gain=+0.0391\r\n        modality_gated_nullspace_hybrid  (13.2s) | PureKL=0.000e+00 | MixKL=8.465e-03 (NLLd=+0.00826) | G1=0.5508/1.0947 | Q2_gain=+0.0000\r\n\nLast progress: 11s ago\n"
     }
   }
 ]
@@ -3121,7 +3121,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
       }
     }
   },
@@ -3130,7 +3130,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
       },
       "output": "12 lines, 1350 bytes"
     }
@@ -3191,7 +3191,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r2.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r2.md"
       }
     }
   },
@@ -3200,7 +3200,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r2.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3\\prompt_r2.md"
       },
       "output": "47 lines, 6908 bytes"
     }
@@ -3222,7 +3222,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
       "name": "read_file",
       "parameters": {
         "EndLine": 800,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1
       }
     }
@@ -3233,7 +3233,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
       "name": "read_file",
       "parameters": {
         "EndLine": 800,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1
       },
       "output": "2015 lines, 104255 bytes"
@@ -3256,7 +3256,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
       "name": "read_file",
       "parameters": {
         "EndLine": 1600,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 801
       }
     }
@@ -3267,7 +3267,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
       "name": "read_file",
       "parameters": {
         "EndLine": 1600,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 801
       },
       "output": "2015 lines, 104255 bytes"
@@ -3297,7 +3297,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
       "name": "read_file",
       "parameters": {
         "EndLine": 2050,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1601
       }
     }
@@ -3308,7 +3308,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
       "name": "read_file",
       "parameters": {
         "EndLine": 2050,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1601
       },
       "output": "2015 lines, 104255 bytes"
@@ -3330,7 +3330,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
       }
     }
   },
@@ -3339,7 +3339,7 @@ Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-gra
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-153.log"
       },
       "output": "12 lines, 1350 bytes"
     }
@@ -3411,7 +3411,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3420,7 +3420,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3440,7 +3440,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3449,7 +3449,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       },
       "error": {
         "type": "TOOL_ERROR",
@@ -3473,7 +3473,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3482,7 +3482,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3502,7 +3502,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3511,7 +3511,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3531,7 +3531,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3540,7 +3540,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3560,7 +3560,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3569,7 +3569,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3589,7 +3589,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3598,7 +3598,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3618,7 +3618,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3627,7 +3627,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3647,7 +3647,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3656,7 +3656,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3676,7 +3676,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3685,7 +3685,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3710,7 +3710,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
       "name": "read_file",
       "parameters": {
         "EndLine": 695,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 485
       }
     }
@@ -3721,7 +3721,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
       "name": "read_file",
       "parameters": {
         "EndLine": 695,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 485
       },
       "output": "2094 lines, 109020 bytes"
@@ -3750,7 +3750,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3759,7 +3759,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3779,7 +3779,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3788,7 +3788,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3808,7 +3808,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -3817,7 +3817,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -3875,7 +3875,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
       "name": "read_file",
       "parameters": {
         "EndLine": 800,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
         "StartLine": 1
       }
     }
@@ -3886,7 +3886,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
       "name": "read_file",
       "parameters": {
         "EndLine": 800,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
         "StartLine": 1
       },
       "output": "370 lines, 52669 bytes"
@@ -3917,7 +3917,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 370,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
         "StartLine": 1
       }
     }
@@ -3929,7 +3929,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 370,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md",
         "StartLine": 1
       },
       "output": "370 lines, 52669 bytes"
@@ -3945,7 +3945,7 @@ I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`thread
 
 **Response / Text:**
 
-I have updated [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) with the optimal `torch.set_num_threads(2)`, exact $O(d^2 r)$ low-rank K-FAC trace evaluation, literal Theorem 4.3 `alpha_proj` / `beta_proj` Tier-1/Tier-2 splitting, Fisher-guided lowest-energy slow-head selection for the `L_gap = 32` W1 ablation, and in-place Block-1 perturbation checks. The full verification suite is now executing in the background; I will inspect `results_w3.json` and update [THEOREM_W3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) once it completes.
+I have updated [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) with the optimal `torch.set_num_threads(2)`, exact $O(d^2 r)$ low-rank K-FAC trace evaluation, literal Theorem 4.3 `alpha_proj` / `beta_proj` Tier-1/Tier-2 splitting, Fisher-guided lowest-energy slow-head selection for the `L_gap = 32` W1 ablation, and in-place Block-1 perturbation checks. The full verification suite is now executing in the background; I will inspect `results_w3.json` and update [THEOREM_W3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) once it completes.
 
 
 ### Step `202` (`system_message`, state=`DONE`)
@@ -4000,7 +4000,7 @@ I have updated [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scr
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-195.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-195.log"
       }
     }
   },
@@ -4009,7 +4009,7 @@ I have updated [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scr
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-195.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-195.log"
       },
       "output": "16 lines, 1867 bytes"
     }
@@ -4134,7 +4134,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4143,7 +4143,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4163,7 +4163,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4172,7 +4172,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4192,7 +4192,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4201,7 +4201,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4221,7 +4221,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4230,7 +4230,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4250,7 +4250,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4259,7 +4259,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4279,7 +4279,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4288,7 +4288,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4308,7 +4308,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4317,7 +4317,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4337,7 +4337,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4346,7 +4346,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4366,7 +4366,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4375,7 +4375,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4422,7 +4422,7 @@ Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
 
 **Response / Text:**
 
-I've integrated the Phase-A frozen-host connector alignment, single-graph counterfactual batching, output-side prose damping for Tier-1 K/V cross-attention, and the zero-parameter W1+W3 Dual-Track Nullspace-Filtered Slow-Head Highway into [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py). The full verification suite is now running in the background; I will inspect the generated `results_w3.json` once it completes.
+I've integrated the Phase-A frozen-host connector alignment, single-graph counterfactual batching, output-side prose damping for Tier-1 K/V cross-attention, and the zero-parameter W1+W3 Dual-Track Nullspace-Filtered Slow-Head Highway into [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py). The full verification suite is now running in the background; I will inspect the generated `results_w3.json` once it completes.
 
 
 ### Step `229` (`system_message`, state=`DONE`)
@@ -4477,7 +4477,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-227.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-227.log"
       }
     }
   },
@@ -4486,7 +4486,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-227.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-227.log"
       },
       "output": "17 lines, 2047 bytes"
     }
@@ -4514,7 +4514,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4523,7 +4523,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4543,7 +4543,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4552,7 +4552,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4572,7 +4572,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4581,7 +4581,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4601,7 +4601,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4610,7 +4610,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4630,7 +4630,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4639,7 +4639,7 @@ I've integrated the Phase-A frozen-host connector alignment, single-graph counte
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4744,7 +4744,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-242.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-242.log"
       }
     }
   },
@@ -4753,7 +4753,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-242.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-242.log"
       },
       "output": "18 lines, 2208 bytes"
     }
@@ -4782,7 +4782,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
       "name": "read_file",
       "parameters": {
         "EndLine": 1540,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1430
       }
     }
@@ -4793,7 +4793,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
       "name": "read_file",
       "parameters": {
         "EndLine": 1540,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py",
         "StartLine": 1430
       },
       "output": "2191 lines, 115496 bytes"
@@ -4819,7 +4819,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4828,7 +4828,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4848,7 +4848,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4857,7 +4857,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4877,7 +4877,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4886,7 +4886,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4906,7 +4906,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4915,7 +4915,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4935,7 +4935,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4944,7 +4944,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4964,7 +4964,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -4973,7 +4973,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -4993,7 +4993,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5002,7 +5002,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5022,7 +5022,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5031,7 +5031,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5051,7 +5051,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5060,7 +5060,7 @@ I fused the mixed-turn KL anchor (`T = 12`) directly into the single training fo
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5165,7 +5165,7 @@ I've applied the `fc32` compact cache fix (cutting ~35 s from the `L_gap = 32` p
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-262.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-262.log"
       }
     }
   },
@@ -5174,7 +5174,7 @@ I've applied the `fc32` compact cache fix (cutting ~35 s from the `L_gap = 32` p
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-262.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\tasks\\task-262.log"
       },
       "output": "17 lines, 2047 bytes"
     }
@@ -5260,7 +5260,7 @@ Profiling `Block 1+2` per-stage timings and `threads=1` vs `threads=2` to isolat
       "parameters": {
         "CommandLine": "@'\nimport time, torch, torch.nn.functional as F\nimport sys\nsys.path.insert(0, \"research/stage4_math_and_design/weight_mod/W3\")\nimport verify_w3 as w3\n\ntorch.set_num_threads(2)\nb, h, t, dh = 24, 4, 12, 8\nl_mat = torch.eye(t).view(1,1,t,t) + torch.tril(torch.randn(b, h, t, t) * 0.1, diagonal=-1)\nrhs = torch.randn(b, h, t, dh, requires_grad=True)\nl_mat.requires_grad_(True)\n\nt0 = time.perf_counter()\nfor _ in range(300):\n    u = torch.linalg.solve_triangular(l_mat, rhs, upper=False, unitriangular=True)\n    u.sum…"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\n300x solve_triangular (B=24,H=4,T=12): 0.185s\r\nTraceback (most recent call last):\r\n  File \"<stdin>\", line 38, in <module>\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\_tensor.py\", line 631, in backward\r\n    torch.autograd.backward(\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\autograd\\__init__.py\", line 379, in backward\r\n    _engine_run_backward(\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\autograd\\graph.py\", line 882, in _engine_run_backward\r\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call .backward() or autograd.grad(). Specify retain_graph=True if you need to backward through the graph a second time or if you need to access saved tensors after calling backward.\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\n300x solve_triangular (B=24,H=4,T=12): 0.185s\r\nTraceback (most recent call last):\r\n  File \"<stdin>\", line 38, in <module>\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\_tensor.py\", line 631, in backward\r\n    torch.autograd.backward(\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\autograd\\__init__.py\", line 379, in backward\r\n    _engine_run_backward(\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\autograd\\graph.py\", line 882, in _engine_run_backward\r\n    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nRuntimeError: Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed). Saved intermediate values of the graph are freed when you call .backward() or autograd.grad(). Specify retain_graph=True if you need to backward through the graph a second time or if you need to access saved tensors after calling backward.\r\n"
     }
   }
 ]
@@ -5477,7 +5477,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5486,7 +5486,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5506,7 +5506,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5515,7 +5515,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5535,7 +5535,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5544,7 +5544,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5564,7 +5564,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5573,7 +5573,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5593,7 +5593,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5602,7 +5602,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5622,7 +5622,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5631,7 +5631,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5651,7 +5651,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5660,7 +5660,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5680,7 +5680,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5689,7 +5689,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5724,7 +5724,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_math_and_design/weight_mod/W3/verify_w3.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\n[W3-R2] Pretraining 8-layer 3:1 Hybrid CPU host (d=32, L=8, tied lm_head) on Task A...\r\n        Task A NLL=2.9887, Acc=0.2508, SHA=73d19809c5f809bb\r\n        Phase-A Frozen Host EM: G1=0.2422/1.4111 | Oracle: G1=0.6380/0.9502\r\n[W3-R2] Block1+2 (12.5s): SC=True, Kron=1.59e-12, RealP=2162.91x, CompP=860.11x, ||[P_C,J]||=0.00e+00 (real=3.38), CayleyQ=729.83x | SelLayers=[3, 5, 6, 7]\r\n[W3-R2] Running Axis 1 (6 Forgetting Architectures, 160 steps)...\r\n        unconstrained_lora               ( 7.5s) | PureKL=1.138e+00 | MixKL=1.072e+00 (NLLd=+1.24863) | G1=0.5990/1.0142 | Q2_gain=+0.0365\r\n        layer_selected_gen_fisher_lora   ( 4.9s) | PureKL=2.196e-01 | MixKL=2.625e-01 (NLLd=+0.34144) | G1=0.5755/1.0500 | Q2_gain=+0.0521\r\n        nullspace_projected_lora         ( 4.6s) | PureKL=1.306e-02 | MixKL=4.760e-02 (NLLd=+0.06582) | G1=0.6042/1.0250 | Q2_gain=+0.0677\r\n        modality_gated_unconstrained     ( 4.3s) | PureKL=0.000e+00 | MixKL=3.687e-01 (NLLd=+0.45726) | G1=0.5859/1.0536 | Q2_gain=+0.0938\r\n        modality_gated_nullspace_hybrid  ( 5.6s) | PureKL=0.000e+00 | MixKL=5.980e-03 (NLLd=+0.01111) | G1=0.5755/1.0612 | Q2_gain=+0.0990\r\n        two_tier_token_kv_gated_hybrid   ( 6.0s) | PureKL=0.000e+00 | MixKL=1.287e-03 (NLLd=+0.00311) | G1=0.5938/1.0440 | Q2_gain=+0.0260\r\n[W3-R2] Running Long-Gap (L_gap=32) W1 Slow-Head GDN Resolution Study...\r\n        frozen_early_no_warmgate             | EarlyRet=0.00001 MidRet=0.00000 | PureKL=0.0e+00 MixKL=1.305e-03 | G1=0.5508/1.0704 | Q2g=-0.0729\r\n        naive_early_warmgate_leaky_beta      | EarlyRet=0.68354 MidRet=0.00000 | PureKL=0.0e+00 MixKL=1.287e-01 | G1=0.4844/1.1626 | Q2g=+0.0469\r\n        w1_w3_clean_dual_nullspace_warmgate  | EarlyRet=0.77919 MidRet=0.54729 | PureKL=0.0e+00 MixKL=1.713e-03 | G1=0.5625/1.0990 | Q2g=-0.0156\r\n[W3-R2] Running Axis 2 (4 Loss Modes x 3 Seeds: Step-69 vs Step-96 vs Step-160)...\r\n        hard_label_ce              ( 5.0s/sd) | s69:0.4818/1.2272 | s96:0.4905/1.2003 | s160:0.5095/1.1668 ECE=0.0991 C4max=4.2e-01 MixKL=4.614e-04 Q2g=+0.0174\r\n        bayes_kl_only              ( 5.4s/sd) | s69:0.5408/1.1246 | s96:0.5347/1.1098 | s160:0.5460/1.1097 ECE=0.0909 C4max=4.9e-01 MixKL=4.884e-04 Q2g=+0.0660\r\n        bayes_kl_plus_cf_cal       ( 5.7s/sd) | s69:0.5530/1.0901 | s96:0.5651/1.0641 | s160:0.5799/1.0523 ECE=0.0641 C4max=5.3e-01 MixKL=1.121e-03 Q2g=+0.0434\r\n        bayes_kl_cf_cal_quotient   ( 5.4s/sd) | s69:0.5616/1.0775 | s96:0.6172/1.0153 | s160:0.6094/1.0179 ECE=0.0778 C4max=0.0e+00 MixKL=1.013e-03 Q2g=+0.0729\r\n[W3-R2] Rao-Blackwell Grad Var (CE/KL): step16=4.888x, step160=12.607x\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py\", line 2203, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py\", line 2195, in main\r\n    assert cc[\"complex_cayley_Q_perp_top_text_identity_err\"] < 1e-12\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\n[W3-R2] Pretraining 8-layer 3:1 Hybrid CPU host (d=32, L=8, tied lm_head) on Task A...\r\n        Task A NLL=2.9887, Acc=0.2508, SHA=73d19809c5f809bb\r\n        Phase-A Frozen Host EM: G1=0.2422/1.4111 | Oracle: G1=0.6380/0.9502\r\n[W3-R2] Block1+2 (12.5s): SC=True, Kron=1.59e-12, RealP=2162.91x, CompP=860.11x, ||[P_C,J]||=0.00e+00 (real=3.38), CayleyQ=729.83x | SelLayers=[3, 5, 6, 7]\r\n[W3-R2] Running Axis 1 (6 Forgetting Architectures, 160 steps)...\r\n        unconstrained_lora               ( 7.5s) | PureKL=1.138e+00 | MixKL=1.072e+00 (NLLd=+1.24863) | G1=0.5990/1.0142 | Q2_gain=+0.0365\r\n        layer_selected_gen_fisher_lora   ( 4.9s) | PureKL=2.196e-01 | MixKL=2.625e-01 (NLLd=+0.34144) | G1=0.5755/1.0500 | Q2_gain=+0.0521\r\n        nullspace_projected_lora         ( 4.6s) | PureKL=1.306e-02 | MixKL=4.760e-02 (NLLd=+0.06582) | G1=0.6042/1.0250 | Q2_gain=+0.0677\r\n        modality_gated_unconstrained     ( 4.3s) | PureKL=0.000e+00 | MixKL=3.687e-01 (NLLd=+0.45726) | G1=0.5859/1.0536 | Q2_gain=+0.0938\r\n        modality_gated_nullspace_hybrid  ( 5.6s) | PureKL=0.000e+00 | MixKL=5.980e-03 (NLLd=+0.01111) | G1=0.5755/1.0612 | Q2_gain=+0.0990\r\n        two_tier_token_kv_gated_hybrid   ( 6.0s) | PureKL=0.000e+00 | MixKL=1.287e-03 (NLLd=+0.00311) | G1=0.5938/1.0440 | Q2_gain=+0.0260\r\n[W3-R2] Running Long-Gap (L_gap=32) W1 Slow-Head GDN Resolution Study...\r\n        frozen_early_no_warmgate             | EarlyRet=0.00001 MidRet=0.00000 | PureKL=0.0e+00 MixKL=1.305e-03 | G1=0.5508/1.0704 | Q2g=-0.0729\r\n        naive_early_warmgate_leaky_beta      | EarlyRet=0.68354 MidRet=0.00000 | PureKL=0.0e+00 MixKL=1.287e-01 | G1=0.4844/1.1626 | Q2g=+0.0469\r\n        w1_w3_clean_dual_nullspace_warmgate  | EarlyRet=0.77919 MidRet=0.54729 | PureKL=0.0e+00 MixKL=1.713e-03 | G1=0.5625/1.0990 | Q2g=-0.0156\r\n[W3-R2] Running Axis 2 (4 Loss Modes x 3 Seeds: Step-69 vs Step-96 vs Step-160)...\r\n        hard_label_ce              ( 5.0s/sd) | s69:0.4818/1.2272 | s96:0.4905/1.2003 | s160:0.5095/1.1668 ECE=0.0991 C4max=4.2e-01 MixKL=4.614e-04 Q2g=+0.0174\r\n        bayes_kl_only              ( 5.4s/sd) | s69:0.5408/1.1246 | s96:0.5347/1.1098 | s160:0.5460/1.1097 ECE=0.0909 C4max=4.9e-01 MixKL=4.884e-04 Q2g=+0.0660\r\n        bayes_kl_plus_cf_cal       ( 5.7s/sd) | s69:0.5530/1.0901 | s96:0.5651/1.0641 | s160:0.5799/1.0523 ECE=0.0641 C4max=5.3e-01 MixKL=1.121e-03 Q2g=+0.0434\r\n        bayes_kl_cf_cal_quotient   ( 5.4s/sd) | s69:0.5616/1.0775 | s96:0.6172/1.0153 | s160:0.6094/1.0179 ECE=0.0778 C4max=0.0e+00 MixKL=1.013e-03 Q2g=+0.0729\r\n[W3-R2] Rao-Blackwell Grad Var (CE/KL): step16=4.888x, step160=12.607x\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py\", line 2203, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py\", line 2195, in main\r\n    assert cc[\"complex_cayley_Q_perp_top_text_identity_err\"] < 1e-12\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError\r\n"
     }
   }
 ]
@@ -5737,7 +5737,7 @@ Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check Ope
 
 **Response / Text:**
 
-The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs `3.69 s` / `5.09 s`) and avoids Windows OpenMP spin-wait thrashing on hybrid cores. I updated [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) with single-thread execution, slightly tighter `mix_anchor_weight=270` ramp for `MixKL <= 1e-3`, and `batch_size=14, sub_cf=3`, and started the full verification run.
+The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs `3.69 s` / `5.09 s`) and avoids Windows OpenMP spin-wait thrashing on hybrid cores. I updated [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) with single-thread execution, slightly tighter `mix_anchor_weight=270` ramp for `MixKL <= 1e-3`, and `batch_size=14, sub_cf=3`, and started the full verification run.
 
 
 ### Step `306` (`system_message`, state=`DONE`)
@@ -5902,7 +5902,7 @@ The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5911,7 +5911,7 @@ The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5931,7 +5931,7 @@ The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5940,7 +5940,7 @@ The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -5960,7 +5960,7 @@ The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   },
@@ -5969,7 +5969,7 @@ The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs 
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_w3.py"
       }
     }
   }
@@ -6004,7 +6004,7 @@ The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs 
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_math_and_design/weight_mod/W3/verify_w3.py"
       },
-      "output": "Command exited with code 0.\n\nCommand output:\n[W3-R2] Pretraining 8-layer 3:1 Hybrid CPU host (d=32, L=8, tied lm_head) on Task A...\r\n        Task A NLL=2.9887, Acc=0.2508, SHA=73d19809c5f809bb\r\n        Phase-A Frozen Host EM: G1=0.2422/1.4111 | Oracle: G1=0.6380/0.9502\r\n[W3-R2] Block1+2 (12.8s): SC=True, Kron=1.59e-12, RealP=2162.91x, CompP=860.11x, ||[P_C,J]||=0.00e+00 (real=3.38), CayleyQ=729.83x | SelLayers=[3, 5, 6, 7]\r\n[W3-R2] Running Axis 1 (6 Forgetting Architectures, 160 steps)...\r\n        unconstrained_lora               ( 7.8s) | PureKL=1.138e+00 | MixKL=1.072e+00 (NLLd=+1.24863) | G1=0.5990/1.0142 | Q2_gain=+0.0365\r\n        layer_selected_gen_fisher_lora   ( 5.0s) | PureKL=2.196e-01 | MixKL=2.625e-01 (NLLd=+0.34144) | G1=0.5755/1.0500 | Q2_gain=+0.0521\r\n        nullspace_projected_lora         ( 4.7s) | PureKL=1.306e-02 | MixKL=4.760e-02 (NLLd=+0.06582) | G1=0.6042/1.0250 | Q2_gain=+0.0677\r\n        modality_gated_unconstrained     ( 4.4s) | PureKL=0.000e+00 | MixKL=3.687e-01 (NLLd=+0.45726) | G1=0.5859/1.0536 | Q2_gain=+0.0938\r\n        modality_gated_nullspace_hybrid  ( 5.6s) | PureKL=0.000e+00 | MixKL=5.052e-03 (NLLd=+0.01023) | G1=0.6094/1.0173 | Q2_gain=+0.0885\r\n        two_tier_token_kv_gated_hybrid   ( 5.9s) | PureKL=0.000e+00 | MixKL=1.191e-03 (NLLd=+0.00303) | G1=0.6016/1.0427 | Q2_gain=+0.1302\r\n[W3-R2] Running Long-Gap (L_gap=32) W1 Slow-Head GDN Resolution Study...\r\n        frozen_early_no_warmgate             | EarlyRet=0.00001 MidRet=0.00000 | PureKL=0.0e+00 MixKL=1.400e-03 | G1=0.5977/1.0420 | Q2g=-0.0312\r\n        naive_early_warmgate_leaky_beta      | EarlyRet=0.68354 MidRet=0.00000 | PureKL=0.0e+00 MixKL=1.256e-01 | G1=0.5078/1.1966 | Q2g=+0.0000\r\n        w1_w3_clean_dual_nullspace_warmgate  | EarlyRet=0.77919 MidRet=0.54417 | PureKL=0.0e+00 MixKL=1.172e-03 | G1=0.5391/1.1213 | Q2g=-0.0052\r\n[W3-R2] Running Axis 2 (4 Loss Modes x 3 Seeds: Step-69 vs Step-96 vs Step-160)...\r\n        hard_label_ce              ( 5.4s/sd) | s69:0.5052/1.2248 | s96:0.5356/1.1673 | s160:0.5347/1.1508 ECE=0.1174 C4max=4.3e-01 MixKL=4.129e-04 Q2g=+0.0191\r\n        bayes_kl_only              ( 5.7s/sd) | s69:0.5564/1.1096 | s96:0.5547/1.1007 | s160:0.5642/1.0895 ECE=0.1106 C4max=4.1e-01 MixKL=4.317e-04 Q2g=+0.0660\r\n        bayes_kl_plus_cf_cal       ( 5.9s/sd) | s69:0.5634/1.0669 | s96:0.5903/1.0553 | s160:0.5981/1.0490 ECE=0.0745 C4max=4.7e-01 MixKL=1.218e-03 Q2g=+0.0747\r\n        bayes_kl_cf_cal_quotient   ( 5.8s/sd) | s69:0.5920/1.0575 | s96:0.6137/1.0239 | s160:0.6181/1.0167 ECE=0.0789 C4max=0.0e+00 MixKL=8.984e-04 Q2g=+0.0764\r\n[W3-R2] Rao-Blackwell Grad Var (CE/KL): step16=5.693x, step160=16.935x\r\n[W3-R2] ALL ASSERTIONS PASSED in 132.33s (<=160s) -> C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json\r\n"
+      "output": "Command exited with code 0.\n\nCommand output:\n[W3-R2] Pretraining 8-layer 3:1 Hybrid CPU host (d=32, L=8, tied lm_head) on Task A...\r\n        Task A NLL=2.9887, Acc=0.2508, SHA=73d19809c5f809bb\r\n        Phase-A Frozen Host EM: G1=0.2422/1.4111 | Oracle: G1=0.6380/0.9502\r\n[W3-R2] Block1+2 (12.8s): SC=True, Kron=1.59e-12, RealP=2162.91x, CompP=860.11x, ||[P_C,J]||=0.00e+00 (real=3.38), CayleyQ=729.83x | SelLayers=[3, 5, 6, 7]\r\n[W3-R2] Running Axis 1 (6 Forgetting Architectures, 160 steps)...\r\n        unconstrained_lora               ( 7.8s) | PureKL=1.138e+00 | MixKL=1.072e+00 (NLLd=+1.24863) | G1=0.5990/1.0142 | Q2_gain=+0.0365\r\n        layer_selected_gen_fisher_lora   ( 5.0s) | PureKL=2.196e-01 | MixKL=2.625e-01 (NLLd=+0.34144) | G1=0.5755/1.0500 | Q2_gain=+0.0521\r\n        nullspace_projected_lora         ( 4.7s) | PureKL=1.306e-02 | MixKL=4.760e-02 (NLLd=+0.06582) | G1=0.6042/1.0250 | Q2_gain=+0.0677\r\n        modality_gated_unconstrained     ( 4.4s) | PureKL=0.000e+00 | MixKL=3.687e-01 (NLLd=+0.45726) | G1=0.5859/1.0536 | Q2_gain=+0.0938\r\n        modality_gated_nullspace_hybrid  ( 5.6s) | PureKL=0.000e+00 | MixKL=5.052e-03 (NLLd=+0.01023) | G1=0.6094/1.0173 | Q2_gain=+0.0885\r\n        two_tier_token_kv_gated_hybrid   ( 5.9s) | PureKL=0.000e+00 | MixKL=1.191e-03 (NLLd=+0.00303) | G1=0.6016/1.0427 | Q2_gain=+0.1302\r\n[W3-R2] Running Long-Gap (L_gap=32) W1 Slow-Head GDN Resolution Study...\r\n        frozen_early_no_warmgate             | EarlyRet=0.00001 MidRet=0.00000 | PureKL=0.0e+00 MixKL=1.400e-03 | G1=0.5977/1.0420 | Q2g=-0.0312\r\n        naive_early_warmgate_leaky_beta      | EarlyRet=0.68354 MidRet=0.00000 | PureKL=0.0e+00 MixKL=1.256e-01 | G1=0.5078/1.1966 | Q2g=+0.0000\r\n        w1_w3_clean_dual_nullspace_warmgate  | EarlyRet=0.77919 MidRet=0.54417 | PureKL=0.0e+00 MixKL=1.172e-03 | G1=0.5391/1.1213 | Q2g=-0.0052\r\n[W3-R2] Running Axis 2 (4 Loss Modes x 3 Seeds: Step-69 vs Step-96 vs Step-160)...\r\n        hard_label_ce              ( 5.4s/sd) | s69:0.5052/1.2248 | s96:0.5356/1.1673 | s160:0.5347/1.1508 ECE=0.1174 C4max=4.3e-01 MixKL=4.129e-04 Q2g=+0.0191\r\n        bayes_kl_only              ( 5.7s/sd) | s69:0.5564/1.1096 | s96:0.5547/1.1007 | s160:0.5642/1.0895 ECE=0.1106 C4max=4.1e-01 MixKL=4.317e-04 Q2g=+0.0660\r\n        bayes_kl_plus_cf_cal       ( 5.9s/sd) | s69:0.5634/1.0669 | s96:0.5903/1.0553 | s160:0.5981/1.0490 ECE=0.0745 C4max=4.7e-01 MixKL=1.218e-03 Q2g=+0.0747\r\n        bayes_kl_cf_cal_quotient   ( 5.8s/sd) | s69:0.5920/1.0575 | s96:0.6137/1.0239 | s160:0.6181/1.0167 ECE=0.0789 C4max=0.0e+00 MixKL=8.984e-04 Q2g=+0.0764\r\n[W3-R2] Rao-Blackwell Grad Var (CE/KL): step16=5.693x, step160=16.935x\r\n[W3-R2] ALL ASSERTIONS PASSED in 132.33s (<=160s) -> <USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json\r\n"
     }
   }
 ]
@@ -6051,7 +6051,7 @@ The previous run finished the entire suite in `128.94 s` (`<= 160 s`), failing o
       "parameters": {
         "CommandLine": "@'\nimport json\nd = json.loads(open(\"research/stage4_math_and_design/weight_mod/W3/results_w3.json\", encoding=\"utf-8\").read())\nprint(\"=== META & PRETRAIN ===\")\nprint(json.dumps(d[\"meta\"], indent=2))\nprint(json.dumps(d[\"pretrain_task_a\"], indent=2))\nprint(json.dumps(d[\"phase_a_connector_alignment\"], indent=2))\nprint(\"\\n=== FROZEN / ORACLE ===\")\nfor k in (\"G1\", \"G2\", \"G3\", \"G4\", \"Q2_valid\", \"Q2_fresh\", \"Q2_indep\"):\n    r = d[\"frozen_host_em_baseline\"][k]\n    print(f\"  {k:8s} | Frozen={r['acc']:.4f}/{r['nll']:.…"
       },
-      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/steps/326/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-26T22:16:41Z\nCompleted At: 2026-11-26T22:16:45Z\nCommand exited with code 0.\n\nCommand output:\n=== META & PRETRAIN ===\r\n{\r\n  \"track\": \"W3_Round2\",\r\n  \"torch_version\": \"2.12.1+cpu\",\r\n  \"numpy_version\": \"2.3.5\",\r\n  \"wall_seconds\": 132.33,\r\n  \"study_seeds\": [\r\n    202611,\r\n    202622,\r\n    202633\r\n  ],\r\n  \"stop_grad_cache_parity_err\": 0.0,\r\n  \"host_architecture\": {\r\n    \"num_layers\": 8,\r\n    \"layer_types\": [\r\n      \"linear_attention\",\r\n      \"linear_attention\",\r\n      \"linear_attention\",\r\n      \"full_attention\",\r\n      \"linear_attention\",\r\n      \"linear_attention\",\r\n      \"linear_attention\",\r\n      \"full_attention\"\r\n    ],\r\n    \"d_model\": 32,\r\n    \"n_heads\": 4,\r\n    \"d_ff\": 64,\r\n    \"tied_lm_head\": true\r\n  }\r\n}\r\n{\r\n  \"pretrain_steps\": 140,\r\n  \"baseline_task_a_nll\": 2.988747,\r\n  \"baseline_task_a_acc\": 0.250781,\r\n  \"uniform_text_nll\": 3.871201,\r\n  \"host_sha256\": \"73d19809c5f809bba731e3440e9c668ca391f295cc34ce643184e494184a5ed0\",\r\n  \"gen_embed_sv_top_lex_energy_frac\": 0.988404\r\n}\r\n{\r\n  \"phase_a_steps\": 45,\r\n  \"connector_frozen_for_phase_b\": true,\r\n  \"host_sha256_preserved\": true\r\n}\r\n\r\n=== FROZEN / ORACLE ===\r\n  G1       | Frozen=0.2422/1.4111 | Oracle=0.6380/0.9502\r\n  G2       | Frozen=0.2344/1.4021 | Oracle=0.3802/1.0508\r\n  G3       | Frozen=0.2448/1.4003 | Oracle=0.6823/0.8528\r\n  G4       | Frozen=0.3229/1.3803 | Oracle=0.4688/1.0162\r\n  Q2_valid | Frozen=0.2396/1.5103 | Oracle=0.6094/0.8720\r\n  Q2_fresh | Frozen=0.1823/1.5419 | Oracle=0.7188/0.6724\r\n  Q2_indep | Frozen=0.2344/1.4732 | Oracle=0.2552/1.3863\r\n  Frozen summary: {'mean_G1_G3_acc': 0.24349, 'mean_G1_G3_nll': 1.405707, 'mean_G1_G4_acc': 0.261068, 'mean_G1_G4_nll': 1.398461, 'q2_fresh_minus_valid_acc': -0.057291, 'q2_fresh_minus_valid_nll_gain': -0.031584, 'q2_indep_nll_vs_log4': 0.086954}\r\n\r\n=== BLOCK 1 ===\r\nkron: 1.5916157281026244e-12 all_sc: True\r\n  SC: {'eps_norm': 0.01, 'gamma_osc': 0.01232, 'kl_exact': 1.9055781876886613e-06, 'fisher_quad': 1.9079745925409952e-06, 'sc_lower_bound': 1.900163153648347e-06, 'sc_upper_bound': 1.9158342990421856e-06, 'bracket_holds': True, 'rel_quad_err': 0.001258}\r\n  SC: {'eps_norm': 0.03, 'gamma_osc': 0.03696, 'kl_exact': 1.717082704999484e-05, 'fisher_quad': 1.717177110549528e-05, 'sc_lower_bound': 1.6962152696563755e-05, 'sc_upper_bound': 1.738529934956339e-05, 'bracket_holds': True, 'rel_quad_err': 5.5e-05}\r\n  SC: {'eps_norm': 0.1, 'gamma_osc': 0.123202, 'kl_exact': 0.00019091475405730307, 'fisher_quad': 0.00019079748017247766, 'sc_lower_bound': 0.00018319747629692778, 'sc_upper_bound': 0.00019888040200325463, 'bracket_holds': True, 'rel_quad_err': 0.000614}\r\n  SC: {'eps_norm': 0.3, 'gamma_osc': 0.369605, 'kl_exact': 0.0017202808521687984, 'fisher_quad': 0.0017171773361042142, 'sc_lower_bound': 0.0015238062412697266, 'sc_upper_bound': 0.0019498234605483408, 'bracket_holds': True, 'rel_quad_err': 0.001804}\r\n  SC: {'eps_norm': 0.6, 'gamma_osc': 0.739209, 'kl_exact': 0.006893104407936335, 'fisher_quad': 0.006868709344416857, 'sc_lower_bound': 0.005447916692042923, 'sc_upper_bound': 0.008926552784769958, 'bracket_holds': True, 'rel_quad_err': 0.003539}\r\nProxies: {\r\n  \"top_text_dir\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 0.0009279029327444732,\r\n    \"exact_nll_drift\": 0.0013806819915771484,\r\n    \"proxy_l2\": 0.061250001192092896,\r\n    \"proxy_diag_ewc\": 0.00031778193078935146,\r\n    \"proxy_kfac\": 0.0006221468793228269\r\n  },\r\n  \"random_rank4\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 0.00017216039123013616,\r\n    \"exact_nll_drift\": 0.0008015632629394531,\r\n    \"proxy_l2\": 0.0612499862909317,\r\n    \"proxy_diag_ewc\": 9.290309390053153e-05,\r\n    \"proxy_kfac\": 0.0001250632049050182\r\n  },\r\n  \"nullspace_real_rank4\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 4.290062634026981e-07,\r\n    \"exact_nll_drift\": 2.4080276489257812e-05,\r\n    \"proxy_l2\": 0.0612499974668026,\r\n    \"proxy_diag_ewc\": 3.1128818136494374e-06,\r\n    \"proxy_kfac\": 3.320610915125144e-07\r\n  },\r\n  \"nullspace_complex_P_C_rank4\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 1.078823174793797e-06,\r\n    \"exact_nll_drift\": -2.86102294921875e-06,\r\n    \"proxy_l2\": 0.061249978840351105,\r\n    \"proxy_diag_ewc\": 2.743883669609204e-06,\r\n    \"proxy_kfac\": 8.351161113751004e-07\r\n  },\r\n  \"nullspace_complex_cayley_Q_perp\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 1.2713992418866837e-06,\r\n    \"exact_nll_drift\": 9.632110595703125e-05,\r\n    \"proxy_l2\": 0.06125000864267349,\r\n    \"proxy_diag_ewc\": 3.946599463233724e-06,\r\n    \"proxy_kfac\": 9.284595421377162e-07\r\n  }\r\n}\r\nRealP vs top/rand: 2162.91 401.3\r\nComplex P_C audit: {\r\n  \"audited_primary_module\": \"layer_0.q_proj\",\r\n  \"real_P_commutation_defect_fro\": 3.376258,\r\n  \"complex_P_C_commutation_defect_fro\": 0.0,\r\n  \"loewner_C_minus_2Csym_max_eig\": -0.0007013483429637866,\r\n  \"complex_P_C_kl_reduction_vs_top\": 860.11,\r\n  \"complex_cayley_Q_perp_orth_err\": 1.581878285416822e-15,\r\n  \"complex_cayley_Q_perp_so2_err\": 0.0,\r\n  \"comp\n<truncated 14109 of 23975 bytes from the middle of the output>\n\": {\r\n    \"pinned_rev\": \"851bf6e8\",\r\n    \"vocab_size\": 248320,\r\n    \"vocab_ratio_vs_151936\": 1.6344,\r\n    \"tie_word_embeddings\": true,\r\n    \"exact_text_host_params\": 4205751296,\r\n    \"bf16_static_host_mib\": 8021.83,\r\n    \"lm_head_alone_params\": 635699200,\r\n    \"lm_head_r8_lora_params_avoided\": 2007040,\r\n    \"L_total\": 32,\r\n    \"selected_full_attn_1based\": [\r\n      12,\r\n      16,\r\n      20,\r\n      24,\r\n      28\r\n    ],\r\n    \"selected_deltanet_1based\": [\r\n      11,\r\n      15,\r\n      19,\r\n      23\r\n    ],\r\n    \"early_gdn_w1_clean_warmgate_layers_1based\": [\r\n      1,\r\n      2,\r\n      3,\r\n      5,\r\n      6,\r\n      7,\r\n      9,\r\n      10\r\n    ],\r\n    \"w1_slow_heads_per_early_gdn\": 2,\r\n    \"w3_standalone_lora_params\": 1623040,\r\n    \"unified_w123_host_adapter_params\": 998478,\r\n    \"unified_m1_w123_cumulative_params\": 1486878,\r\n    \"all_layer_attn_dn_lora_params\": 5412864,\r\n    \"param_reduction_vs_all_layers\": 3.34,\r\n    \"pct_of_host_params\": 0.03859,\r\n    \"lora_opt_vram_18B_per_param_mib\": 27.86,\r\n    \"lowrank_Uk_projector_bf16_mib\": 39.38,\r\n    \"w4_parity_config\": \"BF16 kv_train mb=16, Pattern-A seq accum (sub=8)\",\r\n    \"option_B1_stop_grad_connector_frozen\": {\r\n      \"stop_grad_after_layer\": 10,\r\n      \"frozen_depth_frac\": 0.3125,\r\n      \"w4_verified_vram_saved_mib\": 12110.52,\r\n      \"w4_verified_peak_vram_mib\": 40988.51,\r\n      \"w4_verified_step_time_saved_pct\": 19.82\r\n    },\r\n    \"option_B2_cotune_connector_015lr\": {\r\n      \"backward_activation_saved_mib\": 0.0,\r\n      \"w4_verified_peak_vram_mib\": 53099.03,\r\n      \"w4_verified_step_time_saved_pct\": 0.0\r\n    }\r\n  },\r\n  \"Qwen3.5-9B\": {\r\n    \"pinned_rev\": \"c2022362\",\r\n    \"vocab_size\": 248320,\r\n    \"vocab_ratio_vs_151936\": 1.6344,\r\n    \"tie_word_embeddings\": false,\r\n    \"exact_text_host_params\": 8953803264,\r\n    \"bf16_static_host_mib\": 17078.02,\r\n    \"lm_head_alone_params\": 1017118720,\r\n    \"lm_head_r8_lora_params_avoided\": 2019328,\r\n    \"L_total\": 32,\r\n    \"selected_full_attn_1based\": [\r\n      12,\r\n      16,\r\n      20,\r\n      24,\r\n      28\r\n    ],\r\n    \"selected_deltanet_1based\": [\r\n      11,\r\n      15,\r\n      19,\r\n      23\r\n    ],\r\n    \"early_gdn_w1_clean_warmgate_layers_1based\": [\r\n      1,\r\n      2,\r\n      3,\r\n      5,\r\n      6,\r\n      7,\r\n      9,\r\n      10\r\n    ],\r\n    \"w1_slow_heads_per_early_gdn\": 2,\r\n    \"w3_standalone_lora_params\": 2016256,\r\n    \"unified_w123_host_adapter_params\": 1334862,\r\n    \"unified_m1_w123_cumulative_params\": 2024478,\r\n    \"all_layer_attn_dn_lora_params\": 6690816,\r\n    \"param_reduction_vs_all_layers\": 3.32,\r\n    \"pct_of_host_params\": 0.02252,\r\n    \"lora_opt_vram_18B_per_param_mib\": 34.61,\r\n    \"lowrank_Uk_projector_bf16_mib\": 100.76,\r\n    \"w4_parity_config\": \"BF16 kv_train mb=16, Pattern-A seq accum (sub=8)\",\r\n    \"option_B1_stop_grad_connector_frozen\": {\r\n      \"stop_grad_after_layer\": 10,\r\n      \"frozen_depth_frac\": 0.3125,\r\n      \"w4_verified_vram_saved_mib\": 14176.36,\r\n      \"w4_verified_peak_vram_mib\": 54708.32,\r\n      \"w4_verified_step_time_saved_pct\": 19.82\r\n    },\r\n    \"option_B2_cotune_connector_015lr\": {\r\n      \"backward_activation_saved_mib\": 0.0,\r\n      \"w4_verified_peak_vram_mib\": 68884.68,\r\n      \"w4_verified_step_time_saved_pct\": 0.0\r\n    }\r\n  },\r\n  \"Qwen3.8-27B\": {\r\n    \"pinned_rev\": \"37561816\",\r\n    \"vocab_size\": 248320,\r\n    \"vocab_ratio_vs_151936\": 1.6344,\r\n    \"tie_word_embeddings\": false,\r\n    \"exact_text_host_params\": 26895998464,\r\n    \"bf16_static_host_mib\": 51300.05,\r\n    \"lm_head_alone_params\": 1271398400,\r\n    \"lm_head_r8_lora_params_avoided\": 2027520,\r\n    \"L_total\": 64,\r\n    \"selected_full_attn_1based\": [\r\n      20,\r\n      24,\r\n      28,\r\n      32,\r\n      36,\r\n      40,\r\n      48,\r\n      56\r\n    ],\r\n    \"selected_deltanet_1based\": [\r\n      19,\r\n      23,\r\n      27,\r\n      31,\r\n      35,\r\n      39\r\n    ],\r\n    \"early_gdn_w1_clean_warmgate_layers_1based\": [\r\n      1,\r\n      2,\r\n      3,\r\n      5,\r\n      6,\r\n      7,\r\n      9,\r\n      10,\r\n      11,\r\n      13,\r\n      14,\r\n      15,\r\n      17,\r\n      18\r\n    ],\r\n    \"w1_slow_heads_per_early_gdn\": 2,\r\n    \"w3_standalone_lora_params\": 4147456,\r\n    \"unified_w123_host_adapter_params\": 2553870,\r\n    \"unified_m1_w123_cumulative_params\": 3377630,\r\n    \"all_layer_attn_dn_lora_params\": 17451008,\r\n    \"param_reduction_vs_all_layers\": 4.21,\r\n    \"pct_of_host_params\": 0.01542,\r\n    \"lora_opt_vram_18B_per_param_mib\": 71.2,\r\n    \"lowrank_Uk_projector_bf16_mib\": 245.0,\r\n    \"w4_parity_config\": \"Mixed MLP-NF4 + FP32 Cayley + ckpt mb=16, Pattern-A (sub=8)\",\r\n    \"option_B1_stop_grad_connector_frozen\": {\r\n      \"stop_grad_after_layer\": 18,\r\n      \"frozen_depth_frac\": 0.2812,\r\n      \"w4_verified_vram_saved_mib\": 3862.6,\r\n      \"w4_verified_peak_vram_mib\": 46353.92,\r\n      \"w4_verified_step_time_saved_pct\": 17.84\r\n    },\r\n    \"option_B2_cotune_connector_015lr\": {\r\n      \"backward_activation_saved_mib\": 0.0,\r\n      \"w4_verified_peak_vram_mib\": 50216.52,\r\n      \"w4_verified_step_time_saved_pct\": 0.0\r\n    }\r\n  }\r\n}\r\n"
+      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at <USER_HOME>/.gemini/antigravity-cli/brain/cea7334d-9555-42e6-9ea5-b1e520f2d1ed/.system_generated/steps/326/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-26T22:16:41Z\nCompleted At: 2026-11-26T22:16:45Z\nCommand exited with code 0.\n\nCommand output:\n=== META & PRETRAIN ===\r\n{\r\n  \"track\": \"W3_Round2\",\r\n  \"torch_version\": \"2.12.1+cpu\",\r\n  \"numpy_version\": \"2.3.5\",\r\n  \"wall_seconds\": 132.33,\r\n  \"study_seeds\": [\r\n    202611,\r\n    202622,\r\n    202633\r\n  ],\r\n  \"stop_grad_cache_parity_err\": 0.0,\r\n  \"host_architecture\": {\r\n    \"num_layers\": 8,\r\n    \"layer_types\": [\r\n      \"linear_attention\",\r\n      \"linear_attention\",\r\n      \"linear_attention\",\r\n      \"full_attention\",\r\n      \"linear_attention\",\r\n      \"linear_attention\",\r\n      \"linear_attention\",\r\n      \"full_attention\"\r\n    ],\r\n    \"d_model\": 32,\r\n    \"n_heads\": 4,\r\n    \"d_ff\": 64,\r\n    \"tied_lm_head\": true\r\n  }\r\n}\r\n{\r\n  \"pretrain_steps\": 140,\r\n  \"baseline_task_a_nll\": 2.988747,\r\n  \"baseline_task_a_acc\": 0.250781,\r\n  \"uniform_text_nll\": 3.871201,\r\n  \"host_sha256\": \"73d19809c5f809bba731e3440e9c668ca391f295cc34ce643184e494184a5ed0\",\r\n  \"gen_embed_sv_top_lex_energy_frac\": 0.988404\r\n}\r\n{\r\n  \"phase_a_steps\": 45,\r\n  \"connector_frozen_for_phase_b\": true,\r\n  \"host_sha256_preserved\": true\r\n}\r\n\r\n=== FROZEN / ORACLE ===\r\n  G1       | Frozen=0.2422/1.4111 | Oracle=0.6380/0.9502\r\n  G2       | Frozen=0.2344/1.4021 | Oracle=0.3802/1.0508\r\n  G3       | Frozen=0.2448/1.4003 | Oracle=0.6823/0.8528\r\n  G4       | Frozen=0.3229/1.3803 | Oracle=0.4688/1.0162\r\n  Q2_valid | Frozen=0.2396/1.5103 | Oracle=0.6094/0.8720\r\n  Q2_fresh | Frozen=0.1823/1.5419 | Oracle=0.7188/0.6724\r\n  Q2_indep | Frozen=0.2344/1.4732 | Oracle=0.2552/1.3863\r\n  Frozen summary: {'mean_G1_G3_acc': 0.24349, 'mean_G1_G3_nll': 1.405707, 'mean_G1_G4_acc': 0.261068, 'mean_G1_G4_nll': 1.398461, 'q2_fresh_minus_valid_acc': -0.057291, 'q2_fresh_minus_valid_nll_gain': -0.031584, 'q2_indep_nll_vs_log4': 0.086954}\r\n\r\n=== BLOCK 1 ===\r\nkron: 1.5916157281026244e-12 all_sc: True\r\n  SC: {'eps_norm': 0.01, 'gamma_osc': 0.01232, 'kl_exact': 1.9055781876886613e-06, 'fisher_quad': 1.9079745925409952e-06, 'sc_lower_bound': 1.900163153648347e-06, 'sc_upper_bound': 1.9158342990421856e-06, 'bracket_holds': True, 'rel_quad_err': 0.001258}\r\n  SC: {'eps_norm': 0.03, 'gamma_osc': 0.03696, 'kl_exact': 1.717082704999484e-05, 'fisher_quad': 1.717177110549528e-05, 'sc_lower_bound': 1.6962152696563755e-05, 'sc_upper_bound': 1.738529934956339e-05, 'bracket_holds': True, 'rel_quad_err': 5.5e-05}\r\n  SC: {'eps_norm': 0.1, 'gamma_osc': 0.123202, 'kl_exact': 0.00019091475405730307, 'fisher_quad': 0.00019079748017247766, 'sc_lower_bound': 0.00018319747629692778, 'sc_upper_bound': 0.00019888040200325463, 'bracket_holds': True, 'rel_quad_err': 0.000614}\r\n  SC: {'eps_norm': 0.3, 'gamma_osc': 0.369605, 'kl_exact': 0.0017202808521687984, 'fisher_quad': 0.0017171773361042142, 'sc_lower_bound': 0.0015238062412697266, 'sc_upper_bound': 0.0019498234605483408, 'bracket_holds': True, 'rel_quad_err': 0.001804}\r\n  SC: {'eps_norm': 0.6, 'gamma_osc': 0.739209, 'kl_exact': 0.006893104407936335, 'fisher_quad': 0.006868709344416857, 'sc_lower_bound': 0.005447916692042923, 'sc_upper_bound': 0.008926552784769958, 'bracket_holds': True, 'rel_quad_err': 0.003539}\r\nProxies: {\r\n  \"top_text_dir\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 0.0009279029327444732,\r\n    \"exact_nll_drift\": 0.0013806819915771484,\r\n    \"proxy_l2\": 0.061250001192092896,\r\n    \"proxy_diag_ewc\": 0.00031778193078935146,\r\n    \"proxy_kfac\": 0.0006221468793228269\r\n  },\r\n  \"random_rank4\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 0.00017216039123013616,\r\n    \"exact_nll_drift\": 0.0008015632629394531,\r\n    \"proxy_l2\": 0.0612499862909317,\r\n    \"proxy_diag_ewc\": 9.290309390053153e-05,\r\n    \"proxy_kfac\": 0.0001250632049050182\r\n  },\r\n  \"nullspace_real_rank4\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 4.290062634026981e-07,\r\n    \"exact_nll_drift\": 2.4080276489257812e-05,\r\n    \"proxy_l2\": 0.0612499974668026,\r\n    \"proxy_diag_ewc\": 3.1128818136494374e-06,\r\n    \"proxy_kfac\": 3.320610915125144e-07\r\n  },\r\n  \"nullspace_complex_P_C_rank4\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 1.078823174793797e-06,\r\n    \"exact_nll_drift\": -2.86102294921875e-06,\r\n    \"proxy_l2\": 0.061249978840351105,\r\n    \"proxy_diag_ewc\": 2.743883669609204e-06,\r\n    \"proxy_kfac\": 8.351161113751004e-07\r\n  },\r\n  \"nullspace_complex_cayley_Q_perp\": {\r\n    \"frob_norm\": 0.35,\r\n    \"exact_kl_drift\": 1.2713992418866837e-06,\r\n    \"exact_nll_drift\": 9.632110595703125e-05,\r\n    \"proxy_l2\": 0.06125000864267349,\r\n    \"proxy_diag_ewc\": 3.946599463233724e-06,\r\n    \"proxy_kfac\": 9.284595421377162e-07\r\n  }\r\n}\r\nRealP vs top/rand: 2162.91 401.3\r\nComplex P_C audit: {\r\n  \"audited_primary_module\": \"layer_0.q_proj\",\r\n  \"real_P_commutation_defect_fro\": 3.376258,\r\n  \"complex_P_C_commutation_defect_fro\": 0.0,\r\n  \"loewner_C_minus_2Csym_max_eig\": -0.0007013483429637866,\r\n  \"complex_P_C_kl_reduction_vs_top\": 860.11,\r\n  \"complex_cayley_Q_perp_orth_err\": 1.581878285416822e-15,\r\n  \"complex_cayley_Q_perp_so2_err\": 0.0,\r\n  \"comp\n<truncated 14109 of 23975 bytes from the middle of the output>\n\": {\r\n    \"pinned_rev\": \"851bf6e8\",\r\n    \"vocab_size\": 248320,\r\n    \"vocab_ratio_vs_151936\": 1.6344,\r\n    \"tie_word_embeddings\": true,\r\n    \"exact_text_host_params\": 4205751296,\r\n    \"bf16_static_host_mib\": 8021.83,\r\n    \"lm_head_alone_params\": 635699200,\r\n    \"lm_head_r8_lora_params_avoided\": 2007040,\r\n    \"L_total\": 32,\r\n    \"selected_full_attn_1based\": [\r\n      12,\r\n      16,\r\n      20,\r\n      24,\r\n      28\r\n    ],\r\n    \"selected_deltanet_1based\": [\r\n      11,\r\n      15,\r\n      19,\r\n      23\r\n    ],\r\n    \"early_gdn_w1_clean_warmgate_layers_1based\": [\r\n      1,\r\n      2,\r\n      3,\r\n      5,\r\n      6,\r\n      7,\r\n      9,\r\n      10\r\n    ],\r\n    \"w1_slow_heads_per_early_gdn\": 2,\r\n    \"w3_standalone_lora_params\": 1623040,\r\n    \"unified_w123_host_adapter_params\": 998478,\r\n    \"unified_m1_w123_cumulative_params\": 1486878,\r\n    \"all_layer_attn_dn_lora_params\": 5412864,\r\n    \"param_reduction_vs_all_layers\": 3.34,\r\n    \"pct_of_host_params\": 0.03859,\r\n    \"lora_opt_vram_18B_per_param_mib\": 27.86,\r\n    \"lowrank_Uk_projector_bf16_mib\": 39.38,\r\n    \"w4_parity_config\": \"BF16 kv_train mb=16, Pattern-A seq accum (sub=8)\",\r\n    \"option_B1_stop_grad_connector_frozen\": {\r\n      \"stop_grad_after_layer\": 10,\r\n      \"frozen_depth_frac\": 0.3125,\r\n      \"w4_verified_vram_saved_mib\": 12110.52,\r\n      \"w4_verified_peak_vram_mib\": 40988.51,\r\n      \"w4_verified_step_time_saved_pct\": 19.82\r\n    },\r\n    \"option_B2_cotune_connector_015lr\": {\r\n      \"backward_activation_saved_mib\": 0.0,\r\n      \"w4_verified_peak_vram_mib\": 53099.03,\r\n      \"w4_verified_step_time_saved_pct\": 0.0\r\n    }\r\n  },\r\n  \"Qwen3.5-9B\": {\r\n    \"pinned_rev\": \"c2022362\",\r\n    \"vocab_size\": 248320,\r\n    \"vocab_ratio_vs_151936\": 1.6344,\r\n    \"tie_word_embeddings\": false,\r\n    \"exact_text_host_params\": 8953803264,\r\n    \"bf16_static_host_mib\": 17078.02,\r\n    \"lm_head_alone_params\": 1017118720,\r\n    \"lm_head_r8_lora_params_avoided\": 2019328,\r\n    \"L_total\": 32,\r\n    \"selected_full_attn_1based\": [\r\n      12,\r\n      16,\r\n      20,\r\n      24,\r\n      28\r\n    ],\r\n    \"selected_deltanet_1based\": [\r\n      11,\r\n      15,\r\n      19,\r\n      23\r\n    ],\r\n    \"early_gdn_w1_clean_warmgate_layers_1based\": [\r\n      1,\r\n      2,\r\n      3,\r\n      5,\r\n      6,\r\n      7,\r\n      9,\r\n      10\r\n    ],\r\n    \"w1_slow_heads_per_early_gdn\": 2,\r\n    \"w3_standalone_lora_params\": 2016256,\r\n    \"unified_w123_host_adapter_params\": 1334862,\r\n    \"unified_m1_w123_cumulative_params\": 2024478,\r\n    \"all_layer_attn_dn_lora_params\": 6690816,\r\n    \"param_reduction_vs_all_layers\": 3.32,\r\n    \"pct_of_host_params\": 0.02252,\r\n    \"lora_opt_vram_18B_per_param_mib\": 34.61,\r\n    \"lowrank_Uk_projector_bf16_mib\": 100.76,\r\n    \"w4_parity_config\": \"BF16 kv_train mb=16, Pattern-A seq accum (sub=8)\",\r\n    \"option_B1_stop_grad_connector_frozen\": {\r\n      \"stop_grad_after_layer\": 10,\r\n      \"frozen_depth_frac\": 0.3125,\r\n      \"w4_verified_vram_saved_mib\": 14176.36,\r\n      \"w4_verified_peak_vram_mib\": 54708.32,\r\n      \"w4_verified_step_time_saved_pct\": 19.82\r\n    },\r\n    \"option_B2_cotune_connector_015lr\": {\r\n      \"backward_activation_saved_mib\": 0.0,\r\n      \"w4_verified_peak_vram_mib\": 68884.68,\r\n      \"w4_verified_step_time_saved_pct\": 0.0\r\n    }\r\n  },\r\n  \"Qwen3.8-27B\": {\r\n    \"pinned_rev\": \"37561816\",\r\n    \"vocab_size\": 248320,\r\n    \"vocab_ratio_vs_151936\": 1.6344,\r\n    \"tie_word_embeddings\": false,\r\n    \"exact_text_host_params\": 26895998464,\r\n    \"bf16_static_host_mib\": 51300.05,\r\n    \"lm_head_alone_params\": 1271398400,\r\n    \"lm_head_r8_lora_params_avoided\": 2027520,\r\n    \"L_total\": 64,\r\n    \"selected_full_attn_1based\": [\r\n      20,\r\n      24,\r\n      28,\r\n      32,\r\n      36,\r\n      40,\r\n      48,\r\n      56\r\n    ],\r\n    \"selected_deltanet_1based\": [\r\n      19,\r\n      23,\r\n      27,\r\n      31,\r\n      35,\r\n      39\r\n    ],\r\n    \"early_gdn_w1_clean_warmgate_layers_1based\": [\r\n      1,\r\n      2,\r\n      3,\r\n      5,\r\n      6,\r\n      7,\r\n      9,\r\n      10,\r\n      11,\r\n      13,\r\n      14,\r\n      15,\r\n      17,\r\n      18\r\n    ],\r\n    \"w1_slow_heads_per_early_gdn\": 2,\r\n    \"w3_standalone_lora_params\": 4147456,\r\n    \"unified_w123_host_adapter_params\": 2553870,\r\n    \"unified_m1_w123_cumulative_params\": 3377630,\r\n    \"all_layer_attn_dn_lora_params\": 17451008,\r\n    \"param_reduction_vs_all_layers\": 4.21,\r\n    \"pct_of_host_params\": 0.01542,\r\n    \"lora_opt_vram_18B_per_param_mib\": 71.2,\r\n    \"lowrank_Uk_projector_bf16_mib\": 245.0,\r\n    \"w4_parity_config\": \"Mixed MLP-NF4 + FP32 Cayley + ckpt mb=16, Pattern-A (sub=8)\",\r\n    \"option_B1_stop_grad_connector_frozen\": {\r\n      \"stop_grad_after_layer\": 18,\r\n      \"frozen_depth_frac\": 0.2812,\r\n      \"w4_verified_vram_saved_mib\": 3862.6,\r\n      \"w4_verified_peak_vram_mib\": 46353.92,\r\n      \"w4_verified_step_time_saved_pct\": 17.84\r\n    },\r\n    \"option_B2_cotune_connector_015lr\": {\r\n      \"backward_activation_saved_mib\": 0.0,\r\n      \"w4_verified_peak_vram_mib\": 50216.52,\r\n      \"w4_verified_step_time_saved_pct\": 0.0\r\n    }\r\n  }\r\n}\r\n"
     }
   }
 ]
@@ -6075,7 +6075,7 @@ The previous run finished the entire suite in `128.94 s` (`<= 160 s`), failing o
       "name": "read_file",
       "parameters": {
         "EndLine": 450,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\steps\\326\\output.txt",
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\steps\\326\\output.txt",
         "StartLine": 105
       }
     }
@@ -6086,7 +6086,7 @@ The previous run finished the entire suite in `128.94 s` (`<= 160 s`), failing o
       "name": "read_file",
       "parameters": {
         "EndLine": 450,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\steps\\326\\output.txt",
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\steps\\326\\output.txt",
         "StartLine": 105
       },
       "output": "710 lines, 23975 bytes"
@@ -6116,7 +6116,7 @@ The previous run finished the entire suite in `128.94 s` (`<= 160 s`), failing o
       "name": "read_file",
       "parameters": {
         "EndLine": 560,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\steps\\326\\output.txt",
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\steps\\326\\output.txt",
         "StartLine": 451
       }
     }
@@ -6127,7 +6127,7 @@ The previous run finished the entire suite in `128.94 s` (`<= 160 s`), failing o
       "name": "read_file",
       "parameters": {
         "EndLine": 560,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\steps\\326\\output.txt",
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\cea7334d-9555-42e6-9ea5-b1e520f2d1ed\\.system_generated\\steps\\326\\output.txt",
         "StartLine": 451
       },
       "output": "710 lines, 23975 bytes"
@@ -6153,7 +6153,7 @@ The previous run finished the entire suite in `128.94 s` (`<= 160 s`), failing o
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md"
       }
     }
   },
@@ -6162,7 +6162,7 @@ The previous run finished the entire suite in `128.94 s` (`<= 160 s`), failing o
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM_W3.md"
       }
     }
   }
@@ -6215,9 +6215,9 @@ The previous run finished the entire suite in `128.94 s` (`<= 160 s`), failing o
 
 Track **W3 Round 2** cross-track integration, performance refactoring, and verification are complete. All updates are confined strictly inside `research/stage4_math_and_design/weight_mod/W3/` (`git diff --name-only` is empty):
 
-- [THEOREM_W3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md)
-- [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py)
-- [results_w3.json](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json)
+- [THEOREM_W3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md)
+- [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py)
+- [results_w3.json](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json)
 
 ---
 
@@ -6281,10 +6281,10 @@ Launched the refactored Round 2 `verify_w3.py` suite via `uv run` (`task-111`), 
 Running the fast `d=32, L=8` Round 2 `verify_w3.py` suite (`task-140`, single-thread `2.88 ms/layer`, Option B1 stop-grad caching) via `uv run`; waiting for completion to inspect `results_w3.json` and update `THEOREM_W3.md`.
 Running the updated Round 2 `verify_w3.py` suite (`task-153`) with eval stop-grad caching, `[3, 5, 6, 7]` hybrid anchor layers, Theorem 4.3 Two-Tier K/V gating, 3-arm `L_gap = 32` W1 slow-head resolution, and Complex-Symmetrized $P_{\perp, C}^{\mathbb{C}}$. Waiting for completion.
 I'm running a quick CPU thread benchmark on the 8-layer 3:1 Hybrid host (`threads = 1, 2, 4`) to pick the optimal threading and batching setup before refactoring `verify_w3.py` to run well under the 160-second limit.
-I have updated [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) with the optimal `torch.set_num_threads(2)`, exact $O(d^2 r)$ low-rank K-FAC trace evaluation, literal Theorem 4.3 `alpha_proj` / `beta_proj` Tier-1/Tier-2 splitting, Fisher-guided lowest-energy slow-head selection for the `L_gap = 32` W1 ablation, and in-place Block-1 perturbation checks. The full verification suite is now executing in the background; I will inspect `results_w3.json` and update [THEOREM_W3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) once it completes.
+I have updated [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) with the optimal `torch.set_num_threads(2)`, exact $O(d^2 r)$ low-rank K-FAC trace evaluation, literal Theorem 4.3 `alpha_proj` / `beta_proj` Tier-1/Tier-2 splitting, Fisher-guided lowest-energy slow-head selection for the `L_gap = 32` W1 ablation, and in-place Block-1 perturbation checks. The full verification suite is now executing in the background; I will inspect `results_w3.json` and update [THEOREM_W3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) once it completes.
 I canceled the slow run after observing the timing and diagnostic breakdown (`Block1+2` dropped to `17.3 s`, and `two_tier_token_kv_gated_hybrid` already pushed `MixKL` down to `1.276e-3`, but the unaligned frozen Layers `0..2` and oversized `mix_anchor_weight=110` limited `G1` and caused an early-layer prose perturbation trap on `L_gap = 32`). I'm running a short diagnostic probe to validate a fast Phase-A connector alignment and single-batch speedup before finalizing the full Round 2 run.
 Waiting for the tightened Tier-2 nullspace (`MixKL <= 1e-3`) probe to finish.
-I've integrated the Phase-A frozen-host connector alignment, single-graph counterfactual batching, output-side prose damping for Tier-1 K/V cross-attention, and the zero-parameter W1+W3 Dual-Track Nullspace-Filtered Slow-Head Highway into [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py). The full verification suite is now running in the background; I will inspect the generated `results_w3.json` once it completes.
+I've integrated the Phase-A frozen-host connector alignment, single-graph counterfactual batching, output-side prose damping for Tier-1 K/V cross-attention, and the zero-parameter W1+W3 Dual-Track Nullspace-Filtered Slow-Head Highway into [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py). The full verification suite is now running in the background; I will inspect the generated `results_w3.json` once it completes.
 I fused the mixed-turn KL anchor (`T = 12`) directly into the single training forward graph (cutting the separate `mix_anchor` overhead across Axis 1 & Axis 2), fixed the `L_gap = 32` baseline mix cache mismatch, and tuned the Tier-1 K/V prose damping to push `MixKL` strictly below `1.0e-3` nats. The full Round 2 verification suite is now running in the background.
 I've applied the `fc32` compact cache fix (cutting ~35 s from the `L_gap = 32` precomputation) and the linear ramp on `mix_anchor_weight` (`45 -> 185`) with lighter Tier-1 K/V damping (`0.03`) so all 4 Axis-2 loss modes converge cleanly while holding `MixKL <= 1.0e-3` nats. The full Round 2 verification suite is now executing in the background.
 Profiling `Block 1+2` per-stage timings and `threads=1` vs `threads=2` to isolate the unexpected slowdown that appeared during Axis 2 (`5.0 s -> 16.7 s/seed`).
@@ -6292,13 +6292,13 @@ Running a quick micro-benchmark comparing `solve_triangular` vs full 5-layer tra
 Measuring the exact 160-step 5-layer loop cost with and without the low-rank K-FAC penalty.
 Checking active CPU load and OpenMP thread behavior (`threads=1` vs `threads=2`) to isolate the stall.
 Testing `threads = 1, 2, 4` on a bounded 160-step 5-layer LoRA loop to check OpenMP thread contention.
-The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs `3.69 s` / `5.09 s`) and avoids Windows OpenMP spin-wait thrashing on hybrid cores. I updated [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) with single-thread execution, slightly tighter `mix_anchor_weight=270` ramp for `MixKL <= 1e-3`, and `batch_size=14, sub_cf=3`, and started the full verification run.
+The micro-benchmark confirmed `torch.set_num_threads(1)` is faster (`3.53 s` vs `3.69 s` / `5.09 s`) and avoids Windows OpenMP spin-wait thrashing on hybrid cores. I updated [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) with single-thread execution, slightly tighter `mix_anchor_weight=270` ramp for `MixKL <= 1e-3`, and `batch_size=14, sub_cf=3`, and started the full verification run.
 The previous run finished the entire suite in `128.94 s` (`<= 160 s`), failing only on a `float32 -> float64` truncation artifact (`4.29e-8` vs `< 1e-12`) in the Block-1 `Q_perp` identity check. I have fixed that precision cast, synced the Block-5 `4B/9B/27B` exact parameter and VRAM anchors 1:1 with `W4/results_w4.json` (`4,205,751,296`, `8,953,803,264`, `26,895,998,464`), and nudged `mix_anchor_weight` (`350`, `m_bs=8`) to push `MixKL` strictly below `1.0e-3` nats. The final verification run is now executing.
 Track **W3 Round 2** cross-track integration, performance refactoring, and verification are complete. All updates are confined strictly inside `research/stage4_math_and_design/weight_mod/W3/` (`git diff --name-only` is empty):
 
-- [THEOREM_W3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md)
-- [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py)
-- [results_w3.json](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json)
+- [THEOREM_W3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md)
+- [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py)
+- [results_w3.json](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json)
 
 ---
 

@@ -4,7 +4,7 @@ You are **Track N1**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **From mathematics first, can directly modifying "connecting neurons" inside `Qwen3.5-4B` / `9B` / `27B` (especially SwiGLU MLP bilinear neurons & sparse attention/DeltaNet gate neurons) break the `31.36%` OOD `G1` ceiling while preserving `PureKL = 0.0`?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_real_and_surgical/neuron_surgery/N1/` **ONLY**.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `N1/`. Do NOT run Modal GPU commands.
 - **Python Guardrail**: Run Python **ONLY** via:

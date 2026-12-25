@@ -15,7 +15,7 @@
   "p8_manifold_baseline": {
     "branch": "research/p8-coherent-transport-manifold",
     "commit": "e76c61eef26151985963460b0ab03684cd562e3e",
-    "worktree": "C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer",
+    "worktree": "<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer",
     "freeze_sha256": "0ccd481df572555f0e51340d597f4b719d09be43e2c091b971424d5dd980121d",
     "cross_phase_regression": "7/7 suites PASSED",
     "checkpoint_replay": "40/40 PASSED",

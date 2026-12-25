@@ -4,7 +4,7 @@ You are **Track W1**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **How can directly modifying LLM backbone weights (`Qwen3.5-4B`, `Qwen3.5-9B`, `Qwen3.8-27B`) better optimize & elevate electromagnetic waveform reasoning — examined from mathematics, mechanistic circuits, recurrent state physics, and routing geometry?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/weight_mod/W1/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `research/stage4_math_and_design/weight_mod/W1/`.
 - **Python Environment Guardrail**: System/Anaconda `python` crashes with MKL `libiomp5md.dll` conflicts. **ALWAYS** run Python via:

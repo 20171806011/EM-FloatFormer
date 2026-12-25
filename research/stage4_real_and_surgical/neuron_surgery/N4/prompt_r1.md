@@ -4,7 +4,7 @@ You are **Track N4**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **From mathematics first, if we combine closed-form algebraic "connecting neuron" compilation with sparse gradient fine-tuning inside `Qwen3.5-4B` / `9B` / `27B` (under BF16 and 27B Mixed-NF4 quantization!), can it demonstrably smash the `31.36%` `G1` ceiling while keeping parameter count `< 2.18M` and cost `< $0.50`?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_real_and_surgical/neuron_surgery/N4/` **ONLY**.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `N4/`. Do NOT run Modal GPU commands.
 - **Python Guardrail**: Run Python **ONLY** via:

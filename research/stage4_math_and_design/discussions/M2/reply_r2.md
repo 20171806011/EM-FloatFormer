@@ -16,5 +16,5 @@ The gate requires **Host-Pure** to beat matched Zero and Naive-Additive and pass
 
 The pinned CPU verifier exited 0 and reproduced the in-scope Stage 3D summary with maximum difference **0**.
 
-[Round 2 reply](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M2/reply_r2.md) · [Gate and proofs](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M2/THEOREM_M2.md:295) · [Verifier](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M2/verify_m2.py:635) · [Numerical results](C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M2/results_m2.json)
+[Round 2 reply](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M2/reply_r2.md) · [Gate and proofs](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M2/THEOREM_M2.md:295) · [Verifier](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M2/verify_m2.py:635) · [Numerical results](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/M2/results_m2.json)
 

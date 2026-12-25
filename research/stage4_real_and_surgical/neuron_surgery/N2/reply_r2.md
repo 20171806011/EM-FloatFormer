@@ -6,8 +6,8 @@ Running the complete 9-block `verify_n2.py` verification suite with N4's Step-0 
 `verify_n2.py` is currently executing Block 9 (`L=512` Mixed-NF4 host + Shadow GDN runs with `n_ev=256`); waiting for completion.
 Track **N2 (Round 2 Cross-Review & Convergence)** is complete and machine-verified strictly inside `research/stage4_real_and_surgical/neuron_surgery/N2/`:
 
-- **[THEOREM_N2.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N2/THEOREM_N2.md)**: Appended **Section 7 ("Round 2 Cross-Track Reconciliation & Unified Consensus")** with Theorems `N2.8`–`N2.9`, heavy-tail / BF16 Fermi-Dirac audit tables, triple non-uniform $\gamma$ & `in_proj_a` reconciliation, and the unified `N1 × N2 × N3 × N4` Phase II-D consensus lock.
-- **[verify_n2.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N2/verify_n2.py)**: Extended with **Blocks 7–9** and verified via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B ...` — **`ALL 9 VERIFICATION BLOCKS PASSED STRICT ASSERTIONS in 154.52s (exit 0)`**.
+- **[THEOREM_N2.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N2/THEOREM_N2.md)**: Appended **Section 7 ("Round 2 Cross-Track Reconciliation & Unified Consensus")** with Theorems `N2.8`–`N2.9`, heavy-tail / BF16 Fermi-Dirac audit tables, triple non-uniform $\gamma$ & `in_proj_a` reconciliation, and the unified `N1 × N2 × N3 × N4` Phase II-D consensus lock.
+- **[verify_n2.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N2/verify_n2.py)**: Extended with **Blocks 7–9** and verified via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B ...` — **`ALL 9 VERIFICATION BLOCKS PASSED STRICT ASSERTIONS in 154.52s (exit 0)`**.
 
 ---
 

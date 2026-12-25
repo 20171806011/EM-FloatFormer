@@ -4,7 +4,7 @@ You are **Track N2**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **From mathematics first, can directly modifying "connecting neurons" inside `Qwen3.5-4B` / `9B` / `27B` (sparse GatedDeltaNet recurrent gate neurons, Full-Attention interleaved output-gate / QK routing neurons, and readout bridges) unlock OOD routing & replace external gating hooks?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_real_and_surgical/neuron_surgery/N2/` **ONLY**.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `N2/`. Do NOT run Modal GPU commands.
 - **Python Guardrail**: Run Python **ONLY** via:

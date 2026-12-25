@@ -4,7 +4,7 @@ You are **Track W3**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **If we directly modify model weights (`Qwen3.5-4B / 9B / 3.8-27B`) to boost EM reasoning, how do we MATHEMATICALLY GUARANTEE zero degradation on ordinary text/vision tasks, select the optimal layer subset across 4B->9B->27B, and optimize the training objectives (loss functions, Bayes distillation, equivariant regularizers, and data curriculum)?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/weight_mod/W3/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `research/stage4_math_and_design/weight_mod/W3/`.
 - **Python Environment Guardrail**: **ALWAYS** run Python via:

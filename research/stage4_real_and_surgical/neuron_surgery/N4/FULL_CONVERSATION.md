@@ -17,7 +17,7 @@ You are **Track N4**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **From mathematics first, if we combine closed-form algebraic "connecting neuron" compilation with sparse gradient fine-tuning inside `Qwen3.5-4B` / `9B` / `27B` (under BF16 and 27B Mixed-NF4 quantization!), can it demonstrably smash the `31.36%` `G1` ceiling while keeping parameter count `< 2.18M` and cost `< $0.50`?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_real_and_surgical/neuron_surgery/N4/` **ONLY**.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `N4/`. Do NOT run Modal GPU commands.
 - **Python Guardrail**: Run Python **ONLY** via:
@@ -74,7 +74,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
 
 ### Session Init (conversation_id=`495a9a02-4de6-4d71-9bbd-dfd8d9a79421`, model=`gemini-4-neon-xhigh`)
 
-- CWD: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
+- CWD: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
 
 ### Step `0` (`user_input`, state=`DONE`)
 
@@ -167,7 +167,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py"
       }
     }
   },
@@ -176,7 +176,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py"
       },
       "output": "751 lines, 31829 bytes"
     }
@@ -197,7 +197,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py"
       }
     }
   },
@@ -206,7 +206,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py"
       },
       "output": "1398 lines, 62054 bytes"
     }
@@ -227,7 +227,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py"
       }
     }
   },
@@ -236,7 +236,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py"
       },
       "output": "663 lines, 29930 bytes"
     }
@@ -257,7 +257,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surgical_vs_lemmo.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surgical_vs_lemmo.json"
       }
     }
   },
@@ -266,7 +266,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surgical_vs_lemmo.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surgical_vs_lemmo.json"
       },
       "output": "136 lines, 5237 bytes"
     }
@@ -287,7 +287,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synthetic_blind_results.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synthetic_blind_results.json"
       }
     }
   },
@@ -296,7 +296,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synthetic_blind_results.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synthetic_blind_results.json"
       },
       "output": "669 lines, 20413 bytes"
     }
@@ -317,7 +317,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\modal_stage4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\modal_stage4.py"
       }
     }
   },
@@ -326,7 +326,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\modal_stage4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\modal_stage4.py"
       },
       "output": "573 lines, 18584 bytes"
     }
@@ -358,7 +358,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "parameters": {
         "CommandLine": "Get-ChildItem -Path research\\stage4_real_and_surgical -Recurse -Depth 2 | Select-Object FullName, Length"
       },
-      "output": "Created At: 2026-11-27T02:49:13Z\nCompleted At: 2026-11-27T02:49:17Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results               \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\modal_stage4.py       \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\packet_c16.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py    \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\real_sdr_and_stage6...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\real_sdr_causal.py    \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\sdr_real_pipeline.py  \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py   \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\test_stage4_cpu.py    \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py  \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\__init__.py           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\run_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\p...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\p...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\p...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\p...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\r...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384s...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surg...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\pilot_69ste...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synt...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_v...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_v...\r\n\r\n\r\n"
+      "output": "Created At: 2026-11-27T02:49:13Z\nCompleted At: 2026-11-27T02:49:17Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results               \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\equi_connector.py     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\modal_stage4.py       \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\packet_c16.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py    \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\real_sdr_and_stage6...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\real_sdr_causal.py    \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\sdr_real_pipeline.py  \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py   \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\test_stage4_cpu.py    \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py  \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\__init__.py           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\run_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\p...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\p...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\p...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\p...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\r...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_pos...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384s...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseB_surg...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\pilot_69ste...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\stage4_synt...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_v...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_v...\r\n\r\n\r\n"
     }
   }
 ]
@@ -382,7 +382,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 1398,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py",
         "StartLine": 801
       }
     }
@@ -393,7 +393,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 1398,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\phaseB_surgical.py",
         "StartLine": 801
       },
       "output": "1398 lines, 62054 bytes"
@@ -415,7 +415,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py"
       }
     }
   },
@@ -424,7 +424,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\train_eval_stage4.py"
       },
       "output": "1061 lines, 45603 bytes"
     }
@@ -445,7 +445,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe_4b.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe_4b.json"
       }
     }
   },
@@ -454,7 +454,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe_4b.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\smoke_probe_4b.json"
       },
       "output": "38 lines, 1095 bytes"
     }
@@ -475,7 +475,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py"
       }
     }
   },
@@ -484,7 +484,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\data_stage3d.py"
       },
       "output": "488 lines, 18511 bytes"
     }
@@ -505,7 +505,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py"
       }
     }
   },
@@ -514,7 +514,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py"
       },
       "output": "684 lines, 32938 bytes"
     }
@@ -569,7 +569,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_voi_readout_384.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_voi_readout_384.json"
       }
     }
   },
@@ -578,7 +578,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_voi_readout_384.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\two_probe_voi_readout_384.json"
       },
       "output": "100 lines, 3676 bytes"
     }
@@ -599,7 +599,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384step_4arms.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384step_4arms.json"
       }
     }
   },
@@ -608,7 +608,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384step_4arms.json"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\phaseA_384step_4arms.json"
       },
       "output": "182 lines, 7927 bytes"
     }
@@ -630,7 +630,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 100,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_post_blind.json",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_post_blind.json",
         "StartLine": 1
       }
     }
@@ -641,7 +641,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 100,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_post_blind.json",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\results\\billing_post_blind.json",
         "StartLine": 1
       },
       "output": "552 lines, 17026 bytes"
@@ -708,7 +708,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "parameters": {
         "CommandLine": "Select-String -Path \"research\\**\\*.py\",\"research\\**\\*.md\" -Pattern \"Qwen3\\.5-9B|Qwen3\\.5-27B|Qwen3\\.8-27B|NF4|9216|intermediate_size|key_dim|value_dim\" -ErrorAction SilentlyContinue | Select-Object -First 60 Path, LineNumber, Line"
       },
-      "output": "Created At: 2026-11-27T02:49:54Z\nCompleted At: 2026-11-27T02:49:57Z\nCommand exited with code 0.\n\nCommand output:\n\r\nPath                                                                                                                  L\r\n                                                                                                                      i\r\n                                                                                                                      n\r\n                                                                                                                      e\r\n                                                                                                                      N\r\n                                                                                                                      u\r\n                                                                                                                      m\r\n                                                                                                                      b\r\n                                                                                                                      e\r\n                                                                                                                      r\r\n----                                                                                                                  -\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py   4\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3_ministral_cache\\ministral_connector.py 6\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  6\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  1\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  2\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  3\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  3\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  4\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     4\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     8\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     9\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     2\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     3\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     4\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     7\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           3\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           5\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           6\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           6\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           7\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           0\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           4\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           6\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           7\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           4\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           7\r\n\r\n\r\n"
+      "output": "Created At: 2026-11-27T02:49:54Z\nCompleted At: 2026-11-27T02:49:57Z\nCommand exited with code 0.\n\nCommand output:\n\r\nPath                                                                                                                  L\r\n                                                                                                                      i\r\n                                                                                                                      n\r\n                                                                                                                      e\r\n                                                                                                                      N\r\n                                                                                                                      u\r\n                                                                                                                      m\r\n                                                                                                                      b\r\n                                                                                                                      e\r\n                                                                                                                      r\r\n----                                                                                                                  -\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3d_qwen_signed_phase\\qwen_connector.py   4\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage3_ministral_cache\\ministral_connector.py 6\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  6\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  1\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  2\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  3\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  3\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\surgical_adapter.py  4\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     4\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     8\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     9\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     2\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     3\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     4\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md     7\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           3\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           5\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           6\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           6\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           7\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           0\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           4\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           6\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           7\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           4\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md           7\r\n\r\n\r\n"
     }
   }
 ]
@@ -732,7 +732,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md",
         "StartLine": 1
       }
     }
@@ -743,7 +743,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md",
         "StartLine": 1
       },
       "output": "118 lines, 12544 bytes"
@@ -766,7 +766,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md",
         "StartLine": 1
       }
     }
@@ -777,7 +777,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md",
         "StartLine": 1
       },
       "output": "118 lines, 24152 bytes"
@@ -810,7 +810,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "parameters": {
         "CommandLine": "Get-ChildItem -Path research\\stage4_math_and_design -Recurse -Depth 2 | Select-Object FullName"
       },
-      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/495a9a02-4de6-4d71-9bbd-dfd8d9a79421/.system_generated/steps/27/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-27T02:50:12Z\nCompleted At: 2026-11-27T02:50:15Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions             \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6                      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod              \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\MANIFEST.sha256         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md            \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\transcript_utils.py     \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\verify_all.py           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\verify_all_summary.json \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M3          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M4          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M5          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M6          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W1          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W2          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W4          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\FULL_C...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\prompt...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\prompt...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\reply_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\reply_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round1...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round1...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round2...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round2...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\FULL_C...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\prompt...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\prompt...\r\nC:\\Us\n<truncated 10813 of 20681 bytes from the middle of the output>\nini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\verify_m2.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\ref_pool.py          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\reply_r1.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\reply_r2.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\results_m3.json      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\THEOREM_M3.md        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\verify_m3.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\reply_r1.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\reply_r2.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\results_m4.json      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\THEOREM_M4.md        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\verify_m4.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\reply_r1.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\reply_r2.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\results_m5.json      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\verify_m5.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r1.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r2.md          \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\results_m6.json      \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md        \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py         \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4           \r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\results...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\verify_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\results...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\verify_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM...\r\nC:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_...\r\n\r\n\r\n"
+      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at <USER_HOME>/.gemini/antigravity-cli/brain/495a9a02-4de6-4d71-9bbd-dfd8d9a79421/.system_generated/steps/27/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-27T02:50:12Z\nCompleted At: 2026-11-27T02:50:15Z\nCommand exited with code 0.\n\nCommand output:\n\r\nFullName                                                                                                               \r\n--------                                                                                                               \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions             \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6                      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod              \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\MANIFEST.sha256         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\STAGE4_PROTOCOL.md      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\SYNTHESIS.md            \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\transcript_utils.py     \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\verify_all.py           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\verify_all_summary.json \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M3          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M4          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M5          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M6          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W1          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W2          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W3          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\W4          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\FULL_C...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\prompt...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\prompt...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\reply_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\reply_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round1...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round1...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round2...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M1\\round2...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\FULL_C...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\prompt...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\discussions\\M2\\prompt...\r\nC:\\Us\n<truncated 10813 of 20681 bytes from the middle of the output>\nini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\THEOREM_M2.md        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M2\\verify_m2.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\ref_pool.py          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\reply_r1.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\reply_r2.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\results_m3.json      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\THEOREM_M3.md        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M3\\verify_m3.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\reply_r1.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\reply_r2.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\results_m4.json      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\THEOREM_M4.md        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M4\\verify_m4.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\reply_r1.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\reply_r2.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\results_m5.json      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\THEOREM_M5.md        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M5\\verify_m5.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r1.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\reply_r2.md          \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\results_m6.json      \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\THEOREM_M6.md        \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M6\\verify_m6.py         \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4           \r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\results...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\verify_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\results...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\THEOREM...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\verify_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\THEOREM...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\verify_...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM...\r\n<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_...\r\n\r\n\r\n"
     }
   }
 ]
@@ -834,7 +834,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 300,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
         "StartLine": 1
       }
     }
@@ -845,7 +845,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 300,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\verify_w4.py",
         "StartLine": 1
       },
       "output": "2928 lines, 148536 bytes"
@@ -868,7 +868,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
         "StartLine": 1
       }
     }
@@ -879,7 +879,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 250,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\THEOREM_W1.md",
         "StartLine": 1
       },
       "output": "459 lines, 79328 bytes"
@@ -902,7 +902,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 150,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM_W4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM_W4.md",
         "StartLine": 1
       }
     }
@@ -913,7 +913,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "name": "read_file",
       "parameters": {
         "EndLine": 150,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM_W4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\THEOREM_W4.md",
         "StartLine": 1
       },
       "output": "428 lines, 63164 bytes"
@@ -1014,7 +1014,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1023,7 +1023,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1058,7 +1058,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py"
       },
-      "output": "Created At: 2026-11-27T03:02:37Z\nCompleted At: 2026-11-27T03:02:48Z\nCommand exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2363, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2343, in main\r\n    exp1 = run_exp1_quantization_stability()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 400, in run_exp1_quantization_stability\r\n    assert prose_sweep[-1][\"unproj_bf16_rms\"] > 100.0, \"Unprojected prose leakage must catastrophically explode!\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Unprojected prose leakage must catastrophically explode!\r\n"
+      "output": "Created At: 2026-11-27T03:02:37Z\nCompleted At: 2026-11-27T03:02:48Z\nCommand exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2363, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2343, in main\r\n    exp1 = run_exp1_quantization_stability()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 400, in run_exp1_quantization_stability\r\n    assert prose_sweep[-1][\"unproj_bf16_rms\"] > 100.0, \"Unprojected prose leakage must catastrophically explode!\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Unprojected prose leakage must catastrophically explode!\r\n"
     }
   }
 ]
@@ -1081,7 +1081,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1090,7 +1090,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1110,7 +1110,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1119,7 +1119,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1139,7 +1139,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1148,7 +1148,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1168,7 +1168,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1177,7 +1177,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1197,7 +1197,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1206,7 +1206,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1241,7 +1241,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,906 | cumulative=1,705,306 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=11.09ms vs wt_proj=1.28ms (8.67x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2399, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2381, in main\r\n    exp3 = run_exp3_e2e_g1_benchmark()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2035, in run_exp3_e2e_g1_benchmark\r\n    assert null_vecs.shape[1] >= 10, f\"Insufficient nullspace dims: {null_vecs.shape[1]}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Insufficient nullspace dims: 4\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,906 | cumulative=1,705,306 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=11.09ms vs wt_proj=1.28ms (8.67x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2399, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2381, in main\r\n    exp3 = run_exp3_e2e_g1_benchmark()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2035, in run_exp3_e2e_g1_benchmark\r\n    assert null_vecs.shape[1] >= 10, f\"Insufficient nullspace dims: {null_vecs.shape[1]}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Insufficient nullspace dims: 4\r\n"
     }
   }
 ]
@@ -1264,7 +1264,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-45.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-45.log"
       }
     }
   },
@@ -1273,7 +1273,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-45.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-45.log"
       },
       "output": "22 lines, 1708 bytes"
     }
@@ -1294,7 +1294,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1303,7 +1303,7 @@ Think deeply and verify every claim with runnable code in `verify_n4.py`. Keep a
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1392,7 +1392,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
         "Action": "status",
         "TaskId": "495a9a02-4de6-4d71-9bbd-dfd8d9a79421/task-51"
       },
-      "output": "Created At: 2026-11-27T03:08:16Z\nCompleted At: 2026-11-27T03:08:16Z\nTask: 495a9a02-4de6-4d71-9bbd-dfd8d9a79421/task-51\nStatus: RUNNING\nLog: file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/495a9a02-4de6-4d71-9bbd-dfd8d9a79421/.system_generated/tasks/task-51.log\n"
+      "output": "Created At: 2026-11-27T03:08:16Z\nCompleted At: 2026-11-27T03:08:16Z\nTask: 495a9a02-4de6-4d71-9bbd-dfd8d9a79421/task-51\nStatus: RUNNING\nLog: <USER_HOME>/.gemini/antigravity-cli/brain/495a9a02-4de6-4d71-9bbd-dfd8d9a79421/.system_generated/tasks/task-51.log\n"
     }
   }
 ]
@@ -1415,7 +1415,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-51.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-51.log"
       }
     }
   },
@@ -1424,7 +1424,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-51.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-51.log"
       }
     }
   }
@@ -1483,7 +1483,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1492,7 +1492,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1512,7 +1512,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1521,7 +1521,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1541,7 +1541,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1550,7 +1550,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1570,7 +1570,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1579,7 +1579,7 @@ Running `verify_n4.py` to complete the Experiment 3 end-to-end 4-layer hybrid Tr
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1652,7 +1652,7 @@ Running the optimized `verify_n4.py` benchmark (with A100-exact TensorCore BF16/
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 2180
       }
     }
@@ -1662,7 +1662,7 @@ Running the optimized `verify_n4.py` benchmark (with A100-exact TensorCore BF16/
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 2180
       },
       "output": "2444 lines, 117121 bytes"
@@ -1684,7 +1684,7 @@ Running the optimized `verify_n4.py` benchmark (with A100-exact TensorCore BF16/
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-68.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-68.log"
       }
     }
   },
@@ -1693,7 +1693,7 @@ Running the optimized `verify_n4.py` benchmark (with A100-exact TensorCore BF16/
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-68.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-68.log"
       },
       "output": "13 lines, 930 bytes"
     }
@@ -1750,7 +1750,7 @@ Running the optimized `verify_n4.py` benchmark (with A100-exact TensorCore BF16/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1759,7 +1759,7 @@ Running the optimized `verify_n4.py` benchmark (with A100-exact TensorCore BF16/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1779,7 +1779,7 @@ Running the optimized `verify_n4.py` benchmark (with A100-exact TensorCore BF16/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1788,7 +1788,7 @@ Running the optimized `verify_n4.py` benchmark (with A100-exact TensorCore BF16/
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1826,7 +1826,7 @@ Running the optimized `verify_n4.py` benchmark (with A100-exact TensorCore BF16/
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,906 | cumulative=1,705,306 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=9.65ms vs wt_proj=0.89ms (10.84x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | MixKL\r\n  --------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.00e+0 | 0.00e+0\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4047 | 24.12%/1.4463 | 25.78%/1.5079 | 0.0e+00 | 7.8e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2373 | 13.77%/1.5834 |  4.49%/2.1238 | 3.1e-10 | 3.3e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2201 | 13.77%/1.5319 |  4.49%/2.1510 | 0.0e+00 | 7.4e-09\r\n  compiled_zeroshot_bf16                     |      0 | 49.84%/1.1655 | 57.23%/1.0984 | 41.60%/1.3118 | 0.0e+00 | 3.5e-01\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 49.22%/1.1660 | 57.23%/1.0985 | 41.60%/1.3110 | 0.0e+00 | 3.5e-01\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 48.75%/1.1744 | 54.79%/1.1181 | 41.60%/1.3161 | 0.0e+00 | 3.5e-01\r\n  hybrid_cnsft_bf16                          |   4205 | 55.70%/1.0607 | 67.87%/0.9469 | 40.62%/1.2410 | 0.0e+00 | 4.0e-01\r\n  hybrid_cnsft_mixed_nf4                     |   4205 | 55.70%/1.0607 | 67.87%/0.9469 | 40.62%/1.2421 | 0.0e+00 | 4.0e-01\r\n  ablation_mode1_frozen_nonlinear_connector  |   4973 | 45.16%/1.2373 | 13.77%/1.5743 | 21.09%/2.2397 | 0.0e+00 | 5.8e-05\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2468, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2450, in main\r\n    exp3 = run_exp3_e2e_g1_benchmark()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2416, in run_exp3_e2e_g1_benchmark\r\n    assert zs_bf16[\"G1\"][\"acc\"] >= 0.60, f\"Zero-shot compiled BF16 G1 too low: {zs_bf16['G1']['acc']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Zero-shot compiled BF16 G1 too low: 0.572265625\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,906 | cumulative=1,705,306 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=9.65ms vs wt_proj=0.89ms (10.84x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | MixKL\r\n  --------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.00e+0 | 0.00e+0\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4047 | 24.12%/1.4463 | 25.78%/1.5079 | 0.0e+00 | 7.8e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2373 | 13.77%/1.5834 |  4.49%/2.1238 | 3.1e-10 | 3.3e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2201 | 13.77%/1.5319 |  4.49%/2.1510 | 0.0e+00 | 7.4e-09\r\n  compiled_zeroshot_bf16                     |      0 | 49.84%/1.1655 | 57.23%/1.0984 | 41.60%/1.3118 | 0.0e+00 | 3.5e-01\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 49.22%/1.1660 | 57.23%/1.0985 | 41.60%/1.3110 | 0.0e+00 | 3.5e-01\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 48.75%/1.1744 | 54.79%/1.1181 | 41.60%/1.3161 | 0.0e+00 | 3.5e-01\r\n  hybrid_cnsft_bf16                          |   4205 | 55.70%/1.0607 | 67.87%/0.9469 | 40.62%/1.2410 | 0.0e+00 | 4.0e-01\r\n  hybrid_cnsft_mixed_nf4                     |   4205 | 55.70%/1.0607 | 67.87%/0.9469 | 40.62%/1.2421 | 0.0e+00 | 4.0e-01\r\n  ablation_mode1_frozen_nonlinear_connector  |   4973 | 45.16%/1.2373 | 13.77%/1.5743 | 21.09%/2.2397 | 0.0e+00 | 5.8e-05\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2468, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2450, in main\r\n    exp3 = run_exp3_e2e_g1_benchmark()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2416, in run_exp3_e2e_g1_benchmark\r\n    assert zs_bf16[\"G1\"][\"acc\"] >= 0.60, f\"Zero-shot compiled BF16 G1 too low: {zs_bf16['G1']['acc']}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Zero-shot compiled BF16 G1 too low: 0.572265625\r\n"
     }
   }
 ]
@@ -1865,7 +1865,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-80.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-80.log"
       }
     }
   },
@@ -1874,7 +1874,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-80.log"
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\tasks\\task-80.log"
       },
       "output": "41 lines, 3528 bytes"
     }
@@ -1902,7 +1902,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1911,7 +1911,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1931,7 +1931,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1940,7 +1940,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1960,7 +1960,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1969,7 +1969,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -1989,7 +1989,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -1998,7 +1998,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -2033,7 +2033,7 @@ Running `verify_n4.py` with the exact parallel WY Gated-DeltaNet kernel (`< 1e-5
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=13.20ms vs wt_proj=0.77ms (17.07x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2501, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2483, in main\r\n    exp3 = run_exp3_e2e_g1_benchmark()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2352, in run_exp3_e2e_g1_benchmark\r\n    tr_info = train_arm(\r\n              ^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2231, in train_arm\r\n    m_logits = host_m(m_emb)[:, -1, :]\r\n               ^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\r\n    return self._call_impl(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\r\n    return forward_call(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 1141, in forward\r\n    h = layer(h)\r\n        ^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\r\n    return self._call_impl(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\r\n    return forward_call(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 1053, in forward\r\n    attn_out = self.self_attn(h_norm) if self.is_full_attn else self.linear_attn(h_norm)\r\n                                                                ^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\r\n    return self._call_impl(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\r\n    return forward_call(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 973, in forward\r\n    return self.out_proj(o)\r\n           ^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\r\n    return self._call_impl(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1884, in _call_impl\r\n    return inner()\r\n           ^^^^^^^\r\n  File \"C:\\Users\\李则徐\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1821, in inner\r\n    args_result = hook(self, args)\r\n                  ^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 1941, in _h\r\n    return (x + qg * (y - x), *args[1:])\r\n                ~~~^~~~~~~~~\r\nRuntimeError: The size of tensor a (24) must match the size of tensor b (22) at non-singleton dimension 1\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=13.20ms vs wt_proj=0.77ms (17.07x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2501, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2483, in main\r\n    exp3 = run_exp3_e2e_g1_benchmark()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2352, in run_exp3_e2e_g1_benchmark\r\n    tr_info = train_arm(\r\n              ^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2231, in train_arm\r\n    m_logits = host_m(m_emb)[:, -1, :]\r\n               ^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\r\n    return self._call_impl(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\r\n    return forward_call(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 1141, in forward\r\n    h = layer(h)\r\n        ^^^^^^^^\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\r\n    return self._call_impl(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\r\n    return forward_call(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 1053, in forward\r\n    attn_out = self.self_attn(h_norm) if self.is_full_attn else self.linear_attn(h_norm)\r\n                                                                ^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\r\n    return self._call_impl(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1789, in _call_impl\r\n    return forward_call(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 973, in forward\r\n    return self.out_proj(o)\r\n           ^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1778, in _wrapped_call_impl\r\n    return self._call_impl(*args, **kwargs)\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1884, in _call_impl\r\n    return inner()\r\n           ^^^^^^^\r\n  File \"<USER_HOME>\\AppData\\Local\\uv\\cache\\archive-v0\\YPuTQaetJCCL75-K\\Lib\\site-packages\\torch\\nn\\modules\\module.py\", line 1821, in inner\r\n    args_result = hook(self, args)\r\n                  ^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 1941, in _h\r\n    return (x + qg * (y - x), *args[1:])\r\n                ~~~^~~~~~~~~\r\nRuntimeError: The size of tensor a (24) must match the size of tensor b (22) at non-singleton dimension 1\r\n"
     }
   }
 ]
@@ -2069,7 +2069,7 @@ Running `verify_n4.py` with the non-mutating parallel Shadow GDN Bridge, exact L
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -2078,7 +2078,7 @@ Running `verify_n4.py` with the non-mutating parallel Shadow GDN Bridge, exact L
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -2098,7 +2098,7 @@ Running `verify_n4.py` with the non-mutating parallel Shadow GDN Bridge, exact L
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -2107,7 +2107,7 @@ Running `verify_n4.py` with the non-mutating parallel Shadow GDN Bridge, exact L
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -2127,7 +2127,7 @@ Running `verify_n4.py` with the non-mutating parallel Shadow GDN Bridge, exact L
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -2136,7 +2136,7 @@ Running `verify_n4.py` with the non-mutating parallel Shadow GDN Bridge, exact L
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -2174,7 +2174,7 @@ Running `verify_n4.py` with the non-mutating parallel Shadow GDN Bridge, exact L
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py"
       },
-      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/495a9a02-4de6-4d71-9bbd-dfd8d9a79421/.system_generated/steps/102/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=9.58ms vs wt_proj=0.62ms (15.40x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | PureΔL | MixKL\r\n  -----------------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.0e+00 | 0.0000 | 0.0e+00\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4081 | 24.12%/1.4467 | 25.78%/1.4957 | 0.0e+00 | 0.0000 | 6.2e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2363 | 13.77%/1.5829 |  4.49%/2.1209 | 2.8e-10 | 0.5903 | 3.4e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2305 | 13.77%/1.5607 |  4.49%/2.1190 | 0.0e+00 | 0.0000 | 6.6e-09\r\n  compiled_zeroshot_bf16                     |      0 | 55.78%/1.7708 | 67.87%/1.5959 | 63.67%/1.9256 | 0.0e+00 | 0.0000 | 3.1e-17\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 55.78%/1.7709 | 67.87%/1.5963 | 63.67%/1.9257 | 0.0e+00 | 0.0000 | 2.8e-17\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 55.39%/1.7367 | 67.87%/1.5537 | 63.67%/1.8966 | 1.5e-10 | 0.0582 | 1.6e-10\r\n  hybrid_cnsft_bf16                          |   4206 | 55.47%/1.0451 | 67.87%/0.9100 | 63.67%/1.0197 | 0.0e+00 | 0.0000 | 3.8e-10\r\n  hybrid_cnsft_mixed_nf4                     |   4206 | 55.47%/1.0452 | 67.87%/0.9100 | 63.67%/1.0203 | 0.0e+00 | 0.0000 | 3.9e-10\r\n  ablation_mode1_frozen_nonlinear_connector  |   4974 | 45.16%/1.2389 | 13.77%/1.5621 |  4.49%/2.0967 | 0.0e+00 | 0.0000 | 3.7e-11\r\n\r\n=== TRACK N4 VERIFICATION PASSED (wall=99.68s) ===\r\nJSON_SUMMARY_BEGIN\r\n{\r\n  \"track\": \"N4\",\r\n  \"status\": \"ALL_ASSERTIONS_PASSED\",\r\n  \"wall_s\": 99.68,\r\n  \"exp1_quantization\": {\r\n    \"codebook_asymmetry\": {\r\n      \"Qwen3.5-4B\": {\r\n        \"d\": 2560,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12129189074039459,\r\n        \"nf4_rel_mse\": 0.008430554531514645,\r\n        \"bf16_rel_mse\": 2.7473877253214596e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3068.5710843846123\r\n      },\r\n      \"Qwen3.5-9B\": {\r\n        \"d\": 4096,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12160417437553406,\r\n        \"nf4_rel_mse\": 0.008464239537715912,\r\n        \"bf16_rel_mse\": 2.760840061455383e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3065.8203116822237\r\n      },\r\n      \"Qwen3.8-27B\": {\r\n        \"d\": 5120,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12148913741111755,\r\n        \"nf4_rel_mse\": 0.008480113931000233,\r\n        \"bf16_rel_mse\": 2.7310413770464947e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3105.0843836614135\r\n      }\r\n    },\r\n    \"outlier_channel_dot_cancellation\": {\r\n      \"R_prose_outlier\": 100.0,\r\n      \"exact_fp32_dot\": 3.814697265625e-06,\r\n      \"bf16_leakage_dot\": 0.224609375,\r\n      \"nf4_leakage_dot\": 5.582633972167969,\r\n      \"bf16_worst_bound_u_Rp\": 0.390625\r\n    },\r\n    \"prose_cancellation_sweep_4b\": [\r\n      {\r\n        \"R_prose\": 1.0,\r\n        \"fp32_overlay_rms\": 1.1002997268860781e-07,\r\n        \"fp32_overlay_max\": 5.364418029785156e-07,\r\n        \"unproj_bf16_rms\": 0.16258147358894348,\r\n        \"null_bf16_rms\": 0.0015565663343295455,\r\n        \"null_bf16_max\": 0.006106436252593994,\r\n        \"null_bf16_theory_rms\": 0.002345009220445188,\r\n        \"null_nf4_overwrite_rms\": 0.0071428995579481125,\r\n        \"null_nf4_overwrite_max\": 0.020391523838043213,\r\n        \"null_nf4_theory_rms\": 0.1298757005827417\r\n      },\r\n      {\r\n        \"R_prose\": 10.0,\r\n        \"fp32_overlay_rms\": 1.790962613767988e-07,\r\n        \"fp32_overlay_max\": 5.960464477539062e-07,\r\n        \"unproj_bf16_rms\": 0.8804039359092712,\r\n        \"null_bf16_\n<truncated 11442 of 21308 bytes from the middle of the output>\n7146,\r\n          \"kl_to_bayes\": 0.5697342753410339\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 1.5959056615829468,\r\n          \"kl_to_bayes\": 0.800889253616333\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.9256272315979004,\r\n          \"kl_to_bayes\": 0.9244731664657593\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 3.071482558032263e-17\r\n        }\r\n      },\r\n      \"compiled_zeroshot_mixed_nf4_fp32_overlay\": {\r\n        \"precision\": \"Mixed-NF4+FP32-Overlay\",\r\n        \"trainable_params\": 0,\r\n        \"train\": {\r\n          \"acc\": 0.557812511920929,\r\n          \"nll\": 1.7708896398544312,\r\n          \"kl_to_bayes\": 0.6738690137863159\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.419921875,\r\n          \"nll\": 1.6827723979949951,\r\n          \"kl_to_bayes\": 0.5696668028831482\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 1.5962928533554077,\r\n          \"kl_to_bayes\": 0.801255464553833\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.9257146120071411,\r\n          \"kl_to_bayes\": 0.9245697855949402\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 2.8146790162467904e-17\r\n        }\r\n      },\r\n      \"compiled_zeroshot_nf4_overwrite_broken\": {\r\n        \"precision\": \"NF4-Overwrite\",\r\n        \"trainable_params\": 0,\r\n        \"train\": {\r\n          \"acc\": 0.553906261920929,\r\n          \"nll\": 1.7366520166397095,\r\n          \"kl_to_bayes\": 0.6442648768424988\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.419921875,\r\n          \"nll\": 1.658231496810913,\r\n          \"kl_to_bayes\": 0.5407638549804688\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 1.5536746978759766,\r\n          \"kl_to_bayes\": 0.7564413547515869\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.8966374397277832,\r\n          \"kl_to_bayes\": 0.8953994512557983\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 1.545891677306152e-10,\r\n          \"pure_max_logit_diff\": 0.058162689208984375,\r\n          \"mix_kl\": 1.6078993207337413e-10\r\n        }\r\n      },\r\n      \"hybrid_cnsft_bf16\": {\r\n        \"precision\": \"BF16+FP32-Overlay\",\r\n        \"trainable_params\": 4206,\r\n        \"train\": {\r\n          \"acc\": 0.5546875,\r\n          \"nll\": 1.0451412200927734,\r\n          \"kl_to_bayes\": 0.0122951939702034\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.4296875,\r\n          \"nll\": 1.076290488243103,\r\n          \"kl_to_bayes\": 0.014090673066675663\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 0.9100300073623657,\r\n          \"kl_to_bayes\": 0.008426176384091377\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.019732117652893,\r\n          \"kl_to_bayes\": 0.04785752668976784\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 3.8251540207398387e-10\r\n        },\r\n        \"final_mu_dual\": 1.352006034225663\r\n      },\r\n      \"hybrid_cnsft_mixed_nf4\": {\r\n        \"precision\": \"Mixed-NF4+FP32-Overlay\",\r\n        \"trainable_params\": 4206,\r\n        \"train\": {\r\n          \"acc\": 0.5546875,\r\n          \"nll\": 1.0451759099960327,\r\n          \"kl_to_bayes\": 0.012300563044846058\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.4296875,\r\n          \"nll\": 1.0763251781463623,\r\n          \"kl_to_bayes\": 0.014072107151150703\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 0.910006582736969,\r\n          \"kl_to_bayes\": 0.008475875481963158\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.020254373550415,\r\n          \"kl_to_bayes\": 0.04825999587774277\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 3.859396335680687e-10\r\n        },\r\n        \"final_mu_dual\": 1.3520061116666993\r\n      },\r\n      \"ablation_mode1_frozen_nonlinear_connector\": {\r\n        \"precision\": \"BF16 (Frozen Nonlinear Upstream)\",\r\n        \"trainable_params\": 4974,\r\n        \"train\": {\r\n          \"acc\": 0.4515624940395355,\r\n          \"nll\": 1.2389414310455322,\r\n          \"kl_to_bayes\": 0.20902428030967712\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.486328125,\r\n          \"nll\": 1.2130757570266724,\r\n          \"kl_to_bayes\": 0.1664440929889679\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.1376953125,\r\n          \"nll\": 1.5621258020401,\r\n          \"kl_to_bayes\": 0.6042762994766235\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.044921875,\r\n          \"nll\": 2.096687078475952,\r\n          \"kl_to_bayes\": 1.1347260475158691\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 3.671728004068869e-11\r\n        }\r\n      }\r\n    }\r\n  }\r\n}\r\nJSON_SUMMARY_END\r\n"
+      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at <USER_HOME>/.gemini/antigravity-cli/brain/495a9a02-4de6-4d71-9bbd-dfd8d9a79421/.system_generated/steps/102/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=9.58ms vs wt_proj=0.62ms (15.40x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | PureΔL | MixKL\r\n  -----------------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.0e+00 | 0.0000 | 0.0e+00\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4081 | 24.12%/1.4467 | 25.78%/1.4957 | 0.0e+00 | 0.0000 | 6.2e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2363 | 13.77%/1.5829 |  4.49%/2.1209 | 2.8e-10 | 0.5903 | 3.4e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2305 | 13.77%/1.5607 |  4.49%/2.1190 | 0.0e+00 | 0.0000 | 6.6e-09\r\n  compiled_zeroshot_bf16                     |      0 | 55.78%/1.7708 | 67.87%/1.5959 | 63.67%/1.9256 | 0.0e+00 | 0.0000 | 3.1e-17\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 55.78%/1.7709 | 67.87%/1.5963 | 63.67%/1.9257 | 0.0e+00 | 0.0000 | 2.8e-17\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 55.39%/1.7367 | 67.87%/1.5537 | 63.67%/1.8966 | 1.5e-10 | 0.0582 | 1.6e-10\r\n  hybrid_cnsft_bf16                          |   4206 | 55.47%/1.0451 | 67.87%/0.9100 | 63.67%/1.0197 | 0.0e+00 | 0.0000 | 3.8e-10\r\n  hybrid_cnsft_mixed_nf4                     |   4206 | 55.47%/1.0452 | 67.87%/0.9100 | 63.67%/1.0203 | 0.0e+00 | 0.0000 | 3.9e-10\r\n  ablation_mode1_frozen_nonlinear_connector  |   4974 | 45.16%/1.2389 | 13.77%/1.5621 |  4.49%/2.0967 | 0.0e+00 | 0.0000 | 3.7e-11\r\n\r\n=== TRACK N4 VERIFICATION PASSED (wall=99.68s) ===\r\nJSON_SUMMARY_BEGIN\r\n{\r\n  \"track\": \"N4\",\r\n  \"status\": \"ALL_ASSERTIONS_PASSED\",\r\n  \"wall_s\": 99.68,\r\n  \"exp1_quantization\": {\r\n    \"codebook_asymmetry\": {\r\n      \"Qwen3.5-4B\": {\r\n        \"d\": 2560,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12129189074039459,\r\n        \"nf4_rel_mse\": 0.008430554531514645,\r\n        \"bf16_rel_mse\": 2.7473877253214596e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3068.5710843846123\r\n      },\r\n      \"Qwen3.5-9B\": {\r\n        \"d\": 4096,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12160417437553406,\r\n        \"nf4_rel_mse\": 0.008464239537715912,\r\n        \"bf16_rel_mse\": 2.760840061455383e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3065.8203116822237\r\n      },\r\n      \"Qwen3.8-27B\": {\r\n        \"d\": 5120,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12148913741111755,\r\n        \"nf4_rel_mse\": 0.008480113931000233,\r\n        \"bf16_rel_mse\": 2.7310413770464947e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3105.0843836614135\r\n      }\r\n    },\r\n    \"outlier_channel_dot_cancellation\": {\r\n      \"R_prose_outlier\": 100.0,\r\n      \"exact_fp32_dot\": 3.814697265625e-06,\r\n      \"bf16_leakage_dot\": 0.224609375,\r\n      \"nf4_leakage_dot\": 5.582633972167969,\r\n      \"bf16_worst_bound_u_Rp\": 0.390625\r\n    },\r\n    \"prose_cancellation_sweep_4b\": [\r\n      {\r\n        \"R_prose\": 1.0,\r\n        \"fp32_overlay_rms\": 1.1002997268860781e-07,\r\n        \"fp32_overlay_max\": 5.364418029785156e-07,\r\n        \"unproj_bf16_rms\": 0.16258147358894348,\r\n        \"null_bf16_rms\": 0.0015565663343295455,\r\n        \"null_bf16_max\": 0.006106436252593994,\r\n        \"null_bf16_theory_rms\": 0.002345009220445188,\r\n        \"null_nf4_overwrite_rms\": 0.0071428995579481125,\r\n        \"null_nf4_overwrite_max\": 0.020391523838043213,\r\n        \"null_nf4_theory_rms\": 0.1298757005827417\r\n      },\r\n      {\r\n        \"R_prose\": 10.0,\r\n        \"fp32_overlay_rms\": 1.790962613767988e-07,\r\n        \"fp32_overlay_max\": 5.960464477539062e-07,\r\n        \"unproj_bf16_rms\": 0.8804039359092712,\r\n        \"null_bf16_\n<truncated 11442 of 21308 bytes from the middle of the output>\n7146,\r\n          \"kl_to_bayes\": 0.5697342753410339\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 1.5959056615829468,\r\n          \"kl_to_bayes\": 0.800889253616333\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.9256272315979004,\r\n          \"kl_to_bayes\": 0.9244731664657593\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 3.071482558032263e-17\r\n        }\r\n      },\r\n      \"compiled_zeroshot_mixed_nf4_fp32_overlay\": {\r\n        \"precision\": \"Mixed-NF4+FP32-Overlay\",\r\n        \"trainable_params\": 0,\r\n        \"train\": {\r\n          \"acc\": 0.557812511920929,\r\n          \"nll\": 1.7708896398544312,\r\n          \"kl_to_bayes\": 0.6738690137863159\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.419921875,\r\n          \"nll\": 1.6827723979949951,\r\n          \"kl_to_bayes\": 0.5696668028831482\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 1.5962928533554077,\r\n          \"kl_to_bayes\": 0.801255464553833\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.9257146120071411,\r\n          \"kl_to_bayes\": 0.9245697855949402\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 2.8146790162467904e-17\r\n        }\r\n      },\r\n      \"compiled_zeroshot_nf4_overwrite_broken\": {\r\n        \"precision\": \"NF4-Overwrite\",\r\n        \"trainable_params\": 0,\r\n        \"train\": {\r\n          \"acc\": 0.553906261920929,\r\n          \"nll\": 1.7366520166397095,\r\n          \"kl_to_bayes\": 0.6442648768424988\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.419921875,\r\n          \"nll\": 1.658231496810913,\r\n          \"kl_to_bayes\": 0.5407638549804688\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 1.5536746978759766,\r\n          \"kl_to_bayes\": 0.7564413547515869\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.8966374397277832,\r\n          \"kl_to_bayes\": 0.8953994512557983\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 1.545891677306152e-10,\r\n          \"pure_max_logit_diff\": 0.058162689208984375,\r\n          \"mix_kl\": 1.6078993207337413e-10\r\n        }\r\n      },\r\n      \"hybrid_cnsft_bf16\": {\r\n        \"precision\": \"BF16+FP32-Overlay\",\r\n        \"trainable_params\": 4206,\r\n        \"train\": {\r\n          \"acc\": 0.5546875,\r\n          \"nll\": 1.0451412200927734,\r\n          \"kl_to_bayes\": 0.0122951939702034\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.4296875,\r\n          \"nll\": 1.076290488243103,\r\n          \"kl_to_bayes\": 0.014090673066675663\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 0.9100300073623657,\r\n          \"kl_to_bayes\": 0.008426176384091377\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.019732117652893,\r\n          \"kl_to_bayes\": 0.04785752668976784\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 3.8251540207398387e-10\r\n        },\r\n        \"final_mu_dual\": 1.352006034225663\r\n      },\r\n      \"hybrid_cnsft_mixed_nf4\": {\r\n        \"precision\": \"Mixed-NF4+FP32-Overlay\",\r\n        \"trainable_params\": 4206,\r\n        \"train\": {\r\n          \"acc\": 0.5546875,\r\n          \"nll\": 1.0451759099960327,\r\n          \"kl_to_bayes\": 0.012300563044846058\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.4296875,\r\n          \"nll\": 1.0763251781463623,\r\n          \"kl_to_bayes\": 0.014072107151150703\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.6787109375,\r\n          \"nll\": 0.910006582736969,\r\n          \"kl_to_bayes\": 0.008475875481963158\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.63671875,\r\n          \"nll\": 1.020254373550415,\r\n          \"kl_to_bayes\": 0.04825999587774277\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 3.859396335680687e-10\r\n        },\r\n        \"final_mu_dual\": 1.3520061116666993\r\n      },\r\n      \"ablation_mode1_frozen_nonlinear_connector\": {\r\n        \"precision\": \"BF16 (Frozen Nonlinear Upstream)\",\r\n        \"trainable_params\": 4974,\r\n        \"train\": {\r\n          \"acc\": 0.4515624940395355,\r\n          \"nll\": 1.2389414310455322,\r\n          \"kl_to_bayes\": 0.20902428030967712\r\n        },\r\n        \"dev\": {\r\n          \"acc\": 0.486328125,\r\n          \"nll\": 1.2130757570266724,\r\n          \"kl_to_bayes\": 0.1664440929889679\r\n        },\r\n        \"G1\": {\r\n          \"acc\": 0.1376953125,\r\n          \"nll\": 1.5621258020401,\r\n          \"kl_to_bayes\": 0.6042762994766235\r\n        },\r\n        \"G5\": {\r\n          \"acc\": 0.044921875,\r\n          \"nll\": 2.096687078475952,\r\n          \"kl_to_bayes\": 1.1347260475158691\r\n        },\r\n        \"audit\": {\r\n          \"pure_kl\": 0.0,\r\n          \"pure_max_logit_diff\": 0.0,\r\n          \"mix_kl\": 3.671728004068869e-11\r\n        }\r\n      }\r\n    }\r\n  }\r\n}\r\nJSON_SUMMARY_END\r\n"
     }
   }
 ]
@@ -2211,7 +2211,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 600,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\steps\\102\\output.txt",
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\steps\\102\\output.txt",
         "StartLine": 1
       }
     }
@@ -2222,7 +2222,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 600,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\steps\\102\\output.txt",
+        "Path": "<USER_HOME>\\.gemini\\antigravity-cli\\brain\\495a9a02-4de6-4d71-9bbd-dfd8d9a79421\\.system_generated\\steps\\102\\output.txt",
         "StartLine": 1
       },
       "output": "621 lines, 21308 bytes"
@@ -2320,7 +2320,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md"
       }
     }
   },
@@ -2329,7 +2329,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
     "tool_info": {
       "name": "write_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md"
       }
     }
   }
@@ -2425,7 +2425,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 40,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 1
       }
     }
@@ -2436,7 +2436,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 40,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 1
       },
       "output": "2513 lines, 122093 bytes"
@@ -2459,7 +2459,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 40,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 1
       }
     }
@@ -2470,7 +2470,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 40,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 1
       },
       "output": "310 lines, 42055 bytes"
@@ -2497,7 +2497,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 1050,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 950
       }
     }
@@ -2508,7 +2508,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 1050,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 950
       },
       "output": "2513 lines, 122093 bytes"
@@ -2531,7 +2531,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 310,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 200
       }
     }
@@ -2542,7 +2542,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 310,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 200
       },
       "output": "310 lines, 42055 bytes"
@@ -2569,7 +2569,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 1210,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 1150
       }
     }
@@ -2580,7 +2580,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 1210,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 1150
       },
       "output": "2513 lines, 122093 bytes"
@@ -2607,7 +2607,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 600,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 500
       }
     }
@@ -2618,7 +2618,7 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
       "name": "read_file",
       "parameters": {
         "EndLine": 600,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 500
       },
       "output": "2513 lines, 122093 bytes"
@@ -2715,8 +2715,8 @@ Running `verify_n4.py` with per-layer query gate caching; waiting for full resul
 
 Track N4 (Round 1) is complete. Both exact deliverables have been produced and verified inside `research/stage4_real_and_surgical/neuron_surgery/N4/` with zero modifications outside `N4/`:
 
-- **Theorem & Architecture Specification**: [THEOREM_N4.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md)
-- **Executable End-to-End CPU Verifier**: [verify_n4.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py) — passed cleanly with **exit code `0`** (`wall = 99.68 s`) via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B`.
+- **Theorem & Architecture Specification**: [THEOREM_N4.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md)
+- **Executable End-to-End CPU Verifier**: [verify_n4.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py) — passed cleanly with **exit code `0`** (`wall = 99.68 s`) via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B`.
 
 ---
 
@@ -2728,7 +2728,7 @@ Track N4 (Round 1) is complete. Both exact deliverables have been produced and v
    - **Optimal Feature Scaling**: AM-GM Frobenius balance and noise-floor vs. asymmetry Pareto analysis lock optimal scaling at $\alpha^* \sigma_u \in [0.5, 1.5]$ (`alpha=1.0` minimizes Frobenius energy at `3.0` with `0.0035` BF16 RMS vs `0.2035` at `alpha=0.005`).
 
 2. **Hybrid `CN-SFT` Architecture & Systems Ledger (`Qwen3.5-4B / 9B / 27B`)**:
-   - Diagnosed five root causes in [`surgical_adapter.py`](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py), [`train_eval_stage4.py`](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/train_eval_stage4.py), and [`phaseB_surgical.py`](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/phaseB_surgical.py) (`0` SwiGLU neurons; rigid $U(m)$ norm lock; 4-prompt rank-$\le 88$ K-FAC `k_c=256` noise squeeze; un-gated `SchurIrrepReadout` firing on `MixKL` prose tokens; simultaneous factual+CF double autograd graph causing `75.2 GiB` peak VRAM).
+   - Diagnosed five root causes in [`surgical_adapter.py`](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py), [`train_eval_stage4.py`](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/train_eval_stage4.py), and [`phaseB_surgical.py`](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/phaseB_surgical.py) (`0` SwiGLU neurons; rigid $U(m)$ norm lock; 4-prompt rank-$\le 88$ K-FAC `k_c=256` noise squeeze; un-gated `SchurIrrepReadout` firing on `MixKL` prose tokens; simultaneous factual+CF double autograd graph causing `75.2 GiB` peak VRAM).
    - **`CN-SFT` Recipe**: Non-mutating **Parallel 2-Head Shadow GDN Bridge** + **Fisher Query Gate** $\gamma_{\text{query}}(h_t)$ + **20 Compiled FP32 Antipodal SwiGLU Pairs** (`L15, L19`) + **`K_tune = 8` Trainable SwiGLU Pairs** (`L15, L19, L23`, zero-init $c_p=0$) + **Bounded-Spectrum Scaled Complex Cayley** ($e^{\sigma} Q$, $e^{\sigma} \in [0.5, 2.0]$) + **Folded Weight-Side Nullspace Projection** ($A(Px) \equiv (AP)x$: `1.31e-6` exact, **`15.40×` faster**) + **Primal-Dual Augmented Lagrange-Hinge `MixKL` Controller**.
    - **4B Budget & Cost**: **`1,705,322`** cumulative trainable params (**`78.05%`** of `TIER_P1_MAX_PARAMS = 2,184,964`; `2,022,762` even counting all frozen compiled buffers), **`~42.04 GiB`** peak A100-80GB VRAM (`-31.44 GiB` vs `mode1_surgical_96`), and **`$0.291`** (`385.5 s`) core probe / **`$0.435`** (`575.5 s`) 3-arm ablation (**`< $0.50`** out of `$7.29` remaining).
 
@@ -2737,7 +2737,7 @@ Track N4 (Round 1) is complete. Both exact deliverables have been produced and v
    - **Baselines (`BF16`)**: `frozen_host_soft_prefix` (`24.12% / 1.4467`), `unconstrained_lora_lemmo` (`13.77% / 1.5829`, `G5 4.49%`, `PureΔL = 0.5903` FAIL), `pure_geometric_cayley_w1w4` (`13.77% / 1.5607`, `G5 4.49%`).
    - **Zero-Shot Compiled (`0` params)**: `G1 = 67.87%`, `G5 = 63.67%` (`100%` of Oracle accuracy zero-shot, `PureKL = 0.0`, `MixKL = 3.1e-17`) under both `BF16` and `Mixed-NF4 + FP32 Overlay`, with uncalibrated NLL (`1.5959`); permanent `NF4 Overwrite` breaks `PureKL` (`PureΔL = 0.0582`).
    - **Hybrid `CN-SFT` (`4,206` params — fewer than all baselines!)**: closes the NLL gap to **`67.87% / 0.9100` (`KL = 0.0084 nats`)** on `G1` and **`63.67% / 1.0197`** on `G5` identically on both **`BF16`** and **`Mixed-NF4`**, with **`PureKL = 0.0` (`PureΔL = 0.0`)** and **`MixKL = 3.8e-10 << 1e-3`**.
-   - **Honest Failure Mode & Pre-Flight Gate**: Freezing a narrow-band-trained nonlinear upstream `GELU` connector (`ablation_mode1_frozen_nonlinear_connector`) caps even full downstream `CN-SFT` at `13.77%` `G1` (`4.49%` `G5`). [THEOREM_N4.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L279-L310) therefore mandates a **30-second (`$0.02`) Layer-10 OOD-$\theta$ Linear Recoverability Pre-Flight Probe** to route cleanly between pure Mode I and the `264`-param orthogonal linear carrier injection before running the `$0.291–$0.435` Modal 4B probe.
+   - **Honest Failure Mode & Pre-Flight Gate**: Freezing a narrow-band-trained nonlinear upstream `GELU` connector (`ablation_mode1_frozen_nonlinear_connector`) caps even full downstream `CN-SFT` at `13.77%` `G1` (`4.49%` `G5`). [THEOREM_N4.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L279-L310) therefore mandates a **30-second (`$0.02`) Layer-10 OOD-$\theta$ Linear Recoverability Pre-Flight Probe** to route cleanly between pure Mode I and the `264`-param orthogonal linear carrier injection before running the `$0.291–$0.435` Modal 4B probe.
 
 
 ### Final `result` Telemetry
@@ -2769,8 +2769,8 @@ Running `verify_n4.py` with the non-mutating parallel Shadow GDN Bridge, exact L
 Running `verify_n4.py` with per-layer query gate caching; waiting for full results.
 Track N4 (Round 1) is complete. Both exact deliverables have been produced and verified inside `research/stage4_real_and_surgical/neuron_surgery/N4/` with zero modifications outside `N4/`:
 
-- **Theorem & Architecture Specification**: [THEOREM_N4.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md)
-- **Executable End-to-End CPU Verifier**: [verify_n4.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py) — passed cleanly with **exit code `0`** (`wall = 99.68 s`) via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B`.
+- **Theorem & Architecture Specification**: [THEOREM_N4.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md)
+- **Executable End-to-End CPU Verifier**: [verify_n4.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py) — passed cleanly with **exit code `0`** (`wall = 99.68 s`) via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B`.
 
 ---
 
@@ -2782,7 +2782,7 @@ Track N4 (Round 1) is complete. Both exact deliverables have been produced and v
    - **Optimal Feature Scaling**: AM-GM Frobenius balance and noise-floor vs. asymmetry Pareto analysis lock optimal scaling at $\alpha^* \sigma_u \in [0.5, 1.5]$ (`alpha=1.0` minimizes Frobenius energy at `3.0` with `0.0035` BF16 RMS vs `0.2035` at `alpha=0.005`).
 
 2. **Hybrid `CN-SFT` Architecture & Systems Ledger (`Qwen3.5-4B / 9B / 27B`)**:
-   - Diagnosed five root causes in [`surgical_adapter.py`](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py), [`train_eval_stage4.py`](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/train_eval_stage4.py), and [`phaseB_surgical.py`](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/phaseB_surgical.py) (`0` SwiGLU neurons; rigid $U(m)$ norm lock; 4-prompt rank-$\le 88$ K-FAC `k_c=256` noise squeeze; un-gated `SchurIrrepReadout` firing on `MixKL` prose tokens; simultaneous factual+CF double autograd graph causing `75.2 GiB` peak VRAM).
+   - Diagnosed five root causes in [`surgical_adapter.py`](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/surgical_adapter.py), [`train_eval_stage4.py`](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/train_eval_stage4.py), and [`phaseB_surgical.py`](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/phaseB_surgical.py) (`0` SwiGLU neurons; rigid $U(m)$ norm lock; 4-prompt rank-$\le 88$ K-FAC `k_c=256` noise squeeze; un-gated `SchurIrrepReadout` firing on `MixKL` prose tokens; simultaneous factual+CF double autograd graph causing `75.2 GiB` peak VRAM).
    - **`CN-SFT` Recipe**: Non-mutating **Parallel 2-Head Shadow GDN Bridge** + **Fisher Query Gate** $\gamma_{\text{query}}(h_t)$ + **20 Compiled FP32 Antipodal SwiGLU Pairs** (`L15, L19`) + **`K_tune = 8` Trainable SwiGLU Pairs** (`L15, L19, L23`, zero-init $c_p=0$) + **Bounded-Spectrum Scaled Complex Cayley** ($e^{\sigma} Q$, $e^{\sigma} \in [0.5, 2.0]$) + **Folded Weight-Side Nullspace Projection** ($A(Px) \equiv (AP)x$: `1.31e-6` exact, **`15.40×` faster**) + **Primal-Dual Augmented Lagrange-Hinge `MixKL` Controller**.
    - **4B Budget & Cost**: **`1,705,322`** cumulative trainable params (**`78.05%`** of `TIER_P1_MAX_PARAMS = 2,184,964`; `2,022,762` even counting all frozen compiled buffers), **`~42.04 GiB`** peak A100-80GB VRAM (`-31.44 GiB` vs `mode1_surgical_96`), and **`$0.291`** (`385.5 s`) core probe / **`$0.435`** (`575.5 s`) 3-arm ablation (**`< $0.50`** out of `$7.29` remaining).
 
@@ -2791,7 +2791,7 @@ Track N4 (Round 1) is complete. Both exact deliverables have been produced and v
    - **Baselines (`BF16`)**: `frozen_host_soft_prefix` (`24.12% / 1.4467`), `unconstrained_lora_lemmo` (`13.77% / 1.5829`, `G5 4.49%`, `PureΔL = 0.5903` FAIL), `pure_geometric_cayley_w1w4` (`13.77% / 1.5607`, `G5 4.49%`).
    - **Zero-Shot Compiled (`0` params)**: `G1 = 67.87%`, `G5 = 63.67%` (`100%` of Oracle accuracy zero-shot, `PureKL = 0.0`, `MixKL = 3.1e-17`) under both `BF16` and `Mixed-NF4 + FP32 Overlay`, with uncalibrated NLL (`1.5959`); permanent `NF4 Overwrite` breaks `PureKL` (`PureΔL = 0.0582`).
    - **Hybrid `CN-SFT` (`4,206` params — fewer than all baselines!)**: closes the NLL gap to **`67.87% / 0.9100` (`KL = 0.0084 nats`)** on `G1` and **`63.67% / 1.0197`** on `G5` identically on both **`BF16`** and **`Mixed-NF4`**, with **`PureKL = 0.0` (`PureΔL = 0.0`)** and **`MixKL = 3.8e-10 << 1e-3`**.
-   - **Honest Failure Mode & Pre-Flight Gate**: Freezing a narrow-band-trained nonlinear upstream `GELU` connector (`ablation_mode1_frozen_nonlinear_connector`) caps even full downstream `CN-SFT` at `13.77%` `G1` (`4.49%` `G5`). [THEOREM_N4.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L279-L310) therefore mandates a **30-second (`$0.02`) Layer-10 OOD-$\theta$ Linear Recoverability Pre-Flight Probe** to route cleanly between pure Mode I and the `264`-param orthogonal linear carrier injection before running the `$0.291–$0.435` Modal 4B probe.
+   - **Honest Failure Mode & Pre-Flight Gate**: Freezing a narrow-band-trained nonlinear upstream `GELU` connector (`ablation_mode1_frozen_nonlinear_connector`) caps even full downstream `CN-SFT` at `13.77%` `G1` (`4.49%` `G5`). [THEOREM_N4.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L279-L310) therefore mandates a **30-second (`$0.02`) Layer-10 OOD-$\theta$ Linear Recoverability Pre-Flight Probe** to route cleanly between pure Mode I and the `264`-param orthogonal linear carrier injection before running the `$0.291–$0.435` Modal 4B probe.
 ```
 
 
@@ -2835,7 +2835,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
 
 ### Session Init (conversation_id=`495a9a02-4de6-4d71-9bbd-dfd8d9a79421`, model=`gemini-4-neon-xhigh`)
 
-- CWD: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
+- CWD: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`, Permission Mode: `always-proceed`
 
 ### Step `129` (`user_input`, state=`DONE`)
 
@@ -2931,7 +2931,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md"
       }
     }
   },
@@ -2940,7 +2940,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\reply_r1.md"
       },
       "output": "41 lines, 8634 bytes"
     }
@@ -2961,7 +2961,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md"
       }
     }
   },
@@ -2970,7 +2970,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\reply_r1.md"
       },
       "output": "29 lines, 5786 bytes"
     }
@@ -2991,7 +2991,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\reply_r1.md"
       }
     }
   },
@@ -3000,7 +3000,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "read_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\reply_r1.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\reply_r1.md"
       },
       "output": "40 lines, 9559 bytes"
     }
@@ -3022,7 +3022,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 1
       }
     }
@@ -3033,7 +3033,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 1
       },
       "output": "322 lines, 52912 bytes"
@@ -3056,7 +3056,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
         "StartLine": 1
       }
     }
@@ -3067,7 +3067,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
         "StartLine": 1
       },
       "output": "367 lines, 53598 bytes"
@@ -3090,7 +3090,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
         "StartLine": 1
       }
     }
@@ -3101,7 +3101,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
         "StartLine": 1
       },
       "output": "348 lines, 46827 bytes"
@@ -3129,7 +3129,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 322,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 1
       }
     }
@@ -3141,7 +3141,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 322,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 1
       },
       "output": "322 lines, 52912 bytes"
@@ -3165,7 +3165,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 348,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
         "StartLine": 1
       }
     }
@@ -3177,7 +3177,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "parameters": {
         "ByteOffset": 46080,
         "EndLine": 348,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N3\\THEOREM_N3.md",
         "StartLine": 1
       },
       "output": "348 lines, 46827 bytes"
@@ -3280,7 +3280,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 120,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 1
       }
     }
@@ -3291,7 +3291,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 120,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 1
       },
       "output": "2513 lines, 122093 bytes"
@@ -3314,7 +3314,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 2550,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 2150
       }
     }
@@ -3325,7 +3325,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 2550,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 2150
       },
       "output": "2513 lines, 122093 bytes"
@@ -3348,7 +3348,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 180
       }
     }
@@ -3359,7 +3359,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 350,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md",
         "StartLine": 180
       },
       "output": "310 lines, 42055 bytes"
@@ -3386,7 +3386,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 260,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 121
       }
     }
@@ -3397,7 +3397,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 260,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 121
       },
       "output": "2513 lines, 122093 bytes"
@@ -3420,7 +3420,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 830,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 690
       }
     }
@@ -3431,7 +3431,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 830,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 690
       },
       "output": "2513 lines, 122093 bytes"
@@ -3458,7 +3458,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 690,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 570
       }
     }
@@ -3469,7 +3469,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 690,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 570
       },
       "output": "2513 lines, 122093 bytes"
@@ -3496,7 +3496,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 230,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 100
       }
     }
@@ -3507,7 +3507,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 230,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\THEOREM_N1.md",
         "StartLine": 100
       },
       "output": "322 lines, 52912 bytes"
@@ -3530,7 +3530,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 220,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
         "StartLine": 90
       }
     }
@@ -3541,7 +3541,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "name": "read_file",
       "parameters": {
         "EndLine": 220,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N2\\THEOREM_N2.md",
         "StartLine": 90
       },
       "output": "367 lines, 53598 bytes"
@@ -3639,7 +3639,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -3648,7 +3648,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -3744,7 +3744,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -3753,7 +3753,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -3791,7 +3791,7 @@ Read your three peer tracks' Round-1 summaries (and inspect their `THEOREM_N*.md
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=20.18ms vs wt_proj=2.35ms (8.58x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | PureΔL | MixKL\r\n  -----------------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.0e+00 | 0.0000 | 0.0e+00\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4081 | 24.12%/1.4467 | 25.78%/1.4957 | 0.0e+00 | 0.0000 | 6.2e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2363 | 13.77%/1.5829 |  4.49%/2.1209 | 2.8e-10 | 0.5903 | 3.4e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2305 | 13.77%/1.5607 |  4.49%/2.1190 | 0.0e+00 | 0.0000 | 6.6e-09\r\n  compiled_zeroshot_bf16                     |      0 | 55.78%/1.7708 | 67.87%/1.5959 | 63.67%/1.9256 | 0.0e+00 | 0.0000 | 3.1e-17\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 55.78%/1.7709 | 67.87%/1.5963 | 63.67%/1.9257 | 0.0e+00 | 0.0000 | 2.8e-17\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 55.39%/1.7367 | 67.87%/1.5537 | 63.67%/1.8966 | 1.5e-10 | 0.0582 | 1.6e-10\r\n  hybrid_cnsft_bf16                          |   4206 | 55.47%/1.0451 | 67.87%/0.9100 | 63.67%/1.0197 | 0.0e+00 | 0.0000 | 3.8e-10\r\n  hybrid_cnsft_mixed_nf4                     |   4206 | 55.47%/1.0452 | 67.87%/0.9100 | 63.67%/1.0203 | 0.0e+00 | 0.0000 | 3.9e-10\r\n  ablation_mode1_frozen_nonlinear_connector  |   4974 | 45.16%/1.2389 | 13.77%/1.5621 |  4.49%/2.0967 | 0.0e+00 | 0.0000 | 3.7e-11\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3236, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3216, in main\r\n    exp4 = run_exp4_round2_unified_reconciliation()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2669, in run_exp4_round2_unified_reconciliation\r\n    assert frame_tilt_old > 0.06, f\"Expected substantial gamma_f frame tilt, got {frame_tilt_old}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected substantial gamma_f frame tilt, got 0.01355245345991996\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=20.18ms vs wt_proj=2.35ms (8.58x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | PureΔL | MixKL\r\n  -----------------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.0e+00 | 0.0000 | 0.0e+00\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4081 | 24.12%/1.4467 | 25.78%/1.4957 | 0.0e+00 | 0.0000 | 6.2e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2363 | 13.77%/1.5829 |  4.49%/2.1209 | 2.8e-10 | 0.5903 | 3.4e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2305 | 13.77%/1.5607 |  4.49%/2.1190 | 0.0e+00 | 0.0000 | 6.6e-09\r\n  compiled_zeroshot_bf16                     |      0 | 55.78%/1.7708 | 67.87%/1.5959 | 63.67%/1.9256 | 0.0e+00 | 0.0000 | 3.1e-17\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 55.78%/1.7709 | 67.87%/1.5963 | 63.67%/1.9257 | 0.0e+00 | 0.0000 | 2.8e-17\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 55.39%/1.7367 | 67.87%/1.5537 | 63.67%/1.8966 | 1.5e-10 | 0.0582 | 1.6e-10\r\n  hybrid_cnsft_bf16                          |   4206 | 55.47%/1.0451 | 67.87%/0.9100 | 63.67%/1.0197 | 0.0e+00 | 0.0000 | 3.8e-10\r\n  hybrid_cnsft_mixed_nf4                     |   4206 | 55.47%/1.0452 | 67.87%/0.9100 | 63.67%/1.0203 | 0.0e+00 | 0.0000 | 3.9e-10\r\n  ablation_mode1_frozen_nonlinear_connector  |   4974 | 45.16%/1.2389 | 13.77%/1.5621 |  4.49%/2.0967 | 0.0e+00 | 0.0000 | 3.7e-11\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3236, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3216, in main\r\n    exp4 = run_exp4_round2_unified_reconciliation()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 2669, in run_exp4_round2_unified_reconciliation\r\n    assert frame_tilt_old > 0.06, f\"Expected substantial gamma_f frame tilt, got {frame_tilt_old}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected substantial gamma_f frame tilt, got 0.01355245345991996\r\n"
     }
   }
 ]
@@ -3828,7 +3828,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
       "name": "read_file",
       "parameters": {
         "EndLine": 420,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\verify_n1.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\verify_n1.py",
         "StartLine": 260
       }
     }
@@ -3839,7 +3839,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
       "name": "read_file",
       "parameters": {
         "EndLine": 420,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\verify_n1.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\verify_n1.py",
         "StartLine": 260
       },
       "output": "2173 lines, 111892 bytes"
@@ -3862,7 +3862,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
       "name": "read_file",
       "parameters": {
         "EndLine": 3140,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 2960
       }
     }
@@ -3873,7 +3873,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
       "name": "read_file",
       "parameters": {
         "EndLine": 3140,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py",
         "StartLine": 2960
       },
       "output": "3236 lines, 163768 bytes"
@@ -3899,7 +3899,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -3908,7 +3908,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -3928,7 +3928,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -3937,7 +3937,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -3957,7 +3957,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -3966,7 +3966,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -3986,7 +3986,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -3995,7 +3995,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -4019,7 +4019,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -4028,7 +4028,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -4048,7 +4048,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -4057,7 +4057,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -4088,7 +4088,7 @@ Running the updated `verify_n4.py` verification suite (Experiments 1–4, includ
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py"
       },
-      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=23.42ms vs wt_proj=2.32ms (10.08x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | PureΔL | MixKL\r\n  -----------------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.0e+00 | 0.0000 | 0.0e+00\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4081 | 24.12%/1.4467 | 25.78%/1.4957 | 0.0e+00 | 0.0000 | 6.2e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2363 | 13.77%/1.5829 |  4.49%/2.1209 | 2.8e-10 | 0.5903 | 3.4e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2305 | 13.77%/1.5607 |  4.49%/2.1190 | 0.0e+00 | 0.0000 | 6.6e-09\r\n  compiled_zeroshot_bf16                     |      0 | 55.78%/1.7708 | 67.87%/1.5959 | 63.67%/1.9256 | 0.0e+00 | 0.0000 | 3.1e-17\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 55.78%/1.7709 | 67.87%/1.5963 | 63.67%/1.9257 | 0.0e+00 | 0.0000 | 2.8e-17\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 55.39%/1.7367 | 67.87%/1.5537 | 63.67%/1.8966 | 1.5e-10 | 0.0582 | 1.6e-10\r\n  hybrid_cnsft_bf16                          |   4206 | 55.47%/1.0451 | 67.87%/0.9100 | 63.67%/1.0197 | 0.0e+00 | 0.0000 | 3.8e-10\r\n  hybrid_cnsft_mixed_nf4                     |   4206 | 55.47%/1.0452 | 67.87%/0.9100 | 63.67%/1.0203 | 0.0e+00 | 0.0000 | 3.9e-10\r\n  ablation_mode1_frozen_nonlinear_connector  |   4974 | 45.16%/1.2389 | 13.77%/1.5621 |  4.49%/2.0967 | 0.0e+00 | 0.0000 | 3.7e-11\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=3.42e-07 (fp64=5.51e-16) | 3-way cand bleed=4.90e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\nTraceback (most recent call last):\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3254, in <module>\r\n    main()\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3234, in main\r\n    exp4 = run_exp4_round2_unified_reconciliation()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3068, in run_exp4_round2_unified_reconciliation\r\n    assert uni_ratio < 1.05, f\"Unified Fermi-Dirac should lock logit scale (<1.05x), got {uni_ratio:.4f}x\"\r\n           ^^^^^^^^^^^^^^^^\r\nAssertionError: Unified Fermi-Dirac should lock logit scale (<1.05x), got 1.0547x\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=23.42ms vs wt_proj=2.32ms (10.08x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | PureΔL | MixKL\r\n  -----------------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.0e+00 | 0.0000 | 0.0e+00\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4081 | 24.12%/1.4467 | 25.78%/1.4957 | 0.0e+00 | 0.0000 | 6.2e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2363 | 13.77%/1.5829 |  4.49%/2.1209 | 2.8e-10 | 0.5903 | 3.4e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2305 | 13.77%/1.5607 |  4.49%/2.1190 | 0.0e+00 | 0.0000 | 6.6e-09\r\n  compiled_zeroshot_bf16                     |      0 | 55.78%/1.7708 | 67.87%/1.5959 | 63.67%/1.9256 | 0.0e+00 | 0.0000 | 3.1e-17\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 55.78%/1.7709 | 67.87%/1.5963 | 63.67%/1.9257 | 0.0e+00 | 0.0000 | 2.8e-17\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 55.39%/1.7367 | 67.87%/1.5537 | 63.67%/1.8966 | 1.5e-10 | 0.0582 | 1.6e-10\r\n  hybrid_cnsft_bf16                          |   4206 | 55.47%/1.0451 | 67.87%/0.9100 | 63.67%/1.0197 | 0.0e+00 | 0.0000 | 3.8e-10\r\n  hybrid_cnsft_mixed_nf4                     |   4206 | 55.47%/1.0452 | 67.87%/0.9100 | 63.67%/1.0203 | 0.0e+00 | 0.0000 | 3.9e-10\r\n  ablation_mode1_frozen_nonlinear_connector  |   4974 | 45.16%/1.2389 | 13.77%/1.5621 |  4.49%/2.0967 | 0.0e+00 | 0.0000 | 3.7e-11\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=3.42e-07 (fp64=5.51e-16) | 3-way cand bleed=4.90e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\nTraceback (most recent call last):\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3254, in <module>\r\n    main()\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3234, in main\r\n    exp4 = run_exp4_round2_unified_reconciliation()\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py\", line 3068, in run_exp4_round2_unified_reconciliation\r\n    assert uni_ratio < 1.05, f\"Unified Fermi-Dirac should lock logit scale (<1.05x), got {uni_ratio:.4f}x\"\r\n           ^^^^^^^^^^^^^^^^\r\nAssertionError: Unified Fermi-Dirac should lock logit scale (<1.05x), got 1.0547x\r\n"
     }
   }
 ]
@@ -4138,7 +4138,7 @@ Fixed the $D_{\gamma_f}$ outlier-channel geometry, exact 3-way candidate-prose-E
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B -c \"import sys; sys.path.insert(0, 'research/stage4_real_and_surgical/neuron_surgery/N4'); import verify_n4 as v; print(v.run_exp4_round2_unified_reconciliation())\""
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research/stage4_real_and_surgical/neuron_surgery/N4\\verify_n4.py\", line 3068, in run_exp4_round2_unified_reconciliation\r\n    assert uni_ratio < 1.05, f\"Unified Fermi-Dirac should lock logit scale (<1.05x), got {uni_ratio:.4f}x\"\r\n           ^^^^^^^^^^^^^^^^\r\nAssertionError: Unified Fermi-Dirac should lock logit scale (<1.05x), got 1.0547x\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=2.59e-07 (fp64=3.92e-16) | 3-way cand bleed=6.15e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research/stage4_real_and_surgical/neuron_surgery/N4\\verify_n4.py\", line 3068, in run_exp4_round2_unified_reconciliation\r\n    assert uni_ratio < 1.05, f\"Unified Fermi-Dirac should lock logit scale (<1.05x), got {uni_ratio:.4f}x\"\r\n           ^^^^^^^^^^^^^^^^\r\nAssertionError: Unified Fermi-Dirac should lock logit scale (<1.05x), got 1.0547x\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=2.59e-07 (fp64=3.92e-16) | 3-way cand bleed=6.15e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\n"
     }
   }
 ]
@@ -4221,7 +4221,7 @@ Checking the exact Fermi-Dirac quadrature residuals (`task-187`) across the $16\
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -4230,7 +4230,7 @@ Checking the exact Fermi-Dirac quadrature residuals (`task-187`) across the $16\
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -4250,7 +4250,7 @@ Checking the exact Fermi-Dirac quadrature residuals (`task-187`) across the $16\
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -4259,7 +4259,7 @@ Checking the exact Fermi-Dirac quadrature residuals (`task-187`) across the $16\
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -4279,7 +4279,7 @@ Checking the exact Fermi-Dirac quadrature residuals (`task-187`) across the $16\
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -4288,7 +4288,7 @@ Checking the exact Fermi-Dirac quadrature residuals (`task-187`) across the $16\
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -4323,7 +4323,7 @@ Checking the exact Fermi-Dirac quadrature residuals (`task-187`) across the $16\
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B -c \"import sys; sys.path.insert(0, 'research/stage4_real_and_surgical/neuron_surgery/N4'); import verify_n4 as v; r = v.run_exp4_round2_unified_reconciliation(); print('EXP4_OK')\""
       },
-      "output": "Command exited with code 1.\n\nCommand output:\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research/stage4_real_and_surgical/neuron_surgery/N4\\verify_n4.py\", line 3086, in run_exp4_round2_unified_reconciliation\r\n    assert ungated_bf16_max_delta_l > 0.25, f\"Expected ungated BF16 Fermi-Dirac drift hazard (>0.25), got {ungated_bf16_max_delta_l}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected ungated BF16 Fermi-Dirac drift hazard (>0.25), got 0.0012633204460144043\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=2.59e-07 (fp64=3.92e-16) | 3-way cand bleed=6.15e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\n"
+      "output": "Command exited with code 1.\n\nCommand output:\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research/stage4_real_and_surgical/neuron_surgery/N4\\verify_n4.py\", line 3086, in run_exp4_round2_unified_reconciliation\r\n    assert ungated_bf16_max_delta_l > 0.25, f\"Expected ungated BF16 Fermi-Dirac drift hazard (>0.25), got {ungated_bf16_max_delta_l}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected ungated BF16 Fermi-Dirac drift hazard (>0.25), got 0.0012633204460144043\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=2.59e-07 (fp64=3.92e-16) | 3-way cand bleed=6.15e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\n"
     }
   }
 ]
@@ -4363,7 +4363,7 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
       "name": "read_file",
       "parameters": {
         "EndLine": 1150,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\verify_n1.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\verify_n1.py",
         "StartLine": 1020
       }
     }
@@ -4374,7 +4374,7 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
       "name": "read_file",
       "parameters": {
         "EndLine": 1150,
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\verify_n1.py",
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N1\\verify_n1.py",
         "StartLine": 1020
       },
       "output": "2173 lines, 111892 bytes"
@@ -4400,7 +4400,7 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -4409,7 +4409,7 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -4447,7 +4447,7 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B -c \"import sys; sys.path.insert(0, 'research/stage4_real_and_surgical/neuron_surgery/N4'); import verify_n4 as v; r = v.run_exp4_round2_unified_reconciliation(); print('EXP4_OK')\""
       },
-      "output": "Created At: 2026-11-27T04:10:12Z\nCompleted At: 2026-11-27T04:10:22Z\nCommand exited with code 1.\n\nCommand output:\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n  File \"C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research/stage4_real_and_surgical/neuron_surgery/N4\\verify_n4.py\", line 3122, in run_exp4_round2_unified_reconciliation\r\n    assert ungated_bf16_max_delta_l > 0.25, f\"Expected ungated BF16 Fermi-Dirac drift hazard (>0.25), got {ungated_bf16_max_delta_l}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected ungated BF16 Fermi-Dirac drift hazard (>0.25), got 0.05442191660404205\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=2.59e-07 (fp64=3.92e-16) | 3-way cand bleed=6.15e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\n"
+      "output": "Created At: 2026-11-27T04:10:12Z\nCompleted At: 2026-11-27T04:10:22Z\nCommand exited with code 1.\n\nCommand output:\nTraceback (most recent call last):\r\n  File \"<string>\", line 1, in <module>\r\n  File \"<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research/stage4_real_and_surgical/neuron_surgery/N4\\verify_n4.py\", line 3122, in run_exp4_round2_unified_reconciliation\r\n    assert ungated_bf16_max_delta_l > 0.25, f\"Expected ungated BF16 Fermi-Dirac drift hazard (>0.25), got {ungated_bf16_max_delta_l}\"\r\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nAssertionError: Expected ungated BF16 Fermi-Dirac drift hazard (>0.25), got 0.05442191660404205\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=2.59e-07 (fp64=3.92e-16) | 3-way cand bleed=6.15e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\n"
     }
   }
 ]
@@ -4470,7 +4470,7 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   },
@@ -4479,7 +4479,7 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\verify_n4.py"
       }
     }
   }
@@ -4551,7 +4551,7 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
       "parameters": {
         "CommandLine": "uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py"
       },
-      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity-cli/brain/495a9a02-4de6-4d71-9bbd-dfd8d9a79421/.system_generated/steps/212/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=9.59ms vs wt_proj=0.65ms (14.83x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | PureΔL | MixKL\r\n  -----------------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.0e+00 | 0.0000 | 0.0e+00\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4081 | 24.12%/1.4467 | 25.78%/1.4957 | 0.0e+00 | 0.0000 | 6.2e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2363 | 13.77%/1.5829 |  4.49%/2.1209 | 2.8e-10 | 0.5903 | 3.4e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2305 | 13.77%/1.5607 |  4.49%/2.1190 | 0.0e+00 | 0.0000 | 6.6e-09\r\n  compiled_zeroshot_bf16                     |      0 | 55.78%/1.7708 | 67.87%/1.5959 | 63.67%/1.9256 | 0.0e+00 | 0.0000 | 3.1e-17\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 55.78%/1.7709 | 67.87%/1.5963 | 63.67%/1.9257 | 0.0e+00 | 0.0000 | 2.8e-17\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 55.39%/1.7367 | 67.87%/1.5537 | 63.67%/1.8966 | 1.5e-10 | 0.0582 | 1.6e-10\r\n  hybrid_cnsft_bf16                          |   4206 | 55.47%/1.0451 | 67.87%/0.9100 | 63.67%/1.0197 | 0.0e+00 | 0.0000 | 3.8e-10\r\n  hybrid_cnsft_mixed_nf4                     |   4206 | 55.47%/1.0452 | 67.87%/0.9100 | 63.67%/1.0203 | 0.0e+00 | 0.0000 | 3.9e-10\r\n  ablation_mode1_frozen_nonlinear_connector  |   4974 | 45.16%/1.2389 | 13.77%/1.5621 |  4.49%/2.0967 | 0.0e+00 | 0.0000 | 3.7e-11\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=3.42e-07 (fp64=5.51e-16) | 3-way cand bleed=4.90e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\n  [4C Qwen3.5-4B_BF16] 4x swing: 62.8x -> 1.0404x | KL=6.49e-04, OracleAgr=100.00% | Ungated BF16 ΔL=5.955 (NNLS=0.0544) -> Unified PureΔL=0.0, MixKL=0.0e+00 | NF4-OW KL=0.483\r\n  [4C Qwen3.8-27B_MixedNF4] 4x swing: 63.4x -> 1.0403x | KL=6.34e-04, OracleAgr=100.00% | Ungated BF16 ΔL=5.347 (NNLS=0.0441) -> Unified PureΔL=0.0, MixKL=0.0e+00 | NF4-OW KL=0.496\r\n  [4D RMSNormGated] leaky_amp=1761.3x -> dual_barrier=4.80e-12 | ballast_err=2.38e-07 vs no_ballast=0.9546\r\n  [4E Converged Budget] 4B trainable=1,666,926 (76.29% < 85%, incl_dense_buf=2,140,526 <= 2,184,964) | 9B=2,094,702 | 27B=3,714,172\r\n  [4E Modal A/B Cost] Step0_diag=$0.0204 | Lean 3-arm=453.5s ($0.3427) | Full 4-arm=591.5s ($0.4470 <= $0.45)\r\n\r\n=== TRACK N4 (ROUND 1 + ROUND 2) VERIFICATION PASSED (wall=57.93s) ===\r\nJSON_SUMMARY_BEGIN\r\n{\r\n  \"track\": \"N4\",\r\n  \"round\": 2,\r\n  \"status\": \"ALL_ASSERTIONS_PASSED\",\r\n  \"wall_s\": 57.93,\r\n  \"exp1_quantization\": {\r\n    \"codebook_asymmetry\": {\r\n      \"Qwen3.5-4B\": {\r\n        \"d\": 2560,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12129189074039459,\r\n        \"nf4_rel_mse\": 0.008430554531514645,\r\n        \"bf16_rel_mse\": 2.7473877253214596e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3068.5710843846123\r\n      },\r\n      \"Qwen3.5-9B\": {\r\n        \"d\": 4096,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12160417437553406,\r\n        \"nf4_rel_mse\": 0.008464239537715912,\r\n        \"bf16_rel_mse\": 2.760840061455383e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3065.8203116822237\r\n      },\r\n      \"Qwen3.8-27B\": {\r\n        \"d\": 5120,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12148913741111755,\r\n        \"nf4_rel_mse\": 0.008480113931000233,\r\n        \"b\n<truncated 18651 of 28517 bytes from the middle of the output>\nyes_kl\": 0.000649,\r\n        \"unified_min_oracle_agreement\": 1.0,\r\n        \"ungated_bf16_nnls_max_delta_l\": 0.0544,\r\n        \"ungated_bf16_euler_maclaurin_max_delta_l\": 5.9546,\r\n        \"nf4_overwrite_max_bayes_kl\": 0.4833,\r\n        \"unified_pure_kl\": 0.0,\r\n        \"unified_pure_delta_l\": 0.0,\r\n        \"unified_mix_kl\": 0.0,\r\n        \"unified_mix_max_delta_l\": 0.0,\r\n        \"prose_key_norm_max\": 0.00771\r\n      },\r\n      \"Qwen3.8-27B_MixedNF4\": {\r\n        \"d\": 5120,\r\n        \"host_mlp_precision\": \"Mixed-NF4\",\r\n        \"uncomp_4x_logit_swing_ratio\": 63.4,\r\n        \"unified_4x_logit_swing_ratio\": 1.0403,\r\n        \"unified_max_bayes_kl\": 0.000634,\r\n        \"unified_min_oracle_agreement\": 1.0,\r\n        \"ungated_bf16_nnls_max_delta_l\": 0.0441,\r\n        \"ungated_bf16_euler_maclaurin_max_delta_l\": 5.3471,\r\n        \"nf4_overwrite_max_bayes_kl\": 0.4959,\r\n        \"unified_pure_kl\": 0.0,\r\n        \"unified_pure_delta_l\": 0.0,\r\n        \"unified_mix_kl\": 0.0,\r\n        \"unified_mix_max_delta_l\": 0.0,\r\n        \"prose_key_norm_max\": 0.00871\r\n      }\r\n    },\r\n    \"exp4d_rmsnormgated_ballast_and_barrier\": {\r\n      \"leaky_amplification_ratio\": 1761.3,\r\n      \"dual_barrier_max_norm\": 4.798940324984846e-12,\r\n      \"ballast_recovery_max_err\": 2.384185791015625e-07,\r\n      \"no_ballast_recovery_max_err\": 0.9546\r\n    },\r\n    \"exp4e_unified_budgets_and_modal_matrix\": {\r\n      \"budgets\": {\r\n        \"Qwen3.5-4B\": {\r\n          \"model\": \"Qwen3.5-4B\",\r\n          \"host_params\": 4205751296,\r\n          \"o_proj_in_dim\": 4096,\r\n          \"dn_out_proj_in_dim\": 4096,\r\n          \"r_lora\": 6,\r\n          \"connector_params\": 488400,\r\n          \"compiled_scalars\": 96,\r\n          \"frozen_buffers_dense_equiv\": 473600,\r\n          \"frozen_buffers_factored_overlay\": 230400,\r\n          \"tuned_swiglu_params\": 184320,\r\n          \"spec_cayley_params\": 294930,\r\n          \"nope_fa_lora_params\": 376320,\r\n          \"dn_lora_params\": 291840,\r\n          \"gated_schur_params\": 30756,\r\n          \"carrier_params\": 264,\r\n          \"adapter_trainable_params\": 1178526,\r\n          \"cumulative_trainable_params\": 1666926,\r\n          \"cumulative_incl_dense_buffers\": 2140526,\r\n          \"cumulative_incl_factored_buffers\": 1897326,\r\n          \"pct_of_tier_p1_cap\": 76.29,\r\n          \"under_1_85m_cap\": true,\r\n          \"under_tier_p1_cap\": true,\r\n          \"pct_of_host\": 0.0396\r\n        },\r\n        \"Qwen3.5-9B\": {\r\n          \"model\": \"Qwen3.5-9B\",\r\n          \"host_params\": 8953803264,\r\n          \"o_proj_in_dim\": 4096,\r\n          \"dn_out_proj_in_dim\": 4096,\r\n          \"r_lora\": 5,\r\n          \"connector_params\": 689616,\r\n          \"compiled_scalars\": 96,\r\n          \"frozen_buffers_dense_equiv\": 757760,\r\n          \"frozen_buffers_factored_overlay\": 368640,\r\n          \"tuned_swiglu_params\": 294912,\r\n          \"spec_cayley_params\": 294930,\r\n          \"nope_fa_lora_params\": 428800,\r\n          \"dn_lora_params\": 336896,\r\n          \"gated_schur_params\": 49188,\r\n          \"carrier_params\": 264,\r\n          \"adapter_trainable_params\": 1405086,\r\n          \"cumulative_trainable_params\": 2094702,\r\n          \"cumulative_incl_dense_buffers\": 2852462,\r\n          \"cumulative_incl_factored_buffers\": 2463342,\r\n          \"pct_of_tier_p1_cap\": 95.87,\r\n          \"under_1_85m_cap\": false,\r\n          \"under_tier_p1_cap\": true,\r\n          \"pct_of_host\": 0.0234\r\n        },\r\n        \"Qwen3.8-27B\": {\r\n          \"model\": \"Qwen3.8-27B\",\r\n          \"host_params\": 26895998464,\r\n          \"o_proj_in_dim\": 6144,\r\n          \"dn_out_proj_in_dim\": 6144,\r\n          \"r_lora\": 6,\r\n          \"connector_params\": 823760,\r\n          \"compiled_scalars\": 96,\r\n          \"frozen_buffers_dense_equiv\": 947200,\r\n          \"frozen_buffers_factored_overlay\": 460800,\r\n          \"tuned_swiglu_params\": 368640,\r\n          \"spec_cayley_params\": 688156,\r\n          \"nope_fa_lora_params\": 1044480,\r\n          \"dn_lora_params\": 727296,\r\n          \"gated_schur_params\": 61476,\r\n          \"carrier_params\": 268,\r\n          \"adapter_trainable_params\": 2890412,\r\n          \"cumulative_trainable_params\": 3714172,\r\n          \"cumulative_incl_dense_buffers\": 4661372,\r\n          \"cumulative_incl_factored_buffers\": 4174972,\r\n          \"pct_of_tier_p1_cap\": 169.99,\r\n          \"under_1_85m_cap\": false,\r\n          \"under_tier_p1_cap\": false,\r\n          \"pct_of_host\": 0.0138\r\n        }\r\n      },\r\n      \"modal_4b_a100_matrix\": {\r\n        \"step0_diag_increment_s\": 27.0,\r\n        \"step0_diag_cost_usd\": 0.0204,\r\n        \"step0_shared_load_s\": 55.0,\r\n        \"u0_zeroshot_s\": 95.0,\r\n        \"u1_unified_cnsft_s\": 295.5,\r\n        \"u3_gateoff_diag_s\": 8.0,\r\n        \"u2_ctrl_dev_s\": 138.0,\r\n        \"lean_3arm_total_s\": 453.5,\r\n        \"lean_3arm_cost_usd\": 0.3427,\r\n        \"full_4arm_total_s\": 591.5,\r\n        \"full_4arm_cost_usd\": 0.447,\r\n        \"est_4b_peak_vram_gib\": 42.2,\r\n        \"est_9b_peak_vram_gib\": 53.6,\r\n        \"est_27b_mixed_nf4_peak_vram_gib\": 45.2\r\n      }\r\n    }\r\n  }\r\n}\r\nJSON_SUMMARY_END\r\n"
+      "output": "The tool's output was truncated due to being too long. You can find the full output in a file at <USER_HOME>/.gemini/antigravity-cli/brain/495a9a02-4de6-4d71-9bbd-dfd8d9a79421/.system_generated/steps/212/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n\nCommand output:\n=== Experiment 1: BF16 & NF4 Numerical Cancellation, Asymmetry, & Scaling ===\r\n  [4B d=2560, R_p=50.6] FP32_overlay=6.33e-07 | BF16_overlay=0.0042 | NF4_overwrite=0.1161\r\n  [27B d=5120, R_p=71.6] FP32_overlay=7.98e-07 | BF16_overlay=0.0041 | NF4_overwrite=0.1148\r\n  [NF4 W_down collateral @ c=2.0] neighbor_rel_drift=0.4378 vs FP32_overlay=0.0\r\n\r\n=== Experiment 2: Exact Parameter Budget, Folded Nullspace Equivalence, VRAM & Modal Cost ===\r\n  [4B CN-SFT Params] adapter=1,216,922 | cumulative=1,705,322 (78.05% of 2,184,964)\r\n  [Folded Nullspace] max_diff=1.31e-06 | act_proj=9.59ms vs wt_proj=0.65ms (14.83x faster on CPU)\r\n  [4B Modal Cost] core=385.5s ($0.291) | 3-arm ablation=575.5s ($0.435 < $0.50)\r\n\r\n=== Experiment 3: Genuine 4-Layer Hybrid Transformer G1 Double-Extrapolation Benchmark ===\r\n  [Direct Physical Oracle] Train=55.86%/1.0344 | G1=67.87%/0.9062 | G5=63.67%/0.9622\r\n  [Done Arm 1/6] frozen_host_soft_prefix\r\n  [Done Arm 2/6] unconstrained_lora_lemmo\r\n  [Done Arm 3/6] pure_geometric_cayley_w1w4\r\n  [Done Arm 4/6] compiled_zeroshot (BF16 / Mixed-NF4 / NF4-Overwrite)\r\n  [Done Arm 5/6] hybrid_cnsft (BF16 / Mixed-NF4)\r\n  [Done Arm 6/6] ablation_mode1_frozen_nonlinear_connector\r\n\r\n  Model / Arm                                | Params | Train Acc/NLL | G1 OOD Acc/NLL | G5(pi) Acc/NLL | PureKL  | PureΔL | MixKL\r\n  -----------------------------------------------------------------------------------------------------------------------------\r\n  Direct Physical Bayes Oracle               |      0 | 55.86%/1.0344 | 67.87%/0.9062 | 63.67%/0.9622 | 0.0e+00 | 0.0000 | 0.0e+00\r\n  frozen_host_soft_prefix                    |   4544 | 25.08%/1.4081 | 24.12%/1.4467 | 25.78%/1.4957 | 0.0e+00 | 0.0000 | 6.2e-11\r\n  unconstrained_lora_lemmo                   |   6688 | 45.16%/1.2363 | 13.77%/1.5829 |  4.49%/2.1209 | 2.8e-10 | 0.5903 | 3.4e-10\r\n  pure_geometric_cayley_w1w4                 |   5688 | 45.16%/1.2305 | 13.77%/1.5607 |  4.49%/2.1190 | 0.0e+00 | 0.0000 | 6.6e-09\r\n  compiled_zeroshot_bf16                     |      0 | 55.78%/1.7708 | 67.87%/1.5959 | 63.67%/1.9256 | 0.0e+00 | 0.0000 | 3.1e-17\r\n  compiled_zeroshot_mixed_nf4_fp32_overlay   |      0 | 55.78%/1.7709 | 67.87%/1.5963 | 63.67%/1.9257 | 0.0e+00 | 0.0000 | 2.8e-17\r\n  compiled_zeroshot_nf4_overwrite_broken     |      0 | 55.39%/1.7367 | 67.87%/1.5537 | 63.67%/1.8966 | 1.5e-10 | 0.0582 | 1.6e-10\r\n  hybrid_cnsft_bf16                          |   4206 | 55.47%/1.0451 | 67.87%/0.9100 | 63.67%/1.0197 | 0.0e+00 | 0.0000 | 3.8e-10\r\n  hybrid_cnsft_mixed_nf4                     |   4206 | 55.47%/1.0452 | 67.87%/0.9100 | 63.67%/1.0203 | 0.0e+00 | 0.0000 | 3.9e-10\r\n  ablation_mode1_frozen_nonlinear_connector  |   4974 | 45.16%/1.2389 | 13.77%/1.5621 |  4.49%/2.0967 | 0.0e+00 | 0.0000 | 3.7e-11\r\n\r\n=== Experiment 4 (Round 2): Cross-Track Unified Reconciliation & Stress Verification ===\r\n  [4A D_gamma_f & 3-Way Bus] old_unscaled=22.50% (dir_tilt=4.12%) -> fixed_fp32=3.42e-07 (fp64=5.51e-16) | 3-way cand bleed=4.90e-15 vs 2-way=5.082\r\n  [4B 4096-style SpecCayley] u_c=None prose_drift=0.6890 vs projected=8.19e-07 | [M,J]=0.00e+00 | radial_gain=1.7333 (rigid=1.0000)\r\n  [4C Qwen3.5-4B_BF16] 4x swing: 62.8x -> 1.0404x | KL=6.49e-04, OracleAgr=100.00% | Ungated BF16 ΔL=5.955 (NNLS=0.0544) -> Unified PureΔL=0.0, MixKL=0.0e+00 | NF4-OW KL=0.483\r\n  [4C Qwen3.8-27B_MixedNF4] 4x swing: 63.4x -> 1.0403x | KL=6.34e-04, OracleAgr=100.00% | Ungated BF16 ΔL=5.347 (NNLS=0.0441) -> Unified PureΔL=0.0, MixKL=0.0e+00 | NF4-OW KL=0.496\r\n  [4D RMSNormGated] leaky_amp=1761.3x -> dual_barrier=4.80e-12 | ballast_err=2.38e-07 vs no_ballast=0.9546\r\n  [4E Converged Budget] 4B trainable=1,666,926 (76.29% < 85%, incl_dense_buf=2,140,526 <= 2,184,964) | 9B=2,094,702 | 27B=3,714,172\r\n  [4E Modal A/B Cost] Step0_diag=$0.0204 | Lean 3-arm=453.5s ($0.3427) | Full 4-arm=591.5s ($0.4470 <= $0.45)\r\n\r\n=== TRACK N4 (ROUND 1 + ROUND 2) VERIFICATION PASSED (wall=57.93s) ===\r\nJSON_SUMMARY_BEGIN\r\n{\r\n  \"track\": \"N4\",\r\n  \"round\": 2,\r\n  \"status\": \"ALL_ASSERTIONS_PASSED\",\r\n  \"wall_s\": 57.93,\r\n  \"exp1_quantization\": {\r\n    \"codebook_asymmetry\": {\r\n      \"Qwen3.5-4B\": {\r\n        \"d\": 2560,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12129189074039459,\r\n        \"nf4_rel_mse\": 0.008430554531514645,\r\n        \"bf16_rel_mse\": 2.7473877253214596e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3068.5710843846123\r\n      },\r\n      \"Qwen3.5-9B\": {\r\n        \"d\": 4096,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12160417437553406,\r\n        \"nf4_rel_mse\": 0.008464239537715912,\r\n        \"bf16_rel_mse\": 2.760840061455383e-06,\r\n        \"nf4_vs_bf16_mse_ratio\": 3065.8203116822237\r\n      },\r\n      \"Qwen3.8-27B\": {\r\n        \"d\": 5120,\r\n        \"bf16_sign_asym_max\": 0.0,\r\n        \"nf4_sign_asym_rel_rms\": 0.12148913741111755,\r\n        \"nf4_rel_mse\": 0.008480113931000233,\r\n        \"b\n<truncated 18651 of 28517 bytes from the middle of the output>\nyes_kl\": 0.000649,\r\n        \"unified_min_oracle_agreement\": 1.0,\r\n        \"ungated_bf16_nnls_max_delta_l\": 0.0544,\r\n        \"ungated_bf16_euler_maclaurin_max_delta_l\": 5.9546,\r\n        \"nf4_overwrite_max_bayes_kl\": 0.4833,\r\n        \"unified_pure_kl\": 0.0,\r\n        \"unified_pure_delta_l\": 0.0,\r\n        \"unified_mix_kl\": 0.0,\r\n        \"unified_mix_max_delta_l\": 0.0,\r\n        \"prose_key_norm_max\": 0.00771\r\n      },\r\n      \"Qwen3.8-27B_MixedNF4\": {\r\n        \"d\": 5120,\r\n        \"host_mlp_precision\": \"Mixed-NF4\",\r\n        \"uncomp_4x_logit_swing_ratio\": 63.4,\r\n        \"unified_4x_logit_swing_ratio\": 1.0403,\r\n        \"unified_max_bayes_kl\": 0.000634,\r\n        \"unified_min_oracle_agreement\": 1.0,\r\n        \"ungated_bf16_nnls_max_delta_l\": 0.0441,\r\n        \"ungated_bf16_euler_maclaurin_max_delta_l\": 5.3471,\r\n        \"nf4_overwrite_max_bayes_kl\": 0.4959,\r\n        \"unified_pure_kl\": 0.0,\r\n        \"unified_pure_delta_l\": 0.0,\r\n        \"unified_mix_kl\": 0.0,\r\n        \"unified_mix_max_delta_l\": 0.0,\r\n        \"prose_key_norm_max\": 0.00871\r\n      }\r\n    },\r\n    \"exp4d_rmsnormgated_ballast_and_barrier\": {\r\n      \"leaky_amplification_ratio\": 1761.3,\r\n      \"dual_barrier_max_norm\": 4.798940324984846e-12,\r\n      \"ballast_recovery_max_err\": 2.384185791015625e-07,\r\n      \"no_ballast_recovery_max_err\": 0.9546\r\n    },\r\n    \"exp4e_unified_budgets_and_modal_matrix\": {\r\n      \"budgets\": {\r\n        \"Qwen3.5-4B\": {\r\n          \"model\": \"Qwen3.5-4B\",\r\n          \"host_params\": 4205751296,\r\n          \"o_proj_in_dim\": 4096,\r\n          \"dn_out_proj_in_dim\": 4096,\r\n          \"r_lora\": 6,\r\n          \"connector_params\": 488400,\r\n          \"compiled_scalars\": 96,\r\n          \"frozen_buffers_dense_equiv\": 473600,\r\n          \"frozen_buffers_factored_overlay\": 230400,\r\n          \"tuned_swiglu_params\": 184320,\r\n          \"spec_cayley_params\": 294930,\r\n          \"nope_fa_lora_params\": 376320,\r\n          \"dn_lora_params\": 291840,\r\n          \"gated_schur_params\": 30756,\r\n          \"carrier_params\": 264,\r\n          \"adapter_trainable_params\": 1178526,\r\n          \"cumulative_trainable_params\": 1666926,\r\n          \"cumulative_incl_dense_buffers\": 2140526,\r\n          \"cumulative_incl_factored_buffers\": 1897326,\r\n          \"pct_of_tier_p1_cap\": 76.29,\r\n          \"under_1_85m_cap\": true,\r\n          \"under_tier_p1_cap\": true,\r\n          \"pct_of_host\": 0.0396\r\n        },\r\n        \"Qwen3.5-9B\": {\r\n          \"model\": \"Qwen3.5-9B\",\r\n          \"host_params\": 8953803264,\r\n          \"o_proj_in_dim\": 4096,\r\n          \"dn_out_proj_in_dim\": 4096,\r\n          \"r_lora\": 5,\r\n          \"connector_params\": 689616,\r\n          \"compiled_scalars\": 96,\r\n          \"frozen_buffers_dense_equiv\": 757760,\r\n          \"frozen_buffers_factored_overlay\": 368640,\r\n          \"tuned_swiglu_params\": 294912,\r\n          \"spec_cayley_params\": 294930,\r\n          \"nope_fa_lora_params\": 428800,\r\n          \"dn_lora_params\": 336896,\r\n          \"gated_schur_params\": 49188,\r\n          \"carrier_params\": 264,\r\n          \"adapter_trainable_params\": 1405086,\r\n          \"cumulative_trainable_params\": 2094702,\r\n          \"cumulative_incl_dense_buffers\": 2852462,\r\n          \"cumulative_incl_factored_buffers\": 2463342,\r\n          \"pct_of_tier_p1_cap\": 95.87,\r\n          \"under_1_85m_cap\": false,\r\n          \"under_tier_p1_cap\": true,\r\n          \"pct_of_host\": 0.0234\r\n        },\r\n        \"Qwen3.8-27B\": {\r\n          \"model\": \"Qwen3.8-27B\",\r\n          \"host_params\": 26895998464,\r\n          \"o_proj_in_dim\": 6144,\r\n          \"dn_out_proj_in_dim\": 6144,\r\n          \"r_lora\": 6,\r\n          \"connector_params\": 823760,\r\n          \"compiled_scalars\": 96,\r\n          \"frozen_buffers_dense_equiv\": 947200,\r\n          \"frozen_buffers_factored_overlay\": 460800,\r\n          \"tuned_swiglu_params\": 368640,\r\n          \"spec_cayley_params\": 688156,\r\n          \"nope_fa_lora_params\": 1044480,\r\n          \"dn_lora_params\": 727296,\r\n          \"gated_schur_params\": 61476,\r\n          \"carrier_params\": 268,\r\n          \"adapter_trainable_params\": 2890412,\r\n          \"cumulative_trainable_params\": 3714172,\r\n          \"cumulative_incl_dense_buffers\": 4661372,\r\n          \"cumulative_incl_factored_buffers\": 4174972,\r\n          \"pct_of_tier_p1_cap\": 169.99,\r\n          \"under_1_85m_cap\": false,\r\n          \"under_tier_p1_cap\": false,\r\n          \"pct_of_host\": 0.0138\r\n        }\r\n      },\r\n      \"modal_4b_a100_matrix\": {\r\n        \"step0_diag_increment_s\": 27.0,\r\n        \"step0_diag_cost_usd\": 0.0204,\r\n        \"step0_shared_load_s\": 55.0,\r\n        \"u0_zeroshot_s\": 95.0,\r\n        \"u1_unified_cnsft_s\": 295.5,\r\n        \"u3_gateoff_diag_s\": 8.0,\r\n        \"u2_ctrl_dev_s\": 138.0,\r\n        \"lean_3arm_total_s\": 453.5,\r\n        \"lean_3arm_cost_usd\": 0.3427,\r\n        \"full_4arm_total_s\": 591.5,\r\n        \"full_4arm_cost_usd\": 0.447,\r\n        \"est_4b_peak_vram_gib\": 42.2,\r\n        \"est_9b_peak_vram_gib\": 53.6,\r\n        \"est_27b_mixed_nf4_peak_vram_gib\": 45.2\r\n      }\r\n    }\r\n  }\r\n}\r\nJSON_SUMMARY_END\r\n"
     }
   }
 ]
@@ -4662,7 +4662,7 @@ All Experiment 4A–4E assertions passed in isolated validation. Now running the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md"
       }
     }
   },
@@ -4671,7 +4671,7 @@ All Experiment 4A–4E assertions passed in isolated validation. Now running the
     "tool_info": {
       "name": "edit_file",
       "parameters": {
-        "Path": "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md"
+        "Path": "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_real_and_surgical\\neuron_surgery\\N4\\THEOREM_N4.md"
       }
     }
   }
@@ -4793,8 +4793,8 @@ All Experiment 4A–4E assertions passed in isolated validation. Now running the
 
 Track **N4 (Round 2)** cross-track reconciliation and convergence is complete. Both deliverables strictly inside `N4/` have been updated and verified end-to-end:
 
-- [THEOREM_N4.md](file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L313-L392): Appended **Section 5 — Round 2 Cross-Track Reconciliation & Converged Implementation Spec (`N1 + N2 + N3 + N4`)**.
-- [verify_n4.py](file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py#L2500-L3272): Added **Experiment 4 (`4A–4E`)** validating every unified cross-track safeguard under both `BF16` (`4B`) and `Mixed-NF4` (`27B`), executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` with **exit code `0`** (`wall = 57.93 s`, `ALL_ASSERTIONS_PASSED`).
+- [THEOREM_N4.md](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L313-L392): Appended **Section 5 — Round 2 Cross-Track Reconciliation & Converged Implementation Spec (`N1 + N2 + N3 + N4`)**.
+- [verify_n4.py](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py#L2500-L3272): Added **Experiment 4 (`4A–4E`)** validating every unified cross-track safeguard under both `BF16` (`4B`) and `Mixed-NF4` (`27B`), executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` with **exit code `0`** (`wall = 57.93 s`, `ALL_ASSERTIONS_PASSED`).
 
 ---
 
@@ -4869,8 +4869,8 @@ Running the fast isolated Exp 4A–4E check (`task-195`) with exact strictly-pos
 All Experiment 4A–4E assertions passed in isolated validation. Now running the complete `verify_n4.py` suite (Experiments 1–4 end-to-end, `task-212`) to lock exact final receipts and confirm exit `0`.
 Track **N4 (Round 2)** cross-track reconciliation and convergence is complete. Both deliverables strictly inside `N4/` have been updated and verified end-to-end:
 
-- [THEOREM_N4.md](file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L313-L392): Appended **Section 5 — Round 2 Cross-Track Reconciliation & Converged Implementation Spec (`N1 + N2 + N3 + N4`)**.
-- [verify_n4.py](file:///C:/Users/%E6%9D%8E%E5%88%99%E5%BE%90/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py#L2500-L3272): Added **Experiment 4 (`4A–4E`)** validating every unified cross-track safeguard under both `BF16` (`4B`) and `Mixed-NF4` (`27B`), executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` with **exit code `0`** (`wall = 57.93 s`, `ALL_ASSERTIONS_PASSED`).
+- [THEOREM_N4.md](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/THEOREM_N4.md#L313-L392): Appended **Section 5 — Round 2 Cross-Track Reconciliation & Converged Implementation Spec (`N1 + N2 + N3 + N4`)**.
+- [verify_n4.py](<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_real_and_surgical/neuron_surgery/N4/verify_n4.py#L2500-L3272): Added **Experiment 4 (`4A–4E`)** validating every unified cross-track safeguard under both `BF16` (`4B`) and `Mixed-NF4` (`27B`), executed via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` with **exit code `0`** (`wall = 57.93 s`, `ALL_ASSERTIONS_PASSED`).
 
 ---
 

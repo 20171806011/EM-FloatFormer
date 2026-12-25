@@ -4,7 +4,7 @@ You are **Track W4**, one of 4 parallel **original Antigravity CLI (`agy-bin.exe
 > **Given `A100-80GB` hardware and `~$12.88` remaining Modal free credits (`Billed Cost: $0.00`), how do direct weight modifications compare in VRAM, step speed, quantization distortion, training stability, multi-dataset merging, and USD cost — and what is the EXACT mathematical decision boundary for staying frozen vs triggering surgical weight updates?**
 
 ## 0. Strict Workspace, Environment, and Immutability Rules
-- **Repository Root**: `C:\Users\李则徐\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
+- **Repository Root**: `<USER_HOME>\.gemini\antigravity\scratch\EM-FloatFormer-stage4`
 - **Your Writable Directory**: `research/stage4_math_and_design/weight_mod/W4/` ONLY.
 - **FORBIDDEN Edits**: Do NOT modify or delete ANY file outside `research/stage4_math_and_design/weight_mod/W4/`.
 - **Python Environment Guardrail**: **ALWAYS** run Python via:

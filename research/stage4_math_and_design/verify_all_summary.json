@@ -17,7 +17,7 @@
         "G2_interp_both Arm 0=45.21%, Arm 1=46.81%, Arm 2=46.78% Arm 3=46.78%",
         "G3_extrap_angle Arm 0=58.80%, Arm 1=61.91%, Arm 2=62.11% Arm 3=62.11%",
         "G4_extrap_freq Arm 0=45.18%, Arm 1=46.97%, Arm 2=47.75% Arm 3=47.75%",
-        "C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1\\results_m1.json",
+        "<USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\M1\\results_m1.json",
         "{\"arm1_arm2_grouped_defect_zero\": true, \"arm1_arm2_ungrouped_defect_at_most_1e_6\": true, \"host_frozen_and_same_trainable_parameter_count\": true}",
         "{\"arm0_separate_nonquotient\": {\"G1_G3_seedmean_above_55_pct_in_both\": true, \"G1_G3_each_seed_above_55_pct_in_both\": true, \"all_cell_mean_ece_point_below_0p05\": false}, \"arm1_equivariant_host_pure\": {\"G1_G3_seedmean_above_55_pct_in_both\": true, \"G1_G3_each_seed_above_55_pct_in_both\": true, \"all_cell_mean_ece_point_below_0p05\": true}, \"arm2_equivariant_physical_residual\": {\"G1_G3_seedmean_above_55_pct_in_both\": true, \"G1_G3_each_seed_above_55_pct_in_both\": true, \"all_cell_mean_ece_point_below_0p05\": true}}"
       ],
@@ -143,7 +143,7 @@
         "  gap=64 | tier1_pos_gated_deltanet_early_frozen | s=202622 | G1=64.06%/1.146 G5= 9.67%/2.319 | Q2(v->f)=48.4->63.0% vi=51.6% dup=51.0% | OOD@128:G1=64.4%/G5=12.3% | s3=0.179 retL2=1.000 pKL=0.0000 mKL=0.0719 C4=0.0e+00 | 29.0s",
         "  gap=64 | unified_w1_w2_w3_warmgate_schur       | s=202611 | G1=64.36%/0.972 G5=63.28%/1.003 | Q2(v->f)=53.1->66.1% vi=53.6% dup=54.2% | OOD@128:G1=64.4%/G5=63.3% | s3=0.130 retL2=1.000 pKL=0.0000 mKL=0.0580 C4=0.0e+00 | 34.6s",
         "  gap=64 | unified_w1_w2_w3_warmgate_schur       | s=202622 | G1=64.36%/0.971 G5=63.28%/1.021 | Q2(v->f)=67.2->71.9% vi=65.1% dup=66.1% | OOD@128:G1=64.4%/G5=63.3% | s3=0.072 retL2=1.000 pKL=0.0000 mKL=0.0319 C4=0.0e+00 | 34.5s",
-        "[W1-R2] 5/5 Saved verified Round 2 results to C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\results_w1.json in 93.43s (target <= 150s)."
+        "[W1-R2] 5/5 Saved verified Round 2 results to <USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W1\\results_w1.json in 93.43s (target <= 150s)."
       ],
       "stderr_tail": [],
       "track_id": "W1",
@@ -169,7 +169,7 @@
         "[W2] Part E (Round 2): Thm 8 Multi-Regime Canonical Adapter Merging (W4 Prop 4.1):",
         "  LoRA Unconstrained | GL(r) err=0.6141 | cos=+0.1410 | Gamma_add(12/21)=1.186/1.226 | Gamma_soup(12/21)=0.497/2.338 | UnseenMix Soup=0.9396 | G5 Soup=2.2750",
         "  W2 Canonical 4c    | Schur err=8.9e-08 | Lie ortho=1.3e-15 (Euc=0.212) | cos(full/schur)=-0.0005/+0.6460 | Gamma_add(12/21)=0.776/0.765 | Gamma_soup(12/21)=0.391/0.138 | UnseenMix LieSoup=0.7904 | G5 LieSoup=1.0004",
-        "[W2] Completed cleanly in wall=76.48s (cpu=11.69s) -> C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\results_w2.json"
+        "[W2] Completed cleanly in wall=76.48s (cpu=11.69s) -> <USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W2\\results_w2.json"
       ],
       "stderr_tail": [],
       "track_id": "W2",
@@ -195,7 +195,7 @@
         "        bayes_kl_plus_cf_cal       ( 5.8s/sd) | s69:0.5634/1.0669 | s96:0.5903/1.0553 | s160:0.5981/1.0490 ECE=0.0745 C4max=4.7e-01 MixKL=1.218e-03 Q2g=+0.0747",
         "        bayes_kl_cf_cal_quotient   ( 5.4s/sd) | s69:0.5920/1.0575 | s96:0.6137/1.0239 | s160:0.6181/1.0167 ECE=0.0789 C4max=0.0e+00 MixKL=8.984e-04 Q2g=+0.0764",
         "[W3-R2] Rao-Blackwell Grad Var (CE/KL): step16=5.693x, step160=16.935x",
-        "[W3-R2] ALL ASSERTIONS PASSED in 123.52s (<=160s) -> C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json"
+        "[W3-R2] ALL ASSERTIONS PASSED in 123.52s (<=160s) -> <USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W3\\results_w3.json"
       ],
       "stderr_tail": [],
       "track_id": "W3",
@@ -221,7 +221,7 @@
         "[W4] 6/6 Verifying Round-2 Compressed 96-Step + Tier-P1 LEMMO Ledger & VoI<->sigma_3 Reconciliation...",
         "    R2 10k MC: Surgical+LEMMO mean=$9.8828, max=$12.8508 (<=12.88: 100.0%)",
         "    R2 VoI window (W1 warmgate+W23): [0.04, 0.4] nats",
-        "[W4] DONE in 45.56s -> wrote C:\\Users\\李则徐\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results_w4.json"
+        "[W4] DONE in 45.56s -> wrote <USER_HOME>\\.gemini\\antigravity\\scratch\\EM-FloatFormer-stage4\\research\\stage4_math_and_design\\weight_mod\\W4\\results_w4.json"
       ],
       "stderr_tail": [],
       "track_id": "W4",

@@ -7,9 +7,9 @@ Optimized `verify_w3.py` using the exact parallel WY unit-lower-triangular Gated
 Track **W3 (Round 1)** is complete. All outputs were written strictly inside `research/stage4_math_and_design/weight_mod/W3/` and verified end-to-end via `uv run --python 3.12 --with numpy==2.3.5 --with scipy==1.17.0 --with torch python -B` (zero edits outside `W3/`).
 
 ### Deliverables
-- [THEOREM_W3.md](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) — Complete formal proofs (Theorems 1–7), `4B → 9B → 27B` layer budgets, and calibrated loss/curriculum specification.
-- [verify_w3.py](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) — Deterministic 8-layer 3:1 Hybrid Gated-DeltaNet (exact parallel WY formulation, `max_abs_diff = 2.38e-6` vs sequential recurrence) + Full-Attention CPU host (`tied lm_head`) dual-task verification suite.
-- [results_w3.json](file:///C:/Users/李则徐/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json) — Full per-block, per-method, and 3-seed (`202611, 202622, 202633`) verified metrics (`ALL W3 INTEGRITY ASSERTIONS PASSED OK`).
+- [THEOREM_W3.md](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/THEOREM_W3.md) — Complete formal proofs (Theorems 1–7), `4B → 9B → 27B` layer budgets, and calibrated loss/curriculum specification.
+- [verify_w3.py](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/verify_w3.py) — Deterministic 8-layer 3:1 Hybrid Gated-DeltaNet (exact parallel WY formulation, `max_abs_diff = 2.38e-6` vs sequential recurrence) + Full-Attention CPU host (`tied lm_head`) dual-task verification suite.
+- [results_w3.json](file:///<USER_HOME>/.gemini/antigravity/scratch/EM-FloatFormer-stage4/research/stage4_math_and_design/weight_mod/W3/results_w3.json) — Full per-block, per-method, and 3-seed (`202611, 202622, 202633`) verified metrics (`ALL W3 INTEGRITY ASSERTIONS PASSED OK`).
 
 ---
 
