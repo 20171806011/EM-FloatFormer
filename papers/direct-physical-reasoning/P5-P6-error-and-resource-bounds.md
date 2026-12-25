@@ -1,0 +1,74 @@
+# B1 | Error stability and conditional resource bounds (P5–P6)
+
+**Scope.** Abstract mathematical models for civilian scientific computing; no measurements, physical implementation or asserted speed/energy advantage. A's interface supplies the target map F, encoded state p, decoder D, perturbation contract on a certified reachable tube K, Lipschitz data and readout. Include setup and state in the contract if the operator has memory. All logarithms of information are base 2, salvo entropy in joule/K. Labels “proved” below refer only to the stated model.
+
+## P5.1 Lipschitz propagation — proved, sharp for the scalar adversarial class
+
+Let e0 ≤ εenc, the initial decoded error. Suppose every admissible trajectory stays inside the tube where d(DG_i(p),F_iD(p))≤δ_i and F_i is L_i-Lipschitz for both exact and decoded arguments. For a readout H of Lipschitz constant L_H and separate interface defect δ_H,
+ 
+    e_out ≤ δ_H + L_H[(Π_{j=1}^n L_j)εenc
+                              + Σ_{i=1}^n δ_i Π_{j=i+1}^n L_j].
+
+Proof: insert and subtract F_i(Dp), apply triangle inequality, then unroll. Sharpness over this class: on a sufficiently large interval choose F_i(x)=L_i x, implemented F_i+δ_i, all same sign, H(x)=L_H x+const and add δ_H. Lipschitz on an exact orbit alone does not suffice. If the tube excludes a clipped or escaped run, use fallback on that event, not this theorem.
+
+## P5.2 Random and correlated noise — exact sharp covariance envelope
+
+Linear affine propagation plus additive post-stage errors w_i gives a final scalar error b+Σ_i g_i w_i. For matrix outputs the exact covariance is Σ_{ij} Φ_i Cov(w_i,w_j) Φ_jᵀ; Φ_i is the product of the downstream linear maps/readout. Cross terms may not be discarded. Bias b must be kept separately. For scalar zero-mean errors of standard deviations s_i, let a_i=|g_i| and suppose |corr(w_i,w_j)|≤ρ (0≤ρ≤1). The *exact* worst variance over that covariance ambiguity set is
+
+    Vρ=(1−ρ) Σ_i a_i²s_i² + ρ (Σ_i a_i s_i)².
+
+Proof: bound each pair by ρ a_i a_j s_i s_j. Equality is realized by w_i=s_i sign(g_i)(√ρ Z0+√(1−ρ) Zi), where the common and individual unit-variance variables are independent and centered. Gaussianity is unnecessary. This construction does not assert that an actual backend has this law. Independent signs, shared drift and anticorrelated noise can yield very different answers: two unit disturbances, gains (1,−1), yield variance 2 if independent, 0 if identical, 4 if opposite. For nonlinear/adaptive chains, exact covariance propagation generally fails; Jacobian error propagation is local unless Taylor remainders are controlled. The P5.1 bound still applies samplewise if the individual deviations are bounded.
+
+## P5.3 Nonnormal transient gain — counterexample, certified finite horizon
+
+A=[[0.9,4],[0,0.9]] has spectral radius 0.9 but A^n e2=(4 n·0.9^(n−1), 0.9^n). At n=10 its first coordinate alone exceeds 15 although the initial norm is 1. Using 0.9^n as the Euclidean propagation gain is false. Exact linear input disturbance gains to scalar readout h are the rows h A^(n−i), yielding either Σ δ_i ||h A^(n−i)||_* for independent worst-case norm balls (dual norm, equality by separate alignment) or the covariance contraction in P5.2. For window-specific certified dynamics, compute products, not just eigenvalues. A Lyapunov norm may make the map contractive but the entry/readout norm conversions, which can be large, must be charged.
+
+## P5.4 Robust attraction — tube, not exact convergence to an ideal point
+
+In a chosen norm let F fix x*, be q-Lipschitz on the closed ball B_r(x*) with q<1, and let each additive implementation defect have norm ≤d. If q r+d≤r then that ball is invariant. On it,
+ 
+    ||x_t−x*|| ≤ q^t||x_0−x*|| + d(1−q^t)/(1−q).
+
+Proof by one-step inclusion and induction. The worst limiting radius d/(1−q) is sharp for x↦qx+d. This is practical attraction; it is not convergence to the ideal point or a unique attractor for arbitrary time-varying perturbations. More general test: F(K)⊕B_d⊆K. If F is only locally contractive, the membership test matters. For nonlinear/multistable F, fit an inner invariant basin; no general global basin oracle is implied. For IID Gaussian noise with d unavailable, even F=0 has probability zero to stay inside any finite ball forever; finite-horizon risk requires a stated failure budget.
+
+## P5.5 Quantization and decoded readout — deterministic and statistical contracts
+
+Uniform nearest rounding with step q and without saturation has absolute error ≤q/2; a vector of m such coordinates has Euclidean error ≤√m q/2 for common step. This is not a uniform-noise variance q²/12 assumption: deterministic input can stay at a midpoint, and repeated quantization can be correlated. With analog readout perturbation v and K-Lipschitz decoding, add K||v|| then the terminal quantizer's error in its own output units; round-before-gain versus after-gain matters. Include interface clipping in valid domains or branch to fallback. Saturation at ±1 on exact input 100 gives error 99 independently of the nominal step, a counterexample to unconditional q/2. For vector classification, sup-norm radius r guarantees a unique argmax when the observed top-two gap is strictly >2r.
+
+## P5.6 Confidence, abstention and fallback — proved; calibration conditional
+
+For sign-of-score with decision convention x≥0, publish the implemented class only if its certified interval [z−r,z+r] is strictly on one side of threshold zero; else abstain or recompute digitally **from a clean saved input/state**, not a lossy intermediate. On the good event, every accepted label is correct. A simultaneous (1−α) bound controls P(wrong AND accepted)≤α, not P(wrong | accepted)≤α; if P(accept)=p>0, the generic conditional bound is min(1,α/p). E.g. all failures concentrated on p=α/2 destroys a per-accepted 1−α claim. For zero mean and variance bounded by V, r=√(V/α) is a Chebyshev radius, plus a valid absolute bias bound; for specified Gaussian law use its two-sided quantile. For multiple or adaptive decisions, allocate α_i to simultaneous events or use a conditional-valid/per-time guarantee, no independence required for the union bound. A classifier's self-reported confidence is not a coverage guarantee. If *every* input goes to a digital path on abstention, total risk ≤α+P(digital error AND fallback); add recompute energy/time and clean-state storage. For task regression, release an interval/error bound rather than a class.
+
+## P6.1 Thermal noise and SNR — conditional one-coordinate equilibrium model
+
+Take a classical equilibrium coordinate x with free energy κ(x−m)²/2, bath T>0, κ>0. Boltzmann density is Gaussian with variance k_B T/κ (normalization/Gaussian moment). If full-scale signal amplitude is A, power-ratio SNR=A²κ/(k_B T); after dB conversion use 10 log10(SNR). This abstracts the textbook kT/C example; without an equilibrium ensemble and an observation protocol there is no automatic variance or independent-sample claim. For an average over r equally noisy observations, independence gives variance/r; shared drift need not decrease at all. P5.2 provides the intermediate correlation law.
+
+## P6.2 Precision–energy — a conditional sharp allocation law
+
+Define p effective RMS bits as SD/A ≤2^(−p), **not** worst-case p bits. The full-scale holding energy U=κA²/2 must satisfy U≥(k_B T/2)4^p in the P6.1 single-amplitude coordinate model. This is *stored signal energy*, not dissipated joules per operation, and not architecture-independent. p binary bistable coordinates under another encoding need not obey this amplitude law. With a Gaussian two-sided error tolerance the corresponding normal quantile squared also appears.
+
+Joint theorem: n fixed linear sensitivities g_i to a scalar output; centered local errors with freely adjustable SD s_i>0; full-scale holding ledger Σ_i b_i/s_i² where b_i>0 are fixed constants, and no other binding limits. In the thermal model in raw physical units, b_i=k_BT_i A_i²/2 for an energy evaluated at amplitude A_i and local SD in those same units. Suppose a_i=|g_i|>0 and the output RMS target is ε>0.
+
+* Confirmed zero cross covariances: E_min=(Σ_i a_i√b_i)² / ε². One choice s_i²= ε² √b_i/(a_i Σ_j a_j√b_j). Proof: (Σ b_i/s_i²)(Σ a_i² s_i²) ≥ (Σ a_i√b_i)² by Cauchy; equality at these s_i.
+* Unknown correlations allowing the full P5.2 envelope with ρ=1: E_min=(Σ_i a_i^(2/3) b_i^(1/3))³/ε². Put S=Σ_i a_i^(2/3)b_i^(1/3); optimizer s_i= ε(b_i/a_i)^(1/3)/S. Proof: worst SD is Σ a_i s_i. Hölder yields S = Σ (b_i/s_i²)^(1/3)(a_i s_i)^(2/3) ≤ E^(1/3)(Σa_i s_i)^(2/3); equality at the given solution.
+* For fixed intermediate ρ, minimize the convex function Σ b_i/s_i² over s_i>0 and the convex quadratic constraint Vρ≤ε². Equal gains/weights have symmetric optimum by convexity, E_min=b a² n²[1+ρ(n−1)]/ε². Thus n² becomes n³ as correlation ambiguity grows from zero to one for fixed ε and equal stages. These are sharp **model-conditional** exponents, not unavoidable device dissipation or a proof of quantum/thermodynamic advantage. Stages with identically zero downstream gain may be eliminated from this output-only optimization if no other task constrains them.
+
+## P6.3 Bandwidth and propagation — conditional cut bound
+
+Suppose M≥2 equiprobable distinguishable remote messages must cross a cut necessary for the answer and be decoded with block error η. Fano gives I≥log₂ M−h₂(η)−η log₂(M−1), truncated below at 0. In an ideal band-limited power-constrained white Gaussian channel with capacity rate C=B log₂(1+P/N), asymptotic service time for reliable bits is bounded by information/C. For an explicit finite independent-use AWGN model with m real uses use I≤m log₂(1+SNR)/2; translate to time only with a specified uses/s and timing model. Finite-support waveforms need not be strictly band-limited, so do not claim the continuum asymptotic formula is an exact finite-block latency. For a causally required influence across distance ℓ, elapsed time ≥ℓ/v_max; combine by max unless a store-and-forward non-overlap assumption justifies addition. If the correct answer can be computed locally or messages are equivalent for the task, log₂ M is not the input size. A bounded digital model may have a wholly different channel.
+
+## P6.4 Setup, reset, calibration — conditional anchors
+
+For R repeated tasks with one shareable setup, K calibrations, one reset per trial and measured per-item costs, average energy is [E_setup+K E_cal+Σ_r(E_run,r+E_reset,r)]/R. Calibration frequency requires a drift model. Example: initial residual ≤d0, extra drift ≤v Δt, allowed local defect ≤d>d0 => permissible interval Δt≤(d−d0)/v when v>0; v=0 introduces no drift-mandated recalibration. This is a conservative guarantee, not a physical constant. For cold starts set R=1. Erasing an initially unbiased classical bit in a cyclic isothermal memory with symmetric degenerate logical states and no accessible side information transfers at least k_BT ln2 of heat to the bath in the ideal Landauer setting. A prepared known state need not pay this bound again; reversible computation is not automatically charged this per gate. If setup energy S>0 and per-use saving Δ>0 after all other charges, strict break-even occurs at R>S/Δ; no finite R if Δ≤0. Cooling, driving and maintenance belong in any measured system comparison.
+
+## P6.5 ADC/DAC, storage, communication — interface accounting and packing
+
+Distinguishing M task-inequivalent messages in one noiseless fixed-length symbol requires alphabet size ≥M, hence at least ceil(log₂ M) bits. In particular, covering an interval of length 2A by M scalar reconstruction balls of radius ε requires 2Mε≥2A, i.e. M≥ceil(A/ε) (A,ε>0). This is an information cut, not a per-conversion energy law. Record every representation crossing, logical bit width, transfer, store duration/refresh, reset, conversion and optional clean checkpoint. Explicitly model sharing/fanout: one cached conversion can serve multiple consumers; counting one per edge without that convention overcharges. No fixed joules/bit follows without a link/medium/controller model. Toy: two nodes cost 1 each on the alternative backend, 4 each digitally. Starting/ending digitally and paying 10 per cross, pure alternative costs 22, versus 8 digitally; pure kernel comparison reverses the true end-to-end ordering.
+
+## P6.6 End-to-end Pareto — definition, scope and falsification
+
+For each admissible implementation and schedule x record W(x)=(cold/warm energy, latency including tail, worst or distributional error under a named workload, throughput and failure probability as relevant). Pareto-minimize a named subvector, e.g. (E,L,ε); fallback and failed attempts count. Under additive energies and serial dependencies sum energies/times; simultaneous pipeline or overlap changes latency, typically to a resource-constrained schedule, not a sum of all node times. Critical paths and per-resource work/capacity give lower bounds, not automatic achievable latencies. A dominates B only on matched tasks and endpoints, under the same environment, with no worse costs and at least one strict improvement. Unknown device prices leave the frontier parametric. A scalarized loss may miss unsupported nondominated designs: (energy,time)=(0,4),(2,3),(4,0) has all three nondominated; the middle never minimizes a nonnegative nonzero weighted sum (check the two endpoints). Use explicit constrained/frontier search. Interface-independent mathematics: triangle, covariance positivity, packing and causality under stated interfaces. Device assumptions: temperature/noise architecture, achievable bandwidth/control, conversion prices, duty cycle, quality and costs of the digital baseline. There is no measured device Pareto frontier here.
+
+## Checkable illustrations and provenance
+
+P8 companion code computes the n=10 transient, sharp covariance endpoints, both optimal allocations for a four-stage unequal-sensitivity example, thermal growth ratio, capacity and width examples, and an actual finite simulated compiler frontier. For prior foundations, see [Nyquist's thermal-noise derivation (1928)](https://journals.aps.org/pr/abstract/10.1103/PhysRev.32.110), [Shannon's channel capacity (1948, Thm. 17)](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf), [Landauer (1961)](https://doi.org/10.1147/rd.53.0183), and [Bérut et al. on an explicit erasure experiment (2012)](https://www.nature.com/articles/nature10872). Nonnormal transient growth is classical; see [Trefethen's notes with examples](https://people.maths.ox.ac.uk/trefethen/outline2.pdf). Triangle inequalities, Lyapunov tubes, Fano, Hölder and thermodynamic bounds are not new. The submitted deliverable combines a covariance ambiguity class, exact resource allocations, and a compiler ledger as a reusable project-specific interface; no priority claim or new fundamental law.
