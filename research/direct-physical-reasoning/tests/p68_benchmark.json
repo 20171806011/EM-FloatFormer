@@ -78,6 +78,34 @@
     16
   ],
   "budgetChecks": 5076,
+  "loweringChecks": 25350,
+  "primitive_programs": [
+    [
+      "add",
+      "round"
+    ],
+    [
+      "mix",
+      "round"
+    ],
+    [
+      "scale",
+      "round"
+    ],
+    [
+      "relu",
+      "round"
+    ],
+    [
+      "matrix",
+      "round"
+    ],
+    [
+      "matrix",
+      "add",
+      "round"
+    ]
+  ],
   "certificateChecks": 270400,
   "largest_empirical_to_certificate_ratio": 1,
   "frontier_plan_energy_time_ticks": [
@@ -123,6 +151,13 @@
     "E": 41,
     "T": 30,
     "r": 0
+  },
+  "optional_dense_digital_fused": {
+    "E": 23,
+    "T": 15,
+    "r": 0,
+    "fusionChecks": 4225,
+    "tariff": "two dense affine calls at (9,6) each plus the original rectifier; larger rewrite library, not in 64 placement search"
   },
   "allAlternative": {
     "plan": "PPPPPP",
