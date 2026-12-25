@@ -1,0 +1,170 @@
+[
+  {
+    "id": "P5.1",
+    "title": "Lipschitz误差传播",
+    "status": "proved",
+    "evidence": "Scalar sharpness; whole-graph bound 270400 checks",
+    "limit": "full valid tube; real-arithmetic contract"
+  },
+  {
+    "id": "P5.2",
+    "title": "随机噪声与相关性",
+    "status": "proved",
+    "evidence": "Exact covariance ambiguity envelope, common-sign finite construction",
+    "limit": "scalar linear readout; nonlinear adaptive covariance unresolved"
+  },
+  {
+    "id": "P5.3",
+    "title": "非正规瞬态放大",
+    "status": "counterexample",
+    "evidence": "Jordan matrix first coordinate at n=10 is 15.49681956",
+    "limit": "Euclidean norm, fixed propagator"
+  },
+  {
+    "id": "P5.4",
+    "title": "鲁棒吸引域",
+    "status": "proved-sufficient",
+    "evidence": "Invariant ball and sharp asymptotic radius; global unlimited Gaussian counterexample",
+    "limit": "contraction on full ball, bounded disturbances"
+  },
+  {
+    "id": "P5.5",
+    "title": "量化及读出误差",
+    "status": "proved",
+    "evidence": "q/2 uniform rounding bound; clipping counterexample; matrix readout contract",
+    "limit": "no saturation; coordinatewise model"
+  },
+  {
+    "id": "P5.6",
+    "title": "置信度、拒识与数字回退",
+    "status": "proved+tested",
+    "evidence": "Interval gate: 3005 accepted, 1220 fallback; no wrong accepts",
+    "limit": "empirical counts only on stated grid; rigorous deterministic P5.1 radius"
+  },
+  {
+    "id": "P6.1",
+    "title": "热噪声与信噪比",
+    "status": "model-derived",
+    "evidence": "Boltzmann quadratic potential yields variance kBT/kappa",
+    "limit": "single classical equilibrium coordinate"
+  },
+  {
+    "id": "P6.2",
+    "title": "精度与能量的条件下界",
+    "status": "proved+tested",
+    "evidence": "Sharp n² to n³ equal-stage holding-energy transition, unequal 4-stage checks",
+    "limit": "holding energy not dissipated energy; fixed model"
+  },
+  {
+    "id": "P6.3",
+    "title": "带宽及传播延迟",
+    "status": "conditional-bound",
+    "evidence": "Fano cut, discrete independent Gaussian uses, asymptotic bandwidth and causal delay",
+    "limit": "message must cross specified link; not apparatus latency"
+  },
+  {
+    "id": "P6.4",
+    "title": "初始化/复位/校准成本",
+    "status": "conditional-bound",
+    "evidence": "Amortization, calibration under bounded drift and standard erasure scope",
+    "limit": "no universal per-op reset or calibrated overhead"
+  },
+  {
+    "id": "P6.5",
+    "title": "ADC/DAC与存储通信",
+    "status": "proved+counterexample",
+    "evidence": "Cover/packing and conversion dominance counterexample 22 vs 8",
+    "limit": "fixed-length message cut; energy requires tariffs"
+  },
+  {
+    "id": "P6.6",
+    "title": "端到端能耗延迟精度Pareto边界",
+    "status": "finite-model-exact",
+    "evidence": "6-point frontier, unsupported nondominated design example",
+    "limit": "finite named graph/tariffs; no hardware frontier"
+  },
+  {
+    "id": "P7.1",
+    "title": "计算图切分",
+    "status": "constructed+enumerated",
+    "evidence": "Binary DAG placement specification; six-node exhaustive 64 placements",
+    "limit": "explicit sharing/state conventions"
+  },
+  {
+    "id": "P7.2",
+    "title": "设备代价模型",
+    "status": "model+tested",
+    "evidence": "Typed tariff vector, switching and clean endpoints; ablation changes optimum",
+    "limit": "tariffs synthetic"
+  },
+  {
+    "id": "P7.3",
+    "title": "误差预算分配",
+    "status": "proved+tested",
+    "evidence": "Path/adjoint weights and nΔ error discretization gap; exact dyadic ticks",
+    "limit": "nonnegative Lipschitz bounds on valid reachable tube"
+  },
+  {
+    "id": "P7.4",
+    "title": "动态路由及回退",
+    "status": "proved+tested",
+    "evidence": "Energy/risk and clean fallback; grid average 41.839 vs 41 baseline",
+    "limit": "uniform grid workload; overhead assumed zero"
+  },
+  {
+    "id": "P7.5",
+    "title": "调度优化与近似保证",
+    "status": "proved+tested",
+    "evidence": "Exact chain DP matches exhaustive search at 5076 budgets; identical-processor list bound",
+    "limit": "no general heterogeneous ratio; no shared hidden resources"
+  },
+  {
+    "id": "P7.6",
+    "title": "公平基线与消融",
+    "status": "tested",
+    "evidence": "Ablations include transfer, fallback, stronger digital affine fusion",
+    "limit": "simulation; no measured digital/physical comparison"
+  },
+  {
+    "id": "P8.1",
+    "title": "类型化中间表示",
+    "status": "implemented-subset",
+    "evidence": "Dimensionless 2-vector IR; type, range and shape checks",
+    "limit": "not general proof checker"
+  },
+  {
+    "id": "P8.2",
+    "title": "算子到物理原语映射",
+    "status": "constructed+tested",
+    "evidence": "Mix, damping, offset, active map, ReLU and rounding; 25350 local checks",
+    "limit": "abstract primitive semantics and ideal ODE examples only"
+  },
+  {
+    "id": "P8.3",
+    "title": "可表达性与复杂度",
+    "status": "proved-restricted",
+    "evidence": "Affine closure/ReLU lower bound/piecewise affine, b≥k description bound",
+    "limit": "no universal computational lower bound"
+  },
+  {
+    "id": "P8.4",
+    "title": "编译正确性证明",
+    "status": "paper-proof+checks",
+    "evidence": "Structural induction; complete discrete checks on 4225 points",
+    "limit": "not mechanized; no device/JS implementation verification"
+  },
+  {
+    "id": "P8.5",
+    "title": "资源感知优化及反例",
+    "status": "counterexamples+tests",
+    "evidence": "Quantization boundary non-fusion, ignored bridges and clean-retained fallback",
+    "limit": "rewrite must preserve semantics or be separately recertified"
+  },
+  {
+    "id": "P8.6",
+    "title": "可执行参考编译器与端到端基准",
+    "status": "executed",
+    "evidence": "6-stage compiler, independent primitive execution, DP, fusion and bounds fixture",
+    "limit": "abstract V8 JavaScript run, no hardware"
+  }
+]
