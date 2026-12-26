@@ -1,0 +1,4 @@
+rational auxiliary check: theta 1/8 b 1/16 a 11/64 delta 1/65536
+finite-task Bayes risks 1/2 1/2 1/4 1/16 1/16 1/16
+embedded target risks 11/64 11/64 11/64 11534259/67108864 46136805/268435456 46136805/268435456 46136805/268435456
+all posterior and risk identities: PASS

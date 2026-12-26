@@ -1,0 +1,6 @@
+m 500 eps 1/100 active 137 log2 labels (floor) 83 sizes 7 5 3 H-m ln2 lower (micro-nats, floor) 1250437 D0 319/1750 D1 1257/12250 Dm 1527/24500 feasible True
+m 1100 eps 1/200 active 289 log2 labels (floor) 180 sizes 9 7 5 H-m ln2 lower (micro-nats, floor) 1730758 D0 439/2475 D1 4591/44550 Dm 5557/89100 feasible True
+m 4600 eps 1/1000 active 1167 log2 labels (floor) 741 sizes 27 15 11 H-m ln2 lower (micro-nats, floor) 126666 D0 2393/13800 D1 43219/419175 Dm 104591/1676700 feasible True
+m 9600 eps 1/2000 active 2425 log2 labels (floor) 1538 sizes 39 21 17 H-m ln2 lower (micro-nats, floor) 47989 D0 2023/11700 D1 37679/365040 Dm 25301/405600 feasible True
+m 20600 eps 1/4000 active 5191 log2 labels (floor) 3297 sizes 55 29 23 H-m ln2 lower (micro-nats, floor) 175615 D0 9781/56650 D1 3215807/31157500 Dm 3887163/62315000 feasible True
+PASS

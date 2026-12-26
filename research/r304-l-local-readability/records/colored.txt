@@ -1,0 +1,3 @@
+conditional cross checks 432 nonzero 144
+ideal residual second moment 38584069/225000000 exact match on all Fourier sets
+PASS

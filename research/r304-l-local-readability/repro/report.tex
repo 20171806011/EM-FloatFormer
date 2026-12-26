@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=22mm,bottom=22mm,headheight=23pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,longtable,array,calc,graphicx}
+\usepackage{xcolor,fancyhdr,titlesec,needspace,enumitem,etoolbox,tikz}
+\usepackage[unicode,colorlinks=true,bookmarksopen=true,bookmarksopenlevel=1]{hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont[Scale=.91]{Noto Sans Mono CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 0.65pt
+\definecolor{ink}{HTML}{152A3A}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{rust}{HTML}{A74723}
+\definecolor{dim}{HTML}{536674}
+\definecolor{pale}{HTML}{D9EDEA}
+\definecolor{rail}{HTML}{ADBFC3}
+\hypersetup{linkcolor=teal,urlcolor=teal,citecolor=teal,
+ pdftitle={记得最省，是否反而最难想起？——全局最优双库档案的局部可读性相变},
+ pdfauthor={EM-FloatFormer · R304-L 独立研究稿},
+ pdfsubject={二元信息论、局部读取与互补侧信息}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus .8pt minus .7pt}
+\setlength{\emergencystretch}{4em}
+\setlength{\tabcolsep}{5pt}
+\linespread{1.23}
+\renewcommand{\arraystretch}{1.16}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{1}
+\setlist{itemsep=2pt,topsep=3pt,leftmargin=1.9em,parsep=1pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{2pt}}
+\renewcommand{\contentsname}{目录}
+\titleformat{\section}{\sffamily\bfseries\color{teal}\fontsize{16.3}{22}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{ink}\fontsize{12}{17}\selectfont}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 1pt}{6pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt minus 1pt}{2pt}
+\preto\section{\Needspace{7\baselineskip}}
+\preto\subsection{\Needspace{5\baselineskip}}
+\AtBeginEnvironment{longtable}{\sffamily\small\setlength{\tabcolsep}{4.4pt}}
+\AtBeginEnvironment{verbatim}{\small}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}EM-FloatFormer\quad\textbar\quad R304-L}
+\fancyhead[R]{\sffamily\small\color{dim}双库档案的局部可读性}
+\fancyfoot[L]{\sffamily\footnotesize\color{dim}独立研究稿 \quad /\quad 2026 年 12 月}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rail}\leaders\hrule height .45pt\hfill}}
+\raggedbottom
+\widowpenalty=9000
+\clubpenalty=9000
+\displaywidowpenalty=9000
+\predisplaypenalty=9500
+\allowdisplaybreaks[1]
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\thispagestyle{empty}
+{\sffamily\bfseries\color{teal}\large EM-FloatFormer \quad / \quad R304-L\hfill \normalsize 独立研究稿}
+\par\vspace{1mm}{\color{teal}\hrule height 1.4pt}
+\vspace{11mm}
+{\sffamily\bfseries\fontsize{23}{30}\selectfont 记得最省，是否反而最难想起？\par}
+\vspace{2mm}
+{\sffamily\fontsize{16.8}{22}\selectfont\color{teal}全局最优双库档案的局部可读性相变\par}
+\vspace{5mm}
+{\sffamily\small\color{dim}2026 年 12 月 26 日\quad /\quad 研究标识\enspace R304-L/942faac06ec6\par}
+\vfill
+{\sffamily\bfseries\color{teal}零读与全读同时趋优时的误码率}\par
+\begin{center}
+\begin{tikzpicture}[x=2.20cm,y=1cm,every node/.style={font=\sffamily\small,text=ink}]
+\draw[rail,line width=0.7pt] (0,0)--(7,0);
+\fill[pale] (0.7379,-.12) rectangle (4.825,.12);
+\draw[teal,line width=2.1pt] (0.7379,0)--(4.825,0);
+\foreach \x/\v in {.5/6,1.5/7,2.5/8,3.5/9,4.5/10,5.5/11,6.5/12}{
+  \draw[rail] (\x,-.24)--(\x,-.33);
+  \node[font=\sffamily\footnotesize,text=dim,anchor=north] at (\x,-.35){\v\%};}
+\draw[ink] (.7379,0)--(.7379,.51);
+\fill[ink] (.7379,0)circle(2.1pt);
+\node[align=center,anchor=south] at (.7379,.54){全读\\\textbf{6.238\%}};
+\node[align=center,text=teal,anchor=south] at (2.8,.29){\textbf{相差 4.087 个百分点}};
+\draw[teal] (4.825,0)--(4.825,.51);
+\fill[teal] (4.825,0)circle(2.5pt);
+\node[align=center,text=teal,anchor=south] at (4.78,.54){任意固定正深度\\\textbf{10.325\%}};
+\draw[rust] (6.1976,0)--(6.1976,.51);
+\draw[rust,line width=1.2pt] (6.1976,0)circle(2.3pt);
+\node[align=center,text=rust,anchor=south] at (6.36,.54){双翻转候选\\\textbf{11.698\%}};
+\end{tikzpicture}
+\end{center}
+{\sffamily\small\color{dim}绿色线段是先收紧档案松弛、再增加固定读数时的精确损失。右端空心点为被推翻的候选。}\par
+\vfill
+{\sffamily\bfseries\color{teal}摘要}\par
+% ABSTRACT
+\vfill
+{\color{rail}\hrule height .5pt}
+{\sffamily\footnotesize\color{dim}二元信息论\quad / \quad 自适应决策树\quad / \quad 有限长度编码\hfill 证明与 CPU 复核程序随稿附送}
+\clearpage
+\tableofcontents
+\vfill
+{\sffamily\bfseries\color{teal}阅读提示}\par
+只看两个极限时，可先读第 1 至 3 节，再读第 4.1 节和第 5 节。用 $L=0$ 即可证明正间隙，较强数值需要第 4.2 节。精确值见第 6、7 节，其中第 6.6 节为可选的独立复核。增长读数的倒数下界见第 8.5、8.6 节。临界区见第 9.5 至 9.10 节。整块和窗口访问的首项见第 9 节和第 10.7 至 10.11 节，配对方案的独立封存代价见第 10.6 节。\par
+{\sffamily\bfseries\color{teal}符号速查}\par
+$D_0$、$D_k$、$D_n$ 分别表示同一档案在零读、局部读、全读时的最优错误。$g_n$ 记录两个端点离最优折中的最大偏差。$\varepsilon$ 限制该偏差，$\tau$ 限制局部读相对 $b$ 的附加损失。$K^*$ 计满足要求的最少原始位读取次数。\par
+\vfill
+\clearpage
+% BODY
+\end{document}

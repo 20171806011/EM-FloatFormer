@@ -1,0 +1,4 @@
+conditional entropy margin [0.003014266292674004, 0.003014266292674087] mutual information margin [0.031266270155686428, 0.031266270155686429]
+bilateral loss cells 12 permutation path checks 19200
+completion checks 25056 changed paths 336 second moments 360 hits 3216
+PASS

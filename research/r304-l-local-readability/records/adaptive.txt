@@ -1,0 +1,6 @@
+conditional rank checks, marked decompositions 640 80
+cross checks 864 nonzero 736 off-path terms 64
+adaptive ideal residual 29767461703/159521484375 exact agreement
+shortlist loss by rank 0 1897904/47265625 301568/47265625
+capped loss by rank 7044/378125 1897904/47265625 301568/47265625
+PASS

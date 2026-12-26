@@ -1,0 +1,3 @@
+25 finite tests, positive optimal values 19 edge checks 1318
+stopped scores, path optimality and biased edge comparison: PASS
+PASS

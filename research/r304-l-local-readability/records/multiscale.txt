@@ -1,0 +1,5 @@
+all interpolation and integral constants: PASS
+signed/positive pair identities: PASS
+two correlated adaptive paths, independent output conditional on center: PASS
+degree multiplication: PASS
+PASS
