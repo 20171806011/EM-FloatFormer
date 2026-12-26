@@ -1,0 +1,168 @@
+{
+  "id": "A72-D4-v1",
+  "scope": "Synthetic discrete finite alphabets only. No device or field inference. No actual I/Q, model, training, repository write or release.",
+  "theory_a": {
+    "ref": "research/theory-a-minimum-memory",
+    "commit": "55aa37bb23cc89b21564b813efc8e8e6d6e1a251",
+    "source_zip": "910871300ea2e311d794340b1a8ce740348759f1859597d7768c4d6f5459c88f",
+    "solver_sha256": "135dbd7c2fde734c8dbd28c8fcfc876395cafba2a2a13d62685a0f5b8fb6d7a9"
+  },
+  "source": {
+    "alphabet": [
+      "00",
+      "01",
+      "10",
+      "11"
+    ],
+    "class": "one common class",
+    "prior": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "tiers": [
+      "H",
+      "L"
+    ],
+    "tier_prior": [
+      "1/2",
+      "1/2"
+    ],
+    "channel": "x=(tier g,index j). P(x|theta)=P(g)*u_g[(theta-j) mod 4]. u_g=[(1+3t)/4,(1-t)/4+d,(1-t)/4-d,(1-t)/4]. Hence p(theta|g,j) is the cyclic shift, P(g,j)=P(g)/4. H-only control uses P(H)=1.",
+    "primary": {
+      "H": [
+        "3/4",
+        "0"
+      ],
+      "L": [
+        "1/16",
+        "0"
+      ]
+    },
+    "independence": "Product channel for two positions, same law and full Cartesian support. No empirical mother groups. Each complete table is one synthetic scenario. Exact enumeration, no IID confidence interval. Repeated words, delayed questions, actions and replays do not add independent samples."
+  },
+  "timing": "Encode once for each input word, deterministically, then seal and discard the input. Decoder sees the label, position and delayed question only in exhibited policies. In lower bounds allow the complete pair of questions J. No auxiliary state. No access to input or label-conditioned oracle.",
+  "score": {
+    "queries": {
+      "first": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "second": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "xor": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    "actions": [
+      "0",
+      "1",
+      "refuse"
+    ],
+    "match": 0,
+    "miss": 1,
+    "refuse": "7/16",
+    "risk": "c=posterior mean of loss; r=c-min over all three actions separately for each observation/question; expectation only over the decoder's randomization. No filtering of refusals.",
+    "gates": [
+      "1/4",
+      "7/24"
+    ],
+    "primary_gate": "1/4",
+    "gates_origin": "Theory A finite examples only. No operational threshold is inferred.",
+    "rules": [
+      "single",
+      "pos2",
+      "avg2"
+    ],
+    "criterion": "Non-strict <= D for every word and every question vector. single: n=1. pos2: n=2, every position. avg2: n=2, arithmetic average over positions per word and question vector. Prior mean across words and uniform delayed questions for diagnostics only.",
+    "denominators": {
+      "primary_and_each_holdout": {
+        "single": [
+          8,
+          3,
+          1
+        ],
+        "pos2": [
+          64,
+          9,
+          2
+        ],
+        "avg2": [
+          64,
+          9,
+          1
+        ]
+      },
+      "H_only": {
+        "single": [
+          4,
+          3,
+          1
+        ],
+        "pos2": [
+          16,
+          9,
+          2
+        ],
+        "avg2": [
+          16,
+          9,
+          1
+        ]
+      },
+      "legend": "distinct words, all question vectors per word, scalar gates per vector. One-query control uses a single vector. Fractions computed exactly; fixed bits are ceil(log2 K), 0 when K=1."
+    }
+  },
+  "candidate_capacity_labels": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    16
+  ],
+  "candidate_fixed_bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "candidate_origin": "Predeclared mathematical candidate capacities, not existing physical configurations. Three labels is a non-power-of-two control.",
+  "comparators": [
+    "inventory N for full index (upper only)",
+    "ceil(N/alpha) where alpha is largest feasible label size under exactly the same rule",
+    "strong support only, with its own exact cap; corroborates weighted/restricted counting",
+    "pair conflict or higher-order obstruction when needed + executable cover",
+    "single common class only / retain only first question bit / upper by freely indexing every observation"
+  ],
+  "predefined_policy": "Use constant refuse if all risks under it pass; otherwise use the four j's (product pair for pos2), answering the corresponding queried bit and refusing position 2 for avg2. Extra cap witnesses may mix answer for index j with weight 5/12 and refuse otherwise in first position, always refuse second. Exact lower via a fixed common query per conflicting pair and a 1/2-1/2 adversary. A witness failure must be reported as unresolved unless covered by another exact proof.",
+  "controls": {
+    "H_only": "drop L and renormalize",
+    "class_only": "one constant target 0, all positions",
+    "one_bit": "first bit only",
+    "refusal": "change cost from 7/16 to 3/8 on primary, all else fixed",
+    "boundary": "H=63/100,L=1/16,no asymmetry, same tasks, snap both t to nearest 1/8 (half up) as deliberately lossy foil at D=1/4",
+    "grid": "On exact primary and each blind group, quantize base u to denominator 1024 by floor and allocate leftovers to largest remainder, ties in base order, then rotate. Bound change to each excess by 2*max TV. Certify exclusions on lower-D > 2*max TV and upper certificates on D-upper >= 2*max TV, or label as exact-grid-only. Exact table is authoritative."
+  },
+  "blind": {
+    "count": 2,
+    "construction": "Before solving use OS entropy (secrets) for random order of disjoint strata and independently sample H integer/100 from 72..74 or 52..59, L integer/100 from 3..10; each tier d independently from {-3,-1,1,3}/2000. Commit sealed files using SHA-256. Two complete tables, all rows unique inside each; random order concealed until solver, scorer and independent verification code are sealed. Deliberate stratification, no population claim.",
+    "algorithm": "Run isolated independent evaluator with only frozen protocol, held-out exact channel and scoring definitions, no solver results or training tables. Commit its output before disclosing inputs to main implementation. No retuning, replacements, repeated independent counts, or favourable selection. Replays explicitly marked. A failure invalidates the corresponding claim."
+  },
+  "decision": {
+    "mathematical": "Exclude only when a verified lower bound strictly exceeds candidate labels. A certificate at equality with D is feasible. Call a gain over uniform counting only when ceil(N/alpha)<=candidate<K, robust to 2TV and verified in the corresponding blind stratum. If the restricted count suffices, report that equivalence, and if fine grid or loss changes the conclusion retain counterexample.",
+    "operational": "Require an externally frozen risk table or certified uncertainty set, thresholds, support, complete independent groups, and trustworthy candidate state count or reachable decoding evidence. Missing any necessary bridge => no real candidate is excluded or validated. No conversion to floating slots. No score claims on live inputs. No actual acquisition or training.",
+    "stop": "CPU budget 900 seconds in aggregate; sequential, no GPU. Stop early with best rigorous certificates at limit. No paid resources, no writes to any existing repository or other task."
+  }
+}

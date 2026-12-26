@@ -1,0 +1,31 @@
+{
+  "case": "A72-D4-v1",
+  "scope": "Finite discrete synthetic case, no actual I/Q data or system claims.",
+  "utc_day": "2026-12-26",
+  "stage": "CPU process times for mathematical verification, not elapsed wall clock. Children included in study and clean replay. No repeated combinations counted as independent data.",
+  "runtime": {
+    "agent": "Codex (GPT-6 family), one delegated task",
+    "additional_model_agents": 0,
+    "model_variant_effort": "no independently verified service-tier or exact deployment identifier",
+    "algorithm_independence": "separate mathematical constructions and sequential standalone Python subprocesses, one author, no outside blind reviewer, no security isolation claim",
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "cpu_limit_seconds": 900,
+    "gpu": false,
+    "paid_expansion": false,
+    "models_trained": false,
+    "repository_writes": false,
+    "public_release": false
+  },
+  "cpu_seconds": {
+    "input_seal": 0.049644568,
+    "main_study_with_archived_solver": 2.199404941,
+    "frontier_first": 0.203053946,
+    "first_standalone_verifier": 0.906274798,
+    "first_csv_export": 0.091227814,
+    "full_clean_replay_including_two_verifications_and_archived_solver": 4.077534501,
+    "restricted_check": 0.057929172
+  },
+  "exclusions": "Separate report typesetting, ZIP compression, connector calls, and final package QA are not part of the sum. Logs report process clock observations near process termination. They are not a machine-wide accounting of all activity. The final handoff reports additional QA separately.",
+  "cpu_seconds_observed_subtotal": 7.58506974
+}

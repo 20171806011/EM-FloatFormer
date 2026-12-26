@@ -1,0 +1,29 @@
+{
+  "repository": "20171806011/EM-FloatFormer",
+  "branch": "research/theory-a-minimum-memory",
+  "commit": "55aa37bb23cc89b21564b813efc8e8e6d6e1a251",
+  "url": "https://github.com/20171806011/EM-FloatFormer/commit/55aa37bb23cc89b21564b813efc8e8e6d6e1a251",
+  "checked": [
+    "Read-only GitHub compare of branch to itself, then fetch_commit and fetch_file at resolved commit",
+    "Recompute Git blob identifiers on local archive and files and match returned GitHub identifiers",
+    "SHA-256 on local matching bytes. No repository writes, no repeated archiving."
+  ],
+  "files": {
+    "EMFA_repro.zip": {
+      "git_blob_sha1": "30575a7f75dca52dc25ad002f3185543fb682a50",
+      "sha256": "910871300ea2e311d794340b1a8ce740348759f1859597d7768c4d6f5459c88f"
+    },
+    "EMFA_A.pdf": {
+      "git_blob_sha1": "4e5c68f5385592b29c4ddfb144d36f3920b533fd",
+      "sha256": "164834f7e7f743f97f3919c231728a3a5d03956321a75f515427e6b14850e9ea"
+    },
+    "EMFA_A.typ": {
+      "git_blob_sha1": "01620b881daa9a8e45f2e80a93baf745f276a158",
+      "sha256": "00856cb028a4f536ce9d6d160394892f01f550bb25febda7ea92aff3ca375f7f"
+    },
+    "EMFA_exact.py": {
+      "git_blob_sha1": "297e81565a234f2494d9d976efcbefd71088511d",
+      "sha256": "135dbd7c2fde734c8dbd28c8fcfc876395cafba2a2a13d62685a0f5b8fb6d7a9"
+    }
+  }
+}

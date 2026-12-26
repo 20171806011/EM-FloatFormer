@@ -1,0 +1,56 @@
+main_grid1024 OK
+main OK
+B1_grid1024 OK
+B1 OK
+B2_grid1024 OK
+B2 OK
+H_only OK
+one_bit OK
+class_only OK
+cheaper_refusal OK
+near_boundary OK
+snapped OK
+All checks complete {'scored_scalars_rechecking_replays_included': 40232, 'maximal_policy_checks': 355, 'independent_witnesses': 174, 'threshold_rule_cells': 66, 'risk_curve_entries': 18}
+CPU 1.237969616
+CPU verify 1.251308
+main [('1/4', 'single', 4, 5, 2, '1/32'), ('1/4', 'pos2', 16, 25, 3, '1/32'), ('1/4', 'avg2', 4, 52, 2, '11/64'), ('7/24', 'single', 4, 5, 2, '1/32'), ('7/24', 'pos2', 16, 25, 3, '1/32'), ('7/24', 'avg2', 4, 52, 2, '11/64')]
+H_only [('1/4', 'single', 4, 1, 4, '0'), ('1/4', 'pos2', 16, 1, 16, '0'), ('1/4', 'avg2', 4, 4, 4, '5/32'), ('7/24', 'single', 4, 1, 4, '0'), ('7/24', 'pos2', 16, 1, 16, '0'), ('7/24', 'avg2', 4, 4, 4, '5/32')]
+class_only [('1/4', 'single', 1, 8, 1, '0'), ('1/4', 'pos2', 1, 64, 1, '0'), ('1/4', 'avg2', 1, 64, 1, '0'), ('7/24', 'single', 1, 8, 1, '0'), ('7/24', 'pos2', 1, 64, 1, '0'), ('7/24', 'avg2', 1, 64, 1, '0')]
+one_bit [('1/4', 'single', 2, 6, 2, '1/32'), ('1/4', 'pos2', 4, 36, 2, '1/32'), ('1/4', 'avg2', 2, 56, 2, '11/64'), ('7/24', 'single', 2, 6, 2, '1/32'), ('7/24', 'pos2', 4, 36, 2, '1/32'), ('7/24', 'avg2', 2, 56, 2, '11/64')]
+cheaper_refusal [('1/4', 'single', 1, 8, 1, '1/4'), ('1/4', 'pos2', 1, 64, 1, '1/4'), ('1/4', 'avg2', 1, 64, 1, '1/4'), ('7/24', 'single', 1, 8, 1, '1/4'), ('7/24', 'pos2', 1, 64, 1, '1/4'), ('7/24', 'avg2', 1, 64, 1, '1/4')]
+near_boundary [('1/4', 'single', 4, 5, 2, '1/32'), ('1/4', 'pos2', 16, 25, 3, '1/32'), ('1/4', 'avg2', 4, 52, 2, '227/1600')]
+snapped [('1/4', 'single', 1, 8, 1, '1/4'), ('1/4', 'pos2', 1, 64, 1, '1/4'), ('1/4', 'avg2', 1, 64, 1, '1/4')]
+blind output sealed {'B1': 'ee8ad6f422ad09fb62c229b0d2c7135044d1be5f3c9664a9f87d9be498ce3af5', 'B2': '521d0bac41a62b201544b7d55d287e76ba003b0c001fcc0bfb812dd70a910d8e'}
+B1 [('1/4', 'single', 4, 5, 2, '33/1000'), ('1/4', 'pos2', 16, 25, 3, '33/1000'), ('1/4', 'avg2', 4, 52, 2, '21/125'), ('7/24', 'single', 4, 5, 2, '33/1000'), ('7/24', 'pos2', 16, 25, 3, '33/1000'), ('7/24', 'avg2', 4, 52, 2, '21/125')]
+B2 [('1/4', 'single', 1, 8, 1, '209/1000'), ('1/4', 'pos2', 1, 64, 1, '209/1000'), ('1/4', 'avg2', 1, 64, 1, '209/1000'), ('7/24', 'single', 1, 8, 1, '209/1000'), ('7/24', 'pos2', 1, 64, 1, '209/1000'), ('7/24', 'avg2', 1, 64, 1, '209/1000')]
+main independent family, K, alpha, uniform bound, grid certificates OK
+H_only independent family, K, alpha, uniform bound, grid certificates OK
+B1 independent family, K, alpha, uniform bound, grid certificates OK
+B2 independent family, K, alpha, uniform bound, grid certificates OK
+archived single-position solver agreements 16
+total process plus children CPU 1.625885209
+CPU run 1.644049
+{'single': ['5/16', '5/16', '5/16', '5/176', '0', '0'], 'pos2': ['5/16', '5/16', '5/16', '5/16', '5/16', '5/176'], 'avg2': ['5/16', '5/16', '5/16', '15/88', '5/32', '5/176']}
+dual certificates verified {'single_H_pairs': 6, 'all_HH_pairs': 120, 'differ_both': 72, 'H_vs_L_n1': 16, 'H_vs_L_n2': 256, 'size4_subsets': 1820, 'size5_subsets': 4368, 'wrong_row_or_column': 288, 'correct_row_or_column_all_Q': 72}
+CPU 0.140249328
+CPU frontier 0.148108
+summary, candidate verdicts, risk rows, assignments, decoder rows 66 396 244 2792 1595 CPU 0.046187134
+CPU tables 0.053475
+main_grid1024 OK
+main OK
+B1_grid1024 OK
+B1 OK
+B2_grid1024 OK
+B2 OK
+H_only OK
+one_bit OK
+class_only OK
+cheaper_refusal OK
+near_boundary OK
+snapped OK
+All checks complete {'scored_scalars_rechecking_replays_included': 40232, 'maximal_policy_checks': 355, 'independent_witnesses': 174, 'threshold_rule_cells': 66, 'risk_curve_entries': 18}
+CPU 0.907672142
+CPU verify 0.916197
+byte identical 30 files
+archived solver rerun True
+total CPU 4.077534501

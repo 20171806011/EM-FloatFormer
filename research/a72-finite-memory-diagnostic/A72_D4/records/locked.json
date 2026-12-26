@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-26T09:23:18.705158+00:00",
+  "sha256": {
+    "scripts/main.py": "8cf2a0b0dd4f832b7b3b4cab01a51410f5345cfa6c60ddcb1bb6c9abf205a6f6",
+    "scripts/score.py": "a39c48bf511872897df205fe2a0abc1b723303f168e0809c5c2b8c88fd40fa4a",
+    "scripts/blind.py": "bfd6089682411973e2f7127a9e15a4139dbb6738ed0a0233daa4f3d5436f5225",
+    "scripts/run.py": "18284a4a39da126aa11cc6a93b309e72e4746a5f6e57b7437dd81c2bac9240e2",
+    "scripts/seal.py": "6cc795e677e0a06d61ea25e0c3489585e3e4ee36704d4b28ceae5586c851df5a",
+    "protocol.json": "02e54a5aadb27b1190beeb71fabd6b9c7abd6e4e7fcfaf4479c70a90cc8d87f9"
+  }
+}

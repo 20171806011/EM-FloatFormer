@@ -1,0 +1,4 @@
+H-only restrictions of all 4-label stationary maps {'failure_on_H_diagonal': 232, 'injective_on_H': 24}
+restricted two-first-bits scheme: 4 outputs, optimal worst average 5/16 by collision + constant refuse
+deterministic 4-label unrestricted minimum 11/64, randomized 15/88, gap 1/704; action-pair checks 648
+CPU 0.057929172

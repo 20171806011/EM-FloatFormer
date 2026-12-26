@@ -1,0 +1,1086 @@
+{
+  "channel": [
+    [
+      "13/32",
+      "1/32",
+      "1/32",
+      "1/32",
+      "19/128",
+      "15/128",
+      "15/128",
+      "15/128"
+    ],
+    [
+      "1/32",
+      "13/32",
+      "1/32",
+      "1/32",
+      "15/128",
+      "19/128",
+      "15/128",
+      "15/128"
+    ],
+    [
+      "1/32",
+      "1/32",
+      "13/32",
+      "1/32",
+      "15/128",
+      "15/128",
+      "19/128",
+      "15/128"
+    ],
+    [
+      "1/32",
+      "1/32",
+      "1/32",
+      "13/32",
+      "15/128",
+      "15/128",
+      "15/128",
+      "19/128"
+    ]
+  ],
+  "checks": [
+    {
+      "D": "1/4",
+      "K": 1,
+      "N": 8,
+      "alpha": 8,
+      "audit": {
+        "attainment": {
+          "excess": [
+            "0"
+          ],
+          "queries": [
+            0
+          ],
+          "word": [
+            0
+          ],
+          "z": 0
+        },
+        "histogram": {
+          "0": 8
+        },
+        "prior_mean_excess": "0",
+        "prior_mean_raw": 0.0,
+        "prior_refuse_rate": "0",
+        "scalar_denominator": 8,
+        "worst": "0",
+        "worst_mean": "0",
+        "worst_position": "0"
+      },
+      "bits": 0,
+      "candidates": {
+        "1": "lookup_feasible",
+        "16": "lookup_feasible",
+        "2": "lookup_feasible",
+        "3": "lookup_feasible",
+        "4": "lookup_feasible",
+        "8": "lookup_feasible"
+      },
+      "clique": [
+        [
+          0
+        ]
+      ],
+      "coarse": 1,
+      "core_cap": 4,
+      "core_count": 1,
+      "core_proofs": [],
+      "core_size": 4,
+      "decoder": [
+        [
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        ]
+      ],
+      "encoding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "family": [
+        {
+          "decoder": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "size": 8,
+          "word_mask": "0xff",
+          "worst": "0"
+        }
+      ],
+      "lower": null,
+      "pair_proofs": [],
+      "rule": "single"
+    },
+    {
+      "D": "1/4",
+      "K": 1,
+      "N": 64,
+      "alpha": 64,
+      "audit": {
+        "attainment": {
+          "excess": [
+            "0",
+            "0"
+          ],
+          "queries": [
+            0,
+            0
+          ],
+          "word": [
+            0,
+            0
+          ],
+          "z": 0
+        },
+        "histogram": {
+          "0": 128
+        },
+        "prior_mean_excess": "0",
+        "prior_mean_raw": 0.0,
+        "prior_refuse_rate": "0",
+        "scalar_denominator": 128,
+        "worst": "0",
+        "worst_mean": "0",
+        "worst_position": "0"
+      },
+      "bits": 0,
+      "candidates": {
+        "1": "lookup_feasible",
+        "16": "lookup_feasible",
+        "2": "lookup_feasible",
+        "3": "lookup_feasible",
+        "4": "lookup_feasible",
+        "8": "lookup_feasible"
+      },
+      "clique": [
+        [
+          0,
+          0
+        ]
+      ],
+      "coarse": 1,
+      "core_cap": 16,
+      "core_count": 1,
+      "core_proofs": [],
+      "core_size": 16,
+      "decoder": [
+        [
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        ]
+      ],
+      "encoding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "family": [
+        {
+          "decoder": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "size": 64,
+          "word_mask": "0xffffffffffffffff",
+          "worst": "0"
+        }
+      ],
+      "lower": null,
+      "pair_proofs": [],
+      "rule": "pos2"
+    },
+    {
+      "D": "1/4",
+      "K": 1,
+      "N": 64,
+      "alpha": 64,
+      "audit": {
+        "attainment": {
+          "excess": [
+            "0",
+            "0"
+          ],
+          "queries": [
+            0,
+            0
+          ],
+          "word": [
+            0,
+            0
+          ],
+          "z": 0
+        },
+        "histogram": {
+          "0": 64
+        },
+        "prior_mean_excess": "0",
+        "prior_mean_raw": 0.0,
+        "prior_refuse_rate": "0",
+        "scalar_denominator": 64,
+        "worst": "0",
+        "worst_mean": "0",
+        "worst_position": "0"
+      },
+      "bits": 0,
+      "candidates": {
+        "1": "lookup_feasible",
+        "16": "lookup_feasible",
+        "2": "lookup_feasible",
+        "3": "lookup_feasible",
+        "4": "lookup_feasible",
+        "8": "lookup_feasible"
+      },
+      "clique": [
+        [
+          0,
+          0
+        ]
+      ],
+      "coarse": 1,
+      "core_cap": 16,
+      "core_count": 1,
+      "core_proofs": [],
+      "core_size": 16,
+      "decoder": [
+        [
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        ]
+      ],
+      "encoding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "family": [
+        {
+          "decoder": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "size": 64,
+          "word_mask": "0xffffffffffffffff",
+          "worst": "0"
+        }
+      ],
+      "lower": null,
+      "pair_proofs": [],
+      "rule": "avg2"
+    },
+    {
+      "D": "7/24",
+      "K": 1,
+      "N": 8,
+      "alpha": 8,
+      "audit": {
+        "attainment": {
+          "excess": [
+            "0"
+          ],
+          "queries": [
+            0
+          ],
+          "word": [
+            0
+          ],
+          "z": 0
+        },
+        "histogram": {
+          "0": 8
+        },
+        "prior_mean_excess": "0",
+        "prior_mean_raw": 0.0,
+        "prior_refuse_rate": "0",
+        "scalar_denominator": 8,
+        "worst": "0",
+        "worst_mean": "0",
+        "worst_position": "0"
+      },
+      "bits": 0,
+      "candidates": {
+        "1": "lookup_feasible",
+        "16": "lookup_feasible",
+        "2": "lookup_feasible",
+        "3": "lookup_feasible",
+        "4": "lookup_feasible",
+        "8": "lookup_feasible"
+      },
+      "clique": [
+        [
+          0
+        ]
+      ],
+      "coarse": 1,
+      "core_cap": 4,
+      "core_count": 1,
+      "core_proofs": [],
+      "core_size": 4,
+      "decoder": [
+        [
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        ]
+      ],
+      "encoding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "family": [
+        {
+          "decoder": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "size": 8,
+          "word_mask": "0xff",
+          "worst": "0"
+        }
+      ],
+      "lower": null,
+      "pair_proofs": [],
+      "rule": "single"
+    },
+    {
+      "D": "7/24",
+      "K": 1,
+      "N": 64,
+      "alpha": 64,
+      "audit": {
+        "attainment": {
+          "excess": [
+            "0",
+            "0"
+          ],
+          "queries": [
+            0,
+            0
+          ],
+          "word": [
+            0,
+            0
+          ],
+          "z": 0
+        },
+        "histogram": {
+          "0": 128
+        },
+        "prior_mean_excess": "0",
+        "prior_mean_raw": 0.0,
+        "prior_refuse_rate": "0",
+        "scalar_denominator": 128,
+        "worst": "0",
+        "worst_mean": "0",
+        "worst_position": "0"
+      },
+      "bits": 0,
+      "candidates": {
+        "1": "lookup_feasible",
+        "16": "lookup_feasible",
+        "2": "lookup_feasible",
+        "3": "lookup_feasible",
+        "4": "lookup_feasible",
+        "8": "lookup_feasible"
+      },
+      "clique": [
+        [
+          0,
+          0
+        ]
+      ],
+      "coarse": 1,
+      "core_cap": 16,
+      "core_count": 1,
+      "core_proofs": [],
+      "core_size": 16,
+      "decoder": [
+        [
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        ]
+      ],
+      "encoding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "family": [
+        {
+          "decoder": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "size": 64,
+          "word_mask": "0xffffffffffffffff",
+          "worst": "0"
+        }
+      ],
+      "lower": null,
+      "pair_proofs": [],
+      "rule": "pos2"
+    },
+    {
+      "D": "7/24",
+      "K": 1,
+      "N": 64,
+      "alpha": 64,
+      "audit": {
+        "attainment": {
+          "excess": [
+            "0",
+            "0"
+          ],
+          "queries": [
+            0,
+            0
+          ],
+          "word": [
+            0,
+            0
+          ],
+          "z": 0
+        },
+        "histogram": {
+          "0": 64
+        },
+        "prior_mean_excess": "0",
+        "prior_mean_raw": 0.0,
+        "prior_refuse_rate": "0",
+        "scalar_denominator": 64,
+        "worst": "0",
+        "worst_mean": "0",
+        "worst_position": "0"
+      },
+      "bits": 0,
+      "candidates": {
+        "1": "lookup_feasible",
+        "16": "lookup_feasible",
+        "2": "lookup_feasible",
+        "3": "lookup_feasible",
+        "4": "lookup_feasible",
+        "8": "lookup_feasible"
+      },
+      "clique": [
+        [
+          0,
+          0
+        ]
+      ],
+      "coarse": 1,
+      "core_cap": 16,
+      "core_count": 1,
+      "core_proofs": [],
+      "core_size": 16,
+      "decoder": [
+        [
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ],
+          [
+            [
+              "1",
+              "0",
+              "0"
+            ]
+          ]
+        ]
+      ],
+      "encoding": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "family": [
+        {
+          "decoder": [
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "1",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "size": 64,
+          "word_mask": "0xffffffffffffffff",
+          "worst": "0"
+        }
+      ],
+      "lower": null,
+      "pair_proofs": [],
+      "rule": "avg2"
+    }
+  ],
+  "name": "class_only",
+  "prior": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/4"
+  ],
+  "queries": [
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "reject": "7/16",
+  "rows": [
+    {
+      "c": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "mass": "1/8",
+      "posterior": [
+        "13/16",
+        "1/16",
+        "1/16",
+        "1/16"
+      ],
+      "r": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "x": 0
+    },
+    {
+      "c": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "mass": "1/8",
+      "posterior": [
+        "1/16",
+        "13/16",
+        "1/16",
+        "1/16"
+      ],
+      "r": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "x": 1
+    },
+    {
+      "c": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "mass": "1/8",
+      "posterior": [
+        "1/16",
+        "1/16",
+        "13/16",
+        "1/16"
+      ],
+      "r": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "x": 2
+    },
+    {
+      "c": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "mass": "1/8",
+      "posterior": [
+        "1/16",
+        "1/16",
+        "1/16",
+        "13/16"
+      ],
+      "r": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "x": 3
+    },
+    {
+      "c": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "mass": "1/8",
+      "posterior": [
+        "19/64",
+        "15/64",
+        "15/64",
+        "15/64"
+      ],
+      "r": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "x": 4
+    },
+    {
+      "c": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "mass": "1/8",
+      "posterior": [
+        "15/64",
+        "19/64",
+        "15/64",
+        "15/64"
+      ],
+      "r": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "x": 5
+    },
+    {
+      "c": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "mass": "1/8",
+      "posterior": [
+        "15/64",
+        "15/64",
+        "19/64",
+        "15/64"
+      ],
+      "r": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "x": 6
+    },
+    {
+      "c": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "mass": "1/8",
+      "posterior": [
+        "15/64",
+        "15/64",
+        "15/64",
+        "19/64"
+      ],
+      "r": [
+        [
+          0,
+          "1",
+          "7/16"
+        ]
+      ],
+      "x": 7
+    }
+  ]
+}
