@@ -1,0 +1,22 @@
+{
+  "version": "B73-F1",
+  "target": [0,1,2],
+  "label_mass": {"u":33,"v":6,"w":1},
+  "target_conditional_weights": {"u":[14,4,2],"v":[4,8,8],"w":[15,2,3]},
+  "columns": ["A","B","C","D"],
+  "alphabet": [0,1],
+  "bernoulli_one": {
+    "A": {"base":[11,10,9],"shift":[8,9,8],"den":20},
+    "B": {"base":[10,9,11],"shift":[9,-8,-8],"den":20},
+    "C": {"base":[10,14,6],"shift":[0,0,0],"den":20},
+    "D": {"base":[1,10,2],"shift":[0,0,0],"den":200}
+  },
+  "shared_by_world": {"I":[],"H":["u","v","w"],"R":["w"]},
+  "budget":3,
+  "cost_endpoints":["7/200","1/20"],
+  "reject_below":"3/5",
+  "mass_breaks":["1/100","1/10"],
+  "fixed_order":["A","B","C"],
+  "negative_control_quantum":"1/16",
+  "business_key":"EMF-B71-r3-7255afed-reference-stop-certificate"
+}

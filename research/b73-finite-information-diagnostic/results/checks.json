@@ -1,0 +1,21 @@
+{
+  "D": 1280000000,
+  "atoms": 432,
+  "branches": 1368,
+  "checked_ordered_prefixes": 2232,
+  "enclosures": 6534,
+  "exact_tie": 8896,
+  "leaves": 510,
+  "log_scale": 1000000000000000000000000000000000000000000000000000000000000,
+  "max_decimal_error": "1e-30",
+  "max_enclosure_width": "1e-45",
+  "negative": 18482,
+  "nodes": 594,
+  "orders": 432,
+  "policies": 42,
+  "positive": 15505,
+  "rises": 469,
+  "series_terms": 72,
+  "version": "B73-F1",
+  "visits": 522
+}

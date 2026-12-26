@@ -1,0 +1,13 @@
+{"at": "2026-12-26T09:40:06+00:00", "cmd": ["python3", "audit.py"], "wall_s": 0.675064, "user_s": 0.634093, "system_s": 0.050454, "maxrss_KiB": 12544, "rc": 0}
+{"at": "2026-12-26T09:43:09+00:00", "cmd": ["python3", "exact.py"], "wall_s": 2.888877, "user_s": 2.724047, "system_s": 0.16794199999999998, "maxrss_KiB": 34560, "rc": 0}
+{"at": "2026-12-26T09:43:15+00:00", "cmd": ["python3", "audit.py", "--compare"], "wall_s": 0.525444, "user_s": 0.504367, "system_s": 0.019063999999999998, "maxrss_KiB": 13568, "rc": 0}
+{"at": "2026-12-26T09:44:52+00:00", "cmd": ["python3", "continuum.py"], "wall_s": 1.041963, "user_s": 0.9572419999999999, "system_s": 0.083842, "maxrss_KiB": 15488, "rc": 0}
+{"at": "2026-12-26T09:46:31+00:00", "cmd": ["python3", "rational.py"], "wall_s": 0.035892, "user_s": 0.025671, "system_s": 0.009505999999999999, "maxrss_KiB": 8448, "rc": 0}
+{"at": "2026-12-26T09:46:33+00:00", "cmd": ["python3", "check_rows.py"], "wall_s": 1.586435, "user_s": 1.546503, "system_s": 0.035102, "maxrss_KiB": 13312, "rc": 0}
+{"at": "2026-12-26T09:47:19+00:00", "cmd": ["python3", "sensitivity.py"], "wall_s": 1.591395, "user_s": 1.551473, "system_s": 0.030933, "maxrss_KiB": 15608, "rc": 0}
+{"at": "2026-12-26T09:48:18+00:00", "cmd": ["python3", "reproduce.py"], "wall_s": 6.562073, "user_s": 6.186158, "system_s": 0.201762, "maxrss_KiB": 34560, "rc": 0}
+{"at": "2026-12-26T09:49:39+00:00", "cmd": ["python3", "typeset.py"], "wall_s": 0.400771, "user_s": 0.259554, "system_s": 0.092239, "maxrss_KiB": 28000, "rc": 1}
+{"at": "2026-12-26T09:49:47+00:00", "cmd": ["python3", "typeset.py"], "wall_s": 0.560542, "user_s": 0.361462, "system_s": 0.359195, "maxrss_KiB": 109992, "rc": 0}
+{"at": "2026-12-26T09:50:55+00:00", "cmd": ["python3", "typeset.py"], "wall_s": 0.581196, "user_s": 0.412024, "system_s": 0.391598, "maxrss_KiB": 115532, "rc": 0}
+{"at": "2026-12-26T09:52:02+00:00", "cmd": ["python3", "typeset.py"], "wall_s": 0.686562, "user_s": 0.536941, "system_s": 0.44676899999999997, "maxrss_KiB": 118992, "rc": 0}
+{"at": "2026-12-26T09:53:19+00:00", "cmd": ["python3", "typeset.py"], "wall_s": 0.688664, "user_s": 0.589761, "system_s": 0.458414, "maxrss_KiB": 120764, "rc": 0}
