@@ -1,0 +1,840 @@
+% !TeX program = xelatex
+% emff-paired-transfer-20261226-g04-v1
+% 本文完整自足，插图用 TikZ，编译两次。无需外部数据、图片或网络。
+% 需要 XeLaTeX、fontspec、Noto Serif/Sans CJK SC、TikZ、常规 AMS/LaTeX 宏包。
+% Linux 上优先用 TTC 第 2 号简中字库。其他系统可按本地字体名称替换下一段。
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,fix-cm,booktabs,array,fontspec,xcolor,geometry,fancyhdr,tikz,hyperref}
+\geometry{left=21mm,right=21mm,top=22mm,bottom=21mm,headheight=24pt,headsep=11pt,footskip=29pt}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{
+  \setmainfont{NotoSerifCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,
+    BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2}]
+  \setsansfont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,
+    BoldFont=NotoSansCJK-Bold.ttc,BoldFeatures={FontIndex=2}]
+}{
+  \setmainfont{Noto Serif CJK SC}
+  \setsansfont{Noto Sans CJK SC}
+}
+\setmonofont{Latin Modern Mono}[Scale=1.02]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .8pt
+\definecolor{Ink}{HTML}{152D43}
+\definecolor{Pine}{HTML}{05665F}
+\definecolor{Copper}{HTML}{AD481B}
+\definecolor{Slate}{HTML}{486075}
+\definecolor{Rule}{HTML}{B1C6CE}
+\definecolor{Cloud}{HTML}{EFF5F6}
+\definecolor{Mint}{HTML}{E6F4F0}
+\definecolor{Sand}{HTML}{FBF0E7}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=Pine,linkcolor=Pine,bookmarksopen=true,
+ pdftitle={有限余量曲线的单次交叉与迁移边界},pdfauthor={G04},
+ pdfsubject={有限有序集、曲率、Hölder 正则性与二元阈值}}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\idhere}{emff-paired-transfer-20261226-g04-v1}
+\newcommand{\chapternamehere}{结果提要}
+\fancyhead[L]{{\sffamily\color{Pine}\bfseries\small G04\quad\color{Slate}\mdseries 有限余量曲线与二元阈值}}
+\fancyhead[R]{{\sffamily\small\color{Slate}\chapternamehere}}
+\fancyfoot[L]{{\ttfamily\footnotesize\color{Slate}\idhere}}
+\fancyfoot[R]{{\sffamily\footnotesize\color{Slate}私人研究笔记\quad\color{Pine}\bfseries \thepage\enspace/\enspace 24}}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.32}
+\raggedbottom
+\emergencystretch=1em
+\newcommand{\bodytype}{\fontsize{11.5}{19.1}\selectfont}
+\newcommand{\originaltype}{\fontsize{10.75}{17.4}\selectfont}
+\newcommand{\compacttype}{\fontsize{10.95}{18.1}\selectfont}
+\newcommand{\microtypehere}{\fontsize{9.35}{14.4}\selectfont}
+\newcommand{\sheet}[3]{\clearpage\renewcommand{\chapternamehere}{#1}\bodytype
+ \pdfbookmark[1]{#3}{sheet#2}
+ {\sffamily\bfseries\color{Pine}\fontsize{9.4}{13}\selectfont #2\quad / \quad #1\par}
+ \vspace{1pt}{\sffamily\color{Ink}\bfseries\fontsize{20.2}{26}\selectfont #3\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\color{Pine}\bfseries\fontsize{12.3}{17}\selectfont #1\par}\vspace{-1.5pt}}
+\newcommand{\emh}[1]{{\sffamily\bfseries\color{Pine}#1}}
+\newcommand{\rust}[1]{{\sffamily\bfseries\color{Copper}#1}}
+\newcommand{\block}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+ \colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+ \setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+ \bodytype #2\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\claim}[1]{\block{Mint}{#1}}
+\newcommand{\caveat}[1]{\block{Sand}{#1}}
+\newcommand{\take}[1]{\par\vfill{\color{Rule}\hrule height .6pt}\vspace{5pt}
+ {\sffamily\microtypehere\color{Slate}#1\par}}
+\newcommand{\code}[1]{{\ttfamily #1}}
+\newcommand{\rref}[2]{\href{#1}{\textsf{\bfseries #2}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Score}{\mathcal J}
+\newcommand{\tb}{\textsf}
+\newcommand{\proofmark}{{\color{Pine}\(\square\)}}
+\begin{document}
+\fontsize{10.75}{17.4}\selectfont\color{Ink}
+\pdfbookmark[1]{结论与阅读路线}{start}
+{\sffamily\bfseries\color{Pine}\fontsize{10}{14}\selectfont 纯数学研究\qquad 2026 年 12 月 26 日\qquad 第 1 版\par}
+\vspace{7pt}
+{\sffamily\bfseries\fontsize{28}{37}\selectfont 有限余量曲线的单次交叉\\与迁移边界\par}
+\vspace{7pt}
+{\sffamily\color{Slate}\fontsize{12.5}{20}\selectfont 从逐点误差盒到带曲率约束的精确翻转次数\par}
+\vspace{7pt}
+\claim{\emh{最简的精确判据}\quad 给定 $A,B>0$，$f(0)=-A$，$f(T)=B$。在所有导数的 Lipschitz 常数不超过 $K$ 的曲线中，每一条都恰有一个零点，当且仅当
+\[
+   \boxed{KT^2\le 2(\sqrt A+\sqrt B)^2.}
+\]
+临界等号仍保证唯一。越过此界，给定任意有限次数，都能找出超过该次数的多项式例子。这里允许自由选择观察点，且未要求正的离阈间隔。}
+\subh{同一条曲线，两个有限网格}
+\begin{center}
+\begin{tikzpicture}[x=1.46cm,y=1.08cm,font=\sffamily\small]
+\foreach \off/\what in {0/0,5.35/1}{
+\begin{scope}[shift={(\off,0)}]
+ \draw[Rule] (0,0) -- (4,0);
+ \draw[Rule] (0,-1.05) -- (0,1.07);
+ \draw[Pine,line width=1.2pt,domain=0:2,samples=40] plot(\x,{-1+1.5*\x-.5*\x*\x});
+ \draw[Pine,line width=1.2pt,domain=2:4,samples=40] plot(\x,{1-1.5*(4-\x)+.5*(4-\x)*(4-\x)});
+ \foreach \xx/\yy in {0/-1,4/1}{\fill[Ink] (\xx,\yy) circle (2pt);}
+ \ifnum\what=0
+  \foreach \xx in {1,3}{\fill[Copper] (\xx,0) circle (2.4pt);}
+  \node[Ink] at (2,-1.44) {$0\,1\,1\,1$\quad 1 次翻转};
+ \else
+  \foreach \xx/\yy in {1.5/0.125,2.5/-0.125}{\fill[Copper] (\xx,\yy) circle (2.4pt);}
+  \node[Ink] at (2,-1.44) {$0\,1\,0\,1$\quad 3 次翻转};
+ \fi
+ \node[Slate,above] at (2,1.02) {\ifnum\what=0 内点 $1,3$\else 内点 $3/2,5/2$\fi};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+{\microtypehere\color{Slate}图 1\quad 两端均取 $0,4$。橙点是内点，等于零归入 1。左图的两处零值会遮去中间的一段负值。第 10 至 11 页证明两个网格的最坏情形也不同。\par}
+\subh{如何查阅}
+\emh{第 2 至 6 页}\quad 给定逐点误差和跨点约束，判定哪些二元序列可实现。若缺少跨对象约束，完整的起始曲线也无法确定另一条曲线的符号。
+
+\emh{第 7 至 14 页}\quad 区分唯一零点、正间隔翻转次数和固定网格上的保证。逐项检验小分母、量化和切换阈值的反例。
+
+\emh{第 15 至 22 页}\quad 对 Hölder 导数给出有限维精确公式、证明和有理区间证书。第 23 至 24 页列出理论出处、复算步骤和资源口径。
+\subh{一个可证伪的数值结果}
+对第 21 页的五次交替问题，只配相邻两段会给出 $30746$。加入所有异号段之间的约束，最短长度为 $30758.19403311\ldots$。两者相差的 $12.194\ldots$ 来自远距离约束。
+\take{范围仅限有限有序点、实函数及人工数表。全部结论均列明适用假设，不对任何外部对象作经验推断。}
+
+
+\sheet{有限网格}{01}{逐点误差到底约束了什么}
+取任意 $n\ge1$，$t_1<\cdots<t_n$。令 $y_i=a+bt_i+r_i$，阈值为 $\theta_i$，实际比较的余量 $m_i=y_i-\theta_i$，读数 $w_i=\one\{m_i\ge0\}$。固定零阈值即为题设的 $m_i=a+bt_i+r_i$。下文的“独立”均指可取集合是笛卡尔积，不涉及概率。
+\subh{先说明要数什么}
+\[
+ P(w)=\sum_{i=1}^{n}w_i,\qquad C(w)=\sum_{i=1}^{n-1}|w_{i+1}-w_i|.
+\]
+$P$ 数正侧读数，$C$ 数相邻翻转。对任意二元序列，
+$C\equiv w_1\oplus w_n\pmod 2$，其中 $\oplus$ 是异或。无方向的“至多一次”指 $C\le1$。向上的单次交叉另要求没有 $i<j$ 使 $w_iw_j$ 依次为 $1,0$，即正侧构成后缀。固定首尾 $0,1$ 时二者等价。严格正负的变号次数另按删去零值后的序列计算。
+
+\caveat{\rust{等号不能丢。}\quad $(-1,0,-1)$ 的读数是 $010$，翻转两次，删零后变号零次。连续函数 $-(t-1)^2$ 在 $0,1,2$ 上给出此例，只有一个相切零点。}
+\subh{命题 1\quad 独立区间下的可达上下界}
+设 $|r_i|\le\eta_i$，$\eta_i\ge0$。写 $c_i=a+bt_i-\theta_i$，$L_i=c_i-\eta_i$，$U_i=c_i+\eta_i$。若 $L_i\ge0$，第 $i$ 位固定为 1。若 $U_i<0$，它固定为 0。余下各位任选。令 $I$ 为固定位置的递增列表，$p_1,p_0$ 为固定的 1、0 个数。空列表和单元素列表的 $C$ 都为零。
+\claim{\[
+\begin{aligned}
+ P_{\min}&=p_1,\qquad P_{\max}=n-p_0,\\
+ C_{\min}&=C((w_i)_{i\in I}),\\
+ C_{\max}&=n-1-C((w_i\oplus(i\bmod 2))_{i\in I}).
+\end{aligned}
+\]}
+\emh{证明}\quad 相邻两个固定位之间至少支付它们的差异。填平中间段、向两端延伸就能同时取到各段的最小值。所有位置异或交替序列后，每条边是否翻转恰好取反，故最大值由第二次最小化给出。独立性保证每种填法都能选到对应的 $r_i$。\proofmark
+\subh{原仿射计数界如何恢复}
+固定阈值、统一 $\eta$、步长 $h>0$、$b\ne0$ 时，只有 $-\eta\le c_i<\eta$ 的位置能改变仿射读数。因此失配不超过 $\min(n,\lceil2\eta/(|b|h)\rceil)$。半开区间使整数倍长度时无需额外加一。$b=0$ 时应直接检查常值是否落在该区间。
+\take{例\quad 固定位模式 $0\,*\,*\,1\,*\,0$ 的最少、最多翻转为 2 和 4，可分别取 $000110$ 与 $010100$。若增加联合约束，这些仍给出外界，取等需另证。}
+
+
+\sheet{有限网格}{02}{有跨点约束时，哪些读数能同时出现}
+给每个残差一个闭区间 $p_i\le r_i\le q_i$，并要求
+$|r_i-r_j|\le d_{ij}$。其中 $d$ 非负、对称、对角为零且满足三角不等式，容许不同点之间距离为零。常用 $p_i=-\eta_i,q_i=\eta_i$ 和 $d_{ij}=L|t_i-t_j|$。令 $h_i=\theta_i-a-bt_i$，所以 $m_i=r_i-h_i$。
+\subh{第一步\quad 把其他点的限制传过来}
+\[
+ \ell_i=\max_j(p_j-d_{ij}),\qquad u_i=\min_j(q_j+d_{ij}).
+\]
+残差类非空当且仅当每个 $\ell_i\le q_i$。任一可行向量必在 $[\ell,u]$ 中。反之，三角不等式保证向量 $\ell$ 自身满足全部距离限制，且 $\ell_i\ge p_i$。同理 $u$ 可行。它们给出逐点真下界和真上界。这是实值 Lipschitz 延拓包络的区间形式，见文献 [2]。
+\subh{第二步\quad 把严格负号和正间隔放在同一判据里}
+任给 $\gamma_i\ge0$。1 要求 $r_i\ge a_i^+=h_i+\gamma_i$。若 $\gamma_i>0$，0 要求 $r_i\le h_i-\gamma_i$。若 $\gamma_i=0$，0 要求 $r_i<h_i$。正间隔排除了中间带，不给带内点另分标签。记 $E_i(x)$ 表示 $x$ 已经太大、不能取 0。
+\[
+ E_i(x)=
+ \begin{cases}
+  [x>h_i-\gamma_i],&\gamma_i>0,\\
+  [x\ge h_i],&\gamma_i=0 .
+ \end{cases}
+\]
+\claim{\emh{定理 2\quad 完整序列的充要条件}\quad 在残差类非空时，取 1 的位置集 $S$ 可实现，当且仅当它包含所有 $E_i(\ell_i)$ 为真的点，避开所有 $u_i<a_i^+$ 的点，并满足
+\[
+ i\in S,\quad i\to j\ \Longrightarrow\ j\in S,\qquad
+ i\to j\ \Longleftrightarrow\ E_j(a_i^+-d_{ij}).
+\]}
+\emh{证明}\quad 必要性由直接比较得到。反过来，令
+\[
+ r_j=\max\bigl(\{\ell_j\}\cup\{a_i^+-d_{ij}:i\in S\}\bigr).
+\]
+每项满足距离限制，最大值也满足。$a_i^+\le u_i$ 保证它不超过 $q_j$。若 $j\notin S$，有限最大值的每一项都允许取 0。若 $j\in S$，自身那一项保证取 1。\proofmark
+\subh{直接检查单交叉}
+要排除向下回落，逐一把相邻位置指定为 $10$，再做下面的闭包检验。若只要求 $C\le1$ 而不指定方向，则检查能否找到三个递增位置读作 $010$ 或 $101$。任何有两次翻转的序列都含这样的子序列。
+\take{若强制 1 的所有后继中出现强制 0，则加间隔后的类为空。否则后继闭包本身就是一个可行的 $S$。空类应单独报告，不宣称在空类上已验证交叉。}
+
+
+\sheet{有限网格}{03}{斜率临界值与翻转次数的缺口}
+\subh{固定阈值下的精确分界}
+取 $d_{ij}=L|t_i-t_j|$，$\theta_i$ 恒定且 $\gamma_i=0$。对任意 $i<j$，
+\[
+ (b-L)(t_j-t_i)\le m_j-m_i\le(b+L)(t_j-t_i).
+\]
+若 $b\ge L$，所有序列向上单交叉。若 $b\le-L$，所有序列向下单交叉。$b=L=0$ 时全为常数。若 $|b|<L$，定理 2 在任意两个不同位置间都没有箭头，收紧区间后未强制的每一位可以独立选择，命题 1 再次精确。
+\claim{\emh{严格余量也能任意交替。}\quad $t_i=i$，$a=\theta_i=0$，$b=1/2$，$L=3/4$。任取 $\sigma_i\in\{-1,1\}$，令
+$r_i=-i/2+\sigma_i/8$，$\eta_i=i/2+1/8$。相邻残差差值至多 $3/4$，而 $m_i=\sigma_i/8$。一般 $|b|<L$ 只要盒足够宽，当 $n\ge2$ 时选正振幅不超过 $(L-|b|)\min_i(t_{i+1}-t_i)/2$ 即可。}
+在等距步长 $h$、统一正间隔 $\gamma$ 下，若 $(L-b)h<2\gamma$，则 $1\to0$ 的相邻翻转被禁止。若 $(L+b)h<2\gamma$，则反向也被禁止。等号允许恰跨 $2\gamma$。两式均不成立且区间允许 $m_i=\pm\gamma$ 时，逐位选 $\pm\gamma$ 即能实现任何序列。
+\subh{固定首尾后，哪些中间次数会缺失}
+在定理 2 的图中合并互相可达的点，即合并强连通分量。把指定的首尾也列为强制位。对每个仍可变化的分量 $B$，记 $\partial B$ 为沿网格恰有一端属于 $B$ 的边数。
+\emh{命题 3}\quad 可达次数按大小排列后，相邻两数的差至多为 $\max_B\partial B$。若无可变分量，次数唯一。
+
+\emh{证明}\quad 两个可行集都能逐个加入分量到达其并集，每次优先加入缺失分量中没有未加入后继的一个。反向走第二条路即可相连。每步只可能改变跨分量边上的翻转，故不可能跳过更大的缺口。若各分量是连续段，首尾固定使每步变化至多 2，奇偶性相同的中间次数全部可达。\proofmark
+\caveat{\rust{界能取等。}\quad 取 $t=0,\ldots,2r$，整数 $r\ge2$，$L=1$，$r_i\in[-r,r]$，$\gamma_i=r$。偶数位置 $h_i=3r$，奇数位置 $h_i=0$。偶位必为 0，所有奇位只能共同取 $-r$ 或共同取 $r$，因为奇位间最大距离为 $2r-2$。两条常残差实现次数 $\{0,2r\}$。}
+\take{若 $L>0$ 且所有 $\gamma_i=0$，每条非自环箭头使 $h_i$ 严格下降，即使阈值移动也不会有非平凡强连通分量。}
+
+
+\sheet{迁移边界}{04}{只知道一侧，能否确定另一侧}
+把一个“可能世界”写成 $\omega=(f,g)$，允许的配对构成集合 $\Omega$。$O(\omega)$ 是能看到的信息，$H(\omega)$ 是要推断的量，可取整串标签、翻转次数或是否单交叉。对一个确实可能的观察 $o$，定义
+\[
+ \mathcal I_H(o)=\{H(\omega):\omega\in\Omega,\ O(\omega)=o\}.
+\]
+\claim{\emh{命题 4\quad 识别的严格边界}\quad 存在对所有 $\omega\in\Omega$ 都正确的规则 $H=\phi\circ O$，当且仅当每个非空观察类的 $\mathcal I_H(o)$ 都是单点集。}
+\emh{证明}\quad 同一输入只能得到同一输出。反向取单点集的唯一元素即可。不加可测性或计算性约束。若观察类为空，说明假设和输入不相容。\proofmark
+
+若 $\Omega=\mathcal F\times\mathcal G$，$O$ 只看 $f$，$H$ 只看 $g$，那么每个非空观察类都给出整个 $H(\mathcal G)$。即使 $f$ 已在全区间精确给出也一样。对 $n$ 个相异目标点，只要 $\mathcal G$ 含次数至多 $n-1$ 的所有多项式，插值任意 $\pm1$ 即得所有 $2^n$ 个标签串和 $0,\ldots,n-1$ 的全部翻转次数。
+\subh{更强的反例\quad 两侧确实来自同一条曲线}
+在 $[-1,1]$ 上精确给出 $f(-1)=-1,f(1)=1$。另取三个位置 $-1/2,0,1/2$。令 $z_j=j/2$，$j=-2,\ldots,2$，定义
+\[
+ P_\sigma(z)=\frac{4z^3-z}{3}
+ +\frac1{128}\sum_{j=-1}^1\sigma_j
+  \prod_{\substack{-2\le i\le 2\\ i\ne j}}\frac{z-z_i}{z_j-z_i},
+ \qquad \sigma_j\in\{-1,1\}.
+\]
+首项在内部三点为零，在两端为 $\pm1$。每个乘积只在自己的节点为 1，在其余四点为零。故八种内部标签全部出现，且没有平局。若 $P_\sigma=\sum c_jz^j$，对八种取法逐项用有理数相加得
+\[
+ \max_\sigma\sum_j j|c_j|=\frac{919}{192}<6,\qquad
+ \max_\sigma\sum_j j(j-1)|c_j|=\frac{1735}{192}<10 .
+\]
+这两个数分别控制一阶与二阶导数的上确界。有限导数上界和解析性与全部八种标签并不矛盾。
+\subh{次数可识别，标签仍可不识别}
+若先验只允许 $0011$ 和 $0111$，则 $C$ 恒为 1，但第二位和 $P$ 都不确定。因此判定对象 $H$ 是问题的一部分，单次交叉本身也不推出交叉位置已知。
+\take{边界的另一侧\quad 若同一多项式次数已知至多为 $d$，在 $d+1$ 个不同节点知道精确数值即可唯一确定它。差多项式有过多根，只能恒为零。只知道二元标签不能套用这个结论。}
+
+
+\sheet{迁移边界}{05}{不可识别时，能把最坏误差缩到多少}
+\subh{有明确的逐点联系}
+若目标余量满足 $|m_i-s_i|\le\delta_i$，$\delta_i\ge0$，相对于已知余量 $s_i$ 的读数，可能翻转的位置恰为 $-\delta_i\le s_i<\delta_i$，前提是每个区间端点可取。左闭右开来自零归 1。独立时最大失配数就是这些位置的个数。写 $D$ 为实际失配位置集，$\deg(i)$ 为网格路径的度，则
+\[
+ |C(w)-C(v)|\le |\{i:\one_D(i)\ne\one_D(i+1)\}|
+ \le \sum_{i\in D}\deg(i)\le2|D|.
+\]
+第一处只对 $1\le i<n$ 计数。两端同时改位不改变那条边。一个孤立内点翻转可使总数增减 2。
+\subh{有蕴含约束时的精确极小极大值}
+设定理 2 的可行类非空，去掉全部必定位后剩 $m$ 位。若 $i$ 能沿箭头到达 $j$ 或反之，就在这两个不同位置间连一条无向边。记此图的最大匹配大小为 $\nu$。令 $d_H$ 为不同位数，$\mathcal W$ 为剩余位的可行串。
+\claim{\emh{命题 5}\quad 允许报出任意二元串时，
+\[
+ \min_z\max_{w\in\mathcal W}d_H(z,w)=m-\nu .
+\]
+若允许随机输出且对手先定真串，最小的最坏期望为 $m/2$。}
+\emh{证明}\quad 匹配的每一对按一个可达方向 $i\to j$ 报 $01$，真串只允许 $00,01,11$，故每对至多错一位。反向固定 $z$，尝试实现其逐位补串。以补串中为 1 的位和为 0 的位作两侧，冲突边是从前者可达后者的有向对。删点后只要无冲突，保留的 1 取后继闭包便能扩成真串，因已剔除所有必定位。
+
+此二分图有至多 $\nu$ 个点的顶点覆盖。取最大匹配，从未匹配左点沿非匹配边向右、匹配边向左交替走。未到达的左点和已到达的右点覆盖每条边。若有未匹配右点可达便能增广，故覆盖恰含每条匹配边的一端。删掉覆盖后至少 $m-\nu$ 位能与 $z$ 相反。随机情形由可行的全 0、全 1 两串给出下界，公平随机选这两串之一达界。\proofmark
+\subh{两个端例}
+全无蕴含时 $\nu=0$，任何固定预测都可能全错。若可变位置构成一条链，则所有位置彼此可比，$\nu=\lfloor m/2\rfloor$，最小最坏误差为 $\lceil m/2\rceil$。若只要求判定是否向上单交叉，这条链按网格方向排列时，答案却可以完全确定。
+\take{若强制输出也可行，互相蕴含的两位仅允许 $00,11$，此时确定性半径从 1 变为 2。无非平凡环时可把预测中的逆序 $10$ 换成 $01$，不增加任何真串的距离。按拓扑序位置和严格增加，最终可行。参见文献 [6]。}
+
+
+\sheet{连续曲线}{06}{只用端点和导数模度，何时零点唯一}
+\compacttype
+以下 $T>0$，$A,B>0$，$f(0)=-A,\ f(T)=B$。取连续、非减、凹的 $\omega:[0,\infty)\to[0,\infty)$，$\omega(0)=0$，且 $s>0$ 时 $\omega(s)>0$。假设 $f\in C^1[0,T]$，$|f'(s)-f'(t)|\le\omega(|s-t|)$。可另限 $|f'|\le S$，其中 $0<S\le\infty$。记
+\[
+ \phi(t)=\min\{S,\omega(t)\},\quad J(h)=\int_0^h\phi(t)\,dt,\quad R=J^{-1}.
+\]
+只讨论非空类，即 $ST\ge A+B$。必要性由积分得到，充分性由端点连线得到。
+\claim{\emh{定理 6}\quad 所有上述函数恰有一个零点，当且仅当 $T\le R(A)+R(B)$。若严格反向，则任意有限个交替符号都能在某个内子区间实现，且可用同类的多项式实现。}
+\emh{充分性与等号}\quad 有多个零点时，其中必有一点 $z$ 满足 $f'(z)\le0$。否则每个零点都孤立，紧性使其有限，而相邻两个零点不可能都只向上穿越。在这样的 $z$ 处，
+$f'(t)\le\phi(|t-z|)$，两边积分得到 $A\le J(z), B\le J(T-z)$。若 $T$ 严格小于所给和，立即矛盾。等号时两个积分均取等，由连续性 $f'(t)=\phi(|t-z|)$ 处处成立，只在 $z$ 处为零，故 $f$ 严格递增，仍然矛盾。存在性由介值定理给出。
+
+\emh{必要性}\quad 取 $l>R(A),r>R(B),l+r<T$。在两端及中间依次设导数为
+\[
+ \frac{A}{J(l)}\phi(l-t),\qquad 0,\qquad
+ \frac{B}{J(r)}\phi(t-T+r).
+\]
+由 $-A$ 积分到 $B$，中间全为零。两系数最大值 $\lambda<1$。凹性给出次可加性，故同侧的导数差受 $\lambda\omega$ 控制。跨侧时两值均非负，距离足以控制较大值。任选中间有限个不同点，各放一个不相交、中心值为指定正负号的缩放函数 $(1-u^2)_+^2$。取共同振幅充分小，新增导数为 Lipschitz，因 $\omega(t)\ge t\,\omega(T)/T$，可用剩余的 $(1-\lambda)$ 预算容纳。
+
+\emh{多项式化}\quad 取 Bernstein 多项式 $B_N f(t)=\mathbb E f(TX/N)$，$X\sim\mathrm{Bin}(N,t/T)$。它保端点，方差界与一致连续性给出一致收敛。直接求导得 $(B_N f)'(t)=\mathbb E f'(T(Y+U)/N)$，其中 $Y\sim\mathrm{Bin}(N-1,t/T)$，$U$ 独立均匀于 $[0,1]$。两点共用均匀数生成伯努利试验及 $U$，两个自变量的平均距离为 $(1-1/N)|s-t|$。凹性保证导数模度不增，导数界也保持。取 $N$ 足够大即保留所有指定点的严格符号。\proofmark
+\subh{与“整条曲线必须单调”的条件比较}
+当 $\omega(t)=Kt$ 时，$\min f'\ge(A+B)/T-KT/2$，这是把任一点导数与平均导数作积分比较所得。它只在 $KT^2\le2(A+B)$ 时直接保证非减。唯一零点所需的条件允许更大的曲率，因为远离零水平的回折不影响交叉。
+\take{当 $\omega(t)=Kt$、$S=\infty$ 时，$R(y)=\sqrt{2y/K}$，得到首页公式。$K=0$ 单独对应端点连线。超过临界长度只说明类内存在反例，某个预先固定的网格未必看得见。}
+
+
+\sheet{连续曲线}{07}{离阈值至少有一段距离时，能翻转几次}
+继续用第 7 页端点。取 $0<\gamma\le\min(A,B)$。一次记录是包含两端的任意有限递增网格，要求每个记录点 $|f(t_i)|\ge\gamma$。相同标签连续出现时只保留一个代表，但保留两端。因此翻转数 $k$ 必为奇数。这里同时在所有允许曲线和所有允许网格上取最大值。
+
+假设 $K>0$，$\Lip(f')\le K$，$|f'|\le S$。取 $\phi(t)=\min(Kt,S)$，沿用 $J,R$。当 $S<\infty$ 时
+\[
+ R(y)=\begin{cases}
+  \sqrt{2y/K},& y\le S^2/(2K),\\
+  y/S+S/(2K),&y\ge S^2/(2K).
+ \end{cases}
+\]
+$S=\infty$ 时只取第一式。
+\claim{\emh{定理 7\quad 精确的最短长度}\quad 对每个奇数 $k\ge3$，存在一条合格曲线和一组记录使其翻转 $k$ 次，当且仅当
+\[
+  T\ge T_k=R(A+\gamma)+R(B+\gamma)+2(k-2)R(\gamma).
+\]
+对 $k=1$，只需 $ST\ge A+B$。故可直接取满足相应条件的最大奇数。}
+\subh{下界来自导数必须在转折处归零}
+设已取得交替记录。固定端点，在所有按序满足 $f(t_i)\ge\gamma$ 或 $f(t_i)\le-\gamma$ 的内部记录中，最大化各项沿所需符号方向的数值之和。允许相邻时间相等先得到紧集，异号间隔又使它们不可能相等。单独移动每个点即可看出内部点均为局部极值，导数为零。
+
+从一端到首个极值，距离为 $h$ 时最多变化 $J(h)$，末段同理。两个导数均为零的极值之间，
+$|f'(t)|\le\phi(\min(t,h-t))$，故最多变化 $2J(h/2)$。每个内段须跨过 $2\gamma$，共 $k-2$ 个。相加得所述下界。
+\subh{每一项都能同时取到}
+首、末段以相应方向取饱和的单侧斜率 $\phi$，内段依次取交替方向的 $\phi(\min(t,h-t))$，再积分。拼接处导数为零，全局仍是 $K$ 级 Lipschitz。多余长度可在一个极值处保持常值。取各极值和端点作记录便得 $k$ 次。\proofmark
+\subh{较粗但更一般的比较}
+若只给总变差 $V$，每次合格翻转至少花费 $2\gamma$，所以 $k\le V/(2\gamma)$。定理 7 还计入了导数在每个转折点归零所需的长度。
+\take{当 $S=\infty$ 且 $T>R(A)+R(B)$，$\gamma\downarrow0$ 时最大次数为 $(T-R(A)-R(B))/(2\sqrt{2\gamma/K})+O(1)$。若不给正间隔，第 7 页给出了另一种量词下的结论。}
+
+
+\sheet{连续曲线}{08}{同一临界长度，两种光滑度相差两次}
+取 $A=B=3/4$，$K=2$，$S=\infty$，$\gamma=1/4$，$T=5$。此时 $R(y)=\sqrt y$，故 $T_3=3$，$T_5=5$，$T_7=7$。下图把一个五次交替的极值函数和一个三次交替的多项式放在同一坐标中。
+\begin{center}
+\begin{tikzpicture}[x=2.37cm,y=2.22cm,font=\sffamily\small]
+ \fill[Cloud] (0,-.25) rectangle (5,.25);
+ \foreach \y/\v in {-.75/{-3/4},-.25/{-1/4},0/0,.25/{1/4},.75/{3/4}}{
+  \draw[Rule,thin] (0,\y) -- (5,\y);
+  \node[left,Slate] at (0,\y) {$\v$};}
+ \foreach \x in {0,...,5}{
+  \draw[Rule,thin] (\x,-.75) -- (\x,.75);
+  \node[below,Slate] at (\x,-.77) {$\x$};}
+ \draw[Copper,thick,dashed,domain=0:5,samples=90] plot(\x,{(2*(\x-2.5)^3-8*(\x-2.5))/15});
+ \draw[Pine,very thick,domain=0:1,samples=25] plot(\x,{.25-(1-\x)^2});
+ \foreach \i/\s in {1/1,2/-1,3/1}{
+  \draw[Pine,very thick,domain=0:.5,samples=22] plot({\i+\x},{\s*(.25-\x*\x)});
+  \draw[Pine,very thick,domain=0:.5,samples=22] plot({\i+1-\x},{-\s*(.25-\x*\x)});}
+ \draw[Pine,very thick,domain=0:1,samples=25] plot({4+\x},{-.25+\x*\x});
+ \foreach \x/\y in {0/-.75,1/.25,2/-.25,3/.25,4/-.25,5/.75}
+  \fill[Pine] (\x,\y) circle (2.1pt);
+ \node[Pine] at (1.24,1) {实线\quad 分段二次函数};
+ \node[Copper] at (3.9,1) {虚线\quad 三次多项式};
+\end{tikzpicture}
+\end{center}
+{\microtypehere\color{Slate}图 2\quad 灰带内部不能放置记录点，边界可以。三次多项式在左、右内点分别可达 $2/5$ 与 $-2/5$。\par}
+\subh{实线恰好触及五次上界}
+在 $[0,1]$ 取 $1/4-(1-t)^2$，在 $[4,5]$ 取 $-1/4+(t-4)^2$。内段 $t=i+s$，$i=1,2,3$，$0\le s\le1$，令
+\[
+ f(i+s)=(-1)^{i+1}
+ \begin{cases}1/4-s^2,&s\le1/2,\\
+ -1/4+(1-s)^2,&s\ge1/2.
+ \end{cases}
+\]
+导数连续且分段斜率绝对值为 2，整数点上的读数为 $010101$。
+\subh{若要求二阶导数连续}
+五次翻转强迫定理 7 的每段都取等。长度 1 的内段必须有 $f'=\pm2\min(s,1-s)$，在中点不可微。因此 $C^2$ 类中达不到 5 次。令 $z=t-5/2$，取 $f=(2z^3-8z)/15$，则 $\max|f''|=2$。在 $0,3/2,7/2,5$ 处的数值是 $-3/4,2/5,-2/5,3/4$。故 $C^2$ 类和多项式类的最大值均为 3。
+\subh{不带离阈间隔时的差别}
+该例的唯一根临界长度是 $2\sqrt{3/4}<5$。因此若取消 $\gamma$，即使保持端点与曲率上限，允许自由选点时，两个光滑度类别的翻转数都没有统一有限上界。
+\take{一般地，对 $k\ge3$，$T=T_k$ 时内段饱和导数必有折角。若 $T>T_k$，可稍增内部幅度并保持两端原值，再用第 7 页的 Bernstein 逼近保住严格余量。因此在 $C^2$ 与多项式类中，定理 7 对 $k\ge3$ 的弱不等号应改为严格不等号。}
+
+
+\sheet{固定网格}{09}{检验一次回落，只需一族分段二次函数}
+固定 $f(0)=-A,\ f(T)=B$，$\Lip(f')\le K$，$K>0$。本节不另加速度界或内部数值限制。阈值只在给定节点处比较，可随节点变化。记端点连线为 $\ell(s)$，
+\[
+ G_s(t)=\frac{\min(s,t)(T-\max(s,t))}{T},\qquad P_s=\frac{s(T-s)}2.
+\]
+由于 $f'$ 绝对连续，存在几乎处处定义的 $u=f''$，$|u|\le K$。两次积分并用端点消去初始斜率即得
+$f(s)=\ell(s)-\int_0^T G_s(t)u(t)\,dt$。反过来，任意这样的可测 $u$ 都给出合格曲线。
+\subh{把二阶导数的切换点放在 $c$}
+取左段 $u=-K$、右段 $u=K$，记所得曲线为 $F_c$。直接积分得
+\[
+ F_c(s)=\ell(s)+K
+ \begin{cases}
+ (T-s)c^2/T-P_s,&0\le c\le s,\\
+ P_s-s(T-c)^2/T,&s\le c\le T.
+ \end{cases}
+\]
+每个内点的 $F_c(s)$ 随 $c$ 严格递增。对第 $i$ 个节点，若 $F_0(t_i)\ge\theta_i$，记 $\xi_i=-\infty$。若 $F_T(t_i)<\theta_i$，记 $\xi_i=+\infty$。其余情形记 $\xi_i$ 为唯一使 $F_{\xi_i}(t_i)=\theta_i$ 的 $c\in(0,T]$。
+\claim{\emh{定理 8}\quad 对任意 $i<j$，存在合格曲线在这两点读作 $10$，当且仅当 $\xi_i<\xi_j$。故每条曲线均无回落，当且仅当 $\xi_1\ge\cdots\ge\xi_n$。}
+\emh{证明}\quad 若 $\xi_i<\xi_j$，选一个使前点为 1、后点为 0 的 $c$ 即可，前点恒为 1 时取 0。反向令 $x=t_i,y=t_j$ 为内点，写 $w=(K-u)/(2K)\in[0,1]$。以 $G_x$ 为权，用某个左侧指示函数 $w_*=\one_{[0,c]}$ 匹配 $\int G_x w$。因 $G_y/G_x$ 先常数、再递增、后常数，
+\[
+ \int G_y(w-w_*)=\int G_x\bigl(G_y/G_x-\lambda\bigr)(w-w_*)\ge0,
+\]
+其中 $\lambda$ 取切换处的比值，端点用单侧极限。故 $F_c(x)=f(x)$ 且 $F_c(y)\le f(y)$。任一 $10$ 都能由此族实现。若有端点，端点值固定，另一点取相应极值即可。\proofmark
+\subh{要求非零间隔时应怎样用}
+若只检查指定两点 $m_i\ge\gamma$、$m_j\le-\gamma$，把两阈值分别改为 $\theta_i+\gamma$ 和 $\theta_j-\gamma$，并在后点保留闭不等号。同一交换证明仍成立。若还要求其他所有节点也远离阈值，需额外检查它们。
+\take{这是对“是否存在一次回落”的精确化简。不同回落可能需要不同的 $c$，不能用同一个 $c$ 代替整个函数类来求总翻转次数。}
+
+
+\sheet{固定网格}{10}{一个等号，以及额外区间怎样改变答案}
+令 $A=B=1,T=4,K=1$，恒用零阈值。端点连线 $\ell(t)=t/2-1$。代入第 10 页的公式，有
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+网格内点 & 左点 $\xi$ & 右点 $\xi$ & $F_2$ 的内点值 & 最大 $C$\\
+\midrule
+$1,\ 3$ & $2$ & $2$ & $0,\ 0$ & $1$\\
+$3/2,\ 5/2$ & $4-\sqrt{13/3}$ & $\sqrt{13/3}$ & $1/8,\ -1/8$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+对第一行，左点读 1 需要 $c\ge2$，右点读 0 需要 $c<2$，不可同时成立。第二行因 $13/3>4$，$c=2$ 已经足够。这解释了图 1 中同一条曲线的两个读数。
+\subh{再给一个幅度盒，直接筛掉不合格的 $F_c$ 会出错}
+在 $t=1$ 加入 $|f(1)-\ell(1)|\le3/8$。任何符合这个盒的 $F_c$ 均有 $F_c(1)\le-1/8$，故 $c\le4-\sqrt{9/2}<4-\sqrt{13/3}$。它们都不能在 $3/2,5/2$ 读作 $10$。然而令 $z=t-2$，
+\[
+ f(t)=-z/4+3z|z|/8 .
+\]
+它的导数 Lipschitz 常数为 $3/4$。在 $0,1,3/2,5/2,4$ 处取值依次为
+$-1,-1/8,1/32,-1/32,1$。盒恰取等，回落确实出现。
+\subh{额外区间下的精确替代判据}
+为所有节点引入值 $y_i$ 和斜率 $v_i$，叠加指定的数值与读数约束。相邻长度为 $h$，两端斜率为 $v,w$，函数增量为 $\Delta$。存在 $\Lip(f')\le K$ 的插值当且仅当每段满足
+\claim{\[
+ |w-v|\le Kh,\qquad
+ \left|\Delta-\frac{h(v+w)}2\right|
+ \le\frac{K^2h^2-(w-v)^2}{4K}.
+\]}
+\emh{证明}\quad 该段导数逐点夹在
+$\max(v-Kt,w-K(h-t))$ 与 $\min(v+Kt,w+K(h-t))$ 之间。两折线积分就是允许区间的端值。取同一比例的凸组合可实现任意中间积分，且斜率约束保持。各段端导数一致便能拼接。\proofmark
+当 $K=0$ 时应直接检验所有斜率是否相同、所有增量是否等于该斜率乘段长。上式分母含 $K$，不宜直接代零。
+\take{逐一测试相邻 $10$ 即可判断是否有回落。严格负号须保留，可要求所有负位至多为 $-\varepsilon$ 并判定是否存在 $\varepsilon>0$。不能预设一个任意的固定容差。}
+
+
+\sheet{固定网格}{11}{曲率只定义在离散点时}
+给定 $0=t_0<\cdots<t_N=T$ 和固定端点 $y_0,y_N$。定义割线斜率与斜率增量
+\[
+ s_i=\frac{y_i-y_{i-1}}{t_i-t_{i-1}},\qquad
+ v_i=s_{i+1}-s_i\quad(1\le i<N).
+\]
+斜率增量非负即离散凸。此时负值点构成一个连续段，因为两个负值点之间的曲线不高于它们的连线。所以 $C\le2$，若首尾异侧则 $C=1$。单有凸性不能保证 $C\le1$，例如 $x^2-1$ 在 $-2,0,2$ 上读作 $101$。若阈值可变，凸性必须施加在减去阈值后的余量上。
+\subh{每个斜率增量可在给定闭区间内独立取值}
+给 $v_j\in[l_j,u_j]$，并写 $v_j=u_j-(u_j-l_j)z_j$，$0\le z_j\le1$。以 $\ell$ 为端点连线，直接累加斜率，或者检查每一处的斜率跳跃，可得
+\[
+ y_i-\theta_i=M_i+\sum_{j=1}^{N-1}G_{t_i}(t_j)(u_j-l_j)z_j,\quad
+ M_i=\ell(t_i)-\theta_i-\sum_jG_{t_i}(t_j)u_j.
+\]
+\claim{\emh{命题 9}\quad 对 $i<k$，在第 $i$ 点读 1 的前提下，最小化第 $k$ 点余量。若 $M_i\ge0$，全取 $z_j=0$。否则从左往右按顺序把 $z_j$ 从 0 加到 1，直至第 $i$ 点余量为零，最后一个可取分数。全填满仍为负则前提不可行。}
+\emh{证明}\quad 前点为内点时，删去零宽项。增加前点一单位，后点的增量为 $G_{t_k}(t_j)/G_{t_i}(t_j)$，随 $j$ 不减。若先用比值较大的后项而前项仍有空间，把相同的前点增量移过去，后点只会减小或保持。有限次交换即得上述顺序。端点固定时直接比较。\proofmark
+\subh{人工交叉核验}
+复算使用四种非等距或等距网格、九组有理上下界和阈值。对全部 468 对有序节点，另一路枚举盒的顶点及 $m_i=0$ 与盒棱的截点。两种做法给出的可行性及最小值一致，70 对能读作 $10$。
+\subh{凹性与其他水平}
+若斜率增量全非正，正侧位置构成连续段，仍有 $C\le2$。证明只用到相应水平集在有序点上连续，所以可将凸、凹分别放宽成该水平的严格负集或非负集为区间。
+\take{两种曲率界并不等价。单位网格上 $0,0,1,1$ 的两次斜率跳跃为 $1,-1$。若 $\Lip(f')\le1$，首个二阶差分取等迫使 $f''=1$ 几乎处处成立于 $[0,2]$，后者迫使 $f''=-1$ 于 $[1,3]$，相互矛盾。这里二阶差分是 $f''$ 对面积为 1 的三角权的积分。}
+
+
+\sheet{反例与保护条件}{12}{小分母会放大误差，但不自动增加零点}
+对常阈值 $\tau$，令 $m=P/Q-\tau$，$P,Q$ 为实多项式。先在 $Q$ 无零点的连通区间内讨论。乘以正数 $|Q|$ 可得同号多项式 $H=\sgn(Q)(P-\tau Q)$。
+\claim{\emh{命题 10}\quad 若 $H$ 非零，则在任意有限递增网格上 $C\le\deg H$。若 $H\equiv0$，则 $C=0$。若 $P'Q-PQ'$ 恒非负，则读数只能向上翻转。}
+\emh{证明}\quad 向 $H$ 加一个足够小的正常数，使每个原负点仍为负，原零点变为正。该多项式保持原二元串且无网格零点。每个翻转区间内部至少有一个根，这些开区间两两不交。多项式次数给出上界。最后一项由求导得出。\proofmark
+\subh{一个正分母、两个真零点、一个趋零的扰动}
+取有理 $\varepsilon>0$，
+\[
+ Q=x^2+\varepsilon^2,\quad P=\varepsilon x,\quad
+ m_\varepsilon=\frac{P}{Q}-\frac13,\qquad
+ \widetilde P=P-\frac{\varepsilon^2}{2}.
+\]
+未扰动零点是 $\varepsilon(3\pm\sqrt5)/2$。在任何固定包含原点右邻域的区间内，$\varepsilon$ 充分小时二者都可见。扰动后
+$3\widetilde P-Q=-(x-3\varepsilon/2)^2-\varepsilon^2/4<0$。
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+余量 & $x=0$ & $x=\varepsilon$ & $x=3\varepsilon$ & 读数\\
+\midrule
+$m_\varepsilon$ & $-1/3$ & $1/6$ & $-1/30$ & $010$\\
+$\widetilde P/Q-1/3$ & $-5/6$ & $-1/12$ & $-1/12$ & $000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+分子变化一致趋零，商在原点却改变 $1/2$。若已知 $|Q|\ge q>0$，$|\Delta Q|\le e<q$，$|P|\le M$，$|\Delta P|\le d$，则通分得
+\[
+ \left|\frac{P+\Delta P}{Q+\Delta Q}-\frac PQ\right|
+ \le \frac{d}{q-e}+\frac{Me}{q(q-e)}.
+\]
+\caveat{\rust{穿过极点不算找到了零点。}\quad $1/(x^2-\varepsilon^2)$ 在 $-2\varepsilon,0,2\varepsilon$ 上读作 $101$，而它在定义域内根本没有零点。两个读数变化各跨过一处不连续点。}
+更精确地，在 $\tau=0$ 且 $Q>0$ 时，单独改变分母的大小始终保留符号。上例中阈值非零，实际决定交叉的是 $P-Q/3$。
+\take{相反，$P=x(x^2+\varepsilon^2)$、$Q=x^2+\varepsilon^2$ 给出 $P/Q=x$。分母下界随 $\varepsilon$ 消失，但每条曲线仍严格递增。}
+
+
+\sheet{反例与保护条件}{13}{量化与阈值切换何时能制造交替}
+\subh{一个保序映射加固定阈值}
+若 $x_i$ 非减，$Q$ 是同一个非减函数，$\theta$ 固定，则 $Q(x_i)\ge\theta$ 的位置仍是后缀。取整平台可以使判定提前或延后，不能单独让这种单调输入反复翻转。若只知道未量化函数在某个阈值单交叉，换到另一个水平后仍需重新检验。
+\subh{分别取整后再作差}
+设 $Q(x)=\lfloor x\rfloor$。两条直线 $x+1/4$ 和 $x$ 均严格递增，原差再减 $1/2$ 恒为 $-1/4$。分别取整后，
+\[
+ m(x)=\lfloor x+1/4\rfloor-\lfloor x\rfloor-\tfrac12
+ =\begin{cases}-1/2,&0\le\{x\}<3/4,\\
+                 1/2,&3/4\le\{x\}<1.\end{cases}
+\]
+在每个 $j=0,\ldots,N-1$ 内按序取 $j+1/8,j+7/8$，得到 $(01)^N$，共 $2N-1$ 次。这些是跳跃，两值均非零。把所有数和取整步长同时乘以任意小的正有理数，翻转次数不变。
+\begin{center}
+\begin{tikzpicture}[x=2.85cm,y=1.04cm,font=\small\sffamily]
+ \draw[Rule] (0,0)--(4,0);
+ \foreach \j in {0,1,2,3}{
+  \draw[Rule,thin] (\j,-.72)--(\j,.78);
+  \draw[Pine,line width=1.35pt] (\j,-.5)--({\j+.75},-.5);
+  \draw[Copper,line width=1.35pt] ({\j+.75},.5)--({\j+1},.5);
+  \fill[Pine] ({\j+.125},-.5) circle(2.1pt);
+  \fill[Copper] ({\j+.875},.5) circle(2.1pt);
+  \node[Slate,below] at (\j,-.7){$\j$};}
+ \node[Slate,below] at (4,-.7){$4$};
+ \node[Slate,left] at (0,.5){$1/2$};
+ \node[Slate,left] at (0,-.5){$-1/2$};
+\end{tikzpicture}
+\end{center}
+{\microtypehere\color{Slate}图 3\quad $N=4$ 的八个记录点。短横线分别表示常值区间，间断处没有连接线。\par}
+\subh{阈值只允许切换 $s$ 次}
+对同一非减 $x_i$，若阈值的相邻变化次数为 $s$，则 $s+1$ 个常阈值段各至多一次内部翻转，段间另有 $s$ 条边，所以
+\[
+ C\le\min(n-1,2s+1).
+\]
+取 $i=0,\ldots,2s+1$，$x_i=i$，$\theta_i=2\lfloor i/2\rfloor+1/2$，即取等。即使两者都非减，差也可交替。更一般地，若 $\Delta x_i\ge\Delta\theta_i$ 对每步成立，余量便非减。
+\subh{单一水平的信息不够}
+例如 $(-1,1/4,5/4,1/4,5/4)$ 相对于 0 只翻转一次，而相对于 1 翻转三次。取整后用阈值 1 会读到后一结果。此处改变了比较水平，原序列也不是单调的。
+\take{若两次量化误差分别由 $e_1,e_2$ 控制，差的误差至多 $e_1+e_2$。可代入第 6 页的失配条件。此处的反例允许原差与量化步长一起缩小。}
+
+
+\sheet{Hölder 导数}{14}{把任意次交替化成有限维凸问题}
+导数满足 $|f'(s)-f'(t)|\le K|s-t|^\alpha$，$0<\alpha<1$，$K>0$。本节不另限导数绝对值。给定 $k\ge2$ 段交替的非零增量，节点位置可选，所求是总长度的最小值 $T_*$。可把全函数取负，故第 0 段为正。记
+\[
+ p=1+\alpha,\quad q=1/\alpha,\quad
+ f(t_{i+1})-f(t_i)=(-1)^i(K/p)D_i,\qquad D_i>0,\quad 0\le i<k.
+\]
+$t_0=0<t_1<\cdots<t_k=T$。$\tau_\ell$ 的下标为 $0\le\ell<k-1$，下式每一对 $i<j$ 都只取 $j-i$ 为奇数的情形。
+\claim{\emh{定理 11\quad 最短长度公式}\quad 令
+\[
+ \boxed{\quad
+ V=\min\ \sum_{i=0}^{k-1}\frac{D_i}{u_i},\qquad T_*=V^{1/p}.\quad}
+\]
+其中变量与约束为
+\[
+ u_i>0,\quad \tau_\ell\ge0,\quad \sum_\ell\tau_\ell=1,\qquad
+ (u_i+u_j)^q\le\sum_{\ell=i}^{j-1}\tau_\ell .
+\]
+最短长度可以达到。左侧凸，约束共有 $O(k^2)$ 个。$\tau_\ell$ 是辅助变量，不能直接当成曲线的实际分段长度。}
+\subh{怎样回到二元阈值}
+取第 8 页的端点、统一间隔和奇数 $k\ge3$。将
+\[
+ (D_0,\ldots,D_{k-1})=\frac pK
+ \bigl(A+\gamma,\underbrace{2\gamma,\ldots,2\gamma}_{k-2},B+\gamma\bigr)
+\]
+代入定理 11。当且仅当 $T\ge T_*$ 能记录 $k$ 次翻转。必要性来自介值定理，在每个内部代表点之前依次取第一次达到相应 $\pm\gamma$ 的点。充分性来自定理的构造，若时间更长就把横坐标等比拉长，导数模度只会减小。
+\subh{为何必须保留非相邻约束}
+若只留下 $j=i+1$，会遗漏相隔若干次转折的两段之间的导数差。第 21 页给出同一正间隔、同一组端点下两种答案的严格差异。以下四页直接构造证明，无需依赖数值求解的最优状态。
+\subh{最小自检}
+只有两段时约束等价于 $u_0+u_1\le1$，故 $V=(\sqrt{D_0}+\sqrt{D_1})^2$。这恰是第 17 页两段积分不等式在间隔长度为零时的取等情形。
+\take{定理 11 针对实函数和可选横坐标。固定记录节点或另加逐点幅度盒时，不能直接用 $T\ge T_*$ 断定可行。}
+
+
+\sheet{Hölder 导数}{15}{从最优性条件得到不交叉的配对}
+取定理 11 的最优解。它存在，因为相邻约束给出 $u_i\le1$，有限目标的子水平集使每个 $u_i$ 远离零。令 $\tau$ 均分且 $u_i$ 同时足够小，可使不等式全严格。设 $\mu_{ij}\ge0$ 为各异号对的乘子。每个 $\tau_\ell$ 均严格为正。凸问题的一阶最优性条件给出
+\[
+ D_i=q u_i^2\sum_{j}\mu_{ij}(u_i+u_j)^{q-1},\qquad
+ \sum_{i\le\ell<j}\mu_{ij}=\nu .
+\]
+用 $\mu_{ji}=\mu_{ij}$ 约定简写，每条边只在自己的两个端点各计一次。正乘子只在约束取等时出现。第一式除以 $u_i$ 再对 $i$ 求和，得到 $V=q\nu$。
+{\microtypehere\color{Slate}\par 这里也可直接用有限维分离。在等式约束的切空间中，若负目标梯度不在全部取等约束梯度生成的闭凸锥内，就有方向使目标下降且各取等约束的一阶变化非正。混入少量通向严格可行点的方向，所有这些变化都严格为负，与最优性矛盾。恢复等式乘子即得上式。\par}
+\subh{可以独立复核的最优性条件}
+置 $T_0=V^{1/p}$，$x_i=T_0^\alpha u_i$，$Z_0=0$，$Z_{\ell+1}-Z_\ell=T_0\tau_\ell$，$\rho_{ij}=\mu_{ij}/\nu$。称 $\rho_{ij}>0$ 的区间 $[i,j]$ 为配对。记 $S_{ij}=Z_j-Z_i$。
+\claim{\[
+\begin{aligned}
+ (x_i+x_j)^q&\le S_{ij}\quad(j-i\text{ 为奇数，配对上取等}),\\
+ \sum_{i\le\ell<j}\rho_{ij}&=1,\qquad
+ D_i=x_i^2\sum_j\rho_{ij}(x_i+x_j)^{q-1}. \end{aligned}\tag{C}
+\]
+只要 $x_i>0$、$\rho\ge0$、$Z$ 严增且满足 (C)，下三页就证明 $T_*=Z_{k-1}-Z_0$。}
+\subh{排除交叉配对}
+若 $a<b<c<d$ 且配对为 $ac,bd$，分两种情况。若 $a,b$ 异号，$S_{ac}>S_{ab}$ 和 $S_{bd}>S_{cd}$ 联同 (C) 分别推出 $x_c>x_b$ 和 $x_b>x_c$。若 $a,b$ 同号，比较 $S_{ac},S_{bd}$ 与 $S_{bc}$ 得 $x_a>x_b$、$x_d>x_c$。因 $q>1$，
+\[
+ (x_a+x_c)^q+(x_b+x_d)^q
+ < (x_a+x_d)^q+(x_b+x_c)^q\le S_{ad}+S_{bc}.
+\]
+左端等于 $S_{ac}+S_{bd}=S_{ad}+S_{bc}$，矛盾。\proofmark
+\subh{从证书得到长度为什么不需要重新求解}
+证书可以通过代入 (C) 逐项验证。一旦代入成立，接下来的证明会从同一组 $x,Z,\rho$ 同时读出覆盖所有曲线的下界和一条正好取等的曲线。这也是小型复算包只需读取代数关系的原因。
+\take{因此任意两对要么内部不交，要么一个包含另一个。允许共用一个端点。非交叉性质使下面的递推可以逐层进行。}
+
+
+\sheet{Hölder 导数}{16}{下界证明，将相隔的两段一起积分}
+\compacttype
+\subh{两段之间可以隔着任意长度}
+选两段方向相反的增量，横向长度分别为 $l,r>0$，中间长度为 $H\ge0$。把两段实际变化量的绝对值乘以 $p/K$，记为 $X,Y$。从相邻内端分别向外走 $sl,sr$，$0\le s\le1$，导数之差最多为 $K(H+s(l+r))^\alpha$。按方向积分，便有
+\[
+ \frac{X}{l}+\frac{Y}{r}
+ \le\frac{(H+l+r)^p-H^p}{l+r}.
+\]
+再用平方和不等式得
+\claim{\[
+ (H+l+r)^p\ \ge\ H^p+(\sqrt X+\sqrt Y)^2 .\tag{1}
+\]}
+对两段内部的导数正负没有要求。相邻时 $H=0$，该推导也是两段等质量积分比较的一个特例，见 [7]。
+\subh{给每个配对分配两段变化量}
+对配对 $e=[i,j]$，写 $S_e=Z_j-Z_i$，$\rho_e=\rho_{ij}$。令
+\[
+ b_e^p=1-\sum_{a\supsetneq e}\rho_a,\qquad
+ a_e^p=b_e^p-\rho_e,\qquad c_e=\frac{x_i}{x_i+x_j}.
+\]
+同一条切口 $\ell\,|\,\ell+1$ 上的配对按包含关系排成链，权重和为 1。因此 $0\le a_e<b_e\le1$，沿该链的 $(a_e,b_e)$ 恰分割 $(0,1)$，分割点除外。最外层 $b_e=1$。若 $a_e>0$，它的直接子区间首尾相接覆盖 $[i,j]$，且子区间的 $b$ 都等于 $a_e$。最内层只连接相邻编号，否则内部某个编号没有任何配对，与 $D_i>0$ 矛盾。
+
+把归于 $i,j$ 的两部分变化量分别定为
+\[
+ X_e=c_e^2\rho_e S_e^p,\qquad Y_e=(1-c_e)^2\rho_e S_e^p.
+\]
+因 $pq=q+1$，$X_e=\rho_e x_i^2(x_i+x_j)^{q-1}$，右侧同理。由 (C)，同一编号各份加起来恰为该段的 $D_i$。
+\subh{把这些变化量按顺序切回任意候选曲线}
+按“左份、依次处理直接子区间、右份”的顺序列出每个配对，各最外层从左到右排列。编号非减且同编号的份相邻。即使原曲线在一段内有起伏，也能按各份的累加目标值依次使用介值定理切开。由内向外，若子区间已至少占用 $a_e\sum_{\rm 子} S_{\rm 子}=a_eS_e$，则 (1) 给出该配对总长度至少
+\[
+ \bigl[(a_eS_e)^p+\rho_e S_e^p\bigr]^{1/p}=b_eS_e .
+\]
+最内层从 $a_e=0$ 起算。最外层相加即得 $T\ge Z_{k-1}-Z_0$。\proofmark
+\take{这一步给出对所有候选曲线都成立的下界。用到的切分按函数增量进行，未假设原曲线的横向长度按任何预定比例分配。}
+
+
+\sheet{Hölder 导数}{17}{取等构造，在每个尺度分配长度}
+设 (C) 成立。以下直接写出导数，再积分得到曲线。用辅助变量 $0<z<1$。在任一不等于分割点的 $z$，只保留 $a_e<z<b_e$ 的配对。每条切口恰被覆盖一次，故保留的区间依次首尾相接，组成从 0 到 $k-1$ 的分割。随 $z$ 增大，只发生若干相邻区间合并。一个编号只会从分割中消失，不会重新出现。
+\subh{分配横向长度}
+对每个保留的 $e=[i,j]$，给第 $i$ 段和第 $j$ 段的长度密度分别为
+\[
+ L_e=x_i(x_i+x_j)^{q-1}=c_e S_e,\qquad
+ R_e=x_j(x_i+x_j)^{q-1}=(1-c_e)S_e .
+\]
+即在 $z$ 的一个小区间内，把其长度乘以相应密度。各密度之和为 $Z_{k-1}-Z_0$，从 0 到 1 积分后总长恰为下界。每个保留配对真正给出的两段长度是 $L_e(b_e-a_e)$ 和 $R_e(b_e-a_e)$。
+\subh{确定每一小段在实际横轴上的次序}
+先按编号排列。在第 $i$ 段，先放所有以 $i$ 为右端的份，按 $z$ 递增放置，再放所有以 $i$ 为左端的份，按 $z$ 递减放置。第 0 段只有后半，第 $k-1$ 段只有前半。每个内部编号的两半覆盖同一段尺度，从 0 到它消失的尺度。在属于第 $i$ 段、尺度为 $z$ 的位置规定
+\claim{\[
+ g(t)=f'(t)=(-1)^i Kx_i z^\alpha .\tag{2}
+\]}
+同编号拼接处尺度连续。跨编号时两侧尺度都降至或起于 0，故导数连续。每个小段中 $z$ 随横坐标线性变化，因此 (2) 定义了显式函数。
+\subh{检查变化量}
+以左端为例，对一个配对的这部分积分得
+\[
+ \frac pK\int |g(t)|\,dt
+ =p x_i L_e\int_{a_e}^{b_e}z^\alpha\,dz
+ =x_i^2(x_i+x_j)^{q-1}\rho_e=X_e .
+\]
+右端同理。求和即得给定的交替增量。现在只需验证任意两点之间的导数差。
+\subh{为何相邻比较仍不够}
+在相邻编号之间，导数必然经过零。只分别从零点向两侧估计会出现 $a^\alpha+b^\alpha$，它在 $0<\alpha<1$ 时可大于 $(a+b)^\alpha$。所以还需利用整个分割的长度，而不能在零点处直接相加。
+\take{容易出错的一步是把每个虚拟间距 $Z_{i+1}-Z_i$ 当作实际曲线的一段。它们只用于给尺度分配长度。真正的横轴顺序由这一页的两条排序规则决定。}
+
+
+\sheet{Hölder 导数}{18}{全局验证，不能只查相邻两段}
+\compacttype
+令 $h(t)=(|g(t)|/K)^q$。在第 $i$ 段由配对 $[i,j]$ 或 $[j,i]$ 分配的部分，$h=x_i^qz$，实际横轴上的斜率绝对值为 $(x_i/(x_i+x_j))^{q-1}\le1$。所以 $h$ 全局 1-Lipschitz。同号两点由 $|a^\alpha-b^\alpha|\le|a-b|^\alpha$ 即得所求。
+\subh{异号两点的距离下界}
+取第 $i$ 段的一点 $s$ 和第 $j$ 段的一点 $t$，$i<j$，符号相反。设对应尺度为 $r,v$，先取 $r\ge v$。记 $P=x_i+x_j$。把 $t-s$ 写为按尺度 $z$ 累加的长度。每个小段长度是常密度的积分，故可按 $z$ 先加再积。
+
+\emh{当 $0<z<v$}\quad $i,j$ 都是该尺度的分割点。第 $i$ 段向右配对的该层部分在 $s$ 之后，第 $j$ 段向左配对的部分在 $t$ 之前。两者间的完整区间合计给出密度 $Z_j-Z_i\ge P^q$。
+
+\emh{当 $v<z<r$}\quad $i$ 仍是分割点。取覆盖切口 $j-1\,|\,j$ 的配对 $[m,n]$，则 $i\le m<j\le n$。从 $i$ 至 $m$ 的完整区间与该对左端部分必在 $s,t$ 之间，总密度至少为
+\[
+ B=Z_m-Z_i+x_m(x_m+x_n)^{q-1}.
+\]
+下面证 $B\ge x_iP^{q-1}$，这一步使用所有异号对的约束。
+
+\emh{若 $m$ 与 $i$ 异号}\quad $m,j$ 同号，所以 $j<n$。由 $Z_n-Z_m=(x_m+x_n)^q>Z_n-Z_j\ge(x_j+x_n)^q$ 得 $x_m>x_j$，仅 $Z_m-Z_i$ 就至少是 $P^q$。
+
+\emh{若 $m$ 与 $i$ 同号}\quad 有 $x_n\ge x_j$，因为 $Z_n-Z_m\ge Z_j-Z_m\ge(x_m+x_j)^q$。当 $x_m\ge x_i$ 时结论直接成立。反之，
+\[
+ B=Z_n-Z_i-x_n(x_m+x_n)^{q-1}
+ \ge(x_i+x_n)^q-x_n(x_i+x_n)^{q-1}
+ \ge x_iP^{q-1}.
+\]
+\subh{合并两段尺度}
+放弃 $z>r$ 的非负贡献，得到
+\[
+ t-s\ge vP^q+(r-v)x_iP^{q-1}
+      =P^{q-1}(x_i r+x_j v)\ge(x_i r^\alpha+x_j v^\alpha)^q.
+\]
+最后一步是凹函数的加权 Jensen 不等式。$r<v$ 时颠倒整个顺序。结合连续性，所有端点也满足 $|g(t)-g(s)|\le K|t-s|^\alpha$。定理 11 得证。\proofmark
+\subh{等号怎样出现}
+若两点来自同一对的左右两份，并取相同尺度 $z$，它们之间的长度恰为 $z S_{ij}$，两端导数差为 $K z^\alpha(x_i+x_j)$。由配对取等知这正是 $K(zS_{ij})^\alpha$，也解释了第 17 页积分下界为何能同时达到。
+\take{证明用到的正则性是任意两点之间的全局约束。单独给每个小段指定相同的 Hölder 常数，一般无法得到相同的拼接常数。}
+
+
+\sheet{Hölder 导数}{19}{一个可手算的五段最短长度}
+\originaltype
+取 $\alpha=1/2$，$K=p=3/2$。第 0 至 4 段依次上升、下降、上升、下降、上升，指定增量绝对值为
+\[
+ D=(1375/8,\ 1,\ 5/8,\ 42,\ 16).
+\]
+此页允许各段增量不同。取 $x=(5,1,1,2,2)$，$Z=(0,36,40,49,65)$。每个相邻约束取等。长配对 $03$ 也取等，$14$ 只需 $9\le29$。
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=.98cm,font=\sffamily\small]
+ \draw[Rule] (-.1,0)--(4.1,0);
+ \foreach \i/\s in {0/0,1/36,2/40,3/49,4/65}{
+   \fill[Ink] (\i,0) circle(2.1pt);
+   \node[below,Ink] at (\i,-.03){$\i$};
+   \node[below,Slate] at (\i,-.55){$Z=\s$};}
+ \foreach \i in {0,1,2,3}{
+   \draw[Pine,line width=1.2pt] (\i,.08) .. controls ({\i+.2},1.04) and ({\i+.8},1.04) .. ({\i+1},.08);}
+ \foreach \i in {0,1,2}{\node[Pine] at ({\i+.5},.36){$\frac18$};}
+ \node[Pine] at (3.5,.36){$1$};
+ \draw[Copper,line width=1.3pt] (0,.08) .. controls (.55,2.40) and (2.45,2.40) .. (3,.08);
+ \node[Copper] at (1.5,1.45){$\rho_{03}=7/8$};
+\end{tikzpicture}
+\end{center}
+{\microtypehere\color{Slate}图 4\quad 横向等距排列的是段编号，下面标注辅助坐标 $Z$。每个切口上跨过它的配对权重之和为 1。\par}
+\begin{center}
+\begin{tabular}{@{}cccrrr@{}}
+\toprule
+配对 $e$ & $\rho_e$ & 尺度区间 & $S_e$ & $X_e$ & $Y_e$\\
+\midrule
+$01$ & $1/8$ & $(0,1/4)$ &36& $75/4$ & $3/4$\\
+$12$ & $1/8$ & $(0,1/4)$ &4& $1/4$ & $1/4$\\
+$23$ & $1/8$ & $(0,1/4)$ &9& $3/8$ & $3/2$\\
+$03$ & $7/8$ & $(1/4,1)$ &49& $1225/8$ & $49/2$\\
+$34$ & $1$ & $(0,1)$ &16& $16$ & $16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+例如第 3 段从 $23,03,34$ 三对分得 $3/2+49/2+16=42$。每对左右两份的横向长度是表中 $S_e$ 乘以尺度区间宽度，再按 $x_i:x_j$ 拆分。内层三个配对合计 $49/4$，外层再添 $147/4$，最后一对添 16，得到 $T_*=65$。
+
+\emh{独立核对}\quad 令 $y=\sqrt z$，每一小段的横坐标为 $a+b y^2$，导数除以 $K$ 为 $\pm x_i y$。异号两段的全局条件化为矩形上的二次式非负。检查四边极小值即可，内部非零驻点沿射线延伸到边界时取值不变，原点若在域内也是角点。
+\take{复算包还包含反向次序、双重嵌套和并列的长配对。6 个构造共检验 306 个异号矩形。这里的检查覆盖整个矩形，不依赖取样密度。}
+
+
+\sheet{Hölder 导数}{20}{统一正间隔下，局部计数会过于乐观}
+\compacttype
+取 $\alpha=1/2,K=3/2,\gamma=88$，$A=4\,941\,812$，$B=49\,160$。要求从 $-A$ 到 $B$ 交替五次。于是 $D=(4\,941\,900,176,176,176,49\,248)$。数值较大是为了用整数检验相邻配对的临界条件。
+\subh{只保留相邻对的结果}
+令 $v=(170,1,4,2,36)$。若只对相邻位置赋权 1，则 
+$D_i=v_i^2\sum_{j:\,|i-j|=1}(v_i+v_j)$，相邻辅助间距为
+$171^2,5^2,6^2,38^2$。总和是 $30746$。这是只用相邻配对得到的最优下界，由第 16 页的一阶条件反向检查即可。但
+\[
+ (170+2)^2=29584>171^2+5^2+6^2=29302.
+\]
+仅凭这条不等式还不能断言最短长度严格增加。下面给出完整问题的一组证书。
+\subh{只多用一对 $03$ 即可取等}
+记 $r=a+d$，$U=r(\lambda^3-1)$。取正数 $a,b,c,d,e,\lambda$ 满足
+\[
+\begin{aligned}
+ a^2(a+b+U)&=4\,941\,900,& b^2(a+2b+c)&=176,\\
+ c^2(b+2c+d)&=176,& e^2(\lambda d+e)&=49\,248,\\
+ d^2(c+d+U)+(\lambda d)^2(\lambda d+e)&=176,&
+ (a-c)(d-b)&=(b+c)^2 .
+\end{aligned} \tag{3}
+\]
+按 $a,b,c,d,e,\lambda$ 的顺序，约值为
+\[
+ (151.549560,\ 1.056232,\ 4.096824,\ 1.236317,\ 36.198406,\ 1.121213).
+\]
+令 $x=(\lambda a,\lambda b,\lambda c,\lambda d,e)$，并设 $Z_{i+1}-Z_i=(x_i+x_{i+1})^2$。取
+\[
+ \rho_{01}=\rho_{12}=\rho_{23}=\lambda^{-3},\quad
+ \rho_{03}=1-\lambda^{-3},\quad \rho_{34}=1.
+\]
+其余为零。式 (3) 最后一项使 $Z_3-Z_0=(x_0+x_3)^2$，其余五个等式正好是 (C) 的变化量。唯一待查的 $14$ 不等式有严格松弛。
+\claim{\emh{经有理区间验证}\quad $T_*=\lambda^2r^2+(\lambda d+e)^2$，且
+\[
+ 30758.19403311173177420<T_*<30758.19403311173177421 .
+\]}
+\emh{证书原理}\quad 以 (3) 左减右定义 $F$，程序给出 35 位小数中心 $z_0$ 和半径 $10^{-24}$ 的闭立方体 $B_0$。用精确分数求 $C=F'(z_0)^{-1}$，区间自动微分得
+$\|I-CF'(B_0)\|_\infty<10^{-15}$，$\|CF(z_0)\|_\infty<10^{-30}$。故 $z-CF(z)$ 是映回自身的压缩，存在真根。对整个盒检查正性、$\lambda>1$、$14$ 松弛和上述长度界。
+\take{这里只需证明一个可用根存在。没有用近似残差代替可行性，也没有假设该多项式方程组在整个正域中只有一个根。}
+
+
+\sheet{问题边界}{21}{固定时刻的半阶条件，相邻检查还差什么}
+\subh{一个恰可解的四点问题}
+取固定点 $0,1,2,3$，$f(0)=-1/4,f(3)=1/4$。要求 $f(1)\ge1/4,\ f(2)\le-1/4$。求导数半阶 Hölder 常数 $K$ 的最小值。若只对相邻两段比较平均斜率，长度均为 1，平均斜率之差至少为 1。配对积分只给出 $K\ge3/(2\sqrt2)$。
+\claim{\emh{命题 12}\quad 真正的最小值是 $\sqrt{3/2}$。在同一条曲线上同时满足两个要求，比两个相邻问题单独可行更严格。}
+\emh{下界}\quad 由 $\bar f(t)=(f(t)-f(3-t))/2$，可以假定函数关于中点反对称。此操作保持端值、内部不等式和导数的模度界。于是 $\bar f(3/2)=0$，$[0,1]$ 与 $[1,3/2]$ 上平均斜率之差至少为 1。由第 17 页同一积分，
+\[
+ 1\le\int_0^1 K\sqrt{3s/2}\,ds
+       =\frac{2K}{3}\sqrt{3/2}.
+\]
+\emh{构造}\quad 从 $f(0)=-1/4$ 开始积分，在前半区间规定
+\[
+ g(t)=f'(t)=
+ \begin{cases}
+  \sqrt{1-t}-1/6,&0\le t\le1,\\
+  -\sqrt{(t-1)/2}-1/6,&1\le t\le3/2 .
+ \end{cases}
+\]
+后半取 $g(t)=g(3-t)$。前两段的积分为 $1/2,-1/4$，所有取值要求都取等。跨过 1 比较时，由
+$\sqrt u+\sqrt{v/2}\le\sqrt{3/2}\sqrt{u+v}$ 得导数界。同一侧直接用平方根差界。折叠映射 $t\mapsto\min(t,3-t)$ 不扩大距离，故全局成立。\proofmark
+
+\subh{如何证伪只查相邻区间的说法}
+取 $K=9/8$。其平方 $81/64$ 介于 $9/8$ 与 $3/2$ 之间。对任意三个相邻点，单独的两段要求都可以满足，四点合并却无解。三点可行性可用左右对称的平方根导数，在长度 1 的两段上分别取 $\pm(3/4)\sqrt{|t-t_{\rm 中}|}$ 来检验。
+
+\subh{本文留下的最窄问题}
+仍固定 $\alpha=1/2$、零阈值和统一正间隔。给定任意有理网格，首尾值固定为 $-\gamma,+\gamma$，内部只要求按顺序交替达到 $\pm\gamma$ 或更远。给定有理 $K>0$，能否用规模随节点数多项式增长的单个二阶锥可行性系统，\emh{精确}判定是否存在曲线？这里要求系统系数从有理输入有效构造，不枚举组合类型。
+\take{第 11 页解决导数为 Lipschitz 的固定网格，第 15 页解决半阶导数的自由网格。本页只解出一个对称固定网格。上述表示问题是本文尚未解决的部分，不声明它在全部文献中都未解决。}
+
+
+\sheet{理论出处}{22}{已核实的基线与本文推导的范围}
+\compacttype
+以下各条按核对过的具体命题或段落列示。绿色标题链接到公开原文。本文的证明可独立阅读。文献核对用于辨明已有工具，不构成穷尽检索或首创性声明。
+\subh{交叉、区间与识别}
+\emh{[1]}\quad P. Milgrom 与 C. Shannon，
+\rref{https://lonessmith.com/wp-content/uploads/2023/06/Milgrom-MonotoneComparativeStatics-1994.pdf}{Monotone Comparative Statics}，1994，页 160、162。核对了单交叉的序关系语境与弱、严格比较的区分。本文第 2 页只固定一种平局规则，没有调用最优选择的单调性定理。
+
+\emh{[2]}\quad U. Lang，
+\rref{https://people.math.ethz.ch/~lang/rect_notes.pdf}{Notes on Rectifiability}，2023 年 12 月版，命题 3.1。核对了 McShane–Whitney 的实值 Lipschitz 延拓公式。第 3 页把点值改为区间，再直接证明标签的同时可行性。
+
+\emh{[3]}\quad B. Kline 与 E. Tamer，
+\rref{https://tamer.scholars.harvard.edu/sites/g/files/omnuum7756/files/tamer/files/klinetamer-are-aug2022.pdf}{Recent Developments in Partial Identification}，第 6 页。核对了相同观察所容纳的参数集合。本文只用确定性的观察等价关系，不引入概率模型。
+
+\emh{[4]}\quad NIST，
+\rref{https://dlmf.nist.gov/3.3}{DLMF 3.3(i)}，式 3.3.1 至 3.3.2。核对了 Lagrange 基与不同节点上有次数约束的插值唯一性。第 5 页的八个例子附有导数界。
+
+\emh{[5]}\quad S. Boyd 与 L. Vandenberghe，
+\rref{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{Convex Optimization}，第 3.4、5.5.3 节。分别核对次水平集刻画及凸问题在严格可行条件下的 KKT 必要性、充分性，对应第 12、16 页。
+
+\emh{[6]}\quad C. T. Cheng、E. McDermid 与 I. Suzuki，
+\rref{https://bpb-us-w2.wpmucdn.com/sites.uwm.edu/dist/8/773/files/2020/07/CenterPaperRevisedJournalVersion.pdf}{Eccentricity, Center and Radius Computations on the Cover Graphs of Distributive Lattices with Applications to Stable Matchings}，定理 2、3。偏序理想的覆盖图半径已有最大匹配公式。第 6 页另区分了有互相蕴含时，预测是否必须属于可行集。
+\subh{正则性与极值结构}
+\emh{[7]}\quad V. Babenko、V. Babenko 与 O. Kovalenko，
+\rref{https://arxiv.org/pdf/2006.14581}{Korneichuk–Stechkin Lemma, Ostrowski and Landau Inequalities, and Optimal Recovery Problems for L-Space Valued Functions}，引理 8。核对两段等质量权的反向配对积分界。第 17 页直接积分其常权实值情形。
+
+\emh{[8]}\quad A. Herbert-Voss、M. J. Hirn 与 F. McCollum，
+\rref{https://matthewhirn.com/wp-content/uploads/2020/06/2017-herbert-voss-hirn-and-mccollum-computing-minimal-interpolants-in-c11.pdf}{Computing Minimal Interpolants in C1,1}，2017，定理 2.1、2.2。核对 Wells 与 Le Gruyer 的一般插值背景。第 11 页仅用一维折线积分证明。
+
+\emh{[9]}\quad R. J. McCann，
+\rref{https://www.math.toronto.edu/mccann/papers/hierarchy.pdf}{Exact Solutions to the Transportation Problem on the Line}，1999，引理 2.1。另见 S. K. Bagdasarov，
+\rref{https://www.mathnet.ru/links/88c79b9cfc151d9618e7d084f46410c7/sm290_eng.pdf}{Maximization of Functionals in H-omega}，1998，第 1.3 节。两文分别提供非交叉结构和极值样条的背景。本文的配对由 (C) 直接推出。
+\take{定理 6 至 8、11 的具体量词与边界由本文逐步证明。这里没有把第 15 页的凸问题、第 18 页的长度分配或第 21 页的数值当作上述文献的现成结论。}
+
+
+\sheet{复算与资源}{23}{怎样推翻或复核这些结论}
+\originaltype
+\subh{最短复算路径}
+解开随附 ZIP，在含 \code{recheck.py} 的目录中运行
+\begin{center}
+{\large\ttfamily python3 -B recheck.py}
+\end{center}
+只使用 Python 标准库。正常运行会重新构造人工表格、核对 \code{examples.csv} 和 \code{expected.json}，并打印 \code{PASS}。不要启用 \code{-O}，程序在断言被关闭时会拒绝运行。若只查第 20 至 21 页，可单独运行 \code{python3 -B holder\_certificate.py}。
+\begin{center}
+{\compacttype
+\begin{tabular}{@{}p{3.1cm}p{6.85cm}r@{}}
+\toprule
+核对对象 & 可证伪的检查方式 & 规模\\
+\midrule
+独立读数 & 枚举三种允许位，比较所有填法与闭式 & 3\,279 组\\
+约束读数 & 用可达区间递推对照有向图与显式见证 & 30\,972 串\\
+固定首尾 & 可达次数逐项检查奇偶性和分量边界 & 2\,579 组\\
+极小极大误差 & 穷举预测串对照最大匹配 & 1\,120 组\\
+离散曲率 & 枚举截盒顶点，比较逐个前后点的极值 & 468 对\\
+Hölder 构造 & 对矩形上连续二次式检查整个定义域 & 306 对\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\subh{本次实测}
+\claim{表中复核使用 Linux x86\_64、Python 3.12.16、单个复算进程。子进程的用户 CPU 为 $0.301894$ 秒，系统 CPU 为 $0.015760$ 秒，合计 $0.317654$ 秒。单调时钟的壁钟为 $0.318638$ 秒，峰值常驻内存为 $11\,904$ KiB。}
+计时于 2026-12-26 13:17:57 UTC 启动，原始记录见 \code{run.json}。CPU 以子进程资源计数之差获得，壁钟以 \code{perf\_counter\_ns} 获得。单次测量不代表平均性能。早期另用小规模数值计算寻找候选，最终判据全部使用整数或有理区间。探索、文字推导、排版与文件保存不计入这次复核。另有 680 组半开区间和 1,944 组部分指定位的复核，计时及排版记录单列。
+\subh{执行条件与可见性}
+本任务自 12:51:53 UTC 开始，至正文统计截点 13:39:28 UTC，经过 47 分 35 秒。上下文可核实启用了 Persistent 模式。启动所选具体模型与强度未独立核实。实际推理强度、后端算力与令牌消耗均无可核遥测，无法把本机计时解释为全任务的 CPU 或推理成本。
+\take{所有输入均为符号、整数或人工有理数。未接入外部实测数据，未启动训练、部署、付费资源、其他代理或定时任务。仅将三项成果保存至私人文件区。}
+
+\end{document}
+

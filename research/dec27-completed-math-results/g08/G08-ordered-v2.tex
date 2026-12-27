@@ -1,0 +1,1509 @@
+% !TEX program = xelatex
+% emff-paired-transfer-20261226-g08-v1
+% 单文件源。UTF-8，标准 XeLaTeX，Noto Serif CJK SC 和 Noto Sans CJK SC。
+% xelatex -no-shell-escape G08-ordered-v2.tex （两遍）。无需数据文件或网络。
+\documentclass[a4paper,11pt]{article}
+\usepackage{fontspec,amsmath,unicode-math}
+\usepackage[margin=22.5mm,top=22.5mm,bottom=21.5mm,headheight=22pt,headsep=8.5mm,footskip=11.5mm]{geometry}
+\usepackage{xcolor,tikz,booktabs,tabularx,array,fancyhdr,enumitem,hyperref,bookmark}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{
+\setmainfont{NotoSerifCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2},ItalicFont=NotoSerifCJK-Regular.ttc,ItalicFeatures={FontIndex=2}]
+\setsansfont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,BoldFeatures={FontIndex=2}]
+}{
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+}
+\setmonofont{Latin Modern Mono}[Scale=1.02]
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.09em minus 0.01em
+\definecolor{ink}{HTML}{172D3C}
+\definecolor{muted}{HTML}{4D6574}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{sky}{HTML}{226492}
+\definecolor{rust}{HTML}{974621}
+\definecolor{rulec}{HTML}{BFD4D7}
+\definecolor{wash}{HTML}{EAF5F3}
+\definecolor{sand}{HTML}{FCF1E7}
+\definecolor{soft}{HTML}{F0F4F7}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={有序二元轨迹的诚实区间与缺陷检验},
+ pdfsubject={每行只读事前选择的一对，五邻边与首尾边的有限样本证明},
+ pdfauthor={G08 · 数学研究},pdfkeywords={二元轨迹，诚实置信区间，有限样本，路径缺陷，最小检验样本量}}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\partnamehere}{}
+\fancyhead[L]{\sffamily\fontsize{8.8}{11}\selectfont\color{teal}\bfseries G08\quad\color{ink} 有序二元轨迹 · 每行只读一对}
+\fancyhead[R]{\sffamily\fontsize{8.6}{11}\selectfont\color{muted}\partnamehere}
+\fancyfoot[L]{\sffamily\fontsize{8.1}{10}\selectfont\color{muted}emff-paired-transfer-20261226-g08-v1\quad · \quad 有序链修订稿 v2}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{teal}\hyperlink{nav}{目录}\quad\color{ink}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulec}\leaders\hrule height\headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7.25pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\tabcolsep}{6pt}
+\setlist{noitemsep,topsep=4pt,leftmargin=1.6em}
+\setlist[enumerate]{label=\textcolor{teal}{\sffamily\bfseries\arabic*.}}
+\renewcommand{\arraystretch}{1.28}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}X}
+\providecommand{\bodyfont}{}\renewcommand{\bodyfont}{\fontsize{12.0}{21.8}\selectfont
+\setlength{\abovedisplayskip}{7.1pt}\setlength{\belowdisplayskip}{7.1pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{5pt}}
+\providecommand{\compact}{}\renewcommand{\compact}{\fontsize{10.9}{18.3}\selectfont}
+\newcommand{\tinyline}{\fontsize{8.55}{13.15}\selectfont}
+\providecommand{\tbl}{}\renewcommand{\tbl}{\sffamily\fontsize{10.2}{15.6}\selectfont}
+\newcommand{\thd}{\leavevmode\bfseries\color{teal}}
+\newcommand{\leaf}[3]{\clearpage\renewcommand{\partnamehere}{#1}\bodyfont
+\hypertarget{#2}{}\bookmark[dest=#2,level=0]{#3}%
+{\sffamily\bfseries\color{ink}\fontsize{20.5}{26}\selectfont #3\par}\vspace{2mm}}
+\providecommand{\sub}{}\renewcommand{\sub}[1]{\par\vspace{5.5pt}{\sffamily\bfseries\color{teal}\fontsize{12.5}{16.8}\selectfont #1\par}\nopagebreak}
+\providecommand{\lead}{}\renewcommand{\lead}[1]{{\sffamily\bfseries\color{teal}#1}\quad}
+\newcommand{\red}[1]{{\sffamily\bfseries\color{rust}#1}}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{ink}#1}}
+\providecommand{\jump}{}\renewcommand{\jump}[2]{\hyperlink{#1}{#2}}
+\providecommand{\nref}{}\renewcommand{\nref}[1]{{\sffamily\color{teal}\scriptsize[#1]}}
+\providecommand{\note}{}\renewcommand{\note}[1]{\par{\fontsize{9.75}{15.6}\selectfont\color{muted}#1\par}}
+\providecommand{\band}{}\renewcommand{\band}[2][wash]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{8.2pt}%
+\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\fontsize{11.3}{19.0}\selectfont\color{ink}\setlength{\parskip}{2pt}#2\end{minipage}}\par\endgroup}
+\providecommand{\tagline}{}\renewcommand{\tagline}[1]{\par\vspace{1pt}{\sffamily\small\color{muted}#1\par}}
+\newcommand{\kword}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf{1}}
+\providecommand{\KL}{}\renewcommand{\KL}{\mathrm{KL}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Ber}{\mathrm{Ber}}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\kl}{\operatorname{kl}}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\calS}{\mathcal S}
+\providecommand{\Id}{}\renewcommand{\Id}{\mathcal I}
+\newcommand{\bb}{\mathsf b}
+\providecommand{\diff}{}\renewcommand{\diff}{{\mathord{\ne}}}
+\providecommand{\dir}{}\renewcommand{\dir}{{\mathord{\downarrow}}}
+\providecommand{\pos}{}\renewcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\pcode}[1]{{\ttfamily\small #1}}
+\providecommand{\qedmark}{}\renewcommand{\qedmark}{\hfill\textcolor{teal}{\rule{.55em}{.55em}}}
+\providecommand{\items}{}\renewcommand{\items}[2]{\par\noindent\makebox[2.1em][l]{{\sffamily\bfseries\color{teal}#1}}\begin{minipage}[t]{\dimexpr\linewidth-2.1em}#2\end{minipage}\par}
+\providecommand{\refs}{}\renewcommand{\refs}[3]{\par\noindent\makebox[2.4em][l]{{\sffamily\bfseries\color{teal}[#1]}}\begin{minipage}[t]{\dimexpr\linewidth-2.4em}\fontsize{9.6}{14.8}\selectfont #2\par{\color{muted}#3}\end{minipage}\par}
+\newcommand{\markrule}{\par{\color{rulec}\hrule height .5pt}\par}
+
+\newcommand{\smfont}{\fontsize{10.3}{16.8}\selectfont}
+\newcommand{\smaller}{\fontsize{9.55}{14.3}\selectfont}
+\newcommand{\closeobs}{\{1,H\}}
+\newcommand{\upj}{^{\uparrow}}
+\newcommand{\dnj}{^{\downarrow}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fst}{\mathsf{C}}
+\newcommand{\nar}{\mathsf{W}}
+\newcommand{\emphid}{\texttt{emff-paired-transfer-20261226-g08-v1}}
+\newcommand{\chainfig}{\begin{tikzpicture}[x=2.43cm,y=1cm,font=\sffamily\fontsize{9.4}{13}\selectfont]
+\foreach \i in {1,2,...,6}{
+\node[draw=teal,fill=wash,circle,inner sep=0pt,minimum size=8.3mm,line width=1pt,text=teal] (n\i) at (\i,0) {\bfseries\i};}
+\foreach \i in {1,2,...,5}{\pgfmathtruncatemacro\j{\i+1}
+\draw[teal,line width=1.25pt,-{Stealth[length=2.5mm]}] (n\i) -- (n\j);}
+\draw[sky,line width=1.1pt,-{Stealth[length=2.5mm]}] (n1.south) .. controls (1,-1.7) and (6,-1.7) .. (n6.south);
+\node[above,text=teal] at (3.5,.47) {五条邻边按次序相加};
+\node[below,text=sky] at (3.5,-1.32) {首尾边单独读取，计算缺陷时减去 $J_{16}$};
+\end{tikzpicture}}
+\begin{document}
+\color{ink}\bodyfont\raggedbottom
+\thispagestyle{empty}
+\hypertarget{home}{}\bookmark[dest=home,level=0]{有序二元轨迹的诚实区间与缺陷检验}
+{\sffamily\bfseries\color{teal}\fontsize{11}{14}\selectfont G08\quad /\quad 有序链修订稿 v2\hfill 2026 年 12 月 26 日}
+\vspace{4mm}\markrule\vspace{6mm}
+{\sffamily\bfseries\fontsize{28.8}{39}\selectfont 有序二元轨迹的诚实区间\\[3pt]与缺陷检验\par}
+\vspace{3mm}
+{\sffamily\color{muted}\fontsize{13.3}{20}\selectfont 每行只读事前选定的一对，另外九对始终不读\par}
+\vspace{3mm}
+{\centering\chainfig\par}
+\vspace{1mm}
+\band{\lead{六点结论}设 $J_{ij}=\PP(E_i=0,E_j=1)$，$\Delta=\sum_{t=1}^5J_{t,t+1}-J_{16}$。对每一种联合律，同时覆盖全部 15 个 $J$。当 $\Delta\le .01$ 时，还要求同一次报告中每个区间全宽都不超过 .05。两项同时成功的概率至少为 .95。}
+\vspace{3mm}
+\par{\tbl\begin{tabularx}{\linewidth}{@{}ZrL{5.35cm}@{}}
+\toprule
+\thd 任务 & \thd 总独立行数 & \thd 结论性质\\
+\midrule
+只检验 $\Delta\le .01$ 对 $\Delta\ge .05$ & \textbf{8\,852} & 两类错误各至多 .05，精确最小\\
+15 区间同时成功 & \textbf{8\,718 至 39\,000} & 任意策略下界与固定分配上界\\
+仅在行内六位恒等时要求窄 & \textbf{173 至 175} & 自适应末轮可达上界\\
+若要求在 $\Delta\le .05$ 时也窄 & \textbf{无有限解} & 仅限六条边，即使允许适应选择\\
+\bottomrule
+\end{tabularx}}\par
+\vspace{2mm}
+\note{表内每行恰用一张新抽取的二元对。区间以全宽计算。检验允许独立边界随机化。最后一行仍要求对所有联合律诚实。各行的额外假设彼此独立。}
+\vspace{2mm}
+{\sffamily\small\bfseries\color{teal}简单类的精确边界\hfill\jump{threshold}{证明见第 8–9 页}\par}
+{\centering\begin{tikzpicture}[x=94cm,y=.68cm,font=\sffamily\fontsize{9}{12}\selectfont]
+\foreach \x/\lab in {0/0,.025/.025,.05/.05,.075/.075,.10/.10}{
+\draw[rulec,line width=.35pt] (\x,0)--(\x,3.3);
+\node[text=muted,below] at (\x,-.04) {\lab};}
+\foreach \y/\x/\lab in {2.8/.05/{无首尾限制},1.8/.09/{首尾不等率 $\le .01$},.8/.10/{首尾恒等}}{
+\node[anchor=east,text=ink] at (-.003,\y) {\lab};
+\draw[teal,line width=3.5pt] (0,\y)--(\x,\y);
+\draw[rust,line width=1.3pt] (\x,\y)--(.115,\y);
+\draw[rust,line width=1.3pt,fill=white] (\x,\y) circle[radius=2.6pt];}
+\node[anchor=west,text=muted] at (.113,-.27) {$\delta$};
+\end{tikzpicture}\par}
+\note{绿色线段内存在有限预算。空心点及右侧均不能统一认证。横轴是需承诺达宽的缺陷上限。}
+\vfill
+\markrule
+{\sffamily\small\color{muted}\emphid\hfill\jump{nav}{目录与验收表}\par}
+
+\leaf{阅读指引}{nav}{结论在什么条件下成立}
+\compact
+\band[soft]{\lead{适用范围}本稿以固定次序的 $01$ 概率和每行一对的独立实验为准。旧稿保留供追溯。这里重新证明全部与预算有关的结论，未沿用旧稿其他实验的样本数。点击绿色条目可跳转，页脚可回到本页。}
+\sub{原始验收逐项核对}
+\par{\tbl\begin{tabularx}{\linewidth}{@{}L{3.85cm}L{2.05cm}Z@{}}\toprule
+\thd 核对项 &\thd 状态& \thd 数学证据与复算入口\\\midrule
+\jump{model}{有序指标与抽样约束} & 达标 & 逐行恒等式、可观察量、64 个原子与独立计数表\\
+\jump{exactpath}{任意律下的可识别性} & 达标 & 任意边表的精确投影，最坏宽度有同表双律取等\\
+\jump{threshold}{无法认证的边界} & 达标 & 等号需用极限论证，另有缺一边和二十律见证\\
+\jump{test}{缺陷认证成本} & 达标 & 精确二项等价、相邻整数证书、期望成本界\\
+\jump{rare}{稀有翻转} & 达标 & 区分两类稀有性，得到匹配阶与若干精确预算\\
+\jump{dkw}{任意律覆盖与简单律窄} & 达标 & 同一个事件，含随 $H$ 变化的上下界\\
+\jump{budget}{六点的 .05 与 .95 预算} & 达标 & 九对未读，全部十五对出区间，五档预算和\jump{affine}{加强版}，含退回例\\
+\jump{seq}{适应选边和可选停止} & 达标 & 超鞅、逐边置信序列、有限预算下界及漏边反例\\
+\jump{groups}{多组与路径过拟合} & 达标 & 同时错误、总样本下界和可手验的选择偏差\\
+\jump{literature}{理论基线与可复算性} & 达标 & 文献指向、证明、可编辑源和标准库校验包\\\bottomrule
+\end{tabularx}}\par
+\sub{还剩下什么}
+\items{A}{\jump{packing}{一般六点区间的精确最低预算}未闭合。本文给出严格区间，另把\jump{expnum}{等分设计的高置信度指数}夹到约 $1.3\times10^{-11}$ 的绝对间隙内。}
+\items{B}{\jump{zero}{恒等行特例}的固定分配只差一行，完全适应时差两行。任意适应策略的最优错误指数、双臂受限实验的一般精确有限预算也尚未定值。}
+\items{C}{\jump{audit}{核验范围}为作者自检和确定性复算。未完成独立审查，未核实后台推理遥测。}
+\note{“达标”指已交付该项要求的证明、上下界或不可行证书，不表示精确最优常数均已求出。}
+
+\sub{按用途直达}
+\par{\tbl\begin{tabularx}{\linewidth}{@{}ZZZ@{}}\toprule
+\thd 只做缺陷检验 & \thd 直接算十五个区间 & \thd 检查假设和失效情形\\\midrule
+\jump{np}{第 11 页　精确门槛} &\jump{affine}{第 28 页　39\,000 行规则}&\jump{model}{第 3 页　观测与量词}\\
+\jump{rare}{第 14 页　稀有条件} &\jump{affnum}{第 31 页　全部系数}&\jump{threshold}{第 9 页　认证边界}\\
+\jump{seq}{第 41 页　顺序检验} & \jump{affcheck}{第 32 页　手工示例} &\jump{overfit}{第 43 页　反例}\\\bottomrule
+\end{tabularx}}\par
+\leaf{I\quad 实验和量词}{model}{一份新行只贡献一个二元对}
+\bodyfont
+固定 $H\ge3$。每组有一个未知联合律 $P$，支集为 $\{0,1\}^H$。每轮从已有历史和独立随机数决定组和边，再取一份新独立行，只揭示被选定的两个坐标。条件于过去和本轮选择，返回值的律就是相应的二元边缘表。行内从不假设独立、马尔可夫性、交换性或单调性。
+\[
+ {\cal E}=\{(1,2),(2,3),\ldots,(H-1,H),(1,H)\}.
+\]
+前 $H-1$ 条边编号为 $1,\ldots,H-1$，首尾边编号为 $H$。六点时未读对为
+\[
+ 13,\ 14,\ 15,\ 24,\ 25,\ 26,\ 35,\ 36,\ 46.
+\]
+允许预先规定每边的次数，也允许根据旧记录选下一条边。总成本 $n$ 为所有独立行数之和。若各边同取 $m$ 次，则 $n=Hm$。全行只在数学证明中定义概率，不是算法输入。
+\sub{三个任务分开计费}
+令 $I_{ij}\subseteq[0,1]$ 为输出的闭区间，$i<j$。记
+\[
+ \fst=\{\forall i<j,\ J_{ij}\in I_{ij}\},\qquad
+ \nar=\{\max_{i<j}|I_{ij}|\le\eps\},\qquad
+ J_{ij}=P(E_i=0,E_j=1).
+\]
+这里 $|I|$ 是上端减下端。默认简单类 $\calS=\{\Delta\le\delta\}$。稀有情形可另限首尾不等概率 $x\le\rho$。无该限制时取 $\rho=1$。
+\items{1}{\strong{分开保证}\quad 对每个 $P$，$\PP_P(\fst)\ge1-\alpha$。对每个 $P\in\calS$，$\PP_P(\nar)\ge1-\beta$。}
+\items{2}{\strong{同次保证}\quad 对每个 $P$，$\PP_P\{\fst\cap(\nar\ \text{或}\ P\notin\calS)\}\ge1-\eta$。主表用 $\alpha=\beta=\eta=.05$。该保证比前一项更强。}
+\items{3}{\strong{二选一检验}\quad 在 $\Delta\le\delta_0$ 时误报“大”的概率至多 $a$，在 $\Delta\ge\delta_1$ 时误报“小”的概率至多 $b$。两阈值之间不作检验保证。}
+\band[soft]{\lead{退回规则}信息不足可明确报告“无法认证”并给全区间 $[0,1]$。它计作覆盖，且在 $\eps<1$ 时计作未达宽。所有概率包含程序的独立随机化，不承诺条件于“已经通过”的覆盖率。}
+
+\leaf{I\quad 实验和量词}{identity}{缺陷是可从边表恢复的期望}
+\bodyfont
+记 $N_{ij}=\sum_{t=i}^{j-1}\ind\{E_t\ne E_{t+1}\}$，$D_{ij}=\lfloor N_{ij}/2\rfloor$，$D=D_{1H}$。上升与下降交替，偶数次翻转中各有一半上升。奇数次时，多出的那次是上升当且仅当起点为 0、终点为 1。因此每行都有
+\[
+ \sum_{t=i}^{j-1}\ind\{E_t<E_{t+1}\}
+ = D_{ij}+\ind\{E_i<E_j\}.
+\]
+取期望并用 $N_{ij}\le N_{1H}$ 得到原指标
+\[
+ S_{ij}=\sum_{t=i}^{j-1}J_{t,t+1},\qquad
+ 0\le S_{ij}-J_{ij}=\EE D_{ij}\le\Delta=S_{1H}-J_{1H}=\EE D .
+\]
+首尾边从不并入 $S$。令 $m_i=P(E_i=1)$，$d_{ij}=P(E_i\ne E_j)$，对可读边也写 $d_e$，$x=d_{1H}$。将 $01$ 与 $10$ 的概率加减，得
+\[
+ 2J_{ij}=d_{ij}+m_j-m_i,\qquad
+ 2\Delta=\sum_{e<H}d_e-x,\qquad
+ \tau=\sum_{e\le H}d_e=2(\Delta+x).
+\]
+\sub{把一个负号变成一个可读取的标签}
+相邻边的 $Z_e$ 记“不等”，首尾边的 $Z_H$ 记“相等”。设 $p_e=\EE Z_e$。在任意一行，首尾不等恰好是 $N_{1H}$ 为奇数。于是
+\[
+ \sum_{e=1}^H Z_e=1+2D,\qquad
+ \sum_{e=1}^H p_e=1+2\Delta,\qquad
+ 0\le\Delta\le D_{\max}=\lfloor(H-1)/2\rfloor .
+\]
+反之任选奇数个标为 1 的位置和首位比特，逐条按相邻标签翻转即可。首尾标签自动成立。这个双射同时给出后文的困难子族。
+\band{\lead{例}行 $001011$ 的相邻翻转为 $0,1,1,1,0$，首尾不同，故 $Z_6=0$。上升两次，首尾上升一次，$D=1$。实际一次观察最多得到一个标签，不能把六行拼成一行，再将标签之和按逐行公式整除。}
+
+\leaf{II\quad 精确边表}{envelope}{一个同时利用上升和下降的包络}
+\bodyfont
+本节先假定 $H$ 条可读边的真表已知，且能来自同一联合律。给定这些表，所有相容联合律下某一 $J_{ij}$ 的取值集合称为其识别区间。它是紧凸集的线性投影，故为闭区间。不能把各坐标各自的极端值任意合并成一条联合律。
+\sub{四个可见的和}
+记 $I=\{i,\ldots,j-1\}$，$O=\{1,\ldots,H-1\}\setminus I$，边表内 $J_e\upj$ 与 $J_e\dnj$ 分别是按坐标次序的 $01$ 和 $10$ 的概率。令
+\[
+ \begin{array}{ll}
+ A=\sum_{e\in I}J_e\upj, & C=\sum_{e\in I}J_e\dnj,\\
+ B=J_H\upj+\sum_{e\in O}J_e\dnj, & F=J_H\dnj+\sum_{e\in O}J_e\upj .
+ \end{array}
+\]
+沿内段或沿互补路径从 $i$ 走到 $j$，起点 0 终点 1 至少需一次上升，故 $J_{ij}\le \min(A,B)$。两条路各自的有向差均为 $m_j-m_i$。内段上升减去目标事件的期望至多 $\Delta$。于是
+\[
+ \begin{aligned}
+ L&=\max\{0,A-C,B-F,J_H\upj-\textstyle\sum_{e\in O}J_e\upj\},\\
+ U&=\min(A,B),\qquad L\le J_{ij}\le U .
+ \end{aligned}
+\]
+\band{\lead{无需相容性也成立的代数式}用 $U\le A,B$ 分别减掉四个下界得到
+\[
+ U-L\le\min\{\Delta,A,B,C,F\}\le\min\{\Delta,\tau/4\}.
+\]
+把所有单元换成非负频率后同一不等式仍成立，此时右边的 $\Delta$ 取有向频率差，可能为负。}
+若还知道端点边缘，则 $\max(0,m_j-m_i)\le J_{ij}\le\min(1-m_i,m_j)$，宽度最多 $1/2$。当 $i,j$ 可直接读到时，识别宽度当然为零。
+\note{互补路径仅用于不等式。每次上升的方向按走向解释，穿过首尾边时从 1 至 $H$。没有增加可读取的边，也没有引入第二个缺陷。}
+
+\leaf{II\quad 精确边表}{exactpath}{任意给定表的最紧单对区间}
+\compact
+\lead{定理 1}沿连接 $i,j$ 的一条简单路径，写下各边原始不等概率 $h_1,\ldots,h_k$。对 $b=0,1$ 定义
+\[
+ \theta_b=\min_{F\subseteq[k],\,|F|\equiv b\ (\mathrm{mod}\ 2)}
+ \sum_{e=1}^k |h_e-\ind\{e\in F\}|.
+\]
+从 $(a,b)=(0,+\infty)$ 开始，对每个 $h$ 做一次同时更新
+\[
+ (a,b)\longleftarrow(\min(a+h,b+1-h),\,\min(b+h,a+1-h)).
+\]
+最终为 $(\theta_0,\theta_1)$。在可读环上取两条简单路径，各得到一个区间 $[1-\theta_1,\theta_0]$。令 $[l,u]$ 为这两个区间再与
+\[
+ [|m_i-m_j|,\ 1-|1-m_i-m_j|]
+\]
+的交。则精确识别区间为
+\[
+ \boxed{\quad[(l+m_j-m_i)/2,\ (u+m_j-m_i)/2]\quad}.
+\]
+给定一个目标，更新次数至多 $H$。若有真实现则交非空。
+\sub{为什么先有这些必要条件}
+单条路径翻转的奇偶决定端点是否相异。若把全路径翻转图案改成一个偶集合，则原先端点不同时至少改动一位，取期望得 $d_{ij}\le\theta_0$。改成奇集合给出 $1-d_{ij}\le\theta_1$。节点区间由四格非负直接得到。递推只需查看末位是否在集合中。
+\sub{三个二元变量的拼接条件}
+三张边表的公共单点边缘一致，令三条不等概率为 $a,b,d$。三表相容当且仅当
+\[
+ |a-b|\le d\le\min(a+b,2-a-b).
+\]
+证明如下。记 $r_{ij}=P(E_i=E_j=1)$，让 $111$ 的质量为 $z$。其余七格由减法唯一给出。非负等价于
+\[
+ \max(0,r_{12}+r_{13}-m_1,r_{12}+r_{23}-m_2,r_{13}+r_{23}-m_3)
+ \le z\le
+ \min(r_{12},r_{13},r_{23},1-\textstyle\sum m_i+\sum r_{ij}).
+\]
+逐项比较两端，除已有四格非负外，正好剩三条三角不等式与周长不超过 2。代入 $2r_{ij}=m_i+m_j-d_{ij}$ 即可验证。
+
+\leaf{II\quad 精确边表}{glue}{为什么每个中间值都能实现}
+\bodyfont
+\lead{定理 1 续证}单边显然。归纳延长路径，在旧终点 $v$ 后接一条不等概率为 $h$ 的边至新终点 $j$。给定候选 $d=d_{ij}$，旧距离 $z=d_{iv}$ 必须同时属于三个区间
+\[
+ P=[1-b,a],\quad
+ M=[|m_i-m_v|,1-|1-m_i-m_v|],\quad
+ T=[|d-h|,\min(d+h,2-d-h)] .
+\]
+这里 $(a,b)$ 是旧递推值。实线三个区间两两相交就有公共点。
+\items{1}{$P$ 与 $M$ 相交。旧路径的边表按相邻节点条件分布串接，至少可实现一个旧端点表。}
+\items{2}{$M$ 与 $T$ 相交。候选 $d$ 满足新节点区间，故给出一张合法 $ij$ 表。与 $vj$ 表按 $j$ 条件拼接，再用三变量条件。}
+\items{3}{$P$ 与 $T$ 相交等价于 $1-b\le d+h,2-d-h$ 且 $|d-h|\le a$。移项正好得到更新后的 $1-b'\le d\le a'$。此处 $d,h\in[0,1]$ 保证 $T$ 非空。}
+取共同的 $z$。由归纳假设得到旧链，由三变量条件得到 $i,v,j$。两者在 $i,v$ 上的二元表由边缘和 $z$ 唯一决定，因而可以在 $i,v$ 条件下独立拼接。零概率层的条件分布任定。最后对可读环的两条路径，在共同的 $i,j$ 表上做同样的拼接。\qedmark
+\sub{独立的算术交叉检查}
+固定起点 $s$，令 $p=m_s$、$q=P(E_s=E_v=1)$、$a=m_v,b=m_j,r=P(E_v=E_j=1)$。在 $E_v=1,0$ 两层分别作四格极值，可得新 $11$ 质量的界
+\[
+ \begin{split}
+ f(q)&=(q+r-a)_++(p-q+b-r-1+a)_+,\\
+ g(q)&=\min(q,r)+\min(p-q,b-r).
+ \end{split}
+\]
+起始区间为 $[p,p]$。每步只需在当前端点与折点上求最小 $f$、最大 $g$，再用 $J_{sj}=b-q_{\rm new}$。复算包 \pcode{laws.py} 按此法另算，与奇偶递推逐项对照。
+
+\leaf{II\quad 精确边表}{sharp}{最坏识别宽度及取等的原子律}
+\bodyfont
+\lead{定理 2}取 $\delta\ge0$、$0\le\rho\le1$。在 $\Delta\le\delta,x\le\rho$ 的所有可见表上，对所有目标取识别宽度的最大值。当 $H\ge5$ 时，精确值为
+\[
+ \boxed{\quad w_*=\min\{1/2,\ \delta,\ (\delta+\rho)/2\}.\quad}
+\]
+上界由前面的包络和节点界给出。下证取等。取 $d=\min(\delta,1)$，$x=\min(\rho,1-d)$，先做更一般的 $d+x\le1$ 构造。将相邻边分成连续两段 $A,B$，各至少两条。目标是第一段两端，六点可取 $13$。下表三元组为两段翻转数和首尾不等位，给定数目时段内均匀抽子集，起点独立公平。
+\sub{两条完全同表的律}
+\par{\tbl\begin{tabularx}{\linewidth}{@{}L{3.5cm}ZZZ@{}}
+\toprule
+\thd 分布 & \thd 原子及质量 &\thd 原子及质量&\thd 其余质量\\\midrule
+高值律 & $(1,0,1):x$ & $(1,1,0):d$ & $(0,0,0):1-x-d$\\
+低值律，$x\ge d$ & $(1,0,1):x-d$ & $(2,1,1):d$ & $(0,0,0):1-x$\\
+\bottomrule
+\end{tabularx}}\par
+若 $x<d$，低值律改为独立选两个块。第一段翻转数以 $(x+d)/2$ 的概率为 2，其余为 0。第二段翻转数与首尾位以 $x,(d-x)/2,1-(x+d)/2$ 的概率分别取 $(1,1),(2,0),(0,0)$。
+每行首尾位都满足奇偶性。两律的段均值相同，均为 $x+d,d$，故 $\Delta=d$。每个节点公平，每张边表只由该边不等概率决定。目标 $01$ 概率为第一段奇数概率的一半，两极为
+\[
+ (x-d)_+/2,\qquad (x+d)/2 .
+\]
+差为 $\min(d,(x+d)/2)$，代入开头选择即得 $w_*$。\qedmark
+\band[soft]{\lead{小维数} $H=3$ 时全部可读。$H=4$ 时为 $\min(1/2,\delta,\rho)$。任一未读对的互补路只有一条相邻边和首尾边，由三角约束，不等概率的范围长至多 $2x$。取 $x=d=\min(1/2,\delta,\rho)$，上表前两行只用第二段一条边，仍可取等。}
+
+\leaf{II\quad 精确边表}{threshold}{严格小于才有统一的有限预算}
+\bodyfont
+\lead{定理 3}设 $0<\eps<1/2$，$1-\beta>2\alpha$。在每行一对的实验中，$H\ge4$ 时，存在满足分开保证的统一有限预算，当且仅当 $w_*<\eps$。相同结论适用于同次保证，令 $\alpha=\beta=\eta$ 即可。
+\sub{超过与恰好达到边界}
+若 $w_*>\eps$，定理 2 给出两条可见表一样、某目标相差大于 $\eps$ 的律。任意策略在这两条律下的全部观测记录同分布。窄时至少错一条律，故 $\PP(\nar)\le 2\alpha$，与简单类要求矛盾。即使告知精确可见表仍然无解。
+若 $w_*=\eps$，可在上页构造中选一对 $(x_0,d_0)$ 取等，使 $x_0+d_0<1$。当 $H\ge5$ 且 $\delta=\eps$，取 $x_0=d_0=\eps$。否则取 $x_0=\rho,d_0=\delta$，此时和为 $2\eps$。当 $H=4$ 取 $x_0=d_0=\eps$。把二者同时增加 $t>0$，取 $t$ 足够小。
+此时两条替代律的目标差严格大于 $\eps$。它们可以超出简单类，但仍须覆盖，故在相同的替代表下 $\PP_t(\nar)\le2\alpha$。任何固定有限预算的随机策略，事件概率是有限历史概率的和，积分掉策略随机数后仍连续。令 $t\downarrow0$ 即与简单表上的达宽概率矛盾。
+\band[sand]{\lead{可选停止也避不开}若允许随机停止，在每个有限 $n$ 上对“截至 $n$ 已停止并给出窄区间”应用同一证明，先令 $t$ 趋零再令 $n$ 增大。故在边界甚至不能以所要求概率于有限时刻宣告窄。精确边表本身则可用定理 1 在等号处达到该全宽。}
+\sub{严格小于的充分性}
+对可见四格取统一误差小的闭置信集，与所有相容原子律相交后投影。若不存在一致的小误差使每个简单真表附近的投影都窄，则能取误差趋零的反例序列。有限维单纯形紧，取子列得到一张简单表及两条同表律，目标差至少 $\eps$，矛盾。具体预算见\jump{dkw}{一般上界}。
+\note{六点全宽 .05 时，普通类需 $\delta<.05$。若另限 $x\le.01$，则需 $\delta<.09$。若 $x=0$，则需 $\delta<.10$。}
+
+\leaf{III\quad 缺陷检验}{test}{一个标量检验的精确等价实验}
+\bodyfont
+\lead{定理 4}若损失只取决于 $\Delta$ 及决策与成本，联合律任意，允许独立随机化，则每轮观测一对的极小极大问题等价于每轮一个独立伯努利变量，参数为
+\[
+ p(\Delta)=\frac{1+2\Delta}{H},\qquad 0\le\Delta\le D_{\max}.
+\]
+等价涵盖任意事前可预测选边、停止与多组交错抽样。对 $J_{ij}$ 本身不能作这个标量替换。
+\sub{正向构造}
+每轮在新行出现前，独立均匀地从 $H$ 条边中抽一条，仅记录本轮选中边对应的 $Z$。无论先前历史如何，记录等于 1 的条件概率为 $\sum p_e/H=p(\Delta)$。迭代条件概率即得独立伯努利序列。
+\sub{反向困难子族}
+给定任意允许的 $\Delta$，从 $1,3,\ldots,1+2D_{\max}$ 中选奇数 $R$ 使 $\EE R=1+2\Delta$，至多混合相邻两值即可。均匀选 $R$ 个位置打上 1 标签，取独立公平的首位，按相邻标签生成整行。由\jump{identity}{标签恒等式}，首尾标签自动吻合。
+此子族的每一条边都以相同概率 $p(\Delta)$ 带标签 1。给定被选边标签，这一对的第一位仍为公平比特，第二位由标签及边号唯一确定。即使策略保留两位、使用全部过去信息，也可用一枚参数为 $p(\Delta)$ 的硬币和一枚独立公平硬币完全复现本轮返回的联合分布。重复模拟得到任意停时下的完整记录分布。
+\band{\lead{上下界相遇}任意原实验策略在上述子族上都可由标量实验模拟，故在最坏律下不会更优。任意标量策略都能在所有原联合律上按正向构造执行，故也不会更差。}
+\note{这里等价的是最坏风险和可实现保证。异质联合律中，不同可读边有时携带额外信息。对有先验形状限制的简单类要重新分析。}
+
+\leaf{III\quad 缺陷检验}{np}{固定总行数的精确最小值}
+\bodyfont
+设 $0\le\delta_0<\delta_1\le D_{\max}$，$0<a,b<1$，$a+b<1$。写 $p_i=p(\delta_i)$，$F_i,f_i$ 分别为 $\Bin(n,p_i)$ 的分布函数与质量。取
+\[
+ h=\min\{k:F_0(k)\ge1-a\},\qquad
+ \gamma=\frac{1-a-F_0(h-1)}{f_0(h)} .
+\]
+总标签数 $K<h$ 判小，$K=h$ 以 $\gamma$ 的概率判小，$K>h$ 判大。定义
+\[
+ B_n(a)=F_1(h-1)+\gamma f_1(h),\qquad
+ n_*=\min\{n:B_n(a)\le b\}.
+\]
+\lead{精确性}两点似然比 $f_1(k)/f_0(k)$ 随 $k$ 不减。在小端分布下固定判小概率，把判小质量移向较小的 $k$ 只会降低大端的误判。这证明最优性，包括边界随机化。单调耦合说明复合两侧最坏恰在端点。定理 4 给出原实验的下界。若 $p_1=1$ 可直接用点质量。多一个样本可以忽略，故 $B_n$ 不增。
+\sub{六点精确预算，$a=b=.05$}
+\par{\tbl\begin{tabularx}{\linewidth}{@{}ccrrZrr@{}}\toprule
+$\delta_0$ & $\delta_1$ & \thd 总行数 & $h$ & $\gamma$ 约值 & $B_{n-1}$ 下界 & $B_n$ 上界\\\midrule
+0 & .01 &136\,354&22\,952& .714340& .05000132&.04999970\\
+0 & .05 &5\,623&983& .824469&.05000515&.04995837\\
+.01 & .05 &8\,852&1\,563& .662050&.05002119&.04999870\\
+.02 & .05 &15\,856&2\,827& .464237&.05000060&.04999314\\
+.03 & .05 &35\,938&6\,468& .655922&.05000488&.04999942\\
+.04 & .05 &144\,796&26\,304& .426014&.05000019&.04999950\\
+.01 & .02 &138\,496&23\,774& .944623&.05000171&.04999945\\
+\bottomrule\end{tabularx}}\par
+\note{执行时用上式的精确 $\gamma$。例如 .01 对 .05，$\gamma$ 介于 .662049961568 和 .662049961569。复算见 \pcode{binom.py}。}
+\band[soft]{\lead{仅需上限认证时}判小可报 $\Delta\le\delta_1$，否则退回 $[0,D_{\max}]$。在阈值外错发证书的概率至多 $b$，在小端得到证书的概率至少 $1-a$。若 $\delta_1<D_{\max}$，由连续性，严格大于阈值一侧的约束同样给出端点下界。}
+
+\leaf{III\quad 缺陷检验}{balance}{等分设计为何也能用二项尾界}
+\bodyfont
+若每边读 $m$ 次，$K$ 由成功率不同的 $Hm$ 枚独立硬币相加得到，均值为 $m(1+2\Delta)$。这个和一般不服从二项律。以下给出需要的一侧比较，亦见 Hoeffding 的相关定理 \nref{2}。
+\sub{引理及证明}
+设 $S$ 为 $n$ 个独立伯努利之和，$\EE S=\mu$。令 $B\sim\Bin(n,\mu/n)$。整数 $k\le\mu-1$ 时 $\PP(S\le k)\le\PP(B\le k)$。取补即得 $k\ge\mu+1$ 时 $\PP(S\ge k)\le\PP(B\ge k)$。
+固定总均值，取下尾概率最大的成功率向量，多个极大点中取平方和最小者。固定其余和 $R$，保留两项 $u,v$ 的和不变，目标为常数加
+\[
+ uv\,\{\PP(R=k)-\PP(R=k-1)\}.
+\]
+若两项均在内部且不等，系数非负时可平均化，系数为负时可将一项推至边界，均与选择矛盾。所以内部项全等于 $p$。设共有 $r$ 个内部项和 $s$ 个固定的 1。
+若最大概率为零则已证。否则 $s\le k\le s+rp-1$，从而 $r>0$。如有固定项，将其与任一内部项配对。去掉这对后，比较的是 $\Bin(r-1,p)$ 在指标 $k-s$ 或 $k-s+1$ 与前一项的质量。两指标均至多 $rp$，相邻比表明系数非负。平均化使平方和严格下降，矛盾。故全等。\qedmark
+\sub{两个直接用途}
+\items{1}{若 $n=Hm+r$，可先每边读 $m$ 次，再独立均匀抽 $r$ 次。合计仍为独立伯努利和，平均概率为 $p(\Delta)$。前页随机化门限若满足 $h-1\ge np_0,\ h\le np_1-1$，两种相邻整数尾均可比较，故同样达到精确极小极大值。}
+\items{2}{对门槛 $K\le h$，小端仅需 $h\ge np_0$ 即可控制退回率，大端仅需 $h\le np_1-1$ 即可控制通过率。后文的十五区间规则逐项核实这两个条件。}
+\note{纯均匀随机的定理 4 不需要上述尾位置条件。等分时若直接在均值附近套二项分布，可能出错。}
+
+\leaf{III\quad 缺陷检验}{binexact}{整数证书如何排除差一行的误判}
+\bodyfont
+\lead{相邻整数原则}给出 $B_{n-1}$ 的下界严格大于 $b$，并给出 $B_n$ 的上界不超过 $b$，即可核实精确最小值。二项分布的浮点反函数在两个整数临界时可能不够，下面的计算从头到尾只用整数和有理数。
+\sub{从众数向外递推}
+取 $p=A/B$，$0<A<B$，众数 $k_*=\lfloor(n+1)p\rfloor$。把该处未归一化质量设为 $10^{45}$。向左右分别乘以
+\[
+ \frac{k(B-A)}{(n-k+1)A},\qquad
+ \frac{(n-k)A}{(k+1)(B-A)}
+\]
+并每步向下取整。从众数向外所有比值不超过 1。因而每格低估至多 $n$，全部低估至多 $D_n=n(n+1)$。首次取整为零后，可把外部全部记零，界不变。若记保留总和为 $V$、累计至 $h$ 为 $C$，则
+\[
+ \frac{C}{V+D_n}\le F(h)\le \min\!\left(1,\frac{C+D_n}{V}\right).
+\]
+质量上界的分子只需加 $n$。$p=0,1$ 单独处理。若分位恰在误差带内，就用整数二项系数和 $B^n$ 作分母精确比较。
+\sub{再核算边界随机化}
+先以 $F_0(h-1)$ 的上界和 $F_0(h)$ 的下界确认分位。把前者和 $f_0(h)$ 的上界代入 $\gamma$ 可得下界，反向则得上界。最后对 $F_1(h-1)+\gamma f_1(h)$ 做区间运算。搜索时可用二分法找候选值，证明只依赖两侧相邻整数。
+\band{\lead{8\,852 的核查} $p_0=17/100,p_1=11/60$。在 $n=8\,851$ 时最小第二类错误至少 .050021197401。在 $n=8\,852$ 时至多 .049998694862。整数门限为 1\,563。这里成功总数按标签计算，首尾边计相等。}
+\note{复算包另以小规模完整整数和检查递推区间，包括 $n=0$、退化分布及内部参数。计算不调用外部统计软件。}
+
+\leaf{III\quad 缺陷检验}{rare}{“稀有”要说明稀有的是哪一个量}
+\bodyfont
+\lead{只让多次翻转稀有}设 $0\le\Delta\le1$。定理 4 的困难子族只用标签数 1 和 3 时，$D$ 只取 0、1，且 $\PP(D>0)=\Delta$。即使如此，$\Delta$ 很小时每张表的标签成功率仍约为 $1/H$。因此不能把直接观察罕见的 $D>0$ 的样本量套在本题上。
+\sub{若首尾不等也稀有}
+取 $x=P(E_1\ne E_H)$。在只约束 $(\Delta,x)$ 的问题里，有精确的双臂实验。每一轮可以选择以下任一独立硬币
+\[
+ \text{均匀相邻边，成功率 }q=\frac{x+2\Delta}{H-1},\qquad
+ \text{首尾边，成功率 }x .
+\]
+两种成功均指原始不等。正向只需按说明抽样。反向取相邻翻转总数 $K$，令其奇数概率为 $x$。在偶数和奇数层分别混合可行的相邻整数档位，可实现且仅可实现
+\[
+ 0\le\Delta\le(1-x)\left\lfloor\frac{H-1}{2}\right\rfloor+
+ x\left\lfloor\frac{H-2}{2}\right\rfloor .
+\]
+这是因为 $\EE\lfloor K/2\rfloor=\Delta$，每层从 0 到其上限的均值都可取。给定 $K$，在相邻位置均匀选子集，再取独立公平的首位。每条相邻边都只给出参数 $q$ 的比特及一枚公平辅助比特，得反向模拟。
+\band{\lead{精确特例}若小端额外满足 $x=0$，大端不限制 $x$，只要 $x=0$ 在大端阈值处可行，均匀抽相邻边即最优。小端 $q\le 2\delta_0/(H-1)$，大端 $q\ge2\delta_1/(H-1)$。取两端同为 $x=0$ 给出完全相同的二项下界。}
+\par{\tbl\begin{tabularx}{\linewidth}{@{}Zrrrr@{}}\toprule
+\thd 六点、两错各 .05 & $0$ 对 $.01$ & $0$ 对 $.05$& $.01$ 对 $.05$& $.02$ 对 $.05$\\\midrule
+小端 $x=0$ 的精确总行数 &735&146&443&996\\
+一般联合律的精确总行数 &136\,354&5\,623&8\,852&15\,856\\\bottomrule
+\end{tabularx}}\par
+\note{新增条件只针对指定的简单类。它改变了最坏情形，不能无条件套用第二行之外的较小数字。}
+
+\leaf{III\quad 缺陷检验}{rarecost}{检验成本何时从平方反比变为反比}
+\bodyfont
+\lead{定理 5}设 $H\ge4$，$0\le\delta_0<\delta_1\le1/4$，$g=\delta_1-\delta_0$，两错均不超过 $\eta\le .1$。小端要求 $x\le\rho$，大端可限制或不限制 $x$。极小极大固定总成本的量级均为
+\[
+ \boxed{\quad \Theta\!\left(\frac{H(\rho+\delta_1)}{g^2}\log\frac1\eta\right).\quad}
+\]
+\sub{上界}
+每边读 $m$ 行，按不等频率构造 $\widehat\Delta=(\sum_{e<H}\widehat d_e-\widehat x)/2$。在距离 $u>0$ 处，任一单侧越界概率不超过
+\[
+ \exp\!\left(-\frac{m u^2}{\Delta+x+u/3}\right).
+\]
+这是独立中心化和的 Bernstein 界，总方差不超过 $2m(\Delta+x)$，单项绝对值至多 1，偏差为 $2mu$。其矩母函数证明见\jump{tilt}{倾斜尾界}。
+以两阈值中点判别。两侧均限 $x\le\rho$ 时，取 $m\ge 4(\rho+\delta_1+g/6)\log(1/\eta)/g^2$ 足够。大端的 $u=\Delta-(\delta_0+\delta_1)/2$，指数随 $\Delta$ 递增。小端相反。
+大端无限制时，再要求 $\widehat x\le\rho+g/2$ 才判小。在上式将 $\rho$ 改为 $\rho+g$，$\eta$ 改为 $\eta/2$，并取
+$m\ge 8(\rho+g+g/6)\log(2/\eta)/g^2$。二项 Bernstein 界控制小端误拒绝及 $x\ge\rho+g$ 时的误通过，后者在最小的该 $x$ 处最坏。若 $\rho+g>1$，后一段为空。
+\sub{下界}
+令两端都取 $x=\rho$。首尾臂完全相同。相邻臂有 $q_i=(\rho+2\delta_i)/(H-1)$，$q_1\le1/2$。每轮相对熵至多
+\[
+ \kl(q_0,q_1)\le\frac{(q_1-q_0)^2}{q_1(1-q_1)}
+ \le\frac{8g^2}{(H-1)(\rho+\delta_1)}.
+\]
+第一步由 $\log u\le u-1$。决策的相对熵至少 $\kl(1-\eta,\eta)$，用\jump{seq}{逐轮链式法则}即证。当 $\rho+\delta_1$ 与 $g$ 同阶时，成本为 $H/g$ 乘置信因子。
+
+\leaf{IV\quad 同时区间}{dkw}{不为目标个数多付一个对数因子}
+\bodyfont
+以下给出适合一般 $H$ 的显式规则。每轮独立均匀抽可读边，记原始不等的次数为 $M$，$\widehat\tau=HM/n$。当两位不等时，按下列固定类别记一个有序标记
+\[
+ 1\uparrow,\ldots,(H-1)\uparrow,\ H\downarrow,\
+ 1\downarrow,\ldots,(H-1)\downarrow,\ H\uparrow .
+\]
+这里首尾边按 $1,H$ 排列。用各类次数乘 $H/n$ 估计对应有向质量。由\jump{envelope}{包络}算出 $\widehat L,\widehat U$。令
+\[
+ u=\sqrt{H\log(4/\eta)/n},\qquad e=5u\sqrt{\widehat\tau}+u^2 .
+\]
+对所有目标报 $[\widehat L-2e,\widehat U+e]\cap[0,1]$。交为空则报 $[0,1]$。
+\sub{统一误差证明}
+有 $M\sim\Bin(n,\tau/H)$。二项 Chernoff 界给出
+$\PP(|\sqrt{\widehat\tau}-\sqrt\tau|>u)\le2e^{-nu^2/H}=\eta/2$。这里对伯努利尾用指数矩优化得 $\exp[-n\kl(v,p)]$，且由 Jensen 和 $-\log z\ge1-z$ 得
+\[
+ \kl(v,p)\ge-2\log(\sqrt{vp}+\sqrt{(1-v)(1-p)})\ge(\sqrt v-\sqrt p)^2 .
+\]
+条件于 $M>0$ 的具体值，标记独立同分布，概率为有向质量除以 $\tau$。由双侧 DKW–Massart 不等式 \nref{3}，所有前缀的经验概率误差同时至多 $\sqrt{\log(4/\eta)/(2M)}$，条件失败率至多 $\eta/2$。
+$A,B,C,F$、外段上升和、单独首尾上升，每一项均为至多两个连续区间的并。乘回总量，误差同时至多
+\[
+ 4\widehat\tau\sqrt{\frac{\log(4/\eta)}{2M}}
+ +|\widehat\tau-\tau|
+ \le (2\sqrt2+2)u\sqrt{\widehat\tau}+u^2\le e .
+\]
+若 $M=0$，好事件上 $\tau\le u^2$ 足够。每个下界最多作两项之差，每个上界只需一项，故同时覆盖。\qedmark
+\note{此证明用一次前缀误差界处理所有内外区间。条件于通过与否的选择不参与概率计算。}
+
+\leaf{IV\quad 同时区间}{upperrate}{一般维数的可行预算和稀有捷径}
+\bodyfont
+\lead{定理 6 上界}设 $H\ge5$，$0<\eps\le1/8$，$g=\eps-w_*>0$。在 $\Delta\le\delta,\ x\le\rho$ 时要求窄，在所有联合律下要求覆盖。以下总行数充分保证同次成功概率至少 $1-\eta$
+\[
+ n\ \ge\ \frac{H\log(4/\eta)}{g^2}
+ \left[1250(\rho+\delta)+60g\right].
+\]
+\sub{从误差到宽度}
+在上页同一好事件上，代入频率后的代数式给出
+\[
+ \begin{split}
+ |I_{ij}|&\le\min\{\widehat\Delta_{\uparrow},\widehat\tau/4\}+3e,\\
+ \widehat\Delta_{\uparrow}&=\textstyle\sum_{e<H}\widehat J_e\upj-\widehat J_H\upj .
+ \end{split}
+\]
+有向差误差最多 $2e$，总量误差最多 $e$。因 $w_*<1/2$，故全宽至多 $w_*+5e$。又 $5e\le25u\sqrt{2(\rho+\delta)}+30u^2$。利用
+\[
+ 25u\sqrt{2(\rho+\delta)}
+ \le \frac{g}{2}+\frac{625(\rho+\delta)u^2}{g}
+\]
+即得所列预算。这里的常数为证明方便取整，六点另有小得多的可行预算。
+\sub{若连总翻转都很稀有}
+$J_{ij}\le\min(A,B)\le(A+B)/2\le\tau/2$。若 $\rho+\delta<\eps$，只需检验均匀抽边的原始不等概率是否足够小。在二项规则中取
+\[
+ p_0=2(\rho+\delta)/H,\quad p_1=2\eps/H,\quad a=b=\eta .
+\]
+若判小，所有目标给 $[0,\eps]$，否则全部给 $[0,1]$。任一目标超过 $\eps$ 都蕴含 $\tau>2\eps$，故一般律下错报概率至多 $\eta$。在简单类判小即同次成功。
+\band{\lead{六点复算} $\eps=\eta=.05$，$\rho+\delta$ 依次为 $0,.01,.02,.03,.04$ 时，这个规则的充分总行数为 $176,533,1\,198,3\,161,14\,351$。只对这一标量检验声称精确，向量区间可进一步改进。}
+
+\leaf{IV\quad 同时区间}{lowrate}{允许自适应后仍匹配的量级下界}
+\bodyfont
+\lead{定理 6 下界}在上页范围内，取 $\alpha=\beta=\eta\le .1$。满足分开保证的任意策略，总预算至少为
+\[
+ \frac{H(\rho+\delta+g)}{72g^2}\,\kl(1-\eta,2\eta).
+\]
+同一界也适用于某个简单律下的期望行数。合并即得
+$\Theta(H(\rho+\delta+g)g^{-2}\log(1/\eta))$。
+\sub{构造两种相近的可见实验}
+把相邻边对半分，两段长度均至少 $H/3$ 且至少为 2。目标为第一段的两端。令 $x=\rho$，$d_0=\delta$，
+$d_1=\max(\eps,2\eps-\rho)+t$，$t>0$ 足够小。由 $g$ 定义直接分段可得 $0<d_1-d_0\le2g+t$。
+若 $x\le2\eps$，在 $d=d_0,d_1$ 分别用\jump{sharp}{定理 2} 的高低构造，段翻转数均值为 $x+d,d$。此时 $x+d_1<1$，后一个可见实验的两个相容答案相差大于 $\eps$。
+若 $x>2\eps$，令 $a=x/2+d$。取 $t$ 使 $d_1<x/2$。改用下表，段内均匀、首位独立公平，仍以三元组表示翻转数和首尾位。
+\par{\tbl\begin{tabularx}{\linewidth}{@{}lZZZZ@{}}\toprule
+ &\thd 质量一&\thd 质量二&\thd 质量三&\thd 质量四\\\midrule
+高 &$(1,0,1):x/2$ &$(1,2,1):d$ &$(0,1,1):x-a$&$(0,0,0):1-x$\\
+低 &$(1,0,1):x-a$ &$(2,1,1):d$ &$(0,1,1):a-d$&$(0,0,0):1-x$\\\bottomrule
+\end{tabularx}}\par
+两段均值都为 $a$，目标差为 $d$。故在第二个实验下 $\PP_1(\nar)\le2\eta$，第一个实验下 $\PP_0(\nar)\ge1-\eta$。
+\sub{逐轮核算信息量}
+首尾臂无差别。长度 $k$ 的一段每边不等概率为段均值除以 $k$。在 $t\downarrow0$ 时，第二实验的段均值至少 $(\rho+\delta+g)/3$，每边概率至多 $1/2$。两段的均值各改变 $d_1-d_0$。由伯努利相对熵上界，每轮极限上界为 $2(2g)^2\cdot3\cdot3/[H(\rho+\delta+g)]$。对事件 $\nar$ 用链式法则后令 $t\downarrow0$ 即证。
+
+\leaf{IV\quad 同时区间}{packing}{二十条同表律把六点下界抬高}
+\bodyfont
+令 $0<d\le1/4$，$p=(1+2d)/6$。在六个标签位置任选三元子集 $T$。使标签 1 的集合恰为 $T$ 的概率为 $d$，恰为单个位置 $e$ 的概率为
+\[
+ p-d\,\ind\{e\in T\}.
+\]
+这些数非负，和为 $6p-3d+d=1$。首位取独立公平比特。全部 $\binom63=20$ 条律给出相同六表，每个标签均值为 $p$，$\Delta=d$。任何策略下可见记录都同分布。
+\sub{答案向量为何两两相距恰为 $d$}
+记 $I=\{i,\ldots,j-1\}$，$k=j-i$。段内标签计数至多 3，故由逐行恒等式和公平首位得
+\[
+ J_{ij}=\frac{kp}{2}-d\,\ind\{|I\cap T|\ge2\}.
+\]
+全部未读对给出长度 2、3、4 的非绕行区间的多数指示。长度 1 固定为 0，长度 5 固定为 1。绕行区间由补集取反得到，因 $|T|=3$。从这些指示可以恢复 $T$。一个位置在 $T$ 内，当且仅当存在以它结尾的循环区间，附加这一末位会使多数从 0 变为 1。取前一个入选位置为区间起点即可。故任两向量在某个未读对相差 $d$。
+\sub{从覆盖转换为精确二项检验}
+取 $d>\eps$。在窄事件上，同一输出最多覆盖二十条律中的一条。因此
+\[
+ 19\,\PP_d(\nar)\le\sum_T\PP_{d,T}(\fst^c)\le20\alpha .
+\]
+在 $d=\delta$ 的可见实验中，$\PP_\delta(\nar)\ge1-\beta$。这些实验的全部信息恰为 $\Ber(p)$ 加公平辅助比特。取 $d\downarrow\eps$，得固定行数下界为\jump{np}{精确检验}的 $n_*(\delta,\eps;\beta,20\alpha/19)$。对 $\eps=.05,\alpha=.05$，第二类错误限为 $1/19$。
+\band[soft]{\lead{手验}取 $d=.06$，对 $T=126$ 与 $T=346$，$J_{13}$ 分别为 $p-.06$、$p$。六表一格不差。按 \pcode{packing.csv} 可核全部 190 对向量。}
+
+\leaf{V\quad 六点有限预算}{budget}{十五个区间需要多少独立行}
+\bodyfont
+\lead{定理 7} $H=6$，$\eps=\eta=.05$。任意联合律下同时覆盖，并在 $\Delta\le\delta$ 时同次满足全部全宽要求。下表按总行数比较。下界对任意选边策略有效，甚至只要求分开保证、只覆盖九个未读对时也成立。
+\par{\tbl\begin{tabularx}{\linewidth}{@{}crrrrrZ@{}}\toprule
+$\delta$ & \thd 区间下界 & \thd 检验精确值 & \thd 每边 $m$ & \thd 区间上界 & \thd 19 项基线 & \thd 通过门限\\\midrule
+0 &5\,536&5\,623&5\,200&31\,200&249\,282&5\,313\\
+.01 &8\,718&8\,852&7\,600&45\,600&389\,496&7\,885\\
+.02 &15\,614&15\,856&13\,500&81\,000&692\,442&14\,218\\
+.03 &35\,393&35\,938&30\,000&180\,000&1\,557\,984&32\,068\\
+.04 &142\,601&144\,796&120\,000&720\,000&6\,231\,936&130\,140\\\bottomrule
+\end{tabularx}}\par
+\note{检验列仅作参照，检验 $\Delta\le\delta$ 对 $\Delta\ge.05$ 且两错各 .05。不能把检验最小值当成区间最小值。通过门限为六边全部标签之和 $K$ 的最大可接受值。}
+\sub{基线的适用范围}
+每边 $m$ 个独立 $01$ 指示。对九个未读对，内段长 $k$，外段连首尾共 $6-k$ 条边。取 $r_\ell=\sqrt{\ell\log(19/\eta)/(2m)}$，下界用首尾上升减外段上升再减 $r_{6-k}$，上界用内段上升再加 $r_k$。截断，倒置则退回。
+把十八个单侧尾和一个共同的有向缺陷上尾相加，Hoeffding 界 \nref{1} 给出同一好事件下全宽至多
+\[
+ \Delta+(\sqrt6+2\sqrt3)\sqrt{\log(19/\eta)/(2m)}.
+\]
+故基线总预算为 $6\lceil(9+6\sqrt2)\log(19/\eta)/(\eps-\delta)^2\rceil$。表中保留其原先九对口径。新上界处理十五对。另有\jump{affine}{主例加强规则}把 $\delta=.01$ 的总预算进一步降到 39\,000 行。
+\band{\lead{节约来自三处}五条邻边的不等次数与首尾相等次数共同决定是否发窄区间。利用同一节点在两条可读边中边缘一致，构造方差更小的无偏和。最后对可能的 $\Delta$ 分区，用一侧实际余量限制失误概率。}
+
+\leaf{V\quad 六点有限预算}{rule}{可直接应用于六张计数表的规则}
+\bodyfont
+\lead{第一步}预先选定上一页的一行。六边分别取 $m$ 个新行，存储各自 $00,01,10,11$ 计数。令 $K$ 为五邻边不等总次数加上首尾相等次数。若 $K>h$，直接退回十五个 $[0,1]$。否则令
+\[
+ \widehat\Delta=(K/m-1)/2,\qquad s=(h/m-1)/2.
+\]
+六个已读对以各自 $01$ 频率为中心，左右各取 $.025$。本规则一律将两端分别投影到 $[0,1]$。
+\sub{第二步，按目标重排同一批表}
+对每个未读 $i<j$ 令 $d=j-i$。用以下虚拟次序给六表重命名
+\[
+ X=(E_i,\ldots,E_6,\ 1-E_1,\ldots,1-E_{i-1}) .
+\]
+每张新表都是一张旧表的行列重排，必要时交换两端。新次序中首尾标签仍计相等，其余仍计不等，全部六个标签只是循环平移，$D$ 和 $K$ 不变。目标事件为 $X_1<X_{1+d}$，原两位均未取反。
+\sub{第三步，计算中心}
+对虚拟边 $t=1,\ldots,6$，用 $(x,y)=(X_t,X_{t+1})$，下标 7 回到 1。$Z_t$ 仍按新次序定义。取下页该 $d$ 的 $b$ 向量，记
+\[
+ G_{U,t}=\ind\{t\le d,\ x<y\}+b_t x-b_{t+1}y,\quad
+ G_{L,t}=G_{U,t}-Z_t/2,\quad G_{M,t}=G_{U,t}-Z_t/4 .
+\]
+每个横线都只对本边自己的 $m$ 个读数平均。置
+\[
+ \widehat U=\sum_t\overline G_{U,t},\quad
+ \widehat L=\widehat U-\widehat\Delta,\quad
+ \widehat M=\widehat U-\widehat\Delta/2 .
+\]
+\band{\lead{输出} $q_d=(\eps-s)\times(-.090,.105,.125)_d$，系数依次对应 $d=2,3,4$。以 $\widehat M+q_d/2$ 为中心左右各取 $\eps/2$。}
+\note{期望中 $b$ 项逐点相消。因此 $U=\EE\widehat U$ 是段内上升和，$L=U-\Delta\le J_{ij}\le U$，$M=(U+L)/2$。这里 $U,L$ 专指这两个端点，不取第 5 页的加强包络。}
+
+\leaf{V\quad 六点有限预算}{variance}{用 64 个原子核查方差上限}
+\compact
+对每种长度 $d$ 和统计量 $R\in\{U,L,M\}$，取下面的中心 $c_{R,t}$ 及斜率 $\lambda_R$。令
+\[
+ a_R=\max_{X\in\{0,1\}^6}
+ \left[\sum_{t=1}^6(G_{R,t}(X)-c_{R,t})^2-\lambda_R D(X)\right],\qquad
+ b_R^*=\max_t(\max G_{R,t}-\min G_{R,t}).
+\]
+原子不等式取期望后，$\sum_t\operatorname{Var}G_{R,t}\le a_R+\lambda_R\Delta$。平方项只用单边分布，求和时不需要同一观察行。六边独立采样，故乘 $m$ 得未归一化中心和的方差上界。
+\sub{输入表，以下整数均除以 10\,000}
+\par{\tbl\setlength{\tabcolsep}{5pt}\begin{tabularx}{\linewidth}{@{}ccrrrrrrr@{\hspace{2mm}}Z@{}}\toprule
+$d$&\thd 向量&1&2&3&4&5&6&$\lambda_R$&\\\midrule
+2&$b$&1618&4458&1618&0&0&0&&\\
+&$c_U$&1263&4103&1263&0&0&$-355$&0&\\
+&$c_L$&$-1420$&1420&$-971$&$-971$&$-971$&$-2588$&3059&\\
+&$c_M$&$-399$&2441&274&$-25$&$-25$&$-1344$&1225&\\\midrule
+3&$b$&1035&3148&3148&1035&$-494$&494&&\\
+&$c_U$&1637&1637&3749&1058&$-683$&23&2413&\\
+&$c_L$&$-950$&0&1162&$-950$&$-1937$&$-1985$&1469&\\
+&$c_M$&529&529&2642&841&$-863$&$-194$&1407&\\\midrule
+4&$b$&861&3407&3356&3407&861&0&&\\
+&$c_U$&1128&1179&1128&3674&598&$-263$&3217&\\
+&$c_L$&$-1008$&25&$-25$&1538&$-1694$&$-2555$&1319&\\
+&$c_M$&215&266&215&2761&283&$-578$&1533&\\\bottomrule
+\end{tabularx}}\par
+\sub{枚举结果，每格依次为 $a_R$ 与 $b_R^*$}
+\par{\tbl\begin{tabularx}{\linewidth}{@{}cZZZ@{}}\toprule
+$d$&$U$&$L$&$M$\\\midrule
+2& .20157060，.8382& .28862303，.6618& .15620344，.5882\\
+3& .33105839，.8965& .21957224，.6035& .16137324，.6465\\
+4& .33948128，.9139& .20840521，.5861& .15873042，.6639\\\bottomrule
+\end{tabularx}}\par
+\note{直接代入 64 个行型求最大值即可，\pcode{bounds.py} 用整数进行此步。表中数为已验证的可行系数，无需假定最优。}
+
+\leaf{V\quad 六点有限预算}{smallball}{倾斜尾界所需的短区间概率}
+\bodyfont
+为使数值证明不依赖正态近似，先证一个短区间界。令 $S$ 为独立有界项之和，各项取值范围长至多 $b$，标准差 $\sigma>0$。任意长度为 $h\ge0$ 的闭区间 $I$ 满足
+\[
+ \PP(S\in I)\le\frac{h+2b}{\sigma}
+ \left(.4+.75\,\frac b\sigma\right).
+\]
+\sub{第一步，用协方差化成平均绝对偏差}
+取递增函数 $f$，在 $I$ 向左右各扩 $b$ 后的区间上斜率为 1，区间外恒定，$|f|\le(h+2b)/2$。条件于除第 $i$ 项以外的和，用该项的独立副本写协方差为
+\[
+ \tfrac12\EE[(Y_i-Y_i')(f(S)-f(S-Y_i+Y_i'))\mid S-Y_i].
+\]
+它非负。只要条件下可能落入 $I$，全段支持都落在扩张区间内，故条件协方差等于 $\operatorname{Var}Y_i$。对所有项求和得到
+\[
+ \sigma^2\PP(S\in I)\le\operatorname{Cov}(S,f(S))
+ \le(h+2b)\EE|S-\EE S|/2 .
+\]
+\sub{第二步，证明所需的绝对偏差界}
+令 $W=\sum X_i=(S-\EE S)/\sigma$，各项已中心化，$|X_i|\le B=b/\sigma$，$\sum v_i=1$，$v_i=\EE X_i^2$。取 $c=\sqrt{2/\pi}$，对 $z\ge0$ 置
+\[
+ g(z)=-1+c\int_0^\infty e^{-zu-u^2/2}\,du
+\]
+再作奇延拓。直接积分得 $g(0)=0$，$g'(z)-zg(z)=|z|-c$。二阶导在正半轴的绝对值不超过 $c\int_0^\infty u^2e^{-u^2/2}\,du=1$，负半轴同理，两边一阶导在零处相同。因此 $g'$ 是 1-Lipschitz。
+令 $W_i=W-X_i$。$\EE g'(W)$ 与 $\sum v_i\EE g'(W_i)$ 的差至多 $B$。将 $g(W)$ 在 $W_i$ 处一阶展开，$\EE Wg(W)$ 与同一和之差至多 $\sum\EE|X_i|^3/2\le B/2$。故 $\EE|W|\le c+1.5B$。代回并用 $c/2<.4$ 即证。\qedmark
+
+\leaf{V\quad 六点有限预算}{tilt}{带前因子的单侧尾界}
+\bodyfont
+令独立中心和 $S$ 的各项范围长至多 $b$，方差 $0\le v\le V$，$V>0$。取 $t=mr>0$、$0<\ell b<3$。定义
+\[
+ \begin{gathered}A=\frac{\ell^2}{2(1-\ell b/3)},\quad
+ a_1=.4(1/\ell+2b)e^{\ell b/2},\\
+ a_2=.75b(1/\ell+2b)e^{\ell b},\quad
+ v_*=\min(V,(a_1+a_2/a_1)^2).\end{gathered}
+\]
+则 $\PP(S\ge t)$ 与 $\PP(S\le-t)$ 各自至多
+\[
+ T(m,V/m,b,r)=
+ \min\!\left\{1,e^{-\ell t}\max\!\left(e^{Av_*},
+ e^{AV}(a_1/\sqrt V+a_2/V)\right)\right\}.
+\]
+\sub{证明}
+记 $K(\ell)=\log\EE e^{\ell S}$。在指数权重 $e^{\ell S-K(\ell)}$ 下，各项仍独立，范围不变。$K''$ 为倾斜方差，$K'''$ 为各项三阶中心矩之和，故 $|K'''|\le bK''$。积分得 $K''(\ell)\ge ve^{-\ell b}$。在原分布下，中心项的 $k$ 阶绝对矩至多其方差乘 $b^{k-2}$，用 $k!\ge2\cdot3^{k-2}$ 和 $\log(1+x)\le x$ 得 $K(\ell)\le vA$。只用这一项并选 $\ell=t/(v+bt/3)$ 即为普通 Bernstein 界。
+若 $v=0$ 则无尾概率。否则换回原测度，得
+\[
+ \PP(S\ge t)=e^{K(\ell)-\ell t}
+ \int_0^\infty \ell e^{-\ell h}\PP_\ell(t\le S\le t+h)\,dh .
+\]
+代入上页引理和倾斜方差下界，积分至多 $\min(1,a_1/\sqrt v+a_2/v)$。若 $v\le v_*$，用 1。若 $v_*<v\le V$，因 $a_1/\sqrt{v_*}+a_2/v_*\le1$，且 $e^{Av}(a_1/\sqrt v+a_2/v)$ 为凸函数，最大值在区间端点。负尾对 $-S$ 同理。\qedmark
+\band[soft]{\lead{数值实施}取 $\ell$ 近似 $(r+\sqrt{r^2+4(V/m)/m})/(2V/m)$，只需核验 $\ell b<3$。采用 $10^{-15}$ 网格，平方根向下、各上界向上舍入。指数正值用 28 阶和加几何余项，负值用正参数部分和的倒数。}
+
+\leaf{V\quad 六点有限预算}{ledger}{为什么同一次报告能守住 95\%}
+\bodyfont
+设 $c=\delta+(\eps-\delta)/5$，$C=\delta+(\eps-\delta)/2$。令 $h$ 为 $\Bin(6m,(1+2\delta)/6)$ 的 $1-b_0$ 分位，其中 $\delta=0$ 取 $b_0=.043$，其余取 $.049$。记
+\[
+ T_R(z,r)=T(m,a_R+\lambda_R z,b_R^*,r),\quad
+ O=12\,T(m,1/4,1,\eps/2).
+\]
+$T_R$ 还依赖长度 $d$。$O$ 合计六个直接区间的十二个单侧尾。下述每一段均为单独成立的失败率上界，最后取四段的最大值。
+\sub{区段一、二，直接控制中心}
+对 $\Delta\le z$，$|J-M|\le z/2$。在通过时，任一未读目标漏盖的概率贡献至多
+\[
+ A_d(z)=T_M(z,(\eps-z+q_d)/2)+T_M(z,(\eps-z-q_d)/2).
+\]
+若 $\Delta\le\delta$，失败率至多小端退回率加 $O+\sum_{d=2}^4(6-d)A_d(\delta)$。若 $\delta<\Delta\le c$，退回完全安全，故只需 $O+\sum(6-d)A_d(c)$。
+\sub{区段三，利用上下余量之和}
+当 $c<\Delta<C$，若通过且报告上端小于 $J$，由 $\widehat\Delta\le s$ 必有
+\[
+ U-\widehat U>(\eps-s+q_d)/2+(U-J).
+\]
+若报告下端大于 $J$，则 $\widehat L-L>(\eps-s-q_d)/2+(J-L)$。两余量均非负且和为 $\Delta>c$，至少一边不小于 $c/2$。令
+\[
+ B_d(v)=\max\{T_U(C,(\eps-s+q_d)/2+v),T_L(C,(\eps-s-q_d)/2+v)\}.
+\]
+总失误至多 $O+\sum(6-d)[B_d(0)+B_d(c/2)]$。
+\sub{区段四，直接控制通过率}
+当 $\Delta\ge C$，失误至多 $\PP(K\le h)$。用\jump{balance}{等分设计引理}，小端退回率至多 $1-F_{\delta}(h)$，大端通过率至多 $F_C(h)$，此处 $F_z$ 表示 $\Bin(6m,(1+2z)/6)$ 的分布函数。门限满足 $m(1+2\delta)\le h\le m(1+2C)-1$。
+
+\leaf{V\quad 六点有限预算}{proofnum}{有限样本证书的逐项数值}
+\compact
+\lead{按段取最大}下表每格均向上舍入。第一段已包含简单类退回及通过后漏盖的全部损失。其他区段只需控制漏盖。无需在四段间再做一次并合，因为真参数只会落在其中一段。
+\par{\tbl\begin{tabularx}{\linewidth}{@{}crrrrrZ@{}}\toprule
+$\delta$ & $m$ & $\Delta\le\delta$ & $(\delta,c]$ & $(c,C)$ & $[C,2]$ &\thd 最大值\\\midrule
+0&5\,200&.046355950&.012278451&.046853689&.014299736&.046853689\\
+.01&7\,600&.048898270&.012444811&.049133512&.017950574&.049133512\\
+.02&13\,500&.049407840&.011824695&.047386614&.018656125&.049407840\\
+.03&30\,000&.049121270&.012073878&.049691178&.020883004&.049691178\\
+.04&120\,000&.049177678&.011562890&.048785157&.021858787&.049177678\\\bottomrule
+\end{tabularx}}\par
+\sub{以 $\delta=.01$ 为例}
+$h=7\,885$，$s=.01875$，$c=.018$，$C=.03$。小端退回率至多 .048265333，直接六对失误贡献至多 .000156704。其余逐对上界如下
+\par{\tbl\begin{tabularx}{\linewidth}{@{}crrrrrZ@{}}\toprule
+$d$&\thd 对数&$A_d(\delta)$&$A_d(c)$&$B_d(0)$&$B_d(c/2)$&\\\midrule
+2&4&.0000374246&.0010757582&.0041570268&.0000238540&\\
+3&3&.0000615507&.0015168879&.0064222891&.0000652183&\\
+4&2&.0000709415&.0017172054&.0063259212&.0000694606&\\\bottomrule
+\end{tabularx}}\par
+逐行乘以 $4,3,2$ 即可核算总和。显示位数截断前用有理上界汇总，最后再向上取整，因此手加表中数可能略大几个末位单位。
+\band{\lead{定理 7 结论}对每个 $P$，即使真 $\Delta$ 在 .01 和 .05 之间，也有同时覆盖。对每个 $\Delta\le.01$ 的 $P$，同次覆盖并全部达宽的概率至少 $1-.048898270$。统计量间可以完全相关，证明从未要求各目标的尾事件独立。}
+\note{复算函数为 \pcode{bounds.evaluate}。若改变预算、门限、系数或目标宽度，须重新检查四段界。此表未使用渐近近似或随机模拟。}
+
+\leaf{V\quad 六点有限预算}{demo}{一张通过表和一张退回表}
+\compact
+\lead{可见输入}预先固定 $\delta=.01$ 这行规则。每条边各有 7\,600 个彼此独立的人工读数，表内列序均按小坐标在前。
+\par{\tbl\begin{tabularx}{\linewidth}{@{}Zrrrrr@{}}\toprule
+\thd 边 &00&01&10&11& \thd 标签 1 次数\\\midrule
+12、23、34、45、56 各自 &3\,154&646&646&3\,154&1\,292\\
+16 &646&3\,154&3\,154&646&1\,292\\\bottomrule
+\end{tabularx}}\par
+$K=7\,752\le7\,885$，$\widehat\Delta=.01$。各节点在各表的 1 频率正好为 $.5$，所以这张表的 $b$ 修正恰相消。对 $14$，$\widehat U=3\times.085=.255$，$\widehat M=.250$，$q_3=.00328125$。输出中心 $.251640625$，左右各 $.025$。
+\par{\tbl\begin{tabularx}{\linewidth}{@{}Zrrr@{}}\toprule
+\thd 目标 & \thd 若表即真值的识别区间 &\thd 输出下端 &\thd 输出上端\\\midrule
+五条相邻边各自 & $[.085,.085]$ & $.060$ & $.110$\\
+16 & $[.415,.415]$ & $.390$ & $.440$\\
+13、24、35、46 & $[.160,.170]$ & $887/6400$ & $1207/6400$\\
+14、25、36 & $[.245,.255]$ & $2901/12800$ & $3541/12800$\\
+15、26 & $[.330,.340]$ & $3993/12800$ & $4633/12800$\\\bottomrule
+\end{tabularx}}\par
+\sub{独立于上述计算的总体核查}
+取\jump{packing}{二十律构造}的 $T=126,d=.01$。六表真值刚好与上表频率相同。支集为以下 7 个字和每个字的逐位反串，所列权重适用于每一个字，分母 200。
+\par{\tbl\begin{tabularx}{\linewidth}{@{}Zrrrrrrr@{}}\toprule
+\thd 代表字 &000000&000001&000011&000111&001111&010000&011111\\
+\thd 权重分子 &16&17&17&17&16&1&16\\\bottomrule
+\end{tabularx}}\par
+此律 $J_{14}=49/200$，另有同表律取 $51/200$。这 14 个原子只用来核对总体，区间程序未读取它们。
+\band[sand]{\lead{退回对照}只把边 12 的四格换成 $(3087,713,713,3087)$。$K$ 变为 7\,886，比门限多 1。结果为全部 $[0,1]$。含义是无法认证窄，不能据此宣布真 $\Delta>.05$。}
+
+\leaf{V\quad 六点有限预算}{affine}{主例的进一步改进，只需 39 000 行}
+\bodyfont
+\lead{定理 7 的加强}固定 $\delta=.01$，$\eps=\eta=.05$。每边 $m=6\,500$，共 39\,000 个新行，仍可保证十五个目标同时成功。以下是一条独立可用的规则。它在同一不等式里处理通过门限与漏盖事件，并把较低方差直接折入所需的安全余量。
+\sub{门限和六个直接目标}
+按前文定义计算标签总数 $K$。若 $K>h=6\,755$ 就全部退回。置 $s=(h/m-1)/2$。通过时，每个目标以下列中心左右各取 $.025$，两端分别截到 $[0,1]$。
+对可读边 $i<j$，本边两位记作 $X,Y$。取另外一条含 $i$ 的边上该位均值 $\widehat m'_i$，同理取 $\widehat m'_j$。中心是
+\[
+ \widehat J_{ij}+(\overline X-\overline Y-\widehat m'_i+\widehat m'_j)/3.
+\]
+该量无偏。本边每次贡献 $\ind\{X<Y\}+(X-Y)/3$，范围长 $2/3$。另两条边各自范围长 $1/3$。三边来自独立新行，故总方差上限为 $[(2/3)^2+2(1/3)^2]/4=1/6$ 再除以 $m$。十二个单侧尾合计不超过 $12T(m,1/6,2/3,.025)$。
+\sub{九个隐藏目标}
+仍用\jump{rule}{第 21 页的虚拟重排}，只需对六张旧表分别交换或取反。给定距离 $d=2,3,4$，用\jump{affnum}{系数页}相应的常数 $a$ 和每边函数 $f_e$，输出中心
+\[
+ \widehat F=a+\sum_{e=1}^6\overline{f_e(X_e,X_{e+1})}.
+\]
+每条边 $f_e(00)=0$，其余三格按表给出。$X_7=X_1$。规则实际运行只需 $a,f_e$、预算和门限，后文的辅助量只用于证明。
+\band{\lead{与前一条规则的关系}原 45\,600 行规则仍可直接用较短的系数表复算。新规则按不同的中心和门限将总行数再降约 14.47\%，相当于 389\,496 行九对基线的约 10.01\%。不能混用两套门限。}
+
+\leaf{V\quad 六点有限预算}{affproof}{把两个失败条件合并成一项偏差}
+\bodyfont
+用 $j=+1$ 表示报告上端过低，用 $j=-1$ 表示下端过高。记 $Y=\ind\{X_1<X_{1+d}\}$，$A=D_{1,1+d}$ 为重排后内段的半翻转整部，$D$ 为全行缺陷。令 $A_+=A,\ A_-=D-A$，均非负。在非简单段取系数页 $u_j\ge0$，定义
+\[
+ g_{j,e}=f_e+j u_j Z_e,\qquad
+ r_j(X)=.025+j\left(a+\sum_e g_{j,e}-Y\right)-u_j(1+2s).
+\]
+通过时 $\sum_e\overline Z_e\le 1+2s$。若第 $j$ 侧漏盖，则
+\[
+ -j\sum_e(\overline g_{j,e}-\EE g_{j,e})>\EE r_j.
+\]
+证明只需将 $-j(\widehat F-\EE\widehat F)>.025+j(\EE\widehat F-J)$ 和通过条件相加。在简单段取 $u_j=0$，直接由漏盖得到同式。
+\sub{逐原子下界}
+令 $\sigma=.8$。简单段用 $\kappa=.055$、向量 $c_{0j}$ 及其末尾斜率 $\lambda_j\ge0$，非简单段用 $\kappa=.035$、$c_j$ 及 $\lambda_j=0$。记所用中心为 $c_{j,e}^*$。计算
+\[
+ C_j=\min_{64\text{ 个 }X}\left\{r_j(X)
+ -\kappa\sum_e(g_{j,e}-c^*_{j,e})^2
+ -\sigma A_j-\lambda_j(.01-D)\right\}.
+\]
+令 $v_j=\sum_e\operatorname{Var}(g_{j,e})$，$x_j=\EE A_j$。取期望并用方差的最小二乘性质，
+\[
+ \EE r_j\ge C_j+\kappa v_j+R_j,\qquad
+ R_j=.8x_j+\lambda_j(.01-\Delta)\ge0 .
+\]
+\band[soft]{\lead{关键约束} $x_++x_-=\Delta$。两侧的余量不能同时随意取零。证明用一个适用于未知方差的单侧尾界，最后只需检查两条余量的几个端点。}
+\note{指示变量 $Y$ 和原子内的 $D$ 只用于界定任意潜在总体。决策只输入每条边的计数，不含目标坐标对的观察值。}
+
+\leaf{V\quad 六点有限预算}{afftail}{方差未知时的有理区间证书}
+\compact
+固定一侧，简记 $C=C_j$，$v=v_j$。$b$ 为该侧六边 $g$ 中最大的范围长。令简单段 $\ell_0=.100$，非简单段 $\ell_0=.067$。对每个 $\ell\ge\ell_0$ 且 $\ell b<3$，取\jump{tilt}{第 24 页}的 $A,a_1,a_2$。原倾斜证明在总方差 $mv$ 时给出
+\[
+ \PP(\text{通过且该侧漏盖})\ \le\
+ e^{-m\ell_0 R_j}\,e^{m[(A-\ell\kappa)v-\ell C]}
+ \min\{1,a_1/\sqrt{mv}+a_2/(mv)\}.
+\]
+若 $v=0$ 则该尾为零。以下计算与真律无关。对每一段方差范围，先去掉共同的 $e^{-m\ell_0 R_j}$。其余部分用两条凸函数中较小者来界。两条函数分别为纯指数，以及指数乘括号中含 $v$ 的那项。后者是两个对数凸函数的和。
+\sub{有限网格不遗漏中间点}
+以下节点均除以 1\,000，并附最后一条无界射线
+\[
+ \begin{gathered}
+ 0,\ 20,\ 28,\ 36,\ 44,\ 52,\ 60,\ 70,\ 80,\ 90,\ 100,\ 115,\ 130,\ 145,\ 160,\\
+ 175,\ 190,\ 205,\ 220,\ 235,\ 250,\ 265,\ 280,\ 300,\ 325,\ 350 .
+ \end{gathered}
+\]
+有限区间取中点 $z$，首段取右端点。令 $r=C+\kappa z$，取
+\[
+ \ell=\max\left(\ell_0,\frac{r+\sqrt{r^2+4z/m}}{2z}\right)
+\]
+的有理近似，平方根向下、商向上保留 15 位小数。两凸函数分别取左右端最大，再取这两个上界的较小者。首段仅用纯指数。无界射线取 $\ell_0$，核实 $A-\ell_0\kappa\le0$，只需左端。遍历所有段取最大，记为 $T_j^*$。因此一侧贡献至多 $T_j^*e^{-m\ell_0R_j}$。
+\sub{两侧相加}
+上述两项的和是 $(x_+,x_-)$ 的凸函数。简单段三角形只需代入 $(0,0),(.01,0),(0,.01)$。非简单段斜率 $\lambda_j=0$，两项之和逐坐标递减，先缩到 $x_++x_-=.01$，再取线段两端。下一页给出全部系数，复算包 \pcode{affine.py} 直接逐段验证。
+
+\leaf{V\quad 六点有限预算}{affnum}{39 000 行规则的全部系数}
+\compact
+所有整数除以 $10^7$。各块第一行为 $a,u_+,u_-$。随后三行每行列出两条边，每条边按 $01,10,11$ 排列。末四行依次是非简单段两侧中心和简单段两侧中心。简单段的第七个数为斜率 $\lambda$。其余量由公式给出。
+\begingroup\fontsize{10}{15.5}\selectfont\ttfamily\setlength{\parskip}{0pt}
+\begin{verbatim}
+d2 a,u      -11541   1906148   3145222
+f 1 2      4185117   -449277  -2528080   6713196   2078803   2528080
+f 3 4     -1906148   -445640   1452172  -1906148  -1906148         0
+f 5 6     -1906148  -1906148         0    408344   1860517  -1497804
+c +         548757   3076836   1008087         0         0   1416431
+c -        -609201   1918879   -302656   -302656   -302656    105689
+c0 +,l     -364954   2163125    222781    -19061    -19061    631125   3851465
+c0 -,l     1033679   3561758    980515         4         4   1256237   6254988
+
+d3 a,u       11274   2540401   2540357
+f 1 2      3593600   -967299  -2427456   3597328   1475521        11
+f 3 4      6021001   1448995   2427390  -2457524   -976911   1595348
+f 5 6     -2624037  -2623972   -167157    984063   2579420  -1473397
+c +         570743    487611   2998145   1121526   -155580   2105612
+c -        -561449    -53377   1865949   -166953   -351905    817124
+c0 +,l     -751769         5   1675636   -105032   -247734    879074   5055603
+c0 -,l      -24253    657127   2403148    900814    -94385   1884880   5142415
+
+d4 a,u       42592   3201119   1882010
+f 1 2      2877176  -1579011  -2436918   2843242    875991    -38017
+f 3 4      2881259    914008     38017   5314094    814984   2436918
+f 5 6     -3201119  -1640865   1560146   1588953   3149100  -1612165
+c +         503600    373428    411444   2940518   1068336   2657290
+c -        -596348    -44120     -6103   1840570   -205306   1383648
+c0 +,l    -1127363    -19252     19252   1309561   -755408    833553   6380963
+c0 -,l     -339024    187897    225913   2097894    838749   2427703   3811836
+\end{verbatim}
+\endgroup
+\note{例如 $d=2$ 时第一条虚拟边的 $f(01)=.4185117$，$f(10)=-.0449277$，$f(11)=-.2528080$。全部 $00$ 格固定为零。只用中心 $a$ 和三行 $f$ 即可生成区间。}
+
+\leaf{V\quad 六点有限预算}{affcheck}{改进预算的核查表与退回例}
+\compact
+下表 $C$ 向下舍入，$T^*$ 与逐对合计向上舍入。“简单”只含 $\Delta\le.01$，“其他”只含 $\Delta>.01$。逐对合计已使用第 30 页的两侧余量约束。两尾各自最坏时对应的总体可能不同。
+\par{\tbl\setlength{\tabcolsep}{4.4pt}\begin{tabularx}{\linewidth}{@{}lcrrrrZ@{}}\toprule
+\thd 真律 & $d$ & $C_+$ & $C_-$ & $T_+^*$ & $T_-^*$ &\thd 逐对合计\\\midrule
+简单&2&.0094600058&.0109372700&.0001935922&.0000640611&.000193945576\\
+&3&.0100529321&.0078987193&.0001180031&.0006027505&.000603401410\\
+&4&.0097948924&.0082225907&.0001359967&.0004477184&.000448468592\\\midrule
+其他&2&.0079612012&.0079251019&.0051788318&.0048637476&.005328073020\\
+&3&.0078354481&.0078355506&.0055086772&.0051107285&.005665496927\\
+&4&.0077916774&.0078300694&.0056223138&.0051349293&.005779876142\\\bottomrule
+\end{tabularx}}\par
+六个直接目标的尾界合计不超过 .000010307431。小端退回用等分引理，$6m\times.17=6630\le6755$，故至多 $1-F_{\Bin(39000,.17)}(6755)\le .045603610791$。逐对乘 $4,3,2$ 汇总，用舍入前的有理界得
+\band{\lead{同次保证}简单类的失败率上界为 .049096841934。\\其他任意联合律下，至少一个区间漏盖的概率至多 .049878842574。}
+\sub{可直接抄下的人工边表}
+每条邻边四格 $(2698,552,552,2698)$，首尾边 $(552,2698,2698,552)$，均按 $00,01,10,11$ 排列。总标签 $K=6\,624$。按 $d=3$ 的 $a,f$ 计算，目标 $14$ 的报告为
+\[
+ [\,7341506711,\ 8966506711\,]/32500000000.
+\]
+作为核对，取三元组 $126$ 和缺陷 $31/3250$ 的\jump{packing}{同表构造}，此时总体表恰与输入频率相同，$J_{14}=797/3250$，识别上端为 $414/1625$。复算包逐对核实整段识别区间都包含在相应输出内。
+只把边 $12$ 换为 $(2632,618,618,2632)$，有 $K=6\,756$，十五个目标一律退回 $[0,1]$。两张输入表在 \pcode{affine\_demo.py} 中直接给出。
+
+\leaf{VI\quad 恒等行特例}{zero}{恒等行下，总行数的下界为 173}
+\bodyfont
+设仅在 $\Delta=x=0$ 时要求同次覆盖且窄，仍在所有联合律下同时覆盖。由 $\tau=0$ 知简单类的每行六位相等，其共同值为未知参数的伯努利比特。取 $\eps=\eta=.05$，写 $s=.95$。令 $n_0$ 为满足要求的最小固定总行数。则
+\[
+ \boxed{173\le n_0\le175.}
+\]
+\sub{下界，三个尖峰替代律}
+先用全零律。令 $A$ 为同次覆盖零且全窄的事件，此时十五个区间的每个上端至多 .05，$\PP_0(A)\ge.95$。在该历史下记 $N_j$ 为读取含坐标 $j$ 的边的次数，$j=2,4,6$。每条边恰好触及其中一位，故 $N_2+N_4+N_6=n$。若提前停止可用任意边补足并忽略。
+对任意 $j$，把全零律以概率 $p>.05$ 改成仅第 $j$ 位为 1 的字。于是 $J_{1j}=p$。在全零历史上给定内部随机数，替代律仍复现该历史的概率为 $(1-p)^{N_j}$。覆盖要求蕴含
+\[
+ \EE_0[\ind_A(1-p)^{N_j}]\le.05 .
+\]
+令 $p\downarrow.05$，对三项取平均。若 $n=3q+r$，则整数凸性给出必要条件
+\[
+ .95\,\frac{(3-r)s^q+r s^{q+1}}{3}\le .05 .
+\]
+左边在 172 行时大于 .0501960875，在 173 行时约 .0493453064。故至少 173 行。这里用到了同次保证，分开保证时 $\PP_0(A)$ 可能只有 .90。
+\sub{均匀抽边的全匹配规则恰需 176 行}
+只要有 $J_{ij}>.05$，沿环两条路径分别至少有 $.05$ 的期望翻转，故均匀边不等概率超过 $1/60$。只在全相等记录下以 .95 概率通过，误过界至多 $.95(59/60)^n$，176 行才降至 .05。单尖峰的 $p$ 从上方逼近 .05 时可逼近该界。下页用末轮适应策略省去一行。
+\note{本节的共同值分布未知。173 行下界用到 $12,14,16$，适用于十五对同时保证。若只要求九个未读对，不直接援引这个下界。}
+
+\leaf{VI\quad 恒等行特例}{lastedge}{用第 175 行作适应选择}
+\bodyfont
+先每边取 29 个新行。若出现任何原始不等，全部报 $[0,1]$。否则记 $Y_{e,r}$ 为第 $e$ 边第 $r$ 次的公共值。不同边的 $r$ 只是各自编号，相同编号的读数仍来自不同独立行。取
+\[
+ \begin{split}
+ c&=(.14,.06,0,-.06,-.14,0),\qquad
+ w=(.2,.2,.1,.2,.2,.1),\\
+ V_r&=\sum_e c_eY_{e,r}/.2,\qquad
+ Q=\frac{(\sum_r V_r)^2-\sum_r V_r^2}{29\cdot28}.
+ \end{split}
+\]
+按下列六个概率质量，选择第 175 行所读的边 $e$ 并允许本轮通过
+\[
+ \ell_e=w_e(.95-.3Q)+c_e(\overline Y_e-.5).
+\]
+剩余概率直接退回。选中且末次两位相等，所有区间为 $[0,.05]$，否则全部 $[0,1]$。
+\sub{为什么是合法概率}
+$|V_r|\le1$，$Q$ 为异次乘积的平均，故 $Q\le1$ 且 $\ell_e\ge.65w_e-|c_e|/2>0$。置 $v=\overline V$，则 $Q\ge(29v^2-1)/28$，从而
+\[
+ \sum_e\ell_e\le .95+.2v-.3(29v^2-1)/28<.992899 .
+\]
+在简单类中 $V_r$ 独立且均值为 0，故 $\EE Q=0$，末次恒相等，通过率恰为 .95，所有真目标均为零。
+\sub{任意联合律下的通过率上界}
+记 $d_e$ 为原始不等概率，$g=\sum_e c_e(m_e+m_{e+1})/2$，首尾按环相邻解释。给定前 174 次全部相等，各边读数仍独立，同编号构成的 $V_r$ 同分布，故条件 $\EE Q\ge0$。又
+$(1-d_e)\EE(\overline Y_e-.5\mid\text{均相等})=(m_e+m_{e+1}-1)/2$。利用 $\sum c_e=0$，总通过率至多
+\[
+ H(d,g)=\big[.95(1-w\cdot d)+g\big]\prod_e(1-d_e)^{29}.
+\]
+若有 $d_e=1$，通过率为 0。其余情况用下一页的确定性上界。
+
+\leaf{VI\quad 恒等行特例}{tangent}{十五张切平面证书}
+\compact
+对每个目标选一个参考点 $(a,h)$，取 $B=.95(1-w\cdot a)+h>0$。对任一二元原子 $y$，令 $z_e(y)$ 为边不等位，$g(y)=\sum c_e(y_e+y_{e+1})/2$。由对数凹性
+\[
+ \log\frac{H(d,g)}{H(a,h)}\le\EE L(y),\qquad
+ L(y)=29\sum_e\frac{a_e-z_e(y)}{1-a_e}
+  +\frac{.95w\cdot(a-z(y))+g(y)-h}{B}.
+\]
+若 $H=0$ 则直接成立。对真目标 $J_{ij}\ge .05$，分别在 $\ind\{y_i<y_j\}=0,1$ 的原子上求 $L$ 的最大值 $v_0,v_1$。由线性插值，
+$\EE L\le M=\max(v_1,.95v_0+.05v_1)$。只要 $M<1$，就有
+\[
+ H(d,g)\le H(a,h)e^M\le H(a,h)/(1-M).
+\]
+\sub{参考点每个整数除以 $10^6$，末列向上取整}
+{\sffamily\fontsize{9.25}{13.7}\selectfont\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}lrrrrrrrZ@{}}\toprule
+\thd 对&$a_1$&$a_2$&$a_3$&$a_4$&$a_5$&$a_6$&$h$&\thd 通过上界\\\midrule
+12&50000&10369&14855&10369&6750&7657&3469&.049248058\\
+13&26756&23244&17434&12961&9351&10254&520&.049968247\\
+14&18276&14696&17028&18753&15174&16073&$-2933$&.049991268\\
+15&14624&11007&13361&11007&24559&25441&$-5719$&.049717233\\
+16&11709&8074&10435&8074&11709&50000&$-6471$&.048934235\\
+23&7462&50000&15606&11098&7462&8373&$-2448$&.048938265\\
+24&11370&23854&26146&14983&11370&12276&$-5145$&.049745013\\
+25&16367&15888&18223&15888&16367&17266&$-6755$&.049805102\\
+26&24559&11007&13361&11007&14624&25441&$-5719$&.049717233\\
+34&8368&11994&50000&11993&8368&9277&$-4751$&.049018461\\
+35&11370&14984&26146&23854&11370&12275&$-5145$&.049745065\\
+36&15175&18753&17027&14696&18278&16072&$-2933$&.049991125\\
+45&7465&11098&15606&50000&7458&8373&$-2448$&.048938505\\
+46&9350&12960&17435&23245&26755&10255&520&.049968112\\
+56&6750&10369&14855&10369&50000&7657&3469&.049248058\\\bottomrule
+\end{tabularx}}\par
+\note{若存在任何 $J_{ij}>.05$，固定其中一个真越界目标，用它的一行上界即可。所有区间同时通过或同时退回，无须再乘 15。最大有理上界向上舍入为 .049991267771，见 \pcode{zero175.py}。}
+
+\leaf{VI\quad 恒等行特例}{fixedlow}{固定每边次数的额外下界}
+\bodyfont
+\lead{定理 8}仍只在六位恒等时要求全窄，仍要求十五对同次保证 .95。若每条边最多读 $m$ 次，最小可行的共同上限恰为 $m=30$。若预先指定六条边各自的整数次数，任意分配至少需要 175 个新行，176 行可行。判决可随机化。这两个下界不适用于只限总额且允许随机改变各边次数的情形。
+\sub{把区间条件变成一个事件}
+令 $A$ 为全部区间既覆盖零又全窄的事件。每个简单律下 $\PP(A)\ge .95$。任一 $J_{ij}>.05$ 时有 $\PP(A)\le.05$。把这样的律从外侧趋向 $J_{ij}=.05$，固定有限预算下仍有 $\PP(A)\le.05$。确实，当 $J_{ij}=.05$ 时，任意少量混入一个该事件为真的字即可。只检验这个必要条件就足以排除某个预算。
+\sub{为什么固定 174 行只有 59 种分配需要排除}
+设次数依次为 $n_1,\ldots,n_6$。对全零简单律，分别在 $j=2,\ldots,6$ 放单个正尖峰。对全一简单律，在 $j=1,\ldots,5$ 放单个负尖峰。每个坐标都对应某个越界目标。由第 33 页的复现概率，每个顶点所接两边的次数之和必须至少为 58，因为 $.95^{58}>.05$。
+总和为 174 时，六个顶点的这些和加起来为 348，故每个恰为 58。于是
+\[
+ (n_1,\ldots,n_6)=(k,58-k,k,58-k,k,58-k),\qquad 0\le k\le58 .
+\]
+更小的固定次数可以补到 174。若程序允许随意交错选边，但每边绝不超过事前上限，也可先独立备好各边读数，再模拟程序。因此排除 $k=29$ 还排除了共同上限 29 的全部适应程序。
+\band[soft]{\lead{共同上限的上界}每边读 30 次，未见原始不等时以 .95 概率给 $[0,.05]$，否则退回。若某个 $J>.05$，则 $\sum d_e>.10$，由算术几何平均，误过概率至多 $.95(59/60)^{180}<.046117$。}
+
+\leaf{VI\quad 恒等行特例}{fixedmom}{八条替代律的四阶矩证书}
+\compact
+以行内六位相等、共同值公平的简单律为参考。只需考虑所有读数两端相等的记录。给定替代律 $P_l$，令 $p_{ley}$ 为边 $e$ 两端同为 $y$ 的概率。在参考支持上，一次比值为 $2p_{ley}$，全记录比值为各次乘积。以权 $\pi_l$ 混合这些乘积得 $L$。替代律在支持外还可能有质量，故平均通过概率至少 $\EE_0[L\ind_A]$。
+\sub{整数输入}
+每行给定目标、权分子 $w$、位移 $t$，以及十进制字编号和质量分子。编号按六位二进制，高位对应第 1 位。给字 $0,63$ 的质量分子为 $9500+t,9500-t$，所有质量除以 20000。每条律再加入一条倒序并逐位取反的镜像，两条各权 $w/2000$。每条律的指定目标恰为 .05，镜像目标随之反射。
+\par{\tbl\setlength{\tabcolsep}{3.6pt}\begin{tabularx}{\linewidth}{@{}lrrL{4.6cm}Z@{}}\toprule
+\thd 对& $w$&$t$&\thd 字编号&\thd 质量分子\\\midrule
+12&72&$-260$&16,24,28,30,31&479,217,172,90,42\\
+13&494&$-60$&8,12,14,15,24,28,30,31&193,110,55,70,258,139,66,109\\
+14&115&$-13$&4,6,7,12,14,15,28,30,31&264,58,108,20,75,65,203,120,87\\
+24&319&$-46$&4,6,7,12,14,15,39,47&282,72,0,158,75,11,194,208\\\bottomrule
+\end{tabularx}}\par
+\sub{只需有限次乘法}
+令 $M_r=\EE_0 L^r$，按替代律编号展开，在每一边的独立读数上求平均
+\[
+ M_r=\sum_{l_1,\ldots,l_r}\left(\prod_a\pi_{l_a}\right)
+ \prod_e\left(2^{r-1}\sum_{y=0}^1\prod_a p_{l_a e y}\right)^{n_e}.
+\]
+取 $k=29$、$u=.0513$。有 $M_1>.05329054717694$，
+$\EE_0(L-u)^4<.00000000210300118384$。由 Hölder 不等式
+\[
+ \EE_0[L\ind_A]\ge M_1-.05u-
+ \left(.05^3\EE_0(L-u)^4\right)^{1/4}>.05000950701429 .
+\]
+这与各律至多 .05 冲突。四阶根也可移项取四次方直接比较整数。
+
+\leaf{VI\quad 恒等行特例}{unequal}{排除其余分配，构造固定 176 行}
+\compact
+\sub{只剩交替次数不相等的情形}
+沿用上页编号。$0\le k\le28$ 时只用目标 $12$，$t=-80$，字 $24,30$，分子 $750,250$。$30\le k\le58$ 时用目标 $13$，$t=-80$，字 $12,15$，分子仍为 $750,250$。两种情况各自只混合这一条律和它的镜像，各占一半。
+由协方差的 Cauchy 不等式，令 $q=\PP_0(A)\ge.95$，则
+\[
+ \EE_0[L\ind_A]\ge qM_1-\sqrt{q(1-q)(M_2-M_1^2)}
+ \ge .95 M_1-\sqrt{.0475(M_2-M_1^2)} .
+\]
+用上页矩公式枚举 58 个整数。第一段最小在 $k=28$，下界 .05022978132318。第二段最小在 $k=30$，下界 .05231772309867。逐点可将正差平方后比较整数，见 \pcode{equal.py}。至此 174 行的固定分配全部排除。
+\sub{只需事前指定次数的 176 行规则}
+取 $n=(30,29,29,29,30,29)$，$c=(.16,.17,0,-.17,-.16,0)$。任何原始不等都退回。否则令 $Y_e$ 为该边所有公共值的平均，$V=\sum c_eY_e$。以概率
+\[
+ R=.95+V-5.65\left(V^2-\sum_e
+ \frac{c_e^2Y_e(1-Y_e)}{n_e-1}\right)
+\]
+给出所有 $[0,.05]$，其余退回。因 $|V|\le .33$，有 $R\ge.95-.33-5.65(.33)^2>0$，且
+$R\le.95+1/(4\cdot5.65)+5.65\sum c_e^2/[4(n_e-1)]<1$。
+\sub{一个统一的通过率上界}
+记 $u_e=P_e(11)/(1-d_e)$。给定全匹配，$Y_e$ 为独立二项均值，$\EE[Y_e(1-Y_e)/(n_e-1)]=\operatorname{Var}(Y_e)$。所以括号内期望为 $(\sum c_e u_e)^2$。简单律通过率恰为 .95。任意律的通过率至多
+\[
+ H=\left(.95+\sum c_e u_e\right)\prod_e(1-d_e)^{n_e}.
+\]
+若某个 $d_e=1$ 则直接退回。下一页核实真越界时 $H$ 或通过率严格小于 .05。
+
+\leaf{VI\quad 恒等行特例}{cuts}{为何只要检验两次翻转的字}
+\compact
+若 $\sum d_e\ge.11$，全匹配概率至多 $e^{-29(.11)}<.05$。余下 $d_e<.11$，且 $G=.95+\sum c_eu_e\ge.62$。设目标 $J_{ij}\ge.05$。
+\sub{先压缩替代律}
+沿一个原子的质量转移到另一个原子的方向，设新字比旧字少至少两条环上原始翻转。若旧字有 $r$ 条，则 $\sum n_e\log(1-d_e)$ 的方向导数至少
+\[
+ 29r-30(r-2)/.89\ge174-120/.89>39 .
+\]
+每个 $u_e$ 的导数绝对值至多 $2/.89$，故 $\log G$ 的导数绝对值至多 $2(.66)/(.89\cdot.62)<3$。此转移严格提高 $H$，且不离开总量小于 .11 的范围。
+可先把多余的正事件质量及所有非事件的非常值字移到常值字，再把仍属正事件且超过两条翻转的字换为任一满足该事件的两翻转字。因此最坏上界只需考虑 .95 常值质量加 .05 两翻转正事件。若正事件质量超出 .05，移去的部分也至少有两条环翻转。
+常值部分在固定翻转概率下只线性地影响 $G$，取全零或全一即足够。倒序取反保持 $H$，因为 $n$ 对称、$c$ 反对称且和为零。只需检查常值部分全零，遍历十五个目标。
+\sub{两个单纯形与凹性}
+令 $I$ 为从 $i$ 顺行至 $j$ 的边序，$O$ 为从 $j$ 继续顺行回 $i$ 的边序，两段各恰一次翻转，$\sum_I d_e=\sum_O d_e=.05$。当 $e\in I$ 时，$P_e(11)$ 为 $I$ 中严格早于 $e$ 的 $d$ 之和。当 $e\in O$ 时，则为 $O$ 中严格晚于它的 $d$ 之和。记这一线性映射为 $r_e=\sum_k T_{ke}d_k$。
+沿任意单位方向，$|r'_e|\le\sqrt6$，$|u'_e|\le(\sqrt6+1)/.95$，$|u''_e|\le2(\sqrt6+1)/.95^2$。因此 $(\log G)''\le .66\cdot 2(\sqrt6+1)/(.62\cdot.95^2)<9$。而对数乘积的二阶导数至多 $-29$，故 $\log H$ 凹。
+
+\leaf{VI\quad 恒等行特例}{cert176}{固定 176 行的切点和结论}
+\compact
+下表每行中间六个整数除以 $10^6$ 得切点 $a$，两段各自总和为 .05。用上一页的 $T$ 计算 $u$ 和 $G$，在切点处取
+\[
+ g_k=-\frac{n_k}{1-a_k}+\frac{1}{G}\sum_e
+ \frac{c_e(T_{ke}+\ind\{k=e\}u_e)}{1-a_e},
+ \qquad
+ M=.05\left(\max_I g_k+\max_O g_k\right)-g\cdot a .
+\]
+凹性给出 $\log(H(d)/H(a))\le g\cdot(d-a)\le M$。下表逐行核实 $0\le M<1$，所以 $H(d)\le H(a)/(1-M)$。全部算术均为有理数。
+\par{\sffamily\fontsize{9.9}{14.4}\selectfont\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lrrrrrrZ@{}}\toprule
+\thd 对& $a_1$&$a_2$&$a_3$&$a_4$&$a_5$&$a_6$&\thd 通过率上界\\\midrule
+12&50000&11099&16897&16865&0&5139&.0475768550\\
+13&11440&38560&20606&20552&0&8842&.0497169276\\
+14&0&25000&25000&30765&0&19235&.0499872899\\
+15&0&14677&14677&20646&11142&38858&.0492217974\\
+16&0&14673&14673&20654&0&50000&.0490333375\\
+23&0&50000&20615&20560&0&8825&.0495139510\\
+24&0&25000&25000&30765&0&19235&.0499872899\\
+25&3788&14676&14676&20648&9217&36995&.0492378619\\
+26&8475&14673&14673&20654&0&41525&.0491428073\\
+34&0&16583&50000&22522&0&10895&.0493449122\\
+35&0&27782&22028&27972&0&22218&.0499620240\\
+36&0&27782&22028&27972&0&22218&.0499620240\\
+45&0&16632&22512&50000&0&10856&.0497984703\\
+46&0&16632&22501&38900&11100&10867&.0499884187\\
+56&0&11070&16852&16851&50000&5227&.0479756890\\\bottomrule
+\end{tabularx}}\par
+\band{\lead{结论}最大上界向上舍入为 .04998841863431。故固定 176 行足够。它与前述 175 行末轮适应规则分别证明不同设计类的上界，不能单凭这一行差异断言适应选择必有优势。}
+\par{\tbl\begin{tabularx}{\linewidth}{@{}Zrr@{}}\toprule
+\thd 所限设计 &\thd 必要 &\thd 充分\\\midrule
+各边有共同的硬上限，单位为每边行数&30&30\\
+固定整数分配，单位为总行数&175&176\\
+可适应选边，单位为总行数&173&175\\\bottomrule
+\end{tabularx}}\par
+\note{固定整数下界不排除事前随机化混合若干分配。这里不允许把不同极端简单律上的随机使用次数视为同一组固定整数。}
+
+\leaf{VII\quad 适应选择与停止}{seq}{缺陷检验可在何时停止}
+\bodyfont
+设 $0<p_0<p_1<1$。用\jump{test}{均匀随机边}生成独立标签 $Z_t$，$K_n=\sum_{t\le n}Z_t$，写
+\[
+ L_n=K_n\log(p_1/p_0)+(n-K_n)\log((1-p_1)/(1-p_0)).
+\]
+首次 $L_n\ge\log(1/a)$ 判大，首次 $L_n\le\log b$ 判小。未触界继续，若外加硬上限而未触界，只能先报未决，不能自动套用同样的二选一误差。
+\sub{时间一致的错误保证}
+在小端，$\exp L_n$ 为非负超鞅，因为下一步因子的条件期望随成功率递增且在 $p_0$ 为 1。大端同理用 $\exp(-L_n)$。将其停于首次越界与 $n$ 的较小者，期望至多 1。再令 $n$ 增大，得各端越界率至多 $a,b$。这是 Ville 不等式的此处证明，顺序似然比背景见 \nref{5}。
+在小端单步漂移至多 $-\kl(p_0,p_1)$，大端至少 $\kl(p_1,p_0)$。对截断停时累加条件漂移，用一次跨界的最大步长，再单调收敛，得
+\[
+ \EE_0 T\le\frac{\log(1/b)+\log((1-p_0)/(1-p_1))}{\kl(p_0,p_1)},
+ \qquad
+ \EE_1 T\le\frac{\log(1/a)+\log(p_1/p_0)}{\kl(p_1,p_0)} .
+\]
+这里期望上界对相应整侧有效。$p_1=1$ 时可另用首次失败或预定次数全成功的规则。
+\sub{任意适应和停止策略的下界}
+两条世界 $P,Q$ 下，策略的选边条件核相同，在似然比中抵消。到停时的可见相对熵等于
+$\sum_e\EE_P N_e(T)\KL(P_e\Vert Q_e)$，有限截断时逐轮条件期望即证。对事件作二分，用对数和不等式得到下界 $\kl(\PP_P(A),\PP_Q(A))$。一般停时可先用“截至 $n$ 已作决定”再取极限。故定理 4 子族有
+\[
+ \EE_0 T\ge\frac{\kl(1-a,b)}{\kl(p_0,p_1)},\qquad
+ \EE_1 T\ge\frac{\kl(1-b,a)}{\kl(p_1,p_0)} .
+\]
+\note{上下界在两错趋零时具有相同一阶项。不宣称所列保守停止线在有限错误下精确最优。}
+
+\leaf{VII\quad 适应选择与停止}{anytime}{可任意选边的诚实区间序列}
+\bodyfont
+\lead{逐边构造}为每个组 $g$、边 $e$、格 $z\in\{00,01,10,11\}$ 预分配正权 $\pi_{gez}$，总和至多 1。第 $k\ge1$ 次读取这条边后，以该格频率为中心、以下式为半径构造区间，并与此前同格区间取交
+\[
+ r_{gez,k}=\sqrt{\frac{\log(2k(k+1)/(\eta\pi_{gez}))}{2k}} .
+\]
+零次读取的格给 $[0,1]$。可在数学上为每个组边预置独立的无限二元对序列，每次查询取该序列尚未用的首项，所产生历史与新行实验同分布。对各固定前缀用双侧 Hoeffding，再用 $\sum_{k\ge1}1/(k(k+1))=1$。因此以至少 $1-\eta$ 的概率，所有格在所有组和所有时刻都覆盖，选边和停止可任意依赖过去。
+\sub{同时投影并允许明确未决}
+每组设 $2^H$ 个非负质量 $w_y$，和为 1。下式中 $y_e$ 表示边 $e$ 的两位。对每个格施加已得区间约束
+\[
+ l_{ez}\le \sum_{y:y_e=z}w_y\le u_{ez}.
+\]
+对 $J_{ij}=\sum_{y:y_i<y_j}w_y$ 及 $\Delta=\sum_yD(y)w_y$ 分别求最小与最大。单纯形线性规划可给各自最紧投影。可行集为空时退回。可设首次所有全宽达标才发证书，或到上限仍未达标就明确未决。计算可行性使用的是假想联合律的质量，并无全行观测。
+\sub{有停止预算的版本}
+若继续用均匀随机边，在预定 $n_j=2^j$ 处用\jump{dkw}{前缀法}，错误额 $\eta_j=\eta/[(j+1)(j+2)]$。全时刻交叠报告，两个检查点之间保留上一次区间。只要 $n_j$ 达到\jump{upperrate}{定理 6} 中把 $\eta$ 换成 $\eta_j$ 的门槛，简单类在该检查点前即以至少 $1-\eta$ 的概率同时达宽。额外对数开销为 $\log(j+1)$ 量级。
+\band[soft]{\lead{保证范围}可任意选边的规则保证全时覆盖。若允许策略一直避开必要边，正确程序只能保留不确定性。要保证达宽，可安排足够多的固定探索轮，额外自选轮单独作有效区间再求交。}
+
+\leaf{VII\quad 适应选择与停止}{overfit}{三种可手验的失败方式}
+\bodyfont
+\sub{一　少读一条边，连缺陷也可能不可辨}
+任选永远不读的标签位置 $e$ 和另外两个位置 $i,j$。用\jump{identity}{奇标签构造}配独立公平首位。第一律各以一半概率选单标签 $\{i\}$ 或 $\{j\}$。第二律各以一半概率选 $\{e\}$ 或 $\{e,i,j\}$。除 $e$ 外所有边表完全相同，$\Delta$ 却分别为 0 和 $1/2$。若不读 $e$，即使无限行也不能用两错之和小于 1 的规则分开这两种情形。
+\sub{二　同一个未读目标，选较好路径会过拟合}
+取 $P(000111)=3/4$，$P(000000)=1/4$。目标 $J_{14}=3/4$。从 1 到 4 的内段与互补路各有三条边，沿走向计算的上升和恰好都等于 $3/4$。两路各取独立的 11 个新行，每次先在本路三条边中均匀选一条，再记其沿路上升。两路各得到 $\Bin(11,1/4)$。
+对每一路，给其成功率作单侧 95\% 的 Clopper–Pearson 上限 \nref{4}，乘 3 截至 1 就是该路径给目标的合法上界。零次成功时上限为 $1-.05^{1/11}<1/4$，一次时已经不低于 $1/4$，故固定一路的失误概率为 $u=(3/4)^{11}=.042235\ldots$。事后选两上限较小者，失误概率变为
+\[
+ 1-(1-u)^2=.082686465\ldots>.05 .
+\]
+可事前分配两路错误额，或先选择再用新独立行复核。两路只是同一个 $J_{14}$ 的两个上界，缺陷始终按原链定义。
+\sub{三　在两个固定时点反复看上限}
+令 $J_{16}=1/2$，只看该可见边的 $01$ 指示。先在第 5 次看同一种 95\% 上限，若漏掉 $1/2$ 就停，否则在第 13 次再看。漏盖事件为前五次全零，或前十三次成功至多三次。依二项式计数
+\[
+ \frac{256+378-(1+8+28+56)}{8192}
+ =\frac{541}{8192}=.066040039\ldots .
+\]
+\note{这些反例只用新行和允许的边，未读目标没有被当作选择信息。一侧精确二项上限的合法性也可直接由反演下尾概率证明。}
+
+\leaf{VIII\quad 多抽象组}{groups}{各组限额相同时的精确检验预算}
+\bodyfont
+设 $G$ 个抽象组，组内各有自己的未知律，每次读一组的一条边并取新独立行。每组参数保证在两侧之一，目标是所有组的二选一标签都正确，最坏联合失误不超过 $\eta$。可交错选组，每组至多 $n$ 行。
+\sub{精确乘积律}
+令 $r_n$ 为\jump{np}{二项实验}的最小最大两错值，允许在边界随机化。通过调整分位及随机化使两错相等可达此值。若两错不等，可向较差一侧稍调，直到相等。上下端点的似然比门限又是一种先验下的贝叶斯规则，取先验赔率使边界两决策同价即可。因此存在一个两点先验，使单组最小平均失误也为 $r_n$。下表的两点分布均具全支持。
+对困难子族使用该先验的 $G$ 重独立乘积。即使预先给满每组 $n$ 个伯努利读数，后验也按组分解，正确猜全向量的最大平均概率恰为 $(1-r_n)^G$。适应交错且每组有上限的策略可由这些预置读数模拟，无法更优。反向每组独立实施均匀抽边的最优检验，所有复合端点都达到这一最坏保证。因此每组最小预算为
+\[
+ n_*\!\left(\delta_0,\delta_1;\ a_G,a_G\right),
+ \qquad a_G=1-(1-\eta)^{1/G}.
+\]
+\sub{六点，$.01$ 对 $.05$，$\eta=.05$}
+\par{\tbl\begin{tabularx}{\linewidth}{@{}crrrZ@{}}\toprule
+$G$&$a_G$ 约值 &\thd 每组最少 & \thd 合计 & \thd 适用限制\\\midrule
+1&.05000000&8\,852&8\,852&各组限额相同\\
+2&.02532057&12\,499&24\,998&同上\\
+3&.01695243&14\,720&44\,160&同上\\
+5&.01020622&17\,590&87\,950&同上\\
+8&.00639115&20\,280&162\,240&同上\\
+10&.00511620&21\,572&215\,720&同上\\
+20&.00256138&25\,635&512\,700&同上\\\bottomrule
+\end{tabularx}}\par
+\note{\pcode{groups.py} 在 $10^{-20}$ 网格包围 $a_G$，对上下端分别验证相邻整数门槛相同。若只给动态总上限，不能直接声称这些合计仍是精确最小值。}
+
+\leaf{VIII\quad 多抽象组}{adaptivegroup}{可改分配的总预算仍有对数代价}
+\bodyfont
+\lead{二点实验的下界}每组独立取等概率标签 $0,1$，条件分布取\jump{test}{困难子族} 两端。设 $0<p_0<p_1<1$，$K=\max\{\kl(p_0,p_1),\kl(p_1,p_0)\}$。任意交错选组、可选停止的程序若最坏猜错任一组的概率至多 $\eta$，对 $\eta<t<1$ 且 $b=-\log(1-t)/G<1/2$，总行数 $N$ 在该先验下满足
+\[
+ K\,\EE N\ \ge\ (1-\eta/t)\,G\, h(b),\qquad
+ h(u)=(1-2u)\log\frac{1-u}{u}.
+\]
+\sub{证明}
+给定全部记录和内部随机数，选择与停止因子不含未知标签，似然仍按组分解。设 $u_j\le1/2$ 是第 $j$ 组较小的后验概率。后验最优同时正确概率是 $\prod_j(1-u_j)$。其期望至少 $1-\eta$。故概率至少 $1-\eta/t$ 时，这个乘积不小于 $1-t$，于是 $\sum u_j\le-\log(1-t)$。
+把每组对数似然比按真实标签取向，使其为真对假的对数比。条件于记录后，其期望恰为 $h(u_j)$。逐轮条件于真实标签，所增加的期望至多 $K$。若 $\EE N$ 有限，可因单步增量有界而交换期望与求和。$h$ 在 $(0,1/2]$ 非负、递减且凸，直接二次求导得 $h''(u)=1/[u^2(1-u)^2]$。对上述事件用 Jensen 得证。
+\sub{转回同时区间}
+要求所有组均覆盖，且所有简单组均窄。给每组独立使用 $\eta/G$ 的单组规则就能达到同次目标。在六点下，反向令简单组为 $\Delta=\delta$，其他组独立均匀选择\jump{packing}{二十律}之一，$d>\eps$。以某组是否全窄猜测它是否简单。若简单组不窄，联合保证已失败。若有大端组全窄，条件于可见记录，该组的二十种答案仍等可能，漏盖概率至少 $19/20$。所以猜错任一组的概率至多 $20\eta/19$。分开保证时用 $\beta+20\alpha/19$。
+\note{令 $t$ 取错误额的两倍，先约束最坏期望再让 $d\downarrow\eps$，普通六点小缺陷下得到与分组上界同阶的总成本 $G H(\eps-\delta)^{-2}\log(G/\eta)$。一般 $H\ge5$ 可用两条同表律和系数 2。此论证需要双向相对熵有限，不对退化稀有端点强加相同结论。}
+
+\leaf{IX\quad 高置信度极限}{radius}{从有限预算到最坏失误指数}
+\bodyfont
+下面固定 $H=6,\delta=.01,\eps=.05$，分析置信错误趋零时常数能改进多少。令 $R_N$ 为所有律上\jump{model}{同次保证}的最大失败率，对指定设计下的区间算法求下确界。错误指数为 $-\log R_N/N$ 的极限，若未知是否存在则分别用上下极限。$N=6m$ 表示等分设计。
+\sub{只有三种世界同时冲突才会强迫失误}
+以重排后的 $J=J_{1,1+d}$ 为目标，$d=2,3,4$。取三条联合律 $P_0,P_+,P_-$，要求 $\Delta(P_0)\le.01$ 且 $J(P_+)-J(P_-)>.05$。再取各边任意四格参考分布 $r_e$，彼此可不相容。定义
+\[
+ I_d=\inf_{P_0,P_+,P_-,\,r}\ \max_{i=0,+,-}
+ \frac16\sum_{e=1}^6\KL(r_e\Vert P_{i,e}).
+\]
+一张给定报告若未全窄，在 $P_0$ 下失败。若全窄，至少漏掉另两条律之一。此三方冲突解释了只做二点检验不足以求出精确区间成本。
+\sub{指数上界，亦可处理适应选边}
+让参考实验按策略选边，每次返回该边的 $r_e$。给定三条世界，在参考实验下至少一项失败的事件并为全集。参考实验对世界 $i$ 的对数似然比是逐次 $\log(r_e/P_{i,e})$ 的和，条件均值为对应相对熵。只需考虑信息有限的三元组，在有限字母表上的增量有界。中心和是方差 $O(N)$ 的鞅，除以 $N$ 依概率趋零。
+于是对任意 $\zeta>0$，某一世界在参考概率至少 $1/3-o(1)$ 的事件上失败且对数似然比不超过 $N(I+\zeta)$，其中 $I$ 为该三元组的最大平均相对熵。换测度得
+\[
+ R_N\ge (1/3-o(1))\exp[-N(I+\zeta)] .
+\]
+对所有三元组取下确界，等分设计的指数至多 $\min_d I_d$。任意固定总预算的适应策略，把 $I$ 换成 $\max_{i,e}\KL(r_e\Vert P_{i,e})$ 即可。余项只依赖所取三元组，故可统一用于所有策略。
+
+\leaf{IX\quad 高置信度极限}{expach}{等分设计的指数可达性}
+\bodyfont
+\lead{定理 9}对固定六点等分设计，同次失败率的最优指数恰为 $\min_{d=2,3,4}I_d$。下面证明可达性，并给出不需要逐次解优化问题的另一类证书。
+\sub{经验分布法}
+记 $\widehat r_e$ 为各边四格经验表。对常数 $u<\min I_d$，考虑所有联合律构成的集合
+\[
+ {\cal B}=\{P:\tfrac16\sum_e\KL(\widehat r_e\Vert P_e)\le u\}.
+\]
+每条边至多 $(m+1)^4$ 个经验表。给定一张经验表，在真表下恰出现它的概率，等于在该经验表自身下出现的概率乘 $\exp[-m\KL(\widehat r_e\Vert P_e)]$。故真律不在集合中的概率至多 $(m+1)^{24}e^{-Nu}$。
+若集合中没有简单律，输出全区间。若有，则投影到每个未读目标，宽度一定不超过 $\eps$。否则取一个简单成员和两个分离成员，与经验参考分布一起违反 $I_d$ 的定义。对其他起点用\jump{rule}{重排}，它保持简单类和目标方向。六个直接目标可用经验 $01$ 频率左右各取 $\eps/2$，失误至多 $12\exp(-N\eps^2/12)$。后文数值证书证明 $\min I_d<\eps^2/12$，故让 $u$ 递增趋近 $\min I_d$ 即证。
+\sub{另一种直接可核的分数证书}
+对每个隐藏目标取三个正权 $\xi_i$，和为 1，并固定各边四格分数 $f_{i,e}(z)$。令
+\[
+ T_i=\frac{\xi_i}{N}\sum_{e,r}f_{i,e}(Y_{e,r}),\qquad
+ M_i(P)=\frac{\xi_i}{6}\sum_e\EE_{P_e}e^{f_{i,e}} .
+\]
+由独立性、$\log v\le v-1$ 与 Markov 不等式，对任一世界 $P$，
+\[
+ \PP_P\{T_i>M_i(P)-\xi_i+\xi_i u\}\le e^{-Nu}.
+\]
+这一步无需让 $f$ 是似然比。下一页只在 64 个原子上验证一组给定的有理分数，就能给出指数下界和有限时的同时风险界。
+
+\leaf{IX\quad 高置信度极限}{expdual}{把三方冲突写成有限个不等式}
+\bodyfont
+令 $B_0=\sup_{\Delta\le.01}M_0(P)$，$B_\pm(v)=\sup_{J=v}M_\pm(P)$。这三个上界只需枚举点质量。将 $M_0$ 在 $D=0,1,2$ 的原子上的最大值写作 $b_0,b_1,b_2$。有
+\[
+ B_0=b_0+.01\max(0,b_1-b_0,(b_2-b_0)/2).
+\]
+这是因为相对基线 $b_0$ 每单位缺陷的最大增益可用两个原子取到。另两项按事件 $J=0,1$ 的原子分层，各层取最大值再按 $1-v,v$ 加权，故 $B_\pm(v)$ 为仿射函数。定义
+\[
+ \begin{split}
+ L_d={}&1+\frac16\sum_e\min_z\sum_i \xi_i f_{i,e}(z)-B_0\\
+ &-\max_{a-b\ge\eps,\ 0\le a,b\le1}\{B_+(a)+B_-(b)\}.
+ \end{split}
+\]
+最大值仅需检查 $(\eps,0),(1,0),(1,1-\eps)$。
+\sub{这组数为何同时证明上下分离}
+对任意 $r_e$，由 Jensen 或对数和不等式，
+$\KL(r_e\Vert P_e)\ge\EE_{r_e}f-\log\EE_{P_e}e^f\ge\EE_{r_e} f+1-\EE_{P_e}e^f$。将三条世界按 $\xi_i$ 加权并按边平均，立即得 $I_d\ge L_d$。
+在实际等分读数上，取 $0<u<\min L_d$。若任一目标的 $T_0>B_0-\xi_0+\xi_0u$，就对全部目标退回。否则对每个目标保留所有满足
+\[
+ T_\pm\le B_\pm(v)-\xi_\pm+\xi_\pm u,\qquad v\in[0,1]
+\]
+的值。它是区间。若能保留两个相差至少 $\eps$ 的值，分别代入正、负两式，再加上门槛式，即推出 $L_d\le u$，矛盾。若空则退回。直接目标同上页处理。
+\band{\lead{风险}简单类下九个门槛误拒绝和十八个漏盖尾各至多 $e^{-Nu}$。一般律下只要真值通过两侧就不会错报。加上直接目标，总风险至多 $39e^{-Nu}$，其中 $u\le\eps^2/12$。}
+
+\leaf{IX\quad 高置信度极限}{expnum}{误差指数已经定位到何种精度}
+\bodyfont
+\lead{确定性复算}下界用前页 $L_d$，上界用可行三元组及四格参考分布。表内数向外舍入。全部整数输入见\jump{append2}{附录}及 \pcode{radius.json}。
+\par{\tbl\begin{tabularx}{\linewidth}{@{}cZrr@{}}\toprule
+$d$&\thd 设计 & \thd 指数下界 & \thd 指数上界\\\midrule
+2&等分，单个距离的 $I_d$ &.00008202153887&.00008202156856\\
+3&等分，单个距离的 $I_d$ &.00008001515343&.00008001516479\\
+4&等分，单个距离的 $I_d$ &.00007854375005&.00007854376271\\
+全部&任意适应策略的最优上下极限 &.00007854375005&.00008734893114\\\bottomrule
+\end{tabularx}}\par
+等分的瓶颈是距离 4。最后一行下界来自等分策略，余数不足六行可忽略，上界来自距离 4 的另一可行三元组。因此相对等分，适应策略可能提高的指数至多约 11.22\%。这并未断言存在严格改进，也不能把指数比直接当作 .05 错误下的样本比。
+\sub{上界的严格可行性}
+每个 $v$ 含六个节点均值、六个原始不等概率及目标不等概率。按\jump{exactpath}{定理 1} 检查四格非负、两路奇偶区间以及目标边缘，即保证某个真联合律存在。首尾表在此按 $(6,1)$ 排列。附录按 $10^{-12}$ 取整的 $v$ 先混入 $10^{-9}$ 比例的下列向量，再核所有约束，避免把边界近似误判为严格分离。
+\items{0}{.996 倍均匀单标签公平首位律加 .004 倍独立公平六位律，前五个不等概率为 .168，首尾 .832，目标 $.996d/6+.002$。}
+\items{+}{一半独立公平六位律加一半仅坐标 $1+d$ 为 1 的确定字。}
+\items{$-$}{独立公平六位律。}
+\sub{舍入方向}
+权重及每行参考表的末项用其余项的补数。对 $|f|<.1$，指数用七阶 Taylor 加 $|f|^8/[8!(1-|f|/9)]$ 作上界。对 $y=(p-q)/(p+q)$，$|y|<.2$，对数比用 $2\sum_{j=0}^7 y^{2j+1}/(2j+1)+2|y|^{17}/[17(1-y^2)]$ 作上界。两项均由几何余项得到，足以对全部证书作有理复算。
+
+\leaf{附录 A\quad 指数证书}{append2}{距离 2 的双边指数证书}
+\compact
+此处 $d=2$。三行世界次序为 $0,+,-$，每一行分数按边分成 6 个四格块。所有整数除以 $10^{12}$。边次序为 $12,23,34,45,56,61$，每块四格按 $00,01,10,11$ 排列。按\jump{expnum}{舍入规则}还原后再计算。
+\par\begingroup\fontsize{9.2}{13.0}\selectfont\ttfamily\setlength{\parskip}{0pt}
+\begin{verbatim}
+xi     350961283657  300280952474  348757763869
+f0 1    -8330115336   19012233142   35844647760   -7267959487
+f0 2    -7267960074   19012233417   35844647198   -8330115053
+f0 3    -8450482811   23413077009   35729481224   -2750192663
+f0 4    -6589899078   28630986201   32034986959   -3064089443
+f0 5    -6589899152   32034985132   28630990513   -3064086810
+f0 6    35729481393   -8450483504   -2750190670   23413078108
+f+ 1     4415809064  -42614181270  -18095716070   16840240203
+f+ 2    16840238633  -42614181245  -18095717695    4415809088
+f+ 3     6781467122   14779813177  -15676266245   -7497004211
+f+ 4     5405851834    5405856941   -2668127838   -2668122690
+f+ 5     5405851861   -2668120052    5405846755   -2668125200
+f+ 6   -15676259284    6781472320   -7497005102   14779810709
+f- 1     4918625205   17896413921  -20152786125   -6847695208
+f- 2    -6847693483   17896413406  -20152784377    4918624683
+f- 3     2890242011  -36061225843  -22232717910    9447721331
+f- 4     2119328185  -33324093935  -29797888955    5522945847
+f- 5     2119328276  -29797893780  -33324089464    5522945398
+f- 6   -22232724172    2890238135    9447719994  -36061224921
+v0 m   456706331438  500001104635  543287204473  666834328362  561742905812  666838713270
+v0 d   229289031339  229287567054  161970503891  118741902073  118740314099  838029318457
+v0 Jd  447002713291
+v+ m   453197709862  500001271047  546795683750  670565303481  561684172591  670569749489
+v+ d   243102883508  243101345360  164219225240  122852080563  122850421281  835780573606
+v+ Jd  486204228868
+v- m   461914208621  500001148167  538079173220  669228081131  557434105087  669232595475
+v- d   234793765690  234792454852  171865235658  126316928566  126315112543  828134514923
+v- Jd  403637238156
+r 1    403627102877  138905968263   96389508229  361077420631
+r 2    361080248467  138900800684   96393243310  403625707539
+r 3    311313485801  146138325654   19910214568  522637973977
+r 4    324197542605    7023349982  115557977443  553221129970
+r 5    324196161405  115559356877    7020281560  553224200158
+r 6     19911375624  311307873617  522643379264  146137371495
+\end{verbatim}
+\endgroup
+\note{m 行为六个节点均值，d 行为六条边的原始不等概率，Jd 行为目标不等概率。r 是六个参考四格表。Jd 需按 $2J=d_{ij}+m_j-m_i$ 换算，不能直接当作 $J$。}
+
+\leaf{附录 A\quad 指数证书}{append3}{距离 3 的双边指数证书}
+\compact
+此处 $d=3$。三行世界次序为 $0,+,-$，每一行分数按边分成 6 个四格块。所有整数除以 $10^{12}$。边次序为 $12,23,34,45,56,61$，每块四格按 $00,01,10,11$ 排列。按\jump{expnum}{舍入规则}还原后再计算。
+\par\begingroup\fontsize{9.2}{13.0}\selectfont\ttfamily\setlength{\parskip}{0pt}
+\begin{verbatim}
+xi     347712008643  335993356287  316294635070
+f0 1    -8495570159   21689097160   35267037821   -3837096568
+f0 2    -6325360876   23794863674   32874311302   -6325342734
+f0 3    -3837091358   21689113526   35267025428   -8495571472
+f0 4    -8790360718   22219909358   34984860495   -3292575648
+f0 5    -8999059171   29493232357   29493268431   -1288813550
+f0 6    34984861511   -8790371294   -3292537316   22219935442
+f+ 1     4714103351  -37677638610  -16189432060   12833311877
+f+ 2     5421449133  -36939668656  -23820394272    5421454120
+f+ 3    12833259406  -37677635389  -16189491171    4714101447
+f+ 4     8558170522   13537784980  -12264380662   -7180256768
+f+ 5     6381862420    1366526685    1366396596   -3674220232
+f+ 6   -12264252561    8558240214   -7180260521   13537725810
+f- 1     4642440724   16491431953  -21261682820   -9103626551
+f- 2     1392962905   13280266533  -10637375961    1392937664
+f- 3    -9103578654   16491408426  -21261608517    4642442077
+f- 4      840512573  -38539733850  -25163504966   11515246646
+f- 5     3275063054  -33712957673  -33712859139    5481334967
+f- 6   -25163640139     840452191   11515210518  -38539697647
+v0 m   436850869387  555229315328  444771731125  563146709915  632784486054  632785187156
+v0 d   199438279122  164960241512  199437902362  169552031000  117060545258  830448999255
+v0 Jd  543836422996
+v+ m   432436119666  558393776318  441607359613  567561396889  635825111404  635825830378
+v+ d   211297657022  174702417854  211297274869  173011669608  120399998895  826989368061
+v+ Jd  597297349745
+v- m   441299152138  558148156365  441852927824  558698350875  632730248417  632730969397
+v- d   202623024640  171374198558  202622703107  180139618706  124698402132  819861449068
+v- Jd  515023428230
+r 1    400821183834  162392183031   41984780130  394801853006
+r 2    414889363043   27907645784  142312538600  414890452574
+r 3    394802724091  162390225454   41986376580  400820673875
+r 4    314480996263  122281850559   51735645088  511501508090
+r 5    305920218913   60282672464   60281958803  573515149820
+r 6     51735998952  314479930211  511503618797  122280452041
+\end{verbatim}
+\endgroup
+\note{m 行为六个节点均值，d 行为六条边的原始不等概率，Jd 行为目标不等概率。r 是六个参考四格表。Jd 需按 $2J=d_{ij}+m_j-m_i$ 换算，不能直接当作 $J$。}
+
+\leaf{附录 A\quad 指数证书}{append4}{距离 4 的双边指数证书}
+\compact
+此处 $d=4$。三行世界次序为 $0,+,-$，每一行分数按边分成 6 个四格块。所有整数除以 $10^{12}$。边次序为 $12,23,34,45,56,61$，每块四格按 $00,01,10,11$ 排列。按\jump{expnum}{舍入规则}还原后再计算。
+\par\begingroup\fontsize{9.2}{13.0}\selectfont\ttfamily\setlength{\parskip}{0pt}
+\begin{verbatim}
+xi     342550305550  359303807923  298145886528
+f0 1    -9165192303   21082806549   34507825252   -4288787208
+f0 2    -7079514778   26573746430   31823437756   -3506101269
+f0 3    -3506091019   26573699962   31823447649   -7079562837
+f0 4    -4288783497   21082670346   34507884790   -9165274223
+f0 5   -10542442109   24129422457   33189606530   -1163864095
+f0 6    33189629767  -10542273518   -1164085489   24129345988
+f+ 1     2661560082  -35583298852  -14043135245   13251955437
+f+ 2     5131545359  -33564591975  -22389185562    4604593049
+f+ 3     4604610790  -33564615610  -22389167335    5131522621
+f+ 4    13252211134  -35583335396  -14042831219    2661565480
+f+ 5     9026613109    9026287131   -7570912512   -7571243946
+f+ 6    -7577565091    9026124009   -7571374974    9026449988
+f- 1     7668174609   19005115188  -22378005034  -10697275598
+f- 2     2130920158   10099282942   -9400061873   -1339655706
+f- 3    -1339677478   10099376198   -9400083822    2131014161
+f- 4   -10697600196   19005303530  -22378452016    7668250039
+f- 5     1498534214  -38336798797  -28744621480   10725689788
+f- 6   -28736795225    1498765690   10725937811  -38337071455
+v0 m   457587473669  531798145466  499994377418  468212511719  542414496047  697953041917
+v0 d   207373720256  147070697103  147070916601  207382300027  155538612313  844436246300
+v0 Jd  688897633987
+v+ m   454100954345  533207886315  499993955824  466803135577  545900752723  703806100115
+v+ d   218894575621  155625724852  155626022660  218903412756  157905416581  842068753955
+v+ Jd  749049735888
+v- m   463998448869  534604685021  499994220004  465406294433  536003359567  701567751165
+v- d   211563905311  151792027787  151792013505  211572921511  165564462282  834409085850
+v- Jd  668844623568
+r 1    397956232748  143792010464   68919182836  389332573952
+r 2    407672403337   59185552426   92329257120  440812787117
+r 3    440813079134   59196901979   92318085358  407671933529
+r 4    389321809163  143791887479   68928110039  397958193319
+r 5    298879514924  159337239418         34338  541783211320
+r 6        12014315  298867538076  541769405563  159351042046
+\end{verbatim}
+\endgroup
+\note{m 行为六个节点均值，d 行为六条边的原始不等概率，Jd 行为目标不等概率。r 是六个参考四格表。Jd 需按 $2J=d_{ij}+m_j-m_i$ 换算，不能直接当作 $J$。}
+
+\leaf{附录 A\quad 指数证书}{append4a}{适应策略的指数上界证书}
+\compact
+这里 $d=4$。本组三元组使用每一边、每一世界的相对熵最大值，给出所有适应策略的上界。所有整数除以 $10^{12}$。边次序为 $12,23,34,45,56,61$，每块四格按 $00,01,10,11$ 排列。按\jump{expnum}{舍入规则}还原后再计算。
+\par\begingroup\fontsize{9.2}{13.0}\selectfont\ttfamily\setlength{\parskip}{0pt}
+\begin{verbatim}
+v0 m   437788385012  543734586132  500000610150  456266063182  562209589553  719814600466
+v0 d   163527486938  183004992585  183006932923  163527083994  163463839430  836530335870
+v0 Jd  693053934370
+v+ m   433062897847  545415308182  500000611847  454585332731  566934853724  726612504803
+v+ d   172683323681  193245667252  193247647653  172682825412  165818070089  834175984954
+v+ Jd  731859463997
+v- m   444021820484  550023472061  500000517940  449977023919  555975852768  722881087592
+v- d   166826757821  189154598551  189156547937  166826362258  173108338539  826885726129
+v- Jd  653777387590
+r 1    423973753882  138510201745   29829423385  407686620988
+r 2    383501139337   71604148062  116491790465  428402922136
+r 3    428401022866   71604835105  116493063400  383501078629
+r 4    407687741377  138508558022   29830621565  423973079036
+r 5    274407588694  165210539230    3034721105  557347150972
+r 6      3038772733  274403524299  557345351658  165212351311
+\end{verbatim}
+\endgroup
+\note{m 行为六个节点均值，d 行为六条边的原始不等概率，Jd 行为目标不等概率。r 是六个参考四格表。Jd 需按 $2J=d_{ij}+m_j-m_i$ 换算，不能直接当作 $J$。}
+
+\sub{从参考四格表手工还原相对熵}
+若节点均值为 $u,v$，不等概率为 $s$，则按四格次序的概率是
+\[
+ \tfrac12(2-u-v-s,\,-u+v+s,\,u-v+s,\,u+v-s).
+\]
+对第 $e$ 条边，以相应的 $r_e$ 作第一参数，该四格表作第二参数，按 $\sum_z r_e(z)\log(r_e(z)/P_e(z))$ 计算。每张表只有四项。对三世界、六边取最大即可得到适应策略指数上界。等分设计须先按六边平均再在三世界间取最大，顺序不能互换。
+\leaf{附录 B\quad 理论基线}{literature}{已核对的概率与检验基线}
+\bodyfont
+\lead{核对口径}下列题名可点击。核对公开题录、原文或相关节选，以每条说明为限。除明确借用的经典不等式外，具体常数、实验归约和失效反例均在本文给出推导。未把题录核对视为通读或独立同行评议。
+\refs{1}{W. Hoeffding，1963。\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability Inequalities for Sums of Bounded Random Variables}。}{用于固定设计基线和各前缀的有界独立和。若单项范围长 $b_i$，倾斜后方差至多 $b_i^2/4$，积分两次再优化指数即得单尾 $\exp(-2t^2/\sum b_i^2)$。}
+\refs{2}{W. Hoeffding，1956。\href{https://repository.lib.ncsu.edu/bitstream/1840.4/2268/1/ISMS_1955_128.pdf}{On the Distribution of the Number of Successes in Independent Trials}，1955 年研究报告版。}{核对独立不同成功率及固定总均值的分布函数极值问题，原文定理 4。本文仅使用离均值一格以上的一侧比较，第 12 页给出证明。}
+\refs{3}{P. Massart，1990。\href{https://doi.org/10.1214/aop/1176990746}{The Tight Constant in the Dvoretzky–Kiefer–Wolfowitz Inequality}。}{\href{https://www.researchgate.net/publication/38360933_The_Tight_Constant_in_the_Dvoretzky-Kiefer-Wolfowitz_Inequality}{作者上传版本的摘要}给出单侧常数及范围。本文阈值下单侧指数为 $\eta/4<1/2$，取两侧即得所用的 $2e^{-2Mt^2}$。标记类别有限，不要求总体连续。}
+\refs{4}{C. J. Clopper 与 E. S. Pearson，1934。\href{https://doi.org/10.1093/biomet/26.4.404}{The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial}。}{核对出版记录和\href{https://biostatistics.mdanderson.org/SoftwareDownload/SoftwareFiles/BP1CI/bp1ci_doc.pdf}{精确二项界公式}。本文反例只反演单侧累积概率，未把双侧错误额直接当成单侧。}
+\refs{5}{Duke 大学 STA 205 讲义。\href{https://www2.stat.duke.edu/courses/Fall11/sta205/lec/topics/mg.pdf}{Martingales}，顺序似然比部分。}{核对 Wald 检验的上下边界与逐次似然比形式。本文用非负超鞅逐端证明误差，不依赖渐近越界近似。}
+\refs{6}{J. Neyman 与 E. S. Pearson，1933。\href{https://doi.org/10.1098/rsta.1933.0009}{On the Problem of the Most Efficient Tests of Statistical Hypotheses}。}{核对两点似然比最优检验的原始来源。本文在具体伯努利实验中用质量重排证明精确最小值。}
+\refs{7}{S. R. Howard、A. Ramdas、J. McAuliffe 与 J. Sekhon，2021。\href{https://doi.org/10.1214/20-AOS1991}{Time-uniform, Nonparametric, Nonasymptotic Confidence Sequences}。}{核对置信序列的全时覆盖含义。本文提供逐边前缀并合和几何检查点的可直接复算规则。}
+
+\leaf{附录 B\quad 理论基线}{limits}{与现有结果的关系和未解问题}
+\bodyfont
+\refs{8}{E. Kaufmann、O. Cappé 与 A. Garivier，2016。\href{https://jmlr.org/papers/v17/kaufman16a.html}{On the Complexity of Best-Arm Identification in Multi-Armed Bandit Models}，引理 1。}{核对按动作计数的相对熵换测度形式。本文把动作具体化为一条边和一个组，给出有限停时推导与极限说明。}
+\refs{9}{M. J. Wainwright 与 M. I. Jordan。\href{https://people.eecs.berkeley.edu/~jordan/sail/readings/wainwright-jordan-fnt.pdf}{Graphical Models, Exponential Families, and Variational Inference}。}{核对二元边缘多面体的三节点消元与环不等式。本文所需的两路区间递推及取等性用三变量条件分布独立证明，不假设总体为图模型。}
+\refs{10}{J. Duchi。\href{https://web.stanford.edu/class/stats311/lecture-notes.pdf}{Lecture Notes on Statistics and Information Theory}。}{核对相对熵、数据处理与检验下界的基本框架。本文的三个世界冲突、同表二十律和有理证书按本题量词推导。}
+\refs{11}{M. G. Low，1997。\href{https://doi.org/10.1214/aos/1030741084}{On Nonparametric Confidence Intervals}。}{核对诚实覆盖与适应长度的既有问题。该文关注期望长度，本文用同时达宽的事件概率，数值不从该文外推。}
+\refs{12}{R. Berk 等，2013。\href{https://arxiv.org/abs/1306.1059}{Valid Post-Selection Inference}。}{核对同时推断可保护事后选择的思想。本文的固定目标两路径反例和停时反例均用精确二项计数。}
+\sub{最窄的剩余问题}
+\items{1}{固定 $\delta=.01,\eps=\eta=.05$，所有可预测选边策略中，满足同次保证的最小总行数究竟为多少。现有区间 $[8718,39000]$，下界没有使用估计所有端点的全部难度，上界仍对不同目标并合。}
+\items{2}{六位恒等的简单类下，固定整数分配能否用 175 行，适应选边能否用 173 或 174 行。共同上限已精确确定为每边 30 行，不能直接替代总行数结论。}
+\items{3}{适应选边的最优指数能否严格超过等分设计，受限双臂实验在一般 $\rho$ 下的精确有限成本，以及只限总额时多组最优策略，均未由现有上下界确定。}
+\note{这些问题不影响本稿已证明的精确缺陷预算、存在性分界、样本量级与六点可行区间。没有依据文献检索空白宣称优先权。}
+
+\leaf{附录 C\quad 核验记录}{audit}{如何复算及如何解释资源数字}
+\compact
+\lead{复算包}解压 \pcode{G08-ordered-recompute-v2.zip}。进入 \pcode{G08-ordered-checks} 目录。\par
+运行 \mbox{\pcode{python3 -B verify.py}}。只需 Python 标准库，不访问网络，不训练模型，不读取任何外部数据。将输出与 \mbox{\pcode{expected.txt}} 对照。另可运行 \pcode{sha256sum -c SHA256SUMS} 核对文件。
+\par{\tbl\begin{tabularx}{\linewidth}{@{}L{4.1cm}Z@{}}\toprule
+\thd 入口 &\thd 校验内容\\\midrule
+\pcode{laws.py} &逐行恒等、两套识别递推、同表律、稀有极值与缺边反例\\
+\pcode{binom.py} &单组精确检验、二十律区间下界、稀有规则门槛\\
+\pcode{bounds.py} &64 原子方差界、倾斜尾界及五个六点同时预算\\
+\pcode{demo.py} &从六张独立计数表生成 15 个区间，另核原子真值\\
+\pcode{groups.py} &多组相邻整数、尖峰下界、选择及停止反例\\
+\pcode{zero175.py} &末轮策略、15 个切平面与 64 原子最大值\\
+\pcode{affine.py} 及其示例 &39\,000 行规则、方差分区、六表输出及退回例\\
+\pcode{equal.py}、\pcode{fixed176.py} &四阶矩、全部固定 174 行分配与 176 行构造\\
+\pcode{radius.py} &等分及适应指数的原始可行证书和分数下界\\\bottomrule
+\end{tabularx}}\par
+\sub{运行与计量}
+本次续研从 2026 年 12 月 26 日 14:33:56 UTC 计，到 16:12:01 UTC 的计量快照，经过 5\,885 秒。Linux x86\_64，Python 3.12.16。\pcode{timing.csv} 记录 58 次受计量子进程，含 4 次未通过的早期尝试。按 \pcode{wait4} 累加用户 182.536、系统 113.672，合计 CPU 296.208 秒。各次壁钟合计 278.035 秒，允许重叠，单次峰值常驻内存最大 489\,192 KiB。\par
+其中整包校验 \pcode{report-check} 一次 CPU 3.329 秒、壁钟 3.331 秒。未计模型后台、未包装的小查询、快照后的排版和交付，不能用上述数值推算整个平台资源。
+\sub{启动记录与自检范围}
+协调记录在 2026 年 12 月 26 日 14:35 UTC 说明以 Astra 6.3 Persistent 续研。本任务环境确有持续工作指令。未取得可独立核验的底层模型路由、推理强度、令牌、加速器用量或后台执行回执，故不把启动描述写成实测配置。此稿的数学检查、复算和排版检查均为同一任务内自检，无独立审查签字。
+\band[soft]{\lead{版本} \emphid。旧稿原样保留，修订版的数学指标、边预算和人工证书以本稿为准。可编辑源为 \pcode{G08-ordered-v2.tex}。只包含通用数学及人工数表。}
+
+\end{document}

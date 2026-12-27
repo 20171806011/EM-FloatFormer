@@ -1,0 +1,916 @@
+% !TEX program = xelatex
+% UTF-8 | Self-contained report. Compile twice with XeLaTeX.
+% Required fonts: Noto Serif CJK SC, Noto Sans CJK SC, Latin Modern Math.
+% No external figures, shell execution, or bibliography processor.
+% Build on a normally configured TeX Live installation by running twice:
+% xelatex -no-shell-escape emff-paired-transfer-20261226-g07-v1-J.tex
+% Each numbered page is self-contained for editing. A large font change
+% may alter page breaks. The recalc package provides the finite arithmetic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=22pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math}
+\usepackage{booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[unicode,bookmarksopen=true,bookmarksnumbered=false]{hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{Latin Modern Mono}[Scale=0.97]
+\setmathfont{Latin Modern Math}
+\newfontfamily\latinface{Latin Modern Sans}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{Ink}{HTML}{122D3B}
+\definecolor{Teal}{HTML}{006B68}
+\definecolor{Blue}{HTML}{224D86}
+\definecolor{Rust}{HTML}{A34525}
+\definecolor{Muted}{HTML}{47616D}
+\definecolor{Hair}{HTML}{A3BFC1}
+\definecolor{Pale}{HTML}{EAF4F1}
+\definecolor{Paper}{HTML}{F0F4F7}
+\definecolor{Warm}{HTML}{FFF2E9}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Blue,
+pdftitle={四元符号的两跳读取 | 转败风险、地址归因与未测变换},
+pdfauthor={G07 · 独立数学研究},pdfsubject={emff-paired-transfer-20261226-g07-v1-J}}
+\newcommand{\idtag}{emff-paired-transfer-20261226-g07-v1-J}
+\newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\bodyfont}{\fs{12.05}{20.9}}
+\newcommand{\dense}{\fs{12.1}{20.5}}
+\newcommand{\narrow}{\fs{11.45}{18.85}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\color{Teal}#1}}
+\newcommand{\emp}[1]{{\sffamily\bfseries\color{Ink}#1}}
+\newcommand{\aside}[1]{\par\begingroup\fs{10.15}{16.1}\color{Muted}#1\par\endgroup}
+\newcommand{\capline}[1]{\par\begingroup\sffamily\fs{9.1}{13}\color{Muted}#1\par\endgroup}
+\newcommand{\sectionword}[1]{\par\vspace{4pt}{\sffamily\bfseries\fs{13.1}{17}\color{Teal}#1\par}\nobreak\vspace{-2.4pt}}
+\newcommand{\blockt}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-17pt}\setlength{\parskip}{2pt}\color{Ink}#2\end{minipage}}\par\endgroup}
+\newcommand{\note}[1]{\blockt{Pale}{#1}}
+\newcommand{\alert}[1]{\blockt{Warm}{#1}}
+\newcommand{\bluebox}[1]{\blockt{Paper}{#1}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Rr}{\mathbb R}
+\newcommand{\Cfour}{\mathbb Z_4}
+\newcommand{\Gen}{\mathcal G}
+\newcommand{\Eqc}{\mathcal E}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\err}{\mathrm{err}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ttt}[1]{{\ttfamily\color{Blue}#1}}
+\newcommand{\fracq}{\tfrac34}
+\newcommand{\sq}{\hfill{\color{Teal}\rule{4.6pt}{4.6pt}}}
+\newcommand{\tabstart}{\par\vspace{1pt}\centering\fs{10.45}{15.4}\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{5pt}}
+\newcommand{\refp}[2]{\hyperlink{page.#1}{#2}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Hair}\leaders\hrule height\headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\fs{8.6}{11}\color{Teal}\bfseries G07\quad\color{Muted}转败风险与地址归因}
+\fancyhead[R]{\sffamily\fs{8.6}{11}\color{Muted}四元符号\quad/\quad 两跳寻址\quad/\quad 可识别性}
+\fancyfoot[L]{\ttfamily\fs{8.2}{11}\color{Muted}\idtag}
+\fancyfoot[R]{\sffamily\bfseries\fs{9}{11}\color{Teal}私人研究稿\qquad\thepage}
+\newcommand{\Page}[3]{\clearpage\bodyfont\color{Ink}\pdfbookmark[1]{#1　#2}{s#1}
+{\sffamily\bfseries\fs{9.4}{13}\color{Teal}#1\quad\textbar\quad #3\par}
+\vspace{1.5pt}{\sffamily\bfseries\fs{20}{26}\color{Ink}#2\par}\vspace{2pt}}
+
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\loss}{L^\bot}
+\newcommand{\bJ}{\mathbf J}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\C}{\mathsf C}
+\newcommand{\W}{\mathsf W}
+\newcommand{\RR}{\mathsf R}
+\newcommand{\tri}{\{\C,\W,\RR\}}
+\newcommand{\fif}{\fs{10.6}{16.9}}
+\newcommand{\ruleline}{{\color{Hair}\rule{\linewidth}{0.45pt}}\par}
+\newcommand{\navi}[3]{\hyperlink{page.#1}{\sffamily\bfseries\color{Teal}#2}\quad #3\par}
+\newcommand{\smalltext}[1]{{\fs{10.5}{16.2}#1\par}}
+\begin{document}
+
+\thispagestyle{empty}\color{Ink}\bodyfont
+\pdfbookmark[1]{01　四元符号的两跳读取}{s01}
+{\sffamily\bfseries\fs{10}{14}\color{Teal}G07\quad / \quad 有限函数与成对概率 \hfill 私人研究稿\quad 2026.12.26\par}
+\ruleline
+\vspace{4pt}
+{\sffamily\bfseries\fs{28}{36}四元符号的两跳读取\par}
+{\sffamily\bfseries\fs{19.5}{27}\color{Blue}答对后转败，能定位到哪一跳？\par}
+\vspace{7pt}
+\note{\emp{结论}\quad 对同一题，只把中间地址换成正确索引，就能数出有多少失败被纠正、多少成功被破坏。若还要反推第一跳出错的频率，必须知道第二跳能看见什么。即使把正确索引和无关索引的对照都做齐，频率仍可能只落在一个区间内。}
+
+\sectionword{三项可直接复核的结果}
+\emp{定位。} 一个三槽例中，正常与正确索引的边际分布只把地址错误率限制在 $[1/3,11/12]$。逐题配对，再加入无关索引，并限定每次只读指定一槽，得到精确区间 $[1/2,2/3]$。两个端点都能生成同一张联合表。
+
+\emp{风险。} 所有题均应答。令 $E$ 表示错答或拒答，主损失为
+\[
+  \boxed{J=\Pp(E_0=0,E_1=1)=L+\loss .}
+\]
+五槽读三槽的例子里，干净全对且把 $1/5$ 题用于漏读后拒答，得到 $L=0.15$、$\loss=0.20$、$J=0.35$。仅报错答会低估转败。
+
+\emp{学习。} 干净准确至少 $3/5$、两端实际拒答各 $1/5$，四种等概率题型。在文中固定的三槽可达限制下，若 $J$ 上限为 $0.16,0.15,0.14$，所需标注样本数依次是 $3,5,9$。低于 $0.14$ 无解。
+
+\sectionword{阅读路径}
+{\dense
+\navi{2}{02--03}{冻结输入、群作用与读取预算}
+\navi{4}{04--15}{三种索引替换、最小反例、单槽与多头判定}
+\navi{16}{16--22}{弃答下的上下界、精确最小值与两类读者}
+\navi{23}{23--26}{同信息学习样本量与独立评估样本量}
+\navi{27}{27--29}{可移植的数学条件、独立校准与预测边界}
+\navi{30}{30--31}{人工复算、实际资源、旧稿与理论基线}}
+\vfill
+\ruleline
+{\ttfamily\fs{9.1}{13}\color{Muted}\idtag\hfill 01 / 31\par}
+
+\Page{02}{同一原题，两个展示端}{输入分布与分母}
+\dense
+\sectionword{冻结四元符号模型}
+取 $n\ge2$ 个槽、$d\ge1$ 种查询和干净地址集合 $S\subseteq[n]$，$|S|=b\ge1$。样本 $x=(q,D,a,v)$ 的字段独立，$q$ 在 $[d]$ 上均匀，各 $D_i$ 在 $S$ 上独立均匀，公开锚点 $a$ 及每个 $v_i$ 在 $\Cfour$ 上独立均匀。读者只能访问一次目录，取得 $j=D_q$。真值 $y=v_j+\theta_q$，加减均模 4。除学习问题外取已知 $\theta=0$。用 $z=v_j-a$ 表示目标相对符号。
+
+独立均匀抽取 $g=(t,\pi)\in\Cfour\times S_n$。配对端 $x'=gx$ 满足
+\[
+ q'=q,\quad D'_i=\pi(D_i),\quad a'=a+t,\quad
+ v'_{\pi(i)}=v_i+t,\quad j'=\pi(j),\quad y'=y+t .
+\]
+两个展示端各自只看本端字段。随机读者共用与题目独立的种子 $\omega$，逐种子冻结。同一对上不传递答案。槽位置换与共同旋转都不改变相对真值。条件于 $q,j',a'$，各相对表值仍独立均匀。其余目录字段从未进入读者。
+
+\sectionword{一次预测有三种互斥结果}
+用 $\C,\W,\RR$ 分别表示正确、错误、拒答。用 $C_i,W_i,R_i$ 表示端 $i=0,1$ 的对应指示变量。拒答符号满足 $\bot+t=\bot$。令 $A=\Ee C_0,A_1=\Ee C_1,\rho_i=\Ee R_i$，则 $E_i=1-C_i=W_i+R_i$。
+\[
+ L=\Ee(C_0W_1),\qquad \loss=\Ee(C_0 R_1),\qquad J=\Ee(C_0E_1).
+\]
+以上分母是全体配对。$A>0$ 时，原本答对的题中转败的条件比例为 $J/A$。若 $\rho_i<1$，端 $i$ 的已作答准确率为 $\Ee C_i/(1-\rho_i)$。分母为零时相应条件量无定义。
+
+\bluebox{\emp{三种量不能混用}\quad 单端失败 $1-A_1$ 包含原本就失败的题。有向转败 $J$ 只保留原来正确的题。旧稿中 $T,D$ 先筛出一名读者的变换后错答，再统计另一名读者的表现，分母另有定义。本文不以它们替代 $J$。}
+
+\aside{下文用 $S$ 代替旧稿中容易与风险混淆的干净地址集记号。所有等式默认总体概率。条件于固定变换或某个地址层时，会另行标明。}
+
+\Page{03}{把信息和读取开销固定下来}{一般类与等变子类}
+\narrow
+\sectionword{两跳读取的允许操作}
+一般类 $\Gen$ 在取得 $j$ 后，用 $\lambda(q,a,j)\in[s]$ 发送至多 $s$ 种消息。在查看任何表值之前，$H$ 个头各选一个槽。每头的行分数是
+\[
+ S_{\ell i}^{(h)}=\langle u_{h\ell},k_{hi}\rangle,\qquad
+ \|u_{h\ell}\|\le B_u,\quad\|k_{hi}\|\le B_k,\quad u_{h\ell},k_{hi}\in\Rr^r.
+\]
+表可依赖 $q,a,\omega$。每个用到的行有唯一胜者，对其余列的分差至少 $\gamma>0$。层内矩阵秩至多 $r$，归一化间隔 $\delta=\gamma/(B_uB_k)\in(0,2]$。解码器取得 $q,a,j$、所选槽的有序编号和 $H$ 个值，允许任意有限查表和拒答。它看不到其他表值或分数。
+
+等变类 $\Eqc\subseteq\Gen$ 要求逐种子对所有 $x,g$ 有 $f(gx)=f(x)+t$，包括拒答。两类的输入完全一致。每次计一次目录、$H$ 个值、至多 $\lceil\log_2 s\rceil$ 位地址消息。按直接计算计 $Hn$ 个 $r$ 维内积、每头至多 $(n+s)r$ 个实数和一次同形解码查表。这个口径不推出任意解码程序有相同运行时间。
+
+\sectionword{命中容量}
+固定 $q,a,\omega$。在目标地址为 $i$ 时，若选中 $i$ 就称为命中。单头固定键表，在单位球范数和间隔 $\delta$ 下能有的不同胜者数的最大值记为 $M$。则
+\[
+ K=\min\{n,H\min(s,M)\},\qquad
+ \beta=b/n,\quad\kappa=K/n,\quad u=1-\kappa.
+\]
+每头不超过 $s$ 行和 $M$ 个不同胜者，取并即得上界。任取 $K$ 个目标，填入 $H$ 行、$\min(s,M)$ 列的格子。每行一头，每列一种消息。逐头重命名最优表的键，使每格的目标在该列消息下胜出。空格复制可用行，地址发送所在列号。故任意指定的 $K$ 个地址都可同时命中。\sq
+
+\sectionword{保持数值运算尺寸，分别改变有效秩与范数}
+例如 $n=s=3,H=1,b=1$，都以二维向量直接算三个内积。$\delta=1$ 时，若分数矩阵秩至多 1，所有非零行都是同一行的倍数，至多得到最大、最小两个胜者。标量键 $(-1,0,1)$ 补零即可达到。允许秩 2 时，单位正三角形的查询和键让三槽都能以 $3/2$ 间隔胜出。若固定 $\gamma$，把范数乘积上限收紧至 $\gamma/2$，则 $\delta=2$。取等要求胜键与单位查询同向、所有其他键均反向。其余两键相同，故只可选一槽。三种 $K$ 依次为 $2,3,1$，第 18 页在无拒答、干净全对时给最小 $J$ 依次为 $1/4,0,1/2$。
+
+\note{\emp{后续使用的条件}\quad 禁止先看值再选址。漏读时，给定本次所有可见字段，真值仍四元均匀，因而每次非拒答恰有 $1/4$ 正确率。加入原端答对这一筛选后，此结论一般失效。第 09 页给出反例。}
+
+\Page{04}{纠正哪一个变量}{三次等预算的抽象替换}
+\dense
+\sectionword{先把结构假设写出来}
+原模型中的 $j=D_q$ 是已经读到的正确目录值。重复赋值 $j\leftarrow D_q$ 无任何影响。要讨论第一段地址错误，须在原函数内部\emp{指定}一个候选索引 $m$。在变换端，以下各式省略撇号，$j$ 始终是本端的正确地址。
+\[
+ m=A_{\rm idx}(q,a,j,\omega),\qquad
+ \ell=\sigma(q,a,m,\omega),\qquad
+ B_x(m)=\operatorname{Dec}(q,a,j,\text{由 }\ell\text{ 选取的槽及值},\omega).
+\]
+正常复合仍是第 03 页的函数，$\lambda=\sigma\circ A_{\rm idx}$。读者可把 $m$ 作为 $\lambda$ 内的局部变量，头只收到 $\ell$。若原来没有这样的指定分解，分解本身无法由外部函数唯一确定。若只允许 $s<n$ 个状态，强塞一个新消息会改变函数类。
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\sffamily\fs{9.2}{12}]
+\fill[Paper,rounded corners=2mm] (0,0) rectangle (165,32);
+\foreach \yy/\txt in {26/{正常 $N$\quad $m$},16/{正确 $F$\quad $j$},6/{无关 $U$\quad $Z$}}{
+\draw[Hair,rounded corners=1mm,fill=white] (3,\yy-3.6) rectangle (34,\yy+3.6);
+\node at (18.5,\yy){\txt};
+\draw[->,Teal,thick] (34,\yy)--(49,16);}
+\foreach \xx/\txt/\sub in {66/{原压缩函数}/{同一消息预算},104/{原选槽表}/{$H$ 次值读取},144/{原解码器}/{同一地址 $j$}}{
+\draw[Hair,rounded corners=1mm,fill=white] (\xx-16,9) rectangle (\xx+16,23);
+\node[Teal] at (\xx,19){\txt};\node at (\xx,13){\sub};}
+\draw[->,Teal,thick] (82,16)--(88,16);\draw[->,Teal,thick] (120,16)--(128,16);
+\end{tikzpicture}
+\end{center}
+\vspace{-8pt}
+\sectionword{三次调用都保留同一原题、同一变换和同一种子}
+$N,F,U$ 也表示 $B_x(m), B_x(j), B_x(Z)$ 的三态结果。三次都走原消息、选槽与解码函数。$F$ 只提供索引，不提供符号。$U$ 除第 13--14 页的推广外，默认从其余 $n-1$ 个地址均匀抽取，给定 $j$ 后与其他量独立。每次调用各计完整预算。三次合计需三份，不能当成一次费用。可让三次都先算原地址和备选索引，再以同样的选择开关送出其中一个。
+
+\bluebox{若无关索引独立地在全部 $n$ 个槽取值，记联合表为 $\tilde p_{ijk}$，下标顺序 $N,F,U$。它有 $1/n$ 的概率恰好送回 $F$。故排除真址的表是 $p_{ijk}=(n\tilde p_{ijk}-\Ind_{k=j}\tilde p_{ij*})/(n-1)$。星号表示求和。任意固定对照仍可逐题比较，依赖均匀抽样的界须改权。}
+
+\aside{所有干预中实际会调用的行都须满足第 03 页的原间隔限制。更严格地说，若候选索引在原分解中承诺了别的含义，例如等价类编号，必须先给出从真址到该编号的合法编码，才有“正确索引”的含义。}
+\Page{05}{修复、损害与仍然失败}{哪些事实可以逐题判定}
+\dense
+全程共用\emp{正常原端}答对的事件 $\Omega=\{C_0=1\}$。本页到第 07 页的质量均为 $\mu(B)=\Pp(\Omega\cap B)$，总质量 $A$。对 $V=N,F,U$，定义
+\[
+ L_V=\mu(V=\W),\qquad \loss_V=\mu(V=\RR),\qquad
+ J_V=L_V+\loss_V,\qquad J_N=J .
+\]
+若 $A>0$，同除以 $A$ 才是筛选后的条件率。定义 $D_m=\{m\ne j\}$、$d_m=\mu(D_m)$。用 $p_{ij}=\mu(N=i,F=j)$ 记录完整的九格表。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule 正常 $N$ & $F=\C$ & $F=\W$ & $F=\RR$\\\midrule
+$\C$ & 保持答对 & 纠址后错答 & 纠址后拒答\\
+$\W$ & 修复错答 & 仍错答 & 错答变拒答\\
+$\RR$ & 修复拒答 & 拒答变错答 & 仍拒答\\\bottomrule
+\end{tabularx}\par}
+\[
+ B=p_{\W\C}+p_{\RR\C},\quad H_0=p_{\C\W}+p_{\C\RR},\quad
+ P=\sum_{i,j\ne\C}p_{ij}.
+\]
+\[
+ J_N=B+P,\qquad J_F=H_0+P,\qquad J_N-J_F=B-H_0 .
+\]
+$m=j$ 时 $N=F$，故 $B+H_0\le\sum_{i\ne j}p_{ij}\le d_m$。若 $J_N>0$，修复比例为 $B/J_N$。净差可以为零而修复与损害都很大。
+
+\sectionword{三条可证伪的定位结论}
+\emp{必要性。} $B$ 中每一题，地址错误是本次失败的必要条件。$P=0$ 当且仅当所有正常失败都被正确索引修复。若另有 $H_0=0$，则 $J_F=0$。有限满支持下，零概率可提升为该支持上逐项成立。
+
+\emp{第二段。} $m=j$ 且正常失败，说明地址正确仍失败。$F$ 失败直接否证第二段在正确输入下总能成功。第二段包含压缩、取值限制和解码，不能只归到最后一项。$D_m$ 与 $P$ 同时出现时，两段都可能有问题。
+
+\emp{对照。} $F=\C,U\ne\C$ 在本题上排除了送入这次无关索引也会成功的解释。若遍历全部错址，则可检查唯一性。仅 $J_U>J_F$ 不能推出每题都依赖正确地址。
+
+\Page{06}{两槽已经足以反转归因}{最小反例与替换越界}
+\dense
+取 $n=2,d=1,S=\{1\},H=1,s=2$。标量键 $(1,-1)$，用 $+1,-1$ 两个查询即可按索引读取，统一要求 $\delta=1$。已知 $\theta=0$，无拒答。正常候选地址恒为 1。对每一展示端，考虑
+\[
+ B_x^{+}(m)=v_m,\qquad B_x^{-}(m)=v_m+\Ind_{\{j=m=2\}}\pmod4 .
+\]
+解码器从选中编号得到 $m$。正常时两者都输出 $v_1$，原端全对。错址对照必选 $3-j$，也永远不触发加一。对所有输入，正常索引、所读值和正常及错址对照的原始输出完全相同。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lYYYY@{}}
+\toprule 函数 & $J_N$ & $J_F$ & $J_U$ & $J_N-J_F$\\\midrule
+$B^+$ & $3/8$ & $0$ & $3/4$ & $+3/8$\\
+$B^-$ & $3/8$ & $1/2$ & $3/4$ & $-1/8$\\
+\bottomrule\end{tabularx}\par}
+
+$j'=2$ 的概率为 $1/2$，此时正常读值与真值相互独立，错率 $3/4$。纠址后 $B^+$ 恒对，$B^-$ 在 $j'=2$ 恒错。后者在这些题上连原先偶然答对的 $1/4$ 也会破坏。一个槽没有错址可选，故槽数最小。复算包直接走完全部 $4\cdot4^2\cdot2\cdot4=512$ 对。
+
+\sectionword{只看正常证据时，甚至可以交换错误发生的阶段}
+保持 $B^+$ 的正常读者。另一名读者第一段永远给出 $m=j$，第二段的两行都选第 1 槽并输出 $v_1$。两者的正常输入、所读位置及值、原始输出都相同。前者的失败全部能由纠址修复，后者的地址从未错过。记录 $m$ 或施行单变量替换能区分这两者。
+
+\alert{\emp{若替换同时改变了其他输入}\quad 添加变量 $h$，正常 $h=0$。把 $B^-$ 的加一项再乘 $1-h$。若做 $F,U$ 时都把 $h$ 改为 1，则三次观察与 $B^+$ 全同，包括索引记录。真正固定 $h=0$ 的纠址仍有反向效果。即使知道 $h$ 变了，也没有看到缺失的那一格。}
+
+\aside{若能独立证明联动造成的三态差异质量至多 $\eta$，则观测与单变量版本的 $J_F$、$B$、$H_0$ 各至多相差 $\eta$。这是两个指示量仅在不同处才有差异的直接结果。}
+
+\aside{此例还给出最强的不可识别性检验之一。若两组证据逐输入一致，任何只读取这些证据的判别函数都必须对两者给出同一结论。它在至少一者上出错。若两个模型先验各半，任何随机判别的平均错误率至少为 $1/2$。}
+\Page{07}{净改善能隐藏多少损害}{只知道边际率时的精确区间}
+\dense
+只知道正常与纠址两组各自的答对、错答、拒答质量，记为 $u_i,v_i$，各自总和 $A$。设 $d_m$ 已知或只知上限 $d_m\le d_0\le A$。以下用 $d_0$，确知时令 $d_0=d_m$。令
+\[
+ m_0=u_{\W}+u_{\RR},\quad f_0=v_{\W}+v_{\RR},\quad
+ \Delta=m_0-f_0,\quad s_0=\min(u_{\W},v_{\W})+\min(u_{\RR},v_{\RR}).
+\]
+\sectionword{命题 1　一般三态反应表的精确界}
+若边际相容，修复质量 $B$ 的全部可行值是
+\[
+ \boxed{
+ \pos{\Delta}\le B\le
+ \min\{m_0,A-f_0,(d_0+\Delta)/2,\ d_0-f_0+s_0\}.
+ }
+\]
+这里 $x_+=\max(0,x)$。下端大于上端，即否证边际与地址上限能同时成立。若没有地址信息，取 $d_0=A$。损害质量由 $H_0=B-\Delta$ 确定。
+
+\emp{证明。} 固定 $B=z$。九格表中，$\C$ 到失败的质量为 $z-\Delta$，失败到失败的总质量为 $t=m_0-z$。非负约束给 $z\in[\pos{\Delta},\min(m_0,A-f_0)]$。在失败子表的两条对角线上最多能放 $\min(t,s_0)$。
+
+这个上限总可达到。若 $t\le s_0$，按两个对角线各自允许的容量放满 $t$。若 $t>s_0$，先用尽两条对角线容量，余下的行、列容量只能在相反的两个类别上，足以放入 $t-s_0$。其他行列剩余量全与 $\C$ 配对。故最小变类质量为
+\[
+ 2z-\Delta+\pos{m_0-z-s_0}
+   =\max(2z-\Delta,z+f_0-s_0).
+\]
+所有变类项必须使用错址。若还有错址质量待分配，可在不变类项中任意补足，得到所述条件。\sq
+
+\bluebox{\emp{锐性范围}\quad 这里允许一般有限反应表。第 08 页给出同预算构造。在限制为一次指定槽读取、原端条件会筛掉部分真值等情形，须再加读者约束。复算包对总质量为 6 个单位的 3,003 张整数九格表核对了最小变类公式。}
+
+\aside{若 $u=v$，净改善为零。取 $u=v=(1/2,1/2,0)$，令 $N,F$ 在每题上互换答对与错答，则 $B=H_0=1/2$。换成对角表，两者均为零。}
+
+\Page{08}{加入无关索引，能识别多少}{一般读者的三次联合观察}
+\dense
+本页至第 15 页改用总质量为 1 的指定分析层。可取 $\Omega$ 或其中某个正概率子层。层的定义必须先于无关索引的抽取。令 $p_{ijk}=\Pp(N=i,F=j,U=k\mid\text{该层})$，下标是三态。令 $D$ 为该层的地址错误概率，$o=\sum_{i\ne j}p_{ij*}$。若要回到全体原题，须按各层原始概率加权。
+
+\sectionword{命题 2　均匀错址对照的强制重合}
+对所有 $i\ne j$，必须有
+\[
+ (n-1)p_{iji}\ \ge\ p_{ij*}.
+\]
+若这组约束成立，一般有限反应表中 $D$ 的精确区间为
+\[
+ \boxed{\quad o\le D\le o+\sum_i\min\{p_{ii*},(n-1)p_{iii}\}.\quad}
+\]
+\emp{证明。} $N\ne F$ 迫使错址。对每个错址样本，$U$ 有 $1/(n-1)$ 的机会选中正常所用的那个错误地址。它在该次必与 $N$ 相同。对 $N=F=i$ 的部分，若其中 $x_i$ 是错址质量，必须有 $x_i\le p_{ii*}$ 和 $x_i/(n-1)\le p_{iii}$。
+
+反向先给每个错址小组预留规定的重合质量。其余 $n-2$ 个错误地址可按剩余条件分布输出，借独立种子把它们都设为同一个三态即可。正址组的全部 $n-1$ 个错误地址也可这样分配。在对角组先预留，再任意拆分余量给两组，直至各自满足总量。$n=2$ 时预留就占错址组的全部。故任取区间内的值均可实现。\sq
+
+\sectionword{为什么这个证明可以落在原信息接口内}
+取 $S=\{1\}$，在某个 $j'\ne1$ 的层上构造。所有方案都用 $H=n,s=n,r=n$，每个键取标准基，查询为指定键，分差 1。按 $m$ 循环排列全部 $n$ 个槽，第一个编号传达 $m$。同一解码表能取出真值，并按指定三态返回真值、真值加一或 $\bot$。第 1 槽为目标时总答对。每次都按同一预算读取。这样，三态表和第 07 页的耦合上界都能在固定测试层达到。
+
+\alert{这是一条通用界。若第二段只能取得一个指定槽，表中若干格子必须以固定比例出现。只有检查这些比例，才能把额外的可识别性归给读取限制。}
+
+\Page{09}{只允许读给定索引的一槽}{四元真值带来的额外信息}
+\dense
+\sectionword{直接读取假设}
+$H=1$，给定候选索引就只读该槽。索引与目标值在读取前分离，真实 $j$ 仍交给解码器。本层要求在给定 $q,a,j,\omega$ 和所有非目标值后，$z$ 仍在四元集合上均匀。干净端全对、按变换后目标地址分层时成立。若条件只允许一部分 $z$，本页至第 12 页的比例约束与第 13 页的序列判据都需重查。
+
+固定上述条件变量。错址只能输出某个与 $z$ 无关的相对符号，或者拒答。因此，在任何读取前确定的错址小组内，错答质量等于正确质量的三倍。特别地，若正确输入时第二段必答对，则
+\[
+ \boxed{D=\Pp(N=\RR)+\tfrac43\Pp(N=\W)} .
+\]
+若未核实正址表现，这个等式就没有理由成立。
+
+\sectionword{只保留 $N,F$ 时也能求出精确区间}
+令 $u_i,v_i$ 分别为 $N,F$ 的概率。若只有两组边际，取 $s_i=\min(u_i,v_i)$。若有配对表，取 $s_i=\Pp(N=i,F=i)$。记
+\[
+ l=\max\big\{u_{\C}-s_{\C},(u_{\W}-s_{\W})/3\big\},
+ \qquad h=\min\{u_{\C},u_{\W}/3\}.
+\]
+$l>h$ 表示矛盾。否则
+\[
+ \boxed{4l+u_{\RR}-s_{\RR}\le D\le4h+u_{\RR}.}
+\]
+\emp{证明。} 从每一类扣除正址质量 $a_i\in[0,s_i]$，余下正常输出在错址上必为 $(t,3t,r')$。因此 $l\le t\le h$，$u_{\RR}-s_{\RR}\le r'\le u_{\RR}$。反向在已知配对表时直接扣除对角量，只有边际时任意耦合剩余行列。错址非拒答组总猜相对 0，便有同样的 $1:3$。正址输出可按 $z=0$ 或 $z\ne0$ 和种子分配为所需的 $F$ 条件分布。其余组同理。\sq
+
+\alert{\emp{筛选反例}\quad 两端都只答锚点。筛选 $C_0=1$ 后必有 $z=0$。即使变换端完全没读目标，此时也总能答对。由无条件漏读正确率 $1/4$ 直接推断 $J$ 会出错。}
+
+\Page{10}{二十七格表压缩成五个数}{直接读取的精确可识别性定理}
+\narrow
+令 $p_{ijk}$ 如第 08 页，$i,j,k$ 顺序为 $N,F,U$。以下矩阵按 $\C,\W,\RR$ 排序。定义 $Q_{ik}=p_{i*k}$，$O_{ik}=\sum_{j\ne i}p_{ijk}$。$X_{ik}$ 是 $(N=i,U=k)$ 中正常地址出错的质量。我们只观察输出，允许任意共享随机种子。分析层须满足第 09 页条件。
+
+\sectionword{定理 3　必要且充分的判定}
+$n\ge3$ 时设 $\lambda_0=1/(n-1)$。输入是一个规范化非负表。先查 $Q_{*\W}=3Q_{*\C}$。取五个非负数 $a,b',c,e,f$，构造
+\[
+ X=\begin{pmatrix}
+ a&b'&c\\ b'&3a+2b'&3c\\ e&3e&f
+ \end{pmatrix},\qquad
+ O\le X\le Q \quad\text{（逐格）}.
+\]
+把错址部分还原为三维表
+\[
+ T_{ijk}=\begin{cases}p_{ijk},&i\ne j,\\X_{ik}-O_{ik},&i=j.\end{cases}
+ \qquad
+ T_{iji}\ \ge\ \lambda_0 T_{ij*}\quad(\text{每个 }i,j).
+\]
+\emp{上述约束有解当且仅当存在所述直接读者。}地址错误率的精确区间由下式在可行域上取最小与最大得到
+\[
+ \boxed{D=\sum_{ik} X_{ik}=4(a+b'+c+e)+f.}
+\]
+这是有理系数线性规划。$a,b',c$ 与 $e,f$ 两块可分开，只需分别求三维与二维多面体顶点，无须随 $n$ 增长而增加变量。
+
+\sectionword{两槽时退化为两条区间}
+$n=2$ 时 $U$ 在错址组必与 $N$ 完全相同，故必须有 $O_{ik}=0$ 当 $i\ne k$，并且 $Q_{*\W}=3Q_{*\C}$。取 $X=\operatorname{diag}(a,3a,f)$，只需
+\[
+ \max(O_{\C\C},O_{\W\W}/3)\le a\le \min(Q_{\C\C},Q_{\W\W}/3),\qquad
+ O_{\RR\RR}\le f\le Q_{\RR\RR}.
+\]
+空区间表示不相容，非空时 $D=4a+f$。若每一条可行解的 $D$ 相同，它就被点识别。
+
+\aside{这里的“存在”指本层内某个符合约束的有限随机读者。充分性可在单一指定的新地址层实现。若要求多个层共用更受限的参数，或另有索引记录、原始符号、固定种子等证据，就需要一起施加约束。}
+
+\Page{11}{为何每个端点都能实现}{定理 3 的构造性证明}
+\narrow
+\sectionword{把真值留到最后抽取}
+在错址组，固定其余字段、种子和非目标值。正常读到的错槽给出固定相对猜测 $g$ 或拒答。抽到其他错误地址时记其猜测为 $h$。真值 $z$ 仍独立均匀。随机抽到正常错址的概率正好是 $\lambda_0$。给定 $N,F$，该概率不变，故 $T_{iji}\ge\lambda_0 T_{ij*}$。去掉这一支，定义
+\[
+ Y_{ijk}=\frac{T_{ijk}-\lambda_0\Ind_{k=i} T_{ij*}}{1-\lambda_0},
+ \qquad Y_{i*k}=\sum_jY_{ijk}.
+\]
+给定 $g,h$，$(N,U)$ 在剩余分支只有下列五类。表中列出非零格的\emp{四倍}概率。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lLL@{}}
+\toprule $g,h$ & 剩余分支中的非零格 & 该类需分配的总质量\\\midrule
+同一猜测 & $\C\C:1,\ \W\W:3$ & $4[a-(b'+c)/(n-2)]$\\
+两个不同猜测 & $\C\W:1,\ \W\C:1,\ \W\W:2$ & $4b'/(1-\lambda_0)$\\
+猜测、拒答 & $\C\RR:1,\ \W\RR:3$ & $4c/(1-\lambda_0)$\\
+拒答、猜测 & $\RR\C:1,\ \RR\W:3$ & $4e/(1-\lambda_0)$\\
+双拒答 & $\RR\RR:4$ & $f-4e/(n-2)$\\
+\bottomrule\end{tabularx}\par}
+
+把重合分支加回来，每一类都给出第 10 页矩阵的线性关系，故必要。反过来 $Y\ge0$，右列第一、五项分别是 $4Y_{\C*\C}$ 和 $Y_{\RR*\RR}$，故均非负。逐格相加正好给出 $Y_{i*k}$。
+
+\sectionword{构造一个实际的有限函数}
+用种子按右列质量分组。在组内把猜测固定为 0 或 1。指定一个错误地址为正常索引，其余错址统一用 $h$。对每个 $z$，其 $(i,k)$ 已定。正址读到 $z$ 后，按 $Y_{ijk}/Y_{i*k}$ 抽取 $F$ 的三态，零分母格不会发生。抽签可预先写成种子控制的四行函数。选择错答就返回真值加一。重合支自动复原 $T$。
+
+剩余 $p-T$ 全在 $N=F$，其 $U$ 仍满足错答为正确三倍。可让所有错址都猜 0 或都拒答，再依 $U$ 的状态分配正址的 $F$。这就复原全部联合表。两槽时直接按猜测、拒答两组构造，用 $T$ 代替 $Y$ 即可。\sq
+
+\aside{全部构造均可用 $s=n,r=n$ 的标准基键表，只做一次指定槽读取。种子保存的是真值各取值时的响应规则。真正的 $z$ 仍须在正确槽上读取。}
+
+\Page{12}{一张三槽表的两个可达端点}{精确区间与逐题对照}
+\dense
+取 $n=3,S=\{1\}$，原端总答对。只取变换后目标为第 2 槽的题，以这一层的全部题为分母。$N,F,U$ 的七个非零格如下，其余二十格为零。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lYYYYYYY@{}}
+\toprule 三态序列 & CCC & CWC & CWR & RRW & WCR & WCW & WWW\\\midrule
+质量乘 16 & 2&1&1&4&3&3&2\\\bottomrule
+\end{tabularx}\par}
+{\tabstart\begin{tabularx}{\linewidth}{@{}lYYYY@{}}
+\toprule 方式 & 答对 & $L$ & $\loss$ & $J$\\\midrule
+正常索引 $N$ & $1/4$ & $1/2$ & $1/4$ & $3/4$\\
+正确索引 $F$ & $1/2$ & $1/4$ & $1/4$ & $1/2$\\
+无关索引 $U$ & $3/16$ & $9/16$ & $1/4$ & $13/16$\\\bottomrule
+\end{tabularx}\par}
+
+三种方式的拒答率都为 $1/4$。纠址修复 $3/8$，同时破坏 $1/8$，净改善 $1/4$。按第 09 页与第 10 页，保持直接一槽读取，观察越完整，可行的地址错误率 $D$ 越窄。
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily\fs{9.3}{11}]
+\fill[Paper,rounded corners=1.3mm] (0,0) rectangle (165,28);
+\foreach \xx/\name in {56/0,88/{1/3},104/{1/2},120/{2/3},144/{11/12},152/1}{
+\draw[Hair,thin] (\xx,2)--(\xx,21);
+\node[Muted] at (\xx,24.6){$\name$};}
+\foreach \yy/\lab/\xa/\xb/\tint in {18/{只知 $N,F$ 边际}/88/144/Blue,11/{配对 $N,F$}/104/144/Blue,4/{配对 $N,F,U$}/104/120/Teal}{
+\node[anchor=west,Ink] at (2,\yy){\lab};
+\draw[\tint,line width=1.6pt] (\xa,\yy)--(\xb,\yy);
+\fill[\tint] (\xa,\yy) circle(0.95mm);\fill[\tint] (\xb,\yy) circle(0.95mm);}
+\end{tikzpicture}
+\end{center}
+\vspace{-8pt}
+若放宽到第 08 页的一般反应表，三组配对给 $[1/2,3/4]$。直接读取的精确区间为 $[1/2,2/3]$。下端来自 $N\ne F$。因 $N=U=\RR$ 从未出现，错址组不可能正常拒答。其错答质量为 $3D/4$，不超过总体正常错答 $1/2$，故有上端。
+
+\sectionword{两个端点只差一个开关}
+把正址对应 $z=0,1,2,3$ 的四态序列记作一串字母。每种子组内的第一错误槽与第二错误槽按编号排序。
+{\tabstart\begin{tabularx}{\linewidth}{@{}lclL@{}}
+\toprule 组质量 & 正址序列 & 两个错址的相对输出 & 正常索引\\\midrule
+$1/2$ & WCCC & $0,\bot$ & 第一个错址\\
+$1/3$ & CRRR & $0,0$ & 正址\\
+$1/6$ & CWWW & $0,0$ & 正址或第一个错址\\\bottomrule
+\end{tabularx}\par}
+
+最后一组让正址也一律答锚点。切换其正常索引不改变任何三态，甚至不改变原始答案。它的错址质量却可以从 0 变为 $1/6$。这也给出全部中间值。
+\aside{若其他两个目标层的正常与纠址调用都答对，则全体配对的 $J_N=1/4,\ J_F=1/6$。无关索引对照应按它在各层的实际反应另行加权。}
+
+\Page{13}{多头时先看哪些索引会读到相同的槽}{固定选槽表的通用判据}
+\narrow
+第 10 页针对正确索引必命中、其他索引必漏读的一头读者。现在允许任意 $H$，不同索引可合并，也可从多个不同索引读到目标。保留第 09 页的条件均匀性。固定一个 $q,a,j$ 层，固定每个候选索引 $m$ 对应的\emp{有序读取元组} $\Gamma(m)\in[n]^H$。只让初段和有限解码器按种子变化。解码器知道 $j$ 和元组，不能另看 $m$。无关索引按预先指定的任意错址分布抽取，与题值和种子独立，允许固定单点。
+
+将相同元组合并，记各元组分到的对照权重为 $w_s=\Pp(\Gamma(Z)=s)$。称 $j\in s$ 为命中。对每个元组，用四个字母表示当 $z=0,1,2,3$ 时可能的反应。其允许集合是
+\[
+ \mathcal A_+=\tri^4,\qquad
+ \mathcal A_-=\{\text{CWWW},\text{WCWW},\text{WWCW},\text{WWWC},\text{RRRR}\}.
+\]
+前者用于命中，后者用于漏读。固定非目标符号与种子即可得到该形式。
+
+\sectionword{定理 3A　一个任意固定选槽表的精确联合域}
+设正址元组 $s_F=\Gamma(j)$，正常元组 $s_N=\Gamma(m)$。分别为它们选取允许序列 $f,n'$，相同元组必须用同一序列。令 $w_F=w_{s_F}$，若 $s_N\ne s_F$ 则 $w_N=w_{s_N}$，否则 $w_N=0$。其余元组按命中、漏读分别合计权重 $w_+,w_-$。为两组各选一个代表序列 $h\in\mathcal A_+,g\in\mathcal A_-$。令 $[P]$ 表示命题 $P$ 的指示量。一列由 $D=[m\ne j]$ 及以下 27 格组成
+\[
+ p_{ilk}=\tfrac14\sum_{z=0}^3[n'_z=i,\ f_z=l]\,
+ \big(w_F[f_z=k]+w_N[n'_z=k]+w_+[h_z=k]+w_-[g_z=k]\big).
+\]
+\emp{全部可行的 $(p,D)$ 恰好是这些列的凸包。} 在生成列时，正常索引只需保留下列至多六种选择。
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}
+\item 正确索引本身，以及任何一个与正址元组相同的错误索引（若存在）。
+\item 其余命中元组中 $w_s$ 最小、最大各一个。
+\item 其余漏读元组中 $w_s$ 最小、最大各一个。空类删去，权重相同只留一个。
+\end{itemize}
+\aside{这里不需要把解码器当作任意三态黑箱。命中与漏读可产生的四态序列不同，同一元组的重复调用更必须完全一致。若去掉这些约束，第 08 页给出的区间可能更宽。}
+
+\Page{14}{为何最多六种选择就足够}{构造、检验与不可识别条件}
+\narrow
+\sectionword{定理 3A 的证明}
+给定种子、非目标值，先固定正常索引及两个主要元组的四态序列。其余命中元组按各自对照权重抽一个代表并复制到组内，漏读组同样处理。零权重的组不影响结果。因为只抽一次 $U$，对代表选择取平均就恢复全部 27 个格子，不需要假设不同槽的输出独立。
+
+当 $s_N\ne s_F$ 且其命中类型固定时，$w_N$ 的变化只由其所在组的剩余权重反向抵消。第 13 页每一格都是 $w_N$ 的仿射函数。若原权重在两个端点之间，就用同样的两点混合重现。变化时把原正常序列移到新选元组，再按组填充其他元组即可。在这次插值中正常索引始终不等于真址。正址与同元组错址单独处理，不能合并其 $D$ 标记。
+
+反向每一列都可按同一选槽表实现。命中时依实际 $z$ 选择正确、错误或拒答，漏读时只猜固定符号或拒答。不同元组由所选槽编号区分，辅助随机性都能事先写入种子。故凸包精确。\sq
+
+\sectionword{给定数据如何检验}
+把观测的 27 格作为等式，在线性规划中分别求最小、最大 $D$。若两值相同，错误率可识别。若正址有同元组错址，任一可行观察表都能达到 $D=1$。把原来送正确索引的那些样本改送这个错址，全部观察输出不变。即使 $F$ 总成功，也不能由此排除第一段大量送错地址。
+
+给定任意分数 $b_{ilk}$ 和系数 $\lambda$，还可快速核查
+\[
+ \sum b_{ilk}p_{ilk}+\lambda D\le B .
+\]
+对每个保留的正常选择，先枚举 $n',f$，合计不超过 $6\cdot81^2$ 对。余下命中组逐 $z$ 取使 $b_{n'_z f_z k}$ 最大的 $k$。余下漏读组只需比较五个序列。所得最大值就是最小合法上界 $B$，程序同时输出见证。一个违反的不等式足以否证该表。
+
+\bluebox{\emp{人工核验}\quad 六槽两头例中，对照权重为 $(0,2,1,3,2,3)/11$，目标是首槽。取两个命中元组各四种序列、三个漏读元组各五种序列。$6\cdot4^2\cdot5^3=12\,000$ 种规则的联合格都能重建，其中 2,000 种用了权重端点插值。另用三槽两头的全部 $98\,415$ 种规则核对一个线性上界，压缩后只需检查 7,047 对主要序列。}
+
+\Page{15}{把不可识别与抽样误差分开}{地址层的统计保证}
+\dense
+\sectionword{可观测性先于估计精度}
+若有指定中间索引记录，$D$ 直接是错址频率的总体量，三次联合输出另能分解修复、损害和剩余失败。若只有三次输出，第 10 页的总体可行区间可能有正宽度。第 12 页的两个端点在任何独立样本量下诱导相同的观察分布。任意估计 $\widehat D$ 的最坏平均绝对误差至少是 $1/12$，因为逐个估计值到两端点的距离和至少是 $1/6$。
+
+\sectionword{一次抽一整题，保留三次调用的依赖}
+在预先指定的层内独立抽取 $M$ 个题单元。单元包含题目、变换、共同种子及本题的无关索引。样本频率为 $\widehat p_{ijk}$。给定 $0<\alpha<1$，同时对 27 个格使用
+\[
+ \left|p_{ijk}-\widehat p_{ijk}\right|
+ \le \sqrt{\frac{\log(54/\alpha)}{2M}}.
+\]
+根据有界独立和的不等式与并集界，上述同时事件的概率至少为 $1-\alpha$。现在把 $p$ 也当作未知量，与非负、和为 1 及第 10 页的线性约束一同求上下端点。若假设成立，所得区间以至少该概率包含真实 $D$。经验表一般不会恰好满足 $1:3$，直接代入总体等式可能误判。相交后为空是对假设与置信事件同时成立的否证。
+
+\sectionword{一条只需三种计数的简界}
+令 $o=\Pp(N\ne F)$，$w=\Pp(N=\W)$，$r_{rr}=\Pp(N=U=\RR)$。错址且拒答的质量至多为 $(n-1)r_{rr}$。错址且回答的质量至多为 $4w/3$。因此
+\[
+ o\le D\le\min\{1,\ 4w/3+(n-1)r_{rr}\}.
+\]
+假设三槽下 $M=4000$，观察到 $\widehat o=\widehat w=1/2$，双拒答零次。这是\emp{假设计数}。把 $0.05$ 三等分，前两项用单侧误差 $\sqrt{\log(60)/8000}$，零次项用 $1-(1/60)^{1/4000}$。得到向外舍入的 95\% 置信区间 $[0.4773,0.6989]$。零次界来自 $\Pp(\text{零次})=(1-p)^M$，非零时可保守取上界 1。
+\aside{这些区间只涉及指定有限分布。若所有题共用一名固定读者，就条件于该读者。若研究随机读者总体，独立单位须包含相应的随机性。}
+
+\Page{16}{转败风险的普遍界}{回到全体配对与实际拒答}
+\dense
+回到第 02 页原分布。记 $W=1-A_1-\rho_1$。只给两端边际时，可行的首行概率恰为
+\[
+ 0\le L\le W,\quad 0\le\loss\le\rho_1,\quad
+ \pos{A-A_1}\le J=L+\loss\le\min(A,1-A_1).
+\]
+因为首行三格是 $(A-J,L,\loss)$，只须逐格不超过列和。剩余两行按其行和比例填充即可。这里的锐性针对普通概率耦合。固定读者与群作用会增加约束。
+
+\sectionword{轨道条件独立给出更强的等式}
+固定 $\calO=(q,\omega,z,M)$，其中 $M$ 是其余 $n-1$ 个相对符号的多重集。条件于它，原展示在 $S$ 中均匀选址、均匀选锚点和非目标排列。给定任意原展示，均匀 $g$ 让后展示从全部 $n$ 个地址按同一规则重抽，分布与原展示无关。重复符号不影响结论，因为各排列的原像数相同。
+
+记 $c=\Pp(C_0=1\mid\calO)$，$y$ 为给定 $\calO$、在 $S$ 外均匀选址时的答对率。相应的拒答率记为 $r,r_o$。若 $b=n$，删去所有外部项。于是
+\[
+ \begin{aligned}
+ J&=\beta\Ee[c(1-c)]+(1-\beta)\Ee[c(1-y)],\\
+ \loss&=\beta\Ee[cr]+(1-\beta)\Ee[cr_o],\\
+ A_1&=\beta A+(1-\beta)\Ee y,\qquad
+ s_o:=\rho_1-\beta\rho_0=(1-\beta)\Ee r_o .
+ \end{aligned}
+\]
+特别地，$J\le A-\beta A^2$。且 $J=0$ 当且仅当 $c$ 几乎处处为 0 或 1，并在 $c=1$ 的轨道上满足 $y=1$（若有外部）。这个条件只看正确性，不要求错误符号也等变。
+
+\bluebox{\emp{拒答率相同也可能有不同的 $J$}\quad 取 $n=b=K=2$，凡回答就答对。按共同种子以 $1/2$ 的概率拒答，得到 $J=0$。改为只在第 2 槽拒答，得到 $J=1/4$，全是 $\loss$。两种情况下 $A=A_1=1/2$，两端拒答率都为 $1/2$。}
+\aside{下文的最优值允许逐对共用、独立于输入的随机种子。确定性类也满足所有必要不等式，取等还要检查可分配的离散质量。}
+
+\Page{17}{给定干净准确和实际拒答的下界}{任意读者与干净地址全覆盖子类}
+\narrow
+\sectionword{定理 4　四条直线给出的下界}
+定义 $t=\rho_1-\kappa(1-A)$ 以及
+\[
+ G(t)=\max\left\{0,\ u(A-\tfrac14),\
+               u(A-\tfrac14)+t/4,\ t-u(1-A)\right\}.
+\]
+任意读者有 $J\ge G(t)$。若 $K\ge b$ 且要求\emp{所有}干净地址始终命中，则令
+\[
+ h=\kappa-\beta,\qquad t_S=s_o-h(1-A)=t+\beta(1-A-\rho_0).
+\]
+此时 $J\ge G(t_S)$，并且这是固定 $(A,\rho_0,\rho_1)$ 的\emp{精确最小值}，只需 $0\le A\le1-\rho_0$、$0\le s_o\le1-\beta$ 和各率合法。当 $A=1-\rho_0$ 时两式一致，故无需全覆盖假设也得到同一精确值。
+
+\emp{一般下界。} 固定 $q,a',\omega$，标出 $n-K$ 个必漏地址，记事件为 $B$。因 $a',j'$ 对每道原题均匀重抽，$\Pp(B\mid X,\omega)=u$。记 $r_B=\Pp(B,R_1=1)$。漏读成功质量为 $(u-r_B)/4$，与原正确集合的交集不会更大。补集上的拒答最多能用 $\kappa(1-A)$ 的原失败质量吸收。因此
+\[
+ J\ge\max\{0,u(A-\tfrac14)+r_B/4\}+\pos{t-r_B}.
+\]
+右边在 $r_B=\min(u,\max(0,t))$ 取最小值 $G(t)$。若覆盖 $S$，可把 $B$ 全选在外面。只以其余外部的 $h(1-A)$ 吸收外部拒答，得到 $t_S$ 版本。
+
+\emp{上式可达。} 命中 $S$ 和另 $hn$ 个地址。取 $r_B=\min(u,\max(0,t_S))$，则 $0\le s_o-r_B\le h$。通过种子让 $B$ 上全部拒答的概率为 $r_B/u$，否则猜锚点。在“种子、$z$”空间，未拒答且 $z=0$ 的集合质量为 $(1-r_B/u)/4$。选一个质量 $A$ 的集合，与它按大小嵌套。在 $S$ 内恰于该集合答对，剩下按要求分配错答与拒答。这样 $S$ 内没有转败，$B$ 上达到第一项。
+
+在外部命中地址，优先对原本未答对的集合拒答，直至分完 $s_o-r_B$，其余答对，恰达第二项。该集合由本端的 $z$ 和种子决定，不读取原端。$u=0$ 或 $h=0$ 时删去相应步骤。\sq
+
+\alert{\emp{覆盖限制确有影响}\quad $n=2,b=K=1,A=1/4,\rho_0=0,\rho_1=1/5$。固定读外部槽。在 $S$ 内答锚点，外部仅在 $z\ne0$ 上分配拒答，其余答对。得 $J=0$，而强制覆盖 $S$ 时最小值为 $1/20$。}
+
+\Page{18}{干净全对时，拒答应当怎样计入}{两个精确端点与匹配门槛}
+\narrow
+\sectionword{原端全对且无拒答}
+该条件可行当且仅当 $K\ge b$。必要性来自任何干净漏读都会造成正失败质量，充分性来自任意指定的 $K$ 个地址都可命中。记 $r=\rho_1$，则必须 $0\le r\le1-\beta$。此时 $\loss=r,\ L=J-r$，并有精确区间
+\[
+ \boxed{\quad r+\tfrac34\pos{u-r}\le J
+            \le 1-\beta-\tfrac14\pos{u-r}.\quad}
+\]
+下端由第 17 页取 $A=1$ 得到。上端来自 $S$ 内必对以及漏读非拒答至少有 $\pos{u-r}/4$ 的成功质量。两端都让 $K$ 个地址命中且优先在漏读上拒答。其余外部命中题，在下端答对，在上端故意答错。混合给出中间值。若只给拒答上限，最低 $J=3u/4$，取零拒答即可。
+
+\sectionword{三个常被混淆的场景}
+\emp{只在漏读上拒答。} 设实际漏读概率为 $p$，命中必答对，拒答率 $r\le p$。漏读时每个作答的成功率为 $1/4$，故
+\[
+ L=\tfrac34(p-r),\qquad \loss=r,\qquad J=\tfrac34p+\tfrac14 r .
+\]
+例如五槽中读三个固定槽，干净地址在前两槽，$p=2/5$。零拒答时 $J=3/10$。改在一个漏读槽拒答，得 $L=3/20,\ \loss=1/5,\ J=7/20$。
+
+\aside{若总共只有三槽，也能实现同一组概率。取 $S=\{1\}$，一头、两条消息，标量键 $(1,-1,0)$。以 $4/5$ 概率允许正负切换来命中前两槽，以 $1/5$ 概率恒读第 1 槽。$p=(4/5)(1/3)+(1/5)(2/3)=2/5$。在漏读上独立以一半概率拒答，得到 $r=1/5$。}
+
+\emp{干净回答全对，两端实际拒答相等。} 设 $A=1-r$、$\rho_0=\rho_1=r$，允许任意拒答规则。第 17 页给出
+\[
+ \boxed{J_{\min}=\tfrac34(1-\kappa)(1-r).}
+\]
+在共同外生掩码下，关闭即双端拒答，打开即采用前述零拒答规则，就能达到。掩码不必是一般最优读者的唯一形式。
+
+\emp{事先固定外生掩码。} 掩码独立于输入并在两端共用，打开时要求原端全对、变换端不再拒答。这时精确区间为 $(1-r)[3u/4,\ 1-\beta-u/4]$。这里每项都按同一因子缩放，$A>0$ 时条件转败率 $J/A$ 不变。
+
+\Page{19}{资源相同时，何处能严格分离}{包含关系、可行性与可切换行}
+\dense
+\sectionword{相同函数类预算下的精确等价}
+逐点等变直接给 $J=0$。因此，当两类在相同约束下都可行，且 $\Eqc\subseteq\Gen$，最小 $J$ 都是 0。所谓严格优势必须说明额外限制或评价的是哪条保证。已知真值规则时，$K=n$ 可实现任意 $A\in[0,1-r]$、$\rho_0=\rho_1=r$ 的等变读者。按种子选择真值、真值加一或拒答即可。
+
+当 $K<n$，固定 $q,a,\omega$，至少有一处漏读目标。等变性把该坐标上的独立性传给所有目标。还必有某次未读取某个非目标，否则 $H\ge n-1$，而 $H\le K<n$，故 $H=n-1$ 并且每次恰读目标的补集。选槽集合随目标变化，需 $s,M\ge2$，与 $K<n$ 矛盾。再用置换把非目标独立性传给所有非目标，逐坐标改变值，读者不依赖任何表值。用旋转和置换，全部形式是 $a+c(q,\omega)$ 或按 $q,\omega$ 拒答。故
+\[
+ K<n,\ f\in\Eqc\quad\Longrightarrow\quad
+ \rho_0=\rho_1=r,\qquad A=A_1=(1-r)/4 .
+\]
+一般类用同样的掩码和读数，开放时改答 $a+a$。两端相对猜测分别为 $a,a'$，独立均匀。准确和拒答完全相同，$J=3(1-r)/16$。这给出逐个读者的严格差别，两个类的最小值仍然相等。
+
+\sectionword{五槽中一样的算量，不同的可切换性}
+$S=\{1,2\}$，$H=3,s=2,r_{\rm dim}=1$，键的三行是
+\[
+ (1,0,0,-1,0),\quad (0,1,0,0,-1),\quad(0,0,1,-1,0).
+\]
+查询绝对值、键范数上限和要求的间隔都为 1。消息一用 $(+,+,+)$，消息二在目标为 4 或 5 时使用。若消息二允许 $(-,-,+)$，则 $K=5$。若所有查询限正号，$K=3$，两条消息仍可计算。两例的头分数实际秩都是 1，均计 15 个标量内积、同样规格的表和三次值读取。
+
+\note{在干净全对、零拒答下，可切换的等变方案 $J=0$，限正号一般类的最小 $J=3/10$。若两类都取实际拒答 $1/5$ 且干净作答全对，这两个数变为 $0$ 与 $6/25$。严格差别来自可切换限制。限正号等变类无法满足该准确率，不能把不可行当成高风险。}
+
+\Page{20}{任意干净准确率的精确最小值}{至多 1,800 种策略}
+\dense
+第 17 页在覆盖干净地址或原端无错答时已经精确。一般情形允许故意漏读一部分干净地址。下面的有限线性规划同时处理任意 $K,b,n$，包括 $K<b$。允许共享随机化。
+
+\sectionword{定理 5　构造候选列}
+取 $h$ 为 $K$ 个可命中地址中属于 $S$ 的个数。只需考虑
+\[
+ h\in\{\max(0,K+b-n),\ \min(K,b)\}.
+\]
+把地址按“内命中、内漏读、外命中、外漏读”四组排列，大小依次为
+\[
+ (m_1,m_2,m_3,m_4)=(h,b-h,K-h,n-b-K+h).
+\]
+每组指定一个数对 $(k_i,r_i)$，表示四个相对真值中有几个答对、几个拒答。命中组允许 $k_i,r_i\ge0$ 为整数且 $k_i+r_i\le4$，共 15 种。漏读组只允许 $(1,0)$ 或 $(0,4)$，分别为猜锚点和一律拒答。命中组恰在 $z<k_i$ 时答对，随后 $r_i$ 个符号拒答，其余返回真值加一。
+
+对 $z=0,1,2,3$，写 $s_z=\sum_{i=1}^2m_i\Ind_{z<k_i}$，$t_z=\sum_{i=1}^4m_i\Ind_{z<k_i}$。该列的精确统计量是
+\[
+ \begin{aligned}
+ A&=\frac{\sum_z s_z}{4b},& A_1&=\frac{\sum_z t_z}{4n},\\
+ \rho_0&=\frac{m_1r_1+m_2r_2}{4b},&
+ \rho_1&=\frac{\sum_i m_i r_i}{4n},\\
+ J&=\frac{\sum_z s_z(n-t_z)}{4bn}.&&
+ \end{aligned}
+\]
+\bluebox{\emp{取非负权重，和为 1。} 施加所需的 $A,\rho_0,\rho_1$ 以及可选的 $A_1$ 等式或不等式，最小化加权 $J$。列数不超过 $2\cdot15^2\cdot2^2=1800$，与槽数无关。不可行时原随机读者也不可行。仅固定 $A,\rho_0,\rho_1$ 时，可取至多 4 列的最优混合。}
+
+\aside{支撑数由线性相关性得到。若正权列多于独立等式个数，就有不改变约束的微小双向移动。沿不增加目标的一侧走到一个权重归零，重复即可。下一页证明为何这些列足够。}
+
+\Page{21}{为什么只需要两个地址分配端点}{定理 5 的证明}
+\dense
+\sectionword{一、先让原端和变换端的正确集合尽量重合}
+固定 $q,\omega$ 和非目标多重集。展示编号为 $(a,j)$。每个锚点下把命中地址补至 $K$ 个，不足处只把原漏读行为标为“命中时也可模仿”。这一步只作上界放松。为每个展示编号独立抽取一份允许的非目标排列。若两端抽到同一展示编号，就共用这一份。
+
+展示编号不同时，联合分布不变。编号相同时，两个输出现在相同，该项转败变为零。各端边际不变。把这些抽取结果当作混合时的常数，令四元真值 $z$ 最后独立抽取。每个展示现在有一个确定的四元成功集合和拒答集合。漏读时只可能猜一个符号，或一律拒答。
+
+将每个成功集合换成从 0 开始、大小相同的前缀。任意两个展示的成功交集至多为两者较小的大小。前缀同时达到每一对的上限，所以 $J=A-\Pp(C_0C_1=1)$ 不增。拒答放在前缀之后即可。保留的是拒答边际，不能据此宣称 $\loss$ 也不变。
+
+\sectionword{二、每组只保留一种行为}
+将四个锚点的展示总数除以 4，此时 $h$ 可以是四分之一的倍数。四组内各自独立均匀抽一个代表，用它的 $(k,r)$ 覆盖同组。对于每个 $z$，令 $s,t$ 为内外分别成功的地址数，取锚点平均。新 $s,t$ 的均值不变且相互独立，故
+\[
+ \Ee[s(s+t)]=(\Ee s)^2+\operatorname{Var}(s)+(\Ee s)(\Ee t).
+\]
+这只会提高双端同对质量。各个边际保持不变。空组任取行为。
+
+\sectionword{三、把 $h$ 移到两个端点}
+固定四组代表和 $z$，四个成功位为 $a_i\in\{0,1\}$。令 $e=a_1-a_2$、$f=a_3-a_4$。内成功数 $s$ 随 $h$ 的斜率为 $e$，外成功数 $t$ 的斜率为 $-f$。所以 $s(s+t)$ 的二次项为 $e(e-f)\ge0$，因为 $e,f$ 都在 $\{-1,0,1\}$ 内。以保持 $h$ 均值的方式混合两个端点，双端同对不会减少，各边际线性不变。
+
+最后所有端点都是整数，按第 03 页可命中任意指定的 $K$ 个地址。其余地址只需猜锚点或拒答。所有混合权重都可在读题前抽取，无须知道本题的非目标多重集。由此给出双向证明。\sq
+
+\Page{22}{怎样取得上界与完整可行域}{轨道矩界和确定性验证}
+\narrow
+\sectionword{一个比只看边际更强的上界}
+沿用第 16 页的 $c$。若已知变换端答对质量在给定轨道后至少为 $\beta c+d_0Y$，其中 $d_0\ge0,\,0\le Y\le1,\ \Ee Y=p$，则
+\[
+ J\le A-\beta A^2-d_0Ap+p(1-p)(d_0x-\beta x^2),
+\qquad
+ x=\min\left\{\frac{d_0}{2\beta},\frac{A}{1-p},\frac{1-A}{p}\right\}.
+\]
+当 $p=0$ 或 $1$ 时取最后一项为零。只知道 $\Ee Y\ge p$ 时可按比例缩小 $Y$。
+
+\emp{证明。} 用条件均值为 $Y$ 的伯努利变量 $V$ 代替 $Y$，给定轨道后独立抽取，$\Ee[cV]$ 不变。写 $x=\Ee(c\mid V=0)-\Ee(c\mid V=1)$，两个均值分别为 $A+px$ 和 $A-(1-p)x$。分组后 $\Ee c^2\ge A^2+p(1-p)x^2$。代入 $A-\beta\Ee c^2-d_0\Ee[cV]$，在两个均值均属 $[0,1]$ 的区间取抛物线顶点或边界即可。\sq
+
+\emp{用法一。} 已知 $A_1$ 且 $\beta<1$ 时，取 $d_0=1-\beta$，$p=(A_1-\beta A)/(1-\beta)$。若 $K=n$，且两个所需均值都能写成 $k/(4b)$，可用种子分两组，让外部全对或全失败，内部选定 $k$ 个锚点与地址组合答对。拒答在剩余失败上按所需边际分配。这给出取等条件。
+
+\emp{用法二。} 若 $S$ 始终命中，取 $d_0=u,\ p=\pos{u-s_o}/(4u)$。一般情形可取 $d_0=\pos{1-\beta-\kappa}$，把 $u$ 换成 $d_0$。理由是外部至少有该质量的必漏地址，其中答对不少于 $\pos{d_0-s_o}/4$。$d_0=0$ 时退回第 16 页。这个矩界不承诺在任意离散网格上取等。
+
+\sectionword{要精确最大值或额外固定 $\loss$ 时}
+对每种可用的 $(q,a)$，枚举消息函数和各头有限胜者表。实数因子不需离散近似。若参数为有理数或实代数数，可用范数与分差的有限多项式可行性判定保留签名。再枚举其全部可见输入到五种输出的函数，按第 02 页直接数三态联合格。确定性问题只取这些点，允许共享种子时取凸包。有限表保证这个方法精确终止，代价可能很高。第 20 页的压缩只对最小 $J$ 及其所列边际成立。
+\sectionword{快速判定干净准确是否可行}
+只固定 $A,\rho_0,\rho_1$ 时，令 $w=\pos{1-K/b}$。除 $s_o$ 的可行区间外，充要条件为
+\[
+ \tfrac14\pos{w-\rho_0}\le A\le 1-\rho_0-\tfrac34\pos{w-\rho_0}.
+\]
+至少有 $w$ 的干净质量漏读。先将拒答用于漏读，使漏读作答剩余量最小。命中作答可以全对或全错，中间由混合达到。外部可独立分配拒答，故两端点可行。
+\Page{23}{给两类读者完全相同的标注}{期望极小极大样本复杂度}
+\narrow
+取 $d\ge2$，未知偏移 $\theta\in\Cfour^d$ 任意固定。两类都获得 $m$ 个独立干净标注样本，之后冻结读者。本文求对\emp{每个} $\theta$ 成立的保证，概率同时平均标注样本、规则随机性和新题对。新查询未出现的概率为 $v=(1-1/d)^m$。假定 $K\ge b$。已见题型可由一次 $y-v_j$ 恢复其偏移，未见题型没有该信息。
+
+\sectionword{定理 6　匹配两端实际拒答率}
+设对每个 $\theta$ 都有 $\rho_0=\rho_1=r$。一般类能保证的最高干净准确率为 $A_*$。在每个 $\theta$ 都达到该值的规则中，最小的最坏 $J$ 为 $J_*$。二者是
+\[
+ \boxed{A_*=1-r-\tfrac34\pos{v-r},\qquad
+        J_*=\tfrac34u[1-\max(v,r)].}
+\]
+\emp{证明。} 给未知偏移加独立均匀先验，用先验平均界限制最坏情形。未见题型上的每次回答只有 $1/4$ 正确率，已见的至多为 1。拒答要优先放在未见题型，仍须回答的未见质量至少为 $\pos{v-r}$。这给出第一式。
+
+若 $v\ge r$，达到上界迫使所有已见题型干净全对。第 18 页给 $J\ge(1-v)3u/4$。若 $v<r$，未见题型干净端全拒答。已见总质量 $1-v$，其中干净拒答率 $(r-v)/(1-v)$，变换端拒答率至少同样高。已见的干净作答全对，按第 17 页下界的单调性，$J\ge3u(1-r)/4$。
+
+反向在未见题型先用足共同拒答掩码，未拒答时总答本端锚点。余下拒答分给已见题型的共同掩码，开放时命中 $S$ 及另 $K-b$ 个地址，命中答真值，漏读答锚点。构造对每个固定 $\theta$ 取等，故先验下界就是所求最坏值。\sq
+
+\sectionword{等变类的两个分支}
+$K=n$ 时上述构造逐点等变。两类达到同样的 $A_*$ 且 $J=0$。若只要求 $A\ge a$，则两类只须 $v\le r+\tfrac43(1-r-a)$（$a\le1-r$）。$K<n$ 时等变类不论多少样本都有 $A=(1-r)/4,J=0$。超过此准确率的要求不可行。若门槛不超过它，零样本即可满足两类的 $J=0$。
+
+\aside{这是固定均匀题型的期望保证。额外要求共用的外生掩码独立于输入和全部标注样本时，最高准确率变为 $(1-r)(1-3v/4)$，此时最小 $J$ 为 $(1-r)(1-v)3u/4$。}
+
+\Page{24}{准确率可以放宽时，怎样反推样本量}{任意线性门槛的精确解}
+\dense
+\sectionword{定理 7　只需再添四列}
+在一般类中同时要求 $A\ge a$、$J\le j_0$ 和给定的两端实际拒答率。可另加 $A_1$ 门槛。以 $V$ 标记未见题型。给第 20 页的已知偏移策略列添加 $V=0$。另加四种未见题型策略，$i,o\in\{0,1\}$ 分别表示在 $S$ 内、外是否拒答，其他时候答锚点。它们的统计量是
+\[
+ \begin{aligned}
+ V&=1,\quad \rho_0=i,\quad \rho_1=\beta i+(1-\beta)o,\\
+ A&=(1-i)/4,\quad A_1=(1-\rho_1)/4,\quad
+ J=(1-i)(1-\beta)o/4.
+ \end{aligned}
+\]
+固定样本量时，要求加权 $V=v$，其余照常最小化 $J$。反求样本量时，在全部门槛下最大化加权 $V$，记最优值为 $v_*$。
+
+\emp{证明。} 在均匀先验下，未见题型的两个正确边际都恰为回答率的 $1/4$。故其转败至少为 $(\rho_1-\rho_0)_+/4$，此处各率均条件于未见。按同一均匀种子使内外拒答事件嵌套，回答时都答锚点，就用四列达到此下界，所有边际不变。已见题型用第 21 页压缩。所有替换都只降低或保持 $J$，故规划是必要条件。
+
+反向按新题型是否已见，在两组内按各自归一化权重混合。每一列的概率对任意固定 $\theta$ 都一致。若实际 $v<v_*$，在部分已见题型上主动忽略学到的偏移，概率取 $(v_*-v)/(1-v)$。由此可实现任意所需的更高未见占比。\sq
+
+\sectionword{样本量的判定}
+若规划无解，任意样本量都不可行。若 $v_*=0$，没有有限样本能让 $v=0$。其他情形的最小样本量为
+\[
+ \boxed{m_*=\left\lceil\log(v_*)/\log(1-1/d)\right\rceil .}
+\]
+复算程序直接比较整数幂，避免在恰好等号时多算一个样本。若只给拒答上限，把对应等式改为不等式即可。
+\bluebox{\emp{零拒答是一条更简单的检验线。} 此时若干净准确门槛 $a\le 1-3v/4$，最小 $J=u\pos{a-1/4}$。下界来自第 17 页。未见时总答锚点。已见时在答锚点和干净全对、变换漏读才猜锚点之间混合，便能达到。$a\le1/4$ 时全猜锚点即可。}
+\aside{此处“任意线性门槛”限于所列边际与 $J$ 上限，不包括 $J$ 下限、另行固定 $L^\bot$ 或改变单元间的信息共享。}
+
+\Page{25}{五槽例的两个拐点可手算验证}{准确率、拒答与稳定性联合约束}
+\narrow
+取 $n=5,b=2,K=3$，$A\ge3/5$，$\rho_0=\rho_1=1/5$。一般类的精确答案为
+\[
+ \boxed{
+ \begin{array}{ll}
+ j_0<7/50 &: \text{无解},\\
+ j_0\ge7/50 &: v_*=\min\{7/15,(170j_0-23)/9\}.
+ \end{array}}
+\]
+{\tabstart\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule $J$ 上限 & $7/50=0.14$ & $3/20=0.15$ & $4/25=0.16$\\
+\midrule 允许的最大未见质量 & $4/45$ & $5/18$ & $7/15$\\
+$d=4$ 最少样本数 & 9 & 5 & 3\\\bottomrule
+\end{tabularx}\par}
+
+\sectionword{上界证书}
+第 17 页给 $J\ge(2/5)(A-1/4)\ge7/50$。由干净准确门槛和第 23 页得 $v\le7/15$。还需以下不等式，每列均成立，故混合也成立
+\[
+ 9V\le 29-80A-20\rho_1+170J .
+\]
+未见四列代入即得。已见时 $V=0$。当 $h=0$，内部全拒答则右边至少 9。若内部猜锚点，$A=1/4$。外部命中组有至少一个成功符号时 $\rho_1\le9/20$，右边非负。若没有则 $J=3/20$，仍非负。
+
+当 $h=2$，内外命中组的成功符号数为 $k,l$，外部漏读组用 $g=1$ 表示猜锚点、$g=0$ 表示拒答。给定成功数，令命中失败全拒答可使右边最小。此时 $20J=3k-\min(k,l)-2\min(k,g)$。$k=0$ 时右边至少 9。$k\ge1$ 时右边化为
+\[
+ 9(1-g)+\tfrac{15}{2}\pos{k-l}+\pos{l-k}\ \ge\ 0 .
+\]
+\sectionword{达到两处拐点}
+用 $P_k$ 表示 $h=2$、内外命中都成功前 $k$ 个符号、其他拒答、漏读猜锚点。$Q$ 表示 $h=0$、内部猜锚点、外部命中仅成功符号 0、其他拒答。$U_i$ 表示未见时内外同时采用拒答位 $i$。取
+\[
+ \begin{array}{ll}
+ j_0=7/50:& P_2/15+2P_3/3+8Q/45+4U_0/45,\\
+ j_0=4/25:& 8P_4/15+4U_0/15+U_1/5 .
+ \end{array}
+\]
+两组都满足边际。它们之间线性混合，右端以后沿用第二组，即达全式。$K=5$ 时两类均能以 3 个样本达到同一准确与拒答且 $J=0$。最后这个样本数取 $d=4$。
+
+\Page{26}{评估一个冻结读者要多少新题}{评估样本量与学习样本量分开}
+\narrow
+本页只观察每对的两个三态结果。规则与分布固定，每对使用独立种子，对内共用。观察者看不到种子、内部表或规则参数。若保证等变，直接知道 $J=0$。下面给出一般类的严格下界，连两端准确率与拒答率都匹配。令 $s_0=1-r>0$，$A=A_1=s_0/2$，$\rho_0=\rho_1=r$。记 $X=\Ind_{C_0\ne C_1}$，则
+\[
+ \Pp(X=1)=2J,\qquad 2J\le s_0 .
+\]
+因为两个方向的成功质量差为 $A-A_1=0$。这里拒答仍与错答一起计入失败。
+
+\sectionword{零误报检验的精确答案}
+区分 $J=0$ 与 $J\ge\epsilon$，要求零误报、漏报至多 $\delta$。当 $0<\epsilon\le s_0/4$、$0<\delta<1$ 时，下列样本数足够，在所给两槽子类上也是必须的
+\[
+ M_*=\left\lceil\log\delta/\log(1-2\epsilon)\right\rceil .
+\]
+看到一次 $X=1$ 就判非零。反向取 $n=b=K=2$，同一个可按真址读取的一头，关闭掩码时双端拒答。开放时以概率 $\lambda$ 在第 1 槽答真值、第 2 槽答真值加一，余下用共同公平币决定两端都对或都错。所有规则有 $J=s_0\lambda/4$。$\lambda=0$ 的支持包括备择下所有无变化样本，故零误报检验在这些样本上不能报非零。取 $J=\epsilon$ 得下界。$r=1/5,\epsilon=\delta=1/20$ 时需要 29 对。
+
+\sectionword{加性精度的双侧量级}
+当 $0<\epsilon\le s_0/32,\ 0<\delta<1/2$，以至少 $1-\delta$ 的概率把误差控制在 $\epsilon$ 内，最坏样本量满足
+\[
+ \frac{s_0(1-2\delta)\log((1-\delta)/\delta)}{1024\epsilon^2}
+ \ \le M_{\rm est}\le\
+ \left\lceil\frac{s_0\log(2/\delta)}{\epsilon^2}\right\rceil .
+\]
+上界用 $\bar X/2$。令 $p=2J$，对 $0\le h\le1$ 有 $\Ee\exp(\pm h(X-p))\le\exp(p(e^{\pm h}-1\mp h))\le\exp(s_0h^2)$。取 $h=\epsilon/s_0$ 作双侧指数界。
+
+下界在上述子类取 $J_\pm=s_0/8\pm2\epsilon$。四格 CC、WW、CW、WC 各变化 $4\epsilon$，每格至少 $s_0/16$，RR 不变。由 $\log t\le t-1$，单对相对熵至多 $1024\epsilon^2/s_0$。独立相加后，按估计值是否越过中点合并各格，用对数和不等式得到至少 $(1-2\delta)\log((1-\delta)/\delta)$。\sq
+
+\aside{最后一步可直接核对。对任意正数列，用 $t\log t$ 的凸性得 $\sum_i p_i\log(p_i/q_i)\ge(\sum_i p_i)\log(\sum_i p_i/\sum_i q_i)$。对二元判决两侧分别应用。两假设下该事件概率分别至少 $1-\delta$ 与至多 $\delta$，二元相对熵在两个端点处最小。两端准确率若不相等，正确性变化率为 $2J+A_1-A$，不能再直接除以 2。}
+\Page{27}{前端变化小，仍可能频繁转败}{确定性的可移植条件}
+\dense
+\sectionword{没有余量下界的反例}
+取 $K=n$，$z=v_j-a$，$e_z$ 为四维基向量。令 $s(j)$ 在 $S$ 上取 1，在外取 $-1$。对任何 $\epsilon>0$，给出完全有限的表示和线性分数
+\[
+ \phi_\epsilon(x)=(e_z,\epsilon s(j)e_z),\qquad
+ F_i(w)=\tfrac12(w^{(2)}_i-w^{(2)}_{i-1}),\quad i\in\Cfour .
+\]
+预测 $a+\arg\max_i F_i$。第一块始终完整地给出正确相对符号。同一轨道内表示的欧氏距离至多 $2\epsilon$。分数算子的范数至多 1，因为它是恒等与循环移位之差的一半。原端最高分在 $z$，移出 $S$ 后最高分在 $z+1$。两者与次高分的间隔都只有 $\epsilon/2$。所以对任意小的表示变化上界，仍可有
+\[
+ A=1,\qquad J=L=1-\beta,\qquad \loss=0.
+\]
+只要两端的完整归一化表示真的完全一致，后端只看该表示并共用种子，就不可能出现这种变化。一旦观察到相同完整表示对应不同输出，共同后端或输入完整性假设中至少有一项失效。
+
+\sectionword{可对一个未测变换族统一使用的充分条件}
+令 $\mathcal H$ 是指定的变换族。所有分数与符号先按群作用对齐。后端只看 $\phi$，把拒答也作为第五个候选项。对每一原本答对的 $x$，设真项 $y_*$ 与每个竞争项 $k$ 的分差 $m_k(x)$ 对表示是 $B_k$-Lipschitz。若已经证明
+\[
+ \sup_{g\in\mathcal H}\|\phi(gx)-\phi(x)\|\le D(x),\qquad
+ m_k(x)>B_kD(x)\quad(\forall k\ne y_*),
+\]
+则任一 $g\in\mathcal H$ 都保持原答案。证明只需把每个分差的最大减小量扣去。若每个分数为 $B$-Lipschitz，可取 $B_k=2B$。若拒答使用独立阈值，必须另外保护它的阈值余量。
+
+\bluebox{同理，若两个已对齐的选择分数向量逐项误差不超过 $\epsilon_s$，且原分差大于 $2\epsilon_s$，唯一胜者保持不变。这个条件只保证选槽。要保证最后的 $J$，仍须检查后续输入、答案和拒答规则。}
+
+\Page{28}{用独立校准推断未测组合}{逐槽条件与路径上界}
+\dense
+固定一名读者和一组事先选定的基本变换。对每个槽 $j$，人工生成该槽为目标的展示，其他可见字段按第 02 页独立抽取。用相同种子比较相邻两端。记
+\[
+ e_h(j)=\Pp(C(x)=1,\ C(hx)=0\mid j),\qquad A(j)=\Pp(C(x)=1\mid j).
+\]
+这里可以单独校准干净集合以外的槽。所有基本变换的校准数据与待预测的新题独立，期间不改变读者。
+
+\sectionword{定理 8　组合可以从沿途条件转败率获得保证}
+对尚未测量的 $g=h_\ell\cdots h_1$，设 $j_0=j,\ j_i=\pi_{h_i}(j_{i-1})$。其有向转败率满足
+\[
+ \boxed{J_g\le \frac1b\sum_{j\in S}
+        \min\left\{A(j),\,\sum_{i=1}^{\ell}e_{h_i}(j_{i-1})\right\}.}
+\]
+\emp{证明。} 任一初对终败路径至少有一步从正确到失败。固定起始槽后，群作用将每一步的可见输入分布准确送到下一个槽的校准分布。用并集界并平均起始槽即可。步骤无需相互独立。若有多个合法分解，可用最小上界。若预测随机混合的变换，按相应权重求平均。\sq
+
+\sectionword{保留三态联合表还能收紧}
+设路径上第 $i$ 步的三态联合表为 $P_i(a,b')$，前后边际须相接。引入流量 $0\le X_i(a,b')\le P_i(a,b')$，表示最初答对的题在这条边上的质量。第一步只取 $\C$ 行且取满。每层入流等于对应状态的出流。最后一层流向 $\W,\RR$ 的质量分别是 $L_g,\loss_g$。最大化或最小化其和给出仅凭相邻表的锐界。
+
+证明是把路径分成原本答对和原本失败两群。每群分别按各层流量的条件分布递推，就得到相应联合过程。若同一函数在群关系下还要满足其他一致性，这个可行域只会变小。
+
+\aside{若校准只给出所有槽等权的平均 $\bar e_h$，则还可用 $J_g\le\min(A,\beta^{-1}\sum_i\bar e_{h_i})$。因任一步的起始槽在 $b$ 个地址上均匀，对全槽均匀分布的密度至多为 $1/\beta$。}
+
+\Page{29}{经验保证止于哪些条件}{有限分布、可移植假设与不可行反例}
+\dense
+\sectionword{一次真正独立于终点计算的人工校准}
+取三槽、$S=\{1\}$，$h=(12), k=(23)$，目标是未测的 $kh$。共用整数种子 $0,\ldots,99$。命中时默认答真值。当种子为 0 且目标在 2 或 3 时答真值加一。当种子为 1 或 2 且目标在 3 时拒答。先分别在两个独立的展示空间数相邻转移，每行各有 $4\cdot4^3\cdot100=25\,600$ 个等权单元。
+{\tabstart\begin{tabularx}{\linewidth}{@{}lYYYY@{}}
+\toprule 校准步骤 & $\C\C$ & $\C\W$ & $\C\RR$ & $\W\W$\\\midrule
+从 1 用 $h$ & $0.99$ & $0.01$ & 0 & 0\\
+从 2 用 $k$ & $0.97$ & 0 & $0.02$ & $0.01$\\\bottomrule
+\end{tabularx}\par}
+只用两行，得 $J_{kh}\le0.03$。另计算终点检查，得 $L=0.01,\loss=0.02$，上界恰好取等。这里对有限分布逐项求和，没有抽样误差。
+
+\sectionword{只在第 1 槽测两个基本变换则无法推断}
+两名等预算读者均能读到目标。一名恒对，另一名仅在第 3 槽答真值加一。在第 1 槽对 $h,k$ 单独测量，全部输出完全一致。$kh$ 却把目标送到第 3 槽，两个 $J_{kh}$ 分别为 0 和 1。即使对起始分布无限重复，也没有小于 1 的普遍上界。
+
+\sectionword{随机校准的置信保证}
+预先列出 $N$ 个“步骤、槽位”组合，每个组合各抽 $M$ 个独立单元。概率至少 $1-\alpha$ 时，各 $e$ 同时不超过 $\widehat e+\sqrt{\log(N/\alpha)/(2M)}$，截断到 1。代入第 28 页就能在同一事件上保护所有覆盖到的组合。若只在观察零次转败时给紧界，可用 $1-(\alpha/N)^{1/M}$，否则取 1。两个组合各 400 次均为零时，95\% 同时上界相加为 $0.01836$（向上舍入）。这是假设计数。
+
+\bluebox{\emp{余量与抽样须分开。} 若另有证明表明第 27 页的包络对目标族成立，例外概率至多 $\eta$，且目标题分布 $Q$ 对校准分布 $P$ 满足 $Q(B)\le cP(B)$，则族内任一 $J_g\le\eta+cP(B)$。$B$ 是原对且余量不足的事件。此时才可用独立校准给 $P(B)$ 加单侧误差。未证实的 $\eta,c,D(x)$ 不能从几次零失败中推出。}
+
+\Page{30}{如何从人工表复算}{独立核验与资源口径}
+\narrow
+解压同名复算包，在该目录先分别执行 \ttt{python3 -B verify.py} 与 \ttt{python3 -B three\_slots.py}。只需 Python 3.10 或以上的标准库，请保持断言开启。再运行 \ttt{python3 -B verify\_routes.py} 及 \ttt{python3 -B estimate.py} 检查多头与评估门槛。第一条命令逐项对照 \ttt{expected.json}。第二条检查总共三槽的另一种构造。定位第 12 页例子的端点时执行
+\[
+ \text{\ttt{python3 -B identification.py 3 table3.json}} .
+\]
+\sectionword{这次实际检查的范围}
+{\tabstart\begin{tabularx}{\linewidth}{@{}lrrrY@{}}
+\toprule 指定槽模型 & 确定规则 & 不同三态表 & 点识别表 & 重建端点数\\\midrule
+两槽 & 810 & 88 & 58 & 176\\
+三槽 & 6,075 & 247 & 171 & 494\\\bottomrule
+\end{tabularx}\par}
+在固定目标层上，正址有 $3^4$ 个四态序列，其他槽各有 4 个常数猜测及拒答，正常索引有 $n$ 种，故是 $3^4 5^{n-1}n$。每个端点都由新生成的读者反算完整 27 格，逐格相等。允许依赖非目标值时，按第 11 页的条件化可将其视为这些常数猜测的混合。上述“点识别表占比”没有统计总体含义。
+
+另核对了 512 个原始配对反例单元、3,003 个三态整数耦合、230,840 个两槽四锚点分组方案，以及 $2\le n\le7$ 的 139 组 $(n,b,K)$、41,234 个去重候选列。另将两槽固定读一槽的 $2\cdot625^2$ 个旋转等变解码规则按计数合并校验。主规划用有理数单纯形法，输出可行权重并检查每一列的对偶不等式。置信算例中的对数和指数用浮点数。
+
+\sectionword{实际资源}
+2026 年 12 月 26 日，Linux x86-64，Python 3.12.16。完整新复算通过的一次，用户 CPU 12.171 秒、系统 CPU 0.113 秒、壁钟 12.294 秒，进程峰值常驻集 32,128 KiB。三槽补例、多头验证、评估算例另用 CPU 0.057、1.727、0.043 秒，壁钟 0.049、1.727、0.034 秒。四项成功运行合计 CPU 14.111 秒、壁钟 14.103 秒。前一次校验因整数 0 除以 4 得到浮点零，触发舍入误报，耗 CPU 5.762 秒、壁钟 5.782 秒，已改为有理数零。包中附原始计量记录。
+
+\aside{CPU 由子进程资源计数，壁钟由单调时钟测量。正文数字限所列计算，未把排版、查证、开发或聊天等待估成计算 CPU。本轮起点 15:02:21 UTC，末项主表核验完成于 15:47:21 UTC，跨度约 45 分钟，包含写作与核对。包内另列计量过的排版记录。可核实的是本地启动命令与解释器。上游助手模型实际启动参数、推理强度、令牌、加速器与内部推理耗时未获得可核实遥测。未做真实模型实验。}
+
+\Page{31}{理论基线与结论边界}{可点击的公开数学来源}
+\narrow
+以下原文或出版页于 2026 年 12 月 26 日核对。它们支持所列一般方法。文中各个常数、分段式与小表由本文给出证明或复算，不主张文献优先权。
+
+\sectionword{替换、归因与部分识别}
+\emp{[1]} Pearl（2009），\href{https://www.cs.columbia.edu/~blei/fogm/2020F/readings/Pearl2009a.pdf}{Causal inference in statistics: An overview}。结构方程替换保留其他机制。第 04、06 页把这个条件写成有限函数的等式与反例。
+
+\emp{[2]} Tian、Pearl（2000），\href{https://ftp.cs.ucla.edu/pub/stat_ser/R271-A.pdf}{Probabilities of Causation: Bounds and Identification}。从有限观察与反事实约束获得锐界。本文的三态、均匀错址与直接一槽约束另行推导。
+
+\sectionword{群、学习与拒答}
+\emp{[3]} Chen、Dobriban、Lee（2020），\href{https://www.jmlr.org/papers/v21/20-163.html}{A Group-Theoretic Framework for Data Augmentation}。轨道平均和同题依赖。本文使用精确有限群，同时保留干净地址子集。
+
+\emp{[4]} Elesedy、Zaidi（2021），\href{https://proceedings.mlr.press/v139/elesedy21a.html}{Provably Strict Generalisation Benefit for Equivariant Models}。线性模型和指定规则下的收益有明确假设。Shao、Montasser、Blum（2022），\href{https://papers.neurips.cc/paper_files/paper/2022/hash/5a829e299ebc1c1615ddb09e98fb6ce8-Abstract-Conference.html}{A Theory of PAC Learnability under Transformation Invariances}，区分变换可实现性。本文给的是固定分布和有限偏移族的期望极小极大值。
+
+\emp{[5]} El-Yaniv、Wiener（2010），\href{https://www.jmlr.org/papers/v11/el-yaniv10a.html}{On the Foundations of Noise-free Selective Classification}。覆盖率和条件错误率要同时说明。本文对应该回答的题把拒答纳入二元失败。
+
+\sectionword{统计、余量与可判定性}
+\emp{[6]} Hoeffding（1963），\href{https://userpages.cs.umbc.edu/lomonaco/f08/643/hwk643/Hoeffding.pdf}{Probability Inequalities for Sums of Bounded Random Variables}。第 15、29 页用独立有界变量的单侧或双侧界。
+
+\emp{[7]} Tsuzuku、Sato、Sugiyama（2018），\href{https://proceedings.neurips.cc/paper/2018/file/485843481a7edacbfce101ecb1e4d2a8-Paper.pdf}{Lipschitz-Margin Training}。分差与扰动上界共同保证稳定。第 27 页只用基本范数不等式。\href{https://logic.kastel.kit.edu/ap/course/dcd/13-arithmetic.pdf}{Real Arithmetic 讲义，第 49--50 页}说明实闭域量词消去与可判定性，用于第 22 页的存在性算法。
+
+\bluebox{\emp{适用边界与保留问题}\quad 第 13 页固定了单一分析层、已知选槽表和一次对照。若只知道预算而不知道选槽表，不能直接使用已知表的更紧区间。旧稿附加八槽逐题方向差仍保留 $[0.24934605305,0.24935145374]$，本次未搜索或收紧。它不影响 $J$ 的任何界。旧稿及其校验值原样保留。}
+
+\end{document}

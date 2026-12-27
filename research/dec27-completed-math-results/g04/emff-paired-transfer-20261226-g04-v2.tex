@@ -1,0 +1,1559 @@
+% !TeX program = xelatex
+% emff-paired-transfer-20261226-g04-v2
+% 本文完整自足，插图用 TikZ，编译两次。无需外部数据、图片或网络。
+% 需要 XeLaTeX、fontspec、Noto Serif/Sans CJK SC、TikZ、常规 AMS/LaTeX 宏包。
+% Linux 上优先用 TTC 第 2 号简中字库。其他系统可按本地字体名称替换下一段。
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,fix-cm,booktabs,array,fontspec,xcolor,geometry,fancyhdr,tikz,hyperref}
+\geometry{left=21mm,right=21mm,top=22mm,bottom=21mm,headheight=24pt,headsep=11pt,footskip=29pt}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{
+  \setmainfont{NotoSerifCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,
+    BoldFont=NotoSerifCJK-Bold.ttc,BoldFeatures={FontIndex=2}]
+  \setsansfont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,
+    BoldFont=NotoSansCJK-Bold.ttc,BoldFeatures={FontIndex=2}]
+}{
+  \setmainfont{Noto Serif CJK SC}
+  \setsansfont{Noto Sans CJK SC}
+}
+\setmonofont{Latin Modern Mono}[Scale=1.02]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .8pt
+\definecolor{Ink}{HTML}{152D43}
+\definecolor{Pine}{HTML}{05665F}
+\definecolor{Copper}{HTML}{AD481B}
+\definecolor{Slate}{HTML}{486075}
+\definecolor{Rule}{HTML}{B1C6CE}
+\definecolor{Cloud}{HTML}{EFF5F6}
+\definecolor{Mint}{HTML}{E6F4F0}
+\definecolor{Sand}{HTML}{FBF0E7}
+\hypersetup{unicode=true,colorlinks=true,urlcolor=Pine,linkcolor=Pine,bookmarksopen=true,
+ pdftitle={固定网格上的交替阈值与导数的半阶 Hölder 条件},pdfauthor={G04},
+ pdfsubject={有理网格上的二阶锥表示、精确配对与代数证书}}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\idhere}{emff-paired-transfer-20261226-g04-v2}
+\newcommand{\chapternamehere}{结果提要}
+\fancyhead[L]{{\sffamily\color{Pine}\bfseries\small G04\quad\color{Slate}\mdseries 固定网格与导数的 Hölder 条件}}
+\fancyhead[R]{{\sffamily\small\color{Slate}\chapternamehere}}
+\fancyfoot[L]{{\ttfamily\footnotesize\color{Slate}\idhere}}
+\fancyfoot[R]{{\sffamily\footnotesize\color{Slate}私人研究笔记\quad\color{Pine}\bfseries \thepage\enspace/\enspace 54}}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.32}
+\raggedbottom
+\emergencystretch=1em
+\newcommand{\bodytype}{\fontsize{11.5}{19.1}\selectfont}
+\newcommand{\originaltype}{\fontsize{10.75}{17.4}\selectfont}
+\newcommand{\compacttype}{\fontsize{10.95}{18.1}\selectfont}
+\newcommand{\microtypehere}{\fontsize{9.35}{14.4}\selectfont}
+\newcommand{\sheet}[3]{\clearpage\renewcommand{\chapternamehere}{#1}\bodytype
+ \pdfbookmark[1]{#3}{sheet#2}
+ {\sffamily\bfseries\color{Pine}\fontsize{9.4}{13}\selectfont #2\quad / \quad #1\par}
+ \vspace{1pt}{\sffamily\color{Ink}\bfseries\fontsize{19.6}{25}\selectfont #3\par}\vspace{3pt}}
+\newcommand{\subh}[1]{\par\vspace{3pt}{\sffamily\color{Pine}\bfseries\fontsize{12.3}{17}\selectfont #1\par}\vspace{-1.5pt}}
+\newcommand{\emh}[1]{{\sffamily\bfseries\color{Pine}#1}}
+\newcommand{\rust}[1]{{\sffamily\bfseries\color{Copper}#1}}
+\newcommand{\block}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent
+ \colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+ \setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+ \bodytype #2\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\claim}[1]{\block{Mint}{#1}}
+\newcommand{\caveat}[1]{\block{Sand}{#1}}
+\newcommand{\take}[1]{\par\vfill{\color{Rule}\hrule height .6pt}\vspace{5pt}
+ {\sffamily\microtypehere\color{Slate}#1\par}}
+\newcommand{\code}[1]{{\ttfamily #1}}
+\newcommand{\rref}[2]{\href{#1}{\textsf{\bfseries #2}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Score}{\mathcal J}
+\newcommand{\tb}{\textsf}
+\newcommand{\proofmark}{{\color{Pine}\(\square\)}}
+
+\begin{document}
+\fontsize{10.75}{17.4}\selectfont\color{Ink}
+\pdfbookmark[1]{结论与范围}{start}
+{\sffamily\bfseries\color{Pine}\fontsize{10}{14}\selectfont 纯数学研究\qquad 2026 年 12 月 26 日\qquad G04 第二版\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{27}{37}\selectfont 固定网格上的交替阈值\\与导数的半阶 Hölder 条件\par}
+\vspace{6pt}
+{\sffamily\color{Slate}\fontsize{12.3}{20}\selectfont 从连续可行性到有理系数的二阶锥表示\par}
+\vspace{7pt}
+\claim{\emh{结论}\quad 给定有理网格，只用网格做一次有效预处理，就能构造一个有理系数的二阶锥系统。它对所有实数 $K\ge0$ 与 $\gamma>0$ 同时精确，包含临界等号。若有 $n$ 个区间，第一种写法只用 $O(n)$ 个三维旋转锥。第二种写法连同所有系数的二进制位数都只有输入长度的多项式量级。未证明预处理时间为多项式。}
+\subh{问题是什么}
+端点取 $-\gamma,+\gamma$，每个内点依次至少为 $+\gamma$ 或至多为 $-\gamma$。问是否存在 $f\in C^1$ 满足
+\[
+ |f'(t)-f'(s)|\le K\sqrt{|t-s|}\qquad\text{对定义域中任意两点 }s,t.
+\]
+固定横坐标与可自由移动横坐标是两个问题。本文接续旧稿第 22 页，专门解决前者的表示问题。
+\subh{两条可以分别核对的路线}
+\emh{直接判定}\quad 在一个有理单纯形上最小化显式凸函数。每个变量表示两个区间间配对的质量。最小值 $V$ 只依赖网格。精确条件为 $\gamma\le KV$。这条路线不需要先把问题变成锥。
+
+\emh{构造一个锥系统}\quad 用截断距离证明最优面上的退化方向只能产生线性变化。选取最小维数的可用面后，得到非奇异的驻点方程组。把这些方程的残差平方和在一个有理小盒中分解，即可用二阶锥精确固定临界值。为进一步控制位数，页 35–46 用嵌套子问题和有理算术程序生成系数。
+\subh{最能区分两种条件的例子}
+七个区间，$K=1$，$\gamma=33333/6250000$。一条显式曲线同时满足所有相邻两区间上的条件。全局约束却使每段必须达到的 $0.01066656$ 超过可行上界 $0.010664831$。反证只多用一条长配对。
+\subh{阅读索引}
+\begin{tabular}{@{}p{.19\linewidth}p{.30\linewidth}p{.16\linewidth}p{.26\linewidth}@{}}
+\toprule
+页 2–14 & 精确等价与锥约束 & 页 15–20 & 选面与双向证书\\
+页 21–29 & 四点和七区间例 & 页 30–34 & 算法与局部下界\\
+页 35–48 & 多项式位数证明 & 页 49–54 & 复算、锐界与验收\\
+\bottomrule
+\end{tabular}
+\take{本稿可独立阅读。全部表格均由符号或人工有理数构造。文中的“核验”指同一研究过程的证明检查及程序复算，没有独立审稿回执。}
+
+\sheet{问题与量词}{01}{把固定网格的问题写清楚}
+平移原点后取有理数 $0=t_0<\cdots<t_n=T$，记 $I_i=[t_i,t_{i+1}]$，$l_i=t_{i+1}-t_i$，$0\le i<n$。正文主情形是奇数 $n\ge3$，$\sigma_j=(-1)^{j+1}$。给定 $K\ge0,\gamma>0$，问是否存在一条实函数满足
+\[
+ \begin{gathered}
+ f\in C^1[0,T],\qquad f(0)=-\gamma,\quad f(T)=\gamma,\\
+ \sigma_j f(t_j)\ge\gamma\quad (0<j<n),\\
+ [f']_{1/2}:=\sup_{s\ne t}\frac{|f'(s)-f'(t)|}{\sqrt{|s-t|}}\le K.
+ \end{gathered}\tag{P}
+\]
+不另加导数值界、单调性、额外取值盒或自由移动节点。每个内部不等号都是闭的。超过指定幅度是允许的。$n=1$ 时直线总可行。后文也给出任意预定内部符号和偶数 $n\ge2$ 的处理。
+\subh{判据与表示分别指什么}
+\emh{精确判据}\quad 输出只依赖网格的实数 $V>0$ 的有限定义，使任意 $K,\gamma$ 都有
+\[
+ (\mathrm P)\ \ \Longleftrightarrow\ \ \gamma\le K V.
+\]
+因此 $K_{\min}=\gamma/V$。我们还给出 $K<K_{\min}$ 时的严格不可行证书，以及 $K\ge K_{\min}$ 时的有限曲线证书。
+
+\emh{有效构造的单个锥系统}\quad 有一个终止算法，只读网格与内部符号，写出有理矩阵和有理向量。对每个 $K,\gamma$，把这两个数置入同一组仿射式，检验是否存在辅助变量使所有线性式和旋转锥成立。使用
+\[
+ {\cal Q}=\{(x,y,z):x,y\ge0,\ z^2\le xy\}.
+\]
+这等价于 $\|(2z,x-y)\|_2\le x+y$。系统不把未知真实临界值作为系数，也不读取待判的 $K,\gamma$ 来挑选分支。
+\caveat{\rust{计量约定}\quad 锥数、变量数、仿射矩阵的标量位置数、这些位置存储的二进制位数，以及构造时间是不同指标。页 14 解决前三项。页 46 的第二个构造也控制第四项，第五项仍待研究。不能由锥数少推断一般浮点求解器能判断临界等号。}
+\take{只有当 $K>0$ 时才需除以 $K$。若 $n\ge2$ 且 $K=0$，端点迫使曲线为直线，任一内点都在开区间 $(-\gamma,\gamma)$ 内。}
+
+\sheet{连续问题的对偶}{02}{端点、内部不等式和误差方向}
+\compacttype
+设 $K>0$，置 $v=\gamma/K$，$L(t)=2t/T-1$。写成
+\[
+ f(t)/K=vL(t)+\int_0^t g(x)\,dx,\qquad
+ g\in\mathcal B:=\{g:[g]_{1/2}\le1,\ \textstyle\int_0^T g=0\}.
+\]
+集合 $\mathcal B$ 凸且紧。确实，零均值与模度给出 $|g|\le\sqrt T$，公共模度给出等度连续，一致极限保持两个条件。对 $1\le j<n$ 写
+\[
+ b_j=1-\sigma_j L(t_j)>0,\qquad
+ A_j(g)=\sigma_j\int_0^{t_j}g,\qquad
+ \Lambda=\{\mu\ge0:\textstyle\sum_j b_j\mu_j=1\}.
+\]
+内点要求恰为 $A_j(g)\ge v b_j$。于是有精确对偶
+\claim{\[
+ V=\max_{g\in\mathcal B}\min_j A_j(g)/b_j
+   =\min_{\mu\in\Lambda}\max_{g\in\mathcal B}\int_0^T h_\mu(x)g(x)\,dx,\quad h_\mu=\sum_j\mu_j\sigma_j(\one_{[0,t_j]}-t_j/T).
+ \tag{1}
+\]}
+\emh{证明}\quad 每个 $\mu$ 给出加权上界。反过来，若 $v$ 超过左侧最大值，紧凸集 $\{(A_j(g))_j:g\in\mathcal B\}$ 与闭凸集 $vb+\RR_+^{n-1}$ 分离。用最近点连线严格分离，法向量朝后者故非负。除以它与 $b$ 的内积即得一个 $\mu\in\Lambda$，使右侧不超过某个严格小于 $v$ 的数。令 $v$ 下降至左值。两侧连续极值都取到。\proofmark
+
+$V$ 严格为正。取通过指定正负一的插值多项式。它的导数有有限半阶模度，按正比例缩小即可。$V$ 有限则由紧性得到。式 (P) 包含等号处的解。
+\subh{分段常值密度的两个恒等式}
+记 $h_i$ 是 $h_\mu$ 在 $I_i$ 内部的常值。则
+\[
+ \sum_i l_i h_i=0,\qquad h_{j-1}-h_j=\mu_j\sigma_j .
+\]
+反之给定跳跃和零均值，就唯一恢复 $h$。取任意原始最优解 $g_*$ 和对偶最优解 $\mu_*$，必有 $\int h_{\mu_*}g_*=V$。因而 $u=g_*+2V/T$ 是同一线性泛函在所有半阶模度不超过 1 的函数上的最大点。加常数不改变积分。
+\take{这一步的分离只在有限维空间进行。即使某些内点约束有严格余量，零乘子的情形也已包括在内。}
+
+\sheet{连续问题的对偶}{03}{严格交替时，对偶的符号由网格次序决定}
+本页取奇数 $n$ 及严格交替的内部要求。式 (1) 中每个最优密度都满足
+\[
+ (-1)^i h_i\ge0,\qquad 2\sum_i|h_i|=1. \tag{2}
+\]
+\subh{先证明正块上的凹性}
+记 $S_-$ 为所有 $h_i<0$ 的闭区间之并。$h$ 非零且均值为零，两个符号的集合都非空。对上页的最优 $u$，令
+\[
+ U(x)=\min_{y\in S_-}\bigl(u(y)+\sqrt{|x-y|}\bigr).
+\]
+平方根距离满足三角不等式。所以 $U\ge u$、$[U]_{1/2}\le1$，且在 $S_-$ 上相等。若在某个正密度区间内部严格变大，连续性就使积分严格增加，矛盾。故在连续正块上 $U=u$。每个 $y$ 在正块外或其边界，所取函数对 $x$ 凹，下确界仍凹。负块同理为凸，在左端开始的负块上还非减，在右端结束的负块上非增。
+
+\subh{用三个相邻平均值排除错误符号}
+由原始最优曲线的交替值，$(-1)^i\int_{I_i}u\ge2V>0$。若内部奇数位 $i$ 有 $h_i>0$，则两邻位由跳跃条件均有 $h\ge h_i>0$。在两侧区间各取一个 $u>0$ 的点，凹性迫使中间区间全部为正，与负平均值矛盾。内部偶数位 $h_i<0$ 同理排除。
+
+若 $h_0<0$，则 $h_1\le h_0<0$，非减性与先正后负的平均值相矛盾。末端情形由左右反射得到。允许 $h_i=0$。
+\subh{归一化与逆向构造}
+令 $p$ 为穿过交替值 $(-1)^{j+1}$ 的折线。分部求和得
+\[
+ 1=\sum_j\mu_j b_j=\int h(p'-L')=\int hp'=2\sum_i(-1)^i h_i.
+\]
+反过来，只要 $h$ 零均值并满足 (2)，取 $\mu_j=\sigma_j(h_{j-1}-h_j)\ge0$，就恢复 $\Lambda$ 中的元素。因此只在这些符号下取最小值仍然精确。\proofmark
+\take{这里只在最优对偶中排除了错误符号。原始函数在整段上的导数未必同号。相邻单元的正负平均值也不能替代那个全局模度条件。}
+
+\sheet{区间配对}{04}{配对量给出完整的有限变量}
+\compacttype
+对零均值 $h$，取质量分布 $h_+(x)\,dx$ 和 $h_-(x)\,dx$，其中 $h_\pm=\max(\pm h,0)$。把前者每份质量送到后者，单位费用为 $d(x,y)=\sqrt{|x-y|}$。在所有两边分布已定的非负配对测度 $\pi$ 上，
+\[
+ \max_{[g]_{1/2}\le1}\int hg
+ =\inf_{\pi}\int d(x,y)\,d\pi(x,y). \tag{3}
+\]
+这是 Kantorovich--Rubinstein 对偶在这里的形式。
+\subh{由有限线性规划直接得到 (3)}
+左侧总给出下界，因为 $g(x)-g(y)\le d(x,y)$。先把所有质量压到细分网格的各段代表点。有限运输线性规划的对偶约束为 $a_x+b_y\le d(x,y)$。由有限线性规划强对偶，最小费用就是最大加权势之和。置 $g(z)=\min_y(d(z,y)-b_y)$，则 $g(x)\ge a_x$、$-g(y)\ge b_y$ 且模度合格，故有限两值相等。
+
+若小段长度至多为 $\epsilon$、单边总质量为 $M$，任一模度合格函数给出的积分变动至多 $2M\sqrt{\epsilon}$。配对可向代表点推送，也可把每项按两侧原小段的条件分布独立摊回。两向费用偏差均至多 $2M\sqrt{\epsilon}$。令 $\epsilon\downarrow0$ 即得 (3)。下文会直接构造取到最小值的配对。
+\subh{严格交替时只需一条归一化}
+对每个偶数 $i$、奇数 $j$，以 $m_{ij}\ge0$ 表示从 $I_i$ 送往 $I_j$ 的质量。记
+\[
+ a_i=\frac{\sum_j m_{ij}}{l_i},\qquad b'_j=\frac{\sum_i m_{ij}}{l_j}.
+\]
+则 $h_i=a_i$、$h_j=-b'_j$。以后不再用页 3 的 $b_j$ 时，把 $b'_j$ 简写为 $b_j$。零均值自动成立。(2) 恰好变为
+\claim{\[
+ \mathcal P=\left\{m\ge0:\ 2\sum_{i\ {\rm 偶},\, j\ {\rm 奇}}
+                 (1/l_i+1/l_j)m_{ij}=1\right\}.\tag{4}
+\]}
+每个满足 (2) 的 $h$ 都有这样的配对，例如取两边分布的乘积再除以单边总质量。对给定 $m$，下面求行列边际在每个区间均匀时的最低费用 $C(m)$。
+\take{因此原始的精确临界值为 $V=\min_{m\in\mathcal P} C(m)$。有 $O(n^2)$ 个候选变量。配对间可嵌套，不能事先删掉距离长的配对。}
+
+\sheet{区间配对}{05}{同侧从近到远，逐对算出费用}
+对正质量边 $e=(i,j)$，记 $G_e$ 为两闭区间的最近距离，即中间完整区间的长度和。分别站在供给区间 $I_i$ 和需求区间 $I_j$ 上，各自面向另一端。每个区间的左侧、右侧分开处理。
+\subh{两端的前缀质量}
+设 $A_e$ 为第 $i$ 行中目标严格位于 $i,j$ 之间的质量和。$B_e$ 为第 $j$ 列中来源严格位于 $i,j$ 之间的质量和。只需同一侧、较近的配对。设
+\[
+ r_e=\frac{a_i b_j}{a_i+b_j},\qquad
+ D_e=G_e+\frac{A_e}{a_i}+\frac{B_e}{b_j},\qquad
+ E_e=D_e+\frac{m_e}{r_e}.
+\]
+若 $m_e=0$，整条边的费用置零，跳过所有除法。
+\begin{center}
+\begin{tikzpicture}[x=1.00cm,y=1cm,font=\sffamily\small]
+ \fill[Cloud] (0,0) rectangle (4.2,.47);
+ \fill[Cloud] (7.9,0) rectangle (12,.47);
+ \fill[Pine] (1.5,0) rectangle (3.4,.47);
+ \fill[Copper] (9,0) rectangle (10.3,.47);
+ \draw[Ink] (0,0) rectangle (4.2,.47) (7.9,0) rectangle (12,.47);
+ \draw[Ink,<->] (4.2,.23)--(7.9,.23) node[midway,above] {$G_e$};
+ \node[Slate,below] at (3.8,0) {$A_e/a_i$}; \node[Slate,below] at (8.45,0) {$B_e/b_j$};
+ \node[Pine,below] at (1.6,0) {$m_e/a_i$}; \node[Copper,below] at (10.6,0) {$m_e/b_j$};
+ \draw[Pine,thick] (3.4,.47)--(3.4,.90)--(9,.90)--(9,.47);
+ \draw[Copper,thick] (1.5,.47)--(1.5,1.48)--(10.3,1.48)--(10.3,.47);
+ \node[Pine,fill=white] at (6.1,.90) {$D_e$};
+ \node[Copper,fill=white] at (6.1,1.48) {$E_e$};
+\end{tikzpicture}
+\end{center}
+{\microtypehere\color{Slate}图 1\quad 画的是 $i<j$。两块颜色较深的部分按从近端向远端的同一质量参数配对。反过来时将图左右反射。\par}
+\subh{一个能同时实现所有配对量的安排}
+从两边界向各自区间内部量距离。对 $0\le s\le m_e$，取 $(A_e+s)/a_i$ 与 $(B_e+s)/b_j$。两边按前缀依次排满。每行或列的左右两侧消耗的长度和就是该区间总长。于是每条边逐点距离为 $D_e+s/r_e$。
+\claim{\[
+ C(m)=\sum_{e:m_e>0}\int_0^{m_e}\!\sqrt{D_e+s/r_e}\,ds
+     =\frac23\sum_{e:m_e>0}r_e(E_e^{3/2}-D_e^{3/2}).\tag{5}
+\]}
+该式连续，包括零质量边。正边各项连续，消失边的绝对贡献不超过 $\sqrt T m_e$，有限项可逐项取极限。下一步证明 (5) 在固定配对量的所有安排中最优。
+\take{左右两边使用同一个质量参数，横向长度可以不同。直接把质心距离代进平方根通常只得到上界。}
+
+\sheet{区间配对}{06}{把平方根拆成一族截断距离}
+\compacttype
+对任意 $x\ge0$，在 $r=x$ 分开积分可验
+\[
+ \sqrt x=\int_0^\infty\min(x,r)\,\frac{dr}{4r^{3/2}}.
+\]
+下面以 $r>0$ 表示截断尺度，带下标的 $r_e$ 仍是式 (5) 中的量。一个“端” $p$ 指行或列的一个方向。其密度 $c_p$ 是该行的 $a_i$ 或该列的 $b_j$。一条边连接两个端，记为 $p(e),q(e)$。
+\subh{固定尺度的凸问题}
+令 $0\le z_e\le m_e$ 为按实际距离付费的质量，剩下的按 $r$ 付费。写 $N_p=\sum_{e\ni p}z_e$。定义
+\claim{\[
+ F_r(m)=\min_{0\le z\le m}
+ \left\{r\sum_e(m_e-z_e)+\sum_e G_e z_e+\sum_p \frac{N_p^2}{2c_p}\right\}.\tag{6}
+\]}
+若 $c_p=0$，必有 $N_p=0$，该项计零。在一端密度至多 $c_p$ 时，最靠近边界的 $N_p$ 份质量占据 $[0,N_p/c_p]$，距离积分最小为 $N_p^2/(2c_p)$。这是因为将这段内的空缺用外部同量部分填上只会缩短距离。因此任何实际安排的截断费用至少为 (6)。
+
+平方除以正变量是凸函数，由加权平方和不等式可直接验证。混合两套可行的 $(m,z)$ 仍可行，由此 $F_r$ 凸。独立给定一个 $z$ 时，先把各端近质量排满，再把余下质量放到中间即可实现相应的付费选择。实际取较小费用只会更低。
+\subh{所有尺度共用同一个安排}
+在式 (5) 的安排中，选取
+\[
+ z_e(r)=\min\bigl(m_e,\max(0,r_e(r-D_e))\bigr),\qquad
+ Q_p(r)=N_p(r)/c_p ,
+\]
+零边或零端置零。$Q_p$ 就是该端按真实距离付费的覆盖长度。沿同一端由近到远，正边的距离段 $[D_e,E_e]$ 内部不交。因为从前边 $e$ 到后边 $f$，本端的起始位置已移到前边末尾，且 $G_f-G_e$ 至少为前边另一端所在区间的全长。
+\take{因此任一尺度下，每端实际付费的质量连成贴边的一段。本页给出下界和候选安排，下一页用一阶条件证明两者在所有尺度上同时相等。}
+
+\sheet{区间配对}{07}{逐边检查，并覆盖任意预定符号}
+\compacttype
+对正边 $e$，式 (6) 的目标对 $z_e$ 的导数为
+\[
+ H_e=G_e+Q_{p(e)}+Q_{q(e)}-r .
+\]
+若 $0<z_e<m_e$，两端较近的边都已付满，较远的都未开始。因 $D_e+z_e/r_e=r$，所以 $H_e=0$。
+\subh{两个边界情形}
+\emh{尚未开始}\quad 若 $z_e=0$ 且两端较近边都已付满，则 $H_e=D_e-r\ge0$。否则从一端 $p$ 取首条尚未付满的较近边 $f$。记 $l$ 为 $f$ 对面区间长度。由该边的截断公式，$r\le G_f+Q_p+l\le G_e+Q_p$，仍有 $H_e\ge0$。
+
+\emh{已经付满}\quad 若 $z_e=m_e$ 且两端较远边都未开始，则 $H_e=E_e-r\le0$。否则取一端 $p$ 最后一条已经开始的较远边 $f$。$r\ge G_f+Q_p$，而 $G_f\ge G_e+l$，此处 $l$ 为 $e$ 对面区间长度。因此 $H_e\le0$。
+
+三种符号正是凸函数在盒上达到最小值的一阶条件。每端近质量都贴边，费用下界同时取等，故
+\[
+ C(m)=\int_0^\infty F_r(m)\frac{dr}{4r^{3/2}} .\tag{7}
+\]
+由此也证得 $C$ 的凸性。还可用恒等式
+\[
+ F_r(m)=r\sum_e m_e+\sum_e m_e\min(0,H_e)
+                  -\tfrac12\sum_p c_p Q_p^2 .\tag{8}
+\]
+它来自 $\sum_e z_e H_e=\sum_e m_e\min(0,H_e)$。零边不贡献任何项。
+\subh{任意内部符号，含偶数个区间}
+此时保留式 (1)，允许 $i\ne j$ 的全部有向边，定义 $a_i,b_i$ 为行和、列和分别除以 $l_i$。用下述有理多面体替换式 (4)
+\[
+ m\ge0,\quad\mu\in\Lambda,\quad a_i-b_i=h_{\mu,i},\qquad
+ \sum_e m_e\le T/\min_j b^{\rm node}_j .
+\]
+这里 $b^{\rm node}_j=1-\sigma_j L(t_j)$。任一安排的费用支配 $\int h_\mu g$。反向只配对 $h_\mu$ 的正负部分即可，质量上界由 $|h_{\mu,i}|\le1/\min b^{\rm node}_j$ 得到。式 (5) 至 (8) 仍成立，行、列各按自己的方向分配。
+\take{主情形可始终使用单纯形。一般情形中 $\mu$ 也可由 $a_i-b_i$ 的跳跃直接消去，所以优化变量只需 $m$。}
+
+\sheet{最优配对}{08}{为何只需线性多条正边}
+对主情形，正质量的区间只可能是供给或需求。对任意内部符号的扩展，也可证明最优解处两者不会同时出现。
+\subh{同一区间的供需不能重叠}
+若 $a_i,b_i>0$，在 $I_i$ 取共同的正密度 $\min(a_i,b_i)$。式 (5) 的安排给出流入该部分的来源 $x$，和从该部分送出的目的地 $z$。按中间位置 $y$ 对齐，把这两份相同质量直接从 $x$ 送到 $z$。除零测集外，$x\ne y$、$y\ne z$，严格有
+\[
+ \sqrt{|x-z|}<\sqrt{|x-y|}+\sqrt{|y-z|}.
+\]
+新安排仍然对所有模度合格函数给出上界，因为净密度没变。即使出现同区间内部的直接运送，这个上界仍适用。严格降低费用与式 (1) 及原安排费用为 $V$ 矛盾。
+\subh{交错端点的两种交换}
+若 $i<j<k<l$ 且有正边 $ik$ 与 $jl$，从中各抽相同正质量，任意对齐其配对。对四个按序落在各自内部的点 $x<y<z<w$，原费用为 $\sqrt{z-x}+\sqrt{w-y}$。
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=1.02cm,font=\sffamily\small]
+\foreach \ox/\lab in {0/原配对,4.7/嵌套,9.4/分开}{
+ \begin{scope}[shift={(\ox,0)}]
+ \draw[Rule] (0,0)--(3,0);
+ \foreach \x/\s in {0/i,1/j,2/k,3/l}{\fill[Ink] (\x,0) circle(1.9pt);\node[below] at (\x,0){$\s$};}
+ \node[Slate] at (1.5,-.76){\lab};
+ \end{scope}}
+ \draw[Copper,thick] (0,0) to[bend left=58] (2,0) (1,0) to[bend left=58] (3,0);
+ \draw[Pine,thick] (4.7,0) to[bend left=48] (7.7,0) (5.7,0) to[bend left=50] (6.7,0);
+ \draw[Pine,thick] (9.4,0) to[bend left=50] (10.4,0) (11.4,0) to[bend left=50] (12.4,0);
+\end{tikzpicture}
+\end{center}
+若 $i,j$ 同类，改为 $il,jk$。新两距离之和不变，但两者更不均，严格凹性使费用和严格减小。若 $i,j$ 异类，改为 $ij,kl$，两距离分别缩短。两种交换都保持边际，均与最优性矛盾。
+\subh{计数}
+将各编号沿凸多边形顺排，画出正边就不会交错。补齐边界并三角剖分后共 $2n-3$ 条边，故正边数 $s\le2n-3$。$n=2$ 直接成立。此处只是在得到最优解后计数，未假设预先知道哪些边存在。
+\take{允许长边包含短边。七区间反例中的长边正是这种情形。非交错结构也可与文献中的一维严格凹费用最优运输比较。}
+
+\sheet{二阶变化}{09}{曲率为零会强迫哪些量保持不变}
+\compacttype
+固定可行多面体的一个面，在相对内部取 $m$，沿该面的平行方向 $d$ 写 $m(t)=m+td$。除恒为零的边外，其余边均严格为正。式 (5) 在面内为实解析函数。事实上 $E_e>0$，$D_e$ 若在内点为零，只可能是 $G_e=0$ 且两个非负前缀在整个面上为零，此项可恒置零。
+\subh{先在一个固定截断尺度上求导}
+去掉有限个端值 $D_e,E_e$。对余下任意固定 $r>0$，在 $t=0$ 的一个邻域内，每条边是未开始、部分付费或已经付满，状态不变。用点号表示对 $t$ 的导数。由 (6) 得
+\[
+ \frac{d^2}{dt^2}F_r(m(t))\bigg|_{t=0}
+       =\sum_{p:c_p>0} c_p\,\dot Q_p(r)^2. \tag{9}
+\]
+因为两端状态的 $z_e$ 是仿射的，部分付费边的偏导 $H_e=0$，所以链式法则中乘 $\ddot z_e$ 的项全部消失。对 $N^2/(2c)$，剩余二次型为 $(\dot N-Q\dot c)^2/c$。
+\subh{再回到平方根费用}
+对称二阶差商由凸性非负。对 (7) 用 Fatou 引理，得到
+\claim{\[
+ d^\top\nabla^2 C(m)d\ \ge\
+ \int_0^\infty \sum_{p:c_p>0} c_p\,\dot Q_p(r)^2
+                     \frac{dr}{4r^{3/2}} .
+ \tag{10}
+\]}
+这里 Hessian 只在面的坐标中解释。这个方向的不等式足够用，无需把求导与奇异端点积分直接交换。
+\subh{从几乎处处到每条仿射段}
+若左端为零，所有正端的 $\dot Q_p$ 都几乎处处为零。$Q_p$ 关于 $r$ 是连续分段仿射函数。在边 $e=(i,j)$ 的开区间 $D_e<r<E_e$，行端满足
+\[
+ Q_p=\frac{A_e}{a_i}+\frac{b_j}{a_i+b_j}
+          \left(r-G_e-\frac{A_e}{a_i}-\frac{B_e}{b_j}\right).
+\]
+列端交换两侧。每个这样的区间都有正长度，所以关于 $r$ 的一次系数和常数项对 $t$ 的导数都为零。相邻区间间的非空平台也同样成立。
+\take{关键逻辑是零二阶变化推出整个覆盖长度函数不动。只检查密度的一组数值，或只检查有限个任意选定的尺度，都不足以给出这一步。}
+
+\sheet{二阶变化}{10}{退化方向是直线，最小可用面上没有退化}
+\subh{命题 A\quad 面内的刚性}
+若在相对内点 $m$ 处有 $d^\top\nabla^2 C(m)d=0$，则 $C$ 沿该面内穿过 $m$、方向为 $d$ 的整条弦是仿射函数。
+
+\emh{证明}\quad 在相对内部的整段参数 $t$ 上，正边不消失。上页关于 $r$ 的斜率导数为零，给出
+\[
+ \dot a_i/a_i=\dot b_j/b_j=\kappa_e
+ \quad\Rightarrow\quad
+ a_i(t)=a_i(0)(1+t\kappa_e),\quad
+ b_j(t)=b_j(0)(1+t\kappa_e).
+\]
+所以斜率恒定。截距是仿射函数除以共同因子 $1+t\kappa_e$，只要在零点导数为零就恒定。每段平台值是某个前缀除以本端密度，同理恒定。
+
+还须排除原本长度为零的平台忽然打开。以行端的相邻两条正边 $e,f$ 为例，$e$ 较近，另一端的长度和密度记为 $l_j,b_j$，$f$ 的另一端密度为 $b_k$。平台宽度等于
+\[
+ D_f-E_e=(G_f-G_e-l_j)
+       +\frac{b_j l_j-B_e-m_e}{b_j}+\frac{B_f}{b_k}.
+\]
+三项都非负。若和为零，则第一项为零，后两项的非负仿射分子在整个面上恒为零。列端同理。最初平台若为空，用 $D_e=0$ 的论证即可。
+
+于是固定 $r$ 后，$Q_p(r;t)$ 只能取有限组与 $t$ 无关的仿射式在 $r$ 的值。截断公式又使它关于 $t$ 连续，故整段恒定。代回 (8)，$F_r$ 对 $t$ 仿射。由 (7) 及端点连续性得到结论。\proofmark
+\subh{命题 B\quad 可用的非奇异驻点}
+取一个含全局最优点、且没有真子面再含全局最优点的面 $P_*$。它存在，因为可行多面体紧且面数有限。其上每个最优点都在相对内部，故切向梯度为零。
+\claim{在 $P_*$ 的仿射坐标中，最优点唯一，Hessian 正定。零维时只需直接代入。}
+若有零方向，命题 A 及驻点性使整弦最优，可走到真子面，矛盾。若有两个最优点，凸性使连接段最优，又会有零方向。\proofmark
+\take{这里不要求原多面体上的最优点唯一，也不要求严格互补。只需在可以保留最优值的面中选取一个不能再缩小的面。}
+
+\sheet{代数化}{11}{将驻点压缩成非奇异二次方程组}
+\compacttype
+假定已选出 $P_*$，后面给出不列举组合类型的选法。仅保留 $s$ 条正边。由有理消元写 $m=m^0+Bz$，其中 $B$ 满列秩，$z\in\RR^k$，$k\le s$。所有被消去的坐标、行列和及前缀都可由仿射式表示。
+\subh{只对正量取倒数和平方根}
+用式 (5) 计算 $C$。每条边需固定数量的加、乘、取倒数和正平方根运算。$D_e\equiv0$ 时跳过该根。关于 $m_e,A_e,B_e,a_i,b_j$ 的偏导也只需固定数量的运算。例如
+\[
+ d C_e=\tfrac23(E_e^{3/2}-D_e^{3/2})\,d r_e
+                  +r_e(\sqrt{E_e}\,dE_e-\sqrt{D_e}\,dD_e).
+\]
+将它们按仿射系数相加，即得全部 $k$ 个驻点式 $\nabla_z C=0$。每个式子可以稠密，式子数量仍为线性。另设输出坐标 $v_*=C$。
+
+\subh{每个方程只保留一个平方}
+把 $xy$ 改写为 $\big((x+y)^2-(x-y)^2\big)/4$，用两个新变量保存平方。对倒数 $y=1/x$ 使用 $xy=1$。对正根使用 $y^2=x$，在真根附近保留正分支。引入辅助变量时总是同步增加同样数目的方程。于是得到方阵系统
+\claim{\[
+ F_i(X)=\beta_i+\ell_i(X)+\varepsilon_i u_i(X)^2=0,\quad
+ 1\le i\le d,\qquad\varepsilon_i\in\{-1,0,1\} .\tag{11}
+\]
+其中 $\ell_i,u_i$ 是有理线性形式，$d=O(s+1)$。仿射平方中的常数可以先展开并入前两项。}
+\emh{非奇异性}\quad 计算式按顺序排列。给定 $\dot z$，每个中间量的微分唯一。平方根的系数 $2y$ 与倒数的系数 $x$ 都非零，乘法改写的额外平方也唯一。若整个微分为零，最后的驻点行给出 $\nabla_z^2 C\,\dot z=0$。故 $\dot z=0$，其余微分全零。这就证明真根 $X_*$ 的 Jacobian 可逆。\proofmark
+
+若 $P_*$ 是点，有理消元直接给出 $m$，同样的计算式只保留费用输出，无驻点行。一般内部符号时先把 $\mu$ 消去即可。
+\take{式 (11) 的其他实根可能来自负平方根或面外延拓。下一步会局部隔离需要的这一根。绝不能仅凭把等号改成凸不等号来消除错误分支。}
+
+\sheet{二阶锥构造}{12}{非奇异实根的有理锥表示}
+\compacttype
+本页的引理也适用于任何形如 (11) 的有理系统。令 $P(X)=\sum_i F_i(X)^2$。在真根处，
+$\nabla^2 P(X_*)=2F'(X_*)^\top F'(X_*)\succ0$。
+取充分近的有理中心 $c$，写 $X=c+h$，则
+\[
+ F_i(c+h)=f_i+L_i(h)+\varepsilon_i u_i(h)^2,\qquad
+ H(h)=\sum_i\bigl[L_i(h)^2+2f_i\varepsilon_i u_i(h)^2\bigr]\succ0 .
+\]
+$H$ 是 $P(c+h)$ 的二次部分。每个 $\varepsilon_i\ne0$ 的三次项按下式拆分，省略自变量 $h$，
+\[
+ 2\varepsilon_i L_i u_i^2=
+ \tfrac13[\varepsilon_i(L_i+u_i)]^3+
+ \tfrac13[\varepsilon_i(L_i-u_i)]^3+
+ \tfrac23[-\varepsilon_i L_i]^3 .
+\]
+把右侧全体项写作 $\sum_j\alpha_j z_j^3$，$\alpha_j>0$。取小的有理数 $\delta>0$，使
+\[
+ H_0=H-3\delta\sum_j\alpha_j z_j^2\succ0.
+\]
+选含真根的有理盒 $\|h\|_\infty\le\rho$，使 $\rho\|z_j\|_1\le\delta$，这里取线性形式的系数范数。用有理 $LDL^\top$ 分解得到 $H_0=\sum_r d_r L'_r(h)^2$，$d_r>0$。
+\claim{\[
+ P(c+h)=A(h)+\sum_r d_r L'_r(h)^2
+       +\sum_j\alpha_j(z_j(h)+\delta)^3
+       +\sum_{\varepsilon_i\ne0}u_i(h)^4 . \tag{12}
+\]
+其中 $A=\sum_i(f_i^2+2f_iL_i)-\sum_j\alpha_j(3\delta^2z_j+\delta^3)$ 为仿射式。}
+\subh{闭式锥约束}
+把 (12) 中每个幂替换为单独上界 $w$，要求替换后的总和 $\le0$。二次幂用 $x^2\le w$。三次幂的底数 $x=z_j+\delta\ge0$，用 $x^2\le y,\ y^2\le xw,\ y,w\ge0$。四次幂用 $x^2\le y,\ y^2\le w$。所有式子都属于三维旋转锥或半空间。
+
+实际残差平方和非负，且不超过替换后的总和，所以必为零。反向每个上界取等即可。正定的二次部分使右端在盒内严格凸，所以盒中至多一个零点。\proofmark
+\take{这里限制的是一个已证明含所需根的有理盒。局部取等、非负底数和正定剩余二次型三者同时需要。单独写 $x^2\le y$ 无法固定一次平方运算的精确值。}
+
+\sheet{二阶锥构造}{13}{一次构造，适用于所有间隔和模度}
+用 $\widehat h=Kh$ 替换平移坐标，每个辅助变量也乘以 $K$。将全部仿射式中的常数项乘以 $K$。例如 $z_j(h)+\delta$ 变为 $z_j(\widehat h)+K\delta$，$x^2\le y$ 变为 $\widehat x^2\le K\widehat y$。用 $o$ 记录输出 $v_*$ 所在的坐标。
+\claim{\emh{定理 C}\quad 对给定网格及内部符号，由下面四组约束组成一个系统。
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $K\ge0$，$-\rho K\le\widehat h_i\le \rho K$。
+\item 对 (12) 每个幂设置齐次化后的上界，所有显式非负约束均保留。
+\item $K A(0)+(A(\widehat h)-A(0))$ 加上按原系数加权的各个齐次上界，要求总和非正。
+\item $\gamma\le Kc_o+\widehat h_o$。
+\end{enumerate}
+对每个实数 $\gamma>0$，系统可行当且仅当 (P) 成立。}
+\emh{证明}\quad 当 $K>0$，除以 $K$ 恢复上页系统，得到唯一的 $X_*$，末行正是 $\gamma\le KV$。反向从 $X_*$ 把所有辅助量按等号取值，再乘以 $K$。当 $K=0$，盒迫使 $\widehat h=0$，末行与正间隔矛盾。\proofmark
+\subh{规模逐项计数}
+若 (11) 有 $d$ 行，(12) 有至多 $d$ 个平方、$3d$ 个立方、$d$ 个四次幂。每项分别需要 $1,2,2$ 个三维旋转锥。故总数至多 $9d$，变量和线性行均为 $O(d)$，即使稠密存储，标量位置数也仅为 $O(d^2)$。
+
+最优正边满足 $s\le2n-3$，仅保留它们得到 $d=O(n)$。因此最终锥数和变量数均可取 $O(n)$，标量位置数为 $O(n^2)$。若不利用非交错计数，直接用 $O(n^2)$ 个候选配对也足以证明多项式规模。
+\caveat{\rust{构造所用信息}\quad 目前只用到一个最小可用面和一个有理局部盒。下面给出只依赖网格的终止算法。在选择它们之前不需要读入 $K,\gamma$，最终系统也不需要整数变量或多个锥系统择一成立。}
+\take{此处表示的是给定网格的可行参数对和一组辅助变量。若要求同时输出一条实现曲线，可另用本稿的有限原始证书。没有断言全部函数或全部节点矩都直接具有同一个锥表示。}
+
+\sheet{有效预处理}{14}{如何证明两个很接近的最优值相等}
+\compacttype
+下面的粗界足以保证算法终止。设 $d$ 个整系数二次或一次方程 $F_i(X)=0$ 的系数绝对值均至多为 $H\ge1$，$\alpha$ 是一个非奇异实根。置
+\[
+ N=3^d,\quad L_0=2d+1,\quad B_0=(d+2)^2H,\quad
+ J=N!\,(1+B_0^{L_0})^N .
+\]
+\claim{\emh{引理 D}\quad 每个 $\alpha_j$ 都是一元非零整系数多项式的根，次数至多 $N$，系数绝对值和至多 $J$。若 $\alpha_j\ne0$，则 $|\alpha_j|\ge1/J$。}
+\emh{证明}\quad 将方程改为 $F_i(X)+\epsilon X_i^3=0$。由隐函数定理，存在趋于 $\alpha$ 的真根分支，取 $\epsilon>0$ 很小。令 $z=1/\epsilon$。列出每个指数至多为 2 的 $N$ 个单项式。分别乘以 $X_j$，凡有三次因子便用 $X_i^3=-zF_i(X)$ 替换。每步总次数至少降 1，每条路径至多 $L_0$ 步。固定一个替换顺序即可。
+
+结果是一组关于这 $N$ 个单项式的线性组合，矩阵 $M_j(z)$ 每个元素是 $z$ 的整系数多项式，系数绝对值和至多 $B_0^{L_0}$。在真根上，单项式值向量含有常数 1，故是非零特征向量，相应特征值为 $X_j$。这里不要求这些单项式在任何商环中线性无关。
+
+行列式 $\det(YI-M_j(z))$ 对 $Y$ 首一，系数绝对值和至多 $J$。取其中 $z$ 的最高次幂的非零系数多项式，记为 $R(Y)$。将行列式除以该次幂并沿真根分支令 $z\to+\infty$，得到 $R(\alpha_j)=0$。若根非零，除去 $R$ 的零根因子，常数项绝对值至少为 1。当 $|\alpha_j|\le1$ 时其余项之和至多为 $J|\alpha_j|$，结论成立。\proofmark
+\subh{用于两个面上的最优值}
+在每个待比较的非空面内都能取到一个不可再缩小的最优子面。命题 A、B 在这个局部问题上照样成立。把两套 (11) 并列，追加一个输出两值之差的线性方程。其真根仍非奇异。用统一的 $d,H$ 上界，差值若非零就至少为 $1/J$。
+\take{子面最优点未必是全局最优点，因此这里统一采用全部 $O(n^2)$ 条候选边的上界。计算 $J$ 只需上界，不需要猜中实际根所在的面。}
+
+\sheet{有效预处理}{15}{无需先列出配对图、活动集或根的分支}
+\compacttype
+\subh{取得统一的整数界}
+所有面都由同一批线性行取等得到。先把基础多面体逐行清分母，设变量数 $p$，含常数的整数上界 $M\ge1$。解任一满秩子系统，以自由坐标参数化，每个分子和分母可由至多 $p$ 阶子式给出，绝对值不超过 $p!M^p$。由此可在不选面的情况下给 (11) 估计统一大小。
+
+具体可为每条候选边预留同一套费用和五个偏导的运算位置，固定常数个平方与线性行，外加至多 $p$ 个自由变量和一行输出。按最大位置数取 $d$，两份并列时再加差值行。有理系数的界可逐次传播。若两个分子分母绝对值上界为 $U,W$，则和、差用 $2UW$，乘、非零除用 $UW$。每行清分母取各项分母的乘积。零边的跳过只减小所需位置数。由此可有效得到上页的 $J$。
+\subh{怎样对一个非空面求任意精度的值界}
+用有理线性规划在相对内部选一点 $m^0$。例如给每个可严格松弛的行找一点严格松弛的可行点，再取平均。对任意相对内点 $x$，凸性给出上下界
+\[
+ C(x)+\min_{m\in P}\nabla C(x)\cdot(m-x)\ \le\
+ \min_{m\in P} C(m)\ \le\ C(x).
+\]
+这里用当前面上的导数，$P$ 表示当前面。内点的函数值和梯度可由有理开方区间任意精确包围。梯度区间换成有理中值后，减去最大坐标误差乘以面直径的 $1$ 范数上界，即给出经过修正的下界。
+\subh{为什么这样的区间一定能收紧}
+沿任一保持支撑的方向 $d$，在式 (5) 单条边的积分中，移动上限的贡献至多 $\sqrt T |d_e|$。被积距离里一侧的导数绝对值至多 $2\|d\|_1/a_i$，因为前缀变化至多 $\|d\|_1$，且本侧已用长度至多 $l_i$。另一侧同理。积分可用
+\[
+ \int_0^{m_e}\frac{ds}{2\sqrt{D_e+s/r_e}}
+     =r_e(\sqrt{E_e}-\sqrt{D_e})
+\]
+控制。两侧合计至多 $2\sqrt T\|d\|_1$。故沿每个面都存在统一的 Lipschitz 界 $3p\sqrt T$，边界由连续性延拓。
+\take{这里的有限精度仅用来产生有证明的上下界。相等的判别使用引理 D 的严格分离，不用浮点容差替代等号。}
+
+\sheet{有效预处理}{16}{从凸值界选出唯一的局部根}
+\compacttype
+\subh{内点逼近与停止准则}
+设 $0<\eta<1$，先在收缩面 $P_\eta=(1-\eta)P+\eta m^0$ 上计算。由上页的 Lipschitz 界，最小值增加至多 $\eta$ 乘以界和直径。取足够小的有理 $\eta$ 即可控制这部分误差。收缩面上的函数沿仿射包光滑，Hessian 有界。
+
+从有理点 $x_0$ 出发，每步用有理近似梯度在线性目标下选取 $P_\eta$ 的极小点 $s_k$，令
+$x_{k+1}=x_k+2(s_k-x_k)/(k+2)$。把梯度造成的线性目标误差压到 $(k+2)^{-2}$ 以下。若真实线性差距 $g_k=\max_{s\in P_\eta}\nabla C(x_k)\cdot(x_k-s)$ 始终超过某个正数，则 Taylor 上界使函数总下降量发散，因为步长和发散、步长平方和收敛。矛盾。故计算出的上下界必能达到任意预定正精度。零维面直接代入。这个论证只需存在有限 Hessian 界。
+\subh{一次只考虑一条原线性限制}
+从全多面体开始，依次把尚未处理的一条不等式临时改成等式。若得到空集，跳过。否则比较新旧两面上的最小值，每个值用宽小于 $1/(4J)$ 的有理区间包围。若区间相交，两值之差小于 $1/J$，故相等，正式保留等式。若不交，则不能保留。
+
+被跳过的行在更小的保值面上也不能取等。最终若有真子面仍含最优点，必有某条尚非恒等的原不等式可在其中取等，矛盾。这就是命题 B 的 $P_*$。至多比较一次每条原不等式。严格交替时只试 $m_e=0$。
+\subh{不需要精确知道根就能包围它}
+在 $P_*$ 上最优点唯一。若某坐标在 $[a,b]$，令 $c=(2a+b)/3,\ d=(a+2b)/3$。在 $x_i\le c$ 与 $x_i\ge d$ 两个闭切片上分别求下界，同时收紧原最小值的上界。至少一个切片不含最优点，故最终会出现严格间隙或空集。丢弃已排除的一端，余区间至多原长的 $2/3$。逐坐标重复即可。
+\take{这个过程不列举支撑类型，也不在备选锥系统之间试选。它确实要在预处理中求很精细的凸最优值界，计算量可能很大。}
+
+\sheet{有效预处理}{17}{选择有理盒，并估计系数位数}
+\compacttype
+\subh{只用有理数的停止检验}
+逐坐标包围 $m_*$ 后，用有理开方区间传播到 (11) 的中间量。非零分母、正根都在有限次细分后与零分开。前缀恒零由已选面的符号直接判断。取各区间中点为 $c$，用最大半宽为 $\rho$。在每次精化后，先检验 $H\succ0$。若通过，从 $\delta=1$ 对半缩小，直至 $H_0\succ0$。若 $\rho\|z_j\|_1\le\delta$ 尚未全通过，就继续精化。由于 $H$ 在根附近一致正定，$\delta$ 无需趋于零，故过程终止。所有正定性检验只用有理消元。
+\subh{一个保守但有效的位长上界}
+令 $L$ 是输入的二进制总位数。在最后选出的面上，$d=O(n)$，(11) 的有理输入系数位数为 $\operatorname{poly}(n,L)$。这是因为仿射消元用子式，各边费用及偏导只需固定深度的局部运算，稠密仿射和的项数为多项式。将运算保留为中间变量，不展开高次代数消元式。
+
+对每个 $j$，将 $F'(X)Y=e_j$ 添加到 (11)。新系统仍为二次，块三角 Jacobian 的两块均可逆。取引理 D 对这些清分母系统的统一界 $J_1$。对反序多项式用同一下界，得 $|X_{*,i}|, |(F'(X_* )^{-1})_{ij}|\le 1+J_1$。所以 $\log_2(1+J_1)\le 2^{O(n)}\operatorname{poly}(n,L)$。
+\subh{给出数值指数，避免只凭连续性推断位数}
+取 $R$ 为 $100,d,1+J_1$ 和 (11) 各系数绝对值上整的最大值。于是 $\|F'(X_*)^{-1}\|_2\le R^2$，根处 $H\succeq R^{-4}I$。单位邻域内逐项估计得 $\|\nabla F_i\|_1\le R^6$、$\|\nabla^2 F_i\|_2\le 2R^3$。对 $H$ 逐项作差可用 $R^{15}\|c-X_*\|_\infty$ 控制变化，且 $\|z_j\|_1\le R^7$。
+
+可以取 $\rho=R^{-60},\ \delta=R^{-30}$，并在分母 $4R^{60}$ 的格上选距根小于 $\rho/2$ 的中心。位移与扣去的二次型合计小于 $R^{-4}/2$。有理 $LDL^\top$ 的系数由子式之比控制。因此最终总位数至多 $2^{O(n)}\operatorname{poly}(n,L)$。
+\take{这是直接写出全部有理系数时的上界。页 35 起允许增加辅助变量，用四则运算程序生成中心和系数，从另一条路线证明多项式总位数。}
+
+\sheet{双向证书}{18}{严格不可行与临界可行都能留下有限见证}
+\compacttype
+\subh{不可行时只需一张表}
+若有 $m\in\mathcal P$ 满足 $K C(m)<\gamma$，式 (1) 至 (5) 立即排除曲线。反向若 $K V<\gamma$，连续性和有理多面体中有理点的稠密性保证能取有理表。$K,\gamma$ 有理时，每个根号可用有理区间包围，直至严格分开。等号时不能按不可行处理。
+
+\subh{可行时如何保留函数}
+令 $\mathcal M$ 为 $g\in\mathcal B$ 的区间积分向量集合。它是紧凸集，位于 $\sum_i y_i=0$ 的超平面。先看在每段都非零、均值为零的任意分段常值密度 $h$，最大化 $\int hg$。取一张最优配对表。式 (3) 和逐点模度上界迫使正边内几乎处处取等，由连续性每个参数处均取等，
+\[
+ g(x_s)-g(y_s)=\sqrt{D_e+s/r_e}.
+\]
+其中 $x_s$ 是供给端，$y_s$ 是需求端，采用式 (5) 的参数。固定 $y_s$，对 $x_{s+\epsilon}$ 用模度界得到
+\[
+ g(x_{s+\epsilon})-g(x_s)
+ \le\sqrt{D_e+s/r_e+\epsilon/a_i}-\sqrt{D_e+s/r_e}.
+\]
+交换 $s$ 与 $s+\epsilon$ 得同极限的反向界。在开段内求导并积分，有
+\[
+ g(x_s)=c_e+\frac{r_e}{a_i}\sqrt{D_e+s/r_e},\qquad
+ g(y_s)=c_e-\frac{r_e}{b_j}\sqrt{D_e+s/r_e}.
+\]
+$D_e=0$ 的端点用连续性补齐。令根号本身线性变化，则两端实际横坐标都是二次函数，$g$ 都是一次函数。
+\subh{去掉所有区间都非零的限制}
+记 $\mathcal S$ 是 $\mathcal B$ 中可用至多 $4n-6$ 段上述形式的参数弧表示的函数。允许每弧横坐标单调二次、纵坐标一次，弧不跨网格边界。正边不超过 $2n-3$，每边两弧，故每个上述方向的支撑值在 $\mathcal S$ 内取得。
+
+此类矩向量是紧的。各弧参数归一到 $[0,1]$，横坐标在 $0,1/2,1$ 处的有界值控制二次系数，纵坐标端值也有界。取子列逐弧收敛，退化弧由模度约束变成单点，可删去。弧积分连续，拼接和模度界保持。
+\take{这里的非交错证明同样适用于任意固定的零均值密度。它只依赖配对费用严格凹，与该密度是否来自交替约束无关。}
+
+\sheet{双向证书}{19}{怎样用有限次运算核对任意两点}
+零均值且各段非零的方向在零均值方向中稠密。任意方向减去常数密度不会改变在 $\mathcal M$ 上的支撑值。因此由支撑函数连续性与有限维分离，
+\[
+ \mathcal M=\operatorname{conv}\{(\textstyle\int_{I_i} g)_i:g\in\mathcal S\}.
+\]
+右侧是紧集。确实，超平面维数至多 $n-1$，任一有限凸组合若超过 $n$ 个向量，存在仿射相关关系。沿它调整系数直到一个系数归零，反复进行即可。于是右侧可由紧集上至多 $n$ 项的凸组合作连续映射得到。
+\claim{\emh{原始证书}\quad 给出至多 $n$ 个函数，各有至多 $4n-6$ 条弧。权重非负、和为 1。验证各自零均值与全局半阶模度后，按权重求和，所得 $g$ 代回页 3 的公式。只需其区间积分满足原始约束。所有可行输入都有这样的证书。}
+\subh{单弧与跨弧的检查}
+把每条弧写为
+\[
+ t(u)=a+bu+cu^2,\quad g(t(u))=d+eu,\qquad 0\le u\le1 .
+\]
+核对横向导数 $b,b+2c$ 非负、各端点和网格边界完整拼接。单弧上 $0\le u<v\le1$ 时模度要求为
+$e^2(v-u)\le b+c(u+v)$。这是三角形上的仿射不等式，只查三个顶点。弧的积分为
+\[
+ d(b+c)+e(b/2+2c/3).
+\]
+对先后两弧 $i,j$，须在整个单位正方形检查二次式
+\[
+ t_j(v)-t_i(u)-\bigl(g_j(v)-g_i(u)\bigr)^2\ge0.
+\]
+检查四角、四边内部驻点以及内部唯一驻点即可。若 Hessian 奇异且有内驻点，沿零方向延伸到边界取值不变。常数边同样由端点覆盖。
+\subh{实数与精确编码}
+共需 $O(n^3)$ 个跨弧检查。对代数输入，上述存在条件用实闭域一阶公式表达，若非空即有实代数见证，可用实代数数的隔离表示核对。此处援引的是实闭域消元定理，文献见后。主锥构造本身不依赖从这个证书中搜索组合类型。
+\take{每个分量函数单独满足全局模度，因此凸组合自动满足。无须将多组弧强行改用同一组切分点，也不需要把连续不等式换成采样检验。}
+
+\sheet{手算与代数例}{20}{四点公式、局部检验与临界等号}
+令三个区间的长度为 $a,c,b>0$。正密度在两端，只有两条候选边。从左端送出的份额记为 $p$，右端为 $1-p$。将总质量由 (4) 消去，(5) 变成
+\claim{\[
+ V=\min_{0\le p\le1}
+ \frac{p\sqrt{a+cp}+(1-p)\sqrt{b+c(1-p)}}
+      {3\bigl(p/a+1/c+(1-p)/b\bigr)} .\tag{13}
+\]}
+式中端值也允许。若 $a=b$，分母恒定，分子关于 $1/2$ 对称且严格凸，取 $p=1/2$。
+\subh{等距网格恢复旧稿的值}
+取 $a=b=c=1,\ \gamma=1/4$。得 $V=\sqrt{3/2}/6$，即 $K_{\min}=\sqrt{3/2}$。若两个相邻的三点问题分开检查，每次只要求 $K\ge3/(2\sqrt2)$。因为相邻两段的平均导数至少相差 1，而从中点向两侧等距积分给出上界 $2\sqrt2 K/3$。两侧导数分别取 $\pm(3/4)\sqrt{|t-1|}$ 可得该界，另一组三点平移并换号。取 $K=9/8$ 可区分两者。
+\subh{有理参数直接命中等号}
+取 $a=b=1,c=6$，$K=1,\ \gamma=4/7$。两边质量各 $3/14$，$D_e=0,E_e=4$，所以总费用 $4/7$。从 $f(0)=-4/7$ 开始，令 $f'=u$，其中
+\[
+ u(t)=\begin{cases}
+ 17/21+\sqrt{1-t}/2,&0\le t\le1,\\
+ 17/21-\sqrt{3(t-1)}/2,&1\le t\le4,\\
+ u(8-t),&4\le t\le8.
+ \end{cases}
+\]
+首段积分 $8/7$，第二段前半积分 $-4/7$。反射后得到全部边界值。跨过 1 时用 $\sqrt{x}/2+\sqrt{3y}/2\le\sqrt{x+y}$。关于中点折叠不扩大距离。因此原始与对偶在有理输入的临界点恰好相遇。
+\subh{相邻边的另一种直接锥写法}
+若只允许相邻边，每边费用是 $\frac23\sqrt{m_e^3/a_i+m_e^3/b_j}$。分别用 $m^3\le a_i w_i^2$、$m^3\le b_j w_j^2$ 和二维范数即可给上界。第一式由 $m^2\le w_i z,\ z^2\le a_i m$ 等价实现，均取非负。零边也成立。
+\take{这个短表示适用于四点，也给出通用的相邻边松弛。把它用于所有网格时，限制了对偶搜索范围，得到的 $V$ 偏大或相等。七区间例会给出严格偏差。}
+
+\sheet{手算与代数例}{21}{非对称四点产生一个不可约五次方程}
+\compacttype
+取 $t=(0,1,2,7/2)$，即 $a=c=1,b=3/2$。记
+\[
+ x=\sqrt{1+p},\quad y=\sqrt{5/2-p},\qquad N=px+(1-p)y.
+\]
+式 (13) 是求 $N/(5+p)$ 的最小值。$N''>0$，所以 $(5+p)N'-N$ 严格递增。它在 0、1 处依次为负、正。唯一驻点满足
+\[
+ (10+15p+p^2)y=(35-16p-p^2)x.
+\]
+两因子在 $[0,1]$ 均为正，平方没有增加该区间内的解。整理得
+\[
+ R(p)=-4p^5-121p^4-776p^3+2493p^2+1090p-1950=0.
+\]
+模 17 后，$X^{289}$ 除以 $R$ 的余式为 $3+8X+4X^2+2X^3+7X^4$，余式减去 $X$ 与 $R$ 互素。若五次式可约，必有一次或二次不可约因子，因而与 $X^{17^2}-X$ 有公因子。矛盾。原式本原，故在有理数域也不可约。
+\subh{严格区间}
+用有理二分和整数开方，得到
+\claim{\[
+\begin{aligned}
+ .7791743213702011964048422&<p<.7791743213702011964048423,\\
+ .2299613517259967070080479&<V<.2299613517259967070080480 .
+\end{aligned}
+\]
+若 $\gamma=1/4$，取 $K=1.08713920023343627$ 不可行。把末位 7 换成 8 即可行。}
+\subh{直接写出临界函数}
+令 $q=1-p$，$M=p^2/(3x)+q^2/(3y)$，$c_0=-2V-M$。定义 $u$ 为
+\[
+ u(t)=c_0+
+ \begin{cases}
+  (p+\sqrt{1-t})/x,&0\le t\le1,\\
+  (p-\sqrt{p(t-1)})/x,&1\le t\le1+p,\\
+  (q-\sqrt{q(2-t)})/y,&1+p\le t\le2,\\
+  (q+\sqrt{(3/2)(t-2)})/y,&2\le t\le7/2 .
+ \end{cases}
+\]
+在 1、2 两侧分别用平方和不等式。跨越 $1+p$ 时，两边都高于共同最小值 $c_0$，差由两侧分别到此点的较大变化控制。故 $[u]_{1/2}\le1$。中段积分为 $-2V$。代入驻点等式得 $(p+2/3)/x+c_0=2V$、$(3/2)((q+1)/y+c_0)=2V$，左右段均取等。
+\take{因此 $f(t)=K(-V+\int_0^t u)$ 是 $\gamma=KV$ 的临界见证。复算包在 $R(p)=0,\ x^2=1+p$ 下逐项约化上述恒等式。}
+
+\sheet{手算与代数例}{22}{逐行复核一个真正的有理锥系统}
+\compacttype
+复算包中的 \code{four\_point.soc.json} 以有理分数字符串保存上一页网格的系统。它的两个自由参数是 $K,\gamma$。辅助变量共 94 个，含 25 行线性非负约束、83 个三维旋转锥。这里特意使用一般构造以检验临界等号。
+\subh{十一元真根}
+取未知量 $p,x,y,z,a_+,a_-,b_+,b_-,r_+,r_-,V$。写 $A=10+15p+z$，$B=35-16p-z$，$S=V-x+y$，使用
+\[
+ \begin{gathered}
+ x^2=1+p,\qquad y^2=5/2-p,\qquad z=p^2,\\
+ a_\pm=(A\pm y)^2,\qquad b_\pm=(B\pm x)^2,\qquad
+ a_+-a_-=b_+-b_-,\\
+ r_\pm=(p\pm S)^2,\qquad 5V-y+(r_+-r_-)/4=0.
+ \end{gathered}
+\]
+前两行代回后是 $Ay=Bx$。末行是 $(5+p)V=N$。驻点方程在所选根处导数非零，因为 $(5+p)N''>0$ 且清除的因子均为正。其余中间量可以顺序消去，故整组非奇异。
+\subh{锥表怎么读}
+用真根各坐标的有理包围区间中点向下取至小数点后 35 位作为中心，$\rho=10^{-30}$，$\delta=10^{-15}$。文件中的 \code{nonnegative} 是各仿射式非负，\code{rotated\_abc} 每行 $[a,b,c]$ 表示 $a,b\ge0,\ c^2\le ab$。字典键为变量或参数名，缺项系数为零。\code{audit} 仅提供对照数据。
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+上界类型&项数&每项锥数&合计\\
+\midrule
+剩余正定二次型&11&1&11\\
+平移立方&27&2&54\\
+四次项&9&2&18\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emh{反向核验}\quad 校核程序另写原始十一行，读回 JSON 中的系数。由各锥的形式重建幂上界，验证立方底数在整个盒内非负，且 11 个平方的系数正、线性形式构成单位上三角阵。将最终上界取等后展开，162 个非零单项式与原残差平方和完全相同。最后代入 $K=1,\gamma=V$ 的代数见证，逐锥核对。
+\take{公式与程序均由本研究过程完成。反向展开是独立计算路径，不等于由另一位研究者审查。}
+
+\sheet{严格反例}{23}{一条曲线同时通过全部相邻检查}
+\compacttype
+对 (P) 作一个很强的局部放宽。仍要求同一条 $C^1$ 曲线满足所有指定值，在每个 $I_i\cup I_{i+1}$ 上要求完整半阶模度。现在取
+\[
+ K=1,\quad D=4/375,\quad \delta=10^{-5},\quad
+ \gamma=(1-\delta)D/2=33333/6250000.
+\]
+以下所有小数均按精确有理数解释。设
+\[
+ \begin{aligned}
+ Z&=2.1703685780719731,\quad d=Z+1,\quad
+ y=2-Z+\frac{216}{125d^2},\\
+ a&=dy,\quad u=d(d-y),\quad w=18/25,\quad v=2/25.
+ \end{aligned}
+\]
+七个区间的长度依次为
+\[
+ (a,\ u+w,\ w+v,\ w+v,\ u+w,\ a,\ 100).
+\]
+首六段设带符号的峰值为 $(-1)^i P_i$，其中 $P=(Z,1,1/5,1/5,1,Z)$。围绕五条内部接缝，给左、右两侧分配的长度 $(l,r)$ 依次为
+\[
+ (a,u),\quad(w,w),\quad(v,v),\quad(w,w),\quad(u,a).
+\]
+\subh{按接缝给出初始导数}
+在第 $i$ 条接缝 $t_{i+1}$，$i=0,\ldots,4$，置 $s=(-1)^i,\ b=P_i+P_{i+1}$，有 $b^2=l+r$。令 $H=s(P_i-l/b)$，并对 $0\le z\le1$ 取
+\[
+ g_0(t_{i+1}-l z^2)=H+s(l/b)z,\qquad
+ g_0(t_{i+1}+r z^2)=H-s(r/b)z.
+\]
+这些弧恰好连续填满前六段。最后一段取
+$g_0(t_6+100z^2)=-Z+\tfrac32(Z+D/100)z$。
+\begin{center}
+\begin{tikzpicture}[x=1.91cm,y=.64cm,font=\scriptsize\sffamily]
+ \foreach \i in {0,...,7}{\draw[Cloud,thick] (\i,-2.32)--(\i,2.32);\node[Slate,below] at (\i,-2.34) {$t_{\i}$};}
+ \draw[Rule] (0,0)--(7,0);
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({1-\x*\x},{2.168818+.00155056*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({1+.93312*\x*\x},{2.168818-3.168818*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({2-.06688*\x*\x},{-.4-.6*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({2+.90*\x*\x},{-.4+.6*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({3-.1*\x*\x},{.2*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({3+.1*\x*\x},{-.2*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({4-.9*\x*\x},{.4-.6*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({4+.06688*\x*\x},{.4+.6*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({5-.93312*\x*\x},{-2.168818+3.168818*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({5+.99999*\x*\x},{-2.168818-.00155056*\x});
+ \draw[Pine,very thick,domain=0:1,samples=32] plot({6+\x*\x},{-2.170369+3.255713*\x});
+ \fill[Copper] (1.93312,-1) circle(2pt) node[below] {$-1$};
+ \fill[Copper] (4.06688,1) circle(2pt) node[above] {$1$};
+ \node[Slate,above] at (0.46,2.17) {$Z$};
+\end{tikzpicture}
+\end{center}
+{\microtypehere\color{Slate}图 2\quad 初始导数 $g_0$。仅为便于看清细节，把七个区间各自缩放为等宽。计算始终使用上面的真实有理长度。橙点之间的横向距离为 $76/25$，导数差为 2。\par}
+\take{橙点的差已说明这条初始曲线不满足全局约束。要否定全部可能曲线，仍需另一张严格分离表。}
+
+\sheet{严格反例}{24}{局部原始证书，含端值的精确修正}
+\subh{核对所有相邻区间}
+上页共 11 条弧，每条形如
+$t=x+yz^2,\ g_0=A+Bz$。部分弧的参数方向与横坐标相反。单弧直接用 $B^2\le |y|$。对属于同一或相邻区间、且横向有先后次序的不同弧，令先弧的四个系数为 $x,y,A,B$，后弧为 $X,Y,C,E$。需检查
+\[
+ X-x+Yq^2-yp^2-(A-C+Bp-Eq)^2\ge0,\qquad (p,q)\in[0,1]^2.
+\]
+一共 21 对。按前述角点、边驻点、内驻点检验，全部非负，最小值为零。分母均为有理数。程序 \code{nonlocal\_case.py} 逐弧构造并逐矩形检验，没有用采样网格。
+
+\subh{让七段的积分交替精确等于同一幅度}
+写 $D'=a(Z-y/3)$，取 $D_i=(-1)^i\int_{I_i}g_0$。每弧对积分的贡献为 $|y|(A+2B/3)$。直接相加得
+\[
+ (D_i)=(D',D',D,D,D',D',D).
+\]
+例如第二段沿负向的值为 $u(1-(d-y)/3)+w(1-1/5)$。它与 $a(Z-y/3)$ 相等，正是 $y$ 的选式所保证。第三段从第一条长为 $w$ 的弧得到零，从长为 $v$ 的弧得到 $2v/15=D$。
+\claim{在 $I_i$ 内令 $s=(t-t_i)/l_i$，取
+\[
+ g(t)=(1-\delta)\left[g_0(t)+(-1)^i(D-D_i)\frac{6s(1-s)}{l_i}\right].
+\]
+从 $f(0)=-\gamma$ 积分 $f'=g$，所有节点便依次取 $-\gamma,+\gamma$。}
+修正项在拼接处为零。括号中所加函数全局 Lipschitz 常数至多为 $6|D'-D|/\min l_i^2$。因 $T<144$，其半阶模度至多
+\[
+ 72|D'-D|/\min l_i^2 < 3.30\cdot10^{-10}<\delta .
+\]
+所以在每个相邻区间并集上 $[g]_{1/2}\le(1-\delta)(1+\delta)<1$。这就给出了严格的局部可行证书。\proofmark
+\take{改动使用统一的显式多项式。它保留导数的连续性，且精确控制临界标签所需的积分。表中近似相等的两个数没有直接当成相等。}
+
+\sheet{严格反例}{25}{一条远距离配对排除所有全局曲线}
+令 $L=(d-y)/y$，取未归一化的密度
+\[
+ h=(L,-1,1,-1,1,-L,0),\quad S=\sum |h_i|=2L+4.
+\]
+若存在满足 (P) 的曲线，每段沿指定方向至少增加 $2\gamma$，故
+\[
+ \int h f'\ge 2\gamma S=0.01066656\, S.
+\]
+下面按 (5) 给出合法的配对费用上界。设 $e=1/25$。
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+供给至需求&质量&最近平方根内量&最远平方根内量&条数\\
+\midrule
+$0\to1,\ 4\to5$ & $u$ & $0$ & $d^2$ & 2\\
+$2\to1,\ 4\to3$ & $w-e$ & $0$ & $2(w-e)$ & 2\\
+$2\to3$ & $v+e$ & $0$ & $2(v+e)$ & 1\\
+$4\to1$ & $e$ & $76/25-2e$ & $76/25$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+各行、列质量除以区间长度恰给出上述 $h$ 的正、负部分。长配对跨过两个 $4/5$ 的完整区间，两端还各有 $w-e$ 的已用长度。对 $H=76/25$，总费用为
+\[
+ C=\tfrac13\Bigl[4ud+2\big(2(w-e)\big)^{3/2}
+      +\big(2(v+e)\big)^{3/2}+H^{3/2}-(H-2e)^{3/2}\Bigr].
+\]
+\claim{\emh{严格有理区间证书}\quad
+\[
+ C/S<0.010664830086001421<2\gamma,\qquad
+ 2\gamma S-C>0.00707762 .
+\]}
+每个非负分数 $z=a_0/b_0$ 的平方根，用
+$\lfloor\sqrt{\lfloor10^{2k}a_0/b_0\rfloor}\rfloor/10^k$ 及其加 $10^{-k}$ 的值包围。取 $k=35$ 已足够。由于 $K=1$，式 (3) 或直接逐对积分给出 $\int hf'\le C$，与下界矛盾。\proofmark
+
+若只允许相邻边，则前页曲线在每条允许配对上都满足模度，任何只用相邻边的对偶表都无法严格排除它。这证实了限制配对范围会严格改变可行性。
+\take{这里不需要声称这六条边已达到全局最优。任一严格低于所需值的合法费用都足以否定可行性。}
+
+\sheet{七区间精确解}{26}{同一张有理网格的真正临界值}
+\compacttype
+沿用页 24 的长度，重新记 $b=u+w,\ c=w+v=4/5,\ H=a+b+c$。前六段长度依次为 $(a,b,c,c,b,a)$。以下变量 $p,r,z$ 为新参数。令
+\[
+ U=p^2-a,\quad W=9r^2/2-c,\quad J=c-r^2/2,\quad E=(z^2-9r^2)/2,\quad P=p-z/2.
+\]
+这里 $J$ 是区间内的长度，与引理 D 的整数界无关。定义三个区间沿要求方向的积分
+\[
+ \begin{aligned}
+ D_0&=aP-a^2/(3p),\\
+ D_1&=Uz/2-U^2/(3p)+(z^3-27r^3)/6+3rW/2-W^2/(6r),\\
+ D_2&=cr/2-J^2/(6r)-r^3/12.
+ \end{aligned}
+\]
+取满足下列三元方程且落在所述小盒内的根
+\claim{\[
+ 2p^2+z^2=2H,\qquad D_0=D_1=D_2 .
+ \tag{14}
+\]
+该根存在。置 $D_*=D_0$。对这一网格，$V=D_*/2$。特别地，取原例的 $\gamma=33333/6250000$ 有
+\[
+\begin{aligned}
+ 1.00260386666520839425430196599240&<K_{\min}\\
+ &<1.00260386666520839425430196599241 .
+\end{aligned}
+\]}
+\subh{用压缩映射证明根确实存在}
+按顺序取方程左端为
+$F=(2p^2+z^2-2H,\ 6pr(D_0-D_1),\ 6pr(D_0-D_2))$，均为多项式。中心的前几位如下，精确有理中心在 \code{seven\_optimum.py} 中。
+\[
+ (p,r,z)\simeq(3.12116410041292858,\ .46989332671996372,\ 1.91288869468124511).
+\]
+以程序中的中心 $x_0$ 和无穷范数半径 $10^{-52}$ 取盒 $B$。有理消元求 $M=F'(x_0)^{-1}$。区间自动微分给出
+\[
+ \|I-MF'(B)\|_\infty<10^{-43},\qquad \|MF(x_0)\|_\infty<10^{-63}.
+\]
+于是 $x\mapsto x-MF(x)$ 把盒映入自身且为压缩。真根处 $U,W,J,E,D_*$ 及 $p,r,z$ 均为正，$P>z/2$ 且 $z>3r$。全盒检验还给出上面的两个端值。
+\take{求根处用的是旧版证书的有理区间与自动微分方法。本例的方程、几何关系、全局极值证明均为固定网格重新推导。}
+
+\sheet{七区间精确解}{27}{六条边与十二段弧同时取等}
+\compacttype
+置 $\lambda=W/J$，前六段取净密度
+\[
+ h=(U/a,-1,\lambda,-\lambda,1,-U/a,0).
+\]
+由 $U+W+E=b$，行列质量吻合。未归一化配对如下。
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+有向配对&质量&两边长度&距离平方根范围& 条数\\
+\midrule
+$01,45$&$U$&$a,U$ 或反序&$[0,p]$&2\\
+$21,43$&$W$&$J,W$ 或反序&$[0,2r]$&2\\
+$23$&$\lambda r^2/2$&$r^2/2,r^2/2$&$[0,r]$&1\\
+$41$&$E$&$E,E$&$[3r,z]$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subh{前半区间的弧}
+令 $B=-3r/2+W/(2r)=r/2-J/(2r)$。对每行从左到右走，参数按第二列方向变化。把表中函数记为 $g$。
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+弧&参数 $s$&横坐标 $t$& $g(t)$\\
+\midrule
+1&$1\to0$&$a-as^2$&$P-a/p+(a/p)s$\\
+2&$0\to1$&$a+Us^2$&$P-a/p-(U/p)s$\\
+3&$z\to3r$&$H-s^2/2$&$-s/2$\\
+4&$1\to0$&$H-c-Ws^2$&$B-(W/(2r))s$\\
+5&$0\to1$&$H-c+Js^2$&$B+(J/(2r))s$\\
+6&$1\to0$&$H-r^2s^2/2$&$rs/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+后半按 $g(2H-t)=-g(t)$ 补齐。由 (14) 和 $W+J=4r^2$ 可逐行检查连续性。沿前三区间所需符号积分，依次得到 $D_0,D_1,D_2$。特别地，第三条弧的负向积分为 $(z^3-27r^3)/6$，与接缝从零开始的弧不同。
+
+每对取相同参数，供给端值减需求端值恰为距离平方根。例如弧 1、2 的差为 $(a+U)s/p=ps$，弧 4、5 的差的绝对值为 $2rs$，弧 3 与其反射相差 $s$。两端的质量微元相等。于是表中总费用恰为
+\[
+ C=\int_0^{2H}hg=2(U/a+1+\lambda)D_*.
+\]
+对任何合格曲线，积分下界是 $2(U/a+1+\lambda)\cdot2\gamma$，上界是 $KC$，所以 $K\ge 2\gamma/D_*$。
+\take{这里从逐对取等直接得出积分恒等式。区间运算中两个区间相交只作为附加一致性检查，不足以证明等号。}
+
+\sheet{七区间精确解}{28}{端点检验为何能证明所有两点的模度}
+\compacttype
+\subh{饱和配对弧上的极值原则}
+对页 28 的十二条弧，供给弧上的 $g$ 凹，需求弧上的 $g$ 凸。在弧的开段内，每个位置 $x$ 都有饱和配对点 $y_x$，且
+\[
+ g(x)-g(y_x)=\sqrt{|x-y_x|}\quad\text{若 $x$ 在供给弧上}.
+\]
+此时可从弧表直接求导，得 $g'(x)=\sgn(x-y_x)/(2\sqrt{|x-y_x|})$。需求弧符号相反。
+
+考察 $g(x)-g(y)-\sqrt{|x-y|}$ 在 $[0,2H]^2$ 上的最大值。若它为正，则 $x\ne y$。固定 $y$，若 $x$ 在需求弧内部，局部严格凸，不能取最大值。若在供给弧内部，驻点式和上式迫使 $y=y_x$，此时值为零。对 $y$ 交换角色可得同样结论。因此正的最大值只能来自两处弧端点。
+\subh{十三个端点}
+按横向次序编号 $0,\ldots,12$。前七处 $(t,g(t))$ 依次是
+\[
+\begin{gathered}
+ (0,P),\quad(a,P-a/p),\quad(p^2,-z/2),\quad
+ (H-9r^2/2,-3r/2),\\
+ (H-c,B),\qquad (H-r^2/2,r/2),\qquad (H,0).
+\end{gathered}
+\]
+其余由反射得到。下列七对的距离减函数差平方精确为零
+\[
+ (0,2),\ (10,12),\ (3,5),\ (7,9),\ (3,9),\ (5,7),\ (2,10).
+\]
+距离分别是 $p^2,p^2,4r^2,4r^2,9r^2,r^2,z^2$。末对用 $2(H-p^2)=z^2$。其余 71 对在整个有理盒上的同一差值均大于 $49/10000$。故 $[g]_{1/2}\le1$。
+\subh{最后一段及原始见证}
+前六段的最小值为 $-P$，因为弧单调且端点可逐一核对。在 $0\le s\le100$ 上补
+\[
+ g(2H+s)=-P+\tfrac3{20}(P+D_*/100)\sqrt{s}.
+\]
+系数介于 0 与 1，积分恰为 $D_*$。跨越 $2H$ 的任意两点都高于共同最小值，其差由各自到最低点的较大变化控制。取 $f(t)=-\gamma+(2\gamma/D_*)\int_0^t g$，即可达到上页的下界。\proofmark
+\take{端点检验依赖饱和配对和每弧的凸凹方向。对任意候选弧仍应使用页 20 的完整矩形判据。}
+
+\sheet{复杂度补充}{29}{有正分离量时，数值判定可在多项式时间完成}
+\compacttype
+下面只针对严格交替的单纯形式 (4)。给定网格和二进制精度 $b\ge1$，可在 $\operatorname{poly}(n,L,b)$ 位运算内给出包含 $V$、宽度不超过 $\epsilon=2^{-b}$ 的有理区间。证明采用中心切割椭球，并明确说明舍入。该结论也用于单纯形的坐标面。
+\subh{坐标与有限精度的梯度}
+令 $p$ 为保留的候选边数，$\theta_e=1/[2(1/l_i+1/l_j)]$。写 $m_e=\theta_e x_e$，$x\ge0,\ \sum x_e=1$，去掉末坐标，维数 $k=p-1$。若先固定某一分量 $x_j\ge\beta$，可再作 $x=\beta e_j+(1-\beta)z$，仍只需标准单纯形。$\beta$ 的位数并入输入位数。
+
+由页 16 的估计，在这组坐标中 $F=C(m(x))$ 的欧氏 Lipschitz 上界可取 $B=8(p+1)^2(T+1)^2$。在有理相对内点，所有正密度和正根号内量都有显式有理表达。其非零分母与分子位数均为输入及该点位数的多项式。利用页 12 的导数式，正平方根只与有理系数相乘。故可用整数开方在多项式位运算内把 $F$ 和梯度各分量误差压至给定的二进制精度。
+\subh{保留一颗必在好区域内的小球}
+$p=1$ 直接代入。其余取 $\eta=\epsilon/(128B)$，只在每个重心坐标至少 $\eta/p$ 的单纯形内算梯度。在最优点和重心间按权重 $1-2\eta,2\eta$ 取点。其周围半径 $\tau=\eta/p^2$ 的欧氏球全在收缩域内，因为末坐标移动至多 $\sqrt{k}\tau$。球内函数值均小于 $V+\epsilon/4$。
+\subh{执行中心切割}
+从以零为心、半径 2 的球开始。在收缩域外，用一条违反的线性约束平移至当前中心切割，保留收缩域所在侧。在域内，以各分量误差不超过 $\epsilon/64$ 的有理梯度 $\tilde g$ 切割，保留 $\tilde g^\top(y-x)\le0$。若 $F(x)>V+\epsilon/2$，由凸性和域内两点的 $1$ 范数距离至多 2，好球全部保留。若 $\tilde g=0$，当前点已足够好。
+\take{只需证明有限步后至少有一个已访问点的值不超过 $V+\epsilon/2$。将所有访问值取宽不超过 $\epsilon/8$ 的上包围并取最小值 $U$，则 $[U-\epsilon,U]$ 包含 $V$。}
+
+\sheet{复杂度补充}{30}{椭球的有理舍入与精确比较的代价}
+\compacttype
+一维用区间二分。若 $k\ge2$，用 $E(c,A)=\{c+A^{1/2}z:\|z\|\le1\}$ 记当前椭球。保留 $g^\top(x-c)\le0$，$g\ne0$。令 $v=Ag,\ s=g^\top v$，精确更新为
+\[
+ c'=c-\frac{v}{(k+1)\sqrt{s}},\qquad
+ B'=\frac{k^2}{k^2-1}\left(A-\frac{2vv^\top}{(k+1)s}\right).
+\]
+变换至单位球并把切割方向旋成第一轴。对第一坐标 $u\in[-1,0]$，将其余坐标平方和代入上界 $1-u^2$，新椭球的归一化平方距离至多 $1+2(k+1)(u^2+u)/k^2\le1$。体积比为
+\[
+ \left(\frac{k^2}{k^2-1}\right)^{k/2}\sqrt{\frac{k-1}{k+1}}
+ \le\exp[-1/(2(k+1))].
+\]
+对数上界为 $k/(2(k^2-1))-1/k$。取 $N>4k(k+1)\log(2/\tau)$，可用以 2 为底的对数上整再加 1。
+\subh{把舍入误差纳入包含关系}
+置 $\xi=1/[32k(k+1)]$。$B'\succeq(k/(k+1))^2A$，故前 $N$ 步的最小特征值始终至少 $4^{-N}$。把 $c'$ 每项舍入误差限为 $\xi 2^{-N}/k$，把 $B'$ 对称舍入，每项误差限为 $\xi4^{-N}/k$。给舍入矩阵加 $\xi4^{-N}I$ 后得到 $\widetilde B$，满足
+\[
+ B'\preceq\widetilde B\preceq(1+2\xi)B'.
+\]
+取新形状 $(1+\xi)^2\widetilde B$。中心移动在 $B'$ 度量下至多 $\xi$，故包含关系保留。体积额外因子至多 $\exp(2k\xi)$，每步仍至少按 $\exp[-1/(4(k+1))]$ 收缩。$N$ 步后已容不下好球。由反证，前页所需访问点必然出现。
+
+最大特征值可粗限为 $4^{N+1}$。各次舍入使用二进制格点，中心、矩阵及中间有理运算位数为多项式，$N$ 本身也为多项式。
+\subh{两种复杂度}
+若承诺 $|\gamma/K-V|>2^{-b}$，这个区间即可判定。无此承诺时，对有理 $\gamma/K$，在 (11) 追加差值输出，用引理 D 得到精确比较所需 $b\le 2^{O(n)}\operatorname{poly}(n,L)$，此处 $L$ 包括查询位数。若差值区间含零且宽度小于非零根下界，就判相等。
+\take{这给出严格交替情形的单指数精确判定上界。对相等或极近的输入，本稿没有证明一般性的多项式时间上界或非多项式下界。}
+
+\sheet{检查范围下界}{31}{可以指定唯一漏检的一对区间}
+\compacttype
+上一例排除了相邻窗口。这里进一步给出任意规模的有理构造，适用于不随网格改变检查清单的判据。
+\claim{\emh{定理 E}\quad 对每个奇数 $n=2k+1\ge7$，任取
+\[
+ 1\le i<j\le n-2,\qquad j-i=2m+1,\quad m\ge1.
+\]
+存在有理网格和有理 $\gamma>0$，使一条曲线满足全部节点要求，且除 $I_i$ 对 $I_j$ 外的所有区间对都满足 $K=1$ 的完整半阶条件，每个区间内部也满足。然而每一条全局可行曲线都要求 $K>201/200$。}
+\subh{布局与有理常数}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.94cm,font=\small\sffamily]
+ \fill[Cloud] (-.1,0) rectangle (1.4,.45);
+ \fill[Mint] (1.4,0) rectangle (2.3,.45);
+ \fill[Sand] (2.3,0) rectangle (4.8,.45);
+ \fill[Cloud] (4.8,0) rectangle (8.3,.45);
+ \fill[Sand] (8.3,0) rectangle (10.8,.45);
+ \fill[Mint] (10.8,0) rectangle (11.7,.45);
+ \fill[Cloud] (11.7,0) rectangle (13.2,.45);
+ \foreach \x in {1.4,2.3,4.8,8.3,10.8,11.7}{\draw[Rule] (\x,-.1)--(\x,.55);}
+ \node[Slate] at (.65,.23){补段};\node[Slate] at (12.45,.23){补段};
+ \node[Pine] at (1.85,.23){$i-1$}; \node[Pine] at (11.25,.23){$j+1$};
+ \node[Copper] at (3.55,.23){$i$};\node[Copper] at (9.55,.23){$j$};
+ \node[Slate] at (6.55,.23){中间 $2m$ 段};
+ \draw[Copper,very thick] (3.55,.49) .. controls (3.55,1.67) and (9.55,1.67) .. (9.55,.49);
+ \node[Copper] at (6.55,1.73){需要检查的长配对};
+ \node[Ink,below] at (1.85,0){$a$};\node[Ink,below] at (3.55,0){$U+w$};
+ \node[Ink,below] at (6.55,0){总长 $h$};\node[Ink,below] at (9.55,0){$U+w$};
+ \node[Ink,below] at (11.25,0){$a$};
+\end{tikzpicture}
+\end{center}
+取
+\[
+\begin{aligned}
+ h&=1/8,\quad l=h/(2m),\quad Z=11/5,\quad d=1+Z,\quad y=l^2/1000,\\
+ a&=dy,\quad U=d(d-y),\quad w=d^2(Z-2+y)/2,\quad H=d^2+w,\\
+ D&=a(Z-y/3),\qquad \gamma=D/2 .
+\end{aligned}
+\]
+中间每段长度 $l$。填充所需的其余区间每段长 100。直接有 $1<w<1.025,\ H+h<12,\ 6D/l^2<1/20$。
+\subh{核心部分的导数}
+先让左外段取正增量，局部横坐标从该段左端起算。定义
+\[
+ g(t)=
+ \begin{cases}
+ Z-y+y\sqrt{(a-t)/a}, &0\le t\le a,\\
+ Z-y-(d-y)\sqrt{(t-a)/U}, &a\le t\le d^2,\\
+ -\sqrt{(H-t)/w}, &d^2\le t\le H .
+ \end{cases}
+\]
+左两段积分是 $D,-D$，因为 $U(1-(d-y)/3)+2w/3=D$。右两段用 $g(2H+h-t)=-g(t)$。中间第一个小段取正，依次交替，在各自归一坐标 $s\in[0,1]$ 取 $\pm6Ds(1-s)/l$。
+\take{最后将整条导数乘 $(-1)^{i-1}$，使第 0 段沿正方向。每段积分绝对值为 $D$，从 $-\gamma$ 积分就得到所需的全部节点值。}
+
+\sheet{检查范围下界}{32}{其余所有区间对同时成立}
+\compacttype
+\subh{左块、右块与中间小段}
+在左块的前两条弧之间，由
+\[
+ \frac{y^2}{a}+\frac{(d-y)^2}{U}=1
+\]
+和平方和不等式得到完整半阶模度界。第三弧系数 $1/\sqrt w<1$。跨过 $d^2$ 时，两边均高于共同最小值 $-1$，故差由两边到该点的较大变化控制。右块同理。中间小段拼接后的全局 Lipschitz 常数至多 $6D/l^2<1/20$。
+
+从左块和中间分别取一点，离接缝距离为 $s,t$。两点导数差至多 $\sqrt s+t/20$。因 $s+t<12$，有 $\sqrt{s+t}-\sqrt s\ge t/(2\sqrt{12})$，故满足模度。右块与中间同理。
+\subh{左右两块之间只漏下一对}
+左外段始终大于 1，右内段至多为 1。固定左外点 $x$，对右内点 $z$ 考察 $g(x)-g(z)-\sqrt{z-x}$。左内段的两条弧凸且接缝处导数向上跳，右内段由反射换号故凹。因此上式对 $z$ 凸，只需查右内段两端。最近端所需的是 $Z^2\le H+h-a$，最远端所需的是 $(2Z)^2\le 2(U+w)+h$，两式均严格成立。另一组由反射得到。两外段间也由后一式覆盖。
+
+左内段和右内段各有一点取 $-1,1$，两点距离为 $h+2w<4$，故这一对确实违反模度。
+\subh{两端任意多个补段}
+从核心部分向外量距离，接缝值写为 $\varepsilon Z$，$\varepsilon=\pm1$。若有补段，第一段用 $s\in[0,1]$ 取
+\[
+ \varepsilon\bigl(Z(1-s)-6(Z/2+D/100)s(1-s)\bigr).
+\]
+末值为零，积分为 $-\varepsilon D$。其余各段从零开始，用 $\pm6Ds(1-s)/100$ 交替补齐。全体补段绝对值不超过 $Z$，同侧拼接后 Lipschitz 常数不超过 $9/100$。由
+$\min\{(9/100)t,2Z\}\le\sqrt{(9/100)2Z}\sqrt t$ 得同侧模度。
+
+补段与核心交界处为共同极值。每个核心点都已通过与这个外端点的比较，所以跨接缝仍成立。异侧补段间距至少 $2H+h>(2Z)^2$，也成立。\proofmark
+\take{这是同一条连续导数对所有剩余区间对的证明。允许不同窗口各选一条曲线只会使局部检验更弱。}
+
+\sheet{检查范围下界}{33}{固定配对清单的二次下界}
+\compacttype
+\subh{没有别的曲线能修复这次漏检}
+在左外、左内、右内、右外四个区间分别设密度 $(U/a,-1,1,-U/a)$，其余为零，再乘 $(-1)^{i-1}$。将此密度记作 $q$。四个系数绝对值之和为 $S=2(U/a+1)$。对任何满足节点要求的函数，$\int qf'\ge SD$。中间总长仍记为 $h=1/8$。
+
+两端各配质量 $U$，最近距离为 0、最远为 $d^2$。两内段剩余部分之间配质量 $w$，距离为 $h+2s,\ 0\le s\le w$。总费用满足
+\[
+ \begin{aligned}
+ C&=\tfrac43 Ud+\int_0^w\sqrt{h+2s}\,ds
+   \le\tfrac43 Ud+w\sqrt{h+w}<\tfrac43 Ud+\tfrac{11}{10}w<46,\\
+ SD&=\tfrac43(Ud+w),\qquad SD-C>\tfrac7{30}>46/200 .
+ \end{aligned}
+\]
+第一行用平方根凹性，第二行由定义展开。若满足全局条件，则 $KC\ge SD$，所以 $K>201/200$。定理 E 得证。\proofmark
+\subh{两个直接推论}
+\claim{\emh{固定清单}\quad 若对每个 $n$ 预先选择一张区间对清单，要求同一条曲线只在这张清单和各个单区间内满足模度，以此等价判断所有有理网格，则必须包含至少
+\[
+ k(k-1)-(2k-2)=(k-1)(k-2)
+\]
+对。因内部奇数、偶数位分别有 $k,k-1$ 个，去掉相邻对后每一对都可被指定为唯一漏项。}
+\emh{连续窗口}\quad 取 $i=1,\ j=n-3$。任何至多覆盖 $n-4$ 个连续区间的窗口都不能同时覆盖这两个区间的内部，故全部通过仍不足以判定全局可行。此处 $n$ 是区间数。
+\subh{甚至可以同时固定 $\gamma=1$ 和待判的 $K=1$}
+令 $A=2/D$，把纵轴乘 $A$，横轴乘一个有理数 $\lambda$，使
+$A^2\le\lambda^3\le(1001/1000)^2 A^2$。例如取 $A^{2/3}$ 向上到 $1/1024$ 的格点，因 $A^{2/3}>2$ 足够。模度按 $A/\lambda^{3/2}$ 缩放。保留的局部条件仍满足 1，全局却要求 $K>1005/1001$。所用有理长度逐项只需 $O(\log n)$ 位。
+\take{下界只针对预先固定的直接区间对检验。定理 C 允许网格相关的预处理和辅助变量，因此该下界不排斥线性多个锥，更不构成一般锥表示的位复杂度下界。}
+
+\sheet{系数位数}{34}{短算术程序可以替代很长的有理系数}
+\compacttype
+一个写成普通分数需要很多位的常数，可能只需几次平方就能生成。本节说明怎样在二阶锥里精确使用这类常数。先处理给定运算程序的情形，随后为本题构造所需的短程序。
+\subh{单向平方的误差如何被消除}
+先考虑只含 $m$ 个依次计算的平方
+\[
+ L_i(w)=b_i+\sum_{j<i}a_{ij}w_j,\qquad w_i^*=L_i(w^*)^2,\qquad 0\le i<m .
+\]
+假定 $|a_{ij}|\le1$ 且真实路径上 $|L_i(w^*)|\le1$。令 $c_i=16^{-i}$。对变量 $w,\mu,q,r$ 写
+\claim{\[
+ \begin{aligned}
+ L_i(w)^2&\le w_i,\qquad q_i^2\le\mu_i r_i,\quad\mu_i,r_i\ge0,\\
+ \mu_j-2\sum_{i>j}q_i a_{ij}&=c_j,\qquad
+ \sum_i(c_i w_i+r_i-2q_i b_i)=0 .
+ \end{aligned}\tag{15}
+\]
+这套系统精确固定 $w=w^*$，用 $2m$ 个旋转锥。}
+\emh{证明}\quad 逆序设 $\mu_j=c_j+2\sum_{i>j}q_i a_{ij}$，$q_j=\mu_j L_j(w^*)$，$r_j=\mu_j w_j^*$。由逆归纳，
+$|\mu_j-c_j|\le4\sum_{i>j}c_i\le4c_j/15$。所以全体 $\mu_j$ 严格为正。这组量与真值联合可行。
+
+对任意满足第一组左侧平方上界的 $w$，以及满足对偶锥和线性乘子行的 $(\mu,q,r)$，
+\[
+ \sum_i(c_iw_i+r_i-2q_i b_i)
+ =\sum_i(\mu_iw_i-2q_i L_i(w)+r_i)\ge0.
+\]
+右侧每项非负。分别把任意联合可行解的原始部分、对偶部分和上述真解交叉代入，两个非负总和之和为零。因此将任意可行 $w$ 和真解的严格正乘子配对，也只能取等。每项中的 $\mu_i(w_i-L_i(w)^2)$ 都必须为零，递推得到 $w=w^*$。\proofmark
+\subh{有理复算}
+从 $1/2$ 连续平方 12 次，输出的分母有 4,097 位二进制数字。式 (15) 只需 24 个锥，权重分母至多 45 位。复算还检查含负系数的四步程序，末项为 $3025/65536$。
+\take{精确等号来自线性乘子行和总差距为零。单独使用 $L_i^2\le w_i$ 时，后续有负系数的步骤通常无法保证逐项取等。}
+
+\sheet{系数位数}{35}{把系数的难点缩小到有理中心}
+\compacttype
+\subh{有理四则运算的归一表示}
+设某批有理常数由一段只含有理初值及加减乘除、没有分支的算术程序产生。所有除数非零。每个数用分子分母对 $(u,v)$ 表示，$|u|,|v|\le1$ 且 $v\ne0$。有理输入先做这样的缩放。对两组 $(u,v),(a,b)$，运算用
+\[
+ \text{加减}\quad ((ub\pm av)/2,vb/2),\qquad
+ \text{乘}\quad(ua,vb),\qquad
+ \text{除}\quad(ub,va).
+\]
+每次乘积由 $xy=((x+y)/2)^2-((x-y)/2)^2$ 给出。为每次乘法使用新的平方位置，则各分量由有界系数的仿射式表示，真实路径上所有平方底数绝对值不超过 1。原程序的长度只增加常数倍。页 35 的构造给出全部归一分量。
+\subh{作为锥系统里的系数使用}
+若某一系统把投影坐标唯一固定为 $u$，对整个系统齐次化，令尺度为 $s\ge0$，该坐标就被固定为 $su$。当 $s>0$ 时可直接相除。当 $s=0$ 时，若该坐标能非零，把此可行方向加到尺度 1 的解就破坏唯一性，故只能为零。
+
+任意实变量 $t$ 可写为 $t_+-t_-$，$t_\pm\ge0$。两次齐次化即可得到 $ut$。要写 $z=(u/v)t$，只需要求 $vz=ut$。每个系数位置复制常数个上述系统仍是多项式规模，不会把运算的层数逐层展开成树。
+\claim{\emh{条件性结论}\quad 若网格对应的隔离中心 $c$ 能由总长度和初值总位数均为 $\operatorname{poly}(n,L)$ 的有理算术程序给出，则可将定理 C 的整个系统改写为总二进制长度为多项式的有理二阶锥系统。}
+\emh{理由}\quad 页 18 中 $R$ 可放大到 $2^{2^s}$，其中 $s=\operatorname{poly}(n,L)$，反复平方即能生成。$\rho,\delta$ 同理。只需 $c$ 距真根不超过 $\rho/2$。其余系数由选定面上的有理消元、平方分解和正定分解用多项式多次四则运算给出。把整段程序送入 (15) 即可。\proofmark
+\take{接下来证明这个充分条件确实成立。难点在于正质量和不同方向的曲率都可能相差很多。若从普通的有理格点直接做一次全维 Newton 迭代，尚不能保证得到短程序。}
+
+\sheet{三阶变化}{36}{沿直线，二阶导数的相对变化有界}
+\compacttype
+\claim{\emh{引理 F}\quad 固定任意 $s\ge1$ 条正边，其余边恒零。设 $h=\min_i l_i$，$\dot m$ 是只改变正边的任意方向。用点号表示沿 $m+t\dot m$ 的导数，置 $L_m=\max_e|\dot m_e|/m_e$。则
+\[
+ |\dddot C|\le 1000(s+1)(T/h)\,L_m\,\ddot C. \tag{16}
+\]
+此处无需最优性，也不要求正边不交错。}
+下面补完页 10 中只需不等式就足够的部分。记 $\nu(r)=1/(4r^{3/2})$。
+\subh{先把式 (10) 强化为等式}
+在一小段保持正支撑的直线上，$F_r$ 关于 $t$ 分段解析。切换时 $z_e$ 连续，且切换边的 $H_e=0$，于是两侧一阶导数相同。各切换位置由有理式给出。若某端值恒等于 $r$，可固定用边界分支。对任何紧的正尺度区间，二阶导数在所有分段上一致有界，故一阶导数一致 Lipschitz。
+
+充分小的 $r>0$ 只允许 $D_e\equiv0$ 的边部分付费，$z_e=r_e r$。由 (6)，$F_r$ 的前两阶导数均为 $O(r)$，常数在这条小线段上一致。$r>T$ 时费用与 $r$ 无关。于是二阶差商有可积控制，式 (9) 积分给出
+\[
+ \ddot C=\int_0^\infty\sum_p c_p\,\dot Q_p(r)^2\nu(r)\,dr .
+ \tag{17}
+\]
+\subh{把非负积分按区间拆开}
+一条正边 $e$ 的两个端记为 $p,q$，密度为 $a,b$。在 $D_e<r<E_e$ 内，
+\[
+ Q_p=\frac{b(r-G_e)+A_e-B_e}{a+b},\qquad Q_q=r-G_e-Q_p .
+\]
+故两端合并的被积系数是 $(a+b)\dot Q_p^2$。称这部分积分为 $J_e$。每个端的其余部分由若干平台组成，各有常覆盖长度 $x$，对应积分为 $J_P=\int_P a\dot x^2\nu$。初始零平台和空平台计零。
+\subh{区间内的导数很简单}
+$Q_p$ 对 $t$ 是两个仿射式的比，故 $(a+b)\dot Q_p^2$ 对 $t$ 为常数除以 $(a+b)^3$。平台同理。对 (17) 各段求导，固定积分限的部分合计绝对值至多 $3L_m\ddot C$。余下只需处理移动端点。
+\take{由式 (17)，全部 $J_e$ 和 $J_P$ 的和是 $\ddot C$。后两页把移动端点上的三次项还原为这些非负量的倍数。}
+
+\sheet{三阶变化}{37}{移动端点上的三次项如何相消}
+\compacttype
+看边 $e$ 的一个端值 $z=D_e$ 或 $E_e$。在该端值处，各端覆盖长度为 $x,y$，例如起点为 $A_e/a,B_e/b$，终点为 $(A_e+m_e)/a,(B_e+m_e)/b$。记
+\[
+ X=\dot x,\quad Y=\dot y,\quad z=G_e+x+y,\qquad
+ \theta=b/(a+b),\quad \tau=ab/(a+b).
+\]
+$X,Y$ 沿移动端值求导。固定尺度求导的斜段极限则为
+$U=X-\theta(X+Y)$ 和 $-U$。这是对 $Q_p(z(t);t)=x(t)$ 求导得到的。
+\subh{左右两侧的二次项相减}
+在 $z=D_e$ 前或 $z=E_e$ 后，各端相邻的平台宽分别记为 $W_p,W_q$。最末平台可取无穷。即使平台宽为零，也可插入它的值，相邻斜段的端值恒等时中间项正好抵消。页 11 已证明零宽在相对内部保持不变。由
+\[
+ aX^2+bY^2-(a+b)U^2=\tau(X+Y)^2
+\]
+可知，移动端点对 $\dddot C$ 的贡献为 $\pm\tau(X+Y)^3\nu(z)$，起点为正，终点为负。$D_e=0$ 时端值恒零，直接略去。
+\subh{先取出可以沿平台相消的部分}
+把每项中的 $\tau(X+Y)^3$ 换成 $aX^3+bY^3$，差额留待下页。沿同一平台 $[u,v]$，两端覆盖长度相同，故合并后为 $aX^3(\nu(v)-\nu(u))$。取 $\nu(\infty)=0$。因 $|X|\le 2 L_m x\le 2L_m u$，且 $|\nu'(r)|=3\nu(r)/(2r)$，合计绝对值至多 $3L_m\ddot C$。首段平台的 $X=0$。
+\subh{邻接平台控制另一端的移动}
+写 $w_p=\min(W_p,z),\ w_q=\min(W_q,z)$，则
+\[
+ |Y|\le 2L_m w_p,\qquad |X|\le 2L_m w_q,\qquad
+ J_{P_p}\ge aX^2 w_p\nu(z)/3 . \tag{18}
+\]
+最后一式取邻近的 $w_p$ 长度，其中尺度至多 $2z$。前两式用覆盖长度及未覆盖长度都是非负质量和除以密度，故各自导数绝对值至多自身的 $2L_m$ 倍。起点前的平台宽至少为 $y$，终点后的平台宽至少为对面区间长减 $y$，由页 11 的平台宽公式即得。另一端同理。
+\take{若只处理严格交替的符号，两个同侧目标之间至少空出一个完整区间。这里保留了零宽平台，因为相邻目标属于同类的网格也需要覆盖。}
+
+\sheet{三阶变化}{38}{短斜段和长斜段分别估计}
+\compacttype
+令 $w=\min(E_e-D_e,z)$，$M=T/h\ge1$。由于斜段内 $\dot Q_p$ 对 $r$ 仿射，在靠近 $z$、长 $w$ 的一段上，其平方的平均值至少为端值平方 $U^2$ 的 $1/4$。这是最小化 $\int_0^1(U+ct)^2dt$ 所得。于是
+\[
+ J_e\ge (a+b)U^2 w\nu(z)/12 .
+\]
+上页留下的差额在乘 $\nu(z)$ 前的绝对值至多
+\[
+ a(1-\theta)|X|^3+b\theta|Y|^3+
+             3\tau\bigl(X^2|Y|+|X|Y^2\bigr).
+\]
+混合项乘 $\nu(z)$ 后由 (18) 控制在 $18L_m(J_{P_p}+J_{P_q})$ 内。只写第一项，第二项交换两端。
+\subh{第一种情形，$|X|\le 8M L_m w$}
+由 $a(1-\theta)X^2\le (a+b)U^2+2\tau|XY|$，乘 $|X|\nu(z)$ 得上界
+\[
+ 96M L_m J_e+12 L_m J_{P_p}.
+\]
+\subh{第二种情形，$|X|>8M L_m w$}
+可假定 $L_m>0$。由 $|X|\le2L_m\min(T,z)$ 可知 $w=E_e-D_e<\min(h,z)/4$。同一边在另一端值处的覆盖长度导数与 $X$ 之差至多 $2L_m w<|X|/4$，因为长度增量为 $m_e/a\le w$。
+
+在 $p$ 这一端，两侧平台宽之和至少为对面区间长度减去 $m_e/b$，故至少为 $3h/4$。选其中宽至少 $h/4$ 的平台 $P$，相邻端值记为 $z'$。此时 $3z/4\le z'\le5z/4$。再用 (18) 得
+\[
+ J_P\ge a(3|X|/4)^2\,\frac{hz}{4T}\,\frac{\nu(z)}6
+       \ge \frac{aX^2 z\nu(z)}{100M}.
+\]
+因此第一项乘 $\nu(z)$ 后至多为 $200M L_m J_P$。
+\subh{合并}
+每个正端值处的差额至多 $436M L_m\ddot C$。端值至多 $2s$ 个。加上页 37、38 的两项 $3L_m\ddot C$，即得 (16)。\proofmark
+\take{这里允许某条边的质量任意小。只要沿直线的相对变化受到控制，估计中就不会出现最小正配对质量的倒数。}
+
+\sheet{嵌套子问题}{39}{先把最优点移到普通精度可见的尺度}
+\compacttype
+以下证明页 36 所需的短程序存在，并给出只依赖网格的有效生成步骤。用页 17 选定 $P_*$，正边数为 $s$，仿射维数为 $k$。$k=0$ 时最优配对为有理点，直接进入页 45 的开方步骤。设 $k>0$。
+\subh{每条边只保存数量级}
+以 $m_*$ 表示最优点。对每条正边选择二的整数次幂 $p_e$，使
+\[
+ 1/2<m_{*,e}/p_e<2 .
+\]
+用有理区间细化至可以严格验证即可。将 $m_e$ 当作线性输出附加到 (11)，引理 D 及反序多项式说明 $\log_2 p_e$ 作为带符号整数只需 $\operatorname{poly}(n,L)$ 位。故即使 $p_e$ 本身很小，也只需多项式多次平方和乘法就能生成。这里 $L$ 始终表示输入总位数。
+\subh{在归一化的仿射包中选坐标}
+令 $y_e=m_e/p_e$，写仿射包为 $y=b+Bx$，$x\in\RR^k$。可使 $x$ 直接等于 $k$ 个选定的 $y$ 坐标，并使 $B$ 每个元素的绝对值至多 1。确实，从任一基矩阵选绝对行列式最大的 $k$ 个行，右乘该子矩阵的逆即可，由换行子式公式得界。
+
+也可不用搜索最大子式。从任一非奇异行组出发，若某个系数绝对值大于 2，就将对应行换入，行列式绝对值至少加倍。有限次后得到 $|B_{ij}|\le2$，下文使用这个界。最后只需保存选中的行号，仿射式可用有理消元重建。
+
+\subh{统一的三阶估计}
+记 $x_*$ 为对应坐标，$\Phi(x)=C(m(x))$。在 $\|x-x_*\|_2\le1/(16s)$ 内，所有 $y_e$ 均在 $(1/4,3)$ 内。允许暂时离开原多面体，只在正支撑的仿射包上使用解析公式。$\nabla\Phi(x_*)=0$ 且 $H=\nabla^2\Phi(x_*)\succ0$。记 $H_x=\nabla^2\Phi(x)$。由 $L_m\le8s\|v\|_2$ 和 (16)，取 $B_0=10^4(s+1)^2 T/h$，有
+\claim{\[
+ |D^3\Phi(x)[v,v,v]|\le B_0\|v\|_2 H_x[v,v]. \tag{19}
+\]}
+\take{本页所有“短”均指输出程序的长度及初始有理数的总位数。寻找所需的行号或数量级可以花费更长时间。没有将高精度坐标本身作为短程序的输入。}
+
+\sheet{嵌套子问题}{40}{用有理主元排列不同的曲率尺度}
+\compacttype
+记 $\|u\|_H^2=u^\top H u$，无下标的范数取欧氏范数。由页 17 的包围和正定性，能算出一个有理正定矩阵 $H_0$，使
+\[
+ H_0/2\preceq H\preceq2H_0 .
+\]
+例如把元素误差范数上界压至小于近似矩阵最小特征值的一半，可通过检查减去相应单位阵倍数后的正定性实现。
+\subh{从大到小选取坐标}
+对 $H_0$ 作对称消元，每次选剩余对角线最大者作主元。用所得顺序重排坐标，得到
+\[
+ H_0=R^\top\operatorname{diag}(\lambda_1^2,\ldots,\lambda_k^2)R,
+ \qquad\lambda_1\ge\cdots\ge\lambda_k>0 .
+\]
+$R$ 为单位上三角，元素绝对值至多 1。因为正定矩阵的非对角元受对应两对角元几何平均控制，消元只会减小剩余对角元。按行回代可取 $\|R\|_2\le k,\ \|R^{-1}\|_2\le k2^k$。
+\subh{这个顺序有两个用途}
+设 $D=2^{3k+4}$，$S_i$ 为前 $i$ 个坐标张成的子空间，约定 $\lambda_{k+1}=0$。
+\claim{\emh{限制方向}\quad $v\in S_i$ 时，$\|v\|\le (D/\lambda_i)\|v\|_H$。
+
+\emh{固定后缀}\quad 若 $\|e^0\|\le\epsilon$，能找到后 $k-i$ 个坐标与 $e^0$ 相同的 $e$，使 $\|e\|\le D\epsilon$ 且 $\|e\|_H\le D\epsilon\lambda_{i+1}$。}
+第一条由 $Rv$ 的后缀为零得到。第二条取 $Re$ 的前 $i$ 项为零，后缀取 $Re^0$ 的相应项。三角性使 $e$ 的后缀保持不变，范数界由上式直接得到。\proofmark
+\subh{只保存顺序和一个粗略中心}
+取 $\epsilon=1/(10^8 B_0D^2)$，以二进制有理数 $x^0$ 逼近 $x_*$ 使 $\|x^0-x_*\|\le\epsilon$。因坐标有界且 $\log(B_0D)$ 为多项式量级，该点只需多项式位。取嵌套仿射空间 $\mathcal A_i=x^0+S_i$。
+\take{高精度的 $H_0$、矩阵 $R$ 和主元只用于选取坐标顺序及证明。最终程序只需重排坐标，不需要逐项写入这些矩阵。}
+
+\sheet{嵌套子问题}{41}{为何不用预先知道最弱方向的精确曲率}
+\compacttype
+先从 (19) 得到两个局部估计。若 $B_0\|u\|\le1/100$，沿 $x_*+tu$，$0\le t\le1$，对 $H_{x_*+tu}[u,u]$ 用 (19) 和积分比较可知，它在初值的 $\exp(\pm1/100)$ 倍之间。因此
+\[
+ 0.49\|u\|_H^2\le\Phi(x_*+u)-\Phi(x_*)\le0.51\|u\|_H^2. \tag{20}
+\]
+\subh{混合三阶导数}
+写 $T_x=D^3\Phi(x)$，$H_x[w]=H_x[w,w]$。对 $v+tu,v-tu$ 的三次型作差，再减去 $2t^3T_x[u,u,u]$，余项为 $6tT_x[u,v,v]$。取 $t=\sqrt{H_x[v]/H_x[u]}$ 并用 (19)，得到
+\[
+ |T_x[u,v,v]|
+ \le B_0\bigl(\|u\|H_x[v]+\|v\|\sqrt{H_x[u]H_x[v]}\bigr).
+ \tag{21}
+\]
+若有零方向，可以先将右侧二次型换成 $H_x+\eta I$ 再令 $\eta\downarrow0$。
+\subh{在前 $i$ 个方向上比较 Hessian}
+若再有 $\|u\|_H\le\lambda_i/(100 B_0 D)$，则
+\[
+ \tfrac12 H|_{S_i}\preceq H_{x_*+u}|_{S_i}\preceq2 H|_{S_i}. \tag{22}
+\]
+确实，对 $v\in S_i,\ \|v\|_H=1$，在 $H_{x_*+tu}[v]\le2$ 的部分，(21) 和页 41 给出其对 $t$ 的导数绝对值至多 $0.04$。起点为 1，连续性排除越界。
+\subh{每个切片上都有合适的驻点}
+写 $\beta_i=D\epsilon\lambda_{i+1}$。由页 41 的后缀构造，在 $\mathcal A_i$ 中有一点 $y$ 满足 $\|y-x_*\|_H\le\beta_i,\ \|y-x_*\|\le D\epsilon$。当 $0<i<k$，在切片中以 $y$ 为心取 $H$ 半径 $3\beta_i$ 的闭球。其上 $\|x-x_*\|\le4D^2\epsilon$，且 (22) 成立。
+
+球边界的 $H$ 距离至少为 $2\beta_i$，由 (20) 知值严格高于 $y$。故存在球内唯一驻点 $x^i$，满足 $\|x^i-x_*\|_H\le 2\beta_i$。对 $i=0,k$ 分别取 $x^0,x_*$，同样的距离界成立。
+\take{引入这些驻点仅为证明各阶段可从上一阶段起步。切片方程逐次增加一个坐标，已经求出的前缀无需在每次微调后从头求解。}
+
+\sheet{嵌套子问题}{42}{每个坐标只加入一次，逐级做 Newton 迭代}
+\compacttype
+在切片 $\mathcal A_i$ 内取以 $x^i$ 为心、半径
+\[
+ r_i=\lambda_i/(1000 B_0D)
+\]
+的 $H$ 球。对球内任一点，页 42 的两个邻域要求均成立。因为欧氏距离至多 $4D^2\epsilon+D r_i/\lambda_i$，而 $H$ 距离至多 $2\beta_i+r_i$，这里两种距离均以 $x_*$ 为参照。
+\subh{误差平方律}
+记 $G_i(x)$、$M_i(x)$ 为 $\Phi$ 在前 $i$ 个坐标上的梯度和 Hessian。一次精确更新为
+\[
+ N_i(x)=x-M_i(x)^{-1}G_i(x)
+\]
+其中末 $k-i$ 项不动。由 (21)、(22)，对 $u,v\in S_i$，
+\[
+ |T_x[v,u,u]|\le(4B_0D/\lambda_i)\|v\|_H\|u\|_H^2 .
+\]
+用 $G_i(x^i)=0$，在 $x$ 处展开梯度至一阶，余项有积分权重 $1/2$。逆 Hessian 从对偶范数到 $H$ 范数的算子界为 2。所以
+\[
+ \|N_i(x)-x^i\|_H
+ \le (4B_0D/\lambda_i)\|x-x^i\|_H^2.
+\]
+\subh{允许使用有理近似更新}
+若更新误差的 $H$ 范数至多 $\xi r_i$，记 $e=\|x-x^i\|_H/r_i$，则下一步满足 $e_{\rm new}\le e^2+\xi$。当 $e_0\le1/4,\ \xi\le1/16$ 时，归纳即得
+\claim{\[
+ e_j\le (1/4)^{2^j}+4\xi. \tag{23}
+\]
+整个迭代留在球内。若上一阶段的 $H$ 误差至多 $r_i/8$，则本阶段的初始条件自动满足。}
+确实，$\|x^{i-1}-x^i\|_H\le 2\beta_{i-1}+2\beta_i\le4D\epsilon\lambda_i< r_i/8$。第一次从 $x^0$ 出发。各阶段都在同一初始点固定的后缀上运行，因此上一步的有理结果本身就在下一个切片内。
+\subh{为什么这一点影响程序规模}
+如果每次更改后缀都递归重解前缀，程序长度可能逐层相乘。这里每阶段只把已算出的有理坐标继续传下去。所需总步数是各阶段步数的和。
+\take{式 (23) 中的二次收敛无需主元之间有固定比例。相邻曲率几乎相同或相差极大都适用。}
+
+\sheet{精度与位数}{43}{把全部中间尺度限制在二重指数内}
+\compacttype
+下两页把收敛证明转成有限的有理四则运算程序。取 $M=2^{2^q}$，其中 $q$ 是输入长度的某个多项式量级整数。本页说明它可以足够大，下一页给出不需要预知这个多项式的停止办法。各处可以增大 $q$，最后只取一个共同值。
+\subh{根及坐标变换}
+页 18 已界定原方程 (11) 的根及逆 Jacobian。原仿射坐标中，最优点的 Hessian 逆正是把驻点行作扰动、读取原自由坐标变化所得到的逆 Jacobian 子块。把坐标改成页 40 的 $x$，正向、逆向变换矩阵均由有理子式、选行和 $p_e$ 组成。它们的系数即使用普通分数写出，位数也至多 $2^{\operatorname{poly}(n,L)}$。
+
+因此可以要求 $H,H^{-1}$ 的范数以及 $B_0,D$ 均不超过 $M$。页 41 的主元及倒数也有同阶界。例如 $\lambda_i^2$ 是消元后对应的最小二次型值，其指定一项为 1、前缀自由、后缀为零，故夹在 $H_0$ 的最小与最大特征值之间。增大 $q$ 后可同时要求
+\[
+ M^{-1}\le r_i\le M,\qquad
+ \rho^{-1}\le M,\qquad \rho=R^{-60},
+\]
+其中 $R$ 使用页 18 的界，向上放大为 $2^{2^a}$，$a=\operatorname{poly}(n,L)$。
+\subh{所有迭代球内的统一界}
+在页 40 的邻域，各正质量都在 $p_e/4$ 与 $3p_e$ 之间。式 (5) 的每个非零分母、非零根号内量及其倒数均至多为二重指数。对 $D_e,E_e$ 直接用正量之和判断，恒零项根本不参加开方。
+
+两次求导只引入固定深度的乘除以及有限仿射和。将开方的结果看作独立输入，由各项分母保持远离零，梯度、Hessian 和页 12 的计算量关于这些输入的误差放大倍数也可同时界在 $M$ 内。对页 12 的根坐标映射 $x\mapsto X$ 亦可取 Lipschitz 界 $M$。若 $k=0$，该映射只需代入有理配对量。
+\subh{运算界的含义}
+上述放大只涉及多项式个和、积、子式及已知非零量的逆。例如 $p$ 阶行列式由 $p!$ 个 $p$ 重积组成，取对数只增加多项式因子。由 (22) 还可统一要求 $\|M_i(x)^{-1}\|,\|G_i(x)\|\le M$。
+\take{这里 $M$ 用于证明所需精度，并不作为高位数分数输入锥。即使写 $M$ 本身也只需从 2 连续平方 $q$ 次。}
+
+\sheet{精度与位数}{44}{有理四则运算怎样生成足够精细的中心}
+\compacttype
+\subh{每个开方只需一个数量级}
+在式 (5) 中，把 $m$ 先替为向量 $(p_e)$，得到每个正根号内量的参考值 $A_0$。页 40 的邻域内，实际量 $A$ 满足 $A_0/12\le A\le12A_0$，因为正质量和各在参考值的 $1/4$ 至 3 倍之间，而 $D_e,E_e$ 是这类比值与非负常数的和。
+
+取不小于 $\sqrt{12A_0}$ 的最小二的整数次幂为 $z_0$，只需保存其指数。对 $k=0$ 直接以实际有理量为参考。迭代
+\[
+ z_{j+1}=(z_j+A/z_j)/2.
+\]
+相对误差 $d=z_j/\sqrt A-1$ 最初在 $[0,23]$，下一步为 $d^2/(2+2d)$。前六步至少对半缩小，此后至多为原误差平方。故 $q+14$ 步后，相对误差至多 $M^{-256}$。余下全部乘除均作为精确有理运算保留。
+\subh{逐步误差预算}
+取上页共同的 $M$ 足够大。用上述开方计算每次梯度和 Hessian，可把两者误差范数压到 $M^{-100}$ 以下。近似 Hessian 仍正定，逆范数至多 $2M$。由
+$\widetilde M_i^{-1}-M_i^{-1}=\widetilde M_i^{-1}(M_i-\widetilde M_i)M_i^{-1}$
+可知一次更新的 $H$ 范数误差至多 $M^{-20} r_i$，这已包括范数转换。
+
+每阶段执行 $q+6$ 次更新。(23) 给出末次 $H$ 误差至多 $5M^{-19}$，足以进入下一阶段。最终欧氏误差至多 $5M^{-18}$。再计算一次页 12 的全部中间量，即得
+\claim{\[
+ \|c-X_*\|_\infty<\rho/8 .
+\]
+当 $k=0$，只执行最后的代入和有理开方。}
+\subh{实际终止规则}
+先依据页 17 取得真根半宽小于 $\rho/64$ 的有理区间。依次增加试用的整数 $q$，试算同一程序。如出现零除则丢弃该次试算。若输出与区间中点的距离小于 $\rho/4$ 就停止。上面的证明保证至迟在多项式量级的 $q$ 处成功，实际选中的中心必在页 18 要求的 $\rho/2$ 内。
+\take{保留的程序只有最后一次试算所需的固定四则运算。用来验证结果的高精度区间、试算中被丢弃的内容和选择分支的过程均无需写入最终锥系统。}
+
+\sheet{总位数定理}{45}{把全部系数也计入，仍有多项式规模}
+\compacttype
+\claim{\emh{定理 G}\quad 对任意严格递增的有理网格及内部符号，存在一个终止算法，只读这些离散输入，输出一个有理二阶锥系统。含变量、锥、线性行、索引和所有有理系数的二进制总长度为 $\operatorname{poly}(n,L)$。对全部实数 $K\ge0,\ \gamma>0$，此系统可行当且仅当 (P) 可行。无需枚举组合类型。}
+\subh{构造所需的全部信息}
+\emh{第一步}\quad 用页 15–17 的逐行检验固定一个最小可用面。保留正边和必要的线性等式。仿射参数化和式 (11) 的原始系数由输入经多项式多次有理运算得到。
+
+\emh{第二步}\quad 按页 40–45 记录每条正边的数量级、选作坐标的行号、主元顺序、粗中心、正根参考指数和迭代次数。这些整数及有理初值合计只需多项式位。程序按既定顺序执行有理消元、公式求值和嵌套 Newton 更新。每步只需多项式多次运算。迭代后得到的 $c$ 用于构造 (12) 的全部系数，$\rho,\delta$ 由连续平方及固定次幂得到。
+
+\emh{第三步}\quad 按页 35–36 的归一四则运算和约束 (15)，把每个系数与变量的乘积替换成仅有短有理常数的线性行及旋转锥。总共有多项式多个位置，每处复制多项式规模的程序。即使使用稠密矩阵，最终二进制总长度仍为多项式。
+
+\emh{等价性}\quad 近似只用来选择一个包含真根的有理盒。盒内的非负残差平方和由锥强制为零。乘子等号又强制每个替换系数恰等于原来的有理数。页 14 的齐次化和 $K=0$ 情形因而全部保留。\proofmark
+\subh{计量上需要区分的两个输出}
+\begin{center}
+\begin{tabular}{@{}p{.26\linewidth}p{.28\linewidth}p{.34\linewidth}@{}}
+\toprule
+写法 & 旋转锥数 & 总位数的已证上界\\\midrule
+定理 C，直接写数 & $O(n)$ & $2^{O(n)}\operatorname{poly}(n,L)$\\
+定理 G，带运算程序 & $\operatorname{poly}(n,L)$ & $\operatorname{poly}(n,L)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\take{两个系统都依赖网格，均不使用待判参数挑选分支。定理 G 只承诺构造有效且输出短，尚未证明可在多项式位运算时间内选出所需的面和缩放信息。}
+
+\sheet{直接可写的子类}{46}{没有同侧前缀时可直接生成锥约束}
+\compacttype
+回到严格交替的单纯形 (4)。预先给定一个非空边集 $S$，每行及每列向左和向右各至多一条边。记只准使用 $S$ 时的最小值为 $V_S$。所有相邻边的集合满足此条件。这里有更直接的多项式时间构造。
+\subh{每条边的费用上界}
+省略下标，写 $a,b$ 为该行、列的密度，$m$ 为配对质量，$G$ 为中间的空距。每条边加如下约束，$u=Gr+m$ 直接代入。
+\claim{\[
+ \begin{gathered}
+ m,r\ge0,\quad (a-r,b-r,r)\in\mathcal Q,\\
+ (u,r,q)\in\mathcal Q,\quad (q,t,u)\in\mathcal Q,\quad
+ (r,Gr,z)\in\mathcal Q,\qquad \text{费用取 }\tfrac23(t-Gz).
+ \end{gathered}
+\]
+当 $G=0$ 时可删掉最后一个锥和 $z$。}
+若 $m>0$，则 $0<r\le ab/(a+b)$，$t\ge u^{3/2}/\sqrt r$，$z\le r\sqrt G$。固定 $r$ 时能同时取等。所得最小费用恰好为
+$\int_0^m\sqrt{G+s/r}\,ds$，随 $r$ 增大而减小。由于两个前缀均为零，这正给出 (5)。若 $m=0$，同式给出非负下界，辅助量取零可行。例如 $a=b=2,G=1,m=3$，取 $r=1,u=4,q=2,t=8,z=1$，得 $14/3$。
+\subh{用对偶把上界问题转成可行性问题}
+合并变量为 $y$，写最小化 $c^\top y$，条件为 $A^\top y=1,\ Dy\in\mathcal K$。这里 $A$ 来自 (4)，$\mathcal K$ 为上述锥及非负轴的积。则 $\gamma\le K V_S$ 等价于
+\[
+ Kc-vA=D^\top\lambda,\qquad v\ge\gamma,\qquad\lambda\in\mathcal K^* .
+\]
+$\mathcal Q^*$ 由 $x,y\ge0,\ z^2\le4xy$ 给出。取正质量、小正 $r$、小正 $q$、大 $t$ 及 $z=0$ 得严格可行点，故锥强对偶适用。也可直接证明 $D^\top\mathcal K^*$ 闭，因为严格内点控制任何收敛像列的原像范数。若 $c-V_S A$ 不在其中，分离就给出 $Dy\in\mathcal K$ 且 $(c-V_S A)^\top y<0$。$A^\top y>0$ 时可归一化，等于零时可加到任一可行点上，均矛盾。\proofmark
+\take{总有 $V\le V_S$。若已知某个最优配对支撑包含在 $S$ 内，该直接构造就精确。三个区间时取所有相邻边即可。七区间例说明一般不能擅自假定这一点。}
+
+\sheet{预处理代价}{47}{严格交替时的构造时间上界}
+\compacttype
+本页只讨论严格交替、任意有理网格。证明定理 G 的预处理可在 $2^{\operatorname{poly}(n,L)}$ 位运算内完成。这个界给出有效的最坏情形代价，未给出多项式时间算法。
+\subh{确定最小面}
+单纯形的坐标面仍是单纯形。页 15 的统一分离界可以在 $O(n^2)$ 个候选变量上建立，所需比较精度的位数至多 $2^{\operatorname{poly}(n,L)}$。用页 30–31 的有理椭球算法作比较，代入这个精度的位数后，单次比较仍只需单指数位运算。比较次数至多为候选边数。无须把所有面列出来。
+\subh{取得根和坐标的精确包围}
+在选定的面上，令 $m_e=\theta_e x_e$ 如页 30，$x$ 为重心坐标。若想判定唯一最优点的第 $j$ 项是否至少为有理数 $\alpha\in[0,1]$，只需比较原值和限制 $x_j\ge\alpha$ 后的值。它们相等当且仅当答案为是。限制后的集合由页 30 的仿射替换给出，$\alpha=1$ 时直接代入。
+
+若要求精度为 $b$ 个二进制位，至多逐坐标各比较 $b$ 次。新限制的位数为 $O(b+1)$。将它作为一条线性行并入引理 D 的估计，所需比较精度至多为
+\[
+ 2^{\operatorname{poly}(n)}\operatorname{poly}(n,L+b).
+\]
+这里特意把 $b$ 留在指数之外。因为清分母后的系数位数由子式和固定深度的有理运算控制，关于输入位数仍为多项式。故即使 $b=2^{\operatorname{poly}(n,L)}$，全部比较仍可在单指数时间内做完。
+\subh{从包围到短程序}
+页 18、40、44 给出的根尺度、逆矩阵范数和分母下界说明，上述量级的 $b$ 足以选数量级、近似矩阵和粗中心，并取得页 45 的验收区间。可不断加倍精度，用正定检验或区间包含检验停止。选行时每次子式绝对值至少翻倍，而非零有理子式的对数绝对值由其分子分母位数控制。
+
+最后试算的有理程序只有多项式多次四则运算。即使用普通分数，单次操作只会使最大位数至多翻倍再加常数。从多项式位初值出发，验证过程仍可在单指数时间内完成。\proofmark
+\take{页 31 的结论只判断一次有理查询。本页的预处理不读查询参数，输出的是适用于所有 $K,\gamma$ 的同一个系统。这里不将足够大的上界理解为复杂度下界。}
+
+\sheet{扩展复算}{48}{三个可能出错的环节怎样复算}
+\compacttype
+\subh{移动端值和零宽平台}
+\code{curvature.py} 以有理数保存沿直线到三次的 Taylor 系数。第一条路径直接展开式 (5)，第二条路径用 (17) 和页 38 的移动端值。各项收集为“有理系数乘同一根号”的表，逐项要求相等。第二条路径可直接利用
+\[
+ \int\frac{(b+ar)^2}{4r^{3/2}}\,dr
+ =\sqrt r\left(-\frac{b^2}{2r}+ab+\frac{a^2r}{6}\right)+\mathrm{const}.
+\]
+在四个单位区间上，取 $m_{01}=m_{02}=m_{03}=1$，方向为 $(1,-2,1)$，有两个零宽平台。再取 $m_{01}=m_{03}=m_{12}=1,\ m_{02}=2^{-80}$，方向仅有 $\dot m_{01}=1,\dot m_{03}=-1$。这次出现两处页 39 的短斜段情形。另有一张五区间、六条边的有向表。三张表的二阶和三阶系数均完全相等。
+\subh{为什么需要按顺序放开坐标}
+置 $\eta=2^{-512}$。在 $y>0$ 上考虑独立的测试函数
+\[
+ \Psi(x,y)=(x-1)^2/(2y)+\eta(y-2)^2/2.
+\]
+最优点是 $(1,2)$，Hessian 条件数为 $2^{511}$。第一项沿方向 $(a,b)$ 的二阶导数是 $(a-(x-1)b/y)^2/y$，三阶导数是它乘 $-3b/y$，故 $y\ge1$ 时有 (19) 型估计。
+
+取 $u=2^{-50}$，从 $(1+u,2-u)$ 出发。一步全维 Newton 更新给出
+\[
+ y_{\rm new}=2-\frac{u^2}{2(2-u)^2\eta}<-2^{408}.
+\]
+先固定 $y$，仅更新 $x$，得 $x=1$。再同时更新，恰得 $(1,2)$。\code{nested.py} 直接以二阶矩阵的行列式核对两次线性求解。这是迭代机制的反例，不宣称 $\Psi$ 就是某张网格的费用。
+\subh{短程序产生的系数确实可作乘法}
+从 2 开始做四次 $\sqrt2$ 的有理 Newton 迭代，得 $c=665857/470832$，满足 $c^2-2=1/470832^2$。再计算 $c-2$ 以包含负系数。共 13 步四则运算，归一后 62 个平方，基础系统含 124 个旋转锥。程序逐项核对 (15) 的正乘子与零差距，另查 39 个正、负或零的比例乘法等式。
+\take{复算给出可推翻具体公式的独立数值路径。对所有输入的结论仍由前面的证明承担。实际复算包没有实现任意规模网格的通用编译器。}
+
+\sheet{保留的锐界}{49}{何时每条允许的曲线都恰过零一次}
+\compacttype
+设 $T>0$，$A,B>0$，$f(0)=-A,\ f(T)=B$。取连续、非减、凹的 $\omega:[0,\infty)\to[0,\infty)$，$\omega(0)=0$，且 $s>0$ 时 $\omega(s)>0$。假设 $f\in C^1[0,T]$，$|f'(s)-f'(t)|\le\omega(|s-t|)$。可另限 $|f'|\le S$，其中 $0<S\le\infty$。记
+\[
+ \phi(t)=\min\{S,\omega(t)\},\quad J(h)=\int_0^h\phi(t)\,dt,\quad R=J^{-1}.
+\]
+只讨论非空类，即 $ST\ge A+B$。必要性由积分得到，充分性由端点连线得到。
+\claim{\emh{沿用第一版定理 6}\quad 所有上述函数恰有一个零点，当且仅当 $T\le R(A)+R(B)$。若严格反向，则任意有限个交替符号都能在某个内子区间实现，且可用同类的多项式实现。}
+\emh{充分性与等号}\quad 有多个零点时，其中必有一点 $z$ 满足 $f'(z)\le0$。否则每个零点都孤立，紧性使其有限，而相邻两个零点不可能都只向上穿越。在这样的 $z$ 处，
+$f'(t)\le\phi(|t-z|)$，两边积分得到 $A\le J(z), B\le J(T-z)$。若 $T$ 严格小于所给和，立即矛盾。等号时两个积分均取等，由连续性 $f'(t)=\phi(|t-z|)$ 处处成立，只在 $z$ 处为零，故 $f$ 严格递增，仍然矛盾。存在性由介值定理给出。
+
+\emh{必要性}\quad 取 $l>R(A),r>R(B),l+r<T$。在两端及中间依次设导数为
+\[
+ \frac{A}{J(l)}\phi(l-t),\qquad 0,\qquad
+ \frac{B}{J(r)}\phi(t-T+r).
+\]
+由 $-A$ 积分到 $B$，中间全为零。两系数最大值 $\lambda<1$。凹性给出次可加性，故同侧的导数差受 $\lambda\omega$ 控制。跨侧时两值均非负，距离足以控制较大值。任选中间有限个不同点，各放一个不相交、中心值为指定正负号的缩放函数 $(1-u^2)_+^2$。取共同振幅充分小，新增导数为 Lipschitz，因 $\omega(t)\ge t\,\omega(T)/T$，可用剩余的 $(1-\lambda)$ 预算容纳。
+
+\emh{多项式化}\quad 取 Bernstein 多项式 $B_N f(t)=\mathbb E f(TX/N)$，$X\sim\mathrm{Bin}(N,t/T)$。它保端点，方差界与一致连续性给出一致收敛。直接求导得 $(B_N f)'(t)=\mathbb E f'(T(Y+U)/N)$，其中 $Y\sim\mathrm{Bin}(N-1,t/T)$，$U$ 独立均匀于 $[0,1]$。两点共用均匀数生成伯努利试验及 $U$，两个自变量的平均距离为 $(1-1/N)|s-t|$。凹性保证导数模度不增，导数界也保持。取 $N$ 足够大即保留所有指定点的严格符号。\proofmark
+\subh{两种常用模度}
+不限制 $S$ 时，$\omega(t)=K_1t$ 给出 $K_1T^2\le2(\sqrt A+\sqrt B)^2$。$\omega(t)=K\sqrt t$ 给出
+\[
+ T\le (3A/(2K))^{2/3}+(3B/(2K))^{2/3}.
+\]
+模度常数为零时只有端点连线。固定节点交替与任意选点见到交替的量词不同。
+\take{可复算例为 $f=(t-1)|t-1|/2$ 在 $[0,2]$ 取得 Lipschitz 导数的临界等号。令 $z=t-2$，$f=(z^3-z)/6$ 在 $[0,4]$ 的导数 Lipschitz 常数为 2，有三个不同零点。}
+
+\sheet{第一版的其他边界}{50}{读数、真零点与迁移分别需要什么假设}
+\compacttype
+\subh{有限误差盒和一次翻转}
+本页 $n$ 为点数。令 $c_i=a+bt_i-\theta_i$，$|r_i|\le\eta_i$，$w_i=\one\{c_i+r_i\ge0\}$。若 $c_i-\eta_i\ge0$ 则固定为 1，若 $c_i+\eta_i<0$ 则固定为 0。在独立闭区间下其余位任选。记 $I$ 为固定位列表、$C(w)$ 为相邻不同的次数，则
+\[
+ C_{\min}=C(w|_I),\qquad
+ C_{\max}=n-1-C((w_i\mathbin{\oplus}(i\bmod 2))_{i\in I}).
+\]
+前式由两固定位间填平取到，后式由异或交替串使每条边的翻转性反过来得到。于是所有读数至多一次翻转恰等价于 $C_{\max}\le1$。例如 $0**1*0$ 的两界为 2 和 4，见证是 $000110$ 和 $010100$。零归入 1，所以 $(-1,0,-1)$ 有两次读数翻转。
+\subh{没有跨侧联系时的严格边界}
+给定可能世界集合 $\Omega$、可见信息 $O$ 和目标 $H$。存在普通集合映射 $\phi$ 使每个世界上 $H=\phi\circ O$，当且仅当每个非空集合 $O^{-1}(o)$ 上 $H$ 恒定。正向由同输入同输出，反向取这个常值即可。
+
+若 $\Omega=\mathcal F\times\mathcal G$，只看第一坐标，目标只依赖第二坐标，则每个非空观察类都保留全部 $H(\mathcal G)$。若第二侧含所有次数至多 $n-1$ 的多项式，在 $n$ 个不同点插值任意 $\pm1$ 即得到全部 $2^n$ 个标签串。单侧信息即使完整也不能缩小这个集合。
+\subh{三种人工反例}
+\emh{分母趋零}\quad $Q=x^2+\varepsilon^2,\ P=\varepsilon x$，考察 $P/Q-1/3$。零点为 $\varepsilon(3\pm\sqrt5)/2$。把分子减 $\varepsilon^2/2$ 后，三倍新分子减 $Q$ 等于 $-(x-3\varepsilon/2)^2-\varepsilon^2/4<0$。在 $0,\varepsilon,3\varepsilon$ 上读数由 $010$ 变 $000$。若分母恒正、阈值为零，单改分母大小始终保号。
+
+\emh{分别量化}\quad $\lfloor x+1/4\rfloor-\lfloor x\rfloor-1/2$ 在每个整数 $j$ 后的 $j+1/8,j+7/8$ 依次为负、正。若仅对同一非减序列施加一个非减映射和固定阈值，正侧始终是后缀。
+
+\emh{阈值切换}\quad 非减序列的阈值变 $s$ 次，段内至多 $s+1$ 次翻转，段间再加 $s$ 次。取 $i=0,\dots,2s+1$，$x_i=i,\ \theta_i=2\lfloor i/2\rfloor+1/2$ 恰取等。
+\take{这些计数和识别边界沿用第一版。跳跃引起的读数翻转不能算作连续曲线的真零点。第一版另含自由网格的最短长度和 Lipschitz 导数下的固定网格构造。}
+
+\sheet{验收清单}{51}{原问题已经闭合到哪一步}
+\originaltype
+\begin{center}
+\begin{tabular}{@{}p{.265\linewidth}p{.13\linewidth}p{.525\linewidth}@{}}
+\toprule
+项目 & 本稿结论 & 量词和核对位置\\\midrule
+固定网格精确等价 & \emh{达标} & 任意有理网格，所有 $K\ge0,\gamma>0$，含临界等号。页 2–9。\\
+单个有理二阶锥系统 & \emh{达标} & 一次读网格，页 12–18 给出线性锥数的约束及面选择。无组合类型枚举。\\
+全部系数的总位数 & \emh{达标} & 页 35–46 允许增加辅助变量。第二个系统的总位数为输入长度的多项式。\\
+可行及不可行证书 & \emh{达标} & 页 19–20 证明有限见证存在。页 21–29 给临界函数、完整锥表及严格反例。\\
+局部替代的下界 & \emh{达标} & 页 32–34 证明每对都可能是唯一漏项，结论限于预先固定的配对检查清单。\\
+唯一过零与原始反例 & \emh{达标} & 页 50–51 含等号、严格反向、多项式见证、计数、迁移及三类人工反例。\\
+理论对照与复算 & \emh{达标} & 页 49、53–54 列依据、核对方法和实测记录。结果可用标准库复现。\\
+\bottomrule
+\end{tabular}
+\end{center}
+\subh{更强的要求与本稿边界}
+\rust{未达标，若要求多项式时间生成}\quad 最窄的下一问可固定为奇数个区间、严格交替、全部长度有理。是否存在一个位运算时间为 $\operatorname{poly}(n,L)$ 的算法，只读网格就输出一个对全部参数精确的有理二阶锥系统？可以允许产生与定理 G 不同的系统。页 48 给出单指数上界，页 47 解决已知可用边集的一个子类。
+
+\rust{未证明一般下界}\quad 固定清单下界不排除另一种快速构造。小分离量或病态 Hessian 也不能单独证明任何表示都必须很长。本稿没有证明一般生成问题困难。
+
+\rust{未执行外部独立审查}\quad 附件核对了给定锥系统和人工见证。没有对任意输入的通用程序实现作独立认证，也不将证明草稿或复算通过视为同行评审。
+\take{第一版标识为 \code{emff-paired-transfer-20261226-g04-v1}。本版保留其问题定义与关键锐界，另存新稿。第一版的可编辑主文件 SHA-256 前 16 位为 \code{f46059e3eca2fb6e}。}
+
+\sheet{核实的理论基线}{52}{哪些工具已有，哪些步骤在文中证明}
+\compacttype
+下列绿色标题链接到已核对的公开原文。这里列出具体用途，便于区分基础定理、本文证明和例子的计算。没有作穷尽检索，也没有作优先权判断。
+\subh{对偶和一维配对}
+\emh{[1]}\quad S. Steinerberger，
+\rref{https://arxiv.org/pdf/2010.12946}{On a Kantorovich–Rubinstein Inequality}，第 1 页，对偶公式。本文页 5 取距离 $d(x,y)=\sqrt{|x-y|}$，从有限运输线性规划及细分逼近重新给出所需等式。
+
+\emh{[2]}\quad J. Delon、J. Salomon、A. Sobolevski，
+\rref{https://arxiv.org/pdf/1102.1795}{Local Matching Indicators for Transport Problems with Concave Costs}，引理 2.2。一维凹费用下的非交错配对是已有结构。页 9 将交换论证写成区间正质量的形式。页 6–8 另证固定配对表的全尺度截断公式，交错表也适用。
+
+\subh{凸优化与代数}
+\emh{[3]}\quad S. Boyd、L. Vandenberghe，
+\rref{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{Convex Optimization}，第 3.1、4.4 和 5.2.3 节。核对平方除以正变量的凸性、二阶锥表示及严格可行条件下的对偶。页 47 另给直接分离证明。
+
+\emh{[4]}\quad M. Jaggi，
+\rref{https://proceedings.mlr.press/v28/jaggi13.pdf}{Revisiting Frank–Wolfe}，第 2 节式 (2)。页 16–17 使用线性化差距与条件梯度步，并单独处理面收缩及有理误差。
+
+\emh{[5]}\quad Carnegie Mellon University 课程讲义，
+\rref{https://www.cs.cmu.edu/~15850/notes/lec22.pdf}{The Centroid and Ellipsoid Algorithms}，第 19 章，特别是 19.5 节和定理 19.7。页 30–31 明列中心切割、舍入尺度及体积界。
+
+\emh{[6]}\quad S. Basu，
+\rref{https://www.math.purdue.edu/~sbasu/raag_survey2011.pdf}{Algorithms in Real Algebraic Geometry}，定理 2.1 及取样点讨论。页 20 用实闭域消元说明实代数输入的有限证书可取代数数。页 15 的分离界另用行列式直接证明。
+
+\emh{[7]}\quad C. Scheiderer，
+\rref{https://arxiv.org/pdf/2004.04196}{Second-Order Cone Representation for Convex Sets in the Plane}，定理 0.1 和第 6 节。平面闭凸半代数集有二阶锥表示。只问本题的实系数参数域时，$\gamma\le KV$ 本身就是半空间。这里还需从有理网格写出短有理系统，不能把未知的 $V$ 当作已知系数。
+\subh{沿用的有限点基线}
+\emh{[8]}\quad NIST，
+\rref{https://dlmf.nist.gov/3.3}{DLMF 3.3(i)}，式 3.3.1–3.3.2。第一版和页 51 的标签反例用不同节点的 Lagrange 插值。其余沿用背景列在第一版第 23 页。
+\take{定理 C、E、G 和引理 F 由本文的具体约束及推导支持。上述引文均只承担逐条标明的基线作用。}
+
+\sheet{复算与资源}{53}{怎样复核交付的公式和数表}
+\compacttype
+\subh{无需联网的最短路径}
+解压复算包，进入 \code{G04-v2-recheck}，使用 Python 3.10 或更高版本并保留断言。运行
+\claim{\code{python3 -B all\_checks.py}\par\smallskip
+程序只读同目录文件。成功时最后一行以 \code{PASS} 开头。主结果和补充结果分列，所有数学判断使用整数、有理数或严格有理区间。}
+\emh{四点}\quad \code{exact.py} 检验临界区间和不可约性。\code{compile\_soc.py} 重建锥表。\par\code{verify\_soc.py} 反向展开残差平方和。主程序会在内存中改动一个锥系数，核实错误被拒绝。
+
+\emh{七区间}\quad \code{nonlocal\_case.py} 与 \code{transport.py} 检查局部曲线及严格分离。\code{seven\_optimum.py} 与 \code{symbolic.py} 核对区间压缩、端点不等式、等号和积分恒等式。\code{missing\_pair.py} 复算页 32–34，可另用参数 \code{13 4 9} 指定一对。
+
+\emh{位数证明}\quad \code{compress.py}、\code{curvature.py}、\code{nested.py} 分别检查平方门、两种求导公式及嵌套更新。它们是有限算例的复算，不声称由程序形式化证明全部定理。
+\subh{逐项实测}
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+命令或入口 & CPU 秒 & 壁钟秒 & 峰值 RSS，KiB\\\midrule
+\code{recheck.py}，基础核验 & 0.764160 & 0.769809 & 10,624\\
+\code{all\_checks.py}，含补充核验 & 1.190141 & 1.195341 & 10,828\\
+\bottomrule
+\end{tabular}
+\end{center}
+第二行已包含第一行的数学检查。2026 年 12 月 26 日 16:16:54 UTC 启动整包复算，Linux x86\_64，CPython 3.12.16，单子进程。CPU 取 \code{getrusage} 子进程用户态 1.135713 秒及系统态 0.054428 秒之和。壁钟取 \code{perf\_counter\_ns} 差。两次排版及 PDF 检查另见 \code{build.json}。
+\subh{任务和遥测的界线}
+本轮从 14:34:07 UTC 至正文统计截点 16:20:25 UTC，经过 1 小时 46 分 18 秒。可核实会话的持续工作指令及指定环境严格匹配连接。未取得所选具体模型、推理强度、实际推理令牌及后端算力回执。上表不含文稿推导、排版、文件保存或模型耗时，全任务 CPU 未计量。
+\take{只使用抽象函数和人工数表。生成物包括本报告、单文件 XeLaTeX 可编辑源及复算 ZIP。所有交付均限于私人文件区。包内清单可核对复制和解压后的逐文件一致性。}
+\end{document}
+

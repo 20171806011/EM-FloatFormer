@@ -1,0 +1,585 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=20mm,right=20mm,top=22mm,bottom=21mm,headheight=30pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,tabularx,xcolor,fancyhdr}
+\usepackage[unicode,colorlinks=true,bookmarksopen=false]{hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont[Scale=.94]{Noto Sans Mono CJK SC}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 0.8pt
+\definecolor{ink}{HTML}{132C3D}
+\definecolor{teal}{HTML}{00665F}
+\definecolor{dim}{HTML}{4B6272}
+\definecolor{rust}{HTML}{963C20}
+\definecolor{tint}{HTML}{E8F4F1}
+\definecolor{rail}{HTML}{A6C5C3}
+\hypersetup{urlcolor=teal,linkcolor=teal,pdftitle={未走分支如何计入路径比较——R304-L 独立数学复核 84},pdfauthor={R304-L 独立数学复核 84},pdfsubject={式 (32c) 至 (32e)、路径版噪声比较与两倍检查预算}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal}R304-L\quad/\quad 独立数学复核 84}
+\fancyhead[R]{\sffamily\small\color{dim}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\footnotesize\color{dim}二元信息论　　原稿第 8.6 节　　2026 年 12 月 26 日}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal}\thepage\quad/\quad\pageref*{lastpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rail}\leaders\hrule height.5pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.6pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\tabcolsep}{5pt}
+\linespread{1.23}
+\raggedbottom
+\newcommand{\pagehead}[3]{\clearpage\markboth{#2}{}\pdfbookmark[1]{#1　#3}{part#1}\noindent{\sffamily\color{teal}\bfseries\fontsize{16.4}{23}\selectfont #1\quad #3\par}\vspace{1.3mm}}
+\newcommand{\sub}[1]{\par\vspace{2.4pt}{\sffamily\color{teal}\bfseries #1}\quad}
+\renewcommand{\strong}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\crit}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\takeaway}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep}{\sffamily\color{ink}#1}}\endgroup\par\vspace{2pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sg}{\sharp}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cnd}{\,\middle|\,}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\sumu}{\sum_{u\in\mathrm{path}}}
+\newcommand{\ra}{\Rightarrow}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\bookbody}{\linespread{1.36}\selectfont\setlength{\parskip}{5pt plus 0.5pt}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PPi}{\mathcal P}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt plus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\markboth{结论与复核范围}{}
+\pdfbookmark[1]{01　复核结论}{part01}
+{\sffamily\color{dim}路径版噪声比较　／　原稿第 34 至 37 页\hfill 私人研究稿\par}
+\vspace{2mm}
+{\sffamily\bfseries\fontsize{22.5}{32}\selectfont 未走分支如何计入路径比较\par}
+{\sffamily\bfseries\color{teal}\fontsize{13}{20}\selectfont 式 (32c) 至 (32e) 成立，检查倍数还可降低\par}
+\vspace{2mm}
+\takeaway{\strong{复核结论}　接受原稿第 8.6 节的三式、无速率路径比较及定理 $7'$。反向访问顺序可按实际前缀处理。截停后若直接重排，最小两位例就会出错。原稿在联合次序下另作截停，避开了这个错误。}
+\renewcommand{\arraystretch}{1.22}
+{\small\begin{tabularx}{\linewidth}{@{}p{28.5mm}p{15mm}X@{}}
+\toprule
+\strong{复核项}&\strong{判定}&\strong{决定性理由}\\
+\midrule
+(32a) 至 (32c)&接受&在首次将读标记地址之前停止，未读集合唯一决定拆分项。没有读到的分支条件均值为零。\\
+清单与着色&接受&只按原前缀计算未来访问概率。溢出后停止增加，旧行用到的地址继续补查。\\
+(31) 与 (32d)&接受&改答试验跟随改后的前缀。含中心项只用条件鞅正交，纯观测项才换测度。\\
+(32e)&接受&先取对偶界，再给定观测。不同物理地址的残差条件正交，同址不同阶在原前缀下正交。\\
+(30) 与定理 7&接受&全向量总变差趋零即够。预定地址集合允许任意重叠和集合内自适应。\\
+路径版 (30)&接受&原假设为检查倍数发散且总变差趋零。两倍预算一致足够。深度发散时任意固定 $1+\delta$ 倍也够。\\
+定理 $7'$&接受&$1\le k\le n,\ k g_n\to0$ 推出 $\liminf D_k\ge 2b(1-a)$。平均读数另需 $g_n\to0$。\\
+仅查原深度&反证&统一替换为只查 $m$ 读树会失败。确定性最小见证是三读五位，随机平均是一读两位。增长深度的速度条件见第 23 页。\\
+\bottomrule
+\end{tabularx}}
+\sub{最短证明链} 前缀能量与标记拆分 $\to$ 清单与两种揭示次序 $\to$ 可预测微扰与截停 $\to$ 理想剩余量 $\to$ 平滑比较 $\to$ 稀疏选组及一位判决。原结论不需要下文的抽样加强，三式均无须修补。
+\sub{结论的边界} $2b(1-a)\approx0.103249282730824$ 是此处的普遍下界，超出 $b$ 约 $0.04087001$。本复核只处理这条下界链。一般自适应档案最少读数是否还要乘对数，仍不确定。固定提交的原 R304 采用另一目标，未调用其大型图证书。
+
+\bookbody
+\pagehead{02}{量词与版本}{比较的是两个条件期望的范数}
+\sub{档案模型} 两个库是独立均匀的 $n$ 位串。种子独立，一次编码只保留至多 $2^n$ 种索引。索引与可见种子记为 $W$。方向和下标在此后均匀选定。免费读 $W$，每条路径最多读 $k$ 个幸存原始位，查询后清空临时信息。同一编码器的最小平均位错率记为 $D_k$。记
+\[
+ h_2(d)=\tfrac12,\qquad a=b+d,\qquad h_2(a)+h_2(b)=1,\qquad 0<b<a<\tfrac12.
+\]
+$h_2$ 是比特二元熵，以下其余熵与散度均用自然对数。置 $g_n=\max(D_0-a,D_n-b)$，$L_k(\eps)=\liminf_{n\to\infty}\inf_{g_n\le\eps}(D_k-b)$，空集下确界取正无穷。先在抽象二元信道证明比较，再回到档案。
+\sub{噪声比较} 任意有限维 $N$，任意二元中心向量 $Y\sim\nu$，给定 $Y$ 后各观测 $V_i$ 独立且 $\Pr(V_i=1\mid Y)=p_i=b+cY_i$。定义
+\[
+ c=1-2b,\quad \theta=(a-b)/c,\quad s=a(1-a),\quad w=b(1-b),\quad
+ \gamma=w/s,\quad \rho=\sqrt{1-\gamma}.
+\]
+$\Q$ 为此联合律，$\Q_*$ 的中心律为 $\nu_*=\Ber(\theta)^{\otimes N}$，其观测律为 $\pi=\Ber(a)^{\otimes N}$。以下比较只需 $0<b<a<1/2$。令
+\[
+ \mathcal N_\nu(f)=\big(\E_\Q|\E_\Q[f(V)\mid Y]|^2\big)^{1/2},\qquad
+ \zeta_j=\sup_{\operatorname{depth}(\mathcal T)\le j}
+ \TV\big(\mathcal L_\Q(\mathcal T(V)),\mathcal L_\pi(\mathcal T(V))\big).
+\]
+这里 $\mathcal T(V)$ 是确定树的完整回答串，含停止位置。给定树即可恢复地址。总变差为半个 $\ell_1$ 距离。重复读只缓存，深度超过 $N$ 时可读完整向量。独立随机带可先固定再平均。取 $f$ 为确定 $m$ 读树的 $[-1,1]$ 输出，或这类输出关于随机带的期望，$m\ge1$。
+\sub{原命题} 对任意序列，若 $R\to\infty$ 且 $\zeta_{\lfloor Rm\rfloor}\to0$，则 $|\mathcal N_\nu(f)-\mathcal N_{\nu_*}(f)|=o(1)$，对所有上述 $f$ 一致。两个范数分别使用各自的中心律。
+\sub{独立加强} 令 $b_m=\max(m,2m-2)$ 用于确定树，$b_m=2m$ 用于随机平均。存在只依赖 $a,b$ 的 $C\ge1$，对每个整数 $r\ge2$ 都有
+\[
+ \boxed{\quad|\mathcal N_\nu(f)-\mathcal N_{\nu_*}(f)|^2
+ \ \le\ \frac Cr+\exp(C r^2)\,\zeta_{b_m}^{\,1/24}.\quad} \tag{甲}
+\]
+更细地，对任意整数 $32r\le u\le m$，可按额外 $u$ 读估计
+\[
+ |\mathcal N_\nu(f)-\mathcal N_{\nu_*}(f)|^2
+ \le \frac Cr+\exp\!\big(Cr[r+\ln(m/u)]\big)\zeta_{m+u}^{1/24}. \tag{甲$'$}
+\]
+因此 $m\to\infty$ 时，检查 $\lfloor(1+\delta)m\rfloor$ 读已足够，$\delta>0$ 任意固定。先固定 $r$ 取序列极限，再令 $r\to\infty$。检查只用于证明，实际解码预算不变。
+
+\sub{阅读顺序} 若只复核原稿，可顺读第 4 至 10 页，再读第 14 页和档案推论。第 3 页说明有限阈值，第 11 至 13 页给出 (甲) 所需的额外步骤。第 21 页给出两个易错操作的有理数检验。每条随机带的输出统一有界是 (甲) 的假设，第 14 页说明只约束平均值会发生什么。
+
+\pagehead{03}{有限深度与最小反例}{为何确定树可少查两个地址}
+\sub{有限深度的直接证明} 固定一棵树并写 $f=\sum_P f_P\I_P$，$P$ 遍历至多 $2^m$ 条叶路径。给定中心，叶概率是路径上各回答概率的乘积。计算该条件均值的平方时，对每对路径 $P,P'$ 按地址合并因子。若某回答的条件概率为 $p$，则 $p(1-p)=w$，可作下表中的无偏替换。
+\[
+\begin{array}{c|c|c}
+ \text{地址在两路中的角色}&\text{所需因子}&\text{用观测构造的替代量}\\ \hline
+ \text{只出现一次}&p&\I_{\{\text{该回答}\}}\\
+ \text{两路同答}&p^2&\I_{\{\text{该回答}\}}-w\\
+ \text{两路异答}&p(1-p)&w
+\end{array}
+\]
+每个替代量绝对值至多一。不同地址给定中心后独立，故整个乘积无偏。相同路径只需至多 $m$ 位。不同路径第一次分叉必在同一地址异答，先因共享省一位，再因因子恒为 $w$ 省一位。因此每项只看至多 $\max(m,2m-2)$ 个地址。随机平均要取两条独立随机带，它们的根可不同，仍至多 $2m$ 位。逐项比较得
+\[
+ |\mathcal N_\nu(f)^2-\mathcal N_{\nu_*}(f)^2|\le 2\cdot 4^m\zeta_{b_m}. \tag{乙}
+\]
+这已证明固定 $m$ 及 $4^m\zeta_{b_m}\to0$ 的情形。指数代价不能用来证明一般无速率版本。
+\sub{有限的一致阈值是尖锐的} 在 $D$ 个数据中心上取
+\[
+ \nu(y)=\nu_*(y)+\epsilon (-1)^{\sum_i y_i},\qquad \epsilon=\theta^D/2 .
+\]
+每项正，所有真子集投影和理想律相同。翻转后仍相同。每个叶事件仅限制该条路径的地址，故 $\zeta_{D-1}=0$。
+对确定树 $m\ge2$，取 $D=2m-2$，另添一个独立的理想根位 $0$。根读到零就输出前 $m-1$ 位的与，读到一就输出后 $m-1$ 位的与。记对应条件均值为 $A,B$。平方展开中只有 $2p_0(1-p_0)AB$ 能看到完整扰动，范数平方差恰为 $2w\epsilon c^D>0$。这里用到
+\[
+ \sum_y(-1)^{\sum_i y_i}\prod_i(b+cy_i)=\prod_i[b-(1-b)]=(-c)^D .
+\]
+$m=1$ 时读单坐标即需一次检查。
+\sub{只查 $m$ 读的最小失败} 确定树 $m=1,2$ 由 (乙) 排除。$m=3$ 时若总共不超过四位，分叉路径至少省去一个冲突地址，仍只需三位。故最小是 $m=3,N=5$。随机平均取 $D=2m$，等概率读两块中一块并输出该块的与，范数平方差为 $\epsilon c^D/2$。最小是 $m=1,N=2$。这些例子反证较弱前提，不反证原稿。它们也未证明在仅限 $m\to\infty$ 时检查倍数二仍不可降低。
+
+\pagehead{04}{原稿第 34 至 35 页}{标记一个未来地址，逐分支验证 (32c)}
+以下暂取确定树，删去路径上的重复地址。令 $X_i=(V_i-a)/\sqrt s$，$X_S=\prod_{i\in S}X_i$。在原树内部前缀 $u$ 上，$i=i(u)$ 为下一个地址，$J_u$ 为尚未读取的地址。始终以原前缀作条件。在 $\pi$ 下 $J_u$ 上仍是乘积。对任意函数 $F$ 记
+\[
+ c_u^F(S)=\E_\pi[F X_S\mid u],\qquad
+ B_{u,l}^F=\sum_{\substack{S\subseteq J_u,\ i\in S\\ |S|=l}} c_u^F(S)^2 .
+\]
+$W_{\ge l}^F(u)$ 为限制到该前缀后至少 $l$ 阶的系数平方和，对应函数记作 $F_{\ge l}^u$。下一前缀为 $u'$。由积基的正交归一性，
+\[
+ c_{u'}^F(S)=c_u^F(S)+X_i c_u^F(S\cup\{i\})\qquad (S\subseteq J_u\setminus\{i\}) .
+\]
+因此逐路径只有恰好 $l$ 阶且含 $i$ 的项跌出高阶部分。记 $iS=S\cup\{i\}$，则
+\[
+ F_{\ge l}^u-F_{\ge l}^{u'}=X_i\sum_{\substack{S\subseteq J_u\setminus\{i\}\\|S|=l-1}}c_u^F(iS)X_S,\qquad
+ \E_\pi[W_{\ge l}^F(u')\mid u]=W_{\ge l}^F(u)-B_{u,l}^F. \tag{32a}
+\]
+沿路径至任一有界停时 $\tau$ 求和，利用总能量 $\E_\pi[F^2\mid u]$ 为鞅，
+\[
+ \E_\pi\sum_{u<\tau}B_{u,l}^F=\E_\pi W_{<l}^F(u_\tau)-W_{<l}^F(\varnothing)
+ \le \|F\|_{2,\pi}^2. \tag{32b}
+\]
+对 $F=f,l\ge1$，至叶时左边是根的高阶能量。由任意前缀起算，剩余和的条件期望至多一。令 $B=\sum_u B_{u,l}^f$，则 $\E B^2\le 2\E\sum_u B_{u,l}^f\sum_{v\ge u}B_{v,l}^f\le2$，这里各和都在同一路径上。
+\sub{标记地址} 固定 $j\ne i$ 尚未读，$T\subseteq J_u\setminus\{i,j\}$，$|T|=l-2$。若将读 $j$，在读前前缀 $u_j$ 令 $H_{j,A}=c_{u_j}^f(\{j\}\cup A)$，限于 $A\subseteq J_{u_j}\setminus\{j\}$。否则置零。于是
+\[
+ c_u^f(\{i,j\}\cup T)=\sum_{A\subseteq T}c_u^{H_{j,A}}\big(\{i\}\cup(T\setminus A)\big). \tag{32c}
+\]
+停在 $u_j$ 或未读 $j$ 的叶。后者 $f$ 已知，$X_j$ 未读且中心化，两边条件贡献均零。前者 $i$ 已读。若 $A$ 含已读位，定义置零。若 $T\setminus A$ 含未读位，右项条件均值为零。唯一可能项 $A=T\cap J_{u_j}$ 正是左边将所有未读因子一起积分的结果。不同分支可取不同的 $A$。
+
+\takeaway{\strong{未走分支为何仍可出现在展开中}　当前系数已对许多未来分支作了平均。某条实现路径后来不读 $j$，并不推出此前的系数为零。上面的消去只对停在叶上的条件贡献成立，不能据此把已形成的展开式中的 $X_j$ 抹掉。}
+
+\pagehead{05}{原稿第 35 页}{未走分支的地址，哪些必须补查}
+\sub{候选清单} 令 $q_j(u)$ 是按 $\pi$ 从原前缀出发最终访问 $j$ 的概率，已读后置一。它是事件指示的有界鞅。首次达到 $\lambda\in(0,1)$ 就把 $j$ 永久列入。当前将读的地址一定在内。对首次达到或到叶的停时 $u_*$ 取期望，得
+\[
+ \E_\pi|\LL_{\rm end}|\le\lambda^{-1}\sum_j q_j(\varnothing)\le m/\lambda .
+\]
+若根时已列入，则此地址从无遗漏。否则 $q_j(u_*)\le\lambda/a$，因为从上一前缀转到本回答的概率至少为 $a$。未命中而停于叶时 $q_j=0$。
+\sub{删除低访问概率的地址} 在 (32a) 的和中，凡 $S$ 有未列入的地址就删去。对 $l\ge2$ 固定一个这样的 $j\in S$，令 $T=S\setminus\{j\}$。对 (32c) 用平方和不等式，代价至多 $2^{l-2}$。固定 $A\subseteq T$ 后，$T\mapsto\{i\}\cup(T\setminus A)$ 在该节点是单射。故在 $u_*$ 之前求和，(32b) 以 $F=H_{j,A}$、阶 $l-1-|A|$ 给出上界
+\[
+ \E_\pi W_{\le l-2-|A|}^{H_{j,A}}(u_*).
+\]
+在停时前缀的条件乘积下记此低阶投影为 $P$。$H=H_{j,A}$ 的支撑概率至多 $\lambda/a$，于是
+\[
+ \|P\|_2^2=\E[PH\mid u_*]\le\|H\|_2(\lambda/a)^{1/4}\|P\|_4
+ \le C_a^l(\lambda/a)^{1/4}\|H\|_2\|P\|_2 .
+\]
+这里和下文 $C_a,C$ 可逐行增大。对 $d$ 次多项式有 $\|P\|_4\le C_a^d\|P\|_2$。单坐标展开四次方，以 $2|uv^3|\le u^2v^2+v^4$ 吸收三阶项，得到 $\E(u+vX)^4\le(u^2+C_a^2v^2)^2$。写 $P=P_0+X P_1$，用二范数三角不等式按变量数归纳即得。
+\sub{求和与溢出} 对每个 $d\ge0$，$\sum_{j,|A|=d}\E H_{j,A}^2=\E\sum_u B_{u,d+1}^f\le1$。故每阶删除代价至多 $C_a^l\sqrt\lambda$，$l=1$ 无此项。重复计算多个遗漏位只增大上界。若清单将超过 $L$，本节点及以后都不保留行，但旧清单必须保留供补查。由 (32b)，在首次溢出前缀给定后，将来连同当前行的能量期望至多一。因此额外损失至多
+\[
+ \Pr_\pi(|\LL_{\rm end}|>L)\le m/(\lambda L).
+\]
+原稿取 $L=\lfloor m\sqrt R\rfloor,\lambda=R^{-1/3}$ 已足够。其二次矩论证也成立。上面的停时估计直接给出 $O(R^{-1/6})$ 的溢出能量界。
+
+\sub{更紧的选参} 若能另查 $\lfloor A m\rfloor$ 个位置，$A>1$，取 $\lambda=A^{-2/3}$，总损失至多 $(C_a^l+2)A^{-1/3}$。因此不需要在单棵树的全部分支地址上做总变差比较。第 11 页再用随机抽样，把潜在清单长度和实际检查数分离。
+
+\pagehead{06}{原稿第 35 至 36 页}{两种次序使用同一份原树记录}
+\sub{按物理地址着色} 固定 $1\le l\le r$，从清单筛出的项中只留 $\{i\}\cup S$ 各色互异的项。用 $q$ 种颜色独立均匀着色。令 $d_l$ 为沿路被删系数的平方和在 $\pi$ 下的期望。给定非负权 $\beta_l$ 且 $\sum_l\beta_l\le1$，由碰撞并界和 (32b)，存在一组确定着色使
+\[
+ d_\beta:=\sum_{l=1}^r\beta_l d_l
+ \le C_a^r\sqrt\lambda+\frac m{\lambda L}+\frac{r(r-1)}{2q}. \tag{丙}
+\]
+固定该着色。原路径将读 $i$ 时，取 (32a) 右端保留部分去掉 $X_i$ 作为 $D_{l,i}$。未读、溢出或停止后置零。令 $N_i=(V_i-p_i)/\sqrt s$。给定 $Y$，$N_i$ 独立中心化且方差为 $\gamma$。固定颜色 $g$，记 $S_{l,g}=\sum_{i:g}N_i D_{l,i}$。
+\sub{单色次序} 每到前缀，先检查清单内尚未见过的非 $g$ 色，原树只依它本来要看的回答行进，已经检查过的直接取缓存。遇到 $g$ 色 $i$ 时，$D_{l,i}$ 已知，因为余下因子全为其他颜色。$V_i$ 尚未揭示。到叶补齐清单。记录至多用 $m+L$ 个地址，涵盖原路径和用过的全部补查位。
+\sub{两色共同次序} 比较 $g\ne h$ 时，提前检查的只限于两色以外的清单位。对 $g$ 行 $i$ 写
+\[
+ D_i=D_i^0+\sum_{j:h}H_{ij}X_j .
+\]
+每个保留项至多含一个未来 $h$ 位，故 $D_i^0,H_{ij}$ 在读 $i$ 前已知。此处的 $H_{ij}$ 是行系数，区别于 (32c) 的 $H_{j,A}$。非零列 $j$ 尚未在原树读过且已列入。它会在以后被原树读，或者到叶时由补查读完。先后次序按当前路径决定，无须全局排列。交换两色得逆向行 $H'$，同一条路径中每条非零边均从较早的行指向较晚的列。
+\sub{方差和的矩} 对固定 $u$，令 $R_u=D_i^2$ 或 $\sum_j H_{ij}^2$，$B_u=B_{u,l}^f$。先用条件四阶矩界，再对各列平方用二范数三角不等式，得 $\E_\pi[R_u^2\mid u]\le C_a^{4l}B_u^2$。每个项至多指定一个 $h$ 列。零分母按零处理，则
+\[
+ \E_\pi\Big(\sum_u R_u\Big)^{4/3}
+ \le\left(\E_\pi(\sum_u B_u)^2\right)^{1/3}
+ \left(\E_\pi\sum_u R_u^2/B_u\right)^{2/3}\le C_a^{4l}\,2^{1/3}.
+\]
+第一步是逐路径柯西不等式后取赫尔德不等式。只条件于原前缀，未把预查后的未来当作独立乘积。
+
+\sub{可复用的是记录} 两种次序对同一观测向量产生同一个原路径及清单集合。原前缀与清单从记录可重建，但各单色系数在共同次序下未必可预测。下一步只在相应的合法次序中使用鞅正交。
+
+\pagehead{07}{原稿式 (24)、(31)}{只对可观测记录换测度}
+\sub{有限形式的微扰引理} 一棵检查树在所有路径上至多用 $T$ 位，读新地址 $i$ 前给出仅依赖此前回答的向量 $A_i$，到叶给出纯观测向量 $B$。在每条路径上 $\sum_i\|A_i\|^2,\|B\|^2\le M$。令 $\zeta=\zeta_T$，则
+\[
+ \left|\E_{\Q}\ip{B}{\sum_i N_iA_i}
+ -\gamma\E_\pi\ip{B}{\sum_i X_i A_i}\right|\le C M\zeta^{1/6}. \tag{31'}
+\]
+右侧被比较的期望也等于 $\E_{\Q_*}\ip{B}{\sum_iN_i A_i}$，因理想律下 $\E[N_i\mid V]=\gamma X_i$。本引理不允许直接把含未知中心的向量当作 $B$。
+\sub{标量情形} 先归一化为 $|B|\le1,\sum z_i^2\le1$，$z_i\ge0$。构造两个试验，一个将零以 $t z_i$ 改为一，另一个将一以 $t z_i$ 改为零。每次只依\strong{改后前缀}决定地址、系数和停止，按物理地址缓存同一次改答。固定随机带后仍是合法树，两个观测律的任一试验输出均值相差至多 $2\zeta$。
+给定中心，改后的一概率分别为 $p_i+t z_i(1-p_i)$ 与 $p_i-t z_i p_i$。在 $\pi$ 下以 $a$ 替代 $p_i$。对每条固定回答路径，所有 $z_i$ 已固定。$0\le t\le1/2$ 时每步概率至少 $b/2$。路径对数似然的一阶导是鞅差之和，二阶矩至多 $4/b^2$。二阶导绝对值逐路径至多 $4/b^2$。所以均值的二阶导绝对值至多 $8/b^2$。
+由零点和 $t$ 点的比较，零点一阶导之差为 $O(\zeta/t+t)$。两试验导数相减，使每步的一概率导数变成 $z_i$，于是对应的得分分别为
+\[
+ \sum_i z_i(V_i-p_i)/w,\qquad \sum_i z_i(V_i-a)/s .
+\]
+乘 $w/\sqrt s$，分解正负系数，取 $t=\sqrt\zeta/2$，得标量误差 $C\sqrt\zeta$。$\zeta=0$ 直接令 $t\downarrow0$。
+\sub{向量情形} 用同一组独立公平正负号投影 $A_i,B$，以符号平均还原内积。给定原路径，对投影 $\epsilon$，$\E_\epsilon\ip{\epsilon}{x}^4\le3\|x\|^4$。由二范数三角不等式，
+\[
+ \E_\epsilon\left(\sum_i\ip{\epsilon}{A_i}^2\right)^2\le3\left(\sum_i\|A_i\|^2\right)^2 .
+\]
+故投影后两种平方量的二次矩都至多 $3 M^2$。平方量将超过 $J^2M$ 时截停系数，末向量超限时置零。损失的平方量期望至多 $3M/J^2$。条件鞅等距和柯西使内积改变量至多 $CM/J$。标量引理给 $CMJ^2\sqrt\zeta$，取 $J=\zeta^{-1/6}$ 即得 (31')。独立带先固定再平均。若仅有一致可积，先作固定门槛截停再令门槛增大，得到原式 (31)。
+
+\takeaway{\strong{改答试验的限制}　若后续地址仍按改前的真实回答选取，得分公式不再对应检查树。这里所有前缀分支、清单编号、提前检查、系数、截停与最终输出均只使用试验中交付的回答。}
+
+\pagehead{08}{原稿第 31 至 33 页、第 36 页}{截停允许重排到什么程度}
+\sub{统一约定} 以下取 $\zeta=\zeta_T\in(0,1]$ 为覆盖所用检查的总变差上界，$M=\zeta^{-1/8}$。若 $\zeta=0$ 可用任意正上界再取极限。用 $K$ 表示上页前所有 $D,H$ 的平方和在 $\pi$ 下的 $4/3$ 阶矩共同上界，取 $K\ge1$。下文 $C K^C$ 仅含固定次幂，独立于维数、深度、颜色数及阶数。所有列按物理地址对齐，缺项置零。
+\sub{纯观测列} 对每个 $D$ 用单色次序，对 $H$ 用共同次序按行累计平方和，\strong{将超过} $M$ 时从该行起置零。记所得版本为 $D^\sg,H^\sg$。同一行截停规则在下文的两种访问次序中不变。若原平方和为 $Z$，截后为 $Z^\sg$，则在两律下
+\[
+ \Pr(\text{有截停})\le K M^{-4/3}+\zeta,\qquad
+ \E (Z^\sg)^2\le K M^{2/3}+M^2\zeta\le (K+1)M^{2/3}. \tag{丁}
+\]
+先在 $\pi$ 下用 $Z^\sg\le\min(Z,M)$，再比较有界的完整检查记录。这里不会把 $\Q$ 的中心边际替换成理想中心。
+\sub{鞅和的四次矩} 在给定中心的任一合法次序中，若 $U=\sum_i N_i F_i$ 且 $F_i$ 可预测，则
+\[
+ \E\|U\|^2=\gamma\E\sum_i\|F_i\|^2,\qquad
+ \E\|U\|^4\le C\,\E\Big(\sum_i\|F_i\|^2\Big)^2 .
+\]
+记 $Z=\sum_i\|F_i\|^2$，$U_{\max}$ 为所有部分和范数的最大值。展开范数四次方时，一次项的条件均值为零。用 $N_i$ 有界和二倍积不等式控制其余项，得
+\[
+ \E\|U\|^4\le C\E(U_{\max}^2 Z+Z^2),\qquad
+ t\Pr(U_{\max}\ge t)\le\E[\|U\|\I_{\{U_{\max}\ge t\}}].
+\]
+第二式来自首次越过 $t$ 时的条件詹森不等式。乘 $4t^2$ 积分并用赫尔德，得 $\|U_{\max}\|_4\le(4/3)(\E\|U\|^4)^{1/4}$。代回第一式，以柯西吸收交叉项即得。
+\sub{含中心的列} 在共同次序定义
+\[
+ A_j^\sg=\sum_{i:g}N_iH_{ij}^\sg,\qquad
+ C_i^\sg=\sum_{j:h}H_{ij}^\sg N_j,\qquad
+ \bar D_i=D_i^0+\sum_{j:h} H_{ij}(p_j-a)/\sqrt s .
+\]
+$A^\sg,C^\sg$ 分别是向量行鞅和、列鞅和。给定 $Y$，原 $\bar D_i=D_i-C_i$ 在 $i$ 前可知。单独按该次序对 $\bar D$ 截停为 $\bar D^\sg$。在旧截停都不触发时，$\bar D=D^\sg-C^\sg$。故新截停概率至多 $C K^C M^{-4/3}$，由 (丁) 和四次矩界对替代列使用马尔可夫即可。新列四次矩也至多 $C K^C M^{2/3}$，旧截停事件上用 $M^2$ 乘其概率，其余事件用替代列的四次矩。
+
+特别地，$\bar D^\sg-(D^\sg-C^\sg)$ 的均方为 $O(CK^CM^{-1/3})$，由二次矩在例外事件上的柯西界即得。只需在期望内近似相等，无须两个截停条件逐事件等价。
+
+\pagehead{09}{原稿式 (32d)}{不同颜色的交叉项为什么不能直接删去}
+\sub{稀有事件上的乘积界} 以下记 $\mathcal E=C K^C M^{-1/3}$。若两量各自四阶矩至多 $C K^C M^{2/3}$，在概率至多 $C K^C M^{-4/3}$ 的事件上，其乘积绝对期望至多 $\mathcal E$，由指数 $4,4,2$ 的赫尔德不等式即得。第 8 页的估计同时适用于两律。
+\sub{共同次序下重排} 对 $g$ 的单色截停和 $S_g^\sg=\sum_{i:g}N_iD_i^\sg$，考虑
+\[
+ U_g=\sum_{i:g}N_i\bar D_i^\sg+\sum_{j:h}N_j A_j^\sg .
+\]
+在所有截停都未触发时，$U_g=S_g^\sg$ 是代数重排。行 $H^\sg_{ij}$ 严格指向更晚的列，故 $A_j^\sg$ 在读 $j$ 前已知。补查的列也有这个性质。由第 8 页，两个和各自四阶矩至多 $C K^C M^{2/3}$。交换两色得 $U_h'$。首个鞅和使用 $\bar D_i^\sg$，第二个使用 $A_j^\sg$。这两列都能在读当前位之前确定。由稀有事件界，可在乘积中以 $U$ 代替 $S^\sg$。共同次序下的条件鞅等距给出
+\[
+ \E_\Q S_g^\sg S_h'{}^\sg
+ =\gamma\E_\Q\left[\ip{\bar D^\sg}{A'{}^\sg}+\ip{A^\sg}{\bar D'{}^\sg}\right]
+ +O(\mathcal E).
+\]
+先换 $\bar D^\sg$ 为 $D^\sg-C^\sg$，仍只在稀有事件上改变。$A_i'{}^\sg$ 在读 $i$ 前已知，$C_i^\sg$ 的各项均为严格以后的鞅差，故 $\E\ip{C^\sg}{A'{}^\sg}=0$。逐项地，对非零 $H_{ij}^\sg$，到 $j$ 即将读取时 $A_i'{}^\sg H_{ij}^\sg$ 已知，$N_j$ 的条件均值为零。这同样适用于补查列。另一项同理。于是只剩 $\ip{D^\sg}{A'{}^\sg}$ 和 $\ip{A^\sg}{D'{}^\sg}$。
+\sub{换回单色次序} 第二项的 $A^\sg=\sum_{i:g}N_i H_{i,\cdot}^\sg$，以 $g$ 为唯一不预查色。$H$ 的行及累计截停只依原前缀和其他颜色，未变。$D'{}^\sg$ 在原树及清单补查完后可重算，是纯观测向量。(31') 给出 $CM\zeta^{1/6}=C\zeta^{1/24}$ 的误差。第一项交换两色。对理想律作相同重排，便得到两个截停和的内积比较。
+\sub{其余内积} 同色各阶直接由鞅等距化成 $\gamma\E\ip{D^\sg}{D'{}^\sg}$，纯观测且绝对值至多 $M$，误差至多 $2\gamma M\zeta$。与有界观测函数的内积由 (31') 比较。异色项一般非零，不能单凭不同地址就把它当零。第 21 页给出精确小例。
+
+\takeaway{\strong{不能跳过的两次处理}　第一次用共同次序把两个和改写成同一鞅序列，消去不同时刻的乘积。第二次利用行列严格先后消去 $C$ 与 $A'$。剩下的 $A$ 与 $D'$ 一般有关，这时需要 (31')，而非再次宣称它们正交。}
+
+\pagehead{10}{原稿式 (32d)、(32e)}{把误差还原成理想律下的平方量}
+\sub{条件投影} 取第 6 页的 $\beta_l$，写 $S=\gamma^{-1}\sum_l\beta_l\sum_g S_{l,g}$，$S^\sg$ 取单色截停版。每项给定中心均值为零。对 $F=f$ 有
+\[
+ \mathcal N_\nu(F)^2\le\E_\Q(F-S^\sg)^2
+ \le \E_{\Q_*}(F-S)^2+C q^2 K^C\zeta^{1/24}. \tag{32d$^+$}
+\]
+第二步先转移 $F^2$ 及第 9 页全部内积，因权重和至多一，成对相加至多付 $q^2$ 倍。再在理想律撤去单色截停。具体地，单项差满足
+\[
+ \E_*|S_g-S_g^\sg|^2
+ \le\gamma\,\E_\pi[Z\I_{\{Z>M\}}]\le\gamma K M^{-1/3}.
+\]
+差只发生在概率至多 $K M^{-4/3}$ 的事件。截后量在这个事件的二次矩由 (丁) 后的四次矩界和柯西控制在 $C K^C M^{-1/3}$ 内。因此差与任一截后量、两个差的乘积都满足同样的误差。式中 $F$ 也可换成其他有界观测平均，只要 $F^2$ 和 $F$ 与每个单色和的比较能在总预算内分别完成。若每带幅度至多 $B\ge1$，比较 $F^2$ 与 $F$ 的交叉项使误差至多再乘 $B^2$，主项保持原式。
+\sub{被删系数的真实代价} 令 $T_l=\sum_i X_iD_{l,i}$。无删减时，(32a) 望远镜求和给出 $f_{\ge l}$，因为叶上高阶项消失。对任意 $\|G\|_{2,\pi}\le1$，在每个原前缀把被删系数乘以 $c_u^G$，再沿路径取期望，得
+\[
+ |\E_\pi G(f_{\ge l}-T_l)|\le\sqrt{d_l}(\E_\pi\sum_u B_{u,l}^G)^{1/2}\le\sqrt{d_l}.
+\]
+故二范数至多 $\sqrt{d_l}$。这里没有假设不同前缀误差独立。
+\sub{理想分解} 令 $Z_i=N_i-\gamma X_i$。在 $\Q_*$ 下给定 $V$ 后，各 $Z_i$ 条件独立且均值零，$\E_*Z_i^2=\gamma(1-\gamma)$。对固定地址 $i$，翻转 $V_i$ 不会改变其到达前缀与各 $D_{l,i}$。条件于读 $i$ 前的原前缀，不同 $l$ 是不同未来次数，故正交。由于 $\E[Z_i^2\mid V]$ 只看 $V_i$，它与所有同址 $D_{l,i}$ 的乘积独立。结合 $\sum_i\E_\pi D_{l,i}^2\le1$，有
+\[
+ \E_*(F-S)^2=\left\|F-\sum_l\beta_l T_l\right\|_{2,\pi}^2+
+ \frac{1-\gamma}{\gamma}\sum_l\beta_l^2\sum_i\E_\pi D_{l,i}^2 . \tag{32e$^+$}
+\]
+取 $F=f,\ \beta_l=1/r$，右侧至多 $2\sum_{|A|<r}\widehat f_A^2+2d_\beta+(1-\gamma)/(r\gamma)$，正是原式 (32e)。固定 $r,q$ 取极限时，(32d$^+$) 也给出原式 (32d)。
+
+更明确地，均匀权重作用在未删除的 $d$ 阶系数上，乘子为 $\min(d/r,1)$。余项只含 $d<r$ 的次数，以平方二倍和界住余项与删除差，再用詹森不等式平均 $d_l$，就得到上述两个系数二。
+
+\pagehead{11}{独立加强，候选清单抽样}{把清单编号，先求平均再平方}
+\sub{缩减检查预算} (32d$^+$) 的证明对不同的抽样版本也能逐对进行。先固定原树、清单规则和着色。给沿原路径新列入的地址依次编号，同一批按物理地址排序，共至多 $L$ 个编号。编号只依赖原前缀。令 $\Omega$ 是从 $[L]$ 中独立于数据等概率抽取的 $t$ 元子集，$t\ge 2r$。只补查编号属于 $\Omega$ 的地址。原路径照常全部读取。
+在第 $l$ 阶的保留项 $c_u^f(iS)X_S$ 中，$S$ 有 $l-1$ 个不同的未来地址。要求这些地址的编号全在 $\Omega$ 并除以
+\[
+ P_{l-1}=\frac{(t)_{l-1}}{(L)_{l-1}},\qquad
+ (z)_d=z(z-1)\cdots(z-d+1),\qquad (z)_0=1 .
+\]
+当前原地址 $i$ 不要求抽中。固定整个 $V$ 后，所有编号都确定，故逐点 $\E_\Omega D^\Omega_{l,i}=D_{l,i}$，$\E_\Omega S^\Omega=S$。对每个固定 $\Omega$，这些新系数仍只依原前缀及被选中的未来因子。第 6 页的矩界仍成立，$K$ 可取
+\[
+ K=2 C_a^{4r}\max_{0\le d<r}P_d^{-8/3}. \tag{戊}
+\]
+这是因为系数平方和至多放大 $P_d^{-2}$ 倍。抽样在路径改变后仍使用原先抽好的编号集合，并按新前缀重算地址。
+\sub{两份抽样才恢复平方} 对每份固定抽样先作可预测截停。置 $\widetilde S=\E_\Omega (S^\Omega)^\sg$。它给定 $Y$ 均值为零。展开
+\[
+ \E_\Q(F-\widetilde S)^2=
+ \E_{\Omega,\Omega'}\E_\Q\big[(F-(S^\Omega)^\sg)(F-(S^{\Omega'})^\sg)\big],
+\]
+其中两次抽样独立。对任意一对固定子集，使用两份抽中地址的并集。单色时提前检查并集中的其他颜色，两色时只提前检查两色以外的位，结束后补齐并集。每行只用自己抽中的地址，行截停按自己的累计量决定，补入另一份清单不会改变原行或截停。因此第 7 至 10 页的逐对比较成立，只需 $m+2t$ 读。
+\sub{平均次序不可交换} 到理想律撤销截停后，两份抽样独立，右边理想主项恰为 $\E_*(F-S)^2$。从而 (32d$^+$) 仍成立，使用 (戊) 的 $K$。若改为同一份抽样直接平方，就多出抽样方差。每个 $F$ 与单色和的内积仅需一份抽样，预算另计。原稿不抽样时直接使用完整清单即可。
+
+\takeaway{\strong{编号随前缀变，着色始终随物理地址}　地址在另一条路径上可以分配到不同编号。固定当前前缀时，所有用到的编号已经确定，抽中概率只取决于所需编号的个数。逐点无偏发生在撤销截停之后，证明从未用到截停本身无偏。}
+
+\pagehead{12}{独立加强，额外检查预算}{用低保留率的模拟匹配前几阶}
+\sub{目标} 在第 10 页取 $\beta_l=1/r$。记 $\mathcal L_r f=f-\sum_l f_{\ge l}/r$，它在第 $d$ 阶的乘子是 $v_d=(1-d/r)_+$。若能用很少查询模拟它，就能把 (32d$^+$) 用于 $f$ 减去该模拟，直接控制高阶余项。
+\sub{清单的参数} 取 $32r\le u\le m$，$D=\ln(m/u)$，$t=\lfloor u/2\rfloor$，$q=r^3$。选只依赖 $a,b$ 的充分大常数 $c_0\ge8$，写 $H=c_0 r+D$。取 $\lambda=e^{-c_0r}, L=m\lceil e^{2c_0r}\rceil$。于是 (丙) 的 $d_\beta\le C/r$。因 $t\ge2r$ 且 $P_d\ge(t/(2L))^d$ 对 $d<r$ 成立，(戊) 的 $K\le\exp(CrH)$。
+\sub{插值} 记 $P_x$ 为每位以概率 $x$ 保留原答，否则按 $\Ber(a)$ 独立重抽的平均算子。在第 $d$ 阶，$P_x$ 的乘子为 $x^d$。取 $h=e^{-c_0r-2D}$，使 $h\le a/4$。在 $[0,h]$ 取含端点的 $r$ 个等距节点 $x_j=jh/(r-1)$，$0\le j<r$。在次数小于 $r$ 的多项式上定义线性泛函 $\ell(x^d)=v_d$。令
+\[
+ c_j=\ell\left(\prod_{i\ne j}\frac{x-x_i}{x_j-x_i}\right),\qquad
+ G=\sum_{j=0}^{r-1}c_jP_{x_j}f,\qquad A=\sum_j|c_j| .
+\]
+拉格朗日插值得 $\sum_j c_j x_j^d=v_d$ 对 $d<r$ 成立。分子系数绝对和至多 $2^{r-1}$，分母绝对值为 $(h/(r-1))^{r-1}j!(r-1-j)!$。求和并用 $(r-1)!\ge ((r-1)/e)^{r-1}$，得到
+\[
+ 1\le A\le(4e/h)^{r-1}\le e^{2rH},\qquad
+ \|G-\mathcal L_r f\|_{2,\pi}\le A h^r\le 2^{-r}. \tag{己}
+\]
+最后一步只需逐阶看 $d\ge r$，因此与维数无关。
+\sub{截短模拟} 对每个 $P_{x_j}f$，只按这一次模拟中要求保留的不同新位计数，超过 $t$ 时输出零，得组合 $G'$。计数在查缓存之前完成，故 $G'$ 不依赖清单。把所有模拟步骤补至 $2m$ 个独立硬币，每步用原位概率最多 $2h$。由二项上尾的子集并界，
+\[
+ \tau:=\Pr\{\operatorname{Bin}(2m,2h)>t\}
+ \le (8e\,e^D h)^{u/2}\le e^{-uH/4},\qquad
+ \|G-G'\|_\infty\le A\tau,\quad A^2\tau\le e^{-4rH}.
+\]
+
+具体地，任意 $t+1$ 个指定时刻都要用原位的概率至多 $(2h)^{t+1}$。故 $\tau\le\binom{2m}{t+1}(2h)^{t+1}$，再用 $t+1>u/2$ 与 $8e\,e^D h=8e\,e^{-H}\le e^{-H/2}$。以 $u\ge32r$ 和 $A\le e^{2rH}$ 吸收插值系数的平方。
+\takeaway{\strong{为什么允许负系数}　插值只构造检验统计量。可把系数的绝对值归一后抽取一棵树，再乘总幅度并还原符号。所有放大代价均写入 (甲$'$) 的指数项，没有在真实的位错策略上使用负概率。}
+
+\pagehead{13}{独立加强，额外检查预算}{检查任意固定的额外比例就够}
+\sub{高阶余项} 先取确定树。令 $F=f-G'$，由上一页可用独立随机带按 $|c_j|/A$ 取一项，带回符号与权重 $A$，单次幅度至多 $1+A$。比较 $F^2$ 时，共用原树输出，两次模拟独立。比较 $F$ 与一项单色和时，只需原路径、一份抽样清单和一次模拟。两项单色和则用两份清单。因此每一项至多读 $m+2t\le m+u$。由 (己) 及第 10 页的删除差，
+\[
+ \left\|F-\frac1r\sum_l T_l\right\|_{2,\pi}\le A\tau+2^{-r}+\sqrt{d_\beta}.
+\]
+用第 11 页的独立双抽和 (32d$^+$)、(32e$^+$)，再去掉 $G'$ 的截短误差，得
+\[
+ \mathcal N_\nu(f-G)^2\le C/r+\exp(CrH)\zeta_{m+u}^{1/24}. \tag{己$'$}
+\]
+这里 $(1+A)^2 q^2 K^C\le\exp(CrH)$。随机平均逐树用同一上界，再用平方的凸性。理想中心上，标准化单坐标的条件期望乘子为 $c\sqrt{\theta(1-\theta)/s}=\rho$，取积后第 $d$ 阶为 $\rho^d$，故 $\mathcal N_{\nu_*}(f-G)\le \sup_d d\rho^d/r+2^{-r}\le C/r$。
+\sub{低阶部分的两份输入} 固定两节点 $x,y\le h$。在每个坐标给定原答 $V_i$ 后，令两份模拟回答的一概率为 $a+x(V_i-a),a+y(V_i-a)$。在独立四格 $00,01,10,11$ 上分别加 $(-xyw,xyw,xyw,-xyw)$。因 $h\le a/4$，对角格余量非负。给定中心后，两者协方差恰是 $xy\Var(V_i\mid Y)-xyw=0$。所以条件独立，边际正是各自的平滑输入。
+该模拟在原答为零或一时的两个四格分布之差等于未修正乘积分布之差，总变差至多 $x+y\le2h$。按两分布逐格最小值直接抽取公共部分，剩余部分才读原位。两棵模拟树最多用 $2m$ 个新地址，重合地址缓存同一对。超过 $t$ 次真实读时输出零，概率至多 $\tau$。对随机平均用两份独立带。按系数乘积求和得
+\[
+ |\mathcal N_\nu(G)^2-\mathcal N_{\nu_*}(G)^2|
+ \le 2A^2(\zeta_{m+u}+\tau).
+\]
+结合 (己$'$)、三角不等式及 $|x-y|^2\le|x^2-y^2|$（$x,y\ge0$），得 (甲$'$)。若 $m\ge64r$，取 $u=\lfloor m/2\rfloor$，则 $m+u\le b_m$。否则用 (乙)。两种情形合得 (甲)。
+
+\sub{固定比例的量词} 对每个固定 $0<\delta\le1$ 和任意 $m\to\infty$，取 $u=\lfloor\delta m\rfloor$。对每个固定 $r$，最终有 $u\ge32r$，且 $\ln(m/u)$ 有界。故只要 $\zeta_{m+u}\to0$，先取序列上极限即剩 $C/r$，再令 $r$ 发散即可。不能在这一步直接取 $\delta=0$。
+
+\pagehead{14}{原稿与加强结果的边界}{原稿的无速率证明可单独成立}
+\sub{完整清单} 按第 5 页原参数，完整检查 $m+\lfloor m\sqrt R\rfloor\le Rm$ 对大 $R$ 成立。先固定 $r,q$，由 (丙)、(32d)、(32e) 得
+\[
+ \mathcal N_\nu(f)^2\le2\sum_{|A|<r}\widehat f_A^2+O(r^2/q+1/r)+o(1).
+\]
+原稿把 $P_\alpha f$ 的 $L_0$ 份模拟固定后取平均。对两个观测边际的均方误差之和取随机带平均至多 $2/L_0$，故可同时选好。$(f-\text{平均})/2$ 是确定的 $(1+L_0)m$ 读树，检查倍数仍发散。低阶上 $1-\alpha^d\le r(1-\alpha)$，故
+\[
+ \mathcal N_\nu(f-P_\alpha f)^2\le C(r^2(1-\alpha)^2+L_0^{-1}+r^2/q+1/r)+o(1).
+\]
+固定 $0<\alpha<1$，令两份保留率均为 $\alpha$，在给定原答的独立四格加协方差 $z$。实区间 $0\le z\le (1-\alpha)s/2$ 合法，故两个输出乘积期望之差至多 $2\zeta_{2m}$。给定中心后相关系数为 $(z+\alpha^2 w)/v_i$，其中 $v_i$ 为平滑后的方差，$v_i\ge\alpha w+(1-\alpha)s>\alpha^2 w$。按条件积基展开，在以 $-\alpha^2w$ 为圆心、半径介于上述两数的闭圆盘内，两个期望多项式模均至多一。缩短实区间使之位于盘内。柯西系数界与对角子列给出较小圆盘上一致收敛的解析极限，差在区间为零，故在圆心也为零。圆心处给定中心后两份独立，得到平滑范数比较。理想余项另有 $\mathcal N_{\nu_*}(f-P_\alpha f)\le(1-\alpha)\sup_d d\rho^d$。令 $L_0,r$ 大、$q>r^3,\ 1-\alpha<r^{-2}$，再以同样的固定带逼近随机平均，原 (30) 得证。
+\sub{加强版的速度边界} (甲) 取 $r$ 为充分小常数乘 $\sqrt{\ln(1/\zeta_{b_m})}$ 的整数部分，范数差为 $O_{a,b}((\ln(1/\zeta_{b_m}))^{-1/4})$。若 $u\to\infty$ 且 $\ln(1/\zeta_{m+u})/(1+\ln(m/u))\to\infty$，(甲$'$) 同样给出趋零。总变差为零时按正无穷解释对数。第 23 页另证同深度的速度条件。仍未解决仅限 $m\to\infty$ 时能否始终只查 $m$ 位。
+\sub{只限制平均幅度会失败} 取 $m$ 为四的倍数并发散，$N=m^4,\ R=\sqrt m,\ \tau=\arccos 0$。独立中心偏置改成 $\theta+\tau/(cm)$，观测偏置变成 $a+\tau/m$，二元散度和链式法则给 $\zeta_{\lfloor Rm\rfloor}=O(\sqrt{R/m})$。取 $f(V)=\cos(m\arccos(\bar V-a))$，$\bar V$ 是样本均值。该切比雪夫多项式有界，次数至多 $m$，逐单项抽取再除以抽中概率即可无偏实现。两律下 $m(\bar V-a)$ 分别依概率趋零和 $\tau$，故 $f$ 分别均方趋一和零，范数差趋一。此例允许随机带输出幅度无统一上界。原稿的实际模拟均有逐带常数界。
+
+\pagehead{15}{档案推论，降到预定集合}{低代价的揭示与随机化替代}
+\sub{散度账目} 对两库异或各自的零读最优预测，得到残差 $U,V$。给定 $W$，全读最优预测记为 $I=F_W(V),J=G_W(U)$。定义 $K_0^V$ 为 $V\mid W$ 至 $\Ber(a)^{\otimes n}$ 的平均散度，$K_1^V$ 为 $V\mid W,U$ 至绕 $J$ 独立 $b$ 翻转的平均散度。交换两侧同理，$K$ 为四项之和。令 $A=\ln((1-a)/a),B=\ln((1-b)/b)$。交叉熵逐项相加得
+\[
+ K+2[H(U,V\mid W)-n\ln2]=2n[A(D_0-a)+B(D_n-b)]\le 2n(A+B)g_n .
+\]
+索引容量及种子独立保证方括号非负。私有种子可先公开，用公开后的最优预测定义散度，右端仍受原 $g_n$ 控制。若需要分母严格为正，可用 $g=g_n+n^{-2}$ 代替 $g_n$，不影响 $k\le n$ 的极限。
+\sub{揭示的范围} 以从 $V$ 预测 $U_i$ 为例。允许先用 $W$ 与已揭示的幸存位逐次选择下一位，在选目标前所得的方向公共记录 $T_0$ 满足 $H(T_0\mid W)=o(n)$。公开随机带并入 $W$。给定 $W,T_0$ 后可代入已读值。按实际记录对乘积参照用链式法则，舍去已读位置，剩余两项 $V$ 散度之和期望不增。这一步要求记录来自这种揭示，未把任意低熵函数视作相同假设。
+\sub{继续清理高散度路径} 若 $k g\to0$，对每个方向取深度 $2k$，阈值 $\eta=\sqrt{k g}$。给定当前记录，若某棵剩余树的边际路径散度与另给 $U$ 的条件路径散度之和至少 $\eta$，取固定次序首棵并揭示其真实路径。两种参照在剩余位置仍为乘积。故新增记录条件熵至多 $2k\ln2\,(K_0^V+K_1^V)/\eta=o(n)$。终点逐根用平斯克不等式，真律与保留 $U$、另按 $J$ 翻转的 $\Q$ 在 $(U,\text{路径})$ 上总变差至多 $\sqrt{\eta/2}$，且 $\zeta_{2k}\le\sqrt{2\eta}$。若按原稿取深度 $\lceil Rk\rceil$、$R=(kg)^{-1/4},\eta=(kg)^{1/4}$，同样成立，仅需原版 (30)。
+\sub{只保留常访问地址} 记全部记录为 $T$。令 $A_i$ 为根固定后原树 $f$ 在 $\pi$ 下访问概率至少 $1/R$ 的地址。$|A_i|\le kR$，$h_i=\E_\pi[f\mid V_{A_i}]$ 可只读集合内位，外部用独立偏置 $a$ 的位模拟。下一页证明用 $h_i$ 替代原树只增加 $o(1)$ 错误。
+
+\sub{检查倍数的用途} 取完整清单时，$R$ 同时出现在两次不同的比较中。证明低阶衰减时先看 $A_i$ 只在理想乘积空间里进行，模拟 $h_i$ 时最多沿原路径用 $k$ 次真实读。因此不必把 $|A_i|$ 和检查清单大小相加。采用 (甲) 时，$R$ 在这一步只决定访问概率门槛。
+
+\pagehead{16}{档案推论，定理 7}{把有限路径问题变成互不相交的组}
+\sub{低阶质量} 令 $P$ 为 $f-h_i$ 在次数至多固定 $d'$ 上的正交投影。其给定 $V_{A_i}$ 后均值为零。仅在 $\pi$ 下先揭示 $A_i$，再走原树。$P$ 的条件期望鞅从零开始，新位 $j$ 对应的增量是 $X_j$ 乘 $\partial_jP$ 的前缀条件期望，其中 $\partial_j$ 取含 $j$ 的项并去掉 $X_j$。故其末值 $Z$ 满足
+\[
+ \E_\pi Z^2\le\sum_{j\notin A_i}\E_\pi[\I_{\{j\text{ 被读}\}}(\partial_jP)^2]
+ \le R^{-1/2} C_a^{2d'}d'\|P\|_{2,\pi}^2 .
+\]
+第一步用条件詹森，第二步用柯西、四阶矩界和按次数计数。由 $\|P\|_2^2=\E_\pi f Z$ 得 $\|P\|_2=o(1)$。高阶在理想条件期望下至少衰减 $\rho^{d'+1}$，先令 $n$ 增大再令 $d'$ 增大。因此 $\mathcal N_{\nu_*}(f-h_i)=o(1)$。$(f-h_i)/2$ 可随机选择一次 $f$ 或 $-h_i$ 来模拟，故 (甲) 或原版 (30) 得 $\mathcal N_\nu(f-h_i)=o(1)$。给定 $U$，$\Q$ 的回答只经 $J$ 依赖 $U$。再分别转回两条路径真律，$\E[(1-2U_i)(f-h_i)]=o(1)$。
+\sub{预定集合的一般情形} 给定 $W,T$ 后，各目标地址集合 $A_i$ 已知，方向、目标、状态平均宽度为 $\bar m$。定理 7 仅需 $g\to0,\ g\bar m\to0,\ H(T\mid W)=o(n)$。上一步得到 $\bar m\le kR$，满足条件。以 $p=\sqrt{g/(1+\bar m)}$ 独立选取目标形成集合 $E$。额外揭示至少两个入选者共用的地址 $B_0$。余下 $S_i=A_i\setminus B_0$ 在入选者间两两不交。设 $D_0'=(W,T,E,V_{B_0})$。按入选者求和取期望除以 $pn$，等价于先均匀取目标并强制入选。
+记 $A(E)=\bigcup_{i\in E}A_i$。对每个入选 $i$，$B_0\subseteq A(E\setminus\{i\})$。后者与 $i$ 是否入选独立，随后可独立把 $i$ 加回并集。于是，在一个方向内
+\[
+ \E\sum_{i\in E}\mathsf I(U_i;V_{B_0}\mid W,T,E)
+ \le p\big[K_0^U+H(T\mid W)+pn\bar m_{\rm dir}\ln2\big].
+\]
+这里对每个抽签集合先计算条件互信息。末步用单点熵和超过联合熵的量至多为乘积散度，联合信息至多为揭示位数乘 $\ln 2$。归一后，入选目标的偏置平均趋于 $a$。对剩余幸存组边际的乘积散度之和用链式法则控制，归一后为 $O(g/p)=o(1)$。
+
+\sub{两个不能漏掉的量} 给出 $T$ 后，目标边际总散度至多增加 $H(T\mid W)$。再给 $B_0$ 时先按入选目标加权，上式除以 $pn$ 后为 $O(g)+o(1)+O(p\bar m_{\rm dir})=o(1)$。给整 $U$ 时，未揭示 $V$ 的条件散度仍可沿实际记录分解。给整 $V$ 时，$T$ 和共享位都已知，$U$ 的条件散度不增加。给定两侧组外值时用的是这两个条件散度，未假设额外给出组外值还能维持边际接近。
+
+\pagehead{17}{档案推论，双向局部条件}{组宽增长仍能得到混合表}
+\sub{双向局部化} 在 $D_0'$ 后再给出两侧组外值，合为 $D$。条件于对侧全体，先分出同侧组外值，链式法则保证两侧组内条件散度之和 $K'$ 在平均下至多原 $K$。这里分组只依据已揭示的幸存值和独立抽签。固定批次，$N'$ 个组为 $(X_i',Y_i')=(U_i,V_{S_i})$，用 $\mathbf X,\mathbf Y$ 记全体。对侧给定后各组条件熵之和超过联合条件熵至多 $K'$。
+独立以 $t=1-\delta,\ 0<\delta\le1/2$ 保留两侧各组，集合分别为 $A,B$。令 $C_i=(D,A,B,\mathbf X_{A\setminus i},\mathbf Y_{B\setminus i})$，其中删去 $i$ 表示删去本组。对任意条件 $D'$，$\phi(t)=\E H(\mathbf X_A\mid D')$ 的导数等于 $\sum_i\E H(X_i'\mid D',\mathbf X_{A\setminus i})$，由逐个开关求导可知。条件熵单调使导数递减，因而
+\[
+ (\phi(1)-\phi(t))/\delta\le\phi'(t)\le\phi(t)/t .
+\]
+由 $\E H(\mathbf Y_B\mid D)\ge t H(\mathbf Y\mid D)$ 及
+$\E H(\mathbf Y_B\mid\mathbf X,D)\le t[H(\mathbf Y\mid\mathbf X,D)+K']$，
+知未保留 $\mathbf Y$ 所损失的互信息至多 $\delta N'\ln2+K'$。互信息上界来自每组只有一位目标，交换方向不变。先以保留的对侧为条件取导数上界，再给本组对侧。另以完整对侧取导数下界，得到
+\[
+ \begin{aligned}
+ \sum_i H(X_i'\mid C_i,Y_i')&\le H(\mathbf X\mid D,\mathbf Y)+(\delta N'\ln2+2K')/t,\\
+ \sum_i H(X_i'\mid C_i,\mathbf Y)&\ge H(\mathbf X\mid D,\mathbf Y)-K'/\delta .
+ \end{aligned}
+\]
+故再给完整对侧的条件互信息之和至多 $C(\delta N'+K'/\delta)$。给完整对侧时，各组对原条件参照的散度和至多 $K'+K'/\delta$，因为交叉熵不变。用平斯克把互信息化为少给其余对侧时的平均总变差，再把散度化为给全侧时的平均总变差。对每个本组对侧取最近的翻转中心，距离不超过随机完整对侧所选中心的平均距离。交换方向后，入选平均的双向条件总变差之和至多 $C\sqrt{\delta+g/(p\delta)}$。这里先对组求和再归一，使用 $\E N'=pn,\ \E K'\le K=O(ng)$ 和柯西，空批次贡献零。取 $\delta=\sqrt{g/p}\to0$。
+\sub{分类} 固定 $C_i$ 后记目标 $\xi$、幸存向量 $V$，上面两项总变差和为 $e$。保留先验，按 $\xi=0,1$ 取最近两串中心并独立翻转重建，整表距离至多 $e$。重建表中目标后验到 $\{b,1-b\}$ 的平均距离至多 $3e$，因为逐列目标质量与 $b$ 或 $1-b$ 乘列质量的最小绝对差，对两格质量是 $\ell_1$ 利普希茨的。下一页用这一事实消除维数依赖。
+
+\pagehead{18}{档案推论，局部判决}{从允许表到一个有余量的标量问题}
+\sub{只余两类} 两串中心若至少三处不同，取三处校正符号后多数判决，错误至多 $3b^2-2b^3<b$，迫使 $e$ 离零有固定距离。恰有两处不同时，内点先验下后验对数胜算跨度为 $4\ln((1-b)/b)$，不可能处处落在两个允许值上。端点先验也不合格，紧性给固定正余量。没有异位时把目标先验改到最近允许值即可。恰有一处时，后验平均距离是先验的连续分段仿射函数，只在 $1/2$ 为零，故控制先验到 $1/2$ 的距离。
+综上，整表距以下某种允许表至多 $C_b e$。一类是所有位围绕各自的固定中心独立翻转，另一类是公平目标和一个幸存位构成正向或反向的单次翻转对，其余位独立。保留 $D_0'$，撤去随后加入的辅助条件，得到这些表的混合。由前页平均界，若下界失败，可取一列混合表，目标均值为 $a+o(1)$，幸存边际到 $\pi$ 的总变差为 $o(1)$，某布尔函数 $f$ 的错误小于 $e_*=2b(1-a)$ 一个固定量。随机策略不会优于该表的最优布尔判决。
+\sub{混合表的中心} 独立分量中用 $Y$ 表示幸存中心，$Z=I$ 为目标中心。配对分量中 $Y_j$ 取目标或其补，$Z=\xi$，$I$ 为按配对符号校正的 $V_j$。给定分量和 $V$，目标均值为 $b+cI$。$Z$ 与 $I$ 均值都为 $\theta+o(1)$，且 $V$ 给定 $Y$ 由独立翻转产生，条件独立于 $Z$。记 $g_0(Y)=\E[Z\mid Y]$。独立分量中 $Z=I$，配对分量中 $\E[Z\mid V,\text{分量}]=b+cI\ge(1-b)I$。取总平均，$\E g_0 f=\E Z f\ge(1-b)\E If$。每个分量后验至少 $b$，故 $\Pr(\xi\ne f)=\E f-\E\xi+2\Pr(\xi=1,f=0)$。若 $q=\E_\pi f$ 的极限至少 $a$，则错误至少 $q-a+2b(1-q)+o(1)\ge e_*+o(1)$。余下只需证明
+\[
+ \E g_0 f\le(1-b)(\theta-(a-q)/2)+o(1). \tag{庚}
+\]
+因为错误等于 $b+c(\theta+q-2\E If)+o(1)$，且 $c(a-\theta)=b(1-2a)$。
+\sub{小均值} 取子列并以 $q$ 兼指其极限。令 $v=\theta(1-\theta),\ R_0=\rho^2,\ \omega=a/(1-a),\ t=q(1-q)$，$h_0=(1-b)/2,\ u=(1-b)(\theta-a/2),\ l=h_0-\theta$。$W_1$ 为 $f$ 在 $\pi$ 下的一阶质量。取两份 $\pi$ 逐位耦合使 $11$ 格为零，相关系数 $-\omega$。布尔输出乘积非负给 $0\le q^2-\omega W_1+\omega^2(t-W_1)$，即 $t-W_1\ge q(a-q)/\omega$。由 (30) 和理想积基，
+\[
+ \Cov(g_0,f)^2\le vR_0[W_1+R_0(t-W_1)]+o(1)
+ \le vR_0 q[1-q-(1-R_0)(a-q)/\omega]+o(1).
+\]
+对 $0\le q\le0.14$，$(u+lq)^2$ 减去末式主项是递减二次式，右端差大于 $0.00000859$，故 (庚) 成立。标量数字均由第 21 页的有理区间证书支持。
+
+\pagehead{19}{档案推论，局部判决}{大均值迫使两个函数使用同一坐标}
+以下不等式在子列极限中书写，省略趋零误差。若 $0.14\le q\le a$ 且 (庚) 失败，令 $T=(u+lq)/\sqrt{vR_0t}$，则上页协方差界给
+\[
+ T>0.962,\qquad \alpha^2=W_1/t\ge L_q=(T^2-R_0)/(1-R_0)>0.82 .
+\]
+$T$ 递增，因为 $(l+2u)q-u>0$。令 $S=\sum h_j X_j$ 是归一化一阶投影，$\sum h_j^2=1$。若各 $h_j\le m_0=0.78$，负系数也有 $|h_j|\le qa/\sqrt{sW_1}<m_0$。记 $\kappa=(1-2a)/\sqrt s$，则
+\[
+ m_3=\E_\pi S^3=\kappa\sum h_j^3\le \kappa m_0,\quad
+ m_4=\E_\pi S^4=3+(\kappa^2-2)\sum h_j^4\le3+(\kappa^2-2)m_0^2 .
+\]
+一阶投影满足 $\E_\pi f S=\sqrt{W_1}$，故 $\E_\pi f S^2\ge W_1/q$。把 $f,S^2$ 正交投影到 $1,S$ 后对剩余部分用柯西，
+\[
+ \frac{L_q(1-q)-q}{\sqrt t}
+ \le \alpha m_3+\sqrt{(1-\alpha^2)(m_4-1-m_3^2)} .
+\]
+左侧大于 $1.63$。具体地，乘 $1-R_0$ 后为 $(D/q+E+F q)/\sqrt t$，其中 $D=u^2/(vR_0), E=2ul/(vR_0)-R_0, F=l^2/(vR_0)+2R_0-1$。导数符号由 $-3D+(4D-E)q+(F+2E)q^2$ 决定，后二系数及左端值均正。右侧以四阶矩上界代入，因 $\kappa m_0/\sqrt{2+(\kappa^2-2)m_0^2}<\sqrt{0.82}$，先取 $m_3$ 上界、再取 $\alpha$ 下界，得 $\sqrt{0.82}\kappa m_0+\sqrt{0.18(2-2m_0^2)}<1.61$，矛盾。
+\sub{大坐标} 因而有 $h_j>0.78$。设 $x=\alpha h_j$，$y$ 为 $(g_0-\theta)/\sqrt v$ 在标准化 $Y_j$ 上的内积。只反演 $j$ 的二乘二信道，对任一其余观测事件 $B'$ 有
+\[
+ \Pr(Y_j=1,B')=\big(\Pr(V_j=1,B')-b\Pr(B')\big)/c .
+\]
+因 $c\ne0$， $(Y_j,V_{-j})$ 的联合律到理想律总变差为 $o(1)$。由 (30)，$\E[f-q\mid Y]/(\rho\sqrt t)$ 的二范数至多 $1+o(1)$，其在标准化 $Y_j$ 上的内积为 $x+o(1)$。由 $\Var(g_0)\le v+o(1)$ 与投影柯西得 $T\le xy+\sqrt{(1-x^2)(1-y^2)}$，故 $y\ge Tx-\sqrt{(1-T^2)(1-x^2)}$。令 $A_1=\Pr_\pi(f=0,V_j=1), A_0=\Pr_\pi(f=1,V_j=0)$，$D'=\E(1-g_0)Y_j=\E g_0(1-Y_j)$。有
+\[
+ A_1-A_0=a-q,\qquad A_1/a=1-q-x\sqrt{s t}/a<0.33,\qquad D'/\theta=(1-\theta)(1-y)<0.46 .
+\]
+\sub{固定一位后} 四个格的理想概率均为正常数，给定 $(Y_j,V_j)$ 后其余观测边际仍以总变差趋向乘积。再次用 (30)，两侧均值为 $r_1,r_2$ 的 $[0,1]$ 函数乘积期望至多 $\sqrt{r_1r_2}[\rho+(1-\rho)\sqrt{r_1r_2}]$。这是协方差上界加 $\sqrt{(1-r_1)(1-r_2)}\le1-\sqrt{r_1r_2}$。
+
+\pagehead{20}{档案推论，定理 7 与 7′}{逐路径、平均读数和极限次序}
+\sub{完成判决} 记 $p_1=\theta(1-b)/a,\ p_0=\theta b/(1-a)$。在上一页的极限记号下，
+\[
+ \E g_0 f=\theta(1-b)-p_1A_1+p_0A_0-cD'+\E[(g_0-Y_j)(f-V_j)].
+\]
+交叉项只有在 $V_j=Y_j$ 时可能为正。$11$ 格对 $1-f,1-g_0$ 使用上一页乘积界，$00$ 格对 $f,g_0$ 使用。分别乘格概率得上界 $C_1\sqrt{A_1D'}+C_0\sqrt{A_0D'}$，其中 $z=0.33\cdot0.46$，
+\[
+ \begin{aligned}
+ C_1&=(1-b)\sqrt{\theta/a}\,[\rho+(1-\rho)\sqrt z],\\
+ C_0&=(1-b)\sqrt{(1-\theta)/(1-a)}
+ [\rho+(1-\rho)\sqrt{z a\theta/((1-a)(1-\theta))}].
+ \end{aligned}
+\]
+$p_1>h_0>p_0$ 且 $C_1^2/(p_1-h_0)+C_0^2/(h_0-p_0)<3.45<3.50<4c$。加权柯西和二倍积不等式使交叉项至多 $(p_1-h_0)A_1+(h_0-p_0)A_0+cD'$。代入得 (庚)，与固定改善矛盾。
+\sub{定理 7} 对每列 $g_n\to0$ 的档案，给定方向共用的幸存位揭示记录 $T$ 满足 $H(T\mid W)=o(n)$，预定剩余地址并集宽度的平均 $\bar m$ 满足 $g_n\bar m\to0$ 时，策略平均错误下极限至少为 $e_*$。因为第 16 页的入选平均等于原平均，揭示共享位仅把它们的真实回答代回，并未更改原策略损失。
+\sub{定理 $7'$} 对任意 $1\le k(n)\le n$，若 $k g_n\to0$，第 15 至 16 页把逐路径树改成符合定理 7 的策略，误差变化 $o(1)$，故 $\liminf(D_k-b)\ge b(1-2a)$。若只有实际平均读数 $\bar k$，要求 $g_n\to0$ 且 $\bar k g_n\to0$。先去重使 $\bar k\le n$，令 $g=g_n+n^{-2}$，在 $\min(n,\lceil\sqrt{(1+\bar k)/g}\rceil)$ 读处截停。截后预算乘 $g$ 趋零，截停事件概率至多 $\sqrt{\bar k g}$，遂得相同下界。两种结论都允许前述公共揭示。
+\sub{外层量词} 任取 $\limsup_{\eps\downarrow0}\tau(\eps)<b(1-2a)$。若有 $\eps_j\downarrow0$、正整数 $k_j$ 满足 $\eps_j k_j\to0$ 且 $L_{k_j}(\eps_j)\le\tau(\eps_j)$，按下极限及下确界各放宽 $1/j$，可选递增 $n_j\ge k_j$ 和可行编码器，违反上段。因此此类目标所需 $k=\Omega(1/\eps)$。这条论证不声称所有档案都达到局部下界，也不处理临界窗口。
+
+\sub{结论的方向} $k$ 固定时得到 $L_k(0+)\ge b(1-2a)$。等号还需构造，本文未把构造当作下界的输入。若令 $k$ 与 $n$ 一同增大，必须保留 $kg_n\to0$ 或相应的平均条件。仅由 $g_n\to0$ 不能在此证明任意增大读数仍保有这个间隙。
+
+\pagehead{21}{微型复核，最小反例与证书}{用最少的位检查三个容易混淆的步骤}
+以下辅助信道取 $a=1/5,\ b=1/16,\ \sqrt s=2/5,\ \theta=11/70$，全用分数。例子只核公式与弱化陈述，不用辅助参数替代档案的熵根。
+\sub{两位，截后不能直接重排} 原树依次读 $1,2$，$f=(V_1-1/2)V_2$。各不同色。二阶第一行 $D=sX_2$，一阶第二行 $D'=\sqrt s(V_1-1/2)$，三角行 $H=s$。共同门槛 $M=s/4$ 时，$D'$ 与 $H$ 保留，$D$ 仅在 $V_2=0$ 时保留。给定每个中心，
+\[
+ \E[N_1D^\sg N_2D'{}^\sg\mid Y]=a w^2=\frac{45}{65536},
+ \quad
+ \gamma\E[N_1H^\sg D'{}^\sg\mid Y]=w^2=\frac{225}{65536}.
+\]
+去掉截停后左端也为 $w^2$。错误的步骤是把单色截停当作共同次序下的可预测截停。至少两位才有两色交叉，故该反例维数最小。它不反驳 (32d) 的渐近等式。
+\sub{三位，未走分支与反向次序} 用 $f=(1-2V_0)V_1V_2$。先读 $0$，答零按 $1,2$，答一按 $2,1$，第二个回答为零就停。取根的 $j=2,T=\{1\}$，(32c) 两项各 $-s^{3/2}=-8/125$，和为 $-16/125$。此处 $p_0=b+cY_0$。给定任一中心，二阶首行与异色一阶的两个交叉贡献分别为 $(1-p_0)w^2,p_0w^2$，两种方向均非零。至少要一个更早的分支位才能逆转另外一对地址。
+令 $U=(1-V_0)sN_1X_2-V_0sN_2X_1$。只在位置 $1,2$ 中均匀抽一个作为未来位并将对应项加倍。设抽后为 $U^\Omega$。同一抽样直接平方的期望是 $2\E U^2$，独立双抽交叉的期望恰为 $\E U^2$。在中心 $111$ 上两者分别为 $723/10240$ 和 $723/20480$。未在原树读取未来位的路径对 $\E U^2$ 仍贡献 $2169/65536$。
+\sub{一读与三读的弱化反例} 第 3 页两个最小见证分别满足
+\[
+ \mathcal N_\nu(f)^2-\mathcal N_{\nu_*}(f)^2=
+ \begin{cases}
+ 121/25600 & \text{随机一读，两位},\\
+ 43923/2097152000 & \text{确定三读，五位}.
+ \end{cases}
+\]
+程序核了全部 4 个一位投影格和 80 个三位投影格。未扩展到更大维数或更多参数。
+\sub{判决常数} 真根用有理区间另算。把对数输入缩放到 $[1,2]$，令 $z=(x-1)/(x+1)$，用 $2\sum_{j=0}^{31}z^{2j+1}/(2j+1)$ 夹住下端，尾项至多 $2z^{65}/[65(1-z^2)]$。根号用整数平方根外舍。第 18 至 20 页所有严格数字比较均有独立断言，程序不承担渐近证明。
+
+\clearpage\linespread{1.23}\selectfont\setlength{\parskip}{4pt plus 0.6pt}
+\pagehead{22}{原件、复算与限制}{复核依据与可读证据}
+\sub{固定基线} 只读核对 \href{https://github.com/20171806011/EM-FloatFormer/tree/333b60a777cb24769235c75572b503e2bae8fa7c/research/lv5-r304-adaptive-double-read}{原 R304 研究目录}的研究索引与固定读数附证。提交及两个文件的对象标识如下。
+\begin{flushleft}\small\ttfamily
+333b60a777cb24769235c75572b503e2bae8fa7c\\
+README.md\quad 0f00f23008509118c242189b28ee93e25b5a314b\\
+repro/audit/FIXED\_K.md\quad ad48cc3d0fc1ddfe4f19f778f6f941348818c6ec
+\end{flushleft}
+该附证下界涉及 $\max(D_0-d,D_k)$。本报告按另给的 R304-L 稿审查同一编码器零读、全读同时近优的局部代价。没有借用原模型两读最优值作为引理。
+\sub{实际原稿} 在指定云电脑以只读方式检查 \texttt{R304-L/R304-L-repro.zip}，共 1,114,270 字节，42 个成员均通过压缩校验，清单内 41 个文件散列逐一匹配。Markdown、PDF 与现有副本逐字节相同。PDF 有 84 页，正文提取可读。以下依次为压缩包、Markdown、PDF 的 SHA-256。
+\begin{flushleft}\footnotesize\ttfamily
+43e2fef13ccb0d6abc9852e875f8ee097cd96d8ebeb3c4862142da42ae7757a9\\
+678438aad159e068ad7fd07ea67332ff9d150c37352c7fe9fa0bb3bcd660f052\\
+9177ba3e72f669513e2779547cc81355cfc2d060f44218451b4b93dd50f6f2cf
+\end{flushleft}
+{\small\begin{tabularx}{\linewidth}{@{}p{38mm}p{36mm}X@{}}
+\toprule
+\strong{原稿位置}&\strong{Markdown 行}&\strong{复核对应页}\\
+\midrule
+第 8.5 节&1158 至 1294&第 6 至 10、13 至 14 页\\
+第 8.6 节&1296 至 1445&第 4 至 16 页\\
+(32c)、(32d)、(32e)&1352、1402、1423&第 4、9 至 10 页\\
+第 4.1、6、8.4 节&223 至 245、380 至 574、1098 至 1155&第 15 至 20 页\\
+\bottomrule
+\end{tabularx}}
+\sub{复算} 配套包内执行 \texttt{python3 -B check84.py}，可选参数 \texttt{--source} 后接原压缩包路径。只用标准库。日志 \texttt{verify84.txt} 保存原包核对、分数等式及真根区间。指定云电脑运行于 Linux x86\_64、Python 3.12.16。带原包的一次记录为核心段墙钟 0.09952 秒，进程用户及系统各 0.12604、0.03656 秒，峰值驻留 16,728 KiB。墙钟自参数解析后计，进程时间含启动。排版另计，见随包记录。
+\sub{限制} 实算仅含微型有限表与严格区间，并未穷举增长深度树。无速率结论及抽样加强来自本报告的数学论证，未经形式化验证。未改原件、未改主仓、未使用外部算力或另派研究任务。仅涉及抽象二元模型。
+
+\bookbody
+\pagehead{23}{独立附证，原深度检查}{只查原深度时，何种速率仍然足够}
+\sub{扩一小段预算} 对 $1\le u\le m$，记 $M=m+u$。存在只依赖 $a,b$ 的 $C\ge e$，使
+\[
+ \boxed{\ \zeta_{m+u}\le C^u\zeta_m+
+             \big(C\sqrt{u/m}\big)^u.\ } \tag{辛}
+\]
+当 $C\sqrt{u/m}\ge1$ 时右边平凡。以下证明其余情形。固定任意深度 $M$ 的无重复树，叶后补独立虚拟偏置 $a$ 回答至 $M$ 步，不改变原记录的总变差。先给中心并按原树运行。对真实步骤 $i$ 的实际回答 $v$，记
+\[
+ Z_i=\frac{\Pr_{\pi}(v\mid\text{前缀})}{\Pr_{\Q}(v\mid Y,\text{前缀})}-1 .
+\]
+虚拟步置零。它们是有界鞅差，$|Z_i|\le1/b$。令 $E_d(j)$ 为前 $j$ 个 $Z_i$ 的 $d$ 次初等对称和，$E_0=1$。由 $E_d(j)=E_d(j-1)+Z_jE_{d-1}(j-1)$ 的交叉均值为零，归纳得
+$\|E_d(M)\|_2\le b^{-d}\binom Md^{1/2}$。
+\sub{等量跳读} 在 $M$ 个时刻均匀选 $s$ 个，遇到时不查物理地址，改用独立偏置 $a$ 的回答，后续地址按新前缀决定。令 $P_s$ 为模拟记录律。$s\ge u$ 时只需 $m$ 读，在 $\pi$ 下仍为原记录律 $\Pi$，故 $\TV(P_s,\Pi)\le\zeta_m$。在给定中心的原记录律下，修改的似然比先对跳读集合平均，恰为
+\[
+ L_s=\sum_{d=0}^{s}\frac{\binom{s}{d}}{\binom Md}E_d(M).
+\]
+这是把被跳时刻的 $(1+Z_i)$ 相乘展开。取 $s=u,\ldots,2u-1$ 插值到零，权重绝对和至多 $(8e)^u$，由等距节点拉格朗日分母的两个阶乘即得。$d<u$ 的项精确匹配。其余各项二范数至多
+\[
+ \left(\frac{2u}{M}\right)^d b^{-d}(eM/d)^{d/2}
+ \le\big(2\sqrt e\,b^{-1}\sqrt{u/M}\big)^d .
+\]
+取 $C$ 足够大，几何尾和乘插值权重至多 $(C\sqrt{u/m})^u$。对任一事件积分并解除中心条件，常数项权重和为一，得 (辛)。
+\sub{后果} 若 $m\to\infty$ 且 $\ln(1/\zeta_m)/\ln m\to\infty$，取 $u$ 为 $\min\{m/(e C)^2,\ln(1/\zeta_m)/(2\ln C)\}$ 的整数部分。则 $u/\ln m\to\infty,\ \zeta_{m+u}\le2e^{-u}$，由 (甲$'$) 得范数差趋零。若 $\zeta_m=0$，可取 $u$ 正比于 $m$，再取 $r$ 为充分小常数乘 $\sqrt m$ 的整数部分，范数差为 $O(m^{-1/4})$。这与第 3 页的有限非零见证相容。
+
+\label{lastpage}
+\end{document}

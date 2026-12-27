@@ -1,0 +1,1910 @@
+% !TeX program = xelatex
+% emff-paired-transfer-20261226-g06-v2
+% 本文件独立可编辑。用 XeLaTeX 编译两遍。依赖 TeX Live 与 Noto Serif/Sans CJK SC。
+% 图形由 TikZ 原地绘制。所有正文、公式、书目、页码和复算说明均内嵌。
+\documentclass[11pt,a4paper]{article}
+\usepackage[paper=a4paper,left=22mm,right=21mm,top=23mm,bottom=22mm,headheight=24pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,fancyhdr,tikz,xcolor,fontspec,unicode-math}
+\usepackage[unicode,colorlinks=true,linkcolor=deep,urlcolor=teal,bookmarksopen=true]{hyperref}
+\definecolor{deep}{HTML}{142F46}
+\definecolor{ink}{HTML}{152D3D}
+\definecolor{teal}{HTML}{006D67}
+\definecolor{warm}{HTML}{A13D22}
+\definecolor{muted}{HTML}{466070}
+\definecolor{pale}{HTML}{E6F3F0}
+\definecolor{sand}{HTML}{FBEEE6}
+\definecolor{soft}{HTML}{EFF4F7}
+\definecolor{hair}{HTML}{B7CBD0}
+\hypersetup{pdftitle={平局集与最优风险},pdfauthor={G06 数学研究},pdfsubject={双变量矩形积分的最优变分表示与配对证书},pdfkeywords={混合差分，最优恢复，极小极大风险，光滑延拓}}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{
+\setmainfont{NotoSerifCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont={NotoSerifCJK-Bold.ttc},BoldFeatures={FontIndex=2}]
+\setsansfont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont={NotoSansCJK-Bold.ttc},BoldFeatures={FontIndex=2}]
+}{
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+}
+\setmonofont{Latin Modern Mono}
+\setmathfont{Latin Modern Math}
+\newfontfamily\latin{Latin Modern Roman}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1.0pt minus .10pt
+\renewcommand{\normalsize}{\fontsize{11.4pt}{18.5pt}\selectfont
+\abovedisplayskip=5pt plus 2pt minus 1pt\belowdisplayskip=5pt plus 2pt minus 1pt
+\abovedisplayshortskip=3pt plus 2pt\belowdisplayshortskip=4pt plus 2pt}
+\normalsize
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.7pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.23}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\newcommand{\ID}{emff-paired-transfer-20261226-g06-v2}
+\newcommand{\marksection}{数学研究}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\fontsize{8.5pt}{11pt}\selectfont\color{teal}\bfseries G06\quad 双变量函数的可识别性}
+\fancyhead[R]{\sffamily\fontsize{8.5pt}{11pt}\selectfont\color{muted}\marksection}
+\fancyfoot[L]{\ttfamily\fontsize{9.5pt}{11pt}\selectfont\color{muted}\ID}
+\fancyfoot[R]{\sffamily\fontsize{9.3pt}{11pt}\selectfont\color{teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.36pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height \headrulewidth\hfill}}
+\newcommand{\hd}[3]{\clearpage\renewcommand{\marksection}{#1}\pdfbookmark[1]{#2　#3}{part#2}
+{\sffamily\fontsize{10pt}{14pt}\selectfont\bfseries\color{teal}#2\quad #1\par}
+{\sffamily\fontsize{19.3pt}{25pt}\selectfont\bfseries\color{deep}#3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\fontsize{12.2pt}{16.5pt}\selectfont\color{teal}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{deep}#1}\enspace}
+\newcommand{\crit}[1]{{\sffamily\bfseries\color{warm}#1}}
+\newcommand{\mini}[1]{{\sffamily\fontsize{9.2pt}{13.5pt}\selectfont\color{muted}#1\par}}
+\newcommand{\call}[2][pale]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength{\parskip}{3pt}\color{deep}#2\end{minipage}}\par\endgroup\vspace{1pt}}
+\newcommand{\refn}[1]{{\sffamily\small\color{teal}[#1]}}
+\newcommand{\qed}{\hfill\(\square\)}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\bnd}{\partial}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\Rd}{R_{\mathrm{det}}}
+\newcommand{\Rr}{R_{\mathrm{rnd}}}
+\newcommand{\mm}{\mathop{\mathrm{ess\,sup}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dif}{\Delta}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\br}[1]{\left[#1\right]}
+\newcommand{\pp}[1]{\left(#1\right)}
+\newcommand{\pa}{\par\vspace{1pt}}
+\newcommand{\tff}[1]{\text{\sffamily #1}}
+\newcommand{\lightline}{\par{\color{hair}\hrule height .45pt}\par}
+\newcommand{\bibl}[4]{\par\begingroup\setlength{\hangindent}{18pt}\hangafter=1
+{\sffamily\bfseries\color{teal}[#1]}\enspace{\latin #2. \href{#3}{#4}.}\par\endgroup}
+\newcommand{\newp}[3]{\clearpage\renewcommand{\marksection}{#1}\pdfbookmark[1]{#2　#3}{new#2}
+{\sffamily\fontsize{10pt}{14pt}\selectfont\bfseries\color{teal}#2\quad #1\par}
+{\sffamily\fontsize{19.3pt}{25pt}\selectfont\bfseries\color{deep}#3\par}\vspace{2pt}}
+\newcommand{\setH}{\mathcal H}
+\newcommand{\setG}{\mathcal G}
+\newcommand{\ltie}{\mathcal L}
+\newcommand{\opt}{R(t)}
+\newcommand{\fa}{\tfrac12}
+\newcommand{\Wmass}{|W_t|}
+\newcommand{\tone}{t_{-}}
+\newcommand{\ttwo}{t_{+}}
+\newcommand{\dmu}{\dd z}
+\newcommand{\fbar}{\overline f}
+\newcommand{\pmax}{\mathcal P}
+\newcommand{\sqi}{\sqrt{2}}
+\newcommand{\qa}{\mathsf A}
+\newcommand{\qb}{\mathsf B}
+\begin{document}
+\color{ink}
+\thispagestyle{empty}\pdfbookmark[0]{续稿　平局集与最优风险}{root2}
+{\color{teal}\sffamily\bfseries\fontsize{10pt}{14pt}\selectfont G06\quad 数学研究续稿\hfill 2026 年 12 月 26 日}\par
+\vspace{2pt}{\color{teal}\hrule height 1.4pt}\vspace{14pt}
+{\sffamily\bfseries\color{deep}\fontsize{26pt}{33pt}\selectfont 平局集与最优风险\par}
+{\sffamily\color{muted}\fontsize{13pt}{19pt}\selectfont 双变量矩形积分的最优变分表示与可复核的配对证书\par}
+\vspace{6pt}
+\call{\lead{主结论}在完整零轴、右上角为零、混合界为一的单位方形上，随机化最优风险具有取到最大值的对偶表示。任意给定精度，都存在一个保证终止的有理数上下界算法。证明允许阈值等值集占正面积，并覆盖所有实数阈值。}
+\sub{首稿遗留的 \(19/50\) 阈值}
+用两份互为转置的候选给出下界。一条只取三种判正概率的规则给出上界，因而首稿的数值判别有了肯定答案。
+\[
+ \boxed{0.06346962115940<R(19/50)<0.06346962438982<0.06346965.}
+\]
+\begin{center}
+\begin{tikzpicture}[x=10.7cm,y=1cm]
+\draw[hair,line width=1.4pt] (0,0)--(1,0);
+\draw[teal,line width=4pt] (.03865,0)--(.13946,0);
+\draw[warm,line width=1pt] (.9375,-.13)--(.9375,.38)node[above,text=warm,font=\small,anchor=south east]{首稿判别点 \(0.06346965\)};
+\draw[teal] (.03865,.02)--(.03865,.42)node[above,anchor=south west,font=\small]{新下界};
+\draw[teal] (.13946,-.02)--(.13946,-.38)node[below,anchor=north west,font=\small]{新上界};
+\node[below,font=\small,text=muted] at (.94,-.35){已排除};
+\end{tikzpicture}
+\end{center}
+\mini{图 S1\quad 横轴放大 \(0.063469620\) 至 \(0.063469652\) 这一段。两端证书相差约 \(3.23\times10^{-9}\)，不足首稿差距的 \(0.754\%\)。第 28 页给出有理区间，第 30 页证明三次首项，第 31 页排除两端取等。}
+\sub{决定结论的三个结构}
+\begin{tabularx}{\linewidth}{@{}p{3.25cm}X@{}}
+\toprule
+\lead{结构}&\lead{结果}\\\midrule
+等值集上的扰动 & 等值集上混合导数几乎处处为零。限制积分算子的像稠密，所以可把任意指定的平局符号在测度意义下逼成严格符号。\\
+最坏概率混合 & 一个位置上，两类严格判别的概率若都不超过一半，就能以平局补齐。这个条件准确刻画何时达到歧义面积的一半。\\
+切片的面积转移 & 固定一侧纵坐标后，另一侧横坐标固定。不利标签差的长度受一条质量尾界控制。这个关系给出第 23–28 页的显式规则。\\
+\bottomrule
+\end{tabularx}
+\vfill
+\mini{前 32 页为续稿。附录 A 收入首稿全文，保留原证明、图表、书目与当时的计量记录。附录内的页码引用按 A 字头阅读。}
+{\ttfamily\small\color{muted}\ID\hfill v2}
+\newp{对象与验收}{01}{问题的量词和已完成的范围}
+令 \(Q=[0,1]^2\) 带均匀面积测度，\(z=(x,y)\)，\(p=xy\)，\(P_z=[0,x]\times[0,y]\)。所有函数与规则均取可测版本。考虑
+\[
+ \setH=\{h\in L^\infty(Q): |h|\le1,\ \int_Q h=0\},\qquad
+ g(z)=Th(z)=\int_{P_z}h,\qquad \setG=T\setH .
+\]
+不等式对 \(h\) 按几乎处处理解。\(g\) 连续，两轴和右上角均为零。给定实阈值 \(t\)，令 \(D_g(z)=\ind\{g(z)\ge t\}\)。规则 \(q(z)\in[0,1]\) 表示判正概率。任务是求
+\[
+ R(t)=\inf_{0\le q\le1}\ \sup_{g\in\setG}
+ \int_Q [q(1-D_g)+(1-q)D_g]\dmu .\tag{S1}
+\]
+一个候选必须覆盖整个积分。记 \(m=(1+h)/2\)，则 \(0\le m\le1,\int m=1/2\)，并有
+\[
+ g(z)=2\int_{P_z}m-p,\qquad
+ g(z)\ge t\iff\int_Q|\ind_{P_z}-m|\le1/2-t .
+\]
+这把正类解释为同一密度附近的一族矩形。由 \(|g(z)|\le\min(p,1-p)\)，对 \(0<t<1/2\)，只有 \(W_t=\{t\le p\le1-t\}\) 可能为正类。常数零给出全负类，单格界保证 \(W_t\) 内逐点能判正。
+\sub{验收索引}
+\begingroup\fontsize{10.5pt}{15.5pt}\selectfont\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}p{4.25cm}Xp{1.6cm}@{}}
+\toprule
+验收项 & 证据与精确范围 & 结论\\\midrule
+完整轴值、光滑反例、次序 & 附录 A2–A6 含量词、概率下界与明确的仿射映射。 & 达标\\
+混合差分、曲率、网格与人工表 & 附录 A3、A7–A11。完整轴值加混合界下，九个节点最坏半径 \(5M/16\)。 & 达标\\
+\(19/50\) 的精确值或任意精化 & 第 3–9 页给出有最大元的变分等式、两面收敛和可检验停止条件。 & 达标\\
+原对偶证书及不可达性 & 第 10、17–28、31 页给出三点证书、配对见证和严格性证明。 & 达标\\
+推广阈值与适用条件 & 第 6、11–19、29–30 页包含全实轴表示与若干区间上的显式解及反证。 & 达标\\
+首稿附加数值判别 & 第 28 页证明 \(R(19/50)<0.06346965\)。 & 达标\\
+独立审查及模型用量回执 & 进行了内部复算。未取得独立审查或服务端推理遥测。 & 未核实\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\mini{本文仅研究抽象数学。日期、资源和文件版本见第 32 页。附录 A22 的待解说明属于首稿当时的状态。}
+\newp{平局集}{02}{等值集上有足够的扰动方向}
+一致逼近得分并不自动给出标签逼近。以 \(t=19/50\) 为例，取 \(s=5/8,\ r=3/4\)。在 \([0,s]^2\) 上令 \(h=t/s^2\)，在 \(Q\setminus[0,r]^2\) 上令 \(h=-t/(1-r^2)\)，其余处为零。两常数绝对值小于一，总积分为零，\(Th=t\) 却覆盖整个 \([s,r]^2\)。把 \(h\) 乘以 \(1-\epsilon\) 就能令这一正面积区域的标签全部改变。
+
+\sub{引理 S1\quad 两次使用一维局部性}
+设 \(Z=\{z:Th(z)=t\}\)。则 \(h=0\) 在 \(Z\) 上几乎处处成立。若 \(f\in L^2(Q)\)，还设
+\[
+ (T^* f)(u,v)=\int_u^1\int_v^1 f(x,y)\dd y\dd x .
+\]
+若 \(T^*f\) 在可测集 \(Z\) 上几乎处处等于某一常数，则 \(f=0\) 在 \(Z\) 上几乎处处成立。
+
+\lead{证明}一维绝对连续函数在其任一等值集上导数几乎处处为零。在有导数且为等值集聚点处，沿等值序列取差商即得。孤立点至多可数。先固定 \(y\)，对横向截面使用这条事实和 Fubini 定理，得
+\[
+ \partial_x Th(x,y)=\int_0^y h(x,v)\dd v=0
+ \quad\text{在 } Z\text{ 上几乎处处。}
+\]
+再固定几乎每个 \(x\)，对右边关于 \(y\) 的绝对连续原函数用同一事实，得 \(h=0\)。若一开始仅在 \(Z\) 上几乎处处取常值，就先去掉零测例外。两个积分方向反过来完全相同。\qed
+
+\sub{引理 S2\quad 保持总量的限制积分算子有稠密像}
+对任意可测 \(Z\subset Q\) 记
+\[
+ V_Z=\{v\in L^\infty(Q):v=0\text{ 于 }Q\setminus Z,\ \int_Z v=0\}.
+\]
+则 \(\{(Tv)|_Z:v\in V_Z\}\) 在 \(L^2(Z)\) 中稠密。
+
+\lead{证明}零面积时显然。若 \(f\in L^2(Z)\) 与此像正交，将它零延拓到 \(Q\)。由 Fubini 定理，\(\int_Z vT^*f=0\) 对每个 \(v\in V_Z\) 成立。对任意可测 \(B\subset Z\)，取
+\(v=\ind_B-(|B|/|Z|)\ind_Z\)，得 \(T^*f\) 在 \(Z\) 上等于其平均值，至多相差一个零测集。引理 S1 推出 \(f=0\)。正交补只有零，故像稠密。\qed
+\call[sand]{两条引理各有独立作用。第一条允许在不突破混合界的前提下改动 \(h\)。第二条保证即使 \(Z\) 没有内点，且扰动必须保持均值，积分后的符号仍可在 \(Z\) 上充分变化。}
+
+\mini{例如，在该页开头的方块上可直接用两个一维帐篷函数的导数相乘作为扰动。两个帐篷在各自区间端点为零，所以扰动总量为零，积分后在方块内部同号。引理 S2 将这种思路推广到了无法放入任何开方块的可测平局集。}
+\newp{从得分到符号}{03}{任意平局选法都能逼近成严格标签}
+\lead{定理 S3}给定 \(g=Th\in\setG\)、实阈值 \(t\) 和任意可测标记 \(D:Q\to\{0,1\}\)，要求在 \(g\ne t\) 处 \(D=\ind\{g>t\}\)。对每个 \(\varepsilon>0\)，存在同类得分 \(\widetilde g\) 及 \(\gamma>0\)，使得
+\[
+ \|\widetilde g-g\|_\infty<\varepsilon,\qquad
+ \left|\{(2D-1)(\widetilde g-t)\le\gamma\}\right|<\varepsilon .
+ \tag{S2}
+\]
+还可以要求 \(\widetilde g\) 的混合导数光滑，或者要求它只取 \(\pm1\) 且正、负面积相等。两种附加要求分别成立。
+
+\lead{证明}令 \(Z=\{g=t\}\)。按引理 S2 选 \(v\in V_Z\)，使 \(Tv\) 在 \(Z\) 上以平方积分逼近 \(2D-1\)，误差平方积分小于 \(\varepsilon/16\)。除面积小于 \(\varepsilon/4\) 的部分外，\((2D-1)Tv>1/2\) 在 \(Z\) 上成立。引理 S1 说明只需取 \(0<\lambda\|v\|_\infty<1\) 即可保证 \(h+\lambda v\) 合法。若 \(v=0\) 就略过这一限制。
+
+在 \(Z\) 外，\(\{|g-t|\le u\}\setminus Z\) 的面积随 \(u\downarrow0\) 趋于零。先使这部分小于 \(\varepsilon/4\)，再取 \(\lambda>0\) 使 \(\lambda\|Tv\|_\infty<\min(\varepsilon/2,u/2)\)。此时平局集外的好点保留至少 \(u/2\) 的余量，集内好点保留至少 \(\lambda/2\)。取更小的正数作 \(\gamma\) 即可。
+
+\lead{两种附加要求}将新密度周期延拓并用非负光滑近似单位卷积。它保持积分和上下界，在 \(L^1\) 中收敛，因而其矩形积分一致收敛。后一收敛也可先对连续周期函数验证，再用其在 \(L^1\) 中的稠密性。若要求只取两值，则用第 7 页的平衡方格逼近。两种情形都可将误差控制在原来严格余量的一半内。\qed
+\sub{精确的最坏损失}
+对 \(u\in[0,1]\) 定义
+\[
+ \ell_t(u,v)=
+ \begin{cases}
+ 1-u,&v>t,\\
+ u,&v<t,\\
+ \max(u,1-u),&v=t .
+ \end{cases}
+ \qquad \ltie_t(q,g)=\int_Q \ell_t(q(z),g(z))\dmu .
+\]
+对固定规则，在 \(Z\) 上选择令损失较大的标签。式 (S2) 允许用实际候选逼近这个损失。因此式 (S1) 中对候选的上确界恰为 \(\sup_g\ltie_t(q,g)\)。取原始等号归负时也一样。
+\mini{这里使用了面积测度。将全部概率放在右上角且 \(t=0\) 时，所有候选都在该点平局，实际标签已确定，放宽平局却会给出 \(1/2\)。这说明不能将该结论无条件用于有原子的测度。}
+\newp{原问题与对偶}{04}{最坏概率混合确实存在}
+\lead{定理 S4}在 \(\setG\) 上用一致范数，\(\pmax(\setG)\) 表示其 Borel 概率测度。令 \(\Lambda\) 在整个方形共用，写
+\[
+ p_+(z)=\Lambda\{g:g(z)\ge t\},\qquad
+ p_-(z)=\Lambda\{g:g(z)\le t\}.
+\]
+这两个概率都计入平局。精确变分等式为
+\[
+ \boxed{\displaystyle
+ R(t)=\min_{0\le q\le1}\max_{g\in\setG}\ltie_t(q,g)
+     =\max_{\Lambda\in\pmax(\setG)}
+      \underbrace{\int_Q\min\{\fa,p_+(z),p_-(z)\}\dmu}_{J_t(\Lambda)} .}
+ \tag{S3}
+\]
+左右两面都能取得最优值。光滑类与两值类的原始风险也等于此数，上式的最大元则在所示紧空间中讨论。
+
+\sub{证明一\quad 先固定一个混合}
+固定 \(\Lambda\)，在每个点把 \(\ell_t\) 取期望。所得函数在 \(q\in[0,1/2]\) 和 \([1/2,1]\) 上分别为仿射函数。在 \(q=0,1/2,1\) 处的数值依次为 \(p_+,1/2,p_-\)。三者中最小的一个可按固定次序可测选取。故 \(J_t(\Lambda)\) 正是该混合所能迫使的最小平均错误，必不超过 \(R(t)\)。
+
+反向用附录 A21 的式 (17)。那里仅用光滑绝对值及 Taylor 估计，证明任意有界二元候选类的原始风险等于所有有限混合的最小平均错误的上确界。对同一个有限混合，放宽平局后的最小平均错误只会增大。由第 4 页已证的原始风险不变性，就有 \(\sup_\Lambda J_t(\Lambda)\ge R(t)\)。
+
+\sub{证明二\quad 最大元和最小元}
+\(\setG\) 紧。任取 \(h_n\)，由 \(L^2\) 有界性可提取弱收敛子列，用指示函数测试保留界限与均值。得分逐点收敛，且有共同连续模 \(|\Delta x|+|\Delta y|\)，故一致收敛。对固定 \(q\)，被积函数关于得分上半连续，有界性给出 \(\ltie_t\) 上半连续，于是最大值取得。对 \(q\) 用 \(L^2\) 弱紧性。原始最坏损失是连续仿射泛函的上确界，故弱下半连续，规则集合弱闭且有界，最小值取得。
+
+紧度量空间上的概率序列可提取弱收敛子列 \refn{10}。对闭集 \(C\)，用 \((1-n\,d(g,C))_+\) 递减逼近指示函数，得到 \(\limsup_j\Lambda_j(C)\le\Lambda(C)\)。两种事件均闭，反向 Fatou 引理给出 \(J_t\) 上半连续，故对偶最大值也取得。\qed
+
+\mini{式 (S3) 中所说的最大元属于放宽后的混合问题。原始标签级别的有限混合只保证可逼近最优值。证书若借助平局配平，可以先用式 (S2) 转为任意精度的严格候选，再用于原问题。}
+\newp{最优值的结构}{05}{如何读一对证书，如何改变阈值}
+\sub{任何一对合法对象都给出可检验的差距}
+给定 \(q,\Lambda\)，只要证明对所有得分 \(\ltie_t(q,g)\le U\)，并算得 \(J_t(\Lambda)\ge L\)，就有 \(L\le R(t)\le U\)。当 \(L=U\) 时两者最优。反过来，最优对必满足以下两条条件。
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}
+\item \(\Lambda\) 几乎处处支持使 \(\ltie_t(q,g)=R(t)\) 的得分。否则平均值严格小于上界。
+\item 面积几乎处处，\(q(z)\) 必在第 5 页分段仿射函数的极小点集合中。否则按点改进可减小平均风险。
+\end{enumerate}
+若同时满足这两项，其中第一项的数值改为当前规则的最大损失，则平均损失既是规则上界，又是混合下界，故也充分。单独逐点求一个混合的最优应答，不能保证对所有其他候选也达到该上界。
+
+\sub{歧义面积一半的充要条件}
+设 \(0<t<1/2,\ b=1-t\)。写
+\[
+ H(t)=\fa\Wmass=\fa[p(1-\log p)]_{t}^{b}.
+\]
+式中使用均匀方形上乘积 \(xy\) 的分布函数 \(p(1-\log p)\)。由式 (S3)，\(R(t)=H(t)\) 当且仅当存在混合，使每个 \(z\in W_t\) 上
+\[
+ \Lambda\{g(z)>t\}\le\fa,\qquad \Lambda\{g(z)<t\}\le\fa . \tag{S4}
+\]
+确实，面积几乎处处的条件直接来自积分逐点达界。两个严格概率关于 \(z\) 下半连续，而 \(W_t\) 的每点均为其正面积部分的支撑点，故可加强成处处成立。这个加强使得后文可以使用零面积的边和双曲线。
+
+\sub{全实轴上的性质}
+\lead{偶性与单调性}将 \(g,q\) 换成 \(-g,1-q\)，放宽的平局损失不变，故 \(R(-t)=R(t)\)。若 \(0<t_1<t_2\)，把每个候选乘以 \(t_1/t_2\) 即在较低阈值下恢复原标签，故风险随正阈值非增。\(R(0)=1/2\)，可用零函数的平局或 \(\pm xy(1-x)(1-y)\) 验证。\(|t|\ge1/2\) 时除零面积集外标签已知，风险为零。
+
+\lead{连续性}若 \(t_n\to t\)，取固定最优规则和各 \(t_n\) 下使其损失最大的得分。由紧性提取一致收敛子列，平局处用最大损失，得 \(\limsup R(t_n)\le R(t)\)。反向取附录 A21 中任意接近最优的有限混合。逐个用式 (S2) 保留除任意小面积外的严格标签。只要阈值变化小于其共同余量，最小平均错误就只损失任意小量。故下极限也不小于 \(R(t)\)。
+\newp{有限证书}{06}{用平衡正负表逼近任意得分}
+\lead{引理 S5}对每个偶数 \(N\ge2\)，将 \(Q\) 分成 \(N^2\) 个等大方格。令 \(\mathcal B_N\) 为恰有半数格取 \(+1\)、其余取 \(-1\) 的所有表。表 \(B\) 表示逐格常数函数。则
+\[
+ \forall h\in\setH\quad\exists B\in\mathcal B_N,\qquad
+ \|Th-TB\|_\infty\le3/N .\tag{S5}
+\]
+\lead{证明}将各格内 \(m=(1+h)/2\) 的均值逐行串成 \(a_1,\ldots,a_{N^2}\)。写 \(s_j=\sum_{i\le j}a_i,\ s_0=0\)。取 \(b_j=\lfloor s_j\rfloor-\lfloor s_{j-1}\rfloor\)。因 \(0\le a_j\le1\)，\(b_j\) 是零或一，且 \(\sum b_j=N^2/2\)。令 \(B_j=2b_j-1\)。任一连续片段的两种和之差 \(|\sum (a_j-b_j)|\) 小于一。原点至任一节点的矩形至多跨 \(N\) 个行片段，得分在节点处的误差至多 \(2/N\)。
+
+\(TB\) 在每格内是四角的双线性插值。对一维 \(1\)-Lipschitz 函数，在长度 \(1/N\) 的区间上，位置比例为 \(s\) 时与线性插值的差至多 \(2s(1-s)/N\le1/(2N)\)。\(Th\) 对各坐标均为 \(1\)-Lipschitz，依次插值再加节点误差即证。\qed
+
+\sub{给定一个有理阈值区间 \(I=[l,u]\)}
+对每个 \(B\) 及每个方格 \(C\)，令 \(a_C,b_C\) 为四角 \(TB\) 的最小、最大值。等号统一留在待定一栏。允许 \(l=u\)。定义两张符号表，每项取 \(+,-,?\) 之一。
+\par\begingroup\centering\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+行的用途 & 标正 & 标负 & 其余\\\midrule
+内行，给出下界 & \(a_C>u\) & \(b_C<l\)& 待定\\
+外行，给出上界 & \(a_C-3/N>u\) & \(b_C+3/N<l\)& 待定\\
+\bottomrule
+\end{tabular}\par\endgroup
+
+\lead{无条件的附加判定}外行中若 \(\kappa_C=\min\{\max_C xy,1-\min_C xy,1/2\}<l\)，可直接标负。若 \(-\kappa_C>u\) 可直接标正。因为任一合法得分的绝对值都至多 \(\kappa_C\)。
+
+\call{内行中的已标格对该行自己的候选逐点有效。外行的逻辑是，对每个真实 \(h\) 可用式 (S5) 选出一行，其所有已标格同时正确。两类行的待定格分别按零损失和最坏标签处理，这一点不能交换。}
+
+\sub{一个可以手算的前缀例}
+四格按行给出均值 \( (3/4,1/2,1/4,1/2) \)，总和为二。累计和依次为 \(3/4,5/4,3/2,2\)，取整为 \(0,1,1,2\)，相邻作差得到 \(0,1,0,1\)。故得到两正两负的表。每个行片段只涉及两个端点的舍入误差，不随片段长度相加。这解释了为何需要按前缀取整。
+\newp{任意精度}{07}{上下界为什么一定会合}
+对 \(N^2\) 个方格取等权平均，记为 \(\langle\cdot\rangle\)。对任一行 \(\sigma\) 和规则向量 \(v\in[0,1]^{N^2}\)，记 \(f_\sigma(v)\) 为逐格损失的平均。正格取 \(1-v_C\)，负格取 \(v_C\)。内行待定格取零，外行待定格取 \(\max(v_C,1-v_C)\)。定义
+\[
+ L_N(I)=\min_v\max_{\sigma\ \text{内行}} f_\sigma(v),\qquad
+ U_N(I)=\min_v\max_{\sigma\ \text{外行}} f_\sigma(v).
+\]
+两者都是有限有理线性规划。对任意内行混合 \(\pi\)，记其正、负标记概率为 \(p_C^\pi,n_C^\pi\)。它的下界为
+\(\langle\min(p_C^\pi,n_C^\pi)\rangle\)，由逐格最小化得到。
+
+\sub{定理 S6\quad 区间包围与一致收敛}
+对所有 \(t\in I\)，有 \(L_N(I)\le R(t)\le U_N(I)\)。对任意偶数序列 \(N\to\infty\) 和任意 \(I_N\subset[-1/2,1/2]\) 且 \(|I_N|\to0\)，
+\[
+ U_N(I_N)-L_N(I_N)\longrightarrow0 .\tag{S6}
+\]
+\lead{包围性}任意可测规则取各格平均后，内行已标格上的损失保持不变，忽略其余格只会降低损失。反向将一组外行规则向量看成逐格常数规则，利用上一页的同时正确性得到上界。
+
+\lead{外行的上极限}从任意子列中再取子列，使两个区间端点都趋于 \(t_0\)。取 \(t_0\) 的最优规则 \(q\)，用逐格平均 \(q_N\) 代替。由连续函数在 \(L^1\) 中稠密及平均算子收缩，\(\|q_N-q\|_1\to0\)。选使 \(q_N\) 外行损失最大的表 \(B_N\)，由紧性再令 \(TB_N\to g\) 一致收敛。在 \(g(z)\ne t_0\) 处，包含 \(z\) 的格子最终必被正确标记，因为格径和外扩量都趋零。在等值集上，待定损失已取两种标签中的较大值。所有损失对规则均为 \(1\)-Lipschitz，可先把 \(q_N\) 换回 \(q\)，再由反向 Fatou 得上极限至多 \(\ltie_{t_0}(q,g)\le R(t_0)\)。
+
+\lead{内行的下极限}取任意 \(\varepsilon>0\)，用附录 A21 选最小平均错误大于 \(R(t_0)-\varepsilon\) 的有限原始混合。依式 (S2) 逐个获得严格余量，遗漏面积的加权平均小于 \(\varepsilon\)。再用式 (S5) 对每个新得分取一张平衡表。当 \(N\) 足够大时，除遗漏点外，整格四角都保留相同的严格符号。故任何向量的最坏内行损失至少为 \(R(t_0)-2\varepsilon\)。令 \(\varepsilon\downarrow0\)。两端沿任一子列都可这样会合，式 (S6) 成立。\qed
+
+\call[sand]{\lead{不能省掉平局证明}外行收敛时，极限得分可能在大块区域恰等于阈值。那里只有放宽后的损失能控制上极限。内行则只接受整格严格标签。两端能够相接，正是因为式 (S2) 保留了几乎全部质量上的严格余量。这里没有假定所有候选的边界带概率一致趋零。}
+\newp{构造与终止}{08}{不用黑箱求解器也能出具证书}
+\lead{有限构造}分别对内行和外行运行以下精确算术。令 \(v_1\equiv1/2\)，做 \(K=N^2\) 轮。在第 \(j\) 轮选取损失最大的行 \(\sigma_j\)。逐格令 \(s_j\) 为所选损失关于规则的斜率，正格为 \(-1\)，负格为 \(+1\)，内行待定格为零。外行待定格为 \(\operatorname{sign}(v_j-1/2)\)，平局取零。更新
+\[
+ v_{j+1}=\operatorname{clip}_{[0,1]}(v_j-s_j/N),\qquad
+ \bar v=K^{-1}\sum_{j=1}^K v_j .
+\]
+这里只计算有限表上的凸函数，投影不增距的基本原理见 \refn{11}。内行返回经验混合 \(\widehat\pi\)，每轮权重 \(1/K\)。外行返回 \(\bar v\)，再逐行检查其最大损失。这样得到原问题的一对有理证书
+\[
+ \widehat L_N=\langle\min(p_C^{\widehat\pi},n_C^{\widehat\pi})\rangle,\qquad
+ \widehat U_N=\max_{\sigma\ \text{外行}} f_\sigma(\bar v).
+\]
+
+\sub{直接证明有限求解误差}
+令 \(\|x\|^2=\langle x^2\rangle\)。对任意固定 \(v\)，由逐格凸性、截断不增距及 \(\|s_j\|^2\le1\) 得
+\[
+ f_{\sigma_j}(v_j)-f_{\sigma_j}(v)
+ \le\langle s_j(v_j-v)\rangle
+ \le\tfrac N2(\|v_j-v\|^2-\|v_{j+1}-v\|^2)+1/(2N).
+\]
+求和除以 \(K\)，用初始距离平方至多 \(1/4\)。因为每轮取最坏行，凸性给出
+\[
+ \max_\sigma f_\sigma(\bar v)
+ \le K^{-1}\sum_j f_{\sigma_j}(v_j)
+ \le \min_v K^{-1}\sum_j f_{\sigma_j}(v)+5/(8N).
+\]
+于是 \(L_N-\widehat L_N\le5/(8N)\)，\(\widehat U_N-U_N\le5/(8N)\)。这两个数只计有限问题的求解误差。式 (S6) 另行消除了从连续问题到有限表的误差。
+
+\call{\lead{停止证书}给定任何有理 \(\varepsilon>0\)，取 \(N=2,4,8,\ldots\)，有理阈值可取单点区间，可计算实数取宽度至多 \(1/N\) 的有理包围。保留历次下界最大值与上界最小值，差至多 \(\varepsilon\) 即停。上式和定理 S6 保证终止。对整个阈值轴可将 \([-1/2,1/2]\) 等分成宽至多 \(1/N\) 的区间，一致收敛保证最大差也趋零。}
+
+\mini{每层需要检查 \(\binom{N^2}{N^2/2}\) 张表。证明提供可计算性和随时可验的误差证书，没有声称这是高精度时的高效算法。本稿的窄区间来自第 17–22 页的解析构造。}
+
+\sub{如何独立检查有限证书}
+上证书只需给出一个规则向量。枚举平衡表并取对应外行的最大损失，就能复核其有效性。下证书只需列出有限个平衡表和非负有理权重。逐格累加两种已标概率并取较小者，按面积平均即可。即便两份证书来自完全不同的求法，仍可组合取交。
+\newp{有限点的联合约束}{09}{中位数给出证书，两两相容仍会失败}
+固定有限个 \(z_i\)、符号 \(s_i\in\{\pm1\}\) 与目标 \(a_i\)。对 \(\lambda_i\ge0,\sum\lambda_i=1\)，令 \(k=\sum_i\lambda_i s_i\ind_{P_i}\)，其中 \(P_i=P_{z_i}\)。则
+\[
+ \exists g\in\setG:\ s_i g(z_i)\ge a_i\ \forall i
+ \quad\Longleftrightarrow\quad
+ \forall\lambda,\quad\min_{c\in\R}\int_Q|k-c|\ge\sum_i\lambda_i a_i . \tag{S7}
+\]
+\lead{证明}对任意 \(h\in\setH\)，\(\int kh=\int(k-c)h\le\int|k-c|\)。取 \(c\) 为 \(k\) 的面积中位数，在两侧取 \(h=\operatorname{sign}(k-c)\)，等值集上补一个 \([-1,1]\) 中的常数使总积分为零，即达等号。若左边不可行，把紧凸的得分向量集与闭上正交象限 \(a+[0,\infty)^n\) 严格分离。分离法向必须非负，否则在该象限上无下界。按分量和归一化即得到违反右式的 \(\lambda\)。分离也可直接用两集合最近点之差作法向。\qed
+
+\sub{阈值 \(19/50\) 的三个有理点}
+取 \(z_1=(0.55,0.765),\ z_2=(0.62,0.62),\ z_3=(0.765,0.55)\)。三面积为 \(0.42075,0.3844,0.42075\)。令 \(n=\sum\ind_{P_i}\)。覆盖至少两次的面积为 \(2(0.341)-0.3025=0.3795\)，零次为 \(0.4561\)，故中位数为一。式 (S7) 给出
+\[
+ \sum_i g(z_i)\le\int|n-1|=1.1381<1.14=3t .
+\]
+这里及下文的有限小数按精确有理数理解。
+
+\lead{其余七种标签都严格可行}全负取 \(m=1/2\)。单正或相邻两正时，把所选矩形并集填满，剩余密度常数放在三个矩形并集之外，别处为零。对 \(101\)，在首尾交集上填满，在它们的对称差上取 \(395/473\)，别处为零。下表给出直接积分。
+\par\begingroup\centering\small\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+标签 & \(g_1\) & \(g_2\) & \(g_3\)\\\midrule
+\(100\)&0.42075&0.2976&0.18425\\
+\(010\)&0.26125&0.3844&0.26125\\
+\(110\)&0.42075&0.3844&0.26125\\
+\(101\)&0.38175&\(75079/215000\)&0.38175\\
+\bottomrule
+\end{tabular}\par\endgroup
+\mini{交换首尾给出另外两种非零标签。对三个等权原子，\(000,110,101,011\) 等权混合使每点正负各半，公平规则达到同一下界 \(1/2\)。确定规则恒负的最坏错误为 \(2/3\)，任何非全负预测的反向量都可行，故确定最优值为 \(2/3\)。最小严格余量 \(7/4000>2/4096\)，所以把每点改为以它为心、半边长 \(1/4096\) 的小方块时，这四个见证仍在整块上保持标签，均匀小方块混合的随机化风险仍为 \(1/2\)。}
+\newp{低阈值的显式解}{10}{一个折叠构造让两种候选恰好互补}
+\lead{定理 S7}令 \(K>1\) 为方程 \(K=1+2\log K\) 的唯一非平凡根。函数 \(1+2\log u-u\) 在 \(u>2\) 严格递减，由正转负。设
+\[
+ \tone=\frac1{(1+\sqrt K)^2}=0.1210450240551\ldots .
+\]
+当 \(0<t\le\tone\) 时，\(R(t)=H(t)\)。负阈值由偶性给出。证明将构造两个得分，使其在 \(W_t\) 上从不同时严格为正或同时严格为负。等权混合就满足式 (S4)。
+
+\sub{第一份候选的径向函数}
+令 \(s=1-\sqrt t,\ e=(1+s)/2,\ c=\sqrt{s-1/2}\)，则 \(s>0.65\)，且 \(k=s^2/t\ge K\)。取
+\[
+ \gamma=\frac{\log k}{k-1-\log k}\in(0,1],\qquad
+ F(p)=
+ \begin{cases}
+ p,&0\le p\le t,\\
+ t+(1+\gamma)t\log(p/t)-\gamma(p-t),&p\ge t .
+ \end{cases}
+\]
+\(F\) 一阶连续，\(F(t)=F(s^2)=t\)，在 \(p_c=(1+1/\gamma)t\) 达到唯一峰值，\(t<p_c<s^2\)。因此 \(F(p)\ge t\) 当且仅当 \(p\in[t,s^2]\)。在两个光滑段上 \(F'+pF''\) 分别等于 \(1,-\gamma\)，这是 \(F(xy)\) 的混合导数。
+
+\sub{在两条外带上折回}
+令 \(r(x)=\min(x,1+s-x)\)。先在 \(0\le y\le s\) 上取
+\[
+ g_1(x,y)=F\big(\operatorname{med}\{r(x)y,\ p_c,\ xy\}\big).
+\]
+这里 \(\operatorname{med}\) 取三个数的中位数。\(x\le e\) 时等于 \(F(xy)\)。\(x>e\) 时它是 \(F\) 在 \([r(x)y,xy]\) 上的最大值。于是对 \(xy\ge t\)，
+\[
+ g_1(x,y)\ge t\quad\Longleftrightarrow\quad r(x)y\le s^2.
+\]
+严格不等号在 \(xy>t\) 时也对应。另一带 \(x\le s\) 交换坐标，两式在重合处一致。最后在 \(x,y\ge s\) 上定义
+\[
+ g_1(x,y)=g_1(x,s)+g_1(s,y)-t-(x-s)(y-s).
+\]
+因 \(r(x),r(y)\ge s\)，两条边值均不超过 \(t\)，所以角块上 \(g_1\le t\)。又 \(g_1(1,s)=g_1(s,1)=t\)，故右上角得分为零。下一页核实混合界并给出第二个候选。
+\newp{低阈值的显式解}{11}{折痕不会引入额外的混合导数}
+\lead{第一份候选合法}在各光滑块上，\(g_1\) 取 \(F(xy),F((1+s-x)y)\)、常数或其对称式，混合导数为 \(\pm1,\pm\gamma,0\) 之一，末角块取 \(-1\)。在两段 \(F\) 拼合处一阶导数相同。在与常数拼合的双曲线上 \(F'(p_c)=0\)，故一阶导数同样相接。折线 \(x=e\) 两侧沿 \(y\) 的切向导数一致，水平线的情形对称。竖直、水平切分也可先在各矩形内验证矩形积分公式，再用边值连续性将差分相加。由此没有集中在折痕上的混合项。结合零轴和角值，\(g_1\in\setG\)。
+
+\sub{第二份候选用一个挖去方角的十字区域}
+令 \(m_2\) 是下述集合的指示函数并取 \(g_2=T(2m_2-1)\)。
+\[
+ H_2=\big([0,e]\times[0,s]\ \cup\ [0,s]\times[0,e]\big)
+          \setminus[0,c]^2 .
+\]
+面积 \(2es-s^2-c^2=s-c^2=1/2\)，故合法。若 \(y\le s,\ x,y\ge c\)，有
+\(g_2=r(x)y-2c^2\)。由于 \(2c^2=s^2-t\)，这正好与第 11 页的折叠分界相反。
+
+若有坐标小于 \(c\)，设较小者是 \(y\)。当 \(x<c\) 时得分非正，\(x\ge c\) 时 \(g_2=(r(x)-2c)y\)。因 \(c/s\le1/\sqrt2,\ e/s<\sqrt2\)，有 \(r(x)y\le ec<s^2\)。还需检验 \(g_2\le t\)。当 \(s\ge0.7\) 时 \(e-2c<0\)，因为该差严格递减。若 \(0.65<s<0.7\)，则 \(e-2c<0.85-2\sqrt{0.15}<0.08<t\)。
+
+\begin{minipage}{.34\linewidth}\centering
+\begin{tikzpicture}[x=3.6cm,y=3.6cm]
+\pgfmathsetmacro{\ssv}{1-sqrt(.1)}
+\pgfmathsetmacro{\eev}{(1+\ssv)/2}
+\pgfmathsetmacro{\ccv}{sqrt(\ssv-.5)}
+\fill[soft](0,0)rectangle(1,1);
+\fill[teal!25](\ccv,0)--(\eev,0)--(\eev,\ssv)--(\ssv,\ssv)--(\ssv,\eev)--(0,\eev)--(0,\ccv)--(\ccv,\ccv)--cycle;
+\draw[teal,line width=.9pt](\ccv,0)--(\eev,0)--(\eev,\ssv)--(\ssv,\ssv)--(\ssv,\eev)--(0,\eev)--(0,\ccv)--(\ccv,\ccv)--cycle;
+\draw[muted] (0,0)rectangle(1,1);
+\draw[warm,dashed](\ssv,1)--(\ssv,\ssv)--(1,\ssv);
+\node[below]at (\ccv,0){\(c\)};\node[below]at (\eev,0){\(e\)};
+\node[left]at (0,\ssv){\(s\)};\node[text=teal]at (.55,.52){\(H_2\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.64\linewidth}
+\lead{右上角}写 \(u=x-s,v=y-s,d=1-s\)。直接积分得
+\[
+ \begin{aligned}
+ g_2-t&=s[\min(u,d-u)\\
+ &\quad+\min(v,d-v)]-uv .
+ \end{aligned}
+\]
+若 \(u\le d/2\)，用 \(su\ge uv\)，另一侧对称。两者都大于 \(d/2\) 时 \(g_2=1-xy\ge t\) 在 \(W_t\) 上成立。
+\end{minipage}
+\mini{图 S2\quad \(t=1/10\) 的 \(H_2\)。右上虚线标出最后一个角块。方块内外均已核实式 (S4)，两候选各占一半，定理 S7 得证。此例 \(R(1/10)\) 约为 \(0.3322829774\)。}
+
+\call{\lead{在一条外带上手算}取 \(t=1/10\)，则 \(s=1-\sqrt{1/10},\ e=(1+s)/2\)。在 \(x=1\) 上有 \(r(1)=s\)。当 \(c<y<s\) 时，\(g_2(1,y)=sy-2c^2<t\)，而 \(g_1(1,y)>t\)。在 \(y=s\) 处两者都取阈值，在 \(s<y<b\) 的外边上，第二个得分转到正类。平局按原约定归正，可用式 (S2) 处理其极限。}
+\newp{等号的刚性}{12}{达到一半歧义面积会迫使什么}
+\lead{定理 S8}若 \(0<t<1/2\) 且 \(R(t)=H(t)\)，那么任一达到式 (S3) 的混合均可分成质量各半的两组。对第一组 \(\qa\)，几乎每个候选的 \(m\) 在 \(\{uv\le t\}\) 上几乎处处等于一。第二组 \(\qb\) 的 \(m\) 几乎处处支撑在 \([0,b]^2\) 内。这里 \(b=1-t\)。
+
+\sub{第一步\quad 两个极端面积锁定了同一批候选}
+当 \(xy=t\) 时，正类要求 \(m=1\) 几乎处处覆盖 \(P_z\)。当 \(xy=b\) 时，正类要求 \(m\) 的全部质量落在 \(P_z\)。这两种事件各有至少一半的概率，由式 (S4) 可知。
+
+对 \((1,t)\)、\((t,1)\)，相应事件都与高层点 \((\sqrt b,\sqrt b)\) 的事件互斥，因为矩形有一块正面积伸出高层矩形。故这两个低层事件模零相同，概率恰为一半。称其共同组为 \(\qa\)，补组为 \(\qb\)。取高层双曲线 \(xy=b\) 上任意内部点，其事件同样只能属于 \(\qb\)，故与 \(\qb\) 模零一致。只取可数稠密的点，再用得分连续性，就知第二组全体质量落在这些矩形的交 \([0,b]^2\) 内。于是低层上 \(x>b\) 或 \(y>b\) 的点只能由第一组覆盖，且几乎处处的第一组候选都同时覆盖这两段。这里再次只需可数稠密点。
+
+\sub{第二步\quad 把一条双曲线的接触集移向内侧}
+写 \(I_p=[-S(p),S(p)]\)，其中 \(S(p)=-\frac12\log p\)。令
+\[
+ z(p,r)=(\sqrt p\,e^r,\sqrt p\,e^{-r}),\qquad
+ K_g=\{r\in I_t:g(z(t,r))=t\}.
+\]
+这是闭集，第一组的 \(K_g\) 含两端的一段区间。取 \(a>0\) 趋于零，置 \(p=t e^{2a}\)，令 \(E_g(a)=\{r\in I_p:g(z(p,r))>t\}\)，并记
+\[
+ \Delta_g(a)=|E_g(a)|-|K_g\cap I_p| .
+\]
+此处竖线为长度。式 (S4) 给出 \(\int\Delta_g(a)\dd\Lambda(g)\le0\)，因为新片的严格正概率至多一半，原片的接触概率至少一半。
+
+\call{下一页证明，对每个候选 \(\liminf_{a\downarrow0}\Delta_g(a)/a\ge0\)，负部还有共同常数上界。若第一组候选的接触集有缺口，则下极限严格为正。由 Fatou 引理，这种缺口只能发生在零概率的候选上。整个低层双曲线所覆盖的矩形并集正是 \(\{uv\le t\}\)，由可数稠密点覆盖到零面积误差即得定理。}
+
+\mini{可测性可以直接核实。求长度时，接触与严格超阈值的指示函数都对 \((g,r)\) 联合可测。用 Fubini 得到长度关于 \(g\) 可测。接触集是否填满整个区间，可用可数稠密点上的等式来检验。}
+\newp{等号的刚性}{13}{任意闭接触集都只损失低阶长度}
+固定 \(g\)，简记 \(K=K_g\)。若 \(r\in K\cap I_p\)，原矩形质量恰为 \(t\)。再取与 \(r\) 相距 \(d\) 的另一接触点。把其矩形与新矩形 \(P_{z(p,r)}\) 相交，再扣掉原矩形内的部分，额外保证的质量为
+\[
+ t(e^a-1)\,\omega_a(d),\qquad
+ \omega_a(d)=
+ \begin{cases}
+ (1-e^{-d})/(e^a-1),&0\le d\le a,\\
+ e^{-d},&d\ge a .
+ \end{cases}
+\]
+这是把两个较短边长相乘所得。左右各取一个接触点时，两块额外面积互不相交，一块在原矩形上方，另一块在右方。两权重之和严格大于 \((1+e^a)/2\)，就有额外质量大于 \((p-t)/2\)，因而新点严格判正。
+
+\sub{丢失长度为 \(o(a)\)，允许无穷多个缺口}
+将 \(I_t\) 分成有限个长度不超过 \(1/4\) 的闭区间，重复端点不影响长度。每段与 \(K\) 的非空交集有首末点。段内接触点若距首末点均至少 \(a\)，两权重之和至少 \(2e^{-1/4}\)，对小 \(a\) 足够。因此每段最多丢失 \(2a\)，得到与 \(g\) 无关的统一界。
+
+再看首点 \(\alpha\) 右侧长度 \(a\) 内。若首点孤立，充分小时没有正长度可丢失。否则固定 \(0<\varepsilon<1\)，在它右边挑选一个距离小于 \(\varepsilon/4\) 的固定接触点。对 \(\alpha+\varepsilon a\le r\le\alpha+a\) 的接触点，充分小的 \(a\) 下，右侧权重至少 \(e^{-\varepsilon/4}\)，左侧权重至少 \((1-e^{-\varepsilon a})/(e^a-1)\to\varepsilon\)。两者之和的下极限大于一。故只可能丢失 \(\varepsilon a\)，末点同理。先对有限段求和再令 \(\varepsilon\downarrow0\)，得 \(|(K\cap I_p)\setminus E_g(a)|=o(a)\)。
+
+\sub{第一组若有缺口，必新增一阶长度}
+取集合 \(K\) 上长度测度的支撑 \(K'\subset K\)，它与 \(K\) 只差零长度。若 \(K\ne I_t\) 且含两端区间，则 \(K'\) 有内部缺口。取缺口左端 \(\xi\)，左侧有任意近的接触点，右侧至少有最右端这个接触点。选左点距 \(\xi\) 小于 \(t/4\)，右侧权重至少 \(e^{-2S(t)}=t\)。于是充分小的 \(a\) 下，两权重和比所需值至少多 \(t/2\)。在 \(r=\xi\) 处，得分超过 \(t\) 至少 \(t^2a\)。
+
+沿 \(r\) 的 Lipschitz 常数至多二，因为 \(x+y\le2\)。故缺口内至少长 \(t^2a/4\) 的一段严格判正。除掉前面证明的 \(o(a)\) 丢失量，下极限仍严格为正。结合第 13 页的积分论证，定理 S8 得证。\qed
+
+\mini{最后一步不要求每个候选都有统一大小的缺口。可沿任意趋于零的正数列应用 Fatou，引理中共同负部界只由固定长度的粗分段数决定。这也避免了将逐个候选的极限误当作一致极限。}
+\newp{一半歧义面积的禁止区间}{14}{低层填满以后，两条边会发生冲突}
+\lead{定理 S9}凡 \(T\le t<1/2\)，\(T=0.1243\)，均有 \(R(t)<H(t)\)。配合定理 S7，半面积公式在正阈值上只剩 \((\tone,0.1243)\) 内的适用情况未定。没有假定该性质只会切换一次。
+
+\lead{反设等号}按定理 S8 分组。以后用 \(\qa,\qb\) 表示两组条件分布在紧得分空间中的支撑。所有由闭条件给出的几乎处处结论在支撑上都成立。若某一点上 \(\qa\) 的全部得分都严格大于 \(t\)，则 \(\qb\) 的全部得分至多为 \(t\)，因为任一严格例外都有正的条件概率，违反式 (S4)。两组及两个严格符号均可互换。
+
+第一组填满的面积为 \(t(1-\log t)\le1/2\)，故 \(t<0.19\)。当 \(p=xy\ge t\) 时，填满区域在 \(P_z\) 内面积为 \(t+t\log(p/t)\)，在其外的面积为 \(-t\log p\)。故每个 \(g\in\qa\) 都满足
+\[
+ 2t+2t\log(p/t)-p\ \le\ g(z)\ \le\ 1-p+2t\log p . \tag{S8}
+\]
+令 \(k_0=3.51286<K,\ L=k_0T\)。左式在 \(t<p\le L\) 严格大于 \(t\)。所以 \(\qb\) 的所有候选在 \(p\le L\) 上都至多为 \(t\)，含 \(p\le t\) 时的平凡界。
+
+\sub{选取第一组在两条外边上最后能到的点}
+令 \(d\) 为使 \(g(1,d)\ge t\) 或 \(g(d,1)\ge t\) 的最大坐标，允许 \(g\) 遍历 \(\qa\)。紧性保证取到。交换坐标后可固定 \(g_*\in\qa\) 使 \(g_*(1,d)\ge t\)。式 (S8) 右端给出 \(d<0.82913\)，因为在该点用 \(T\) 代入已小于 \(T\)，其后关于 \(p\) 严格递减，增大 \(t\) 也只会降低右端。另有 \(d<b\)，因为在 \(p=b\) 右端严格小于 \(t\)，更高时由单点界排除。
+
+故每个 \(f\in\qb\) 在 \((1,d),(d,1)\) 都至少为 \(t\)，只需从 \(d<y<b\) 取极限。对任一合法得分 \(v\) 有
+\[
+ v(1,y)+v(x,1)-v(x,y)\le(1-x)(1-y), \tag{S9}
+\]
+由右上矩形的积分下界和 \(v(1,1)=0\) 即得。若 \(d\le\sqrt L\)，在 \(\sqrt L\) 的两条边值同样至少为 \(t\)。于是 \(f(\sqrt L,\sqrt L)\ge2t-(1-\sqrt L)^2>t\)，矛盾。故 \(d>\sqrt L\)。
+\call{由式 (S9)，\(f(d,d)\ge2t-(1-d)^2\)。由 \(p=L\) 上的上界又有 \(f(d,d)\le t+d^2-L\)。因此 \(G=d^2+(1-d)^2-T\ge L\)，进而 \(0.674<d<0.82913\)。}
+\newp{一半歧义面积的禁止区间}{15}{把反证的最后一步变成有理证书}
+定义
+\[
+ a=\frac{d+(1+k_0)T-1}{2d-1},\qquad r=G/d,\qquad G=d^2+(1-d)^2-T .
+\]
+有 \(L/d<a\le d,\ L/d\le r<d\)。事实上 \(a\) 解 \(da+(1-d)(1-a)=L+T\)。在 \(a=L/d\) 代入左端严格较小，因为 \((1-d)(1-L/d)\le(1-\sqrt L)^2<T\)。在 \(a=d\) 代入则由 \(G\ge L\) 得反向界。
+
+\lead{迫使另一条边判正}对 \(L/d<y<a\)，由 \(f(d,y)\le t+dy-L\) 和 \(f(d,1)\ge t\)，将式 (S9) 用于两条边中相应的一对，得
+\[
+ f(1,y)\le dy-L+(1-d)(1-y)<T .
+\]
+坐标互换亦然。因此由两组概率各半，在极限处 \(g_*(a,1)\ge t\)。结合 \(g_*(1,d)\ge t\)，得 \(g_*(a,d)\ge2t-(1-a)(1-d)>t\)。
+
+\lead{迫使内部判负或平局}对 \(r<x\le d\)，每个 \(f\in\qb\) 都有
+\(f(x,d)\ge2t-(1-d)^2-d(d-x)>t\)。所以 \(g_*(x,d)\le t\)，由连续性在 \(r\) 也成立。必有 \(a<r\)。然而 \(g_*\) 的密度在 \(uv\le t\) 取满，且 \(ad>L>t\)，故从 \(a\) 移到 \(r\) 时
+\[
+ 0\ge g_*(r,d)-t
+ \ge T-(1-a)(1-d)-d(r-a)+2T\log(r/a).
+\]
+用 \(\log z\ge2(z-1)/(z+1)\) 对 \(z\ge1\) 的下界，可由求导验证。令 \(X=2d-1,\ Y=d+(1+k_0)T-1\)。所得下界乘正数 \(X(GX+dY)\) 后为
+\[
+ P(d)=[(T-1+d-G)X+Y](GX+dY)+4TX(GX-dY).
+\]
+
+\call{\lead{六次多项式的正性}置 \(d=0.674+0.15513\,w\)，\(w\in[0,1]\)，写 \(P=\sum_{i=0}^6 b_i\binom6i w^i(1-w)^{6-i}\)。有理复算得到 \(10^9 b_i\) 向下取整依次为
+\[
+ 2882468,\ 2947731,\ 3111311,\ 3351126,\ 3449376,\ 2802314,\ 7029 .
+\]
+基函数非负且和为一 \refn{12}。故下界严格为正，矛盾，定理 S9 得证。\qed}
+\mini{手算时，若幂基系数为 \(c_j\)，则 \(b_i=\sum_{j\le i}c_j\binom ij/\binom6j\)。复算程序用七个点精确恢复幂基，再在八个不同点逐一验证两个多项式相同。这里依靠次数界给出了恒等证明。}
+\newp{中高阈值的上界}{16}{配对切片规则何时已经最优}
+以下限于 \(1/3\le t<1/2\)，记 \(b=1-t,\ t_*=(3-\sqrt5)/2\)。用第 13 页的 \((p,r)\) 坐标，面积元为 \(\dd p\dd r\)。为了与首稿接续，以下 \(K_p\) 表示抛币带，与第 13 页的低层接触集 \(K_g\) 区分。设
+\[
+ D(p)=\fa\log\frac{p(1-p)}{t^2},\quad S(p)=-\fa\log p,\quad
+ V(p)=\fa\log(p/t)-\frac{p-1/2}{2t}.
+\]
+在 \([t,b]\) 上 \(V(p)+V(1-p)=D(p)\)，\(V\) 递减，\(0<V(p)<S(p)\)。后一结论也由附录 A14 中 \(Y(p)<X(p)<1\) 得到。定义
+\[
+ B(t)=b\log(b/t)-(b-t),\qquad U(t)=\int_t^b\min\{D(p),S(p)\}\dd p .
+\]
+\lead{定理 S10}第一行是首稿的显式解，第二行把首稿在单一阈值的严格性推广到整个下段。
+\[
+ \begin{array}{ll}
+ t_*\le t<1/2 &: \quad R(t)=U(t)=B(t),\\
+ 1/3\le t<t_* &: \quad R(t)<U(t)<B(t).
+ \end{array} \tag{S10}
+\]
+
+\sub{作为对照的规则和它的准确最坏风险}
+令 \(a_p=(D(p)-S(1-p))_+\)，\(K_p=[-a_p,a_p]\) 当 \(a_p>0\)，否则 \(K_p=\varnothing\)。规则 \(q_0\) 在 \(K_p\) 内公平抛币，其他地方恒负。附录 A12–A13 的证明给出上界 \(U(t)\)。要点是若 \(p,1-p\) 两片各有正类点，它们的 \(r\) 距离必不超过 \(D(p)\)。加上中心带 \(K_p\) 后仍然如此，故两个扩充切片的长度和至多 \(2D(p)\)。空片情形的同片直径估计见附录 A13。
+
+附录 A14 的候选使正类切片恰为 \([-V(p),V(p)]\)，严格包含每个非空 \(K_p\)，因为 \(D(p)-S(1-p)<V(p)\)。所以其损失等于
+\[
+ B(t)-\int_t^b a_p\dd p=U(t).
+\]
+因而上界确实是这条规则的最坏值。若 \(t\ge t_*\)，附录 A14–A15 的两次反向缩放给出互不重叠到零面积的两个正类集合，各自面积为 \(B(t)\)。两者等权配合恒负规则，原对偶取等。
+
+\mini{若 \(t<t_*\)，则 \(b^2>t\)。函数 \(p^2(1-p)\) 在 \([t,b]\) 严格递增，在右端大于 \(t^2\)，故 \(D>S\) 的区域有正长度，\(U<B\)。接下来证明 \(q_0\) 仍可严格改进。}
+\newp{等号端点的传播}{17}{两条障碍曲线替代中间空带的假设}
+设 \(1/3\le t<t_*\)，令 \(c^2(1-c)=t^2,\ c\in(t,b)\)，并令 \(d=1-c\)。则 \(K_p\ne\varnothing\) 恰在 \(p<d\)。有 \(b^2<d\)，因为在 \(1-b^2\) 代入 \(u^2(1-u)\) 得 \(t^2 b^2(1+b)^2>t^2\)。这里未要求 \(d<1/2\)。
+
+\lead{假设某个 \(g\) 使原规则的损失取到 \(U\)}令 \(E_p\) 为其闭正类切片，\(I_p^+=E_p\cup K_p\)。附录 A13 的配对估计几乎处处取等。去掉例外集、它关于 \(1/2\) 的反射和有限端点，留下稠密的“好点”。对每个好点，\(I_p^+\) 与 \(I_{1-p}^+\) 均为非空闭区间。
+\mini{若还有空片，附录 A13 的同片直径界在内部严格小于 \(2D\)。只在中心带一侧有点时，所用 \(S(p)-S(1-p)<D(p)\) 也严格。两侧都有点时，用严格的同片直径界减去带宽。故不能取等。两片非空时，长度与直径的差必须为零，紧集无内部空隙。}
+
+记区间为 \([\alpha(p),\beta(p)]\)。两条交叉距离都达界，特别是 \(\beta(p)-\alpha(1-p)=D(p)\)。令 \(s(p)=\beta(p)-V(p)\)，\(A(p)=S(p)-V(p)>0\)。于是
+\[
+ -A(1-p)\le s(p)\le A(p),\qquad A'(p)=1/(2t)-1/p\le0 .
+\]
+两条边界都非增。当 \(s(p)<A(p)\)，对片的左端 \(\alpha(1-p)\) 必为真实正类点，因为若有抛币带，它严格在带左侧。当 \(s(p)>-A(1-p)\)，本片的右端 \(\beta(p)\) 同理为真。故在前者对 \(p\)、后者对 \(p'\) 成立时，由附录 A12 的一般交面积不等式得到
+\[
+ s(p')-s(p)\le v-\log(1+v)\le C(p'-p)^2,\quad v=(p'-p)/(2t).
+\]
+第一步将交面积上界与下界比较，再代入由 \(V\) 的定义得到的恒等式
+\[
+ \begin{aligned}
+ \sqrt{p'(1-p)}e^{-|\beta(p')-\alpha(1-p)|}&\ge t(1+v),\\
+ V(p')+V(1-p)&=\frac12\log\frac{p'(1-p)}{t^2}-v .
+ \end{aligned}
+\]
+第二步用 \(|v|\le1/2\) 和 Taylor 公式。
+
+\call{\lead{碰界就传播}若某好点碰到上界，沿递增的好点分割。上一步若靠近上界，必严格高于下界。下一步未碰上界时，反向应用上式，距上界的差至多增加 \(C(\Delta p)^2\)，碰界则归零。两界间有统一正距离，取足够细的分割即可归纳。令最大步长趋零，全部后续好点都碰上界，故 \(g(1,b)\ge t\)。若碰下界，反射坐标后同理得 \(g(b,1)\ge t\)。若从未碰界，双向分割得 \(s(p)\equiv s\)。}
+\mini{反射时要同时换到对片。交换两个坐标会把角度变号。交换后的偏移在 \(1-p\) 处为 \(-\alpha(1-p)-V(1-p)=-s(p)\)。故原来的下界接触恰是交换后的上界接触。}
+\newp{严格改进}{18}{所有最坏候选共享一个严格正类邻域}
+沿 \(p>d\) 的好点趋于 \(d\)。这些片上 \(K_p\) 为空。交叉等式给出
+\[
+ \beta(p)\ge D(p)-S(1-p),\qquad
+ \alpha(p)\le S(1-p)-D(p).
+\]
+两个右端都趋于零，故 \(g(\sqrt d,\sqrt d)\ge t\)。取 \(p_*=(b^2+d)/2\)，\(z_*=(\sqrt{p_*},\sqrt{p_*})\)。因 \(b^2>t\)，该点严格位于抛币带中。下证每个最坏候选都在此点严格判正。
+
+\sub{碰到任一边界}
+由第 18 页，不妨 \(g(1,b)\ge t\)。因此 \(m\) 的全部质量都在 \(v\le b\) 内。把边长 \(\sqrt d\) 的锚定正方形缩到边长 \(\sqrt{p_*}>b\)，质量损失至多 \(b(\sqrt d-\sqrt{p_*})\)。所以
+\[
+ 2\int_{P_{z_*}}m\ge d+t-2b(\sqrt d-\sqrt{p_*})>p_*+t .
+\]
+另一侧完全对称。严格性来自两条边长之和大于 \(2b\)。
+
+\sub{始终没有碰界}
+所有好片的端点均为真实正类点，且为 \(s\pm V(p)\)，从 \(p=d\) 处的极限知 \(|s|\le V(d)\)。令 \(Y(p)=\sqrt t\exp((p-1/2)/(2t))\)。将 \(p\) 的右端与 \(1-p\) 的左端配对。其两个锚定矩形的交为
+\[
+ [0,e^sY(1-p)]\times[0,e^{-s}Y(p)] ,
+\]
+面积为 \(t\)。两矩形质量和至少为 \(1/2+t\)，并集质量至多 \(1/2\)，故交上 \(m=1\) 几乎处处。取可数稠密的好点，交矩形之并覆盖到零面积误差的正是附录 A14 的集合经保面积缩放 \((u,v)\mapsto(e^su,e^{-s}v)\) 所得区域，因 \(Y(p)Y(1-p)=t\)。其面积已达 \(1/2\)，从而完全确定 \(m\)。由附录 A14 式 (12) 的严格内点结论与 \(|s|\le V(d)<V(p_*)\)，仍有 \(g(z_*)>t\)。
+
+\sub{把这点换成一次统一改进}
+原规则 \(q_0\le1/2\)，故其平局放宽损失等于原始闭正类损失，且关于得分上半连续。由紧性，存在 \(\eta>0\) 和 \(z_*\) 的开邻域，使损失大于 \(U-\eta\) 的全部候选在其中严格判正。否则可取趋近最大值的反例序列，一致收敛子列的极限违反已证严格性。取邻域内且在抛币带内的小块 \(N\)，使 \(0<|N|<\eta\)。在该块改为恒正，近最大者的风险下降 \(|N|/2\)，其余至多增加 \(|N|/2\)。新的最坏值严格小于 \(U\)。\qed
+\newp{阈值 0.38 的新见证}{19}{三角形截面怎样减少两个正类集的重叠}
+本节仅取 \(t=19/50,\ b=31/50\)，局部常数按下式重新定义。令 \(A\) 是下式在 \((0.6299,0.6300)\) 内的根，记
+\[
+ A\big((A+b)^2/2-b^2-1\big)+t=0,\quad
+ l=(A+b)/2,\quad a=\sqrt t,\quad P=2l^2-b^2,\quad c=t/A .
+\]
+则 \(P+c=1\)。再令 \(B=Ae^{(b-P)/(2t)}\)，\(q_0\) 是 \(q+(A-q)^2=b+2(l-b)^2\) 在 \((0.6199,0.6200)\) 的根，另记 \(q_1=b-2(l-b)^2\)。两个方程在所述小区间上左端均严格递增。定义
+\[
+ \kappa(u)=
+ \begin{cases}
+ a,&0\le u\le a,\\
+ u,&a<u\le l,\\
+ 2l-u,&l<u\le A,\\
+ t/u,&A<u\le B,\\
+ 0,&B<u\le1.
+ \end{cases}
+ \qquad
+ \begin{aligned}
+ m_+(u,v)&=\ind\{v\le\kappa(u)\},\\
+ m_-(u,v)&=m_+(v,u),\\
+ g_\pm&=T(2m_\pm-1).
+ \end{aligned}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[x=4.5cm,y=4.1cm]
+\fill[soft](0,0)rectangle(1,.76);
+\fill[teal!23](0,0)--(0,.6164414)--(.6164414,.6164414)--(.62495793,.62495793)--(.62991586,.62)--(.62991586,.60325517)--plot[domain=.62991586:0.84500544,samples=42](\x,{.38/\x})--(0.84500544,0)--cycle;
+\draw[teal,line width=1pt](0,.6164414)--(.6164414,.6164414)--(.62495793,.62495793)--(.62991586,.62)--(.62991586,.60325517)--plot[domain=.62991586:0.84500544,samples=42](\x,{.38/\x})--(0.84500544,0);
+\draw[warm] (.613,.612) rectangle (.633,.63);
+\draw[muted] (0,.76)--(0,0)--(1,0);
+\node[below]at (.62991586,0){\(A\)};\node[below] at (0.84500544,0){\(B\)};
+\node[left]at (0,.6164414){\(a\)};
+\node[text=teal]at (.30,.28){\(m_+=1\)};
+\end{scope}
+\begin{scope}[shift={(5.9,0)}]
+\fill[soft](0,0)rectangle(5.05,3.12);
+\fill[teal!23](0,0)--(0,.78)--(.75,.78)--(3.15,2.65)--(4.55,1.56)--(4.55,0)--cycle;
+\draw[teal,line width=1.1pt](0,.78)--(.75,.78)--(3.15,2.65)--(4.55,1.56)--(4.55,0);
+\draw[warm,dashed] (0,1.56)--(5.05,1.56);
+\draw[muted] (0,3.12)--(0,0)--(5.05,0);
+\foreach \x/\v in {.75/a,3.15/l,4.55/A}{\node[below] at (\x,0){\(\v\)};}
+\node[left]at(0,1.56){\(b\)};
+\node[above]at(3.15,2.65){\(l\)};
+\node[above]at(1.20,2.05){斜率 \(1\)};
+\node[above]at(4.33,2.12){斜率 \(-1\)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\mini{图 S3\quad 左图画密度的支撑，右图放大上沿的折线，两轴分别缩放。原平台换成两条相反斜率的线段。断点按公式取值，图示只用于说明几何。}
+
+\lead{为什么选斜率一}对 \(a\le x\le l\)，有 \(2\int_0^x\kappa=t+x^2\)，故第一份候选在一段对角线上恰好等于阈值。两份转置的正类区域在这段没有正面积重叠。另一条斜率为负一的边使上部截去的面积可积。水平线低于 \(b\) 时，右侧小三角形会被 \(A\) 截断。
+
+\lead{可行性}到 \(A\) 为止面积为 \((P+t)/2\)，双曲线尾段再加 \(t\log(B/A)=(b-P)/2\)，总计 \(1/2\)。复算给出
+\(t<l^2<P<c<a<q_0<q_1<b<l<A<B<1\)，且 \(0.84<B<0.85\)。
+\newp{三角形截面}{20}{同一乘积上的精确正类区间}
+设 \(t<p<b,\ y=p/x\)，令 \(J(x,y)=\int_0^x\min(y,\kappa(u))\dd u\)。则 \(g_+=2J-p\)。定义
+\[
+ x_-(p)=
+ \begin{cases}
+ \sqrt p,&p\le l^2,\\
+ 2l-\sqrt{2l^2-p},&l^2<p\le P,\\
+ Ae^{(p-P)/(2t)},&p>P ,
+ \end{cases}
+ \quad
+ x_+(p)=
+ \begin{cases}
+ \dfrac p c e^{(c-p)/(2t)},&p\le c,\\
+ 1,&c<p\le q_0,\\
+ p/Y(p),&p>q_0 .
+ \end{cases}\tag{S11}
+\]
+其中
+\[
+ Y(p)=\begin{cases}
+ A-\sqrt{b+2(l-b)^2-p},&q_0<p\le q_1,\\
+ l-\sqrt{(b-p)/2},&q_1<p\le b .
+ \end{cases}
+\]
+\lead{左端} \(x_-\) 解 \(2\int_0^{x_-}\kappa=p+t\)。第一段 \(y=x_-\) 已覆盖所需高度。第二段 \(y= x_- -2(x_--l)^2/x_-\ge l\)，因为 \(x_-\le A<2l\)。第三段 \(p e^{-(p-P)/(2t)}/A\) 递增且始于 \(P/A>l\)。故左端恰达标，更左处一定负。三段都有 \(x_-\ge\sqrt p\)。
+
+\lead{右端}始终有 \(x_+\ge B\)。第一段从 \(B\) 增至一，第三段至少为 \(q_0/l>B\)，且分母不小于 \(p\)。第一段 \(t/B\le y\le c\)，直接积分给出 \(J=t+t\log(yB/t)=(p+t)/2\)。第三段被水平线截去的面积为 \((l-y)^2-(b-y)_+^2/2\)，恰等于 \((b-p)/2\)。这是两段 \(Y\) 的由来。\(p(y)\) 的导数小于一，且 \(p(q_0)=q_0\)，故 \(y\ge p\)。中段 \(J(1,p)\) 关于 \(p\) 凹，在 \(c,q_0\) 两端等于 \((p+t)/2\)，故中间至少达标。
+
+\sub{两端之间不会跌落}
+沿 \(x\) 增大，\(y=p/x\) 下降。几乎处处有
+\[
+ \frac{\dd J}{\dd x}
+ =\min(y,\kappa(x))-\frac yx|\{u\le x:\kappa(u)>y\}| .
+\]
+当 \(x\le l\) 时截面非减，故导数非负。若 \(l<x<A\) 且 \(y<\kappa(x)\)，同样非负。若 \(y\ge\kappa(x)\ge b\)，第二项只涉及长度至多 \(2(l-b)\) 的顶端，导数严格为正。这里的平段只能是 \(J=p\)。
+
+当 \(A<x<B\)，因 \(p>t\)，导数乘以 \(x\) 后依次为
+\(t-2y(l-y)_+\)（\(y\ge b\)）、\(t-y(A-y)\)（\(a<y<b\)）、\(t-Ay\)（\(c<y<a\)）和零（\(y<c\)）。符号依次为正、正、负、零。最后平段 \(J=t+t\log(p/t)>(p+t)/2\)，用到 \(1<p/t<2\)。当 \(x\ge B\)，\(J\) 非增，平段仅为 \(1/2\)。这些分段连续相接。因此在 \(x_-<x<x_+\) 处严格判正，转置候选因 \(y<\sqrt p\) 必判负。\qed
+\newp{可复核的配对界}{21}{把两种候选的分歧化成可复算的积分}
+在第 21 页的开区间内，每条切片的长度为 \(\log(x_+/x_-)\)。转置后得到关于 \(r=0\) 对称的另一区间，二者不交且两种标签互换。把两个候选各赋一半概率，由式 (S3) 得
+\[
+ R(t)\ \ge L_{\triangle}=\int_t^b\log(x_+(p)/x_-(p))\dd p . \tag{S12}
+\]
+若只考虑光滑类，式 (S2) 也给出相同下界。以下始终用 \(t=19/50\)。
+
+\lead{配对}把 \(\log(x_+/\sqrt p)\) 的第一段与 \(\log(x_-/\sqrt p)\) 的末段在 \(p,1-p\) 上相减，指数项相消，由 \(cA=t\) 得 \(D(p)\)。其余上端先按 \(x_+=1\) 计，再扣掉两项损失。记
+\[
+ F(s)=\int_t^s D(p)\dd p+\int_s^b S(p)\dd p,\qquad
+ C_L=\int_{l^2}^P\log\frac{x_-(p)}{\sqrt p}\dd p,\quad
+ C_R=\int_{q_0}^b\log\frac1{x_+(p)}\dd p .
+\]
+则 \(L_{\triangle}=F(c)-C_L-C_R\)，而第 17 页的 \(U=F(c_0)\)，其中 \(c_0^2(1-c_0)=t^2\)。记 \(J_0(x)=x\log x-x,\ J_1(x)=x^2(\frac12\log x-\frac14)\)。左损失用 \(p=2l^2-(2l-x)^2\)，右损失用 \(p=b-2(l-y)^2+(b-y)_+^2\) 换元，得到
+\[
+ \begin{aligned}
+ C_L&=[4l J_0-2J_1]_l^A-\fa[J_0]_{l^2}^P,\\
+ C_R&=[2A J_0-2J_1]_{q_0}^b+[4l J_0-4J_1]_b^l-[J_0]_{q_0}^{b},\\
+ \int D&=\fa[J_0(p)-J_0(1-p)]-p\log t,\qquad \int S=-J_0(p)/2 .
+ \end{aligned}
+\]
+\par\begingroup\centering\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+量 & 有理下端 & 有理上端\\\midrule
+\(A\)&0.62991586070520&0.62991586070521\\
+\(q_0\)&0.61994984058982&0.61994984058983\\
+\(C_L\)&0.00000012771326918&0.00000012771326919\\
+\(C_R\)&0.00000013277189439&0.00000013277189440\\
+\(L_{\triangle}\)&0.06346962115940610&0.06346962115940611\\
+\(U\)&0.06346987681192&0.06346987681193\\
+\(U-L_{\triangle}\)&0.00000025565251423&0.00000025565251424\\
+\bottomrule
+\end{tabular}\par\endgroup
+\call{\lead{证书的含义}下界由两个明确的合法候选证明。此处仍与旧上界 \(U\) 作比较。第 23–28 页将另给一条规则，把间隙缩小到 \(3.24\times10^{-9}\) 以下。}
+\newp{新的上界规则}{22}{把低层的两条窄带重新配对}
+\lead{定理 S11}在 \(t=19/50\) 时，下述只取 \(0,1/2,1\) 的一条规则对每个允许的 \(h\) 同时有效，给出
+\[
+ R(t)\le U_1=U(t)-\Gamma+C_-+E<0.06346962438982 .
+ \tag{S13}
+\]
+第 28 页计算三项。第 29 页说明同一证明怎样用于一段阈值。关键是在 \(s,1-s\) 原有配对内，另外把两个不同的低层 \(p,P\) 联系起来。
+
+\sub{记号和区间}
+沿用第 17–18 页的 \(D,S,b,c_0,d=1-c_0\)，其中 \(c_0^2(1-c_0)=t^2\)。取
+\[
+ v=0.384335,\qquad w=0.39678,\qquad
+ \sigma=(v+w)/2,\qquad \delta=(w-v)/2.
+\]
+有 \(t<v<\sigma<d<w<0.397\)。对 \(s\in[t,w]\)，令 \(q=1-s\)，本节用 \(q\) 指面积，规则改记为 \(\pi\)。写有符号的半宽
+\[
+ A(s)=D(s)-S(q)=\log(\sqrt{s}\,q/t).
+\]
+它严格递减，在 \(d\) 变号。首稿规则在低层 \(|r|\le A(s)\) 抛币，其余处恒负。若半宽为负，该带为空。高层 \(q\) 的抛币带为空，因为 \(D(s)<S(s)\)。低层中取
+\[
+ v\le p\le\sigma,\quad P=2\sigma-p,\qquad
+ \gamma(p)=\log\frac{\sigma}{\sqrt{pP}},\quad
+ j(p)=A(P)+\gamma(p)=\log\frac{\sigma(1-P)}{t\sqrt p}.
+\]
+这里 \(0<j(p)\le A(p)\)。第一式由 \(j(v)>0\) 和 \(j'=1/(1-P)-1/(2p)>0\) 得到。第二式等价于 \(p(1-p)-\sigma(1-P)=(p-\sigma)(1-p-2\sigma)\ge0\)。
+
+\sub{第一处改动}
+把低层 \(p\) 中 \(|r|\le j(p)\) 的抛币改为恒正，把低层 \(P\) 的原抛币带全部改为恒负。其余先保留。第 25 页还有一处成对抛币的改动，完整规则汇总在第 28 页。端点约定不影响面积。
+\call{把 \(P\) 层上角坐标 \(r+\gamma(p)\) 的一点，与 \(p\) 层上的 \(r\) 配起来。若低层点的纵坐标为 \(Y=\sqrt p\,e^{-r}\)，另一个点的横坐标就等于 \(\sigma/Y\)。固定 \(Y\) 后，该横坐标与 \(p\) 无关。第 27 页以此把所有不利的标签差控制在一段长度之内。}
+\newp{重新计算切片}{23}{每个位置至多容纳一个正类}
+固定 \(s\in[t,w]\) 和 \(q=1-s\)。在高层角坐标 \(u\in[-S(q),S(q)]\) 上，考察下列至多三点。只保留落在 \(Q\) 内的点。
+\[
+ H=z(q,u),\qquad L_-=z(s,u-D),\qquad L_+=z(s,u+D),\quad D=D(s).
+\]
+这里 \(z(a,r)=(\sqrt a\,e^r,\sqrt a\,e^{-r})\)。低层两次平移的覆盖区间分别为 \([-S(s),-A(s)]\)、\([A(s),S(s)]\)，用到了 \(S(s)-S(q)\le D\)。当 \(A<0\)，中段 \([A,-A]\) 被计了两次。
+
+\lead{互斥证明}若两点为正类，由矩形质量下界和 \(\int m=1/2\)，两矩形的交面积至少为
+\[
+ (s_1+s_2)/2-\rho,\qquad \rho=1/2-t . \tag{S14}
+\]
+不同面积的高低两点之间，故有角距离至多 \(D\)。在固定的 \(s\) 上，两个不同的 \(u\) 不可能都使 \(H,L_-\) 同时为正，因为较右的 \(H\) 与较左的 \(L_-\) 距离会大于 \(D\)。对 \(H,L_+\) 同理。两低点之间的距离是 \(2D\)，超过附录 A13 的同片直径界，除端点外严格。故几乎每个 \(u\) 至多有一个正类，平局计正也成立。
+
+\sub{上界与实际损失之差}
+记 \(e_s(r)=\ind\{g(z(s,r))\ge t\}\)。令 \(\nu_s\) 为高层角区间中三点均非正类的长度，越界点当作不存在。原规则的这对切片损失恰为
+\[
+ 2S(q)+A(s)_+-\nu_s
+     -\ind_{\{A(s)<0\}}\int_{A(s)}^{-A(s)}e_s(r)\dd r .
+ \tag{S15}
+\]
+若 \(A\ge0\)，被平移覆盖的地方与高层合计正类长度 \(2S(q)-\nu_s\)，再加抛币成本 \(A\)。若 \(A<0\)，从 \(2S(q)-\nu_s\) 扣去重复的中段。两种情形都得式 (S15)。首稿上界 \(U\) 的份额为 \(2D-A_+\)。若 \(A<0\)，还要计入 \(2S(q)-2D=-2A\) 这一差额。
+
+\call[sand]{当 \(s=P\) 时，第一处改动撤掉了抛币。在这对切片上，上界减去新损失因而是
+\[
+ \nu_P+2A(P)-A(P)_+-\int_{-A(P)}^{A(P)}e_P(r)\dd r .
+\]
+最后一项是有向积分。\(A(P)<0\) 时它恰好补回重复计数。忽略这个符号，会在临界层附近多算改进量。}
+\mini{可作一次符号核对。若 \(A(P)=-\epsilon<0\)，中段全为正，重复计数长 \(2\epsilon\)，正好抵消常数 \(2A(P)=-2\epsilon\)，节省只剩 \(\nu_P\)。若中段全负，则节省为 \(\nu_P-2\epsilon\)。包内另以人工区间复核三种符号。}
+\newp{第二处改动}{24}{相反方向的两个位置可以一并计数}
+令
+\[
+ Y_0=\frac{vt}{\sigma(1-w)},\qquad Y_1=\frac{\sigma(1-\sigma)}t,\qquad
+ 0.617<Y_0<b<Y_1<0.631.
+\]
+对 \(t\le s\le d,\ q=1-s\)，只取 \(\max(q,Y_0)\le Y\le Y_1\)，令 \(u=\log(\sqrt q/Y)>0\)。此时第 24 页三个点正好为
+\[
+ H=(q/Y,Y),\qquad L_-=(t/Y,sY/t),\qquad
+ L_+=(sq/(tY),tY/q) .\tag{S16}
+\]
+\(L_-\) 总在方形内，称为近点。\(L_+\) 可能越界，称为远点。位置 \(-u\) 对应这三点各自的转置。\(L_-\) 的角坐标为 \(-\log(\sqrt{s}Y/t)\le-A(s)\)，近点与转置都在原抛币带外，端点可忽略。由于每个低层点至多被覆盖一次，这些点没有重复改动。
+
+\lead{第二处改动}在近点及其转置都公平抛币。它们原先恒负。其余不动。这两处改动与第 23 页改动的区域不交。
+
+\sub{改完以后怎样计数}
+合并位置 \(u,-u\)，两个近点的损失之和为一。在其余高点及远点中，几乎处处至多一个能为正。来自同一位置的两个点由第 24 页互斥。来自相反位置的两个高点，交面积至多 \(0.631^2<0.603-0.12\)。远点的小坐标至多 \(0.382\cdot0.631/0.603<0.4\)。相反方向的远点与高点，交面积至多 \(0.4\cdot0.631<t\)。两远点的交面积至多 \(0.4^2<2t-1/2\)。均由式 (S14) 排除。
+
+因此这两个位置总损失至多二。记剩余量为二减损失，等于一减去两个高点和有效远点的正类数。在式 (S15) 与其下方的有向式里，以这份剩余量代替对应的两份空位指示即可。后文都用改动后的 \(\nu_s\)。
+
+\call{\lead{统一选方向}除了这里的高点，还要考虑第 26 页指定的另一组高点。它们的较小坐标也至多 \(0.631\)，面积都至少 \(0.603\)。因此不同方向的两个高点即使来自不同切片，也不可能同时为正。规则关于转置对称，可在证明中交换坐标，令所有 \((Y,q/Y)\) 方向的指定高点都不是正类。若两个方向均无正类，任选即可。}
+
+\mini{这个方向由证明针对单个候选选取，没有放进规则。对任意固定 \(s\)，高层角度的长度元为 \(|\dd u|=\dd Y/Y\)。两位置合并后剩余量按一次 \(\dd Y/Y\) 积分。}
+\newp{中央两段的损失}{25}{只剩一种需要控制的标签差}
+沿用第 23 页的 \(p,P,\gamma,j\)，简写 \(a=A(P)\)。在第 24 页的 \(P,1-P\) 配对中，取低点 \(L_+\) 的角坐标
+\[
+ r'\in[a,a+2\gamma],\qquad u=r'-D(P).
+\]
+相应的高点是 \((Y',(1-P)/Y')\)，其中 \(Y'=(1-P)e^{r'-a}\)。它就是第 25 页所说的另一组高点。因为 \(Y'\le(1-\sigma)e^{2\gamma(v)}<Y_0\)，这些位置与第 25 页所用位置完全不交。又 \(e^{2\gamma(v)}<\sigma/t\)，故另一低点不在方形内。事实上它的纵坐标为 \(P(1-P)/(tY')>1\)。
+
+这个方向的高点已被排除，因此从 \(\nu_P\) 中至少能取出
+\[
+ 2\gamma-\int_a^{a+2\gamma} e_P(r')\dd r'.
+\]
+代入第 24 页末式，两项有向积分相接，得到 \(P\) 这一对的节省至少为
+\[
+ 2\gamma+2a-a_+-\int_{-j}^{j}e_P(r+\gamma)\dd r .
+\]
+在 \(p\) 这一对，抛币改为恒正的节省恰为 \(\int_{-j}^{j}e_p(r)\dd r-j\)。两项相加，并用 \(|\dd P|=\dd p\)，得到保证的节省
+\[
+ \int_v^\sigma\!\big[\gamma(p)+\min\{A(P),0\}\big]\dd p
+ -\int_v^\sigma\int_{-j}^{j}
+       [e_P(r+\gamma)-e_p(r)]\dd r\dd p .\tag{S17}
+\]
+还可另加第 25 页的剩余量。所有 \(A<0\) 的改动层都在 \(P\) 段，已计入 \(2a\)。其余位置的剩余量非负，均已舍弃。
+
+\sub{若第 25 页存在一个为正的远点}
+式 (S17) 中两类点的每个坐标都小于 \(0.636\)。这是因为面积不超过 \(0.397\)，角坐标绝对值不超过 \(0.0063\)。与该远点的交面积至多 \(0.4\cdot0.636<2t-1/2\)。由式 (S14)，这些点全都不是正类，二重积分为零。
+
+\call[sand]{\lead{若所有远点均非正类}记 \(T(Y)=2\int_{\{v'>Y\}}m(u',v')\dd u'\dd v'\)。高点 \((q/Y,Y)\) 为正必须有 \(T(Y)\le b-q=s-t\)。所以第 25 页的剩余量至少为
+\[
+ \int_{Y_0}^{Y_1} [\min\{T(Y),d-t\}-(b-Y)_+]_+\,\frac{\dd Y}{Y}.
+\]
+这里对固定 \(Y\) 积分的 \(s\) 区间是 \([\max(t,1-Y),d]\)。下一页用这项支付式 (S17) 中的不利标签差。}
+\newp{固定纵坐标的关键估计}{26}{不利标签差只能落在一段短区间内}
+将式 (S17) 的二重积分用 \(Y=\sqrt p\,e^{-r}\) 换元，面积元为 \(\dd p\,\dd Y/Y\)。固定 \(Y\)，允许的 \(p\) 集合为
+\[
+ I_Y=\left\{p\in[v,\sigma]:
+     \frac{pt}{\sigma(1-P)}\le Y\le\frac{\sigma(1-P)}t\right\}.
+\]
+两端函数随 \(p\) 递增，故只需 \(Y_0\le Y\le Y_1\)。记 \(X=\sigma/Y\)，则两个被比较的点为
+\[
+ z_L(p)=(p/Y,Y),\qquad z_H(p)=(X,(2\sigma-p)/X).
+\]
+\lead{引理 S12}固定 \(Y\)。若 \(p_1,p_2\in I_Y\)，且 \(g(z_H(p_1))\ge t,\ g(z_L(p_2))<t\)，则
+\[
+ p_2-p_1<T(Y). \tag{S18}
+\]
+\lead{证明}用 \(M(z)=\int_{P_z}m\)。由 \(p_2\le\sigma\le 2\sigma-p_1\) 及 \(XY=\sigma\)，低点矩形包含在高点矩形内。差集位于 \(Y\) 上方，或者位于高度不超过 \(Y\)、宽为 \(X-p_2/Y\) 的竖条内。因此
+\[
+ \begin{aligned}
+ 2M(z_L(p_2))&\ge 2M(z_H(p_1))-T(Y)-2(\sigma-p_2)\\
+ &\ge t-p_1+2p_2-T(Y).
+ \end{aligned}
+\]
+代入低点为负时的严格不等式 \(2M(z_L(p_2))<t+p_2\)，结论即得。\qed
+
+\sub{从直径得到总误差}
+把两个标签同时为 \(1,0\) 的那些 \(p\) 组成集合。它的任意两个元素都能作为式 (S18) 中的 \(p_1,p_2\)，故长度至多 \(\min(T(Y),|I_Y|)\)，不要求集合是区间。反向标签只会减小二重积分。又 \(|I_Y|\le\delta<d-t\)。扣除上一页的剩余量后，每个 \(Y\) 上最多还差 \(\min(|I_Y|,(b-Y)_+)\)。
+
+\call{在 \(Y_0\le Y\le b\)，由 \(I_Y\) 的第一条不等式，
+\[
+ |I_Y|\le\frac{(1-2\sigma)\sigma Y}{t-\sigma Y}-v
+ \le k(Y-Y_0),\quad k=\frac{\sigma(1-w)}{t-\sigma b}.
+\]
+将 \(\min\{k(Y-Y_0),b-Y\}\) 的三角形面积除以 \(Y_0\)，得剩余误差上界 \(E=k(b-Y_0)^2/(2Y_0(1+k))\)。这就证明了式 (S13) 的符号界。}
+\vspace{7pt}\begin{minipage}{.36\linewidth}\centering
+\begin{tikzpicture}[x=3.9cm,y=3.5cm]
+\fill[teal!15](0,0)rectangle(.55,.57);
+\fill[warm!22](.55,0)rectangle(.86,.57);
+\fill[soft](0,.57)rectangle(.86,.83);
+\draw[muted](0,0)rectangle(.86,.83);
+\draw[teal,thick](0,.57)--(.55,.57)--(.55,0);
+\draw[dashed](.55,.57)--(.86,.57);
+\node[font=\small]at (.27,.30){低点矩形};
+\node[font=\small,text=warm]at(.71,.29){\(\sigma-p_2\)};
+\node[font=\small]at(.43,.70){质量 \(\le T(Y)/2\)};
+\node[left]at(0,.57){\(Y\)};
+\node[below]at(.86,0){\(X\)};
+\fill[teal](.55,.57)circle(1.4pt);
+\fill[deep](.86,.83)circle(1.4pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.62\linewidth}
+\mini{图 S4\quad 高点矩形拆成三块，宽度为便于阅读而夸大。右条标面积，上条标质量。}
+\small\lead{常数一不能缩小}取 \(p_1=0.388,\ Y=0.623,\ \tau=0.0002\)。在 \([0,X]\times[0,Y]\) 左边挖掉面积 \((p_1-t+\tau)/2\) 的整高条，在顶端补面积 \(\tau/2\) 的整宽条。再在右边、高度 \(Y\) 内补到总面积一半。取所得集合的指示函数为 \(m\)。此时高点得分恰为 \(t\)，低点得分为 \(t+p_2-p_1-\tau\)，且 \(T(Y)=\tau\)。令 \(p_2\uparrow p_1+\tau\)，即见式 (S18) 锐利。
+\end{minipage}
+\newp{配对的原对偶证书}{27}{首稿判别点已被严格判定}
+\sub{只用坐标和常数就可写出上界规则}
+\begingroup\renewcommand{\arraystretch}{1.21}
+\begin{tabularx}{\linewidth}{@{}p{3.0cm}Xl@{}}
+\toprule
+区域 & 条件，忽略零面积边界 & 判正概率\\\midrule
+低层内带 & \(s=p\in[v,\sigma],\ |r|\le j(p)\) & \(1\)\\
+原带的余部 & \(t\le s<\sigma,\ |r|\le A(s)\)，已去掉上一行 & \(1/2\)\\
+另加的两段 & \(t\le s\le d,\ Y=t e^{|r|}/\sqrt s\in[\max(1-s,Y_0),Y_1]\) & \(1/2\)\\
+所有其他点 & 包括 \(s=P\) 层撤掉的原抛币带 & \(0\)\\
+\bottomrule
+\end{tabularx}\par\endgroup
+\mini{这里 \(s=xy,\ r=\tfrac12\log(x/y)\)。轴上取零。第二处改动位于原来的带外。允许边界按表从上到下优先。此规则对未知候选没有任何依赖。}
+
+\sub{有理区间复核}
+记 \(J(x)=x\log x-x\)，\(Z(s)=J(s)/2-J(1-s)-s\log t\)。因 \(Z'=A\)，
+\[
+ \Gamma=\int_v^\sigma\gamma(p)\dd p
+    =\delta\log\sigma-\frac{J(w)-J(v)}2,\qquad
+ C_-=-\int_d^w A(s)\dd s=Z(d)-Z(w).
+\]
+\par\begingroup\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+量 & 下端 & 上端\\\midrule
+\(\Gamma\)&0.00000026327315402&0.00000026327315403\\
+\(C_-\)&0.00000000725741342&0.00000000725741343\\
+\(E\)&0.00000000359363816&0.00000000359363817\\
+\(U-U_1\)&0.00000025242210244&0.00000025242210245\\
+\(U_1\)&0.06346962438981789&0.06346962438981790\\
+\(U_1-L_{\triangle}\)&0.00000000323041179&0.00000000323041180\\
+\(0.06346965-U_1\)&0.00000002561018210&0.00000002561018211\\
+\bottomrule
+\end{tabular}\par\endgroup
+\call{\lead{原证书与对偶证书}本页规则对所有候选成立。第 20–22 页两份密度各占一半，迫使任意规则至少承担 \(L_{\triangle}\)。以同一个阈值、同一个面积分布和同一个函数类比较，就得到
+\[
+ \boxed{0.06346962115940<R(19/50)<0.06346962438982<0.06346965.}
+\]
+首稿提出的弱不等式成立，且实际还有严格余量。\qed}
+
+\mini{上表每行由原始有理区间单独计算。没有把已印刷的两列再当作精确小数相减。新旧证书差的比小于 \(0.00754\)。剩余的差不能用来断言上端或下端就是最优值。}
+\mini{无需求对数即可复核规则。令 \(x_{\min}=\min(x,y),x_{\max}=\max(x,y)\)。内带条件等价于 \(t x_{\max}\le\sigma(1-2\sigma+s)\)，原带条件等价于 \(t\le x_{\min}(1-s)\)，另加两段用 \(Y=t/x_{\min}\)。例如 \((0.62,0.62)\) 判正，\((0.617,0.617)\) 抛币，\((0.628,0.628)\) 判负。各自的面积范围须同时检验。}
+\newp{合法阈值区间}{28}{同一条证明在哪些阈值上成立}
+\lead{推论 S13}对所有 \(0.38\le t<t_*=(3-\sqrt5)/2\)，取 \(v=b^2,\ w=d\)，其余符号沿用第 23–28 页，则
+\[
+ R(t)\le U(t)-\Gamma+E,\qquad \Gamma>E . \tag{S19}
+\]
+式 (S13) 在 \(0.38\) 处另选了两端，允许 \(w>d\)，从而得到更小的上界。以下同时核实两种版本所用的几何条件。
+
+\sub{区间与符号}
+有 \(0.618<b\le0.62\)，\(d\) 由 \(\sqrt d(1-d)=t\) 决定，取 \(d>1/3\) 的根。左端关于 \(d\) 递减，第 18 页给出 \(d>b^2\)，故 \(t<v<\sigma<w=d<0.397\)。这里 \(d\) 在 \(t=0.38\) 最大。\(j(v)=\gamma(v)>0\)。在第 23 页的数值版本，则直接核实 \(\sigma^2(1-w)^2>t^2v\)。两种版本都有 \(\delta<0.0063,\ \delta<d-t,\ D(s)<S(s)\) 对 \(s\in[t,w]\) 成立，最后一项用 \(s^2(1-s)<t^2\)。
+
+令 \(\gamma_0=\gamma(v)=-\tfrac12\log(1-\delta^2/\sigma^2)\)。用 \(-\log(1-z)\le z/(1-z)\) 得 \(\gamma_0<4\delta^2\)。区间版本中 \(Y_0=b e^{-\gamma_0}\)，所以
+\[
+ (1-\sigma)e^{2\gamma_0}\le b-\delta+3\gamma_0<Y_0,
+ \qquad e^{2\gamma_0}<1+3\gamma_0<\sigma/t.
+\]
+又 \(0.617<Y_0<b<Y_1<0.631\)，用了 \(\sigma>t,\ \sigma<0.397\)。数值版本这些比较只含有理量，因为 \(e^{2\gamma_0}=\sigma^2/(vw)\)。
+
+\sub{位置与交面积}
+\(A(s)\le A(t)=\log(b/\sqrt t)<0.0059\)，对数界可用第 32 页的余项检验。式 (S17) 中的最大角度绝对值至多 \(0.0059+2\gamma_0<0.0063\)，故坐标至多
+\(\sqrt{0.397}\,e^{0.0063}<0.636\)。第 25–26 页的交面积比较都用了 \(t\ge0.38,\ t<0.382,\ 1-w>0.603\) 的统一界。另有 \(Y_1^2<0.603\)，确保 \(u>0\)。这逐项验证了上界证明。
+\call{\lead{改进严格为正}写 \(u=\sigma-p\)，则 \(\gamma=-\tfrac12\log(1-u^2/\sigma^2)\ge u^2/(2\sigma^2)\)。故 \(\Gamma\ge\delta^3/(6\sigma^2)\)。又 \(E\le(b-Y_0)^2/(2Y_0)<6\delta^4\)。因 \(\delta<0.0063\)，后者严格较小。\qed}
+\newp{临界阈值的首项}{29}{三次方来自两段匹配的面积}
+\lead{定理 S14}令 \(\xi=\sqrt d-b\)。当 \(t\uparrow t_*\) 时，
+\[
+ \boxed{\displaystyle U(t)-R(t)=\frac{\xi^3}{6b}+O(\xi^4).} \tag{S20}
+\]
+第 29 页的原证书和第 20 页的对偶证书在此意义下首项相同。符号 \(O(\xi^4)\) 指存在与 \(t\) 无关的常数，在临界值充分近的左邻域上余项绝对值不超过该常数乘 \(\xi^4\)。
+
+\lead{从规则得下端}第 29 页取 \(\delta=(d-b^2)/2=b\xi+\xi^2/2,\ \sigma=b^2+\delta\)。把对数在零处展开，余项对 \(0\le u\le\delta\) 一致有界，得
+\[
+ \Gamma=\delta^3/(6\sigma^2)+O(\delta^5)=\xi^3/(6b)+O(\xi^4),
+ \qquad E=O(\xi^4).
+\]
+这给出 \(U-R\) 所需的下端。
+
+\lead{从两份密度得上端}以下改用第 20–22 页的局部记号。写 \(r_0=\sqrt d\)。令 \(A\) 为靠近 \(r_0\) 的根，改写它的方程得
+\[
+ A(1-A^2)+A(A-b)^2/2=t=r_0(1-r_0^2).
+\]
+在临界点 \(A=b=1-t_*\) 时，左式对 \(A\) 的导数 \(1-3b^2<0\)。在邻域中导数仍小于某个负常数。由介值定理和中值定理，唯一邻近根满足 \(A=r_0+O(\xi^2)>r_0\)。置 \(h=(A-b)/2,\ l=b+h\)。因此 \(h=\xi/2+O(\xi^2)\)，且 \(c=t/A=c_0+O(\xi^2)\)。
+
+\lead{分段仍合法}有 \(l^2<P=A^2-2h^2,\ P/A>l,\ P<c\)。又 \(c=t/A<\sqrt t<b\)。由 \(b-\sqrt t\) 与 \(\xi\) 同阶，\(b-q_0=O(h^2)\)，故 \(\sqrt t<q_0\)。同阶性可由 \(r_0-r_0^3=t\) 求导，两差在临界点均为零且导数非零。\(B\) 的极限为 \((1-t_*)e^{(1-2t_*)/(2t_*)}<0.85\)，其余严格导数界由连续性保留。因此式 (S12) 在充分近的左邻域仍成立。
+
+\lead{首项系数}因 \(F'(c_0)=0\)，\(F(c)-U=O(\xi^4)\)。在 \(C_L\) 令 \(x=l+u,\ 0\le u\le h\)。含微分的被积式为
+\(-(l-u)\log(1-2u^2/(l+u)^2)\dd u=(2u^2/b+O(h^3))\dd u\)。
+右损失在 \(q_0\le y\le b\) 只有 \(O(h^5)\)，因为宽度、对数和导数分别是 \(O(h^2),O(h^2),O(h)\)。在 \(y=b+u\) 段为
+\((4u(h-u)/b+O(h^3))\dd u\)。两者积分各为 \(2h^3/(3b)+O(h^4)\)。相加得 \(U-L_{\triangle}=\xi^3/(6b)+O(\xi^4)\)。夹逼即证。\qed
+\call{在 \(r_* = 1-t_*\) 处有 \(1-3r_*^2\ne0\)，故 \(\xi = (1/(3r_*^2-1)-1)(t_*-t)+O((t_*-t)^2)\)。所以若直接以阈值距离作自变量，式 (S20) 仍然是三次首项。第 29 页只给出一侧的三次量，必须再用两份候选才能确定系数。}
+\newp{适用范围与反例}{30}{全阈值结论和仍然未判定的量}
+下表写 \(u=|t|\)，\(K=3.5128624\ldots\)，\(\tone=(1+\sqrt K)^{-2}\)，\(t_*=(3-\sqrt5)/2\)。\(H\) 延续到零并取 \(H(0)=1/2\)。全轴均有第 5 页的最优变分表示和第 7–9 页的任意精化证书。
+\par\begingroup\centering\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{4.05cm}Xr@{}}
+\toprule
+阈值范围 & 已证结论 & 证据页\\\midrule
+\(0\le u\le\tone\)&\(R(t)=H(u)\)。有一对显式互补候选。&6、11–12\\
+\(\tone<u<0.1243\)&\(R(t)\le H(u)\)。等号的准确适用集合未定。&6、13–16\\
+\(0.1243\le u<1/3\)&\(R(t)<H(u)\)。&13–16\\
+\(1/3\le u<t_*\)&\(R(t)<\min(H(u),U(u))\)，且 \(U(u)<B(u)\)。&16–19\\
+\(t_*\le u<1/2\)&\(R(t)=B(u)\)。确定规则也达到这个值。&17、A14–A15\\
+\(u\ge1/2\)&\(R(t)=0\)。&6\\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\sub{为什么三角形见证还不可能最优}
+\lead{命题 S15} \(L_{\triangle}<R(19/50)\)。在 \((l,A)\) 内取两个有正间距的闭子区间。各取一个积分为一的非负光滑小峰，令 \(\psi\) 为右峰减左峰。将第 20 页的截面换成 \(\kappa_\epsilon=\kappa+\epsilon\psi\)。总面积及断点不变。充分小的 \(\epsilon>0\) 保持该段严格递减，取值仍在 \([b,l]\) 内。左边界在有改动的紧子段仍严格在对角线右方，且高度仍大于 \(l\)。右边界用 \(p=b-2\int(\kappa_\epsilon-y)_+\) 反解。\(y\le b\) 时因扰动积分为零而不变。第 21 页的单调性证明仍成立，\(y\ge b\) 时截去的横向长度仍至多 \(2(l-b)\)。因此式 (S12) 仍给出合法下界。
+
+把左、右损失分别按 \(p=2\int_0^x\kappa_\epsilon-t\) 和上述 \(p(y)\) 分部积分。边端不动，对数积分的导数分别是
+\[
+ C_L'(0)=-2\int\psi(u)\log(A/u)\dd u,\qquad
+ C_R'(0)=2\int\psi(u)\log(\kappa(u)/q_0)\dd u.
+\]
+第一式来自 \(-2\int_l^A(\int_l^x\psi)\dd x/x\)。第二式先对正部求导再换序，差商受 \(|\psi|\) 控制，等号曲线为零面积。故总损失的导数为 \(2\int\psi\log(u\kappa(u)/(A q_0))\)。该段上 \(u\kappa(u)=u(2l-u)\) 严格递减，故导数严格为负。取充分小的正扰动就提高下界。一般地，在能双向作这种局部扰动的最优光滑段上，必有 \(u\kappa(u)\) 恒定。\qed
+
+\call{\lead{结论边界}第 28 页判定了附录 A22 的 \(0.06346965\) 问题。第 27 页用 \(1/Y_0\) 替换 \(1/Y\) 严格放大了正面积三角形的积分，所以 \(L_{\triangle}<R(19/50)<U_1\)。尚不知是否存在另一对等权转置候选恰好达到式 (S3)。另有 \((\tone,0.1243)\) 内半面积公式的准确适用集合未定。没有声称这些是文献公认的开放问题。}
+
+\mini{可证伪的更强说法包括一般测度下允许任意平局、第 10 页三点的两两可行蕴含联合可行、以及首稿规则最优，分别由第 4、10、19 页否证。第 29–30 页还给出临界点附近的显式改进和首项。}
+\newp{复算、文献与计量}{31}{复算入口和实测资源}
+解压复算包后，运行 \texttt{python3 -I -B check.py}。它使用 Python 标准库，核验结果可与 \texttt{expected.txt} 对照。它检查新旧下界、对数积分、低阈值区间、七个 Bernstein 系数、三点原子、新配对规则、1,824 种有向区间标签和微型有限游戏。首稿可用 \texttt{python3 -I -B baseline.py} 单独复核。
+
+\lead{有理区间}根通过单调方程二分并检查两端符号。对数先用二的幂移至 \([1/2,2]\)，用附录 A24 的显式余项及 \(48\) 项展开。运算向外舍入，区间分母统一至 \(10^{23}\) 量级。对 \(N=4\)，程序枚举全部 \(12870\) 张平衡表。在 \(t=1/10\) 时得到 \([7/32,483/1024]\)，包含已证精确值 \(0.3322829773963\ldots\)。在 \(19/50\) 时仅给出 \([0,111/512]\)。这里实测的是小例的算术和枚举，未运行大规模精化。
+
+\sub{新增且已核对的理论基线}
+\begingroup\fontsize{10.35pt}{14.6pt}\selectfont\setlength{\parskip}{3.5pt}
+\bibl{10}{R. J. Williams}{https://mathweb.ucsd.edu/~williams/courses/m28914/pathspaceconv.pdf}{Summary of Results on Path Spaces and Convergence in Distribution for Stochastic Processes}
+附录 D.1 的定理 D.4 给出紧性与弱相对紧性的关系。第 5 页只需紧度量空间的特例，闭集概率的上半连续性在正文直接验证。
+
+\bibl{11}{S. Boyd, with J. Park}{https://web.stanford.edu/class/ee364b/lectures/subgrad_method_notes.pdf}{Subgradient Methods}
+斯坦福 EE364b 讲义第 6 节。第 9 页针对有限符号表，直接展开了投影后的距离平方估计。
+\bibl{12}{MIT Hyperbook}{https://web.mit.edu/hyperbook/Patrikalakis-Maekawa-Cho/node9.html}{Bernstein Polynomials}
+第 1.3.1 节列出 Bernstein 基函数及单位分解。第 16 页的特定多项式、系数与区间是本稿的计算。首稿九项基线见附录 A23。
+\endgroup
+\sub{资源只计单独记录过的进程}
+\par\begingroup\centering\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+阶段 & 用户 CPU 秒 & 系统 CPU 秒 & CPU 合计秒 & 壁钟秒\\\midrule
+首稿回放 & 0.059104 & 0.011498 & 0.070602 & 0.070855\\
+新证书复算 & 1.833410 & 0.035682 & 1.869092 & 1.870131\\
+计时双遍排版 & 10.717137 & 27.219623 & 37.936760 & 37.633849\\
+\bottomrule
+\end{tabular}\par\endgroup
+\mini{本轮从 2026 年 12 月 26 日 14:34:13 UTC 至 16:00:54 UTC 已过 1 小时 26 分 41 秒。表内为首稿回放、新证书核验及同版式计时稿的实测子进程数据，按 \texttt{getrusage} 差值和单调时钟计。最终排版与验收另记于包内，未计远端推理。}
+\mini{核实了 Linux x86\_64、Python 3.12.16、XeTeX 0.999996、可见 9 个逻辑处理器的亲和集合，复算为单进程确定性算术。实际模型启动参数、路由、推理强度、令牌、服务端 CPU 和 GPU 用量均未取得可核实的回执。未进行独立同行审查或全球优先权查新。}
+
+
+
+\clearpage
+\renewcommand{\ID}{emff-paired-transfer-20261226-g06-v1}
+\setcounter{page}{1}\renewcommand{\thepage}{A\arabic{page}}
+\thispagestyle{empty}\pdfbookmark[0]{附录 A　首稿全文与原始证书}{root}
+{\color{teal}\sffamily\bfseries\fontsize{10pt}{14pt}\selectfont 附录 A\quad G06 首稿原文\hfill 2026 年 12 月 26 日}\par
+\vspace{2pt}{\color{teal}\hrule height 1.4pt}\vspace{13pt}
+{\sffamily\bfseries\color{deep}\fontsize{25pt}{32pt}\selectfont 只知道两条轴，\\[4pt]能确定多少内部信息？\par}
+{\sffamily\color{muted}\fontsize{13pt}{18pt}\selectfont 双变量余量的可识别性、阈值风险与网格恢复\par}
+\vspace{5pt}
+\call{\lead{结论}两条轴确定了可加部分。对任意给定的轴外点，即使要求函数光滑，该点的值仍可任意指定。若另知混合偏导的绝对值不超过 \(M\)，点值的精确半径成为 \(Mxy\)。阈值标签能否确定，还取决于这段区间怎样接触阈值。}
+\vspace{3pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \dx/\sgn/\lab in {0/1/{F_+=1/4+xy},5.25/-1/{F_-=1/4-xy}}{
+\begin{scope}[shift={(\dx,0)}]
+\fill[pale] (0,0) rectangle (3.55,2.75);
+\ifnum\sgn=-1
+\fill[sand] (.8875,2.75) -- (3.55,2.75) -- (3.55,.6875) -- plot[domain=1:.25,samples=54] ({3.55*\x},{.6875/\x}) -- cycle;
+\draw[warm,line width=.9pt] plot[domain=.25:1,samples=54] ({3.55*\x},{.6875/\x});
+\node[text=warm,font=\sffamily\bfseries\small] at (2.69,2.00) {负类};
+\fi
+\draw[hair] (0,0) rectangle (3.55,2.75);
+\draw[teal,line width=1.9pt] (0,2.75) -- (0,0) -- (3.55,0);
+\node[text=teal,font=\sffamily\bfseries\small] at (.95,.66) {正类};
+\node[below=2pt,text=deep] at (1.775,0) {\(\lab\)};
+\node[below left,font=\small] at (0,0) {\(0\)};
+\node[above,font=\small] at (0,2.75) {\(y\)};
+\node[right,font=\small] at (3.55,0) {\(x\)};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\mini{图 1\quad 两个多项式在粗线所示的两条轴上都等于 \(1/4\)。约定余量等于零时归正类，右图曲线 \(xy=1/4\) 本身也属于正类。均匀分布下，两图标签不同的面积约为 \(40.34\%\)。}
+\sub{本报告给出的三个精确量}
+\begin{tabularx}{\linewidth}{@{}p{3.65cm}X@{}}
+\toprule
+\lead{所知信息}&\lead{可保证的结论}\\
+\midrule
+两轴与混合偏导界 & 随机化预测的最坏错误率最小值，等于逐点有歧义的概率质量的一半。\\
+另知等距 \(3\times3\) 节点 & 对单位方形内任一点恢复实数值，最坏最优绝对误差为 \(5M/16\)。再求标签时，逐点歧义未必能同时实现。\\
+两轴和右上角为零 & 混合界为 \(1\)、均匀分布、阈值 \(2/5\) 时，最优最坏错误率为 \(\frac35\log\!\frac32-\frac15\approx4.33\%\)。\\
+\bottomrule
+\end{tabularx}
+\vfill
+\mini{全文仅用抽象函数、概率测度与人工表。第 2–6 页给出轴值结论和次序反例，第 7–11 页处理网格，第 12–20 页研究连续风险，第 21 页给出统一判据，最后附反例索引、理论基线与复算记录。}
+{\ttfamily\small\color{muted}\ID\hfill v1}
+
+\hd{问题与反例}{01}{完整的轴值究竟确定了什么}
+记 \(Q=[0,1]^2\)，\(E=\{(x,y)\in Q:xy=0\}\)，\(Q_+=Q\setminus E\)。以下的“轴外”包括另两条边上的非轴点。光滑指能光滑延拓到 \(Q\) 的某个开邻域。实数得分 \(F\)、固定阈值 \(\tau\) 与余量 \(F-\tau\) 给出标签
+\[
+ D_F(z)=\ind\{F(z)\ge\tau\},\qquad z=(x,y).
+\]
+\lead{观测}给定完整的实值函数 \(a(x)=F(x,0)\)、\(b(y)=F(0,y)\)，必须有 \(c=a(0)=b(0)\)。定义可加部分与交互余项
+\[
+ A(x,y)=a(x)+b(y)-c,\qquad r(x,y)=F(x,y)-A(x,y).
+\]
+这正是以原点为锚的双变量分解 \refn{1}。恒有 \(r|_E=0\)。在给定的候选类中，某个量可识别，是指所有与观测相容的候选都给出同一数值。空候选类只表示假设冲突。
+
+\sub{命题 1\quad 任意有限组轴外值都可指定}
+对任意相容的光滑 \(a,b\)，所有光滑延拓恰为
+\[
+ F(x,y)=A(x,y)+xy\,q(x,y),\qquad q\in C^\infty(Q).
+\]
+对任意有限个互异的 \(z_i=(x_i,y_i)\in Q_+\) 以及任意 \(v_i\in\R\)，存在同一个这样的 \(F\)，对所有 \(i\) 满足 \(F(z_i)=v_i\)。
+
+\lead{证明}沿两方向依次积分，得到
+\[
+ r(x,y)=\int_0^x\int_0^y F_{xy}(s,u)\dd u\dd s
+ =xy\int_0^1\int_0^1 F_{xy}(sx,uy)\dd u\dd s .
+\]
+最后的积分是光滑函数。反向代入立即验证。取下式中的多项式即可同时插值，空积取 \(1\)。
+\[
+ q(z)=\sum_i\frac{v_i-A(z_i)}{x_i y_i}
+       \prod_{j\ne i}\frac{\|z-z_j\|_2^2}{\|z_i-z_j\|_2^2}.
+\]
+轴值解析时该例也解析。若只要求光滑，还能在各点附近选取互不相交、远离 \(E\) 的光滑截断函数，逐项修正 \(A\)。这样所有阶的轴上偏导也不变 \refn{5}。\qed
+
+\call[sand]{\lead{两个量词不能互换}若 \(F(z_0)>\tau\) 且 \(z_0\in E\)，每个固定的连续延拓在该点附近都为正类。命题 1 却排除了一个适合全部延拓的统一邻域。取 \(F_\pm=\tau\pm xy\) 时两轴恰在阈值上，整个 \(Q_+\) 标签相反。若要求轴上有严格正余量，可取首页的 \(1/4\pm xy\)，分歧区域变为 \(xy>1/4\)。}
+\mini{若把分类函数本身要求成连续映射 \(Q\to\{0,1\}\)，连通性迫使它为常数。本文的平滑性始终施加在实值函数上。仅给轴上标签时，信息还要更少。例如 \(x+y-3\) 和 \(x+y-3/2\) 均可加且轴上同为负类，在 \((9/10,9/10)\) 却异类。}
+
+
+\mini{在含原点的任意有界矩形中，沿两条有向线段积分得到同一分解。坐标允许为负时，下页的点值半径改写为 \(M|xy|\)。余项 \(\pm Mxy\) 在异号象限互换上下端点，两个候选仍可同时见证全部标签分歧。后文的面积和网格常数均按单位正方形计算。}
+\hd{可识别区间}{02}{从混合差分到精确的点值半径}
+对矩形 \(C=[u,v]\times[s,t]\subset Q\) 定义混合差分
+\[
+ \dif_C F=F(v,t)-F(u,t)-F(v,s)+F(u,s).
+\]
+在 \(F\in C^2\) 下，\(\dif_C F=\int_C F_{xy}\)。因此对给定 \(M\ge0\)，以下两个条件等价。
+\[
+  |F_{xy}|\le M\text{ 在 } Q\text{ 上处处成立}
+  \quad\Longleftrightarrow\quad
+  |\dif_C F|\le M|C|\text{ 对每个非退化矩形 }C\subset Q .
+\]
+正向取绝对值积分。反向让含给定点的矩形缩小，连续性保证积分均值趋于该点的混合偏导，边界处使用单侧矩形。只知道少数矩形的差分无法完成这一步。
+
+\sub{定理 2\quad 给定轴值和混合界时的识别区间}
+为容纳分段构造，另定义积分函数类。记 \(P_z=[0,x]\times[0,y]\)，\(|C|\) 表示面积。
+\[
+ \calF_M(A)=\left\{A+\int_{P_z}h:\ h\text{ 可测},\ |h|\le M\text{ 几乎处处}\right\}.
+\]
+记 \(\calF_M^\infty(A)\) 为其中可用光滑 \(h\) 表示的子类，以下假定轴值光滑。对两类中的任一类及任意固定 \(z\)，点值集合恰为
+\[
+ \boxed{[L(z),U(z)]=[A(z)-Mxy,\ A(z)+Mxy] .}
+\]
+\lead{证明}矩形积分绝对值至多 \(Mxy\)。取常数 \(h=\lambda\in[-M,M]\) 可遍历整个区间。特别地，函数 \(L,U\) 同时实现全部点上的相应端点。\qed
+
+\lead{单侧约束}若已知 \(m\le F_{xy}\le M\)，端点改为 \(A+mxy,A+Mxy\)。只有 \(F_{xy}\ge0\) 时给出下界 \(F\ge A\)，上方仍无界。若所有矩形差分为零，则 \(F=A\)，取 \(C=P_z\) 即可看出。
+
+\sub{三种“曲率”信息的作用不同}
+\lead{纯二阶界}即使 \(F_{xx}=F_{yy}=0\)，仍有 \(F=\lambda xy\) 这一族同轴函数，\(\lambda\) 可任意大。限制 Hessian 的算子范数则必然限制 \(|F_{xy}|\)，因为它是两个单位坐标向量之间的矩阵元。后者给出的区间未必在更小的 Hessian 类中取满。
+
+\lead{积分范数}在上述积分表示中，若改用 \(\|h\|_p\le K\)，\(1\le p\le\infty\)，则由 Hölder 不等式，轴外点的精确半径为 \(K(xy)^{1-1/p}\)。取 \(h=\pm K(xy)^{-1/p}\ind_{P_z}\) 即达。此处说的是可测类，轴上半径总为零。
+
+\call[sand]{\lead{可检验的逆命题}即便所有以原点为顶点的矩形都满足 \(|r(x,y)|\le xy\)，也不能推出 \(|F_{xy}|\le1\)。令 \(F=xy\sin(2\pi x)\)，轴值全零。在 \(x=1/2\) 处有 \(F_{xy}=-\pi\)。矩形的起点能否移动是等价性成立的关键。}
+
+
+\mini{\lead{去掉二阶可微假设}对任意给定轴值，若所有矩形均有上述差分界，仍可写成积分形式。将每轴等分为 \(2^n\) 份，每格取 \(h_n=\Delta_C F/|C|\)。它们一致有界，在 \(L^2\) 中取弱收敛子列 \refn{8}，用各可测集的指示函数检验得极限 \(|h|\le M\) 几乎处处。对任一二进有理节点，从某级起，矩形积分都因抵消而等于 \(r\)。差分界又给出余项的连续模 \(M(|\Delta x|+|\Delta y|)\)，故由稠密性可推到全部点。反向只需对矩形积分取绝对值。}
+\hd{决策与最坏误差}{03}{不可识别下界何时就是精确风险}
+固定一个非空的相容函数类 \(\calG\)，给定 \(Q\) 上的 Borel 概率 \(\mu\)。规则只能利用已知信息和待判断的位置 \(z\)。用可测 \(q:Q\to[0,1]\) 表示输出正类的概率，令
+\[
+ \risk(q,F)=\int_Q\big[q(1-D_F)+(1-q)D_F\big]\dd\mu,\qquad
+ \Rr=\inf_q\sup_{F\in\calG}\risk(q,F).
+\]
+将 \(q\) 限定为只取 \(0,1\) 得 \(\Rd\)。最坏情形由同一个 \(F\) 覆盖整个积分。对任意相容的 \(F_1,F_2\)，在其标签不同处两个损失之和为 \(1\)，故
+\[
+ \Rr\ \ge\ \tfrac12\mu\{D_{F_1}\ne D_{F_2}\}. \tag{1}
+\]
+这也是两种观测分布完全相同时的两点下界 \refn{3}。若两个可能标签在同一固定点上相反，则该点确定性最坏错误为 \(1\)，公平抛币可把随机化最坏错误降到 \(1/2\)。
+
+\sub{定理 3\quad 只知两轴和混合界时有等式}
+在定理 2 的任一类中，令 \(W=\{z:L(z)<\tau\le U(z)\}\)。则
+\[
+ \boxed{\Rr=\mu(W)/2},\qquad
+ \mu(W)/2\le\Rd\le\mu(W).
+\]
+\lead{证明}当 \(L\ge\tau\) 时恒正，当 \(U<\tau\) 时恒负。其余位置恰为 \(W\)，两种标签都可取。将 \(F_1=L,F_2=U\) 代入式 (1) 得下界。在 \(W\) 内公平抛币、其余处输出已确定的标签，得到相同上界。确定规则在 \(W\) 外照此输出即得所述上界。\qed
+
+\lead{概率与实值}正类概率的最小值和最大值分别为 \(\mu(L\ge\tau),\mu(U\ge\tau)\)，中间值遇到原子可能跳过。估计实值的最优最坏积分绝对误差为 \(\int Mxy\dd\mu\)，积分平方误差为 \(\int M^2x^2y^2\dd\mu\)。取 \(A\) 即达。任意估计对两个端点的绝对误差平均至少为半径，平方误差平均至少为半径平方，积分即得反向界。标量中点原理见 \refn{2}。
+
+\sub{没有共同的 \(M\) 时，光滑性本身的代价}
+对所有光滑延拓，\(\Rr=\mu(Q_+)/2,\ \Rd=\mu(Q_+)\)。前者由 \(A\pm nxy\) 的标签分歧逐点趋于覆盖 \(Q_+\) 及有界收敛得到。后者固定任意确定规则，把两类预测的轴外集合各取紧子集，使总遗漏质量小于任意 \(\varepsilon>0\)。有限 Borel 测度的内正则性保证可取。用不相交且避开两轴的光滑截断函数 \refn{5}，在两个紧集分别把 \(A\) 改成与预测相反的严格余量。于是最坏错误至少为 \(\mu(Q_+)-\varepsilon\)。轴上照真值输出给出反向界。另在任一轴外点，实值绝对误差的最坏值无穷大。
+
+\call{\lead{确定规则的上界可达}即使给定 \(M>0\)，当两轴都恒等于 \(\tau\) 时，上述两个紧集上的正负修正可同时乘以充分小的正数，混合偏导界就会满足，严格符号仍然保留。故此时 \(\Rd=\mu(Q_+)=\mu(W)\)。这排除了把随机化结论直接套到确定规则上的做法。}
+
+\hd{边界概率}{04}{数值误差多小，标签才会稳定}
+\lead{分布的角色}以下概率均相对于事先指定的同一个 \(\mu\)。函数没有自带的“翻转概率”。设 \(G\) 是参照得分，\(\varepsilon(z)\ge0\) 为确定的可测误差界，若 \(|F-G|\le\varepsilon\)，则
+\[
+ \{D_F\ne D_G\}\subseteq
+ \{-\varepsilon\le G-\tau<\varepsilon\}
+ \subseteq \{|G-\tau|\le\varepsilon\}. \tag{2}
+\]
+若 \(G\ge\tau\) 而 \(F<\tau\)，必有 \(G-\tau<\varepsilon\)。反向翻转给出 \(G-\tau\ge-\varepsilon\)。这也解释了端点的开闭。取 \(G=A,\varepsilon=Mxy\)，中间集合恰为 \(W\)。
+
+\sub{三个可以逐项检验的充分条件}
+\lead{边界带概率}若对 \(0<t\le t_0\) 有 \(\mu(|G-\tau|\le t)\le C t^\alpha\)，其中 \(0<C<\infty,\alpha>0\)，且 \(\|\varepsilon\|_\infty\le\delta\le t_0\)，则分歧概率至多 \(C\delta^\alpha\)。若只控制 \(0<|G-\tau|\le t\)，须再加 \(\mu(G=\tau)\)。例如 \(G\equiv\tau,F\equiv\tau-\delta\) 使去掉等号后的带概率为零，而实际分歧为一。
+
+\lead{局部密度}若 \(G-\tau\) 在 \([-t_0,t_0]\) 内绝对连续且密度至多 \(B\)，带概率至多 \(2Bt\)。一个常用的几何充分条件是 \(\mu\) 对面积的密度至多 \(K\)，且处处 \(G_x\ge m>0\)。每个固定 \(y\) 上，带内任意两点的横向距离至多 \(2t/m\)，积分给出 \(2Kt/m\)。
+
+\lead{只有平均误差}对任意 \(s>0\) 与 \(0<t\le t_0\)，将分歧按误差是否超过 \(t\) 分开，用 Markov 不等式得到
+\[
+ \mu(D_F\ne D_G)\le C t^\alpha+t^{-s}\int |F-G|^s\dd\mu.
+\]
+若积分为 \(B_s>0\) 且 \(t=(B_s/C)^{1/(s+\alpha)}\le t_0\)，右端为
+\(2C^{s/(s+\alpha)}B_s^{\alpha/(s+\alpha)}\)。此式计的是标签不同的概率。文献 \refn{4} 中的超额贝叶斯风险还带有余量权重，不能直接照搬其指数。
+
+\call{\lead{完整的面积例}取 \(A=1/4,\ M=1,\ \tau=0\)，令 \(\mu\) 为单位方形的均匀分布。则
+\[
+ \mu(W)=\int_{1/4}^1\left(1-\frac1{4x}\right)\dd x
+       =\frac34-\frac14\log 4\approx0.403426 .
+\]
+首页的两个函数同时达到分歧上下端。若把全部质量放在 \((1/2,1/2)\)，负号函数恰好等于零，分歧率为零。同样的函数换一个测度就会改变答案。}
+
+\sub{边界本身没有质量，也不保证线性速率}
+令 \(G=xy,\ \tau=0\)，仍用均匀面积。集合 \(G=0\) 只含两轴，质量为零。可是对 \(0<t<1\)，
+\[
+ \mu(0<G\le t)=\int_0^t1\dd x+\int_t^1 t/x\dd x
+              =t(1-\log t).
+\]
+它与 \(t\) 的比值无界。故不能单凭得分光滑且边界无原子就断言带概率是 \(O(t)\)。若只需分歧概率趋于零，边界无质量和一致误差趋零已经足够，理由是递减边界带的测度收敛到等值集的测度。
+
+\hd{组合次序}{05}{不交换何时能改变一个性质}
+令 \(S_x,T_y\) 是集合 \(\mathcal X\) 上的映射，\(S_0=T_0=\mathrm{id}\)。固定初态 \(u_0\) 和读出函数 \(\phi:\mathcal X\to\R\)。约定右边的映射先作用，比较
+\[
+ F_{ST}(x,y)=\phi(T_y S_x u_0),\qquad F_{TS}(x,y)=\phi(S_x T_y u_0).
+\]
+只要 \(xy=0\)，两值必相同。若 \(S_x,T_y\) 不交换，则存在一个初态使两个结果 \(u,v\) 不同。取性质“属于单点集 \(\{u\}\)”即可区分它们。若状态位于欧氏空间，还可以选取光滑仿射读出
+\[
+ \phi(w)=\langle u-v,w-(u+v)/2\rangle .
+\]
+两次读出分别为 \(\pm\|u-v\|^2/2\)，零阈值严格区分。这一论证的量词是“存在初态、存在性质”。
+
+\sub{一个固定初态和固定读出同时适用于全部参数的例子}
+在 \(\R^3\) 上定义两个光滑仿射族
+\[
+ S_x(u,v,w)=(u+x,v,w-xv),\qquad
+ T_y(u,v,w)=(u,v+y,w+yu).
+\]
+同一族内参数相加对应复合，参数取负给出逆。选 \(u_0=(0,0,c)\)，\(\phi(u,v,w)=w\)，直接代入得
+\begin{align*}
+ T_yS_x u_0&=(x,y,c+xy),& F_{ST}&=c+xy,\\
+ S_xT_y u_0&=(x,y,c-xy),& F_{TS}&=c-xy .
+\end{align*}
+\(c=\tau\) 时，对每个轴外点，一个结果大于阈值，另一个小于阈值。取 \(c=1/4,\tau=0\) 即得到图 1。映射不交换与流的经典理论可参照 \refn{7}，这里的等式完全由代入证明。
+
+\sub{不能把不交换、非零交互和标签改变画等号}
+\lead{不交换而读出不变}将上例读出改成 \(u+v\)，两个得分都为 \(x+y\)。仍读出 \(w\) 而把 \(c\) 取为 \(2,\tau=0\)，得分不同但标签始终相同。
+
+\lead{交换而交互非零}在平面上分别沿两个坐标平移，从原点出发，读出 \(\phi(u,v)=uv\)。两个次序都给出 \(xy\)，其混合偏导为 \(1\)。
+
+\call{\lead{定量判断}若读出对给定度量是 \(K\)-Lipschitz，两次得分之差不超过 \(K\,d(T_y S_x u_0,S_x T_y u_0)\)。第一个得分到阈值的距离严格超过这个上界，就可保证标签不变。若改知两个次序的混合界分别为 \(M_1,M_2\)，定理 2 给出 \(|F_{ST}-F_{TS}|\le(M_1+M_2)xy\)。上面的仿射例在 \(M_1=M_2=1\) 时恰达等号。}
+
+\hd{矩形网格}{06}{有了内部节点，怎样算出精确区间}
+\lead{本页开始增加信息}仍给定完整两轴和混合界 \(M>0\)，另知网格 \(0=x_0<\cdots<x_m=1,\ 0=y_0<\cdots<y_n=1\) 的所有节点值，轴上节点必须与原函数相容。每个网格单元 \(C\) 的面积记为 \(s_C\)，由四角算出 \(d_C=\Delta_C F\)。
+
+\sub{定理 4\quad 可测积分类的逐格消元}
+在 \(\calF_M(A)\) 中，数据相容当且仅当每格满足 \(|d_C|\le Ms_C\)。对待求点 \(z\)，令 \(p_C=|P_z\cap C|\)，\(q_C=s_C-p_C\)。则其精确点值区间为
+\[
+ \left[A(z)+\sum_C l_C,\ A(z)+\sum_C u_C\right], \tag{3}
+\]
+\[
+ l_C=\max\{-Mp_C,d_C-Mq_C\},\qquad
+ u_C=\min\{Mp_C,d_C+Mq_C\}.
+\]
+区间中点是最优绝对误差估计，半径为
+\[
+ \boxed{r_G(z)=\sum_C\min\left\{Mp_C,\ Mq_C,\ (Ms_C-|d_C|)/2\right\}.} \tag{4}
+\]
+
+\lead{证明}相邻差分求和会抵消内部边项。每个节点的 \(F-A\) 正是从原点到该节点所覆盖单元的 \(d_C\) 之和。因此数据要求等价于每格 \(\int_C h=d_C\)。取 \(h=d_C/s_C\) 逐格常数，就证得相容性的充分性。必要性来自积分界。
+
+令 \(v=\int_{C\cap P_z}h\)。取值需同时满足 \(|v|\le Mp_C\) 和 \(|d_C-v|\le Mq_C\)。两区间相交即给出 \(l_C,u_C\)。对每个相交值，把 \(h\) 在两块上分别取为 \(v/p_C\) 和 \((d_C-v)/q_C\)，面积为零的块直接略去。各格相互独立，故各区间相加就是全部可取值。计算 \(u_C-l_C\)，即将两个上界分别减两个下界后取最小，四项为 \(2Mp_C,2Mq_C,Ms_C+d_C,Ms_C-d_C\)。除以二得式 (4)。\qed
+
+\call{\lead{如何证伪一个给定的界}一格出现 \(|d_C|>Ms_C\) 即足以拒绝所给 \(M\)。若格格通过，能推出可测类中至少存在一种延拓。对从数据反推的界而言，\(\max_C|d_C|/s_C\) 是必要下界，也是可测类中的最小可行值。它不能充当未知真实函数的导数上界。}
+\mini{两个极端有助于检查符号。完全覆盖或完全未覆盖的格对不确定度贡献为零。若 \(|d_C|=Ms_C\)，则该格的 \(h\) 几乎处处被固定为同一极值，部分覆盖也贡献零。\(M=0\) 时，直接检查全部 \(d_C=0\) 即可。}
+
+\vspace{4pt}
+\begin{minipage}{0.35\linewidth}
+\centering
+\begin{tikzpicture}[x=1.3cm,y=1.3cm]
+\fill[soft] (0,0) rectangle (2,2);
+\fill[teal!17] (0,0) rectangle (1.5,1.5);
+\fill[teal!38] (0,0) rectangle (1,1);
+\fill[warm!25] (1,1) rectangle (1.5,1.5);
+\draw[muted] (0,0) rectangle (2,2) (1,0)--(1,2) (0,1)--(2,1);
+\draw[teal,line width=.95pt] (0,1.5)--(1.5,1.5)--(1.5,0);
+\fill[warm] (1.5,1.5) circle(1.85pt) node[above right,black] {\(z\)};
+\node at (.5,.5) {\(1\)};
+\node at (.5,1.25) {\(\frac12\)};
+\node at (1.25,.5) {\(\frac12\)};
+\node at (1.25,1.25) {\(\frac14\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.62\linewidth}
+\mini{图 2\quad \(3\times3\) 节点形成四个单元。待求点 \(z=(3/4,3/4)\) 的矩形 \(P_z\) 覆盖左下整格、两个半格和右上角格的四分之一。图内数字是各格的覆盖比例 \(p_C/s_C\)，还需要乘以格面积 \(1/4\) 才能代入式 (4)。}
+\end{minipage}
+
+\hd{光滑延拓}{07}{为什么区间端点有时只能逼近}
+\lead{需要区分的两件事}最坏绝对误差由取值集合的闭包决定。分类规则 \(F\ge\tau\) 还会区分上端点是否可取。本页给出有限网格下精确的光滑判据。
+
+\sub{引理 5\quad 饱和块的接触判据}
+把 \(Q\) 分成有限个有正面积的矩形或矩形并 \(B_j\)，各块内部不交，边界面积为零，且每块按其内部的闭包理解。规定 \(\int_{B_j}h=e_j\)，要求 \(h\) 光滑且 \(|h|\le M\)，\(M>0\)。称 \(e_j=\pm M|B_j|\) 的块为正、负饱和块。解存在当且仅当
+\[
+ |e_j|\le M|B_j|\ \text{对所有 }j\text{ 成立，且正、负饱和块的闭包互不相交。}
+\]
+
+\lead{必要性}若达到积分的上界，连续性迫使 \(h=M\) 遍及该块内部及其闭包。下界情形同理。异号饱和块即使只共一个角点，也会矛盾。
+
+\lead{充分性}记正、负饱和块的闭包并为 \(K_+,K_-\)。它们是分离的紧集。用取值在 \([0,1]\) 的光滑截断函数 \(\chi_\pm\)，使之在各自紧集上等于一，支集位于互不相交的窄邻域内 \refn{5}。空集对应零函数。令 \(h_0=M(\chi_+-\chi_-)\)。
+
+在每个非饱和块内，随着邻域缩窄，\(\int_{B_j} h_0\to0\)，去掉这些邻域后可用的内部面积趋于 \(|B_j|\)。原因是它与饱和块的交只在零面积边界上。由于块数有限且 \(|e_j|<M|B_j|\)，可一次选好邻域，再于各块剩余内部选取 \(0\le\psi_j\le1\) 的光滑紧支集函数，使
+\[
+ M\int_{B_j}\psi_j>\left|e_j-\int_{B_j}h_0\right|.
+\]
+先取面积充分大的内部紧子集，再作截断即可。令
+\[
+ h=h_0+\sum_{j\text{ 非饱和}}\frac{e_j-\int_{B_j}h_0}{\int_{B_j}\psi_j}\,\psi_j .
+\]
+所有修正项支集互不相交，且避开 \(h_0\) 的支集，故保持 \(|h|\le M\)，各块积分也逐一满足。\qed
+
+\sub{推论\quad 先检查整格，再检查切开的两块}
+原网格用引理 5 检查是否有光滑解。若有解，式 (3) 是光滑点值集合的闭包。事实上，在有两块正面积的非饱和格中，把 \(v\) 取在 \((l_C,u_C)\) 就使两块均严格不饱和。未切开的格和原饱和格保持原约束。以同一内分比例取所有非退化区间，即得总区间的每个内点。若总区间退化，原有解已实现该唯一值。
+
+\call[sand]{取上端点时每格必须取 \(v=u_C\)，下端点同理。只需对两块的目标积分 \(v,d_C-v\) 再用引理 5。例取 \(M=1,A=0,d_Q=0\)，\(z=(2/3,3/4)\)。两块面积各 \(1/2\)，上端点 \(1/2\) 会迫使相邻块异号饱和。若 \(\tau=1/2\)，可测类能判正，光滑类必判负。}
+
+\hd{网格上界}{08}{等距网格的最坏误差常数}
+\lead{定理 6}在长宽皆为一的正方形上，两轴完整已知。将横向、纵向分别等分为 \(m,n\) 个小区间，并给出全部节点。对每份相容数据和每个待求点，先求任意实数估计所能达到的最小最坏绝对误差，再对数据和点取上确界。可测类和光滑类得到同一个值
+\[
+ \mathcal E_{m,n}=
+ \begin{cases}
+ \displaystyle M\frac{2m+2n-3}{4mn},&m,n\ge2,\\[4pt]
+ M/2,&\min(m,n)=1 .
+ \end{cases} \tag{5}
+\]
+\lead{证明}式 (4) 中每格取 \(d_C=0\) 即同时令全部半径最大，这份数据由 \(F=A\) 实现。写 \(x=(i+\alpha)/m,\ y=(j+\beta)/n\)，其中 \(0\le i<m,\ 0\le j<n\) 为整数，\(\alpha,\beta\in[0,1]\)。令 \(f(t)=\min(t,1-t)\)。除整格外，只有两条边带和一个角格贡献，故最坏半径为
+\[
+ \frac{M}{mn}\big[j f(\alpha)+i f(\beta)+f(\alpha\beta)\big]. \tag{6}
+\]
+固定 \(\alpha,\beta\) 选 \(i=m-1,\ j=n-1\) 可达最大。若两系数至少为一，把 \(\alpha\) 改成 \(1/2\)，第一项增加 \(j|\alpha-1/2|\)，末项因 \(f\) 为 \(1\)-Lipschitz 至多损失 \(\beta|\alpha-1/2|\)。再把 \(\beta\) 改成 \(1/2\) 同理。代入即得第一式。若 \(m=1\)，括号至多 \(n/2\)，取 \(\alpha=1/2,\beta=1\) 即达。另一侧对称。引理 5 的闭包结论保证光滑类的上确界相同。\qed
+
+\sub{只给节点时，另一种二阶界才适用}
+若没有完整轴值，仅限制混合偏导，即使其恒为零，函数
+\(F=K\prod_{i=0}^m(x-x_i)\) 也在全部节点为零，在两列之间却可任意放大。若另有 \(|F_{xx}|\le B_x, |F_{yy}|\le B_y\)，某格边长为 \(h_x,h_y\)，四角双线性插值 \(I_xI_y F\) 满足 \refn{6}
+\[
+ \|F-I_x I_yF\|_\infty\le (B_x h_x^2+B_y h_y^2)/8 .
+\]
+一维误差由两端零值和二阶导界夹在 \(\pm B(x-u)(v-x)/2\) 之间，可由凹凸性验证。再用 \(F-I_xI_y F=(F-I_x F)+I_x(F-I_y F)\) 及 \(I_x\) 的凸组合权重即得。两方向的二次抛物线相加，在格心达界。
+
+\call[sand]{\lead{有限网格不能验证连续导数界}令 \(F_K=K\sin(2\pi x)\sin(2\pi y)\)。两轴与等距 \(3\times3\) 全表均为零，但 \(F_K(1/4,1/4)=K\)，且 \(\|(F_K)_{xy}\|_\infty=4\pi^2|K|\)。式 (5) 的 \(M\) 必须另有依据。}
+
+\sub{把实值误差换成网格上的标签保证}
+对式 (3) 的中点函数 \(\widehat F\)，若 \(|\widehat F(z)-\tau|>r_G(z)\)，则全部相容标签一致。等号时查第 8 页的端点判据。若另知 \(\mu(|\widehat F-\tau|\le t)\le C t^\alpha\)，并且式 (5) 的半径处于该假设的有效范围，式 (2) 就给出分歧上界 \(C\mathcal E_{m,n}^{\alpha}\)。这个推论只用到一个已知概率界。
+
+\hd{人工复算}{09}{四张小表和一个格内点}
+以下全部取 \(x,y\in\{0,1/2,1\}\)，横列是 \(x\)，各行是递增的 \(y\)。上方两张表采用 \(F_\pm=1/4\pm xy\)，阈值为零。下两张表分别给出零函数与 \(G=xy(x+y)/4\)。\par
+\begingroup\centering\small\setlength{\tabcolsep}{11pt}\renewcommand{\arraystretch}{1.37}
+\begin{tabular}{c|ccc}
+\multicolumn{4}{c}{\color{teal}\({F_+}\)}\\
+\(y\backslash x\)&\(0\)&\(1/2\)&\(1\)\\\hline
+\(0\)&\(1/4\)&\(1/4\)&\(1/4\)\\
+\(1/2\)&\(1/4\)&\(1/2\)&\(3/4\)\\
+\(1\)&\(1/4\)&\(3/4\)&\(5/4\)
+\end{tabular}\hfill
+\begin{tabular}{c|ccc}
+\multicolumn{4}{c}{\color{warm}\({F_-}\)}\\
+\(y\backslash x\)&\(0\)&\(1/2\)&\(1\)\\\hline
+\(0\)&\(1/4\)&\(1/4\)&\(1/4\)\\
+\(1/2\)&\(1/4\)&\(0\)&\(\color{warm}-1/4\)\\
+\(1\)&\(1/4\)&\(\color{warm}-1/4\)&\(\color{warm}-3/4\)
+\end{tabular}\par\vspace{7pt}
+\begin{tabular}{c|ccc}
+\multicolumn{4}{c}{\color{teal}\sffamily 零表}\\
+\(y\backslash x\)&\(0\)&\(1/2\)&\(1\)\\\hline
+\(0\)&\(0\)&\(0\)&\(0\)\\
+\(1/2\)&\(0\)&\(0\)&\(0\)\\
+\(1\)&\(0\)&\(0\)&\(0\)
+\end{tabular}\hfill
+\begin{tabular}{c|ccc}
+\multicolumn{4}{c}{\color{teal}\( G\)}\\
+\(y\backslash x\)&\(0\)&\(1/2\)&\(1\)\\\hline
+\(0\)&\(0\)&\(0\)&\(0\)\\
+\(1/2\)&\(0\)&\(1/16\)&\(3/16\)\\
+\(1\)&\(0\)&\(3/16\)&\(1/2\)
+\end{tabular}\par\endgroup
+\sub{逐格复算 \({z=(3/4,3/4)}\)}
+已知下方两张表各自的轴值恒零，各自另有 \(M=1\)。\(G_{xy}=(x+y)/2\) 满足该界。每格面积 \(4/16\)。下表按先横后纵的顺序列出四格，所有数值统一乘以 \(16\)。例如右上角最后一格 \(16d_C=8-3-3+1=3\)。
+\par\begingroup\centering\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{cccccc}
+\toprule
+单元 \((i,j)\)&\(16p_C\)&\(16q_C\)&零表 \(16[l_C,u_C]\)&\(16d_C(G)\)&\(G\) 的 \(16[l_C,u_C]\)\\
+\midrule
+\((1,1)\)&4&0&\([0,0]\)&1&\([1,1]\)\\
+\((2,1)\)&2&2&\([-2,2]\)&2&\([0,2]\)\\
+\((1,2)\)&2&2&\([-2,2]\)&2&\([0,2]\)\\
+\((2,2)\)&1&3&\([-1,1]\)&3&\([0,1]\)\\
+\bottomrule
+\end{tabular}\par\endgroup
+\lead{零表}四格相加给出闭包 \([-5/16,5/16]\)，半径 \(5/16\)，与式 (5) 一致。两块面积相等的边带格在上端点要求异号饱和，光滑类取不到两端。
+
+\lead{\(G\) 表}区间为 \([1/16,3/8]\)，中心 \(7/32\)，半径 \(5/32\)，真值 \(27/128\) 在其中。两端均无异号饱和冲突，光滑类都能取到。若阈值为 \(3/8\)，正类仅在上端点出现。若阈值为 \(1/16\)，则所有候选均判正。
+\mini{上方两表各格混合差分分别是 \(+1/4\) 和 \(-1/4\)。两表的中心标签相同，因为零归正类。其余三个轴外节点标签不同。表格也收录于复算包的 \texttt{tables.csv}。}
+
+\hd{联合可行性}{10}{三个点各有两种标签，合起来只有四种}
+仍用上页的零表、完整零轴、\(M=1\)。在左下单元上用 \(u=2x,v=2y\)，令 \(g(u,v)=4F(u/2,v/2)\)。于是 \(g=\int_{[0,u]\times[0,v]}h\)，其中 \(|h|\le1\)，且 \(\int_Qh=0\)。原阈值 \(1/10\) 对应 \(g\) 的阈值 \(2/5\)。考虑三个归一化位置
+\[
+ z_1=(1/2,9/10),\qquad z_2=(7/10,7/10),\qquad z_3=(9/10,1/2).
+\]
+令 \(\mu\) 在三个位置各放 \(1/3\) 质量。三个锚定矩形 \(P_i\) 面积为 \(p_i=9/20,49/100,9/20\)，均严格介于 \(2/5\) 与 \(1/2\) 之间。
+
+\sub{每点可正，却不能两点同正}
+单格公式给出第 \(i\) 点的上下确界为 \(\pm p_i\)。由引理 5，每个点都可在光滑类中严格为正，且其余三格的总量仍可取零。全零函数给出全负标签。
+
+对任意两点，记 \(a_{ij}=|P_i\cap P_j|\)。因总积分为零，\(\int_{P_i\cup P_j}h\le1-|P_i\cup P_j|\)。故
+\[
+ g(z_i)+g(z_j)
+ \le 1-p_i-p_j+2a_{ij}. \tag{7}
+\]
+对 \((1,2),(2,3),(1,3)\)，右端依次为 \(19/25,19/25,3/5\)，都小于 \(2\times2/5\)。所以全部可行标签仅有 \(000,100,010,001\)。
+
+\call{\lead{精确下界}给三个单正情形等权。任意随机规则在三个点的正类概率为 \(q_i\)，则对这些情形的平均错误是
+\[
+ \frac13+\frac19(q_1+q_2+q_3)\ \ge\ \frac13 .
+\]
+最坏错误至少是平均错误。恒判负的最坏错误正好是 \(1/3\)，故 \(\Rr=\Rd=1/3\)。逐点歧义质量为一，直接套用定理 3 的 \(1/2\) 会高估最优风险。}
+
+\sub{有限支撑的一般判定法}
+给定有限个位置，沿其坐标细分网格。以每个细块的积分为变量，施加范围约束、原格总和约束，并对每个正标签施加不小于阈值、负标签施加严格小于阈值的线性约束。可测类的充要性由分块常数构造给出。光滑类再按正饱和、负饱和、严格内点分类，排除异号闭包接触的组合，充分性即引理 5。
+
+若标签向量的可行集合是 \(\mathcal V\)，权重为 \(w_i\)，则只需对所有 \(v\in\mathcal V\) 同时要求
+\(\sum_i w_i[q_i(1-v_i)+(1-q_i)v_i]\le r\)，再在 \(0\le q_i\le1\) 内取最小 \(r\)。这给出了精确的有限线性规划表述。严格不等号可用共同的正松弛量表示，不能直接改作等号可取。
+
+\hd{连续均匀情形}{11}{只增加一个角值，问题会怎样变化}
+将上一页的归一化问题直接放在 \(Q\) 上，令 \(\mu\) 为均匀面积，轴值全零，混合界为 \(1\)，额外只知道 \(g(1,1)=0\)。即
+\[
+ g(z)=\int_{P_z}h,\quad |h|\le1,\quad \int_Qh=0,\qquad
+ E_h(t)=\{z:g(z)\ge t\}. \tag{8}
+\]
+分别考虑可测 \(h\) 和光滑 \(h\)。本节记 \(t=\tau,\ b=1-t,\ 1/3\le t<1/2\)。面积用 \(|\cdot|\) 表示，对实数集同一记号表示长度。所有对数为自然对数。
+
+\sub{定理 7\quad 面积、随机化风险和确定性风险}
+记 \(t_*=(3-\sqrt5)/2\approx0.381966\)，定义
+\[
+ B(t)=b\log(b/t)-(b-t),\qquad
+ U(t)=\int_t^b \min\left\{\tfrac12\log\frac{p(1-p)}{t^2},\ -\tfrac12\log p\right\}\dd p .
+\]
+下列结论对两个函数类分别成立，光滑类中的上确界无需取到。
+\begin{align*}
+ \sup_h |E_h(t)|&=B(t),&\quad \Rr&\le U(t)\le B(t),& \Rd&\le B(t),\\
+ t_*\le t<1/2\quad&\Longrightarrow&\Rr&=\Rd=B(t). &&
+\end{align*}
+若 \(1/3\le t<t_*\)，则严格有 \(U(t)<B(t)\)。本报告还给出 \(t=19/50\) 的独立下界 \(L\)，证明 \(L\le\Rr<U(t)\)，且 \(U(t)-L<4.29\times10^{-7}\)。以下逐步证明。
+
+\sub{换坐标与同为正类的必要条件}
+写 \(p=xy,\ r=\frac12\log(x/y)\)。逆变换与面积元为
+\[
+ x=\sqrt p\,e^r,\qquad y=\sqrt p\,e^{-r},\qquad
+ |r|\le S(p)=-\tfrac12\log p,\qquad \dd x\dd y=\dd p\dd r.
+\]
+最后一个等式由雅可比行列式绝对值为 \(xy/p=1\) 得到。因为 \(|g|\le\min(p,1-p)\)，只需考虑 \(p\in[t,b]\)。令 \(E_p\) 为 \(E_h(t)\) 在该 \(p\) 上的 \(r\) 切片，它是紧集，可能为空。
+
+若 \((p,r),(q,s)\) 同为正类，由式 (7) 得
+\[
+ |P_{p,r}\cap P_{q,s}|\ge (p+q-1+2t)/2 .
+\]
+直接将两个矩形的较小边长相乘，左端恰为
+\(\min\{p,q,\sqrt{pq}\,e^{-|r-s|}\}\)。此处 \(P_{p,r}\) 指新坐标对应的原锚定矩形。特别地，取 \(q=1-p\) 得
+\[
+ |r-s|\le D(p):=\tfrac12\log\frac{p(1-p)}{t^2}. \tag{9}
+\]
+
+\hd{连续均匀情形}{12}{配对切片给出两条不同的上界}
+\sub{第一步\quad 任何正类集合的面积至多为 \(B(t)\)}
+固定 \(p\in[t,b]\)，令 \(q=1-p\)，简记 \(D=D(p)=D(q)\)。若两片均非空，分别取它们的最大、最小点。式 (9) 沿两个方向相加，给出
+\[
+ |E_p|+|E_q|\le\operatorname{diam} E_p+\operatorname{diam} E_q\le 2D .
+\]
+若只有 \(E_p\) 非空，在上一页的交面积不等式中两点都取自同一片，记 \(\rho=1/2-t\)，得到
+\[
+ \operatorname{diam} E_p\le \log\frac{p}{p-\rho}\le 2D .
+\]
+最后一步等价于 \((p-\rho)(1-p)\ge t^2\)。该二次函数凹，只用核实两端。两端减去 \(t^2\) 后分别为 \((3t-1)(1/2-t)\) 与 \(t(1/2-t)\)，均非负。若只有另一片非空，交换 \(p,q\) 即可。于是
+\[
+ |E_h(t)|\le\int_t^b D(p)\dd p=\int_t^b\log(p/t)\dd p=B(t). \tag{10}
+\]
+恒判负即给出 \(\Rd\le B(t)\)。
+
+\sub{第二步\quad 允许随机化时，边缘受限的切片可以改进}
+记 \(a_p=(D-S(q))_+\)，其中 \(v_+=\max(v,0)\)。若 \(a_p>0\) 取 \(K_p=[-a_p,a_p]\)，若为零则取空集。因 \(pq\le1/4\le t\)，有 \(D\le S(p)+S(q)\)，所以 \(K_p\) 在本片内。任何 \(K_p\) 中的点与对片整个允许区间的距离均不超过 \(D\)。
+
+规则在 \(K_p\) 内公平抛币，其他地方恒判负。若扩充的 \(E_p\cup K_p,E_q\cup K_q\) 都非空，它们仍满足式 (9)。由第一步的端点相加，两片的错误之和至多
+\[
+ |E_p\setminus K_p|+|E_q\setminus K_q|+a_p+a_q
+ \le 2D-a_p-a_q=\min(D,S(p))+\min(D,S(q)). \tag{11}
+\]
+
+\lead{扩充后仍有空片}设对片 \(E_q\cup K_q=\varnothing\)，则 \(D\le S(p)\)。若 \(a_p=0\)，第一步已足够。否则需证 \(|E_p\setminus K_p|\le2S(q)\)。若在中心带的两侧都有点，长度至多 \(2D-2a_p=2S(q)\)。若只有一侧有点，则至多 \(S(p)-a_p\le2S(q)\)，最后一步因 \(S(p)-S(q)\le D\) 等价于 \(p\ge t\)。对称情形同理。
+
+将式 (11) 对 \(p\) 积分并除以二即得 \(\Rr\le U(t)\)。因 \(D(p)>S(p)\) 等价于 \(p^2(1-p)>t^2\)，且 \(p\le b\le2/3\)，严格改进恰在 \(b^2>t\) 时出现，也就是 \(t<t_*\)。\qed
+
+\hd{连续均匀情形}{13}{面积上界能达到，风险下界也能达到}
+令 \(k=(1/2-t)/t\)，\(a=\sqrt t\,e^{-k/2},\ d=\sqrt t\,e^{k/2}\)。先取
+\[
+ H=\{(u,v)\in[0,d]^2:uv\le t\},\qquad h=2\ind_H-1 .
+\]
+下文将验证所用图形都落在 \(Q\) 内。因 \(ad=t\)，
+\(|H|=ad+\int_a^d t/u\dd u=t+tk=1/2\)，故满足式 (8)。
+
+\sub{正类集合可以显式写出}
+令 \(Y(p)=\sqrt t\,e^{(p-1/2)/(2t)}\)，\(X(p)=p/Y(p)\)，
+\(V(p)=\log(X(p)/\sqrt p)=\tfrac12\log(p/t)-(p-1/2)/(2t)\)。
+对 \(t\le p\le b\)，有 \(a\le Y(p)\le d\)，\(X(t)=d\)，且 \(X\) 递增，因为 \(X'/X=1/p-1/(2t)\ge0\)。所以 \(X(p)\ge d\ge Y(p)\)，切片半宽 \(V(p)=\tfrac12\log(X(p)/Y(p))\) 非负。此时
+\[
+ g(x,y)\ge t \quad\Longleftrightarrow\quad
+ x,y\ge Y(p)\quad\Longleftrightarrow\quad |r|\le V(p). \tag{12}
+\]
+\lead{证明}在 \(P_z\) 里需保留至少 \((p+t)/2\) 的 \(H\) 面积。若只限制一条边 \(x\)，\(a\le x\le d\) 时可保留 \(t+t\log(x/a)\)，恰在 \(x=Y(p)\) 达标。更小的 \(x\) 不足，另一条边同理。反过来，若两边均不小于 \(Y(p)\)，两条被截掉的尾部面积之和为
+\[
+ t\big[(\log(d/x))_++(\log(d/y))_+\big]\le t\log(d/Y(p)).
+\]
+只有一项为正时显然。两项均为正时用 \(p=XY\ge dY\)。实际损失至多这个和，故保留面积足够。严格内部 \(t<p<b,\ |r|<V(p)\) 时不等号严格，因为 \(X(p)>d\)。\qed
+
+\lead{面积} \(X(b)=b\,e^{-k/2}/\sqrt t<1\)，其对数对 \(t\) 的导数为 \((1-3t-2t^2)/(4t^2(1-t))<0\)，在 \(1/3\) 时值为 \(\log(2/\sqrt3)-1/4<0\)。故图形完整落在 \(Q\)。式 (12) 的面积是 \(\int_t^b2V(p)\dd p=B(t)\)，因为线性偏移项积分为零。
+
+\lead{风险}若 \(t\ge t_*\)，作两个保面积变换 \((u,v)\mapsto(e^{\pm k/2}u,e^{\mp k/2}v)\) 作用于 \(H\)。变换后最大边坐标至多 \(e^{k/2}X(b)=b/\sqrt t\le1\)。式 (12) 的推导对正象限内的锚定矩形同样有效，故两正类切片中心移至 \(\pm k/2\)。因 \(V'(p)=1/(2p)-1/(2t)\le0,\ V(t)=k/2\)，两个正类集仅可能在零面积边界接触。由式 (1) 得 \(\Rr\ge(2B)/2=B\)。结合式 (10)，两个风险都等于 \(B\)。
+
+\hd{连续均匀情形}{14}{把可测构造转回光滑函数}
+\sub{例子\quad 阈值为 \(2/5\)}
+这时 \(k=1/4,\ t>t_*\)。图 3 左边表示用来积分的集合 \(H\)，右边表示两种相反缩放所产生的正类区域。一个图用 \((u,v)\)，另一个图用 \((p,r)\)。两种坐标中的面积都是通常的平面面积。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}[x=3.95cm,y=3.95cm]
+\pgfmathsetmacro{\aa}{sqrt(.4)*exp(-.125)}
+\pgfmathsetmacro{\ddt}{sqrt(.4)*exp(.125)}
+\fill[soft] (0,0) rectangle (1,1);
+\fill[teal!25] (0,0)--(\ddt,0)--(\ddt,\aa)--plot[domain=\ddt:\aa,samples=40] (\x,{.4/\x})--(0,\ddt)--cycle;
+\draw[teal,line width=.95pt] (0,\ddt)--(\aa,\ddt)--plot[domain=\aa:\ddt,samples=40] (\x,{.4/\x})--(\ddt,0);
+\draw[muted,thin] (0,0) rectangle (1,1);
+\draw[muted,dashed,thin] (\aa,0)--(\aa,\ddt) (0,\aa)--(\ddt,\aa);
+\node[below] at (\aa,0) {\(a\)};\node[below] at (\ddt,0) {\(d\)};
+\node[below] at (1,0) {\(u\)};\node[left] at (0,1) {\(v\)};
+\node[text=teal] at (.3,.3) {\(h=+1\)};
+\node[text=muted] at (.7,.88) {\(h=-1\)};
+\end{scope}
+\begin{scope}[shift={(6.4cm,1.975cm)},x=26cm,y=6.9cm]
+\draw[hair] (0,-.285) rectangle (.2,.285);
+\draw[muted,dashed] (0,0)--(.2,0);
+\foreach \sgn/\co in {1/teal,-1/warm}{
+\filldraw[draw=\co,fill=\co!21,line width=.8pt]
+plot[domain=0:.2,samples=60] (\x,{\sgn*.125+.5*ln((.4+\x)/.4)-(\x-.1)/.8})
+--plot[domain=.2:0,samples=60] (\x,{\sgn*.125-.5*ln((.4+\x)/.4)+(\x-.1)/.8})--cycle;
+\draw[draw=\co,dashed] (0,{\sgn*.125})--(.2,{\sgn*.125});
+}
+\node[left] at (0,0) {\(0\)};
+\node[left] at (0,.125) {\(\frac18\)};
+\node[left] at (0,-.125) {\(-\frac18\)};
+\node[left] at (0,.285) {\(r\)};
+\node[below] at (0,-.285) {\(.4\)};
+\node[below] at (.1,-.285) {\(.5\)};
+\node[below] at (.2,-.285) {\(.6\)};
+\node[right] at (.2,-.285) {\(p\)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\mini{图 3\quad 左图中阴影面积恰为 \(1/2\)。右图只画出包含两条正类带的窗口，两带各占面积 \(B(2/5)\)。虚线标出其切片中心。}
+\[
+ \Rr=\Rd=\frac35\log(3/2)-\frac15=0.043279064864\ldots
+\]
+另一方面，逐点能够判正的区域在可测类中是 \(t\le xy\le b\)，因为式 (3) 的单格上界为 \(\min(xy,1-xy)\)。零函数又能处处判负。歧义面积为 \([p(1-\log p)]_{t}^{b}\)，其一半约 \(0.06998954\)。即使测度没有原子，把逐点歧义除以二仍可能偏大。
+
+\sub{为何光滑类保留完全相同的风险下界}
+把上述 \(h\) 周期延拓，在二维单位环面上与非负、积分为一、支撑半径趋零的光滑核卷积。卷积 \(h_j\) 保持 \(|h_j|\le1\) 和均值零。由于 \(H\) 的边界和单位方形的边界面积为零，对几乎每个点，\(h\) 在附近为常数，从而 \(h_j\to h\)。有界收敛给出
+\[
+ \sup_{z\in Q}|g_j(z)-g(z)|\le\int_Q|h_j-h|\longrightarrow0 .
+\]
+式 (12) 严格内点处 \(g>t\)，外部 \(g<t\)，例外只位于有限条曲线，故相应标签几乎处处收敛。面积与两种构造的分歧面积随之收敛，式 (1) 的下界可任意逼近。上界本就适用于可测类及其子类。定理 7 的面积与高阈值等式得证。\qed
+
+\hd{较低阈值的构造}{15}{阈值为 0.38 时的下界构造}
+以下只研究式 (8) 中的 \(t=19/50,\ b=31/50\)。第 14 页的平移若要避免正类区域重叠，会有一部分超出方形。这里允许两正类区域一小部分重叠，只用它们标签相反的面积来证明下界。所有数值常数均按精确分数理解。
+
+\sub{两段平台与一段双曲线}
+令 \(\delta=21/5000,\ u_0=247/400,\ f=b^2-\delta^2,\ p_0=u_0^2,\ p_1=(b+\delta)^2\)，并定义
+\[
+ w=\frac{f-p_0}{2(b-u_0)}=0.615222,\quad
+ k_0=2bw-f=0.37849292,\qquad R_0=\frac{t+k_0}{2w}.
+\]
+在 \([t,b]\) 中令 \(c\) 解 \(c(1-c+f)=2tb\)。左端严格递增，代入得 \(0.60314<c<0.60315\)。令
+\[
+ P=1-c,\qquad A_0=t/c=(P+f)/(2b),\qquad B_0=A_0\exp((b-P)/(2t)).
+\]
+直接比较得 \(k_0<t<p_0<f<p_1<P<c<b<2t\)，又有
+\(c<w<R_0<b<b+\delta<A_0<B_0<1\)。末项可用 \(e^z\le1/(1-z)\)（\(0\le z<1\)）核实。取
+\[
+ \kappa(u)=
+ \begin{cases}
+ R_0,&0\le u\le w,\\
+ b,&w<u\le A_0,\\
+ t/u,&A_0<u\le B_0,\\
+ 0,&B_0<u\le1,
+ \end{cases}
+\quad H_+=\{(u,v)\in Q: v\le\kappa(u)\},\quad h_+=2\ind_{H_+}-1.
+\]
+\begin{minipage}{.38\linewidth}
+\centering
+\begin{tikzpicture}[x=4.1cm,y=3.85cm]
+\fill[soft](0,0)rectangle(1,.77);
+\fill[teal!20](0,0)--(0,.6164384)--(.615222,.6164384)--(.615222,.62)--(.63002745,.62)--(.63002745,.60314833)--plot[domain=.63002745:.84503632,samples=36] (\x,{.38/\x})--(.84503632,0)--cycle;
+\draw[teal,line width=1pt](0,.6164384)--(.615222,.6164384)--(.615222,.62)--(.63002745,.62)--(.63002745,.60314833)--plot[domain=.63002745:.84503632,samples=36] (\x,{.38/\x})--(.84503632,0);
+\draw[muted] (0,.77)--(0,0)--(1,0);
+\draw[muted,dashed] (.63002745,0)--(.63002745,.62);
+\node[below] at (.63002745,0) {\(A_0\)};
+\node[below] at (.84503632,0) {\(B_0\)};
+\node[right] at (1,0) {\(u\)};
+\node[left] at (0,.62) {\(b\)};
+\node[text=deep] at (.29,.3) {\(H_+\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.59\linewidth}
+\mini{图 4\quad 图中只显示 \(v\le0.77\) 的窗口。第二段平台宽约 \(0.0148\)，两平台高差约 \(0.00356\)。准确断点见上式。}
+\[
+ \begin{aligned}
+ |H_+|&=wR_0+b(A_0-w)\\
+ &\quad+t\log(B_0/A_0)\\
+ &=(P+t)/2+(b-P)/2=1/2 .
+ \end{aligned}
+\]
+\end{minipage}
+\sub{为什么选这两个高度}
+记 \(J(x,y)=\int_0^x\min(y,\kappa(u))\dd u\)。得分为 \(g_+=2J-xy\)，另取转置 \(h_-(u,v)=h_+(v,u)\)。在 \(p=xy\) 固定时，正类的条件是 \(J\ge(p+t)/2\)。这两个高度让下页的分段边界可解，并在 \(p_0,p_1\) 两处恰好经过 \(x=y\)。这是一组明确见证，不要求这些参数本身最优。
+
+\hd{较低阈值的构造}{16}{沿每条双曲线找出分歧区间}
+对 \(t<p<b\)，令 \(y=p/x\)，定义
+\[
+ x_-(p)=\begin{cases}
+ 2pw/(p+k_0),&p\le f,\\
+ (p+f)/(2b),&f<p\le P,\\
+ A_0e^{(p-P)/(2t)},&p>P ,
+ \end{cases}\qquad
+ x_+(p)=\begin{cases}
+ \dfrac{p}{c}e^{(c-p)/(2t)},&p\le c,\\
+ 1,&p>c .
+ \end{cases} \tag{13}
+\]
+两函数均非减，且 \(x_-(b)=B_0=x_+(t)\)，\(x_+(c)=1\)。下证 \(x_-<x<x_+\) 时 \(g_+>t\)，\(x<x_-\) 时 \(g_+<t\)。
+
+\sub{左端恰达标，右端至少达标}
+第一段有 \(w\le x_-\le A_0,\ R_0\le y\le b\)，故 \(J=wR_0+(x-w)y\)。第二段和第三段左端有 \(y\ge b\)，第三段用 \(p e^{-(p-P)/(2t)}\) 递增即可验证。于是 \(J\) 分别为 \(bx+(t-f)/2\) 和 \((P+t)/2+t\log(x/A_0)\)。三式代入 \(x_-\) 后都等于 \((p+t)/2\)。
+
+右端当 \(p\le c\) 时，\(x\ge B_0,\ t/B_0\le y\le c=t/A_0\)，故
+\(J=t+t\log(yB_0/t)=(p+t)/2\)。当 \(c\le p\le b\) 时，函数 \(J(1,p)\) 是凹函数，因为它积分了 \(\min(p,\kappa(u))\)。在 \(c,b\) 两端等于 \((p+t)/2\)，中间不低于连线。
+
+\sub{内部不会出现更低的值}
+随 \(x\) 递增，\(y=p/x\) 递减。若 \(x\le A_0\)，\(\kappa\) 非递减，故 \(J\) 的沿线导数几乎处处为
+\[
+ \min(y,\kappa(x))-\frac yx\,|\{u\le x:\kappa(u)>y\}|\ge0 .
+\]
+若 \(x\ge B_0\)，水平积分已覆盖全部支撑，随 \(y\) 降低而非增。中间段 \(A_0<x<B_0\) 的直接积分为
+\[
+ J=\begin{cases}
+ (P+t)/2+t\log(x/A_0),& y\ge b,\\
+ wR_0+(A_0-w)y+t\log(x/A_0),&R_0\le y<b,\\
+ A_0y+t\log(x/A_0),&c\le y<R_0,\\
+ t+t\log(p/t),&y<c.
+ \end{cases}
+\]
+依次随 \(x\) 增、增、减、恒定。第二、三段对 \(y\) 求导分别为 \(A_0-w-t/y<0,\ A_0-t/y\ge0\)。连续拼接后先非减再非增。平段只可能取 \(p\)、\(t+t\log(p/t)\) 或 \(1/2\)，均大于 \((p+t)/2\)，其中用到 \(1<p/t<2\)。由此得到所需的严格符号。\qed
+
+\call{记 \(l(p)=\log(x_-/\sqrt p)\)，\(u(p)=\log(x_+/\sqrt p)\)。在 \(|l(p)|<r<u(p)\) 中，\(g_+>t\) 而 \(g_-<t\)，反射到负 \(r\) 即互换。该区间确有正长度。若 \(l<0\)，前两段的 \(p/x_-\le b+\delta<B_0\le x_+\)，末段则 \(l\ge0\)。}
+
+\hd{有理区间核验}{17}{把分歧面积换成可复算的数值界}
+第 17 页的两块反射区域标签相反。用式 (1) 得到
+\(\Rr\ge L:=\int_t^b(u(p)-|l(p)|)\dd p\)。对光滑类，用第 15 页的卷积逼近即可。所用开区域内的余量符号严格，所以由 Fatou 引理，逼近后的分歧面积下极限不小于这两块的总面积。
+
+\sub{下界只需四个分段积分}
+定义 \(\ell_{a,v}(p)=\log((p+a)/(2v\sqrt p))\)。则
+\[
+ \begin{aligned}
+ L={}&\int_t^c D(p)\dd p+\int_c^b S(p)\dd p\\
+ &-\int_t^f|\ell_{k_0,w}(p)|\dd p
+  -\int_f^P|\ell_{f,b}(p)|\dd p .
+ \end{aligned}\tag{14}
+\]
+这是因为上端在 \(p\ge c\) 贡献 \(S(p)\)。将左端末段以 \(q=1-p\) 换元，与右端首段配对，所得对数为 \(\log(\sqrt{p(1-p)}/(cA_0))=D(p)\)。左端其余两段产生上式的两个绝对值。它们分别在 \(p_0,p_1\) 变号，都是先负后正，因为 \(\ell'_{a,v}(p)=(p-a)/(2p(p+a))\)，且 \(p_0+k_0=2w\sqrt{p_0}\)，\(p_1+f=2b\sqrt{p_1}\)。
+
+\sub{上界与数值证书}
+令 \(c_0\in[t,b]\) 解 \(c_0^2(1-c_0)=t^2\)。左端在此区间严格递增。第 13 页给出 \(U=\int_t^{c_0}D+\int_{c_0}^b S\)。设 \(J_0(p)=p\log p-p\)，则三个原函数依次为
+\begin{align*}
+ \int D(p)\dd p&=\tfrac12[J_0(p)-J_0(1-p)]-p\log t,\\
+ \int S(p)\dd p&=-J_0(p)/2,\\
+ \int\ell_{a,v}(p)\dd p&=J_0(p+a)-p\log(2v)-J_0(p)/2 .
+\end{align*}
+\begingroup\centering\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+量 & 经过向下舍入的下端 & 经过向上舍入的上端\\
+\midrule
+\(c\) & 0.6031483270032 & 0.6031483270033\\
+\(c_0\) & 0.6034112412380 & 0.6034112412381\\
+\(L\) & 0.0634694480549 & 0.0634694480550\\
+\(U\) & 0.0634698768119 & 0.0634698768120\\
+\(U-L\) & 0.0000004287570 & 0.0000004287571\\
+\bottomrule
+\end{tabular}\par\endgroup
+\call{\lead{界之间的距离}以上是对两个表达式的有理区间核验，未使用抽样近似连续面积。另算较简单的对照积分得到 \(0.063469358407\ldots\)，低于此处的 \(L\)。对照积分的明确定义和对数余项见复算说明。以下进一步证明原上界 \(U\) 无法成为最优值。}
+
+\hd{严格上界}{18}{达到原上界的函数必须有哪些端点}
+\lead{命题 8}在 \(t=19/50\) 时，式 (8) 两类的 \(\Rr\) 都严格小于 \(U\)。只需对可测类证明。记第 13 页在中心带 \(K_p\) 抛币的规则为 \(q_0\)，设某得分 \(g\) 使它的错误率恰为 \(U\)。本页先刻画这种等号情形，下一页利用它改进规则。
+
+写 \(d_0=1-c_0\)，由第 18 页知 \(b^2<d_0<1/2<c_0<b\)。记扩充切片 \(I_p=E_p\cup K_p\)。积分上界取等要求式 (11) 几乎处处取等。可去掉零测集及其关于 \(1/2\) 的反射，此后的“好点” \(p\) 与 \(1-p\) 都满足等号，且排除有限个端点。
+
+\sub{等号迫使成对切片成为区间}
+两个 \(I\) 在好点处都非空。事实上，若一片为空，第 13 页的同片直径界在 \(t<p<b\) 严格小于 \(2D\)，且单侧情形 \(S(p)-S(1-p)<D(p)\)，都会导致严格损失。非空时，两片长度和等于直径和，紧集没有内部空隙。因此 \(I_p=[\alpha(p),\beta(p)]\)，且两条交叉距离都取等。特别地，
+\[
+ \beta(q)-\alpha(1-q)=D(q)=V(q)+V(1-q).
+\]
+当 \(q\ge d_0\) 时 \(K_q\) 为空，故其两端都是真正的正类点。定义
+\[
+ s(q)=\beta(q)-V(q),\qquad A_1(q)=S(q)-V(q).
+\]
+有 \(s(q)\le A_1(q)\)，且 \(A_1'(q)=1/(2t)-1/q<0\)。若 \(q\in[d_0,c_0]\)，或 \(s(q)<A_1(q)\)，则 \(\alpha(1-q)\) 也是真实正类点。后一种情形若对片有中心带，就有 \(\alpha(1-q)<S(q)-D(q)=-a_{1-q}\)，端点在带外。
+
+\sub{端点的偏移沿切片保持恒定，直至碰到边界}
+将上面的真实端点与任意好点 \(q'\ge d_0\) 的 \(\beta(q')\) 配对。第 12 页的一般交面积不等式给出
+\[
+ s(q')-s(q)\le v-\log(1+v)\le C(q'-q)^2,\qquad v=(q'-q)/(2t). \tag{15}
+\]
+第一步把交面积上界 \(\sqrt{q'(1-q)}e^{-|\beta(q')-\alpha(1-q)|}\) 代入并化简。第二步因 \(|v|\le(b-t)/(2t)<1\)，用 Taylor 公式即可。
+
+在 \([d_0,c_0]\) 内可双向应用式 (15)。用好点作分割并让最大步长趋零，所有步长平方和趋零，故 \(s(q)\) 等于常数 \(s\)。对 \(q>c_0\) 仍沿递增分割前进。上一步若已碰界，下一步有 \(s(q')\le A_1(q')\le s(q)\)，否则用式 (15)。反向看，下一步若碰界就等于 \(A_1(q')\)，否则可用反向式 (15)。累积误差仍趋零。因此
+\[
+ \boxed{\beta(q)-V(q)=\min\{s,A_1(q)\},\quad
+ -\alpha(q)-V(q)=\min\{-s,A_1(q)\}\quad(q\ge d_0).} \tag{16}
+\]
+第二式由反射得到，中心区间的交叉等式保证反射后的常数是 \(-s\)。
+
+\hd{严格上界}{19}{利用共同的严格正类点改进规则}
+由式 (16)，\(|s|\le A_1(c_0)=V(d_0)\)。沿好点取极限，利用 \(g\) 连续，得 \(p=d_0,r=0\) 为正类点。以下固定
+\[
+ p_*=(b^2+d_0)/2,\qquad z_*=(\sqrt{p_*},\sqrt{p_*}).
+\]
+它在抛币带内部，因为 \(p_*<d_0\)。令 \(m=(h+1)/2\)，则 \(0\le m\le1,\ \int_Q m=1/2\)。将证明每个使原规则取等的函数都在 \(z_*\) 严格为正。
+
+\sub{情况一\quad \(|s|\ge A_1(b)\)}
+不妨 \(s\ge0\)，否则交换两坐标。令好点 \(q\) 趋于 \(b\)，式 (16) 给出 \(g(1,b)\ge t\)。因 \(b+t=1\)，全部 \(m\) 质量都在 \(v\le b\) 内。把正方形边长从 \(\sqrt{d_0}\) 缩到 \(\sqrt{p_*}>b\)，损失质量至多 \(b(\sqrt{d_0}-\sqrt{p_*})\)。因此
+\[
+ 2\int_{P_{z_*}}\!m\ \ge\ d_0+t-2b(\sqrt{d_0}-\sqrt{p_*})>p_*+t.
+\]
+
+\sub{情况二\quad \(|s|<A_1(b)\)}
+两侧均未碰界。由式 (16) 和交叉等式，对几乎所有 \(p\in[t,b]\)，两个端点 \(s\pm V(p)\) 都是真正的正类点。对 \(p<d_0\)，这是因为对片两端均严格在允许范围内，故本片两端严格位于抛币带之外。
+
+将 \(p\) 的右端与 \(1-p\) 的左端配对。其锚定矩形交集为
+\([0,e^sY(1-p)]\times[0,e^{-s}Y(p)]\)，面积恰为 \(t\)。它们各自的 \(m\) 积分之和至少为 \(1/2+t\)，并集至多占 \(1/2\)，故交集上 \(m=1\) 几乎处处。取可数稠密的好点，其交矩形之并在忽略边界后就是第 14 页 \(H\) 经 \((u,v)\mapsto(e^su,e^{-s}v)\) 所得图形，因为 \(Y(p)\) 遍历 \([a,d]\) 且 \(Y(p)Y(1-p)=t\)。其面积已为 \(1/2\)。由式 (12) 及 \(|s|<V(p_*)\)，得 \(g(z_*)>t\)。
+
+\sub{从一个点到严格改进}
+得分集合在一致范数下紧。任取序列，可在 \(L^2(Q)\) 中抽取 \(h_j\) 的弱收敛子列 \refn{8}。均值和界限由对各可测集的指示函数测试而保留。积分得分逐点收敛，且有共同模 \(|\Delta x|+|\Delta y|\)，故一致收敛。因 \(q_0\le1/2\)，其风险关于得分上半连续，理由是闭阈值指示函数的上极限不超过极限指示函数，再用反向 Fatou 引理。
+
+若原规则最坏值已小于 \(U\) 即结束。否则由紧性、上半连续性和两种情况，存在 \(\eta>0\) 及 \(z_*\) 的共同邻域，使所有风险大于 \(U-\eta\) 的候选在其中均严格判正。若不然可取趋于上界的反例序列，与极限在 \(z_*\) 严格判正矛盾。取邻域内且在抛币带中的小块 \(N\)，令 \(0<|N|<\eta\)，改为在此恒判正。上述候选的风险都下降 \(|N|/2\)，其余至多增 \(|N|/2\)，故新的最坏风险严格小于 \(U\)。\qed
+
+\hd{统一判据}{20}{何时可以把逐点歧义概率除以二}
+回到任意非空相容函数类 \(\calG\) 及任意已知概率 \(\mu\)。取一个可测集合 \(W\)，使所有候选标签在 \(W\) 外一致。可取整个 \(Q\)，也可取可测的逐点歧义区。记
+\[
+ v_F=2D_F-1,\qquad
+ \mathcal C=\left\{\sum_{i=1}^n\pi_i v_{F_i}: n\ge1,\ F_i\in\calG,\
+ \pi_i\ge0,\ \sum_i\pi_i=1\right\}.
+\]
+这里的每项权重在所有位置保持不变。记 \(d=\inf_{v\in\mathcal C}\int_W|v|\dd\mu\)。
+
+\sub{定理 9\quad 所有有限混合给出的精确风险}
+\[
+ \boxed{\Rr=\frac{\mu(W)-d}{2}
+ =\sup_{\pi,F_i}\int_W\min\{\eta(z),1-\eta(z)\}\dd\mu(z)},\qquad
+ \eta=\sum_i\pi_iD_{F_i}. \tag{17}
+\]
+特别地，\(\Rr=\mu(W)/2\) 当且仅当零在 \(\mathcal C\) 限制到 \(W\) 后的 \(L^1(\mu)\) 闭包中。这里给出一个直接证明，一般极小极大理论见 \refn{9}。
+
+\lead{下界}规则在 \(W\) 外可照公共标签输出。在 \(W\) 内用 \(s=2q-1\) 表示规则，\(|s|\le1\)。对有限混合 \(v\)，平均损失为 \((\mu(W)-\int_W sv\dd\mu)/2\)。其最小值在 \(s=\operatorname{sign}(v)\) 处达到，等于 \((\mu(W)-\int_W|v|\dd\mu)/2\)。任何最坏损失都不小于这个数，对混合取上确界即得。
+
+\lead{反向界}取 \(0<\varepsilon<1\)，令 \(\phi(u)=\sqrt{u^2+\varepsilon^2}\)。选 \(v\in\mathcal C\) 使 \(\int_W\phi(v)\dd\mu\) 距离下确界不超过 \(\varepsilon^3\)。令 \(s=\phi'(v)\)，则 \(|s|\le1\)。对任意候选 \(v_F\)，\((1-\lambda)v+\lambda v_F\) 仍是有限混合。因 \(0\le\phi''\le1/\varepsilon,\ |v_F-v|\le2\)，Taylor 上界给出
+\[
+ -\varepsilon^3\le\lambda\int_W s(v_F-v)\dd\mu+2\lambda^2/\varepsilon .
+\]
+取 \(\lambda=\varepsilon^2\)，得 \(\int_W s v_F\dd\mu\ge\int_W sv\dd\mu-3\varepsilon\ge d-4\varepsilon\)，最后用 \(u\phi'(u)\ge|u|-\varepsilon\)。这个 \(s\) 与候选无关，令 \(\varepsilon\downarrow0\) 即得上界。再用 \(v=2\eta-1\) 得式 (17) 的第二个等号。\qed
+
+\call{\lead{两个快速核对}定理 3 的两端各给一半权重，在 \(W\) 上恰好抵消。三点例中，每种可行标签至多有一个正类，所以 \(\sum_i\eta(z_i)\le1\)。均匀混合三个单正向量恰好给出 \(\eta(z_i)=1/3\)，由式 (17) 再次得到风险 \(1/3\)。}
+
+
+\sub{一个能把随机化换成确定规则的充分条件}
+若 \(\mu\) 无原子，全部得分有共同连续模，且
+\(\sup_{F\in\calG}\mu(|F-\tau|\le\delta)\to0\) 当 \(\delta\downarrow0\)，则 \(\Rd=\Rr\)。取足够细的有限方格划分，使每格内任一候选的振幅不超过 \(\delta\)。给定随机规则 \(q\)，逐格取可测子集，其质量为该格的 \(\int q\dd\mu\)，仅在该子集判正。无原子性保证可按此质量分割。具体可逐级二分方格，在余下小格中尽量加入不超目标的整格，取递增并集。最大格质量趋零，否则由紧性可得一个正质量的点。对任何固定候选，标签恒定的格子保持原损失，标签变化的格子全在该候选的宽度 \(\delta\) 边界带内。两种规则的风险差因此一致趋零。关键是这里的边界带条件对所有候选一致，逐个候选的收敛不足以直接交换上确界与极限。
+\hd{结论的适用范围}{21}{哪些结论可以被一个反例推翻}
+\lead{核心判断}关于轴值的结论取决于候选集合。关于分类的结论还取决于阈值、平局约定和概率测度。下表将容易混淆的断言与对应的直接反例并列。
+\par\begingroup\renewcommand{\arraystretch}{1.32}\fontsize{10.3pt}{15.5pt}\selectfont
+\begin{tabularx}{\linewidth}{@{}p{5cm}Xr@{}}
+\toprule
+待检验的断言&反例或核验条件&页码\\
+\midrule
+解析性加两条轴可确定内部&多项式 \(\tau\pm xy\) 在轴外的余量异号，轴上完全一致。&2\\
+纯二阶界足以确定交互&\(\lambda xy\) 的纯二阶导恒零，混合导仍可任意大。&3\\
+轴上不给分数也无妨&两个可加函数轴上标签相同，在 \((9/10,9/10)\) 分歧。&2\\
+边界无原子就有线性速率&\(xy\) 的小值带面积为 \(t(1-\log t)\)。&5\\
+不交换必然翻转标签&第三坐标改变，第一、二坐标之和不变。阈值也可能离得太远。&6\\
+全表零可证明无交互&正弦乘积在九点和两轴均为零，格内值可任意放大。&9\\
+上确界等于阈值就能判正&两块面积相等、总量为零的单格，光滑性排除异号饱和接触。&8\\
+总能把歧义质量除以二&三点的可行标签只有四种，最优风险 \(1/3\)。连续均匀测度下也有严格反例。&11、15\\
+\bottomrule
+\end{tabularx}\par\endgroup
+
+\sub{本报告精确留下的问题}
+固定单位方形、均匀面积、可测 \(h\)、\(|h|\le1\)、\(\int h=0\)，得分为原点至待求点的矩形积分，阈值固定 \(19/50\)，等号判正。只问一个标量，即第 4 页所定义的随机化最优风险 \(R^\star\) 的精确值。本文已证
+\[
+ \boxed{0.0634694480549\ \le L\le R^\star<U\le\ 0.0634698768120 .}
+\]
+\call{一个可以直接判真假的子问题是 \(R^\star\le0.06346965\) 是否成立。要证明它，给出对全部允许 \(h\) 都满足该界的规则即可。要否定它，给出一组允许的 \(h\) 及其权重，使任何规则的加权风险都严格超过该数即可。第 20 页的紧性论证只证明存在严格改进，未给出足以判定这个子问题的数值改进量。}
+
+\mini{这是本文未定的范围。没有把它宣称为文献公认的开放问题。式 (14) 的常数是一份可复核的下界见证，并无参数最优性主张。表格、概率与映射都只具有本报告明示的数学含义。}
+
+\hd{理论基线}{22}{核对过的文献与各自的适用范围}
+以下逐项核对了文献正文中的定位点。蓝绿色题名可点击。不同来源的结论具有各自的假设，本文用到的特殊情形已在正文直接论证。核对日期为 2026 年 12 月 26 日。
+\begingroup\fontsize{10.45pt}{14.7pt}\selectfont\setlength{\parskip}{3.3pt}
+\bibl{1}{F. Y. Kuo, I. H. Sloan, G. W. Wasilkowski, H. Woźniakowski}{https://web.maths.unsw.edu.au/~fkuo/pubs/ksww09-decomp.pdf}{On Decompositions of Multivariate Functions}
+作者公开稿例 2.3、式 (2.10) 给出带锚点的函数分解。双变量、原点为锚时就是第 2 页的 \(A+r\)。它并不强制交互项为零。
+
+\bibl{2}{R. DeVore, S. Foucart, G. Petrova, P. Wojtaszczyk}{https://foucart.github.io/publi/DFPW_recovery_final.pdf}{Computing a Quantity of Interest from Observational Data}
+第 2.2 节、式 (2.11) 讨论标量可行像的中心和半径。本文对特定混合界另行计算可行区间及端点是否可达。
+
+\bibl{3}{J. Duchi}{https://web.stanford.edu/class/ee377/lecture-notes.pdf}{Statistics and Information Theory}
+2025 年 11 月 18 日讲义，命题 2.3.1 给出二元检验错误和与总变差距离的关系。本文用两候选观测相同的特例，并直接对分歧集积分。
+
+\bibl{4}{J.-Y. Audibert, A. B. Tsybakov}{https://arxiv.org/pdf/0708.2321}{Fast Learning Rates for Plug-in Classifiers}
+\textit{\latin Annals of Statistics} 35 卷，608–633 页。式 (1.7) 的条件 (MA) 排除了精确平局。本文第 5 页说明这种约定对普通分歧概率的影响。
+
+\bibl{5}{J. M. Lee}{https://math.mit.edu/~hrm/palestine/lee-smooth-manifolds.pdf}{Introduction to Smooth Manifolds}
+所链版本命题 2.26 说明闭集与其开邻域之间可以放入光滑截断函数。第 8 页把它用于饱和块的分离及非饱和块的积分修正。
+
+\bibl{6}{A. Weiser, S. E. Zarantonello}{https://doi.org/10.2307/2007922}{A Note on Piecewise Linear and Multilinear Table Interpolation in Many Dimensions}
+{\latin Mathematics of Computation} 50 卷，189–196 页，定理 2.1、2.2 给出多线性插值的二阶误差界。第 9 页的纯二阶界属于这条基线。式 (5) 另用完整轴值和混合界。
+
+\bibl{7}{T. E. Goldberg}{https://pi.math.cornell.edu/~goldberg/Talks/Flows-Olivetti.pdf}{The Lie Bracket and the Commutator of Flows}
+讲义第 6.3 节讨论流的交换性与李括号的关系。第 6 页只需验证两次仿射复合及读出，未要求使用流理论。
+
+\bibl{8}{R. Melrose}{https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/3d4cc88026d44a01f936cd6a0aa995cb_MIT18_102s20_lec_FA.pdf}{Functional Analysis, MIT 18.102, Spring 2020}
+命题 3.13 给出可分 Hilbert 空间有界序列的弱收敛子列。第 20 页在 \(L^2(Q)\) 内使用这一步。
+
+\bibl{9}{M. Sion}{https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf}{On General Minimax Theorems}
+1958 年论文的定理 3.4 及其后推论给出极小极大交换的经典条件。第 21 页用有界标签及平滑绝对值直接证明所需等式。
+\endgroup
+\mini{本报告自行推导网格的精确半径、光滑端点判据和式 (8) 的连续区域界。引文只支持所标明的基线，未完成全球优先权查新，也没有以检索未命中代替原创性证明。}
+
+\hd{复算与资源}{23}{怎样复算，哪些资源实际量过}
+\sub{不依赖联网或第三方库的复算包}
+将压缩包解压后，在包内运行 \texttt{python3 check.py}。程序默认只读同目录的 \texttt{tables.csv}，核对四张表、混合差分、区间、次序组合、三点标签和对数积分。对照 \texttt{expected.txt} 可逐行检查九组结果。程序只复核有限算术，连续结论依靠正文证明。
+
+\lead{根与对数}二分 \(70\) 次夹住 \(c,c_0\)。所有代入点为有理数。设 \(u=(x-1)/(x+1)\)，则对 \(x>0\) 及 \(N=36\)，
+\[
+ \left|\log x-2\sum_{j=0}^{N-1}\frac{u^{2j+1}}{2j+1}\right|
+ \le\frac{2|u|^{2N+1}}{(2N+1)(1-u^2)} .
+\]
+这是积分几何级数或直接控制其尾项所得。程序给每个对数加上该余项，向外舍入到 \(10^{-24}\)，再用分数计算。积分上限取根区间中点，并在两端各加四倍区间宽度以覆盖根误差。理由是在这些根区间上 \(|D|,|S|,|\ell_{f,b}(1-p)|\) 各小于一，第 18 页两个表达式对分界点的导数绝对值小于四。
+
+\lead{对照积分}在式 (14) 中把 \(f\) 换为 \(b^2\)，同时按新的 \(f\) 重算 \(c,P\)，去掉第一个绝对值积分，第二个积分的被积函数非负。所得数值只供对照。本报告的正式下界使用式 (13) 与式 (14) 对应的同一组参数。
+
+\sub{可观测的资源记录}
+\begingroup\centering\fontsize{10pt}{14pt}\selectfont
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+已计量阶段 & 用户 CPU 秒 & 系统 CPU 秒 & CPU 合计秒 & 壁钟秒\\
+\midrule
+人工复算 & 0.089596 & 0.013852 & 0.103448 & 0.104425\\
+双遍排版 & 10.040350 & 29.667949 & 39.708299 & 39.634550\\
+\bottomrule
+\end{tabular}\par\endgroup
+\mini{以上是指定电脑上单次复算及一次完整双遍排版的实测记录。排版测量用同版式的计时稿，随后填入本表。用 \texttt{getrusage} 的子进程差值和单调时钟计量。最终发布版的排版与验收另记于包内。各阶段只统计明确列出的进程，未把整机负载、网络或推理服务算作本题 CPU。}
+
+\lead{时间窗口}任务开始于 2026 年 12 月 26 日 12:52:05 UTC，至 13:29:18 UTC 已过 37 分 13 秒。该窗口包含研究和撰写。资源文件另外记录最终成品核验的结束时间。
+
+\lead{核实范围}本地运行环境为 Linux x86\_64、Python 3.12.16、XeTeX 0.999996，复算为单进程、无随机抽样。可见 CPU 亲和集合含 9 个逻辑处理器，该数不能换算成用量。未取得模型启动参数的独立回执，实际模型路由、推理强度、推理令牌、服务端 CPU 或 GPU 和总能耗均未核实。
+
+\mini{可编辑源文件为单个 UTF-8 的 \texttt{.tex} 文件。具备 XeLaTeX、常用宏包及 Noto CJK 简体中文字体时，连续编译两遍即可生成带书签的 PDF。四幅图均在源文件内绘制。}
+
+
+\end{document}
+
+

@@ -1,0 +1,1044 @@
+% !TeX program = xelatex
+% Self-contained. Use XeLaTeX with Noto Serif CJK SC and Noto Sans CJK SC.
+% Compile twice. No external figures, data import, or shell escape.
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=23mm,bottom=22mm,left=22mm,right=22mm,headheight=22pt,headsep=5mm,footskip=12mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,enumitem,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={二元轨迹的固定图预算曲线},pdfsubject={emff-paired-transfer-20261226-g02-v1},pdfauthor={G02}}
+\setmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setmonofont{DejaVu Sans Mono}[Scale=.86]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{ink}{HTML}{142D45}
+\definecolor{teal}{HTML}{056A67}
+\definecolor{accent}{HTML}{B15027}
+\definecolor{graytxt}{HTML}{425A6C}
+\definecolor{mist}{HTML}{ECF6F4}
+\definecolor{sand}{HTML}{FCF3EB}
+\definecolor{linegray}{HTML}{CEDFDF}
+\definecolor{deepblue}{HTML}{183B59}
+\color{ink}
+\newfontfamily\western{DejaVu Sans}[Scale=.91]
+\newcommand{\nodesix}[1]{\foreach \a in {1,...,6}{\node[circle,fill=white,draw=deepblue,inner sep=1.8pt,font=\sffamily\small] (#1\a) at ({90-(\a-1)*60}:1.25) {\a};}}
+\newcommand{\ID}{emff-paired-transfer-20261226-g02-v1}
+\newcommand{\mainname}{二元轨迹的固定图预算曲线}
+\newcommand{\en}[1]{{\sffamily #1}}
+\newcommand{\boldtxt}[1]{{\sffamily\bfseries #1}}
+\newcommand{\B}[1]{{\color{teal}\sffamily\bfseries #1}}
+\newcommand{\Otag}[1]{{\color{accent}\sffamily\bfseries #1}}
+\newcommand{\txt}[1]{{\small\color{graytxt}#1}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\overline W}
+\newcommand{\dd}{\delta}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\Geom}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\eg}[1]{\mathrm{#1}}
+\newcommand{\prf}{\boldtxt{证明}\quad}
+\newcommand{\qed}{\hfill\textcolor{teal}{$\square$}}
+\newcommand{\note}[1]{\par{\small\color{graytxt}#1}\par}
+\newcommand{\para}[1]{\par\vspace{3pt}\noindent{\sffamily\bfseries\color{teal}\fontsize{12}{17}\selectfont #1}\par\nobreak}
+\newcommand{\pagepart}[3]{\clearpage\pdfbookmark[1]{#2}{pg#1}\noindent
+  {\sffamily\bfseries\small\color{teal}#1\hspace{7pt}\textcolor{linegray}{/}\hspace{7pt}#3}\par\vspace{3pt}
+  {\sffamily\bfseries\fontsize{19}{26}\selectfont\color{deepblue}#2\par}\vspace{6pt}}
+\newcommand{\panel}[2][mist]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}
+\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\setlength{\parskip}{3pt}#2\end{minipage}}\par\endgroup\smallskip}
+\newcommand{\eqbox}[1]{\panel{\centering\(\displaystyle #1\)}}
+\newcommand{\caps}[1]{\par\smallskip{\sffamily\small\color{graytxt}#1\par}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\urlref}[2]{\href{#1}{\small\sffamily #2}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt plus 0.25pt minus 0.3pt}
+\linespread{1.25}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlist{nosep,leftmargin=1.75em,itemsep=3pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.24}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linegray}\leaders\hrule height \headrulewidth\hfill}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\color{teal}\footnotesize \bfseries G02 \quad 增补研究}
+\fancyhead[R]{\sffamily\color{graytxt}\footnotesize\mainname}
+\fancyfoot[L]{\sffamily\color{graytxt}\scriptsize\ID\quad /\quad 增补}
+\fancyfoot[R]{\sffamily\color{teal}\small\bfseries\thepage}
+\raggedbottom
+\newcommand{\tg}{\mathrm{T}}
+\newcommand{\reg}{\mathrm{R}}
+\newcommand{\NN}{\mathcal D}
+\newcommand{\cz}{\mathcal Z}
+\newcommand{\gr}{g_4}
+\newcommand{\tgpp}{T^{+}}
+\newcommand{\tgmm}{T^{-}}
+\newcommand{\loc}{\mathcal L}
+\newcommand{\Ix}{\mathcal I}
+\newcommand{\key}[1]{\texttt{\small #1}}
+\newcommand{\sm}{\small\linespread{1.21}\selectfont}
+\newcommand{\tinyrow}{\fontsize{10}{12.5}\selectfont}
+\newcommand{\profile}[2]{\foreach \i in {0,...,7}{\node[draw=linegray,rounded corners=1.2pt,minimum width=.51cm,minimum height=.51cm,fill=white,font=\small] at (.64*\i-0.05,-#1) {\i};}\node[anchor=east,font=\sffamily\bfseries\small] at (-.5,-#1) {#2};}
+\begin{document}
+
+
+\thispagestyle{empty}
+\pdfbookmark[1]{二十二点问题的解与推广}{title}
+{\sffamily\bfseries\small\color{teal}组合概率与图论 \quad 独立增补\hfill G02\quad 2026 年 12 月 26 日}\par
+\vspace{2mm}{\color{teal}\hrule height 1.3pt}
+\vspace{10mm}
+{\sffamily\bfseries\fontsize{26}{36}\selectfont\color{deepblue}二元轨迹的固定图预算曲线\par}
+\vspace{3mm}
+{\sffamily\fontsize{14}{21}\selectfont\color{graytxt}二十二点的精确解、一般边数区间与多轮链\par}
+\vspace{6mm}
+\panel{\B{原缺口已闭合}\quad 允许所有边，单位成本，要求全部目标。给定边际后，在获得任何边表前选图。对所有可行边际和回答取最坏值，有
+\[
+\boxed{\displaystyle F_{22}(17,\delta)=
+\min\left\{\frac18+\frac32\delta,\ \frac14+\frac34\delta,\ \frac12\right\}.}
+\]
+原报告第 33 页在 $\delta=1/6$ 留下 $[13/36,3/8]$。精确值取右端点 $3/8$。}
+\vspace{2mm}
+\begin{center}
+\begin{tikzpicture}[x=22cm,y=9.4cm]
+\foreach \y/\s in {.125/{1/8},.25/{1/4},.375/{3/8},.5/{1/2}}{
+ \draw[linegray] (0,\y)--(.47,\y);\node[left,font=\small] at (0,\y){$\s$};}
+\draw[graytxt,->](0,0)--(.50,0)node[right]{$\delta$};
+\draw[graytxt,->](0,0)--(0,.57)node[above right,font=\small]{$F_{22}(17,\delta)$};
+\foreach \x/\s in {0/0,.1666667/{1/6},.3333333/{1/3}}{
+ \draw[graytxt](\x,0)--(\x,-.01)node[below,font=\small]{$\s$};}
+\draw[graytxt,dashed](.1666667,0)--(.1666667,.375);
+\draw[graytxt,dashed](.3333333,0)--(.3333333,.5);
+\draw[teal,very thick](0,.125)--(.1666667,.375);
+\draw[deepblue,very thick](.1666667,.375)--(.3333333,.5)--(.47,.5);
+\fill[accent](.1666667,.375)circle(2.5pt);
+\fill[deepblue](.3333333,.5)circle(2.2pt);
+\node[above left,text=teal,font=\small] at (.122,.30){四轮链};
+\node[below right,text=deepblue,font=\small] at (.235,.42){两轮图};
+\node[above right,text=accent,font=\small] at (.10,.39){$(1/6,3/8)$};
+\end{tikzpicture}
+\end{center}
+\para{上界与下界分别来自哪里}
+四轮交错排列和两轮交错排列给上界。下界只检查少数分量之间的相对顺序，再数有两个非叶邻点的顶点。二十二点不需要全图枚举。更强的局部计数把同一结论推广到每个 $H\ge19$ 的整数区间 $3H/4\le k<60H/77$。
+\para{一个可直接使用的推论}
+当 $\delta=1/6$，若 $11/30\le\varepsilon<3/8$，二十二点恰需 $18$ 条边。五轮链给出达标方案。第 18--21 页求出任意轮数的链宽度。第 26--29 页将五轮门槛前的剩余差距限于 $1/8<\delta<1/5$，并说明为何只看四点树次序无法消除它。
+\vfill
+{\sffamily\footnotesize\color{graytxt}\ID\hfill 固定图设计增补 \quad 版本 1}
+
+
+\pagepart{02}{先给边际，再选图，最后得到精确的表}{问题与量词}
+令 $E=(E_1,\ldots,E_H)$ 是任意联合分布的二元向量，无独立性或转移假设。设 $H\ge2$，$\delta\ge0$。给定 $p_i=\Prob(E_i=1)$，原量始终是有向概率。对 $i<j$，
+\[
+J_{ij}=\Prob(E_i=0,E_j=1),\qquad S_{ij}=\sum_{k=i}^{j-1}J_{k,k+1},
+\qquad \Delta=S_{1H}-J_{1H}\le\delta .
+\]
+记 $q_{ij}=\Prob(E_i\ne E_j)/2$。由于 $J_{ij}-J_{ji}=p_j-p_i$，
+\[
+ J_{ij}=q_{ij}+(p_j-p_i)/2,\qquad
+ \begin{array}{c|cc}
+ &E_j=0&E_j=1\\\hline
+ E_i=0&1-p_i-J_{ij}&J_{ij}\\
+ E_i=1&p_i-p_j+J_{ij}&p_j-J_{ij}
+ \end{array}
+\]
+故相同 $p$ 下，查询无向边所得的全表与一个 $q$ 等价。求差时两个方向的 $J$ 都与 $q$ 同宽。
+\para{三次取最坏值}
+可行集合 $\cP(p,\delta)$ 由给定边际和缺陷上界定义。允许边集为 $\cA$，成本 $c_e>0$，目标集 $\cT$ 可含禁边。给定 $p$ 后，固定设计先选 $G\subseteq\cA$。对每组可实现的回答 $y=q_G$，令 $\cP_y=\{P\in\cP(p,\delta):q_G(P)=y\}$。定义
+\[
+\begin{aligned}
+w_t(y)&=\max_{P\in\cP_y}J_t(P)-\min_{P\in\cP_y}J_t(P),\\
+W_t^p(G,\delta)&=\max_y w_t(y)
+=\max_{\substack{P,Q\in\cP(p,\delta)\\ q_G(P)=q_G(Q)}}(q_t(P)-q_t(Q)),\\
+\W_t(G,\delta)&=\sup_{p:\cP(p,\delta)\ne\varnothing} W_t^p(G,\delta),\qquad
+W(G,\delta)=\max_{t\in\cT}\W_t(G,\delta).
+\end{aligned}
+\]
+两个律各自受缺陷上界约束。有限原子上的紧凸性保证区间端点可达。若指定的边际或回答不可行，就没有相应的条件区间。
+\panel{\B{本文的预算曲线}\quad 取 $\cT=\cA=\binom{[H]}2$，成本全为 1，$k$ 是非负整数，
+\[
+ F_H(k,\delta)=\min_{|G|\le k}W(G,\delta).
+\]
+图可随预算和允许缺陷变化。下页证明，即便允许选图依赖给定的边际，统一最坏值仍为上式。}
+\para{与自适应设计的界线}
+确定性自适应策略可按历次回答决定下一条边及停止时刻，要求每条可实现路径都达标，预算按最昂贵路径算。固定图下界由看完图后构造的两个律给出。它们未必能把策略带到相应叶子，本文不据此推断自适应下界。
+
+
+\pagepart{03}{同表反例如何从小图回到原问题}{四个基本工具}
+\para{一、翻转集合与半边际}
+对轨迹原子记 $A=\{k:E_k\ne E_{k+1}\}$，$n_{ij}=|A\cap[i,j)|$。相邻上升次数是 $(n_{ij}+E_j-E_i)/2$，端点的上升指示是 $((n_{ij}\bmod 2)+E_j-E_i)/2$。因此
+\[
+ r_{ij}(A)=\tfrac12(n_{ij}\bmod 2),\quad q_{ij}=\E r_{ij},\quad
+ S_{ij}-J_{ij}=\E\lfloor n_{ij}/2\rfloor,\qquad
+ \Delta=\E d(A),\quad d(A)=\lfloor |A|/2\rfloor .
+\]
+任一律与其逐位取反律各半混合，保留全部 $q$ 和 $\Delta$，所有边际变为 $1/2$。对任一同表律对分别这样做，目标差也保留。因此每个固定图在全半边际同时达到各目标的统一最坏宽度，回答可因目标而异，且 $\sup_p\min_G\max_t W_t^p=\min_G\max_t\W_t$。以后给出 $A$ 的概率，即表示用相同概率的一半分别放在互补的两条原子上。
+\para{二、旋转、反射与连续块}
+在最后一个间隙另记 $\ind\{E_H=E_1\}$，全环标记和为 $2d+1$。变换 $(x_1,\ldots,x_H)\mapsto(x_2,\ldots,x_H,1-x_1)$ 只会旋转这串标记。跨接缝的 $r$ 变为 $1/2-r$，故仍保同表和目标差的绝对值。反读次序也保留这些量。旋转必须使用上式的取反。
+将原位置分为顺序相接的块，必要时先旋转接缝。把每个小图位置的位值复制给整块，删去空块，不增加缺陷。只要每条原观测边都落在块内或映成已匹配的边，小图反例就能提升。目标的两个块均须非空。相反，求上界可抽取任一保留目标的有序子列，因为删点不会增加翻转数。
+\para{三、零预算与少段割}
+若分量的非平凡并集 $B$ 在顺序环上分成 $b$ 段，分别取进、出 $B$ 的 $b$ 个间隙，各自均分单位质量到对应的单翻转原子。闭合间隙代表空集。沿 $[i,j)$ 计进出差，得到 $q$ 差为 $(\ind_B(j)-\ind_B(i))/(2b)$。观测全部相等，任一跨割目标宽度至少为 $1/(2b)$。
+\begin{center}
+\begin{tikzpicture}[x=1.18cm,y=1cm]
+\foreach \i/\val/\col in {0/B/teal,1/B/teal,2/C/graytxt,3/C/graytxt,4/B/teal,5/C/graytxt,6/B/teal,7/B/teal,8/C/graytxt,9/C/graytxt}
+ {\node[draw=\col,rounded corners=2pt,minimum width=.8cm,minimum height=.55cm,font=\small,text=\col]at(\i,0){$\val$};}
+\foreach \i in {-.5,3.5,5.5}{\draw[teal,thick,->](\i,.56)--(\i,.09);}
+\foreach \i in {1.5,4.5,7.5}{\draw[accent,thick,->](\i,-.56)--(\i,-.09);}
+\end{tikzpicture}
+\end{center}
+\note{示意图把另一侧记为 $C$。上方箭头所在的三个间隙进入 $B$，下方三个间隙离开 $B$。每侧各均分三份即产生 $1/6$ 的跨割差。}
+\para{四、同目标插值}
+对同一目标在两预算下的两对律，先交换正负使目标差为正，再对左右律各自用同一权重混合，就得到中间预算的线性下界。宽度又随 $\delta$ 非减，且至多 $1/2$。各预算若更换目标，不能直接做这一步。
+
+
+\pagepart{04}{两套固定图怎样给出上界}{固定图上界}
+以下记
+\[
+ a_m(\delta)=\frac1{2m}+\left(2-\frac2m\right)\delta\quad(m\ge3),\quad
+ f_2(\delta)=\min\{\tfrac14+\tfrac34\delta,\tfrac12\},\quad
+ g_m(\delta)=\min\{a_m(\delta),f_2(\delta)\}.
+\]
+\para{构造}
+给定整数 $m\ge2,h=H-k\ge2$，若 $H\ge mh$，把标号 $1,\ldots,h$ 排 $m$ 轮。多出的 $H-mh$ 个点放在首轮标号 1 旁，作为它的副本。每个标号按出现次序在原来的 $m$ 个点间连成链，副本全接到标号 1 第二轮的位置。共用 $h(m-1)+H-mh=k$ 条边。称这一张图为 $C_{m,h}$，省略对 $H$ 的依赖。
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=.87cm]
+\foreach \i in {0,...,3}{
+ \foreach \j in {1,...,5}{
+  \pgfmathtruncatemacro{\a}{\i*5+\j}
+  \pgfmathsetmacro{\x}{4.6*\i+.63*\j}
+  \node[circle,draw=linegray,fill=white,inner sep=2.1pt,font=\small](v\a)at(\x,0){\j};}
+ \node[text=graytxt,font=\small] at ({4.6*\i+1.89},-.70){第 \the\numexpr\i+1\relax 轮};}
+\foreach \a/\b in {1/6,6/11,11/16}{\draw[teal,thick](v\a)to[bend left=28](v\b);}
+\foreach \a/\b in {4/9,9/14,14/19}{\draw[accent,thick](v\a)to[bend left=20](v\b);}
+\foreach \x in {-.75,-.06}{\node[circle,draw=teal,fill=mist,inner sep=2.1pt,font=\small](x)at(\x,0){1};\draw[teal,dashed](x)to[bend left=49](v6);}
+\end{tikzpicture}
+\end{center}
+\note{二十二点、十七边。图中只画标号 1 与 4 的链，虚线为两个副本所购边。其余三条链同理。}
+\para{只要分别看同标号和跨标号}
+同一标号两端若位于顺序路径上，沿路径的 $J$ 之和减端点 $J$ 介于 $0$ 与 $\delta$，宽度至多 $\delta$。两副本或副本与原首点有共同邻点，对相应三点恒等式移项亦得此界。这里均指任意两份同表律在同一个目标上的差。
+不同标号抽出两标号的 $2m$ 个点。首轮可换用任一所需副本。所得子列买有 $(i,i+2)$，$1\le i\le2m-2$。第 18--19 页逐原子证明 $m\ge3$ 时全部跨标号目标至多 $a_m$。$m=2$ 时只需看四位和两条边 $13,24$，目标 $12$ 用
+\[
+ -d/4\ \le\ r_{12}-(r_{13}-r_{24})/2\ \le\ 1/4+d/2
+\]
+即可，八个翻转集合逐一成立，其他跨标号目标由环对称得到。故两轮图保证 $f_2$。本页两套图均为固定设计，可按 $\delta$ 预先选其一。
+\panel{\B{上界}\quad $H\ge mh,\ h\ge2,\ m\ge3$ 时，$F_H(H-h,\delta)\le g_m(\delta)$。特别地，四轮与两轮在 $\delta=1/6$ 交接。}
+
+
+\pagepart{05}{二十二点的下界只需要一个计数不等式}{主结果的短证}
+写 $h=H-k,\ H=4h+r$，于是 $k=3h+r$。先证较短的结果。
+\panel{\B{定理 A}\quad 若 $r\ge0$、$h-r\ge3$ 且 $h>2r$，则对所有 $\delta\ge0$，$F_H(k,\delta)=g_4(\delta)$。对每一张至多 $k$ 边的图，存在一个跨分量目标在所有预算同时给出该下界。}
+\para{下界任务}
+一张图若有目标在 $0,1/6,1/3$ 三处依次达到至少 $1/8,3/8,1/2$，由第 03 页即得结论。以下称这样的目标为\boldtxt{见证目标}。各预算允许使用不同的同表律对。一段割的下界为 $1/2$。两段割压成四个交替块，观测至多 $13,24$。对目标 $12$，在 $\delta=1/3$ 取
+\[
+ P(\{1\})=2/3,\quad P(\{1,2\})=1/3,\qquad
+ Q(\varnothing)=Q(\{2\})=Q(\{2,3\})=1/3.
+\]
+两边表相同，目标差为 $1/2$。与零预算混合得 $f_2\ge g_4$。故可假设每个非平凡分量割至少三段，所有分量至少三点。
+\para{只剩两个引理}
+令 $t$ 为树分量数。每棵树的点数减边数为 1，其他分量贡献非正，故 $t\ge h$。令 $n$ 为四点树分量数，$d_*$ 为至少有两个度数不小于 2 的邻点的顶点总数。
+\begin{enumerate}
+\item 若存在三点树且 $h-r\ge3$，第 06--07 页给出见证目标。
+\item 若 $n\ge3$ 且无见证目标，第 07--11 页证明 $n\le d_*$。
+\end{enumerate}
+排除三点树后，点数至少 $4n+5(t-n)$，故 $n\ge h-r$。每棵 $v\ge4$ 点树至多贡献 $v-4$ 个所计顶点。删去叶子后，剩余树若至少两点就仍有至少两端，单点只贡献零。非树分量按全部顶点计也可。于是
+\eqbox{h-r\ \le\ n\ \le\ d_*\ \le\ H-4t\ \le\ r.}
+这与 $h>2r$ 矛盾。配合第 04 页上界即证。\qed
+\panel[sand]{\Otag{代入 $H=22,\ k=17$}\quad $h=5,r=2$。无三点树时至少三棵四点树，却至多两个顶点能承担所需的邻接关系。故在全半边际下，对每个固定图都有目标宽度至少 $3/8$。}
+
+
+\pagepart{06}{三点树分量的排除}{局部图证书 1}
+\begingroup\linespread{1.35}\normalsize
+\B{编号约定}\quad 本页至第 16 页局部图顶点从 $0$ 起，一位数边如 $04$ 即 $\{0,4\}$。翻转间隙仍从 $1$ 起，间隙 $i$ 在局部顶点 $i-1,i$ 之间。压缩时保留的点在偶数位，相邻保留点间的开弧各占一个奇数位。允许空弧，允许小图多匹配边。
+\para{六种八位图}
+沿环把三点树写成 $L,U,M,V,R,W$，$M$ 为中心，$L,R$ 为叶，大写 $U,V,W$ 表示三段非空位置串。令 $K$ 为 $1,3,5,7$ 的完全图。依次保留下表的四点。A--E 中 $y$ 为另一分量的叶，F 中 $y$ 可为非叶。
+\begin{center}\small
+\begin{tabular}{@{}cclc@{}}\toprule
+号 & $0,2,4,6$ & 必须匹配的图 & 目标\\\midrule
+A & $L,y,M,R$ & $K+04,46,12$ & $02$\\
+B & $L,y,M,R$ & $K+04,46,23,25$ & $02$\\
+C & $R,M,y,L$ & $K+02,26,47$ & $04$\\
+D & $L,M,R,y$ & $K+02,24,67$ & $06$\\
+E & $L,M,R,y$ & $02,24,13,15,17,37,36$ & $46$\\
+F & $L,y,M,R$ & $K+04,46,12,27$ & $26$\\\bottomrule
+\end{tabular}
+\end{center}
+在 $\delta=1/7,1/3$，每行的目标差分别至少 $5/14,1/2$，见第 22 页的有理数检验方法。零预算分出三点树，差至少 $1/6$。三点插值得 $\min\{1/6+4\delta/3,f_2\}\ge g_4$。
+\para{何时会命中}
+若 $U$ 或 $V$ 有别的叶，反射后取 $y\in U$。其邻点在较早的 $U$ 用 A，在较晚的 $U$ 或 $V$ 用 B，在 $W$ 用反向的 C。若 $W$ 中有叶连到 $W$，定向使邻点在后，用 D。若所有三点树都避开 A--D，则它们从 $L$ 经 $M$ 到 $R$ 的开弧是全环相继两叶之间的不同空隙，互不相交。若有第二棵，它完全在第一棵的 $W$ 内，触发 D。故至多一棵。
+其余叶全在 $W$，只连 $U,V$。由 $H\ge3+4n+5(t-1-n)$ 得 $n\ge h-r-2$。下一页证明此时若有两棵四点树就得到见证。因此在 $h-r\ge3$ 下只可能 $n=1$，所有不等式取等，其余全是五点树。
+若诱导图 $G[U\cup V]$ 的某个分量只在 $U$ 中，取其最末顶点 $y$，所有邻点都在较早 $U$ 或 $W$，适用 F。只在 $V$ 可反射。故每个此类分量都含两侧顶点。若 $W$ 有非叶，删去它后在原树内出现至少两个分支。每支包含原树的一片叶，其邻点在 $U\cup V$，同支还含该邻点在另一侧的同分量顶点。原树至少七点，矛盾。故 $W$ 只含叶。必要时反射，取 $W$ 首个连到 $V$ 的叶，此前的叶只连 $U$，恰为 E。\qed
+\endgroup
+
+
+\pagepart{07}{只比较两棵和三棵树的相对位置}{局部图证书 2}
+\para{保留四点树和另外一两个点}
+固定四点树分量 $A$，在另一树分量 $B$ 中任选一或两点。一共保留五或六点，按环序排在 $10$ 或 $12$ 位图的偶数位。把两树所有边按第 06 页方法映入，去环、去重。将所有奇数位补成完全图，就涵盖了其余任意分量可能出现的边。
+第 23 页给出 $43$ 个这种图的编码，每图有一个偶数位之间、跨分量的目标在两正预算处达到要求。匹配时允许转过偶数位或反射。因为保留的两棵树各自都连通，目标必然一端在 $A$，另一端在 $B$。零预算分出 $A$ 至多四段，故命中即得见证目标。
+\para{先补完三点树论证}
+从 $L$ 起读三点树的 $L,M,R$，在其后六位中选四位插入四点树，树形共 $16$ 种。要求其叶在 $R$ 后且叶邻点在 $R$ 前。以四点树作 $A$ 匹配，唯一未覆盖的投影是
+\[
+ L,u,M,v,R,p,q,\qquad \text{四点树的边为 }uv,up,vq.
+\]
+在下述两棵四点树的未覆盖表中，没有两棵都按从 $L$ 起的次序具有 $01,02,13$ 的树形。因此只要有两棵，就已经取得见证。这里以两棵中首个出现的点为位置 0，保持各树内编号。
+\para{四点树之间的检查}
+先仅保留两棵树的八点次序。位置 0 归 $A$，其余七位中任选三位给 $A$，两树各任选三条边使其连通。尝试两个方向和所有保留子集。对三树则在十二位上按首次出现的先后命名，各对都查两树的未覆盖表。
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+检验对象 & 计数\\\midrule
+两树排列与树形总数 & $\binom73\,16^2=8960$\\
+未命中的两树排列与树形 & $44$\\
+三对均未命中的三树，三对都只有两段 & $128$\\
+三对均未命中的三树，恰一对至少三段 & $72$\\
+三对均未命中的三树，至少两对至少三段 & $0$\\\bottomrule
+\end{tabular}
+\end{center}
+段数只在两树相对词中计算。未覆盖的两树若少于三段，只可能是循环词 $AABB\,AABB$。称其为弱对，至少三段的称为强对。计数与下一页所用的形状限制在同一循环内验证，见 \key{anchors()}。
+
+
+\pagepart{08}{四点树的环序分成重复的两轮}{排列结构}
+假设 $n\ge3$ 且第 07 页均未命中。强对不可能共享一棵树，将每个强对合成一组，其他树各成一组。以下环序先删去所有非四点树的顶点。
+\panel{\B{分组引理}\quad 每组分成两个连续的等长块，各组的块按同一排列出现两轮。单树组在四个本组位置上有四种树形，双树组在八个本组位置上有三种边集。}
+\para{单树与弱伙伴}
+从弱对中 $A$ 的某个连续双点开始，将 $A$ 的点记为 $0,1,2,3$。第 07 页的检查给出 $A$ 的必含边 $03,12$，另加下表所列一边。若两个弱伙伴用了不同的两对相对空隙，则 $A$ 还必须含 $01,23$，一棵树装不下四条边。因此所有弱伙伴都占同一对相对空隙。
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+种类 & $\tgpp$ & $\tgmm$ & $D_0$ & $D_2$\\\midrule
+额外边 & $02$ & $13$ & $01$ & $23$\\
+度二点 & $0,2$ & $1,3$ & $0,1$ & $2,3$\\\bottomrule
+\end{tabular}
+\end{center}
+\para{双树与外部伙伴}
+若 $A,B$ 是强对，第三树 $C$ 将其八个合并位置隔成两个四位块，每块各有两个 $A$ 和两个 $B$。$C$ 自己在这两个间隔各占两位。此结论对全部 $72$ 个三树情形逐一检查。
+若另有 $D$ 占不同的对置空隙，两对空隙的起点顺向相隔一至三位。$C,D$ 都与 $A$ 弱配，故经过的 $A$ 数为偶数，$B$ 也一样。于是只能相隔两位且两位相同。不妨设起头两位是 $AA$，则 $C$ 划出的首块为 $AABB$。$D$ 划出的首块从这两个 $B$ 开始，只能接 $AA$。最后两位只剩 $BB$，合并词遂只有两段，矛盾。故所有外树使用同一对空隙。
+从任一组的一块到另一块间，恰经过每个其他组的一块。因而所有块按同一顺序重复。以任一整块为起点读双树组的八位，三树核验只留下如下三种形式。每行的 $A$ 均为 $\tgpp$，$B$ 均为 $\tgmm$。
+\begin{center}
+\begin{tabular}{@{}ccl@{}}\toprule
+种类 & 两块标签 & 八位上的边\\\midrule
+$S_1$ & $ABAB\mid AABB$ & $04,05,17,24,36,37$\\
+$S_2$ & $AABB\mid ABAB$ & $04,06,14,27,35,37$\\
+$S_3$ & $ABAB\mid ABAB$ & $04,06,17,24,35,37$\\\bottomrule
+\end{tabular}
+\end{center}
+\note{放回其他分量后，块的内部可以插入外部顶点。以下利用这些插入点的邻接关系。}
+
+
+\pagepart{09}{叶子的邻点可以落在哪些空隙}{十位局部图}
+\para{记号与限制}
+放回全部位置。按一棵四点树 $A$ 在两块内的出现顺序编号，记
+\[
+             0\ P\ 1\ E\ 2\ Q\ 3\ F
+\]
+为环序，其中 $P,Q$ 是块内空隙，$E,F$ 是另两段。下表每格列出其他分量的一片叶 $y$ 位于该列时，唯一邻点仍可处的空隙。若超出表列，就已经有见证目标。
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+$A$ & $y\in P$ & $y\in E$ & $y\in Q$ & $y\in F$\\\midrule
+$\tgpp$ & $F$ & $F$ & $E$ & $E$\\
+$\tgmm$ & $E$ & $F$ & $F$ & $E$\\
+$D_0$ & $\varnothing$ & $F$ & $P,E,F$ & $E$\\
+$D_2$ & $E,Q,F$ & $F$ & $\varnothing$ & $E$\\\bottomrule
+\end{tabular}
+\end{center}
+保留 $A$ 的四点和 $y$，将另外五段补为完全图，$y$ 只连到其邻点所属段。$y$ 所在的原空隙被分为前后两段。逐一检查 $4\times4\times5$ 个位置选项中表外的 $62$ 个，均存在 $A$ 与 $y$ 间的同一目标，在两正预算处达到 $3/8,1/2$。表内只表示本步未排除。
+\para{非叶顶点的两侧约束}
+称至少有两个非叶邻点的顶点为\boldtxt{计数点}，集合为 $\NN$，$|\NN|=d_*$。这里非叶指原图度至少 2。对 $\tgpp,\tgmm$，没有任何外叶能邻接 $P,Q$ 内的位置，故其中的非叶都是计数点。$D_0$ 的 $Q$ 也一样。
+在 $P$ 中保留一点 $x$。局部十位按下图排列，所有奇数位补成完全图，$x$ 的邻点只能在奇数位。下表是已经有证书的邻接上集，实际邻点段的集合若为其中任一行的子集，即得见证。
+\[
+       A_0,\ P_{<},\ x,\ P_{>},\ A_1,\ E,\ A_2,\ Q,\ A_3,\ F .
+\]
+\begin{center}\small
+\begin{tabular}{@{}ccl@{}}\toprule
+树形 & $x$ 的邻点段上集（局部编号）& 避开证书所需的邻接\\\midrule
+$D_0$ & $\{1,7,9\}$ 或 $\{3,5,7\}$ & 既连 $P_{<}$ 或 $F$，也连 $P_{>}$ 或 $E$\\
+$\tgpp$ & $\{3,5,7\}$ & 连到 $P_{<}$ 或 $F$\\
+$\tgmm$ & $\{1,7,9\}$ & 连到 $P_{>}$ 或 $E$\\\bottomrule
+\end{tabular}
+\end{center}
+$D_0$ 的 $P$ 中没有叶，$E,F$ 的叶也不能连接 $P$。故 $D_0$ 的 $P$ 中每一点都是计数点。$D_2$ 的结论由两块对调得到。
+
+
+\pagepart{10}{哪一个块内空隙必须有非叶}{十二位局部图}
+\para{先处理 $D_0$ 的第一个空隙}
+另一组必有一片叶。反射并将第一块内的两点交换编号，可令该叶 $y\in E$，则其邻点在 $F$。若 $P$ 为空，保留 $A_0,A_1,y,A_2,A_3$ 为 $0,2,4,6,8$。局部图为 $08,26,02,49$ 加 $\{3,5,7,9\}$ 上的完全图，目标 $46$ 已有见证。故 $P$ 非空，由第 09 页贡献计数点。
+\para{关键局部图}
+取不同组的两棵树 $A,B$。两树投影为 $AABB\,AABB$。从 $A$ 第一块起读，各自顺序编号。设 $A$ 为 $\tgpp$ 或 $D_0$，且 $Q_A$ 只有叶或为空。选 $B$ 的一片叶 $y$ 和邻点 $z$ 如下。
+\begin{center}
+\begin{tabular}{@{}cccl@{}}\toprule
+$B$ & $y$ & $z$ & $z$ 的另一邻点\\\midrule
+$\tgpp$ & $B_1$ & $B_2$ & $B_0$，在局部位 3\\
+$D_2$ & $B_0$ & $B_3$ & $B_2$，在局部位 9\\\bottomrule
+\end{tabular}
+\end{center}
+按下列次序保留六点。奇数位是相应开弧，$7$ 号位即 $Q_A$。
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=1cm]
+\foreach \i in {0,...,11}{\node[font=\small\color{graytxt}] at (\i,.52) {\i};}
+\foreach \i/\u in {0/A_0,2/A_1,4/y,6/A_2,8/A_3,10/z}{
+\node[draw=teal,fill=mist,rounded corners=2pt,font=\small,minimum width=.83cm,minimum height=.64cm]at(\i,0){$\u$};}
+\foreach \i in {1,3,5,9,11}{\node[fill=linegray,inner sep=2pt,circle]at(\i,0){};}
+\node[draw=accent,fill=sand,rounded corners=2pt,font=\small,minimum width=.83cm,minimum height=.64cm]at(7,0){$Q_A$};
+\draw[accent,thick](4,-.38)to[bend right=18]node[below,font=\small]{目标}(8,-.38);
+\end{tikzpicture}
+\end{center}
+例如 $B$ 为 $\tgpp$ 时，$B_0$ 在 $y$ 前，$B_3$ 在 $z$ 后。$F_B$ 从 $B_3$ 到 $B_0$，因而只经过 11、1、3 三个空隙位。$B$ 为 $D_2$ 时，$y,z$ 自身就是 $B_0,B_3$，结论相同。
+    
+补全 $\{1,3,5,9,11\}$ 上的边。加入 $A$ 的三条边、$4$ 到 $10$ 的边和表中 $z$ 的另一条边。$Q_A$ 中的每片叶位于 $E_B$，只连向 $F_B$。再与第 09 页的 $A$ 行取交，位 7 对 $\tgpp$ 只需连 3，对 $D_0$ 只需连 $1,3,11$。任何其他边都已落在那五个完全相连的段中。
+\panel{\B{四种情形的目标相同}\quad 目标都是局部 $4$ 与 $8$，两个预算处的差分别为 $3/8$ 和 $1/2$。见第 22 页的一份手算表及 \key{local.jsonl} 的四条 \key{arm} 记录。因此若未取得见证，$Q_A$ 必含非叶。}
+
+
+\pagepart{11}{每棵四点树平均需要一个计数点}{完成定理 A}
+\para{把第 10 页的四张图用到其余方向}
+以下均假设尚无见证目标。$P,Q$ 在本节表示同一棵树的两个块内空隙。两块同时换位会交换 $P,Q$，保留 $\tgpp,\tgmm$ 的类型，交换 $D_0,D_2$。反读且从 $A_1$ 开始会将 $A$ 的编号次序改为 $1,0,3,2$，将 $B$ 的次序改为 $3,2,1,0$。
+\begin{enumerate}
+\item 不同组有两棵 $\tgpp$，则每棵的 $P,Q$ 各含非叶。第一处用两块换位，第二处直接用第 10 页。两棵 $\tgmm$ 反读即得同一结论。
+\item $A=D_0$ 时，$P$ 已有计数点。若 $B=\tgpp,D_2$，则 $Q$ 也有。若 $B=\tgmm,D_0$，上述反读保持 $A$ 的 $D_0$ 类型，且将 $B$ 分别化为 $\tgpp,D_2$。故 $D_0,D_2$ 与任何其他组共存都需要两点。
+\item 另一组的 $D$ 型若把两叶放在本组的第一块之后，则 $\tgpp$ 需要第二块中的 $Q$，$\tgmm$ 需要第一块中的 $P$。后一句可反读再调换两块。若两叶放在第二块之后，位置对调。因此双树组 $A^+,B^-$ 遇到一个 $D$ 型，两个半块都要有计数点。
+\end{enumerate}
+\para{分组计数}
+一个组的内部指它两个块各自从首顶点到末顶点之间的开弧。不同组的内部不相交。四点树自身没有计数点，故下述各点都来自其他分量。
+若有双树组，每个单树组都有同号伙伴或是 $D$ 型，至少占两点。每个双树组必有别组。别组含某个符号时，本组对应的树需要两点；别组只有 $D$ 型时用第 3 项。故总数 $d_*\ge n$。
+若没有双树组，多个同号组各需两点，$D$ 型也各需两点。没有 $D$ 时至多一个符号只出现一次。有 $D$ 时，两个只出现一次的符号各自也至少需要一点。因此 $d_*\ge2n-2\ge n$。定理 A 所需的第二个引理得证。\qed
+\para{二十二点四轮图上达到此界的两律}
+用第 04 页的标号顺序，位置按原题从 1 起。观测 $(1,8),(2,8),(3,8),(8,13),(13,18)$，另从 $i=4,5,6,7$ 各购步长 5 的三步链。两律分别给以下翻转集合分配 12 份质量，幂次表示份数。
+\[
+\begin{aligned}
+ P&:\quad\{3\}^{7},\ \{8\}^3,\ \{3,7,13\},\ \{3,7,18\},\\
+ Q&:\quad\varnothing^3,\ \{7\}^{5},\ \{12\},\ \{17\},\ \{7,8\}^{2}.
+\end{aligned}
+\]
+每侧缺陷 $2/12$。按上列顺序，五条边的异值份数是 $7,7,7,3,1$，各三步链的异值份数都是 $5,1,1$。两律边表均相同。目标 $J_{34}$ 却分别是 $9/24$ 和 $0$。逐格表见 \key{example22.csv}。此例只展示一张图，任意图的保证来自前述计数。
+\panel[sand]{\Otag{只复核原问题可在此停下}\quad 第 05--11 页的下界仅用八、十、十二位局部图。对 $H=22$ 已经排除所有少于或等于十七条边的改进方案，包括带环的图。}
+
+
+\pagepart{12}{从二十二点到一个更宽的边数区间}{加强定理}
+\panel{\B{定理 B}\quad 若 $r\ge0,\ h-r\ge3$ 且 $9h>17r$，则所有 $\delta\ge0$ 都有
+\[
+                         F_H(k,\delta)=g_4(\delta).
+\]
+特别地，对任意 $H\ge19$，这给出 $3H/4\le k<60H/77$ 的所有整数预算。}
+\para{需要控制什么}
+仍假设没有见证目标。排除少段割和三点树后，树数 $t\ge h$，记四点树数为 $n$，其余树数为 $m_0=t-n$。设 $u$ 为非树分量总点数。用以下四个非负整数记下点数与度数的余量。
+\[
+\begin{aligned}
+\zeta&=t-h,\qquad
+w=\sum_{\text{树 }T,\ |T|\ge5}(|T|-5)+u,\\
+D&=d_*-n,\qquad
+\sigma=H-4t-d_*=m_0+w-d_* .
+\end{aligned}
+\]
+非负性来自第 05、11 页。把 $H$ 写成 $4n+5m_0+w$，两次整理得
+\eqbox{n=h-r+5\zeta+w,\qquad 2r-h=D+\sigma+w+9\zeta.}
+关键是除 $n\le d_*$ 外，无见证的图还须满足
+\[
+                   n\le8D+8w+5\sigma+4\zeta .\tag{1}
+\]
+第 16 页用它推出 $9h\le17r$。以下先解释额外的局部限制。
+\para{指定一类双树组}
+本页以下讨论至少有两个双树组的情形。称一个 $S_3$ 组为\boldtxt{规则组}，若其内部恰有两个计数点，且它们各属于一棵五点路径分量。记规则组数为 $g$。这里的命名只在本证明中使用。若至少有两个双树组，每个双树组里的正负两棵树均有同号外树，故它们各自的两个内部空隙都必须有计数点。
+\begin{itemize}
+\item $S_1,S_2$ 的某个块为 $AABB$，两树在该块内的所需空隙互不相交，故至少用三个计数点。
+\item $S_3$ 的每块为 $A_0 B_0 A_1 B_1$ 或 $A_2 B_2 A_3 B_3$。若恰用两点，各块的点必在中间重合的空隙。第 09 页两行叶规则取交，两个块内部均不能插入叶。内部每个非叶都处于正树或负树的块内空隙，故都是计数点。
+\end{itemize}
+所以规则组每块的实际形状恰为 $A_i B_i\,z\,A_{i+1} B_{i+1}$，$i=0,2$。这里 $z$ 是五点路径的中点。$S_1,S_2$ 不使用上述内部无叶结论。
+
+
+\pagepart{13}{规则组使别组的连接必须留在附近}{相邻开弧}
+\begingroup\linespread{1.35}\normalsize
+\para{规则组的支点}
+五点路径写成 $\ell,u,z,v,\ell'$，称 $u,v$ 为支点。它们各邻接一片叶和一个非叶。在规则组中，$z$ 不能邻接两棵四点树的顶点。第 09 页 $\tgpp,\tgmm$ 的两侧约束说明，它在本组两块之间的两段外弧中各有一个支点。对第二块调换两块即可。任一支点也不能在别组任一单棵树的 $P,Q$ 中，因为其中的非叶必有两个非叶邻点。
+\para{一棵树 $X$ 和一个外部规则组 $Y$}
+缩图按下列环序排列，$Y',Y''$ 是两个完整的五位块，$O_i$ 是余下四段，$I_0,I_1$ 为 $X$ 的块内空隙。
+\[
+ X_0\ I_0\ X_1\ O_0\ Y'\ O_1\ X_2\ I_1\ X_3\ O_2\ Y''\ O_3 .
+\]
+$X$ 可属于双树组，未保留的伙伴位置归入相应段。$Y$ 两个中点各连 $O_1,O_2$ 之一和 $O_3,O_0$ 之一，共 $16$ 种。补全 $I_0,I_1,O_0,\ldots,O_3$ 的图，但删去下表指定的一条边。各小图再保留一棵完整四点树和另一棵的两点，按实际投影匹配。此处不再将投影的奇数位补成完全图。
+\begin{center}
+\begin{tabular}{@{}clc@{}}\toprule
+$X$ & 分别尝试删去的四条边 & 命中数\\\midrule
+$\tgpp$ & $I_0O_2,\ I_0O_3,\ I_1O_0,\ I_1O_1$ & $64/64$\\
+$D_0$ & $I_0O_1,\ I_0O_2,\ I_1O_1,\ I_1O_2$ & $64/64$\\\bottomrule
+\end{tabular}
+\end{center}
+第 23 页的 $15$ 个十二位图覆盖全部 $128$ 项。因此，若没有见证，每一条列出的段间连接都必须实际存在。反射给 $\tgmm$ 的 $I_0O_0,I_1O_2$ 等，换块给 $D_2$ 的结论。
+\para{只取与本块同侧的连接}
+沿环按规则组的块划分空隙，互为半圈对应的两个空隙合称一对空隙。每个其他组的两块落在同一对空隙内。对 $\tgpp$ 选前一规则组作 $Y$，取 $I_0O_3,I_1O_1$，各从本块内部连向紧靠本块之前的弧。对 $\tgmm$ 选后一规则组，取 $I_0O_0,I_1O_2$，各连向本块之后。对 $D_0$ 取 $I_1O_1,I_1O_2$，分别选前后两个规则组。
+每一条所取连接的两端在相对于 $Y$ 的同一外弧，故均非叶。内部端是计数点。单树组由此占用两次从内部计数点到非叶的邻接。双树组每块以正树开头、负树结尾，向前和向后两条不同，合计四次。每次的两端都在该组所在的空隙对内，不能再指向没有其他组的空隙对。
+\endgroup
+
+
+\pagepart{14}{两规则组之间谁可以伸入空隙}{支点定位}
+假定 $g\ge2$。只留下规则组的块，块序为某个排列重复两轮。共有 $g$ 对空隙。每块始末顶点不计入空隙，其他组及外部位置都保留在相应空隙内。
+\para{任取两个规则组 $X,Y$}
+按环序记两组的四个五位块为 $B_0,B_1,B_2,B_3$，下标模 4。$B_0,B_2$ 属于 $X$，$B_1,B_3$ 属于 $Y$。块 $B_i$ 后到下一块前的整段为 $O_i$。中点 $z_i$ 各连两支点。由第 13 页的首段及五点路径分量两两不同，一个支点在 $O_i,O_{i+1}$ 之一，另一个在 $O_{i-1},O_{i-2}$ 之一。
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=1cm]
+\foreach \k/\x/\lab in {0/0/X,1/2.98/Y,2/5.96/X,3/8.94/Y}{
+ \node[draw=teal,fill=mist,rounded corners=3pt,minimum width=1.92cm,minimum height=.86cm](b\k) at (\x,0){$\lab\quad z_{\k}$};
+ \node[draw=linegray,fill=white,minimum width=.91cm,minimum height=.72cm](o\k) at ({\x+1.49},0){$O_{\k}$};}
+\foreach \i/\j in {0/0,1/1,2/2,3/3}{\draw[teal,thick](b\i.north)to[bend left=28](o\j.north);}
+\foreach \i/\j in {1/0,2/1,3/2}{\draw[accent,thick](b\i.south)to[bend left=28](o\j.south);}
+\draw[accent,thick,rounded corners=6pt](b0.south)--++(0,-.65)-|(o3.south);
+\end{tikzpicture}
+\end{center}
+\para{为什么只能紧邻本块}
+补全四个 $O$ 的图，保留两组全部树边及四个中点各自到两段的边。对 $4^4=256$ 个选择，仍保留一整棵四点树和另一棵中的两点，再压为十二位。第 23 页的六图命中 $255$ 项。仅以下一项未被命中，
+\[
+                  z_i\ \longleftrightarrow\ O_{i-1},O_i
+                         \qquad(0\le i\le3).
+\]
+对前后两块分别选择最近的其他规则组作比较，即知在全局规则组序列中，每个中点的支点必须分别落入紧邻该块的前、后空隙。每个空隙因此恰好接收两个规则组支点。这里每个规则组只有两个中点，两个中点分属不同的五点路径。没有两个中点可以共用同一支点。
+\para{为什么支点的叶必在对应的另一空隙}
+一片位于空隙中的叶，对每个规则组都在其两个外弧之一。由第 09 页，其邻点在另一外弧。同一个空隙相对于 $g$ 个组有固定的左右归属。走过一块只改变一个组的归属，走过连续 $g$ 块恰好全部改变一次。故唯一可能的邻点空隙就是对应的另一空隙。中点与支点均不能是额外的叶。
+\panel{\B{推论}\quad 每对空隙至少含四支点及其四片叶。若没有别的点，第 15 页直接给出见证。因此其余分量必须在每对空隙中增加点。}
+
+
+\pagepart{15}{四支点与四叶单独占据两段时必有反例}{三十位局部图}
+\begingroup\linespread{1.35}\normalsize
+设相继的两规则组 $X,Y$ 间，一对空隙只有上页的八个位置。只保留 $X,Y$ 的四个块及这两个空隙的每一点。其余两段各缩成一位，编号如下。
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}\toprule
+轮次 & $X$ 的五位块 & 四位空隙 & $Y$ 的五位块 & 其余段\\\midrule
+第一轮 & $0,1,2,3,4$ & $5\!:\!8$ & $9,10,11,12,13$ & $14$\\
+第二轮 & $15,16,17,18,19$ & $20\!:\!23$ & $24,25,26,27,28$ & $29$\\\bottomrule
+\end{tabular}
+\end{center}
+两组除中点外，分别按第 08 页 $S_3$ 加边。四个中点是 $2,11,17,26$。外侧只需再匹配
+\[
+               (2,29),(11,14),(14,17),(26,29),(14,29).
+\]
+令 $a_s,b_s,c_s,d_s$ 是第 $s=0,1$ 条四位空隙内四个位置的一种排列。$a_s,b_s$ 分别是左、右块的支点，$c_s,d_s$ 分别是另一空隙左、右支点的叶。故只需再加
+\[
+ (2+15s,a_s),\quad(11+15s,b_s),\quad
+ (a_s,c_{1-s}),\quad (b_s,d_{1-s}).
+\]
+\para{可独立重建的有限检查}
+对 $(4!)^2=576$ 个排列，目标只需试 $(3,10)$ 或 $(18,25)$。每一个排列都至少有一个目标在两个正预算处达标。两个目标均分属两棵四点树。在三十位上，每份律只用了至多三次翻转的原子。若从头求证，候选原子只需 $\sum_{j=0}^3\binom{29}{j}=4090$ 个，拿到可行解就足够。这个限制只用于下界。
+\para{如何用 28 行证书代替求解}
+对一行证书，计算两对律在两个预算下都同表的边集 $M$。用环变换 $x\mapsto sx+b\bmod 30$，其中 $(s,b)=(1,0),(1,15),(-1,13),(-1,28)$，同时变换 $M$ 和目标。这些变换保留上述两个目标的集合。实际图若包含于某个变换后的 $M$，同一行即为有效反例。程序 \key{pivot()} 对所有 $576$ 项逐项验证这一包含关系。
+\panel{\B{一行的低预算例子}\quad \key{pivot.jsonl} 第 1 行的目标是 $(18,25)$。以下每种律各有 24 份，括号表示一个翻转集合，右上角表示份数。
+\[
+\begin{aligned}
+ P={}&(6)^5,(13),(21)^8,(25)^6,(14,25),(17,25,27)^2,(18,25,27),\\
+ Q={}&\varnothing,(14)^2,(15)^2,(18)^6,(26)^7,(29)^2,(6,18,26)^3,(13,14,27).
+\end{aligned}
+\]
+两侧各有 4 份缺陷，目标不等数相差 18 份，所以 $J$ 差为 $18/48=3/8$。}
+\endgroup
+
+
+\pagepart{16}{空隙数与可用邻接数给出第二个不等式}{定理 B 的证明}
+\begingroup\linespread{1.35}\normalsize
+若没有双树组，则 $n\le D+2\le3D$。若恰一个双树组，其他 $n-2\ge1$ 个单树组各用两点，也有 $n\le D+2\le3D$。以下有至少两个双树组。记 $a$ 为单树组数、$b$ 为非规则双树组数，故 $n=2g+a+2b$。
+\para{一、哪些空隙对能容纳其他组或额外计数点}
+每个单树组比每树一点多用至少一点。非规则双树组若只用两点，则是 $S_3$，且至少一点不在五点路径上。五点树有计数点时只能是路径。大小 $v\ge6$ 的树至多有 $v-4\le2(v-5)$ 个计数点，非树按点数计。因此只用两点的非规则双树组至多 $2w$ 个。
+设组内部以外的计数点共有 $d_{\rm out}$ 个。内部彼此不交，故
+\[
+                a+b+d_{\rm out}\le D+2w .\tag{2}
+\]
+若 $g\le1$，则 $a+b\ge1$，由 $n\le4(a+b)$ 即得 (1)。若 $g\ge2$，被其他组或额外计数点占用的空隙对也至多为 (2) 右端。
+\para{二、其余空隙对需要多少邻接}
+称删去原图全部叶后所得图为 $K$。计数点正是 $K$ 中度至少 2 的点。记 $\beta=\sum_{x\in\NN}(\deg_K(x)-2)$。有
+\[
+                         \beta\le\sigma/2+2\zeta .
+\]
+确实，一棵树若剩下至少两点，设剩下树的端点数为 $b_0$，原叶数为 $L\ge b_0$，对 $\beta$ 的贡献为 $b_0-2$，对 $\sigma$ 的贡献为 $L+b_0-4\ge2(b_0-2)$。剩单点时前者为零。非树分量边数减点数为 $c\ge0$，剩图的度一顶点数仍记 $b_0$，则贡献分别为 $b_0+2c$ 与 $L+b_0\ge2b_0$，且 $\sum c\le\zeta$。
+所有从计数点到非叶的邻接共 $2d_*+\beta$ 次。规则组中点用 $4g$ 次，第 13 页在其他组内部另指定 $2a+4b$ 次，故可用于别处的至多 $2D+\beta$ 次。
+\para{三、合计}
+一对空隙若无其他组、无额外计数点，除四支点及其叶外必须还有非叶，因为叶须连到对应空隙，四支点已有唯一的叶。该非叶在 $K$ 中度至多 1。若有计数点邻居，消耗上段的一次剩余邻接。不同空隙对所取的非叶不同，不会重计。否则其分量删叶后仅一或两点，原分量至少五点，对 $\sigma$ 贡献至少 1，至多提供两个这类非叶。
+因此
+\[
+ g\le (D+2w)+(2D+\beta)+2\sigma,\qquad
+ n/2\le g+a+b\le4D+4w+\tfrac52\sigma+2\zeta .
+\]
+得到 (1)。于是 $h-r=n-5\zeta-w\le8D+7w+5\sigma-\zeta\le8(2r-h)$，即 $9h\le17r$，矛盾。因 $9h>17r$ 等价于 $77k<60H$，对 $H\ge19$ 且 $k<60H/77$，$h-r=5h-H>8H/77$，$H=19$ 时直接取整也至少 3。定理 B 得证。\qed
+\endgroup
+
+
+\pagepart{17}{把点数下界变成带禁边的价格下界}{压缩图与目标集}
+\para{全目标时的一段精确购买数}
+若 $H\ge19$，$\varepsilon<g_4(\delta)$，至少要买 $\lceil60H/77\rceil$ 条边。若 $k<3H/4$，则 $H<4h$，无少段割时必有三点树，第 06--07 页仍适用。对 $0\le\delta<3/17$，有 $a_5(\delta)<g_4(\delta)$。五轮链及定理 B 给出
+\[
+ a_5(\delta)\le\varepsilon<g_4(\delta)
+ \quad\Longrightarrow\quad
+ \left\lceil\frac{60H}{77}\right\rceil
+ \le k_{\min}\le H-\lfloor H/5\rfloor .
+\]
+对 $H=22$ 两端都是 $18$。特别地，$\delta=1/6$ 时得到 $11/30\le\varepsilon<3/8$。左端可取等，右端必须严格。这里没有断言 $F_{22}(18,1/6)=11/30$。
+\para{连续分块带来的必要不等式}
+取顺序环的一个非空连续分块 $\Pi$，共 $L\ge19$ 块。只须每一对不同块之间都至少有一个指定目标，块内无须有目标。将实际图 $G$ 压成简单图 $G/\Pi$，删除自环与重边。若它有见证目标，则在其两块之间任选一个原目标，按第 03 页复制，就得到原图的同表反例。故统一宽度严格小于 $g_4$ 的任何固定图都必须满足
+\eqbox{|E(G/\Pi)|\ \ge\ k_\Pi=\lceil60L/77\rceil .}
+被允许的不同跨块对不足此数就无解。这里计算的是不同块对数，同块对之间重复购买没有增加左端。
+\para{多分块的价格分摊}
+为每个合格分块和每个允许的跨块对 $b$ 赋非负数 $\lambda_{\Pi b}$，使任一允许边 $e$ 满足 $\sum_{\Pi:\,e\text{ 跨块}}\lambda_{\Pi,b_\Pi(e)}\le c_e$。把每个分块的价格从小到大排序为 $\lambda_{\Pi,(j)}$。任何可行设计必须支付至少
+\[
+                             \sum_\Pi\sum_{j=1}^{k_\Pi}\lambda_{\Pi,(j)} .
+\]
+因为先按边分摊，再按不同块对去重，只会减小计入的价格。单个分块可取该块对中最便宜的允许边价格。
+\panel[sand]{\Otag{人工例}\quad $44$ 点分为 $22$ 个相邻双点块，只要求每块首点之间的全部目标。放行全部块内边，跨块只允许首点上的五轮方案 $18$ 边，$17$ 边价格 1，余边价格 7。上述容差带内每条跨块边都必须买。只买它们就达标，最优成本为 $24$。}
+
+
+\pagepart{18}{任意轮数的交错链有精确宽度公式}{构造本身的表现}
+\panel{\B{定理 C}\quad 对第 04 页的 $C_{m,h}$，$m\ge3,\ h\ge2$，允许任意多个首轮副本。全目标统一宽度为
+\[
+ W(C_{m,h},\delta)
+ =\min\left\{\tfrac12,\ a_m(\delta),\
+   \max\left(\tfrac14+\tfrac34\delta,\ b_m(\delta)\right)\right\},
+\quad b_m(\delta)=
+ \begin{cases}
+ (1+7\delta)/6,&m=3,4,\\
+ (1+8\delta)/7,&m\ge5 .
+ \end{cases}
+\]
+两轮图本身的宽度为 $f_2$。将多轮图与两轮图取优给 $F_H$ 的一般上界 $g_m$。}
+\para{证明的第一个上界}
+跨标号只看交错的 $2m$ 个点，长度为奇数的目标区间包含的翻转间隙记为 $I$。本节位置和间隙均从 1 开始。原子取 $x_i=\ind\{i\in A\}$，$1\le i\le2m-1$。观测的原子值为 $r_{i,i+2}=|x_i-x_{i+1}|/2$。设 $s=1$ 若 $I$ 首间隙为奇数，首间隙为偶数则 $s=-1$。由递推
+\[
+ L_0=0,\qquad L_i=m\ind_I(i)-s(i\bmod 2)-L_{i-1}
+\]
+得到 $L_{2m-1}=0$，这是因为 $I$ 的间隙数为奇数。定义整数余项
+\[
+ R=2m r_t-\sum_{i=1}^{2m-2}2L_i r_{i,i+2}
+ =s\,o+2\sum_i L_i x_ix_{i+1}-2m\lfloor X/2\rfloor ,
+\]
+其中 $o$ 为 $A$ 中奇数间隙数，$X=|A\cap I|$。令 $d=\lfloor |A|/2\rfloor$，$|I|=2l+1$。下页证明
+\[
+      -\ind_{\{s=-1\}}-Vd\ \le R\le\
+       \ind_{\{s=1\}}+Ud .
+\]
+\begin{center}
+\begin{tabular}{@{}ccc@{}}\toprule
+ & $s=1$ 的 $(U,V)$ & $s=-1$ 的 $(U,V)$\\\midrule
+$l=0$ & $(2m-1,2m-3)$ & $(2m-2,2m-3)$\\
+$l=1$ & $(2m-3,2m-1)$ & $(2m-4,2m)$\\
+$l\ge2$ & $(2m-4,2m)$ & $(2m-6,2m+2)$\\\bottomrule
+\end{tabular}
+\end{center}
+对同表两律分别取上、下界，观测项抵消。由 $U+V\le4m-4$，宽度至多 $(1+(4m-4)\delta)/(2m)=a_m(\delta)$。
+
+
+\pagepart{19}{逐原子证明多轮链的第一条直线}{定理 C 的证明之一}
+\begingroup\linespread{1.33}\normalsize
+以下“选中边”指两个相邻的翻转间隙都在 $A$ 中，即 $x_ix_{i+1}=1$。内边两端在 $I$，其余为外边。权重为 $L_i$。记内选中边权和 $S$，内外共有 $|A|\le2d+1$ 个被选间隙。
+\para{内边的成对计数}
+$I$ 内所有权重非负且至多 $m-1$。相继两边的权重和为 $m$ 或 $m-s$。一段 $k$ 个连续被选间隙有 $k-1$ 条内选中边，按相继两边配对，至多余下一条。因此 $s=1$ 时 $S\le m\lfloor X/2\rfloor$。当 $s=-1$，若 $X>0$，各连续段每余单边的权重也不超过 $m$，所有成对的边共有至多 $(X-1)/2$ 对，故
+\[
+                   2(S-m\lfloor X/2\rfloor)\le X-1 .
+\]
+\para{正方向，$s=1$}
+写 $I=[2p-1,2q-1]$ 为整数闭区间，$l=q-p$。直接递推得
+\[
+ L_{2j-1}=m\ind_{\{j\ge p\}}-j,\qquad L_{2j}=j-m\ind_{\{j\ge q\}} .
+\]
+正权外边在左侧下标为偶数，在右侧为奇数。权重至多 $B=\max(p-1,m-q)\le m-1-l$。这些边互不共端点，唯 $l=0$ 时两条跨界边可共一点，合计权为 $m-1$，合成一个单位即可。若两条都被选中，合成单位用 $m-1$ 作 $B$。
+记被选单位数为 $C$，有 $C\le d$ 且 $o\le2d+1-C$，因为每单位至少占一偶间隙。因此 $R\le 1+\max(2,2B+1)d$，不超过表列上界。
+负权外边均完全在区间外，彼此不共端点。设选中 $N$ 条，每条绝对值至多 $m-1$ 且占一奇间隙。故 $-R\le(2m-3)N+2m\lfloor X/2\rfloor-o_I$，其中 $o_I$ 为内选奇间隙数。$N+\lfloor X/2\rfloor\le d$。$l=0$ 时内项为零，$l=1$ 且 $X\ge2$ 时 $o_I\ge1$，给出表中的 $V$。
+\para{反方向，$s=-1$}
+写 $I=[2p,2q]$，此时 $L_{2j-1}=j-m\ind_{\{j>q\}}$，$L_{2j}=m\ind_{\{j\ge p\}}-j$。若 $l\ge1$，正权外边不共端点，权重至多 $B=\max(p,m-q)\le m-1-l$。被选 $C$ 条至少占 $C$ 个外奇间隙，$X+C\le2d+1$。若 $X>0$，则 $R\le X-1-C+2BC\le2Bd$，$X=0$ 直接成立。若 $l=0$，$X\le1$。两条跨界边若都选中，它们共权 $m$，扣去两个奇间隙后贡献 $2m-2$，合为一个单位。单条选中边权至多 $m-1$。正权外边的这些单位两两不共用间隙，每单位至少占两位，亦得表中 $U$。
+负权外边仍不共端点，权重绝对值至多 $m-2$。因 $o\le2d+1-N$，有 $-R\le1+2d+(2m-5)N+2m\lfloor X/2\rfloor-2S$。当 $l=1,X\ge2$，若内选两个偶间隙，$o$ 界再减 2，否则选中一条正内边，$2S\ge2$。结合 $N+\lfloor X/2\rfloor\le d$ 得余下各界。\qed
+\endgroup
+
+
+\pagepart{20}{为什么相距五步的目标需要单独处理}{定理 C 的证明之二}
+\para{只需控制交错子列上的奇数距离}
+设两目标端点间相距 $L$ 步。$L=1,3$ 时，取四个相继点包含两端点，四位图直接给 $f_2$。$L=5$ 时，先取恰好六个点。若 $m\ge5$，则至少一侧有两个额外点，必要时反读，再在目标右侧增加两点。设
+\[
+             Z=r_{16}-\sum_{i=1}^{n-2}\lambda_i r_{i,i+2}.
+\]
+下表是两份可直接检查的对偶界。列举 $2^{n-1}$ 个翻转集合，用 $d=\lfloor |A|/2\rfloor$ 即可逐项核对。
+\begin{center}
+\begin{tabular}{@{}cccl@{}}\toprule
+$n$ & $\lambda$ & $Z$ 的下界 & $Z$ 的上界\\\midrule
+6 & $(2,1,1,2)/3$ & $-d$ & $(1+d)/6$\\
+8 & $(5,2,3,4,1,-1)/7$ & $-d$ & $(1+d)/7$\\\bottomrule
+\end{tabular}
+\end{center}
+上下之差正是 $b_m$ 用到的两条直线。下界所需的反例在下一页给出。
+\para{七步及以上重新得到两轮界}
+只看目标区间的 $L$ 个间隙，在 $L-1$ 个被测二步边上依次赋权
+\[
+ \lambda=\left(\tfrac12,\tfrac16,\tfrac13,\
+       \underbrace{\tfrac14,\ldots,\tfrac14}_{L-7},\
+       \tfrac13,\tfrac16,\tfrac12\right).
+\]
+令 $n_x$ 为区间翻转数，$d=\lfloor n_x/2\rfloor$，$Y=\sum\lambda_i|x_i-x_{i+1}|$。每个间隙的两侧权重和介于 $1/2$ 与 $2/3$，端点只计一侧。因此 $Y\le2n_x/3$，得到
+\[
+       -\frac23 d \le \frac{(n_x\bmod 2)-Y}{2}
+                    \le \frac14+\frac{d}{12}.
+\]
+右端只需查奇数 $n_x$。若为 1，则 $Y\ge1/2$。若为 3，至少有两次切换时 $Y\ge1/3$，只切换一次则这三个 1 连在一端，恰有 $Y=1/3$。若为 5，至少切换一次，$Y\ge1/6$。若不小于 7，右端已经不小于 $1/2$。故此区间给出的宽度也至多 $f_2$。
+\panel{\B{合并}\quad 同标号宽度至多 $\min(\delta,1/2)$。跨标号用本页分段及第 18 页的公共上界，于是定理 C 的右端确为固定多轮链的上界。}
+
+
+\pagepart{21}{两类目标分别达到多轮链的上界}{定理 C 的证明之三}
+\begingroup\sm
+多轮链上将标号 1 的每轮值取成交错子列的第一类，其余标号整轮复制第二类。所有首轮副本复制标号 1 的值。这样任意两条交错路径的反例都会提升到全图，且目标保留。以下间隙从 1 起。
+\para{目标 $12$ 达到前两段}
+记 $\tau_m=(m-2)/(5m-8)$。在 $0\le\delta\le\tau_m$ 取 $z=(1-4\delta)/m$，令未列原子的概率为零。表中每个 $j$ 都取一份所列概率。
+\begin{center}
+\begin{tabular}{@{}cccl@{}}\toprule
+$P$ 原子 & 概率 & $Q$ 原子 & 概率\\\midrule
+$\{1\}$ & $z+3\delta$ & $\varnothing$ & $z+\delta$\\
+$\{3\}$ & $z+\delta$ & $\{2\}$ & $z+2\delta$\\
+$\{2j-1\},\ 3\le j\le m$ & $z-\delta/(m-2)$ & $\{2j-2\},\ 3\le j\le m$ & $z$\\
+$\{1,2,2j-1\},\ 3\le j\le m$ & $\delta/(m-2)$ & $\{2,3\}$ & $\delta$\\\bottomrule
+\end{tabular}
+\end{center}
+两侧总质量为 $mz+4\delta=1$，各有 $\delta$ 缺陷，最小概率条件为 $z\ge\delta/(m-2)$。依次对 $i=1,\ldots,2m-2$ 计算 $\E|x_i-x_{i+1}|$，两侧同为 $z+3\delta,z+2\delta,z+\delta,z,\ldots,z$。而 $12$ 的 $J$ 差为 $(z+4\delta)/2=a_m$。在 $\delta=1/3$，取 $P=(1^2,124), Q=(0,4,2^2,23,234)$，其余间隙不翻转。仍同表，差为 $1/2$。从 $\tau_m$ 到 $1/3$ 混合得到 $1/4+3\delta/4$ 的下界。
+\para{相距五步的目标给出另一条直线}
+简记一个原子为连接的间隙数字，$0$ 表空集，上标为份数，省略即一份。每格单独归一化。$m\ge5$ 只使用前六个间隙，后续边自动匹配。
+\begin{center}\tinyrow
+\begin{tabular}{@{}cccllc@{}}\toprule
+$m$ & 目标 & $\delta$ & $P$ & $Q$ & 差\\\midrule
+$3$ & $16$ & $1/5$ & $5^2,3,1,123$ & $0^3,4,24$ & $2/5$\\
+$3$ & $16$ & $2/7$ & $5^2,3,345,1^2,123$ & $0^5,24^2$ & $1/2$\\
+$4$ & $27$ & $1/5$ & $6^2,4,2,234$ & $7,5,357,1^2$ & $2/5$\\
+$4$ & $27$ & $2/7$ & $6^2,4,456,2^2,234$ & $7^3,35,1^2,135$ & $1/2$\\
+$\ge5$ & $16$ & $3/11$ & $5^3,56^4,3^7,1^7,12345$ & $0^{14},4,2,24^2,246^4$ & $5/11$\\
+$\ge5$ & $16$ & $5/16$ & $5^2,56^3,3^5,1^5,12345$ & $0^{11},24^2,246^3$ & $1/2$\\\bottomrule
+\end{tabular}
+\end{center}
+逐行代入，混合上下两行得到 $b_m$ 从超过两轮直线起至饱和的下界。两轮图本身用四位见证复制即得 $f_2$。定理 C 得证。\qed
+\panel[sand]{\Otag{固定图与最优值确有差别}\quad $\delta=1/4$ 时，四轮链宽度 $11/24$，两轮图宽度 $7/16$。在定理 B 区间，前者多出 $1/48$。}
+\endgroup
+
+
+\pagepart{22}{从定义复核每一步有限证明}{独立复算法}
+\para{每份同表律对只检验四件事}
+局部图有 $N$ 个位置，翻转集合 $A\subseteq\{1,\ldots,N-1\}$。位置从 0 起时，
+\[
+       r_{ij}(A)=\tfrac12\,(\#\{k\in A:i<k\le j\}\bmod 2).
+\]
+检查每侧权重非负且为 1、每侧平均 $d(A)$ 不超预算、图上每条边的 $r$ 均值一致、目标均值差足够大。表的四格由第 02 页恢复。最少只需数集合与区间交集的奇偶。
+\para{第 10 页的完整手算例}
+取 $A=\tgpp,B=\tgpp$。用 $a,b$ 表示位置或间隙 $10,11$，其余同第 21 页的份数记法。补全 $\{1,3,5,9,b\}$，再加 $06,08,26,37,3a,4a$，目标 $48$。两侧各自归一化。
+\begin{center}\small
+\begin{tabular}{@{}cllc@{}}\toprule
+$\delta$ & $P$ & $Q$ & 差\\\midrule
+$1/6$ & $0,b^2,8^2,6,5^4,479,289$ & $a^2,9^3,4^3,4ab^2,3,1$ & $3/8$\\
+$1/3$ & $8^2,5^2,38a,289$ & $9^2,4,4ab,3,29b$ & $1/2$\\\bottomrule
+\end{tabular}
+\end{center}
+第一行各有 12 份，其中缺陷为 1 的各两份。$P$ 侧与 $\{5,6,7,8\}$ 交奇数次的有 $2+1+4+1+1=9$ 份，$Q$ 侧为零。其余各边可同法核对。
+\para{没有附件也能重建的判定过程}
+对图 $M$、目标 $t$ 及一组预算与下界 $(c,v)$，以两列非负原子质量为未知数，分别令和为 1、缺陷不超过 $c$，令每个 $e\in M$ 的两列 $r_e$ 差为零，目标差至少 $v$。这是有理线性可行性问题。可引入三个非负松弛变量，删去冗余等式，枚举与行秩相同个数的独立列，其他量置零。存在非负基本解即成功。实际复核只用现成分数，不做枚举求解。
+\begin{itemize}
+\item 第 06 页的六图取 $(1/7,5/14),(1/3,1/2)$。第 07--16 页局部图取 $(1/6,3/8),(1/3,1/2)$。两个预算必须固定同一目标。
+\item 第 09--10 页未注明目标的行遍历保留的 $A$ 与 $x$ 或 $y$ 间四对。第 15 页按其两个候选目标和至多三翻转的原子检验。其余图见下页编码，原子可取全部子集。
+\item 小图的边集匹配独立于概率检验。第 07 页保留的偶位图补全所有奇位再匹配，第 13--14 页按真实缩边匹配。三者都允许偶数位旋转及反射。
+\end{itemize}
+
+
+\pagepart{23}{六十四条局部图记录的完整编码}{无外部文件的图表}
+A、N、R 分别用于第 07、13、14 页。每行含两项，各项的中间三位依次是顶点数和目标两端点，均为十六进制。末列整数从最低位数起，第 $\binom j2+i$ 位为 1 表示有边 $ij$，$0\le i<j<N$。顶点与位号均从 0 起。例如 A01 是十位图，目标 $46$。
+\begin{center}
+\begingroup\linespread{1.04}\ttfamily\fontsize{10}{12}\selectfont
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular}{@{}l@{\qquad\qquad}l@{}}\toprule
+A01 A46 000000AA045412852 & A33 A02 000000AA4054A2811 \\
+A02 A08 000000AA1054A2C11 & A34 A02 000000AA105482911 \\
+A03 A68 000000AA045452852 & A35 A02 000000AA405482911 \\
+A04 C68 155090AA015402912 & A36 A26 000000AA105442852 \\
+A05 C8A 155008AA015482911 & A37 A06 000000EA105402852 \\
+A06 C46 155024AA01540A812 & A38 A02 000000AA145482811 \\
+A07 C8A 155020AA04540A892 & A39 A02 000000AA0454A2811 \\
+A08 C68 155084AA015402852 & A40 A04 000000AA145422818 \\
+A09 C46 155220AA04540A811 & A41 A02 000000AA145422811 \\
+A10 C0A 155020BA04540A812 & A42 A26 000000AA045442852 \\
+A11 C68 155020AA04540A911 & A43 A02 000000AA1054A2811 \\
+A12 C46 155030AA04540A812 & N01 C24 151080AE04540A850 \\
+A13 A68 000000AA02540A852 & N02 C48 155080AE04140A850 \\
+A14 A28 000000AA08540A852 & N03 C2A 104080AA0C1408850 \\
+A15 A28 000000AA20540A852 & N04 C48 105080AE04140A050 \\
+A16 A02 000000AA545402811 & N05 C2A 104080AA0C5408850 \\
+A17 A02 000000AA045422911 & N06 C48 105080AE041408850 \\
+A18 A48 000000AA205422852 & N07 C48 045080AE041408850 \\
+A19 A02 000000AA505422811 & N08 C48 104080AE04140A050 \\
+A20 A02 000000AA105422911 & N09 C48 044080AE041408850 \\
+A21 A28 000000AA085482852 & N10 C8A 15D020A8015422812 \\
+A22 A28 000000AA205482852 & N11 C48 155030AA011422812 \\
+A23 A02 000000AA505402911 & N12 C26 05502882105408801 \\
+A24 A02 000000AA405422911 & N13 C26 15502882105408801 \\
+A25 A68 000000AA02540A912 & N14 C26 15502822105408801 \\
+A26 A48 000000AA20540A912 & N15 C26 05502822105408801 \\
+A27 A02 000000AA445482811 & R01 C48 105080AE04140A050 \\
+A28 A02 000000AA045482911 & R02 C2A 104080AA0C1408850 \\
+A29 A48 000000AA02548A812 & R03 C48 104080AE04140A050 \\
+A30 A28 000000AA08548A812 & R04 C48 105080AE041408850 \\
+A31 A02 000000AA445402911 & R05 C2A 104080AA0C5408850 \\
+A32 A26 000000AA015442852 & R06 C48 044080AE041408850 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+\para{一个匹配循环}
+按各节的要求选保留点集 $U$ 并按环序编号。$U$ 中第 $i$ 个点映到 $2i$，其后的开弧映到 $2i+1$，最后回到首点。每条边端点分别映射，去掉同位边和重边，必要时补全奇位。取所有允许旋转、反射所得边序列的字典序最小者，和相同规格的表项如此处理后的结果比较。命中一项就停止本例。
+\note{表项只须提供成功覆盖。未匹配的图可以再由其他论证排除，无须声称表中列出了所有可能的成功证书。不同检验可复用同图，A01 等为行号。}
+
+
+\pagepart{24}{任意分量割给出的逐目标下界}{禁边结构的精确解}
+本页给出另一个只依赖环序的结论。它适合目标集稀疏，或禁边把观测图隔开的情形。这里从原位置编号 1 开始。
+\panel{\B{定理 D}\quad 将顶点分成非空两侧，观测图无跨侧边。将每一侧的相继位置并成极大连续块，包括闭合处。每侧各有 $b$ 块。若目标 $t=uv$ 跨侧，则
+\[
+ \W_t(G,\delta)\ \ge\
+ \begin{cases}
+ \min\{1/2,\ [1+(2b-1)\delta]/(2b)\},&
+                        u,v\text{ 所在块在环上相邻},\\
+ \min\{1/2,\ [1+(2b-2)\delta]/(2b)\},&
+                        \text{两块不相邻}.
+ \end{cases}
+\]
+若 $u$ 已向同侧每个其他块各买到一条边，且 $v$ 也如此，则取等。特别地，两侧各自为团时，所有跨侧目标的统一宽度都由上式精确给出。}
+\para{下界的两个饱和预算}
+零预算见第 03 页。$b=1$ 时直接达到 $1/2$。其余情形将 $2b$ 个块压成逐点交替的序列，即使同侧已经完全连接，也可构造反例。
+相邻时把目标转到 $12$。在下表中每侧合计 $2b-1$ 份。翻转集合一列中，末行的集合包含从 2 到 $2b-1$ 的所有间隙。
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+$P$ 的集合 & 份数 & $Q$ 的集合 & 份数\\\midrule
+$\{1\}$ & $b$ & $\varnothing$ & $b-1$\\
+$\{1,2\}$ & $b-1$ & $\{2\}$ & $b-1$\\
+ & & $\{2,\ldots,2b-1\}$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+同侧只有位置 1 或 2 与同类其余点可能不同，奇数侧不等份数为 $b$，偶数侧为 $b-1$。两律缺陷均为 $(b-1)/(2b-1)$，目标差 $1/2$。混合得第一行。
+不相邻时旋转到 $u=1$，$v$ 为内部偶数位。除这两位外置零，$P$ 在两位上等分 $01,10$，$Q$ 等分 $00,11$，再各自同其互补律均混。除目标外所有二元表都相同，两律缺陷至多 $1/2$。由零预算混合得第二行。
+\para{一个禁边判定}
+若允许图本身无跨侧边且包含定理要求的两组星边，单一跨侧目标的最小可达统一宽度就是相应行的值。只需 $2b-2$ 条边便达到该宽度。未证明这一定是最便宜的达标子图。
+
+
+\pagepart{25}{两组星边为何足以达到分量割下界}{定理 D 的上界}
+\para{每块只留一个代表}
+只需论 $b\ge2$。保留两个目标端点，其余各块各取一个与同侧目标端点相邻的代表。作允许的旋转或反射，设目标为 $1,t$，$t=2l$。相邻时取 $l=1$，不相邻时 $2\le l\le b-1$。在这个 $2b$ 位子列上，令轨迹位值为 $x_i$，必要时整体取反，假定 $x_1=0$。设 $D_{ij}=\ind\{x_i\ne x_j\}$。作余项
+\[
+ R=bD_{1t}-\sum_{\substack{j>1\\j\ {\rm odd}}}D_{1j}
+             -\sum_{\substack{j<t\\j\ {\rm even}}}D_{jt}
+             +\sum_{\substack{j>t\\j\ {\rm even}}}D_{tj}.
+\]
+后三项都能观测其均值。$x_1=0$ 时 $d$ 等于下降次数。目标是证明
+\eqbox{ -\max(1,2l-2)d\ \le R\le 1+2(b-l)d.}
+\para{若 $x_t=0$}
+此时
+\[
+       R=-\sum_{1<j<t}x_j+\sum_{s=l+1}^b(x_{2s}-x_{2s-1}).
+\]
+第一项若非零，则在 $t$ 以前至少一次下降，损失至多 $2l-2$。第二项每个负单位都是 $t$ 以后的一次下降，正单位总数至多 $d+1$。两边界均成立。
+\para{若 $x_t=1$}
+此时
+\[
+      R=1+\sum_{s=1}^{l-1}(x_{2s}-x_{2s+1})
+                 +\sum_{j>t}(1-x_j).
+\]
+中间和每个正单位是 $t$ 以前的一次下降，负单位总数至多 $d+1$。末项若非零，$t$ 之后至少一次下降，该项至多 $2(b-l)$。故同样得到所需上下界。对两律取差，除以 $2b$，即得第 24 页的两个值。\qed
+\panel[sand]{\Otag{只看最小段数会漏掉什么}\quad 两个三点团按奇、偶交错，$\delta=1/6$。目标 $12$ 的宽度为 $11/36$，而 $14$ 为 $5/18$。两者在零预算都是 $1/6$。正缺陷下，跨割目标的具体位置已能改变宽度。}
+\para{与多轮链的关系}
+若 $m$ 轮中每轮有相同的 $h\ge2$ 个标号，把每个标号补成团，则不同标号抽出交错的两个团给上界。分出一个标号，取首轮相邻标号给下界。因此这张图的全目标宽度为 $\min\{1/2,[1+(2m-1)\delta]/(2m)\}$。该等式用的是指定图；预算优化时还应计入补边成本。
+
+
+\pagepart{26}{五轮门槛之前，缺口只可能落在一段}{更大范围的精确值}
+\panel{\B{定理 E}\quad 令 $h=H-k\ge2$。若 $4h\le H<5h$，则对全部 $\delta\ge0$，
+\[
+  L_4(\delta):=\min\{a_4(\delta),\,(1+7\delta)/6,\, f_2(\delta)\}
+       \ \le\ F_H(k,\delta)\ \le\ g_4(\delta).
+\]
+特别地，$0\le\delta\le1/8$ 或 $\delta\ge1/5$ 时精确等于 $g_4$。中间开区间的上下差最大为 $1/72$，在 $1/6$ 取得。定理 A、B 的范围内这段也已经闭合。}
+\para{证明只需要三种相对位置}
+上界见第 04 页。对下界，本节只需找到同一跨分量目标，依次在
+\[
+     \delta=0,\ 1/8,\ 1/5,\ 1/3 \quad
+     \text{达到至少}\quad 1/8,\ 5/16,\ 2/5,\ 1/2 .
+\]
+这四点经插值给 $L_4$。此前若有见证目标就已足够，尤其可排除一、两段割。不存在见证时，第 06 页的 A--D 只允许至多一棵三点树。该步无须 $h-r\ge3$。四点树分量数仍记为 $n$。
+\begin{enumerate}
+\item 有三点树及四点树。第 07 页只剩 $L,u,M,v,R,p,q$ 与 $uv,up,vq$。将七点依次保留在十四位图的偶位，奇位补成团。目标 $(0,10)$ 的三个正预算差为 $1/3,\,2/5,\,1/2$。零预算分出三点树。
+\item 有三点树但没有四点树。至少 $h$ 棵树占去至少 $3+5(h-1)=5h-2$ 点。只余至多一点，故没有非树分量，其他树至多六点。第 06 页 F 仍适用，$W$ 中若有非叶就会迫使某棵树至少七点，故只能触发 E。此情形已排除。
+\item 没有三点树。计数给 $n\ge5h-H\ge1$。若 $n\ge2$，任选两棵，按下页的四点树对匹配。若 $n=1$，则 $H=5h-1$，剩余必是 $h-1$ 棵五点树。任选一棵与四点树配对即可。两种情形零预算均分出四点树。
+\end{enumerate}
+\para{全目标最少购边数的第二段精确公式}
+若 $H\ge10$、$0\le\delta<2/13$，有 $a_5<L_4$。于是
+\eqbox{a_5(\delta)\le\varepsilon<L_4(\delta)
+ \quad\Longrightarrow\quad k_{\min}=H-\lfloor H/5\rfloor .}
+五轮链给上界。若少一条，$h=\lfloor H/5\rfloor+1$，有 $H<5h$。当 $H\ge4h$ 用本定理，否则用必有三点树或少段割的论证。第 17 页价格下界中，若分块数 $L\ge10$ 且 $\varepsilon<L_4$，故可取 $k_\Pi=L-\lfloor L/5\rfloor$。
+
+\pagepart{27}{四点树配四点树或五点树}{定理 E 的有限部分}
+局部图编号、旋转、翻转集合和补全方法同第 06--07 页。第 22 页的判定过程改为同时求 $1/8,1/5,1/3$ 三份同一目标的反例。所有证书仅用至多三翻转的原子。每次保留的真顶点放在偶位，其他点分别映入所在开弧，奇位补成完全图。
+\para{四点树配四点树}
+第 07 页的 $44$ 项未命中图在环旋转及反射下只有六类。此时保留两树全部八点。下表列出十六位图的偶位边及目标，$a,c,e$ 表示十进制的 $10,12,14$。各行另含全部奇位之间的边。首列是 $44$ 项中命中相应类的个数。
+\begin{center}
+\begin{tabular}{@{}rll@{}}\toprule
+计数 & 六条树边 & 目标\\\midrule
+8 & $04,08,2a,2c,6a,8e$ & $24$\\
+8 & $02,0a,28,46,4e,6c$ & $8c$\\
+16 & $02,0a,28,4c,4e,6c$ & $0e$\\
+4 & $06,08,2c,4a,4c,8e$ & $02$\\
+4 & $06,08,2a,2c,4a,8e$ & $46$\\
+4 & $04,08,2a,2e,6a,8c$ & $0e$\\\bottomrule
+\end{tabular}
+\end{center}
+\para{四点树配五点树}
+将四点树自身的点按环序编号 $0$ 到 $3$，其 $16$ 种树形按起点和反读合并为下表四种。把本树第 0 点放在九个位置中的首位，其余八位选五位给五点树。对五点树的十条可能边，选四条且要求连通，得到 $125$ 种。先尝试只保留五点树中一个点，再尝试两个点。始终保留四点树的四点。对实际投影，两步分别匹配 $45$ 个十位图和 $12$ 个十二位图。
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+四点树 & 十位图命中 & 其余由十二位图命中 & 未覆盖\\\midrule
+$01,02,03$ & 6964 & 36 & 0\\
+$01,02,13$ & 7000 & 0 & 0\\
+$01,02,23$ & 7000 & 0 & 0\\
+$01,03,12$ & 6830 & 170 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+合计只需 $4\binom85\cdot125=28000$ 个固定小图情形，与 $H$ 无关。每个命中图的目标两端均为偶位，且分属不同分量，故必能在两树之间提升。对应三类证书分别记为 \key{T34}、\key{T44}、\key{T45}，共 $1+6+57=64$ 条，见 \key{frontier.jsonl}。不依赖文件时，可按第 22 页遍历保留点和跨树目标，分别判定三个有理可行系统。\qed
+
+\pagepart{28}{仅知四点树的次序，不能推出更强下界}{反例与冗余边的效果}
+\para{一族只用线性条边的图}
+任取 $s\ge2$。第一轮依次放 $s$ 个五位块，再放一个公共点 $u$。第二轮仍按相同次序放各组的第二块，末尾为另一公共点 $v$。每块内有两点来自本组的四点树，其余三点称为辅助点。公共点也算辅助点。按第 08 页 $\tgpp$ 的边形连接每组四点。每组的六个普通辅助点与 $u,v$ 连成一个八点团。除此没有边，称此图为 $M_s$。在 $M_s$ 的全部辅助点之间补齐边得 $N_s$。
+\begin{center}
+\begin{tikzpicture}[x=.77cm,y=.95cm]
+\foreach \r/\z in {0/0,1/2}{
+ \node[anchor=east,font=\small,text=graytxt]at(-.48,-1.3*\r){第 \the\numexpr\r+1\relax 轮};
+ \foreach \j/\c/\a in {0/teal/A,1/accent/B}{
+  \foreach \k in {0,2,4}{\node[draw=\c,fill=\c!10,circle,inner sep=1.9pt,font=\scriptsize]at(5.8*\j+\k,-1.3*\r){$+$};}
+  \foreach \k in {0,1}{\pgfmathtruncatemacro{\n}{\z+\k}
+  \node[rounded corners=2pt,draw=\c,fill=white,minimum width=.63cm,minimum height=.62cm,font=\small]at(5.8*\j+2*\k+1,-1.3*\r){$\a_{\n}$};}
+  \draw[draw=\c!55,rounded corners=3pt](5.8*\j-.42,-1.3*\r-.43) rectangle ++(4.84,.86);
+ }
+}
+\node[draw=deepblue,fill=mist,circle,inner sep=2pt] at (11.25,0){$u$};
+\node[draw=deepblue,fill=mist,circle,inner sep=2pt] at (11.25,-1.3){$v$};
+\end{tikzpicture}
+\end{center}
+\note{图示 $s=2$。同色六个加号与两个公共点构成团。两树仅各自连 $03,12,02$，树与辅助点之间没有观测边。}
+\panel{\B{定理 F}\quad 两图点数均为 $10s+2$，边数分别为 $30s+1$ 和 $3s+\binom{6s+2}2$。令 $B=(1+7\delta)/6$。在所有目标下，
+\[
+ \begin{aligned}
+ W(M_s,\delta)&=\min\{\half,\ \max\{2\delta,\min\{(1+13\delta)/8,B\}\}\},\\
+ W(N_s,\delta)&=\min\{\half,\ \max\{2\delta,\min\{a_4,B\}\}\}.
+ \end{aligned}
+\]
+补边恰在 $0<\delta<1/8$ 严格改善，最大改善 $1/88$，出现于 $\delta=1/11$。}
+\para{这个反例说明什么}
+在 $\delta=1/6$，两者的全目标宽度都等于 $13/36$。两图均有任意多棵按两轮排列的四点树。故只凭这些树及次序，甚至再知道总边数为 $O(H)$，仍不能推出 $3/8$。定理 A、B 对\boldtxt{具体预算}下可用的非叶邻接次数作了限制，这个限制有实际作用。
+\para{补边省去多少宽度}
+\begin{center}
+\begin{tikzpicture}[x=55cm,y=76cm]
+\draw[graytxt,->] (0,0)--(.23,0) node[right]{$\delta$};
+\draw[graytxt,->] (0,0)--(0,.0155) node[above right,font=\small]{$W(M_s,\delta)-W(N_s,\delta)$};
+\path[fill=mist] (0,0)--(.09090909,.01136364)--(.125,0)--cycle;
+\draw[linegray,dashed](0,.01136364)node[left,text=graytxt,font=\small]{$1/88$}--(.09090909,.01136364)--(.09090909,0);
+\draw[teal,very thick](0,0)--(.09090909,.01136364)--(.125,0)--(.216,0);
+\fill[accent](.09090909,.01136364)circle(2pt);
+\foreach \x/\s in {0/0,.09090909/{1/11},.125/{1/8},.16666667/{1/6},.2/{1/5}}{
+ \draw[graytxt](\x,0)--(\x,-.00065)node[below,font=\small]{$\s$};}
+\end{tikzpicture}
+\end{center}
+\panel[sand]{\Otag{不可混用的二十二点图}\quad $s=2$ 时 $M_2$ 有 $61$ 条边，$N_2$ 有 $97$ 条边。二者都超过原题的 $17$ 条边，均不构成对定理 A 的反例。}
+
+\pagepart{29}{如何用两个固定小图证明整个反例族}{定理 F 的证据}
+\begingroup\linespread{1.21}\small
+\para{把任意 $s$ 约到两个图}
+对 $M_s$，任一目标至多涉及两组，连公共点一起保留所涉两组，不足两组补足，即得 $M_2$。反过来选前两组，其他组第一块全部复制 $u$，第二块复制 $v$。新增观测只要求块内等值和 $uv$ 表一致。因此全目标宽度等于 $M_2$。
+对 $N_s$，两个辅助点的表已知。其余目标取涉及的两棵树，不足补足，八个树点按环序排列，间隔中各取一个辅助点，必要时取目标端点。得十六位图 $D$，两树分别在 $(0,2,8,10),(4,6,12,14)$，奇位成团。反向将所有开弧分别并入间隔的辅助点，任何其余树边也落在该团或块内。故全目标宽度等于 $D$。以上编号均从 0 起。
+\para{下界只需五对律}
+在 $M_2$ 中两轮依次占 $0$ 至 $10$、$11$ 至 $21$。下表给出两图的翻转集合份数，逗号分开原子，括号内的间隙合属一个原子，$0$ 表空集。
+\begin{center}\tinyrow
+\begin{tabular}{@{}cccl@{}}\toprule
+图、目标 & $\delta$ & 差 & 上行为 $P$，下行为 $Q$\\\midrule
+$D,(0,14)$&$1/8$&$5/16$&$1,3,4,9,11,14^2,(4\,|\,5\,|\,14)$\\
+&&&$0,5,8,10,15^3,(2\,|\,14\,|\,15)$\\
+$D,(0,14)$&$1/5$&$2/5$&$4^2,14^2,(4\,|\,5\,|\,14)$\\
+&&&$5,15^3,(4\,|\,14\,|\,15)$\\
+$D,(2,10)$&$1/4$&$1/2$&$3,10^2,(1\,|\,10\,|\,11)$\\
+&&&$1,2,11,(2\,|\,3\,|\,10)$\\
+$M_2,(3,6)$&$1/11$&$3/11$&$4^3,5,6,13^2,15,17,19,(2\,|\,5\,|\,8)$\\
+&&&$1,3^2,7,9,12^2,14,18,20,(3\,|\,12\,|\,13)$\\
+$M_2,(3,6)$&$1/5$&$2/5$&$4^3,13,(3\,|\,4\,|\,11)$\\
+&&&$3^2,11,12,(3\,|\,12\,|\,13)$\\\bottomrule
+\end{tabular}
+\end{center}
+两图的跨树目标在零预算都可分出一树得到 $1/8$。同目标混合得到两段下界。$D$ 的第三个例子与相同的零缺陷律混合给 $\min(2\delta,1/2)$，还可提升到 $N_s$，故适用于子图 $M_s$。
+\para{上界如何逐项重建}
+令 $D_e$ 是不等指示。每个目标每段求整数 $b>0$、整数 $l_e$ 及四个非负整数，使每个原子满足
+\[
+ -c_- -u_-d\le bD_t-\textstyle\sum l_eD_e\le c_++u_+d,\qquad
+ c_-+c_++(u_-+u_+)\delta\le 2bV(\delta).
+\]
+第二式只查该段两端。一般先取 $V=a_4$ 到 $1/8$，再取 $V=B$ 到 $1/5$。唯 $M_2$ 的 $(3,6)$ 及其半圈像，第一段改用 $(1+13\delta)/8$ 到 $1/11$，第二段提前从该处开始。$D$ 按四位旋转有 22 个漏测代表，$M_2$ 按半圈有 86 个。附件给出 $216$ 行整数证书，删去系数未用的点后分别检验 $18576,115136$ 条双侧不等式。无附件时令 $b=1$ 求有理可行解再清分母即可。大于 $1/5$ 时，将任意同表律对混入同一零缺陷律使预算降到 $1/5$，目标差同比缩小，反推至多 $2\delta$。结合 $1/2$ 总界即证。\qed
+\endgroup
+
+\pagepart{30}{推广到哪里，哪里仍有缺口}{一个可证伪的后续问题}
+\begingroup\linespread{1.35}\normalsize
+本次所问的 $(22,17,1/6)$ 已经解决。为说明新界的适用范围，选取 $h-r\ge3$ 但越过定理 B 的一组边界参数。这里只陈述本文没有解决的部分，不作学术优先权或全局最小性声明。
+\panel{\B{后续问题}\quad 是否存在 $32$ 点、至多 $25$ 边的固定图，使 $\delta=1/6$ 时的全目标统一最坏宽度严格小于 $3/8$？定理 E 给出
+\[
+               \frac{13}{36}\ \le\ F_{32}(25,1/6)\ \le\ \frac38 .
+\]
+任何严格改进都只能由三棵四点树和四棵五点路径组成，且原环上每两个相邻点的图距离都至少为三，允许不连通。}
+\para{区间如何得到}
+定理 E 已给区间。这里保留一条更短的交叉核对。上界为四轮图。未命中第 05--11 页证书时至少有三棵四点树且有弱对。对一棵四点树与另一棵的一片叶作第 09 页的十位投影。允许四点树的全部 $16$ 种树形，按叶在第 8 位旋转编号，叶的唯一邻点有五个空隙可选。对其中 $70$ 项，存在同一跨目标在 $1/8,1/5$ 处宽度至少 $5/16,2/5$。把八位两树的任一叶及两个方向都试遍，未命中的四项均为完全交替，故弱对必命中。插值得 $13/36$。这是原报告第 33 页的下界，附件独立复验。若有相邻位置距离至多二，缩并后至少少一条边，反例可从 $31$ 点、$24$ 边的定理 A 复制回来。
+\para{为什么只留下一个分量规格}
+取 $h=7,r=4$，第 12 页给 $D+\sigma+w+9\zeta=1$。若 $\sigma=1$，则 $n=d_*=3$。有单树组且另有双树组时至少用四点，无双树组时也至少四点，均矛盾。
+若 $w=1$，则 $n=d_*=4$。无非树分量，其余必是两条五点路径和一条六点路径，因为每棵树均须用满 $v-4$ 个计数点。四点树组成两个 $S_3$，每块中间恰插一个计数点。六点路径的两个计数点相邻，不能在同组两块，因为第 09 页要求它们各自在两条外弧均有邻点。若在不同组，它们落在第 14 页环上相继的两块。四种相继对各占用两个确定的邻接方向，其余六个方向各有两种外弧段选择。第 14 页同一组六图覆盖全部 $4\cdot2^6=256$ 项。
+于是只能 $D=1$，即 $n=3,\ d_*=4$，四棵五点树均是路径。仍需判定这些分量的内部排列和支点次序。第 28 页表明，不能在忽略余下边预算的同时仅靠任意多棵同号四点树来否定全部改进。要否定 $3/8$ 下界，须为一张图的全部目标给出严格上界。仅仅避开现有局部图不够。
+\endgroup
+
+\para{还可一次排除多处压缩冲突}
+把原环若干相邻位置合并，减少 $s$ 个点，$1\le s\le13$。若原图达成严格改进，去环去重后损失的观测边数 $j$ 必满足
+\[
+               j\le25-\left\lceil60(32-s)/77\right\rceil .
+\]
+这是第 17 页的必要条件。例如 $s=2,3,4,5$ 时分别至多损失 $1,2,3,3$ 条。它也适用于相隔的多块同时缩并。
+
+\pagepart{31}{证明依赖、既有基线与可证伪条件}{如何审阅}
+\para{先读哪些页}
+\begin{center}\small
+\begin{tabular}{@{}p{42mm}p{111mm}@{}}\toprule
+复核目标 & 证明路径\\\midrule
+二十二点的精确值 & 第 02--05 页给量词和两张上界图，第 18--19 页证四轮斜率。第 06--11 页给不可行性，第 22--23 页给有限核验规则。\\
+推广到高维 & 第 12--16 页用额外的非叶邻接计数。第 17 页给价格推论。第 26--27 页对更宽的点数区间分别求出早、晚两段。\\
+固定图与禁边 & 第 18--21 页是多轮链的整条曲线。第 24--25 页是两侧星边和团。第 28--29 页说明加入大量边只会改善特定区间。\\
+未覆盖的情形 & 第 30 页列出一个明确参数和改进所需的必要条件。没有从固定图结论推断自适应策略最优。\\\bottomrule
+\end{tabular}
+\end{center}
+\para{核实过的通用理论}
+布尔事件在概率约束下的最佳界可写成有限原子线性规划，见 T. Hailperin，\urlref{https://fitelson.org/topics/hailperin.pdf\#page=11}{Probability Logic}（1984），定理 3.2，页 208。此处把两份律放在同一系统，并增加每条已购边的同表等式。
+对半边际伯努利变量，相关向量是割多面体的仿射像，见 M. Huber 与 N. {\western Marić}，\urlref{https://arxiv.org/abs/1706.06182}{Bernoulli Correlations and Cut Polytopes}（2017），摘要。本文的相关系数为 $1-4q$。第 03 页从原始定义直接建立了在缺陷约束下可用的对称化与旋转规则。
+\para{和原报告的关系}
+本增补保留同一研究标识，采用原报告第 33 页的问题和原报告第 28--31 页的部分小图。原有 $43$ 条图记录以及三点树的 A--E 在本包内重新查验。第 30 页的 $70$ 条旧记录只作交叉核对。所有新下界均给出可复算的同表律或解析构造。这里未对文献优先权作判断。
+\panel[sand]{\Otag{怎样反驳}\quad 固定 $H=22,\ \delta=1/6$。给出至多十七边的一张图，并为它在全半边际下的每个目标证明严格小于 $3/8$，就足以否定二十二点结论。对任一声称的固定图上界，给一对各自满足缺陷、边际相同、已购全表逐一相同且目标差超界的律即足够。某行证书若不通过，只能先说明该证明步骤需要修补。}
+
+\pagepart{32}{离线复算与本次资源记录}{私人增补件}
+\para{两条互相独立的概率核对路径}
+解压本增补复算包，在包目录使用 Python 3.10 或以上版本运行下列命令。只需标准库，勿加 \key{-O}。两套程序不联网，概率部分均用整数或有理数。
+\begin{center}\small
+\begin{tabular}{@{}p{51mm}p{104mm}@{}}\toprule
+\boldtxt{命令} & \boldtxt{作用}\\\midrule
+\key{python3 -B verify.py}&按翻转奇偶核验，重建局部图覆盖，验证整数对偶界，以及对一般公式的若干独立小参数测试。\\
+\key{python3 -B audit.py}&另行展开二元字和互补字，用真实的有向 $01$ 指示求缺陷，逐格核对边表。共 $675$ 对律，另查第 11 页人工例。\\
+\key{python3 -B resources.py}&从冻结的 \key{meter.jsonl} 重算下表。\\
+\key{python3 -B integrity.py}&核对包内文件清单与校验值。\\\bottomrule
+\end{tabular}
+\end{center}
+\para{资源快照}
+本次续研按 2026 年 12 月 26 日 UTC 15:32:11 起算。首个计量进程始于 15:34:28.293，快照截止 17:16:05.691。原报告的用量不并入本次。
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+项目 & 实测值\\\midrule
+续研起点至快照的日历壁钟 & $6234.691$ 秒\\
+计入的 82 次进程运行壁钟之和（可重叠） & $595.878$ 秒\\
+子进程用户态与系统态 CPU & $528.059+69.644=597.703$ 秒\\
+各次记录中最大的常驻内存峰值 & $279.28$ MiB\\
+主复算、逐格复算的单独壁钟 & $3.873$ 秒、$0.675$ 秒\\\bottomrule
+\end{tabular}
+\end{center}
+原始 83 条中保留三次失败调试并计入。仅剔除一次 \key{fullAudit}，该次继承前一调用的子进程累计值。已用差分计数器重新运行两套检查。计入探索和试排，不含快照后定稿、回读和交付，也未将未包裹的短命令或模型推理折为本地 CPU。
+\para{可核实与未核实的配置}
+核对了 Linux x86\_64、Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0。数值线性规划只用于寻找候选。计量器将 OMP、OpenBLAS、MKL、NumExpr 的线程环境变量置为 1，未假定所有底层库均按此执行。源文件用 XeLaTeX 编译两遍，图形内嵌。
+\panel{\B{边界}\quad 服务端实际启动档位、推理强度、令牌量及推理耗时没有可核实的运行遥测。研究只用抽象图和轻量合成表，未涉及现实采集或部署。}
+
+\end{document}

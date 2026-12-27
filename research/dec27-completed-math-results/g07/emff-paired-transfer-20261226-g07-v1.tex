@@ -1,0 +1,1046 @@
+% !TEX program = xelatex
+% UTF-8 | Self-contained report. Compile twice with XeLaTeX.
+% Required fonts: Noto Serif CJK SC, Noto Sans CJK SC, Latin Modern Math.
+% No external figures, shell execution, or bibliography processor.
+% Build on a normally configured TeX Live installation by running twice:
+% xelatex -no-shell-escape emff-paired-transfer-20261226-g07-v1.tex
+% Each numbered page is self-contained for editing. A large font change
+% may alter page breaks. The recalc package provides the finite arithmetic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=22pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math}
+\usepackage{booktabs,array,tabularx,xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[unicode,bookmarksopen=true,bookmarksnumbered=false]{hyperref}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{Latin Modern Mono}[Scale=0.97]
+\setmathfont{Latin Modern Math}
+\newfontfamily\latinface{Latin Modern Sans}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{Ink}{HTML}{122D3B}
+\definecolor{Teal}{HTML}{006B68}
+\definecolor{Blue}{HTML}{224D86}
+\definecolor{Rust}{HTML}{A34525}
+\definecolor{Muted}{HTML}{47616D}
+\definecolor{Hair}{HTML}{A3BFC1}
+\definecolor{Pale}{HTML}{EAF4F1}
+\definecolor{Paper}{HTML}{F0F4F7}
+\definecolor{Warm}{HTML}{FFF2E9}
+\hypersetup{colorlinks=true,urlcolor=Teal,linkcolor=Blue,
+pdftitle={四元符号的两跳读取 | 等变性、资源限制与有向成对损失},
+pdfauthor={G07 · 独立数学研究},pdfsubject={emff-paired-transfer-20261226-g07-v1}}
+\newcommand{\idtag}{emff-paired-transfer-20261226-g07-v1}
+\newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\bodyfont}{\fs{11.6}{19.4}}
+\newcommand{\dense}{\fs{11.35}{18.6}}
+\newcommand{\narrow}{\fs{10.9}{17.65}}
+\newcommand{\headline}[1]{{\sffamily\bfseries\color{Teal}#1}}
+\newcommand{\emp}[1]{{\sffamily\bfseries\color{Ink}#1}}
+\newcommand{\aside}[1]{\par\begingroup\fs{9.3}{14.5}\color{Muted}#1\par\endgroup}
+\newcommand{\capline}[1]{\par\begingroup\sffamily\fs{9.1}{13}\color{Muted}#1\par\endgroup}
+\newcommand{\sectionword}[1]{\par\vspace{4pt}{\sffamily\bfseries\fs{12.4}{16}\color{Teal}#1\par}\nobreak\vspace{-2.4pt}}
+\newcommand{\blockt}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-17pt}\setlength{\parskip}{2pt}\color{Ink}#2\end{minipage}}\par\endgroup}
+\newcommand{\note}[1]{\blockt{Pale}{#1}}
+\newcommand{\alert}[1]{\blockt{Warm}{#1}}
+\newcommand{\bluebox}[1]{\blockt{Paper}{#1}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\Ind}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Rr}{\mathbb R}
+\newcommand{\Cfour}{\mathbb Z_4}
+\newcommand{\Gen}{\mathcal G}
+\newcommand{\Eqc}{\mathcal E}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\err}{\mathrm{err}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ttt}[1]{{\ttfamily\color{Blue}#1}}
+\newcommand{\fracq}{\tfrac34}
+\newcommand{\sq}{\hfill{\color{Teal}\rule{4.6pt}{4.6pt}}}
+\newcommand{\tabstart}{\centering\fs{9.8}{14.2}\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{5pt}}
+\newcommand{\refp}[2]{\hyperlink{page.#1}{#2}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.6pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Hair}\leaders\hrule height\headrulewidth\hfill}}
+\fancyhead[L]{\sffamily\fs{8.6}{11}\color{Teal}\bfseries G07\quad\color{Muted}有限读者的成对比较}
+\fancyhead[R]{\sffamily\fs{8.6}{11}\color{Muted}四元符号\quad/\quad 槽位置换\quad/\quad 两跳寻址}
+\fancyfoot[L]{\ttfamily\fs{8.2}{11}\color{Muted}\idtag}
+\fancyfoot[R]{\sffamily\bfseries\fs{9}{11}\color{Teal}私人研究稿\qquad\thepage}
+\newcommand{\Page}[3]{\clearpage\bodyfont\color{Ink}\pdfbookmark[1]{#1　#2}{s#1}
+{\sffamily\bfseries\fs{9.4}{13}\color{Teal}#1\quad\textbar\quad #3\par}
+\vspace{1.5pt}{\sffamily\bfseries\fs{20}{26}\color{Ink}#2\par}\vspace{2pt}}
+\begin{document}
+\color{Ink}\bodyfont
+\thispagestyle{empty}
+\pdfbookmark[0]{四元符号的两跳读取}{home}
+{\sffamily\bfseries\fs{11}{13}\color{Teal}G07\quad 数学研究报告\hfill 私人稿\quad 2026 年 12 月 26 日\par}
+{\color{Teal}\rule{\linewidth}{1.6pt}\par}
+\vspace{12pt}
+{\sffamily\bfseries\fs{32}{42}四元符号的两跳读取\par}
+{\sffamily\fs{17}{24}\color{Muted}等变性、资源限制与有向成对损失\par}
+\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\sffamily\fs{9.6}{13}]
+\fill[Paper,rounded corners=2.8mm] (0,0) rectangle (165,54);
+\node[anchor=west,text=Muted] at (6,46) {同一条查询};
+\node[anchor=west,text=Muted] at (50,46) {表值与目标槽};
+\node[anchor=west,text=Muted] at (118,46) {归一化答案};
+\foreach \y/\lab/\val/\target in {33/原表/2/2,12/重排/4/2}{
+\node[anchor=west,text=Ink] at (6,\y) {\lab};
+\draw[Teal,fill=white,rounded corners=1.3mm] (20,\y-5.5) rectangle (39,\y+5.5);
+\node[text=Teal] at (29.5,\y) {$j=\val$};
+\draw[->,very thick,Teal] (40,\y)--(47,\y);
+\draw[->,very thick,Teal] (112,\y)--(120,\y);
+\fill[Teal,rounded corners=1.6mm] (122,\y-5.5) rectangle (156,\y+5.5);
+\node[white] at (139,\y) {$v_j-a=\target$};}
+\foreach \i/\num/\clr in {0/1/white,1/2/Teal,2/0/white,3/3/white,4/1/white}{
+\pgfmathsetmacro{\xx}{49+12.5*\i}
+\draw[Hair,fill=\clr,rounded corners=1.2mm] (\xx,27.5) rectangle ++(10.5,11);
+\ifnum\i=1 \node[white] at (\xx+5.25,33){\num};\else\node[Ink] at (\xx+5.25,33){\num};\fi}
+\foreach \i/\num/\clr in {0/2/white,1/1/white,2/0/white,3/3/Teal,4/2/white}{
+\pgfmathsetmacro{\xx}{49+12.5*\i}
+\draw[Hair,fill=\clr,rounded corners=1.2mm] (\xx,6.5) rectangle ++(10.5,11);
+\ifnum\i=3 \node[white] at (\xx+5.25,12){\num};\else\node[Ink] at (\xx+5.25,12){\num};\fi}
+\draw[->,Teal,thick,densely dotted] (66.75,26.7) .. controls (70,22) and (87,22) .. (91.75,18.5);
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\capline{例中锚点从 $0$ 变为 $1$。原槽 2 移至槽 4，所有符号同加 1。读者需要跟随地址移动。}
+\vspace{5pt}
+\sectionword{最重要的三个判断}
+\emp{资源相同，最优值可以相同。} 普通有限函数类若包含精确查表的等变解，两类都能零错。限制第二跳取得地址的方式后，五槽、三头、秩一的最小重排错误率可以从 $0$ 变成 $3/10$，同时保持干净全对、零弃答。\hyperlink{page.8}{第八页}还给出两类都可行、实际弃答率相同的反向比较。
+
+\emp{有向转移取决于抽样单位。} 同一组读者，按全部失败对汇总时两个方向均为 $1/3$，按每个原题等权时分别为 $1/4$ 与 $3/8$。若两者各漏两槽、共同漏一槽，每次读 $n-2$ 个符号并要求每题有见证，内容相关备用表的最大逐题方向差为
+\[
+ \underbrace{0.232475}_{\text{五槽}}\qquad
+ \underbrace{0.244248}_{\text{六槽}}\qquad
+ \underbrace{0.248023}_{\text{七槽}}\quad
+ \text{（精确分数见正文）。}
+\]
+\emp{样本与读取能力各有限制。} 更多标签能减少未见任务，却无法补回未读取的独立符号。干净准确提高时，“原答对而后答错”的无条件概率甚至可以上升。
+
+\vspace{11pt}
+\bluebox{\begin{tabularx}{\linewidth}{@{}YYY@{}}
+{\sffamily\bfseries\fs{15}{19}\color{Teal}15\,728\,640} &
+{\sffamily\bfseries\fs{15}{19}\color{Teal}2\,304} &
+{\sffamily\bfseries\fs{15}{19}\color{Teal}6\,574\,752}\\
+{\sffamily\fs{8.8}{12}原始输入与变换的组合} &
+{\sffamily\fs{8.8}{12}独立抽取的有序读者对} &
+{\sffamily\fs{8.8}{12}固定备用符号枚举项}
+\end{tabularx}}
+\vfill
+{\sffamily\fs{9}{13}\color{Muted}
+阅读路径\quad \refp{2}{定义 02--03}\quad
+\refp{4}{资源与风险 04--09}\quad \refp{10}{样本 10--12}\quad
+\refp{13}{成对极值 13--30}\quad \refp{31}{稳定性与复核 31--33}\par}
+{\ttfamily\fs{9.4}{13}\color{Teal}\idtag\par}
+
+
+\Page{02}{同一个查表问题，两种展示方式}{对象与抽样}
+\sectionword{输入、目录与答案}
+取 $n\ge2$ 个槽、$d\ge1$ 个查询种类，记 $[n]=\{1,\ldots,n\}$。每个样本记为
+\[
+ x=(q,D,a,v),\qquad q\in[d],\quad D\in[n]^d,\quad a\in\Cfour,\quad v\in\Cfour^n .
+\]
+第一跳凭 $q$ 读目录 $j=D_q$，第二跳按地址读表。$a$ 是公开锚点。给定偏移表 $\theta\in\Cfour^d$，正确原始输出是 $y_\theta(x)=v_j+\theta_q$，归一化真值是 $y_\theta(x)-a$。符号加减一律模 4。除第 10--11 页学习问题外，取已知 $\theta=0$。
+
+\sectionword{共同旋转与槽位重排}
+令 $g=(t,\pi)\in\Cfour\times S_n$。记 $x'=gx$，定义
+\[
+ q'=q,\qquad D'_i=\pi(D_i),\qquad a'=a+t,\qquad v'_{\pi(k)}=v_k+t.
+\]
+因此 $j'=\pi(j)$，$y_\theta(x')=y_\theta(x)+t$。只移动表而遗漏目录会更改题意。读者 $f$ 可输出 $\bot$ 表示弃答，约定 $\bot+t=\bot$。本文的等变性指对\emp{每个} $x,g$ 都有 $f(gx)=f(x)+t$。等价地，归一化输出在同一轨道上恒定。若有随机性，逐个固定随机种子检验这个条件。
+
+\sectionword{干净分布与配对分布}
+给定 $J\subseteq[n]$，$|J|=b\ge1$。独立均匀抽取 $q\in[d]$、$D_i\in J$、$a\in\Cfour$ 及每个 $v_k\in\Cfour$，得到 $X$。另独立均匀抽取 $g$，与 $X'=gX$ 配对。同一对输入交给所有读者。每次读者只看到本次可见字段，不提供另一端、$g$ 或标签。
+
+\bluebox{\emp{三个会反复使用的事实}\quad $j'$ 均匀遍历 $[n]$。条件于 $q,j',a'$，各 $v'_i-a'$ 仍独立均匀。固定原题时，目标相对符号 $z=v_j-a$ 保持不变，剩余 $n-1$ 个相对符号在非目标位置上均匀重排。}
+
+前两条来自独立均匀变量在双射下仍均匀。第三条来自每个给定 $j'$ 都有 $(n-1)!$ 个实现它的置换。重复符号也适用，因为每个不同排列的原像数都相同。固定原题与对所有原题取平均不可互换。
+
+\aside{本文只允许读者经一次目录访问取得 $D_q$，其余 $D_i$ 不进入选择器或解码器。尤其不把 $D'$ 当作独立均匀目录。若公开额外字段、允许跨输入保留原答案或改变标签随群作用的规则，需要重建问题。}
+
+\Page{03}{把每种有向损失的分母写出来}{评价协议}
+对一个输入，令 $C_f,W_f,R_f$ 分别是答对、答错、弃答的指示量，三者相加为 1。撇号表示在重排端计算。干净准确 $A_f=\Ee C_f$，重排错误率 $W=\Ee W'_f$ 和弃答率 $R=\Ee R'_f$ 都以全体样本为分母。只在 $R<1$ 时报告选择性错误率 $W/(1-R)$。
+
+\sectionword{从一个输入到另一个输入}
+定义二元损失 $\ell_f=C_f W'_f$，风险 $L_f=\Ee\ell_f$。同报答对后弃答 $L_f^\bot=\Ee(C_f R'_f)$。当 $A_f>0$ 时，原来答对者的转错率为 $L_f/A_f$。给定不同的符号 $i,k$，还可细分
+\[
+ L_{i\to k}=\Pp(C_f=1,\ y-a=i,\ f(X')-a'=k),\qquad
+ \sum_{i\ne k}L_{i\to k}=L_f.
+\]
+等变读者每一项都为零。若 $A_f=1$，则 $L_f=W$。若仅知准确率，必有 $\max(0,W+A_f-1)\le L_f\le\min(W,A_f)$，因为它是两个事件的交集。
+
+\sectionword{从来源读者到另一名读者}
+先限定两者在原题都答对。下文谈转移时均在该条件分布内，主例条件概率为 1。固定读者 $s,t$，对原题 $x$ 定义
+\[
+ p_s(x)=\Pp_g(W'_s=1\mid x),\quad p_t(x)=\Pp_g(W'_t=1\mid x),\quad
+ j_{st}(x)=\Pp_g(W'_sW'_t=1\mid x).
+\]
+\begin{align*}
+ T_{s\to t}&=\frac{\Ee j_{st}(X)}{\Ee p_s(X)}
+ &&\text{汇总全部来源失败对，称为汇总率，}\\
+ D_{s\to t}&=\Ee\!\left[\left.\frac{j_{st}(X)}{p_s(X)}\,\right|\,p_s(X)>0\right]
+ &&\text{每个有来源失败的原题等权，称为逐题率。}
+\end{align*}
+逐题率对应的二元试验是先在有见证的题中按条件分布抽取原题，再在该题使来源失败的变换中均匀抽取一个，记录另一读者是否答错。另报见证覆盖 $\Pp(p_s>0)$。总体分母为零时指标未定义，绝不填零。弃答不计入答错。
+\note{\emp{方向差的来源}\quad 若两者的在此条件下的重排错误率相同且为正，汇总率必然对称。逐题率仍可不对称。在 $p_s>0$ 的子总体上，令 $h=j_{st}/p_s$，则 $T-D=\operatorname{Cov}(p_s,h)/\Ee p_s$，右侧期望与协方差都在此子总体内。}
+
+\Page{04}{同样的输入，第二跳能取得什么}{有限函数类与可达槽数}
+\dense
+\sectionword{一般读者 $\Gen$ 的准确定义}
+每个读者先读 $j=D_q$。地址经一个最多有 $L$ 个状态的函数 $\lambda(q,a,j)$ 传给第二跳的 $H$ 个并列头。每头从 $n$ 个位置中选一个，选中前不能查看任何表值。解码器能看见 $q,a,j$、所选位置和这 $H$ 个符号，之后允许任意有限查表，也可以弃答。$L=1$ 时第二跳对地址预先承诺，$L\ge n$ 时可传全部地址。解码时两者都已获得完整地址。
+
+给定 $q,a$ 后，第 $h$ 头的分数为 $S_{\ell i}^{(h)}=\ip{u_{h\ell}}{v_{hi}^{\rm key}}$，因子维数 $r\ge1$，范数分别不超过 $B_u,B_v>0$。所有被用到的行必须有唯一胜者，对其余每列的分差至少 $\gamma>0$。归一化后用单位球与 $\delta=\gamma/(B_uB_v)\in(0,2]$。故每头分数矩阵秩不超过 $r$。分数不回传。记 $\Eqc$ 为 $\Gen$ 中输出等变的子类，无任何额外字段。
+
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,font=\sffamily\fs{9.1}{12}]
+\fill[Paper,rounded corners=2mm] (0,0) rectangle (165,26);
+\foreach \x/\name/\detail in {17/目录读取/{$j=D_q$},58/地址消息/{$\ell\in[L]$},100/并行选择/{$H$ 个槽值},145/解码/{$f(x)$}}{
+\draw[Hair,fill=white,rounded corners=1.4mm] (\x-14,12) rectangle (\x+14,23);
+\node[text=Teal] at (\x,20){\name};
+\node[text=Ink] at (\x,15){\detail};}
+\draw[->,very thick,Teal] (31,17.5)--(43.8,17.5);
+\draw[->,very thick,Teal] (72,17.5)--(85.8,17.5);
+\draw[->,very thick,Teal] (114,17.5)--(130.8,17.5);
+\draw[->,Blue,thick] (17,12)--(17,5)--(145,5)--(145,11.8);
+\node[fill=Paper,text=Blue] at (81,5) {完整地址 $j$ 只在选槽结束后送到解码器};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+\bluebox{\emp{计费口径}\quad 每题一次目录读取，$H$ 次值读取，至多 $\lceil\log_2 L\rceil$ 位地址消息。直接计算需 $Hn$ 个 $r$ 维内积。每张固定头表至多 $(n+L)r$ 个实数。解码器只按允许的输入计，不对任意函数免费推断硬件运行时间。实数因子可以无穷多，诱导的离散输入输出函数类有限。}
+
+\sectionword{定理 1　精确可达数}
+令 $M=M(r,n,\delta)$ 是单头在固定一张键表上，通过改变查询能够以给定间隔选出的不同槽的最大数。给定 $q,a$，称地址 $i$ 在该地址作为目标时被至少一头读到为命中。最多可以命中
+\[
+ \boxed{K=\min\{n,\ H\min(L,M)\}}.
+\]
+每头至多使用 $L$ 行，且不超过 $M$ 种胜者，取并得到上界。反过来，任选 $K$ 个目标地址，放入 $H$ 行、$\min(L,M)$ 列的格子，每格至多一个。每行一头，每列一种消息。重命名单头最优表的槽，让每行用该列消息取到对应目标。空格复制该头的一种有效查询，空行任选有效头。地址发送其格子的列号，其余地址任取消息。这样指定的 $K$ 个地址全部命中。\sq
+
+\sectionword{哪些限制能造成严格分离}
+$L=1$ 时 $K=\min(n,H)$。即使 $L$ 不变，若 $r=1$ 且每头各行查询只能同号，该头的胜者也固定，仍为同一上界且可达。若允许正负号，则在 $n\ge3,\ \delta\le1$ 时一头可在两个极值间切换。区别来自可使用的符号或地址状态，不能单靠“等变”命名解释。
+
+\Page{05}{单头的容量等于什么}{球面距离与必要间隔}
+\dense
+把单位球中的键写成 $v_i$，本页与下页它不表示表值。设 $\Gamma_{r,n}(m)$ 是要求 $m$ 个指定槽各至少能胜出一次时，最大可保证间隔。无法严格分开时记为零。$M=\max\{m\le n:\Gamma_{r,n}(m)\ge\delta\}$。对 $m\ge2$ 定义
+\[
+ S_r(m)=\max_{\|p_i\|=1}\min_{i\ne j}\tfrac12\|p_i-p_j\|^2
+       =\max_{\|p_i\|=1}\min_{i\ne j}(1-\ip{p_i}{p_j}).
+\]
+\note{\emp{定理 2}\quad $\Gamma_{r,n}(1)=2$。对 $2\le m\le n$，
+\[
+ \Gamma_{r,n}(m)=
+ \begin{cases}
+ S_r(m),&m=n,\\
+ \min(1,S_r(m)),&m<n,\ m>r,\\
+ B_m,&m<n,\ m\le r ,
+ \end{cases}
+\]
+其中 $B_m$ 见下一页。这里给出与球面码值的精确等价，高维球面码本身仍可能难算。}
+
+\sectionword{同一球面上的直接证明}
+设查询 $u_i$ 使 $i$ 以间隔 $\eta>0$ 获胜。缩放到单位向量只会放大正间隔。沿 $u_i$ 延长 $v_i$ 至半径 2 的球面，取 $\tau_i>0$ 使 $\|v_i+\tau_i u_i\|=2$。三角不等式给 $\tau_i\ge1$。令 $p_i=(v_i+\tau_i u_i)/2$，$x=v_i-v_j$，$w=\tau_i u_i-\tau_j u_j$。于是
+\[
+ 4\|p_i-p_j\|^2=\|x+w\|^2\ge4\ip{x}{w}
+ \ge4(\tau_i+\tau_j)\eta\ge8\eta .
+\]
+第一步不等式等价于 $\|x-w\|^2\ge0$，第二步分别使用两行的间隔。因此 $\eta\le S_r(m)$。反向取 $u_i=v_i=p_i$ 即达球面码间隔。若有未选槽，填零键仍能达到 $\min(1,S_r(m))$。只选一个时，用一对相反方向即可达 2。
+
+\sectionword{直接可算的情形}
+当 $m\le r+1$ 时 $S_r(m)=m/(m-1)$，上界由 $\|\sum_i p_i\|^2\ge0$ 给出，正单纯形取等。$r=2$ 时圆周上最短相邻弧不超过 $2\pi/m$，正多边形取等，故 $S_2(m)=1-\cos(2\pi/m)$。因此没有固定正间隔下限时，单位范数、秩二就能覆盖任意有限槽数。
+
+\aside{这一步证明最优数值相同。若任一最优球面配置每个点都有接触最小距离的邻点，则上式取等还迫使 $\tau_i=1$、$u_i=v_i$。未在一般情形声称两类全部最优配置相同。与既有理论的关系见第 33 页。}
+
+
+\Page{06}{没有选中的槽仍然参与竞争}{单头容量的其余两种情形}
+\dense
+\sectionword{维数不足且有多余槽时，间隔最多为 1}
+设 $m<n$ 且 $m>r$。取 $r+1$ 个须选键和一个未指定键。在 $\Rr^r$ 中，这 $r+2$ 点增广一个常数坐标后线性相关。将非零关系的正、负部分各自归一，得到两个不相交点集的凸组合，公共均值为 $z$。至少一边只含须选键，记其权重为 $p_i$。各行对另一边的加权分差至少 $\eta$，于是
+\[
+ \eta\le\sum_i p_i\ip{u_i}{v_i-z}
+ \le\sqrt{\sum_i p_i\|v_i-z\|^2}
+ =\sqrt{\sum_i p_i\|v_i\|^2-\|z\|^2}\le1 .
+\]
+与第 05 页合并即得第二种情形。这是 Radon 分割的直接线性代数证明。
+
+\sectionword{维数足够时，未选键可放在同一点}
+对 $2\le m\le r$、$m<n$，记 $k=m-1$，$s=2k/(\sqrt{k^2+8}+k)$，则
+\[
+ \boxed{\quad B_m=\frac{2m\sqrt{s}}{(1+s)\sqrt{k^2+s}}\quad}.
+\]
+证明如下。令 $\alpha=\|\bar u\|$、$\beta=\|\bar v\|$ 为 $m$ 个指定行与键的均值范数，$A=\sqrt{(1-\alpha^2)(1-\beta^2)}$。中心化平均内积 $m^{-1}\sum_i\ip{u_i}{v_i-\bar v}$ 至多为 $A$，这是柯西不等式。对其余指定键平均，再对任一未选键比较，分别得到
+\[
+ \eta\le \min\!\left\{\frac m k A,\ A+\alpha(1+\beta)\right\}.
+\]
+固定 $\beta$，第一项随 $\alpha$ 递减，第二项在 $\alpha^2=(1+\beta)/2$ 前递增。两项交于 $\alpha^2=w/(k^2+w)$，其中 $w=(1-\beta)/(1+\beta)$。交点不晚于该极大点，故在那里取最大值。代入得上框公式中的 $s$ 暂换为 $w$。平方后求导，符号由 $k^2(1-w)-2w^2$ 决定，故最优 $w=s$。
+
+取正单纯形顶点 $p_i$ 和与之正交的单位向量 $e$，让 $u_i=\sqrt{1-\alpha^2}p_i+\alpha e$，$v_i=\sqrt{1-\beta^2}p_i+\beta e$，所有未选键等于 $-e$。两条不等式同时取等。例如 $r=2,n=3$ 时，要求选两槽可达 $8/(3\sqrt3)>1.5$，要求三槽都可选时只能达 $1.5$。\sq
+
+\aside{另一个可复核阈值为 $\delta=1$ 时 $M=\min(n,2r)$。若 $m$ 个单位向量两两内积非正，Gram 矩阵 $G$ 满足 $\mathrm{tr}(G^2)\le m-\sum_{i\ne j}G_{ij}\le2m$。由特征值的柯西不等式得 $m^2\le r\,\mathrm{tr}(G^2)$。取正负坐标轴和必要的零键即达。}
+
+\Page{07}{干净全对时，错误与弃答如何交换}{最优风险与可行性}
+\dense
+\sectionword{定理 3　所有解码函数上的精确下包络}
+设 $\theta$ 已知，$K$ 如定理 1，干净必须全对且不弃答。这个要求在 $\Gen$ 内可行当且仅当 $K\ge b$。若可行，允许重排端弃答至多 $\rho\in[0,1]$，则
+\[
+ \inf_{\Gen} L=\inf_{\Gen} W=\frac34\big(1-K/n-\rho\big)_+,\qquad
+ (v)_+=\max(0,v).
+\]
+允许独立掷币以精确分配弃答质量。对确定性规则，下界仍成立，能按整槽或可见事件分配的预算处取等。此处和第 10 页的预算都是总体概率。
+
+\emp{证明。} 固定 $q,a'$、读者种子和选择表。命中事件与值无关，概率至多为 $K/n$。漏读时真值在给定全部可见信息后仍为四元均匀，因此每次作答恰有 $3/4$ 概率答错。若干净全对，须命中 $J$ 中每个地址。反向选含 $J$ 的 $K$ 个地址，命中时直接返回真值，漏读时优先弃答，余下返回锚点。所有命中以外的地址都不属于 $J$，不会损伤干净表现。\sq
+
+\sectionword{五槽例子中的预算}
+取 $n=5,b=2,H=3,r=1,B_u=B_v=\delta=1$。每次都读三个符号。下表的前三行均为干净全对、重排弃答率零。正号限制可用与等变例相同的三张键表，保持每行查询绝对值、实际秩和表长相同。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}Lcccl@{}}
+\toprule 选择方式 & $L$ & $K$ & 最低错率 & 差别来自\\\midrule
+可切换正负号 &2&5&0& 两种地址消息\\
+只能使用正号 &2&3&$3/10$& 行间胜者固定\\
+事先选定三个槽 &1&3&$3/10$& 选槽前无地址\\
+事先选定并可弃答 $1/5$ &1&3&$3/20$& 只在漏读时弃答\\
+\bottomrule\end{tabularx}\par}
+\sectionword{同时控制资源与弃答的结论}
+$K=n$ 时普通类与其中的等变类都能零错。$K<n$ 时，逐点等变迫使各地址的条件答对率相等。在一个必漏地址上每个作答只能有 $1/4$ 正确率，故等变类不可能干净全对。该比较不能把不可行组记为高风险。证明按 $q$、锚点和随机种子逐一固定，再用槽位置换。
+
+\alert{\emp{等弃答对照}\quad 若两端、两类读者共用独立于输入的同一弃答掩码，概率为 $r_0<1$，原本全对的读者干净准确都变为 $1-r_0$，无条件 $L$ 同乘 $1-r_0$，条件转错率不变。把弃答上限与实际弃答率混用会破坏这一对照。}
+
+\Page{08}{两类都可行时，同一预算也能严格分离}{定理 3 的补充　匹配准确率与实际弃答率}
+\dense
+\sectionword{先刻画全部等变读者}
+设 $K<n$，固定一个随机种子和 $q,a$。某地址 $j_0$ 作为目标时未被读到，故改变它的符号不影响输出。用置换把任意目标搬到 $j_0$，等变性便把这一独立性传到所有目标。
+
+至少还存在一个输入地址 $j_1$，在问它时某个非目标槽没有被读到。否则每个地址都读全其他 $n-1$ 个槽，故 $H\ge n-1$。又因 $H\le K<n$，只能有 $H=n-1$，每次恰好读目标的补集。这些集合随地址变化，至少需要两个消息，且至少有一个头能切换胜者，即 $L,M\ge2$。由定理 1 得 $K\ge\min(n,2(n-1))=n$，矛盾。
+
+将任意有序的“目标、非目标”二元组搬到上述位置，输出就对每个非目标符号也独立。逐坐标改变表值证明其完全不依赖表值。再用置换和旋转去掉目标地址与锚点，得到全部可能形式
+\[
+ f(x)=a+c(q)\quad\text{或}\quad f(x)=\bot ,
+\]
+其中是否弃答也只由 $q$ 和固定种子决定。反过来这些形式都能实现。证明用到了只能读取 $D_q$，且选槽发生在查看表值之前。\sq
+
+\sectionword{两个分布都要求实际弃答率为 $r_0<1$}
+令 $\beta=b/n,\ \kappa=K/n$。取两类共同可行的干净准确 $A=(1-r_0)/4$。这是该预算下等变类唯一可能的干净准确率。一般类可任意使用本题规定的选择器和解码器。对已知目标，分别最小化重排错误率，精确结果为
+\[
+ \boxed{\begin{aligned}
+ W^*_{\Eqc}&=\tfrac34(1-r_0),\\
+ W^*_{\Gen}&=\tfrac34\left[\beta(1-r_0)+
+           \big((1-\beta)(1-r_0)-\kappa\big)_+\right].
+ \end{aligned}}
+\]
+若 $b<n$，下式严格较小。两类均能同时达到 $L=0$。
+
+目标落在 $J$ 时可见输入分布与干净端相同，这部分错率已定。余下必须作答的质量为 $(1-\beta)(1-r_0)$，其中至多 $\kappa$ 能命中。达到下界时，优先命中 $J$ 外地址，在外部优先对漏读弃答，超出部分再在命中上弃答。在 $J$ 内按 $r_0$ 弃答，其余答锚点。所有漏读作答也答锚点，故原题一旦猜对，配对端只能答对或弃答。\sq
+
+\note{\emp{五槽检验}\quad $H=3,L=1,J=\{1,2\},r_0=0$。两类都可固定读第 3、4、5 槽，干净准确均为 $1/4$。等变读者总答锚点，一般读者在这三槽答真值，重排错率分别为 $3/4$ 与 $3/10$。这一差别依赖较低的干净门槛，不能替代第 07 页的全对比较。}
+
+\Page{09}{换成全表摘要，原下界会怎样}{同样输出位数下的反例}
+\dense
+\sectionword{一条实数可以携带整张表}
+改用每头返回一个全表加权和的接口。对槽 $i$ 取秩一分数 $\log(1+5^{-i})$，对应固定查询 1、绝对值小于 1 的键。经指数归一化后返回标量
+\[
+ r=\frac{\sum_{i=1}^n(1+5^{-i})v_i}{\sum_{i=1}^n(1+5^{-i})}.
+\]
+约定 $v_i$ 用 $0,1,2,3$ 编码。乘回已知分母后，小数部分就是 $\sum_i 5^{-i}v_i<1$，五进制有限小数逐位给出所有 $v_i$。即使 $L=1$，精确实数和任意解码也足以完美读取。这个例子改变了聚合操作和数值精度，未满足硬选择接口。
+
+\sectionword{定长摘要的必要条件}
+若每种消息的全表摘要总长为 $B$ 位、解码器另知 $j$，则零错的必要充分条件为 $B\ge 2\lceil n/L\rceil$。必要性来自最大消息组内每种符号串都必须可区分，充分性由均匀分组后直接存储该组符号得到。这里允许自由选择分组与任意摘要函数。
+
+还有平均误差的必要条件。把弃答改成均匀猜测，令 $e=W+\frac34 R$。令 $U$ 是不含目标地址的公共字段 $(q,a')$ 及独立随机种子。将重排后全表简记为 $v$，同时列出其在所有消息下的摘要 $Z$，则
+\[
+ LB\ \ge\ I(v;Z\mid U)\ \ge\ n\big[2-h_2(e)-e\log_2 3\big].
+\]
+条件于公共字段与随机种子，独立均匀符号总熵为 $2n$ 位。若第 $i$ 个符号错误率为 $e_i$，先说明是否猜错，再在错时说明三种剩余可能，条件熵至多 $h_2(e_i)+e_i\log_2 3$。条件熵次可加及二元熵的凹性给出上式。最后可对公共字段平均。这是 Fano 型计数。
+
+\sectionword{六位摘要的精确最优值}
+仍取 $n=5,J=\{1,2\},L=1$，干净全对、零弃答。前两槽占四位，余两位存后三槽的众数，平票时取其中首项。后三槽的 64 个串产生汉明错误数 $0,1,2$ 的频数为 $4,36,24$，从而全表错率为 $21/80$。
+
+对任一六位摘要，固定前两槽后若有 $c$ 个可用码字，后三槽只能选 $c$ 个重构串。汉明半径 0 与 1 的球分别有 1、10 项，平均距离至少 $2-11c/64$。干净全对使 16 种前缀不能共享码字，平均 $c\le4$。除以 5 即得 $21/80$ 的下界。
+\note{相同六位读出，三个预定硬槽最优为 $3/10$，任意全表摘要最优为 $21/80$。两者所需的表值访问不同。单独比较头数、范数或输出位数不足以确定风险。}
+
+
+\Page{10}{标签再多，也不能替代一次漏读}{有限样本的精确极小极大值}
+\dense
+\sectionword{未知量与量词}
+现取 $d\ge2$，未知 $\theta\in\Cfour^d$ 任意固定。学习规则看到 $m$ 个独立干净标注样本，随后冻结一名读者评估新样本及其配对。训练时两类可看同样的全样本，实际只需用干净可达槽算 $y-v_j$。查询种类均匀，故新查询未出现的概率为 $u=(1-1/d)^m$。设 $K\ge b$，令 $\kappa=K/n,\ \beta=b/n$。所有风险取训练集、规则随机性与测试样本的联合期望。
+
+\sectionword{定理 4　同时达到三个界}
+干净不许弃答。能对每个 $\theta$ 保证的最大干净准确率为 $A_*=1-\tfrac34u$。在每个 $\theta$ 都达到至少此准确率且重排弃答率至多 $\rho$ 的规则中，分别对最坏 $\theta$ 最小化总体错误与转错损失，得到
+\[
+ \boxed{\begin{aligned}
+ W_m^*(\rho)&=\tfrac34\max\{1-(1-u)\kappa-\rho,\ u\beta\},\\
+ L_m^*(\rho)&=\tfrac34\big[(1-u)(1-\kappa)-\rho\big]_+ .
+ \end{aligned}}
+\]
+\emp{下界。} 对各个偏移独立取四元均匀先验。在未见种类上，标签条件均匀，干净准确至多 $1/4$。在已见种类上至多 1。达到先验平均上界迫使所有正概率的已见种类在干净端全对。在重排端，已见却漏读的事件至少占 $(1-u)(1-\kappa)$，每次作答错误概率为 $3/4$。由于这些题原本都对，这给出 $L$ 下界。同时所有未见种类也有同样的条件错误概率。其中落在 $J$ 的 $u\beta$ 质量不能弃答，因为读者所见字段与干净支持重合。两个下界合并得到 $W$。先验平均均不超过相应最坏风险。
+
+\emp{可达。} 对已见种类恢复 $\theta_q$，用含 $J$ 的 $K$ 个地址，命中答真值，漏读答 $a'$。对未见种类两端始终返回各自锚点。先把预算用于已见漏读，再用于未见且 $j'\notin J$ 的题，必要时掷币。未见时若干净恰好答对，重排后仍对或弃答。这一规则对每个固定 $\theta$ 同时达到两个式子。\sq
+
+\alert{\emp{分母效应}\quad $\rho=0$ 时，$W_m^*$ 随样本量下降，$K<n$ 时 $L_m^*$ 却上升。未见题只猜锚点已经等变，偶然答对的题不会转错。学会偏移后，更多题进入原答对集合，漏读的代价才显现。此结论要求干净表现达到上界。}
+
+\sectionword{同一目标族的等价条件}
+若 $K=n,\rho=0$，此处给出的规则本身等变，已在一般类上最优。若 $K=n,\rho>0$ 且要求逐点等变、干净从不弃答，则等变读者不能只在 $J$ 外弃答，等变类最优总体错误率仍为 $\tfrac34u$。普通类可利用不同覆盖率降低错答，比较时须同步报告实际弃答。
+\Page{11}{期望错误和高概率保证的样本量}{解出门槛，区分先验}
+\dense
+\sectionword{达到给定期望错误率}
+在第 10 页条件下，$W_m^*\le\eps$ 等价于
+\[
+ u\le c=\min\left\{\frac{4\eps/3}{\beta},\
+ \frac{4\eps/3+\rho-(1-\kappa)}{\kappa}\right\}.
+\]
+$c\ge1$ 取 0 个样本，$c\le0$ 时任何有限样本都不够，否则最少 $\lceil\log c/\log(1-1/d)\rceil$ 个。取 $d=8,n=5,b=2,\rho=0$，期望重排错误率不超过 $0.35$ 时，$K=5$ 需 6 例，$K=3$ 需 17 例。目标降至 $0.30$ 时分别为 7 例与无有限解。
+
+\begin{center}
+\begin{tikzpicture}[x=3.6mm,y=50mm,font=\sffamily\fs{8.5}{11}]
+\foreach \v in {0,0.15,0.30,0.45,0.60,0.75}{
+\draw[Hair,thin] (0,\v)--(32,\v);
+\node[anchor=east,Muted] at (-.2,\v){\v};}
+\foreach \v in {0,4,8,12,16,20,24,28,32}{\node[anchor=north,Muted] at (\v,-.015){\v};}
+\draw[Blue,line width=1.2pt] plot[domain=0:32,samples=33] (\x,{0.75*pow(0.875,\x)});
+\draw[Teal,line width=1.5pt] plot[domain=0:32,samples=33] (\x,{0.30+0.45*pow(0.875,\x)});
+\draw[Rust,line width=1.2pt,dashed] plot[domain=0:32,samples=33] (\x,{0.30-0.30*pow(0.875,\x)});
+\node[anchor=west,Teal] at (32.4,.37){$W^*_m,\ K=3$};
+\node[anchor=west,Rust] at (32.4,.235){$L^*_m,\ K=3$};
+\node[anchor=west,Blue] at (32.4,.045){$W^*_m,\ K=5$};
+\node[anchor=south west,Muted] at (15,.62){$m$ 为独立原题数};
+\end{tikzpicture}
+\end{center}
+\vspace{-7pt}\capline{按定理 4 直接作图。$K=5$ 时 $L_m^*=0$，与横轴重合。$K=3$ 的两条曲线从不同方向趋近 $0.30$。}
+
+\sectionword{高概率完成偏移表}
+设 $K=n$，无弃答，并把输出限制为一张预测偏移表。记 $p_m(j)$ 为有 $j$ 种查询未见的概率，初始 $p_0(d)=1$。转移为
+\[
+ p_{m+1}(j)=\big[(d-j)p_m(j)+(j+1)p_m(j+1)\big]/d .
+\]
+越界项为零。要在独立测试分布上至多错 $r_0$ 种，最优最坏成功概率为
+\[
+ \sum_{j=0}^d p_m(j)\,4^{-j}\sum_{i=0}^{\min(j,r_0)}\binom ji\,3^i .
+\]
+均匀先验下，未见偏移相互独立。对这些项分别均匀猜测，对每个固定真表都能达到该值。$d=8$ 时，95\% 把握全部正确需要 36 例，允许错一种则需 20 例。若 $\eps<1/(2d)$，不同真表的误差球不相交，任意输出也不能优于完全恢复的概率。
+
+\aside{当 $K=n,\rho=0$，普通类可直接用等变规则，两类样本量相同。若把每个 $(q,j,a)$ 的偏移都当成互不相关的未知量，在全支持均匀标注下才会把 $d$ 改成 $4nd$。这样已更改目标族。仅从类大小之比不能推出原任务的样本分离。}
+
+\Page{12}{转移率本身也需要样本}{条件概率的估计误差}
+\dense
+\sectionword{汇总率的上、下界}
+固定一对读者，独立抽 $N$ 个原题和各自一个变换。只记共同干净正确且来源重排出错的事件 $S$，以及该事件中另一读者的错答位 $Y$。设 $p=\Pp(S)>0$，$T=\Pp(Y=1\mid S)$。以事件数 $M$ 作分母估计 $T$，$M=0$ 视为未能估计。条件于 $M$ 用有界变量的指数界，再对二项分布求期望，得
+\[
+ \Pp\{M=0\ \text{或}\ |\widehat T-T|>\eps\}
+ \le \min\{1,\,2(1-p+p e^{-2\eps^2})^N\}.
+\]
+为完整起见，对一个伯努利变量，中心化对数矩母函数在 0 的值与导数均为零，二阶导数是指数加权后的方差，至多 $1/4$。积分两次得上界 $\lambda^2/8$，指数 Markov 不等式取 $\lambda=4\eps$，两侧合并即得 $2e^{-2M\eps^2}$。
+
+\emp{不能任意去掉 $p$。} 在只观察上述两位事件的无分布限制问题中，取两个同 $p$ 的分布，成功事件外取相同观测，事件内令 $T=1/2\pm2\eps$，$0<\eps\le1/8$。单次概率向量的平方根内积为
+\[
+ a=1-p+p\sqrt{1-16\eps^2}.
+\]
+两种分布的 $N$ 次乘积内积为 $a^N$。将概率差写成平方根之差与和的乘积，柯西不等式给总变差至多 $\sqrt{1-a^{2N}}$。任意二择检验的两类错误之和至少为 1 减总变差，因而至少 $a^{2N}/2$。若估计对两种情况都以 $1-\eta$ 概率误差不超过 $\eps$，按 $1/2$ 切分即是检验，故
+\[
+ N\ge\frac{\log(1/(4\eta))}{-2\log a},\qquad 0<\eta<1/4.
+\]
+故小误差、高置信时量级为 $\log(1/\eta)/(p\eps^2)$。这一下界针对任意事件分布，未声称对已知、可穷举的五槽实例仍需抽样。
+
+\sectionword{逐题率以原题为独立单位}
+若能对每个原题穷举群，就得到一个 $[0,1]$ 内的逐题值。条件于有见证的题数，以上上界仍适用，只需把 $p$ 换成有见证且共同干净正确的概率。对有界变量，矩母函数证明中的方差上界不变。
+\alert{同一道原题的所有变换共享符号，不能当成独立原题。本文计算 480 个变换只是对一个条件分布精确求和。若同时筛选 $P$ 个预先固定的有序读者对，可将每对失败预算降至 $\eta/P$ 后用并集界。}
+
+
+\Page{13}{为什么两个错误率不能决定转移}{共同漏读与独立读者}
+\dense
+\sectionword{定理 5　同一输入上的联合错答}
+本页固定已知目标，要求两名读者干净全对、命中必答对。漏读时可依赖本身读到的内容猜测或弃答。令 $U_s$ 为来源漏读且作答的事件，$u_s=\Pp(U_s)$，$u_t$ 同理。再令 $\lambda=\Pp(U_s\cap U_t)$，$e$ 为该交集上两次猜测相同的条件概率。交集为空时约定 $e\lambda=0$。则
+\[
+ \Ee W'_s=\tfrac34u_s,\qquad
+ \Ee j_{st}=\tfrac12\lambda+\tfrac14 e\lambda,\qquad
+ T_{s\to t}=\frac{(2+e)\lambda}{3u_s}\quad(u_s>0).
+\]
+两者都漏读时，给定双方所读符号的并集、决策种子与其他可见字段，真值仍是独立均匀符号。若两次猜测相同，四个真值中有三个都错，若猜测不同，则只有两个都错。其他事件不可能联合错答。结论只需真值在联合可见信息下均匀，未假设两次失败独立。\sq
+
+\sectionword{同样的边际，怎样界定可能区间}
+所有 $U_s,U_t$ 均落在 $j'\notin J$。令 $c=1-b/n$，则
+\[
+ (u_s+u_t-c)_+\le\lambda\le\min(u_s,u_t).
+\]
+在整槽质量下，如果两者可自由布置漏读集合，上下端分别由尽量错开和嵌套的集合达到。若都用固定锚点加偏移，交集上的猜测可以处处相同或不同。若有额外资源或独立随机化约束，仅将这些端点作为外界。
+
+\sectionword{独立抽取的人工读者}
+取 $N=n-b$ 个非干净槽，每名读者独立均匀选择其中 $u$ 个作为漏读集合，在每个漏读槽独立均匀指定一个备用偏移，其他地址全对，无弃答。给定共同漏读数 $z$，设 $e_0$ 为其中偏移一致的槽数，则
+\[
+ \Pp(z=k)=\frac{\binom uk\binom{N-u}{u-k}}{\binom Nu},\quad
+ e_0\mid z\sim\mathrm{Bin}(z,1/4),\quad T=\frac{2z+e_0}{3u}.
+\]
+因此 $\Ee T=3u/(4N)$，其中 $1\le u\le N$。逐题率有相同的读者总体均值。固定来源及其抽中的见证，另一读者漏读该地址的概率是 $u/N$，再猜错的概率是 $3/4$。这个均值可高于无条件错率 $3u/(4n)$，因为成功见证排除了 $J$。实验用有放回的有序对，两个独立抽样结果允许碰巧相同。
+
+\Page{14}{一张键表上的反向差异}{干净全对，零弃答，读出资源完全匹配}
+\dense
+设 $n=5,J=\{1,2\}$。三头都用标量查询，键矩阵每行是一头。列按地址 $1,\ldots,5$ 排列。
+\[
+ V=\begin{pmatrix}1&0&0&-1&0\\0&1&0&0&-1\\-1&0&1&0&0\end{pmatrix}.
+\]
+消息 $+$ 令所有头查询 $1$，读到 $(1,2,3)$。消息 $-$ 令所有头查询 $-1$，读到 $(4,5,1)$。每头的两个分数行互为相反数，实际秩一，胜者间隔 1。以下规则对命中都返回被问符号，备用列表示漏读时输出 $a'+c$ 的归一化偏移 $c$。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lYYYYYll@{}}
+\toprule 读者 & 1 & 2 & 3 & 4 & 5 & 漏读槽与偏移 & 重排错率\\\midrule
+$E$ & $+$&$+$&$+$&$-$&$-$& 无 & 0\\
+$A$ & $+$&$+$&$-$&$+$&$-$& $3\mapsto0,\ 4\mapsto1$ & $3/10$\\
+$B$ & $+$&$+$&$-$&$-$&$+$& $3\mapsto1,\ 5\mapsto2$ & $3/10$\\
+\bottomrule\end{tabularx}\par}
+三条消息表拥有相同正负号计数。$E$ 输出等变，另两名读者只服从共同旋转。可给三者同样长的备用表，未使用的条目不影响输出。普通类可选 $E$，故本例展示同预算行为差异，不构成普通类最优值的劣势。
+
+\sectionword{只用四行手算}
+固定原题的归一化真值 $z$。表中列出使各自出错的重排后目标地址，每个地址在变换中等权。$p_A,p_B,j_{AB}$ 分别是相应集合大小除以 5。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}cYYYcc@{}}
+\toprule $z$ & $A$ 错误地址 & $B$ 错误地址 & 交集 & $j_{AB}/p_A$ & $j_{AB}/p_B$\\\midrule
+0 & $\{4\}$ & $\{3,5\}$ & $\varnothing$ &0&0\\
+1 & $\{3\}$ & $\{5\}$ & $\varnothing$ &0&0\\
+2 & $\{3,4\}$ & $\{3\}$ & $\{3\}$ & $1/2$ &1\\
+3 & $\{3,4\}$ & $\{3,5\}$ & $\{3\}$ & $1/2$ &$1/2$\\
+\bottomrule\end{tabularx}\par}
+\note{两个方向都在每题有来源见证。汇总率同为 $2/6=1/3$。逐题率为 $D_{A\to B}=1/4$、$D_{B\to A}=3/8$。分子相同，原题在不同方向得到的权重不同。}
+
+\aside{独立读者对的核验中，$u=2,N=3$，共 $\binom32 4^2=48$ 名。$48^2=2304$ 对中 1008 对逐题率不对称。去掉含常值备用偏移的读者后，$36^2=1296$ 对都满足全题有见证，其中 288 对方向差非零，绝对值均为 $1/8$。}
+
+\Page{15}{固定备用符号时，方向差的精确上限}{所有漏读数与交集大小}
+\dense
+\sectionword{定理 6　四元、等错率、每题有见证}
+设两名读者各漏读 $u\ge2$ 个地址，交集大小为 $z$，$0\le z\le u$ 且 $2u-z\le n-b$。命中必对，无弃答。每个漏读地址的答案固定为锚点加该地址的偏移，且每名读者的偏移表都不是常数。本页起 $z$ 专指\emp{交集数}，用 $i$ 表示归一化真值。固定可行漏读集合，最大化所有偏移表上的 $\Delta=|D_{A\to B}-D_{B\to A}|$，得到
+\[
+ \boxed{4\Delta_{\max}=
+ \begin{cases}
+ 0,& z=0,\\
+ 1-1/u,& z=1,\\
+ 1-(u-z+1)/(u(u-1)),&2\le z<u,\\
+ 1-2/u,&z=u .
+ \end{cases}}
+\]
+这一定理只要求这两组地址可以漏读，选择器的具体实现不再进入证明。对于 $u\ge3$，$z=u-1$ 处可达接近 $1/4$ 的逐题方向差，共同漏读全部重合时反而下降。汇总率始终对称。
+
+\sectionword{将差值写成非负量之和}
+记 $a_i,b_i$ 为真值 $i$ 在两张备用表中作为偏移出现的次数，$m_i=u-a_i,\ n_i=u-b_i$ 均为正。$J_i$ 为共同漏读槽中双方偏移都不等于 $i$ 的个数。取有符号差 $D=D_{A\to B}-D_{B\to A}$，直接展开
+\[
+ 4D=\sum_i J_i(1/m_i-1/n_i),\qquad
+ C=u(1-4D)=\sum_i\left[\frac{a_i(m_i-J_i)}{m_i}+\frac{b_iJ_i}{n_i}\right].
+\]
+把 $C$ 分摊给 $A$ 的每个漏读槽。只被 $A$ 漏读、偏移为 $c$ 的槽贡献 $\sum_{i\ne c}a_i/m_i$，至少 $1/(u-1)$。共同漏读的槽若偏移为 $(c,d)$，贡献
+\[
+ \Ind_{\{c\ne d\}}\frac{a_d}{m_d}+\sum_{i\notin\{c,d\}}\frac{b_i}{n_i}.
+\]
+每个正贡献至少为 $1/(u-1)$。零贡献要求 $c\ne d$、$a_d=0$，且 $B$ 的支持恰为 $\{c,d\}$。同一对读者的所有零贡献槽因而都有相同的有序偏移。若共同槽全为零，则 $J_c=0$ 且 $C\ge a_c\ge z$。
+\aside{以上只用三个非负计数，下一页会把 $C$ 最小化。对换读者可将有符号差反号，因此只需证明一个方向的上界。}
+
+\Page{16}{上界为什么恰好可达}{定理 6 的证明与独立枚举}
+\dense
+\sectionword{部分重叠与完全重叠}
+若 $z=0$ 则 $J_i=0$。若 $1\le z<u$ 且有正贡献共同槽，则 $C\ge(u-z+1)/(u-1)$。若共同槽全为零，上页给出 $C\ge z$。两者取小即得 $z=1$ 时 $C\ge1$，以及 $2\le z<u$ 时所需的下界。
+
+余下 $z=u$。对每个 $b_i>0$，令 $w_i$ 为 $B$ 答 $i$ 而 $A$ 不答 $i$ 的槽数，则 $J_i=m_i-w_i$。称 $C$ 中第 $i$ 项为 $C_i$。若 $a_i=0$，$C_i=b_i$。若 $a_i>0,\ w_i\ge1$，则
+\[
+ C_i\ge \frac{a_i}{m_i}+\frac{m_i-1}{u-1}\ge1 .
+\]
+若 $w_i=0$，仍有 $C_i\ge m_i/(u-1)$。因此若 $B$ 的支持大小 $s\ge3$，则
+\[
+ C\ge s-\frac{\sum_i(a_i-1)_+}{u-1}\ge 3-\frac{u-2}{u-1}>2 .
+\]
+若仅有 $i,k$ 两个符号且对应的 $w$ 都正，已有 $C\ge2$。否则设 $w_i=0$，所有 $B$ 答 $i$ 的槽都与 $A$ 相同，$J_k=b_i=n_k$，故 $C_k\ge b_k$。若 $b_k=1$，则 $a_i=b_i=u-1$，$C_i=b_i\ge1$。这就证明了最后一段。
+
+\sectionword{每段都有取等构造}
+两张表的前 $z$ 项按相同顺序对应共同槽，后面的项分别对应各自独有的漏读槽。$c^m$ 表示连续 $m$ 个偏移 $c$。$z=0$ 时任取非常数表。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\toprule 交集条件 & $A$ 的备用表 & $B$ 的备用表 & 所得 $C$\\\midrule
+$z=1$ & $1\,0^{u-1}$ & $2\,1^{u-1}$ & $1$\\
+$2\le z<u$ & $1\,0^{u-1}$ & $2^{u-1}\,0$ & $(u-z+1)/(u-1)$\\
+$z=u$ & $0^{u-1}\,1$ & $1^{u-1}\,2$ & $2$\\
+\bottomrule\end{tabularx}\par}
+直接代入 $m_i,n_i,J_i$ 得表中结果，证明结束。\sq
+
+\note{\emp{独立核对}\quad 每个 $u,z$ 遍历 $(4^u-4)^2$ 对非常数偏移表，直接对四种真值构造错误位集。$u=2,3,4,5$ 的 18 个单元共 6\,574\,752 对，最大值逐项相符。$u=5$ 时按 $z=0,\ldots,5$ 依次为 $0,1/5,1/5,17/80,9/40,3/20$。}
+
+
+\Page{17}{备用答案能读内容时，五槽的精确极值}{定理 7　手算构造与计算机辅助上界}
+\dense
+\sectionword{量词不能省略}
+固定五槽和 $J=\{1,2\}$。两者各漏读两个地址，只有一个共同漏读地址。命中必对、零弃答。每次漏读能看到目标外三个互异槽的有序相对符号，读哪些位置只依赖目标地址，不能依赖表值。每个读者在独有漏读、共同漏读两种场合各可用任意确定函数 $\Cfour^3\to\Cfour$ 作备用偏移。允许两个读者共同漏读时看到不同槽。每个原题都须在两个方向有见证。选择器可直接用第 14 页的 $A,B$，故所有函数可在同样的头数、秩、间隔和至多两张 64 项备用表的预算内比较。
+
+\note{在上述函数类上，$\max |D_{A\to B}-D_{B\to A}|=210797/906752$。仍有 $W_A=W_B=3/10$。对下述取等构造，$T_{A\to B}=T_{B\to A}=1/3$。上界的有限证书见第 18--21 页，对范围更大的读者类不作此断言。}
+
+\sectionword{直接填写四张表}
+将有序三元组紧写为 $ijk$。四列依次是 $A$ 独有、$A$ 共同、$B$ 独有、$B$ 共同漏读时的备用偏移，\emp{每列只查本次自己看见的三元组}。只匹配所列顺序，不先排序。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}Lcccc@{}}
+\toprule 有序输入 & $A_o$ & $A_c$ & $B_o$ & $B_c$\\\midrule
+$000,\ 111,\ 222,\ 333$ &0&1&1&2\\
+$002,\ 011,\ 112,\ 223,\ 033,\ 133$ &0&3&2&2\\
+$001,\ 022,\ 003,\ 122,\ 113,\ 233$ &0&0&0&2\\
+$012,\ 013$ &0&1&0&2\\
+其余 46 项 &0&0&2&2\\
+\bottomrule\end{tabularx}\par}
+
+\sectionword{如何独立核实下界}
+对四个非目标相对符号的每种多重集 $M$，列出 $t$ 个不同排列，拿每个排列的前三项查各列。任取真值 $i$，$x_i$ 是 $A_o,A_c$ 共 $2t$ 次中不等于 $i$ 的次数，$y_i$ 类似，$J_i$ 是 $A_c,B_c$ 同时错的次数。因 $B_c$ 恒为 2，联合计数与二人观察位置的耦合无关。所有 $x_i,y_i$ 都为正。按 $t/256$ 加权，再对四个真值等权，得到
+\[
+ D_{A\to B}=\frac{110235}{226688},\qquad D_{B\to A}=\frac{230143}{906752}.
+\]
+第 15 页的固定备用表界 $1/8$ 至此被严格超过。由此也可证伪“选择器和边际不变即转移不变”的推断。
+
+\bluebox{\emp{手算一行}\quad 当 $M=0012$、真值为 0 时共有 $t=12$ 种排列，$A_c$ 只有 $002,012$ 两次非零，$A_o$ 恒为零。$B_o$ 仅在 $001,012$ 返回 0，$B_c$ 恒为 2。故 $x_0=2,\ y_0=22,\ J_0=2$。两方向条件率是 1 和 $1/11$。这一行在整体平均中的权重是 $12/(4\cdot256)$。}
+
+\Page{18}{将四张查表压缩为有限证书}{定理 7 上界之一　按非目标符号分组}
+\dense
+\sectionword{每个多重集内仍是第 15 页的计数问题}
+固定四元多重集 $M$，排列数为 $t$。每种漏读地址各出现 $t$ 次，故局部等价于 $u=2t,z=t$。令 $D_M$ 表示局部两方向的有符号逐题率之差。第 15 页的计数给出
+\[
+ D_{A\to B}-D_{B\to A}=\frac{1}{256}\sum_M tD_M,\qquad
+ C_M=2t(1-4D_M).
+\]
+这里真值独立于 $M$。交换两张表即可取绝对值。若不要求不同 $M$ 使用同样的查表，直接逐项套用定理 6 得上界 $40644283/170469376\approx0.238426$。下一步收紧跨题一致性。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lccL@{}}
+\toprule 非目标多重集 & 类型数 & $t$ & 去掉一个位置后所见的三元组类型及出现数\\\midrule
+$iiii$ &4&1& $iii$ 一次\\
+$iiij$ &12&4& $iii$ 一次，$iij$ 三次\\
+$iijj$ &6&6& $iij,jji$ 各三次\\
+$iijk$ &12&12& $iij,iik$ 各三次，$ijk$ 六次\\
+$0123$ &1&24& 四个互异字母三元组各六次\\
+\bottomrule\end{tabularx}\par}
+在上表，$i,j,k$ 互异，类型忽略顺序，表内各有序输入仍分开计算。对每个三元组类型，若 $A_o,A_c$ 在该类型所有排列上的输出合起来不止一种，记 $A$ 位为 1。$B$ 位同理。两位合成标记 $2A+B$。同一类型的一位标记须供所有 $M$ 共用。
+
+\sectionword{带标记的局部界}
+记 $a_d,b_d$ 为两名读者在各自 $2t$ 个位置上给偏移 $d$ 的次数。$h=2t-\max_d a_d$。若本多重集含 $k>0$ 个 $A$ 标记类型，则 $h\ge k$。若 $k=0$，每个类型内部恒定，全题有见证要求至少两种类型的值不同，$h$ 至少为最小类型出现数的两倍。对 $t=6,12,24$，该数分别为 $6,6,12$。$B$ 侧的 $\ell$ 同理。
+
+\bluebox{有两种观察顺序需要区分。单列在一类中见到的三元组分布固定。共同漏读时两列的配对可以不同。上界允许任意匹配，包含实际的位置关系。下界取 $B_c$ 为常数，因而在两种观察顺序下都成立。}
+
+\Page{19}{局部上界只用整数计数}{定理 7 上界之二　可复算的松弛}
+\narrow
+\sectionword{一、同符号型与三加一型}
+将 $iiii$ 的局部值平均分给 $iiij$ 的三个可能 $j$。每个 $iij$ 标记 $p$ 的单位上界为
+\[
+ P_p=\max\big\{D_{iiij}+D_{iiii}/12\big\},\qquad
+ (P_0,P_1,P_2,P_3)=(11/48,\ 151/672,\ 71/336,\ 17/84).
+\]
+复核方法为先列 $iii$ 的四个输出，要求两读者各自两个输出不同，按偏移重命名只剩 7 类。对于 $iiij$，双方共同漏读的四项各有一项来自 $iii$。若它们配在一起，其余三对从 16 种偏移对中可重选。若错开，则先选与两个特殊项配对的值，再可重选两对。独有列的三项只需遍历 $\binom63=20$ 种多重集。按标记分别极大化 $A$ 项、极小化 $B$ 项，再相减。这里没有假定两个特殊项一定同位。
+
+\sectionword{二、其余三型}
+设 $u=2t$，$w(x)=x/(u-x)$。给定标记数 $(k,\ell)$，按上页得到两端非众数计数下界。第 15 页中 $t$ 个独有槽每个至少贡献 $h/(u-1)$，故 $C_M\ge th/(u-1)$。对 $t=6,12,24$ 分别只细算 $h\le3,4,5$，更大 $h$ 用此界。将 $A$ 众数重命名为 0。若任一独有项不是 0，则 $C_M\ge(u-h)/h$。否则所有非零偏移来自共同列，$a_1+a_2+a_3=h$。
+
+此时 $C_M$ 的颜色 0 项至少为 $h\min\{w(u-h),w(b_0)\}$。对 $i=1,2,3$，令 $f_i$ 为 $B_c=i$ 且 $A_c\ne i$ 的次数，$J_i=t-a_i-f_i$，第 $i$ 项恰为
+\[
+ t w(a_i)+(t-a_i)w(b_i)-f_i\,[w(b_i)-w(a_i)].
+\]
+放宽到 $0\le f_i\le\min(b_i,t-a_i)$、$\sum_i f_i\le t$。按正折扣从大到小分给 $f_i$ 即得下界，交换任意次序倒置的一单位只会改进。枚举非降的 $a_1,a_2,a_3$ 与满足下界的全部有序 $b_0,\ldots,b_3$，取上述情形的最小下界 $c_*$，记 $U_t(k,\ell)=(1-c_*/u)/4$。排序 $a_i$ 时没有给 $b_i$ 排序。所有 $w$ 同乘 $1,\ldots,u$ 的最小公倍数后比较。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}cYYYY@{}}
+\toprule $U_{12}(k,\ell)$ & $\ell=0$ & $\ell=1$ & $\ell=2$ & $\ell=3$\\\midrule
+$k=0$ & .217391 & .217391 & .217391 & .217391\\
+$k=1$ & .241093 & .244112 & .243618 & .243077\\
+$k=2$ & .232186 & .238225 & .237237 & .236154\\
+$k=3$ & .222826 & .231843 & .230361 & .228737\\
+\bottomrule\end{tabularx}\par}
+\aside{表中近似值仅供阅读。复算字段 \ttt{certify.relaxation} 保存三个 $t$ 的完整有理数表，证明全程不用浮点比较。}
+
+\Page{20}{为什么没有更大的五槽方向差}{定理 7 上界之三　跨题一致性}
+\narrow
+\sectionword{合并所有局部约束}
+写 $x_{ij}$ 为 $iij$ 的标记，$s_i$ 为省去 $i$ 的互异三元组标记。用 $[\,\cdot\,]$ 表示分别累加所列标记的两位，作为 $(k,\ell)$。设 $Q(x,y)=4(P_x+P_y)+6U_6([x,y])$。则 $256$ 倍的有符号差至多为
+\[
+ \sum_{i<j} Q(x_{ij},x_{ji})
+ +12\sum_i\ \sum_{\substack{j<k\\j,k\ne i}} U_{12}([x_{ij},x_{ik},s_{6-i-j-k}])
+ +24U_{24}([s_0,s_1,s_2,s_3]).
+\]
+对输入字母同时重命名，可令 $s$ 非降，共 35 种。每个 $i$ 的三个 $x_{ij}$ 构成 64 选 1 的一行。第一套算法逐行固定，用余下行各自的最大值和未定边的 $\max Q$ 作上界。第二套独立枚举前三行，对指向末行的三种标记预存末行最优和次优。两者筛出完全相同的 4 个严格超过第 17 页构造值的候选，均给出放宽上界 $9907921/42617344$。相对于构造值，乘回 256 后仅有 $g=3/1081$ 的余量。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}cYYYY@{}}
+\toprule 共同的 $s$ & $x_{0,*}$ & $x_{1,*}$ & $x_{2,*}$ & $x_{3,*}$\\\midrule
+0033 &121&221&112&221\\
+0033 &112&212&221&112\\
+0033 &221&121&112&221\\
+0033 &212&112&221&112\\
+\bottomrule\end{tabularx}\par}
+\capline{每行的三位按剩余输入字母升序排列。每条边的两端恰分别标记为 1 与 2。}
+
+\sectionword{如果真能严格超过，每项的加权损失必须小于 $g$}
+\emp{第一步。} 按第 19 页的七类重算，保留 $4(P_p-D_{iiij}-D_{iiii}/12)<g$ 的表形。把 $iii$ 写成 $(c_i,k_i,k_i,d_i)$，三个符号互异，余下一个符号为 $r_i$。$iij$ 的三次输入中，$A_o$ 恒 $c_i$，$B_c$ 恒 $d_i$。标记 1 的 $A_c$ 恒 $c_i$，$B_o$ 是一次 $c_i$ 和两次 $d_i$。标记 2 的 $B_o$ 恒 $d_i$，$A_c$ 是一次 $r_i$ 和两次 $c_i$。对 $iijj$ 枚举另一端的 24 种符号重命名和共同列全部配对，保留损失小于 $g$ 的项，强制所有 $c_i=c$、$d_i=d$。
+
+\emp{第二步。} 对 $s=3$ 的两个互异类型，逐一将某字母重复。此时 $t=12$，$k+\ell=4$。沿第 19 页保留 $C_M<c_*+8g$ 的情形，利用 $b_d\ge4$（两种已知三元组各有至少两次 $d$）。结果只能有 $h=k$、$A_o$ 全为众数、$A_c$ 的例外不用 $d$ 且在另两色间尽量均分。两互异类型因此各有一次例外。第 21 页完成相容性检验。
+
+
+\Page{21}{五槽的最后一步与六槽精确值}{计算机辅助证明与显式构造}
+\dense
+\sectionword{定理 7 的最后一步}
+对两个标记为 3 的互异类型，每个类型的 $A_c$ 都有一次例外，记作 $s'_2,s'_3$，下标表示省去的字母。第 20 页中的 $k_i,r_i$ 正好是 $c,d$ 以外的两个符号。若重复字母 $i$，从该字母指向另两个字母的边中有 $o$ 个标记 2，局部 $A_c$ 的全部例外就是 $o$ 个 $r_i$ 和一个 $s'$。两色尽量均分意味着只要 $o>0$ 就有 $s'=k_i$。
+
+在第 20 页四个候选中，两个互异类型都含字母 0、1。二者之间有一个方向标记为 2，设起点为 $i$，则两种类型都有 $o>0$，所以 $s'_2=k_i=s'_3$。最后看 $0123$，此时 $t=24,k=\ell=2$。仍保留 $C_M<c_*+8g$，第 19 页的计算只允许两次例外\emp{异色}，且全部 $A_o$ 等于 $c$。未标记的类型于是没有例外。与刚才的同色结论矛盾，故严格改进不可能。第 17 页已给取等表。\sq
+
+\aside{复算中最后这步也遍历了 $4\times2^4\times2^2=256$ 组稀有颜色。这里“例外”指 $A_c$ 不等于众数的一次排列。$t=24$ 的局部阈值必须使用严格小于号，恰好在边界上的同色构造不能排除。}
+
+
+\sectionword{从五槽推广到 $n$ 槽}
+第 21--30 页从这里起取 $n\ge5$，$J=[n-3]$。读者 $A,B$ 各漏两个地址，分别为 $\{n-2,n-1\}$、$\{n-2,n\}$。命中必对，零弃答。每次漏读观察目标外 $n-2$ 个互异槽的有序相对符号，位置与顺序仅由本读者和目标地址确定，允许双方看到不同的槽。四个备用函数都可任意确定地查表，每个原题在两方向都有见证。
+
+记此类最大逐题方向差为 $\Delta_n$。第 17 页的定义正是 $n=5$。一般情形可用 $H=n-2,L=1,r=1,\delta=1$ 固定读各自漏读集合的补集。下文构造全都在这一预算内实现，上界还允许共同列任意配对。两者的边际错误率都为 $3/(2n)$，以下各个取值构造的汇总率均为 $1/3$。
+
+\note{\emp{定理 8}\quad $\displaystyle \Delta_6=\frac{3903634375}{15982267392}=0.24424784539\ldots$。证明见下两页。}
+
+\sectionword{六槽取等表}
+将字母配成 $\{0,1\},\{2,3\}$ 两对。四列仍按 $(A_o,A_c,B_o,B_c)$ 排列，默认 $(0,0,2,2)$。只有输入四元组按非降序排列时才应用下列修改。所有字母相同取 $(0,1,1,2)$。两字母各两次时令 $B_o=0$，若这两个字母配对再令 $A_c=1$。重数为 $3+1$ 且两字母不配对时令 $A_c=3$。重数为 $2+1+1$ 时令 $B_o=0$，若重复字母与缺失字母配对再令 $A_c=1$。其余保持默认。
+
+按第 17 页方法对 56 种多重集求和，两个方向的逐题率分别为 $7913271307/15982267392$ 与 $47591/189696$。所有分母为正。因为 $B_c$ 恒为 2，四列可各自查阅自己的输入。
+\Page{22}{六槽、七槽共用的局部下界}{标记数如何约束错答次数}
+\narrow
+令 $m=n-1$。$M$ 是 $m$ 个非目标相对符号的多重集，有 $t$ 种排列。删去其中一个字母，得到一种长度 $m-1$ 的输入类型。若 $A_o,A_c$ 在该类型所有排列上合起来不恒定，称它被 $A$ 标记。$B$ 同理。记 $M$ 的不同子类型中两侧标记数为 $k,\ell$。沿用第 18 页记号，$u=2t,\ C_M=u(1-4D_M)$，故
+\[
+ D_{A\to B}-D_{B\to A}=\tfrac14-\frac{\sum_M C_M}{8\cdot4^m}.
+\]
+本页只处理 $t>m$。按排列数递增列出每种形状的不同子类型数。
+\[
+ \begin{array}{c|l|l}
+ &t&\text{不同子类型数}\\\hline
+ n=6&10,\ 20,\ 30,\ 60 &2,\ 3,\ 3,\ 4\\
+ n=7&15,\ 20,\ 30,\ 60,\ 90,\ 120,\ 180&2,\ 2,\ 3,\ 3,\ 3,\ 4,\ 4
+ \end{array}
+\]
+令 $w(j)=j/(u-j)$，$V_t(k)=t[w(\lfloor k/2\rfloor)+w(\lceil k/2\rceil)]$。定义两个代价函数
+\[
+ A_t(k)=\begin{cases}3&k=0\\ V_t(k)+k/(u-1)&k>0\end{cases},\qquad
+ B_t(\ell)=\begin{cases}1/(m-1)-1/(u-1)&\ell=0\\ w(\ell)-1/(u-1)&\ell>0.\end{cases}
+\]
+\note{\emp{局部引理}\quad $C_M\ge A_t(k)+B_t(\ell)$。当 $k,\ell>0$ 时还可把 $B_t(\ell)$ 乘以 $k$。}
+\sectionword{证明}
+设 $h=u-\max_i a_i$。若 $k=0$，各子类型内部恒定而不同类型必须有不同值。故 $h$ 至少为最小类型出现数的两倍。删除重数为 $p$ 的字母产生 $tp/m$ 次观察。逐个代入上列 $t$ 得 $h\ge8$，于是 $C_M\ge th/(u-1)>4$。当 $\ell=0$ 同理有 $u-\max_i b_i\ge u/m$。
+
+设 $k>0$，令 $G=kw(\ell)$ 当 $\ell>0$，否则 $G=1/(m-1)+(k-1)/(u-1)$。目标下界是 $V_t(k)+G$。在本页全部 $t,k,\ell$ 范围内，直接代入有
+\[
+ V_t(k)+G\le \min\{[t(k+1)-k]/(u-1),\ (u-k)/k\}.
+\]
+第一个差值的最小值至少 $319/2964$，逐项分数在复算包。若 $h>k$ 或 $h=k$ 却有非众数的独有项，第 19 页的两个简单界已经足够。余下 $h=k$ 且 $A_o$ 全为众数 0。
+
+颜色 0 贡献至少 $k\min(w(u-k),w(b_0))$。其余每色的贡献为 $tw(a_i)+E_i$，其中 $E_i=(t-a_i-f_i)w(b_i)+f_iw(a_i)$。若某非零颜色两边都用，则 $E_i\ge(t-k)/(u-1)$。若双方非零颜色不交且 $B$ 用至少两个非零颜色，$\sum f_i\le t$ 使 $\sum E_i\ge t/(u-1)$。这两种情形都用上式及 $\sum tw(a_i)\ge tk/(u-1)$。
+
+最后，$B$ 只用一个非零颜色，$A$ 至多用两个，凸性给出 $V_t(k)$。此时 $b_0\ge u-\max b_i$，故颜色 0 项至少为 $G$。这就证明了引理。\sq
+\Page{23}{六槽上界的三次有限最小化}{定理 8 的证明}
+\narrow
+\sectionword{先处理 $t=1,m$，下页还会用到}
+对每个字母 $i$，将 $i^m$ 的代价均分给三个 $i^{m-1}j$。把子类型 $i^{m-2}j$ 的标记记为 $x_{ij},x'_{ij}\in\{0,1\}$，撇号表示 $B$ 侧。固定齐次输入 $i^{m-1}$ 的四个输出，按第 19 页同位、错开两种情形重新配对。共同列枚举有序偏移对组成的多重集，独有列仍可分别取极值。每个齐次输出形状的共同配对总数是
+\[
+ \binom{16+m-2}{m-1}+16\binom{16+m-3}{m-2}.
+\]
+六槽为 16\,932，七槽为 77\,520。均有七种齐次输出形状。六槽的 $C_{i^4j}+C_{i^5}/3$ 最小值按 $(x,x')=00,01,10,11$ 顺序是
+\[
+ \tfrac43,\quad \tfrac{13}9,\quad \tfrac{17}9,\quad \tfrac{19}9 .
+\]
+因此十二项合计至少 $16+\sum_{i\ne j}(5x_{ij}+x'_{ij})/9$。单项放宽不会排除原有查表。
+
+\sectionword{按标记拆成单侧问题}
+对任一侧，把 $iiij,iijj,iijk,0123$ 的标记依次写作 $x_{ij},y_{ij},z_{ir},w$，其中 $r$ 是缺失字母，$y_{ij}=y_{ji}$。用同一公式分别计算两侧。删去一个字母，可直接读出各行在本侧的标记数。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lcLl@{}}
+\toprule $M$ 形状 & $t$ & 标记数 & 项数\\\midrule
+$iiijj$ &10& $x_{ij}+y_{ij}$ &12\\
+$iiijk$ &20& $x_{ij}+x_{ik}+z_{ir}$ &12\\
+$iijjk$ &30& $y_{ij}+z_{ir}+z_{jr}$ &12\\
+$iijkr$ &60& $w+\sum_{j\ne i}z_{ij}$ &4\\
+\bottomrule\end{tabularx}\par}
+对 $A$ 用 $A_t$ 加上 $5\sum x/9$，对 $B$ 用 $B_t$ 加上 $\sum x'/9$。另定义 $A^+$ 在每个 $t=30$ 项加 $30(k-1)_+/1711$。若该项 $\ell\ge2$，引理的额外份额至少是这个数，因为 $w(2)-w(1)=30/1711$，此处 $w(j)$ 为上页分式。
+
+\sectionword{复算与合并}
+依次固定 6 个 $y$ 位和 12 个 $z$ 位，共 $262144$ 种。独立试 $w=0,1$，每个 $i$ 的三个 $x_{ij}$ 各试 8 种，取和最小者。第二套算法从删除字母重新生成约束，并将 $y$ 按字母置换压为 11 类。两者的 $(A,B,A^+,B_{\rm low})$ 最小值同为
+\[
+ \left(\tfrac{476125064}{15607683},\ \tfrac{2586400}{5202561},\
+ \tfrac{36767512}{1200591},\ \tfrac{22571842}{34817139}\right).
+\]
+$B_{\rm low}$ 指某个 $t=30$ 项的 $\ell<2$。故 $\sum C_M\ge16+\min(A+B_{\rm low},A^++B)=735459784/15607683$。代回第 22 页即得定理 8。\sq
+\Page{24}{七槽的最大逐题方向差}{定理 9　可直接填写的五元输入表}
+\dense
+\note{在第 21 页的七槽条件下，干净全对，零弃答，两侧重排错误率均为 $3/14$。最大方向差是
+\[
+ \boxed{\Delta_7=\frac{22068295201337907327657}{88976709729724036333568}
+             =0.24802327787\ldots}\, .
+\]
+以下全部构造只需五头预先读取固定槽。上界允许两侧在共同漏读处选择不同的五槽和不同顺序。}
+\sectionword{精确下界}
+五元组按所见顺序逐字匹配。$A_o=0,B_c=2$ 恒定。$A_c$ 默认 0，遇下表前两组分别取 1 和 3。$B_o$ 默认 2，五个字母相同时取 1，遇第三组取 0。不同列的同一输入可以同时命中。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}p{18mm}L@{}}
+\toprule 改动 & 五元组\\\midrule
+$A_c=1$ & \ttt{00000 00011 00012 00033 00223 01113 01222}\newline
+\ttt{02333 11111 11122 11233 12233 22222 33333}\\
+$A_c=3$ & \ttt{00003 00022 00112 00133 01111 02222 03333}\newline
+\ttt{11113 11223 11333 12222 22233 23333}\\
+$B_o=0$ & \ttt{00002 00011 00013 00033 00111 00122 00222}\newline
+\ttt{00223 00333 01112 01113 01123 01133 01222}\newline
+\ttt{01233 02223 02333 11122 11123 11133 11222}\newline
+\ttt{11233 12223 13333 22233 22333}\\
+\bottomrule\end{tabularx}\par}
+对 84 个非目标多重集与四个真值直接核验，336 个格子的两侧分母均正。按 $t$ 加权后，两个方向的逐题率约为 $0.498244$ 与 $0.250220$。精确值和每格计数在复算包。按独立原表计数，两个读者各错 $24576/114688$，共同答错 $8192/114688$，所以两个汇总率都是 $1/3$。
+
+\sectionword{齐次输入处的特殊约束}
+固定 $i$，令 $d_i=\sum_{j\ne i} x_{ij}$。第 23 页的七槽计算对齐次输入的七个输出形状分别求四个标记组合的下界，全部形状取小得到 $43/33,233/165,62/33,68/33$。不能对三个 $j$ 随意改变齐次输出。固定同一个形状，遍历 $4^3$ 种标记，逐项相加，均有
+\[
+ C_{i^6}+\sum_{j\ne i} C_{i^5j}\ \ge\
+ 4+\frac{6d_i-\Ind_{\{d_i=0\}}+\sum_{j\ne i}(1+x_{ij})x'_{ij}}{11}.
+\]
+这是 448 次有理数比较。全部七行在 \ttt{certify\_seven.special.by\_row}。下页合并其余约束。
+\Page{25}{如何确认没有更好的七槽表}{定理 9 的有限上界证书}
+\narrow
+对每一侧，把 $i^4j,i^3j^2,i^3jk,i^2j^2k,i^2jkh$ 的标记分别写作 $x_{ij},y_{ij},z_{ih},r_{ij,h},p_i$。这里 $i,j,k,h$ 为互异字母，$z$ 与 $r$ 的末下标表示缺失的字母，$r_{ij,h}=r_{ji,h}$。两侧各 52 位。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lcLr@{}}
+\toprule 形状 & $t$ & 删除不同字母所得标记数 & 项数\\\midrule
+$i^4j^2$&15& $x_{ij}+y_{ij}$&12\\
+$i^3j^3$&20& $y_{ij}+y_{ji}$&6\\
+$i^4jk$&30& $x_{ij}+x_{ik}+z_{ih}$&12\\
+$i^3j^2k$&60& $y_{ij}+z_{ih}+r_{ij,h}$&24\\
+$i^2j^2k^2$&90& $r_{ij,h}+r_{ik,h}+r_{jk,h}$&4\\
+$i^3jkh$&120& $p_i+\sum_{j\ne i}z_{ij}$&4\\
+$i^2j^2kh$&180& $p_i+p_j+r_{ij,k}+r_{ij,h}$&6\\
+\bottomrule\end{tabularx}\par}
+
+\sectionword{先分开下界，再合并复算}
+令 $a$ 为上表全部 $A_t$ 加 $\sum_i(6d_i-\Ind_{\{d_i=0\}})/11$。令 $b$ 为全部 $B_t$ 加 $\sum x'_{ij}/11$。则 $\sum C_M\ge16+a+b$。已知 $A$ 后，将 $\ell>0$ 的 $B_t$ 乘 $\max(1,k)$，并把 $x'_{ij}$ 乘 $1+x_{ij}$，得到更强的 $b(A,B)$。
+
+固定 $r,p$ 的 16 位后，除 $t=20$ 外只剩常数和四行代价。每行一个 $i$，试 $x,y,z$ 共 $2^9$ 种。令 $a_0,a_1,a_2$ 为一条 $t=20$ 边在两位和为 $0,1,2$ 时的代价。完全等价地把常数 $2a_1-a_2$ 和每个端点的线性项 $(a_2-a_1)y$ 分出，余项仅在两位皆零时收 $a_0+a_2-2a_1\ge0$。按各行已排序的分数搜索，未定行先计各自行最小值，未定余项暂取零。仅丢弃已严格超过阈值的分支。
+
+\sectionword{可逐项核对的搜索结果}
+单侧无条件极小化时，用四字母置换将外层 $65536$ 种缩为 $3044$ 种。无条件最小值 $b_{\min}$ 和第 24 页构造总量 $C^*$ 分别为
+\[
+ b_{\min}=\frac{3014552661981760}{6312329385080901},\qquad
+ C^*=\frac{351764462186203511470}{5430707380964601827}.
+\]
+保留 $a\le C^*-16-b_{\min}$ 的全部解，得到 21 项，再按完整字母置换合为 10 类。
+
+对各类固定 $A$，用全部 $65536$ 种外层状态重新极小化 $b(A,B)$。逐类的 $16+a+\min_B b(A,B)$ 中，最小值恰为 $C^*$，次小值约为 $64.783024$，严格较高。代码保留全部十类及各自最优的标记，所有比较在公分母上进行。交换两名读者，另一方向有同一上界。\sq
+
+\bluebox{\emp{十类合并代价}\quad 按复算包中保存的次序，下列近似值方便快速比对。证明用的是每项的有理数。
+\[
+ \begin{array}{ccccc}
+ 64.783024&64.800116&64.783024&64.805617&64.798217\\
+ 64.805617&64.791570&64.789671&64.791570&\mathbf{64.773231}
+ \end{array}
+\]
+}
+\Page{26}{任意槽数的方向差与覆盖数}{定理 10　从读者转为四变量单项式覆盖}
+\narrow
+设 $m=n-1$，$\mathcal M_m$ 是四字母长度 $m$ 的多重集族，$N_m=|\mathcal M_m|=\binom{m+3}3$。选若干个长度 $m-1$ 的类型，使每个 $M\in\mathcal M_m$ 都能删一个字母后得到某个选中类型。最少选择数记 $\tau_m$，在所有最小覆盖中，形如 $i^{m-2}j$ 的类型最少数目记 $r_m$。以重数作指数，$\tau_m$ 正是单项式覆盖数 $\rho_4(m)$，见第 33 页。
+
+\note{\emp{定理 10}\quad 在第 21 页的读者类中，记 $R_m=8\cdot4^m(1/4-\Delta_{m+1})$，即最小总量 $\sum C_M$。对 $m\ge8$ 有
+\[
+ R_m=2\tau_m+6+\frac{3(12+r_m)}{2(2m-1)}+E_m,\qquad
+ 0\le E_m\le 24\sum_{M:\,t(M)>m}\frac1{t(M)}=O(m^{-2}).
+\]
+这也给出一个反向恢复结论。充分大的 $m$ 只要精确知道 $\Delta_{m+1}$，先对 $(R_m-6)/2$ 取最近整数，再由剩余量同样取整，即可恢复 $\tau_m,r_m$。}
+
+\sectionword{第一步，给每个标记类型分配代价}
+仍用第 22 页符号，以下先令 $m\ge7$。令 $\eta_t=3/[2(2t-1)]$。若 $t>1$ 且 $k\ge1$，则
+\[
+ C_M\ge k(t+1)/(2t-1)=k/2+k\eta_t .
+\]
+确有 $t\ge2k$，因为单个异色时 $t=m,k\le2$，其他非齐次型 $t\ge\binom m2$。若 $h\ge k+1$，用 $th/(2t-1)$ 即可。若 $h=k$ 但独有列非全众数，仍用 $(2t-k)/k$。否则照第 22 页，三个非零颜色已贡献至少 $tk/(2t-1)$。若 $b_0>0$，颜色 0 另给 $k/(2t-1)$。若 $b_0=0$，$B$ 至少用两个非零颜色，$\sum E_i\ge(t-k)/(2t-1)$，也已足够。
+
+\sectionword{第二步，齐次型与紧邻它的三型}
+每个齐次类型 $i^{m-1}$ 都必须被标记。其 $i^m$ 对应 $C_M\ge1$，除齐次输出形如 $(c,d,d,e)$ 且 $c,d,e$ 互异外，均至少为 2。直接代入第 15 页的四项或列出七种输出形状可验。
+
+在例外形状下，每个相邻 $i^{m-1}j$ 的上式还能多给 $(m-1-k)/(2m-1)$。只须细看 $h=k$、独有列全是众数 $c$ 的情形。此时 $a_d,b_d\ge1$，$a_d\le k\le2$。若 $a_d=1$，第 22 页 $E_d\ge(m-1)/(2m-1)$。若 $a_d=2$，$E_d$ 少给的至多 $1/(2m-1)$，由 $m[w(2)-2w(1)]$ 补足。其余情形用第一步的简单界，余量更大。
+\Page{27}{计数下界与显式构造只差二阶余项}{定理 10 的证明续}
+\narrow
+\sectionword{将局部代价加起来}
+令 $x_i$ 为被 $A$ 标记的 $i^{m-2}j$ 数，$0\le x_i\le3$。三个相邻类型的 $k$ 之和为 $3+x_i$。上页第二步合计多给 $(3m-6-x_i)/(2m-1)$，当 $m\ge8$ 足以补回齐次型从 2 到 1 的差。$m=7$ 时至多短缺 $(x_i-2)_+/13$。
+
+未被覆盖的 $M$ 有 $k=0$。它没有全同字母的子类型，每一子类型至少出现 $m-1$ 次。两列在同一类型内恒定，见证条件迫使不同类型有不同输出，所以 $h\ge2(m-1)$，$C_M\ge m-1$。为每个这样的 $M$ 补选一个子类型，它至多影响四个非齐次多重集，总费用至多 $4(1/2+\eta_m)<3$，可由这项单独支付。设补成的覆盖为 $S$，$k_M(S)$ 计覆盖重数，$x_i(S)$ 计其中 $i^{m-2}j$ 数，得到
+\[
+ \sum C_M\ge 2|S|+6+\sum_{t>1}k_M(S)\eta_t
+ -\Ind_{\{m=7\}}\sum_i(x_i(S)-2)_+/13 .
+\]
+每个选中类型恰覆盖四个父类型，四个齐次型各由基本份额 $1/2$ 补到 2，故出现 $2|S|+6$。当 $m\ge8$，保留 $t=m$ 的项便得到定理下界。若 $|S|>\tau_m$，多出的 2 足以支付 $r_m\eta_m$，因为 $r_m\le12$。
+
+\sectionword{取一张最小覆盖构造四张备用表}
+选 $|S|=\tau_m$ 且有 $r_m$ 个紧邻型的覆盖。$A_o$ 恒 0，$B_c$ 恒 2。$A_c$ 默认 0，在已按非降序出现的选中类型上改为 1，其中紧邻型改为 3。$B_o$ 默认 2，对所有已按非降序出现且非紧邻的类型改为 0。两侧均有见证，因每个 $M$ 都有一个非紧邻子类型，若恰有一个异色，删去它，其余情形可删去一个出现最多的字母。
+
+设两侧被标记的子类型数为 $k,\ell$，其中 $A_c$ 有 $a$ 次 1、$k-a$ 次 3。每个选中的有序输入只在各自的排列中出现一次。直接代入得
+\[
+ C_M=t[w(a)+w(k-a)]+k w(\ell).
+\]
+齐次处为 2，紧邻处 $\ell=1$，若 $k=2$ 则两次例外异色，所以恰为 $k(1/2+\eta_m)$。其余 $t>m$ 处，$k,\ell\le4$ 给出 $0\le C_M-k/2\le24/t$。
+
+\aside{为看出余项阶数，固定出现最多的字母，余下 $s$ 个符号满足 $2\le s\le3m/4$。三色排列数倒数之和至多 9，因为逐色分解时 $\sum_{i=0}^s1/\binom si\le3$。因此总倒数和至多 $36\sum_s1/\binom ms$。对 $m\ge9$，$s=2$ 单列，余下每项至多 $1/\binom m3$。这就完成了证明。\sq}
+\Page{28}{方向差以多快的速度逼近四分之一}{覆盖数的直接上下界}
+\dense
+\sectionword{主项与下一阶的量级}
+简单的四倍计数给出 $\tau_m\ge N_m/4$。反向把所有长度 $m-1$ 的类型按字母和模 4 分成四组，取最小一组。所有四种字母都出现的父类型一定被覆盖，因为删除一个合适字母可以得到所需余数。对每个未覆盖的边界父类型再添一个子类型，新增不超过 $4\binom{m+2}2$。故 $\tau_m\le N_m/4+O(m^2)$。下面说明这一阶不能省略。
+
+\note{\emp{推论}\quad 对 $m\ge8$，
+\[
+ 4\tau_m-N_m\ge\frac{m^2-1}{27},\qquad
+ \frac14-\Delta_{m+1}
+ =\frac{\binom{m+3}3}{16\cdot4^m}
+   +\Theta\!\left(\frac{m^2}{4^m}\right).
+\]
+第一项来自覆盖的体积计数，第二项为正，来自边界附近不可避免的重复覆盖。}
+
+\sectionword{只看两层的证明}
+将多重集写成四维计数向量，$e_j$ 表示加一个字母 $j$。固定一个最小覆盖。按字母 3 的重数为 0 或 1 分层，令 $c_0,c_1$ 为两层的选中子类型数，$N_0=\binom{m+2}2,N_1=\binom{m+1}2$ 为两层父类型数。两层超过一次覆盖的总份数分别为
+\[
+ E_0=3c_0-N_0,\qquad E_1=c_0+3c_1-N_1.
+\]
+对每个第一层选中子类型 $q+e_3$，若某个 $q+e_i$ 也被选中，$i=0,1,2$，则第一层的 $q+e_3+e_i$ 有重复覆盖。每个这样的父类型至多对应三个 $q$。
+
+否则三个 $q+e_i$ 都未选。为覆盖 $q+e_0+e_1$ 与 $q+e_0+e_2$，必须选中 $q+e_0+e_1-e_2$ 与 $q+e_0+e_2-e_1$。而 $q+2e_0$ 只能由 $q+2e_0-e_j$ 覆盖，$j=1$ 或 2。令 $k$ 是余下的字母，则 $q+2e_0+e_k-e_j$ 已有两个不同来源。该零层父类型至多对应两个 $q$，因为 $j$ 只有两种。若某个必选向量有负坐标，该情形本身就不可能。
+
+因此 $c_1\le 2E_0+3E_1$。代回得 $N_1\le N_0/3+9(E_0+E_1)$。全体超额覆盖为 $4\tau_m-N_m\ge E_0+E_1$，代数化简后得到第一式。结合第 26 页，第二式随之成立。\sq
+
+\aside{这里给出了足以确定两阶量级的自足证明。关于 $\rho_4(m)$ 的已知上界与早期计算见第 33 页。未把本页的显式常数当作覆盖问题本身的最佳常数。}
+\Page{29}{八槽只留下一个具体的有限极值}{未解量与双侧证书}
+\narrow
+\sectionword{最窄的问题}
+固定第 21 页的八槽读者，$J=\{1,\ldots,5\}$，漏读 $\{6,7\}$ 与 $\{6,8\}$。每个备用函数是 $4^6$ 个输入的表。允许读取任意固定的目标外六个有序槽，仍要求每题有见证。本报告没有决定以下区间内的精确最大值。两端向外舍入。
+\[
+ \boxed{0.24934605305\le\Delta_8\le0.24935145374}
+ \qquad\text{宽度小于 }0.000005401 .
+\]
+\sectionword{上端所需的覆盖数}
+对 $m=4,5,6,7$，复算得 $(\tau_m,r_m)$ 依次为 $(12,6),(18,4),(27,5),(38,4)$。前两项每次取一个尚未覆盖的父类型，对它的每个子类型递归分支。第三项沿用第 25 页，将缺覆盖的项成本设为 $10000$，其余每次非齐次子类型出现计 13，紧邻子类型在 $t=6$ 行另计 4。最小 1216 除以 4、补四个齐次类型的 $4\cdot13$，再按 13 取商和余数。
+
+第四项按出现字母种数分层。四个齐次中心强制选中。每对字母的五个二字母中心有 13 种可覆盖其边的子集，共 $13^6=4826809$ 种。给定六条边，对每个三字母面枚举其 $2^{10}$ 个中心子集。记已选的一、二字母中心数为 $p$，四个面的最小新增数之和为 $q$。20 个四字母父类型只能由面中心每个覆盖一个，或四字母中心每个覆盖四个。总数至少为 $p+q+\lceil(20-q)_+/4\rceil$。
+
+仅 918 项可望用 37 个中心，另有 2396 项可望用 38 个且紧邻数低于 4。在这些候选中，预算给出的内部覆盖富余均小于 3，因此多用一个面中心、少用一个四字母中心已不可能。将各面所有最小选法覆盖的内部位集，与剩余个数的四字母中心位集逐一取并，无一覆盖 20 位。下列构造的 $A$ 侧给出反向见证。
+
+\sectionword{从覆盖得到区间}
+由第 27 页的下界，$|S|=38$ 时紧邻数 $x\ge4$，其额外贡献至少 $3x/26-\lfloor x/3\rfloor/13\ge5/13$。若 $|S|>38$，多出的 2 已足够。故
+\[
+ R_7\ge82+5/13+\sum_{t>1}\eta_t=248024007664767120529/2917714752544374497.
+\]
+反向的显式表和精确核对值见下一页。这里的未解仅描述本报告的证明范围。任何可行表若能严格降低下一页的总量，就会改进已知下端。任何严格高于本页公式的统一下界，都会收紧上端。
+\Page{30}{八槽备用表与四个规模的原始核验}{无需求解器的显式下端证书}
+\narrow
+\sectionword{逐字匹配的三组输入}
+记 $A_o=0,B_c=2$。$A_c$ 在 $A_3$ 取 3，在 $A\setminus A_3$ 取 1，其余为 0。$B_o$ 在 $B$ 取 0，其余为 2。检查本方实际读到的有序六元组，不先排序。每个地址所见位置固定，可直接按升序读取各自漏读集合的补集。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule 集合 & 输入串\\\midrule
+$A$（38） & \ttt{000000 000003 000011 000012 000022 000033 000112 000133 000223 001111}\newline
+\ttt{001113 001123 001222 002222 002333 003333 011111 011122 011333 012233}\newline
+\ttt{022222 022233 023333 111111 111122 111123 111133 111233 112222 112223}\newline
+\ttt{113333 122223 122333 133333 222222 222233 223333 333333}\\
+$A_3$（18） & \ttt{000003 000012 000112 000133 000223 001113 002222 003333 011111 012233}\newline
+\ttt{111122 111233 112223 113333 222222 222233 223333 333333}\\
+$B$（42） & \ttt{000000 000011 000012 000013 000022 000023 000033 000113 000122 000233}\newline
+\ttt{001111 001112 001233 001333 002222 002223 003333 011112 011113 011133}\newline
+\ttt{011222 011223 012222 013333 022223 022333 023333 111111 111122 111123}\newline
+\ttt{111133 111223 112222 112333 113333 122223 122233 123333 222222 222233}\newline
+\ttt{223333 333333}\\
+\bottomrule\end{tabularx}\par}
+上表 $A_3\subseteq A$。对每个父类型 $M$ 计 $k,\ell$ 为其不同子类型与 $A,B$ 的交集大小，$a$ 为与 $A_3$ 的交集大小。120 项中 $k,\ell$ 均正，且每个标记只在一个有序输入生效。因此按第 27 页公式，该表总量和方向差为
+\[
+ C_{\rm tab}=\frac{104287276308210842544376}{1216687051811004165249},
+ \qquad
+ D_{\rm tab}=\tfrac14-\frac{C_{\rm tab}}{131072}=0.249346053059\ldots .
+\]
+寻找更大逐题方向差时，须同时保持原题全对、零弃答和两侧全见证。放松其中一项会得到另一个有限问题。
+
+\sectionword{独立计数如何避开多重集公式}
+遍历所有 $n4^n$ 个归一化表和目标地址，实际取出两个读者所见的槽，按非目标多重集与真值分组。计出错数 $x,y$ 与共错数 $j$，每组逐题值为 $j/x,j/y$，按组大小加权。下表只列本报告四组显式构造。每组的 $x,y$ 均正。
+
+{\tabstart\begin{tabularx}{\linewidth}{@{}cYYYYY@{}}
+\toprule 槽数 & 分组数 & 输入数 & 每侧错数 & 共错数 & 逐题方向差\\\midrule
+5 &140&5120&1536&512&.232475\\
+6 &224&24576&6144&2048&.244248\\
+7 &336&114688&24576&8192&.248023\\
+8 &480&524288&98304&32768&.249346\\
+\bottomrule\end{tabularx}\par}
+
+\aside{人工寻找八槽表时用过 SciPy 的有限整数规划程序生成候选。上表、区间证明和随附复算程序只依赖已列出的集合、整数运算和有理数。未采用求解器的浮点最优性状态作为证明。五至七槽是精确最大值，八槽只证明可达。}
+\Page{31}{前端任意稳定，答案仍能频繁变化}{反例、充分条件与失效边界}
+\dense
+\sectionword{反例并不需要大范数}
+使用归一化真值 $z=v_j-a$，$e_z$ 为四维标准基。固定任意 $\epsilon>0$。令 $s(j)=1$ 当 $j\in J$，否则 $s(j)=-1$。前端表示与后端分数为
+\[
+ \phi_\epsilon(x)=(e_z,\epsilon s(j)e_z),\qquad
+ F_i(w)=\tfrac12\big(w^{(2)}_i-w^{(2)}_{i-1}\big),\quad i\in\Cfour.
+\]
+后端只用第二个块，预测为 $a+\arg\max_i F_i$。任意同轨道两点的表示距离不超过 $2\epsilon$，而且第一块已完整、稳定地给出真值。后端线性算子范数至多 1，因为它是恒等与循环移位之差的一半。干净端最高分位于 $z$，目标移到 $J$ 外最高分则位于 $z+1$。两端均唯一，间隔为 $\epsilon/2$。因此
+\[
+ A=1,\quad R=0,\quad L=W=1-b/n,\quad
+ L_{i\to i+1}=(1-b/n)/4 .
+\]
+当 $n=5,b=2$，直接数 20\,480 个 $(a,v,j)$ 得 12\,288 个转错。这个构造解释了即使有一个完全正确的内部表示，只约束表示距离也不能保证最终决策可靠。若要求满足前文读取预算，可先用 $K=n$ 的等变路由取得 $z$。
+
+\sectionword{需要哪一种额外条件}
+设归一化后端只看 $\phi$，各分数在所用范数下均为 $B$-Lipschitz。令 $m(x)$ 为原题最高分与次高分之差，若同一对上表示变化至多 $\delta$，则 $m(x)>2B\delta$ 足以保住答案。因为任一分差最多减少 $2B\delta$。若 $\bot$ 由额外分数产生，也必须把它列为竞争项。独立的弃答门则需单独保证其阈值间隔。
+
+\bluebox{令 $S$ 为共同干净正确且来源读者 $s$ 重排后出错的事件，$\Pp(S)>0$。若目标读者 $t$ 的后端满足上述假设，则 $T_{s\to t}$ 至多为在 $S$ 内目标间隔不足或表示变化超界的概率。只有总体坏事件概率 $\alpha$ 时，能直接保证的上界为 $\min(1,\alpha/\Pp(S))$。}
+\sectionword{三项可证伪检查}
+若完全相同的归一化表示交给同一个确定后端却得到不同答案，应检查是否另读了地址或随机位。若在漏读后仍能有超过 $1/4$ 的选择性准确率，应检查值相关性、额外摘要或条件筛选。若两个边际相同而汇总率不对称，应检查两方向的原题集合、弃答口径和变换核是否一致。
+
+
+
+\Page{32}{怎样复算，哪些资源确实测过}{核验记录}
+\dense
+解压复算包，在含 \ttt{verify.py} 的目录运行 \ttt{python3 -B verify.py}。只用 Python 标准库，禁止关闭断言。默认只读已存基准，逐项比较后打印 \ttt{PASS}。另加 \ttt{-{}-metrics my-run.json} 可把本机计时写到新文件。期望分数、完整频数表、四个候选和局部有理数上界均在 \ttt{expected.json}。报告单独阅读不需运行程序。
+
+\sectionword{七组复算与实测资源}
+{\tabstart\begin{tabularx}{\linewidth}{@{}p{30mm}Lr@{}}
+\toprule 检查 & 覆盖范围与关键结果 & 本轮 CPU 秒\\\midrule
+选择器与几何 & 标量键取 $-1,0,1$，两行查询各取 $\pm1$。单头有 210 种有效参数、25 种行为。三头配 32 张消息表压缩计数共 296\,352\,000 组，115\,200 组可全命中。只许正查询时最多命中三槽。 & 0.161\\
+学习与摘要 & 枚举 16 张双查询真表、0 至 4 个样本的所有查询串、四种 $K$ 和四个弃答预算。1280 组检验，317\,440 个加权项。额外遍历 1024 个五槽串与前端例。 & 0.806\\
+读者对与锐界 & 2304 对独立读者。允许弃答后 5625 对，225 对来源无失败，保持未定义。18 个固定偏移单元完全枚举，取等构造再核到 $u=64$。 & 1.787\\
+原始配对 & $d=2$，两行目录各取 1 或 2。$2\cdot 2^2\cdot4\cdot4^5=32768$ 个干净输入各遍历 $4\cdot5!=480$ 个群元素。两例中 $A,B$ 各错 4\,718\,592 次，共错 1\,572\,864 次。 & 6.542\\
+五、六槽上界 & 五槽两套跨题搜索，六槽每轮 $262144$ 组标记，再按删除字母建表核对 45056 组。 & 7.712\\
+七槽上界 & 齐次输出、局部余量、21 个候选和 10 类条件极小值，全部比较使用整数。 & 9.116\\
+覆盖与独立检查 & 八槽 $13^6$ 种边配置，四种槽数的 1180 行原表计数，2 至 6 槽的等变约束合并与 280 组对照。 & 5.352\\
+\bottomrule\end{tabularx}\par}
+\sectionword{计时边界与启动配置}
+本次完整比对在 2026 年 12 月 26 日 14:25:37 至 14:26:08 UTC 运行。Linux x86\_64，CPython 3.12.16，系统可见 9 个逻辑 CPU，脚本为单进程串行，无外部数据、无随机抽样。实测进程 CPU \emp{31.523528 秒}，壁钟 \emp{31.577914 秒}，峰值常驻集 61\,420 KiB。起止时刻只显示整秒，计时使用纳秒计数器。各行分别四舍五入，合计另含驱动开销。
+
+\alert{\emp{已核实与未核实}\quad 已核实复算启动命令、脚本、输出与进程读数，原始记录在 \ttt{run-metrics.json}。计时不含推导、查阅资料、寻找构造、生成基准、旧版尝试与排版。未取得会话推理后端的实际启动档位、令牌、计算设备或服务端 CPU/GPU 遥测，不能由脚本计时推断，也不报告假设的全任务 CPU。}
+
+
+\Page{33}{已核实的理论基线与结论边界}{文献与可追溯性}
+\narrow
+下列题名或短题名可点击。核对日期为 2026 年 12 月 26 日。采用论文原页、作者文本及课程原页确认研究对象与结论范围。正文给出本问题所需推导，有限枚举证书随附。此处不主张文献优先权。
+
+\sectionword{对称性、学习与拒答}
+\emp{[1]} Chen、Dobriban、Lee（2020），\href{https://www.jmlr.org/papers/v21/20-163.html}{A Group-Theoretic Framework for Data Augmentation}，JMLR 21(245)。轨道平均有明确定义，扩增出的同题副本相互相关。本文采用精确有限群和联合分布。
+
+\emp{[2]} Elesedy、Zaidi（2021），\href{https://proceedings.mlr.press/v139/elesedy21a.html}{Provably Strict Generalisation Benefit for Equivariant Models}，ICML。线性模型、特定分布及估计规则下可有严格收益，不能据此声称所有包含关系下的最优风险严格分离。
+
+\emp{[3]} Shao、Montasser、Blum（2022），\href{https://papers.neurips.cc/paper_files/paper/2022/hash/5a829e299ebc1c1615ddb09e98fb6ce8-Abstract-Conference.html}{A Theory of PAC Learnability under Transformation Invariances}，NeurIPS。区分变换可实现性和支持。第 10 页固定未知偏移族和分布，计算精确平均风险。
+
+\emp{[4]} El-Yaniv、Wiener（2010），\href{https://www.jmlr.org/papers/v11/el-yaniv10a.html}{On the Foundations of Noise-free Selective Classification}，JMLR 11(53)。覆盖率与已作答样本的风险须同时报告。本文再区分原答对后弃答。
+
+\sectionword{读取资源与几何}
+\emp{[5]} Canonne、Gur（2017），\href{https://arxiv.org/abs/1702.05678}{An Adaptivity Hierarchy Theorem for Property Testing}。查询能否依赖先前结果会改变复杂度。其性质测试下界没有直接用作第 04 页的头数结论。
+
+\emp{[6]} Bhojanapalli 等（2020），\href{https://proceedings.mlr.press/v119/bhojanapalli20a.html}{Low-Rank Bottleneck in Multi-head Attention Models}，ICML。矩阵表示能力与仅实现逐行胜者是不同任务。第 09 页还明确了精度条件。
+
+\emp{[7]} Rankin（1955），\href{https://doi.org/10.1017/S2040618500033219}{The Closest Packing of Spherical Caps in n Dimensions}。单纯形与正交多胞体界的经典来源。第 05--06 页给出所需的直接证明。
+
+\emp{[8]} Jiang 等（2024），\href{https://proceedings.mlr.press/v235/jiang24i.html}{Generalized Neural Collapse for a Large Number of Classes}。其定义 2.1 使用点至其他点凸包的距离。\href{https://arxiv.org/pdf/2603.20587}{Alcala 等（2026），预印本定理 2} 在正交多胞体区间刻画最优配置。本文的径向延长只需最优数值，另处理无需被选的竞争键。
+
+\sectionword{误差、信息、间隔与覆盖}
+\emp{[9]} Polyanskiy、Wu（2016），\href{https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/pages/lecture-notes/}{MIT 6.441，第 5 章}，错误概率与 Fano 界。\href{https://doi.org/10.1080/01621459.1963.10500830}{Hoeffding（1963）} 给出有界和的指数不等式。第 09、12 页分别特化并重证。
+
+\emp{[10]} Tsuzuku、Sato、Sugiyama（2018），\href{https://arxiv.org/abs/1802.04034}{Lipschitz-Margin Training}。决策不变性可由间隔与变化上界共同保证。第 31 页构造了间隔同时缩小时的有限反例。
+
+
+\emp{[11]} Babcock、Van Tuyl（2013），\href{https://ms.mcmaster.ca/~vantuyl/papers/BabcockVanTuyl_AJC2013.pdf}{Revisiting the Spreading and Covering Numbers}，第 1 节、定理 4.2--4.3、表 1。该文汇总了四变量单项式覆盖的早期上界，包括 $m=7$ 时的 38。\href{https://doi.org/10.1016/S0022-4049(97)00215-6}{Hulett、Will（1999）} 专门研究三、四变量覆盖。本文另行验证所用小规模数值及其与方向差的关系。
+
+\end{document}
+

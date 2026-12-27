@@ -1,0 +1,795 @@
+% !TeX program = xelatex
+% G01 | emff-paired-transfer-20261226-g01-v1
+% 独立源文件。使用 XeLaTeX 连编两遍，依赖 Noto Serif/Sans CJK SC 与 Latin Modern Math。
+% 所有图均由 TikZ 直接排版。无外部数据，无 shell escape。
+\documentclass[a4paper,11pt]{article}
+\usepackage[paper=a4paper,left=21mm,right=21mm,top=25mm,bottom=23.5mm,headheight=16pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,unicode-math}
+\usepackage{xcolor,booktabs,array,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,bookmarksopen=true,pdfdisplaydoctitle=true]{hyperref}
+\IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{
+  \setmainfont{NotoSerifCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSerifCJK-Bold.ttc,ItalicFont=NotoSerifCJK-Regular.ttc,BoldItalicFont=NotoSerifCJK-Bold.ttc]
+  \setsansfont{NotoSansCJK-Regular.ttc}[Path=/usr/share/fonts/opentype/noto/,FontIndex=2,BoldFont=NotoSansCJK-Bold.ttc,ItalicFont=NotoSansCJK-Regular.ttc,BoldItalicFont=NotoSansCJK-Bold.ttc]
+}{
+  \setmainfont{Noto Serif CJK SC}
+  \setsansfont{Noto Sans CJK SC}
+}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\setmathfont{Latin Modern Math}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.8pt
+\definecolor{Ink}{HTML}{172F42}
+\definecolor{Deep}{HTML}{16394F}
+\definecolor{Teal}{HTML}{006D67}
+\definecolor{Rust}{HTML}{A44927}
+\definecolor{Slate}{HTML}{465F71}
+\definecolor{Tint}{HTML}{EAF5F2}
+\definecolor{Cloud}{HTML}{EEF3F6}
+\definecolor{Sand}{HTML}{FCF1E7}
+\definecolor{Rule}{HTML}{B3C8CB}
+\hypersetup{pdftitle={双因素概率表的缺格识别与污染恢复},pdfauthor={G01 | OpenAI Codex},pdfsubject={有限表、差分约束、割与可达证书},colorlinks=true,urlcolor=Teal,linkcolor=Teal}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\running}{有限概率表}
+\fancyhead[L]{\sffamily\fontsize{8.3}{10}\selectfont\color{Teal}\textbf{G01}\hspace{8pt}\textcolor{Rule}{/}\hspace{8pt}\textcolor{Slate}{双因素概率表的缺格识别与污染恢复}}
+\fancyhead[R]{\sffamily\fontsize{8.3}{10}\selectfont\color{Slate}\running}
+\fancyfoot[L]{\sffamily\fontsize{8}{10}\selectfont\color{Slate}2026 年 12 月 26 日\hspace{8pt}·\hspace{8pt}有限表研究\hspace{8pt}·\hspace{8pt}v1}
+\fancyfoot[R]{\sffamily\fontsize{9}{11}\selectfont\color{Teal}\textbf{\thepage}\hspace{4pt}\textcolor{Slate}{/ \pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{5.5pt}
+\raggedbottom
+\newcommand{\normalbody}{\fontsize{11.0}{18.1}\selectfont\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\newcommand{\compactbody}{\fontsize{10.1}{16.0}\selectfont\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\parskip}{4pt}}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{Teal}\fontsize{9.2}{12}\selectfont #1}}
+\newcommand{\leaf}[3]{\clearpage\normalbody\renewcommand{\running}{#1}\pdfbookmark[1]{#3}{leaf#2}\tagline{#1\hspace{7pt} / \hspace{6pt}#2}\par\vspace{1.2mm}{\sffamily\bfseries\color{Deep}\fontsize{20}{25.4}\selectfont #3\par}\vspace{1mm}{\color{Rule}\hrule height .55pt}\vspace{2.6mm}}
+\newcommand{\sub}[1]{\par\addvspace{6.2pt}{\sffamily\bfseries\color{Deep}\fontsize{12.3}{16}\selectfont #1\par}\nobreak\vspace{-1.4pt}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{Teal}#1}}
+\newcommand{\warn}[1]{{\sffamily\bfseries\color{Rust}#1}}
+\newcommand{\note}[1]{\par{\sffamily\fontsize{9.1}{14.2}\selectfont\color{Slate}#1\par}}
+\newcommand{\boxtext}[3]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{#1}{\begin{minipage}{\dimexpr\linewidth-16pt\relax}\setlength{\parskip}{2.8pt}#2\hspace{6pt}#3\end{minipage}}\endgroup\par\smallskip}
+\newcommand{\res}[2]{\boxtext{Tint}{\key{#1}}{#2}}
+\newcommand{\caution}[2]{\boxtext{Sand}{\warn{#1}}{#2}}
+\newcommand{\proof}{\key{证明}\hspace{5pt}}
+\newcommand{\fin}{\hfill\textcolor{Teal}{\rule{4.3pt}{4.3pt}}}
+\newcommand{\tabstart}{\par\smallskip\begingroup\centering\sffamily\fontsize{9.75}{14.1}\selectfont}
+\newcommand{\tabend}{\par\endgroup\smallskip}
+\newcommand{\bR}{\mathbb R}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\code}[1]{\textcolor{Deep}{\texttt{#1}}}
+\newcommand{\refdoi}[1]{\href{https://doi.org/#1}{\texttt{#1}}}
+\newcommand{\blank}{\textcolor{Rule}{\(\cdot\)}}
+\newcommand{\what}{\textcolor{Rust}{\textbf{?}}}
+\newcommand{\rowp}[1]{\textbf{\textcolor{Deep}{#1}}}
+\begin{document}
+\color{Ink}\normalbody
+\thispagestyle{empty}
+\pdfbookmark[0]{双因素概率表的缺格识别与污染恢复}{cover}
+{\sffamily\bfseries\color{Teal}\fontsize{12.2}{16}\selectfont G01\hspace{12pt}\textcolor{Rule}{/}\hspace{12pt}统计辨识与图论\hfill 研究报告\quad v1\par}
+\vspace{3mm}{\color{Teal}\hrule height 1.3pt}
+\vspace{10mm}
+{\sffamily\bfseries\color{Deep}\fontsize{29}{38}\selectfont 双因素概率表的缺格识别\\与污染恢复\par}
+\vspace{3mm}
+{\sffamily\color{Slate}\fontsize{13.2}{19}\selectfont 锐区间、可达证书与最少新增组合\par}
+\vspace{5mm}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[Cloud,rounded corners=3pt] (0,0) rectangle (16.65,4.8);
+ \foreach \v/\xx/\yy in {A/1.15/3.64,B/1.15/1.20,x/5.10/3.64,y/5.10/1.20}{
+   \coordinate (\v) at (\xx,\yy);
+ }
+ \draw[Teal,line width=1.4pt] (A)--(x)--(B)--(y);
+ \draw[Rust,line width=1.15pt,dashed] (A)--(y);
+ \foreach \v in {A,B}{\fill[Deep] (\v) circle(.28);\node[text=white,font=\sffamily\bfseries] at (\v) {\v};}
+ \foreach \v in {x,y}{\fill[white,draw=Teal,line width=1pt] ($(\v)+(-.26,-.26)$) rectangle ($(\v)+(.26,.26)$);\node[Teal,font=\sffamily\bfseries] at (\v) {\v};}
+ \node[Slate,font=\small] at (3.1,4.03) {\(0.65\)};
+ \node[Slate,font=\small] at (3.1,.78) {\(0.30\)};
+ \node[Teal,fill=Cloud,inner sep=1pt] at (3.97,2.92) {\(0.40\)};
+ \node[Rust,fill=Cloud,inner sep=2pt,font=\sffamily\bfseries] at (4.06,1.82) {?};
+ \draw[Rule] (6.35,.62)--(6.35,4.18);
+ \node[anchor=west,font=\sffamily\bfseries\large,text=Deep] at (7.03,3.84) {一条三边路径能告诉我们多少？};
+ \node[anchor=west,font=\sffamily\small,text=Slate] at (7.03,3.05) {纯加法给出 \(0.65-0.40+0.30=0.55\)。};
+ \node[anchor=west,font=\sffamily\small,text=Slate] at (7.03,2.42) {每格允许 \(0.02\) 的偏离，锐区间为 \([0.47,0.63]\)。};
+ \draw[Rule,line width=1.2pt] (7.48,1.28)--(15.63,1.28);
+ \draw[Teal,line width=4pt,line cap=round] (11.31,1.28)--(12.61,1.28);
+ \foreach \xx/\labelx in {7.48/0,11.31/0.47,12.61/0.63,15.63/1}{\draw[Slate] (\xx,1.15)--(\xx,1.41);\node[below,Slate,font=\scriptsize] at (\xx,1.13) {\(\labelx\)};}
+ \fill[Rust] (11.96,1.28) circle(.08);
+ \node[above,Rust,font=\scriptsize] at (11.96,1.40) {\(0.55\)};
+\end{tikzpicture}
+\end{center}
+\vspace{2mm}
+\sub{核心结论}
+\key{给定一张表}\quad 每个正常观测对应一对差分约束。保留所有未观测格的概率范围，利用两个方向的最短路即可给出上下界。每个端点均有一张可达整表与一条对偶证书。
+ 
+\key{允许污染}\quad 识别集可能有空隙。比较两种各自允许 \(s\) 个污染格的解释时，最多会失去 \(2s\) 条共同约束。删边后最短路的最大长度决定最坏直径，且该界可达。
+
+\key{选择增补格}\quad 单个目标与全图恢复所需的组合数差异很大。对一类列数足够多的二部森林，本文构造出恰好达到列度数下界的全图增补方案。
+\vspace{4mm}
+\res{先看哪个结果}{第 3 页给出单表计算公式，第 10 页给出最坏情形的精确界。若关心补格数量，可对照第 16--17 页的全图与单目标界，再看第 20 页已有报告如何改变答案。}
+\vfill
+{\color{Rule}\hrule height .55pt}
+\vspace{2mm}
+{\sffamily\small\color{Slate}2026 年 12 月 26 日\quad ·\quad 纯数学研究\quad ·\quad 仅含符号与人工表\hfill \textbf{G01}\par}
+{\sffamily\fontsize{8.6}{12}\selectfont\color{Slate}\texttt{emff-paired-transfer-20261226-g01-v1}\par}
+
+\leaf{模型与读法}{01}{先分清三个问题}
+\sub{观测、候选与目标}
+令 \(P,H\) 为非空、有限且不相交的行、列标签集，\(\Omega=P\times H\)。观测集 \(E\) 与候选集 \(C\) 不交，保留目标 \(t=(p_0,h_0)\notin E\cup C\)。图 \(G=(P\sqcup H,E)\) 是简单无向二部图。每个组合至多计算一次。新增组合的定义是把 \(C\) 中一格变成有报告值的格，目标仍缺失。
+\[
+ m_{ph}=a_p+b_h+u_{ph},\qquad 0\le m_{ph}\le1,\qquad |u_{ph}|\le\eta,\quad \eta\ge0 .
+\]
+这些约束适用于\key{整张表}。\(a,b\) 是实数，没有分别落在 \([0,1]\) 的要求。各格代表分别定义的概率参数，不假定行和、列和或总和为一，也不要求偏离项有零均值、独立性或低秩。
+
+已报告 \(y_e\) 在正常格等于 \(m_e\)。有至多 \(s\) 个格的报告可任意改变，潜在真表始终满足模型。定义实际改动集 \(S(m)=\{e\in E:y_e\ne m_e\}\)，不把未改数值的标记算成可定位事件。\(s\) 为非负整数，新增格也计入同一污染预算。若所有报告限于 \([0,1]\)，文中另有说明的幅度判据需相应调整。
+\sub{三个不同的量词}
+\tabstart
+\begin{tabular}{@{}p{29mm}p{66mm}p{60mm}@{}}
+\toprule
+\rowp{问题}&\rowp{已知信息}&\rowp{要计算的量}\\
+\midrule
+给定报告 & 已知 \(E,y,\eta,s,t\) & 所有相容的 \(m_t\)，记 \(\calI_s(y)\)\\
+统一保证 & 固定 \(E,\eta,s,t\)，遍历相容报告 & \(\sup_y\diam\calI_s(y)\) 及恢复阈值\\
+最少增补 & 另给候选格 \(C\)，事先不知道新值 & 使统一保证成立的最小格数\\
+\bottomrule
+\end{tabular}
+\tabend
+不相容时报告空集。非空时，称集合为“锐”的含义是其中每个值均由某张满足全部条件的真表实现，且集合外的值都不相容。文中的直径为最大值减最小值，内部可以有空隙。这里没有从随机样本推断概率的步骤。
+\sub{阅读路线}
+\tabstart
+\begin{tabular}{@{}llll@{}}
+\toprule
+\rowp{页码}&\rowp{主题}&\rowp{页码}&\rowp{主题}\\
+\midrule
+3--4 & 差分约束、原对偶与压缩 & 5--7 & 两行与多分量手算\\
+8--9 & 污染分支和定位证书 & 10--12 & 最坏直径、割与幅度阈值\\
+13--14 & 候选格、短路径与反例 & 15--17 & 森林增补与条件界\\
+18--19 & 标签细分与统计基线 & 20--23 & 条件增补、复算与边界\\
+\bottomrule
+\end{tabular}
+\tabend
+\caution{数据边界}{没有原始表。第 16--17 页的历史计数仅作为未核实的条件假设。所有示例、图形和数值检验均独立构造。}
+
+\leaf{给定报告}{02}{上下界、原对偶与可达整表}
+先固定必须正常的格集 \(B\subseteq E\)，其他格只施加概率约束。若 \(e\in B\) 且 \(y_e\notin[0,1]\)，该分支立即矛盾。令 \(x_p=a_p,\ x_h=-b_h,\ z_{ph}=x_p-x_h\)。正常格取 \(\ell_e=r_e=y_e\)，其余格取 \((\ell_e,r_e)=(0,1)\)。消去各格的 \(m_e\) 等价于
+\[
+ \ell_e-\eta\le z_e\le r_e+\eta.
+ \tag{1}
+\]
+确切地说，\([\ell_e,r_e]\cap[z_e-\eta,z_e+\eta]\ne\varnothing\) 当且仅当式 (1) 成立。格与格之间不再共享任何 \(u\) 约束。
+\sub{定理 1　两个方向的最短路给出锐投影}
+对每格加入弧 \(h\to p\) 权 \(r_e+\eta\) 以及 \(p\to h\) 权 \(\eta-\ell_e\)。记从 \(i\) 到 \(j\) 的最短路长为 \(d(i,j)\)。存在负环等价于分支不可行。否则在 \(p=p_0,h=h_0\) 处有
+\res{锐区间}{\(\displaystyle L_B=\max\{0,-d(p,h)-\eta\},\qquad U_B=\min\{1,d(h,p)+\eta\}.\)\par 这里最后一个 \(\eta\) 是目标格自身允许的偏离。}
+\proof 记弧 \(i\to j\) 的权为 \(w_{ij}\)，对应 \(x_j-x_i\le w_{ij}\)。沿环相加排除负环。反过来，整表弧使任意两顶点互达，无负环时取任一源 \(v\)，令 \(x_i=d(v,i)\)，三角不等式保证可行。沿路径相加得任意势差上界。令 \(v=h\) 即达最大 \(z_t=d(h,p)\)，令 \(v=p\) 即达最小 \(z_t=-d(p,h)\)。这是差分约束的基本论证 [1]。
+
+在上端的势下取 \(m_t=\min(1,z_t+\eta)\)，在下端取 \(m_t=\max(0,z_t-\eta)\)。其余格把 \(z_e\) 投影到 \([\ell_e,r_e]\)，再取 \(u_e=m_e-z_e\)。式 (1) 保证全部误差合规。对两份整表连同势做同一比例的凸组合，就得到区间内任意值。\fin
+\sub{怎样检查对偶证书}
+令 \(A\) 的弧行是 \(\mathbf e_j^\top-\mathbf e_i^\top\)，\(c=\mathbf e_p-\mathbf e_h\)。势差最优化及其对偶是
+\[
+ \max_{Ax\le w}c^\top x
+ \quad\longleftrightarrow\quad
+ \min_{f\ge0,\ A^\top f=c} w^\top f .
+ \tag{2}
+\]
+一条 \(h\to p\) 路径上的单位流就是可行对偶。对应最短路势使原对偶值相等。求 \(m_t\) 上界时再加 \(m_t-z_t\le\eta\) 一次，或直接用 \(m_t\le1\)，取较小者。下界交换方向并取负号。负环的单位流满足 \(A^\top f=0,w^\top f<0\)，是一份可直接相加核验的不可行证书。
+更明确地，令 \(q_\pm\) 对应 \(\pm(m_t-c^\top x)\le\eta\)，令 \(r_+,r_-\) 对应 \(m_t\le1,-m_t\le0\)。最大化 \(m_t\) 的完整对偶是
+\[
+ \min\ w^\top f+\eta(q_++q_-)+r_+,\quad
+ A^\top f=(q_+-q_-)c,\quad q_+-q_-+r_+-r_-=1,
+\]
+全部乘子非负。选单位路径流和 \(q_+=1\)，或仅令 \(r_+=1\)，就是上面两种证书。最大化 \(-m_t\) 时把最后等式右端换成 \(-1\)，取反向流配 \(q_-=1\) 或单取 \(r_-=1\)。
+\note{同时指定多个目标值时，将这些格改为相应的等式再判负环。各目标锐区间的笛卡尔积一般会过大。}
+
+\leaf{给定报告}{03}{只用两个辅助顶点保留整表约束}
+正常格的紧弧可以和概率范围的松弧并存。记 \(D\) 为仅用正常格紧弧的最短距离，不可达时为 \(+\infty\)，同点空路为零。先排除紧弧负环。记 \(D(A,B)=\min_{i\in A,j\in B}D(i,j)\)，单个顶点也代表相应单点集。写 \(\alpha=1+\eta,\ \beta=\eta\)。
+\sub{命题 2　压缩与可行性判据}
+所有 \(H\to P\) 松弧可经辅助点 \(U\) 表示，所有 \(P\to H\) 松弧可经 \(V\) 表示。下图每个集合的箭头对集合内每个顶点都成立。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={font=\small}]
+ \node[fill=Cloud,text=Deep,rounded corners=2pt,minimum width=2.2cm,minimum height=.9cm] (H) at (0,0) {列集 \(H\)};
+ \node[fill=Cloud,text=Deep,rounded corners=2pt,minimum width=2.2cm,minimum height=.9cm] (P) at (9,0) {行集 \(P\)};
+ \node[circle,draw=Teal,text=Teal,minimum size=.81cm] (U) at (4.5,.86) {\(U\)};
+ \node[circle,draw=Rust,text=Rust,minimum size=.81cm] (V) at (4.5,-.86) {\(V\)};
+ \draw[->,Teal,thick] (H) -- node[above] {\(0\)} (U);
+ \draw[->,Teal,thick] (U) -- node[above] {\(\alpha\)} (P);
+ \draw[->,Rust,thick] (P) -- node[below] {\(0\)} (V);
+ \draw[->,Rust,thick] (V) -- node[below] {\(\beta\)} (H);
+\end{tikzpicture}
+\end{center}
+原顶点间距离不变，弧数从整表规模降为 \(2|B|+2(|P|+|H|)\)。紧弧自身可行后，全表可行当且仅当下列三个量均非负。
+\[
+ D(P,H)+\alpha,\quad D(H,P)+\beta,\quad
+ D(P,P)+D(H,H)+\alpha+\beta .
+ \tag{3}
+\]
+\proof 每条松弧与经过相应辅助点的两段路等价。若有负闭走，必含简单负环。简单环对每个辅助点至多经过一次。只过 \(U\)、只过 \(V\)、两个都过，分别给出式 (3) 的三类下界。反过来，任一量为负，都可把相应紧弧最短段和松弧拼成负闭走。\fin
+\sub{从紧弧距离直接读出完整距离}
+同样枚举简单最短路中的辅助点顺序，\(d(i,j)\) 是下列五个量的最小值。
+\[
+\begin{aligned}
+ &D(i,j),\\
+ &D(i,H)+\alpha+D(P,j),\qquad D(i,P)+\beta+D(H,j),\\
+ &D(i,H)+\alpha+D(P,P)+\beta+D(H,j),\\
+ &D(i,P)+\beta+D(H,H)+\alpha+D(P,j).
+\end{aligned}\tag{4}
+\]
+拼接的走法允许重复顶点，无负环时可消去重复部分。即使观测图有许多分量，最优证书也至多需要两次借助整表松弧。
+\sub{数据需要多大的偏离上限}
+在未压缩图上每条弧权形如 \(c_a+\eta\)。故最小相容半径为
+\(\eta_{\min}(B)=\max\{0,\max_Q(-\sum_{a\in Q} c_a)/|Q|\}\)，其中 \(Q\) 遍历简单有向环。须另检正常报告的概率范围。该式同时给出半径不足的具体证据。
+
+\leaf{手算例}{04}{两行时，一个行差就够了}
+设两行为 \(A,B\)，目标为 \(Az\)。仍用每格的区间 \([\ell_e,r_e]\)，其中被忽略格也用 \([0,1]\)。令 \(\Delta=x_A-x_B\)。逐列消去列势后，其他列对它的限制为
+\[
+ l=\max_{j\ne z}(\ell_{Aj}-r_{Bj}-2\eta),\qquad
+ u=\min_{j\ne z}(r_{Aj}-\ell_{Bj}+2\eta).
+\]
+列集合为空时相应端点取 \(-\infty,+\infty\)。先检 \(l\le u\)，再计算
+\[
+ \boxed{\quad L=\max(0,\ell_{Bz}+l-2\eta),\quad
+ U=\min(1,r_{Bz}+u+2\eta).\quad}
+ \tag{5}
+\]
+若 \(L>U\) 则不相容。其余情形下这就是锐区间。给定 \(\Delta\)，每列只需两个加法部分的允许区间相隔 \(\Delta\)，等价于上面的逐列范围。给定目标值后，目标列再给一个关于 \(\Delta\) 的区间，和 \([l,u]\) 相交正好得到式 (5)。列势可以逐列独立选择，因而没有遗漏的联立条件。
+\sub{三个可以直接复算的小例子}
+\tabstart
+\begin{tabular}{@{}lcccccl@{}}
+\toprule
+\rowp{例子}& \(Ax\)& \(Bx\)&\(By\)&\(\eta\)&\rowp{目标 \(Ay\)}&\rowp{决定因素}\\
+\midrule
+\code{path} & 0.65&0.40&0.30&0& \(\{0.55\}\)& 加法路径\\
+\code{path} & 0.65&0.40&0.30&0.02& \([0.47,0.63]\)& 四个偏离项\\
+\code{box} &0.95&\blank&0.80&0& \([0.75,1]\)& 另一缺格上界\\
+\code{box} &0.95&\blank&0.80&0.02& \([0.67,1]\)& 上界与偏离项\\
+\code{pin} &1&\blank&1&0& \(\{1\}\)& 边界钉住两格\\
+\bottomrule
+\end{tabular}
+\tabend
+在 \code{path} 中，\(m_{Ay}=0.65-0.40+0.30+u_{Ay}-u_{Ax}+u_{Bx}-u_{By}\)。四个符号可同时取到相应端点。在 \code{box} 中，\(\eta=0\) 给出 \(m_{Ay}+m_{Bx}=1.75\)。两格的联合可行集是一条线段。最后一例说明图上不连通也可能在特定报告下点识别。
+\sub{没有观测环也会矛盾}
+\code{span} 只有 \(Au=0.95,\ Bu=0.05,\ Cv=0.10,\ Cw=0.90\)。两个分量各自都是树。行势的跨度至少为 \(0.90-2\eta\)，列势的跨度至少为 \(0.80-2\eta\)。整表加法部分的跨度等于这两个跨度之和，必须不超过 \(1+2\eta\)。所以 \(\eta\ge7/60\)。
+
+弧序列 \(A\to u\to B\to v\to C\to w\to A\) 的权和是 \(-0.70+6\eta\)，其中两条为松弧。在 \(\eta=7/60\) 处，式 (5) 的两行简化已不适用，但定理 1 给出 \(m_{Av}\in[13/30,2/3]\)，复算包保存两张可达整表。这也证明 \(7/60\) 恰是最小半径。
+
+\leaf{多分量}{05}{纯加法下的分量平移公式}
+当 \(\eta=0\) 时，在每个有边分量上，从一个顶点开始沿生成树递推 \(a,b\)。非树边的等式成立，当且仅当相应基本环的交替和为零。若此检验通过，分量内剩余自由度只有一个平移。下面把分量之间的耦合降到一个公共标量。
+\sub{命题 3　存在整表的充要条件}
+第 \(i\) 个有边分量选取规范 \(\min a=0\)，记本地参数为 \(a^0,b^0\)，并设
+\[
+ r_i=\max a^0,\quad l_i=\min b^0,\quad v_i=\max b^0,\quad
+ q_i=v_i-l_i,\quad R_*=\max_i r_i,\quad Q_*=\max_i q_i .
+\]
+若至少有一条边，则在观测环检验通过后，整表存在当且仅当
+\[
+ l_i\ge0,\quad r_i+v_i\le1\quad(\text{每个 }i),\qquad R_*+Q_*\le1 .
+ \tag{6}
+\]
+\proof 任一整表可整体平移到最小行效应为零。记最大行效应为 \(R\)，则所有列效应都在 \([0,1-R]\)。这给出必要性。反过来任选 \(R\in[R_*,1-Q_*]\)，各分量取
+\[
+ a=a^0+\delta_i,\quad b=b^0-\delta_i,\qquad
+ \max(0,R-1+v_i)\le\delta_i\le\min(l_i,R-r_i).
+ \tag{7}
+\]
+式 (6) 保证各区间非空，且行效应都在 \([0,R]\)，列效应都在 \([0,1-R]\)。孤立行、孤立列可分别在这两个区间内任取。不要求选定的 \(R\) 恰被达到。无任何观测时，取常数表即可达到每个目标值。\fin
+\sub{不同分量的缺格可以显式计算}
+对 \(i\ne j\)，定义
+\[
+ M_{ij}=\min\{l_i,\ 1-r_i-v_j,\ 1-Q_*-r_i,\ l_i+1-v_j-R_*\}.
+ \tag{8}
+\]
+若行 \(p\) 属于 \(i\)，列 \(h\) 属于 \(j\)，则 \(m_{ph}\) 的锐区间为
+\[
+ \big[a_p^0+b_h^0-M_{ji},\quad a_p^0+b_h^0+M_{ij}\big].
+\]
+事实上，给定 \(R\)，\(\delta_i-\delta_j\) 的最大值为 \(\min(l_i,R-r_i)-\max(0,R-1+v_j)\)。展开即四个上界的最小值。对所有允许的 \(R\) 取最大得到式 (8)，因为要达到 \(M=M_{ij}\) 只需
+\[
+ \max(R_*,M+r_i)\le R\le \min(1-Q_*,l_i+1-v_j-M).
+\]
+两端次序由式 (6)、(8) 保证，特别是 \(2M\le l_i+1-r_i-v_j\)。反向同理。同分量的目标值直接等于 \(a_p^0+b_h^0\)，不需要也不能独立选择两次平移。
+\note{当目标含孤立顶点时，直接用式 (7) 的公共范围或定理 1。不能给每个分量任意加常数后只裁剪目标格。}
+
+\leaf{多分量}{06}{第三个分量怎样收紧目标区间}
+\code{three} 是一张 \(5\times6\) 人工表。圆点为未报告的格，目标为 \(Aw\)。图有三个有边分量，第三个分量与目标两个端点都不直接相邻。
+\tabstart
+\begin{tabular}{@{}c cc cc cc l@{}}
+\toprule
+ & \(u\)&\(v\)&\(w\)&\(x\)&\(z\)&\(t'\)&\rowp{分量}\\
+\midrule
+\(A\)&0.55&0.65&\what&\blank&\blank&\blank& I\\
+\(B\)&0.35&0.45&\blank&\blank&\blank&\blank& I\\
+\(C\)&\blank&\blank&0.60&0.50&\blank&\blank& II\\
+\(D\)&\blank&\blank&0.50&0.40&\blank&\blank& II\\
+\(E'\)&\blank&\blank&\blank&\blank&0.10&0.85& III\\
+\bottomrule
+\end{tabular}
+\tabend
+\note{本页用 \(E'\)、\(t'\) 表示代码中的行 \code{E} 和列 \code{t}，以免和观测集、目标符号混淆。}
+\sub{第一种验算　分量平移}
+局部行效应依次为 \((0.20,0),(0.10,0),(0)\)，局部列效应为 \((0.35,0.45),(0.50,0.40),(0.10,0.85)\)。在 \(\eta=0\) 下，
+\(m_{Aw}=0.70+\delta_1-\delta_2\)。
+只保留前两个分量的子表 \code{two}，式 (8) 给出 \(\delta_1-\delta_2\in[-0.40,0.30]\)。
+
+加入第三分量，\(Q_*=0.75\)，所以 \(R\in[0.20,0.25]\)。在 \(R=0.25\) 处，三个平移的允许区间分别是 \([0,0.05],[0,0.15],\{0.10\}\)。取 \((0,0.15,0.10)\) 和 \((0.05,0,0.10)\) 即达两端。更小的 \(R\) 不能扩大范围。
+\sub{第二种验算　两条有向路径}
+在全表差分图中，反向下界路径是
+\[
+ A\to u\to B\to z\to E'\to t'\to C\to w ,
+\]
+其权为 \(-0.55+0.35+0+0.10-0.85+1-0.60+7\eta=-0.55+7\eta\)。上界路径 \(w\to D\to z\to E'\to t'\to A\) 权为 \(0.50+0+0.10-0.85+1+5\eta=0.75+5\eta\)。各加一次目标偏离，得到 \(0.55-8\eta\le m_{Aw}\le0.75+6\eta\)。
+\tabstart
+\begin{tabular}{@{}llll@{}}
+\toprule
+\rowp{格集}&\rowp{纯加法}&\(\eta=0.01\)&\rowp{端点核验}\\
+\midrule
+仅 I、II &\([0.30,1]\)&\([0.24,1]\)&\code{two}\\
+全部三个分量 &\([0.55,0.75]\)&\([0.47,0.81]\)&\code{three}\\
+全部，允许一处污染 &\([0.30,1]\)&\([0.24,1]\)&可忽略第三分量的一格\\
+\bottomrule
+\end{tabular}
+\tabend
+两条路径在表列出的无污染半径上都有等值的原问题证书。由两个半径的见证凸插值，还可知全表的两条仿射界在 \(0\le\eta\le0.01\) 上始终取到。
+
+\leaf{任意污染}{07}{从负环到精确改动集}
+对允许忽略的格集 \(S\subseteq E,\ |S|\le s\)，用 \(B=E\setminus S\) 求定理 1 的区间 \(I(S)\)，矛盾时置空。所有被忽略的报告仍对应真表中的格，保留松弧。
+\res{定理 4}{\(\displaystyle \calI_s(y)=\bigcup_{S\subseteq E,\ |S|\le s} I(S).\)
+任一可行分支的见证只可能在 \(S\) 中改动，任一真实解释又必落在以其实际改动集为忽略集的分支中。因此这个并集逐点精确。}
+\sub{为何负环给出组合证书}
+始终保留所有松弧，把正常格的两条紧弧打上同一格名。对原图中每个负简单环，收集环上用到的紧弧格名，组成一个集合。每个越界报告再单列一个单元素集合。可行忽略集恰好是这些集合的击中集，即与每个集合均有交集。因为忽略一格只会删掉它的紧弧，不会新增负环。仅用松弧不可能形成负环。
+ 
+因此，可先找任一矛盾环，再只对其涉及的紧弧格名逐一分支。若当前分支可行但还剩预算，为求\key{全部区间}仍须考虑可行超集。只求可行性或最小污染数时才可直接停止扩展。任意 \(q\) 个紧弧格名互不相交的矛盾给出至少 \(q\) 个改动的下界。允许半径未知时，在所有 \(|S|\le s\) 上最小化第 4 页的 \(\eta_{\min}(E\setminus S)\) 即可。
+
+\sub{忽略不等于数值发生改变}
+若 \(\calI_s(y)\ne\varnothing\)，存在以下完全有限的定位方法。对每个可行 \(S\) 和 \(e\in S\)，在同一分支把 \(e\) 当作目标，计算它的真值范围 \(J_e(S)\)。则
+\[
+ S\ \text{恰可作为实际改动集}
+ \quad\Longleftrightarrow\quad
+ J_e(S)\ne\{y_e\}\quad\text{对所有 }e\in S .
+ \tag{9}
+\]
+\proof 必要性直接成立。充分性可逐格构造。先保留一份可行表，若新格仍等于报告，便向一份该格不同的见证作微小正比例的凸组合。已改的有限个格在足够小的扰动下仍不同。重复到全部改动为止。\fin
+
+枚举通过式 (9) 的集合，交集给出必改格，并集给出可能改动的格。恰有一个集合时实际改动集唯一。若只关心必改格，可直接对全部可行忽略集求交，因为每个可行忽略集都包含至少一个实际改动集。
+以第 7 页 \code{three} 的纯加法情形为例。忽略 \(Au\) 后其余三格仍强制 \(m_{Au}=0.55\)，所以可以忽略它，却不能把它认定为实际改动格。预算为一时，实际支持仅有空集、\(\{E'z\}\)、\(\{E't'\}\)。
+
+\caution{计算边界}{直接枚举至多需要 \(\sum_{j=0}^{\min(s,|E|)}\binom{|E|}{j}\) 个分支。固定 \(s\) 时这是多项式数量。实际识别集应合并相交或相接的闭区间，不能只报告总跨度。}
+
+\leaf{任意污染}{08}{一张表有空隙，另一张能定位}
+\sub{两行的四环只说明有冲突}
+在 \code{gap} 中取 \(s=1\)，目标为 \(Az\)。列 \(x\) 和 \(y\) 给出的行差分别为 \(-0.10\) 与 \(0.40\)，各自容许误差 \(2\eta\)。所以不忽略任何格至少需要 \(\eta=0.125\)。
+\tabstart
+\begin{tabular}{@{}cccc@{\hspace{14mm}}ll@{}}
+\toprule
+ & \(x\)&\(y\)&\(z\)&\rowp{可行的单格改动}&\rowp{在 \(\eta=0.01\) 下}\\
+\midrule
+\(A\)&0.20&0.70&\what& \(Ay\) 或 \(By\)&\([0.26,0.34]\)\\
+\(B\)&0.30&0.30&0.40& 仅 \(Ax\)&\([0.76,0.84]\)\\
+\bottomrule
+\end{tabular}
+\tabend
+\begin{center}
+\begin{tikzpicture}[x=13.4cm,y=1cm]
+ \draw[Rule,line width=1pt] (0,0)--(1,0);
+ \foreach \x in {0,0.26,0.34,0.76,0.84,1}{\draw[Slate] (\x,-.10)--(\x,.10);\node[below,font=\scriptsize,Slate] at (\x,-.11){\(\x\)};}
+ \foreach \a/\b in {.26/.34,.76/.84}{\draw[Teal,line width=4pt] (\a,0)--(\b,0);\fill[Teal] (\a,0)circle(2.3pt);\fill[Teal] (\b,0)circle(2.3pt);}
+ \draw[Rust,dashed] (.55,-.08)--(.55,.41);
+ \node[above,Rust,font=\sffamily\footnotesize] at (.55,.41) {中点 \(0.55\) 不可达};
+ \node[above,Teal,font=\sffamily\footnotesize] at (.30,.14) {保留 \(x\)};
+ \node[above,Teal,font=\sffamily\footnotesize] at (.80,.14) {保留 \(y\)};
+\end{tikzpicture}
+\end{center}
+忽略 \(Bz\) 仍有四环矛盾。若仅改 \(Bx\)，则正常列 \(y\) 与 \(Ax\) 会迫使 \(m_{Bx}\le0.20-0.70+0.30+4\eta=-0.16\)，违背概率下界。可行改动位置恰有三个。取 \(\eta=0\) 时两段缩为 \(0.30,0.80\) 两点，位置仍不唯一。
+\sub{两条矛盾环有唯一公共格}
+在 \code{locate} 中仍取 \(s=1,\eta=0.01\)。目标 \(Aw\) 正常且缺失。下表的 \(Bx\) 报告为 \(0.75\)。
+\tabstart
+\begin{tabular}{@{}ccccc@{\hspace{10mm}}l@{}}
+\toprule
+ & \(w\)&\(x\)&\(y\)&\(z\)&\rowp{人工真表的行效应}\\
+\midrule
+\(A\)&\what&0.35&0.55&0.70&\(0.05\)\\
+\(B\)&0.45&\warn{0.75}&0.50&0.65&\(0\)\\
+\(C\)&0.55&0.40&0.60&0.75&\(0.10\)\\
+\(D\)&0.40&0.25&0.45&0.60&\(-0.05\)\\
+\bottomrule
+\end{tabular}
+\tabend
+矩形 \(BC\times xy\) 和 \(BD\times xz\) 的交替和绝对值都是 \(0.45>4\eta\)，两者仅共享 \(Bx\)。所以唯一可能的改动格是 \(Bx\)。列效应 \((0.45,0.30,0.50,0.65)\) 与表右行效应使 \(Bx=0.30\)，并匹配所有其余报告，证明该分支可行。
+
+正常路径给出的中心为 \(0.55-0.50+0.45=0.50\)。定理 1 给出锐区间 \([0.46,0.54]\)，两端均有证书。知道改动位置并不等于知道正常缺格的精确值。
+
+\sub{不依赖程序的端点构造}
+对上述四行表，取列 \(w\) 的势变化为零，其他列势变化为 \(2\eta\)，行 \(A\) 的势变化为 \(3\eta\)，其余行势变化为 \(\eta\)。每条正常观测边的加法部分只变动 \(\pm\eta\)，以相反的偏离量抵消。目标格再取偏离 \(+\eta\)，就得到 \(0.54\)。整体反转变化和偏离的符号就得到 \(0.46\)。两次构造里的 \(Bx\) 取对应加法值，均与 \(0.75\) 不同。
+
+\leaf{统一保证}{09}{删边后的最长绕行决定最坏直径}
+写 \(\rho_G(p,h)\) 为观测图中两端间的最短边数，断开时取 \(\infty\)。设
+\[
+ D_r(G,t)=\max_{F\subseteq E,\ |F|\le r}\rho_{G-F}(p_0,h_0),\qquad
+ W_s=\sup_{y:\calI_s(y)\ne\varnothing}\diam\calI_s(y).
+\]
+这里的最短路使用无向、无权的\key{观测图}，与第 3 页已知数值时的有向差分图不同。
+\res{定理 5　统一锐界}{\(\displaystyle
+ W_s=
+ \begin{cases}
+  \min\{1,\,2\eta(1+D_{2s}(G,t))\},&D_{2s}<\infty,\\
+  1,&D_{2s}=\infty .
+ \end{cases}\)
+\par 第二行包括 \(\eta=0\)。上确界可以取到，且只需 \([0,1]\) 内的报告。}
+\sub{上界与逐格误差推广}
+允许各格半径为 \(\eta_e\)。任取两个相容解释，其改动集之并记为 \(F\)，故 \(|F|\le2s\)。令 \(\Delta=x^+-x^-\)。在 \(E\setminus F\) 上两份真值相同，因此 \(|\Delta_p-\Delta_h|\le2\eta_e\)。其余格利用概率范围得到 \(|\Delta_p-\Delta_h|\le1+2\eta_e\)。
+
+在完整无向二部图上给每格长度 \(w_e=2\eta_e+\mathbf1\{e\notin E\setminus F\}\)。记其两端距离为 \(d_F^w\)。沿任意路径相加即得
+\[
+ W_s=\max_{|F|\le2s}\min\{1,\ d_F^w(p_0,h_0)+2\eta_t\}.
+ \tag{10}
+\]
+目前已证右侧是上界。若半径相同，任何使用松边的路径长都至少为一，截断后只需考虑共同正常边，得到定理所列两种情况。
+\sub{下界构造}
+固定任一 \(F\)，令 \(g_i=d_F^w(h_0,i)\)，取 \(x_i^\pm=\tfrac12\mathbf1\{i\in P\}\pm g_i/2\)。对每格有 \(z_e^\pm=\tfrac12\pm(g_p-g_h)/2\)。共同正常格的两份真值都取 \(1/2\)。其他非目标格将各自 \(z_e^\pm\) 裁入 \([0,1]\)。三角不等式保证偏离不超过 \(\eta_e\)。目标取
+\[
+ m_t^+=\clip_{[0,1]}(z_t^++\eta_t),\qquad
+ m_t^-=\clip_{[0,1]}(z_t^--\eta_t).
+\]
+二者之差恰等于式 (10) 中的截断值。把 \(F\) 分成大小各不超过 \(s\) 的两份，一份报告正表值，另一份报告负表值。这一份共同报告与两张真表均相容，完成证明。\fin
+
+\key{决策含义}\quad 绝对损失下，给定报告取两极值中点的最坏误差恰为直径的一半，任何估计至少在一端承受此误差。因此统一极小极大误差为 \(W_s/2\)。此处允许输出任意实数，若要求输出必须是可行真值，中点可能落在空隙中。
+
+\leaf{统一保证}{10}{割控制恢复，环提供一致性检验}
+令 \(\lambda_t\) 为使目标两端断开的最少观测边数，已断开则为零。令 \(\lambda_{\rm in}\) 为所有有边分量内部非平凡割大小的最小值，空族取无穷。以下“检测”指判断报告是否与零改动相容，“定位”指恢复实际改动集。
+\sub{推论 6　纯加法的精确门槛}
+\tabstart
+\begin{tabular}{@{}p{79mm}p{74mm}@{}}
+\toprule
+\rowp{对所有合法真表和至多 \(s\) 处改动}&\rowp{充要条件，\(\eta=0\)}\\
+\midrule
+恢复指定缺格 \(m_t\)& \(\lambda_t\ge2s+1\)\\
+检测每个非空改动集 & \(\lambda_{\rm in}\ge s+1\)\\
+恢复所有已报格的真值并定位改动 & \(\lambda_{\rm in}\ge2s+1\)\\
+恢复整张表，含跨分量目标 & 图连通且全局最小割至少 \(2s+1\)\\
+已知至多 \(s\) 条应忽略的边，恢复目标 & \(\lambda_t\ge s+1\)\\
+\bottomrule
+\end{tabular}
+\tabend
+\proof 指定目标由定理 5 立即得到。已知忽略位置时两份解释共享同一个忽略集，只需防止 \(s\) 条边断开两端。若两份加法真表在某个分量的观测值不同，势之差在该分量上不恒定。取一个介于两个不同值之间的水平作割，所有跨割边的值都不同。因此两份不同的分量报告至少相差 \(\lambda_{\rm in}\) 个格。
+
+反过来，以全表 \(1/2\) 为底，把某个割一侧所有势同时增加 \(\varepsilon\in(0,1/2]\)。变化只落在跨割格，整表仍合法。若该割至多有 \(s\) 条观测边，改动可直接变成另一份无污染报告。若有至多 \(2s\) 条，把差异分成两份拼接成共同报告，就得到两个不同的实际改动集。对不连通图，平移一个分量可在不改观测的情况下改变跨分量格。\fin
+\sub{一条无需枚举的恢复途径}
+对 \(E\) 上的报告求无约束最小绝对偏差估计 \(\widehat x\in\arg\min_x\sum_{ph\in E}|y_{ph}-x_p+x_h|\)。若 \(\lambda_t>2s\)，任一最优解满足
+\[
+ |(\widehat x_{p_0}-\widehat x_{h_0})-m_t|\le |P\sqcup H|\,\eta .
+ \tag{11}
+\]
+令 \(v=\widehat x-x^{\rm true}\)。每条正常边允许从 \(i\) 走到 \(j\) 当 \(v_j-v_i\le\eta\)。从两端中 \(v\) 较小者出发。若较大者不可达，所有跨出可达集的正常边都上升超过 \(\eta\)。微量提高可达集的估计势，每条正常跨边损失都下降相同量，而污染边增加不超过同量。正常跨边严格占多数，矛盾。故存在至多 \(|P\sqcup H|-1\) 步的允许路径，再计目标自身偏离即得式 (11)。特别地，\(\eta=0\) 时它精确恢复目标。
+\note{环的交替和在纯加法下为零，长度 \(r\) 的正常环在有界偏离时绝对值至多 \(r\eta\)。桥不在任何环上。观测环检验不能替代第 4 页的整表检验。}
+
+\leaf{统一保证}{11}{有偏离时，改动多大才能定位}
+\compactbody
+只要 \(\eta>0\)、\(s\ge1\) 且有观测格，就不能统一定位任意小的改变。在常数 \(1/2\) 表中，让一格的真值改变不超过 \(\min(\eta,1/2)\)，同一份原报告既可解释为无改动，也可解释为此格被改回。给定报告仍可用式 (9) 精确判断。
+\sub{单格的可辨幅度}
+若一个解释改动 \(e\)，另一个保留 \(e\)，共同正常格至多再少 \(2s-1\) 条。将 \(e\) 当作目标，记 \(D=D_{2s-1}(G-e,e)\)。该格可能被另一解释掩盖的改动幅度至多为
+\[
+ B_e=\begin{cases}\min(1,2\eta(1+D)),&D<\infty,\\1,&D=\infty.\end{cases}
+\]
+这是\key{单格}锐界。按定理 5 的构造把其余去掉的边分入两个解释，给改动 \(e\) 的一方至多 \(s-1\) 条，另一方至多 \(s\) 条，令 \(y_e\) 为另一方的真值即可。若只与零改动解释比较，换成 \(D_{s-1}\)。界为零表示不能掩盖正幅度。
+\sub{命题 7　所有改动都至少为 \(\gamma>0\) 时的精确判据}
+这里先允许任意实数报告，幅度为 \(|y_e-m_e|\)。枚举两解释共同改动集 \(J\) 和恰有一方改动的集合 \(F\)。它们不交，\(0\le |J|<s,\ 1\le |F|\le2(s-|J|)\)。后一个条件正好允许把 \(F\) 分给两方。用式 (10) 的双向长度，但把删去的集合换为 \(J\cup F\)。
+
+对每个 \(e\in F\) 任选一个方向 \(i\to j\)，增加权为 \(-g\) 的要求弧，即要求 \(\Delta_i-\Delta_j\ge g\)。固定方向后定义
+\[
+ g_*=\min_{Q:\,n_Q>0}
+ \frac{\text{环 }Q\text{ 上所有原长度之和}}{n_Q},
+ \qquad
+ \Gamma_s=\max_{J,F,\text{方向}}\min(1,2\eta+g_*).
+ \tag{12}
+\]
+\(Q\) 遍历简单有向环，\(n_Q\) 是要求弧数。无可枚举模式时取 \(\Gamma_s=0\)。则\key{所有实际改动集都唯一可辨，当且仅当 \(\gamma>\Gamma_s\)}。只问检测时令 \(J=\varnothing,\ 1\le |F|\le s\)。
+
+\proof 若存在两个改动集，\(F\) 中每格的两份真值至少相差 \(\gamma\)，故 \(\gamma\le1\)，且势差的绝对值至少为 \(g=\max(0,\gamma-2\eta)\)。按实际符号选方向。负环判据恰为 \(g\le g_*\)。反之，用可行的 \(\Delta\) 取中心对称势 \(x_i^\pm=\mathbf1\{i\in P\}/2\pm\Delta_i/2\)。在 \(F\) 上沿每格差值方向各向外推 \(\eta\) 后裁入概率范围，零差按所选方向推，间距为 \(\min(1,|\Delta_p-\Delta_h|+2\eta)\)。报告取未改动一方的值。共同正常格均取 \(1/2\)，\(J\) 中按第 10 页裁剪真值并报告 \(1+\gamma\)，两方都达到门槛。\fin
+
+\caution{若报告必须是概率}{式 (12) 仍给出充分的唯一性门槛。精确版本可枚举两实际支持及每个非零误差的符号，用两套原模型变量、同一份 \(0\le y\le1\)，对正常格设等式，对改动设 \(\pm(y_e-m_e)\ge\gamma\)，最大化 \(\gamma\)。取不同支持的最大值即可。若 \(s=1\)，不同支持无公共改动，式 (12) 仍精确。}
+
+\sub{两张小图对照}
+在 \(\eta=0.01,s=1\) 下，完整的 \(2\times2\) 观测图和完整的 \(3\times3\) 观测图检测门槛同为 \(0.08\)，而定位门槛分别为 \(1\) 与 \(0.08\)。前者切断同一行的两边即可拼出两种支持。后者去掉任意一格后仍有两条不共边的三步替代路径，再去一格也至少保留一条。因此单格界给出上界，单格与零改动的对照即达到它。故 \(\gamma>\Gamma_s\) 的严格不等号不能改为大于等于。
+
+\leaf{最少新增组合}{12}{任意候选集下的严格下界与精确解}
+指定边连通度门槛 \(k\ge1\)。例如纯加法、未知至多 \(s\) 个改动时，单目标恢复取 \(k=2s+1\)。令 \(\partial_A U\) 表示集合 \(A\) 中恰有一个端点在 \(U\) 的边。单目标只枚举分开 \(p_0,h_0\) 的割，全图则枚举所有非平凡割。记所用割族为 \(\mathcal U\)。
+\sub{有限候选格的精确整数规划}
+定义 \(b_U=(k-|\partial_E U|)_+\)，其中 \((z)_+=\max(z,0)\)。每个候选格的选择变量 \(q_e\in\{0,1\}\)。所需最少组合数恰为
+\[
+ \min\sum_{e\in C}q_e,\qquad
+ \sum_{e\in\partial_C U}q_e\ge b_U \quad(U\in\mathcal U).
+ \tag{13}
+\]
+这是割条件的逐项展开。若有一割满足 \(|\partial_C U|<b_U\)，则无解。否则全选即为可行上界。对任意 \(\pi_U\ge0\)，若每个候选格跨越的所有割之权和至多一，则 \(\lceil\sum_U b_U\pi_U\rceil\) 是下界。把各割不等式相加即可核验。允许同一候选格在多割中重复计数而不扣重会高估下界。
+
+全图还至少需要 \(c(G)-1\) 格，其中 \(c(G)\) 计入孤立点。每条边分别只增加一个行度和一个列度，因此下式同样是全图下界。
+\[
+ \max\left\{\sum_{p\in P}(k-\deg p)_+,\ \sum_{h\in H}(k-\deg h)_+\right\}.
+\]
+单目标则至少需要 \(\max\{(k-\lambda_t)_+,(k-\deg p_0)_++(k-\deg h_0)_+\}\) 格。后两项可相加，因为目标不可选，没有候选格同时增加这两个端点的度。
+\sub{命题 8　单目标化为最小费用流}
+在 \(E\cup C\) 中，每条边容量一，已观测边费用零，候选边费用一。送 \(k\) 单位整数流从 \(p_0\) 到 \(h_0\) 的最小费用，等于式 (13) 的单目标最优值。
+
+\proof 将无向边拆为两个方向。若同时使用正反两向，把相反流量抵消，不增加费用。单位容量的增广法在整数流上运行，无法继续增广时，可达集构成等值割。因此割约束等价于存在 \(k\) 条边不交路径。任一可行增补都能从中抽出这些路径，费用至多为新增数。反过来，把整数流分解为路径并去环，选用到的候选格就够了。逐次在残量图上按最小费用增广可得整数最优流 [2,3]。\fin
+\note{多目标共享候选格时，可令 \(\mathcal U\) 为各目标割族之并。逐目标的最优值最大者是下界，逐目标方案的并集是上界。不能把多个单目标的费用直接相加当作必要值。}
+
+\sub{一个候选受限的极小例}
+令 \(E=\{Ax,Bx,Cy,Dy,Dw\}\)，目标为 \(Aw\)，候选只有 \(Bz,Cz\)。两个候选都要选，才能由 \(A-x-B-z-C-y-D-w\) 连通。若新增候选 \(By\)，一格已足够。若去掉 \(Cz\) 且没有 \(By\)，则无解。原图的分量数和环数在这三种情形下完全相同。
+
+\leaf{最少新增组合}{13}{控制宽度需要击中所有短路径}
+设 \(0<\eta,\ 0\le\varepsilon<1\)，要求 \(W_s\le\varepsilon\)。定理 5 等价于
+\[
+ D_{2s}(G,t)\le L,\qquad L=\left\lfloor\frac{\varepsilon}{2\eta}-1\right\rfloor .
+ \tag{14}
+\]
+目标未观测，所有路径均为奇数长度且至少有三条边。因此 \(L<3\) 时即使补齐其余所有格也不行。令 \(\tau_L\) 为击中所有长度至多 \(L\) 的目标路径所需的最少边数，\(\nu_L\) 为其中能选出的最多边不交路径数。无路径时二者为零。精确条件是 \(\tau_L\ge2s+1\)，而 \(\nu_L\ge2s+1\) 总是充分。
+\sub{三步时可精确匹配}
+任意三步路径都是 \(p_0\to h\to p\to h_0\)。将所有可用边按此顺序定向，得到分层图。整数最大流等于最小割，因此 \(\nu_3=\tau_3\)。最少新增数是一个大小 \(k=2s+1\) 的二部匹配的最小费用。对每个可用的中间组合 \(ph\)，要求三格都在 \(E\cup C\)，费用为其中候选格的个数。匹配不重复行、列，所以对应路径不共边，费用没有重复。
+\sub{五步反例　路径数与击中数的差距}
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=.73cm,every node/.style={font=\sffamily\small}]
+ \foreach \a/\i/\j in {A/0/0,x/3/0,B/6/0,w/9/0,y/.75/1.45,C/2.25/1.45,D/3.75/1.45,z/5.25/1.45,u/6.75/1.45,E/8.25/1.45,v/3/-1.4,F/6/-1.4}{\coordinate (\a) at (\i,\j);}
+ \draw[Teal,line width=1.3pt] (A)--(x)--(B)--(w);
+ \draw[Slate,line width=.85pt] (A)--(y)--(C)--(x)--(D)--(z)--(B)--(u)--(E)--(w);
+ \draw[Rust,line width=1.1pt] (A)--(v)--(F)--(w);
+ \foreach \a in {A,B,C,D,E,F}{\node[fill=Deep,circle,inner sep=0pt,minimum size=15pt,text=white] at (\a) {\a};}
+ \foreach \a in {x,y,z,u,v,w}{\node[draw=Teal,fill=white,minimum size=15pt,inner sep=0pt,text=Teal] at (\a) {\a};}
+\end{tikzpicture}
+\end{center}
+图中每个圆点为行、方点为列。主路径 \(A-x-B-w\) 的每段都有一条三边绕路，下面另有独立路径 \(A-v-F-w\)。主路径部分的五步以内走法至多绕一段，任意两条这样的路径至少共享一条原段。击中它们需两条边，两条不同原段足够。再计下方路径，故 \(\nu_5=2,\tau_5=3\)。只有两条三步路径，故 \(D_2=5\)。当 \(\eta=0.01,s=1\)，最坏宽度是 \(0.12\)。只加 \(Ey\) 就有第三条不共边的三步路径 \(A-y-E-w\)，宽度降至 \(0.08\)，零格做不到。
+\note{一般 \(L\) 的精确有限算法可按新增数递增枚举 \(C\) 的子集，对每个子集枚举至多 \(2s\) 个失效格并做广度优先搜索。也可逐一要求每个失效情形下至少一条完整的短路可选。限长割和路径打包的区别见 [4]。}
+
+\sub{一般限长问题也有精确的整数规划}
+令 \(U=E\cup C\)，\(\mathcal P_L\) 为 \(U\) 中所有长度至多 \(L\) 的简单目标路径。对 \(e\in C\) 用 \(q_e\) 表示选择，对每条路径 \(P'\) 用二元变量 \(z_{P'}\) 表示选用，最小化 \(\sum q_e\)，约束为
+\[
+ z_{P'}\le q_e\ (e\in P'\cap C),\qquad
+ \sum_{P'\cap F=\varnothing} z_{P'}\ge1\quad(F\subseteq U,\ |F|\le2s).
+\]
+每个失效集合都有一条已选且完好的路径正是式 (14)。允许枚举尚未选择的边作为失效边不会强化条件，因为它们本来就不在任何选用路径中。该模型有限，但约束与变量都可能很多。
+
+\leaf{全图增补}{14}{一类二部森林恰好达到列度数下界}
+\res{定理 9}{设观测图是森林，\(n=|P|\ge2,\ m=|H|\ge2n-1\)，允许孤立点。除一个保留缺格外所有未观测组合都可选。对 \(2\le k\le n-1\)，使全图达到 \(k\) 边连通的最小新增数恰为
+\[
+ \boxed{\qquad A_k=\sum_{h\in H}(k-\deg_G h)_+ .\qquad}
+ \tag{15}
+\]
+\(k=1\) 时答案为 \(c(G)-1\)。保留目标使该列度至多 \(n-1\)，故 \(k\ge n\) 无解。}
+\sub{证明的共同步骤}
+下界来自每个列顶点的单点割。把原度至少二的列称为高列，其余称为低列。每个高列任选两个已有行邻点，用一条带列名的边连这两行。所得行图是森林，重边也不可能，否则沿不同列可在原图中还原出环。因此高列数 \(q\le n-1\)。
+
+当行被割成两部分时，若某列在两侧都有关联行，则无论该列顶点放在哪侧，至少贡献一条跨割边。若所有行都在同侧，只要每列最终度至少 \(k\)，任何非平凡割都至少有 \(k\) 条边。以下构造保证行被分开时也足够。
+\sub{情形一　\(k\ge3\)}
+取 \(n\) 个低列。若保留目标的列为低列，务必选上它。把 \(n\) 行环形排列，在所选列中一列分配一个由 \(k-1\) 个连续行组成的窗口，每个起点恰用一次。目标所在列分配一个不含目标行的窗口。这些列原来至多有一条边，加入窗口所需的边后度数至多 \(k\)。
+
+对任一非平凡的行划分，至少有 \(k-1\) 个窗口同时遇到两侧。令 \(r=k-1\ge2\)，同色连续段长为 \(l\) 时，贡献 \((l-r+1)_+\) 个单色窗口。若只有一个长段，其长度至多 \(n-1\)，若至少两个长段，单色窗口总数至多 \(n-2(r-1)\)。两种上界均不超过 \(n-r\)。
+
+其余至少 \(n-1\) 列包含所有高列。用其中的低列给行森林补成生成树，每列可指定任意两个行邻点，再容纳原有的一条边。树对每个行割另贡献一列。最后把每列不足 \(k\) 的度数补足，始终可避开目标，达到下界。
+\sub{情形二　\(k=2\) 以及连通性}
+先保留目标所在的整列不用。余下至少 \(2n-2\) 列。高列行森林可用低列补为行生成树。低列若已有一个邻点，从该点连到另一分量即可。余下至少 \(n-1\) 个低列，对每条树边各用一列横跨删去该边的基本割，仍可保留原邻点。所得行图连通且每条树边都在环上，其余边也在环上，所以任意行割至少跨两列。补齐所有列的度即得式 (15)。\(k=1\) 时完整候选图连通，缩并原分量后取一棵生成树即可。\fin
+
+\leaf{条件推论}{15}{历史形状能推出怎样的全图界}
+\caution{仅作条件推理}{假设一张简单二部图有 18 行、35 列、43 条边、10 个连通分量、32 个度为一的顶点。没有原始边表，以下推论不确认这些计数。假设除一个保留目标外所有缺格均可选。}
+独立环数为 \(43-(18+35)+10=0\)，所以图是森林。记 \(i\) 为孤立列数，\(q\) 为度至少二的列数，令高列的超出度数 \(r_j=\deg(h_j)-1\)。计数恒等式给出
+\[
+ \sum_{j=1}^q r_j=8+i,\quad
+ L_H=35-i-q,\quad L_P=i+q-3,\quad
+ A_k=35k-43+\sum_{j=1}^q (r_j-k+1)_+ .
+ \tag{16}
+\]
+最后一式适用 \(2\le k\le17\)。已有分量要全部连通只需九格。
+\sub{定理 10　仅凭这些计数的锐界}
+没有孤立标签时 \(i=0,\ 3\le q\le8\)。正整数 \(r_j\) 总和为 8。把多出的单位集中到同一列，凸函数和不减，极端分配为 \((6,1,1)\)。允许孤立标签时，有边分量至少一个，故 \(i\le9\)，超出度数总和至多 17。于是
+\[
+ 35k-43\le A_k\le 35k-43+
+ \begin{cases}
+ (7-k)_+,&\text{无孤立标签},\\
+ (18-k)_+,&\text{允许孤立标签}.
+ \end{cases}
+ \tag{17}
+\]
+\tabstart
+\begin{tabular}{@{}clll@{}}
+\toprule
+\rowp{门槛}&\rowp{纯加法下的全图目标}&\rowp{无孤立标签}&\rowp{允许孤立标签}\\
+\midrule
+\(k=1\)&连通并恢复整表&9&9\\
+\(k=2\)&连通且无桥，检测一处改动&27--32&27--43\\
+\(k=3\)&纠正并定位一处，恢复整表&62--66&62--77\\
+\(k=5\)&纠正并定位两处，恢复整表&132--134&132--145\\
+\(k=17\)&纠正并定位八处，恢复整表&552&552--553\\
+\bottomrule
+\end{tabular}
+\tabend
+\sub{三个端点构造}
+\key{下界}\quad 用八列分别连接 \(P_1P_2,\ldots,P_8P_9\)。其余 27 个叶列给前九行各一个，给 \(P_{10}\) 至 \(P_{14}\) 各一个，给 \(P_{15}\) 至 \(P_{18}\) 各两个，剩余五个给 \(P_1\)。恰有五个叶行。
+
+\key{无孤立上界}\quad 一列连接 \(P_1\) 至 \(P_7\)，两列分别连接 \(P_7P_8,P_8P_9\)。32 个叶列给前九行各一个，给后九行各两个，余五个给 \(P_1\)。叶行数为零。
+
+\key{允许孤立上界}\quad 一列连接全部 18 行，九列孤立。余 25 个叶列给前十一行各一个，另十四个给 \(P_1\)。恰有七个叶行。三例均满足所设全部计数，并对每个 \(k\) 同时取到对应边界。
+
+\leaf{条件推论}{16}{只保护一个目标时，预算小得多}
+保持上一页的计数与候选假设，记 \(A^{\rm loc}\) 为使指定未观测目标两端至少三边连通的最少新增数，记 \(A^{(3)}\) 为保证三条边不交的三步路径的最少新增数。后者同时保证 \(s=1,\eta>0\) 时最坏直径达到保留缺格所允许的最小值 \(\min(1,8\eta)\)。
+\res{命题 11　两种要求的端点都可达}{无孤立标签时 \(2\le A^{\rm loc}\le A^{(3)}\le5\)。允许孤立标签时 \(2\le A^{\rm loc}\le A^{(3)}\le6\)。这里是跨图和目标位置的范围，同一图上两个预算可以不同。}
+\sub{下界与无孤立上界}
+森林两点原先至多有一条边不交路径，每条新增边使最小割至多增加一，故至少两格。取第 16 页无孤立上界的森林，令目标为 \(P_8\) 与首列。经过第二列和 \(P_7\) 已有三步路径。令第三列新连 \(P_1\)，另令 \(P_8\) 的叶列新连 \(P_2\)，得到另外两条边不交的三步路径。
+
+若没有孤立点，先在目标两端各取一个邻点。连接这两个邻点至多花一格，得到第一条三步路径。从未涉及的至少八个分量中取两个分量，各取一条边作中段，每条中段只需两格接到目标两端，合计至多五格。
+
+在第 16 页下界森林取 \(P_{10}\) 和 \(P_{11}\) 的唯一邻列为目标。两端各属于一个单边分量。每个分量的割至少要添三格，两割能共用的新增格至多一个，因为另一个跨两分量的组合正是保留目标。故五格确实必要。
+\sub{允许孤立标签的上界}
+任意顶点覆盖若有 \(b\) 个点，覆盖外度至少二的点至多 \(b-1\) 个。对每个这样的点选两个覆盖内邻点并将其相连，所得覆盖内图必为森林。于是全图非叶、非孤立顶点至多 \(2b-1\) 个。按计数它们至少有 \(53-32-9=12\) 个，因此 \(b\ge7\)。
+
+二部图最大匹配数等于最小顶点覆盖数。简证为从未匹配的行沿交替路出发，可达列与不可达行组成覆盖，每条最大匹配边恰贡献一端，且不存在通向未匹配列的增广路。故删去涉及两个目标端点的匹配边后，还至少有五条匹配边。从中任选三条作中段，至多六格即可。
+
+若目标两端都孤立，则各需三条新边，且不能共用。取一孤立行、一孤立列，前三个高列分别连 \(P_1,\ldots,P_8\)、\(P_8P_9\)、\(P_9P_{10}\)。其余 31 个叶列给前十行各一个，给 \(P_{11}\) 一个，给 \(P_{12}\) 至 \(P_{17}\) 各两个，余八个给 \(P_1\)。恰有 32 个叶标签，六格必要。\fin
+\note{严格差距例　仍取无孤立上界森林，把目标改成 \(P_9\) 与首列。原最短路长五。让 \(P_9\) 的叶列新连 \(P_2\)，再让 \(P_9\) 新连 \(P_1\) 的一个叶列，已得三条不共边路径。若都限三步，则每条至少一格新增，再让第三列连 \(P_3\) 恰好三格。因此两个预算分别为二和三。}
+
+\leaf{标签细分}{17}{同名标签拆开后，哪些保证会消失}
+设细标签到粗标签分别有满射 \(P'\to P,\ H'\to H\)。每个旧观测格只分配给一个细格，数值不变，不合并重复观测。细目标投影到原目标。细标签之间可以有不同的效应，但半径和污染预算不变，所有细格仍满足概率范围。这里讨论的是放宽同名效应相等这一假设。
+\sub{命题 12　识别集与图量的单调性}
+任何粗表都可以把每个参数复制给所有对应细标签，把每个真值和偏离复制到对应细格。因此
+\[
+ \calI^{\rm coarse}_s(y)\subseteq\calI^{\rm fine}_s(y).
+\]
+粗表中可行的每个实际改动集在细表中仍可行。若细分方案本身未知，只知它属于有限个可能方案，正确识别集是各方案的并集。若另给必须相等的效应或固定的合并权重，需要把这些条件重新加入模型。
+
+\key{割与距离}\quad 粗图的任意割都能按标签复制成同样大小的细图割。细图的一条路径投影成粗图的走法，消去重复段后长度不会增加。故指定目标的 \(\lambda_t\) 不升，\(D_r\) 不降，最坏直径不降。对给定失效集，若粗图最短路能沿相邻边使用相同的细端点并接到指定目标，两图的该次距离相同。反之，有限距离相同则细图最短路投影必是这样的粗图最短路。
+
+\key{环数}\quad 保持边数不变，设顶点数增加 \(d\)，分量数增加 \(b\)。每增加一个细标签至多多出一个分量，所以 \(0\le b\le d\)，独立环数变为 \(\beta'=\beta-d+b\)。其中 \(\beta=|E|-|P|-|H|+c\)，可由逐分量选生成树得到。森林在这种细分下仍为森林。等式设计矩阵的秩为顶点数减分量数，因为零空间恰由分量常数构成，故秩增加 \(d-b\)。新增的自由效应消耗了相同数目的独立环检验。
+
+\key{有效电阻}\quad 若各条边的权重也原样保留，细图的单位流投影后满足粗图的流守恒且能量不变。按第 19 页的最小能量公式，细分后有效电阻不降。断开时按无穷处理。
+\sub{一条被同名假设连接起来的路径}
+取第 5 页 \code{path}，把 \(B\) 在 \(x,y\) 两列拆为 \(B_1,B_2\)。令 \(m_{Ay}=v\)。纯加法下 \(m_{B_1y}=v-0.25\)，\(m_{B_2x}=0.95-v\)，两格的概率限制恰好留下 \(v\in[0.25,0.95]\)。
+\tabstart
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\rowp{行标签规则}& \(\lambda_t\)& \(\eta=0\)&\(\eta=0.02\)&\rowp{单位电阻}\\
+\midrule
+两次均为 \(B\)&1&\(\{0.55\}\)&\([0.47,0.63]\)&3\\
+分别为 \(B_1,B_2\)&0&\([0.25,0.95]\)&\([0.17,1]\)&\(\infty\)\\
+\bottomrule
+\end{tabular}
+\tabend
+\note{若原报告是若干细格的加权平均，或一次拆分还引入了新的独立报告，就不符合这里的一对一重标记假设。名字本身无法确定哪种假设正确。}
+
+\leaf{统计基线}{18}{加法补全、最小二乘与有效电阻}
+\sub{基线一　精确加法与路径补全}
+纯加法沿任一目标路径交替相加即可求目标值。生成树递推加基本环检验可处理整个连通分量。若只知道 \(|u|\le\eta\)，一条长度 \(\ell\) 的正常路径给出半径 \((\ell+1)\eta\) 的保证。把所有路径与整表约束一起用，才得到给定报告的锐投影。双向固定效应的网络视角见 [5]。
+\sub{基线二　有效电阻对应一个随机误差模型}
+令 \(M\) 的行是观测边的 \((\mathbf e_p-\mathbf e_h)^\top\)，令 \(c=\mathbf e_{p_0}-\mathbf e_{h_0}\)。仅在本段假定 \(y=Mx+\epsilon\)，误差零均值，协方差为 \(\sigma^2 W^{-1}\)，\(W\) 为正对角权矩阵。令 \(\mathcal L=M^\top W M\)。当两端连通时，估计加法部分 \(c^\top x\) 的最小方差线性无偏估计及方差为
+\[
+ \widehat z_t=f_*^\top y,\quad f_*=WM\mathcal L^+ c,\qquad
+ \operatorname{Var}(\widehat z_t)=\sigma^2 R_{\rm eff},\quad
+ R_{\rm eff}=c^\top\mathcal L^+c=\min_{M^\top f=c} f^\top W^{-1}f .
+ \tag{18}
+\]
+上标 \(+\) 表示 Moore--Penrose 逆。由连通性 \(M^\top f_*=c\)。任一可行流 \(f=f_*+g\) 都满足 \(M^\top g=0\)，能量展开的交叉项为零，这就证明了式 (18) [6]。若还预测独立随机的目标偏离，需要另加其方差。断开时不存在这样的无偏流。
+\sub{相同图，不同损失}
+回到确定性半径下，任一上述无偏流的绝对误差至多 \(\eta(1+\|f\|_1)\)。单位流沿最短路可使 \(\|f\|_1\) 最小，其值为无向距离。下界也可用距离函数与流守恒相乘得到。电流最小化的却是加权平方和。取两条内部不相交、长度为三和五的路径，并令各边权为一。电流分别为 \(5/8,3/8\)，故 \(R_{\rm eff}=15/8,\|f_*\|_1=15/4\)。最短路与电流的误差上界分别为 \(4\eta\) 和 \(19\eta/4\)。令加法值恒为 \(1/2\)，观测偏离按各流量的符号取 \(\eta\)，目标取 \(-\eta\)，小半径下两界均可达到。
+\res{四行人工表的比较}{第 9 页 \code{locate} 的单位权最小二乘流，对目标行、列相邻的六条边各给 \(1/3\)，对其余九条边各给 \(-1/9\)。所以 \(R_{\rm eff}=7/9\)，受污染的估计为 \(0.50-0.45/9=0.45\)，落在锐集 \([0.46,0.54]\) 之外。剔除已定位的 \(Bx\) 后，估计回到 \(0.50\)，有效电阻反而升到 \(4/5\)。}
+\sub{用中位数对照精确并集}
+若已有 \(2s+1\) 条长度至多 \(L\) 的边不交目标路径，把各路径的交替和取中位数。至多 \(s\) 条路径能被污染，故中位数距真值不超过 \((L+1)\eta\)。例如第 9 页取三条分别通过 \(x,B\)、\(y,C\)、\(z,D\) 的路径，其交替和为 \(0.05,0.50,0.50\)。中位数恢复 \(0.50\)。第 14 页的五步反例说明，达到同等级的最坏误差保证有时不需要如此多条边不交短路径。
+
+\note{有效电阻是指定协方差模型下的方差因子。它不单独决定污染位置、确定性偏差或给定数据的识别区间。}
+
+\leaf{已知报告的增补}{19}{已有数值可以改变最少补格数}
+前面的图界对一切旧报告统一成立。现在固定一份相容的 \(y_E\)，在看到任何新报告前一次选定 \(Q\subseteq C\)，只对相容的新报告取最坏情形。记所得最大目标直径为 \(W_s(Q\mid y_E)\)。新旧报告仍共用每份解释至多 \(s\) 个改动的预算。
+\sub{定理 13　两张真表给出精确的选择约束}
+取任意两张与旧报告相容的真表 \(m^1,m^2\)，记 \(d_i=|\{e\in E:m^i_e\ne y_e\}|\)，以及 \(D=\{e\in C:m^1_e\ne m^2_e\}\)。二者可以共同解释同一份新增报告当且仅当
+\[
+ |Q\cap D|\le 2s-d_1-d_2.
+ \tag{19}
+\]
+因为每个新分歧至少要消耗一方的一个改动名额。反之，将分歧按剩余名额分给双方，报告取另一方的真值。其余新格报告共同真值即可。
+
+因此要使 \(W_s(Q\mid y_E)\le\varepsilon\)，只须且必须对每对满足 \(|m_t^1-m_t^2|>\varepsilon\) 的相容真表施加
+\[
+ \sum_{e\in D}q_e\ge 2s-d_1-d_2+1,\qquad q_e=\mathbf1\{e\in Q\}.
+ \tag{20}
+\]
+最小化 \(\sum q_e\) 就得到精确预算。虽然表值连续，约束只依赖有限个 \(D,d_1+d_2\) 模式。
+
+\key{如何验证某个选择}\quad 枚举两份旧忽略集 \(S_i\)，各至多 \(s\) 格，再取 \(F\subseteq Q\) 且 \(|F|\le2s-|S_1|-|S_2|\)。用两份完整线性模型，分别固定未忽略旧格，在 \(Q\setminus F\) 上要求两份真值相等。最大化 \(m_t^1-m_t^2\)，取所有可行分支中的最大值。式 (19) 保证这就是所求直径。若超标，最优表对可直接给出一条违反的式 (20)，加入后重新选择。候选有限，逐次排除失败选择必终止。
+\sub{同一候选集，五格与一格}
+取行 \(A,B,C,D\)，列 \(x,y,u,v\)，目标 \(Ay\)，其余所有缺格均可选，\(s=1\)。旧报告为
+\[
+ Ax=0.65,\quad Bx=0.40,\quad Cu=0.20,\quad Cv=0.70,\quad Du=Dv=0.30 .
+\]
+只看形状，目标列度零、行度一，达到三边连通至少需五格。补 \(By,Au,Cy,Av,Dy\) 正好形成三条边不交的三步路径。
+
+已知旧值后，矩形 \(CD\times uv\) 的冲突在 \(\eta=0,0.01\) 都用尽一次改动预算。于是 \(Ax,Bx\) 和新格 \(By\) 必正常。只补 \(By\) 即把最坏直径控制到 \(8\eta\)。一格也不能省。取行效应 \((0.25,0,0,0.10)\) 和列效应 \((0.40,b_y,0.20,0.20)\)，令 \(b_y\) 在 \(0\) 与 \(0.75\) 之间变化，只有 \(Cv\) 与报告不同，目标已可相差 \(0.75\)。
+
+\sub{两个直径也有精确见证}
+若 \(0\le\eta\le0.01\)，旧表因 \(m_{By}\ge0\) 而有 \(m_{Ay}\ge0.25-4\eta\)。从 \(b_y=0\) 的构造出发，让 \(a_A,a_B,b_x\) 分别变化 \(-3\eta,-\eta,2\eta\)，取 \(m_{By}=0\)，目标再取偏离 \(-\eta\) 即达下端。其他格保持旧报告或取合法加法值。上端 \(1\) 已由 \(b_y=0.75\) 达到，故旧最大直径为 \(0.75+4\eta\)。补 \(By\) 后，令共同新报告为 \(0.30\)，从 \(b_y=0.30\) 出发对上述三项变化及目标偏离同时取正反两组符号，即达直径 \(8\eta\)。
+
+\leaf{复算与审计}{20}{从一条证书复核到全量检查}
+\sub{先看一条路径，再运行程序}
+微型复算包中 \code{cases.json} 是十张小表的全部输入。每个格名由一个行字符、一个列字符组成。数值按十进制字符串或分数字符串给出，核心程序以有理数精确计算。复算包的 \code{reference/} 存放参考输出，\code{tables.csv} 可直接查看每个设置的区间和实际改动集。
+
+例如在 \code{certificates.json} 找到 \code{three}、\(\eta=1/100,s=0\) 的分支。其下端的路径权和为 \(-0.48\)，故目标下限是 \(0.48-0.01=0.47\)。将所附 \code{x} 和 \code{table} 逐格代入 \(0\le m\le1,|m_{ph}-x_p+x_h|\le0.01\) 并对照观测格，即可核验达到性。上端路径权和为 \(0.80\)，同法得 \(0.81\)。
+
+在解压目录运行下列命令。建议 Python 3.10 或更高版本。第一行的输出目录须为新目录或空目录，程序不会覆盖已有结果。不要启用 \code{-O}。
+\boxtext{Cloud}{\key{核心复算}}{\par\code{python3 -B reproduce.py --out g01-check}\par\code{python3 -B verify.py}\par\code{python3 -B audit.py}\par\code{python3 -B exhaustive.py}}
+\sub{已完成的精确检查}
+\tabstart
+\begin{tabular}{@{}p{42mm}p{112mm}@{}}
+\toprule
+\rowp{项目}&\rowp{本次运行的可复核结果}\\
+\midrule
+区间与不可行证书 & 26 组设置，97 个分支。52 个可行，40 个有负环，5 个正常格越界。检查器验证 176 对原对偶证书，含被忽略格的范围。\\
+两行公式 & 两行三列留一目标，另五格各取缺失或 \(0,0.5,1\)。三种半径共 3,072 次，1,986 次可行，式 (5) 与压缩距离法完全一致。\\
+候选格最少数 & 三行三列留一目标，其余格各取已观测、候选、不可用三态。\(k=1,2\) 各检不限长与三步两种，共 26,244 次。费用流与路径枚举一致，10,816 次有解。\\
+森林与割 & 三行五列固定一处禁格，枚举 6,336 张森林，每次直接检查 127 个割。另构造 18 张满足条件计数的人工图，对 \(k=1,\ldots,17\) 共核验 306 次全局最小割 [7]。\\
+\bottomrule
+\end{tabular}
+\tabend
+\note{核心检查器不调用求解器。它重新读取原表和证书，检查忽略集枚举、弧权、路径方向、势、整表、改动集与区间并集。全部有理数断言通过不等同于一般性证明。}
+
+\leaf{复算与审计}{21}{数值交叉验证与资源口径}
+\sub{独立建模的浮点检验}
+另外用 Python 3.12.16、NumPy 2.3.5、SciPy 1.17.0 的 \code{linprog} 和 HiGHS 求解器交叉验证。直接以 \(a,b,m\) 为变量，固定一个行效应为零消除平移。两个解释的检验使用两份整表，在共同正常格施加相等条件。浮点比较容差为 \(10^{-8}\)。
+\tabstart
+\begin{tabular}{@{}p{39mm}rp{92mm}@{}}
+\toprule
+\rowp{程序}&\rowp{求解次数}&\rowp{范围与结果}\\
+\midrule
+\code{independent\_lp.py}&194&逐个分支求上下端，90 次不可行。其余与有理数端点最大绝对差约 \(2.22\times10^{-16}\)。\\
+同一程序的双表检验&1,024&三行三列固定缺格，其余 256 种共同正常子图，四种半径配置含逐格异质半径。再比较 3,072 组污染预算，最大差约 \(1.11\times10^{-16}\)。\\
+\code{amplitude\_lp.py}&1,480&在 \(K_{2,2},K_{3,3}\) 枚举改动支持和误差符号。实数报告与式 (12) 一致，限域报告另作比较。检验不外推至所有图。\\
+\code{conditional.py}&1,214&第 20 页两个半径，分别核验未补及九种单格增补。原直径为 \(0.75,0.79\)，仅补 \(By\) 后降为 \(0,0.08\)，其他单格均未达到该标准。\\
+\bottomrule
+\end{tabular}
+\tabend
+共 3,912 次线性规划。重复运行可分别执行上述三个脚本，无需联网。输出含数值与运行时间，机器或库版本不同会带来差异。参考结果为包内以 \code{\_run.json} 结尾的文件。
+\sub{实际用量与可见配置}
+任务开始于 2026 年 12 月 26 日 12:50:15 UTC。下表按子进程记录实际用量。墙钟用单调计时器 \code{perf\_counter}，CPU 用系统资源计数 \code{getrusage} 的子进程用户态与内核态时间之和。统计截至 13:22:05.525 UTC，距任务开始约 31 分 51 秒。
+\tabstart
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+\rowp{范围，后行包含前行}&\rowp{CPU 秒}&\rowp{累计墙钟秒}&\rowp{子进程峰值}\\
+\midrule
+六次正式数学检查&19.135&19.031&63,148 KiB\\
+再计三次数学试算&21.982&21.875&63,148 KiB\\
+再计排版探测及阶段编译&110.502&109.885&379,504 KiB\\
+\bottomrule
+\end{tabular}
+\tabend
+\note{第三行含一次已修正的排版错误。表中不包含后续终稿编译、封包、上传、未计时的交互检查或模型推理。累计进程墙钟与整段经过时间口径不同。可见配置为 OpenAI Codex，基于 GPT-6。没有独立的运行档位回执、服务侧计算资源或费用记录，不能由用时反推。}
+
+\leaf{结论与边界}{22}{哪些结论可以直接使用}
+\sub{证明、计算与条件推论}
+\key{已证明}\quad 整表盒约束下的锐区间和原对偶证书，两个辅助顶点的等价压缩，纯加法分量平移公式，污染后的精确并集及实际改动集判据，最坏直径与双表构造，纯加法割阈值，式 (12) 的幅度判据，单目标费用流、限长判据、森林增补和固定旧报告下的组合选择条件。
+
+\key{数值验证}\quad 第 21--22 页记录了可独立运行的精确枚举和浮点交叉检验。每张演示表只承担说明或反例作用。历史图形状推论只使用所列计数和候选假设，不代表已恢复任何既有边、标签细分或概率。
+
+\key{尚未闭合}\quad 一般受限候选、多目标、任意长度上限的问题在本文有有限精确算法，但未给出统一的简短闭式或大规模效率保证。森林定理给出充分的长宽条件，未证明该长宽门槛对所有 \(k\) 必要。若报告限域且两种解释都改动某些相同格，本文给出精确有限规划，未将其化为与式 (12) 同样简单的图量。逐次读取新值再决定下一格的自适应设计也未在此求解。
+
+\caution{适用范围}{本报告处理固定有限表、逐格确定性偏离与稀疏数值改动。若输入为带抽样误差的频率，需要另行构建有覆盖保证的联合置信区域。若规定行和、列和、单调性、偏离相关结构或同名聚合权重，也需另行求解。这里不给出这些扩展下的覆盖率或可辨性承诺。}
+\sub{学术基线与算法资料}
+{\fontsize{9.5}{14.5}\selectfont\setlength{\parskip}{3.8pt}
+[1] MIT 6.046J (2015). \href{https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/312f4a419009b58f8147b75975db4347_MIT6_046JS15_lec11.pdf}{Lecture 11, All-Pairs Shortest Paths}. 第 6 页的差分约束与负环论证。
+
+[2] M. X. Goemans (2009). \href{https://math.mit.edu/~goemans/18433S09/flowscuts.pdf}{Lecture notes on flows and cuts}. 整数流与边不交路径。
+
+[3] D. Karger. \href{https://courses.csail.mit.edu/6.854/21/Notes/n10-mincostflow.html}{MIT 6.854, Min-Cost Flow}. 最小费用流与残量图。
+
+[4] G. Baier 等 (2010). Length-Bounded Cuts and Flows. ACM TALG. \refdoi{10.1145/1868237.1868241}。
+
+[5] K. Jochmans 与 M. Weidner (2019). Fixed-Effect Regressions on Network Data. Econometrica 87(5), 1543--1560. \refdoi{10.3982/ECTA14605}。
+
+[6] P. Barooah 与 J. P. Hespanha (2006). \href{https://web.ece.ucsb.edu/~hespanha/published/CDC06_0864_FI.pdf}{Graph Effective Resistance and Distributed Control: Spectral Properties and Applications}. 有效电阻与相对量最小二乘估计。
+
+[7] M. Stoer 与 F. Wagner (1997). A Simple Min-Cut Algorithm. Journal of the ACM 44(4), 585--591. \refdoi{10.1145/263867.263872}。
+\par}
+\note{文献用于说明标准方法的学术背景。文内各命题均给出本模型下的推导，未作首创性或完整文献覆盖的主张。}
+\label{lastpage}
+\end{document}
+
