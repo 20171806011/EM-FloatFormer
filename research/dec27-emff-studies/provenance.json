@@ -174,6 +174,11 @@
     "original": "7bd060cf624e3dc54bee3e6287517e4c92e1b21c4b28f5dbf528261e8ba2523d",
     "public": "7bd060cf624e3dc54bee3e6287517e4c92e1b21c4b28f5dbf528261e8ba2523d"
   },
+  "astra/A12/paper.md": {
+    "note": "采用最终回传的完整展开稿，去除正文前的本地交付提示，转换行内与独立公式的 Markdown 定界符",
+    "original": "faedfc96ca926262075cab3416d8739127c3cd4544a4f44a7acde01daa36fc64",
+    "public": "8bd973718a0335e81dd02abed4cb7c85b8c5d12ecce8dfaf9aed250a9fd1700e"
+  },
   "inverse/EMFF-Inverse-Review.zip": {
     "note": "逐字节保留",
     "original": "2938fbd89c1768af306bb33fab033e36b6b24c5ef5921aaedb4422eb5c03a26e",
@@ -403,6 +408,11 @@
     "note": "逐字节保留",
     "original": "0125130bc13fdabba6aef928b02155fa95d7073f52f199946bb4e91bfbe43c08",
     "public": "0125130bc13fdabba6aef928b02155fa95d7073f52f199946bb4e91bfbe43c08"
+  },
+  "theory/T04-R002.md": {
+    "note": "保留第 1 至第 5.1 节，移除包含内部会话编号与本机路径的分工记录，附第一轮链接和编校说明",
+    "original": "588049c7d02a849fbb806874cc3402044fba7f241c94464fcbd62a747336e517",
+    "public": "efac6178f58bde03e28ea848164b51e0f77b60de9f348bc048868e02197326a1"
   },
   "theory/T06-R001.md": {
     "note": "逐字节保留",
