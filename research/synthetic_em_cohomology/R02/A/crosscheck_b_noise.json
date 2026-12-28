@@ -1,0 +1,26 @@
+{
+  "Q3_common": {
+    "Bayes_floor": "3/16",
+    "pairs": 120,
+    "signatures": 8,
+    "true_loss": "23/64"
+  },
+  "Q3_iid": {
+    "Bayes_floor": "9/32",
+    "pairs": 120,
+    "signatures": 8,
+    "true_loss": "13/32"
+  },
+  "Q4_common": {
+    "Bayes_floor": "1/4",
+    "pairs": 120,
+    "signatures": 8,
+    "true_loss": "3/8"
+  },
+  "Q4_iid": {
+    "Bayes_floor": "19/64",
+    "pairs": 120,
+    "signatures": 8,
+    "true_loss": "51/128"
+  }
+}

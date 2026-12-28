@@ -1,0 +1,6158 @@
+{
+  "groups": {
+    "common_1_4/Q3/1": {
+      "den": 128,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "23/64",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "53/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "11/32",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "1/16",
+          "reject_word": 4
+        },
+        {
+          "best_wrong": "41/128",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "3/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "5/16",
+          "masks": [
+            27,
+            228
+          ],
+          "reject": "1/8",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "37/128",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "5/32",
+          "reject_word": 16
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "3/16",
+          "reject_word": 64
+        },
+        {
+          "best_wrong": "41/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/32",
+          "reject_word": 16
+        },
+        {
+          "best_wrong": "1/4",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "1/4",
+          "reject_word": 68
+        },
+        {
+          "best_wrong": "31/128",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "9/32",
+          "reject_word": 7
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "5/16",
+          "reject_word": 48
+        },
+        {
+          "best_wrong": "27/128",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "11/32",
+          "reject_word": 19
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            102,
+            153
+          ],
+          "reject": "3/8",
+          "reject_word": 7
+        },
+        {
+          "best_wrong": "23/128",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "13/32",
+          "reject_word": 49
+        },
+        {
+          "best_wrong": "11/64",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "7/16",
+          "reject_word": 84
+        },
+        {
+          "best_wrong": "19/128",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "15/32",
+          "reject_word": 112
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            102,
+            153
+          ],
+          "reject": "1/2",
+          "reject_word": 23
+        },
+        {
+          "best_wrong": "11/64",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "17/32",
+          "reject_word": 31
+        },
+        {
+          "best_wrong": "7/64",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "9/16",
+          "reject_word": 113
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "19/32",
+          "reject_word": 55
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            102,
+            153
+          ],
+          "reject": "5/8",
+          "reject_word": 55
+        },
+        {
+          "best_wrong": "9/128",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "21/32",
+          "reject_word": 115
+        },
+        {
+          "best_wrong": "5/64",
+          "masks": [
+            6,
+            249
+          ],
+          "reject": "11/16",
+          "reject_word": 115
+        },
+        {
+          "best_wrong": "5/64",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "23/32",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            102,
+            153
+          ],
+          "reject": "3/4",
+          "reject_word": 119
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "25/32",
+          "reject_word": 127
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "13/16",
+          "reject_word": 244
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "27/32",
+          "reject_word": 127
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            102,
+            153
+          ],
+          "reject": "7/8",
+          "reject_word": 127
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "29/32",
+          "reject_word": 247
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            6,
+            249
+          ],
+          "reject": "15/16",
+          "reject_word": 247
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "31/32",
+          "reject_word": 247
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "3/4",
+          "masks": [
+            102,
+            153
+          ],
+          "reject": "3/4",
+          "reject_word": 119,
+          "right": "23/48",
+          "right_best_reject": "0",
+          "wrong": "0"
+        },
+        {
+          "left": "23/48",
+          "left_best_reject": "0",
+          "masks": [
+            25,
+            230
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "23/64"
+        }
+      ]
+    },
+    "common_1_4/Q3/2": {
+      "den": 128,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "1/4",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "33/128",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "1/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/16",
+          "reject_word": 4
+        },
+        {
+          "best_wrong": "29/128",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "3/32",
+          "reject_word": 65
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/8",
+          "reject_word": 68
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "5/32",
+          "reject_word": 1089
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "3/16",
+          "reject_word": 1092
+        },
+        {
+          "best_wrong": "21/128",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "7/32",
+          "reject_word": 5184
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/4",
+          "reject_word": 17476
+        },
+        {
+          "best_wrong": "19/128",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "9/32",
+          "reject_word": 5187
+        },
+        {
+          "best_wrong": "7/64",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "5/16",
+          "reject_word": 17477
+        },
+        {
+          "best_wrong": "15/128",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "11/32",
+          "reject_word": 13377
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            6,
+            17,
+            96,
+            136
+          ],
+          "reject": "3/8",
+          "reject_word": 17219
+        },
+        {
+          "best_wrong": "11/128",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "13/32",
+          "reject_word": 29760
+        },
+        {
+          "best_wrong": "5/64",
+          "masks": [
+            1,
+            16,
+            102,
+            136
+          ],
+          "reject": "7/16",
+          "reject_word": 18176
+        },
+        {
+          "best_wrong": "9/128",
+          "masks": [
+            1,
+            16,
+            102,
+            136
+          ],
+          "reject": "15/32",
+          "reject_word": 18177
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            1,
+            8,
+            102,
+            144
+          ],
+          "reject": "1/2",
+          "reject_word": 14080
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            1,
+            6,
+            96,
+            152
+          ],
+          "reject": "17/32",
+          "reject_word": 29488
+        },
+        {
+          "best_wrong": "3/64",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "9/16",
+          "reject_word": 30464
+        },
+        {
+          "best_wrong": "5/128",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "19/32",
+          "reject_word": 30465
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "5/8",
+          "reject_word": 30467
+        },
+        {
+          "best_wrong": "3/128",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "21/32",
+          "reject_word": 30471
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "11/16",
+          "reject_word": 30487
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "23/32",
+          "reject_word": 30519
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "3/4",
+          "reject_word": 30583
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "25/32",
+          "reject_word": 30591
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "13/16",
+          "reject_word": 30719
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "27/32",
+          "reject_word": 32631
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            24,
+            228
+          ],
+          "reject": "7/8",
+          "reject_word": 63351
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "29/32",
+          "reject_word": 63351
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/16",
+          "reject_word": 63359
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "31/32",
+          "reject_word": 63487
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "3/4",
+          "masks": [
+            1,
+            2,
+            100,
+            152
+          ],
+          "reject": "3/4",
+          "reject_word": 30583,
+          "right": "1/4",
+          "right_best_reject": "1/4",
+          "wrong": "0"
+        },
+        {
+          "left": "1/4",
+          "left_best_reject": "1/4",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/4",
+          "reject_word": 17476,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "1/8"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "1/4"
+        }
+      ]
+    },
+    "common_1_4/Q4/1": {
+      "den": 128,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "3/8",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "55/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "13/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/16",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "47/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "21/64",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "43/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/32",
+          "reject_word": 16
+        },
+        {
+          "best_wrong": "21/64",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/16",
+          "reject_word": 3
+        },
+        {
+          "best_wrong": "43/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/32",
+          "reject_word": 16
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 3
+        },
+        {
+          "best_wrong": "37/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/32",
+          "reject_word": 11
+        },
+        {
+          "best_wrong": "17/64",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/16",
+          "reject_word": 48
+        },
+        {
+          "best_wrong": "33/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "11/32",
+          "reject_word": 19
+        },
+        {
+          "best_wrong": "15/64",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "3/8",
+          "reject_word": 7
+        },
+        {
+          "best_wrong": "29/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "13/32",
+          "reject_word": 49
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "7/16",
+          "reject_word": 145
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "15/32",
+          "reject_word": 176
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/2",
+          "reject_word": 153
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "17/32",
+          "reject_word": 31
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/16",
+          "reject_word": 177
+        },
+        {
+          "best_wrong": "19/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "19/32",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "15/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 179
+        },
+        {
+          "best_wrong": "7/64",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "11/16",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "25/32",
+          "reject_word": 127
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "13/16",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/8",
+          "reject_word": 240
+        },
+        {
+          "best_wrong": "3/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "29/32",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "15/16",
+          "reject_word": 243
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "31/32",
+          "reject_word": 247
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255,
+          "right": "1/4",
+          "right_best_reject": "3/4",
+          "wrong": "0"
+        },
+        {
+          "left": "1/4",
+          "left_best_reject": "3/4",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187,
+          "right": "5/12",
+          "right_best_reject": "0",
+          "wrong": "1/16"
+        },
+        {
+          "left": "5/12",
+          "left_best_reject": "0",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "3/8"
+        }
+      ]
+    },
+    "common_1_4/Q4/2": {
+      "den": 128,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "11/32",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "43/128",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "5/16",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/16",
+          "reject_word": 512
+        },
+        {
+          "best_wrong": "39/128",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "3/32",
+          "reject_word": 513
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 1536
+        },
+        {
+          "best_wrong": "35/128",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "5/32",
+          "reject_word": 1537
+        },
+        {
+          "best_wrong": "17/64",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "3/16",
+          "reject_word": 1539
+        },
+        {
+          "best_wrong": "33/128",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "7/32",
+          "reject_word": 1543
+        },
+        {
+          "best_wrong": "15/64",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 5632
+        },
+        {
+          "best_wrong": "29/128",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "9/32",
+          "reject_word": 5633
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "5/16",
+          "reject_word": 12288
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            1,
+            6,
+            40,
+            208
+          ],
+          "reject": "11/32",
+          "reject_word": 5680
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "3/8",
+          "reject_word": 14592
+        },
+        {
+          "best_wrong": "23/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "13/32",
+          "reject_word": 14593
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "7/16",
+          "reject_word": 45312
+        },
+        {
+          "best_wrong": "19/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/32",
+          "reject_word": 45056
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "1/2",
+          "reject_word": 47360
+        },
+        {
+          "best_wrong": "15/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "17/32",
+          "reject_word": 47361
+        },
+        {
+          "best_wrong": "7/64",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "9/16",
+          "reject_word": 47363
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "19/32",
+          "reject_word": 47367
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "5/8",
+          "reject_word": 61440
+        },
+        {
+          "best_wrong": "11/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 61441
+        },
+        {
+          "best_wrong": "5/64",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "11/16",
+          "reject_word": 61443
+        },
+        {
+          "best_wrong": "9/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 61447
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "3/4",
+          "reject_word": 61455
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "25/32",
+          "reject_word": 61471
+        },
+        {
+          "best_wrong": "3/64",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "13/16",
+          "reject_word": 61503
+        },
+        {
+          "best_wrong": "5/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 61567
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "7/8",
+          "reject_word": 61695
+        },
+        {
+          "best_wrong": "3/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "29/32",
+          "reject_word": 61951
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/16",
+          "reject_word": 62463
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "31/32",
+          "reject_word": 63487
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535,
+          "right": "1/4",
+          "right_best_reject": "1/2",
+          "wrong": "0"
+        },
+        {
+          "left": "1/4",
+          "left_best_reject": "1/2",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "1/2",
+          "reject_word": 47360,
+          "right": "5/12",
+          "right_best_reject": "1/8",
+          "wrong": "1/8"
+        },
+        {
+          "left": "5/12",
+          "left_best_reject": "1/8",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 1536,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "9/32"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "11/32"
+        }
+      ]
+    },
+    "iid_1_4/Q3/1": {
+      "den": 2048,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "13/32",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "111/256",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "25/64",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "1/16",
+          "reject_word": 4
+        },
+        {
+          "best_wrong": "95/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "11/32",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "87/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/32",
+          "reject_word": 128
+        },
+        {
+          "best_wrong": "21/64",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "3/16",
+          "reject_word": 64
+        },
+        {
+          "best_wrong": "87/256",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/32",
+          "reject_word": 128
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 136
+        },
+        {
+          "best_wrong": "75/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/32",
+          "reject_word": 11
+        },
+        {
+          "best_wrong": "69/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/16",
+          "reject_word": 144
+        },
+        {
+          "best_wrong": "33/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "11/32",
+          "reject_word": 137
+        },
+        {
+          "best_wrong": "15/64",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "3/8",
+          "reject_word": 137
+        },
+        {
+          "best_wrong": "29/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "13/32",
+          "reject_word": 152
+        },
+        {
+          "best_wrong": "27/128",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "7/16",
+          "reject_word": 196
+        },
+        {
+          "best_wrong": "51/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "15/32",
+          "reject_word": 176
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/2",
+          "reject_word": 153
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "17/32",
+          "reject_word": 143
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/16",
+          "reject_word": 184
+        },
+        {
+          "best_wrong": "19/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "19/32",
+          "reject_word": 155
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "15/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "7/64",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "11/16",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 248
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "25/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "13/16",
+          "reject_word": 244
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "7/8",
+          "reject_word": 249
+        },
+        {
+          "best_wrong": "3/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "29/32",
+          "reject_word": 248
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "15/16",
+          "reject_word": 249
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "31/32",
+          "reject_word": 251
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255,
+          "right": "1/4",
+          "right_best_reject": "3/4",
+          "wrong": "0"
+        },
+        {
+          "left": "1/4",
+          "left_best_reject": "3/4",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187,
+          "right": "7/16",
+          "right_best_reject": "1/4",
+          "wrong": "1/16"
+        },
+        {
+          "left": "7/16",
+          "left_best_reject": "1/4",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 136,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "9/32"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "13/32"
+        }
+      ]
+    },
+    "iid_1_4/Q3/2": {
+      "den": 2048,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "11/32",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "87/256",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "1/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "5/16",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/16",
+          "reject_word": 4
+        },
+        {
+          "best_wrong": "79/256",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "3/32",
+          "reject_word": 72
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/8",
+          "reject_word": 68
+        },
+        {
+          "best_wrong": "71/256",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "5/32",
+          "reject_word": 2112
+        },
+        {
+          "best_wrong": "1/4",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "3/16",
+          "reject_word": 1092
+        },
+        {
+          "best_wrong": "63/256",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "7/32",
+          "reject_word": 18496
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/4",
+          "reject_word": 17476
+        },
+        {
+          "best_wrong": "57/256",
+          "masks": [
+            1,
+            10,
+            68,
+            176
+          ],
+          "reject": "9/32",
+          "reject_word": 33952
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "5/16",
+          "reject_word": 17484
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "11/32",
+          "reject_word": 19016
+        },
+        {
+          "best_wrong": "11/64",
+          "masks": [
+            3,
+            48,
+            68,
+            136
+          ],
+          "reject": "3/8",
+          "reject_word": 17561
+        },
+        {
+          "best_wrong": "43/256",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "13/32",
+          "reject_word": 20032
+        },
+        {
+          "best_wrong": "19/128",
+          "masks": [
+            3,
+            48,
+            68,
+            136
+          ],
+          "reject": "7/16",
+          "reject_word": 19609
+        },
+        {
+          "best_wrong": "37/256",
+          "masks": [
+            1,
+            10,
+            68,
+            176
+          ],
+          "reject": "15/32",
+          "reject_word": 46240
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "1/2",
+          "reject_word": 39321
+        },
+        {
+          "best_wrong": "31/256",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "17/32",
+          "reject_word": 47368
+        },
+        {
+          "best_wrong": "7/64",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "9/16",
+          "reject_word": 47496
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "19/32",
+          "reject_word": 47497
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 47499
+        },
+        {
+          "best_wrong": "11/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "21/32",
+          "reject_word": 47503
+        },
+        {
+          "best_wrong": "5/64",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "11/16",
+          "reject_word": 47519
+        },
+        {
+          "best_wrong": "9/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 63624
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "3/4",
+          "reject_word": 63625
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "25/32",
+          "reject_word": 63627
+        },
+        {
+          "best_wrong": "3/64",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "13/16",
+          "reject_word": 63631
+        },
+        {
+          "best_wrong": "5/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 63647
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "7/8",
+          "reject_word": 63679
+        },
+        {
+          "best_wrong": "3/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "29/32",
+          "reject_word": 63743
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/16",
+          "reject_word": 63999
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "31/32",
+          "reject_word": 64511
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535,
+          "right": "1/4",
+          "right_best_reject": "1/2",
+          "wrong": "0"
+        },
+        {
+          "left": "1/4",
+          "left_best_reject": "1/2",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "1/2",
+          "reject_word": 39321,
+          "right": "3/8",
+          "right_best_reject": "1/4",
+          "wrong": "1/8"
+        },
+        {
+          "left": "3/8",
+          "left_best_reject": "1/4",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/4",
+          "reject_word": 17476,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "7/32"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "11/32"
+        }
+      ]
+    },
+    "iid_1_4/Q4/1": {
+      "den": 2048,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "51/128",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "223/512",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "13/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/16",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "191/512",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "87/256",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "175/512",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/32",
+          "reject_word": 128
+        },
+        {
+          "best_wrong": "171/512",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/16",
+          "reject_word": 9
+        },
+        {
+          "best_wrong": "175/512",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/32",
+          "reject_word": 128
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 136
+        },
+        {
+          "best_wrong": "151/512",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/32",
+          "reject_word": 11
+        },
+        {
+          "best_wrong": "139/512",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/16",
+          "reject_word": 144
+        },
+        {
+          "best_wrong": "33/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "11/32",
+          "reject_word": 137
+        },
+        {
+          "best_wrong": "15/64",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "3/8",
+          "reject_word": 137
+        },
+        {
+          "best_wrong": "29/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "13/32",
+          "reject_word": 152
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "7/16",
+          "reject_word": 145
+        },
+        {
+          "best_wrong": "103/512",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "15/32",
+          "reject_word": 176
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/2",
+          "reject_word": 153
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "17/32",
+          "reject_word": 143
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/16",
+          "reject_word": 184
+        },
+        {
+          "best_wrong": "19/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "19/32",
+          "reject_word": 155
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "15/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "7/64",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "11/16",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 248
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "25/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "13/16",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "7/8",
+          "reject_word": 249
+        },
+        {
+          "best_wrong": "3/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "29/32",
+          "reject_word": 248
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "15/16",
+          "reject_word": 249
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "31/32",
+          "reject_word": 251
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255,
+          "right": "1/4",
+          "right_best_reject": "3/4",
+          "wrong": "0"
+        },
+        {
+          "left": "1/4",
+          "left_best_reject": "3/4",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187,
+          "right": "7/16",
+          "right_best_reject": "1/4",
+          "wrong": "1/16"
+        },
+        {
+          "left": "7/16",
+          "left_best_reject": "1/4",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 136,
+          "right": "15/32",
+          "right_best_reject": "0",
+          "wrong": "9/32"
+        },
+        {
+          "left": "15/32",
+          "left_best_reject": "0",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "51/128"
+        }
+      ]
+    },
+    "iid_1_4/Q4/2": {
+      "den": 2048,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "47/128",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "181/512",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "1/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "43/128",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "1/16",
+          "reject_word": 1024
+        },
+        {
+          "best_wrong": "165/512",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "3/32",
+          "reject_word": 2048
+        },
+        {
+          "best_wrong": "39/128",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "1/8",
+          "reject_word": 3072
+        },
+        {
+          "best_wrong": "149/512",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "5/32",
+          "reject_word": 3080
+        },
+        {
+          "best_wrong": "71/256",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "3/16",
+          "reject_word": 34816
+        },
+        {
+          "best_wrong": "135/512",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "7/32",
+          "reject_word": 34824
+        },
+        {
+          "best_wrong": "63/256",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "1/4",
+          "reject_word": 35840
+        },
+        {
+          "best_wrong": "119/512",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "9/32",
+          "reject_word": 35848
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "5/16",
+          "reject_word": 35976
+        },
+        {
+          "best_wrong": "103/512",
+          "masks": [
+            1,
+            10,
+            48,
+            196
+          ],
+          "reject": "11/32",
+          "reject_word": 35232
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            1,
+            10,
+            48,
+            196
+          ],
+          "reject": "3/8",
+          "reject_word": 35240
+        },
+        {
+          "best_wrong": "23/128",
+          "masks": [
+            1,
+            10,
+            48,
+            196
+          ],
+          "reject": "13/32",
+          "reject_word": 35241
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "7/16",
+          "reject_word": 6553
+        },
+        {
+          "best_wrong": "19/128",
+          "masks": [
+            1,
+            10,
+            48,
+            196
+          ],
+          "reject": "15/32",
+          "reject_word": 39336
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "1/2",
+          "reject_word": 39321
+        },
+        {
+          "best_wrong": "63/512",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "17/32",
+          "reject_word": 47368
+        },
+        {
+          "best_wrong": "7/64",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "9/16",
+          "reject_word": 47496
+        },
+        {
+          "best_wrong": "13/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "19/32",
+          "reject_word": 47497
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 47499
+        },
+        {
+          "best_wrong": "11/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "21/32",
+          "reject_word": 47503
+        },
+        {
+          "best_wrong": "5/64",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "11/16",
+          "reject_word": 47519
+        },
+        {
+          "best_wrong": "9/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 63624
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "3/4",
+          "reject_word": 63625
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "25/32",
+          "reject_word": 63627
+        },
+        {
+          "best_wrong": "3/64",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "13/16",
+          "reject_word": 63631
+        },
+        {
+          "best_wrong": "5/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 63647
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "7/8",
+          "reject_word": 63679
+        },
+        {
+          "best_wrong": "3/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "29/32",
+          "reject_word": 63743
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/16",
+          "reject_word": 63999
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "31/32",
+          "reject_word": 64511
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535,
+          "right": "1/4",
+          "right_best_reject": "1/2",
+          "wrong": "0"
+        },
+        {
+          "left": "1/4",
+          "left_best_reject": "1/2",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "1/2",
+          "reject_word": 39321,
+          "right": "23/48",
+          "right_best_reject": "1/8",
+          "wrong": "1/8"
+        },
+        {
+          "left": "23/48",
+          "left_best_reject": "1/8",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "1/8",
+          "reject_word": 3072,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "39/128"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "47/128"
+        }
+      ]
+    },
+    "iid_1_8/Q3/1": {
+      "den": 16384,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "23/64",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "415/1024",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "87/256",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "1/16",
+          "reject_word": 4
+        },
+        {
+          "best_wrong": "335/1024",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "19/64",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "303/1024",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/32",
+          "reject_word": 128
+        },
+        {
+          "best_wrong": "71/256",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "3/16",
+          "reject_word": 64
+        },
+        {
+          "best_wrong": "319/1024",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/32",
+          "reject_word": 128
+        },
+        {
+          "best_wrong": "15/64",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 136
+        },
+        {
+          "best_wrong": "263/1024",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/32",
+          "reject_word": 11
+        },
+        {
+          "best_wrong": "235/1024",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/16",
+          "reject_word": 144
+        },
+        {
+          "best_wrong": "57/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "11/32",
+          "reject_word": 137
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "3/8",
+          "reject_word": 137
+        },
+        {
+          "best_wrong": "49/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "13/32",
+          "reject_word": 152
+        },
+        {
+          "best_wrong": "87/512",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "7/16",
+          "reject_word": 196
+        },
+        {
+          "best_wrong": "167/1024",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "15/32",
+          "reject_word": 176
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/2",
+          "reject_word": 153
+        },
+        {
+          "best_wrong": "45/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "17/32",
+          "reject_word": 143
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/16",
+          "reject_word": 184
+        },
+        {
+          "best_wrong": "31/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "19/32",
+          "reject_word": 155
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "23/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "11/128",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "11/16",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "21/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 248
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187
+        },
+        {
+          "best_wrong": "25/256",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "25/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "15/512",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "13/16",
+          "reject_word": 244
+        },
+        {
+          "best_wrong": "11/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "7/8",
+          "reject_word": 249
+        },
+        {
+          "best_wrong": "3/256",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "29/32",
+          "reject_word": 248
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "15/16",
+          "reject_word": 249
+        },
+        {
+          "best_wrong": "1/256",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "31/32",
+          "reject_word": 251
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255,
+          "right": "1/8",
+          "right_best_reject": "3/4",
+          "wrong": "0"
+        },
+        {
+          "left": "1/8",
+          "left_best_reject": "3/4",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187,
+          "right": "13/32",
+          "right_best_reject": "1/4",
+          "wrong": "1/32"
+        },
+        {
+          "left": "13/32",
+          "left_best_reject": "1/4",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 136,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "15/64"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "23/64"
+        }
+      ]
+    },
+    "iid_1_8/Q3/2": {
+      "den": 16384,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "31/128",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "259/1024",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "1/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "27/128",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/16",
+          "reject_word": 4
+        },
+        {
+          "best_wrong": "227/1024",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "3/32",
+          "reject_word": 72
+        },
+        {
+          "best_wrong": "23/128",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/8",
+          "reject_word": 68
+        },
+        {
+          "best_wrong": "195/1024",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "5/32",
+          "reject_word": 2112
+        },
+        {
+          "best_wrong": "19/128",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "3/16",
+          "reject_word": 1092
+        },
+        {
+          "best_wrong": "163/1024",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "7/32",
+          "reject_word": 18496
+        },
+        {
+          "best_wrong": "15/128",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/4",
+          "reject_word": 17476
+        },
+        {
+          "best_wrong": "149/1024",
+          "masks": [
+            1,
+            10,
+            68,
+            176
+          ],
+          "reject": "9/32",
+          "reject_word": 33952
+        },
+        {
+          "best_wrong": "53/512",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "5/16",
+          "reject_word": 17484
+        },
+        {
+          "best_wrong": "15/128",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "11/32",
+          "reject_word": 19016
+        },
+        {
+          "best_wrong": "23/256",
+          "masks": [
+            3,
+            48,
+            68,
+            136
+          ],
+          "reject": "3/8",
+          "reject_word": 17561
+        },
+        {
+          "best_wrong": "91/1024",
+          "masks": [
+            1,
+            34,
+            84,
+            136
+          ],
+          "reject": "13/32",
+          "reject_word": 20032
+        },
+        {
+          "best_wrong": "39/512",
+          "masks": [
+            3,
+            48,
+            68,
+            136
+          ],
+          "reject": "7/16",
+          "reject_word": 19609
+        },
+        {
+          "best_wrong": "77/1024",
+          "masks": [
+            1,
+            10,
+            68,
+            176
+          ],
+          "reject": "15/32",
+          "reject_word": 46240
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "1/2",
+          "reject_word": 39321
+        },
+        {
+          "best_wrong": "63/1024",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "17/32",
+          "reject_word": 47368
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "9/16",
+          "reject_word": 47496
+        },
+        {
+          "best_wrong": "13/256",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "19/32",
+          "reject_word": 47497
+        },
+        {
+          "best_wrong": "3/64",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 47499
+        },
+        {
+          "best_wrong": "11/256",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "21/32",
+          "reject_word": 47503
+        },
+        {
+          "best_wrong": "5/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "11/16",
+          "reject_word": 47519
+        },
+        {
+          "best_wrong": "9/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 63624
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "3/4",
+          "reject_word": 63625
+        },
+        {
+          "best_wrong": "7/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "25/32",
+          "reject_word": 63627
+        },
+        {
+          "best_wrong": "3/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "13/16",
+          "reject_word": 63631
+        },
+        {
+          "best_wrong": "5/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 63647
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "7/8",
+          "reject_word": 63679
+        },
+        {
+          "best_wrong": "3/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "29/32",
+          "reject_word": 63743
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/16",
+          "reject_word": 63999
+        },
+        {
+          "best_wrong": "1/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "31/32",
+          "reject_word": 64511
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535,
+          "right": "1/8",
+          "right_best_reject": "1/2",
+          "wrong": "0"
+        },
+        {
+          "left": "1/8",
+          "left_best_reject": "1/2",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "1/2",
+          "reject_word": 39321,
+          "right": "7/32",
+          "right_best_reject": "1/4",
+          "wrong": "1/16"
+        },
+        {
+          "left": "7/32",
+          "left_best_reject": "1/4",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/4",
+          "reject_word": 17476,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "15/128"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "31/128"
+        }
+      ]
+    },
+    "iid_1_8/Q4/1": {
+      "den": 16384,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "341/1024",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "1669/4096",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "3/8",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/16",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "1349/4096",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "581/2048",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "1221/4096",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/32",
+          "reject_word": 128
+        },
+        {
+          "best_wrong": "1205/4096",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/16",
+          "reject_word": 9
+        },
+        {
+          "best_wrong": "1285/4096",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/32",
+          "reject_word": 128
+        },
+        {
+          "best_wrong": "15/64",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 136
+        },
+        {
+          "best_wrong": "1061/4096",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/32",
+          "reject_word": 11
+        },
+        {
+          "best_wrong": "949/4096",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/16",
+          "reject_word": 144
+        },
+        {
+          "best_wrong": "57/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "11/32",
+          "reject_word": 137
+        },
+        {
+          "best_wrong": "25/128",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "3/8",
+          "reject_word": 137
+        },
+        {
+          "best_wrong": "49/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "13/32",
+          "reject_word": 152
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "7/16",
+          "reject_word": 145
+        },
+        {
+          "best_wrong": "677/4096",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "15/32",
+          "reject_word": 176
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/2",
+          "reject_word": 153
+        },
+        {
+          "best_wrong": "45/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "17/32",
+          "reject_word": 143
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/16",
+          "reject_word": 184
+        },
+        {
+          "best_wrong": "31/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "19/32",
+          "reject_word": 155
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "23/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "11/128",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "11/16",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "21/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 248
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187
+        },
+        {
+          "best_wrong": "25/256",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "25/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "3/64",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "13/16",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "11/256",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "7/8",
+          "reject_word": 249
+        },
+        {
+          "best_wrong": "3/256",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "29/32",
+          "reject_word": 248
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "15/16",
+          "reject_word": 249
+        },
+        {
+          "best_wrong": "1/256",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "31/32",
+          "reject_word": 251
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255,
+          "right": "1/8",
+          "right_best_reject": "3/4",
+          "wrong": "0"
+        },
+        {
+          "left": "1/8",
+          "left_best_reject": "3/4",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187,
+          "right": "103/256",
+          "right_best_reject": "0",
+          "wrong": "1/32"
+        },
+        {
+          "left": "103/256",
+          "left_best_reject": "0",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "341/1024"
+        }
+      ]
+    },
+    "iid_1_8/Q4/2": {
+      "den": 16384,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "293/1024",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "1135/4096",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "1/32",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "261/1024",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "1/16",
+          "reject_word": 1024
+        },
+        {
+          "best_wrong": "1007/4096",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "3/32",
+          "reject_word": 2048
+        },
+        {
+          "best_wrong": "229/1024",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "1/8",
+          "reject_word": 3072
+        },
+        {
+          "best_wrong": "879/4096",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "5/32",
+          "reject_word": 3080
+        },
+        {
+          "best_wrong": "421/2048",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "3/16",
+          "reject_word": 34816
+        },
+        {
+          "best_wrong": "805/4096",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "7/32",
+          "reject_word": 34824
+        },
+        {
+          "best_wrong": "357/2048",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "1/4",
+          "reject_word": 35840
+        },
+        {
+          "best_wrong": "677/4096",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "9/32",
+          "reject_word": 35848
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "5/16",
+          "reject_word": 35976
+        },
+        {
+          "best_wrong": "549/4096",
+          "masks": [
+            1,
+            10,
+            48,
+            196
+          ],
+          "reject": "11/32",
+          "reject_word": 35232
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            1,
+            10,
+            48,
+            196
+          ],
+          "reject": "3/8",
+          "reject_word": 35240
+        },
+        {
+          "best_wrong": "31/256",
+          "masks": [
+            1,
+            10,
+            48,
+            196
+          ],
+          "reject": "13/32",
+          "reject_word": 35241
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "7/16",
+          "reject_word": 6553
+        },
+        {
+          "best_wrong": "23/256",
+          "masks": [
+            1,
+            10,
+            48,
+            196
+          ],
+          "reject": "15/32",
+          "reject_word": 39336
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "1/2",
+          "reject_word": 39321
+        },
+        {
+          "best_wrong": "261/4096",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "17/32",
+          "reject_word": 47368
+        },
+        {
+          "best_wrong": "7/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "9/16",
+          "reject_word": 47496
+        },
+        {
+          "best_wrong": "13/256",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "19/32",
+          "reject_word": 47497
+        },
+        {
+          "best_wrong": "3/64",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 47499
+        },
+        {
+          "best_wrong": "11/256",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "21/32",
+          "reject_word": 47503
+        },
+        {
+          "best_wrong": "5/128",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "11/16",
+          "reject_word": 47519
+        },
+        {
+          "best_wrong": "9/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 63624
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "3/4",
+          "reject_word": 63625
+        },
+        {
+          "best_wrong": "7/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "25/32",
+          "reject_word": 63627
+        },
+        {
+          "best_wrong": "3/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "13/16",
+          "reject_word": 63631
+        },
+        {
+          "best_wrong": "5/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 63647
+        },
+        {
+          "best_wrong": "1/64",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "7/8",
+          "reject_word": 63679
+        },
+        {
+          "best_wrong": "3/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "29/32",
+          "reject_word": 63743
+        },
+        {
+          "best_wrong": "1/128",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/16",
+          "reject_word": 63999
+        },
+        {
+          "best_wrong": "1/256",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "31/32",
+          "reject_word": 64511
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535,
+          "right": "1/8",
+          "right_best_reject": "1/2",
+          "wrong": "0"
+        },
+        {
+          "left": "1/8",
+          "left_best_reject": "1/2",
+          "masks": [
+            3,
+            12,
+            48,
+            192
+          ],
+          "reject": "1/2",
+          "reject_word": 39321,
+          "right": "55/128",
+          "right_best_reject": "1/8",
+          "wrong": "1/16"
+        },
+        {
+          "left": "55/128",
+          "left_best_reject": "1/8",
+          "masks": [
+            1,
+            8,
+            34,
+            212
+          ],
+          "reject": "1/8",
+          "reject_word": 3072,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "229/1024"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            1,
+            2,
+            76,
+            176
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "293/1024"
+        }
+      ]
+    },
+    "perfect/Q3/1": {
+      "den": 32,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "5/16",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "3/8",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "1/16",
+          "reject_word": 4
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "1/4",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 8
+        },
+        {
+          "best_wrong": "1/4",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/32",
+          "reject_word": 16
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "3/16",
+          "reject_word": 64
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/32",
+          "reject_word": 16
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "1/4",
+          "reject_word": 68
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/32",
+          "reject_word": 11
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/16",
+          "reject_word": 48
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "11/32",
+          "reject_word": 19
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "3/8",
+          "reject_word": 80
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "13/32",
+          "reject_word": 49
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "7/16",
+          "reject_word": 84
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "15/32",
+          "reject_word": 176
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/2",
+          "reject_word": 153
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "17/32",
+          "reject_word": 31
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/16",
+          "reject_word": 177
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "19/32",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 179
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "11/16",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "25/32",
+          "reject_word": 127
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "13/16",
+          "reject_word": 244
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/8",
+          "reject_word": 240
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "29/32",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "15/16",
+          "reject_word": 243
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "31/32",
+          "reject_word": 247
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "3/4",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187,
+          "right": "3/8",
+          "right_best_reject": "1/4",
+          "wrong": "0"
+        },
+        {
+          "left": "3/8",
+          "left_best_reject": "1/4",
+          "masks": [
+            17,
+            238
+          ],
+          "reject": "1/4",
+          "reject_word": 68,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "3/16"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "5/16"
+        }
+      ]
+    },
+    "perfect/Q3/2": {
+      "den": 32,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "1/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/16",
+          "reject_word": 4
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "3/32",
+          "reject_word": 65
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/8",
+          "reject_word": 68
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "5/32",
+          "reject_word": 1089
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "3/16",
+          "reject_word": 1092
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "7/32",
+          "reject_word": 5184
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/4",
+          "reject_word": 17476
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            1,
+            6,
+            112,
+            136
+          ],
+          "reject": "9/32",
+          "reject_word": 16688
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "5/16",
+          "reject_word": 17477
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "11/32",
+          "reject_word": 13377
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            3,
+            48,
+            68,
+            136
+          ],
+          "reject": "3/8",
+          "reject_word": 17561
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            34,
+            68,
+            152
+          ],
+          "reject": "13/32",
+          "reject_word": 29760
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            16,
+            34,
+            204
+          ],
+          "reject": "7/16",
+          "reject_word": 54272
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            6,
+            112,
+            136
+          ],
+          "reject": "15/32",
+          "reject_word": 19248
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "1/2",
+          "reject_word": 47360
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "17/32",
+          "reject_word": 47361
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "9/16",
+          "reject_word": 47363
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "19/32",
+          "reject_word": 47367
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "5/8",
+          "reject_word": 61440
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 61441
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "11/16",
+          "reject_word": 61443
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 61447
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "3/4",
+          "reject_word": 61455
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "25/32",
+          "reject_word": 61471
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "13/16",
+          "reject_word": 61503
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 61567
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "7/8",
+          "reject_word": 61695
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "29/32",
+          "reject_word": 61951
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/16",
+          "reject_word": 62463
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "31/32",
+          "reject_word": 63487
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1/4",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "1/4",
+          "reject_word": 17476,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "0"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            17,
+            34,
+            68,
+            136
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "1/8"
+        }
+      ]
+    },
+    "perfect/Q4/1": {
+      "den": 32,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "1/4",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "3/8",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "11/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/16",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "1/4",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/32",
+          "reject_word": 16
+        },
+        {
+          "best_wrong": "1/4",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "3/16",
+          "reject_word": 3
+        },
+        {
+          "best_wrong": "9/32",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/32",
+          "reject_word": 16
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 3
+        },
+        {
+          "best_wrong": "7/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/32",
+          "reject_word": 11
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "5/16",
+          "reject_word": 48
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "11/32",
+          "reject_word": 19
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "3/8",
+          "reject_word": 7
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "13/32",
+          "reject_word": 49
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "7/16",
+          "reject_word": 145
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "15/32",
+          "reject_word": 176
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "1/2",
+          "reject_word": 153
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "17/32",
+          "reject_word": 31
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "9/16",
+          "reject_word": 177
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "19/32",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "5/8",
+          "reject_word": 59
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 179
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "11/16",
+          "reject_word": 185
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "25/32",
+          "reject_word": 127
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            3,
+            252
+          ],
+          "reject": "13/16",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            7,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 191
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "7/8",
+          "reject_word": 240
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "29/32",
+          "reject_word": 241
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "15/16",
+          "reject_word": 243
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "31/32",
+          "reject_word": 247
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            254
+          ],
+          "reject": "1",
+          "reject_word": 255
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "3/4",
+          "masks": [
+            15,
+            240
+          ],
+          "reject": "3/4",
+          "reject_word": 187,
+          "right": "1/3",
+          "right_best_reject": "0",
+          "wrong": "0"
+        },
+        {
+          "left": "1/3",
+          "left_best_reject": "0",
+          "masks": [
+            23,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "1/4"
+        }
+      ]
+    },
+    "perfect/Q4/2": {
+      "den": 32,
+      "feasible_reject_values": 33,
+      "frontier": [
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0
+        },
+        {
+          "best_wrong": "3/16",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/32",
+          "reject_word": 1
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/16",
+          "reject_word": 512
+        },
+        {
+          "best_wrong": "5/32",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "3/32",
+          "reject_word": 513
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 1536
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "5/32",
+          "reject_word": 1537
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "3/16",
+          "reject_word": 1539
+        },
+        {
+          "best_wrong": "1/8",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "7/32",
+          "reject_word": 1543
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/4",
+          "reject_word": 5632
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "9/32",
+          "reject_word": 5633
+        },
+        {
+          "best_wrong": "3/32",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "5/16",
+          "reject_word": 12288
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            1,
+            6,
+            40,
+            208
+          ],
+          "reject": "11/32",
+          "reject_word": 5680
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "3/8",
+          "reject_word": 14592
+        },
+        {
+          "best_wrong": "1/16",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "13/32",
+          "reject_word": 14593
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "7/16",
+          "reject_word": 45312
+        },
+        {
+          "best_wrong": "1/32",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/32",
+          "reject_word": 45056
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "1/2",
+          "reject_word": 47360
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "17/32",
+          "reject_word": 47361
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "9/16",
+          "reject_word": 47363
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "19/32",
+          "reject_word": 47367
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "5/8",
+          "reject_word": 61440
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "21/32",
+          "reject_word": 61441
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "11/16",
+          "reject_word": 61443
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "23/32",
+          "reject_word": 61447
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "3/4",
+          "reject_word": 61455
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "25/32",
+          "reject_word": 61471
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "13/16",
+          "reject_word": 61503
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "27/32",
+          "reject_word": 61567
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "7/8",
+          "reject_word": 61695
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "29/32",
+          "reject_word": 61951
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "15/16",
+          "reject_word": 62463
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "31/32",
+          "reject_word": 63487
+        },
+        {
+          "best_wrong": "0",
+          "masks": [
+            1,
+            2,
+            4,
+            248
+          ],
+          "reject": "1",
+          "reject_word": 65535
+        }
+      ],
+      "lower_envelope": [
+        {
+          "left": "0",
+          "left_best_reject": "1/2",
+          "masks": [
+            1,
+            2,
+            12,
+            240
+          ],
+          "reject": "1/2",
+          "reject_word": 47360,
+          "right": "1/3",
+          "right_best_reject": "1/8",
+          "wrong": "0"
+        },
+        {
+          "left": "1/3",
+          "left_best_reject": "1/8",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "1/8",
+          "reject_word": 1536,
+          "right": "1/2",
+          "right_best_reject": "0",
+          "wrong": "1/8"
+        },
+        {
+          "left": "1/2",
+          "left_best_reject": "0",
+          "masks": [
+            1,
+            2,
+            20,
+            232
+          ],
+          "reject": "0",
+          "reject_word": 0,
+          "right": "1",
+          "right_best_reject": "0",
+          "wrong": "3/16"
+        }
+      ]
+    }
+  },
+  "same_grid_checks": 64
+}

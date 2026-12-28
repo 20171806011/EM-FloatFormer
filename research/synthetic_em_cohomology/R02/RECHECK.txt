@@ -1,0 +1,9 @@
+Root recheck 2026-12-28 UTC. Python standard library on CPU.
+All 4 scripts exit 0; JSON comparison:
+b_frontier_results.json True
+b_results.json True
+exact_counts_r02_a.json True
+crosscheck_b_noise.json True
+First three scripts plus comparison wall time 2.785933269 seconds.
+Final crosscheck plus comparison 0.045466305 seconds.
+These timings do not measure model inference. No real recordings/GPU/training/deployment/Lean.
