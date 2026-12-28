@@ -1,0 +1,99 @@
+{
+  "path_sanity_check": {
+    "conditions": 6,
+    "binary_paths": 64,
+    "interval_checks": 960,
+    "single_change_or_constant": 12,
+    "failed": 0
+  },
+  "capture_metadata": {
+    "meta_sha256": {
+      "v3": "fa91d353162644cc05b0f6e9051f52bfc7bcbe71405f2d36224eeea99d5585d8",
+      "v4": "09662d670253c762fd5e6e17f1385dd588b08b728199ea793d4f650dfa946a30"
+    },
+    "train_capture_ids": 192,
+    "test_seen_capture_ids": 69,
+    "test_seen_ids_in_v3_train": 10,
+    "test_seen_new_ids": 28,
+    "new_protocol_counts": {
+      "CW_HF_WAV": 6,
+      "FM_WBFM": 8,
+      "LORA_CSS": 5,
+      "NR5G_OFDM": 1,
+      "SAT_PSK": 4,
+      "WIFI_OFDM": 4
+    },
+    "hardware": {
+      "protocols": 18,
+      "tags": 35,
+      "edges": 43,
+      "components": 10,
+      "independent_cycles": 0,
+      "tags_with_one_protocol": 32,
+      "test_seen": {
+        "n": 69,
+        "majority_hits": 51,
+        "seen_pair": 59,
+        "seen_tag": 60,
+        "seen_tag_hits": 48,
+        "missing_pair_in_same_component": 0
+      },
+      "new": {
+        "n": 28,
+        "majority_hits": 26,
+        "seen_pair": 24,
+        "seen_tag": 24,
+        "seen_tag_hits": 24,
+        "missing_pair_in_same_component": 0
+      }
+    },
+    "sample_rate_hz": {
+      "protocols": 18,
+      "tags": 36,
+      "edges": 56,
+      "components": 4,
+      "independent_cycles": 6,
+      "tags_with_one_protocol": 26,
+      "test_seen": {
+        "n": 69,
+        "majority_hits": 48,
+        "seen_pair": 63,
+        "seen_tag": 65,
+        "seen_tag_hits": 47,
+        "missing_pair_in_same_component": 2
+      },
+      "new": {
+        "n": 28,
+        "majority_hits": 24,
+        "seen_pair": 25,
+        "seen_tag": 26,
+        "seen_tag_hits": 24,
+        "missing_pair_in_same_component": 1
+      }
+    },
+    "hardware_and_rate": {
+      "protocols": 18,
+      "tags": 59,
+      "edges": 67,
+      "components": 13,
+      "independent_cycles": 3,
+      "tags_with_one_protocol": 54,
+      "test_seen": {
+        "n": 69,
+        "majority_hits": 51,
+        "seen_pair": 56,
+        "seen_tag": 56,
+        "seen_tag_hits": 48,
+        "missing_pair_in_same_component": 0
+      },
+      "new": {
+        "n": 28,
+        "majority_hits": 25,
+        "seen_pair": 23,
+        "seen_tag": 23,
+        "seen_tag_hits": 23,
+        "missing_pair_in_same_component": 0
+      }
+    }
+  }
+}

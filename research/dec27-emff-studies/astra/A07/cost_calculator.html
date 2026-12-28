@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>新协议的校准与标注预算 · EM-FloatFormer A07</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f4;color:#172e42;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1140px,95%);margin:0 auto;padding:32px 0 66px}
+header{padding:14px 4px 22px}
+.eyebrow{font-size:.82rem;font-weight:750;letter-spacing:.09em;color:#006e73}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(1.65rem,4.1vw,2.44rem);line-height:1.4;letter-spacing:-.025em;margin-top:10px}
+h2{font-size:1.18rem}h3{font-size:1.02rem;color:#006b71}
+.hint,small,footer{color:#4c6374;font-size:.91rem}
+.box{background:#fff;border:1px solid #d3e0e3;padding:23px;border-radius:14px;margin-bottom:14px}
+.controls{display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px}
+form label,.rangebox label{display:block;margin:0 0 15px;font-size:.9rem;font-weight:660}
+form input,form select,.rangebox input,.rangebox select{font:inherit;padding:8px 11px;color:#1a3446;background:#f7fafb;border:1px solid #bcced3;border-radius:7px;display:block;width:100%;margin-top:4px;font-weight:530;min-height:40px}
+.rangebox{display:grid;grid-template-columns:repeat(auto-fit,minmax(222px,1fr));gap:10px;margin-top:16px}
+.rangebox label{margin-bottom:0}
+.tick{background:#e1f3ef;color:#04534f;font-weight:710}
+input:focus,select:focus,button:focus{outline:3px solid #98d5d9}
+input[disabled]{opacity:.48}
+button{font:inherit;cursor:pointer;padding:7px 13px;border-radius:8px;background:#075e64;color:white;border:0}
+button.secondary{background:#ecf5f5;color:#09565c}
+button:hover{filter:brightness(.95)}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 19px;gap:12px}
+.metric{background:#f2f7f8;border-radius:9px;padding:12px 15px;font-size:.87rem;color:#486372}
+.metric b{display:block;font-size:clamp(1.05rem,2.48vw,1.62rem);font-variant-numeric:tabular-nums;color:#122e48}
+.metric:last-of-type{background:#e2f3f0}.metric:last-of-type b{color:#006565}
+.verdict{padding:13px 15px;background:#eff7f5;border-left:4px solid #007971;border-radius:3px;font-weight:620;line-height:1.8}
+.miss{background:#fff2ea;border-color:#b44e21;color:#923b19}
+#recommend{margin:12px 0 16px}
+svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
+.legend{display:flex;gap:12px 20px;flex-wrap:wrap;justify-content:center;font-size:.84rem}
+.legend span:before{content:"";background:var(--line);display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px}
+details{padding-top:6px}summary{cursor:pointer;color:#075e64;font-weight:640}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.91rem}
+td,th{padding:6px 10px;border-bottom:1px solid #dce5e7;text-align:right;white-space:nowrap}
+th{color:#234359;font-weight:630;background:#f0f5f7}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto;margin:12px 0}
+code{white-space:normal;color:#135659;font-family:Consolas,monospace}
+footer{padding:10px 4px}
+@media(max-width:815px){.controls,.twocol{grid-template-columns:1fr;gap:0}form{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}form h2,form p,form .buttons{grid-column:1/-1}.box{padding:16px}.metric{padding:9px 6px}.metric b{font-size:1.06rem}.metric{font-size:.79rem}.kpis{gap:5px}main{padding-top:12px}.twocol section+section{margin-top:15px}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}.metric{display:flex;justify-content:space-between;align-items:center;padding:6px 12px}form{grid-template-columns:1fr}.box{padding:12px}}
+.pilotline{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:17px 0}
+.pilotline button{padding:6px 0;background:#15364b;font-variant-numeric:tabular-nums}
+.pilotline button[aria-pressed="false"]{background:#f1f6f7;border:1px solid #c2d4d8;color:#315267}
+.pilotline button:disabled{cursor:default}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{font-size:.85rem;font-weight:650;border-radius:6px;text-decoration:none;color:#086268;background:white;padding:5px 10px}
+nav a:hover,nav a:focus{background:#075e64;color:white}
+@media(max-width:725px){.pilotline{grid-template-columns:repeat(8,minmax(0,1fr))}.rangebox{grid-template-columns:1fr}}
+</style>
+<main>
+<header>
+<div class="eyebrow">EM-FLOATFORMER &nbsp; / &nbsp; A07 &nbsp; · &nbsp; 离线研究附页</div>
+<h1>学会新协议，还要核对多少标签？</h1>
+<p>先比较已知目标和暂时未知目标下的源标签分配，再计算物理校准与标注的联合预算。最后可代入合成检验的单次错误率或自己的测量区间。各部分独立计算。</p>
+<nav aria-label="按问题查找"><a href="#source">分配源标签</a><a href="#late">后知目标</a><a href="#field">找状态字段</a><a href="#phase">估计相位</a><a href="#pilot">移动导频</a><a href="#alias">筛选整行</a><a href="#joint">联合预算</a><a href="#rates">反号率区间</a></nav>
+</header>
+<section class="box" id="source">
+<h2>已有的源标签，放在哪一段最有用？</h2>
+<p>同质的三段关系，每次核对有 10% 概率反号。输入各段已经核对的源标签数，计算还要购买多少个新标签。每段可填 0 至 24。固定计划在阅读源回答之前分配次数，反馈计划可以读完源回答再逐步选段。</p>
+<div class="rangebox">
+<label>第一段已有<input id="qStockA" type="number" value="0" min="0" max="24" step="1"></label>
+<label>第二段已有<input id="qStockB" type="number" value="0" min="0" max="24" step="1"></label>
+<label>第三段已有<input id="qStockC" type="number" value="24" min="0" max="24" step="1"></label>
+<label>允许的约定错误率
+<select id="qDigits">
+<option value="2">10⁻²　百分之一</option>
+<option value="4">10⁻⁴　万分之一</option>
+<option selected value="8">10⁻⁸　一亿分之一</option>
+</select></label>
+</div>
+<div class="buttons">
+<button type="button" class="secondary" id="stockNone">没有源标签</button>
+<button type="button" class="secondary" id="stockOne">24 个给一段</button>
+<button type="button" class="secondary" id="stockTwo">分给两段</button>
+<button type="button" id="stockThree">三段均分</button>
+</div>
+<div class="kpis" aria-live="polite">
+<div class="metric">固定计划所需新标签<b id="stockFixed"></b></div>
+<div class="metric">反馈计划所需新标签<b id="stockFeedback"></b></div>
+<div class="metric">反馈节约的新标签<b id="stockSaved"></b></div>
+</div>
+<div class="verdict" id="stockText"></div>
+<details>
+<summary>检验定理 4c 的高精度预算公式</summary>
+<div class="scroll"><table>
+<thead><tr><th>最弱的段</th><th>合计源标签</th><th>扣除源标签前</th><th>扣除后取正部</th></tr></thead>
+<tbody id="stockTerms"></tbody>
+</table></div>
+<p class="hint" id="stockApprox"></p>
+<p class="hint">精确值用式（15）的整数递推和二项分布求平均，逐个检验达标与前一预算。高精度公式取上表最后一列的最大值，含有未知的有界余项。这里只计算三段约定的乘积，先选关系再取新记录，各段的校准条件相同，未按信号强弱挑选样本。</p>
+</details>
+<details>
+<summary>源标签已经读过，按实际票差重新计算</summary>
+<p class="hint">此处独立于上方的标签条数。输入每段正反票数差的绝对值。反号率为 10%，三段独立且先验公平。给定这一批票，已更新为相应后验。若每段正好问过 6 次，票差只能是 0、2、4 或 6。</p>
+<div class="rangebox">
+<label>第一段绝对票差<input type="number" id="qPostA" min="0" max="50" step="1" value="0"></label>
+<label>第二段绝对票差<input type="number" id="qPostB" min="0" max="50" step="1" value="6"></label>
+<label>第三段绝对票差<input type="number" id="qPostC" min="0" max="50" step="1" value="6"></label>
+</div>
+<div class="buttons">
+<button type="button" class="secondary" id="postTies">三段全平票</button>
+<button type="button" class="secondary" id="postTwo">两段全票一致</button>
+<button type="button" class="secondary" id="postMixed">各差两票</button>
+<button type="button" id="postAll">每段全票一致</button>
+</div>
+<div id="postMessage" class="verdict" style="margin-top:16px" aria-live="polite"></div>
+<div class="scroll"><table><thead><tr><th>约定容限</th><th>最少新标签</th><th>上一步错误率</th><th>达标时错误率</th></tr></thead>
+<tbody id="postTable"></tbody></table></div>
+<p class="hint">使用式（15）逐预算核对。本段风险对新票取平均，以已收到的旧票为条件。若最小票差为 k，前 k 个新标签即使用最优策略也不能降低此条件平均错误率。</p>
+</details>
+</section>
+<section class="box" id="late">
+<h2>预训练时还不知道目标会用到哪两段</h2>
+<p>源阶段可以核对三段独立关系。源标签用完后才公布目标，它需要三段中任意两段的乘积。每次回答独立，反号率为 10%。比较三种源采购方法，目标公布后都允许逐步反馈。目标和真值在抽取任何随机数前固定，按最坏组合计平均错误率。</p>
+<div class="rangebox">
+<label>源标签总数 B（0 至 24）<input id="qLate" type="number" value="12" min="0" max="24" step="1"></label>
+<label>允许的约定错误率<select id="qLateLimit">
+<option value="800">8%</option>
+<option selected value="100">1%</option>
+<option value="1">0.01%</option>
+</select></label>
+</div>
+<div class="buttons">
+<button type="button" class="secondary" id="latePre0">没有源标签</button>
+<button type="button" class="secondary" id="latePre1">8 个源标签，容限 8%</button>
+<button type="button" class="secondary" id="latePre2">12 个源标签，容限 1%</button>
+<button type="button" id="latePre3">24 个源标签，容限 0.01%</button>
+</div>
+<div class="kpis" aria-live="polite">
+<div class="metric">事先固定次数<b id="lateDet"></b></div>
+<div class="metric">事先随机分配<b id="lateMixed"></b></div>
+<div class="metric">源标签可反馈分配<b id="lateActive"></b></div>
+</div>
+<div class="verdict" id="lateText"></div>
+<div class="scroll"><table>
+<thead><tr><th>源阶段</th><th>三段分配示例</th><th>最少新标签</th><th>少一次的错误率</th><th>达标错误率</th></tr></thead>
+<tbody id="lateCompare"></tbody></table></div>
+<p class="hint">固定方案逐一枚举总数为 B 的三元组，取最坏两段上的最优值。随机方案将选中的三元组均匀置换。反馈方案对全部可能的回答逐步优化。各行的分配示例对应本行达标时的预算，少一次的错误率也经过重新优化。精确比较采用整数运算，显示值四舍五入。详见定理 7c 后的有限预算算例。</p>
+</section>
+<section class="box" id="field">
+<h2>除了极性，还不知道该读哪一个位置</h2>
+<p>预训练解决了多少接收噪声，决定学会字段还差多少标签。每帧给 K 个独立公平的硬判决。位置和极性跨帧固定，没有关于它们的旧资料。一次核对只返回一个状态位的真值。第 8.14 节说明怎样用公开重排与翻转构造这种接口。</p>
+<div class="rangebox">
+<label>可能的位置 K（1 至 10 万）<input type="number" id="qFieldK" min="1" max="100000" step="1" value="16"></label>
+<label>规范位反号率（%）<input type="number" id="qFieldP" min="0" max="50" step="0.01" value="10"></label>
+<label>允许的解析错率（%）<input type="number" id="qFieldE" min="0.001" max="49" step="0.001" value="5"></label>
+<label>新帧可比已知位置和极性多错几个百分点<input type="number" id="qFieldD" min="0.001" max="49" step="0.001" value="2.5"></label>
+</div>
+<div class="buttons">
+<button type="button" id="fieldReset">16 个位置，10% 反号</button>
+<button type="button" id="fieldPoor" class="secondary">反号增至 25%</button>
+<button type="button" id="fieldFixed" class="secondary">已知位置</button>
+<button type="button" id="fieldLarge" class="secondary">1001 个位置，无噪声</button>
+</div>
+<div class="kpis" aria-live="polite">
+  <div class="metric">写对位置和极性<b id="fieldPrice"></b></div>
+  <div class="metric">读准新帧，固定一个解析<b id="fieldBit"></b></div>
+  <div class="metric">同时达标的最少核对<b id="fieldBoth"></b></div>
+</div>
+<div class="verdict" id="fieldMessage"></div>
+<svg viewBox="0 0 720 240" role="img" aria-label="解析错误率与新帧位错误率随标签预算变化，水平点线为各自门限" id="fieldChart"></svg>
+<div class="legend"><span style="--line:#075e64">解析错误率</span><span style="--line:#bd5228">新帧状态位错误率</span></div>
+<div class="scroll"><table><thead><tr><th>核对标签</th><th>解析错误率</th><th>状态位错误率</th><th>超过物理底线</th></tr></thead>
+<tbody id="fieldDetails"></tbody></table></div>
+<p class="hint">被动核对，按最大绝对票差选位置，符号随票差，平局公平。曲线按（31cad）用浮点数计算到所需区间，最多 256 票。与门限相差不足 10⁻¹² 时按相等处理。保留多个解释联合预测可能再减少位错误，解析达标数不变。计算没有计入测量反号率的源标定费。</p>
+</section>
+<section class="box" id="phase">
+<h2>物理校准还需要多少个已知符号？</h2>
+<p>独立的二相调制算例。导频和数据的联合信道在不同块重抽，但所有源和目标具有相同的相关幅度 r 与相对相位。每个块给一对复观测。核对符号须在观察波形之前指定。目标的正负含义已知。</p>
+<div class="rangebox">
+<label>相关幅度 r（0.1 至 0.9）<input id="qRho" type="number" value="0.5" min="0.1" max="0.9" step="0.01"></label>
+<label>容许的超额错误率除以 r（%）<input id="qRelative" type="number" value="1" min="0.001" max="5" step="0.001"></label>
+<label>未核对块 u<input id="qBlocks" type="number" value="49" min="0" max="1000000000" step="1"></label>
+<label>源已知符号数<input id="qKnown" type="number" value="0" min="0" max="10000000" step="1"></label>
+</div>
+<div class="buttons">
+<button type="button" class="secondary" id="phaseReset">还原论文算例</button>
+<button type="button" class="secondary" id="phaseHalf">一半临界量</button>
+<button type="button" id="phaseCrit">代入临界量</button>
+<button type="button" class="secondary" id="phaseDoubled">两倍临界量</button>
+</div>
+<div class="kpis" aria-live="polite">
+<div class="metric">没有未核对块，精确式<b id="phaseNone"></b></div>
+<div class="metric">模半周的方向已知，精确式<b id="phaseEnd"></b></div>
+<div class="metric">当前 u，渐近估计<b id="phaseNow"></b></div>
+</div>
+<div class="verdict" id="phaseDesc"></div>
+<p class="hint" id="phaseInfo"></p>
+<div class="scroll"><table>
+<thead><tr><th>未核对记录</th><th>块数 u</th><th>所需已知符号总数</th><th>还需新增</th><th>角度项</th><th>翻转项</th></tr></thead>
+<tbody id="phaseTable"></tbody></table></div>
+<details><summary>这些数字能保证达标吗？</summary>
+<p>上方三张卡片均已扣除源中的已知符号数。前两个条件用式（8ab）的一维积分计算，显示首次达标的整数。中间条件的最优预算必在这两个端点之间。最后一张卡片和表格使用式（8t）中的近似预算，按未扣除源之前的总数计算表末两项，它们都是除以 r 后的量。</p>
+<p>近似解与最优预算可相差若干个符号。高精度极限下，乘以 r 的平方后的预算误差一致有界。有限预算要另外核对，尤其在临界区。未知相位若在每个协议独立重抽，此页的合并计价不再适用。</p>
+</details>
+</section>
+<section class="box" id="pilot">
+<h2>八个导频放在哪里，哪些时延功率仍然看不清？</h2>
+<p class="hint">式（8am）和（8an）。一行 32 列，16 个可能时延，功率和为 1。只观察八个已知导频。点击一个实心位置移走导频，再点空位补入。计算使用实际列差除以二后的模 16 余数。</p>
+<div class="buttons">
+<button type="button" id="pilot0">原等间距</button>
+<button type="button" class="secondary" id="pilot1">只移一齿</button>
+<button type="button" class="secondary" id="pilot2">移两齿</button>
+<button type="button" class="secondary" id="pilot3">移三齿</button>
+<button type="button" class="secondary" id="pilot4">移四齿</button>
+</div>
+<div class="pilotline" role="group" aria-label="导频实际列号，按下表示有导频">
+<button type="button" aria-pressed="true" id="pcol0">0</button>
+<button type="button" aria-pressed="false" id="pcol1">2</button>
+<button type="button" aria-pressed="true" id="pcol2">4</button>
+<button type="button" aria-pressed="false" id="pcol3">6</button>
+<button type="button" aria-pressed="true" id="pcol4">8</button>
+<button type="button" aria-pressed="false" id="pcol5">10</button>
+<button type="button" aria-pressed="true" id="pcol6">12</button>
+<button type="button" aria-pressed="false" id="pcol7">14</button>
+<button type="button" aria-pressed="true" id="pcol8">16</button>
+<button type="button" aria-pressed="false" id="pcol9">18</button>
+<button type="button" aria-pressed="true" id="pcol10">20</button>
+<button type="button" aria-pressed="false" id="pcol11">22</button>
+<button type="button" aria-pressed="true" id="pcol12">24</button>
+<button type="button" aria-pressed="false" id="pcol13">26</button>
+<button type="button" aria-pressed="true" id="pcol14">28</button>
+<button type="button" aria-pressed="false" id="pcol15">30</button>
+</div>
+<div aria-live="polite"><div class="verdict" id="pilotStatus"></div>
+<div class="kpis">
+<div class="metric">奇数差最小重数<b id="pilotOdd"></b></div>
+<div class="metric">非零偶数差最小重数<b id="pilotEven"></b></div>
+<div class="metric">独立可见方向<b id="pilotRank"></b></div>
+</div></div>
+<div class="scroll"><table><thead><tr><th>半列差</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+<tbody id="pilotCounts"></tbody></table></div>
+<p class="hint">每份计数必须来自同一相干行。差 9 至 15 与差 7 至 1 镜像。仅考虑已知符号的同一布局能看到全部方向时即可恢复功率。未标注数据还可能提供额外线索。</p>
+</section>
+<section class="box" id="alias">
+<h2>能看整行时，一个规范符号位有多大作用？</h2>
+<p class="hint">式（8at）和（8av）的独立算例。固定原等间距导频，独立均匀 16-QAM，线性圆高斯信道。时延功率全在前八格或全在后八格。两种可能下，整行接收信号的分布相同，列 2 的实轴符号位相反。</p>
+<div class="rangebox">
+<label>可浏览的独立行数 n
+<input type="number" id="qGridN" min="1" max="100000" step="1" value="64"></label>
+<label>每列圆高斯噪声方差 ν
+<input type="number" id="qGridNoise" min="0.05" max="3" step="0.01" value="0.1"></label></div>
+<div class="buttons"><button type="button" id="gridFew">4 行</button>
+<button type="button" id="gridMid" class="secondary">64 行</button>
+<button type="button" id="gridMany" class="secondary">1024 行</button></div>
+<div aria-live="polite"><div class="kpis">
+<div class="metric">随取一行核对的判向错误率<b id="gridBlind"></b></div>
+<div class="metric">没有合格候选的概率<b id="gridEmpty"></b></div>
+<div class="metric">先选再核对的判向错误率<b id="gridResult"></b></div>
+</div><div class="verdict" id="gridMessage"></div></div>
+<div class="scroll"><table><thead><tr><th>浏览行数</th><th>无候选</th><th>有合格行时的错率</th><th>计入猜测的错率</th></tr></thead>
+<tbody id="gridRows"></tbody></table></div>
+<details><summary>为什么浏览更多行有时仍然不够？</summary>
+<p>两个时延半区的相反方向需要标签才能分辨。本例只在有合格行时核对第一条合格记录的一位，否则猜测。标签数最多为 1。选择器是为了证明大样本保证而构造的，候选池小时，不能假设它总能遇到好记录。</p>
+<p>这是判别活跃时延半区的解析错误率，未计一般功率估计、测试噪声、字段翻译。这里没有使用网络实测。前一栏改变校准布局，本栏保持等间距，两个算例独立。</p>
+</details></section>
+<div class="controls" id="joint">
+<form class="box" onsubmit="return false">
+<h2>输入可用资源</h2>
+<p class="hint">测试幅度和噪声标准差均为 1。一个互补对提供两个实观测、至多一个字段标签。</p>
+<label>收缩后的关系段数 d
+<select id="d">
+<option value="0">0　约定已知</option>
+<option value="1" selected>1　可直接核对</option>
+<option value="2">2　需两段组合</option>
+<option value="3">3　需三段组合</option>
+<option value="4">4　需四段组合</option>
+<option value="-1">不连通　无可查路径</option>
+</select></label>
+<label>源物理覆盖
+<select id="physical">
+<option value="partial">等效校准对数量</option>
+<option value="full">已知偏置，物理全覆盖</option>
+</select></label>
+<label>等效源校准对 s<input type="number" id="s" min="0" max="1000000" step="1" value="0"></label>
+<label>标准化对比均值 μ<input type="number" id="mu" min=".1" max="4" step=".05" value="1"></label>
+<label>目标校准对 n<input type="number" id="n" min="0" max="100000" step="1" value="8"></label>
+<label>核对标签 m（至多 n）<input type="number" id="m" min="0" max="100000" step="1" value="8"></label>
+<label>容许的超额错误率（百分点）<input type="number" id="tol" min=".01" max="34" step=".01" value="1"></label>
+<div class="buttons"><button type="button" id="adopt">应用最小预算</button><button type="reset" class="secondary">重置</button></div>
+</form>
+<section class="box" aria-live="polite">
+<h2>预算评估</h2>
+<p class="hint">每次先选边再取新样本，标签预先均分。所有边提供相同的物理信息。容限按超出已知协议时物理误码率的百分点计算。</p>
+<div class="kpis">
+<div class="metric">物理错误率 p<b id="p"></b></div>
+<div class="metric">约定错误率 e<b id="e"></b></div>
+<div class="metric">总错误率 R<b id="risk"></b></div>
+</div>
+<div class="verdict" id="verdict"></div>
+<div id="recommend"></div>
+<h3>将每个新校准对都标注时的学习曲线</h3>
+<svg id="curve" viewBox="0 0 655 285" role="img" aria-label="全部标注时，超额错误率随目标校准对数变化的曲线"></svg>
+<div class="legend"><span style="--line:#006f73">总超额错误率</span><span style="--line:#72899b">物理部分</span><span style="--line:#b74b20">给定容限</span></div>
+<p class="hint">横轴为 n = m。纵轴为百分点，采用 log(1 + 超额百分点 / 0.1) 刻度。曲线在整数位置计算，连线只供阅读。</p>
+<hr style="border:0;border-top:1px solid #d7e1e6;margin:19px 0">
+<h3>只保留硬符号时，反馈有多大作用？</h3>
+<p id="hard"></p><p id="exp" class="hint"></p>
+</section>
+</div>
+<section class="box" id="rates">
+<h2>单次错误率有多准，才能报出一个标签数？</h2>
+<p class="hint">此处单独计算三段关系的硬回答模型，每次从新时隙核对一位，不能提前选高分样本。错误率指三段约定乘积的判错率。每次查询按式（15）选择票差绝对值最小的一段。</p>
+<div class="rangebox">
+<label>反号率来源
+<select id="sourceCase">
+<option value="test" selected>74003 · 布局 T</option>
+<option value="spread">74002 · 分散</option>
+<option value="cluster">74002 · 集中</option>
+<option value="equal4">74001 · equal4</option>
+<option value="exp16">74001 · exp16</option>
+<option value="predictA">A · 纯源分数预测</option>
+<option value="predictD">D · 混合源加行距预测</option>
+<option value="custom">手动输入</option>
+</select></label>
+<label>单次反号率下界（%）<input id="qLow" type="number" value="17.2016366004" min="0" max="50" step="any"></label>
+<label>单次反号率上界（%）<input id="qHigh" type="number" value="17.8510186958" min="0" max="50" step="any"></label>
+<label>约定错误率容限（%）<input id="qTarget" type="number" value="8" min=".001" max="49.999" step="any"></label>
+</div>
+<div class="kpis" aria-live="polite">
+<div class="metric">下界对应的预算<b id="mLow"></b></div>
+<div class="metric">上界对应的预算<b id="mHigh"></b></div>
+<div class="metric">点估计对应的预算<b id="mPoint"></b></div>
+</div>
+<div class="verdict" id="rangeText"></div>
+<p class="hint" id="rangeInfo" style="margin:10px 0"></p>
+<div class="scroll"><table>
+<thead><tr><th>标签数 m</th><th>允许的最高反号率</th><th>约定错误率下界</th><th>约定错误率上界</th></tr></thead>
+<tbody id="ranges"></tbody></table></div>
+<p class="hint">用各条可实现的回答历史计算错误概率，按反号次数合并同类项。临界值用二分法求得。只搜索 0 至 30 个标签，超过 30 不代表永远不能达标。表格显示达标区间附近的数值。区间上下界对调时自动按从小到大解释。</p>
+</section>
+<section class="box">
+<h2>先浏览样本池，再核对一个标签</h2>
+<p class="hint">独立算例固定为 μ = 1、d = 1。表内是约定错误率，未含独立测试位的物理噪声。标志按文中式（18）随样本池大小调整。此表不随上方参数变化。</p>
+<div class="scroll"><table>
+<thead><tr><th>候选对 N</th><th>只看符号</th><th>符号和一位标志</th><th>完整可靠度</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>15.86553%</td><td>15.86553%</td><td>15.86553%</td></tr>
+<tr><td>4</td><td>15.86553%</td><td>5.51043%</td><td>3.35754%</td></tr>
+<tr><td>16</td><td>15.86553%</td><td>1.59928%</td><td>0.64354%</td></tr>
+<tr><td>64</td><td>15.86553%</td><td>0.49063%</td><td>0.17546%</td></tr>
+<tr><td>256</td><td>15.86553%</td><td>0.17348%</td><td>0.06149%</td></tr>
+<tr><td>1,024</td><td>15.86553%</td><td>0.06899%</td><td>0.02517%</td></tr>
+</tbody></table></div>
+<details><summary>核对计算方法和适用条件</summary>
+<p>等效源数量 s 表示源在目标偏置方向提供物理信息 2s，不携带额外的路径证据。每个新对在该方向再提供信息 2。规范符号独立且均匀，半对数似然符号判决的已知协议错误率为 Φ(−1)。物理错误率按式（8），总错误率为 <code>p + (1 − 2p)e</code>。</p>
+<p>固定查询时把 m 分成 d 个相差至多 1 的整数 k。各边独立判错概率为 <code>Φ(−μ√k)</code>，乘积符号错误用式（10）。每边成功优势的对数关于 k 为凹函数，故均分最优。未覆盖路径上的任何一位都会令乘积不可区分。硬回答的最优反馈率按式（15）逐步计算。计算用双精度，极小值按显示精度舍入。</p>
+<p>“最小预算”先最小化新校准对数，再最小化其中核对的标签数。不能使用该计算页推断真实网络的误码率、独立信道之间的共享参数或未知语法的样本代价。</p>
+</details>
+</section>
+<footer>本页为本地静态文件，无外部依赖。完整数学假设、证明和实验见 EMFF_A07.pdf。</footer>
+</main>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const pct=x=>(100*x).toFixed(4)+'%';
+function Q(x){
+  if(x>=39)return 0;
+  const f=Math.exp(-.5*x*x)/Math.sqrt(2*Math.PI);
+  if(x<2.5){
+    let term=x, sum=x;
+    for(let i=1;i<80;i++){term*=x*x/(2*i+1);sum+=term;if(term<1e-17)break;}
+    return Math.max(0,.5-f*sum);
+  }
+  let a=0;
+  for(let k=144;k>=1;k--)a=k/(x+a);
+  return f/(x+a);
+}
+const p0=Q(1);
+function prob(s,n){return s===Infinity?p0:(s+n===0?.5:Q(1/Math.sqrt(1+1/(2*(s+n)))));}
+function parity(d,m,mu){
+  if(d===0)return 0;
+  if(d<0||m<d)return .5;
+  const k=Math.floor(m/d),r=m%d;
+  return -.5*Math.expm1((d-r)*Math.log1p(-2*Q(mu*Math.sqrt(k)))+
+        r*Math.log1p(-2*Q(mu*Math.sqrt(k+1))));
+}
+function joint(s,n,d,m,mu){
+  let p=prob(s,n);
+  return p+(1-2*p)*parity(d,m,mu);
+}
+function minimum(test,cap=100000){
+  if(test(0))return 0;
+  if(!test(cap))return null;
+  let lo=0,hi=cap;
+  while(hi-lo>1){const mid=(lo+hi)>>1;if(test(mid))hi=mid;else lo=mid;}
+  return hi;
+}
+function best(s,d,mu,eps){
+  const t=p0+eps;
+  let n=minimum(k=>joint(s,k,d,k,mu)<=t);
+  if(n===null)return null;
+  let m=minimum(k=>joint(s,n,d,k,mu)<=t,n);
+  return {n,m};
+}
+function hard(d,m,q){
+  const h=.5*Math.log((1-q)/q), mem=new Map();
+  function vote(k){
+    let sum=0,combo=1;
+    for(let j=0;j<=k;j++){
+      if(2*j>=k)sum+=combo*(2*j===k?.5:1)*q**j*(1-q)**(k-j);
+      combo*=(k-j)/(j+1);
+    }
+    return sum;
+  }
+  const v=Array.from({length:m+1},(_,k)=>1-2*vote(k));
+  function fix(n,k,atLeast){
+    if(k===1)return v[n];
+    let a=0;
+    for(let j=atLeast;j*k<=n;j++)a=Math.max(a,v[j]*fix(n-j,k-1,j));
+    return a;
+  }
+  function rec(t,state){
+    if(t===0)return (1-state.reduce((a,k)=>a*Math.tanh(h*k),1))/2;
+    const key=t+':'+state.join(',');
+    if(mem.has(key))return mem.get(key);
+    const k=state[0], r=(1+Math.tanh(h)*Math.tanh(h*k))/2;
+    const next=x=>rec(t-1,[x,...state.slice(1)].sort((a,b)=>a-b));
+    const y=r*next(k+1)+(1-r)*next(Math.abs(k-1));
+    mem.set(key,y);return y;
+  }
+  return {fixed:(1-fix(m,d,0))/2,fb:rec(m,Array(d).fill(0))};
+}
+function draw(s,d,mu,eps,last){
+  const max=Math.max(12,Math.min(100000,Math.ceil(last*1.4)));
+  const X=k=>60+576*(Math.log1p(k)/Math.log1p(max));
+  const Y=e=>241-217*Math.log1p(1000*Math.max(0,e))/Math.log(351);
+  const txt=(x,y,t,anchor='end')=>'<text x="'+x+'" y="'+y+'" fill="#4c6374" font-size="12.7" text-anchor="'+anchor+'">'+t+'</text>';
+  let html=txt(59,13,'超额错误率（百分点）','start');
+  for(const v of [0,.1,.5,1,3,10,34]){
+    let y=Y(v/100);
+    html+='<path d="M60 '+y+'H636" stroke="#dae4e8"/>'+txt(53,y+4,v);
+  }
+  let prev=-100;
+  for(let j=0;j<=6;j++){
+    const k=Math.round(Math.expm1(j*Math.log1p(max)/6)),x=X(k);
+    if(x-prev>38){html+=txt(x,261,k,'middle');prev=x;}
+  }
+  html+=txt(348,282,'校准对数量  n = m  （横轴按 log(1+n) 缩放）','middle');
+  const path=(fn,c)=>{let p='';let k=0;
+    while(true){p+=(p?'L':'M')+X(k).toFixed(2)+' '+Y(fn(k)-p0).toFixed(2);
+      if(k===max)break;
+      k=Math.min(max,k+Math.max(1,Math.floor(k/90)));
+    }
+    return '<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linejoin="round"/>';};
+  html+=path(k=>prob(s,k),'#72899b')+path(k=>joint(s,k,d,k,mu),'#006f73');
+  html+='<path d="M60 '+Y(eps)+'H636" fill="none" stroke="#b74b20" stroke-dasharray="6 4" stroke-width="2"/>';
+  $('curve').innerHTML=html;
+}
+const val=(id,round=true)=>{
+  const a=$(id);let x=Number(a.value===''?a.defaultValue:a.value);
+  x=Math.max(+a.min,Math.min(+a.max,x));return round?Math.round(x):x;
+};
+let opt=null;
+function display(){
+  $('s').disabled=$('physical').value==='full';
+  const s=$('s').disabled?Infinity:val('s'),d=+$('d').value,mu=val('mu',false);
+  const n=val('n'),m=Math.min(n,val('m')),eps=val('tol',false)/100;
+  const p=prob(s,n),e=parity(d,m,mu),r=joint(s,n,d,m,mu);
+  $('p').textContent=pct(p);$('e').textContent=pct(e);$('risk').textContent=pct(r);
+  $('verdict').className='verdict'+(r-p0>eps?' miss':'');
+  $('verdict').textContent='核对 '+m+' 个标签后，比已知协议基准 '+pct(p0)+' 高 '+(100*(r-p0)).toFixed(4)+' 个百分点，'+(r-p0<=eps?'达到容限。':'超出容限。');
+  opt=best(s,d,mu,eps);
+  const need=minimum(k=>joint(s,n,d,k,mu)<=p0+eps,n);
+  $('adopt').disabled=opt===null;
+  $('recommend').textContent=opt?
+    '最小预算为 '+opt.n+' 个新校准对，其中核对 '+opt.m+' 个标签。'+
+    (need===null?'目前的 '+n+' 对即使全标也不够。':'若保留当前的 '+n+' 对，最少核对 '+need+' 个标签。'):
+    '约定不连通。需要提供新的关系证据，或改变可核对的样本类型。';
+  draw(s,d,mu,eps,opt?opt.n:Math.max(12,n));
+  if(d>=1){
+    const k=Math.min(m,24),q=Q(mu),h=hard(d,k,q);
+    $('hard').textContent='在 '+k+' 次核对、单次反号率 '+pct(q)+' 下，固定分配的最优约定错误率为 '+pct(h.fixed)+'，反馈核对为 '+pct(h.fb)+'。'+(m>24?'此处有限递推只展示前 24 次核对。':'');
+    $('exp').textContent='若保留高斯软证据，大样本时固定与反馈方案每标签的错误指数分别为 '+(mu*mu/(2*d)).toFixed(4)+' 和 '+(2*d*mu*mu/((d+1)**2)).toFixed(4)+'。这是渐近速率。';
+  }else{
+    $('hard').textContent=d===0?'约定已知，可以直接进行物理判决。':'未连通时，任意查询分配都不能打破目标符号的对称性。';
+    $('exp').textContent='';
+  }
+}
+const form=document.querySelector('form');
+form.addEventListener('input',display);
+form.addEventListener('change',()=>{
+  for(let a of form.querySelectorAll('input'))a.value=val(a.id,!['mu','tol'].includes(a.id));
+  $('m').value=Math.min(+$('m').value,+$('n').value);display();
+});
+form.addEventListener('reset',()=>setTimeout(display,0));
+$('adopt').addEventListener('click',()=>{if(opt){$('n').value=opt.n;$('m').value=opt.m;display();}});
+display();
+const measured={
+ equal4:[.13282034734089804,.13795323541510301,.13535443474264705],
+ exp16:[.21423767126959903,.22055357876256862,.21729592715992646],
+ spread:[.13468334153039682,.14133575330460216,.13810460707720587],
+ cluster:[.18434541879892974,.1921556935699027,.18831499885110295],
+ test:[.1720163660036732,.17851018695759893,.17530459449404762],
+ predictA:[.13955988,.13955988,.13955988],
+ predictD:[.17277285,.17277285,.17277285]
+};
+function coefficients(){
+  let states=new Map([['0,0,0',1]]),out=[];
+  for(let m=0;m<=30;m++){
+    const next=new Map(),errors=Array(m+1).fill(0);
+    for(const [v,c] of states){
+      const u=v.split(',').map(Number);
+      const prod=u[0]*u[1]*u[2],k=(m-u[0]-u[1]-u[2])/2;
+      errors[k]+=c*(prod===0?1:(prod<0?2:0));
+      const a=u.map(Math.abs),ix=a.indexOf(Math.min(...a));
+      for(const dx of [-1,1]){
+        const w=u.slice();w[ix]+=dx;
+        const key=w.join(',');next.set(key,(next.get(key)||0)+c);
+      }
+    }
+    out.push(errors);states=next;
+  }
+  return out;
+}
+const poly=coefficients();
+function voteRisk(m,q){
+  return .5*poly[m].reduce((v,c,k)=>v+c*q**k*(1-q)**(m-k),0);
+}
+function threshold(m,eta){
+  let l=0,h=.5;
+  if(m<3)return null;
+  for(let i=0;i<60;i++){const q=(l+h)/2;if(voteRisk(m,q)>eta)h=q;else l=q;}
+  return (l+h)/2;
+}
+function labels(q,eta){
+  for(let m=3;m<=30;m++)if(voteRisk(m,q)<=eta)return m;
+  return 31;
+}
+function setPreset(){
+  const rule=measured[$('sourceCase').value];
+  if(rule){$('qLow').value=String(100*rule[0]);$('qHigh').value=String(100*rule[1]);}
+  updateRange();
+}
+function updateRange(){
+  const name=$('sourceCase').value,rule=measured[name];
+  const a=val('qLow',false)/100,b=val('qHigh',false)/100,eta=val('qTarget',false)/100;
+  const low=Math.min(a,b),high=Math.max(a,b),q=rule?rule[2]:(a+b)/2;
+  const ml=labels(low,eta),mh=labels(high,eta),mp=labels(q,eta);
+  const count=n=>n>30?'超过 30 个':n+' 个';
+  $('mLow').textContent=count(ml);$('mHigh').textContent=count(mh);$('mPoint').textContent=count(mp);
+  $('rangeText').className='verdict'+(ml!==mh||mh>30?' miss':'');
+  $('rangeText').textContent=mh>30?'按反号率上界核算，30 个标签仍不够。':
+      ml===mh?'在给定范围内，首次达标都需要 '+ml+' 个标签。':
+      '首次达标可能需要 '+ml+' 至 '+mh+' 个标签。按反号率上界规划应留出 '+mh+' 个。';
+  $('rangeInfo').textContent='点估计为 '+pct(q)+'。'+(name==='custom'?'手动输入时以区间中点为点估计，未赋予区间统计置信度。':
+      name.startsWith('predict')?'这里用补验前源校准给出的单点预测，未给预测误差范围。':
+      '这里使用已保存的规范位真值做事后推断，五种合成条件的同时覆盖率在稿件所列抽样假设下至少为 95%。');
+  let html='';
+  for(let k=Math.min(25,Math.max(3,ml-2));k<=Math.min(30,Math.max(mh+2,8));k++){
+    html+='<tr'+(k===mp?' class="tick"':'')+'><td>'+k+'</td><td>'+pct(threshold(k,eta))+'</td><td>'+
+      pct(voteRisk(k,low))+'</td><td>'+pct(voteRisk(k,high))+'</td></tr>';
+  }
+  $('ranges').innerHTML=html;
+}
+$('sourceCase').addEventListener('change',setPreset);
+for(const key of ['qLow','qHigh','qTarget']){
+  $(key).addEventListener('input',()=>{if(key!=='qTarget')$('sourceCase').value='custom';updateRange();});
+  $(key).addEventListener('change',()=>{$(key).value=val(key,false);updateRange();});
+}
+setPreset();
+// BSC with q=1/10. Every finite-budget comparison below uses integers.
+const stockMemo=new Map();
+const pow9=Array.from({length:170},(_,i)=>9n**BigInt(i));
+const pow10=Array.from({length:190},(_,i)=>10n**BigInt(i));
+function stockVotes(n){
+  let a=0n,b=1n;
+  for(let j=0;2*j<n;j++){
+    a+=b*(pow9[n-j]-pow9[j]);
+    b=b*BigInt(n-j)/BigInt(j+1);
+  }
+  return a;
+}
+const adv=Array.from({length:125},(_,i)=>stockVotes(i));
+function stockStart(s){
+  let a=[],b=1n;
+  for(let j=0;2*j<=s;j++){
+    a.push([s-2*j,(2*j===s?1n:2n)*b*pow9[j]]);
+    b=b*BigInt(s-j)/BigInt(j+1);
+  }
+  return a;
+}
+function marginCost(m,x,y,z){
+  const key=(((m<<7)+x<<7)+y<<7)+z;
+  let result=stockMemo.get(key);
+  if(result!==undefined)return result;
+  if(!m){
+    result=(pow9[x]+1n)*(pow9[y]+1n)*(pow9[z]+1n)-(pow9[x]-1n)*(pow9[y]-1n)*(pow9[z]-1n);
+  }else{
+    const up=(x===z?marginCost(m-1,x,x,x+1):x===y?
+               marginCost(m-1,x,x+1,z):marginCost(m-1,x+1,y,z));
+    result=x===0?2n*up:up+9n*marginCost(m-1,x-1,y,z);
+  }
+  stockMemo.set(key,result);
+  return result;
+}
+function stockValues(s,digits){
+  const [a,b,c]=[...s].sort((x,y)=>x-y);
+  const n=a+b+c,goal=pow10[digits];
+  const histories=new Map();
+  for(const [i,u] of stockStart(a))for(const [j,v] of stockStart(b))for(const [k,w] of stockStart(c)){
+    const [x,y,z]=[i,j,k].sort((p,q)=>p-q);
+    const key=(x*128+y)*128+z;
+    histories.set(key,(histories.get(key)||0n)+u*v*w);
+  }
+  const fb=m=>{
+    const den=16n*pow10[n+m];
+    let num=0n;
+    for(const [key,weight] of histories){
+      num+=weight*marginCost(m,key>>14,(key>>7)&127,key&127);
+    }
+    return num*goal<=den;
+  };
+  const plan=m=>{
+    const target=(goal-2n)*pow10[m+n];
+    for(let i=0;i<=m;i++)for(let j=0;j<=m-i;j++)
+      if(goal*adv[a+i]*adv[b+j]*adv[c+m-i-j]>=target)return true;
+    return false;
+  };
+  function exact(test,bound){
+    const x=minimum(test,bound);
+    if(x===null||!test(x)||(x&&test(x-1)))throw new Error('预算边界未通过核对');
+    return x;
+  }
+  const h=Math.log(3),l=digits*Math.log(10);
+  const terms=[a,a+b,n].map((s,j)=>{
+    const rate=Math.log(Math.cosh(h)/Math.cosh(h*j/(j+2)));
+    const need=(l-(j===0?.5*Math.log(l):0))/rate;
+    return {s,need,price:Math.max(0,need-s)};
+  });
+  const fixed=exact(plan,100),feedback=exact(fb,54);
+  if(stockMemo.size>180000)stockMemo.clear();
+  return {n,fixed,feedback,terms,approx:Math.max(...terms.map(x=>x.price))};
+}
+const stockInputs=['qStockA','qStockB','qStockC'];
+function updateStock(){
+  const s=stockInputs.map(key=>val(key));
+  const r=stockValues(s,+$('qDigits').value);
+  $('stockFixed').textContent=r.fixed+' 个';
+  $('stockFeedback').textContent=r.feedback+' 个';
+  $('stockSaved').textContent=(r.fixed-r.feedback)+' 个';
+  $('stockText').textContent='已有 '+r.n+' 个源标签。'+(r.feedback?
+      '允许反馈时，再核对 '+r.feedback+' 次即可达标，'+(r.feedback-1)+' 次仍不够。':
+      '现有源标签在模型中已经足够。');
+  $('stockTerms').innerHTML=r.terms.map((o,i)=>'<tr'+(o.price===r.approx?' class="tick"':'')+
+      '><td>前 '+(i+1)+' 段</td><td>'+o.s+'</td><td>'+o.need.toFixed(2)+'</td><td>'+
+      o.price.toFixed(2)+'</td></tr>').join('');
+  $('stockApprox').textContent='式（15i）的显式项为 '+r.approx.toFixed(2)+
+      '，反馈整数预算为 '+r.feedback+'，绝对差为 '+Math.abs(r.approx-r.feedback).toFixed(2)+'。';
+}
+for(const [key,values] of Object.entries({stockNone:[0,0,0],stockOne:[0,0,24],stockTwo:[0,12,12],stockThree:[8,8,8]}))
+  $(key).addEventListener('click',()=>{stockInputs.forEach((id,i)=>$(id).value=values[i]);updateStock();});
+for(const key of stockInputs){
+  $(key).addEventListener('input',updateStock);
+  $(key).addEventListener('change',()=>{$(key).value=val(key);updateStock();});
+}
+$('qDigits').addEventListener('change',updateStock);
+updateStock();
+// A target using an unknown pair chosen after the source stage.
+const dualPost=new Map(),lateCache=new Map();
+function postPair(m,x,y){
+  if(x>y)return postPair(m,y,x);
+  const key=(m*64+x)*64+y;
+  if(dualPost.has(key))return dualPost.get(key);
+  let out;
+  if(!m)out=2n*(pow9[x]+pow9[y]);
+  else{
+    const up=postPair(m-1,x+1,y);
+    out=x>0?up+9n*postPair(m-1,x-1,y):2n*up;
+  }
+  dualPost.set(key,out);return out;
+}
+function lateRisk(B,m){
+  const entry=B*64+m;
+  if(lateCache.has(entry))return lateCache.get(entry);
+  const cache=new Map(),pairs=new Map();
+  function pre(b,x,y,z){
+    if(x>y)return pre(b,y,x,z);
+    if(y>z)return pre(b,x,z,y);
+    const key=((b*32+x)*32+y)*32+z;
+    if(cache.has(key))return cache.get(key);
+    let result;
+    if(!b)result=(pow9[x]+1n)*postPair(m,y,z)+(pow9[y]+1n)*postPair(m,x,z)+
+        (pow9[z]+1n)*postPair(m,x,y);
+    else{
+      function query(u,v,w){
+        const up=pre(b-1,u+1,v,w);
+        return u>0?up+9n*pre(b-1,u-1,v,w):2n*up;
+      }
+      result=query(x,y,z);
+      if(y!==x){const a=query(y,x,z);if(a<result)result=a;}
+      if(z!==y){const a=query(z,x,y);if(a<result)result=a;}
+    }
+    cache.set(key,result);return result;
+  }
+  function fixed(x,y){
+    const key=x*32+y;
+    if(pairs.has(key))return pairs.get(key);
+    let value=0n;
+    for(const [a,t] of stockStart(x))for(const [b,u] of stockStart(y))
+      value+=t*u*postPair(m,a,b);
+    value*=pow10[B-x-y];
+    pairs.set(key,value);
+    return value;
+  }
+  const r={den:48n*pow10[B+m],active:pre(B,0,0,0)};
+  for(let x=0;x*3<=B;x++)for(let y=x;x+2*y<=B;y++){
+    const z=B-x-y,xy=fixed(x,y),xz=fixed(x,z),yz=fixed(y,z);
+    const worst=6n*[xy,xz,yz].reduce((a,b)=>a>b?a:b),mix=2n*(xy+xz+yz);
+    if(r.det===undefined||worst<r.det){r.det=worst;r.detShape=[x,y,z];}
+    if(r.mixed===undefined||mix<r.mixed){r.mixed=mix;r.mixedShape=[x,y,z];}
+  }
+  if(!(r.active<=r.mixed&&r.mixed<=r.det))throw new Error('源计划的最优值次序不符');
+  lateCache.set(entry,r);return r;
+}
+function lateBudget(B,units){
+  const answer={};
+  for(const key of ['det','mixed','active']){
+    function enough(m){const r=lateRisk(B,m);return 10000n*r[key]<=r.den*BigInt(units);}
+    const m=minimum(enough,21);
+    if(m===null||!enough(m)||(m&&enough(m-1)))throw new Error('目标公布后的预算边界不符');
+    const v=lateRisk(B,m);
+    const rate=r=>(Number(r[key])/Number(r.den)*100).toFixed(6)+'%';
+    answer[key]={m,shape:key==='active'?'按回答更新':v[key+'Shape'].join('、'),
+      previous:m?rate(lateRisk(B,m-1)):'—',attained:rate(v)};
+  }
+  return answer;
+}
+function updateLate(){
+  const B=val('qLate'),units=+$('qLateLimit').value;
+  const r=lateBudget(B,units);
+  $('lateDet').textContent=r.det.m+' 个';
+  $('lateMixed').textContent=r.mixed.m+' 个';
+  $('lateActive').textContent=r.active.m+' 个';
+  $('lateText').textContent='已有 '+B+' 个源标签。'+(r.active.m?
+      '允许源反馈时，目标公布后至少再核对 '+r.active.m+' 次。':'允许源反馈时，公布目标即可达标。')+
+     (r.det.m>r.active.m?'与事先固定各段次数相比，节约 '+(r.det.m-r.active.m)+' 个新标签。':
+       '当前条件下，三种方案所需的新标签数相同。');
+  $('lateCompare').innerHTML=[['det','固定次数'],['mixed','随机置换'],['active','按回答分配']]
+    .map(([key,name])=>'<tr'+(key==='active'?' class="tick"':'')+'><td>'+name+'</td><td>'+
+      r[key].shape+'</td><td>'+r[key].m+'</td><td>'+r[key].previous+'</td><td>'+r[key].attained+'</td></tr>').join('');
+}
+for(const [key,B,units] of [['latePre0',0,0],['latePre1',8,800],['latePre2',12,100],['latePre3',24,1]]){
+  $(key).addEventListener('click',()=>{$('qLate').value=B;if(units)$('qLateLimit').value=units;updateLate();});
+}
+$('qLate').addEventListener('input',updateLate);
+$('qLate').addEventListener('change',()=>{$('qLate').value=val('qLate');updateLate();});
+$('qLateLimit').addEventListener('change',updateLate);
+updateLate();
+// Standalone second-order PSK phase experiment. Integrals use fixed Gauss-Legendre nodes.
+function quadraturePoints(n){
+  const out=[];
+  for(let j=0;j<n/2;j++){
+    let z=Math.cos(Math.PI*(j+.75)/(n+.5)),deriv=0;
+    for(let l=0;l<20;l++){
+      let f=1,g=z;
+      for(let k=2;k<=n;k++){const h=((2*k-1)*z*g-(k-1)*f)/k;f=g;g=h;}
+      deriv=n*(f-z*g)/(1-z*z);
+      const next=z-g/deriv;
+      if(Math.abs(next-z)<2e-16)break;
+      z=next;
+    }
+    const w=1/((1-z*z)*deriv*deriv);
+    out.push([.5*(1-z),w],[.5*(1+z),w]);
+  }
+  return out;
+}
+const phaseNodes=quadraturePoints(96);
+function integ(l,u,f){
+  let s=0;
+  for(const p of phaseNodes)s+=p[1]*f(l+(u-l)*p[0]);
+  return s*(u-l);
+}
+function phaseLoss(r,n,full=false){
+  if(n===0)return .5;
+  const sq=Math.sqrt(n),z=sq*r,lim=Math.min(10,sq);
+  if(z>=lim&&!full)return 0;
+  const pdf=x=>n===1?1:Math.exp((n-1)*Math.log1p(-(x*x/n)));
+  const scale=1/(2*integ(0,lim,pdf));
+  let y= z>=lim ? 0 : integ(z,lim,pdf);
+  if(full){
+    const b=1-r*r,cut=Math.min(z,lim);
+    y+=integ(0,Math.PI/2,t=>{
+      const x=cut*Math.sin(t);
+      const g=(x/z)**2*b*b/(1-(1+b)*x*x/n);
+      return cut*Math.cos(t)*pdf(x)*g/(1+Math.sqrt(Math.max(0,1-g)));
+    });
+  }
+  return scale*y;
+}
+function phaseInputs(r,b){
+  const d=1-r*r;
+  const J1=2*r*r/d;
+  const integral=integ(0,48,t=>(1+t)*Math.exp(-t)*Math.expm1(-r*t)**2/(1+Math.exp(-2*r*t)));
+  const J2=J1*(r*r*(2-r*r)+.5*d*d*integral);
+  return {r,b,A:d/4,J1,J2,uc:d/(4*b*J2)};
+}
+function phasePrice(par,u){
+  const {r,b,A,J1,J2}=par;
+  function price(n){return u<0?phaseLoss(r,n,u===-1):phaseLoss(r,n)+A/(n*J1+u*J2);}
+  let lo=0,hi=1;
+  while(price(hi)>b){lo=hi;hi*=2;if(hi>1e8)throw new Error('校准预算越界');}
+  while(hi-lo>1){
+    const n=Math.floor((lo+hi)/2);
+    if(price(n)>b)lo=n;else hi=n;
+  }
+  return {n:hi,alias:phaseLoss(r,hi),aim:price(hi),before:price(lo)};
+}
+const phaseNum=id=>{
+  const e=$(id),x=Number(e.value),k=Math.round(1/Number(e.step));
+  return Math.min(+e.max,Math.max(+e.min,Math.round(k*x)/k));
+};
+function updatePhase(frac=-1){
+  const r=phaseNum('qRho'),b=phaseNum('qRelative')/100;
+  const p=phaseInputs(r,b);
+  if(frac>=0)$('qBlocks').value=Math.round(frac*p.uc);
+  const u=phaseNum('qBlocks'),s=phaseNum('qKnown');
+  const left=n=>Math.max(n-s,0);
+  const fmt=n=>n.toLocaleString('zh-CN');
+  const pr=x=>(x*100).toPrecision(5)+'%';
+  const none=phasePrice(p,-1),end=phasePrice(p,-2),now=phasePrice(p,u);
+  $('phaseNone').textContent=fmt(left(none.n))+' 个';
+  $('phaseEnd').textContent=fmt(left(end.n))+' 个';
+  $('phaseNow').textContent='约 '+fmt(left(now.n))+' 个';
+  $('phaseDesc').textContent='知参错误率 '+pr((1-r)/2)+'，允许再增加 '+(100*r*b).toPrecision(5)+
+    ' 个百分点。两个端点把最少新增量夹在 '+fmt(left(end.n))+' 和 '+fmt(left(none.n))+' 之间。'+
+    ((r===.5&&b===.01&&u===49)?'本组渐近式报总数 14。独立抽样区间排除了 14 和 15，支持最少 16 个，减去源已知量后需 '+left(16)+' 个。联合错误概率按抽样模型至多 1%，见第 4.1d 节。':'');
+  $('phaseInfo').textContent='每个已知符号的相位信息量为 '+p.J1.toPrecision(6)+
+    '，每个未核对块为 '+p.J2.toPrecision(6)+'。未核对块的临界量约为 '+p.uc.toLocaleString('zh-CN',{maximumFractionDigits:2})+'。';
+  $('phaseTable').innerHTML=[['仅已知',0],['一半临界量',Math.round(.5*p.uc)],['临界附近',Math.round(p.uc)],
+    ['两倍临界量',Math.round(2*p.uc)],['当前值',u]].map(([label,v],ix)=>{
+    const q=phasePrice(p,v);
+    return '<tr'+(ix===4?' class="tick"':'')+'><td>'+label+'</td><td>'+fmt(v)+'</td><td>'+fmt(q.n)+'</td><td>'+
+      fmt(left(q.n))+'</td><td>'+pr(q.aim-q.alias)+'</td><td>'+(q.alias<1e-11?'&lt;10⁻⁹%':pr(q.alias))+'</td></tr>';
+  }).join('');
+}
+for(const id of ['qRho','qRelative','qBlocks','qKnown']){
+  $(id).addEventListener('change',()=>{$(id).value=phaseNum(id);updatePhase();});
+  $(id).addEventListener('input',()=>{if($(id).value!=='')updatePhase();});
+}
+for(const [key,f] of [['phaseHalf',.5],['phaseCrit',1],['phaseDoubled',2]]){
+  $(key).addEventListener('click',()=>updatePhase(f));
+}
+$('phaseReset').addEventListener('click',()=>{
+  $('qRho').value=.5;$('qRelative').value=1;$('qKnown').value=0;updatePhase(1);
+});
+updatePhase();
+function combCounts(mask){
+  const v=Array(16).fill(0);
+  for(const a of mask)for(const b of mask)v[(a-b+16)%16]++;
+  return {odd:Math.min(...v.filter((x,i)=>i%2===1)),
+          even:Math.min(...v.filter((x,i)=>i%2===0&&i>0)),rank:v.slice(1).filter(x=>x>0).length,v};
+}
+const pilotShapes=[[0,2,4,6,8,10,12,14],[0,1,4,6,8,10,12,14],[0,1,2,4,5,8,10,12],
+                  [0,1,4,5,8,10,12,15],[0,1,2,3,5,8,11,12]];
+let pset=new Set(pilotShapes[0]);
+function updateComb(){
+  for(let i=0;i<16;i++){
+    const btn=$('pcol'+i);btn.setAttribute('aria-pressed',String(pset.has(i)));
+    btn.disabled=pset.size===8&&!pset.has(i);
+  }
+  const z=combCounts(pset);
+  $('pilotRank').textContent=z.rank+' / 15';
+  $('pilotOdd').textContent=z.odd;$('pilotEven').textContent=z.even;
+  $('pilotCounts').innerHTML='<tr><td>同一行的有向对</td>'+z.v.slice(1,9).map(x=>'<td class="'+(x?'':'miss')+'">'+x+'</td>').join('')+'</tr>';
+  const s=$('pilotStatus');s.className='verdict'+(z.rank===15?'':' miss');
+  const tip=pset.size<8?'还可放入 '+(8-pset.size)+' 个导频。':'已选 8 个导频。';
+  s.textContent=tip+(z.rank===15?'所有功率方向均可辨识。':'有 '+(15-z.rank)+' 个功率方向未被此布局覆盖。')+
+    (z.odd?'均匀功率点最难奇差的均方误差是单对时的 1/'+z.odd+'。':'');
+}
+for(let i=0;i<16;i++)$('pcol'+i).addEventListener('click',()=>{
+  if(pset.has(i))pset.delete(i);else if(pset.size<8)pset.add(i);updateComb();
+});
+pilotShapes.forEach((m,i)=>$('pilot'+i).addEventListener('click',()=>{pset=new Set(m);updateComb();}));
+updateComb();
+
+function gridQuote(n,v,b=1){
+  const rate=1+v,t=.5*Math.log(n);
+  function G(c,t){
+    const k=Math.sqrt(2*rate+c*c);
+    const q=c>=0?Q(c*Math.sqrt(t)):1-Q(-c*Math.sqrt(t));
+    return Math.max(0,Math.exp(-rate*t)*q-c/k*Q(k*Math.sqrt(t)));
+  }
+  let pass=0,bad=0,always=0;
+  for(const x of [1,3])for(const y of [1,3]){
+    const d=Math.sqrt(5*(v+(x*x+y*y)/10*(1-b*b/rate)));
+    pass+=G((2-b*x)/d,t)/4;bad+=G((2+b*x)/d,t)/4;always+=G(b*x/d,0)/4;
+  }
+  const skip=Math.exp(n*Math.log1p(-pass-bad));
+  const cond=bad/(pass+bad);
+  return {n,blind:always,skip,cond,total:skip/2+(1-skip)*cond};
+}
+function updateGrid(write=false){
+  const clip=(id,d,l,u)=>Math.min(u,Math.max(l,Number.isFinite(+$(id).value)&&$(id).value!==''?+$(id).value:d));
+  const n=Math.round(clip('qGridN',64,1,100000)),v=clip('qGridNoise',.1,.05,3);
+  if(write){$('qGridN').value=n;$('qGridNoise').value=v;}
+  const val=gridQuote(n,v),fmt=x=>x>0&&x<1.e-5?(100*x).toExponential(3)+'%':pct(x);
+  $('gridBlind').textContent=fmt(val.blind);
+  $('gridEmpty').textContent=fmt(val.skip);
+  $('gridResult').textContent=fmt(val.total);
+  const s=$('gridMessage');s.className='verdict'+(val.total<val.blind?'':' miss');
+  s.textContent='无标签时最坏错误率为 50%。当前规则在有候选时判向错误率为 '+fmt(val.cond)+'。计入无合格行时的猜测，'+(val.total<val.blind?'筛选更准。':'随取一行至少同样好。');
+  $('gridRows').innerHTML=[...new Set([1,4,16,64,256,1024,4096,n])].sort((a,b)=>a-b).map(m=>{
+    const z=gridQuote(m,v);
+    return '<tr class="'+(n===m?'tick':'')+'"><td>'+m+'</td><td>'+fmt(z.skip)+'</td><td>'+fmt(z.cond)+'</td><td>'+fmt(z.total)+'</td></tr>';
+  }).join('');
+}
+for(const key of ['qGridN','qGridNoise']){
+  $(key).addEventListener('change',()=>updateGrid(true));
+  $(key).addEventListener('input',()=>updateGrid());
+}
+for(const [k,m] of [['gridFew',4],['gridMid',64],['gridMany',1024]])
+  $(k).addEventListener('click',()=>{$('qGridN').value=m;updateGrid(true);});
+updateGrid();
+function posteriorTerms(x,m){
+  const [u,v,w]=[...x].sort((a,b)=>a-b);
+  return [marginCost(m,u,v,w),2n*(1n+pow9[u])*(1n+pow9[v])*(1n+pow9[w])*pow10[m]];
+}
+function posteriorPrice(x,parts,num=1){
+  for(let m=0;m<=45;m++){
+    const [top,bottom]=posteriorTerms(x,m);
+    if(BigInt(parts)*top<=BigInt(num)*bottom)return m;
+  }
+  throw Error('预算搜索超出已核对范围');
+}
+const pPostKeys=['qPostA','qPostB','qPostC'];
+function adjustPost(write=false){
+  const levels=pPostKeys.map(k=>{
+    const e=$(k),j=Math.min(50,Math.max(0,Math.round(Number(e.value)||0)));
+    if(write)e.value=j;
+    return j;
+  });
+  function risk(m){
+    const [a,b]=posteriorTerms(levels,m),z=100*Number(a)/Number(b);
+    return (z<.001?z.toExponential(3):z.toFixed(5))+'%';
+  }
+  $('postMessage').textContent='已读票差为 '+levels.join('、')+'，当前乘积错误率为 '+risk(0)+'。达到 1% 还需 '+posteriorPrice(levels,100)+' 个标签。';
+  $('postTable').innerHTML=[[8,25,2],[1,100,1],[.01,10000,1]].map(([q,p,d])=>{
+    const m=posteriorPrice(levels,p,d);
+    return '<tr><td>'+q+'%</td><td>'+m+'</td><td>'+(m?risk(m-1):'—')+'</td><td>'+risk(m)+'</td></tr>';
+  }).join('');
+}
+for(const id of pPostKeys){
+  $(id).addEventListener('change',()=>adjustPost(true));
+  $(id).addEventListener('input',()=>adjustPost());
+}
+for(const [id,x] of [['postTies',[0,0,0]],['postTwo',[0,6,6]],['postMixed',[2,2,2]],['postAll',[6,6,6]]]){
+  $(id).addEventListener('click',()=>{pPostKeys.forEach((s,i)=>$(s).value=x[i]);adjustPost(true);});
+}
+adjustPost();
+// Signed position, eq. (31cad). Probability of winning a tie is the
+// mean of (a+b*x)^(K-1) over x in [0,1]. Use expm1 for a very small b.
+function fieldRisk(k,q,m){
+  const choose=[1],w=[];
+  for(let t=1;t<=m;++t) choose.push(choose[t-1]*(m+1-t)/t);
+  let better=0;
+  for(let d=0;2*d<=m;++d){
+    const same=choose[d]*(2*d===m?1:2)*2**(-m);
+    const frac=Math.min(1,same/(1-better));
+    const inside=k===1?1:Math.exp((k-1)*Math.log1p(-better))*
+           (-Math.expm1(k*Math.log1p(-frac)))/(k*frac);
+    w.push(Math.min(1,inside));
+    better+=same;
+  }
+  let failure=0,margin=0;
+  for(let t=0;t<=m;++t){
+    const p=choose[t]*(q**t)*((1-q)**(m-t));
+    const ok=w[Math.min(t,m-t)];
+    const s=Math.sign(m-2*t);
+    failure+=p*(1-(1+s)*ok/2);
+    margin+=p*(1-ok*s);
+  }
+  return {failure:Math.min(1,failure),status:Math.min(.5,q+(.5-q)*margin)};
+}
+const fieldKeys=['qFieldK','qFieldP','qFieldE','qFieldD'];
+function updateField(write=false){
+  const [k,p,a,b]=fieldKeys.map(id=>{
+    const el=$(id),v=el.value===''?+el.defaultValue:phaseNum(id);
+    if(write)el.value=v;
+    return v;
+  });
+  const q=p/100,e=a/100,t=q+b/100,cap=256;
+  const curve=[];
+  let n=cap+1,h=cap+1,last=cap;
+  for(let m=0;m<=cap;++m){
+    const x=fieldRisk(k,q,m);
+    curve.push(x);
+    if(x.failure<=e+1e-12)n=Math.min(n,m);
+    if(x.status<=t+1e-12)h=Math.min(h,m);
+    if(m>=Math.max(8,n+3,h+3)){last=m;break;}
+  }
+  const title=z=>z>cap?'超过 '+cap+' 个':z+' 个';
+  $('fieldPrice').textContent=title(n);$('fieldBit').textContent=title(h);
+  $('fieldBoth').textContent=title(Math.max(n,h));
+  const budget=Math.min(n,cap),row=curve[budget];
+  $('fieldMessage').textContent=(n<=cap?'首次学对解析达到要求时，':'到 256 票还没达到解析要求。此时')+
+     '新帧错误率为 '+pct(row.status)+'，已知解析时为 '+pct(q)+'。'+
+     (q===.5?'每次核对都是公平噪声，无法从中学到位置与极性。':
+      '按定理 17，在这笔预算上即使保留全后验，状态位错误率最多再降 '+
+      (100*(1-2*q)*Math.min(7/80,row.failure/8)).toFixed(4)+' 个百分点。');
+  const marks=new Set([0,1,last]);
+  for(const z of [n,h])for(const j of [-1,0,1])if(z+j>=0&&z+j<=last)marks.add(z+j);
+  $('fieldDetails').innerHTML=Array.from(marks).sort((a,b)=>a-b).map(j=>{
+    const r=curve[j];
+    return '<tr'+(j===Math.max(n,h)?' class="tick"':'')+'><td>'+j+'</td><td>'+
+      pct(r.failure)+'</td><td>'+pct(r.status)+'</td><td>'+pct(r.status-q)+'</td></tr>';
+  }).join('');
+  const x=i=>60+i/last*634,y=v=>199-v*175;
+  let z='';
+  for(let j=0;j<=4;++j){
+    const i=Math.round(j*last/4);
+    z+='<path d="M60 '+y(j/4)+'H694" stroke="#d4e1e5"/><text x="50" y="'+(y(j/4)+5)+
+      '" text-anchor="end" font-size="13" fill="#435d74">'+(25*j)+'%</text>'+
+      '<text text-anchor="middle" font-size="13" fill="#435d74" x="'+x(i)+'" y="220">'+i+'</text>';
+  }
+  for(const [key,limit,price,color] of [['failure',e,n,'#075e64'],['status',t,h,'#bd5228']]){
+    z+='<path d="M60 '+y(limit)+'H694" fill="none" stroke="'+color+'" stroke-dasharray="3 5" stroke-width="1.4"/>';
+    z+='<path d="'+curve.map((pt,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(pt[key]).toFixed(3)).join(' ')+
+         '" fill="none" stroke="'+color+'" stroke-width="2.6"/>';
+    if(price<=last)z+='<circle cx="'+x(price)+'" cy="'+y(curve[price][key])+'" r="4.5" fill="white" stroke="'+color+'" stroke-width="2.5"/>';
+  }
+  $('fieldChart').innerHTML=z+'<text x="693" y="238" font-size="13" text-anchor="end" fill="#435d74">已核对的独立标签数</text>';
+}
+for(const id of fieldKeys){
+  $(id).addEventListener('change',()=>updateField(true));
+  $(id).addEventListener('input',()=>{if($(id).value!=='')updateField();});
+}
+for(const [id,values] of [['fieldReset',[16,10,5,2.5]],['fieldPoor',[16,25,5,2.5]],
+                        ['fieldFixed',[1,10,5,2.5]],['fieldLarge',[1001,0,1,.5]]]){
+  $(id).addEventListener('click',()=>{fieldKeys.forEach((k,i)=>$(k).value=values[i]);updateField(true);});
+}
+updateField();
+</script></html>

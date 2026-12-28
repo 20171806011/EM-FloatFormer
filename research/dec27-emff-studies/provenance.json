@@ -1,0 +1,507 @@
+{
+  "astra/A01/paper.md": {
+    "note": "移除操作说明或改用相对链接",
+    "original": "5acb43eeefaac1e3aada3e2d3c40d1984a3d1a895b80eb891b39cd451e9f4d5d",
+    "public": "677acbafc178ef08a59d85d7b2d5e16f0f8f26388fe3f8601c9069c3b1a7e63d"
+  },
+  "astra/A02/paper.md": {
+    "note": "移除操作说明或改用相对链接",
+    "original": "5bda05e88061c9a36b651563316defec682aa0b550890a3e84f77aa6d2946b04",
+    "public": "c4d8873b080048d8b4baef557824d12977ee1a26942e9b924264ef50e2d6aa8f"
+  },
+  "astra/A03/appendix-a.md": {
+    "note": "公开导出，改用相对链接",
+    "original": "5b36c8b5e28de9ece94214dcd411e0d18fd817c0654b4d6ab4892ebc0d8f5d7a",
+    "public": "e7724c187c3e135e67f663b18c28dd02391232b5e7fdd2d0b589f954dd3481f6"
+  },
+  "astra/A03/appendix-b.md": {
+    "note": "公开导出，改用相对链接",
+    "original": "2bf76ecab332e78b1ae156d7acdc60ce93a0af6b755a4a71033d2c142c71e0b3",
+    "public": "c75c074d1ee2cbbc52697f63c8a941f161b5b7faa15663d56565ca21fcca44d6"
+  },
+  "astra/A03/derivation.md": {
+    "note": "移除操作说明或改用相对链接",
+    "original": "0485c17af13e6d53d4977990248ca63704ac43d5a380054cc710359432e3b948",
+    "public": "81177ba134dc48846052fbcda3685d941b055a128ead1992745880e3e79e5fea"
+  },
+  "astra/A03/paper.md": {
+    "note": "公开导出，改用相对链接",
+    "original": "e6901c068d3781f4ddb8af3a2ba9761718847935a5142d46fd68a7cd291e5ebd",
+    "public": "158889a108e96ca9ea660e9e2a15a61fcb06c6dd81ed0dc38dd2f24659a6012d"
+  },
+  "astra/A04/derivation.md": {
+    "note": "移除操作说明或改用相对链接",
+    "original": "8768da5f5d81319b4d35c6470bff6eae77e2b0b2f9e9faa101c90c881a1f4474",
+    "public": "2d1d989ecee5764a6a3b78879417870e9bb3f1b5a88be0475e098bfe29ca7ac3"
+  },
+  "astra/A04/paper.md": {
+    "note": "逐字节保留",
+    "original": "075714a9a0d47b208f253de79cfb020b4b55a4822e03ab4b52950def50da16e7",
+    "public": "075714a9a0d47b208f253de79cfb020b4b55a4822e03ab4b52950def50da16e7"
+  },
+  "astra/A05/appendix.md": {
+    "note": "逐字节保留",
+    "original": "0cc681ba8057ab5a2eeb40dff77a204a90758afb2041ed5f2f5d63b3f740d68c",
+    "public": "0cc681ba8057ab5a2eeb40dff77a204a90758afb2041ed5f2f5d63b3f740d68c"
+  },
+  "astra/A05/derivation.md": {
+    "note": "移除操作说明或改用相对链接",
+    "original": "7ac015673ccd51511299f539ea541a3c2271ad70a0a3f796cf8ea91f464dfb87",
+    "public": "de951dcf10aa2504869a38bdb5250de41c127ddd401b26a2d21082d0de37a3cd"
+  },
+  "astra/A05/paper.md": {
+    "note": "公开导出，改用相对链接",
+    "original": "3ad69cd6b9eaa7661139f5c29d62ab2936e33b6fd2a1400b27d5c8e4590e7476",
+    "public": "c9478beb0a80430ebc4e9cde8fb0fc89361e3399fc2e77c0e000dfeed3d7242b"
+  },
+  "astra/A06/EMFF-Interface.zh.md": {
+    "note": "逐字节保留",
+    "original": "20b178ebc03e6c3d17604b0c718f51afad7d265907380257f56e0fc4abbbe1db",
+    "public": "20b178ebc03e6c3d17604b0c718f51afad7d265907380257f56e0fc4abbbe1db"
+  },
+  "astra/A06/EMFF-Interface.zh.pdf": {
+    "note": "逐字节保留",
+    "original": "13e6aebd678acd9ef43112b9be9785e833df1b1f7e8baa8b7a14c2329d979e08",
+    "public": "13e6aebd678acd9ef43112b9be9785e833df1b1f7e8baa8b7a14c2329d979e08"
+  },
+  "astra/A06/EMFF-Review.zip": {
+    "note": "逐字节保留",
+    "original": "9560254787336969d87cfab9b59f2675d65a5de6f441572dc413b6b5c9f61f08",
+    "public": "9560254787336969d87cfab9b59f2675d65a5de6f441572dc413b6b5c9f61f08"
+  },
+  "astra/A07/A07-data-01.zip": {
+    "note": "逐字节保留",
+    "original": "4163946f9a55a0c7708e5d2fe0a84947b72a10080708f2c13f261cffaf5c5f01",
+    "public": "4163946f9a55a0c7708e5d2fe0a84947b72a10080708f2c13f261cffaf5c5f01"
+  },
+  "astra/A07/A07-data-02.zip": {
+    "note": "逐字节保留",
+    "original": "40a79f815159c2e3a924c1d8bb830b7fa8423bab87575b75442de60730d9f10a",
+    "public": "40a79f815159c2e3a924c1d8bb830b7fa8423bab87575b75442de60730d9f10a"
+  },
+  "astra/A07/A07-data-03.zip": {
+    "note": "逐字节保留",
+    "original": "bc60e8b631194846de15f253a475416c3744abf2ddfddd66f9146d3e1a90402d",
+    "public": "bc60e8b631194846de15f253a475416c3744abf2ddfddd66f9146d3e1a90402d"
+  },
+  "astra/A07/A07-data-04.zip": {
+    "note": "逐字节保留",
+    "original": "692b2f466c03b36d07c5b59378985f69e90273e5e2ba3e1292f9c3a3a9407bae",
+    "public": "692b2f466c03b36d07c5b59378985f69e90273e5e2ba3e1292f9c3a3a9407bae"
+  },
+  "astra/A07/A07-data-05.zip": {
+    "note": "逐字节保留",
+    "original": "041a2064820a4b5f77a393ad28adbef873004acbf0f86bd932b8e41255ce73e3",
+    "public": "041a2064820a4b5f77a393ad28adbef873004acbf0f86bd932b8e41255ce73e3"
+  },
+  "astra/A07/A07-review.zip": {
+    "note": "逐字节保留",
+    "original": "ec7c3d605487b487e5b2d987d9eb91ce8ad33a3606a1aec4b0ccce1a6a1fa2b9",
+    "public": "ec7c3d605487b487e5b2d987d9eb91ce8ad33a3606a1aec4b0ccce1a6a1fa2b9"
+  },
+  "astra/A07/EMFF_A07.md": {
+    "note": "逐字节保留",
+    "original": "790eb028983a1ca69292ff2a651cb96b9010dd1019661f16f407947cf2fbfb68",
+    "public": "790eb028983a1ca69292ff2a651cb96b9010dd1019661f16f407947cf2fbfb68"
+  },
+  "astra/A07/EMFF_A07.pdf": {
+    "note": "逐字节保留",
+    "original": "fc4062947eefa1ab228f37d22dc3474e06ecc827c4d607323ad6fe40753e24dd",
+    "public": "fc4062947eefa1ab228f37d22dc3474e06ecc827c4d607323ad6fe40753e24dd"
+  },
+  "astra/A07/cost_calculator.html": {
+    "note": "逐字节保留",
+    "original": "7f5beed6a3f77bd5dfbcbe710fe8033695092a1658d4787186dc3c7e54c681f7",
+    "public": "7f5beed6a3f77bd5dfbcbe710fe8033695092a1658d4787186dc3c7e54c681f7"
+  },
+  "astra/A08/EMFF-learnability.md": {
+    "note": "逐字节保留",
+    "original": "ffa43dd8c6da10de2f21c321150a34f4c5a895d9889015b9ad88b74489fae6ed",
+    "public": "ffa43dd8c6da10de2f21c321150a34f4c5a895d9889015b9ad88b74489fae6ed"
+  },
+  "astra/A08/EMFF-learnability.pdf": {
+    "note": "逐字节保留",
+    "original": "06038103195e21bbb9dd0581685ddcd1e7a052e64667572b8ffd46c6a836b27b",
+    "public": "06038103195e21bbb9dd0581685ddcd1e7a052e64667572b8ffd46c6a836b27b"
+  },
+  "astra/A08/EMFF-review.zip": {
+    "note": "逐字节保留",
+    "original": "a9f61c390e98e69995dc8dc7fd344cf6202e90220244160ff8c3c7bda3143f4f",
+    "public": "a9f61c390e98e69995dc8dc7fd344cf6202e90220244160ff8c3c7bda3143f4f"
+  },
+  "astra/A09/EMFF_A09.md": {
+    "note": "逐字节保留",
+    "original": "d793b7d9408c5e0f673906923776c82abe92fa401a5976cde212cb4bc3f03022",
+    "public": "d793b7d9408c5e0f673906923776c82abe92fa401a5976cde212cb4bc3f03022"
+  },
+  "astra/A09/EMFF_A09.pdf": {
+    "note": "逐字节保留",
+    "original": "5248955a015e391fc8893cbc39733279a3eba7bcc928e296513e556efb02cf1b",
+    "public": "5248955a015e391fc8893cbc39733279a3eba7bcc928e296513e556efb02cf1b"
+  },
+  "astra/A09/EMFF_A09_review.zip": {
+    "note": "逐字节保留",
+    "original": "f155085c8f2cbedf0d9170dcc952fa2d66c0f25143ddaf713c6c7f3d94551cb9",
+    "public": "f155085c8f2cbedf0d9170dcc952fa2d66c0f25143ddaf713c6c7f3d94551cb9"
+  },
+  "astra/A10/A10-review.zip": {
+    "note": "逐字节保留",
+    "original": "a330b701a3dc5ca315fc240d2f58727d8657d81519601c8bd3379503ec5a2b86",
+    "public": "a330b701a3dc5ca315fc240d2f58727d8657d81519601c8bd3379503ec5a2b86"
+  },
+  "astra/A10/A10.md": {
+    "note": "逐字节保留",
+    "original": "2e3f8d9fe528732b5fabb796a8f9017f03c27f619c31b395248c82c1fd388726",
+    "public": "2e3f8d9fe528732b5fabb796a8f9017f03c27f619c31b395248c82c1fd388726"
+  },
+  "astra/A10/A10.pdf": {
+    "note": "逐字节保留",
+    "original": "703be906960006cca6a5faa1bb132c2a1a1ba8ac48c364f7b9862c16ca9f3ecb",
+    "public": "703be906960006cca6a5faa1bb132c2a1a1ba8ac48c364f7b9862c16ca9f3ecb"
+  },
+  "astra/A11/A11.md": {
+    "note": "逐字节保留",
+    "original": "dd9d74104cb6bf0c710c563ff3d252a1c4c71bab6b44f097d530123a1053a344",
+    "public": "dd9d74104cb6bf0c710c563ff3d252a1c4c71bab6b44f097d530123a1053a344"
+  },
+  "astra/A11/A11.pdf": {
+    "note": "逐字节保留",
+    "original": "81f84ee2ff804b01840add353e2f147a34e40c0585a676de6e73e814f13168ec",
+    "public": "81f84ee2ff804b01840add353e2f147a34e40c0585a676de6e73e814f13168ec"
+  },
+  "astra/A11/A11_review.zip": {
+    "note": "逐字节保留",
+    "original": "7bd060cf624e3dc54bee3e6287517e4c92e1b21c4b28f5dbf528261e8ba2523d",
+    "public": "7bd060cf624e3dc54bee3e6287517e4c92e1b21c4b28f5dbf528261e8ba2523d"
+  },
+  "inverse/EMFF-Inverse-Review.zip": {
+    "note": "逐字节保留",
+    "original": "2938fbd89c1768af306bb33fab033e36b6b24c5ef5921aaedb4422eb5c03a26e",
+    "public": "2938fbd89c1768af306bb33fab033e36b6b24c5ef5921aaedb4422eb5c03a26e"
+  },
+  "inverse/explorer.html": {
+    "note": "逐字节保留",
+    "original": "2712f74c4ddd5013c22db50ce5a987bb643ac48063f73871091d37a0f8911b11",
+    "public": "2712f74c4ddd5013c22db50ce5a987bb643ac48063f73871091d37a0f8911b11"
+  },
+  "inverse/manuscript.md": {
+    "note": "逐字节保留",
+    "original": "6de2a4c31a5c133f4e83a4ef7b77eac3cd359d59981f1e496ea001cf3c9857f1",
+    "public": "6de2a4c31a5c133f4e83a4ef7b77eac3cd359d59981f1e496ea001cf3c9857f1"
+  },
+  "inverse/manuscript.pdf": {
+    "note": "逐字节保留",
+    "original": "cc6f6bf0587cbf76c67c2532022b8ff115dfb3cb808a7b7436eba3c34c45017d",
+    "public": "cc6f6bf0587cbf76c67c2532022b8ff115dfb3cb808a7b7436eba3c34c45017d"
+  },
+  "readout/C01.md": {
+    "note": "逐字节保留",
+    "original": "17ef766ca897c9544ad2a746e59a1dcbd453e7f6586354c2c1fd3f95bfd20449",
+    "public": "17ef766ca897c9544ad2a746e59a1dcbd453e7f6586354c2c1fd3f95bfd20449"
+  },
+  "readout/C02.md": {
+    "note": "逐字节保留",
+    "original": "e2ee91638f64131f5876a8fb68c795b8a1bca567b076dab52328ed994ffd95e2",
+    "public": "e2ee91638f64131f5876a8fb68c795b8a1bca567b076dab52328ed994ffd95e2"
+  },
+  "readout/C03.md": {
+    "note": "逐字节保留",
+    "original": "6a5403b57ac1558678d75bbe1d49dfb63568a2d43d9be90c5e36850c26e3f3fb",
+    "public": "6a5403b57ac1558678d75bbe1d49dfb63568a2d43d9be90c5e36850c26e3f3fb"
+  },
+  "readout/C04.md": {
+    "note": "加注勘误或适用范围，保留原文",
+    "original": "5cddac41a6def3f9cee81fa088a7b1a299a65ef77e6a82224da30f70bd810b8a",
+    "public": "3f79a967b35ed5596c30c4af7a3b3c6cb92bba525ae03c2891ffb2a61f4a4dfe"
+  },
+  "readout/C05.md": {
+    "note": "加注勘误或适用范围，保留原文",
+    "original": "26d67410e09d6dca09c23805da4922e7de5d339e1156906b2266328858d3bb1c",
+    "public": "e471ba12269f0929151ca4c557a85e0651bec40543c05fdb245489c7f0201f4c"
+  },
+  "readout/C06.md": {
+    "note": "逐字节保留",
+    "original": "670ee82b85cf516178299c14ecde130f1d8de6d79b105e7be4d8b3800662203e",
+    "public": "670ee82b85cf516178299c14ecde130f1d8de6d79b105e7be4d8b3800662203e"
+  },
+  "readout/C07.md": {
+    "note": "逐字节保留",
+    "original": "1388327b839c9ff3d7b08d6ff5367ff2f576c6dbdd85f0c44019ce3dab71f658",
+    "public": "1388327b839c9ff3d7b08d6ff5367ff2f576c6dbdd85f0c44019ce3dab71f658"
+  },
+  "readout/C08.md": {
+    "note": "逐字节保留",
+    "original": "7b9451377a8f4961ea06892f5b7d0bb723e4acf0bd50d0962aedf843d3c59a4b",
+    "public": "7b9451377a8f4961ea06892f5b7d0bb723e4acf0bd50d0962aedf843d3c59a4b"
+  },
+  "readout/C09.md": {
+    "note": "逐字节保留",
+    "original": "c06153971a37d7eda9dce6a659f00d9063650095e0ccd327a21032b9237cfeff",
+    "public": "c06153971a37d7eda9dce6a659f00d9063650095e0ccd327a21032b9237cfeff"
+  },
+  "readout/C10.md": {
+    "note": "逐字节保留",
+    "original": "825188800e0457614e95234f763244062b12cdec8fb4f450fb6107f1c2a15855",
+    "public": "825188800e0457614e95234f763244062b12cdec8fb4f450fb6107f1c2a15855"
+  },
+  "readout/C11.md": {
+    "note": "逐字节保留",
+    "original": "12140186650c5653bf04c503916466d4a78293aa0f200142607f96aa87864c8e",
+    "public": "12140186650c5653bf04c503916466d4a78293aa0f200142607f96aa87864c8e"
+  },
+  "readout/C12.md": {
+    "note": "逐字节保留",
+    "original": "d4dc9e14e0ca301dabf0f3e8a2a968947fceb3500b9a03cc8d78613362eabba0",
+    "public": "d4dc9e14e0ca301dabf0f3e8a2a968947fceb3500b9a03cc8d78613362eabba0"
+  },
+  "readout/C13.md": {
+    "note": "逐字节保留",
+    "original": "801922d7dac877747b217efe888b356fe6727692edd4f8667d3d09b339e0a0fc",
+    "public": "801922d7dac877747b217efe888b356fe6727692edd4f8667d3d09b339e0a0fc"
+  },
+  "readout/C14.md": {
+    "note": "逐字节保留",
+    "original": "82da4f00decf59772da44f47efef7043af14dfdb613a75f5a7780cbac01fc24a",
+    "public": "82da4f00decf59772da44f47efef7043af14dfdb613a75f5a7780cbac01fc24a"
+  },
+  "readout/C15.md": {
+    "note": "逐字节保留",
+    "original": "3ca1cd3dd1e1a84fcad2548aad28aaabfaef95d91ce9acf3ac74ba0092ece61d",
+    "public": "3ca1cd3dd1e1a84fcad2548aad28aaabfaef95d91ce9acf3ac74ba0092ece61d"
+  },
+  "readout/C16.md": {
+    "note": "逐字节保留",
+    "original": "0a45c0c968a761df49f382fe35e8f89eca5057365ba7c290eb3daef0ecebafb0",
+    "public": "0a45c0c968a761df49f382fe35e8f89eca5057365ba7c290eb3daef0ecebafb0"
+  },
+  "readout/C17.md": {
+    "note": "逐字节保留",
+    "original": "946bcb7d230e89db33e62d0481e8e3d42143efb1819c03fe1af496966ed9ea7a",
+    "public": "946bcb7d230e89db33e62d0481e8e3d42143efb1819c03fe1af496966ed9ea7a"
+  },
+  "readout/C18.md": {
+    "note": "逐字节保留",
+    "original": "f99a91bd9499b3c9e0b257acb4abf12409ab64c0e4b5cb16faf700af7342e5cc",
+    "public": "f99a91bd9499b3c9e0b257acb4abf12409ab64c0e4b5cb16faf700af7342e5cc"
+  },
+  "readout/C19.md": {
+    "note": "逐字节保留",
+    "original": "223ee44314f58898db3cdad127f91304a6b9bdbdf0807b521498c2b79aa4b1f6",
+    "public": "223ee44314f58898db3cdad127f91304a6b9bdbdf0807b521498c2b79aa4b1f6"
+  },
+  "readout/C20.md": {
+    "note": "逐字节保留",
+    "original": "a0c7bf15a25a1c3383536935d8974dfc20b236429d70be82e4dd314925e49344",
+    "public": "a0c7bf15a25a1c3383536935d8974dfc20b236429d70be82e4dd314925e49344"
+  },
+  "readout/C21.md": {
+    "note": "逐字节保留",
+    "original": "bd3f56aefa3583b76b267a26b2d1be442a32be11f89ec0650def39a91f7b9796",
+    "public": "bd3f56aefa3583b76b267a26b2d1be442a32be11f89ec0650def39a91f7b9796"
+  },
+  "readout/C22.md": {
+    "note": "逐字节保留",
+    "original": "4a10a5e7acdc801b8e1f794ad206626b8cfe38676fc2afaf0f74aac9d8c39ff1",
+    "public": "4a10a5e7acdc801b8e1f794ad206626b8cfe38676fc2afaf0f74aac9d8c39ff1"
+  },
+  "readout/C23.md": {
+    "note": "逐字节保留",
+    "original": "2c916ea116059f3f2148e406686181030967aa98895fa5af1ba012c3e6c53c9b",
+    "public": "2c916ea116059f3f2148e406686181030967aa98895fa5af1ba012c3e6c53c9b"
+  },
+  "readout/C24.md": {
+    "note": "逐字节保留",
+    "original": "2f6e94384e81631f854ed5bccd8daff705adbd94450fa9021d185795b8a2fd9b",
+    "public": "2f6e94384e81631f854ed5bccd8daff705adbd94450fa9021d185795b8a2fd9b"
+  },
+  "readout/C25.md": {
+    "note": "加注勘误或适用范围，保留原文",
+    "original": "c7971b47a6bad564ef6c26029c6758a05fe17f1cb0c87544214cdbbb7a23d0e5",
+    "public": "37cb7eb1c19e0e45d02c5224aa2f5624a308bebdf302f6ab5c03db4611dfc7ca"
+  },
+  "readout/C26.md": {
+    "note": "逐字节保留",
+    "original": "624f0b03527e34247fc5aa2d8164c7af3bc93554b23001d349bc484fc1e42bfb",
+    "public": "624f0b03527e34247fc5aa2d8164c7af3bc93554b23001d349bc484fc1e42bfb"
+  },
+  "readout/C27.md": {
+    "note": "逐字节保留",
+    "original": "755998b29fd9febe64fd3f6bc47628cf521dd20016c8c27a3d3a555038129b81",
+    "public": "755998b29fd9febe64fd3f6bc47628cf521dd20016c8c27a3d3a555038129b81"
+  },
+  "readout/C28.md": {
+    "note": "加注勘误或适用范围，保留原文",
+    "original": "ade370c38b3ee89828927b75e49d1c796c0bc86409120d1446d25e84d5878a2c",
+    "public": "1a65270d0444c2f278ae2c5ab4c397c64c925e56d37d30487e97dab3067bddab"
+  },
+  "readout/C29.md": {
+    "note": "逐字节保留",
+    "original": "4daf5718665412f5e4aec8eeb033c2cfa04deba315699851dfab8d6e3d205c66",
+    "public": "4daf5718665412f5e4aec8eeb033c2cfa04deba315699851dfab8d6e3d205c66"
+  },
+  "readout/C30.md": {
+    "note": "逐字节保留",
+    "original": "4d67225aeb0481a6041634b8515c5e6542ce07335f3ece9b49928a34b2a97be1",
+    "public": "4d67225aeb0481a6041634b8515c5e6542ce07335f3ece9b49928a34b2a97be1"
+  },
+  "readout/C31.md": {
+    "note": "逐字节保留",
+    "original": "b72c33c1276b3330465f2e7b2d9dbbb369b5335fc11e9f87c59c9f85dc85173d",
+    "public": "b72c33c1276b3330465f2e7b2d9dbbb369b5335fc11e9f87c59c9f85dc85173d"
+  },
+  "readout/C32.md": {
+    "note": "逐字节保留",
+    "original": "0f048b812224c44a496e19e09ab5a5b0e60bb5a1a5e50b557703755ea2c8dbad",
+    "public": "0f048b812224c44a496e19e09ab5a5b0e60bb5a1a5e50b557703755ea2c8dbad"
+  },
+  "readout/C33.md": {
+    "note": "加注勘误或适用范围，保留原文",
+    "original": "2979f01d33b78f454ae1b5c8b273dec39d8f0dd393908ca93ed249c05a5a2726",
+    "public": "42f6dd7d3aaa6c412dba01125599f1e054fa2369ced5f9a7fc4f85615dc6926e"
+  },
+  "readout/R02.md": {
+    "note": "逐字节保留",
+    "original": "d3829dca1a39be02714a615a44d257a2afac134aeef0443ebfa1ba7f93a50395",
+    "public": "d3829dca1a39be02714a615a44d257a2afac134aeef0443ebfa1ba7f93a50395"
+  },
+  "readout/R03.md": {
+    "note": "加注勘误或适用范围，保留原文",
+    "original": "6ff8fd6388c9090e400fb4090868a3612529e3297ebd50f6e5c16bff76cf426d",
+    "public": "b966657568f4940038e79b0b43eedb3642fc96e2f2ccff873e631d72ae0629fe"
+  },
+  "readout/baseline.md": {
+    "note": "改用仓库相对路径",
+    "original": "39ae1463bbb67a0f54815d5e397d87ebb8be079ac62998f2e2eb3a611de7ab83",
+    "public": "e3ffa278bbe2daf6c6745fda4014b04fcce689415a8ec1cd2fe13bc05cd2e4a8"
+  },
+  "readout/findings.md": {
+    "note": "更新相对链接和复核状态",
+    "original": "fb412f0980a87d214de1874ca82c56ee58443b3ff43dde373963c8b0ccef7975",
+    "public": "f977745e6341047b87d00901869a4e2c017769f95ff825cd3827db9df6ce1125"
+  },
+  "readout/model.md": {
+    "note": "保留共同模型，删除派单说明",
+    "original": "19bca28cbcdccde2e80a49793bbd3ce37c4cc102a86a58ba3769b1fb134aa501",
+    "public": "8ea59368c85aabdf442f6bec644bdffc7f670665b5eecbd50cd819ea028f37d4"
+  },
+  "readout/verify_counts.py": {
+    "note": "逐字节保留",
+    "original": "a4f41c67bad700e71c583c85733517b55913ec1408dd83cbf57397b8d89f04aa",
+    "public": "a4f41c67bad700e71c583c85733517b55913ec1408dd83cbf57397b8d89f04aa"
+  },
+  "theory/T03-R001.md": {
+    "note": "逐字节保留",
+    "original": "ad2ae33811a1a4e70c7a93f848ebfce4c58b07f9bc5362f273f109939e3d3f9f",
+    "public": "ad2ae33811a1a4e70c7a93f848ebfce4c58b07f9bc5362f273f109939e3d3f9f"
+  },
+  "theory/T03-R002.md": {
+    "note": "加注证明缺口或验收范围",
+    "original": "696425969e90d708a0f0e2b6c40770a7a1dbf54ffb8f3e0a26449536e44e4469",
+    "public": "32a7b78d40a64e7aba7ea42bb1e0ca4c386c1e986c1408d8bcdaa1644da9e066"
+  },
+  "theory/T04-R001.md": {
+    "note": "逐字节保留",
+    "original": "0125130bc13fdabba6aef928b02155fa95d7073f52f199946bb4e91bfbe43c08",
+    "public": "0125130bc13fdabba6aef928b02155fa95d7073f52f199946bb4e91bfbe43c08"
+  },
+  "theory/T06-R001.md": {
+    "note": "逐字节保留",
+    "original": "ec34409fa5bc077ab9e2e9d780b5bcfcaed4a205a2761ee7d4ec4209d4c26684",
+    "public": "ec34409fa5bc077ab9e2e9d780b5bcfcaed4a205a2761ee7d4ec4209d4c26684"
+  },
+  "theory/T06-R002.md": {
+    "note": "加注证明缺口或验收范围",
+    "original": "af66fbe7a17ae2a3bf01c2ad85873e3258a65169beaf0d29eb9953045e56740f",
+    "public": "451edf0a8ddc354fd7b5c28a1972be0133b2c096567a3b200344f2724b4c3844"
+  },
+  "theory/T07-R001.md": {
+    "note": "逐字节保留",
+    "original": "e9b817b8386d40f5cba3b203d177b901d8a24a3f13a28cd649ff0de9be46d6ff",
+    "public": "e9b817b8386d40f5cba3b203d177b901d8a24a3f13a28cd649ff0de9be46d6ff"
+  },
+  "theory/T07-R002.md": {
+    "note": "逐字节保留",
+    "original": "68377f47c2628975784ed37df070c748e1c8f5c00cede77e7957881b3946a18a",
+    "public": "68377f47c2628975784ed37df070c748e1c8f5c00cede77e7957881b3946a18a"
+  },
+  "theory/T07-R003.md": {
+    "note": "加注证明缺口或验收范围",
+    "original": "f3558b8b57f657e4c1251f031a0155661f8189997a5928a2739587e25d34b035",
+    "public": "447f4d451e673999cea60078ec801ca57d4cf7ba0c92315b297584d6f536f3f5"
+  },
+  "theory/T07-R004.md": {
+    "note": "逐字节保留",
+    "original": "5ffbdc0f7446e9483c15c3c40c4f9c3726b31c811e7ca17694917d10936f3a4a",
+    "public": "5ffbdc0f7446e9483c15c3c40c4f9c3726b31c811e7ca17694917d10936f3a4a"
+  },
+  "theory/T07-R005.md": {
+    "note": "加注证明缺口或验收范围",
+    "original": "72c8a15d83dce875df584427351546acd09de481e6d7147243f358566e120cdf",
+    "public": "396c9e3e0c2dc6638043c383ee1f38b5dcd1cd693c3c691610b8fec71950fbbd"
+  },
+  "theory/T07-R006-revision.md": {
+    "note": "注明未完成终审和分段漂移的假设",
+    "original": "46f56a1fc6c26c0afd7ae1d69a1614c9789751f077161face2829273099dc5dc",
+    "public": "09e8cc34ff8bfd5bafc2630038402ef950e26a37a78e240c5e2e401c58073b50"
+  },
+  "theory/T08-R001.md": {
+    "note": "逐字节保留",
+    "original": "403344bc39c7eed42a21217c64a7cccbb58792477c542e5774f8cc878b11624c",
+    "public": "403344bc39c7eed42a21217c64a7cccbb58792477c542e5774f8cc878b11624c"
+  },
+  "theory/T08-R002.md": {
+    "note": "逐字节保留",
+    "original": "4045507ff602b7471c20a8abbb1926edd4bbc74f1ac9d6dcdd4627b1959c0cab",
+    "public": "4045507ff602b7471c20a8abbb1926edd4bbc74f1ac9d6dcdd4627b1959c0cab"
+  },
+  "theory/T08-R003.md": {
+    "note": "注明验收范围并移除执行记录",
+    "original": "2b5e499dfbe17e6dde82eda8e23394d289bee078cf683ce544082e72cd9ed029",
+    "public": "0b42fc2c79421e1c3d21501daad5dfde392a3d7f939fd237f9926cebeb041880"
+  },
+  "theory/T09-R001.md": {
+    "note": "逐字节保留",
+    "original": "d97cacd88ec8218ddac519ca660b615aa2659963457908dfd289e69f90b76b25",
+    "public": "d97cacd88ec8218ddac519ca660b615aa2659963457908dfd289e69f90b76b25"
+  },
+  "theory/T09-R002.md": {
+    "note": "加注证明缺口或验收范围",
+    "original": "b9cf4eb7874a850bc5edd4fc25809c59d13d58891d0723568228827318303c5d",
+    "public": "52dba8a3ef110de88c19c06bf3b3aa46c5d9466b9ff095c0ac4afe02504749dd"
+  },
+  "theory/T10-R001.md": {
+    "note": "逐字节保留",
+    "original": "fc925654f097faf54b013eb03acd1a4bcb1912f8f9042094016328dd495ca276",
+    "public": "fc925654f097faf54b013eb03acd1a4bcb1912f8f9042094016328dd495ca276"
+  },
+  "theory/T10-R002.md": {
+    "note": "加注证明缺口或验收范围",
+    "original": "7f649edd55aae69b98742795d384b2c9b063c645815ea864f2a16c8f67677ed3",
+    "public": "b3972d57390750f67224784d9e288b016fb53c40a6de08d125d091dce0de6f96"
+  },
+  "transfer/audit.json": {
+    "note": "逐字节保留",
+    "original": "55ca952631f41eaed7f82d586d67fd16ab44d6a2b76ac8d802cd7207bfdcdca3",
+    "public": "55ca952631f41eaed7f82d586d67fd16ab44d6a2b76ac8d802cd7207bfdcdca3"
+  },
+  "transfer/capture-audit.csv": {
+    "note": "删除采集标识，按非标识字段重排并编码硬件类别",
+    "original": "47ed4979bf748b604bdca5d892378edf12522bd46b1cf334693116dbd8ea05d1",
+    "public": "5feb112810552932e0e4753f20bd495e0dd6225878894b1aff402d67d58e7ab6"
+  },
+  "transfer/proposal.md": {
+    "note": "更新复算入口",
+    "original": "3b82d30953536294e48f69171f7519411d1912a9eb91828e169d3500ba9337b0",
+    "public": "29b4b989cd9d2dfe26d495b0938b15e523d6f0154d27a20731484113a5d080b3"
+  },
+  "transfer/replay.py": {
+    "note": "移除本机路径及采集标识输出",
+    "original": "4d31a7901cb605cb78fff71b38c3acff6d14532089eaf07ef65de179c3fe4684",
+    "public": "29ee81fa1bc0f44e8cf339b64ff1d43dde8054cd5ebfb5bf25f181848054612d"
+  },
+  "transfer/verify.py": {
+    "note": "默认目录改为当前路径",
+    "original": "fb20c9ee3f0739fbc067254c538d330e1d406a69c3ab6f76ec7d37f1bc3f769c",
+    "public": "9437e08f510241dc8f55cf3b282ab3384bea1535480d0c40f7f54c66353d7aa1"
+  }
+}
