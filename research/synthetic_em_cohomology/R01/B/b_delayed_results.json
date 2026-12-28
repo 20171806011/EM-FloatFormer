@@ -1,0 +1,16 @@
+{
+  "alphabet": 4,
+  "assignments": 46656,
+  "checked_cycle_answers": 175500,
+  "edge_configurations": 729,
+  "exponent_hist": {
+    "0": 239,
+    "1": 289,
+    "2": 163,
+    "3": 38
+  },
+  "mask_codec_distinct": 274,
+  "mask_codec_fixed_bytes": 2,
+  "test": "passed",
+  "vertices": 4
+}

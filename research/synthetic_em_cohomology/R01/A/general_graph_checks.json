@@ -1,0 +1,51 @@
+{
+  "fan_graphs": [
+    {
+      "n": 5,
+      "edges": 7,
+      "beta": 3,
+      "triangular_index": 1,
+      "one_missing": 0
+    },
+    {
+      "n": 6,
+      "edges": 9,
+      "beta": 4,
+      "triangular_index": 1,
+      "one_missing": 0
+    },
+    {
+      "n": 7,
+      "edges": 11,
+      "beta": 5,
+      "triangular_index": 1,
+      "one_missing": 0
+    },
+    {
+      "n": 8,
+      "edges": 13,
+      "beta": 6,
+      "triangular_index": 1,
+      "one_missing": 0
+    }
+  ],
+  "K4_basis_rows": [
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      -1
+    ],
+    [
+      -1,
+      1,
+      0
+    ]
+  ],
+  "K4_index": 2,
+  "K4_with_one_triangle": 1
+}

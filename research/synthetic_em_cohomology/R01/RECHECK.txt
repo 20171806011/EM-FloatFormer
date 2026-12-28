@@ -1,0 +1,11 @@
+Root reproduction, 2026-12-28 UTC
+All six scripts executed independently again on CPU, exit 0.
+Parsed JSON comparison against author-executed results:
+b_menu_results.json True
+b_delayed_results.json True
+b_results.json True
+supplement_checks.json True
+general_graph_checks.json True
+exact_counts.json True
+Command group elapsed 3.984108266 seconds (not inference runtime).
+No GPU, recordings, deployment, or Lean execution.

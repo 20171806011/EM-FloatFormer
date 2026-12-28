@@ -1,0 +1,28 @@
+{
+  "K4_q4_fibers": 2,
+  "K4_q4_hamilton_triples": 32,
+  "checks": {
+    "cactus_minor_checks": 32,
+    "coefficient_orders": 11,
+    "conjugate_minor_equalities": 32,
+    "cubic_identities": 256,
+    "edge_phase_assignments_q4": 15625,
+    "forests_pin_inverse": 38,
+    "mask_permutations": 1536,
+    "oriented_cycle_permutation_checks": 10752,
+    "quartic_identities": 64
+  },
+  "mask_classes": {
+    "forest": 38,
+    "hole": 3,
+    "triangle": 23
+  },
+  "rank2_masked_W": [
+    3,
+    -1
+  ],
+  "rank3_true_zero_W_scaled": [
+    0,
+    -194481
+  ]
+}

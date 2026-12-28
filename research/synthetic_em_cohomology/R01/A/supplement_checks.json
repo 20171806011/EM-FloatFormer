@@ -1,0 +1,21 @@
+{
+  "T5": {
+    "minor_signatures": 18,
+    "phase_orbits": 32,
+    "principal_minors": 1536
+  },
+  "T6": {
+    "matrices": 324,
+    "psd": 144,
+    "singular_psd": 35
+  },
+  "T7": {
+    "nonzero_chirality": 38,
+    "pairs": 28,
+    "triads": 56
+  },
+  "exclusive_late_reference": {
+    "configurations_at_one_q": 1458,
+    "old_assignments": 19721
+  }
+}
