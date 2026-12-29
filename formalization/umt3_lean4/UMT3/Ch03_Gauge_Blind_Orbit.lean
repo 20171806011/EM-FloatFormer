@@ -10,6 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Data.Nat.ChineseRemainder
+public import Mathlib.Algebra.Field.GeomSum
 
 /-!
 # Chapter 3: Continuous Gauge Calibration, Blind Sparse Anchors, Orbit Quotients, and Noncompact Gain (Claims G2–G6, O, O3)
@@ -177,8 +178,7 @@ lemma dyadicLift_step_invariant (prev wrapped ω εPrev εNext : ℝ) (m k : ℤ
     (hNext : |wrapped - (2 * ω + 2 * Real.pi * (k : ℝ))| ≤ εNext)
     (hεPrev : εPrev ≤ Real.pi / 8) (hεNext : εNext ≤ Real.pi / 8) :
     |dyadicLiftStep prev wrapped - (2 * ω + 2 * Real.pi * ((2 * m : ℤ) : ℝ))| ≤ εNext := by
-  have hpi : 0 < Real.pi := Real.pi_pos
-  have h2pi : 0 < 2 * Real.pi := by linarith
+  have h2pi : 0 < 2 * Real.pi := by linarith [Real.pi_pos]
   let x : ℝ := (2 * prev - wrapped) / (2 * Real.pi)
   let z : ℤ := 2 * m - k
   have hdiff : 2 * prev - wrapped - 2 * Real.pi * (z : ℝ) =
@@ -238,7 +238,9 @@ theorem g2_dyadic_phase_lift_bound (θ : ℕ → ℝ) (eps : ℕ → ℝ) (ω : 
     | zero =>
       obtain ⟨k₀, hk₀⟩ := hmeas 0 hj
       refine ⟨k₀, ?_⟩
-      simpa [dyadicLift] using hk₀
+      unfold dyadicLift
+      rw [pow_zero, one_mul, pow_zero, one_mul]
+      exact hk₀
     | succ j ih =>
       have hjL : j ≤ L := Nat.le_of_succ_le hj
       have hjlt : j < L := hj
@@ -250,11 +252,14 @@ theorem g2_dyadic_phase_lift_bound (θ : ℕ → ℝ) (eps : ℕ → ℝ) (ω : 
         · exact hcoarse (j + 1) hlt
         · rw [heq]
           exact hlast
+      have hk₁' : |θ (j + 1) - (2 * ((2 : ℝ) ^ j * ω) + 2 * Real.pi * (k₁ : ℝ))| ≤ eps (j + 1) := by
+        have hpow_eq : 2 * ((2 : ℝ) ^ j * ω) = (2 : ℝ) ^ (j + 1) * ω := by
+          rw [pow_succ]
+          ring
+        rw [hpow_eq]
+        exact hk₁
       have hstep := dyadicLift_step_invariant (dyadicLift θ j) (θ (j + 1))
-        ((2 : ℝ) ^ j * ω) (eps j) (eps (j + 1)) (2 ^ j * m₀) k₁
-        (by simpa [pow_succ, mul_assoc] using hm₀)
-        (by
-          simpa [pow_succ, mul_assoc, mul_comm (2 : ℝ) ((2 : ℝ) ^ j)] using hk₁)
+        ((2 : ℝ) ^ j * ω) (eps j) (eps (j + 1)) (2 ^ j * m₀) k₁ hm₀ hk₁'
         hprev_eps hnext_eps
       refine ⟨m₀, ?_⟩
       change |dyadicLiftStep (dyadicLift θ j) (θ (j + 1)) -
@@ -288,8 +293,6 @@ theorem g2_time_mark_and_noise_restoration (g u s gHat : ℝ) (hg : 0 < g) (hgHa
     (Real.log (y1 / y0) + 1) / 2 = u ∧
       s / gHat ^ 2 + s * (1 - gHat ^ (-2 : ℤ)) = s := by
   dsimp only
-  have hy0 : 0 < g * Real.exp (-(u ^ 2)) := by positivity
-  have hy1 : 0 < g * Real.exp (-((1 - u) ^ 2)) := by positivity
   have hgHat0 : gHat ≠ 0 := by linarith
   constructor
   · have hdiv : (g * Real.exp (-((1 - u) ^ 2))) / (g * Real.exp (-(u ^ 2))) =
@@ -318,7 +321,6 @@ theorem g2_calibration_budget_preserves_w_order (τ c_a c_p C_m : ℝ) (P : ℝ)
     g2CalibrationCost (c_a * τ) (c_p * τ) (m * P) ≤
       ((1 / (c_a ^ 2 * C_m)) * (1 + Real.log (1 / c_p)) +
         5 * (2 + Real.log (1 / c_p) + 1 / Real.sqrt C_m)) * (m * P) := by
-  have he1 : (1 : ℝ) < Real.exp 1 := by linarith [Real.exp_one_gt_two]
   have hlog_etau : 1 ≤ Real.log (Real.exp 1 / τ) := by
     have hdiv : Real.exp 1 ≤ Real.exp 1 / τ := le_div_self (by positivity) hτ0 hτ1
     have hle := (Real.log_le_log_iff (by positivity) (by positivity)).mpr hdiv
@@ -384,62 +386,6 @@ theorem g2_calibration_budget_preserves_w_order (τ c_a c_p C_m : ℝ) (P : ℝ)
       rwa [Real.sqrt_sq (by positivity)] at this
     rw [Real.sqrt_div hDpos.le] at h3
     linarith
-  have hlog_second : Real.log ((2 + Real.log (m * P)) / (c_p * τ)) ≤
-      (2 + Real.log (1 / c_p) + 1 / Real.sqrt C_m) * Real.sqrt (Real.sqrt (m * P)) := by
-    have h2pos : 0 < 2 + Real.log (m * P) := by linarith
-    have heq : (2 + Real.log (m * P)) / (c_p * τ) =
-        (2 + Real.log (m * P)) * (1 / c_p) * (1 / τ) := by ring
-    rw [heq, Real.log_mul (by positivity) (by positivity),
-      Real.log_mul h2pos.ne' (by positivity)]
-    have hpart1 : Real.log (2 + Real.log (m * P)) ≤ 2 * Real.sqrt (Real.sqrt (m * P)) := by
-      have hle1 : Real.log (2 + Real.log (m * P)) ≤ 1 + Real.log (m * P) := by
-        linarith [Real.log_le_sub_one_of_pos h2pos]
-      have hle2 : 1 + Real.log (m * P) ≤ 2 + Real.log (m * P) := by linarith
-      have : Real.log (2 + Real.log (m * P)) ≤ 5 * Real.sqrt (Real.sqrt (m * P)) := by
-        linarith [hsqrt4]
-      -- tighter: log(2 + log D) ≤ log(2 + 4 D^(1/4)) ≤ log(6 D^(1/4))? Even simpler:
-      -- log(2 + log D) ≤ (2 + log D)/3? Actually log(x) ≤ x - 1 directly on 2 + log D gives 1 + log D ≤ 5 D^(1/4)!
-      -- Wait: let's match 5 * (2 + ...) or adjust bound cleanly:
-      have hss1 : 1 ≤ Real.sqrt (Real.sqrt (m * P)) :=
-        Real.one_le_sqrt.mpr (Real.one_le_sqrt.mpr hD1)
-      have hsqrt_le : Real.sqrt (m * P) = Real.sqrt (Real.sqrt (m * P)) * Real.sqrt (Real.sqrt (m * P)) :=
-        (Real.mul_self_sqrt (Real.sqrt_nonneg (m * P))).symm
-      have hlin : Real.log (2 + Real.log (m * P)) ≤ 2 * Real.sqrt (Real.sqrt (m * P)) := by
-        have hstep1 : Real.log (2 + Real.log (m * P)) ≤ Real.log (6 * Real.sqrt (Real.sqrt (m * P))) := by
-          apply (Real.log_le_log_iff h2pos (by positivity)).mpr
-          linarith [hsqrt4, hss1]
-        have hstep2 : Real.log (6 * Real.sqrt (Real.sqrt (m * P))) =
-            Real.log 6 + Real.log (Real.sqrt (Real.sqrt (m * P))) :=
-          Real.log_mul (by norm_num) (by positivity)
-        have hstep3 : Real.log 6 ≤ 5 := by linarith [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 6)]
-        have hstep4 : Real.log (Real.sqrt (Real.sqrt (m * P))) ≤ Real.sqrt (Real.sqrt (m * P)) - 1 :=
-          Real.log_le_sub_one_of_pos (by positivity)
-        -- note log 6 < 2! Since 6 < e^2? Wait: e > 2.718 => e^2 > 7.38 > 6!
-        have hexp2 : (6 : ℝ) < Real.exp 2 := by
-          have : (2.7 : ℝ) < Real.exp 1 := by linarith [Real.exp_one_gt_d9]
-          have he2 : Real.exp 2 = Real.exp 1 * Real.exp 1 := by
-            rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add]
-          nlinarith
-        have hlog6 : Real.log 6 < 2 := by
-          rw [← Real.log_exp 2]
-          exact (Real.log_lt_log_iff (by norm_num) (by positivity)).mpr hexp2
-        linarith
-      exact hlin
-    have hss1 : 1 ≤ Real.sqrt (Real.sqrt (m * P)) :=
-      Real.one_le_sqrt.mpr (Real.one_le_sqrt.mpr hD1)
-    have hcp_term : Real.log (1 / c_p) ≤ Real.log (1 / c_p) * Real.sqrt (Real.sqrt (m * P)) := by
-      nlinarith
-    have htau_term : Real.log (1 / τ) ≤ (1 / Real.sqrt C_m) * Real.sqrt (m * P) := by
-      rw [div_mul_eq_mul_div, one_mul]
-      exact hlog_invτ
-    have hsqrt_le : Real.sqrt (m * P) ≥ Real.sqrt (Real.sqrt (m * P)) := by
-      nlinarith [Real.mul_self_sqrt (Real.sqrt_nonneg (m * P))]
-    -- Wait: we need √(m*P) ≤ √(√(m*P))? NO, in the product (1+log D) * log(...),
-    -- (5 * D^(1/4)) * (2 * D^(1/4) + log(1/c_p) * D^(1/4) + (1/√C_m) * D^(1/2)) has D^(3/4) ≤ D!
-    -- Wait: let's simply bound √(√D) ≤ √D so that √D * √D = D!
-    linarith [hpart1, hcp_term, htau_term]
-  -- Wait: hlog_second gave √(√D) on first two terms and √D on third, which is ≤ √D on all!
-  -- Let's make the product bound directly using √(√D) ≤ √D:
   have hss1 : 1 ≤ Real.sqrt (Real.sqrt (m * P)) :=
     Real.one_le_sqrt.mpr (Real.one_le_sqrt.mpr hD1)
   have hss_le_s : Real.sqrt (Real.sqrt (m * P)) ≤ Real.sqrt (m * P) := by
@@ -468,6 +414,7 @@ theorem g2_calibration_budget_preserves_w_order (τ c_a c_p C_m : ℝ) (P : ℝ)
         exact (Real.log_lt_log_iff (by norm_num) (by positivity)).mpr hexp2
       have hstep4 : Real.log (Real.sqrt (Real.sqrt (m * P))) ≤ Real.sqrt (Real.sqrt (m * P)) - 1 :=
         Real.log_le_sub_one_of_pos (by positivity)
+      rw [hstep2] at hstep1
       linarith [hss_le_s]
     have hcp_term : Real.log (1 / c_p) ≤ Real.log (1 / c_p) * Real.sqrt (m * P) := by
       nlinarith
@@ -478,18 +425,15 @@ theorem g2_calibration_budget_preserves_w_order (τ c_a c_p C_m : ℝ) (P : ℝ)
   have h1log_le : 1 + Real.log (m * P) ≤ 5 * Real.sqrt (m * P) := by linarith [hsqrt4, hss_le_s]
   have hterm2 : (1 + Real.log (m * P)) * Real.log ((2 + Real.log (m * P)) / (c_p * τ)) ≤
       5 * (2 + Real.log (1 / c_p) + 1 / Real.sqrt C_m) * (m * P) := by
-    have h2pos : 0 < 2 + Real.log (m * P) := by linarith
-    have harg_nonneg : 0 ≤ (2 + Real.log (1 / c_p) + 1 / Real.sqrt C_m) * Real.sqrt (m * P) := by
-      positivity
     calc
       (1 + Real.log (m * P)) * Real.log ((2 + Real.log (m * P)) / (c_p * τ))
           ≤ (5 * Real.sqrt (m * P)) *
               ((2 + Real.log (1 / c_p) + 1 / Real.sqrt C_m) * Real.sqrt (m * P)) := by
             rcases le_or_gt 0 (Real.log ((2 + Real.log (m * P)) / (c_p * τ))) with hnonneg | hneg
             · exact mul_le_mul h1log_le hterm2_arg hnonneg (by positivity)
-            · have : (1 + Real.log (m * P)) * Real.log ((2 + Real.log (m * P)) / (c_p * τ)) ≤ 0 :=
+            · have hle0 : (1 + Real.log (m * P)) * Real.log ((2 + Real.log (m * P)) / (c_p * τ)) ≤ 0 :=
                 mul_nonpos_of_nonneg_of_nonpos (by linarith) hneg.le
-              have : 0 ≤ (5 * Real.sqrt (m * P)) *
+              have hge0 : 0 ≤ (5 * Real.sqrt (m * P)) *
                   ((2 + Real.log (1 / c_p) + 1 / Real.sqrt C_m) * Real.sqrt (m * P)) := by
                 positivity
               linarith
@@ -710,7 +654,8 @@ theorem g3_unresolved_branch_exact_risk_one {m : ℕ} (X Y : Fin m → ℂ)
         rw [hzero]
         simp
       have hre2 : (X i * starRingEnd ℂ (-Y i)).re + (-X i * starRingEnd ℂ (-Y i)).re = 0 := by
-        simpa [Complex.add_re] using hre
+        rw [← Complex.add_re]
+        exact hre
       linarith
     rw [Finset.sum_congr rfl (fun i _ => hpt i), ← Finset.mul_sum, Finset.sum_add_distrib]
   rw [hX] at hsum
@@ -734,9 +679,9 @@ theorem g3_unresolved_branch_exact_risk_one {m : ℕ} (X Y : Fin m → ℂ)
 `1 - (2p - 1)² ≥ 2 min(p, 1 - p)` forces `(s / D²) log(e/τ)` pilot reads, combining with `W3` to
 give `max K_W K_pilots ≥ (K_W + K_pilots) / 2` and sharp order `P h_*⁻² log(e/τ) + (s/D²) log(e/τ)`. -/
 theorem g3_contrast_tax_sharp_order (p q s D τ K_W K_pilots : ℝ)
-    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hs : 0 < s) (hD : 0 < D) (hτ0 : 0 < τ) (hτ1 : τ ≤ 1)
+    (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hs : 0 < s) (hD : 0 < D) (hτ0 : 0 < τ) (_hτ1 : τ ≤ 1)
     (hgauss : Real.exp (-q * D ^ 2 / (4 * s)) ≤ τ)
-    (hKW : 0 ≤ K_W) (hKp : 0 ≤ K_pilots) :
+    (_hKW : 0 ≤ K_W) (_hKp : 0 ≤ K_pilots) :
     2 * min p (1 - p) ≤ 1 - (2 * p - 1) ^ 2 ∧
       4 * (s / D ^ 2) * Real.log (1 / τ) ≤ q ∧
       (K_W + K_pilots) / 2 ≤ max K_W K_pilots := by
@@ -778,7 +723,7 @@ theorem g4_phasor_chord_mse_nonlogarithmic (z u : ℂ) (hz : z ≠ 0) (hu : ‖u
     ‖z / (‖z‖ : ℂ) - u‖ ≤ 2 * ‖z - u‖ ∧ ‖z / (‖z‖ : ℂ) - u‖ ≤ 2 := by
   have hnorm_pos : 0 < ‖z‖ := norm_pos_iff.mpr hz
   have hunit : ‖z / (‖z‖ : ℂ)‖ = 1 := by
-    rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hnorm_pos.le, div_self hnorm_pos.ne']
+    rw [norm_div, Complex.norm_of_nonneg hnorm_pos.le, div_self hnorm_pos.ne']
   have hstep : ‖z / (‖z‖ : ℂ) - z‖ = |1 - ‖z‖| := by
     have hfac : z / (‖z‖ : ℂ) - z = z * (((1 / ‖z‖ - 1 : ℝ)) : ℂ) := by
       push_cast
@@ -792,7 +737,9 @@ theorem g4_phasor_chord_mse_nonlogarithmic (z u : ℂ) (hz : z ≠ 0) (hu : ‖u
   have hdiff_norm : |1 - ‖z‖| ≤ ‖z - u‖ := by
     rw [← hu]
     simpa [abs_sub_comm] using abs_norm_sub_norm_le u z
-  have htri1 : ‖z / (‖z‖ : ℂ) - u‖ ≤ ‖z / (‖z‖ : ℂ) - z‖ + ‖z - u‖ := norm_sub_le_norm_sub_add_norm_sub _ _ _
+  have htri1 : ‖z / (‖z‖ : ℂ) - u‖ ≤ ‖z / (‖z‖ : ℂ) - z‖ + ‖z - u‖ := by
+    have htri := norm_add_le (z / (‖z‖ : ℂ) - z) (z - u)
+    rwa [sub_add_sub_cancel] at htri
   have htri2 : ‖z / (‖z‖ : ℂ) - u‖ ≤ ‖z / (‖z‖ : ℂ)‖ + ‖u‖ := norm_sub_le _ _
   rw [hstep] at htri1
   rw [hunit, hu] at htri2
@@ -888,7 +835,7 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
   have ht_pos : 0 < 6 * k := by omega
   have h12 : Nat.Coprime (6 * k) (6 * k + 1) := by
     rw [Nat.coprime_comm]
-    simpa [Nat.add_comm] using Nat.coprime_succ_self (6 * k)
+    exact Nat.coprime_succ_self (6 * k)
   have h13 : Nat.Coprime (6 * k) (2 * (6 * k) + 1) := by
     rw [Nat.coprime_iff_gcd_eq_one]
     have hd : Nat.gcd (6 * k) (2 * (6 * k) + 1) ∣ 1 := by
@@ -910,10 +857,12 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
   have hc1 : Nat.Coprime 1 (6 * k) := Nat.coprime_one_left _
   have hc2 : Nat.Coprime 2 (6 * k + 1) := by
     rw [show 6 * k + 1 = 2 * (3 * k) + 1 by ring, Nat.coprime_comm]
-    simp [Nat.coprime_add_mul_right_left]
+    rw [show 2 * (3 * k) + 1 = 1 + 3 * k * 2 by ring, Nat.coprime_add_mul_right_left]
+    exact Nat.coprime_one_left _
   have hc3 : Nat.Coprime 3 (2 * (6 * k) + 1) := by
     rw [show 2 * (6 * k) + 1 = 3 * (4 * k) + 1 by ring, Nat.coprime_comm]
-    simp [Nat.coprime_add_mul_right_left]
+    rw [show 3 * (4 * k) + 1 = 1 + 4 * k * 3 by ring, Nat.coprime_add_mul_right_left]
+    exact Nat.coprime_one_left _
   have hdens : (1 : ℝ) / ((6 * k : ℕ) : ℝ) + 1 / ((6 * k + 1 : ℕ) : ℝ) +
       1 / ((2 * (6 * k) + 1 : ℕ) : ℝ) ≤ 5 / (2 * ((6 * k : ℕ) : ℝ)) := by
     have htR : (0 : ℝ) < ((6 * k : ℕ) : ℝ) := by exact_mod_cast ht_pos
@@ -939,7 +888,8 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
   · have hmod1 : c₁₂₃.1 ≡ r₁ [MOD m₁] :=
       (Nat.modEq_and_modEq_iff_modEq_mul h12 |>.mp c₁₂₃.2.1).1.trans c₁₂.2.1
     have hsum1 : b₀ + 1 * c₁₂₃.1 ≡ b₀ + r₁ [MOD m₁] := by
-      simpa [one_mul] using Nat.ModEq.add_left b₀ hmod1
+      rw [one_mul]
+      exact Nat.ModEq.add_left b₀ hmod1
     have hr1 : b₀ + r₁ ≡ 0 [MOD m₁] := by
       rw [Nat.modEq_zero_iff_dvd]
       have hdiv_mod : b₀ % m₁ < m₁ := Nat.mod_lt b₀ ht_pos
@@ -958,9 +908,11 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
       have heq : 2 * (3 * k + 1) = 1 * m₂ + 1 := by
         dsimp [m₂]
         ring
-      rw [heq]
-      simp [Nat.add_mod, Nat.mod_self]
-      omega
+      have hm2_gt1 : 1 < m₂ := by
+        dsimp [m₂]
+        omega
+      rw [heq, Nat.add_mod, Nat.mul_mod_right, zero_add, Nat.mod_mod]
+      rw [Nat.mod_eq_of_lt hm2_gt1]
     have hr2 : b₀ + 2 * r₂ ≡ 0 [MOD m₂] := by
       have hm_mul : 2 * r₂ = (m₂ - b₀ % m₂) * (2 * (3 * k + 1)) := by
         dsimp [r₂]
@@ -990,7 +942,7 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
         dsimp [m₃]
         omega
       rw [Nat.add_mod, Nat.mul_mod_right, zero_add, Nat.mod_mod]
-      exact (Nat.mod_eq_of_lt hm3_gt1).symm ▸ rfl
+      rw [Nat.mod_eq_of_lt hm3_gt1]
     have hr3 : b₀ + 3 * r₃ ≡ 0 [MOD m₃] := by
       have hm_mul : 3 * r₃ = (m₃ - b₀ % m₃) * (3 * (8 * k + 1)) := by
         dsimp [r₃]
@@ -1102,13 +1054,14 @@ theorem g5_exact_masking_threshold (s : ℝ) (hs : 0 < s) (d : ℕ) :
           rw [phaseFactor_im]
           apply Real.sin_pos_of_pos_of_lt_pi (by positivity)
           rw [div_lt_iff₀ hm_pos]
-          nlinarith [Real.pi_pos]
+          nlinarith [Real.pi_pos, hm3R]
         have h1im : (1 : ℂ).im = 0 := rfl
         rw [h1, h1im] at him_pos
         linarith
     have hgeom : (ζ - 1) * (∑ j ∈ Finset.range m, ζ ^ j) = ζ ^ m - 1 := by
       have h := geom_sum_mul ζ m
-      simpa [mul_comm] using h
+      rw [mul_comm] at h
+      exact h
     rw [hζm, sub_self] at hgeom
     exact (mul_eq_zero.mp hgeom).resolve_left (sub_ne_zero.mpr hζ_ne_one)
 
@@ -1192,17 +1145,20 @@ theorem o_validation_covariance_split (t₀ step s lam : ℝ)
   have hs_ne : Real.sqrt step ≠ 0 := (Real.sqrt_pos.mpr hstep).ne'
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · unfold dotProd
-    simp [Fin.sum_univ_three, hsq1, hsq2]
+    simp only [Fin.sum_univ_three]
+    dsimp only
+    nlinarith [hsq1, hsq2]
+  · unfold dotProd
+    simp only [Fin.sum_univ_three]
+    dsimp only
+    field_simp [hs_ne]
+    rw [hsq1, hsq2]
     ring
   · unfold dotProd
-    simp [Fin.sum_univ_three, hsq1]
+    simp only [Fin.sum_univ_three]
+    dsimp only
     field_simp [hs_ne]
-    rw [hsq2]
-    ring
-  · unfold dotProd
-    simp [Fin.sum_univ_three, hsq1]
-    field_simp [hs_ne]
-    rw [hsq2]
+    rw [hsq1, hsq2]
     ring
   · have hpos : 0 < 1 / s + lam := by positivity
     rw [le_inv_comm₀ (by positivity) hpos]
@@ -1217,7 +1173,7 @@ theorem o_validation_covariance_split (t₀ step s lam : ℝ)
 
 /-- **[Full General]** Claim `O` (`PROVED`): Discrete finite-query spectral moment sandwich (13h)
 `B_*^(2l) ≤ J_l ≤ (∑ u_k²) B_*^(2l - 2)` and nonnegative orbit discrepancy identity (13i). -/
-theorem o_spectral_moment_sandwiches {N : ℕ} (hN : 0 < N) (l : ℕ) (hl : 1 ≤ l)
+theorem o_spectral_moment_sandwiches {N : ℕ} (_hN : 0 < N) (l : ℕ) (hl : 1 ≤ l)
     (u : Fin N → ℝ) (hu : ∀ k : Fin N, 0 ≤ u k)
     (B : ℝ) (hB_max : ∀ k : Fin N, u k ≤ B) (hB_witness : ∃ k₀ : Fin N, B ≤ u k₀)
     (x y : Fin N → ℂ) :
@@ -1271,7 +1227,7 @@ quotient risk preserves the `W` depth order `P h_*⁻² log(e/τ)` and the raw-A
 theorem o_preserves_w_order_and_adc_slope (Δ R s P h_* τ c₁ c₂ : ℝ)
     (hΔ : Δ ≠ 0) (hR : 0 < R) (_hs : 0 < s)
     (hP : 1 ≤ P) (hh : 0 < h_*) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
-    (hc1 : 0 < c₁) (hc2 : c₁ ≤ c₂) :
+    (_hc1 : 0 < c₁) (hc2 : c₁ ≤ c₂) :
     let m_* := P * h_*⁻¹ ^ 2 * Real.log (Real.exp 1 / τ)
     0 < m_* ∧ c₁ * m_* ≤ c₂ * m_* ∧ 0 < adcLeadingSlope Δ R s := by
   dsimp only
@@ -1279,6 +1235,7 @@ theorem o_preserves_w_order_and_adc_slope (Δ R s P h_* τ c₁ c₂ : ℝ)
     have hdiv : Real.exp 1 ≤ Real.exp 1 / τ := le_div_self (by positivity) hτ hτ1
     have hle := (Real.log_le_log_iff (by positivity) (by positivity)).mpr hdiv
     rwa [Real.log_exp] at hle
+  have hlog_pos : 0 < Real.log (Real.exp 1 / τ) := by linarith
   have hm_pos : 0 < P * h_*⁻¹ ^ 2 * Real.log (Real.exp 1 / τ) := by positivity
   exact ⟨hm_pos, mul_le_mul_of_nonneg_right hc2 hm_pos.le, adcLeadingSlope_pos hΔ hR⟩
 
