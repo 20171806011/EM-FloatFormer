@@ -184,7 +184,8 @@ private lemma all_append_of_all {α : Type*} {p : α → Bool} {xs ys : List α}
 
 private lemma bool_imp_of_not_or {a b : Bool} (hor : (!a || b) = true) (ha : a = true) :
     b = true := by
-  subst ha; cases b; · exact absurd hor (by decide); · rfl
+  cases a <;> cases b <;>
+    first | rfl | exact absurd ha (by decide) | exact absurd hor (by decide)
 
 private lemma noneReaches_of_closed_pred (edges : DirectedGraph) (P : Nat → Bool)
     (hclosed : ∀ e ∈ edges, P e.1 = true → P e.2 = true)
@@ -943,12 +944,9 @@ private def nthGraph (d : DirectedGraph) : List DirectedGraph → Nat → Direct
   | [], _ => d
   | g :: _, 0 => g
   | _ :: gs, n + 1 => nthGraph d gs n
-
 private def umt2Bucket16 (b : Nat) : DirectedGraph :=
   if b < 14 then [] else nthGraph [] umt2Buckets (b - 14)
-
 private def hasEdgeFast (u v : Nat) : Bool := hasEdge (umt2Bucket16 (u / 16)) u v
-
 private lemma mem_flattenGraph {g : DirectedGraph} {gs : List DirectedGraph}
     {e : Nat × Nat} (hg : g ∈ gs) (he : e ∈ g) : e ∈ flattenGraph gs := by
   induction gs with
@@ -957,7 +955,6 @@ private lemma mem_flattenGraph {g : DirectedGraph} {gs : List DirectedGraph}
     rcases List.mem_cons.mp hg with rfl | htl
     · exact List.mem_append.mpr (Or.inl he)
     · exact List.mem_append.mpr (Or.inr (ih htl))
-
 private lemma all_flattenGraph (p : Nat × Nat → Bool) (gs : List DirectedGraph)
     (h : gs.all (fun g => g.all p) = true) : (flattenGraph gs).all p = true := by
   induction gs with
@@ -965,7 +962,6 @@ private lemma all_flattenGraph (p : Nat × Nat → Bool) (gs : List DirectedGrap
   | cons _ _ ih =>
     simp only [List.all_cons, Bool.and_eq_true] at h
     exact all_append_of_all h.1 (ih h.2)
-
 private lemma nthGraph_mem_or_default (d : DirectedGraph) (gs : List DirectedGraph)
     (n : Nat) : nthGraph d gs n = d ∨ nthGraph d gs n ∈ gs := by
   induction gs generalizing n with
@@ -977,7 +973,6 @@ private lemma nthGraph_mem_or_default (d : DirectedGraph) (gs : List DirectedGra
       rcases ih k with h | h
       · exact Or.inl h
       · exact Or.inr (List.mem_cons.mpr (Or.inr h))
-
 private lemma mem_umt2_of_hasEdgeFast {u v : Nat} (h : hasEdgeFast u v = true) :
     (u, v) ∈ umt2Edges := by
   unfold hasEdgeFast umt2Bucket16 at h
@@ -1098,8 +1093,7 @@ private lemma k43_ok : edgesK43.all edgeOk = true := by decide
 private lemma k44_ok : edgesK44.all edgeOk = true := by decide
 private lemma k45_ok : edgesK45.all edgeOk = true := by decide
 private lemma umt2_edges_ok : umt2Edges.all edgeOk = true := by
-  refine all_flattenGraph edgeOk umt2Buckets ?_
-  unfold umt2Buckets
+  refine all_flattenGraph edgeOk umt2Buckets ?_; unfold umt2Buckets
   exact all_cons_ok k14_ok (all_cons_ok k15_ok (all_cons_ok k16_ok (all_cons_ok k17_ok (
     all_cons_ok k18_ok (all_cons_ok k19_ok (all_cons_ok k20_ok (all_cons_ok k21_ok (
     all_cons_ok k22_ok (all_cons_ok k23_ok (all_cons_ok k24_ok (all_cons_ok k25_ok (
@@ -1107,8 +1101,8 @@ private lemma umt2_edges_ok : umt2Edges.all edgeOk = true := by
     all_cons_ok k30_ok (all_cons_ok k31_ok (all_cons_ok k32_ok (all_cons_ok k33_ok (
     all_cons_ok k34_ok (all_cons_ok k35_ok (all_cons_ok k36_ok (all_cons_ok k37_ok (
     all_cons_ok k38_ok (all_cons_ok k39_ok (all_cons_ok k40_ok (all_cons_ok k41_ok (
-    all_cons_ok k42_ok (all_cons_ok k43_ok (all_cons_ok k44_ok (all_cons_ok k45_ok (
-    rfl))))))))))))))))))))))))))))))))
+    all_cons_ok k42_ok (all_cons_ok k43_ok (all_cons_ok k44_ok (all_cons_ok k45_ok
+    rfl)))))))))))))))))))))))))))))))
 private lemma umt2_edgeOk_mem {e : Nat × Nat} (he : e ∈ umt2Edges) : edgeOk e = true :=
   mem_of_all umt2_edges_ok e he
 
@@ -1173,59 +1167,80 @@ private lemma forall_lt_8_of_check8 (P : Nat → Bool) (base : Nat)
   | 6 => exact h.1.2         | 7 => exact h.2
   | _ + 8 => exact absurd hk (by omega)
 
+private lemma check8_at (P : Nat → Bool) (base u : Nat) (hc : check8 P base = true)
+    (hlo : base ≤ u) (hhi : u < base + 8) : P u = true := by
+  have hu : u = base + (u - base) := by omega
+  rw [hu]; exact forall_lt_8_of_check8 P base hc (u - base) (by omega)
+
 private lemma forall_lt_64_of_check64 (P : Nat → Bool) (base : Nat)
     (hc : check64 P base = true) : ∀ k, k < 64 → P (base + k) = true := by
   simp only [check64, Bool.and_eq_true] at hc; intro k hk
   have hq : k / 8 = 0 ∨ k / 8 = 1 ∨ k / 8 = 2 ∨ k / 8 = 3 ∨
             k / 8 = 4 ∨ k / 8 = 5 ∨ k / 8 = 6 ∨ k / 8 = 7 := by omega
-  have hr : k % 8 < 8 := by omega
-  have hsum : base + k = (base + 8 * (k / 8)) + k % 8 := by omega
-  rw [hsum]
   rcases hq with hq | hq | hq | hq | hq | hq | hq | hq
-  · rw [hq]; exact forall_lt_8_of_check8 P base hc.1.1.1.1.1.1.1 (k % 8) hr
-  · rw [hq]; exact forall_lt_8_of_check8 P (base + 8) hc.1.1.1.1.1.1.2 (k % 8) hr
-  · rw [hq]; exact forall_lt_8_of_check8 P (base + 16) hc.1.1.1.1.1.2 (k % 8) hr
-  · rw [hq]; exact forall_lt_8_of_check8 P (base + 24) hc.1.1.1.1.2 (k % 8) hr
-  · rw [hq]; exact forall_lt_8_of_check8 P (base + 32) hc.1.1.1.2 (k % 8) hr
-  · rw [hq]; exact forall_lt_8_of_check8 P (base + 40) hc.1.1.2 (k % 8) hr
-  · rw [hq]; exact forall_lt_8_of_check8 P (base + 48) hc.1.2 (k % 8) hr
-  · rw [hq]; exact forall_lt_8_of_check8 P (base + 56) hc.2 (k % 8) hr
+  · exact check8_at P base (base + k) hc.1.1.1.1.1.1.1 (by omega) (by omega)
+  · exact check8_at P (base + 8) (base + k) hc.1.1.1.1.1.1.2 (by omega) (by omega)
+  · exact check8_at P (base + 16) (base + k) hc.1.1.1.1.1.2 (by omega) (by omega)
+  · exact check8_at P (base + 24) (base + k) hc.1.1.1.1.2 (by omega) (by omega)
+  · exact check8_at P (base + 32) (base + k) hc.1.1.1.2 (by omega) (by omega)
+  · exact check8_at P (base + 40) (base + k) hc.1.1.2 (by omega) (by omega)
+  · exact check8_at P (base + 48) (base + k) hc.1.2 (by omega) (by omega)
+  · exact check8_at P (base + 56) (base + k) hc.2 (by omega) (by omega)
 
-private lemma j_block0_ok : check64 nodeJOk 0 = true := by decide
-private lemma j_block1_ok : check64 nodeJOk 64 = true := by decide
-private lemma j_block2_ok : check64 nodeJOk 128 = true := by decide
-private lemma j_block3_ok : check64 nodeJOk 192 = true := by decide
-private lemma j_block4_ok : check64 nodeJOk 256 = true := by decide
-private lemma j_block5_ok : check64 nodeJOk 320 = true := by decide
-private lemma j_block6_ok : check64 nodeJOk 384 = true := by decide
-private lemma j_block7_ok : check64 nodeJOk 448 = true := by decide
-private lemma j_block8_ok : check64 nodeJOk 512 = true := by decide
-private lemma j_block9_ok : check64 nodeJOk 576 = true := by decide
-private lemma j_block10_ok : check64 nodeJOk 640 = true := by decide
-private lemma j_block11_ok : check64 nodeJOk 704 = true := by decide
+private lemma check64_at (base u : Nat) (hc : check64 nodeJOk base = true)
+    (hlo : base ≤ u) (hhi : u < base + 64) : nodeJOk u = true := by
+  have hu : u = base + (u - base) := by omega
+  rw [hu]; exact forall_lt_64_of_check64 nodeJOk base hc (u - base) (by omega)
+
+private lemma a8 {b0 b1 b2 b3 b4 b5 b6 b7 : Bool}
+    (h0 : b0 = true) (h1 : b1 = true) (h2 : b2 = true) (h3 : b3 = true)
+    (h4 : b4 = true) (h5 : b5 = true) (h6 : b6 = true) (h7 : b7 = true) :
+    (b0 && b1 && b2 && b3 && b4 && b5 && b6 && b7) = true := by
+  rw [h0, h1, h2, h3, h4, h5, h6, h7]; rfl
+
+private lemma j_block0_ok : check64 nodeJOk 0 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block1_ok : check64 nodeJOk 64 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block2_ok : check64 nodeJOk 128 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block3_ok : check64 nodeJOk 192 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block4_ok : check64 nodeJOk 256 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block5_ok : check64 nodeJOk 320 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block6_ok : check64 nodeJOk 384 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block7_ok : check64 nodeJOk 448 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block8_ok : check64 nodeJOk 512 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block9_ok : check64 nodeJOk 576 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block10_ok : check64 nodeJOk 640 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+private lemma j_block11_ok : check64 nodeJOk 704 = true :=
+  a8 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
 
 private lemma nodeJOk_all (u : Nat) : nodeJOk u = true := by
   by_cases hu : u < 768
   · have hq : u / 64 = 0 ∨ u / 64 = 1 ∨ u / 64 = 2 ∨ u / 64 = 3 ∨
               u / 64 = 4 ∨ u / 64 = 5 ∨ u / 64 = 6 ∨ u / 64 = 7 ∨
               u / 64 = 8 ∨ u / 64 = 9 ∨ u / 64 = 10 ∨ u / 64 = 11 := by omega
-    have hr : u % 64 < 64 := by omega
-    have hsum : u = 64 * (u / 64) + u % 64 := by omega
-    rw [hsum]
     rcases hq with hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq
-    · rw [hq, Nat.mul_zero, Nat.zero_add]
-      exact forall_lt_64_of_check64 nodeJOk 0 j_block0_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 64 j_block1_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 128 j_block2_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 192 j_block3_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 256 j_block4_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 320 j_block5_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 384 j_block6_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 448 j_block7_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 512 j_block8_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 576 j_block9_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 640 j_block10_ok (u % 64) hr
-    · rw [hq]; exact forall_lt_64_of_check64 nodeJOk 704 j_block11_ok (u % 64) hr
+    · exact check64_at 0 u j_block0_ok (by omega) (by omega)
+    · exact check64_at 64 u j_block1_ok (by omega) (by omega)
+    · exact check64_at 128 u j_block2_ok (by omega) (by omega)
+    · exact check64_at 192 u j_block3_ok (by omega) (by omega)
+    · exact check64_at 256 u j_block4_ok (by omega) (by omega)
+    · exact check64_at 320 u j_block5_ok (by omega) (by omega)
+    · exact check64_at 384 u j_block6_ok (by omega) (by omega)
+    · exact check64_at 448 u j_block7_ok (by omega) (by omega)
+    · exact check64_at 512 u j_block8_ok (by omega) (by omega)
+    · exact check64_at 576 u j_block9_ok (by omega) (by omega)
+    · exact check64_at 640 u j_block10_ok (by omega) (by omega)
+    · exact check64_at 704 u j_block11_ok (by omega) (by omega)
   · have hge : 12 ≤ u / 64 := by omega
     have hmeta : umt2Meta u = 511 := by
       dsimp only [umt2Meta]; exact dispatch12_of_ge _ _ _ _ _ _ _ _ _ _ _ _ _ hge
