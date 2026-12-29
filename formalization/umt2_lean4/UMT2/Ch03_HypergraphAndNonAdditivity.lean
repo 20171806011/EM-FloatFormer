@@ -48,12 +48,24 @@ open scoped BigOperators Pointwise
 lemma pnat_one_val : (1 : ℕ+).1 = 1 := rfl
 lemma pnat_two_val : (2 : ℕ+).1 = 2 := rfl
 
-private lemma ch03_ch03_inner_Vb_nonempty (T : LossTable) (b : ℕ+) (s : ℝ) (P : Word T.X b.1 → ℝ) :
+private lemma ch03_sum_fin1 {n : ℕ} (hn : n = 1) (f : Fin n → ℝ) :
+    ∑ i : Fin n, f i = f ⟨0, by omega⟩ := by
+  subst hn; exact Fin.sum_univ_one f
+
+private lemma ch03_sum_fin2 {n : ℕ} (hn : n = 2) (f : Fin n → ℝ) :
+    ∑ i : Fin n, f i = f ⟨0, by omega⟩ + f ⟨1, by omega⟩ := by
+  subst hn; exact Fin.sum_univ_two f
+
+private lemma ch03_sum_fin3 {n : ℕ} (hn : n = 3) (f : Fin n → ℝ) :
+    ∑ i : Fin n, f i = f ⟨0, by omega⟩ + f ⟨1, by omega⟩ + f ⟨2, by omega⟩ := by
+  subst hn; exact Fin.sum_univ_three f
+
+private lemma ch03_inner_Vb_nonempty (T : LossTable) (b : ℕ+) (s : ℝ) (P : Word T.X b.1 → ℝ) :
     { w : ℝ | ∃ l : Word T.X b.1 → ℝ,
       IsUpperVector T b l ∧ w = ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) }.Nonempty :=
   ⟨_, fun _ => (b.1 : ℝ), const_upperVector T b, rfl⟩
 
-private lemma ch03_ch03_outer_Vb_nonempty (T : LossTable) (b : ℕ+) (s : ℝ) :
+private lemma ch03_outer_Vb_nonempty (T : LossTable) (b : ℕ+) (s : ℝ) :
     { v : ℝ | ∃ P : Word T.X b.1 → ℝ, IsProbDist P ∧
       v = sSup { w : ℝ | ∃ l : Word T.X b.1 → ℝ, IsUpperVector T b l ∧
         w = ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) } }.Nonempty := by
@@ -2174,9 +2186,10 @@ theorem causal_exponential_inductive (T : LossTable) (P : Fin T.X → ℝ) (hP :
             ext j
             dsimp [qFull]
             split_ifs with hj0
-            · have hjz : (⟨j.1, Nat.lt_of_lt_of_le j.2 i.2⟩ : Fin (m + 1)) = 0 := Fin.ext hj0
+            · have hjz : (⟨j.1, Nat.lt_trans j.2 (Nat.succ_lt_succ i.2)⟩ : Fin (m + 1)) = 0 :=
+                Fin.ext hj0
               rw [hjz, Fin.cons_zero]
-            · have hjk : (⟨j.1, Nat.lt_of_lt_of_le j.2 i.2⟩ : Fin (m + 1)) =
+            · have hjk : (⟨j.1, Nat.lt_trans j.2 (Nat.succ_lt_succ i.2)⟩ : Fin (m + 1)) =
                   (⟨j.1 - 1, by have := j.2; have := i.2; omega⟩ : Fin m).succ :=
                 Fin.ext (by simp; omega)
               rw [hjk, Fin.cons_succ]
@@ -3476,7 +3489,7 @@ lemma exists_uniform_pi_on_Y0 (T : LossTable) (b : ℕ+) {s δ : ℝ} (hs : 0 �
       apply le_antisymm
       · rw [le_neg]
         refine Finset.sup'_le _ _ (fun u _ => ?_)
-        rw [le_neg]
+        rw [le_neg, neg_neg]
         dsimp [Φ']
         exact Finset.inf'_le (fun u' => Lmap π u') (Finset.mem_univ u)
       · dsimp [Φ']
@@ -3875,9 +3888,6 @@ lemma exists_channel_R_b (T : LossTable) (b : ℕ+) {D : ℚ} (hD : 0 < D)
         _ = a * ∑ u : Word T.X b.1, P u * ∑ y : Y0, W1 u y * y.1 u +
             b' * ∑ u : Word T.X b.1, P u * ∑ y : Y0, W2 u y * y.1 u := by
           rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
-          refine congrArg₂ (· + ·) ?_ ?_ <;> refine congrArg (_ * ·) ?_ <;>
-            exact Finset.sum_congr rfl (fun u _ => congrArg (P u * ·)
-              (Finset.sum_congr (by ext y; simp) (fun y _ => rfl)))
     let v3 : Fin 2 → ℝ := fun i =>
       if i = 0 then a * Ψ (W1, π1) 0 + b' * Ψ (W2, π2) 0 - Ψ (W3, π3) 0 + (a * v1 0 + b' * v2 0)
       else a * v1 1 + b' * v2 1
@@ -3971,7 +3981,7 @@ lemma exists_channel_R_b (T : LossTable) (b : ℕ+) {D : ℚ} (hD : 0 < D)
         choose y_spike hy_spike using hpick
         let W_spike : Word T.X b.1 → Y0 → ℝ := fun u y => if y = y_spike u then 1 else 0
         have hW_spike : W_spike ∈ Chan := fun u =>
-          ⟨fun _ => by dsimp only; split_ifs <;> norm_num, by
+          ⟨fun _ => by dsimp [W_spike]; split_ifs <;> norm_num, by
             dsimp [W_spike]
             rw [Finset.sum_eq_single (y_spike u)]
             · simp
@@ -4766,7 +4776,8 @@ theorem block_type_covering_bound (T : LossTable) (b : ℕ+) {D : ℚ} (hD : 0 <
               exact_mod_cast Nat.add_le_add_right hcu_le_k 1
             exact le_trans hge (mul_le_mul_of_nonneg_right hpoly_le (Nat.cast_nonneg _))
         have hprod_ge :=
-          Finset.prod_le_prod₀ (fun u _ => Real.rpow_nonneg (by norm_num) _) (fun u _ => hper_u u)
+          Finset.prod_le_prod₀ (s := (Finset.univ : Finset (Word T.X b.1)))
+            (fun u _ => Real.rpow_nonneg (by norm_num) _) (fun u _ => hper_u u)
         have hlhs_eq :
             ∏ u : Word T.X b.1, (2 : ℝ) ^ ((c u : ℝ) *
               shannonEntropy (fun y => if c u = 0 then 0 else (N u y : ℝ) / (c u : ℝ))) =
@@ -5679,18 +5690,22 @@ theorem block_type_covering_bound (T : LossTable) (b : ℕ+) {D : ℚ} (hD : 0 <
     have hKc_each : ∀ c : Types, (K_c c : ℝ) ≤
         ((1 + (k : ℝ) * (b.1 : ℝ) * Real.log (T.X : ℝ)) * ((k + 1 : ℝ) ^ (mU * mY)) + 1) *
         (2 : ℝ) ^ ((k : ℝ) * (R_b T b D + ε * (b.1 : ℝ) / 2)) := fun c => by
-      have h1 := hKc_ub c
       have hlog_nn : 0 ≤ Real.log (T.X : ℝ) := Real.log_nonneg hX1
+      have hA_nn : 0 ≤ (1 + (k : ℝ) * (b.1 : ℝ) * Real.log (T.X : ℝ)) *
+          ((k + 1 : ℝ) ^ (mU * mY)) := by positivity
+      have hstep1 : (K_c c : ℝ) ≤ (1 + (k : ℝ) * (b.1 : ℝ) * Real.log (T.X : ℝ)) *
+          ((k + 1 : ℝ) ^ (mU * mY)) *
+          (2 : ℝ) ^ ((k : ℝ) * (R_b T b D + ε * (b.1 : ℝ) / 2)) + 1 :=
+        le_trans (hKc_ub c) (add_le_add_right (mul_le_mul_of_nonneg_left hpow_le_2 hA_nn) 1)
       calc
         (K_c c : ℝ) ≤ (1 + (k : ℝ) * (b.1 : ℝ) * Real.log (T.X : ℝ)) *
             ((k + 1 : ℝ) ^ (mU * mY)) *
-            (2 : ℝ) ^ ((k : ℝ) * (R_b T b D + ε * (b.1 : ℝ) / 2)) + 1 := by
-              nlinarith [show 0 ≤ (1 + (k : ℝ) * (b.1 : ℝ) * Real.log (T.X : ℝ)) *
-                ((k + 1 : ℝ) ^ (mU * mY)) by positivity]
+            (2 : ℝ) ^ ((k : ℝ) * (R_b T b D + ε * (b.1 : ℝ) / 2)) + 1 := hstep1
         _ ≤ (1 + (k : ℝ) * (b.1 : ℝ) * Real.log (T.X : ℝ)) *
             ((k + 1 : ℝ) ^ (mU * mY)) *
             (2 : ℝ) ^ ((k : ℝ) * (R_b T b D + ε * (b.1 : ℝ) / 2)) +
-            1 * (2 : ℝ) ^ ((k : ℝ) * (R_b T b D + ε * (b.1 : ℝ) / 2)) := by linarith
+            1 * (2 : ℝ) ^ ((k : ℝ) * (R_b T b D + ε * (b.1 : ℝ) / 2)) :=
+            add_le_add_left (by simpa using hpow_ge1) _
         _ = _ := by ring
     rw [hcard_sum]
     calc
@@ -6462,9 +6477,8 @@ theorem conflict_graph_tensor_ineq {n : ℕ} (edge : Fin n → Fin n → Bool)
           · rw [mul_one]
             have hAi : a i ≤ A y := by
               have := hA i y
-              split_ifs at this
-              · exact absurd ‹_› he
-              · simpa using this
+              simp only [he, ↓reduceIte] at this
+              simpa only [mul_one] using this
             refine max_le ?_ hAi
             calc M_a * T⁻¹ ≤ M_a * 1 := mul_le_mul_of_nonneg_left
                   (by rw [inv_le_one_iff₀]; exact Or.inr hT) hMa_pos.le
@@ -6942,8 +6956,8 @@ theorem data_processing_R_b_le_log_K_J (T : LossTable) (b : ℕ+) {D : ℚ} (hD 
     · obtain ⟨u0⟩ := word_nonempty T b
       exact ⟨_, fun u => if u = u0 then 1 else 0, isProbDist_dirac u0, rfl⟩
     · rintro v ⟨P, hP, rfl⟩
-      rw [div_le_iff₀ hK_pos, mul_comm]
-      exact h1 P hP
+      rw [div_le_iff₀ hK_pos]
+      exact (h1 P hP).trans_eq (mul_comm _ _)
   have hVb_pos : 0 < V_b T b s := V_b_pos T b hs
   have hlog := Real.log_le_log (Real.rpow_pos_of_pos (by norm_num) _) hV_lb
   rw [Real.log_rpow (by norm_num : (0 : ℝ) < 2),
@@ -7355,8 +7369,7 @@ private lemma neg_log2_V_G_le_F_t {t δ s' : ℝ} (ht : 2 ≤ t) (hδ0 : 0 ≤ �
             have hrt_ne : (r / t : ℝ) ≠ 0 := (div_pos hr_pos ht_pos).ne'
             have ht0 : (if (true : Bool) then 1 / t else 1 - 1 / t) = 1 / t := rfl
             have hf0 : (if (false : Bool) then 1 / t else 1 - 1 / t) = 1 - 1 / t := rfl
-            dsimp only
-            rw [ht0, hf0]
+            simp only [ht0, hf0]
             simp only [h1t_ne, ↓reduceIte]
             rw [h1mt]
             simp only [hrt_ne, ↓reduceIte]
@@ -7516,8 +7529,7 @@ private lemma F_t_le_sup_neg_log2_V_G {t δ : ℝ} (ht : 2 ≤ t) (hδ0 : 0 ≤ 
         have hx1_pos : 0 < 1 + x := by linarith
         have ht0 : (if (true : Bool) then δ else 1 - δ) = δ := rfl
         have hf0 : (if (false : Bool) then δ else 1 - δ) = 1 - δ := rfl
-        dsimp only
-        rw [ht0, hf0]
+        simp only [ht0, hf0]
         simp only [hδ_zero.ne', h1d, ↓reduceIte]
         rw [hx1]
         have hlog1d : log2 (1 / (1 - δ)) = -log2 (1 - δ) := by
@@ -7774,7 +7786,7 @@ private lemma V_b_eq_V_G_pow (T : LossTable) (h : ℝ) (hh : 0 < h) (t : ℝ)
                 (pow_nonneg (le_max_of_le_left (inv_nonneg.mpr hTval_pos.le)) _)
           _ = V_G t (h * s) ^ b.1 := by rw [mul_one, ← hV_eq]
   have h2 : V_G t (h * s) ^ b.1 ≤ V_b T b s := by
-    refine le_csInf (ch03_ch03_outer_Vb_nonempty T b s) ?_
+    refine le_csInf (ch03_outer_Vb_nonempty T b s) ?_
     rintro v ⟨P, hP, rfl⟩
     have hbdd : BddAbove { w : ℝ | ∃ l : Word T.X b.1 → ℝ, IsUpperVector T b l ∧
         w = ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) } := by
@@ -8003,7 +8015,6 @@ private lemma V_b_eq_V_G_pow (T : LossTable) (h : ℝ) (hh : 0 < h) (t : ℝ)
         have hcov_sub : 1 / t ≤ ∑ S : edgeSet, if x ∈ S.1 then p_sub S else 0 := by
           refine le_trans (hp_cov x) (le_of_eq ?_)
           dsimp [p_sub]
-          symm
           exact Finset.sum_subtype H.edges (fun _ => Iff.rfl) (fun S => if x ∈ S then p_IS S else 0)
         have hsum_eq : ∑ S : edgeSet, (if x ∈ S.1 then p_sub S else p_sub S * (2 : ℝ) ^ (-s * h)) =
             (2 : ℝ) ^ (-s * h) + (1 - (2 : ℝ) ^ (-s * h)) *
@@ -8020,8 +8031,8 @@ private lemma V_b_eq_V_G_pow (T : LossTable) (h : ℝ) (hh : 0 < h) (t : ℝ)
         calc (1 + (t - 1) / Tval ^ 2) / (1 + (t - 1))
             = (2 : ℝ) ^ (-s * h) + (1 - (2 : ℝ) ^ (-s * h)) * (1 / t) := hval_eq.symm
           _ ≤ (2 : ℝ) ^ (-s * h) + (1 - (2 : ℝ) ^ (-s * h)) *
-                ∑ S : edgeSet, (if x ∈ S.1 then p_sub S else 0) := by
-              exact add_le_add_left (mul_le_mul_of_nonneg_left hcov_sub (sub_nonneg.mpr h2sh_le1)) _
+                ∑ S : edgeSet, (if x ∈ S.1 then p_sub S else 0) :=
+              add_le_add le_rfl (mul_le_mul_of_nonneg_left hcov_sub (sub_nonneg.mpr h2sh_le1))
           _ = ∑ S : edgeSet, (if x ∈ S.1 then p_sub S else p_sub S * (2 : ℝ) ^ (-s * h)) :=
               hsum_eq.symm
           _ ≤ ∑ S : edgeSet, p_sub S * (2 : ℝ) ^ (-s * l_S S.1 x) :=
@@ -8067,7 +8078,8 @@ private lemma V_b_eq_V_G_pow (T : LossTable) (h : ℝ) (hh : 0 < h) (t : ℝ)
                 div_nonneg (add_nonneg zero_le_one (div_nonneg (by linarith) (sq_nonneg _)))
                   (by linarith)
               calc ((1 + (t - 1) / Tval ^ 2) / (1 + (t - 1))) ^ b.1
-                  = ∏ _r : Fin b.1, ((1 + (t - 1) / Tval ^ 2) / (1 + (t - 1))) := by simp
+                  = ∏ _r : Fin b.1, ((1 + (t - 1) / Tval ^ 2) / (1 + (t - 1))) := by
+                      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
                 _ ≤ ∏ r : Fin b.1, ∑ S : edgeSet, p_sub S * (2 : ℝ) ^ (-s * l_S S.1 (u r)) :=
                     Finset.prod_le_prod₀ (fun _ _ => hbr_nn) (fun r _ => hcoord (u r))
       have hex_sv : ∃ sv : Fin b.1 → edgeSet,
@@ -8182,7 +8194,6 @@ private lemma R_L_zero_le_log2_fracCover (T : LossTable) (h : ℝ) (hh : 0 < h) 
     rw [hP_prod]
     refine Finset.prod_le_prod₀ (fun _ _ => div_nonneg zero_le_one ht_pos.le) (fun r _ => ?_)
     refine le_trans (hp_cov (u r)) (le_of_eq ?_)
-    symm
     exact Finset.sum_subtype H.edges (fun _ => Iff.rfl) (fun S => if u r ∈ S then p_IS S else 0)
   let K : ℕ := Nat.ceil ((1 + Real.log ((Finset.univ : Finset (Word T.X k.1)).card : ℝ)) / P_cov)
   have hK_pos : 0 < K := Nat.ceil_pos.mpr (div_pos (by
@@ -8199,10 +8210,10 @@ private lemma R_L_zero_le_log2_fracCover (T : LossTable) (h : ℝ) (hh : 0 < h) 
       linarith
     have h1p : (1 - P_cov) ^ K ≤ Real.exp (-P_cov * (K : ℝ)) := by
       have h := pow_le_pow_left₀ (sub_nonneg.mpr hP_le) (Real.one_sub_le_exp_neg P_cov) K
-      rwa [← Real.exp_nat_mul, mul_comm (K : ℝ) (-P_cov), neg_mul] at h
+      rwa [← Real.exp_nat_mul, mul_comm (K : ℝ) (-P_cov)] at h
     have hexp_le : Real.exp (-P_cov * (K : ℝ)) ≤
         Real.exp (-1) / ((Finset.univ : Finset (Word T.X k.1)).card : ℝ) := by
-      rw [div_eq_mul_inv, ← Real.exp_neg, ← Real.exp_add, Real.exp_log hcard_pos]
+      rw [div_eq_mul_inv, ← Real.exp_log hcard_pos, ← Real.exp_neg, ← Real.exp_add]
       exact Real.exp_le_exp.mpr (by linarith)
     calc ((Finset.univ : Finset (Word T.X k.1)).card : ℝ) * (1 - P_cov) ^ K
         ≤ ((Finset.univ : Finset (Word T.X k.1)).card : ℝ) * Real.exp (-P_cov * (K : ℝ)) :=
@@ -8213,7 +8224,7 @@ private lemma R_L_zero_le_log2_fracCover (T : LossTable) (h : ℝ) (hh : 0 < h) 
       _ = Real.exp (-1) := mul_div_cancel₀ _ hcard_pos.ne'
       _ < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
   obtain ⟨f, hf_cov⟩ := greedy_cover_of_weighted_sets Finset.univ B
-    π hπ_nn hπ_sum P_cov hP_pos hP_le hcov_pt K hK_cond
+    π hπ_nn hπ_sum P_cov hP_pos hP_le (fun u _ => hcov_pt u) K hK_cond
   have hfeas : HasLCoverSize T k 0 K := by
     refine ⟨hK_pos, fun j => B (f j), fun u => hf_cov u (Finset.mem_univ u), fun j => ?_⟩
     let dec : LDecoder T k.1 := fun r q =>
@@ -8225,7 +8236,9 @@ private lemma R_L_zero_le_log2_fracCover (T : LossTable) (h : ℝ) (hh : 0 < h) 
       refine Finset.sum_eq_zero (fun r _ => ?_)
       have h0 := ((hspec.his_zero (f j r).1 (Finset.mem_filter.mp (f j r).2).2 (q r)).choose_spec).1
         (u r) (hur r)
-      simp [dec, diracSimplex, h0]
+      simp only [dec, diracSimplex, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq',
+        Finset.mem_univ, ↓reduceIte]
+      exact h0
     rw [hsum0]; simp
   have hKL_le : K_L T k 0 (le_refl 0) ≤ K := by
     by_cases hle : K ≤ T.X ^ k.1
@@ -8233,9 +8246,10 @@ private lemma R_L_zero_le_log2_fracCover (T : LossTable) (h : ℝ) (hh : 0 < h) 
     · exact le_trans (K_L_spec T k 0 (le_refl 0)).1 (le_of_not_ge hle)
   have hRL_le : R_L T 0 (le_refl 0) ≤ log2 (K : ℝ) / (k.1 : ℝ) := by
     have h1 : R_L T 0 (le_refl 0) ≤ log2 (K_L T k 0 (le_refl 0) : ℝ) / (k.1 : ℝ) :=
-      ciInf_le (⟨0, (by rintro _ ⟨kb, rfl⟩; exact
-        div_nonneg (log2_nonneg (by exact_mod_cast K_L_ge_one T kb 0 (le_refl 0)))
-        (Nat.cast_nonneg _))⟩) k
+      ciInf_le ⟨0, by
+        rintro _ ⟨kb, rfl⟩
+        exact div_nonneg (log2_nonneg (by exact_mod_cast K_L_ge_one T kb 0 (le_refl 0)))
+          (Nat.cast_nonneg _)⟩ k
     have h2 : log2 (K_L T k 0 (le_refl 0) : ℝ) / (k.1 : ℝ) ≤ log2 (K : ℝ) / (k.1 : ℝ) :=
       div_le_div_of_nonneg_right (log2_le_log2 (by exact_mod_cast K_L_ge_one T k 0 (le_refl 0))
         (by exact_mod_cast hKL_le)) (Nat.cast_nonneg _)
@@ -8329,16 +8343,18 @@ theorem theorem_G_full (T : LossTable) (h : ℝ) (hh : 0 < h)
     rw [← hRb_eq b]
     exact div_le_div_of_nonneg_right (data_processing_R_b_le_log_K_J T b hD0) hb_pos.le
   have hRJ_le_RC : R_J T D hD0 ≤ R_C T D hD0 := by
-    refine ciInf_mono ⟨0, by rintro _ ⟨b, rfl⟩; exact div_nonneg
-      (log2_nonneg (by exact_mod_cast K_J_ge_one T b D hD0)) (Nat.cast_nonneg _)⟩
-      (fun b => div_le_div_of_nonneg_right
+    refine ciInf_mono ⟨0, by
+      rintro _ ⟨b, rfl⟩
+      exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one T b D hD0))
+        (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
         (log2_le_log2 (by exact_mod_cast K_J_ge_one T b D hD0)
           (by exact_mod_cast K_J_le_K_C T b D hD0))
         (Nat.cast_nonneg _))
   have hRC_le_RL : R_C T D hD0 ≤ R_L T D hD0 := by
-    refine ciInf_mono ⟨0, by rintro _ ⟨b, rfl⟩; exact div_nonneg
-      (log2_nonneg (by exact_mod_cast K_C_ge_one T b D hD0)) (Nat.cast_nonneg _)⟩
-      (fun b => div_le_div_of_nonneg_right
+    refine ciInf_mono ⟨0, by
+      rintro _ ⟨b, rfl⟩
+      exact div_nonneg (log2_nonneg (by exact_mod_cast K_C_ge_one T b D hD0))
+        (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
         (log2_le_log2 (by exact_mod_cast K_C_ge_one T b D hD0)
           (by exact_mod_cast K_C_le_K_L T b D hD0))
         (Nat.cast_nonneg _))
@@ -8402,8 +8418,10 @@ theorem single_action_zero_rate (T : LossTable) (hA1 : T.A = 1) (D : ℚ) (hD0 :
     have h1le : 1 ≤ T.X ^ b.1 := Nat.one_le_pow b.1 T.X T.hX
     exact Nat.find_min' (exists_exact_J_cover T b D hD0) ⟨h1le, hfeas⟩
   apply le_antisymm
-  · have hle := ciInf_le (⟨0, by rintro _ ⟨b, rfl⟩; exact div_nonneg
-      (log2_nonneg (by exact_mod_cast K_J_ge_one T b D hD0)) (Nat.cast_nonneg _)⟩ :
+  · have hle := ciInf_le (⟨0, by
+      rintro _ ⟨b, rfl⟩
+      exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one T b D hD0))
+        (Nat.cast_nonneg _)⟩ :
       BddBelow (Set.range fun b : ℕ+ => log2 (K_J T b D hD0 : ℝ) / (b.1 : ℝ))) 1
     rw [hK1 1, pnat_one_val, Nat.cast_one, log2_one, zero_div] at hle
     exact hle
@@ -8503,7 +8521,8 @@ theorem essential_single_question_additive (T : LossTable) (qStar : Fin T.Q)
             ext u
             exact congrArg l (funext fun i => by
               have hzero := Nat.lt_one_iff.mp (Nat.lt_of_lt_of_eq i.2 pnat_one_val)
-              exact Fin.ext (by simp only [Fin.val_zero, hzero]))
+              have hi0 : i = 0 := Fin.ext (hzero.trans Fin.val_zero.symm)
+              rw [hi0])
           · rw [← Equiv.sum_comp e1.symm]
             exact Finset.sum_congr rfl (fun x _ => rfl)
       rwa [heq_set]
@@ -8544,7 +8563,8 @@ theorem essential_single_question_additive (T : LossTable) (qStar : Fin T.Q)
             ext u
             exact congrArg l (funext fun i => by
               have hzero := Nat.lt_one_iff.mp (Nat.lt_of_lt_of_eq i.2 pnat_one_val)
-              exact Fin.ext (by simp only [Fin.val_zero, hzero]))
+              have hi0 : i = 0 := Fin.ext (hzero.trans Fin.val_zero.symm)
+              rw [hi0])
           · rw [← Equiv.sum_comp e1.symm]
             exact Finset.sum_congr rfl (fun x _ => rfl)
       dsimp [M1]; rw [heq_set]
@@ -8842,15 +8862,17 @@ theorem essential_single_question_additive (T : LossTable) (qStar : Fin T.Q)
     exact le_trans (hRb_ge b)
       (div_le_div_of_nonneg_right (data_processing_R_b_le_log_K_J T b hD0.le) hb_pos.le)
   have hRJ_le_RC : R_J T D hD0.le ≤ R_C T D hD0.le := by
-    refine ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact
-      div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one T b D hD0.le))
-      (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+    refine ciInf_mono ⟨0, by
+      rintro _ ⟨b, rfl⟩
+      exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one T b D hD0.le))
+        (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
       (log2_le_log2 (by exact_mod_cast K_J_ge_one T b D hD0.le)
         (by exact_mod_cast K_J_le_K_C T b D hD0.le)) (Nat.cast_nonneg _))
   have hRC_le_RL : R_C T D hD0.le ≤ R_L T D hD0.le := by
-    refine ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact
-      div_nonneg (log2_nonneg (by exact_mod_cast K_C_ge_one T b D hD0.le))
-      (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+    refine ciInf_mono ⟨0, by
+      rintro _ ⟨b, rfl⟩
+      exact div_nonneg (log2_nonneg (by exact_mod_cast K_C_ge_one T b D hD0.le))
+        (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
       (log2_le_log2 (by exact_mod_cast K_C_ge_one T b D hD0.le)
         (by exact_mod_cast K_C_le_K_L T b D hD0.le)) (Nat.cast_nonneg _))
   have hRL_le_R1 : R_L T D hD0.le ≤ R_b T 1 D := R_L_le_R_1 T hD0
@@ -8931,8 +8953,13 @@ theorem hamming_2x1x2_witness :
         let dec : LDecoder hamming212Table 1 := fun _ _ => diracSimplex hamming212Table.hA k
         refine ⟨dec, fun u hu q => ?_⟩
         rw [Finset.mem_singleton.mp hu]
-        simp [dec, diracSimplex, hamming212Table]
-        norm_num [D]
+        rw [ch03_sum_fin1 pnat_one_val]
+        dsimp [dec, diracSimplex, hamming212Table]
+        rw [Finset.sum_eq_single k]
+        · simp only [↓reduceIte, Rat.cast_zero, CharP.cast_eq_zero, mul_zero]
+          positivity
+        · intro a _ ha; simp [ha]
+        · intro h; exact False.elim (h (Finset.mem_univ k))
       exact Nat.find_min' (exists_exact_L_cover hamming212Table 1 D hD0)
         ⟨by simp [hamming212Table, pnat_one_val], hfeas⟩
     · by_contra hlt
@@ -8945,39 +8972,42 @@ theorem hamming_2x1x2_witness :
         have hk_eq : k = ⟨0, by omega⟩ := Fin.ext (by omega)
         rwa [← hk_eq]
       obtain ⟨dec, hdec⟩ := hfeas ⟨0, by omega⟩
-      have h0 := hdec (fun _ => ⟨0, by decide⟩) (hk0 _) (fun _ => ⟨0, by decide⟩)
-      have h1 := hdec (fun _ => ⟨1, by decide⟩) (hk0 _) (fun _ => ⟨0, by decide⟩)
-      simp only [Fin.sum_univ_one, Fin.sum_univ_two, Fin.isValue, hamming212Table,
-        Nat.cast_one, mul_one] at h0 h1
-      have hsum : (dec 0 ⟨0, by decide⟩).probs ⟨0, by decide⟩ +
-          (dec 0 ⟨0, by decide⟩).probs ⟨1, by decide⟩ = 1 := by
-        simpa [hamming212Table, Fin.sum_univ_two] using (dec 0 ⟨0, by decide⟩).sum_one
-      dsimp only [hamming212Table] at hsum
-      norm_num [D] at h0 h1
+      let q0 : Fin hamming212Table.Q := ⟨0, hamming212Table.hQ⟩
+      have h0 := hdec (fun _ => ⟨0, by decide⟩) (hk0 _) (fun _ => q0)
+      have h1 := hdec (fun _ => ⟨1, by decide⟩) (hk0 _) (fun _ => q0)
+      simp only [ch03_sum_fin1 pnat_one_val, ch03_sum_fin2 (rfl : hamming212Table.A = 2)]
+        at h0 h1
+      simp [hamming212Table, pnat_one_val, D] at h0 h1
+      have hsum : (dec 0 q0).probs ⟨0, by decide⟩ +
+          (dec 0 q0).probs ⟨1, by decide⟩ = 1 := by
+        have hs := (dec 0 q0).sum_one
+        rwa [ch03_sum_fin2 (rfl : hamming212Table.A = 2)] at hs
       linarith
   have hKJ2 : K_J hamming212Table 2 D hD0 = 2 := by
     apply le_antisymm
     · have hfeas : HasJCoverSize hamming212Table 2 D 2 := by
         let unif2 : Simplex hamming212Table.A hamming212Table.hA :=
           ⟨fun _ => (1 / 2 : ℝ), fun _ => by norm_num, by
-            dsimp [hamming212Table]; rw [Fin.sum_univ_two]; norm_num⟩
+            rw [ch03_sum_fin2 (rfl : hamming212Table.A = 2)]; norm_num⟩
         refine ⟨by decide, fun k => Finset.univ.filter (fun u : Word 2 2 => u 0 = k),
           fun u => ⟨u 0, Finset.mem_filter.mpr ⟨Finset.mem_univ u, rfl⟩⟩, fun k => ?_⟩
         let dec : JDecoder hamming212Table 2 := fun _ i =>
           if i.1 = 0 then diracSimplex hamming212Table.hA k else unif2
         refine ⟨dec, fun u hu q => ?_⟩
         have hu0 : u 0 = k := (Finset.mem_filter.mp hu).2
-        rw [Fin.sum_univ_two]
-        have hterm0 : (∑ a : Fin 2, (dec q 0).probs a * (hamming212Table.c (u 0) (q 0) a : ℝ)) =
-            0 := by
+        rw [ch03_sum_fin2 pnat_two_val]
+        have hterm0 : (∑ a : Fin hamming212Table.A, (dec q ⟨0, by omega⟩).probs a *
+            (hamming212Table.c (u ⟨0, by omega⟩) (q ⟨0, by omega⟩) a : ℝ)) = 0 := by
           simp [dec, diracSimplex, hu0, hamming212Table]
-        have hterm1 : (∑ a : Fin 2, (dec q 1).probs a * (hamming212Table.c (u 1) (q 1) a : ℝ)) =
-            1 / 2 := by
+        have hterm1 : (∑ a : Fin hamming212Table.A, (dec q ⟨1, by omega⟩).probs a *
+            (hamming212Table.c (u ⟨1, by omega⟩) (q ⟨1, by omega⟩) a : ℝ)) = 1 / 2 := by
           have hu1_cases : u 1 = 0 ∨ u 1 = 1 := by fin_cases (u 1) <;> [left; right] <;> rfl
           rcases hu1_cases with h | h <;>
-            simp [dec, unif2, h, hamming212Table, Fin.sum_univ_two] <;> norm_num
+            (rw [ch03_sum_fin2 (rfl : hamming212Table.A = 2)]
+             simp [dec, unif2, h, hamming212Table]; norm_num)
         rw [hterm0, hterm1, zero_add]
-        norm_num [D]
+        simp only [pnat_two_val, Nat.cast_ofNat, D]
+        norm_num
       exact Nat.find_min' (exists_exact_J_cover hamming212Table 2 D hD0)
         ⟨by simp [hamming212Table, pnat_two_val], hfeas⟩
     · by_contra hlt
@@ -8997,12 +9027,13 @@ theorem hamming_2x1x2_witness :
         have h := hdec u (hk0 u) q
         simp only [pnat_two_val, Nat.cast_ofNat, D] at h
         norm_num at h
+        rw [Fin.sum_univ_two]
         exact h
       have hsum_le : ∑ u : Word 2 2,
           ∑ i : Fin 2, ∑ a : Fin 2, (dec q i).probs a * (hamming212Table.c (u i) (q i) a : ℝ) ≤
           2 := by
         calc _ ≤ ∑ _u : Word 2 2, (1 / 2 : ℝ) := Finset.sum_le_sum (fun u _ => hall u)
-          _ = 2 := by simp [Fintype.card_fun, Fintype.card_fin]; norm_num
+          _ = 2 := by simp [Fintype.card_fin]; norm_num
       have hsum_eq : ∑ u : Word 2 2,
           ∑ i : Fin 2, ∑ a : Fin 2, (dec q i).probs a * (hamming212Table.c (u i) (q i) a : ℝ) =
           4 := by
@@ -9011,18 +9042,23 @@ theorem hamming_2x1x2_witness :
             ∑ a : Fin 2, (dec q i).probs a * (hamming212Table.c (u i) (q i) a : ℝ) = 2 := by
           intro i
           rw [Finset.sum_comm]
-          have ha_sum : ∀ a : Fin 2, ∑ u : Word 2 2, (hamming212Table.c (u i) (q i) a : ℝ) = 2 := by
+          have ha_sum : ∀ a : Fin hamming212Table.A,
+              ∑ u : Word 2 2, (hamming212Table.c (u i) (q i) a : ℝ) = 2 := by
             intro a
+            let e : Fin 2 × Fin 2 ≃ Word 2 2 :=
+              { toFun := fun p j => if j.1 = 0 then p.1 else p.2
+                invFun := fun u => (u 0, u 1)
+                left_inv := fun ⟨_, _⟩ => rfl
+                right_inv := fun u => funext fun j => by fin_cases j <;> rfl }
             fin_cases i <;> fin_cases a <;>
-              (rw [← Equiv.sum_comp (Equiv.piFinTwo (fun _ => Fin 2)).symm, Fintype.sum_prod_type,
-                Fin.sum_univ_two, Fin.sum_univ_two]
-               simp [hamming212Table]; norm_num)
-          calc ∑ a : Fin 2, ∑ u : Word 2 2,
+              (rw [← Equiv.sum_comp e, Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_two]
+               simp [e, hamming212Table]; norm_num)
+          calc ∑ a : Fin hamming212Table.A, ∑ u : Word 2 2,
             (dec q i).probs a * (hamming212Table.c (u i) (q i) a : ℝ)
-              = ∑ a : Fin 2, (dec q i).probs a * ∑ u : Word 2 2,
+              = ∑ a : Fin hamming212Table.A, (dec q i).probs a * ∑ u : Word 2 2,
                   (hamming212Table.c (u i) (q i) a : ℝ) :=
                 Finset.sum_congr rfl (fun a _ => (Finset.mul_sum _ _ _).symm)
-            _ = ∑ a : Fin 2, (dec q i).probs a * 2 :=
+            _ = ∑ a : Fin hamming212Table.A, (dec q i).probs a * 2 :=
                 Finset.sum_congr rfl (fun a _ => by rw [ha_sum a])
             _ = 2 := by rw [← Finset.sum_mul, (dec q i).sum_one, one_mul]
         calc ∑ i : Fin 2, ∑ u : Word 2 2,
@@ -9067,7 +9103,7 @@ theorem hamming_2x1x2_witness :
           intro S hS; simp only [Finset.mem_insert, Finset.mem_singleton] at hS
           rcases hS with rfl | rfl <;> assumption
         rw [← Finset.sum_subset hsub]
-        · rw [Finset.sum_pair h01]; simp [z]
+        · rw [Finset.sum_pair h01]; dsimp [z]; norm_num
         · intro S _ hSnot
           simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hSnot
           simp [z, hSnot.1, hSnot.2]
@@ -9088,17 +9124,14 @@ theorem hamming_2x1x2_witness :
               rw [Finset.sum_const, nsmul_eq_mul]
           _ ≤ 1 * (1 / 2) := by gcongr; exact_mod_cast hcard
           _ = 1 / 2 := one_mul _
-      obtain ⟨_, hweak⟩ := fracCover_weak_duality hamming212Table.hX H w hw
-      have h0_mem : ({0} : Finset (Fin 2)) ∈ H.edges :=
-        Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun a ha b hb => by
-          simp only [Finset.mem_singleton] at ha hb; simp [ha, hb]⟩
-      have hne : H.edges.Nonempty := ⟨{0}, h0_mem⟩
+      obtain ⟨hne, hweak⟩ := fracCover_weak_duality hamming212Table.hX H w hw
       have hmax_le : H.edges.sup' hne (fun F => ∑ x ∈ F, w x) ≤ 1 / 2 :=
         Finset.sup'_le _ _ (fun F hF => hmaxW F hF)
-      have hsup_pos : 0 < H.edges.sup' hne (fun F => ∑ x ∈ F, w x) := by
-        nlinarith [fracCover_ge_one hamming212Table.hX H, hweak]
       have hdiv_le : 1 / (1 / 2 : ℝ) ≤ fracCover H := by
-        nlinarith [fracCover_ge_one hamming212Table.hX H, hmax_le, hweak]
+        have hmul_le : fracCover H * H.edges.sup' hne (fun F => ∑ x ∈ F, w x) ≤
+            fracCover H * (1 / 2) :=
+          mul_le_mul_of_nonneg_left hmax_le (by linarith [fracCover_ge_one hamming212Table.hX H])
+        linarith
       linarith
   have hspec : SinglePriceConflictSpec hamming212Table 1 2 :=
     { edge := fun i j => decide (i ≠ j)
@@ -9116,12 +9149,12 @@ theorem hamming_2x1x2_witness :
           · have hx0 : x = ⟨0, by decide⟩ := by
               by_contra hne
               have := hS ⟨0, by decide⟩ h0 x hx
-              simp [hne.symm] at this
+              simp [Ne.symm hne] at this
             simp [hx0, hamming212Table]
           · dsimp [hamming212Table]; split_ifs <;> norm_num
         · refine ⟨⟨1, by decide⟩, fun x hx => ?_, fun x => ?_⟩
           · have hx1 : x = ⟨1, by decide⟩ := by
-              have hlt : x.1 < 2 := by dsimp [hamming212Table] at x; exact x.2
+              have hlt : x.1 < 2 := by simpa [hamming212Table] using x.2
               by_cases h0x : x.1 = 0
               · have hx0 : x = ⟨0, by decide⟩ := Fin.ext h0x
                 rw [← hx0] at h0
@@ -9130,8 +9163,10 @@ theorem hamming_2x1x2_witness :
             simp [hx1, hamming212Table]
           · dsimp [hamming212Table]; split_ifs <;> norm_num
       hunif_half := fun _ => ⟨fun _ => 1 / 2, ⟨fun _ => by norm_num, by
-        rw [Fin.sum_univ_two]; norm_num⟩, fun x => by
-        fin_cases x <;> simp [Fin.sum_univ_two, hamming212Table] <;> norm_num⟩ }
+        rw [ch03_sum_fin2 (rfl : hamming212Table.X = 2)]; norm_num⟩, fun x => by
+        fin_cases x <;>
+          (rw [ch03_sum_fin2 (rfl : hamming212Table.X = 2)]
+           simp [hamming212Table]; norm_num)⟩ }
   obtain ⟨hRJ_RC, hRC_Ft⟩ := theorem_G_exact_formula hamming212Table 1 zero_lt_one 2 hspec D hD0
     (by norm_num [D])
   have hFt_eq : F_t 2 ((D : ℝ) / 1) = 1 - binEntropy (1 / 4 : ℝ) := by
@@ -9140,7 +9175,7 @@ theorem hamming_2x1x2_witness :
     dsimp [F_t]
     simp only [show ¬ ((1 / 4 : ℝ) ≤ 0) by norm_num,
       show (1 / 4 : ℝ) ≤ 1 / 2 by norm_num, ↓reduceIte]
-    simp [log2_two, log2_one]
+    simp [log2_two]
   refine ⟨hKL1, hKJ2, ?_, ?_, ?_⟩
   · rw [hKJ2, hKL1]; decide
   · rw [hRJ_RC, hRC_Ft, hFt_eq]
@@ -9237,22 +9272,27 @@ private def checkRawAVecId : Bool :=
 
 private lemma rawA_vec_id_ok : checkRawAVecId = true := by decide
 
-private def stratA_probs (h : Fin 3) (q1 q2 : Fin 6) (pos : Fin 2) : Simplex 3 (by decide) :=
+private noncomputable def stratA_probs (h : Fin 3) (q1 q2 : Fin tableA.Q) (pos : Fin 2) :
+    Simplex 3 (by decide) :=
   let s : ℕ := (q1.1 % 3 + q2.1 % 3 + 3 - h.1) % 3
   let qme := if pos.1 = 0 then q1.1 else q2.1
   let qoth := if pos.1 = 0 then q2.1 else q1.1
-  if qme ≥ 3 then diracSimplex tableA.hA ⟨2, by decide⟩
+  if qme ≥ 3 then diracSimplex (by decide : 0 < 3) (2 : Fin 3)
   else
-    let p : ℚ := if qoth < 3 then (pEE24 s : ℚ) / 24 else (pEU24 s : ℚ) / 24
-    ⟨fun a => if a.1 = 0 then (p : ℝ) else if a.1 = 1 then 1 - (p : ℝ) else 0,
+    let p : ℝ := if qoth < 3 then (pEE24 s : ℝ) / 24 else (pEU24 s : ℝ) / 24
+    ⟨fun a => if a.1 = 0 then p else if a.1 = 1 then 1 - p else 0,
       fun a => by
         dsimp [p]; fin_cases a
         · split_ifs <;> positivity
-        · split_ifs with hq <;>
-            [ (rcases s with _ | _ | _ <;> norm_num [pEE24]);
-              (rcases s with _ | _ | _ <;> norm_num [pEU24]) ]
+        · split_ifs
+          · by_cases hs0 : s = 0
+            · norm_num [hs0, pEE24]
+            · by_cases hs1 : s = 1 <;> norm_num [hs0, hs1, pEE24]
+          · by_cases hs0 : s = 0
+            · norm_num [hs0, pEU24]
+            · by_cases hs1 : s = 1 <;> norm_num [hs0, hs1, pEU24]
         · exact le_rfl,
-      by rw [Fin.sum_univ_three]; simp; ring⟩
+      by rw [Fin.sum_univ_three]; simp⟩
 
 private lemma z3_offset_mod (i i' j k h : ℕ) (hi : i < 3) (hi' : i' < 3) (hj : j < 3)
     (hk : k < 3) (hh : h < 3) :
@@ -9273,8 +9313,8 @@ private lemma stratA_two_pos_loss_le (h : Fin 3) (u : Word tableA.X 2)
   let i' := (u 1).1 / 2
   let j := (q 0).1 % 3
   let k := (q 1).1 % 3
-  have hi : i < 3 := by have := (u 0).2; omega
-  have hi' : i' < 3 := by have := (u 1).2; omega
+  have hi : i < 3 := by have : (u 0).1 < 6 := by simpa [tableA] using (u 0).2; omega
+  have hi' : i' < 3 := by have : (u 1).1 < 6 := by simpa [tableA] using (u 1).2; omega
   have hj : j < 3 := Nat.mod_lt _ (by decide)
   have hk : k < 3 := Nat.mod_lt _ (by decide)
   let s := (j + k + 3 - h.1) % 3
@@ -9312,7 +9352,7 @@ private lemma stratA_two_pos_loss_le (h : Fin 3) (u : Word tableA.X 2)
           vecU24 (((u pos).1 / 2 + 3 - (q pos).1 % 3) % 3) := of_decide_eq_true hid
       have heqR : (2 : ℝ) * (rawLossA (u pos).1 (q pos).1 2 : ℝ) =
           (vecU24 (((u pos).1 / 2 + 3 - (q pos).1 % 3) % 3) : ℝ) := by exact_mod_cast heq_nat
-      simp only [Fin.isValue]; norm_num; linarith
+      norm_num; linarith
     · have hqlt : (q pos).1 < 3 := by omega
       simp only [hqge, hqlt, ↓reduceIte] at hid ⊢
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hid
@@ -9352,28 +9392,28 @@ private lemma stratA_two_pos_loss_le (h : Fin 3) (u : Word tableA.X 2)
     by_cases hq0 : (q 0).1 ≥ 3 <;> by_cases hq1 : (q 1).1 ≥ 3
     · have h3 := of_decide_eq_true (hpat 3 (by decide) s hs3 t ht3 a ha3)
       simp only [hq0, hq1, ↓reduceIte]
-      rw [← div_add_div_same, div_le_div_iff_of_pos_right (by norm_num)]
+      rw [← add_div, div_le_div_iff_of_pos_right (by norm_num)]
       have h3' : vecU24 a + vecU24 b ≤ 12 + 6 * t := by simpa [hb_eq] using h3
       exact_mod_cast h3'
     · have hq1_lt : (q 1).1 < 3 := by omega
       have h2 := of_decide_eq_true (hpat 2 (by decide) s hs3 t ht3 a ha3)
       have hq0_not_lt : ¬ ((q 0).1 < 3) := by omega
       simp only [hq0, hq1, hq0_not_lt, ↓reduceIte]
-      rw [← div_add_div_same, div_le_div_iff_of_pos_right (by norm_num)]
+      rw [← add_div, div_le_div_iff_of_pos_right (by norm_num)]
       have h2' : vecU24 a + vecE24 (pEU24 s) b ≤ 12 + 6 * t := by simpa [hb_eq] using h2
       exact_mod_cast h2'
     · have hq0_lt : (q 0).1 < 3 := by omega
       have h1 := of_decide_eq_true (hpat 1 (by decide) s hs3 t ht3 a ha3)
       have hq1_not_lt : ¬ ((q 1).1 < 3) := by omega
       simp only [hq0, hq1, hq1_not_lt, ↓reduceIte]
-      rw [← div_add_div_same, div_le_div_iff_of_pos_right (by norm_num)]
+      rw [← add_div, div_le_div_iff_of_pos_right (by norm_num)]
       have h1' : vecE24 (pEU24 s) a + vecU24 b ≤ 12 + 6 * t := by simpa [hb_eq] using h1
       exact_mod_cast h1'
     · have hq0_lt : (q 0).1 < 3 := by omega
       have hq1_lt : (q 1).1 < 3 := by omega
       have h0 := of_decide_eq_true (hpat 0 (by decide) s hs3 t ht3 a ha3)
       simp only [hq0, hq1, hq0_lt, hq1_lt, ↓reduceIte]
-      rw [← div_add_div_same, div_le_div_iff_of_pos_right (by norm_num)]
+      rw [← add_div, div_le_div_iff_of_pos_right (by norm_num)]
       have h0' : vecE24 (pEE24 s) a + vecE24 (pEE24 s) b ≤ 12 + 6 * t := by
         simpa [hb_eq] using h0
       exact_mod_cast h0'
@@ -9397,19 +9437,16 @@ private lemma tableA_two_pos_upperVector (h : Fin 3) :
   refine ⟨fun u => by dsimp [l_h]; positivity, fun u => ?_, fun μ hμ => ?_⟩
   · dsimp [l_h]
     have ht_lt : ((u 0).1 / 2 + (u 1).1 / 2 + 3 - h.1) % 3 < 3 := Nat.mod_lt _ (by decide)
-    have ht_le : (((u 0).1 / 2 + (u 1).1 / 2 + 3 - h.1) % 3 : ℝ) ≤ 2 := by
-      exact_mod_cast (by omega : ((u 0).1 / 2 + (u 1).1 / 2 + 3 - h.1) % 3 ≤ 2)
+    have ht_le : ((u 0).1 / 2 + (u 1).1 / 2 + 3 - h.1) % 3 ≤ 2 := by omega
+    have hr_le : (((u 0).1 / 2 + (u 1).1 / 2 + 3 - h.1) % 3 : ℝ) ≤ 2 := Nat.cast_le.mpr ht_le
     push_cast; linarith
-  · let qBest : Fin 2 → Fin tableA.Q := fun pos =>
-      (Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty tableA.hQ)
-        (fun q => h_q tableA (fun x => ∑ u, if u pos = x then μ u else 0) q)).choose
-    have hqBest : ∀ pos, g tableA (fun x => ∑ u, if u pos = x then μ u else 0) =
-        h_q tableA (fun x => ∑ u, if u pos = x then μ u else 0) (qBest pos) := by
-      intro pos
-      dsimp [g, qBest]
-      exact (Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty tableA.hQ)
-        (fun q => h_q tableA (fun x => ∑ u, if u pos = x then μ u else 0)
-          q)).choose_spec.2
+  · have hqBest_ex : ∀ pos : Fin 2, ∃ q0 : Fin tableA.Q,
+        g tableA (fun x => ∑ u, if u pos = x then μ u else 0) =
+        h_q tableA (fun x => ∑ u, if u pos = x then μ u else 0) q0 := fun pos => by
+      obtain ⟨q0, _, hq0⟩ := Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty tableA.hQ)
+        (fun q => h_q tableA (fun x => ∑ u, if u pos = x then μ u else 0) q)
+      exact ⟨q0, hq0⟩
+    choose qBest hqBest using hqBest_ex
     calc ∑ pos : Fin 2, g tableA (fun x => ∑ u, if u pos = x then μ u else 0)
         = ∑ pos : Fin 2, h_q tableA (fun x => ∑ u, if u pos = x then μ u else 0) (qBest pos) :=
           Finset.sum_congr rfl (fun pos _ => hqBest pos)
@@ -9466,7 +9503,7 @@ private lemma harmonicNum_le_one_add_log (k : ℕ) :
     · subst hk; simp [harmonicNum]
     · have hk1 : 1 ≤ k := Nat.pos_of_ne_zero hk
       have hmax_k : (max k 1 : ℝ) = (k : ℝ) := by exact_mod_cast Nat.max_eq_left hk1
-      have hmax_sk : (max (k + 1) 1 : ℝ) = ((k + 1 : ℕ) : ℝ) := by
+      have hmax_sk : (max ((k + 1 : ℕ) : ℝ) 1) = ((k + 1 : ℕ) : ℝ) := by
         exact_mod_cast Nat.max_eq_left (by omega)
       have hlog_step : (1 : ℝ) / ((k + 1 : ℕ) : ℝ) ≤
           Real.log ((k + 1 : ℕ) : ℝ) - Real.log (k : ℝ) := by
@@ -9485,6 +9522,7 @@ private lemma harmonicNum_le_one_add_log (k : ℕ) :
       linarith
 
 /-- Lovász–Stein greedy covering lemma by harmonic charging on `R ⊆ U` (§11.2). -/
+open Classical in
 private lemma greedy_cover_harmonic_charge {α ι : Type*} [Fintype ι]
     (U : Finset α) (B : ι → Finset α) (V' m : ℕ) (hm : 0 < m)
     (hB_card : ∀ i, (B i).card ≤ V')
@@ -9503,7 +9541,7 @@ private lemma greedy_cover_harmonic_charge {α ι : Type*} [Fintype ι]
       have hRe : R = ∅ := Finset.card_eq_zero.mp (Nat.eq_zero_of_le_zero hR0)
       subst hRe
       refine ⟨[], fun _ h => False.elim (Finset.notMem_empty _ h), ?_⟩
-      simp [Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun _ _ => by positivity))]
+      simp [harmonicNum]
     | succ n ih =>
       intro R hRU hRn
       by_cases hRne : R.Nonempty
@@ -9527,14 +9565,17 @@ private lemma greedy_cover_harmonic_charge {α ι : Type*} [Fintype ι]
                 rw [← Finset.sum_filter]
                 have hf : R.filter (fun u => u ∈ B i) = R ∩ B i := by ext u; simp
                 simp [hf]
-              simp_rw [h1, Finset.sum_comm]
+              simp_rw [h1]
+              rw [Finset.sum_comm]
               refine Finset.sum_congr rfl (fun u _ => by
                 rw [← Finset.sum_filter]; simp)
             rw [hbi]
             obtain ⟨u0, hu0⟩ := hRne
             have h0 : 0 < (Finset.univ.filter (fun i => u0 ∈ B i)).card :=
               lt_of_lt_of_le hm (hcov u0 (hRU hu0))
-            exact lt_of_lt_of_le h0 (Finset.single_le_sum (fun _ _ => Nat.zero_le _) hu0)
+            exact lt_of_lt_of_le h0
+              (Finset.single_le_sum (f := fun u => (Finset.univ.filter (fun i => u ∈ B i)).card)
+                (fun _ _ => Nat.zero_le _) hu0)
           by_contra hd0
           have hd_eq : d = 0 := Nat.eq_zero_of_not_pos hd0
           have hsum0 : ∑ i : ι, (R ∩ B i).card = 0 := Finset.sum_eq_zero (fun i _ => by
@@ -9548,7 +9589,7 @@ private lemma greedy_cover_harmonic_charge {α ι : Type*} [Fintype ι]
         obtain ⟨L', hL'_cov, hL'_pot⟩ := ih R' hR'U hR'_card
         refine ⟨i0 :: L', fun u hu => ?_, ?_⟩
         · by_cases huB : u ∈ B i0
-          · exact ⟨i0, List.mem_cons_self _ _, huB⟩
+          · exact ⟨i0, List.mem_cons_self, huB⟩
           · obtain ⟨i, hiL, hiB⟩ := hL'_cov u (Finset.mem_sdiff.mpr ⟨hu, huB⟩)
             exact ⟨i, List.mem_cons_of_mem _ hiL, hiB⟩
         · have hdiff_i : ∀ i : ι,
@@ -9566,6 +9607,7 @@ private lemma greedy_cover_harmonic_charge {α ι : Type*} [Fintype ι]
               have hun : (R' ∩ B i) ∪ ((R ∩ B i0) ∩ B i) = R ∩ B i := by
                 ext u; simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff, R']
                 tauto
+              dsimp [r, r', delta]
               rw [← hun, Finset.card_union_of_disjoint hdisj]
             have hr_le_d : r ≤ d := hd_max i
             have hsum_eq : harmonicNum r - harmonicNum r' =
@@ -9598,9 +9640,10 @@ private lemma greedy_cover_harmonic_charge {α ι : Type*} [Fintype ι]
                   ∑ u ∈ R ∩ B i0, if u ∈ B i then 1 else 0 := fun i => by
                 rw [← Finset.sum_filter]
                 have hf : (R ∩ B i0).filter (fun u => u ∈ B i) = (R ∩ B i0) ∩ B i := by
-                  ext u; simp
+                  ext u; simp [and_assoc]
                 simp [hf]
-              simp_rw [h1, Finset.sum_comm]
+              simp_rw [h1]
+              rw [Finset.sum_comm]
               refine Finset.sum_congr rfl (fun u _ => by rw [← Finset.sum_filter]; simp)
             have hnat : d * m ≤ ∑ i : ι, ((R ∩ B i0) ∩ B i).card := by
               rw [hbi]
@@ -9625,7 +9668,7 @@ private lemma greedy_cover_harmonic_charge {α ι : Type*} [Fintype ι]
       · have hRe : R = ∅ := Finset.not_nonempty_iff_eq_empty.mp hRne
         subst hRe
         refine ⟨[], fun _ h => False.elim (Finset.notMem_empty _ h), ?_⟩
-        simp [Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun _ _ => by positivity))]
+        simp [harmonicNum]
   obtain ⟨L, hL_cov, hL_bound⟩ := hrec U.card U Finset.Subset.rfl le_rfl
   refine ⟨L.length, fun k => L.get k, fun u hu => ?_, ?_⟩
   · obtain ⟨i, hiL, hiB⟩ := hL_cov u hu
@@ -9643,7 +9686,7 @@ private lemma greedy_cover_harmonic_charge {α ι : Type*} [Fintype ι]
           have hlog : Real.log (max ((U ∩ B i).card) 1 : ℝ) ≤ Real.log (max V' 1 : ℝ) :=
             Real.log_le_log (by positivity) hmax_le
           linarith
-      _ = (Fintype.card ι : ℝ) * (1 + Real.log (max V' 1 : ℝ)) := by simp
+      _ = (Fintype.card ι : ℝ) * (1 + Real.log (max V' 1 : ℝ)) := by simp; ring
 
 private lemma rpow_base_convexOn {z : ℝ} (hz : 0 < z) :
     ConvexOn ℝ Set.univ (fun t : ℝ => z ^ t) := by
@@ -10663,7 +10706,7 @@ private lemma table342_joint_upperVector :
         | 1, 0 => 12 | 1, 1 => 18 | 1, 2 => 15
         | _, _ => 12 := by
       fin_cases (u 0) <;> fin_cases (u 1) <;> rfl
-    rw [Fin.sum_univ_two, hp0, hp1, ← div_add_div_same]
+    rw [Fin.sum_univ_two, hp0, hp1, ← add_div]
     dsimp [lL]; rw [hL_eq]
     refine div_le_div_of_nonneg_right ?_ hH_pos.le
     exact_mod_cast hnat
@@ -10675,16 +10718,13 @@ private lemma table342_joint_upperVector :
     rw [div_le_iff₀ hH_pos]
     have hR : (L342Raw (u 0) (u 1) : ℝ) ≤ 18 := by exact_mod_cast h18
     linarith
-  · let qBest : Fin 2 → Fin table342.Q := fun pos =>
-      (Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty table342.hQ)
-        (fun q => h_q table342 (fun x => ∑ u, if u pos = x then μ u else 0) q)).choose
-    have hqBest : ∀ pos, g table342 (fun x => ∑ u, if u pos = x then μ u else 0) =
-        h_q table342 (fun x => ∑ u, if u pos = x then μ u else 0) (qBest pos) := by
-      intro pos
-      dsimp [g, qBest]
-      exact (Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty table342.hQ)
-        (fun q => h_q table342 (fun x => ∑ u, if u pos = x then μ u else 0)
-          q)).choose_spec.2
+  · have hqBest_ex : ∀ pos : Fin 2, ∃ q0 : Fin table342.Q,
+        g table342 (fun x => ∑ u, if u pos = x then μ u else 0) =
+        h_q table342 (fun x => ∑ u, if u pos = x then μ u else 0) q0 := fun pos => by
+      obtain ⟨q0, _, hq0⟩ := Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty table342.hQ)
+        (fun q => h_q table342 (fun x => ∑ u, if u pos = x then μ u else 0) q)
+      exact ⟨q0, hq0⟩
+    choose qBest hqBest using hqBest_ex
     calc ∑ pos : Fin 2, g table342 (fun x => ∑ u, if u pos = x then μ u else 0)
         = ∑ pos : Fin 2, h_q table342 (fun x => ∑ u, if u pos = x then μ u else 0) (qBest pos) :=
           Finset.sum_congr rfl (fun pos _ => hqBest pos)
@@ -12438,17 +12478,15 @@ theorem table342_deletions_additive :
           calc ∑ x ∈ S, w x = (S.card : ℝ) * (1 / 2) := by rw [Finset.sum_const, nsmul_eq_mul]
             _ ≤ 1 * (1 / 2) := by gcongr; exact_mod_cast hcard
             _ = 1 / 2 := one_mul _
-        obtain ⟨_, hweak⟩ := fracCover_weak_duality (dropInput342 0).hX H_g w hw
-        have h0_mem : ({0} : Finset (Fin 2)) ∈ H_g.edges :=
-          Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun a ha b hb => by
-            simp only [Finset.mem_singleton] at ha hb; simp [ha, hb]⟩
-        have hne : H_g.edges.Nonempty := ⟨{0}, h0_mem⟩
+        obtain ⟨hne, hweak⟩ := fracCover_weak_duality (dropInput342 0).hX H_g w hw
         have hmax_le : H_g.edges.sup' hne (fun F => ∑ x ∈ F, w x) ≤ 1 / 2 :=
           Finset.sup'_le _ _ (fun F hF => hmaxW F hF)
-        have hsup_pos : 0 < H_g.edges.sup' hne (fun F => ∑ x ∈ F, w x) := by
-          nlinarith [fracCover_ge_one (dropInput342 0).hX H_g, hweak]
         have hdiv_le : 1 / (1 / 2 : ℝ) ≤ fracCover H_g := by
-          nlinarith [fracCover_ge_one (dropInput342 0).hX H_g, hmax_le, hweak]
+          have hmul_le : fracCover H_g * H_g.edges.sup' hne (fun F => ∑ x ∈ F, w x) ≤
+              fracCover H_g * (1 / 2) :=
+            mul_le_mul_of_nonneg_left hmax_le
+              (by linarith [fracCover_ge_one (dropInput342 0).hX H_g])
+          linarith
         linarith
     have hspec : SinglePriceConflictSpec (dropInput342 0) h15 2 :=
       { edge := fun i j => decide (i ≠ j)
@@ -12469,12 +12507,12 @@ theorem table342_deletions_additive :
           · by_cases h0 : (⟨0, by decide⟩ : Fin (dropInput342 0).X) ∈ S
             · refine ⟨⟨0, by decide⟩, fun x hx => ?_, fun x => ?_⟩
               · have hx0 : x = ⟨0, by decide⟩ := by
-                  by_contra hne; have := hS ⟨0, by decide⟩ h0 x hx; simp [hne.symm] at this
+                  by_contra hne; have := hS ⟨0, by decide⟩ h0 x hx; simp [Ne.symm hne] at this
                 simp [hx0, dropInput342, table342, rawLoss342]
               · fin_cases x <;> simp [dropInput342, table342, rawLoss342, h15]
             · refine ⟨⟨1, by decide⟩, fun x hx => ?_, fun x => ?_⟩
               · have hx1 : x = ⟨1, by decide⟩ := by
-                  have hlt : x.1 < 2 := by dsimp [dropInput342] at x; exact x.2
+                  have hlt : x.1 < 2 := by simpa [dropInput342] using x.2
                   by_cases h0x : x.1 = 0
                   · have hx0 : x = ⟨0, by decide⟩ := Fin.ext h0x
                     rw [← hx0] at h0
@@ -12493,11 +12531,13 @@ theorem table342_deletions_additive :
           · refine ⟨fun a => if a.1 = 0 then 1 else 0, isProbDist_dirac ⟨0, by decide⟩,
               fun x => by
                 fin_cases x <;> simp [dropInput342, table342, rawLoss342, h15]; positivity⟩
-          · refine ⟨fun _ => 1 / 2, ⟨fun _ => by norm_num, by rw [Fin.sum_univ_two]; norm_num⟩,
+          · refine ⟨fun _ => 1 / 2, ⟨fun _ => by norm_num, by
+              rw [ch03_sum_fin2 (rfl : (dropInput342 0).A = 2)]; norm_num⟩,
               fun x => by
                 fin_cases x <;>
-                  simp [Fin.sum_univ_two, dropInput342, table342, rawLoss342, h15] <;>
-                  field_simp [hH_pos.ne'] <;> norm_num⟩
+                  (rw [ch03_sum_fin2 (rfl : (dropInput342 0).A = 2)]
+                   simp [dropInput342, table342, rawLoss342, h15]
+                   field_simp [hH_pos.ne']; norm_num)⟩
           · refine ⟨fun a => if a.1 = 0 then 1 else 0, isProbDist_dirac ⟨0, by decide⟩,
               fun x => by
                 fin_cases x <;> simp [dropInput342, table342, rawLoss342, h15]; positivity⟩
@@ -12520,8 +12560,7 @@ theorem table342_deletions_additive :
         rfl
       have hf0 : (if (false : Bool) then (3749 / 7500 : ℝ) else 1 - 3749 / 7500) =
           1 - 3749 / 7500 := rfl
-      dsimp only
-      rw [ht0, hf0]
+      simp only [ht0, hf0]
       simp only [show (3749 / 7500 : ℝ) ≠ 0 by norm_num,
         show (1 - 3749 / 7500 : ℝ) ≠ 0 by norm_num, ↓reduceIte]
       have hsub : 1 - (-((3749 / 7500 : ℝ) * log2 (3749 / 7500) +
@@ -12563,13 +12602,13 @@ theorem table342_deletions_additive :
           if q.1 = 0 then diracSimplex (dropInput342 1).hA ⟨1, by decide⟩
           else diracSimplex (dropInput342 1).hA ⟨0, by decide⟩
         refine ⟨dec, fun u _ q => ?_⟩
-        rw [Fin.sum_univ_one]
+        rw [ch03_sum_fin1 pnat_one_val]
         have hu : u 0 = ⟨0, by decide⟩ ∨ u 0 = ⟨1, by decide⟩ := by
-          have hlt : (u 0).1 < 2 := by dsimp [dropInput342] at u; exact (u 0).2
+          have hlt : (u 0).1 < 2 := by simpa [dropInput342] using (u 0).2
           rcases (by omega : (u 0).1 = 0 ∨ (u 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
         have hq : q 0 = ⟨0, by decide⟩ ∨ q 0 = ⟨1, by decide⟩ ∨
             q 0 = ⟨2, by decide⟩ ∨ q 0 = ⟨3, by decide⟩ := by
-          have hlt : (q 0).1 < 4 := by dsimp [dropInput342] at q; exact (q 0).2
+          have hlt : (q 0).1 < 4 := by simpa [dropInput342] using (q 0).2
           rcases (by omega : (q 0).1 = 0 ∨ (q 0).1 = 1 ∨ (q 0).1 = 2 ∨ (q 0).1 = 3) with
             h | h | h | h <;> simp [Fin.ext_iff, h]
         have hH_pos : (0 : ℝ) < H342 := by positivity
@@ -12581,10 +12620,11 @@ theorem table342_deletions_additive :
       exact Nat.find_min' (exists_exact_L_cover (dropInput342 1) 1 D342 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput342 1).hX, hfeas⟩
     apply le_antisymm _ (R_L_nonneg _ D342 hD0)
-    have hle := ciInf_le (⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-      (log2_nonneg (by exact_mod_cast K_L_ge_one (dropInput342 1) b D342 hD0))
-      (Nat.cast_nonneg _))⟩ : BddBelow (Set.range fun b : ℕ+ =>
-        log2 (K_L (dropInput342 1) b D342 hD0 : ℝ) / (b.1 : ℝ))) 1
+    have hle := ciInf_le (⟨0, by
+      rintro _ ⟨b, rfl⟩
+      exact div_nonneg (log2_nonneg (by exact_mod_cast K_L_ge_one (dropInput342 1) b D342 hD0))
+        (Nat.cast_nonneg _)⟩ : BddBelow (Set.range fun b : ℕ+ =>
+          log2 (K_L (dropInput342 1) b D342 hD0 : ℝ) / (b.1 : ℝ))) 1
     rw [hK1] at hle
     simpa using hle
   have hk2_zero : R_L (dropInput342 2) D342 hD0 = 0 := by
@@ -12595,25 +12635,26 @@ theorem table342_deletions_additive :
         let mixE : Simplex (dropInput342 2).A (dropInput342 2).hA :=
           ⟨fun a => if a.1 = 0 then 1 / 7 else 6 / 7,
             fun a => by fin_cases a <;> norm_num, by
-              dsimp [dropInput342, table342]; rw [Fin.sum_univ_two]; norm_num⟩
+              rw [ch03_sum_fin2 (rfl : (dropInput342 2).A = 2)]; norm_num⟩
         let dec : LDecoder (dropInput342 2) 1 := fun _ q =>
           if q.1 = 0 then mixE
           else if q.1 = 1 then diracSimplex (dropInput342 2).hA ⟨1, by decide⟩
           else diracSimplex (dropInput342 2).hA ⟨0, by decide⟩
         refine ⟨dec, fun u _ q => ?_⟩
-        rw [Fin.sum_univ_one]
+        rw [ch03_sum_fin1 pnat_one_val]
         have hu : u 0 = ⟨0, by decide⟩ ∨ u 0 = ⟨1, by decide⟩ := by
-          have hlt : (u 0).1 < 2 := by dsimp [dropInput342] at u; exact (u 0).2
+          have hlt : (u 0).1 < 2 := by simpa [dropInput342] using (u 0).2
           rcases (by omega : (u 0).1 = 0 ∨ (u 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
         have hq : q 0 = ⟨0, by decide⟩ ∨ q 0 = ⟨1, by decide⟩ ∨
             q 0 = ⟨2, by decide⟩ ∨ q 0 = ⟨3, by decide⟩ := by
-          have hlt : (q 0).1 < 4 := by dsimp [dropInput342] at q; exact (q 0).2
+          have hlt : (q 0).1 < 4 := by simpa [dropInput342] using (q 0).2
           rcases (by omega : (q 0).1 = 0 ∨ (q 0).1 = 1 ∨ (q 0).1 = 2 ∨ (q 0).1 = 3) with
             h | h | h | h <;> simp [Fin.ext_iff, h]
         have hH_pos : (0 : ℝ) < H342 := by positivity
         rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1 | hq2 | hq3 <;>
           simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, D342, d342,
-            Fin.sum_univ_two, hu0, hu1, hq0, hq1, hq2, hq3] <;> try positivity
+            ch03_sum_fin2 (rfl : (dropInput342 2).A = 2), hu0, hu1, hq0, hq1, hq2, hq3] <;>
+          try positivity
         · rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · gcongr; norm_num
@@ -12621,10 +12662,11 @@ theorem table342_deletions_additive :
       exact Nat.find_min' (exists_exact_L_cover (dropInput342 2) 1 D342 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput342 2).hX, hfeas⟩
     apply le_antisymm _ (R_L_nonneg _ D342 hD0)
-    have hle := ciInf_le (⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-      (log2_nonneg (by exact_mod_cast K_L_ge_one (dropInput342 2) b D342 hD0))
-      (Nat.cast_nonneg _))⟩ : BddBelow (Set.range fun b : ℕ+ =>
-        log2 (K_L (dropInput342 2) b D342 hD0 : ℝ) / (b.1 : ℝ))) 1
+    have hle := ciInf_le (⟨0, by
+      rintro _ ⟨b, rfl⟩
+      exact div_nonneg (log2_nonneg (by exact_mod_cast K_L_ge_one (dropInput342 2) b D342 hD0))
+        (Nat.cast_nonneg _)⟩ : BddBelow (Set.range fun b : ℕ+ =>
+          log2 (K_L (dropInput342 2) b D342 hD0 : ℝ) / (b.1 : ℝ))) 1
     rw [hK1] at hle
     simpa using hle
   have hk_all : ∀ k : Fin 3, R_J (dropInput342 k) D342 hD0 = R_C (dropInput342 k) D342 hD0 ∧
@@ -12633,15 +12675,17 @@ theorem table342_deletions_additive :
     · exact hk0_add
     · have h1 := R_J_nonneg (dropInput342 1) D342 hD0
       have h2 : R_J (dropInput342 1) D342 hD0 ≤ R_C (dropInput342 1) D342 hD0 :=
-        ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-          (log2_nonneg (by exact_mod_cast K_J_ge_one _ b D342 hD0))
-          (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+        ciInf_mono ⟨0, by
+          rintro _ ⟨b, rfl⟩
+          exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one _ b D342 hD0))
+            (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
           (log2_le_log2 (by exact_mod_cast K_J_ge_one _ b D342 hD0)
             (by exact_mod_cast K_J_le_K_C _ b D342 hD0)) (Nat.cast_nonneg _))
       have h3 : R_C (dropInput342 1) D342 hD0 ≤ R_L (dropInput342 1) D342 hD0 :=
-        ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-          (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D342 hD0))
-          (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+        ciInf_mono ⟨0, by
+          rintro _ ⟨b, rfl⟩
+          exact div_nonneg (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D342 hD0))
+            (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
           (log2_le_log2 (by exact_mod_cast K_C_ge_one _ b D342 hD0)
             (by exact_mod_cast K_C_le_K_L _ b D342 hD0)) (Nat.cast_nonneg _))
       rw [hk1_zero] at h3
@@ -12649,15 +12693,17 @@ theorem table342_deletions_additive :
       exact ⟨by linarith, by linarith⟩
     · have h1 := R_J_nonneg (dropInput342 2) D342 hD0
       have h2 : R_J (dropInput342 2) D342 hD0 ≤ R_C (dropInput342 2) D342 hD0 :=
-        ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-          (log2_nonneg (by exact_mod_cast K_J_ge_one _ b D342 hD0))
-          (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+        ciInf_mono ⟨0, by
+          rintro _ ⟨b, rfl⟩
+          exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one _ b D342 hD0))
+            (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
           (log2_le_log2 (by exact_mod_cast K_J_ge_one _ b D342 hD0)
             (by exact_mod_cast K_J_le_K_C _ b D342 hD0)) (Nat.cast_nonneg _))
       have h3 : R_C (dropInput342 2) D342 hD0 ≤ R_L (dropInput342 2) D342 hD0 :=
-        ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-          (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D342 hD0))
-          (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+        ciInf_mono ⟨0, by
+          rintro _ ⟨b, rfl⟩
+          exact div_nonneg (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D342 hD0))
+            (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
           (log2_le_log2 (by exact_mod_cast K_C_ge_one _ b D342 hD0)
             (by exact_mod_cast K_C_le_K_L _ b D342 hD0)) (Nat.cast_nonneg _))
       rw [hk2_zero] at h3
@@ -12837,7 +12883,7 @@ private lemma table323_joint_upperVector :
         | 1, 0 => 13 | 1, 1 => 24 | 1, 2 => 21
         | 2, 0 => 22 | 2, 1 => 21 | _, _ => 18 := by
       fin_cases (u 0) <;> fin_cases (u 1) <;> rfl
-    rw [Fin.sum_univ_two, hp0, hp1, ← div_add_div_same]
+    rw [Fin.sum_univ_two, hp0, hp1, ← add_div]
     dsimp [lL]; rw [hL_eq]
     refine div_le_div_of_nonneg_right ?_ hH_pos.le
     exact_mod_cast hnat
@@ -12847,16 +12893,13 @@ private lemma table323_joint_upperVector :
     dsimp [lL]; rw [div_le_iff₀ hH_pos]
     have hR : (L323Raw (u 0) (u 1) : ℝ) ≤ 24 := by exact_mod_cast h24
     linarith
-  · let qBest : Fin 2 → Fin table323.Q := fun pos =>
-      (Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty table323.hQ)
-        (fun q => h_q table323 (fun x => ∑ u, if u pos = x then μ u else 0) q)).choose
-    have hqBest : ∀ pos, g table323 (fun x => ∑ u, if u pos = x then μ u else 0) =
-        h_q table323 (fun x => ∑ u, if u pos = x then μ u else 0) (qBest pos) := by
-      intro pos
-      dsimp [g, qBest]
-      exact (Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty table323.hQ)
-        (fun q => h_q table323 (fun x => ∑ u, if u pos = x then μ u else 0)
-          q)).choose_spec.2
+  · have hqBest_ex : ∀ pos : Fin 2, ∃ q0 : Fin table323.Q,
+        g table323 (fun x => ∑ u, if u pos = x then μ u else 0) =
+        h_q table323 (fun x => ∑ u, if u pos = x then μ u else 0) q0 := fun pos => by
+      obtain ⟨q0, _, hq0⟩ := Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty table323.hQ)
+        (fun q => h_q table323 (fun x => ∑ u, if u pos = x then μ u else 0) q)
+      exact ⟨q0, hq0⟩
+    choose qBest hqBest using hqBest_ex
     calc ∑ pos : Fin 2, g table323 (fun x => ∑ u, if u pos = x then μ u else 0)
         = ∑ pos : Fin 2, h_q table323 (fun x => ∑ u, if u pos = x then μ u else 0) (qBest pos) :=
           Finset.sum_congr rfl (fun pos _ => hqBest pos)
@@ -14169,9 +14212,10 @@ theorem witness_3x2x3_minimal_question :
   have hR1_eq_RC : R_b table323 1 D323 = R_C table323 D323 hD0 := by
     have h1 := causal_exponential_converse table323 D323 hD0
     have h2 : R_C table323 D323 hD0 ≤ R_L table323 D323 hD0 :=
-      ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-        (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D323 hD0))
-        (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+      ciInf_mono ⟨0, by
+        rintro _ ⟨b, rfl⟩
+        exact div_nonneg (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D323 hD0))
+          (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
         (log2_le_log2 (by exact_mod_cast K_C_ge_one _ b D323 hD0)
           (by exact_mod_cast K_C_le_K_L _ b D323 hD0)) (Nat.cast_nonneg _))
     have h3 := R_L_le_R_1 table323 hD_pos
@@ -14813,12 +14857,12 @@ theorem table323_minimality_and_control :
           if q.1 = 0 then diracSimplex (dropInput323 1).hA ⟨0, by decide⟩
           else diracSimplex (dropInput323 1).hA ⟨2, by decide⟩
         refine ⟨dec, fun u _ q => ?_⟩
-        rw [Fin.sum_univ_one]
+        rw [ch03_sum_fin1 pnat_one_val]
         have hu : u 0 = ⟨0, by decide⟩ ∨ u 0 = ⟨1, by decide⟩ := by
-          have hlt : (u 0).1 < 2 := by dsimp [dropInput323] at u; exact (u 0).2
+          have hlt : (u 0).1 < 2 := by simpa [dropInput323] using (u 0).2
           rcases (by omega : (u 0).1 = 0 ∨ (u 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
         have hq : q 0 = ⟨0, by decide⟩ ∨ q 0 = ⟨1, by decide⟩ := by
-          have hlt : (q 0).1 < 2 := by dsimp [dropInput323] at q; exact (q 0).2
+          have hlt : (q 0).1 < 2 := by simpa [dropInput323] using (q 0).2
           rcases (by omega : (q 0).1 = 0 ∨ (q 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
         have hH_pos : (0 : ℝ) < H323 := by positivity
         rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1 <;>
@@ -14828,10 +14872,11 @@ theorem table323_minimality_and_control :
       exact Nat.find_min' (exists_exact_L_cover (dropInput323 1) 1 D323 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput323 1).hX, hfeas⟩
     apply le_antisymm _ (R_L_nonneg _ D323 hD0)
-    have hle := ciInf_le (⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-      (log2_nonneg (by exact_mod_cast K_L_ge_one (dropInput323 1) b D323 hD0))
-      (Nat.cast_nonneg _))⟩ : BddBelow (Set.range fun b : ℕ+ =>
-        log2 (K_L (dropInput323 1) b D323 hD0 : ℝ) / (b.1 : ℝ))) 1
+    have hle := ciInf_le (⟨0, by
+      rintro _ ⟨b, rfl⟩
+      exact div_nonneg (log2_nonneg (by exact_mod_cast K_L_ge_one (dropInput323 1) b D323 hD0))
+        (Nat.cast_nonneg _)⟩ : BddBelow (Set.range fun b : ℕ+ =>
+          log2 (K_L (dropInput323 1) b D323 hD0 : ℝ) / (b.1 : ℝ))) 1
     rw [hK1] at hle; simpa using hle
   have hk2_zero : R_L (dropInput323 2) D323 hD0 = 0 := by
     have hK1 : K_L (dropInput323 2) 1 D323 hD0 = 1 := by
@@ -14841,31 +14886,32 @@ theorem table323_minimality_and_control :
         let mixW : Simplex (dropInput323 2).A (dropInput323 2).hA :=
           ⟨fun a => if a.1 = 0 then 2 / 5 else if a.1 = 1 then 3 / 5 else 0,
             fun a => by fin_cases a <;> norm_num, by
-              dsimp [dropInput323, table323]; rw [Fin.sum_univ_three]; norm_num⟩
+              rw [ch03_sum_fin3 (rfl : (dropInput323 2).A = 3)]; norm_num⟩
         let dec : LDecoder (dropInput323 2) 1 := fun _ q =>
           if q.1 = 0 then diracSimplex (dropInput323 2).hA ⟨0, by decide⟩ else mixW
         refine ⟨dec, fun u _ q => ?_⟩
-        rw [Fin.sum_univ_one]
+        rw [ch03_sum_fin1 pnat_one_val]
         have hu : u 0 = ⟨0, by decide⟩ ∨ u 0 = ⟨1, by decide⟩ := by
-          have hlt : (u 0).1 < 2 := by dsimp [dropInput323] at u; exact (u 0).2
+          have hlt : (u 0).1 < 2 := by simpa [dropInput323] using (u 0).2
           rcases (by omega : (u 0).1 = 0 ∨ (u 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
         have hq : q 0 = ⟨0, by decide⟩ ∨ q 0 = ⟨1, by decide⟩ := by
-          have hlt : (q 0).1 < 2 := by dsimp [dropInput323] at q; exact (q 0).2
+          have hlt : (q 0).1 < 2 := by simpa [dropInput323] using (q 0).2
           rcases (by omega : (q 0).1 = 0 ∨ (q 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
         have hH_pos : (0 : ℝ) < H323 := by positivity
         rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1 <;>
           simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323, D323, d323,
-            Fin.sum_univ_three, hu0, hu1, hq0, hq1] <;> try positivity
+            ch03_sum_fin3 (rfl : (dropInput323 2).A = 3), hu0, hu1, hq0, hq1] <;> try positivity
         · gcongr; norm_num
         · rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
       exact Nat.find_min' (exists_exact_L_cover (dropInput323 2) 1 D323 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput323 2).hX, hfeas⟩
     apply le_antisymm _ (R_L_nonneg _ D323 hD0)
-    have hle := ciInf_le (⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-      (log2_nonneg (by exact_mod_cast K_L_ge_one (dropInput323 2) b D323 hD0))
-      (Nat.cast_nonneg _))⟩ : BddBelow (Set.range fun b : ℕ+ =>
-        log2 (K_L (dropInput323 2) b D323 hD0 : ℝ) / (b.1 : ℝ))) 1
+    have hle := ciInf_le (⟨0, by
+      rintro _ ⟨b, rfl⟩
+      exact div_nonneg (log2_nonneg (by exact_mod_cast K_L_ge_one (dropInput323 2) b D323 hD0))
+        (Nat.cast_nonneg _)⟩ : BddBelow (Set.range fun b : ℕ+ =>
+          log2 (K_L (dropInput323 2) b D323 hD0 : ℝ) / (b.1 : ℝ))) 1
     rw [hK1] at hle; simpa using hle
   have hk_all : ∀ k : Fin 3, R_J (dropInput323 k) D323 hD0 = R_C (dropInput323 k) D323 hD0 ∧
       R_C (dropInput323 k) D323 hD0 = R_L (dropInput323 k) D323 hD0 := by
@@ -14873,15 +14919,17 @@ theorem table323_minimality_and_control :
     · exact hk0_add
     · have h1 := R_J_nonneg (dropInput323 1) D323 hD0
       have h2 : R_J (dropInput323 1) D323 hD0 ≤ R_C (dropInput323 1) D323 hD0 :=
-        ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-          (log2_nonneg (by exact_mod_cast K_J_ge_one _ b D323 hD0))
-          (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+        ciInf_mono ⟨0, by
+          rintro _ ⟨b, rfl⟩
+          exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one _ b D323 hD0))
+            (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
           (log2_le_log2 (by exact_mod_cast K_J_ge_one _ b D323 hD0)
             (by exact_mod_cast K_J_le_K_C _ b D323 hD0)) (Nat.cast_nonneg _))
       have h3 : R_C (dropInput323 1) D323 hD0 ≤ R_L (dropInput323 1) D323 hD0 :=
-        ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-          (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D323 hD0))
-          (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+        ciInf_mono ⟨0, by
+          rintro _ ⟨b, rfl⟩
+          exact div_nonneg (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D323 hD0))
+            (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
           (log2_le_log2 (by exact_mod_cast K_C_ge_one _ b D323 hD0)
             (by exact_mod_cast K_C_le_K_L _ b D323 hD0)) (Nat.cast_nonneg _))
       rw [hk1_zero] at h3
@@ -14889,15 +14937,17 @@ theorem table323_minimality_and_control :
       exact ⟨by linarith, by linarith⟩
     · have h1 := R_J_nonneg (dropInput323 2) D323 hD0
       have h2 : R_J (dropInput323 2) D323 hD0 ≤ R_C (dropInput323 2) D323 hD0 :=
-        ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-          (log2_nonneg (by exact_mod_cast K_J_ge_one _ b D323 hD0))
-          (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+        ciInf_mono ⟨0, by
+          rintro _ ⟨b, rfl⟩
+          exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one _ b D323 hD0))
+            (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
           (log2_le_log2 (by exact_mod_cast K_J_ge_one _ b D323 hD0)
             (by exact_mod_cast K_J_le_K_C _ b D323 hD0)) (Nat.cast_nonneg _))
       have h3 : R_C (dropInput323 2) D323 hD0 ≤ R_L (dropInput323 2) D323 hD0 :=
-        ciInf_mono ⟨0, (by rintro _ ⟨b, rfl⟩; exact div_nonneg
-          (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D323 hD0))
-          (Nat.cast_nonneg _))⟩ (fun b => div_le_div_of_nonneg_right
+        ciInf_mono ⟨0, by
+          rintro _ ⟨b, rfl⟩
+          exact div_nonneg (log2_nonneg (by exact_mod_cast K_C_ge_one _ b D323 hD0))
+            (Nat.cast_nonneg _)⟩ (fun b => div_le_div_of_nonneg_right
           (log2_le_log2 (by exact_mod_cast K_C_ge_one _ b D323 hD0)
             (by exact_mod_cast K_C_le_K_L _ b D323 hD0)) (Nat.cast_nonneg _))
       rw [hk2_zero] at h3
@@ -14933,7 +14983,7 @@ theorem table323_minimality_and_control :
             intro S hS; simp only [Finset.mem_insert, Finset.mem_singleton] at hS
             rcases hS with rfl | rfl | rfl <;> exact hs_mem _
           rw [← Finset.sum_subset hsub]
-          · rw [Finset.sum_insert (by decide), Finset.sum_pair (by decide)]; simp [z]
+          · rw [Finset.sum_insert (by decide), Finset.sum_pair (by decide)]; dsimp [z]; norm_num
           · intro S _ hSnot
             simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hSnot
             simp [z, hSnot.1, hSnot.2.1, hSnot.2.2]
@@ -14952,17 +15002,15 @@ theorem table323_minimality_and_control :
           calc ∑ x ∈ S, w x = (S.card : ℝ) * (1 / 3) := by rw [Finset.sum_const, nsmul_eq_mul]
             _ ≤ 1 * (1 / 3) := by gcongr; exact_mod_cast hcard
             _ = 1 / 3 := one_mul _
-        obtain ⟨_, hweak⟩ := fracCover_weak_duality table323OnePrice.hX H_g w hw
-        have h0_mem : ({0} : Finset (Fin 3)) ∈ H_g.edges :=
-          Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun a ha b hb => by
-            simp only [Finset.mem_singleton] at ha hb; simp [ha, hb]⟩
-        have hne : H_g.edges.Nonempty := ⟨{0}, h0_mem⟩
+        obtain ⟨hne, hweak⟩ := fracCover_weak_duality table323OnePrice.hX H_g w hw
         have hmax_le : H_g.edges.sup' hne (fun F => ∑ x ∈ F, w x) ≤ 1 / 3 :=
           Finset.sup'_le _ _ (fun F hF => hmaxW F hF)
-        have hsup_pos : 0 < H_g.edges.sup' hne (fun F => ∑ x ∈ F, w x) := by
-          nlinarith [fracCover_ge_one table323OnePrice.hX H_g, hweak]
         have hdiv_le : 1 / (1 / 3 : ℝ) ≤ fracCover H_g := by
-          nlinarith [fracCover_ge_one table323OnePrice.hX H_g, hmax_le, hweak]
+          have hmul_le : fracCover H_g * H_g.edges.sup' hne (fun F => ∑ x ∈ F, w x) ≤
+              fracCover H_g * (1 / 3) :=
+            mul_le_mul_of_nonneg_left hmax_le
+              (by linarith [fracCover_ge_one table323OnePrice.hX H_g])
+          linarith
         linarith
     have hspec : SinglePriceConflictSpec table323OnePrice 1 3 :=
       { edge := fun i j => decide (i ≠ j)
@@ -15010,15 +15058,21 @@ theorem table323_minimality_and_control :
         hunif_half := fun q => by
           fin_cases q
           · refine ⟨fun a => if a.1 = 0 then 1 / 2 else if a.1 = 1 then 1 / 2 else 0,
-              ⟨fun a => by fin_cases a <;> norm_num, by rw [Fin.sum_univ_three]; norm_num⟩,
+              ⟨fun a => by fin_cases a <;> norm_num, by
+                rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]; norm_num⟩,
               fun x => by
-                fin_cases x <;> simp [Fin.sum_univ_three, table323OnePrice, rawLoss323] <;>
-                norm_num [show H323 ≠ 0 by norm_num [H323]]⟩
+                fin_cases x <;>
+                  (rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]
+                   simp [table323OnePrice, rawLoss323]
+                   norm_num [show H323 ≠ 0 by norm_num [H323]])⟩
           · refine ⟨fun a => if a.1 = 0 then 1 / 2 else if a.1 = 2 then 1 / 2 else 0,
-              ⟨fun a => by fin_cases a <;> norm_num, by rw [Fin.sum_univ_three]; norm_num⟩,
+              ⟨fun a => by fin_cases a <;> norm_num, by
+                rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]; norm_num⟩,
               fun x => by
-                fin_cases x <;> simp [Fin.sum_univ_three, table323OnePrice, rawLoss323] <;>
-                norm_num [show H323 ≠ 0 by norm_num [H323]]⟩ }
+                fin_cases x <;>
+                  (rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]
+                   simp [table323OnePrice, rawLoss323]
+                   norm_num [show H323 ≠ 0 by norm_num [H323]])⟩ }
     obtain ⟨hRJ_RC, hRC_Ft⟩ := theorem_G_exact_formula table323OnePrice 1 zero_lt_one 3 hspec
       D323 hD0 hD1
     have hD_small : (D323 : ℝ) / 1 < 1 / 3 := by norm_num [D323, d323, H323]

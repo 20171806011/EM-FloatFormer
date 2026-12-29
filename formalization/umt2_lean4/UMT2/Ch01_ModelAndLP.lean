@@ -5979,8 +5979,8 @@ private lemma card_hasCount_eq_multinomial {N : ℕ} {α : Type*} [Fintype α] [
       · intro z' hz'
         have hz'_cnt := (Finset.mem_filter.mp hz').2
         refine ⟨Fin.snoc (α := fun _ => α) z' a, Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr
-          ⟨Finset.mem_univ _, fun b => ?_⟩, Fin.snoc_last (α := fun _ => α)⟩,
-          Fin.init_snoc (α := fun _ => α)⟩
+          ⟨Finset.mem_univ _, fun b => ?_⟩, by rw [Fin.snoc_last (α := fun _ => α)]⟩,
+          by rw [Fin.init_snoc (α := fun _ => α)]⟩
         have hsplit_cnt : countCoord (Fin.snoc (α := fun _ => α) z' a) b =
             countCoord z' b + (if a = b then 1 else 0) := by
           dsimp [countCoord]
@@ -6352,15 +6352,17 @@ private lemma prob_type_lower_bound {α : Type*} [Fintype α]
       rw [Fintype.mem_piFinset]
       intro a
       rw [Finset.mem_range]
-      have hsum := (Finset.mem_piAntidiag.mp hc').1
-      have hle := Finset.single_le_sum (fun b _ => Nat.zero_le (c' b)) (Finset.mem_univ a)
-      omega
+      have hsum : ∑ x : α, c' x = N := (Finset.mem_piAntidiag.mp hc').1
+      have hle := Finset.single_le_sum (f := fun b => c' b)
+        (fun b _ => Nat.zero_le (c' b)) (Finset.mem_univ a)
+      exact Nat.lt_succ_of_le (hsum ▸ hle)
     have hcard_pi : (Fintype.piFinset (fun _ : α => Finset.range (N + 1))).card =
         (N + 1) ^ Fintype.card α := by
       rw [Fintype.card_piFinset]
       simp
     exact le_trans (Finset.card_le_card hsub) (le_of_eq hcard_pi)
-  have hcard_R : ((Finset.univ.piAntidiag N).card : ℝ) ≤ (N + 1 : ℝ) ^ Fintype.card α := by
+  have hcard_R :
+      (((Finset.univ : Finset α).piAntidiag N).card : ℝ) ≤ (N + 1 : ℝ) ^ Fintype.card α := by
     exact_mod_cast hcard_le
   have hprob_nn : 0 ≤ (Nat.multinomial Finset.univ c : ℝ) * (∏ a : α, (q a) ^ (c a)) :=
     mul_nonneg (Nat.cast_nonneg _)
@@ -6369,7 +6371,15 @@ private lemma prob_type_lower_bound {α : Type*} [Fintype α]
       ((Nat.multinomial Finset.univ c : ℝ) * (∏ a : α, (q a) ^ (c a))) :=
     le_trans hsum_le (mul_le_mul_of_nonneg_right hcard_R hprob_nn)
   have hpow_pos : (0 : ℝ) < (N + 1 : ℝ) ^ Fintype.card α := pow_pos (by linarith) _
-  rwa [inv_le_iff₀' hpow_pos]
+  calc
+    ((N + 1 : ℝ) ^ Fintype.card α)⁻¹
+        = ((N + 1 : ℝ) ^ Fintype.card α)⁻¹ * 1 := (mul_one _).symm
+    _ ≤ ((N + 1 : ℝ) ^ Fintype.card α)⁻¹ *
+          (((N + 1 : ℝ) ^ Fintype.card α) *
+            ((Nat.multinomial Finset.univ c : ℝ) * (∏ a : α, (q a) ^ (c a)))) :=
+          mul_le_mul_of_nonneg_left h1_le (inv_nonneg.mpr hpow_pos.le)
+    _ = (Nat.multinomial Finset.univ c : ℝ) * (∏ a : α, (q a) ^ (c a)) := by
+          rw [← mul_assoc, inv_mul_cancel₀ hpow_pos.ne', one_mul]
 
 private lemma mul_log_diff_le {x y h : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1)
     (hy0 : 0 ≤ y) (hy1 : y ≤ 1) (hh0 : 0 ≤ h) (_hh1 : h ≤ 1) (hxy : |x - y| ≤ h) :
@@ -6556,6 +6566,25 @@ private lemma prod_apply_eq_prod_pow_countCoord {N : ℕ} {α : Type*} [Fintype 
       congr 1
       simp
     exact hrhs.symm
+
+private lemma prod_const_inv_pow {α : Type*} [Fintype α] (x : ℝ) (m : ℕ) :
+    ((x ^ (Fintype.card α * m))⁻¹ : ℝ) = ∏ _u : α, (x ^ m)⁻¹ := by
+  conv_rhs => rw [Finset.prod_const, Finset.card_univ, ← inv_pow, ← pow_mul, mul_comm, inv_pow]
+
+private lemma cov_prob_chain {pmin pow_inv p_pi p_W cov_c zm_c : ℝ}
+    (hpW : 0 < p_W) (hppi : 0 ≤ p_pi)
+    (hpmin_le : pmin ≤ pow_inv * (p_pi / p_W))
+    (hcov_lo : pow_inv ≤ cov_c * p_W)
+    (hz_hi : p_pi ≤ zm_c⁻¹) (hcov_nn : 0 ≤ cov_c) :
+    pmin ≤ cov_c / zm_c := by
+  calc
+    pmin ≤ pow_inv * (p_pi / p_W) := hpmin_le
+    _ ≤ (cov_c * p_W) * (zm_c⁻¹ / p_W) :=
+      mul_le_mul hcov_lo (div_le_div_of_nonneg_right hz_hi hpW.le)
+        (div_nonneg hppi hpW.le) (mul_nonneg hcov_nn hpW.le)
+    _ = cov_c / zm_c := by
+      rw [div_eq_mul_inv, mul_assoc, mul_left_comm p_W zm_c⁻¹ p_W⁻¹,
+        mul_inv_cancel₀ hpW.ne', mul_one, ← div_eq_mul_inv]
 
 /-- Method of types achievability for positive budgets:
     `R_J(T, D) ≤ R_b(T, b, D) / b` for every `b : ℕ+`, and `R_L(T, D) ≤ R_b(T, 1, D)`. -/
@@ -7578,13 +7607,14 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
           rw [hsplit]
           calc
             (((k.1 : ℝ) + 1) ^ (Fintype.card (Word T.X b.1) * Fintype.card F_sub))⁻¹
-                = ∏ _u : Word T.X b.1, (((k.1 : ℝ) + 1) ^ Fintype.card F_sub)⁻¹ := by
-                  conv_rhs =>
-                    rw [Finset.prod_const, Finset.card_univ, ← inv_pow, ← pow_mul, mul_comm]
+                = ∏ _u : Word T.X b.1, (((k.1 : ℝ) + 1) ^ Fintype.card F_sub)⁻¹ :=
+                  prod_const_inv_pow ((k.1 : ℝ) + 1) (Fintype.card F_sub)
             _ ≤ ∏ u : Word T.X b.1,
                   ((Nat.multinomial Finset.univ (c u) : ℝ) * ∏ y : F_sub,
                       (W_round u y) ^ (c u y)) :=
-                  Finset.prod_le_prod₀ (fun _ _ => by positivity) (fun u _ => hfactor_ge u)
+                  Finset.prod_le_prod₀
+                    (fun _ _ => inv_nonneg.mpr (pow_nonneg (add_nonneg hk_posR.le zero_le_one) _))
+                    (fun u _ => hfactor_ge u)
         have hratio_ge :
             (2 : ℝ) ^ (-(k.1 : ℝ) * (R_b T b D + 2 * (((b.1 : ℝ) * ε) / 3))) ≤ p_π / p_W := by
           have hrhs_eq : p_π / p_W = (2 : ℝ) ^ (-(k.1 : ℝ) * mutualInfo P W_round) := by
@@ -7596,17 +7626,12 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
           refine Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) ?_
           exact mul_le_mul_of_nonpos_left hI_wr_bound (neg_nonpos.mpr hk_posR.le)
         rw [hsum_cov_eq]
-        have hZmR : (0 : ℝ) < (Z_m.card : ℝ) := Nat.cast_pos.mpr hZm_pos
-        calc
-          p_min ≤ (((k.1 : ℝ) + 1) ^ (Fintype.card (Word T.X b.1) * Fintype.card F_sub))⁻¹ *
-              (p_π / p_W) :=
-                mul_le_mul_of_nonneg_left hratio_ge (by positivity)
-          _ ≤ ((Cov_x.card : ℝ) * p_W) * ((Z_m.card : ℝ)⁻¹ / p_W) := by
-                refine mul_le_mul hCov_lower
-                  (div_le_div_of_nonneg_right hZinv_ge hp_W_pos.le)
-                  (div_nonneg hp_π_pos.le hp_W_pos.le) (by positivity)
-          _ = (Cov_x.card : ℝ) / (Z_m.card : ℝ) := by
-                field_simp [hp_W_pos.ne', hZmR.ne']
+        have hpow_inv_nn :
+            0 ≤ (((k.1 : ℝ) + 1) ^ (Fintype.card (Word T.X b.1) * Fintype.card F_sub))⁻¹ :=
+          inv_nonneg.mpr (pow_nonneg (add_nonneg hk_posR.le zero_le_one) _)
+        exact cov_prob_chain hp_W_pos hp_π_pos.le
+          (mul_le_mul_of_nonneg_left hratio_ge hpow_inv_nn)
+          hCov_lower hZinv_ge (Nat.cast_nonneg _)
       obtain ⟨M, hM1, hM_le, cs, hcs⟩ :=
         exists_greedy_cover covers π hπ (TypeSet n) hTn_ne p_min hp_min_pos hp_min_le1 h_cov_prob
       have hM_bound_eq :
@@ -8093,9 +8118,10 @@ private lemma mul_log2_fracCover_le_R_b_zero (T : LossTable) (b : ℕ+) :
           (∑ u ∈ B₀, μ u * (2 : ℝ) ^ (-(φ m : ℝ) * l_seq (φ m) u)) +
           (∑ u ∈ Finset.univ.filter (fun u => u ∉ B₀),
             μ u * (2 : ℝ) ^ (-(φ m : ℝ) * l_seq (φ m) u)) := by
-      symm
-      exact Finset.sum_filter_add_sum_filter_not Finset.univ (fun u => l_inf u = 0)
+      have h_split := Finset.sum_filter_add_sum_filter_not Finset.univ (fun u => u ∈ B₀)
         (fun u => μ u * (2 : ℝ) ^ (-(φ m : ℝ) * l_seq (φ m) u))
+      rw [Finset.filter_mem_eq_inter, Finset.univ_inter] at h_split
+      exact h_split.symm
     have hB0_le : ∑ u ∈ B₀, μ u * (2 : ℝ) ^ (-(φ m : ℝ) * l_seq (φ m) u) ≤ ∑ u ∈ B₀, μ u := by
       refine Finset.sum_le_sum (fun u _ => ?_)
       have hle1 : (2 : ℝ) ^ (-(φ m : ℝ) * l_seq (φ m) u) ≤ 1 :=
