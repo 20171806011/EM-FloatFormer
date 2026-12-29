@@ -1,23 +1,25 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Convex.Jensen
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Matrix.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.Jensen
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.LinearAlgebra.StdBasis
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
 
 /-!
 # UMT-1 Core Foundations (`UMT1.Basic`)
@@ -30,6 +32,8 @@ All theorems depend strictly on Lean's standard axioms `[propext, Classical.choi
 (or `[]`), with zero `sorry`, zero `admit`, zero `native_decide`, zero custom axioms, and
 zero linter warnings under `weak.linter.mathlibStandardSet = true`.
 -/
+
+@[expose] public section
 
 namespace UMT1
 
@@ -105,6 +109,7 @@ noncomputable def condTotalCorr {T Y₁ Y₂ : Type*} [Fintype T] [Fintype Y₁]
     pT t * klDiv (pXY t) (fun y => pX y.1 * pY y.2)
 
 /-- Conditional total correlation of a `d`-column joint law on `(Fin d → Y)` given `T`. -/
+open Classical in
 noncomputable def condTotalCorrFin {T Y : Type*} [Fintype T] [Fintype Y] {d : ℕ}
     (pT : T → ℝ) (pVec : T → (Fin d → Y) → ℝ)
     (marg : T → (i : Fin d) → Y → ℝ)
@@ -419,7 +424,7 @@ theorem log_sum_ineq {ι : Type*} (S : Finset ι) (a b : ι → ℝ)
 
 /-- 5a. Discrete Data Processing Inequality (DPI) on arbitrary finite sets under a deterministic
 post-processing map `φ : Z → W`. -/
-theorem budgeted_tree_data_processing {Z W : Type*} [DecidableEq Z] [DecidableEq W]
+theorem budgeted_tree_data_processing {Z W : Type*} [DecidableEq W]
     (S : Finset Z) (T : Finset W) (φ : Z → W)
     (hmap : ∀ z ∈ S, φ z ∈ T)
     (p q : Z → ℝ)
@@ -456,9 +461,8 @@ theorem data_processing_ineq {Z W : Type*} [Fintype Z] [Fintype W] [DecidableEq 
     (hac : ∀ z, q z = 0 → p z = 0) :
     let p' := fun w : W => ∑ z : Z with φ z = w, p z
     let q' := fun w : W => ∑ z : Z with φ z = w, q z
-    klDiv p' q' ≤ klDiv p q := by
-  classical
-  exact budgeted_tree_data_processing Finset.univ Finset.univ φ
+    klDiv p' q' ≤ klDiv p q :=
+  budgeted_tree_data_processing Finset.univ Finset.univ φ
     (fun z _ => Finset.mem_univ (φ z)) p q (fun z _ => hp z) (fun z _ => hq z) (fun z _ => hac z)
 
 /-- 6. Binary cross-entropy affine tangent identity:
@@ -500,25 +504,18 @@ private lemma hasDerivAt_binKL_smooth_sub (p x : ℝ) (hx0 : 0 < x) (hx1 : x < 1
       ((x - p) * (2 * x - 1) ^ 2 / (x * (1 - x))) x := by
   have h1x : 0 < 1 - x := sub_pos.mpr hx1
   have h1 : HasDerivAt (fun y : ℝ => -p * Real.log y) (-p / x) x := by
-    have hd := (Real.hasDerivAt_log hx0.ne').const_mul (-p)
-    convert hd using 1
-    ring
+    exact ((Real.hasDerivAt_log hx0.ne').const_mul (-p)).congr_deriv (by ring)
   have h2 : HasDerivAt (fun y : ℝ => (1 - p) * Real.log (1 - y)) (-(1 - p) / (1 - x)) x := by
-    have hsub : HasDerivAt (fun y : ℝ => 1 - y) (-1) x := by
-      simpa using (hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)
-    have hlog := (hsub.log h1x.ne').const_mul (1 - p)
-    convert hlog using 1
-    ring
+    have hsub : HasDerivAt (fun y : ℝ => 1 - y) (-1) x :=
+      ((hasDerivAt_id x).const_sub (1 : ℝ)).congr_deriv (by ring)
+    exact ((hsub.log h1x.ne').const_mul (1 - p)).congr_deriv (by ring)
   have h3 : HasDerivAt (fun _ : ℝ => p * Real.log p + (1 - p) * Real.log (1 - p)) 0 x :=
     hasDerivAt_const x _
   have h4 : HasDerivAt (fun y : ℝ => 2 * (p - y) ^ 2) (-4 * (p - x)) x := by
-    have hsub : HasDerivAt (fun y : ℝ => p - y) (-1) x := by
-      simpa using (hasDerivAt_const x p).sub (hasDerivAt_id x)
-    have hpow := (hsub.pow 2).const_mul 2
-    convert hpow using 1
-    ring
-  have hcomb := ((h1.sub h2).add h3).sub h4
-  convert hcomb using 1
+    have hsub : HasDerivAt (fun y : ℝ => p - y) (-1) x :=
+      ((hasDerivAt_id x).const_sub p).congr_deriv (by ring)
+    exact ((hsub.pow 2).const_mul 2).congr_deriv (by ring)
+  refine (((h1.sub h2).add h3).sub h4).congr_deriv ?_
   field_simp [hx0.ne', h1x.ne']
   ring
 
@@ -528,20 +525,18 @@ private lemma neg_log_one_sub_ge_two_sq {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) 
   have hg_deriv : ∀ x ∈ Set.Icc 0 q, HasDerivAt g ((2 * x - 1) ^ 2 / (1 - x)) x := by
     intro x hx
     have h1x : 0 < 1 - x := by linarith [hx.2]
-    have hsub : HasDerivAt (fun y : ℝ => 1 - y) (-1) x := by
-      simpa using (hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)
-    have h1 : HasDerivAt (fun y : ℝ => -Real.log (1 - y)) (1 / (1 - x)) x := by
-      convert (hsub.log h1x.ne').neg using 1
-      ring
-    have h2 : HasDerivAt (fun y : ℝ => 2 * y ^ 2) (4 * x) x := by
-      convert ((hasDerivAt_pow 2 x).const_mul 2) using 1
-      ring
-    have hc := h1.sub h2
-    convert hc using 1
+    have hsub : HasDerivAt (fun y : ℝ => 1 - y) (-1) x :=
+      ((hasDerivAt_id x).const_sub (1 : ℝ)).congr_deriv (by ring)
+    have h1 : HasDerivAt (fun y : ℝ => -Real.log (1 - y)) (1 / (1 - x)) x :=
+      (hsub.log h1x.ne').neg.congr_deriv (by ring)
+    have h2 : HasDerivAt (fun y : ℝ => 2 * y ^ 2) (4 * x) x :=
+      ((hasDerivAt_pow 2 x).const_mul 2).congr_deriv (by ring)
+    refine (h1.sub h2).congr_deriv ?_
     field_simp [h1x.ne']
     ring
   have hmono : MonotoneOn g (Set.Icc 0 q) := by
-    refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 q)
+    refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun x => (2 * x - 1) ^ 2 / (1 - x))
+      (convex_Icc 0 q)
       (fun x hx => (hg_deriv x hx).continuousAt.continuousWithinAt)
       (fun x hx => (hg_deriv x (interior_subset hx)).hasDerivWithinAt) ?_
     intro x hx
@@ -587,7 +582,9 @@ theorem binKL_ge_two_sq_of_mem_Icc {p q : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     · have hsub : Set.Icc p q ⊆ Set.Ioo (0 : ℝ) 1 :=
         fun y hy => ⟨lt_of_lt_of_le hp_pos hy.1, lt_of_le_of_lt hy.2 hq1⟩
       have hmono : MonotoneOn g (Set.Icc p q) := by
-        refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc p q) ?_ ?_ ?_
+        refine monotoneOn_of_hasDerivWithinAt_nonneg
+          (f' := fun y => (y - p) * (2 * y - 1) ^ 2 / (y * (1 - y)))
+          (convex_Icc p q) ?_ ?_ ?_
         · intro y hy
           have hy' := hsub hy
           exact (hasDerivAt_binKL_smooth_sub p y hy'.1 hy'.2).continuousAt.continuousWithinAt
@@ -606,7 +603,9 @@ theorem binKL_ge_two_sq_of_mem_Icc {p q : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     · have hsub : Set.Icc q p ⊆ Set.Ioo (0 : ℝ) 1 :=
         fun y hy => ⟨lt_of_lt_of_le hq0 hy.1, lt_of_le_of_lt hy.2 hp_lt⟩
       have hanti : AntitoneOn g (Set.Icc q p) := by
-        refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc q p) ?_ ?_ ?_
+        refine antitoneOn_of_hasDerivWithinAt_nonpos
+          (f' := fun y => (y - p) * (2 * y - 1) ^ 2 / (y * (1 - y)))
+          (convex_Icc q p) ?_ ?_ ?_
         · intro y hy
           have hy' := hsub hy
           exact (hasDerivAt_binKL_smooth_sub p y hy'.1 hy'.2).continuousAt.continuousWithinAt
@@ -651,17 +650,19 @@ theorem pinsker_ineq {α : Type*} [Fintype α] (p q : α → ℝ)
   have hpF_eq : pF = ∑ x ∈ (Finset.univ : Finset α) with ¬(φ x = true), p x := by
     refine Finset.sum_congr ?_ (fun _ _ => rfl)
     ext x
-    simp [hbool x]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, hbool x]
   have hqF_eq : qF = ∑ x ∈ (Finset.univ : Finset α) with ¬(φ x = true), q x := by
     refine Finset.sum_congr ?_ (fun _ _ => rfl)
     ext x
-    simp [hbool x]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, hbool x]
   have hp_split : pT + pF = 1 := by
     rw [hpF_eq]
-    simpa [pT] using (Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset α) (fun x => φ x = true) p).trans hp1
+    simpa [pT] using (Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset α)
+      (fun x => φ x = true) p).trans hp1
   have hq_split : qT + qF = 1 := by
     rw [hqF_eq]
-    simpa [qT] using (Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset α) (fun x => φ x = true) q).trans hq1
+    simpa [qT] using (Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset α)
+      (fun x => φ x = true) q).trans hq1
   have hpT_nn : 0 ≤ pT := Finset.sum_nonneg (fun x _ => hp x)
   have hpF_nn : 0 ≤ pF := Finset.sum_nonneg (fun x _ => hp x)
   have hqT_nn : 0 ≤ qT := Finset.sum_nonneg (fun x _ => hq x)
@@ -680,7 +681,8 @@ theorem pinsker_ineq {α : Type*} [Fintype α] (p q : α → ℝ)
         ∑ x ∈ (Finset.univ : Finset α) with φ x = true, |p x - q x|
             = ∑ x ∈ (Finset.univ : Finset α) with φ x = true, (p x - q x) := by
               refine Finset.sum_congr rfl (fun x hx => ?_)
-              have hlt : q x < p x := by simpa [φ] using (Finset.mem_filter.mp hx).2
+              have hmem : φ x = true := (Finset.mem_filter.mp hx).2
+              have hlt : q x < p x := of_decide_eq_true hmem
               exact abs_of_pos (sub_pos.mpr hlt)
         _ = pT - qT := by rw [Finset.sum_sub_distrib]
     have hneg_part :
@@ -689,7 +691,11 @@ theorem pinsker_ineq {α : Type*} [Fintype α] (p q : α → ℝ)
         ∑ x ∈ (Finset.univ : Finset α) with ¬(φ x = true), |p x - q x|
             = ∑ x ∈ (Finset.univ : Finset α) with ¬(φ x = true), (q x - p x) := by
               refine Finset.sum_congr rfl (fun x hx => ?_)
-              have hle : p x ≤ q x := by simpa [φ] using (Finset.mem_filter.mp hx).2
+              have hmem : ¬(φ x = true) := (Finset.mem_filter.mp hx).2
+              have hle : p x ≤ q x := by
+                by_contra hlt
+                push_neg at hlt
+                exact hmem (decide_eq_true hlt)
               rw [abs_sub_comm]
               exact abs_of_nonneg (sub_nonneg.mpr hle)
         _ = (∑ x ∈ (Finset.univ : Finset α) with ¬(φ x = true), q x) -
@@ -702,7 +708,7 @@ theorem pinsker_ineq {α : Type*} [Fintype α] (p q : α → ℝ)
       pT * Real.log (pT / qT) + pF * Real.log (pF / qF) ≤ klDiv p q := by
     change ∑ w ∈ (Finset.univ : Finset Bool), _ ≤ klDiv p q at hdpi
     rw [Fintype.sum_bool] at hdpi
-    linarith
+    exact hdpi
   rcases eq_or_lt_of_le hqT_nn with hqT0 | hqT_pos
   · have hq_zero : ∀ x ∈ (Finset.univ : Finset α).filter (fun x => φ x = true), q x = 0 :=
       (Finset.sum_eq_zero_iff_of_nonneg (fun x _ => hq x)).mp hqT0.symm
@@ -840,8 +846,10 @@ theorem phiCap_convexOn : ConvexOn ℝ (Set.Icc (-1 : ℝ) 1) phiCap := by
       _ = (1 + (a * x + b * y)) / 2 := by rw [hab]
   rw [hcomb] at hconc
   simp only [smul_eq_mul] at hconc ⊢
+  have hlog : a * Real.log 2 + b * Real.log 2 = Real.log 2 := by
+    rw [← add_mul, hab, one_mul]
   unfold phiCap
-  nlinarith
+  linarith
 
 /-- 11a. Carathéodory support reduction on `Finset`: any finite convex combination in `ℝ^d`
 reduces to at most `d + 1` support points from `S` with the exact same expectation. -/
@@ -858,14 +866,15 @@ theorem caratheodory_finset {ι : Type*} {d : ℕ} (S : Finset ι)
   have hbar_mem : bar ∈ convexHull ℝ ((S.image x : Finset (Fin d → ℝ)) : Set (Fin d → ℝ)) := by
     refine mem_convexHull_of_exists_fintype (fun i : S => w i.1) (fun i : S => x i.1) ?_ ?_ ?_ ?_
     · exact fun i => hw0 i.1 i.2
-    · simpa [Finset.sum_coe_sort] using hw1
+    · rw [Finset.sum_coe_sort, Finset.sum_attach S w]
+      exact hw1
     · exact fun i => Finset.mem_coe.mpr (Finset.mem_image_of_mem x i.2)
-    · simpa [Finset.sum_coe_sort]
+    · rw [Finset.sum_coe_sort, Finset.sum_attach S (fun i => w i • x i)]
   obtain ⟨κ, hfin, z, u, hz_range, hz_indep, hu_pos, hu_sum, hu_bar⟩ :=
     eq_pos_convex_span_of_mem_convexHull hbar_mem
   have hcard_le : Fintype.card κ ≤ d + 1 := by
     have h1 := hz_indep.card_le_finrank_succ
-    haveI : Module.Finite ℝ (Fin d → ℝ) := Module.Finite.of_basis (Pi.basisFun ℝ (Fin d))
+    have : Module.Finite ℝ (Fin d → ℝ) := Module.Finite.of_basis (Pi.basisFun ℝ (Fin d))
     have h2 : Module.finrank ℝ (vectorSpan ℝ (Set.range z)) ≤ Module.finrank ℝ (Fin d → ℝ) :=
       Submodule.finrank_le _
     have h3 : Module.finrank ℝ (Fin d → ℝ) = d := by
@@ -895,9 +904,13 @@ theorem caratheodory_finset {ι : Type*} {d : ℕ} (S : Finset ι)
       intro k
       have hkT : pick k ∈ T := Finset.mem_image_of_mem pick (Finset.mem_univ k)
       rw [Finset.sum_eq_single (pick k)]
-      · rw [if_pos rfl]
+      · split_ifs with h
+        · rfl
+        · exact absurd rfl h
       · intro i _ hne
-        rw [if_neg hne.symm]
+        split_ifs with h
+        · exact absurd h.symm hne
+        · rfl
       · intro hnot
         exact absurd hkT hnot
     simp_rw [hinner]
@@ -909,9 +922,13 @@ theorem caratheodory_finset {ι : Type*} {d : ℕ} (S : Finset ι)
       intro k
       have hkT : pick k ∈ T := Finset.mem_image_of_mem pick (Finset.mem_univ k)
       rw [Finset.sum_eq_single (pick k)]
-      · rw [if_pos rfl, hpick_eq k]
+      · split_ifs with h
+        · rw [hpick_eq k]
+        · exact absurd rfl h
       · intro i _ hne
-        rw [if_neg hne.symm, zero_smul]
+        split_ifs with h
+        · exact absurd h.symm hne
+        · rw [zero_smul]
       · intro hnot
         exact absurd hkT hnot
     simp_rw [hinner]
@@ -934,6 +951,7 @@ theorem simplex_affine_reduction {ι : Type*} {d : ℕ} (S : Finset ι)
   · ext j
     have hj := congr_fun hsum j.succ
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, y, Fin.cons_succ] at hj
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
     exact hj
   · have h0 := congr_fun hsum 0
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, y, Fin.cons_zero] at h0
@@ -959,44 +977,39 @@ theorem log_one_plus_div_sub_bounds {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (N :
   have hlo : 2 * ∑ j ∈ Finset.range N, r ^ (2 * j + 1) / (2 * j + 1 : ℝ) ≤
       Real.log ((1 + r) / (1 - r)) := by
     linarith
-  let rem : ℝ → ℝ := fun x => x ^ (2 * N + 1) / (((2 * N + 1 : ℕ) : ℝ) * (1 - x ^ 2))
+  let rem : ℝ → ℝ := fun x => x ^ (2 * N + 1) / ((2 * (N : ℝ) + 1) * (1 - x ^ 2))
   let diff : ℝ → ℝ := fun x =>
     rem x - (1 / 2 * Real.log ((1 + x) / (1 - x)) -
-      ∑ j ∈ Finset.range N, x ^ (2 * j + 1) / (2 * j + 1 : ℝ))
+      ∑ j ∈ Finset.range N, x ^ (2 * j + 1) / (2 * (j : ℝ) + 1))
   have hdiff_deriv : ∀ y ∈ Set.Icc 0 r,
-      HasDerivAt diff (2 * y ^ (2 * N + 2) / (((2 * N + 1 : ℕ) : ℝ) * (1 - y ^ 2) ^ 2)) y := by
+      HasDerivAt diff (2 * y ^ (2 * N + 2) / ((2 * (N : ℝ) + 1) * (1 - y ^ 2) ^ 2)) y := by
     intro y hy
     have hy_neg : -1 < y := by linarith [hy.1]
     have hy_lt : y < 1 := lt_of_le_of_lt hy.2 hr1
     have h1y2 : 1 - y ^ 2 ≠ 0 := by nlinarith
-    have h2N1 : (((2 * N + 1 : ℕ) : ℝ)) ≠ 0 := by positivity
+    have h2N1 : (2 * (N : ℝ) + 1) ≠ 0 := by positivity
     have hnum : HasDerivAt (fun x : ℝ => x ^ (2 * N + 1))
-        (((2 * N + 1 : ℕ) : ℝ) * y ^ (2 * N)) y := by
-      simpa using hasDerivAt_pow (2 * N + 1) y
-    have hden : HasDerivAt (fun x : ℝ => (((2 * N + 1 : ℕ) : ℝ) * (1 - x ^ 2)))
-        (((2 * N + 1 : ℕ) : ℝ) * (-2 * y)) y := by
-      have hsq : HasDerivAt (fun x : ℝ => 1 - x ^ 2) (-2 * y) y := by
-        have h := (hasDerivAt_const y (1 : ℝ)).sub (hasDerivAt_pow 2 y)
-        convert h using 1
-        ring
+        ((2 * (N : ℝ) + 1) * y ^ (2 * N)) y := by
+      simpa [Nat.cast_add, Nat.cast_mul] using hasDerivAt_pow (2 * N + 1) y
+    have hden : HasDerivAt (fun x : ℝ => (2 * (N : ℝ) + 1) * (1 - x ^ 2))
+        ((2 * (N : ℝ) + 1) * (-2 * y)) y := by
+      have hsq : HasDerivAt (fun x : ℝ => 1 - x ^ 2) (-2 * y) y :=
+        ((hasDerivAt_pow 2 y).const_sub (1 : ℝ)).congr_deriv (by ring)
       exact hsq.const_mul _
     have hrem : HasDerivAt rem
-        ((((2 * N + 1 : ℕ) : ℝ) * y ^ (2 * N) * (((2 * N + 1 : ℕ) : ℝ) * (1 - y ^ 2)) -
-          y ^ (2 * N + 1) * (((2 * N + 1 : ℕ) : ℝ) * (-2 * y))) /
-          (((2 * N + 1 : ℕ) : ℝ) * (1 - y ^ 2)) ^ 2) y :=
+        (((2 * (N : ℝ) + 1) * y ^ (2 * N) * ((2 * (N : ℝ) + 1) * (1 - y ^ 2)) -
+          y ^ (2 * N + 1) * ((2 * (N : ℝ) + 1) * (-2 * y))) /
+          ((2 * (N : ℝ) + 1) * (1 - y ^ 2)) ^ 2) y :=
       hnum.fun_div hden (mul_ne_zero h2N1 h1y2)
     have htail := Real.hasDerivAt_half_log_one_add_div_one_sub_sub_sum_range N hy_neg hy_lt
-    have hcomb := hrem.sub htail
-    convert hcomb using 1
-    · ext x
-      dsimp only [diff, rem]
-      push_cast
-      ring
-    · field_simp [h2N1, h1y2]
-      rw [← pow_mul]
-      ring
+    refine (hrem.sub htail).congr_deriv ?_
+    field_simp [h2N1, h1y2]
+    rw [← pow_mul]
+    ring
   have hmono : MonotoneOn diff (Set.Icc 0 r) := by
-    refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 r)
+    refine monotoneOn_of_hasDerivWithinAt_nonneg
+      (f' := fun y => 2 * y ^ (2 * N + 2) / ((2 * (N : ℝ) + 1) * (1 - y ^ 2) ^ 2))
+      (convex_Icc 0 r)
       (fun y hy => (hdiff_deriv y hy).continuousAt.continuousWithinAt)
       (fun y hy => (hdiff_deriv y (interior_subset hy)).hasDerivWithinAt) ?_
     intro y hy
@@ -1011,10 +1024,12 @@ theorem log_one_plus_div_sub_bounds {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (N :
       1 / 2 * Real.log ((1 + r) / (1 - r)) ≤
         (∑ j ∈ Finset.range N, r ^ (2 * j + 1) / (2 * j + 1 : ℝ)) +
           r ^ (2 * N + 1) / ((2 * N + 1 : ℝ) * (1 - r ^ 2)) := by
-    have hr_cast : ((2 * N + 1 : ℕ) : ℝ) = (2 * (N : ℝ) + 1) := by push_cast; ring
-    dsimp [diff, rem] at hle
-    rw [hr_cast] at hle
+    dsimp only [diff, rem] at hle
     linarith
+  have hmul2 :
+      2 * (r ^ (2 * N + 1) / ((2 * N + 1 : ℝ) * (1 - r ^ 2))) =
+        2 * r ^ (2 * N + 1) / ((2 * N + 1 : ℝ) * (1 - r ^ 2)) := by
+    ring
   have hhi :
       Real.log ((1 + r) / (1 - r)) ≤
         2 * ∑ j ∈ Finset.range N, r ^ (2 * j + 1) / (2 * j + 1 : ℝ) +
@@ -1037,7 +1052,7 @@ theorem binEnt_chord_lower {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
   have half_mem : (1 / 2 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
   have zero_mem : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   rcases le_total x (1 / 2) with hle | hge
-  · rw [min_eq_left hle]
+  · rw [min_eq_left (by linarith : x ≤ 1 - x)]
     have hconc := binEnt_concaveOn.2 zero_mem half_mem (by linarith : 0 ≤ 1 - 2 * x)
       (by linarith : 0 ≤ 2 * x) (by ring)
     have hpt : (1 - 2 * x) • (0 : ℝ) + (2 * x) • (1 / 2 : ℝ) = x := by
@@ -1046,7 +1061,7 @@ theorem binEnt_chord_lower {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     rw [hpt] at hconc
     simp only [smul_eq_mul, binEnt_zero, mul_zero, zero_add, binEnt_half] at hconc
     linarith
-  · rw [min_eq_right (by linarith)]
+  · rw [min_eq_right (by linarith : 1 - x ≤ x)]
     have hconc := binEnt_concaveOn.2 zero_mem half_mem (by linarith : 0 ≤ 1 - 2 * (1 - x))
       (by linarith : 0 ≤ 2 * (1 - x)) (by ring)
     have hpt : (1 - 2 * (1 - x)) • (0 : ℝ) + (2 * (1 - x)) • (1 / 2 : ℝ) = 1 - x := by
@@ -1126,26 +1141,21 @@ lemma hasDerivAt_phiCap {x : ℝ} (hx_lo : -1 < x) (hx_hi : x < 1) :
     have hd2 : (1 - y) / 2 / (1 - 1 / 2 : ℝ) = 1 - y := by ring
     rw [h1y, hd1, hd2]
   have hf_deriv : HasDerivAt f (phiCapDeriv x) x := by
-    have hadd1 : HasDerivAt (fun y : ℝ => (1 + y) / 2) (1 / 2) x := by
-      have h := ((hasDerivAt_const x (1 : ℝ)).add (hasDerivAt_id x)).div_const 2
-      convert h using 1
-      ring
-    have hadd1_raw : HasDerivAt (fun y : ℝ => 1 + y) 1 x := by
-      simpa using (hasDerivAt_const x (1 : ℝ)).add (hasDerivAt_id x)
+    have hadd1_raw : HasDerivAt (fun y : ℝ => 1 + y) 1 x :=
+      ((hasDerivAt_id x).const_add (1 : ℝ)).congr_deriv (by ring)
+    have hadd1 : HasDerivAt (fun y : ℝ => (1 + y) / 2) (1 / 2) x :=
+      (hadd1_raw.div_const 2).congr_deriv (by ring)
     have hlog1 : HasDerivAt (fun y : ℝ => Real.log (1 + y)) (1 / (1 + x)) x :=
       hadd1_raw.log h1px.ne'
     have ht1 := hadd1.fun_mul hlog1
-    have hsub1 : HasDerivAt (fun y : ℝ => (1 - y) / 2) (-1 / 2) x := by
-      have h := ((hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)).div_const 2
-      convert h using 1
-      ring
-    have hsub1_raw : HasDerivAt (fun y : ℝ => 1 - y) (-1) x := by
-      simpa using (hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)
+    have hsub1_raw : HasDerivAt (fun y : ℝ => 1 - y) (-1) x :=
+      ((hasDerivAt_id x).const_sub (1 : ℝ)).congr_deriv (by ring)
+    have hsub1 : HasDerivAt (fun y : ℝ => (1 - y) / 2) (-1 / 2) x :=
+      (hsub1_raw.div_const 2).congr_deriv (by ring)
     have hlog2 : HasDerivAt (fun y : ℝ => Real.log (1 - y)) ((-1) / (1 - x)) x :=
       hsub1_raw.log h1mx.ne'
     have ht2 := hsub1.fun_mul hlog2
-    have hcomb := ht1.add ht2
-    convert hcomb using 1
+    refine (ht1.add ht2).congr_deriv ?_
     unfold phiCapDeriv
     rw [Real.log_div h1px.ne' h1mx.ne']
     field_simp [h1px.ne', h1mx.ne']
@@ -1170,7 +1180,8 @@ theorem phiCap_strictMonoOn : StrictMonoOn phiCap (Set.Icc (0 : ℝ) 1) := by
       ring
     rw [hfun]
     exact (continuous_const.add hc1).add hc2
-  refine strictMonoOn_of_hasDerivWithinAt_pos (convex_Icc (0 : ℝ) 1) hcont.continuousOn ?_ ?_
+  refine strictMonoOn_of_hasDerivWithinAt_pos (f' := phiCapDeriv)
+    (convex_Icc (0 : ℝ) 1) hcont.continuousOn ?_ ?_
   · intro x hx
     have hx' : x ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Icc] using hx
     exact (hasDerivAt_phiCap (by linarith [hx'.1]) hx'.2).hasDerivWithinAt
