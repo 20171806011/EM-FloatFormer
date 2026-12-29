@@ -330,8 +330,9 @@ lemma hasCCoverSize_concat (T : LossTable) (a b : ℕ+) (D₁ D₂ : ℚ) {K₁ 
         (by rw [Nat.add_sub_cancel_left]; exact j.2)
         j (Nat.add_sub_cancel_left a.1 j.1)
         (fun t => q ⟨a.1 + t.1, by
-          have ht : t.1 < j.1 := Nat.lt_of_lt_of_eq t.2 (Nat.add_sub_cancel_left a.1 j.1)
-          exact Nat.lt_of_lt_of_eq (Nat.add_lt_add_left (lt_trans ht j.2) a.1)
+          have ht : t.1 ≤ j.1 := Nat.le_of_lt_succ
+            (Nat.lt_of_lt_of_eq t.2 (congrArg (· + 1) (Nat.add_sub_cancel_left a.1 j.1)))
+          exact Nat.lt_of_lt_of_eq (Nat.add_lt_add_left (lt_of_le_of_lt ht j.2) a.1)
             (pnat_add_val a b).symm⟩)
         (fun t =>
             q ⟨a.1 + t.1,
@@ -4406,7 +4407,8 @@ theorem mul_R_1_le_log2_K_C (T : LossTable) (n : ℕ+) (D : ℚ) (hD0 : 0 ≤ D)
                   mul_le_mul_of_nonneg_left
                     (by exact_mod_cast (T.h_bounds (w ⟨0, (1 : ℕ+).2⟩) qi a).2)
                     ((dec_m qi).nonneg a))
-          _ = 1 := by simp only [mul_one, (dec_m qi).sum_one]),
+          _ = 1 := by simp only [mul_one, (dec_m qi).sum_one]
+          _ = ((1 : ℕ+).1 : ℝ) := by rw [pnat_one_val, Nat.cast_one]),
       dec1, fun w q => ?_⟩
     have hsum1 :
         ∑ j : Fin (1 : ℕ+).1, ∑ a : Fin T.A, (dec1 q j).probs a * (T.c (w j) (q j) a : ℝ) =
@@ -4454,6 +4456,7 @@ theorem mul_R_1_le_log2_K_C (T : LossTable) (n : ℕ+) (D : ℚ) (hD0 : 0 ≤ D)
       rw [hqi_eq]
       congr 1
       funext a
+      congr 1
       dsimp [dec_m]
       refine congrArg (fun fn => (dec_of (enc u) i fn).probs a) (funext fun j => ?_)
       by_cases hj : j.1 < i.1
@@ -4713,7 +4716,7 @@ theorem mul_R_1_le_log2_K_C (T : LossTable) (n : ℕ+) (D : ℚ) (hD0 : 0 ≤ D)
             · exact ite_eq_left_iff.mpr (fun h => (h ⟨rfl, hc.1, hc.2⟩).elim)
             · intro w' _ hw'
               exact ite_eq_right_iff.mpr (fun h =>
-                (hw' (funext (fun t => by rw [fin_pnat_one_eq_zero t]; exact h.1))).elim)
+                (hw' (funext (fun t => by rw [fin_pnat_one_eq_zero t]; exact h.1.symm))).elim)
             · intro hmem; exact (hmem (Finset.mem_univ _)).elim
           · have hnot' : ¬ (enc u' = enc u ∧ ∀ j : Fin n.1, j.1 < i.1 → u' j = u j) := by
               rintro ⟨h1, h2⟩
@@ -5068,8 +5071,12 @@ theorem V_b_supermultiplicative (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤
             rw [Finset.sum_eq_single ⟨0, (1 : ℕ+).2⟩]
             · congr 1
               funext x
-              rw [Fintype.sum_equiv e1 _ (fun y => if y = x then
-                ∑ u : Word T.X b.1, if u i = y then μ u else 0 else 0) (fun _ => rfl)]
+              dsimp [μ1]
+              rw [Fintype.sum_equiv e1
+                (fun w => if w ⟨0, (1 : ℕ+).2⟩ = x then
+                  ∑ u : Word T.X b.1, if u i = w ⟨0, (1 : ℕ+).2⟩ then μ u else 0 else 0)
+                (fun y => if y = x then ∑ u : Word T.X b.1, if u i = y then μ u else 0 else 0)
+                (fun _ => rfl)]
               simp
             · intro j _ hj; exact (hj (fin_pnat_one_eq_zero j)).elim
             · intro hm; exact (hm (Finset.mem_univ _)).elim
@@ -5089,11 +5096,10 @@ theorem V_b_supermultiplicative (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤
               _ = ∑ u : Word T.X b.1, μ u * (yvec i).1 (fun _ => u i) := by
                     refine Finset.sum_congr rfl (fun u _ => ?_)
                     rw [Finset.sum_eq_single (fun _ => u i)]
-                    · simp
+                    · exact ite_eq_left_iff.mpr (fun h => (h rfl).elim)
                     · intro w _ hw
-                      have hne : u i ≠ w ⟨0, (1 : ℕ+).2⟩ := fun h =>
-                        hw (funext (fun t => by rw [fin_pnat_one_eq_zero t, h]))
-                      simp [hne]
+                      exact ite_eq_right_iff.mpr (fun h =>
+                        (hw (funext (fun t => by rw [fin_pnat_one_eq_zero t]; exact h))).elim)
                     · intro hm; exact (hm (Finset.mem_univ _)).elim
           linarith
         calc
@@ -5313,7 +5319,7 @@ theorem exists_finite_channel_le_R_b (T : LossTable) (b : ℕ+) {D δ : ℚ}
         s * (c₁ * cost W₁ + c₂ * cost W₂ - (b.1 : ℝ) * (D' : ℝ)) =
           c₁ * (s * (cost W₁ - (b.1 : ℝ) * (D' : ℝ))) +
             c₂ * (s * (cost W₂ - (b.1 : ℝ) * (D' : ℝ))) := by
-      rw [hD_eq]
+      conv_lhs => rw [hD_eq]
       ring
     rw [hlin]
     linarith [hI]
@@ -5326,7 +5332,7 @@ theorem exists_finite_channel_le_R_b (T : LossTable) (b : ℕ+) {D δ : ℚ}
     dsimp [L]
     have hm_eq : mutualInfo P W = c₁ * mutualInfo P W + c₂ * mutualInfo P W := by
       rw [← add_mul, hsum, one_mul]
-    rw [hm_eq]
+    conv_rhs => rw [hm_eq]
     ring
   obtain ⟨WStar, hWStar, sStar, hsStar, hsaddle⟩ :=
     Sion.exists_isSaddlePointOn hW_ne hW_conv hW_compact hL_lsc hL_qconv
@@ -5339,7 +5345,13 @@ theorem exists_finite_channel_le_R_b (T : LossTable) (b : ℕ+) {D δ : ℚ}
         if y = ⟨fun v => if v = u then (0 : ℝ) else (b.1 : ℝ), hF_spike u⟩ then 1 else 0 := by
       funext y
       dsimp [W₀]
-      simp only [Subtype.ext_iff]
+      by_cases hy : y.1 = (fun v => if v = u then (0 : ℝ) else (b.1 : ℝ))
+      · have hsub : y = ⟨fun v => if v = u then (0 : ℝ) else (b.1 : ℝ), hF_spike u⟩ :=
+          Subtype.ext hy
+        simp [hy, hsub]
+      · have hsub : y ≠ ⟨fun v => if v = u then (0 : ℝ) else (b.1 : ℝ), hF_spike u⟩ :=
+          fun h => hy (congrArg Subtype.val h)
+        simp [hy, hsub]
     rw [heq]
     exact isProbDist_dirac _
   have hcost_W₀ : cost W₀ = 0 := by
@@ -5411,7 +5423,7 @@ theorem exists_finite_channel_le_R_b (T : LossTable) (b : ℕ+) {D δ : ℚ}
     rw [hH_eq]
     have hcard := shannonEntropy_le_log2_card hP
     have hcard_eq : log2 (Fintype.card (Word T.X b.1) : ℝ) = (b.1 : ℝ) * log2 (T.X : ℝ) := by
-      rw [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow]
+      rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, Nat.cast_pow]
       unfold log2
       rw [Real.log_pow, mul_div_assoc]
     rwa [hcard_eq] at hcard
@@ -5564,7 +5576,7 @@ theorem exists_finite_channel_le_R_b (T : LossTable) (b : ℕ+) {D δ : ℚ}
           -log2 (Z_g u) - sStar * (∑ y : F_sub, W_g u y * y.1 u)
               = -(∑ y : F_sub, W_g u y) * log2 (Z_g u) -
                   ∑ y : F_sub, W_g u y * (sStar * y.1 u) := by
-                rw [← neg_mul, (hW_g u).2, neg_one_mul, Finset.mul_sum]
+                rw [(hW_g u).2, neg_one_mul, Finset.mul_sum]
                 congr 1
                 refine Finset.sum_congr rfl (fun y _ => by ring)
           _ = ∑ y : F_sub, (-W_g u y * (sStar * y.1 u) - W_g u y * log2 (Z_g u)) := by
@@ -5797,7 +5809,7 @@ private lemma multinomial_rec {α : Type*} [Fintype α] [DecidableEq α]
         have hrest : ∑ b ∈ Finset.univ.erase a, Function.update c a (c a - 1) b =
             ∑ b ∈ Finset.univ.erase a, c b :=
           Finset.sum_congr rfl (fun b hb =>
-            Function.update_of_ne (Finset.mem_erase.mp hb).1)
+            Function.update_of_ne (Finset.mem_erase.mp hb).1 (c a - 1) c)
         rw [Function.update_self, hrest]
         omega
       rw [hP_split, mul_assoc, Nat.multinomial_spec, hsum_upd]
@@ -5893,11 +5905,11 @@ private lemma card_hasCount_eq_multinomial {N : ℕ} {α : Type*} [Fintype α] [
                 (Finset.univ.filter (fun j : Fin N => Fin.init z j = b)).map Fin.castSuccEmb ∪
                 (if a = b then {Fin.last N} else ∅) := by
             ext j
-            simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
-              Finset.mem_map, Fin.coe_castSuccEmb, Fin.init_def]
+            simp only [Finset.mem_union, Finset.mem_map, Fin.coe_castSuccEmb]
             by_cases hj : j = Fin.last N
             · subst hj
-              simp only [hz_last]
+              rw [Finset.mem_filter]
+              simp only [Finset.mem_univ, true_and, hz_last]
               constructor
               · intro hab
                 right
@@ -5912,14 +5924,19 @@ private lemma card_hasCount_eq_multinomial {N : ℕ} {α : Type*} [Fintype α] [
                 Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp j.2) (fun h => hj (Fin.ext h))
               let j' : Fin N := ⟨j.1, hj_lt⟩
               have hj_eq : Fin.castSucc j' = j := Fin.ext rfl
-              rw [← hj_eq]
+              rw [← hj_eq, Finset.mem_filter]
+              simp only [Finset.mem_univ, true_and]
               constructor
               · intro hj'
                 left
-                exact ⟨j', hj', rfl⟩
+                refine ⟨j', Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, rfl⟩
+                rw [Fin.init_def]
+                exact hj'
               · rintro (⟨k', hk', hjk⟩ | hjmem)
                 · have : k' = j' := Fin.castSucc_injective N hjk
-                  rwa [← this]
+                  rw [← this]
+                  have hk'' := (Finset.mem_filter.mp hk').2
+                  rwa [Fin.init_def] at hk''
                 · by_cases hab : a = b
                   · simp only [hab, ↓reduceIte, Finset.mem_singleton] at hjmem
                     have hj'_lt := j'.2
@@ -5959,7 +5976,7 @@ private lemma card_hasCount_eq_multinomial {N : ℕ} {α : Type*} [Fintype α] [
       · intro z' hz'
         have hz'_cnt := (Finset.mem_filter.mp hz').2
         refine ⟨Fin.snoc z' a, Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr
-          ⟨Finset.mem_univ _, fun b => ?_⟩, Fin.snoc_last a z'⟩, Fin.init_snoc a z'⟩
+          ⟨Finset.mem_univ _, fun b => ?_⟩, Fin.snoc_last⟩, Fin.init_snoc⟩
         have hsplit_cnt : countCoord (Fin.snoc z' a) b =
             countCoord z' b + (if a = b then 1 else 0) := by
           dsimp [countCoord]
@@ -6311,7 +6328,7 @@ private lemma prob_type_lower_bound {α : Type*} [Fintype α]
         (Nat.multinomial Finset.univ c : ℝ) * (∏ a : α, (q a) ^ (c a)) := by
     intro c' hc'
     exact multinomial_mode_max c hc c' (Finset.mem_piAntidiag.mp hc').1
-  have hsum_le : (1 : ℝ) ≤ ((Finset.univ.piAntidiag N).card : ℝ) *
+  have hsum_le : (1 : ℝ) ≤ (((Finset.univ : Finset α).piAntidiag N).card : ℝ) *
       ((Nat.multinomial Finset.univ c : ℝ) * (∏ a : α, (q a) ^ (c a))) := by
     rw [h1]
     calc
@@ -6354,7 +6371,7 @@ private lemma mul_log_diff_le {x y h : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1)
     |x * Real.log x - y * Real.log y| ≤ 2 * Real.sqrt h + h := by
   wlog hle : x ≤ y generalizing x y
   · rw [abs_sub_comm] at hxy ⊢
-    exact this hy0 hy1 hx0 hx1 hh0 _hh1 (by rw [abs_sub_comm]; exact hxy) (le_of_not_ge hle)
+    exact this hy0 hy1 hx0 hx1 (by rw [abs_sub_comm]; exact hxy) (le_of_not_ge hle)
   have hyx : y - x ≤ h := by
     have := abs_sub_le_iff.mp hxy
     linarith
@@ -6480,28 +6497,31 @@ private lemma prod_apply_eq_prod_pow_countCoord {N : ℕ} {α : Type*} [Fintype 
             (Finset.univ.filter (fun j : Fin N => Fin.init z j = a)).map Fin.castSuccEmb ∪
             (if z (Fin.last N) = a then {Fin.last N} else ∅) := by
         ext j
-        simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
-          Finset.mem_map, Fin.coe_castSuccEmb, Fin.init_def]
+        simp only [Finset.mem_union, Finset.mem_map, Fin.coe_castSuccEmb]
         by_cases hj : j = Fin.last N
         · subst hj
+          rw [Finset.mem_filter]
+          simp only [Finset.mem_univ, true_and]
           by_cases hz : z (Fin.last N) = a
           · simp [hz]
           · simp [hz]
-            intro j' _ hlast
-            have hj'_lt := j'.2
-            exact absurd (congrArg Fin.val hlast) (by simp; omega)
         · have hj_lt : j.1 < N :=
             Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp j.2) (fun h => hj (Fin.ext h))
           let j' : Fin N := ⟨j.1, hj_lt⟩
           have hj_eq : Fin.castSucc j' = j := Fin.ext rfl
-          rw [← hj_eq]
+          rw [← hj_eq, Finset.mem_filter]
+          simp only [Finset.mem_univ, true_and]
           constructor
           · intro hj'
             left
-            exact ⟨j', hj', rfl⟩
+            refine ⟨j', Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩, rfl⟩
+            rw [Fin.init_def]
+            exact hj'
           · rintro (⟨k', hk', hjk⟩ | hjmem)
             · have : k' = j' := Fin.castSucc_injective N hjk
-              rwa [← this]
+              rw [← this]
+              have hk'' := (Finset.mem_filter.mp hk').2
+              rwa [Fin.init_def] at hk''
             · by_cases hz : z (Fin.last N) = a
               · simp only [hz, ↓reduceIte, Finset.mem_singleton] at hjmem
                 have hj'_lt := j'.2
@@ -6546,61 +6566,65 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
     intro ε hε
     -- Choose `δ > 0` with `3 * δ < D` so `R_b T b (D - 2*δ) ≤ R_b T b D + (b * ε) / 3`
     have hlogX_nn : 0 ≤ log2 (T.X : ℝ) := log2_nonneg (by exact_mod_cast T.hX)
-    let n_δ : ℕ := Nat.ceil (12 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((b.1 : ℝ) * ε)) + 1
-    let δ : ℚ := D / ((n_δ : ℚ) + 4)
-    have hn_pos : (0 : ℚ) < (n_δ : ℚ) + 4 := by positivity
-    have hδ_pos : 0 < δ := div_pos hD_pos hn_pos
-    have hδ3 : 3 * δ < D := by
-      dsimp [δ]
-      rw [mul_div_assoc', div_lt_iff₀ hn_pos]
-      have h1 : (1 : ℚ) ≤ (n_δ : ℚ) := by exact_mod_cast Nat.succ_pos _
-      nlinarith
-    have hR_cont : R_b T b (D - 2 * δ) ≤ R_b T b D + ((b.1 : ℝ) * ε) / 3 := by
-      have hD2_pos : 0 < D - 2 * δ := by linarith
-      have h1 := R_b_continuous_pos T b hD2_pos (by linarith)
-      have hD2_ge : (D : ℝ) / 2 ≤ ((D - 2 * δ : ℚ) : ℝ) := by
+    obtain ⟨δ, hδ_pos, hδ3, hR_cont⟩ : ∃ δ : ℚ,
+        0 < δ ∧ 3 * δ < D ∧ R_b T b (D - 2 * δ) ≤ R_b T b D + ((b.1 : ℝ) * ε) / 3 := by
+      let n_δ : ℕ := Nat.ceil (12 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((b.1 : ℝ) * ε)) + 1
+      let δ : ℚ := D / ((n_δ : ℚ) + 4)
+      have hn_pos : (0 : ℚ) < (n_δ : ℚ) + 4 := by positivity
+      have hδ_pos : 0 < δ := div_pos hD_pos hn_pos
+      have hδ3 : 3 * δ < D := by
         dsimp [δ]
-        push_cast
-        have hn1 : (4 : ℝ) ≤ (n_δ : ℝ) + 4 := by linarith
-        have hn_posR : 0 < (n_δ : ℝ) + 4 := by linarith
-        have h2d : 2 * ((D : ℝ) / ((n_δ : ℝ) + 4)) ≤ (D : ℝ) / 2 := by
-          rw [mul_div_assoc', div_le_div_iff₀ hn_posR (by norm_num)]
-          nlinarith [Rat.cast_pos.mpr hD_pos]
-        linarith
-      have hdiff_eq : (D : ℝ) - ((D - 2 * δ : ℚ) : ℝ) = 2 * (δ : ℝ) := by push_cast; ring
-      rw [hdiff_eq] at h1
-      have hslack_le :
-          ((b.1 : ℝ) * log2 (T.X : ℝ) / ((D - 2 * δ : ℚ) : ℝ)) * (2 * (δ : ℝ)) ≤
-            ((b.1 : ℝ) * ε) / 3 := by
-        have hD_posR : (0 : ℝ) < (D : ℝ) := Rat.cast_pos.mpr hD_pos
-        have hD2_posR : (0 : ℝ) < ((D - 2 * δ : ℚ) : ℝ) := Rat.cast_pos.mpr hD2_pos
-        have hinv_le : 1 / ((D - 2 * δ : ℚ) : ℝ) ≤ 2 / (D : ℝ) := by
-          rw [div_le_div_iff₀ hD2_posR hD_posR]
+        rw [mul_div_assoc', div_lt_iff₀ hn_pos]
+        have h1 : (1 : ℚ) ≤ (n_δ : ℚ) := by exact_mod_cast Nat.succ_pos _
+        nlinarith
+      have hR_cont : R_b T b (D - 2 * δ) ≤ R_b T b D + ((b.1 : ℝ) * ε) / 3 := by
+        have hD2_pos : 0 < D - 2 * δ := by linarith
+        have h1 := R_b_continuous_pos T b (D₂ := D) hD2_pos (by linarith)
+        have hD2_ge : (D : ℝ) / 2 ≤ ((D - 2 * δ : ℚ) : ℝ) := by
+          dsimp [δ]
+          push_cast
+          have hn1 : (4 : ℝ) ≤ (n_δ : ℝ) + 4 := by linarith
+          have hn_posR : 0 < (n_δ : ℝ) + 4 := by linarith
+          have h2d : 2 * ((D : ℝ) / ((n_δ : ℝ) + 4)) ≤ (D : ℝ) / 2 := by
+            rw [mul_div_assoc', div_le_div_iff₀ hn_posR (by norm_num)]
+            nlinarith [Rat.cast_pos.mpr hD_pos]
           linarith
-        have hnum_nn : 0 ≤ (b.1 : ℝ) * log2 (T.X : ℝ) * (2 * (δ : ℝ)) :=
-          mul_nonneg (mul_nonneg hb_pos.le hlogX_nn)
-              (mul_nonneg zero_le_two (Rat.cast_nonneg.mpr hδ_pos.le))
-        calc
-          ((b.1 : ℝ) * log2 (T.X : ℝ) / ((D - 2 * δ : ℚ) : ℝ)) * (2 * (δ : ℝ))
-              = (b.1 : ℝ) * log2 (T.X : ℝ) * (2 * (δ : ℝ)) * (1 / ((D - 2 * δ : ℚ) : ℝ)) := by ring
-          _ ≤ (b.1 : ℝ) * log2 (T.X : ℝ) * (2 * (δ : ℝ)) * (2 / (D : ℝ)) :=
-              mul_le_mul_of_nonneg_left hinv_le hnum_nn
-          _ = 4 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((n_δ : ℝ) + 4) := by
-              dsimp [δ]
-              push_cast
-              field [hD_posR.ne']
-          _ ≤ ((b.1 : ℝ) * ε) / 3 := by
-              have hbe_pos : 0 < (b.1 : ℝ) * ε := mul_pos hb_pos hε
-              have hn_ge : 12 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((b.1 : ℝ) * ε) ≤ (n_δ : ℝ) + 4 := by
-                have hc := Nat.le_ceil (12 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((b.1 : ℝ) * ε))
-                have hn_eq : (n_δ : ℝ) =
-                    (Nat.ceil (12 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((b.1 : ℝ) * ε)) : ℝ) + 1 := by
-                  dsimp [n_δ]; push_cast; rfl
+        have hdiff_eq : (D : ℝ) - ((D - 2 * δ : ℚ) : ℝ) = 2 * (δ : ℝ) := by push_cast; ring
+        rw [hdiff_eq] at h1
+        have hslack_le :
+            ((b.1 : ℝ) * log2 (T.X : ℝ) / ((D - 2 * δ : ℚ) : ℝ)) * (2 * (δ : ℝ)) ≤
+              ((b.1 : ℝ) * ε) / 3 := by
+          have hD_posR : (0 : ℝ) < (D : ℝ) := Rat.cast_pos.mpr hD_pos
+          have hD2_posR : (0 : ℝ) < ((D - 2 * δ : ℚ) : ℝ) := Rat.cast_pos.mpr hD2_pos
+          have hinv_le : 1 / ((D - 2 * δ : ℚ) : ℝ) ≤ 2 / (D : ℝ) := by
+            rw [div_le_div_iff₀ hD2_posR hD_posR]
+            linarith
+          have hnum_nn : 0 ≤ (b.1 : ℝ) * log2 (T.X : ℝ) * (2 * (δ : ℝ)) :=
+            mul_nonneg (mul_nonneg hb_pos.le hlogX_nn)
+                (mul_nonneg zero_le_two (Rat.cast_nonneg.mpr hδ_pos.le))
+          calc
+            ((b.1 : ℝ) * log2 (T.X : ℝ) / ((D - 2 * δ : ℚ) : ℝ)) * (2 * (δ : ℝ))
+                = (b.1 : ℝ) * log2 (T.X : ℝ) * (2 * (δ : ℝ)) * (1 / ((D - 2 * δ : ℚ) : ℝ)) := by
+                  ring
+            _ ≤ (b.1 : ℝ) * log2 (T.X : ℝ) * (2 * (δ : ℝ)) * (2 / (D : ℝ)) :=
+                mul_le_mul_of_nonneg_left hinv_le hnum_nn
+            _ = 4 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((n_δ : ℝ) + 4) := by
+                dsimp [δ]
+                push_cast
+                field [hD_posR.ne']
+            _ ≤ ((b.1 : ℝ) * ε) / 3 := by
+                have hbe_pos : 0 < (b.1 : ℝ) * ε := mul_pos hb_pos hε
+                have hn_ge : 12 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((b.1 : ℝ) * ε) ≤ (n_δ : ℝ) + 4 := by
+                  have hc := Nat.le_ceil (12 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((b.1 : ℝ) * ε))
+                  have hn_eq : (n_δ : ℝ) =
+                      (Nat.ceil (12 * (b.1 : ℝ) * log2 (T.X : ℝ) / ((b.1 : ℝ) * ε)) : ℝ) + 1 := by
+                    dsimp [n_δ]; push_cast; rfl
+                  linarith
+                rw [div_le_div_iff₀ (by positivity : (0 : ℝ) < (n_δ : ℝ) + 4) (by norm_num)]
+                rw [div_le_iff₀ hbe_pos] at hn_ge
                 linarith
-              rw [div_le_div_iff₀ (by positivity : (0 : ℝ) < (n_δ : ℝ) + 4) (by norm_num)]
-              rw [div_le_iff₀ hbe_pos] at hn_ge
-              linarith
-      linarith
+        linarith
+      exact ⟨δ, hδ_pos, hδ3, hR_cont⟩
     -- Finite net `F` of `upperVectorSet T b` at scale `b * δ`
     obtain ⟨F, hF_up, hF_spike, hF_net⟩ :=
       exists_finite_upperVector_net T b (mul_pos hb_pos (Rat.cast_pos.mpr hδ_pos))
@@ -6626,110 +6650,120 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
         dsimp [W_card]
         exact_mod_cast Nat.succ_le_of_lt (Fintype.card_pos (α := Word T.X b.1))
       linarith [Real.log_nonneg h1]
-    let M_lin : ℝ := 2 * (A_lin + 2) / ((((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ))) * Real.log 2)
-    let k_nat : ℕ := max k_round (Nat.ceil (M_lin ^ 2) + 1)
-    have hk_pos : 0 < k_nat := lt_of_lt_of_le (Nat.succ_pos _) (le_max_right _ _)
-    let k : ℕ+ := ⟨k_nat, hk_pos⟩
-    have hk_ge_round : (k_round : ℝ) ≤ (k.1 : ℝ) := by exact_mod_cast le_max_left _ _
-    have h_k_log_div : log2 ((k.1 : ℝ) * A_lin + 2) / (k.1 : ℝ) ≤
-        ((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ)) := by
-      have hM_lt_sqrt : M_lin < Real.sqrt (k.1 : ℝ) := by
-        refine Real.lt_sqrt_of_sq_lt ?_
-        have h1 : (Nat.ceil (M_lin ^ 2) + 1 : ℕ) ≤ k.1 := le_max_right _ _
-        have h1R : (Nat.ceil (M_lin ^ 2) : ℝ) + 1 ≤ (k.1 : ℝ) := by exact_mod_cast h1
-        linarith [Nat.le_ceil (M_lin ^ 2)]
-      have hn_ge1 : (1 : ℝ) ≤ (k.1 : ℝ) := by exact_mod_cast hk_pos
-      have hsqrt_pos : 0 < Real.sqrt (k.1 : ℝ) := Real.sqrt_pos.mpr (by linarith)
-      have harg_pos : 0 < (k.1 : ℝ) * A_lin + 2 := by
-        linarith [mul_nonneg (by linarith : (0 : ℝ) ≤ k.1) hAlin_nn]
-      have hlog_sqrt : Real.log ((k.1 : ℝ) * A_lin + 2) ≤
-          2 * Real.sqrt ((k.1 : ℝ) * A_lin + 2) := by
-        have hsq : Real.log ((k.1 : ℝ) * A_lin + 2) =
-            2 * Real.log (Real.sqrt ((k.1 : ℝ) * A_lin + 2)) := by
-          conv_lhs => rw [← Real.mul_self_sqrt harg_pos.le]
-          rw [Real.log_mul (Real.sqrt_pos.mpr harg_pos).ne' (Real.sqrt_pos.mpr harg_pos).ne']
-          ring
-        have hle := le_trans (Real.log_le_sub_one_of_pos (Real.sqrt_pos.mpr harg_pos)) (by linarith)
-        linarith
-      have hsqrt_bound : Real.sqrt ((k.1 : ℝ) * A_lin + 2) ≤ Real.sqrt (k.1 : ℝ) * (A_lin + 2) := by
-        have h1 : (k.1 : ℝ) * A_lin + 2 ≤ (k.1 : ℝ) * (A_lin + 2) ^ 2 := by
-          have h2_le : (2 : ℝ) ≤ (k.1 : ℝ) * 2 := le_mul_of_one_le_left (by norm_num) hn_ge1
-          have hsq : A_lin + 2 ≤ (A_lin + 2) ^ 2 := by nlinarith
+    obtain ⟨k, hk_posR, hFk_le1, hround_err, h_k_log_div⟩ :
+        ∃ k : ℕ+,
+          (0 : ℝ) < (k.1 : ℝ) ∧
+          F_card / (k.1 : ℝ) ≤ 1 ∧
+          3 * C_ent * Real.sqrt (F_card / (k.1 : ℝ)) ≤ ((b.1 : ℝ) * ε) / 3 ∧
+          log2 ((k.1 : ℝ) * A_lin + 2) / (k.1 : ℝ) ≤ ((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ)) := by
+      let M_lin : ℝ := 2 * (A_lin + 2) / ((((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ))) * Real.log 2)
+      let k_nat : ℕ := max k_round (Nat.ceil (M_lin ^ 2) + 1)
+      have hk_pos : 0 < k_nat := lt_of_lt_of_le (Nat.succ_pos _) (le_max_right _ _)
+      let k : ℕ+ := ⟨k_nat, hk_pos⟩
+      have hk_ge_round : (k_round : ℝ) ≤ (k.1 : ℝ) := by exact_mod_cast le_max_left _ _
+      have h_k_log_div : log2 ((k.1 : ℝ) * A_lin + 2) / (k.1 : ℝ) ≤
+          ((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ)) := by
+        have hM_lt_sqrt : M_lin < Real.sqrt (k.1 : ℝ) := by
+          refine Real.lt_sqrt_of_sq_lt ?_
+          have h1 : (Nat.ceil (M_lin ^ 2) + 1 : ℕ) ≤ k.1 := le_max_right _ _
+          have h1R : (Nat.ceil (M_lin ^ 2) : ℝ) + 1 ≤ (k.1 : ℝ) := by exact_mod_cast h1
+          linarith [Nat.le_ceil (M_lin ^ 2)]
+        have hn_ge1 : (1 : ℝ) ≤ (k.1 : ℝ) := by exact_mod_cast hk_pos
+        have hsqrt_pos : 0 < Real.sqrt (k.1 : ℝ) := Real.sqrt_pos.mpr (by linarith)
+        have harg_pos : 0 < (k.1 : ℝ) * A_lin + 2 := by
+          linarith [mul_nonneg (by linarith : (0 : ℝ) ≤ k.1) hAlin_nn]
+        have hlog_sqrt : Real.log ((k.1 : ℝ) * A_lin + 2) ≤
+            2 * Real.sqrt ((k.1 : ℝ) * A_lin + 2) := by
+          have hsq : Real.log ((k.1 : ℝ) * A_lin + 2) =
+              2 * Real.log (Real.sqrt ((k.1 : ℝ) * A_lin + 2)) := by
+            conv_lhs => rw [← Real.mul_self_sqrt harg_pos.le]
+            rw [Real.log_mul (Real.sqrt_pos.mpr harg_pos).ne' (Real.sqrt_pos.mpr harg_pos).ne']
+            ring
+          have hle : Real.log (Real.sqrt ((k.1 : ℝ) * A_lin + 2)) ≤
+              Real.sqrt ((k.1 : ℝ) * A_lin + 2) :=
+            le_trans (Real.log_le_sub_one_of_pos (Real.sqrt_pos.mpr harg_pos)) (by linarith)
+          linarith
+        have hsqrt_bound :
+            Real.sqrt ((k.1 : ℝ) * A_lin + 2) ≤ Real.sqrt (k.1 : ℝ) * (A_lin + 2) := by
+          have h1 : (k.1 : ℝ) * A_lin + 2 ≤ (k.1 : ℝ) * (A_lin + 2) ^ 2 := by
+            have h2_le : (2 : ℝ) ≤ (k.1 : ℝ) * 2 := le_mul_of_one_le_left (by norm_num) hn_ge1
+            have hsq : A_lin + 2 ≤ (A_lin + 2) ^ 2 := by nlinarith
+            calc
+              (k.1 : ℝ) * A_lin + 2 ≤ (k.1 : ℝ) * A_lin + (k.1 : ℝ) * 2 := by linarith
+              _ = (k.1 : ℝ) * (A_lin + 2) := by ring
+              _ ≤ (k.1 : ℝ) * (A_lin + 2) ^ 2 := mul_le_mul_of_nonneg_left hsq (by linarith)
           calc
-            (k.1 : ℝ) * A_lin + 2 ≤ (k.1 : ℝ) * A_lin + (k.1 : ℝ) * 2 := by linarith
-            _ = (k.1 : ℝ) * (A_lin + 2) := by ring
-            _ ≤ (k.1 : ℝ) * (A_lin + 2) ^ 2 := mul_le_mul_of_nonneg_left hsq (by linarith)
-        calc
-          Real.sqrt ((k.1 : ℝ) * A_lin + 2) ≤ Real.sqrt ((k.1 : ℝ) * (A_lin + 2) ^ 2) :=
-            Real.sqrt_le_sqrt h1
-          _ = Real.sqrt (k.1 : ℝ) * (A_lin + 2) := by
-            rw [Real.sqrt_mul (by linarith), Real.sqrt_sq (by linarith)]
-      have hdiv_sqrt : Real.sqrt (k.1 : ℝ) / (k.1 : ℝ) = 1 / Real.sqrt (k.1 : ℝ) := by
-        have hk_eq : (k.1 : ℝ) = Real.sqrt (k.1 : ℝ) * Real.sqrt (k.1 : ℝ) :=
-          (Real.mul_self_sqrt (by positivity)).symm
-        conv_lhs => arg 2; rw [hk_eq]
-        field [hsqrt_pos.ne']
-      have hε3_pos : 0 < ((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ)) := by positivity
-      have hM_pos : 0 < M_lin :=
-          div_pos (mul_pos zero_lt_two (by linarith)) (mul_pos hε3_pos log_two_pos)
-      have hlog_div : Real.log ((k.1 : ℝ) * A_lin + 2) / (k.1 : ℝ) ≤
-          (((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ))) * Real.log 2 := by
-        calc
-          Real.log ((k.1 : ℝ) * A_lin + 2) / (k.1 : ℝ)
-              ≤ (2 * Real.sqrt ((k.1 : ℝ) * A_lin + 2)) / (k.1 : ℝ) :=
-                div_le_div_of_nonneg_right hlog_sqrt (by linarith)
-          _ ≤ (2 * (Real.sqrt (k.1 : ℝ) * (A_lin + 2))) / (k.1 : ℝ) :=
-                div_le_div_of_nonneg_right (by linarith) (by linarith)
-          _ = 2 * (A_lin + 2) / Real.sqrt (k.1 : ℝ) := by
-                have heq :
-                    2 * (Real.sqrt (k.1 : ℝ) * (A_lin + 2)) / (k.1 : ℝ) =
-                      2 * (A_lin + 2) * (Real.sqrt (k.1 : ℝ) / (k.1 : ℝ)) := by ring
-                rw [heq, hdiv_sqrt]
-                ring
-          _ ≤ 2 * (A_lin + 2) / M_lin :=
-              div_le_div_of_nonneg_left (by linarith) hM_pos hM_lt_sqrt.le
-          _ = (((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ))) * Real.log 2 := by
-                dsimp [M_lin]
-                have hden_ne : ((((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ))) * Real.log 2) ≠ 0 :=
-                  (mul_pos hε3_pos log_two_pos).ne'
-                have hA2_ne : A_lin + 2 ≠ 0 := by linarith
-                field_simp [hden_ne, hA2_ne]
-      unfold log2
-      rw [div_div, div_le_iff₀ (mul_pos log_two_pos (by linarith : (0 : ℝ) < k.1))]
-      rw [div_le_iff₀ (by linarith : (0 : ℝ) < k.1)] at hlog_div
-      linarith
-    have hk_posR : (0 : ℝ) < (k.1 : ℝ) := Nat.cast_pos.mpr k.2
-    have hFk_le1 : F_card / (k.1 : ℝ) ≤ 1 := by
-      have hceil : F_card ≤ (k.1 : ℝ) := by
-        have h1 : F_card ≤ max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2) :=
-            le_max_left _ _
-        have h2 : max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2) ≤ (k_round : ℝ) := by
-          dsimp [k_round]
-          push_cast
-          linarith [Nat.le_ceil (max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2))]
+            Real.sqrt ((k.1 : ℝ) * A_lin + 2) ≤ Real.sqrt ((k.1 : ℝ) * (A_lin + 2) ^ 2) :=
+              Real.sqrt_le_sqrt h1
+            _ = Real.sqrt (k.1 : ℝ) * (A_lin + 2) := by
+              rw [Real.sqrt_mul (by linarith), Real.sqrt_sq (by linarith)]
+        have hdiv_sqrt : Real.sqrt (k.1 : ℝ) / (k.1 : ℝ) = 1 / Real.sqrt (k.1 : ℝ) := by
+          have hk_eq : (k.1 : ℝ) = Real.sqrt (k.1 : ℝ) * Real.sqrt (k.1 : ℝ) :=
+            (Real.mul_self_sqrt (by positivity)).symm
+          conv_lhs => arg 2; rw [hk_eq]
+          field [hsqrt_pos.ne']
+        have hε3_pos : 0 < ((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ)) := by positivity
+        have hM_pos : 0 < M_lin :=
+            div_pos (mul_pos zero_lt_two (by linarith)) (mul_pos hε3_pos log_two_pos)
+        have hlog_div : Real.log ((k.1 : ℝ) * A_lin + 2) / (k.1 : ℝ) ≤
+            (((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ))) * Real.log 2 := by
+          calc
+            Real.log ((k.1 : ℝ) * A_lin + 2) / (k.1 : ℝ)
+                ≤ (2 * Real.sqrt ((k.1 : ℝ) * A_lin + 2)) / (k.1 : ℝ) :=
+                  div_le_div_of_nonneg_right hlog_sqrt (by linarith)
+            _ ≤ (2 * (Real.sqrt (k.1 : ℝ) * (A_lin + 2))) / (k.1 : ℝ) :=
+                  div_le_div_of_nonneg_right (by linarith) (by linarith)
+            _ = 2 * (A_lin + 2) / Real.sqrt (k.1 : ℝ) := by
+                  have heq :
+                      2 * (Real.sqrt (k.1 : ℝ) * (A_lin + 2)) / (k.1 : ℝ) =
+                        2 * (A_lin + 2) * (Real.sqrt (k.1 : ℝ) / (k.1 : ℝ)) := by ring
+                  rw [heq, hdiv_sqrt]
+                  ring
+            _ ≤ 2 * (A_lin + 2) / M_lin :=
+                div_le_div_of_nonneg_left (by linarith) hM_pos hM_lt_sqrt.le
+            _ = (((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ))) * Real.log 2 := by
+                  dsimp [M_lin]
+                  have hden_ne : ((((b.1 : ℝ) * ε) / (3 * (Exp_poly : ℝ))) * Real.log 2) ≠ 0 :=
+                    (mul_pos hε3_pos log_two_pos).ne'
+                  have hA2_ne : A_lin + 2 ≠ 0 := by linarith
+                  field_simp [hden_ne, hA2_ne]
+        unfold log2
+        rw [div_div, div_le_iff₀ (mul_pos log_two_pos (by linarith : (0 : ℝ) < k.1))]
+        rw [div_le_iff₀ (by linarith : (0 : ℝ) < k.1)] at hlog_div
         linarith
-      exact (div_le_one hk_posR).mpr hceil
-    have hround_err : 3 * C_ent * Real.sqrt (F_card / (k.1 : ℝ)) ≤ ((b.1 : ℝ) * ε) / 3 := by
-      have hceil : 81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2 ≤ (k.1 : ℝ) := by
-        have h1 : 81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2 ≤
-            max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2) := le_max_right _ _
-        have h2 : max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2) ≤ (k_round : ℝ) := by
-          dsimp [k_round]
-          push_cast
-          linarith [Nat.le_ceil (max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2))]
+      have hk_posR : (0 : ℝ) < (k.1 : ℝ) := Nat.cast_pos.mpr k.2
+      have hFk_le1 : F_card / (k.1 : ℝ) ≤ 1 := by
+        have hceil : F_card ≤ (k.1 : ℝ) := by
+          have h1 : F_card ≤ max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2) :=
+              le_max_left _ _
+          have h2 : max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2) ≤ (k_round : ℝ) := by
+            dsimp [k_round]
+            push_cast
+            linarith [Nat.le_ceil (max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2))]
+          linarith
+        exact (div_le_one hk_posR).mpr hceil
+      have hround_err : 3 * C_ent * Real.sqrt (F_card / (k.1 : ℝ)) ≤ ((b.1 : ℝ) * ε) / 3 := by
+        have hceil : 81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2 ≤ (k.1 : ℝ) := by
+          have h1 : 81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2 ≤
+              max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2) := le_max_right _ _
+          have h2 : max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2) ≤ (k_round : ℝ) := by
+            dsimp [k_round]
+            push_cast
+            linarith [Nat.le_ceil (max F_card (81 * C_ent ^ 2 * F_card / ((b.1 : ℝ) * ε) ^ 2))]
+          linarith
+        have hbe_pos : 0 < (b.1 : ℝ) * ε := mul_pos hb_pos hε
+        have hsq_le : F_card / (k.1 : ℝ) ≤ (((b.1 : ℝ) * ε) / (9 * C_ent)) ^ 2 := by
+          rw [div_pow, div_le_div_iff₀ hk_posR (by positivity)]
+          rw [div_le_iff₀ (by positivity : (0 : ℝ) < ((b.1 : ℝ) * ε) ^ 2)] at hceil
+          nlinarith
+        have hsqrt_le := Real.sqrt_le_sqrt hsq_le
+        rw [Real.sqrt_sq (by positivity)] at hsqrt_le
+        have hmul := mul_le_mul_of_nonneg_left hsqrt_le (by positivity : 0 ≤ 3 * C_ent)
+        have heq : 3 * C_ent * (((b.1 : ℝ) * ε) / (9 * C_ent)) = ((b.1 : ℝ) * ε) / 3 := by
+          field_simp [hCent_pos.ne']
+          ring
         linarith
-      have hbe_pos : 0 < (b.1 : ℝ) * ε := mul_pos hb_pos hε
-      have hsq_le : F_card / (k.1 : ℝ) ≤ (((b.1 : ℝ) * ε) / (9 * C_ent)) ^ 2 := by
-        rw [div_pow, div_le_div_iff₀ hk_posR (by positivity)]
-        rw [div_le_iff₀ (by positivity : (0 : ℝ) < ((b.1 : ℝ) * ε) ^ 2)] at hceil
-        nlinarith
-      have hsqrt_le := Real.sqrt_le_sqrt hsq_le
-      rw [Real.sqrt_sq (by positivity)] at hsqrt_le
-      have hmul := mul_le_mul_of_nonneg_left hsqrt_le (by positivity : 0 ≤ 3 * C_ent)
-      have heq : 3 * C_ent * (((b.1 : ℝ) * ε) / (9 * C_ent)) = ((b.1 : ℝ) * ε) / 3 := by
-        field_simp [hCent_pos.ne']
-        ring
-      linarith
+      exact ⟨k, hk_posR, hFk_le1, hround_err, h_k_log_div⟩
     -- For every input type `n` of length `k`, cover `TypeSet n`
     let Types := (Finset.univ : Finset (Word T.X b.1)).piAntidiag k.1
     let TypeSet : (Word T.X b.1 → ℕ) → Finset (Fin k.1 → Word T.X b.1) := fun n =>
@@ -7011,10 +7045,10 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
                 (-∑ u : Word T.X b.1, ∑ y : F_sub, (P u * W u y) * log2 (P u * W u y)) := by
           intro W hW
           have hsub_u : ∑ u : Word T.X b.1, P u * shannonEntropy (W u) =
-              shannonEntropy P - (-∑ u : Word T.X b.1, ∑ y : F_sub,
-                (P u * W u y) * log2 (P u * W u y)) := by
+              (-∑ u : Word T.X b.1, ∑ y : F_sub,
+                (P u * W u y) * log2 (P u * W u y)) - shannonEntropy P := by
             have hpt_u : ∀ u : Word T.X b.1, P u * shannonEntropy (W u) =
-                -P u * log2 (P u) + (-∑ y : F_sub, (P u * W u y) * log2 (P u * W u y)) := by
+                (-∑ y : F_sub, (P u * W u y) * log2 (P u * W u y)) + P u * log2 (P u) := by
               intro u
               by_cases hpu : P u = 0
               · simp [hpu]
@@ -7032,16 +7066,16 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
                       rw [Real.log_mul hpu_pos.ne' hwy_pos.ne']
                       ring
                   simp_rw [hterm]
-                  rw [Finset.sum_add_distrib, ← Finset.sum_mul, (hW u).2, mul_one,
-                    ← Finset.mul_sum]
+                  rw [Finset.sum_add_distrib]
+                  have hs1 : ∑ y : F_sub, (P u * log2 (P u)) * W u y = P u * log2 (P u) := by
+                    rw [← Finset.mul_sum, (hW u).2, mul_one]
+                  have hs2 : ∑ y : F_sub, P u * (W u y * log2 (W u y)) =
+                      P u * ∑ y : F_sub, W u y * log2 (W u y) :=
+                    (Finset.mul_sum _ _ _).symm
+                  rw [hs1, hs2]
                 linarith
             simp_rw [hpt_u]
-            rw [Finset.sum_add_distrib, shannonEntropy_eq_neg_sum]
-            have heq1 : ∑ u : Word T.X b.1, -P u * log2 (P u) =
-                -∑ u : Word T.X b.1, P u * log2 (P u) := by
-              rw [← Finset.sum_neg_distrib]
-              exact Finset.sum_congr rfl (fun u _ => by ring)
-            rw [heq1, Finset.sum_neg_distrib]
+            rw [Finset.sum_add_distrib, shannonEntropy_eq_neg_sum, Finset.sum_neg_distrib]
             ring
           rw [hsub_u]
           ring
@@ -7090,13 +7124,13 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
                 Real.log 2 := by
             unfold log2
             simp_rw [← mul_div_assoc, ← Finset.sum_div]
-            rw [← Finset.sum_sub_distrib]
-            have heq : -(∑ y : F_sub, π_r y * Real.log (π_r y)) / Real.log 2 -
-                -(∑ y : F_sub, π_s y * Real.log (π_s y)) / Real.log 2 =
-                ((∑ y : F_sub, π_s y * Real.log (π_s y)) -
-                  (∑ y : F_sub, π_r y * Real.log (π_r y))) / Real.log 2 := by ring
-            rw [heq, ← Finset.sum_sub_distrib]
-          rw [hsum_eq, abs_div, abs_of_pos log_two_pos]
+            have h_sub :
+                ∑ y : F_sub, (π_s y * Real.log (π_s y) - π_r y * Real.log (π_r y)) =
+                  (∑ y : F_sub, π_s y * Real.log (π_s y)) -
+                    (∑ y : F_sub, π_r y * Real.log (π_r y)) := Finset.sum_sub_distrib
+            rw [h_sub]
+            ring
+          rw [hsum_eq, abs_div, abs_of_pos log_two_pos, div_mul_eq_mul_div]
           refine div_le_div_of_nonneg_right ?_ log_two_pos.le
           calc
             |∑ y : F_sub, (π_s y * Real.log (π_s y) - π_r y * Real.log (π_r y))|
@@ -7127,11 +7161,11 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
             intro u y
             have hm := mul_log_diff_le
               (mul_nonneg (hP_prob.1 u) ((hWr_prob u).1 y))
-              (mul_le_one₀ (isProbDist_le_one hP_prob u) ((hWr_prob u).1 y)
-                (isProbDist_le_one (hWr_prob u) y))
+              (le_trans (mul_le_mul_of_nonneg_right (isProbDist_le_one hP_prob u)
+                ((hWr_prob u).1 y)) (by linarith [isProbDist_le_one (hWr_prob u) y]))
               (mul_nonneg (hP_prob.1 u) ((hWStar u).1 y))
-              (mul_le_one₀ (isProbDist_le_one hP_prob u) ((hWStar u).1 y)
-                (isProbDist_le_one (hWStar u) y))
+              (le_trans (mul_le_mul_of_nonneg_right (isProbDist_le_one hP_prob u)
+                ((hWStar u).1 y)) (by linarith [isProbDist_le_one (hWStar u) y]))
               hhj0 hFk_le1 (hjoint_diff u y)
             linarith
           have hsum_eq :
@@ -7142,21 +7176,18 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
                   (P u * W_round u y) * Real.log (P u * W_round u y))) / Real.log 2 := by
             unfold log2
             simp_rw [← mul_div_assoc, ← Finset.sum_div]
-            have heq :
-                -(∑ u : Word T.X b.1,
-                  ∑ y : F_sub, (P u * W_round u y) * Real.log (P u * W_round u y)) / Real.log 2 -
-                -(∑ u : Word T.X b.1,
-                  ∑ y : F_sub, (P u * WStar u y) * Real.log (P u * WStar u y)) / Real.log 2 =
-                ((∑ u : Word T.X b.1,
-                  ∑ y : F_sub, (P u * WStar u y) * Real.log (P u * WStar u y)) -
-                 (∑ u : Word T.X b.1,
-                  ∑ y : F_sub, (P u * W_round u y) *
-                      Real.log (P u * W_round u y))) / Real.log 2 := by
-              ring
-            rw [heq, ← Finset.sum_sub_distrib]
-            congr 1
-            refine Finset.sum_congr rfl (fun u _ => by rw [← Finset.sum_sub_distrib])
-          rw [hsum_eq, abs_div, abs_of_pos log_two_pos]
+            have h_sub :
+                ∑ u : Word T.X b.1, ∑ y : F_sub,
+                  ((P u * WStar u y) * Real.log (P u * WStar u y) -
+                    (P u * W_round u y) * Real.log (P u * W_round u y)) =
+                (∑ u : Word T.X b.1, ∑ y : F_sub,
+                  (P u * WStar u y) * Real.log (P u * WStar u y)) -
+                (∑ u : Word T.X b.1, ∑ y : F_sub,
+                  (P u * W_round u y) * Real.log (P u * W_round u y)) := by
+              simp_rw [Finset.sum_sub_distrib]
+            rw [h_sub]
+            ring
+          rw [hsum_eq, abs_div, abs_of_pos log_two_pos, div_mul_eq_mul_div]
           refine div_le_div_of_nonneg_right ?_ log_two_pos.le
           calc
             |∑ u : Word T.X b.1, ∑ y : F_sub,
@@ -7277,7 +7308,7 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
                 rw [Finset.mul_sum]
                 refine Finset.sum_congr rfl (fun u _ => ?_)
                 dsimp [P]
-                field_simp [hk_posR.ne']
+                rw [← mul_assoc, mul_div_cancel₀ _ hk_posR.ne']
           _ ≤ (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)) := mul_le_mul_of_nonneg_left hW_cost hk_posR.le
       let p_min : ℝ :=
         (((k.1 : ℝ) + 1) ^ (Fintype.card (Word T.X b.1) * Fintype.card F_sub))⁻¹ *
@@ -7289,13 +7320,14 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
         have h1 : (((k.1 : ℝ) + 1) ^ (Fintype.card (Word T.X b.1) * Fintype.card F_sub))⁻¹ ≤ 1 :=
           inv_le_one_of_one_le₀ (one_le_pow₀ (by linarith))
         have hexp_np : -(k.1 : ℝ) * (R_b T b D + 2 * (((b.1 : ℝ) * ε) / 3)) ≤ 0 := by
-          have hRnn : 0 ≤ R_b T b D := R_b_nonneg T b hD0
+          have hRnn : 0 ≤ R_b T b D := R_b_nonneg T b D hD0
           have hεnn : 0 ≤ 2 * (((b.1 : ℝ) * ε) / 3) := by positivity
           nlinarith
         have h2 : (2 : ℝ) ^ (-(k.1 : ℝ) * (R_b T b D + 2 * (((b.1 : ℝ) * ε) / 3))) ≤ 1 := by
           have hle := Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) hexp_np
           simpa using hle
-        exact mul_le_one₀ h1 (Real.rpow_nonneg (by norm_num) _) h2
+        exact le_trans (mul_le_mul_of_nonneg_right h1 (Real.rpow_nonneg (by norm_num) _))
+          (by linarith)
       have h_cov_prob : ∀ x ∈ TypeSet n, p_min ≤ ∑ z : Fin k.1 →
           F_sub, if covers z x then π z else 0 := by
         intro x hx
@@ -7416,7 +7448,7 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
         let p_W : ℝ := ∏ u : Word T.X b.1, ∏ y : F_sub, (W_round u y) ^ (c u y)
         let p_π : ℝ := ∏ y : F_sub, (π_r y) ^ (m y)
         have hp_π_eq : p_π = (2 : ℝ) ^ (-(k.1 : ℝ) * shannonEntropy π_r) := by
-          have h1 := prod_prob_pow_eq_rpow_entropy hk_pos m hm_sum
+          have h1 := prod_prob_pow_eq_rpow_entropy k.2 m hm_sum
           have h2 : p_π = ∏ y : F_sub, ((m y : ℝ) / (k.1 : ℝ)) ^ (m y) :=
             Finset.prod_congr rfl (fun y _ => by rw [hπ_r_eq y])
           have h3 : (fun y : F_sub => (m y : ℝ) / (k.1 : ℝ)) = π_r :=
@@ -7477,7 +7509,7 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
             rw [(Finset.mem_filter.mp hz).2 y]
           calc
             (Z_m.card : ℝ) * p_π = ∑ z ∈ Z_m, (∏ j : Fin k.1, π_r (z j)) := by
-                  rw [← Finset.sum_const, nsmul_eq_mul]
+                  rw [← nsmul_eq_mul, ← Finset.sum_const]
                   symm
                   exact Finset.sum_congr rfl hterm_eq
             _ ≤ ∑ z : Fin k.1 → F_sub, ∏ j : Fin k.1, π_r (z j) := by
@@ -7487,7 +7519,8 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
             _ = 1 := by simp [hπ_r_prob.2]
         have hZinv_ge : p_π ≤ (Z_m.card : ℝ)⁻¹ := by
           have hZmR : (0 : ℝ) < (Z_m.card : ℝ) := Nat.cast_pos.mpr hZm_pos
-          rwa [le_inv_iff₀ hZmR, mul_comm]
+          rw [← one_div, le_div_iff₀ hZmR, mul_comm]
+          exact hZm_bound
         have hCov_lower :
             (((k.1 : ℝ) + 1) ^ (Fintype.card (Word T.X b.1) * Fintype.card F_sub))⁻¹ ≤
               (Cov_x.card : ℝ) * p_W := by
@@ -7537,7 +7570,7 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
           calc
             (((k.1 : ℝ) + 1) ^ (Fintype.card (Word T.X b.1) * Fintype.card F_sub))⁻¹
                 = ∏ _u : Word T.X b.1, (((k.1 : ℝ) + 1) ^ Fintype.card F_sub)⁻¹ := by
-                  simp [inv_pow, Finset.prod_const, pow_mul]
+                  rw [Finset.prod_const, Finset.card_univ, ← inv_pow, ← pow_mul, mul_comm]
             _ ≤ ∏ u : Word T.X b.1,
                   ((Nat.multinomial Finset.univ (c u) : ℝ) * ∏ y : F_sub,
                       (W_round u y) ^ (c u y)) :=
@@ -7648,7 +7681,7 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
         one_le_pow₀ (by linarith)
       have h2 : (1 : ℝ) ≤ (2 : ℝ) ^ ((k.1 : ℝ) * (R_b T b D + 2 * (((b.1 : ℝ) * ε) / 3))) := by
         have hexp_nn : 0 ≤ (k.1 : ℝ) * (R_b T b D + 2 * (((b.1 : ℝ) * ε) / 3)) := by
-          have hRnn := R_b_nonneg T b hD0
+          have hRnn := R_b_nonneg T b D hD0
           positivity
         have hle := Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) hexp_nn
         simpa using hle
@@ -7939,7 +7972,7 @@ private lemma mul_log2_fracCover_le_R_b_zero (T : LossTable) (b : ℕ+) :
     have hn_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     have hC_le : C_b T b (n : ℝ) ≤ R_b T b 0 := by
       have h1 := le_csSup (R_b_set_bddAbove T b le_rfl) ⟨(n : ℝ), hn_nn, rfl⟩
-      simpa using h1
+      simpa only [Rat.cast_zero, mul_zero, sub_zero] using h1
     have hV_pos : 0 < V_b T b (n : ℝ) := V_b_pos T b hn_nn
     have h2_le_V : (2 : ℝ) ^ (-R_b T b 0) ≤ V_b T b (n : ℝ) := by
       have hlog : -R_b T b 0 ≤ log2 (V_b T b (n : ℝ)) := by
@@ -8029,7 +8062,7 @@ private lemma mul_log2_fracCover_le_R_b_zero (T : LossTable) (b : ℕ+) :
           rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2)]
           refine Real.exp_le_exp.mpr ?_
           have hmul : -(φ m : ℝ) * l_seq (φ m) u ≤ -(φ m : ℝ) * (l_inf u / 2) := by
-            nlinarith [Nat.cast_nonneg (φ m) : (0 : ℝ) ≤ (φ m : ℝ)]
+            nlinarith [(Nat.cast_nonneg (φ m) : (0 : ℝ) ≤ (φ m : ℝ))]
           have hmul2 := mul_le_mul_of_nonneg_right hmul log_two_pos.le
           linarith
         simpa using (tendsto_const_nhds (x := μ u)).mul h_rpow_tend
@@ -8142,7 +8175,7 @@ theorem operational_bridge_R_C_eq_R_L_eq_R_1 (T : LossTable) (D : ℚ) (hD0 : 0 
     R_J T D hD0 = ⨅ b : ℕ+, R_b T b D / (b.1 : ℝ) := by
   let _ := hD1
   have hbdd_Rb : BddBelow (Set.range (fun b : ℕ+ => R_b T b D / (b.1 : ℝ))) :=
-    ⟨0, by rintro _ ⟨b, rfl⟩; exact div_nonneg (R_b_nonneg T b hD0) (Nat.cast_nonneg _)⟩
+    ⟨0, by rintro _ ⟨b, rfl⟩; exact div_nonneg (R_b_nonneg T b D hD0) (Nat.cast_nonneg _)⟩
   have hinf_le_RJ : (⨅ b : ℕ+, R_b T b D / (b.1 : ℝ)) ≤ R_J T D hD0 := by
     refine le_ciInf (fun b => ?_)
     have hb_pos : (0 : ℝ) < (b.1 : ℝ) := Nat.cast_pos.mpr b.2
@@ -8219,7 +8252,7 @@ theorem concave_g_implies_additivity (T : LossTable) (D : ℚ) (hD0 : 0 ≤ D) (
     have hL_le_J : K_L T b D hD0 ≤ K_J T b D hD0 := by
       obtain ⟨_hKle, hK1, cov, hcov, hfeas⟩ := K_J_spec T b D hD0
       refine K_L_le_of_hasLCoverSize ⟨hK1, cov, hcov, fun k => (hJ_feas_eq_L (cov k)).mp (hfeas k)⟩
-    omega
+    exact le_antisymm (K_J_le_K_L T b D hD0) hL_le_J
   have hRJ_eq_RL : R_J T D hD0 = R_L T D hD0 := by
     unfold R_J R_L
     congr 1
@@ -8237,7 +8270,7 @@ theorem concave_g_implies_R_b_additive (T : LossTable) (D : ℚ) (hD0 : 0 ≤ D)
   obtain ⟨hRC_RL, hRL_R1, hRJ_inf⟩ := operational_bridge_R_C_eq_R_L_eq_R_1 T D hD0 hD1
   have hRJ_RC := concave_g_implies_additivity T D hD0 hD1 hg
   have hbdd : BddBelow (Set.range (fun b' : ℕ+ => R_b T b' D / (b'.1 : ℝ))) :=
-    ⟨0, by rintro _ ⟨b', rfl⟩; exact div_nonneg (R_b_nonneg T b' hD0) (Nat.cast_nonneg _)⟩
+    ⟨0, by rintro _ ⟨b', rfl⟩; exact div_nonneg (R_b_nonneg T b' D hD0) (Nat.cast_nonneg _)⟩
   have hR1_le : R_b T 1 D ≤ R_b T b D / (b.1 : ℝ) := by
     have h1 := ciInf_le hbdd b
     linarith [hRJ_RC, hRC_RL, hRL_R1, hRJ_inf]
