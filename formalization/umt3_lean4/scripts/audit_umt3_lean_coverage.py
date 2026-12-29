@@ -129,19 +129,19 @@ def audit_axiom_log(log_path: Path, min_audited: int) -> dict[str, list[str]]:
         raise AssertionError("Compiler warnings detected:\n" + "\n".join(warn_lines))
 
     audited: dict[str, list[str]] = {}
-    for line in log_text.splitlines():
-        s = line.strip()
-        m = re.match(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", s)
-        if m:
-            thm = m.group(1)
-            axs = [x.strip() for x in m.group(2).split(",") if x.strip()]
-            bad = [x for x in axs if x not in ALLOWED_AXIOMS]
-            if bad:
-                raise AssertionError(f"Disallowed axioms {bad} on {thm}")
-            audited[thm] = axs
-        m0 = re.match(r"^'([^']+)' does not depend on any axioms", s)
-        if m0:
-            audited[m0.group(1)] = []
+    for m in re.finditer(
+        r"(?ms)^'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]", log_text
+    ):
+        thm = m.group(1)
+        axs = [x.strip() for x in m.group(2).split(",") if x.strip()]
+        bad = [x for x in axs if x not in ALLOWED_AXIOMS]
+        if bad:
+            raise AssertionError(f"Disallowed axioms {bad} on {thm}")
+        audited[thm] = axs
+    for m0 in re.finditer(
+        r"(?m)^'([^']+)'\s+does not depend on any axioms", log_text
+    ):
+        audited[m0.group(1)] = []
 
     if len(audited) < min_audited:
         raise AssertionError(f"Expected >= {min_audited} audited theorems in log, got {len(audited)}")

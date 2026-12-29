@@ -88,7 +88,8 @@ on Lean's standard kernel axioms `{propext, Classical.choice, Quot.sound}` (or e
 #print axioms UMT3.Ch02.q5_unitary_error_preservation_and_kl_bound
 #print axioms UMT3.Ch02.q5_unitary_raw_adc_leading_slope
 
--- Chapter 3: Gauge, Blind Anchors & Orbit (`G2`, `G2s`, `G3`, `G4` [IMPOSSIBLE], `G5`, `O`, `O3`, `G6`)
+-- Chapter 3: Gauge, Blind Anchors & Orbit
+-- (`G2`, `G2s`, `G3`, `G4` [IMPOSSIBLE], `G5`, `O`, `O3`, `G6`)
 #print axioms UMT3.Ch03.g2_gauge_compose_action
 #print axioms UMT3.Ch03.g2_gauge_nonabelian
 #print axioms UMT3.Ch03.g2_dyadic_phase_lift_bound
@@ -217,7 +218,8 @@ on Lean's standard kernel axioms `{propext, Classical.choice, Quot.sound}` (or e
 #print axioms UMT3.Ch07.i5_cycle_holonomy_linear_solve_iff
 #print axioms UMT3.Ch07.i5_row_selection_conditioning_gap
 
--- Chapter 8: Certificates, Signature & Continuum (`I6`, `I6e`, `H4`, `I7`, `H5`, `I8`, `FINITE` [IMPOSSIBLE])
+-- Chapter 8: Certificates, Signature & Continuum
+-- (`I6`, `I6e`, `H4`, `I7`, `H5`, `I8`, `FINITE` [IMPOSSIBLE])
 #print axioms UMT3.Ch08.i6_intertwiner_kernel_decomposition
 #print axioms UMT3.Ch08.i6_operator_perturbation_and_posteriori_bound
 #print axioms UMT3.Ch08.i6e_traceless_basis_metric_and_opnorm_formula

@@ -61,7 +61,15 @@ jobs:
       - name: Build UMT3 library
         shell: bash
         run: |
-          lake build UMT3
+          lake build UMT3 | tee lake_build_output.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          log = Path('lake_build_output.log').read_text(encoding='utf-8')
+          warns = [l for l in log.splitlines() if re.match(r'^\s*warning:', l)]
+          assert not warns, 'Warnings in lake build UMT3:\n' + '\n'.join(warns)
+          print('lake build UMT3: 0 errors, 0 warnings.')
+          PY
 
       - name: Kernel axiom audit via lake env lean UMT3.lean
         shell: bash
