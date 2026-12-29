@@ -1752,13 +1752,10 @@ private lemma qc4a_ratio_and_dual
     have hm_ub_2m : m + z ≤ 2 * (0.801 : ℝ) := by linarith only [hzm, hm_lt_0801]
     have hβ_le_073 : β ≤ 0.73 := by linarith only [hz_lo, hzm, hm_lt_0801]
     have hξ_bound : ξ ≤ 3 * (0.73 : ℝ) / 4 * e ^ 2 := by
-      have h1 : 3 * e ^ 2 * β / 4 ≤ 3 * e ^ 2 * (0.73 : ℝ) / 4 := by
-        have hm := mul_le_mul_of_nonneg_left hβ_le_073 (mul_nonneg (by norm_num) (sq_nonneg e))
-        have hid1 : (3 * e ^ 2) * β / 4 = 3 * e ^ 2 * β / 4 := by ring
-        have hid2 : (3 * e ^ 2) * (0.73 : ℝ) / 4 = 3 * e ^ 2 * (0.73 : ℝ) / 4 := by ring
-        linarith only [hm, hid1, hid2]
+      have h3e2_nn : 0 ≤ (3 : ℝ) * e ^ 2 := mul_nonneg (by norm_num) (sq_nonneg e)
+      have hm := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hβ_le_073 h3e2_nn) (by norm_num : (0 : ℝ) ≤ 4)
       have hid3 : 3 * e ^ 2 * (0.73 : ℝ) / 4 = 3 * (0.73 : ℝ) / 4 * e ^ 2 := by ring
-      linarith only [hξ_e2, h1, hid3]
+      linarith only [hξ_e2, hm, hid3]
     have hmzξ : (m + z) * ξ ≤ (2 * (0.801 : ℝ)) * (3 * (0.73 : ℝ) / 4 * e ^ 2) :=
       mul_le_mul hm_ub_2m hξ_bound hξ_pos.le (by norm_num)
     have hcoef : (2 * (0.801 : ℝ)) * (3 * (0.73 : ℝ) / 4 * e ^ 2) ≤ 3 * (1 - (0.801 : ℝ) ^ 2) * e ^ 2 := by
@@ -2318,10 +2315,11 @@ theorem qc3b_sqrt_s_contact_bound
       rw [Finset.sum_mul]
     have hrhs : ∑ ω : Ω, dist.prob ω * (2 * (diff ω) ^ 2 + 2 * (max 0 ((if Ac ω = false then m ω else 0) - lam)) ^ 2) =
         2 * E_2 + 2 * ∑ ω, dist.prob ω * (max 0 ((if Ac ω = false then m ω else 0) - lam)) ^ 2 := by
-      have h1 : ∀ ω : Ω, dist.prob ω * (2 * (diff ω) ^ 2 + 2 * (max 0 ((if Ac ω = false then m ω else 0) - lam)) ^ 2) =
-          2 * (dist.prob ω * (diff ω) ^ 2) +
+      dsimp [E_2, diff]
+      have h1 : ∀ ω : Ω, dist.prob ω * (2 * (m ω - if Ac ω = false then z else 0) ^ 2 +
+            2 * (max 0 ((if Ac ω = false then m ω else 0) - lam)) ^ 2) =
+          2 * (dist.prob ω * (m ω - if Ac ω = false then z else 0) ^ 2) +
             2 * (dist.prob ω * (max 0 ((if Ac ω = false then m ω else 0) - lam)) ^ 2) := fun ω => by ring
-      dsimp [E_2]
       simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
     linarith
   exact ⟨ha_le, hdiff_lo, hdiff_cs, hg_le, hv_rad⟩

@@ -4151,10 +4151,10 @@ theorem lh3_saturated_d_plus_1_failure_family :
      let L0 := W * Real.sqrt q
      let L_star := W * 1
      W = 4 / 25 ∧ q = 1 / 4 ∧ L0 = 2 / 25 ∧ L_star = 4 / 25 ∧ L0 < L_star) ∧
-    (∀ (D : ℕ) (hD : 2 ≤ D) (q : ℝ), 0 < q → q < 1 →
+    (∀ (D : ℕ) (_hD : 2 ≤ D) (q : ℝ), 0 < q → q < 1 →
       ∃! t : ℝ, t ∈ Set.Ioo (0 : ℝ) (1 / (D : ℝ)) ∧
         t = (1 - t) ^ 2 / ((D : ℝ) - 1) + q * t / (D : ℝ)) ∧
-    (∀ (D : ℕ) (hD : 2 ≤ D) (q t W : ℝ), 0 < q → q < 1 → 0 < W →
+    (∀ (D : ℕ) (_hD : 2 ≤ D) (q t W : ℝ), 0 < q → q < 1 → 0 < W →
       0 < t → t < 1 / (D : ℝ) → t = (1 - t) ^ 2 / ((D : ℝ) - 1) + q * t / (D : ℝ) →
       let off := (t - 1) / ((D : ℝ) - 1)
       (1 + ((D : ℝ) - 1) * off = t) ∧
@@ -4934,8 +4934,9 @@ lemma lh5_group_embed {n D : ℕ} (I : Finset (Fin n)) (dG off : ℕ)
           left_inv := fun j => by
             dsimp
             apply Subtype.ext
-            exact congr_arg Subtype.val
+            have h := congr_arg (Subtype.val : ↥I → Fin n)
               (e.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩)
+            exact h
           right_inv := fun k => by dsimp; apply Subtype.ext; exact e.apply_symm_apply k.1 }
         _ _ (fun j => ?_)
       have hjI : j.1 ∈ I := (Finset.mem_erase.mp j.2).2
@@ -5195,8 +5196,9 @@ private lemma lh5_case_U_ge_1 {n D : ℕ}
               left_inv := fun j => by
                 dsimp
                 apply Subtype.ext
-                exact congr_arg Subtype.val
+                have h := congr_arg (Subtype.val : ↥H → Fin n)
                   (eH.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩)
+                exact h
               right_inv := fun y => by dsimp; apply Subtype.ext; exact eH.apply_symm_apply y.1 }
             _ _ (fun j => ?_)
           have hjH : j.1 ∈ H := (Finset.mem_erase.mp j.2).2
@@ -5780,11 +5782,10 @@ private lemma lh5_case_bridge {n D : ℕ} (hD : 1 ≤ D) (hDn : D < n)
       · simp only [ite_true, one_mul]
         dsimp [vBridge]
         have hk_m : (eH ⟨j, hi⟩).1 < m := (eH ⟨j, hi⟩).2
-        split_ifs with h_lt
-        · have h_eq : (eH.symm ⟨(eH ⟨j, hi⟩).1, h_lt⟩).1 = j :=
-            congr_arg Subtype.val (eH.symm_apply_apply ⟨j, hi⟩)
-          rw [h_eq]
-        · exact absurd hk_m h_lt
+        split_ifs
+        have h_eq : (eH.symm ⟨(eH ⟨j, hi⟩).1, hk_m⟩).1 = j :=
+          congr_arg Subtype.val (eH.symm_apply_apply ⟨j, hi⟩)
+        rw [h_eq]
       · intro k _ hk
         have hk' : k.1 ≠ (eH ⟨j, hi⟩).1 := fun h => hk (Fin.ext h)
         simp [hk']

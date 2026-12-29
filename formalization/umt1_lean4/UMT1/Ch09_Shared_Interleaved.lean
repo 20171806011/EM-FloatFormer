@@ -1554,14 +1554,14 @@ single-archive protocol (without claiming optimal general comparison constants).
 theorem sc4_four_way_scaling_edit_cone :
     (∀ z m lam : ℝ, (max 0 (z - lam)) ^ 2 ≤ 2 * ((m - z) ^ 2 + (max 0 (m - lam)) ^ 2)) ∧
     (∀ {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
-      (A : Ω → Bool) (m af gf : Ω → ℝ) (lam : ℝ)
-      (hm : ∀ ω, m ω ∈ Set.Icc (0 : ℝ) 1)
-      (hmode : ∀ ω,
+      (A : Ω → Bool) (m af gf : Ω → ℝ) (lam : ℝ),
+      (∀ ω, m ω ∈ Set.Icc (0 : ℝ) 1) →
+      (∀ ω,
         (A ω = false ∧ af ω = m ω ∧ gf ω = (m ω) ^ 2) ∨
-        (A ω = true ∧ m ω ≤ sc1T ∧ af ω = sc1T ∧ gf ω = readGainSq sc1Beta (m ω)))
-      (haf_tgt : sc1X ≤ ∑ ω, dist.prob ω * af ω)
-      (hgf_tgt : sc1U + ∑ ω, dist.prob ω * (if A ω = false then (max 0 (m ω - lam)) ^ 2 else 0) ≤
-        ∑ ω, dist.prob ω * gf ω),
+        (A ω = true ∧ m ω ≤ sc1T ∧ af ω = sc1T ∧ gf ω = readGainSq sc1Beta (m ω))) →
+      (sc1X ≤ ∑ ω, dist.prob ω * af ω) →
+      (sc1U + ∑ ω, dist.prob ω * (if A ω = false then (max 0 (m ω - lam)) ^ 2 else 0) ≤
+        ∑ ω, dist.prob ω * gf ω) →
       let b₀ : ℝ := (1 - 2 * sc1Chi) / 2
       (sc1W / 3) * min b₀ sc1Chi * (max 0 (sc1Z - lam)) ^ 2 ≤
         (∑ ω, dist.prob ω * phiCap (m ω)) - sc1Rc) ∧
@@ -3347,6 +3347,7 @@ theorem fi2b_enlarged_sign_bias_20s
         α * ((if A ω = false then m ω else t + max 0 (m ω - β)) - x) -
         χ * ((if A ω = false then (m ω) ^ 2 else readGainSq β (m ω)) - u)) =
       (∑ ω, dist.prob ω * phiCap (m ω)) - R_c - α * a_plus - χ * g_plus := by
+    dsimp [a_plus, g_plus]
     have hsplit : ∀ ω : Ω, dist.prob ω * (phiCap (m ω) - R_c -
           α * ((if A ω = false then m ω else t + max 0 (m ω - β)) - x) -
           χ * ((if A ω = false then (m ω) ^ 2 else readGainSq β (m ω)) - u)) =
