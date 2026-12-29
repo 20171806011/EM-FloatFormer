@@ -1858,7 +1858,7 @@ theorem m3_hard_row_cover_product_rate {X Q A : Type*}
         refine ⟨fun _ _ => zero_le_one, fun u hu => ?_⟩
         obtain ⟨S, hSC, huS⟩ := hCcov u hu
         have hmem : S ∈ C.filter (fun S => u ∈ S) := Finset.mem_filter.mpr ⟨hSC, huS⟩
-        have hge := Finset.single_le_sum (fun _ _ => zero_le_one) hmem
+        have hge := Finset.single_le_sum (fun _ _ => (zero_le_one : (0 : ℝ) ≤ 1)) hmem
         simpa using hge
       have hyC : IsFracPacking Uall C y := ⟨hy.1, fun S hS => hy.2 S (hCsub hS)⟩
       calc
@@ -3342,7 +3342,7 @@ private lemma bayesSplit_reduce_m_plus_one {T J : Type*} [Fintype T] [Fintype J]
                   (bs.post (eS.symm i).1).prob t := fun i => by
                 dsimp [v]
                 split_ifs with hlt
-                · simp only [Fin.eta, eT.symm_apply_apply]
+                · simp only [eT.symm_apply_apply]
                 · exact absurd (eT t).2 hlt
               simp_rw [hv_t] at hcoord
               rw [hcoord, mul_zero]
@@ -4142,7 +4142,9 @@ theorem dr1a_output_count_m_plus_1_sharp (m : ℕ) (hm : 2 ≤ m) :
         have hpart : (Finset.univ : Finset (Fin (m + 1))) =
             {⟨0, by omega⟩, ⟨1, by omega⟩} ∪ (Finset.univ : Finset (Fin (m + 1))).filter (fun j => 2 ≤ j.1) := by
           ext j; simp only [Finset.mem_univ, Finset.mem_union, Finset.mem_insert,
-            Finset.mem_singleton, Finset.mem_filter, true_and, Fin.ext_iff]; dsimp; omega
+            Finset.mem_singleton, Finset.mem_filter, true_and, Fin.ext_iff]
+          change True ↔ (j.1 = 0 ∨ j.1 = 1) ∨ 2 ≤ j.1
+          omega
         have hdisj : Disjoint ({⟨0, by omega⟩, ⟨1, by omega⟩} : Finset (Fin (m + 1)))
             ((Finset.univ : Finset (Fin (m + 1))).filter (fun j => 2 ≤ j.1)) := by
           rw [Finset.disjoint_left]; intro j hj1 hj2
@@ -4155,7 +4157,9 @@ theorem dr1a_output_count_m_plus_1_sharp (m : ℕ) (hm : 2 ≤ m) :
         have hcomp : (Finset.univ : Finset (Fin (m + 1))).filter (fun j => 2 ≤ j.1) =
             Finset.univ \ {⟨0, by omega⟩, ⟨1, by omega⟩} := by
           ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sdiff,
-            Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff]; omega
+            Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff]
+          change 2 ≤ j.1 ↔ ¬(j.1 = 0 ∨ j.1 = 1)
+          omega
         rw [hcomp, Finset.card_sdiff_of_subset (by intro j _; exact Finset.mem_univ j), Finset.card_univ, Fintype.card_fin,
           Finset.card_pair (fun h => by have := congrArg Fin.val h; dsimp at this; omega)]
         omega
@@ -5150,7 +5154,7 @@ theorem dr2_margin_cell_and_dependence_cuts {T A : Type*} [Fintype T] [Fintype A
             unfold shannonEntropy
             simp_rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
             rw [show (∑ x : T × Z, -(A.prob x * Real.log (A.prob x))) =
-                -∑ x : T × Z, A.prob x * Real.log (A.prob x) from Finset.sum_neg_distrib]
+                -∑ x : T × Z, A.prob x * Real.log (A.prob x) from by rw [Finset.sum_neg_distrib]]
             ring
           have hjensen : ∑ z : Z, (-pZC z * Real.log (pZC z / pZA z) - pZRA z * Real.log (pZRA z / pZA z)) ≤
               binEnt v := by
