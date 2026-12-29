@@ -294,7 +294,7 @@ lemma gsBuild_orthonormal {n : ℕ} (ws : List (Fin n → ℝ)) :
           rw [hscaled, hdot0, mul_zero]
         · intro e he
           rcases List.mem_cons.mp he with rfl | he_prev
-          · rw [normSq_eq_sum_sq]; dsimp only
+          · rw [normSq_eq_sum_sq]
             have hterm : ∀ i : Fin n,
                 (r i / Real.sqrt (normSq r)) ^ 2 = (r i * r i) / normSq r := by
               intro i
@@ -3244,12 +3244,16 @@ theorem sl7_four_cube_three_centers_min_16 :
           intro a ha
           simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and] at ha ⊢
           rcases ha with hd0 | hd1
-          · have hle : hamming4 a c0 = 0 ∨ hamming4 a c1 = 0 ∨ hamming4 a c2 = 0 := by omega
+          · have hd0' : min (hamming4 a c0) (min (hamming4 a c1) (hamming4 a c2)) = 0 :=
+              (Finset.mem_filter.mp hd0).2
+            have hle : hamming4 a c0 = 0 ∨ hamming4 a c1 = 0 ∨ hamming4 a c2 = 0 := by omega
             rcases hle with h | h | h
             · left; exact (hamming4_eq_zero_iff a c0).mp h
             · right; left; exact (hamming4_eq_zero_iff a c1).mp h
             · right; right; left; exact (hamming4_eq_zero_iff a c2).mp h
-          · have hle : hamming4 a c0 = 1 ∨ hamming4 a c1 = 1 ∨ hamming4 a c2 = 1 := by omega
+          · have hd1' : min (hamming4 a c0) (min (hamming4 a c1) (hamming4 a c2)) = 1 :=
+              (Finset.mem_filter.mp hd1).2
+            have hle : hamming4 a c0 = 1 ∨ hamming4 a c1 = 1 ∨ hamming4 a c2 = 1 := by omega
             rcases hle with h | h | h
             · right; right; right; left; exact h
             · right; right; right; right; left; exact h
@@ -3882,7 +3886,7 @@ theorem lh2_frame_ellipsoid_equality_criterion {n D : ℕ}
             intro r
             have hαj : α j ≠ 0 := div_ne_zero (hw_pos j).ne' (ha_pos j).ne'
             rw [Finset.mul_sum]
-            refine Finset.sum_congr rfl (fun c _ => by field_simp [hαj]; ring)
+            refine Finset.sum_congr rfl (fun c _ => by field_simp [hαj])
           have hαj : α j ≠ 0 := div_ne_zero (hw_pos j).ne' (ha_pos j).ne'
           simp_rw [hs, ← Finset.sum_div]
           field_simp [hαj]
@@ -4281,16 +4285,31 @@ theorem lh3_saturated_d_plus_1_failure_family :
     have hsum_rest : ∑ a ∈ Finset.univ.erase a0, (lam a - 1) = 1 - l0 := by
       have hs := Finset.add_sum_erase Finset.univ lam (Finset.mem_univ a0)
       have h1' : ∑ _a ∈ Finset.univ.erase a0, (1 : ℝ) = (D : ℝ) - 1 := by
-        simp [Finset.card_erase_of_mem (Finset.mem_univ a0)]
+        rw [Finset.sum_const, nsmul_eq_mul, mul_one, Finset.card_erase_of_mem (Finset.mem_univ a0),
+          Finset.card_univ, Fintype.card_fin, Nat.cast_sub (by omega : 1 ≤ D), Nat.cast_one]
       rw [Finset.sum_sub_distrib, h1']
       linarith
     have hcs_rest : (1 - l0) ^ 2 ≤ ((D : ℝ) - 1) * ∑ a ∈ Finset.univ.erase a0, (lam a - 1) ^ 2 := by
-      have hcs := sq_sum_le_card_mul_sum_sq (s := Finset.univ.erase a0) (f := fun a => lam a - 1)
-      rw [hsum_rest, Finset.card_erase_of_mem (Finset.mem_univ a0), Finset.card_univ, Fintype.card_fin] at hcs
-      have hcast : ((D - 1 : ℕ) : ℝ) = (D : ℝ) - 1 := by
-        rw [Nat.cast_sub (by omega : 1 ≤ D), Nat.cast_one]
-      rw [hcast] at hcs
-      exact hcs
+      set c := (1 - l0) / ((D : ℝ) - 1)
+      have hnn : 0 ≤ ∑ a ∈ Finset.univ.erase a0, (lam a - 1 - c) ^ 2 :=
+        Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+      have hexp : ∑ a ∈ Finset.univ.erase a0, (lam a - 1 - c) ^ 2 =
+          (∑ a ∈ Finset.univ.erase a0, (lam a - 1) ^ 2) - 2 * c * (∑ a ∈ Finset.univ.erase a0, (lam a - 1)) +
+            (∑ _a ∈ Finset.univ.erase a0, (1 : ℝ)) * c ^ 2 := by
+        have ht : ∀ a : Fin D, (lam a - 1 - c) ^ 2 = (lam a - 1) ^ 2 - 2 * c * (lam a - 1) + c ^ 2 * 1 :=
+          fun a => by ring
+        rw [Finset.sum_congr rfl (fun a _ => ht a), Finset.sum_add_distrib, Finset.sum_sub_distrib,
+          ← Finset.mul_sum, ← Finset.sum_mul]
+      have h1'' : ∑ _a ∈ Finset.univ.erase a0, (1 : ℝ) = (D : ℝ) - 1 := by
+        rw [Finset.sum_const, nsmul_eq_mul, mul_one, Finset.card_erase_of_mem (Finset.mem_univ a0),
+          Finset.card_univ, Fintype.card_fin, Nat.cast_sub (by omega : 1 ≤ D), Nat.cast_one]
+      rw [hexp, hsum_rest, h1''] at hnn
+      have hmul := mul_le_mul_of_nonneg_left hnn hDm1.le
+      have hid : ((D : ℝ) - 1) * ((∑ a ∈ Finset.univ.erase a0, (lam a - 1) ^ 2) -
+            2 * c * (1 - l0) + ((D : ℝ) - 1) * c ^ 2) =
+          ((D : ℝ) - 1) * (∑ a ∈ Finset.univ.erase a0, (lam a - 1) ^ 2) - (1 - l0) ^ 2 := by
+        dsimp [c]; field_simp [hDm1.ne']; ring
+      linarith
     have hsum_sq_ge : (D : ℝ) * (1 - l0) ^ 2 / ((D : ℝ) - 1) ≤ ∑ a : Fin D, (lam a - 1) ^ 2 := by
       have hsplit := Finset.add_sum_erase Finset.univ (fun a : Fin D => (lam a - 1) ^ 2)
         (Finset.mem_univ a0)
@@ -4325,7 +4344,7 @@ theorem lh3_saturated_d_plus_1_failure_family :
       have h2tl0 : 2 * (1 - 1 / (D : ℝ)) < 2 - t - l0 := by linarith
       have hterm1 : 2 / (D : ℝ) < (2 - t - l0) / ((D : ℝ) - 1) := by
         have hid2 : 2 * (1 - 1 / (D : ℝ)) / ((D : ℝ) - 1) = 2 / (D : ℝ) := by
-          field_simp [hD_pos.ne', hDm1.ne']; ring
+          field_simp [hD_pos.ne', hDm1.ne']
         rw [← hid2]; exact div_lt_div_of_pos_right h2tl0 hDm1
       have hterm2 : q / (D : ℝ) < 1 / (D : ℝ) := div_lt_div_of_pos_right hq1 hD_pos
       have hpos_fac : 0 ≤ (2 - t - l0) / ((D : ℝ) - 1) - q / (D : ℝ) := by
@@ -4912,9 +4931,11 @@ lemma lh5_group_embed {n D : ℕ} (I : Finset (Fin n)) (dG off : ℕ)
             ⟨fun h => (Finset.mem_erase.mp k.2).1
               ((e.apply_symm_apply k.1).symm.trans (congr_arg e (Subtype.ext h))),
               (e.symm k.1).2⟩⟩
-          left_inv := fun j => Subtype.ext (congr_arg Subtype.val
-            (e.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩))
-          right_inv := fun k => Subtype.ext (e.apply_symm_apply k.1) }
+          left_inv := fun j => by
+            dsimp
+            exact Subtype.ext (congr_arg Subtype.val
+              (e.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩))
+          right_inv := fun k => by dsimp; exact Subtype.ext (e.apply_symm_apply k.1) }
         _ _ (fun j => ?_)
       have hjI : j.1 ∈ I := (Finset.mem_erase.mp j.2).2
       dsimp [vI, tI, WI]
@@ -5170,9 +5191,11 @@ private lemma lh5_case_U_ge_1 {n D : ℕ}
                 ⟨fun h => (Finset.mem_erase.mp y.2).1
                   ((eH.apply_symm_apply y.1).symm.trans (congr_arg eH (Subtype.ext h))),
                   (eH.symm y.1).2⟩⟩
-              left_inv := fun j => Subtype.ext (congr_arg Subtype.val
-                (eH.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩))
-              right_inv := fun y => Subtype.ext (eH.apply_symm_apply y.1) }
+              left_inv := fun j => by
+                dsimp
+                exact Subtype.ext (congr_arg Subtype.val
+                  (eH.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩))
+              right_inv := fun y => by dsimp; exact Subtype.ext (eH.apply_symm_apply y.1) }
             _ _ (fun j => ?_)
           have hjH : j.1 ∈ H := (Finset.mem_erase.mp j.2).2
           dsimp [v]; rw [dite_eq_left hjH, dite_eq_left hi, dotVec_embedBlock_same]; simp [eH.symm_apply_apply]
@@ -5241,6 +5264,8 @@ private lemma lh5_case_U_ge_1 {n D : ℕ}
             invFun := fun y => (eH.symm y).1
             left_inv := fun j => congr_arg Subtype.val (eH.symm_apply_apply ⟨j, hH_univ ▸ Finset.mem_univ j⟩)
             right_inv := fun y => eH.apply_symm_apply y }
+        change (∑ j ∈ Finset.univ.erase i, (dotVec (vH_loc (equivH j)) (vH_loc (equivH i))) ^ 2) =
+          ∑ y ∈ Finset.univ.erase (equivH i), (dotVec (vH_loc y) (vH_loc (equivH i))) ^ 2
         rw [← Finset.sum_coe_sort (Finset.univ.erase i),
           ← Finset.sum_coe_sort (Finset.univ.erase (equivH i))]
         exact Fintype.sum_equiv
@@ -5501,18 +5526,32 @@ private lemma lh5_case_bridge {n D : ℕ} (hD : 1 ≤ D) (hDn : D < n)
     have h1 : (W i + l) ≠ 0 := (add_pos (hW0 i) hl).ne'
     have h2 : (W i + 4 * l) ≠ 0 := (by linarith [hW0 i] : 0 < W i + 4 * l).ne'
     have h43 : 4 - 3 * (W i / (W i + l)) = (W i + 4 * l) / (W i + l) := by
-      rw [sub_eq_iff_eq_add, div_add_div_same, ← eq_div_iff h1]; ring
+      rw [eq_div_iff h1, sub_mul, div_mul_cancel₀ _ h1]; ring
     rw [h43]
     have hL : W i / (W i + l) - W i / (W i + 4 * l) = 3 * W i * l / ((W i + l) * (W i + 4 * l)) := by
       rw [div_sub_div _ _ h1 h2]; ring
     have h1m : 1 - W i / (W i + l) = l / (W i + l) := by
-      rw [sub_eq_div_iff h1]; ring
+      rw [eq_div_iff h1, sub_mul, one_mul, div_mul_cancel₀ _ h1]; ring
     have hd_ne : (W i + 4 * l) / (W i + l) ≠ 0 := div_ne_zero h2 h1
     have hR' : 3 * (W i / (W i + l)) * (1 - W i / (W i + l)) / ((W i + 4 * l) / (W i + l)) =
         3 * W i * l / ((W i + l) * (W i + 4 * l)) := by
-      rw [h1m, div_eq_iff hd_ne, div_mul_div_comm, mul_assoc, div_mul_div_comm,
-        div_eq_div_iff (mul_ne_zero h1 h1) (mul_ne_zero (mul_ne_zero h1 h2) h1)]
-      ring
+      rw [h1m, div_eq_iff hd_ne]
+      have hc1 : (W i / (W i + l)) * (W i + l) = W i := div_mul_cancel₀ _ h1
+      have hc2 : (l / (W i + l)) * (W i + l) = l := div_mul_cancel₀ _ h1
+      have hc3 : (3 * W i * l / ((W i + l) * (W i + 4 * l))) * ((W i + l) * (W i + 4 * l)) = 3 * W i * l :=
+        div_mul_cancel₀ _ (mul_ne_zero h1 h2)
+      have hc4 : ((W i + 4 * l) / (W i + l)) * (W i + l) = W i + 4 * l := div_mul_cancel₀ _ h1
+      apply mul_right_cancel₀ (mul_ne_zero (mul_ne_zero h1 h1) h2)
+      calc
+        3 * (W i / (W i + l)) * (l / (W i + l)) * ((W i + l) * (W i + l) * (W i + 4 * l))
+            = 3 * ((W i / (W i + l)) * (W i + l)) * ((l / (W i + l)) * (W i + l)) * (W i + 4 * l) := by ring
+        _ = 3 * W i * l * (W i + 4 * l) := by rw [hc1, hc2]
+        _ = 3 * W i * l / ((W i + l) * (W i + 4 * l)) * ((W i + l) * (W i + 4 * l)) * (W i + 4 * l) := by
+            rw [hc3]
+        _ = 3 * W i * l / ((W i + l) * (W i + 4 * l)) * (((W i + 4 * l) / (W i + l)) * (W i + l)) *
+              ((W i + l) * (W i + 4 * l)) := by rw [hc4]
+        _ = 3 * W i * l / ((W i + l) * (W i + 4 * l)) * ((W i + 4 * l) / (W i + l)) *
+              ((W i + l) * (W i + l) * (W i + 4 * l)) := by ring
     rw [hL, hR']
   have hG_bound : ∑ i ∈ G, (1 - p i) < h := by
     have hterm : ∀ i ∈ G, 1 - p i ≤ p i - p' i := by
@@ -5620,12 +5659,12 @@ private lemma lh5_case_bridge {n D : ℕ} (hD : 1 ≤ D) (hDn : D < n)
       have h1 : c ih = 1 / (W ih * invSum) := by dsimp [c]; ring
       rw [h1]
       have hden : R * (h / l) ≤ W ih * invSum :=
-        mul_le_mul hW_gt.le hinv_ge (div_nonneg hh_pos.le hl.le) hR.le
+        mul_le_mul hW_gt.le hinv_ge (div_nonneg hh_pos.le hl.le) (hW0 ih).le
       have hle_div := div_le_div_of_nonneg_left zero_le_one (mul_pos (by linarith) (div_pos hh_pos hl)) hden
       have hid : 1 / (R * (h / l)) = l / (R * h) := by
         field_simp [(by linarith : R ≠ 0), hh_pos.ne', hl.ne']
       linarith
-    · exact div_nonneg hl.le (mul_nonneg hR.le hh_pos.le)
+    · exact div_nonneg hl.le (mul_nonneg (by linarith : 0 ≤ R) hh_pos.le)
   set q := ∑ i ∈ H, W i * c i
   have hq_le : q ≤ (m : ℝ) * l / h := by
     have hid : q = (m : ℝ) / invSum := by
@@ -5690,6 +5729,8 @@ private lemma lh5_case_bridge {n D : ℕ} (hD : 1 ≤ D) (hDn : D < n)
       have hk : k.1.1 < m := (Finset.mem_filter.mp k.2).2
       dsimp [vBridge]; rw [dite_eq_left hk]
       exact Real.sq_sqrt (hc_nn _ (eH.symm _).2)
+    have hsum_c : ∑ x : Fin m, c (eH.symm x).1 = ∑ i : H, c i.1 :=
+      Fintype.sum_equiv eH.symm (fun x => c (eH.symm x).1) (fun i => c i.1) (fun _ => rfl)
     rw [heq_m, hsum_c, Finset.sum_coe_sort H, hc_sum]
   let v : Fin n → Fin D → ℝ := fun i =>
     if hi : i ∈ H then fun k => if k.1 = (eH ⟨i, hi⟩).1 then 1 else 0
@@ -5737,8 +5778,9 @@ private lemma lh5_case_bridge {n D : ℕ} (hD : 1 ≤ D) (hDn : D < n)
       · simp only [ite_true, one_mul]
         dsimp [vBridge]
         have hk_m : (eH ⟨j, hi⟩).1 < m := (eH ⟨j, hi⟩).2
-        rw [dite_eq_left hk_m]
-        congr 1; simp [eH.symm_apply_apply]
+        have h_eq : (eH.symm ⟨(eH ⟨j, hi⟩).1, hk_m⟩).1 = j :=
+          congr_arg Subtype.val (eH.symm_apply_apply ⟨j, hi⟩)
+        rw [dif_pos hk_m, h_eq]
       · intro k _ hk
         have hk' : k.1 ≠ (eH ⟨j, hi⟩).1 := fun h => hk (Fin.ext h)
         simp [hk']
@@ -6037,6 +6079,7 @@ theorem lh5_universal_rank_four_factor_upper {n D : ℕ} (_hD : 1 ≤ D) (hDn : 
       have h2 : (R + l) * l / (1 + l) ≤ 4 * R * l := by
         rw [div_le_iff₀ h1l]
         have hRl : R + l ≤ 4 * R * (1 + l) := by nlinarith only [hR, hl]
+        rw [mul_right_comm (4 * R) l (1 + l)]
         exact mul_le_mul_of_nonneg_right hRl hl.le
       exact le_trans h1 h2
   · have h_not : ¬(R ≤ 4) ∧ ¬(R / 4 ≤ l) ∧ m ≠ 0 := by

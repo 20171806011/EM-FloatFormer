@@ -2192,7 +2192,7 @@ private lemma fw8_root_and_eps_enclosure
   obtain ⟨ln2_lo, ln2_hi⟩ := log_two_fw8_bounds
   obtain ⟨lqz0_lo, lqz0_hi⟩ := log_qz0_fw8_bounds
   obtain ⟨⟨x_t, ⟨hxt_lo, hxt_hi, hxt_eq⟩, _⟩, _⟩ :=
-    fw7b_piecewise_baseline_tangent (t := (2 / 5 : ℝ)) (by norm_num) (by norm_num)
+    fw7b_piecewise_baseline_tangent.{0} (t := (2 / 5 : ℝ)) (by norm_num) (by norm_num)
   let z_lo : ℝ := 716558703073962 / 1000000000000000
   let z_hi : ℝ := 716558703073963 / 1000000000000000
   have hp_lo : (1 + z_lo) ^ 7 * (1 - z_lo) ^ 3 > 1 := by dsimp [z_lo]; norm_num

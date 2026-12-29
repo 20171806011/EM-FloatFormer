@@ -2086,7 +2086,7 @@ theorem um3a_fixed_allocation_tangency_and_e4_coeff :
           have h1m_sq : (1 + margin) ^ 2 ≤ 2 := by nlinarith only [hm0, hm1]
           have hm10_sq : (margin / 10) ^ 2 ≤ margin / 1000 := by
             rw [show (margin / 10) ^ 2 = margin ^ 2 / 100 by ring]
-            linarith only [hm2]
+            linarith only [hm2, hm0]
           have hp1 : (1 + margin) * (margin / 10) ≤ margin * 101 / 1000 := by
             nlinarith only [hm0, hm1]
           have hp2 : (1 + margin) ^ 2 * (margin / 10) ^ 2 ≤ 2 * (margin / 1000) := by
