@@ -94,18 +94,15 @@ jobs:
 
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           audited = {}
-          for line in log.splitlines():
-              s = line.strip()
-              m = re.match(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", s)
-              if m:
-                  thm = m.group(1)
-                  axs = [x.strip() for x in m.group(2).split(',') if x.strip()]
-                  bad = [x for x in axs if x not in allowed]
-                  assert not bad, f'Disallowed axioms {bad} on {thm}'
-                  audited[thm] = axs
-              m0 = re.match(r"^'([^']+)' does not depend on any axioms", s)
-              if m0:
-                  audited[m0.group(1)] = []
+          for m in re.finditer(r"^\s*'([^']+)'\s+depends\s+on\s+axioms:\s*\[([^\]]*)\]", log, flags=re.MULTILINE):
+              thm = m.group(1)
+              body = re.sub(r'\s+', ' ', m.group(2)).strip()
+              axs = [x.strip() for x in body.split(',') if x.strip()]
+              bad = [x for x in axs if x not in allowed]
+              assert not bad, f'Disallowed axioms {bad} on {thm}'
+              audited[thm] = axs
+          for m0 in re.finditer(r"^\s*'([^']+)'\s+does\s+not\s+depend\s+on\s+any\s+axioms", log, flags=re.MULTILINE):
+              audited[m0.group(1)] = []
 
           is_full = Path('R304L2.lean').exists()
           if is_full:
