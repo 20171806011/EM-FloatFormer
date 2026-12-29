@@ -1624,8 +1624,8 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
         · unfold id2C
           rw [intertwines_mat2C_iff]
           dsimp only
-          simp only [map_one, map_zero]
-          refine ⟨?_, ?_, ?_, ?_⟩ <;> (first | rfl | ring!)
+          simp only [map_neg, map_one, map_zero]
+          refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
     · intro _; unfold Traceless2C.q; ring
     · intro e he
       simp only [edges0, List.mem_cons, List.not_mem_nil, or_false] at he
@@ -1634,7 +1634,7 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
           rw [intertwines_mat2C_iff]
           dsimp only
           simp only [map_one, map_zero]
-          refine ⟨?_, ?_, ?_, ?_⟩ <;> (first | rfl | ring!)
+          refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
     · intro hEq
       exact one_ne_zero (congrArg Traceless2C.p (congrFun hEq 0))
     · intro hEq
@@ -1648,18 +1648,18 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
     · unfold id2C
       rw [intertwines_mat2C_iff]
       dsimp only
-      simp only [map_one, map_zero]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> (first | rfl | ring!)
+      simp only [map_neg, map_one, map_zero]
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
     · unfold id2C
       rw [intertwines_mat2C_iff]
       dsimp only
-      simp only [map_one, map_zero]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> (first | rfl | ring!)
+      simp only [map_neg, map_one, map_zero]
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
     · dsimp only [Dε]
       rw [intertwines_mat2C_iff]
       dsimp only
-      simp only [map_one, map_zero]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> (first | rfl | ring!)
+      simp only [map_neg, map_one, map_zero]
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
   · intro T hcomp
     have h01 := hcomp.2 ⟨0, 1, id2C⟩ (by simp [edgesε])
     have h02 := hcomp.2 ⟨0, 2, id2C⟩ (by simp [edgesε])
@@ -1874,6 +1874,153 @@ theorem i10_measured_incompatibility_certificate {n : ℕ} (hn : 0 < n)
   rw [hqsum] at hstrict
   linarith
 
+private lemma odd_cycle_sum9_zero {x1 x2 x3 x4 x5 x6 x7 x8 x9 : ℝ}
+    (h1 : 0 ≤ x1) (h2 : 0 ≤ x2) (h3 : 0 ≤ x3) (h4 : 0 ≤ x4) (h5 : 0 ≤ x5)
+    (h6 : 0 ≤ x6) (h7 : 0 ≤ x7) (h8 : 0 ≤ x8) (h9 : 0 ≤ x9)
+    (hsum : x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 = 0) :
+    x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧ x4 = 0 ∧ x5 = 0 ∧ x6 = 0 ∧ x7 = 0 ∧ x8 = 0 ∧ x9 = 0 := by
+  have hsum2 : ∀ {u v : ℝ}, 0 ≤ u → 0 ≤ v → u + v = 0 → u = 0 ∧ v = 0 :=
+    fun hu hv huv => ⟨le_antisymm (by linarith only [hv, huv]) hu,
+      le_antisymm (by linarith only [hu, huv]) hv⟩
+  have ha12 : 0 ≤ x1 + x2 := add_nonneg h1 h2
+  have ha13 : 0 ≤ x1 + x2 + x3 := add_nonneg ha12 h3
+  have ha14 : 0 ≤ x1 + x2 + x3 + x4 := add_nonneg ha13 h4
+  have ha15 : 0 ≤ x1 + x2 + x3 + x4 + x5 := add_nonneg ha14 h5
+  have ha16 : 0 ≤ x1 + x2 + x3 + x4 + x5 + x6 := add_nonneg ha15 h6
+  have ha17 : 0 ≤ x1 + x2 + x3 + x4 + x5 + x6 + x7 := add_nonneg ha16 h7
+  have ha18 : 0 ≤ x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 := add_nonneg ha17 h8
+  rcases hsum2 ha18 h9 hsum with ⟨s18, r9⟩
+  rcases hsum2 ha17 h8 s18 with ⟨s17, r8⟩
+  rcases hsum2 ha16 h7 s17 with ⟨s16, r7⟩
+  rcases hsum2 ha15 h6 s16 with ⟨s15, r6⟩
+  rcases hsum2 ha14 h5 s15 with ⟨s14, r5⟩
+  rcases hsum2 ha13 h4 s14 with ⟨s13, r4⟩
+  rcases hsum2 ha12 h3 s13 with ⟨s12, r3⟩
+  rcases hsum2 h1 h2 s12 with ⟨r1, r2⟩
+  exact ⟨r1, r2, r3, r4, r5, r6, r7, r8, r9⟩
+
+private noncomputable def oddCycleB1 (p0r b0i c0i p1r b1i c1i p2r b2i c2i : ℝ) : ℝ :=
+  let u0₁ := p0r
+  let ubp₁ := (b0i + c0i) / 2
+  let ubm₁ := (b0i - c0i) / 2
+  let sp₁ := (p1r + p2r) / 2
+  let dp₁ := (p1r - p2r) / 2
+  let sbp₁ := (b1i + b2i + (c1i + c2i)) / 4
+  let sbm₁ := (b1i + b2i - (c1i + c2i)) / 4
+  let dbp₁ := (b1i - b2i + (c1i - c2i)) / 4
+  let dbm₁ := (b1i - b2i - (c1i - c2i)) / 4
+  (25 / 9 : ℝ) * (u0₁ - 36 / 25 * sp₁) ^ 2 +
+  (43 / 9 : ℝ) * (ubp₁ + 36 / 43 * sbp₁) ^ 2 +
+  (25 / 9 : ℝ) * (ubm₁ - 36 / 25 * sbm₁) ^ 2 +
+  (1304 / 225 : ℝ) * (sp₁ - 225 / 163 * dbp₁) ^ 2 +
+  (104 / 9 : ℝ) * (dp₁ - 9 / 13 * sbp₁) ^ 2 +
+  (13424 / 5031 : ℝ) * sbp₁ ^ 2 +
+  (3104 / 225 : ℝ) * sbm₁ ^ 2 +
+  (752 / 1467 : ℝ) * dbp₁ ^ 2 +
+  (32 / 9 : ℝ) * dbm₁ ^ 2
+
+private noncomputable def oddCycleB2 (p0i b0r c0r p1i b1r c1r p2i b2r c2r : ℝ) : ℝ :=
+  let u0₂ := p0i
+  let ubp₂ := (b0r + c0r) / 2
+  let ubm₂ := (b0r - c0r) / 2
+  let sp₂ := (p1i + p2i) / 2
+  let dp₂ := (p1i - p2i) / 2
+  let sbp₂ := (b1r + b2r + (c1r + c2r)) / 4
+  let sbm₂ := (b1r + b2r - (c1r + c2r)) / 4
+  let dbp₂ := (b1r - b2r + (c1r - c2r)) / 4
+  let dbm₂ := (b1r - b2r - (c1r - c2r)) / 4
+  (43 / 9 : ℝ) * (u0₂ + 36 / 43 * sp₂) ^ 2 +
+  (25 / 9 : ℝ) * (ubp₂ - 36 / 25 * sbp₂) ^ 2 +
+  (43 / 9 : ℝ) * (ubm₂ + 36 / 43 * sbm₂) ^ 2 +
+  (3176 / 387 : ℝ) * (sp₂ + 387 / 397 * dbp₂) ^ 2 +
+  (104 / 9 : ℝ) * (dp₂ + 9 / 13 * sbp₂) ^ 2 +
+  (752 / 2925 : ℝ) * sbp₂ ^ 2 +
+  (80 / 387 : ℝ) * sbm₂ ^ 2 +
+  (13424 / 3573 : ℝ) * dbp₂ ^ 2 +
+  (176 / 9 : ℝ) * dbm₂ ^ 2
+
+private lemma odd_cycle_B1_id (p0r b0i c0i p1r b1i c1i p2r b2i c2i : ℝ) :
+    (2 * (p0r - p1r) ^ 2 + (b0i + c1i) ^ 2 + (c0i + b1i) ^ 2) +
+      (2 * (p0r - p2r) ^ 2 + (b0i + c2i) ^ 2 + (c0i + b2i) ^ 2) +
+      ((p1r - b1i - p2r - b2i) ^ 2 + (p1r - b1i + c2i + p2r) ^ 2 +
+        (c1i - p1r - p2r - b2i) ^ 2 + (p1r - c1i - c2i - p2r) ^ 2) -
+      4 * (1 / 6 : ℝ) ^ 2 * (2 * (p0r ^ 2 + p1r ^ 2 + p2r ^ 2) +
+        (b0i ^ 2 + c0i ^ 2 + b1i ^ 2 + c1i ^ 2 + b2i ^ 2 + c2i ^ 2)) -
+      (p0r ^ 2 - b0i * c0i) = oddCycleB1 p0r b0i c0i p1r b1i c1i p2r b2i c2i := by
+  unfold oddCycleB1
+  ring
+
+private lemma odd_cycle_B2_id (p0i b0r c0r p1i b1r c1r p2i b2r c2r : ℝ) :
+    (2 * (p0i + p1i) ^ 2 + (b0r - c1r) ^ 2 + (c0r - b1r) ^ 2) +
+      (2 * (p0i + p2i) ^ 2 + (b0r - c2r) ^ 2 + (c0r - b2r) ^ 2) +
+      ((p1i + b1r + p2i - b2r) ^ 2 + (-p1i - b1r - c2r + p2i) ^ 2 +
+        (c1r + p1i - p2i + b2r) ^ 2 + (c1r + p1i - c2r + p2i) ^ 2) -
+      4 * (1 / 6 : ℝ) ^ 2 * (2 * (p0i ^ 2 + p1i ^ 2 + p2i ^ 2) +
+        (b0r ^ 2 + c0r ^ 2 + b1r ^ 2 + c1r ^ 2 + b2r ^ 2 + c2r ^ 2)) +
+      (p0i ^ 2 - b0r * c0r) = oddCycleB2 p0i b0r c0r p1i b1r c1r p2i b2r c2r := by
+  unfold oddCycleB2
+  ring
+
+private lemma odd_cycle_B1_zero {p0r b0i c0i p1r b1i c1i p2r b2i c2i : ℝ}
+    (hB1z : oddCycleB1 p0r b0i c0i p1r b1i c1i p2r b2i c2i = 0) :
+    p0r = 0 ∧ b0i = 0 ∧ c0i = 0 ∧ p1r = 0 ∧ b1i = 0 ∧ c1i = 0 ∧
+      p2r = 0 ∧ b2i = 0 ∧ c2i = 0 := by
+  unfold oddCycleB1 at hB1z
+  dsimp only at hB1z
+  have hsq_zero : ∀ {c x : ℝ}, 0 < c → c * x ^ 2 = 0 → x = 0 := fun {c x} hc h =>
+    sq_eq_zero_iff.mp ((mul_eq_zero.mp h).resolve_left hc.ne')
+  rcases odd_cycle_sum9_zero
+    (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
+    (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
+    (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
+    (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
+    (mul_nonneg (by norm_num) (sq_nonneg _)) hB1z with
+    ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9⟩
+  have e1 := hsq_zero (by norm_num) t1
+  have e2 := hsq_zero (by norm_num) t2
+  have e3 := hsq_zero (by norm_num) t3
+  have e4 := hsq_zero (by norm_num) t4
+  have e5 := hsq_zero (by norm_num) t5
+  have e6 := hsq_zero (by norm_num) t6
+  have e7 := hsq_zero (by norm_num) t7
+  have e8 := hsq_zero (by norm_num) t8
+  have e9 := hsq_zero (by norm_num) t9
+  exact ⟨by linarith only [e1, e4, e6, e8], by linarith only [e2, e3, e6, e7],
+    by linarith only [e2, e3, e6, e7], by linarith only [e4, e5, e6, e8],
+    by linarith only [e6, e7, e8, e9], by linarith only [e6, e7, e8, e9],
+    by linarith only [e4, e5, e6, e8], by linarith only [e6, e7, e8, e9],
+    by linarith only [e6, e7, e8, e9]⟩
+
+private lemma odd_cycle_B2_zero {p0i b0r c0r p1i b1r c1r p2i b2r c2r : ℝ}
+    (hB2z : oddCycleB2 p0i b0r c0r p1i b1r c1r p2i b2r c2r = 0) :
+    p0i = 0 ∧ b0r = 0 ∧ c0r = 0 ∧ p1i = 0 ∧ b1r = 0 ∧ c1r = 0 ∧
+      p2i = 0 ∧ b2r = 0 ∧ c2r = 0 := by
+  unfold oddCycleB2 at hB2z
+  dsimp only at hB2z
+  have hsq_zero : ∀ {c x : ℝ}, 0 < c → c * x ^ 2 = 0 → x = 0 := fun {c x} hc h =>
+    sq_eq_zero_iff.mp ((mul_eq_zero.mp h).resolve_left hc.ne')
+  rcases odd_cycle_sum9_zero
+    (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
+    (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
+    (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
+    (mul_nonneg (by norm_num) (sq_nonneg _)) (mul_nonneg (by norm_num) (sq_nonneg _))
+    (mul_nonneg (by norm_num) (sq_nonneg _)) hB2z with
+    ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9⟩
+  have e1 := hsq_zero (by norm_num) t1
+  have e2 := hsq_zero (by norm_num) t2
+  have e3 := hsq_zero (by norm_num) t3
+  have e4 := hsq_zero (by norm_num) t4
+  have e5 := hsq_zero (by norm_num) t5
+  have e6 := hsq_zero (by norm_num) t6
+  have e7 := hsq_zero (by norm_num) t7
+  have e8 := hsq_zero (by norm_num) t8
+  have e9 := hsq_zero (by norm_num) t9
+  exact ⟨by linarith only [e1, e4, e6, e8], by linarith only [e2, e3, e6, e7],
+    by linarith only [e2, e3, e6, e7], by linarith only [e4, e5, e6, e8],
+    by linarith only [e6, e7, e8, e9], by linarith only [e6, e7, e8, e9],
+    by linarith only [e4, e5, e6, e8], by linarith only [e6, e7, e8, e9],
+    by linarith only [e6, e7, e8, e9]⟩
+
 /-- **Claim I10 (Concrete Rational Margin Check on Equation 47)**: With `w = (1, 0, 0)` and
 `δ = 1/6`, the odd-cycle obstruction satisfies strict positivity of `(49)`, certifying no
 compatible population inside radius `1/6`. -/
@@ -1915,47 +2062,10 @@ theorem i10_odd_cycle_radius_certificate :
   set b2i := (T 2).b.im
   set c2r := (T 2).c.re
   set c2i := (T 2).c.im
-  -- Decoupled symmetric+difference coordinates for Block 1 (real p, imag b/c) and Block 2
-  set u0₁ := p0r
-  set ubp₁ := (b0i + c0i) / 2
-  set ubm₁ := (b0i - c0i) / 2
-  set sp₁ := (p1r + p2r) / 2
-  set dp₁ := (p1r - p2r) / 2
-  set sbp₁ := (b1i + b2i + (c1i + c2i)) / 4
-  set sbm₁ := (b1i + b2i - (c1i + c2i)) / 4
-  set dbp₁ := (b1i - b2i + (c1i - c2i)) / 4
-  set dbm₁ := (b1i - b2i - (c1i - c2i)) / 4
-  set u0₂ := p0i
-  set ubp₂ := (b0r + c0r) / 2
-  set ubm₂ := (b0r - c0r) / 2
-  set sp₂ := (p1i + p2i) / 2
-  set dp₂ := (p1i - p2i) / 2
-  set sbp₂ := (b1r + b2r + (c1r + c2r)) / 4
-  set sbm₂ := (b1r + b2r - (c1r + c2r)) / 4
-  set dbp₂ := (b1r - b2r + (c1r - c2r)) / 4
-  set dbm₂ := (b1r - b2r - (c1r - c2r)) / 4
-  let B1 : ℝ :=
-    (25 / 9 : ℝ) * (u0₁ - 36 / 25 * sp₁) ^ 2 +
-    (43 / 9 : ℝ) * (ubp₁ + 36 / 43 * sbp₁) ^ 2 +
-    (25 / 9 : ℝ) * (ubm₁ - 36 / 25 * sbm₁) ^ 2 +
-    (1304 / 225 : ℝ) * (sp₁ - 225 / 163 * dbp₁) ^ 2 +
-    (104 / 9 : ℝ) * (dp₁ - 9 / 13 * sbp₁) ^ 2 +
-    (13424 / 5031 : ℝ) * sbp₁ ^ 2 +
-    (3104 / 225 : ℝ) * sbm₁ ^ 2 +
-    (752 / 1467 : ℝ) * dbp₁ ^ 2 +
-    (32 / 9 : ℝ) * dbm₁ ^ 2
-  let B2 : ℝ :=
-    (43 / 9 : ℝ) * (u0₂ + 36 / 43 * sp₂) ^ 2 +
-    (25 / 9 : ℝ) * (ubp₂ - 36 / 25 * sbp₂) ^ 2 +
-    (43 / 9 : ℝ) * (ubm₂ + 36 / 43 * sbm₂) ^ 2 +
-    (3176 / 387 : ℝ) * (sp₂ + 387 / 397 * dbp₂) ^ 2 +
-    (104 / 9 : ℝ) * (dp₂ + 9 / 13 * sbp₂) ^ 2 +
-    (752 / 2925 : ℝ) * sbp₂ ^ 2 +
-    (80 / 387 : ℝ) * sbm₂ ^ 2 +
-    (13424 / 3573 : ℝ) * dbp₂ ^ 2 +
-    (176 / 9 : ℝ) * dbm₂ ^ 2
-  have hB1_nn : 0 ≤ B1 := by dsimp only [B1]; positivity
-  have hB2_nn : 0 ≤ B2 := by dsimp only [B2]; positivity
+  let B1 := oddCycleB1 p0r b0i c0i p1r b1i c1i p2r b2i c2i
+  let B2 := oddCycleB2 p0i b0r c0r p1i b1r c1r p2i b2r c2r
+  have hB1_nn : 0 ≤ B1 := by unfold B1 oddCycleB1; positivity
+  have hB2_nn : 0 ≤ B2 := by unfold B2 oddCycleB2; positivity
   have he01 : frobSq2C (fun i j =>
       cMatMul (T 0).toMat id2C i j - cMatMul id2C (adjoint2C (T 1).toMat) i j) =
       (2 * (p0r - p1r) ^ 2 + (b0i + c1i) ^ 2 + (c0i + b1i) ^ 2) +
@@ -2047,24 +2157,8 @@ theorem i10_odd_cycle_radius_certificate :
     simp only [Complex.add_re, Complex.mul_re, sq]
     dsimp only [p0r, p0i, b0r, b0i, c0r, c0i]
     ring
-  have hB1_eq : (2 * (p0r - p1r) ^ 2 + (b0i + c1i) ^ 2 + (c0i + b1i) ^ 2) +
-      (2 * (p0r - p2r) ^ 2 + (b0i + c2i) ^ 2 + (c0i + b2i) ^ 2) +
-      ((p1r - b1i - p2r - b2i) ^ 2 + (p1r - b1i + c2i + p2r) ^ 2 +
-        (c1i - p1r - p2r - b2i) ^ 2 + (p1r - c1i - c2i - p2r) ^ 2) -
-      4 * (1 / 6 : ℝ) ^ 2 * (2 * (p0r ^ 2 + p1r ^ 2 + p2r ^ 2) +
-        (b0i ^ 2 + c0i ^ 2 + b1i ^ 2 + c1i ^ 2 + b2i ^ 2 + c2i ^ 2)) -
-      (p0r ^ 2 - b0i * c0i) = B1 := by
-    dsimp only [B1, u0₁, ubp₁, ubm₁, sp₁, dp₁, sbp₁, sbm₁, dbp₁, dbm₁]
-    ring
-  have hB2_eq : (2 * (p0i + p1i) ^ 2 + (b0r - c1r) ^ 2 + (c0r - b1r) ^ 2) +
-      (2 * (p0i + p2i) ^ 2 + (b0r - c2r) ^ 2 + (c0r - b2r) ^ 2) +
-      ((p1i + b1r + p2i - b2r) ^ 2 + (-p1i - b1r - c2r + p2i) ^ 2 +
-        (c1r + p1i - p2i + b2r) ^ 2 + (c1r + p1i - c2r + p2i) ^ 2) -
-      4 * (1 / 6 : ℝ) ^ 2 * (2 * (p0i ^ 2 + p1i ^ 2 + p2i ^ 2) +
-        (b0r ^ 2 + c0r ^ 2 + b1r ^ 2 + c1r ^ 2 + b2r ^ 2 + c2r ^ 2)) +
-      (p0i ^ 2 - b0r * c0r) = B2 := by
-    dsimp only [B2, u0₂, ubp₂, ubm₂, sp₂, dp₂, sbp₂, sbm₂, dbp₂, dbm₂]
-    ring
+  have hB1_eq := odd_cycle_B1_id p0r b0i c0i p1r b1i c1i p2r b2i c2i
+  have hB2_eq := odd_cycle_B2_id p0i b0r c0r p1i b1r c1r p2i b2r c2r
   have hid : residualFrobSq edges T - 4 * (1 / 6 : ℝ) ^ 2 * tupleFrobSq T - (T 0).q.re =
       B1 + B2 := by
     unfold residualFrobSq
@@ -2074,116 +2168,11 @@ theorem i10_odd_cycle_radius_certificate :
   rw [hid]
   by_contra hle
   have hzero : B1 = 0 ∧ B2 = 0 := ⟨by linarith, by linarith⟩
-  have hsq_zero : ∀ {c x : ℝ}, 0 < c → c * x ^ 2 = 0 → x = 0 := fun {c x} hc h =>
-    sq_eq_zero_iff.mp ((mul_eq_zero.mp h).resolve_left hc.ne')
-  have hsum2_zero : ∀ {u v : ℝ}, 0 ≤ u → 0 ≤ v → u + v = 0 → u = 0 ∧ v = 0 :=
-    fun hu hv huv => ⟨le_antisymm (by linarith only [hv, huv]) hu,
-      le_antisymm (by linarith only [hu, huv]) hv⟩
-  have hsum9_zero : ∀ {x1 x2 x3 x4 x5 x6 x7 x8 x9 : ℝ},
-      0 ≤ x1 → 0 ≤ x2 → 0 ≤ x3 → 0 ≤ x4 → 0 ≤ x5 → 0 ≤ x6 → 0 ≤ x7 → 0 ≤ x8 → 0 ≤ x9 →
-      x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 + x9 = 0 →
-      x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧ x4 = 0 ∧ x5 = 0 ∧ x6 = 0 ∧ x7 = 0 ∧ x8 = 0 ∧ x9 = 0 := by
-    intro x1 x2 x3 x4 x5 x6 x7 x8 x9 h1 h2 h3 h4 h5 h6 h7 h8 h9 hsum
-    have ha12 : 0 ≤ x1 + x2 := add_nonneg h1 h2
-    have ha13 : 0 ≤ x1 + x2 + x3 := add_nonneg ha12 h3
-    have ha14 : 0 ≤ x1 + x2 + x3 + x4 := add_nonneg ha13 h4
-    have ha15 : 0 ≤ x1 + x2 + x3 + x4 + x5 := add_nonneg ha14 h5
-    have ha16 : 0 ≤ x1 + x2 + x3 + x4 + x5 + x6 := add_nonneg ha15 h6
-    have ha17 : 0 ≤ x1 + x2 + x3 + x4 + x5 + x6 + x7 := add_nonneg ha16 h7
-    have ha18 : 0 ≤ x1 + x2 + x3 + x4 + x5 + x6 + x7 + x8 := add_nonneg ha17 h8
-    rcases hsum2_zero ha18 h9 hsum with ⟨s18, r9⟩
-    rcases hsum2_zero ha17 h8 s18 with ⟨s17, r8⟩
-    rcases hsum2_zero ha16 h7 s17 with ⟨s16, r7⟩
-    rcases hsum2_zero ha15 h6 s16 with ⟨s15, r6⟩
-    rcases hsum2_zero ha14 h5 s15 with ⟨s14, r5⟩
-    rcases hsum2_zero ha13 h4 s14 with ⟨s13, r4⟩
-    rcases hsum2_zero ha12 h3 s13 with ⟨s12, r3⟩
-    rcases hsum2_zero h1 h2 s12 with ⟨r1, r2⟩
-    exact ⟨r1, r2, r3, r4, r5, r6, r7, r8, r9⟩
-  have h1_all : u0₁ = 0 ∧ ubp₁ = 0 ∧ ubm₁ = 0 ∧ sp₁ = 0 ∧ dp₁ = 0 ∧
-      sbp₁ = 0 ∧ sbm₁ = 0 ∧ dbp₁ = 0 ∧ dbm₁ = 0 := by
-    have hB1z : B1 = 0 := hzero.1
-    dsimp only [B1] at hB1z
-    have n1 : 0 ≤ (25 / 9 : ℝ) * (u0₁ - 36 / 25 * sp₁) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n2 : 0 ≤ (43 / 9 : ℝ) * (ubp₁ + 36 / 43 * sbp₁) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n3 : 0 ≤ (25 / 9 : ℝ) * (ubm₁ - 36 / 25 * sbm₁) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n4 : 0 ≤ (1304 / 225 : ℝ) * (sp₁ - 225 / 163 * dbp₁) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n5 : 0 ≤ (104 / 9 : ℝ) * (dp₁ - 9 / 13 * sbp₁) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n6 : 0 ≤ (13424 / 5031 : ℝ) * sbp₁ ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
-    have n7 : 0 ≤ (3104 / 225 : ℝ) * sbm₁ ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
-    have n8 : 0 ≤ (752 / 1467 : ℝ) * dbp₁ ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
-    have n9 : 0 ≤ (32 / 9 : ℝ) * dbm₁ ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
-    rcases hsum9_zero n1 n2 n3 n4 n5 n6 n7 n8 n9 hB1z with ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9⟩
-    have e1 := hsq_zero (by norm_num) t1
-    have e2 := hsq_zero (by norm_num) t2
-    have e3 := hsq_zero (by norm_num) t3
-    have e4 := hsq_zero (by norm_num) t4
-    have e5 := hsq_zero (by norm_num) t5
-    have e6 := hsq_zero (by norm_num) t6
-    have e7 := hsq_zero (by norm_num) t7
-    have e8 := hsq_zero (by norm_num) t8
-    have e9 := hsq_zero (by norm_num) t9
-    exact ⟨by linarith only [e1, e4, e6, e8], by linarith only [e2, e6],
-      by linarith only [e3, e7], by linarith only [e4, e8], by linarith only [e5, e6],
-      e6, e7, e8, e9⟩
-  have h2_all : u0₂ = 0 ∧ ubp₂ = 0 ∧ ubm₂ = 0 ∧ sp₂ = 0 ∧ dp₂ = 0 ∧
-      sbp₂ = 0 ∧ sbm₂ = 0 ∧ dbp₂ = 0 ∧ dbm₂ = 0 := by
-    have hB2z : B2 = 0 := hzero.2
-    dsimp only [B2] at hB2z
-    have n1 : 0 ≤ (43 / 9 : ℝ) * (u0₂ + 36 / 43 * sp₂) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n2 : 0 ≤ (25 / 9 : ℝ) * (ubp₂ - 36 / 25 * sbp₂) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n3 : 0 ≤ (43 / 9 : ℝ) * (ubm₂ + 36 / 43 * sbm₂) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n4 : 0 ≤ (3176 / 387 : ℝ) * (sp₂ + 387 / 397 * dbp₂) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n5 : 0 ≤ (104 / 9 : ℝ) * (dp₂ + 9 / 13 * sbp₂) ^ 2 :=
-      mul_nonneg (by norm_num) (sq_nonneg _)
-    have n6 : 0 ≤ (752 / 2925 : ℝ) * sbp₂ ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
-    have n7 : 0 ≤ (80 / 387 : ℝ) * sbm₂ ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
-    have n8 : 0 ≤ (13424 / 3573 : ℝ) * dbp₂ ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
-    have n9 : 0 ≤ (176 / 9 : ℝ) * dbm₂ ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
-    rcases hsum9_zero n1 n2 n3 n4 n5 n6 n7 n8 n9 hB2z with ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9⟩
-    have e1 := hsq_zero (by norm_num) t1
-    have e2 := hsq_zero (by norm_num) t2
-    have e3 := hsq_zero (by norm_num) t3
-    have e4 := hsq_zero (by norm_num) t4
-    have e5 := hsq_zero (by norm_num) t5
-    have e6 := hsq_zero (by norm_num) t6
-    have e7 := hsq_zero (by norm_num) t7
-    have e8 := hsq_zero (by norm_num) t8
-    have e9 := hsq_zero (by norm_num) t9
-    exact ⟨by linarith only [e1, e4, e6, e8], by linarith only [e2, e6],
-      by linarith only [e3, e7], by linarith only [e4, e8], by linarith only [e5, e6],
-      e6, e7, e8, e9⟩
+  have h1_all := odd_cycle_B1_zero hzero.1
+  have h2_all := odd_cycle_B2_zero hzero.2
   obtain ⟨f, hf⟩ := hnz
-  rcases h1_all with ⟨hp0r, hubp1, hubm1, hsp1, hdp1, hsbp1, hsbm1, hdbp1, hdbm1⟩
-  rcases h2_all with ⟨hp0i, hubp2, hubm2, hsp2, hdp2, hsbp2, hsbm2, hdbp2, hdbm2⟩
-  clear he01 he02 he12 htf hq0re hB1_eq hB2_eq hid hB1_nn hB2_nn hle hzero hsq_zero hsum2_zero
-  have hp0r' : p0r = 0 := hp0r
-  have hp0i' : p0i = 0 := hp0i
-  have hb0r' : b0r = 0 := by linarith only [hubp2, hubm2]
-  have hc0r' : c0r = 0 := by linarith only [hubp2, hubm2]
-  have hb0i' : b0i = 0 := by linarith only [hubp1, hubm1]
-  have hc0i' : c0i = 0 := by linarith only [hubp1, hubm1]
-  have hp1r' : p1r = 0 := by linarith only [hsp1, hdp1]
-  have hp2r' : p2r = 0 := by linarith only [hsp1, hdp1]
-  have hp1i' : p1i = 0 := by linarith only [hsp2, hdp2]
-  have hp2i' : p2i = 0 := by linarith only [hsp2, hdp2]
-  have hb1i' : b1i = 0 := by linarith only [hsbp1, hsbm1, hdbp1, hdbm1]
-  have hb2i' : b2i = 0 := by linarith only [hsbp1, hsbm1, hdbp1, hdbm1]
-  have hc1i' : c1i = 0 := by linarith only [hsbp1, hsbm1, hdbp1, hdbm1]
-  have hc2i' : c2i = 0 := by linarith only [hsbp1, hsbm1, hdbp1, hdbm1]
-  have hb1r' : b1r = 0 := by linarith only [hsbp2, hsbm2, hdbp2, hdbm2]
-  have hb2r' : b2r = 0 := by linarith only [hsbp2, hsbm2, hdbp2, hdbm2]
-  have hc1r' : c1r = 0 := by linarith only [hsbp2, hsbm2, hdbp2, hdbm2]
-  have hc2r' : c2r = 0 := by linarith only [hsbp2, hsbm2, hdbp2, hdbm2]
+  rcases h1_all with ⟨hp0r', hb0i', hc0i', hp1r', hb1i', hc1i', hp2r', hb2i', hc2i'⟩
+  rcases h2_all with ⟨hp0i', hb0r', hc0r', hp1i', hb1r', hc1r', hp2i', hb2r', hc2r'⟩
   rcases f with ⟨_ | _ | _ | k, hk⟩
   · apply hf; ext <;> [exact hp0r'; exact hp0i'; exact hb0r'; exact hb0i';
       exact hc0r'; exact hc0i']
@@ -2399,14 +2388,13 @@ theorem h6_one_port_characterization {n : ℕ} (_hn : 0 < n) :
         linarith
       have hss : starRingEnd ℂ (starRingEnd ℂ zf1) = zf1 :=
         Complex.ext (by simp) (by simp)
-      have h0_eq : ((0 : Fin 2) = 0) = True := eq_true rfl
       have h1_eq : ((1 : Fin 2) = 0) = False := eq_false (by decide)
       refine ⟨1, starRingEnd ℂ zf1, one_ne_zero, ?_, hb_ne, hc_ne, ?_, ?_⟩
       · intro hc0
         exact hzf1_ne ((starRingEnd ℂ).injective (by rw [hc0, map_zero]))
       · rw [vec2C_eq_iff]
         unfold mulVec2C Traceless2C.toMat mat2C
-        simp only [h0_eq, h1_eq, ite_true, ite_false, Fin.isValue]
+        simp only [h1_eq, ite_true, ite_false, Fin.isValue, map_one]
         rw [hpf, hss]
         refine ⟨?_, ?_⟩
         · dsimp only [zf1, d₁]; simp only [mul_one]; field_simp [hb_ne]; ring
@@ -2416,11 +2404,10 @@ theorem h6_one_port_characterization {n : ℕ} (_hn : 0 < n) :
           dsimp only [zf1, d₁]
           simp only [mul_one]
           field_simp [hb_ne]
-          have hI2 : Complex.I ^ 2 = -1 := Complex.I_sq
-          linear_combination (t : ℂ) ^ 2 * hI2
+          ring
       · rw [vec2C_eq_iff]
         unfold mulVec2C Traceless2C.toMat mat2C
-        simp only [h0_eq, h1_eq, ite_true, ite_false, Fin.isValue]
+        simp only [h1_eq, ite_true, ite_false, Fin.isValue]
         rw [hpf, hss]
         dsimp only [d₂]
         rw [one_mul]
@@ -2976,9 +2963,10 @@ theorem i11_caf_tree_identifiable :
         linear_combination -h01_00
       exact mul_left_cancel₀ (mul_ne_zero (by norm_num : (2 : ℂ) ≠ 0) Complex.I_ne_zero) hsub
     have hc_eq : c = 2 * (t : ℂ) := by
-      have hsub : Complex.I * c = 2 * Complex.I * (t : ℂ) := by
-        linear_combination h02_00
-      exact mul_left_cancel₀ Complex.I_ne_zero (by linear_combination hsub)
+      have hT2b : (starRingEnd ℂ) T₂.b = 2 * (t : ℂ) :=
+        mul_left_cancel₀ Complex.I_ne_zero (by linear_combination -h02_00)
+      have hc_T2b : c = (starRingEnd ℂ) T₂.b := by linear_combination h02.2.2.1
+      rw [hc_T2b, hT2b]
     exact ⟨hb_eq, hc_eq⟩
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
   · intro f
@@ -3001,16 +2989,16 @@ theorem i11_caf_tree_identifiable :
       refine ⟨?_, ?_, ?_, ?_⟩
       · ring
       · ring
-      · rw [Complex.I_sq]; ring
-      · rw [Complex.I_sq]; ring
+      · ring
+      · ring
     · unfold Intertwines
       rw [mat2C_eq_iff, hTp0, hTp2]
       dsimp only [L₀₂]
       unfold cMatMul adjoint2C Traceless2C.toMat mat2C
       simp only [Fin.sum_univ_two, Fin.isValue, Complex.conj_I, map_neg, map_one, map_ofNat]
       refine ⟨?_, ?_, ?_, ?_⟩
-      · rw [Complex.I_sq]; ring
-      · rw [Complex.I_sq]; ring
+      · ring
+      · ring
       · ring
       · ring
   · intro f
@@ -3073,7 +3061,7 @@ theorem i11_caf_tree_identifiable :
           linear_combination -hb
         have hc2 : (T 2).c = (s : ℂ) := by
           have hc := congrArg (starRingEnd ℂ) h02.2.1
-          simp only [map_add, map_mul, Complex.conj_ofReal, Complex.conj_I, hss] at hc
+          simp only [map_add, map_mul, map_neg, Complex.conj_ofReal, Complex.conj_I, hss] at hc
           linear_combination -hc
         have hb2 : (T 2).b = 2 * (s : ℂ) := by
           have hb := congrArg (starRingEnd ℂ) h02.2.2.1
@@ -3388,9 +3376,11 @@ theorem i12_quantitative_stability_bounds :
     have hfinal : Real.sqrt ‖lam‖ * ‖z - z₀‖ ≤ A := by
       have hrew : Real.sqrt ‖lam‖ * ‖z - z₀‖ =
           ‖lam‖ * ‖z - z₀‖ * (1 / Real.sqrt ‖lam‖) := by
-        conv_rhs => rw [← hsq]
-        field_simp [hrt_pos.ne']
-        ring
+        calc
+          Real.sqrt ‖lam‖ * ‖z - z₀‖
+              = (Real.sqrt ‖lam‖ * Real.sqrt ‖lam‖) * ‖z - z₀‖ * (1 / Real.sqrt ‖lam‖) := by
+                field_simp [hrt_pos.ne']
+          _ = ‖lam‖ * ‖z - z₀‖ * (1 / Real.sqrt ‖lam‖) := by rw [hsq]
       rw [hrew]
       exact hmul_le
     exact (le_div_iff₀ hrt_pos).mpr (by linarith)
@@ -3499,7 +3489,6 @@ theorem i12_double_root_holder_obstruction :
     unfold hFn
     push_cast
     field_simp [hden_ne1, hden_ne2]
-    ring
   have hdet_pos : ∀ x : ℝ, 0 < 1 - (hFn x) ^ 2 := by
     intro x
     have hc1 := one_le_coshAlg x
@@ -4304,8 +4293,7 @@ theorem i13_frozen_contraction_and_newton {d : ℕ} (Φ : (Fin d → ℝ) → (F
       have hi : |x_alt i - x_star i| ≤ 0 :=
         (abs_coord_le_vecNorm _ i).trans hzero
       exact sub_eq_zero.mp (abs_nonpos_iff.mp hi)
-    · intro x_init hinit
-      intro seq
+    · intro x_init hinit seq
       have hball_seq : ∀ k : ℕ, vecNorm (fun i => seq k i - x₀ i) ≤ r₀ ∧
           vecNorm (fun i => seq k i - x_star i) ≤
             (1 / 2 : ℝ) ^ k * vecNorm (fun i => x_init i - x_star i) := by
@@ -4412,8 +4400,8 @@ theorem i13_escaping_regular_solution_counterexample :
           field_simp [hh_ne]
           rw [Complex.I_sq]
           ring
-        rw [h_term, Complex.I_sq]
-        ring
+        rw [h_term]
+        linear_combination Complex.I_sq
     have heig2 : mulVec2C T2.toMat a2 = a2 := by
       rw [vec2C_eq_iff]
       unfold mulVec2C T2 Traceless2C.toMat a2 mat2C

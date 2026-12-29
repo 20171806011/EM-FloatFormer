@@ -1744,7 +1744,8 @@ lemma i2_nonscalar_similarity_unique_projectors
          repeat (first | rw [cEjj0_00] | rw [cEjj0_01] | rw [cEjj0_10] | rw [cEjj0_11] |
            rw [cEjj1_00] | rw [cEjj1_01] | rw [cEjj1_10] | rw [cEjj1_11]);
          simp only [zero_mul, mul_zero, add_zero, zero_sub, one_mul])
-      all_goals (rw [← hd]; ring)
+      rw [← hd]
+      ring
     have hswap1 : cMatMul U (cMatMul (cEjj 1) (inv2C U)) = cEjj 0 := by
       funext i j
       rw [hUeq]
@@ -1756,7 +1757,8 @@ lemma i2_nonscalar_similarity_unique_projectors
          repeat (first | rw [cEjj0_00] | rw [cEjj0_01] | rw [cEjj0_10] | rw [cEjj0_11] |
            rw [cEjj1_00] | rw [cEjj1_01] | rw [cEjj1_10] | rw [cEjj1_11]);
          simp only [zero_mul, mul_zero, add_zero, zero_add, zero_sub, one_mul])
-      all_goals (rw [← hd]; ring)
+      rw [← hd]
+      ring
     constructor
     · unfold colProj
       rw [hCt_inv, hC_U]
@@ -3838,6 +3840,7 @@ theorem i5_row_selection_conditioning_gap :
     dsimp only [eps]
     have h10C : ‖(10 : ℂ)‖ = 10 := by norm_num
     rw [Complex.normSq_eq_norm_sq, Complex.norm_pow, norm_inv, h10C]
+    norm_num
   · refine ⟨zero_le_one, fun v => ?_⟩
     rw [one_pow, one_mul]
     unfold cSqNorm cMatVec R_good cDiag2
