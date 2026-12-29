@@ -4,12 +4,18 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
 
 if not __debug__ or sys.flags.optimize:
     raise SystemExit("FATAL: Run without Python -O / -OO so all assertions remain active.")
+
+MAX_LEAN_LINE_LEN = 100
+MIN_AXIOMS_STAGE0 = 8
+MIN_AXIOMS_FULL = 60
+MIN_MODULE_AXIOMS_FULL = 3
 
 CHAPTER_MODULES = [
     "Ch01_ModelAndLP",
@@ -43,6 +49,18 @@ FORBIDDEN_LEAN_PATTERNS = [
     ("if_pos", re.compile(r"\bif_pos\b")),
     ("if_neg", re.compile(r"\bif_neg\b")),
     ("True := trivial", re.compile(r"\bTrue\s*:=\s*trivial\b")),
+]
+
+
+LEDGER_REQUIRED_MARKERS = [
+    "[Full General]",
+    "[Core Structural/Conditional Kernel + Exact Witness]",
+    "BCVIIPromise",
+    "Step2ConvexSource",
+    "H = 2L",
+    "Pi^0_2",
+    "fixed_cutpoint_decidable_below_L",
+    "100x30x3",
 ]
 
 
@@ -163,33 +181,147 @@ def resolve_mode(mode_arg: str, umt2_dir: Path) -> str:
     )
 
 
+def mask_lean_strings(stripped_src: str) -> str:
+    """Replace string literal interiors with spaces while preserving line structure."""
+    out: list[str] = []
+    i = 0
+    n = len(stripped_src)
+    in_string = False
+    while i < n:
+        ch = stripped_src[i]
+        if in_string:
+            if ch == "\\" and i + 1 < n:
+                out.append("  ")
+                i += 2
+                continue
+            if ch == '"':
+                in_string = False
+                out.append(ch)
+            else:
+                out.append("\n" if ch == "\n" else " ")
+            i += 1
+            continue
+        if ch == '"':
+            in_string = True
+            out.append(ch)
+            i += 1
+            continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def extract_exported_theorems(stripped_src: str, mod_name: str) -> dict[str, str]:
+    """Extract exported theorem/lemma full names mapped to their source module."""
+    clean = mask_lean_strings(stripped_src)
+    lines = clean.splitlines()
+    stack: list[tuple[str, str | None]] = []
+    exports: dict[str, str] = {}
+
+    ns_re = re.compile(r"^\s*namespace\s+([A-Za-z0-9_'\.]+)\b")
+    sec_re = re.compile(
+        r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:public|private|noncomputable)\s+)*section(?:\s+([A-Za-z0-9_'\.]+))?\b"
+    )
+    end_re = re.compile(r"^\s*end(?:\s+([A-Za-z0-9_'\.]+))?\b")
+    thm_re = re.compile(
+        r"^\s*(?:@\[[^\]]*\]\s*)?(?:(private)\s+)?(?:protected\s+)?(?:theorem|lemma)\s+([A-Za-z0-9_'\.]+)\b"
+    )
+    exp_re = re.compile(r"^\s*export\s+([A-Za-z0-9_'\.]+)\s*\(([^)]+)\)")
+
+    def current_ns() -> str:
+        parts: list[str] = []
+        for kind, val in stack:
+            if kind == "ns" and val:
+                parts.extend(val.split("."))
+        return ".".join(parts)
+
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m_ns = ns_re.match(line)
+        if m_ns:
+            stack.append(("ns", m_ns.group(1)))
+            i += 1
+            continue
+        m_sec = sec_re.match(line)
+        if m_sec:
+            stack.append(("sec", m_sec.group(1)))
+            i += 1
+            continue
+        m_end = end_re.match(line)
+        if m_end:
+            target = m_end.group(1)
+            if target is None:
+                if stack:
+                    stack.pop()
+            else:
+                for idx in range(len(stack) - 1, -1, -1):
+                    if stack[idx][1] == target:
+                        del stack[idx:]
+                        break
+            i += 1
+            continue
+        m_thm = thm_re.match(line)
+        if m_thm and m_thm.group(1) != "private":
+            ns = current_ns()
+            short = m_thm.group(2)
+            full = f"{ns}.{short}" if ns else short
+            exports[full] = mod_name
+            i += 1
+            continue
+
+        if re.match(r"^\s*export\b", line):
+            buf = line
+            j = i
+            while ")" not in buf and j + 1 < len(lines):
+                j += 1
+                buf += " " + lines[j]
+            m_exp = exp_re.match(buf)
+            if m_exp:
+                ns = current_ns()
+                for ident in m_exp.group(2).split():
+                    full = f"{ns}.{ident}" if ns else ident
+                    exports[full] = mod_name
+                i = j + 1
+                continue
+        i += 1
+    return exports
+
+
 def audit_lean_sources(umt2_dir: Path, mode: str, repo_root: Path) -> int:
-    """Audit Lean files, imports, `#print axioms` footer, and ledger (in full mode)."""
+    """Audit Lean files, line lengths, exports, `#print axioms` footer, and ledger."""
     basic_path = umt2_dir / "UMT2" / "Basic.lean"
     root_lean = umt2_dir / "UMT2.lean"
     assert basic_path.exists(), f"Missing {basic_path.relative_to(repo_root)}"
     assert root_lean.exists(), f"Missing {root_lean.relative_to(repo_root)}"
 
     lean_files = sorted((umt2_dir / "UMT2").glob("*.lean")) + [root_lean]
+    stripped_by_file: dict[Path, str] = {}
     for lf in lean_files:
         src = lf.read_text(encoding="utf-8")
-        stripped = strip_lean_comments(src)
         rel = lf.relative_to(repo_root)
+        long_lines = [
+            (idx + 1, len(ln))
+            for idx, ln in enumerate(src.splitlines())
+            if len(ln) > MAX_LEAN_LINE_LEN
+        ]
+        assert not long_lines, (
+            f"Lines exceed {MAX_LEAN_LINE_LEN} chars in {rel}: "
+            + ", ".join(f"L{ln}({sz})" for ln, sz in long_lines[:10])
+        )
+        stripped = strip_lean_comments(src)
+        stripped_by_file[lf] = stripped
         for label, pat in FORBIDDEN_LEAN_PATTERNS:
             m = pat.search(stripped)
             assert m is None, f"Forbidden Lean construct `{label}` found in {rel}"
 
-    root_stripped = strip_lean_comments(root_lean.read_text(encoding="utf-8"))
+    root_stripped = stripped_by_file[root_lean]
     assert re.search(r"(?m)^\s*(?:(?:public|meta)\s+)*import\s+UMT2\.Basic\b", root_stripped), (
         "UMT2.lean must import UMT2.Basic"
     )
 
-    axiom_prints = re.findall(r"(?m)^\s*#print\s+axioms\s+(\S+)", root_stripped)
-    min_axioms = 8 if mode == "stage0" else 40
-    assert len(axiom_prints) >= min_axioms, (
-        f"Mode `{mode}` requires >= {min_axioms} #print axioms in UMT2.lean, found {len(axiom_prints)}"
-    )
-
+    exported_theorems: dict[str, str] = {}
+    exported_theorems.update(extract_exported_theorems(stripped_by_file[basic_path], "Basic"))
     if mode == "full":
         for mod in CHAPTER_MODULES:
             mod_file = umt2_dir / "UMT2" / f"{mod}.lean"
@@ -198,23 +330,83 @@ def audit_lean_sources(umt2_dir: Path, mode: str, repo_root: Path) -> int:
                 rf"(?m)^\s*(?:(?:public|meta)\s+)*import\s+UMT2\.{re.escape(mod)}\b",
                 root_stripped,
             ), f"UMT2.lean must import UMT2.{mod}"
+            exported_theorems.update(extract_exported_theorems(stripped_by_file[mod_file], mod))
+
+    axiom_prints = re.findall(r"(?m)^\s*#print\s+axioms\s+(\S+)", root_stripped)
+    min_axioms = MIN_AXIOMS_STAGE0 if mode == "stage0" else MIN_AXIOMS_FULL
+    assert len(axiom_prints) >= min_axioms, (
+        f"Mode `{mode}` requires >= {min_axioms} #print axioms in UMT2.lean, found {len(axiom_prints)}"
+    )
+
+    module_hits: dict[str, int] = {"Basic": 0, **{m: 0 for m in CHAPTER_MODULES}}
+    missing_exports: list[str] = []
+    for sym in axiom_prints:
+        owner = exported_theorems.get(sym)
+        if owner is None:
+            missing_exports.append(sym)
+        else:
+            module_hits[owner] = module_hits.get(owner, 0) + 1
+    assert not missing_exports, (
+        "Unknown `#print axioms` symbol(s) in UMT2.lean not found as exported theorem/lemma: "
+        + ", ".join(missing_exports[:10])
+    )
+
+    if mode == "full":
+        required_mods = ["Basic"] + CHAPTER_MODULES
+        low_coverage = [
+            f"{m}({module_hits.get(m, 0)})"
+            for m in required_mods
+            if module_hits.get(m, 0) < MIN_MODULE_AXIOMS_FULL
+        ]
+        assert not low_coverage, (
+            f"Full mode requires >= {MIN_MODULE_AXIOMS_FULL} `#print axioms` per module; "
+            "below threshold: " + ", ".join(low_coverage)
+        )
 
         ledger_path = umt2_dir / "UMT2_FORMALIZATION_LEDGER.md"
         assert ledger_path.exists(), "Missing UMT2_FORMALIZATION_LEDGER.md in full mode"
         ledger_text = ledger_path.read_text(encoding="utf-8")
-        assert "[Full General]" in ledger_text, (
-            "UMT2_FORMALIZATION_LEDGER.md must classify [Full General] results"
-        )
-        assert "[Core Structural/Conditional Kernel + Exact Witness]" in ledger_text, (
-            "UMT2_FORMALIZATION_LEDGER.md must classify "
-            "[Core Structural/Conditional Kernel + Exact Witness] results"
-        )
-        for boundary_marker in ["H = 2L", "Pi^0_2", "BCVIIPromise"]:
-            assert boundary_marker in ledger_text, (
-                f"UMT2_FORMALIZATION_LEDGER.md must document excluded boundary `{boundary_marker}`"
+        for marker in LEDGER_REQUIRED_MARKERS:
+            assert marker in ledger_text, (
+                f"UMT2_FORMALIZATION_LEDGER.md missing required marker `{marker}`"
             )
 
     return len(axiom_prints)
+
+
+def audit_atlas_json(atlas_json_path: Path, umt2_dir: Path) -> None:
+    """Optionally cross-check Ch02 DAG counts and edge list against M0_dependency_graph.json."""
+    assert atlas_json_path.exists(), f"Missing atlas JSON: {atlas_json_path}"
+    data = json.loads(atlas_json_path.read_text(encoding="utf-8"))
+    dag = data.get("dag")
+    assert isinstance(dag, dict), "Atlas JSON missing `dag` mapping"
+    json_nodes = len(dag)
+    json_edges = sum(len(v) for v in dag.values())
+
+    ch02_path = umt2_dir / "UMT2" / "Ch02_DependencyDAGv2.lean"
+    assert ch02_path.exists(), "Missing UMT2/Ch02_DependencyDAGv2.lean for atlas check"
+    ch02_src = strip_lean_comments(ch02_path.read_text(encoding="utf-8"))
+
+    m_nodes = re.search(r"(?m)^\s*(?:def|abbrev)\s+umt2NodeCount\s*:\s*Nat\s*:=\s*(\d+)", ch02_src)
+    m_edges = re.search(r"(?m)^\s*(?:def|abbrev)\s+umt2EdgeCount\s*:\s*Nat\s*:=\s*(\d+)", ch02_src)
+    assert m_nodes and int(m_nodes.group(1)) == json_nodes, (
+        f"Ch02 umt2NodeCount mismatch vs atlas JSON ({json_nodes})"
+    )
+    assert m_edges and int(m_edges.group(1)) == json_edges, (
+        f"Ch02 umt2EdgeCount mismatch vs atlas JSON ({json_edges})"
+    )
+
+    edge_section_m = re.search(r"(?s)section\s+EdgeChunks(.*?)end\s+EdgeChunks", ch02_src)
+    assert edge_section_m, "Missing `section EdgeChunks ... end EdgeChunks` in Ch02"
+    edge_pairs = re.findall(r"\((\d+)\s*,\s*(\d+)\)", edge_section_m.group(1))
+    assert len(edge_pairs) == json_edges, (
+        f"Ch02 encoded edge pair count ({len(edge_pairs)}) != atlas JSON edges ({json_edges})"
+    )
+    for u_s, v_s in edge_pairs:
+        u, v = int(u_s), int(v_s)
+        assert 0 <= u < json_nodes and 0 <= v < json_nodes, (
+            f"Out-of-range edge ({u}, {v}) in Ch02"
+        )
 
 
 def audit_log_common(log_path: Path, label: str) -> str:
@@ -257,6 +449,12 @@ def main() -> None:
     parser.add_argument("--mode", choices=["auto", "stage0", "full"], default="auto")
     parser.add_argument("--build-log", type=Path, default=None, help="Path to `lake build UMT2` log")
     parser.add_argument("--axiom-log", type=Path, default=None, help="Path to `lake env lean UMT2.lean` log")
+    parser.add_argument(
+        "--atlas-json",
+        type=Path,
+        default=None,
+        help="Optional read-only M0_dependency_graph.json path to verify Ch02 DAG counts",
+    )
     args = parser.parse_args()
 
     umt2_dir = Path(__file__).resolve().parents[1]
@@ -278,7 +476,10 @@ def main() -> None:
 
     mode = resolve_mode(args.mode, umt2_dir)
     axiom_count = audit_lean_sources(umt2_dir, mode, repo_root)
-    min_axioms = 8 if mode == "stage0" else 40
+    min_axioms = MIN_AXIOMS_STAGE0 if mode == "stage0" else MIN_AXIOMS_FULL
+
+    if args.atlas_json is not None:
+        audit_atlas_json(args.atlas_json, umt2_dir)
 
     if args.build_log is not None:
         assert args.build_log.exists(), f"Missing build log: {args.build_log}"
