@@ -1,0 +1,153 @@
+name: UMT1 Lean 4.36.0 Formalization CI
+
+on:
+  push:
+    branches:
+      - 'formalization/umt1-lean4-full'
+    paths:
+      - 'formalization/umt1_lean4/**'
+      - 'scripts/audit_umt1_lean_coverage.py'
+      - '.github/workflows/umt1-lean4-ci.yml'
+  pull_request:
+    paths:
+      - 'formalization/umt1_lean4/**'
+      - 'scripts/audit_umt1_lean_coverage.py'
+      - '.github/workflows/umt1-lean4-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-umt1-lean4:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Detect Stage 0 smoke vs full UMT1 build
+        id: mode
+        shell: bash
+        run: |
+          if [ -f formalization/umt1_lean4/UMT1/Ch12_FiniteWidth_MasterLaw.lean ] && [ -f formalization/umt1_lean4/UMT1.lean ]; then
+            echo "full=true" >> "$GITHUB_OUTPUT"
+            echo "Mode: FULL UMT1 monograph build"
+          else
+            echo "full=false" >> "$GITHUB_OUTPUT"
+            echo "Mode: Stage 0 Foundation smoke build (UMT1.Basic)"
+          fi
+
+      - name: Static hygiene & coverage audit
+        shell: bash
+        run: |
+          if [ "${{ steps.mode.outputs.full }}" = "true" ]; then
+            python3 -B -X utf8 scripts/audit_umt1_lean_coverage.py
+          else
+            python3 -B -X utf8 scripts/audit_umt1_lean_coverage.py --smoke
+          fi
+
+      - name: Install elan and Lean v4.36.0
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+          "$HOME/.elan/bin/elan" show
+
+      - name: Cache Mathlib .lake artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            formalization/umt1_lean4/.lake
+          key: ${{ runner.os }}-lean-v4.36.0-${{ hashFiles('formalization/umt1_lean4/lean-toolchain', 'formalization/umt1_lean4/lakefile.toml', 'formalization/umt1_lean4/lake-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-lean-v4.36.0-
+
+      - name: Fetch Mathlib olean cache
+        working-directory: formalization/umt1_lean4
+        shell: bash
+        run: |
+          lake exe cache get
+
+      - name: Build Lean target and enforce zero warnings
+        working-directory: formalization/umt1_lean4
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ "${{ steps.mode.outputs.full }}" = "true" ]; then
+            lake build UMT1 2>&1 | tee lake_build.log
+          else
+            lake build UMT1.Basic 2>&1 | tee lake_build.log
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          log = Path('lake_build.log').read_text(encoding='utf-8')
+          assert "declaration uses 'sorry'" not in log, f"Compiler reported sorry in build log!\n{log}"
+          warnings = re.findall(r'(?m)^[^\n]*\bwarning:[^\n]*', log)
+          assert not warnings, "Compiler warnings detected during lake build:\n" + "\n".join(warnings)
+          print('lake build log clean: 0 warnings, 0 sorry.')
+          PY
+
+      - name: Kernel axiom audit via lake env lean
+        working-directory: formalization/umt1_lean4
+        shell: bash
+        run: |
+          set -o pipefail
+          if [ "${{ steps.mode.outputs.full }}" = "true" ]; then
+            lake env lean UMT1.lean 2>&1 | tee lean_axiom_output.log
+          else
+            lake env lean UMT1/Basic.lean 2>&1 | tee lean_axiom_output.log
+          fi
+          FULL_MODE="${{ steps.mode.outputs.full }}" python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          full_mode = os.environ.get('FULL_MODE') == 'true'
+          log = Path('lean_axiom_output.log').read_text(encoding='utf-8')
+          assert "declaration uses 'sorry'" not in log, f"Compiler reported sorry in lean output!\n{log}"
+          warnings = re.findall(r'(?m)^[^\n]*\bwarning:[^\n]*', log)
+          assert not warnings, "Compiler warnings detected in lean env output:\n" + "\n".join(warnings)
+
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          audited = {}
+          for line in log.splitlines():
+              s = line.strip()
+              m = re.match(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", s)
+              if m:
+                  thm = m.group(1)
+                  axs = [x.strip() for x in m.group(2).split(',') if x.strip()]
+                  bad = [x for x in axs if x not in allowed]
+                  assert not bad, f'Disallowed axioms {bad} on {thm}'
+                  audited[thm] = axs
+              m0 = re.match(r"^'([^']+)' does not depend on any axioms", s)
+              if m0:
+                  audited[m0.group(1)] = []
+
+          if full_mode:
+              assert len(audited) >= 100, f'Expected >= 100 audited theorems, got {len(audited)}'
+
+          receipt = {
+              'mode': 'full' if full_mode else 'smoke',
+              'audited_theorem_count': len(audited),
+              'warnings': 0,
+              'sorry_count': 0,
+              'audited_axioms': audited,
+          }
+          Path('umt1_ci_receipt.json').write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+          print(f"Kernel axiom audit PASS ({len(audited)} theorems audited, mode={receipt['mode']}).")
+          PY
+
+      - name: Upload CI verification logs and receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: umt1-lean4-verification-artifacts
+          path: |
+            formalization/umt1_lean4/lake_build.log
+            formalization/umt1_lean4/lean_axiom_output.log
+            formalization/umt1_lean4/umt1_ci_receipt.json
