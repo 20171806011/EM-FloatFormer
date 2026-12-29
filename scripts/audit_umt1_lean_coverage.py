@@ -182,17 +182,27 @@ def scan_lean_prohibitions(path: Path, text: str, errors: list[str]) -> set[str]
     for kw in ("sorry", "admit", "native_decide"):
         if re.search(rf"\b{kw}\b", stripped):
             errors.append(f"Forbidden token '{kw}' found in {path}")
-    if re.search(r"(?m)^\s*(?:private\s+|protected\s+)?axiom\b", stripped):
+    if re.search(
+        r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected|scoped|noncomputable)\s+)*axiom\b",
+        stripped,
+    ):
         errors.append(f"Custom 'axiom' declaration found in {path}")
-    if re.search(r"(?m)^\s*(?:private\s+|protected\s+)?opaque\b", stripped):
+    if re.search(
+        r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected|scoped|noncomputable)\s+)*opaque\b",
+        stripped,
+    ):
         errors.append(f"Forbidden 'opaque' declaration found in {path}")
 
     decls: set[str] = set()
-    for m in re.finditer(
-        r"(?m)^\s*(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma|def)\s+([A-Za-z_][A-Za-z0-9_']*)",
-        stripped,
-    ):
-        decls.add(m.group(1))
+    decl_pat = re.compile(
+        r"(?m)^\s*(?:@\[[^\]]*\]\s*)*(?:open\s+(?:scoped\s+)?[A-Za-z0-9_. ]+\s+in\s+)*"
+        r"(?:@\[[^\]]*\]\s*)*(?:(?:public|private|protected|noncomputable|scoped)\s+)*"
+        r"(?:theorem|lemma|def|abbrev)\s+([A-Za-z_][A-Za-z0-9_.']*)"
+    )
+    for m in decl_pat.finditer(stripped):
+        name = m.group(1)
+        decls.add(name)
+        decls.add(name.split(".")[-1])
     return decls
 
 
@@ -223,6 +233,15 @@ def run_audit(repo_root: Path, smoke: bool) -> dict[str, object]:
         if not fp.is_file():
             errors.append(f"Missing required file: {fp}")
         else:
+            check_text_hygiene(fp, privacy_re, errors)
+
+    optional_gitattributes = [
+        lean_dir / ".gitattributes",
+        repo_root / "scripts" / ".gitattributes",
+        repo_root / ".github" / "workflows" / ".gitattributes",
+    ]
+    for fp in optional_gitattributes:
+        if fp.is_file():
             check_text_hygiene(fp, privacy_re, errors)
 
     all_decls: dict[str, set[str]] = {}
@@ -261,7 +280,9 @@ def run_audit(repo_root: Path, smoke: bool) -> dict[str, object]:
     if root_text:
         root_stripped = strip_lean_comments(root_text)
         for sub in EXPECTED_SUBMODULES:
-            if not re.search(rf"(?m)^\s*import\s+UMT1\.{re.escape(sub)}\b", root_stripped):
+            if not re.search(
+                rf"(?m)^\s*(?:public\s+)?import\s+UMT1\.{re.escape(sub)}\b", root_stripped
+            ):
                 errors.append(f"UMT1.lean missing import UMT1.{sub}")
 
         axiom_targets = re.findall(

@@ -11,8 +11,3 @@
 /TEST_READY.md -text !eol
 /.gitattributes -text !eol
 /publication/** -text !eol
-
-# UMT1 Lean 4.36.0 formalization files must always check out with Unix LF
-/formalization/umt1_lean4/** text eol=lf
-/scripts/audit_umt1_lean_coverage.py text eol=lf
-/.github/workflows/umt1-lean4-ci.yml text eol=lf
