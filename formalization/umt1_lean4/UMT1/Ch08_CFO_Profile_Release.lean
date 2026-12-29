@@ -1445,7 +1445,7 @@ Exact two-date early-release reduction and 1-Lipschitz stability of `T_q`:
 theorem pl1_exact_two_date_early_release
     {n : ℕ} (p Z Z' : Fin n → ℝ) (hp : ∀ i, 0 ≤ p i) (hp_sum : ∑ i : Fin n, p i = 1)
     {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
-    {Δ_L R_P R_L : Fin n → ℝ} (b : Fin n → ℝ) (hb : isTrimmedSelector p b q) :
+    {_Δ_L R_P R_L : Fin n → ℝ} (b : Fin n → ℝ) (hb : isTrimmedSelector p b q) :
     (|trimmedPartialExp p Z q - trimmedPartialExp p Z' q| ≤ ∑ i : Fin n, p i * |Z i - Z' i|) ∧
     (∑ i : Fin n, p i * (b i * R_P i + (1 - b i) * R_L i) =
       (∑ i : Fin n, p i * R_L i) + ∑ i : Fin n, p i * (b i * (R_P i - R_L i))) ∧

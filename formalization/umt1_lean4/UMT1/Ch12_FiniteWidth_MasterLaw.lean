@@ -233,7 +233,7 @@ theorem sf1_private_coin_convexity_bound {R : ℕ} (q : Fin R → ℝ)
               q r * (Vbar i / (Vbar i + L) + (L / (Vbar i + L) ^ 2) * (V r i - Vbar i)) =
                 q r * (Vbar i / (Vbar i + L)) + (L / (Vbar i + L) ^ 2) * (q r * V r i) -
                   q r * ((L / (Vbar i + L) ^ 2) * Vbar i) := fun r => by ring
-          simp_rw [hid_r, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+          simp_rw [hid_r, Finset.sum_sub_distrib, Finset.sum_add_distrib,
             ← Finset.sum_mul, ← Finset.mul_sum]
           ring
       _ = Vbar i / (Vbar i + L) := by
@@ -1612,7 +1612,9 @@ private lemma um3_comparability (w β z e l : ℝ)
         have h2wz : (u - a) * l ≤ 2 * u * (w * z * e) := by
           have hua : u - a = w * z ^ 2 := by dsimp [a, u]; ring
           rw [hua]
-          nlinarith only [hl_lt, hw0, hz]
+          have hmul := mul_le_mul_of_nonneg_left hl_lt (mul_pos hw0 hz).le
+          linarith only [hmul, show w * z ^ 2 * l = w * z * (l * z) by ring,
+            show 2 * u * (w * z * e) = w * z * (2 * u * e) by ring]
         have h2A : 2 * u * (l / 2 - w * z * e) ≤ a * l := by linarith only [h2wz]
         have hsq : (2 * u * (l / 2 - w * z * e)) ^ 2 ≤ (a * l) ^ 2 :=
           pow_le_pow_left₀ (mul_nonneg (by positivity) hA_nn) h2A 2
@@ -2083,7 +2085,8 @@ theorem um3a_fixed_allocation_tangency_and_e4_coeff :
           have hm2 : margin ^ 2 ≤ margin / 100 := by nlinarith only [hm0, hm1]
           have h1m_sq : (1 + margin) ^ 2 ≤ 2 := by nlinarith only [hm0, hm1]
           have hm10_sq : (margin / 10) ^ 2 ≤ margin / 1000 := by
-            linarith only [hm2, show (margin / 10) ^ 2 = margin ^ 2 / 100 by ring]
+            rw [show (margin / 10) ^ 2 = margin ^ 2 / 100 by ring]
+            linarith only [hm2]
           have hp1 : (1 + margin) * (margin / 10) ≤ margin * 101 / 1000 := by
             nlinarith only [hm0, hm1]
           have hp2 : (1 + margin) ^ 2 * (margin / 10) ^ 2 ≤ 2 * (margin / 1000) := by

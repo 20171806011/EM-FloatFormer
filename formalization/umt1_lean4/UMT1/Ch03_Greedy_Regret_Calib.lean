@@ -479,17 +479,17 @@ lemma QR.beq_eq (x y : QR) : x.beq y = decide (x.toRat = y.toRat) := by
   simp only [decide_eq_decide]
   exact hiff
 
-@[simp] lemma QR.min_toRat (x y : QR) : (x.min y).toRat = _root_.min x.toRat y.toRat := by
+@[simp] lemma QR.min_toRat (x y : QR) : (x.min y).toRat = min x.toRat y.toRat := by
   unfold QR.min; rw [QR.ble_eq]
-  split_ifs with h
-  · simp [min_eq_left (of_decide_eq_true h)]
-  · simp [min_eq_right (le_of_not_ge (of_decide_eq_false h))]
+  by_cases h : x.toRat ≤ y.toRat
+  · simp [h, min_eq_left h]
+  · simp [h, min_eq_right (le_of_not_ge h)]
 
-@[simp] lemma QR.max_toRat (x y : QR) : (x.max y).toRat = _root_.max x.toRat y.toRat := by
+@[simp] lemma QR.max_toRat (x y : QR) : (x.max y).toRat = max x.toRat y.toRat := by
   unfold QR.max; rw [QR.ble_eq]
-  split_ifs with h
-  · simp [max_eq_right (of_decide_eq_true h)]
-  · simp [max_eq_left (le_of_not_ge (of_decide_eq_false h))]
+  by_cases h : x.toRat ≤ y.toRat
+  · simp [h, max_eq_right h]
+  · simp [h, max_eq_left (le_of_not_ge h)]
 
 def qrAtanh2Sum (r : QR) : ℕ → QR
   | 0 => QR.ofNat 0
@@ -541,18 +541,20 @@ def qrLogHi (q : QR) (N : ℕ) : QR :=
 @[simp] lemma qrLogLo_toRat (q : QR) (N : ℕ) :
     (qrLogLo q N).toRat = ratLogLo q.toRat N := by
   unfold qrLogLo ratLogLo
-  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one, decide_eq_true_eq]
-  split_ifs
-  · exact qrLogGeOneLo_toRat q N
-  · simp only [QR.neg_toRat, qrLogGeOneHi_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
+  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one]
+  by_cases h : 1 ≤ q.toRat
+  · simp only [h, decide_true, ↓reduceIte, qrLogGeOneLo_toRat]
+  · simp only [h, decide_false, Bool.false_eq_true, ↓reduceIte,
+      QR.neg_toRat, qrLogGeOneHi_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
 
 @[simp] lemma qrLogHi_toRat (q : QR) (N : ℕ) :
     (qrLogHi q N).toRat = ratLogHi q.toRat N := by
   unfold qrLogHi ratLogHi
-  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one, decide_eq_true_eq]
-  split_ifs
-  · exact qrLogGeOneHi_toRat q N
-  · simp only [QR.neg_toRat, qrLogGeOneLo_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
+  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one]
+  by_cases h : 1 ≤ q.toRat
+  · simp only [h, decide_true, ↓reduceIte, qrLogGeOneHi_toRat]
+  · simp only [h, decide_false, Bool.false_eq_true, ↓reduceIte,
+      QR.neg_toRat, qrLogGeOneLo_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
 
 end SharedHelpers
 
@@ -1620,8 +1622,8 @@ lemma grU_expr_eq_grT_sub {r y a b : ℝ} (_hr : 0 < r) (_hy0 : 0 < y) :
 /-- **GR2a**: Extremal reduction identity `D_*(x)/x = U`, ratio bounds `P ≤ 1`, `Q ≥ y`,
 and strict positivity of `U` for `y ≥ 3/4` (except at the degenerate `y = 1, g = 0` point). -/
 theorem gr2a_extremal_reduction_U_pos :
-    (∀ {p x a b : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hx0 : 0 < x) (hx1 : x < 1)
-      (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1),
+    (∀ {p x a b : ℝ}, 0 < p → p < 1 → 0 < x → x < 1 →
+      ∀ (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b) (hb1 : b ≤ 1),
       let r := (1 - p) / p
       let s := (1 - x) / x
       binKL x p + 4 * (chanExtremalG b hb0 hb1).info x -
@@ -1902,7 +1904,6 @@ lemma gr2bIntervalOK_qr_eq (a b : QR) :
     qrLogLo_toRat, qrLogHi_toRat, qrExpLo_toRat, qrHLo_toRat,
     apply_ite QR.toRat, gt_iff_lt, decide_eq_true_eq]
   norm_num
-  try rfl
 
 lemma gr2b_small_r_core {v : ℝ} (hv : 0 ≤ v) :
     0 < (64 / 65 : ℝ) * Real.exp v + 4 - 5 * v := by
@@ -2451,6 +2452,7 @@ theorem gr2b_large_r_middle_b_lower :
                 simp only [grL_fn, umt_ite_neg (div_pos hr0 hv_pos).ne']
               dsimp only [k]
               refine (hm.fun_sub hlin).congr_deriv ?_
+              dsimp only [Function.comp_apply]
               rw [hgrF, hgrL]; field_simp [hv_pos.ne']; ring
             have hk_anti : AntitoneOn k (Set.Icc b 1) := by
               refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc b 1)
@@ -2533,7 +2535,7 @@ lemma gr2b_interval_sound {a b : ℚ} (hok : gr2bIntervalOK a b = true) :
       refine ⟨h1.1.1, h1.1.2, h1.2, ?_⟩
       intro ⟨ha, hb⟩
       rcases h2 with h2 | h2 <;> exact h2 (by assumption)
-    · simp only [h1, h2, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at hok
+    · simp only [h1, h2, Bool.not_true, ↓reduceIte] at hok
       exact absurd hok Bool.false_ne_true
 
 
@@ -2684,9 +2686,8 @@ lemma grT_anti_y {r y1 y2 : ℝ} (hr : 0 < r) (hy1 : 0 < y1) (hy12 : y1 ≤ y2) 
       convert (hasDerivAt_const y (grU r)).fun_add hm using 1; ring
     have hwr : HasDerivAt (fun w : ℝ => w * r) r y := by
       simpa only [one_mul] using (hasDerivAt_id' y).mul_const r
-    have h2 : HasDerivAt (fun w : ℝ => grF (w * r)) (grL_fn (y * r) * r) y :=
-      (hasDerivAt_grF (mul_pos hy' hr)).comp y hwr
-    dsimp only [g, grT]
+    have h2 := (hasDerivAt_grF (mul_pos hy' hr)).comp y hwr
+    dsimp only [g, grT, Function.comp_apply]
     exact (h1.fun_sub h2).congr_deriv (by unfold grL; ring)
   have hg_anti : AntitoneOn g (Set.Icc y1 y2) := by
     refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc y1 y2)
@@ -2746,6 +2747,7 @@ lemma grDstar_anti_b {r b1 b2 : ℝ} (hr : 0 < r) (hb1 : 0 < b1) (hb12 : b1 ≤ 
       simp only [grL_fn, umt_ite_neg (div_pos hr hb').ne']
     dsimp only [g]
     refine (hid_b.fun_mul hf).congr_deriv ?_
+    dsimp only [Function.comp_apply]
     rw [hgrF, hgrL]; field_simp [hb'.ne']; ring
   have hg_mono : MonotoneOn g (Set.Icc b1 b2) := by
     refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc b1 b2)
@@ -2799,6 +2801,7 @@ theorem gr2c_compact_box_monotone_bound {rLo rHi yLo yHi bLo bHi : ℝ}
         simp only [grL_fn, umt_ite_neg (div_pos hr hw').ne']
       dsimp only [g]
       refine (hid_w.fun_mul hf).congr_deriv ?_
+      dsimp only [Function.comp_apply]
       rw [hgrF, hgrL]; field_simp [hw'.ne']; ring
     have hg_mono : MonotoneOn g (Set.Icc bLo b) := by
       refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc bLo b)
@@ -3662,7 +3665,7 @@ lemma neg_log_one_sub_div_mono {p x : ℝ} (hp0 : 0 < p) (hpx : p ≤ x) (hx1 : 
       have h1t : 0 < 1 - t := by linarith [ht_int.2, hx1]
       have d1 := (((hasDerivAt_id' t).const_sub 1).log h1t.ne').const_mul (-p)
       have d2 := (hasDerivAt_id' t).mul_const (Real.log (1 - p))
-      exact ((d1.fun_add d2).congr_deriv (by field_simp [h1t.ne']; ring)).hasDerivWithinAt
+      exact ((d1.fun_add d2).congr_deriv (by field_simp [h1t.ne'])).hasDerivWithinAt
     · intro t ht
       have ht_int : t ∈ Set.Ioo p x := by simpa [interior_Icc] using ht
       have h1t : 0 < 1 - t := by linarith [ht_int.2, hx1]
@@ -4125,7 +4128,8 @@ theorem gr3c_rare_state_normalization {m : ℕ} (W : BinChannel m)
       rw [div_le_one hL0_pos]
       exact Real.log_le_log (one_div_pos.mpr hq0) (one_div_le_one_div_of_le hp0 hpq)
     have htqL : tq * L0 = Real.log (1 / q) := by
-      dsimp [tq, grT_norm]; field_simp [hL0_pos.ne']
+      have hL0_ne : Real.log (1 / p) ≠ 0 := hL0_pos.ne'
+      dsimp [tq, grT_norm]; field_simp [hL0_ne]
     have hm_nn : ∀ z, 0 ≤ W.mix q z := fun z =>
       add_nonneg (mul_nonneg (by linarith) (W.w0_nonneg z)) (mul_nonneg hq0.le (W.w1_nonneg z))
     have hm_sum : ∑ z : Fin m, W.mix q z = 1 := by
@@ -4193,7 +4197,8 @@ theorem gr3c_rare_state_normalization {m : ℕ} (W : BinChannel m)
             unfold grZ; rw [umt_ite_neg hz0_pos.ne']
           rcases le_or_gt 0 l with hl_nn | hl_neg
           · have hminZ : min (grZ W p z) tq = min (l / L0) tq := by
-              rw [hZ, max_eq_right (div_nonneg hl_nn hL0_pos.le), min_assoc, min_eq_left htq1]
+              rw [hZ, max_eq_right (div_nonneg hl_nn hL0_pos.le), min_assoc,
+                min_eq_right ((min_le_right _ _).trans htq1)]
             have hLmin : L0 * min (grZ W p z) tq = min l (Real.log (1 / q)) := by
               rw [hminZ, mul_min_of_nonneg _ _ hL0_pos.le]
               have h1 : L0 * (l / L0) = l := by field_simp [hL0_pos.ne']
@@ -4247,6 +4252,7 @@ theorem gr3c_rare_state_normalization {m : ℕ} (W : BinChannel m)
                   have hlog1q : Real.log (1 / q) ≤ Real.log 2 :=
                     (Real.log_le_log (one_div_pos.mpr hq0) h1q2.le)
                   linarith
+              have hlog2_nn : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
               rw [min_add]
               exact le_min (by linarith) (by linarith)
             have habs : |Real.log (W.w1 z / W.mix q z) - L0 * min (grZ W p z) tq| ≤ Real.log 2 := by
@@ -4340,7 +4346,9 @@ theorem gr3c_rare_state_normalization {m : ℕ} (W : BinChannel m)
   · have hid_kl : binKL x p - x * L0 * (1 - t) =
         (1 - x) * Real.log ((1 - x) / (1 - p)) := by
       unfold binKL
-      have htL : t * L0 = Real.log (1 / x) := by dsimp [t, grT_norm]; field_simp [hL0_pos.ne']
+      have htL : t * L0 = Real.log (1 / x) := by
+        have hL0_ne : Real.log (1 / p) ≠ 0 := hL0_pos.ne'
+        dsimp [t, grT_norm]; field_simp [hL0_ne]
       have hxp : x * Real.log (x / p) = x * L0 * (1 - t) := by
         rw [Real.log_div hx0.ne' hp0.ne']
         have h1 : Real.log x = -Real.log (1 / x) := by rw [one_div, Real.log_inv]; ring
@@ -4558,6 +4566,7 @@ lemma gr_kl_mix_le_binKL {m : ℕ} (W : BinChannel m) {p x : ℝ}
           refine Finset.sum_congr rfl (fun z _ => by ring)
     _ = (1 - x) * Real.log ((1 - x) / (1 - p)) + x * Real.log (x / p) := by
         rw [W.w0_sum, W.w1_sum, mul_one, mul_one]
+    _ = x * Real.log (x / p) + (1 - x) * Real.log ((1 - x) / (1 - p)) := by ring
 
 lemma gr_kl_mix_conv {m : ℕ} (V W : BinChannel m) {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1)
     (hac0 : ∀ z, W.w0 z = 0 → V.w0 z = 0) (hac1 : ∀ z, W.w1 z = 0 → V.w1 z = 0) :
@@ -4753,10 +4762,11 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
   have hac_Wmix_mp : ∀ z, W.mix p z = 0 → W.mix x z = 0 := fun z hz => by
     dsimp [BinChannel.mix]; rw [hac_mp0 z hz, hac_mp1 z hz]; ring
   have hrat_mix' : ∀ z, W.mix x z ≤ Real.exp L_b * W.mix p z := fun z => by
-    dsimp [BinChannel.mix]
-    have h0 := hrat0' z
-    have h1 := hrat1' z
-    nlinarith [sub_nonneg.mpr hx1]
+    calc W.mix x z = (1 - x) * W.w0 z + x * W.w1 z := rfl
+      _ ≤ (1 - x) * (Real.exp L_b * W.mix p z) + x * (Real.exp L_b * W.mix p z) :=
+          add_le_add (mul_le_mul_of_nonneg_left (hrat0' z) (sub_nonneg.mpr hx1))
+            (mul_le_mul_of_nonneg_left (hrat1' z) hx0)
+      _ = Real.exp L_b * W.mix p z := by ring
   have hest_mix := gr3a_elementary_score_estimate (V.mix x) (W.mix x) (W.mix p)
     hVmix_nn hWmix_nn hmp_nn hVmix_sum (hm_sum x) (hm_sum p) hac_VWmix hac_Wmix_mp L_b hLb hrat_mix' eps' heps'
   have hkl_conv := gr_kl_mix_conv V W hx0 hx1 hac0 hac1
@@ -4796,21 +4806,29 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
       have hmx0 : W.mix 0 = W.w0 := by ext z; dsimp [BinChannel.mix]; ring
       rw [hmx0] at hkl_prior
       nlinarith [hc_comp.le]
-      calc
-        c_i * |∑ z : Fin m, (V.w0 z - W.w0 z) *
-              (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z))|
-            ≤ 1 * (eps' * klDiv W.w0 (W.mix p) + max 2 (2 / eps') * (1 + L_b) * klDiv V.w0 W.w0) :=
-              mul_le_mul hc1 hest0 (abs_nonneg _) zero_le_one
-        _ ≤ eps * D_star + max 4 (8 / (eps * c_comp)) * (1 + L_b) *
-              ((1 - 0) * klDiv V.w0 W.w0 + 0 * klDiv V.w1 W.w1) := by
-              have h1 : eps' * klDiv W.w0 (W.mix p) ≤ (eps / 2) * D_star := by
-                have hid : eps' * klDiv W.w0 (W.mix p) = (eps / 2) * (c_comp * klDiv W.w0 (W.mix p)) := by
-                  dsimp [eps']; ring
-                rw [hid]
-                exact mul_le_mul_of_nonneg_left hD_ge (by positivity)
-              have hD_nn : 0 ≤ D_star := le_trans (mul_nonneg hc_comp.le hkl0_nn) hD_ge
-              have hC_mul := mul_le_mul_of_nonneg_right hC_ge (mul_nonneg (by linarith : 0 ≤ 1 + L_b) hklVW0_nn)
-              nlinarith [mul_nonneg (show 0 ≤ 1 + L_b by linarith) hklVW0_nn]
+    calc
+      c_i * |∑ z : Fin m, (V.w0 z - W.w0 z) *
+            (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z))|
+          ≤ 1 * (eps' * klDiv W.w0 (W.mix p) + max 2 (2 / eps') * (1 + L_b) * klDiv V.w0 W.w0) := by
+            have hid : (∑ z : Fin m, (V.w0 z - W.w0 z) *
+                (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z))) =
+                ∑ z : Fin m, (V.w0 z - W.w0 z) * Real.log (W.w0 z / W.mix p z) :=
+              Finset.sum_congr rfl (fun z _ => by
+                split_ifs with hw0
+                · rw [hw0, hac0 z hw0, sub_self, zero_mul, zero_mul]
+                · rfl)
+            rw [hid]
+            exact mul_le_mul hc1 hest0 (abs_nonneg _) zero_le_one
+      _ ≤ eps * D_star + max 4 (8 / (eps * c_comp)) * (1 + L_b) *
+            ((1 - 0) * klDiv V.w0 W.w0 + 0 * klDiv V.w1 W.w1) := by
+            have h1 : eps' * klDiv W.w0 (W.mix p) ≤ (eps / 2) * D_star := by
+              have hid : eps' * klDiv W.w0 (W.mix p) = (eps / 2) * (c_comp * klDiv W.w0 (W.mix p)) := by
+                dsimp [eps']; ring
+              rw [hid]
+              exact mul_le_mul_of_nonneg_left hD_ge (by positivity)
+            have hD_nn : 0 ≤ D_star := le_trans (mul_nonneg hc_comp.le hkl0_nn) hD_ge
+            have hC_mul := mul_le_mul_of_nonneg_right hC_ge (mul_nonneg (by linarith : 0 ≤ 1 + L_b) hklVW0_nn)
+            nlinarith [mul_nonneg (show 0 ≤ 1 + L_b by linarith) hklVW0_nn]
   · rcases eq_or_lt_of_le hx1 with rfl | hx_lt
     · have hsum_eq : gr3_scoreTerm W V c_i p 1 =
           -c_i * ∑ z : Fin m, (V.w1 z - W.w1 z) * (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z)) := by
@@ -4835,21 +4853,29 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
         have hmx1 : W.mix 1 = W.w1 := by ext z; dsimp [BinChannel.mix]; ring
         rw [hmx1] at hkl_prior
         nlinarith [hc_comp.le]
-        calc
-          c_i * |∑ z : Fin m, (V.w1 z - W.w1 z) *
-                (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z))|
-              ≤ 1 * (eps' * klDiv W.w1 (W.mix p) + max 2 (2 / eps') * (1 + L_b) * klDiv V.w1 W.w1) :=
-                mul_le_mul hc1 hest1 (abs_nonneg _) zero_le_one
-          _ ≤ eps * D_star + max 4 (8 / (eps * c_comp)) * (1 + L_b) *
-                ((1 - 1) * klDiv V.w0 W.w0 + 1 * klDiv V.w1 W.w1) := by
-                have h1 : eps' * klDiv W.w1 (W.mix p) ≤ (eps / 2) * D_star := by
-                  have hid : eps' * klDiv W.w1 (W.mix p) = (eps / 2) * (c_comp * klDiv W.w1 (W.mix p)) := by
-                    dsimp [eps']; ring
-                  rw [hid]
-                  exact mul_le_mul_of_nonneg_left hD_ge (by positivity)
-                have hD_nn : 0 ≤ D_star := le_trans (mul_nonneg hc_comp.le hkl1_nn) hD_ge
-                have hC_mul := mul_le_mul_of_nonneg_right hC_ge (mul_nonneg (by linarith : 0 ≤ 1 + L_b) hklVW1_nn)
-                nlinarith [mul_nonneg (show 0 ≤ 1 + L_b by linarith) hklVW1_nn]
+      calc
+        c_i * |∑ z : Fin m, (V.w1 z - W.w1 z) *
+              (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z))|
+            ≤ 1 * (eps' * klDiv W.w1 (W.mix p) + max 2 (2 / eps') * (1 + L_b) * klDiv V.w1 W.w1) := by
+              have hid : (∑ z : Fin m, (V.w1 z - W.w1 z) *
+                  (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z))) =
+                  ∑ z : Fin m, (V.w1 z - W.w1 z) * Real.log (W.w1 z / W.mix p z) :=
+                Finset.sum_congr rfl (fun z _ => by
+                  split_ifs with hw1
+                  · rw [hw1, hac1 z hw1, sub_self, zero_mul, zero_mul]
+                  · rfl)
+              rw [hid]
+              exact mul_le_mul hc1 hest1 (abs_nonneg _) zero_le_one
+        _ ≤ eps * D_star + max 4 (8 / (eps * c_comp)) * (1 + L_b) *
+              ((1 - 1) * klDiv V.w0 W.w0 + 1 * klDiv V.w1 W.w1) := by
+              have h1 : eps' * klDiv W.w1 (W.mix p) ≤ (eps / 2) * D_star := by
+                have hid : eps' * klDiv W.w1 (W.mix p) = (eps / 2) * (c_comp * klDiv W.w1 (W.mix p)) := by
+                  dsimp [eps']; ring
+                rw [hid]
+                exact mul_le_mul_of_nonneg_left hD_ge (by positivity)
+              have hD_nn : 0 ≤ D_star := le_trans (mul_nonneg hc_comp.le hkl1_nn) hD_ge
+              have hC_mul := mul_le_mul_of_nonneg_right hC_ge (mul_nonneg (by linarith : 0 ≤ 1 + L_b) hklVW1_nn)
+              nlinarith [mul_nonneg (show 0 ≤ 1 + L_b by linarith) hklVW1_nn]
     · have hdecomp : gr3_scoreTerm W V c_i p x =
           (1 - c_i) * ((1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
               (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
@@ -4868,7 +4894,7 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
           refine Finset.sum_congr rfl (fun z _ => ?_)
           rcases eq_or_lt_of_le (W.w0_nonneg z) with hz0 | hz0_pos
           · have hVz : V.w0 z = 0 := hac0 z hz0.symm
-            rw [← hz0, hVz, sub_self, zero_mul, zero_mul, zero_mul, sub_zero]
+            rw [← hz0, hVz, sub_self, zero_mul, zero_mul, zero_mul, sub_zero]; ring
           · have hmx_pos : 0 < W.mix x z := by
               dsimp [BinChannel.mix]
               linarith [mul_pos (sub_pos.mpr hx_lt) hz0_pos, mul_nonneg hx_pos.le (W.w1_nonneg z)]
@@ -4892,7 +4918,7 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
           refine Finset.sum_congr rfl (fun z _ => ?_)
           rcases eq_or_lt_of_le (W.w1_nonneg z) with hz1 | hz1_pos
           · have hVz : V.w1 z = 0 := hac1 z hz1.symm
-            rw [← hz1, hVz, sub_self, zero_mul, zero_mul, zero_mul, sub_zero]
+            rw [← hz1, hVz, sub_self, zero_mul, zero_mul, zero_mul, sub_zero]; ring
           · have hmx_pos : 0 < W.mix x z := by
               dsimp [BinChannel.mix]
               linarith [mul_pos hx_pos hz1_pos, mul_nonneg (sub_pos.mpr hx_lt).le (W.w0_nonneg z)]
@@ -4930,7 +4956,58 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
               (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z)))| +
           |∑ z : Fin m, (V.mix x z - W.mix x z) *
             (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z))| := by
-        simpa only [sub_eq_add_neg, abs_neg] using abs_add_le _ (-_)
+        calc |(1 - c_i) * ((1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
+                (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
+              x * ∑ z : Fin m, (V.w1 z - W.w1 z) *
+                (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z))) -
+            ∑ z : Fin m, (V.mix x z - W.mix x z) *
+              (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z))|
+            = |(1 - c_i) * ((1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
+                (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
+              x * ∑ z : Fin m, (V.w1 z - W.w1 z) *
+                (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z))) +
+              -(∑ z : Fin m, (V.mix x z - W.mix x z) *
+                (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z)))| := by rw [sub_eq_add_neg]
+          _ ≤ |(1 - c_i) * ((1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
+                (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
+              x * ∑ z : Fin m, (V.w1 z - W.w1 z) *
+                (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z)))| +
+              |-(∑ z : Fin m, (V.mix x z - W.mix x z) *
+                (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z)))| := abs_add_le _ _
+          _ = _ := by rw [abs_neg]
+      have hest0_ite : |∑ z : Fin m, (V.w0 z - W.w0 z) *
+            (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z))| ≤
+          eps' * klDiv W.w0 (W.mix p) + max 2 (2 / eps') * (1 + L_b) * klDiv V.w0 W.w0 := by
+        have hid : (∑ z : Fin m, (V.w0 z - W.w0 z) *
+            (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z))) =
+            ∑ z : Fin m, (V.w0 z - W.w0 z) * Real.log (W.w0 z / W.mix p z) :=
+          Finset.sum_congr rfl (fun z _ => by
+            split_ifs with hw0
+            · rw [hw0, hac0 z hw0, sub_self, zero_mul, zero_mul]
+            · rfl)
+        rw [hid]; exact hest0
+      have hest1_ite : |∑ z : Fin m, (V.w1 z - W.w1 z) *
+            (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z))| ≤
+          eps' * klDiv W.w1 (W.mix p) + max 2 (2 / eps') * (1 + L_b) * klDiv V.w1 W.w1 := by
+        have hid : (∑ z : Fin m, (V.w1 z - W.w1 z) *
+            (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z))) =
+            ∑ z : Fin m, (V.w1 z - W.w1 z) * Real.log (W.w1 z / W.mix p z) :=
+          Finset.sum_congr rfl (fun z _ => by
+            split_ifs with hw1
+            · rw [hw1, hac1 z hw1, sub_self, zero_mul, zero_mul]
+            · rfl)
+        rw [hid]; exact hest1
+      have hest_mix_ite : |∑ z : Fin m, (V.mix x z - W.mix x z) *
+            (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z))| ≤
+          eps' * klDiv (W.mix x) (W.mix p) + max 2 (2 / eps') * (1 + L_b) * klDiv (V.mix x) (W.mix x) := by
+        have hid : (∑ z : Fin m, (V.mix x z - W.mix x z) *
+            (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z))) =
+            ∑ z : Fin m, (V.mix x z - W.mix x z) * Real.log (W.mix x z / W.mix p z) :=
+          Finset.sum_congr rfl (fun z _ => by
+            split_ifs with hwm
+            · rw [hwm, hac_VWmix z hwm, sub_self, zero_mul, zero_mul]
+            · rfl)
+        rw [hid]; exact hest_mix
       have htri1 : |(1 - c_i) * ((1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
               (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
             x * ∑ z : Fin m, (V.w1 z - W.w1 z) *
@@ -4950,9 +5027,12 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
             (x * ∑ z : Fin m, (V.w1 z - W.w1 z) *
               (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z)))
           rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr hx1), abs_mul, abs_of_nonneg hx_pos.le] at ha
-          have h0m := mul_le_mul_of_nonneg_left hest0 (sub_nonneg.mpr hx1)
-          have h1m := mul_le_mul_of_nonneg_left hest1 hx_pos.le
-          linarith
+          have h0m := mul_le_mul_of_nonneg_left hest0_ite (sub_nonneg.mpr hx1)
+          have h1m := mul_le_mul_of_nonneg_left hest1_ite hx_pos.le
+          have hsum_m := add_le_add h0m h1m
+          calc _ ≤ _ := ha
+            _ ≤ _ := hsum_m
+            _ = _ := by ring
         calc
           (1 - c_i) * |(1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
                 (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
@@ -4965,18 +5045,21 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
           _ ≤ eps' * (W.info x + binKL x p) +
                 max 2 (2 / eps') * (1 + L_b) * ((1 - x) * klDiv V.w0 W.w0 + x * klDiv V.w1 W.w1) := by
                 rw [one_mul, hchain]
+                exact add_le_add (mul_le_mul_of_nonneg_left (add_le_add_left hkl_prior _) heps'.le) le_rfl
       have htri2 : |∑ z : Fin m, (V.mix x z - W.mix x z) *
             (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z))| ≤
           eps' * binKL x p +
             max 2 (2 / eps') * (1 + L_b) * ((1 - x) * klDiv V.w0 W.w0 + x * klDiv V.w1 W.w1) := by
         have hC_nn : 0 ≤ max 2 (2 / eps') * (1 + L_b) := by positivity
-        nlinarith [hest_mix, hkl_prior, hkl_conv]
+        exact le_trans hest_mix_ite (add_le_add (mul_le_mul_of_nonneg_left hkl_prior heps'.le)
+          (mul_le_mul_of_nonneg_left hkl_conv hC_nn))
       have hWinfo_nn : 0 ≤ W.info x := W.info_nonneg hx0 hx1
       have hbinKL_nn : 0 ≤ binKL x p :=
         (binKL_ge_two_sq_of_mem_Icc hx0 hx1 hp0 hp1).trans' (by positivity)
       have hterm_eps : eps' * (W.info x + binKL x p) + eps' * binKL x p ≤ eps * D_star := by
         have h1 : eps' * (W.info x + binKL x p) + eps' * binKL x p ≤ 2 * eps' * (binKL x p + W.info x) := by
-          nlinarith [hWinfo_nn, hbinKL_nn]
+          have hb : 0 ≤ eps' * W.info x := mul_nonneg heps'.le hWinfo_nn
+          linarith
         have h2 : 2 * eps' * (binKL x p + W.info x) = eps * (c_comp * (binKL x p + W.info x)) := by
           dsimp [eps']; ring
         rw [h2] at h1
@@ -4988,26 +5071,29 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
         have h8 : (2 : ℝ) * (4 / (eps * c_comp)) = 8 / (eps * c_comp) := by ring
         rw [h4, h8]
       have _ := hklWmp_nn
+      set T_lhs := |(1 - c_i) * ((1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
+              (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
+            x * ∑ z : Fin m, (V.w1 z - W.w1 z) *
+              (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z))) -
+          ∑ z : Fin m, (V.mix x z - W.mix x z) *
+            (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z))|
+      set T_1 := |(1 - c_i) * ((1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
+              (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
+            x * ∑ z : Fin m, (V.w1 z - W.w1 z) *
+              (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z)))|
+      set T_2 := |∑ z : Fin m, (V.mix x z - W.mix x z) *
+            (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z))|
       calc
-        |(1 - c_i) * ((1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
-                (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
-              x * ∑ z : Fin m, (V.w1 z - W.w1 z) *
-                (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z))) -
-            ∑ z : Fin m, (V.mix x z - W.mix x z) *
-              (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z))|
-            ≤ |(1 - c_i) * ((1 - x) * ∑ z : Fin m, (V.w0 z - W.w0 z) *
-                  (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z)) +
-                x * ∑ z : Fin m, (V.w1 z - W.w1 z) *
-                  (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix p z)))| +
-              |∑ z : Fin m, (V.mix x z - W.mix x z) *
-                (if W.mix x z = 0 then 0 else Real.log (W.mix x z / W.mix p z))| := htri
+        T_lhs ≤ T_1 + T_2 := htri
         _ ≤ (eps' * (W.info x + binKL x p) +
                 max 2 (2 / eps') * (1 + L_b) * ((1 - x) * klDiv V.w0 W.w0 + x * klDiv V.w1 W.w1)) +
               (eps' * binKL x p +
                 max 2 (2 / eps') * (1 + L_b) * ((1 - x) * klDiv V.w0 W.w0 + x * klDiv V.w1 W.w1)) :=
               add_le_add htri1 htri2
         _ ≤ eps * D_star + (2 * max 2 (2 / eps')) * (1 + L_b) *
-              ((1 - x) * klDiv V.w0 W.w0 + x * klDiv V.w1 W.w1) := by linarith
+              ((1 - x) * klDiv V.w0 W.w0 + x * klDiv V.w1 W.w1) := by
+              have h_eps_add : eps' * (W.info x + binKL x p) + eps' * binKL x p ≤ eps * D_star := hterm_eps
+              linarith
         _ = eps * D_star + max 4 (8 / (eps * c_comp)) * (1 + L_b) *
               ((1 - x) * klDiv V.w0 W.w0 + x * klDiv V.w1 W.w1) := by rw [hidC]
 
@@ -5025,7 +5111,7 @@ lemma exp_sub_one_sub_le_sq_mul_exp_abs (u : ℝ) :
     have hg_deriv : ∀ t : ℝ, HasDerivAt g (g' t) t := fun t => by
       have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
       have d1 : HasDerivAt (fun s : ℝ => s ^ 2 * Real.exp s) ((2 * t) * Real.exp t + t ^ 2 * Real.exp t) t :=
-        (hasDerivAt_pow 2 t).fun_mul (Real.hasDerivAt_exp t)
+        ((hasDerivAt_pow 2 t).fun_mul (Real.hasDerivAt_exp t)).congr_deriv (by simp)
       have hcomb := (((d1.fun_sub (Real.hasDerivAt_exp t)).fun_add (hasDerivAt_const t (1 : ℝ))).fun_add hid_t)
       refine hcomb.congr_deriv ?_
       dsimp [g']; ring
@@ -5097,15 +5183,16 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
         · have hmz_x : W.mix x z = x * W.w1 z := by dsimp [BinChannel.mix]; rw [← hz0]; ring
           have hmz_p : W.mix p z = p * W.w1 z := by dsimp [BinChannel.mix]; rw [← hz0]; ring
           have hZ : grZ W p z = 1 := by unfold grZ; exact umt_ite_pos hz0.symm
-          have htL : L0 * t = Real.log (1 / x) := by dsimp [t, grT_norm, L0]; field_simp [hL0_pos.ne']
+          have htL : L0 * t = Real.log (1 / x) := by
+            have hL0_ne : Real.log (1 / p) ≠ 0 := hL0_pos.ne'
+            dsimp [t, grT_norm]; field_simp [hL0_ne]
           have hrem0 : rem z = 0 := by
             dsimp [rem]
             rw [umt_ite_neg hz1_pos.ne', hmz_x, hmz_p, hZ, min_eq_right ht1, mul_one]
             have d1 : W.w1 z / (x * W.w1 z) = 1 / x := by field_simp [hz1_pos.ne', hx0.ne']
             have d2 : W.w1 z / (p * W.w1 z) = 1 / p := by field_simp [hz1_pos.ne', hp0.ne']
             rw [d1, d2, mul_sub, htL]
-            change Real.log (1 / x) - c_i * Real.log (1 / p) - (Real.log (1 / x) - c_i * L0) = 0
-            ring
+            dsimp [L0]; ring
           rw [hrem0, abs_zero, zero_div, Real.exp_zero, mul_one]
           linarith [W.w0_nonneg z]
         · set l := Real.log (W.w1 z / W.w0 z)
@@ -5117,7 +5204,8 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
             dsimp [BinChannel.mix]; nlinarith [mul_pos hp0 hz1_pos, mul_nonneg (sub_pos.mpr hp1).le hz0_pos.le]
           rcases le_or_gt 0 l with hl_nn | hl_neg
           · have hminZ : min (grZ W p z) t = min (l / L0) t := by
-              rw [hZ, max_eq_right (div_nonneg hl_nn hL0_pos.le), min_assoc, min_eq_right ht1]
+              rw [hZ, max_eq_right (div_nonneg hl_nn hL0_pos.le), min_assoc,
+                min_eq_right ((min_le_right _ _).trans ht1)]
             have hZ' : grZ W p z = min 1 (l / L0) := by
               rw [hZ, max_eq_right (div_nonneg hl_nn hL0_pos.le)]
             have hlog_bound : ∀ {q : ℝ} (hq0 : 0 < q) (hpq : p ≤ q) (hq1 : q ≤ 1),
@@ -5130,10 +5218,11 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
                 dsimp [tq, grT_norm]; rw [div_le_one hL0_pos]
                 exact Real.log_le_log (one_div_pos.mpr hq0) (one_div_le_one_div_of_le hp0 hpq)
               have htqL : L0 * tq = Real.log (1 / q) := by
-                dsimp [tq, grT_norm, L0]; field_simp [hL0_pos.ne']
+                have hL0_ne : Real.log (1 / p) ≠ 0 := hL0_pos.ne'
+                dsimp [tq, grT_norm]; field_simp [hL0_ne]
               have hmin_q : L0 * min (grZ W p z) tq = min l (Real.log (1 / q)) := by
-                rw [hZ, max_eq_right (div_nonneg hl_nn hL0_pos.le), min_assoc, min_eq_right htq1,
-                  ← mul_min_of_nonneg _ _ hL0_pos.le]
+                rw [hZ, max_eq_right (div_nonneg hl_nn hL0_pos.le), min_assoc,
+                  min_eq_right ((min_le_right _ _).trans htq1), ← mul_min_of_nonneg _ _ hL0_pos.le]
                 have hid1 : L0 * (l / L0) = l := by field_simp [hL0_pos.ne']
                 rw [hid1, htqL]
               have hlb : min l (Real.log (1 / q)) - Real.log 2 ≤ Real.log (W.w1 z / W.mix q z) := by
@@ -5167,17 +5256,21 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
                       dsimp [BinChannel.mix]; nlinarith [mul_nonneg hq0.le hz1_pos.le]
                     have hid : W.w1 z / ((1 / 2 : ℝ) * W.w0 z) = 2 * (W.w1 z / W.w0 z) := by
                       field_simp [hz0_pos.ne']
-                    have hlog := Real.log_le_log (div_pos hz1_pos hmq)
-                      (by rw [← hid]; exact div_le_div_of_nonneg_left hz1_pos.le (by positivity) hm_ge)
+                    have hrat : W.w1 z / W.mix q z ≤ 2 * (W.w1 z / W.w0 z) := by
+                      rw [← hid]; exact div_le_div_of_nonneg_left hz1_pos.le (by positivity) hm_ge
+                    have hlog := Real.log_le_log (div_pos hz1_pos hmq) hrat
                     rw [Real.log_mul two_ne_zero (div_pos hz1_pos hz0_pos).ne'] at hlog
                     linarith
                   · have h1q2 : 1 / q < 2 := by rw [div_lt_iff₀ hq0]; linarith
                     have hlog1q : Real.log (1 / q) ≤ Real.log 2 :=
                       Real.log_le_log (one_div_pos.mpr hq0) h1q2.le
                     linarith
+                have hlog2_nn : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
+                rw [min_add]
                 exact le_min (by linarith) (by linarith)
               rw [hmin_q, abs_le]; constructor <;> linarith
             have hx_b := hlog_bound hx0 hpx hx1
+            change |Real.log (W.w1 z / W.mix x z) - L0 * min (grZ W p z) t| ≤ Real.log 2 at hx_b
             have hp_b := hlog_bound hp0 le_rfl hp1.le
             have hpp : grT_norm p p = 1 := div_self hL0_pos.ne'
             rw [hpp, min_eq_left (grZ_mem_Icc W z).2] at hp_b
@@ -5193,7 +5286,8 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
                 (-(c_i * (Real.log (W.w1 z / W.mix p z) - L0 * grZ W p z)))
               rw [abs_neg, abs_mul, abs_of_nonneg hc0] at htri
               have hlog2_nn : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
-              nlinarith
+              have hmul_c := mul_le_mul hc1 hp_b (abs_nonneg _) zero_le_one
+              linarith [abs_le.mp hx_b, abs_le.mp hp_b]
             have hexp_le : Real.exp (|rem z| / 2) ≤ 2 := by
               calc
                 Real.exp (|rem z| / 2) ≤ Real.exp (Real.log 2) := Real.exp_le_exp.mpr (by linarith)
@@ -5221,7 +5315,7 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
                Real.log_nonpos (div_nonneg hz1_pos.le hm_p.le) ((div_le_one hm_p).mpr hbp.1)⟩
             have hrem_abs : |rem z| ≤ -l := by
               dsimp [rem]
-              rw [umt_ite_neg hz1_pos.ne', hZ0, hminZ0, mul_zero, sub_zero, mul_zero, sub_zero, abs_le]
+              rw [umt_ite_neg hz1_pos.ne', hminZ0, hZ0, mul_zero, sub_zero, mul_zero, sub_zero, abs_le]
               constructor <;> nlinarith
             have hexp_half : Real.exp (|rem z| / 2) ≤ Real.sqrt (W.w0 z / W.w1 z) := by
               have hinv_l : -l = Real.log (W.w0 z / W.w1 z) := by
@@ -5229,7 +5323,7 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
               calc
                 Real.exp (|rem z| / 2) ≤ Real.exp ((-l) / 2) := Real.exp_le_exp.mpr (by linarith)
                 _ = Real.sqrt (Real.exp (-l)) := by
-                    rw [← Real.sqrt_sq (Real.exp_pos ((-l) / 2)).le, ← Real.exp_add]
+                    rw [← Real.sqrt_sq (Real.exp_pos ((-l) / 2)).le, sq, ← Real.exp_add]
                     have : (-l) / 2 + (-l) / 2 = -l := by ring
                     rw [this]
                 _ = Real.sqrt (W.w0 z / W.w1 z) := by
@@ -5259,9 +5353,13 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
         pow_le_pow_left₀ (by positivity) hsq 2
       have he2 : Real.exp (|u| / 8) ^ 2 = Real.exp (|u| / 4) := by
         rw [sq, ← Real.exp_add]; ring_nf
-      nlinarith [sq_nonneg (|u| / 8)]
+      have hexp_lb : (|u| / 8) ^ 2 + 2 * (|u| / 8) + 1 ≤ Real.exp (|u| / 4) := by
+        rw [← he2]; linarith [show (|u| / 8 + 1) ^ 2 = (|u| / 8) ^ 2 + 2 * (|u| / 8) + 1 by ring]
+      have h_eq4 : (|u| / 4) ^ 2 = 4 * (|u| / 8) ^ 2 := by ring
+      have h_abs := abs_nonneg u
+      linarith
     have hmul : u ^ 2 * Real.exp (|u| / 4) ≤ (64 * Real.exp (|u| / 4)) * Real.exp (|u| / 4) := by
-      have hu2 : u ^ 2 = 16 * (|u| / 4) ^ 2 := by rw [sq_abs]; ring
+      have hu2 : u ^ 2 = 16 * (|u| / 4) ^ 2 := by rw [div_pow, sq_abs]; ring
       rw [hu2]
       exact mul_le_mul_of_nonneg_right (by linarith) (Real.exp_pos _).le
     have he2 : Real.exp (|u| / 4) * Real.exp (|u| / 4) = Real.exp (|u| / 2) := by
@@ -5297,7 +5395,14 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
           exact mul_le_mul_of_nonneg_left
             ((mul_le_mul_of_nonneg_left hexp_mon (sq_nonneg _)).trans (hquad_exp (rem z)))
             (sq_nonneg eta)
-        nlinarith [W.w1_nonneg z]
+        have hw1 := W.w1_nonneg z
+        calc W.w1 z * Real.exp (sgn * eta * rem z)
+            ≤ W.w1 z * (1 + sgn * eta * rem z + (sgn * eta * rem z) ^ 2 * Real.exp |sgn * eta * rem z|) :=
+              mul_le_mul_of_nonneg_left h1 hw1
+          _ ≤ W.w1 z * (1 + sgn * eta * rem z + eta ^ 2 * (64 * Real.exp (|rem z| / 2))) :=
+              mul_le_mul_of_nonneg_left (by linarith) hw1
+          _ = W.w1 z + sgn * eta * (W.w1 z * rem z) +
+                64 * eta ^ 2 * (W.w1 z * Real.exp (|rem z| / 2)) := by ring
       calc
         ∑ z : Fin m, W.w1 z * Real.exp (sgn * eta * rem z)
             ≤ ∑ z : Fin m, (W.w1 z + sgn * eta * (W.w1 z * rem z) +
@@ -5503,20 +5608,38 @@ theorem gr3_exchange_stability_at_three_fourths {m : ℕ}
               (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix x z) - c_i * Real.log (W.w0 z / W.mix p z))| ≤
             (1 - x) * ((eps / 96) * klDiv W.w0 (W.mix x) + max 2 (2 / (eps / 96)) * (1 + Lx) * klDiv V.w0 W.w0) +
             (1 - x) * ((eps / 64) * klDiv W.w0 (W.mix p) + max 2 (2 / (eps / 64)) * (1 + L_b) * klDiv V.w0 W.w0) := by
-          have := mul_le_mul_of_nonneg_left htri0 h1x_pos.le
-          nlinarith
+          have h_ifx : (∑ z : Fin m, (V.w0 z - W.w0 z) *
+              (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix x z))) =
+              ∑ z : Fin m, (V.w0 z - W.w0 z) * Real.log (W.w0 z / W.mix x z) :=
+            Finset.sum_congr rfl (fun z _ => by
+              split_ifs with hw0; · rw [hw0, hac0 z hw0, sub_self, zero_mul, zero_mul]; · rfl)
+          have h_ifp : (∑ z : Fin m, (V.w0 z - W.w0 z) *
+              (if W.w0 z = 0 then 0 else Real.log (W.w0 z / W.mix p z))) =
+              ∑ z : Fin m, (V.w0 z - W.w0 z) * Real.log (W.w0 z / W.mix p z) :=
+            Finset.sum_congr rfl (fun z _ => by
+              split_ifs with hw0; · rw [hw0, hac0 z hw0, sub_self, zero_mul, zero_mul]; · rfl)
+          rw [h_ifx, h_ifp] at htri0
+          have hm0 := mul_le_mul_of_nonneg_left htri0 h1x_pos.le
+          have h1 := add_le_add hmul_x hmul_p
+          linarith
         have h_term_eps : (1 - x) * ((eps / 96) * klDiv W.w0 (W.mix x)) +
             (1 - x) * ((eps / 64) * klDiv W.w0 (W.mix p)) ≤ (eps / 3) * D_star := by
           have h1 : (1 - x) * ((eps / 96) * klDiv W.w0 (W.mix x)) ≤ (eps / 6) * D_star := by
             have hid : (1 - x) * ((eps / 96) * klDiv W.w0 (W.mix x)) =
                 (eps / 96) * ((1 - x) * klDiv W.w0 (W.mix x)) := by ring
             rw [hid]
-            nlinarith [hklx_x, hDx]
+            calc (eps / 96) * ((1 - x) * klDiv W.w0 (W.mix x))
+                ≤ (eps / 96) * x := mul_le_mul_of_nonneg_left hklx_x (by positivity)
+              _ ≤ (eps / 96) * (16 * D_star) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+              _ = (eps / 6) * D_star := by ring
           have h2 : (1 - x) * ((eps / 64) * klDiv W.w0 (W.mix p)) ≤ (eps / 6) * D_star := by
             have hid : (1 - x) * ((eps / 64) * klDiv W.w0 (W.mix p)) =
                 (eps / 64) * ((1 - x) * klDiv W.w0 (W.mix p)) := by ring
             rw [hid]
-            nlinarith [hklp_x, hDx]
+            calc (eps / 64) * ((1 - x) * klDiv W.w0 (W.mix p))
+                ≤ (eps / 64) * (2 * x) := mul_le_mul_of_nonneg_left hklp_x (by positivity)
+              _ ≤ (eps / 64) * (2 * (16 * D_star)) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+              _ = (eps / 6) * D_star := by ring
           linarith
         have h_term_kl : (1 - x) * (max 2 (2 / (eps / 96)) * (1 + Lx) * klDiv V.w0 W.w0) +
             (1 - x) * (max 2 (2 / (eps / 64)) * (1 + L_b) * klDiv V.w0 W.w0) ≤
@@ -5756,7 +5879,7 @@ lemma gr4_cond_info_chain_rule {m : ℕ} (V W : BinChannel m) {x : ℝ} (hx0 : 0
     rcases eq_or_lt_of_le (sub_nonneg.mpr hx1) with h1x0 | h1x_pos
     · rw [← h1x0]; simp
     · rcases eq_or_lt_of_le (V.w0_nonneg z) with hv0 | hv0_pos
-      · rw [← hv0]; simp only [zero_mul, zero_sub, sub_zero, neg_mul]
+      · rw [← hv0]; simp only [zero_mul, zero_sub, neg_mul]
         split_ifs with hw0
         · rw [hw0]; simp
         · ring
@@ -5783,7 +5906,7 @@ lemma gr4_cond_info_chain_rule {m : ℕ} (V W : BinChannel m) {x : ℝ} (hx0 : 0
     rcases eq_or_lt_of_le hx0 with rfl | hx_pos
     · simp
     · rcases eq_or_lt_of_le (V.w1_nonneg z) with hv1 | hv1_pos
-      · rw [← hv1]; simp only [zero_mul, zero_sub, sub_zero, neg_mul]
+      · rw [← hv1]; simp only [zero_mul, zero_sub, neg_mul]
         split_ifs with hw1
         · rw [hw1]; simp
         · ring
@@ -5849,9 +5972,28 @@ theorem gr4_distinct_address_barrier {kA mG mC : ℕ}
             (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix p z))) := by
       intro a
       unfold gr3_scoreTerm
-      simp only [zero_mul, sub_zero]
-      ring
-    simp_rw [hpt_eq, ← Finset.mul_sum]
+      have h0 : (∑ z : Fin mG, ((V_G a).w0 z - W_G.w0 z) *
+            (if W_G.w0 z = 0 then 0 else Real.log (W_G.w0 z / W_G.mix (x a) z) -
+              0 * Real.log (W_G.w0 z / W_G.mix (x a) z))) -
+          (∑ z : Fin mG, ((V_G a).w0 z - W_G.w0 z) *
+            (if W_G.w0 z = 0 then 0 else Real.log (W_G.w0 z / W_G.mix (x a) z) -
+              (1 / 2 : ℝ) * Real.log (W_G.w0 z / W_G.mix p z))) =
+          (1 / 2 : ℝ) * ∑ z : Fin mG, ((V_G a).w0 z - W_G.w0 z) *
+            (if W_G.w0 z = 0 then 0 else Real.log (W_G.w0 z / W_G.mix p z)) := by
+        rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl (fun z _ => by split_ifs <;> ring)
+      have h1 : (∑ z : Fin mG, ((V_G a).w1 z - W_G.w1 z) *
+            (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix (x a) z) -
+              0 * Real.log (W_G.w1 z / W_G.mix (x a) z))) -
+          (∑ z : Fin mG, ((V_G a).w1 z - W_G.w1 z) *
+            (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix (x a) z) -
+              (1 / 2 : ℝ) * Real.log (W_G.w1 z / W_G.mix p z))) =
+          (1 / 2 : ℝ) * ∑ z : Fin mG, ((V_G a).w1 z - W_G.w1 z) *
+            (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix p z)) := by
+        rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+        refine Finset.sum_congr rfl (fun z _ => by split_ifs <;> ring)
+      linarith
+    simp_rw [hpt_eq]; rw [← Finset.mul_sum]
     have h0_zero : ∑ a : Fin kA, pa a * ((1 - x a) * ∑ z : Fin mG, ((V_G a).w0 z - W_G.w0 z) *
         (if W_G.w0 z = 0 then 0 else Real.log (W_G.w0 z / W_G.mix p z))) = 0 := by
       have hswap : ∑ a : Fin kA, pa a * ((1 - x a) * ∑ z : Fin mG, ((V_G a).w0 z - W_G.w0 z) *
@@ -5942,7 +6084,18 @@ theorem gr4_distinct_address_barrier {kA mG mC : ℕ}
         ∑ a : Fin kA, pa a * (binKL (x a) p + 4 * W_G.info (x a) - 3 * (W_C a).info (x a)) := by
       dsimp [O2, G2_GA]
       rw [hIA_eq]
-      simp only [mul_sub, mul_add, umt_sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum]
+      have h_ex : ∑ a : Fin kA, pa a * (binKL (x a) p + 4 * W_G.info (x a) - 3 * (W_C a).info (x a)) =
+          ∑ a : Fin kA, pa a * binKL (x a) p + 4 * ∑ a : Fin kA, pa a * W_G.info (x a) -
+            3 * ∑ a : Fin kA, pa a * (W_C a).info (x a) := by
+        rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl (fun a _ => by ring)
+      have h_dC : ∑ a : Fin kA, pa a * ((V_C a).info (x a) - (W_C a).info (x a)) =
+          ∑ a : Fin kA, pa a * (V_C a).info (x a) - ∑ a : Fin kA, pa a * (W_C a).info (x a) := by
+        rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl (fun a _ => by ring)
+      have h_dG : ∑ a : Fin kA, pa a * ((V_G a).info (x a) - W_G.info (x a)) =
+          ∑ a : Fin kA, pa a * (V_G a).info (x a) - ∑ a : Fin kA, pa a * W_G.info (x a) := by
+        rw [← Finset.sum_sub_distrib]; refine Finset.sum_congr rfl (fun a _ => by ring)
+      rw [h_ex, h_dC, h_dG]
       ring
     have hsumC : ∑ a : Fin kA, pa a * ((V_C a).info (x a) - (W_C a).info (x a)) ≤
         (1 / 8 : ℝ) * ∑ a : Fin kA, pa a * (binKL (x a) p + 4 * W_G.info (x a) - 3 * (W_C a).info (x a)) +
@@ -5964,9 +6117,10 @@ theorem gr4_distinct_address_barrier {kA mG mC : ℕ}
         _ = (1 / 8 : ℝ) * ∑ a : Fin kA, pa a * (binKL (x a) p + 4 * W_G.info (x a) - 3 * (W_C a).info (x a)) +
               (C_stab * (1 + L_b) + 1) * ∑ a : Fin kA, pa a *
                 ((1 - x a) * klDiv (V_C a).w0 (W_C a).w0 + x a * klDiv (V_C a).w1 (W_C a).w1) := by
-            simp only [mul_add, Finset.sum_add_distrib, ← Finset.mul_sum]
-            refine congrArg₂ (· + ·) (by rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun a _ => by ring))
-              (by rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun a _ => by ring))
+            rw [Finset.sum_add_distrib]
+            congr 1
+            · rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun a _ => by ring)
+            · rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun a _ => by ring)
         _ ≤ (1 / 8 : ℝ) * ∑ a : Fin kA, pa a * (binKL (x a) p + 4 * W_G.info (x a) - 3 * (W_C a).info (x a)) +
               (C_stab * (1 + L_b) + 1) * delta := by
             have hcoef : 0 ≤ C_stab * (1 + L_b) + 1 := by positivity
@@ -6001,10 +6155,8 @@ theorem gr4_distinct_address_barrier {kA mG mC : ℕ}
             -(1 / 8 : ℝ) * ∑ a : Fin kA, pa a * (binKL (x a) p + 4 * W_G.info (x a) - 3 * (W_C a).info (x a)) -
               C_stab * (1 + L_b) * ∑ a : Fin kA, pa a *
                 ((1 - x a) * klDiv (V_G a).w0 W_G.w0 + x a * klDiv (V_G a).w1 W_G.w1) := by
-          simp only [neg_mul, mul_add, Finset.sum_add_distrib, umt_sum_neg_distrib, ← Finset.mul_sum]
-          refine congrArg₂ (· - ·) ?_ ?_
-          · rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun a _ => by ring)
-          · rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun a _ => by ring)
+          rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
+          refine Finset.sum_congr rfl (fun a _ => by ring)
         have hC_nn : 0 ≤ C_stab * (1 + L_b) := mul_nonneg hC_stab (by linarith)
         linarith [mul_le_mul_of_nonneg_left hTC_G hC_nn]
       linarith
@@ -6026,19 +6178,17 @@ noncomputable def gr4a_decoyTotal (k : ℕ) (p : ℝ) : ℝ :=
 noncomputable def gr4a_testChannel (s : ℝ) (hs : 1 ≤ s) : BinChannel 2 where
   w0 := ![1 - 1 / s, 1 / s]
   w1 := ![0, 1]
-  w0_nonneg z := by
-    fin_cases z
-    · simp only [Matrix.cons_val_zero]; rw [sub_nonneg, div_le_one (by linarith)]; exact hs
-    · simp only [Matrix.cons_val_one, Matrix.head_cons]; positivity
-  w1_nonneg z := by fin_cases z <;> norm_num
-  w0_sum := by rw [Fin.sum_univ_two]; simp; ring
-  w1_sum := by rw [Fin.sum_univ_two]; simp
+  w0_nonneg := Fin.forall_fin_two.mpr ⟨by simp; rw [sub_nonneg, div_le_one (by linarith)]; exact hs,
+    by simp; positivity⟩
+  w1_nonneg := Fin.forall_fin_two.mpr ⟨by simp, by simp⟩
+  w0_sum := by rw [Fin.sum_univ_two]; dsimp; ring
+  w1_sum := by rw [Fin.sum_univ_two]; dsimp; norm_num
 
 lemma grF_eq_one_add_mul_log {t : ℝ} (ht : 0 < t) :
     grF t = (1 + t) * Real.log (1 + t) - t * Real.log t := by
   unfold grF grU grL grL_fn
   simp only [umt_ite_neg ht.ne']
-  have hid : 1 + 1 / t = (1 + t) / t := by field_simp [ht.ne']
+  have hid : 1 + 1 / t = (1 + t) / t := by field_simp [ht.ne']; ring
   rw [hid, Real.log_div (by linarith) ht.ne']
   ring
 
@@ -6204,22 +6354,18 @@ lemma gr4a_mixInfoRaw_continuousOn {m : ℕ} (hm : 0 < m) (W : BinChannel m)
 noncomputable def gr4a_decoyChannel (k : ℕ) (hk : 2 ≤ k) : BinChannel 3 where
   w0 := ![1 / (k : ℝ), 0, 1 - 1 / (k : ℝ)]
   w1 := ![0, 1 / (k : ℝ), 1 - 1 / (k : ℝ)]
-  w0_nonneg z := by
+  w0_nonneg := by
     have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (by omega)
     have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast (by omega : 1 ≤ k)
-    fin_cases z
-    · simp; positivity
-    · simp
-    · simp; rw [sub_nonneg, div_le_one hk_pos]; exact hk1
-  w1_nonneg z := by
+    exact Fin.forall_fin_three.mpr
+      ⟨by simp; positivity, by simp, by simp; rw [sub_nonneg, div_le_one hk_pos]; exact hk1⟩
+  w1_nonneg := by
     have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (by omega)
     have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast (by omega : 1 ≤ k)
-    fin_cases z
-    · simp
-    · simp; positivity
-    · simp; rw [sub_nonneg, div_le_one hk_pos]; exact hk1
-  w0_sum := by rw [Fin.sum_univ_three]; simp; ring
-  w1_sum := by rw [Fin.sum_univ_three]; simp; ring
+    exact Fin.forall_fin_three.mpr
+      ⟨by simp, by simp; positivity, by simp; rw [sub_nonneg, div_le_one hk_pos]; exact hk1⟩
+  w0_sum := by rw [Fin.sum_univ_three]; dsimp; ring
+  w1_sum := by rw [Fin.sum_univ_three]; dsimp; ring
 
 lemma gr4a_decoyChannel_info {k : ℕ} (hk : 2 ≤ k) {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
     (gr4a_decoyChannel k hk).info p = gr4a_decoyGain k p := by
@@ -6251,7 +6397,8 @@ lemma gr4a_binEnt_eq_mul_grF {r : ℝ} (hr : 0 < r) :
   have h1r : 0 < 1 + r := by linarith
   have h1p : 1 - p = r / (1 + r) := by dsimp [p]; field_simp [h1r.ne']; ring
   unfold binEnt
-  rw [h1p, grF_eq_one_add_mul_log hr, Real.log_div hr.ne' h1r.ne', one_div, Real.log_inv]
+  have hp_log : Real.log p = -Real.log (1 + r) := by dsimp [p]; rw [one_div, Real.log_inv]
+  rw [h1p, grF_eq_one_add_mul_log hr, Real.log_div hr.ne' h1r.ne', hp_log]
   dsimp [p]
   field_simp [h1r.ne']
   ring
@@ -6275,7 +6422,7 @@ lemma gr4a_test_strict_lt_decoy {k : ℕ} (hk : 2 ≤ k) {s : ℝ} (hs : 1 < s) 
       have hcont_f : Continuous (fun y : ℝ => (1 + y) * Real.log (1 + y) - y * Real.log y) :=
         (Real.continuous_mul_log.comp (by fun_prop)).sub Real.continuous_mul_log
       exact hcont_f.continuousOn.congr (fun t ht =>
-        (grF_eq_one_add_mul_log (lt_of_lt_of_le hsk1_pos ht.1)).symm)
+        grF_eq_one_add_mul_log (lt_of_lt_of_le hsk1_pos ht.1))
     exact h1.sub h2
   have hg_mono : StrictMonoOn g (Set.Icc (s ^ (k - 1)) (s ^ k)) := by
     refine strictMonoOn_of_hasDerivWithinAt_pos (convex_Icc _ _) hg_cont ?_ ?_
@@ -6344,16 +6491,17 @@ theorem gr4a_cond_indep_upper_obstruction {k : ℕ} (hk : 2 ≤ k) {c : ℝ}
       rw [gr4a_testChannel_info hs.le hr_pos, hrs_eq]
     have hstrict := gr4a_test_strict_lt_decoy hk hs
     have hdecoy_eq : gr4a_decoyGain k p = p * grF r / k := by
-      unfold gr4a_decoyGain; rw [hbin]; ring
+      unfold gr4a_decoyGain; rw [hbin]
     have htest_lt : (gr4a_testChannel s hs.le).info p < gr4a_decoyGain k p := by
       rw [htest_eq, hdecoy_eq]
       have h1 : p * (grF (s ^ k) - grF (s ^ (k - 1))) < p * (grF (s ^ k) / (k : ℝ)) :=
         mul_lt_mul_of_pos_left (lt_trans hstrict.1 hstrict.2) hp0
-      dsimp [r]; linarith
+      have h2 : p * (grF (s ^ k) / (k : ℝ)) = p * grF r / (k : ℝ) := by dsimp [r]; ring
+      exact lt_of_lt_of_eq h1 h2
     have hgrF1 : 0 < grF 1 := grF_pos zero_lt_one
     have hgrFr : grF 1 < grF r := by
       have hr1 : 1 < r := one_lt_pow₀ hs (by omega)
-      exact grF_strictMonoOn (by norm_num) (by linarith) hr1
+      exact grF_strictMonoOn (by norm_num) hr_pos.le hr1
     have hgrFr_pos : 0 < grF r := lt_trans hgrF1 hgrFr
     have hrat_eq : gr4a_decoyTotal k p / (p * (grF r - grF 1)) =
         (1 - (1 - 1 / (k : ℝ)) ^ k) / (1 - grF 1 / grF r) := by
@@ -6391,7 +6539,7 @@ theorem gr4a_cond_indep_upper_obstruction {k : ℕ} (hk : 2 ≤ k) {c : ℝ}
       dsimp [r, s]; rw [Real.log_pow, Real.log_exp]
     have h1 : M < Real.log r := by
       rw [hlog_eq]
-      have hid : (k : ℝ) * (M / (k : ℝ) + 1) = M + (k : ℝ) := by field_simp [hk_pos.ne']; ring
+      have hid : (k : ℝ) * (M / (k : ℝ) + 1) = M + (k : ℝ) := by field_simp [hk_pos.ne']
       linarith
     have h2 : Real.log r < grF r := by
       rw [grF_eq_one_add_mul_log hr_pos]
@@ -6405,9 +6553,11 @@ theorem gr4a_cond_indep_upper_obstruction {k : ℕ} (hk : 2 ≤ k) {c : ℝ}
   have hrat_eq := hpart.2.2.2
   have hstrict_gap : alpha * grF r < c * (grF r - grF 1) := by
     have h1 : c * grF 1 < (gap / 2) * grF r := by
-      have hid : (gap / 2) * M = c * grF 1 := by dsimp [M]; field_simp [hgap_pos.ne']; ring
+      have hid : (gap / 2) * M = c * grF 1 := by dsimp [M]; field_simp [hgap_pos.ne']
       nlinarith [mul_lt_mul_of_pos_left hgrFr_gt (by positivity : 0 < gap / 2)]
     have h2 : gap * grF r = (c - alpha) * grF r := by rfl
+    have hgrFr_pos : 0 < grF r := lt_trans hM_pos hgrFr_gt
+    have hgap_mul : 0 < gap * grF r := mul_pos hgap_pos hgrFr_pos
     linarith
   have htotal_strict : alpha * binEnt p < c * (p * (grF r - grF 1)) := by
     rw [hbin]
@@ -6422,10 +6572,10 @@ theorem gr4a_cond_indep_upper_obstruction {k : ℕ} (hk : 2 ≤ k) {c : ℝ}
       0 ⟨le_rfl, zero_le_one⟩
   have h0_test : gr4a_mixInfoRaw (gr4a_testChannel s hs.le) p 0 = (gr4a_testChannel s hs.le).info p := by
     rw [← gr4a_mixInfoRaw_eq_info (by norm_num) (gr4a_testChannel s hs.le) hp0 hp1 le_rfl zero_le_one]
-    congr 1; ext z <;> simp [gr4a_mixUniform]
+    congr 1; dsimp [gr4a_mixUniform]; congr 1 <;> ext z <;> simp
   have h0_decoy : gr4a_mixInfoRaw (gr4a_decoyChannel k hk) p 0 = (gr4a_decoyChannel k hk).info p := by
     rw [← gr4a_mixInfoRaw_eq_info (by norm_num) (gr4a_decoyChannel k hk) hp0 hp1 le_rfl zero_le_one]
-    congr 1; ext z <;> simp [gr4a_mixUniform]
+    congr 1; dsimp [gr4a_mixUniform]; congr 1 <;> ext z <;> simp
   have hdecoy0 : (gr4a_decoyChannel k hk).info p = gr4a_decoyGain k p :=
     gr4a_decoyChannel_info hk hp0 hp1
   have hgap1_pos : 0 < gr4a_decoyGain k p - (gr4a_testChannel s hs.le).info p := sub_pos.mpr htest_lt
@@ -6437,9 +6587,9 @@ theorem gr4a_cond_indep_upper_obstruction {k : ℕ} (hk : 2 ≤ k) {c : ℝ}
       alpha * (gr4a_mixInfoRaw (gr4a_decoyChannel k hk) p eta * (k : ℝ))
   have hc1 : ContinuousWithinAt F_diff1 (Set.Icc 0 1) 0 := hcont_decoy.sub hcont_test
   have hc2 : ContinuousWithinAt F_diff2 (Set.Icc 0 1) 0 :=
-    (continuousOn_const.mul (continuousOn_const.mul (continuous_const.sub continuous_id).continuousOn)
-      0 ⟨le_rfl, zero_le_one⟩).sub
-      (continuousOn_const.mul (hcont_decoy.mul continuousOn_const))
+    (continuousWithinAt_const.mul (continuousWithinAt_const.mul
+      (continuousWithinAt_const.sub continuousWithinAt_id))).sub
+      (continuousWithinAt_const.mul (hcont_decoy.mul continuousWithinAt_const))
   have hv1 : 0 < F_diff1 0 := by dsimp [F_diff1]; rw [h0_decoy, h0_test, hdecoy0]; exact hgap1_pos
   have hv2 : 0 < F_diff2 0 := by
     dsimp [F_diff2]
@@ -6480,8 +6630,8 @@ theorem gr1_sharp_two_read_three_fourths_factor :
     (∀ d0 : ℝ, 0 < d0 → d0 ≤ 1 → ∀ p : ℝ, 0 < p → p ≤ d0 →
       binEnt p ≤ 2 * d0 * (1 + Real.log (1 / d0))) ∧
     (∀ c : ℝ, 3 / 4 < c →
-      ∃ (s eta p : ℝ) (hs : 1 < s) (heta0 : 0 < eta),
-        0 < p ∧ p < 1 / 2 ∧ eta < 1 / 2 ∧
+      ∃ (s eta p : ℝ) (hs : 1 < s) (heta0 : 0 < eta) (_heta12 : eta < 1 / 2),
+        0 < p ∧ p < 1 / 2 ∧
         (gr4a_mixUniform (by norm_num : 0 < 2) (gr4a_testChannel s hs.le) eta heta0.le (by linarith)).info p <
           (gr4a_mixUniform (by norm_num : 0 < 3) (gr4a_decoyChannel 2 le_rfl) eta heta0.le (by linarith)).info p ∧
         (3 / 4 : ℝ) * ((gr4a_mixUniform (by norm_num : 0 < 3)
@@ -6515,7 +6665,7 @@ theorem gr1_sharp_two_read_three_fourths_factor :
           · intro t ht
             have ht_pos : 0 < t := lt_of_lt_of_le hp0 (interior_subset ht).1
             have hd := ((hasDerivAt_id' t).neg.fun_mul (Real.hasDerivAt_log ht_pos.ne')).congr_deriv
-              (by field_simp [ht_pos.ne']; ring)
+              (by dsimp; field_simp [ht_pos.ne']; ring)
             exact hd.hasDerivWithinAt
           · intro t ht
             have ht_int : t ∈ Set.Ioo p d0 := by simpa [interior_Icc] using ht
@@ -6535,11 +6685,8 @@ theorem gr1_sharp_two_read_three_fourths_factor :
     have hc' : 1 - (1 - 1 / (2 : ℝ)) ^ 2 < c := by linarith
     rcases (gr4a_cond_indep_upper_obstruction (k := 2) le_rfl hc').2 with
       ⟨s, eta, hs, heta0, heta12, hp0, hp12, hlt_ch, hlt_tot⟩
-    refine ⟨s, eta, 1 / (1 + s ^ 2), hs, heta0, hp0, hp12, heta12, hlt_ch, ?_⟩
-    have hcoeff : (1 - (1 - 1 / (2 : ℝ)) ^ 2) = 3 / 4 := by norm_num
-    rw [hcoeff] at hlt_tot
-    have hcast : ((2 : ℕ) : ℝ) = 2 := by norm_num
-    rw [hcast] at hlt_tot
+    refine ⟨s, eta, 1 / (1 + s ^ 2), hs, heta0, heta12, hp0, hp12, hlt_ch, ?_⟩
+    norm_num at hlt_tot
     exact hlt_tot
 
 /-! ### GR5: Averaged prior change `E[R(X, p)] ≤ 17/16` and general horizon bounds -/
@@ -6569,7 +6716,7 @@ lemma gr5RatExpLo_le_exp {x : ℚ} (hx : 0 ≤ x) (M : ℕ) :
               fun w : ℝ => 1 + ∑ j ∈ Finset.range (N + 1), w ^ (j + 1) / (Nat.factorial (j + 1) : ℝ) := by
             ext w
             rw [Finset.sum_range_succ']
-            simp
+            simp [add_comm]
           have hsum_d : HasDerivAt
               (fun w : ℝ => 1 + ∑ j ∈ Finset.range (N + 1), w ^ (j + 1) / (Nat.factorial (j + 1) : ℝ))
               (0 + ∑ j ∈ Finset.range (N + 1), y ^ j / (Nat.factorial j : ℝ)) y := by
@@ -6580,8 +6727,7 @@ lemma gr5RatExpLo_le_exp {x : ℚ} (hx : 0 ≤ x) (M : ℕ) :
             have hfac : (Nat.factorial j : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero j)
             have hj1 : ((j : ℝ) + 1) ≠ 0 := by positivity
             field_simp [hfac, hj1]
-            ring
-          rw [hfun_eq]
+          dsimp only [g]; rw [hfun_eq]
           exact ((Real.hasDerivAt_exp y).fun_sub hsum_d).congr_deriv (by ring)
         have hmono : MonotoneOn g (Set.Ici 0) := by
           refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
@@ -6662,7 +6808,7 @@ lemma ratLogBin_spec {q : ℚ} (hq : 0 < q) (N : ℕ) :
     rw [hlog_inv] at hs
     exact ⟨by linarith [hs.2], by linarith [hs.1]⟩
 
-def gr5Intervals : List (ℚ × ℚ × ℚ × ℚ) :=
+def gr5Intervals_p1 : List (ℚ × ℚ × ℚ × ℚ) :=
   [(1/512, 3/1024, 197/200, 1963/2000), (3/1024, 9/2048, 1963/2000, 122/125),
    (9/2048, 13/2048, 122/125, 1941/2000), (13/2048, 9/1024, 1941/2000, 241/250),
    (9/1024, 3/256, 241/250, 957/1000), (3/256, 1/64, 957/1000, 949/1000),
@@ -6670,29 +6816,40 @@ def gr5Intervals : List (ℚ × ℚ × ℚ × ℚ) :=
    (49/2048, 59/2048, 933/1000, 1849/2000), (59/2048, 69/2048, 1849/2000, 1833/2000),
    (69/2048, 5/128, 1833/2000, 227/250), (5/128, 23/512, 227/250, 899/1000),
    (23/512, 51/1024, 899/1000, 1783/2000), (51/1024, 57/1024, 1783/2000, 883/1000),
-   (57/1024, 63/1024, 883/1000, 1749/2000), (63/1024, 139/2048, 1749/2000, 1731/2000),
-   (139/2048, 19/256, 1731/2000, 1713/2000), (19/256, 83/1024, 1713/2000, 847/1000),
-   (83/1024, 177/2048, 847/1000, 1679/2000), (177/2048, 47/512, 1679/2000, 104/125),
-   (47/512, 25/256, 104/125, 103/125), (25/256, 53/512, 103/125, 102/125),
-   (53/512, 223/2048, 102/125, 1617/2000), (223/2048, 235/2048, 1617/2000, 1601/2000),
-   (235/2048, 125/1024, 1601/2000, 1581/2000), (125/1024, 261/2048, 1581/2000, 783/1000),
-   (261/2048, 17/128, 783/1000, 1551/2000), (17/128, 71/512, 1551/2000, 307/400),
-   (71/512, 297/2048, 307/400, 1517/2000), (297/2048, 311/2048, 1517/2000, 749/1000),
-   (311/2048, 81/512, 749/1000, 37/50), (81/512, 339/2048, 37/50, 1459/2000),
+   (57/1024, 63/1024, 883/1000, 1749/2000)]
+
+def gr5Intervals_p2 : List (ℚ × ℚ × ℚ × ℚ) :=
+  [(63/1024, 139/2048, 1749/2000, 1731/2000), (139/2048, 19/256, 1731/2000, 1713/2000),
+   (19/256, 83/1024, 1713/2000, 847/1000), (83/1024, 177/2048, 847/1000, 1679/2000),
+   (177/2048, 47/512, 1679/2000, 104/125), (47/512, 25/256, 104/125, 103/125),
+   (25/256, 53/512, 103/125, 102/125), (53/512, 223/2048, 102/125, 1617/2000),
+   (223/2048, 235/2048, 1617/2000, 1601/2000), (235/2048, 125/1024, 1601/2000, 1581/2000),
+   (125/1024, 261/2048, 1581/2000, 783/1000), (261/2048, 17/128, 783/1000, 1551/2000),
+   (17/128, 71/512, 1551/2000, 307/400), (71/512, 297/2048, 307/400, 1517/2000),
+   (297/2048, 311/2048, 1517/2000, 749/1000)]
+
+def gr5Intervals_p3 : List (ℚ × ℚ × ℚ × ℚ) :=
+  [(311/2048, 81/512, 749/1000, 37/50), (81/512, 339/2048, 37/50, 1459/2000),
    (339/2048, 177/1024, 1459/2000, 719/1000), (177/1024, 185/1024, 719/1000, 283/400),
    (185/1024, 193/1024, 283/400, 87/125), (193/1024, 101/512, 87/125, 683/1000),
    (101/512, 423/2048, 683/1000, 669/1000), (423/2048, 221/1024, 669/1000, 1309/2000),
    (221/1024, 459/2048, 1309/2000, 1283/2000), (459/2048, 479/2048, 1283/2000, 313/500),
    (479/2048, 501/2048, 313/500, 1217/2000), (501/2048, 261/1024, 1217/2000, 1183/2000),
    (261/1024, 545/2048, 1183/2000, 229/400), (545/2048, 569/2048, 229/400, 69/125),
-   (569/2048, 297/1024, 69/125, 53/100), (297/1024, 619/2048, 53/100, 203/400),
-   (619/2048, 323/1024, 203/400, 193/400), (323/1024, 675/2048, 193/400, 909/2000),
-   (675/2048, 351/1024, 909/2000, 171/400), (351/1024, 183/512, 171/400, 99/250),
-   (183/512, 381/1024, 99/250, 727/2000), (381/1024, 791/2048, 727/2000, 661/2000),
-   (791/2048, 823/2048, 661/2000, 117/400), (823/2048, 427/1024, 117/400, 507/2000),
-   (427/1024, 221/512, 507/2000, 107/500), (221/512, 915/2048, 107/500, 171/1000),
-   (915/2048, 473/1024, 171/1000, 63/500), (473/1024, 489/1024, 63/500, 153/2000),
-   (489/1024, 63/128, 153/2000, 11/400), (63/128, 1/2, 11/400, 0/1)]
+   (569/2048, 297/1024, 69/125, 53/100)]
+
+def gr5Intervals_p4 : List (ℚ × ℚ × ℚ × ℚ) :=
+  [(297/1024, 619/2048, 53/100, 203/400), (619/2048, 323/1024, 203/400, 193/400),
+   (323/1024, 675/2048, 193/400, 909/2000), (675/2048, 351/1024, 909/2000, 171/400),
+   (351/1024, 183/512, 171/400, 99/250), (183/512, 381/1024, 99/250, 727/2000),
+   (381/1024, 791/2048, 727/2000, 661/2000), (791/2048, 823/2048, 661/2000, 117/400),
+   (823/2048, 427/1024, 117/400, 507/2000), (427/1024, 221/512, 507/2000, 107/500),
+   (221/512, 915/2048, 107/500, 171/1000), (915/2048, 473/1024, 171/1000, 63/500),
+   (473/1024, 489/1024, 63/500, 153/2000), (489/1024, 63/128, 153/2000, 11/400),
+   (63/128, 1/2, 11/400, 0/1)]
+
+def gr5Intervals : List (ℚ × ℚ × ℚ × ℚ) :=
+  gr5Intervals_p1 ++ gr5Intervals_p2 ++ gr5Intervals_p3 ++ gr5Intervals_p4
 
 def gr5IntervalOK (p0 p1 z0 z1 : ℚ) : Bool :=
   let d := p1 - p0
@@ -6750,9 +6907,8 @@ def gr5QrExpLo (x : QR) : ℕ → QR
   induction M with
   | zero => simp [gr5QrExpLo]
   | succ k ih =>
-    simp only [gr5QrExpLo, Finset.sum_range_succ, QR.add_toRat, QR.div_toRat,
-      QR.pow_toRat, QR.ofNat_toRat]
-    rw [ih]
+    rw [gr5QrExpLo, Finset.sum_range_succ, QR.add_toRat, QR.div_toRat,
+      QR.pow_toRat, QR.ofNat_toRat, ih]
 
 def gr5QrLog2Lo : QR := qrLogGeOneLo (QR.ofNat 2) 8
 def gr5QrLog2Hi : QR := qrLogGeOneHi (QR.ofNat 2) 8
@@ -6781,10 +6937,11 @@ def qrLogBinPowHi : ℕ → QR → ℕ → QR
   | zero => simp [qrLogBinPowLo, ratLogBinPowLo]
   | succ k ih =>
     unfold qrLogBinPowLo ratLogBinPowLo
-    rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_ofNat, decide_eq_true_eq]
-    split_ifs
-    · simp only [QR.add_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_ofNat, gr5QrLog2Lo_toRat, ih]
-    · exact qrLogGeOneLo_toRat q N
+    rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_ofNat]
+    by_cases h : 2 ≤ q.toRat
+    · simp only [h, decide_true, ↓reduceIte, QR.add_toRat, QR.div_toRat, QR.ofNat_toRat,
+        Nat.cast_ofNat, gr5QrLog2Lo_toRat, ih]
+    · simp only [h, decide_false, Bool.false_eq_true, ↓reduceIte, qrLogGeOneLo_toRat]
 
 @[simp] lemma qrLogBinPowHi_toRat (k : ℕ) (q : QR) (N : ℕ) :
     (qrLogBinPowHi k q N).toRat = ratLogBinPowHi k q.toRat N := by
@@ -6792,10 +6949,11 @@ def qrLogBinPowHi : ℕ → QR → ℕ → QR
   | zero => simp [qrLogBinPowHi, ratLogBinPowHi]
   | succ k ih =>
     unfold qrLogBinPowHi ratLogBinPowHi
-    rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_ofNat, decide_eq_true_eq]
-    split_ifs
-    · simp only [QR.add_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_ofNat, gr5QrLog2Hi_toRat, ih]
-    · exact qrLogGeOneHi_toRat q N
+    rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_ofNat]
+    by_cases h : 2 ≤ q.toRat
+    · simp only [h, decide_true, ↓reduceIte, QR.add_toRat, QR.div_toRat, QR.ofNat_toRat,
+        Nat.cast_ofNat, gr5QrLog2Hi_toRat, ih]
+    · simp only [h, decide_false, Bool.false_eq_true, ↓reduceIte, qrLogGeOneHi_toRat]
 
 def qrLogBinLo (q : QR) (N : ℕ) : QR :=
   if (QR.ofNat 1).ble q then qrLogBinPowLo 12 q N
@@ -6808,18 +6966,20 @@ def qrLogBinHi (q : QR) (N : ℕ) : QR :=
 @[simp] lemma qrLogBinLo_toRat (q : QR) (N : ℕ) :
     (qrLogBinLo q N).toRat = ratLogBinLo q.toRat N := by
   unfold qrLogBinLo ratLogBinLo
-  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one, decide_eq_true_eq]
-  split_ifs
-  · exact qrLogBinPowLo_toRat 12 q N
-  · simp only [QR.neg_toRat, qrLogBinPowHi_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
+  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one]
+  by_cases h : 1 ≤ q.toRat
+  · simp only [h, decide_true, ↓reduceIte, qrLogBinPowLo_toRat]
+  · simp only [h, decide_false, Bool.false_eq_true, ↓reduceIte,
+      QR.neg_toRat, qrLogBinPowHi_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
 
 @[simp] lemma qrLogBinHi_toRat (q : QR) (N : ℕ) :
     (qrLogBinHi q N).toRat = ratLogBinHi q.toRat N := by
   unfold qrLogBinHi ratLogBinHi
-  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one, decide_eq_true_eq]
-  split_ifs
-  · exact qrLogBinPowHi_toRat 12 q N
-  · simp only [QR.neg_toRat, qrLogBinPowLo_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
+  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one]
+  by_cases h : 1 ≤ q.toRat
+  · simp only [h, decide_true, ↓reduceIte, qrLogBinPowHi_toRat]
+  · simp only [h, decide_false, Bool.false_eq_true, ↓reduceIte,
+      QR.neg_toRat, qrLogBinPowLo_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
 
 def gr5Intervals_qr : List (QR × QR × QR × QR) :=
   [
@@ -6931,7 +7091,6 @@ lemma gr5IntervalOK_qr_eq (p0 p1 z0 z1 : QR) :
     qrLogBinLo_toRat, qrLogBinHi_toRat, gr5QrExpLo_toRat,
     apply_ite QR.toRat, decide_eq_true_eq]
   norm_num
-  try rfl
 
 def gr5ChainGo_qr (prev : QR) : List (QR × QR × QR × QR) → Bool
   | [] => prev.beq (QR.frac 1 2)
@@ -6967,7 +7126,8 @@ lemma gr5_intervals_certified :
       gr5ChainOK gr5Intervals = true := by
   have hlist_eq : gr5Intervals =
       gr5Intervals_qr.map (fun iv => (iv.1.toRat, iv.2.1.toRat, iv.2.2.1.toRat, iv.2.2.2.toRat)) := by
-    simp only [gr5Intervals, gr5Intervals_qr, List.map_cons, List.map_nil]
+    simp only [gr5Intervals, gr5Intervals_p1, gr5Intervals_p2, gr5Intervals_p3, gr5Intervals_p4,
+      gr5Intervals_qr, List.append_assoc, List.cons_append, List.nil_append, List.map_cons, List.map_nil]
     norm_num [QR.toRat, QR.den]
   have hcert1 : gr5Intervals_qr.all (fun iv => gr5IntervalOK_qr iv.1 iv.2.1 iv.2.2.1 iv.2.2.2) = true := by decide
   have hcert2 : gr5ChainOK_qr gr5Intervals_qr = true := by decide
@@ -16565,9 +16725,9 @@ lemma pcSplit_from_rg5 {p B t : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) (hB0 : 0 
   rcases le_or_gt t (p + u - 1) with hle | hgt
   · rcases eq_or_lt_of_le (by linarith : p - t ≤ 1 - (p - t)) with heq | hlt
     · have ht_zero : t = 0 := by linarith
-      refine ⟨⟨![1, 0], ![p, u], fun i => by fin_cases i <;> norm_num, by simp,
-          fun i => by fin_cases i; exact hb.2.1; exact le_trans hb.2.1 hb.2.2.1,
-          fun i => by fin_cases i; exact hb.2.2.1; exact le_rfl,
+      refine ⟨⟨![1, 0], ![p, u], Fin.forall_fin_two.mpr ⟨by norm_num, by norm_num⟩, by simp,
+          Fin.forall_fin_two.mpr ⟨hb.2.1, le_trans hb.2.1 hb.2.2.1⟩,
+          Fin.forall_fin_two.mpr ⟨hb.2.2.1, le_rfl⟩,
           by simp⟩, ?_, ?_⟩
       · rw [ht_zero]; simp [pcDelta]
       · rw [ht_zero]; unfold rg5_S; rw [umt_ite_pos (by linarith)]; simp [pcInfo]
@@ -16653,8 +16813,9 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
     have hx_lt1 : x < 1 := pc_tanh_lt_one q
     have hSB1 : pcS_B B 1 = 0 := by
       unfold pcS_B; rw [umt_ite_neg (not_le.mpr hx_lt1), one_mul, sub_self]
-    refine ⟨⟨![1, 0], ![0, 0], fun i => by fin_cases i <;> norm_num, by simp,
-        fun i => by fin_cases i <;> simp [pcL], fun i => by fin_cases i <;> simp [pcU],
+    refine ⟨⟨![1, 0], ![0, 0], Fin.forall_fin_two.mpr ⟨by norm_num, by norm_num⟩, by simp,
+        Fin.forall_fin_two.mpr ⟨by simp [pcL], by simp [pcL]⟩,
+        Fin.forall_fin_two.mpr ⟨by simp [pcU], by simp [pcU]⟩,
         by simp⟩, ?_, ?_⟩
     · simp [pcDelta]
     · rw [hSB1]; simp [pcInfo]
@@ -16667,7 +16828,7 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
         have hx_pos : 0 < x := pc_tanh_pos_of_pos (by dsimp [q]; linarith)
         have hSB0 : pcS_B B 0 = 0 := by
           unfold pcS_B; rw [umt_ite_pos hx_pos.le, umt_ite_pos zero_lt_one, zero_mul, phiCap_zero, sub_zero]
-        refine ⟨⟨![1, 0], ![1 / 2, 1 / 2], fun i => by fin_cases i <;> norm_num, by simp,
+        refine ⟨⟨![1, 0], ![1 / 2, 1 / 2], Fin.forall_fin_two.mpr ⟨by norm_num, by norm_num⟩, by simp,
             fun _ => hb.2.1, fun _ => hb.2.2.1, by simp⟩, ?_, ?_⟩
         · simp [pcDelta]
         · rw [hSB0]; simp [pcInfo]
@@ -22150,8 +22311,10 @@ private lemma pc4_two_moment_profile {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
       rcases le_or_gt x r with hxr | hrx
       · rcases eq_or_lt_of_le hr0 with rfl | hr_pos
         · have hx0 : x = 0 := le_antisymm hxr hx.1
-          refine ⟨![1, 0, 0], ![0, 0, 0], fun i => by fin_cases i <;> norm_num,
-            by rw [Fin.sum_univ_three]; norm_num, fun i => by fin_cases i <;> norm_num,
+          refine ⟨![1, 0, 0], ![0, 0, 0],
+            Fin.forall_fin_three.mpr ⟨by norm_num, by norm_num, by norm_num⟩,
+            by rw [Fin.sum_univ_three]; norm_num,
+            Fin.forall_fin_three.mpr ⟨by norm_num, by norm_num, by norm_num⟩,
             by rw [Fin.sum_univ_three]; norm_num,
             by rw [Fin.sum_univ_three]; simp [hx0],
             by unfold pc4L; rw [Fin.sum_univ_three]; simp [hx0]⟩
@@ -22161,8 +22324,12 @@ private lemma pc4_two_moment_profile {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
           have hlam1 : lam ≤ 1 := (div_le_one hr_pos).mpr hxr
           let w : Fin 3 → ℝ := ![lam * (r / (1 + r)), lam * (1 / (1 + r)), 1 - lam]
           let z : Fin 3 → ℝ := ![-1, r, 0]
-          refine ⟨w, z, fun i => by fin_cases i <;> dsimp [w] <;> positivity, ?_,
-            fun i => by fin_cases i <;> dsimp [z] <;> constructor <;> linarith, ?_, ?_, ?_⟩
+          refine ⟨w, z, Fin.forall_fin_three.mpr
+              ⟨by dsimp [w]; positivity, by dsimp [w]; positivity, by dsimp [w]; positivity⟩, ?_,
+            Fin.forall_fin_three.mpr
+              ⟨⟨by dsimp [z]; linarith, by dsimp [z]; linarith⟩,
+               ⟨by dsimp [z]; linarith, by dsimp [z]; linarith⟩,
+               ⟨by dsimp [z]; linarith, by dsimp [z]; linarith⟩⟩, ?_, ?_, ?_⟩
           · rw [Fin.sum_univ_three]; dsimp [w]; field_simp [(by linarith : 1 + r ≠ 0)]; ring
           · rw [Fin.sum_univ_three]; dsimp [w, z]; field_simp [(by linarith : 1 + r ≠ 0)]; ring
           · rw [Fin.sum_univ_three]; dsimp [w, z, lam]; field_simp [hr_pos.ne', (by linarith : 1 + r ≠ 0)]; ring
@@ -22177,8 +22344,12 @@ private lemma pc4_two_moment_profile {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
         have hth1 : th ≤ 1 := (div_le_one h1mr).mpr (by linarith [hx.2])
         let w : Fin 3 → ℝ := ![th / 2 + (1 - th) * (r / (1 + r)), (1 - th) * (1 / (1 + r)), th / 2]
         let z : Fin 3 → ℝ := ![-1, r, 1]
-        refine ⟨w, z, fun i => by fin_cases i <;> dsimp [w] <;> positivity, ?_,
-          fun i => by fin_cases i <;> dsimp [z] <;> constructor <;> linarith, ?_, ?_, ?_⟩
+        refine ⟨w, z, Fin.forall_fin_three.mpr
+            ⟨by dsimp [w]; positivity, by dsimp [w]; positivity, by dsimp [w]; positivity⟩, ?_,
+          Fin.forall_fin_three.mpr
+            ⟨⟨by dsimp [z]; linarith, by dsimp [z]; linarith⟩,
+             ⟨by dsimp [z]; linarith, by dsimp [z]; linarith⟩,
+             ⟨by dsimp [z]; linarith, by dsimp [z]; linarith⟩⟩, ?_, ?_, ?_⟩
         · rw [Fin.sum_univ_three]; dsimp [w]; field_simp [(by linarith : 1 + r ≠ 0)]; ring
         · rw [Fin.sum_univ_three]; dsimp [w, z]; field_simp [(by linarith : 1 + r ≠ 0)]; ring
         · rw [Fin.sum_univ_three]; dsimp [w, z, th]; field_simp [h1mr.ne', (by linarith : 1 + r ≠ 0)]; ring
@@ -22192,8 +22363,8 @@ private lemma pc4_two_moment_profile {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
       · rcases eq_or_lt_of_le (add_nonneg hx.1 (sq_nonneg r)) with hs0 | hs_pos
         · have hx0 : x = 0 := by nlinarith [hx.1, sq_nonneg r]
           have hr0' : r = 0 := by nlinarith [hx.1, sq_nonneg r]
-          refine ⟨![1 / 2, 1 / 2], ![0, 0], fun i => by fin_cases i <;> norm_num,
-            by rw [Fin.sum_univ_two]; norm_num, fun i => by fin_cases i <;> norm_num,
+          refine ⟨![1 / 2, 1 / 2], ![0, 0], Fin.forall_fin_two.mpr ⟨by norm_num, by norm_num⟩,
+            by rw [Fin.sum_univ_two]; norm_num, Fin.forall_fin_two.mpr ⟨by norm_num, by norm_num⟩,
             by rw [Fin.sum_univ_two]; norm_num,
             by rw [Fin.sum_univ_two]; simp [hx0],
             by rw [Fin.sum_univ_two]; simp [hx0, hr0']⟩
@@ -22215,8 +22386,10 @@ private lemma pc4_two_moment_profile {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
           have hden : 0 < hi - lo := by dsimp [hi, lo]; linarith
           let w : Fin 2 → ℝ := ![hi / (hi - lo), -lo / (hi - lo)]
           let z : Fin 2 → ℝ := ![lo, hi]
-          refine ⟨w, z, fun i => by fin_cases i <;> dsimp [w] <;> positivity, ?_,
-            fun i => by fin_cases i <;> dsimp [z] <;> constructor <;> linarith, ?_, ?_, ?_⟩
+          refine ⟨w, z, Fin.forall_fin_two.mpr ⟨by dsimp [w]; positivity, by dsimp [w]; positivity⟩, ?_,
+            Fin.forall_fin_two.mpr
+              ⟨⟨by dsimp [z]; linarith, by dsimp [z]; linarith⟩,
+               ⟨by dsimp [z]; linarith, by dsimp [z]; linarith⟩⟩, ?_, ?_, ?_⟩
           · rw [Fin.sum_univ_two]; dsimp [w]; field_simp [hden.ne']; ring
           · rw [Fin.sum_univ_two]; dsimp [w, z]; field_simp [hden.ne']; ring
           · rw [Fin.sum_univ_two]; dsimp [w, z, lo, hi]
@@ -22228,8 +22401,10 @@ private lemma pc4_two_moment_profile {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
       · have h1x : 0 < 1 + x := by linarith [hx.1]
         let w : Fin 2 → ℝ := ![1 / (1 + x), x / (1 + x)]
         let z : Fin 2 → ℝ := ![-x, 1]
-        refine ⟨w, z, fun i => by fin_cases i <;> dsimp [w] <;> positivity, ?_,
-          fun i => by fin_cases i <;> dsimp [z] <;> constructor <;> linarith [hx.1, hx.2], ?_, ?_, ?_⟩
+        refine ⟨w, z, Fin.forall_fin_two.mpr ⟨by dsimp [w]; positivity, by dsimp [w]; positivity⟩, ?_,
+          Fin.forall_fin_two.mpr
+            ⟨⟨by dsimp [z]; linarith [hx.1, hx.2], by dsimp [z]; linarith [hx.1, hx.2]⟩,
+             ⟨by dsimp [z]; linarith [hx.1, hx.2], by dsimp [z]; linarith [hx.1, hx.2]⟩⟩, ?_, ?_, ?_⟩
         · rw [Fin.sum_univ_two]; dsimp [w]; field_simp [h1x.ne']; ring
         · rw [Fin.sum_univ_two]; dsimp [w, z]; field_simp [h1x.ne']; ring
         · rw [Fin.sum_univ_two]; dsimp [w, z]; field_simp [h1x.ne']; ring

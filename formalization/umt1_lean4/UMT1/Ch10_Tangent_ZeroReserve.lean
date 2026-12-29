@@ -704,12 +704,10 @@ private lemma qc1_part3_cert :
   have hw0 : (0 : ℝ) ≤ qcW := hw_pos.le
   have hu_lo : (3 / 5 : ℝ) ^ 2 + qcW * (z_lo ^ 2 - (3 / 5) ^ 2) ≤ u := by
     dsimp [u]
-    exact add_le_add_left (mul_le_mul_of_nonneg_left (sub_le_sub_right hz_sq_lo ((3 / 5 : ℝ) ^ 2)) hw0)
-      ((3 / 5 : ℝ) ^ 2)
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (sub_le_sub_right hz_sq_lo ((3 / 5 : ℝ) ^ 2)) hw0)
   have hu_hi : u ≤ (3 / 5 : ℝ) ^ 2 + qcW * (z_hi ^ 2 - (3 / 5) ^ 2) := by
     dsimp [u]
-    exact add_le_add_left (mul_le_mul_of_nonneg_left (sub_le_sub_right hz_sq_hi ((3 / 5 : ℝ) ^ 2)) hw0)
-      ((3 / 5 : ℝ) ^ 2)
+    exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (sub_le_sub_right hz_sq_hi ((3 / 5 : ℝ) ^ 2)) hw0)
   have hz_sq_lt : z ^ 2 < 0.64 := by nlinarith [hz.1, hz.2]
   have h1mz_pos : 0 < 1 - z ^ 2 := by linarith
   have h1mz_hi_pos : 0 < 1 - z_hi ^ 2 := by dsimp [z_hi]; norm_num
@@ -1315,9 +1313,10 @@ private lemma qc4a_d0_slope_bounds
     have he2b : 3 * e ^ 2 * β ≤ e * β := mul_le_mul_of_nonneg_right he2 hβ0.le
     linarith [hD_eq, hA_diff.2, hHz_lo, he2b]
   have hslope_diff : 4 * β / 3 ≤ H' z - A' := by
-    have h1 : (3 * e + 3 * e ^ 2) * β ≤ (6 / 64 : ℝ) * β :=
-      mul_le_mul_of_nonneg_right (by linarith) hβ0.le
-    have h2 : (6 / 64 : ℝ) * β ≤ (7 / 5 - 4 / 3) * β :=
+    have h1 : (3 * e + 3 * e ^ 2) * β ≤ (4 / 64 : ℝ) * β := by
+      have h3e2 : 3 * e ^ 2 ≤ e := by linarith
+      exact mul_le_mul_of_nonneg_right (by linarith) hβ0.le
+    have h2 : (4 / 64 : ℝ) * β ≤ (7 / 5 - 4 / 3) * β :=
       mul_le_mul_of_nonneg_right (by norm_num) hβ0.le
     have hid : 3 * e * β + 3 * e ^ 2 * β = (3 * e + 3 * e ^ 2) * β := by ring
     linarith [hD_eq, hA_diff.2, hHz_lo, hD_lo, h1, h2, hid]
@@ -1328,7 +1327,7 @@ private lemma qc4a_d0_slope_bounds
           dist.prob ω * (z ^ 2 * (V_P ω) ^ 2) - dist.prob ω * (max 0 (z * V_P ω - lam)) ^ 2 := by
         intro ω
         have hnn : 0 ≤ z * V_P ω := mul_nonneg (by linarith) (hVP ω).1
-        rw [(clippedQuadGain_eq_and_diff hβ_lam.le hnn (le_refl _)).1]
+        rw [(clippedQuadGain_eq_and_diff (le_trans hβ0.le hβ_lam.le) hnn (le_refl _)).1]
         ring
       simp_rw [hpt, Finset.sum_sub_distrib]
       have hsum : ∑ ω : Ω, dist.prob ω * (z ^ 2 * (V_P ω) ^ 2) = (1 - Δ) * z ^ 2 := by
@@ -1339,7 +1338,7 @@ private lemma qc4a_d0_slope_bounds
       rw [hsum]
     have hAC : A' * (z - t) = (u + η - (1 - Δ) * β ^ 2) / qcW := by
       dsimp [A', C]; rw [hH_beta]
-      field_simp [hW_pos.ne', hzt_pos.ne']; ring
+      field_simp [hW_pos.ne', hzt_pos.ne']
     rw [hAC, hHz_eq, hH_beta]
     dsimp [u, d₀]
     field_simp [hW_pos.ne']
@@ -1658,35 +1657,69 @@ private lemma qc4a_ratio_and_dual
     exact le_trans h1 (le_trans heq.le hξ_bound)
   have hHm_ub : H' m ≤ 2 * m := by
     dsimp [H', qcPilotGainDeriv]
+    have hm_nn : 0 ≤ m := by linarith only [hβ0, hz_lo, hzm]
     have hpt : ∀ ω : Ω, dist.prob ω * (2 * V_P ω * min (m * V_P ω) lam) ≤ dist.prob ω * (2 * m) := by
       intro ω
       refine mul_le_mul_of_nonneg_left ?_ (dist.nonneg ω)
       have h1 : min (m * V_P ω) lam ≤ m * V_P ω := min_le_left _ _
       have h2 : 2 * V_P ω * min (m * V_P ω) lam ≤ 2 * V_P ω * (m * V_P ω) :=
-        mul_le_mul_of_nonneg_left h1 (hVP ω).1
-      nlinarith [(hVP ω).1, (hVP ω).2]
-    simpa [← Finset.sum_mul, dist.sum_one] using Finset.sum_le_sum (fun ω _ => hpt ω)
+        mul_le_mul_of_nonneg_left h1 (mul_nonneg (by norm_num) (hVP ω).1)
+      have hvp2 : (V_P ω) ^ 2 ≤ 1 := by
+        have hp := pow_le_pow_left₀ (hVP ω).1 (hVP ω).2 2
+        rw [one_pow] at hp
+        exact hp
+      have h3 : 2 * V_P ω * (m * V_P ω) = 2 * m * (V_P ω) ^ 2 := by ring
+      have h4 : 2 * m * (V_P ω) ^ 2 ≤ 2 * m * 1 := mul_le_mul_of_nonneg_left hvp2 (by linarith only [hm_nn])
+      linarith only [h2, h3, h4]
+    have hsum := Finset.sum_le_sum (fun ω (_ : ω ∈ Finset.univ) => hpt ω)
+    rw [← Finset.sum_mul, dist.sum_one, one_mul] at hsum
+    exact hsum
+  have he2_ub : e ^ 2 ≤ (1 / 64 : ℝ) ^ 2 := pow_le_pow_left₀ he_pos.le he_ub 2
   have hα_gt : β < α := by
-    have hm_phi : m ≤ phiCapDeriv m := (phiCap_curv_bounds (by linarith) (by linarith)).1
-    have h1 : m * (1 - 2 * χ) ≤ α := by dsimp [α]; nlinarith [hHm_ub]
-    have h2 : β < m * (1 - 4 * e ^ 2) := by
-      have h3 : (11 / 10 : ℝ) * (1 - 4 * e ^ 2) > 1 := by nlinarith
-      nlinarith [hzm]
-    nlinarith
+    have hm_nn : 0 ≤ m := by linarith only [hβ0, hz_lo, hzm]
+    have hm_phi : m ≤ phiCapDeriv m := (phiCap_curv_bounds hm_nn (by linarith only [hm_lt_0801])).1
+    have hχH_le1 : χ * H' m ≤ χ * (2 * m) := mul_le_mul_of_nonneg_left hHm_ub hχ_nn
+    have hχH_le2 : χ * (2 * m) ≤ (2 * e ^ 2) * (2 * m) :=
+      mul_le_mul_of_nonneg_right hχ_ub (by linarith only [hm_nn])
+    have hid1 : (2 * e ^ 2) * (2 * m) = 4 * e ^ 2 * m := by ring
+    have h1 : m - 4 * e ^ 2 * m ≤ α := by dsimp [α]; linarith only [hm_phi, hχH_le1, hχH_le2, hid1]
+    have h1m4 : 10 / 11 < 1 - 4 * e ^ 2 := by linarith only [he2_ub]
+    have hmz : 11 * β / 10 < m := by linarith only [hz_lo, hzm]
+    have hm_ge_b : (11 * β / 10) * (1 - 4 * e ^ 2) ≤ m * (1 - 4 * e ^ 2) :=
+      mul_le_mul_of_nonneg_right hmz.le (by linarith only [h1m4])
+    have hb_eq : β = (11 * β / 10) * (10 / 11) := by ring
+    have hb_lt : (11 * β / 10) * (10 / 11) < (11 * β / 10) * (1 - 4 * e ^ 2) :=
+      mul_lt_mul_of_pos_left h1m4 (by linarith only [hβ0])
+    have hid2 : m - 4 * e ^ 2 * m = m * (1 - 4 * e ^ 2) := by ring
+    linarith only [h1, hm_ge_b, hb_eq, hb_lt, hid2]
   have hread_gap : χ * β ^ 2 < α * (β - t) := by
-    have hbt : β / 3 ≤ β - t := by linarith
-    have h1 : α * (β - t) ≥ α * (β / 3) := mul_le_mul_of_nonneg_left hbt (by linarith)
-    have h2 : 2 * e ^ 2 < 1 / 3 := by nlinarith
-    nlinarith [sq_pos_of_pos hβ0]
+    have hbt : β / 3 ≤ β - t := by linarith only [ht_ub]
+    have h1 : α * (β / 3) ≤ α * (β - t) := mul_le_mul_of_nonneg_left hbt (by linarith only [hβ0, hα_gt])
+    have h2 : β * (β / 3) < α * (β / 3) :=
+      mul_lt_mul_of_pos_right hα_gt (by linarith only [hβ0])
+    have h3 : χ < 1 / 3 := by linarith only [hχ_ub, he2_ub]
+    have h4 : χ * β ^ 2 < (1 / 3 : ℝ) * β ^ 2 := mul_lt_mul_of_pos_right h3 (sq_pos_of_pos hβ0)
+    have hid1 : (1 / 3 : ℝ) * β ^ 2 = β * (β / 3) := by ring
+    linarith only [h1, h2, h4, hid1]
   have hvw_lo : 1 - 2 * e ^ 2 ≤ v / qcW := by
     dsimp [v, C]
     have hvw_eq : qcW * (z - t) / (m - t) / qcW = (z - t) / (m - t) := by
       field_simp [hW_pos.ne']
     rw [hvw_eq, le_div_iff₀ hmt_pos]
-    have hξ_zt : ξ ≤ 2 * e ^ 2 * (z - t) := by nlinarith [hξ_e2, hzt_13]
-    have h2 : (1 - 2 * e ^ 2) * (m - t) = (z - t) - 2 * e ^ 2 * (z - t) + (1 - 2 * e ^ 2) * ξ := by
+    have he2_nn : 0 ≤ e ^ 2 := sq_nonneg e
+    have hξ_zt : ξ ≤ 2 * e ^ 2 * (z - t) := by
+      have h34 : (3 / 4 : ℝ) * e ^ 2 * β ≤ 2 * e ^ 2 * (13 * β / 30) := by
+        have hm := mul_le_mul_of_nonneg_right (by norm_num : (3 / 4 : ℝ) ≤ 2 * (13 / 30)) (mul_nonneg he2_nn hβ0.le)
+        have hid_l : (3 / 4 : ℝ) * e ^ 2 * β = (3 / 4 : ℝ) * (e ^ 2 * β) := by ring
+        have hid_r : (2 * (13 / 30 : ℝ)) * (e ^ 2 * β) = 2 * e ^ 2 * (13 * β / 30) := by ring
+        linarith only [hm, hid_l, hid_r]
+      have h13 : 2 * e ^ 2 * (13 * β / 30) ≤ 2 * e ^ 2 * (z - t) :=
+        mul_le_mul_of_nonneg_left hzt_13 (by linarith only [he2_nn])
+      linarith only [hξ_e2, h34, h13]
+    have h2eξ_nn : 0 ≤ 2 * e ^ 2 * ξ := mul_nonneg (by linarith only [he2_nn]) hξ_pos.le
+    have h2 : (1 - 2 * e ^ 2) * (m - t) = (z - t) - 2 * e ^ 2 * (z - t) + ξ - 2 * e ^ 2 * ξ := by
       dsimp [ξ]; ring
-    nlinarith [sq_nonneg e]
+    linarith only [hξ_zt, h2eξ_nn, h2]
   have hvw_hi : v / qcW ≤ 1 := by
     dsimp [v, C]
     have hvw_eq : qcW * (z - t) / (m - t) / qcW = (z - t) / (m - t) := by
@@ -2093,7 +2126,7 @@ theorem qc3b_sqrt_s_contact_bound
             ∑ ω ∈ (Finset.univ : Finset Ω).filter (fun ω => Ac ω = false), dist.prob ω * z :=
           Finset.sum_congr rfl (fun ω hω => by
             have hmem := (Finset.mem_filter.mp hω).2
-            simp only [hmem, ↓reduceIte])
+            simp [hmem])
         rw [hc, ← Finset.sum_mul]
       have hf2 : (∑ ω ∈ (Finset.univ : Finset Ω).filter (fun ω => ¬(Ac ω = false)),
             (if Ac ω = false then dist.prob ω * z else dist.prob ω * t)) = (1 - v) * t := by
@@ -2102,7 +2135,7 @@ theorem qc3b_sqrt_s_contact_bound
             ∑ ω ∈ (Finset.univ : Finset Ω).filter (fun ω => ¬(Ac ω = false)), dist.prob ω * t :=
           Finset.sum_congr rfl (fun ω hω => by
             have hmem := (Finset.mem_filter.mp hω).2
-            simp only [hmem, ↓reduceIte])
+            simp [hmem])
         rw [hc, ← Finset.sum_mul, h1v]
       linarith
     have hmax_cs : ∑ ω : Ω, dist.prob ω * max 0 (diff ω) ≤ Real.sqrt E_2 := by
@@ -2134,7 +2167,10 @@ theorem qc3b_sqrt_s_contact_bound
       · have hid : (m ω) ^ 2 = z ^ 2 + 2 * z * (m ω - z) + (m ω - z) ^ 2 := by ring
         linarith
       · rw [sub_zero, mul_zero, zero_add]
-        have hm2 : (m ω) ^ 2 ≤ 1 := pow_le_pow_left₀ (hm ω).1 (hm ω).2 2
+        have hm2 : (m ω) ^ 2 ≤ 1 := by
+          have hp := pow_le_pow_left₀ (hm ω).1 (hm ω).2 2
+          rw [one_pow] at hp
+          exact hp
         have hb2 : β ^ 2 < 1 := by nlinarith [hβ0, hβ1]
         have hden : 0 < 1 - β ^ 2 * (m ω) ^ 2 := by nlinarith [sq_nonneg β, sq_nonneg (m ω)]
         have hnum : (1 - β ^ 2) ^ 2 ≤ 1 - β ^ 2 * (m ω) ^ 2 := by
@@ -2169,7 +2205,7 @@ theorem qc3b_sqrt_s_contact_bound
             ∑ ω ∈ (Finset.univ : Finset Ω).filter (fun ω => Ac ω = false), dist.prob ω * z ^ 2 :=
           Finset.sum_congr rfl (fun ω hω => by
             have hmem := (Finset.mem_filter.mp hω).2
-            simp only [hmem, ↓reduceIte])
+            simp [hmem])
         rw [hc, ← Finset.sum_mul]
       have hf2 : (∑ ω ∈ (Finset.univ : Finset Ω).filter (fun ω => ¬(Ac ω = false)),
             (if Ac ω = false then dist.prob ω * z ^ 2 else dist.prob ω * β ^ 2)) = (1 - v) * β ^ 2 := by
@@ -2178,7 +2214,7 @@ theorem qc3b_sqrt_s_contact_bound
             ∑ ω ∈ (Finset.univ : Finset Ω).filter (fun ω => ¬(Ac ω = false)), dist.prob ω * β ^ 2 :=
           Finset.sum_congr rfl (fun ω hω => by
             have hmem := (Finset.mem_filter.mp hω).2
-            simp only [hmem, ↓reduceIte])
+            simp [hmem])
         rw [hc, ← Finset.sum_mul, h1v]
       linarith
     have hdiff_nc_le : ∑ ω : Ω, dist.prob ω * (if Ac ω = false then diff ω else 0) ≤ Real.sqrt E_2 := by
@@ -2233,7 +2269,7 @@ theorem qc3b_sqrt_s_contact_bound
       have h1 : ∀ ω : Ω, dist.prob ω * (2 * (diff ω) ^ 2 + 2 * (max 0 ((if Ac ω = false then m ω else 0) - lam)) ^ 2) =
           2 * (dist.prob ω * (diff ω) ^ 2) +
             2 * (dist.prob ω * (max 0 ((if Ac ω = false then m ω else 0) - lam)) ^ 2) := fun ω => by ring
-      dsimp [E_2]
+      dsimp [E_2, diff]
       simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
     linarith
   exact ⟨ha_le, hdiff_lo, hdiff_cs, hg_le, hv_rad⟩
@@ -2530,52 +2566,57 @@ theorem qc4_half_energy_scheduling_separation
       linarith
     have hj₀_le_L : j₀ ≤ L := by exact_mod_cast (by linarith : (j₀ : ℝ) ≤ (L : ℝ))
     have hjcut_le_real : (j_cut : ℝ) ≤ 3 * (L : ℝ) * u / v := Nat.floor_le (by positivity)
+    have hu_pos : 0 < u := by linarith only [hu_gt_2]
+    have hv_pos : 0 < v := by linarith only [hv_gt_4]
+    have hord_nn : 0 ≤ order_pool := by
+      dsimp [order_pool, u, v]
+      exact div_nonneg (sq_nonneg v) (mul_nonneg hL_pos.le hu_pos.le)
     have hjcut_le_L : j_cut ≤ L := by
       have h1 : 3 * (L : ℝ) * u / v ≤ (L : ℝ) := by
-        rw [div_le_iff₀ (by linarith)]
-        exact mul_le_mul_of_nonneg_left hu3_lt_v.le hL_pos.le
-      exact_mod_cast (by linarith : (j_cut : ℝ) ≤ (L : ℝ))
+        rw [div_le_iff₀ hv_pos]
+        have h0 := mul_le_mul_of_nonneg_left hu3_lt_v.le hL_pos.le
+        linarith only [h0]
+      exact_mod_cast (by linarith only [hjcut_le_real, h1] : (j_cut : ℝ) ≤ (L : ℝ))
     have hjcut_ge_sqrt : Real.sqrt (L : ℝ) ≤ (j_cut : ℝ) := by
       have hlt : 3 * (L : ℝ) * u / v < (j_cut : ℝ) + 1 := Nat.lt_floor_add_one (3 * (L : ℝ) * u / v)
       have h1sqrt : 1 ≤ Real.sqrt (L : ℝ) := by
-        rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by linarith)
-      have h3u : (L : ℝ) * u / v ≤ 3 * (L : ℝ) * u / v := by
-        have hnn : 0 ≤ (L : ℝ) * u / v := by positivity
-        linarith
-      linarith [h2_sqrt, h3u, hlt, h1sqrt]
+        rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt (by linarith only [hL_real])
+      have hnn : 0 ≤ (L : ℝ) * u / v := div_nonneg (mul_nonneg hL_pos.le hu_pos.le) hv_pos.le
+      have hid : 3 * (L : ℝ) * u / v = 3 * ((L : ℝ) * u / v) := by ring
+      linarith only [h2_sqrt, hnn, hid, hlt, h1sqrt]
     have hlog_sqrtL : Real.log (Real.sqrt (L : ℝ)) = v / 2 := by
       have hsq : Real.log (Real.sqrt (L : ℝ) ^ 2) = v := by rw [Real.sq_sqrt hL_pos.le]
       rw [Real.log_pow] at hsq
       push_cast at hsq
-      linarith
+      linarith only [hsq]
     have hb_free_lo : order_free ≤ b_free := by
       have hpen : qcLogDepthPenalty L L = (1 + v) / (L : ℝ) := by
         have hm : min L (max 1 L) = L := by omega
         unfold qcLogDepthPenalty; rw [hm]
       have h1 : order_free ≤ qcLogDepthPenalty L L := by
         dsimp [order_free]; rw [hpen]
-        exact div_le_div_of_nonneg_right (by linarith) hL_pos.le
+        exact div_le_div_of_nonneg_right (by dsimp [v]; linarith only) hL_pos.le
       have h2 : 0 ≤ δ * (Δ_C2 L) ^ 2 := mul_nonneg hδ0.le (sq_nonneg _)
-      dsimp [b_free]; linarith
+      dsimp [b_free]; linarith only [h1, h2]
     have hb_free_hi : b_free ≤ (2 + C_Δ) * order_free := by
       have hpen : qcLogDepthPenalty L L = (1 + v) / (L : ℝ) := by
         have hm : min L (max 1 L) = L := by omega
         unfold qcLogDepthPenalty; rw [hm]
       have hpen_ub : qcLogDepthPenalty L L ≤ 2 * order_free := by
         dsimp [order_free]; rw [hpen, mul_div_assoc']
-        exact div_le_div_of_nonneg_right (by linarith) hL_pos.le
+        exact div_le_div_of_nonneg_right (by linarith only [hv_gt_4]) hL_pos.le
       have hΔ_ub := hΔsq_at_half L L hL (by omega)
       have hΔ_ord : δ * (Δ_C2 L) ^ 2 ≤ C_Δ * order_free := by
         have h1 : 1 / ((L : ℝ) * v) ≤ v / (L : ℝ) := by
-          rw [div_le_div_iff₀ (by positivity) hL_pos]
-          have hv2 : 1 ≤ v ^ 2 := by nlinarith
+          rw [div_le_div_iff₀ (mul_pos hL_pos hv_pos) hL_pos]
+          have hv2 : 1 ≤ v ^ 2 := by nlinarith only [hv_gt_4]
           have hm := mul_le_mul_of_nonneg_left hv2 hL_pos.le
-          linarith
+          linarith only [hm]
         have hmul := mul_le_mul_of_nonneg_left h1 _hCΔ.le
         have hid1 : C_Δ * (1 / ((L : ℝ) * v)) = C_Δ / ((L : ℝ) * v) := by ring
         have hid2 : C_Δ * (v / (L : ℝ)) = C_Δ * order_free := rfl
-        linarith
-      dsimp [b_free]; linarith
+        linarith only [hΔ_ub, hmul, hid1, hid2]
+      dsimp [b_free]; linarith only [hpen_ub, hΔ_ord]
     have hb_ord_hi : b_ord ≤ (2 + C_Δ) * order_pool := by
       have hB := qcOrderedQuarticB_le (L := L) (n := L) (δ := δ) (Δ := Δ_C2) hj₀_le_L
       have hmin_eq : min L (max 1 j₀) = j₀ := by omega
@@ -2586,49 +2627,52 @@ theorem qc4_half_energy_scheduling_separation
         have hj₀_log : 1 + Real.log (j₀ : ℝ) ≤ v := by
           have h1 : (j₀ : ℝ) ≤ (L : ℝ) / 3 := hj₀_le_L_real
           have h2 : Real.log (j₀ : ℝ) ≤ Real.log ((L : ℝ) / 3) :=
-            Real.log_le_log (by linarith [hj₀_ge_sqrt, Real.sqrt_pos.mpr hL_pos]) h1
+            Real.log_le_log (by linarith only [hj₀_ge_sqrt, Real.sqrt_pos.mpr hL_pos]) h1
           rw [Real.log_div hL_pos.ne' (by norm_num)] at h2
-          linarith [log_three_gt_109]
+          linarith only [h2, log_three_gt_109]
         have hj₀_ge_78 : (7 / 8 : ℝ) * ((L : ℝ) * u / v) ≤ (j₀ : ℝ) := by
           have hlt := Nat.lt_floor_add_one ((L : ℝ) * u / v)
           have h8 : (8 : ℝ) ≤ (L : ℝ) * u / v := by
             have h1 : (4 : ℝ) * v < (L : ℝ) := h4v_lt_L
-            have h2 : (4 : ℝ) < (L : ℝ) / v := by rw [lt_div_iff₀ (by linarith)]; exact h1
-            have h3 : (8 : ℝ) ≤ 2 * ((L : ℝ) / v) := by linarith
+            have h2 : (4 : ℝ) < (L : ℝ) / v := by rw [lt_div_iff₀ hv_pos]; exact h1
+            have h3 : (8 : ℝ) ≤ 2 * ((L : ℝ) / v) := by linarith only [h2]
             have h4 : 2 * ((L : ℝ) / v) ≤ (L : ℝ) * u / v := by
               have hu2 : (2 : ℝ) ≤ u := hu_gt_2.le
               have heq : 2 * ((L : ℝ) / v) = (L : ℝ) * 2 / v := by ring
               rw [heq]
-              exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hu2 hL_pos.le) (by linarith)
-            linarith
-          linarith
+              exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hu2 hL_pos.le) hv_pos.le
+            linarith only [h3, h4]
+          linarith only [hlt, h8]
         have heq_ord : v / ((7 / 8 : ℝ) * ((L : ℝ) * u / v)) = (8 / 7 : ℝ) * order_pool := by
           dsimp [order_pool, u, v]
-          field_simp [hL_pos.ne', (by linarith : v ≠ 0), (by linarith : u ≠ 0)]
+          field_simp [hL_pos.ne', hv_pos.ne', hu_pos.ne']
+        have h78_pos : 0 < (7 / 8 : ℝ) * ((L : ℝ) * u / v) :=
+          mul_pos (by norm_num) (div_pos (mul_pos hL_pos hu_pos) hv_pos)
         have hdiv1 : (1 + Real.log (j₀ : ℝ)) / (j₀ : ℝ) ≤ v / ((7 / 8 : ℝ) * ((L : ℝ) * u / v)) :=
-          div_le_div₀ (by linarith) hj₀_log (by positivity) hj₀_ge_78
-        have hord_nn : 0 ≤ order_pool := by dsimp [order_pool]; positivity
-        linarith [hdiv1, heq_ord, hord_nn]
+          div_le_div₀ hv_pos.le hj₀_log h78_pos hj₀_ge_78
+        linarith only [hdiv1, heq_ord, hord_nn]
       have hrem_ge : L ≤ 2 * (L - j₀) := by
-        have h2 : 2 * j₀ ≤ L := by exact_mod_cast (by linarith : (2 * j₀ : ℝ) ≤ (L : ℝ))
+        have h2 : 2 * j₀ ≤ L := by exact_mod_cast (by linarith only [hj₀_le_L_real, hL_pos] : (2 * j₀ : ℝ) ≤ (L : ℝ))
         omega
       have hΔ_ub := hΔsq_at_half L (L - j₀) hL hrem_ge
       have hΔ_ord : δ * (Δ_C2 (L - j₀)) ^ 2 ≤ C_Δ * order_pool := by
         have h1 : 1 / ((L : ℝ) * v) ≤ order_pool := by
           dsimp [order_pool, u, v]
-          rw [div_le_div_iff₀ (by positivity) (by positivity)]
-          have huv : u ≤ v := by linarith [hu3_lt_v, hu_gt_2]
-          have hv1 : 1 ≤ v := by linarith
+          rw [div_le_div_iff₀ (mul_pos hL_pos hv_pos) (mul_pos hL_pos hu_pos)]
+          have huv : u ≤ v := by linarith only [hu3_lt_v, hu_gt_2]
+          have hv1 : 1 ≤ v := by linarith only [hv_gt_4]
           have hv2 : v ≤ v ^ 2 := le_self_pow₀ hv1 (by norm_num)
           have hv3 : v ^ 2 ≤ v ^ 3 := by
             rw [pow_succ]; exact le_mul_of_one_le_right (sq_nonneg v) hv1
           have h2 : u ≤ v ^ 3 := le_trans huv (le_trans hv2 hv3)
           have hm := mul_le_mul_of_nonneg_left h2 hL_pos.le
-          linarith
+          linarith only [hm]
         have hmul := mul_le_mul_of_nonneg_left h1 _hCΔ.le
         have hid : C_Δ * (1 / ((L : ℝ) * v)) = C_Δ / ((L : ℝ) * v) := by ring
-        linarith [hΔ_ub, hmul, hid]
-      dsimp [b_ord]; linarith [hB, hpen_ub, hΔ_ord]
+        linarith only [hΔ_ub, hmul, hid]
+      have h32_2 : (3 / 2 : ℝ) * order_pool + C_Δ * order_pool ≤ (2 + C_Δ) * order_pool := by
+        nlinarith only [hord_nn]
+      dsimp [b_ord]; linarith only [hB, hpen_ub, hΔ_ord, h32_2]
     have hb_ord_lo : min (1 / 6 : ℝ) c_Δ * order_pool ≤ b_ord := by
       obtain ⟨j, hj_le, hj_eq⟩ := exists_qcOrderedQuarticB_minimizer L L δ Δ_C2
       dsimp [b_ord]
@@ -2642,15 +2686,14 @@ theorem qc4_half_energy_scheduling_separation
               have hm : min L (max 1 0) = 1 := by omega
               rw [hm]; simp only [Nat.cast_one, Real.log_one, add_zero, div_one]
             have hord_le1 : order_pool ≤ 1 := by
-              dsimp [order_pool, u, v]; rw [div_le_one (by positivity)]
+              dsimp [order_pool, u, v]; rw [div_le_one (mul_pos hL_pos hu_pos)]
               have h1 : v ^ 2 ≤ (L : ℝ) := hvsq_lt_L.le
               have h2 : (L : ℝ) * 1 ≤ (L : ℝ) * u :=
-                mul_le_mul_of_nonneg_left (by linarith [hu_gt_2]) hL_pos.le
-              linarith
+                mul_le_mul_of_nonneg_left (by linarith only [hu_gt_2]) hL_pos.le
+              linarith only [h1, h2]
             have hmin1 : min (1 / 6 : ℝ) c_Δ ≤ 1 := le_trans (min_le_left _ _) (by norm_num)
-            have hord_nn : 0 ≤ order_pool := by dsimp [order_pool]; positivity
             have hm := mul_le_mul hmin1 hord_le1 hord_nn zero_le_one
-            linarith [hpen0, hm]
+            linarith only [hpen0, hm]
           · have hanti := qcLogDepthPenalty_antitone hL_ge1 hj_cut
             have hmin_eq : min L (max 1 j_cut) = j_cut := by omega
             have hpen_cut : qcLogDepthPenalty L j_cut = (1 + Real.log (j_cut : ℝ)) / (j_cut : ℝ) := by
@@ -2658,17 +2701,20 @@ theorem qc4_half_energy_scheduling_separation
             have hlog_cut : v / 2 ≤ 1 + Real.log (j_cut : ℝ) := by
               have h1 : Real.log (Real.sqrt (L : ℝ)) ≤ Real.log (j_cut : ℝ) :=
                 Real.log_le_log (Real.sqrt_pos.mpr hL_pos) hjcut_ge_sqrt
-              linarith [hlog_sqrtL]
+              linarith only [hlog_sqrtL, h1]
+            have h3Luv_pos : 0 < 3 * (L : ℝ) * u / v :=
+              div_pos (mul_pos (mul_pos (by norm_num) hL_pos) hu_pos) hv_pos
             have hdiv_cut : (v / 2) / (3 * (L : ℝ) * u / v) ≤ (1 + Real.log (j_cut : ℝ)) / (j_cut : ℝ) :=
-              div_le_div₀ (by linarith) hlog_cut (by positivity) hjcut_le_real
+              div_le_div₀ (by linarith only [hv_pos]) hlog_cut h3Luv_pos hjcut_le_real
             have hid : (v / 2) / (3 * (L : ℝ) * u / v) = (1 / 6 : ℝ) * order_pool := by
               dsimp [order_pool, u, v]
-              field_simp [hL_pos.ne', (by linarith : v ≠ 0), (by linarith : u ≠ 0)]
+              field_simp [hL_pos.ne', hv_pos.ne', hu_pos.ne']
               ring
             have hmin_le : min (1 / 6 : ℝ) c_Δ * order_pool ≤ (1 / 6 : ℝ) * order_pool :=
-              mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)
-            linarith [hanti, hpen_cut, hdiv_cut, hid, hmin_le]
-        linarith [mul_nonneg hδ0.le (sq_nonneg (Δ_C2 (L - j)))]
+              mul_le_mul_of_nonneg_right (min_le_left _ _) hord_nn
+            linarith only [hanti, hpen_cut, hdiv_cut, hid, hmin_le]
+        have hδ_nn : 0 ≤ δ * (Δ_C2 (L - j)) ^ 2 := mul_nonneg hδ0.le (sq_nonneg _)
+        linarith only [hpen_le, hδ_nn]
       · have hj_gt : j_cut < j := lt_of_not_ge hj_cut
         have hrem_le : L - j ≤ L - j_cut := Nat.sub_le_sub_left hj_gt.le L
         have hΔ_mono : Δ_C2 (L - j_cut) ≤ Δ_C2 (L - j) := hΔ_anti hrem_le
@@ -2677,22 +2723,23 @@ theorem qc4_half_energy_scheduling_separation
         have hcut := hΔsq_cutoff L hL
         have hord_ge : order_pool ≤ v ^ 3 / (L : ℝ) := by
           dsimp [order_pool, u, v]
-          rw [div_le_div_iff₀ (by positivity) hL_pos]
+          rw [div_le_div_iff₀ (mul_pos hL_pos hu_pos) hL_pos]
           have h1 : 1 ≤ v * u :=
-            le_trans (by norm_num) (mul_le_mul (by linarith [hlogL_gt_76]) hu_gt_2.le (by norm_num) (by linarith))
+            one_le_mul_of_one_le_of_one_le (by linarith only [hv_gt_4]) (by linarith only [hu_gt_2])
           have h2 : v ^ 2 * 1 ≤ v ^ 2 * (v * u) := mul_le_mul_of_nonneg_left h1 (sq_nonneg v)
           have h3 : (v ^ 2) * (L : ℝ) ≤ (v ^ 3 * u) * (L : ℝ) :=
-            mul_le_mul_of_nonneg_right (by linarith [h2]) hL_pos.le
-          linarith [h3]
+            mul_le_mul_of_nonneg_right (by linarith only [h2]) hL_pos.le
+          linarith only [h3]
         have hcΔ_le : min (1 / 6 : ℝ) c_Δ * order_pool ≤ c_Δ * order_pool :=
-          mul_le_mul_of_nonneg_right (min_le_right _ _) (by positivity)
+          mul_le_mul_of_nonneg_right (min_le_right _ _) hord_nn
         have hmul := mul_le_mul_of_nonneg_left hord_ge hcΔ.le
         have hpen_nn : 0 ≤ qcLogDepthPenalty L j := by
           unfold qcLogDepthPenalty
           set l : ℕ := min L (max 1 j)
           have hl1 : (1 : ℝ) ≤ (l : ℝ) := by exact_mod_cast le_min hL_ge1 (le_max_left 1 j)
-          exact div_nonneg (by linarith [Real.log_nonneg hl1]) (by linarith)
-        linarith [hΔsq_mono, hcut, hmul, hcΔ_le, hpen_nn]
+          have hl_pos : (0 : ℝ) < (l : ℝ) := by linarith only [hl1]
+          exact div_nonneg (by linarith only [Real.log_nonneg hl1]) hl_pos.le
+        linarith only [hΔsq_mono, hcut, hmul, hcΔ_le, hpen_nn]
     exact ⟨hj₀_ge1, hj₀_le_L, hjcut_le_L, hb_free_lo, hb_free_hi, hb_ord_lo, hb_ord_hi⟩
   · rw [Filter.tendsto_atTop_atTop]
     intro M
@@ -3239,34 +3286,42 @@ theorem zr2a_depth_halving_absorption :
         rw [Real.exp_add] at h2
         exact h2
       have hden_ratio : 1 + M_old ≤ (1 + eps) * (1 + (M_old - eps)) := by
-        nlinarith [sq_nonneg eps]
+        have hmul : 0 ≤ eps * (M_old - eps) := mul_nonneg heps_nn (sub_nonneg.mpr hM_gt_eps.le)
+        have hid : (1 + eps) * (1 + (M_old - eps)) = 1 + M_old + eps * (M_old - eps) := by ring
+        linarith only [hmul, hid]
       have hQA_nn : 0 ≤ Q A := by
-        have h := (hQ_tail A (by linarith)).1
-        exact le_trans (div_nonneg (mul_nonneg hcQ.le (Real.exp_pos _).le) (by linarith)) h
-      refine ⟨(C_Q * B_exp * (1 + eps)) / c_Q, by positivity, ?_⟩
-      have hcomb : Q (M_old - eps) ≤ ((C_Q * B_exp * (1 + eps)) / c_Q) * Q M_old := by
+        have h := (hQ_tail A (by linarith only [hA])).1
+        exact le_trans (div_nonneg (mul_nonneg hcQ.le (Real.exp_pos _).le) (by linarith only [hA])) h
+      set C_res : ℝ := (C_Q * B_exp * (1 + eps)) / c_Q
+      have hCres_pos : 0 < C_res :=
+        div_pos (mul_pos (mul_pos hCQ (Real.exp_pos _)) (by linarith only [heps_nn])) hcQ
+      refine ⟨C_res, hCres_pos, ?_⟩
+      have hcomb : Q (M_old - eps) ≤ C_res * Q M_old := by
         have h1 : C_Q * Real.exp (-((M_old - eps) ^ 2)) / (1 + (M_old - eps)) ≤
             C_Q * (B_exp * Real.exp (-(M_old ^ 2))) / (1 + (M_old - eps)) :=
-          div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hexp_bound hCQ.le) (by linarith)
+          div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hexp_bound hCQ.le)
+            (by linarith only [hy_ge_diff])
         have h2 : C_Q * (B_exp * Real.exp (-(M_old ^ 2))) / (1 + (M_old - eps)) ≤
             C_Q * B_exp * (1 + eps) * Real.exp (-(M_old ^ 2)) / (1 + M_old) := by
-          rw [div_le_div_iff₀ (by linarith) (by linarith)]
-          have hnn : 0 ≤ C_Q * B_exp * Real.exp (-(M_old ^ 2)) := by positivity
+          rw [div_le_div_iff₀ (by linarith only [hy_ge_diff]) (by linarith only [hM_nn])]
+          have hnn : 0 ≤ C_Q * B_exp * Real.exp (-(M_old ^ 2)) :=
+            mul_nonneg (mul_nonneg hCQ.le (Real.exp_pos _).le) (Real.exp_pos _).le
           have hm := mul_le_mul_of_nonneg_left hden_ratio hnn
           have hid1 : C_Q * (B_exp * Real.exp (-(M_old ^ 2))) * (1 + M_old) =
               C_Q * B_exp * Real.exp (-(M_old ^ 2)) * (1 + M_old) := by ring
           have hid2 : C_Q * B_exp * (1 + eps) * Real.exp (-(M_old ^ 2)) * (1 + (M_old - eps)) =
               C_Q * B_exp * Real.exp (-(M_old ^ 2)) * ((1 + eps) * (1 + (M_old - eps))) := by ring
-          linarith
+          linarith only [hm, hid1, hid2]
         have h3 : C_Q * B_exp * (1 + eps) * Real.exp (-(M_old ^ 2)) / (1 + M_old) =
-            ((C_Q * B_exp * (1 + eps)) / c_Q) * (c_Q * Real.exp (-(M_old ^ 2)) / (1 + M_old)) := by
-          field_simp [hcQ.ne', (by linarith : 1 + M_old ≠ 0)]
+            C_res * (c_Q * Real.exp (-(M_old ^ 2)) / (1 + M_old)) := by
+          dsimp [C_res]
+          field_simp [hcQ.ne', (by linarith only [hM_nn] : 1 + M_old ≠ 0)]
           ring
-        have h4 : ((C_Q * B_exp * (1 + eps)) / c_Q) * (c_Q * Real.exp (-(M_old ^ 2)) / (1 + M_old)) ≤
-            ((C_Q * B_exp * (1 + eps)) / c_Q) * Q M_old :=
-          mul_le_mul_of_nonneg_left hM_lo (by positivity)
-        linarith
-      linarith [hQ_m, hcomb, mul_nonneg (by positivity : 0 ≤ (C_Q * B_exp * (1 + eps)) / c_Q) hQA_nn]
+        have h4 : C_res * (c_Q * Real.exp (-(M_old ^ 2)) / (1 + M_old)) ≤ C_res * Q M_old :=
+          mul_le_mul_of_nonneg_left hM_lo hCres_pos.le
+        linarith only [hMeps_ub, h1, h2, h3, h4]
+      have hCA_nn : 0 ≤ C_res * Q A := mul_nonneg hCres_pos.le hQA_nn
+      linarith only [hQ_m, hcomb, hCA_nn]
   · intro n j hn hj
     unfold qcLogDepthPenalty
     set l1 : ℕ := min n (max 1 (j / 2))
@@ -3378,7 +3433,7 @@ theorem zr3a_pilot_path_exception_budget :
       1 / 5 ≤ r₁ → r₁ ≤ 4 / 5 → (1 - r₁) / (1 - r₀) ≤ 4 → r₁ / r₀ ≤ 4 →
       min (e * r₁) ((1 - e) * r₀) + min (e * (1 - r₁)) ((1 - e) * (1 - r₀)) = e) ∧
     (∀ {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
-      (e_err : Ω → ℝ) (he : ∀ ω, e_err ω ∈ Set.Icc (0 : ℝ) 1) (q s D_pi : ℝ),
+      (e_err : Ω → ℝ), (∀ ω, e_err ω ∈ Set.Icc (0 : ℝ) 1) → ∀ (q s D_pi : ℝ),
       0 < q → q ≤ 0.068 → 0 ≤ s →
       (∑ ω, dist.prob ω * binKL (e_err ω) q ≤ s) →
       (q - s ≤ ∑ ω, dist.prob ω * e_err ω) →
@@ -3733,7 +3788,7 @@ theorem zr1_all_deployment_reserve_law :
       by_cases hcond : d ≤ K ∧ d ≤ H
       · have h1 : B_val = B_h := by
           dsimp [B_val]
-          simp only [hcond, ↓reduceIte]
+          simp [hcond]
         rw [h1]
         exact le_trans (min_le_right _ _) (hB_yes hcond)
       · exact le_trans (min_le_left _ _) (hB_no hcond)

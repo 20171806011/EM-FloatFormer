@@ -49,9 +49,10 @@ lemma binEnt_strictMonoOn_half : StrictMonoOn binEnt (Set.Icc (0 : ℝ) (1 / 2))
     have hx' : x ∈ Set.Ioo (0 : ℝ) (1 / 2) := by simpa [interior_Icc] using hx
     have hx0 : 0 < x := hx'.1
     have h1mx : 0 < 1 - x := by linarith [hx'.2]
-    have hd1 : HasDerivAt (fun y : ℝ => -y * Real.log y) (-Real.log x - 1) x :=
-      ((hasDerivAt_neg' x).fun_mul (Real.hasDerivAt_log hx0.ne')).congr_deriv
-        (by rw [neg_mul, mul_inv_cancel₀ hx0.ne']; ring)
+    have hd1 : HasDerivAt (fun y : ℝ => -y * Real.log y) (-Real.log x - 1) x := by
+      have hinv : -x * x⁻¹ = -1 := by rw [neg_mul, mul_inv_cancel₀ hx0.ne']
+      exact ((hasDerivAt_neg' x).fun_mul (Real.hasDerivAt_log hx0.ne')).congr_deriv
+        (by rw [hinv]; ring)
     have hd2 : HasDerivAt (fun y : ℝ => (1 - y) * Real.log (1 - y)) (-Real.log (1 - x) - 1) x := by
       have hsub : HasDerivAt (fun y : ℝ => 1 - y) (-1) x :=
         ((hasDerivAt_const x (1 : ℝ)).fun_sub (hasDerivAt_id x)).congr_deriv (by ring)
@@ -2245,7 +2246,10 @@ private lemma fw8_root_and_eps_enclosure
     have hzlo_gt : (3 / 5 : ℝ) < z_lo := by dsimp [z_lo]; norm_num
     constructor
     · norm_num
-    · linarith [hx_ge_zlo, hzlo_gt]
+    · calc
+        (1 - 2 * (1 / 5 : ℝ)) = 3 / 5 := by norm_num
+        _ < z_lo := hzlo_gt
+        _ < x_t := hx_ge_zlo
   have hR0_eq : baselineFormula (2 / 5) x_t (1 / 5) = (1 / 5 : ℝ) * phiCapDeriv x_t := by
     unfold baselineFormula
     dsimp only
