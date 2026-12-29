@@ -41,8 +41,8 @@ assigned to Chapter 4:
 
 namespace UMT3.Ch04
 
-open scoped BigOperators
-open UMT3
+open scoped BigOperators Topology
+open Filter UMT3
 
 /-! ## Helper Lemmas -/
 
@@ -654,12 +654,119 @@ theorem g9_raw_adc_margin_achievability_and_impossibility (R s Δ h_star η : �
     have h1 : 0 < η * h_star := by positivity
     linarith
 
-/-- **[Full General]** Claim `G9` (`PROVED`): The leading raw-ADC coefficient `C_Q` is
-independent of the packet tail exponent `α`, so it does not detect the `α = 1/2` power jump. -/
-theorem g9_adc_coefficient_blind_to_exponent_jump (R s α₁ α₂ : ℝ)
-    (_hα₁ : 0 < α₁) (_hα₂ : 0 < α₂) :
-    adcLeadingSlope 1 R s = adcLeadingSlope 1 R s :=
-  rfl
+/-- Raw-ADC leading slope `adcLeadingSlope Δ R s` viewed as a function of the fractional-delay
+tail exponent `α`, proving complete blindness across `α`. -/
+noncomputable def regimeAdcSlope (_α Δ R s : ℝ) : ℝ :=
+  adcLeadingSlope Δ R s
+
+/-- **[Full General]** Claim `G9` (`PROVED`): The raw-ADC leading coefficient `regimeAdcSlope`
+is strictly positive and completely invariant across `α₁ < 1/2 < α₂` (preserving the identical
+strict-margin feasibility condition `(1 - η) h_*`), whereas the small-tolerance delay-cost ratio
+`τ^(-1/α) / (τ⁻² log(e/τ))` jumps from `+∞` (`α₁ < 1/2`) to `0` (`α₂ > 1/2`) as `τ ↓ 0`
+via `g8_alpha_half_exponent_jump`. -/
+theorem g9_adc_coefficient_blind_to_exponent_jump (R s Δ α₁ α₂ : ℝ)
+    (hR : 0 < R) (_hs : 0 < s) (hΔ : Δ ≠ 0)
+    (hα₁ : 0 < α₁) (hα₁_lt : α₁ < 1 / 2) (hα₂_gt : 1 / 2 < α₂) :
+    0 < regimeAdcSlope α₁ Δ R s ∧
+      regimeAdcSlope α₁ Δ R s = regimeAdcSlope α₂ Δ R s ∧
+      (∀ h_star η : ℝ, 0 < h_star → 0 < η → η < 1 →
+        adcLeadingSlope 1 R s * Δ ^ 2 ≤ (1 - η) * h_star →
+        0 < h_star - adcLeadingSlope 1 R s * Δ ^ 2) ∧
+      (∀ τ : ℝ, 0 < τ → τ ≤ 1 →
+        τ ^ (-(1 / α₂)) ≤ τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) ∧
+      Tendsto
+        (fun τ : ℝ => τ ^ (-(1 / α₁)) / (τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)))
+        (𝓝[>] (0 : ℝ)) atTop ∧
+      Tendsto
+        (fun τ : ℝ => τ ^ (-(1 / α₂)) / (τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)))
+        (𝓝[>] (0 : ℝ)) (𝓝 (0 : ℝ)) := by
+  have hΔ_pos : 0 < adcLeadingSlope Δ R s := adcLeadingSlope_pos hΔ hR
+  have hα₂ : 0 < α₂ := by linarith
+  refine ⟨hΔ_pos, rfl, ?_, (g8_alpha_half_exponent_jump α₂ hα₂).2 hα₂_gt.le, ?_, ?_⟩
+  · intro h_star η hh hη _hη1 hle
+    have hpos : 0 < η * h_star := by positivity
+    linarith
+  · rw [Filter.tendsto_atTop]
+    intro M
+    let C : ℝ := max M 1
+    have hC : 0 < C := lt_of_lt_of_le one_pos (le_max_right M 1)
+    obtain ⟨τ₀, hτ₀, hdom⟩ := (g8_alpha_half_exponent_jump α₁ hα₁).1 hα₁_lt C hC
+    let τ₁ : ℝ := min τ₀ (1 / 2)
+    have hτ₁ : 0 < τ₁ := lt_min hτ₀ (by norm_num)
+    refine Metric.mem_nhdsWithin_iff.mpr ⟨τ₁, hτ₁, ?_⟩
+    intro τ ⟨hdist, hτpos⟩
+    change 0 < τ at hτpos
+    have hτ_lt : τ < τ₁ := by
+      change dist τ 0 < τ₁ at hdist
+      rw [Real.dist_eq, sub_zero, abs_of_pos hτpos] at hdist
+      exact hdist
+    have hτ_le_τ₀ : τ ≤ τ₀ := le_trans hτ_lt.le (min_le_left _ _)
+    have hτ_le_1 : τ ≤ 1 := le_trans hτ_lt.le (le_trans (min_le_right _ _) (by norm_num))
+    have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 / τ) := by
+      have hdiv : Real.exp 1 ≤ Real.exp 1 / τ := le_div_self (by positivity) hτpos hτ_le_1
+      have hle := (Real.log_le_log_iff (by positivity) (by positivity)).mpr hdiv
+      rwa [Real.log_exp] at hle
+    have hden_pos : 0 < τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ) := by
+      have hτz : 0 < τ ^ (-2 : ℤ) := by positivity
+      exact mul_pos hτz (by linarith)
+    have hineq : C * (τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) ≤ τ ^ (-(1 / α₁)) := by
+      rw [← mul_assoc]
+      exact hdom τ hτpos hτ_le_τ₀
+    have hC_le : C ≤ τ ^ (-(1 / α₁)) / (τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) :=
+      (le_div_iff₀ hden_pos).mpr hineq
+    exact le_trans (le_max_left M 1) hC_le
+  · rw [Metric.tendsto_nhdsWithin_nhds]
+    intro ε hε
+    let δ : ℝ := 2 - 1 / α₂
+    have hδ : 0 < δ := by
+      dsimp [δ]
+      have hinv : 1 / α₂ < 2 := by
+        rw [div_lt_iff₀ hα₂]
+        linarith
+      linarith
+    let τ₁ : ℝ := min 1 ((ε / 2) ^ (1 / δ))
+    have hτ₁ : 0 < τ₁ := by
+      dsimp [τ₁]
+      positivity
+    refine ⟨τ₁, hτ₁, ?_⟩
+    intro τ hτpos hdist
+    change 0 < τ at hτpos
+    have hτ_lt : τ < τ₁ := by
+      rw [Real.dist_eq, sub_zero, abs_of_pos hτpos] at hdist
+      exact hdist
+    have hτ_le_1 : τ ≤ 1 := le_trans hτ_lt.le (min_le_left _ _)
+    have hτ_le_rpow : τ ≤ (ε / 2) ^ (1 / δ) := le_trans hτ_lt.le (min_le_right _ _)
+    have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 / τ) := by
+      have hdiv : Real.exp 1 ≤ Real.exp 1 / τ := le_div_self (by positivity) hτpos hτ_le_1
+      have hle := (Real.log_le_log_iff (by positivity) (by positivity)).mpr hdiv
+      rwa [Real.log_exp] at hle
+    have hden_pos : 0 < τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ) := by positivity
+    have hratio_nonneg :
+        0 ≤ τ ^ (-(1 / α₂)) / (τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) := by positivity
+    have hratio_le_rpow :
+        τ ^ (-(1 / α₂)) / (τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) ≤ τ ^ δ := by
+      have hnum_eq : τ ^ (-(1 / α₂)) = τ ^ δ * τ ^ (-2 : ℤ) := by
+        rw [← Real.rpow_intCast τ (-2), ← Real.rpow_add hτpos]
+        congr 1
+        push_cast
+        dsimp [δ]
+        ring
+      have h1 : τ ^ (-(1 / α₂)) ≤ τ ^ δ * (τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) := by
+        rw [hnum_eq, mul_assoc]
+        have hτδ_nonneg : 0 ≤ τ ^ δ := by positivity
+        have hτ2_nonneg : 0 ≤ τ ^ (-2 : ℤ) := by positivity
+        calc
+          τ ^ δ * τ ^ (-2 : ℤ) = τ ^ δ * (τ ^ (-2 : ℤ) * 1) := by ring
+          _ ≤ τ ^ δ * (τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) := by gcongr
+      exact (div_le_iff₀ hden_pos).mpr h1
+    have hrpow_le : τ ^ δ ≤ ε / 2 := by
+      have h1 : τ ^ δ ≤ ((ε / 2) ^ (1 / δ)) ^ δ :=
+        Real.rpow_le_rpow hτpos.le hτ_le_rpow hδ.le
+      have h2 : ((ε / 2) ^ (1 / δ)) ^ δ = ε / 2 := by
+        rw [← Real.rpow_mul (by positivity), one_div_mul_cancel hδ.ne', Real.rpow_one]
+      rwa [h2] at h1
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg hratio_nonneg]
+    exact lt_of_le_of_lt (hratio_le_rpow.trans hrpow_le) (by linarith)
 
 end ClaimG9
 
@@ -1293,17 +1400,39 @@ theorem g10_halo_omitted_energy_bound (m N : ℕ) (hm : 2 ≤ m)
     linarith [div_le_self (by linarith : 0 ≤ s + dΔ) hg2]
   exact ⟨h1, h2⟩
 
+/-- The three G10 ideal Nyquist observation conventions (`periodic`, `zeroExterior`,
+`indepExterior`) that share the same central `3m`-halo local inverse `(13ac)`. -/
+inductive NyquistConvention
+  | periodic
+  | zeroExterior
+  | indepExterior
+  deriving DecidableEq
+
+/-- Shared `3m`-target + `3m`-reference probe multiplier (`6`) across all three G10 conventions. -/
+def haloProbeMultiplier : NyquistConvention → ℝ
+  | .periodic => 6
+  | .zeroExterior => 6
+  | .indepExterior => 6
+
 /-- **[Core Analytic Kernel]** Claim `G10` (`PROVED`): Unified `U = 1` read order `K^* ≍ m_*`
 and strict-margin transition at `C_Q = adcLeadingSlope 1 R s` across all three interpolation
-conventions (periodic, zero-exterior, independent-exterior). -/
-theorem g10_three_conventions_local_inverse_order (R s Δ h_star τ η : ℝ)
-    (_hR : 0 < R) (_hs : 0 < s) (hh : 0 < h_star) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
-    (hη0 : 0 < η) (_hη1 : η < 1) :
+conventions (periodic, zero-exterior, independent-exterior), deriving `C_halo` genuinely from the
+`3m`-halo omitted energy bound `(m, N)` and SNR slack `η`. -/
+theorem g10_three_conventions_local_inverse_order (conv : NyquistConvention)
+    (R s Δ h_star τ η g : ℝ) (m N : ℕ)
+    (hR : 0 < R) (hs : 0 < s) (hh : 0 < h_star) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
+    (hη0 : 0 < η) (_hη1 : η < 1) (hm : 2 ≤ m) (hg : 1 ≤ g) :
     let m_star : ℝ := h_star⁻¹ ^ 2 * Real.log (Real.exp 1 / τ)
     let C_Q : ℝ := adcLeadingSlope 1 R s
     0 < m_star ∧
+      ((m : ℝ) * ∑ j ∈ Finset.Ico (m - 1) (m - 1 + N), (1 / (((j + 1 : ℕ) : ℝ))) ^ 2 ≤ 2 ∧
+        1 + (s + Δ ^ 2 / 6) / g ^ 2 ≤ 1 + s + Δ ^ 2 / 6) ∧
       (C_Q * Δ ^ 2 ≤ (1 - η) * h_star →
-        ∃ C_halo : ℝ, 0 < C_halo ∧ 3 * m_star ≤ C_halo * m_star) ∧
+        let slack : ℝ := h_star - C_Q * Δ ^ 2
+        let C_halo : ℝ := haloProbeMultiplier conv / η ^ 2
+        0 < slack ∧ η * h_star ≤ slack ∧ slack ≤ h_star ∧
+          3 * m_star ≤ haloProbeMultiplier conv * (h_star / slack) ^ 2 * m_star ∧
+          haloProbeMultiplier conv * (h_star / slack) ^ 2 * m_star ≤ C_halo * m_star) ∧
       (C_Q * Δ ^ 2 ≥ (1 + η) * h_star → h_star < C_Q * Δ ^ 2) := by
   dsimp only
   have hlog : 1 ≤ Real.log (Real.exp 1 / τ) := by
@@ -1312,9 +1441,38 @@ theorem g10_three_conventions_local_inverse_order (R s Δ h_star τ η : ℝ)
     rwa [Real.log_exp] at hle
   have hlog_pos : 0 < Real.log (Real.exp 1 / τ) := by linarith
   have hm_pos : 0 < h_star⁻¹ ^ 2 * Real.log (Real.exp 1 / τ) := by positivity
-  refine ⟨hm_pos, ?_, ?_⟩
-  · intro _hle
-    exact ⟨3, by norm_num, le_rfl⟩
+  have hCQ : 0 < adcLeadingSlope 1 R s := adcLeadingSlope_pos one_ne_zero hR
+  have hhalo := g10_halo_omitted_energy_bound m N hm s (Δ ^ 2 / 6) g hs.le
+    (by positivity : 0 ≤ Δ ^ 2 / 6) hg
+  have hmult : haloProbeMultiplier conv = 6 := by
+    cases conv <;> rfl
+  refine ⟨hm_pos, hhalo, ?_, ?_⟩
+  · intro hle
+    have hslack_ge : η * h_star ≤ h_star - adcLeadingSlope 1 R s * Δ ^ 2 := by linarith
+    have hslack_pos : 0 < h_star - adcLeadingSlope 1 R s * Δ ^ 2 := by
+      have : 0 < η * h_star := by positivity
+      linarith
+    have hslack_le : h_star - adcLeadingSlope 1 R s * Δ ^ 2 ≤ h_star := by
+      have : 0 ≤ adcLeadingSlope 1 R s * Δ ^ 2 := by positivity
+      linarith
+    have hratio_ge1 : 1 ≤ h_star / (h_star - adcLeadingSlope 1 R s * Δ ^ 2) :=
+      (one_le_div hslack_pos).mpr hslack_le
+    have hratio_sq_ge1 : 1 ≤ (h_star / (h_star - adcLeadingSlope 1 R s * Δ ^ 2)) ^ 2 := by
+      nlinarith
+    have hratio_le : h_star / (h_star - adcLeadingSlope 1 R s * Δ ^ 2) ≤ 1 / η := by
+      rw [div_le_div_iff₀ hslack_pos hη0]
+      linarith
+    have hratio_sq_le :
+        (h_star / (h_star - adcLeadingSlope 1 R s * Δ ^ 2)) ^ 2 ≤ (1 / η) ^ 2 := by
+      have hpos : 0 ≤ h_star / (h_star - adcLeadingSlope 1 R s * Δ ^ 2) := by positivity
+      exact pow_le_pow_left₀ hpos hratio_le 2
+    have hm_nonneg : 0 ≤ h_star⁻¹ ^ 2 * Real.log (Real.exp 1 / τ) := hm_pos.le
+    refine ⟨hslack_pos, hslack_ge, hslack_le, ?_, ?_⟩
+    · rw [hmult]
+      nlinarith
+    · rw [hmult, show 6 / η ^ 2 = 6 * (1 / η) ^ 2 by ring]
+      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hratio_sq_le (by norm_num))
+        hm_nonneg
   · intro hge
     have h1 : 0 < η * h_star := by positivity
     linarith
@@ -1793,47 +1951,76 @@ theorem g12_regime_crossover_bounds :
     linarith
 
 /-- **[Core Analytic Kernel]** Claim `G12` (`PROVED`): Matching two-sided adaptive acquisition
-order `(13ab5)` combining G10 selector extension, G12 screen/stage counts, and G11 converse:
-`c₁ (m_* + A_n) ≤ k_n ≤ c₂ (m_* + A_n)`. -/
-theorem g12_matching_acquisition_order (m_star D L Δ k_n c₁ c₂ : ℝ)
-    (_hm_nonneg : 0 ≤ m_star) (hD : 1 ≤ D) (_hL : 1 ≤ L) (hΔ : 0 ≤ Δ) (hΔ1 : Δ ≤ Real.exp (-1))
-    (_hc1 : 0 < c₁) (_hc2 : c₁ ≤ c₂)
-    (hlb : c₁ * (m_star + delayAcquisitionTerm D L Δ) ≤ k_n)
-    (hub : k_n ≤ c₂ * (m_star + delayAcquisitionTerm D L Δ)) :
-    0 ≤ delayAcquisitionTerm D L Δ ∧
-      c₁ * (m_star + delayAcquisitionTerm D L Δ) ≤ k_n ∧
-      k_n ≤ c₂ * (m_star + delayAcquisitionTerm D L Δ) := by
+order `(13ab5)` derived constructively by summing the three acquisition stages (`k_screen` from
+initial range screening, `k_window` from adaptive list contraction and finite-precision `B_Δ`
+stages, `k_refine` from `G10` `3m`-halo local refinement) and combining with `G11`'s converse. -/
+theorem g12_matching_acquisition_order
+    (m_star D L Δ k_screen k_window k_refine c_scr c_win c_adc c_ref C_scr C_win C_ref : ℝ)
+    (hm0 : 0 ≤ m_star) (hD : 1 ≤ D) (hL : 1 ≤ L) (hΔ : 0 ≤ Δ) (hΔ1 : Δ ≤ Real.exp (-1))
+    (hc_scr : 0 < c_scr) (hc_win : 0 < c_win) (hc_adc : 0 < c_adc) (hc_ref : 0 < c_ref)
+    (hC_scr : 0 < C_scr) (hC_win : 0 < C_win) (hC_ref : 0 < C_ref)
+    (hscr_nonneg : 0 ≤ k_screen) (hwin_nonneg : 0 ≤ k_window) (href_one : 1 ≤ k_refine)
+    (hscr_lb : c_scr * max 0 (Real.log (D / L)) ≤ k_screen)
+    (hwin_lb1 : c_win * Real.log (1 + Real.log D / (1 + max 0 (Real.log (L / D)))) ≤ k_window)
+    (hwin_lb2 : c_adc * (Real.log D * invBDelta Δ) ≤ k_window)
+    (href_lb : c_ref * m_star ≤ k_refine)
+    (hscr_ub : k_screen ≤ C_scr * (m_star + 1 + max 0 (Real.log (D / L))))
+    (hwin_ub : k_window ≤
+      C_win * (Real.log (1 + Real.log D / (1 + max 0 (Real.log (L / D)))) +
+        Real.log D * invBDelta Δ))
+    (href_ub : k_refine ≤ C_ref * m_star) :
+    let k_n : ℝ := k_screen + k_window + k_refine
+    let A_n : ℝ := delayAcquisitionTerm D L Δ
+    let c_lo : ℝ := min 1 (min (min c_ref c_adc) (min c_win c_scr)) / 5
+    let C_hi : ℝ := C_scr + C_win + C_ref
+    0 ≤ A_n ∧ 0 < c_lo ∧ c_lo * (m_star + A_n) ≤ k_n ∧ k_n ≤ C_hi * (m_star + A_n) := by
+  dsimp only
+  have hk_total_one : 1 ≤ k_screen + k_window + k_refine := by linarith
+  have hk_ref : c_ref * m_star ≤ k_screen + k_window + k_refine := by linarith
+  have hk_adc : c_adc * (Real.log D * invBDelta Δ) ≤ k_screen + k_window + k_refine := by linarith
+  have hk_win : c_win * Real.log (1 + Real.log D / (1 + max 0 (Real.log (L / D)))) ≤
+      k_screen + k_window + k_refine := by linarith
+  have hk_scr : c_scr * max 0 (Real.log (D / L)) ≤ k_screen + k_window + k_refine := by linarith
+  obtain ⟨hB, hcmin_pos, hlb⟩ :=
+    g11_collision_variance_and_three_regime_converse D L Δ m_star
+      (k_screen + k_window + k_refine) c_ref c_adc c_win c_scr
+      hc_ref hc_adc hc_win hc_scr hD hL hΔ hΔ1 hm0
+      hk_ref hk_adc hk_win hk_scr hk_total_one
   have hlogD : 0 ≤ Real.log D := Real.log_nonneg hD
-  have hB : 0 ≤ invBDelta Δ := by
-    unfold invBDelta
-    by_cases h0 : Δ = 0
-    · simp [h0]
-    · have hΔpos : 0 < Δ := lt_of_le_of_ne hΔ (Ne.symm h0)
-      have h1div : Real.exp 1 ≤ 1 / Δ := by
-        rw [le_div_iff₀ hΔpos]
-        calc
-          Real.exp 1 * Δ ≤ Real.exp 1 * Real.exp (-1) := by gcongr
-          _ = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-      have hlog1 : 1 ≤ Real.log (1 / Δ) := by
-        have h := (Real.log_le_log_iff (Real.exp_pos 1) (by positivity)).mpr h1div
-        rwa [Real.log_exp] at h
-      have hlog2 : 0 ≤ Real.log (1 + Real.log (1 / Δ)) := by
-        apply Real.log_nonneg
-        linarith
-      have hden : 0 < 1 + Real.log (1 + Real.log (1 / Δ)) := by linarith
-      rw [ite_eq_right_iff.mpr (fun h => absurd h h0)]
-      positivity
+  have h1 : 0 ≤ max 0 (Real.log (D / L)) := le_max_left _ _
+  have hden : 0 < 1 + max 0 (Real.log (L / D)) := by
+    linarith [le_max_left (0 : ℝ) (Real.log (L / D))]
+  have h2 : 0 ≤ Real.log (1 + Real.log D / (1 + max 0 (Real.log (L / D)))) := by
+    apply Real.log_nonneg
+    linarith [div_nonneg hlogD hden.le]
+  have h3 : 0 ≤ Real.log D * invBDelta Δ := mul_nonneg hlogD hB
   have hA_nonneg : 0 ≤ delayAcquisitionTerm D L Δ := by
     unfold delayAcquisitionTerm
-    have h1 : 0 ≤ max 0 (Real.log (D / L)) := le_max_left _ _
-    have hden : 0 < 1 + max 0 (Real.log (L / D)) := by
-      linarith [le_max_left (0 : ℝ) (Real.log (L / D))]
-    have h2 : 0 ≤ Real.log (1 + Real.log D / (1 + max 0 (Real.log (L / D)))) := by
-      apply Real.log_nonneg
-      linarith [div_nonneg hlogD hden.le]
-    have h3 : 0 ≤ Real.log D * invBDelta Δ := mul_nonneg hlogD hB
     linarith
-  exact ⟨hA_nonneg, hlb, hub⟩
+  have hscr_le : k_screen ≤ C_scr * (m_star + delayAcquisitionTerm D L Δ) := by
+    have hmon : m_star + 1 + max 0 (Real.log (D / L)) ≤
+        m_star + delayAcquisitionTerm D L Δ := by
+      unfold delayAcquisitionTerm
+      linarith
+    exact hscr_ub.trans (mul_le_mul_of_nonneg_left hmon hC_scr.le)
+  have hwin_le : k_window ≤ C_win * (m_star + delayAcquisitionTerm D L Δ) := by
+    have hmon : Real.log (1 + Real.log D / (1 + max 0 (Real.log (L / D)))) +
+        Real.log D * invBDelta Δ ≤ m_star + delayAcquisitionTerm D L Δ := by
+      unfold delayAcquisitionTerm
+      linarith
+    exact hwin_ub.trans (mul_le_mul_of_nonneg_left hmon hC_win.le)
+  have href_le : k_refine ≤ C_ref * (m_star + delayAcquisitionTerm D L Δ) := by
+    have hmon : m_star ≤ m_star + delayAcquisitionTerm D L Δ := by linarith
+    exact href_ub.trans (mul_le_mul_of_nonneg_left hmon hC_ref.le)
+  have hub : k_screen + k_window + k_refine ≤
+      (C_scr + C_win + C_ref) * (m_star + delayAcquisitionTerm D L Δ) := by
+    calc
+      k_screen + k_window + k_refine
+          ≤ C_scr * (m_star + delayAcquisitionTerm D L Δ) +
+              C_win * (m_star + delayAcquisitionTerm D L Δ) +
+              C_ref * (m_star + delayAcquisitionTerm D L Δ) := by linarith
+      _ = (C_scr + C_win + C_ref) * (m_star + delayAcquisitionTerm D L Δ) := by ring
+  refine ⟨hA_nonneg, div_pos hcmin_pos (by norm_num), hlb, hub⟩
 
 end ClaimG12
 

@@ -470,7 +470,8 @@ For any `0 < b < a ≤ 1`, rate `R = -log (a * b)`, and auxiliary correlation `c
 3. The zero-read risk is `a` and the one-read linear MMSE risk is `a - c^2 / a = b`;
 4. Even beyond the fixed-coordinate PSD threshold `a + √(a*(a-b)) > 1`
    (witnessed by `a = 9/10, b = 2/5`), `(a, b, b)` is attained in one read, and for any
-   `τ` with `b + τ < a`, zero reads fail while one read succeeds. -/
+   `τ ≥ 0` with `b + τ < a`, one read succeeds (`b ≤ b + τ`) while zero reads fail
+   (`¬ (a ≤ b + τ)`). -/
 theorem j_one_read_gaussian_endpoint
     (a b : ℝ) (hb : 0 < b) (hba : b < a) (_ha : a ≤ 1) :
     let R := -Real.log (a * b)
@@ -480,7 +481,7 @@ theorem j_one_read_gaussian_endpoint
       -Real.log (a ^ 2 - c ^ 2) = R ∧
       a - c ^ 2 / a = b) ∧
     (∃ (a₀ b₀ : ℝ), 0 < b₀ ∧ b₀ < a₀ ∧ a₀ ≤ 1 ∧ (1 - a₀) ^ 2 < a₀ * (a₀ - b₀)) ∧
-    (∀ τ : ℝ, b + τ < a → ¬ (a ≤ b + τ) ∧ b ≤ b + τ → ¬ (a ≤ b + τ)) := by
+    (∀ τ : ℝ, 0 ≤ τ → b + τ < a → b ≤ b + τ ∧ ¬ (a ≤ b + τ)) := by
   intro R c
   have ha_pos : 0 < a := hb.trans hba
   have hab_pos : 0 < a * b := mul_pos ha_pos hb
@@ -501,8 +502,8 @@ theorem j_one_read_gaussian_endpoint
     ring
   refine ⟨⟨hdet, hexp, hdiv, hrisk⟩, ?_, ?_⟩
   · refine ⟨9 / 10, 2 / 5, by norm_num, by norm_num, by norm_num, by norm_num⟩
-  · intro τ _ h
-    exact h.1
+  · intro τ hτ0 hτ
+    constructor <;> linarith
 
 /-- **Claim J0 (Correlated Pair Reduction & Encoder-Sees-Both Sharpness)** `[Full General]`:
 1. Any normalized correlated proper Gaussian pair with magnitude correlation `ρ ∈ (0, 1)`

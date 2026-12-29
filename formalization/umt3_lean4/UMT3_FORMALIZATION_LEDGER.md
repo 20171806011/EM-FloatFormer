@@ -37,7 +37,7 @@ Complete claim-by-claim accounting of all **64 mathematical claims** in the `UMT
 | `Q` | **PROVED** | `[Full General]` (slope & W4 `Tendsto`) + `[Core Analytic Kernel + Exact Asymptotic Dichotomy]` | `UMT3.Ch02.q_leading_adc_slope_decomposition`, `q_w4_adc_first_order_expansion`, `q_feasibility_dichotomy` |
 | `Q2` | **PROVED** | `[Full General]` (+ witness `q2_canonical_witness`) | `UMT3.Ch02.q2_limit_delta_eps_k`, `q2_limit_delta_k_eps`, `q2_limit_k_delta_eps`, `q2_limit_k_eps_delta`, `q2_limit_eps_delta_k`, `q2_limit_eps_k_delta`, `q2_all_six_iterated_limits` |
 | `Q3` | **PROVED** | `[Full General]` | `UMT3.Ch02.q3_simultaneous_slack_interior_and_endpoint` |
-| `Q4` | **PROVED** | `[Full General]` (`q4_convex_slope_and_total_correlation`, `q4_exponential_clocks_rank_bound`, `q4_six_recentered_limits`) + `[Core Analytic/Variational Kernel + Exact Order Bounds]` | `UMT3.Ch02.q4_convex_slope_and_total_correlation`, `q4_exponential_clocks_rank_bound`, `q4_uniform_recentered_clearance_law`, `q4_six_recentered_limits` |
+| `Q4` | **PROVED** | `[Full General]` (`q4_convex_slope_and_total_correlation`, `q4_exponential_clocks_rank_bound`, `q4_six_recentered_limits`, non-vacuity witness `q4_canonical_witness`) + `[Core Analytic/Variational Kernel + Exact Order Bounds]` | `UMT3.Ch02.q4_convex_slope_and_total_correlation`, `q4_exponential_clocks_rank_bound`, `q4_uniform_recentered_clearance_law`, `q4_six_recentered_limits`, `q4_canonical_witness` |
 | `Q5` | **PROVED** | `[Full General]` (unitary KL `O(nΔ⁴)`) + `[Core Analytic Kernel + Unitary Invariance]` | `UMT3.Ch02.q5_unitary_error_preservation_and_kl_bound`, `q5_unitary_raw_adc_leading_slope` |
 
 ## Chapter 3: `UMT3/Ch03_Gauge_Blind_Orbit.lean` (8 Claim IDs)
@@ -59,8 +59,8 @@ Complete claim-by-claim accounting of all **64 mathematical claims** in the `UMT
 |---|---|---|---|
 | `G7` | **PROVED** | `[Full General]` (Cauchy–Schwarz, adaptive energy bound) + `[Core Analytic Kernel]` | `UMT3.Ch04.g7_coupling_scale_extremum`, `g7_adaptive_set_energy_bound`, `g7_unread_column_energy_lower_bound`, `g7_fixed_depth_unitary_mixing_limit` |
 | `G8` | **PROVED** | `[Full General]` | `UMT3.Ch04.g8_shapiro_complementary_norm_identity`, `g8_alias_packet_unread_energy`, `g8_four_nuisance_mixed_read_order`, `g8_alpha_half_exponent_jump` |
-| `G9` | **PROVED** | `[Full General]` (two-mode & invariance) + `[Core Variational Kernel]` | `UMT3.Ch04.g9_short_lane_two_mode_decomposition`, `g9_raw_adc_margin_achievability_and_impossibility`, `g9_adc_coefficient_blind_to_exponent_jump` |
-| `G10` | **PROVED** | `[Full General]` (unitary Nyquist, sinc, `3m`-halo) + `[Core Analytic Kernel]` | `UMT3.Ch04.g10_periodic_nyquist_unitary`, `g10_periodic_nyquist_tail_and_lipschitz`, `g10_sinc_ratio_inversion`, `g10_halo_omitted_energy_bound`, `g10_three_conventions_local_inverse_order` |
+| `G9` | **PROVED** | `[Full General]` (two-mode & regime ADC invariance + `Tendsto` crossover) + `[Core Variational Kernel]` | `UMT3.Ch04.g9_short_lane_two_mode_decomposition`, `g9_raw_adc_margin_achievability_and_impossibility`, `g9_adc_coefficient_blind_to_exponent_jump` |
+| `G10` | **PROVED** | `[Full General]` (unitary Nyquist, sinc, `3m`-halo) + `[Core Analytic Kernel]` (3-convention unified `3m`-halo order) | `UMT3.Ch04.g10_periodic_nyquist_unitary`, `g10_periodic_nyquist_tail_and_lipschitz`, `g10_sinc_ratio_inversion`, `g10_halo_omitted_energy_bound`, `g10_three_conventions_local_inverse_order` |
 | `G11` | **PROVED** | `[Full General]` (combinatorics & recursion) + `[Core Variational/Analytic Kernel]` | `UMT3.Ch04.g11_binom_coeff_bound_and_laguerre_moment`, `g11_adaptive_threshold_recursion_log_bound`, `g11_collision_variance_and_three_regime_converse` |
 | `G12` | **PROVED** | `[Full General]` (3-address, binning, contraction, crossovers) + `[Core Analytic Kernel]` | `UMT3.Ch04.g12_three_address_complex_extraction`, `g12_cross_zero_binning_unbiased`, `g12_list_contraction_acceleration`, `g12_regime_crossover_bounds`, `g12_matching_acquisition_order` |
 
@@ -102,7 +102,7 @@ Complete claim-by-claim accounting of all **64 mathematical claims** in the `UMT
 |---|---|---|---|
 | `I6` | **PROVED** | `[Full General]` | `UMT3.Ch08.i6_intertwiner_kernel_decomposition`, `i6_operator_perturbation_and_posteriori_bound` |
 | `I6e` | **PROVED** | `[Full General]` | `UMT3.Ch08.i6e_traceless_basis_metric_and_opnorm_formula`, `i6e_dyadic_sqrt_enclosure_and_schur_identity` |
-| `H4` | **PROVED** | `[Full General]` | `UMT3.Ch08.h4_signature_invariance_and_completeness`, `h4_log_and_phasor_stability_bounds` |
+| `H4` | **PROVED** | `[Full General]` (invariance, stability, post-SNF completeness) | `UMT3.Ch08.h4_signature_invariance_and_completeness`, `h4_log_and_phasor_stability_bounds` |
 | `I7` | **PROVED** | `[Full General]` | `UMT3.Ch08.i7_oblique_projector_lipschitz_and_gap_counterexample`, `i7_angular_speed_parity_and_sharp_pi_div_4_threshold` |
 | `H5` | **PROVED** | `[Full General]` | `UMT3.Ch08.h5_two_scale_taper_identity_and_bias_bound`, `h5_centered_cumulant_plugin_error_bounds`, `h5_linear_filter_lag_tail_bound` |
 | `I8` | **PROVED** | `[Full General]` | `UMT3.Ch08.i8_sl2_shear_factorization_and_lagrange_filter`, `i8_noncircular_crop_error_bound` |
@@ -124,7 +124,7 @@ Complete claim-by-claim accounting of all **64 mathematical claims** in the `UMT
 | Claim ID | Disposition | Classification | Exported Lean 4 Theorem(s) |
 |---|---|---|---|
 | `H7` | **PROVED** | `[Full General]` | `UMT3.Ch10.h7_conjugation_shear_eq65`, `h7_common_pivot_exists`, `h7_gl2_word_bound_31`, `h7_single_stage_word_bound_62`, `h7_panel_row_space_complete_invariant`, `h7_directed_single_stage_test` |
-| `H8` | **PROVED** | `[Full General]` | `UMT3.Ch10.h8_whitened_transform_and_lift`, `h8_whitened_distance_metric`, `h8_power_error_budget`, `h8_grid_discretization_bound`, `h8_cauchy_limit_nonrealizable_witness` |
+| `H8` | **PROVED** | `[Full General]` (metric/budget/grid + algebraic non-realizable moment witness) | `UMT3.Ch10.h8_whitened_transform_and_lift`, `h8_whitened_distance_metric`, `h8_power_error_budget`, `h8_grid_discretization_bound`, `h8_cauchy_limit_nonrealizable_witness` |
 | `I14` | **PROVED** | `[Full General]` | `UMT3.Ch10.i14_nonneg_quadratic_zero_set_linear`, `i14_active_slot_perturbation_bound`, `i14_positive_margin_obstruction`, `i14_closure_path_approximation`, `i14_same_sign_obstruction_witness` |
 | `I15` | **PROVED** | `[Full General]` | `UMT3.Ch10.i15_layer_decay_kernel`, `i15_recursive_gain_law`, `i15_sharp_half_integer_family`, `i15_sharp_integer_family` |
 | `I16` | **PROVED** | `[Full General]` | `UMT3.Ch10.i16_signed_slice_rank1_equiv`, `i16_gram_kernel_eq`, `i16_normalizable_hereditary`, `i16_binary_search_exponent_formula` |

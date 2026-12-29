@@ -1200,6 +1200,345 @@ structure Q4RecenteredSystem where
       (∀ Δ : ℝ, 0 < Δ → TendstoAtTopNat (fun k => h_cen k Δ) (h_d Δ)) ∧
       TendstoDownZero h_d (ExtRisk.finite (qVar s)))
 
+/-- Explicit non-vacuity witness confirming `Q4RecenteredSystem` is satisfiable
+for any `s, R > 0`. -/
+noncomputable def q4_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) :
+    Q4RecenteredSystem where
+  F_cen := fun k Δ a₀ =>
+    if k = 0 then ExtRisk.finite 1
+    else ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
+      (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))
+  F0 := fun k a₀ =>
+    if k = 0 then ExtRisk.finite 1
+    else ExtRisk.finite (qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))
+  D_delta := fun Δ => qEndpoint s R + adcLeadingSlope Δ R s
+  P := 1
+  s := s
+  R := R
+  hs := hs
+  hR := hR
+  hP := Nat.one_pos
+  mesh_to_analog := by
+    set c1 : ℝ := (1 - Real.exp (-R) + Real.exp (-R) / (1 + s) ^ 2) / 6
+    have hc1 : 0 < c1 := by
+      have h1 : 0 < 1 - Real.exp (-R) := sub_pos.mpr (Real.exp_lt_one_iff.mpr (by linarith))
+      dsimp [c1]
+      positivity
+    have hadc_eq : ∀ Δ : ℝ, adcLeadingSlope Δ R s = c1 * Δ ^ 2 := by
+      intro Δ
+      unfold adcLeadingSlope
+      dsimp [c1]
+      ring
+    have hadc_tendsto : ∀ base : ℝ,
+        TendstoDownZero (fun Δ => ExtRisk.finite (base + adcLeadingSlope Δ R s))
+          (ExtRisk.finite base) := by
+      intro base η hη
+      refine ⟨Real.sqrt (η / c1), Real.sqrt_pos.mpr (by positivity), ?_⟩
+      intro Δ hΔ0 hΔ_lt
+      refine ⟨base + adcLeadingSlope Δ R s, rfl, ?_⟩
+      have hΔ2 : Δ ^ 2 < η / c1 := by
+        have h1 := pow_lt_pow_left₀ hΔ_lt hΔ0.le (by norm_num : 2 ≠ 0)
+        rwa [Real.sq_sqrt (by positivity)] at h1
+      have hadc_pos : 0 < adcLeadingSlope Δ R s := adcLeadingSlope_pos hΔ0.ne' hR
+      have hlt : adcLeadingSlope Δ R s < η := by
+        rw [hadc_eq Δ]
+        have h1 := mul_lt_mul_of_pos_left hΔ2 hc1
+        field_simp [hc1.ne'] at h1
+        linarith
+      have hsub : base + adcLeadingSlope Δ R s - base = adcLeadingSlope Δ R s := by ring
+      rw [hsub, abs_of_pos hadc_pos]
+      exact hlt
+    intro k a₀ _ha₀
+    by_cases hk : k = 0
+    · have hfn : (fun Δ => if k = 0 then ExtRisk.finite 1
+          else ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
+            (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
+          fun _ => ExtRisk.finite 1 := by
+        funext Δ
+        split_ifs
+        rfl
+      dsimp only
+      split_ifs
+      rw [hfn]
+      exact tendstoDownZero_const_finite 1
+    · have hfn : (fun Δ => if k = 0 then ExtRisk.finite 1
+          else ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
+            (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
+          fun Δ => ExtRisk.finite (qEndpoint s R +
+            (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀) +
+            adcLeadingSlope Δ R s) := by
+        funext Δ
+        split_ifs
+        congr 1
+        ring
+      dsimp only
+      split_ifs
+      rw [hfn]
+      exact hadc_tendsto (qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))
+  fixed_mesh_k_limit := by
+    intro Δ a₀ _hΔ ha₀ η hη
+    have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
+    obtain ⟨K, hK⟩ := exists_nat_gt ((qVar s - qEndpoint s R) / (η * a₀))
+    refine ⟨max K 1, ?_⟩
+    intro k hk
+    have hk_pos : 0 < k := lt_of_lt_of_le Nat.one_pos ((le_max_right K 1).trans hk)
+    have hk_ne : ¬ (k = 0) := hk_pos.ne'
+    dsimp only
+    split_ifs
+    set r_val : ℝ := qEndpoint s R + adcLeadingSlope Δ R s +
+      (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀)
+    refine ⟨r_val, rfl, ?_⟩
+    have hden : 0 < 1 + (k : ℝ) * a₀ := by positivity
+    have hsub : r_val - (qEndpoint s R + adcLeadingSlope Δ R s) =
+        (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀) := by
+      dsimp [r_val]
+      ring
+    rw [hsub, abs_of_pos (div_pos hgap hden)]
+    have hk_ge : (K : ℝ) ≤ (k : ℝ) := Nat.cast_le.mpr ((le_max_left K 1).trans hk)
+    have hmul : (qVar s - qEndpoint s R) / η < (k : ℝ) * a₀ := by
+      have h1 : (qVar s - qEndpoint s R) / (η * a₀) < (k : ℝ) := lt_of_lt_of_le hK hk_ge
+      have h2 := mul_lt_mul_of_pos_right h1 ha₀
+      field_simp [ha₀.ne', hη.ne'] at h2 ⊢
+      exact h2
+    rw [div_lt_iff₀ hden]
+    have hlt_eta : qVar s - qEndpoint s R < η * ((k : ℝ) * a₀) := by
+      have h1 := (div_lt_iff₀ hη).mp hmul
+      linarith
+    nlinarith [hη]
+  d_delta_tendsto_b := by
+    set c1 : ℝ := (1 - Real.exp (-R) + Real.exp (-R) / (1 + s) ^ 2) / 6
+    have hc1 : 0 < c1 := by
+      have h1 : 0 < 1 - Real.exp (-R) := sub_pos.mpr (Real.exp_lt_one_iff.mpr (by linarith))
+      dsimp [c1]
+      positivity
+    have hadc_eq : ∀ Δ : ℝ, adcLeadingSlope Δ R s = c1 * Δ ^ 2 := by
+      intro Δ
+      unfold adcLeadingSlope
+      dsimp [c1]
+      ring
+    intro η hη
+    refine ⟨Real.sqrt (η / c1), Real.sqrt_pos.mpr (by positivity), ?_⟩
+    intro Δ hΔ0 hΔ_lt
+    refine ⟨qEndpoint s R + adcLeadingSlope Δ R s, rfl, ?_⟩
+    have hΔ2 : Δ ^ 2 < η / c1 := by
+      have h1 := pow_lt_pow_left₀ hΔ_lt hΔ0.le (by norm_num : 2 ≠ 0)
+      rwa [Real.sq_sqrt (by positivity)] at h1
+    have hadc_pos : 0 < adcLeadingSlope Δ R s := adcLeadingSlope_pos hΔ0.ne' hR
+    have hlt : adcLeadingSlope Δ R s < η := by
+      rw [hadc_eq Δ]
+      have h1 := mul_lt_mul_of_pos_left hΔ2 hc1
+      field_simp [hc1.ne'] at h1
+      linarith
+    have hsub :
+        qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R = adcLeadingSlope Δ R s := by ring
+    rw [hsub, abs_of_pos hadc_pos]
+    exact hlt
+  analog_a0_limit := by
+    have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
+    refine ⟨fun k => if k = 0 then ExtRisk.finite 1 else ExtRisk.finite (qVar s), ?_, ?_⟩
+    · intro k
+      by_cases hk : k = 0
+      · have hfn : (fun a₀ => if k = 0 then ExtRisk.finite 1
+            else ExtRisk.finite (qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
+            fun _ => ExtRisk.finite 1 := by
+          funext a₀
+          split_ifs
+          rfl
+        dsimp only
+        split_ifs
+        rw [hfn]
+        exact tendstoDownZero_const_finite 1
+      · have hfn : (fun a₀ => if k = 0 then ExtRisk.finite 1
+            else ExtRisk.finite (qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
+            fun a₀ =>
+              ExtRisk.finite (qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀)) := by
+          funext a₀
+          split_ifs
+          rfl
+        dsimp only
+        split_ifs
+        rw [hfn]
+        intro η hη
+        have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)
+        have hcut : 0 < η / ((k : ℝ) * (qVar s - qEndpoint s R)) := by positivity
+        refine ⟨η / ((k : ℝ) * (qVar s - qEndpoint s R)), hcut, ?_⟩
+        intro a₀ ha₀ ha₀_lt
+        set r_val : ℝ := qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀)
+        refine ⟨r_val, rfl, ?_⟩
+        have hden : 0 < 1 + (k : ℝ) * a₀ := by positivity
+        have hdiff : qVar s - r_val =
+            (qVar s - qEndpoint s R) * ((k : ℝ) * a₀) / (1 + (k : ℝ) * a₀) := by
+          dsimp [r_val]
+          field_simp [hden.ne']
+          ring
+        have hnonpos : r_val - qVar s ≤ 0 := by
+          have : 0 ≤ qVar s - r_val := by rw [hdiff]; positivity
+          linarith
+        rw [abs_of_nonpos hnonpos, neg_sub, hdiff]
+        have hle1 : (qVar s - qEndpoint s R) * ((k : ℝ) * a₀) / (1 + (k : ℝ) * a₀) ≤
+            (qVar s - qEndpoint s R) * ((k : ℝ) * a₀) :=
+          div_le_self (by positivity) (by linarith [mul_nonneg hk_pos.le ha₀.le])
+        have hlt2 : (qVar s - qEndpoint s R) * ((k : ℝ) * a₀) < η := by
+          have h1 := mul_lt_mul_of_pos_left ha₀_lt (mul_pos hgap hk_pos)
+          have hne : (k : ℝ) * (qVar s - qEndpoint s R) ≠ 0 := by positivity
+          field_simp [hne] at h1
+          linarith
+        exact lt_of_le_of_lt hle1 hlt2
+    · intro k hk
+      have hne : ¬ (k = 0) := by omega
+      dsimp only
+      split_ifs
+      rfl
+  analog_k_limit := by
+    intro a₀ ha₀ η hη
+    have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
+    obtain ⟨K, hK⟩ := exists_nat_gt ((qVar s - qEndpoint s R) / (η * a₀))
+    refine ⟨max K 1, ?_⟩
+    intro k hk
+    have hk_pos : 0 < k := lt_of_lt_of_le Nat.one_pos ((le_max_right K 1).trans hk)
+    have hk_ne : ¬ (k = 0) := hk_pos.ne'
+    dsimp only
+    split_ifs
+    set r_val : ℝ := qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀)
+    refine ⟨r_val, rfl, ?_⟩
+    have hden : 0 < 1 + (k : ℝ) * a₀ := by positivity
+    have hsub : r_val - qEndpoint s R = (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀) := by
+      dsimp [r_val]
+      ring
+    rw [hsub, abs_of_pos (div_pos hgap hden)]
+    have hk_ge : (K : ℝ) ≤ (k : ℝ) := Nat.cast_le.mpr ((le_max_left K 1).trans hk)
+    have hmul : (qVar s - qEndpoint s R) / η < (k : ℝ) * a₀ := by
+      have h1 : (qVar s - qEndpoint s R) / (η * a₀) < (k : ℝ) := lt_of_lt_of_le hK hk_ge
+      have h2 := mul_lt_mul_of_pos_right h1 ha₀
+      field_simp [ha₀.ne', hη.ne'] at h2 ⊢
+      exact h2
+    rw [div_lt_iff₀ hden]
+    have hlt_eta : qVar s - qEndpoint s R < η * ((k : ℝ) * a₀) := by
+      have h1 := (div_lt_iff₀ hη).mp hmul
+      linarith
+    nlinarith [hη]
+  recentered_a0_limit_exists := by
+    have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
+    set c1 : ℝ := (1 - Real.exp (-R) + Real.exp (-R) / (1 + s) ^ 2) / 6
+    have hc1 : 0 < c1 := by
+      have h1 : 0 < 1 - Real.exp (-R) := sub_pos.mpr (Real.exp_lt_one_iff.mpr (by linarith))
+      dsimp [c1]
+      positivity
+    have hadc_eq : ∀ Δ : ℝ, adcLeadingSlope Δ R s = c1 * Δ ^ 2 := by
+      intro Δ
+      unfold adcLeadingSlope
+      dsimp [c1]
+      ring
+    have hadc_tendsto_v :
+        TendstoDownZero (fun Δ => ExtRisk.finite (qVar s + adcLeadingSlope Δ R s))
+          (ExtRisk.finite (qVar s)) := by
+      intro η hη
+      refine ⟨Real.sqrt (η / c1), Real.sqrt_pos.mpr (by positivity), ?_⟩
+      intro Δ hΔ0 hΔ_lt
+      refine ⟨qVar s + adcLeadingSlope Δ R s, rfl, ?_⟩
+      have hΔ2 : Δ ^ 2 < η / c1 := by
+        have h1 := pow_lt_pow_left₀ hΔ_lt hΔ0.le (by norm_num : 2 ≠ 0)
+        rwa [Real.sq_sqrt (by positivity)] at h1
+      have hadc_pos : 0 < adcLeadingSlope Δ R s := adcLeadingSlope_pos hΔ0.ne' hR
+      have hlt : adcLeadingSlope Δ R s < η := by
+        rw [hadc_eq Δ]
+        have h1 := mul_lt_mul_of_pos_left hΔ2 hc1
+        field_simp [hc1.ne'] at h1
+        linarith
+      have hsub : qVar s + adcLeadingSlope Δ R s - qVar s = adcLeadingSlope Δ R s := by ring
+      rw [hsub, abs_of_pos hadc_pos]
+      exact hlt
+    refine ⟨fun k Δ =>
+        if k = 0 then ExtRisk.finite 1 else ExtRisk.finite (qVar s + adcLeadingSlope Δ R s),
+      ?_, ?_, ?_⟩
+    · intro k Δ _hΔ
+      by_cases hk : k = 0
+      · have hfn : (fun a₀ => if k = 0 then ExtRisk.finite 1
+            else ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
+              (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
+            fun _ => ExtRisk.finite 1 := by
+          funext a₀
+          split_ifs
+          rfl
+        dsimp only
+        split_ifs
+        rw [hfn]
+        exact tendstoDownZero_const_finite 1
+      · have hfn : (fun a₀ => if k = 0 then ExtRisk.finite 1
+            else ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
+              (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
+            fun a₀ => ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
+              (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀)) := by
+          funext a₀
+          split_ifs
+          rfl
+        dsimp only
+        split_ifs
+        rw [hfn]
+        intro η hη
+        have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)
+        have hcut : 0 < η / ((k : ℝ) * (qVar s - qEndpoint s R)) := by positivity
+        refine ⟨η / ((k : ℝ) * (qVar s - qEndpoint s R)), hcut, ?_⟩
+        intro a₀ ha₀ ha₀_lt
+        set r_val : ℝ := qEndpoint s R + adcLeadingSlope Δ R s +
+          (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀)
+        refine ⟨r_val, rfl, ?_⟩
+        have hden : 0 < 1 + (k : ℝ) * a₀ := by positivity
+        have hdiff : qVar s + adcLeadingSlope Δ R s - r_val =
+            (qVar s - qEndpoint s R) * ((k : ℝ) * a₀) / (1 + (k : ℝ) * a₀) := by
+          dsimp [r_val]
+          field_simp [hden.ne']
+          ring
+        have hnonpos : r_val - (qVar s + adcLeadingSlope Δ R s) ≤ 0 := by
+          have : 0 ≤ qVar s + adcLeadingSlope Δ R s - r_val := by rw [hdiff]; positivity
+          linarith
+        rw [abs_of_nonpos hnonpos, neg_sub, hdiff]
+        have hle1 : (qVar s - qEndpoint s R) * ((k : ℝ) * a₀) / (1 + (k : ℝ) * a₀) ≤
+            (qVar s - qEndpoint s R) * ((k : ℝ) * a₀) :=
+          div_le_self (by positivity) (by linarith [mul_nonneg hk_pos.le ha₀.le])
+        have hlt2 : (qVar s - qEndpoint s R) * ((k : ℝ) * a₀) < η := by
+          have h1 := mul_lt_mul_of_pos_left ha₀_lt (mul_pos hgap hk_pos)
+          have hne : (k : ℝ) * (qVar s - qEndpoint s R) ≠ 0 := by positivity
+          field_simp [hne] at h1
+          linarith
+        exact lt_of_le_of_lt hle1 hlt2
+    · refine ⟨fun k => if k = 0 then ExtRisk.finite 1 else ExtRisk.finite (qVar s), ?_, ?_⟩
+      · intro k
+        by_cases hk : k = 0
+        · have hfn : (fun Δ => if k = 0 then ExtRisk.finite 1
+              else ExtRisk.finite (qVar s + adcLeadingSlope Δ R s)) =
+              fun _ => ExtRisk.finite 1 := by
+            funext Δ
+            split_ifs
+            rfl
+          dsimp only
+          split_ifs
+          rw [hfn]
+          exact tendstoDownZero_const_finite 1
+        · have hfn : (fun Δ => if k = 0 then ExtRisk.finite 1
+              else ExtRisk.finite (qVar s + adcLeadingSlope Δ R s)) =
+              fun Δ => ExtRisk.finite (qVar s + adcLeadingSlope Δ R s) := by
+            funext Δ
+            split_ifs
+            rfl
+          dsimp only
+          split_ifs
+          rw [hfn]
+          exact hadc_tendsto_v
+      · intro η hη
+        refine ⟨1, fun k hk => ?_⟩
+        have hne : ¬ (k = 0) := by omega
+        dsimp only
+        split_ifs
+        exact ⟨qVar s, rfl, by simpa using hη⟩
+    · refine ⟨fun Δ => ExtRisk.finite (qVar s + adcLeadingSlope Δ R s), ?_, hadc_tendsto_v⟩
+      intro Δ _hΔ η hη
+      refine ⟨1, fun k hk => ?_⟩
+      have hne : ¬ (k = 0) := by omega
+      dsimp only
+      split_ifs
+      exact ⟨qVar s + adcLeadingSlope Δ R s, rfl, by simpa using hη⟩
+
 /-- **Claim Q4 (Q4e All Six Re-Centered Iterated Limits)** `[Full General]`:
 Re-centering tolerances by `d_Δ^* = D_Δ(R) - b` removes every `+∞` infeasibility wall:
 the 3 orders with `k ↑ ∞` before `a₀ ↓ 0` all converge to `b`, and the 3 orders with
@@ -1470,6 +1809,7 @@ end ClaimQ5
 #print axioms q4_convex_slope_and_total_correlation
 #print axioms q4_exponential_clocks_rank_bound
 #print axioms q4_uniform_recentered_clearance_law
+#print axioms q4_canonical_witness
 #print axioms q4_six_recentered_limits
 #print axioms q5_unitary_error_preservation_and_kl_bound
 #print axioms q5_unitary_raw_adc_leading_slope

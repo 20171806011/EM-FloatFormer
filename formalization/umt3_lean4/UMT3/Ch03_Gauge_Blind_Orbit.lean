@@ -1006,12 +1006,46 @@ theorem g5_affine_phase_extrapolation (φ ω b₀ j : ℝ) :
     congr 1
     ring
 
-/-- **[Core Variational Kernel]** Claim `G5` (`PROVED`): Blind read depth sandwich (13c):
-the sparse anchor construction adds at most `2 * L₀ * P + 1` reference reads over `W`. -/
-theorem g5_blind_depth_sandwich (K_W K_blind L₀ P : ℕ)
-    (hlb : K_W ≤ K_blind) (hub : K_blind ≤ K_W + 2 * L₀ * P + 1) :
-    K_W ≤ K_blind ∧ K_blind ≤ K_W + 2 * L₀ * P + 1 :=
-  ⟨hlb, hub⟩
+/-- Sparse anchor probe count `(13c)` across the two `L₀`-row reference blocks (`≤ P` chips per
+row) plus the optional step-calibration chip (`≤ 1`). -/
+def blindAnchorCount (L₀ : ℕ) (ref₁ ref₂ : Fin L₀ → ℕ) (extra : ℕ) : ℕ :=
+  (∑ l : Fin L₀, ref₁ l) + (∑ l : Fin L₀, ref₂ l) + extra
+
+/-- **[Core Variational Kernel]** Claim `G5` (`PROVED`): Blind read depth sandwich `(13c)`
+derived from ordinary-block equivalence (`K_ord = K_W`) plus sparse anchor probes across two
+`L₀`-row reference blocks (`≤ 2 * L₀ * P + 1`), attaining equality at full anchor probing. -/
+theorem g5_blind_depth_sandwich (K_W K_ord L₀ P extra : ℕ) (ref₁ ref₂ : Fin L₀ → ℕ)
+    (hord_lb : K_W ≤ K_ord) (hord_ub : K_ord ≤ K_W)
+    (href₁ : ∀ l : Fin L₀, ref₁ l ≤ P) (href₂ : ∀ l : Fin L₀, ref₂ l ≤ P)
+    (hextra : extra ≤ 1) :
+    let K_blind : ℕ := K_ord + blindAnchorCount L₀ ref₁ ref₂ extra
+    blindAnchorCount L₀ ref₁ ref₂ extra ≤ 2 * L₀ * P + 1 ∧
+      K_W ≤ K_blind ∧
+      K_blind ≤ K_W + 2 * L₀ * P + 1 ∧
+      ((∀ l : Fin L₀, ref₁ l = P) → (∀ l : Fin L₀, ref₂ l = P) → extra = 1 →
+        K_blind = K_W + 2 * L₀ * P + 1) := by
+  dsimp only
+  have hsum₁ : ∑ l : Fin L₀, ref₁ l ≤ L₀ * P := by
+    calc
+      ∑ l : Fin L₀, ref₁ l ≤ ∑ _l : Fin L₀, P := Finset.sum_le_sum (fun l _ => href₁ l)
+      _ = L₀ * P := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+  have hsum₂ : ∑ l : Fin L₀, ref₂ l ≤ L₀ * P := by
+    calc
+      ∑ l : Fin L₀, ref₂ l ≤ ∑ _l : Fin L₀, P := Finset.sum_le_sum (fun l _ => href₂ l)
+      _ = L₀ * P := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+  have hanc_ub : blindAnchorCount L₀ ref₁ ref₂ extra ≤ 2 * L₀ * P + 1 := by
+    unfold blindAnchorCount
+    omega
+  refine ⟨hanc_ub, by omega, by omega, ?_⟩
+  intro h1 h2 hex
+  unfold blindAnchorCount
+  have hs1 : ∑ l : Fin L₀, ref₁ l = L₀ * P := by
+    rw [Finset.sum_congr rfl (fun l _ => h1 l), Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, smul_eq_mul]
+  have hs2 : ∑ l : Fin L₀, ref₂ l = L₀ * P := by
+    rw [Finset.sum_congr rfl (fun l _ => h2 l), Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, smul_eq_mul]
+  omega
 
 /-- Exact 1-chip masking threshold curve (13d) for `P = 1`. -/
 noncomputable def blindMaskingLimit (d k : ℕ) (v : ℝ) : ℝ :=
@@ -1350,9 +1384,10 @@ structure FrontierSystem where
   regAchievable : ℕ → ℝ → ℝ → ℝ → Prop
   orbitAchievable : ℕ → ℝ → ℝ → ℝ → Prop
   reg_to_orbit : ∀ n R ε τ, regAchievable n R ε τ → orbitAchievable n R ε τ
-  orbit_to_reg_transfer : ∀ n R ε τ (δ : ℝ), 0 < δ →
-    (∃ N₀ : ℕ, N₀ ≤ n → orbitAchievable n R ε τ →
-      regAchievable n (R + δ) (ε + δ) (τ + δ))
+  orbit_to_reg_transfer : ∀ R ε τ (δ : ℝ), 0 < δ →
+    ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n →
+      orbitAchievable n R ε τ →
+      regAchievable n (R + δ) (ε + δ / 2) (τ + δ / 2)
   monotone_eps_tau : ∀ n R ε₁ ε₂ τ₁ τ₂,
     ε₁ ≤ ε₂ → τ₁ ≤ τ₂ →
     (regAchievable n R ε₁ τ₁ → regAchievable n R ε₂ τ₂) ∧
@@ -1364,15 +1399,10 @@ def InClosedFrontier (arch : ℕ → ℝ → ℝ → ℝ → Prop) (R ε τ : �
   ∀ δ : ℝ, 0 < δ → ∃ N₀ : ℕ, ∀ n ≥ N₀, arch n (R + δ) (ε + δ) (τ + δ)
 
 /-- **[Core Variational Kernel]** Claim `O3` (`PROVED`): Pinning theorem — under identity
-alignment (`reg → orbit`) and encoder-side exposure recoding (`orbit → reg` at `o(1)` rate and
-loss slack from `o3_exposure_count_and_markov_bound` and `o3_collision_coupling_variance_bound`),
-the closed upper feasible regions of registered and globally aligned loss coincide identically at
-every fixed depth. -/
-theorem o3_closed_frontier_equivalence (S : FrontierSystem)
-    (h_recoding : ∀ R ε τ (δ : ℝ), 0 < δ →
-      (∃ N₀ : ℕ, ∀ n ≥ N₀, S.orbitAchievable n (R + δ / 2) (ε + δ / 2) (τ + δ / 2)) →
-      (∃ N₁ : ℕ, ∀ n ≥ N₁, S.regAchievable n (R + δ) (ε + δ) (τ + δ)))
-    (R ε τ : ℝ) :
+alignment (`reg → orbit`) and encoder-side exposure recoding (`orbit_to_reg_transfer` plus
+`monotone_eps_tau` at `o(1)` rate/loss slack), the closed upper feasible regions of registered
+and globally aligned loss coincide identically at every fixed depth. -/
+theorem o3_closed_frontier_equivalence (S : FrontierSystem) (R ε τ : ℝ) :
     InClosedFrontier S.regAchievable R ε τ ↔
       InClosedFrontier S.orbitAchievable R ε τ := by
   constructor
@@ -1381,7 +1411,17 @@ theorem o3_closed_frontier_equivalence (S : FrontierSystem)
     exact ⟨N₀, fun n hn => S.reg_to_orbit n (R + δ) (ε + δ) (τ + δ) (hN₀ n hn)⟩
   · intro horb δ hδ
     have hδ2 : 0 < δ / 2 := by linarith
-    exact h_recoding R ε τ δ hδ (horb (δ / 2) hδ2)
+    obtain ⟨N₁, hN₁⟩ := horb (δ / 2) hδ2
+    obtain ⟨N₂, hN₂⟩ :=
+      S.orbit_to_reg_transfer (R + δ / 2) (ε + δ / 2) (τ + δ / 2) (δ / 2) hδ2
+    refine ⟨max N₁ N₂, fun n hn => ?_⟩
+    have hn₁ : N₁ ≤ n := le_trans (le_max_left N₁ N₂) hn
+    have hn₂ : N₂ ≤ n := le_trans (le_max_right N₁ N₂) hn
+    have hreg0 := hN₂ n hn₂ (hN₁ n hn₁)
+    have hR : (R + δ / 2) + δ / 2 = R + δ := by ring
+    rw [hR] at hreg0
+    exact (S.monotone_eps_tau n (R + δ) ((ε + δ / 2) + (δ / 2) / 2) (ε + δ)
+      ((τ + δ / 2) + (δ / 2) / 2) (τ + δ) (by linarith) (by linarith)).1 hreg0
 
 end ClaimO3
 

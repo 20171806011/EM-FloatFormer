@@ -85,6 +85,7 @@ on Lean's standard kernel axioms `{propext, Classical.choice, Quot.sound}` (or e
 #print axioms UMT3.Ch02.q4_exponential_clocks_rank_bound
 #print axioms UMT3.Ch02.q4_uniform_recentered_clearance_law
 #print axioms UMT3.Ch02.q4_six_recentered_limits
+#print axioms UMT3.Ch02.q4_canonical_witness
 #print axioms UMT3.Ch02.q5_unitary_error_preservation_and_kl_bound
 #print axioms UMT3.Ch02.q5_unitary_raw_adc_leading_slope
 
