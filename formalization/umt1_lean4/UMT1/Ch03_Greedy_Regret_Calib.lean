@@ -66,7 +66,8 @@ lemma hellinger_term_le_kl (p q : ℝ) (hp : 0 ≤ p) (hq : 0 ≤ q) (hac : q = 
       rw [← Real.log_inv, inv_div]
     have hmul : 2 * p * (1 - Real.sqrt (q / p)) ≤ p * Real.log (p / q) := by
       have h1 : 2 * p * (-Real.log (Real.sqrt (q / p))) = p * Real.log (p / q) := by
-        linarith [hlog_sq, hinv]
+        have hneg : -Real.log (Real.sqrt (q / p)) = Real.log (p / q) / 2 := by linarith [hlog_sq, hinv]
+        rw [hneg]; ring
       have h2 : 1 - Real.sqrt (q / p) ≤ -Real.log (Real.sqrt (q / p)) := by linarith
       have h3 := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ 2 * p)
       linarith
@@ -191,7 +192,7 @@ theorem phiCap_conjugate_le (γ x : ℝ) (hx0 : -1 ≤ x) (hx1 : x ≤ 1) :
         simp
       · have hratio : ((1 - x) / 2) / (Real.exp (-γ) / (2 * Real.cosh γ)) =
             (((1 - x) / 2) / (1 - 1 / 2)) * Real.cosh γ / Real.exp (-γ) := by
-          field_simp [hc_pos.ne']
+          field_simp [hc_pos.ne']; ring
         rw [hratio, Real.log_div (mul_pos (div_pos hq_pos' (by norm_num)) hc_pos).ne' (Real.exp_pos (-γ)).ne',
           Real.log_mul (div_pos hq_pos' (by norm_num)).ne' hc_pos.ne', Real.log_exp]
         ring
@@ -314,6 +315,247 @@ lemma ratLog_spec {q : ℚ} (hq : 0 < q) (N : ℕ) :
     rw [hlog_inv] at hs
     exact ⟨by linarith [hs.2], by linarith [hs.1]⟩
 
+lemma phiCap_continuous : Continuous phiCap := by
+  unfold phiCap
+  have hc1 : Continuous (fun x : ℝ => ((1 + x) / 2) * Real.log ((1 + x) / 2)) :=
+    Real.continuous_mul_log.comp (by fun_prop)
+  have hc2 : Continuous (fun x : ℝ => (1 - (1 + x) / 2) * Real.log (1 - (1 + x) / 2)) :=
+    Real.continuous_mul_log.comp (by fun_prop)
+  have heq : (fun x : ℝ => Real.log 2 - binEnt ((1 + x) / 2)) =
+      fun x : ℝ => Real.log 2 + (((1 + x) / 2) * Real.log ((1 + x) / 2) +
+        (1 - (1 + x) / 2) * Real.log (1 - (1 + x) / 2)) := by
+    ext x; unfold binEnt; ring
+  rw [heq]
+  exact continuous_const.add (hc1.add hc2)
+
+/-- Kernel-reducible normalized rational pairs `(num : ℤ, denPred : ℕ)` representing
+`num / (denPred + 1)` without `@[irreducible]` arithmetic so `decide` reduces rapidly. -/
+structure QR where
+  num : ℤ
+  denPred : ℕ
+  deriving DecidableEq
+
+def QR.den (x : QR) : ℕ := x.denPred + 1
+
+def QR.toRat (x : QR) : ℚ := (x.num : ℚ) / (x.den : ℚ)
+
+lemma QR.den_pos (x : QR) : 0 < x.den := Nat.succ_pos x.denPred
+
+lemma QR.den_ne_zero (x : QR) : (x.den : ℚ) ≠ 0 :=
+  Nat.cast_ne_zero.mpr (Nat.succ_ne_zero x.denPred)
+
+def QR.norm (n : ℤ) (d : ℕ) : QR :=
+  if d = 0 then ⟨0, 0⟩
+  else
+    let g := Nat.gcd n.natAbs d
+    let d' := d / g
+    ⟨n / (g : ℤ), d' - 1⟩
+
+lemma QR.norm_toRat {n : ℤ} {d : ℕ} (hd : d ≠ 0) :
+    (QR.norm n d).toRat = (n : ℚ) / (d : ℚ) := by
+  unfold QR.norm QR.toRat QR.den
+  simp only [hd, ↓reduceIte]
+  set g : ℕ := Nat.gcd n.natAbs d
+  have hd_pos : 0 < d := Nat.pos_of_ne_zero hd
+  have hg_pos : 0 < g := Nat.gcd_pos_of_pos_right n.natAbs hd_pos
+  have hg_n : (g : ℤ) ∣ n := Int.ofNat_dvd_left.mpr (Nat.gcd_dvd_left n.natAbs d)
+  have hg_d : g ∣ d := Nat.gcd_dvd_right n.natAbs d
+  have hg_le_d : g ≤ d := Nat.le_of_dvd hd_pos hg_d
+  have hd'_pos : 0 < d / g := Nat.div_pos hg_le_d hg_pos
+  rw [Nat.sub_add_cancel hd'_pos]
+  have hnum : ((n / (g : ℤ) : ℤ) : ℚ) * (g : ℚ) = (n : ℚ) := by
+    exact_mod_cast Int.ediv_mul_cancel hg_n
+  have hden : ((d / g : ℕ) : ℚ) * (g : ℚ) = (d : ℚ) := by
+    exact_mod_cast Nat.div_mul_cancel hg_d
+  have hg_ne : (g : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hg_pos.ne'
+  rw [← mul_div_mul_right _ _ hg_ne, hnum, hden]
+
+def QR.ofInt (n : ℤ) : QR := ⟨n, 0⟩
+def QR.ofNat (n : ℕ) : QR := ⟨(n : ℤ), 0⟩
+def QR.mk (n : ℤ) (d : ℕ) : QR := QR.norm n d
+def QR.neg (x : QR) : QR := ⟨-x.num, x.denPred⟩
+def QR.add (x y : QR) : QR :=
+  QR.norm (x.num * (y.den : ℤ) + y.num * (x.den : ℤ)) (x.den * y.den)
+def QR.sub (x y : QR) : QR := x.add y.neg
+def QR.mul (x y : QR) : QR :=
+  QR.norm (x.num * y.num) (x.den * y.den)
+def QR.inv (x : QR) : QR :=
+  if x.num = 0 then ⟨0, 0⟩
+  else if 0 < x.num then QR.norm (x.den : ℤ) x.num.natAbs
+  else QR.norm (-(x.den : ℤ)) x.num.natAbs
+def QR.div (x y : QR) : QR := x.mul y.inv
+def QR.pow (x : QR) : ℕ → QR
+  | 0 => QR.ofNat 1
+  | n + 1 => (x.pow n).mul x
+def QR.ble (x y : QR) : Bool := decide (x.num * (y.den : ℤ) ≤ y.num * (x.den : ℤ))
+def QR.blt (x y : QR) : Bool := decide (x.num * (y.den : ℤ) < y.num * (x.den : ℤ))
+def QR.beq (x y : QR) : Bool := decide (x.num * (y.den : ℤ) = y.num * (x.den : ℤ))
+def QR.min (x y : QR) : QR := if x.ble y then x else y
+def QR.max (x y : QR) : QR := if x.ble y then y else x
+
+@[simp] lemma QR.ofInt_toRat (n : ℤ) : (QR.ofInt n).toRat = (n : ℚ) := by
+  simp [QR.ofInt, QR.toRat, QR.den]
+
+@[simp] lemma QR.ofNat_toRat (n : ℕ) : (QR.ofNat n).toRat = (n : ℚ) := by
+  simp [QR.ofNat, QR.toRat, QR.den]
+
+@[simp] lemma QR.mk_toRat (n : ℤ) (d : ℕ) [NeZero d] :
+    (QR.mk n d).toRat = (n : ℚ) / (d : ℚ) := QR.norm_toRat (NeZero.ne d)
+
+@[simp] lemma QR.neg_toRat (x : QR) : x.neg.toRat = -x.toRat := by
+  simp [QR.neg, QR.toRat, QR.den, neg_div]
+
+@[simp] lemma QR.add_toRat (x y : QR) : (x.add y).toRat = x.toRat + y.toRat := by
+  unfold QR.add
+  rw [QR.norm_toRat (Nat.mul_ne_zero x.den_pos.ne' y.den_pos.ne')]
+  unfold QR.toRat
+  push_cast
+  rw [add_div, mul_div_mul_right _ _ y.den_ne_zero, mul_comm (x.den : ℚ) _,
+    mul_div_mul_right _ _ x.den_ne_zero]
+
+@[simp] lemma QR.sub_toRat (x y : QR) : (x.sub y).toRat = x.toRat - y.toRat := by
+  simp [QR.sub, sub_eq_add_neg]
+
+@[simp] lemma QR.mul_toRat (x y : QR) : (x.mul y).toRat = x.toRat * y.toRat := by
+  unfold QR.mul
+  rw [QR.norm_toRat (Nat.mul_ne_zero x.den_pos.ne' y.den_pos.ne')]
+  unfold QR.toRat
+  push_cast
+  ring
+
+@[simp] lemma QR.inv_toRat (x : QR) : x.inv.toRat = x.toRat⁻¹ := by
+  unfold QR.inv
+  split_ifs with h0 hpos
+  · simp [QR.toRat, h0]
+  · have hnz : x.num.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr h0
+    rw [QR.norm_toRat hnz]
+    have hx : (x.num.natAbs : ℤ) = x.num := Int.natAbs_of_nonneg hpos.le
+    unfold QR.toRat
+    have hxq : ((x.num.natAbs : ℕ) : ℚ) = (x.num : ℚ) := by exact_mod_cast hx
+    rw [hxq, inv_div]
+  · have hnz : x.num.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr h0
+    rw [QR.norm_toRat hnz]
+    have hneg : x.num ≤ 0 := le_of_not_gt hpos
+    have hx : (x.num.natAbs : ℤ) = -x.num := Int.ofNat_natAbs_of_nonpos hneg
+    unfold QR.toRat
+    have hxq : ((x.num.natAbs : ℕ) : ℚ) = -(x.num : ℚ) := by exact_mod_cast hx
+    rw [hxq, Int.cast_neg, neg_div_neg_eq, inv_div]
+
+@[simp] lemma QR.div_toRat (x y : QR) : (x.div y).toRat = x.toRat / y.toRat := by
+  simp only [QR.div, QR.mul_toRat, QR.inv_toRat, div_eq_mul_inv]
+
+@[simp] lemma QR.pow_toRat (x : QR) (n : ℕ) : (x.pow n).toRat = x.toRat ^ n := by
+  induction n with
+  | zero => simp [QR.pow]
+  | succ k ih => simp [QR.pow, pow_succ, ih]
+
+lemma QR.ble_eq (x y : QR) : x.ble y = decide (x.toRat ≤ y.toRat) := by
+  unfold QR.ble QR.toRat
+  have hx : (0 : ℚ) < (x.den : ℚ) := Nat.cast_pos.mpr x.den_pos
+  have hy : (0 : ℚ) < (y.den : ℚ) := Nat.cast_pos.mpr y.den_pos
+  have hiff : x.num * (y.den : ℤ) ≤ y.num * (x.den : ℤ) ↔
+      (x.num : ℚ) / (x.den : ℚ) ≤ (y.num : ℚ) / (y.den : ℚ) := by
+    rw [div_le_div_iff₀ hx hy]; exact_mod_cast Iff.rfl
+  simp only [decide_eq_decide]
+  exact hiff
+
+lemma QR.blt_eq (x y : QR) : x.blt y = decide (x.toRat < y.toRat) := by
+  unfold QR.blt QR.toRat
+  have hx : (0 : ℚ) < (x.den : ℚ) := Nat.cast_pos.mpr x.den_pos
+  have hy : (0 : ℚ) < (y.den : ℚ) := Nat.cast_pos.mpr y.den_pos
+  have hiff : x.num * (y.den : ℤ) < y.num * (x.den : ℤ) ↔
+      (x.num : ℚ) / (x.den : ℚ) < (y.num : ℚ) / (y.den : ℚ) := by
+    rw [div_lt_div_iff₀ hx hy]; exact_mod_cast Iff.rfl
+  simp only [decide_eq_decide]
+  exact hiff
+
+lemma QR.beq_eq (x y : QR) : x.beq y = decide (x.toRat = y.toRat) := by
+  unfold QR.beq QR.toRat
+  have hiff : x.num * (y.den : ℤ) = y.num * (x.den : ℤ) ↔
+      (x.num : ℚ) / (x.den : ℚ) = (y.num : ℚ) / (y.den : ℚ) := by
+    rw [div_eq_div_iff x.den_ne_zero y.den_ne_zero]; exact_mod_cast Iff.rfl
+  simp only [decide_eq_decide]
+  exact hiff
+
+@[simp] lemma QR.min_toRat (x y : QR) : (x.min y).toRat = min x.toRat y.toRat := by
+  unfold QR.min; rw [QR.ble_eq]
+  split_ifs with h
+  · simp [min_eq_left (of_decide_eq_true h)]
+  · simp [min_eq_right (le_of_not_ge (of_decide_eq_false h))]
+
+@[simp] lemma QR.max_toRat (x y : QR) : (x.max y).toRat = max x.toRat y.toRat := by
+  unfold QR.max; rw [QR.ble_eq]
+  split_ifs with h
+  · simp [max_eq_right (of_decide_eq_true h)]
+  · simp [max_eq_left (le_of_not_ge (of_decide_eq_false h))]
+
+def qrAtanh2Sum (r : QR) : ℕ → QR
+  | 0 => QR.ofNat 0
+  | j + 1 => (qrAtanh2Sum r j).add ((r.pow (2 * j + 1)).div (QR.ofNat (2 * j + 1)))
+
+@[simp] lemma qrAtanh2Sum_toRat (r : QR) (N : ℕ) :
+    (qrAtanh2Sum r N).toRat = ratAtanh2Sum r.toRat N := by
+  induction N with
+  | zero => simp [qrAtanh2Sum, ratAtanh2Sum]
+  | succ k ih => simp [qrAtanh2Sum, ratAtanh2Sum, ih]
+
+def qrAtanh2Lo (r : QR) (N : ℕ) : QR := (QR.ofNat 2).mul (qrAtanh2Sum r N)
+
+def qrAtanh2Hi (r : QR) (N : ℕ) : QR :=
+  (qrAtanh2Lo r N).add
+    (((QR.ofNat 2).mul (r.pow (2 * N + 1))).div
+      ((QR.ofNat (2 * N + 1)).mul ((QR.ofNat 1).sub (r.pow 2))))
+
+@[simp] lemma qrAtanh2Lo_toRat (r : QR) (N : ℕ) :
+    (qrAtanh2Lo r N).toRat = ratAtanh2Lo r.toRat N := by
+  simp [qrAtanh2Lo, ratAtanh2Lo]
+
+@[simp] lemma qrAtanh2Hi_toRat (r : QR) (N : ℕ) :
+    (qrAtanh2Hi r N).toRat = ratAtanh2Hi r.toRat N := by
+  simp [qrAtanh2Hi, ratAtanh2Hi, ratAtanh2Lo]
+
+def qrLogGeOneLo (q : QR) (N : ℕ) : QR :=
+  qrAtanh2Lo ((q.sub (QR.ofNat 1)).div (q.add (QR.ofNat 1))) N
+
+def qrLogGeOneHi (q : QR) (N : ℕ) : QR :=
+  qrAtanh2Hi ((q.sub (QR.ofNat 1)).div (q.add (QR.ofNat 1))) N
+
+@[simp] lemma qrLogGeOneLo_toRat (q : QR) (N : ℕ) :
+    (qrLogGeOneLo q N).toRat = ratLogGeOneLo q.toRat N := by
+  simp [qrLogGeOneLo, ratLogGeOneLo]
+
+@[simp] lemma qrLogGeOneHi_toRat (q : QR) (N : ℕ) :
+    (qrLogGeOneHi q N).toRat = ratLogGeOneHi q.toRat N := by
+  simp [qrLogGeOneHi, ratLogGeOneHi]
+
+def qrLogLo (q : QR) (N : ℕ) : QR :=
+  if (QR.ofNat 1).ble q then qrLogGeOneLo q N
+  else (qrLogGeOneHi ((QR.ofNat 1).div q) N).neg
+
+def qrLogHi (q : QR) (N : ℕ) : QR :=
+  if (QR.ofNat 1).ble q then qrLogGeOneHi q N
+  else (qrLogGeOneLo ((QR.ofNat 1).div q) N).neg
+
+@[simp] lemma qrLogLo_toRat (q : QR) (N : ℕ) :
+    (qrLogLo q N).toRat = ratLogLo q.toRat N := by
+  unfold qrLogLo ratLogLo
+  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one]
+  split_ifs with h1 h2
+  · exact qrLogGeOneLo_toRat q N
+  · exact absurd (of_decide_eq_true h1) h2
+  · exact absurd h2 (of_decide_eq_false h1)
+  · simp only [QR.neg_toRat, qrLogGeOneHi_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
+
+@[simp] lemma qrLogHi_toRat (q : QR) (N : ℕ) :
+    (qrLogHi q N).toRat = ratLogHi q.toRat N := by
+  unfold qrLogHi ratLogHi
+  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one]
+  split_ifs with h1 h2
+  · exact qrLogGeOneHi_toRat q N
+  · exact absurd (of_decide_eq_true h1) h2
+  · exact absurd h2 (of_decide_eq_false h1)
+  · simp only [QR.neg_toRat, qrLogGeOneLo_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
+
 end SharedHelpers
 
 /-! ## Section 1: `BL6` Blind Endpoint Modulus (§2c) -/
@@ -434,7 +676,7 @@ theorem bl6_endpoint_linear_modulus :
             _ = ∑ j : Fin m, (u i * v j - sl.P i j) * (sl.rho * sl.A i j - sl.B i j) := by
                 rw [← Finset.sum_sub_distrib]
                 refine Finset.sum_congr rfl (fun j _ => by ring)
-        rw [← abs_of_nonneg (hu_nonneg i), ← abs_mul, hzero]
+        conv_lhs => rw [← abs_of_nonneg (hu_nonneg i), ← abs_mul, hzero]
         calc
           |∑ j : Fin m, (u i * v j - sl.P i j) * (sl.rho * sl.A i j - sl.B i j)|
               ≤ ∑ j : Fin m, |(u i * v j - sl.P i j) * (sl.rho * sl.A i j - sl.B i j)| :=
@@ -469,7 +711,7 @@ theorem bl6_endpoint_linear_modulus :
             _ = ∑ i : Fin n, (u i * v j - sl.P i j) * (sl.rho * sl.A i j - sl.B i j) := by
                 rw [← Finset.sum_sub_distrib]
                 refine Finset.sum_congr rfl (fun i _ => by ring)
-        rw [← abs_of_nonneg (hv_nonneg j), ← abs_mul, hzero]
+        conv_lhs => rw [← abs_of_nonneg (hv_nonneg j), ← abs_mul, hzero]
         calc
           |∑ i : Fin n, (u i * v j - sl.P i j) * (sl.rho * sl.A i j - sl.B i j)|
               ≤ ∑ i : Fin n, |(u i * v j - sl.P i j) * (sl.rho * sl.A i j - sl.B i j)| :=
@@ -570,7 +812,7 @@ theorem bl6_endpoint_linear_modulus :
                 simp_rw [hterm, Finset.sum_add_distrib, ← Finset.mul_sum]
                 dsimp [u, v]
                 ring
-      exact hcs.trans (mul_le_mul hf1_le hf2_le (Finset.sum_nonneg (fun _ _ => sq_nonneg _)) hD_nn)
+      exact (hcs.trans (mul_le_mul hf1_le hf2_le (Finset.sum_nonneg (fun _ _ => sq_nonneg _)) hD_nn)).trans_eq (mul_comm _ _)
     have hp_sub_q : bl6_pC sl - bl6_qC sl ≤ diffSum := by
       unfold bl6_pC bl6_qC
       dsimp [diffSum]
@@ -699,17 +941,17 @@ lemma hasDerivAt_grF {t : ℝ} (ht : 0 < t) : HasDerivAt grF (grL_fn t) t := by
     ring
   have hg_deriv : HasDerivAt g (grL_fn t) t := by
     have hd1 : HasDerivAt (fun y : ℝ => 1 + y) 1 t := by
-      simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id t)
+      simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id' t)
     have hlog1 : HasDerivAt (fun y : ℝ => Real.log (1 + y)) (1 / (1 + t)) t :=
       hd1.log h1t.ne'
     have h1 := hd1.fun_mul hlog1
     have hlog2 : HasDerivAt (fun y : ℝ => Real.log y) (1 / t) t :=
       (Real.hasDerivAt_log ht.ne').congr_deriv (inv_eq_one_div t)
-    have h2 := (hasDerivAt_id t).fun_mul hlog2
+    have h2 := (hasDerivAt_id' t).fun_mul hlog2
     convert h1.fun_sub h2 using 1
-    simp only [id_eq]
     have hdiv : 1 + 1 / t = (1 + t) / t := by field_simp [ht.ne']; ring
-    rw [grL_fn, umt_ite_neg ht.ne', hdiv, Real.log_div h1t.ne' ht.ne']
+    unfold grL_fn
+    rw [umt_ite_neg ht.ne', hdiv, Real.log_div h1t.ne' ht.ne']
     field_simp [ht.ne', h1t.ne']
     ring
   have hmem : Set.Ioi (0 : ℝ) ∈ nhds t := isOpen_Ioi.mem_nhds ht
@@ -729,7 +971,7 @@ lemma grF_strictMonoOn : StrictMonoOn grF (Set.Ici (0 : ℝ)) := by
       have hdiv : 1 + 1 / y = (1 + y) / y := by field_simp [hy_pos.ne']; ring
       rw [hdiv, Real.log_div (by linarith) hy_pos.ne']
       ring
-  refine strictMonoOn_of_hasDerivWithinAt_pos (convex_Ici (0 : ℝ)) hcont ?_ ?_
+  refine strictMonoOn_of_hasDerivWithinAt_pos (f' := grL_fn) (convex_Ici (0 : ℝ)) hcont ?_ ?_
   · intro x hx
     have hx' : 0 < x := by simpa [interior_Ici] using hx
     exact (hasDerivAt_grF hx').hasDerivWithinAt
@@ -864,8 +1106,10 @@ lemma chanExtremalC_info {a x : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hx0 : 0 < 
     rw [one_div, Real.log_inv, Real.log_mul hx0.ne' h1as.ne']; ring
   rw [t1, t2, t3, t4]
   rcases eq_or_lt_of_le ha0 with rfl | ha_pos
-  · simp only [zero_mul, Real.log_zero, mul_zero, add_zero, grF, umt_ite_neg hs_pos.ne',
-      umt_ite_pos rfl, sub_zero, grU, grL, grL_fn]
+  · have h10 : 1 + (0 : ℝ) * s = 1 := by ring
+    rw [h10, Real.log_one]
+    simp only [zero_mul, mul_zero, add_zero, grF, umt_ite_neg hs_pos.ne',
+      sub_zero, grU, grL, grL_fn]
     have hs1 : 1 + s = 1 / x := by dsimp [s]; field_simp [hx0.ne']; ring
     have hs2 : 1 + 1 / s = 1 / (1 - x) := by dsimp [s]; field_simp [hx0.ne', h1x.ne']; ring
     rw [hs1, hs2, one_div, one_div, Real.log_inv, Real.log_inv]
@@ -873,26 +1117,17 @@ lemma chanExtremalC_info {a x : ℝ} (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hx0 : 0 < 
     field_simp [hx0.ne']
     ring
   · have has_pos : 0 < a * s := mul_pos ha_pos hs_pos
-    have hlog_as : Real.log (a / (x * (1 + a * s))) =
-        Real.log (1 + 1 / (a * s)) - Real.log (1 + 1 / s) - Real.log (1 - x) + Real.log (1 + a * s) - Real.log (1 + a * s) := by
-      have hdiv1 : 1 + 1 / (a * s) = (1 + a * s) / (a * s) := by field_simp [has_pos.ne']
-      have hdiv2 : 1 + 1 / s = 1 / (1 - x) := by dsimp [s]; field_simp [hx0.ne', h1x.ne']; ring
-      rw [hdiv1, hdiv2, Real.log_div h1as.ne' has_pos.ne', one_div, Real.log_inv]
-      have hid_eq : a / (x * (1 + a * s)) = a * s / ((1 - x) * (1 + a * s)) := by
-        dsimp [s]; field_simp [hx0.ne', h1x.ne']; ring
-      rw [hid_eq, Real.log_div has_pos.ne' (mul_pos h1x h1as).ne', Real.log_mul h1x.ne' h1as.ne']
-      ring
     have hlog_as' : Real.log (a / (x * (1 + a * s))) =
         Real.log (a * s) - Real.log (1 - x) - Real.log (1 + a * s) := by
       have hid_eq : a / (x * (1 + a * s)) = a * s / ((1 - x) * (1 + a * s)) := by
-        dsimp [s]; field_simp [hx0.ne', h1x.ne']; ring
+        dsimp [s]; field_simp [hx0.ne', h1x.ne']
       rw [hid_eq, Real.log_div has_pos.ne' (mul_pos h1x h1as).ne', Real.log_mul h1x.ne' h1as.ne']
       ring
     rw [hlog_as']
     simp only [grF, umt_ite_neg hs_pos.ne', umt_ite_neg has_pos.ne', grU, grL, grL_fn]
     have hs1 : 1 + s = 1 / x := by dsimp [s]; field_simp [hx0.ne']; ring
     have hs2 : 1 + 1 / s = 1 / (1 - x) := by dsimp [s]; field_simp [hx0.ne', h1x.ne']; ring
-    have has2 : 1 + 1 / (a * s) = (1 + a * s) / (a * s) := by field_simp [has_pos.ne']
+    have has2 : 1 + 1 / (a * s) = (1 + a * s) / (a * s) := by field_simp [has_pos.ne']; ring
     rw [hs1, hs2, has2, one_div, one_div, Real.log_inv, Real.log_inv,
       Real.log_div h1as.ne' has_pos.ne']
     dsimp [s]
@@ -917,13 +1152,12 @@ lemma chanExtremalG_info {b x : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hx0 : 0 < 
   have hs2 : 1 + 1 / s = 1 / (1 - x) := by dsimp [s]; field_simp [hx0.ne', h1x.ne']; ring
   rcases eq_or_lt_of_le hb0 with rfl | hb_pos
   · simp only [↓reduceIte, sub_zero, zero_mul, add_zero]
-    have h1 : (1 - x) * (1 * Real.log (1 / (x * (s + 0)))) =
+    have h1 : (1 - x) * (1 * Real.log (1 / (x * s))) =
         (1 - x) * (-Real.log (1 - x)) := by
-      have hid : x * (s + 0) = 1 - x := by dsimp [s]; field_simp [hx0.ne']; ring
-      rw [hid, one_div, Real.log_inv]
-    have h2 : x * ((1 - 0) * Real.log ((1 - 0) / (x * (1 - 0)))) = x * (-Real.log x) := by
-      have hid : (1 - (0 : ℝ)) / (x * (1 - 0)) = 1 / x := by field_simp [hx0.ne']
+      have hid : x * s = 1 - x := by dsimp [s]; field_simp [hx0.ne']
       rw [hid, one_div, Real.log_inv]; ring
+    have h2 : x * (1 * Real.log (1 / (x * 1))) = x * (-Real.log x) := by
+      rw [mul_one, one_div, Real.log_inv]; ring
     rw [h1, h2]
     simp only [grF, umt_ite_neg hs_pos.ne', grU, grL, grL_fn, hs1, hs2, one_div, Real.log_inv]
     dsimp [s]
@@ -931,7 +1165,7 @@ lemma chanExtremalG_info {b x : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hx0 : 0 < 
     ring
   · have hsb_div : s / b > 0 := div_pos hs_pos hb_pos
     have h1sb : 1 + s / b = (s + b) / b := by field_simp [hb_pos.ne']; ring
-    have h1bs : 1 + 1 / (s / b) = (s + b) / s := by field_simp [hb_pos.ne', hs_pos.ne']; ring
+    have h1bs : 1 + 1 / (s / b) = (s + b) / s := by field_simp [hb_pos.ne', hs_pos.ne']
     simp only [umt_ite_neg hb_pos.ne']
     have hlog1 : Real.log (1 / (x * (s + b))) = -Real.log x - Real.log (s + b) := by
       rw [one_div, Real.log_inv, Real.log_mul hx0.ne' hsb_pos.ne']
@@ -953,9 +1187,10 @@ lemma chanExtremalG_info {b x : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hx0 : 0 < 
       Real.log_div hsb_pos.ne' hb_pos.ne', Real.log_div hsb_pos.ne' hs_pos.ne']
     have hls : Real.log s = Real.log (1 - x) - Real.log x := by
       dsimp [s]; exact Real.log_div h1x.ne' hx0.ne'
+    rw [hls]
+    set Lsb := Real.log (s + b)
     dsimp [s]
     field_simp [hx0.ne', hb_pos.ne']
-    rw [hls]
     ring
 
 /-- Exact `U` expression and `T` expression for `GR2a`–`GR2c`. -/
@@ -996,15 +1231,15 @@ lemma grL_fn_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu 
   rcases eq_or_lt_of_le hy1 with rfl | hy1_lt
   · simp [div_self (grL_fn_pos hu).ne', div_self (grL_fn_pos (lt_of_lt_of_le hu huv)).ne']
   · have hk_anti : AntitoneOn (fun t : ℝ => (t + 1) * Real.log (1 + 1 / t)) (Set.Ioi 0) := by
-      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ioi 0) ?_ ?_ ?_
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun t : ℝ => Real.log (1 + 1 / t) - 1 / t) (convex_Ioi 0) ?_ ?_ ?_
       · intro t ht
         have ht' : 0 < t := ht
         have hd : HasDerivAt (fun z : ℝ => (z + 1) * Real.log (1 + 1 / z))
             (Real.log (1 + 1 / t) - 1 / t) t := by
           have h1 : HasDerivAt (fun z : ℝ => z + 1) 1 t := by
-            simpa using (hasDerivAt_id t).fun_add (hasDerivAt_const t 1)
+            simpa using (hasDerivAt_id' t).fun_add (hasDerivAt_const t 1)
           have h2 : HasDerivAt (fun z : ℝ => 1 + 1 / z) (-1 / t ^ 2) t := by
-            have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id t) ht'.ne'
+            have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id' t) ht'.ne'
             convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1
             ring
           have hlog := h2.log (by positivity : 1 + 1 / t ≠ 0)
@@ -1016,9 +1251,9 @@ lemma grL_fn_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu 
         have hd : HasDerivAt (fun z : ℝ => (z + 1) * Real.log (1 + 1 / z))
             (Real.log (1 + 1 / t) - 1 / t) t := by
           have h1 : HasDerivAt (fun z : ℝ => z + 1) 1 t := by
-            simpa using (hasDerivAt_id t).fun_add (hasDerivAt_const t 1)
+            simpa using (hasDerivAt_id' t).fun_add (hasDerivAt_const t 1)
           have h2 : HasDerivAt (fun z : ℝ => 1 + 1 / z) (-1 / t ^ 2) t := by
-            have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id t) ht'.ne'
+            have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id' t) ht'.ne'
             convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1
             ring
           have hlog := h2.log (by positivity : 1 + 1 / t ≠ 0)
@@ -1030,14 +1265,14 @@ lemma grL_fn_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu 
         have hlog := Real.log_le_sub_one_of_pos (by positivity : 0 < 1 + 1 / t)
         linarith
     have hphi_mono : MonotoneOn (fun t : ℝ => grL_fn (y * t) / grL_fn t) (Set.Ioi 0) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioi 0) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun t : ℝ => (-1 / (t * (y * t + 1)) * Real.log (1 + 1 / t) - Real.log (1 + 1 / (y * t)) * (-1 / (t * (t + 1)))) / Real.log (1 + 1 / t) ^ 2) (convex_Ioi 0) ?_ ?_ ?_
       · intro t ht
         have ht' : 0 < t := ht
         have hyt : 0 < y * t := mul_pos hy0 ht'
         have h1 : HasDerivAt (fun z : ℝ => Real.log (1 + 1 / (y * z)))
             (-1 / (t * (y * t + 1))) t := by
           have harg : HasDerivAt (fun z : ℝ => 1 + 1 / (y * z)) (-y / (y * t) ^ 2) t := by
-            have hm := (hasDerivAt_id t).const_mul y
+            have hm := (hasDerivAt_id' t).const_mul y
             have hi := (hasDerivAt_const t (1 : ℝ)).fun_div hm hyt.ne'
             convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1
             simp; ring
@@ -1046,7 +1281,7 @@ lemma grL_fn_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu 
         have h2 : HasDerivAt (fun z : ℝ => Real.log (1 + 1 / z))
             (-1 / (t * (t + 1))) t := by
           have harg : HasDerivAt (fun z : ℝ => 1 + 1 / z) (-1 / t ^ 2) t := by
-            have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id t) ht'.ne'
+            have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id' t) ht'.ne'
             convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1
             ring
           convert harg.log (by positivity : 1 + 1 / t ≠ 0) using 1
@@ -1064,7 +1299,7 @@ lemma grL_fn_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu 
         have h1 : HasDerivAt (fun z : ℝ => Real.log (1 + 1 / (y * z)))
             (-1 / (t * (y * t + 1))) t := by
           have harg : HasDerivAt (fun z : ℝ => 1 + 1 / (y * z)) (-y / (y * t) ^ 2) t := by
-            have hm := (hasDerivAt_id t).const_mul y
+            have hm := (hasDerivAt_id' t).const_mul y
             have hi := (hasDerivAt_const t (1 : ℝ)).fun_div hm hyt.ne'
             convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1
             simp; ring
@@ -1073,7 +1308,7 @@ lemma grL_fn_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu 
         have h2 : HasDerivAt (fun z : ℝ => Real.log (1 + 1 / z))
             (-1 / (t * (t + 1))) t := by
           have harg : HasDerivAt (fun z : ℝ => 1 + 1 / z) (-1 / t ^ 2) t := by
-            have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id t) ht'.ne'
+            have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id' t) ht'.ne'
             convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1
             ring
           convert harg.log (by positivity : 1 + 1 / t ≠ 0) using 1
@@ -1109,19 +1344,19 @@ lemma grL_fn_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu 
 lemma grU_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu : 0 < u) (huv : u ≤ v) :
     grU (y * u) / grU u ≤ grU (y * v) / grU v := by
   rcases eq_or_lt_of_le hy1 with rfl | hy1_lt
-  · simp [grU]
+  · simp [div_self (grU_pos hu).ne', div_self (grU_pos (lt_of_lt_of_le hu huv)).ne']
   · have hku_mono : MonotoneOn (fun t : ℝ => (1 + t) * Real.log (1 + t) / t) (Set.Ioi 0) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioi 0) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun t : ℝ => (t - Real.log (1 + t)) / t ^ 2) (convex_Ioi 0) ?_ ?_ ?_
       · intro t ht
         have ht' : 0 < t := ht
         have hd : HasDerivAt (fun z : ℝ => (1 + z) * Real.log (1 + z) / z)
             ((t - Real.log (1 + t)) / t ^ 2) t := by
           have h1 : HasDerivAt (fun z : ℝ => 1 + z) 1 t := by
-            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id t)
+            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id' t)
           have hlog : HasDerivAt (fun z : ℝ => Real.log (1 + z)) (1 / (1 + t)) t :=
             h1.log (by positivity : 1 + t ≠ 0)
           have hnum := h1.fun_mul hlog
-          have hd' := hnum.fun_div (hasDerivAt_id t) ht'.ne'
+          have hd' := hnum.fun_div (hasDerivAt_id' t) ht'.ne'
           convert hd' using 1
           field_simp [ht'.ne', (by linarith : 1 + t ≠ 0)]; ring
         exact hd.continuousAt.continuousWithinAt
@@ -1130,11 +1365,11 @@ lemma grU_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu : 0
         have hd : HasDerivAt (fun z : ℝ => (1 + z) * Real.log (1 + z) / z)
             ((t - Real.log (1 + t)) / t ^ 2) t := by
           have h1 : HasDerivAt (fun z : ℝ => 1 + z) 1 t := by
-            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id t)
+            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id' t)
           have hlog : HasDerivAt (fun z : ℝ => Real.log (1 + z)) (1 / (1 + t)) t :=
             h1.log (by positivity : 1 + t ≠ 0)
           have hnum := h1.fun_mul hlog
-          have hd' := hnum.fun_div (hasDerivAt_id t) ht'.ne'
+          have hd' := hnum.fun_div (hasDerivAt_id' t) ht'.ne'
           convert hd' using 1
           field_simp [ht'.ne', (by linarith : 1 + t ≠ 0)]; ring
         exact hd.hasDerivWithinAt
@@ -1143,27 +1378,27 @@ lemma grU_ratio_mono {y : ℝ} (hy0 : 0 < y) (hy1 : y ≤ 1) {u v : ℝ} (hu : 0
         have hlog := Real.log_le_sub_one_of_pos (by linarith : 0 < 1 + t)
         exact div_nonneg (by linarith) (sq_nonneg t)
     have hphi_mono : MonotoneOn (fun t : ℝ => grU (y * t) / grU t) (Set.Ioi 0) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioi 0) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun t : ℝ => (y / (1 + y * t) * Real.log (1 + t) - Real.log (1 + y * t) * (1 / (1 + t))) / Real.log (1 + t) ^ 2) (convex_Ioi 0) ?_ ?_ ?_
       · intro t ht
         have ht' : 0 < t := ht
         have h1 : HasDerivAt (fun z : ℝ => Real.log (1 + y * z)) (y / (1 + y * t)) t := by
           have harg : HasDerivAt (fun z : ℝ => 1 + y * z) y t := by
-            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add ((hasDerivAt_id t).const_mul y)
+            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add ((hasDerivAt_id' t).const_mul y)
           exact harg.log (by positivity : 1 + y * t ≠ 0)
         have h2 : HasDerivAt (fun z : ℝ => Real.log (1 + z)) (1 / (1 + t)) t := by
           have harg : HasDerivAt (fun z : ℝ => 1 + z) 1 t := by
-            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id t)
+            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id' t)
           exact harg.log (by positivity : 1 + t ≠ 0)
         exact (h1.fun_div h2 (grU_pos ht').ne').continuousAt.continuousWithinAt
       · intro t ht
         have ht' : 0 < t := by simpa [interior_Ioi] using ht
         have h1 : HasDerivAt (fun z : ℝ => Real.log (1 + y * z)) (y / (1 + y * t)) t := by
           have harg : HasDerivAt (fun z : ℝ => 1 + y * z) y t := by
-            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add ((hasDerivAt_id t).const_mul y)
+            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add ((hasDerivAt_id' t).const_mul y)
           exact harg.log (by positivity : 1 + y * t ≠ 0)
         have h2 : HasDerivAt (fun z : ℝ => Real.log (1 + z)) (1 / (1 + t)) t := by
           have harg : HasDerivAt (fun z : ℝ => 1 + z) 1 t := by
-            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id t)
+            simpa using (hasDerivAt_const t (1 : ℝ)).fun_add (hasDerivAt_id' t)
           exact harg.log (by positivity : 1 + t ≠ 0)
         exact (h1.fun_div h2 (grU_pos ht').ne').hasDerivWithinAt
       · intro t ht
@@ -1237,10 +1472,10 @@ lemma gr_As_ratio_le {r y a : ℝ} (hr : 0 < r) (hy0 : 0 < y) (hy1 : y ≤ 1)
         continuousOn_const.mul (hF_cont.mono (fun u hu => hu.1))
       exact h1.sub h2
     have hanti_Icc : AntitoneOn h (Set.Icc 0 r) := by
-      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 r) hcont0 ?_ ?_
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun u : ℝ => grL_fn (y * u) * (y * 1) - c * grL_fn u) (convex_Icc 0 r) hcont0 ?_ ?_
       · intro u hu
         have hu' : u ∈ Set.Ioo 0 r := by simpa [interior_Icc] using hu
-        have h1 := (hasDerivAt_grF (mul_pos hy0 hu'.1)).comp u ((hasDerivAt_id u).const_mul y)
+        have h1 := (hasDerivAt_grF (mul_pos hy0 hu'.1)).comp u ((hasDerivAt_id' u).const_mul y)
         have h2 := (hasDerivAt_grF hu'.1).const_mul c
         exact (h1.fun_sub h2).hasDerivWithinAt
       · intro u hu
@@ -1263,15 +1498,15 @@ lemma gr_As_ratio_le {r y a : ℝ} (hr : 0 < r) (hy0 : 0 < y) (hy1 : y ≤ 1)
     have har_le : a * r ≤ r := mul_le_of_le_one_left hr.le ha1
     have hanti : AntitoneOn h (Set.Icc (a * r) r) := by
       have hsub : Set.Icc (a * r) r ⊆ Set.Ioi 0 := fun u hu => lt_of_lt_of_le har_pos hu.1
-      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc (a * r) r) ?_ ?_ ?_
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun u : ℝ => grL_fn (y * u) * (y * 1) - c * grL_fn u) (convex_Icc (a * r) r) ?_ ?_ ?_
       · intro u hu
         have hu' : 0 < u := hsub hu
-        have h1 := ((hasDerivAt_grF (mul_pos hy0 hu')).comp u ((hasDerivAt_id u).const_mul y)).continuousAt
+        have h1 := ((hasDerivAt_grF (mul_pos hy0 hu')).comp u ((hasDerivAt_id' u).const_mul y)).continuousAt
         have h2 := ((hasDerivAt_grF hu').const_mul c).continuousAt
         exact (h1.fun_sub h2).continuousWithinAt
       · intro u hu
         have hu' : 0 < u := hsub (interior_subset hu)
-        have h1 := (hasDerivAt_grF (mul_pos hy0 hu')).comp u ((hasDerivAt_id u).const_mul y)
+        have h1 := (hasDerivAt_grF (mul_pos hy0 hu')).comp u ((hasDerivAt_id' u).const_mul y)
         have h2 := (hasDerivAt_grF hu').const_mul c
         exact (h1.fun_sub h2).hasDerivWithinAt
       · intro u hu
@@ -1305,14 +1540,15 @@ lemma gr_Bs_ratio_ge {r y b : ℝ} (hr : 0 < r) (hy0 : 0 < y) (hy1 : y ≤ 1)
         HasDerivAt (fun w : ℝ => w * grF (z / w)) (grU (z / v)) v := by
       intro z hz
       have hdiv : HasDerivAt (fun w : ℝ => z / w) (-z / v ^ 2) v := by
-        have hi := (hasDerivAt_const v z).fun_div (hasDerivAt_id v) hv_pos.ne'
+        have hi := (hasDerivAt_const v z).fun_div (hasDerivAt_id' v) hv_pos.ne'
         convert hi using 1
         field_simp [hv_pos.ne']; ring
       have hf : HasDerivAt (fun w : ℝ => grF (z / w)) (grL_fn (z / v) * (-z / v ^ 2)) v :=
         (hasDerivAt_grF (div_pos hz hv_pos)).comp v hdiv
-      have hm := (hasDerivAt_id v).fun_mul hf
+      have hm := (hasDerivAt_id' v).fun_mul hf
       convert hm using 1
-      simp only [id_eq, grF, umt_ite_neg (div_pos hz hv_pos).ne', grL, grL_fn]
+      unfold grF grL grL_fn
+      simp only [umt_ite_neg (div_pos hz hv_pos).ne']
       field_simp [hv_pos.ne', hz.ne']
       ring
     exact (hterm (y * r) (mul_pos hy0 hr)).fun_sub ((hterm r hr).const_mul c)
@@ -1348,7 +1584,7 @@ lemma grT_eq_binKL {r y : ℝ} (hr : 0 < r) (hy0 : 0 < y) :
     field_simp [h1r.ne']; ring
   have hid2 : (1 - 1 / (1 + y * r)) / (1 / (1 + y * r)) = y * r := by
     field_simp [h1yr.ne']; ring
-  rw [hid1, hid2, mul_zero, add_zero]
+  rw [hid1, hid2, mul_zero, zero_add]
   unfold grT grL
   rw [show grL_fn r = grL_fn r from rfl]
   have hdiv : (1 + y * r) * (1 / (1 + y * r)) = 1 := mul_one_div_cancel h1yr.ne'
@@ -1420,16 +1656,16 @@ theorem gr2a_extremal_reduction_U_pos :
         have hL1 : grL (y * r) < 1 := grL_lt_one (mul_pos hy0 hr)
         -- Actually use `L(yr) ≤ L(r)`: `L'(t) = log(1 + 1/t) - 1/(t + 1) > 0`!
         have hL_mono : MonotoneOn grL (Set.Ioi 0) := by
-          refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioi 0) ?_ ?_ ?_
+          refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun t : ℝ => Real.log (1 + 1 / t) - 1 / (t + 1)) (convex_Ioi 0) ?_ ?_ ?_
           · intro t ht
             have ht' : 0 < t := ht
             have hd : HasDerivAt (fun z : ℝ => z * Real.log (1 + 1 / z))
                 (Real.log (1 + 1 / t) - 1 / (t + 1)) t := by
               have harg : HasDerivAt (fun z : ℝ => 1 + 1 / z) (-1 / t ^ 2) t := by
-                have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id t) ht'.ne'
+                have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id' t) ht'.ne'
                 convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1; ring
               have hlog := harg.log (by positivity : 1 + 1 / t ≠ 0)
-              convert (hasDerivAt_id t).fun_mul hlog using 1
+              convert (hasDerivAt_id' t).fun_mul hlog using 1
               field_simp [ht'.ne', (by linarith : t + 1 ≠ 0)]; ring
             have heq : ∀ z ∈ Set.Ioi (0 : ℝ), grL z = z * Real.log (1 + 1 / z) := fun z hz => by
               simp [grL, grL_fn, umt_ite_neg hz.ne']
@@ -1439,10 +1675,10 @@ theorem gr2a_extremal_reduction_U_pos :
             have hd : HasDerivAt (fun z : ℝ => z * Real.log (1 + 1 / z))
                 (Real.log (1 + 1 / t) - 1 / (t + 1)) t := by
               have harg : HasDerivAt (fun z : ℝ => 1 + 1 / z) (-1 / t ^ 2) t := by
-                have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id t) ht'.ne'
+                have hi := (hasDerivAt_const t (1 : ℝ)).fun_div (hasDerivAt_id' t) ht'.ne'
                 convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1; ring
               have hlog := harg.log (by positivity : 1 + 1 / t ≠ 0)
-              convert (hasDerivAt_id t).fun_mul hlog using 1
+              convert (hasDerivAt_id' t).fun_mul hlog using 1
               field_simp [ht'.ne', (by linarith : t + 1 ≠ 0)]; ring
             have heq : ∀ z ∈ Set.Ioi (0 : ℝ), grL z = z * Real.log (1 + 1 / z) := fun z hz => by
               simp [grL, grL_fn, umt_ite_neg hz.ne']
@@ -1475,21 +1711,21 @@ theorem gr2a_extremal_reduction_U_pos :
           -- `grF (y*r) ≥ y * grF r` since `grF(0) = 0` and `grF` is concave? Wait: `grF'' = -1/(t(1+t)) < 0`!
           -- Better: `grF(t)/t = u(t)/t + l(t)` decreases! Indeed `grF(t)/t` has derivative `-u(t)/t^2 < 0`!
           have hFt_anti : AntitoneOn (fun t : ℝ => grF t / t) (Set.Ioi 0) := by
-            refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ioi 0) ?_ ?_ ?_
+            refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun t : ℝ => (grL_fn t * t - grF t * 1) / t ^ 2) (convex_Ioi 0) ?_ ?_ ?_
             · intro t ht
               have ht' : 0 < t := ht
-              have hd := ((hasDerivAt_grF ht').fun_div (hasDerivAt_id t) ht'.ne').continuousAt
+              have hd := ((hasDerivAt_grF ht').fun_div (hasDerivAt_id' t) ht'.ne').continuousAt
               exact hd.continuousWithinAt
             · intro t ht
               have ht' : 0 < t := by simpa [interior_Ioi] using ht
-              exact ((hasDerivAt_grF ht').fun_div (hasDerivAt_id t) ht'.ne').hasDerivWithinAt
+              exact ((hasDerivAt_grF ht').fun_div (hasDerivAt_id' t) ht'.ne').hasDerivWithinAt
             · intro t ht
               have ht' : 0 < t := by simpa [interior_Ioi] using ht
               have hid : (grL_fn t * t - grF t * 1) / t ^ 2 = -grU t / t ^ 2 := by
                 simp only [grF, umt_ite_neg ht'.ne', grL]
                 ring
               rw [hid]
-              exact div_nonpos (neg_nonpos.mpr (grU_nonneg ht'.le)) (sq_nonneg t)
+              exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (grU_nonneg ht'.le)) (sq_nonneg t)
           have hle := hFt_anti (mul_pos hy0 hr) hr (mul_le_of_le_one_left hr.le hy1)
           have h1 : grF (y * r) / (y * r) * (y * r) = grF (y * r) := by
             field_simp [(mul_pos hy0 hr).ne']
@@ -1525,7 +1761,7 @@ theorem gr2a_extremal_reduction_U_pos :
         have heq_y1 : As = dstar ∧ Bs = dstar := by
           dsimp [As, Bs]
           rw [one_mul, hdstar_eqC]
-          simp [dstar, grDstar, hmatch]
+          simp [hmatch]
         linarith
       · linarith [grT_pos hr hy0 hy1_lt.ne]
 
@@ -1535,14 +1771,38 @@ def gr2bIntervals : List (ℚ × ℚ) :=
   [(1/8, 1/4), (1/4, 3/8), (3/8, 7/16), (7/16, 15/32), (15/32, 1/2),
    (1/2, 17/32), (17/32, 9/16), (9/16, 19/32), (19/32, 5/8), (5/8, 11/16), (11/16, 3/4)]
 
+def ratExpLoGo (x : ℚ) (M : ℕ) : ℕ → ℚ → ℚ → ℚ
+  | 0, _, s => s
+  | k + 1, t, s =>
+    let idx := (M - (k + 1) : ℕ)
+    let t' := t * x / (idx + 1 : ℚ)
+    ratExpLoGo x M k t' (s + t')
+
 def ratExpLo (x : ℚ) (M : ℕ) : ℚ :=
-  let rec go : ℕ → ℚ → ℚ → ℚ
-    | 0, _, s => s
-    | k + 1, t, s =>
-      let idx := (M - (k + 1) : ℕ)
-      let t' := t * x / (idx + 1 : ℚ)
-      go k t' (s + t')
-  go M 1 1
+  ratExpLoGo x M M 1 1
+
+def qrExpLoGo (x : QR) (M : ℕ) : ℕ → QR → QR → QR
+  | 0, _, s => s
+  | k + 1, t, s =>
+    let idx := (M - (k + 1) : ℕ)
+    let t' := (t.mul x).div (QR.ofNat (idx + 1))
+    qrExpLoGo x M k t' (s.add t')
+
+def qrExpLo (x : QR) (M : ℕ) : QR :=
+  qrExpLoGo x M M (QR.ofNat 1) (QR.ofNat 1)
+
+lemma qrExpLoGo_toRat (x : QR) (M k : ℕ) (t s : QR) :
+    (qrExpLoGo x M k t s).toRat = ratExpLoGo x.toRat M k t.toRat s.toRat := by
+  induction k generalizing t s with
+  | zero => simp [qrExpLoGo, ratExpLoGo]
+  | succ k ih =>
+    simp only [qrExpLoGo, ratExpLoGo]
+    rw [ih]
+    simp only [QR.add_toRat, QR.div_toRat, QR.mul_toRat, QR.ofNat_toRat, Nat.cast_add, Nat.cast_one]
+
+@[simp] lemma qrExpLo_toRat (x : QR) (M : ℕ) :
+    (qrExpLo x M).toRat = ratExpLo x.toRat M := by
+  simp [qrExpLo, ratExpLo, qrExpLoGo_toRat]
 
 def gr2bIntervalOK (a b : ℚ) : Bool :=
   if !(1/8 ≤ a && a < b && b ≤ 3/4) then false
@@ -1580,6 +1840,72 @@ def gr2bIntervalOK (a b : ℚ) : Bool :=
       let vb := lb + 3 * h_lo (4 * b / 3) - pen
       va > 1 / 16 && vb > 1 / 16
 
+def qrHLo (x : QR) : QR :=
+  if x.ble (QR.ofNat 0) || (QR.ofNat 1).ble x then QR.ofNat 0
+  else (x.neg.mul (qrLogHi x 4)).sub (((QR.ofNat 1).sub x).mul (qrLogHi ((QR.ofNat 1).sub x) 4))
+
+lemma qrHLo_toRat (x : QR) :
+    (qrHLo x).toRat = (if x.toRat ≤ 0 || 1 ≤ x.toRat then 0
+      else -x.toRat * ratLogHi x.toRat 4 - (1 - x.toRat) * ratLogHi (1 - x.toRat) 4) := by
+  unfold qrHLo
+  rw [QR.ble_eq, QR.ble_eq, QR.ofNat_toRat, QR.ofNat_toRat, Nat.cast_zero, Nat.cast_one]
+  split_ifs
+  · simp only [QR.ofNat_toRat, Nat.cast_zero]
+  · simp only [QR.sub_toRat, QR.mul_toRat, QR.neg_toRat, QR.ofNat_toRat, Nat.cast_one, qrLogHi_toRat]
+
+def gr2bIntervals_qr : List (QR × QR) :=
+  [(⟨1, 7⟩, ⟨1, 3⟩), (⟨1, 3⟩, ⟨3, 7⟩), (⟨3, 7⟩, ⟨7, 15⟩), (⟨7, 15⟩, ⟨15, 31⟩), (⟨15, 31⟩, ⟨1, 1⟩), (⟨1, 1⟩, ⟨17, 31⟩), (⟨17, 31⟩, ⟨9, 15⟩), (⟨9, 15⟩, ⟨19, 31⟩), (⟨19, 31⟩, ⟨5, 7⟩), (⟨5, 7⟩, ⟨11, 15⟩), (⟨11, 15⟩, ⟨3, 3⟩)]
+
+def gr2bIntervalOK_qr (a b : QR) : Bool :=
+  if !((QR.mk 1 8).ble a && a.blt b && b.ble (QR.mk 3 4)) then false
+  else if a.blt (QR.mk 1 2) && (QR.mk 1 2).blt b then false
+  else
+    let ln2_lo := qrLogLo (QR.ofNat 2) 4
+    let ln2_hi := qrLogHi (QR.ofNat 2) 4
+    let lnR_lo := (QR.ofNat 8).mul ln2_lo
+    let lnR_hi := (QR.ofNat 8).mul ln2_hi
+    let m := (a.add b).div (QR.ofNat 2)
+    let lnm_lo := qrLogLo m 4
+    let lnm_hi := qrLogHi m 4
+    let one_m2m := (QR.ofNat 1).sub ((QR.ofNat 2).mul m)
+    let one_mm := (QR.ofNat 1).sub m
+    let phi_lo := ((one_m2m.pow 2).mul lnR_lo).add (((((QR.ofNat 4).mul m).mul one_mm)).mul (lnm_lo.sub (QR.ofNat 1)))
+    let dphi_lo :=
+      if (QR.ofNat 0).ble one_m2m then
+        ((((QR.ofNat 4).neg.mul one_m2m).mul lnR_hi).add (((QR.ofNat 4).mul one_m2m).mul (lnm_lo.sub (QR.ofNat 1)))).add ((QR.ofNat 4).mul one_mm)
+      else
+        ((((QR.ofNat 4).neg.mul one_m2m).mul lnR_lo).add (((QR.ofNat 4).mul one_m2m).mul (lnm_hi.sub (QR.ofNat 1)))).add ((QR.ofNat 4).mul one_mm)
+    let dphi_hi :=
+      if (QR.ofNat 0).ble one_m2m then
+        ((((QR.ofNat 4).neg.mul one_m2m).mul lnR_lo).add (((QR.ofNat 4).mul one_m2m).mul (lnm_hi.sub (QR.ofNat 1)))).add ((QR.ofNat 4).mul one_mm)
+      else
+        ((((QR.ofNat 4).neg.mul one_m2m).mul lnR_hi).add (((QR.ofNat 4).mul one_m2m).mul (lnm_lo.sub (QR.ofNat 1)))).add ((QR.ofNat 4).mul one_mm)
+    let la := phi_lo.add ((a.sub m).mul dphi_hi)
+    let lb := phi_lo.add ((b.sub m).mul dphi_lo)
+    let lna_hi := qrLogHi a 4
+    let lnb_hi := qrLogHi b 4
+    let Va := (a.mul (((QR.ofNat 1).add lnR_lo).sub lna_hi)).sub (QR.ofNat 1)
+    let Wb := (one_mm.mul (lnR_lo.sub lnb_hi)).sub (b.mul ((QR.ofNat 1).add (b.div (QR.ofNat 512))))
+    if Va.ble (QR.ofNat 0) || Wb.ble (QR.ofNat 0) then false
+    else
+      let eVa := qrExpLo Va 7
+      let eWb := qrExpLo Wb 7
+      let pen := (((QR.ofNat 4).mul b).div (((QR.ofNat 2).mul eVa).sub (QR.ofNat 1))).add
+        (((QR.ofNat 3).sub ((QR.ofNat 4).mul a)).div (((QR.ofNat 2).mul eWb).sub (QR.ofNat 1)))
+      let va := (la.add ((QR.ofNat 3).mul (qrHLo (((QR.ofNat 4).mul a).div (QR.ofNat 3))))).sub pen
+      let vb := (lb.add ((QR.ofNat 3).mul (qrHLo (((QR.ofNat 4).mul b).div (QR.ofNat 3))))).sub pen
+      (QR.mk 1 16).blt va && (QR.mk 1 16).blt vb
+
+lemma gr2bIntervalOK_qr_eq (a b : QR) :
+    gr2bIntervalOK_qr a b = gr2bIntervalOK a.toRat b.toRat := by
+  unfold gr2bIntervalOK_qr gr2bIntervalOK
+  simp only [QR.ble_eq, QR.blt_eq, QR.mk_toRat, QR.ofNat_toRat, QR.neg_toRat,
+    QR.add_toRat, QR.sub_toRat, QR.mul_toRat, QR.div_toRat, QR.pow_toRat,
+    qrLogLo_toRat, qrLogHi_toRat, qrExpLo_toRat, qrHLo_toRat,
+    gt_iff_lt, decide_eq_true_eq]
+  norm_num
+  try rfl
+
 lemma gr2b_small_r_core {v : ℝ} (hv : 0 ≤ v) :
     0 < (64 / 65 : ℝ) * Real.exp v + 4 - 5 * v := by
   let f : ℝ → ℝ := fun t => (64 / 65 : ℝ) * Real.exp t + 4 - 5 * t
@@ -1588,7 +1914,7 @@ lemma gr2b_small_r_core {v : ℝ} (hv : 0 ≤ v) :
     have h1 := (Real.hasDerivAt_exp t).const_mul (64 / 65 : ℝ)
     have h2 := hasDerivAt_const t (4 : ℝ)
     have h3 : HasDerivAt (fun w : ℝ => 5 * w) 5 t := by
-      simpa only [id_eq, mul_one] using (hasDerivAt_id t).const_mul (5 : ℝ)
+      simpa only [mul_one] using (hasDerivAt_id' t).const_mul (5 : ℝ)
     convert (h1.fun_add h2).fun_sub h3 using 1
     ring
   set v0 := Real.log (325 / 64 : ℝ)
@@ -1640,7 +1966,7 @@ lemma grF_upper_half_add {t : ℝ} (ht : 0 < t) : grF t ≤ 1 + Real.log (t + 1 
     intro z hz
     have hz' : 0 < z := hz
     have harg : HasDerivAt (fun w : ℝ => w + 1 / 2) 1 z := by
-      simpa only [id_eq, add_zero] using (hasDerivAt_id z).fun_add (hasDerivAt_const z (1 / 2 : ℝ))
+      simpa only [add_zero] using (hasDerivAt_id' z).fun_add (hasDerivAt_const z (1 / 2 : ℝ))
     have hlog := harg.log (by linarith : z + 1 / 2 ≠ 0)
     have hc := (hasDerivAt_const z (1 : ℝ)).fun_add hlog
     convert hc.fun_sub (hasDerivAt_grF hz') using 1
@@ -1652,15 +1978,15 @@ lemma grF_upper_half_add {t : ℝ} (ht : 0 < t) : grF t ≤ 1 + Real.log (t + 1 
       intro x hx
       have hx' : 0 ≤ x := hx
       have h1 : HasDerivAt (fun w : ℝ => 1 + w) 1 x := by
-        simpa only [id_eq, zero_add] using (hasDerivAt_const x (1 : ℝ)).fun_add (hasDerivAt_id x)
+        simpa only [zero_add] using (hasDerivAt_const x (1 : ℝ)).fun_add (hasDerivAt_id' x)
       have hlog := h1.log (by linarith : 1 + x ≠ 0)
       have hnum : HasDerivAt (fun w : ℝ => 2 * w) 2 x := by
-        simpa only [id_eq, mul_one] using (hasDerivAt_id x).const_mul (2 : ℝ)
+        simpa only [mul_one] using (hasDerivAt_id' x).const_mul (2 : ℝ)
       have hden : HasDerivAt (fun w : ℝ => 2 + w) 1 x := by
-        simpa only [id_eq, zero_add] using (hasDerivAt_const x (2 : ℝ)).fun_add (hasDerivAt_id x)
+        simpa only [zero_add] using (hasDerivAt_const x (2 : ℝ)).fun_add (hasDerivAt_id' x)
       have hq := hnum.fun_div hden (by linarith : 2 + x ≠ 0)
       convert hlog.fun_sub hq using 1
-      field_simp [(by linarith : 1 + x ≠ 0), (by linarith : 2 + x ≠ 0)]
+      field_simp [(by linarith : 1 + x ≠ 0), (by linarith : 2 + x ≠ 0)]; ring
     have hk_mono : MonotoneOn k (Set.Ici (0 : ℝ)) := by
       refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
         (fun x hx => (hk_deriv x hx).continuousAt.continuousWithinAt)
@@ -1679,7 +2005,7 @@ lemma grF_upper_half_add {t : ℝ} (ht : 0 < t) : grF t ≤ 1 + Real.log (t + 1 
     have hz' : 0 < z := by simpa [interior_Ioi] using hz
     have hp := hlog_ge_pade (1 / z) (div_pos one_pos hz')
     have hid : 2 * (1 / z) / (2 + 1 / z) = 1 / (z + 1 / 2) := by
-      field_simp [hz'.ne']; ring
+      field_simp [hz'.ne']
     rw [hid] at hp
     simp only [grL_fn, umt_ite_neg hz'.ne']
     linarith
@@ -1689,11 +2015,11 @@ lemma grF_upper_half_add {t : ℝ} (ht : 0 < t) : grF t ≤ 1 + Real.log (t + 1 
     have hm_deriv : ∀ x ∈ Set.Ici (0 : ℝ), HasDerivAt m (x ^ 3 / (1 + x)) x := by
       intro x hx
       have hx' : 0 ≤ x := hx
-      have hid : HasDerivAt (fun w : ℝ => w) 1 x := by simpa only [id_eq] using hasDerivAt_id x
+      have hid : HasDerivAt (fun w : ℝ => w) 1 x := hasDerivAt_id' x
       have h1 := hid.fun_sub (((hasDerivAt_pow 2 x).div_const 2))
       have h2 := h1.fun_add (((hasDerivAt_pow 3 x).div_const 3))
       have harg : HasDerivAt (fun w : ℝ => 1 + w) 1 x := by
-        simpa only [id_eq, zero_add] using (hasDerivAt_const x (1 : ℝ)).fun_add (hasDerivAt_id x)
+        simpa only [zero_add] using (hasDerivAt_const x (1 : ℝ)).fun_add (hasDerivAt_id' x)
       convert h2.fun_sub (harg.log (by linarith : 1 + x ≠ 0)) using 1
       field_simp [(by linarith : 1 + x ≠ 0)]; ring
     have hm_mono : MonotoneOn m (Set.Ici (0 : ℝ)) := by
@@ -1733,7 +2059,7 @@ lemma grF_upper_half_add {t : ℝ} (ht : 0 < t) : grF t ≤ 1 + Real.log (t + 1 
         dsimp [u]
         field_simp [hM_pos.ne', (by linarith : 2 * M + 1 ≠ 0)]; ring
       have h2m11 : 9 ≤ 2 * M - 11 := by linarith
-      have hm2 : 9 * M ≤ M * (2 * M - 11) := mul_le_mul_of_nonneg_left h2m11 hM_pos.le
+      have hm2 : 9 * M ≤ M * (2 * M - 11) := by linarith [mul_le_mul_of_nonneg_right h2m11 hM_pos.le]
       have hm3 : 81 ≤ M * (2 * M - 11) - 9 := by linarith
       have hm4 : 810 ≤ M * (M * (2 * M - 11) - 9) := by nlinarith
       have hpoly_nn : 0 ≤ 2 * M ^ 3 - 11 * M ^ 2 - 9 * M - 2 := by nlinarith
@@ -1775,20 +2101,20 @@ theorem gr2b_large_r_middle_b_lower :
     have hBs_ge : y * dstar ≤ Bs := by
       rcases eq_or_lt_of_le hb0 with rfl | hb_pos
       · dsimp only [Bs, dstar, grDstar]
-        rw [umt_ite_pos rfl, umt_ite_pos rfl, sub_zero, sub_zero]
+        simp only [umt_ite_pos rfl, sub_zero]
         have hFt_anti : AntitoneOn (fun t : ℝ => grF t / t) (Set.Ioi 0) := by
-          refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ioi 0) ?_ ?_ ?_
+          refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun t : ℝ => (grL_fn t * t - grF t * 1) / t ^ 2) (convex_Ioi 0) ?_ ?_ ?_
           · intro t ht
-            exact ((hasDerivAt_grF ht).fun_div (hasDerivAt_id t) (show (t : ℝ) ≠ 0 from ht.ne')).continuousAt.continuousWithinAt
+            exact ((hasDerivAt_grF ht).fun_div (hasDerivAt_id' t) (show (t : ℝ) ≠ 0 from ht.ne')).continuousAt.continuousWithinAt
           · intro t ht
             have ht' : 0 < t := by simpa [interior_Ioi] using ht
-            exact ((hasDerivAt_grF ht').fun_div (hasDerivAt_id t) ht'.ne').hasDerivWithinAt
+            exact ((hasDerivAt_grF ht').fun_div (hasDerivAt_id' t) ht'.ne').hasDerivWithinAt
           · intro t ht
             have ht' : 0 < t := by simpa [interior_Ioi] using ht
             have hid : (grL_fn t * t - grF t * 1) / t ^ 2 = -grU t / t ^ 2 := by
               simp only [grF, umt_ite_neg ht'.ne', grL]; ring
             rw [hid]
-            exact div_nonpos (neg_nonpos.mpr (grU_nonneg ht'.le)) (sq_nonneg t)
+            exact div_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (grU_nonneg ht'.le)) (sq_nonneg t)
         have hle := hFt_anti hs_pos hr0 hs_lt.le
         have h1 : grF s / s * s = grF s := div_mul_cancel₀ _ hs_pos.ne'
         have h2 : grF r / r * s = y * grF r := by
@@ -1837,102 +2163,107 @@ theorem gr2b_large_r_middle_b_lower :
           rw [div_mul_eq_mul_div, div_le_iff₀ (grL_fn_pos hs_pos), mul_comm (grL_fn r) As]
           linarith
         linarith
-      have hdiff_As : 3 * As - 4 * Bs ≤ 4 * (1 - grL_fn r / grL_fn s) * As := by
+      rcases le_or_gt (3 - 4 * (grL_fn r / grL_fn s)) 0 with hcoef | hcoef
+      · have h34_le : 3 * As - 4 * Bs ≤ 0 := by
+          have hmul := mul_nonpos_of_nonpos_of_nonneg hcoef hAs_nn
+          linarith
+        rw [grU_expr_eq_grT_sub hr0 hy0]
+        dsimp [As, Bs, s] at h34_le
         linarith
-      have hAs_ub : As ≤ s * (1 + grL_fn s) := by
-        have hF_le : grF s ≤ s + s * grL_fn s := by
+      · have hdiff_As : grF s + (3 * As - 4 * Bs) ≤ 4 * (1 - grL_fn r / grL_fn s) * grF s := by
+          have hFas_nn : 0 ≤ grF (a * s) := by
+            rcases eq_or_lt_of_le ha0 with rfl | hap
+            · simp [grF]
+            · exact (grF_pos (mul_pos hap hs_pos)).le
+          have hAs_leF : As ≤ grF s := by dsimp [As]; linarith
+          have h1 : (3 - 4 * (grL_fn r / grL_fn s)) * As ≤ (3 - 4 * (grL_fn r / grL_fn s)) * grF s :=
+            mul_le_mul_of_nonneg_left hAs_leF hcoef.le
+          linarith
+        have hF_ub : grF s ≤ s * (1 + grL_fn s) := by
           simp only [grF, umt_ite_neg hs_pos.ne', grL]
           linarith [grU_le_self hs_pos.le]
-        have hFas_nn : 0 ≤ grF (a * s) := by
-          rcases eq_or_lt_of_le ha0 with rfl | hap
-          · simp [grF]
-          · exact (grF_pos (mul_pos hap hs_pos)).le
-        linarith
-      have hls_gt_lr : grL_fn r ≤ grL_fn s := by
-        simp only [grL_fn, umt_ite_neg hr0.ne', umt_ite_neg hs_pos.ne']
-        exact Real.log_le_log (by positivity) (by linarith [div_le_div_of_nonneg_left zero_le_one hs_pos hs_lt.le])
-      have h1m_nn : 0 ≤ 1 - grL_fn r / grL_fn s := sub_nonneg.mpr ((div_le_one (grL_fn_pos hs_pos)).mpr hls_gt_lr)
-      have h4_bound : 4 * (1 - grL_fn r / grL_fn s) * As ≤
-          4 * s * (grL_fn s - grL_fn r) * (1 + 1 / grL_fn s) := by
-        have hstep1 : 4 * (1 - grL_fn r / grL_fn s) * As ≤
-            4 * (1 - grL_fn r / grL_fn s) * (s * (1 + grL_fn s)) :=
-          mul_le_mul_of_nonneg_left hAs_ub (mul_nonneg (by norm_num) h1m_nn)
-        have hid : 4 * (1 - grL_fn r / grL_fn s) * (s * (1 + grL_fn s)) =
+        have hls_gt_lr : grL_fn r ≤ grL_fn s := by
+          simp only [grL_fn, umt_ite_neg hr0.ne', umt_ite_neg hs_pos.ne']
+          exact Real.log_le_log (by positivity) (by linarith [div_le_div_of_nonneg_left zero_le_one hs_pos hs_lt.le])
+        have h1m_nn : 0 ≤ 1 - grL_fn r / grL_fn s := sub_nonneg.mpr ((div_le_one (grL_fn_pos hs_pos)).mpr hls_gt_lr)
+        have h4_bound : 4 * (1 - grL_fn r / grL_fn s) * grF s ≤
             4 * s * (grL_fn s - grL_fn r) * (1 + 1 / grL_fn s) := by
-          field_simp [(grL_fn_pos hs_pos).ne']
-          ring
-        linarith
-      set v := Real.log (r / s)
-      have hv_pos : 0 < v := Real.log_pos ((one_lt_div hs_pos).mpr hs_lt)
-      have hlr_gt4 : 4 < grL_fn r := by
-        simp only [grL_fn, umt_ite_neg hr0.ne']
-        have h65 : (65 : ℝ) ≤ 1 + 1 / r := by
-          have : 64 ≤ 1 / r := (le_div_iff₀ hr0).mpr (by linarith)
+          have hstep1 : 4 * (1 - grL_fn r / grL_fn s) * grF s ≤
+              4 * (1 - grL_fn r / grL_fn s) * (s * (1 + grL_fn s)) :=
+            mul_le_mul_of_nonneg_left hF_ub (mul_nonneg (by norm_num) h1m_nn)
+          have hid : 4 * (1 - grL_fn r / grL_fn s) * (s * (1 + grL_fn s)) =
+              4 * s * (grL_fn s - grL_fn r) * (1 + 1 / grL_fn s) := by
+            field_simp [(grL_fn_pos hs_pos).ne']
+            ring
           linarith
-        have he4 : Real.exp 4 < 65 := by
-          have he := Real.exp_one_lt_d9
-          have h4 : Real.exp 4 = (Real.exp 1) ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
-          rw [h4]
+        set v := Real.log (r / s)
+        have hv_pos : 0 < v := Real.log_pos ((one_lt_div hs_pos).mpr hs_lt)
+        have hlr_gt4 : 4 < grL_fn r := by
+          simp only [grL_fn, umt_ite_neg hr0.ne']
+          have h65 : (65 : ℝ) ≤ 1 + 1 / r := by
+            have : 64 ≤ 1 / r := (le_div_iff₀ hr0).mpr (by linarith)
+            linarith
+          have he4 : Real.exp 4 < 65 := by
+            have he := Real.exp_one_lt_d9
+            have h4 : Real.exp 4 = (Real.exp 1) ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+            rw [h4]
+            calc
+              (Real.exp 1) ^ 4 < (2.7182818286 : ℝ) ^ 4 := pow_lt_pow_left₀ he (Real.exp_pos 1).le (by norm_num)
+              _ < 65 := by norm_num
           calc
-            (Real.exp 1) ^ 4 < (2.7182818286 : ℝ) ^ 4 := pow_lt_pow_left₀ he (Real.exp_pos 1).le (by norm_num)
-            _ < 65 := by norm_num
-        calc
-          4 = Real.log (Real.exp 4) := (Real.log_exp 4).symm
-          _ < Real.log 65 := Real.log_lt_log (Real.exp_pos 4) he4
-          _ ≤ Real.log (1 + 1 / r) := Real.log_le_log (by norm_num) h65
-      have hls_gt4 : 4 < grL_fn s := lt_of_lt_of_le hlr_gt4 hls_gt_lr
-      have hls_diff : grL_fn s - grL_fn r ≤ v := by
-        simp only [grL_fn, umt_ite_neg hr0.ne', umt_ite_neg hs_pos.ne']
-        have hrat : (1 + 1 / s) / (1 + 1 / r) ≤ r / s := by
-          rw [div_le_div_iff₀ (by positivity) hs_pos]
-          have hid : (1 + 1 / s) * s = s + 1 := by field_simp [hs_pos.ne']
-          have hid2 : (1 + 1 / r) * r = r + 1 := by field_simp [hr0.ne']
-          have h1 : (1 + 1 / s) * s = s + 1 := hid
-          have h2 : (1 + 1 / r) * r = r + 1 := hid2
-          nlinarith
-        have hlog := Real.log_le_log (by positivity) hrat
-        rw [Real.log_div (by positivity) (by positivity)] at hlog
-        exact hlog
-      have hprod_le : 4 * s * (grL_fn s - grL_fn r) * (1 + 1 / grL_fn s) ≤ 5 * s * v := by
-        have h1ls : 1 + 1 / grL_fn s ≤ 5 / 4 := by
-          have : 1 / grL_fn s < 1 / 4 := one_div_lt_one_div_of_lt (by norm_num) hls_gt4
+            4 = Real.log (Real.exp 4) := (Real.log_exp 4).symm
+            _ < Real.log 65 := Real.log_lt_log (Real.exp_pos 4) he4
+            _ ≤ Real.log (1 + 1 / r) := Real.log_le_log (by norm_num) h65
+        have hls_gt4 : 4 < grL_fn s := lt_of_lt_of_le hlr_gt4 hls_gt_lr
+        have hls_diff : grL_fn s - grL_fn r ≤ v := by
+          simp only [grL_fn, umt_ite_neg hr0.ne', umt_ite_neg hs_pos.ne']
+          have hrat : (1 + 1 / s) / (1 + 1 / r) ≤ r / s := by
+            rw [div_le_div_iff₀ (by positivity) hs_pos]
+            have hid : (1 + 1 / s) * s = s + 1 := by field_simp [hs_pos.ne']
+            have hid2 : (1 + 1 / r) * r = r + 1 := by field_simp [hr0.ne']
+            nlinarith
+          have hlog := Real.log_le_log (by positivity) hrat
+          rw [Real.log_div (by positivity) (by positivity)] at hlog
+          exact hlog
+        have hprod_le : 4 * s * (grL_fn s - grL_fn r) * (1 + 1 / grL_fn s) ≤ 5 * s * v := by
+          have h1ls : 1 + 1 / grL_fn s ≤ 5 / 4 := by
+            have : 1 / grL_fn s < 1 / 4 := one_div_lt_one_div_of_lt (by norm_num) hls_gt4
+            linarith
+          have h1 : 4 * s * (grL_fn s - grL_fn r) * (1 + 1 / grL_fn s) ≤ 4 * s * v * (5 / 4) := by
+            have hdiff_nn : 0 ≤ grL_fn s - grL_fn r := sub_nonneg.mpr hls_gt_lr
+            calc
+              4 * s * (grL_fn s - grL_fn r) * (1 + 1 / grL_fn s)
+                  ≤ 4 * s * v * (1 + 1 / grL_fn s) := by
+                    refine mul_le_mul_of_nonneg_right
+                      (mul_le_mul_of_nonneg_left hls_diff (by positivity)) (by positivity)
+              _ ≤ 4 * s * v * (5 / 4) := by
+                    refine mul_le_mul_of_nonneg_left h1ls (by positivity)
           linarith
-        have h1 : 4 * s * (grL_fn s - grL_fn r) * (1 + 1 / grL_fn s) ≤
-            4 * s * v * (5 / 4) := by
-          have hdiff_nn : 0 ≤ grL_fn s - grL_fn r := sub_nonneg.mpr hls_gt_lr
-          calc
-            4 * s * (grL_fn s - grL_fn r) * (1 + 1 / grL_fn s)
-                ≤ 4 * s * v * (1 + 1 / grL_fn s) := by
-                  refine mul_le_mul_of_nonneg_right
-                    (mul_le_mul_of_nonneg_left hls_diff (by positivity)) (by positivity)
-            _ ≤ 4 * s * v * (5 / 4) := by
-                  refine mul_le_mul_of_nonneg_left h1ls (by positivity)
-        linarith
-      have hu_lb : (64 / 65 : ℝ) * r ≤ grU r := by
-        have h1 : r / (1 + r) ≤ grU r := grU_ge_div hr0.le
-        have h2 : (64 / 65 : ℝ) * r ≤ r / (1 + r) := by
-          rw [le_div_iff₀ (by linarith)]
-          nlinarith
-        exact h2.trans h1
-      have hsr : r = s * Real.exp v := by
-        dsimp [v]
-        rw [Real.exp_log (div_pos hr0 hs_pos)]
-        field_simp [hs_pos.ne']; ring
-      have hU_lb : s * ((64 / 65 : ℝ) * Real.exp v + 4 - 5 * v) ≤ grU_expr r s a b := by
-        have hid_u : grU_expr r s a b = grU r + s * grL_fn r - (3 * As - 4 * Bs) := by
-          unfold grU_expr
-          dsimp [As, Bs]
-          ring
-        rw [hid_u]
-        have h64 : (64 / 65 : ℝ) * s * Real.exp v ≤ grU r := by
-          calc
-            (64 / 65 : ℝ) * s * Real.exp v = (64 / 65 : ℝ) * (s * Real.exp v) := by ring
-            _ = (64 / 65 : ℝ) * r := by rw [← hsr]
-            _ ≤ grU r := hu_lb
-        linarith [mul_le_mul_of_nonneg_left hlr_gt4.le hs_pos.le]
-      have hcore := gr2b_small_r_core hv_pos.le
-      dsimp [s] at hU_lb
-      exact lt_of_lt_of_le (mul_pos hs_pos hcore) hU_lb
+        have hu_lb : (64 / 65 : ℝ) * r ≤ grU r := by
+          have h1 : r / (1 + r) ≤ grU r := grU_ge_div hr0.le
+          have h2 : (64 / 65 : ℝ) * r ≤ r / (1 + r) := by
+            rw [le_div_iff₀ (by linarith)]
+            nlinarith
+          exact h2.trans h1
+        have hsr : r = s * Real.exp v := by
+          dsimp [v]
+          rw [Real.exp_log (div_pos hr0 hs_pos)]
+          field_simp [hs_pos.ne']
+        have hU_lb : s * ((64 / 65 : ℝ) * Real.exp v + 4 - 5 * v) ≤ grU_expr r s a b := by
+          have hid_u : grU_expr r s a b = grU r + s * grL_fn r - (grF s + (3 * As - 4 * Bs)) := by
+            unfold grU_expr
+            dsimp [As, Bs]
+            ring
+          rw [hid_u]
+          have h64 : (64 / 65 : ℝ) * s * Real.exp v ≤ grU r := by
+            calc
+              (64 / 65 : ℝ) * s * Real.exp v = (64 / 65 : ℝ) * (s * Real.exp v) := by ring
+              _ = (64 / 65 : ℝ) * r := by rw [← hsr]
+              _ ≤ grU r := hu_lb
+          linarith [mul_le_mul_of_nonneg_left hlr_gt4.le hs_pos.le]
+        have hcore := gr2b_small_r_core hv_pos.le
+        dsimp [s] at hU_lb
+        exact lt_of_lt_of_le (mul_pos hs_pos hcore) hU_lb
   · intro r y a b hr256 hy0 hy1 ha0 ha1 hb0 hb1 hmatch hbranch
     have hr0 : 0 < r := by linarith
     set s := y * r
@@ -1942,33 +2273,33 @@ theorem gr2b_large_r_middle_b_lower :
     · -- Case `b ≤ 1/8`: `4 * b * F(s/b) ≤ (1/2) * F(8r) ≤ (grU r + log 8 + 1)/2 < grU r`.
       have h4b_le : 4 * (if b = 0 then 0 else b * grF (s / b)) ≤ grF (8 * r) / 2 := by
         rcases eq_or_lt_of_le hb0 with rfl | hb_pos
-        · dsimp only; rw [umt_ite_pos rfl, mul_zero]
+        · simp only [↓reduceIte, mul_zero]
           exact div_nonneg (grF_pos (by linarith)).le (by norm_num)
         · simp only [umt_ite_neg hb_pos.ne']
           have hFt_mono : MonotoneOn (fun v : ℝ => v * grF (r / v)) (Set.Ioc 0 1) := by
             -- Actually `v ↦ v * grF (r / v)` is increasing; check derivative `grU (r / v) ≥ 0`!
-            refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioc 0 1) ?_ ?_ ?_
+            refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun v : ℝ => 1 * grF (r / v) + v * (grL_fn (r / v) * (-r / v ^ 2))) (convex_Ioc 0 1) ?_ ?_ ?_
             · intro v hv
               have hv' : 0 < v := hv.1
               have hdiv : HasDerivAt (fun w : ℝ => r / w) (-r / v ^ 2) v := by
-                have hi := (hasDerivAt_const v r).fun_div (hasDerivAt_id v) hv'.ne'
+                have hi := (hasDerivAt_const v r).fun_div (hasDerivAt_id' v) hv'.ne'
                 convert hi using 1; ring
               have hf := (hasDerivAt_grF (div_pos hr0 hv')).comp v hdiv
-              have hid_v : HasDerivAt (fun w : ℝ => w) 1 v := by simpa only [id_eq] using hasDerivAt_id v
+              have hid_v : HasDerivAt (fun w : ℝ => w) 1 v := hasDerivAt_id' v
               exact (hid_v.fun_mul hf).continuousAt.continuousWithinAt
             · intro v hv
               have hv' : 0 < v := (interior_subset hv).1
               have hdiv : HasDerivAt (fun w : ℝ => r / w) (-r / v ^ 2) v := by
-                have hi := (hasDerivAt_const v r).fun_div (hasDerivAt_id v) hv'.ne'
+                have hi := (hasDerivAt_const v r).fun_div (hasDerivAt_id' v) hv'.ne'
                 convert hi using 1; ring
               have hf := (hasDerivAt_grF (div_pos hr0 hv')).comp v hdiv
-              have hid_v : HasDerivAt (fun w : ℝ => w) 1 v := by simpa only [id_eq] using hasDerivAt_id v
+              have hid_v : HasDerivAt (fun w : ℝ => w) 1 v := hasDerivAt_id' v
               exact (hid_v.fun_mul hf).hasDerivWithinAt
             · intro v hv
               have hv' : 0 < v := (interior_subset hv).1
               have hid : 1 * grF (r / v) + v * (grL_fn (r / v) * (-r / v ^ 2)) = grU (r / v) := by
                 unfold grF grL grL_fn
-                rw [umt_ite_neg (div_pos hr0 hv').ne', umt_ite_neg (div_pos hr0 hv').ne']
+                simp only [umt_ite_neg (div_pos hr0 hv').ne']
                 field_simp [hv'.ne']; ring
               rw [hid]
               exact grU_nonneg (div_pos hr0 hv').le
@@ -2022,32 +2353,32 @@ theorem gr2b_large_r_middle_b_lower :
         have hrat := gr_As_ratio_le hr0 hy0 hy1.le ha0 ha1
         have hL_le : y * grL_fn s / grL_fn r ≤ 1 := by
           have hL_mono : MonotoneOn grL (Set.Ioi 0) := by
-            refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioi 0) ?_ ?_ ?_
+            refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun t : ℝ => Real.log (1 + 1 / t) - 1 / (t + 1)) (convex_Ioi 0) ?_ ?_ ?_
             · intro t ht
               have ht' : 0 < t := ht
               have hd : HasDerivAt (fun w : ℝ => w * Real.log (1 + 1 / w))
                   (Real.log (1 + 1 / t) - 1 / (t + 1)) t := by
-                have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+                have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
                 have harg : HasDerivAt (fun w : ℝ => 1 + 1 / w) (-1 / t ^ 2) t := by
                   have hi := (hasDerivAt_const t (1 : ℝ)).fun_div hid_t ht'.ne'
                   convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1; ring
                 convert hid_t.fun_mul (harg.log (by positivity : 1 + 1 / t ≠ 0)) using 1
                 field_simp [ht'.ne', (by linarith : t + 1 ≠ 0)]; ring
               have heq : ∀ w ∈ Set.Ioi (0 : ℝ), grL w = w * Real.log (1 + 1 / w) := fun w hw => by
-                rw [grL, grL_fn, umt_ite_neg hw.ne']
+                unfold grL grL_fn; rw [umt_ite_neg hw.ne']
               exact hd.continuousAt.continuousWithinAt.congr (fun w hw => (heq w hw).symm) (heq t ht').symm
             · intro t ht
               have ht' : 0 < t := by simpa [interior_Ioi] using ht
               have hd : HasDerivAt (fun w : ℝ => w * Real.log (1 + 1 / w))
                   (Real.log (1 + 1 / t) - 1 / (t + 1)) t := by
-                have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+                have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
                 have harg : HasDerivAt (fun w : ℝ => 1 + 1 / w) (-1 / t ^ 2) t := by
                   have hi := (hasDerivAt_const t (1 : ℝ)).fun_div hid_t ht'.ne'
                   convert (hasDerivAt_const t (1 : ℝ)).fun_add hi using 1; ring
                 convert hid_t.fun_mul (harg.log (by positivity : 1 + 1 / t ≠ 0)) using 1
                 field_simp [ht'.ne', (by linarith : t + 1 ≠ 0)]; ring
               have heq : ∀ w ∈ Set.Ioi (0 : ℝ), grL w = w * Real.log (1 + 1 / w) := fun w hw => by
-                rw [grL, grL_fn, umt_ite_neg hw.ne']
+                unfold grL grL_fn; rw [umt_ite_neg hw.ne']
               have hmem : Set.Ioi (0 : ℝ) ∈ nhds t := isOpen_Ioi.mem_nhds ht'
               exact (hd.congr_of_eventuallyEq (Filter.eventuallyEq_of_mem hmem (fun w hw => heq w hw))).hasDerivWithinAt
             · intro t ht
@@ -2107,15 +2438,15 @@ theorem gr2b_large_r_middle_b_lower :
               intro v hv
               have hv_pos : 0 < v := lt_of_lt_of_le hb_pos hv.1
               have hdiv : HasDerivAt (fun w : ℝ => r / w) (-r / v ^ 2) v := by
-                have hi := (hasDerivAt_const v r).fun_div (hasDerivAt_id v) hv_pos.ne'
+                have hi := (hasDerivAt_const v r).fun_div (hasDerivAt_id' v) hv_pos.ne'
                 convert hi using 1; ring
               have hf := (hasDerivAt_grF (div_pos hr0 hv_pos)).comp v hdiv
-              have hid_v : HasDerivAt (fun w : ℝ => w) 1 v := by simpa only [id_eq] using hasDerivAt_id v
+              have hid_v : HasDerivAt (fun w : ℝ => w) 1 v := hasDerivAt_id' v
               have hm := hid_v.fun_mul hf
               have hlin := (hid_v.sub_const b).mul_const (grU (r / b))
               convert hm.fun_sub hlin using 1
               unfold grF grL grL_fn
-              rw [umt_ite_neg (div_pos hr0 hv_pos).ne', umt_ite_neg (div_pos hr0 hv_pos).ne']
+              simp only [umt_ite_neg (div_pos hr0 hv_pos).ne']
               field_simp [hv_pos.ne']; ring
             have hk_anti : AntitoneOn k (Set.Icc b 1) := by
               refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc b 1)
@@ -2124,7 +2455,7 @@ theorem gr2b_large_r_middle_b_lower :
               intro v hv
               have hv_mem : v ∈ Set.Ioo b 1 := by simpa [interior_Icc] using hv
               have hrv : r / v ≤ r / b := div_le_div_of_nonneg_left hr0.le hb_pos hv_mem.1.le
-              have hu_le : grU (r / v) ≤ grU (r / b) := Real.log_le_log (by positivity) (by linarith)
+              have hu_le : grU (r / v) ≤ grU (r / b) := by unfold grU; exact Real.log_le_log (by positivity) (by linarith)
               linarith
             have hle := hk_anti ⟨le_rfl, hb1⟩ ⟨hb1, le_rfl⟩ hb1
             simp only [k, one_mul, div_one, sub_self, zero_mul, sub_zero] at hle
@@ -2173,7 +2504,15 @@ theorem gr2b_large_r_middle_b_lower :
           unfold grU
           linarith
         linarith
-  · decide
+  · have hlist_eq : gr2bIntervals = gr2bIntervals_qr.map (fun p => (p.1.toRat, p.2.toRat)) := by
+        simp only [gr2bIntervals, gr2bIntervals_qr, List.map_cons, List.map_nil]
+        norm_num [QR.toRat, QR.den]
+      have hcert_qr : ∀ p ∈ gr2bIntervals_qr, gr2bIntervalOK_qr p.1 p.2 = true := by decide
+      intro p hp
+      rw [hlist_eq, List.mem_map] at hp
+      rcases hp with ⟨q, hq, rfl⟩
+      rw [← gr2bIntervalOK_qr_eq]
+      exact hcert_qr q hq
 
 /-- Certificate lemma connecting `gr2bIntervalOK a b = true` to the actual lower bound `> 1/16`
 on `[a, b] ⊆ [1/8, 3/4]` (using convexity of `(1-2b)^2 ln R + 4b(1-b)(ln b - 1)` and concavity of `3 h(4b/3)`). -/
@@ -2181,14 +2520,16 @@ lemma gr2b_interval_sound {a b : ℚ} (hok : gr2bIntervalOK a b = true) :
     (1 / 8 : ℚ) ≤ a ∧ a < b ∧ b ≤ (3 / 4 : ℚ) ∧ ¬(a < 1 / 2 ∧ 1 / 2 < b) := by
   unfold gr2bIntervalOK at hok
   cases h1 : (1 / 8 ≤ a && a < b && b ≤ 3 / 4)
-  · exact absurd hok (by rw [h1]; decide)
+  · simp only [h1, Bool.not_false, ↓reduceIte] at hok
+    exact absurd hok Bool.false_ne_true
   · cases h2 : (a < 1 / 2 && 1 / 2 < b)
     · simp only [Bool.and_eq_true, decide_eq_true_eq] at h1
       simp only [Bool.and_eq_false_iff, decide_eq_false_iff_not] at h2
       refine ⟨h1.1.1, h1.1.2, h1.2, ?_⟩
       intro ⟨ha, hb⟩
       rcases h2 with h2 | h2 <;> exact h2 (by assumption)
-    · exact absurd hok (by rw [h1, h2]; decide)
+    · simp only [h1, h2, Bool.not_true, ↓reduceIte] at hok
+    exact absurd hok Bool.false_ne_true
 
 
 
@@ -2209,33 +2550,33 @@ lemma grT_mono_r {r1 r2 y : ℝ} (hr1 : 0 < r1) (hr12 : r1 ≤ r2) (hy0 : 0 < y)
       have hw' : 0 < w := hw
       have h1 : HasDerivAt (fun z : ℝ => Real.log (1 + 1 / z)) (-1 / (w * (1 + w))) w := by
         have harg : HasDerivAt (fun z : ℝ => 1 + 1 / z) (-1 / w ^ 2) w := by
-          have hi := (hasDerivAt_const w (1 : ℝ)).fun_div (hasDerivAt_id w) hw'.ne'
+          have hi := (hasDerivAt_const w (1 : ℝ)).fun_div (hasDerivAt_id' w) hw'.ne'
           convert (hasDerivAt_const w (1 : ℝ)).fun_add hi using 1; ring
         convert harg.log (by positivity : 1 + 1 / w ≠ 0) using 1
         field_simp [hw'.ne', (by linarith : 1 + w ≠ 0)]; ring
       have h2 : HasDerivAt (fun z : ℝ => 1 / (1 + z)) (-1 / (1 + w) ^ 2) w := by
         have harg : HasDerivAt (fun z : ℝ => 1 + z) 1 w := by
-          simpa only [id_eq, zero_add] using (hasDerivAt_const w (1 : ℝ)).fun_add (hasDerivAt_id w)
+          simpa only [zero_add] using (hasDerivAt_const w (1 : ℝ)).fun_add (hasDerivAt_id' w)
         convert (hasDerivAt_const w (1 : ℝ)).fun_div harg (by linarith : 1 + w ≠ 0) using 1
         ring
       have heq : ∀ z ∈ Set.Ioi (0 : ℝ), k z = Real.log (1 + 1 / z) - 1 / (1 + z) := fun z hz => by
-        rw [show k z = grL_fn z - 1 / (1 + z) from rfl, grL_fn, umt_ite_neg hz.ne']
-      exact (h1.fun_sub h2).continuousAt.continuousWithinAt.congr (fun z hz => (heq z hz).symm) (heq w hw').symm
+        rw [show k z = grL_fn z - 1 / (1 + z) from rfl]; unfold grL_fn; rw [umt_ite_neg hz.ne']
+      exact (h1.fun_sub h2).continuousAt.continuousWithinAt.congr (fun z hz => heq z hz) (heq w hw').symm
     · intro w hw
       have hw' : 0 < w := by simpa [interior_Ioi] using hw
       have h1 : HasDerivAt (fun z : ℝ => Real.log (1 + 1 / z)) (-1 / (w * (1 + w))) w := by
         have harg : HasDerivAt (fun z : ℝ => 1 + 1 / z) (-1 / w ^ 2) w := by
-          have hi := (hasDerivAt_const w (1 : ℝ)).fun_div (hasDerivAt_id w) hw'.ne'
+          have hi := (hasDerivAt_const w (1 : ℝ)).fun_div (hasDerivAt_id' w) hw'.ne'
           convert (hasDerivAt_const w (1 : ℝ)).fun_add hi using 1; ring
         convert harg.log (by positivity : 1 + 1 / w ≠ 0) using 1
         field_simp [hw'.ne', (by linarith : 1 + w ≠ 0)]; ring
       have h2 : HasDerivAt (fun z : ℝ => 1 / (1 + z)) (-1 / (1 + w) ^ 2) w := by
         have harg : HasDerivAt (fun z : ℝ => 1 + z) 1 w := by
-          simpa only [id_eq, zero_add] using (hasDerivAt_const w (1 : ℝ)).fun_add (hasDerivAt_id w)
+          simpa only [zero_add] using (hasDerivAt_const w (1 : ℝ)).fun_add (hasDerivAt_id' w)
         convert (hasDerivAt_const w (1 : ℝ)).fun_div harg (by linarith : 1 + w ≠ 0) using 1
         ring
       have heq : ∀ z ∈ Set.Ioi (0 : ℝ), k z = Real.log (1 + 1 / z) - 1 / (1 + z) := fun z hz => by
-        rw [show k z = grL_fn z - 1 / (1 + z) from rfl, grL_fn, umt_ite_neg hz.ne']
+        rw [show k z = grL_fn z - 1 / (1 + z) from rfl]; unfold grL_fn; rw [umt_ite_neg hz.ne']
       have hmem : Set.Ioi (0 : ℝ) ∈ nhds w := isOpen_Ioi.mem_nhds hw'
       exact ((h1.fun_sub h2).congr_of_eventuallyEq (Filter.eventuallyEq_of_mem hmem (fun z hz => heq z hz))).hasDerivWithinAt
     · intro w hw
@@ -2243,7 +2584,7 @@ lemma grT_mono_r {r1 r2 y : ℝ} (hr1 : 0 < r1) (hr12 : r1 ≤ r2) (hy0 : 0 < y)
       have hid : -1 / (w * (1 + w)) - -1 / (1 + w) ^ 2 = -1 / (w * (1 + w) ^ 2) := by
         field_simp [hw'.ne', (by linarith : 1 + w ≠ 0)]; ring
       rw [hid]
-      exact div_nonpos (by norm_num) (by positivity)
+      exact div_nonpos_of_nonpos_of_nonneg (by norm_num) (by positivity)
   have hderiv_nn : ∀ r : ℝ, 0 < r → 0 ≤ (1 - y) / (1 + r) + y * (grL_fn r - grL_fn (y * r)) := by
     intro r hr
     let m : ℝ → ℝ := fun z => (1 - z) / (1 + r) + z * (grL_fn r - grL_fn (z * r))
@@ -2254,22 +2595,22 @@ lemma grT_mono_r {r1 r2 y : ℝ} (hr1 : 0 < r1) (hr12 : r1 ≤ r2) (hy0 : 0 < y)
       have hzr : 0 < z * r := mul_pos hz' hr
       have h1 : HasDerivAt (fun w : ℝ => (1 - w) / (1 + r)) (-1 / (1 + r)) z := by
         have hs : HasDerivAt (fun w : ℝ => 1 - w) (-1) z := by
-          simpa only [id_eq, zero_sub] using (hasDerivAt_const z (1 : ℝ)).fun_sub (hasDerivAt_id z)
+          simpa only [zero_sub] using (hasDerivAt_const z (1 : ℝ)).fun_sub (hasDerivAt_id' z)
         exact hs.div_const (1 + r)
       have h2 : HasDerivAt (fun w : ℝ => grL_fn r - grL_fn (w * r)) (r / (z * r * (1 + z * r))) z := by
         have harg : HasDerivAt (fun w : ℝ => 1 + 1 / (w * r)) (-r / (z * r) ^ 2) z := by
           have hm' : HasDerivAt (fun w : ℝ => w * r) r z := by
-            simpa only [id_eq, one_mul] using (hasDerivAt_id z).mul_const r
+            simpa only [one_mul] using (hasDerivAt_id' z).mul_const r
           have hi := (hasDerivAt_const z (1 : ℝ)).fun_div hm' hzr.ne'
           convert (hasDerivAt_const z (1 : ℝ)).fun_add hi using 1; ring
         have hl := (hasDerivAt_const z (grL_fn r)).fun_sub (harg.log (by positivity : 1 + 1 / (z * r) ≠ 0))
         have heq : ∀ w ∈ Set.Ioi (0 : ℝ), grL_fn r - grL_fn (w * r) =
             grL_fn r - Real.log (1 + 1 / (w * r)) := fun w hw => by
-          rw [grL_fn, umt_ite_neg (mul_pos hw hr).ne']
+          unfold grL_fn; rw [umt_ite_neg (mul_pos hw hr).ne']
         have hmem : Set.Ioi (0 : ℝ) ∈ nhds z := isOpen_Ioi.mem_nhds hz'
         convert (hl.congr_of_eventuallyEq (Filter.eventuallyEq_of_mem hmem (fun w hw => heq w hw))) using 1
         field_simp [hz'.ne', hr.ne', (by linarith : 1 + z * r ≠ 0)]; ring
-      have hid_z : HasDerivAt (fun w : ℝ => w) 1 z := by simpa only [id_eq] using hasDerivAt_id z
+      have hid_z : HasDerivAt (fun w : ℝ => w) 1 z := hasDerivAt_id' z
       have hm2 := h1.fun_add (hid_z.fun_mul h2)
       convert hm2 using 1
       field_simp [hz'.ne', hr.ne', (by linarith : 1 + r ≠ 0), (by linarith : 1 + z * r ≠ 0)]
@@ -2283,7 +2624,7 @@ lemma grT_mono_r {r1 r2 y : ℝ} (hr1 : 0 < r1) (hr12 : r1 ≤ r2) (hy0 : 0 < y)
       have hzr : 0 < z * r := mul_pos (lt_of_lt_of_le hy0 hz_mem.1.le) hr
       have hk := hk_anti hzr hr (mul_le_of_le_one_left hr.le hz_mem.2.le)
       dsimp [k] at hk
-      linarith
+      linarith [neg_div (1 : ℝ) (1 + r), neg_div (1 : ℝ) (1 + z * r)]
     have hle := hm_anti ⟨le_rfl, hy1⟩ ⟨hy1, le_rfl⟩ hy1
     simp only [m, sub_self, zero_div, one_mul, mul_zero, zero_add] at hle
     exact hle
@@ -2295,22 +2636,22 @@ lemma grT_mono_r {r1 r2 y : ℝ} (hr1 : 0 < r1) (hr12 : r1 ≤ r2) (hy0 : 0 < y)
     have hyr : 0 < y * r := mul_pos hy0 hr'
     have hu : HasDerivAt grU (1 / (1 + r)) r := by
       have harg : HasDerivAt (fun w : ℝ => 1 + w) 1 r := by
-        simpa only [id_eq, zero_add] using (hasDerivAt_const r (1 : ℝ)).fun_add (hasDerivAt_id r)
+        simpa only [zero_add] using (hasDerivAt_const r (1 : ℝ)).fun_add (hasDerivAt_id' r)
       exact harg.log (by positivity : 1 + r ≠ 0)
     have hl : HasDerivAt grL (grL_fn r - 1 / (1 + r)) r := by
       have harg : HasDerivAt (fun w : ℝ => 1 + 1 / w) (-1 / r ^ 2) r := by
-        have hi := (hasDerivAt_const r (1 : ℝ)).fun_div (hasDerivAt_id r) hr'.ne'
+        have hi := (hasDerivAt_const r (1 : ℝ)).fun_div (hasDerivAt_id' r) hr'.ne'
         convert (hasDerivAt_const r (1 : ℝ)).fun_add hi using 1; ring
-      have hid_r : HasDerivAt (fun w : ℝ => w) 1 r := by simpa only [id_eq] using hasDerivAt_id r
+      have hid_r : HasDerivAt (fun w : ℝ => w) 1 r := hasDerivAt_id' r
       have hd := hid_r.fun_mul (harg.log (by positivity : 1 + 1 / r ≠ 0))
       have heq : ∀ w ∈ Set.Ioi (0 : ℝ), grL w = w * Real.log (1 + 1 / w) := fun w hw => by
-        rw [grL, grL_fn, umt_ite_neg hw.ne']
+        unfold grL grL_fn; rw [umt_ite_neg hw.ne']
       have hmem : Set.Ioi (0 : ℝ) ∈ nhds r := isOpen_Ioi.mem_nhds hr'
       convert hd.congr_of_eventuallyEq (Filter.eventuallyEq_of_mem hmem (fun w hw => heq w hw)) using 1
-      rw [grL_fn, umt_ite_neg hr'.ne']
+      unfold grL_fn; rw [umt_ite_neg hr'.ne']
       field_simp [hr'.ne', (by linarith : 1 + r ≠ 0)]; ring
     have hyw : HasDerivAt (fun w : ℝ => y * w) y r := by
-      simpa only [id_eq, mul_one] using (hasDerivAt_id r).const_mul y
+      simpa only [mul_one] using (hasDerivAt_id' r).const_mul y
     have hf : HasDerivAt (fun w : ℝ => grF (y * w)) (grL_fn (y * r) * y) r :=
       (hasDerivAt_grF hyr).comp r hyw
     have hcomb := (hu.fun_add (hl.const_mul y)).fun_sub hf
@@ -2332,10 +2673,10 @@ lemma grT_anti_y {r y1 y2 : ℝ} (hr : 0 < r) (hy1 : 0 < y1) (hy12 : y1 ≤ y2) 
     intro y hy
     have hy' : 0 < y := lt_of_lt_of_le hy1 hy.1
     have h1 : HasDerivAt (fun w : ℝ => grU r + w * grL r) (grL r) y := by
-      have hm := (hasDerivAt_id y).mul_const (grL r)
+      have hm := (hasDerivAt_id' y).mul_const (grL r)
       convert (hasDerivAt_const y (grU r)).fun_add hm using 1; ring
     have hwr : HasDerivAt (fun w : ℝ => w * r) r y := by
-      simpa only [id_eq, one_mul] using (hasDerivAt_id y).mul_const r
+      simpa only [one_mul] using (hasDerivAt_id' y).mul_const r
     have h2 : HasDerivAt (fun w : ℝ => grF (w * r)) (grL_fn (y * r) * r) y :=
       (hasDerivAt_grF (mul_pos hy' hr)).comp y hwr
     convert h1.fun_sub h2 using 1
@@ -2362,9 +2703,9 @@ lemma grDstar_mono_r {r1 r2 b : ℝ} (hr1 : 0 < r1) (hr12 : r1 ≤ r2) (hb0 : 0 
     intro r hr
     have hr' : 0 < r := lt_of_lt_of_le hr1 hr.1
     have h1 := hasDerivAt_grF hr'
-    have h2 := ((hasDerivAt_grF (div_pos hr' hb0)).comp r ((hasDerivAt_id r).div_const b)).const_mul b
+    have h2 := ((hasDerivAt_grF (div_pos hr' hb0)).comp r ((hasDerivAt_id' r).div_const b)).const_mul b
     have heq : ∀ z : ℝ, grDstar z b = grF z - b * grF (z / b) := fun z => by
-      rw [grDstar, umt_ite_neg hb0.ne']
+      unfold grDstar; rw [umt_ite_neg hb0.ne']
     convert (h1.fun_sub h2).congr_of_eventuallyEq (Filter.Eventually.of_forall heq) using 1
     field_simp [hb0.ne']
   have hg_mono : MonotoneOn g (Set.Icc r1 r2) := by
@@ -2388,13 +2729,13 @@ lemma grDstar_anti_b {r b1 b2 : ℝ} (hr : 0 < r) (hb1 : 0 < b1) (hb12 : b1 ≤ 
     intro b hb
     have hb' : 0 < b := lt_of_lt_of_le hb1 hb.1
     have hdiv : HasDerivAt (fun w : ℝ => r / w) (-r / b ^ 2) b := by
-      have hi := (hasDerivAt_const b r).fun_div (hasDerivAt_id b) hb'.ne'
+      have hi := (hasDerivAt_const b r).fun_div (hasDerivAt_id' b) hb'.ne'
       convert hi using 1; ring
     have hf := (hasDerivAt_grF (div_pos hr hb')).comp b hdiv
-    have hid_b : HasDerivAt (fun w : ℝ => w) 1 b := by simpa only [id_eq] using hasDerivAt_id b
+    have hid_b : HasDerivAt (fun w : ℝ => w) 1 b := hasDerivAt_id' b
     convert hid_b.fun_mul hf using 1
     unfold grF grL grL_fn
-    rw [umt_ite_neg (div_pos hr hb').ne', umt_ite_neg (div_pos hr hb').ne']
+    simp only [umt_ite_neg (div_pos hr hb').ne']
     field_simp [hb'.ne']; ring
   have hg_mono : MonotoneOn g (Set.Icc b1 b2) := by
     refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc b1 b2)
@@ -2438,13 +2779,13 @@ theorem gr2c_compact_box_monotone_bound {rLo rHi yLo yHi bLo bHi : ℝ}
       intro w hw
       have hw' : 0 < w := lt_of_lt_of_le hbLo hw.1
       have hdiv : HasDerivAt (fun z : ℝ => r / z) (-r / w ^ 2) w := by
-        have hi := (hasDerivAt_const w r).fun_div (hasDerivAt_id w) hw'.ne'
+        have hi := (hasDerivAt_const w r).fun_div (hasDerivAt_id' w) hw'.ne'
         convert hi using 1; ring
       have hf := (hasDerivAt_grF (div_pos hr hw')).comp w hdiv
-      have hid_w : HasDerivAt (fun z : ℝ => z) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+      have hid_w : HasDerivAt (fun z : ℝ => z) 1 w := hasDerivAt_id' w
       convert hid_w.fun_mul hf using 1
       unfold grF grL grL_fn
-      rw [umt_ite_neg (div_pos hr hw').ne', umt_ite_neg (div_pos hr hw').ne']
+      simp only [umt_ite_neg (div_pos hr hw').ne']
       field_simp [hw'.ne']; ring
     have hg_mono : MonotoneOn g (Set.Icc bLo b) := by
       refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc bLo b)
@@ -2518,8 +2859,10 @@ theorem gr2_binary_channel_exchange_ineq {p x a b : ℝ}
   · rcases eq_or_lt_of_le hy1 with hy1_eq | hy_lt1
     · have hsum : grU_expr r (y * r) a b = grDstar r b := by
         rw [hy1_eq, one_mul]
-        unfold grU_expr grDstar grF grL
-        rw [umt_ite_neg hr_pos.ne', ← hmatch]
+        unfold grU_expr grDstar
+        rw [← hmatch]
+        unfold grF grL
+        rw [umt_ite_neg hr_pos.ne']
         ring
       rw [hsum]
       unfold grDstar
@@ -2531,13 +2874,13 @@ theorem gr2_binary_channel_exchange_ineq {p x a b : ℝ}
   · have hy_lt1 : y < 1 := lt_trans hy_lt34 (by norm_num)
     rcases eq_or_lt_of_le hb0 with rfl | hb_pos
     · rw [grU_expr_eq_grT_sub hr_pos hy_pos]
-      rw [umt_ite_pos rfl, sub_zero, mul_zero]
+      simp only [↓reduceIte, sub_zero, mul_zero]
       have ha_zero : a = 0 := by
         have hz : grF (a * r) = 0 := hmatch
         by_contra hane
         have hap : 0 < a := lt_of_le_of_ne ha0 (Ne.symm hane)
         linarith [grF_pos (mul_pos hap hr_pos)]
-      rw [ha_zero, zero_mul, grF, umt_ite_pos rfl, sub_zero]
+      rw [ha_zero, zero_mul]; unfold grF; rw [umt_ite_pos rfl, sub_zero]
       linarith [grT_pos hr_pos hy_pos hy_lt1.ne, grF_pos (mul_pos hy_pos hr_pos)]
     · rcases eq_or_lt_of_le hb1 with rfl | hb_lt1
       · have ha_one : a = 1 := by
@@ -2565,13 +2908,13 @@ lemma exp_le_one_add_sq {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
   let f : ℝ → ℝ := fun t => 1 + t + t ^ 2 - Real.exp t
   have hf_deriv : ∀ t : ℝ, HasDerivAt f (1 + 2 * t - Real.exp t) t := by
     intro t
-    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
     have h1 := ((hasDerivAt_const t (1 : ℝ)).fun_add hid_t).fun_add (hasDerivAt_pow 2 t)
     convert h1.fun_sub (Real.hasDerivAt_exp t) using 1
     ring
   have hf'_deriv : ∀ t : ℝ, HasDerivAt (fun w => 1 + 2 * w - Real.exp w) (2 - Real.exp t) t := by
     intro t
-    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
     have h1 := (hasDerivAt_const t (1 : ℝ)).fun_add (hid_t.const_mul 2)
     convert h1.fun_sub (Real.hasDerivAt_exp t) using 1
     ring
@@ -2628,7 +2971,7 @@ lemma exp_nonpos_le_one_add_half_sq {x : ℝ} (hx : x ≤ 0) :
   let f : ℝ → ℝ := fun t => 1 + t + t ^ 2 / 2 - Real.exp t
   have hf_deriv : ∀ t : ℝ, HasDerivAt f (1 + t - Real.exp t) t := by
     intro t
-    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
     have h1 := ((hasDerivAt_const t (1 : ℝ)).fun_add hid_t).fun_add ((hasDerivAt_pow 2 t).div_const 2)
     convert h1.fun_sub (Real.hasDerivAt_exp t) using 1
     ring
@@ -2651,7 +2994,7 @@ lemma exp_scaled_sub_le_sq {eta u : ℝ} (heta0 : 0 ≤ eta) (heta1 : eta ≤ 1)
     intro t
     have h1 := ((Real.hasDerivAt_exp t).fun_sub (hasDerivAt_const t 1)).const_mul eta
     have het : HasDerivAt (fun w : ℝ => eta * w) eta t := by
-      simpa only [id_eq, mul_one] using (hasDerivAt_id t).const_mul eta
+      simpa only [mul_one] using (hasDerivAt_id' t).const_mul eta
     have h2 := ((Real.hasDerivAt_exp (eta * t)).comp t het).fun_sub (hasDerivAt_const t 1)
     convert h1.fun_sub h2 using 1
     ring
@@ -2662,7 +3005,7 @@ lemma exp_scaled_sub_le_sq {eta u : ℝ} (heta0 : 0 ≤ eta) (heta1 : eta ≤ 1)
         (fun w _ => (hg_deriv w).continuousAt.continuousWithinAt)
         (fun w _ => (hg_deriv w).hasDerivWithinAt) ?_
       intro w hw
-      have hw' : 0 ≤ w := (interior_subset hw : (0 : ℝ) < w).le
+      have hw' : 0 ≤ w := interior_subset hw
       have hle : eta * w ≤ w := mul_le_of_le_one_left hw' heta1
       exact mul_nonneg heta0 (sub_nonneg.mpr (Real.exp_le_exp.mpr hle))
     have h0 := hg_mono (le_refl (0 : ℝ)) ht ht
@@ -2671,9 +3014,9 @@ lemma exp_scaled_sub_le_sq {eta u : ℝ} (heta0 : 0 ≤ eta) (heta1 : eta ≤ 1)
   let f : ℝ → ℝ := fun t => eta ^ 2 * (Real.exp t - 1 - t) - (Real.exp (eta * t) - 1 - eta * t)
   have hf_deriv : ∀ t : ℝ, HasDerivAt f (eta * g t) t := by
     intro t
-    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
     have het : HasDerivAt (fun w : ℝ => eta * w) eta t := by
-      simpa only [id_eq, mul_one] using (hasDerivAt_id t).const_mul eta
+      simpa only [mul_one] using (hasDerivAt_id' t).const_mul eta
     have h1 := ((Real.hasDerivAt_exp t).fun_sub (hasDerivAt_const t 1)).fun_sub hid_t
     have h2 := ((Real.hasDerivAt_exp (eta * t)).comp t het).fun_sub (hasDerivAt_const t 1)
     have h3 := h2.fun_sub het
@@ -2684,7 +3027,7 @@ lemma exp_scaled_sub_le_sq {eta u : ℝ} (heta0 : 0 ≤ eta) (heta1 : eta ≤ 1)
       (fun w _ => (hf_deriv w).continuousAt.continuousWithinAt)
       (fun w _ => (hf_deriv w).hasDerivWithinAt) ?_
     intro w hw
-    exact mul_nonneg heta0 (hg_nonneg w (interior_subset hw : (0 : ℝ) < w).le)
+    exact mul_nonneg heta0 (hg_nonneg w (interior_subset hw))
   have h0 := hf_mono (le_refl (0 : ℝ)) hu hu
   simp only [f, Real.exp_zero, sub_self, mul_zero] at h0
   linarith
@@ -2694,7 +3037,7 @@ lemma kl_scalar_lower_nonneg {t : ℝ} (ht : 0 ≤ t) :
   let f : ℝ → ℝ := fun w => (1 + w) * (w - 1 + Real.exp (-w)) - w ^ 2 / 2
   have hf_deriv : ∀ w : ℝ, HasDerivAt f (w * (1 - Real.exp (-w))) w := by
     intro w
-    have hid_w : HasDerivAt (fun z : ℝ => z) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+    have hid_w : HasDerivAt (fun z : ℝ => z) 1 w := hasDerivAt_id' w
     have h1 := (hasDerivAt_const w (1 : ℝ)).fun_add hid_w
     have hexp : HasDerivAt (fun z : ℝ => Real.exp (-z)) (-Real.exp (-w)) w := by
       convert (Real.hasDerivAt_exp (-w)).comp w hid_w.neg using 1
@@ -2708,12 +3051,14 @@ lemma kl_scalar_lower_nonneg {t : ℝ} (ht : 0 ≤ t) :
       (fun w _ => (hf_deriv w).continuousAt.continuousWithinAt)
       (fun w _ => (hf_deriv w).hasDerivWithinAt) ?_
     intro w hw
-    have hw' : 0 ≤ w := (interior_subset hw : (0 : ℝ) < w).le
+    have hw' : 0 ≤ w := interior_subset hw
     have hexp : Real.exp (-w) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
     exact mul_nonneg hw' (sub_nonneg.mpr hexp)
   have h0 := hf_mono (le_refl (0 : ℝ)) ht ht
-  simp only [f, add_zero, zero_sub, Real.exp_zero, add_neg_cancel, mul_zero,
-    ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_div, sub_self] at h0
+  simp only [f, add_zero, zero_sub, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+    zero_pow, zero_div] at h0
+  have hexp0 : Real.exp (-0) = 1 := by simp
+  rw [hexp0] at h0
   rw [div_le_iff₀ (by linarith : 0 < 2 * (1 + t))]
   linarith
 
@@ -2741,10 +3086,10 @@ theorem gr3a_elementary_score_estimate {α : Type*} [Fintype α]
   have hinv_eta : 1 / eta ≤ max 2 (2 / eps) * (1 + L) := by
     rw [one_div]
     rcases min_cases (1 / (2 + L)) (eps / (2 * (1 + L))) with ⟨h_eq, _⟩ | ⟨h_eq, _⟩
-    · rw [h_eq, one_div, inv_inv]
+    · dsimp [eta] at h_eq; rw [h_eq, one_div, inv_inv]
       have h2L : 2 + L ≤ 2 * (1 + L) := by linarith
       exact h2L.trans (mul_le_mul_of_nonneg_right (le_max_left 2 (2 / eps)) (by linarith))
-    · rw [h_eq, inv_div]
+    · dsimp [eta] at h_eq; rw [h_eq, inv_div]
       have hid : 2 * (1 + L) / eps = (2 / eps) * (1 + L) := by ring
       rw [hid]
       exact mul_le_mul_of_nonneg_right (le_max_right 2 (2 / eps)) (by linarith)
@@ -2785,8 +3130,8 @@ theorem gr3a_elementary_score_estimate {α : Type*} [Fintype α]
           2 * (1 + L) * eta ^ 2 * (W z * l z - W z + R z) := by
       intro z _
       by_cases hw0 : W z = 0
-      · simp only [hw0, zero_mul, zero_sub, zero_add]
-        exact mul_nonneg (by positivity) (hR z)
+      · simp only [hw0, zero_mul, zero_sub]
+        simpa using mul_nonneg (by positivity : 0 ≤ 2 * (1 + L) * eta ^ 2) (hR z)
       · have hw_pos : 0 < W z := lt_of_le_of_ne (hW z) (Ne.symm hw0)
         have hr_ne : R z ≠ 0 := fun h0 => absurd (hacWR z h0) hw0
         have hr_pos : 0 < R z := lt_of_le_of_ne (hR z) (Ne.symm hr_ne)
@@ -2795,8 +3140,8 @@ theorem gr3a_elementary_score_estimate {α : Type*} [Fintype α]
           split_ifs
           rw [← Real.log_inv, inv_div, Real.exp_log (div_pos hr_pos hw_pos)]
         have hpsi_eq : W z * l z - W z + R z = W z * (l z - 1 + Real.exp (-l z)) := by
-          rw [hexp_lz]; field_simp [hw_pos.ne']; ring
-        rw [hpsi_eq, ← mul_assoc, mul_comm (2 * (1 + L) * eta ^ 2) (W z), mul_assoc]
+          rw [hexp_lz]; field_simp [hw_pos.ne']
+        rw [hpsi_eq, ← mul_assoc, mul_comm (2 * (1 + L) * eta ^ 2) (W z), mul_assoc, mul_assoc]
         refine mul_le_mul_of_nonneg_left ?_ hw_pos.le
         rcases le_or_gt 0 (l z) with hl_nn | hl_neg
         · have hl_leL := hl_le z
@@ -2872,8 +3217,12 @@ theorem gr3a_elementary_score_estimate {α : Type*} [Fintype α]
     have hmgf := hpoint_mgf sgn hsgn
     have hid_w : ∑ z : α, W z * (Real.exp (sgn * eta * l z) - 1 - sgn * eta * l z) =
         (∑ z : α, W z * Real.exp (sgn * eta * l z)) - 1 - sgn * eta * ∑ z : α, W z * l z := by
-      simp only [mul_sub, umt_sum_sub_distrib, hW1, ← Finset.mul_sum]
-      ring
+      simp only [mul_sub, mul_one, umt_sum_sub_distrib]
+      rw [hW1]
+      have h_pull : ∑ z : α, W z * (sgn * eta * l z) = sgn * eta * ∑ z : α, W z * l z := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl (fun z _ => by ring)
+      rw [h_pull]; ring
     have hid_v : ∑ z : α, V z * (sgn * eta * l z) = sgn * eta * ∑ z : α, V z * l z := by
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun z _ => by ring)
@@ -2888,7 +3237,9 @@ theorem gr3a_elementary_score_estimate {α : Type*} [Fintype α]
   have hneg_dir := hdv (-1) (Or.inr rfl)
   have habs_eta : eta * |∑ z : α, (V z - W z) * l z| ≤
       klDiv V W + 2 * (1 + L) * eta ^ 2 * klDiv W R := by
-    rw [abs_le]
+    have h_eta_abs : eta * |∑ z : α, (V z - W z) * l z| = |eta * ∑ z : α, (V z - W z) * l z| := by
+      rw [abs_mul, abs_of_pos heta_pos]
+    rw [h_eta_abs, abs_le]
     constructor <;> [linarith; linarith]
   have hdiv_eta : |∑ z : α, (V z - W z) * l z| ≤
       (1 / eta) * klDiv V W + 2 * (1 + L) * eta * klDiv W R := by
@@ -2897,7 +3248,7 @@ theorem gr3a_elementary_score_estimate {α : Type*} [Fintype α]
       field_simp [heta_pos.ne']
     have hid2 : 1 / eta * (klDiv V W + 2 * (1 + L) * eta ^ 2 * klDiv W R) =
         (1 / eta) * klDiv V W + 2 * (1 + L) * eta * klDiv W R := by
-      field_simp [heta_pos.ne']; ring
+      field_simp [heta_pos.ne']
     linarith
   have hklWR_nn : 0 ≤ klDiv W R := klDiv_nonneg W R hW hR hacWR (by rw [hW1, hR1])
   have hklVW_nn : 0 ≤ klDiv V W := klDiv_nonneg V W hV hW hacVW (by rw [hV1, hW1])
@@ -2934,17 +3285,15 @@ lemma grAtomInfo_scale {c a b q : ℝ} (hc : 0 ≤ c) :
 lemma grAtomInfo_at_zero {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) :
     grAtomInfo 1 0 q = -(1 - q) * Real.log (1 - q) := by
   unfold grAtomInfo
-  simp only [mul_one, mul_zero, zero_div, Real.log_zero, zero_mul, add_zero]
-  have h1q : (1 - q) * 1 + q * 0 = 1 - q := by ring
-  rw [h1q, one_div, Real.log_inv]
+  simp only [mul_one, mul_zero, zero_div, Real.log_zero, add_zero]
+  rw [one_div, Real.log_inv]
   ring
 
 lemma grAtomInfo_at_one {q : ℝ} (hq0 : 0 < q) (hq1 : q ≤ 1) :
     grAtomInfo 0 1 q = -q * Real.log q := by
   unfold grAtomInfo
   simp only [mul_zero, zero_div, Real.log_zero, zero_add, mul_one]
-  have h1q : (1 - q) * 0 + q * 1 = q := by ring
-  rw [h1q, one_div, Real.log_inv]
+  rw [one_div, Real.log_inv]
   ring
 
 /-- Core 1D second-derivative sign-change helper: if `φ` is continuous on `[0, 1]`,
@@ -2964,37 +3313,37 @@ lemma gr3b_affine_sign_nonpos {φ φ' : ℝ → ℝ}
   have hconv_rule : ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 →
       MonotoneOn φ' (Set.Ioo a b) → φ a ≤ 0 → φ b ≤ 0 →
       ∀ s ∈ Set.Icc a b, φ s ≤ 0 := by
-    intro a b _ha hab _hb hmono hfa hfb s hs
+    intro a b ha hab hb hmono hfa hfb s hs
     rcases eq_or_lt_of_le hs.1 with rfl | hsa
     · exact hfa
     rcases eq_or_lt_of_le hs.2 with rfl | hsb
     · exact hfb
     rcases le_or_gt 0 (φ' s) with hpos | hneg
     · have hmono_phi : MonotoneOn φ (Set.Icc s b) := by
-        refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc s b)
-          (hcont.mono (fun w hw => ⟨by linarith [hw.1], by linarith [hw.2]⟩))
-          (fun w hw => (hderiv w ⟨by linarith [(interior_subset hw).1],
-            by linarith [(interior_subset hw).2]⟩).hasDerivWithinAt) ?_
+        refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := φ') (convex_Icc s b)
+          (hcont.mono (fun w hw => ⟨by linarith [ha, hsa, hw.1], by linarith [hb, hw.2]⟩))
+          (fun w hw => (hderiv w ⟨by linarith [ha, hsa, (interior_subset hw).1],
+            by linarith [hb, (interior_subset hw).2]⟩).hasDerivWithinAt) ?_
         intro w hw
         have hw_mem : w ∈ Set.Ioo s b := by simpa [interior_Icc] using hw
-        exact hpos.trans (hmono ⟨hsa, hsb⟩ ⟨by linarith [hw_mem.1], hw_mem.2⟩ hw_mem.1.le)
+        exact hpos.trans (hmono ⟨hsa, hsb⟩ ⟨by linarith [hsa, hw_mem.1], hw_mem.2⟩ hw_mem.1.le)
       exact (hmono_phi ⟨le_rfl, hsb.le⟩ ⟨hsb.le, le_rfl⟩ hsb.le).trans hfb
     · have hanti_phi : AntitoneOn φ (Set.Icc a s) := by
-        refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc a s)
-          (hcont.mono (fun w hw => ⟨by linarith [hw.1], by linarith [hw.2]⟩))
-          (fun w hw => (hderiv w ⟨by linarith [(interior_subset hw).1],
-            by linarith [(interior_subset hw).2]⟩).hasDerivWithinAt) ?_
+        refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := φ') (convex_Icc a s)
+          (hcont.mono (fun w hw => ⟨by linarith [ha, hw.1], by linarith [hb, hsb, hw.2]⟩))
+          (fun w hw => (hderiv w ⟨by linarith [ha, (interior_subset hw).1],
+            by linarith [hb, hsb, (interior_subset hw).2]⟩).hasDerivWithinAt) ?_
         intro w hw
         have hw_mem : w ∈ Set.Ioo a s := by simpa [interior_Icc] using hw
-        exact (hmono ⟨hw_mem.1, by linarith [hw_mem.2]⟩ ⟨hsa, hsb⟩ hw_mem.2.le).trans hneg.le
-      exact (hanti_phi ⟨hsa.le, le_rfl⟩ ⟨le_rfl, hsa.le⟩ hsa.le).trans hfa
+        exact (hmono ⟨hw_mem.1, by linarith [hsb, hw_mem.2]⟩ ⟨hsa, hsb⟩ hw_mem.2.le).trans hneg.le
+      exact (hanti_phi ⟨le_rfl, hsa.le⟩ ⟨hsa.le, le_rfl⟩ hsa.le).trans hfa
   have hconc_left : ∀ a : ℝ, 0 ≤ a → a < 1 / 2 →
       (∀ w ∈ Set.Ioo a (1 / 2), 0 ≤ φ' w) → ∀ s ∈ Set.Icc a (1 / 2), φ s ≤ 0 := by
-    intro a _ha ha12 hnonneg s hs
+    intro a ha ha12 hnonneg s hs
     have hmono_phi : MonotoneOn φ (Set.Icc a (1 / 2)) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc a (1 / 2))
-        (hcont.mono (fun w hw => ⟨by linarith [hw.1], by linarith [hw.2]⟩))
-        (fun w hw => (hderiv w ⟨by linarith [(interior_subset hw).1],
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := φ') (convex_Icc a (1 / 2))
+        (hcont.mono (fun w hw => ⟨by linarith [ha, hw.1], by linarith [hw.2]⟩))
+        (fun w hw => (hderiv w ⟨by linarith [ha, (interior_subset hw).1],
           by linarith [(interior_subset hw).2]⟩).hasDerivWithinAt) ?_
       intro w hw
       have hw_mem : w ∈ Set.Ioo a (1 / 2) := by simpa [interior_Icc] using hw
@@ -3003,12 +3352,12 @@ lemma gr3b_affine_sign_nonpos {φ φ' : ℝ → ℝ}
     linarith [hhalf]
   have hconc_right : ∀ b : ℝ, 1 / 2 < b → b ≤ 1 →
       (∀ w ∈ Set.Ioo (1 / 2) b, φ' w ≤ 0) → ∀ s ∈ Set.Icc (1 / 2) b, φ s ≤ 0 := by
-    intro b h12b _hb hnonpos s hs
+    intro b h12b hb hnonpos s hs
     have hanti_phi : AntitoneOn φ (Set.Icc (1 / 2) b) := by
-      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc (1 / 2) b)
-        (hcont.mono (fun w hw => ⟨by linarith [hw.1], by linarith [hw.2]⟩))
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := φ') (convex_Icc (1 / 2) b)
+        (hcont.mono (fun w hw => ⟨by linarith [hw.1], by linarith [hb, hw.2]⟩))
         (fun w hw => (hderiv w ⟨by linarith [(interior_subset hw).1],
-          by linarith [(interior_subset hw).2]⟩).hasDerivWithinAt) ?_
+          by linarith [hb, (interior_subset hw).2]⟩).hasDerivWithinAt) ?_
       intro w hw
       have hw_mem : w ∈ Set.Ioo (1 / 2) b := by simpa [interior_Icc] using hw
       exact hnonpos w hw_mem
@@ -3093,7 +3442,7 @@ lemma mul_log_continuousOn_Ici : ContinuousOn (fun t : ℝ => t * Real.log t) (S
     refine ⟨delta, hdelta_pos, ?_⟩
     intro t ht_mem ht_dist
     have ht0 : 0 ≤ t := ht_mem
-    rw [Real.dist_eq, sub_zero, zero_mul, sub_zero] at ht_dist ⊢
+    rw [Real.dist_eq, sub_zero] at ht_dist; rw [Real.dist_eq, zero_mul, sub_zero]
     rcases eq_or_lt_of_le ht0 with rfl | ht_pos
     · simpa using heps
     · have ht_lt1 : t < 1 := by
@@ -3205,23 +3554,23 @@ lemma grAtomInfo_hasDerivAt {q s : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
   have h1q : 0 < 1 - q := sub_pos.mpr hq1
   have hm_pos : 0 < (1 - q) * (1 - s) + q * s := by positivity
   have d_1ms : HasDerivAt (fun t : ℝ => 1 - t) (-1) s :=
-    ((hasDerivAt_id s).const_sub 1).congr_deriv (by ring)
+    ((hasDerivAt_id' s).const_sub 1).congr_deriv (by ring)
   have d_t1 : HasDerivAt (fun t : ℝ => (1 - t) * Real.log (1 - t))
       (-(Real.log (1 - s) + 1)) s := by
     have hlog := d_1ms.log h1s.ne'
     exact (d_1ms.fun_mul hlog).congr_deriv (by field_simp [h1s.ne']; ring)
   have d_t2 : HasDerivAt (fun t : ℝ => t * Real.log t) (Real.log s + 1) s := by
-    have hlog := (hasDerivAt_id s).log hs0.ne'
-    exact ((hasDerivAt_id s).fun_mul hlog).congr_deriv (by field_simp [hs0.ne']; ring)
+    have hlog := (hasDerivAt_id' s).log hs0.ne'
+    exact ((hasDerivAt_id' s).fun_mul hlog).congr_deriv (by field_simp [hs0.ne']; ring)
   have d_m : HasDerivAt (fun t : ℝ => (1 - q) * (1 - t) + q * t) (2 * q - 1) s := by
-    have h1 := ((hasDerivAt_id s).const_sub 1).const_mul (1 - q)
-    have h2 := (hasDerivAt_id s).const_mul q
+    have h1 := ((hasDerivAt_id' s).const_sub 1).const_mul (1 - q)
+    have h2 := (hasDerivAt_id' s).const_mul q
     exact (h1.fun_add h2).congr_deriv (by ring)
   have d_t3 : HasDerivAt (fun t : ℝ =>
       ((1 - q) * (1 - t) + q * t) * Real.log ((1 - q) * (1 - t) + q * t))
       ((2 * q - 1) * Real.log ((1 - q) * (1 - s) + q * s) + (2 * q - 1)) s := by
     have hlog := d_m.log hm_pos.ne'
-    exact (d_m.fun_mul hlog).congr_deriv (by field_simp [hm_pos.ne']; ring)
+    exact (d_m.fun_mul hlog).congr_deriv (by field_simp [hm_pos.ne'])
   have dg : HasDerivAt g (grAtomDeriv q s) s := by
     have hcomb := ((d_t1.const_mul (1 - q)).fun_add (d_t2.const_mul q)).fun_sub d_t3
     refine hcomb.congr_deriv ?_
@@ -3239,13 +3588,13 @@ lemma grAtomDeriv_hasDerivAt {q s : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
   have h1q : 0 < 1 - q := sub_pos.mpr hq1
   have hm_pos : 0 < (1 - q) * (1 - s) + q * s := by positivity
   have d_1ms : HasDerivAt (fun t : ℝ => 1 - t) (-1) s :=
-    ((hasDerivAt_id s).const_sub 1).congr_deriv (by ring)
+    ((hasDerivAt_id' s).const_sub 1).congr_deriv (by ring)
   have d_m : HasDerivAt (fun t : ℝ => (1 - q) * (1 - t) + q * t) (2 * q - 1) s := by
-    have h1 := ((hasDerivAt_id s).const_sub 1).const_mul (1 - q)
-    have h2 := (hasDerivAt_id s).const_mul q
+    have h1 := ((hasDerivAt_id' s).const_sub 1).const_mul (1 - q)
+    have h2 := (hasDerivAt_id' s).const_mul q
     exact (h1.fun_add h2).congr_deriv (by ring)
   have d1 := (d_1ms.log h1s.ne').const_mul (-(1 - q))
-  have d2 := ((hasDerivAt_id s).log hs0.ne').const_mul q
+  have d2 := ((hasDerivAt_id' s).log hs0.ne').const_mul q
   have d3 := (d_m.log hm_pos.ne').const_mul (2 * q - 1)
   have hcomb := (d1.fun_add d2).fun_sub d3
   refine hcomb.congr_deriv ?_
@@ -3264,7 +3613,7 @@ lemma grAtomInfo_at_half (q : ℝ) : grAtomInfo (1 - 1 / 2) (1 / 2) q = 0 := by
   have h1 : (1 : ℝ) - 1 / 2 = 1 / 2 := by ring
   have h2 : (1 - q) * (1 / 2 : ℝ) + q * (1 / 2) = 1 / 2 := by ring
   rw [h1, h2]
-  simp [div_self (by norm_num : (1 / 2 : ℝ) ≠ 0)]
+  norm_num
 
 /-- Ratio profiles `F_0 = f(1-x)/f(1-p)` and `F_1 = f(x)/f(p)` for `GR3b`. -/
 noncomputable def grF0 (x p : ℝ) : ℝ :=
@@ -3282,15 +3631,15 @@ lemma neg_log_one_sub_div_mono {p x : ℝ} (hp0 : 0 < p) (hpx : p ≤ x) (hx1 : 
   have h1x : 0 < 1 - x := by linarith
   let eta : ℝ → ℝ := fun t => -p * Real.log (1 - t) + t * Real.log (1 - p)
   have heta_mono : MonotoneOn eta (Set.Icc p x) := by
-    refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc p x) ?_ ?_ ?_
+    refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun t : ℝ => -p * (-1 / (1 - t)) + Real.log (1 - p)) (convex_Icc p x) ?_ ?_ ?_
     · refine ((continuousOn_const.mul (ContinuousOn.log (continuous_const.sub continuous_id).continuousOn
         (fun t ht => (by linarith [ht.2, hx1] : 0 < 1 - t).ne'))).add
           (continuousOn_id.mul continuousOn_const))
     · intro t ht
       have ht_int : t ∈ Set.Ioo p x := by simpa [interior_Icc] using ht
       have h1t : 0 < 1 - t := by linarith [ht_int.2, hx1]
-      have d1 := (((hasDerivAt_id t).const_sub 1).congr_deriv (by ring) |>.log h1t.ne').const_mul (-p)
-      have d2 := (hasDerivAt_id t).mul_const (Real.log (1 - p))
+      have d1 := (((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring) |>.log h1t.ne').const_mul (-p)
+      have d2 := (hasDerivAt_id' t).mul_const (Real.log (1 - p))
       exact ((d1.fun_add d2).congr_deriv (by field_simp [h1t.ne']; ring)).hasDerivWithinAt
     · intro t ht
       have ht_int : t ∈ Set.Ioo p x := by simpa [interior_Icc] using ht
@@ -3332,7 +3681,8 @@ lemma grF_sandwich_mid {x p : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hp0 : 0 < p) (hp
       rwa [div_le_div_iff₀ hb0 ha0] at hm0
     have h0 : a * (1 - a) / (b * (1 - b)) ≤ grF0 a b := by
       unfold grF0
-      rw [div_le_div_iff₀ (mul_pos hb0 h1b) (mul_pos h1b hlog1b_pos)]
+      have hden_pos : 0 < -(1 - b) * Real.log (1 - b) := by nlinarith [h1b, hlog1b_pos]
+      rw [div_le_div_iff₀ (mul_pos hb0 h1b) hden_pos]
       have hmul := mul_le_mul_of_nonneg_right hm0' (mul_nonneg h1a.le h1b.le)
       linarith
     have hm1 := neg_log_one_sub_div_mono h1a (by linarith : 1 - a ≤ 1 - b) (by linarith)
@@ -3343,7 +3693,8 @@ lemma grF_sandwich_mid {x p : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hp0 : 0 < p) (hp
       rwa [div_le_div_iff₀ h1a h1b] at hm1
     have h1 : grF1 a b ≤ a * (1 - a) / (b * (1 - b)) := by
       unfold grF1
-      rw [div_le_div_iff₀ (mul_pos hb0 hlogb_pos) (mul_pos hb0 h1b)]
+      have hden_pos : 0 < -b * Real.log b := by nlinarith [hb0, hlogb_pos]
+      rw [div_le_div_iff₀ hden_pos (mul_pos hb0 h1b)]
       have hmul := mul_le_mul_of_nonneg_right hm1' (mul_nonneg ha0.le hb0.le)
       linarith
     exact ⟨h0, h1⟩
@@ -3355,8 +3706,8 @@ lemma grF_sandwich_mid {x p : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hp0 : 0 < p) (hp
       have hinv : p * (1 - p) / (x * (1 - x)) ≤ grF0 p x := h0
       have hrp : 0 < grF0 p x := by
         unfold grF0
-        have := neg_pos.mpr (Real.log_neg h1x (by linarith))
-        positivity
+        have hlog1x_pos : 0 < -Real.log (1 - x) := neg_pos.mpr (Real.log_neg h1x (by linarith))
+        exact div_pos (by nlinarith [h1p, hlog1p_pos]) (by nlinarith [h1x, hlog1x_pos])
       have hmid_pos : 0 < p * (1 - p) / (x * (1 - x)) := by positivity
       have hrecip := one_div_le_one_div_of_le hmid_pos hinv
       have h1d1 : 1 / (p * (1 - p) / (x * (1 - x))) = x * (1 - x) / (p * (1 - p)) := by
@@ -3369,7 +3720,7 @@ lemma grF_sandwich_mid {x p : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hp0 : 0 < p) (hp
     have h1_inv : x * (1 - x) / (p * (1 - p)) ≤ grF1 x p := by
       have hinv : grF1 p x ≤ p * (1 - p) / (x * (1 - x)) := h1
       have hlogx_pos : 0 < -Real.log x := neg_pos.mpr (Real.log_neg hx0 hx1)
-      have hrp : 0 < grF1 p x := by unfold grF1; positivity
+      have hrp : 0 < grF1 p x := by unfold grF1; exact div_pos (by nlinarith [hp0, hlogp_pos]) (by nlinarith [hx0, hlogx_pos])
       have hrecip := one_div_le_one_div_of_le hrp hinv
       have h1d1 : 1 / (p * (1 - p) / (x * (1 - x))) = x * (1 - x) / (p * (1 - p)) := by
         field_simp [hx0.ne', h1x.ne', hp0.ne', h1p.ne']
@@ -3391,8 +3742,7 @@ lemma gr3b_linear_sign_split {φ' D : ℝ → ℝ} (A B : ℝ)
         (1 / 2 ≤ s0 ∧ AntitoneOn φ' (Set.Ioo 0 s0) ∧ MonotoneOn φ' (Set.Ioo s0 1) ∧
           (∀ s ∈ Set.Ioo 0 s0, φ' s0 ≤ φ' s))) := by
   have hcont_sub : ∀ u v : ℝ, 0 < u → u ≤ v → v < 1 → ContinuousOn φ' (Set.Icc u v) := by
-    intro u v hu _huv hv
-    intro t ht
+    intro u v hu _huv hv t ht
     exact (hderiv2 t ⟨lt_of_lt_of_le hu ht.1, lt_of_le_of_lt ht.2 hv⟩).continuousAt.continuousWithinAt
   by_cases hA : A ≤ 0
   · by_cases hB : B ≤ 0
@@ -3537,7 +3887,7 @@ lemma gr3b_atom_unit_ineq {x p M c_sgn s : ℝ}
         (-(1 - p) * Real.log (1 - p)) * (c_sgn * (grF0 x p - M)) := by
       rw [h0x, h0p]
       unfold grF0
-      field_simp [hfp.ne']
+      field_simp [h1p.ne', (Real.log_neg h1p (by linarith)).ne]
       ring
     rw [hid]
     exact mul_nonpos_of_nonneg_of_nonpos hfp.le hend0
@@ -3555,7 +3905,7 @@ lemma gr3b_atom_unit_ineq {x p M c_sgn s : ℝ}
         (-p * Real.log p) * (c_sgn * (grF1 x p - M)) := by
       rw [h1x', h1p']
       unfold grF1
-      field_simp [hfp.ne']
+      field_simp [hp0.ne', (Real.log_neg hp0 hp1).ne]
       ring
     rw [hid]
     exact mul_nonpos_of_nonneg_of_nonpos hfp.le hend1
@@ -3573,14 +3923,18 @@ lemma gr3b_atom_unit_ineq {x p M c_sgn s : ℝ}
     t * (1 - t) * (((1 - x) * (1 - t) + x * t) * ((1 - p) * (1 - t) + p * t))
   have hD_pos : ∀ t ∈ Set.Ioo (0 : ℝ) 1, 0 < D t := by
     intro t ht
+    have ht0 : 0 < t := ht.1
     have h1t : 0 < 1 - t := sub_pos.mpr ht.2
+    have h1x : 0 < 1 - x := sub_pos.mpr hx1
     have hmx : 0 < (1 - x) * (1 - t) + x * t := by positivity
     have hmp : 0 < (1 - p) * (1 - t) + p * t := by positivity
     dsimp [D]; positivity
   have hderiv2 : ∀ t ∈ Set.Ioo (0 : ℝ) 1,
       HasDerivAt φ' ((A * (1 - t) + B * t) / D t) t := by
     intro t ht
+    have ht0 : 0 < t := ht.1
     have h1t : 0 < 1 - t := sub_pos.mpr ht.2
+    have h1x : 0 < 1 - x := sub_pos.mpr hx1
     have hmx : 0 < (1 - x) * (1 - t) + x * t := by positivity
     have hmp : 0 < (1 - p) * (1 - t) + p * t := by positivity
     have hcomb := ((grAtomDeriv_hasDerivAt hx0 hx1 ht.1 ht.2).fun_sub
@@ -4151,7 +4505,7 @@ lemma gr_kl_mix_le_binKL {m : ℕ} (W : BinChannel m) {p x : ℝ}
         (1 - x) * W.w0 z * Real.log ((1 - x) / (1 - p)) + x * W.w1 z * Real.log (x / p) := by
       rw [Fin.sum_univ_two]
       dsimp [a, b]
-      rw [umt_ite_pos rfl, umt_ite_neg one_ne_zero, umt_ite_pos rfl, umt_ite_neg one_ne_zero]
+      simp only [umt_ite_pos rfl, umt_ite_neg one_ne_zero]
       have h0 : (1 - x) * W.w0 z * Real.log (((1 - x) * W.w0 z) / ((1 - p) * W.w0 z)) =
           (1 - x) * W.w0 z * Real.log ((1 - x) / (1 - p)) := by
         rcases eq_or_lt_of_le (W.w0_nonneg z) with hz0 | hz0_pos
@@ -4219,7 +4573,7 @@ lemma gr_kl_mix_conv {m : ℕ} (V W : BinChannel m) {x : ℝ} (hx0 : 0 ≤ x) (h
         (1 - x) * (V.w0 z * Real.log (V.w0 z / W.w0 z)) +
           x * (V.w1 z * Real.log (V.w1 z / W.w1 z)) := by
       rw [Fin.sum_univ_two]; dsimp [a, b]
-      rw [umt_ite_pos rfl, umt_ite_neg one_ne_zero, umt_ite_pos rfl, umt_ite_neg one_ne_zero]
+      simp only [umt_ite_pos rfl, umt_ite_neg one_ne_zero]
       have h0 : (1 - x) * V.w0 z * Real.log (((1 - x) * V.w0 z) / ((1 - x) * W.w0 z)) =
           (1 - x) * (V.w0 z * Real.log (V.w0 z / W.w0 z)) := by
         rcases eq_or_lt_of_le (sub_nonneg.mpr hx1) with h1x0 | h1x_pos
@@ -4495,7 +4849,7 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
             have hmp_pos : 0 < W.mix p z := by
               dsimp [BinChannel.mix]
               linarith [mul_pos (sub_pos.mpr hp1) hz0_pos, mul_nonneg hp0.le (W.w1_nonneg z)]
-            rw [umt_ite_neg hz0_pos.ne', umt_ite_neg hz0_pos.ne', umt_ite_neg hmx_pos.ne']
+            simp only [umt_ite_neg hz0_pos.ne', umt_ite_neg hmx_pos.ne']
             have hlog_eq : Real.log (W.w0 z / W.mix x z) =
                 Real.log (W.w0 z / W.mix p z) - Real.log (W.mix x z / W.mix p z) := by
               have hid : W.w0 z / W.mix x z = (W.w0 z / W.mix p z) / (W.mix x z / W.mix p z) := by
@@ -4519,7 +4873,7 @@ lemma gr3_of_comparability {m : ℕ} (W V : BinChannel m) {p x c_i L_b D_star c_
             have hmp_pos : 0 < W.mix p z := by
               dsimp [BinChannel.mix]
               linarith [mul_pos hp0 hz1_pos, mul_nonneg (sub_pos.mpr hp1).le (W.w0_nonneg z)]
-            rw [umt_ite_neg hz1_pos.ne', umt_ite_neg hz1_pos.ne', umt_ite_neg hmx_pos.ne']
+            simp only [umt_ite_neg hz1_pos.ne', umt_ite_neg hmx_pos.ne']
             have hlog_eq : Real.log (W.w1 z / W.mix x z) =
                 Real.log (W.w1 z / W.mix p z) - Real.log (W.mix x z / W.mix p z) := by
               have hid : W.w1 z / W.mix x z = (W.w1 z / W.mix p z) / (W.mix x z / W.mix p z) := by
@@ -4675,14 +5029,14 @@ lemma exp_sub_one_sub_le_sq_mul_exp_abs (u : ℝ) :
     let g' : ℝ → ℝ := fun t => (t ^ 2 + 2 * t - 1) * Real.exp t + 1
     let g'' : ℝ → ℝ := fun t => (t ^ 2 + 4 * t + 1) * Real.exp t
     have hg_deriv : ∀ t : ℝ, HasDerivAt g (g' t) t := fun t => by
-      have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+      have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
       have d1 : HasDerivAt (fun s : ℝ => s ^ 2 * Real.exp s) ((2 * t) * Real.exp t + t ^ 2 * Real.exp t) t :=
         (hasDerivAt_pow 2 t).fun_mul (Real.hasDerivAt_exp t)
       have hcomb := (((d1.fun_sub (Real.hasDerivAt_exp t)).fun_add (hasDerivAt_const t (1 : ℝ))).fun_add hid_t)
       refine hcomb.congr_deriv ?_
       dsimp [g']; ring
     have hg'_deriv : ∀ t : ℝ, HasDerivAt g' (g'' t) t := fun t => by
-      have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+      have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
       have dpoly : HasDerivAt (fun s : ℝ => s ^ 2 + 2 * s - 1) (2 * t + 2) t := by
         have h := ((hasDerivAt_pow 2 t).fun_add (hid_t.const_mul 2)).fun_sub (hasDerivAt_const t (1 : ℝ))
         refine h.congr_deriv ?_; ring
@@ -5348,7 +5702,7 @@ theorem gr3_exchange_stability_at_three_fourths {m : ℕ}
       · have hVz := hac1 z hz1.symm
         rw [← hz1, hVz, sub_self, zero_mul, zero_mul, zero_mul, add_zero]
       · dsimp [rem, X_i]
-        rw [umt_ite_neg hz1_pos.ne', umt_ite_neg hz1_pos.ne']
+        simp only [umt_ite_neg hz1_pos.ne']
         ring
     have hs1_bound : x * |∑ z : Fin m, (V.w1 z - W.w1 z) *
           (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix x z) - c_i * Real.log (W.w1 z / W.mix p z))| ≤
@@ -5681,7 +6035,7 @@ noncomputable def gr4a_testChannel (s : ℝ) (hs : 1 ≤ s) : BinChannel 2 where
 lemma grF_eq_one_add_mul_log {t : ℝ} (ht : 0 < t) :
     grF t = (1 + t) * Real.log (1 + t) - t * Real.log t := by
   unfold grF grU grL grL_fn
-  rw [umt_ite_neg ht.ne', umt_ite_neg ht.ne']
+  simp only [umt_ite_neg ht.ne']
   have hid : 1 + 1 / t = (1 + t) / t := by field_simp [ht.ne']
   rw [hid, Real.log_div (by linarith) ht.ne']
   ring
@@ -6155,10 +6509,10 @@ theorem gr1_sharp_two_read_three_fourths_factor :
           have hc : Continuous (fun t : ℝ => -(t * Real.log t)) := Real.continuous_mul_log.neg
           exact hc.continuousOn.congr (fun t _ => by ring)
         have hmono : MonotoneOn (fun t : ℝ => -t * Real.log t) (Set.Icc p d0) := by
-          refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc p d0) hcont ?_ ?_
+          refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun t : ℝ => -(Real.log t + 1)) (convex_Icc p d0) hcont ?_ ?_
           · intro t ht
             have ht_pos : 0 < t := lt_of_lt_of_le hp0 (interior_subset ht).1
-            have hd := ((hasDerivAt_id t).neg.fun_mul (Real.hasDerivAt_log ht_pos.ne')).congr_deriv
+            have hd := ((hasDerivAt_id' t).neg.fun_mul (Real.hasDerivAt_log ht_pos.ne')).congr_deriv
               (by field_simp [ht_pos.ne']; ring)
             exact hd.hasDerivWithinAt
           · intro t ht
@@ -6384,10 +6738,252 @@ def gr5ChainOK : List (ℚ × ℚ × ℚ × ℚ) → Bool
   | [] => false
   | x :: rest => decide (x.1 = 1 / 512) && decide (x.1 < x.2.1) && gr5ChainGo x.2.1 rest
 
+def gr5QrExpLo (x : QR) : ℕ → QR
+  | 0 => QR.ofNat 1
+  | M + 1 => (gr5QrExpLo x M).add ((x.pow (M + 1)).div (QR.ofNat (Nat.factorial (M + 1))))
+
+@[simp] lemma gr5QrExpLo_toRat (x : QR) (M : ℕ) :
+    (gr5QrExpLo x M).toRat = gr5RatExpLo x.toRat M := by
+  unfold gr5RatExpLo
+  induction M with
+  | zero => simp [gr5QrExpLo]
+  | succ k ih =>
+    simp only [gr5QrExpLo, Finset.sum_range_succ, QR.add_toRat, QR.div_toRat,
+      QR.pow_toRat, QR.ofNat_toRat]
+    rw [ih]
+
+def gr5QrLog2Lo : QR := qrLogGeOneLo (QR.ofNat 2) 8
+def gr5QrLog2Hi : QR := qrLogGeOneHi (QR.ofNat 2) 8
+
+@[simp] lemma gr5QrLog2Lo_toRat : gr5QrLog2Lo.toRat = gr5RatLog2Lo := by
+  simp [gr5QrLog2Lo, gr5RatLog2Lo]
+
+@[simp] lemma gr5QrLog2Hi_toRat : gr5QrLog2Hi.toRat = gr5RatLog2Hi := by
+  simp [gr5QrLog2Hi, gr5RatLog2Hi]
+
+def qrLogBinPowLo : ℕ → QR → ℕ → QR
+  | 0, q, N => qrLogGeOneLo q N
+  | k + 1, q, N =>
+    if (QR.ofNat 2).ble q then gr5QrLog2Lo.add (qrLogBinPowLo k (q.div (QR.ofNat 2)) N)
+    else qrLogGeOneLo q N
+
+def qrLogBinPowHi : ℕ → QR → ℕ → QR
+  | 0, q, N => qrLogGeOneHi q N
+  | k + 1, q, N =>
+    if (QR.ofNat 2).ble q then gr5QrLog2Hi.add (qrLogBinPowHi k (q.div (QR.ofNat 2)) N)
+    else qrLogGeOneHi q N
+
+@[simp] lemma qrLogBinPowLo_toRat (k : ℕ) (q : QR) (N : ℕ) :
+    (qrLogBinPowLo k q N).toRat = ratLogBinPowLo k q.toRat N := by
+  induction k generalizing q with
+  | zero => simp [qrLogBinPowLo, ratLogBinPowLo]
+  | succ k ih =>
+    unfold qrLogBinPowLo ratLogBinPowLo
+    rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_ofNat]
+    split_ifs with h1 h2
+    · simp only [QR.add_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_ofNat, gr5QrLog2Lo_toRat, ih]
+    · exact absurd (of_decide_eq_true h1) h2
+    · exact absurd h2 (of_decide_eq_false h1)
+    · exact qrLogGeOneLo_toRat q N
+
+@[simp] lemma qrLogBinPowHi_toRat (k : ℕ) (q : QR) (N : ℕ) :
+    (qrLogBinPowHi k q N).toRat = ratLogBinPowHi k q.toRat N := by
+  induction k generalizing q with
+  | zero => simp [qrLogBinPowHi, ratLogBinPowHi]
+  | succ k ih =>
+    unfold qrLogBinPowHi ratLogBinPowHi
+    rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_ofNat]
+    split_ifs with h1 h2
+    · simp only [QR.add_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_ofNat, gr5QrLog2Hi_toRat, ih]
+    · exact absurd (of_decide_eq_true h1) h2
+    · exact absurd h2 (of_decide_eq_false h1)
+    · exact qrLogGeOneHi_toRat q N
+
+def qrLogBinLo (q : QR) (N : ℕ) : QR :=
+  if (QR.ofNat 1).ble q then qrLogBinPowLo 12 q N
+  else (qrLogBinPowHi 12 ((QR.ofNat 1).div q) N).neg
+
+def qrLogBinHi (q : QR) (N : ℕ) : QR :=
+  if (QR.ofNat 1).ble q then qrLogBinPowHi 12 q N
+  else (qrLogBinPowLo 12 ((QR.ofNat 1).div q) N).neg
+
+@[simp] lemma qrLogBinLo_toRat (q : QR) (N : ℕ) :
+    (qrLogBinLo q N).toRat = ratLogBinLo q.toRat N := by
+  unfold qrLogBinLo ratLogBinLo
+  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one]
+  split_ifs with h1 h2
+  · exact qrLogBinPowLo_toRat 12 q N
+  · exact absurd (of_decide_eq_true h1) h2
+  · exact absurd h2 (of_decide_eq_false h1)
+  · simp only [QR.neg_toRat, qrLogBinPowHi_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
+
+@[simp] lemma qrLogBinHi_toRat (q : QR) (N : ℕ) :
+    (qrLogBinHi q N).toRat = ratLogBinHi q.toRat N := by
+  unfold qrLogBinHi ratLogBinHi
+  rw [QR.ble_eq, QR.ofNat_toRat, Nat.cast_one]
+  split_ifs with h1 h2
+  · exact qrLogBinPowHi_toRat 12 q N
+  · exact absurd (of_decide_eq_true h1) h2
+  · exact absurd h2 (of_decide_eq_false h1)
+  · simp only [QR.neg_toRat, qrLogBinPowLo_toRat, QR.div_toRat, QR.ofNat_toRat, Nat.cast_one]
+
+def gr5Intervals_qr : List (QR × QR × QR × QR) :=
+  [
+    (⟨1, 511⟩, ⟨3, 1023⟩, ⟨197, 199⟩, ⟨1963, 1999⟩),
+    (⟨3, 1023⟩, ⟨9, 2047⟩, ⟨1963, 1999⟩, ⟨122, 124⟩),
+    (⟨9, 2047⟩, ⟨13, 2047⟩, ⟨122, 124⟩, ⟨1941, 1999⟩),
+    (⟨13, 2047⟩, ⟨9, 1023⟩, ⟨1941, 1999⟩, ⟨241, 249⟩),
+    (⟨9, 1023⟩, ⟨3, 255⟩, ⟨241, 249⟩, ⟨957, 999⟩),
+    (⟨3, 255⟩, ⟨1, 63⟩, ⟨957, 999⟩, ⟨949, 999⟩),
+    (⟨1, 63⟩, ⟨5, 255⟩, ⟨949, 999⟩, ⟨941, 999⟩),
+    (⟨5, 255⟩, ⟨49, 2047⟩, ⟨941, 999⟩, ⟨933, 999⟩),
+    (⟨49, 2047⟩, ⟨59, 2047⟩, ⟨933, 999⟩, ⟨1849, 1999⟩),
+    (⟨59, 2047⟩, ⟨69, 2047⟩, ⟨1849, 1999⟩, ⟨1833, 1999⟩),
+    (⟨69, 2047⟩, ⟨5, 127⟩, ⟨1833, 1999⟩, ⟨227, 249⟩),
+    (⟨5, 127⟩, ⟨23, 511⟩, ⟨227, 249⟩, ⟨899, 999⟩),
+    (⟨23, 511⟩, ⟨51, 1023⟩, ⟨899, 999⟩, ⟨1783, 1999⟩),
+    (⟨51, 1023⟩, ⟨57, 1023⟩, ⟨1783, 1999⟩, ⟨883, 999⟩),
+    (⟨57, 1023⟩, ⟨63, 1023⟩, ⟨883, 999⟩, ⟨1749, 1999⟩),
+    (⟨63, 1023⟩, ⟨139, 2047⟩, ⟨1749, 1999⟩, ⟨1731, 1999⟩),
+    (⟨139, 2047⟩, ⟨19, 255⟩, ⟨1731, 1999⟩, ⟨1713, 1999⟩),
+    (⟨19, 255⟩, ⟨83, 1023⟩, ⟨1713, 1999⟩, ⟨847, 999⟩),
+    (⟨83, 1023⟩, ⟨177, 2047⟩, ⟨847, 999⟩, ⟨1679, 1999⟩),
+    (⟨177, 2047⟩, ⟨47, 511⟩, ⟨1679, 1999⟩, ⟨104, 124⟩),
+    (⟨47, 511⟩, ⟨25, 255⟩, ⟨104, 124⟩, ⟨103, 124⟩),
+    (⟨25, 255⟩, ⟨53, 511⟩, ⟨103, 124⟩, ⟨102, 124⟩),
+    (⟨53, 511⟩, ⟨223, 2047⟩, ⟨102, 124⟩, ⟨1617, 1999⟩),
+    (⟨223, 2047⟩, ⟨235, 2047⟩, ⟨1617, 1999⟩, ⟨1601, 1999⟩),
+    (⟨235, 2047⟩, ⟨125, 1023⟩, ⟨1601, 1999⟩, ⟨1581, 1999⟩),
+    (⟨125, 1023⟩, ⟨261, 2047⟩, ⟨1581, 1999⟩, ⟨783, 999⟩),
+    (⟨261, 2047⟩, ⟨17, 127⟩, ⟨783, 999⟩, ⟨1551, 1999⟩),
+    (⟨17, 127⟩, ⟨71, 511⟩, ⟨1551, 1999⟩, ⟨307, 399⟩),
+    (⟨71, 511⟩, ⟨297, 2047⟩, ⟨307, 399⟩, ⟨1517, 1999⟩),
+    (⟨297, 2047⟩, ⟨311, 2047⟩, ⟨1517, 1999⟩, ⟨749, 999⟩),
+    (⟨311, 2047⟩, ⟨81, 511⟩, ⟨749, 999⟩, ⟨37, 49⟩),
+    (⟨81, 511⟩, ⟨339, 2047⟩, ⟨37, 49⟩, ⟨1459, 1999⟩),
+    (⟨339, 2047⟩, ⟨177, 1023⟩, ⟨1459, 1999⟩, ⟨719, 999⟩),
+    (⟨177, 1023⟩, ⟨185, 1023⟩, ⟨719, 999⟩, ⟨283, 399⟩),
+    (⟨185, 1023⟩, ⟨193, 1023⟩, ⟨283, 399⟩, ⟨87, 124⟩),
+    (⟨193, 1023⟩, ⟨101, 511⟩, ⟨87, 124⟩, ⟨683, 999⟩),
+    (⟨101, 511⟩, ⟨423, 2047⟩, ⟨683, 999⟩, ⟨669, 999⟩),
+    (⟨423, 2047⟩, ⟨221, 1023⟩, ⟨669, 999⟩, ⟨1309, 1999⟩),
+    (⟨221, 1023⟩, ⟨459, 2047⟩, ⟨1309, 1999⟩, ⟨1283, 1999⟩),
+    (⟨459, 2047⟩, ⟨479, 2047⟩, ⟨1283, 1999⟩, ⟨313, 499⟩),
+    (⟨479, 2047⟩, ⟨501, 2047⟩, ⟨313, 499⟩, ⟨1217, 1999⟩),
+    (⟨501, 2047⟩, ⟨261, 1023⟩, ⟨1217, 1999⟩, ⟨1183, 1999⟩),
+    (⟨261, 1023⟩, ⟨545, 2047⟩, ⟨1183, 1999⟩, ⟨229, 399⟩),
+    (⟨545, 2047⟩, ⟨569, 2047⟩, ⟨229, 399⟩, ⟨69, 124⟩),
+    (⟨569, 2047⟩, ⟨297, 1023⟩, ⟨69, 124⟩, ⟨53, 99⟩),
+    (⟨297, 1023⟩, ⟨619, 2047⟩, ⟨53, 99⟩, ⟨203, 399⟩),
+    (⟨619, 2047⟩, ⟨323, 1023⟩, ⟨203, 399⟩, ⟨193, 399⟩),
+    (⟨323, 1023⟩, ⟨675, 2047⟩, ⟨193, 399⟩, ⟨909, 1999⟩),
+    (⟨675, 2047⟩, ⟨351, 1023⟩, ⟨909, 1999⟩, ⟨171, 399⟩),
+    (⟨351, 1023⟩, ⟨183, 511⟩, ⟨171, 399⟩, ⟨99, 249⟩),
+    (⟨183, 511⟩, ⟨381, 1023⟩, ⟨99, 249⟩, ⟨727, 1999⟩),
+    (⟨381, 1023⟩, ⟨791, 2047⟩, ⟨727, 1999⟩, ⟨661, 1999⟩),
+    (⟨791, 2047⟩, ⟨823, 2047⟩, ⟨661, 1999⟩, ⟨117, 399⟩),
+    (⟨823, 2047⟩, ⟨427, 1023⟩, ⟨117, 399⟩, ⟨507, 1999⟩),
+    (⟨427, 1023⟩, ⟨221, 511⟩, ⟨507, 1999⟩, ⟨107, 499⟩),
+    (⟨221, 511⟩, ⟨915, 2047⟩, ⟨107, 499⟩, ⟨171, 999⟩),
+    (⟨915, 2047⟩, ⟨473, 1023⟩, ⟨171, 999⟩, ⟨63, 499⟩),
+    (⟨473, 1023⟩, ⟨489, 1023⟩, ⟨63, 499⟩, ⟨153, 1999⟩),
+    (⟨489, 1023⟩, ⟨63, 127⟩, ⟨153, 1999⟩, ⟨11, 399⟩),
+    (⟨63, 127⟩, ⟨1, 1⟩, ⟨11, 399⟩, ⟨0, 0⟩)
+  ]
+
+def gr5IntervalOK_qr (p0 p1 z0 z1 : QR) : Bool :=
+  let d := p1.sub p0
+  let abs_k := (z0.sub z1).div d
+  let a0_hi := qrLogBinHi ((QR.ofNat 1).div p0) 6
+  let a0_lo := qrLogBinLo ((QR.ofNat 1).div p0) 6
+  let a1_lo := qrLogBinLo ((QR.ofNat 1).div p1) 6
+  let a1_hi := qrLogBinHi ((QR.ofNat 1).div p1) 6
+  let v1_0 := z0.add ((QR.ofNat 1).div (a0_lo.mul (gr5QrExpLo ((QR.ofNat 1).sub (((QR.ofNat 1).sub z0).mul a0_hi)) 8)))
+  let v1_1 := z1.add ((QR.ofNat 1).div (a1_lo.mul (gr5QrExpLo ((QR.ofNat 1).sub (((QR.ofNat 1).sub z1).mul a1_hi)) 8)))
+  let e_u_hi := (QR.ofNat 1).div (gr5QrExpLo ((QR.ofNat 1).sub (((QR.ofNat 1).sub z1).mul a0_hi)) 8)
+  let inv_term := (QR.ofNat 0).max ((((QR.ofNat 1).div a1_lo).add z0).sub (QR.ofNat 1))
+  let M1 := (e_u_hi.div a1_lo).mul (((((QR.ofNat 2).mul abs_k).div p0)).add (inv_term.div (p0.mul p0)))
+  let ub1 := (v1_0.max v1_1).add (((M1.mul d).mul d).div (QR.ofNat 8))
+  let q0_lo := (((QR.ofNat 1).sub p0).neg).mul (qrLogBinHi ((QR.ofNat 1).sub p0) 6)
+  let q0_hi := (((QR.ofNat 1).sub p0).neg).mul (qrLogBinLo ((QR.ofNat 1).sub p0) 6)
+  let q1_lo := (((QR.ofNat 1).sub p1).neg).mul (qrLogBinHi ((QR.ofNat 1).sub p1) 6)
+  let q1_hi := (((QR.ofNat 1).sub p1).neg).mul (qrLogBinLo ((QR.ofNat 1).sub p1) 6)
+  let b0_lo := q0_lo.div p0
+  let b0_hi := q0_hi.div p0
+  let b1_lo := q1_lo.div p1
+  let b1_hi := q1_hi.div p1
+  let t0_lo := z0.mul b0_lo
+  let t1_lo := z1.mul b1_lo
+  let v2_0 := z0.add ((((QR.ofNat 1).div (gr5QrExpLo ((QR.ofNat 1).sub t0_lo) 8)).sub t0_lo).div q0_lo)
+  let v2_1 := z1.add ((((QR.ofNat 1).div (gr5QrExpLo ((QR.ofNat 1).sub t1_lo) 8)).sub t1_lo).div q1_lo)
+  let psi_p_abs := (QR.ofNat 0).max ((QR.ofNat 1).sub (z1.mul b1_lo))
+  let t_p_ub := (abs_k.mul b0_hi).add z0
+  let qp_ub := (QR.ofNat 1).add (qrLogBinHi ((QR.ofNat 1).sub p0) 6)
+  let M2 := (psi_p_abs.div q0_lo).mul (((QR.ofNat 2).mul abs_k).add (((((QR.ofNat 2).mul t_p_ub).mul qp_ub).div q0_lo)))
+  let ub2 := (v2_0.max v2_1).add (((M2.mul d).mul d).div (QR.ofNat 8))
+  (QR.mk 1 512).ble p0 && p0.blt p1 && p1.ble (QR.mk 1 2) &&
+    (QR.ofNat 0).ble z1 && z1.ble z0 && z0.ble (QR.ofNat 1) &&
+    (QR.ofNat 0).blt a0_lo && (QR.ofNat 0).blt a1_lo &&
+    (((QR.ofNat 1).sub z1).mul a0_hi).ble (QR.ofNat 1) && (((QR.ofNat 1).sub z1).mul a1_hi).ble (QR.ofNat 1) &&
+    (QR.ofNat 0).blt q0_lo && (QR.ofNat 0).blt q1_lo &&
+    (z0.mul b0_hi).ble (QR.ofNat 1) && (z1.mul b1_hi).ble (QR.ofNat 1) &&
+    ub1.ble (QR.mk 17 16) && ub2.ble (QR.mk 17 16)
+
+lemma gr5IntervalOK_qr_eq (p0 p1 z0 z1 : QR) :
+    gr5IntervalOK_qr p0 p1 z0 z1 = gr5IntervalOK p0.toRat p1.toRat z0.toRat z1.toRat := by
+  unfold gr5IntervalOK_qr gr5IntervalOK
+  simp only [QR.ble_eq, QR.blt_eq, QR.mk_toRat, QR.ofNat_toRat, QR.neg_toRat,
+    QR.add_toRat, QR.sub_toRat, QR.mul_toRat, QR.div_toRat, QR.max_toRat,
+    qrLogBinLo_toRat, qrLogBinHi_toRat, gr5QrExpLo_toRat]
+  norm_num
+  try rfl
+
+def gr5ChainGo_qr (prev : QR) : List (QR × QR × QR × QR) → Bool
+  | [] => prev.beq (QR.mk 1 2)
+  | z :: zs => z.1.beq prev && z.1.blt z.2.1 && gr5ChainGo_qr z.2.1 zs
+
+def gr5ChainOK_qr : List (QR × QR × QR × QR) → Bool
+  | [] => false
+  | x :: rest => x.1.beq (QR.mk 1 512) && x.1.blt x.2.1 && gr5ChainGo_qr x.2.1 rest
+
+lemma gr5ChainGo_qr_eq (prev : QR) (l : List (QR × QR × QR × QR)) :
+    gr5ChainGo_qr prev l =
+      gr5ChainGo prev.toRat (l.map (fun iv => (iv.1.toRat, iv.2.1.toRat, iv.2.2.1.toRat, iv.2.2.2.toRat))) := by
+  induction l generalizing prev with
+  | nil =>
+    simp only [gr5ChainGo_qr, gr5ChainGo, List.map_nil, QR.beq_eq, QR.mk_toRat]
+    norm_num
+  | cons z zs ih =>
+    simp only [gr5ChainGo_qr, gr5ChainGo, List.map_cons, QR.beq_eq, QR.blt_eq]
+    rw [ih]
+
+lemma gr5ChainOK_qr_eq (l : List (QR × QR × QR × QR)) :
+    gr5ChainOK_qr l =
+      gr5ChainOK (l.map (fun iv => (iv.1.toRat, iv.2.1.toRat, iv.2.2.1.toRat, iv.2.2.2.toRat))) := by
+  cases l with
+  | nil => rfl
+  | cons x rest =>
+    simp only [gr5ChainOK_qr, gr5ChainOK, List.map_cons, QR.beq_eq, QR.blt_eq,
+      QR.mk_toRat, gr5ChainGo_qr_eq]
+    norm_num
+
 lemma gr5_intervals_certified :
     gr5Intervals.all (fun iv => gr5IntervalOK iv.1 iv.2.1 iv.2.2.1 iv.2.2.2) = true ∧
       gr5ChainOK gr5Intervals = true := by
-  constructor <;> decide
+  have hlist_eq : gr5Intervals =
+      gr5Intervals_qr.map (fun iv => (iv.1.toRat, iv.2.1.toRat, iv.2.2.1.toRat, iv.2.2.2.toRat)) := by
+    simp only [gr5Intervals, gr5Intervals_qr, List.map_cons, List.map_nil]
+    norm_num [QR.toRat, QR.den]
+  have hcert1 : gr5Intervals_qr.all (fun iv => gr5IntervalOK_qr iv.1 iv.2.1 iv.2.2.1 iv.2.2.2) = true := by decide
+  have hcert2 : gr5ChainOK_qr gr5Intervals_qr = true := by decide
+  rw [hlist_eq]
+  constructor
+  · simp only [List.all_eq_true, List.mem_map]
+    rintro _ ⟨q, hq, rfl⟩
+    rw [← gr5IntervalOK_qr_eq]
+    exact List.all_eq_true.mp hcert1 q hq
+  · rw [← gr5ChainOK_qr_eq]
+    exact hcert2
 
 lemma gr5_chainGo_cover : ∀ (l : List (ℚ × ℚ × ℚ × ℚ)) (prev : ℚ) (p : ℝ),
     gr5ChainGo prev l = true → (prev : ℝ) ≤ p → p ≤ (1 / 2 : ℝ) →
@@ -6446,7 +7042,7 @@ lemma gr5_second_deriv_bound {f f' f'' : ℝ → ℝ} {a b M : ℝ} (_hab : a < 
       (continuous_id.sub continuous_const)).continuousOn)).sub continuousOn_const
   have hh_deriv : ∀ p ∈ Set.Ioo a b, HasDerivAt h (h' p) p := fun p hp => by
     have d1 := (hderiv p hp).1
-    have hid_p : HasDerivAt (fun w : ℝ => w) 1 p := by simpa only [id_eq] using hasDerivAt_id p
+    have hid_p : HasDerivAt (fun w : ℝ => w) 1 p := hasDerivAt_id' p
     have d2 : HasDerivAt (fun w : ℝ => (M / 2) * (w - a) * (w - b))
         ((M / 2) * (2 * p - a - b)) p := by
       have d_a : HasDerivAt (fun w : ℝ => (M / 2) * (w - a)) (M / 2) p :=
@@ -6457,9 +7053,9 @@ lemma gr5_second_deriv_bound {f f' f'' : ℝ → ℝ} {a b M : ℝ} (_hab : a < 
     exact ((d1.fun_add d2).fun_sub (hasDerivAt_const p _)).congr_deriv (by dsimp [h']; ring)
   have hh'_mono : MonotoneOn h' (Set.Ioo a b) := by
     refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioo a b)
-      (fun p hp => ((hderiv p hp).2.fun_add ((((hasDerivAt_id p).const_mul 2).fun_sub
+      (fun p hp => ((hderiv p hp).2.fun_add ((((hasDerivAt_id' p).const_mul 2).fun_sub
         (hasDerivAt_const p a) |>.fun_sub (hasDerivAt_const p b) |>.const_mul (M / 2)))).continuousAt.continuousWithinAt)
-      (fun p hp => ((hderiv p (interior_subset hp)).2.fun_add ((((hasDerivAt_id p).const_mul 2).fun_sub
+      (fun p hp => ((hderiv p (interior_subset hp)).2.fun_add ((((hasDerivAt_id' p).const_mul 2).fun_sub
         (hasDerivAt_const p a) |>.fun_sub (hasDerivAt_const p b) |>.const_mul (M / 2)))).hasDerivWithinAt) ?_
     intro p hp
     have hp_mem : p ∈ Set.Ioo a b := interior_subset hp
@@ -6516,9 +7112,9 @@ lemma gr5_q_deriv {t : ℝ} (_ht0 : 0 < t) (ht1 : t < 1) :
       HasDerivAt (fun w : ℝ => 1 + Real.log (1 - w)) (-1 / (1 - t)) t := by
   have h1t : 0 < 1 - t := sub_pos.mpr ht1
   have d1 : HasDerivAt (fun w : ℝ => -(1 - w)) 1 t :=
-    (((hasDerivAt_id t).const_sub 1).neg).congr_deriv (by ring)
+    (((hasDerivAt_id' t).const_sub 1).neg).congr_deriv (by ring)
   have d2 : HasDerivAt (fun w : ℝ => Real.log (1 - w)) (-1 / (1 - t)) t :=
-    (((hasDerivAt_id t).const_sub 1).congr_deriv (by ring)).log h1t.ne'
+    (((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring)).log h1t.ne'
   have dq : HasDerivAt gr5_q (1 + Real.log (1 - t)) t := by
     have dm := d1.fun_mul d2
     refine dm.congr_deriv ?_
@@ -6544,16 +7140,16 @@ lemma gr5_b_deriv_bounds {p : ℝ} (hp0 : 0 < p) (hp12 : p ≤ 1 / 2) :
     exact neg_one_sub_mul_log_one_sub_le hp0.le hp1.le
   have db : HasDerivAt gr5_b (gr5_b' p) p := by
     have dq := (gr5_q_deriv hp0 hp1).1
-    have dm := dq.fun_div (hasDerivAt_id p) hp0.ne'
+    have dm := dq.fun_div (hasDerivAt_id' p) hp0.ne'
     refine dm.congr_deriv ?_
     unfold gr5_b' gr5_q
     field_simp [hp0.ne']
     ring
   have db' : HasDerivAt gr5_b' (gr5_b'' p) p := by
     have dnum : HasDerivAt (fun t : ℝ => t + Real.log (1 - t)) (-p / (1 - p)) p := by
-      have hid_p : HasDerivAt (fun t : ℝ => t) 1 p := by simpa only [id_eq] using hasDerivAt_id p
+      have hid_p : HasDerivAt (fun t : ℝ => t) 1 p := hasDerivAt_id' p
       have d2 : HasDerivAt (fun t : ℝ => Real.log (1 - t)) (-1 / (1 - p)) p :=
-        (((hasDerivAt_id p).const_sub 1).congr_deriv (by ring)).log h1p.ne'
+        (((hasDerivAt_id' p).const_sub 1).congr_deriv (by ring)).log h1p.ne'
       exact (hid_p.fun_add d2).congr_deriv (by field_simp [h1p.ne']; ring)
     have dm := dnum.fun_div (hasDerivAt_pow 2 p) (pow_ne_zero 2 hp0.ne')
     refine dm.congr_deriv ?_
@@ -6563,7 +7159,7 @@ lemma gr5_b_deriv_bounds {p : ℝ} (hp0 : 0 < p) (hp12 : p ≤ 1 / 2) :
   have hbp_lb : -1 ≤ gr5_b' p := by
     let h : ℝ → ℝ := fun t => t ^ 2 + t + Real.log (1 - t)
     have hh_mono : MonotoneOn h (Set.Icc 0 p) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 p) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun t : ℝ => 2 * t + 1 + -1 / (1 - t)) (convex_Icc 0 p) ?_ ?_ ?_
       · refine ((continuousOn_pow 2).add continuousOn_id).add (ContinuousOn.log
           (continuous_const.sub continuous_id).continuousOn (fun t ht => by
             have : 0 < 1 - t := by linarith [ht.2, hp1]
@@ -6571,10 +7167,10 @@ lemma gr5_b_deriv_bounds {p : ℝ} (hp0 : 0 < p) (hp12 : p ≤ 1 / 2) :
       · intro t ht
         have ht1 : t < 1 := lt_of_le_of_lt (interior_subset ht).2 hp1
         have h1t : 0 < 1 - t := sub_pos.mpr ht1
-        have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+        have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
         have d1 := (hasDerivAt_pow 2 t).fun_add hid_t
         have d2 : HasDerivAt (fun w : ℝ => Real.log (1 - w)) (-1 / (1 - t)) t :=
-          (((hasDerivAt_id t).const_sub 1).congr_deriv (by ring)).log h1t.ne'
+          (((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring)).log h1t.ne'
         exact (d1.fun_add d2).hasDerivWithinAt
       · intro t ht
         have ht_int : t ∈ Set.Ioo 0 p := by simpa [interior_Icc] using ht
@@ -6596,7 +7192,7 @@ lemma gr5_b_deriv_bounds {p : ℝ} (hp0 : 0 < p) (hp12 : p ≤ 1 / 2) :
   have hbpp_ub : gr5_b'' p ≤ 0 := by
     let h2 : ℝ → ℝ := fun t => -t ^ 2 / (1 - t) - 2 * (t + Real.log (1 - t))
     have hh2_anti : AntitoneOn h2 (Set.Icc 0 p) := by
-      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 p) ?_ ?_ ?_
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun t : ℝ => (-2 * t * (1 - t) - t ^ 2) / (1 - t) ^ 2 - (-2 * t / (1 - t))) (convex_Icc 0 p) ?_ ?_ ?_
       · refine (ContinuousOn.div (continuousOn_pow 2).neg
             (continuous_const.sub continuous_id).continuousOn
             (fun t ht => (by linarith [ht.2, hp1] : 0 < 1 - t).ne')).sub
@@ -6606,15 +7202,15 @@ lemma gr5_b_deriv_bounds {p : ℝ} (hp0 : 0 < p) (hp12 : p ≤ 1 / 2) :
       · intro t ht
         have ht1 : t < 1 := lt_of_le_of_lt (interior_subset ht).2 hp1
         have h1t : 0 < 1 - t := sub_pos.mpr ht1
-        have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+        have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
         have d_t2 : HasDerivAt (fun w : ℝ => -w ^ 2 / (1 - w)) ((-2 * t * (1 - t) - t ^ 2) / (1 - t) ^ 2) t := by
           have dn := (hasDerivAt_pow 2 t).neg
           have dd : HasDerivAt (fun w : ℝ => 1 - w) (-1) t :=
-            ((hasDerivAt_id t).const_sub 1).congr_deriv (by ring)
+            ((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring)
           exact (dn.fun_div dd h1t.ne').congr_deriv (by field_simp [h1t.ne']; ring)
         have d_log : HasDerivAt (fun w : ℝ => 2 * (w + Real.log (1 - w))) (-2 * t / (1 - t)) t := by
           have dl : HasDerivAt (fun w : ℝ => Real.log (1 - w)) (-1 / (1 - t)) t :=
-            (((hasDerivAt_id t).const_sub 1).congr_deriv (by ring)).log h1t.ne'
+            (((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring)).log h1t.ne'
           exact ((hid_t.fun_add dl).const_mul 2).congr_deriv (by field_simp [h1t.ne']; ring)
         exact ((d_t2.fun_sub d_log).congr_deriv (by field_simp [h1t.ne']; ring)).hasDerivWithinAt
       · intro t ht
@@ -6709,7 +7305,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
     have ht_pos : 0 < t := lt_trans hp0_pos ht.1
     have ha_val : a_fn t = Real.log (1 / t) := by dsimp [a_fn]; rw [one_div, Real.log_inv]
     have ha_pos : 0 < a_fn t := by rw [ha_val]; exact lt_of_lt_of_le ha1_pos (ha_mono ht.1.le ht.2.le).1
-    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
     have dz : HasDerivAt zfn k_r t :=
       ((hid_t.fun_sub (hasDerivAt_const t _)).const_mul k_r).const_add _ |>.congr_deriv (by ring)
     have da : HasDerivAt a_fn (-1 / t) t :=
@@ -7090,9 +7686,9 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
     have dq : HasDerivAt gr5_q (1 + Real.log (1 - t)) t := dq_pair.1
     have dqp : HasDerivAt qp (qpp t) t := by
       have dl : HasDerivAt (fun w : ℝ => Real.log (1 - w)) (-1 / (1 - t)) t :=
-        (((hasDerivAt_id t).const_sub 1).congr_deriv (by ring)).log h1t_pos.ne'
+        (((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring)).log h1t_pos.ne'
       exact ((hasDerivAt_const t (1 : ℝ)).fun_add dl).congr_deriv (by dsimp [qpp]; ring)
-    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+    have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
     have dz : HasDerivAt zfn k_r t :=
       (hid_t.fun_sub (hasDerivAt_const t _)).const_mul k_r |>.const_add _ |>.congr_deriv (by ring)
     have dt_fn : HasDerivAt t_fn (t_fn' t) t := dz.fun_mul db
@@ -7259,7 +7855,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
       have hanti_p : AntitoneOn psi (Set.Icc ((zq : ℝ) * (bq_lo : ℝ)) (t_fn (pq : ℝ))) := by
         refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _) hcont_p
           (fun w _ => (by
-            have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+            have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := hasDerivAt_id' w
             exact (((Real.hasDerivAt_exp (w - 1)).comp w (hid_w.fun_sub (hasDerivAt_const w 1))).fun_sub hid_w).hasDerivWithinAt)) ?_
         intro w hw
         have hw_le : w ≤ 1 := le_trans (interior_subset hw).2.le ht_hi
@@ -7362,13 +7958,13 @@ lemma gr5_small_p_bound {p : ℝ} (hp0 : 0 < p) (hp512 : p ≤ 1 / 512) :
     intro t ht
     let g : ℝ → ℝ := fun u => u ^ 2 / 2 + (1 - u) - Real.exp (-u)
     have hg_mono : MonotoneOn g (Set.Ici 0) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun u : ℝ => u - 1 + Real.exp (-u)) (convex_Ici 0) ?_ ?_ ?_
       · exact (((continuous_pow 2).div_const 2).add (continuous_const.sub continuous_id) |>.sub
           (Real.continuous_exp.comp continuous_neg)).continuousOn
       · intro u _
-        have d1 := ((hasDerivAt_pow 2 u).div_const 2).fun_add ((hasDerivAt_id u).const_sub 1)
+        have d1 := ((hasDerivAt_pow 2 u).div_const 2).fun_add ((hasDerivAt_id' u).const_sub 1)
         have d2 : HasDerivAt (fun w : ℝ => Real.exp (-w)) (-Real.exp (-u)) u :=
-          (Real.hasDerivAt_exp (-u)).comp u ((hasDerivAt_id u).neg)
+          (Real.hasDerivAt_exp (-u)).comp u ((hasDerivAt_id' u).neg)
         exact ((d1.fun_sub d2).congr_deriv (by ring)).hasDerivWithinAt
       · intro u hu
         have hu0 : 0 ≤ u := (interior_subset hu : u ∈ Set.Ici 0)
@@ -11193,11 +11789,11 @@ lemma hasDerivAt_binEnt {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     HasDerivAt binEnt (binEntDeriv q) q := by
   have h1q : 0 < 1 - q := sub_pos.mpr hq1
   have d1 : HasDerivAt (fun t : ℝ => -t * Real.log t) (-(Real.log q + 1)) q := by
-    have ht := (hasDerivAt_id q).neg.fun_mul ((hasDerivAt_id q).log hq0.ne')
+    have ht := (hasDerivAt_id' q).neg.fun_mul ((hasDerivAt_id' q).log hq0.ne')
     exact ht.congr_deriv (by field_simp [hq0.ne']; ring)
   have d2 : HasDerivAt (fun t : ℝ => -(1 - t) * Real.log (1 - t)) (Real.log (1 - q) + 1) q := by
     have d_1mt : HasDerivAt (fun t : ℝ => 1 - t) (-1) q :=
-      ((hasDerivAt_id q).const_sub 1).congr_deriv (by ring)
+      ((hasDerivAt_id' q).const_sub 1).congr_deriv (by ring)
     have dl := d_1mt.log h1q.ne'
     have hprod := d_1mt.neg.fun_mul dl
     refine hprod.congr_deriv ?_
@@ -11215,9 +11811,9 @@ lemma hasDerivAt_binEntDeriv {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     HasDerivAt binEntDeriv (-1 / (q * (1 - q))) q := by
   have h1q : 0 < 1 - q := sub_pos.mpr hq1
   have d1 : HasDerivAt (fun t : ℝ => Real.log (1 - t)) (-1 / (1 - q)) q :=
-    (((hasDerivAt_id q).const_sub 1).congr_deriv (by ring)).log h1q.ne'
+    (((hasDerivAt_id' q).const_sub 1).congr_deriv (by ring)).log h1q.ne'
   have d2 : HasDerivAt (fun t : ℝ => Real.log t) (1 / q) q :=
-    ((hasDerivAt_id q).log hq0.ne').congr_deriv (by ring)
+    ((hasDerivAt_id' q).log hq0.ne').congr_deriv (by ring)
   have hsub := d1.fun_sub d2
   have hmem : Set.Ioo (0 : ℝ) 1 ∈ nhds q := isOpen_Ioo.mem_nhds ⟨hq0, hq1⟩
   refine (hsub.congr_of_eventuallyEq (Filter.eventuallyEq_of_mem hmem (fun t ht => by
@@ -11574,7 +12170,7 @@ lemma rg5_S_props {p l u : ℝ} (hl0 : 0 < l) (hlp : l < p) (hp12 : p ≤ 1 / 2)
     have hpt_lt1 : p - t < 1 := by linarith [ht.1]
     have d1 : HasDerivAt (fun w : ℝ => binEnt p - binEnt (p - w)) (binEntDeriv (p - t)) t := by
       have dsub : HasDerivAt (fun w : ℝ => p - w) (-1) t :=
-        ((hasDerivAt_id t).const_sub p).congr_deriv (by ring)
+        ((hasDerivAt_id' t).const_sub p).congr_deriv (by ring)
       have db := (hasDerivAt_binEnt hpt_pos hpt_lt1).comp t dsub
       exact ((hasDerivAt_const t (binEnt p)).fun_sub db).congr_deriv (by ring)
     have hcongr : Set.EqOn (fun w : ℝ => binEnt p - binEnt (p - w)) (rg5_S p u) (Set.Iio (p + u - 1)) := by
@@ -11593,7 +12189,7 @@ lemma rg5_S_props {p l u : ℝ} (hl0 : 0 < l) (hlp : l < p) (hp12 : p ≤ 1 / 2)
     have hy_lt1 : y < 1 := by linarith [hyb.2, hu12]
     have h1y_pos : 0 < 1 - y := sub_pos.mpr hy_lt1
     have dv : HasDerivAt (fun w : ℝ => w / (2 * u - 1)) (1 / (2 * u - 1)) t :=
-      (hasDerivAt_id t).div_const (2 * u - 1)
+      (hasDerivAt_id' t).div_const (2 * u - 1)
     have d1mv : HasDerivAt (fun w : ℝ => 1 - w / (2 * u - 1)) (-1 / (2 * u - 1)) t :=
       ((hasDerivAt_const t (1 : ℝ)).fun_sub dv).congr_deriv (by ring)
     have dnum : HasDerivAt (fun w : ℝ => p - u * (w / (2 * u - 1))) (-u / (2 * u - 1)) t :=
@@ -11661,7 +12257,7 @@ lemma rg5_S_props {p l u : ℝ} (hl0 : 0 < l) (hlp : l < p) (hp12 : p ≤ 1 / 2)
           have h1mv_pos : 0 < 1 - v := sub_pos.mpr (hv_lt1 ht_int.2.le)
           have hyb := hy_bounds (le_trans (le_max_right _ _) ht_int.1.le) ht_int.2.le
           have dv : HasDerivAt (fun w : ℝ => w / (2 * u - 1)) (1 / (2 * u - 1)) t :=
-            (hasDerivAt_id t).div_const _
+            (hasDerivAt_id' t).div_const _
           have d1mv : HasDerivAt (fun w : ℝ => 1 - w / (2 * u - 1)) (-1 / (2 * u - 1)) t :=
             ((hasDerivAt_const t (1 : ℝ)).fun_sub dv).congr_deriv (by ring)
           have dnum : HasDerivAt (fun w : ℝ => p - u * (w / (2 * u - 1))) (-u / (2 * u - 1)) t :=
@@ -11693,8 +12289,8 @@ lemma rg5_S_props {p l u : ℝ} (hl0 : 0 < l) (hlp : l < p) (hp12 : p ≤ 1 / 2)
           have hmem : Set.Ioo l (1 - u) ∈ nhds y := isOpen_Ioo.mem_nhds hy_int
           have dkl : HasDerivAt (fun w : ℝ => u * Real.log u + (1 - u) * Real.log (1 - u) -
               u * Real.log w - (1 - u) * Real.log (1 - w)) ((y - u) / (y * (1 - y))) y := by
-            have dl1 := ((hasDerivAt_id y).log hy0.ne').const_mul u
-            have dl2 := ((((hasDerivAt_id y).const_sub 1).congr_deriv (by ring)).log h1y.ne').const_mul (1 - u)
+            have dl1 := ((hasDerivAt_id' y).log hy0.ne').const_mul u
+            have dl2 := ((((hasDerivAt_id' y).const_sub 1).congr_deriv (by ring)).log h1y.ne').const_mul (1 - u)
             refine (((hasDerivAt_const y _).fun_sub dl1).fun_sub dl2).congr_deriv ?_
             field_simp [hy0.ne', h1y.ne']; ring
           have hd := dkl.congr_of_eventuallyEq (Filter.eventuallyEq_of_mem hmem (fun w hw => by
@@ -12107,14 +12703,14 @@ theorem rg5b_unbounded_diameter_cosh :
           have h1pt : 0 < 1 + t := by linarith [ht_int.1]
           have h1mt : 0 < 1 - t := by linarith [ht_int.2]
           have d1 : HasDerivAt (fun w : ℝ => w + 2 / 3 * w ^ 3) (1 + 2 * t ^ 2) t := by
-            have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+            have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
             have dp := (hasDerivAt_pow 3 t).const_mul (2 / 3 : ℝ)
             exact (hid_t.fun_add dp).congr_deriv (by ring)
           have d2 : HasDerivAt phiCapDeriv (1 / (1 - t ^ 2)) t := by
             have dl1 : HasDerivAt (fun w : ℝ => Real.log (1 + w)) (1 / (1 + t)) t :=
-              (((hasDerivAt_id t).const_add 1).congr_deriv (by ring)).log h1pt.ne'
+              (((hasDerivAt_id' t).const_add 1).congr_deriv (by ring)).log h1pt.ne'
             have dl2 : HasDerivAt (fun w : ℝ => Real.log (1 - w)) (-1 / (1 - t)) t :=
-              (((hasDerivAt_id t).const_sub 1).congr_deriv (by ring)).log h1mt.ne'
+              (((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring)).log h1mt.ne'
             have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds t := isOpen_Ioo.mem_nhds ⟨by linarith, by linarith⟩
             have hc := ((dl1.fun_sub dl2).const_mul (1 / 2)).congr_of_eventuallyEq
               (Filter.eventuallyEq_of_mem hmem (fun w hw => by
@@ -12131,9 +12727,9 @@ theorem rg5b_unbounded_diameter_cosh :
           rw [hid]
           exact div_nonneg (mul_nonneg (sq_nonneg t) (by nlinarith [ht_int.1, ht_int.2])) h1t2.le
       have hg_mono : MonotoneOn g (Set.Icc 0 (1 / 2)) := by
-        refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 (1 / 2)) ?_ ?_ ?_
+        refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := g') (convex_Icc 0 (1 / 2)) ?_ ?_ ?_
         · refine (((continuous_pow 2).div_const 2).add ((continuous_pow 4).div_const 6)).continuousOn.sub ?_
-          exact phiCap_convexOn.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+          exact phiCap_continuous.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
         · intro t ht
           have ht_int : t ∈ Set.Ioo (0 : ℝ) (1 / 2) := by simpa [interior_Icc] using ht
           have d1 := ((hasDerivAt_pow 2 t).div_const 2).fun_add ((hasDerivAt_pow 4 t).div_const 6)
@@ -12168,7 +12764,7 @@ theorem rg5b_unbounded_diameter_cosh :
           refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0)
             ((Real.continuous_sinh.sub continuous_id).continuousOn)
             (fun w _ => (by
-              have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+              have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := hasDerivAt_id' w
               exact ((Real.hasDerivAt_sinh w).fun_sub hid_w).hasDerivWithinAt))
             (fun w _ => by have := Real.one_le_cosh w; linarith)
         have hf_mono : MonotoneOn f (Set.Ici 0) := by
@@ -12189,7 +12785,7 @@ theorem rg5b_unbounded_diameter_cosh :
           refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 1)
             (((continuous_id.add (continuous_const.mul (continuous_pow 3))).sub Real.continuous_sinh).continuousOn)
             (fun w _ => (by
-              have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+              have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := hasDerivAt_id' w
               exact (((hid_w.fun_add ((hasDerivAt_pow 3 w).const_mul (2 / 3 : ℝ))).fun_sub
                 (Real.hasDerivAt_sinh w)).congr_deriv (by ring)).hasDerivWithinAt))
             (fun w hw => by
@@ -12224,15 +12820,15 @@ theorem rg5b_unbounded_diameter_cosh :
       intro u hu
       let g : ℝ → ℝ := fun w => Real.log (1 + w) - (w - w ^ 2 / 2)
       have hg_mono : MonotoneOn g (Set.Ici 0) := by
-        refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0) ?_ ?_ ?_
+        refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun w : ℝ => 1 / (1 + w) - (1 - w)) (convex_Ici 0) ?_ ?_ ?_
         · exact (ContinuousOn.log (continuous_const.add continuous_id).continuousOn
             (fun w hw => (by linarith [(hw : 0 ≤ w)] : 0 < 1 + w).ne')).sub
             ((continuous_id.sub ((continuous_pow 2).div_const 2)).continuousOn)
         · intro w hw
           have hw0 : 0 ≤ w := (interior_subset hw : w ∈ Set.Ici 0)
-          have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+          have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := hasDerivAt_id' w
           have d1 : HasDerivAt (fun x : ℝ => Real.log (1 + x)) (1 / (1 + w)) w :=
-            (((hasDerivAt_id w).const_add 1).congr_deriv (by ring)).log (by linarith)
+            (((hasDerivAt_id' w).const_add 1).congr_deriv (by ring)).log (by linarith)
           have d2 : HasDerivAt (fun x : ℝ => x - x ^ 2 / 2) (1 - w) w :=
             (hid_w.fun_sub ((hasDerivAt_pow 2 w).div_const 2)).congr_deriv (by ring)
           exact (d1.fun_sub d2).hasDerivWithinAt
@@ -12404,7 +13000,7 @@ lemma parityJ_props {beta : ℝ} (hb0 : 0 < beta) (hb1 : beta < 1) :
     0 < parityJ beta beta ∧ parityJ beta beta < phiCap beta := by
   have hcont : ContinuousOn (parityJ beta) (Set.Icc 0 beta) := by
     refine continuousOn_const.sub ?_
-    refine phiCap_convexOn.continuousOn.comp (continuousOn_const.mul continuousOn_id) (fun m hm => ?_)
+    refine phiCap_continuous.continuousOn.comp (continuousOn_const.mul continuousOn_id) (fun m hm => ?_)
     exact ⟨by nlinarith [hm.1], by nlinarith [hm.2]⟩
   have hderiv : ∀ m ∈ Set.Icc (0 : ℝ) beta,
       HasDerivAt (parityJ beta) (-beta * phiCapDeriv (beta * m)) m := by
@@ -12412,7 +13008,7 @@ lemma parityJ_props {beta : ℝ} (hb0 : 0 < beta) (hb1 : beta < 1) :
     have hbm0 : -1 < beta * m := by nlinarith [hm.1]
     have hbm1 : beta * m < 1 := by nlinarith [hm.2]
     have hm_mul : HasDerivAt (fun w : ℝ => beta * w) beta m := by
-      simpa only [id_eq, mul_one] using (hasDerivAt_id m).const_mul beta
+      simpa only [mul_one] using (hasDerivAt_id' m).const_mul beta
     have d1 := (hasDerivAt_phiCap hbm0 hbm1).comp m hm_mul
     exact ((hasDerivAt_const m (phiCap beta)).fun_sub d1).congr_deriv (by ring)
   have hanti : StrictAntiOn (parityJ beta) (Set.Icc 0 beta) := by
@@ -12445,7 +13041,7 @@ lemma parityJ_props {beta : ℝ} (hb0 : 0 < beta) (hb1 : beta < 1) :
     have h1 : beta ^ 2 < beta := by nlinarith
     have hPhi_mono : StrictMonoOn phiCap (Set.Icc 0 1) := by
       refine strictMonoOn_of_deriv_pos (convex_Icc 0 1)
-        (phiCap_convexOn.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], ht.2⟩)) ?_
+        (phiCap_continuous.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], ht.2⟩)) ?_
       intro t ht
       have ht_int : t ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Icc] using ht
       rw [(hasDerivAt_phiCap (by linarith [ht_int.1]) ht_int.2).deriv]
@@ -13035,14 +13631,14 @@ lemma phiCap_le_sq_div_two_add {x : ℝ} (hx0 : 0 ≤ x) (hx12 : x ≤ 1 / 2) :
       have h1pt : 0 < 1 + t := by linarith [ht_int.1]
       have h1mt : 0 < 1 - t := by linarith [ht_int.2]
       have d1 : HasDerivAt (fun w : ℝ => w + 2 / 3 * w ^ 3) (1 + 2 * t ^ 2) t := by
-        have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+        have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
         have dp := (hasDerivAt_pow 3 t).const_mul (2 / 3 : ℝ)
         exact (hid_t.fun_add dp).congr_deriv (by ring)
       have d2 : HasDerivAt phiCapDeriv (1 / (1 - t ^ 2)) t := by
         have dl1 : HasDerivAt (fun w : ℝ => Real.log (1 + w)) (1 / (1 + t)) t :=
-          (((hasDerivAt_id t).const_add 1).congr_deriv (by ring)).log h1pt.ne'
+          (((hasDerivAt_id' t).const_add 1).congr_deriv (by ring)).log h1pt.ne'
         have dl2 : HasDerivAt (fun w : ℝ => Real.log (1 - w)) (-1 / (1 - t)) t :=
-          (((hasDerivAt_id t).const_sub 1).congr_deriv (by ring)).log h1mt.ne'
+          (((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring)).log h1mt.ne'
         have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds t := isOpen_Ioo.mem_nhds ⟨by linarith, by linarith⟩
         have hc := ((dl1.fun_sub dl2).const_mul (1 / 2)).congr_of_eventuallyEq
           (Filter.eventuallyEq_of_mem hmem (fun w hw => by
@@ -13059,9 +13655,9 @@ lemma phiCap_le_sq_div_two_add {x : ℝ} (hx0 : 0 ≤ x) (hx12 : x ≤ 1 / 2) :
       rw [hid]
       exact div_nonneg (mul_nonneg (sq_nonneg t) (by nlinarith [ht_int.1, ht_int.2])) h1t2.le
   have hg_mono : MonotoneOn g (Set.Icc 0 (1 / 2)) := by
-    refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 (1 / 2)) ?_ ?_ ?_
+    refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := g') (convex_Icc 0 (1 / 2)) ?_ ?_ ?_
     · refine (((continuous_pow 2).div_const 2).add ((continuous_pow 4).div_const 6)).continuousOn.sub ?_
-      exact phiCap_convexOn.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
+      exact phiCap_continuous.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩)
     · intro t ht
       have ht_int : t ∈ Set.Ioo (0 : ℝ) (1 / 2) := by simpa [interior_Icc] using ht
       have d1 := ((hasDerivAt_pow 2 t).div_const 2).fun_add ((hasDerivAt_pow 4 t).div_const 6)
@@ -13079,6 +13675,87 @@ lemma phiCap_le_sq_div_two_add {x : ℝ} (hx0 : 0 ≤ x) (hx12 : x ≤ 1 / 2) :
 /-- **RG7**: Continuum limit `R_∞ = (1/2) F_+(p_*)` via unique crossing `F_+(p_*) = F_-(p_*)`,
 nonasymptotic grid sandwich `0 ≤ R_∞ - R_d ≤ ω / (2 d)`, finite certification at `β = 3/5, t = 2/5`,
 and exact `R_2 = 1/20`. -/
+def rg7CertQR : Bool :=
+  let m_lo_q := QR.mk 259898638025 (10 ^ 12)
+  let m_hi_q := QR.mk 2598986380258 (10 ^ 13)
+  let ln2_lo := ((QR.ofNat 2).mul (qrLogGeOneLo (QR.mk 4 3) 8)).add (qrLogGeOneLo (QR.mk 9 8) 6)
+  let ln2_hi := ((QR.ofNat 2).mul (qrLogGeOneHi (QR.mk 4 3) 8)).add (qrLogGeOneHi (QR.mk 9 8) 6)
+  let phb_lo := ((QR.mk 4 5).mul (qrLogGeOneLo (QR.mk 8 5) 12)).sub ((QR.mk 1 5).mul (ln2_hi.add (qrLogGeOneHi (QR.mk 5 4) 8)))
+  let phb_hi := ((QR.mk 4 5).mul (qrLogGeOneHi (QR.mk 8 5) 12)).sub ((QR.mk 1 5).mul (ln2_lo.add (qrLogGeOneLo (QR.mk 5 4) 8)))
+  let phb2_lo := ((QR.mk 17 25).mul (qrLogGeOneLo (QR.mk 34 25) 10)).sub ((QR.mk 8 25).mul (qrLogGeOneHi (QR.mk 25 16) 11))
+  let phb2_hi := ((QR.mk 17 25).mul (qrLogGeOneHi (QR.mk 34 25) 10)).sub ((QR.mk 8 25).mul (qrLogGeOneLo (QR.mk 25 16) 11))
+  let Jb_lo := phb_lo.sub phb2_hi
+  let Jb_hi := phb_hi.sub phb2_lo
+  let pml_lo := (((((QR.ofNat 1).add ((QR.mk 3 5).mul m_lo_q)).div (QR.ofNat 2))).mul
+      ((qrLogLo (QR.mk 29 25) 10).add (qrLogLo (((QR.ofNat 1).add ((QR.mk 3 5).mul m_lo_q)).div (QR.mk 29 25)) 2))).add
+    (((((QR.ofNat 1).sub ((QR.mk 3 5).mul m_lo_q)).div (QR.ofNat 2))).mul
+      ((qrLogLo (QR.mk 21 25) 10).add (qrLogLo (((QR.ofNat 1).sub ((QR.mk 3 5).mul m_lo_q)).div (QR.mk 21 25)) 2)))
+  let pml_hi := (((((QR.ofNat 1).add ((QR.mk 3 5).mul m_lo_q)).div (QR.ofNat 2))).mul
+      ((qrLogHi (QR.mk 29 25) 10).add (qrLogHi (((QR.ofNat 1).add ((QR.mk 3 5).mul m_lo_q)).div (QR.mk 29 25)) 2))).add
+    (((((QR.ofNat 1).sub ((QR.mk 3 5).mul m_lo_q)).div (QR.ofNat 2))).mul
+      ((qrLogHi (QR.mk 21 25) 10).add (qrLogHi (((QR.ofNat 1).sub ((QR.mk 3 5).mul m_lo_q)).div (QR.mk 21 25)) 2)))
+  let pmh_lo := (((((QR.ofNat 1).add ((QR.mk 3 5).mul m_hi_q)).div (QR.ofNat 2))).mul
+      ((qrLogLo (QR.mk 29 25) 10).add (qrLogLo (((QR.ofNat 1).add ((QR.mk 3 5).mul m_hi_q)).div (QR.mk 29 25)) 2))).add
+    (((((QR.ofNat 1).sub ((QR.mk 3 5).mul m_hi_q)).div (QR.ofNat 2))).mul
+      ((qrLogLo (QR.mk 21 25) 10).add (qrLogLo (((QR.ofNat 1).sub ((QR.mk 3 5).mul m_hi_q)).div (QR.mk 21 25)) 2)))
+  let pmh_hi := (((((QR.ofNat 1).add ((QR.mk 3 5).mul m_hi_q)).div (QR.ofNat 2))).mul
+      ((qrLogHi (QR.mk 29 25) 10).add (qrLogHi (((QR.ofNat 1).add ((QR.mk 3 5).mul m_hi_q)).div (QR.mk 29 25)) 2))).add
+    (((((QR.ofNat 1).sub ((QR.mk 3 5).mul m_hi_q)).div (QR.ofNat 2))).mul
+      ((qrLogHi (QR.mk 21 25) 10).add (qrLogHi (((QR.ofNat 1).sub ((QR.mk 3 5).mul m_hi_q)).div (QR.mk 21 25)) 2)))
+  let Jml_lo := phb_lo.sub pml_hi
+  let Jml_hi := phb_hi.sub pml_lo
+  let Jmh_lo := phb_lo.sub pmh_hi
+  let Jmh_hi := phb_hi.sub pmh_lo
+  ((QR.mk 1 5).mul Jb_hi).blt (((QR.mk 2 5).sub m_lo_q).mul Jml_lo) &&
+    (((QR.mk 2 5).sub m_hi_q).mul Jmh_hi).blt ((QR.mk 1 5).mul Jb_lo) &&
+    (QR.mk 180536480519 (10 ^ 12)).blt Jmh_lo && Jml_hi.blt (QR.mk 180536480520 (10 ^ 12)) &&
+    (QR.mk 70050680987 (10 ^ 12)).blt (((QR.mk 2 5).sub m_hi_q).div (QR.ofNat 2)) &&
+    (((QR.mk 2 5).sub m_lo_q).div (QR.ofNat 2)).blt (QR.mk 70050680988 (10 ^ 12)) &&
+    (QR.mk 1264 10000).blt Jb_lo && Jb_hi.blt (QR.mk 1265 10000) &&
+    (QR.mk 1927 10000).blt phb_lo && phb_hi.blt (QR.mk 1928 10000)
+
+lemma rg7CertQR_ok : rg7CertQR = true := by decide
+
+lemma rg7CertQR_sound :
+    (let m_lo_q : ℚ := 259898638025 / 10 ^ 12
+     let m_hi_q : ℚ := 2598986380258 / 10 ^ 13
+     let ln2_lo := 2 * ratLogGeOneLo (4 / 3) 8 + ratLogGeOneLo (9 / 8) 6
+     let ln2_hi := 2 * ratLogGeOneHi (4 / 3) 8 + ratLogGeOneHi (9 / 8) 6
+     let phb_lo := (4 / 5) * ratLogGeOneLo (8 / 5) 12 - (1 / 5) * (ln2_hi + ratLogGeOneHi (5 / 4) 8)
+     let phb_hi := (4 / 5) * ratLogGeOneHi (8 / 5) 12 - (1 / 5) * (ln2_lo + ratLogGeOneLo (5 / 4) 8)
+     let phb2_lo := (17 / 25) * ratLogGeOneLo (34 / 25) 10 - (8 / 25) * ratLogGeOneHi (25 / 16) 11
+     let phb2_hi := (17 / 25) * ratLogGeOneHi (34 / 25) 10 - (8 / 25) * ratLogGeOneLo (25 / 16) 11
+     let Jb_lo := phb_lo - phb2_hi
+     let Jb_hi := phb_hi - phb2_lo
+     let pml_lo := ((1 + (3 / 5) * m_lo_q) / 2) * (ratLogLo (29 / 25) 10 + ratLogLo ((1 + (3 / 5) * m_lo_q) / (29 / 25)) 2) +
+       ((1 - (3 / 5) * m_lo_q) / 2) * (ratLogLo (21 / 25) 10 + ratLogLo ((1 - (3 / 5) * m_lo_q) / (21 / 25)) 2)
+     let pml_hi := ((1 + (3 / 5) * m_lo_q) / 2) * (ratLogHi (29 / 25) 10 + ratLogHi ((1 + (3 / 5) * m_lo_q) / (29 / 25)) 2) +
+       ((1 - (3 / 5) * m_lo_q) / 2) * (ratLogHi (21 / 25) 10 + ratLogHi ((1 - (3 / 5) * m_lo_q) / (21 / 25)) 2)
+     let pmh_lo := ((1 + (3 / 5) * m_hi_q) / 2) * (ratLogLo (29 / 25) 10 + ratLogLo ((1 + (3 / 5) * m_hi_q) / (29 / 25)) 2) +
+       ((1 - (3 / 5) * m_hi_q) / 2) * (ratLogLo (21 / 25) 10 + ratLogLo ((1 - (3 / 5) * m_hi_q) / (21 / 25)) 2)
+     let pmh_hi := ((1 + (3 / 5) * m_hi_q) / 2) * (ratLogHi (29 / 25) 10 + ratLogHi ((1 + (3 / 5) * m_hi_q) / (29 / 25)) 2) +
+       ((1 - (3 / 5) * m_hi_q) / 2) * (ratLogHi (21 / 25) 10 + ratLogHi ((1 - (3 / 5) * m_hi_q) / (21 / 25)) 2)
+     let Jml_lo := phb_lo - pml_hi
+     let Jml_hi := phb_hi - pml_lo
+     let Jmh_lo := phb_lo - pmh_hi
+     let Jmh_hi := phb_hi - pmh_lo
+     (2 / 5 - m_lo_q) * Jml_lo > (1 / 5) * Jb_hi ∧
+     (2 / 5 - m_hi_q) * Jmh_hi < (1 / 5) * Jb_lo ∧
+     180536480519 / 10 ^ 12 < Jmh_lo ∧ Jml_hi < 180536480520 / 10 ^ 12 ∧
+     70050680987 / 10 ^ 12 < (2 / 5 - m_hi_q) / 2 ∧ (2 / 5 - m_lo_q) / 2 < 70050680988 / 10 ^ 12 ∧
+     1264 / 10000 < Jb_lo ∧ Jb_hi < 1265 / 10000 ∧
+     1927 / 10000 < phb_lo ∧ phb_hi < 1928 / 10000) := by
+  have h := rg7CertQR_ok
+  unfold rg7CertQR at h
+  simp only [Bool.and_eq_true, QR.blt_eq, decide_eq_true_eq,
+    QR.mk_toRat, QR.ofNat_toRat, QR.add_toRat, QR.sub_toRat, QR.mul_toRat, QR.div_toRat,
+    qrLogGeOneLo_toRat, qrLogGeOneHi_toRat, qrLogLo_toRat, qrLogHi_toRat] at h
+  dsimp only
+  simp only [gt_iff_lt]
+  norm_num at h ⊢
+  rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩
+  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
+
 theorem rg7_continuum_sqrt_scale :
     -- (1) General continuum crossing and nonasymptotic sandwich `0 ≤ R_∞ - R_d ≤ ω / (2 d)`
     (∀ {beta t : ℝ} (_ht0 : 0 < t) (_htb : t < beta) (_hb1 : beta < 1),
@@ -13815,8 +14492,8 @@ theorem rg7_continuum_sqrt_scale :
          70050680987 / 10 ^ 12 < (2 / 5 - m_hi_q) / 2 ∧ (2 / 5 - m_lo_q) / 2 < 70050680988 / 10 ^ 12 ∧
          1264 / 10000 < Jb_lo ∧ Jb_hi < 1265 / 10000 ∧
          1927 / 10000 < phb_lo ∧ phb_hi < 1928 / 10000) := by
-      dsimp only
-      decide
+      dsimp only [m_lo_q, m_hi_q]
+      exact rg7CertQR_sound
     have hdelta_b : (0.1927 : ℝ) < delta ∧ delta < 0.1928 := by
       have h1 : (1927 / 10000 : ℝ) < _ := by exact_mod_cast hrat_cert.2.2.2.2.2.2.2.2.1
       have h2 : _ < (1928 / 10000 : ℝ) := by exact_mod_cast hrat_cert.2.2.2.2.2.2.2.2.2
@@ -13989,14 +14666,14 @@ theorem rg7_continuum_sqrt_scale :
         if p ≤ delta then t - parityA beta p else beta - omega * delta / p
       have hps_pos : 0 < p_star := by linarith
       have hmono_Fp : MonotoneOn (fun m => m - beta + omega * parityJ beta m / p_star) (Set.Icc t beta) := by
-        refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc t beta) ?_ ?_ ?_
+        refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun m : ℝ => 1 + omega * (-beta * phiCapDeriv (beta * m)) / p_star) (convex_Icc t beta) ?_ ?_ ?_
         · exact (continuousOn_id.sub continuousOn_const).add
             ((continuousOn_const.mul (hcJ.mono (fun m hm => ⟨le_trans ht0.le hm.1, hm.2⟩))).div_const p_star)
         · intro m hm
           have hm_int : m ∈ Set.Ioo t beta := by simpa [interior_Icc] using hm
           have hm_mem' : m ∈ Set.Icc (0 : ℝ) beta := ⟨le_trans ht0.le hm_int.1.le, hm_int.2.le⟩
           have dJ := hdJ m hm_mem'
-          have hid_m : HasDerivAt (fun w : ℝ => w) 1 m := by simpa only [id_eq] using hasDerivAt_id m
+          have hid_m : HasDerivAt (fun w : ℝ => w) 1 m := hasDerivAt_id' m
           have df := (hid_m.sub_const beta).fun_add
             ((dJ.const_mul omega).div_const p_star)
           exact df.hasDerivWithinAt
@@ -14537,7 +15214,7 @@ lemma pc_hasDerivAt_cosh (s : ℝ) : HasDerivAt Real.cosh (Real.sinh s) s := by
     ext t; exact Real.cosh_eq t
   rw [heq]
   have d1 := Real.hasDerivAt_exp s
-  have d2 := (Real.hasDerivAt_exp (-s)).comp s ((hasDerivAt_id s).neg)
+  have d2 := (Real.hasDerivAt_exp (-s)).comp s ((hasDerivAt_id' s).neg)
   refine ((d1.fun_add d2).div_const 2).congr_deriv ?_
   rw [Real.sinh_eq]; ring
 
@@ -14546,7 +15223,7 @@ lemma pc_hasDerivAt_sinh (s : ℝ) : HasDerivAt Real.sinh (Real.cosh s) s := by
     ext t; exact Real.sinh_eq t
   rw [heq]
   have d1 := Real.hasDerivAt_exp s
-  have d2 := (Real.hasDerivAt_exp (-s)).comp s ((hasDerivAt_id s).neg)
+  have d2 := (Real.hasDerivAt_exp (-s)).comp s ((hasDerivAt_id' s).neg)
   refine ((d1.fun_sub d2).div_const 2).congr_deriv ?_
   rw [Real.cosh_eq]; ring
 
@@ -14660,7 +15337,7 @@ lemma pcG_props :
     have dlog := (pc_hasDerivAt_cosh s).log hc_pos.ne'
     have dt := pc_hasDerivAt_tanh s
     have ddiv := dlog.fun_div dt ht_pos.ne'
-    have hid_s : HasDerivAt (fun t : ℝ => t) 1 s := by simpa only [id_eq] using hasDerivAt_id s
+    have hid_s : HasDerivAt (fun t : ℝ => t) 1 s := hasDerivAt_id' s
     have df : HasDerivAt (fun t : ℝ => t - Real.log (Real.cosh t) / Real.tanh t)
         (1 - (Real.sinh s / Real.cosh s * Real.tanh s - Real.log (Real.cosh s) * (1 / Real.cosh s ^ 2)) /
           Real.tanh s ^ 2) s :=
@@ -14694,10 +15371,10 @@ lemma pcG_props :
         have ht_le : Real.tanh t ≤ t := by
           have h0 : Real.tanh 0 = 0 := by rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq]; simp
           have hm : MonotoneOn (fun u : ℝ => u - Real.tanh u) (Set.Ici 0) := by
-            refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ici 0) ?_ ?_ ?_
+            refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun u : ℝ => 1 - 1 / Real.cosh u ^ 2) (convex_Ici 0) ?_ ?_ ?_
             · exact (continuous_id.sub (continuous_iff_continuousAt.mpr fun u => (pc_hasDerivAt_tanh u).continuousAt)).continuousOn
             · intro u _
-              have hid_u : HasDerivAt (fun t : ℝ => t) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+              have hid_u : HasDerivAt (fun t : ℝ => t) 1 u := hasDerivAt_id' u
               exact (hid_u.fun_sub (pc_hasDerivAt_tanh u)).hasDerivWithinAt
             · intro u _
               have h1 := pc_one_sub_tanh_sq u
@@ -14763,7 +15440,7 @@ lemma pcG_props :
         refine strictAntiOn_of_deriv_neg (convex_Ici 0) (hcont.sub (continuousOn_id.div_const 2)) ?_
         intro t ht
         have ht_int : 0 < t := by simpa [interior_Ici] using ht
-        have hd := (hderiv t ht_int).fun_sub ((hasDerivAt_id t).div_const 2)
+        have hd := (hderiv t ht_int).fun_sub ((hasDerivAt_id' t).div_const 2)
         rw [hd.deriv]
         have hlc_lt : Real.log (Real.cosh t) < Real.sinh t ^ 2 / 2 := by
           have hm : StrictMonoOn (fun u : ℝ => Real.sinh u ^ 2 / 2 - Real.log (Real.cosh u)) (Set.Ici 0) := by
@@ -14808,9 +15485,9 @@ lemma pc_phiCap_tanh_legendre {gam : ℝ} (hgam : 0 ≤ gam) :
     let f : ℝ → ℝ := fun t => gam * t - phiCap t
     have hf_cont : ContinuousOn f (Set.Icc 0 1) :=
       (continuousOn_const.mul continuousOn_id).sub
-        (phiCap_convexOn.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], ht.2⟩))
+        (phiCap_continuous.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], ht.2⟩))
     have hder : ∀ t ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt f (gam - phiCapDeriv t) t := fun t ht =>
-      ((hasDerivAt_id t).const_mul gam).fun_sub (hasDerivAt_phiCap (by linarith [ht.1]) ht.2)
+      ((hasDerivAt_id' t).const_mul gam).fun_sub (hasDerivAt_phiCap (by linarith [ht.1]) ht.2)
     have h_tanh_mem : Real.tanh gam ∈ Set.Ico (0 : ℝ) 1 := ⟨pc_tanh_nonneg_of_nonneg hgam, pc_tanh_lt_one gam⟩
     have h_pd_tanh : phiCapDeriv (Real.tanh gam) = gam := by
       unfold phiCapDeriv
@@ -14824,8 +15501,8 @@ lemma pc_phiCap_tanh_legendre {gam : ℝ} (hgam : 0 ≤ gam) :
         have ht_int : t ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Ico] using ht
         have h1pt : 0 < 1 + t := by linarith [ht_int.1]
         have h1mt : 0 < 1 - t := by linarith [ht_int.2]
-        have d1 := ((hasDerivAt_id t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
-        have d2 := ((hasDerivAt_id t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
+        have d1 := ((hasDerivAt_id' t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
+        have d2 := ((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
         have dphi : HasDerivAt phiCapDeriv (1 / (1 - t ^ 2)) t := by
           have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds t := isOpen_Ioo.mem_nhds ⟨by linarith, ht_int.2⟩
           refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
@@ -14867,7 +15544,7 @@ lemma pc_phiCap_tanh_legendre {gam : ℝ} (hgam : 0 ≤ gam) :
   rcases eq_or_lt_of_le hz.2 with rfl | hz_lt1
   · have hf_cont : ContinuousOn (fun t : ℝ => gam * t - phiCap t) (Set.Icc 0 1) :=
       (continuousOn_const.mul continuousOn_id).sub
-        (phiCap_convexOn.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], ht.2⟩))
+        (phiCap_continuous.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], ht.2⟩))
     have ht_nhds : Filter.Tendsto (fun t : ℝ => gam * t - phiCap t) (nhdsWithin 1 (Set.Ico 0 1))
         (nhds (gam * 1 - phiCap 1)) := by
       have hsub : nhdsWithin (1 : ℝ) (Set.Ico 0 1) ≤ nhdsWithin 1 (Set.Icc 0 1) :=
@@ -15730,9 +16407,9 @@ lemma pcSplit_rg5_lower {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) 
             have hw1 : w < 1 := lt_trans hw_int.2 hu1
             have dbin := hasDerivAt_binEnt hw0 hw1
             have dlin1 : HasDerivAt (fun t : ℝ => binEntDeriv y * (t - y)) (binEntDeriv y) w :=
-              (((hasDerivAt_id w).sub_const y).const_mul (binEntDeriv y)).congr_deriv (by ring)
+              (((hasDerivAt_id' w).sub_const y).const_mul (binEntDeriv y)).congr_deriv (by ring)
             have dlin2 : HasDerivAt (fun t : ℝ => c1 * (2 * t - 1)) (2 * c1) w :=
-              ((((hasDerivAt_id w).const_mul 2).sub_const 1).const_mul c1).congr_deriv (by ring)
+              ((((hasDerivAt_id' w).const_mul 2).sub_const 1).const_mul c1).congr_deriv (by ring)
             exact (((dbin.sub_const _).fun_sub dlin1).fun_add dlin2).hasDerivWithinAt
           · intro w hw
             have hw_int : w ∈ Set.Ioo (1 / 2) u := by simpa [interior_Icc] using hw
@@ -16277,7 +16954,7 @@ lemma pc_phiCap_lt_three_fourths_sq {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
     exact (Real.lt_sqrt_of_sq_lt (by norm_num)).trans_le le_rfl
   have hcont : ContinuousOn h (Set.Icc 0 1) :=
     ((continuous_const.mul (continuous_pow 2)).continuousOn).sub
-      (phiCap_convexOn.continuousOn.mono (fun z hz => ⟨by linarith [hz.1], hz.2⟩))
+      (phiCap_continuous.continuousOn.mono (fun z hz => ⟨by linarith [hz.1], hz.2⟩))
   have hh0 : h 0 = 0 := by dsimp [h]; simp
   have hh_pos_c : ∀ z ∈ Set.Ioc (0 : ℝ) c, 0 < h z := by
     intro z hz
@@ -16291,8 +16968,8 @@ lemma pc_phiCap_lt_three_fourths_sq {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
         have ht_int : t ∈ Set.Ioo (0 : ℝ) c := by simpa [interior_Icc] using ht
         have h1pt : 0 < 1 + t := by linarith [ht_int.1]
         have h1mt : 0 < 1 - t := by linarith [ht_int.2, hc_lt1]
-        have d1 := ((hasDerivAt_id t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
-        have d2 := ((hasDerivAt_id t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
+        have d1 := ((hasDerivAt_id' t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
+        have d2 := ((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
         have dphi : HasDerivAt phiCapDeriv (1 / (1 - t ^ 2)) t := by
           have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds t := isOpen_Ioo.mem_nhds ⟨by linarith [ht_int.1], lt_trans ht_int.2 hc_lt1⟩
           refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
@@ -16301,7 +16978,7 @@ lemma pc_phiCap_lt_three_fourths_sq {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
               rw [Real.log_div (by linarith [hu.1] : 0 < 1 + u).ne' (by linarith [hu.2] : 0 < 1 - u).ne']))).congr_deriv ?_
           field_simp [h1pt.ne', h1mt.ne']; ring
         have dlin : HasDerivAt (fun w : ℝ => (3 / 2 : ℝ) * w) (3 / 2) t :=
-          ((hasDerivAt_id t).const_mul (3 / 2)).congr_deriv (by ring)
+          ((hasDerivAt_id' t).const_mul (3 / 2)).congr_deriv (by ring)
         rw [(dlin.fun_sub dphi).deriv]
         have ht2 : t ^ 2 < 1 / 3 := by nlinarith [ht_int.1, ht_int.2]
         have h1t2 : 0 < 1 - t ^ 2 := by linarith
@@ -16332,50 +17009,48 @@ lemma pc_phiCap_lt_three_fourths_sq {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
         have hid : Real.log (2 : ℝ) = 2 * Real.log (4 / 3 : ℝ) + Real.log (9 / 8 : ℝ) := by
           conv_lhs => rw [h2eq]
           rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]; push_cast; ring
-        have hcert : 2 * ratLogGeOneHi (4 / 3) 2 + ratLogGeOneHi (9 / 8) 2 < 3 / 4 := by decide
+        have hcert : 2 * ratLogGeOneHi (4 / 3) 2 + ratLogGeOneHi (9 / 8) 2 < 3 / 4 := by
+          have hq : (((QR.ofNat 2).mul (qrLogGeOneHi (QR.mk 4 3) 2)).add
+              (qrLogGeOneHi (QR.mk 9 8) 2)).blt (QR.mk 3 4) = true := by decide
+          rw [QR.blt_eq, decide_eq_true_eq] at hq
+          simp only [QR.add_toRat, QR.mul_toRat, QR.ofNat_toRat, QR.mk_toRat, qrLogGeOneHi_toRat] at hq
+          norm_num at hq
+          exact hq
         have hcr : (2 * (ratLogGeOneHi (4 / 3) 2 : ℝ) + (ratLogGeOneHi (9 / 8) 2 : ℝ)) < 3 / 4 := by
           exact_mod_cast hcert
         push_cast at h1 h2; linarith
       linarith
     have h_conc : ConcaveOn ℝ (Set.Icc c 1) h := by
-      refine concaveOn_of_hasDerivWithinAt_antitone (convex_Icc c 1)
-        (hcont.mono (fun t ht => ⟨le_trans hc_pos.le ht.1, ht.2⟩)) ?_ ?_
+      refine concaveOn_of_hasDerivWithinAt2_nonpos
+        (f' := fun t : ℝ => (3 / 2 : ℝ) * t - phiCapDeriv t)
+        (f'' := fun t : ℝ => 3 / 2 - 1 / (1 - t ^ 2)) (convex_Icc c 1)
+        (hcont.mono (fun t ht => ⟨le_trans hc_pos.le ht.1, ht.2⟩)) ?_ ?_ ?_
       · intro t ht
         have ht_int : t ∈ Set.Ioo c 1 := by simpa [interior_Icc] using ht
         have d1 : HasDerivAt (fun w : ℝ => (3 / 4 : ℝ) * w ^ 2) ((3 / 2 : ℝ) * t) t :=
           (((hasDerivAt_pow 2 t).const_mul (3 / 4))).congr_deriv (by ring)
         exact (d1.fun_sub (hasDerivAt_phiCap (by linarith [hc_pos, ht_int.1]) ht_int.2)).hasDerivWithinAt
-      · have hanti : AntitoneOn (fun t : ℝ => (3 / 2 : ℝ) * t - phiCapDeriv t) (Set.Ico c 1) := by
-          refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ico c 1) ?_ ?_ ?_
-          · refine (continuousOn_const.mul continuousOn_id).sub ?_
-            refine (ContinuousOn.log ?_ (fun t ht => (by linarith [ht.2] : 1 - t ≠ 0))).const_mul (1 / 2)
-            exact (continuousOn_const.add continuousOn_id).div (continuousOn_const.sub continuousOn_id)
-              (fun t ht => by linarith [ht.2])
-          · intro t ht
-            have ht_int : t ∈ Set.Ioo c 1 := by simpa [interior_Ico] using ht
-            have h1pt : 0 < 1 + t := by linarith [hc_pos, ht_int.1]
-            have h1mt : 0 < 1 - t := by linarith [ht_int.2]
-            have d1 := ((hasDerivAt_id t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
-            have d2 := ((hasDerivAt_id t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
-            have dphi : HasDerivAt phiCapDeriv (1 / (1 - t ^ 2)) t := by
-              have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds t := isOpen_Ioo.mem_nhds ⟨by linarith [hc_pos, ht_int.1], ht_int.2⟩
-              refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
-                (Filter.eventuallyEq_of_mem hmem (fun u hu => by
-                  unfold phiCapDeriv
-                  rw [Real.log_div (by linarith [hu.1] : 0 < 1 + u).ne' (by linarith [hu.2] : 0 < 1 - u).ne']))).congr_deriv ?_
-              field_simp [h1pt.ne', h1mt.ne']; ring
-            have dlin : HasDerivAt (fun w : ℝ => (3 / 2 : ℝ) * w) (3 / 2) t :=
-              ((hasDerivAt_id t).const_mul (3 / 2)).congr_deriv (by ring)
-            exact (dlin.fun_sub dphi).hasDerivWithinAt
-          · intro t ht
-            have ht_int : t ∈ Set.Ioo c 1 := by simpa [interior_Ico] using ht
-            have ht2 : 1 / 3 ≤ t ^ 2 := by nlinarith [hc_pos, ht_int.1]
-            have h1t2 : 0 < 1 - t ^ 2 := by nlinarith [hc_pos, ht_int.1, ht_int.2]
-            rw [sub_nonpos, le_div_iff₀ h1t2]; linarith
-        intro x hx y hy hxy
-        have hx_int : x ∈ Set.Ioo c 1 := by simpa [interior_Icc] using hx
-        have hy_int : y ∈ Set.Ioo c 1 := by simpa [interior_Icc] using hy
-        exact hanti ⟨hx_int.1.le, hx_int.2⟩ ⟨hy_int.1.le, hy_int.2⟩ hxy
+      · intro t ht
+        have ht_int : t ∈ Set.Ioo c 1 := by simpa [interior_Icc] using ht
+        have h1pt : 0 < 1 + t := by linarith [hc_pos, ht_int.1]
+        have h1mt : 0 < 1 - t := by linarith [ht_int.2]
+        have d1 := ((hasDerivAt_id' t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
+        have d2 := ((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
+        have dphi : HasDerivAt phiCapDeriv (1 / (1 - t ^ 2)) t := by
+          have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds t := isOpen_Ioo.mem_nhds ⟨by linarith [hc_pos, ht_int.1], ht_int.2⟩
+          refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
+            (Filter.eventuallyEq_of_mem hmem (fun u hu => by
+              unfold phiCapDeriv
+              rw [Real.log_div (by linarith [hu.1] : 0 < 1 + u).ne' (by linarith [hu.2] : 0 < 1 - u).ne']))).congr_deriv ?_
+          field_simp [h1pt.ne', h1mt.ne']; ring
+        have dlin : HasDerivAt (fun w : ℝ => (3 / 2 : ℝ) * w) (3 / 2) t :=
+          ((hasDerivAt_id' t).const_mul (3 / 2)).congr_deriv (by ring)
+        exact (dlin.fun_sub dphi).hasDerivWithinAt
+      · intro t ht
+        have ht_int : t ∈ Set.Ioo c 1 := by simpa [interior_Icc] using ht
+        have ht2 : 1 / 3 ≤ t ^ 2 := by nlinarith [hc_pos, ht_int.1]
+        have h1t2 : 0 < 1 - t ^ 2 := by nlinarith [hc_pos, ht_int.1, ht_int.2]
+        rw [sub_nonpos, le_div_iff₀ h1t2]; linarith
     have h1mc : 0 < 1 - c := sub_pos.mpr hc_lt1
     let theta := (a - c) / (1 - c)
     have hth0 : 0 ≤ theta := div_nonneg (by linarith) h1mc.le
@@ -16851,7 +17526,7 @@ theorem pc1a_capped_optimizer_MB :
           have h1w2 : 0 < 1 - w ^ 2 := by nlinarith [hw.1]
           exact (one_le_div h1w2).mpr (by nlinarith [hw.1])
         have hm : MonotoneOn (fun w : ℝ => phiCapDeriv w - w) (Set.Icc 0 z) := by
-          refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 z) ?_ ?_ ?_
+          refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun w : ℝ => 1 / (1 - w ^ 2) - 1) (convex_Icc 0 z) ?_ ?_ ?_
           · refine ((ContinuousOn.log ?_ (fun w hw => (by linarith [hw.2, hz_lt1] : 1 - w ≠ 0))).const_mul (1 / 2)).sub continuousOn_id
             exact (continuousOn_const.add continuousOn_id).div (continuousOn_const.sub continuousOn_id)
               (fun w hw => by linarith [hw.2, hz_lt1])
@@ -16859,8 +17534,8 @@ theorem pc1a_capped_optimizer_MB :
             have hw_int : w ∈ Set.Ioo (0 : ℝ) z := by simpa [interior_Icc] using hw
             have h1pw : 0 < 1 + w := by linarith [hw_int.1]
             have h1mw : 0 < 1 - w := by linarith [hw_int.2, hz_lt1]
-            have d1 := ((hasDerivAt_id w).const_add 1).congr_deriv (by ring) |>.log h1pw.ne'
-            have d2 := ((hasDerivAt_id w).const_sub 1).congr_deriv (by ring) |>.log h1mw.ne'
+            have d1 := ((hasDerivAt_id' w).const_add 1).congr_deriv (by ring) |>.log h1pw.ne'
+            have d2 := ((hasDerivAt_id' w).const_sub 1).congr_deriv (by ring) |>.log h1mw.ne'
             have dphi : HasDerivAt phiCapDeriv (1 / (1 - w ^ 2)) w := by
               have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds w := isOpen_Ioo.mem_nhds ⟨by linarith [hw_int.1], lt_trans hw_int.2 hz_lt1⟩
               refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
@@ -16868,7 +17543,7 @@ theorem pc1a_capped_optimizer_MB :
                   unfold phiCapDeriv
                   rw [Real.log_div (by linarith [hr.1] : 0 < 1 + r).ne' (by linarith [hr.2] : 0 < 1 - r).ne']))).congr_deriv ?_
               field_simp [h1pw.ne', h1mw.ne']; ring
-            have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+            have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := hasDerivAt_id' w
             exact (dphi.fun_sub hid_w).hasDerivWithinAt
           · intro w hw
             have hw_int : w ∈ Set.Ioo (0 : ℝ) z := by simpa [interior_Icc] using hw
@@ -16959,7 +17634,7 @@ lemma pc_tanh_poly_bounds {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1 / 2) :
       refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 (1 / 2))
         (continuousOn_id.sub (continuous_iff_continuousAt.mpr fun u => (pc_hasDerivAt_tanh u).continuousAt).continuousOn)
         (fun u _ => (by
-          have hid_u : HasDerivAt (fun x : ℝ => x) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+          have hid_u : HasDerivAt (fun x : ℝ => x) 1 u := hasDerivAt_id' u
           exact (hid_u.fun_sub (pc_hasDerivAt_tanh u)).hasDerivWithinAt)) ?_
       intro u _
       have h1 := pc_one_sub_tanh_sq u
@@ -16975,7 +17650,7 @@ lemma pc_tanh_poly_bounds {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1 / 2) :
         ((continuous_iff_continuousAt.mpr fun u => (pc_hasDerivAt_tanh u).continuousAt).continuousOn.sub
           (continuousOn_id.sub ((continuous_pow 3).div_const 3).continuousOn)) ?_ ?_
       · intro u _
-        have hid_u : HasDerivAt (fun x : ℝ => x) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+        have hid_u : HasDerivAt (fun x : ℝ => x) 1 u := hasDerivAt_id' u
         have dp : HasDerivAt (fun w : ℝ => w - w ^ 3 / 3) (1 - u ^ 2) u := by
           have d3 := ((hasDerivAt_pow 3 u).div_const 3).congr_deriv (by ring)
           exact hid_u.fun_sub d3
@@ -16996,7 +17671,7 @@ lemma pc_tanh_poly_bounds {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1 / 2) :
         ((continuous_const.mul (continuous_pow 5)).continuousOn)).sub
         (continuous_iff_continuousAt.mpr fun u => (pc_hasDerivAt_tanh u).continuousAt).continuousOn) ?_ ?_
     · intro u _
-      have hid_u : HasDerivAt (fun x : ℝ => x) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+      have hid_u : HasDerivAt (fun x : ℝ => x) 1 u := hasDerivAt_id' u
       have dp : HasDerivAt (fun w : ℝ => w - w ^ 3 / 3 + 2 / 15 * w ^ 5) (1 - u ^ 2 + 2 / 3 * u ^ 4) u := by
         have d3 := ((hasDerivAt_pow 3 u).div_const 3).congr_deriv (by ring)
         have d5 := ((hasDerivAt_pow 5 u).const_mul (2 / 15 : ℝ)).congr_deriv (by ring)
@@ -17286,12 +17961,12 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
             have hw1 : w < 1 := lt_trans hw_int.2 hu1
             have h1w : 0 < 1 - w := sub_pos.mpr hw1
             have d1 : HasDerivAt (fun x : ℝ => x * Real.log (x / yt)) (Real.log (w / yt) + 1) w := by
-              have dlog := ((hasDerivAt_id w).div_const yt).log (div_pos hw0 hyt_pos).ne'
-              exact ((hasDerivAt_id w).fun_mul dlog).congr_deriv (by field_simp [hw0.ne', hyt_pos.ne']; ring)
+              have dlog := ((hasDerivAt_id' w).div_const yt).log (div_pos hw0 hyt_pos).ne'
+              exact ((hasDerivAt_id' w).fun_mul dlog).congr_deriv (by field_simp [hw0.ne', hyt_pos.ne']; ring)
             have d2 : HasDerivAt (fun x : ℝ => (1 - x) * Real.log ((1 - x) / (1 - yt)))
                 (-(Real.log ((1 - w) / (1 - yt)) + 1)) w := by
               have d1mx : HasDerivAt (fun x : ℝ => 1 - x) (-1) w :=
-                ((hasDerivAt_id w).const_sub 1).congr_deriv (by ring)
+                ((hasDerivAt_id' w).const_sub 1).congr_deriv (by ring)
               have dlog := (d1mx.div_const (1 - yt)).log (div_pos h1w (by linarith)).ne'
               exact (d1mx.fun_mul dlog).congr_deriv (by field_simp [h1w.ne', (by linarith : 1 - yt ≠ 0)]; ring)
             exact (d1.fun_add d2).congr_of_eventuallyEq (Filter.Eventually.of_forall (fun _ => by unfold binKL; ring)) |>.hasDerivWithinAt
@@ -17672,11 +18347,11 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
               have hw1 : w < 1 := lt_trans hw_int.2 hu1
               have h1w : 0 < 1 - w := sub_pos.mpr hw1
               have d1 : HasDerivAt (fun x : ℝ => x * Real.log (x / yc)) (Real.log (w / yc) + 1) w := by
-                have dlog := ((hasDerivAt_id w).div_const yc).log (div_pos hw0 hyc_pos).ne'
-                exact ((hasDerivAt_id w).fun_mul dlog).congr_deriv (by field_simp [hw0.ne', hyc_pos.ne']; ring)
+                have dlog := ((hasDerivAt_id' w).div_const yc).log (div_pos hw0 hyc_pos).ne'
+                exact ((hasDerivAt_id' w).fun_mul dlog).congr_deriv (by field_simp [hw0.ne', hyc_pos.ne']; ring)
               have d2 : HasDerivAt (fun x : ℝ => (1 - x) * Real.log ((1 - x) / (1 - yc)))
                   (-(Real.log ((1 - w) / (1 - yc)) + 1)) w := by
-                have d1mx : HasDerivAt (fun x : ℝ => 1 - x) (-1) w := ((hasDerivAt_id w).const_sub 1).congr_deriv (by ring)
+                have d1mx : HasDerivAt (fun x : ℝ => 1 - x) (-1) w := ((hasDerivAt_id' w).const_sub 1).congr_deriv (by ring)
                 have dlog := (d1mx.div_const (1 - yc)).log (div_pos h1w (by linarith)).ne'
                 exact (d1mx.fun_mul dlog).congr_deriv (by field_simp [h1w.ne', (by linarith : 1 - yc ≠ 0)]; ring)
               exact (d1.fun_add d2).congr_of_eventuallyEq (Filter.Eventually.of_forall (fun _ => by unfold binKL; ring)) |>.hasDerivWithinAt
@@ -17830,11 +18505,11 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
         have hw0 : 0 < w := by linarith [hw.1]
         have h1w : 0 < 1 - w := by linarith [hw.2, hu_le_34]
         have d1 : HasDerivAt (fun x : ℝ => x * Real.log (x / y0)) (Real.log (w / y0) + 1) w :=
-          ((hasDerivAt_id w).fun_mul (((hasDerivAt_id w).div_const y0).log (div_pos hw0 hy0_pos).ne')).congr_deriv
+          ((hasDerivAt_id' w).fun_mul (((hasDerivAt_id' w).div_const y0).log (div_pos hw0 hy0_pos).ne')).congr_deriv
             (by field_simp [hw0.ne', hy0_pos.ne']; ring)
         have d2 : HasDerivAt (fun x : ℝ => (1 - x) * Real.log ((1 - x) / (1 - y0)))
             (-(Real.log ((1 - w) / (1 - y0)) + 1)) w := by
-          have d1mx : HasDerivAt (fun x : ℝ => 1 - x) (-1) w := ((hasDerivAt_id w).const_sub 1).congr_deriv (by ring)
+          have d1mx : HasDerivAt (fun x : ℝ => 1 - x) (-1) w := ((hasDerivAt_id' w).const_sub 1).congr_deriv (by ring)
           exact (d1mx.fun_mul ((d1mx.div_const (1 - y0)).log (div_pos h1w (by linarith)).ne')).congr_deriv
             (by field_simp [h1w.ne', (by linarith : 1 - y0 ≠ 0)]; ring)
         exact ((d1.fun_add d2).congr_of_eventuallyEq (Eventually.of_forall (fun _ => by unfold binKL; ring))).congr_deriv (by ring))
@@ -17957,11 +18632,11 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
           have hw1 : w < 1 := lt_trans hw_int.2 hu1
           have h1w : 0 < 1 - w := sub_pos.mpr hw1
           have d1 : HasDerivAt (fun x : ℝ => x * Real.log (x / y0)) (Real.log (w / y0) + 1) w := by
-            have dlog := ((hasDerivAt_id w).div_const y0).log (div_pos hw0 hy0_pos).ne'
-            exact ((hasDerivAt_id w).fun_mul dlog).congr_deriv (by field_simp [hw0.ne', hy0_pos.ne']; ring)
+            have dlog := ((hasDerivAt_id' w).div_const y0).log (div_pos hw0 hy0_pos).ne'
+            exact ((hasDerivAt_id' w).fun_mul dlog).congr_deriv (by field_simp [hw0.ne', hy0_pos.ne']; ring)
           have d2 : HasDerivAt (fun x : ℝ => (1 - x) * Real.log ((1 - x) / (1 - y0)))
               (-(Real.log ((1 - w) / (1 - y0)) + 1)) w := by
-            have d1mx : HasDerivAt (fun x : ℝ => 1 - x) (-1) w := ((hasDerivAt_id w).const_sub 1).congr_deriv (by ring)
+            have d1mx : HasDerivAt (fun x : ℝ => 1 - x) (-1) w := ((hasDerivAt_id' w).const_sub 1).congr_deriv (by ring)
             have dlog := (d1mx.div_const (1 - y0)).log (div_pos h1w (by linarith)).ne'
             exact (d1mx.fun_mul dlog).congr_deriv (by field_simp [h1w.ne', (by linarith : 1 - y0 ≠ 0)]; ring)
           exact (d1.fun_add d2).congr_of_eventuallyEq (Filter.Eventually.of_forall (fun _ => by unfold binKL; ring)) |>.hasDerivWithinAt
@@ -18093,7 +18768,7 @@ lemma pcS_B_continuousOn_Icc {B : ℝ} (hB0 : 0 < B) :
     have hm1 : m < 1 := lt_of_le_of_lt hm.2 hx_lt1
     unfold pcS_B; simp only [hm.2, hm1, ↓reduceIte]
   refine ContinuousOn.congr ?_ h_eq
-  refine (continuousOn_id.mul ?_).sub (phiCap_convexOn.continuousOn.mono (fun m hm => ⟨by linarith [hm.1], le_trans hm.2 hx_lt1.le⟩))
+  refine (continuousOn_id.mul ?_).sub (phiCap_continuous.continuousOn.mono (fun m hm => ⟨by linarith [hm.1], le_trans hm.2 hx_lt1.le⟩))
   refine pcG_props.1.comp (continuousOn_const.add (continuousOn_const.mul (ContinuousOn.log ?_ ?_))) ?_
   · exact (continuousOn_const.add continuousOn_id).div (continuousOn_const.sub continuousOn_id)
       (fun m hm => by linarith [hm.2, hx_lt1])
@@ -18399,8 +19074,8 @@ theorem pc2_exact_global_minimax_price :
         have ht_int : t ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Ico] using ht
         have h1pt : 0 < 1 + t := by linarith [ht_int.1]
         have h1mt : 0 < 1 - t := by linarith [ht_int.2]
-        have d1 := ((hasDerivAt_id t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
-        have d2 := ((hasDerivAt_id t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
+        have d1 := ((hasDerivAt_id' t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
+        have d2 := ((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
         have dphi : HasDerivAt phiCapDeriv (1 / (1 - t ^ 2)) t := by
           have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds t := isOpen_Ioo.mem_nhds ⟨by linarith [ht_int.1], ht_int.2⟩
           refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
@@ -18550,7 +19225,7 @@ theorem pc2_exact_global_minimax_price :
                 · have hlim : ∀ w ∈ Set.Ioo m 1, gam_l * (w - m) ≤ phiCap w - phiCap m := by
                     intro w hw
                     obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope phiCap phiCapDeriv hw.1
-                      (phiCap_convexOn.continuousOn.mono (fun t ht => ⟨by linarith [hm0, ht.1], le_trans ht.2 hw.2.le⟩))
+                      (phiCap_continuous.continuousOn.mono (fun t ht => ⟨by linarith [hm0, ht.1], le_trans ht.2 hw.2.le⟩))
                       (fun t ht => hasDerivAt_phiCap (by linarith [hm0, ht.1]) (lt_trans ht.2 hw.2))
                     have hpd_c : gam_l ≤ phiCapDeriv c := by
                       rw [← hpd_at_tanh gam_l hgam_l_pos.le]
@@ -18564,7 +19239,7 @@ theorem pc2_exact_global_minimax_price :
                       rw [hslope]; field_simp [(sub_pos.mpr hw.1).ne']
                     nlinarith [sub_pos.mpr hw.1]
                   have hcont_f : ContinuousOn (fun w : ℝ => phiCap w - phiCap m - gam_l * (w - m)) (Set.Icc m 1) :=
-                    ((phiCap_convexOn.continuousOn.mono (fun t ht => ⟨by linarith [hm0, ht.1], ht.2⟩)).sub
+                    ((phiCap_continuous.continuousOn.mono (fun t ht => ⟨by linarith [hm0, ht.1], ht.2⟩)).sub
                       continuousOn_const).sub (continuousOn_const.mul (continuousOn_id.sub continuousOn_const))
                   have hsub_nhds : nhdsWithin (1 : ℝ) (Set.Ioo m 1) ≤ nhdsWithin 1 (Set.Icc m 1) :=
                     nhdsWithin_mono 1 Set.Ioo_subset_Icc_self
@@ -18572,7 +19247,7 @@ theorem pc2_exact_global_minimax_price :
                     (Filter.eventually_nhdsWithin_of_forall (fun w hw => by linarith [hlim w hw]))
                   linarith
                 · obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope phiCap phiCapDeriv hz_lt
-                    (phiCap_convexOn.continuousOn.mono (fun t ht => ⟨by linarith [hm0, ht.1], le_trans ht.2 hz1_lt.le⟩))
+                    (phiCap_continuous.continuousOn.mono (fun t ht => ⟨by linarith [hm0, ht.1], le_trans ht.2 hz1_lt.le⟩))
                     (fun t ht => hasDerivAt_phiCap (by linarith [hm0, ht.1]) (lt_trans ht.2 hz1_lt))
                   have hpd_c : gam_l ≤ phiCapDeriv c := by
                     rw [← hpd_at_tanh gam_l hgam_l_pos.le]
@@ -18643,8 +19318,8 @@ theorem pc2_exact_global_minimax_price :
           have h1pz0 : 0 < 1 + z0 := by linarith
           have h1mz0 : 0 < 1 - z0 := by linarith
           have dv : HasDerivAt vfn (1 / (1 - z0 ^ 2)) z0 := by
-            have d1 := ((hasDerivAt_id z0).const_add 1).congr_deriv (by ring) |>.log h1pz0.ne'
-            have d2 := ((hasDerivAt_id z0).const_sub 1).congr_deriv (by ring) |>.log h1mz0.ne'
+            have d1 := ((hasDerivAt_id' z0).const_add 1).congr_deriv (by ring) |>.log h1pz0.ne'
+            have d2 := ((hasDerivAt_id' z0).const_sub 1).congr_deriv (by ring) |>.log h1mz0.ne'
             have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds z0 := isOpen_Ioo.mem_nhds ⟨by linarith, hz0_lt1⟩
             refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
               (Filter.eventuallyEq_of_mem hmem (fun u hu => by
@@ -18659,7 +19334,7 @@ theorem pc2_exact_global_minimax_price :
             rw [← hqv]
             exact dG.comp z0 ((dv.const_add q).congr_deriv (by ring))
           have dPhi : HasDerivAt phiCap phiCapDeriv z0 := hasDerivAt_phiCap hz0_pos hz0_lt1
-          have hid_z0 : HasDerivAt (fun m : ℝ => m) 1 z0 := by simpa only [id_eq] using hasDerivAt_id z0
+          have hid_z0 : HasDerivAt (fun m : ℝ => m) 1 z0 := hasDerivAt_id' z0
           have dS : HasDerivAt Sfn
               (1 * pcG (q + vfn z0) + z0 * ((Real.log (Real.cosh (q + gam)) / Real.sinh (q + gam) ^ 2) *
                 (1 / (1 - z0 ^ 2))) - phiCapDeriv z0) z0 :=
@@ -18995,7 +19670,7 @@ theorem pc2_exact_global_minimax_price :
             have ht0 : 0 < t := by simpa [interior_Ioi] using ht
             have dnum := (pc_hasDerivAt_cosh t).log (pc_cosh_pos t).ne'
             have dden : HasDerivAt (fun s : ℝ => 2 * s) 2 t :=
-              ((hasDerivAt_id t).const_mul 2).congr_deriv (by ring)
+              ((hasDerivAt_id' t).const_mul 2).congr_deriv (by ring)
             have dq := dnum.fun_div dden (by linarith)
             have hder : dq.deriv = (phiCap (Real.tanh t)) / (2 * t ^ 2) := by
               rw [dq.deriv, Real.tanh_eq_sinh_div_cosh]
@@ -19033,7 +19708,7 @@ theorem pc2_exact_global_minimax_price :
       let hfn0 : ℝ → ℝ := fun m => lam0 * (Real.log (Real.cosh gam0) - gam0 * m + phiCap m + pcS_B B m)
       have hcont_h0 : ContinuousOn hfn0 (Set.Icc 0 x) := by
         have hphi_cont : ContinuousOn phiCap (Set.Icc 0 x) :=
-          phiCap_convexOn.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], le_trans ht.2 hx_lt1.le⟩)
+          phiCap_continuous.continuousOn.mono (fun t ht => ⟨by linarith [ht.1], le_trans ht.2 hx_lt1.le⟩)
         exact continuousOn_const.mul
           (((continuousOn_const.sub (continuousOn_const.mul continuousOn_id)).add hphi_cont).add
             (pcS_B_continuousOn_Icc hB0))
@@ -19282,7 +19957,7 @@ theorem pc2_exact_global_minimax_price :
           · exact h_half p ⟨hp.1, hle⟩
           · have hset : { r : ℝ | ∃ lam > 0, r = pcRegret (1 - p) B lam } =
                 { r : ℝ | ∃ lam > 0, r = pcRegret p B lam } := by
-              ext r; simp only [Set.mem_setOf_eq]
+              ext r; simp only [Set.mem_ofPred_eq]
               constructor <;> rintro ⟨lam, hlam, rfl⟩ <;>
                 exact ⟨lam, hlam, by rw [pcRegret_symm p B lam hp.1 hp.2 hB0.le]⟩
             rw [← hset]
@@ -19471,7 +20146,7 @@ theorem pc2_exact_global_minimax_price :
       have hphi1 : phiCap 1 = Real.log 2 := by
         unfold phiCap; rw [show (1 + (1 : ℝ)) / 2 = 1 by norm_num, binEnt_one]; ring
       rw [← hphi1]
-      exact (phiCap_convexOn.continuousOn 1 ⟨by norm_num, le_rfl⟩).tendsto.comp h_within
+      exact phiCap_continuous.continuousAt.continuousWithinAt.tendsto.comp h_within
     set U_inf := Real.log (5 / 4) / (2 * Real.log 2)
     set lam_inf := 1 / (2 * Real.log 2)
     have hln2_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
@@ -19631,6 +20306,75 @@ noncomputable def pcTrans (B : ℝ) : ℝ :=
 lemma pcTrans_zero : pcTrans 0 = 0 := by
   unfold pcTrans; simp
 
+def pcTransCertQR : Bool :=
+  let l32_lo := qrLogGeOneLo (QR.mk 3 2) 12
+  let l32_hi := qrLogGeOneHi (QR.mk 3 2) 12
+  let l43_lo := qrLogGeOneLo (QR.mk 4 3) 10
+  let l43_hi := qrLogGeOneHi (QR.mk 4 3) 10
+  let l98_lo := qrLogGeOneLo (QR.mk 9 8) 7
+  let l98_hi := qrLogGeOneHi (QR.mk 9 8) 7
+  let l65_lo := qrLogGeOneLo (QR.mk 6 5) 8
+  let l65_hi := qrLogGeOneHi (QR.mk 6 5) 8
+  let l2_lo := ((QR.ofNat 2).mul l43_lo).add l98_lo
+  let l2_hi := ((QR.ofNat 2).mul l43_hi).add l98_hi
+  let l92_lo := ((QR.ofNat 2).mul l32_lo).add l2_lo
+  let l92_hi := ((QR.ofNat 2).mul l32_hi).add l2_hi
+  let l125_lo := l65_lo.add l2_lo
+  let l125_hi := l65_hi.add l2_hi
+  let R_lo := QR.mk 4562571256686 (10 ^ 12)
+  let R_hi := QR.mk 4562571256687 (10 ^ 12)
+  let ln_Rlo_lo := l92_lo.add (qrLogGeOneLo (R_lo.div (QR.mk 9 2)) 4)
+  let ln_Rhi_hi := l92_hi.add (qrLogGeOneHi (R_hi.div (QR.mk 9 2)) 4)
+  let c_lo := (R_lo.add ((QR.ofNat 1).div R_lo)).div (QR.ofNat 2)
+  let c_hi := (R_hi.add ((QR.ofNat 1).div R_hi)).div (QR.ofNat 2)
+  let lnc_lo_hi := l125_hi.sub (qrLogGeOneLo ((QR.mk 12 5).div c_lo) 4)
+  let lnc_hi_lo := l125_lo.sub (qrLogGeOneHi ((QR.mk 12 5).div c_hi) 4)
+  let f_lo_hi := ((((QR.ofNat 2).mul c_lo).sub (QR.ofNat 1)).mul lnc_lo_hi).sub
+    (((R_lo.sub ((QR.ofNat 1).div R_lo)).div (QR.ofNat 2)).mul ln_Rlo_lo)
+  let f_hi_lo := ((((QR.ofNat 2).mul c_hi).sub (QR.ofNat 1)).mul lnc_hi_lo).sub
+    (((R_hi.sub ((QR.ofNat 1).div R_hi)).div (QR.ofNat 2)).mul ln_Rhi_hi)
+  f_lo_hi.blt (QR.ofNat 0) && (QR.ofNat 0).blt f_hi_lo &&
+    (QR.mk 1517886336690 (10 ^ 12)).blt ln_Rlo_lo && ln_Rhi_hi.blt (QR.mk 1517886336691 (10 ^ 12))
+
+lemma pcTransCertQR_ok : pcTransCertQR = true := by decide
+
+lemma pcTransCertQR_sound :
+    let l32_lo : ℚ := ratLogGeOneLo (3 / 2) 12
+    let l32_hi : ℚ := ratLogGeOneHi (3 / 2) 12
+    let l43_lo : ℚ := ratLogGeOneLo (4 / 3) 10
+    let l43_hi : ℚ := ratLogGeOneHi (4 / 3) 10
+    let l98_lo : ℚ := ratLogGeOneLo (9 / 8) 7
+    let l98_hi : ℚ := ratLogGeOneHi (9 / 8) 7
+    let l65_lo : ℚ := ratLogGeOneLo (6 / 5) 8
+    let l65_hi : ℚ := ratLogGeOneHi (6 / 5) 8
+    let l2_lo : ℚ := 2 * l43_lo + l98_lo
+    let l2_hi : ℚ := 2 * l43_hi + l98_hi
+    let l92_lo : ℚ := 2 * l32_lo + l2_lo
+    let l92_hi : ℚ := 2 * l32_hi + l2_hi
+    let l125_lo : ℚ := l65_lo + l2_lo
+    let l125_hi : ℚ := l65_hi + l2_hi
+    let R_lo : ℚ := 4562571256686 / 10 ^ 12
+    let R_hi : ℚ := 4562571256687 / 10 ^ 12
+    let ln_Rlo_lo : ℚ := l92_lo + ratLogGeOneLo (R_lo / (9 / 2)) 4
+    let ln_Rhi_hi : ℚ := l92_hi + ratLogGeOneHi (R_hi / (9 / 2)) 4
+    let c_lo : ℚ := (R_lo + 1 / R_lo) / 2
+    let c_hi : ℚ := (R_hi + 1 / R_hi) / 2
+    let lnc_lo_hi : ℚ := l125_hi - ratLogGeOneLo ((12 / 5) / c_lo) 4
+    let lnc_hi_lo : ℚ := l125_lo - ratLogGeOneHi ((12 / 5) / c_hi) 4
+    let f_lo_hi : ℚ := (2 * c_lo - 1) * lnc_lo_hi - (R_lo - 1 / R_lo) / 2 * ln_Rlo_lo
+    let f_hi_lo : ℚ := (2 * c_hi - 1) * lnc_hi_lo - (R_hi - 1 / R_hi) / 2 * ln_Rhi_hi
+    f_lo_hi < 0 ∧ 0 < f_hi_lo ∧
+      (1517886336690 / 10 ^ 12 : ℚ) < ln_Rlo_lo ∧ ln_Rhi_hi < (1517886336691 / 10 ^ 12 : ℚ) := by
+  have h := pcTransCertQR_ok
+  unfold pcTransCertQR at h
+  simp only [Bool.and_eq_true, QR.blt_eq, decide_eq_true_eq,
+    QR.mk_toRat, QR.ofNat_toRat, QR.add_toRat, QR.sub_toRat, QR.mul_toRat, QR.div_toRat,
+    qrLogGeOneLo_toRat, qrLogGeOneHi_toRat] at h
+  dsimp only
+  norm_num at h ⊢
+  rcases h with ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩
+  exact ⟨h1, h2, h3, h4⟩
+
 private lemma pcTrans_unique_root_aux :
     (∃! B_c : ℝ, 0 < B_c ∧ pcTrans B_c = 0) ∧
     (∀ {B_c : ℝ}, 0 < B_c → pcTrans B_c = 0 →
@@ -19648,7 +20392,7 @@ private lemma pcTrans_unique_root_aux :
       · intro t ht
         have ht0 : 0 < t := by simpa [interior_Ici] using ht
         have dG : HasDerivAt G (t * Real.sinh t) t := by
-          have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := by simpa only [id_eq] using hasDerivAt_id t
+          have hid_t : HasDerivAt (fun w : ℝ => w) 1 t := hasDerivAt_id' t
           have d1 := (hid_t.fun_mul (pc_hasDerivAt_cosh t)).fun_sub (pc_hasDerivAt_sinh t)
           exact d1.congr_deriv (by ring)
         rw [dG.deriv]; exact mul_pos ht0 (pc_sinh_pos_of_pos ht0)
@@ -19663,7 +20407,7 @@ private lemma pcTrans_unique_root_aux :
     have d2 : HasDerivAt (fun t => Real.log (Real.cosh t)) (Real.sinh B / Real.cosh B) B :=
       (pc_hasDerivAt_cosh B).log hc.ne'
     have d3 : HasDerivAt (fun t => t * Real.sinh t) (Real.sinh B + B * Real.cosh B) B :=
-      ((hasDerivAt_id B).fun_mul (pc_hasDerivAt_sinh B)).congr_deriv (by ring)
+      ((hasDerivAt_id' B).fun_mul (pc_hasDerivAt_sinh B)).congr_deriv (by ring)
     refine ((d1.fun_mul d2).fun_sub d3).congr_deriv ?_
     dsimp [H]; field_simp [hc.ne', hs.ne']; ring
   have hH_mono : StrictMonoOn H (Set.Ioi 0) := by
@@ -19681,7 +20425,7 @@ private lemma pcTrans_unique_root_aux :
         simpa [one_div] using ((pc_hasDerivAt_cosh t).inv hc.ne').congr_deriv (by ring)
       have d3 : HasDerivAt (fun u => u * Real.cosh u / Real.sinh u)
           (((Real.cosh t + t * Real.sinh t) * Real.sinh t - t * Real.cosh t * Real.cosh t) / Real.sinh t ^ 2) t :=
-        ((hasDerivAt_id t).fun_mul (pc_hasDerivAt_cosh t)).fun_div (pc_hasDerivAt_sinh t) hs.ne'
+        ((hasDerivAt_id' t).fun_mul (pc_hasDerivAt_cosh t)).fun_div (pc_hasDerivAt_sinh t) hs.ne'
       have dH := (d1.fun_sub d2).fun_sub d3
       have hid := pc_cosh_sq_sub_sinh_sq t
       have hder : dH.deriv =
@@ -19718,10 +20462,12 @@ private lemma pcTrans_unique_root_aux :
   let lnc_hi_lo : ℚ := l125_lo - ratLogGeOneHi ((12 / 5) / c_hi) 4
   let f_lo_hi : ℚ := (2 * c_lo - 1) * lnc_lo_hi - (R_lo - 1 / R_lo) / 2 * ln_Rlo_lo
   let f_hi_lo : ℚ := (2 * c_hi - 1) * lnc_hi_lo - (R_hi - 1 / R_hi) / 2 * ln_Rhi_hi
-  have hdec1 : f_lo_hi < 0 := by decide
-  have hdec2 : 0 < f_hi_lo := by decide
-  have hdec3 : (1517886336690 / 10 ^ 12 : ℚ) < ln_Rlo_lo := by decide
-  have hdec4 : ln_Rhi_hi < (1517886336691 / 10 ^ 12 : ℚ) := by decide
+  have hdec_all := pcTransCertQR_sound
+  dsimp only at hdec_all
+  have hdec1 : f_lo_hi < 0 := hdec_all.1
+  have hdec2 : 0 < f_hi_lo := hdec_all.2.1
+  have hdec3 : (1517886336690 / 10 ^ 12 : ℚ) < ln_Rlo_lo := hdec_all.2.2.1
+  have hdec4 : ln_Rhi_hi < (1517886336691 / 10 ^ 12 : ℚ) := hdec_all.2.2.2
   have hl32 := ratLogGeOne_spec (q := 3 / 2) (by norm_num) 12
   have hl43 := ratLogGeOne_spec (q := 4 / 3) (by norm_num) 10
   have hl98 := ratLogGeOne_spec (q := 9 / 8) (by norm_num) 7
@@ -19833,11 +20579,11 @@ private lemma pcTrans_unique_root_aux :
           refine monotoneOn_of_deriv_nonneg (convex_Icc 0 (1 / 4))
             ((continuousOn_const.mul continuousOn_id).sub Real.continuous_sinh.continuousOn) ?_ ?_
           · intro u _
-            have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+            have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := hasDerivAt_id' u
             exact ((hid_u.const_mul 2).fun_sub (pc_hasDerivAt_cosh u)).differentiableAt.differentiableWithinAt
           · intro u hu
             have hu_int : u ∈ Set.Ioo (0 : ℝ) (1 / 4) := by simpa [interior_Icc] using hu
-            have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+            have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := hasDerivAt_id' u
             have dG2 : HasDerivAt G2 (2 - Real.cosh u) u :=
               ((hid_u.const_mul 2).fun_sub (pc_hasDerivAt_cosh u)).congr_deriv (by ring)
             rw [dG2.deriv]
@@ -19866,12 +20612,12 @@ private lemma pcTrans_unique_root_aux :
           refine monotoneOn_of_deriv_nonneg (convex_Ici 0)
             ((continuousOn_id.mul Real.continuous_sinh.continuousOn).sub (Real.continuous_cosh.continuousOn.sub continuousOn_const))
             (fun u _ => (by
-              have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+              have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := hasDerivAt_id' u
               exact ((hid_u.fun_mul (pc_hasDerivAt_sinh u)).fun_sub
                 ((pc_hasDerivAt_cosh u).sub_const 1)).differentiableAt.differentiableWithinAt)) ?_
           intro u hu
           have hu0 : 0 < u := by simpa [interior_Ici] using hu
-          have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+          have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := hasDerivAt_id' u
           have dG3 : HasDerivAt G3 (u * Real.cosh u) u :=
             ((hid_u.fun_mul (pc_hasDerivAt_sinh u)).fun_sub
               ((pc_hasDerivAt_cosh u).sub_const 1)).congr_deriv (by ring)
@@ -19958,6 +20704,77 @@ private lemma pcTrans_unique_root_aux :
 /-- **PC3**: Unique transition diameter `B_c ∈ (1.517886336690, 1.517886336691)` of the zero-gain
 worst prior (boundary `m_* = tanh(B/2)` for `B ≤ B_c` vs interior `m_* < tanh(B/2)` for `B > B_c`),
 together with tight `B = ln 3` enclosures below `B_c`. -/
+def pc2GapCertQR : Bool :=
+  let l32_lo := qrLogGeOneLo (QR.mk 3 2) 12
+  let l32_hi := qrLogGeOneHi (QR.mk 3 2) 12
+  let l43_lo := qrLogGeOneLo (QR.mk 4 3) 10
+  let l43_hi := qrLogGeOneHi (QR.mk 4 3) 10
+  let l98_lo := qrLogGeOneLo (QR.mk 9 8) 7
+  let l98_hi := qrLogGeOneHi (QR.mk 9 8) 7
+  let l54_lo := qrLogGeOneLo (QR.mk 5 4) 10
+  let l54_hi := qrLogGeOneHi (QR.mk 5 4) 10
+  let l2_lo := ((QR.ofNat 2).mul l43_lo).add l98_lo
+  let l2_hi := ((QR.ofNat 2).mul l43_hi).add l98_hi
+  let M_lo := (((QR.mk 1 8).mul l2_lo).add ((QR.mk 3 8).mul l32_lo)).sub ((QR.mk 5 8).mul l54_hi)
+  let M_hi := (((QR.mk 1 8).mul l2_hi).add ((QR.mk 3 8).mul l32_hi)).sub ((QR.mk 5 8).mul l54_lo)
+  let z_lo := QR.mk 42426914056928 (10 ^ 14)
+  let z_hi := QR.mk 42426914056930 (10 ^ 14)
+  let q_lo := (QR.ofNat 1).div ((QR.ofNat 1).sub (z_lo.mul z_lo))
+  let q_hi := (QR.ofNat 1).div ((QR.ofNat 1).sub (z_hi.mul z_hi))
+  let ln_qlo_hi := l54_hi.sub (qrLogGeOneLo ((QR.mk 5 4).div q_lo) 4)
+  let ln_qhi_lo := l54_lo.sub (qrLogGeOneHi ((QR.mk 5 4).div q_hi) 4)
+  let r_lo := ((QR.ofNat 1).add z_lo).div ((QR.ofNat 1).sub z_lo)
+  let r_hi := ((QR.ofNat 1).add z_hi).div ((QR.ofNat 1).sub z_hi)
+  let gam_lo := (QR.mk 1 2).mul ((l2_lo.add l54_lo).sub (qrLogGeOneHi ((QR.mk 5 2).div r_lo) 4))
+  let gam_hi := (QR.mk 1 2).mul ((l2_hi.add l54_hi).sub (qrLogGeOneLo ((QR.mk 5 2).div r_hi) 4))
+  (QR.mk 9922809353917 (10 ^ 14)).blt M_lo && M_hi.blt (QR.mk 9922809353918 (10 ^ 14)) &&
+    ln_qlo_hi.blt ((QR.ofNat 2).mul M_lo) && ((QR.ofNat 2).mul M_hi).blt ln_qhi_lo &&
+    (QR.mk 452886891878 (10 ^ 12)).blt gam_lo && gam_hi.blt (QR.mk 452886891879 (10 ^ 12)) &&
+    (QR.mk 1104028420707 (10 ^ 12)).blt ((QR.ofNat 1).div ((QR.ofNat 2).mul gam_hi)) &&
+    ((QR.ofNat 1).div ((QR.ofNat 2).mul gam_lo)).blt (QR.mk 1104028420708 (10 ^ 12)) &&
+    (QR.mk 109550635399 (10 ^ 12)).blt (M_lo.div ((QR.ofNat 2).mul gam_hi)) &&
+    (M_hi.div ((QR.ofNat 2).mul gam_lo)).blt (QR.mk 109550635400 (10 ^ 12))
+
+lemma pc2GapCertQR_ok : pc2GapCertQR = true := by decide
+
+lemma pc2GapCertQR_sound :
+    let l32_lo : ℚ := ratLogGeOneLo (3 / 2) 12
+    let l32_hi : ℚ := ratLogGeOneHi (3 / 2) 12
+    let l43_lo : ℚ := ratLogGeOneLo (4 / 3) 10
+    let l43_hi : ℚ := ratLogGeOneHi (4 / 3) 10
+    let l98_lo : ℚ := ratLogGeOneLo (9 / 8) 7
+    let l98_hi : ℚ := ratLogGeOneHi (9 / 8) 7
+    let l54_lo : ℚ := ratLogGeOneLo (5 / 4) 10
+    let l54_hi : ℚ := ratLogGeOneHi (5 / 4) 10
+    let l2_lo : ℚ := 2 * l43_lo + l98_lo
+    let l2_hi : ℚ := 2 * l43_hi + l98_hi
+    let M_lo : ℚ := (1 / 8) * l2_lo + (3 / 8) * l32_lo - (5 / 8) * l54_hi
+    let M_hi : ℚ := (1 / 8) * l2_hi + (3 / 8) * l32_hi - (5 / 8) * l54_lo
+    let z_lo : ℚ := 42426914056928 / 10 ^ 14
+    let z_hi : ℚ := 42426914056930 / 10 ^ 14
+    let q_lo : ℚ := 1 / (1 - z_lo * z_lo)
+    let q_hi : ℚ := 1 / (1 - z_hi * z_hi)
+    let ln_qlo_hi : ℚ := l54_hi - ratLogGeOneLo ((5 / 4) / q_lo) 4
+    let ln_qhi_lo : ℚ := l54_lo - ratLogGeOneHi ((5 / 4) / q_hi) 4
+    let r_lo : ℚ := (1 + z_lo) / (1 - z_lo)
+    let r_hi : ℚ := (1 + z_hi) / (1 - z_hi)
+    let gam_lo : ℚ := (1 / 2) * (l2_lo + l54_lo - ratLogGeOneHi ((5 / 2) / r_lo) 4)
+    let gam_hi : ℚ := (1 / 2) * (l2_hi + l54_hi - ratLogGeOneLo ((5 / 2) / r_hi) 4)
+    (9922809353917 / 10 ^ 14 : ℚ) < M_lo ∧ M_hi < (9922809353918 / 10 ^ 14 : ℚ) ∧
+      ln_qlo_hi < 2 * M_lo ∧ 2 * M_hi < ln_qhi_lo ∧
+      (452886891878 / 10 ^ 12 : ℚ) < gam_lo ∧ gam_hi < (452886891879 / 10 ^ 12 : ℚ) ∧
+      (1104028420707 / 10 ^ 12 : ℚ) < 1 / (2 * gam_hi) ∧ 1 / (2 * gam_lo) < (1104028420708 / 10 ^ 12 : ℚ) ∧
+      (109550635399 / 10 ^ 12 : ℚ) < M_lo / (2 * gam_hi) ∧ M_hi / (2 * gam_lo) < (109550635400 / 10 ^ 12 : ℚ) := by
+  have h := pc2GapCertQR_ok
+  unfold pc2GapCertQR at h
+  simp only [Bool.and_eq_true, QR.blt_eq, decide_eq_true_eq,
+    QR.mk_toRat, QR.ofNat_toRat, QR.add_toRat, QR.sub_toRat, QR.mul_toRat, QR.div_toRat,
+    qrLogGeOneLo_toRat, qrLogGeOneHi_toRat] at h
+  dsimp only
+  norm_num at h ⊢
+  rcases h with ⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩
+  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
+
 theorem pc3_worst_zero_gain_prior_transition :
     (∃! B_c : ℝ, 0 < B_c ∧ pcTrans B_c = 0) ∧
     (∀ {B_c : ℝ}, 0 < B_c → pcTrans B_c = 0 →
@@ -20001,7 +20818,7 @@ theorem pc3_worst_zero_gain_prior_transition :
           have hsh := pc_sinh_pos_of_pos hs0
           have d1 : HasDerivAt (fun t => Real.cosh (2 * t - q)) (2 * Real.sinh (2 * s - q)) s := by
             have d_in : HasDerivAt (fun t : ℝ => 2 * t - q) 2 s :=
-              (((hasDerivAt_id s).const_mul 2).sub_const q).congr_deriv (by ring)
+              (((hasDerivAt_id' s).const_mul 2).sub_const q).congr_deriv (by ring)
             exact ((pc_hasDerivAt_cosh (2 * s - q)).comp s d_in).congr_deriv (by ring)
           have d2 : HasDerivAt (fun t => Real.log (Real.cosh t)) (Real.sinh s / Real.cosh s) s :=
             (pc_hasDerivAt_cosh s).log hc.ne'
@@ -20037,8 +20854,8 @@ theorem pc3_worst_zero_gain_prior_transition :
         have h1pm : 0 < 1 + m := by linarith [hm.1]
         have h1mm : 0 < 1 - m := by linarith
         have dv : HasDerivAt vfn (1 / (1 - m ^ 2)) m := by
-          have d1 := ((hasDerivAt_id m).const_add 1).congr_deriv (by ring) |>.log h1pm.ne'
-          have d2 := ((hasDerivAt_id m).const_sub 1).congr_deriv (by ring) |>.log h1mm.ne'
+          have d1 := ((hasDerivAt_id' m).const_add 1).congr_deriv (by ring) |>.log h1pm.ne'
+          have d2 := ((hasDerivAt_id' m).const_sub 1).congr_deriv (by ring) |>.log h1mm.ne'
           have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds m := isOpen_Ioo.mem_nhds ⟨by linarith [hm.1], hm1⟩
           refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
             (Filter.eventuallyEq_of_mem hmem (fun u hu => by
@@ -20054,7 +20871,7 @@ theorem pc3_worst_zero_gain_prior_transition :
             ((Real.log (Real.cosh s) / Real.sinh s ^ 2) * (1 / (1 - m ^ 2))) m :=
           dG.comp m ((dv.const_add q).congr_deriv (by ring))
         have dPhi := hasDerivAt_phiCap hm.1 hm1
-        have hid_m : HasDerivAt (fun u : ℝ => u) 1 m := by simpa only [id_eq] using hasDerivAt_id m
+        have hid_m : HasDerivAt (fun u : ℝ => u) 1 m := hasDerivAt_id' m
         have dF := (hid_m.fun_mul dGv).fun_sub dPhi
         have htm : Real.tanh v = m := by
           have he2v : Real.exp (2 * v) = (1 + m) / (1 - m) := by
@@ -20202,8 +21019,8 @@ theorem pc3_worst_zero_gain_prior_transition :
       have h1px : 0 < 1 + x := by linarith
       have h1mx : 0 < 1 - x := by linarith
       have dv : HasDerivAt vfn (1 / (1 - x ^ 2)) x := by
-        have d1 := ((hasDerivAt_id x).const_add 1).congr_deriv (by ring) |>.log h1px.ne'
-        have d2 := ((hasDerivAt_id x).const_sub 1).congr_deriv (by ring) |>.log h1mx.ne'
+        have d1 := ((hasDerivAt_id' x).const_add 1).congr_deriv (by ring) |>.log h1px.ne'
+        have d2 := ((hasDerivAt_id' x).const_sub 1).congr_deriv (by ring) |>.log h1mx.ne'
         have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds x := isOpen_Ioo.mem_nhds ⟨by linarith, hx_lt1⟩
         refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
           (Filter.eventuallyEq_of_mem hmem (fun u hu => by
@@ -20217,7 +21034,7 @@ theorem pc3_worst_zero_gain_prior_transition :
           ((Real.log (Real.cosh B) / Real.sinh B ^ 2) * (1 / (1 - x ^ 2))) x := by
         rw [← hqx]; exact dG.comp x ((dv.const_add q).congr_deriv (by ring))
       have dPhi := hasDerivAt_phiCap hx_pos hx_lt1
-      have hid_x : HasDerivAt (fun m : ℝ => m) 1 x := by simpa only [id_eq] using hasDerivAt_id x
+      have hid_x : HasDerivAt (fun m : ℝ => m) 1 x := hasDerivAt_id' x
       have dF := (hid_x.fun_mul dGv).fun_sub dPhi
       set dval := -pcTrans B / (2 * Real.sinh B)
       have hdval_neg : dval < 0 := by
@@ -20361,7 +21178,7 @@ theorem pc3_worst_zero_gain_prior_transition :
                   have hc := pc_cosh_pos s; have hsh := pc_sinh_pos_of_pos hs0
                   have d1 : HasDerivAt (fun t => Real.cosh (2 * t - q)) (2 * Real.sinh (2 * s - q)) s :=
                     ((pc_hasDerivAt_cosh (2 * s - q)).comp s
-                      ((((hasDerivAt_id s).const_mul 2).sub_const q).congr_deriv (by ring))).congr_deriv (by ring)
+                      ((((hasDerivAt_id' s).const_mul 2).sub_const q).congr_deriv (by ring))).congr_deriv (by ring)
                   have d2 := (pc_hasDerivAt_cosh s).log hc.ne'
                   have d3 : HasDerivAt (fun t => Real.sinh t ^ 2) (2 * Real.sinh s * Real.cosh s) s :=
                     ((pc_hasDerivAt_sinh s).fun_pow 2).congr_deriv (by ring)
@@ -20387,8 +21204,8 @@ theorem pc3_worst_zero_gain_prior_transition :
                 have h1pu : 0 < 1 + u := by linarith [hu_int.1]
                 have h1mu : 0 < 1 - u := by linarith
                 have dv : HasDerivAt vfn (1 / (1 - u ^ 2)) u := by
-                  have d1 := ((hasDerivAt_id u).const_add 1).congr_deriv (by ring) |>.log h1pu.ne'
-                  have d2 := ((hasDerivAt_id u).const_sub 1).congr_deriv (by ring) |>.log h1mu.ne'
+                  have d1 := ((hasDerivAt_id' u).const_add 1).congr_deriv (by ring) |>.log h1pu.ne'
+                  have d2 := ((hasDerivAt_id' u).const_sub 1).congr_deriv (by ring) |>.log h1mu.ne'
                   have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds u := isOpen_Ioo.mem_nhds ⟨by linarith [hu_int.1], hu1⟩
                   refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
                     (Filter.eventuallyEq_of_mem hmem (fun w hw => by
@@ -20401,7 +21218,7 @@ theorem pc3_worst_zero_gain_prior_transition :
                 have dGv : HasDerivAt (fun w => pcG (q + vfn w))
                     ((Real.log (Real.cosh s) / Real.sinh s ^ 2) * (1 / (1 - u ^ 2))) u :=
                   dG.comp u ((dv.const_add q).congr_deriv (by ring))
-                have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+                have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := hasDerivAt_id' u
                 have dF := (hid_u.fun_mul dGv).fun_sub (hasDerivAt_phiCap hu_int.1 hu1)
                 have htu : Real.tanh v = u := by
                   have he2v : Real.exp (2 * v) = (1 + u) / (1 - u) := by
@@ -20502,16 +21319,18 @@ theorem pc3_worst_zero_gain_prior_transition :
     let r_hi : ℚ := (1 + z_hi) / (1 - z_hi)
     let gam_lo : ℚ := (1 / 2) * (l2_lo + l54_lo - ratLogGeOneHi ((5 / 2) / r_lo) 4)
     let gam_hi : ℚ := (1 / 2) * (l2_hi + l54_hi - ratLogGeOneLo ((5 / 2) / r_hi) 4)
-    have hdecM1 : (9922809353917 / 10 ^ 14 : ℚ) < M_lo := by decide
-    have hdecM2 : M_hi < (9922809353918 / 10 ^ 14 : ℚ) := by decide
-    have hdecQ1 : ln_qlo_hi < 2 * M_lo := by decide
-    have hdecQ2 : 2 * M_hi < ln_qhi_lo := by decide
-    have hdecG1 : (452886891878 / 10 ^ 12 : ℚ) < gam_lo := by decide
-    have hdecG2 : gam_hi < (452886891879 / 10 ^ 12 : ℚ) := by decide
-    have hdecL1 : (1104028420707 / 10 ^ 12 : ℚ) < 1 / (2 * gam_hi) := by decide
-    have hdecL2 : 1 / (2 * gam_lo) < (1104028420708 / 10 ^ 12 : ℚ) := by decide
-    have hdecU1 : (109550635399 / 10 ^ 12 : ℚ) < M_lo / (2 * gam_hi) := by decide
-    have hdecU2 : M_hi / (2 * gam_lo) < (109550635400 / 10 ^ 12 : ℚ) := by decide
+    have hdec_all := pc2GapCertQR_sound
+    dsimp only at hdec_all
+    have hdecM1 : (9922809353917 / 10 ^ 14 : ℚ) < M_lo := hdec_all.1
+    have hdecM2 : M_hi < (9922809353918 / 10 ^ 14 : ℚ) := hdec_all.2.1
+    have hdecQ1 : ln_qlo_hi < 2 * M_lo := hdec_all.2.2.1
+    have hdecQ2 : 2 * M_hi < ln_qhi_lo := hdec_all.2.2.2.1
+    have hdecG1 : (452886891878 / 10 ^ 12 : ℚ) < gam_lo := hdec_all.2.2.2.2.1
+    have hdecG2 : gam_hi < (452886891879 / 10 ^ 12 : ℚ) := hdec_all.2.2.2.2.2.1
+    have hdecL1 : (1104028420707 / 10 ^ 12 : ℚ) < 1 / (2 * gam_hi) := hdec_all.2.2.2.2.2.2.1
+    have hdecL2 : 1 / (2 * gam_lo) < (1104028420708 / 10 ^ 12 : ℚ) := hdec_all.2.2.2.2.2.2.2.1
+    have hdecU1 : (109550635399 / 10 ^ 12 : ℚ) < M_lo / (2 * gam_hi) := hdec_all.2.2.2.2.2.2.2.2.1
+    have hdecU2 : M_hi / (2 * gam_lo) < (109550635400 / 10 ^ 12 : ℚ) := hdec_all.2.2.2.2.2.2.2.2.2
     have hl32 := ratLogGeOne_spec (q := 3 / 2) (by norm_num) 12
     have hl43 := ratLogGeOne_spec (q := 4 / 3) (by norm_num) 10
     have hl98 := ratLogGeOne_spec (q := 9 / 8) (by norm_num) 7
@@ -20706,8 +21525,8 @@ private lemma pc_phiCap_poly_enclosure {t : ℝ} (ht0 : 0 ≤ t) (ht12 : t ≤ 1
     intro u hu
     have h1pu : 0 < 1 + u := by linarith [hu.1]
     have h1mu : 0 < 1 - u := by linarith [hu.2]
-    have d1 := ((hasDerivAt_id u).const_add 1).congr_deriv (by ring) |>.log h1pu.ne'
-    have d2 := ((hasDerivAt_id u).const_sub 1).congr_deriv (by ring) |>.log h1mu.ne'
+    have d1 := ((hasDerivAt_id' u).const_add 1).congr_deriv (by ring) |>.log h1pu.ne'
+    have d2 := ((hasDerivAt_id' u).const_sub 1).congr_deriv (by ring) |>.log h1mu.ne'
     have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds u := isOpen_Ioo.mem_nhds ⟨by linarith [hu.1], by linarith [hu.2]⟩
     refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
       (Filter.eventuallyEq_of_mem hmem (fun w hw => by
@@ -20723,13 +21542,13 @@ private lemma pc_phiCap_poly_enclosure {t : ℝ} (ht0 : 0 ≤ t) (ht12 : t ≤ 1
       (hcont_pd.sub (continuousOn_id.add ((continuousOn_id.pow 3).div_const 3))) ?_ ?_
     · intro u hu
       have hu_int : u ∈ Set.Ioo (0 : ℝ) (1 / 2) := by simpa [interior_Icc] using hu
-      have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+      have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := hasDerivAt_id' u
       have d_poly : HasDerivAt (fun w : ℝ => w + w ^ 3 / 3) (1 + u ^ 2) u :=
         (hid_u.fun_add ((hasDerivAt_pow 3 u).div_const 3)).congr_deriv (by ring)
       exact ((hd_deriv_eq u hu_int).fun_sub d_poly).differentiableAt.differentiableWithinAt
     · intro u hu
       have hu_int : u ∈ Set.Ioo (0 : ℝ) (1 / 2) := by simpa [interior_Icc] using hu
-      have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+      have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := hasDerivAt_id' u
       have d_poly : HasDerivAt (fun w : ℝ => w + w ^ 3 / 3) (1 + u ^ 2) u :=
         (hid_u.fun_add ((hasDerivAt_pow 3 u).div_const 3)).congr_deriv (by ring)
       rw [((hd_deriv_eq u hu_int).fun_sub d_poly).deriv]
@@ -20740,14 +21559,14 @@ private lemma pc_phiCap_poly_enclosure {t : ℝ} (ht0 : 0 ≤ t) (ht12 : t ≤ 1
         (continuousOn_const.mul (continuousOn_id.pow 5))).sub hcont_pd) ?_ ?_
     · intro u hu
       have hu_int : u ∈ Set.Ioo (0 : ℝ) (1 / 2) := by simpa [interior_Icc] using hu
-      have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+      have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := hasDerivAt_id' u
       have d_poly : HasDerivAt (fun w : ℝ => w + w ^ 3 / 3 + 2 / 5 * w ^ 5) (1 + u ^ 2 + 2 * u ^ 4) u :=
         ((hid_u.fun_add ((hasDerivAt_pow 3 u).div_const 3)).fun_add
           ((hasDerivAt_pow 5 u).const_mul (2 / 5))).congr_deriv (by ring)
       exact (d_poly.fun_sub (hd_deriv_eq u hu_int)).differentiableAt.differentiableWithinAt
     · intro u hu
       have hu_int : u ∈ Set.Ioo (0 : ℝ) (1 / 2) := by simpa [interior_Icc] using hu
-      have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := by simpa only [id_eq] using hasDerivAt_id u
+      have hid_u : HasDerivAt (fun w : ℝ => w) 1 u := hasDerivAt_id' u
       have d_poly : HasDerivAt (fun w : ℝ => w + w ^ 3 / 3 + 2 / 5 * w ^ 5) (1 + u ^ 2 + 2 * u ^ 4) u :=
         ((hid_u.fun_add ((hasDerivAt_pow 3 u).div_const 3)).fun_add
           ((hasDerivAt_pow 5 u).const_mul (2 / 5))).congr_deriv (by ring)
@@ -20761,7 +21580,7 @@ private lemma pc_phiCap_poly_enclosure {t : ℝ} (ht0 : 0 ≤ t) (ht12 : t ≤ 1
     have h2 := hpd_hi_fn ⟨le_rfl, by norm_num⟩ hu hu.1
     rw [hpd_0] at h1 h2; norm_num at h1 h2; exact ⟨by linarith, by linarith⟩
   have hcont_phi : ContinuousOn phiCap (Set.Icc 0 (1 / 2)) :=
-    phiCap_convexOn.continuousOn.mono (fun u hu => ⟨by linarith [hu.1], by linarith [hu.2]⟩)
+    phiCap_continuous.continuousOn.mono (fun u hu => ⟨by linarith [hu.1], by linarith [hu.2]⟩)
   have hphi_lo_fn : MonotoneOn (fun u => phiCap u - (u ^ 2 / 2 + u ^ 4 / 12)) (Set.Icc 0 (1 / 2)) := by
     refine monotoneOn_of_deriv_nonneg (convex_Icc 0 (1 / 2))
       (hcont_phi.sub (((continuousOn_id.pow 2).div_const 2).add ((continuousOn_id.pow 4).div_const 12))) ?_ ?_
@@ -20812,10 +21631,10 @@ private lemma pc_tanh_log_cosh_poly_enclosure {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s
     have hm : MonotoneOn (fun w : ℝ => w - Real.tanh w) (Set.Icc 0 1) := by
       refine monotoneOn_of_deriv_nonneg (convex_Icc 0 1) (continuousOn_id.sub hcont_th)
         (fun w _ => (by
-          have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+          have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := hasDerivAt_id' w
           exact (hid_w.fun_sub (pc_hasDerivAt_tanh w)).differentiableAt.differentiableWithinAt)) ?_
       intro w _
-      have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+      have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := hasDerivAt_id' w
       rw [(hid_w.fun_sub (pc_hasDerivAt_tanh w)).deriv]
       have hid := pc_cosh_sq_sub_sinh_sq w; have hc := pc_cosh_pos w
       have h_le1 : 1 / Real.cosh w ^ 2 ≤ 1 := by
@@ -20830,12 +21649,12 @@ private lemma pc_tanh_log_cosh_poly_enclosure {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s
       refine monotoneOn_of_deriv_nonneg (convex_Icc 0 1)
         (hcont_th.sub (continuousOn_id.sub ((continuousOn_id.pow 3).div_const 3)))
         (fun w _ => (by
-          have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+          have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := hasDerivAt_id' w
           exact ((pc_hasDerivAt_tanh w).fun_sub
             (hid_w.fun_sub ((hasDerivAt_pow 3 w).div_const 3))).differentiableAt.differentiableWithinAt)) ?_
       intro w hw
       have hw_int : w ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Icc] using hw
-      have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+      have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := hasDerivAt_id' w
       have d1 := pc_hasDerivAt_tanh w
       have d2 : HasDerivAt (fun t : ℝ => t - t ^ 3 / 3) (1 - w ^ 2) w :=
         (hid_w.fun_sub ((hasDerivAt_pow 3 w).div_const 3)).congr_deriv (by ring)
@@ -20855,12 +21674,12 @@ private lemma pc_tanh_log_cosh_poly_enclosure {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s
         (((continuousOn_id.sub ((continuousOn_id.pow 3).div_const 3)).add
           (continuousOn_const.mul (continuousOn_id.pow 5))).sub hcont_th)
         (fun w _ => (by
-          have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+          have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := hasDerivAt_id' w
           exact (((hid_w.fun_sub ((hasDerivAt_pow 3 w).div_const 3)).fun_add
             ((hasDerivAt_pow 5 w).const_mul (2 / 15))).fun_sub (pc_hasDerivAt_tanh w)).differentiableAt.differentiableWithinAt)) ?_
       intro w hw
       have hw_int : w ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Icc] using hw
-      have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := by simpa only [id_eq] using hasDerivAt_id w
+      have hid_w : HasDerivAt (fun t : ℝ => t) 1 w := hasDerivAt_id' w
       have d1 : HasDerivAt (fun t : ℝ => t - t ^ 3 / 3 + 2 / 15 * t ^ 5) (1 - w ^ 2 + 2 / 3 * w ^ 4) w :=
         ((hid_w.fun_sub ((hasDerivAt_pow 3 w).div_const 3)).fun_add
           ((hasDerivAt_pow 5 w).const_mul (2 / 15))).congr_deriv (by ring)
@@ -22511,7 +23330,7 @@ theorem pc4_three_local_moving_margin_regimes :
           · exact h_half p ⟨hp.1, hle⟩
           · have hset : { r : ℝ | ∃ lam > 0, r = pcRegret (1 - p) B lam } =
                 { r : ℝ | ∃ lam > 0, r = pcRegret p B lam } := by
-              ext r; simp only [Set.mem_setOf_eq]
+              ext r; simp only [Set.mem_ofPred_eq]
               constructor <;> rintro ⟨lam, hlam, rfl⟩ <;>
                 exact ⟨lam, hlam, by rw [pcRegret_symm p B lam hp.1 hp.2 hB0.le]⟩
             rw [← hset]; exact h_half (1 - p) ⟨by linarith [hp.2], by linarith⟩

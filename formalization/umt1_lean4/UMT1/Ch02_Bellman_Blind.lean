@@ -44,6 +44,7 @@ private lemma sum_div_eq {ι : Type*} (s : Finset ι) (f : ι → ℝ) (c : ℝ)
 private lemma cont_finset_sum {α ι : Type*} [TopologicalSpace α]
     (s : Finset ι) {f : ι → α → ℝ} (hf : ∀ i ∈ s, Continuous (f i)) :
     Continuous (fun a => ∑ i ∈ s, f i a) := by
+  classical
   induction s using Finset.induction_on with
   | empty => simpa using continuous_const
   | @insert i s hi ih =>
@@ -90,7 +91,7 @@ private lemma log_le_two_y_plus_tail {x : ℝ} (hx : 0 < x) :
       rw [hneg, div_lt_one (by linarith)]; linarith
     have hinv_eq : (1 + (-y)) / (1 - (-y)) = 1 / x := by
       rw [eq_div_iff hx.ne']
-      dsimp [y]; field_simp [hx1.ne']; ring
+      dsimp [y]; field_simp [hx.ne', hx1.ne']; ring
     have hbd := (log_one_plus_div_sub_bounds hr0 hr1 1).1
     rw [hinv_eq, one_div, Real.log_inv] at hbd
     simp only [Finset.sum_range_one] at hbd
@@ -111,9 +112,9 @@ private lemma exp_add_exp_neg_le_two_exp_sq_half (y : ℝ) :
       intro z
       have hid : HasDerivAt (fun x : ℝ => x) 1 z := hasDerivAt_id z
       have he1 : HasDerivAt (fun x : ℝ => Real.exp x) (Real.exp z) z := Real.hasDerivAt_exp z
-      have he2 : HasDerivAt (fun x : ℝ => Real.exp (-x)) (Real.exp (-z) * (-1)) z :=
-        (Real.hasDerivAt_exp (-z)).comp z (hasDerivAt_neg z)
-      have hprod := hid.mul (he1.add he2)
+      have he2 := (hasDerivAt_neg z).exp
+      have heSum := he1.add he2
+      have hprod := hid.mul heSum
       have hsub := he1.sub he2
       exact (hprod.sub hsub).congr_deriv (by ring)
     have hu_mono : MonotoneOn u (Set.Ici 0) := by
@@ -121,7 +122,7 @@ private lemma exp_add_exp_neg_le_two_exp_sq_half (y : ℝ) :
         (fun z _ => (hu_deriv z).continuousAt.continuousWithinAt)
         (fun z _ => (hu_deriv z).hasDerivWithinAt) ?_
       intro z hz
-      have hz0 : 0 ≤ z := (interior_Ici ▸ hz).le
+      have hz0 : (0 : ℝ) ≤ z := le_of_lt (by rwa [interior_Ici] at hz)
       have hexp_ge : Real.exp (-z) ≤ Real.exp z := Real.exp_le_exp.mpr (by linarith)
       exact mul_nonneg hz0 (sub_nonneg.mpr hexp_ge)
     have hu_ge0 : ∀ z : ℝ, 0 ≤ z → 0 ≤ u z := by
@@ -133,22 +134,18 @@ private lemma exp_add_exp_neg_le_two_exp_sq_half (y : ℝ) :
     have hh_deriv : ∀ z : ℝ,
         HasDerivAt h (Real.exp (-(z ^ 2) / 2) * (-u z)) z := by
       intro z
-      have hsq : HasDerivAt (fun x => -(x ^ 2) / 2) (-z) z := by
-        have hp := (hasDerivAt_pow 2 z).neg.div_const 2
-        exact hp.congr_deriv (by ring)
-      have hex : HasDerivAt (fun x : ℝ => Real.exp (-(x ^ 2) / 2))
-          (Real.exp (-(z ^ 2) / 2) * (-z)) z :=
-        (Real.hasDerivAt_exp (-(z ^ 2) / 2)).comp z hsq
+      have hsq : HasDerivAt (fun x : ℝ => -(x ^ 2) / 2) (-z) z :=
+        ((hasDerivAt_pow 2 z).neg.div_const 2).congr_deriv (by ring)
+      have hex := hsq.exp
       have he1 : HasDerivAt (fun x : ℝ => Real.exp x) (Real.exp z) z := Real.hasDerivAt_exp z
-      have he2 : HasDerivAt (fun x : ℝ => Real.exp (-x)) (Real.exp (-z) * (-1)) z :=
-        (Real.hasDerivAt_exp (-z)).comp z (hasDerivAt_neg z)
+      have he2 := (hasDerivAt_neg z).exp
       exact (hex.mul (he1.add he2)).congr_deriv (by dsimp [u]; ring)
     have hh_anti : AntitoneOn h (Set.Ici 0) := by
       refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
         (fun z _ => (hh_deriv z).continuousAt.continuousWithinAt)
         (fun z _ => (hh_deriv z).hasDerivWithinAt) ?_
       intro z hz
-      have hz0 : 0 ≤ z := (interior_Ici ▸ hz).le
+      have hz0 : (0 : ℝ) ≤ z := le_of_lt (by rwa [interior_Ici] at hz)
       exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_nonneg _) (neg_nonpos.mpr (hu_ge0 z hz0))
     have hle := hh_anti (le_rfl : (0 : ℝ) ∈ Set.Ici 0) ht ht
     have hh0 : h 0 = 2 := by simp [h]; norm_num
@@ -275,7 +272,7 @@ theorem bk1_bellman_exp_recursion_converse {T Word : Type*} [Fintype T] [Fintype
       (L t).sum_one (hZ_pos t)
     have hmul_sum : ∑ w : Word, (L t).prob w * (F t w / lam) =
         (∑ w : Word, (L t).prob w * F t w) / lam := by
-      simp_rw [mul_div_assoc, ← sum_div_eq]
+      simp_rw [mul_div_assoc, sum_div_eq]
     rw [hmul_sum] at hdv
     have hmul := mul_le_mul_of_nonneg_left hdv hlam.le
     have hid : lam * ((∑ w : Word, (L t).prob w * F t w) / lam) =
@@ -316,7 +313,7 @@ theorem bk1_bellman_exp_recursion_converse {T Word : Type*} [Fintype T] [Fintype
           rw [hdiv, Real.log_div (Real.exp_pos _).ne' hZ.ne', Real.log_exp]
           ring
       simp_rw [hterm, Finset.sum_sub_distrib, ← Finset.sum_mul, (Lstar t).sum_one, one_mul,
-        mul_div_assoc, ← sum_div_eq]
+        mul_div_assoc, sum_div_eq]
     rw [hkl]
     field_simp [hlam.ne']
     ring
@@ -646,13 +643,13 @@ theorem bk2_fixed_marginal_ambiguity_duality {T Obs : Type*} {n : ℕ}
           rw [← Finset.mul_sum]
       _ = (W i t).prob z * 1 := by
           congr 1
-          rw [← Fintype.prod_sum (fun j a => (W j.1 t).prob a)]
+          rw [← Fintype.prod_sum (fun (j : tailType) (a : Obs) => (W j.1 t).prob a)]
           simp_rw [(W _ t).sum_one, Finset.prod_const_one]
       _ = (W i t).prob z := mul_one _
   have hQ_mem : FixedMarginalAmbiguity p W δ Qdist := by
     refine ⟨fun _ _ h => h, fun t i z _ => hQ_marg t i z, ?_⟩
-    have hkl0 : ∀ t : T, klDiv (Qdist t).prob (Qdist t).prob = 0 := fun t =>
-      (klDiv_eq_zero_iff (Qdist t).prob (Qdist t).prob (Qdist t).nonneg (Qdist t).nonneg
+    have hkl0 : ∀ t : T, klDiv (Qdist t).prob (fun w => ∏ i : Fin n, (W i t).prob (w i)) = 0 := fun t =>
+      (klDiv_eq_zero_iff (Qdist t).prob _ (Qdist t).nonneg (Qdist t).nonneg
         (fun _ h => h) rfl).mpr (fun _ => rfl)
     simp_rw [hkl0, mul_zero, Finset.sum_const_zero]
     exact hδ
@@ -684,15 +681,18 @@ theorem bk2_fixed_marginal_ambiguity_duality {T Obs : Type*} {n : ℕ}
             dsimp [Qdist]
             exact Real.log_prod (fun i _ => (hWi_pos i).ne')
           rw [Real.log_div hl_pos.ne' hQ_pos.ne', hlog_prod, mul_sub, Finset.mul_sum]
-      simp_rw [hterm, Finset.sum_sub_distrib]
+      change (∑ w : Fin n → Obs, (L t).prob w * Real.log ((L t).prob w / (Qdist t).prob w)) = _
+      rw [Finset.sum_congr rfl (fun w _ => hterm w), Finset.sum_sub_distrib]
       have hmarg_sum : ∑ w : Fin n → Obs, ∑ i : Fin n, (L t).prob w * Real.log ((W i t).prob (w i)) =
           ∑ i : Fin n, ∑ z : Obs, (W i t).prob z * Real.log ((W i t).prob z) := by
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl (fun i _ => ?_)
-        have hfib := Finset.sum_fiberwise_of_maps_to (s := (Finset.univ : Finset (Fin n → Obs)))
-          (t := (Finset.univ : Finset Obs)) (f := fun w => w i) (fun _ _ => Finset.mem_univ _)
-          (fun w => (L t).prob w * Real.log ((W i t).prob (w i)))
-        rw [← hfib]
+        have hfib : (∑ w : Fin n → Obs, (L t).prob w * Real.log ((W i t).prob (w i))) =
+            ∑ z : Obs, ∑ w : Fin n → Obs with w i = z, (L t).prob w * Real.log ((W i t).prob (w i)) := by
+          simp_rw [Finset.sum_filter]
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun w _ => by simp)
+        rw [hfib]
         refine Finset.sum_congr rfl (fun z _ => ?_)
         have hconst : ∀ w ∈ (Finset.univ : Finset (Fin n → Obs)).filter (fun w => w i = z),
             (L t).prob w * Real.log ((W i t).prob (w i)) = (L t).prob w * Real.log ((W i t).prob z) := by
@@ -717,10 +717,12 @@ theorem bk2_fixed_marginal_ambiguity_duality {T Obs : Type*} {n : ℕ}
         simp_rw [Finset.mul_sum]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl (fun i _ => ?_)
-        have hfib := Finset.sum_fiberwise_of_maps_to (s := (Finset.univ : Finset (Fin n → Obs)))
-          (t := (Finset.univ : Finset Obs)) (f := fun w => w i) (fun _ _ => Finset.mem_univ _)
-          (fun w => (L t).prob w * nu t i (w i))
-        rw [← hfib]
+        have hfib : (∑ w : Fin n → Obs, (L t).prob w * nu t i (w i)) =
+            ∑ z : Obs, ∑ w : Fin n → Obs with w i = z, (L t).prob w * nu t i (w i) := by
+          simp_rw [Finset.sum_filter]
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun w _ => by simp)
+        rw [hfib]
         refine Finset.sum_congr rfl (fun z _ => ?_)
         have hconst : ∀ w ∈ (Finset.univ : Finset (Fin n → Obs)).filter (fun w => w i = z),
             (L t).prob w * nu t i (w i) = (L t).prob w * nu t i z := fun w hw => by
@@ -753,6 +755,7 @@ theorem bk2_fixed_marginal_ambiguity_duality {T Obs : Type*} {n : ℕ}
           ∑ i : Fin n, ∑ z : Obs, (W i t).prob z * nu t i z) := by
       rw [← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl (fun t _ => by dsimp [F_nu]; ring)
+    dsimp only [Qdist] at hbk1 hsub_sum
     linarith
 
 open Classical in
@@ -875,7 +878,7 @@ theorem bk2a_policy_law_quantifier_order {Lset Pi : Type*} [Fintype Lset] [Finty
       exact isClosed_eq (cont_finset_sum _ (fun l _ => continuous_apply l)) continuous_const
     have hK_ne : K.Nonempty := by
       obtain ⟨l0⟩ := ‹Nonempty Lset›
-      refine ⟨fun l => if l = l0 then 1 else 0, ⟨fun l _ => by split_ifs <;> norm_num, ?_⟩⟩
+      refine ⟨fun l => if l = l0 then 1 else 0, ⟨fun l _ => by dsimp only; split_ifs <;> norm_num, ?_⟩⟩
       simp
     let f : (Lset → ℝ) → ℝ := fun ν => ∑ pi : Pi, (max 0 (∑ l : Lset, ν l * payoff l pi - b)) ^ 2
     have hf_cont : Continuous f := by
@@ -909,7 +912,7 @@ theorem bk2a_policy_law_quantifier_order {Lset Pi : Type*} [Fintype Lset] [Finty
         exact hzero hf0
       set Z : ℝ := ∑ pi : Pi, r pi
       let μ : FinDist Pi := ⟨fun pi => r pi / Z, fun pi => div_nonneg (hr_nn pi) hr_sum_pos.le,
-        by rw [← sum_div_eq, div_self hr_sum_pos.ne']⟩
+        by rw [sum_div_eq, div_self hr_sum_pos.ne']⟩
       obtain ⟨l0, hl0⟩ := hminimax μ
       -- Show `∑ pi, r pi * (payoff l0 pi - ∑ l, νstar l * payoff l pi) ≥ 0` by checking `(1-t) νstar + t e_{l0}`:
       have hderiv_nn : 0 ≤ ∑ pi : Pi, r pi * (payoff l0 pi - ∑ l : Lset, νstar l * payoff l pi) := by
@@ -958,8 +961,8 @@ theorem bk2a_policy_law_quantifier_order {Lset Pi : Type*} [Fintype Lset] [Finty
             · nlinarith
             · nlinarith
           · dsimp [νt]
-            rw [Finset.sum_add_distrib, ← Finset.mul_sum, hν_sum, Finset.sum_ite_eq',
-              Finset.mem_univ, ite_true]
+            rw [Finset.sum_add_distrib, ← Finset.mul_sum, hν_sum]
+            simp
             ring
         have hterm_le : ∀ pi : Pi,
             (max 0 ((1 - t) * y pi + t * d pi)) ^ 2 ≤
@@ -971,9 +974,8 @@ theorem bk2a_policy_law_quantifier_order {Lset Pi : Type*} [Fintype Lset] [Finty
             have hle_t : (1 - t) * y pi + t * d pi ≤ t * (d pi - y pi) := by nlinarith
             have hmax_le : max 0 ((1 - t) * y pi + t * d pi) ≤ max 0 (t * (d pi - y pi)) :=
               max_le_max_left 0 hle_t
-            have hsq1 : (max 0 ((1 - t) * y pi + t * d pi)) ^ 2 ≤ (max 0 (t * (d pi - y pi))) ^ 2 := by
-              exact sq_le_sq' (by linarith [le_max_left 0 ((1 - t) * y pi + t * d pi),
-                le_max_left 0 (t * (d pi - y pi))]) hmax_le
+            have hsq1 : (max 0 ((1 - t) * y pi + t * d pi)) ^ 2 ≤ (max 0 (t * (d pi - y pi))) ^ 2 :=
+              pow_le_pow_left₀ (le_max_left _ _) hmax_le 2
             have hsq2 : (max 0 (t * (d pi - y pi))) ^ 2 ≤ (t * (d pi - y pi)) ^ 2 := by
               rcases le_total 0 (t * (d pi - y pi)) with h | h
               · rw [max_eq_right h]
@@ -984,7 +986,7 @@ theorem bk2a_policy_law_quantifier_order {Lset Pi : Type*} [Fintype Lset] [Finty
             have hne : posPis.Nonempty := ⟨pi, hmem⟩
             have ht_lt_th : t < thresh pi := by
               have ht1_eq : t1 = min 1 (posPis.inf' hne thresh) := by
-                dsimp [t1]; rw [dite_eq_left hne]
+                dsimp [t1]; simp [hne]
               have hle_inf : t1 ≤ thresh pi :=
                 ht1_eq ▸ (min_le_right _ _).trans (Finset.inf'_le thresh hmem)
               linarith [min_le_left (t1 / 2) ((-grad) / C)]
@@ -1039,7 +1041,7 @@ theorem bk2a_policy_law_quantifier_order {Lset Pi : Type*} [Fintype Lset] [Finty
         have hrew : (∑ pi : Pi, r pi * (payoff l0 pi - ∑ l : Lset, νstar l * payoff l pi)) / Z =
             ∑ pi : Pi, μ.prob pi * (payoff l0 pi - b) -
               ∑ pi : Pi, μ.prob pi * (∑ l : Lset, νstar l * payoff l pi - b) := by
-          rw [sum_div_eq, ← Finset.sum_sub_distrib]
+          rw [← sum_div_eq, ← Finset.sum_sub_distrib]
           refine Finset.sum_congr rfl (fun pi _ => ?_)
           dsimp [μ]; ring
         linarith
@@ -1088,7 +1090,7 @@ def subWordSplitEquiv {n : ℕ} {Obs : Type*} {U : Finset (Fin n)} {i : Fin n} (
     · funext j
       dsimp
       have hj : j.1 ≠ i := (Finset.mem_erase.mp j.2).1
-      rw [dite_eq_right hj]
+      simp [hj]
 
 open Classical in
 /-- Unread single-column marginal `U_i^t(z)` induced by conditional law `P_U` on `SubWord Obs U`. -/
@@ -1187,7 +1189,7 @@ private lemma nextPosterior_valid {T Obs : Type*} {n : ℕ} [Fintype T] [Fintype
     constructor
     · intro t
       exact div_nonneg (mul_nonneg (hq0 t) (subMarg_nonneg U P_U hP0 hi t z)) hs_pos.le
-    · rw [← sum_div_eq, div_self hs]
+    · rw [sum_div_eq, div_self hs]
 
 open Classical in
 private lemma prod_subWordSplitEquiv {n : ℕ} {Obs : Type*} {U : Finset (Fin n)} {i : Fin n}
@@ -1221,7 +1223,7 @@ private lemma prod_subWordSplitEquiv {n : ℕ} {Obs : Type*} {U : Finset (Fin n)
     have huU : u'.1 ∈ U := Finset.mem_of_mem_erase u'.2
     have hne : u'.1 ≠ i := (Finset.mem_erase.mp u'.2).1
     dsimp [g]
-    rw [dite_eq_left huU, dite_eq_right hne]
+    simp [huU, hne]
   rw [h1, h2, hgi, h3]
 
 open Classical in
@@ -1247,7 +1249,7 @@ private lemma nextSubLaw_valid {T Obs : Type*} {n : ℕ} [Fintype Obs]
         rw [← Fintype.prod_sum (fun (u' : {j : Fin n // j ∈ U.erase i}) (y : Obs) => W u'.1 t y)]
         exact Finset.prod_eq_one (fun u' _ => hW1 u'.1 t)
       exact hsum_prod
-    · rw [← sum_div_eq]
+    · rw [sum_div_eq]
       have hmarg_eq : (∑ v' : SubWord Obs (U.erase i),
           P_U t ((subWordSplitEquiv hi).symm (z, v'))) = subMarg U P_U ⟨i, hi⟩ t z := by
         dsimp [subMarg]
@@ -1381,8 +1383,7 @@ theorem bk3_cond_kl_split_and_chain {T Obs : Type*} {n : ℕ} [Fintype T] [Finty
               (fun v' => ∏ u' : {j : Fin n // j ∈ U.erase i}, W u'.1 t (v' u')) := by
       intro t
       dsimp [klDiv]
-      rw [Fintype.sum_equiv (subWordSplitEquiv hi)
-        (fun v => P_U t v * Real.log (P_U t v / ∏ u, W u.1 t (v u)))
+      rw [Fintype.sum_equiv (subWordSplitEquiv hi) _
         (fun p => P_U t ((subWordSplitEquiv hi).symm p) *
           Real.log (P_U t ((subWordSplitEquiv hi).symm p) /
             (W i t p.1 * ∏ u' : {j : Fin n // j ∈ U.erase i}, W u'.1 t (p.2 u'))))
@@ -1391,9 +1392,12 @@ theorem bk3_cond_kl_split_and_chain {T Obs : Type*} {n : ℕ} [Fintype T] [Finty
             (subWordSplitEquiv hi).left_inv v
           have h2 := prod_subWordSplitEquiv hi (fun j => W j t) (v ⟨i, hi⟩)
             (fun j => v ⟨j.1, Finset.mem_of_mem_erase j.2⟩)
-          have h3 : (subWordSplitEquiv hi v).1 = v ⟨i, hi⟩ := rfl
-          have h4 : (subWordSplitEquiv hi v).2 = fun j => v ⟨j.1, Finset.mem_of_mem_erase j.2⟩ := rfl
-          rw [h3, h4, h1, ← h2])]
+          dsimp only
+          change P_U t v * Real.log (P_U t v / ∏ u : {u : Fin n // u ∈ U}, W u.1 t (v u)) =
+            P_U t ((subWordSplitEquiv hi).symm (subWordSplitEquiv hi v)) *
+              Real.log (P_U t ((subWordSplitEquiv hi).symm (subWordSplitEquiv hi v)) /
+                (W i t (v ⟨i, hi⟩) * ∏ u' : {j : Fin n // j ∈ U.erase i}, W u'.1 t (v ⟨u'.1, Finset.mem_of_mem_erase u'.2⟩)))
+          rw [← h2, h1])]
       rw [Fintype.sum_prod_type]
       have h_z : ∀ z : Obs,
           (∑ v' : SubWord Obs (U.erase i),
@@ -1635,8 +1639,11 @@ theorem bk3_remaining_conditional_kl_ledger {T Obs Out : Type*} {n : ℕ}
         refine klDiv_nonneg _ _ (hP0' t)
           (fun v => Finset.prod_nonneg (fun u _ => hW0 u.1 t (v u)))
           (hAC' t) ?_
-        rw [hP1' t, ← Fintype.prod_sum (fun (u : {u : Fin n // u ∈ U'}) (y : Obs) => W u.1 t y)]
-        exact (Finset.prod_eq_one (fun u _ => hW1 u.1 t)).symm
+        have hW_sum1 : (∑ x : SubWord Obs U', ∏ u : {u : Fin n // u ∈ U'}, W u.1 t (x u)) = 1 := by
+          rw [← Fintype.prod_sum (fun (u : {u : Fin n // u ∈ U'}) (y : Obs) => W u.1 t y)]
+          exact Finset.prod_eq_one (fun u _ => hW1 u.1 t)
+        rw [hP1' t, ← hW_sum1]
+        rfl
       exact ⟨zero_add _, le_rfl, hrem_nn⟩
     | branch i next ih =>
       intro U' q' P_U' hq0' hq1' hP0' hP1' hAC' hval
@@ -1866,7 +1873,7 @@ theorem bk3a_rare_history_antichain_budget {T Obs : Type*} {n : ℕ} [Fintype T]
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl (fun y _ => ?_)
             dsimp [φ, P_joint]
-            split_ifs <;> simp
+            by_cases hy : isH y = true <;> simp [hy]
       _ = ∑ t : T, p t * (1 - ∑ y : Fin n → Obs, if isH y = true then P_cond t y else 0) := by
             refine Finset.sum_congr rfl (fun t _ => ?_)
             congr 1
@@ -1888,7 +1895,7 @@ theorem bk3a_rare_history_antichain_budget {T Obs : Type*} {n : ℕ} [Fintype T]
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl (fun y _ => ?_)
             dsimp [φ, Q_joint]
-            split_ifs <;> simp
+            by_cases hy : isH y = true <;> simp [hy]
       _ = ∑ t : T, p t * (1 - ∑ y : Fin n → Obs, if isH y = true then ∏ j, W j t (y j) else 0) := by
             refine Finset.sum_congr rfl (fun t _ => ?_)
             congr 1
@@ -1928,18 +1935,18 @@ theorem bk3a_rare_history_antichain_budget {T Obs : Type*} {n : ℕ} [Fintype T]
           dsimp [φ, P_joint]
           split_ifs with h1 h2 h3
           · rfl
-          · exfalso; apply h2
+          · exfalso; apply h3
             refine ⟨h1, fun u_i => ?_⟩
-            have hfun := congrArg Prod.snd (Option.some.inj h3)
+            have hfun := congrArg Prod.snd (Option.some.inj h2)
             exact congrFun hfun u_i
-          · exfalso; apply h3; congr 2; ext u_i; exact h2.2 u_i
-          · rfl
+          · exfalso; apply h2; congr 2; ext u_i; exact h3.2 u_i
+          · simp
         · refine Finset.sum_eq_zero (fun y _ => ?_)
           dsimp [φ]
           split_ifs with h1 h2
           · exfalso; exact ht' (congrArg Prod.fst (Option.some.inj h2))
-          · rfl
-          · rfl
+          · simp
+          · simp
       calc
         ∑ t' : T, ∑ y : Fin n → Obs, (if φ (t', y) = some (t, w) then P_joint (t', y) else 0)
             = ∑ t' : T, (if t' = t then p t * ∑ y : Fin n → Obs,
@@ -1949,9 +1956,11 @@ theorem bk3a_rare_history_antichain_budget {T Obs : Type*} {n : ℕ} [Fintype T]
         _ = _ := by simp
     rw [heq_sum]
     set ht := ∑ y : Fin n → Obs, if isH y = true then P_cond t y else 0
+    have hv_pos' : 0 < v := hv_pos
     have hq_mul : v * q t = p t * ht := by
       dsimp [q]
-      field_simp [hv_pos.ne']
+      field_simp [hv_pos'.ne']
+      dsimp [ht]
     rw [hq_mul]
     dsimp [P_U]
     have hht_eq : (∑ y : Fin n → Obs, if isH y = true then P_cond t y else 0) = ht := rfl
@@ -2050,9 +2059,12 @@ theorem bk3a_rare_history_antichain_budget {T Obs : Type*} {n : ℕ} [Fintype T]
             then ∏ uc : {i : Fin n // i ∈ Uc}, W uc.1 t (w2 uc) else 0 := by
               have hprod1 : (∑ w1 : SubWord Obs U,
                   ∏ u_i : {i : Fin n // i ∈ U}, W u_i.1 t (w1 u_i)) = 1 := by
-                rw [← Fintype.prod_sum (fun u_i (z : Obs) => W u_i.1 t z)]
+                rw [← Fintype.prod_sum (fun (u_i : {i : Fin n // i ∈ U}) (z : Obs) => W u_i.1 t z)]
                 exact Finset.prod_eq_one (fun u_i _ => hW1 u_i.1 t)
-              split_ifs <;> simp [hprod1]
+              split_ifs
+              · rw [show (∑ w1 : SubWord Obs U, ∏ u_i ∈ U.attach, W u_i.1 t (w1 u_i)) = 1 from hprod1,
+                  mul_one]
+              · rfl
     have h_some_eq : (∑ ty : T × (Fin n → Obs) with φ ty = some (t, w), Q_joint ty) =
         p t * ((∏ u_i : {i : Fin n // i ∈ U}, W u_i.1 t (w u_i)) *
           ∑ w2 : SubWord Obs Uc, if isH (splitWord.symm (hw_fix, w2)) = true
@@ -2065,7 +2077,7 @@ theorem bk3a_rare_history_antichain_budget {T Obs : Type*} {n : ℕ} [Fintype T]
                 then ∏ uc : {i : Fin n // i ∈ Uc}, W uc.1 t (w2 uc) else 0) else 0 := by
         intro t'
         split_ifs with ht'
-        · subst ht'
+        · rw [ht']
           rw [Fintype.sum_equiv splitWord
             (fun y => if φ (t, y) = some (t, w) then Q_joint (t, y) else 0)
             (fun p => if φ (t, splitWord.symm p) = some (t, w) then Q_joint (t, splitWord.symm p) else 0)
@@ -2111,8 +2123,8 @@ theorem bk3a_rare_history_antichain_budget {T Obs : Type*} {n : ℕ} [Fintype T]
           dsimp [φ]
           split_ifs with h1 h2
           · exfalso; exact ht' (congrArg Prod.fst (Option.some.inj h2))
-          · rfl
-          · rfl
+          · simp
+          · simp
       calc
         ∑ t' : T, ∑ y : Fin n → Obs, (if φ (t', y) = some (t, w) then Q_joint (t', y) else 0)
             = ∑ t' : T, if t' = t then _ else 0 := Finset.sum_congr rfl (fun t' _ => hsingle t')
@@ -2196,8 +2208,9 @@ theorem bk3a_rare_history_antichain_budget {T Obs : Type*} {n : ℕ} [Fintype T]
               (∑ y : Fin n → Obs, if isH y = true ∧ (∀ u_i : {i : Fin n // i ∈ U}, y u_i.1 = w u_i)
                 then P_cond t y else 0) / ht :=
             fun w => by dsimp only; exact ite_eq_right hht_ne'
+          dsimp only [P_U]
           simp_rw [hPU_rw]
-          rw [← sum_div_eq, Finset.sum_comm]
+          rw [sum_div_eq, Finset.sum_comm]
           have hsum_y : ∑ y : Fin n → Obs, ∑ w : SubWord Obs U,
               (if isH y = true ∧ (∀ u_i : {i : Fin n // i ∈ U}, y u_i.1 = w u_i)
               then P_cond t y else 0) = ht := by
@@ -2290,7 +2303,7 @@ theorem bk3a_rare_history_antichain_budget {T Obs : Type*} {n : ℕ} [Fintype T]
                 v * (q t * Real.log (q t / q0 t) +
                   q t * klDiv (P_U t) (fun w => ∏ u_i, W u_i.1 t (w u_i))) := by ring
     have hq_sum1 : ∑ t : T, q t = 1 := by
-      dsimp [q]; rw [← sum_div_eq]; exact div_self hv_pos.ne'
+      dsimp [q]; rw [sum_div_eq]; exact div_self hv_pos.ne'
     calc
       (1 - v) * Real.log ((1 - v) / (1 - u)) +
           ∑ t : T, ∑ w : SubWord Obs U,
@@ -2586,7 +2599,7 @@ lemma bk4_single_step_variational {Obs : Type*} [Fintype Obs]
       _ = ∑ z : Obs, if W_i z = 0 then 0
             else W_i z * Real.exp ((u * Real.log (W_i z / r_i z) + s * f_i z) / (lam - u)) := by
             refine Finset.sum_congr rfl (fun z _ => ?_)
-            by_cases hz0 : W_i z = 0 <;> simp [hz0]
+            by_cases hz0 : W_i z = 0 <;> simp [hz0, fn]
   rw [hkl_id]
   dsimp [frozenColScore]
   rw [← hZ_eq]
@@ -2992,7 +3005,7 @@ theorem bk4_path_score_info_price_bound {T Obs Out : Type*} {n : ℕ}
           refine Finset.sum_congr rfl (fun t _ => by ring)
         have hsz_def : ∀ z, (∑ t : T, x t * subMarg U' P_U' ⟨i, hi⟩ t z) = sz z := fun _ => rfl
         have hm_def : subMarg U' P_U' ⟨i, hi⟩ = m := rfl
-        simp_rw [hsz_def, hm_def] at hchild_avg hInfo_mul hstep_sum hRem_eq hcomb1 htop_step ⊢
+        dsimp only [sz, m] at hchild_avg hInfo_mul hstep_sum hRem_eq hcomb1 htop_step ⊢
         linarith [hchild_avg, hInfo_mul, hstep_sum, hRem_eq, hcomb1, htop_step]
   exact hind tree r U q P_U hq0 hq1 (fun _ h => h) hP0 hP1 hAC hvalid hdepth
 
@@ -3088,7 +3101,7 @@ private lemma treeExpInfo_add_postEnt {T Obs Out : Type*} {n : ℕ} [Fintype T] 
   | branch i next ih =>
     rcases hvalid with ⟨hi, hsub⟩
     dsimp [treeExpInfo, treeExpPostEnt]
-    rw [dite_eq_left hi]
+    rw [dite_eq_left hi, dite_eq_left hi]
     set m := subMarg U P_U ⟨i, hi⟩
     set s : Obs → ℝ := fun z => ∑ t : T, q t * m t z
     have hs0 : ∀ z, 0 ≤ s z := fun z =>
@@ -3151,7 +3164,8 @@ private lemma treeExpInfo_add_postEnt {T Obs Out : Type*} {n : ℕ} [Fintype T] 
               rcases eq_or_lt_of_le (hq0 t) with hqt0 | hqt_pos
               · rw [← hqt0]; simp
               · rcases eq_or_lt_of_le (subMarg_nonneg U P_U hP0 ⟨i, hi⟩ t z) with hmz0 | hmz_pos
-                · rw [← hmz0]; simp
+                · have hmz0' : 0 = m t z := hmz0
+                  rw [← hmz0']; simp
                 · have hsz_pos : 0 < s z :=
                     lt_of_lt_of_le (mul_pos hqt_pos hmz_pos)
                       (Finset.single_le_sum (fun t' _ =>
@@ -3288,15 +3302,16 @@ private lemma treeExpInfo_le_fullVecInfo {T Obs Out : Type*} {n : ℕ} [Fintype 
                 rw [Fintype.sum_equiv (subWordSplitEquiv hi)
                   (fun v => if v ⟨i, hi⟩ = z then P_U t' v else 0)
                   (fun p => if p.1 = z then P_U t' ((subWordSplitEquiv hi).symm p) else 0)
-                  (fun v => by simp)]
+                  (fun v => by dsimp [subWordSplitEquiv]; simp)]
                 rw [Fintype.sum_prod_type]
+                symm
                 calc
                   ∑ a : Obs, ∑ w' : SubWord Obs (U.erase i),
                       (if a = z then P_U t' ((subWordSplitEquiv hi).symm (a, w')) else 0)
                       = ∑ a : Obs, if a = z then ∑ w' : SubWord Obs (U.erase i),
                           P_U t' ((subWordSplitEquiv hi).symm (a, w')) else 0 :=
                         Finset.sum_congr rfl (fun a _ => by split_ifs <;> simp)
-                  _ = _ := by simp
+                  _ = ∑ w' : SubWord Obs (U.erase i), P_U t' ((subWordSplitEquiv hi).symm (z, w')) := by simp
               have hv0 : P_U t' ((subWordSplitEquiv hi).symm (z, v')) = 0 :=
                 (Finset.sum_eq_zero_iff_of_nonneg (fun w' _ => hP0 t' _)).mp
                   (by rw [hsum0, hm0]) v' (Finset.mem_univ v')
@@ -3306,7 +3321,7 @@ private lemma treeExpInfo_le_fullVecInfo {T Obs Out : Type*} {n : ℕ} [Fintype 
         · change ∑ t' : T, q t' * P_U t' ((subWordSplitEquiv hi).symm (z, v')) =
             s z * ∑ t' : T, (if s z = 0 then q t' else q t' * m t' z / s z) *
               (if m t' z = 0 then ∏ u, W u.1 t' (v' u) else P_U t' ((subWordSplitEquiv hi).symm (z, v')) / m t' z)
-          rw [ite_eq_right hsz_pos.ne', Finset.mul_sum]
+          simp [hsz_pos.ne', Finset.mul_sum]
           refine Finset.sum_congr rfl (fun t' _ => ?_)
           rcases eq_or_lt_of_le (subMarg_nonneg U P_U hP0 ⟨i, hi⟩ t' z) with hmtz0 | hmtz_pos
           · have hsum0 : (∑ w' : SubWord Obs (U.erase i),
@@ -3317,21 +3332,22 @@ private lemma treeExpInfo_le_fullVecInfo {T Obs Out : Type*} {n : ℕ} [Fintype 
                 rw [Fintype.sum_equiv (subWordSplitEquiv hi)
                   (fun v => if v ⟨i, hi⟩ = z then P_U t' v else 0)
                   (fun p => if p.1 = z then P_U t' ((subWordSplitEquiv hi).symm p) else 0)
-                  (fun v => by simp)]
+                  (fun v => by dsimp [subWordSplitEquiv]; simp)]
                 rw [Fintype.sum_prod_type]
+                symm
                 calc
                   ∑ a : Obs, ∑ w' : SubWord Obs (U.erase i),
                       (if a = z then P_U t' ((subWordSplitEquiv hi).symm (a, w')) else 0)
                       = ∑ a : Obs, if a = z then ∑ w' : SubWord Obs (U.erase i),
                           P_U t' ((subWordSplitEquiv hi).symm (a, w')) else 0 :=
                         Finset.sum_congr rfl (fun a _ => by split_ifs <;> simp)
-                  _ = _ := by simp
+                  _ = ∑ w' : SubWord Obs (U.erase i), P_U t' ((subWordSplitEquiv hi).symm (z, w')) := by simp
               rw [hm_eq, ← hmtz0]
             have hv0 : P_U t' ((subWordSplitEquiv hi).symm (z, v')) = 0 :=
               (Finset.sum_eq_zero_iff_of_nonneg (fun w' _ => hP0 t' _)).mp
                 hsum0 v' (Finset.mem_univ v')
             rw [← hmtz0, hv0]; simp
-          · rw [ite_eq_right hmtz_pos.ne']
+          · simp [hmtz_pos.ne']
             field_simp [hsz_pos.ne', hmtz_pos.ne']
       calc
         ∑ t : T, q t * klDiv (P_U t) P_avg
@@ -3354,8 +3370,12 @@ private lemma treeExpInfo_le_fullVecInfo {T Obs Out : Type*} {n : ℕ} [Fintype 
                 (fun v' => ∑ t' : T, nextPosterior U q P_U ⟨i, hi⟩ z t' *
                   nextSubLaw U P_U W hi z t' v')) := by
               refine Finset.sum_congr rfl (fun t _ => ?_)
-              rw [Finset.mul_sum, ← Finset.sum_add_distrib]
               rw [Finset.mul_sum]
+              conv_rhs =>
+                lhs
+                dsimp [klDiv]
+                rw [Finset.mul_sum]
+              rw [← Finset.sum_add_distrib]
               refine Finset.sum_congr rfl (fun z _ => ?_)
               have hmtz0 := subMarg_nonneg U P_U hP0 ⟨i, hi⟩ t z
               rcases eq_or_lt_of_le hmtz0 with hmz | hmz_pos
@@ -3367,15 +3387,16 @@ private lemma treeExpInfo_le_fullVecInfo {T Obs Out : Type*} {n : ℕ} [Fintype 
                     rw [Fintype.sum_equiv (subWordSplitEquiv hi)
                       (fun v => if v ⟨i, hi⟩ = z then P_U t v else 0)
                       (fun p => if p.1 = z then P_U t ((subWordSplitEquiv hi).symm p) else 0)
-                      (fun v => by simp)]
+                      (fun v => by dsimp [subWordSplitEquiv]; simp)]
                     rw [Fintype.sum_prod_type]
+                    symm
                     calc
                       ∑ a : Obs, ∑ w' : SubWord Obs (U.erase i),
                           (if a = z then P_U t ((subWordSplitEquiv hi).symm (a, w')) else 0)
                           = ∑ a : Obs, if a = z then ∑ w' : SubWord Obs (U.erase i),
                               P_U t ((subWordSplitEquiv hi).symm (a, w')) else 0 :=
                             Finset.sum_congr rfl (fun a _ => by split_ifs <;> simp)
-                      _ = _ := by simp
+                      _ = ∑ w' : SubWord Obs (U.erase i), P_U t ((subWordSplitEquiv hi).symm (z, w')) := by simp
                   rw [hm_eq, ← hmz]
                 have hall0 : ∀ v', P_U t ((subWordSplitEquiv hi).symm (z, v')) = 0 := fun v' =>
                   (Finset.sum_eq_zero_iff_of_nonneg (fun w' _ => hP0 t _)).mp
@@ -3397,15 +3418,16 @@ private lemma treeExpInfo_le_fullVecInfo {T Obs Out : Type*} {n : ℕ} [Fintype 
                     rw [Fintype.sum_equiv (subWordSplitEquiv hi)
                       (fun v => if v ⟨i, hi⟩ = z then P_U t v else 0)
                       (fun p => if p.1 = z then P_U t ((subWordSplitEquiv hi).symm p) else 0)
-                      (fun v => by simp)]
+                      (fun v => by dsimp [subWordSplitEquiv]; simp)]
                     rw [Fintype.sum_prod_type]
+                    symm
                     calc
                       ∑ a : Obs, ∑ w' : SubWord Obs (U.erase i),
                           (if a = z then P_U t ((subWordSplitEquiv hi).symm (a, w')) else 0)
                           = ∑ a : Obs, if a = z then ∑ w' : SubWord Obs (U.erase i),
                               P_U t ((subWordSplitEquiv hi).symm (a, w')) else 0 :=
                             Finset.sum_congr rfl (fun a _ => by split_ifs <;> simp)
-                      _ = _ := by simp
+                      _ = ∑ w' : SubWord Obs (U.erase i), P_U t ((subWordSplitEquiv hi).symm (z, w')) := by simp
                   have hterm_v' : ∀ v' : SubWord Obs (U.erase i),
                       q t * (P_U t ((subWordSplitEquiv hi).symm (z, v')) *
                         Real.log (P_U t ((subWordSplitEquiv hi).symm (z, v')) /
@@ -3493,7 +3515,13 @@ private lemma treeExpInfo_le_fullVecInfo {T Obs Out : Type*} {n : ℕ} [Fintype 
                 rw [ite_eq_right hsz_pos.ne']
                 field_simp [hsz_pos.ne']
     rw [hchain_info]
-    refine add_le_add_left (Finset.sum_le_sum (fun z _ => mul_le_mul_of_nonneg_left (hchild z) (hs0 z))) _
+    dsimp only [s]
+    have hsum : ∑ z : Obs, (∑ t : T, q t * m t z) *
+        treeExpInfo (U.erase i) (nextPosterior U q P_U ⟨i, hi⟩ z) (nextSubLaw U P_U W hi z) W (next z) ≤
+        ∑ z : Obs, (∑ t : T, q t * m t z) *
+        fullVecInfo (U.erase i) (nextPosterior U q P_U ⟨i, hi⟩ z) (nextSubLaw U P_U W hi z) :=
+      Finset.sum_le_sum (fun z _ => mul_le_mul_of_nonneg_left (hchild z) (hs0 z))
+    exact add_le_add_left hsum _
 
 open Classical in
 private lemma fullVecInfo_le_sum_colInfo_add_remTC {T Obs : Type*} {n : ℕ}
@@ -3611,13 +3639,12 @@ private lemma fullVecInfo_le_sum_colInfo_add_remTC {T Obs : Type*} {n : ℕ}
       _ = ∑ t : T, ∑ v : SubWord Obs U,
             (q t * P_U t v * Real.log (P_U t v / P_avg v) +
               q t * P_U t v * Real.log (P_avg v / ∏ u, sz u (v u))) := by
+            simp_rw [Finset.sum_mul]
             rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)
               (f := fun v t => q t * P_U t v * Real.log (P_avg v / ∏ u, sz u (v u)))]
             rw [← Finset.sum_add_distrib]
             refine Finset.sum_congr rfl (fun t _ => ?_)
-            rw [← Finset.sum_add_distrib]
-            refine Finset.sum_congr rfl (fun v _ => ?_)
-            rw [← Finset.sum_mul]
+            exact (Finset.sum_add_distrib).symm
       _ = ∑ t : T, ∑ v : SubWord Obs U,
             (q t * P_U t v * Real.log (P_U t v / ∏ u, subMarg U P_U u t (v u)) +
               ∑ u : {i : Fin n // i ∈ U},
@@ -3625,8 +3652,11 @@ private lemma fullVecInfo_le_sum_colInfo_add_remTC {T Obs : Type*} {n : ℕ}
             Finset.sum_congr rfl (fun t _ => Finset.sum_congr rfl (fun v _ => hsplit t v))
       _ = remTC U q P_U + ∑ u : {i : Fin n // i ∈ U}, colInfo U q P_U u := by
             rw [Finset.sum_congr rfl (fun t _ => Finset.sum_add_distrib), Finset.sum_add_distrib]
-            rw [add_comm]
             congr 1
+            · dsimp [remTC, klDiv]
+              refine Finset.sum_congr rfl (fun t _ => ?_)
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl (fun v _ => by ring)
             · rw [Finset.sum_comm]
               refine Finset.sum_congr rfl (fun u _ => ?_)
               have hcomm : ∑ v : SubWord Obs U, ∑ t : T,
@@ -3651,10 +3681,6 @@ private lemma fullVecInfo_le_sum_colInfo_add_remTC {T Obs : Type*} {n : ℕ}
               refine Finset.sum_congr rfl (fun t _ => ?_)
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl (fun z _ => by ring)
-            · dsimp [remTC, klDiv]
-              refine Finset.sum_congr rfl (fun t _ => ?_)
-              rw [Finset.mul_sum]
-              refine Finset.sum_congr rfl (fun v _ => by ring)
       _ = (∑ i : {i : Fin n // i ∈ U}, colInfo U q P_U i) + remTC U q P_U := add_comm _ _
   linarith
 
@@ -3672,13 +3698,14 @@ private lemma fPow_nonneg_of_gt_one {α x : ℝ} (hα : 1 < α) (hx : 0 < x) :
     intro t ht
     have ht0 : t ≠ 0 := ne_of_gt ht
     have hlog := Real.hasDerivAt_log ht0
-    have hexp := (Real.hasDerivAt_exp (α * Real.log t)).comp t (hlog.const_mul α)
+    have hexp := (hlog.const_mul α).exp
     have hlin : HasDerivAt (fun u : ℝ => α * (u - 1)) (α * 1) t :=
       ((hasDerivAt_id t).sub_const 1).const_mul α
     have hsub := ((hexp.sub_const 1).sub hlin)
     have hderiv_eq : Real.exp (α * Real.log t) * (α * t⁻¹) - α * 1 = h' t := by
       have hdiv : Real.exp (α * Real.log t) * t⁻¹ = Real.exp ((α - 1) * Real.log t) := by
-        rw [← Real.exp_log ht, ← Real.exp_neg, ← Real.exp_add]
+        have ht_inv : t⁻¹ = Real.exp (-Real.log t) := by rw [Real.exp_neg, Real.exp_log ht]
+        rw [ht_inv, ← Real.exp_add]
         congr 1; ring
       dsimp [h']
       calc
@@ -3724,7 +3751,7 @@ private lemma fPow_nonneg_of_gt_one {α x : ℝ} (hα : 1 < α) (hx : 0 < x) :
   exact div_nonneg hnonneg (by linarith)
 
 open Classical in
-private lemma bk5_power_f_ineq {η C_log x : ℝ} (hη0 : 0 < η) (hη1 : η < 1)
+private lemma bk5_power_f_ineq {η C_log x : ℝ} (hη0 : 0 < η) (hη1 : η < 1) (hC0 : 0 ≤ C_log)
     (hx0 : 0 < x) (hxC : x ≤ Real.exp C_log) :
     let C := ((1 + η) / (1 - η)) * Real.exp (2 * η * C_log)
     fPow (1 + η) x ≤ C * fPow (1 - η) x := by
@@ -3742,10 +3769,10 @@ private lemma bk5_power_f_ineq {η C_log x : ℝ} (hη0 : 0 < η) (hη1 : η < 1
     have hlog := Real.hasDerivAt_log ht0
     have hexp_pos : HasDerivAt (fun u => Real.exp ((1 + η) * Real.log u))
         (Real.exp ((1 + η) * Real.log t) * ((1 + η) * t⁻¹)) t :=
-      (Real.hasDerivAt_exp ((1 + η) * Real.log t)).comp t (hlog.const_mul (1 + η))
+      (hlog.const_mul (1 + η)).exp
     have hexp_neg : HasDerivAt (fun u => Real.exp ((1 - η) * Real.log u))
         (Real.exp ((1 - η) * Real.log t) * ((1 - η) * t⁻¹)) t :=
-      (Real.hasDerivAt_exp ((1 - η) * Real.log t)).comp t (hlog.const_mul (1 - η))
+      (hlog.const_mul (1 - η)).exp
     have hf1 : HasDerivAt (fPow (1 + η)) (((1 + η) / η) * (Real.exp (η * Real.log t) - 1)) t := by
       have hnum : HasDerivAt (fun u => Real.exp ((1 + η) * Real.log u) - 1 - (1 + η) * (u - 1))
           (Real.exp ((1 + η) * Real.log t) * ((1 + η) * t⁻¹) - (1 + η) * 1) t :=
@@ -3754,12 +3781,14 @@ private lemma bk5_power_f_ineq {η C_log x : ℝ} (hη0 : 0 < η) (hη1 : η < 1
       have heq1 : (Real.exp ((1 + η) * Real.log t) * ((1 + η) * t⁻¹) - (1 + η) * 1) / ((1 + η) - 1) =
           ((1 + η) / η) * (Real.exp (η * Real.log t) - 1) := by
         have hmul : Real.exp ((1 + η) * Real.log t) * t⁻¹ = Real.exp (η * Real.log t) := by
-          rw [← Real.exp_log ht, ← Real.exp_neg, ← Real.exp_add]
+          have ht_inv : t⁻¹ = Real.exp (-Real.log t) := by rw [Real.exp_neg, Real.exp_log ht]
+          rw [ht_inv, ← Real.exp_add]
           congr 1; ring
         have : Real.exp ((1 + η) * Real.log t) * ((1 + η) * t⁻¹) - (1 + η) * 1 =
             (1 + η) * (Real.exp ((1 + η) * Real.log t) * t⁻¹ - 1) := by ring
         rw [this, hmul]
         field_simp [hη0.ne']
+        ring
       rwa [heq1] at hd
     have hf2 : HasDerivAt (fPow (1 - η)) (((1 - η) / η) * (1 - Real.exp (-η * Real.log t))) t := by
       have hnum : HasDerivAt (fun u => Real.exp ((1 - η) * Real.log u) - 1 - (1 - η) * (u - 1))
@@ -3769,7 +3798,8 @@ private lemma bk5_power_f_ineq {η C_log x : ℝ} (hη0 : 0 < η) (hη1 : η < 1
       have heq2 : (Real.exp ((1 - η) * Real.log t) * ((1 - η) * t⁻¹) - (1 - η) * 1) / ((1 - η) - 1) =
           ((1 - η) / η) * (1 - Real.exp (-η * Real.log t)) := by
         have hmul : Real.exp ((1 - η) * Real.log t) * t⁻¹ = Real.exp (-η * Real.log t) := by
-          rw [← Real.exp_log ht, ← Real.exp_neg, ← Real.exp_add]
+          have ht_inv : t⁻¹ = Real.exp (-Real.log t) := by rw [Real.exp_neg, Real.exp_log ht]
+          rw [ht_inv, ← Real.exp_add]
           congr 1; ring
         have : Real.exp ((1 - η) * Real.log t) * ((1 - η) * t⁻¹) - (1 - η) * 1 =
             (1 - η) * (Real.exp ((1 - η) * Real.log t) * t⁻¹ - 1) := by ring
@@ -3784,10 +3814,10 @@ private lemma bk5_power_f_ineq {η C_log x : ℝ} (hη0 : 0 < η) (hη1 : η < 1
     have hlog := Real.hasDerivAt_log ht0
     have hexp_n : HasDerivAt (fun u => Real.exp (-η * Real.log u))
         (Real.exp (-η * Real.log t) * (-η * t⁻¹)) t :=
-      (Real.hasDerivAt_exp (-η * Real.log t)).comp t (hlog.const_mul (-η))
+      (hlog.const_mul (-η)).exp
     have hexp_p : HasDerivAt (fun u => Real.exp (η * Real.log u))
         (Real.exp (η * Real.log t) * (η * t⁻¹)) t :=
-      (Real.hasDerivAt_exp (η * Real.log t)).comp t (hlog.const_mul η)
+      (hlog.const_mul η).exp
     have h1 := ((hexp_n.const_sub 1).const_mul ((1 - η) / η)).const_mul C
     have h2 := (hexp_p.sub_const 1).const_mul ((1 + η) / η)
     have hsub := h1.sub h2
@@ -3805,7 +3835,6 @@ private lemma bk5_power_f_ineq {η C_log x : ℝ} (hη0 : 0 < η) (hη1 : η < 1
             = ((1 + η) / t) * (Real.exp (2 * η * C_log) * Real.exp (-η * Real.log t) -
                 Real.exp (η * Real.log t)) := by
               field_simp [hη0.ne', h1mη.ne', ht0]
-              ring
         _ = ((1 + η) / t) * (Real.exp (2 * η * C_log - η * Real.log t) - Real.exp (η * Real.log t)) := by
               rw [h_exp]
     rwa [heq] at hsub
@@ -3823,6 +3852,7 @@ private lemma bk5_power_f_ineq {η C_log x : ℝ} (hη0 : 0 < η) (hη1 : η < 1
       exact mul_nonneg (div_nonneg (by linarith) ht0.le) (sub_nonneg.mpr (Real.exp_le_exp.mpr harg))
   have hg'1 : g' 1 = 0 := by simp [g']
   have hg1 : g 1 = 0 := by simp [g, fPow]
+  have h1C : 1 ≤ Real.exp C_log := Real.one_le_exp hC0
   have hg_nn : 0 ≤ g x := by
     rcases le_or_gt x 1 with hx1 | hx1
     · have hant : AntitoneOn g (Set.Ioc 0 (min 1 (Real.exp C_log))) := by
@@ -3834,14 +3864,11 @@ private lemma bk5_power_f_ineq {η C_log x : ℝ} (hη0 : 0 < η) (hη1 : η < 1
           have ht0 : 0 < t := ht.1.1
           have ht1 : t ≤ 1 := le_trans ht.2.le (min_le_left _ _)
           have htC : t ≤ Real.exp C_log := le_trans ht.2.le (min_le_right _ _)
-          have h1C : 1 ≤ Real.exp C_log := by linarith [hx0, hx1, hxC]
           have hle := hg'_mono ⟨ht0, htC⟩ ⟨zero_lt_one, h1C⟩ ht1
           linarith [hg'1]
-      have h1C : 1 ≤ Real.exp C_log := by linarith [hx0, hx1, hxC]
       have hge := hant ⟨hx, le_min hx1 hxC⟩ ⟨zero_lt_one, le_min le_rfl h1C⟩ hx1
       linarith [hg1]
-    · have h1C : 1 ≤ Real.exp C_log := by linarith [hx1, hxC]
-      have hmono : MonotoneOn g (Set.Icc 1 (Real.exp C_log)) := by
+    · have hmono : MonotoneOn g (Set.Icc 1 (Real.exp C_log)) := by
         refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 1 (Real.exp C_log)) ?_ ?_ ?_
         · exact fun t ht => (hg_deriv t (lt_of_lt_of_le zero_lt_one ht.1)).continuousAt.continuousWithinAt
         · intro t ht
@@ -3878,7 +3905,8 @@ private lemma dPlus_eq_frozenColScore {Obs : Type*} [Fintype Obs]
   refine Finset.sum_congr rfl (fun z _ => ?_)
   split_ifs with h
   · rfl
-  · congr 2
+  · simp only [one_mul, zero_mul, add_zero]
+    congr 2
     field_simp [hη0.ne']
 
 open Classical in
@@ -3913,17 +3941,17 @@ private lemma dPlus_nonneg_and_le_dMinus {Obs : Type*} [Fintype Obs]
     by_contra hne
     exact hz (Finset.mem_filter.mpr ⟨Finset.mem_univ z, hne⟩)
   have hr_split : (∑ z ∈ SW, r_i z) + (∑ z ∈ Sr \ SW, r_i z) = 1 := by
-    rw [Finset.sum_sdiff hSW_sub, hr_sum_Sr]
+    rw [add_comm, Finset.sum_sdiff hSW_sub, hr_sum_Sr]
   set Zp := ∑ z : Obs, if W_i z = 0 then 0 else W_i z * Real.exp (η * Real.log (W_i z / r_i z))
   set Zm := ∑ z : Obs, if W_i z = 0 then 0 else W_i z * Real.exp (-η * Real.log (W_i z / r_i z))
   have hZp_eq : Zp = ∑ z ∈ SW, W_i z * Real.exp (η * Real.log (W_i z / r_i z)) := by
     dsimp [Zp]
     rw [Finset.sum_filter]
-    refine Finset.sum_congr rfl (fun z _ => by split_ifs <;> rfl)
+    refine Finset.sum_congr rfl (fun z _ => by by_cases hz0 : W_i z = 0 <;> simp [hz0])
   have hZm_eq : Zm = ∑ z ∈ SW, W_i z * Real.exp (-η * Real.log (W_i z / r_i z)) := by
     dsimp [Zm]
     rw [Finset.sum_filter]
-    refine Finset.sum_congr rfl (fun z _ => by split_ifs <;> rfl)
+    refine Finset.sum_congr rfl (fun z _ => by by_cases hz0 : W_i z = 0 <;> simp [hz0])
   have hZp_id : (Zp - 1) / η =
       (∑ z ∈ SW, r_i z * fPow (1 + η) (W_i z / r_i z)) + ∑ z ∈ Sr \ SW, r_i z := by
     rw [hZp_eq]
@@ -3944,8 +3972,7 @@ private lemma dPlus_nonneg_and_le_dMinus {Obs : Type*} [Fintype Obs]
       rw [mul_div_assoc', mul_sub, mul_sub, hexp_eq, show (1 + η) - 1 = η by ring]
       congr 1
       field_simp [hrz.ne']
-      ring
-    rw [Finset.sum_congr rfl hterm, ← sum_div_eq, Finset.sum_sub_distrib, Finset.sum_sub_distrib]
+    rw [Finset.sum_congr rfl hterm, sum_div_eq, Finset.sum_sub_distrib, Finset.sum_sub_distrib]
     have hlin : ∑ z ∈ SW, (1 + η) * (W_i z - r_i z) = (1 + η) * (1 - ∑ z ∈ SW, r_i z) := by
       rw [← Finset.mul_sum, Finset.sum_sub_distrib, hW_sum_SW]
     rw [hlin]
@@ -3974,8 +4001,7 @@ private lemma dPlus_nonneg_and_le_dMinus {Obs : Type*} [Fintype Obs]
       dsimp [fPow]
       rw [mul_div_assoc', mul_sub, mul_sub, hexp_eq, show (1 - η) - 1 = -η by ring]
       field_simp [hη0.ne', hrz.ne']
-      ring
-    rw [Finset.sum_congr rfl hterm, ← sum_div_eq]
+    rw [Finset.sum_congr rfl hterm, sum_div_eq]
     have hnum_eq : ∑ z ∈ SW, -(W_i z * Real.exp (-η * Real.log (W_i z / r_i z)) - r_i z -
         (1 - η) * (W_i z - r_i z)) =
         -(∑ z ∈ SW, W_i z * Real.exp (-η * Real.log (W_i z / r_i z)) - ∑ z ∈ SW, r_i z -
@@ -4014,13 +4040,15 @@ private lemma dPlus_nonneg_and_le_dMinus {Obs : Type*} [Fintype Obs]
   have hcmp_lin : (Zp - 1) / η ≤ C * (-(Zm - 1) / η) := by
     rw [hZp_id, hZm_id, mul_add]
     refine add_le_add ?_ ?_
-    · refine Finset.sum_le_sum (fun z hz => ?_)
+    · rw [Finset.mul_sum]
+      refine Finset.sum_le_sum (fun z hz => ?_)
       rw [← mul_assoc, mul_comm (r_i z) C, mul_assoc]
       refine mul_le_mul_of_nonneg_left ?_ (hr0 z)
       have hWz : 0 < W_i z := lt_of_le_of_ne (hW0 z) (Ne.symm (Finset.mem_filter.mp hz).2)
       have hrz : 0 < r_i z := lt_of_le_of_ne (hr0 z) (Ne.symm (Finset.mem_filter.mp (hSW_sub hz)).2)
-      exact bk5_power_f_ineq hη0 hη1 (div_pos hWz hrz) ((div_le_iff₀ hrz).mpr (hbound z))
-    · refine Finset.sum_le_sum (fun z _ => le_mul_of_one_le_left (hr0 z) hC_ge1)
+      exact bk5_power_f_ineq hη0 hη1 hC0 (div_pos hWz hrz) ((div_le_iff₀ hrz).mpr (hbound z))
+    · rw [Finset.mul_sum]
+      refine Finset.sum_le_sum (fun z _ => le_mul_of_one_le_left (hr0 z) hC_ge1)
   have hlogZp : dPlus W_i r_i η ≤ (Zp - 1) / η := by
     dsimp [dPlus]
     have h1 : Real.log Zp ≤ Zp - 1 := Real.log_le_sub_one_of_pos (by linarith)
@@ -4088,12 +4116,12 @@ private lemma dMinus_le_kl_combo {Obs : Type*} [Fintype Obs]
       rw [hrat, Real.log_mul (div_pos hUz_pos hWz).ne' (div_pos hWz hrz).ne']
       dsimp [fn]; ring
   have h_kl : ∑ z ∈ S, U_i z * Real.log (U_i z / W_i z) = klDiv U_i W_i := by
-    dsimp [klDiv]; symm
+    dsimp [klDiv]
     exact Finset.sum_subset (Finset.filter_subset _ _) (fun z _ hz => by rw [hU_supp z hz, zero_mul])
   have hZ_eq : (∑ z ∈ S, W_i z * Real.exp (fn z)) =
       ∑ z : Obs, if W_i z = 0 then 0 else W_i z * Real.exp (-η * Real.log (W_i z / r_i z)) := by
     rw [Finset.sum_filter]
-    refine Finset.sum_congr rfl (fun z _ => by split_ifs <;> rfl)
+    refine Finset.sum_congr rfl (fun z _ => by by_cases hz0 : W_i z = 0 <;> simp [hz0])
   rw [h_lhs, h_kl, hZ_eq] at hdv
   dsimp [dMinus]
   have hη_le : -η * (klDiv U_i r_i - klDiv U_i W_i) - klDiv U_i W_i ≤
@@ -4177,7 +4205,7 @@ private lemma klDiv_marg_le_colDrift {T Obs : Type*} {n : ℕ} [Fintype T] [Fint
             by_contra hle
             have hWz0 : W i.1 t z = 0 := le_antisymm (not_lt.mp hle) (hW0 i.1 t z)
             have := hAC_m t z hWz0
-            linarith
+            nlinarith
           have hc : (q t * subMarg U P_U i t z) / (q t * W i.1 t z) =
               subMarg U P_U i t z / W i.1 t z := by
             field_simp [hqt_pos.ne', hWz_pos.ne']
@@ -4209,7 +4237,7 @@ private lemma klDiv_marg_le_colDrift {T Obs : Type*} {n : ℕ} [Fintype T] [Fint
                 mul_nonneg (hq0 t') (hW0 i.1 t' z))).mp hr0 t (Finset.mem_univ t)
               exact (mul_eq_zero.mp hitem).resolve_left hqt_pos.ne'
             have := hAC_m t z hW0z
-            linarith
+            nlinarith
           have hrat : subMarg U P_U i t z / ref_avg z =
               (subMarg U P_U i t z / m_avg z) * (m_avg z / ref_avg z) := by
             field_simp [hmavg_pos.ne', href_pos.ne']
@@ -4224,7 +4252,6 @@ private lemma klDiv_marg_le_colDrift {T Obs : Type*} {n : ℕ} [Fintype T] [Fint
             exact Finset.sum_congr rfl (fun z _ => hsplit t z)
       _ = (∑ t : T, q t * ∑ z : Obs, subMarg U P_U i t z * Real.log (subMarg U P_U i t z / m_avg z)) +
             ∑ z : Obs, m_avg z * Real.log (m_avg z / ref_avg z) := by
-            simp_rw [mul_add]
             rw [Finset.sum_add_distrib]
             congr 1
             · refine Finset.sum_congr rfl (fun t _ => (Finset.mul_sum _ _ _).symm)
@@ -4268,7 +4295,7 @@ theorem bk5_affine_greedy_adaptive_bound {T Obs Out : Type*} {n : ℕ}
     have hsum_eq : (∑ i : {i : Fin n // i ∈ U}, colInfo U q P_U i) = ∑ i ∈ U, Δ i := by
       rw [← Finset.sum_coe_sort U Δ]
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      dsimp [Δ]; rw [dite_eq_left i.2]
+      dsimp [Δ]; simp [i.2]
     linarith [h1, h2, hsum_eq]
   · -- Bound 3: C_η * topSum (r * m_h) U Δ + b_η * R(h)
     have hbk4 := bk4_path_score_info_price_bound U q P_U W (fun _ _ _ => 0) (fun _ => 0)
@@ -4782,7 +4809,7 @@ private lemma two_col_info_swap {T Obs : Type*} {n : ℕ} [Fintype T] [Fintype O
                 simp [hprod1]
           _ = W j t zj := mul_one _
       exact hWsum
-    · rw [← sum_div_eq]
+    · rw [sum_div_eq]
       congr 1
       dsimp [P_pair]
       rw [Fintype.sum_equiv (subWordSplitEquiv hi)
@@ -4846,7 +4873,7 @@ private lemma two_col_info_swap {T Obs : Type*} {n : ℕ} [Fintype T] [Fintype O
                   rw [← Fintype.prod_sum (fun (u' : {u : Fin n // u ∈ (U.erase j).erase i}) (y : Obs) => W u'.1 t y)]
                   exact Finset.prod_eq_one (fun u' _ => hW1 u'.1 t)
                 rw [hprod1, mul_one]
-      · rw [← sum_div_eq]
+      · rw [sum_div_eq]
         congr 1
         dsimp [P_pair]
         rw [Fintype.sum_equiv (subWordSplitEquiv hj)
@@ -5284,10 +5311,11 @@ private lemma u_one_add_log_inv_mono {u θ : ℝ} (hu0 : 0 < u) (huθ : u ≤ θ
     have heq : f = fun y => y * (1 - Real.log y) := by
       funext y; dsimp [f]; rw [one_div, Real.log_inv]; ring
     rw [heq]
-    have hd := (hasDerivAt_id x).mul ((Real.hasDerivAt_log hx0).const_sub 1)
+    have hid : HasDerivAt (fun y : ℝ => y) 1 x := hasDerivAt_id x
+    have hd := hid.mul ((Real.hasDerivAt_log hx0).const_sub 1)
     have hval : 1 * (1 - Real.log x) + x * (-x⁻¹) = -Real.log x := by
       field_simp [hx0]; ring
-    rwa [hval] at hd
+    exact hd.congr_deriv hval
   have hmono : MonotoneOn f (Set.Ioc 0 1) := by
     refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ioc 0 1) ?_ ?_ ?_
     · exact fun x hx => (hf_deriv x hx.1).continuousAt.continuousWithinAt
@@ -5634,7 +5662,7 @@ theorem bk5b_truncation_without_cap {T Obs Out : Type*} {n : ℕ}
               dsimp [mK]
               split_ifs with hxK0
               · exact href1 i
-              · rw [← sum_div_eq, Finset.sum_comm]
+              · rw [sum_div_eq, Finset.sum_comm]
                 have h1 : ∑ t ∈ K, ∑ z : Obs, x t * m t z = xK := by
                   calc
                     ∑ t ∈ K, ∑ z : Obs, x t * m t z = ∑ t ∈ K, x t * ∑ z : Obs, m t z :=
@@ -5678,7 +5706,7 @@ theorem bk5b_truncation_without_cap {T Obs Out : Type*} {n : ℕ}
                   · change ∑ t ∈ K, (if sz z = 0 then x t else _) = _
                     rw [ite_eq_left hsz_z.symm, ite_eq_left hsz_z.symm]
                   · change ∑ t ∈ K, (if sz z = 0 then x t else _) = _
-                    rw [ite_eq_right hsz_pos.ne', ite_eq_right hsz_pos.ne', ← sum_div_eq]
+                    rw [ite_eq_right hsz_pos.ne', ite_eq_right hsz_pos.ne', sum_div_eq]
                 rw [hnextK, mul_sub]
                 congr 1
                 · rcases eq_or_lt_of_le (hsz0 z) with hsz_z | hsz_pos
@@ -7929,11 +7957,10 @@ private lemma exp_chord_le_of_abs_le {s L x : ℝ} (hL : 0 < L) (hx_lo : -L ≤ 
   let h : ℝ → ℝ := fun t => Real.exp (s * t) - m * t
   let h' : ℝ → ℝ := fun t => s * (Real.exp (s * t) - Real.exp (s * x))
   have hh_deriv : ∀ t : ℝ, HasDerivAt h (h' t) t := fun t => by
-    have hexp : HasDerivAt (fun u => Real.exp (s * u)) (Real.exp (s * t) * s) t :=
-      (Real.hasDerivAt_exp (s * t)).comp t ((hasDerivAt_id t).const_mul s)
-    have hsub := hexp.sub ((hasDerivAt_id t).const_mul m)
-    have heq : Real.exp (s * t) * s - m * 1 = h' t := by dsimp [m, h']; ring
-    rwa [heq] at hsub
+    have hid : HasDerivAt (fun u : ℝ => u) 1 t := hasDerivAt_id t
+    have hexp := (hid.const_mul s).exp
+    have hsub := hexp.sub (hid.const_mul m)
+    exact hsub.congr_deriv (by dsimp [m, h']; ring)
   have hant : AntitoneOn h (Set.Iic x) := by
     refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Iic x)
       (fun t _ => (hh_deriv t).continuousAt.continuousWithinAt)
@@ -8788,7 +8815,7 @@ theorem bk8a_cyclic_invariant_envelopes {m n k L_num : ℕ} (_hm : 2 ≤ m) (_hk
   intro p_unif C_k
   refine ⟨ha0, ha1, hJ_le_δ, fun ha_pos => ?_, ?_⟩
   · refine ⟨fun l => w_leaf l / a, fun l => div_nonneg (hw0 l) ha_pos.le, ?_, ?_, ?_⟩
-    · rw [← sum_div_eq, hw_sum, div_self ha_pos.ne']
+    · rw [sum_div_eq, hw_sum, div_self ha_pos.ne']
     · rw [hJ_eq, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun l _ => ?_)
       dsimp [p_unif]; field_simp [ha_pos.ne']
@@ -8888,44 +8915,36 @@ private lemma ternary_kl_tangent_at_two_thirds {x : ℝ} (hx0 : 0 < x) (hx1 : x 
     intro u hu
     have hu0 : u ≠ 0 := ne_of_gt hu.1
     have h1mu : 0 < 1 - u := sub_pos.mpr hu.2
-    have h1 : HasDerivAt (fun t => t * Real.log (t / (1 / 3 : ℝ)))
-        (1 * Real.log (u / (1 / 3 : ℝ)) + u * ((u / (1 / 3 : ℝ))⁻¹ * (1 / 3 : ℝ)⁻¹)) u := by
-      refine (hasDerivAt_id u).mul ?_
-      exact (Real.hasDerivAt_log (div_pos hu.1 (by norm_num)).ne').comp u
-        ((hasDerivAt_id u).div_const (1 / 3 : ℝ))
-    have h2 : HasDerivAt (fun t => (1 - t) * Real.log ((1 - t) / (2 / 3 : ℝ)))
-        ((-1) * Real.log ((1 - u) / (2 / 3 : ℝ)) +
-          (1 - u) * (((1 - u) / (2 / 3 : ℝ))⁻¹ * (-(1 / (2 / 3 : ℝ))))) u := by
-      have hsub : HasDerivAt (fun t => 1 - t) (-1) u := by simpa using (hasDerivAt_id u).const_sub 1
-      refine hsub.mul ?_
-      exact (Real.hasDerivAt_log (div_pos h1mu (by norm_num)).ne').comp u
-        (hsub.div_const (2 / 3 : ℝ))
+    have hid : HasDerivAt (fun t : ℝ => t) 1 u := hasDerivAt_id u
+    have h1 : HasDerivAt (fun t : ℝ => t * Real.log (t / (1 / 3 : ℝ)))
+        (Real.log (u / (1 / 3 : ℝ)) + 1) u := by
+      refine (hid.mul ((hid.div_const (1 / 3 : ℝ)).log (div_pos hu.1 (by norm_num)).ne')).congr_deriv ?_
+      field_simp [hu0]; ring
+    have hsub : HasDerivAt (fun t : ℝ => 1 - t) (-1) u :=
+      ((hasDerivAt_const u (1 : ℝ)).sub hid).congr_deriv (by ring)
+    have h2 : HasDerivAt (fun t : ℝ => (1 - t) * Real.log ((1 - t) / (2 / 3 : ℝ)))
+        (-Real.log ((1 - u) / (2 / 3 : ℝ)) - 1) u := by
+      refine (hsub.mul ((hsub.div_const (2 / 3 : ℝ)).log (div_pos h1mu (by norm_num)).ne')).congr_deriv ?_
+      field_simp [h1mu.ne']; ring
     have hkl : HasDerivAt (fun t => binKL t (1 / 3))
         (Real.log (2 * u / (1 - u))) u := by
       have hsum := h1.add h2
-      have hbin_eq : (fun t => t * Real.log (t / (1 / 3 : ℝ)) + (1 - t) * Real.log ((1 - t) / (2 / 3 : ℝ))) =
+      have hbin_eq : (fun t : ℝ => t * Real.log (t / (1 / 3 : ℝ)) + (1 - t) * Real.log ((1 - t) / (2 / 3 : ℝ))) =
           (fun t => binKL t (1 / 3)) := by
         funext t; dsimp [binKL]; norm_num
       have hder_eq :
-          (1 * Real.log (u / (1 / 3 : ℝ)) + u * ((u / (1 / 3 : ℝ))⁻¹ * (1 / 3 : ℝ)⁻¹)) +
-            ((-1) * Real.log ((1 - u) / (2 / 3 : ℝ)) +
-              (1 - u) * (((1 - u) / (2 / 3 : ℝ))⁻¹ * (-(1 / (2 / 3 : ℝ))))) =
+          (Real.log (u / (1 / 3 : ℝ)) + 1) + (-Real.log ((1 - u) / (2 / 3 : ℝ)) - 1) =
             Real.log (2 * u / (1 - u)) := by
-        have hcancel : u * ((u / (1 / 3 : ℝ))⁻¹ * (1 / 3 : ℝ)⁻¹) = 1 := by field_simp [hu0]
-        have hcancel2 : (1 - u) * (((1 - u) / (2 / 3 : ℝ))⁻¹ * (-(1 / (2 / 3 : ℝ)))) = -1 := by
-          field_simp [h1mu.ne']
-        rw [hcancel, hcancel2]
         have hrat : (u / (1 / 3 : ℝ)) / ((1 - u) / (2 / 3 : ℝ)) = 2 * u / (1 - u) := by
           field_simp [h1mu.ne']; ring
+        rw [show (Real.log (u / (1 / 3 : ℝ)) + 1) + (-Real.log ((1 - u) / (2 / 3 : ℝ)) - 1) =
+            Real.log (u / (1 / 3 : ℝ)) - Real.log ((1 - u) / (2 / 3 : ℝ)) by ring]
         rw [← Real.log_div (div_pos hu.1 (by norm_num)).ne' (div_pos h1mu (by norm_num)).ne', hrat]
-        ring
-      rw [hbin_eq, hder_eq] at hsum
-      exact hsum
-    have hlin : HasDerivAt (fun t => Real.log 4 * (t - 1 / 2)) (Real.log 4 * 1) u :=
-      ((hasDerivAt_id u).sub_const (1 / 2)).const_mul (Real.log 4)
-    have hsub := hkl.sub hlin
-    have heq : Real.log (2 * u / (1 - u)) - Real.log 4 * 1 = g' u := by dsimp [g']; ring
-    rwa [heq] at hsub
+      rw [hbin_eq] at hsum
+      exact hsum.congr_deriv hder_eq
+    have hlin : HasDerivAt (fun t : ℝ => Real.log 4 * (t - 1 / 2)) (Real.log 4 * 1) u :=
+      (hid.sub_const (1 / 2)).const_mul (Real.log 4)
+    exact (hkl.sub hlin).congr_deriv (by dsimp [g']; ring)
   have hg_23 : g (2 / 3) = 0 := by
     dsimp [g, binKL]
     have h1 : (2 / 3 : ℝ) / (1 / 3) = 2 := by norm_num
@@ -10148,7 +10167,7 @@ private lemma detCols_hadamard {r : ℕ} (cols : Fin r → Fin r → ℝ) :
           let v : Fin k0 → Fin k0 → ℝ := fun l i => minor l i / c_norm l
           have hv1 : ∀ l : Fin k0, ∑ i : Fin k0, (v l i) ^ 2 ≤ 1 := fun l => by
             dsimp [v]
-            simp only [div_pow, ← sum_div_eq, c_norm, Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg _))]
+            simp only [div_pow, sum_div_eq, c_norm, Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg _))]
             rw [div_self (fun h => h0 ⟨l, h⟩)]
           have hih := ih v hv1
           have hminor_eq : minor = (fun l i => c_norm l * v l i) := by
@@ -10198,7 +10217,7 @@ private lemma detCols_hadamard {r : ℕ} (cols : Fin r → Fin r → ℝ) :
     let u : Fin r → Fin r → ℝ := fun j i => cols j i / n_col j
     have hu1 : ∀ j : Fin r, ∑ i : Fin r, (u j i) ^ 2 ≤ 1 := fun j => by
       dsimp [u]
-      simp only [div_pow, ← sum_div_eq, n_col, Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg _))]
+      simp only [div_pow, sum_div_eq, n_col, Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg _))]
       rw [div_self (fun h => h0 ⟨j, h⟩)]
     have hcols_eq : cols = (fun j i => n_col j * u j i) := by
       funext j i; dsimp [u]; field_simp [(hn_pos j).ne']
@@ -10586,7 +10605,7 @@ theorem bl1a_finite_modular_haar_lift {T : Type*} {d J q : ℕ} [Fintype T]
   -- 3. Rounding error bound ≤ 2 * (1/q)^2 * ∑ 1/w_j
   let r : Fin J → ℝ := fun j => (n_grp j : ℝ) / (q : ℝ)
   have hr_sum1 : ∑ j : Fin J, r j = 1 := by
-    dsimp [r]; rw [← sum_div_eq]; exact_mod_cast (by rw [hn_sum]; exact div_self hq_pos.ne')
+    dsimp [r]; rw [sum_div_eq]; exact_mod_cast (by rw [hn_sum]; exact div_self hq_pos.ne')
   have hr_pos : ∀ j, 0 < r j := fun j => div_pos (by exact_mod_cast hn_pos j) hq_pos
   have hstep : ∀ j : Fin J,
       w j * Real.log (w j / r j) ≤ w j * (w j / r j - 1) := fun j =>
@@ -12217,7 +12236,8 @@ private lemma bk_transcendental_null_pair {m n r : ℕ} (ρ : ℝ)
       induction k with
       | zero =>
         intro _ _
-        exact ⟨0, by simpa [detCols] using hasDerivAt_const ρ (1 : ℝ)⟩
+        dsimp [detCols]
+        exact ⟨0, hasDerivAt_const ρ (1 : ℝ)⟩
       | succ k0 ih =>
         intro M hM
         have ih_sub : ∀ j : Fin (k0 + 1),
@@ -12238,30 +12258,30 @@ private lemma bk_transcendental_null_pair {m n r : ℕ} (ρ : ℝ)
         ∃ v'_j, HasDerivAt (fun x => v_poly j₀ x j) v'_j ρ := by
       intro j₀ j
       dsimp [v_poly]
+      have hid : HasDerivAt (fun x : ℝ => x) 1 ρ := hasDerivAt_id ρ
       by_cases hj : ∃ c : Fin (r0 + 1), J_map c = j
-      · rw [dite_eq_left hj]
-        simp only [dite_eq_left hj]
+      · simp only [hj, ↓reduceDIte]
         refine hdet_deriv (fun x c k => Function.update (Ksub x) hj.choose
           (fun k' => -Kx x (I_map k') j₀) c k) (fun c k => ?_)
         by_cases hcc : c = hj.choose
         · subst hcc
           simp only [Function.update_self, Kx]
-          exact ⟨-(A (I_map k) j₀ : ℝ), by
-            simpa using (((hasDerivAt_id ρ).mul_const (A (I_map k) j₀ : ℝ)).sub_const
-              (B (I_map k) j₀ : ℝ)).neg⟩
+          exact ⟨-(A (I_map k) j₀ : ℝ),
+            (((hid.mul_const (A (I_map k) j₀ : ℝ)).sub_const (B (I_map k) j₀ : ℝ)).neg).congr_deriv
+              (by ring)⟩
         · simp only [Function.update_of_ne hcc, Ksub, Kx]
-          exact ⟨(A (I_map k) (J_map c) : ℝ), by
-            simpa using ((hasDerivAt_id ρ).mul_const (A (I_map k) (J_map c) : ℝ)).sub_const
-              (B (I_map k) (J_map c) : ℝ)⟩
-      · simp only [dite_eq_right hj]
+          exact ⟨(A (I_map k) (J_map c) : ℝ),
+            ((hid.mul_const (A (I_map k) (J_map c) : ℝ)).sub_const (B (I_map k) (J_map c) : ℝ)).congr_deriv
+              (by ring)⟩
+      · simp only [hj, ↓reduceDIte]
         by_cases hj0 : j = j₀
-        · simp only [ite_eq_left hj0]
+        · simp only [hj0, ↓reduceIte]
           refine hdet_deriv (fun x c k => Ksub x c k) (fun c k => ?_)
           dsimp [Ksub, Kx]
-          exact ⟨(A (I_map k) (J_map c) : ℝ), by
-            simpa using ((hasDerivAt_id ρ).mul_const (A (I_map k) (J_map c) : ℝ)).sub_const
-              (B (I_map k) (J_map c) : ℝ)⟩
-        · simp only [ite_eq_right hj0]
+          exact ⟨(A (I_map k) (J_map c) : ℝ),
+            ((hid.mul_const (A (I_map k) (J_map c) : ℝ)).sub_const (B (I_map k) (J_map c) : ℝ)).congr_deriv
+              (by ring)⟩
+        · simp only [hj0, ↓reduceIte]
           exact ⟨0, hasDerivAt_const ρ 0⟩
     have huAv_poly : ∀ j₀ : Fin n, j₀ ∉ S_J →
         ∑ i : Fin m, ∑ j : Fin n, u i * (A i j : ℝ) * v_poly j₀ ρ j = 0 := by
@@ -12270,14 +12290,15 @@ private lemma bk_transcendental_null_pair {m n r : ℕ} (ρ : ℝ)
         hj₀ (Finset.mem_image.mpr ⟨c, Finset.mem_univ c, hc⟩)
       have hv'_ex := fun j => hv_poly_deriv j₀ j
       choose v' hv' using hv'_ex
+      have hid : HasDerivAt (fun x : ℝ => x) 1 ρ := hasDerivAt_id ρ
       have hf_deriv : ∀ j : Fin n,
           HasDerivAt (fun x => ∑ i : Fin m, u i * Kx x i j)
             (∑ i : Fin m, u i * (A i j : ℝ)) ρ := by
         intro j
         refine HasDerivAt.sum (fun i _ => ?_)
         dsimp [Kx]
-        simpa using (((hasDerivAt_id ρ).mul_const (A i j : ℝ)).sub_const
-          (B i j : ℝ)).const_mul (u i)
+        exact (((hid.mul_const (A i j : ℝ)).sub_const (B i j : ℝ)).const_mul (u i)).congr_deriv
+          (by ring)
       have hΦ_deriv : HasDerivAt
           (fun x => ∑ j : Fin n, (∑ i : Fin m, u i * Kx x i j) * v_poly j₀ x j)
           (∑ j : Fin n, (∑ i : Fin m, u i * (A i j : ℝ)) * v_poly j₀ ρ j) ρ := by

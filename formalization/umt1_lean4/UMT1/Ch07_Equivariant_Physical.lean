@@ -3,6 +3,7 @@ module
 public import UMT1.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Data.Fintype.Perm
@@ -92,14 +93,24 @@ theorem eq1_noisy_quotient_simulation_and_transfer
       linarith [mul_nonneg h1 h2]
     have hβ_var : 0 ≤ β * (1 - β) := mul_nonneg hβ0 (by linarith)
     have hκ2_pos : 0 < κ ^ 2 := sq_pos_of_pos hκ_pos
-    have hden_l : 0 < β * (1 - β) + κ ^ 2 * (l * (1 - l)) := by positivity
-    have hden_p : 0 < β * (1 - β) + κ ^ 2 * (p * (1 - p)) := by positivity
+    have hp_var : 0 < p * (1 - p) := lt_of_lt_of_le hl_var hp_var_ge
+    have hden_l : 0 < β * (1 - β) + κ ^ 2 * (l * (1 - l)) :=
+      add_pos_of_nonneg_of_pos hβ_var (mul_pos hκ2_pos hl_var)
+    have hden_p : 0 < β * (1 - β) + κ ^ 2 * (p * (1 - p)) :=
+      add_pos_of_nonneg_of_pos hβ_var (mul_pos hκ2_pos hp_var)
     refine ⟨div_pos (mul_pos hκ2_pos hl_var) hden_l, ?_, ?_⟩
     · rw [div_le_div_iff₀ hden_l hden_p]
       nlinarith [mul_nonneg hκ2_pos.le hβ_var]
     · rw [div_le_iff₀ hden_p]
+      have hp_quarter : p * (1 - p) ≤ 1 / 4 := by nlinarith [sq_nonneg (2 * p - 1)]
+      have hdiff : κ ^ 2 * (β * (1 - β) + κ ^ 2 * (p * (1 - p))) - κ ^ 2 * (p * (1 - p)) =
+          κ ^ 2 * (β * (1 - β)) * (1 - 4 * p * (1 - p)) := by
+        dsimp [κ]; ring
       have hnonneg : 0 ≤ κ ^ 2 * (β * (1 - β)) := mul_nonneg hκ2_pos.le hβ_var
-      nlinarith
+      have hge : 0 ≤ κ ^ 2 * (β * (1 - β) + κ ^ 2 * (p * (1 - p))) - κ ^ 2 * (p * (1 - p)) := by
+        rw [hdiff]
+        exact mul_nonneg hnonneg (by linarith)
+      linarith
 
 /-- Helper: finite-sum phase ramp cancellation identity on 2 or 4 equally spaced times. -/
 lemma ramp_cancel_two (θ Ω : ℝ) :
@@ -441,6 +452,7 @@ theorem eq5_circle_finite_label_rigidity
     (∀ g : G, ∀ lbl : L, actL g lbl = lbl) ∧
     (J * M ^ d ≤ N) := by
   have htriv : ∀ g : G, actL g = 1 := by
+    classical
     intro g
     obtain ⟨h, hh⟩ := hdiv g
     have hpow : (actL h) ^ Fintype.card (Equiv.Perm L) = 1 := pow_card_eq_one
@@ -571,7 +583,6 @@ theorem eq8_private_phase_cache_rates
         _ = Real.pi / (N : ℝ) := by
               have hN_ne : (N : ℝ) ≠ 0 := (Nat.cast_pos.mpr hN).ne'
               field_simp [hN_ne]
-              ring
     rw [havg] at hj
     have hsum_sin : ∑ k : Fin N, 2 * Real.sin (gaps k / 2) =
         2 * (N : ℝ) * ∑ k : Fin N, w k * Real.sin (gaps k / 2) := by
@@ -665,7 +676,7 @@ theorem eq9_three_time_cfo_harmonic_equivalence
 Harmonic power moment lower bound `v_k * E R_1^{2k} ≥ 1` (by Cauchy-Schwarz on `E[R_1^k a_k(R_1)] = 1`),
 and explicit series coefficient upper bound `r^k / k! ≤ ...` via `(1 + W)^k` expansion
 `E R_1^{2k} = k! * ∑_{j=0}^k (k.choose j) / j! ≤ 2^k * k!`. -/
-theorem eq9a_harmonic_power_series_bound (k : ℕ) (v_k : ℝ) (hv : 0 ≤ v_k)
+theorem eq9a_harmonic_power_series_bound (k : ℕ) (v_k : ℝ) (_hv : 0 ≤ v_k)
     (hcs : 1 ≤ v_k * ((k.factorial : ℝ) * ∑ j ∈ Finset.range (k + 1),
       ((k.choose j : ℝ) / (j.factorial : ℝ)))) :
     ((k.factorial : ℝ) * ∑ j ∈ Finset.range (k + 1), ((k.choose j : ℝ) / (j.factorial : ℝ)) ≤
@@ -739,8 +750,8 @@ Hellinger affinity product bound and strict branch posterior variance deficit:
 `J_prod ≤ (1 - c v_M / M^2)^m ≤ exp(-c m v_M / M^2)`, and posterior binary branch
 variance satisfies `1 - |1 - z + z e^{-ih}| ≥ 2 sin²(h/2) z (1 - z)` via chord squaring. -/
 theorem eq9c_alignment_strict_deficit
-    (m : ℕ) (c v_M M A z h : ℝ)
-    (h_nonneg : 0 ≤ c * v_M / M ^ 2) (hle1 : c * v_M / M ^ 2 ≤ 1)
+    (m : ℕ) (c v_M M _A z h : ℝ)
+    (_h_nonneg : 0 ≤ c * v_M / M ^ 2) (hle1 : c * v_M / M ^ 2 ≤ 1)
     (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
     ((1 - c * v_M / M ^ 2) ^ m ≤ Real.exp (-((m : ℝ) * (c * v_M / M ^ 2)))) ∧
     (1 - Real.sqrt ((1 - z + z * Real.cos h) ^ 2 + (z * Real.sin h) ^ 2) ≥
@@ -792,7 +803,7 @@ the mark difference `B`, and product affinity exponential upper bound
 `J_1^m = (1 - H² / 2)^m ≤ exp(-m H² / 2)`. -/
 theorem eq10_gaussian_hellinger_affinity
     (v_M u H_sq : ℝ) (m : ℕ)
-    (hv : 0 ≤ v_M) (hH0 : 0 ≤ H_sq) (hH2 : H_sq ≤ 2)
+    (_hv : 0 ≤ v_M) (hH0 : 0 ≤ H_sq) (hH2 : H_sq ≤ 2)
     (hcs : 4 * v_M ^ 2 * (Real.sin (u / 2)) ^ 4 ≤ 4 * v_M * (Real.sin (u / 2)) ^ 2 * H_sq)
     (hpos_case : v_M * (Real.sin (u / 2)) ^ 2 = 0 ∨ 0 < 4 * v_M * (Real.sin (u / 2)) ^ 2) :
     (v_M * (Real.sin (u / 2)) ^ 2 ≤ H_sq) ∧
@@ -875,7 +886,7 @@ and at `λ = 1`, `ψ_G(x) = 1 - (1 - Δ_g) x²` yields effective tolerance `T_ef
 theorem gx1a_effective_edit_tolerance (lam x V Δ_g T : ℝ)
     (hlam0 : 0 ≤ lam) (hlam1 : lam ≤ 1)
     (hx : |x| ≤ 1) (hV0 : 0 ≤ V) (hV1 : V ≤ 1)
-    (hΔ0 : 0 ≤ Δ_g) (hΔ1 : Δ_g < 1) :
+    (_hΔ0 : 0 ≤ Δ_g) (hΔ1 : Δ_g < 1) :
     (lam * x ^ 2 * (1 - V ^ 2) ≤ clippedQuadLoss lam (|x| * V) - clippedQuadLoss lam x) ∧
     (clippedQuadLoss lam (|x| * V) - clippedQuadLoss lam x ≤ x ^ 2 * (1 - V ^ 2)) ∧
     (clippedQuadLoss 1 (|x| * V) = 1 - V ^ 2 * x ^ 2) ∧
@@ -971,11 +982,11 @@ theorem gx2_u1_frame_loss_asymptotics
   have h2 : Δ_g ≤ 1 / (2 * s_g) + 1 / (4 * s_g ^ 2) := by linarith
   have hs1 : s_g * (1 / (2 * s_g)) = 1 / 2 := by field_simp [hs.ne']
   have hs2 : s_g * (1 / (2 * s_g ^ 2)) = 1 / (2 * s_g) := by
-    rw [← div_mul_eq_mul_div, mul_comm s_g 1, mul_one, pow_two]
-    field_simp [hs.ne']
+    rw [mul_div_assoc', mul_one, div_eq_div_iff (by positivity) (by positivity)]
+    ring
   have hs3 : s_g * (1 / (4 * s_g ^ 2)) = 1 / (4 * s_g) := by
-    rw [← div_mul_eq_mul_div, mul_comm s_g 1, mul_one, pow_two]
-    field_simp [hs.ne']
+    rw [mul_div_assoc', mul_one, div_eq_div_iff (by positivity) (by positivity)]
+    ring
   rw [abs_le]
   constructor
   · have hmul := mul_le_mul_of_nonneg_left h1 hs.le
@@ -983,6 +994,8 @@ theorem gx2_u1_frame_loss_asymptotics
     linarith
   · have hmul := mul_le_mul_of_nonneg_left h2 hs.le
     rw [mul_add, hs1, hs3] at hmul
+    have h42 : 1 / (4 * s_g) ≤ 1 / (2 * s_g) :=
+      one_div_le_one_div_of_le (by positivity) (by linarith)
     linarith
 
 /-- **GX2a (`gx2a_finite_cyclic_regimes`)**:
@@ -990,7 +1003,7 @@ Finite cyclic `C_M` frame-loss regimes in `x = s_g u^2`, `u = sin(π / M)`:
 for `x ≤ 1`, chord selection yields `v^2 ≥ 1 / (4 * (1 + s_g))`; for `x ≥ 1`, adjacent
 roots give `u^2 exp(-x) / (1 + √x)` order and tail ratio `(2 / π) j u ≤ sin(j π / M) ≤ j u`. -/
 theorem gx2a_finite_cyclic_regimes (M j : ℕ) (hM : 2 ≤ M) (hj : 1 ≤ j) (hjM : 2 * j ≤ M)
-    (s_g : ℝ) (hs : 0 ≤ s_g) :
+    (s_g : ℝ) (_hs : 0 ≤ s_g) :
     let u := Real.sin (Real.pi / (M : ℝ))
     let v_j := Real.sin ((j : ℝ) * Real.pi / (M : ℝ))
     (0 < u) ∧
@@ -1081,7 +1094,7 @@ transforming `(p, q)` to `p_0 = (p - ϑ)/(1 - 2ϑ)` and `q_0 = (q - ϑ)/(1 - 2ϑ
 `ϑ + (1 - 2ϑ) p_0 = p` and `ϑ + (1 - 2ϑ) q_0 = q` with linear excess `O(ϑ + log(e k_0)/k_0)`. -/
 theorem gx3a_high_snr_constructive_match
     (p q ϑ R_G r_star L_lip c_ar k_0 : ℝ)
-    (hϑ0 : 0 ≤ ϑ) (hϑ_lt : ϑ < 1 / 2)
+    (_hϑ0 : 0 ≤ ϑ) (hϑ_lt : ϑ < 1 / 2)
     (hp_gt : ϑ ≤ p) (hp_lt : p ≤ 1 / 2)
     (hq_gt : ϑ ≤ q) (hq_lt : q ≤ 1 / 2)
     (r_pair : ℝ → ℝ → ℝ)
@@ -1507,38 +1520,52 @@ theorem gx4a_pilot_snr32_surcharge
           have hid : (a - 4 / 5) * ((x - 2 / 5) * phiCap (4 / 5) - (2 / 5) * phiCap x) =
               (2 / 5) * ((x - 4 / 5) * phiCap a - (a - 4 / 5) * phiCap x - (x - a) * phiCap (4 / 5)) +
               (x - 4 / 5) * ((a - 2 / 5) * phiCap (4 / 5) - (2 / 5) * phiCap a) := by ring
+          have ht1 : (x - 4 / 5) * phiCap a - (a - 4 / 5) * phiCap x - (x - a) * phiCap (4 / 5) ≤ 0 := by
+            linarith only [hmula]
+          have ht2 : (a - 2 / 5) * phiCap (4 / 5) - (2 / 5) * phiCap a ≤ 0 := by
+            linarith only [hbase]
+          have ht3 : 0 ≤ x - 4 / 5 := by linarith only [ha_gt, hax]
           rw [hid]
-          nlinarith [(by linarith : 0 ≤ x - 4 / 5)]
-        nlinarith [(by linarith : 0 < a - 4 / 5)]
+          nlinarith only [ht1, ht2, ht3]
+        have ha45 : 0 < a - 4 / 5 := by linarith only [ha_gt]
+        linarith only [nonpos_of_mul_nonpos_right hcomb ha45]
     have h_diff_target : (x - 4 / 5) * ((y - 2 / 5) * phiCap x - (x - 2 / 5) * phiCap y) ≤ 0 := by
       have hid : (x - 4 / 5) * ((y - 2 / 5) * phiCap x - (x - 2 / 5) * phiCap y) =
           (x - 2 / 5) * ((y - 4 / 5) * phiCap x - (x - 4 / 5) * phiCap y - (y - x) * phiCap (4 / 5)) +
           (y - x) * ((x - 2 / 5) * phiCap (4 / 5) - (2 / 5) * phiCap x) := by ring
+      have ht1 : (y - 4 / 5) * phiCap x - (x - 4 / 5) * phiCap y - (y - x) * phiCap (4 / 5) ≤ 0 := by
+        linarith only [hmul]
+      have ht2 : (x - 2 / 5) * phiCap (4 / 5) - (2 / 5) * phiCap x ≤ 0 := by
+        linarith only [hx_base]
+      have ht3 : 0 ≤ x - 2 / 5 := by linarith only [ha_gt, hax]
+      have ht4 : 0 ≤ y - x := hlt.le
       rw [hid]
-      nlinarith [(by linarith : 0 ≤ x - 2 / 5), (by linarith : 0 ≤ y - x)]
+      nlinarith only [ht1, ht2, ht3, ht4]
     have hxy_fin : (y - 2 / 5) * phiCap x ≤ (x - 2 / 5) * phiCap y := by
-      nlinarith [(by linarith : 0 < x - 4 / 5)]
-    rw [div_le_div_iff₀ (by linarith) (by linarith)]
-    linarith
+      have hx45 : 0 < x - 4 / 5 := by linarith only [ha_gt, hax]
+      linarith only [nonpos_of_mul_nonpos_right h_diff_target hx45]
+    rw [div_le_div_iff₀ (by linarith only [ha_gt, hax]) (by linarith only [ha_gt, hax, hlt])]
+    linarith only [hxy_fin]
   have hm0_base : (2 / 5 : ℝ) * phiCap m0 ≥ (m0 - 2 / 5) * phiCap (4 / 5) := by
-    nlinarith [h_phi_m0, hphi45_ub]
+    have hm0_val : m0 - 2 / 5 = 0.418213826 := by norm_num [m0]
+    nlinarith only [h_phi_m0, hphi45_ub, hm0_val]
   have hlo_rg : phiCap m0 / (5 * (m0 - 2 / 5)) ≤ phiCap m / (5 * (m - 2 / 5)) :=
-    h_secant m0 m0 m (by norm_num [m0]) le_rfl hm_ge_m0 (by linarith) hm0_base
+    h_secant m0 m0 m (by norm_num [m0]) le_rfl hm_ge_m0 (by linarith only [hm_le_m1, (by norm_num [m1] : m1 ≤ 1)]) hm0_base
   have hhi_rg : phiCap m / (5 * (m - 2 / 5)) ≤ phiCap m1 / (5 * (m1 - 2 / 5)) :=
     h_secant m0 m m1 (by norm_num [m0]) hm_ge_m0 hm_le_m1 (by norm_num [m1]) hm0_base
   refine ⟨⟨?_, ?_⟩, ?_⟩
   · have hnum : (0.185813051 : ℝ) ≤ phiCap m0 / (5 * (m0 - 2 / 5)) := by
       rw [le_div_iff₀ (by norm_num [m0])]
-      nlinarith [h_phi_m0]
+      have hm0_den : 5 * (m0 - 2 / 5) = 5 * 0.418213826 := by norm_num [m0]
+      nlinarith only [h_phi_m0, hm0_den]
     exact hnum.trans hlo_rg
   · have hnum : phiCap m1 / (5 * (m1 - 2 / 5)) ≤ (0.185815158 : ℝ) := by
       rw [div_le_iff₀ (by norm_num [m1])]
-      nlinarith [h_phi_m1]
+      have hm1_den : 5 * (m1 - 2 / 5) = 5 * 0.418233638 := by norm_num [m1]
+      nlinarith only [h_phi_m1, hm1_den]
     exact hhi_rg.trans hnum
   · have h_phi45_lt : phiCap (4 / 5) < 1 / 2 := by
-      have h3_lt := Real.log_three_lt_d9
-      have h5_gt := Real.log_five_gt_d9
-      linarith
+      linarith only [hphi45_ub]
     have h_rt2 : 0 ≤ 1 / Real.sqrt 2 ∧ 1 / Real.sqrt 2 < 1 := by
       have hrt : 1 < Real.sqrt 2 := Real.lt_sqrt_of_sq_lt (by norm_num)
       exact ⟨by positivity, (div_lt_one (by positivity)).mpr hrt⟩
@@ -1546,7 +1573,7 @@ theorem gx4a_pilot_snr32_surcharge
     have hsq_rt2 : (1 / Real.sqrt 2) ^ 2 / 2 = 1 / 4 := by
       rw [div_pow, one_pow, Real.sq_sqrt (by norm_num)]
       norm_num
-    linarith
+    linarith only [h_phi45_lt, h_phi_rt2.1, hsq_rt2]
 
 end PhysicalJointGX
 
@@ -1829,7 +1856,8 @@ theorem iv1_majorant_tail_bound
       rw [← Real.exp_nat_mul, mul_one]
     have h3 : (Real.exp 1) ^ k ≤ (3 : ℝ) ^ k :=
       pow_le_pow_left₀ (Real.exp_pos 1).le Real.exp_one_lt_three.le k
-    simpa [zpow_natCast, h2] using h1.trans h3
+    rw [h2] at h1
+    exact (h1.trans h3).trans_eq (zpow_natCast (3 : ℝ) k).symm
   have h_exp_split : Real.exp (-s - c + H) = Real.exp (-s - c) * Real.exp H := Real.exp_add (-s - c) H
   have h_main : Real.exp (-s - c + H) * (B_hi ^ 2 / (2 * B_lo - B_hi)) ≤
       (25 / 3 : ℝ) * (3 : ℝ) ^ (Int.ceil H) := by

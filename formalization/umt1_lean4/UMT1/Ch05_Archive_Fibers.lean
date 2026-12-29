@@ -228,10 +228,9 @@ private lemma log_8pa_bounds :
   have hodd : oddSeries r 8 =
       (2 * r + 2 * r ^ 3 / 3 + 2 * r ^ 5 / 5 + 2 * r ^ 7 / 7) +
         (2 * r ^ 9 / 9 + 2 * r ^ 11 / 11 + 2 * r ^ 13 / 13 + 2 * r ^ 15 / 15) := by
-    have h4 := oddSeries_add_four r 0
-    have h8 := oddSeries_add_four r 4
-    simp only [oddSeries] at h4
-    linarith
+    rw [oddSeries_add_four r 4, oddSeries_add_four r 0, oddSeries_zero]
+    push_cast
+    ring
   have hlo : (3215450237824752 / 10000000000000000 : ℝ) ≤ oddSeries r 8 := by
     rw [hodd]
     norm_num [r]
@@ -640,17 +639,11 @@ theorem ar4c_rare_end_strip_reweighting {α : Type*} [Fintype α] [DecidableEq �
       symm
       refine Finset.sum_subset (Finset.subset_univ S) ?_
       intro x _ hxnot
-      dsimp [q]
-      split_ifs
-      · contradiction
-      · rfl
+      simp only [q, hxnot, ↓reduceIte]
     rw [hsplit]
     have hcongr : ∑ x ∈ S, q x = ∑ x ∈ S, p.prob x / (1 - ε) := by
       refine Finset.sum_congr rfl (fun x hx => ?_)
-      dsimp [q]
-      split_ifs
-      · rfl
-      · contradiction
+      simp only [q, hx, ↓reduceIte]
     rw [hcongr]
     simp only [div_eq_mul_inv, ← Finset.sum_mul, hmass, mul_inv_cancel₀ h1mε_pos.ne']
   have hkl : klDiv q p.prob = Real.log (1 / (1 - ε)) := by
@@ -1000,31 +993,37 @@ theorem ar5_16_limiting_scalar_ineq {d0 b : ℝ} (hd0_pos : 0 < d0) (hb_pos : 0 
   rcases henc with ⟨⟨ha_lo, ha_hi⟩, ⟨hc_lo, _⟩, ⟨hs_lo, hs_hi⟩,
     ⟨hth_lo, hth_hi⟩, ⟨hv_lo, hv_hi⟩, ⟨hr_lo, hr_hi⟩, ⟨hell_lo, hell_hi⟩,
     ⟨_, hg1_hi⟩, ⟨hg2_lo, _⟩⟩
-  have ha_pos : 0 < P.a := by linarith
-  have hs_pos : 0 < P.s := by linarith
+  dsimp only [P] at *
+  have hPb : (mkAR5ScalarParams d0 b).b = b := rfl
+  have ha_pos : 0 < (mkAR5ScalarParams d0 b).a := by linarith
+  have hs_pos : 0 < (mkAR5ScalarParams d0 b).s := by linarith
   refine ⟨by linarith, by linarith, by linarith, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · nlinarith only [hroot.2.1, hroot.2.2, hth_lo, hth_hi, ha_lo, ha_hi, hell_hi]
+  · rw [hPb]
+    nlinarith only [hroot.2.1, hroot.2.2, hth_lo, hth_hi, ha_lo, ha_hi, hell_hi]
   · have h1 : (2 * (343098921 / 1000000000 : ℝ) * (875241453 / 1000000000) * (109908074 / 1000000000)) ≤
-        2 * P.ell * P.c * P.v := by
-      have h12 : 2 * (343098921 / 1000000000 : ℝ) * (875241453 / 1000000000) ≤ 2 * P.ell * P.c :=
+        2 * (mkAR5ScalarParams d0 b).ell * (mkAR5ScalarParams d0 b).c * (mkAR5ScalarParams d0 b).v := by
+      have h12 : 2 * (343098921 / 1000000000 : ℝ) * (875241453 / 1000000000) ≤
+          2 * (mkAR5ScalarParams d0 b).ell * (mkAR5ScalarParams d0 b).c :=
         mul_le_mul (by linarith only [hell_lo]) hc_lo (by norm_num) (by linarith only [hell_lo])
       exact mul_le_mul h12 hv_lo (by norm_num) (by linarith only [hell_lo, hc_lo, h12])
-    have h2 : P.v * P.r * (1 - 2 * P.a) ≤
+    have h2 : (mkAR5ScalarParams d0 b).v * (mkAR5ScalarParams d0 b).r * (1 - 2 * (mkAR5ScalarParams d0 b).a) ≤
         (109908076 / 1000000000 : ℝ) * (590083390 / 1000000000) * (1 - 2 * (172407137 / 1000000000)) := by
-      have hvr : P.v * P.r ≤ (109908076 / 1000000000 : ℝ) * (590083390 / 1000000000) :=
+      have hvr : (mkAR5ScalarParams d0 b).v * (mkAR5ScalarParams d0 b).r ≤
+          (109908076 / 1000000000 : ℝ) * (590083390 / 1000000000) :=
         mul_le_mul hv_hi hr_hi (by linarith only [hr_lo]) (by norm_num)
       exact mul_le_mul hvr (by linarith only [ha_lo]) (by linarith only [ha_hi]) (by positivity)
     linarith only [h1, h2]
   · rw [div_lt_iff₀ ha_pos]
     nlinarith only [ha_lo, ha_hi, hg2_lo]
-  · have hdiv_hi : (1 - P.a) / P.a ≤ (1 - (172407137 / 1000000000 : ℝ)) / (172407137 / 1000000000) := by
+  · have hdiv_hi : (1 - (mkAR5ScalarParams d0 b).a) / (mkAR5ScalarParams d0 b).a ≤
+        (1 - (172407137 / 1000000000 : ℝ)) / (172407137 / 1000000000) := by
       rw [div_le_div_iff₀ ha_pos (by norm_num)]
       nlinarith only [ha_lo]
-    linarith only [hg1_hi, ha_lo, hg2_lo, hdiv_hi]
+    linarith only [hg1_hi, ha_hi, hg2_lo, hdiv_hi]
   · rw [lt_div_iff₀ hs_pos]
     nlinarith only [ha_hi, hs_hi]
   · rw [div_lt_iff₀ hs_pos]
-    nlinarith only [ha_lo, hs_lo]
+    nlinarith only [ha_lo, ha_hi, hs_lo]
 
 /-- Helper: 14 Bernstein coefficients strictly above `1/5000` across the `AR5` root box. -/
 private lemma ar5f_14_bernstein_pos {a s g1 g2 d : ℝ}
@@ -1272,7 +1271,7 @@ private lemma ar5CornerFn_11 {a s g1 g2 : ℝ}
     dsimp [ar5CornerFn, N, end_val, edge_val]; field_simp [ha_pos.ne']; ring
   have hN_hi : N ≤ 1 + (1 - (172407137 / 1000000000 : ℝ)) * edge_val := by
     dsimp [N]; linarith only [ha_lo]
-  have hN_nn : 0 ≤ N := by dsimp [N]; nlinarith only [ha_hi]
+  have hN_nn : 0 ≤ N := by dsimp [N, edge_val]; linarith only [ha_hi]
   have htA_hi : (1 - a) * end_val * (1 + edge_val) ^ 2 * (1 / a) ≤
       (1 - (172407137 / 1000000000 : ℝ)) * end_val * (1 + edge_val) ^ 2 *
         (1 / (172407137 / 1000000000)) := by
@@ -1328,7 +1327,7 @@ private lemma ar5CornerFn_11 {a s g1 g2 : ℝ}
     have hinv2_hi : (1 / a) ^ 2 ≤ (1 / (172407137 / 1000000000 : ℝ)) ^ 2 := by
       rw [sq, sq]; exact mul_le_mul hinv_hi hinv_hi (by positivity) (by positivity)
     rw [pow_succ, pow_succ]
-    exact mul_le_mul hinv2_hi hinv_hi (by positivity) (by positivity)
+    exact mul_le_mul hinv2_hi hinv_hi (div_nonneg zero_le_one ha_pos.le) (by norm_num)
   have hN2_hi : N ^ 2 ≤ (1 + (1 - (172407137 / 1000000000 : ℝ)) * edge_val) ^ 2 := by
     rw [sq, sq]; exact mul_le_mul hN_hi hN_hi hN_nn (by positivity)
   have hsp2_hi : (s / 68) * N + (s / 68) * (1 - 2 * a) * end_val * N ^ 2 * (1 / a) ^ 3 ≤
@@ -1385,8 +1384,8 @@ private lemma ar5f_four_corners_pos {a s g1 g2 d y : ℝ}
     have hkp2_pos : 0 ≤ (1 - 2 * a) / a * (28 / 1000 : ℝ) * ((1 - a) / a) ^ 2 :=
       mul_nonneg hkp1_pos (sq_nonneg _)
     nlinarith only [hk1_neg, hkp1_pos, hkp2_pos, hs_pos, sq_nonneg (1 - a), sq_nonneg a]
-  have hc00 := ar5CornerFn_00 ha_lo ha_hi hs_hi hg1_hi
-  have hc01 := ar5CornerFn_01 ha_lo ha_hi hs_lo hs_hi hg1_hi
+  have hc00 := ar5CornerFn_00 (g2 := g2) ha_lo ha_hi hs_hi hg1_hi
+  have hc01 := ar5CornerFn_01 (g2 := g2) ha_lo ha_hi hs_lo hs_hi hg1_hi
   have hc10 := ar5CornerFn_10 ha_lo ha_hi hs_lo hs_hi hg1_hi hg2_lo
   have hc11 := ar5CornerFn_11 ha_lo ha_hi hs_lo hs_hi hg1_hi hg2_lo
   set zd := d / end_val
@@ -1662,7 +1661,7 @@ theorem ar8c_common_tilted_flow {α : Type*} [Fintype α]
   have hZ_pos : 0 < Z := by
     have hterm_pos : 0 < p.prob x₀ * Real.exp (lam * f x₀) := mul_pos hx₀ (Real.exp_pos _)
     have hle : p.prob x₀ * Real.exp (lam * f x₀) ≤ ∑ x : α, p.prob x * Real.exp (lam * f x) :=
-      Finset.single_le_sum (fun x _ => mul_nonneg (p.nonneg x) (Real.exp_pos _).le)
+      Finset.single_le_sum (fun x _ => mul_nonneg (p.nonneg x) (Real.exp_pos (lam * f x)).le)
         (Finset.mem_univ x₀)
     change p.prob x₀ * Real.exp (lam * f x₀) ≤ Z at hle
     linarith
@@ -1819,6 +1818,7 @@ theorem ar3_universal_interruption_dilation_4 (c : ℝ) :
       | succ m ih =>
         have h2m : (1 : ℝ) ≤ (2 : ℝ) ^ m := one_le_pow₀ (by norm_num)
         push_cast
+        rw [pow_succ]
         linarith
     have hgt1 : 1 < (4 - c) * (2 : ℝ) ^ K := by
       have h1 : 1 < (4 - c) * (K : ℝ) := (div_lt_iff₀' h4mc_pos).mp hK
@@ -2010,6 +2010,8 @@ theorem ra7_superlevel_refinement {d : ℕ} (hd : 1 ≤ d)
     have his_pos : 0 < s i.succ := by
       have h := hs_pos ⟨i.1 + 1, hi⟩
       convert h using 2
+      ext
+      simp only [Fin.val_succ, Fin.coe_castSucc]
     have hlog := Real.log_le_sub_one_of_pos (div_pos his_pos hi_pos)
     have hinv : Real.log (s i.succ / s i.castSucc) =
         -Real.log (s i.castSucc / s i.succ) := by
@@ -2052,9 +2054,12 @@ theorem ra7_superlevel_refinement {d : ℕ} (hd : 1 ≤ d)
       have his_pos : 0 < s i.succ := by
         have h := hs_pos ⟨i.1 + 1, hlt⟩
         convert h using 2
+        ext
+        simp only [Fin.val_succ, Fin.coe_castSucc]
       have h1 : s i.castSucc = sVal s i.1 := (sVal_eq s (by omega)).symm
       have h2 : s i.succ = sVal s (i.1 + 1) := (sVal_eq s (by omega)).symm
-      rw [h1, h2] at hi_pos his_pos ⊢
+      rw [h1] at hi_pos ⊢
+      rw [h2] at his_pos ⊢
       exact Real.log_div hi_pos.ne' his_pos.ne'
     rw [Finset.sum_congr rfl hterm_diff]
     have hbij : ∑ i ∈ Finset.univ.erase ilast, (Real.log (sVal s i.1) - Real.log (sVal s (i.1 + 1))) =
@@ -2088,7 +2093,6 @@ theorem ra7_superlevel_refinement {d : ℕ} (hd : 1 ≤ d)
     have hs_top_pos : 0 < s_top := hs_pos ⟨0, hd⟩
     have hs_bot_pos : 0 < s_bot := hs_pos ilast
     rw [Real.log_div hs_top_pos.ne' hs_bot_pos.ne']
-    rfl
   have hs_antitone : ∀ m : ℕ, m ≤ d - 1 → sVal s m ≤ sVal s 0 := by
     intro m hm
     induction m with
@@ -2098,8 +2102,10 @@ theorem ra7_superlevel_refinement {d : ℕ} (hd : 1 ≤ d)
       have hstep := hdec ⟨k, hk_lt⟩
       have h1 : sVal s (k + 1) = s (⟨k, hk_lt⟩ : Fin d).succ := sVal_eq s (by omega)
       have h2 : sVal s k = s (⟨k, hk_lt⟩ : Fin d).castSucc := sVal_eq s (by omega)
-      rw [h1, h2]
-      exact le_trans hstep (ih (Nat.le_of_succ_le hm))
+      have ih' := ih (Nat.le_of_succ_le hm)
+      rw [h2] at ih'
+      rw [h1]
+      exact le_trans hstep ih'
   have hs_bot_le_top : s_bot ≤ s_top := by
     have h := hs_antitone (d - 1) le_rfl
     rw [sVal_eq s (by omega), sVal_eq s (by omega)] at h

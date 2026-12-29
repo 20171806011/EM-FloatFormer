@@ -229,8 +229,8 @@ theorem sf1_private_coin_convexity_bound {R : ℕ} (q : Fin R → ℝ)
             Finset.sum_le_sum (fun r _ => mul_le_mul_of_nonneg_left (hpt r i) (hq0 r))
       _ = (∑ r : Fin R, q r) * (Vbar i / (Vbar i + L)) +
             (L / (Vbar i + L) ^ 2) * (∑ r : Fin R, q r * V r i - (∑ r : Fin R, q r) * Vbar i) := by
-          simp_rw [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-            ← Finset.mul_sum]
+          simp_rw [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+          simp_rw [← Finset.mul_sum]
           ring
       _ = Vbar i / (Vbar i + L) := by
           rw [hq1]; dsimp [Vbar]; ring
@@ -395,12 +395,16 @@ theorem sf1_four_site_partition_and_coin_separation :
     · dsimp only
       have hmul_J : Real.sqrt (H / J) * J = L_det := by
         dsimp [L_det]
-        rw [← Real.sqrt_sq hJ_pos.le, ← Real.sqrt_mul (div_pos hH_pos hJ_pos).le]
-        congr 1; field_simp [hJ_pos.ne']
+        refine (Real.sqrt_eq_iff_eq_sq (mul_pos hH_pos hJ_pos).le
+          (mul_nonneg (Real.sqrt_nonneg _) hJ_pos.le)).mpr ?_
+        rw [mul_pow, Real.sq_sqrt (div_pos hH_pos hJ_pos).le]
+        field_simp [hJ_pos.ne']
       have hdiv_H : H / Real.sqrt (H / J) = L_det := by
         dsimp [L_det]
-        rw [← Real.sqrt_sq hH_pos.le, ← Real.sqrt_div (sq_nonneg H)]
-        congr 1; field_simp [hJ_pos.ne', hH_pos.ne']
+        refine (Real.sqrt_eq_iff_eq_sq (mul_pos hH_pos hJ_pos).le
+          (div_nonneg hH_pos.le (Real.sqrt_nonneg _))).mpr ?_
+        rw [div_pow, Real.sq_sqrt (div_pos hH_pos hJ_pos).le]
+        field_simp [hH_pos.ne', hJ_pos.ne']
       have hadd1 : ∀ a b : ℝ, a + b - a = b := fun a b => by ring
       have hadd2 : ∀ a b : ℝ, a + b - b = a := fun a b => by ring
       intro i
@@ -437,7 +441,8 @@ lemma log_two_certified :
   have hb := log_one_plus_div_sub_bounds (r := (1 / 3 : ℝ)) (by norm_num) (by norm_num) 13
   rw [show ((1 + (1 / 3 : ℝ)) / (1 - 1 / 3)) = 2 by norm_num] at hb
   rw [← oddLogPartial_eq_sum] at hb
-  convert hb using 2 <;> norm_num
+  convert hb using 2
+  norm_num
 
 /-- Certified rational enclosure for `log (3 / 2)` using `r = 1/5`, `N = 9`. -/
 lemma log_three_halves_certified :
@@ -448,7 +453,8 @@ lemma log_three_halves_certified :
   have hb := log_one_plus_div_sub_bounds (r := (1 / 5 : ℝ)) (by norm_num) (by norm_num) 9
   rw [show ((1 + (1 / 5 : ℝ)) / (1 - 1 / 5)) = 3 / 2 by norm_num] at hb
   rw [← oddLogPartial_eq_sum] at hb
-  convert hb using 2 <;> norm_num
+  convert hb using 2
+  norm_num
 
 /-- Certified rational enclosure for `log (234375 / 131072)` using `r = 103303 / 365447`, `N = 5`. -/
 lemma log_ratio_60m_certified :
@@ -460,7 +466,8 @@ lemma log_ratio_60m_certified :
   have hb := log_one_plus_div_sub_bounds (r := (103303 / 365447 : ℝ)) (by norm_num) (by norm_num) 5
   rw [show ((1 + (103303 / 365447 : ℝ)) / (1 - 103303 / 365447)) = 234375 / 131072 by norm_num] at hb
   rw [← oddLogPartial_eq_sum] at hb
-  convert hb using 2 <;> norm_num
+  convert hb using 2
+  norm_num
 
 /-- `SF2a`: Certified gap `-0.314 < K ln 2 - n P - (1/2) ln n < -0.313` at
 `n = 60,000,000`, `K = 11,323,325`, `P = phiCap (1/2) = (3/4) ln 3 - ln 2`. -/
@@ -618,7 +625,7 @@ theorem sf2b_tilted_first_moment_and_stirling :
       have hsq : Real.cosh y * Real.cosh y - Real.sinh y * Real.sinh y = 1 := by
         rw [Real.cosh_eq, Real.sinh_eq]
         have hmul : Real.exp y * Real.exp (-y) = 1 := by
-          rw [← Real.exp_add, add_neg_self, Real.exp_zero]
+          rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
         nlinarith [hmul]
       rw [hsq]
     have htanh_th : Real.tanh theta = 1 / 2 := by
@@ -753,7 +760,7 @@ theorem sf2b_tilted_first_moment_and_stirling :
       have hlc : Real.log (Real.cosh t) ≤ Real.log cosh_hi :=
         Real.log_le_log (Real.cosh_pos t) hc_le
       dsimp [F]; linarith
-    have hcosh_53 : Real.cosh 0.53 ≤ 1.1437576 := by
+    have hcosh_53 : Real.cosh 0.53 ≤ 1.14377 := by
       have heb := exp_taylor_bounds (x := (0.53 : ℝ)) (by norm_num) (by norm_num) (n := 9) (by norm_num)
       have hs_eq : ∑ k ∈ Finset.range 9, (0.53 : ℝ) ^ k / (Nat.factorial k : ℝ) =
           expTaylorSum 0.53 8 := (expTaylorSum_eq 0.53 8).symm
@@ -761,16 +768,17 @@ theorem sf2b_tilted_first_moment_and_stirling :
       have he_lo : (1.698932 : ℝ) ≤ Real.exp 0.53 := by
         have h1 : (1.698932 : ℝ) ≤ expTaylorSum 0.53 8 := by
           simp only [expTaylorSum, Nat.factorial]; norm_num
-        linarith [heb.1]
+        linarith only [heb.1, h1]
       have he_hi : Real.exp 0.53 ≤ (1.698933 : ℝ) := by
         have h1 : expTaylorSum 0.53 8 + (0.53 : ℝ) ^ 9 * (9 + 1 : ℝ) / ((Nat.factorial 9 : ℝ) * 9) ≤
             (1.698933 : ℝ) := by
           simp only [expTaylorSum, Nat.factorial]; norm_num
-        linarith [heb.2]
+        linarith only [heb.2, h1]
       rw [Real.cosh_eq, Real.exp_neg]
       have hinv : (Real.exp 0.53)⁻¹ ≤ (1.698932 : ℝ)⁻¹ := inv_anti₀ (by norm_num) he_lo
-      linarith [hinv, he_hi, show ((1.698933 : ℝ) + (1.698932 : ℝ)⁻¹) / 2 ≤ 1.1437576 by norm_num]
-    have hcosh_57 : Real.cosh 0.57 ≤ 1.166917 := by
+      have hnum_c53 : ((1.698933 : ℝ) + (1.698932 : ℝ)⁻¹) / 2 ≤ 1.14377 := by norm_num
+      linarith only [hinv, he_hi, hnum_c53]
+    have hcosh_57 : Real.cosh 0.57 ≤ 1.16690 := by
       have heb := exp_taylor_bounds (x := (0.57 : ℝ)) (by norm_num) (by norm_num) (n := 9) (by norm_num)
       have hs_eq : ∑ k ∈ Finset.range 9, (0.57 : ℝ) ^ k / (Nat.factorial k : ℝ) =
           expTaylorSum 0.57 8 := (expTaylorSum_eq 0.57 8).symm
@@ -778,37 +786,38 @@ theorem sf2b_tilted_first_moment_and_stirling :
       have he_lo : (1.768267 : ℝ) ≤ Real.exp 0.57 := by
         have h1 : (1.768267 : ℝ) ≤ expTaylorSum 0.57 8 := by
           simp only [expTaylorSum, Nat.factorial]; norm_num
-        linarith [heb.1]
+        linarith only [heb.1, h1]
       have he_hi : Real.exp 0.57 ≤ (1.768268 : ℝ) := by
         have h1 : expTaylorSum 0.57 8 + (0.57 : ℝ) ^ 9 * (9 + 1 : ℝ) / ((Nat.factorial 9 : ℝ) * 9) ≤
             (1.768268 : ℝ) := by
           simp only [expTaylorSum, Nat.factorial]; norm_num
-        linarith [heb.2]
+        linarith only [heb.2, h1]
       rw [Real.cosh_eq, Real.exp_neg]
       have hinv : (Real.exp 0.57)⁻¹ ≤ (1.768267 : ℝ)⁻¹ := inv_anti₀ (by norm_num) he_lo
-      linarith [hinv, he_hi, show ((1.768268 : ℝ) + (1.768267 : ℝ)⁻¹) / 2 ≤ 1.166917 by norm_num]
+      have hnum_c57 : ((1.768268 : ℝ) + (1.768267 : ℝ)⁻¹) / 2 ≤ 1.16690 := by norm_num
+      linarith only [hinv, he_hi, hnum_c57]
     have hF_53 : F 0.53 ≤ J0 - 1 / 40000 := by
-      have h1 := hF_eval_ub 0.53 (by norm_num) (by norm_num) 1.1437576 hcosh_53 (by norm_num)
+      have h1 := hF_eval_ub 0.53 (by norm_num) (by norm_num) 1.14377 hcosh_53 (by norm_num)
       dsimp only at h1
       have hth_inv : (0.53 : ℝ) ^ 2 / (4 * 0.549307) ≤ (0.53 : ℝ) ^ 2 / (4 * theta) :=
-        div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith)
-      have hnum : oddLogPartial ((1.1437576 - 1) / (1.1437576 + 1)) 3 +
-          2 * ((1.1437576 - 1) / (1.1437576 + 1) : ℝ) ^ 7 /
-            (7 * (1 - ((1.1437576 - 1) / (1.1437576 + 1)) ^ 2)) -
+        div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith only [hth_hi])
+      have hnum : oddLogPartial ((1.14377 - 1) / (1.14377 + 1)) 3 +
+          2 * ((1.14377 - 1) / (1.14377 + 1) : ℝ) ^ 7 /
+            (7 * (1 - ((1.14377 - 1) / (1.14377 + 1)) ^ 2)) -
           (0.53 : ℝ) ^ 2 / (4 * 0.549307) ≤ 0.006514 - 1 / 40000 := by
         simp only [oddLogPartial]; norm_num
-      linarith
+      linarith only [h1, hth_inv, hnum, hJ0_lo]
     have hF_57 : F 0.57 ≤ J0 - 1 / 40000 := by
-      have h1 := hF_eval_ub 0.57 (by norm_num) (by norm_num) 1.166917 hcosh_57 (by norm_num)
+      have h1 := hF_eval_ub 0.57 (by norm_num) (by norm_num) 1.16690 hcosh_57 (by norm_num)
       dsimp only at h1
       have hth_inv : (0.57 : ℝ) ^ 2 / (4 * 0.549307) ≤ (0.57 : ℝ) ^ 2 / (4 * theta) :=
-        div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith)
-      have hnum : oddLogPartial ((1.166917 - 1) / (1.166917 + 1)) 3 +
-          2 * ((1.166917 - 1) / (1.166917 + 1) : ℝ) ^ 7 /
-            (7 * (1 - ((1.166917 - 1) / (1.166917 + 1)) ^ 2)) -
+        div_le_div_of_nonneg_left (by norm_num) (by positivity) (by linarith only [hth_hi])
+      have hnum : oddLogPartial ((1.16690 - 1) / (1.16690 + 1)) 3 +
+          2 * ((1.16690 - 1) / (1.16690 + 1) : ℝ) ^ 7 /
+            (7 * (1 - ((1.16690 - 1) / (1.16690 + 1)) ^ 2)) -
           (0.57 : ℝ) ^ 2 / (4 * 0.549307) ≤ 0.006514 - 1 / 40000 := by
         simp only [oddLogPartial]; norm_num
-      linarith
+      linarith only [h1, hth_inv, hnum, hJ0_lo]
     refine ⟨hF_le_J0, fun t ht => ?_⟩
     have ha : F |t| = F t := by
       rcases le_total 0 t with h | h
@@ -817,8 +826,10 @@ theorem sf2b_tilted_first_moment_and_stirling :
     change F t ≤ J0 - 1 / 40000
     rw [← ha]
     rcases ht with hle | hge
-    · exact le_trans (hF_mono_left ⟨abs_nonneg t, by linarith⟩ ⟨by norm_num, by linarith⟩ hle) hF_53
-    · exact le_trans (hF_anti_right (by linarith) (by linarith) hge) hF_57
+    · exact le_trans (hF_mono_left ⟨abs_nonneg t, by linarith only [hle]⟩
+        ⟨by norm_num, by linarith only [hth_lo]⟩ hle) hF_53
+    · exact le_trans (hF_anti_right (show theta ≤ 0.57 by linarith only [hth_hi])
+        (show theta ≤ |t| by linarith only [hth_hi, hge]) hge) hF_57
   · intro l hl
     have hl_pos : (0 : ℝ) < (l : ℝ) := Nat.cast_pos.mpr hl
     have hl1_pos : (0 : ℝ) < (l : ℝ) + 1 := by linarith
@@ -839,18 +850,16 @@ theorem sf2b_tilted_first_moment_and_stirling :
     norm_num at hb
     have hid : (1 + r) / (1 - r) = ((l : ℝ) + 1) / (l : ℝ) := by
       dsimp [r]; field_simp [(by linarith : 2 * (l : ℝ) + 1 ≠ 0), hl_pos.ne']; ring
-    have hsum1 : 2 * ∑ j ∈ Finset.range 1, r ^ (2 * j + 1) / (2 * j + 1 : ℝ) = 2 * r := by
-      simp
     have htail : 2 * r ^ 3 / (3 * (1 - r ^ 2)) =
         1 / (6 * (l : ℝ) * ((l : ℝ) + 1) * (2 * (l : ℝ) + 1)) := by
-      dsimp [r]
       have hne1 : 2 * (l : ℝ) + 1 ≠ 0 := by linarith
-      have hr2_ne : 1 - (1 / (2 * (l : ℝ) + 1)) ^ 2 ≠ 0 := sub_ne_zero.mpr (by
-        have hlt : 1 / (2 * (l : ℝ) + 1) < 1 := hr1
-        have hnn : 0 ≤ 1 / (2 * (l : ℝ) + 1) := hr0
-        nlinarith)
-      field_simp [hne1, hl_pos.ne', hl1_pos.ne', hr2_ne]; ring
-    rw [hid, hsum1, htail] at hb
+      have hid_r : 1 - r ^ 2 = 4 * (l : ℝ) * ((l : ℝ) + 1) / (2 * (l : ℝ) + 1) ^ 2 := by
+        dsimp [r]; field_simp [hne1]; ring
+      rw [hid_r]
+      dsimp [r]
+      field_simp [hne1, hl_pos.ne', hl1_pos.ne']
+      ring
+    rw [hid, htail] at hb
     have h1 : ((l : ℝ) + 1 / 2) * (2 * r) = 1 := by
       dsimp [r]; field_simp [(by linarith : 2 * (l : ℝ) + 1 ≠ 0)]; ring
     have h2 : ((l : ℝ) + 1 / 2) * (2 * r + 1 / (6 * (l : ℝ) * ((l : ℝ) + 1) * (2 * (l : ℝ) + 1))) - 1 =
@@ -898,7 +907,6 @@ theorem sf2_finite_width_converse_and_achievability :
           simp only [oddLogPartial]; norm_num
         linarith
       linarith
-    dsimp only at hlhs_pos ⊢
     rw [← Real.exp_log hlhs_pos]
     exact Real.exp_lt_one_iff.mpr hlog_lhs
   · intro M hM S q hexp
@@ -1096,7 +1104,8 @@ theorem um1a_finite_and_gaussian_joint_separation :
     refine ⟨by norm_num, ?_, ?_, ?_⟩
     · intro c hc_lo hc_hi
       constructor <;> nlinarith only [hc_lo, hc_hi]
-    · intro m law V hlaw0 _hlaw1 _hV0 c hc_lo hc_hi hEV S_gap hS_prob A lam B f _hf hB hf_sep
+    · intro m law V hlaw0 _hlaw1 _hV0 c hc_lo hc_hi hEV S_gap hS_prob f _hf hB hf_sep
+      set A : ℝ := ∑ i : Fin m, law i * (V i) ^ 2
       have hc_pos : 0 < c := by linarith only [hc_lo]
       have hc_le1 : c ≤ 1 := by linarith only [hc_hi]
       have hprice_nn : 0 ≤ 1 / c - 1 := by rw [sub_nonneg, one_le_div hc_pos]; exact hc_le1
@@ -1266,7 +1275,7 @@ lemma regimePrice_subadd_four {k : ℕ} {β A C : ℝ} (hβ : 0 < β) (hA : 0 �
         rw [max_eq_left h, max_eq_left h1]
     rw [hmax_eq]
     have hsum : A + C ≤ 2 * M := by linarith
-    have h1 := regimePrice_mono (by linarith : 0 ≤ A + C) hsum
+    have h1 := regimePrice_mono (k := k) (β := β) (by linarith : 0 ≤ A + C) hsum
     refine le_trans h1 ?_
     dsimp [regimePrice]; split_ifs
     · linarith
@@ -1292,9 +1301,10 @@ theorem um2_combined_two_sided_order (k : ℕ) (β η U B z lam : ℝ)
   have h1 := regimePrice_subadd_four (k := k) hβ hη hζ
   have h2 := regimePrice_subadd_four (k := k) hβ (add_nonneg hη hζ) hA
   constructor
-  · refine max_le ?_ (max_le ?_ ?_)
-    · exact le_trans (le_max_left _ _) (le_trans h1.1 h2.1)
-    · exact le_trans (le_max_right _ _) (le_trans h1.1 h2.1)
+  · have h_ez : regimePrice k β (η + ζ) ≤ regimePrice k β X := le_trans (le_max_left _ _) h2.1
+    refine max_le ?_ (max_le ?_ ?_)
+    · exact le_trans (le_max_left _ _) (le_trans h1.1 h_ez)
+    · exact le_trans (le_max_right _ _) (le_trans h1.1 h_ez)
     · exact le_trans (le_max_right _ _) h2.1
   · have hM : max (regimePrice k β (η + ζ)) (regimePrice k β ampEx) ≤
         4 * max (regimePrice k β η) (max (regimePrice k β ζ) (regimePrice k β ampEx)) := by
@@ -1454,8 +1464,207 @@ noncomputable def projD (w β z e l : ℝ) : ℝ :=
    with scalar Lagrange dual `sup_{s ≥ 0} (s l - u s^2 + w (max 0 (e - z s))^2)`;
 3. Two-sided comparability with `w e^2 + l^2 / (4 u)` (`max (w e^2) (l^2/(4u)) ≤ projD ≤ w e^2 + l^2/(4u)`)
    and hence uniform equivalence to `e^2 + l^2 / β^2`. -/
+private lemma um3_kinks (w β z e : ℝ) (hw0 : 0 < w) (hw1 : w < 1) (hβ : 0 < β) (hz : 0 < z) :
+    let u := (1 - w) * β ^ 2 + w * z ^ 2
+    (w * e ^ 2 + (2 * w * z * e / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) = w * e ^ 2) ∧
+    (w * e ^ 2 + ((2 * u * e / z) / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) = (2 * u * e / z) ^ 2 / (4 * u)) := by
+  intro u
+  have h1w : 0 < 1 - w := sub_pos.mpr hw1
+  have hu_pos : 0 < u := by dsimp [u]; positivity
+  refine ⟨by ring, ?_⟩
+  have hdiff : (2 * u * e / z) / 2 - w * z * e = (1 - w) * β ^ 2 * e / z := by
+    dsimp [u]; field_simp [hz.ne']; ring
+  rw [hdiff]
+  dsimp [u]
+  field_simp [hz.ne', h1w.ne', hβ.ne', hu_pos.ne']
+  ring
+
+private lemma um3_kkt (w β z e l : ℝ)
+    (hw0 : 0 < w) (hw1 : w < 1) (hβ : 0 < β) (hz : 0 < z) (he : 0 ≤ e) (hl : 0 ≤ l) :
+    let u := (1 - w) * β ^ 2 + w * z ^ 2
+    ∃ h k : ℝ, 0 ≤ h ∧ e ≤ k ∧ l ≤ 2 * ((1 - w) * β * h + w * z * k) ∧
+      (1 - w) * h ^ 2 + w * k ^ 2 = projD w β z e l ∧
+      (∀ h' k' : ℝ, 0 ≤ h' → e ≤ k' → l ≤ 2 * ((1 - w) * β * h' + w * z * k') →
+        projD w β z e l ≤ (1 - w) * h' ^ 2 + w * k' ^ 2) ∧
+      (∃ s : ℝ, 0 ≤ s ∧
+        s * l - u * s ^ 2 + w * (max 0 (e - z * s)) ^ 2 = projD w β z e l ∧
+        (∀ s' : ℝ, 0 ≤ s' →
+          s' * l - u * s' ^ 2 + w * (max 0 (e - z * s')) ^ 2 ≤ projD w β z e l)) := by
+  intro u
+  have h1w : 0 < 1 - w := sub_pos.mpr hw1
+  have hu_pos : 0 < u := by dsimp [u]; positivity
+  have hweak : ∀ (h' k' s' : ℝ), 0 ≤ h' → e ≤ k' → l ≤ 2 * ((1 - w) * β * h' + w * z * k') →
+      0 ≤ s' → s' * l - u * s' ^ 2 + w * (max 0 (e - z * s')) ^ 2 ≤ (1 - w) * h' ^ 2 + w * k' ^ 2 := by
+    intro h' k' s' _hh' hk' hcon hs'
+    have h1 : s' * l ≤ 2 * s' * ((1 - w) * β * h' + w * z * k') := by
+      have := mul_le_mul_of_nonneg_left hcon hs'
+      linarith only [this]
+    have h2 : (1 - w) * h' ^ 2 + w * k' ^ 2 - (2 * s' * ((1 - w) * β * h' + w * z * k') -
+        u * s' ^ 2 + w * (max 0 (e - z * s')) ^ 2) =
+        (1 - w) * (h' - s' * β) ^ 2 + w * ((k' - s' * z) ^ 2 - (max 0 (e - z * s')) ^ 2) := by
+      dsimp [u]; ring
+    have h3 : (max 0 (e - z * s')) ^ 2 ≤ (k' - s' * z) ^ 2 := by
+      rcases le_total e (z * s') with hez | hze
+      · rw [max_eq_left (sub_nonpos.mpr hez)]; norm_num; exact sq_nonneg _
+      · rw [max_eq_right (sub_nonneg.mpr hze)]
+        exact pow_le_pow_left₀ (sub_nonneg.mpr hze) (by linarith only [hk']) 2
+    have h4 : 0 ≤ (1 - w) * (h' - s' * β) ^ 2 + w * ((k' - s' * z) ^ 2 - (max 0 (e - z * s')) ^ 2) :=
+      add_nonneg (mul_nonneg h1w.le (sq_nonneg _)) (mul_nonneg hw0.le (sub_nonneg.mpr h3))
+    linarith only [h1, h2, h4]
+  dsimp [projD]
+  split_ifs with hr1 hr2
+  · refine ⟨0, e, le_rfl, le_rfl, by linarith only [hr1], by ring,
+      fun h' k' _ hk' _ => ?_, 0, le_rfl, by simp [he], fun s' hs' => ?_⟩
+    · have ha : w * e ^ 2 ≤ w * k' ^ 2 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ he hk' 2) hw0.le
+      have hb : 0 ≤ (1 - w) * h' ^ 2 := mul_nonneg h1w.le (sq_nonneg h')
+      linarith only [ha, hb]
+    · have hw0e := hweak 0 e s' le_rfl le_rfl (by linarith only [hr1]) hs'
+      have hid0 : (1 - w) * (0 : ℝ) ^ 2 + w * e ^ 2 = w * e ^ 2 := by ring
+      linarith only [hw0e, hid0]
+  · set s0 : ℝ := (l / 2 - w * z * e) / ((1 - w) * β ^ 2)
+    have hs0_pos : 0 < s0 := div_pos (by linarith only [lt_of_not_ge hr1]) (by positivity)
+    have hs0_lt : z * s0 < e := by
+      rw [show z * s0 = z * (l / 2 - w * z * e) / ((1 - w) * β ^ 2) by dsimp [s0]; ring,
+        div_lt_iff₀ (by positivity)]
+      have hlz : l * z < 2 * u * e := (lt_div_iff₀ hz).mp hr2
+      dsimp [u] at hlz
+      nlinarith only [hlz]
+    set h0 : ℝ := s0 * β
+    have hh0_nn : 0 ≤ h0 := mul_nonneg hs0_pos.le hβ.le
+    have hcon0 : 2 * ((1 - w) * β * h0 + w * z * e) = l := by
+      dsimp [h0, s0]; field_simp [h1w.ne', hβ.ne']; ring
+    have hobj0 : (1 - w) * h0 ^ 2 + w * e ^ 2 =
+        w * e ^ 2 + (l / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) := by
+      dsimp [h0, s0]; field_simp [h1w.ne', hβ.ne']; ring
+    have hdual0 : s0 * l - u * s0 ^ 2 + w * (max 0 (e - z * s0)) ^ 2 =
+        w * e ^ 2 + (l / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) := by
+      rw [max_eq_right (sub_nonneg.mpr hs0_lt.le)]
+      dsimp [s0, u]; field_simp [h1w.ne', hβ.ne']; ring
+    refine ⟨h0, e, hh0_nn, le_rfl, hcon0.ge, hobj0, ?_, s0, hs0_pos.le, hdual0, ?_⟩
+    · intro h' k' hh' hk' hc'
+      linarith only [hweak h' k' s0 hh' hk' hc' hs0_pos.le, hdual0]
+    · intro s' hs'
+      linarith only [hweak h0 e s' hh0_nn le_rfl hcon0.ge hs', hobj0]
+  · have hr2' : 2 * u * e / z ≤ l := le_of_not_gt hr2
+    set s0 : ℝ := l / (2 * u)
+    have hs0_nn : 0 ≤ s0 := div_nonneg hl (by positivity)
+    have he_le_zs : e ≤ z * s0 := by
+      have h1 : 2 * u * e ≤ l * z := (div_le_iff₀ hz).mp hr2'
+      dsimp [s0]; rw [show z * (l / (2 * u)) = l * z / (2 * u) by ring, le_div_iff₀ (by positivity)]
+      linarith only [h1]
+    set h0 : ℝ := s0 * β
+    set k0 : ℝ := s0 * z
+    have hh0_nn : 0 ≤ h0 := mul_nonneg hs0_nn hβ.le
+    have hk0_ge : e ≤ k0 := by dsimp [k0]; linarith only [he_le_zs]
+    have hcon0 : 2 * ((1 - w) * β * h0 + w * z * k0) = l := by
+      dsimp [h0, k0, s0, u]; field_simp [hu_pos.ne']
+    have hobj0 : (1 - w) * h0 ^ 2 + w * k0 ^ 2 = l ^ 2 / (4 * u) := by
+      dsimp [h0, k0, s0, u]; field_simp [hu_pos.ne']; ring
+    have hdual0 : s0 * l - u * s0 ^ 2 + w * (max 0 (e - z * s0)) ^ 2 = l ^ 2 / (4 * u) := by
+      rw [max_eq_left (sub_nonpos.mpr he_le_zs)]
+      dsimp [s0]; field_simp [hu_pos.ne']; ring
+    refine ⟨h0, k0, hh0_nn, hk0_ge, hcon0.ge, hobj0, ?_, s0, hs0_nn, hdual0, ?_⟩
+    · intro h' k' hh' hk' hc'
+      linarith only [hweak h' k' s0 hh' hk' hc' hs0_nn, hdual0]
+    · intro s' hs'
+      linarith only [hweak h0 k0 s' hh0_nn hk0_ge hcon0.ge hs', hobj0]
+
+private lemma um3_comparability (w β z e l : ℝ)
+    (hw0 : 0 < w) (hw1 : w < 1) (hβ : 0 < β) (hz : 0 < z) (he : 0 ≤ e) (hl : 0 ≤ l)
+    (h k : ℝ) (_hh_nn : 0 ≤ h) (hk_ge : e ≤ k) (hcon : l ≤ 2 * ((1 - w) * β * h + w * z * k))
+    (hobj : (1 - w) * h ^ 2 + w * k ^ 2 = projD w β z e l) :
+    let u := (1 - w) * β ^ 2 + w * z ^ 2
+    max (w * e ^ 2) (l ^ 2 / (4 * u)) ≤ projD w β z e l ∧
+    projD w β z e l ≤ 2 * max (w * e ^ 2) (l ^ 2 / (4 * u)) ∧
+    min w (β ^ 2 / (4 * u)) * (e ^ 2 + l ^ 2 / β ^ 2) / 2 ≤ projD w β z e l ∧
+    projD w β z e l ≤ (w + β ^ 2 / (4 * u)) * (e ^ 2 + l ^ 2 / β ^ 2) := by
+  intro u
+  have h1w : 0 < 1 - w := sub_pos.mpr hw1
+  have hu_pos : 0 < u := by dsimp [u]; positivity
+  have hcomp_lo : max (w * e ^ 2) (l ^ 2 / (4 * u)) ≤ projD w β z e l := by
+    refine max_le ?_ ?_
+    · rw [← hobj]
+      have ha : w * e ^ 2 ≤ w * k ^ 2 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ he hk_ge 2) hw0.le
+      have hb : 0 ≤ (1 - w) * h ^ 2 := mul_nonneg h1w.le (sq_nonneg h)
+      linarith only [ha, hb]
+    · rw [← hobj]
+      have hsq : l ^ 2 ≤ (2 * ((1 - w) * β * h + w * z * k)) ^ 2 :=
+        pow_le_pow_left₀ hl hcon 2
+      have hcs : ((1 - w) * β * h + w * z * k) ^ 2 ≤ u * ((1 - w) * h ^ 2 + w * k ^ 2) := by
+        dsimp [u]; nlinarith only [mul_nonneg (mul_nonneg h1w.le hw0.le) (sq_nonneg (β * k - z * h))]
+      have h4 : l ^ 2 ≤ 4 * u * ((1 - w) * h ^ 2 + w * k ^ 2) := by
+        nlinarith only [hsq, hcs]
+      exact (div_le_iff₀ (by positivity : 0 < 4 * u)).mpr (by linarith only [h4])
+  have hcomp_hi : projD w β z e l ≤ w * e ^ 2 + l ^ 2 / (4 * u) := by
+    dsimp [projD]; split_ifs with hr1 hr2
+    · linarith only [div_nonneg (sq_nonneg l) (by positivity : 0 ≤ 4 * u)]
+    · have hid : (l / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) ≤ l ^ 2 / (4 * u) := by
+        set a : ℝ := (1 - w) * β ^ 2
+        have ha_pos : 0 < a := by dsimp [a]; positivity
+        have ha_le_u : a ≤ u := by dsimp [a, u]; linarith only [mul_nonneg hw0.le (sq_nonneg z)]
+        have hl_lt : l * z ≤ 2 * u * e := ((lt_div_iff₀ hz).mp hr2).le
+        have hA_nn : 0 ≤ l / 2 - w * z * e := by linarith only [lt_of_not_ge hr1]
+        have h2wz : (u - a) * l ≤ 2 * u * (w * z * e) := by
+          have hua : u - a = w * z ^ 2 := by dsimp [a, u]; ring
+          rw [hua]
+          nlinarith only [hl_lt, hw0]
+        have h2A : 2 * u * (l / 2 - w * z * e) ≤ a * l := by linarith only [h2wz]
+        have hsq : (2 * u * (l / 2 - w * z * e)) ^ 2 ≤ (a * l) ^ 2 :=
+          pow_le_pow_left₀ (mul_nonneg (by positivity) hA_nn) h2A 2
+        have h1 : 4 * u ^ 2 * (l / 2 - w * z * e) ^ 2 ≤ a ^ 2 * l ^ 2 := by
+          linarith only [hsq,
+            show (2 * u * (l / 2 - w * z * e)) ^ 2 = 4 * u ^ 2 * (l / 2 - w * z * e) ^ 2 by ring,
+            show (a * l) ^ 2 = a ^ 2 * l ^ 2 by ring]
+        have h2 : a ^ 2 * l ^ 2 ≤ (u * a) * l ^ 2 :=
+          mul_le_mul_of_nonneg_right (by nlinarith only [ha_pos, ha_le_u]) (sq_nonneg l)
+        have h4u : 4 * u * (l / 2 - w * z * e) ^ 2 ≤ a * l ^ 2 := by
+          have h3 : u * (4 * u * (l / 2 - w * z * e) ^ 2) ≤ u * (a * l ^ 2) := by
+            linarith only [h1, h2,
+              show u * (4 * u * (l / 2 - w * z * e) ^ 2) = 4 * u ^ 2 * (l / 2 - w * z * e) ^ 2 by ring,
+              show u * (a * l ^ 2) = (u * a) * l ^ 2 by ring]
+          exact le_of_mul_le_mul_left h3 hu_pos
+        rw [div_le_div_iff₀ ha_pos (by positivity : 0 < 4 * u)]
+        linarith only [h4u,
+          show (l / 2 - w * z * e) ^ 2 * (4 * u) = 4 * u * (l / 2 - w * z * e) ^ 2 by ring,
+          show l ^ 2 * a = a * l ^ 2 by ring]
+      linarith only [hid]
+    · linarith only [mul_nonneg hw0.le (sq_nonneg e)]
+  have hcomp_equiv1 : min w (β ^ 2 / (4 * u)) * (e ^ 2 + l ^ 2 / β ^ 2) / 2 ≤ projD w β z e l := by
+    set m := min w (β ^ 2 / (4 * u))
+    have hmw : m ≤ w := min_le_left _ _
+    have hmb : m ≤ β ^ 2 / (4 * u) := min_le_right _ _
+    have h1 : m * e ^ 2 ≤ w * e ^ 2 := mul_le_mul_of_nonneg_right hmw (sq_nonneg e)
+    have h2 : m * (l ^ 2 / β ^ 2) ≤ l ^ 2 / (4 * u) := by
+      have hid : (β ^ 2 / (4 * u)) * (l ^ 2 / β ^ 2) = l ^ 2 / (4 * u) := by
+        field_simp [hβ.ne', hu_pos.ne']
+      calc
+        m * (l ^ 2 / β ^ 2) ≤ (β ^ 2 / (4 * u)) * (l ^ 2 / β ^ 2) :=
+          mul_le_mul_of_nonneg_right hmb (div_nonneg (sq_nonneg l) (sq_nonneg β))
+        _ = l ^ 2 / (4 * u) := hid
+    have h3 : m * (e ^ 2 + l ^ 2 / β ^ 2) / 2 ≤ (w * e ^ 2 + l ^ 2 / (4 * u)) / 2 := by
+      linarith only [h1, h2, show m * (e ^ 2 + l ^ 2 / β ^ 2) = m * e ^ 2 + m * (l ^ 2 / β ^ 2) by ring]
+    have h4 : (w * e ^ 2 + l ^ 2 / (4 * u)) / 2 ≤ max (w * e ^ 2) (l ^ 2 / (4 * u)) := by
+      linarith only [le_max_left (w * e ^ 2) (l ^ 2 / (4 * u)),
+        le_max_right (w * e ^ 2) (l ^ 2 / (4 * u))]
+    exact le_trans h3 (le_trans h4 hcomp_lo)
+  have hcomp_equiv2 : projD w β z e l ≤ (w + β ^ 2 / (4 * u)) * (e ^ 2 + l ^ 2 / β ^ 2) := by
+    have hid : (β ^ 2 / (4 * u)) * (l ^ 2 / β ^ 2) = l ^ 2 / (4 * u) := by
+      field_simp [hβ.ne', hu_pos.ne']
+    have h1 : w * e ^ 2 ≤ (w + β ^ 2 / (4 * u)) * e ^ 2 :=
+      mul_le_mul_of_nonneg_right (by linarith only [div_nonneg (sq_nonneg β) (by positivity : 0 ≤ 4 * u)]) (sq_nonneg e)
+    have h2 : l ^ 2 / (4 * u) ≤ (w + β ^ 2 / (4 * u)) * (l ^ 2 / β ^ 2) := by
+      rw [← hid]
+      exact mul_le_mul_of_nonneg_right (by linarith only [hw0]) (div_nonneg (sq_nonneg l) (sq_nonneg β))
+    linarith only [hcomp_hi, h1, h2,
+      show (w + β ^ 2 / (4 * u)) * (e ^ 2 + l ^ 2 / β ^ 2) =
+        (w + β ^ 2 / (4 * u)) * e ^ 2 + (w + β ^ 2 / (4 * u)) * (l ^ 2 / β ^ 2) by ring]
+  have hcomp_hi2 : projD w β z e l ≤ 2 * max (w * e ^ 2) (l ^ 2 / (4 * u)) :=
+    le_trans hcomp_hi (by
+      linarith only [le_max_left (w * e ^ 2) (l ^ 2 / (4 * u)), le_max_right (w * e ^ 2) (l ^ 2 / (4 * u))])
+  exact ⟨hcomp_lo, hcomp_hi2, hcomp_equiv1, hcomp_equiv2⟩
+
 theorem um3_three_regime_projection_and_kkt (w β z e l : ℝ)
-    (hw0 : 0 < w) (hw1 : w < 1) (hβ : 0 < β) (hz : 0 < z) (hβz : β ≤ z)
+    (hw0 : 0 < w) (hw1 : w < 1) (hβ : 0 < β) (hz : 0 < z) (_hβz : β ≤ z)
     (he : 0 ≤ e) (hl : 0 ≤ l) :
     let u := (1 - w) * β ^ 2 + w * z ^ 2
     -- 1. Continuity at both regime transitions
@@ -1476,177 +1685,11 @@ theorem um3_three_regime_projection_and_kkt (w β z e l : ℝ)
      min w (β ^ 2 / (4 * u)) * (e ^ 2 + l ^ 2 / β ^ 2) / 2 ≤ projD w β z e l ∧
      projD w β z e l ≤ (w + β ^ 2 / (4 * u)) * (e ^ 2 + l ^ 2 / β ^ 2)) := by
   intro u
-  have h1w : 0 < 1 - w := sub_pos.mpr hw1
-  have hu_pos : 0 < u := by dsimp [u]; positivity
-  have hu_ge_wz : w * z ^ 2 ≤ u := by dsimp [u]; linarith [mul_nonneg h1w.le (sq_nonneg β)]
-  have hlo_le_hi : 2 * w * z * e ≤ 2 * u * e / z := by
-    rw [le_div_iff₀ hz]
-    have : 2 * w * z ^ 2 * e ≤ 2 * u * e := by nlinarith
-    linarith
-  have hkink1 : w * e ^ 2 + (2 * w * z * e / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) = w * e ^ 2 := by
-    ring
-  have hkink2 : w * e ^ 2 + ((2 * u * e / z) / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) =
-      (2 * u * e / z) ^ 2 / (4 * u) := by
-    have hdiff : (2 * u * e / z) / 2 - w * z * e = (1 - w) * β ^ 2 * e / z := by
-      dsimp [u]; field_simp [hz.ne']; ring
-    rw [hdiff]
-    dsimp [u]
-    field_simp [hz.ne', h1w.ne', hβ.ne', hu_pos.ne']
-    ring
-  have hkkt : ∃ h k : ℝ, 0 ≤ h ∧ e ≤ k ∧ l ≤ 2 * ((1 - w) * β * h + w * z * k) ∧
-      (1 - w) * h ^ 2 + w * k ^ 2 = projD w β z e l ∧
-      (∀ h' k' : ℝ, 0 ≤ h' → e ≤ k' → l ≤ 2 * ((1 - w) * β * h' + w * z * k') →
-        projD w β z e l ≤ (1 - w) * h' ^ 2 + w * k' ^ 2) ∧
-      (∃ s : ℝ, 0 ≤ s ∧
-        s * l - u * s ^ 2 + w * (max 0 (e - z * s)) ^ 2 = projD w β z e l ∧
-        (∀ s' : ℝ, 0 ≤ s' →
-          s' * l - u * s' ^ 2 + w * (max 0 (e - z * s')) ^ 2 ≤ projD w β z e l)) := by
-    -- Weak duality for ALL primal `(h', k')` and dual `s' ≥ 0`:
-    have hweak : ∀ (h' k' s' : ℝ), 0 ≤ h' → e ≤ k' → l ≤ 2 * ((1 - w) * β * h' + w * z * k') →
-        0 ≤ s' → s' * l - u * s' ^ 2 + w * (max 0 (e - z * s')) ^ 2 ≤ (1 - w) * h' ^ 2 + w * k' ^ 2 := by
-      intro h' k' s' _hh' hk' hcon hs'
-      have h1 : s' * l ≤ 2 * s' * ((1 - w) * β * h' + w * z * k') := by
-        have := mul_le_mul_of_nonneg_left hcon hs'
-        linarith
-      have h2 : (1 - w) * h' ^ 2 + w * k' ^ 2 - (2 * s' * ((1 - w) * β * h' + w * z * k') -
-          u * s' ^ 2 + w * (max 0 (e - z * s')) ^ 2) =
-          (1 - w) * (h' - s' * β) ^ 2 + w * ((k' - s' * z) ^ 2 - (max 0 (e - z * s')) ^ 2) := by
-        dsimp [u]; ring
-      have h3 : (max 0 (e - z * s')) ^ 2 ≤ (k' - s' * z) ^ 2 := by
-        rcases le_total e (z * s') with hez | hze
-        · rw [max_eq_left (sub_nonpos.mpr hez)]; norm_num; exact sq_nonneg _
-        · rw [max_eq_right (sub_nonneg.mpr hze)]
-          exact pow_le_pow_left₀ (sub_nonneg.mpr hze) (by linarith) 2
-      have h4 : 0 ≤ (1 - w) * (h' - s' * β) ^ 2 + w * ((k' - s' * z) ^ 2 - (max 0 (e - z * s')) ^ 2) :=
-        add_nonneg (mul_nonneg h1w.le (sq_nonneg _)) (mul_nonneg hw0.le (sub_nonneg.mpr h3))
-      linarith
-    dsimp [projD]
-    split_ifs with hr1 hr2
-    · refine ⟨0, e, le_rfl, le_rfl, by linarith, by ring,
-        fun h' k' _ hk' _ => by
-          have := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ he hk' 2) hw0.le
-          have := mul_nonneg h1w.le (sq_nonneg h')
-          linarith,
-        0, le_rfl, by simp [he], fun s' hs' => ?_⟩
-      have := hweak 0 e s' le_rfl le_rfl (by linarith) hs'
-      linarith [show (1 - w) * (0 : ℝ) ^ 2 + w * e ^ 2 = w * e ^ 2 by ring]
-    · set s0 : ℝ := (l / 2 - w * z * e) / ((1 - w) * β ^ 2)
-      have hs0_pos : 0 < s0 := div_pos (by linarith [lt_of_not_ge hr1]) (by positivity)
-      have hs0_lt : z * s0 < e := by
-        rw [show z * s0 = z * (l / 2 - w * z * e) / ((1 - w) * β ^ 2) by dsimp [s0]; ring,
-          div_lt_iff₀ (by positivity)]
-        have : l * z < 2 * u * e := (lt_div_iff₀ hz).mp hr2
-        dsimp [u] at this; nlinarith
-      set h0 : ℝ := s0 * β
-      have hh0_nn : 0 ≤ h0 := mul_nonneg hs0_pos.le hβ.le
-      have hcon0 : 2 * ((1 - w) * β * h0 + w * z * e) = l := by
-        dsimp [h0, s0]; field_simp [h1w.ne', hβ.ne']; ring
-      have hobj0 : (1 - w) * h0 ^ 2 + w * e ^ 2 =
-          w * e ^ 2 + (l / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) := by
-        dsimp [h0, s0]; field_simp [h1w.ne', hβ.ne']; ring
-      have hdual0 : s0 * l - u * s0 ^ 2 + w * (max 0 (e - z * s0)) ^ 2 =
-          w * e ^ 2 + (l / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) := by
-        rw [max_eq_right (sub_nonneg.mpr hs0_lt.le)]
-        dsimp [s0, u]; field_simp [h1w.ne', hβ.ne']; ring
-      refine ⟨h0, e, hh0_nn, le_rfl, hcon0.ge, hobj0, ?_, s0, hs0_pos.le, hdual0, ?_⟩
-      · intro h' k' hh' hk' hc'
-        linarith [hweak h' k' s0 hh' hk' hc' hs0_pos.le, hdual0]
-      · intro s' hs'
-        linarith [hweak h0 e s' hh0_nn le_rfl hcon0.ge hs', hobj0]
-    · have hr2' : 2 * u * e / z ≤ l := le_of_not_gt hr2
-      set s0 : ℝ := l / (2 * u)
-      have hs0_nn : 0 ≤ s0 := div_nonneg hl (by positivity)
-      have he_le_zs : e ≤ z * s0 := by
-        have h1 : 2 * u * e ≤ l * z := (div_le_iff₀ hz).mp hr2'
-        dsimp [s0]; rw [show z * (l / (2 * u)) = l * z / (2 * u) by ring, le_div_iff₀ (by positivity)]
-        linarith only [h1]
-      set h0 : ℝ := s0 * β
-      set k0 : ℝ := s0 * z
-      have hh0_nn : 0 ≤ h0 := mul_nonneg hs0_nn hβ.le
-      have hk0_ge : e ≤ k0 := by dsimp [k0]; linarith only [he_le_zs]
-      have hcon0 : 2 * ((1 - w) * β * h0 + w * z * k0) = l := by
-        dsimp [h0, k0, s0, u]; field_simp [hu_pos.ne']
-      have hobj0 : (1 - w) * h0 ^ 2 + w * k0 ^ 2 = l ^ 2 / (4 * u) := by
-        dsimp [h0, k0, s0, u]; field_simp [hu_pos.ne']; ring
-      have hdual0 : s0 * l - u * s0 ^ 2 + w * (max 0 (e - z * s0)) ^ 2 = l ^ 2 / (4 * u) := by
-        rw [max_eq_left (sub_nonpos.mpr he_le_zs)]
-        dsimp [s0]; field_simp [hu_pos.ne']; ring
-      refine ⟨h0, k0, hh0_nn, hk0_ge, hcon0.ge, hobj0, ?_, s0, hs0_nn, hdual0, ?_⟩
-      · intro h' k' hh' hk' hc'
-        linarith [hweak h' k' s0 hh' hk' hc' hs0_nn, hdual0]
-      · intro s' hs'
-        linarith [hweak h0 k0 s' hh0_nn hk0_ge hcon0.ge hs', hobj0]
+  have hk := um3_kinks w β z e hw0 hw1 hβ hz
+  have hkkt := um3_kkt w β z e l hw0 hw1 hβ hz he hl
   rcases hkkt with ⟨h, k, hh_nn, hk_ge, hcon, hobj, hprimal_opt, s, hs_nn, hdual, hdual_opt⟩
-  have hcomp_lo : max (w * e ^ 2) (l ^ 2 / (4 * u)) ≤ projD w β z e l := by
-    refine max_le ?_ ?_
-    · rw [← hobj]
-      have : w * e ^ 2 ≤ w * k ^ 2 := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ he hk_ge 2) hw0.le
-      have : 0 ≤ (1 - w) * h ^ 2 := mul_nonneg h1w.le (sq_nonneg h)
-      linarith
-    · rw [← hobj]
-      have hsq : l ^ 2 ≤ (2 * ((1 - w) * β * h + w * z * k)) ^ 2 :=
-        pow_le_pow_left₀ hl hcon 2
-      have hcs : ((1 - w) * β * h + w * z * k) ^ 2 ≤ u * ((1 - w) * h ^ 2 + w * k ^ 2) := by
-        dsimp [u]; nlinarith [mul_nonneg (mul_nonneg h1w.le hw0.le) (sq_nonneg (β * k - z * h))]
-      have h4 : l ^ 2 ≤ 4 * u * ((1 - w) * h ^ 2 + w * k ^ 2) := by linarith
-      exact (div_le_iff₀ (by positivity : 0 < 4 * u)).mpr (by linarith)
-  have hcomp_hi : projD w β z e l ≤ w * e ^ 2 + l ^ 2 / (4 * u) := by
-    dsimp [projD]; split_ifs with hr1 hr2
-    · linarith [div_nonneg (sq_nonneg l) (by positivity : 0 ≤ 4 * u)]
-    · have hid : (l / 2 - w * z * e) ^ 2 / ((1 - w) * β ^ 2) ≤ l ^ 2 / (4 * u) := by
-        set a : ℝ := (1 - w) * β ^ 2
-        have ha_pos : 0 < a := by dsimp [a]; positivity
-        have ha_le_u : a ≤ u := by dsimp [a, u]; linarith [mul_nonneg hw0.le (sq_nonneg z)]
-        have hl_lt : l * z ≤ 2 * u * e := ((lt_div_iff₀ hz).mp hr2).le
-        have hA_nn : 0 ≤ l / 2 - w * z * e := by linarith [lt_of_not_ge hr1]
-        have h2wz : (u - a) * l ≤ 2 * u * (w * z * e) := by
-          have : u - a = w * z ^ 2 := by dsimp [a, u]; ring
-          rw [this]; nlinarith
-        have h2A : 2 * u * (l / 2 - w * z * e) ≤ a * l := by linarith
-        have hsq : (2 * u * (l / 2 - w * z * e)) ^ 2 ≤ (a * l) ^ 2 :=
-          pow_le_pow_left₀ (mul_nonneg (by positivity) hA_nn) h2A 2
-        have h4u : 4 * u * (l / 2 - w * z * e) ^ 2 ≤ a * l ^ 2 := by
-          have h1 : 4 * u ^ 2 * (l / 2 - w * z * e) ^ 2 ≤ a ^ 2 * l ^ 2 := by linarith
-          have h2 : a ^ 2 * l ^ 2 ≤ (u * a) * l ^ 2 :=
-            mul_le_mul_of_nonneg_right (by nlinarith only [ha_pos, ha_le_u]) (sq_nonneg l)
-          have h3 : 4 * u * (u * (l / 2 - w * z * e) ^ 2) ≤ u * (a * l ^ 2) := by linarith
-          exact le_of_mul_le_mul_left (by linarith) hu_pos
-        rw [div_le_div_iff₀ ha_pos (by positivity : 0 < 4 * u)]
-        linarith
-      linarith
-    · linarith [mul_nonneg hw0.le (sq_nonneg e)]
-  have hcomp_equiv1 : min w (β ^ 2 / (4 * u)) * (e ^ 2 + l ^ 2 / β ^ 2) / 2 ≤ projD w β z e l := by
-    set m := min w (β ^ 2 / (4 * u))
-    have hmw : m ≤ w := min_le_left _ _
-    have hmb : m ≤ β ^ 2 / (4 * u) := min_le_right _ _
-    have h1 : m * e ^ 2 ≤ w * e ^ 2 := mul_le_mul_of_nonneg_right hmw (sq_nonneg e)
-    have h2 : m * (l ^ 2 / β ^ 2) ≤ l ^ 2 / (4 * u) := by
-      have : (β ^ 2 / (4 * u)) * (l ^ 2 / β ^ 2) = l ^ 2 / (4 * u) := by
-        field_simp [hβ.ne', hu_pos.ne']
-      calc
-        m * (l ^ 2 / β ^ 2) ≤ (β ^ 2 / (4 * u)) * (l ^ 2 / β ^ 2) :=
-          mul_le_mul_of_nonneg_right hmb (div_nonneg (sq_nonneg l) (sq_nonneg β))
-        _ = l ^ 2 / (4 * u) := this
-    have h3 : m * (e ^ 2 + l ^ 2 / β ^ 2) / 2 ≤ (w * e ^ 2 + l ^ 2 / (4 * u)) / 2 := by
-      linarith
-    have h4 : (w * e ^ 2 + l ^ 2 / (4 * u)) / 2 ≤ max (w * e ^ 2) (l ^ 2 / (4 * u)) := by
-      linarith [le_max_left (w * e ^ 2) (l ^ 2 / (4 * u)),
-        le_max_right (w * e ^ 2) (l ^ 2 / (4 * u))]
-    exact le_trans h3 (le_trans h4 hcomp_lo)
-  have hcomp_equiv2 : projD w β z e l ≤ (w + β ^ 2 / (4 * u)) * (e ^ 2 + l ^ 2 / β ^ 2) := by
-    have hid : (β ^ 2 / (4 * u)) * (l ^ 2 / β ^ 2) = l ^ 2 / (4 * u) := by
-      field_simp [hβ.ne', hu_pos.ne']
-    have h1 : w * e ^ 2 ≤ (w + β ^ 2 / (4 * u)) * e ^ 2 :=
-      mul_le_mul_of_nonneg_right (by linarith [div_nonneg (sq_nonneg β) (by positivity : 0 ≤ 4 * u)]) (sq_nonneg e)
-    have h2 : l ^ 2 / (4 * u) ≤ (w + β ^ 2 / (4 * u)) * (l ^ 2 / β ^ 2) := by
-      rw [← hid]
-      exact mul_le_mul_of_nonneg_right (by linarith) (div_nonneg (sq_nonneg l) (sq_nonneg β))
-    linarith [hcomp_hi]
-  have hcomp_hi2 : projD w β z e l ≤ 2 * max (w * e ^ 2) (l ^ 2 / (4 * u)) :=
-    le_trans hcomp_hi (by
-      linarith [le_max_left (w * e ^ 2) (l ^ 2 / (4 * u)), le_max_right (w * e ^ 2) (l ^ 2 / (4 * u))])
-  exact ⟨⟨hkink1, hkink2⟩, ⟨h, k, hh_nn, hk_ge, hcon, hobj, hprimal_opt, s, hs_nn, hdual, hdual_opt⟩,
-    hcomp_lo, hcomp_hi2, hcomp_equiv1, hcomp_equiv2⟩
+  have hcomp := um3_comparability w β z e l hw0 hw1 hβ hz he hl h k hh_nn hk_ge hcon hobj
+  exact ⟨hk, ⟨h, k, hh_nn, hk_ge, hcon, hobj, hprimal_opt, s, hs_nn, hdual, hdual_opt⟩, hcomp⟩
 
 /-- Tangency polynomial `tanPoly z = (1 + z)^7 * (1 - z)^3` for `b = 2/5`. -/
 noncomputable def tanPolyTwoFifths (z : ℝ) : ℝ :=
@@ -1718,6 +1761,7 @@ theorem um3a_fixed_allocation_tangency_and_e4_coeff :
       have hp := hb.fun_pow 3
       convert hp using 1; ring
     have hm := h1.fun_mul h2
+    unfold tanPolyTwoFifths
     convert hm using 1
     ring
   have hpoly_anti : StrictAntiOn tanPolyTwoFifths (Set.Icc (2 / 5 : ℝ) 1) := by
@@ -1964,7 +2008,17 @@ theorem um3a_fixed_allocation_tangency_and_e4_coeff :
           have := mul_le_mul_of_nonneg_right hdx_le (by linarith only [hm0] : 0 ≤ 1 + margin)
           linarith only [this]
         have hcoef : (1 - margin / 5) * (1 + (margin / 10) * (1 + margin)) < 1 := by
-          nlinarith only [hm0, hm1]
+          have hm2 : margin ^ 2 ≤ margin / 100 := by nlinarith only [hm0, hm1]
+          have hm10 : margin / 10 * (1 + margin) ≤ margin * 101 / 1000 := by
+            linarith only [hm0, hm1, hm2,
+              show margin / 10 * (1 + margin) = margin / 10 + margin ^ 2 / 10 by ring]
+          have h1m5_nn : 0 ≤ 1 - margin / 5 := by linarith only [hm1]
+          have hmul : (1 - margin / 5) * (1 + (margin / 10) * (1 + margin)) ≤
+              (1 - margin / 5) * (1 + margin * 101 / 1000) :=
+            mul_le_mul_of_nonneg_left (by linarith only [hm10]) h1m5_nn
+          have hquad : (1 - margin / 5) * (1 + margin * 101 / 1000) < 1 := by
+            nlinarith only [hm0, hm1]
+          linarith only [hmul, hquad]
         have hmul1 : (1 - margin / 5) * ((z - t) + dx * (1 + margin)) ≤
             (1 - margin / 5) * (1 + (margin / 10) * (1 + margin)) * (z - t) := by
           have h1m5 : 0 ≤ 1 - margin / 5 := by linarith only [hm1]
@@ -1973,28 +2027,39 @@ theorem um3a_fixed_allocation_tangency_and_e4_coeff :
           mul_lt_mul_of_pos_right hcoef hzt
         linarith only [hmul1, hmul2]
       have h2 : (1 - 4 * margin) < (1 - margin) ^ 2 * (1 - margin / 5) := by
-        nlinarith only [hm0, hm1]
+        have hsq_m : 1 - 2 * margin ≤ (1 - margin) ^ 2 := by nlinarith only [sq_nonneg margin]
+        have h1m5_pos : 0 < 1 - margin / 5 := by linarith only [hm1]
+        have hmul : (1 - 2 * margin) * (1 - margin / 5) ≤ (1 - margin) ^ 2 * (1 - margin / 5) :=
+          mul_le_mul_of_nonneg_right hsq_m h1m5_pos.le
+        have hquad : 1 - 4 * margin < (1 - 2 * margin) * (1 - margin / 5) := by
+          nlinarith only [hm0, hm1]
+        linarith only [hmul, hquad]
       have h3 : (1 - margin) ^ 2 * (1 - margin / 5) < (1 - margin) ^ 2 * ((z - t) / (right - t)) :=
-        mul_lt_mul_of_pos_left hratio (sq_pos_of_pos (by linarith only [hm1]))
+        mul_lt_mul_of_pos_left hratio (sq_pos_of_pos (by linarith only [hm1] : 0 < 1 - margin))
       have hmul_eq : (1 - margin) ^ 2 * ((z - t) / (right - t)) =
           (1 - margin) ^ 2 * (z - t) / (right - t) := by ring
-      rw [← hmul_eq]
+      rw [← hmul_eq, mul_comm lead _]
       exact mul_lt_mul_of_pos_right (lt_trans h2 h3) hlead_pos
     have hlow_high : low < high := by
       dsimp [low, high]
       have hnum : (left - z) ^ 2 < (right - z) ^ 2 := by
         have h1 : left - z = dx * (1 - margin) := by dsimp [left]; ring
         have h2 : right - z = dx * (1 + margin) := by dsimp [right]; ring
-        rw [h1, h2]; nlinarith only [hdx_pos, hm0, hm1]
+        rw [h1, h2]
+        have ha_nn : 0 ≤ dx * (1 - margin) := mul_nonneg hdx_pos.le (by linarith only [hm1])
+        have hab : dx * (1 - margin) < dx * (1 + margin) := by nlinarith only [hdx_pos, hm0]
+        exact pow_lt_pow_left₀ hab ha_nn (by norm_num)
       have hden1 : left - t < right - t := sub_lt_sub_right hright_gt_left t
       have hden2 : 1 - right ^ 2 < 1 - z ^ 2 := by nlinarith only [hz_pos, hright_gt]
-      have hden : (left - t) * (1 - right ^ 2) < (right - t) * (1 - z ^ 2) :=
-        mul_lt_mul'' hden1 hden2 hl_t.le h1r2.le
+      have hden : 2 * (left - t) * (1 - right ^ 2) < 2 * (right - t) * (1 - z ^ 2) := by
+        have hden0 : (left - t) * (1 - right ^ 2) < (right - t) * (1 - z ^ 2) :=
+          mul_lt_mul'' hden1 hden2 hl_t.le h1r2.le
+        linarith only [hden0]
       exact div_lt_div₀ (mul_lt_mul_of_pos_left hnum (mul_pos hw hzt)) hden.le
-        (mul_pos (mul_pos (by positivity) hl_t) h1r2) (mul_pos (mul_pos (by positivity) hr_t) h1z2)
+        (mul_pos (mul_pos two_pos hl_t) h1r2) (mul_pos (mul_pos two_pos hr_t) h1z2)
     have hhigh_lt : high < (1 + 4 * margin) * lead := by
       rw [hhigh_eq]
-      have hzt_le : (z - t) / (left - t) ≤ 1 := (div_le_one hl_t).mpr hleft_gt.le
+      have hzt_le : (z - t) / (left - t) ≤ 1 := (div_le_one hl_t).mpr (sub_le_sub_right hleft_gt.le t)
       have hz_den : (1 - z ^ 2) / (1 - right ^ 2) < 1 + margin / 2 := by
         rw [div_lt_iff₀ h1r2]
         have h1 : 1 - right ^ 2 = (1 - z ^ 2) - dx * (1 + margin) * (2 * z + dx * (1 + margin)) := by
@@ -2004,12 +2069,20 @@ theorem um3a_fixed_allocation_tangency_and_e4_coeff :
         have hdx_lt_z : dx ≤ (margin / 10) * z := by nlinarith only [hdx_le, ht, hm0]
         have hdx_sq : dx ^ 2 ≤ (margin / 10) ^ 2 * (1 - z ^ 2) := by
           have hsq1 : dx ^ 2 ≤ (margin / 10) * (z * dx) := by
-            rw [sq]; exact mul_le_mul_of_nonneg_right hdx_lt_z hdx_pos.le
+            rw [sq, ← mul_assoc]; exact mul_le_mul_of_nonneg_right hdx_lt_z hdx_pos.le
           nlinarith only [hsq1, h2, hm0]
         have hdiff_bound : dx * (1 + margin) * (2 * z + dx * (1 + margin)) =
             (1 + margin) * (2 * z * dx) + (1 + margin) ^ 2 * dx ^ 2 := by ring
         have hcoef_b : (1 + margin) * (margin / 10) + (1 + margin) ^ 2 * (margin / 10) ^ 2 ≤
-            margin / 6 := by nlinarith only [hm0, hm1]
+            margin / 6 := by
+          have hm2 : margin ^ 2 ≤ margin / 100 := by nlinarith only [hm0, hm1]
+          have h1m_sq : (1 + margin) ^ 2 ≤ 2 := by nlinarith only [hm0, hm1]
+          have hm10_sq : (margin / 10) ^ 2 ≤ margin / 1000 := by linarith only [hm2]
+          have hp1 : (1 + margin) * (margin / 10) ≤ margin * 101 / 1000 := by
+            nlinarith only [hm0, hm1]
+          have hp2 : (1 + margin) ^ 2 * (margin / 10) ^ 2 ≤ 2 * (margin / 1000) := by
+            nlinarith only [h1m_sq, hm10_sq, hm0]
+          linarith only [hp1, hp2]
         have hdb1 : dx * (1 + margin) * (2 * z + dx * (1 + margin)) ≤ (margin / 6) * (1 - z ^ 2) := by
           rw [hdiff_bound]
           have ha : (1 + margin) * (2 * z * dx) ≤ (1 + margin) * ((margin / 10) * (1 - z ^ 2)) :=
@@ -2038,9 +2111,17 @@ theorem um3a_fixed_allocation_tangency_and_e4_coeff :
         linarith only [this]
       have h2 : (1 + margin) ^ 2 * 1 * ((1 - z ^ 2) / (1 - right ^ 2)) <
           (1 + margin) ^ 2 * (1 + margin / 2) := by
-        have := mul_lt_mul_of_pos_left hz_den (sq_pos_of_pos (by linarith only [hm0]))
-        linarith only [this]
-      have h3 : (1 + margin) ^ 2 * (1 + margin / 2) < 1 + 4 * margin := by nlinarith only [hm0, hm1]
+        have hmul := mul_lt_mul_of_pos_left hz_den (sq_pos_of_pos (by linarith only [hm0] : 0 < 1 + margin))
+        linarith only [hmul]
+      have h3 : (1 + margin) ^ 2 * (1 + margin / 2) < 1 + 4 * margin := by
+        have h1m_ub : (1 + margin) ^ 2 ≤ 1 + 201 / 100 * margin := by nlinarith only [hm0, hm1]
+        have h1m2_pos : 0 < 1 + margin / 2 := by linarith only [hm0]
+        have hmul : (1 + margin) ^ 2 * (1 + margin / 2) ≤ (1 + 201 / 100 * margin) * (1 + margin / 2) :=
+          mul_le_mul_of_nonneg_right h1m_ub h1m2_pos.le
+        have hquad : (1 + 201 / 100 * margin) * (1 + margin / 2) < 1 + 4 * margin := by
+          nlinarith only [hm0, hm1]
+        linarith only [hmul, hquad]
+      rw [mul_comm lead _]
       exact mul_lt_mul_of_pos_right (lt_trans (lt_of_le_of_lt h1 h2) h3) hlead_pos
     exact ⟨hlow_lt, hlow_high, hhigh_lt⟩
 
@@ -2096,7 +2177,9 @@ theorem um3b_converse_second_order_residual_bounds :
         have hd := hsq.div_const (2 * (1 - z ^ 2))
         convert hd using 1
         field_simp [h1z2.ne']; ring
-      exact ((hphi.fun_sub (hasDerivAt_const y (phiCap z))).fun_sub hlin).fun_sub hq
+      dsimp [g, g']
+      convert ((hphi.fun_sub (hasDerivAt_const y (phiCap z))).fun_sub hlin).fun_sub hq using 1
+      ring
     have hg'_nonneg : ∀ y ∈ Set.Icc z x, 0 ≤ g' y := by
       intro y hy
       have hy1 : y < 1 := lt_of_le_of_lt hy.2 hx1
@@ -2107,7 +2190,7 @@ theorem um3b_converse_second_order_residual_bounds :
         have hv_pos : 0 ≤ v := le_trans hz0 hv.1
         have h1pv : 0 < 1 + v := by linarith
         have h1mv : 0 < 1 - v := by linarith
-        have h1v2 : 1 - v ^ 2 ≠ 0 := (mul_pos h1pv h1mv |> fun h => by nlinarith only [h]).ne'
+        have h1v2 : 1 - v ^ 2 ≠ 0 := (by nlinarith only [h1pv, h1mv] : 0 < 1 - v ^ 2).ne'
         have hd_phi : HasDerivAt phiCapDeriv (1 / (1 - v ^ 2)) v := by
           unfold phiCapDeriv
           have ha : HasDerivAt (fun t : ℝ => 1 + t) 1 v := by
@@ -2120,7 +2203,9 @@ theorem um3b_converse_second_order_residual_bounds :
         have hd_lin : HasDerivAt (fun t : ℝ => (t - z) / (1 - z ^ 2)) (1 / (1 - z ^ 2)) v := by
           have := ((hasDerivAt_id' v).fun_sub (hasDerivAt_const v z)).div_const (1 - z ^ 2)
           convert this using 1; ring
-        exact (hd_phi.fun_sub (hasDerivAt_const v (phiCapDeriv z))).fun_sub hd_lin
+        dsimp [g']
+        convert (hd_phi.fun_sub (hasDerivAt_const v (phiCapDeriv z))).fun_sub hd_lin using 1
+        ring
       have hg'_mono : MonotoneOn g' (Set.Icc z y) := by
         refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun v => 1 / (1 - v ^ 2) - 1 / (1 - z ^ 2))
           (convex_Icc z y)
@@ -2185,7 +2270,13 @@ theorem um3b_converse_second_order_residual_bounds :
     have hcon' : l ≤ 2 * ((1 - w) * β * h' + w * z * k') := by
       have hidA : (1 - w) * h' = ∑ i ∈ A, p i * D' i := mul_div_cancel₀ _ h1w.ne'
       have hidB : w * k' = ∑ i ∈ B, p i * D' i := mul_div_cancel₀ _ hw0.ne'
-      rw [hidA, hidB]
+      have hid' : (1 - w) * β * h' + w * z * k' =
+          β * ∑ i ∈ A, p i * D' i + z * ∑ i ∈ B, p i * D' i := by
+        calc
+          (1 - w) * β * h' + w * z * k'
+              = β * ((1 - w) * h') + z * (w * k') := by ring
+          _ = β * ∑ i ∈ A, p i * D' i + z * ∑ i ∈ B, p i * D' i := by rw [hidA, hidB]
+      rw [hid']
       exact hcon
     have hkkt := (um3_three_regime_projection_and_kkt w β z e l hw0 hw1 hβ hz hβz he hl).2.1
     rcases hkkt with ⟨_, _, _, _, _, _, hprimal_opt, _⟩
@@ -2297,7 +2388,7 @@ theorem um3c_heterogeneous_trace_identity_and_mean_bound {n : ℕ} (hn : 1 ≤ n
     field_simp [hn_pos.ne']
   have hid_r : (4 * ∑ a : Fin n, (v a - U) + (n : ℝ) * ((U - B) ^ 2 / B)) / (n : ℝ) =
       (4 / (n : ℝ)) * ∑ a : Fin n, (v a - U) + (U - B) ^ 2 / B := by
-    field_simp [hn_pos.ne']; ring
+    field_simp [hn_pos.ne']
   linarith
 
 end MasterLawUM3

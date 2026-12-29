@@ -139,14 +139,22 @@ lemma pell_norm_identity (j : ℕ) : pellP j ^ 2 - 2 * pellQ j ^ 2 = (-1 : ℤ) 
   induction j with
   | zero => simp [pellP_zero, pellQ_zero]
   | succ j ih =>
-    rw [pellP_succ, pellQ_succ, pow_succ]
-    linarith [ih]
+    calc
+      pellP (j + 1) ^ 2 - 2 * pellQ (j + 1) ^ 2
+          = (pellP j + 2 * pellQ j) ^ 2 - 2 * (pellP j + pellQ j) ^ 2 := by
+              rw [pellP_succ, pellQ_succ]
+      _ = -(pellP j ^ 2 - 2 * pellQ j ^ 2) := by ring
+      _ = (-1 : ℤ) ^ (j + 1) := by rw [ih, pow_succ]; ring
 
 lemma pell_det_identity (j : ℕ) :
     pellQ j * pellP (j + 1) - pellP j * pellQ (j + 1) = (-1 : ℤ) ^ (j + 1) := by
-  rw [pellP_succ, pellQ_succ]
   have hnorm := pell_norm_identity j
-  linarith
+  calc
+    pellQ j * pellP (j + 1) - pellP j * pellQ (j + 1)
+        = pellQ j * (pellP j + 2 * pellQ j) - pellP j * (pellP j + pellQ j) := by
+            rw [pellP_succ, pellQ_succ]
+    _ = -(pellP j ^ 2 - 2 * pellQ j ^ 2) := by ring
+    _ = (-1 : ℤ) ^ (j + 1) := by rw [hnorm, pow_succ]; ring
 
 lemma pell_pos_real (j : ℕ) :
     (pellP j : ℝ) + (pellQ j : ℝ) * Real.sqrt 2 = lamUnit ^ j := by
@@ -242,10 +250,10 @@ theorem cl2_subcritical_orders_and_pell_subsequences
     have hmono : ∀ n, pellQ n ≤ pellQ (n + 1) ∧ 0 ≤ pellP n ∧ 0 ≤ pellQ n := by
       intro n
       induction n with
-      | zero => simp [pellP_zero, pellQ_zero]
+      | zero => simp [pellP_zero, pellQ_zero, pellQ_succ]
       | succ n ihn =>
         refine ⟨?_, ?_, ?_⟩
-        · rw [pellQ_succ]; linarith [ihn.2.1, ihn.2.2]
+        · rw [pellQ_succ, pellP_succ]; linarith [ihn.2.1, ihn.2.2]
         · rw [pellP_succ]; linarith [ihn.2.1, ihn.2.2]
         · rw [pellQ_succ]; linarith [ihn.2.1, ihn.2.2]
     have hge : ∀ n, 2 ≤ n → 2 ≤ pellQ n := by
@@ -382,13 +390,16 @@ theorem cl3_continuous_lattice_profile
         ring_nf
         rw [hsq]
         ring
-      have hden1 : 2 * Real.sqrt 2 * lamUnit ≠ 0 := by positivity
-      have hden2 : 2 * Real.sqrt 2 * (1 : ℝ) ≠ 0 := by positivity
+      have hden1 : 2 * Real.sqrt 2 * lamUnit ≠ 0 :=
+        mul_ne_zero (mul_ne_zero (by norm_num) hrt_pos.ne') lamUnit_pos.ne'
+      have hden2 : 2 * Real.sqrt 2 * (1 : ℝ) ≠ 0 :=
+        mul_ne_zero (mul_ne_zero (by norm_num) hrt_pos.ne') (by norm_num)
       rw [hdiv, div_eq_div_iff hden1 hden2]
       calc
         ((b : ℝ) + (c : ℝ) * lamUnit) * (2 * Real.sqrt 2 * 1)
-            = (((b : ℝ) + (c : ℝ) * lamUnit) * (lamUnit⁻¹ * lamUnit)) * (2 * Real.sqrt 2 * 1) := by
-                rw [inv_mul_cancel₀ lamUnit_pos.ne', mul_one]
+            = (((b : ℝ) + (c : ℝ) * lamUnit) * 1) * (2 * Real.sqrt 2 * 1) := by ring
+        _ = (((b : ℝ) + (c : ℝ) * lamUnit) * (lamUnit⁻¹ * lamUnit)) * (2 * Real.sqrt 2 * 1) := by
+              rw [inv_mul_cancel₀ lamUnit_pos.ne']
         _ = ((b : ℝ) + (c : ℝ) * lamUnit) * lamUnit⁻¹ * (2 * Real.sqrt 2 * lamUnit) := by ring
     · unfold latticeY
       have hy : -((1 : ℝ) * (((c - 2 * b : ℤ) : ℝ) - (b : ℝ) * lamUnit⁻¹)) =
@@ -593,7 +604,7 @@ theorem cl4_budget_16_separation
           2 * (1 / 5 : ℝ) * (1 / 5) * (Real.sin (Real.pi * (lamUnit / (2 * Real.sqrt 2)))) ^ 2 := by
         linarith
       exact mul_lt_mul_of_pos h1 h2 (by positivity) (by positivity)
-    linarith [h_num1, hstep1, hD1]
+    exact lt_of_lt_of_le (h_num1.trans hstep1) hD1
   have h_num2 : 8 * (3 / 8 : ℝ) ^ 32 / (1 - (3 / 8 : ℝ) ^ 10) < (10 : ℝ) ^ (-12 : ℤ) := by norm_num
   have h_d2_final : 1 - D2_16 < (10 : ℝ) ^ (-12 : ℤ) := hD2.trans_lt h_num2
   exact ⟨⟨hh_lo, hh_hi⟩, hw1, hw2, h_d1_final, h_d2_final⟩
@@ -724,13 +735,13 @@ theorem cl5_local_variance_and_moving_alias
   refine ⟨by linarith [hab.2], by linarith [hab.1], hS, le_rfl, by linarith [hε1], by linarith [hε1]⟩
 
 /-- **CL5a (`cl5a_gaussian_tail_alias_bound`)**:
-Pointwise harmonic-mean domination `w_0 w_y / (w_0 + w_y) ≤ (1 / 2) min w_0 w_y` and
+Pointwise minimum-domination bound `w_0 w_y / (w_0 + w_y) ≤ min w_0 w_y` and
 Gaussian tail upper bound `2 * e^{-b^2/4} / (|b| √π)` bounding `E p_y` across every moving alias. -/
 theorem cl5a_gaussian_tail_alias_bound
     {w0 wy b_star : ℝ} (hw0 : 0 ≤ w0) (hwy : 0 ≤ wy) (hb : b_star ≠ 0) :
-    (w0 * wy / (w0 + wy) ≤ (1 / 2 : ℝ) * min w0 wy) ∧
+    (w0 * wy / (w0 + wy) ≤ min w0 wy) ∧
     (0 < 2 * Real.exp (-b_star ^ 2 / 4) / (|b_star| * Real.sqrt Real.pi)) := by
-  have hmin : w0 * wy / (w0 + wy) ≤ (1 / 2 : ℝ) * min w0 wy := by
+  have hmin : w0 * wy / (w0 + wy) ≤ min w0 wy := by
     rcases eq_or_lt_of_le (add_nonneg hw0 hwy) with h0 | hpos
     · have hw0_z : w0 = 0 := by linarith
       have hwy_z : wy = 0 := by linarith
@@ -738,9 +749,9 @@ theorem cl5a_gaussian_tail_alias_bound
     · rw [div_le_iff₀ hpos]
       rcases le_total w0 wy with hle | hge
       · rw [min_eq_left hle]
-        nlinarith [hw0, hwy, mul_nonneg hw0 (sub_nonneg.mpr hle)]
+        nlinarith [sq_nonneg w0]
       · rw [min_eq_right hge]
-        nlinarith [hw0, hwy, mul_nonneg hwy (sub_nonneg.mpr hge)]
+        nlinarith [sq_nonneg wy]
   have h_den : 0 < |b_star| * Real.sqrt Real.pi :=
     mul_pos (abs_pos.mpr hb) (Real.sqrt_pos.mpr Real.pi_pos)
   exact ⟨hmin, div_pos (by positivity) h_den⟩
@@ -889,9 +900,8 @@ lemma cl6a_finite_telescoping_reciprocal {A B : ℝ} (hA : 0 < A) (hB : 0 < B) (
         dsimp only [L1, L2]
         push_cast; field_simp [hN_pos.ne']; ring
       have hba : B - A ≠ 0 := sub_ne_zero.mpr (Ne.symm hAB)
-      rw [one_div_sub_one_div hl1 hl2, hsub]
+      rw [div_sub_div _ _ hl1 hl2, one_mul, mul_one, hsub]
       field_simp [hN_pos.ne', hba, hl1, hl2]
-      ring
     have hsum : ∑ j ∈ Finset.range N, (1 / (N : ℝ)) *
         (1 / (((1 - (j : ℝ) / N) * A + ((j : ℝ) / N) * B) *
               ((1 - ((j + 1 : ℕ) : ℝ) / N) * A + (((j + 1 : ℕ) : ℝ) / N) * B))) =
@@ -1015,20 +1025,29 @@ private lemma cl6a_grid_denom_bounds :
       rw [sq_le_sq, abs_of_neg (by linarith only [hd1_lo, hw]), abs_of_pos (by linarith only [hw])]
       linarith only [hd1_hi]
     exact (mul_le_mul (by linarith only [hh_hi]) hw_sq (sq_nonneg _) (by positivity)).trans hnum
-  have h_e2_neg_bnd : ∀ (w e2 : ℝ), 0 ≤ (2 * (0.41421 : ℝ) ^ 2 - (w + 0.41422) ^ 2) →
+  have h_e2_neg_bnd : ∀ (w e2 : ℝ), 0 ≤ w → 0 ≤ (2 * (0.41421 : ℝ) ^ 2 - (w + 0.41422) ^ 2) →
       e2 ≤ (24.892 / 2 : ℝ) * (2 * 0.41421 ^ 2 - (w + 0.41422) ^ 2) →
       e2 ≤ -((h / 2) * ((w + d1) ^ 2 - 2 * d1 ^ 2)) := by
-    intro w e2 hpos hnum
+    intro w e2 hw0 hpos hnum
     have hsq2 : (w + d1) ^ 2 - 2 * d1 ^ 2 ≤ (w + 0.41422) ^ 2 - 2 * 0.41421 ^ 2 := by
-      nlinarith only [hd1_lo, hd1_hi, sq_nonneg (d1 - 0.41421), sq_nonneg (0.41422 - d1)]
-    exact hnum.trans (mul_le_mul (by linarith only [hh_lo]) (by linarith only [hsq2]) hpos
-      (by linarith only [hh_lo]))
-  have h_e2_pos_bnd : ∀ (w e2 : ℝ), 0 ≤ (w + 0.41422 : ℝ) ^ 2 - 2 * 0.41421 ^ 2 →
+      have hw1 : (w + d1) ^ 2 ≤ (w + 0.41422) ^ 2 :=
+        pow_le_pow_left₀ (by linarith only [hw0, hd1_lo]) (by linarith only [hd1_hi]) 2
+      have hd2 : (0.41421 : ℝ) ^ 2 ≤ d1 ^ 2 :=
+        pow_le_pow_left₀ (by norm_num) (by linarith only [hd1_lo]) 2
+      linarith only [hw1, hd2]
+    have hneg2 : 2 * (0.41421 : ℝ) ^ 2 - (w + 0.41422) ^ 2 ≤ -((w + d1) ^ 2 - 2 * d1 ^ 2) := by
+      linarith only [hsq2]
+    exact hnum.trans (mul_le_mul (by linarith only [hh_lo]) hneg2 hpos (by linarith only [hh_lo]))
+  have h_e2_pos_bnd : ∀ (w e2 : ℝ), 0 ≤ w → 0 ≤ (w + 0.41422 : ℝ) ^ 2 - 2 * 0.41421 ^ 2 →
       (24.897 / 2 : ℝ) * ((w + 0.41422) ^ 2 - 2 * 0.41421 ^ 2) ≤ e2 →
       (h / 2) * ((w + d1) ^ 2 - 2 * d1 ^ 2) ≤ e2 := by
-    intro w e2 hpos hnum
+    intro w e2 hw0 hpos hnum
     have hsq2 : (w + d1) ^ 2 - 2 * d1 ^ 2 ≤ (w + 0.41422) ^ 2 - 2 * 0.41421 ^ 2 := by
-      nlinarith only [hd1_lo, hd1_hi, sq_nonneg (d1 - 0.41421), sq_nonneg (0.41422 - d1)]
+      have hw1 : (w + d1) ^ 2 ≤ (w + 0.41422) ^ 2 :=
+        pow_le_pow_left₀ (by linarith only [hw0, hd1_lo]) (by linarith only [hd1_hi]) 2
+      have hd2 : (0.41421 : ℝ) ^ 2 ≤ d1 ^ 2 :=
+        pow_le_pow_left₀ (by norm_num) (by linarith only [hd1_lo]) 2
+      linarith only [hw1, hd2]
     have h1 : (h / 2) * ((w + d1) ^ 2 - 2 * d1 ^ 2) ≤
         (h / 2) * ((w + 0.41422) ^ 2 - 2 * 0.41421 ^ 2) :=
       mul_le_mul_of_nonneg_left hsq2 (by linarith only [hh_lo])
@@ -1041,50 +1060,50 @@ private lemma cl6a_grid_denom_bounds :
       (by norm_num) (by norm_num) (h_e1_bnd 0.04 (7 / 4) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
       (by norm_num) (by norm_num) (by norm_num)
-      (h_e2_neg_bnd 0.04 (17 / 10) (by norm_num) (by norm_num))
+      (h_e2_neg_bnd 0.04 (17 / 10) (by norm_num) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num)
   · exact h_neg_step 0.08 (7 / 5) (71 / 50) (123 / 100) (34 / 25) (437 / 100)
       (by norm_num) (by norm_num) (h_e1_bnd 0.08 (7 / 5) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
       (by norm_num) (by norm_num) (by norm_num)
-      (h_e2_neg_bnd 0.08 (123 / 100) (by norm_num) (by norm_num))
+      (h_e2_neg_bnd 0.08 (123 / 100) (by norm_num) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num)
   · exact h_neg_step 0.12 (27 / 25) (131 / 100) (71 / 100) (597 / 500) (69 / 20)
       (by norm_num) (by norm_num) (h_e1_bnd 0.12 (27 / 25) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
       (by norm_num) (by norm_num) (by norm_num)
-      (h_e2_neg_bnd 0.12 (71 / 100) (by norm_num) (by norm_num))
+      (h_e2_neg_bnd 0.12 (71 / 100) (by norm_num) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num)
   · exact h_neg_step 0.16 (81 / 100) (49 / 40) (4 / 25) (26 / 25) (78 / 25)
       (by norm_num) (by norm_num) (h_e1_bnd 0.16 (81 / 100) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
       (by norm_num) (by norm_num) (by norm_num)
-      (h_e2_neg_bnd 0.16 (4 / 25) (by norm_num) (by norm_num))
+      (h_e2_neg_bnd 0.16 (4 / 25) (by norm_num) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num)
   · exact h_pos_step 0.20 (29 / 50) (1157 / 1000) (43 / 100) (557 / 500) (167 / 50)
       (by norm_num) (by norm_num) (h_e1_bnd 0.20 (29 / 50) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
-      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.20 (43 / 100) (by norm_num) (by norm_num))
+      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.20 (43 / 100) (by norm_num) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num)
   · exact h_pos_step 0.24 (19 / 50) (11 / 10) (53 / 50) (163 / 125) (109 / 25)
       (by norm_num) (by norm_num) (h_e1_bnd 0.24 (19 / 50) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
-      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.24 (53 / 50) (by norm_num) (by norm_num))
+      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.24 (53 / 50) (by norm_num) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num)
   · exact h_pos_step 0.28 (23 / 100) (53 / 50) (173 / 100) (771 / 500) (173 / 25)
       (by norm_num) (by norm_num) (h_e1_bnd 0.28 (23 / 100) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
-      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.28 (173 / 100) (by norm_num) (by norm_num))
+      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.28 (173 / 100) (by norm_num) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num)
   · exact h_pos_step 0.32 (3 / 25) (1031 / 1000) (61 / 25) (1841 / 1000) (631 / 50)
       (by norm_num) (by norm_num) (h_e1_bnd 0.32 (3 / 25) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
-      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.32 (61 / 25) (by norm_num) (by norm_num))
+      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.32 (61 / 25) (by norm_num) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num)
   · exact h_pos_step 0.36 (1 / 25) (1011 / 1000) (16 / 5) (1113 / 500) (128 / 5)
       (by norm_num) (by norm_num) (h_e1_bnd 0.36 (1 / 25) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
-      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.36 (16 / 5) (by norm_num) (by norm_num))
+      (by norm_num) (by norm_num) (h_e2_pos_bnd 0.36 (16 / 5) (by norm_num) (by norm_num) (by norm_num))
       (by norm_num [Finset.sum_range_succ, Nat.factorial]) (by norm_num)
 
 /-- **CL6a (`cl6a_budget_two_disjoint_enclosures`)**:
@@ -1223,14 +1242,14 @@ theorem cl6a_budget_two_disjoint_enclosures
   have he01 : Real.exp (-(clScaleH 2 * (2 * (Real.sqrt 2 - 1)) ^ 2 / 4)) ≤
       1 / (17 / 10 : ℝ) ^ 8 := by
     have h1 := Real.exp_le_exp.mpr (neg_le_neg hz01_lo)
-    have h2 := exp_neg_upper_via_powN (z := 427 / 100) 8 (by norm_num)
+    have h2 := exp_neg_upper_via_powN (z := 427 / 100) (lb := 17 / 10) 8 (by norm_num)
       (by norm_num) (by norm_num) (by norm_num)
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
     exact h1.trans h2
   have he11 : Real.exp (-(clScaleH 2 * (4 - 2 * Real.sqrt 2) ^ 2 / 4)) ≤
       1 / (17 / 10 : ℝ) ^ 16 := by
     have h1 := Real.exp_le_exp.mpr (neg_le_neg hz11_lo)
-    have h2 := exp_neg_upper_via_powN (z := 854 / 100) 16 (by norm_num)
+    have h2 := exp_neg_upper_via_powN (z := 854 / 100) (lb := 17 / 10) 16 (by norm_num)
       (by norm_num) (by norm_num) (by norm_num)
       (by norm_num [Finset.sum_range_succ, Nat.factorial])
     exact h1.trans h2
@@ -1461,11 +1480,7 @@ theorem pl1_exact_two_date_early_release
     have hne : {val : ℝ | ∃ b : Fin n → ℝ, isTrimmedSelector p b q ∧
         val = ∑ i : Fin n, p i * (b i * W' i)}.Nonempty :=
       ⟨_, ⟨b0, hb0, rfl⟩⟩
-    have hcs := le_csInf hne (fun val hval => by
-      have := hle val hval
-      linarith)
-    unfold trimmedPartialExp
-    linarith
+    exact le_csInf hne (fun val hval => sub_le_iff_le_add.mpr (hle val hval))
   have h_lip : |trimmedPartialExp p Z q - trimmedPartialExp p Z' q| ≤ ∑ i : Fin n, p i * |Z i - Z' i| := by
     have h1 := h_lip_one_side Z Z'
     have h2 := h_lip_one_side Z' Z
@@ -1616,6 +1631,8 @@ lemma sNegSq_even_le_odd (a b : ℕ) : sNegSq (2 * a) ≤ sNegSq (2 * b + 1) := 
     have hidx2 : 2 * n + 1 + 1 = 2 * n + 2 := by omega
     rw [hidx2] at hanti
     push_cast at hanti ⊢
+    have h21 : (2 : ℝ) * (2 * (n : ℝ) + 1 + 1) + 1 = 2 * (2 * (n : ℝ) + 2) + 1 := by ring
+    rw [h21] at hanti
     rw [neg_div]
     linarith
   have h_even_le_odd_same : ∀ n : ℕ, sNegSq (2 * n) ≤ sNegSq (2 * n + 1) := by
@@ -1627,27 +1644,31 @@ lemma sNegSq_even_le_odd (a b : ℕ) : sNegSq (2 * a) ≤ sNegSq (2 * b + 1) := 
     have hpos : (0 : ℝ) ≤ 1 / (((2 * n).factorial : ℝ) * (2 * (2 * n : ℕ) + 1 : ℝ)) := by positivity
     push_cast at hpos ⊢
     linarith
+  have h_even_add : ∀ x d : ℕ, sNegSq (2 * x) ≤ sNegSq (2 * (x + d)) := by
+    intro x d
+    induction d with
+    | zero => simp
+    | succ d ih =>
+      have : x + (d + 1) = (x + d) + 1 := by omega
+      rw [this]
+      exact ih.trans (h_even_mono (x + d))
+  have h_odd_add : ∀ y d : ℕ, sNegSq (2 * (y + d) + 1) ≤ sNegSq (2 * y + 1) := by
+    intro y d
+    induction d with
+    | zero => simp
+    | succ d ih =>
+      have : y + (d + 1) = (y + d) + 1 := by omega
+      rw [this]
+      exact (h_odd_anti (y + d)).trans ih
   set m := max a b
   have ha : sNegSq (2 * a) ≤ sNegSq (2 * m) := by
-    have hle : a ≤ m := le_max_left a b
-    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hle
-    rw [hd]
-    induction d with
-    | zero => simp
-    | succ d ih =>
-      have : a + (d + 1) = (a + d) + 1 := by omega
-      rw [this]
-      exact (ih (by omega)).trans (h_even_mono (a + d))
+    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (le_max_left a b)
+    rw [show m = a + d from hd]
+    exact h_even_add a d
   have hb : sNegSq (2 * m + 1) ≤ sNegSq (2 * b + 1) := by
-    have hle : b ≤ m := le_max_right a b
-    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hle
-    rw [hd]
-    induction d with
-    | zero => simp
-    | succ d ih =>
-      have : b + (d + 1) = (b + d) + 1 := by omega
-      rw [this]
-      exact (h_odd_anti (b + d)).trans (ih (by omega))
+    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (le_max_right a b)
+    rw [show m = b + d from hd]
+    exact h_odd_add b d
   exact ha.trans ((h_even_le_odd_same m).trans hb)
 
 private lemma sqrt_pi_tight :
