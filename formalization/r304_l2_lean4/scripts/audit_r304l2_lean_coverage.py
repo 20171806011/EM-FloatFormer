@@ -184,6 +184,11 @@ def extract_exported_theorems(stripped_src: str) -> list[str]:
     return thms
 
 
+def extract_namespace(stripped_src: str) -> str | None:
+    m = re.search(r"(?m)^\s*namespace\s+([A-Za-z0-9_.']+)\b", stripped_src)
+    return m.group(1) if m else None
+
+
 def extract_print_axioms(stripped_src: str) -> list[str]:
     return re.findall(r"(?m)^\s*#print\s+axioms\s+([A-Za-z0-9_.']+)", stripped_src)
 
@@ -194,8 +199,9 @@ def collect_exported_theorems(root: Path) -> list[tuple[str, str]]:
         fp = root / module_to_relpath(mod)
         text = check_file_hygiene(fp)
         stripped = strip_lean_comments_and_strings(text)
+        ns = extract_namespace(stripped) or mod
         for thm in extract_exported_theorems(stripped):
-            out.append((mod, thm))
+            out.append((ns, thm))
     return out
 
 
@@ -280,7 +286,7 @@ def run_full(root: Path) -> None:
             raise AssertionError(f"Forbidden token '{label}' in {aggregator}")
 
     for mod in MODULE_NAMES:
-        if not re.search(rf"(?m)^\s*import\s+{re.escape(mod)}\b", agg_stripped):
+        if not re.search(rf"(?m)^\s*(?:public\s+)?import\s+{re.escape(mod)}\b", agg_stripped):
             raise AssertionError(f"R304L2.lean missing import {mod}")
 
     all_exported: list[tuple[str, str]] = []
@@ -289,8 +295,9 @@ def run_full(root: Path) -> None:
         if not fp.exists():
             raise AssertionError(f"Missing required Lean module: {fp}")
         exported, _ = audit_lean_file(fp)
+        ns = extract_namespace(strip_lean_comments_and_strings(fp.read_text(encoding="utf-8"))) or mod
         for thm in exported:
-            all_exported.append((mod, thm))
+            all_exported.append((ns, thm))
 
     assert len(all_exported) >= 100, (
         f"Full mode requires >= 100 exported theorems across Basic + Ch01..Ch10, got {len(all_exported)}"
@@ -299,8 +306,8 @@ def run_full(root: Path) -> None:
     printed = extract_print_axioms(agg_stripped)
     printed_set = set(printed)
     missing: list[str] = []
-    for mod, thm in all_exported:
-        fqn = f"{mod}.{thm}"
+    for ns, thm in all_exported:
+        fqn = f"{ns}.{thm}"
         if fqn not in printed_set and thm not in printed_set:
             missing.append(fqn)
     assert not missing, f"R304L2.lean missing #print axioms for {len(missing)} theorem(s): {missing[:15]}"
