@@ -4295,13 +4295,13 @@ theorem lh3_saturated_d_plus_1_failure_family :
         Finset.sum_nonneg (fun _ _ => sq_nonneg _)
       have hexp : ∑ a ∈ Finset.univ.erase a0, (lam a - 1 - c) ^ 2 =
           (∑ a ∈ Finset.univ.erase a0, (lam a - 1) ^ 2) - 2 * c * (∑ a ∈ Finset.univ.erase a0, (lam a - 1)) +
-            (∑ _a ∈ Finset.univ.erase a0, (1 : ℝ)) * c ^ 2 := by
-        have ht : ∀ a : Fin D, (lam a - 1 - c) ^ 2 = (lam a - 1) ^ 2 - 2 * c * (lam a - 1) + c ^ 2 * 1 :=
+            ∑ _a ∈ Finset.univ.erase a0, c ^ 2 := by
+        have ht : ∀ a : Fin D, (lam a - 1 - c) ^ 2 = (lam a - 1) ^ 2 - 2 * c * (lam a - 1) + c ^ 2 :=
           fun a => by ring
         rw [Finset.sum_congr rfl (fun a _ => ht a), Finset.sum_add_distrib, Finset.sum_sub_distrib,
-          ← Finset.mul_sum, ← Finset.sum_mul]
-      have h1'' : ∑ _a ∈ Finset.univ.erase a0, (1 : ℝ) = (D : ℝ) - 1 := by
-        rw [Finset.sum_const, nsmul_eq_mul, mul_one, Finset.card_erase_of_mem (Finset.mem_univ a0),
+          ← Finset.mul_sum]
+      have h1'' : ∑ _a ∈ Finset.univ.erase a0, c ^ 2 = ((D : ℝ) - 1) * c ^ 2 := by
+        rw [Finset.sum_const, nsmul_eq_mul, Finset.card_erase_of_mem (Finset.mem_univ a0),
           Finset.card_univ, Fintype.card_fin, Nat.cast_sub (by omega : 1 ≤ D), Nat.cast_one]
       rw [hexp, hsum_rest, h1''] at hnn
       have hmul := mul_le_mul_of_nonneg_left hnn hDm1.le
@@ -4933,9 +4933,10 @@ lemma lh5_group_embed {n D : ℕ} (I : Finset (Fin n)) (dG off : ℕ)
               (e.symm k.1).2⟩⟩
           left_inv := fun j => by
             dsimp
-            exact Subtype.ext (congr_arg Subtype.val
-              (e.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩))
-          right_inv := fun k => by dsimp; exact Subtype.ext (e.apply_symm_apply k.1) }
+            apply Subtype.ext
+            exact congr_arg Subtype.val
+              (e.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩)
+          right_inv := fun k => by dsimp; apply Subtype.ext; exact e.apply_symm_apply k.1 }
         _ _ (fun j => ?_)
       have hjI : j.1 ∈ I := (Finset.mem_erase.mp j.2).2
       dsimp [vI, tI, WI]
@@ -5193,12 +5194,13 @@ private lemma lh5_case_U_ge_1 {n D : ℕ}
                   (eH.symm y.1).2⟩⟩
               left_inv := fun j => by
                 dsimp
-                exact Subtype.ext (congr_arg Subtype.val
-                  (eH.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩))
-              right_inv := fun y => by dsimp; exact Subtype.ext (eH.apply_symm_apply y.1) }
+                apply Subtype.ext
+                exact congr_arg Subtype.val
+                  (eH.symm_apply_apply ⟨j.1, (Finset.mem_erase.mp j.2).2⟩)
+              right_inv := fun y => by dsimp; apply Subtype.ext; exact eH.apply_symm_apply y.1 }
             _ _ (fun j => ?_)
           have hjH : j.1 ∈ H := (Finset.mem_erase.mp j.2).2
-          dsimp [v]; rw [dite_eq_left hjH, dite_eq_left hi, dotVec_embedBlock_same]; simp [eH.symm_apply_apply]
+          dsimp [v]; rw [dite_eq_left hjH, dite_eq_left hi, dotVec_embedBlock_same]
         rw [hgram_i] at hle_R2
         linarith only [hle_R2, hR2_bound]
       · have hiAc : i ∈ Ac := (Finset.mem_union.mp (hH_union ▸ Finset.mem_univ i)).resolve_left hi
@@ -5526,7 +5528,7 @@ private lemma lh5_case_bridge {n D : ℕ} (hD : 1 ≤ D) (hDn : D < n)
     have h1 : (W i + l) ≠ 0 := (add_pos (hW0 i) hl).ne'
     have h2 : (W i + 4 * l) ≠ 0 := (by linarith [hW0 i] : 0 < W i + 4 * l).ne'
     have h43 : 4 - 3 * (W i / (W i + l)) = (W i + 4 * l) / (W i + l) := by
-      rw [eq_div_iff h1, sub_mul, div_mul_cancel₀ _ h1]; ring
+      rw [eq_div_iff h1, sub_mul, mul_assoc, div_mul_cancel₀ _ h1]; ring
     rw [h43]
     have hL : W i / (W i + l) - W i / (W i + 4 * l) = 3 * W i * l / ((W i + l) * (W i + 4 * l)) := by
       rw [div_sub_div _ _ h1 h2]; ring
@@ -5549,7 +5551,7 @@ private lemma lh5_case_bridge {n D : ℕ} (hD : 1 ≤ D) (hDn : D < n)
         _ = 3 * W i * l / ((W i + l) * (W i + 4 * l)) * ((W i + l) * (W i + 4 * l)) * (W i + 4 * l) := by
             rw [hc3]
         _ = 3 * W i * l / ((W i + l) * (W i + 4 * l)) * (((W i + 4 * l) / (W i + l)) * (W i + l)) *
-              ((W i + l) * (W i + 4 * l)) := by rw [hc4]
+              ((W i + l) * (W i + 4 * l)) := by rw [hc4]; ring
         _ = 3 * W i * l / ((W i + l) * (W i + 4 * l)) * ((W i + 4 * l) / (W i + l)) *
               ((W i + l) * (W i + l) * (W i + 4 * l)) := by ring
     rw [hL, hR']
@@ -5778,9 +5780,11 @@ private lemma lh5_case_bridge {n D : ℕ} (hD : 1 ≤ D) (hDn : D < n)
       · simp only [ite_true, one_mul]
         dsimp [vBridge]
         have hk_m : (eH ⟨j, hi⟩).1 < m := (eH ⟨j, hi⟩).2
-        have h_eq : (eH.symm ⟨(eH ⟨j, hi⟩).1, hk_m⟩).1 = j :=
-          congr_arg Subtype.val (eH.symm_apply_apply ⟨j, hi⟩)
-        rw [dif_pos hk_m, h_eq]
+        split_ifs with h_lt
+        · have h_eq : (eH.symm ⟨(eH ⟨j, hi⟩).1, h_lt⟩).1 = j :=
+            congr_arg Subtype.val (eH.symm_apply_apply ⟨j, hi⟩)
+          rw [h_eq]
+        · exact absurd hk_m h_lt
       · intro k _ hk
         have hk' : k.1 ≠ (eH ⟨j, hi⟩).1 := fun h => hk (Fin.ext h)
         simp [hk']

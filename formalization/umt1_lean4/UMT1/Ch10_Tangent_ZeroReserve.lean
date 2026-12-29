@@ -1750,23 +1750,27 @@ private lemma qc4a_ratio_and_dual
       field_simp [h1mz.ne', h1mm.ne']
     rw [hdiv_eq, div_le_iff₀ h1mm]
     have hm_ub_2m : m + z ≤ 2 * (0.801 : ℝ) := by linarith only [hzm, hm_lt_0801]
-    have hξ_bound : ξ ≤ 9 / 20 * e ^ 2 := by
-      have h1 : 3 * e ^ 2 * β / 4 ≤ 3 * e ^ 2 * (3 / 5 : ℝ) / 4 := by
-        have hm := mul_le_mul_of_nonneg_left hβ_ub (mul_nonneg (by norm_num) (sq_nonneg e))
+    have hβ_le_073 : β ≤ 0.73 := by linarith only [hz_lo, hzm, hm_lt_0801]
+    have hξ_bound : ξ ≤ 3 * (0.73 : ℝ) / 4 * e ^ 2 := by
+      have h1 : 3 * e ^ 2 * β / 4 ≤ 3 * e ^ 2 * (0.73 : ℝ) / 4 := by
+        have hm := mul_le_mul_of_nonneg_left hβ_le_073 (mul_nonneg (by norm_num) (sq_nonneg e))
         have hid1 : (3 * e ^ 2) * β / 4 = 3 * e ^ 2 * β / 4 := by ring
-        have hid2 : (3 * e ^ 2) * (3 / 5 : ℝ) / 4 = 3 * e ^ 2 * (3 / 5 : ℝ) / 4 := by ring
+        have hid2 : (3 * e ^ 2) * (0.73 : ℝ) / 4 = 3 * e ^ 2 * (0.73 : ℝ) / 4 := by ring
         linarith only [hm, hid1, hid2]
-      have hid3 : 3 * e ^ 2 * (3 / 5 : ℝ) / 4 = 9 / 20 * e ^ 2 := by ring
+      have hid3 : 3 * e ^ 2 * (0.73 : ℝ) / 4 = 3 * (0.73 : ℝ) / 4 * e ^ 2 := by ring
       linarith only [hξ_e2, h1, hid3]
-    have hmzξ : (m + z) * ξ ≤ (2 * (0.801 : ℝ)) * (9 / 20 * e ^ 2) :=
+    have hmzξ : (m + z) * ξ ≤ (2 * (0.801 : ℝ)) * (3 * (0.73 : ℝ) / 4 * e ^ 2) :=
       mul_le_mul hm_ub_2m hξ_bound hξ_pos.le (by norm_num)
-    have hcoef : (2 * (0.801 : ℝ)) * (9 / 20 * e ^ 2) ≤ 3 * (1 - (0.801 : ℝ) ^ 2) * e ^ 2 := by
+    have hcoef : (2 * (0.801 : ℝ)) * (3 * (0.73 : ℝ) / 4 * e ^ 2) ≤ 3 * (1 - (0.801 : ℝ) ^ 2) * e ^ 2 := by
       have he2_nn : 0 ≤ e ^ 2 := sq_nonneg e
-      have hnum := mul_le_mul_of_nonneg_right (by norm_num : (2 * (0.801 : ℝ)) * (9 / 20) ≤ 3 * (1 - (0.801 : ℝ) ^ 2)) he2_nn
-      have hid1 : ((2 * (0.801 : ℝ)) * (9 / 20)) * e ^ 2 = (2 * (0.801 : ℝ)) * (9 / 20 * e ^ 2) := by ring
+      have hnum := mul_le_mul_of_nonneg_right
+        (by norm_num : (2 * (0.801 : ℝ)) * (3 * (0.73 : ℝ) / 4) ≤ 3 * (1 - (0.801 : ℝ) ^ 2)) he2_nn
+      have hid1 : ((2 * (0.801 : ℝ)) * (3 * (0.73 : ℝ) / 4)) * e ^ 2 =
+          (2 * (0.801 : ℝ)) * (3 * (0.73 : ℝ) / 4 * e ^ 2) := by ring
       linarith only [hnum, hid1]
     have h3em : 3 * (1 - (0.801 : ℝ) ^ 2) * e ^ 2 ≤ 3 * (1 - m ^ 2) * e ^ 2 := by
-      have hm := mul_le_mul_of_nonneg_right (by linarith only [hm2]) (sq_nonneg e)
+      have hm := mul_le_mul_of_nonneg_right
+        (by linarith only [hm2] : 3 * (1 - (0.801 : ℝ) ^ 2) ≤ 3 * (1 - m ^ 2)) (sq_nonneg e)
       linarith only [hm]
     have hid_l : m ^ 2 - z ^ 2 = (m + z) * ξ := by dsimp [ξ]; ring
     have hid_r : (1 + 3 * e ^ 2) * (1 - m ^ 2) = (1 - m ^ 2) + 3 * (1 - m ^ 2) * e ^ 2 := by ring
@@ -1787,7 +1791,7 @@ private lemma qc4a_ratio_and_dual
       linarith only [hm, hid]
     have hdiv := div_le_div_of_nonneg_right hlo1 hmain_pos.le
     have heq : (v * (phiCapSecondDeriv z / 2) * ξ ^ 2) / main = (v / qcW) * (ξ * D / d) ^ 2 := by
-      dsimp [main]; field_simp [hW_pos.ne', hphi2_z_pos.ne', hd_pos.ne', hD_pos.ne']; ring
+      dsimp [main]; field_simp [hW_pos.ne', hphi2_z_pos.ne', hd_pos.ne', hD_pos.ne']
     linarith only [hdiv, heq]
   have hid_main_hi : R_add / main ≤ (v / qcW) * (phiCapSecondDeriv m / phiCapSecondDeriv z) * (ξ * D / d) ^ 2 := by
     have hhi1 : R_add ≤ v * (phiCapSecondDeriv m / 2) * ξ ^ 2 := by
@@ -1799,12 +1803,12 @@ private lemma qc4a_ratio_and_dual
     have hdiv := div_le_div_of_nonneg_right hhi1 hmain_pos.le
     have heq : (v * (phiCapSecondDeriv m / 2) * ξ ^ 2) / main =
         (v / qcW) * (phiCapSecondDeriv m / phiCapSecondDeriv z) * (ξ * D / d) ^ 2 := by
-      dsimp [main]; field_simp [hW_pos.ne', hphi2_z_pos.ne', hd_pos.ne', hD_pos.ne']; ring
+      dsimp [main]; field_simp [hW_pos.ne', hphi2_z_pos.ne', hd_pos.ne', hD_pos.ne']
     linarith only [hdiv, heq]
   have h1e4 : 1 - e / 4 ≤ (v / qcW) * (ξ * D / d) ^ 2 := by
     have hsq : (1 - e / 16) ^ 2 ≤ (ξ * D / d) ^ 2 := pow_le_pow_left₀ (by linarith only [he_ub]) hbracket_lo 2
     have hprod : (1 - 2 * e ^ 2) * (1 - e / 16) ^ 2 ≤ (v / qcW) * (ξ * D / d) ^ 2 :=
-      mul_le_mul hvw_lo hsq (sq_nonneg _) (by linarith only [he2_ub])
+      mul_le_mul hvw_lo hsq (sq_nonneg _) (by linarith only [hvw_lo, he2_ub])
     have he3_le_e : e ^ 3 ≤ e := by
       rw [pow_succ]; exact mul_le_of_le_one_left he_pos.le (by linarith only [he2_ub])
     have he2_nn : 0 ≤ e ^ 2 := sq_nonneg e
@@ -2319,8 +2323,6 @@ theorem qc3b_sqrt_s_contact_bound
             2 * (dist.prob ω * (max 0 ((if Ac ω = false then m ω else 0) - lam)) ^ 2) := fun ω => by ring
       dsimp [E_2]
       simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
-      dsimp [diff]
-      rfl
     linarith
   exact ⟨ha_le, hdiff_lo, hdiff_cs, hg_le, hv_rad⟩
 

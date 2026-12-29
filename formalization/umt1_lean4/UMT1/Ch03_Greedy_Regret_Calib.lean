@@ -497,13 +497,13 @@ lemma QR.beq_eq (x y : QR) : x.beq y = decide (x.toRat = y.toRat) := by
 @[simp] lemma QR.min_toRat (x y : QR) : (x.min y).toRat = Min.min x.toRat y.toRat := by
   unfold QR.min; rw [QR.ble_eq]
   by_cases h : x.toRat ≤ y.toRat
-  · simp [h, min_eq_left h]
+  · simp [h]
   · simp [h, min_eq_right (le_of_not_ge h)]
 
 @[simp] lemma QR.max_toRat (x y : QR) : (x.max y).toRat = Max.max x.toRat y.toRat := by
   unfold QR.max; rw [QR.ble_eq]
   by_cases h : x.toRat ≤ y.toRat
-  · simp [h, max_eq_right h]
+  · simp [h]
   · simp [h, max_eq_left (le_of_not_ge h)]
 
 def qrAtanh2Sum (r : QR) : ℕ → QR
@@ -5424,7 +5424,7 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
             ≤ W.w1 z * (1 + sgn * eta * rem z + (sgn * eta * rem z) ^ 2 * Real.exp |sgn * eta * rem z|) :=
               mul_le_mul_of_nonneg_left h1 hw1
           _ ≤ W.w1 z * (1 + sgn * eta * rem z + eta ^ 2 * (64 * Real.exp (|rem z| / 2))) :=
-              mul_le_mul_of_nonneg_left (by linarith) hw1
+              mul_le_mul_of_nonneg_left (by linarith only [h2]) hw1
           _ = W.w1 z + sgn * eta * (W.w1 z * rem z) +
                 64 * eta ^ 2 * (W.w1 z * Real.exp (|rem z| / 2)) := by ring
       calc
@@ -5439,7 +5439,7 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
             rw [W.w1_sum]
             have hmul_exp : 64 * eta ^ 2 * ∑ z : Fin m, W.w1 z * Real.exp (|rem z| / 2) ≤ 64 * eta ^ 2 * 4 :=
               mul_le_mul_of_nonneg_left hrem_exp (by positivity)
-            linarith
+            linarith only [hmul_exp]
         _ = 1 + sgn * eta * ∑ z : Fin m, W.w1 z * rem z + 256 * eta ^ 2 := by ring
     have hZ_pos : 0 < ∑ z : Fin m, W.w1 z * Real.exp (sgn * eta * rem z) := by
       have hexp_pos : ∀ z : Fin m, 0 < Real.exp (sgn * eta * rem z) := fun _ => Real.exp_pos _
@@ -5464,7 +5464,7 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
       simp only [sub_mul, umt_sum_sub_distrib]; ring
     change ∑ z : Fin m, V.w1 z * (sgn * eta * rem z) ≤
       klDiv V.w1 W.w1 + Real.log (∑ z : Fin m, W.w1 z * Real.exp (sgn * eta * rem z)) at hdv
-    linarith
+    linarith only [hdv, hlog, h_mgf_le, hid_v, hid_vw]
   have h1 := hdir 1 (Or.inl rfl)
   have h2 := hdir (-1) (Or.inr rfl)
   have habs : |eta| * |∑ z : Fin m, (V.w1 z - W.w1 z) * rem z| ≤
@@ -5473,9 +5473,9 @@ lemma gr3_exp_moment_remainder_bound {m : ℕ} (V W : BinChannel m) (c_i p x eta
     rw [hsq]
     rcases le_or_gt 0 eta with heta_nn | heta_neg
     · rw [abs_of_nonneg heta_nn, abs_le]
-      constructor <;> linarith
+      constructor <;> linarith only [h1, h2]
     · rw [abs_of_neg heta_neg, abs_le]
-      constructor <;> linarith
+      constructor <;> linarith only [h1, h2]
   have habs_pos : 0 < |eta| := abs_pos.mpr heta_ne
   have hmul := mul_le_mul_of_nonneg_left habs (one_div_pos.mpr habs_pos).le
   have hid1 : 1 / |eta| * (|eta| * |∑ z : Fin m, (V.w1 z - W.w1 z) * rem z|) =
@@ -5745,7 +5745,7 @@ theorem gr3_exchange_stability_at_three_fourths {m : ℕ}
               W.w1 z + sgn * eta_X * (W.w1 z * X_i z) +
                 eta_X ^ 2 * (W.w1 z * (X_i z) ^ 2) := by
           intro z
-          have hZm := grZ_mem_Icc W z
+          have hZm := grZ_mem_Icc W (p := p) z
           have hdiff_abs : |min (grZ W p z) t - c_i * grZ W p z| ≤ 1 := by
             have hmin_ge : 0 ≤ min (grZ W p z) t := le_min hZm.1 ht0
             have hmin_le : min (grZ W p z) t ≤ 1 := le_trans (min_le_left _ _) hZm.2
@@ -5826,7 +5826,7 @@ theorem gr3_exchange_stability_at_three_fourths {m : ℕ}
           dsimp [X_i]; ring
         have hid_x : x * (eta_X * ∑ z : Fin m, W.w1 z * (X_i z) ^ 2) =
             e0 * x * ((∑ z : Fin m, W.w1 z * (min (grZ W p z) t - c_i * grZ W p z) ^ 2) * L0) := by
-          rw [hsum_eq]; dsimp [eta_X]; field_simp [hL0_pos.ne']; ring
+          rw [hsum_eq]; dsimp [eta_X]; field_simp [hL0_pos.ne']
         rw [hid_x]
         have h1 : x * ((∑ z : Fin m, W.w1 z * (min (grZ W p z) t - c_i * grZ W p z) ^ 2) * L0) ≤
             x * (R_sq * (D_star / x)) := mul_le_mul_of_nonneg_left hR_sq hx_pos.le
@@ -5850,14 +5850,16 @@ theorem gr3_exchange_stability_at_three_fourths {m : ℕ}
       have hkl_term : x * ((1 / eta_X) * klDiv V.w1 W.w1) ≤
           (10 / e0) * (1 + L_b) * (x * klDiv V.w1 W.w1) := by
         have hid_kl : x * ((1 / eta_X) * klDiv V.w1 W.w1) = (L0 / e0) * (x * klDiv V.w1 W.w1) := by
-          dsimp [eta_X]; field_simp [he0_pos.ne', hL0_pos.ne']; ring
+          dsimp [eta_X]; field_simp [he0_pos.ne', hL0_pos.ne']
         rw [hid_kl]
         have hcoef : L0 / e0 ≤ (10 / e0) * (1 + L_b) := by
           have hidc : (10 / e0) * (1 + L_b) = (10 * (1 + L_b)) / e0 := by ring
           rw [hidc]
           exact div_le_div_of_nonneg_right hL0_bound he0_pos.le
         exact mul_le_mul_of_nonneg_right hcoef (mul_nonneg hx_pos.le hklVW1_nn)
-      nlinarith [hx_pos]
+      have hx_le := mul_le_mul_of_nonneg_left hdiv hx_pos.le
+      rw [mul_left_comm x (1 / eta_X), hid1, hid2, mul_add] at hx_le
+      exact hx_le.trans (add_le_add hvar_term hkl_term)
     have hs1_split : ∑ z : Fin m, (V.w1 z - W.w1 z) *
           (if W.w1 z = 0 then 0 else Real.log (W.w1 z / W.mix x z) - c_i * Real.log (W.w1 z / W.mix p z)) =
         ∑ z : Fin m, (V.w1 z - W.w1 z) * X_i z + ∑ z : Fin m, (V.w1 z - W.w1 z) * rem z := by
@@ -5874,8 +5876,9 @@ theorem gr3_exchange_stability_at_three_fourths {m : ℕ}
         (2 * eps / 3) * D_star + (1 / eta_rem + 10 / e0) * (1 + L_b) * (x * klDiv V.w1 W.w1) := by
       have htri := abs_add_le (∑ z : Fin m, (V.w1 z - W.w1 z) * X_i z) (∑ z : Fin m, (V.w1 z - W.w1 z) * rem z)
       rw [hs1_split]
-      have _ := mul_le_mul_of_nonneg_left htri hx_pos.le
-      nlinarith
+      have hmul := mul_le_mul_of_nonneg_left htri hx_pos.le
+      rw [mul_add] at hmul
+      linarith only [hmul, hrem_x, hX_bound]
     set C_eps := max C0 (1 / eta_rem + 10 / e0)
     have hC_pos : 0 < C_eps := lt_of_lt_of_le hC0_pos (le_max_left _ _)
     refine ⟨C_eps, hC_pos, ?_⟩
@@ -6011,7 +6014,6 @@ theorem gr4_distinct_address_barrier {kA mG mC : ℕ}
           x a * ∑ z : Fin mG, ((V_G a).w1 z - W_G.w1 z) *
             (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix p z))) := by
       intro a
-      unfold gr3_scoreTerm
       have h0 : (∑ z : Fin mG, ((V_G a).w0 z - W_G.w0 z) *
             (if W_G.w0 z = 0 then 0 else Real.log (W_G.w0 z / W_G.mix (x a) z) -
               0 * Real.log (W_G.w0 z / W_G.mix (x a) z))) -
@@ -6044,7 +6046,8 @@ theorem gr4_distinct_address_barrier {kA mG mC : ℕ}
               0 * Real.log (W_G.w1 z / W_G.mix (x a) z))) -
             (∑ z : Fin mG, ((V_G a).w1 z - W_G.w1 z) *
             (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix (x a) z) -
-              (1 / 2 : ℝ) * Real.log (W_G.w1 z / W_G.mix p z)))) := by ring
+              (1 / 2 : ℝ) * Real.log (W_G.w1 z / W_G.mix p z)))) := by
+        unfold gr3_scoreTerm; ring
       rw [hid, h0, h1]; ring
     have h_pull : ∀ a : Fin kA, pa a * (gr3_scoreTerm W_G (V_G a) 0 (x a) (x a) -
         gr3_scoreTerm W_G (V_G a) (1 / 2) p (x a)) =
@@ -6060,8 +6063,9 @@ theorem gr4_distinct_address_barrier {kA mG mC : ℕ}
           (if W_G.w0 z = 0 then 0 else Real.log (W_G.w0 z / W_G.mix p z))) =
           ∑ z : Fin mG, (∑ a : Fin kA, pa a * (1 - x a) * ((V_G a).w0 z - W_G.w0 z)) *
             (if W_G.w0 z = 0 then 0 else Real.log (W_G.w0 z / W_G.mix p z)) := by
+        simp_rw [Finset.mul_sum]
         rw [Finset.sum_comm]
-        simp only [Finset.mul_sum, Finset.sum_mul]
+        simp_rw [Finset.sum_mul]
         refine Finset.sum_congr rfl (fun z _ => Finset.sum_congr rfl (fun a _ => by ring))
       rw [hswap]
       refine Finset.sum_eq_zero (fun z _ => ?_)
@@ -6083,8 +6087,9 @@ theorem gr4_distinct_address_barrier {kA mG mC : ℕ}
           (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix p z))) =
           ∑ z : Fin mG, (∑ a : Fin kA, pa a * x a * ((V_G a).w1 z - W_G.w1 z)) *
             (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix p z)) := by
+        simp_rw [Finset.mul_sum]
         rw [Finset.sum_comm]
-        simp only [Finset.mul_sum, Finset.sum_mul]
+        simp_rw [Finset.sum_mul]
         refine Finset.sum_congr rfl (fun z _ => Finset.sum_congr rfl (fun a _ => by ring))
       rw [hswap]
       refine Finset.sum_eq_zero (fun z _ => ?_)
@@ -6095,7 +6100,16 @@ theorem gr4_distinct_address_barrier {kA mG mC : ℕ}
           refine Finset.sum_congr rfl (fun a _ => by ring)
         rw [hsp, hmarg1 z, hx_mean, sub_self]
       rw [hinner, zero_mul]
-    rw [Finset.sum_add_distrib, h0_zero, h1_zero, add_zero, mul_zero]
+    have h_dist : ∀ a : Fin kA, pa a * ((1 - x a) * ∑ z : Fin mG, ((V_G a).w0 z - W_G.w0 z) *
+          (if W_G.w0 z = 0 then 0 else Real.log (W_G.w0 z / W_G.mix p z)) +
+        x a * ∑ z : Fin mG, ((V_G a).w1 z - W_G.w1 z) *
+          (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix p z))) =
+        pa a * ((1 - x a) * ∑ z : Fin mG, ((V_G a).w0 z - W_G.w0 z) *
+          (if W_G.w0 z = 0 then 0 else Real.log (W_G.w0 z / W_G.mix p z))) +
+        pa a * (x a * ∑ z : Fin mG, ((V_G a).w1 z - W_G.w1 z) *
+          (if W_G.w1 z = 0 then 0 else Real.log (W_G.w1 z / W_G.mix p z))) := fun a => mul_add _ _ _
+    simp_rw [h_dist, Finset.sum_add_distrib]
+    rw [h0_zero, h1_zero, add_zero, mul_zero]
   have hC_score_eq : ∀ a, gr3_scoreTerm (W_C a) (V_C a) 0 (x a) (x a) =
       gr3_scoreTerm (W_C a) (V_C a) 0 p (x a) := fun a => by
     unfold gr3_scoreTerm; simp only [zero_mul, sub_zero]
@@ -6240,8 +6254,8 @@ noncomputable def gr4a_decoyTotal (k : ℕ) (p : ℝ) : ℝ :=
 noncomputable def gr4a_testChannel (s : ℝ) (hs : 1 ≤ s) : BinChannel 2 where
   w0 := ![1 - 1 / s, 1 / s]
   w1 := ![0, 1]
-  w0_nonneg := umt_forall_fin_two ⟨by simp; rw [sub_nonneg, div_le_one (by linarith)]; exact hs,
-    by simp; positivity⟩
+  w0_nonneg := umt_forall_fin_two ⟨sub_nonneg.mpr ((div_le_one (by linarith : 0 < s)).mpr hs),
+    by dsimp; positivity⟩
   w1_nonneg := umt_forall_fin_two ⟨by simp, by simp⟩
   w0_sum := by rw [Fin.sum_univ_two]; dsimp; ring
   w1_sum := by rw [Fin.sum_univ_two]; dsimp; norm_num
@@ -6420,12 +6434,12 @@ noncomputable def gr4a_decoyChannel (k : ℕ) (hk : 2 ≤ k) : BinChannel 3 wher
     have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (by omega)
     have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast (by omega : 1 ≤ k)
     exact umt_forall_fin_three
-      ⟨by simp; positivity, by simp, by simp; rw [sub_nonneg, div_le_one hk_pos]; exact hk1⟩
+      ⟨by dsimp; positivity, by simp, sub_nonneg.mpr ((div_le_one hk_pos).mpr hk1)⟩
   w1_nonneg := by
     have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (by omega)
     have hk1 : (1 : ℝ) ≤ k := by exact_mod_cast (by omega : 1 ≤ k)
     exact umt_forall_fin_three
-      ⟨by simp, by simp; positivity, by simp; rw [sub_nonneg, div_le_one hk_pos]; exact hk1⟩
+      ⟨by simp, by dsimp; positivity, sub_nonneg.mpr ((div_le_one hk_pos).mpr hk1)⟩
   w0_sum := by rw [Fin.sum_univ_three]; dsimp; ring
   w1_sum := by rw [Fin.sum_univ_three]; dsimp; ring
 
@@ -6493,7 +6507,7 @@ lemma gr4a_test_strict_lt_decoy {k : ℕ} (hk : 2 ≤ k) {s : ℝ} (hs : 1 < s) 
       exact ((Real.hasDerivAt_log ht_pos.ne').sub (hasDerivAt_grF ht_pos)).hasDerivWithinAt
     · intro t ht
       have ht_pos : 0 < t := lt_of_lt_of_le hsk1_pos (interior_subset ht).1
-      exact sub_pos.mpr (grL_fn_lt_inv ht_pos)
+      exact sub_pos.mpr (by simpa [one_div] using grL_fn_lt_inv ht_pos)
   have hdiff := hg_mono ⟨le_rfl, hlt_pow.le⟩ ⟨hlt_pow.le, le_rfl⟩ hlt_pow
   have hlog_pow : Real.log (s ^ k) - Real.log (s ^ (k - 1)) = Real.log (s ^ k) / (k : ℝ) := by
     rw [Real.log_pow, Real.log_pow]
@@ -6726,11 +6740,8 @@ theorem gr1_sharp_two_read_three_fourths_factor :
           refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun t : ℝ => -(Real.log t + 1)) (convex_Icc p d0) hcont ?_ ?_
           · intro t ht
             have ht_pos : 0 < t := lt_of_lt_of_le hp0 (interior_subset ht).1
-            have hd' := ((hasDerivAt_id' t).fun_mul (Real.hasDerivAt_log ht_pos.ne')).neg.congr_deriv
-              (by field_simp [ht_pos.ne']; ring)
-            have hf_eq : (fun w : ℝ => -(w * Real.log w)) = (fun w : ℝ => -w * Real.log w) :=
-              funext (fun w => by ring)
-            exact (hf_eq ▸ hd').hasDerivWithinAt
+            exact (((hasDerivAt_id' t).fun_neg.fun_mul (Real.hasDerivAt_log ht_pos.ne')).congr_deriv
+              (by rw [neg_mul, one_mul, mul_inv_cancel₀ ht_pos.ne']; ring)).hasDerivWithinAt
           · intro t ht
             have ht_int : t ∈ Set.Ioo p d0 := by simpa [interior_Icc] using ht
             have ht_pos : 0 < t := lt_trans hp0 ht_int.1
@@ -7240,7 +7251,7 @@ lemma gr5_intervals_certified :
     exact hcert2
 
 lemma gr5_chainGo_cover : ∀ (l : List (ℚ × ℚ × ℚ × ℚ)) (prev : ℚ) (p : ℝ),
-    gr5ChainGo prev l = true → (prev : ℝ) ≤ p → p ≤ (1 / 2 : ℝ) →
+    gr5ChainGo prev l = true → (prev : ℝ) < p → p ≤ (1 / 2 : ℝ) →
     ∃ iv ∈ l, (iv.1 : ℝ) ≤ p ∧ p ≤ (iv.2.1 : ℝ) := by
   intro l
   induction l with
@@ -7256,7 +7267,7 @@ lemma gr5_chainGo_cover : ∀ (l : List (ℚ × ℚ × ℚ × ℚ)) (prev : ℚ)
       have hzr : (z.1 : ℝ) = (prev : ℝ) := by exact_mod_cast hz1
       rcases le_or_gt p (z.2.1 : ℝ) with hle | hgt
       · exact ⟨z, by simp, by linarith, hle⟩
-      · rcases ih z.2.1 p hrest hgt.le hp_hi with ⟨iv, hiv, h1, h2⟩
+      · rcases ih z.2.1 p hrest hgt hp_hi with ⟨iv, hiv, h1, h2⟩
         exact ⟨iv, by simp [hiv], h1, h2⟩
 
 lemma gr5_intervals_cover {p : ℝ} (hp0 : (1 / 512 : ℝ) ≤ p) (hp1 : p ≤ (1 / 2 : ℝ)) :
@@ -7276,7 +7287,7 @@ lemma gr5_intervals_cover {p : ℝ} (hp0 : (1 / 512 : ℝ) ≤ p) (hp1 : p ≤ (
         have hx1 : (x.1 : ℝ) = (1 / 512 : ℝ) := by rw [hch.1.1]; norm_num
         rcases le_or_gt p (x.2.1 : ℝ) with hle | hgt
         · exact ⟨x, by simp, by linarith, hle⟩
-        · rcases gr5_chainGo_cover xs x.2.1 p hch.2 hgt.le hp1 with ⟨iv, hiv, h1, h2⟩
+        · rcases gr5_chainGo_cover xs x.2.1 p hch.2 hgt hp1 with ⟨iv, hiv, h1, h2⟩
           exact ⟨iv, by simp [hiv], h1, h2⟩
   rcases hcover with ⟨iv, hiv, h1, h2⟩
   have hok : gr5IntervalOK iv.1 iv.2.1 iv.2.2.1 iv.2.2.2 = true := by
@@ -7427,7 +7438,7 @@ lemma gr5_b_deriv_bounds {p : ℝ} (hp0 : 0 < p) (hp12 : p ≤ 1 / 2) :
         have d1 := (hasDerivAt_pow 2 t).fun_add hid_t
         have d2 : HasDerivAt (fun w : ℝ => Real.log (1 - w)) (-1 / (1 - t)) t :=
           ((hasDerivAt_id' t).const_sub 1).log h1t.ne'
-        exact ((d1.fun_add d2).congr_deriv (by simp; ring)).hasDerivWithinAt
+        exact ((d1.fun_add d2).congr_deriv (by simp)).hasDerivWithinAt
       · intro t ht
         have ht_int : t ∈ Set.Ioo 0 p := by simpa [interior_Icc] using ht
         have h1t : 0 < 1 - t := by linarith [ht_int.2, hp1]
@@ -7449,7 +7460,7 @@ lemma gr5_b_deriv_bounds {p : ℝ} (hp0 : 0 < p) (hp12 : p ≤ 1 / 2) :
     let h2 : ℝ → ℝ := fun t => -t ^ 2 / (1 - t) - 2 * (t + Real.log (1 - t))
     have hh2_anti : AntitoneOn h2 (Set.Icc 0 p) := by
       refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun t : ℝ => (-2 * t * (1 - t) - t ^ 2) / (1 - t) ^ 2 - (-2 * t / (1 - t))) (convex_Icc 0 p) ?_ ?_ ?_
-      · refine (ContinuousOn.div (continuousOn_pow (R := ℝ) 2).neg
+      · refine (ContinuousOn.div (continuousOn_pow 2).neg
             (continuous_const.sub continuous_id).continuousOn
             (fun t ht => (by linarith [ht.2, hp1] : 0 < 1 - t).ne')).sub
           (continuousOn_const.mul (continuousOn_id.add (ContinuousOn.log
@@ -7463,7 +7474,7 @@ lemma gr5_b_deriv_bounds {p : ℝ} (hp0 : 0 < p) (hp12 : p ≤ 1 / 2) :
           have dn := (hasDerivAt_pow 2 t).neg
           have dd : HasDerivAt (fun w : ℝ => 1 - w) (-1) t :=
             ((hasDerivAt_id' t).const_sub 1).congr_deriv (by ring)
-          exact (dn.fun_div dd h1t.ne').congr_deriv (by dsimp; field_simp [h1t.ne']; ring)
+          exact (dn.fun_div dd h1t.ne').congr_deriv (by dsimp; field_simp [h1t.ne'])
         have d_log : HasDerivAt (fun w : ℝ => 2 * (w + Real.log (1 - w))) (-2 * t / (1 - t)) t := by
           have dl : HasDerivAt (fun w : ℝ => Real.log (1 - w)) (-1 / (1 - t)) t :=
             ((hasDerivAt_id' t).const_sub 1).log h1t.ne'
@@ -7528,7 +7539,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
   have hq1_spec := ratLogBin_spec (q := 1 - p1) (by linarith) 6
   have ha_mono : ∀ {t : ℝ}, (p0 : ℝ) ≤ t → t ≤ (p1 : ℝ) →
       (ratLogBinLo (1 / p1) 6 : ℝ) ≤ Real.log (1 / t) ∧
-        Real.log (1 / t) ≤ (ratLogBinHi (1 / p0) 6 : ℝ) := fun ht0 ht1 => by
+        Real.log (1 / t) ≤ (ratLogBinHi (1 / p0) 6 : ℝ) := fun {t} ht0 ht1 => by
     have ht_pos : 0 < t := lt_of_lt_of_le hp0_pos ht0
     have hl1 : Real.log ((1 / p1 : ℚ) : ℝ) ≤ Real.log (1 / t) := by
       push_cast; exact Real.log_le_log (one_div_pos.mpr (lt_trans hp0_pos hp01)) (one_div_le_one_div_of_le ht_pos ht1)
@@ -7555,7 +7566,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
         (fun t ht => (one_div_pos.mpr (lt_of_lt_of_le hp0_pos ht.1)).ne')
     have hz_cont : ContinuousOn zfn (Set.Icc (p0 : ℝ) (p1 : ℝ)) :=
       (continuous_const.add (continuous_const.mul (continuous_id.sub continuous_const))).continuousOn
-    refine hz_cont.add (ContinuousOn.div (ContinuousOn.exp (((continuousOn_const.sub hz_cont).mul ha_cont).sub
+    refine hz_cont.add (ContinuousOn.div (Real.continuous_exp.comp_continuousOn (((continuousOn_const.sub hz_cont).mul ha_cont).sub
       continuousOn_const)) ha_cont (fun t ht => (lt_of_lt_of_le ha1_pos (ha_mono ht.1 ht.2).1).ne'))
   have hf1_deriv : ∀ t ∈ Set.Ioo (p0 : ℝ) (p1 : ℝ), HasDerivAt f1 (f1' t) t ∧ HasDerivAt f1' (f1'' t) t := by
     intro t ht
@@ -7579,8 +7590,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
       have d1 : HasDerivAt (fun w : ℝ => -k_r * a_fn w) (k_r / t) t :=
         (da.const_mul (-k_r)).congr_deriv (by ring)
       have d2 : HasDerivAt (fun w : ℝ => (1 - zfn w) / w) ((-k_r * t - (1 - zfn t)) / t ^ 2) t :=
-        (((hasDerivAt_const t (1 : ℝ)).fun_sub dz).congr_deriv (by ring)).fun_div hid_t ht_pos.ne'
-          |>.congr_deriv (by ring)
+        ((hasDerivAt_const t (1 : ℝ)).fun_sub dz).fun_div hid_t ht_pos.ne' |>.congr_deriv (by ring)
       exact (d1.fun_sub d2).congr_deriv (by field_simp [ht_pos.ne']; ring)
     have dE : HasDerivAt (fun w : ℝ => Real.exp (u_fn w)) (Real.exp (u_fn t) * (-k_r * a_fn t - (1 - zfn t) / t)) t :=
       (Real.hasDerivAt_exp (u_fn t)).comp t du
@@ -7629,7 +7639,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
     push_cast
     exact mul_nonneg (div_nonneg (one_div_nonneg.mpr (by exact_mod_cast h_exp_pos.le)) ha1_pos.le)
       (add_nonneg (div_nonneg (mul_nonneg zero_le_two (by exact_mod_cast hnum_nn)) hp0_pos.le)
-        (div_nonneg (by exact_mod_cast (le_max_left (0 : ℚ) _)) (sq_pos_of_pos hp0_pos).le))
+        (div_nonneg (by exact_mod_cast (le_max_left (0 : ℚ) _)) (mul_nonneg hp0_pos.le hp0_pos.le)))
   have hf1_M_lb : ∀ t ∈ Set.Ioo (p0 : ℝ) (p1 : ℝ), -(M1_q : ℝ) ≤ f1'' t := by
     intro t ht
     have ht_pos : 0 < t := lt_trans hp0_pos ht.1
@@ -7656,7 +7666,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
             div_nonneg (pow_nonneg (by exact_mod_cast h_exp_arg_nn : 0 ≤ ((1 - (1 - z1) * ratLogBinHi (1 / p0) 6 : ℚ) : ℝ)) (j + 1)) (Nat.cast_nonneg _))]
         linarith
       have hE_le : Real.exp (u_fn t) ≤ 1 / Real.exp (1 - (1 - (z1 : ℝ)) * (ratLogBinHi (1 / p0) 6 : ℝ)) := by
-        rw [← Real.exp_neg]
+        rw [one_div, ← Real.exp_neg]
         apply Real.exp_le_exp.mpr
         linarith
       have h1d : 1 / Real.exp (1 - (1 - (z1 : ℝ)) * (ratLogBinHi (1 / p0) 6 : ℝ)) ≤
@@ -7666,13 +7676,15 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
       exact hE_le.trans h1d
     have hEdiva_ub : Real.exp (u_fn t) / a_fn t ≤
         (1 / (gr5RatExpLo (1 - (1 - z1) * ratLogBinHi (1 / p0) 6) 8 : ℝ)) / (ratLogBinLo (1 / p1) 6 : ℝ) :=
-      div_le_div₀ (by positivity) hexp_le ha1_pos ha_lo
+      div_le_div₀ (one_div_pos.mpr hpos_rat).le hexp_le ha1_pos ha_lo
     have hEdiva_nn : 0 ≤ Real.exp (u_fn t) / a_fn t := div_nonneg (Real.exp_pos _).le ha_pos.le
     have hk_term : -(2 * (((z0 : ℝ) - (z1 : ℝ)) / d_r) / (p0 : ℝ)) ≤ 2 * k_r / t := by
       have hk_neg : -k_r = ((z0 : ℝ) - (z1 : ℝ)) / d_r := by dsimp [k_r]; ring
       rw [← hk_neg]
       have h1 : (-k_r) / t ≤ (-k_r) / (p0 : ℝ) :=
         div_le_div_of_nonneg_left (by linarith) hp0_pos ht.1.le
+      have hid1 : -(2 * (-k_r) / (p0 : ℝ)) = -2 * ((-k_r) / (p0 : ℝ)) := by ring
+      have hid2 : 2 * k_r / t = -2 * ((-k_r) / t) := by ring
       linarith
     have hinv_term : -(max (0 : ℝ) (1 / (ratLogBinLo (1 / p1) 6 : ℝ) + (z0 : ℝ) - 1) / (p0 : ℝ) ^ 2) ≤
         (1 - zfn t - 1 / a_fn t) / t ^ 2 := by
@@ -7688,6 +7700,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
       have h_div2 : (-(max (0 : ℝ) (1 / (ratLogBinLo (1 / p1) 6 : ℝ) + (z0 : ℝ) - 1))) / t ^ 2 ≤
           (1 - zfn t - 1 / a_fn t) / t ^ 2 :=
         div_le_div_of_nonneg_right h_sub (sq_nonneg t)
+      rw [neg_div] at h_div2
       linarith
     have hsq_nn : 0 ≤ ((-k_r * a_fn t - (1 - zfn t) / t) + 1 / (t * a_fn t)) ^ 2 + 1 / (t * a_fn t) ^ 2 := by
       positivity
@@ -7710,7 +7723,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
         ((1 / (gr5RatExpLo (1 - (1 - z1) * ratLogBinHi (1 / p0) 6) 8 : ℝ)) / (ratLogBinLo (1 / p1) 6 : ℝ)) *
           (2 * (((z0 : ℝ) - (z1 : ℝ)) / d_r) / (p0 : ℝ) +
             max (0 : ℝ) (1 / (ratLogBinLo (1 / p1) 6 : ℝ) + (z0 : ℝ) - 1) / (p0 : ℝ) ^ 2) := by
-      dsimp [M1_q, d_r]; push_cast; rfl
+      dsimp [M1_q, d_r]; push_cast; rw [← sq]
     have hmul_ub := mul_le_mul_of_nonneg_right hEdiva_ub hcoef_pos
     linarith
   -- Endpoints of `f1` bounded by `v1_0, v1_1`:
@@ -7736,7 +7749,8 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
           div_nonneg (pow_nonneg (by exact_mod_cast harg : 0 ≤ ((1 - (1 - zq) * ratLogBinHi (1 / pq) 6 : ℚ) : ℝ)) (j + 1)) (Nat.cast_nonneg _))]
       linarith
     have hu_le : u_fn (pq : ℝ) ≤ -(1 - (1 - (zq : ℝ)) * (ratLogBinHi (1 / pq) 6 : ℝ)) := by
-      dsimp [u_fn]; rw [← hzeq]; nlinarith [mul_le_mul_of_nonneg_left ha_hi h1mz_nn]
+      have h1 := mul_le_mul_of_nonneg_left ha_hi h1mz_nn
+      dsimp [u_fn]; rw [← hzeq]; linarith only [h1]
     have hE_le : Real.exp (u_fn (pq : ℝ)) ≤
         1 / (gr5RatExpLo (1 - (1 - zq) * ratLogBinHi (1 / pq) 6) 8 : ℝ) := by
       calc
@@ -7751,7 +7765,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
           (gr5RatExpLo (1 - (1 - zq) * ratLogBinHi (1 / pq) 6) 8 : ℝ)) := by
       have h1 : Real.exp (u_fn (pq : ℝ)) / a_fn (pq : ℝ) ≤
           (1 / (gr5RatExpLo (1 - (1 - zq) * ratLogBinHi (1 / pq) 6) 8 : ℝ)) / (ratLogBinLo (1 / pq) 6 : ℝ) :=
-        div_le_div₀ (by positivity) hE_le hal0 ha_lo
+        div_le_div₀ (one_div_pos.mpr hpos_rat).le hE_le hal0 ha_lo
       have h2 : (1 / (gr5RatExpLo (1 - (1 - zq) * ratLogBinHi (1 / pq) 6) 8 : ℝ)) / (ratLogBinLo (1 / pq) 6 : ℝ) =
           1 / ((ratLogBinLo (1 / pq) 6 : ℝ) *
             (gr5RatExpLo (1 - (1 - zq) * ratLogBinHi (1 / pq) 6) 8 : ℝ)) := by ring
@@ -7927,7 +7941,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
       (continuous_const.add (continuous_const.mul (continuous_id.sub continuous_const))).continuousOn
     have ht_cont : ContinuousOn t_fn (Set.Icc (p0 : ℝ) (p1 : ℝ)) := hz_cont.mul hb_cont
     have hpsi_cont : ContinuousOn (fun w : ℝ => psi (t_fn w)) (Set.Icc (p0 : ℝ) (p1 : ℝ)) :=
-      (ContinuousOn.exp (ht_cont.sub continuousOn_const)).sub ht_cont
+      (Real.continuous_exp.comp_continuousOn (ht_cont.sub continuousOn_const)).sub ht_cont
     exact hz_cont.add (hpsi_cont.div hq_cont (fun t ht => (lt_of_lt_of_le hq0_lo_pos (hq_lb_all ht.1 ht.2)).ne'))
   have hf2_deriv : ∀ t ∈ Set.Ioo (p0 : ℝ) (p1 : ℝ), HasDerivAt f2 (f2' t) t ∧ HasDerivAt f2' (f2'' t) t := by
     intro t ht
@@ -8076,7 +8090,8 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
         div_le_div₀ (by linarith) hpsi'_abs hq0_lo_pos hq_ge
       have hdiv2 : (2 * (-t_fn' t) * qp t) / gr5_q t ≤
           (2 * (t_p_ub_q : ℝ) * (qp_ub_q : ℝ)) / (q0_lo_q : ℝ) :=
-        div_le_div₀ (by positivity) hprod_le hq0_lo_pos hq_ge
+        div_le_div₀ (le_trans (mul_nonneg (mul_nonneg zero_le_two (by linarith [htfn'_np])) hqp_b.1.le) hprod_le)
+          hprod_le hq0_lo_pos hq_ge
       have hmul := mul_le_mul hdiv1 hdiv2
         (div_nonneg (by linarith [hqp_b.1, htfn'_np] : 0 ≤ 2 * (-t_fn' t) * qp t) hq_pos.le)
         (div_nonneg (le_max_left _ _) hq0_lo_pos.le)
@@ -8108,7 +8123,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
     have ht_hi : t_fn (pq : ℝ) ≤ 1 := ht_le_one hpq0 hpq1
     have hpsi_anti : psi (t_fn (pq : ℝ)) ≤ psi ((zq : ℝ) * (bq_lo : ℝ)) := by
       have hcont_p : ContinuousOn psi (Set.Icc ((zq : ℝ) * (bq_lo : ℝ)) (t_fn (pq : ℝ))) :=
-        ((ContinuousOn.exp (continuousOn_id.sub continuousOn_const)).sub continuousOn_id)
+        ((Real.continuous_exp.comp_continuousOn (continuousOn_id.sub continuousOn_const)).sub continuousOn_id)
       have hanti_p : AntitoneOn psi (Set.Icc ((zq : ℝ) * (bq_lo : ℝ)) (t_fn (pq : ℝ))) := by
         refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc _ _) hcont_p
           (fun w _ => (by
@@ -8130,7 +8145,7 @@ lemma gr5_interval_sound {p0 p1 z0 z1 : ℚ} (hok : gr5IntervalOK p0 p1 z0 z1 = 
             div_nonneg (pow_nonneg (by exact_mod_cast h1mt_nn : 0 ≤ ((1 - zq * bq_lo : ℚ) : ℝ)) (j + 1)) (Nat.cast_nonneg _))]
         linarith
       have he_eq : Real.exp ((zq : ℝ) * (bq_lo : ℝ) - 1) = 1 / Real.exp (1 - (zq : ℝ) * (bq_lo : ℝ)) := by
-        rw [← Real.exp_neg]; congr 1; ring
+        rw [one_div, ← Real.exp_neg]; congr 1; ring
       have he_le : 1 / Real.exp (1 - (zq : ℝ) * (bq_lo : ℝ)) ≤ 1 / (gr5RatExpLo (1 - zq * bq_lo) 8 : ℝ) := by
         apply one_div_le_one_div_of_le hpos_rat
         push_cast at hexp ⊢; exact hexp
@@ -8374,7 +8389,8 @@ lemma gr5_R_mean_le_17_16 {m : ℕ} {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
         _ = (17 / 16 : ℝ) * (∑ i, w i) + (z / p) * ((∑ i, w i * X i) - p * (∑ i, w i)) := by
               have hid_s : ∀ i, w i * (17 / 16 + (z / p) * (X i - p)) =
                   (17 / 16 : ℝ) * w i + (z / p) * (w i * X i - p * w i) := fun i => by ring
-              simp_rw [hid_s, Finset.sum_add_distrib, umt_sum_sub_distrib, ← Finset.mul_sum]
+              rw [Finset.sum_congr rfl (fun i _ => hid_s i), Finset.sum_add_distrib,
+                ← Finset.mul_sum, ← Finset.mul_sum, umt_sum_sub_distrib, ← Finset.mul_sum]
         _ = 17 / 16 := by rw [hw_sum, hX_mean]; ring
     · set p' := 1 - p
       have hp'0 : 0 < p' := sub_pos.mpr hp1
@@ -8403,7 +8419,8 @@ lemma gr5_R_mean_le_17_16 {m : ℕ} {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1)
         _ = (17 / 16 : ℝ) * (∑ i, w i) + (z / p') * ((∑ i, w i * (1 - X i)) - p' * (∑ i, w i)) := by
               have hid_s : ∀ i, w i * (17 / 16 + (z / p') * ((1 - X i) - p')) =
                   (17 / 16 : ℝ) * w i + (z / p') * (w i * (1 - X i) - p' * w i) := fun i => by ring
-              simp_rw [hid_s, Finset.sum_add_distrib, umt_sum_sub_distrib, ← Finset.mul_sum]
+              rw [Finset.sum_congr rfl (fun i _ => hid_s i), Finset.sum_add_distrib,
+                ← Finset.mul_sum, ← Finset.mul_sum, umt_sum_sub_distrib, ← Finset.mul_sum]
         _ = 17 / 16 := by rw [hw_sum, hX'_mean]; ring
   refine ⟨hR, fun {n} W => ?_⟩
   calc
@@ -8511,9 +8528,11 @@ noncomputable def gr5NodeGain {m n : ℕ} (W : Fin m → BinChannel n)
 
 lemma gr5Path_zero_sum {n : ℕ} (f : GR5Path n 0 → ℝ) :
     ∑ u : GR5Path n 0, f u = f () := by
-  change ∑ u : Unit, f u = f ()
-  have hu : (Finset.univ : Finset Unit) = {()} := by ext ⟨⟩; simp
-  rw [hu, Finset.sum_singleton]
+  let g : Unit → ℝ := f
+  have hu : ∀ u : Unit, g u = g () := fun ⟨⟩ => rfl
+  have hsum : ∑ u : Unit, g u = ∑ _u : Unit, g () := Finset.sum_congr rfl (fun u _ => hu u)
+  change ∑ u : Unit, g u = g ()
+  rw [hsum, Finset.sum_const, Finset.card_univ, Fintype.card_unit, one_smul]
 
 lemma gr5_evalPath_invariants {m n : ℕ} (W : Fin m → BinChannel n) (z0 : Fin n)
     (d : ℕ) : ∀ (T : GR5IndepTree m n) {w q : ℝ}, 0 ≤ w → 0 ≤ q → q ≤ 1 →
@@ -8598,6 +8617,7 @@ lemma gr5_evalPath_invariants {m n : ℕ} (W : Fin m → BinChannel n) (z0 : Fin
               intro z
               have hw' : 0 ≤ w * (W port).mix q z := mul_nonneg hw ((W port).mix_nonneg hq0 hq1 z)
               have hq' := (W port).post_bounds hq0 hq1 z
+              dsimp only [GR5IndepTree.evalPath]
               rw [(ih (next z) hw' hq'.1 hq'.2).2.2]
               ring
             simp_rw [hterm, ← Finset.mul_sum, (W port).mix_mul_post_sum hq0 hq1]
@@ -8651,7 +8671,8 @@ lemma gr5_infoGain_eq_sum_layers {m n : ℕ} (W : Fin m → BinChannel n) (z0 : 
           have hdep_z : ∀ z : Fin n, (next z).depth ≤ r := by
             intro z
             have h1 : 1 + (next z).depth ≤ (GR5IndepTree.branch port next).depth := by
-              unfold GR5IndepTree.depth
+              have h_eq : (GR5IndepTree.branch port next).depth = 1 + Finset.univ.sup (fun z => (next z).depth) := rfl
+              rw [h_eq]
               exact Nat.add_le_add_left (Finset.le_sup (f := fun z => (next z).depth) (Finset.mem_univ z)) 1
             omega
           have hsum_z : ∀ x ∈ Finset.range r,
@@ -8833,7 +8854,6 @@ theorem gr5_general_horizon_17_16_factor :
     have h1mC_nn : 0 ≤ 1 - 1 / C := by rw [sub_nonneg, div_le_one hC_pos]; exact hC_ge1
     have hstep : 1 - 1 / C ≤ Real.exp (-1 / C) := by
       have h := Real.add_one_le_exp (-1 / C)
-      rw [neg_div] at h
       linarith
     have hpow : (1 - 1 / C) ^ k ≤ Real.exp (-1 / C) ^ k :=
       pow_le_pow_left₀ h1mC_nn hstep k
@@ -8964,16 +8984,17 @@ lemma farkas_cone_lemma {d : ℕ} : ∀ (m : ℕ) (V : Fin m → Fin d → ℝ) 
         let vlast : Fin d → ℝ := V (Fin.last m)
         rcases ih V0 y with ⟨b0, hb0_nn, hb0_eq⟩ | ⟨u0, hu0_nn, hu0_y⟩
         · left
-          refine ⟨Fin.snoc b0 0, fun i => ?_, fun j => ?_⟩
+          let b : Fin (m + 1) → ℝ := Fin.snoc b0 0
+          refine ⟨b, fun i => ?_, fun j => ?_⟩
           · refine Fin.lastCases ?_ ?_ i
-            · simp
-            · intro i'; simpa [Fin.snoc_castSucc] using hb0_nn i'
+            · simp [b]
+            · intro i'; simpa [b, Fin.snoc_castSucc] using hb0_nn i'
           · rw [Fin.sum_univ_castSucc]
-            have hsum0 : ∑ i : Fin m, Fin.snoc b0 0 i.castSucc * V i.castSucc j =
+            have hsum0 : ∑ i : Fin m, b i.castSucc * V i.castSucc j =
                 ∑ i : Fin m, b0 i * V0 i j := by
-              refine Finset.sum_congr rfl (fun i _ => by dsimp [V0]; rw [Fin.snoc_castSucc])
+              refine Finset.sum_congr rfl (fun i _ => by dsimp [b, V0]; rw [Fin.snoc_castSucc])
             rw [hsum0, hb0_eq j]
-            simp
+            simp [b]
         · have hu0_last : dotVec u0 vlast < 0 := by
             by_contra hge
             have hge' : 0 ≤ dotVec u0 vlast := not_lt.mp hge
@@ -8992,16 +9013,17 @@ lemma farkas_cone_lemma {d : ℕ} : ∀ (m : ℕ) (V : Fin m → Fin d → ℝ) 
               have hsum_nn : 0 ≤ ∑ i : Fin m, bw i * dotVec u0 (V0 i) :=
                 Finset.sum_nonneg (fun i _ => mul_nonneg (hbw_nn i) (hu0_nn i))
               exact div_nonneg (by linarith) hdenom_pos.le
-            refine ⟨Fin.snoc bw c_last, fun i => ?_, fun j => ?_⟩
+            let b : Fin (m + 1) → ℝ := Fin.snoc bw c_last
+            refine ⟨b, fun i => ?_, fun j => ?_⟩
             · refine Fin.lastCases ?_ ?_ i
-              · simpa using hc_last_nn
-              · intro i'; simpa [Fin.snoc_castSucc] using hbw_nn i'
+              · simpa [b] using hc_last_nn
+              · intro i'; simpa [b, Fin.snoc_castSucc] using hbw_nn i'
             · rw [Fin.sum_univ_castSucc]
-              have hsum1 : ∑ i : Fin m, Fin.snoc bw c_last i.castSucc * V i.castSucc j =
+              have hsum1 : ∑ i : Fin m, b i.castSucc * V i.castSucc j =
                   ∑ i : Fin m, bw i * V0 i j :=
-                Finset.sum_congr rfl (fun i _ => by dsimp [V0]; rw [Fin.snoc_castSucc])
-              have hlast1 : Fin.snoc bw c_last (Fin.last m) * V (Fin.last m) j =
-                  c_last * vlast j := by simp [vlast]
+                Finset.sum_congr rfl (fun i _ => by dsimp [b, V0]; rw [Fin.snoc_castSucc])
+              have hlast1 : b (Fin.last m) * V (Fin.last m) j =
+                  c_last * vlast j := by simp [b, vlast]
               rw [hsum1, hlast1]
               have heq_y' := hbw_eq j
               dsimp [W, y'] at heq_y'
@@ -9065,10 +9087,9 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
       have h1 : (if 0 < F ⟨0, hk_pos⟩ then F ⟨0, hk_pos⟩ / (∑ e : Fin E, n ⟨0, hk_pos⟩ e) else 0) ≤
           M_ratio := by
         dsimp [M_ratio]
-        split_ifs with hk'
-        · exact Finset.le_sup' (fun i : Fin k => if 0 < F i then F i / (∑ e : Fin E, n i e) else 0)
-            (Finset.mem_univ _)
-        · exact absurd hk_pos hk'
+        rw [dif_pos hk_pos]
+        exact Finset.le_sup' (fun i : Fin k => if 0 < F i then F i / (∑ e : Fin E, n i e) else 0)
+          (Finset.mem_univ (⟨0, hk_pos⟩ : Fin k))
       have h0 : 0 ≤ if 0 < F ⟨0, hk_pos⟩ then F ⟨0, hk_pos⟩ / (∑ e : Fin E, n ⟨0, hk_pos⟩ e) else 0 := by
         split_ifs with hF
         · exact div_nonneg hF.le (hpos_cnt _ hF).le
@@ -9081,10 +9102,9 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
     · have hsup : F i / (∑ e : Fin E, n i e) ≤ M_ratio := by
         have h1 : (if 0 < F i then F i / (∑ e : Fin E, n i e) else 0) ≤ M_ratio := by
           dsimp [M_ratio]
-          split_ifs with hk'
-          · exact Finset.le_sup' (fun j : Fin k => if 0 < F j then F j / (∑ e : Fin E, n j e) else 0)
-              (Finset.mem_univ i)
-          · exact absurd hk_pos hk'
+          rw [dif_pos hk_pos]
+          exact Finset.le_sup' (fun j : Fin k => if 0 < F j then F j / (∑ e : Fin E, n j e) else 0)
+            (Finset.mem_univ i)
         simpa [hF] using h1
       exact (div_le_iff₀ (hpos_cnt i hF)).mp hsup
     · have hFn : F i ≤ 0 := not_lt.mp hF
@@ -9160,37 +9180,34 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
           rw [Fin.sum_univ_castSucc]
           have hlast_zero : V (Fin.last (k + E)) e.castSucc = 0 := by
             dsimp [V]
-            have h1 : ¬ (Fin.last (k + E)).1 < k := by simp; omega
+            have h1 : ¬ (Fin.last (k + E)).1 < k := by simp
             have h2 : ¬ (Fin.last (k + E)).1 < k + E := by simp
-            split_ifs <;> first | contradiction | rw [Fin.snoc_castSucc]
+            rw [dif_neg h1, dif_neg h2, Fin.snoc_castSucc]
           rw [hlast_zero, mul_zero, add_zero]
           have hsplit_kE : ∀ (f : Fin (k + E) → ℝ),
               ∑ r : Fin (k + E), f r =
                 ∑ i : Fin k, f (Fin.castAdd E i) + ∑ j : Fin E, f (Fin.natAdd k j) :=
             fun f => Fin.sum_univ_add f
           change ∑ r : Fin (k + E), b r.castSucc * V r.castSucc e.castSucc = _
-          rw [hsplit_kE (fun r => b r * V r e.castSucc)]
-          have hk_part : ∑ i : Fin k, b (Fin.castAdd E i) * V (Fin.castAdd E i) e.castSucc =
+          rw [hsplit_kE (fun r => b r.castSucc * V r.castSucc e.castSucc)]
+          have hk_part : ∑ i : Fin k, b (Fin.castAdd E i).castSucc * V (Fin.castAdd E i).castSucc e.castSucc =
               ∑ i : Fin k, bp i * n i e := by
             refine Finset.sum_congr rfl (fun i _ => ?_)
-            have hidx : (Fin.castAdd E i).1 < k := i.2
-            have heq_b : b (Fin.castAdd E i) = bp i := rfl
+            have hidx : (Fin.castAdd E i).castSucc.1 < k := i.2
+            have heq_b : b (Fin.castAdd E i).castSucc = bp i := rfl
             dsimp [V]
-            rw [heq_b]
-            split_ifs
-            · rw [Fin.snoc_castSucc]; rfl
-            · contradiction
-          have hE_part : ∑ j : Fin E, b (Fin.natAdd k j) * V (Fin.natAdd k j) e.castSucc =
+            rw [heq_b, dif_pos hidx, Fin.snoc_castSucc]; rfl
+          have hE_part : ∑ j : Fin E, b (Fin.natAdd k j).castSucc * V (Fin.natAdd k j).castSucc e.castSucc =
               b ⟨k + e.1, by omega⟩ := by
             have hterm : ∀ j : Fin E,
-                b (Fin.natAdd k j) * V (Fin.natAdd k j) e.castSucc =
+                b (Fin.natAdd k j).castSucc * V (Fin.natAdd k j).castSucc e.castSucc =
                   if j = e then b ⟨k + e.1, by omega⟩ else 0 := by
               intro j
               dsimp [V]
-              have h1 : ¬ (Fin.natAdd k j).1 < k := by simp
-              have h2 : (Fin.natAdd k j).1 < k + E := by simp
-              split_ifs <;> first | contradiction | rw [Fin.snoc_castSucc]
-              have he_eq : (⟨(Fin.natAdd k j).1 - k, by omega⟩ : Fin E) = j := by ext; simp
+              have h1 : ¬ (Fin.natAdd k j).castSucc.1 < k := by simp
+              have h2 : (Fin.natAdd k j).castSucc.1 < k + E := by simp
+              rw [dif_neg h1, dif_pos h2, Fin.snoc_castSucc]
+              have he_eq : (⟨(Fin.natAdd k j).castSucc.1 - k, by omega⟩ : Fin E) = j := by ext; simp
               rw [he_eq]
               split_ifs with hje
               · subst hje; simp [Fin.natAdd]
@@ -9207,9 +9224,9 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
         rw [Fin.sum_univ_castSucc] at heq
         have hlast_m1 : V (Fin.last (k + E)) (Fin.last E) = -1 := by
           dsimp [V]
-          have h1 : ¬ (Fin.last (k + E)).1 < k := by simp; omega
+          have h1 : ¬ (Fin.last (k + E)).1 < k := by simp
           have h2 : ¬ (Fin.last (k + E)).1 < k + E := by simp
-          split_ifs <;> first | contradiction | rw [Fin.snoc_last]
+          rw [dif_neg h1, dif_neg h2, Fin.snoc_last]
         rw [hlast_m1] at heq
         change (∑ r : Fin (k + E), b r.castSucc * V r.castSucc (Fin.last E)) +
             b (Fin.last (k + E)) * (-1) = M_tgt at heq
@@ -9219,19 +9236,19 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
               ∑ r : Fin (k + E), f r =
                 ∑ i : Fin k, f (Fin.castAdd E i) + ∑ j : Fin E, f (Fin.natAdd k j) :=
             fun f => Fin.sum_univ_add f
-          rw [hsplit_kE (fun r => b r * V r (Fin.last E))]
-          have hk_part : ∑ i : Fin k, b (Fin.castAdd E i) * V (Fin.castAdd E i) (Fin.last E) =
+          rw [hsplit_kE (fun r => b r.castSucc * V r.castSucc (Fin.last E))]
+          have hk_part : ∑ i : Fin k, b (Fin.castAdd E i).castSucc * V (Fin.castAdd E i).castSucc (Fin.last E) =
               ∑ i : Fin k, bp i * F i := by
             refine Finset.sum_congr rfl (fun i _ => ?_)
-            have hidx : (Fin.castAdd E i).1 < k := i.2
+            have hidx : (Fin.castAdd E i).castSucc.1 < k := i.2
             dsimp [bp, V]
-            split_ifs <;> first | contradiction | (rw [Fin.snoc_last]; rfl)
-          have hE_part : ∑ j : Fin E, b (Fin.natAdd k j) * V (Fin.natAdd k j) (Fin.last E) = 0 := by
+            rw [dif_pos hidx, Fin.snoc_last]; rfl
+          have hE_part : ∑ j : Fin E, b (Fin.natAdd k j).castSucc * V (Fin.natAdd k j).castSucc (Fin.last E) = 0 := by
             refine Finset.sum_eq_zero (fun j _ => ?_)
             dsimp [V]
-            have h1 : ¬ (Fin.natAdd k j).1 < k := by simp
-            have h2 : (Fin.natAdd k j).1 < k + E := by simp
-            split_ifs <;> first | contradiction | rw [Fin.snoc_last, mul_zero]
+            have h1 : ¬ (Fin.natAdd k j).castSucc.1 < k := by simp
+            have h2 : (Fin.natAdd k j).castSucc.1 < k + E := by simp
+            rw [dif_neg h1, dif_pos h2, Fin.snoc_last, mul_zero]
           rw [hk_part, hE_part, add_zero]
         have hbn : 0 ≤ b (Fin.last (k + E)) := hb_nn _
         linarith
@@ -9250,7 +9267,7 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
           dsimp [V]
           have h1 : ¬ (k + e.1 < k) := by omega
           have h2 : k + e.1 < k + E := by omega
-          split_ifs <;> first | contradiction | rw [Fin.snoc_last]
+          rw [dif_neg h1, dif_pos h2, Fin.snoc_last]
         rw [hzero_last, mul_zero, add_zero] at h
         have hsum_e : ∑ j : Fin E, u j.castSucc * V ⟨k + e.1, by omega⟩ j.castSucc = c_raw e := by
           have hterm : ∀ j : Fin E, u j.castSucc * V ⟨k + e.1, by omega⟩ j.castSucc =
@@ -9259,7 +9276,7 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
             dsimp [V]
             have h1 : ¬ (k + e.1 < k) := by omega
             have h2 : k + e.1 < k + E := by omega
-            split_ifs <;> first | contradiction | rw [Fin.snoc_castSucc]
+            rw [dif_neg h1, dif_pos h2, Fin.snoc_castSucc]
             have he_eq : (⟨k + e.1 - k, by omega⟩ : Fin E) = e := by ext; simp
             rw [he_eq]
             split_ifs with hje
@@ -9272,13 +9289,13 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
         have h := hu_nn (Fin.last (k + E))
         unfold dotVec at h
         rw [Fin.sum_univ_castSucc] at h
-        have h1 : ¬ (Fin.last (k + E)).1 < k := by simp; omega
+        have h1 : ¬ (Fin.last (k + E)).1 < k := by simp
         have h2 : ¬ (Fin.last (k + E)).1 < k + E := by simp
         have hsum0 : ∑ j : Fin E, u j.castSucc * V (Fin.last (k + E)) j.castSucc = 0 := by
           refine Finset.sum_eq_zero (fun j _ => ?_)
-          dsimp [V]; split_ifs <;> first | contradiction | rw [Fin.snoc_castSucc, mul_zero]
+          dsimp [V]; rw [dif_neg h1, dif_neg h2, Fin.snoc_castSucc, mul_zero]
         have hlast : V (Fin.last (k + E)) (Fin.last E) = -1 := by
-          dsimp [V]; split_ifs <;> first | contradiction | rw [Fin.snoc_last]
+          dsimp [V]; rw [dif_neg h1, dif_neg h2, Fin.snoc_last]
         rw [hsum0, zero_add, hlast] at h
         dsimp [alpha]; linarith
       have huy_eq : dotVec u y = dotVec target c_raw + alpha * M_tgt := by
@@ -9308,25 +9325,23 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
         have hsum_i : ∑ j : Fin E, u j.castSucc * V ⟨i.1, by omega⟩ j.castSucc = dotVec (n i) c_raw := by
           unfold dotVec
           refine Finset.sum_congr rfl (fun j _ => ?_)
+          have hidx : (⟨i.1, by omega⟩ : Fin (k + E + 1)).1 < k := i.2
           dsimp [V, c_raw]
-          split_ifs with hi'
-          · rw [Fin.snoc_castSucc]; ring
-          · exact absurd i.2 hi'
+          rw [dif_pos hidx, Fin.snoc_castSucc]; ring
         have hlast_i : u (Fin.last E) * V ⟨i.1, by omega⟩ (Fin.last E) = alpha * F i := by
+          have hidx : (⟨i.1, by omega⟩ : Fin (k + E + 1)).1 < k := i.2
           dsimp [V, alpha]
-          split_ifs with hi'
-          · rw [Fin.snoc_last]
-          · exact absurd i.2 hi'
+          rw [dif_pos hidx, Fin.snoc_last]
         change (∑ j : Fin E, u j.castSucc * V ⟨i.1, by omega⟩ j.castSucc) +
             u (Fin.last E) * V ⟨i.1, by omega⟩ (Fin.last E) ≥ 0 at h
         rw [hsum_i, hlast_i] at h
         have hdot_c : dotVec (n i) c = dotVec (n i) c_raw / lam_s := by
-          unfold dotVec; simp only [c, ← Finset.sum_div]
+          unfold dotVec; dsimp [c]; simp_rw [← mul_div_assoc']; rw [← Finset.sum_div]
         rw [hdot_c, le_div_iff₀ hlam_s_pos]
         dsimp [lam_s]; linarith
       have hobj_lt : dotVec target c < M_tgt := by
         have hdot_c : dotVec target c = dotVec target c_raw / lam_s := by
-          unfold dotVec; simp only [c, ← Finset.sum_div]
+          unfold dotVec; dsimp [c]; simp_rw [← mul_div_assoc']; rw [← Finset.sum_div]
         rw [hdot_c, div_lt_iff₀ hlam_s_pos]
         dsimp [lam_s]; linarith
       have hmemD : dotVec target c ∈ D := ⟨c, hc_nn, hc_ge, rfl⟩
@@ -9551,6 +9566,7 @@ theorem rg1a_zero_risk_net_max_info {k E : ℕ} (hk : 0 < k)
 
 /-- **RG1**: Three active-cell execution criteria (existence/safety/full optimality equivalence)
 and the `q = 1/16` strict address-price separation with `.4593 < g < .4594` and `.1274 < u < .1275`. -/
+open Classical in
 theorem rg1_active_cell_sign_regrets :
     -- (1) Active-cell criteria equivalence for arbitrary finite experiments
     (∀ {k E : ℕ} (n : Fin k → Fin E → ℝ) (I_val Δ_val : Fin k → ℝ)
@@ -10253,6 +10269,7 @@ theorem rg2a_stop_missed_total_regret_eq {k E : ℕ}
 
 /-- **RG3**: Exact paid decision-net interval `[L_net(s), U_net(s)]` from one scalar information-net
 level `V(c) = s`, attainment of the entire closed interval, and pure-vs-mixture separation. -/
+open Classical in
 theorem rg3_sharp_net_interval :
     (∀ {k E : ℕ} (p a b : Fin E → ℝ) (hp : ∀ e, 0 < p e) (ha : ∀ e, 0 ≤ a e) (hb : ∀ e, 0 ≤ b e)
       (E_set : Fin k → Finset (Fin E)) (i0 : Fin k) (hi0 : E_set i0 = ∅)
@@ -20575,7 +20592,7 @@ lemma pc_two_log_cosh_lt_sinh_sq_div_cosh {s : ℝ} (hs : 0 < s) :
     refine strictMonoOn_of_deriv_pos (convex_Ici 0) ?_ ?_
     · refine ((Real.continuous_sinh.pow 2).continuousOn.div
         (continuousOn_const.mul Real.continuous_cosh.continuousOn)
-        (fun t _ => (by positivity [pc_cosh_pos t]))).sub
+        (fun t _ => (mul_pos zero_lt_two (pc_cosh_pos t)).ne')).sub
         (Real.continuous_cosh.continuousOn.log (fun t _ => (pc_cosh_pos t).ne'))
     · intro t ht
       have ht0 : 0 < t := by simpa [interior_Ici] using ht

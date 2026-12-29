@@ -944,7 +944,6 @@ private lemma sc2_part1_lower {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
               sc1Chi * (dist.prob ω * gf ω - dist.prob ω * sc1U) := fun ω => by ring
       simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
       simp_rw [Finset.sum_sub_distrib, ← Finset.sum_mul, dist.sum_one, one_mul]
-      ring
     have ha_nn : 0 ≤ sc1Alpha * ((∑ ω, dist.prob ω * af ω) - sc1X) :=
       mul_nonneg halpha_pos.le (sub_nonneg.mpr haf_tgt)
     have hg_nn : 0 ≤ sc1Chi * ((∑ ω, dist.prob ω * gf ω) - sc1U) := by
@@ -1628,7 +1627,6 @@ theorem sc4_four_way_scaling_edit_cone :
           ∑ ω : Ω with A ω = false, dist.prob ω * (b₀ * (m ω - sc1Z) ^ 2) := by
         rw [Finset.sum_filter]
       rw [hfilt]
-      ring
     have ha_nn : 0 ≤ sc1Alpha * ((∑ ω, dist.prob ω * af ω) - sc1X) :=
       mul_nonneg halpha_pos.le (sub_nonneg.mpr haf_tgt)
     have hg_part :
@@ -3358,8 +3356,6 @@ theorem fi2b_enlarged_sign_bias_20s
       fun ω => by ring
     simp_rw [hsplit, Finset.sum_sub_distrib, ← Finset.mul_sum]
     simp_rw [Finset.sum_sub_distrib, ← Finset.mul_sum, dist.sum_one, mul_one]
-    dsimp [a_plus, g_plus]
-    rfl
   have hmain : E_2 / 32 + α * a_plus + χ * g_plus + L_plus / (2 * n) ≤ s := by
     dsimp [s]
     linarith
