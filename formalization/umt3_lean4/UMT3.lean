@@ -1,4 +1,11 @@
-import UMT3.Basic
+/-
+Copyright (c) 2026 UMT-3 Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: UMT-3 Contributors
+-/
+module
+
+public import UMT3.Basic
 
 /-!
 # UMT-3 Continuous Gauge Limits — Root Module (`UMT3.lean`)

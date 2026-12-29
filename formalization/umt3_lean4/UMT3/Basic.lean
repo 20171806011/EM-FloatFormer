@@ -1,21 +1,28 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Order.ConditionallyCompleteLattice.Indexed
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Complex.Basic
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+/-
+Copyright (c) 2026 UMT-3 Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: UMT-3 Contributors
+-/
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
 
 /-!
 # UMT-3 Shared Mathematical Foundations (`UMT3/Basic.lean`)
@@ -32,6 +39,8 @@ formalization across all 10 chapters (`Ch01`–`Ch10`, 64 mathematical claims):
 5. Cyclic autocorrelation (CAF), fourth-order moment/cumulant, and two-view mixing kernels.
 6. Closed real intervals and dyadic outward error bounds.
 -/
+
+@[expose] public section
 
 namespace UMT3
 
@@ -302,7 +311,7 @@ noncomputable def applyGauge {n : ℕ} [NeZero n] (g : GaugeParams) (x : Fin n �
   fun k =>
     (g.gain : ℂ) * phaseFactor (g.phase + g.freqRamp * (k : ℝ)) *
       x ⟨Int.natMod ((k : ℤ) - g.delayStep) n,
-        Int.natMod_lt (Int.ofNat_ne_zero.mpr (NeZero.ne n))⟩
+        Int.natMod_lt (NeZero.ne n)⟩
 
 /-- `U(1)` phase rotation preserves `cSqNorm`. -/
 lemma cSqNorm_phase_invariance {n : ℕ} (θ : ℝ) (x : Fin n → ℂ) :
@@ -391,7 +400,7 @@ lemma adcLeadingSlope_pos {Δ R s : ℝ} (hΔ : Δ ≠ 0) (hR : 0 < R) :
 lemma adcLeadingSlope_zero_rate (Δ s : ℝ) :
     adcLeadingSlope Δ 0 s = Δ ^ 2 / (6 * (1 + s) ^ 2) := by
   unfold adcLeadingSlope
-  simp
+  simp only [neg_zero, Real.exp_zero, sub_self, zero_add]
   ring
 
 end QuantizationHelpers
