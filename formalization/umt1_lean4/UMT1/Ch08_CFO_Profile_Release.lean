@@ -253,7 +253,7 @@ theorem cl2_subcritical_orders_and_pell_subsequences
       | zero => simp [pellP_zero, pellQ_zero, pellQ_succ]
       | succ n ihn =>
         refine ⟨?_, ?_, ?_⟩
-        · rw [pellQ_succ, pellP_succ]; linarith [ihn.2.1, ihn.2.2]
+        · rw [pellQ_succ (n + 1), pellP_succ n]; linarith [ihn.1, ihn.2.1, ihn.2.2]
         · rw [pellP_succ]; linarith [ihn.2.1, ihn.2.2]
         · rw [pellQ_succ]; linarith [ihn.2.1, ihn.2.2]
     have hge : ∀ n, 2 ≤ n → 2 ≤ pellQ n := by
@@ -1037,7 +1037,9 @@ private lemma cl6a_grid_denom_bounds :
       linarith only [hw1, hd2]
     have hneg2 : 2 * (0.41421 : ℝ) ^ 2 - (w + 0.41422) ^ 2 ≤ -((w + d1) ^ 2 - 2 * d1 ^ 2) := by
       linarith only [hsq2]
-    exact hnum.trans (mul_le_mul (by linarith only [hh_lo]) hneg2 hpos (by linarith only [hh_lo]))
+    have hm := mul_le_mul (by linarith only [hh_lo] : (24.892 / 2 : ℝ) ≤ h / 2)
+      hneg2 hpos (by linarith only [hh_lo])
+    exact hnum.trans (by linarith only [hm])
   have h_e2_pos_bnd : ∀ (w e2 : ℝ), 0 ≤ w → 0 ≤ (w + 0.41422 : ℝ) ^ 2 - 2 * 0.41421 ^ 2 →
       (24.897 / 2 : ℝ) * ((w + 0.41422) ^ 2 - 2 * 0.41421 ^ 2) ≤ e2 →
       (h / 2) * ((w + d1) ^ 2 - 2 * d1 ^ 2) ≤ e2 := by
@@ -1480,7 +1482,9 @@ theorem pl1_exact_two_date_early_release
     have hne : {val : ℝ | ∃ b : Fin n → ℝ, isTrimmedSelector p b q ∧
         val = ∑ i : Fin n, p i * (b i * W' i)}.Nonempty :=
       ⟨_, ⟨b0, hb0, rfl⟩⟩
-    exact le_csInf hne (fun val hval => sub_le_iff_le_add.mpr (hle val hval))
+    have hcs := le_csInf hne (fun val hval => sub_le_iff_le_add.mpr (hle val hval))
+    unfold trimmedPartialExp at *
+    linarith only [hcs]
   have h_lip : |trimmedPartialExp p Z q - trimmedPartialExp p Z' q| ≤ ∑ i : Fin n, p i * |Z i - Z' i| := by
     have h1 := h_lip_one_side Z Z'
     have h2 := h_lip_one_side Z' Z

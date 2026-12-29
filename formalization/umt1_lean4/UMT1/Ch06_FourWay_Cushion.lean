@@ -51,7 +51,7 @@ lemma binEnt_strictMonoOn_half : StrictMonoOn binEnt (Set.Icc (0 : ℝ) (1 / 2))
     have h1mx : 0 < 1 - x := by linarith [hx'.2]
     have hd1 : HasDerivAt (fun y : ℝ => -y * Real.log y) (-Real.log x - 1) x :=
       ((hasDerivAt_neg' x).fun_mul (Real.hasDerivAt_log hx0.ne')).congr_deriv
-        (by rw [mul_inv_cancel₀ hx0.ne']; ring)
+        (by rw [neg_mul, mul_inv_cancel₀ hx0.ne']; ring)
     have hd2 : HasDerivAt (fun y : ℝ => (1 - y) * Real.log (1 - y)) (-Real.log (1 - x) - 1) x := by
       have hsub : HasDerivAt (fun y : ℝ => 1 - y) (-1) x :=
         ((hasDerivAt_const x (1 : ℝ)).fun_sub (hasDerivAt_id x)).congr_deriv (by ring)
@@ -565,8 +565,7 @@ theorem fw1_parity_panel_experiment {d : ℕ} (hd : 2 ≤ d) {β : ℝ}
       ((1 + β * boolSign z * ∏ j : Fin d, boolSign (x j)) / (2 ^ d : ℝ)) *
         Real.log (1 + β * boolSign z * ∏ j : Fin d, boolSign (x j))
     have hsum_split : ∑ x : Fin d → Bool, f x = (∑ x ∈ Spos, f x) + (∑ x ∈ Sneg, f x) := by
-      change ∑ x ∈ (Finset.univ : Finset (Fin d → Bool)), f x = _
-      rw [hsplit, Finset.sum_union hdisj]
+      rw [← Finset.sum_union hdisj, ← hsplit]
     have hpos_val : ∑ x ∈ Spos, f x =
         ((1 + β * boolSign z) / 2) * Real.log (1 + β * boolSign z) := by
       have hconst : ∀ x ∈ Spos, f x = ((1 + β * boolSign z) / (2 ^ d : ℝ)) *
@@ -978,7 +977,8 @@ private lemma clippedQuadLoss_var_rep {lam : ℝ} (hlam0 : 0 ≤ lam) (u : ℝ) 
         exact mul_nonneg h1 h2
       · have hmin : min lam u = u := min_eq_right hul
         have hmax : max (-lam) u = u := max_eq_right hlu
-        rw [hmin, hmax, sub_self, sub_zero]
+        have h0 : (u - u) ^ 2 = 0 := by ring
+        rw [hmin, hmax, h0, sub_zero]
         exact sq_nonneg (u - v')
     linarith
 
@@ -1005,25 +1005,29 @@ private lemma editLoss_true_envelope {β lam z : ℝ} (hβ0 : 0 ≤ β) (hβ1 : 
   have hpos1 : 0 ≤ (1 + β) / 2 := by linarith only [hβ0]
   have hpos2 : 0 ≤ (1 - β) / 2 := by linarith only [hβ1]
   have h1mvp_sq : (1 - vp) ^ 2 ≤ 4 := by
-    have hsq : (1 - vp) ^ 2 ≤ (2 : ℝ) ^ 2 :=
-      sq_le_sq.mpr (by rw [abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]; exact abs_le.mpr
-        ⟨by linarith only [hvp1, hlam1], by linarith only [hvp0, hlam1]⟩)
-    linarith only [hsq]
+    have hlo : 0 ≤ 2 + (1 - vp) := by linarith only [hvp1, hlam1]
+    have hhi : 0 ≤ 2 - (1 - vp) := by linarith only [hvp0, hlam1]
+    have hmul := mul_nonneg hlo hhi
+    have hid : 4 - (1 - vp) ^ 2 = (2 + (1 - vp)) * (2 - (1 - vp)) := by ring
+    linarith only [hmul, hid]
   have h1mvn_sq : (1 - vn) ^ 2 ≤ 4 := by
-    have hsq : (1 - vn) ^ 2 ≤ (2 : ℝ) ^ 2 :=
-      sq_le_sq.mpr (by rw [abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]; exact abs_le.mpr
-        ⟨by linarith only [hvn1, hlam1], by linarith only [hvn0, hlam1]⟩)
-    linarith only [hsq]
+    have hlo : 0 ≤ 2 + (1 - vn) := by linarith only [hvn1, hlam1]
+    have hhi : 0 ≤ 2 - (1 - vn) := by linarith only [hvn0, hlam1]
+    have hmul := mul_nonneg hlo hhi
+    have hid : 4 - (1 - vn) ^ 2 = (2 + (1 - vn)) * (2 - (1 - vn)) := by ring
+    linarith only [hmul, hid]
   have h1pvp_sq : (1 + vp) ^ 2 ≤ 4 := by
-    have hsq : (1 + vp) ^ 2 ≤ (2 : ℝ) ^ 2 :=
-      sq_le_sq.mpr (by rw [abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]; exact abs_le.mpr
-        ⟨by linarith only [hvp0, hlam1], by linarith only [hvp1, hlam1]⟩)
-    linarith only [hsq]
+    have hlo : 0 ≤ 2 + (1 + vp) := by linarith only [hvp0, hlam1]
+    have hhi : 0 ≤ 2 - (1 + vp) := by linarith only [hvp1, hlam1]
+    have hmul := mul_nonneg hlo hhi
+    have hid : 4 - (1 + vp) ^ 2 = (2 + (1 + vp)) * (2 - (1 + vp)) := by ring
+    linarith only [hmul, hid]
   have h1pvn_sq : (1 + vn) ^ 2 ≤ 4 := by
-    have hsq : (1 + vn) ^ 2 ≤ (2 : ℝ) ^ 2 :=
-      sq_le_sq.mpr (by rw [abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]; exact abs_le.mpr
-        ⟨by linarith only [hvn0, hlam1], by linarith only [hvn1, hlam1]⟩)
-    linarith only [hsq]
+    have hlo : 0 ≤ 2 + (1 + vn) := by linarith only [hvn0, hlam1]
+    have hhi : 0 ≤ 2 - (1 + vn) := by linarith only [hvn1, hlam1]
+    have hmul := mul_nonneg hlo hhi
+    have hid : 4 - (1 + vn) ^ 2 = (2 + (1 + vn)) * (2 - (1 + vn)) := by ring
+    linarith only [hmul, hid]
   have hA4 : A ≤ 4 := by
     dsimp [A]
     have ha1 : ((1 + β) / 2) * (1 - vp) ^ 2 ≤ ((1 + β) / 2) * 4 :=
@@ -1223,7 +1227,8 @@ theorem fw3a_minimax_dual_and_lipschitz {β lam D T : ℝ} (hβ0 : 0 ≤ β) (h�
         have h := le_abs_self (((y - x) / 2) * (Ax - Bx))
         rw [abs_mul, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_sub_comm] at h
         nlinarith [abs_nonneg (x - y)]
-      exact abs_le.mpr ⟨by linarith, by linarith⟩
+      change |editLoss β lam true x - editLoss β lam true y| ≤ 2 * |x - y|
+      exact abs_le.mpr ⟨by linarith [h2, hb2], by linarith [h1, hb1]⟩
 
 end ThreeAtomAndDual
 
@@ -1283,7 +1288,7 @@ theorem fw4a_failed_cert_pbad {n : ℕ} (hn : 0 < n)
     have h2 := div_le_div_of_nonneg_right h1 hn_pos.le
     have hdiv : (2 * (n : ℝ) * Real.log 2 - (n : ℝ) * r + H_M_given_SR) / (n : ℝ) =
         2 * Real.log 2 - r + H_M_given_SR / (n : ℝ) := by
-      rw [add_div, sub_div, mul_div_cancel_right₀ _ hn_pos.ne',
+      rw [add_div, sub_div, mul_div_cancel_left₀ _ hn_pos.ne',
         show 2 * (n : ℝ) * Real.log 2 = (2 * Real.log 2) * (n : ℝ) by ring,
         mul_div_cancel_right₀ _ hn_pos.ne']
     linarith
@@ -1328,7 +1333,7 @@ theorem fw4r_boundary_nonattainment_converse {n : ℕ} (hn : 0 < n)
     have h2 := div_le_div_of_nonneg_right h1 hn_pos.le
     have hdiv : (2 * (n : ℝ) * Real.log 2 - (n : ℝ) * r + H_M_given_SR) / (n : ℝ) =
         2 * Real.log 2 - r + H_M_given_SR / (n : ℝ) := by
-      rw [add_div, sub_div, mul_div_cancel_right₀ _ hn_pos.ne',
+      rw [add_div, sub_div, mul_div_cancel_left₀ _ hn_pos.ne',
         show 2 * (n : ℝ) * Real.log 2 = (2 * Real.log 2) * (n : ℝ) by ring,
         mul_div_cancel_right₀ _ hn_pos.ne']
     linarith
@@ -1491,7 +1496,9 @@ theorem fw6_balanced_shell_partition :
           rw [one_mul, mul_one_div_cancel h1px.ne']
         have hd2 : HasDerivAt (fun y : ℝ => y + y ^ 2 / 3) (1 + 2 * x / 3) x :=
           ((hasDerivAt_id x).add ((hasDerivAt_pow 2 x).div_const 3)).congr_deriv (by ring)
-        have hcomb := (hd1.fun_sub hd2).congr_deriv (by dsimp [g]; ring)
+        have hcomb : HasDerivAt (fun y : ℝ => (1 + y) * Real.log (1 + y) - (y + y ^ 2 / 3))
+            (g x) x :=
+          (hd1.fun_sub hd2).congr_deriv (by dsimp [g]; ring)
         have hfeq : f = fun y : ℝ => (1 + y) * Real.log (1 + y) - (y + y ^ 2 / 3) :=
           funext (fun y => by dsimp [f]; ring)
         rw [hfeq]
@@ -1519,11 +1526,14 @@ theorem fw6_balanced_shell_partition :
         have h1mx : 0 < 1 - x := by linarith [hx'.2, hu1]
         have hs : HasDerivAt (fun y : ℝ => 1 - y) (-1) x :=
           ((hasDerivAt_const x (1 : ℝ)).fun_sub (hasDerivAt_id x)).congr_deriv (by ring)
-        have hd1 := (hs.fun_mul (hs.log h1mx.ne')).congr_deriv
-          (by rw [mul_div_cancel₀ _ h1mx.ne']; ring)
+        have hd1 : HasDerivAt (fun y : ℝ => (1 - y) * Real.log (1 - y)) (-Real.log (1 - x) - 1) x :=
+          (hs.fun_mul (hs.log h1mx.ne')).congr_deriv
+            (by rw [mul_div_cancel₀ _ h1mx.ne']; ring)
         have hd2 : HasDerivAt (fun y : ℝ => y - y ^ 2 / 2) (1 - x) x :=
           ((hasDerivAt_id x).fun_sub ((hasDerivAt_pow 2 x).div_const 2)).congr_deriv (by ring)
-        have hcomb := (hd1.fun_add hd2).congr_deriv (by ring)
+        have hcomb : HasDerivAt (fun y : ℝ => (1 - y) * Real.log (1 - y) + (y - y ^ 2 / 2))
+            (-Real.log (1 - x) - x) x :=
+          (hd1.fun_add hd2).congr_deriv (by ring)
         have hqeq : qf = fun y : ℝ => (1 - y) * Real.log (1 - y) + (y - y ^ 2 / 2) :=
           funext (fun y => by dsimp [qf]; ring)
         rw [hqeq]
@@ -1735,7 +1745,7 @@ theorem fw7b_piecewise_baseline_tangent {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
         rw [← hsum_w, Finset.mul_sum, ← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl (fun i _ => ?_)
         unfold paidLoss
-        cases hji : j i <;> simp only [hji, Bool.false_eq_true, ↓reduceIte] <;> ring
+        cases hji : j i <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> ring
       have hz_le_rel : z ≤ ∑ i ∈ S, w i * (if j i then t else m i) := by linarith
       unfold baselineFormula
       dsimp only
@@ -2148,13 +2158,9 @@ private lemma fw8_gap_strictMonoOn :
     have h1pz : 1 + z ≠ 0 := by linarith [hz.1]
     have h1mz : 1 - z ≠ 0 := by linarith [hz.2]
     have hdiv : (1 + z) / (1 - z) ≠ 0 := div_ne_zero h1pz h1mz
-    have hlog_comp : ContinuousAt (fun y : ℝ => Real.log ((1 + y) / (1 - y))) z :=
-      (Real.continuousAt_log hdiv).comp
-        ((continuousAt_const.add continuousAt_id).div
-          (continuousAt_const.sub continuousAt_id) h1mz)
     have hc1 : ContinuousAt (fun y : ℝ => (y - (2 / 5 : ℝ)) * phiCapDeriv y) z := by
       unfold phiCapDeriv
-      exact (continuousAt_id.sub continuousAt_const).mul (continuousAt_const.mul hlog_comp)
+      fun_prop (disch := assumption)
     exact (hc1.sub phiCap_continuous.continuousAt).continuousWithinAt
   refine strictMonoOn_of_hasDerivWithinAt_pos (f' := fun z => (z - (2 / 5 : ℝ)) * phiCapSecondDeriv z)
     (convex_Ico (2 / 5 : ℝ) 1) hcont ?_ ?_
@@ -2174,8 +2180,8 @@ private lemma fw8_gap_strictMonoOn :
     exact mul_pos (sub_pos.mpr hz'.1) (div_pos one_pos hpos)
 
 private lemma fw8_root_and_eps_enclosure
-    (hRdd_tight_lo : (0.184032103584240 : ℝ) ≤ phiCap (4 / 5) / 2)
-    (hRdd_tight_hi : phiCap (4 / 5) / 2 ≤ (0.184032103584255 : ℝ)) :
+    (hRdd_tight_lo : (184032103584248 / 1000000000000000 : ℝ) ≤ phiCap (4 / 5) / 2)
+    (hRdd_tight_hi : phiCap (4 / 5) / 2 ≤ (184032103584249 / 1000000000000000 : ℝ)) :
     ∃ x_t, (2 / 5 : ℝ) < x_t ∧ x_t < 1 ∧ (x_t - 2 / 5) * phiCapDeriv x_t = phiCap x_t ∧
       (0.1801071775388 : ℝ) ≤ baselineFormula (2 / 5) x_t (1 / 5) ∧
       baselineFormula (2 / 5) x_t (1 / 5) ≤ (0.1801071775389 : ℝ) ∧
@@ -2215,8 +2221,8 @@ private lemma fw8_root_and_eps_enclosure
     have hx_le := le_of_not_gt hle
     have hlog_pos : 0 < Real.log ((1 + z_lo) ^ 7 * (1 - z_lo) ^ 3) := Real.log_pos hp_lo
     have hgap_neg : (z_lo - (2 / 5 : ℝ)) * phiCapDeriv z_lo - phiCap z_lo < 0 := by
-      have heq := hgap_eq z_lo (by dsimp [z_lo]; norm_num) (by dsimp [z_lo]; norm_num)
-      linarith [heq, hlog_pos]
+      rw [hgap_eq z_lo (by dsimp [z_lo]; norm_num) (by dsimp [z_lo]; norm_num)]
+      exact mul_neg_of_neg_of_pos (by norm_num) hlog_pos
     rcases eq_or_lt_of_le hx_le with rfl | hlt
     · linarith
     · have := fw8_gap_strictMonoOn ⟨hxt_lo.le, hxt_hi⟩
@@ -2228,8 +2234,8 @@ private lemma fw8_root_and_eps_enclosure
     have hlog_neg : Real.log ((1 + z_hi) ^ 7 * (1 - z_hi) ^ 3) < 0 :=
       Real.log_neg (by dsimp [z_hi]; positivity) hp_hi
     have hgap_pos : 0 < (z_hi - (2 / 5 : ℝ)) * phiCapDeriv z_hi - phiCap z_hi := by
-      have heq := hgap_eq z_hi (by dsimp [z_hi]; norm_num) (by dsimp [z_hi]; norm_num)
-      linarith [heq, hlog_neg]
+      rw [hgap_eq z_hi (by dsimp [z_hi]; norm_num) (by dsimp [z_hi]; norm_num)]
+      exact mul_pos_of_neg_of_neg (by norm_num) hlog_neg
     rcases eq_or_lt_of_le hx_ge with rfl | hlt
     · linarith
     · have := fw8_gap_strictMonoOn
@@ -2237,7 +2243,9 @@ private lemma fw8_root_and_eps_enclosure
       linarith
   have hz_mem_mid : (2 / 5 : ℝ) < 1 - 2 * (1 / 5 : ℝ) ∧ (1 - 2 * (1 / 5 : ℝ)) < x_t := by
     have hzlo_gt : (3 / 5 : ℝ) < z_lo := by dsimp [z_lo]; norm_num
-    constructor <;> [norm_num; linarith [hx_ge_zlo, hzlo_gt]]
+    constructor
+    · norm_num
+    · linarith [hx_ge_zlo, hzlo_gt]
   have hR0_eq : baselineFormula (2 / 5) x_t (1 / 5) = (1 / 5 : ℝ) * phiCapDeriv x_t := by
     unfold baselineFormula
     dsimp only
@@ -2247,8 +2255,8 @@ private lemma fw8_root_and_eps_enclosure
       have hne : x_t - 2 / 5 ≠ 0 := by linarith
       rw [h15, ← hxt_eq, mul_div_assoc,
         show (1 / 5 : ℝ) * ((x_t - 2 / 5) * phiCapDeriv x_t / (x_t - 2 / 5)) =
-          (1 / 5 : ℝ) * phiCapDeriv x_t by rw [mul_div_cancel_right₀ _ hne]]
-    · exact absurd hz_mem_mid.2 (not_lt.mpr h2)
+          (1 / 5 : ℝ) * phiCapDeriv x_t by rw [mul_div_cancel_left₀ _ hne]]
+    · exact absurd hz_mem_mid.2 h2
   have hd_lo : phiCapDeriv z_lo < phiCapDeriv x_t :=
     phiCapDeriv_strictMonoOn ⟨by dsimp [z_lo]; norm_num, by dsimp [z_lo]; norm_num⟩
       ⟨by linarith, hxt_hi⟩ hx_ge_zlo
@@ -2264,14 +2272,30 @@ private lemma fw8_root_and_eps_enclosure
     have h1mz : 0 < 1 - z := by linarith
     have h1mz0 : 0 < 1 - z0 := by dsimp [z0]; norm_num
     have h1mzz0 : 0 < 1 - z * z0 := by
-      have hz0' : 0 < z := by dsimp [z0] at hzz0; linarith
-      have : z * z0 < 1 * (179 / 250) := by dsimp [z0]; nlinarith only [hz1, hz0']
+      have hzz : z * (179 / 250 : ℝ) < 1 * (179 / 250) := by linarith only [hz1]
+      dsimp [z0]
+      linarith only [hzz]
+    have hadd_pos : 0 < 1 + (z - z0) / (1 - z * z0) := by
+      have : 0 ≤ (z - z0) / (1 - z * z0) := div_nonneg (sub_nonneg.mpr hzz0.le) h1mzz0.le
       linarith only [this]
+    have hsub_pos : 0 < 1 - (z - z0) / (1 - z * z0) := by
+      rw [sub_pos, div_lt_one h1mzz0]
+      have hpos_prod : 0 < (1 - z) * (1 + z0) := mul_pos h1mz (by dsimp [z0]; norm_num)
+      have hid : (1 - z * z0) - (z - z0) = (1 - z) * (1 + z0) := by ring
+      linarith only [hpos_prod, hid]
+    have h1pz0_ne : 1 + z0 ≠ 0 := by dsimp [z0]; norm_num
+    have hid_add : 1 + (z - z0) / (1 - z * z0) = (1 + z) * (1 - z0) / (1 - z * z0) := by
+      field_simp [h1mzz0.ne']
+      ring
+    have hid_sub : 1 - (z - z0) / (1 - z * z0) = (1 - z) * (1 + z0) / (1 - z * z0) := by
+      field_simp [h1mzz0.ne']
+      ring
     have hprod : (1 + z) / (1 - z) = 2 ^ 2 * ((1 + z0) / (4 * (1 - z0))) *
         ((1 + (z - z0) / (1 - z * z0)) / (1 - (z - z0) / (1 - z * z0))) := by
-      field_simp [h1mz.ne', h1mz0.ne', h1mzz0.ne']
+      rw [hid_add, hid_sub, div_div_div_cancel_right₀ h1mzz0.ne']
+      field_simp [h1mz.ne', h1mz0.ne', h1pz0_ne]
       ring
-    rw [hprod, Real.log_mul (by positivity) (by positivity),
+    rw [hprod, Real.log_mul (by positivity) (div_pos hadd_pos hsub_pos).ne',
       Real.log_mul (by norm_num) (by positivity), Real.log_pow]
     push_cast
     ring
@@ -2291,25 +2315,36 @@ private lemma fw8_root_and_eps_enclosure
     (by rw [oddSeries_three]; dsimp [d_hi, z_hi, z0]; norm_num)
   have hdz_lo_eq := hatanh_add z_lo (by dsimp [z_lo, z0]; norm_num) (by dsimp [z_lo]; norm_num)
   have hdz_hi_eq := hatanh_add z_hi (by dsimp [z_hi, z0]; norm_num) (by dsimp [z_hi]; norm_num)
-  have hR0_tight_lo : (0.180107177538850 : ℝ) ≤ baselineFormula (2 / 5) x_t (1 / 5) := by
+  have hR0_tight_lo : (180107177538853 / 1000000000000000 : ℝ) ≤ baselineFormula (2 / 5) x_t (1 / 5) := by
     rw [hR0_eq]
-    have h1 : (0.90053588769425 : ℝ) ≤ phiCapDeriv z_lo := by
+    have h1 : (900535887694265 / 1000000000000000 : ℝ) ≤ phiCapDeriv z_lo := by
       rw [hdz_lo_eq]
       change _ ≤ (2 * Real.log 2 + Real.log ((1 + (179 / 250 : ℝ)) / (4 * (1 - 179 / 250))) +
         Real.log ((1 + d_lo) / (1 - d_lo))) / 2
       linarith [ln2_lo, lqz0_lo, hd_lo_b.1]
-    linarith [h1, hd_lo]
-  have hR0_tight_hi : baselineFormula (2 / 5) x_t (1 / 5) ≤ (0.180107177538860 : ℝ) := by
+    have h2 : (900535887694265 / 1000000000000000 : ℝ) ≤ phiCapDeriv x_t := h1.trans hd_lo.le
+    calc
+      (180107177538853 / 1000000000000000 : ℝ) =
+          (1 / 5 : ℝ) * (900535887694265 / 1000000000000000 : ℝ) := by norm_num
+      _ ≤ (1 / 5 : ℝ) * phiCapDeriv x_t := mul_le_mul_of_nonneg_left h2 (by norm_num)
+  have hR0_tight_hi : baselineFormula (2 / 5) x_t (1 / 5) ≤ (180107177538855 / 1000000000000000 : ℝ) := by
     rw [hR0_eq]
-    have h1 : phiCapDeriv z_hi ≤ (0.90053588769430 : ℝ) := by
+    have h1 : phiCapDeriv z_hi ≤ (900535887694275 / 1000000000000000 : ℝ) := by
       rw [hdz_hi_eq]
       change (2 * Real.log 2 + Real.log ((1 + (179 / 250 : ℝ)) / (4 * (1 - 179 / 250))) +
         Real.log ((1 + d_hi) / (1 - d_hi))) / 2 ≤ _
       linarith [ln2_hi, lqz0_hi, hd_hi_b.2]
-    linarith [h1, hd_hi]
-  exact ⟨x_t, hxt_lo, hxt_hi, hxt_eq, by linarith [hR0_tight_lo], by linarith [hR0_tight_hi],
-    by linarith [hRdd_tight_lo, hR0_tight_hi], by linarith [hRdd_tight_hi, hR0_tight_lo],
-    by linarith [hRdd_tight_lo, hR0_tight_hi]⟩
+    have h2 : phiCapDeriv x_t ≤ (900535887694275 / 1000000000000000 : ℝ) := hd_hi.le.trans h1
+    calc
+      (1 / 5 : ℝ) * phiCapDeriv x_t ≤
+          (1 / 5 : ℝ) * (900535887694275 / 1000000000000000 : ℝ) := mul_le_mul_of_nonneg_left h2 (by norm_num)
+      _ = (180107177538855 / 1000000000000000 : ℝ) := by norm_num
+  refine ⟨x_t, hxt_lo, hxt_hi, hxt_eq, ?_, ?_, ?_, ?_, ?_⟩
+  · exact le_trans (by norm_num) hR0_tight_lo
+  · exact le_trans hR0_tight_hi (by norm_num)
+  · exact le_trans (by norm_num) (sub_le_sub hRdd_tight_lo hR0_tight_hi)
+  · exact le_trans (sub_le_sub hRdd_tight_hi hR0_tight_lo) (by norm_num)
+  · linarith only [hRdd_tight_lo, hR0_tight_hi]
 
 /-- Certified positive cushion enclosure (`FW8`): explicit contact at `β = 3/5, t = 2/5, λ = 1/4,
 D = 1/5, T = 57/80`, positive dual multipliers `(α, χ)`, strict shallow-test bound `Φ(7/10)`,
@@ -2499,7 +2534,8 @@ theorem fw8_positive_cushion_certified_enclosure :
     have htang := phiCap_sub_tangent_nonneg (x := m) (y := m_opt)
       (by dsimp [t] at hmt; linarith) hm1
       (by dsimp [m_opt]; norm_num) (by dsimp [m_opt]; norm_num)
-    linarith
+    dsimp only [m_opt] at htang ⊢
+    linarith only [htang]
   have hshallow : ∀ m, 0 ≤ m → m ≤ 1 →
       phiCap (7 / 10) ≤ phiCap m + (2 * phiCapDeriv (7 / 10)) * (clippedQuadLoss lam m - T) := by
     intro m hm0 hm1
@@ -2532,11 +2568,11 @@ theorem fw8_positive_cushion_certified_enclosure :
         nlinarith [hderiv710_ge, hquad]
       linarith [hsh_hi, hderiv710_ge, hphi0, hprod]
   -- Step 4: Obtain tangent root `x_t`, baseline `R0`, and `eps_min` enclosures via `fw8_root_and_eps_enclosure`.
-  have hRdd_tight_lo : (0.184032103584240 : ℝ) ≤ phiCap m_opt / 2 := by
+  have hRdd_tight_lo : (184032103584248 / 1000000000000000 : ℝ) ≤ phiCap m_opt / 2 := by
     dsimp [m_opt]
     rw [hphi45_eq]
     linarith
-  have hRdd_tight_hi : phiCap m_opt / 2 ≤ (0.184032103584255 : ℝ) := by
+  have hRdd_tight_hi : phiCap m_opt / 2 ≤ (184032103584249 / 1000000000000000 : ℝ) := by
     dsimp [m_opt]
     rw [hphi45_eq]
     linarith

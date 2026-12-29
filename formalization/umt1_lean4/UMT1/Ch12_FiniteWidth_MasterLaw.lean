@@ -229,8 +229,12 @@ theorem sf1_private_coin_convexity_bound {R : ℕ} (q : Fin R → ℝ)
             Finset.sum_le_sum (fun r _ => mul_le_mul_of_nonneg_left (hpt r i) (hq0 r))
       _ = (∑ r : Fin R, q r) * (Vbar i / (Vbar i + L)) +
             (L / (Vbar i + L) ^ 2) * (∑ r : Fin R, q r * V r i - (∑ r : Fin R, q r) * Vbar i) := by
-          simp_rw [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-          simp_rw [← Finset.mul_sum]
+          have hid_r : ∀ r : Fin R,
+              q r * (Vbar i / (Vbar i + L) + (L / (Vbar i + L) ^ 2) * (V r i - Vbar i)) =
+                q r * (Vbar i / (Vbar i + L)) + (L / (Vbar i + L) ^ 2) * (q r * V r i) -
+                  q r * ((L / (Vbar i + L) ^ 2) * Vbar i) := fun r => by ring
+          simp_rw [hid_r, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+            ← Finset.sum_mul, ← Finset.mul_sum]
           ring
       _ = Vbar i / (Vbar i + L) := by
           rw [hq1]; dsimp [Vbar]; ring
@@ -395,14 +399,14 @@ theorem sf1_four_site_partition_and_coin_separation :
     · dsimp only
       have hmul_J : Real.sqrt (H / J) * J = L_det := by
         dsimp [L_det]
-        refine (Real.sqrt_eq_iff_eq_sq (mul_pos hH_pos hJ_pos).le
-          (mul_nonneg (Real.sqrt_nonneg _) hJ_pos.le)).mpr ?_
+        refine ((Real.sqrt_eq_iff_eq_sq (mul_pos hH_pos hJ_pos).le
+          (mul_nonneg (Real.sqrt_nonneg _) hJ_pos.le)).mpr ?_).symm
         rw [mul_pow, Real.sq_sqrt (div_pos hH_pos hJ_pos).le]
         field_simp [hJ_pos.ne']
       have hdiv_H : H / Real.sqrt (H / J) = L_det := by
         dsimp [L_det]
-        refine (Real.sqrt_eq_iff_eq_sq (mul_pos hH_pos hJ_pos).le
-          (div_nonneg hH_pos.le (Real.sqrt_nonneg _))).mpr ?_
+        refine ((Real.sqrt_eq_iff_eq_sq (mul_pos hH_pos hJ_pos).le
+          (div_nonneg hH_pos.le (Real.sqrt_nonneg _))).mpr ?_).symm
         rw [div_pow, Real.sq_sqrt (div_pos hH_pos hJ_pos).le]
         field_simp [hH_pos.ne', hJ_pos.ne']
       have hadd1 : ∀ a b : ℝ, a + b - a = b := fun a b => by ring
@@ -826,7 +830,7 @@ theorem sf2b_tilted_first_moment_and_stirling :
     change F t ≤ J0 - 1 / 40000
     rw [← ha]
     rcases ht with hle | hge
-    · exact le_trans (hF_mono_left ⟨abs_nonneg t, by linarith only [hle]⟩
+    · exact le_trans (hF_mono_left ⟨abs_nonneg t, by linarith only [hle, hth_lo]⟩
         ⟨by norm_num, by linarith only [hth_lo]⟩ hle) hF_53
     · exact le_trans (hF_anti_right (show theta ≤ 0.57 by linarith only [hth_hi])
         (show theta ≤ |t| by linarith only [hth_hi, hge]) hge) hF_57
@@ -861,7 +865,7 @@ theorem sf2b_tilted_first_moment_and_stirling :
       ring
     rw [hid, htail] at hb
     have h1 : ((l : ℝ) + 1 / 2) * (2 * r) = 1 := by
-      dsimp [r]; field_simp [(by linarith : 2 * (l : ℝ) + 1 ≠ 0)]; ring
+      dsimp [r]; field_simp [(by linarith : 2 * (l : ℝ) + 1 ≠ 0)]
     have h2 : ((l : ℝ) + 1 / 2) * (2 * r + 1 / (6 * (l : ℝ) * ((l : ℝ) + 1) * (2 * (l : ℝ) + 1))) - 1 =
         1 / (12 * (l : ℝ) * ((l : ℝ) + 1)) := by
       dsimp [r]; field_simp [(by linarith : 2 * (l : ℝ) + 1 ≠ 0), hl_pos.ne', hl1_pos.ne']; ring
@@ -907,7 +911,8 @@ theorem sf2_finite_width_converse_and_achievability :
           simp only [oddLogPartial]; norm_num
         linarith
       linarith
-    rw [← Real.exp_log hlhs_pos]
+    have hn_cast : ((60000000 : ℕ) : ℝ) = (60000000 : ℝ) := by norm_num
+    rw [hn_cast, ← Real.exp_log hlhs_pos]
     exact Real.exp_lt_one_iff.mpr hlog_lhs
   · intro M hM S q hexp
     have hM_pos : (0 : ℝ) < (M : ℝ) := Nat.cast_pos.mpr hM
@@ -1058,9 +1063,9 @@ theorem um1a_finite_and_gaussian_joint_separation :
      -- Universal joint failure under `1/c - 1` shadow price:
      (∀ {m : ℕ} (law : Fin m → ℝ) (V : Fin m → ℝ) (_hlaw0 : ∀ i, 0 ≤ law i)
        (_hlaw1 : ∑ i : Fin m, law i = 1) (_hV0 : ∀ i, 0 ≤ V i)
-       (c : ℝ) (hc_lo : 1 / 5 ≤ c) (hc_hi : c ≤ 12 / 25)
-       (hEV : (2 * c - c ^ 2) * (∑ i : Fin m, law i * (V i) ^ 2) = U)
-       (S_gap : Finset (Fin m)) (hS_prob : q_gap ≤ ∑ i ∈ S_gap, law i),
+       (c : ℝ) (_hc_lo : 1 / 5 ≤ c) (_hc_hi : c ≤ 12 / 25)
+       (_hEV : (2 * c - c ^ 2) * (∑ i : Fin m, law i * (V i) ^ 2) = U)
+       (S_gap : Finset (Fin m)) (_hS_prob : q_gap ≤ ∑ i ∈ S_gap, law i),
        let A : ℝ := ∑ i : Fin m, law i * (V i) ^ 2
        let lam : ℝ := c - d
        let B : ℝ := c ^ 2 * A + eps
@@ -1255,7 +1260,7 @@ lemma regimePrice_mono {k : ℕ} {β X Y : ℝ} (hX : 0 ≤ X) (hXY : X ≤ Y) :
   · exact hXY
   · refine min_le_min hXY (div_le_div_of_nonneg_right (pow_le_pow_left₀ hX hXY 2) (sq_nonneg β))
 
-lemma regimePrice_subadd_four {k : ℕ} {β A C : ℝ} (hβ : 0 < β) (hA : 0 ≤ A) (hC : 0 ≤ C) :
+lemma regimePrice_subadd_four {k : ℕ} {β A C : ℝ} (_hβ : 0 < β) (hA : 0 ≤ A) (hC : 0 ≤ C) :
     max (regimePrice k β A) (regimePrice k β C) ≤ regimePrice k β (A + C) ∧
     regimePrice k β (A + C) ≤ 4 * max (regimePrice k β A) (regimePrice k β C) := by
   constructor
@@ -1291,8 +1296,8 @@ theorem um2_combined_two_sided_order (k : ℕ) (β η U B z lam : ℝ)
     let ζ : ℝ := (max 0 (U - B)) ^ 2 / (4 * B)
     let ampEx : ℝ := (max 0 (z - lam)) ^ 2
     let X : ℝ := η + ζ + ampEx
-    have hζ : 0 ≤ ζ := div_nonneg (sq_nonneg _) (by positivity)
-    have hA : 0 ≤ ampEx := sq_nonneg _
+    have _hζ : 0 ≤ ζ := div_nonneg (sq_nonneg _) (by positivity)
+    have _hA : 0 ≤ ampEx := sq_nonneg _
     max (regimePrice k β η) (max (regimePrice k β ζ) (regimePrice k β ampEx)) ≤
       regimePrice k β X ∧
     regimePrice k β X ≤
@@ -1607,7 +1612,7 @@ private lemma um3_comparability (w β z e l : ℝ)
         have h2wz : (u - a) * l ≤ 2 * u * (w * z * e) := by
           have hua : u - a = w * z ^ 2 := by dsimp [a, u]; ring
           rw [hua]
-          nlinarith only [hl_lt, hw0]
+          nlinarith only [hl_lt, hw0, hz]
         have h2A : 2 * u * (l / 2 - w * z * e) ≤ a * l := by linarith only [h2wz]
         have hsq : (2 * u * (l / 2 - w * z * e)) ^ 2 ≤ (a * l) ^ 2 :=
           pow_le_pow_left₀ (mul_nonneg (by positivity) hA_nn) h2A 2
@@ -2056,7 +2061,7 @@ theorem um3a_fixed_allocation_tangency_and_e4_coeff :
           mul_lt_mul'' hden1 hden2 hl_t.le h1r2.le
         linarith only [hden0]
       exact div_lt_div₀ (mul_lt_mul_of_pos_left hnum (mul_pos hw hzt)) hden.le
-        (mul_pos (mul_pos two_pos hl_t) h1r2) (mul_pos (mul_pos two_pos hr_t) h1z2)
+        (by positivity) (mul_pos (mul_pos two_pos hl_t) h1r2)
     have hhigh_lt : high < (1 + 4 * margin) * lead := by
       rw [hhigh_eq]
       have hzt_le : (z - t) / (left - t) ≤ 1 := (div_le_one hl_t).mpr (sub_le_sub_right hleft_gt.le t)
@@ -2077,12 +2082,13 @@ theorem um3a_fixed_allocation_tangency_and_e4_coeff :
             margin / 6 := by
           have hm2 : margin ^ 2 ≤ margin / 100 := by nlinarith only [hm0, hm1]
           have h1m_sq : (1 + margin) ^ 2 ≤ 2 := by nlinarith only [hm0, hm1]
-          have hm10_sq : (margin / 10) ^ 2 ≤ margin / 1000 := by linarith only [hm2]
+          have hm10_sq : (margin / 10) ^ 2 ≤ margin / 1000 := by
+            linarith only [hm2, show (margin / 10) ^ 2 = margin ^ 2 / 100 by ring]
           have hp1 : (1 + margin) * (margin / 10) ≤ margin * 101 / 1000 := by
             nlinarith only [hm0, hm1]
           have hp2 : (1 + margin) ^ 2 * (margin / 10) ^ 2 ≤ 2 * (margin / 1000) := by
             nlinarith only [h1m_sq, hm10_sq, hm0]
-          linarith only [hp1, hp2]
+          linarith only [hp1, hp2, hm0]
         have hdb1 : dx * (1 + margin) * (2 * z + dx * (1 + margin)) ≤ (margin / 6) * (1 - z ^ 2) := by
           rw [hdiff_bound]
           have ha : (1 + margin) * (2 * z * dx) ≤ (1 + margin) * ((margin / 10) * (1 - z ^ 2)) :=
@@ -2139,14 +2145,14 @@ theorem um3b_converse_second_order_residual_bounds :
     (∀ z x : ℝ, 0 ≤ z → z ≤ x → x < 1 →
       (x - z) ^ 2 / (2 * (1 - z ^ 2)) ≤
         phiCap x - phiCap z - phiCapDeriv z * (x - z)) ∧
-    (∀ {m : ℕ} (p R : Fin m → ℝ) (hp : ∀ i, 0 ≤ p i) (hp1 : ∑ i : Fin m, p i = 1)
-      (z : ℝ) (hz0 : 0 ≤ z) (hzR : ∀ i, z ≤ R i) (hR1 : ∀ i, R i < 1),
+    (∀ {m : ℕ} (p R : Fin m → ℝ) (_hp : ∀ i, 0 ≤ p i) (_hp1 : ∑ i : Fin m, p i = 1)
+      (z : ℝ) (_hz0 : 0 ≤ z) (_hzR : ∀ i, z ≤ R i) (_hR1 : ∀ i, R i < 1),
       let rBar : ℝ := ∑ i : Fin m, p i * R i
       let breg : ℝ := ∑ i : Fin m, p i * (phiCap (R i) - phiCap z - phiCapDeriv z * (R i - z))
       ∑ i : Fin m, p i * (R i - z) ^ 2 ≤ 2 * (1 - z ^ 2) * breg ∧
       rBar ^ 2 ≤ ∑ i : Fin m, p i * (R i) ^ 2) ∧
     (∀ {m : ℕ} (p D' : Fin m → ℝ) (A B : Finset (Fin m))
-      (hp : ∀ i, 0 ≤ p i) (hAB_disj : Disjoint A B) (hAB_un : A ∪ B = Finset.univ)
+      (_hp : ∀ i, 0 ≤ p i) (_hAB_disj : Disjoint A B) (_hAB_un : A ∪ B = Finset.univ)
       (w β z e l : ℝ),
       0 < w → w < 1 → 0 < β → 0 < z → β ≤ z → 0 ≤ e → 0 ≤ l →
       ∑ i ∈ A, p i = 1 - w → ∑ i ∈ B, p i = w →

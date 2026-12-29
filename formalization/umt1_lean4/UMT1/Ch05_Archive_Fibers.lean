@@ -228,7 +228,8 @@ private lemma log_8pa_bounds :
   have hodd : oddSeries r 8 =
       (2 * r + 2 * r ^ 3 / 3 + 2 * r ^ 5 / 5 + 2 * r ^ 7 / 7) +
         (2 * r ^ 9 / 9 + 2 * r ^ 11 / 11 + 2 * r ^ 13 / 13 + 2 * r ^ 15 / 15) := by
-    rw [oddSeries_add_four r 4, oddSeries_add_four r 0, oddSeries_zero]
+    have h0 : oddSeries r 0 = 0 := rfl
+    rw [oddSeries_add_four r 4, oddSeries_add_four r 0, h0]
     push_cast
     ring
   have hlo : (3215450237824752 / 10000000000000000 : ℝ) ≤ oddSeries r 8 := by
@@ -627,7 +628,7 @@ theorem ar4b_wide_block_upper_code {O R_tape M_lbl Out : Type*} [Fintype M_lbl]
 `log(1 / (1 - ε))` when dropped strip mass `ε < 1`. -/
 theorem ar4c_rare_end_strip_reweighting {α : Type*} [Fintype α] [DecidableEq α]
     (p : FinDist α) (S : Finset α) (ε : ℝ)
-    (hε0 : 0 ≤ ε) (hε1 : ε < 1)
+    (_hε0 : 0 ≤ ε) (hε1 : ε < 1)
     (hmass : ∑ x ∈ S, p.prob x = 1 - ε) :
     let q : α → ℝ := fun x => if x ∈ S then p.prob x / (1 - ε) else 0
     (∑ x : α, q x = 1) ∧
@@ -1327,7 +1328,7 @@ private lemma ar5CornerFn_11 {a s g1 g2 : ℝ}
     have hinv2_hi : (1 / a) ^ 2 ≤ (1 / (172407137 / 1000000000 : ℝ)) ^ 2 := by
       rw [sq, sq]; exact mul_le_mul hinv_hi hinv_hi (by positivity) (by positivity)
     rw [pow_succ, pow_succ]
-    exact mul_le_mul hinv2_hi hinv_hi (div_nonneg zero_le_one ha_pos.le) (by norm_num)
+    exact mul_le_mul hinv2_hi hinv_hi (div_nonneg zero_le_one ha_pos.le) (sq_nonneg _)
   have hN2_hi : N ^ 2 ≤ (1 + (1 - (172407137 / 1000000000 : ℝ)) * edge_val) ^ 2 := by
     rw [sq, sq]; exact mul_le_mul hN_hi hN_hi hN_nn (by positivity)
   have hsp2_hi : (s / 68) * N + (s / 68) * (1 - 2 * a) * end_val * N ^ 2 * (1 / a) ^ 3 ≤
@@ -1399,12 +1400,25 @@ private lemma ar5f_four_corners_pos {a s g1 g2 d y : ℝ}
     have h2 : 0 ≤ edge_val - y := sub_nonneg.mpr hy1
     exact mul_nonneg (mul_nonneg h1 hy0) h2
   have h0y : (1 / 5000 : ℝ) ≤ (1 - zy) * ar5CornerFn a s g1 g2 0 0 +
-      zy * ar5CornerFn a s g1 g2 0 edge_val := by nlinarith only [hzy0, hzy1, hc00, hc01]
+      zy * ar5CornerFn a s g1 g2 0 edge_val := by
+    dsimp only [edge_val]
+    nlinarith only [hzy0, hzy1, hc00, hc01]
   have h1y : (1 / 5000 : ℝ) ≤ (1 - zy) * ar5CornerFn a s g1 g2 end_val 0 +
       zy * ar5CornerFn a s g1 g2 end_val edge_val + (-alpha2_end) * y * (edge_val - y) := by
-    nlinarith only [hzy0, hzy1, hc10, hc11, hrem]
-  rw [ar5CornerFn_decomp a s g1 g2 d y ha_pos.ne']
-  nlinarith only [hzd0, hzd1, h0y, h1y]
+    have hrem' := hrem
+    dsimp only [edge_val] at hrem'
+    dsimp only [end_val, edge_val]
+    nlinarith only [hzy0, hzy1, hc10, hc11, hrem']
+  have hcomb : (1 / 5000 : ℝ) ≤ (1 - zd) * ((1 - zy) * ar5CornerFn a s g1 g2 0 0 +
+        zy * ar5CornerFn a s g1 g2 0 edge_val) +
+      zd * ((1 - zy) * ar5CornerFn a s g1 g2 end_val 0 +
+        zy * ar5CornerFn a s g1 g2 end_val edge_val + (-alpha2_end) * y * (edge_val - y)) := by
+    nlinarith only [hzd0, hzd1, h0y, h1y]
+  have hdec := ar5CornerFn_decomp a s g1 g2 d y ha_pos.ne'
+  dsimp only at hdec
+  dsimp only [zd, zy, end_val, edge_val, alpha2_end, k1_end, kp1_end, kp2_end, lam] at hcomb
+  rw [hdec]
+  exact hcomb
 
 /-- **AR5f**: Full root-box proof of the 14 Bernstein coefficients and 4-corner concavity bound
 across `d ∈ [0, 0.028]` and `y ∈ [0, 0.1]`. -/
@@ -2011,7 +2025,7 @@ theorem ra7_superlevel_refinement {d : ℕ} (hd : 1 ≤ d)
       have h := hs_pos ⟨i.1 + 1, hi⟩
       convert h using 2
       ext
-      simp only [Fin.val_succ, Fin.coe_castSucc]
+      simp only [Fin.val_succ, Fin.val_castSucc]
     have hlog := Real.log_le_sub_one_of_pos (div_pos his_pos hi_pos)
     have hinv : Real.log (s i.succ / s i.castSucc) =
         -Real.log (s i.castSucc / s i.succ) := by
@@ -2055,7 +2069,7 @@ theorem ra7_superlevel_refinement {d : ℕ} (hd : 1 ≤ d)
         have h := hs_pos ⟨i.1 + 1, hlt⟩
         convert h using 2
         ext
-        simp only [Fin.val_succ, Fin.coe_castSucc]
+        simp only [Fin.val_succ, Fin.val_castSucc]
       have h1 : s i.castSucc = sVal s i.1 := (sVal_eq s (by omega)).symm
       have h2 : s i.succ = sVal s (i.1 + 1) := (sVal_eq s (by omega)).symm
       rw [h1] at hi_pos ⊢

@@ -563,7 +563,7 @@ theorem eq8_private_phase_cache_rates
     rw [one_div, inv_mul_eq_div, div_le_div_iff₀ hm_pos (mul_pos hm_pos hlam)]
     nlinarith
   · have hconc : ConcaveOn ℝ (Set.Icc (0 : ℝ) Real.pi) Real.sin :=
-      (Real.strictConcaveOn_sin_Icc).concaveOn
+      strictConcaveOn_sin_Icc.concaveOn
     let w : Fin N → ℝ := fun _ => 1 / (N : ℝ)
     have hw0 : ∀ k ∈ (Finset.univ : Finset (Fin N)), 0 ≤ w k := fun _ _ => by positivity
     have hw1 : ∑ k ∈ (Finset.univ : Finset (Fin N)), w k = 1 := by
@@ -966,7 +966,7 @@ theorem gx1a_effective_edit_tolerance (lam x V Δ_g T : ℝ)
 orthogonal estimation identity `Δ_g + E (1 - V)^2 = E |g - ĝ|^2`, and scaled limit `s_g Δ_g → 1/2`. -/
 theorem gx2_u1_frame_loss_asymptotics
     (s_g Δ_g E_excess E_hat : ℝ)
-    (hs : 0 < s_g) (hΔ0 : 0 ≤ Δ_g) (hΔ1 : Δ_g ≤ 1)
+    (hs : 0 < s_g) (_hΔ0 : 0 ≤ Δ_g) (hΔ1 : Δ_g ≤ 1)
     (h_upper : Δ_g ≤ 1 / s_g)
     (h_orth : Δ_g + E_excess = E_hat)
     (hE_ex : 0 ≤ E_excess) (hE_ex_ub : E_excess ≤ 1 / (4 * s_g ^ 2))
@@ -1538,7 +1538,7 @@ theorem gx4a_pilot_snr32_surcharge
       have ht2 : (x - 2 / 5) * phiCap (4 / 5) - (2 / 5) * phiCap x ≤ 0 := by
         linarith only [hx_base]
       have ht3 : 0 ≤ x - 2 / 5 := by linarith only [ha_gt, hax]
-      have ht4 : 0 ≤ y - x := hlt.le
+      have ht4 : 0 ≤ y - x := sub_nonneg.mpr hlt.le
       rw [hid]
       nlinarith only [ht1, ht2, ht3, ht4]
     have hxy_fin : (y - 2 / 5) * phiCap x ≤ (x - 2 / 5) * phiCap y := by
@@ -1553,7 +1553,7 @@ theorem gx4a_pilot_snr32_surcharge
     h_secant m0 m0 m (by norm_num [m0]) le_rfl hm_ge_m0 (by linarith only [hm_le_m1, (by norm_num [m1] : m1 ≤ 1)]) hm0_base
   have hhi_rg : phiCap m / (5 * (m - 2 / 5)) ≤ phiCap m1 / (5 * (m1 - 2 / 5)) :=
     h_secant m0 m m1 (by norm_num [m0]) hm_ge_m0 hm_le_m1 (by norm_num [m1]) hm0_base
-  refine ⟨⟨?_, ?_⟩, ?_⟩
+  refine ⟨⟨hm_ge_m0, hm_le_m1⟩, ⟨?_, ?_⟩, ?_⟩
   · have hnum : (0.185813051 : ℝ) ≤ phiCap m0 / (5 * (m0 - 2 / 5)) := by
       rw [le_div_iff₀ (by norm_num [m0])]
       have hm0_den : 5 * (m0 - 2 / 5) = 5 * 0.418213826 := by norm_num [m0]
@@ -1573,7 +1573,7 @@ theorem gx4a_pilot_snr32_surcharge
     have hsq_rt2 : (1 / Real.sqrt 2) ^ 2 / 2 = 1 / 4 := by
       rw [div_pow, one_pow, Real.sq_sqrt (by norm_num)]
       norm_num
-    linarith only [h_phi45_lt, h_phi_rt2.1, hsq_rt2]
+    linarith only [h_phi45_lt, h_phi_rt2, hsq_rt2]
 
 end PhysicalJointGX
 
