@@ -4142,9 +4142,11 @@ theorem dr1a_output_count_m_plus_1_sharp (m : ℕ) (hm : 2 ≤ m) :
         have hpart : (Finset.univ : Finset (Fin (m + 1))) =
             {⟨0, by omega⟩, ⟨1, by omega⟩} ∪ (Finset.univ : Finset (Fin (m + 1))).filter (fun j => 2 ≤ j.1) := by
           ext j; simp only [Finset.mem_univ, Finset.mem_union, Finset.mem_insert,
-            Finset.mem_singleton, Finset.mem_filter, true_and, Fin.ext_iff]
-          change True ↔ (j.1 = 0 ∨ j.1 = 1) ∨ 2 ≤ j.1
-          omega
+            Finset.mem_singleton, Finset.mem_filter, true_and, true_iff]
+          rcases Nat.lt_trichotomy j.1 1 with hj0 | hj1 | hj2
+          · left; left; exact Fin.ext (by dsimp; omega)
+          · left; right; exact Fin.ext (by dsimp; exact hj1)
+          · right; exact hj2
         have hdisj : Disjoint ({⟨0, by omega⟩, ⟨1, by omega⟩} : Finset (Fin (m + 1)))
             ((Finset.univ : Finset (Fin (m + 1))).filter (fun j => 2 ≤ j.1)) := by
           rw [Finset.disjoint_left]; intro j hj1 hj2
@@ -5152,9 +5154,7 @@ theorem dr2_margin_cell_and_dependence_cuts {T A : Type*} [Fintype T] [Fintype A
                 rw [hneg1, hl1, hl2, hpZ_eq]; ring
             simp_rw [htz_eq, hz_eq]
             unfold shannonEntropy
-            simp_rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
-            rw [show (∑ x : T × Z, -(A.prob x * Real.log (A.prob x))) =
-                -∑ x : T × Z, A.prob x * Real.log (A.prob x) from by rw [Finset.sum_neg_distrib]]
+            simp_rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, neg_mul, Finset.sum_neg_distrib]
             ring
           have hjensen : ∑ z : Z, (-pZC z * Real.log (pZC z / pZA z) - pZRA z * Real.log (pZRA z / pZA z)) ≤
               binEnt v := by

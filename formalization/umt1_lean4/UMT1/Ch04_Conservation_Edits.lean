@@ -4781,8 +4781,11 @@ private lemma ge6_part1_max_aux {k ma : ℕ} (hk : 0 < k) (d_dim : Fin k → ℕ
       change w i * dotProd (u i) (matMulVec (H i) (u i)) ≤ Q_form u at h2
       linarith only [h1, h2]
     have hw_le : w_min ≤ w i := Finset.inf'_le w (Finset.mem_univ i)
+    have h_nn : 0 ≤ lam_min * sqNorm (u i) := mul_nonneg hLam_min.le (sqNorm_nonneg (u i))
+    have h_w : w_min * (lam_min * sqNorm (u i)) ≤ w i * (lam_min * sqNorm (u i)) :=
+      mul_le_mul_of_nonneg_right hw_le h_nn
     have h_mul : w_min * lam_min * sqNorm (u i) ≤ 1 := by
-      nlinarith only [hi_le, hQ, hw_le, sqNorm_nonneg (u i), hLam_min]
+      linarith only [h_w, hi_le, hQ]
     exact (le_div_iff₀ (mul_pos hw_min_pos hLam_min)).mpr (by linarith only [h_mul])
   have h_Q_pd : ∀ u, 0 ≤ Q_form u := fun u =>
     Finset.sum_nonneg (fun i _ => mul_nonneg (hw i).le (le_trans (mul_nonneg hLam_min.le (sqNorm_nonneg (u i))) (hH_pd i (u i))))
@@ -4891,8 +4894,10 @@ private lemma ge6_part1_max_aux {k ma : ℕ} (hk : 0 < k) (d_dim : Fin k → ℕ
         (isCompact_univ_pi (fun _ => isCompact_univ_pi (fun _ => isCompact_Icc))))
       hK_closed hK_box
   have h0_mem : (0, 0) ∈ K_pu := by
-    refine ⟨by dsimp [A_tan]; refine Prod.ext ?_ (funext fun _ => ?_); · simp; · simp [dotProd], ?_⟩
-    dsimp [Q_form]; simp [matMulVec, dotProd]
+    refine ⟨?_, ?_⟩
+    · dsimp [A_tan]
+      refine Prod.ext (by simp) (funext fun _ => by simp [dotProd])
+    · dsimp [Q_form]; simp [matMulVec, dotProd]
   have hK_ne : K_pu.Nonempty := ⟨(0, 0), h0_mem⟩
   obtain ⟨⟨p_m, u_m⟩, hpm_mem, hpm_max⟩ := hK_compact.exists_isMaxOn hK_ne hcont_g.continuousOn
   have h0_g : (0 : ℝ) ∈ { v : ℝ | ∃ p u, A_tan p u = 0 ∧ Q_form u ≤ 1 ∧ v = g_lin p u ^ 2 } := by
@@ -4911,6 +4916,169 @@ private lemma ge6_part1_max_aux {k ma : ℕ} (hk : 0 < k) (d_dim : Fin k → ℕ
     ⟨p_m, u_m, hpm_mem.1, hpm_mem.2, hC_eq, fun pu hA hQ =>
       let hmem : pu ∈ K_pu := ⟨hA, hQ⟩
       hpm_max hmem⟩⟩
+
+private lemma ge6_part1_cs_aux {k ma : ℕ} (d_dim : Fin k → ℕ)
+    (w : Fin k → ℝ) (hw : ∀ i, 0 < w i)
+    (a0 : Fin k → Fin ma → ℝ)
+    (h_col_indep : ∀ p : Fin k → ℝ, (∑ i, p i = 0) → (∀ j, ∑ i, p i * a0 i j = 0) → p = 0)
+    (Da : (i : Fin k) → Fin ma → Fin (d_dim i) → ℝ)
+    (H : (i : Fin k) → Fin (d_dim i) → Fin (d_dim i) → ℝ)
+    (b0 : Fin k → ℝ) (Db : (i : Fin k) → Fin (d_dim i) → ℝ)
+    (h_Q_pd : ∀ u : (i : Fin k) → Fin (d_dim i) → ℝ, 0 ≤ ∑ i, w i * dotProd (u i) (matMulVec (H i) (u i)))
+    (h_Q_zero : ∀ u : (i : Fin k) → Fin (d_dim i) → ℝ, (∑ i, w i * dotProd (u i) (matMulVec (H i) (u i)) = 0) → ∀ i, u i = 0)
+    (p_m : Fin k → ℝ) (u_m : (i : Fin k) → Fin (d_dim i) → ℝ)
+    (C_curv : ℝ)
+    (hC_eq : C_curv = (∑ i, (p_m i * b0 i + w i * dotProd (Db i) (u_m i))) ^ 2)
+    (hpm_max_set : ∀ pu : (Fin k → ℝ) × ((i : Fin k) → Fin (d_dim i) → ℝ),
+      (∑ i, pu.1 i, fun j => ∑ i, (pu.1 i * a0 i j + w i * dotProd (Da i j) (pu.2 i))) = 0 →
+      (∑ i, w i * dotProd (pu.2 i) (matMulVec (H i) (pu.2 i))) ≤ 1 →
+      (∑ i, (pu.1 i * b0 i + w i * dotProd (Db i) (pu.2 i))) ^ 2 ≤
+        (∑ i, (p_m i * b0 i + w i * dotProd (Db i) (u_m i))) ^ 2)
+    (p : Fin k → ℝ) (u : (i : Fin k) → Fin (d_dim i) → ℝ)
+    (hA : (∑ i, p i, fun j => ∑ i, (p i * a0 i j + w i * dotProd (Da i j) (u i))) = 0) :
+    (∑ i, (p i * b0 i + w i * dotProd (Db i) (u i))) ^ 2 ≤
+      C_curv * (∑ i, w i * dotProd (u i) (matMulVec (H i) (u i))) := by
+  let A_tan : (Fin k → ℝ) → ((i : Fin k) → Fin (d_dim i) → ℝ) → ℝ × (Fin ma → ℝ) :=
+    fun p' u' => (∑ i, p' i, fun j => ∑ i, (p' i * a0 i j + w i * dotProd (Da i j) (u' i)))
+  let Q_form : ((i : Fin k) → Fin (d_dim i) → ℝ) → ℝ :=
+    fun u' => ∑ i, w i * dotProd (u' i) (matMulVec (H i) (u' i))
+  let g_lin : (Fin k → ℝ) → ((i : Fin k) → Fin (d_dim i) → ℝ) → ℝ :=
+    fun p' u' => ∑ i, (p' i * b0 i + w i * dotProd (Db i) (u' i))
+  rcases eq_or_lt_of_le (h_Q_pd u) with hQ0 | hQ_pos
+  · have hu0' := h_Q_zero u hQ0.symm
+    have hp_a : ∑ i, p i = 0 ∧ ∀ j, ∑ i, p i * a0 i j = 0 := by
+      refine ⟨congrArg Prod.fst hA, fun j => ?_⟩
+      have hj := congrFun (congrArg Prod.snd hA) j
+      have h0 : ∀ i, w i * dotProd (Da i j) (u i) = 0 := fun i => by
+        rw [hu0' i]; unfold dotProd; simp
+      simp_rw [h0, add_zero] at hj; exact hj
+    have hp0' := h_col_indep p hp_a.1 hp_a.2
+    have hg0 : g_lin p u = 0 := by
+      dsimp [g_lin]; simp [hp0', hu0', dotProd]
+    have h0g : g_lin p u ^ 2 = 0 := by rw [hg0]; norm_num
+    have h0q : C_curv * Q_form u = 0 := by
+      change C_curv * (∑ i, w i * dotProd (u i) (matMulVec (H i) (u i))) = 0
+      rw [← hQ0, mul_zero]
+    linarith only [h0g, h0q]
+  · set q := Real.sqrt (Q_form u)
+    have hq_pos : 0 < q := Real.sqrt_pos.mpr hQ_pos
+    let ps : Fin k → ℝ := fun i => (1 / q) * p i
+    let us : (i : Fin k) → Fin (d_dim i) → ℝ := fun i α => (1 / q) * u i α
+    have hA1 : ∑ i, p i = 0 := congrArg Prod.fst hA
+    have hA2 : ∀ j, ∑ i, (p i * a0 i j + w i * dotProd (Da i j) (u i)) = 0 :=
+      fun j => congrFun (congrArg Prod.snd hA) j
+    have hAs1 : ∑ i, ps i = 0 := by
+      dsimp [ps]; rw [← Finset.mul_sum, hA1, mul_zero]
+    have hAs2 : ∀ j, ∑ i, (ps i * a0 i j + w i * dotProd (Da i j) (us i)) = 0 := fun j => by
+      dsimp [ps, us]
+      have hid : ∀ i, ((1 / q * p i) * a0 i j + w i * dotProd (Da i j) (fun α => 1 / q * u i α)) =
+          (1 / q) * (p i * a0 i j + w i * dotProd (Da i j) (u i)) := fun i => by
+        unfold dotProd
+        have h1 : ∑ α, Da i j α * (1 / q * u i α) = (1 / q) * ∑ α, Da i j α * u i α := by
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun α _ => by ring)
+        rw [h1]; ring
+      simp_rw [hid]; rw [← Finset.mul_sum, hA2 j, mul_zero]
+    have hAs : A_tan ps us = 0 := Prod.ext hAs1 (funext hAs2)
+    have hQs : Q_form us = 1 := by
+      dsimp [Q_form, us]
+      have hid : ∀ i, w i * dotProd (fun α => 1 / q * u i α) (matMulVec (H i) (fun α => 1 / q * u i α)) =
+          (1 / q ^ 2) * (w i * dotProd (u i) (matMulVec (H i) (u i))) := fun i => by
+        unfold dotProd matMulVec
+        have h1 : ∀ α, (∑ β, H i α β * (1 / q * u i β)) = (1 / q) * ∑ β, H i α β * u i β := fun α => by
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun β _ => by ring)
+        simp_rw [h1]
+        have h2 : ∑ α, (1 / q * u i α) * (1 / q * ∑ β, H i α β * u i β) =
+            (1 / q ^ 2) * ∑ α, u i α * ∑ β, H i α β * u i β := by
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun α _ => by ring)
+        rw [h2]; ring
+      simp_rw [hid]; rw [← Finset.mul_sum]; change (1 / q ^ 2) * Q_form u = 1
+      rw [Real.sq_sqrt hQ_pos.le, one_div_mul_cancel hQ_pos.ne']
+    have h_le_C : g_lin ps us ^ 2 ≤ C_curv := by
+      rw [hC_eq]; exact hpm_max_set (ps, us) hAs hQs.le
+    have hg_s : g_lin ps us = (1 / q) * g_lin p u := by
+      dsimp [g_lin, ps, us]
+      have hid : ∀ i, ((1 / q * p i) * b0 i + w i * dotProd (Db i) (fun α => 1 / q * u i α)) =
+          (1 / q) * (p i * b0 i + w i * dotProd (Db i) (u i)) := fun i => by
+        unfold dotProd
+        have h1 : ∑ α, Db i α * (1 / q * u i α) = (1 / q) * ∑ α, Db i α * u i α := by
+          rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun α _ => by ring)
+        rw [h1]; ring
+      simp_rw [hid]; rw [← Finset.mul_sum]
+    have h_inv_sq : (1 / q) ^ 2 = 1 / Q_form u := by
+      rw [one_div_pow, Real.sq_sqrt hQ_pos.le]
+    rw [hg_s, mul_pow, h_inv_sq] at h_le_C
+    calc g_lin p u ^ 2 = Q_form u * ((1 / Q_form u) * g_lin p u ^ 2) := by
+          field_simp [hQ_pos.ne']
+      _ ≤ Q_form u * C_curv := mul_le_mul_of_nonneg_left h_le_C hQ_pos.le
+      _ = C_curv * Q_form u := mul_comm _ _
+
+private lemma ge6_part1_opt_aux {k ma : ℕ} (d_dim : Fin k → ℕ)
+    (w : Fin k → ℝ)
+    (a0 : Fin k → Fin ma → ℝ)
+    (Da : (i : Fin k) → Fin ma → Fin (d_dim i) → ℝ)
+    (H : (i : Fin k) → Fin (d_dim i) → Fin (d_dim i) → ℝ)
+    (b0 : Fin k → ℝ) (Db : (i : Fin k) → Fin (d_dim i) → ℝ)
+    (h_Q_pd : ∀ u : (i : Fin k) → Fin (d_dim i) → ℝ, 0 ≤ ∑ i, w i * dotProd (u i) (matMulVec (H i) (u i)))
+    (p_m : Fin k → ℝ) (u_m : (i : Fin k) → Fin (d_dim i) → ℝ)
+    (C_curv : ℝ)
+    (hpm_A : (∑ i, p_m i, fun j => ∑ i, (p_m i * a0 i j + w i * dotProd (Da i j) (u_m i))) = 0)
+    (hpm_Q : (∑ i, w i * dotProd (u_m i) (matMulVec (H i) (u_m i))) ≤ 1)
+    (hC_eq : C_curv = (∑ i, (p_m i * b0 i + w i * dotProd (Db i) (u_m i))) ^ 2)
+    (h_cs : ∀ p u, (∑ i, p i, fun j => ∑ i, (p i * a0 i j + w i * dotProd (Da i j) (u i))) = 0 →
+      (∑ i, (p i * b0 i + w i * dotProd (Db i) (u i))) ^ 2 ≤
+        C_curv * (∑ i, w i * dotProd (u i) (matMulVec (H i) (u i))))
+    (hC_pos : 0 < C_curv) :
+    ∃ p_opt u_opt,
+      (∑ i, p_opt i, fun j => ∑ i, (p_opt i * a0 i j + w i * dotProd (Da i j) (u_opt i))) = 0 ∧
+      (∑ i, w i * dotProd (u_opt i) (matMulVec (H i) (u_opt i))) = 1 ∧
+      (∑ i, (p_opt i * b0 i + w i * dotProd (Db i) (u_opt i))) = Real.sqrt C_curv := by
+  let Q_form : ((i : Fin k) → Fin (d_dim i) → ℝ) → ℝ :=
+    fun u => ∑ i, w i * dotProd (u i) (matMulVec (H i) (u i))
+  let g_lin : (Fin k → ℝ) → ((i : Fin k) → Fin (d_dim i) → ℝ) → ℝ :=
+    fun p u => ∑ i, (p i * b0 i + w i * dotProd (Db i) (u i))
+  have hQm_pos : 0 < Q_form u_m := by
+    rcases eq_or_lt_of_le (h_Q_pd u_m) with hQ0 | hpos
+    · exfalso
+      have h1 := h_cs p_m u_m hpm_A
+      change g_lin p_m u_m ^ 2 ≤ C_curv * Q_form u_m at h1
+      rw [← hQ0, mul_zero, ← hC_eq] at h1
+      linarith only [h1, hC_pos]
+    · exact hpos
+  have hQm_eq1 : Q_form u_m = 1 := by
+    by_contra hne
+    have hQ_lt1 : Q_form u_m < 1 := lt_of_le_of_ne hpm_Q hne
+    have h1 := h_cs p_m u_m hpm_A
+    change g_lin p_m u_m ^ 2 ≤ C_curv * Q_form u_m at h1
+    rw [← hC_eq] at h1
+    nlinarith only [h1, hQ_lt1, hC_pos]
+  have h_g_abs : |g_lin p_m u_m| = Real.sqrt C_curv := by
+    rw [hC_eq, Real.sqrt_sq_eq_abs]
+  rcases le_total 0 (g_lin p_m u_m) with hpos | hneg
+  · exact ⟨p_m, u_m, hpm_A, hQm_eq1, by rw [← h_g_abs, abs_of_nonneg hpos]⟩
+  · refine ⟨-p_m, -u_m, ?_, ?_, ?_⟩
+    · have hpm1 : ∑ i, p_m i = 0 := congrArg Prod.fst hpm_A
+      have hpm2 : ∀ j, ∑ i, (p_m i * a0 i j + w i * dotProd (Da i j) (u_m i)) = 0 :=
+        fun j => congrFun (congrArg Prod.snd hpm_A) j
+      have hneg1 : ∑ i, (-p_m) i = 0 := by
+        simp_rw [Pi.neg_apply, umt_sum_neg_distrib, hpm1, neg_zero]
+      have hneg2 : ∀ j, ∑ i, ((-p_m) i * a0 i j + w i * dotProd (Da i j) ((-u_m) i)) = 0 := fun j => by
+        have hid : ∀ i, ((-p_m i) * a0 i j + w i * dotProd (Da i j) (-u_m i)) =
+            -(p_m i * a0 i j + w i * dotProd (Da i j) (u_m i)) := fun i => by
+          unfold dotProd; simp_rw [Pi.neg_apply, mul_neg, umt_sum_neg_distrib]; ring
+        simp_rw [Pi.neg_apply, hid, umt_sum_neg_distrib, hpm2 j, neg_zero]
+      exact Prod.ext hneg1 (funext hneg2)
+    · dsimp [Q_form]
+      have hid : ∀ i, w i * dotProd (-u_m i) (matMulVec (H i) (-u_m i)) =
+          w i * dotProd (u_m i) (matMulVec (H i) (u_m i)) := fun i => by
+        unfold dotProd matMulVec; simp_rw [Pi.neg_apply, mul_neg, umt_sum_neg_distrib, neg_mul_neg]
+      simp_rw [hid]; exact hQm_eq1
+    · dsimp [g_lin]
+      have hid : ∀ i, ((-p_m i) * b0 i + w i * dotProd (Db i) (-u_m i)) =
+          -(p_m i * b0 i + w i * dotProd (Db i) (u_m i)) := fun i => by
+        unfold dotProd; simp_rw [Pi.neg_apply, mul_neg, umt_sum_neg_distrib]; ring
+      simp_rw [Pi.neg_apply, hid, umt_sum_neg_distrib]
+      change -g_lin p_m u_m = Real.sqrt C_curv
+      rw [← h_g_abs, abs_of_nonpos hneg]
 
 private lemma ge6_part1_tangent_curv :
     (∀ {k ma : ℕ} (hk : 0 < k) (d_dim : Fin k → ℕ)
@@ -4932,118 +5100,14 @@ private lemma ge6_part1_tangent_curv :
       (∃ c_ind > 0, ∀ p : Fin k → ℝ, c_ind * eucNorm p ≤ |∑ i, p i| + eucNorm (fun j => ∑ i, p i * a0 i j)) ∧
       (∀ p u, A_tan p u = 0 → g_lin p u ^ 2 ≤ C_curv * Q_form u) ∧
       (0 < C_curv → ∃ p_opt u_opt, A_tan p_opt u_opt = 0 ∧ Q_form u_opt = 1 ∧ g_lin p_opt u_opt = Real.sqrt C_curv)) := by
-    intro k ma hk d_dim w hw a0 h_col_indep Da H lam_min hLam_min hH_pd b0 Db A_tan Q_form g_lin C_curv
-    obtain ⟨h_ind, h_Q_pd, h_Q_zero, p_m, u_m, hpm_A, hpm_Q, hC_eq, hpm_max_set⟩ :=
-      ge6_part1_max_aux hk d_dim w hw a0 h_col_indep Da H lam_min hLam_min hH_pd b0 Db
-    have hpm_mem : A_tan p_m u_m = 0 ∧ Q_form u_m ≤ 1 := ⟨hpm_A, hpm_Q⟩
-    have hpm_max : ∀ {pu : (Fin k → ℝ) × ((i : Fin k) → Fin (d_dim i) → ℝ)},
-        pu ∈ { pu | A_tan pu.1 pu.2 = 0 ∧ Q_form pu.2 ≤ 1 } → g_lin pu.1 pu.2 ^ 2 ≤ g_lin p_m u_m ^ 2 :=
-      fun {pu} hpu => hpm_max_set pu hpu.1 hpu.2
-    have h_cs : ∀ p u, A_tan p u = 0 → g_lin p u ^ 2 ≤ C_curv * Q_form u := by
-      intro p u hA
-      rcases eq_or_lt_of_le (h_Q_pd u) with hQ0 | hQ_pos
-      · have hu0' := h_Q_zero u hQ0.symm
-        have hp_a : ∑ i, p i = 0 ∧ ∀ j, ∑ i, p i * a0 i j = 0 := by
-          refine ⟨congrArg Prod.fst hA, fun j => ?_⟩
-          have hj := congrFun (congrArg Prod.snd hA) j
-          dsimp [A_tan] at hj
-          have h0 : ∀ i, w i * dotProd (Da i j) (u i) = 0 := fun i => by
-            rw [hu0' i]; unfold dotProd; simp
-          simp_rw [h0, add_zero] at hj; exact hj
-        have hp0' := h_col_indep p hp_a.1 hp_a.2
-        have hg0 : g_lin p u = 0 := by
-          dsimp [g_lin]; simp [hp0', hu0', dotProd]
-        have h0g : g_lin p u ^ 2 = 0 := by rw [hg0]; norm_num
-        have h0q : C_curv * Q_form u = 0 := by
-          dsimp [Q_form] at hQ0 ⊢; rw [← hQ0, mul_zero]
-        linarith only [h0g, h0q]
-      · set q := Real.sqrt (Q_form u)
-        have hq_pos : 0 < q := Real.sqrt_pos.mpr hQ_pos
-        let ps := fun i => (1 / q) * p i
-        let us := fun i α => (1 / q) * u i α
-        have hAs : A_tan ps us = 0 := by
-          have hA1 : ∑ i, p i = 0 := congrArg Prod.fst hA
-          have hA2 : ∀ j, ∑ i, (p i * a0 i j + w i * dotProd (Da i j) (u i)) = 0 :=
-            fun j => congrFun (congrArg Prod.snd hA) j
-          dsimp [A_tan, ps, us]; refine Prod.ext ?_ (funext fun j => ?_)
-          · simp_rw [← Finset.mul_sum]; rw [hA1, mul_zero]
-          · have hid : ∀ i, ((1 / q * p i) * a0 i j + w i * dotProd (Da i j) (fun α => 1 / q * u i α)) =
-                (1 / q) * (p i * a0 i j + w i * dotProd (Da i j) (u i)) := fun i => by
-              unfold dotProd
-              have h1 : ∑ α, Da i j α * (1 / q * u i α) = (1 / q) * ∑ α, Da i j α * u i α := by
-                rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun α _ => by ring)
-              rw [h1]; ring
-            simp_rw [hid, ← Finset.mul_sum]; rw [hA2 j, mul_zero]
-        have hQs : Q_form us = 1 := by
-          dsimp [Q_form, us]
-          have hid : ∀ i, w i * dotProd (fun α => 1 / q * u i α) (matMulVec (H i) (fun α => 1 / q * u i α)) =
-              (1 / q ^ 2) * (w i * dotProd (u i) (matMulVec (H i) (u i))) := fun i => by
-            unfold dotProd matMulVec
-            have h1 : ∀ α, (∑ β, H i α β * (1 / q * u i β)) = (1 / q) * ∑ β, H i α β * u i β := fun α => by
-              rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun β _ => by ring)
-            simp_rw [h1]
-            have h2 : ∑ α, (1 / q * u i α) * (1 / q * ∑ β, H i α β * u i β) =
-                (1 / q ^ 2) * ∑ α, u i α * ∑ β, H i α β * u i β := by
-              rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun α _ => by ring)
-            rw [h2]; ring
-          simp_rw [hid, ← Finset.mul_sum]; change (1 / q ^ 2) * Q_form u = 1
-          rw [Real.sq_sqrt hQ_pos.le, one_div_mul_cancel hQ_pos.ne']
-        have h_le_C : g_lin ps us ^ 2 ≤ C_curv := by
-          dsimp [C_curv] at hC_eq ⊢; rw [hC_eq]; exact hpm_max ⟨hAs, hQs.le⟩
-        have hg_s : g_lin ps us = (1 / q) * g_lin p u := by
-          dsimp [g_lin, ps, us]
-          have hid : ∀ i, ((1 / q * p i) * b0 i + w i * dotProd (Db i) (fun α => 1 / q * u i α)) =
-              (1 / q) * (p i * b0 i + w i * dotProd (Db i) (u i)) := fun i => by
-            unfold dotProd
-            have h1 : ∑ α, Db i α * (1 / q * u i α) = (1 / q) * ∑ α, Db i α * u i α := by
-              rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun α _ => by ring)
-            rw [h1]; ring
-          simp_rw [hid, ← Finset.mul_sum]
-        rw [hg_s, mul_pow, one_div_pow, Real.sq_sqrt hQ_pos.le] at h_le_C
-        have hid : (1 / Q_form u) * g_lin p u ^ 2 = g_lin p u ^ 2 / Q_form u := one_div_mul_eq_div _ _
-        exact (div_le_iff₀ hQ_pos).mp (hid ▸ h_le_C)
-    refine ⟨h_ind, h_cs, fun hC_pos => ?_⟩
-    have hQm_pos : 0 < Q_form u_m := by
-      rcases eq_or_lt_of_le (h_Q_pd u_m) with hQ0 | hpos
-      · exfalso
-        have h1 := h_cs p_m u_m hpm_mem.1
-        dsimp [C_curv] at hC_eq h1
-        rw [← hQ0, mul_zero, ← hC_eq] at h1
-        linarith only [h1, sq_nonneg (g_lin p_m u_m)]
-      · exact hpos
-    have hQm_eq1 : Q_form u_m = 1 := by
-      by_contra hne
-      have hQ_lt1 : Q_form u_m < 1 := lt_of_le_of_ne hpm_mem.2 hne
-      have h1 := h_cs p_m u_m hpm_mem.1
-      dsimp [C_curv] at hC_eq h1
-      rw [← hC_eq] at h1
-      nlinarith only [h1, hQ_lt1, hC_eq, hC_pos]
-    have h_g_abs : |g_lin p_m u_m| = Real.sqrt C_curv := by
-      dsimp [C_curv] at hC_eq ⊢; rw [hC_eq, Real.sqrt_sq_eq_abs]
-    rcases le_total 0 (g_lin p_m u_m) with hpos | hneg
-    · exact ⟨p_m, u_m, hpm_mem.1, hQm_eq1, by rw [← h_g_abs, abs_of_nonneg hpos]⟩
-    · refine ⟨-p_m, -u_m, ?_, ?_, ?_⟩
-      · have hpm1 : ∑ i, p_m i = 0 := congrArg Prod.fst hpm_mem.1
-        have hpm2 : ∀ j, ∑ i, (p_m i * a0 i j + w i * dotProd (Da i j) (u_m i)) = 0 :=
-          fun j => congrFun (congrArg Prod.snd hpm_mem.1) j
-        dsimp [A_tan]; refine Prod.ext ?_ (funext fun j => ?_)
-        · simp_rw [Pi.neg_apply, umt_sum_neg_distrib, hpm1, neg_zero]
-        · have hid : ∀ i, ((-p_m i) * a0 i j + w i * dotProd (Da i j) (-u_m i)) =
-              -(p_m i * a0 i j + w i * dotProd (Da i j) (u_m i)) := fun i => by
-            unfold dotProd; simp_rw [Pi.neg_apply, mul_neg, umt_sum_neg_distrib]; ring
-          simp_rw [hid, umt_sum_neg_distrib, hpm2 j, neg_zero]
-      · dsimp [Q_form]
-        have hid : ∀ i, w i * dotProd (-u_m i) (matMulVec (H i) (-u_m i)) =
-            w i * dotProd (u_m i) (matMulVec (H i) (u_m i)) := fun i => by
-          unfold dotProd matMulVec; simp_rw [Pi.neg_apply, mul_neg, umt_sum_neg_distrib, neg_mul_neg]
-        simp_rw [hid]; exact hQm_eq1
-      · dsimp [g_lin]
-        have hid : ∀ i, ((-p_m i) * b0 i + w i * dotProd (Db i) (-u_m i)) =
-            -(p_m i * b0 i + w i * dotProd (Db i) (u_m i)) := fun i => by
-          unfold dotProd; simp_rw [Pi.neg_apply, mul_neg, umt_sum_neg_distrib]; ring
-        simp_rw [hid, umt_sum_neg_distrib]
-        change -g_lin p_m u_m = Real.sqrt C_curv
-        rw [← h_g_abs, abs_of_nonpos hneg]
+  intro k ma hk d_dim w hw a0 h_col_indep Da H lam_min hLam_min hH_pd b0 Db A_tan Q_form g_lin C_curv
+  obtain ⟨h_ind, h_Q_pd, h_Q_zero, p_m, u_m, hpm_A, hpm_Q, hC_eq, hpm_max_set⟩ :=
+    ge6_part1_max_aux hk d_dim w hw a0 h_col_indep Da H lam_min hLam_min hH_pd b0 Db
+  have h_cs : ∀ p u, A_tan p u = 0 → g_lin p u ^ 2 ≤ C_curv * Q_form u := fun p u hA =>
+    ge6_part1_cs_aux d_dim w hw a0 h_col_indep Da H b0 Db h_Q_pd h_Q_zero p_m u_m C_curv hC_eq
+      (fun pu hA' hQ' => hpm_max_set pu hA' hQ') p u hA
+  refine ⟨h_ind, h_cs, fun hC_pos => ?_⟩
+  exact ge6_part1_opt_aux d_dim w a0 Da H b0 Db h_Q_pd p_m u_m C_curv hpm_A hpm_Q hC_eq h_cs hC_pos
 
 private lemma ge6_part2_op_bd_aux {a b : ℕ} (M : Fin a → Fin b → ℝ) :
     let K := Real.sqrt (∑ i : Fin a, sqNorm (M i)) + 1
@@ -5216,7 +5280,7 @@ private lemma ge6_part2_step_aux {m_tan m_z : ℕ} (L_mat : Fin m_tan → Fin m_
         ε ^ 2 * 1 + ε * dotProd h_opt (matMulVec H_tan (matMulVec L_mat z_star)) +
         ε * dotProd (matMulVec L_mat z_star) (matMulVec H_tan h_opt) +
         dotProd (matMulVec L_mat z_star) (matMulVec H_tan (matMulVec L_mat z_star)) := by
-      unfold dotProd matMulVec; dsimp [x_feas]
+      dsimp [x_feas]; unfold dotProd matMulVec
       have hid : ∀ i, (ε * h_opt i + ∑ k, L_mat i k * z_star k) *
           (∑ j, H_tan i j * (ε * h_opt j + ∑ k, L_mat j k * z_star k)) =
           ε ^ 2 * (h_opt i * ∑ j, H_tan i j * h_opt j) +
@@ -5280,7 +5344,10 @@ private lemma ge6_part2_step_aux {m_tan m_z : ℕ} (L_mat : Fin m_tan → Fin m_
         rw [le_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
         have hq := (le_div_iff₀ (mul_pos zero_lt_two hCq_pos)).mp hε_q; linarith only [hq]
       nlinarith only [h1, sq_nonneg ε]
-    have h_1d2 : (1 + δ) * (1 + δ) ^ 2 ≤ 1 + η := by nlinarith only [hδ_pos, hδ_le12, hδ_le_eta]
+    have h_1d2 : (1 + δ) * (1 + δ) ^ 2 ≤ 1 + η := by
+      have hδ2 : δ ^ 2 ≤ δ / 2 := by nlinarith only [hδ_pos, hδ_le12]
+      have hδ3 : δ ^ 3 ≤ δ / 4 := by nlinarith only [hδ_pos, hδ_le12, hδ2]
+      linarith only [hδ_pos, hδ2, hδ3, hδ_le_eta]
     have h_eps_t : (1 + δ) * (ε ^ 2 / 2) = (1 + δ) ^ 3 * t ^ 2 / (2 * g_val ^ 2) := by
       dsimp [ε]; ring
     have h_final_le : (1 + δ) ^ 3 * t ^ 2 / (2 * g_val ^ 2) ≤ (1 + η) * t ^ 2 / (2 * g_val ^ 2) := by
@@ -5733,8 +5800,15 @@ private lemma ge6_part3_z_bounds_aux {k ma : ℕ} (d_dim : Fin k → ℕ)
         (∑ β, μ_off β * a_off β j)| ≤
         |∑ i, ∑ α, μ_loc i α * a_loc i α j + ∑ β, μ_off β * a_off β j| +
         |∑ i, ∑ α, μ_loc i α * (a_loc i α j - (a0 i j + dotProd (Da i j) (y_loc i α)))| +
-        |∑ β, μ_off β * a_off β j| :=
-      le_trans (umt_abs_sub_le _ _) (add_le_add_right (umt_abs_sub_le _ _) _)
+        |∑ β, μ_off β * a_off β j| := by
+      have h_t1 := umt_abs_sub_le
+        ((∑ i, ∑ α, μ_loc i α * a_loc i α j + ∑ β, μ_off β * a_off β j) -
+          (∑ i, ∑ α, μ_loc i α * (a_loc i α j - (a0 i j + dotProd (Da i j) (y_loc i α)))))
+        (∑ β, μ_off β * a_off β j)
+      have h_t2 := umt_abs_sub_le
+        (∑ i, ∑ α, μ_loc i α * a_loc i α j + ∑ β, μ_off β * a_off β j)
+        (∑ i, ∑ α, μ_loc i α * (a_loc i α j - (a0 i j + dotProd (Da i j) (y_loc i α))))
+      linarith only [h_t1, h_t2]
     have h3' : |∑ β, μ_off β * a_off β j| ≤ (M_a / c0) * s := by
       rw [show (M_a / c0) * s = M_a * (s / c0) by ring]; exact h3
     rw [hKz1_def]; linarith only [h_tri, h1, h2, h3']
@@ -5773,11 +5847,12 @@ private lemma ge6_part3_z_bounds_aux {k ma : ℕ} (d_dim : Fin k → ℕ)
           linarith only [h1, h2]
         exact le_trans hcs (mul_le_mul_of_nonneg_right hle_Da (eucNorm_nonneg _))
       refine le_trans (Finset.sum_le_sum (s := Finset.univ) (fun i _ => h_in i)) ?_
-      rw [← Finset.sum_mul]; exact mul_le_mul_of_nonneg_left h_v_sum_bd hMDa_nn
+      rw [← Finset.mul_sum]; exact mul_le_mul_of_nonneg_left h_v_sum_bd hMDa_nn
     have h_rt : Real.sqrt (C_y2 * s) = Real.sqrt C_y2 * Real.sqrt s := Real.sqrt_mul hCy2_pos.le s
+    rw [h_rt] at h_wDa_bd
     have htri := umt_abs_sub_le (z1 j) (∑ i, w i * dotProd (Da i j) (u_raw i))
     have hKz1_s : K_z1 * s ≤ K_z1 * Real.sqrt s := mul_le_mul_of_nonneg_left hs_le_sqrt hKz1_nn
-    rw [hid]; linarith only [htri, hz1_bd j, h_wDa_bd, h_rt, hKz1_s]
+    rw [hid]; linarith only [htri, hz1_bd j, h_wDa_bd, hKz1_s]
   have hp_norm_bd : eucNorm p ≤ K_p_sqrt * Real.sqrt s := by
     have h1 := h_ind p
     have h_a_norm : eucNorm (fun j => ∑ i, p i * a0 i j) ≤ (ma : ℝ) * (K_z1 + M_Da * Real.sqrt C_y2) * Real.sqrt s := by
@@ -6006,7 +6081,9 @@ private lemma ge6_part3_mixture_lower :
             unfold sqNorm matMulVec
             have h1 := Finset.sum_le_sum (s := Finset.univ) (fun α (_ : α ∈ Finset.univ) =>
               Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (H i α) (L_u z0 z1 i))
-            rw [← Finset.sum_mul, ← eucNorm_sq (L_u z0 z1 i)] at h1
+            rw [← Finset.sum_mul] at h1
+            change (∑ α, sqNorm (H i α)) * sqNorm (L_u z0 z1 i) ≤ _ at h1
+            rw [eucNorm_sq (L_u z0 z1 i)] at h1
             have h2 : ∑ α, sqNorm (H i α) ≤ R_H ^ 2 := by
               have h3 : Real.sqrt (∑ α, sqNorm (H i α)) ≤ R_H := by dsimp [R_H]; linarith only []
               have h4 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h3 2
@@ -6027,7 +6104,10 @@ private lemma ge6_part3_mixture_lower :
           _ ≤ R_H * (K_L * C_z_tot * s) ^ 2 :=
               mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (eucNorm_nonneg _) hu_bd 2) hRH_pos.le
       refine le_trans (Finset.sum_le_sum (s := Finset.univ) (fun i _ => h_each i)) ?_
-      rw [← Finset.sum_mul]
+      have h_assoc : ∑ i, w i * ((Real.sqrt (∑ α : Fin (d_dim i), sqNorm (H i α)) + 1) * (K_L * C_z_tot * s) ^ 2) =
+          (∑ i, w i * (Real.sqrt (∑ α : Fin (d_dim i), sqNorm (H i α)) + 1)) * (K_L * C_z_tot * s) ^ 2 := by
+        rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun i _ => by ring)
+      rw [h_assoc]
       change norm_H_all * (K_L * C_z_tot * s) ^ 2 ≤ (C_QL_sqrt * s) ^ 2
       have hid : norm_H_all * (K_L * C_z_tot * s) ^ 2 = (C_z_tot ^ 2 * K_L ^ 2 * norm_H_all) * s ^ 2 := by ring
       have h_nn : 0 ≤ C_z_tot ^ 2 * K_L ^ 2 * norm_H_all :=
@@ -6049,7 +6129,7 @@ private lemma ge6_part3_mixture_lower :
       have h_w_Db : ∀ i, w i * dotProd (Db i) (u_raw i) = ∑ α, μ_loc i α * dotProd (Db i) (y_loc i α) := fun i => by
         unfold dotProd; dsimp [u_raw]
         have hid : ∀ γ, Db i γ * (v i γ / w i) = (1 / w i) * (Db i γ * v i γ) := fun γ => by ring
-        dsimp [v]; simp_rw [hid, ← Finset.mul_sum]
+        simp_rw [hid, ← Finset.mul_sum]; dsimp [v]
         have hid2 : ∑ γ, Db i γ * ∑ α, μ_loc i α * y_loc i α γ = ∑ α, μ_loc i α * ∑ γ, Db i γ * y_loc i α γ := by
           simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
           refine Finset.sum_congr rfl (fun α _ => by rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun γ _ => by ring))
@@ -6091,7 +6171,10 @@ private lemma ge6_part3_mixture_lower :
           δ_b * (∑ i, ∑ α, μ_loc i α * eucNorm (y_loc i α) + (∑ i, w' i) * t) := by
         have h1 : ∀ i α, μ_loc i α * (δ_b * (eucNorm (y_loc i α) + t)) =
             δ_b * (μ_loc i α * eucNorm (y_loc i α) + μ_loc i α * t) := fun i α => by ring
-        simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.sum_mul]; ring
+        have hwt : ∑ i, ∑ α, μ_loc i α * t = (∑ i, w' i) * t := by
+          dsimp [w']; simp_rw [← Finset.sum_mul]; rw [← Finset.sum_mul]
+        simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
+        rw [Finset.sum_add_distrib, ← Finset.mul_sum, hwt]; ring
       have hw'_le1 : ∑ i, w' i ≤ 1 := by
         change ∑ i, w' i ≤ 1
         have hsum : ∑ i, w' i + (∑ β, μ_off β) = 1 := hμ_sum1
@@ -6108,14 +6191,16 @@ private lemma ge6_part3_mixture_lower :
       have h_s : Real.sqrt (C_y2 * s) ≤ C_y_t * t := by
         have h1 : C_y2 * s ≤ (C_y_t * t) ^ 2 := by
           dsimp [C_y_t]; rw [mul_pow, Real.sq_sqrt (div_nonneg hCy2_pos.le hη0.le)]
-          rw [div_mul_eq_mul_div, mul_comm C_y2 (t ^ 2), ← div_mul_eq_mul_div]
-          exact mul_le_mul_of_nonneg_left (by rwa [one_div_mul_eq_div] at hs_quad) hCy2_pos.le
+          rw [show C_y2 / η * t ^ 2 = C_y2 * (t ^ 2 / η) by ring]
+          exact mul_le_mul_of_nonneg_left (by rw [one_div_mul_eq_div] at hs_quad; exact hs_quad) hCy2_pos.le
         have hrt := Real.sqrt_le_sqrt h1
         rwa [Real.sqrt_sq (mul_nonneg (Real.sqrt_nonneg _) ht_pos.le)] at hrt
       have h_mul : δ_b * (Real.sqrt (C_y2 * s) + t) ≤ δ_b * ((C_y_t + 1) * t) :=
         mul_le_mul_of_nonneg_left (by linarith only [h_s]) hδb_pos.le
       have h_cyt_ne : (C_y_t + 1) ≠ 0 := by dsimp [C_y_t]; positivity
-      dsimp [δ_b]; field_simp [h_cyt_ne] at h_mul ⊢; linarith only [h_mul]
+      have h_rhs : δ_b * ((C_y_t + 1) * t) = (η / 8) * t := by
+        dsimp [δ_b]; rw [div_mul_eq_mul_div, mul_assoc, div_mul_cancel₀ _ h_cyt_ne]; ring
+      linarith only [h_mul, h_rhs]
     have h_CgL_t : C_gL * s ≤ (η / 8) * t := by
       have ht_gL : t ≤ η ^ 2 / (8 * (C_gL + 1)) :=
         le_trans ht_le (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _)))
@@ -6123,12 +6208,12 @@ private lemma ge6_part3_mixture_lower :
         (add_nonneg (mul_nonneg (mul_nonneg hKL_pos.le hCz_nn) (add_nonneg hMb0_nn hMDb_nn)) (div_nonneg hMb hc0.le))
         zero_lt_one
       have h1 : C_gL * s ≤ (C_gL / η) * t ^ 2 := by
-        rw [div_mul_eq_mul_div, mul_comm C_gL (t ^ 2), ← div_mul_eq_mul_div]
-        exact mul_le_mul_of_nonneg_left (by rwa [one_div_mul_eq_div] at hs_quad) hCgL_pos.le
+        rw [show C_gL / η * t ^ 2 = C_gL * (t ^ 2 / η) by ring]
+        exact mul_le_mul_of_nonneg_left (by rw [one_div_mul_eq_div] at hs_quad; exact hs_quad) hCgL_pos.le
       have h2 : (C_gL / η) * t ≤ η / 8 := by
         have h3 := mul_le_mul_of_nonneg_left ht_gL (div_nonneg hCgL_pos.le hη0.le)
         have h4 : (C_gL / η) * (η ^ 2 / (8 * (C_gL + 1))) = (C_gL / (C_gL + 1)) * (η / 8) := by
-          field_simp [hη0.ne']; ring
+          field_simp [hη0.ne']
         rw [h4] at h3
         have h5 : C_gL / (C_gL + 1) ≤ 1 := (div_le_one (by linarith only [hCgL_pos])).mpr (by linarith only [])
         nlinarith only [h3, h5, hη0]
@@ -6144,12 +6229,12 @@ private lemma ge6_part3_mixture_lower :
       have h_nn : 0 ≤ Real.sqrt C_curv * C_QL_sqrt := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
       have h1 : Real.sqrt C_curv * (C_QL_sqrt * s) ≤ ((Real.sqrt C_curv * C_QL_sqrt) / η) * t ^ 2 := by
         have hid : ((Real.sqrt C_curv * C_QL_sqrt) / η) * t ^ 2 = Real.sqrt C_curv * C_QL_sqrt * (t ^ 2 / η) := by ring
-        rw [hid, ← mul_assoc]; exact mul_le_mul_of_nonneg_left (by rwa [one_div_mul_eq_div] at hs_quad) h_nn
+        rw [hid]; exact mul_le_mul_of_nonneg_left (by rw [one_div_mul_eq_div] at hs_quad; exact hs_quad) h_nn
       have h2 : ((Real.sqrt C_curv * C_QL_sqrt) / η) * t ≤ η / 8 := by
         have h3 := mul_le_mul_of_nonneg_left ht_QL (div_nonneg h_nn hη0.le)
         have h4 : ((Real.sqrt C_curv * C_QL_sqrt) / η) * (η ^ 2 / (8 * (Real.sqrt C_curv * C_QL_sqrt + 1))) =
             ((Real.sqrt C_curv * C_QL_sqrt) / (Real.sqrt C_curv * C_QL_sqrt + 1)) * (η / 8) := by
-          field_simp [hη0.ne']; ring
+          field_simp [hη0.ne']
         rw [h4] at h3
         have h5 : (Real.sqrt C_curv * C_QL_sqrt) / (Real.sqrt C_curv * C_QL_sqrt + 1) ≤ 1 :=
           (div_le_one (by linarith only [h_nn])).mpr (by linarith only [])
@@ -6169,11 +6254,13 @@ private lemma ge6_part3_mixture_lower :
       exact le_trans htri (by linarith only [hrt])
     have h_final_rt : (1 - η / 2) * t ≤ Real.sqrt C_curv * Real.sqrt (Q_form u_raw) := by
       have h_mul := mul_le_mul_of_nonneg_left h_Q_tan_rt (Real.sqrt_nonneg C_curv)
-      rw [mul_add] at h_mul; linarith only [h_gtan_lb, h_gtan_cs, h_mul, h_QL_t]
+      have h_ηt : 0 ≤ η * t := mul_nonneg hη0.le ht_pos.le
+      rw [mul_add] at h_mul; linarith only [h_gtan_lb, h_gtan_cs, h_mul, h_QL_t, h_ηt]
     have h_sq_final : ((1 - η / 2) * t) ^ 2 ≤ C_curv * ((1 + η) * C_Q0 * s) := by
       have h1 := pow_le_pow_left₀ (mul_nonneg (by linarith only [hη1]) ht_pos.le) h_final_rt 2
-      rw [mul_pow, Real.sq_sqrt hC_pos.le, Real.sq_sqrt (Finset.sum_nonneg (s := Finset.univ) (fun i _ =>
-        mul_nonneg (hw i).le (le_trans (mul_nonneg hLam_min.le (sqNorm_nonneg (u_raw i))) (hH_pd i (u_raw i)))))] at h1
+      have h_Q_raw_nn : 0 ≤ Q_form u_raw := Finset.sum_nonneg (s := Finset.univ) (fun i _ =>
+        mul_nonneg (hw i).le (le_trans (mul_nonneg hLam_min.le (sqNorm_nonneg (u_raw i))) (hH_pd i (u_raw i))))
+      rw [mul_pow, Real.sq_sqrt hC_pos.le, Real.sq_sqrt h_Q_raw_nn] at h1
       exact le_trans h1 (mul_le_mul_of_nonneg_left h_Q_raw hC_pos.le)
     have h_1m : (1 - η) ^ 2 ≤ (1 - η / 2) ^ 2 := by nlinarith only [hη0, hη1]
     have h_div_final : ((1 - η) ^ 2 * t ^ 2) * (1 - η) / ((1 + η) * (2 * C_curv)) ≤ s := by
@@ -6187,10 +6274,11 @@ private lemma ge6_part3_mixture_lower :
       rw [div_le_iff₀ (mul_pos h1p_pos (mul_pos zero_lt_two hC_pos))]
       have h_mul := mul_le_mul_of_nonneg_right h_lhs h1m_pos.le
       have hid_r : C_curv * ((1 + η) * (2 / (1 - η)) * s) * (1 - η) = s * ((1 + η) * (2 * C_curv)) := by
-        field_simp [h1m_pos.ne']; ring
+        field_simp [h1m_pos.ne']
       linarith only [h_mul, hid_r]
     have hid_pow : ((1 - η) ^ 2 * t ^ 2) * (1 - η) / ((1 + η) * (2 * C_curv)) =
-        ((1 - η) ^ 3 / (1 + η)) * t ^ 2 / (2 * C_curv) := by ring
+        ((1 - η) ^ 3 / (1 + η)) * t ^ 2 / (2 * C_curv) := by
+      field_simp [(by linarith only [hη0] : 1 + η ≠ 0), hC_pos.ne']; ring
     linarith only [h_div_final, hid_pow]
 
 /-- **GE6**: Regular quadratic contact price `E_min(ρ, Ψ(ρ) + t) = t^2 / (2 C_ρ) + o(t^2)` (`C_ρ > 0`),
@@ -7764,7 +7852,7 @@ private lemma ge7_phiCap_taylor_aux {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
       · intro u hu
         have hu' : u ∈ Set.Ioo r x := by simpa [interior_Icc] using hu
         have d1 := (((hasDerivAt_id' u).sub_const r).fun_pow 3).const_mul K3
-        exact ((d1.fun_sub (hg_deriv u ⟨by dsimp [r_lo]; linarith [hr0, hu'.1], lt_trans hu'.2 hx.2⟩)).congr_deriv
+        exact ((d1.fun_sub (hg_deriv u ⟨by dsimp [r_lo]; linarith only [hr0, hu'.1], lt_of_lt_of_le hu'.2 hx.2⟩)).congr_deriv
           (by rw [show (3 - 1 : ℕ) = 2 from rfl]; norm_num; ring)).hasDerivWithinAt
       · intro u hu
         have hu' : u ∈ Set.Ioo r x := by simpa [interior_Icc] using hu
@@ -7777,7 +7865,7 @@ private lemma ge7_phiCap_taylor_aux {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
       · intro u hu
         have hu' : u ∈ Set.Ioo r x := by simpa [interior_Icc] using hu
         have d1 := (((hasDerivAt_id' u).sub_const r).fun_pow 3).const_mul K3
-        exact ((d1.fun_add (hg_deriv u ⟨by dsimp [r_lo]; linarith [hr0, hu'.1], lt_trans hu'.2 hx.2⟩)).congr_deriv
+        exact ((d1.fun_add (hg_deriv u ⟨by dsimp [r_lo]; linarith only [hr0, hu'.1], lt_of_lt_of_le hu'.2 hx.2⟩)).congr_deriv
           (by rw [show (3 - 1 : ℕ) = 2 from rfl]; norm_num; ring)).hasDerivWithinAt
       · intro u hu
         have hu' : u ∈ Set.Ioo r x := by simpa [interior_Icc] using hu
@@ -7856,21 +7944,31 @@ private lemma ge7_main_diff_aux {r lam p : ℝ} (hr0 : 0 < r) (h1mr2 : 0 < 1 - r
     have h_pr_bd : 2 * (p - r) ≤ r - lam := by
       have h1' : 4 * (r - lam) ^ 2 / r ≤ r - lam := by
         rw [div_le_iff₀ hr0]; nlinarith only [hΔ_pos, hΔ_le_r4]
-      linarith only [hp_sub_le, h1']
+      have h2' : 2 * (p - r) ≤ 4 * (r - lam) ^ 2 / r := by
+        have hmul := mul_le_mul_of_nonneg_left hp_sub_le zero_le_two
+        linarith only [hmul, show 2 * (2 * (r - lam) ^ 2 / r) = 4 * (r - lam) ^ 2 / r by ring]
+      linarith only [h2', h1']
     have h_b1 : |2 * r ^ 2 * (p - r)| ≤ r ^ 2 * (r - lam) := by
       rw [abs_of_nonneg (mul_nonneg (mul_nonneg zero_le_two (sq_nonneg r)) (sub_nonneg.mpr hp_gt_r.le))]
-      nlinarith only [h_pr_bd, sq_nonneg r]
+      have hmul := mul_le_mul_of_nonneg_left h_pr_bd (sq_nonneg r)
+      linarith only [hmul]
     have h_r2pr_bd : r + 2 * (p - r) ≤ 2 * r := by linarith only [h_pr_bd, hΔ_le_r4]
     have h_r2pr_pos : 0 ≤ r + 2 * (p - r) := by linarith only [hr0, hp_gt_r]
     have h_b2 : |4 * r * (r - lam) * (r + 2 * (p - r))| ≤ 8 * r ^ 2 * (r - lam) := by
       rw [abs_of_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hr0.le) hΔ_pos.le) h_r2pr_pos)]
-      nlinarith only [hr0, hΔ_pos, h_r2pr_bd, h_r2pr_pos]
+      have hmul := mul_le_mul_of_nonneg_left h_r2pr_bd (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hr0.le) hΔ_pos.le)
+      linarith only [hmul]
     have h_b3 : |4 * (r - lam) ^ 2 * (r + 2 * (p - r))| ≤ 2 * r ^ 2 * (r - lam) := by
       rw [abs_of_nonneg (mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg (r - lam))) h_r2pr_pos)]
-      nlinarith only [hr0, hΔ_pos, hΔ_le_r4, h_r2pr_bd, h_r2pr_pos]
+      have hsq : (r - lam) ^ 2 ≤ (r / 4) * (r - lam) := by nlinarith only [hΔ_pos, hΔ_le_r4]
+      have hmul1 : 4 * (r - lam) ^ 2 ≤ r * (r - lam) := by linarith only [hsq]
+      have hmul2 := mul_le_mul hmul1 h_r2pr_bd h_r2pr_pos (mul_nonneg hr0.le hΔ_pos.le)
+      linarith only [hmul2]
     have htri : |2 * r ^ 2 * (p - r) - 4 * r * (r - lam) * (r + 2 * (p - r)) + 4 * (r - lam) ^ 2 * (r + 2 * (p - r))| ≤
-        |2 * r ^ 2 * (p - r)| + |4 * r * (r - lam) * (r + 2 * (p - r))| + |4 * (r - lam) ^ 2 * (r + 2 * (p - r))| :=
-      le_trans (abs_add_le _ _) (add_le_add_right (umt_abs_sub_le _ _) _)
+        |2 * r ^ 2 * (p - r)| + |4 * r * (r - lam) * (r + 2 * (p - r))| + |4 * (r - lam) ^ 2 * (r + 2 * (p - r))| := by
+      have h1 := abs_add_le (2 * r ^ 2 * (p - r) - 4 * r * (r - lam) * (r + 2 * (p - r))) (4 * (r - lam) ^ 2 * (r + 2 * (p - r)))
+      have h2 := umt_abs_sub_le (2 * r ^ 2 * (p - r)) (4 * r * (r - lam) * (r + 2 * (p - r)))
+      linarith only [h1, h2]
     linarith only [htri, h_b1, h_b2, h_b3]
   have h_ratio_diff : |r ^ 3 / ((2 * lam - r) ^ 2 * (2 * p - r)) - 1| ≤ (44 / r) * (r - lam) := by
     have hid : r ^ 3 / ((2 * lam - r) ^ 2 * (2 * p - r)) - 1 =
@@ -8046,8 +8144,9 @@ private lemma ge7_quartic_limit_aux :
     have h_δ_err : C_err * (r - lam) < ε := by
       have h1 : r - lam < ε / (C_err + 1) :=
         lt_of_lt_of_le hΔ_lt_δ (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_right _ _)))
-      have h2 := (lt_div_iff₀ (by linarith [hCerr_pos] : 0 < C_err + 1)).mp h1
-      nlinarith [hΔ_pos, hCerr_pos]
+      have h2 := (lt_div_iff₀ (by linarith only [hCerr_pos] : 0 < C_err + 1)).mp h1
+      have h_lt : C_err * (r - lam) < (r - lam) * (C_err + 1) := by linarith only [hΔ_pos]
+      linarith only [h_lt, h2]
     rw [Real.dist_eq]
     dsimp [C_err] at h_δ_err
     linarith only [htri, h_comb_div, h_main_diff, h_δ_err]
@@ -8409,7 +8508,7 @@ private lemma ge8_branch4_ineq_aux {r lam1 lamc lam p_d p_star : ℝ} (hr0 : 0 <
     · have hlam_mem : lam ∈ Set.Ioc lam1 r := ⟨hgt1, hlam_lt_r.le⟩
       have hlam_p := hp0_props lam hlam_mem
       have h_q_at_p0 : q_fn (p0_fn lam) = q0_fn lam := by
-        rw [hq0_def, hp0_def, hq_def]
+        rw [hq0_def, hp0_def, hq_def]; dsimp only
         have h2ur : 0 < 2 * lam - r := hlam_p.1
         have hp0_ge : r ≤ lam ^ 2 / (2 * lam - r) := by
           have hle_p := hlam_p.2.1; rw [hp0_def] at hle_p; exact hle_p
@@ -8423,7 +8522,17 @@ private lemma ge8_branch4_ineq_aux {r lam1 lamc lam p_d p_star : ℝ} (hr0 : 0 <
           nlinarith only [hmul, h_diff_r, hlam_pos, h2ur, hr0]
         have hden1 : 2 * lam * (lam ^ 2 / (2 * lam - r)) - lam ^ 2 - r ^ 2 / 2 ≠ 0 :=
           (hq_den_pos (lam ^ 2 / (2 * lam - r)) hp0_pd).ne'
-        field_simp [h2ur.ne', h2pr.ne', hden1]; ring
+        have h_den_a : 2 * (lam ^ 2 / (2 * lam - r)) - r = (2 * lam ^ 2 - 2 * lam * r + r ^ 2) / (2 * lam - r) := by
+          field_simp [h2ur.ne']; ring
+        have h_den_b : 2 * lam * (lam ^ 2 / (2 * lam - r)) - lam ^ 2 - r ^ 2 / 2 =
+            (r / 2) * (2 * lam ^ 2 - 2 * lam * r + r ^ 2) / (2 * lam - r) := by
+          field_simp [h2ur.ne']; ring
+        have h_quad_ne : 2 * lam ^ 2 - 2 * lam * r + r ^ 2 ≠ 0 := by
+          intro hz
+          have h0 : 2 * (lam ^ 2 / (2 * lam - r)) - r = 0 := by rw [h_den_a, hz, zero_div]
+          exact h2pr.ne' h0
+        rw [h_den_a, h_den_b]
+        field_simp [h2ur.ne', hr0.ne', h_quad_ne]; ring
       have h_G_lam_gt : lam < geL (p0_fn lam) (q0_fn lam) := by
         have h1 := h_G_strictAnti ⟨hgt1, hlam_lt_r.le⟩ ⟨hlamc_gt, hlamc_lt.le⟩ hlam_lt
         linarith only [h1, hlamc_eq]
@@ -8568,7 +8677,7 @@ private lemma ge8_branch4_aux {r lam1 lamc lam : ℝ} (hr0 : 0 < r) (hr1 : r < 1
         _ < 2 - lam := by
           dsimp [M_top]; rw [div_lt_iff₀ hMtop_pos]
           have h_pos_log : 0 < 2 * Real.log (2 / (1 - p_d)) / (2 - lam) :=
-            div_pos (mul_pos zero_lt_two (Real.log_pos ((one_lt_div (sub_pos.mpr hpd_lt1)).mpr (by linarith only [hpd_gt_lam]))))
+            div_pos (mul_pos zero_lt_two (Real.log_pos ((one_lt_div (sub_pos.mpr hpd_lt1)).mpr (by linarith only [hpd_lt1]))))
               (by linarith only [hlam_lt1])
           nlinarith only [h_pos_log, mul_div_cancel₀ (2 * Real.log (2 / (1 - p_d))) (by linarith only [hlam_lt1] : 2 - lam ≠ 0), hlam_lt1]
     linarith only [h_frac]
@@ -8622,7 +8731,7 @@ private lemma ge8_branch4_aux {r lam1 lamc lam : ℝ} (hr0 : 0 < r) (hr1 : r < 1
     have h_ineq : (2 * lam - r) * p_star < lam ^ 2 :=
       ge8_branch4_ineq_aux hr0 hr1 hLam1_eq h_lam1_def h_ord p0_fn q0_fn hp0_def hq0_def hp0_props
         h_G_strictAnti hlamc_gt hlamc_lt hlamc_eq hlam_pos hlam_lt_r hlam_lt1 hlam_lt hp_gt_lam
-        hp_mem hp_lt_1 rfl q_fn rfl hq_den_pos hG_strictMono hp_eq
+        ⟨hp_mem.1, hp_lt_1.le⟩ hp_lt_1 rfl q_fn rfl hq_den_pos hG_strictMono hp_eq
     nlinarith only [hr0, h_ineq]
   have h_opt_all : ∀ {J : Type} [Fintype J] (w m : J → ℝ),
       (∀ j, 0 ≤ w j) → (∑ j, w j = 1) → (∀ j, m j ∈ Set.Icc (-1 : ℝ) 1) →
@@ -8640,8 +8749,12 @@ private lemma ge8_branch4_aux {r lam1 lamc lam : ℝ} (hr0 : 0 < r) (hr1 : r < 1
       have h1 : geL p_star q_star = lam := hp_eq
       unfold geL at h1; dsimp [α, χ]
       field_simp [hPQ, hlam_pos.ne'] at h1 ⊢; linarith
-    have h_dual := ge_global_dual_min_lemma hq_b.1 hq_lt_p.le hp_lt_1 hlam_pos hp_gt_lam.le (by rw [hα_0])
-    rw [hα_0] at h_dual
+    have hα_exp : (phiCapDeriv p_star + phiCapDeriv q_star - 2 * lam * ((geJ p_star - geJ q_star) / lam ^ 2)) / 2 = 0 := hα_0
+    have h_dual := ge_global_dual_min_lemma hq_b.1 hq_lt_p.le hp_lt_1 hlam_pos hp_gt_lam.le (le_of_eq hα_exp.symm)
+    dsimp only at h_dual
+    rw [hα_exp] at h_dual
+    have hν_eq : phiCapDeriv q_star - 0 = ν := by dsimp [ν]; rw [hα_0, sub_zero]
+    simp_rw [hν_eq] at h_dual
     have hχ_nn : 0 ≤ χ := div_nonneg (sub_nonneg.mpr (geJ_strictMonoOn.monotoneOn
       ⟨hq_b.1.le, lt_of_le_of_lt hq_b.2 hpd_lt1⟩ ⟨(lt_trans hlam_pos hp_gt_lam).le, hp_lt_1⟩ hq_lt_p.le)) (sq_nonneg _)
     have h_sum_opt : χ * B - geJ q_star = R_opt := by
@@ -8683,7 +8796,7 @@ private lemma ge8_branch4_aux {r lam1 lamc lam : ℝ} (hr0 : 0 < r) (hr1 : r < 1
   refine ⟨p_star, ⟨hp_gt_pd, hp_lt_1, hp_eq, ?_⟩, ?_⟩
   · refine ⟨hp_gt_lam, hq_b.1, hq_lt_p, h_abs_gt_r, h_opt_all, ?_, ?_, ?_⟩
     · have hpq_pos : 0 < p_star + q_star := add_pos (lt_trans hlam_pos hp_gt_lam) hq_b.1
-      dsimp [v]; field_simp [hpq_pos.ne']; ring
+      dsimp only; field_simp [hpq_pos.ne']; ring
     · have hpq_pos : 0 < p_star + q_star := add_pos (lt_trans hlam_pos hp_gt_lam) hq_b.1
       rw [max_eq_right (lt_trans hlam_pos hp_gt_lam).le, max_eq_left (by linarith [hq_b.1])]
       have hc1 : clippedQuadGain lam p_star = 2 * lam * p_star - lam ^ 2 := by
@@ -8692,10 +8805,14 @@ private lemma ge8_branch4_aux {r lam1 lamc lam : ℝ} (hr0 : 0 < r) (hr1 : r < 1
         unfold clippedQuadGain; rw [abs_zero, zero_sub, max_eq_left (by linarith)]; ring
       rw [hc1, hc2, mul_zero, add_zero]
       have h_ben_q : q_star * (2 * lam * p_star - lam ^ 2) = B * (p_star + q_star) := by
-        dsimp [q_star, q_fn]; field_simp [(hq_den_pos p_star hp_mem.1).ne']; ring
-      dsimp [v]; rw [div_mul_eq_mul_div, h_ben_q, mul_div_cancel_right₀ _ hpq_pos.ne']
+        have hden := (hq_den_pos p_star hp_mem.1).ne'
+        have hq_def' : q_star = B * p_star / (2 * lam * p_star - lam ^ 2 - B) := rfl
+        have hq_mul : q_star * (2 * lam * p_star - lam ^ 2 - B) = B * p_star := by
+          rw [hq_def', div_mul_cancel₀ _ hden]
+        linarith only [hq_mul]
+      dsimp only; rw [div_mul_eq_mul_div, h_ben_q, mul_div_cancel_right₀ _ hpq_pos.ne']
     · rw [phiCap_even]; have hpq_pos : 0 < p_star + q_star := add_pos (lt_trans hlam_pos hp_gt_lam) hq_b.1
-      dsimp [v, R_opt]; field_simp [hpq_pos.ne']; ring
+      dsimp only; field_simp [hpq_pos.ne']; ring
   · rintro p' ⟨hp'_gt, hp'_lt1, hp'_eq, _⟩
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hgt
@@ -8958,11 +9075,12 @@ theorem ge8_exact_phase_diagram {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     refine ⟨h_G_le, fun w m hw0 hw1 hm hm0 hm_abs hm_ben => ?_⟩
     obtain ⟨h1, h2, _⟩ := ge7a_exact_formula_aux hr0 hr1 hlam_gt1 hlam_lt h_G_le
     have h_eq : R_opt = (r / (2 * p0)) * phiCap p0 + (1 - r / (2 * p0)) * phiCap q0 := by
-      have h2pr : 2 * p0 - r ≠ 0 := by linarith only [h1.2.2.1]
+      have h2pr : 2 * p0 - r ≠ 0 := by linarith only [h1.2.2.1, hr0]
       have hp0_pos : 0 < p0 := lt_trans hr0 h1.2.2.1
       have hpq_pos : 0 < p0 + q0 := add_pos hp0_pos h1.1
       have h_q0_ratio : q0 / (p0 + q0) = r / (2 * p0) := by
-        dsimp [q0]; field_simp [hp0_pos.ne', h2pr, hpq_pos.ne']; ring
+        rw [div_eq_div_iff hpq_pos.ne' (mul_ne_zero two_ne_zero hp0_pos.ne')]
+        dsimp [q0]; field_simp [h2pr]; ring
       have h_1m_ratio : p0 / (p0 + q0) = 1 - r / (2 * p0) := by
         rw [← h_q0_ratio]; field_simp [hpq_pos.ne']; ring
       calc R_opt = (q0 / (p0 + q0)) * phiCap p0 + (p0 / (p0 + q0)) * phiCap q0 := by
@@ -9012,7 +9130,7 @@ theorem ge8_exact_phase_diagram {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
         simp_rw [mul_add, mul_sub, Finset.sum_add_distrib, umt_sum_sub_distrib, ← Finset.sum_mul, hw1, one_mul]
         have hid2 : ∑ j, w j * (phiCapDeriv r * |m j|) = phiCapDeriv r * ∑ j, w j * |m j| := by
           rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring
-        rw [hid2]; ring
+        rw [hid2]
       rw [hid] at h_each
       nlinarith [mul_le_mul_of_nonneg_left (sub_nonneg.mpr hm_abs) (phiCapDeriv_pos hr0 hr1).le]
     · ring
@@ -9926,21 +10044,21 @@ lemma sum_bool_three_mixture :
               F (Fin.cases (if b0 then u0 else r0) (fun i => if b' i then u' i else r' i))) =
           ∑ r : Fin (n + 1) → Bool, (∏ i : Fin (n + 1), pR i (r i)) *
             ∑ u : Fin (n + 1) → Bool, (1 / 2 : ℝ) ^ (n + 1) *
-              F (fun i => if Fin.cases b0 b' i then u i else r i) := by
+              F (fun i => if (Fin.cases b0 b' i : Bool) = true then u i else r i) := by
         intro b0 b'
         have h_u_eq : ∀ (r0 : Bool) (r' : Fin n → Bool),
             (∑ u0 : Bool, (1 / 2 : ℝ) * ∑ u' : Fin n → Bool, (1 / 2 : ℝ) ^ n *
               F (Fin.cases (if b0 then u0 else r0) (fun i => if b' i then u' i else r' i))) =
             ∑ u : Fin (n + 1) → Bool, (1 / 2 : ℝ) ^ (n + 1) *
-              F (fun i => if Fin.cases b0 b' i then u i else Fin.cases r0 r' i) := by
+              F (fun i => if (Fin.cases b0 b' i : Bool) = true then u i else Fin.cases r0 r' i) := by
           intro r0 r'
           symm
           have h_ue : ∑ u : Fin (n + 1) → Bool, (1 / 2 : ℝ) ^ (n + 1) *
-                F (fun i => if Fin.cases b0 b' i then u i else Fin.cases r0 r' i) =
+                F (fun i => if (Fin.cases b0 b' i : Bool) = true then u i else Fin.cases r0 r' i) =
               ∑ q : Bool × (Fin n → Bool), (1 / 2 : ℝ) * ((1 / 2 : ℝ) ^ n *
                 F (Fin.cases (if b0 then q.1 else r0) (fun i => if b' i then q.2 i else r' i))) := by
             refine Fintype.sum_equiv e _ _ fun u => ?_
-            have h_fc : (fun i => if Fin.cases b0 b' i then u i else Fin.cases r0 r' i) =
+            have h_fc : (fun i => if (Fin.cases b0 b' i : Bool) = true then u i else Fin.cases r0 r' i) =
                 Fin.cases (if b0 then u 0 else r0) (fun i => if b' i then u i.succ else r' i) := by
               funext i; refine Fin.cases rfl (fun _ => rfl) i
             dsimp [e]; rw [h_fc, pow_succ']; ring
@@ -9950,10 +10068,10 @@ lemma sum_bool_three_mixture :
         symm
         have h_re : ∑ r : Fin (n + 1) → Bool, (∏ i : Fin (n + 1), pR i (r i)) *
               ∑ u : Fin (n + 1) → Bool, (1 / 2 : ℝ) ^ (n + 1) *
-                F (fun i => if Fin.cases b0 b' i then u i else r i) =
+                F (fun i => if (Fin.cases b0 b' i : Bool) = true then u i else r i) =
             ∑ q : Bool × (Fin n → Bool), pR 0 q.1 * ((∏ i : Fin n, pR i.succ (q.2 i)) *
               ∑ u : Fin (n + 1) → Bool, (1 / 2 : ℝ) ^ (n + 1) *
-                F (fun i => if Fin.cases b0 b' i then u i else Fin.cases q.1 q.2 i)) := by
+                F (fun i => if (Fin.cases b0 b' i : Bool) = true then u i else Fin.cases q.1 q.2 i)) := by
           refine Fintype.sum_equiv e _ _ fun r => ?_
           rw [Fin.prod_univ_succ (fun i => pR i (r i)), mul_assoc]
           have hr : ∀ i : Fin (n + 1), Fin.cases (r 0) (fun j => r j.succ) i = r i :=
@@ -9969,7 +10087,7 @@ lemma sum_bool_three_mixture :
           ∑ q : Bool × (Fin n → Bool), pB 0 q.1 * ((∏ i : Fin n, pB i.succ (q.2 i)) *
             ∑ r : Fin (n + 1) → Bool, (∏ i : Fin (n + 1), pR i (r i)) *
               ∑ u : Fin (n + 1) → Bool, (1 / 2 : ℝ) ^ (n + 1) *
-                F (fun i => if Fin.cases q.1 q.2 i then u i else r i)) := by
+                F (fun i => if (Fin.cases q.1 q.2 i : Bool) = true then u i else r i)) := by
         refine Fintype.sum_equiv e _ _ fun b => ?_
         rw [Fin.prod_univ_succ (fun i => pB i (b i)), mul_assoc]
         have hb : Fin.cases (b 0) (fun i => b i.succ) = b := e.left_inv b
@@ -10198,20 +10316,20 @@ private lemma ge9_u_antichain_bound_aux {n : ℕ}
                 (if 0 ≤ t i then ub_z j else !ub_z j) = true := hle_j
             simp only [ht, ite_true] at hle_j'
             cases hbx : ub_x j <;> cases hbz : ub_z j
-            · exact le_rfl
-            · simp; linarith
+            · simp [hbx, hbz]
+            · simp [hbx, hbz]; linarith only [ht]
             · rw [hbx, hbz] at hle_j'; simp at hle_j'
-            · exact le_rfl
+            · simp [hbx, hbz]
           · have ht_neg : t i < 0 := lt_of_not_ge ht
             have hle_j' : (if 0 ≤ t i then ub_x j else !ub_x j) = true →
                 (if 0 ≤ t i then ub_z j else !ub_z j) = true := hle_j
             simp only [ht, ite_false] at hle_j'
             cases hbx : ub_x j <;> cases hbz : ub_z j
-            · exact le_rfl
+            · simp [hbx, hbz]
             · rw [hbx, hbz] at hle_j'; simp at hle_j'
-            · simp; linarith
-            · exact le_rfl
-        · simp only [hbi]; exact le_rfl
+            · simp [hbx, hbz]; linarith only [ht_neg]
+            · simp [hbx, hbz]
+        · simp only [hbi, Bool.false_eq_true, ite_false, le_rfl]
       have hi0 : (eB.symm j0).1 ∈ I_act := hb_sub _ (eB.symm j0).2
       have hc_i0 : c ≤ |t (eB.symm j0).1| := hI_act _ hi0
       have hbi0 : b (eB.symm j0).1 = true := (eB.symm j0).2
@@ -11098,13 +11216,15 @@ private lemma ge9_common_props_aux {r lam_a q_lo p_hi J_lo B_t p_min_ab C_slope 
   set v := q / (p + q)
   set a := v * (1 + p)
   set b := v * (1 - p)
+  have hv_ge_2 : q_lo / 2 ≤ v := by
+    dsimp [v]; rw [div_le_div_iff₀ (by norm_num) hpq_pos]
+    have h_pq2 : p + q ≤ 2 := by linarith only [hqp, hp1]
+    have h1' : q_lo * (p + q) ≤ q * 2 := mul_le_mul hq_lo h_pq2 hpq_pos.le hq_pos.le
+    linarith only [h1']
   have hv_ge : p_min_ab ≤ v := by
-    have h1 : q_lo / 2 ≤ v := by
-      dsimp [v]; rw [div_le_div_iff₀ (by norm_num) hpq_pos]
-      nlinarith only [hq_lo, hqp, hp1]
     have h2 : (q_lo / 2) * (1 - p_hi) ≤ q_lo / 2 :=
       mul_le_of_le_one_right (div_nonneg hq_lo_pos.le zero_le_two) (by linarith only [hp_hi_pos, hp_hi_lt1])
-    exact le_trans (le_trans h_pmin_le h2) h1
+    exact le_trans (le_trans h_pmin_le h2) hv_ge_2
   have h1mv_ge : p_min_ab ≤ 1 - v := by
     have h1 : 1 - v = p / (p + q) := by dsimp [v]; field_simp [hpq_pos.ne']; ring
     have h2 : v ≤ 1 - v := by rw [h1]; exact div_le_div_of_nonneg_right hqp hpq_pos.le
@@ -11116,19 +11236,17 @@ private lemma ge9_common_props_aux {r lam_a q_lo p_hi J_lo B_t p_min_ab C_slope 
     have h1 : 1 - a = p * (1 - q) / (p + q) := by
       dsimp [a, v]; field_simp [hpq_pos.ne']; ring
     have h2 : v * (1 - p_hi) ≤ p * (1 - q) / (p + q) := by
-      dsimp [v]; rw [div_mul_eq_mul_div, div_le_div_iff₀ hpq_pos hpq_pos]
+      dsimp [v]; rw [div_mul_eq_mul_div]
       have hqp1 : 1 - p_hi ≤ 1 - q := by linarith only [hqp, hp_le]
-      nlinarith only [hqp, hqp1, sub_pos.mpr hp_hi_lt1, hpq_pos]
-    have h3 : p_min_ab ≤ v * (1 - p_hi) := by
-      have hv2 : q_lo / 2 ≤ v := by dsimp [v]; rw [div_le_div_iff₀ (by norm_num) hpq_pos]; nlinarith only [hq_lo, hqp, hp1]
-      exact le_trans h_pmin_le (mul_le_mul_of_nonneg_right hv2 (sub_pos.mpr hp_hi_lt1).le)
+      exact div_le_div_of_nonneg_right (mul_le_mul hqp hqp1 (sub_pos.mpr hp_hi_lt1).le hp_pos.le) hpq_pos.le
+    have h3 : p_min_ab ≤ v * (1 - p_hi) :=
+      le_trans h_pmin_le (mul_le_mul_of_nonneg_right hv_ge_2 (sub_pos.mpr hp_hi_lt1).le)
     rw [h1]; exact le_trans h3 h2
   have hb_ge : p_min_ab ≤ b := by
     have h1 : v * (1 - p_hi) ≤ v * (1 - p) := by
       apply mul_le_mul_of_nonneg_left (by linarith only [hp_le]) (div_pos hq_pos hpq_pos).le
-    have h2 : p_min_ab ≤ v * (1 - p_hi) := by
-      have hv2 : q_lo / 2 ≤ v := by dsimp [v]; rw [div_le_div_iff₀ (by norm_num) hpq_pos]; nlinarith only [hq_lo, hqp, hp1]
-      exact le_trans h_pmin_le (mul_le_mul_of_nonneg_right hv2 (sub_pos.mpr hp_hi_lt1).le)
+    have h2 : p_min_ab ≤ v * (1 - p_hi) :=
+      le_trans h_pmin_le (mul_le_mul_of_nonneg_right hv_ge_2 (sub_pos.mpr hp_hi_lt1).le)
     exact le_trans h2 h1
   have h1mb_ge : p_min_ab ≤ 1 - b := by
     have h1 : b ≤ v := by dsimp [b]; nlinarith only [hp_pos, div_pos hq_pos hpq_pos]
@@ -11192,7 +11310,8 @@ private lemma ge9_common_props_aux {r lam_a q_lo p_hi J_lo B_t p_min_ab C_slope 
     calc |x * Real.log (x / y) + (1 - x) * Real.log ((1 - x) / (1 - y))|
         ≤ |x * Real.log (x / y)| + |(1 - x) * Real.log ((1 - x) / (1 - y))| := abs_add_le _ _
       _ = x * |Real.log (x / y)| + (1 - x) * |Real.log ((1 - x) / (1 - y))| := by
-          rw [abs_mul, abs_mul, abs_of_nonneg (by linarith only [hx0, hp_min_pos]), abs_of_nonneg (by linarith only [hx1, hp_min_pos])]
+          rw [abs_mul, abs_mul, abs_of_nonneg (by linarith only [hx0, hp_min_pos] : 0 ≤ x),
+            abs_of_nonneg (by linarith only [hx1, hp_min_pos] : 0 ≤ 1 - x)]
       _ ≤ x * Real.log (1 / p_min_ab) + (1 - x) * Real.log (1 / p_min_ab) := by gcongr
       _ = Real.log (1 / p_min_ab) := by ring
   have hD_diff : |binKL a v - binKL b v| ≤ C_slope := by
@@ -11231,7 +11350,17 @@ private lemma ge9_common_props_aux {r lam_a q_lo p_hi J_lo B_t p_min_ab C_slope 
       rw [ha_eq, hb_eq, h1ma_eq, h1mb_eq]
       have hp_id := h_phi_id p (by linarith) hp1
       have hq_id := h_phi_id q (by linarith) hq1
-      linarith
+      have h_p_part : v * ((1 + p) * Real.log (1 + p) + (1 - p) * Real.log (1 - p)) = 2 * (v * phiCap p) := by
+        rw [← hp_id]; ring
+      have h_q_part : (1 - v) * ((1 - q) * Real.log (1 - q) + (1 + q) * Real.log (1 + q)) = 2 * ((1 - v) * phiCap q) := by
+        rw [← hq_id]; ring
+      calc v * Real.log (1 + p) + (1 - v) * Real.log (1 - q) +
+            (v * Real.log (1 - p) + (1 - v) * Real.log (1 + q)) +
+            (v * p * Real.log (1 + p) - (1 - v) * q * Real.log (1 - q) -
+             v * p * Real.log (1 - p) + (1 - v) * q * Real.log (1 + q))
+          = v * ((1 + p) * Real.log (1 + p) + (1 - p) * Real.log (1 - p)) +
+            (1 - v) * ((1 - q) * Real.log (1 - q) + (1 + q) * Real.log (1 + q)) := by ring
+        _ = 2 * (v * phiCap p + (1 - v) * phiCap q) := by rw [h_p_part, h_q_part]; ring
     rw [h_kl_sum, hR_eq]
     dsimp [v]
     have h1mv : 1 - q / (p + q) = p / (p + q) := by field_simp [hpq_pos.ne']; ring
@@ -11266,7 +11395,7 @@ private lemma ge9_regime1_bounds_aux {r lam lam_a lamc δ_end q_lo p : ℝ}
     (hr0 : 0 < r) (hr1 : r < 1) (hlam_a_le1 : lam_a ≤ 1)
     (hlam_ge : lam_a ≤ lam) (hlam_le : lam ≤ 1) (hlam_b1 : lam < lamc) (hLamc_lt_r : lamc < r)
     (hlam_pos : 0 < lam) (hlam_p : lam < p)
-    (hδ_def : δ_end = 2 * lam_a - lam_a ^ 2 - r ^ 2)
+    (hδ_nn : 0 ≤ δ_end) (hδ_def : δ_end = 2 * lam_a - lam_a ^ 2 - r ^ 2)
     (hq_lo_def : q_lo = r ^ 2 / 4)
     (hp_lo : (r ^ 2 + lam ^ 2) / (2 * lam) < p) :
     let B := r ^ 2 / 2
@@ -11284,8 +11413,9 @@ private lemma ge9_regime1_bounds_aux {r lam lam_a lamc δ_end q_lo p : ℝ}
     linarith only [hmul, hB_nn]
   have hp_pos : 0 < p := lt_trans hlam_pos hlam_p
   have hlam_lt1 : lam < 1 := lt_trans hlam_b1 (lt_trans hLamc_lt_r hr1)
-  have hden_ub : 2 * lam * p - lam ^ 2 - B ≤ 2 * p := by
-    nlinarith only [hp_pos, hlam_lt1, sq_nonneg lam, sq_nonneg r]
+  have hden_ub : 2 * lam * p - lam ^ 2 - r ^ 2 / 2 ≤ 2 * p := by
+    have h1 : 2 * lam * p ≤ 2 * p := by nlinarith only [hp_pos, hlam_lt1]
+    linarith only [h1, sq_nonneg lam, sq_nonneg r]
   have hq_lo_bd : q_lo ≤ q := by
     dsimp [q, B]; rw [hq_lo_def, le_div_iff₀ hden_pos]
     have h1 : (r ^ 2 / 4) * (2 * p) = (r ^ 2 / 2) * p := by ring
@@ -11296,8 +11426,9 @@ private lemma ge9_regime1_bounds_aux {r lam lam_a lamc δ_end q_lo p : ℝ}
     have h_2lam_sq : 2 * lam_a - lam_a ^ 2 ≤ 2 * lam - lam ^ 2 := by
       nlinarith only [hlam_ge, hlam_a_le1, hlam_le]
     have h_diff : δ_end ≤ 2 * lam - lam ^ 2 - r ^ 2 := by rw [hδ_def]; linarith only [h_2lam_sq]
+    have h_lam_δ : lam * δ_end ≤ δ_end := mul_le_of_le_one_left hδ_nn hlam_le
     rw [div_le_iff₀ (mul_pos zero_lt_two hlam_pos)]
-    nlinarith only [h_diff, hlam_pos]
+    linarith only [h_diff, h_lam_δ]
   have hq_lt_pd : q < (lam ^ 2 + r ^ 2) / (2 * lam) := by
     dsimp [q, B]
     rw [div_lt_div_iff₀ hden_pos (mul_pos zero_lt_two hlam_pos)]
@@ -11306,8 +11437,165 @@ private lemma ge9_regime1_bounds_aux {r lam lam_a lamc δ_end q_lo p : ℝ}
         (lam ^ 2 + r ^ 2 / 2) * (2 * lam * p - lam ^ 2 - r ^ 2) := by ring
     have h1 : 0 < (lam ^ 2 + r ^ 2 / 2) * (2 * lam * p - lam ^ 2 - r ^ 2) :=
       mul_pos (add_pos (sq_pos_of_pos hlam_pos) (div_pos (sq_pos_of_pos hr0) zero_lt_two)) (by linarith only [hmul])
-    linarith only [h_fac, h1]
+    have hid : 2 * lam * (r ^ 2 / 2 * p) = r ^ 2 / 2 * p * (2 * lam) := by ring
+    linarith only [h_fac, h1, hid]
   exact ⟨hden_pos, hq_lo_bd, h_pd_le, hq_lt_pd⟩
+
+private lemma ge9_regime1_dual_aux {r lam p q : ℝ}
+    (hlam_pos : 0 < lam) (hp_pos : 0 < p) (hp1 : p < 1)
+    (hq_pos : 0 < q) (hq1 : q < 1) (hqp : q ≤ p) (hlam_p : lam ≤ p)
+    (hq_def : q = (r ^ 2 / 2) * p / (2 * lam * p - lam ^ 2 - r ^ 2 / 2))
+    (hden_pos : 0 < 2 * lam * p - lam ^ 2 - r ^ 2 / 2)
+    (hL_eq : geL p q = lam) :
+    let χ : ℝ := (geJ p - geJ q) / lam ^ 2
+    let ν : ℝ := phiCapDeriv q
+    let R_opt : ℝ := (q * phiCap p + p * phiCap q) / (p + q)
+    0 ≤ χ ∧
+    0 + 2 * lam * χ ≤ phiCapDeriv p + phiCapDeriv q ∧
+    ν = phiCapDeriv q - 0 ∧
+    χ * lam ^ 2 ≤ geJ p - geJ q ∧
+    0 * r + χ * (r ^ 2 / 2) - geJ q = R_opt ∧
+    (∀ m ∈ Set.Icc (-1 : ℝ) 1, -geJ q ≤ phiCap m - 0 * |m| - χ * clippedQuadGain lam (max 0 m) + ν * m) := by
+  intro χ ν R_opt
+  have hden_phi : 0 < phiCapDeriv p + phiCapDeriv q :=
+    add_pos (phiCapDeriv_pos hp_pos hp1) (phiCapDeriv_pos hq_pos hq1)
+  have h_sum_der : phiCapDeriv p + phiCapDeriv q = 2 * lam * χ := by
+    have hmul : 2 * (geJ p - geJ q) = lam * (phiCapDeriv p + phiCapDeriv q) := by
+      have h_geL : 2 * (geJ p - geJ q) / (phiCapDeriv p + phiCapDeriv q) = lam := hL_eq
+      rw [← h_geL]; field_simp [hden_phi.ne']
+    dsimp [χ]; field_simp [hlam_pos.ne']; linarith only [hmul]
+  have h_dual_min := ge_global_dual_min_lemma hq_pos hqp hp1 hlam_pos hlam_p
+  have h_α_eq : (phiCapDeriv p + phiCapDeriv q - 2 * lam * χ) / 2 = 0 := by linarith only [h_sum_der]
+  have h_ν_eq : phiCapDeriv q - 0 = ν := by ring
+  have h_dual_all := (h_dual_min (by rw [h_α_eq])).1
+  rw [h_α_eq, h_ν_eq] at h_dual_all
+  have h_qmul : q * (2 * lam * p - lam ^ 2 - r ^ 2 / 2) = (r ^ 2 / 2) * p := by
+    nth_rw 1 [hq_def]; field_simp [hden_pos.ne']
+  have h_B_eq : q * (2 * lam * p - lam ^ 2) = (r ^ 2 / 2) * (p + q) := by linarith only [h_qmul]
+  have h_dual_eq : 0 * r + χ * (r ^ 2 / 2) - geJ q = R_opt := by
+    have hpq_pos : 0 < p + q := add_pos hp_pos hq_pos
+    have h_χB : χ * (r ^ 2 / 2) = (q * (2 * p * χ * lam - χ * lam ^ 2)) / (p + q) := by
+      have hB' : r ^ 2 / 2 = q * (2 * lam * p - lam ^ 2) / (p + q) := by
+        rw [eq_div_iff hpq_pos.ne']; linarith only [h_B_eq]
+      rw [hB']; ring
+    have h_2pχ : 2 * p * χ * lam = p * (phiCapDeriv p + phiCapDeriv q) := by
+      calc 2 * p * χ * lam = p * (2 * lam * χ) := by ring
+        _ = p * (phiCapDeriv p + phiCapDeriv q) := by rw [← h_sum_der]
+    have h_χlam2 : χ * lam ^ 2 = geJ p - geJ q := by
+      dsimp [χ]; field_simp [hlam_pos.ne']
+    have hJp : p * phiCapDeriv p - geJ p = phiCap p := by
+      rw [geJ_eq_tangent (by linarith only [hp_pos] : -1 < p) hp1]; ring
+    have hJq : q * phiCapDeriv q - geJ q = phiCap q := by
+      rw [geJ_eq_tangent (by linarith only [hq_pos] : -1 < q) hq1]; ring
+    rw [zero_mul, zero_add, h_χB, h_2pχ, h_χlam2]
+    dsimp [R_opt]
+    rw [eq_div_iff hpq_pos.ne', sub_mul, div_mul_cancel₀ _ hpq_pos.ne']
+    linarith only [hJp, hJq]
+  refine ⟨div_nonneg (sub_nonneg.mpr (geJ_strictMonoOn.monotoneOn ⟨hq_pos.le, hq1⟩ ⟨hp_pos.le, hp1⟩ hqp)) (sq_nonneg _),
+    by linarith only [h_sum_der], h_ν_eq.symm,
+    by dsimp [χ]; rw [div_mul_cancel₀ _ (pow_ne_zero 2 hlam_pos.ne')],
+    h_dual_eq, h_dual_all⟩
+
+private lemma ge9_regime2_dual_aux {r lam q_lo : ℝ}
+    (hr0 : 0 < r) (hr1 : r < 1) (hlam0_pos : 0 < lam) (hlam_b2 : lam < r)
+    (h_2lam_r : 0 < 2 * lam - r) (hq_lo_def : q_lo = r ^ 2 / 4)
+    (hp_lt1 : lam ^ 2 / (2 * lam - r) < 1)
+    (hL_le : geL (lam ^ 2 / (2 * lam - r)) (r * (lam ^ 2 / (2 * lam - r)) / (2 * (lam ^ 2 / (2 * lam - r)) - r)) ≤ lam) :
+    let p : ℝ := lam ^ 2 / (2 * lam - r)
+    let q : ℝ := r * p / (2 * p - r)
+    let χ : ℝ := (geJ p - geJ q) / lam ^ 2
+    let α : ℝ := (phiCapDeriv p + phiCapDeriv q - 2 * lam * χ) / 2
+    let ν : ℝ := phiCapDeriv q - α
+    let R_opt : ℝ := (q * phiCap p + p * phiCap q) / (p + q)
+    q_lo ≤ q ∧ q ≤ p ∧
+    0 ≤ α ∧ 0 ≤ χ ∧
+    α + 2 * lam * χ ≤ phiCapDeriv p + phiCapDeriv q ∧
+    χ * lam ^ 2 ≤ geJ p - geJ q ∧
+    α * r + χ * (r ^ 2 / 2) - geJ q = R_opt ∧
+    (∀ m ∈ Set.Icc (-1 : ℝ) 1, -geJ q ≤ phiCap m - α * |m| - χ * clippedQuadGain lam (max 0 m) + ν * m) ∧
+    (let v := q / (p + q)
+     r ≤ v * |p| + (1 - v) * |-q| ∧
+     r ^ 2 / 2 ≤ v * clippedQuadGain lam (max 0 p) + (1 - v) * clippedQuadGain lam (max 0 (-q))) := by
+  intro p q χ α ν R_opt
+  have hp_gt_r : r < p := by dsimp [p]; rw [lt_div_iff₀ h_2lam_r]; nlinarith only [sq_pos_of_pos (sub_pos.mpr hlam_b2)]
+  have hp_pos : 0 < p := lt_trans hr0 hp_gt_r
+  have hp_gt_lam : lam < p := by dsimp [p]; rw [lt_div_iff₀ h_2lam_r]; nlinarith only [hlam0_pos, hlam_b2]
+  have h2pr : 0 < 2 * p - r := by linarith only [hr0, hp_gt_r]
+  have hq_pos : 0 < q := by dsimp [q]; positivity
+  have hq_lt_r : q < r := by dsimp [q]; rw [div_lt_iff₀ h2pr]; nlinarith only [hr0, hp_gt_r]
+  have hq1 : q < 1 := lt_trans hq_lt_r hr1
+  have hq_lt_p : q < p := lt_trans hq_lt_r hp_gt_r
+  have hq_lo_bd : q_lo ≤ q := by
+    dsimp [q]; rw [hq_lo_def, div_le_div_iff₀ (by norm_num) h2pr]
+    nlinarith only [hr0, hp_gt_r, hp_lt1]
+  have h_α_nn : 0 ≤ α := by
+    have hpq_der : 0 < phiCapDeriv p + phiCapDeriv q :=
+      add_pos (phiCapDeriv_pos hp_pos hp_lt1) (phiCapDeriv_pos hq_pos hq1)
+    have h_geL : 2 * (geJ p - geJ q) / (phiCapDeriv p + phiCapDeriv q) ≤ lam := hL_le
+    have h1 : 2 * (geJ p - geJ q) ≤ lam * (phiCapDeriv p + phiCapDeriv q) := (div_le_iff₀ hpq_der).mp h_geL
+    have h_eq : 2 * lam * ((geJ p - geJ q) / lam ^ 2) = 2 * (geJ p - geJ q) / lam := by
+      rw [mul_assoc, mul_div_assoc', sq, mul_div_mul_left _ _ hlam0_pos.ne', ← mul_div_assoc']
+    have h2 : 2 * (geJ p - geJ q) / lam ≤ phiCapDeriv p + phiCapDeriv q :=
+      (div_le_iff₀ hlam0_pos).mpr (by linarith only [h1])
+    dsimp [α, χ]; rw [h_eq]; linarith only [h2]
+  have h_dual_min := ge_global_dual_min_lemma hq_pos hq_lt_p.le hp_lt1 hlam0_pos hp_gt_lam.le h_α_nn
+  have h_pq_rel : 2 * p * q = r * (p + q) := by
+    dsimp [q]; field_simp [h2pr.ne']; ring
+  have h_lam_p_rel : 2 * lam * p - lam ^ 2 = r * p := by
+    dsimp [p]; field_simp [h_2lam_r.ne']; ring
+  have hpq_pos : 0 < p + q := add_pos hp_pos hq_pos
+  have h_feas_pt : let v := q / (p + q)
+      r ≤ v * |p| + (1 - v) * |-q| ∧
+      r ^ 2 / 2 ≤ v * clippedQuadGain lam (max 0 p) + (1 - v) * clippedQuadGain lam (max 0 (-q)) := by
+    dsimp only
+    have h_abs : r = q / (p + q) * |p| + (1 - q / (p + q)) * |-q| := by
+      rw [abs_of_pos hp_pos, abs_neg, abs_of_pos hq_pos]
+      field_simp [hpq_pos.ne']; linarith only [h_pq_rel]
+    have h_ben_pt : r ^ 2 / 2 = q / (p + q) * clippedQuadGain lam (max 0 p) +
+        (1 - q / (p + q)) * clippedQuadGain lam (max 0 (-q)) := by
+      have hm0 : max 0 (-q) = 0 := max_eq_left (by linarith only [hq_pos])
+      have hmp : max 0 p = p := max_eq_right hp_pos.le
+      have hc0 : clippedQuadGain lam 0 = 0 := by
+        unfold clippedQuadGain; rw [abs_zero, zero_sub, max_eq_left (by linarith only [hlam0_pos])]; ring
+      have hcp : clippedQuadGain lam p = 2 * lam * p - lam ^ 2 := by
+        unfold clippedQuadGain; rw [abs_of_pos hp_pos, max_eq_right (by linarith only [hp_gt_lam])]; ring
+      rw [hm0, hc0, mul_zero, add_zero, hmp, hcp, h_lam_p_rel]
+      field_simp [hpq_pos.ne']
+      have hid : 2 * q * (r * p) = r * (2 * p * q) := by ring
+      rw [hid, h_pq_rel]; ring
+    exact ⟨h_abs.le, h_ben_pt.le⟩
+  have h_dual_eq : α * r + χ * (r ^ 2 / 2) - geJ q = R_opt := by
+    have hχlam2 : χ * lam ^ 2 = geJ p - geJ q := by dsimp [χ]; field_simp [hlam0_pos.ne']
+    have h_b_diff : r ^ 2 / 2 - lam * r = -q * lam ^ 2 / (p + q) := by
+      rw [div_eq_iff hpq_pos.ne']
+      have h_r_sq : (r ^ 2 / 2 - lam * r) * (p + q) = (r - 2 * lam) * (r * (p + q)) / 2 := by ring
+      rw [h_r_sq, ← h_pq_rel]
+      have h_eq2 : (r - 2 * lam) * p = -lam ^ 2 := by linarith only [h_lam_p_rel]
+      calc (r - 2 * lam) * (2 * p * q) / 2 = q * ((r - 2 * lam) * p) := by ring
+        _ = q * (-lam ^ 2) := by rw [h_eq2]
+        _ = -q * lam ^ 2 := by ring
+    have hJp : p * phiCapDeriv p - geJ p = phiCap p := by
+      rw [geJ_eq_tangent (by linarith only [hp_pos] : -1 < p) hp_lt1]; ring
+    have hJq : q * phiCapDeriv q - geJ q = phiCap q := by
+      rw [geJ_eq_tangent (by linarith only [hq_pos] : -1 < q) hq1]; ring
+    have h_comb : α * r + χ * (r ^ 2 / 2) - geJ q =
+        ((phiCapDeriv p + phiCapDeriv q) * r / 2 + χ * (r ^ 2 / 2 - lam * r)) - geJ q := by
+      dsimp [α]; ring
+    have h_pqd : (phiCapDeriv p + phiCapDeriv q) * r / 2 =
+        (p * q * (phiCapDeriv p + phiCapDeriv q)) / (p + q) := by
+      field_simp [hpq_pos.ne']; rw [← h_pq_rel]; ring
+    have hχq : χ * (-q * lam ^ 2 / (p + q)) = (-q * (geJ p - geJ q)) / (p + q) := by
+      calc χ * (-q * lam ^ 2 / (p + q)) = (-q * (χ * lam ^ 2)) / (p + q) := by ring
+        _ = (-q * (geJ p - geJ q)) / (p + q) := by rw [hχlam2]
+    rw [h_comb, h_b_diff, h_pqd, hχq]
+    dsimp [R_opt]
+    rw [eq_div_iff hpq_pos.ne', sub_mul, add_div, div_mul_cancel₀ _ hpq_pos.ne']
+    linarith only [hJp, hJq]
+  refine ⟨hq_lo_bd, hq_lt_p.le, h_α_nn,
+    div_nonneg (sub_nonneg.mpr (geJ_strictMonoOn.monotoneOn ⟨hq_pos.le, hq1⟩ ⟨hp_pos.le, hp_lt1⟩ hq_lt_p.le)) (sq_nonneg _),
+    by dsimp [α]; ring,
+    by dsimp [χ]; rw [div_mul_cancel₀ _ (pow_ne_zero 2 hlam0_pos.ne')],
+    h_dual_eq, h_dual_min.1, h_feas_pt⟩
 
 lemma ge9_compact_uniform_bounds {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
     (hlam_a_lo : 1 - Real.sqrt (1 - r ^ 2) < lam_a) (hlam_a_le1 : lam_a ≤ 1) :
@@ -11480,19 +11768,20 @@ lemma ge9_compact_uniform_bounds {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
     obtain ⟨p, ⟨hp_lo, hp_lt1, hL_eq, hp_props⟩, _⟩ := h_b1 lam hlam0_lt hlam_b1
     set B : ℝ := r ^ 2 / 2
     set q : ℝ := B * p / (2 * lam * p - lam ^ 2 - B)
-    set v : ℝ := q / (p + q)
     set R_opt : ℝ := (q * phiCap p + p * phiCap q) / (p + q)
-    obtain ⟨hlam_p, hq_pos, hq_lt_p, hr_lt, h_opt, hv_m, hv_ben, hv_R⟩ := hp_props
+    obtain ⟨hlam_p, hq_pos, hq_lt_p, hr_lt, _h_opt, _hv_m, hv_ben, _hv_R⟩ := hp_props
     have hlam_pos : 0 < lam := lt_of_lt_of_le hLama_pos hlam_ge
     obtain ⟨hden_pos, hq_lo_bd, h_pd_le, hq_lt_pd⟩ :=
-      ge9_regime1_bounds_aux hr0 hr1 hlam_a_le1 hlam_ge hlam_le hlam_b1 hLamc_lt_r hlam_pos hlam_p rfl rfl hp_lo
+      ge9_regime1_bounds_aux hr0 hr1 hlam_a_le1 hlam_ge hlam_le hlam_b1 hLamc_lt_r hlam_pos hlam_p
+        hδ_end_pos.le rfl rfl hp_lo
     have hq_le_hi : q ≤ q_hi := le_trans (le_trans hq_lt_pd.le h_pd_le) (le_max_right _ _)
+    have hp_pos : 0 < p := lt_trans hlam_pos hlam_p
+    have hq1 : q < 1 := lt_trans hq_lt_p hp_lt1
     have hp_le_b1 : p ≤ p_branch1 := by
-      have hq1 : q < 1 := lt_of_le_of_lt hq_le_hi hq_hi_lt1
-      have hp_pos : 0 < p := lt_trans hlam_pos hlam_p
       have hden_phi : 0 < phiCapDeriv p + phiCapDeriv q :=
         add_pos (phiCapDeriv_pos hp_pos hp_lt1) (phiCapDeriv_pos hq_pos hq1)
-      have hL_sub := geL_eq_two_sub hp_pos hp_lt1 hq_pos hq1 hden_phi.ne'
+      have hL_sub := geL_eq_two_sub (by linarith only [hp_pos] : -1 < p) hp_lt1
+        (by linarith only [hq_pos] : -1 < q) hq1 hden_phi.ne'
       rw [hL_eq] at hL_sub
       have h_lam_lt_r : lam < r := lt_trans hlam_b1 hLamc_lt_r
       have h_log_bd : Real.log ((1 + p) / (1 - q)) ≤ L_top := by
@@ -11518,62 +11807,18 @@ lemma ge9_compact_uniform_bounds {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
       have h_mono := phiCapDeriv_strictMonoOn ⟨by linarith only [hp_b1_pos], hp_b1_lt1⟩ ⟨by linarith only [hp_pos], hp_lt1⟩ h_lt_p
       linarith only [h_mono, h_phi_b1, h_der_p_lt]
     have hp_le_hi : p ≤ p_hi := le_trans hp_le_b1 (le_max_left _ _)
-    let χ : ℝ := (geJ p - geJ q) / lam ^ 2
-    let α : ℝ := 0
-    let ν : ℝ := phiCapDeriv q
-    have h_sum_der : phiCapDeriv p + phiCapDeriv q = 2 * lam * χ := by
-      have hp_pos : 0 < p := lt_trans hlam_pos hlam_p
-      have hq1 : q < 1 := lt_trans hq_lt_p hp_lt1
-      have hden_phi : 0 < phiCapDeriv p + phiCapDeriv q :=
-        add_pos (phiCapDeriv_pos hp_pos hp_lt1) (phiCapDeriv_pos hq_pos hq1)
-      have h_geL : 2 * (geJ p - geJ q) / (phiCapDeriv p + phiCapDeriv q) = lam := hL_eq
-      dsimp [χ]
-      have hmul : 2 * (geJ p - geJ q) = lam * (phiCapDeriv p + phiCapDeriv q) := by
-        rw [← h_geL]; field_simp [hden_phi.ne']
-      field_simp [hlam_pos.ne']; linarith
-    have h_dual_min := ge_global_dual_min_lemma hq_pos hq_lt_p.le hp_lt1 hlam_pos hlam_p.le
-    have h_α_eq : (phiCapDeriv p + phiCapDeriv q - 2 * lam * χ) / 2 = 0 := by linarith
-    have h_ν_eq : phiCapDeriv q - 0 = ν := by ring
-    have h_dual_all := (h_dual_min (by rw [h_α_eq])).1
-    rw [h_α_eq, h_ν_eq] at h_dual_all
-    have h_B_eq : q * (2 * lam * p - lam ^ 2) = B * (p + q) := by
-      dsimp [q] at hden_pos ⊢
-      have h_qmul : q * (2 * lam * p - lam ^ 2 - B) = B * p := by
-        dsimp [q]; field_simp [hden_pos.ne']
-      linarith
-    have h_dual_eq : α * r + χ * (r ^ 2 / 2) - geJ q = R_opt := by
-      have hpq_pos : 0 < p + q := add_pos (lt_trans hlam_pos hlam_p) hq_pos
-      have hq1 : q < 1 := lt_trans hq_lt_p hp_lt1
-      have hp_pos : 0 < p := lt_trans hlam_pos hlam_p
-      rw [show (r ^ 2 / 2 : ℝ) = B by rfl]
-      have h_χB : χ * B = (q * (2 * p * χ * lam - χ * lam ^ 2)) / (p + q) := by
-        have hB' : B = q * (2 * lam * p - lam ^ 2) / (p + q) := by
-          rw [eq_div_iff₀ hpq_pos.ne']; linarith
-        rw [hB']; ring
-      have h_2pχ : 2 * p * χ * lam = p * (phiCapDeriv p + phiCapDeriv q) := by linarith
-      have h_χlam2 : χ * lam ^ 2 = geJ p - geJ q := by
-        dsimp [χ]; field_simp [hlam_pos.ne']
-      have hJp : p * phiCapDeriv p - geJ p = phiCap p := by
-        rw [geJ_eq_tangent hp_pos.le hp_lt1]; ring
-      have hJq : q * phiCapDeriv q - geJ q = phiCap q := by
-        rw [geJ_eq_tangent hq_pos.le hq1]; ring
-      dsimp [α, R_opt]
-      rw [zero_mul, zero_add, h_χB, h_2pχ, h_χlam2]
-      rw [div_sub' _ _ _ hpq_pos.ne']
-      congr 1
-      linarith
-    exact h_common_props lam p q α χ ν R_opt hlam_ge hlam_le hq_lo_bd hq_lt_p.le hp_le_hi
-      le_rfl (div_nonneg (sub_nonneg.mpr (geJ_strictMonoOn.monotoneOn ⟨hq_pos.le, lt_trans hq_lt_p hp_lt1⟩ ⟨(lt_trans hlam_pos hlam_p).le, hp_lt1⟩ hq_lt_p.le)) (sq_nonneg _))
-      (by linarith) rfl (by dsimp [χ]; rw [div_mul_cancel₀ _ (pow_ne_zero 2 hlam_pos.ne')])
-      rfl h_dual_eq h_dual_all ⟨hr_lt.le, h_ben.le⟩
+    obtain ⟨hχ_nn, h_sum_ub, h_ν_eq, h_χ_le, h_dual_eq, h_dual_all⟩ :=
+      ge9_regime1_dual_aux hlam_pos hp_pos hp_lt1 hq_pos hq1 hq_lt_p.le hlam_p.le rfl hden_pos hL_eq
+    exact h_common_props lam p q 0 ((geJ p - geJ q) / lam ^ 2) (phiCapDeriv q) R_opt
+      hlam_ge hlam_le hq_lo_bd hq_lt_p.le hp_le_hi le_rfl hχ_nn h_sum_ub h_ν_eq h_χ_le rfl
+      h_dual_eq h_dual_all ⟨hr_lt.le, hv_ben.symm.le⟩
   · rcases lt_or_ge lam r with hlam_b2 | hlam_b3
     · -- Regime 2: `λc ≤ lam < r`
       have hlam0_pos : 0 < lam := lt_of_lt_of_le hLama_pos hlam_ge
-      have h_2lam_r : 0 < 2 * lam - r := by linarith
+      have h_2lam_r : 0 < 2 * lam - r := by linarith only [hlam_ge_c, h2Lamc_r]
       let p : ℝ := lam ^ 2 / (2 * lam - r)
       let q : ℝ := r * p / (2 * p - r)
       let R_opt : ℝ := (q * phiCap p + p * phiCap q) / (p + q)
-      have hp_gt_r : r < p := by dsimp [p]; rw [lt_div_iff₀ h_2lam_r]; nlinarith only [sq_pos_of_pos (sub_pos.mpr hlam_b2)]
       have hp_le_b2 : p ≤ p_branch2 := by
         dsimp [p, p_branch2]
         rw [div_le_div_iff₀ h_2lam_r h2Lamc_r]
@@ -11583,91 +11828,15 @@ lemma ge9_compact_uniform_bounds {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
         linarith only [h_num]
       have hp_lt1 : p < 1 := lt_of_le_of_lt hp_le_b2 hp_b2_lt1
       have hp_le_hi : p ≤ p_hi := le_trans hp_le_b2 (le_trans (le_max_left _ _) (le_max_right _ _))
-      have hp_gt_lam : lam < p := by dsimp [p]; rw [lt_div_iff₀ h_2lam_r]; nlinarith only [sub_pos.mpr hlam_b2, hlam_b2]
-      have h2pr : 0 < 2 * p - r := by linarith only [hr0, hp_gt_r]
-      have hq_pos : 0 < q := by dsimp [q]; positivity
-      have hq_lt_r : q < r := by dsimp [q]; rw [div_lt_iff₀ h2pr]; nlinarith only [hr0, hp_gt_r]
-      have hq_lt_p : q < p := lt_trans hq_lt_r hp_gt_r
-      have hq_lo_bd : q_lo ≤ q := by
-        dsimp [q, q_lo]
-        rw [div_le_div_iff₀ (by norm_num) h2pr]
-        nlinarith only [hr0, hp_gt_r, hp_lt1]
       have ⟨hL_le, _⟩ := h_b2 lam hlam_ge_c hlam_b2
-      let χ : ℝ := (geJ p - geJ q) / lam ^ 2
-      let α : ℝ := (phiCapDeriv p + phiCapDeriv q - 2 * lam * χ) / 2
-      let ν : ℝ := phiCapDeriv q - α
-      have h_α_nn : 0 ≤ α := by
-        have hpq_der : 0 < phiCapDeriv p + phiCapDeriv q :=
-          add_pos (phiCapDeriv_pos (lt_trans hr0 hp_gt_r) hp_lt1) (phiCapDeriv_pos hq_pos (lt_trans hq_lt_r hr1))
-        have h_geL : 2 * (geJ p - geJ q) / (phiCapDeriv p + phiCapDeriv q) ≤ lam := hL_le
-        have h1 : 2 * (geJ p - geJ q) ≤ lam * (phiCapDeriv p + phiCapDeriv q) := (div_le_iff₀ hpq_der).mp h_geL
-        dsimp [α, χ]
-        have h_eq : 2 * lam * ((geJ p - geJ q) / lam ^ 2) = 2 * (geJ p - geJ q) / lam := by
-          rw [mul_assoc, mul_div_assoc', sq, mul_div_mul_left _ _ hlam0_pos.ne', ← mul_div_assoc']
-        rw [h_eq]
-        have h2 : 2 * (geJ p - geJ q) / lam ≤ phiCapDeriv p + phiCapDeriv q :=
-          (div_le_iff₀ hlam0_pos).mpr (by linarith)
-        linarith
-      have h_dual_min := ge_global_dual_min_lemma hq_pos hq_lt_p.le hp_lt1 hlam0_pos hp_gt_lam.le h_α_nn
-      have h_pq_rel : 2 * p * q = r * (p + q) := by
-        dsimp [q]; field_simp [h2pr.ne']; ring
-      have h_lam_p_rel : 2 * lam * p - lam ^ 2 = r * p := by
-        dsimp [p]; field_simp [h_2lam_r.ne']; ring
-      have h_feas_pt : let v := q / (p + q)
-          r ≤ v * |p| + (1 - v) * |-q| ∧
-          r ^ 2 / 2 ≤ v * clippedQuadGain lam (max 0 p) + (1 - v) * clippedQuadGain lam (max 0 (-q)) := by
-        dsimp
-        have hpq_pos : 0 < p + q := add_pos (lt_trans hr0 hp_gt_r) hq_pos
-        have h_abs : r = q / (p + q) * |p| + (1 - q / (p + q)) * |-q| := by
-          rw [abs_of_pos (lt_trans hr0 hp_gt_r), abs_neg, abs_of_pos hq_pos]
-          field_simp [hpq_pos.ne']; linarith
-        have h_ben_pt : r ^ 2 / 2 = q / (p + q) * clippedQuadGain lam (max 0 p) +
-            (1 - q / (p + q)) * clippedQuadGain lam (max 0 (-q)) := by
-          have hm0 : max 0 (-q) = 0 := max_eq_left (by linarith)
-          have hmp : max 0 p = p := max_eq_right (lt_trans hr0 hp_gt_r).le
-          have hc0 : clippedQuadGain lam 0 = 0 := by
-            unfold clippedQuadGain; rw [abs_zero, zero_sub, max_eq_left (by linarith)]; ring
-          have hcp : clippedQuadGain lam p = 2 * lam * p - lam ^ 2 := by
-            unfold clippedQuadGain; rw [abs_of_pos (lt_trans hr0 hp_gt_r), max_eq_right (by linarith)]; ring
-          rw [hm0, hc0, mul_zero, add_zero, hmp, hcp, h_lam_p_rel]
-          field_simp [hpq_pos.ne']
-          have hid : 2 * q * (r * p) = r * (2 * p * q) := by ring
-          rw [hid, h_pq_rel]; ring
-        exact ⟨h_abs.le, h_ben_pt.le⟩
-      have h_dual_eq : α * r + χ * (r ^ 2 / 2) - geJ q = R_opt := by
-        have hpq_pos : 0 < p + q := add_pos (lt_trans hr0 hp_gt_r) hq_pos
-        have hq1 : q < 1 := lt_trans hq_lt_r hr1
-        have hp_pos : 0 < p := lt_trans hr0 hp_gt_r
-        have hχlam2 : χ * lam ^ 2 = geJ p - geJ q := by dsimp [χ]; field_simp [hlam0_pos.ne']
-        have h_b_diff : r ^ 2 / 2 - lam * r = -q * lam ^ 2 / (p + q) := by
-          rw [div_eq_iff₀ hpq_pos.ne']
-          have h_r_sq : (r ^ 2 / 2 - lam * r) * (p + q) = (r - 2 * lam) * (r * (p + q)) / 2 := by ring
-          rw [h_r_sq, ← h_pq_rel]
-          have h_eq2 : (r - 2 * lam) * p = -lam ^ 2 := by linarith
-          calc (r - 2 * lam) * (2 * p * q) / 2 = q * ((r - 2 * lam) * p) := by ring
-            _ = q * (-lam ^ 2) := by rw [h_eq2]
-            _ = -q * lam ^ 2 := by ring
-        have hJp : p * phiCapDeriv p - geJ p = phiCap p := by
-          rw [geJ_eq_tangent hp_pos.le hp_lt1]; ring
-        have hJq : q * phiCapDeriv q - geJ q = phiCap q := by
-          rw [geJ_eq_tangent hq_pos.le hq1]; ring
-        dsimp [R_opt]
-        have h_comb : α * r + χ * (r ^ 2 / 2) - geJ q =
-            ((phiCapDeriv p + phiCapDeriv q) * r / 2 + χ * (r ^ 2 / 2 - lam * r)) - geJ q := by
-          dsimp [α]; ring
-        rw [h_comb, h_b_diff]
-        rw [show (phiCapDeriv p + phiCapDeriv q) * r / 2 =
-            (p * q * (phiCapDeriv p + phiCapDeriv q)) / (p + q) by
-          field_simp [hpq_pos.ne']; rw [← h_pq_rel]; ring]
-        have hχq : χ * (-q * lam ^ 2 / (p + q)) = (-q * (geJ p - geJ q)) / (p + q) := by
-          calc χ * (-q * lam ^ 2 / (p + q)) = (-q * (χ * lam ^ 2)) / (p + q) := by ring
-            _ = (-q * (geJ p - geJ q)) / (p + q) := by rw [hχlam2]
-        rw [hχq, ← add_div, div_sub' _ _ _ hpq_pos.ne']
-        congr 1; linarith
-      exact h_common_props lam p q α χ ν R_opt hlam_ge hlam_le hq_lo_bd hq_lt_p.le hp_le_hi
-        h_α_nn (div_nonneg (sub_nonneg.mpr (geJ_strictMonoOn.monotoneOn ⟨hq_pos.le, lt_trans hq_lt_r hr1⟩ ⟨(lt_trans hr0 hp_gt_r).le, hp_lt1⟩ hq_lt_p.le)) (sq_nonneg _))
-        (by dsimp [α]; ring) rfl (by dsimp [χ]; rw [div_mul_cancel₀ _ (pow_ne_zero 2 hlam0_pos.ne')])
-        rfl h_dual_eq h_dual_min.1 h_feas_pt
+      obtain ⟨hq_lo_bd, hq_le_p, h_α_nn, h_χ_nn, h_sum_ub, h_χ_le, h_dual_eq, h_dual_all, h_feas_pt⟩ :=
+        ge9_regime2_dual_aux hr0 hr1 hlam0_pos hlam_b2 h_2lam_r rfl hp_lt1 hL_le
+      exact h_common_props lam p q
+        ((phiCapDeriv p + phiCapDeriv q - 2 * lam * ((geJ p - geJ q) / lam ^ 2)) / 2)
+        ((geJ p - geJ q) / lam ^ 2)
+        (phiCapDeriv q - (phiCapDeriv p + phiCapDeriv q - 2 * lam * ((geJ p - geJ q) / lam ^ 2)) / 2)
+        R_opt hlam_ge hlam_le hq_lo_bd hq_le_p hp_le_hi h_α_nn h_χ_nn h_sum_ub rfl h_χ_le rfl
+        h_dual_eq h_dual_all h_feas_pt
     · -- Regime 3: `r ≤ lam ≤ 1`
       let p : ℝ := r
       let q : ℝ := r
@@ -11678,7 +11847,7 @@ lemma ge9_compact_uniform_bounds {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
       have hR_eq_phi : R_opt = phiCap r := by dsimp [R_opt]; field_simp [hr0.ne']; ring
       have hα_nn : 0 ≤ α := (phiCapDeriv_pos hr0 hr1).le
       have h_dual_eq : α * r + χ * (r ^ 2 / 2) - geJ r = R_opt := by
-        rw [hR_eq_phi, geJ_eq_tangent hr0.le hr1]
+        rw [hR_eq_phi, geJ_eq_tangent (by linarith only [hr0] : -1 < r) hr1]
         dsimp [α, χ]; ring
       have h_dual_all : ∀ m ∈ Set.Icc (-1 : ℝ) 1,
           -geJ r ≤ phiCap m - α * |m| - χ * clippedQuadGain lam (max 0 m) + ν * m := by
@@ -11712,7 +11881,7 @@ lemma ge9_compact_uniform_bounds {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
               have hy' : y ∈ Set.Ioo r 1 := by simpa [interior_Icc] using hy
               have hle := phiCapDeriv_strictMonoOn.monotoneOn ⟨by linarith [hr0], hr1⟩ ⟨by linarith [hr0, hy'.1], hy'.2⟩ hy'.1.le
               dsimp [α]; linarith
-          have hg_r : g r = -geJ r := by dsimp [g, α]; rw [geJ_eq_tangent hr0.le hr1]; ring
+          have hg_r : g r = -geJ r := by dsimp [g, α]; rw [geJ_eq_tangent (by linarith only [hr0] : -1 < r) hr1]; ring
           rw [← hg_r]
           rcases le_or_gt u r with hur | hru
           · exact hg_anti ⟨hu.1, hur⟩ ⟨hr0.le, le_rfl⟩ hur
@@ -11748,9 +11917,9 @@ lemma ge9_compact_uniform_bounds {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
         (by dsimp [χ]; norm_num) rfl h_dual_eq h_dual_all h_feas_pt
 
 lemma ge9_converse_lower_bound {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
-    (hlam_a_lo : 1 - Real.sqrt (1 - r ^ 2) < lam_a) (hlam_a_le1 : lam_a ≤ 1)
+    (_hlam_a_lo : 1 - Real.sqrt (1 - r ^ 2) < lam_a) (_hlam_a_le1 : lam_a ≤ 1)
     {q_lo p_hi J_lo B_t p_min_ab C_slope R_max : ℝ}
-    (hq_lo_pos : 0 < q_lo) (hp_hi_lt1 : p_hi < 1) (hJ_lo_pos : 0 < J_lo) (hB_t_pos : 0 < B_t)
+    (_hq_lo_pos : 0 < q_lo) (_hp_hi_lt1 : p_hi < 1) (hJ_lo_pos : 0 < J_lo) (hB_t_pos : 0 < B_t)
     (h_unif : ∀ lam ∈ Set.Icc lam_a 1,
       ∃ (p q R α χ ν : ℝ),
         q_lo ≤ q ∧ q ≤ p ∧ p ≤ p_hi ∧
@@ -11777,7 +11946,7 @@ lemma ge9_converse_lower_bound {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
          0 ≤ b_e ∧ b_e ≤ lam ∧
          r ≤ a - b ∧
          r ^ 2 / 2 ≤ (1 / 2 : ℝ) * (a * (2 * b_e - b_e ^ 2) + b * (-2 * b_e - b_e ^ 2)))) :
-    ∃ C_lo : ℝ, ∀ (lam : ℝ) (hlam : lam ∈ Set.Icc lam_a 1) (n : ℕ) (_hn : 1 ≤ n)
+    ∃ C_lo : ℝ, ∀ (lam : ℝ) (_hlam : lam ∈ Set.Icc lam_a 1) (n : ℕ) (_hn : 1 ≤ n)
       (T_tape : Type*) [Fintype T_tape] (π : T_tape → ℝ)
       (_hπ0 : ∀ τ, 0 ≤ π τ) (_hπ1 : ∑ τ, π τ = 1)
       (N : ℕ) (_hN : 1 ≤ N)
@@ -12044,7 +12213,6 @@ lemma ge9_converse_lower_bound {r lam_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
         obtain ⟨k_hit, _, hk_eq⟩ := Finset.exists_mem_eq_sup' ⟨k0, Finset.mem_univ k0⟩ (fun k => S_val τ k x)
         rw [Finset.mem_biUnion]
         refine ⟨k_hit, Finset.mem_univ k_hit, Finset.mem_filter.mpr ⟨Finset.mem_univ x, ?_⟩⟩
-        change z ≤ S_val τ k_hit x
         rw [← hk_eq]; exact hzx
       have h_card_u : (Finset.univ.filter (fun x : Fin n → Bool => z ≤ M_max τ x)).card ≤
           ∑ k : Fin N, (Finset.univ.filter (fun x : Fin n → Bool => z ≤ S_val τ k x)).card :=
@@ -12202,9 +12370,9 @@ lemma card_filter_wt_eq : ∀ (n k : ℕ),
       simp only [P, P_true, P_false, Finset.mem_union, Finset.mem_map, Finset.mem_filter,
         Finset.mem_univ, true_and, Prod.ext_iff]
       cases b
-      · simp only [Bool.false_eq_true, false_and, exists_false, or_false]
+      · simp only [Bool.false_eq_true, false_and, exists_false, false_or]
         exact ⟨fun h => ⟨z', h, rfl, rfl⟩, by rintro ⟨a, ha, -, rfl⟩; exact ha⟩
-      · simp only [Bool.true_eq_false, false_and, exists_false, false_or]
+      · simp only [Bool.true_eq_false, false_and, exists_false, or_false]
         exact ⟨fun h => ⟨z', h, rfl, rfl⟩, by rintro ⟨a, ha, -, rfl⟩; exact ha⟩
     have hP_disj : Disjoint P_true P_false := by
       rw [Finset.disjoint_left]; rintro ⟨b, z'⟩ h1 h2
@@ -12430,7 +12598,8 @@ lemma ge9_det_balance (B : ℝ) (hB0 : 0 ≤ B) :
       · refine Finset.sum_congr rfl fun t _ => ?_
         simp only [side, Fin.snoc_castSucc]
       · simp only [side, Fin.snoc_last]
-    rw [h_sum, abs_le] at h_acc ⊢
+    rw [h_sum] at ⊢
+    rw [abs_le] at h_acc ⊢
     rcases le_or_gt acc 0 with hle | hgt
     · have hb : b_last = true := decide_eq_true hle
       simp only [hb, ite_true]
@@ -12615,25 +12784,24 @@ private lemma ge9_strip_dens_ratio_aux {m j : ℕ} (hj_le : j ≤ m)
         ((j : ℝ) - (m : ℝ) / 2) * (D_plus - D_minus) := by
       rw [hR]; ring
     have h_e0 : c_plus * e0 = (j : ℝ) * a * c_plus - ((j : ℝ) - (m : ℝ) / 2) * (D_plus - D_minus) := by
-      rw [he0]; field_simp [hc_p_pos.ne']; ring
+      rw [he0]; field_simp [hc_p_pos.ne']
     have h_d0 : d0 = ((m : ℝ) - (j : ℝ)) * b := by rw [hd0, Nat.cast_sub hj_le]
     have h_cp_eq : c_plus = Real.log (1 + p) - Real.log (1 - q) := by
       rw [hc_p]; exact Real.log_div (by linarith only [hp_pos]) (sub_pos.mpr hq1).ne'
     have h_cm_eq : c_minus = Real.log (1 - p) - Real.log (1 + q) := by
       rw [hc_m]; exact Real.log_div (sub_pos.mpr hp1).ne' (by linarith only [hq0])
-    rw [h_mR, h_Dp_exp, h_Dm_exp, h_d0]
-    linarith only [h_e0, h_cp_eq, h_cm_eq]
+    have h_ce : c_plus * ((e0' : ℝ) - e0) = c_plus * (e0' : ℝ) - c_plus * e0 := by ring
+    rw [h_ce, h_e0, h_mR, h_Dp_exp, h_Dm_exp, h_d0, h_cp_eq, h_cm_eq]
+    ring
   have h_exp_split : Real.exp ((m : ℝ) * R + c_plus * ((e0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0)) =
       ((a / v) ^ e0' * ((1 - a) / (1 - v)) ^ (j - e0')) *
       ((b / v) ^ d0' * ((1 - b) / (1 - v)) ^ ((m - j) - d0')) := by
     rw [h_iota_id, Real.exp_add, Real.exp_add, Real.exp_add]
-    congr 1; congr 1
-    · congr 1
-      · rw [Real.exp_nat_mul, Real.exp_log (div_pos ha_pos hv_pos)]
-      · rw [Real.exp_nat_mul, Real.exp_log (div_pos h1ma_pos h1mv_pos)]
-    · congr 1
-      · rw [Real.exp_nat_mul, Real.exp_log (div_pos hb_pos hv_pos)]
-      · rw [Real.exp_nat_mul, Real.exp_log (div_pos h1mb_pos h1mv_pos)]
+    rw [Real.exp_nat_mul, Real.exp_log (div_pos ha_pos hv_pos),
+      Real.exp_nat_mul, Real.exp_log (div_pos h1ma_pos h1mv_pos),
+      Real.exp_nat_mul, Real.exp_log (div_pos hb_pos hv_pos),
+      Real.exp_nat_mul, Real.exp_log (div_pos h1mb_pos h1mv_pos)]
+    ring
   rw [Real.exp_neg, mul_inv_eq_iff_eq_mul₀ (Real.exp_pos _).ne', h_exp_split, h_m_eq, pow_add, pow_add]
   have hv_ne : v ≠ 0 := hv_pos.ne'
   have h1mv_ne : 1 - v ≠ 0 := h1mv_pos.ne'
@@ -13990,7 +14158,7 @@ lemma ge9_two_strip_block_achievability {p_min_ab C_slope : ℝ}
       rw [Finset.sum_congr rfl h_eq, Finset.sum_const, nsmul_eq_mul]
     have h2 : ∑ x ∈ X_fail, score_Lx L0 x ≤ ∑ x : Fin m → Bool, score_Lx L0 x :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun x _ _ => h_score_nn x
-    have h3 := mul_le_mul_of_nonneg_left (h1 ▸ h2) (by positivity : 0 ≤ 1 / (2 : ℝ) ^ m)
+    have h3 := mul_le_mul_of_nonneg_left (le_trans h1.le h2) (by positivity : 0 ≤ 1 / (2 : ℝ) ^ m)
     linarith
   let e_X := Fintype.equivFin X_succ
   let K_succ := Fintype.card X_succ
@@ -14808,7 +14976,8 @@ lemma ge9_boundary_nonuniformity {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
       obtain ⟨x1, x2, hx_ne, hk_eq⟩ := Fintype.exists_ne_map_eq_of_card_lt k_map h_card_lt
       let k0 := k_map x1
       have hw1_pos : 0 < w_enc τ x1 k0 := (h_pos_k x1).choose_spec
-      have hw2_pos : 0 < w_enc τ x2 k0 := hk_eq ▸ (h_pos_k x2).choose_spec
+      have hw2_pos : 0 < w_enc τ x2 k0 := by
+        rw [show k0 = (h_pos_k x2).choose from hk_eq]; exact (h_pos_k x2).choose_spec
       have hx_diff : ∃ i0 : Fin n, x1 i0 ≠ x2 i0 := by
         by_contra h_all; apply hx_ne; funext i
         by_contra hne; exact h_all ⟨i, hne⟩
