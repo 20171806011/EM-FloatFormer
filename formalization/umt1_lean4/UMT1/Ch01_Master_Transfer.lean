@@ -4070,8 +4070,8 @@ private lemma dr1a_hkl_ent {m : ℕ} (hm : 2 ≤ m) {J : Type*} [Fintype J]
   ring
 
 theorem dr1a_output_count_m_plus_1_sharp (m : ℕ) (hm : 2 ≤ m) :
-    let e0 : Fin m := ⟨0, by omega⟩
-    let e1 : Fin m := ⟨1, by omega⟩
+    let _e0 : Fin m := ⟨0, by omega⟩
+    let _e1 : Fin m := ⟨1, by omega⟩
     let unifP : FinDist (Fin m) :=
       ⟨fun _ => 1 / (m : ℝ), fun _ => by positivity, by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one_div,
@@ -4160,7 +4160,6 @@ theorem dr1a_output_count_m_plus_1_sharp (m : ℕ) (hm : 2 ≤ m) :
             Finset.univ \ {⟨0, by omega⟩, ⟨1, by omega⟩} := by
           ext j; simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sdiff,
             Finset.mem_insert, Finset.mem_singleton, Fin.ext_iff]
-          change 2 ≤ j.1 ↔ ¬(j.1 = 0 ∨ j.1 = 1)
           omega
         rw [hcomp, Finset.card_sdiff_of_subset (by intro j _; exact Finset.mem_univ j), Finset.card_univ, Fintype.card_fin,
           Finset.card_pair (fun h => by have := congrArg Fin.val h; dsimp at this; omega)]
