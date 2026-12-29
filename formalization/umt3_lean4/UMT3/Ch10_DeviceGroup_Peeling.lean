@@ -5494,7 +5494,6 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
       have hsymm : stackSqNorm (subList X Y) = stackSqNorm (subList Y X) :=
         stackSqNorm_sub_symm X Y
       have hsq := pow_le_pow_left₀ (Real.sqrt_nonneg _) hdist 2
-      unfold stackNorm at hsq
       rwa [Real.sq_sqrt (stackSqNorm_nonneg _), ← hsymm] at hsq
     have h16 : 16 * stackSqNorm (subList X Y) * Msq ≤ 16 * δ ^ 2 * Msq := by
       have h1 : 16 * stackSqNorm (subList X Y) ≤ 16 * δ ^ 2 := by linarith
@@ -5684,7 +5683,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
             ((A u a 0).re * (B u 0 b).im + (A u a 0).im * (B u 0 b).re) +
             ((A u a 1).re * (B u 1 b).im + (A u a 1).im * (B u 1 b).re) := by
           funext u; unfold cMatMul; simp only [Fin.sum_univ_two, Fin.isValue,
-            Complex.add_im, Complex.mul_im] <;> ring
+            Complex.add_im, Complex.mul_im]
         rw [hr, hi]; exact ⟨p0.1.add p1.1, p0.2.add p1.2⟩
       have hc_b2 : Continuous (fun u : Fin n → Fin 6 → ℝ => ∑ k : Fin m₂,
           if S (X.b2 k).fPos ∧ S (X.b2 k).fNeg then
@@ -6053,7 +6052,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
             have hwq : w * qFn u ≤ resFn u_r / 2 := by
               have h1 : w * qFn u ≤ w * M_q := mul_le_mul_of_nonneg_left hq_le hw_pos.le
               have h2 : w * M_q = resFn u_r / 2 := by
-                unfold w; field_simp [hMq_pos.ne'] <;> ring
+                unfold w; field_simp [hMq_pos.ne']
               linarith
             have hm_le : m ≤ resFn u_r / 2 := min_le_left _ _
             linarith
@@ -6223,7 +6222,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
             simp only [Fin.sum_univ_two, Fin.isValue, hmat_sc, map_mul, Complex.conj_ofReal]; ring
           unfold frobSq2C
           simp only [hsc, Complex.normSq_mul, Complex.normSq_ofReal]
-          field_simp [hN_pos.ne'] <;> ring
+          field_simp [hN_pos.ne']
         · have hi1 : (if S (X.b2 k).fPos ∧ S (X.b2 k).fNeg then
               frobSq2C (fun i j =>
                 cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j -
@@ -6283,7 +6282,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
             intro i₁ i₂ p₁ p₂; rw [hslot_sc, hslot_sc]; ring
           unfold frobSq4
           simp only [hsc, Complex.normSq_mul, Complex.normSq_ofReal, ← Finset.mul_sum]
-          field_simp [hN_pos.ne'] <;> ring
+          field_simp [hN_pos.ne']
         · simp only [hact, ite_false, zero_div]
       unfold resFn activeResidualSq
       rw [Finset.sum_congr rfl (fun k _ => hb2_sc k)]
@@ -6315,7 +6314,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
       unfold Traceless2C.q
       have hrew : ((T o).p / (N : ℂ)) ^ 2 + ((T o).b / (N : ℂ)) * ((T o).c / (N : ℂ)) =
           ((T o).p ^ 2 + (T o).b * (T o).c) / ((N ^ 2 : ℝ) : ℂ) := by
-        push_cast; field_simp [Complex.ofReal_ne_zero.mpr hN_pos.ne'] <;> ring
+        push_cast; field_simp [Complex.ofReal_ne_zero.mpr hN_pos.ne']
       rw [hrew, Complex.div_ofReal_re]
     have hwm_u := hwm u hu_mem
     rw [hhom_res, hhom_q] at hwm_u
@@ -7875,8 +7874,8 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
                       _ = ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) ^ 3 / ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) := by
                         field_simp [hha_ne]; ring
                       _ = (h : ℂ) := h3r
-                 rw [h3e, Complex.normSq_ofReal, sq]
-                 exact (ite_eq_left_iff.mpr (by intro hbad; omega)).symm)
+                 rw [h3e, Complex.normSq_ofReal]
+                 simp only [ite_true, sq])
               | (have h4e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) *
                     ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) -
                     (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) * (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) *

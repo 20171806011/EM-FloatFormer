@@ -1278,7 +1278,7 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
           · dsimp; omega
           · intro _; dsimp; exact htick
           · intro _; dsimp; exact hr'
-          · intro _; dsimp; rw [htick, hdir']
+          · intro _; dsimp; exact hdir'
           · dsimp; simp
           · exact Complex.normSq_one
           · intro _; exact ⟨dir_normSq_one hv, cAbs_pos_of_normSq_ne hv⟩
@@ -1495,12 +1495,13 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                 have hinv_cancel : z ^ (st₂.g * wv) * (z⁻¹) ^ (st₂.g * wv) = 1 := by
                   rw [inv_pow]; exact mul_inv_cancel₀ (pow_ne_zero _ hz_ne)
                 calc
-                  z ^ (st₂.g * wv) * ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) ^ u *
+                  z ^ (st₂.g * wv) *
+                      ((v / (cAbs v : ℂ)) ^ u * (conj st₂.anchorDir) ^ u) *
                       ((z⁻¹) ^ (st₂.g * wv) * (conj st₂.d) ^ wv)
                       = (z ^ (st₂.g * wv) * (z⁻¹) ^ (st₂.g * wv)) *
-                          (((v / (cAbs v : ℂ)) * conj st₂.anchorDir) ^ u *
+                          (((v / (cAbs v : ℂ)) ^ u * (conj st₂.anchorDir) ^ u) *
                             (conj st₂.d) ^ wv) := by ring
-                  _ = ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) ^ u *
+                  _ = ((v / (cAbs v : ℂ)) ^ u * (conj st₂.anchorDir) ^ u) *
                         (conj st₂.d) ^ wv := by
                       rw [hinv_cancel, one_mul]
               have hAgBm : A * (st₂.g : ℤ) + B * (m : ℤ) = (h : ℤ) := by
@@ -1533,12 +1534,12 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                         rw [← hh_def, ← hu_def]; exact hu1
                       have hu_z : (st₂.g : ℤ) / (h : ℤ) = (u : ℤ) := by
                         have hmul : (st₂.g : ℤ) = (u : ℤ) * (h : ℤ) := by
-                          rw [hu_def]; exact_mod_cast Nat.div_mul_cancel hdiv_g
+                          rw [hu_def]; exact_mod_cast (Nat.div_mul_cancel hdiv_g).symm
                         rw [hmul]
                         exact Int.mul_ediv_cancel _ (by exact_mod_cast hh_pos.ne')
                       have hwv_z : (m : ℤ) / (h : ℤ) = (wv : ℤ) := by
                         have hmul : (m : ℤ) = (wv : ℤ) * (h : ℤ) := by
-                          rw [hwv_def]; exact_mod_cast Nat.div_mul_cancel hdiv_m
+                          rw [hwv_def]; exact_mod_cast (Nat.div_mul_cancel hdiv_m).symm
                         rw [hmul]
                         exact Int.mul_ediv_cancel _ (by exact_mod_cast hh_pos.ne')
                       dsimp [c, gapCoeffs]
@@ -2731,7 +2732,7 @@ theorem s8_gaussian_normalized_bound_kernel :
         · simp only [mul_zero, zero_mul, zero_div]
           rcases eq_or_ne k 0 with hk0 | hk0
           · simp only [hk0, pow_zero, one_mul, Nat.factorial_zero, Nat.cast_one, div_one,
-              Real.neg_zero, Real.exp_zero, mul_one]
+              neg_zero, Real.exp_zero, mul_one]
             exact div_nonneg hq.le (by linarith [show (2 : ℝ) ≤ (d : ℝ) by exact_mod_cast hd])
           · simp [zero_pow hk0]
         · have hcr := clippedRatio_le_div hq hs_pos

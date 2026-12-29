@@ -179,8 +179,8 @@ theorem i6_intertwiner_kernel_decomposition
       rw [mat2C_00, mat2C_01, mat2C_10] at e00
       rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11] at e01 e10
       rw [mat2C_01, mat2C_10, mat2C_11] at e11
-      simp only [mul_zero, zero_mul, add_zero, zero_add, map_neg, Complex.conj_conj] at
-        e00 e01 e10 e11
+      simp only [mul_zero, zero_mul, add_zero, zero_add] at e00 e01 e10 e11
+      simp only [map_neg, Complex.conj_conj] at e01 e11
       refine ⟨?_, ?_, ?_, ?_⟩
       · linear_combination e00
       · linear_combination -e11
@@ -2070,7 +2070,8 @@ theorem h5_linear_filter_lag_tail_bound {L : ℕ} (p : ℕ) (hp : 0 < p) (B : �
           (fun _ _ _ _ heq => Subtype.ext_iff.mp heq)
           (fun ⟨j, hj⟩ _ => ⟨j, Finset.mem_erase.mpr ⟨hj, Finset.mem_univ j⟩, rfl⟩)
           (fun j hj => by
-            dsimp only [e, hfun]
+            change w (if h : j = j₀ then a else g ⟨j, h⟩).1 =
+              w (g ⟨j, (Finset.mem_erase.mp hj).1⟩).1
             simp only [(Finset.mem_erase.mp hj).1, ↓reduceDIte])
       simp_rw [ha_all, hprod_rest, ← Finset.mul_sum]
       congr 1
@@ -2340,7 +2341,7 @@ lemma rmsNorm_add_le {N : ℕ} (hN : 0 < N) (x y : Fin N → Fin 2 → ℂ) :
 3. Prehistory spike: even with exact bin projectors, an unobserved tick before the crop yields
    crop error `N^{-1/2} > 0`. -/
 theorem i8_noncircular_crop_error_bound :
-    (∀ {N : ℕ} (hN : 0 < N)
+    (∀ {N : ℕ} (_hN : 0 < N)
       (Y₀ W Y_circ Yj Yj_circ : Fin N → Fin 2 → ℂ)
       (P Phat : (Fin N → Fin 2 → ℂ) → (Fin N → Fin 2 → ℂ))
       (K e R_N : ℝ),
