@@ -1,0 +1,70 @@
+name: UMT-2 Lean 4.36.0 Formalization CI
+
+on:
+  push:
+    branches:
+      - 'formalization/umt2-lean4-full'
+      - 'main'
+    paths:
+      - 'formalization/umt2_lean4/**'
+      - '.github/workflows/umt2-lean4-ci.yml'
+  pull_request:
+    paths:
+      - 'formalization/umt2_lean4/**'
+      - '.github/workflows/umt2-lean4-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-umt2-lean4:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Static Lean hygiene & coverage audit
+        shell: bash
+        run: |
+          python3 -IB -X utf8 formalization/umt2_lean4/scripts/audit_umt2_lean_coverage.py --mode auto
+
+      - name: Install elan and Lean v4.36.0
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+          "$HOME/.elan/bin/elan" show
+
+      - name: Cache Mathlib .lake artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            formalization/umt2_lean4/.lake
+          key: ${{ runner.os }}-lean-v4.36.0-${{ hashFiles('formalization/umt2_lean4/lean-toolchain', 'formalization/umt2_lean4/lakefile.toml', 'formalization/umt2_lean4/lake-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-lean-v4.36.0-
+
+      - name: Fetch Mathlib olean cache (strict)
+        working-directory: formalization/umt2_lean4
+        shell: bash
+        run: |
+          lake exe cache get
+          test -d .lake/packages/mathlib/.lake/build
+
+      - name: Build UMT2 library with zero warnings
+        working-directory: formalization/umt2_lean4
+        shell: bash
+        run: |
+          set -o pipefail
+          lake build UMT2 2>&1 | tee lake_build.log
+
+      - name: Kernel axiom audit via lake env lean
+        working-directory: formalization/umt2_lean4
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean UMT2.lean 2>&1 | tee lean_axiom_output.log
+          python3 -IB -X utf8 scripts/audit_umt2_lean_coverage.py --mode auto --build-log lake_build.log --axiom-log lean_axiom_output.log
