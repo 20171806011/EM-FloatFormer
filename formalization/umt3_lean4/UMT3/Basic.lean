@@ -400,7 +400,7 @@ lemma adcLeadingSlope_pos {Δ R s : ℝ} (hΔ : Δ ≠ 0) (hR : 0 < R) :
 lemma adcLeadingSlope_zero_rate (Δ s : ℝ) :
     adcLeadingSlope Δ 0 s = Δ ^ 2 / (6 * (1 + s) ^ 2) := by
   unfold adcLeadingSlope
-  simp only [neg_zero, Real.exp_zero, sub_self, zero_add]
+  simp only [neg_zero, Real.exp_zero, sub_self, zero_add, div_eq_mul_inv, one_mul, mul_inv]
   ring
 
 end QuantizationHelpers
