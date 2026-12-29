@@ -1271,14 +1271,17 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
           rw [hs1, hs2]
           dsimp
           congr 1
-          refine ih _ _ ?_ rfl ?_ ?_ ?_ rfl rfl ?_ ?_
-            (fun _ => ⟨dir_normSq_one hv, cAbs_pos_of_normSq_ne hv⟩) ?_
+          refine ih
+            (GapState.mk (st₁.tick + 1) true st₁.tick (cAbs v') (v' / (cAbs v' : ℂ)) 0 0 1)
+            (GapState.mk (st₂.tick + 1) true st₂.tick (cAbs v) (v / (cAbs v : ℂ)) 0 0 1)
+            ?_ rfl ?_ ?_ ?_ rfl rfl ?_ ?_ ?_ ?_
           · dsimp; omega
           · intro _; dsimp; exact htick
           · intro _; dsimp; exact hr'
           · intro _; dsimp; rw [htick, hdir']
           · dsimp; simp
           · exact Complex.normSq_one
+          · intro _; exact ⟨dir_normSq_one hv, cAbs_pos_of_normSq_ne hv⟩
           · intro _; dsimp; exact Nat.lt_succ_self _
         · have ha2_true : st₂.hasAnchor = true := Bool.eq_true_of_not_eq_false ha2
           have ha1 : st₁.hasAnchor = true := hha.trans ha2_true
@@ -1334,13 +1337,27 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
             dsimp
             rw [hmag_eq]
             congr 1
-            refine ih _ _ ?_ hha hai ham had ?_ hs ?_ ?_
-              (fun _ => ⟨hanc_dir, hanc_mag⟩) ?_
+            refine ih
+              { st₁ with
+                tick := st₁.tick + 1
+                g := st₁.tick - st₁.anchorIdx
+                d := (v' / (cAbs v' : ℂ)) * conj st₁.anchorDir }
+              { st₂ with
+                tick := st₂.tick + 1
+                g := st₂.tick - st₂.anchorIdx
+                d := (v / (cAbs v : ℂ)) * conj st₂.anchorDir }
+              ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
             · dsimp; omega
+            · dsimp; exact hha
+            · intro h; dsimp; exact hai h
+            · intro h; dsimp; exact ham h
+            · intro h; dsimp; exact had h
             · dsimp; exact hm_eq
+            · dsimp; exact hs
             · dsimp; rw [hvm_eq]
             · dsimp
               rw [Complex.normSq_mul, dir_normSq_one hv, Complex.normSq_conj, hanc_dir, mul_one]
+            · intro _; dsimp; exact ⟨hanc_dir, hanc_mag⟩
             · intro _; dsimp; exact Nat.lt_succ_of_lt hanc_lt
           · have hg1 : st₁.g ≠ 0 := fun hc => hg2 (hg.symm.trans hc)
             by_cases hdiv2 : (st₂.tick - st₂.anchorIdx) % st₂.g = 0
@@ -1391,8 +1408,17 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                         rw [hcancel, one_mul]
               rw [hmag_eq, hraw_eq, hm_eq, hg, hs]
               congr 1
-              refine ih _ _ ?_ hha hai ham had hg hs hd hd_norm hanc ?_
+              refine ih
+                { st₁ with tick := st₁.tick + 1, g := st₂.g, s := st₂.s }
+                { st₂ with tick := st₂.tick + 1 }
+                ?_ ?_ ?_ ?_ ?_ rfl rfl ?_ hd_norm ?_ ?_
               · dsimp; omega
+              · dsimp; exact hha
+              · intro h; dsimp; exact hai h
+              · intro h; dsimp; exact ham h
+              · intro h; dsimp; exact had h
+              · dsimp; exact hd
+              · dsimp; exact hanc
               · intro _; dsimp; exact Nat.lt_succ_of_lt hanc_lt
             · have hdiv1 : (st₁.tick - st₁.anchorIdx) % st₁.g ≠ 0 := by rwa [hm_eq, hg]
               have hs1 : gapStep st₁ v' =
@@ -1464,7 +1490,7 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
               have hraw_eq :
                   ((v' / (cAbs v' : ℂ)) * conj st₁.anchorDir) ^ u * (conj st₁.d) ^ wv =
                     ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) ^ u * (conj st₂.d) ^ wv := by
-                rw [hvm_eq, hd, map_mul, map_pow, conj_unit_eq_inv hz, mul_pow, mul_pow,
+                rw [hvm_eq, hd, map_mul, map_pow, conj_unit_eq_inv hz, mul_pow, mul_pow, mul_pow,
                   ← pow_mul, ← pow_mul, hcancel_uv]
                 have hinv_cancel : z ^ (st₂.g * wv) * (z⁻¹) ^ (st₂.g * wv) = 1 := by
                   rw [inv_pow]; exact mul_inv_cancel₀ (pow_ne_zero _ hz_ne)
@@ -1487,7 +1513,6 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                           (Nat.gcd st₂.g m, 1, m / Nat.gcd st₂.g m, 1, 0) := by
                         dsimp [c, gapCoeffs]
                         simp only [hgu, ite_true]
-                        rw [hgu]
                       rw [hc_raw, ← hh_def, ← hwv_def, hu1]
                     have hA1 : A = 1 := by dsimp [A]; rw [hc_eq]
                     have hB0 : B = 0 := by dsimp [B]; rw [hc_eq]
@@ -1506,10 +1531,20 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                     have hc_eq : c = (h, u, wv, A', B') := by
                       have hgu : st₂.g / Nat.gcd st₂.g m ≠ 1 := by
                         rw [← hh_def, ← hu_def]; exact hu1
+                      have hu_z : (st₂.g : ℤ) / (h : ℤ) = (u : ℤ) := by
+                        have hmul : (st₂.g : ℤ) = (u : ℤ) * (h : ℤ) := by
+                          rw [hu_def]; exact_mod_cast Nat.div_mul_cancel hdiv_g
+                        rw [hmul]
+                        exact Int.mul_ediv_cancel _ (by exact_mod_cast hh_pos.ne')
+                      have hwv_z : (m : ℤ) / (h : ℤ) = (wv : ℤ) := by
+                        have hmul : (m : ℤ) = (wv : ℤ) * (h : ℤ) := by
+                          rw [hwv_def]; exact_mod_cast Nat.div_mul_cancel hdiv_m
+                        rw [hmul]
+                        exact Int.mul_ediv_cancel _ (by exact_mod_cast hh_pos.ne')
                       dsimp [c, gapCoeffs]
                       simp only [hgu, ite_false]
                       dsimp [A', B', b0]
-                      rw [← hh_def, ← hu_def, ← hwv_def]
+                      rw [← hh_def, ← hu_def, ← hwv_def, hu_z, hwv_z]
                     have hA_eq : A = A' := by dsimp [A]; rw [hc_eq]
                     have hB_eq' : B = B' := by dsimp [B]; rw [hc_eq]
                     have hb0_ge : 0 ≤ b0 := Int.emod_nonneg _ hu_zpos.ne'
@@ -1598,12 +1633,26 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                   one_zpow, one_zpow, mul_one]
               rw [hmag_eq, hraw_eq]
               congr 1
-              refine ih _ _ ?_ hha hai ham had ?_ ?_ ?_ hd_new_norm
-                (fun _ => ⟨hanc_dir, hanc_mag⟩) ?_
+              refine ih
+                { st₁ with
+                  tick := st₁.tick + 1
+                  g := h
+                  s := st₂.s + ceilLog2 (Int.natAbs A + Int.natAbs B)
+                  d := st₁.d ^ A * ((v' / (cAbs v' : ℂ)) * conj st₁.anchorDir) ^ B }
+                { st₂ with
+                  tick := st₂.tick + 1
+                  g := h
+                  s := st₂.s + ceilLog2 (Int.natAbs A + Int.natAbs B)
+                  d := st₂.d ^ A * ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) ^ B }
+                ?_ ?_ ?_ ?_ ?_ rfl rfl ?_ ?_ ?_ ?_
               · dsimp; omega
-              · dsimp; rfl
-              · dsimp; rfl
+              · dsimp; exact hha
+              · intro hk; dsimp; exact hai hk
+              · intro hk; dsimp; exact ham hk
+              · intro hk; dsimp; exact had hk
               · dsimp; exact hd_new_eq
+              · dsimp; exact hd_new_norm
+              · intro _; dsimp; exact ⟨hanc_dir, hanc_mag⟩
               · intro _; dsimp; exact Nat.lt_succ_of_lt hanc_lt
   exact hgen x GapState.init GapState.init rfl rfl (by simp [GapState.init])
     (by simp [GapState.init]) (by simp [GapState.init]) rfl rfl (by simp [GapState.init])
@@ -2680,9 +2729,9 @@ theorem s8_gaussian_normalized_bound_kernel :
         rw [hdm1_eq, hdm1_real, ← hk1, pow_succ]
         rcases eq_or_lt_of_le hs.1 with rfl | hs_pos
         · simp only [mul_zero, zero_mul, zero_div]
-          rcases eq_or_ne k 0 with rfl | hk0
-          · simp only [pow_zero, one_mul, Nat.factorial_zero, Nat.cast_one, div_one, Real.neg_zero,
-              Real.exp_zero, mul_one]
+          rcases eq_or_ne k 0 with hk0 | hk0
+          · simp only [hk0, pow_zero, one_mul, Nat.factorial_zero, Nat.cast_one, div_one,
+              Real.neg_zero, Real.exp_zero, mul_one]
             exact div_nonneg hq.le (by linarith [show (2 : ℝ) ≤ (d : ℝ) by exact_mod_cast hd])
           · simp [zero_pow hk0]
         · have hcr := clippedRatio_le_div hq hs_pos

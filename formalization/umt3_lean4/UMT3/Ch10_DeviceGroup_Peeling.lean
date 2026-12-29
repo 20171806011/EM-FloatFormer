@@ -6284,11 +6284,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
           unfold frobSq4
           simp only [hsc, Complex.normSq_mul, Complex.normSq_ofReal, ← Finset.mul_sum]
           field_simp [hN_pos.ne'] <;> ring
-        · have hi1 : (if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧
-              S ((X.b4 k).slotVertex j₂) then _ else (0 : ℝ)) = 0 := by simp [hact]
-          have hi2 : (if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧
-              S ((X.b4 k).slotVertex j₂) then _ else (0 : ℝ)) = 0 := by simp [hact]
-          rw [hi1, hi2, zero_div]
+        · simp only [hact, ite_false, zero_div]
       unfold resFn activeResidualSq
       rw [Finset.sum_congr rfl (fun k _ => hb2_sc k)]
       have h4_eq : ∑ k : Fin m₄, ∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
@@ -7851,22 +7847,23 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
             · unfold selfFourHalf
               dsimp only
               simp only [mul_one, one_mul, mul_zero, add_zero, zero_add, sub_zero, zero_sub,
-                map_one, map_neg, Complex.conj_ofReal]
+                map_one, map_neg, Complex.conj_ofReal, Fin.val_zero, Fin.val_one]
               first
               | (have h0 : ((1 - 1 : ℂ) / (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) = 0 := by ring
-                 rw [h0, Complex.normSq_zero]; simp only [OfNat.zero_ne_ofNat, ite_false])
-               | (have h1e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) - -((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) /
+                 rw [h0, Complex.normSq_zero]
+                 exact (ite_eq_right_iff.mpr (by intro hbad; omega)).symm)
+              | (have h1e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) - -((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) /
                     (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) - 1 = 0 := by
                     rw [sub_neg_eq_add, ← two_mul]
                     rw [div_self (mul_ne_zero (by norm_num) hha_ne), sub_self]
-                  rw [h1e, Complex.normSq_zero]; simp only [Nat.reduceAdd, OfNat.one_ne_ofNat,
-                    ite_false])
-               | (have h2e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) -
+                 rw [h1e, Complex.normSq_zero]
+                 exact (ite_eq_right_iff.mpr (by intro hbad; omega)).symm)
+              | (have h2e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) -
                     (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) * (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) /
                     (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) = 0 := by ring
-                  rw [h2e, Complex.normSq_zero]; simp only [Nat.reduceAdd, Nat.reduceEqDiff,
-                    ite_false])
-               | (have h3e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) *
+                 rw [h2e, Complex.normSq_zero]
+                 exact (ite_eq_right_iff.mpr (by intro hbad; omega)).symm)
+              | (have h3e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) *
                     ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) -
                     (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) * (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) *
                     (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) /
@@ -7878,15 +7875,15 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
                       _ = ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) ^ 3 / ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) := by
                         field_simp [hha_ne]; ring
                       _ = (h : ℂ) := h3r
-                  rw [h3e, Complex.normSq_ofReal, sq]
-                  simp only [Nat.reduceAdd, ite_true])
-               | (have h4e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) *
+                 rw [h3e, Complex.normSq_ofReal, sq]
+                 exact (ite_eq_left_iff.mpr (by intro hbad; omega)).symm)
+              | (have h4e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) *
                     ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) -
                     (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) * (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) *
                     (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) * (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) /
                     (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) = 0 := by ring
-                  rw [h4e, Complex.normSq_zero]; simp only [Nat.reduceAdd, Nat.reduceEqDiff,
-                    ite_false])
+                 rw [h4e, Complex.normSq_zero]
+                 exact (ite_eq_right_iff.mpr (by intro hbad; omega)).symm)
         unfold frobSq4
         simp only [Fin.sum_univ_two, Fin.isValue, hval_diff]
         norm_num
@@ -7933,7 +7930,6 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
                   Complex.normSq_nonneg _)))))
           linarith
         have hd_sq := pow_le_pow_left₀ (Real.sqrt_nonneg _) hdist 2
-        unfold stackNorm at hd_sq
         rw [Real.sq_sqrt (stackSqNorm_nonneg _)] at hd_sq
         exact hle.trans hd_sq
       unfold frobNorm2C
@@ -7953,7 +7949,6 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
           rw [Fin.sum_univ_one]
           linarith
         have hd_sq := pow_le_pow_left₀ (Real.sqrt_nonneg _) hdist 2
-        unfold stackNorm at hd_sq
         rw [Real.sq_sqrt (stackSqNorm_nonneg _)] at hd_sq
         exact hle.trans hd_sq
       have hrt := Real.sqrt_le_sqrt hsq
@@ -8431,7 +8426,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
       ((T ⟨m, Nat.lt_succ_self m⟩).p).im = 0) ∧
     (∀ h : ℝ, 0 < h → h ≤ 1 →
       let Tfn : Fin (m + 1) → Traceless2C := fun k =>
-        if hk : k.1 < m then
+        if _hk : k.1 < m then
           ⟨(((-1 : ℝ) ^ (m - 1 - k.1) : ℝ) : ℂ),
            ((-2 / h ^ (m - k.1) : ℝ) : ℂ), 0⟩
         else ⟨1, 0, 0⟩
@@ -8521,7 +8516,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
             unfold adjoint2C Traceless2C.toMat mat2C
             dsimp only
             simp only [map_one, map_zero, map_neg]
-            refine ⟨?_, ?_, ?_, ?_⟩ <;> first | rfl | trivial
+            refine ⟨?_, ?_, ?_, ?_⟩ <;> trivial
           have hval : (Yh.b2 k).val = mat2C 1 1 0 (h : ℂ) := by
             unfold Yh; simp only [hlast, ite_true]
           have hpow1 : m - 1 - k.1 = 0 := by omega
@@ -8562,7 +8557,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
             unfold adjoint2C Traceless2C.toMat mat2C
             dsimp only
             simp only [Complex.conj_ofReal, map_zero, map_neg]
-            refine ⟨?_, ?_, ?_, ?_⟩ <;> first | rfl | trivial
+            refine ⟨?_, ?_, ?_, ?_⟩ <;> trivial
           have hval : (Yh.b2 k).val = mat2C 0 1 (h : ℂ) 0 := by
             unfold Yh; simp only [hlast, ite_false]
           have hpow_p : m - 1 - k.1 = (m - 1 - (k.1 + 1)) + 1 := by omega
@@ -8699,7 +8694,6 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
                   Complex.normSq_nonneg _)))))
           linarith
         have hd_sq := pow_le_pow_left₀ (Real.sqrt_nonneg _) hdist 2
-        unfold stackNorm at hd_sq
         rw [Real.sq_sqrt (stackSqNorm_nonneg _)] at hd_sq
         exact hle.trans hd_sq
       unfold frobNorm2C
@@ -8724,7 +8718,6 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
           rw [hval4']
           linarith
         have hd_sq := pow_le_pow_left₀ (Real.sqrt_nonneg _) hdist 2
-        unfold stackNorm at hd_sq
         rw [Real.sq_sqrt (stackSqNorm_nonneg _)] at hd_sq
         exact hle.trans hd_sq
       have hrt := Real.sqrt_le_sqrt hsq

@@ -179,12 +179,13 @@ theorem i6_intertwiner_kernel_decomposition
       rw [mat2C_00, mat2C_01, mat2C_10] at e00
       rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11] at e01 e10
       rw [mat2C_01, mat2C_10, mat2C_11] at e11
-      simp at e00 e01 e10 e11
+      simp only [mul_zero, zero_mul, add_zero, zero_add, map_neg, Complex.conj_conj] at
+        e00 e01 e10 e11
       refine ⟨?_, ?_, ?_, ?_⟩
       · linear_combination e00
-      · linear_combination e11
+      · linear_combination -e11
       · linear_combination e01
-      · have he10 : starRingEnd ℂ (-(starRingEnd ℂ r_f * d₀) - d₁ * starRingEnd ℂ q_g) =
+      · have he10 : starRingEnd ℂ ((-(starRingEnd ℂ r_f)) * d₀ - d₁ * starRingEnd ℂ q_g) =
             starRingEnd ℂ 0 :=
           congrArg (starRingEnd ℂ) (sub_eq_zero.mpr e10)
         simp only [map_sub, map_neg, map_mul, Complex.conj_conj, map_zero] at he10
@@ -196,14 +197,14 @@ theorem i6_intertwiner_kernel_decomposition
       rcases fin2_eq_zero_or_one i with rfl | rfl <;>
         rcases fin2_eq_zero_or_one j with rfl | rfl <;>
         (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]);
-         simp)
+         simp only [neg_mul, mul_zero, add_zero, zero_mul, zero_add, map_neg, Complex.conj_conj])
       · linear_combination hd0
       · linear_combination hoff1
       · have hconj2 : starRingEnd ℂ (starRingEnd ℂ d₁ * q_g + starRingEnd ℂ d₀ * r_f) =
             starRingEnd ℂ 0 := congrArg (starRingEnd ℂ) hoff2
         simp only [map_add, map_mul, Complex.conj_conj, map_zero] at hconj2
         linear_combination -hconj2
-      · linear_combination hd1
+      · linear_combination -hd1
   refine ⟨htr, hconj, hdec, fun q₀ r₀ hne a b hq hr => ?_⟩
   have hc_zero : (a : ℂ) + (b : ℂ) * Complex.I = 0 := by
     rcases hne with hq0 | hr0
@@ -665,7 +666,11 @@ theorem i6e_traceless_basis_metric_and_opnorm_formula
       ring
     have hdet_d : d0 * d1 = Complex.normSq c01 := by
       dsimp only [d0, d1]
-      linear_combination hlam_sq_eq + hdet_gram
+      have hs_full : s = Complex.normSq (R 0 0) + Complex.normSq (R 1 0) +
+          Complex.normSq (R 0 1) + Complex.normSq (R 1 1) := by
+        dsimp only [s]; unfold cFrobSq
+        rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]; ring
+      linear_combination hlam_sq_eq + hdet_gram + lam * hs_full
     have hd_prod_nn : 0 ≤ d0 * d1 := by rw [hdet_d]; exact Complex.normSq_nonneg _
     have hd_sum_nn : 0 ≤ d0 + d1 := by rw [htrace_d]; exact Real.sqrt_nonneg _
     have hd0_nn : 0 ≤ d0 := by nlinarith
@@ -745,7 +750,7 @@ theorem i6e_dyadic_sqrt_enclosure_and_schur_identity :
      let C01 : Fin 2 → Fin 2 → ℂ := fun i j => G i j / 2 + h * J0 i j
      let R := mat2C x 1 y (-x)
      cMatMul R R = cId 2 ∧
-     (cMatMul R C01 0 0 - cMatMul C01 (cAdj R) 0 0) = -2 * x * h ∧
+     (cMatMul R C01 1 0 - cMatMul C01 (cAdj R) 1 0) = -2 * x * h ∧
      2 * ((2 : ℝ)⁻¹ ^ 24) * ((2 : ℝ)⁻¹ ^ 33) = (2 : ℝ)⁻¹ ^ 56) := by
   refine ⟨?_, ?_, ?_⟩
   · intro v u k hv ⟨hlo, hhi⟩
@@ -804,7 +809,7 @@ theorem i6e_dyadic_sqrt_enclosure_and_schur_identity :
       · rw [cId_one_one]; ring
     · unfold cMatMul R C01 G J0 cDiag2 cAdj
       simp_rw [Fin.sum_univ_two]
-      simp only [mat2C_00, mat2C_01, mat2C_10, mat2C_11, hx_conj, hy_conj, map_one]
+      simp only [mat2C_00, mat2C_01, mat2C_10, mat2C_11, hx_conj, map_one]
       ring
     · norm_num
 
@@ -905,20 +910,24 @@ theorem h4_signature_invariance_and_completeness :
           rw [hreal]
           push_cast
           rfl
-        have hd_n : (‖d l‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_pos_iff.mpr (hd l)).ne'
         have hr_prod : (∏ f : Fin F, (r f : ℂ) ^ (B l f)) ≠ 0 :=
           Finset.prod_ne_zero_iff.mpr
             (fun f _ => zpow_ne_zero _ (Complex.ofReal_ne_zero.mpr (hr f).ne'))
         rw [hnorm_d']
         dsimp only [d']
         rw [Finset.prod_mul_distrib]
-        have hpow_eq : d l * ((∏ f : Fin F, (r f : ℂ) ^ (B l f)) *
-            ∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I)) /
-            ((‖d l‖ : ℂ) * ∏ f : Fin F, (r f : ℂ) ^ (B l f)) =
-            (d l / (‖d l‖ : ℂ)) *
-              ∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I) := by
-          field_simp [hd_n, hr_prod]
-        exact hpow_eq
+        calc
+          (d l * ((∏ f : Fin F, (r f : ℂ) ^ (B l f)) *
+              ∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I))) /
+              ((‖d l‖ : ℂ) * ∏ f : Fin F, (r f : ℂ) ^ (B l f))
+              = ((d l * ∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I)) *
+                  ∏ f : Fin F, (r f : ℂ) ^ (B l f)) /
+                  ((‖d l‖ : ℂ) * ∏ f : Fin F, (r f : ℂ) ^ (B l f)) := by ring
+          _ = (d l * ∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I)) /
+                (‖d l‖ : ℂ) := mul_div_mul_right _ _ hr_prod
+          _ = (d l / (‖d l‖ : ℂ)) *
+                ∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I) :=
+              (div_mul_eq_mul_div _ _ _).symm
       simp_rw [hunit_l, mul_zpow, Finset.prod_mul_distrib]
       have hphase1 :
           (∏ l : Fin L,
@@ -1996,6 +2005,11 @@ theorem h5_linear_filter_lag_tail_bound {L : ℕ} (p : ℕ) (hp : 0 < p) (B : �
         ∑ j₀ : Fin p, (if B < (l j₀).1 then ∏ j : Fin p, w (l j).1 else 0) := by
     intro l
     have hprod_nn : 0 ≤ ∏ j : Fin p, w (l j).1 := Finset.prod_nonneg (fun j _ => hw _)
+    have hterm_nn : ∀ k : Fin p, 0 ≤ if B < (l k).1 then ∏ j : Fin p, w (l j).1 else 0 := by
+      intro k
+      by_cases hk : B < (l k).1
+      · simp only [hk, ↓reduceIte]; exact hprod_nn
+      · simp only [hk, ↓reduceIte, le_refl]
     by_cases hex : ∃ j₀ j₁ : Fin p, B + (l j₁).1 < (l j₀).1
     · have hex' := hex
       rcases hex with ⟨j₀, j₁, hj⟩
@@ -2003,16 +2017,10 @@ theorem h5_linear_filter_lag_tail_bound {L : ℕ} (p : ℕ) (hp : 0 < p) (B : �
       simp only [hex', ↓reduceIte]
       have hle : (if B < (l j₀).1 then ∏ j : Fin p, w (l j).1 else 0) ≤
           ∑ k : Fin p, (if B < (l k).1 then ∏ j : Fin p, w (l j).1 else 0) :=
-        Finset.single_le_sum (fun k _ => by
-          by_cases hk : B < (l k).1
-          · simp only [hk, ↓reduceIte]; exact hprod_nn
-          · simp only [hk, ↓reduceIte, le_refl]) (Finset.mem_univ j₀)
+        Finset.single_le_sum (fun k _ => hterm_nn k) (Finset.mem_univ j₀)
       simpa [hgt] using hle
     · simp only [hex, ↓reduceIte]
-      exact Finset.sum_nonneg (fun k _ => by
-        by_cases hk : B < (l k).1
-        · simp only [hk, ↓reduceIte]; exact hprod_nn
-        · simp only [hk, ↓reduceIte, le_refl])
+      exact Finset.sum_nonneg (fun k _ => hterm_nn k)
   have hslice : ∀ j₀ : Fin p,
       (∑ l : Fin p → Fin L, if B < (l j₀).1 then ∏ j : Fin p, w (l j).1 else 0) =
         h₀ ^ (p - 1) * hTail := by
@@ -2061,7 +2069,9 @@ theorem h5_linear_filter_lag_tail_bound {L : ℕ} (p : ℕ) (hp : 0 < p) (B : �
           (fun _ _ => Finset.mem_univ _)
           (fun _ _ _ _ heq => Subtype.ext_iff.mp heq)
           (fun ⟨j, hj⟩ _ => ⟨j, Finset.mem_erase.mpr ⟨hj, Finset.mem_univ j⟩, rfl⟩)
-          (fun j hj => by simp only [e, hfun, (Finset.mem_erase.mp hj).1, ↓reduceDIte])
+          (fun j hj => by
+            dsimp only [e, hfun]
+            simp only [(Finset.mem_erase.mp hj).1, ↓reduceDIte])
       simp_rw [ha_all, hprod_rest, ← Finset.mul_sum]
       congr 1
       have hpi :
@@ -2078,10 +2088,8 @@ theorem h5_linear_filter_lag_tail_bound {L : ℕ} (p : ℕ) (hp : 0 < p) (B : �
         rw [Fintype.card_of_subtype (Finset.univ.erase j₀) (fun x => by simp [Finset.mem_erase]),
           Finset.card_erase_of_mem (Finset.mem_univ j₀), Finset.card_univ, Fintype.card_fin]
       rw [hfact, Finset.prod_const, Finset.card_univ, hcard]
-      dsimp only [h₀]
     have htail_eq : (∑ a : Fin L, if B < a.1 then w a.1 else 0) = hTail := rfl
     simp_rw [hinner, ← Finset.sum_mul, htail_eq, mul_comm hTail (h₀ ^ (p - 1))]
-    rfl
   calc
     (∑ l : Fin p → Fin L,
         if ∃ j₀ j₁ : Fin p, B + (l j₁).1 < (l j₀).1 then ∏ j : Fin p, w (l j).1 else 0)
@@ -2411,7 +2419,7 @@ theorem i8_noncircular_crop_error_bound :
               constructor
               · intro ht; exact ⟨⟨t.1, ht⟩, rfl⟩
               · rintro ⟨i, hi⟩; rw [← hi]; exact i.isLt
-            have hinj : Function.Injective f := fun a b hab => Fin.ext (congrArg Fin.val hab)
+            have hinj : Function.Injective f := fun a b hab => Fin.ext (congrArg (@Fin.val N) hab)
             rw [hbij, Finset.card_image_of_injective Finset.univ hinj, Finset.card_fin]
           rw [← Finset.sum_filter (p := fun t : Fin N => t.1 < k) (f := fun _ => (1 : ℝ)),
             Finset.sum_const, hcard, nsmul_eq_mul, mul_one]

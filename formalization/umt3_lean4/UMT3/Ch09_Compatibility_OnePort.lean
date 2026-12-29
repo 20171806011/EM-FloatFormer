@@ -2410,8 +2410,8 @@ theorem h6_one_port_characterization {n : ℕ} (_hn : 0 < n) :
           dsimp only [zf1, d₁]
           simp only [mul_one, map_one]
           field_simp [hb_ne]
-          rw [Complex.I_sq]
-          ring
+          have hI2 : Complex.I ^ 2 = -1 := Complex.I_sq
+          linear_combination (t : ℂ) ^ 2 * hI2
       · rw [vec2C_eq_iff]
         unfold mulVec2C Traceless2C.toMat mat2C
         simp only [h1_eq, ite_true, ite_false, Fin.isValue]
