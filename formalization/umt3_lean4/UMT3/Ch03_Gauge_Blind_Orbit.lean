@@ -1172,30 +1172,35 @@ theorem o_validation_covariance_split (t₀ step s lam : ℝ)
       dotProd (A 0) (A 1) = 1 ∧
       dotProd (A 1) (A 1) = 1 + extra ∧
       s / 4 ≤ (1 / s + lam)⁻¹ ∧ (1 / s + lam)⁻¹ ≤ s / 2 := by
+  dsimp only
+  let M : Fin 2 → Fin 3 → ℝ :=
+    ![![1, Real.sqrt t₀, Real.sqrt step], ![1, Real.sqrt t₀, -t₀ / Real.sqrt step]]
   have hsq1 : Real.sqrt t₀ * Real.sqrt t₀ = t₀ := Real.mul_self_sqrt ht₀.le
   have hsq2 : Real.sqrt step * Real.sqrt step = step := Real.mul_self_sqrt hstep.le
   have hs_ne : Real.sqrt step ≠ 0 := (Real.sqrt_pos.mpr hstep).ne'
-  have hA00 : A 0 0 = 1 := rfl
-  have hA01 : A 0 1 = Real.sqrt t₀ := rfl
-  have hA02 : A 0 2 = Real.sqrt step := rfl
-  have hA10 : A 1 0 = 1 := rfl
-  have hA11 : A 1 1 = Real.sqrt t₀ := rfl
-  have hA12 : A 1 2 = -t₀ / Real.sqrt step := rfl
+  have hM00 : M 0 0 = 1 := rfl
+  have hM01 : M 0 1 = Real.sqrt t₀ := rfl
+  have hM02 : M 0 2 = Real.sqrt step := rfl
+  have hM10 : M 1 0 = 1 := rfl
+  have hM11 : M 1 1 = Real.sqrt t₀ := rfl
+  have hM12 : M 1 2 = -t₀ / Real.sqrt step := rfl
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · unfold dotProd
-    rw [Fin.sum_univ_three, hA00, hA01, hA02]
-    dsimp [t]
-    rw [hsq1, hsq2]
+  · change dotProd (M 0) (M 0) = 1 + (t₀ + step)
+    unfold dotProd
+    rw [Fin.sum_univ_three, hM00, hM01, hM02, hsq1, hsq2]
     ring
-  · unfold dotProd
-    rw [Fin.sum_univ_three, hA00, hA01, hA02, hA10, hA11, hA12]
+  · change dotProd (M 0) (M 1) = 1
+    unfold dotProd
+    rw [Fin.sum_univ_three, hM00, hM01, hM02, hM10, hM11, hM12]
     rw [mul_one, mul_div_cancel₀ _ hs_ne, hsq1]
     ring
-  · unfold dotProd
-    rw [Fin.sum_univ_three, hA10, hA11, hA12]
-    dsimp [extra, t]
-    rw [mul_one, ← sq, ← sq, neg_div, neg_sq, div_pow, Real.sq_sqrt ht₀.le, Real.sq_sqrt hstep.le]
-    rw [add_mul, add_div, mul_div_cancel_right₀ _ hstep.ne']
+  · change dotProd (M 1) (M 1) = 1 + (t₀ + step) * t₀ / step
+    unfold dotProd
+    rw [Fin.sum_univ_three, hM10, hM11, hM12]
+    rw [mul_one, ← sq, ← sq, neg_div, neg_sq, div_pow, Real.sq_sqrt ht₀.le,
+      Real.sq_sqrt hstep.le]
+    have h1 : step * t₀ / step = t₀ := mul_div_cancel_left₀ t₀ hstep.ne'
+    rw [add_mul, add_div, h1]
     ring
   · have hlam_pos : 0 < lam := lt_of_lt_of_le (by positivity) hlam1
     have hpos : 0 < 1 / s + lam := by positivity

@@ -1275,7 +1275,8 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
       dsimp only [H, d] at h1 ⊢
       unfold adjugate2C det2C mat2C at h1
       unfold matMulPanel adjugate2C det2C mat2C
-      rw [h1, eq_comm, eq_div_iff hdet']
+      rw [h1, div_eq_iff hdet']
+      dsimp only
       ring
     · rintro ⟨d₀, d₁, rfl⟩
       refine ⟨d₀ * G 0 0 + d₁ * G 1 0, d₀ * G 0 1 + d₁ * G 1 1, ?_⟩
@@ -3502,10 +3503,11 @@ theorem h8_power_error_budget (a e₀ : ℝ) (ha : 0 < a) (he₀ : 0 ≤ e₀) :
           (1 / a) * (e₂ k + (2 * e₀ / (2 * a)) * frobNorm2C (K.b2 k).val) := by
         rw [hsplit]
         have htri1 := frobNorm2C_add_le
-          (fun i j => cMatMul ΔA (cMatMul (K.b2 k).val B) i j + cMatMul A (cMatMul ΔK B) i j)
+          (fun i j => cMatMul A' (cMatMul ΔK B') i j +
+            cMatMul ΔA (cMatMul (K.b2 k).val B') i j)
           (cMatMul A (cMatMul (K.b2 k).val ΔB))
         have htri2 := frobNorm2C_add_le
-          (cMatMul ΔA (cMatMul (K.b2 k).val B)) (cMatMul A (cMatMul ΔK B))
+          (cMatMul A' (cMatMul ΔK B')) (cMatMul ΔA (cMatMul (K.b2 k).val B'))
         have heps_mul : epsW * (1 / Real.sqrt a) = e₀ / (2 * a ^ 2) := by
           unfold epsW
           calc
@@ -4775,7 +4777,7 @@ lemma activeResidualSq_eq_zero_iff {n m₂ m₄ : ℕ} (S : Fin n → Prop) [Dec
   constructor
   · intro h0
     unfold activeResidualSq at h0
-    have s2_nn := Finset.sum_nonneg (fun k _ => h2_nn k)
+    have s2_nn := Finset.sum_nonneg (s := Finset.univ) (fun k _ => h2_nn k)
     have s4_nn := Finset.sum_nonneg (fun k (_ : k ∈ Finset.univ) =>
       Finset.sum_nonneg (fun j₁ _ => Finset.sum_nonneg (fun j₂ _ => h4_nn k j₁ j₂)))
     have hz2 : (∑ k : Fin m₂, if S (X.b2 k).fPos ∧ S (X.b2 k).fNeg then
@@ -4959,7 +4961,7 @@ theorem i14_nonneg_quadratic_zero_set_linear {d : ℕ} (B : (Fin d → ℝ) → 
               have h1 := List.getElem_idxOf (List.idxOf_lt_length_of_mem (hgmem k₁))
               have h2 := List.getElem_idxOf (List.idxOf_lt_length_of_mem (hgmem k₂))
               rw [← h1, ← h2]
-              congr 1 <;> exact hidx_eq
+              congr 1
             have heq1 := hg0 k₁
             have heq2 := hg0 k₂
             rw [hg_eq] at heq1
@@ -5103,7 +5105,8 @@ theorem i14_active_slot_perturbation_bound {n m₂ m₄ : ℕ}
         unfold E
         unfold cMatMul at hk0 ⊢
         simp only [Fin.sum_univ_two, Fin.isValue] at hk0 ⊢
-        linear_combination -hk0
+        linear_combination 2 * hk0
+      dsimp only [term2]
       rw [hdiff]
       have htri := frobNorm2C_add_le (cMatMul (T (X.b2 k).fPos).toMat E)
         (fun i j => -cMatMul E (adjoint2C (T (X.b2 k).fNeg).toMat) i j)
@@ -5738,8 +5741,13 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
           have c10 := hcont_ns _ (hdiff_c 1 0).1 (hdiff_c 1 0).2
           have c11 := hcont_ns _ (hdiff_c 1 1).1 (hdiff_c 1 1).2
           exact ((c00.add c01).add c10).add c11
-        · have hite : (fun u : Fin n → Fin 6 → ℝ => if S (X.b2 k).fPos ∧ S (X.b2 k).fNeg then
-              _ else (0 : ℝ)) = fun _ => 0 := by funext u; simp [hact]
+        · have hite : (fun u : Fin n → Fin 6 → ℝ =>
+              if S (X.b2 k).fPos ∧ S (X.b2 k).fNeg then
+                frobSq2C (fun i j =>
+                  cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j -
+                  cMatMul (X.b2 k).val
+                    (adjoint2C (real6ToTraceless (u (X.b2 k).fNeg)).toMat) i j)
+              else (0 : ℝ)) = fun _ => 0 := by funext u; simp only [hact, ite_false]
           rw [hite]; exact continuous_const
       have hcont_slot : ∀ (k : Fin m₄) (j : Fin 4) i₁ i₂ p₁ p₂,
           Continuous (fun u : Fin n → Fin 6 → ℝ =>
@@ -6372,6 +6380,7 @@ lemma pathInvolution_spec (v w : Fin 2 → ℂ) (hdet : det2C (cols2C v w) ≠ 0
   have hT_eq_R : T.toMat = R := by
     rw [mat2C_eq_iff]
     unfold Traceless2C.toMat T pathInvolution mat2C
+    dsimp only
     refine ⟨rfl, rfl, rfl, ?_⟩
     linear_combination -htrR
   have hdetM : det2C M = -1 := by
@@ -6521,7 +6530,7 @@ theorem i14_closure_path_approximation (v w : Fin 4 → Fin 2 → ℂ)
   -- Even subsets of cardinality `2, 4` have exponent `≥ 2 * a₀ ≥ 1`;
   -- Odd subsets of cardinality `1` outside `J` have `a_j - a₀ ≥ 1`, and cardinality `3` have
   -- `a_{j1}+a_{j2}+a_{j3}-a₀ ≥ 2 * a₀ ≥ 1`.
-  intro tensorProd V0 Wj target
+  intro _ tensorProd V0 Wj target
   have ha_ge : ∀ j, a₀ ≤ a_exp j := fun j => by
     have hj := ha_exp j
     by_cases hJ : J j
@@ -6891,142 +6900,97 @@ theorem i14_closure_path_approximation (v w : Fin 4 → Fin 2 → ℂ)
           linarith [ha_ge 0, ha_ge 1, ha_ge 2, ha_ge 3, ha0]
         have hle := mul_le_mul_of_nonneg_left (hrpow_le _ hsum1) (norm_nonneg c)
         nlinarith [norm_nonneg d, hh0]
-      cases b₀ <;> cases b₁ <;> cases b₂ <;> cases b₃
-      · have h0 : c * ((((1 : ℝ) * 1 * 1 * 1 : ℝ) : ℂ) +
-            ((1 * 1 * 1 * 1 : ℝ) : ℂ) * ((1 * 1 * 1 * 1 : ℝ) : ℂ)) / 2 +
-            d * (((((1 * 1 * 1 * 1 : ℝ) : ℂ) -
-              ((1 * 1 * 1 * 1 : ℝ) : ℂ) * ((1 * 1 * 1 * 1 : ℝ) : ℂ)) / (2 * ha0_c))) - c = 0 := by
-          push_cast; ring
-        dsimp only; rw [h0, norm_zero]; positivity
-      · have h1 : c * ((((1 * 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ) +
-            ((1 * 1 * 1 * (-1) : ℝ) : ℂ) * ((1 * 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ)) / 2) +
-            d * ((((1 * 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ) -
-            ((1 * 1 * 1 * (-1) : ℝ) : ℂ) * ((1 * 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) -
-            (if J 3 then d else 0) =
-            c * (((h ^ a_exp 3 : ℝ) : ℂ) + -((h ^ a_exp 3 : ℝ) : ℂ)) / 2 +
-            d * ((((h ^ a_exp 3 : ℝ) : ℂ) - -((h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) -
-            (if J 3 then d else 0) := by push_cast; ring
-        dsimp only; rw [h1]; exact hodd_one 3
-      · have h1 : c * ((((1 * 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) +
-            ((1 * 1 * (-1) * 1 : ℝ) : ℂ) * ((1 * 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ)) / 2) +
-            d * ((((1 * 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) -
-            ((1 * 1 * (-1) * 1 : ℝ) : ℂ) * ((1 * 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ)) / (2 * ha0_c)) -
-            (if J 2 then d else 0) =
-            c * (((h ^ a_exp 2 : ℝ) : ℂ) + -((h ^ a_exp 2 : ℝ) : ℂ)) / 2 +
-            d * ((((h ^ a_exp 2 : ℝ) : ℂ) - -((h ^ a_exp 2 : ℝ) : ℂ)) / (2 * ha0_c)) -
-            (if J 2 then d else 0) := by push_cast; ring
-        dsimp only; rw [h1]; exact hodd_one 2
-      · have h2 : c * ((((1 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) +
-            ((1 * 1 * (-1) * (-1) : ℝ) : ℂ) *
-              ((1 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / 2) +
-            d * ((((1 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) -
-            ((1 * 1 * (-1) * (-1) : ℝ) : ℂ) *
-              ((1 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            c * ((h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) := by push_cast; ring
-        dsimp only; rw [h2]; exact heven_2 2 3
-      · have h1 : c * ((((1 * h ^ a_exp 1 * 1 * 1 : ℝ) : ℂ) +
-            ((1 * (-1) * 1 * 1 : ℝ) : ℂ) * ((1 * h ^ a_exp 1 * 1 * 1 : ℝ) : ℂ)) / 2) +
-            d * ((((1 * h ^ a_exp 1 * 1 * 1 : ℝ) : ℂ) -
-            ((1 * (-1) * 1 * 1 : ℝ) : ℂ) * ((1 * h ^ a_exp 1 * 1 * 1 : ℝ) : ℂ)) / (2 * ha0_c)) -
-            (if J 1 then d else 0) =
-            c * (((h ^ a_exp 1 : ℝ) : ℂ) + -((h ^ a_exp 1 : ℝ) : ℂ)) / 2 +
-            d * ((((h ^ a_exp 1 : ℝ) : ℂ) - -((h ^ a_exp 1 : ℝ) : ℂ)) / (2 * ha0_c)) -
-            (if J 1 then d else 0) := by push_cast; ring
-        dsimp only; rw [h1]; exact hodd_one 1
-      · have h2 : c * ((((1 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ) +
-            ((1 * (-1) * 1 * (-1) : ℝ) : ℂ) *
-              ((1 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ)) / 2) +
-            d * ((((1 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ) -
-            ((1 * (-1) * 1 * (-1) : ℝ) : ℂ) *
-              ((1 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            c * ((h ^ a_exp 1 * h ^ a_exp 3 : ℝ) : ℂ) := by push_cast; ring
-        dsimp only; rw [h2]; exact heven_2 1 3
-      · have h2 : c * ((((1 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) +
-            ((1 * (-1) * (-1) * 1 : ℝ) : ℂ) *
-              ((1 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ)) / 2) +
-            d * ((((1 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) -
-            ((1 * (-1) * (-1) * 1 : ℝ) : ℂ) *
-              ((1 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            c * ((h ^ a_exp 1 * h ^ a_exp 2 : ℝ) : ℂ) := by push_cast; ring
-        dsimp only; rw [h2]; exact heven_2 1 2
-      · have h3 : c * ((((1 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) +
-            ((1 * (-1) * (-1) * (-1) : ℝ) : ℂ) *
-              ((1 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / 2) +
-            d * ((((1 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) -
-            ((1 * (-1) * (-1) * (-1) : ℝ) : ℂ) *
-              ((1 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            d * (((h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) / ha0_c) := by
-          push_cast; field_simp [hha0_ne]; ring
-        dsimp only; rw [h3]; exact hodd_3 1 2 3
-      · have h1 : c * ((((h ^ a_exp 0 * 1 * 1 * 1 : ℝ) : ℂ) +
-            (((-1) * 1 * 1 * 1 : ℝ) : ℂ) * ((h ^ a_exp 0 * 1 * 1 * 1 : ℝ) : ℂ)) / 2) +
-            d * ((((h ^ a_exp 0 * 1 * 1 * 1 : ℝ) : ℂ) -
-            (((-1) * 1 * 1 * 1 : ℝ) : ℂ) * ((h ^ a_exp 0 * 1 * 1 * 1 : ℝ) : ℂ)) / (2 * ha0_c)) -
-            (if J 0 then d else 0) =
-            c * (((h ^ a_exp 0 : ℝ) : ℂ) + -((h ^ a_exp 0 : ℝ) : ℂ)) / 2 +
-            d * ((((h ^ a_exp 0 : ℝ) : ℂ) - -((h ^ a_exp 0 : ℝ) : ℂ)) / (2 * ha0_c)) -
-            (if J 0 then d else 0) := by push_cast; ring
-        dsimp only; rw [h1]; exact hodd_one 0
-      · have h2 : c * ((((h ^ a_exp 0 * 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ) +
-            (((-1) * 1 * 1 * (-1) : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ)) / 2) +
-            d * ((((h ^ a_exp 0 * 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ) -
-            (((-1) * 1 * 1 * (-1) : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            c * ((h ^ a_exp 0 * h ^ a_exp 3 : ℝ) : ℂ) := by push_cast; ring
-        dsimp only; rw [h2]; exact heven_2 0 3
-      · have h2 : c * ((((h ^ a_exp 0 * 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) +
-            (((-1) * 1 * (-1) * 1 : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ)) / 2) +
-            d * ((((h ^ a_exp 0 * 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) -
-            (((-1) * 1 * (-1) * 1 : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            c * ((h ^ a_exp 0 * h ^ a_exp 2 : ℝ) : ℂ) := by push_cast; ring
-        dsimp only; rw [h2]; exact heven_2 0 2
-      · have h3 : c * ((((h ^ a_exp 0 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) +
-            (((-1) * 1 * (-1) * (-1) : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / 2) +
-            d * ((((h ^ a_exp 0 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) -
-            (((-1) * 1 * (-1) * (-1) : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            d * (((h ^ a_exp 0 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) / ha0_c) := by
-          push_cast; field_simp [hha0_ne]; ring
-        dsimp only; rw [h3]; exact hodd_3 0 2 3
-      · have h2 : c * ((((h ^ a_exp 0 * h ^ a_exp 1 * 1 * 1 : ℝ) : ℂ) +
-            (((-1) * (-1) * 1 * 1 : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * h ^ a_exp 1 * 1 * 1 : ℝ) : ℂ)) / 2) +
-            d * ((((h ^ a_exp 0 * h ^ a_exp 1 * 1 * 1 : ℝ) : ℂ) -
-            (((-1) * (-1) * 1 * 1 : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * h ^ a_exp 1 * 1 * 1 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            c * ((h ^ a_exp 0 * h ^ a_exp 1 : ℝ) : ℂ) := by push_cast; ring
-        dsimp only; rw [h2]; exact heven_2 0 1
-      · have h3 : c * ((((h ^ a_exp 0 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ) +
-            (((-1) * (-1) * 1 * (-1) : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ)) / 2) +
-            d * ((((h ^ a_exp 0 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ) -
-            (((-1) * (-1) * 1 * (-1) : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            d * (((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 3 : ℝ) : ℂ) / ha0_c) := by
-          push_cast; field_simp [hha0_ne]; ring
-        dsimp only; rw [h3]; exact hodd_3 0 1 3
-      · have h3 : c * ((((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) +
-            (((-1) * (-1) * (-1) * 1 : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ)) / 2) +
-            d * ((((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) -
-            (((-1) * (-1) * (-1) * 1 : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
-            d * (((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 : ℝ) : ℂ) / ha0_c) := by
-          push_cast; field_simp [hha0_ne]; ring
-        dsimp only; rw [h3]; exact hodd_3 0 1 2
-      · have h4 : c * ((((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) +
-            (((-1) * (-1) * (-1) * (-1) : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / 2) +
-            d * ((((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) -
-            (((-1) * (-1) * (-1) * (-1) : ℝ) : ℂ) *
-              ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) -
-            0 = c * ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) := by
-          push_cast; ring
-        dsimp only; rw [h4]; exact h4_even
+      have hodd3_id : ∀ x : ℂ,
+          c * ((x + (-1 : ℂ) * x) / 2) + d * ((x - (-1 : ℂ) * x) / (2 * ha0_c)) - 0 =
+            d * (x / ha0_c) := by
+        intro x
+        have h0c : x + (-1 : ℂ) * x = 0 := by ring
+        have h2x : x - (-1 : ℂ) * x = 2 * x := by ring
+        rw [h0c, h2x, zero_div, mul_zero, zero_add, sub_zero, mul_div_assoc]
+        congr 1
+        rw [mul_div_mul_left _ _ (by norm_num : (2 : ℂ) ≠ 0)]
+      cases b₀ <;> cases b₁ <;> cases b₂ <;> cases b₃ <;> dsimp only [cond]
+      · calc
+          ‖_‖ = ‖(0 : ℂ)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := by rw [norm_zero]; positivity
+      · calc
+          ‖_‖ = ‖c * (((h ^ a_exp 3 : ℝ) : ℂ) + -((h ^ a_exp 3 : ℝ) : ℂ)) / 2 +
+              d * ((((h ^ a_exp 3 : ℝ) : ℂ) - -((h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) -
+              (if J 3 then d else 0)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := hodd_one 3
+      · calc
+          ‖_‖ = ‖c * (((h ^ a_exp 2 : ℝ) : ℂ) + -((h ^ a_exp 2 : ℝ) : ℂ)) / 2 +
+              d * ((((h ^ a_exp 2 : ℝ) : ℂ) - -((h ^ a_exp 2 : ℝ) : ℂ)) / (2 * ha0_c)) -
+              (if J 2 then d else 0)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := hodd_one 2
+      · calc
+          ‖_‖ = ‖c * ((h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := heven_2 2 3
+      · calc
+          ‖_‖ = ‖c * (((h ^ a_exp 1 : ℝ) : ℂ) + -((h ^ a_exp 1 : ℝ) : ℂ)) / 2 +
+              d * ((((h ^ a_exp 1 : ℝ) : ℂ) - -((h ^ a_exp 1 : ℝ) : ℂ)) / (2 * ha0_c)) -
+              (if J 1 then d else 0)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := hodd_one 1
+      · calc
+          ‖_‖ = ‖c * ((h ^ a_exp 1 * h ^ a_exp 3 : ℝ) : ℂ)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := heven_2 1 3
+      · calc
+          ‖_‖ = ‖c * ((h ^ a_exp 1 * h ^ a_exp 2 : ℝ) : ℂ)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := heven_2 1 2
+      · calc
+          ‖_‖ = ‖d * (((h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) / ha0_c)‖ := by
+              refine congrArg norm ?_
+              have h1 : ((1 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) =
+                  ((h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) := by rw [one_mul]
+              have hm : ((1 * (-1 : ℝ) * (-1 : ℝ) * (-1 : ℝ) : ℝ) : ℂ) = (-1 : ℂ) := by
+                push_cast; ring
+              rw [h1, hm]; exact hodd3_id _
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := hodd_3 1 2 3
+      · calc
+          ‖_‖ = ‖c * (((h ^ a_exp 0 : ℝ) : ℂ) + -((h ^ a_exp 0 : ℝ) : ℂ)) / 2 +
+              d * ((((h ^ a_exp 0 : ℝ) : ℂ) - -((h ^ a_exp 0 : ℝ) : ℂ)) / (2 * ha0_c)) -
+              (if J 0 then d else 0)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := hodd_one 0
+      · calc
+          ‖_‖ = ‖c * ((h ^ a_exp 0 * h ^ a_exp 3 : ℝ) : ℂ)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := heven_2 0 3
+      · calc
+          ‖_‖ = ‖c * ((h ^ a_exp 0 * h ^ a_exp 2 : ℝ) : ℂ)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := heven_2 0 2
+      · calc
+          ‖_‖ = ‖d * (((h ^ a_exp 0 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) / ha0_c)‖ := by
+              refine congrArg norm ?_
+              have h1 : ((h ^ a_exp 0 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) =
+                  ((h ^ a_exp 0 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) := by rw [mul_one]
+              have hm : (((-1 : ℝ) * 1 * (-1 : ℝ) * (-1 : ℝ) : ℝ) : ℂ) = (-1 : ℂ) := by
+                push_cast; ring
+              rw [h1, hm]; exact hodd3_id _
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := hodd_3 0 2 3
+      · calc
+          ‖_‖ = ‖c * ((h ^ a_exp 0 * h ^ a_exp 1 : ℝ) : ℂ)‖ := congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := heven_2 0 1
+      · calc
+          ‖_‖ = ‖d * (((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 3 : ℝ) : ℂ) / ha0_c)‖ := by
+              refine congrArg norm ?_
+              have h1 : ((h ^ a_exp 0 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ) =
+                  ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 3 : ℝ) : ℂ) := by rw [mul_one]
+              have hm : (((-1 : ℝ) * (-1 : ℝ) * 1 * (-1 : ℝ) : ℝ) : ℂ) = (-1 : ℂ) := by
+                push_cast; ring
+              rw [h1, hm]; exact hodd3_id _
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := hodd_3 0 1 3
+      · calc
+          ‖_‖ = ‖d * (((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 : ℝ) : ℂ) / ha0_c)‖ := by
+              refine congrArg norm ?_
+              have h1 : ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) =
+                  ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 : ℝ) : ℂ) := by rw [mul_one]
+              have hm : (((-1 : ℝ) * (-1 : ℝ) * (-1 : ℝ) * 1 : ℝ) : ℂ) = (-1 : ℂ) := by
+                push_cast; ring
+              rw [h1, hm]; exact hodd3_id _
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := hodd_3 0 1 2
+      · calc
+          ‖_‖ = ‖c * ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)‖ :=
+              congrArg norm (by push_cast; ring)
+          _ ≤ (‖c‖ + ‖d‖ + 1) * h := h4_even
     have hmink4 : ∀ (P Q : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ),
         Real.sqrt (frobSq4 (fun i₁ i₂ p₁ p₂ => P i₁ i₂ p₁ p₂ + Q i₁ i₂ p₁ p₂)) ≤
           Real.sqrt (frobSq4 P) + Real.sqrt (frobSq4 Q) := by
@@ -7153,8 +7117,8 @@ theorem i14_same_sign_obstruction_witness :
     have h01_p := congrArg (fun M => M 0 1 0 1) h01
     unfold actBlock4Slot actLeg1 actLeg2 Traceless2C.toMat X Block4.slotVertex val id2C
       mat2C at h01_00 h01_11 h01_p
-    simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, add_zero, zero_add, mul_one] at h01_00
-      h01_11 h01_p
+    simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, add_zero, zero_add, mul_one]
+      at h01_00 h01_11 h01_p
     have hbc : (T 0).b = (T 0).c := h01_00
     have hcI : (T 0).c = (T 0).b * Complex.I := h01_11
     have hb0 : (T 0).b = 0 := by
@@ -7211,7 +7175,6 @@ theorem i15_layer_decay_kernel (T U : Traceless2C) (r ξ : ℝ) (hr : 0 ≤ r) (
     unfold Traceless2C.frobNorm; rw [Δ.frobSq_eq_frobSq2C, ← hΔ_eq]; exact hdist
   have hΔ_sq : Δ.frobSq ≤ ξ ^ 2 := by
     have hsq := pow_le_pow_left₀ (Real.sqrt_nonneg _) hΔ_norm 2
-    unfold Traceless2C.frobNorm at hsq
     rwa [Real.sq_sqrt Δ.frobSq_nonneg] at hsq
   have hq_diff : T.q - U.q =
       2 * U.p * Δ.p + U.b * Δ.c + U.c * Δ.b + (Δ.p ^ 2 + Δ.b * Δ.c) := by
@@ -7538,8 +7501,8 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
     have hb_eq := congrFun (congrFun (congrFun (congrFun hm02 0) 0) 0) 0
     unfold actBlock4Slot actLeg1 actLeg2 actLeg3Conj Traceless2C.toMat sharpHalfFamily
       selfFourHalf Block4.slotVertex mat2C at hc_eq hp_eq hb_eq
-    simp only [Fin.sum_univ_two, Fin.isValue, mul_one, mul_zero, add_zero, zero_add] at hc_eq
-      hp_eq hb_eq
+    simp only [Fin.sum_univ_two, Fin.isValue, mul_one, mul_zero, add_zero]
+      at hc_eq hp_eq hb_eq
     have hc0 : (T f_m).c = 0 := hc_eq
     have hp0 : (T f_m).p = 0 := by
       have h2p : 2 * (T f_m).p = 0 := by linear_combination hp_eq
@@ -8324,8 +8287,8 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
     have hp_eq := congrFun (congrFun (congrFun (congrFun hm02 0) 0) 0) 0
     unfold actBlock4Slot actLeg1 actLeg2 actLeg3Conj Traceless2C.toMat sharpIntFamily
       selfFourInt Block4.slotVertex mat2C at hb_eq hc_eq hp_eq
-    simp only [Fin.sum_univ_two, Fin.isValue, mul_one, mul_zero, add_zero, zero_add] at hb_eq
-      hc_eq hp_eq
+    simp only [Fin.sum_univ_two, Fin.isValue, mul_one, mul_zero, add_zero, zero_add]
+      at hb_eq hc_eq hp_eq
     have hb0 : (T f_m).b = 0 := hb_eq
     have hc0 : (T f_m).c = 0 := hc_eq
     have him : ((T f_m).p).im = 0 := by
@@ -9497,12 +9460,12 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
       by_cases hk : S (X.b2 k).fPos ∧ S (X.b2 k).fNeg
       · simp only [hk, and_self, ite_true]
         exact frobInner2C_self _
-      · simp only [hk, and_self, ite_false]
+      · simp only [hk, ite_false]
     · apply Finset.sum_congr rfl; intro k _
       apply Finset.sum_congr rfl; intro j₁ _
       apply Finset.sum_congr rfl; intro j₂ _
       by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-      · simp only [hk, ite_true]
+      · simp only [hk, and_self, ite_true]
         exact frobInner4_self _
       · simp only [hk, ite_false]
   have hsymm : ∀ T₁ T₂, gramBilin S X T₁ T₂ = gramBilin S X T₂ T₁ := by
@@ -9516,12 +9479,12 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         apply Finset.sum_congr rfl; intro i _
         apply Finset.sum_congr rfl; intro j _
         exact conj_mul_re_symm _ _
-      · simp only [hk, and_self, ite_false]
+      · simp only [hk, ite_false]
     · apply Finset.sum_congr rfl; intro k _
       apply Finset.sum_congr rfl; intro j₁ _
       apply Finset.sum_congr rfl; intro j₂ _
       by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-      · simp only [hk, ite_true]
+      · simp only [hk, and_self, ite_true]
         unfold frobInner4
         apply Finset.sum_congr rfl; intro i₁ _
         apply Finset.sum_congr rfl; intro i₂ _
@@ -9549,7 +9512,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         apply Finset.sum_congr rfl; intro i _
         apply Finset.sum_congr rfl; intro j _
         rw [edgeDiff2C_add, map_add, add_mul, Complex.add_re]
-      · simp only [hk, and_self, ite_false, add_zero]
+      · simp only [hk, ite_false, add_zero]
     have h4 : (∑ k : Fin m₄, ∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
         if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
           frobInner4 (blockDiff4 X k j₁ j₂ (fun f => Traceless2C.add (T₁ f) (T₂ f)))
@@ -9565,7 +9528,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
       apply Finset.sum_congr rfl; intro j₁ _
       apply Finset.sum_congr rfl; intro j₂ _
       by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-      · simp only [hk, ite_true]
+      · simp only [hk, and_self, ite_true]
         unfold frobInner4
         simp_rw [← Finset.sum_add_distrib]
         apply Finset.sum_congr rfl; intro i₁ _
@@ -9593,7 +9556,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         apply Finset.sum_congr rfl; intro i _
         apply Finset.sum_congr rfl; intro j _
         rw [edgeDiff2C_smul, map_mul, Complex.conj_ofReal, mul_assoc, Complex.re_ofReal_mul]
-      · simp only [hk, and_self, ite_false, mul_zero]
+      · simp only [hk, ite_false, mul_zero]
     have h4 : (∑ k : Fin m₄, ∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
         if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
           frobInner4 (blockDiff4 X k j₁ j₂ (fun f => Traceless2C.smul r (T f)))
@@ -9606,7 +9569,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
       apply Finset.sum_congr rfl; intro j₁ _
       apply Finset.sum_congr rfl; intro j₂ _
       by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-      · simp only [hk, ite_true]
+      · simp only [hk, and_self, ite_true]
         unfold frobInner4
         simp_rw [Finset.mul_sum]
         apply Finset.sum_congr rfl; intro i₁ _
@@ -9631,7 +9594,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
           apply Finset.sum_eq_zero; intro j _
           have heq := congrFun (congrFun (hker.1 k hk.1 hk.2) i) j
           rw [heq, sub_self, map_zero, zero_mul, Complex.zero_re]
-        · simp only [hk, and_self, ite_false]
+        · simp only [hk, ite_false]
       have h4 : (∑ k : Fin m₄, ∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
           if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
             frobInner4 (blockDiff4 X k j₁ j₂ T) (blockDiff4 X k j₁ j₂ U) else 0) = 0 := by
@@ -9639,7 +9602,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         apply Finset.sum_eq_zero; intro j₁ _
         apply Finset.sum_eq_zero; intro j₂ _
         by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-        · simp only [hk, ite_true]
+        · simp only [hk, and_self, ite_true]
           unfold frobInner4 blockDiff4
           apply Finset.sum_eq_zero; intro i₁ _
           apply Finset.sum_eq_zero; intro i₂ _
@@ -9687,7 +9650,10 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         · by_cases hs' : S' (X.b2 k).fPos ∧ S' (X.b2 k).fNeg
           · simp only [hs, hs', and_self, not_true_eq_false, and_false, ite_true, ite_false,
               add_zero]
-          · simp only [hs, hs', and_self, not_false_eq_true, ite_true, ite_false, zero_add]
+          · have hfalse : (j₁ < j₂ ∧ S' ((X.b4 k).slotVertex j₁) ∧
+                S' ((X.b4 k).slotVertex j₂)) = False := eq_false hs'
+            rw [hfalse]
+            simp only [hs, and_self, not_false_eq_true, ite_true, ite_false, zero_add]
         · have hs' : ¬ (S' (X.b2 k).fPos ∧ S' (X.b2 k).fNeg) :=
             fun h => hs ⟨hsub_mem _ h.1, hsub_mem _ h.2⟩
           simp only [hs, hs', false_and, ite_false, add_zero]
@@ -9709,7 +9675,10 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         · by_cases hs' : j₁ < j₂ ∧ S' ((X.b4 k).slotVertex j₁) ∧ S' ((X.b4 k).slotVertex j₂)
           · simp only [hs, hs', and_self, not_true_eq_false, and_false, ite_true, ite_false,
               add_zero]
-          · simp only [hs, hs', and_self, not_false_eq_true, ite_true, ite_false, zero_add]
+          · have hfalse : (j₁ < j₂ ∧ S' ((X.b4 k).slotVertex j₁) ∧
+                S' ((X.b4 k).slotVertex j₂)) = False := eq_false hs'
+            rw [hfalse]
+            simp only [hs, and_self, not_false_eq_true, ite_true, ite_false, zero_add]
         · have hs' : ¬ (j₁ < j₂ ∧ S' ((X.b4 k).slotVertex j₁) ∧ S' ((X.b4 k).slotVertex j₂)) :=
             fun h => hs ⟨h.1, hsub_mem _ h.2.1, hsub_mem _ h.2.2⟩
           simp only [hs, hs', false_and, ite_false, add_zero]
@@ -9888,7 +9857,7 @@ theorem i16_binary_search_exponent_formula (P : ℕ → Prop) [DecidablePred P]
         (∀ x : ℕ, lo ≤ x → P x → peelBSearch P lo hi ≤ x) := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
       intro lo hi hd hle hPhi
       by_cases hlt : lo < hi
       · let mid : ℕ := (lo + hi) / 2
@@ -9930,7 +9899,6 @@ theorem i16_binary_search_exponent_formula (P : ℕ → Prop) [DecidablePred P]
         conv_lhs => rw [peelBSearchSteps]
         simp [hnot]
       rw [hbs]
-      exact Nat.zero_le _
     | succ k ih =>
       intro lo hi hle
       by_cases hlt : lo < hi

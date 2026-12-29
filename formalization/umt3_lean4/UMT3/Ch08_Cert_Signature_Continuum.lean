@@ -175,7 +175,9 @@ theorem i6_intertwiner_kernel_decomposition
       have e11 := congrFun (congrFun heq 1) 1
       unfold cMatMul U_f U_g cDiag2 cAdj at e00 e01 e10 e11
       rw [Fin.sum_univ_two, Fin.sum_univ_two] at e00 e01 e10 e11
-      rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11] at e00 e01 e10 e11
+      rw [mat2C_00, mat2C_01, mat2C_10] at e00
+      rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11] at e01 e10
+      rw [mat2C_01, mat2C_10, mat2C_11] at e11
       simp at e00 e01 e10 e11
       refine ⟨?_, ?_, ?_, ?_⟩
       · linear_combination e00
@@ -1125,17 +1127,6 @@ theorem i7_oblique_projector_lipschitz_and_gap_counterexample :
         field_simp [hm.ne']
       rw [hbd] at hp
       exact hasUpperBound_neg hp
-    have hP_decomp : (fun r c => colProj Af j r c - colProj Ag j r c) =
-        fun r c =>
-          cMatMul (fun r' c' => Af r' c' - Ag r' c') (cMatMul (cEjj j) AfInv) r c +
-            cMatMul Ag (cMatMul (cEjj j) (fun r' c' => AfInv r' c' - AgInv r' c')) r c := by
-      funext r c
-      unfold colProj
-      rw [← hAfInv_eq, ← hAgInv_eq]
-      unfold cMatMul
-      simp_rw [sub_mul, mul_sub, Finset.sum_sub_distrib]
-      ring
-    -- Equivalently `colProj Af - colProj Ag = (Af-Ag) E AgInv + Af E (AfInv-AgInv)`
     have hP_decomp2 : (fun r c => colProj Af j r c - colProj Ag j r c) =
         fun r c =>
           cMatMul (fun r' c' => Af r' c' - Ag r' c') (cMatMul (cEjj j) AgInv) r c +
@@ -1144,9 +1135,8 @@ theorem i7_oblique_projector_lipschitz_and_gap_counterexample :
       unfold colProj
       rw [← hAfInv_eq, ← hAgInv_eq]
       unfold cMatMul
-      simp_rw [sub_mul, mul_sub, Finset.sum_sub_distrib]
+      simp_rw [Fin.sum_univ_two]
       ring
-    clear hP_decomp
     rw [hP_decomp2]
     have ht1 := hasUpperBound_cMatMul hdiff (hasUpperBound_cMatMul (hasUpperBound_cEjj j) hAgInv_up)
     have ht2 := hasUpperBound_cMatMul hAf_up (hasUpperBound_cMatMul (hasUpperBound_cEjj j) hinv_err)

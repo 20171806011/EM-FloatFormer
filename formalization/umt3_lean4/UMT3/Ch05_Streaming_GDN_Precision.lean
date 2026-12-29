@@ -1997,7 +1997,6 @@ theorem s4_transported_residual_invariant
       simp only [cellK, Complex.conj_ofReal]
       dsimp [rperp, rpar, rowColDot, k, cellK, a, b, eta]
       simp
-      push_cast
       ring
     have hdiff1 : rowSub rPrev (rowMat rPrev (cellA0 v hT)) 1 =
         ((1 - a : ℝ) : ℂ) * rperp 1 + ((1 - b : ℝ) : ℂ) * rpar * k 1 := by
@@ -2006,7 +2005,6 @@ theorem s4_transported_residual_invariant
       simp only [cellK, Complex.conj_ofReal]
       dsimp [rperp, rpar, rowColDot, k, cellK, a, b, eta]
       simp
-      push_cast
       ring
     have horth : rperp 0 * k 0 + rperp 1 * k 1 = 0 := by
       dsimp [rperp, rpar, rowColDot, k, cellK]

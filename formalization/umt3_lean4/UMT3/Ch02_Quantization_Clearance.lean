@@ -523,7 +523,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
         have h1 := mul_lt_mul_of_pos_left hΔ2 hc1
         field_simp [hc1.ne'] at h1
         linarith
-      have hnot0 : Δ ≠ 0 := hΔ0.ne'
+      have hnot0 : ¬ (Δ = 0) := hΔ0.ne'
       have hnot_le : ¬ (ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by
         linarith
       dsimp only
@@ -557,7 +557,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
         have hne : c1 * K_lip ≠ 0 := by positivity
         field_simp [hne] at h2
         linarith
-      have hnot0 : Δ ≠ 0 := hΔ0.ne'
+      have hnot0 : ¬ (Δ = 0) := hΔ0.ne'
       have hnot_le : ¬ (ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by
         linarith
       dsimp only
@@ -615,8 +615,8 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     refine ⟨max K 1, ?_⟩
     intro k hk
     have hk_pos : 0 < k := lt_of_lt_of_le Nat.one_pos ((le_max_right K 1).trans hk)
-    have hk_ne : k ≠ 0 := hk_pos.ne'
-    have hnot0 : Δ ≠ 0 := hΔ.ne'
+    have hk_ne : ¬ (k = 0) := hk_pos.ne'
+    have hnot0 : ¬ (Δ = 0) := hΔ.ne'
     have hnot_le : ¬ (ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by linarith
     dsimp only
     split_ifs
@@ -645,17 +645,15 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     nlinarith [hη]
   fixed_mesh_infeasible_wall := by
     intro k Δ ε hΔ _ hwall
-    have hnot0 : Δ ≠ 0 := hΔ.ne'
-    have hle : ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R := by
-      dsimp at hwall
-      exact hwall.le
+    have hnot0 : ¬ (Δ = 0) := hΔ.ne'
+    have hle : ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R := hwall.le
     dsimp only
     split_ifs
     rfl
   fixed_mesh_boundary_exists := by
     intro Δ hΔ
     refine ⟨ExtRisk.top, ⟨0, fun k _ => ?_⟩⟩
-    have hnot0 : Δ ≠ 0 := hΔ.ne'
+    have hnot0 : ¬ (Δ = 0) := hΔ.ne'
     have hle : qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R ≤
         qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R := le_rfl
     dsimp only
@@ -731,7 +729,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
           linarith
         exact lt_of_le_of_lt hle1 hlt2
     · intro k hk
-      have hne : k ≠ 0 := by omega
+      have hne : ¬ (k = 0) := by omega
       dsimp only
       split_ifs
       rfl
@@ -743,7 +741,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     refine ⟨max K 1, ?_⟩
     intro k hk
     have hk_pos : 0 < k := lt_of_lt_of_le Nat.one_pos ((le_max_right K 1).trans hk)
-    have hk_ne : k ≠ 0 := hk_pos.ne'
+    have hk_ne : ¬ (k = 0) := hk_pos.ne'
     dsimp only
     split_ifs
     set r_val : ℝ := qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * ε)

@@ -79,8 +79,8 @@ private lemma c_normSq_pow (z : ℂ) (n : ℕ) :
 private lemma c_normSq_zpow (z : ℂ) (k : ℤ) :
     Complex.normSq (z ^ k) = (Complex.normSq z) ^ k := by
   cases k with
-  | ofNat n => simpa using c_normSq_pow z n
-  | negSucc n => simp [zpow_negSucc, Complex.normSq_inv, c_normSq_pow, inv_pow]
+  | ofNat n => simp [c_normSq_pow]
+  | negSucc n => simp [zpow_negSucc, c_normSq_pow]
 
 private lemma tNorm_add_le (A B : Triplet) :
     tNorm (fun j => A j + B j) ≤ tNorm A + tNorm B := by
@@ -146,8 +146,9 @@ noncomputable def blindInvariant (X : Triplet) : ℂ :=
 
 lemma tSqNorm_blindNorm {X : Triplet} (hX : tSqNorm X ≠ 0) :
     tSqNorm (blindNorm X) = 1 := by
-  unfold blindNorm tSqNorm
+  unfold blindNorm
   simp only [hX, ite_false]
+  unfold tSqNorm
   have hpos : 0 < tSqNorm X := lt_of_le_of_ne (tSqNorm_nonneg X) (Ne.symm hX)
   have htsq : tNorm X * tNorm X = tSqNorm X := by
     unfold tNorm
@@ -174,11 +175,13 @@ theorem s6_blind_feature_unit_bounds (X : Triplet) :
       intro j; unfold blindPowers; rw [hb0]; exact Complex.normSq_zero
     have hc0 : blindInvariant X = 0 := by
       unfold blindInvariant; rw [hb0]; simp
-    refine ⟨fun j => ⟨hp0 j, by rw [hp0 j]; exact zero_le_one⟩, fun h => (h hX).elim, ?_⟩
+    refine ⟨fun j => ⟨by rw [hp0 j], by rw [hp0 j]; exact zero_le_one⟩,
+      fun h => (h hX).elim, ?_⟩
     rw [hc0, Complex.normSq_zero]
     exact zero_le_one
   · have hsum : ∑ j : Fin 3, blindPowers X j = 1 := by
-      simpa [blindPowers] using tSqNorm_blindNorm hX
+      unfold blindPowers
+      exact tSqNorm_blindNorm hX
     have hp_le : ∀ j : Fin 3, blindPowers X j ≤ 1 := by
       intro j
       have hsingle := Finset.single_le_sum (fun i _ => hp_nonneg i) (Finset.mem_univ j)
@@ -338,7 +341,7 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
       Complex.normSq (y ⟨k, hk⟩) = g ^ 2 * Complex.normSq (x ⟨k, hk⟩) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro hk
       rcases eq_or_ne k 0 with rfl | hk0
       · dsimp [g]
@@ -502,7 +505,6 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
       rw [map_mul, map_mul, Complex.conj_ofReal]
       push_cast
       field_simp [hg_ne, hX_norm_ne]
-      ring
     rw [hsimp] at hinv_eq
     have hXprod_ne : 8 * Xk 0 * Xk 2 * (conj (Xk 1)) ^ 2 / ((tNorm Xk : ℂ) ^ 4) ≠ 0 := by
       apply div_ne_zero
@@ -535,7 +537,7 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
   have hw_formula : ∀ (k : ℕ) (hk : k < N), w k hk = u₀ * z ^ k := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro hk
       rcases eq_or_ne k 0 with rfl | hk0
       · simp [u₀]
@@ -568,10 +570,8 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
   refine ⟨g, u₀, z, hg_pos, hu₀_norm, hz_norm, ?_⟩
   intro i
   have hwi := hw_formula i.val i.isLt
-  have hfin : (⟨i.val, i.isLt⟩ : Fin N) = i := Fin.eta i i.isLt
   have hg_ne : (g : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hg_pos.ne'
   dsimp [w] at hwi
-  rw [hfin] at hwi
   rw [← hwi]
   field_simp [hg_ne, hx i]
 
@@ -598,33 +598,39 @@ theorem s6_zero_gap_counterexample :
     · have hxy : ![b 3, b 2, b 1] = ![a 3, a 2, a 1] := by
         funext j; fin_cases j <;> rfl
       simp [hxy]
-    · have hXa_eq : ![a 4, a 3, a 2] = ![(1 : ℂ), 0, 1] := by
+    · have hXa_eq :
+          (![a ⟨2 + 2, hk⟩, a ⟨2 + 1, by omega⟩, a ⟨2, by omega⟩] : Triplet) =
+            ![(1 : ℂ), 0, 1] := by
         funext j; fin_cases j <;> rfl
-      have hXb_eq : ![b 4, b 3, b 2] = ![(-1 : ℂ), 0, 1] := by
+      have hXb_eq :
+          (![b ⟨2 + 2, hk⟩, b ⟨2 + 1, by omega⟩, b ⟨2, by omega⟩] : Triplet) =
+            ![(-1 : ℂ), 0, 1] := by
         funext j; fin_cases j <;> rfl
       have hnorm_a : tSqNorm ![(1 : ℂ), 0, 1] = 2 := by
         unfold tSqNorm; rw [Fin.sum_univ_three]
-        simp only [Matrix.cons_val_zero, Matrix.cons_val_succ, Complex.normSq_one,
-          Complex.normSq_zero]
-        norm_num
+        norm_num [Complex.normSq_apply]
       have hnorm_b : tSqNorm ![(-1 : ℂ), 0, 1] = 2 := by
         unfold tSqNorm; rw [Fin.sum_univ_three]
-        simp only [Matrix.cons_val_zero, Matrix.cons_val_succ, Complex.normSq_neg,
-          Complex.normSq_one, Complex.normSq_zero]
-        norm_num
+        norm_num [Complex.normSq_apply]
       have hsq_ne : (2 : ℝ) ≠ 0 := by norm_num
+      dsimp only
       rw [hXa_eq, hXb_eq]
       refine ⟨?_, ?_⟩
       · funext j
         unfold blindPowers blindNorm tNorm
         simp only [hnorm_b, hnorm_a, hsq_ne, ite_false]
-        fin_cases j <;>
-          simp only [Matrix.cons_val_zero, Matrix.cons_val_succ, Complex.normSq_div,
-            Complex.normSq_ofReal, Complex.normSq_neg, Complex.normSq_one, Complex.normSq_zero,
-            Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2), zero_div]
+        fin_cases j
+        · simp only [Matrix.cons_val_zero, Complex.normSq_div, Complex.normSq_ofReal,
+            Complex.normSq_neg, Complex.normSq_one,
+            Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+        · simp only [Matrix.cons_val_succ, Matrix.cons_val_zero, Complex.normSq_div,
+            Complex.normSq_zero, zero_div]
+        · simp only [Matrix.cons_val_succ, Matrix.cons_val_zero, Complex.normSq_div,
+            Complex.normSq_ofReal, Complex.normSq_one,
+            Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
       · unfold blindInvariant blindNorm tNorm
         simp only [hnorm_b, hnorm_a, hsq_ne, ite_false]
-        simp only [Matrix.cons_val_zero, Matrix.cons_val_succ, map_zero,
+        simp only [Matrix.cons_val_succ, Matrix.cons_val_zero, zero_div, map_zero,
           zero_pow (by norm_num : 2 ≠ 0), mul_zero]
   · rintro ⟨g, u₀, z, h⟩
     have ha0 : a 0 = 1 := rfl
@@ -669,9 +675,11 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
         unfold tNorm tSqNorm
         congr 1
         refine Finset.sum_congr rfl (fun j _ => ?_)
+        dsimp only
         rw [hallY j, zero_sub, Complex.normSq_neg]
       have hX_le_σ : r_star ≤ σ := by linarith [hdiff_eq ▸ hdiff]
-      have h1_le : 1 ≤ σ / r_star := (one_le_div hr).mpr hX_le_σ
+      have hle_2 : r_star ≤ 2 * σ := by linarith
+      have h2_le : 1 ≤ 2 * σ / r_star := (one_le_div hr).mpr hle_2
       have hnorm_bX : tNorm (fun j => blindNorm Y j - blindNorm X j) = 1 := by
         rw [hbY]
         unfold tNorm tSqNorm
@@ -679,7 +687,7 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
         change Real.sqrt (tSqNorm (blindNorm X)) = 1
         rw [tSqNorm_blindNorm htsqX_ne, Real.sqrt_one]
       rw [hnorm_bX]
-      linarith
+      exact h2_le
     · have htY_pos : 0 < tNorm Y := by
         unfold tNorm
         exact Real.sqrt_pos.mpr (lt_of_le_of_ne (tSqNorm_nonneg Y) (Ne.symm hY))
@@ -697,13 +705,13 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
           have hty : (tNorm Y : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr htY_pos.ne'
           push_cast
           field_simp [htx, hty]
-          ring
-        rw [hrew]
-        unfold tNorm tSqNorm
-        simp only [Complex.normSq_mul, Complex.normSq_ofReal, ← Finset.mul_sum, ← sq]
-        rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
-        change |tNorm X - tNorm Y| / (tNorm X * tNorm Y) * tNorm Y = |tNorm X - tNorm Y| / tNorm X
-        rw [abs_div, abs_of_pos (mul_pos htX_pos htY_pos)]
+        have hscale :
+            tNorm (fun j => (((tNorm X - tNorm Y) / (tNorm X * tNorm Y) : ℝ) : ℂ) * Y j) =
+              |(tNorm X - tNorm Y) / (tNorm X * tNorm Y)| * tNorm Y := by
+          unfold tNorm tSqNorm
+          simp only [Complex.normSq_mul, Complex.normSq_ofReal, ← Finset.mul_sum, ← sq]
+          rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
+        rw [hrew, hscale, abs_div, abs_of_pos (mul_pos htX_pos htY_pos)]
         field_simp [htY_pos.ne']
       have hterm2 : tNorm (fun j => Y j / (tNorm X : ℂ) - X j / (tNorm X : ℂ)) =
           tNorm (fun j => Y j - X j) / tNorm X := by
@@ -714,7 +722,7 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
         unfold tNorm tSqNorm
         simp only [Complex.normSq_div, Complex.normSq_ofReal, ← Finset.sum_div, ← sq]
         rw [Real.sqrt_div (Finset.sum_nonneg (fun _ _ => Complex.normSq_nonneg _)),
-          Real.sqrt_sq htX_pos.le]
+          Real.sqrt_sq (Real.sqrt_nonneg _)]
       have hrev_tri : |tNorm X - tNorm Y| ≤ tNorm (fun j => Y j - X j) := by
         have hYX : tNorm Y ≤ tNorm X + tNorm (fun j => Y j - X j) := by
           have heq : Y = fun j => X j + (Y j - X j) := by funext j; ring
@@ -750,7 +758,9 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
               have h2 := div_le_div_of_nonneg_right hdiff htX_pos.le
               linarith
         _ = 2 * σ / tNorm X := by ring
-        _ ≤ 2 * σ / r_star := div_le_div_of_nonneg_left (by linarith) hr hX
+        _ ≤ 2 * σ / r_star := by
+            have hσ0 : 0 ≤ σ := le_trans (tNorm_nonneg _) hdiff
+            exact div_le_div_of_nonneg_left (by linarith) hr hX
   set d : ℝ := 2 * σ / r_star
   have hd_nonneg : 0 ≤ d := by
     have hσ_nonneg : 0 ≤ σ := le_trans (tNorm_nonneg _) hdiff
@@ -758,8 +768,9 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
   have hcomp_le : ∀ j : Fin 3, cAbs (blindNorm Y j - blindNorm X j) ≤ d := by
     intro j
     have h1 : Complex.normSq (blindNorm Y j - blindNorm X j) ≤
-        tSqNorm (fun i => blindNorm Y i - blindNorm X i) :=
-      Finset.single_le_sum (fun i _ => Complex.normSq_nonneg _) (Finset.mem_univ j)
+        tSqNorm (fun i => blindNorm Y i - blindNorm X i) := by
+      unfold tSqNorm
+      exact Finset.single_le_sum (fun i _ => Complex.normSq_nonneg _) (Finset.mem_univ j)
     unfold cAbs
     exact (Real.sqrt_le_sqrt h1).trans hd_bound
   have hb_unit : ∀ (Z : Triplet) (j : Fin 3), cAbs (blindNorm Z j) ≤ 1 := by
@@ -817,7 +828,9 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
           x0 * x2 * (y1 - x1) * y1 + x0 * x2 * x1 * (y1 - x1)) := by ring
     have hy2 : cAbs y2 ≤ 1 := hb_unit Y 2
     rw [hsplit, cAbs_mul]
-    have h8 : cAbs (8 : ℂ) = 8 := by unfold cAbs; norm_num
+    have h8 : cAbs (8 : ℂ) = 8 := by
+      unfold cAbs
+      rw [show Complex.normSq (8 : ℂ) = 8 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
     rw [h8]
     have htri4 :
         cAbs ((y0 - x0) * y2 * y1 ^ 2 + x0 * (y2 - x2) * y1 ^ 2 +
@@ -832,46 +845,32 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
       linarith
     have ha1 : cAbs ((y0 - x0) * y2 * y1 ^ 2) ≤ d := by
       rw [cAbs_mul, cAbs_mul, sq, cAbs_mul]
-      calc
-        cAbs (y0 - x0) * cAbs y2 * (cAbs y1 * cAbs y1)
-            ≤ d * 1 * (1 * 1) := by
-              have h11 : cAbs y1 * cAbs y1 ≤ 1 * 1 := mul_le_mul hy1 hy1 (cAbs_nonneg _) zero_le_one
-              have h21 : cAbs y2 * (cAbs y1 * cAbs y1) ≤ 1 * (1 * 1) :=
-                mul_le_mul hy2 h11 (mul_nonneg (cAbs_nonneg _) (cAbs_nonneg _)) zero_le_one
-              rw [mul_assoc]
-              exact mul_le_mul hd0 h21
-                (mul_nonneg (cAbs_nonneg _) (mul_nonneg (cAbs_nonneg _) (cAbs_nonneg _))) hd_nonneg
-        _ = d := by ring
+      have h11 : cAbs y1 * cAbs y1 ≤ 1 := by nlinarith [hy1, cAbs_nonneg y1]
+      nlinarith [hd0, hy2, h11, cAbs_nonneg (y0 - x0), cAbs_nonneg y2,
+        mul_nonneg (cAbs_nonneg y1) (cAbs_nonneg y1)]
     have ha2 : cAbs (x0 * (y2 - x2) * y1 ^ 2) ≤ d := by
       rw [cAbs_mul, cAbs_mul, sq, cAbs_mul]
-      have h11 : cAbs y1 * cAbs y1 ≤ 1 * 1 := mul_le_mul hy1 hy1 (cAbs_nonneg _) zero_le_one
-      have h21 : cAbs (y2 - x2) * (cAbs y1 * cAbs y1) ≤ d * (1 * 1) :=
-        mul_le_mul hd2 h11 (mul_nonneg (cAbs_nonneg _) (cAbs_nonneg _)) hd_nonneg
-      calc
-        cAbs x0 * cAbs (y2 - x2) * (cAbs y1 * cAbs y1)
-            = cAbs x0 * (cAbs (y2 - x2) * (cAbs y1 * cAbs y1)) := by ring
-        _ ≤ 1 * (d * (1 * 1)) := mul_le_mul hx0 h21 (by positivity) zero_le_one
-        _ = d := by ring
+      have h11 : cAbs y1 * cAbs y1 ≤ 1 := by nlinarith [hy1, cAbs_nonneg y1]
+      have h21 : cAbs (y2 - x2) * (cAbs y1 * cAbs y1) ≤ d := by
+        nlinarith [hd2, h11, cAbs_nonneg (y2 - x2), mul_nonneg (cAbs_nonneg y1) (cAbs_nonneg y1)]
+      nlinarith [hx0, h21, cAbs_nonneg x0,
+        mul_nonneg (cAbs_nonneg (y2 - x2)) (mul_nonneg (cAbs_nonneg y1) (cAbs_nonneg y1))]
     have ha3 : cAbs (x0 * x2 * (y1 - x1) * y1) ≤ d := by
       rw [cAbs_mul, cAbs_mul, cAbs_mul]
-      have h11 : cAbs (y1 - x1) * cAbs y1 ≤ d * 1 := mul_le_mul hd1 hy1 (cAbs_nonneg _) hd_nonneg
-      have h21 : cAbs x2 * (cAbs (y1 - x1) * cAbs y1) ≤ 1 * (d * 1) :=
-        mul_le_mul hx2 h11 (by positivity) zero_le_one
-      calc
-        cAbs x0 * cAbs x2 * cAbs (y1 - x1) * cAbs y1
-            = cAbs x0 * (cAbs x2 * (cAbs (y1 - x1) * cAbs y1)) := by ring
-        _ ≤ 1 * (1 * (d * 1)) := mul_le_mul hx0 h21 (by positivity) zero_le_one
-        _ = d := by ring
+      have h11 : cAbs (y1 - x1) * cAbs y1 ≤ d := by
+        nlinarith [hd1, hy1, cAbs_nonneg (y1 - x1), cAbs_nonneg y1]
+      have h21 : cAbs x2 * (cAbs (y1 - x1) * cAbs y1) ≤ d := by
+        nlinarith [hx2, h11, cAbs_nonneg x2, mul_nonneg (cAbs_nonneg (y1 - x1)) (cAbs_nonneg y1)]
+      nlinarith [hx0, h21, cAbs_nonneg x0,
+        mul_nonneg (cAbs_nonneg x2) (mul_nonneg (cAbs_nonneg (y1 - x1)) (cAbs_nonneg y1))]
     have ha4 : cAbs (x0 * x2 * x1 * (y1 - x1)) ≤ d := by
       rw [cAbs_mul, cAbs_mul, cAbs_mul]
-      have h11 : cAbs x1 * cAbs (y1 - x1) ≤ 1 * d := mul_le_mul hx1 hd1 (cAbs_nonneg _) zero_le_one
-      have h21 : cAbs x2 * (cAbs x1 * cAbs (y1 - x1)) ≤ 1 * (1 * d) :=
-        mul_le_mul hx2 h11 (by positivity) zero_le_one
-      calc
-        cAbs x0 * cAbs x2 * cAbs x1 * cAbs (y1 - x1)
-            = cAbs x0 * (cAbs x2 * (cAbs x1 * cAbs (y1 - x1))) := by ring
-        _ ≤ 1 * (1 * (1 * d)) := mul_le_mul hx0 h21 (by positivity) zero_le_one
-        _ = d := by ring
+      have h11 : cAbs x1 * cAbs (y1 - x1) ≤ d := by
+        nlinarith [hx1, hd1, cAbs_nonneg x1, cAbs_nonneg (y1 - x1)]
+      have h21 : cAbs x2 * (cAbs x1 * cAbs (y1 - x1)) ≤ d := by
+        nlinarith [hx2, h11, cAbs_nonneg x2, mul_nonneg (cAbs_nonneg x1) (cAbs_nonneg (y1 - x1))]
+      nlinarith [hx0, h21, cAbs_nonneg x0,
+        mul_nonneg (cAbs_nonneg x2) (mul_nonneg (cAbs_nonneg x1) (cAbs_nonneg (y1 - x1)))]
     calc
       8 * cAbs ((y0 - x0) * y2 * y1 ^ 2 + x0 * (y2 - x2) * y1 ^ 2 +
           x0 * x2 * (y1 - x1) * y1 + x0 * x2 * x1 * (y1 - x1))
@@ -956,8 +955,13 @@ theorem s7_gcd_bezout_coefficients (g m : ℕ) (hg : 0 < g) (hgm : g < m) :
     omega
   have hcop : Nat.Coprime u v := Nat.coprime_div_gcd_div_gcd hh_pos
   by_cases hu1 : u = 1
-  · unfold gapCoeffs
-    simp only [hu1, ite_true]
+  · have hgc : gapCoeffs g m = (h, u, v, 1, 0) := by
+      unfold gapCoeffs
+      have hgu : g / Nat.gcd g m = 1 := hu1
+      simp only [hgu, ite_true]
+      rfl
+    rw [hgc]
+    dsimp only
     refine ⟨rfl, rfl, rfl, ?_, ?_, fun _ => ⟨rfl, rfl⟩, fun hlt => (by omega), ?_⟩
     · simp
     · calc
@@ -967,11 +971,16 @@ theorem s7_gcd_bezout_coefficients (g m : ℕ) (hg : 0 < g) (hgm : g < m) :
     · have hv1 : 1 ≤ v := by omega
       have : (1 : ℤ) ≤ (v : ℤ) := by exact_mod_cast hv1
       simpa using this
-  · unfold gapCoeffs
-    simp only [hu1, ite_false]
-    set b0 : ℤ := Nat.gcdB u v % (u : ℤ)
+  · set b0 : ℤ := Nat.gcdB u v % (u : ℤ)
     set B : ℤ := if b0 ≤ 0 then b0 + (u : ℤ) else b0
     set A : ℤ := (1 - B * (v : ℤ)) / (u : ℤ)
+    have hgc : gapCoeffs g m = (h, u, v, A, B) := by
+      unfold gapCoeffs
+      have hgu : g / Nat.gcd g m ≠ 1 := hu1
+      simp only [hgu, ite_false]
+      rfl
+    rw [hgc]
+    dsimp only
     have hbez : (Nat.gcd u v : ℤ) = (u : ℤ) * Nat.gcdA u v + (v : ℤ) * Nat.gcdB u v :=
       Nat.gcd_eq_gcd_ab u v
     rw [hcop] at hbez
@@ -1001,12 +1010,14 @@ theorem s7_gcd_bezout_coefficients (g m : ℕ) (hg : 0 < g) (hgm : g < m) :
     have hdiv_u : (u : ℤ) ∣ 1 - B * (v : ℤ) := by
       have hmod_b : (Nat.gcdB u v - b0) % (u : ℤ) = 0 := by
         dsimp [b0]
-        rw [Int.sub_emod, Int.emod_self, sub_self, Int.zero_emod]
+        rw [Int.sub_emod, Int.emod_emod, sub_self, Int.zero_emod]
       have hdvd_b : (u : ℤ) ∣ Nat.gcdB u v - b0 := Int.dvd_of_emod_eq_zero hmod_b
       obtain ⟨q, hq⟩ := hdvd_b
       have h1eq : 1 - b0 * (v : ℤ) = (u : ℤ) * (Nat.gcdA u v + (v : ℤ) * q) := by
         have hqb : Nat.gcdB u v = b0 + (u : ℤ) * q := by linarith
-        rw [hqb] at hbez
+        have hbez1 : (1 : ℤ) = (u : ℤ) * Nat.gcdA u v + (v : ℤ) * Nat.gcdB u v := by
+          simpa using hbez
+        rw [hqb] at hbez1
         linarith
       rw [hB_eq]
       exact ⟨_, h1eq⟩
@@ -1060,17 +1071,16 @@ structure GapOut where
   support : ℕ
   magRatio : ℝ
   char : ℂ
-  deriving DecidableEq
 
 /-- Exact causal `GapCode` step function implementing Eq. (21b). -/
 noncomputable def gapStep (st : GapState) (x : ℂ) : GapOut × GapState :=
   let n := st.tick
-  if _hx : Complex.normSq x = 0 then
+  if Complex.normSq x = 0 then
     (⟨0, 0, 0⟩, { st with tick := n + 1 })
   else
     let r := cAbs x
     let dir := x / (r : ℂ)
-    if _ha : st.hasAnchor = false then
+    if st.hasAnchor = false then
       (⟨1, 1 / 2, 0⟩,
         { tick := n + 1
           hasAnchor := true
@@ -1084,10 +1094,10 @@ noncomputable def gapStep (st : GapState) (x : ℂ) : GapOut × GapState :=
       let m := n - st.anchorIdx
       let mag := r / (st.anchorMag + r)
       let vm := dir * conj st.anchorDir
-      if _hg : st.g = 0 then
+      if st.g = 0 then
         (⟨1, mag, 0⟩, { st with tick := n + 1, g := m, d := vm })
       else
-        if _hdiv : m % st.g = 0 then
+        if m % st.g = 0 then
           let k := m / st.g
           let raw := vm * (conj st.d) ^ k
           let cost := st.s + ceilLog2 (1 + k)
@@ -1132,7 +1142,7 @@ lemma conj_unit_eq_inv {z : ℂ} (hz : Complex.normSq z = 1) : conj z = z⁻¹ :
     rw [← Complex.normSq_eq_conj_mul_self, hz, Complex.ofReal_one]
   exact mul_right_cancel₀ hne (h1.trans (inv_mul_cancel₀ hne).symm)
 
-lemma zpow_phase_mul {z₁ z₂ : ℂ} (hz₁ : z₁ ≠ 0) (hz₂ : z₂ ≠ 0) (k : ℤ) :
+lemma zpow_phase_mul {z₁ z₂ : ℂ} (_hz₁ : z₁ ≠ 0) (_hz₂ : z₂ ≠ 0) (k : ℤ) :
     (z₁ * z₂) ^ k = z₁ ^ k * z₂ ^ k :=
   mul_zpow z₁ z₂ k
 
@@ -1187,7 +1197,8 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
         dsimp
         congr 1
         exact ih { st₁ with tick := st₁.tick + 1 } { st₂ with tick := st₂.tick + 1 }
-          (by omega) hha hai ham had hg hs hd hd_norm hanc (fun h => Nat.lt_succ_of_lt (hidx h))
+          (by dsimp; omega) hha hai ham had hg hs hd hd_norm hanc
+          (fun h => Nat.lt_succ_of_lt (hidx h))
       · have hv' : Complex.normSq v' ≠ 0 := fun hc => hv (hv_zero_iff.mp hc)
         have hr' : cAbs v' = g₀ * cAbs v := by
           unfold cAbs
@@ -1202,9 +1213,8 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
         by_cases ha2 : st₂.hasAnchor = false
         · have ha1 : st₁.hasAnchor = false := hha.trans ha2
           have hs1 : gapStep st₁ v' =
-              (⟨1, 1 / 2, 0⟩, { tick := st₁.tick + 1, hasAnchor := true, anchorIdx := st₁.tick,
-                anchorMag := cAbs v', anchorDir := v' / (cAbs v' : ℂ),
-                g := 0, s := 0, d := 1 }) := by
+              (⟨1, 1 / 2, 0⟩, GapState.mk (st₁.tick + 1) true st₁.tick
+                (cAbs v') (v' / (cAbs v' : ℂ)) 0 0 1) := by
             unfold gapStep; simp only [hv', ha1, ite_false, ite_true]
           have hs2 : gapStep st₂ v =
               (⟨1, 1 / 2, 0⟩, { tick := st₂.tick + 1, hasAnchor := true, anchorIdx := st₂.tick,
@@ -1551,11 +1561,11 @@ lemma unit_circle_exists_root (w : ℂ) (hw : Complex.normSq w = 1) (g : ℕ) (h
   rw [zpow_natCast]
   dsimp [z]
   rw [← Complex.exp_nat_mul]
-  have hg_ne : (g : ℝ) ≠ 0 := by exact_mod_cast hg.ne'
+  have hg_c : (g : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hg.ne'
   have heq : (g : ℂ) * (((Complex.arg w / (g : ℝ) : ℝ) : ℂ) * Complex.I) =
       (Complex.arg w : ℂ) * Complex.I := by
     push_cast
-    field_simp [hg_ne]
+    field_simp [hg_c]
   rw [heq]
   exact hpolar
 
@@ -1757,12 +1767,13 @@ theorem s7_gapcode_completeness (xs ys : List ℂ) (hlen : xs.length = ys.length
             cases k with
             | zero => exact (hxk hx1_eq).elim
             | succ k =>
-              have hzero' : ∀ j (_hj : j < a), rest₁.get ⟨j, by omega⟩ = 0 :=
+              have hzero' : ∀ j (_hj : j < a),
+                  rest₁.get ⟨j, Nat.lt_trans _hj (Nat.succ_lt_succ_iff.mp ha)⟩ = 0 :=
                 fun j _hj => hzero (j + 1) (Nat.succ_lt_succ _hj)
               exact ih_anc a k (Nat.succ_lt_succ_iff.mp ha) (Nat.succ_lt_succ_iff.mp hk)
                 hstep_ha1 hzero' hxa hxk
   have ⟨hs_sup, _, hs_anc⟩ :=
-    hsupport_gen xs ys GapState.init GapState.init hlen rfl rfl (by simp [GapState.init]) heq
+    hsupport_gen xs ys GapState.init GapState.init hlen rfl (by simp [GapState.init]) heq
   refine ⟨hs_sup, ?_, unit_circle_exists_root, ?_⟩
   · intro a k ha hk hzero hxa hxk
     exact hs_anc a k ha hk rfl hzero hxa hxk
@@ -1878,7 +1889,7 @@ lemma unit_pow_chord_le (z w : ℂ) (hz : Complex.normSq z = 1) (hw : Complex.no
       _ = cAbs z * cAbs (z ^ n - w ^ n) + cAbs (z - w) * cAbs (w ^ n) := by
             rw [cAbs_mul, cAbs_mul]
       _ = cAbs (z ^ n - w ^ n) + cAbs (z - w) := by rw [hz1, hw1, one_mul, mul_one]
-      _ ≤ (n : ℝ) * cAbs (z - w) + cAbs (z - w) := add_le_add_right ih _
+      _ ≤ (n : ℝ) * cAbs (z - w) + cAbs (z - w) := by linarith
       _ = ((n + 1 : ℕ) : ℝ) * cAbs (z - w) := by push_cast; ring
 
 lemma unit_zpow_chord_le (z w : ℂ) (hz : Complex.normSq z = 1) (hw : Complex.normSq w = 1)
@@ -1893,7 +1904,7 @@ lemma unit_zpow_chord_le (z w : ℂ) (hz : Complex.normSq z = 1) (hw : Complex.n
     have hinv_diff : cAbs (z⁻¹ - w⁻¹) = cAbs (z - w) := by
       have hz_ne : z ≠ 0 := by intro hc; rw [hc, Complex.normSq_zero] at hz; norm_num at hz
       have hw_ne : w ≠ 0 := by intro hc; rw [hc, Complex.normSq_zero] at hw; norm_num at hw
-      have heq : z⁻¹ - w⁻¹ = (w - z) * (z⁻¹ * w⁻¹) := by field_simp [hz_ne, hw_ne]; ring
+      have heq : z⁻¹ - w⁻¹ = (w - z) * (z⁻¹ * w⁻¹) := by field_simp [hz_ne, hw_ne]
       rw [heq, cAbs_mul, cAbs_mul]
       have h1 : cAbs z⁻¹ = 1 := by unfold cAbs; rw [hz_inv, Real.sqrt_one]
       have h2 : cAbs w⁻¹ = 1 := by unfold cAbs; rw [hw_inv, Real.sqrt_one]
@@ -1972,7 +1983,6 @@ theorem s7_attenuated_forward_stability
       dsimp [cost]
       rw [inv_pow, pow_add]
       field_simp
-      ring
     rw [hreal]
     calc
       (2⁻¹ : ℝ) ^ cost * cAbs (vmHat ^ u * (conj dHat) ^ v - vm ^ u * (conj d) ^ v)
@@ -1988,7 +1998,11 @@ theorem s7_attenuated_forward_stability
         (cHat - (((2⁻¹ : ℝ) ^ cost : ℝ) : ℂ) * (vmHat ^ u * (conj dHat) ^ v)) +
           ((((2⁻¹ : ℝ) ^ cost : ℝ) : ℂ) * (vmHat ^ u * (conj dHat) ^ v) - cExact) := by ring
     rw [hsplit]
-    exact (cAbs_add_le _ _).trans (add_le_add hcOut hatt_err)
+    have htri := cAbs_add_le
+      (cHat - (((2⁻¹ : ℝ) ^ cost : ℝ) : ℂ) * (vmHat ^ u * (conj dHat) ^ v))
+      ((((2⁻¹ : ℝ) ^ cost : ℝ) : ℂ) * (vmHat ^ u * (conj dHat) ^ v) - cExact)
+    dsimp [cost] at htri hatt_err
+    linarith [htri, hcOut, hatt_err]
   have hd_new_err : cAbs (dHat ^ A * vmHat ^ B - d ^ A * vm ^ B) ≤ (2 : ℝ) ^ sNew * (δ + γ) := by
     have hsplit : dHat ^ A * vmHat ^ B - d ^ A * vm ^ B =
         (dHat ^ A - d ^ A) * vmHat ^ B + d ^ A * (vmHat ^ B - vm ^ B) := by ring
@@ -2053,7 +2067,9 @@ theorem s7_sparse_polynomial_degree_lower_bound (a b : ℕ) (ha : 0 < a) (hab : 
     exact Int.dvd_of_dvd_mul_right_of_gcd_one hdvd_prod hgcd_vu
   obtain ⟨t, ht⟩ := hka_dvd
   have hkb_eq : k_b = -(u : ℤ) * t := by
-    have hv_ne : (v : ℤ) ≠ 0 := by exact_mod_cast (by omega : 0 < v)
+    have hv_pos : 0 < v :=
+      Nat.pos_of_ne_zero (fun hv0 => by rw [hv0, zero_mul] at hv_mul; omega)
+    have hv_ne : (v : ℤ) ≠ 0 := by exact_mod_cast hv_pos.ne'
     rw [ht] at hramp_red
     have : (v : ℤ) * ((u : ℤ) * t + k_b) = 0 := by linarith
     have := (mul_eq_zero.mp this).resolve_left hv_ne
@@ -2282,7 +2298,7 @@ lemma hasDerivAt_erlangAntideriv (k : ℕ) (s : ℝ) :
     have hd : HasDerivAt (fun t : ℝ => -Real.exp (-t)) (-((Real.exp (-s)) * (-1))) s :=
       ((Real.hasDerivAt_exp (-s)).comp s (hasDerivAt_neg s)).neg
     convert hd using 1
-    simp; ring
+    simp
   | succ k ih =>
     have hsplit : erlangAntideriv (k + 1) =
         fun t =>
@@ -2293,7 +2309,8 @@ lemma hasDerivAt_erlangAntideriv (k : ℕ) (s : ℝ) :
       ring
     rw [hsplit]
     have hexp_neg : HasDerivAt (fun t : ℝ => Real.exp (-t)) (-Real.exp (-s)) s := by
-      simpa using (Real.hasDerivAt_exp (-s)).comp s (hasDerivAt_neg s)
+      convert (Real.hasDerivAt_exp (-s)).comp s (hasDerivAt_neg s) using 1
+      ring
     have hpow : HasDerivAt (fun t : ℝ => t ^ (k + 1)) (((k + 1 : ℕ) : ℝ) * s ^ k) s := by
       simpa using hasDerivAt_pow (k + 1) s
     have hprod : HasDerivAt (fun t : ℝ => Real.exp (-t) * t ^ (k + 1) / (Nat.factorial (k + 1) : ℝ))
@@ -2410,8 +2427,9 @@ theorem s8_gaussian_normalized_bound_kernel :
           (∫ s in (0 : ℝ)..q, clippedRatio q s * Real.exp (-s)) +
             (∫ s in q..1, clippedRatio q s * Real.exp (-s)) +
             (∫ s in (1 : ℝ)..R, clippedRatio q s * Real.exp (-s)) := by
-      rw [← intervalIntegral.integral_add_adjacent_intervals hint1 hint2,
-        ← intervalIntegral.integral_add_adjacent_intervals hint13 hint3]
+      have h01 := (intervalIntegral.integral_add_adjacent_intervals hint1 hint2).symm
+      have h0R := (intervalIntegral.integral_add_adjacent_intervals hint13 hint3).symm
+      linarith
     have hb1 : ∫ s in (0 : ℝ)..q, clippedRatio q s * Real.exp (-s) ≤ q := by
       have hle : ∀ s ∈ Set.Icc (0 : ℝ) q, clippedRatio q s * Real.exp (-s) ≤ (1 : ℝ) := by
         intro s hs
@@ -2425,13 +2443,14 @@ theorem s8_gaussian_normalized_bound_kernel :
             ≤ ∫ _ in (0 : ℝ)..q, (1 : ℝ) :=
               intervalIntegral.integral_mono_on hq.le hint1
                 (continuous_const.intervalIntegrable 0 q) hle
-        _ = q - 0 := intervalIntegral.integral_one
+        _ = q - 0 := integral_one
         _ = q := sub_zero q
     have hb2 : ∫ s in q..1, clippedRatio q s * Real.exp (-s) ≤ q * Real.log (1 / q) := by
       have hcont_inv : ContinuousOn (fun s : ℝ => q / s) (Set.uIcc q 1) := by
         intro s hs
         have hs_mem : s ∈ Set.Icc q 1 := by rwa [Set.uIcc_of_le hq1] at hs
-        exact (continuousAt_const.div continuousAt_id (by linarith [hs_mem.1])).continuousWithinAt
+        exact (continuousAt_const.div continuousAt_id
+          (lt_of_lt_of_le hq hs_mem.1).ne').continuousWithinAt
       have hle : ∀ s ∈ Set.Icc q 1, clippedRatio q s * Real.exp (-s) ≤ q / s := by
         intro s hs
         have hs_pos : 0 < s := lt_of_lt_of_le hq hs.1
@@ -2446,7 +2465,7 @@ theorem s8_gaussian_normalized_bound_kernel :
               intervalIntegral.integral_mono_on hq1 hint2 hcont_inv.intervalIntegrable hle
         _ = q * ∫ s in q..1, 1 / s := by
               simp only [div_eq_mul_inv, intervalIntegral.integral_const_mul, one_mul]
-        _ = q * Real.log (1 / q) := by rw [intervalIntegral.integral_one_div_of_pos hq zero_lt_one]
+        _ = q * Real.log (1 / q) := by rw [integral_one_div_of_pos hq zero_lt_one]
     have hb3 : ∫ s in (1 : ℝ)..R, clippedRatio q s * Real.exp (-s) ≤ q := by
       have hle : ∀ s ∈ Set.Icc (1 : ℝ) R, clippedRatio q s * Real.exp (-s) ≤ q * Real.exp (-s) := by
         intro s hs
@@ -2459,7 +2478,8 @@ theorem s8_gaussian_normalized_bound_kernel :
       have hint_er : ∫ s in (1 : ℝ)..R, Real.exp (-s) = Real.exp (-1) - Real.exp (-R) := by
         have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
           (fun s _ => (by
-            simpa using ((Real.hasDerivAt_exp (-s)).comp s (hasDerivAt_neg s)).neg :
+            convert ((Real.hasDerivAt_exp (-s)).comp s (hasDerivAt_neg s)).neg using 1
+            ring :
               HasDerivAt (fun t : ℝ => -Real.exp (-t)) (Real.exp (-s)) s))
           (hcont_exp.intervalIntegrable 1 R)
         linarith
@@ -2600,12 +2620,14 @@ theorem s8_rank1_fade_logarithmic_lower_bound :
     have hr_pos : 0 < r := by linarith
     have hden_pos : 0 < 3 * r ^ 2 + a := by nlinarith [mul_pos hr_pos hσ]
     have hden_le : 3 * r ^ 2 + a ≤ 17 * r ^ 2 / 4 := by linarith
+    have h3 : (3 : ℝ) ≠ 0 := by norm_num
     have heq : (r ^ 2 + a) / (3 * r ^ 2 + a) - 1 / 3 = (2 * a) / (3 * (3 * r ^ 2 + a)) := by
-      field_simp [hden_pos.ne']
+      field_simp [hden_pos.ne', h3]
       ring
     rw [heq]
     have hlow : (2 * (r * σ)) / (3 * (17 * r ^ 2 / 4)) ≤ (2 * a) / (3 * (3 * r ^ 2 + a)) :=
-      div_le_div₀ (by positivity) (by linarith) (by positivity) (by linarith)
+      div_le_div₀ (mul_nonneg (by norm_num) (mul_nonneg hr_pos.le hσ.le))
+        (by linarith) (mul_pos (by norm_num) hden_pos) (by linarith)
     have hsimp : (2 * (r * σ)) / (3 * (17 * r ^ 2 / 4)) = (8 / 51 : ℝ) * (σ / r) := by
       field_simp [hr_pos.ne']
       ring
@@ -2640,7 +2662,6 @@ theorem s8_rank1_fade_logarithmic_lower_bound :
       have heq1 :
           2 * Real.exp (-1) * σ ^ 2 * (1 / r) = ((σ / r) ^ 2 * (2 * r)) * Real.exp (-1) := by
         field_simp [hr_pos.ne']
-        ring
       have heq2 : (σ / r) ^ 2 * (2 * r * Real.exp (-r ^ 2)) =
           ((σ / r) ^ 2 * (2 * r)) * Real.exp (-r ^ 2) := by
         ring
@@ -2649,7 +2670,7 @@ theorem s8_rank1_fade_logarithmic_lower_bound :
     calc
       2 * Real.exp (-1) * σ ^ 2 * Real.log (1 / (4 * σ))
           = (2 * Real.exp (-1) * σ ^ 2) * ∫ r in (4 * σ)..1, 1 / r := by
-              rw [intervalIntegral.integral_one_div_of_pos h4σ_pos zero_lt_one]
+              rw [integral_one_div_of_pos h4σ_pos zero_lt_one]
         _ = ∫ r in (4 * σ)..1, 2 * Real.exp (-1) * σ ^ 2 * (1 / r) :=
               (intervalIntegral.integral_const_mul _ _).symm
         _ ≤ ∫ r in (4 * σ)..1, (σ / r) ^ 2 * (2 * r * Real.exp (-r ^ 2)) :=
@@ -2676,7 +2697,6 @@ theorem s8_rank1_fade_logarithmic_lower_bound :
         (fun t => by positivity)
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hcont.intervalIntegrable 0 (1 / σ))]
     simp [one_div]
-    ring
   · intro p_rem Δp p_old p_new hp_old hp_new hrem hΔp hp12 hp24 hp_eq
     have heq : (p_old - p_rem + Δp) / p_new - (p_old - p_rem) / p_old =
         (p_rem * Δp) / (p_old * p_new) := by
@@ -2728,9 +2748,9 @@ theorem s9_invariant_radius_five_thirteenths :
     have h1 : -(R_star ^ 2) + η * (y - y ^ 2) ≤ -(R_star ^ 2) + (5 / 8) * (y - y ^ 2) := by
       nlinarith [mul_le_mul_of_nonneg_right hη hyy]
     have h2 : -(R_star ^ 2) + (5 / 8) * (y - y ^ 2) =
-        -(5 / 8) * (y - R_star) ^ 2 - (5 / 8) * (1 / 13) * (R_star - y) := by
+        -(5 / 8) * (y - R_star) ^ 2 - (5 / 8) * (3 / 13) * (R_star - y) := by
       unfold R_star; ring
-    have h3 : -(5 / 8) * (y - R_star) ^ 2 - (5 / 8) * (1 / 13) * (R_star - y) ≤ 0 := by
+    have h3 : -(5 / 8) * (y - R_star) ^ 2 - (5 / 8) * (3 / 13) * (R_star - y) ≤ 0 := by
       nlinarith [sq_nonneg (y - R_star), sub_nonneg.mpr hyR]
     linarith
   · intro s v z hT hhT hv hz hs
@@ -2781,15 +2801,15 @@ theorem s9_invariant_radius_five_thirteenths :
       linear_combination -(s 0 * (cellKReal v 0 : ℂ) + s 1 * (cellKReal v 1 : ℂ)) * hk_c
     have hstep0 : cellStep s v z hT 0 =
         z * (a : ℂ) * sperp 0 + (z * (b : ℂ) * spar + (d : ℂ) * v) * k 0 := by
-      unfold cellStep rowMat cellA0 matAdd2 matSmul2 idMat2 cellP rowColDot
       dsimp [sperp, spar, k, a, b, d, eta]
+      unfold cellStep rowMat cellA0 matAdd2 matSmul2 idMat2 cellP rowColDot
       simp only [Fin.sum_univ_two, cellK, Complex.conj_ofReal]
       simp
       ring
     have hstep1 : cellStep s v z hT 1 =
         z * (a : ℂ) * sperp 1 + (z * (b : ℂ) * spar + (d : ℂ) * v) * k 1 := by
-      unfold cellStep rowMat cellA0 matAdd2 matSmul2 idMat2 cellP rowColDot
       dsimp [sperp, spar, k, a, b, d, eta]
+      unfold cellStep rowMat cellA0 matAdd2 matSmul2 idMat2 cellP rowColDot
       simp only [Fin.sum_univ_two, cellK, Complex.conj_ofReal]
       simp
       ring
@@ -2813,8 +2833,9 @@ theorem s9_invariant_radius_five_thirteenths :
         rw [← Complex.add_re, hc1, horth, mul_zero, Complex.zero_re]
       have hksq_sum : Complex.normSq (k 0) + Complex.normSq (k 1) = 1 := by
         dsimp [k, cellK]; simp only [Complex.normSq_ofReal, ← sq]; exact hk_sum
-      have hsperp_sum : cSqNorm sperp = Complex.normSq (sperp 0) + Complex.normSq (sperp 1) := by
-        unfold cSqNorm; rw [Fin.sum_univ_two]
+      have hsperp_sum : (∑ i : Fin 2, Complex.normSq (sperp i)) =
+          Complex.normSq (sperp 0) + Complex.normSq (sperp 1) := Fin.sum_univ_two _
+      unfold cSqNorm
       rw [hsperp_sum]
       linear_combination 2 * hcross_re + Complex.normSq w * hksq_sum
     set y : ℝ := cAbs spar
@@ -2913,16 +2934,12 @@ theorem s9_drift_bound_bf16_i32_lt_00509 (E : ℕ → ℝ)
     (508 / 100000 : ℚ) < s9DriftBound 0 ∧
     E 7 + (8 / (C_grid : ℝ)) < 509 / 100000 := by
   have hq_lt : s9DriftBound 0 < 509 / 100000 := by
-    unfold s9DriftBound C_grid D_grid N_horizon
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_zero]
+    simp only [s9DriftBound, C_grid, D_grid, N_horizon, Finset.sum_range_succ,
+      Finset.sum_range_zero]
     norm_num
   have hq_gt : 508 / 100000 < s9DriftBound 0 := by
-    unfold s9DriftBound C_grid D_grid N_horizon
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_zero]
+    simp only [s9DriftBound, C_grid, D_grid, N_horizon, Finset.sum_range_succ,
+      Finset.sum_range_zero]
     norm_num
   have hchi0 : (0 : ℝ) ≤ 317 / 1664 := by norm_num
   set Ssum : ℝ := ∑ k ∈ Finset.range 8, (317 / 1664 : ℝ) ^ k
@@ -2930,17 +2947,19 @@ theorem s9_drift_bound_bf16_i32_lt_00509 (E : ℕ → ℝ)
     dsimp [Ssum]
     rw [Finset.sum_range_succ']
     positivity
-  have hstep_cast : (s9DriftBound 0 : ℝ) - 8 / (C_grid : ℝ) =
-      (((s9DriftBound 0 - 8 / (C_grid : ℚ) : ℚ) : ℝ)) := by push_cast; rfl
   have hSsum_cast : (∑ k ∈ Finset.range 8, ((317 / 1664 : ℚ) : ℝ) ^ k) = Ssum := by
     dsimp [Ssum]; push_cast; rfl
   set c : ℝ := ((s9DriftBound 0 : ℝ) - 8 / (C_grid : ℝ)) / Ssum
-  have hE0' : E 0 ≤ c := by dsimp [c]; rwa [hstep_cast, ← hSsum_cast]
+  have hE0' : E 0 ≤ c := by
+    simpa only [c, hSsum_cast, Rat.cast_sub, Rat.cast_div, Rat.cast_ofNat, Rat.cast_natCast]
+      using hE0
   have hE' : ∀ ℓ : ℕ, E (ℓ + 1) ≤ c + (317 / 1664 : ℝ) * E ℓ := by
-    intro ℓ; dsimp [c]; rw [hstep_cast, ← hSsum_cast]; exact hE ℓ
+    intro ℓ
+    simpa only [c, hSsum_cast, Rat.cast_sub, Rat.cast_div, Rat.cast_ofNat, Rat.cast_natCast]
+      using hE ℓ
   have hunroll := layer_recursion_unroll E c (317 / 1664) hchi0 hE' 7
-  have hsum7 : (∑ k ∈ Finset.range 7, (317 / 1664 : ℝ) ^ k) + (317 / 1664 : ℝ) ^ 7 = Ssum := by
-    dsimp [Ssum]; rw [Finset.sum_range_succ]
+  have hsum7 : (∑ k ∈ Finset.range 7, (317 / 1664 : ℝ) ^ k) + (317 / 1664 : ℝ) ^ 7 = Ssum :=
+    (Finset.sum_range_succ (fun k => (317 / 1664 : ℝ) ^ k) 7).symm
   have hE7_le : E 7 ≤ (s9DriftBound 0 : ℝ) - 8 / (C_grid : ℝ) := by
     have hE0_mul : (317 / 1664 : ℝ) ^ 7 * E 0 ≤ (317 / 1664 : ℝ) ^ 7 * c :=
       mul_le_mul_of_nonneg_left hE0' (pow_nonneg hchi0 7)
@@ -2950,7 +2969,10 @@ theorem s9_drift_bound_bf16_i32_lt_00509 (E : ℕ → ℝ)
       _ = Ssum * c := by rw [← add_mul, hsum7]
       _ = (s9DriftBound 0 : ℝ) - 8 / (C_grid : ℝ) := by
             dsimp [c]; field_simp [hSsum_pos.ne']
-  have hr_lt : (s9DriftBound 0 : ℝ) < 509 / 100000 := by exact_mod_cast hq_lt
+  have hr_lt : (s9DriftBound 0 : ℝ) < 509 / 100000 := by
+    have h := (Rat.cast_lt (K := ℝ)).mpr hq_lt
+    push_cast at h
+    exact h
   refine ⟨hr_lt, hq_gt, ?_⟩
   linarith
 
@@ -2960,18 +2982,18 @@ theorem s9_drift_bound_bf16x4_lt_00527 :
     (s9DriftBound (1 / (2 ^ 36 : ℚ)) : ℝ) < 527 / 100000 ∧
     (526 / 100000 : ℚ) < s9DriftBound (1 / (2 ^ 36 : ℚ)) := by
   have hq_lt : s9DriftBound (1 / (2 ^ 36 : ℚ)) < 527 / 100000 := by
-    unfold s9DriftBound C_grid D_grid N_horizon
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_zero]
+    simp only [s9DriftBound, C_grid, D_grid, N_horizon, Finset.sum_range_succ,
+      Finset.sum_range_zero]
     norm_num
   have hq_gt : 526 / 100000 < s9DriftBound (1 / (2 ^ 36 : ℚ)) := by
-    unfold s9DriftBound C_grid D_grid N_horizon
-    rw [Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_zero]
+    simp only [s9DriftBound, C_grid, D_grid, N_horizon, Finset.sum_range_succ,
+      Finset.sum_range_zero]
     norm_num
-  exact ⟨by exact_mod_cast hq_lt, hq_gt⟩
+  have hr_lt : (s9DriftBound (1 / (2 ^ 36 : ℚ)) : ℝ) < 527 / 100000 := by
+    have h := (Rat.cast_lt (K := ℝ)).mpr hq_lt
+    push_cast at h
+    exact h
+  exact ⟨hr_lt, hq_gt⟩
 
 /-- **Claim S9 (`[Full General]`) — Uncompensated single-word BF16 rounding floor `> 0.275`**:
 In layer 0 with `x_n = r = 1` (`v = 1`), `ω = 0`, `h/T = 1/8192`:
@@ -3031,7 +3053,7 @@ theorem s9_naive_bf16_floor_gt_0275
         0 ≤ sm.1 ∧ sm.1 ≤ 1 / 32 ∧ 0 ≤ sm.2 ∧ sm.2 ≤ 1 / 128 := by
       intro m
       induction m with
-      | zero => simp; constructor <;> norm_num
+      | zero => dsimp; norm_num
       | succ m ih =>
         rw [Function.iterate_succ_apply']
         set s := stepNaive^[m] (0, 0)
@@ -3094,8 +3116,10 @@ theorem s9_naive_bf16_floor_gt_0275
     set sn := stepNaive^[n] (0, 0)
     have hsq : sn.1 ^ 2 + sn.2 ^ 2 ≤ (1 / 32 : ℝ) ^ 2 + (1 / 128 : ℝ) ^ 2 := by
       nlinarith
-    have heq : (1 / 32 : ℝ) ^ 2 + (1 / 128 : ℝ) ^ 2 = (Real.sqrt 17 / 128) ^ 2 := by
+    have h17 : (Real.sqrt 17 / 128) ^ 2 = 17 / 128 ^ 2 := by
       rw [div_pow, Real.sq_sqrt (by norm_num)]
+    have heq : (1 / 32 : ℝ) ^ 2 + (1 / 128 : ℝ) ^ 2 = (Real.sqrt 17 / 128) ^ 2 := by
+      rw [h17]
       norm_num
     rw [heq] at hsq
     exact (Real.sqrt_le_left (by positivity)).mpr hsq
