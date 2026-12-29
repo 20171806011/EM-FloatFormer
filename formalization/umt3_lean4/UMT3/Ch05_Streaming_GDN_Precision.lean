@@ -52,7 +52,6 @@ lemma normSq_diskProj_le_one (z : ℂ) : Complex.normSq (diskProj z) ≤ 1 := by
   unfold diskProj
   by_cases hz : Complex.normSq z ≤ 1
   · simp only [hz, ite_true]
-    exact hz
   · simp only [hz, ite_false]
     have hgt : 1 < Complex.normSq z := lt_of_not_ge hz
     have hpos : 0 < Complex.normSq z := lt_trans zero_lt_one hgt
@@ -173,10 +172,10 @@ noncomputable def cellK (v : ℂ) : Fin 2 → ℂ :=
 lemma vecSqNorm_cellKReal (v : ℂ) : vecSqNorm (cellKReal v) = 1 := by
   unfold vecSqNorm cellKReal
   rw [Fin.sum_univ_two]
-  dsimp
-  have hpos : 0 < 1 + (Complex.normSq v / 4) ^ 2 := by positivity
-  have hsq : (Real.sqrt (1 + (Complex.normSq v / 4) ^ 2)) ^ 2 = 1 + (Complex.normSq v / 4) ^ 2 :=
-    Real.sq_sqrt hpos.le
+  set y : ℝ := Complex.normSq v / 4
+  have hpos : 0 < 1 + y ^ 2 := by positivity
+  have hsq : (Real.sqrt (1 + y ^ 2)) ^ 2 = 1 + y ^ 2 := Real.sq_sqrt hpos.le
+  change (1 / Real.sqrt (1 + y ^ 2)) ^ 2 + (y / Real.sqrt (1 + y ^ 2)) ^ 2 = 1
   rw [div_pow, one_pow, div_pow, hsq]
   field_simp [hpos.ne']
 
@@ -231,29 +230,25 @@ lemma cMatMul_id_right (A : Fin 2 → Fin 2 → ℂ) : cMatMul A idMat2 = A := b
 lemma cMatMul_add_left (A B C : Fin 2 → Fin 2 → ℂ) :
     cMatMul (matAdd2 A B) C = matAdd2 (cMatMul A C) (cMatMul B C) := by
   funext i j
-  unfold cMatMul matAdd2
-  rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
+  simp only [cMatMul, matAdd2, Fin.sum_univ_two]
   ring
 
 lemma cMatMul_add_right (A B C : Fin 2 → Fin 2 → ℂ) :
     cMatMul A (matAdd2 B C) = matAdd2 (cMatMul A B) (cMatMul A C) := by
   funext i j
-  unfold cMatMul matAdd2
-  rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
+  simp only [cMatMul, matAdd2, Fin.sum_univ_two]
   ring
 
 lemma cMatMul_smul_left (c : ℂ) (A B : Fin 2 → Fin 2 → ℂ) :
     cMatMul (matSmul2 c A) B = matSmul2 c (cMatMul A B) := by
   funext i j
-  unfold cMatMul matSmul2
-  rw [Fin.sum_univ_two, Fin.sum_univ_two]
+  simp only [cMatMul, matSmul2, Fin.sum_univ_two]
   ring
 
 lemma cMatMul_smul_right (c : ℂ) (A B : Fin 2 → Fin 2 → ℂ) :
     cMatMul A (matSmul2 c B) = matSmul2 c (cMatMul A B) := by
   funext i j
-  unfold cMatMul matSmul2
-  rw [Fin.sum_univ_two, Fin.sum_univ_two]
+  simp only [cMatMul, matSmul2, Fin.sum_univ_two]
   ring
 
 lemma cMatMul_assoc (A B C : Fin 2 → Fin 2 → ℂ) :
@@ -288,7 +283,7 @@ noncomputable def cellP (v : ℂ) : Fin 2 → Fin 2 → ℂ :=
 lemma matAdj2_cellP (v : ℂ) : matAdj2 (cellP v) = cellP v := by
   funext i j
   unfold matAdj2 cellP cellK
-  simp only [Complex.conj_ofReal]
+  simp only [map_mul, Complex.conj_ofReal]
   ring
 
 /-- Decay matrix `M(v) = I + η(v) P(v)`. -/
@@ -443,11 +438,8 @@ theorem s1_cell_hold_semigroup (s₀ : Fin 2 → ℂ) (v₀ : ℂ) (ω T h₁ h�
     ring
   have hA0_mul : cMatMul (cellA0 v₀ (h₁ / T)) (cellA0 v₀ (h₂ / T)) = cellA0 v₀ ((h₁ + h₂) / T) := by
     unfold cellA0
-    rw [cMatMul_add_left, cMatMul_add_right, cMatMul_add_right,
-      cMatMul_smul_left, cMatMul_smul_right, cMatMul_id_left,
-      cMatMul_smul_left, cMatMul_smul_right, cMatMul_id_right,
-      cMatMul_smul_left, cMatMul_smul_right, cMatMul_id_left,
-      cMatMul_smul_left, cMatMul_smul_right, cellP_mul_cellP]
+    simp only [cMatMul_add_left, cMatMul_add_right, cMatMul_smul_left, cMatMul_smul_right,
+      cMatMul_id_left, cMatMul_id_right, cellP_mul_cellP]
     funext i j
     unfold matAdd2 matSmul2
     have hA_c : (cellA (h₁ / T) : ℂ) * (cellA (h₂ / T) : ℂ) = (cellA ((h₁ + h₂) / T) : ℂ) := by
@@ -516,8 +508,7 @@ theorem s1_cell_hold_semigroup (s₀ : Fin 2 → ℂ) (v₀ : ℂ) (ω T h₁ h�
       z₁ * rowMat (rowMat s₀ (cellA0 v₀ (h₁ / T))) (cellA0 v₀ (h₂ / T)) j +
         (cellD (cellEta v₀) (cellB (h₁ / T) (cellEta v₀)) : ℂ) * v₁ *
           rowMat (fun i => conj (cellK v₀ i)) (cellA0 v₀ (h₂ / T)) j := by
-    unfold rowMat
-    rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
+    simp only [rowMat, Fin.sum_univ_two]
     ring
   rw [hlin, hrow_assoc, hA0_mul, hk_rowA0]
   have hD_c :
@@ -593,16 +584,19 @@ def rowAdd (s₁ s₂ : Fin 2 → ℂ) : Fin 2 → ℂ :=
   fun i => s₁ i + s₂ i
 
 /-- Flatten `Fin 2 → ℂ` to `Fin 4 → ℝ` for inner product / Cauchy-Schwarz. -/
-def rowToReal4 (s : Fin 2 → ℂ) : Fin 4 → ℝ
-  | ⟨0, _⟩ => (s 0).re
-  | ⟨1, _⟩ => (s 0).im
-  | ⟨2, _⟩ => (s 1).re
-  | ⟨3, _⟩ => (s 1).im
+def rowToReal4 (s : Fin 2 → ℂ) (i : Fin 4) : ℝ :=
+  if i = 0 then (s 0).re else if i = 1 then (s 0).im else if i = 2 then (s 1).re else (s 1).im
+
+private lemma rowToReal4_0 (s : Fin 2 → ℂ) : rowToReal4 s 0 = (s 0).re := rfl
+private lemma rowToReal4_1 (s : Fin 2 → ℂ) : rowToReal4 s 1 = (s 0).im := rfl
+private lemma rowToReal4_2 (s : Fin 2 → ℂ) : rowToReal4 s 2 = (s 1).re := rfl
+private lemma rowToReal4_3 (s : Fin 2 → ℂ) : rowToReal4 s 3 = (s 1).im := rfl
 
 lemma vecSqNorm_rowToReal4 (s : Fin 2 → ℂ) : vecSqNorm (rowToReal4 s) = cSqNorm s := by
   unfold vecSqNorm cSqNorm
   rw [Fin.sum_univ_four, Fin.sum_univ_two]
-  simp only [rowToReal4, Complex.normSq_apply]
+  rw [rowToReal4_0, rowToReal4_1, rowToReal4_2, rowToReal4_3]
+  simp only [Complex.normSq_apply]
   ring
 
 lemma cNorm_eq_vecNorm (s : Fin 2 → ℂ) : cNorm s = vecNorm (rowToReal4 s) := by
@@ -611,6 +605,10 @@ lemma cNorm_eq_vecNorm (s : Fin 2 → ℂ) : cNorm s = vecNorm (rowToReal4 s) :=
 
 lemma cAbs_nonneg (z : ℂ) : 0 ≤ cAbs z :=
   Real.sqrt_nonneg _
+
+lemma cAbs_phaseFactor (θ : ℝ) : cAbs (phaseFactor θ) = 1 := by
+  unfold cAbs
+  rw [normSq_phaseFactor, Real.sqrt_one]
 
 lemma cNorm_nonneg (s : Fin 2 → ℂ) : 0 ≤ cNorm s :=
   Real.sqrt_nonneg _
@@ -672,7 +670,10 @@ lemma cNorm_rowAdd_le (x y : Fin 2 → ℂ) : cNorm (rowAdd x y) ≤ cNorm x + c
     rw [← hxy, ← hx, ← hy]
     unfold vecSqNorm dotProd
     rw [Fin.sum_univ_four, Fin.sum_univ_four, Fin.sum_univ_four]
-    simp only [rowToReal4, rowAdd, Complex.add_re, Complex.add_im]
+    rw [rowToReal4_0, rowToReal4_1, rowToReal4_2, rowToReal4_3,
+      rowToReal4_0, rowToReal4_1, rowToReal4_2, rowToReal4_3,
+      rowToReal4_0, rowToReal4_1, rowToReal4_2, rowToReal4_3]
+    simp only [rowAdd, Complex.add_re, Complex.add_im]
     ring
   unfold cNorm
   refine Real.sqrt_le_iff.mpr ⟨add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _), ?_⟩
@@ -744,6 +745,7 @@ lemma one_sub_rpow_le_mul {a η : ℝ} (ha : 0 < a) (hη : 0 ≤ η) :
   have hlin : (η / (1 + η)) • (0 : ℝ) + (1 / (1 + η)) • (1 + η) = 1 := by
     simp only [smul_eq_mul, mul_zero, zero_add]
     field_simp [hpos.ne']
+  dsimp only at hconv
   rw [hlin, Real.rpow_one, Real.rpow_zero] at hconv
   simp only [smul_eq_mul, mul_one] at hconv
   have hmul := mul_le_mul_of_nonneg_left hconv hpos.le
@@ -782,12 +784,12 @@ lemma cellA_lt_one {hT : ℝ} (hhT : 0 < hT) : cellA hT < 1 := by
   rw [Real.exp_lt_one_iff]
   linarith
 
-lemma cellA_sub_cellB_le {hT eta : ℝ} (ha : cellA hT ≤ 1) (hη : 0 ≤ eta) :
+lemma cellA_sub_cellB_le {hT eta : ℝ} (_ha : cellA hT ≤ 1) (hη : 0 ≤ eta) :
     cellA hT - cellB hT eta ≤ eta * (1 - cellA hT) := by
   rw [cellB_eq_cellA_rpow]
   have ha_pos : 0 < cellA hT := Real.exp_pos (-hT)
   have h1 := one_sub_rpow_le_mul ha_pos hη
-  linarith [ha]
+  linarith [_ha]
 
 lemma abs_cellB_sub_le {hT η₁ η₂ : ℝ} (hhT : 0 < hT) (hη₁ : 0 ≤ η₁) (hη₂ : 0 ≤ η₂) :
     |cellB hT η₁ - cellB hT η₂| ≤ (1 - cellA hT) * |η₁ - η₂| := by
@@ -806,13 +808,13 @@ lemma abs_cellB_sub_le {hT η₁ η₂ : ℝ} (hhT : 0 < hT) (hη₁ : 0 ≤ η�
     intro u v hu huv
     rw [cellB_eq_cellA_rpow, cellB_eq_cellA_rpow,
       Real.rpow_def_of_pos ha_pos, Real.rpow_def_of_pos ha_pos]
-    set x : ℝ := (1 + u) * Real.log (cellA hT)
-    set y : ℝ := (1 + v) * Real.log (cellA hT)
-    have hxy : y ≤ x := mul_le_mul_of_nonpos_right (by linarith) hlog_neg
+    set x : ℝ := Real.log (cellA hT) * (1 + u)
+    set y : ℝ := Real.log (cellA hT) * (1 + v)
+    have hxy : y ≤ x := mul_le_mul_of_nonpos_left (by linarith) hlog_neg
     have hdiff : x - y = (v - u) * (-Real.log (cellA hT)) := by dsimp [x, y]; ring
     have hexp_diff : Real.exp x - Real.exp y = Real.exp x * (1 - Real.exp (-(x - y))) := by
-      rw [← Real.exp_add]
-      ring_nf
+      have hexp_sum : x + -(x - y) = y := by ring
+      rw [mul_sub, mul_one, ← Real.exp_add, hexp_sum]
     have h1_sub : 1 - Real.exp (-(x - y)) ≤ x - y := by
       linarith [Real.add_one_le_exp (-(x - y))]
     have hexp_x_le : Real.exp x ≤ cellA hT := by
@@ -839,14 +841,15 @@ lemma abs_cellB_sub_le {hT η₁ η₂ : ℝ} (hhT : 0 < hT) (hη₁ : 0 ≤ η�
       unfold cellB
       rw [sub_nonneg, Real.exp_le_exp]
       nlinarith
-    rw [abs_of_nonneg hpos_diff, abs_of_nonneg (sub_nonneg.mpr hle)]
+    have hle' : η₁ - η₂ ≤ 0 := by linarith
+    rw [abs_of_nonneg hpos_diff, abs_of_nonpos hle', neg_sub]
     exact hordered η₁ η₂ hη₁ hle
   · have hpos_diff : 0 ≤ cellB hT η₂ - cellB hT η₁ := by
       unfold cellB
       rw [sub_nonneg, Real.exp_le_exp]
       nlinarith
-    rw [← abs_neg, neg_sub, abs_of_nonneg hpos_diff, ← abs_neg (η₁ - η₂), neg_sub,
-      abs_of_nonneg (sub_nonneg.mpr hge)]
+    have hle' : cellB hT η₁ - cellB hT η₂ ≤ 0 := by linarith
+    rw [abs_of_nonpos hle', neg_sub, abs_of_nonneg (sub_nonneg.mpr hge)]
     exact hordered η₂ η₁ hη₂ hge
 
 /-- Orthogonal decomposition of `s : Fin 2 → ℂ` along `k = cellK v`. -/
@@ -861,10 +864,10 @@ lemma row_orthogonal_pythagoras (s : Fin 2 → ℂ) (v : ℂ) :
     unfold vecSqNorm at h
     rwa [Fin.sum_univ_two] at h
   unfold cSqNorm sperp spar rowColDot
-  rw [Fin.sum_univ_two, Fin.sum_univ_two]
+  rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
   dsimp [k, cellK]
   simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im,
-    Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, add_zero]
+    Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
   set r₀ : ℝ := cellKReal v 0
   set r₁ : ℝ := cellKReal v 1
   linear_combination
@@ -876,8 +879,7 @@ lemma rowMat_cellA0_sqNorm (s : Fin 2 → ℂ) (v : ℂ) (hT : ℝ) (hhT : 0 < h
   set eta : ℝ := cellEta v
   set b : ℝ := cellB hT eta
   have hη_nonneg : 0 ≤ eta := by
-    unfold cellEta at *
-    dsimp [eta]
+    dsimp [eta, cellEta]
     linarith [Complex.normSq_nonneg v]
   have hb_le_a : b ≤ a := cellB_le_cellA hhT.le hη_nonneg
   have ha_pos : 0 < a := Real.exp_pos (-hT)
@@ -895,12 +897,14 @@ lemma rowMat_cellA0_sqNorm (s : Fin 2 → ℂ) (v : ℂ) (hT : ℝ) (hhT : 0 < h
   have hk_c : (cellKReal v 0 : ℂ) ^ 2 + (cellKReal v 1 : ℂ) ^ 2 = 1 := by exact_mod_cast hk_sum
   have horth : sperp 0 * k 0 + sperp 1 * k 1 = 0 := by
     dsimp [sperp, spar, rowColDot, k, cellK]
+    rw [Fin.sum_univ_two]
     linear_combination -(s 0 * (cellKReal v 0 : ℂ) + s 1 * (cellKReal v 1 : ℂ)) * hk_c
   have hrm0 : rowMat s (cellA0 v hT) 0 = (a : ℂ) * sperp 0 + (b : ℂ) * spar * k 0 := by
     unfold rowMat cellA0 matAdd2 matSmul2 idMat2 cellP
     rw [Fin.sum_univ_two]
     simp only [cellK, Complex.conj_ofReal]
     dsimp [sperp, spar, rowColDot, k, cellK, a, b, eta]
+    rw [Fin.sum_univ_two]
     simp
     ring
   have hrm1 : rowMat s (cellA0 v hT) 1 = (a : ℂ) * sperp 1 + (b : ℂ) * spar * k 1 := by
@@ -908,9 +912,11 @@ lemma rowMat_cellA0_sqNorm (s : Fin 2 → ℂ) (v : ℂ) (hT : ℝ) (hhT : 0 < h
     rw [Fin.sum_univ_two]
     simp only [cellK, Complex.conj_ofReal]
     dsimp [sperp, spar, rowColDot, k, cellK, a, b, eta]
+    rw [Fin.sum_univ_two]
     simp
     ring
-  have hsq_eq : cSqNorm (rowMat s (cellA0 v hT)) = a ^ 2 * cSqNorm sperp + b ^ 2 * Complex.normSq spar := by
+  have hsq_eq :
+      cSqNorm (rowMat s (cellA0 v hT)) = a ^ 2 * cSqNorm sperp + b ^ 2 * Complex.normSq spar := by
     unfold cSqNorm
     rw [Fin.sum_univ_two, hrm0, hrm1]
     set w : ℂ := (b : ℂ) * spar
@@ -928,11 +934,14 @@ lemma rowMat_cellA0_sqNorm (s : Fin 2 → ℂ) (v : ℂ) (hT : ℝ) (hhT : 0 < h
       dsimp [k, cellK]
       simp only [Complex.normSq_ofReal, ← sq]
       exact hk_sum
-    have hsperp_sum : cSqNorm sperp = Complex.normSq (sperp 0) + Complex.normSq (sperp 1) := by
-      unfold cSqNorm; rw [Fin.sum_univ_two]
+    have hsperp_sum :
+        (∑ i : Fin 2, Complex.normSq (sperp i)) =
+          Complex.normSq (sperp 0) + Complex.normSq (sperp 1) :=
+      Fin.sum_univ_two _
     have hw_sq : Complex.normSq w = b ^ 2 * Complex.normSq spar := by
       dsimp [w]
       rw [Complex.normSq_mul, Complex.normSq_ofReal, ← sq]
+    dsimp [cSqNorm]
     rw [hsperp_sum, hw_sq]
     linear_combination 2 * hcross_re + b ^ 2 * Complex.normSq spar * hksq_sum
   rw [hsq_eq, hpyth]
@@ -1020,11 +1029,8 @@ theorem s2_complex_flux_identity (z v : ℂ) (hT : ℝ) (hz : Complex.normSq z =
       matAdd2 (matSmul2 (((cellA hT) ^ 2 : ℝ) : ℂ) (matSub2 idMat2 (cellP v)))
         (matSmul2 (((cellB hT (cellEta v)) ^ 2 : ℝ) : ℂ) (cellP v)) := by
     unfold cellA0
-    rw [cMatMul_add_left, cMatMul_add_right, cMatMul_add_right,
-      cMatMul_smul_left, cMatMul_smul_right, cMatMul_id_left,
-      cMatMul_smul_left, cMatMul_smul_right, cMatMul_id_right,
-      cMatMul_smul_left, cMatMul_smul_right, cMatMul_id_left,
-      cMatMul_smul_left, cMatMul_smul_right, cellP_mul_cellP]
+    simp only [cMatMul_add_left, cMatMul_add_right, cMatMul_smul_left, cMatMul_smul_right,
+      cMatMul_id_left, cMatMul_id_right, cellP_mul_cellP]
     funext i j
     unfold matAdd2 matSub2 matSmul2
     push_cast
@@ -1035,7 +1041,7 @@ theorem s2_complex_flux_identity (z v : ℂ) (hT : ℝ) (hz : Complex.normSq z =
     rw [matAdj2_smul, hadj_A0, cMatMul_smul_left, cMatMul_smul_right]
     funext i j
     unfold matSmul2
-    rw [← mul_assoc, mul_comm (conj z) z, hz_mul, one_mul]
+    rw [← mul_assoc, hz_mul, one_mul]
   rw [hflux_mul, hA0_sq]
   funext i j
   unfold matSub2 matAdd2 matSmul2
@@ -1070,15 +1076,14 @@ theorem s2_complex_flux_telescoping (A : ℕ → Fin 2 → Fin 2 → ℂ) (m : �
         cMatMul (cMatMul P (matSub2 idMat2 X)) Q =
           matSub2 (cMatMul P Q) (cMatMul (cMatMul P X) Q) := by
       intro P X Q
-      funext i j
-      unfold cMatMul matSub2 idMat2
-      rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
-      simp only [Fin.sum_univ_two]
-      ring
+      have hsub : matSub2 idMat2 X = matAdd2 idMat2 (matSmul2 (-1) X) := by
+        funext i j; unfold matSub2 matAdd2 matSmul2; ring
+      rw [hsub, cMatMul_add_right, cMatMul_id_right, cMatMul_smul_right,
+        cMatMul_add_left, cMatMul_smul_left]
+      funext i j; unfold matAdd2 matSub2 matSmul2; ring
     funext i j
     rw [Finset.sum_range_succ]
     have hih := congr_fun (congr_fun ih i) j
-    dsimp at hih
     rw [hih]
     have hterm :
         cMatMul (cMatMul (fluxPrefix A m)
@@ -1149,14 +1154,23 @@ lemma cellK_lipschitz (v₁ v₂ : ℂ) (hv₁ : Complex.normSq v₁ ≤ 1) (hv�
       change (1 / r₁ - 1 / r₂) ^ 2 + (y₁ / r₁ - y₂ / r₂) ^ 2 = 2 - 2 * B / A
       have hr1_ne : r₁ ≠ 0 := by linarith
       have hr2_ne : r₂ ≠ 0 := by linarith
-      have hA_ne : A ≠ 0 := by linarith
-      field_simp [hr1_ne, hr2_ne, hA_ne]
-      have hcalc : (r₂ - r₁) ^ 2 + (y₁ * r₂ - y₂ * r₁) ^ 2 =
-          (1 + y₁ ^ 2) * r₂ ^ 2 + (1 + y₂ ^ 2) * r₁ ^ 2 - 2 * (1 + y₁ * y₂) * (r₁ * r₂) := by
+      have h1 : (1 / r₁ - 1 / r₂) ^ 2 + (y₁ / r₁ - y₂ / r₂) ^ 2 =
+          ((r₂ - r₁) ^ 2 + (y₁ * r₂ - y₂ * r₁) ^ 2) / (r₁ ^ 2 * r₂ ^ 2) := by
+        field_simp [hr1_ne, hr2_ne]
         ring
-      rw [hcalc, hr1_sq, hr2_sq]
-      dsimp [A, B]
-      ring
+      have h2 : (r₂ - r₁) ^ 2 + (y₁ * r₂ - y₂ * r₁) ^ 2 =
+          2 * (r₁ ^ 2 * r₂ ^ 2) - 2 * B * A := by
+        have hcalc : (r₂ - r₁) ^ 2 + (y₁ * r₂ - y₂ * r₁) ^ 2 =
+            (1 + y₁ ^ 2) * r₂ ^ 2 + (1 + y₂ ^ 2) * r₁ ^ 2 -
+              2 * (1 + y₁ * y₂) * (r₁ * r₂) := by ring
+        rw [hcalc, ← hr1_sq, ← hr2_sq]
+        dsimp [A, B]
+        ring
+      have h3 : 2 - 2 * B / A = (2 * (r₁ ^ 2 * r₂ ^ 2) - 2 * B * A) / (r₁ ^ 2 * r₂ ^ 2) := by
+        dsimp [A]
+        field_simp [hr1_ne, hr2_ne]
+        ring
+      rw [h1, h2, h3]
     rw [hsum_eq]
     have hdiv_bound : 2 - 2 * B / A ≤ (y₁ - y₂) ^ 2 := by
       have hAB_pos : 0 < A * (A + B) := by nlinarith
@@ -1176,6 +1190,275 @@ lemma cellK_lipschitz (v₁ v₂ : ℂ) (hv₁ : Complex.normSq v₁ ≤ 1) (hv�
     _ = |y₁ - y₂| := Real.sqrt_sq_eq_abs _
     _ ≤ (1 / 2) * cAbs (v₁ - v₂) := hy_diff
 
+private lemma cellEta_lipschitz (v₁ v₂ : ℂ) (hv₁ : Complex.normSq v₁ ≤ 1)
+    (hv₂ : Complex.normSq v₂ ≤ 1) :
+    |cellEta v₁ - cellEta v₂| ≤ (1 / 4) * cAbs (v₁ - v₂) := by
+  have hv1_abs : cAbs v₁ ≤ 1 := by
+    unfold cAbs; exact (Real.sqrt_le_left zero_le_one).mpr (by simpa using hv₁)
+  have hv2_abs : cAbs v₂ ≤ 1 := by
+    unfold cAbs; exact (Real.sqrt_le_left zero_le_one).mpr (by simpa using hv₂)
+  have hv1_sq : Complex.normSq v₁ = (cAbs v₁) ^ 2 := by
+    unfold cAbs; exact (Real.sq_sqrt (Complex.normSq_nonneg v₁)).symm
+  have hv2_sq : Complex.normSq v₂ = (cAbs v₂) ^ 2 := by
+    unfold cAbs; exact (Real.sq_sqrt (Complex.normSq_nonneg v₂)).symm
+  unfold cellEta
+  have heq : 1 / 2 + Complex.normSq v₁ / 8 - (1 / 2 + Complex.normSq v₂ / 8) =
+      ((cAbs v₁ - cAbs v₂) * (cAbs v₁ + cAbs v₂)) / 8 := by
+    rw [hv1_sq, hv2_sq]; ring
+  rw [heq, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 8), abs_mul]
+  have hsum : |cAbs v₁ + cAbs v₂| ≤ 2 := by
+    rw [abs_of_nonneg (add_nonneg (cAbs_nonneg v₁) (cAbs_nonneg v₂))]; linarith
+  have hsub := abs_cAbs_sub_le v₁ v₂
+  nlinarith [abs_nonneg (cAbs v₁ - cAbs v₂), abs_nonneg (cAbs v₁ + cAbs v₂)]
+
+private lemma cellD_lipschitz {hT : ℝ} (hhT : 0 < hT) (v₁ v₂ : ℂ)
+    (hv₁ : Complex.normSq v₁ ≤ 1) (hv₂ : Complex.normSq v₂ ≤ 1) :
+    |cellD (cellEta v₁) (cellB hT (cellEta v₁)) - cellD (cellEta v₂) (cellB hT (cellEta v₂))| ≤
+      (1 / 2) * (1 - cellA hT) * cAbs (v₁ - v₂) := by
+  set a : ℝ := cellA hT
+  set η₁ : ℝ := cellEta v₁
+  set η₂ : ℝ := cellEta v₂
+  set b₁ : ℝ := cellB hT η₁
+  set b₂ : ℝ := cellB hT η₂
+  have ha_pos : 0 < a := Real.exp_pos (-hT)
+  have ha_le : a ≤ 1 := (cellA_lt_one hhT).le
+  have h1a_nonneg : 0 ≤ 1 - a := sub_nonneg.mpr ha_le
+  have hη₁ := cellEta_bounds hv₁
+  have hη₂ := cellEta_bounds hv₂
+  have hη_diff := cellEta_lipschitz v₁ v₂ hv₁ hv₂
+  have hv_diff_nonneg : 0 ≤ cAbs (v₁ - v₂) := cAbs_nonneg _
+  have hb1_le : b₁ ≤ 1 := (cellB_le_cellA hhT.le (by linarith [hη₁.1])).trans ha_le
+  have h1b1_le : 1 - b₁ ≤ (13 / 8) * (1 - a) := by
+    have hpow := one_sub_rpow_le_mul ha_pos (by linarith [hη₁.1] : 0 ≤ η₁)
+    dsimp [b₁]
+    rw [cellB_eq_cellA_rpow]
+    nlinarith [hη₁.2]
+  have h1b1_nonneg : 0 ≤ 1 - b₁ := sub_nonneg.mpr hb1_le
+  have hb_diff : |b₁ - b₂| ≤ (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by
+    have h1 := abs_cellB_sub_le hhT (by linarith [hη₁.1]) (by linarith [hη₂.1])
+    calc
+      |b₁ - b₂| ≤ (1 - a) * |η₁ - η₂| := h1
+      _ ≤ (1 - a) * ((1 / 4) * cAbs (v₁ - v₂)) := mul_le_mul_of_nonneg_left hη_diff h1a_nonneg
+      _ = (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by ring
+  have heq : cellD η₁ b₁ - cellD η₂ b₂ =
+      ((η₁ - η₂) / ((1 + η₁) * (1 + η₂))) * (1 - b₁) + (η₂ / (1 + η₂)) * (b₂ - b₁) := by
+    unfold cellD
+    have h11 : 1 + η₁ ≠ 0 := by linarith [hη₁.1]
+    have h12 : 1 + η₂ ≠ 0 := by linarith [hη₂.1]
+    field_simp [h11, h12]
+    ring
+  have hden_pos : 0 < (1 + η₁) * (1 + η₂) := by nlinarith [hη₁.1, hη₂.1]
+  have hden_ge : (9 / 4 : ℝ) ≤ (1 + η₁) * (1 + η₂) := by nlinarith [hη₁.1, hη₂.1]
+  have hf1 : |η₁ - η₂| / ((1 + η₁) * (1 + η₂)) ≤ (1 / 9) * cAbs (v₁ - v₂) := by
+    rw [div_le_iff₀ hden_pos]
+    nlinarith [hη_diff, hden_ge]
+  have hf2 : η₂ / (1 + η₂) ≤ 5 / 13 := by
+    rw [div_le_iff₀ (by linarith [hη₂.1])]
+    linarith [hη₂.2]
+  have hf2_nonneg : 0 ≤ η₂ / (1 + η₂) := div_nonneg (by linarith [hη₂.1]) (by linarith [hη₂.1])
+  rw [heq]
+  calc
+    |((η₁ - η₂) / ((1 + η₁) * (1 + η₂))) * (1 - b₁) + (η₂ / (1 + η₂)) * (b₂ - b₁)|
+        ≤ |((η₁ - η₂) / ((1 + η₁) * (1 + η₂))) * (1 - b₁)| +
+            |(η₂ / (1 + η₂)) * (b₂ - b₁)| := abs_add_le _ _
+    _ = (|η₁ - η₂| / ((1 + η₁) * (1 + η₂))) * (1 - b₁) + (η₂ / (1 + η₂)) * |b₁ - b₂| := by
+          rw [abs_mul, abs_mul, abs_div, abs_of_pos hden_pos,
+            abs_of_nonneg h1b1_nonneg, abs_of_nonneg hf2_nonneg, ← abs_neg (b₂ - b₁), neg_sub]
+    _ ≤ ((1 / 9) * cAbs (v₁ - v₂)) * ((13 / 8) * (1 - a)) +
+          (5 / 13) * ((1 / 4) * (1 - a) * cAbs (v₁ - v₂)) := by
+          have hA := mul_le_mul hf1 h1b1_le h1b1_nonneg (by positivity)
+          have hB := mul_le_mul hf2 hb_diff (abs_nonneg _) (by norm_num)
+          linarith
+    _ = (13 / 72 + 5 / 52) * (1 - a) * cAbs (v₁ - v₂) := by ring
+    _ ≤ (1 / 2) * (1 - a) * cAbs (v₁ - v₂) := by
+          nlinarith [mul_nonneg h1a_nonneg hv_diff_nonneg]
+
+private lemma s2_termOp_bound (s₁ : Fin 2 → ℂ) (v₁ v₂ z : ℂ) (hT : ℝ)
+    (hhT : 0 < hT) (hv₁ : Complex.normSq v₁ ≤ 1) (hv₂ : Complex.normSq v₂ ≤ 1)
+    (hs₁ : cSqNorm s₁ ≤ 1) (hz : Complex.normSq z = 1) :
+    cNorm (fun j => z * (rowMat s₁ (cellA0 v₁ hT) j - rowMat s₁ (cellA0 v₂ hT) j)) ≤
+      (7 / 8) * (1 - cellA hT) * cAbs (v₁ - v₂) := by
+  set a : ℝ := cellA hT
+  set η₁ : ℝ := cellEta v₁
+  set η₂ : ℝ := cellEta v₂
+  set b₁ : ℝ := cellB hT η₁
+  set b₂ : ℝ := cellB hT η₂
+  set k₁ : Fin 2 → ℂ := cellK v₁
+  set k₂ : Fin 2 → ℂ := cellK v₂
+  have ha_le : a ≤ 1 := (cellA_lt_one hhT).le
+  have h1a_nonneg : 0 ≤ 1 - a := sub_nonneg.mpr ha_le
+  have hη₁ := cellEta_bounds hv₁
+  have hη₂ := cellEta_bounds hv₂
+  have hz1 : cAbs z = 1 := by unfold cAbs; rw [hz, Real.sqrt_one]
+  have hs1_norm : cNorm s₁ ≤ 1 := by
+    unfold cNorm; exact (Real.sqrt_le_left zero_le_one).mpr (by simpa using hs₁)
+  have hk1_norm : cNorm k₁ = 1 := by unfold cNorm; rw [cSqNorm_cellK, Real.sqrt_one]
+  have hk2_norm : cNorm k₂ = 1 := by unfold cNorm; rw [cSqNorm_cellK, Real.sqrt_one]
+  have hη_diff := cellEta_lipschitz v₁ v₂ hv₁ hv₂
+  have hk_diff : cNorm (rowSub k₁ k₂) ≤ (1 / 2) * cAbs (v₁ - v₂) :=
+    cellK_lipschitz v₁ v₂ hv₁ hv₂
+  have hOp_eq : (fun j => z * (rowMat s₁ (cellA0 v₁ hT) j - rowMat s₁ (cellA0 v₂ hT) j)) =
+      fun j => z * (((b₁ - b₂ : ℝ) : ℂ) * rowColDot s₁ k₁ * conj (k₁ j) +
+        ((b₂ - a : ℝ) : ℂ) * (rowColDot s₁ k₁ * conj (k₁ j - k₂ j) +
+          rowColDot s₁ (rowSub k₁ k₂) * conj (k₂ j))) := by
+    funext j
+    congr 1
+    unfold rowMat cellA0 matAdd2 matSmul2 idMat2 cellP rowColDot rowSub
+    simp only [Fin.sum_univ_two, map_sub, Complex.ofReal_sub]
+    dsimp [a, b₁, b₂, η₁, η₂, k₁, k₂]
+    fin_cases j <;> simp <;> ring
+  rw [hOp_eq, cNorm_smul_row, hz1, one_mul]
+  let t1 : Fin 2 → ℂ := fun j => (((b₁ - b₂ : ℝ) : ℂ) * rowColDot s₁ k₁) * conj (k₁ j)
+  let t2a : Fin 2 → ℂ :=
+    fun j => (((b₂ - a : ℝ) : ℂ) * rowColDot s₁ k₁) * conj (rowSub k₁ k₂ j)
+  let t2b : Fin 2 → ℂ :=
+    fun j => (((b₂ - a : ℝ) : ℂ) * rowColDot s₁ (rowSub k₁ k₂)) * conj (k₂ j)
+  have hsplit : (fun j => ((b₁ - b₂ : ℝ) : ℂ) * rowColDot s₁ k₁ * conj (k₁ j) +
+      ((b₂ - a : ℝ) : ℂ) * (rowColDot s₁ k₁ * conj (k₁ j - k₂ j) +
+        rowColDot s₁ (rowSub k₁ k₂) * conj (k₂ j))) =
+      rowAdd t1 (rowAdd t2a t2b) := by
+    funext j; dsimp [rowAdd, t1, t2a, t2b, rowSub]; ring
+  have hs1k1 : cAbs (rowColDot s₁ k₁) ≤ 1 := by
+    calc
+      cAbs (rowColDot s₁ k₁) ≤ cNorm s₁ * cNorm k₁ := cAbs_rowColDot_le s₁ k₁
+      _ ≤ 1 * 1 := mul_le_mul hs1_norm hk1_norm.le (cNorm_nonneg k₁) zero_le_one
+      _ = 1 := one_mul 1
+  have hs1dk : cAbs (rowColDot s₁ (rowSub k₁ k₂)) ≤ (1 / 2) * cAbs (v₁ - v₂) := by
+    calc
+      cAbs (rowColDot s₁ (rowSub k₁ k₂))
+          ≤ cNorm s₁ * cNorm (rowSub k₁ k₂) := cAbs_rowColDot_le s₁ (rowSub k₁ k₂)
+      _ ≤ 1 * ((1 / 2) * cAbs (v₁ - v₂)) :=
+            mul_le_mul hs1_norm hk_diff (cNorm_nonneg _) zero_le_one
+      _ = (1 / 2) * cAbs (v₁ - v₂) := one_mul _
+  have hb_diff : |b₁ - b₂| ≤ (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by
+    have h1 := abs_cellB_sub_le hhT (by linarith [hη₁.1]) (by linarith [hη₂.1])
+    calc
+      |b₁ - b₂| ≤ (1 - a) * |η₁ - η₂| := h1
+      _ ≤ (1 - a) * ((1 / 4) * cAbs (v₁ - v₂)) := mul_le_mul_of_nonneg_left hη_diff h1a_nonneg
+      _ = (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by ring
+  have hba_abs : |b₂ - a| ≤ (5 / 8) * (1 - a) := by
+    have hba_le : b₂ ≤ a := cellB_le_cellA hhT.le (by linarith [hη₂.1])
+    have hab_le : a - b₂ ≤ η₂ * (1 - a) := cellA_sub_cellB_le ha_le (by linarith [hη₂.1])
+    rw [← abs_neg, neg_sub, abs_of_nonneg (sub_nonneg.mpr hba_le)]
+    nlinarith [hη₂.2]
+  have ht1 : cNorm t1 ≤ (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by
+    dsimp [t1]
+    rw [cNorm_smul_row, cNorm_conj, hk1_norm, mul_one, cAbs_mul]
+    have hreal : cAbs ((b₁ - b₂ : ℝ) : ℂ) = |b₁ - b₂| := by
+      unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq_eq_abs]
+    rw [hreal]
+    calc
+      |b₁ - b₂| * cAbs (rowColDot s₁ k₁)
+          ≤ ((1 / 4) * (1 - a) * cAbs (v₁ - v₂)) * 1 :=
+            mul_le_mul hb_diff hs1k1 (cAbs_nonneg _) (by positivity)
+      _ = (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := mul_one _
+  have ht2a : cNorm t2a ≤ (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by
+    dsimp [t2a]
+    rw [cNorm_smul_row, cNorm_conj, cAbs_mul]
+    have hreal : cAbs ((b₂ - a : ℝ) : ℂ) = |b₂ - a| := by
+      unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq_eq_abs]
+    rw [hreal]
+    have hprod : |b₂ - a| * cAbs (rowColDot s₁ k₁) ≤ (5 / 8) * (1 - a) := by
+      calc
+        |b₂ - a| * cAbs (rowColDot s₁ k₁) ≤ ((5 / 8) * (1 - a)) * 1 :=
+          mul_le_mul hba_abs hs1k1 (cAbs_nonneg _) (by positivity)
+        _ = (5 / 8) * (1 - a) := mul_one _
+    calc
+      |b₂ - a| * cAbs (rowColDot s₁ k₁) * cNorm (rowSub k₁ k₂)
+          ≤ ((5 / 8) * (1 - a)) * ((1 / 2) * cAbs (v₁ - v₂)) :=
+            mul_le_mul hprod hk_diff (cNorm_nonneg _) (by positivity)
+      _ = (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by ring
+  have ht2b : cNorm t2b ≤ (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by
+    dsimp [t2b]
+    rw [cNorm_smul_row, cNorm_conj, hk2_norm, mul_one, cAbs_mul]
+    have hreal : cAbs ((b₂ - a : ℝ) : ℂ) = |b₂ - a| := by
+      unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq_eq_abs]
+    rw [hreal]
+    calc
+      |b₂ - a| * cAbs (rowColDot s₁ (rowSub k₁ k₂))
+          ≤ ((5 / 8) * (1 - a)) * ((1 / 2) * cAbs (v₁ - v₂)) :=
+            mul_le_mul hba_abs hs1dk (cAbs_nonneg _) (by positivity)
+      _ = (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by ring
+  rw [hsplit]
+  linarith [cNorm_rowAdd_le t1 (rowAdd t2a t2b), cNorm_rowAdd_le t2a t2b, ht1, ht2a, ht2b]
+
+private lemma s2_termDrv_bound (v₁ v₂ : ℂ) (hT : ℝ)
+    (hhT : 0 < hT) (hv₁ : Complex.normSq v₁ ≤ 1) (hv₂ : Complex.normSq v₂ ≤ 1) :
+    cNorm (fun j => (cellD (cellEta v₁) (cellB hT (cellEta v₁)) : ℂ) * v₁ * conj (cellK v₁ j) -
+      (cellD (cellEta v₂) (cellB hT (cellEta v₂)) : ℂ) * v₂ * conj (cellK v₂ j)) ≤
+      (23 / 16) * (1 - cellA hT) * cAbs (v₁ - v₂) := by
+  set a : ℝ := cellA hT
+  set η₂ : ℝ := cellEta v₂
+  set b₂ : ℝ := cellB hT η₂
+  set d₁ : ℝ := cellD (cellEta v₁) (cellB hT (cellEta v₁))
+  set d₂ : ℝ := cellD η₂ b₂
+  set k₁ : Fin 2 → ℂ := cellK v₁
+  set k₂ : Fin 2 → ℂ := cellK v₂
+  have ha_le : a ≤ 1 := (cellA_lt_one hhT).le
+  have hη₂ := cellEta_bounds hv₂
+  have hk1_norm : cNorm k₁ = 1 := by unfold cNorm; rw [cSqNorm_cellK, Real.sqrt_one]
+  have hv1_abs : cAbs v₁ ≤ 1 := by
+    unfold cAbs; exact (Real.sqrt_le_left zero_le_one).mpr (by simpa using hv₁)
+  have hv2_abs : cAbs v₂ ≤ 1 := by
+    unfold cAbs; exact (Real.sqrt_le_left zero_le_one).mpr (by simpa using hv₂)
+  have hv_diff_nonneg : 0 ≤ cAbs (v₁ - v₂) := cAbs_nonneg _
+  have hk_diff : cNorm (rowSub k₁ k₂) ≤ (1 / 2) * cAbs (v₁ - v₂) :=
+    cellK_lipschitz v₁ v₂ hv₁ hv₂
+  have hd_diff := cellD_lipschitz hhT v₁ v₂ hv₁ hv₂
+  have hd2_nonneg : 0 ≤ d₂ := by
+    dsimp [d₂, cellD]
+    have hb2_le : b₂ ≤ 1 := (cellB_le_cellA hhT.le (by linarith [hη₂.1])).trans ha_le
+    have h1 : 0 < 1 + η₂ := by linarith [hη₂.1]
+    exact div_nonneg (mul_nonneg (by linarith [hη₂.1]) (sub_nonneg.mpr hb2_le)) h1.le
+  have hd2_le : d₂ ≤ (5 / 8) * (1 - a) := by
+    have h1 := cellD_le_eta_one_sub_a (hT := hT) (eta := η₂) (by linarith [hη₂.1])
+    nlinarith [hη₂.2, show (0 : ℝ) ≤ 1 - a from sub_nonneg.mpr ha_le]
+  let u1 : Fin 2 → ℂ := fun j => (((d₁ - d₂ : ℝ) : ℂ) * v₁) * conj (k₁ j)
+  let u2 : Fin 2 → ℂ := fun j => ((d₂ : ℂ) * (v₁ - v₂)) * conj (k₁ j)
+  let u3 : Fin 2 → ℂ := fun j => ((d₂ : ℂ) * v₂) * conj (rowSub k₁ k₂ j)
+  have hsplit : (fun j => (d₁ : ℂ) * v₁ * conj (k₁ j) - (d₂ : ℂ) * v₂ * conj (k₂ j)) =
+      rowAdd u1 (rowAdd u2 u3) := by
+    funext j
+    dsimp [rowAdd, u1, u2, u3, rowSub]
+    rw [map_sub]
+    push_cast
+    ring
+  have hu1 : cNorm u1 ≤ (1 / 2) * (1 - a) * cAbs (v₁ - v₂) := by
+    dsimp [u1]
+    rw [cNorm_smul_row, cNorm_conj, hk1_norm, mul_one, cAbs_mul]
+    have hreal : cAbs ((d₁ - d₂ : ℝ) : ℂ) = |d₁ - d₂| := by
+      unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq_eq_abs]
+    rw [hreal]
+    calc
+      |d₁ - d₂| * cAbs v₁ ≤ ((1 / 2) * (1 - a) * cAbs (v₁ - v₂)) * 1 :=
+        mul_le_mul hd_diff hv1_abs (cAbs_nonneg _) (by positivity)
+      _ = (1 / 2) * (1 - a) * cAbs (v₁ - v₂) := mul_one _
+  have hu2 : cNorm u2 ≤ (5 / 8) * (1 - a) * cAbs (v₁ - v₂) := by
+    dsimp [u2]
+    rw [cNorm_smul_row, cNorm_conj, hk1_norm, mul_one, cAbs_mul]
+    have hreal : cAbs (d₂ : ℂ) = d₂ := by
+      unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq hd2_nonneg]
+    rw [hreal]
+    exact mul_le_mul_of_nonneg_right hd2_le hv_diff_nonneg
+  have hu3 : cNorm u3 ≤ (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by
+    dsimp [u3]
+    rw [cNorm_smul_row, cNorm_conj, cAbs_mul]
+    have hreal : cAbs (d₂ : ℂ) = d₂ := by
+      unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq hd2_nonneg]
+    have hdv2 : d₂ * cAbs v₂ ≤ (5 / 8) * (1 - a) := by
+      calc
+        d₂ * cAbs v₂ ≤ ((5 / 8) * (1 - a)) * 1 :=
+          mul_le_mul hd2_le hv2_abs (cAbs_nonneg _) (by positivity)
+        _ = (5 / 8) * (1 - a) := mul_one _
+    rw [hreal]
+    calc
+      d₂ * cAbs v₂ * cNorm (rowSub k₁ k₂)
+          ≤ ((5 / 8) * (1 - a)) * ((1 / 2) * cAbs (v₁ - v₂)) :=
+            mul_le_mul hdv2 hk_diff (cNorm_nonneg _) (by positivity)
+      _ = (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by ring
+  rw [hsplit]
+  linarith [cNorm_rowAdd_le u1 (rowAdd u2 u3), cNorm_rowAdd_le u2 u3, hu1, hu2, hu3]
+
 /-- **Claim S2 (`[Full General]`) — Single-step discrete Lipschitz inequality (16)**:
 For `0 < hT`, `|v₁| ≤ 1`, `|v₂| ≤ 1`, `‖s₁‖ ≤ 1`, `|z| = 1`, we have
 `‖S₁⁺ - S₂⁺‖ ≤ a ‖S₁⁻ - S₂⁻‖ + 3 (1 - a) |v₁ - v₂|`. -/
@@ -1185,56 +1468,20 @@ theorem s2_single_step_lipschitz (s₁ s₂ : Fin 2 → ℂ) (v₁ v₂ z : ℂ)
     cNorm (rowSub (cellStep s₁ v₁ z hT) (cellStep s₂ v₂ z hT)) ≤
       cellA hT * cNorm (rowSub s₁ s₂) + 3 * (1 - cellA hT) * cAbs (v₁ - v₂) := by
   set a : ℝ := cellA hT
-  set η₁ : ℝ := cellEta v₁
-  set η₂ : ℝ := cellEta v₂
-  set b₁ : ℝ := cellB hT η₁
-  set b₂ : ℝ := cellB hT η₂
-  set d₁ : ℝ := cellD η₁ b₁
-  set d₂ : ℝ := cellD η₂ b₂
-  set k₁ : Fin 2 → ℂ := cellK v₁
-  set k₂ : Fin 2 → ℂ := cellK v₂
   have ha_pos : 0 < a := Real.exp_pos (-hT)
   have ha_le : a ≤ 1 := (cellA_lt_one hhT).le
   have h1a_nonneg : 0 ≤ 1 - a := sub_nonneg.mpr ha_le
-  have hη₁ : 1 / 2 ≤ η₁ ∧ η₁ ≤ 5 / 8 := cellEta_bounds hv₁
-  have hη₂ : 1 / 2 ≤ η₂ ∧ η₂ ≤ 5 / 8 := cellEta_bounds hv₂
   have hz1 : cAbs z = 1 := by unfold cAbs; rw [hz, Real.sqrt_one]
-  have hs1_norm : cNorm s₁ ≤ 1 := by
-    unfold cNorm; exact (Real.sqrt_le_left zero_le_one).mpr (by simpa using hs₁)
-  have hk1_norm : cNorm k₁ = 1 := by unfold cNorm; rw [cSqNorm_cellK, Real.sqrt_one]
-  have hk2_norm : cNorm k₂ = 1 := by unfold cNorm; rw [cSqNorm_cellK, Real.sqrt_one]
-  have hv1_abs : cAbs v₁ ≤ 1 := by
-    unfold cAbs; exact (Real.sqrt_le_left zero_le_one).mpr (by simpa using hv₁)
-  have hv_diff_nonneg : 0 ≤ cAbs (v₁ - v₂) := cAbs_nonneg _
-  have hη_diff : |η₁ - η₂| ≤ (1 / 4) * cAbs (v₁ - v₂) := by
-    have hv1_sq : Complex.normSq v₁ = (cAbs v₁) ^ 2 := by
-      unfold cAbs; exact (Real.sq_sqrt (Complex.normSq_nonneg v₁)).symm
-    have hv2_sq : Complex.normSq v₂ = (cAbs v₂) ^ 2 := by
-      unfold cAbs; exact (Real.sq_sqrt (Complex.normSq_nonneg v₂)).symm
-    have hv2_abs : cAbs v₂ ≤ 1 := by
-      unfold cAbs; exact (Real.sqrt_le_left zero_le_one).mpr (by simpa using hv₂)
-    dsimp [η₁, η₂, cellEta]
-    have heq : 1 / 2 + Complex.normSq v₁ / 8 - (1 / 2 + Complex.normSq v₂ / 8) =
-        ((cAbs v₁ - cAbs v₂) * (cAbs v₁ + cAbs v₂)) / 8 := by
-      rw [hv1_sq, hv2_sq]; ring
-    rw [heq, abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 8), abs_mul]
-    have hsum : |cAbs v₁ + cAbs v₂| ≤ 2 := by
-      rw [abs_of_nonneg (add_nonneg (cAbs_nonneg v₁) (cAbs_nonneg v₂))]; linarith
-    have hsub := abs_cAbs_sub_le v₁ v₂
-    nlinarith [abs_nonneg (cAbs v₁ - cAbs v₂), abs_nonneg (cAbs v₁ + cAbs v₂)]
-  have hk_diff : cNorm (rowSub k₁ k₂) ≤ (1 / 2) * cAbs (v₁ - v₂) :=
-    cellK_lipschitz v₁ v₂ hv₁ hv₂
   let termLin : Fin 2 → ℂ := fun j => z * rowMat (rowSub s₁ s₂) (cellA0 v₂ hT) j
   let termOp : Fin 2 → ℂ := fun j =>
     z * (rowMat s₁ (cellA0 v₁ hT) j - rowMat s₁ (cellA0 v₂ hT) j)
   let termDrv : Fin 2 → ℂ := fun j =>
-    (d₁ : ℂ) * v₁ * conj (k₁ j) - (d₂ : ℂ) * v₂ * conj (k₂ j)
+    (cellD (cellEta v₁) (cellB hT (cellEta v₁)) : ℂ) * v₁ * conj (cellK v₁ j) -
+      (cellD (cellEta v₂) (cellB hT (cellEta v₂)) : ℂ) * v₂ * conj (cellK v₂ j)
   have hdecomp : rowSub (cellStep s₁ v₁ z hT) (cellStep s₂ v₂ z hT) =
       rowAdd termLin (rowAdd termOp termDrv) := by
     funext j
-    unfold rowSub rowAdd cellStep termLin termOp termDrv rowMat
-    rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
-    dsimp [d₁, d₂, b₁, b₂, η₁, η₂, k₁, k₂]
+    simp only [rowSub, rowAdd, cellStep, termLin, termOp, termDrv, rowMat, Fin.sum_univ_two]
     ring
   have hlin_bound : cNorm termLin ≤ a * cNorm (rowSub s₁ s₂) := by
     dsimp [termLin]
@@ -1242,203 +1489,14 @@ theorem s2_single_step_lipschitz (s₁ s₂ : Fin 2 → ℂ) (v₁ v₂ z : ℂ)
     unfold cNorm
     exact (Real.sqrt_le_sqrt (rowMat_cellA0_sqNorm (rowSub s₁ s₂) v₂ hT hhT)).trans_eq
       (by rw [Real.sqrt_mul (sq_nonneg a), Real.sqrt_sq ha_pos.le])
-  have hOp_eq : termOp = fun j =>
-      z * (((b₁ - b₂ : ℝ) : ℂ) * rowColDot s₁ k₁ * conj (k₁ j) +
-        ((b₂ - a : ℝ) : ℂ) * (rowColDot s₁ k₁ * conj (k₁ j - k₂ j) +
-          rowColDot s₁ (rowSub k₁ k₂) * conj (k₂ j))) := by
-    funext j
-    dsimp [termOp]
-    congr 1
-    unfold rowMat cellA0 matAdd2 matSmul2 idMat2 cellP rowColDot rowSub
-    rw [Fin.sum_univ_two, Fin.sum_univ_two]
-    dsimp [a, b₁, b₂, η₁, η₂, k₁, k₂]
-    simp only [map_sub, Complex.ofReal_sub]
-    fin_cases j <;> simp <;> ring
-  have hOp_bound : cNorm termOp ≤ (7 / 8) * (1 - a) * cAbs (v₁ - v₂) := by
-    rw [hOp_eq, cNorm_smul_row, hz1, one_mul]
-    set t1 : Fin 2 → ℂ := fun j => ((b₁ - b₂ : ℝ) : ℂ) * rowColDot s₁ k₁ * conj (k₁ j)
-    set t2a : Fin 2 → ℂ := fun j => ((b₂ - a : ℝ) : ℂ) * rowColDot s₁ k₁ * conj (k₁ j - k₂ j)
-    set t2b : Fin 2 → ℂ := fun j => ((b₂ - a : ℝ) : ℂ) * rowColDot s₁ (rowSub k₁ k₂) * conj (k₂ j)
-    have hsplit : (fun j => ((b₁ - b₂ : ℝ) : ℂ) * rowColDot s₁ k₁ * conj (k₁ j) +
-        ((b₂ - a : ℝ) : ℂ) * (rowColDot s₁ k₁ * conj (k₁ j - k₂ j) +
-          rowColDot s₁ (rowSub k₁ k₂) * conj (k₂ j))) =
-        rowAdd t1 (rowAdd t2a t2b) := by
-      funext j; dsimp [rowAdd, t1, t2a, t2b]; ring
-    have hs1k1 : cAbs (rowColDot s₁ k₁) ≤ 1 := by
-      calc
-        cAbs (rowColDot s₁ k₁) ≤ cNorm s₁ * cNorm k₁ := cAbs_rowColDot_le s₁ k₁
-        _ ≤ 1 * 1 := mul_le_mul hs1_norm hk1_norm.le (cNorm_nonneg k₁) zero_le_one
-        _ = 1 := one_mul 1
-    have hs1dk : cAbs (rowColDot s₁ (rowSub k₁ k₂)) ≤ (1 / 2) * cAbs (v₁ - v₂) := by
-      calc
-        cAbs (rowColDot s₁ (rowSub k₁ k₂))
-            ≤ cNorm s₁ * cNorm (rowSub k₁ k₂) := cAbs_rowColDot_le s₁ (rowSub k₁ k₂)
-        _ ≤ 1 * ((1 / 2) * cAbs (v₁ - v₂)) :=
-              mul_le_mul hs1_norm hk_diff (cNorm_nonneg _) zero_le_one
-        _ = (1 / 2) * cAbs (v₁ - v₂) := one_mul _
-    have hb_diff : |b₁ - b₂| ≤ (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by
-      have h1 := abs_cellB_sub_le hhT (by linarith) (by linarith)
-      calc
-        |b₁ - b₂| ≤ (1 - a) * |η₁ - η₂| := h1
-        _ ≤ (1 - a) * ((1 / 4) * cAbs (v₁ - v₂)) := mul_le_mul_of_nonneg_left hη_diff h1a_nonneg
-        _ = (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by ring
-    have hba_abs : |b₂ - a| ≤ (5 / 8) * (1 - a) := by
-      have hba_le : b₂ ≤ a := cellB_le_cellA hhT.le (by linarith)
-      have hab_le : a - b₂ ≤ η₂ * (1 - a) := cellA_sub_cellB_le ha_le (by linarith)
-      rw [← abs_neg, neg_sub, abs_of_nonneg (sub_nonneg.mpr hba_le)]
-      nlinarith
-    have ht1 : cNorm t1 ≤ (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by
-      have heq : t1 = fun j => (((b₁ - b₂ : ℝ) : ℂ) * rowColDot s₁ k₁) * conj (k₁ j) := by
-        funext j; dsimp [t1]; ring
-      rw [heq, cNorm_smul_row, cNorm_conj, hk1_norm, mul_one, cAbs_mul]
-      have hreal : cAbs ((b₁ - b₂ : ℝ) : ℂ) = |b₁ - b₂| := by
-        unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq_eq_abs]
-      rw [hreal]
-      calc
-        |b₁ - b₂| * cAbs (rowColDot s₁ k₁)
-            ≤ ((1 / 4) * (1 - a) * cAbs (v₁ - v₂)) * 1 :=
-              mul_le_mul hb_diff hs1k1 (cAbs_nonneg _) (by positivity)
-        _ = (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := mul_one _
-    have ht2a : cNorm t2a ≤ (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by
-      have heq : t2a = fun j => (((b₂ - a : ℝ) : ℂ) * rowColDot s₁ k₁) * conj (rowSub k₁ k₂ j) := by
-        funext j; dsimp [t2a, rowSub]; ring
-      rw [heq, cNorm_smul_row, cNorm_conj, cAbs_mul]
-      have hreal : cAbs ((b₂ - a : ℝ) : ℂ) = |b₂ - a| := by
-        unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq_eq_abs]
-      rw [hreal]
-      have hprod : |b₂ - a| * cAbs (rowColDot s₁ k₁) ≤ (5 / 8) * (1 - a) := by
-        calc
-          |b₂ - a| * cAbs (rowColDot s₁ k₁) ≤ ((5 / 8) * (1 - a)) * 1 :=
-            mul_le_mul hba_abs hs1k1 (cAbs_nonneg _) (by positivity)
-          _ = (5 / 8) * (1 - a) := mul_one _
-      calc
-        |b₂ - a| * cAbs (rowColDot s₁ k₁) * cNorm (rowSub k₁ k₂)
-            ≤ ((5 / 8) * (1 - a)) * ((1 / 2) * cAbs (v₁ - v₂)) :=
-              mul_le_mul hprod hk_diff (cNorm_nonneg _) (by positivity)
-        _ = (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by ring
-    have ht2b : cNorm t2b ≤ (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by
-      have heq : t2b = fun j => (((b₂ - a : ℝ) : ℂ) * rowColDot s₁ (rowSub k₁ k₂)) * conj (k₂ j) := by
-        funext j; dsimp [t2b]; ring
-      rw [heq, cNorm_smul_row, cNorm_conj, hk2_norm, mul_one, cAbs_mul]
-      have hreal : cAbs ((b₂ - a : ℝ) : ℂ) = |b₂ - a| := by
-        unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq_eq_abs]
-      rw [hreal]
-      calc
-        |b₂ - a| * cAbs (rowColDot s₁ (rowSub k₁ k₂))
-            ≤ ((5 / 8) * (1 - a)) * ((1 / 2) * cAbs (v₁ - v₂)) :=
-              mul_le_mul hba_abs hs1dk (cAbs_nonneg _) (by positivity)
-        _ = (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by ring
-    rw [hsplit]
-    exact (cNorm_rowAdd_le _ _).trans
-      (by linarith [cNorm_rowAdd_le t2a t2b, ht1, ht2a, ht2b])
-  have hDrv_bound : cNorm termDrv ≤ (23 / 16) * (1 - a) * cAbs (v₁ - v₂) := by
-    set u1 : Fin 2 → ℂ := fun j => ((d₁ - d₂ : ℝ) : ℂ) * v₁ * conj (k₁ j)
-    set u2 : Fin 2 → ℂ := fun j => (d₂ : ℂ) * (v₁ - v₂) * conj (k₁ j)
-    set u3 : Fin 2 → ℂ := fun j => (d₂ : ℂ) * v₂ * conj (k₁ j - k₂ j)
-    have hsplit : termDrv = rowAdd u1 (rowAdd u2 u3) := by
-      funext j
-      dsimp [termDrv, rowAdd, u1, u2, u3]
-      rw [map_sub]
-      push_cast
-      ring
-    have hd2_nonneg : 0 ≤ d₂ := by
-      dsimp [d₂, cellD]
-      have hb2_le : b₂ ≤ 1 := (cellB_le_cellA hhT.le (by linarith)).trans ha_le
-      have h1 : 0 < 1 + η₂ := by linarith
-      exact div_nonneg (mul_nonneg (by linarith) (sub_nonneg.mpr hb2_le)) h1.le
-    have hd2_le : d₂ ≤ (5 / 8) * (1 - a) := by
-      have h1 := cellD_le_eta_one_sub_a (hT := hT) (eta := η₂) (by linarith)
-      nlinarith
-    have hd_diff : |d₁ - d₂| ≤ (1 / 2) * (1 - a) * cAbs (v₁ - v₂) := by
-      have hb1_le : b₁ ≤ 1 := (cellB_le_cellA hhT.le (by linarith)).trans ha_le
-      have h1b1_le : 1 - b₁ ≤ (13 / 8) * (1 - a) := by
-        have hpow := one_sub_rpow_le_mul ha_pos (by linarith : 0 ≤ η₁)
-        dsimp [b₁]
-        rw [cellB_eq_cellA_rpow]
-        nlinarith [hη₁.2]
-      have h1b1_nonneg : 0 ≤ 1 - b₁ := sub_nonneg.mpr hb1_le
-      have hb_diff' : |b₁ - b₂| ≤ (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by
-        calc
-          |b₁ - b₂| ≤ (1 - a) * |η₁ - η₂| := abs_cellB_sub_le hhT (by linarith) (by linarith)
-          _ ≤ (1 - a) * ((1 / 4) * cAbs (v₁ - v₂)) := mul_le_mul_of_nonneg_left hη_diff h1a_nonneg
-          _ = (1 / 4) * (1 - a) * cAbs (v₁ - v₂) := by ring
-      have heq : d₁ - d₂ =
-          ((η₁ - η₂) / ((1 + η₁) * (1 + η₂))) * (1 - b₁) +
-            (η₂ / (1 + η₂)) * (b₂ - b₁) := by
-        dsimp [d₁, d₂, cellD]
-        have h11 : 1 + η₁ ≠ 0 := by linarith
-        have h12 : 1 + η₂ ≠ 0 := by linarith
-        field_simp [h11, h12]
-        ring
-      have hden_ge : (9 / 4 : ℝ) ≤ (1 + η₁) * (1 + η₂) := by nlinarith
-      have hf1 : |η₁ - η₂| / ((1 + η₁) * (1 + η₂)) ≤ (1 / 9) * cAbs (v₁ - v₂) := by
-        rw [div_le_iff₀ (by linarith)]
-        nlinarith [hη_diff, hden_ge]
-      have hf2 : η₂ / (1 + η₂) ≤ 5 / 13 := by
-        rw [div_le_iff₀ (by linarith)]
-        linarith
-      have hf2_nonneg : 0 ≤ η₂ / (1 + η₂) := div_nonneg (by linarith) (by linarith)
-      rw [heq]
-      calc
-        |((η₁ - η₂) / ((1 + η₁) * (1 + η₂))) * (1 - b₁) + (η₂ / (1 + η₂)) * (b₂ - b₁)|
-            ≤ |((η₁ - η₂) / ((1 + η₁) * (1 + η₂))) * (1 - b₁)| +
-                |(η₂ / (1 + η₂)) * (b₂ - b₁)| := abs_add_le _ _
-        _ = (|η₁ - η₂| / ((1 + η₁) * (1 + η₂))) * (1 - b₁) +
-              (η₂ / (1 + η₂)) * |b₁ - b₂| := by
-              rw [abs_mul, abs_mul, abs_div, abs_of_pos (by linarith : 0 < (1 + η₁) * (1 + η₂)),
-                abs_of_nonneg h1b1_nonneg, abs_of_nonneg hf2_nonneg, ← abs_neg (b₂ - b₁), neg_sub]
-        _ ≤ ((1 / 9) * cAbs (v₁ - v₂)) * ((13 / 8) * (1 - a)) +
-              (5 / 13) * ((1 / 4) * (1 - a) * cAbs (v₁ - v₂)) := by
-              have hA := mul_le_mul hf1 h1b1_le h1b1_nonneg (by positivity)
-              have hB := mul_le_mul hf2 hb_diff' (abs_nonneg _) (by norm_num)
-              linarith
-        _ = (13 / 72 + 5 / 52) * (1 - a) * cAbs (v₁ - v₂) := by ring
-        _ ≤ (1 / 2) * (1 - a) * cAbs (v₁ - v₂) := by
-              nlinarith [mul_nonneg h1a_nonneg hv_diff_nonneg]
-    have hu1 : cNorm u1 ≤ (1 / 2) * (1 - a) * cAbs (v₁ - v₂) := by
-      have heq : u1 = fun j => (((d₁ - d₂ : ℝ) : ℂ) * v₁) * conj (k₁ j) := rfl
-      rw [heq, cNorm_smul_row, cNorm_conj, hk1_norm, mul_one, cAbs_mul]
-      have hreal : cAbs ((d₁ - d₂ : ℝ) : ℂ) = |d₁ - d₂| := by
-        unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq_eq_abs]
-      rw [hreal]
-      calc
-        |d₁ - d₂| * cAbs v₁ ≤ ((1 / 2) * (1 - a) * cAbs (v₁ - v₂)) * 1 :=
-          mul_le_mul hd_diff hv1_abs (cAbs_nonneg _) (by positivity)
-        _ = (1 / 2) * (1 - a) * cAbs (v₁ - v₂) := mul_one _
-    have hu2 : cNorm u2 ≤ (5 / 8) * (1 - a) * cAbs (v₁ - v₂) := by
-      have heq : u2 = fun j => ((d₂ : ℂ) * (v₁ - v₂)) * conj (k₁ j) := rfl
-      rw [heq, cNorm_smul_row, cNorm_conj, hk1_norm, mul_one, cAbs_mul]
-      have hreal : cAbs (d₂ : ℂ) = d₂ := by
-        unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq hd2_nonneg]
-      rw [hreal]
-      exact mul_le_mul_of_nonneg_right hd2_le hv_diff_nonneg
-    have hu3 : cNorm u3 ≤ (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by
-      have heq : u3 = fun j => ((d₂ : ℂ) * v₂) * conj (rowSub k₁ k₂ j) := rfl
-      rw [heq, cNorm_smul_row, cNorm_conj, cAbs_mul]
-      have hreal : cAbs (d₂ : ℂ) = d₂ := by
-        unfold cAbs; rw [Complex.normSq_ofReal, ← sq, Real.sqrt_sq hd2_nonneg]
-      have hv2_abs : cAbs v₂ ≤ 1 := by
-        unfold cAbs; exact (Real.sqrt_le_left zero_le_one).mpr (by simpa using hv₂)
-      have hdv2 : d₂ * cAbs v₂ ≤ (5 / 8) * (1 - a) := by
-        calc
-          d₂ * cAbs v₂ ≤ ((5 / 8) * (1 - a)) * 1 :=
-            mul_le_mul hd2_le hv2_abs (cAbs_nonneg _) (by positivity)
-          _ = (5 / 8) * (1 - a) := mul_one _
-      rw [hreal]
-      calc
-        d₂ * cAbs v₂ * cNorm (rowSub k₁ k₂)
-            ≤ ((5 / 8) * (1 - a)) * ((1 / 2) * cAbs (v₁ - v₂)) :=
-              mul_le_mul hdv2 hk_diff (cNorm_nonneg _) (by positivity)
-        _ = (5 / 16) * (1 - a) * cAbs (v₁ - v₂) := by ring
-    rw [hsplit]
-    exact (cNorm_rowAdd_le _ _).trans
-      (by linarith [cNorm_rowAdd_le u2 u3, hu1, hu2, hu3])
+  have hOp_bound := s2_termOp_bound s₁ v₁ v₂ z hT hhT hv₁ hv₂ hs₁ hz
+  have hDrv_bound := s2_termDrv_bound v₁ v₂ hT hhT hv₁ hv₂
   rw [hdecomp]
-  have hsum := (cNorm_rowAdd_le termLin (rowAdd termOp termDrv)).trans
-    (add_le_add_left (cNorm_rowAdd_le termOp termDrv) _)
-  have h3 : (7 / 8 + 23 / 16 : ℝ) * (1 - a) * cAbs (v₁ - v₂) ≤ 3 * (1 - a) * cAbs (v₁ - v₂) := by
-    nlinarith [mul_nonneg h1a_nonneg hv_diff_nonneg]
-  linarith [hlin_bound, hOp_bound, hDrv_bound, h3]
+  have h3 : (7 / 8 + 23 / 16 : ℝ) * (1 - a) * cAbs (v₁ - v₂) ≤
+      3 * (1 - a) * cAbs (v₁ - v₂) := by
+    nlinarith [mul_nonneg h1a_nonneg (cAbs_nonneg (v₁ - v₂))]
+  linarith [cNorm_rowAdd_le termLin (rowAdd termOp termDrv),
+    cNorm_rowAdd_le termOp termDrv, hlin_bound, hOp_bound, hDrv_bound, h3]
 
 /-- Helper geometric sum formula for linear layer recursion `E (ℓ + 1) ≤ c + χ * E ℓ`. -/
 lemma layer_recursion_unroll (E : ℕ → ℝ) (c χ : ℝ) (hχ0 : 0 ≤ χ)
@@ -1448,10 +1506,11 @@ lemma layer_recursion_unroll (E : ℕ → ℝ) (c χ : ℝ) (hχ0 : 0 ≤ χ)
   | zero => simp
   | succ m ih =>
     have hm := hstep m
+    have hmul : χ * E m ≤ χ * ((∑ k ∈ Finset.range m, χ ^ k) * c + χ ^ m * E 0) :=
+      mul_le_mul_of_nonneg_left ih hχ0
     calc
       E (m + 1) ≤ c + χ * E m := hm
-      _ ≤ c + χ * ((∑ k ∈ Finset.range m, χ ^ k) * c + χ ^ m * E 0) :=
-            add_le_add_left (mul_le_mul_of_nonneg_left ih hχ0) c
+      _ ≤ c + χ * ((∑ k ∈ Finset.range m, χ ^ k) * c + χ ^ m * E 0) := by linarith
       _ = (1 + χ * ∑ k ∈ Finset.range m, χ ^ k) * c + χ ^ (m + 1) * E 0 := by
             rw [pow_succ']
             ring
@@ -1496,10 +1555,11 @@ theorem s2_layer_contraction_decay (E D : ℕ → ℝ) (lam Imax e a : ℝ)
       rw [Finset.sum_range_succ] at hg
       rw [eq_div_iff h1χ_pos.ne']
       exact hg
+    have hE0_mul : χ ^ 7 * E 0 ≤ χ ^ 7 * (Imax + 3 * e) :=
+      mul_le_mul_of_nonneg_left hE0 (pow_nonneg hχ0 7)
     calc
       E 7 ≤ (∑ k ∈ Finset.range 7, χ ^ k) * (Imax + 3 * e) + χ ^ 7 * E 0 := hunroll
-      _ ≤ (∑ k ∈ Finset.range 7, χ ^ k) * (Imax + 3 * e) + χ ^ 7 * (Imax + 3 * e) :=
-            add_le_add_left (mul_le_mul_of_nonneg_left hE0 (pow_nonneg hχ0 7)) _
+      _ ≤ (∑ k ∈ Finset.range 7, χ ^ k) * (Imax + 3 * e) + χ ^ 7 * (Imax + 3 * e) := by linarith
       _ = ((∑ k ∈ Finset.range 7, χ ^ k) + χ ^ 7) * (Imax + 3 * e) := by ring
       _ = ((1 - χ ^ 8) / (1 - χ)) * (Imax + 3 * e) := by rw [hsum7]
   have hden_pos : 0 < 1 - (1 - a) * χ := by
@@ -1521,7 +1581,7 @@ theorem s2_layer_contraction_decay (E D : ℕ → ℝ) (lam Imax e a : ℝ)
         _ = Qh ^ (n + 1) * D 0 := by rw [pow_succ']; ring
   exact ⟨hχ_le, hE7, hQh_pos, hQh_lt, hD_decay⟩
 
-/-- **Claim S2 (`[Full General]`) — Exact matched gauge covariance and Hermitian readout invariance**:
+/-- **Claim S2 (`[Full General]`) — Exact matched gauge covariance and Hermitian readout**:
 Under gain `g > 0`, reference `r' = g * r`, input `x' = g * e^{i(φ + ν t')} x`,
 carrier `ω' = ω + ν`, and matched prior state `S' = e^{i(φ + ν t)} S`, one step of (15)
 transforms the row with degree 0 in gain and degree 1 in phase `S'⁺ = e^{i(φ + ν(t + h))} S⁺`,
@@ -1556,9 +1616,9 @@ theorem s2_exact_matched_gauge_covariance
   have hk : cellK z' = cellK z := by funext i; unfold cellK cellKReal; rw [hnorm_z]
   have hP : cellP z' = cellP z := by unfold cellP; rw [hk]
   have hA0 : cellA0 z' (h / T) = cellA0 z (h / T) := by unfold cellA0; rw [heta, hP]
-  have hrot_mul : rot' * p0 = p1 := by
-    dsimp [rot', p0, p1]
-    rw [phaseFactor_mul]
+  have hrot_mul : rot' * p0 = p1 * rot := by
+    dsimp [rot', p0, p1, rot]
+    rw [phaseFactor_mul, phaseFactor_mul]
     congr 1
     ring
   have hstep_cov :
@@ -1567,12 +1627,21 @@ theorem s2_exact_matched_gauge_covariance
     unfold cellStep
     rw [heta, hk, hA0, hz'_eq]
     have hrow : rowMat s' (cellA0 z (h / T)) j = p0 * rowMat s (cellA0 z (h / T)) j := by
-      unfold rowMat
-      rw [Fin.sum_univ_two, Fin.sum_univ_two]
-      dsimp [s']
+      simp only [rowMat, Fin.sum_univ_two, s']
       ring
-    rw [hrow, ← mul_assoc rot' p0 _, hrot_mul]
-    ring
+    rw [hrow]
+    calc
+      rot' * (p0 * rowMat s (cellA0 z (h / T)) j) +
+          ↑(cellD (cellEta z) (cellB (h / T) (cellEta z))) * (p1 * z) * conj (cellK z j)
+          = (rot' * p0) * rowMat s (cellA0 z (h / T)) j +
+              p1 * (↑(cellD (cellEta z) (cellB (h / T) (cellEta z))) * z * conj (cellK z j)) := by
+            ring
+      _ = (p1 * rot) * rowMat s (cellA0 z (h / T)) j +
+            p1 * (↑(cellD (cellEta z) (cellB (h / T) (cellEta z))) * z * conj (cellK z j)) := by
+          rw [hrot_mul]
+      _ = p1 * (rot * rowMat s (cellA0 z (h / T)) j +
+            ↑(cellD (cellEta z) (cellB (h / T) (cellEta z))) * z * conj (cellK z j)) := by
+          ring
   have hreadout : conj z' * rot' * rowColDot s' q = conj z * rot * rowColDot s q := by
     have hdot : rowColDot s' q = p0 * rowColDot s q := by
       unfold rowColDot
@@ -1624,10 +1693,10 @@ theorem s3_phasor_chord_bound (θ : ℝ) :
       _ = 2 := by norm_num
   · have hnorm_eq : cAbs (phaseFactor θ - 1) = ‖Complex.exp (Complex.I * (θ : ℂ)) - 1‖ := by
       unfold cAbs phaseFactor
-      rw [mul_comm (θ : ℂ) Complex.I, ← Complex.normSq_eq_norm_sq,
+      rw [mul_comm (θ : ℂ) Complex.I, Complex.normSq_eq_norm_sq,
         Real.sqrt_sq (norm_nonneg _)]
     rw [hnorm_eq]
-    simpa [Real.norm_eq_abs] using Complex.norm_exp_I_mul_ofReal_sub_one_le (x := θ)
+    simpa [Real.norm_eq_abs] using Real.norm_exp_I_mul_ofReal_sub_one_le (x := θ)
 
 /-- **Claim S3 (`[Full General]`) — Spectral modulus and alias-tail bound (17)**:
 For any finite spectral measure `(μ, ξ)` on `Fin M` (`μ m ≥ 0`), reference `r > 0`,
@@ -1699,17 +1768,21 @@ lemma s3_scale_ratio_exp_bound {T T' ρ : ℝ} (hT : 0 < T) (hT' : 0 < T')
   have h1_sub : 1 - Real.exp (-ρ) ≤ Real.exp ρ - 1 := by
     have hpos : 0 < Real.exp ρ := Real.exp_pos ρ
     rw [Real.exp_neg]
-    have hinv : (Real.exp ρ)⁻¹ ≤ 1 := by
-      have h0 : 0 ≤ ρ := by linarith [hρ.1, hρ.2]
-      exact inv_le_one_of_one_le₀ (Real.one_le_exp h0)
-    nlinarith [mul_inv_cancel₀ hpos.ne']
+    have h0 : 0 ≤ ρ := by linarith [hρ.1, hρ.2]
+    have h1 : 1 ≤ Real.exp ρ := Real.one_le_exp h0
+    have hinv : (Real.exp ρ)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ h1
+    have hprod : 0 ≤ (Real.exp ρ - 1) * (1 - (Real.exp ρ)⁻¹) :=
+      mul_nonneg (sub_nonneg.mpr h1) (sub_nonneg.mpr hinv)
+    have hmul : Real.exp ρ * (Real.exp ρ)⁻¹ = 1 := mul_inv_cancel₀ hpos.ne'
+    nlinarith
   rw [abs_le]
   constructor <;> linarith
 
 /-- **Claim S3 (`[Full General]`) — Grid mismatch recursion (18)**:
 With log-scale mismatch `ρ`, carrier mismatch `δω`, modulus `H_h = B + 3h / T_min`,
 and `0 ≤ χ < 1`, solving the 8-layer mismatch recursion gives the explicit uniform
-discrepancy bound `e 7 ≤ ((1 - χ ^ 8) / (1 - χ)) * (Imax + 3 * (H_h + h * δω) + T'max * δω + 3 * (exp ρ - 1))`. -/
+discrepancy bound
+`e 7 ≤ ((1 - χ ^ 8) / (1 - χ)) * (Imax + 3 * (H_h + h * δω) + T'max * δω + 3 * (exp ρ - 1))`. -/
 theorem s3_grid_mismatch_recursion (e : ℕ → ℝ) (Imax B h T_min T'max δω ρ χ : ℝ)
     (hχ0 : 0 ≤ χ) (hχ1 : χ < 1)
     (he0 : e 0 ≤ Imax + 3 * (B + 3 * h / T_min + h * δω) + T'max * δω + 3 * (Real.exp ρ - 1))
@@ -1728,10 +1801,11 @@ theorem s3_grid_mismatch_recursion (e : ℕ → ℝ) (Imax B h T_min T'max δω 
     rw [Finset.sum_range_succ] at hg
     rw [eq_div_iff h1χ_pos.ne']
     exact hg
+  have he0_mul : χ ^ 7 * e 0 ≤ χ ^ 7 * c :=
+    mul_le_mul_of_nonneg_left he0 (pow_nonneg hχ0 7)
   calc
     e 7 ≤ (∑ k ∈ Finset.range 7, χ ^ k) * c + χ ^ 7 * e 0 := hunroll
-    _ ≤ (∑ k ∈ Finset.range 7, χ ^ k) * c + χ ^ 7 * c :=
-          add_le_add_left (mul_le_mul_of_nonneg_left he0 (pow_nonneg hχ0 7)) _
+    _ ≤ (∑ k ∈ Finset.range 7, χ ^ k) * c + χ ^ 7 * c := by linarith
     _ = ((∑ k ∈ Finset.range 7, χ ^ k) + χ ^ 7) * c := by ring
     _ = ((1 - χ ^ 8) / (1 - χ)) * c := by rw [hsum7]
 
@@ -1790,21 +1864,21 @@ theorem s3_fractional_aliasing_obstruction (h ξ t₀ : ℝ) (hh : h ≠ 0) :
 
 end S3_Clocks_Aliasing
 
-/-! ## Section 4: Claim S4 — BF16 Precision, Transported Residual `< 0.01641`, and Phase Reduction -/
+/-! ## Section 4: Claim S4 — BF16 Precision, Transported Residual < 0.01641, Phase Reduction -/
 
 section S4_Precision
 
 /-- BF16 unit roundoff `u_B = 2⁻⁸`. -/
-def u_B : ℝ := (2⁻¹ : ℝ) ^ 8
+noncomputable def u_B : ℝ := (2⁻¹ : ℝ) ^ 8
 
 /-- BF16 subnormal rounding floor `ε₀ = 2⁻¹³⁴`. -/
-def eps0_B : ℝ := (2⁻¹ : ℝ) ^ 134
+noncomputable def eps0_B : ℝ := (2⁻¹ : ℝ) ^ 134
 
 /-- Euclidean BF16 row casting error bound `δ_B = u_B + 2 ε₀`. -/
-def delta_B : ℝ := u_B + 2 * eps0_B
+noncomputable def delta_B : ℝ := u_B + 2 * eps0_B
 
 /-- Binary32 unit roundoff `u_f = 2⁻²⁴`. -/
-def u_f : ℝ := (2⁻¹ : ℝ) ^ 24
+noncomputable def u_f : ℝ := (2⁻¹ : ℝ) ^ 24
 
 lemma delta_B_pos : 0 < delta_B := by
   unfold delta_B u_B eps0_B
@@ -1847,8 +1921,7 @@ theorem s4_transported_residual_invariant
       rowAdd (rowMat tPrev (cellA0 v hT)) (rowSub rPrev (rowMat rPrev (cellA0 v hT))) := by
     funext j
     rw [hS_eq]
-    unfold rowAdd rowSub rowMat
-    rw [Fin.sum_univ_two, Fin.sum_univ_two]
+    simp only [rowAdd, rowSub, rowMat, Fin.sum_univ_two]
     ring
   have htNext_eq : tNext = rowAdd (cellStep tPrev v z hT)
       (rowAdd (fun j => z * rowSub rPrev (rowMat rPrev (cellA0 v hT)) j) eps) := by
@@ -1858,7 +1931,6 @@ theorem s4_transported_residual_invariant
     dsimp [rowAdd, rowSub] at hj
     unfold cellStep
     rw [hj]
-    dsimp [d, b, eta]
     ring
   have hideal : cNorm (cellStep tPrev v z hT) ≤ a + (5 / 8) * (1 - a) := by
     have hstep_split : cellStep tPrev v z hT =
@@ -1928,6 +2000,7 @@ theorem s4_transported_residual_invariant
       ring
     have horth : rperp 0 * k 0 + rperp 1 * k 1 = 0 := by
       dsimp [rperp, rpar, rowColDot, k, cellK]
+      rw [Fin.sum_univ_two]
       linear_combination -(rPrev 0 * (cellKReal v 0 : ℂ) + rPrev 1 * (cellKReal v 1 : ℂ)) * hk_c
     have hsq_eq : cSqNorm (rowSub rPrev (rowMat rPrev (cellA0 v hT))) =
         (1 - a) ^ 2 * cSqNorm rperp + (1 - b) ^ 2 * Complex.normSq rpar := by
@@ -1948,10 +2021,13 @@ theorem s4_transported_residual_invariant
         rw [← Complex.add_re, hc1, horth, mul_zero, Complex.zero_re]
       have hksq_sum : Complex.normSq (k 0) + Complex.normSq (k 1) = 1 := by
         dsimp [k, cellK]; simp only [Complex.normSq_ofReal, ← sq]; exact hk_sum
-      have hrperp_sum : cSqNorm rperp = Complex.normSq (rperp 0) + Complex.normSq (rperp 1) := by
-        unfold cSqNorm; rw [Fin.sum_univ_two]
+      have hrperp_sum :
+          (∑ i : Fin 2, Complex.normSq (rperp i)) =
+            Complex.normSq (rperp 0) + Complex.normSq (rperp 1) :=
+        Fin.sum_univ_two _
       have hw_sq : Complex.normSq w = (1 - b) ^ 2 * Complex.normSq rpar := by
         dsimp [w]; rw [Complex.normSq_mul, Complex.normSq_ofReal, ← sq]
+      dsimp [cSqNorm]
       rw [hrperp_sum, hw_sq]
       linear_combination 2 * hcross_re + (1 - b) ^ 2 * Complex.normSq rpar * hksq_sum
     have h1b_le : 1 - b ≤ (13 / 8) * (1 - a) := by
@@ -1982,13 +2058,16 @@ theorem s4_transported_residual_invariant
       _ = (13 / 8) * delta_B * (1 - a) := by ring
   have hnorm_tot : cNorm tNext ≤ 1 := by
     rw [htNext_eq]
-    have htri := (cNorm_rowAdd_le _ _).trans (add_le_add_left (cNorm_rowAdd_le _ _) _)
+    have htri1 := cNorm_rowAdd_le (cellStep tPrev v z hT)
+      (rowAdd (fun j => z * rowSub rPrev (rowMat rPrev (cellA0 v hT)) j) eps)
+    have htri2 := cNorm_rowAdd_le
+      (fun j => z * rowSub rPrev (rowMat rPrev (cellA0 v hT)) j) eps
     have hsum_le : a + (5 / 8) * (1 - a) + (13 / 8) * delta_B * (1 - a) + γ * (1 - a) ≤ 1 := by
       have heq : a + (5 / 8) * (1 - a) + (13 / 8) * delta_B * (1 - a) + γ * (1 - a) =
           a + (5 / 8 + (13 / 8) * delta_B + γ) * (1 - a) := by ring
       rw [heq]
       nlinarith [hbudget, h1a_nonneg]
-    linarith [htri, hideal, hres_bound, heps, hsum_le]
+    linarith [htri1, htri2, hideal, hres_bound, heps, hsum_le]
   have hsq : cSqNorm tNext = (cNorm tNext) ^ 2 := by
     unfold cNorm; rw [Real.sq_sqrt (cSqNorm_nonneg tNext)]
   rw [hsq]
@@ -2011,10 +2090,23 @@ theorem s4_machin_phase_reduction_and_precision :
     (2 ^ 2304 : ℕ) < 5 ^ 1024 ∧
     (513 : ℝ) / (2 : ℝ) ^ 2304 < 1 / (2 : ℝ) ^ 2289 ∧
     (2 : ℝ) ^ 2048 * (1 / (2 : ℝ) ^ 2289) = 1 / (2 : ℝ) ^ 241 := by
-  refine ⟨?_, by norm_num, by norm_num, by norm_num⟩
-  have hm : 4 * Real.arctan (1 / 5 : ℝ) - Real.arctan (1 / 239 : ℝ) = Real.pi / 4 := by
-    simpa only [one_div] using Real.four_mul_arctan_inv_5_sub_arctan_inv_239
-  linarith
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have hm : 4 * Real.arctan (1 / 5 : ℝ) - Real.arctan (1 / 239 : ℝ) = Real.pi / 4 := by
+      simpa only [one_div] using Real.four_mul_arctan_inv_5_sub_arctan_inv_239
+    linarith
+  · have hpow : (2 ^ 9 : ℕ) < 5 ^ 4 := by norm_num
+    have h1 : (2 ^ 2304 : ℕ) = (2 ^ 9) ^ 256 := by ring
+    have h2 : (5 ^ 1024 : ℕ) = (5 ^ 4) ^ 256 := by ring
+    rw [h1, h2]
+    exact Nat.pow_lt_pow_left hpow (by norm_num)
+  · have h513 : (513 : ℝ) < (2 : ℝ) ^ 15 := by norm_num
+    have h2pow : (2 : ℝ) ^ 2304 = (2 : ℝ) ^ 15 * (2 : ℝ) ^ 2289 := by ring
+    rw [h2pow, div_lt_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [show (0 : ℝ) < (2 : ℝ) ^ 2289 by positivity]
+  · have h2pow : (2 : ℝ) ^ 2289 = (2 : ℝ) ^ 2048 * (2 : ℝ) ^ 241 := by ring
+    have hpos : (2 : ℝ) ^ 2048 ≠ 0 := by positivity
+    rw [h2pow]
+    field_simp [hpos]
 
 /-- **Claim S4 (`[Full General]`) — Split binary32 work budget for `h / T = 1 / 801`**:
 Summing coefficient rounding (`26 u_f`), 6 products (`24 u_f`), and 6 additions (`144 u_f`)
@@ -2080,10 +2172,10 @@ lemma runSteps_false_eq {α β : Type} (native : α → β × α)
     rw [ih]
 
 /-- **Claim S5 (`[Full General]`) — Deterministic inactive execution byte/bit preservation**:
-For any deterministic native map `native`, arbitrary side branch `side`, byte serializer `serialize`,
-and finite numeric projection `numeric`, setting `enabled = false` makes multi-step serialized
-outputs and final state bit/byte-identical (`byte_equal = True`) with zero numeric difference
-(`max_abs_diff = 0.0`). -/
+For any deterministic native map `native`, arbitrary side branch `side`, byte serializer
+`serialize`, and finite numeric projection `numeric`, setting `enabled = false` makes multi-step
+serialized outputs and final state bit/byte-identical (`byte_equal = True`) with zero numeric
+difference (`max_abs_diff = 0.0`). -/
 theorem s5_inactive_exact_preservation {α β : Type} {d : ℕ}
     (native : α → β × α) (side : (α → β × α) → α → β × α)
     (serialize : List β × α → List UInt8) (numeric : β → Fin d → ℝ)
@@ -2094,11 +2186,12 @@ theorem s5_inactive_exact_preservation {α β : Type} {d : ℕ}
     serialize runFalse = serialize runPure ∧
     (∀ k (hk : k < runFalse.1.length) (i : Fin d),
       |numeric (runFalse.1.get ⟨k, hk⟩) i -
-        numeric (runPure.1.get ⟨k, by rw [← runSteps_false_eq native side n st]; exact hk⟩) i| = 0) := by
+        numeric (runPure.1.get ⟨k, by
+          dsimp only [runPure]; rw [← runSteps_false_eq native side n st]; exact hk⟩) i| = 0) := by
   have heq := runSteps_false_eq native side n st
   refine ⟨heq, congrArg serialize heq, ?_⟩
   intro k _hk i
-  dsimp only
+  dsimp only [runFalse, runPure]
   rw [heq]
   simp only [sub_self, abs_zero]
 
@@ -2114,7 +2207,8 @@ theorem s5_orthogonal_injection_annihilates {m r p : ℕ}
   intro B k l
   dsimp [B]
   have hsub :
-      (∑ i : Fin m, conj (U i k) * (V i l - ∑ j : Fin r, U i j * (∑ s : Fin m, conj (U s j) * V s l))) =
+      (∑ i : Fin m,
+        conj (U i k) * (V i l - ∑ j : Fin r, U i j * (∑ s : Fin m, conj (U s j) * V s l))) =
       (∑ i : Fin m, conj (U i k) * V i l) -
         ∑ i : Fin m, ∑ j : Fin r, conj (U i k) * (U i j * (∑ s : Fin m, conj (U s j) * V s l)) := by
     have hmul : ∀ i : Fin m,

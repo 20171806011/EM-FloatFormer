@@ -94,6 +94,9 @@ def cDot2C (u v : Fin 2 → ℂ) : ℂ :=
 def vecSq2C (v : Fin 2 → ℂ) : ℝ :=
   Complex.normSq (v 0) + Complex.normSq (v 1)
 
+lemma vecSq2C_nonneg (v : Fin 2 → ℂ) : 0 ≤ vecSq2C v :=
+  add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)
+
 /-- Outer product `a * bᴴ` of two 2-vectors over `ℂ`. -/
 def outer2C (a b : Fin 2 → ℂ) : Fin 2 → Fin 2 → ℂ :=
   fun i j => a i * starRingEnd ℂ (b j)
@@ -251,6 +254,25 @@ lemma frobSq2C_cMatMul_unitary_right (A U : Fin 2 → Fin 2 → ℂ) (hU : IsUni
   rw [← frobSq2C_adjoint2C, adjoint2C_cMatMul,
     frobSq2C_cMatMul_unitary_left _ _ (isUnitary2C_adjoint2C hU), frobSq2C_adjoint2C]
 
+private lemma fin2_eq_zero_or_one (i : Fin 2) : i = 0 ∨ i = 1 := by
+  rcases i with ⟨k, hk⟩
+  simp only [Fin.ext_iff]
+  change k = 0 ∨ k = 1
+  omega
+
+private lemma fin4_eq (k : Fin 4) : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 := by
+  rcases k with ⟨m, hm⟩
+  simp only [Fin.ext_iff]
+  change m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3
+  omega
+
+private lemma fin8_eq (k : Fin 8) :
+    k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨ k = 7 := by
+  rcases k with ⟨m, hm⟩
+  simp only [Fin.ext_iff]
+  change m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7
+  omega
+
 /-- Isometric 8-real-coordinate embedding of 2x2 complex matrices. -/
 def mat2CToReal8 (M : Fin 2 → Fin 2 → ℂ) : Fin 8 → ℝ
   | ⟨0, _⟩ => (M 0 0).re
@@ -273,19 +295,15 @@ lemma mat2CToReal8_add (A B : Fin 2 → Fin 2 → ℂ) :
     mat2CToReal8 (fun i j => A i j + B i j) =
       fun k => mat2CToReal8 A k + mat2CToReal8 B k := by
   funext k
-  rcases k with ⟨_ | _ | _ | _ | _ | _ | _ | _ | r, hr⟩ <;>
-    first
-    | (simp only [mat2CToReal8, Complex.add_re, Complex.add_im])
-    | omega
+  rcases fin8_eq k with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [mat2CToReal8, Complex.add_re, Complex.add_im]
 
 lemma mat2CToReal8_sub (A B : Fin 2 → Fin 2 → ℂ) :
     mat2CToReal8 (fun i j => A i j - B i j) =
       fun k => mat2CToReal8 A k - mat2CToReal8 B k := by
   funext k
-  rcases k with ⟨_ | _ | _ | _ | _ | _ | _ | _ | r, hr⟩ <;>
-    first
-    | (simp only [mat2CToReal8, Complex.sub_re, Complex.sub_im])
-    | omega
+  rcases fin8_eq k with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp only [mat2CToReal8, Complex.sub_re, Complex.sub_im]
 
 lemma frobNorm2C_add_le (A B : Fin 2 → Fin 2 → ℂ) :
     frobNorm2C (fun i j => A i j + B i j) ≤ frobNorm2C A + frobNorm2C B := by
@@ -338,8 +356,8 @@ lemma frobSq2C_cMatMul_le (A B : Fin 2 → Fin 2 → ℂ) :
     have hcs : (‖A i 0‖ * ‖B 0 j‖ + ‖A i 1‖ * ‖B 1 j‖) ^ 2 ≤
         (‖A i 0‖ ^ 2 + ‖A i 1‖ ^ 2) * (‖B 0 j‖ ^ 2 + ‖B 1 j‖ ^ 2) := by
       nlinarith [sq_nonneg (‖A i 0‖ * ‖B 1 j‖ - ‖A i 1‖ * ‖B 0 j‖)]
-    rw [Complex.sq_norm, Complex.sq_norm, Complex.sq_norm, Complex.sq_norm,
-      Complex.sq_norm] at hsq hcs
+    rw [Complex.sq_norm] at hsq
+    rw [Complex.sq_norm, Complex.sq_norm, Complex.sq_norm, Complex.sq_norm] at hcs
     exact hsq.trans hcs
   unfold frobSq2C
   have h00 := hrow 0 0
@@ -482,9 +500,19 @@ lemma evalWord_swapAxes {r : ℝ} (w : List (GenStep r)) :
       simp only [List.map_nil, evalWord, cMatMul_id2C_left, hS2]
   | cons s rest ih =>
       simp only [List.map_cons, evalWord, GenStep.swapAxes_toMat, ih]
-      rw [← cMatMul_assoc, ← cMatMul_assoc, cMatMul_assoc (mat2C 0 1 1 0) s.toMat,
-        cMatMul_assoc _ (mat2C 0 1 1 0) (mat2C 0 1 1 0), hS2, cMatMul_id2C_right,
-        cMatMul_assoc, cMatMul_assoc]
+      calc
+        cMatMul (cMatMul (mat2C 0 1 1 0) (cMatMul s.toMat (mat2C 0 1 1 0)))
+            (cMatMul (mat2C 0 1 1 0) (cMatMul (evalWord rest) (mat2C 0 1 1 0)))
+          = cMatMul (mat2C 0 1 1 0) (cMatMul s.toMat
+              (cMatMul (cMatMul (mat2C 0 1 1 0) (mat2C 0 1 1 0))
+                (cMatMul (evalWord rest) (mat2C 0 1 1 0)))) := by
+              simp only [cMatMul_assoc]
+        _ = cMatMul (mat2C 0 1 1 0)
+              (cMatMul s.toMat (cMatMul (evalWord rest) (mat2C 0 1 1 0))) := by
+              rw [hS2, cMatMul_id2C_left]
+        _ = cMatMul (mat2C 0 1 1 0)
+              (cMatMul (cMatMul s.toMat (evalWord rest)) (mat2C 0 1 1 0)) := by
+              rw [cMatMul_assoc]
 
 /-- Explicit 10-step word realizing arbitrary lower shear `(1, 0; c, 1)`. -/
 noncomputable def lowerShearWord (r : ℝ) (c : ℂ) : List (GenStep r) :=
@@ -603,18 +631,18 @@ theorem h7_conjugation_shear_eq65 (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1) :
     · have hev : evalWord (lowerShearWord r c) =
           cMatMul (diag2C 1 (B : ℂ)) (cMatMul (cMatMul C (cMatMul (diag2C u 1)
             (cMatMul Cinv (diag2C 1 (1 / u))))) (diag2C 1 (1 / (B : ℂ)))) := by
-        unfold lowerShearWord evalWord GenStep.toMat C Cinv
-        simp only [cMatMul_id2C_right, cMatMul_assoc]
+        dsimp only [C, Cinv]
+        simp only [lowerShearWord, evalWord, GenStep.toMat, cMatMul_id2C_right, cMatMul_assoc]
       rw [hev, hshear_id u hu_ne, mat2C_eq_iff]
       unfold cMatMul diag2C mat2C
       simp only [Fin.sum_univ_two, Fin.isValue]
       refine ⟨?_, ?_, ?_, ?_⟩
       · ring
       · ring
-      · unfold u
+      · dsimp only [u]
         field_simp [hB_cne, h1r2_ne, hr_ne]
         ring
-      · field_simp [hB_cne]
+      · field_simp [hB_cne]; ring
   refine ⟨hC, hshear_id, hlower, ?_⟩
   intro b
   obtain ⟨hv, hlen, hev⟩ := hlower b
@@ -641,7 +669,7 @@ theorem h7_common_pivot_exists {n : ℕ} (A : Fin n → Fin 2 → Fin 2 → ℂ)
     if A f 1 0 = 0 then -1 else -(A f 0 0) / (A f 1 0)
   have hnot_all : ∃ k : Fin (n + 1), ∀ f : Fin n, (k : ℂ) ≠ bad f := by
     by_contra h
-    push_neg at h
+    push Not at h
     choose g hg using h
     have hinj : Function.Injective g := by
       intro k₁ k₂ hgk
@@ -700,8 +728,10 @@ theorem h7_gl2_word_bound_31 (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1)
       have hdetU : det2C (mat2C 1 z 0 1) = 1 := by unfold det2C mat2C; ring
       rw [hdetU, one_mul]
     have hdet_eq : det2C B = a * (d - c * b / a) := by
-      unfold det2C a b c d
-      field_simp [ha_ne]
+      dsimp only [a, b, c, d]
+      unfold det2C
+      have ha' : B 0 0 ≠ 0 := ha_ne
+      field_simp [ha']
       ring
     intro h0
     rw [h0, mul_zero] at hdet_eq
@@ -713,28 +743,38 @@ theorem h7_gl2_word_bound_31 (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1)
   obtain ⟨hv2, _, _⟩ := (h7_conjugation_shear_eq65 r hr0 hr1).2.2.1 (c / a)
   obtain ⟨hv3, _, _⟩ := (h7_conjugation_shear_eq65 r hr0 hr1).2.2.2 (b / a)
   refine ⟨decompose31Word r z A, ?_, ?_, ?_⟩
-  · unfold decompose31Word
+  · dsimp only [decompose31Word]
     refine validWord_append (validWord_append (validWord_append hv1 hv2) ?_) hv3
     intro s hs
     simp only [List.mem_singleton] at hs
     subst hs
     exact ⟨ha_ne, hd_schur⟩
-  · unfold decompose31Word
+  · dsimp only [decompose31Word]
+    dsimp only [a, b, c, d, B] at hl2 hl3
     simp only [List.length_append, List.length_singleton, hl1, hl2, hl3]
-  · unfold decompose31Word
+  · dsimp only [decompose31Word]
+    change evalWord (upperShearWord r (-z) ++ lowerShearWord r (c / a) ++
+      [GenStep.diag a (d - c * b / a)] ++ upperShearWord r (b / a)) = A
     rw [evalWord_append, evalWord_append, evalWord_append, he1, he2, he3]
     have hdiag : evalWord ([GenStep.diag a (d - c * b / a)] : List (GenStep r)) =
         diag2C a (d - c * b / a) := by
-      unfold evalWord GenStep.toMat
-      rw [cMatMul_id2C_right]
-    rw [hdiag, mat2C_eq_iff]
-    unfold cMatMul diag2C mat2C a b c d B
-    simp only [Fin.sum_univ_two, Fin.isValue]
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · field_simp [ha_ne]; ring
-    · field_simp [ha_ne]; ring
-    · field_simp [ha_ne]; ring
-    · field_simp [ha_ne]; ring
+      simp only [evalWord, GenStep.toMat, cMatMul_id2C_right]
+    have hLU : cMatMul (mat2C 1 0 (c / a) 1)
+        (cMatMul (diag2C a (d - c * b / a)) (mat2C 1 (b / a) 0 1)) = B := by
+      rw [mat2C_eq_iff]
+      unfold cMatMul diag2C mat2C
+      dsimp only [a, b, c, d]
+      have ha' : B 0 0 ≠ 0 := ha_ne
+      simp only [Fin.sum_univ_two, Fin.isValue]
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> field_simp [ha'] <;> ring
+    have hAB : cMatMul (mat2C 1 (-z) 0 1) B = A := by
+      dsimp only [B]
+      rw [← cMatMul_assoc]
+      have hinv : cMatMul (mat2C 1 (-z) 0 1) (mat2C 1 z 0 1) = id2C := by
+        rw [mat2C_eq_iff]; unfold cMatMul id2C mat2C
+        simp only [Fin.sum_univ_two, Fin.isValue]; refine ⟨by ring, by ring, by ring, by ring⟩
+      rw [hinv, cMatMul_id2C_left]
+    rw [hdiag, cMatMul_assoc, cMatMul_assoc, hLU, hAB]
 
 /-- Single physical stage: arbitrary nonzero diagonal postfilter followed by `M(r)` or inverse
 `(D M(r))⁻¹` across `n` nodes. -/
@@ -770,7 +810,8 @@ lemma diag_as_two_stages {n : ℕ} (r : ℝ) (hr : r ^ 2 ≠ 1) (d₁ d₂ : Fin
     ∀ f, evalStageList [s₁, s₂] f = diag2C (d₁ f) (d₂ f) := by
   intro s₁ s₂
   refine ⟨⟨hr, hd⟩, ⟨hr, fun _ => ⟨one_ne_zero, one_ne_zero⟩⟩, fun f => ?_⟩
-  unfold evalStageList StageStep.toMat s₁ s₂
+  dsimp only [s₁, s₂]
+  simp only [evalStageList, StageStep.toMat]
   rw [cMatMul_id2C_right]
   have hid1 : diag2C ((1 : ℂ) / 1) ((1 : ℂ) / 1) = id2C := by
     rw [mat2C_eq_iff]; unfold diag2C id2C mat2C; simp only [div_one, and_self]
@@ -841,8 +882,8 @@ lemma UniformStep.toStages_spec {n : ℕ} (r : ℝ) (hr : r ^ 2 ≠ 1) (u : Unif
         subst hst
         exact ⟨hr, fun _ => ⟨one_ne_zero, one_ne_zero⟩⟩
       · intro f
-        unfold UniformStep.toStages evalStageList StageStep.toMat UniformStep.toMat
-          UniformStep.atNode GenStep.toMat
+        simp only [UniformStep.toStages, evalStageList, StageStep.toMat, UniformStep.toMat,
+          UniformStep.atNode, GenStep.toMat]
         have hdiag1 : diag2C (1 : ℂ) 1 = id2C := by
           rw [mat2C_eq_iff]; unfold diag2C id2C mat2C; simp only [and_self]
         rw [hdiag1, cMatMul_id2C_left, cMatMul_id2C_right]
@@ -854,8 +895,8 @@ lemma UniformStep.toStages_spec {n : ℕ} (r : ℝ) (hr : r ^ 2 ≠ 1) (u : Unif
         subst hst
         exact ⟨hr, fun _ => ⟨one_ne_zero, one_ne_zero⟩⟩
       · intro f
-        unfold UniformStep.toStages evalStageList StageStep.toMat UniformStep.toMat
-          UniformStep.atNode GenStep.toMat
+        simp only [UniformStep.toStages, evalStageList, StageStep.toMat, UniformStep.toMat,
+          UniformStep.atNode, GenStep.toMat]
         have hdiag1 : diag2C ((1 : ℂ) / 1) ((1 : ℂ) / 1) = id2C := by
           rw [mat2C_eq_iff]; unfold diag2C id2C mat2C; simp only [div_one, and_self]
         rw [hdiag1, cMatMul_id2C_right, cMatMul_id2C_right]
@@ -999,9 +1040,19 @@ lemma evalUniformList_swapAxes {n : ℕ} {r : ℝ} (l : List (UniformStep n r)) 
   | nil => simp only [List.map_nil, evalUniformList, cMatMul_id2C_left, hS2]
   | cons u rest ih =>
       simp only [List.map_cons, evalUniformList, UniformStep.swapAxes_toMat, ih]
-      rw [← cMatMul_assoc, ← cMatMul_assoc, cMatMul_assoc (mat2C 0 1 1 0) (u.toMat f),
-        cMatMul_assoc _ (mat2C 0 1 1 0) (mat2C 0 1 1 0), hS2, cMatMul_id2C_right,
-        cMatMul_assoc, cMatMul_assoc]
+      calc
+        cMatMul (cMatMul (mat2C 0 1 1 0) (cMatMul (u.toMat f) (mat2C 0 1 1 0)))
+            (cMatMul (mat2C 0 1 1 0) (cMatMul (evalUniformList rest f) (mat2C 0 1 1 0)))
+          = cMatMul (mat2C 0 1 1 0) (cMatMul (u.toMat f)
+              (cMatMul (cMatMul (mat2C 0 1 1 0) (mat2C 0 1 1 0))
+                (cMatMul (evalUniformList rest f) (mat2C 0 1 1 0)))) := by
+              simp only [cMatMul_assoc]
+        _ = cMatMul (mat2C 0 1 1 0)
+              (cMatMul (u.toMat f) (cMatMul (evalUniformList rest f) (mat2C 0 1 1 0))) := by
+              rw [hS2, cMatMul_id2C_left]
+        _ = cMatMul (mat2C 0 1 1 0)
+              (cMatMul (cMatMul (u.toMat f) (evalUniformList rest f)) (mat2C 0 1 1 0)) := by
+              rw [cMatMul_assoc]
 
 /-- Uniform 10-step upper shear across all `n` nodes simultaneously. -/
 noncomputable def uniformUpperShear {n : ℕ} (r : ℝ) (b : Fin n → ℂ) : List (UniformStep n r) :=
@@ -1114,7 +1165,10 @@ theorem h7_single_stage_word_bound_62 {n : ℕ} (r : ℝ) (hr0 : 0 < r) (hr1 : r
       have hu : det2C (mat2C 1 z 0 1) = 1 := by unfold det2C mat2C; ring
       rw [hu, one_mul]
     have hdet_eq : det2C (B f) = a f * schur f := by
-      unfold det2C a b c d schur; field_simp [ha_ne f]; ring
+      dsimp only [a, b, c, d, schur]
+      unfold det2C
+      have hBf00 : B f 0 0 ≠ 0 := ha_ne f
+      field_simp [hBf00]; ring
     rw [h0, mul_zero] at hdet_eq
     exact hdet f (by rw [← hdetB, hdet_eq])
   let word : List (UniformStep n r) :=
@@ -1127,7 +1181,7 @@ theorem h7_single_stage_word_bound_62 {n : ℕ} (r : ℝ) (hr0 : 0 < r) (hr1 : r
   obtain ⟨hv3, hl3, hev3⟩ := uniformUpperShear_spec r hr0 hr1 (fun f => b f / a f)
   have hword_valid : ∀ u ∈ word, u.Valid := by
     intro u hu
-    unfold word at hu
+    dsimp only [word] at hu
     simp only [List.mem_append, List.mem_singleton] at hu
     rcases hu with ((h | h) | rfl) | h
     · exact hv1 u h
@@ -1135,25 +1189,33 @@ theorem h7_single_stage_word_bound_62 {n : ℕ} (r : ℝ) (hr0 : 0 < r) (hr1 : r
     · exact fun f => ⟨ha_ne f, hschur_ne f⟩
     · exact hv3 u h
   have hword_len : word.length = 31 := by
-    unfold word
+    dsimp only [word]
     simp only [List.length_append, List.length_singleton, hl1, hl2, hl3]
   have hword_eval : ∀ f : Fin n, evalUniformList word f = A f := by
     intro f
-    unfold word
+    dsimp only [word]
     rw [evalUniformList_append, evalUniformList_append, evalUniformList_append,
       hev1 f, hev2 f, hev3 f]
     have hdiag : evalUniformList ([UniformStep.diag a schur] : List (UniformStep n r)) f =
         diag2C (a f) (schur f) := by
-      unfold evalUniformList UniformStep.toMat UniformStep.atNode GenStep.toMat
-      rw [cMatMul_id2C_right]
-    rw [hdiag, mat2C_eq_iff]
-    unfold cMatMul diag2C mat2C a b c d schur B
-    simp only [Fin.sum_univ_two, Fin.isValue]
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · field_simp [ha_ne f]; ring
-    · field_simp [ha_ne f]; ring
-    · field_simp [ha_ne f]; ring
-    · field_simp [ha_ne f]; ring
+      simp only [evalUniformList, UniformStep.toMat, UniformStep.atNode, GenStep.toMat,
+        cMatMul_id2C_right]
+    have hLU : cMatMul (mat2C 1 0 (c f / a f) 1)
+        (cMatMul (diag2C (a f) (schur f)) (mat2C 1 (b f / a f) 0 1)) = B f := by
+      rw [mat2C_eq_iff]
+      unfold cMatMul diag2C mat2C
+      dsimp only [a, b, c, d, schur]
+      have hBf00 : B f 0 0 ≠ 0 := ha_ne f
+      simp only [Fin.sum_univ_two, Fin.isValue]
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> field_simp [hBf00] <;> ring
+    have hAB : cMatMul (mat2C 1 (-z) 0 1) (B f) = A f := by
+      dsimp only [B]
+      rw [← cMatMul_assoc]
+      have hinv : cMatMul (mat2C 1 (-z) 0 1) (mat2C 1 z 0 1) = id2C := by
+        rw [mat2C_eq_iff]; unfold cMatMul id2C mat2C
+        simp only [Fin.sum_univ_two, Fin.isValue]; refine ⟨by ring, by ring, by ring, by ring⟩
+      rw [hinv, cMatMul_id2C_left]
+    rw [hdiag, cMatMul_assoc, cMatMul_assoc, hLU, hAB]
   have hact : (fun f => cMatMul (A f) (Z f)) =
       (fun f => cMatMul (evalUniformList word f) (Z f)) := by
     funext f; rw [hword_eval f]
@@ -1206,8 +1268,10 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
       let d := det2C G
       refine ⟨(c₀ * H 0 0 + c₁ * H 1 0) / d, (c₀ * H 0 1 + c₁ * H 1 1) / d, ?_⟩
       funext j
-      unfold matMulPanel H adjugate2C d det2C
-      field_simp [hdet]
+      have hdet' : G 0 0 * G 1 1 - G 0 1 * G 1 0 ≠ 0 := hdet
+      dsimp only [H, d]
+      unfold matMulPanel adjugate2C det2C mat2C
+      field_simp [hdet']
       ring
     · rintro ⟨d₀, d₁, rfl⟩
       refine ⟨d₀ * G 0 0 + d₁ * G 1 0, d₀ * G 0 1 + d₁ * G 1 1, ?_⟩
@@ -1225,10 +1289,9 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
         have hY0j : Y 0 j = 0 := by rw [congrFun hc j, hzero.1 j, hzero.2 j]; ring
         have hY1j : Y 1 j = 0 := by rw [congrFun hd j, hzero.1 j, hzero.2 j]; ring
         unfold matMulPanel id2C mat2C
-        rcases i with ⟨_ | _ | r, hr⟩
-        · rw [hY0j, hzero.1 j, hzero.2 j]; ring
-        · rw [hY1j, hzero.1 j, hzero.2 j]; ring
-        · omega
+        rcases fin2_eq_zero_or_one i with rfl | rfl
+        · rw [hY0j, hzero.1 j, hzero.2 j]; simp only [mat2C]; ring
+        · rw [hY1j, hzero.1 j, hzero.2 j]; simp only [mat2C]; ring
       · have hex_row : ∃ (u : Fin k → ℂ) (s₀ s₁ : ℂ), (∃ j₀, u j₀ ≠ 0) ∧
             (s₀ ≠ 0 ∨ s₁ ≠ 0) ∧
             (∀ j, X 0 j = s₀ * u j) ∧ (∀ j, X 1 j = s₁ * u j) := by
@@ -1240,13 +1303,13 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
               exact (mul_eq_zero.mp this).resolve_left ha0
             have hx1_nz : ∃ j₀, X 1 j₀ ≠ 0 := by
               by_contra h1
-              push_neg at h1
+              push Not at h1
               exact hzero ⟨hx0_zero, h1⟩
             exact ⟨X 1, 0, 1, hx1_nz, Or.inr one_ne_zero,
               fun j => by rw [hx0_zero j, zero_mul], fun j => by rw [one_mul]⟩
           · have hx0_nz : ∃ j₀, X 0 j₀ ≠ 0 := by
               by_contra h0
-              push_neg at h0
+              push Not at h0
               apply hzero
               refine ⟨h0, fun j => ?_⟩
               have := hlin j; rw [h0 j, mul_zero, zero_add] at this
@@ -1276,11 +1339,12 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
           unfold β; ring
         have hαβ_nz : α ≠ 0 ∨ β ≠ 0 := by
           by_contra h0
-          push_neg at h0
+          push Not at h0
           have hu0 : u j₀ = (c₀ * α + c₁ * β) * u j₀ := by
-            have := congrFun huc j₀
-            rw [this, hY0 j₀, hY1 j₀]
-            ring
+            calc
+              u j₀ = c₀ * Y 0 j₀ + c₁ * Y 1 j₀ := congrFun huc j₀
+              _ = c₀ * (α * u j₀) + c₁ * (β * u j₀) := by rw [hY0 j₀, hY1 j₀]
+              _ = (c₀ * α + c₁ * β) * u j₀ := by ring
           rw [h0.1, h0.2, mul_zero, mul_zero, add_zero, zero_mul] at hu0
           exact hu_nz hu0
         let p : ℂ := if α = 0 then 1 else 0
@@ -1289,7 +1353,7 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
           by_cases hα0 : α = 0
           · have hp : p = 1 := by simp [p, hα0]
             have hq : q = 0 := by simp [q, hα0]
-            have hβ0 : β ≠ 0 := hαβ_nz.resolve_left hα0
+            have hβ0 : β ≠ 0 := hαβ_nz.resolve_left (not_not.mpr hα0)
             rw [hα0, hp, hq]
             ring_nf
             exact neg_ne_zero.mpr hβ0
@@ -1308,12 +1372,12 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
             rw [hcalc]
             exact div_ne_zero hpq_det hs0
           · funext i j
-            unfold matMulPanel G mat2C
+            dsimp only [G]
+            unfold matMulPanel mat2C
             rw [hX0 j, hX1 j]
-            rcases i with ⟨_ | _ | r, hr⟩
+            rcases fin2_eq_zero_or_one i with rfl | rfl
             · rw [hY0 j]; field_simp [hs0]; ring
             · rw [hY1 j]; field_simp [hs0]; ring
-            · omega
         · have hs1 : s₁ ≠ 0 := hs_nz.resolve_left hs0
           let G := mat2C p ((α - p * s₀) / s₁) q ((β - q * s₀) / s₁)
           refine ⟨G, ?_, ?_⟩
@@ -1324,18 +1388,19 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
             rw [hcalc]
             exact div_ne_zero (neg_ne_zero.mpr hpq_det) hs1
           · funext i j
-            unfold matMulPanel G mat2C
+            dsimp only [G]
+            unfold matMulPanel mat2C
             rw [hX0 j, hX1 j]
-            rcases i with ⟨_ | _ | r, hr⟩
+            rcases fin2_eq_zero_or_one i with rfl | rfl
             · rw [hY0 j]; field_simp [hs1]; ring
             · rw [hY1 j]; field_simp [hs1]; ring
-            · omega
-    · push_neg at hdep
+    · push Not at hdep
       have hli : ∀ a b : ℂ, (∀ j, a * X 0 j + b * X 1 j = 0) → a = 0 ∧ b = 0 := by
         intro a b hab
         by_contra hnz
         rw [not_and_or] at hnz
-        exact hdep a b hnz hab
+        obtain ⟨j, hj⟩ := hdep a b hnz
+        exact hj (hab j)
       obtain ⟨g₀₀, g₀₁, hg0⟩ := (hrs (Y 0)).mpr ⟨1, 0, by funext j; ring⟩
       obtain ⟨g₁₀, g₁₁, hg1⟩ := (hrs (Y 1)).mpr ⟨0, 1, by funext j; ring⟩
       obtain ⟨h₀₀, h₀₁, hh0⟩ := (hrs (X 0)).mp ⟨1, 0, by funext j; ring⟩
@@ -1344,16 +1409,14 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
       let H := mat2C h₀₀ h₀₁ h₁₀ h₁₁
       have hYG : Y = matMulPanel G X := by
         funext i j
-        rcases i with ⟨_ | _ | r, hr⟩
+        rcases fin2_eq_zero_or_one i with rfl | rfl
         · exact congrFun hg0 j
         · exact congrFun hg1 j
-        · omega
       have hXH : X = matMulPanel H Y := by
         funext i j
-        rcases i with ⟨_ | _ | r, hr⟩
+        rcases fin2_eq_zero_or_one i with rfl | rfl
         · exact congrFun hh0 j
         · exact congrFun hh1 j
-        · omega
       have hHG_id : cMatMul H G = id2C := by
         have hcomp : X = matMulPanel (cMatMul H G) X := by
           rw [← matMulPanel_assoc, ← hYG, ← hXH]
@@ -1432,7 +1495,7 @@ theorem h7_directed_single_stage_test {k : ℕ} :
       rw [mat2C_eq_iff]
       unfold cMatMul diag2C mat2C
       simp only [Fin.sum_univ_two, Fin.isValue, zero_mul, add_zero, zero_add, mul_one]
-      refine ⟨rfl, ?_, ?_, rfl⟩
+      refine ⟨trivial, ?_, ?_, trivial⟩
       · rw [hu1]; field_simp [ha00]
       · have hconj : starRingEnd ℂ u = A 1 0 / A 1 1 := by
           rw [hu2]; exact Complex.ext (by simp) (by simp)
@@ -1461,48 +1524,56 @@ theorem h7_directed_single_stage_test {k : ℕ} :
         refine ⟨1, 1, one_ne_zero, one_ne_zero, ?_⟩
         funext i j
         unfold cMatMul diag2C mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, zero_mul, add_zero, zero_add, mul_one, one_mul]
-        rcases i with ⟨_ | _ | r, hr⟩
-        · have hi : (if (0 : Fin 2) = 0 then x' else y') = x' := by simp
-          rw [hi, hx', zero_mul]; linear_combination v j * hx
-        · have hi : (if (1 : Fin 2) = 0 then x' else y') = y' := by simp
-          rw [hi, hy', zero_mul]; linear_combination v j * hy
-        · omega
+        rcases fin2_eq_zero_or_one i with rfl | rfl
+        · simp only [Fin.sum_univ_two, Fin.isValue]
+          split_ifs with h
+          · rw [hx', zero_mul]; linear_combination v j * hx
+          · exact absurd rfl h
+        · simp only [Fin.sum_univ_two, Fin.isValue]
+          split_ifs with h
+          · exact absurd h (by decide)
+          · rw [hy', zero_mul]; linear_combination v j * hy
       · have hx' : x' = 0 := hx0.mp hx
         refine ⟨1, y' / (starRingEnd ℂ u * x + y), one_ne_zero,
           div_ne_zero (fun h => hy (hy0.mpr h)) hy, ?_⟩
         funext i j
         unfold cMatMul diag2C mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, zero_mul, add_zero, zero_add, mul_one, one_mul]
-        rcases i with ⟨_ | _ | r, hr⟩
-        · have hi : (if (0 : Fin 2) = 0 then x' else y') = x' := by simp
-          rw [hi, hx', zero_mul]; linear_combination v j * hx
-        · have hi : (if (1 : Fin 2) = 0 then x' else y') = y' := by simp
-          rw [hi]; field_simp [hy]; ring
-        · omega
+        rcases fin2_eq_zero_or_one i with rfl | rfl
+        · simp only [Fin.sum_univ_two, Fin.isValue]
+          split_ifs with h
+          · rw [hx', zero_mul]; linear_combination v j * hx
+          · exact absurd rfl h
+        · simp only [Fin.sum_univ_two, Fin.isValue]
+          split_ifs with h
+          · exact absurd h (by decide)
+          · field_simp [hy]; ring
       · have hy' : y' = 0 := hy0.mp hy
         refine ⟨x' / (x + u * y), 1, div_ne_zero (fun h => hx (hx0.mpr h)) hx, one_ne_zero, ?_⟩
         funext i j
         unfold cMatMul diag2C mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, zero_mul, add_zero, zero_add, mul_one, one_mul]
-        rcases i with ⟨_ | _ | r, hr⟩
-        · have hi : (if (0 : Fin 2) = 0 then x' else y') = x' := by simp
-          rw [hi]; field_simp [hx]; ring
-        · have hi : (if (1 : Fin 2) = 0 then x' else y') = y' := by simp
-          rw [hi, hy', zero_mul]; linear_combination v j * hy
-        · omega
+        rcases fin2_eq_zero_or_one i with rfl | rfl
+        · simp only [Fin.sum_univ_two, Fin.isValue]
+          split_ifs with h
+          · field_simp [hx]; ring
+          · exact absurd rfl h
+        · simp only [Fin.sum_univ_two, Fin.isValue]
+          split_ifs with h
+          · exact absurd h (by decide)
+          · rw [hy', zero_mul]; linear_combination v j * hy
       · refine ⟨x' / (x + u * y), y' / (starRingEnd ℂ u * x + y),
           div_ne_zero (fun h => hx (hx0.mpr h)) hx,
           div_ne_zero (fun h => hy (hy0.mpr h)) hy, ?_⟩
         funext i j
         unfold cMatMul diag2C mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, zero_mul, add_zero, zero_add, mul_one]
-        rcases i with ⟨_ | _ | r, hr⟩
-        · have hi : (if (0 : Fin 2) = 0 then x' else y') = x' := by simp
-          rw [hi]; field_simp [hx]; ring
-        · have hi : (if (1 : Fin 2) = 0 then x' else y') = y' := by simp
-          rw [hi]; field_simp [hy]; ring
-        · omega
+        rcases fin2_eq_zero_or_one i with rfl | rfl
+        · simp only [Fin.sum_univ_two, Fin.isValue]
+          split_ifs with h
+          · field_simp [hx]; ring
+          · exact absurd rfl h
+        · simp only [Fin.sum_univ_two, Fin.isValue]
+          split_ifs with h
+          · exact absurd h (by decide)
+          · field_simp [hy]; ring
   · intro Y u
     constructor
     · rintro ⟨d₁, d₂, _, _, rfl⟩
@@ -1734,10 +1805,11 @@ lemma frobSq4_actLeg1 (U : Fin 2 → Fin 2 → ℂ) (hU : IsUnitary2C U)
           simpa only [Fin.sum_univ_two, Fin.isValue] using hv
     _ = ∑ i₁ : Fin 2, ∑ i₂ : Fin 2, ∑ j₁ : Fin 2, ∑ j₂ : Fin 2,
             Complex.normSq (T i₁ i₂ j₁ j₂) := by
+          symm
           rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun j₁ _ => ?_)
+          refine Finset.sum_congr rfl (fun i₂ _ => ?_)
           rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun j₂ _ => Finset.sum_comm)
+          refine Finset.sum_congr rfl (fun j₁ _ => Finset.sum_comm)
 
 lemma frobSq4_actLeg2 (U : Fin 2 → Fin 2 → ℂ) (hU : IsUnitary2C U)
     (T : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) : frobSq4 (actLeg2 U T) = frobSq4 T := by
@@ -1758,6 +1830,7 @@ lemma frobSq4_actLeg2 (U : Fin 2 → Fin 2 → ℂ) (hU : IsUnitary2C U)
           simpa only [Fin.sum_univ_two, Fin.isValue] using hv
     _ = ∑ i₂ : Fin 2, ∑ j₁ : Fin 2, ∑ j₂ : Fin 2,
             Complex.normSq (T i₁ i₂ j₁ j₂) := by
+          symm
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl (fun j₁ _ => Finset.sum_comm)
 
@@ -1797,23 +1870,23 @@ lemma frobSq4_actBlock4 (U₁ U₂ V₁ V₂ : Fin 2 → Fin 2 → ℂ)
 
 lemma actLeg1_id (T : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) : actLeg1 id2C T = T := by
   funext i₁ i₂ j₁ j₂; unfold actLeg1 id2C mat2C
-  simp only [Fin.sum_univ_two, Fin.isValue]
-  rcases i₁ with ⟨_ | _ | r, hr⟩ <;> first | ring | omega
+  rcases fin2_eq_zero_or_one i₁ with rfl | rfl <;>
+    simp only [Fin.sum_univ_two, Fin.isValue] <;> ring
 
 lemma actLeg2_id (T : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) : actLeg2 id2C T = T := by
   funext i₁ i₂ j₁ j₂; unfold actLeg2 id2C mat2C
-  simp only [Fin.sum_univ_two, Fin.isValue]
-  rcases i₂ with ⟨_ | _ | r, hr⟩ <;> first | ring | omega
+  rcases fin2_eq_zero_or_one i₂ with rfl | rfl <;>
+    simp only [Fin.sum_univ_two, Fin.isValue] <;> ring
 
 lemma actLeg3Conj_id (T : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) : actLeg3Conj id2C T = T := by
   funext i₁ i₂ j₁ j₂; unfold actLeg3Conj id2C mat2C
-  simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero]
-  rcases j₁ with ⟨_ | _ | r, hr⟩ <;> first | ring | omega
+  rcases fin2_eq_zero_or_one j₁ with rfl | rfl <;>
+    simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero] <;> ring
 
 lemma actLeg4Conj_id (T : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) : actLeg4Conj id2C T = T := by
   funext i₁ i₂ j₁ j₂; unfold actLeg4Conj id2C mat2C
-  simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero]
-  rcases j₂ with ⟨_ | _ | r, hr⟩ <;> first | ring | omega
+  rcases fin2_eq_zero_or_one j₂ with rfl | rfl <;>
+    simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero] <;> ring
 
 lemma actLeg1_mul (A B : Fin 2 → Fin 2 → ℂ) (T : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) :
     actLeg1 (cMatMul A B) T = actLeg1 A (actLeg1 B T) := by
@@ -1901,10 +1974,10 @@ lemma unitaryAction_sub {n m₂ m₄ : ℕ} (U : Fin n → Fin 2 → Fin 2 → �
   cases Y with | mk b2y b4y =>
   unfold subList unitaryAction
   congr 1
-  · funext k; funext i j
+  · funext k; congr 1; funext i j
     unfold cMatMul adjoint2C
     simp only [Fin.sum_univ_two, Fin.isValue]; ring
-  · funext k; funext i₁ i₂ j₁ j₂
+  · funext k; congr 1; funext i₁ i₂ j₁ j₂
     unfold actBlock4 actLeg1 actLeg2 actLeg3Conj actLeg4Conj
     simp only [Fin.sum_univ_two, Fin.isValue]; ring
 
@@ -1938,8 +2011,8 @@ lemma stackSqNorm_sub_symm {n m₂ m₄ : ℕ} (X Y : WhitenedList n m₂ m₄) 
   congr 1
   · refine Finset.sum_congr rfl (fun k _ => ?_)
     unfold frobSq2C
-    simp only [← Complex.normSq_neg]
-    congr 1 <;> first | (congr 1; ring) | (congr 1; congr 1; ring) | ring
+    simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im]
+    ring
   · refine Finset.sum_congr rfl (fun k _ => ?_)
     unfold frobSq4
     refine Finset.sum_congr rfl (fun i₁ _ => Finset.sum_congr rfl (fun i₂ _ =>
@@ -2013,7 +2086,7 @@ lemma subList_add_cancel {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n m₂ m₄) 
     have hcs : Real.sqrt u₁ * Real.sqrt v₁ + Real.sqrt u₂ * Real.sqrt v₂ ≤
         Real.sqrt (u₁ + u₂) * Real.sqrt (v₁ + v₂) := by
       let x : Fin 2 → ℝ := fun i => if i = 0 then Real.sqrt u₁ else Real.sqrt u₂
-      let y : Fin 2 → ℝ := if · = 0 then Real.sqrt v₁ else Real.sqrt v₂
+      let y : Fin 2 → ℝ := fun i => if i = 0 then Real.sqrt v₁ else Real.sqrt v₂
       have hx0 : x 0 = Real.sqrt u₁ := by simp [x]
       have hx1 : x 1 = Real.sqrt u₂ := by simp [x]
       have hy0 : y 0 = Real.sqrt v₁ := by simp [y]
@@ -2089,7 +2162,10 @@ lemma subList_add_cancel {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n m₂ m₄) 
           ((X.b2 p.1).val p.2.1 p.2.2 - (Y.b2 p.1).val p.2.1 p.2.2) +
             ((Y.b2 p.1).val p.2.1 p.2.2 - (Z.b2 p.1).val p.2.1 p.2.2) := fun _ => by ring
     rw [Finset.sum_congr rfl (fun p _ => by rw [hfg p])]
-    exact hmink_gen _ _
+    exact hmink_gen
+      (fun p : Fin m₂ × Fin 2 × Fin 2 => (X.b2 p.1).val p.2.1 p.2.2 - (Y.b2 p.1).val p.2.1 p.2.2)
+      (fun p : Fin m₂ × Fin 2 × Fin 2 =>
+        (Y.b2 p.1).val p.2.1 p.2.2 - (Z.b2 p.1).val p.2.1 p.2.2)
   have hb4_nn : ∀ (P Q : WhitenedList n m₂ m₄),
       0 ≤ ∑ k : Fin m₄, frobSq4 (fun i₁ i₂ j₁ j₂ =>
         (P.b4 k).val i₁ i₂ j₁ j₂ - (Q.b4 k).val i₁ i₂ j₁ j₂) := fun P Q =>
@@ -2117,7 +2193,13 @@ lemma subList_add_cancel {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n m₂ m₄) 
         ((Y.b4 p.1).val p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 -
           (Z.b4 p.1).val p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2) := fun _ => by ring
     rw [Finset.sum_congr rfl (fun p _ => by rw [hfg p])]
-    exact hmink_gen _ _
+    exact hmink_gen
+      (fun p : Fin m₄ × Fin 2 × Fin 2 × Fin 2 × Fin 2 =>
+        (X.b4 p.1).val p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 -
+          (Y.b4 p.1).val p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2)
+      (fun p : Fin m₄ × Fin 2 × Fin 2 × Fin 2 × Fin 2 =>
+        (Y.b4 p.1).val p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 -
+          (Z.b4 p.1).val p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2)
   unfold stackNorm stackSqNorm subList
   exact hmerge (Finset.sum_nonneg (fun _ _ => frobSq2C_nonneg _)) (hb4_nn X Y)
     (Finset.sum_nonneg (fun _ _ => frobSq2C_nonneg _)) (hb4_nn Y Z) hb2_le hb4_le
@@ -2183,7 +2265,6 @@ lemma stackSqNorm_sub_eq_zero_iff {n m₂ m₄ : ℕ} (X Y : WhitenedList n m₂
           sub_eq_zero.mp (Complex.normSq_eq_zero.mp h10),
           sub_eq_zero.mp (Complex.normSq_eq_zero.mp h11)⟩
       cases xb2 k; cases yb2 k
-      dsimp only at hm hval
       subst hm.1; subst hm.2; subst hval; rfl
     · funext k
       have hk := h4k k (Finset.mem_univ k)
@@ -2205,7 +2286,6 @@ lemma stackSqNorm_sub_eq_zero_iff {n m₂ m₄ : ℕ} (X Y : WhitenedList n m₂
           Complex.normSq_nonneg _)).mp hk3 j₂ (Finset.mem_univ j₂)
         exact sub_eq_zero.mp (Complex.normSq_eq_zero.mp hk4)
       cases xb4 k; cases yb4 k
-      dsimp only at hm hval
       rcases hm with ⟨h1, h2, h3, h4'⟩
       subst h1; subst h2; subst h3; subst h4'; subst hval; rfl
   · rintro rfl
@@ -2249,13 +2329,11 @@ lemma continuous_real8ToMat2C_entry {n : ℕ} (f : Fin n) (i j : Fin 2) :
     Continuous (fun u : Fin n → Fin 8 → ℝ => (real8ToMat2C (u f) i j).im) := by
   have hcoord : ∀ idx : Fin 8, Continuous (fun u : Fin n → Fin 8 → ℝ => u f idx) := fun idx =>
     (continuous_apply idx).comp (continuous_apply f)
-  rcases i with ⟨_ | _ | r, hr⟩ <;> rcases j with ⟨_ | _ | s, hs⟩ <;>
-    first
-    | exact ⟨hcoord 0, hcoord 1⟩
-    | exact ⟨hcoord 2, hcoord 3⟩
-    | exact ⟨hcoord 4, hcoord 5⟩
-    | exact ⟨hcoord 6, hcoord 7⟩
-    | omega
+  rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
+  · exact ⟨hcoord 0, hcoord 1⟩
+  · exact ⟨hcoord 2, hcoord 3⟩
+  · exact ⟨hcoord 4, hcoord 5⟩
+  · exact ⟨hcoord 6, hcoord 7⟩
 
 /-- **Claim H8 (Equation 67, Compactness Attainment & Complete Whitened Metric)**:
 For any finite collection of 2nd and 4th order whitened tensor blocks on `n` vertices, the infimal
@@ -2355,17 +2433,15 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
       unfold real8ToMat2C mat2C at this
       simp only [Complex.normSq_apply] at this
       nlinarith [sq_nonneg (u f 6)]
-    rcases idx with ⟨_ | _ | _ | _ | _ | _ | _ | _ | r, hr⟩ <;>
-      first
-      | exact hsq1 _ hsq00
-      | exact hsq1 _ hsq01
-      | exact hsq1 _ hsq2
-      | exact hsq1 _ hsq3
-      | exact hsq1 _ hsq4
-      | exact hsq1 _ hsq5
-      | exact hsq1 _ hsq6
-      | exact hsq1 _ hsq7
-      | omega
+    rcases fin8_eq idx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact hsq1 _ hsq00
+    · exact hsq1 _ hsq01
+    · exact hsq1 _ hsq2
+    · exact hsq1 _ hsq3
+    · exact hsq1 _ hsq4
+    · exact hsq1 _ hsq5
+    · exact hsq1 _ hsq6
+    · exact hsq1 _ hsq7
   have hcont_cprod : ∀ (f g : (Fin n → Fin 8 → ℝ) → ℝ) (h k : (Fin n → Fin 8 → ℝ) → ℝ),
       Continuous f → Continuous g → Continuous h → Continuous k →
       Continuous (fun u => f u * h u + (-1) * (g u * k u)) ∧
@@ -2377,7 +2453,7 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
     have h_eq : USet = ⋂ (f : Fin n),
         { u | cMatMul (adjoint2C (real8ToMat2C (u f))) (real8ToMat2C (u f)) = id2C } ∩
         { u | cMatMul (real8ToMat2C (u f)) (adjoint2C (real8ToMat2C (u f))) = id2C } := by
-      ext u; simp only [USet, Set.mem_setOf_eq, Set.mem_iInter, Set.mem_inter_iff]; rfl
+      ext u; simp only [USet, Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_inter_iff]; rfl
     rw [h_eq]
     refine isClosed_iInter (fun f => ?_)
     have hcont_entry : ∀ (A B : (Fin n → Fin 8 → ℝ) → Fin 2 → Fin 2 → ℂ),
@@ -2397,7 +2473,7 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
           fun u => ((A u i 0).re * (B u 0 j).im + (A u i 0).im * (B u 0 j).re) +
             ((A u i 1).re * (B u 1 j).im + (A u i 1).im * (B u 1 j).re) := by
         funext u; unfold cMatMul; simp only [Fin.sum_univ_two, Fin.isValue,
-          Complex.add_im, Complex.mul_im]; ring
+          Complex.add_im, Complex.mul_im]
       rw [hre, him]
       exact ⟨h0.1.add h1.1, h0.2.add h1.2⟩
     have hU_c : ∀ i j, Continuous (fun u : Fin n → Fin 8 → ℝ => (real8ToMat2C (u f) i j).re) ∧
@@ -2410,7 +2486,7 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
       intro i j
       unfold adjoint2C
       simp only [Complex.conj_re, Complex.conj_im]
-      exact ⟨(hU_c j i).1, continuous_const.mul (hU_c j i).2⟩
+      exact ⟨(hU_c j i).1, (hU_c j i).2.neg⟩
     have hclosed_id : ∀ (M : (Fin n → Fin 8 → ℝ) → Fin 2 → Fin 2 → ℂ),
         (∀ i j, Continuous (fun u => (M u i j).re) ∧ Continuous (fun u => (M u i j).im)) →
         IsClosed { u : Fin n → Fin 8 → ℝ | M u = id2C } := by
@@ -2419,7 +2495,7 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
           ⋂ i : Fin 2, ⋂ j : Fin 2,
             { u | (M u i j).re = (id2C i j).re } ∩ { u | (M u i j).im = (id2C i j).im } := by
         ext u
-        simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_inter_iff]
+        simp only [Set.mem_ofPred_eq, Set.mem_iInter, Set.mem_inter_iff]
         constructor
         · intro hu i j; rw [hu]; exact ⟨rfl, rfl⟩
         · intro hu
@@ -2459,7 +2535,7 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
               (adjoint2C (real8ToMat2C (u (Q.b2 k).fNeg)) a b).im) := by
           intro a b; unfold adjoint2C; simp only [Complex.conj_re, Complex.conj_im]
           exact ⟨(continuous_real8ToMat2C_entry (Q.b2 k).fNeg b a).1,
-            continuous_const.mul (continuous_real8ToMat2C_entry (Q.b2 k).fNeg b a).2⟩
+            (continuous_real8ToMat2C_entry (Q.b2 k).fNeg b a).2.neg⟩
         have hQ_c : ∀ a b, Continuous (fun _ : Fin n → Fin 8 → ℝ => ((Q.b2 k).val a b).re) ∧
             Continuous (fun _ : Fin n → Fin 8 → ℝ => ((Q.b2 k).val a b).im) :=
           fun _ _ => ⟨continuous_const, continuous_const⟩
@@ -2478,7 +2554,7 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
               ((A u a 0).re * (B u 0 b).im + (A u a 0).im * (B u 0 b).re) +
               ((A u a 1).re * (B u 1 b).im + (A u a 1).im * (B u 1 b).re) := by
             funext u; unfold cMatMul; simp only [Fin.sum_univ_two, Fin.isValue,
-              Complex.add_im, Complex.mul_im]; ring
+              Complex.add_im, Complex.mul_im]
           rw [hr, hi]
           have p0 := hcont_cprod _ _ _ _ (hA a 0).1 (hA a 0).2 (hB 0 b).1 (hB 0 b).2
           have p1 := hcont_cprod _ _ _ _ (hA a 1).1 (hA a 1).2 (hB 1 b).1 (hB 1 b).2
@@ -2533,7 +2609,6 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
               ((g u i₁ 1).re * (T u 1 i₂ j₁ j₂).im +
                 (g u i₁ 1).im * (T u 1 i₂ j₁ j₂).re) := by
             funext u; simp only [Fin.sum_univ_two, Fin.isValue, Complex.add_im, Complex.mul_im]
-            ring
           rw [hr, hi]; exact ⟨p0.1.add p1.1, p0.2.add p1.2⟩
         · unfold actLeg2
           have p0 := hcont_cprod _ _ _ _ (hg i₂ 0).1 (hg i₂ 0).2
@@ -2553,7 +2628,6 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
               ((g u i₂ 1).re * (T u i₁ 1 j₁ j₂).im +
                 (g u i₂ 1).im * (T u i₁ 1 j₁ j₂).re) := by
             funext u; simp only [Fin.sum_univ_two, Fin.isValue, Complex.add_im, Complex.mul_im]
-            ring
           rw [hr, hi]; exact ⟨p0.1.add p1.1, p0.2.add p1.2⟩
         · unfold actLeg3Conj
           have p0 := hcont_cprod _ _ _ _ (hg j₁ 0).1 (continuous_const.mul (hg j₁ 0).2)
@@ -2665,16 +2739,17 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
     apply le_antisymm
     · exact csInf_le ⟨0, by rintro d ⟨_, _, rfl⟩; exact Real.sqrt_nonneg _⟩
         ⟨fun f => real8ToMat2C (u₀ f), hu₀, rfl⟩
-    · apply le_csInf ⟨obj u₀, ⟨fun f => real8ToMat2C (u₀ f), hu₀, rfl⟩⟩
-      rintro d ⟨U, hU, rfl⟩
-      have hu_mem : (fun f => mat2CToReal8 (U f)) ∈ USet := fun f => by
-        rw [real8ToMat2C_mat2CToReal8]; exact hU f
-      have hU_eq : (fun f => real8ToMat2C (mat2CToReal8 (U f))) = U := by
-        funext f; exact real8ToMat2C_mat2CToReal8 (U f)
-      have hle := hmin hu_mem
-      change obj u₀ ≤ obj (fun f => mat2CToReal8 (U f)) at hle
-      unfold obj at hle
-      rwa [hU_eq] at hle
+    · refine le_csInf ?_ ?_
+      · exact ⟨obj u₀, ⟨fun f => real8ToMat2C (u₀ f), hu₀, rfl⟩⟩
+      · rintro d ⟨U, hU, rfl⟩
+        have hu_mem : (fun f => mat2CToReal8 (U f)) ∈ USet := fun f => by
+          rw [real8ToMat2C_mat2CToReal8]; exact hU f
+        have hU_eq : (fun f => real8ToMat2C (mat2CToReal8 (U f))) = U := by
+          funext f; exact real8ToMat2C_mat2CToReal8 (U f)
+        have hle := hmin hu_mem
+        change obj u₀ ≤ obj (fun f => mat2CToReal8 (U f)) at hle
+        unfold obj at hle
+        rwa [hU_eq] at hle
   obtain ⟨U₀, hU₀, hd_eq⟩ := hmin_att X Y
   refine ⟨⟨U₀, hU₀, hd_eq⟩, ?_, ?_, ?_, ?_⟩
   · rw [hd_eq]; exact Real.sqrt_nonneg _
@@ -2753,11 +2828,12 @@ theorem h8_whitened_distance_metric {n m₂ m₄ : ℕ} (X Y Z : WhitenedList n 
             (stackSqNorm_sub_eq_zero_iff _ _ (fun _ => ⟨rfl, rfl⟩)
               (fun _ => ⟨rfl, rfl, rfl, rfl⟩)).mpr rfl
           rw [hsq, Real.sqrt_zero]
-        exact (csInf_le ⟨0, by rintro d ⟨_, _, rfl⟩; exact Real.sqrt_nonneg _⟩
-          ⟨U, hU, hzero.symm⟩).trans (le_refl _)
+        refine (csInf_le ⟨0, by rintro d ⟨_, _, rfl⟩; exact Real.sqrt_nonneg _⟩ ?_).trans
+          hzero.le
+        exact ⟨U, hU, rfl⟩
       · rw [hd_eq]; exact Real.sqrt_nonneg _
 /-- Squared diagonal operator scaling bound on 2x2 matrices. -/
-lemma frobSq2C_diag_sandwich_le (d₁ d₂ e₁ e₂ M₁ M₂ : ℝ) (hM1 : 0 ≤ M₁) (hM2 : 0 ≤ M₂)
+lemma frobSq2C_diag_sandwich_le (d₁ d₂ e₁ e₂ M₁ M₂ : ℝ) (_hM1 : 0 ≤ M₁) (_hM2 : 0 ≤ M₂)
     (hd₁ : |d₁| ≤ M₁) (hd₂ : |d₂| ≤ M₁) (he₁ : |e₁| ≤ M₂) (he₂ : |e₂| ≤ M₂)
     (A : Fin 2 → Fin 2 → ℂ) :
     frobSq2C (cMatMul (diag2C (d₁ : ℂ) (d₂ : ℂ))
@@ -2829,7 +2905,7 @@ lemma PosDiag2C.mul_invMat {a : ℝ} (ha : 0 < a) (P : PosDiag2C a) :
               (diag2C (1 / (P.eig 0 : ℂ)) (1 / (P.eig 1 : ℂ))) = id2C := by
             rw [mat2C_eq_iff]; unfold cMatMul diag2C id2C mat2C
             simp only [Fin.sum_univ_two, Fin.isValue]
-            refine ⟨by field_simp [he0], by ring, by ring, by field_simp [he1]⟩
+            refine ⟨by field_simp [he0]; ring, by ring, by ring, by field_simp [he1]; ring⟩
           rw [hdiag]
     _ = id2C := by rw [cMatMul_id2C_left, P.hQ.2]
 
@@ -2854,7 +2930,7 @@ lemma PosDiag2C.invMat_mul {a : ℝ} (ha : 0 < a) (P : PosDiag2C a) :
               (diag2C (P.eig 0 : ℂ) (P.eig 1 : ℂ)) = id2C := by
             rw [mat2C_eq_iff]; unfold cMatMul diag2C id2C mat2C
             simp only [Fin.sum_univ_two, Fin.isValue]
-            refine ⟨by field_simp [he0], by ring, by ring, by field_simp [he1]⟩
+            refine ⟨by field_simp [he0]; ring, by ring, by ring, by field_simp [he1]; ring⟩
           rw [hdiag]
     _ = id2C := by rw [cMatMul_id2C_left, P.hQ.2]
 
@@ -2955,8 +3031,8 @@ lemma vecSq2C_mulVec2C_le (M : Fin 2 → Fin 2 → ℂ) (v : Fin 2 → ℂ) :
     have hcs : (‖M i 0‖ * ‖v 0‖ + ‖M i 1‖ * ‖v 1‖) ^ 2 ≤
         (‖M i 0‖ ^ 2 + ‖M i 1‖ ^ 2) * (‖v 0‖ ^ 2 + ‖v 1‖ ^ 2) := by
       nlinarith [sq_nonneg (‖M i 0‖ * ‖v 1‖ - ‖M i 1‖ * ‖v 0‖)]
-    rw [Complex.sq_norm, Complex.sq_norm, Complex.sq_norm, Complex.sq_norm,
-      Complex.sq_norm] at hsq hcs
+    rw [Complex.sq_norm] at hsq
+    rw [Complex.sq_norm, Complex.sq_norm, Complex.sq_norm, Complex.sq_norm] at hcs
     unfold vecSq2C
     exact hsq.trans hcs
   unfold vecSq2C mulVec2C frobSq2C
@@ -3040,6 +3116,7 @@ lemma frobSq4_actLeg1_le (M : Fin 2 → Fin 2 → ℂ) (C : ℝ)
             Complex.normSq (T i₁ i₂ j₁ j₂) := by
           simp only [← Finset.mul_sum]
           congr 1
+          symm
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl (fun _ _ => ?_)
           rw [Finset.sum_comm]
@@ -3066,6 +3143,7 @@ lemma frobSq4_actLeg2_le (M : Fin 2 → Fin 2 → ℂ) (C : ℝ)
     _ = C * ∑ i₂ : Fin 2, ∑ j₁ : Fin 2, ∑ j₂ : Fin 2, Complex.normSq (T i₁ i₂ j₁ j₂) := by
           simp only [← Finset.mul_sum]
           congr 1
+          symm
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
 
@@ -3147,7 +3225,8 @@ theorem h8_power_error_budget (a e₀ : ℝ) (ha : 0 < a) (he₀ : 0 ≤ e₀) :
     let V : Fin 2 → Fin 2 → ℂ := fun i j => S₁ i j - S₂ i j
     have hsylv : ∀ i j, cMatMul S₁ V i j + cMatMul V S₂ i j = Δ i j := by
       intro i j
-      unfold V cMatMul Δ
+      dsimp only [V, Δ]
+      unfold cMatMul
       simp only [Fin.sum_univ_two, Fin.isValue]; ring
     let W : Fin 2 → Fin 2 → ℂ := cMatMul (adjoint2C P₁.Q) (cMatMul V P₂.Q)
     let D : Fin 2 → Fin 2 → ℂ := cMatMul (adjoint2C P₁.Q) (cMatMul Δ P₂.Q)
@@ -3168,16 +3247,21 @@ theorem h8_power_error_budget (a e₀ : ℝ) (ha : 0 < a) (he₀ : 0 ≤ e₀) :
         have h2 : cMatMul W E₂ = cMatMul (adjoint2C P₁.Q) (cMatMul (cMatMul V S₂) P₂.Q) := by
           unfold W; rw [cMatMul_assoc, cMatMul_assoc, ← hS2_r, ← cMatMul_assoc V S₂ P₂.Q]
         rw [h1, h2]
-        unfold D cMatMul
-        simp only [Fin.sum_univ_two, Fin.isValue, ← hsylv]
-        ring
+        dsimp only [D]
+        have hadd : ∀ (X Y Z₁ Z₂ : Fin 2 → Fin 2 → ℂ),
+            cMatMul X (cMatMul Z₁ Y) i j + cMatMul X (cMatMul Z₂ Y) i j =
+              cMatMul X (cMatMul (fun a b => Z₁ a b + Z₂ a b) Y) i j := by
+          intro X Y Z₁ Z₂; unfold cMatMul; simp only [Fin.sum_univ_two, Fin.isValue]; ring
+        rw [hadd]
+        have hSV : (fun a b => cMatMul S₁ V a b + cMatMul V S₂ a b) = Δ := by
+          funext a b; exact hsylv a b
+        rw [hSV]
       have hE : cMatMul E₁ W i j + cMatMul W E₂ i j =
           ((P₁.eig i + P₂.eig j : ℝ) : ℂ) * W i j := by
         unfold cMatMul E₁ E₂ diag2C mat2C
-        rcases i with ⟨_ | _ | r, hr⟩ <;> rcases j with ⟨_ | _ | s, hs⟩ <;>
-          first
-          | (simp only [Fin.sum_univ_two, Fin.isValue]; push_cast; ring)
-          | omega
+        rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+          rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+          (simp only [Fin.sum_univ_two, Fin.isValue]; push_cast; ring)
       rw [← hE]; exact hlhs
     have hW_le : frobSq2C W ≤ frobSq2C D / (4 * a) := by
       have hentry : ∀ i j : Fin 2,
@@ -3227,16 +3311,16 @@ theorem h8_power_error_budget (a e₀ : ℝ) (ha : 0 < a) (he₀ : 0 ≤ e₀) :
         change cMatMul P₁.invMat (cMatMul P₂.toMat P₂.invMat) = P₁.invMat
         rw [P₂.mul_invMat ha, cMatMul_id2C_right]
       have ha2 : cMatMul P₁.invMat (cMatMul S₁ P₂.invMat) = P₂.invMat := by
-        change cMatMul (cMatMul P₁.invMat P₁.toMat) P₂.invMat = P₂.invMat
-        rw [P₁.invMat_mul ha, cMatMul_id2C_left]
+        change cMatMul P₁.invMat (cMatMul P₁.toMat P₂.invMat) = P₂.invMat
+        rw [← cMatMul_assoc, P₁.invMat_mul ha, cMatMul_id2C_left]
       rw [ha1, ha2]
     have hinv_sq : frobSq2C (fun i j => P₁.invMat i j - P₂.invMat i j) ≤
         (1 / a ^ 2) * frobSq2C V := by
       rw [hinv_diff]
       have hneg : frobSq2C (fun i j => S₂ i j - S₁ i j) = frobSq2C V := by
         unfold frobSq2C V
-        simp only [← Complex.normSq_neg]
-        congr 1 <;> first | (congr 1; ring) | (congr 1; congr 1; ring) | ring
+        simp only [Complex.normSq_apply, Complex.sub_re, Complex.sub_im]
+        ring
       exact (PosDiag2C.invMat_frobSq_sandwich_le ha P₁ P₂ _).trans (by rw [hneg])
     have hinv_norm : frobNorm2C (fun i j => P₁.invMat i j - P₂.invMat i j) ≤
         e₀ / (2 * a * Real.sqrt a) := by
@@ -3338,7 +3422,7 @@ theorem h8_power_error_budget (a e₀ : ℝ) (ha : 0 < a) (he₀ : 0 ≤ e₀) :
           frobNorm2C (cMatMul ΔA (cMatMul (K.b2 k).val B'))
               ≤ frobNorm2C ΔA * ((1 / Real.sqrt a) * frobNorm2C (K.b2 k).val) := hrt
           _ ≤ epsW * ((1 / Real.sqrt a) * frobNorm2C (K.b2 k).val) :=
-              mul_le_mul_of_nonneg_right hΔA (by positivity)
+              mul_le_mul_of_nonneg_right hΔA (mul_nonneg (by positivity) (frobNorm2C_nonneg _))
           _ = epsW * (1 / Real.sqrt a) * frobNorm2C (K.b2 k).val := by ring
       have hnorm3 : frobNorm2C (cMatMul A (cMatMul (K.b2 k).val ΔB)) ≤
           (1 / Real.sqrt a) * epsW * frobNorm2C (K.b2 k).val := by
@@ -3378,7 +3462,8 @@ theorem h8_power_error_budget (a e₀ : ℝ) (ha : 0 < a) (he₀ : 0 ≤ e₀) :
         linarith
       have hnn_rhs : 0 ≤ (1 / a) * (e₂ k + (2 * e₀ / (2 * a)) * frobNorm2C (K.b2 k).val) := by
         have he2_nn : 0 ≤ e₂ k := (frobNorm2C_nonneg _).trans hk2
-        positivity
+        exact mul_nonneg (by positivity)
+          (add_nonneg he2_nn (mul_nonneg (by positivity) (frobNorm2C_nonneg _)))
       have hsq := pow_le_pow_left₀ (frobNorm2C_nonneg _) htot_norm 2
       unfold frobNorm2C at hsq
       rw [Real.sq_sqrt (frobSq2C_nonneg _), mul_pow] at hsq
@@ -3599,7 +3684,12 @@ theorem h8_power_error_budget (a e₀ : ℝ) (ha : 0 < a) (he₀ : 0 ≤ e₀) :
           E₂ i₁ i₂ j₁ j₂) E₃
         have ht3 := hmink4 (fun i₁ i₂ j₁ j₂ => E₀ i₁ i₂ j₁ j₂ + E₁ i₁ i₂ j₁ j₂) E₂
         have ht4 := hmink4 E₀ E₁
-        linarith
+        have hsum_le : Real.sqrt (frobSq4 (fun i₁ i₂ j₁ j₂ => E₀ i₁ i₂ j₁ j₂ +
+            E₁ i₁ i₂ j₁ j₂ + E₂ i₁ i₂ j₁ j₂ + E₃ i₁ i₂ j₁ j₂ + E₄ i₁ i₂ j₁ j₂)) ≤
+            (1 / a ^ 2) * e₄ k +
+              4 * ((1 / a ^ 2) * (e₀ / (2 * a)) * Real.sqrt (frobSq4 T₀)) := by
+          linarith
+        exact hsum_le.trans (le_of_eq (by ring))
       have hfrob4_nn : ∀ X : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ, 0 ≤ frobSq4 X := fun X => by
         unfold frobSq4
         exact Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ =>
@@ -3629,7 +3719,6 @@ lemma paramU2_unitary (φ ψ θ χ : ℝ) : IsUnitary2C (paramU2 φ ψ θ χ) :=
     rw [← Complex.exp_conj]
     congr 1
     simp only [map_mul, Complex.conj_I, Complex.conj_ofReal]
-    ring
   have hconj_neg : ∀ t : ℝ, starRingEnd ℂ (Complex.exp (-Complex.I * (t : ℂ))) =
       Complex.exp (Complex.I * (t : ℂ)) := fun t => by
     rw [← Complex.exp_conj]
@@ -3639,7 +3728,8 @@ lemma paramU2_unitary (φ ψ θ χ : ℝ) : IsUnitary2C (paramU2 φ ψ θ χ) :=
   have hmul_inv : ∀ t : ℝ,
       Complex.exp (Complex.I * (t : ℂ)) * Complex.exp (-Complex.I * (t : ℂ)) = 1 := fun t => by
     rw [← Complex.exp_add]
-    simp only [add_neg_cancel, Complex.exp_zero]
+    have h0 : Complex.I * (t : ℂ) + -Complex.I * (t : ℂ) = 0 := by ring
+    rw [h0, Complex.exp_zero]
   have hsc : (Real.cos θ : ℂ) ^ 2 + (Real.sin θ : ℂ) ^ 2 = 1 := by
     norm_cast
     rw [add_comm]
@@ -3661,20 +3751,8 @@ lemma paramU2_unitary (φ ψ θ χ : ℝ) : IsUnitary2C (paramU2 φ ψ θ χ) :=
                 (Real.sin θ : ℂ) ^ 2 := by ring
         _ = 1 * (Real.cos θ : ℂ) ^ 2 + 1 * (Real.sin θ : ℂ) ^ 2 := by rw [hmul_inv, hmul_inv]
         _ = 1 := by rw [one_mul, one_mul, hsc]
-    · calc
-        Complex.exp (-Complex.I * (φ : ℂ)) * (Real.cos θ : ℂ) *
-            (-Complex.exp (Complex.I * (χ : ℂ)) * Complex.exp (-Complex.I * (ψ : ℂ)) *
-              (Real.sin θ : ℂ)) +
-          Complex.exp (-Complex.I * (ψ : ℂ)) * (Real.sin θ : ℂ) *
-            (Complex.exp (Complex.I * (χ : ℂ)) * Complex.exp (-Complex.I * (φ : ℂ)) *
-              (Real.cos θ : ℂ))
-            = 0 := by ring
-    · calc
-        -Complex.exp (-Complex.I * (χ : ℂ)) * Complex.exp (Complex.I * (ψ : ℂ)) *
-            (Real.sin θ : ℂ) * (Complex.exp (Complex.I * (φ : ℂ)) * (Real.cos θ : ℂ)) +
-          Complex.exp (-Complex.I * (χ : ℂ)) * Complex.exp (Complex.I * (φ : ℂ)) *
-            (Real.cos θ : ℂ) * (Complex.exp (Complex.I * (ψ : ℂ)) * (Real.sin θ : ℂ))
-            = 0 := by ring
+    · ring
+    · ring
     · calc
         -Complex.exp (-Complex.I * (χ : ℂ)) * Complex.exp (Complex.I * (ψ : ℂ)) *
             (Real.sin θ : ℂ) *
@@ -3819,7 +3897,8 @@ lemma unitary_eq_paramU2 (U : Fin 2 → Fin 2 → ℂ) (hU : IsUnitary2C U) :
       unfold cMatMul adjoint2C id2C mat2C at h
       simpa only [Fin.sum_univ_two, Fin.isValue] using h
     refine ⟨?_, ?_⟩
-    · calc
+    · symm
+      calc
         zdet * (-starRingEnd ℂ (U 1 0))
             = -U 0 0 * (starRingEnd ℂ (U 1 0) * U 1 1) +
                 U 1 0 * starRingEnd ℂ (U 1 0) * U 0 1 := by unfold zdet; ring
@@ -3830,7 +3909,8 @@ lemma unitary_eq_paramU2 (U : Fin 2 → Fin 2 → ℂ) (hU : IsUnitary2C U) :
             rw [hsub]
         _ = (U 0 0 * starRingEnd ℂ (U 0 0) + U 1 0 * starRingEnd ℂ (U 1 0)) * U 0 1 := by ring
         _ = U 0 1 := by rw [h00_id, one_mul]
-    · calc
+    · symm
+      calc
         zdet * starRingEnd ℂ (U 0 0)
             = U 0 0 * starRingEnd ℂ (U 0 0) * U 1 1 -
                 U 1 0 * (starRingEnd ℂ (U 0 0) * U 0 1) := by unfold zdet; ring
@@ -3863,7 +3943,7 @@ lemma unitary_eq_paramU2 (U : Fin 2 → Fin 2 → ℂ) (hU : IsUnitary2C U) :
   have hconj_exp : ∀ t : ℝ, starRingEnd ℂ (Complex.exp (Complex.I * (t : ℂ))) =
       Complex.exp (-Complex.I * (t : ℂ)) := fun t => by
     rw [← Complex.exp_conj]
-    congr 1; simp only [map_mul, Complex.conj_I, Complex.conj_ofReal]; ring
+    congr 1; simp only [map_mul, Complex.conj_I, Complex.conj_ofReal]
   refine ⟨φ, ψ, χ, θ, (hangle_range _).1, (hangle_range _).2, (hangle_range _).1,
     (hangle_range _).2, (hangle_range _).1, (hangle_range _).2, hθ0, hθpi, ?_⟩
   rw [mat2C_eq_iff]
@@ -3919,7 +3999,8 @@ lemma grid_snap_circle (k : ℕ) (hk : 0 < k) (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x
     rw [hmk]
     have h2pi : Complex.I * ((2 * Real.pi * (k : ℝ) / (k : ℝ) : ℝ) : ℂ) =
         2 * (Real.pi : ℂ) * Complex.I := by
-      push_cast; field_simp [hk_pos.ne']; ring
+      have hkc : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
+      push_cast; field_simp [hkc]; ring
     rw [h2pi, Complex.exp_two_pi_mul_I]
     simp only [Nat.cast_zero, mul_zero, zero_div, Complex.ofReal_zero, Complex.exp_zero]
   · have hm_lt_k : m < k := lt_of_le_of_ne hm_le_k hmk
@@ -4158,7 +4239,8 @@ lemma paramU2_perturbation_bound (φ ψ θ χ φ' ψ' θ' χ' δ : ℝ) (hδ : 0
           -(Complex.exp (Complex.I * (χ : ℂ)) - Complex.exp (Complex.I * (χ' : ℂ))) *
             Complex.exp (Complex.I * ((-ψ' : ℝ) : ℂ)) * (Real.sin θ' : ℂ) := by
         push_cast; ring
-      rw [hrew, Complex.normSq_mul, Complex.normSq_mul, Complex.normSq_neg, ← Complex.sq_norm,
+      rw [hrew, Complex.normSq_mul, Complex.normSq_mul, Complex.normSq_neg,
+        ← Complex.sq_norm (Complex.exp (Complex.I * ((-ψ' : ℝ) : ℂ))),
         Complex.norm_exp_I_mul_ofReal, one_pow, mul_one, Complex.normSq_ofReal, sq]
     have h1 : Complex.normSq (v2_m2 1 - v2' 1) =
         Complex.normSq (Complex.exp (Complex.I * (χ : ℂ)) -
@@ -4171,7 +4253,8 @@ lemma paramU2_perturbation_bound (φ ψ θ χ φ' ψ' θ' χ' δ : ℝ) (hδ : 0
           (Complex.exp (Complex.I * (χ : ℂ)) - Complex.exp (Complex.I * (χ' : ℂ))) *
             Complex.exp (Complex.I * ((-φ' : ℝ) : ℂ)) * (Real.cos θ' : ℂ) := by
         push_cast; ring
-      rw [hrew, Complex.normSq_mul, Complex.normSq_mul, ← Complex.sq_norm,
+      rw [hrew, Complex.normSq_mul, Complex.normSq_mul,
+        ← Complex.sq_norm (Complex.exp (Complex.I * ((-φ' : ℝ) : ℂ))),
         Complex.norm_exp_I_mul_ofReal, one_pow, mul_one, Complex.normSq_ofReal, sq]
     rw [h0, h1, ← mul_add, hunit, mul_one, ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)]
     exact (hexp_diff χ χ').trans hχ
@@ -4247,7 +4330,7 @@ theorem h8_grid_discretization_bound {n m₂ m₄ : ℕ} (k : ℕ) (hk : 0 < k)
       have h := congrArg (starRingEnd ℂ) hab
       rw [← Complex.exp_conj, ← Complex.exp_conj] at h
       have hs : ∀ t : ℝ, starRingEnd ℂ (Complex.I * (t : ℂ)) = -Complex.I * (t : ℂ) := fun t => by
-        simp only [map_mul, Complex.conj_I, Complex.conj_ofReal]; ring
+        simp only [map_mul, Complex.conj_I, Complex.conj_ofReal]
       rwa [hs a, hs b] at h
     have heq_grid : GridMat idx =
         paramU2 φ' ψ' (Real.pi * (jθ : ℝ) / (2 * (k : ℝ))) χ' := by
@@ -4488,7 +4571,7 @@ theorem h8_cauchy_limit_nonrealizable_witness :
           (1 / Real.sqrt ε) ^ 4 = 1 / (Real.sqrt ε ^ 2) ^ 2 := by ring
           _ = 1 / ε ^ 2 := by rw [hsq]
       rw [h4, div_pow, one_pow, hsq]
-      field_simp [hε0.ne']
+      field_simp [hε0.ne', (by linarith : 1 + ε ≠ 0)]; ring
   · intro Ef Eg Ec Ed c4f c4g hf hg hc hdiff himp hc4f hc4g
     have hd0 : Ed = 0 := by rw [hdiff, hf, hg, hc]; norm_num
     have heq := himp hd0
@@ -4799,7 +4882,7 @@ theorem i14_nonneg_quadratic_zero_set_linear {d : ℕ} (B : (Fin d → ℝ) → 
         have hex_k : ∃ k : Fin (rest.length + 2),
             ∀ g ∈ f₀ :: rest, addT N₀ (smulT (k : ℝ) Nf) g ≠ ⟨0, 0, 0⟩ := by
           by_contra hbad
-          push_neg at hbad
+          push Not at hbad
           have hchoose : ∀ k : Fin (rest.length + 2),
               ∃ g ∈ f₀ :: rest, addT N₀ (smulT (k : ℝ) Nf) g = ⟨0, 0, 0⟩ := hbad
           choose gfun hgmem hg0 using hchoose
@@ -5412,7 +5495,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
           { u : Fin n → Fin 6 → ℝ | S f ∨ u f k = 0 }) ∩
           { u | normSum u = 1 } := by
         ext u
-        simp only [Sphere, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter]
+        simp only [Sphere, Set.mem_ofPred_eq, Set.mem_inter_iff, Set.mem_iInter]
         constructor
         · rintro ⟨h1, h2⟩
           refine ⟨fun f k => ?_, h2⟩
@@ -5764,7 +5847,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
         (activeResidualSq_eq_zero_iff S X _).mp hres0
       have hnz : ∃ f, S f ∧ real6ToTraceless (u f) ≠ ⟨0, 0, 0⟩ := by
         by_contra h0
-        push_neg at h0
+        push Not at h0
         have hns0 : normSum u = 0 := by
           unfold normSum
           refine Finset.sum_eq_zero (fun f _ => ?_)
@@ -5869,12 +5952,12 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
             have hwq : w * qFn u ≤ resFn u_r / 2 := by
               have h1 : w * qFn u ≤ w * M_q := mul_le_mul_of_nonneg_left hq_le hw_pos.le
               have h2 : w * M_q = resFn u_r / 2 := by
-                unfold w; field_simp [hMq_pos.ne']
+                unfold w; field_simp [hMq_pos.ne']; ring
               linarith
             have hm_le : m ≤ resFn u_r / 2 := min_le_left _ _
             linarith
           · have hnot : m_q / 2 < -qFn u := by
-              by_contra hle; push_neg at hle; exact hus ⟨hu, hle⟩
+              by_contra hle; push Not at hle; exact hus ⟨hu, hle⟩
             have hres0 := hres_nn u
             have hm_le : m ≤ w * m_q / 2 := min_le_right _ _
             have hwq : w * (m_q / 2) ≤ -w * qFn u := by
@@ -5883,7 +5966,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
             linarith
         · refine ⟨1, m_q / 2, zero_le_one, by positivity, fun u hu => ?_⟩
           have hnot : m_q / 2 < -qFn u := by
-            by_contra hle; push_neg at hle; exact hspos_ne ⟨u, hu, hle⟩
+            by_contra hle; push Not at hle; exact hspos_ne ⟨u, hu, hle⟩
           linarith [hres_nn u]
       · obtain ⟨u_r, hu_r, hmin_r⟩ :=
           hSphere_cpt.exists_isMinOn hSphere_ne hcont_resFn.continuousOn
@@ -5896,7 +5979,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
         exact hmin_r hu
     obtain ⟨w, m, hw, hm, hwm⟩ := hex_wm
     let δ : ℝ := Real.sqrt (m / 32)
-    have hδ_pos : 0 < δ := by unfold δ; positivity
+    have hδ_pos : 0 < δ := by unfold δ; exact Real.sqrt_pos.mpr (by positivity)
     refine ⟨w, δ, hw, hδ_pos, ?_⟩
     intro T hT_supp hT_nz
     let N : ℝ := Real.sqrt (∑ f : Fin n, if S f then (T f).frobSq else 0)
@@ -5976,8 +6059,9 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
         unfold Traceless2C.toMat mat2C
         have hc_div : ∀ z : ℂ, z / (N : ℂ) = ((1 / N : ℝ) : ℂ) * z := fun z => by
           push_cast; ring
-        rcases i with ⟨_ | _ | r, hr⟩ <;> rcases j with ⟨_ | _ | s, hs⟩ <;>
-          first | (rw [hc_div]; ring) | omega
+        rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+          rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+          (rw [hc_div]; ring)
       have hslot_sc : ∀ j (f : Fin n) (Z : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) i₁ i₂ p₁ p₂,
           actBlock4Slot j (real6ToTraceless (u f)).toMat Z i₁ i₂ p₁ p₂ =
             ((1 / N : ℝ) : ℂ) * actBlock4Slot j (T f).toMat Z i₁ i₂ p₁ p₂ := by
@@ -6549,22 +6633,22 @@ theorem i14_closure_path_approximation (v w : Fin 4 → Fin 2 → ℂ)
       have h0 : (fun k : Fin 4 => if k = 0 then w k else v k) =
           (fun j : Fin 4 => if (match j with | 0 => true | 1 => false | 2 => false
             | 3 => false) then w j else v j) := by
-        funext k; rcases k with ⟨_ | _ | _ | _ | r, hr⟩ <;> first | rfl | omega
+        funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
       have h1 : (fun k : Fin 4 => if k = 1 then w k else v k) =
           (fun j : Fin 4 => if (match j with | 0 => false | 1 => true | 2 => false
             | 3 => false) then w j else v j) := by
-        funext k; rcases k with ⟨_ | _ | _ | _ | r, hr⟩ <;> first | rfl | omega
+        funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
       have h2 : (fun k : Fin 4 => if k = 2 then w k else v k) =
           (fun j : Fin 4 => if (match j with | 0 => false | 1 => false | 2 => true
             | 3 => false) then w j else v j) := by
-        funext k; rcases k with ⟨_ | _ | _ | _ | r, hr⟩ <;> first | rfl | omega
+        funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
       have h3 : (fun k : Fin 4 => if k = 3 then w k else v k) =
           (fun j : Fin 4 => if (match j with | 0 => false | 1 => false | 2 => false
             | 3 => true) then w j else v j) := by
-        funext k; rcases k with ⟨_ | _ | _ | _ | r, hr⟩ <;> first | rfl | omega
+        funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
       have hv0 : v = fun j : Fin 4 => if (match j with | 0 => false | 1 => false | 2 => false
           | 3 => false) then w j else v j := by
-        funext k; rcases k with ⟨_ | _ | _ | _ | r, hr⟩ <;> first | rfl | omega
+        funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
       rw [← h0, ← h1, ← h2, ← h3, ← hv0]
       have hmulJ : ∀ j : Fin 4, d * (if J j then Wj j i₁ i₂ p₁ p₂ else 0) =
           (if J j then d else 0) * Wj j i₁ i₂ p₁ p₂ := fun j => by
@@ -6852,8 +6936,8 @@ theorem i14_closure_path_approximation (v w : Fin 4 → Fin 2 → ℂ)
           ‖z‖ * Real.sqrt (frobSq4 W) := by
       intro z W
       unfold frobSq4
-      simp only [Complex.normSq_mul, ← Finset.mul_sum, Real.sqrt_mul (Complex.normSq_nonneg z),
-        ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg z)]
+      simp only [Complex.normSq_mul, ← Finset.mul_sum]
+      rw [Real.sqrt_mul (Complex.normSq_nonneg z), ← Complex.sq_norm, Real.sqrt_sq (norm_nonneg z)]
     have hrew16 : (fun i₁ i₂ p₁ p₂ => Xh i₁ i₂ p₁ p₂ - target i₁ i₂ p₁ p₂) =
         fun i₁ i₂ p₁ p₂ => ∑ p : Bool × Bool × Bool × Bool,
           diffCoeff p.1 p.2.1 p.2.2.1 p.2.2.2 * W4 p.1 p.2.1 p.2.2.1 p.2.2.2 i₁ i₂ p₁ p₂ := by
@@ -7554,7 +7638,7 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
   -- Part 3: Sharp lower bound `c_low * δ^{-(m + 1/2)} ≤ √(∑ (T k).frobSq)`
   · let C_p : ℝ := 2 * (m : ℝ) + 2
     let C_step : ℝ := Real.sqrt (((m : ℝ) + 1) * (2 * C_p ^ 2 + 20))
-    have hCs_pos : 0 < C_step := by unfold C_step; positivity
+    have hCs_pos : 0 < C_step := by unfold C_step; exact Real.sqrt_pos.mpr (by positivity)
     let c_low : ℝ := (1 / Real.sqrt 8) / C_step ^ m
     refine ⟨c_low, div_pos (one_div_pos.mpr (Real.sqrt_pos.mpr (by norm_num)))
       (pow_pos hCs_pos m), ?_⟩
@@ -7787,7 +7871,7 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
       have hb_bd : ‖(T ⟨j.1 + 1, by omega⟩).b‖ ≤ 2 * δ * M j.1 := by
         have h00 := hentry 0 0
         unfold cMatMul cafEdgeMat adjoint2C Traceless2C.toMat mat2C at h00
-        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, mul_one, add_zero, zero_add,
+        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, mul_one, one_mul, add_zero, zero_add,
           zero_sub] at h00
         rwa [norm_neg, Complex.norm_conj] at h00
       have hc_bd : ‖(T ⟨j.1, by omega⟩).c‖ ≤ 2 * δ * M j.1 := by
@@ -7800,7 +7884,8 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
           2 * δ * M j.1 := by
         have h01 := hentry 0 1
         unfold cMatMul cafEdgeMat adjoint2C Traceless2C.toMat mat2C at h01
-        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, mul_one, add_zero, zero_add] at h01
+        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, mul_one, one_mul, add_zero,
+          zero_add] at h01
         have heq : (T ⟨j.1, by omega⟩).p - -starRingEnd ℂ (T ⟨j.1 + 1, by omega⟩).p =
             (T ⟨j.1, by omega⟩).p + starRingEnd ℂ (T ⟨j.1 + 1, by omega⟩).p := by ring
         rwa [heq] at h01
@@ -8151,10 +8236,10 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
             have hd : Tfn ⟨k.1 + 1, by omega⟩ = ⟨1, 0, 0⟩ := by
               unfold Tfn; simp [hnot]
             rw [hd]
+            rw [mat2C_eq_iff]
             unfold adjoint2C Traceless2C.toMat mat2C
-            ext a b
-            rcases a with ⟨_ | _ | r1, h1⟩ <;> rcases b with ⟨_ | _ | r2, h2⟩ <;>
-              first | omega | (simp only [map_one, map_zero, map_neg])
+            simp only [map_one, map_zero, map_neg]
+            exact ⟨rfl, rfl, rfl, rfl⟩
           have hval : (Yh.b2 k).val = mat2C 1 1 0 (h : ℂ) := by
             unfold Yh; simp only [hlast, if_true]
           have hpow1 : m - 1 - k.1 = 0 := by omega
@@ -8189,10 +8274,10 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
                   ((-2 / h ^ (m - (k.1 + 1)) : ℝ) : ℂ), 0⟩ := by
               unfold Tfn; simp [hk1_lt]
             rw [hd]
+            rw [mat2C_eq_iff]
             unfold adjoint2C Traceless2C.toMat mat2C
-            ext a b
-            rcases a with ⟨_ | _ | r1, h1⟩ <;> rcases b with ⟨_ | _ | r2, h2⟩ <;>
-              first | omega | (simp only [Complex.conj_ofReal, map_zero, map_neg])
+            simp only [Complex.conj_ofReal, map_zero, map_neg]
+            exact ⟨rfl, rfl, rfl, rfl⟩
           have hval : (Yh.b2 k).val = mat2C 0 1 (h : ℂ) 0 := by
             unfold Yh; simp only [hlast, if_false]
           have hpow_p : m - 1 - k.1 = (m - 1 - (k.1 + 1)) + 1 := by omega
@@ -8202,7 +8287,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
           simp only [Fin.sum_univ_two, Fin.isValue, hpow_p, hpow_b, pow_succ, mul_zero, zero_mul,
             add_zero, zero_add, mul_one]
           refine ⟨?_, ?_, ?_, rfl⟩
-          · push_cast; field_simp [hne]
+          · push_cast; field_simp [hne]; ring
           · push_cast; ring
           · push_cast; ring
       · have hk0 : k = 0 := Fin.ext (by omega)
@@ -8224,24 +8309,31 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
           have hval : (Yh.b4 0).val = selfFourInt := rfl
           rw [hval]
           funext i₁ i₂ p₁ p₂
-          rcases j with ⟨_ | _ | _ | _ | r, hr⟩
+          rcases fin4_eq j with rfl | rfl | rfl | rfl
           · unfold actBlock4Slot actLeg1 selfFourInt mat2C
-            rcases i₁ with ⟨_ | _ | r1, h1⟩ <;> rcases i₂ with ⟨_ | _ | r2, h2⟩ <;>
-              rcases p₁ with ⟨_ | _ | r3, h3⟩ <;> rcases p₂ with ⟨_ | _ | r4, h4⟩ <;>
-              first | omega | (simp [Fin.sum_univ_two])
+            rcases fin2_eq_zero_or_one i₁ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one i₂ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one p₁ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one p₂ with rfl | rfl <;>
+              simp [Fin.sum_univ_two]
           · unfold actBlock4Slot actLeg2 selfFourInt mat2C
-            rcases i₁ with ⟨_ | _ | r1, h1⟩ <;> rcases i₂ with ⟨_ | _ | r2, h2⟩ <;>
-              rcases p₁ with ⟨_ | _ | r3, h3⟩ <;> rcases p₂ with ⟨_ | _ | r4, h4⟩ <;>
-              first | omega | (simp [Fin.sum_univ_two])
+            rcases fin2_eq_zero_or_one i₁ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one i₂ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one p₁ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one p₂ with rfl | rfl <;>
+              simp [Fin.sum_univ_two]
           · unfold actBlock4Slot actLeg3Conj selfFourInt mat2C
-            rcases i₁ with ⟨_ | _ | r1, h1⟩ <;> rcases i₂ with ⟨_ | _ | r2, h2⟩ <;>
-              rcases p₁ with ⟨_ | _ | r3, h3⟩ <;> rcases p₂ with ⟨_ | _ | r4, h4⟩ <;>
-              first | omega | (simp [Fin.sum_univ_two])
+            rcases fin2_eq_zero_or_one i₁ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one i₂ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one p₁ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one p₂ with rfl | rfl <;>
+              simp [Fin.sum_univ_two]
           · unfold actBlock4Slot actLeg4Conj selfFourInt mat2C
-            rcases i₁ with ⟨_ | _ | r1, h1⟩ <;> rcases i₂ with ⟨_ | _ | r2, h2⟩ <;>
-              rcases p₁ with ⟨_ | _ | r3, h3⟩ <;> rcases p₂ with ⟨_ | _ | r4, h4⟩ <;>
-              first | omega | (simp [Fin.sum_univ_two])
-          · omega
+            rcases fin2_eq_zero_or_one i₁ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one i₂ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one p₁ with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one p₂ with rfl | rfl <;>
+              simp [Fin.sum_univ_two]
         rw [hact_diag j₁, hact_diag j₂]
     have hnorm_bd : stackNorm (subList Yh (sharpIntFamily m hm)) ≤ Real.sqrt (m : ℝ) * h := by
       unfold stackNorm
@@ -8296,7 +8388,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
     exact ⟨hq_ok, hker_ok, hnorm_bd, hfrob_bd⟩
   · let C_p : ℝ := 2 * (m : ℝ) + 6
     let C_step : ℝ := Real.sqrt (((m : ℝ) + 1) * (2 * C_p ^ 2 + 32))
-    have hCs_pos : 0 < C_step := by unfold C_step; positivity
+    have hCs_pos : 0 < C_step := by unfold C_step; exact Real.sqrt_pos.mpr (by positivity)
     let c_low : ℝ := Real.sqrt 2 / C_step ^ m
     refine ⟨c_low, div_pos (Real.sqrt_pos.mpr (by norm_num)) (pow_pos hCs_pos m), ?_⟩
     intro δ hδ0 hδ1 Y T hY2 hY4 hdist ⟨hker, hq⟩
@@ -8639,7 +8731,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
       have hb_bd : ‖(T ⟨j.1 + 1, by omega⟩).b‖ ≤ 2 * δ * M j.1 := by
         have h00 := hentry 0 0
         unfold cMatMul cafEdgeMat adjoint2C Traceless2C.toMat mat2C at h00
-        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, mul_one, add_zero, zero_add,
+        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, mul_one, one_mul, add_zero, zero_add,
           zero_sub] at h00
         rwa [norm_neg, Complex.norm_conj] at h00
       have hc_bd : ‖(T ⟨j.1, by omega⟩).c‖ ≤ 2 * δ * M j.1 := by
@@ -8652,7 +8744,8 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
           2 * δ * M j.1 := by
         have h01 := hentry 0 1
         unfold cMatMul cafEdgeMat adjoint2C Traceless2C.toMat mat2C at h01
-        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, mul_one, add_zero, zero_add] at h01
+        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, mul_one, one_mul, add_zero,
+          zero_add] at h01
         have heq : (T ⟨j.1, by omega⟩).p - -starRingEnd ℂ (T ⟨j.1 + 1, by omega⟩).p =
             (T ⟨j.1, by omega⟩).p + starRingEnd ℂ (T ⟨j.1 + 1, by omega⟩).p := by ring
         rwa [heq] at h01
@@ -9030,10 +9123,9 @@ theorem i16_signed_slice_rank1_equiv (Tf Tg : Traceless2C) (a b : Fin 2 → ℂ)
         have h2 := congrFun ha_eig 1
         unfold mulVec2C at h1 h2
         simp only [Fin.sum_univ_two, Fin.isValue] at h1 h2 ⊢
-        rcases i₀ with ⟨_ | _ | r, hr⟩
+        rcases fin2_eq_zero_or_one i₀ with rfl | rfl
         · linear_combination lam * h1
         · linear_combination lam * h2
-        · omega
       rw [hsq, hqf, zero_mul] at heig2
       have hlam2 : lam ^ 2 = 0 := (mul_eq_zero.mp heig2.symm).resolve_right hi₀
       exact pow_eq_zero hlam2
@@ -9060,10 +9152,9 @@ theorem i16_signed_slice_rank1_equiv (Tf Tg : Traceless2C) (a b : Fin 2 → ℂ)
         have h2 := congrFun hb_eig 1
         unfold mulVec2C at h1 h2
         simp only [Fin.sum_univ_two, Fin.isValue] at h1 h2 ⊢
-        rcases j₀ with ⟨_ | _ | r, hr⟩
+        rcases fin2_eq_zero_or_one j₀ with rfl | rfl
         · linear_combination starRingEnd ℂ lam * h1
         · linear_combination starRingEnd ℂ lam * h2
-        · omega
       rw [hsq, hRgT_q, zero_mul] at heig2
       have hclam2 : (starRingEnd ℂ lam) ^ 2 = 0 := (mul_eq_zero.mp heig2.symm).resolve_right hj₀
       have hclam0 : starRingEnd ℂ lam = 0 := pow_eq_zero hclam2

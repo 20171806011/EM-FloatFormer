@@ -53,7 +53,7 @@ open Filter
 
 section AnalyticHelpers
 
-/-- For `x ≥ 0`, `x - log (1 + x) ≤ x^2 / 2`, proved directly from `Real.le_log_one_add_of_nonneg`. -/
+/-- For `x ≥ 0`, `x - log (1 + x) ≤ x^2 / 2`, via `Real.le_log_one_add_of_nonneg`. -/
 lemma sub_log_one_add_le_half_sq {x : ℝ} (hx : 0 ≤ x) :
     x - Real.log (1 + x) ≤ x ^ 2 / 2 := by
   have hlog : 2 * x / (x + 2) ≤ Real.log (1 + x) :=
@@ -67,7 +67,7 @@ lemma sub_log_one_add_le_half_sq {x : ℝ} (hx : 0 ≤ x) :
   linarith
 
 /-- For `0 ≤ y ≤ 1 / 4`, `-log (1 - y) ≤ y + 2 * y^2`. -/
-lemma neg_log_one_sub_le {y : ℝ} (hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 4) :
+lemma neg_log_one_sub_le {y : ℝ} (_hy0 : 0 ≤ y) (hy1 : y ≤ 1 / 4) :
     -Real.log (1 - y) ≤ y + 2 * y ^ 2 := by
   have hpos : 0 < 1 - y := by linarith
   have hinv := Real.one_sub_inv_le_log_of_pos hpos
@@ -172,7 +172,8 @@ end AnalyticHelpers
 
 section ClaimG1
 
-/-- Four-parameter continuous Heisenberg-Weyl physical gauge tuple `(gain, phase, delay, freqRamp)`. -/
+/-- Four-parameter continuous Heisenberg-Weyl physical gauge tuple
+`(gain, phase, delay, freqRamp)`. -/
 structure GaugeContParams where
   gain : ℝ
   phase : ℝ
@@ -279,7 +280,7 @@ theorem g1_marked_chart_invariance
     exact Complex.ofReal_ne_zero.mpr hpos.ne'
   have hd : chartStep r₀' r₁' = phaseFactor (ω * h) * chartStep r₀ r₁ := by
     unfold chartStep
-    rw [hratio, hnorm_eq]
+    rw [hnorm_eq, hratio]
     ring
   have hr₀' : r₀' ≠ 0 := mul_ne_zero (mul_ne_zero hgC hpf0) hr₀
   have hd_ne : chartStep r₀ r₁ ≠ 0 := by
@@ -301,6 +302,7 @@ theorem g1_marked_chart_invariance
     have hpfj : phaseFactor ((j : ℝ) * (ω * h)) ≠ 0 := Complex.exp_ne_zero _
     have hpow_ne : (chartStep r₀ r₁) ^ j ≠ 0 := pow_ne_zero j hd_ne
     field_simp [hgC, hpf0, hpfj, hr₀, hpow_ne]
+    ring
   exact ⟨hd, hnorm_eq, hcoord⟩
 
 /-- **Claim G1 (Finite-Dimensional Weyl Determinant Obstruction)** `[Full General]`:
@@ -316,7 +318,8 @@ theorem g1_weyl_finite_dim_obstruction (n : ℕ) (hn : 0 < n) :
   constructor
   · intro M D θ hM hD hweyl
     have hdet : (M * D).det = (phaseFactor θ • (D * M)).det := congrArg Matrix.det hweyl
-    rw [Matrix.det_mul, Matrix.det_smul, Fintype.card_fin, Matrix.det_mul, mul_comm D.det M.det] at hdet
+    rw [Matrix.det_mul, Matrix.det_smul, Fintype.card_fin,
+      Matrix.det_mul, mul_comm D.det M.det] at hdet
     have hnz : M.det * D.det ≠ 0 := mul_ne_zero hM hD
     have hpow : (phaseFactor θ) ^ n = 1 := by
       have h' : (phaseFactor θ) ^ n * (M.det * D.det) = 1 * (M.det * D.det) := by
@@ -403,7 +406,8 @@ theorem g1_gain_noise_and_prior_obstruction :
         rw [one_mul]
         exact heq
       exact mul_right_cancel₀ hvZ.ne' h'
-    nlinarith
+    have hfac : (g - 1) * (g + 1) = 0 := by linarith
+    rcases mul_eq_zero.mp hfac with h | h <;> linarith
   · intro μ c hconst hbound
     by_contra hc
     have hc_pos : 0 < c := lt_of_not_ge hc
@@ -450,7 +454,7 @@ theorem j_converse_product_bound
     rw [Real.log_mul hD₀.ne' hDall.ne']
     linarith
   have hprod : Real.exp (-R) ≤ D₀ * D_all :=
-    (Real.le_log_iff_exp_le (mul_pos hD₀ hDall)).mpr hlog_prod
+    (Real.le_log_iff_exp_le (mul_pos hD₀ hDall)).mp hlog_prod
   refine ⟨hprod, ?_⟩
   intro b ε hbε hle
   rw [div_le_iff₀ hbε]
@@ -517,7 +521,8 @@ theorem j0_correlated_pair_reduction_and_bounds
       1 + (-1 / (1 + s)) * (1 + s) = 0 ∧
       1 * 1 + (-1 / (1 + s)) * 1 = v) ∧
     (b < Real.exp (-R) ∧
-      ∀ τ : ℝ, τ < Real.exp (-R) - b → b ≤ b + τ ∧ ¬ (Real.exp (-R) ≤ b + τ)) := by
+      ∀ τ : ℝ, 0 ≤ τ → τ < Real.exp (-R) - b →
+        b ≤ b + τ ∧ ¬ (Real.exp (-R) ≤ b + τ)) := by
   intro s v b
   have hρ2_pos : 0 < ρ ^ 2 := sq_pos_of_pos hρ0
   have hρ2_lt : ρ ^ 2 < 1 := by nlinarith
@@ -549,7 +554,7 @@ theorem j0_correlated_pair_reduction_and_bounds
       v * Real.exp (-R) < 1 * Real.exp (-R) := mul_lt_mul_of_pos_right hv_lt_one hexp_pos
       _ = Real.exp (-R) := one_mul _
   refine ⟨⟨hs_pos, h1s, hv_eq, horth, hvar⟩, hb_lt, ?_⟩
-  intro τ hτ
+  intro τ _hτ0 hτ
   constructor <;> linarith
 
 end ClaimsJJ0
@@ -686,7 +691,6 @@ theorem w3_enhanced_observation_algebra (s b : ℝ) (hs : 0 < s) (hb : 0 < b) :
   have hreg : B * (a ^ 2 * b + r * a) = a * b := by
     dsimp [B]
     field_simp [hden.ne']
-    ring
   have hA0 : 0 < A := by
     rw [hA]
     exact div_pos hr hden
@@ -786,6 +790,7 @@ theorem w_adaptive_converse_and_matching_order
           · positivity
     have hk_lt : (k : ℝ) < c_lo * (P : ℝ) * ((M : ℝ) + 2) := by
       have hM' : (k : ℝ) / (c_lo * (P : ℝ)) < (M : ℝ) + 2 := by linarith
+      rw [mul_comm (c_lo * (P : ℝ)) ((M : ℝ) + 2)]
       exact (div_lt_iff₀ hk_bound).mp hM'
     exact lt_of_lt_of_le hk_lt hprod_ge
 
@@ -837,20 +842,19 @@ theorem w4_spherical_linear_risk_identity
   have hratio : (1 - l2 * rho2) / (1 - l2) = Real.exp R' := by
     have h1 : 1 - l2 = er * (1 - rho2) / (1 - rho2 * er) := by
       dsimp [l2]
-      field_simp [hden_pos.ne']
+      rw [one_sub_div hden_pos.ne']
       ring
     have h2 : 1 - l2 * rho2 = (1 - rho2) / (1 - rho2 * er) := by
       dsimp [l2]
-      field_simp [hden_pos.ne']
+      rw [div_mul_eq_mul_div, one_sub_div hden_pos.ne']
       ring
     have h1r : 1 - rho2 ≠ 0 := by linarith
-    rw [h2, h1]
-    have hexpR : er = (Real.exp R')⁻¹ := by
+    have herR : er * Real.exp R' = 1 := by
       dsimp [er]
-      rw [Real.exp_neg]
-    field_simp [hden_pos.ne', h1r, her_pos.ne']
-    rw [hexpR]
-    field_simp [(Real.exp_pos R').ne']
+      rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
+    rw [h2, h1, div_div_div_cancel_right₀ hden_pos.ne', mul_div_cancel_left₀ _ h1r,
+      div_eq_iff her_pos.ne']
+    exact herR.symm
   have hrate : -Real.log (1 - l2) + Real.log (1 - l2 * rho2) = R' := by
     have h1_pos : 0 < 1 - l2 := sub_pos.mpr hl2_lt_one
     have h2_pos : 0 < 1 - l2 * rho2 := sub_pos.mpr hl2_rho2_lt_one
@@ -865,13 +869,18 @@ theorem w4_spherical_linear_risk_identity
         field_simp [ha.ne', hd.ne']
       have hden2 : 1 - l2 * rho2 = (1 - rho2) / (1 - rho2 * er) := by
         dsimp [l2]
-        field_simp [hden_pos.ne']
+        rw [div_mul_eq_mul_div, one_sub_div hden_pos.ne']
         ring
-      have h1r : 1 - rho2 ≠ 0 := by linarith
-      rw [hsub]
-      dsimp [l2]
-      rw [hden2]
-      field_simp [ha.ne', h1r, hden_pos.ne']
+      calc
+        l2 / (a * (1 - l2 * rho2))
+            = ((1 - er) / (1 - rho2 * er)) / (a * ((1 - rho2) / (1 - rho2 * er))) := by
+              dsimp [l2]
+              rw [hden2]
+        _ = ((1 - er) / (1 - rho2 * er)) / ((a * (1 - rho2)) / (1 - rho2 * er)) := by
+              rw [← mul_div_assoc]
+        _ = (1 - er) / (a * (1 - rho2)) := by
+              rw [div_div_div_cancel_right₀ hden_pos.ne']
+        _ = (1 - er) / (a - c ^ 2 / d) := by rw [hsub]
     calc
       x - f ^ 2 / d - l2 * (e - f * c / d) ^ 2 / (a * (1 - l2 * rho2))
           = x - f ^ 2 / d - (l2 / (a * (1 - l2 * rho2))) * (e - f * c / d) ^ 2 := by ring
@@ -892,7 +901,8 @@ theorem w4_spherical_linear_risk_identity
 
 /-- **Claim W4 (Tuple Repair Rank Bound & Block Depth)** `[Full General]`:
 1. The inverse-square partial sums over candidate ranks satisfy `(∑_{j=1}^N j^(-2))^q ≤ 2^q`,
-   yielding the tuple-repair label count bound `exp (2 * q * B) * (∑ j⁻²)^q ≤ exp (2 * q * B) * 2^q`.
+   yielding the tuple-repair label count bound
+   `exp (2 * q * B) * (∑ j⁻²)^q ≤ exp (2 * q * B) * 2^q`.
 2. For `0 < h_* ≤ 1`, `0 < τ ≤ 1`, and `m ≥ Nat.ceil (h_*^(-2) * Real.log (Real.exp 1 / τ))`
    with `C_block ≥ 1`, we have `1 / √(C_block * m) ≤ h_*` and `exp (-m * h_*^2) ≤ τ / e < τ`. -/
 theorem w4_tuple_repair_and_block_depth
@@ -918,8 +928,8 @@ theorem w4_tuple_repair_and_block_depth
   have het_ge : Real.exp 1 ≤ Real.exp 1 / τ := by
     exact le_div_self (Real.exp_pos 1).le hτ0 hτ1
   have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 / τ) := by
-    rw [← Real.log_exp 1]
-    exact Real.log_le_log (Real.exp_pos 1) het_ge
+    rw [Real.le_log_iff_exp_le (div_pos (Real.exp_pos 1) hτ0)]
+    exact het_ge
   have hpow_ge1 : 1 ≤ h_star ^ (-2 : ℝ) := by
     rw [Real.rpow_neg hh0.le, Real.rpow_two, one_le_inv₀ (sq_pos_of_pos hh0)]
     nlinarith
@@ -953,9 +963,9 @@ theorem w4_tuple_repair_and_block_depth
         _ ≤ h_star ^ 2 * (m : ℝ) := hsq
         _ = h_star ^ 2 * (Real.sqrt (m : ℝ)) ^ 2 := by rw [Real.sq_sqrt hmR.le]
         _ = (h_star * Real.sqrt (m : ℝ)) ^ 2 := by ring
-  have h1 := Real.sqrt_le_sqrt hsq'
-  rw [Real.sqrt_sq (mul_nonneg hh0.le hsqrt_pos.le), Real.sqrt_one] at h1
-  exact h1
+    have h1 := Real.sqrt_le_sqrt hsq'
+    rw [Real.sqrt_sq (mul_nonneg hh0.le hsqrt_pos.le), one_pow, Real.sqrt_one] at h1
+    exact h1
   have hexp_tail : Real.exp (-(m : ℝ) * h_star ^ 2) < τ := by
     have hmul : Real.log (Real.exp 1 / τ) ≤ (m : ℝ) * h_star ^ 2 := by
       have h1 := mul_le_mul_of_nonneg_right hm_real (sq_nonneg h_star)
@@ -1083,13 +1093,15 @@ theorem w6_shifted_legendre_eval_bound (D : ℕ) (c : Fin (D + 1) → ℝ) :
         (∑ j : Fin (D + 1), ((-1 : ℝ) ^ (j : ℕ) * Real.sqrt (2 * (j : ℝ) + 1)) ^ 2) =
           ∑ j : Fin (D + 1), (2 * ((j : ℕ) : ℝ) + 1) := by
       refine Finset.sum_congr rfl fun j _ => ?_
-      have hnn : (0 : ℝ) ≤ 2 * ((j : ℕ) : ℝ) + 1 := by positivity
+      have hnn : (0 : ℝ) ≤ 2 * (j : ℝ) + 1 := by positivity
       calc
         ((-1 : ℝ) ^ (j : ℕ) * Real.sqrt (2 * (j : ℝ) + 1)) ^ 2
-            = ((-1 : ℝ) ^ 2) ^ (j : ℕ) * (Real.sqrt (2 * (j : ℝ) + 1)) ^ 2 := by ring
+            = (-1 : ℝ) ^ ((j : ℕ) * 2) * (Real.sqrt (2 * (j : ℝ) + 1)) ^ 2 := by
+              rw [mul_pow, ← pow_mul]
+        _ = ((-1 : ℝ) ^ 2) ^ (j : ℕ) * (2 * (j : ℝ) + 1) := by
+              rw [mul_comm (j : ℕ) 2, pow_mul, Real.sq_sqrt hnn]
         _ = 1 * (2 * ((j : ℕ) : ℝ) + 1) := by
-          rw [Real.sq_sqrt hnn]
-          norm_num
+              norm_num
         _ = 2 * ((j : ℕ) : ℝ) + 1 := one_mul _
     rw [h1]
     exact sum_odd_fin_eq_sq D
@@ -1132,7 +1144,7 @@ theorem w6_gamma_change_of_measure_identity (z : ℂ) (hz : 1 + z ≠ 0) :
   ring
 
 /-- **Claim W6 (PARTIAL — Critical Power Exponent `2 (1 - α)_+`)**
-`[PARTIAL: Power-Exponent Squeeze Proved; Shrinking-Band Logarithmic Corrections Open / NOT Claimed]`:
+`[PARTIAL: Power-Exponent Squeeze Proved; Shrinking-Band Log Corrections Open / NOT Claimed]`:
 Given `α > 0`, `η(ε) = ε^α`, and any critical-edge depth function `K : ℝ → ℝ` satisfying
 for sufficiently small `ε > 0`:
 1. `1 ≤ K(ε) ≤ C₁ * (1 + ε^(2*(α - 1)))` (time-shared W4 upper bound);
@@ -1203,6 +1215,7 @@ theorem w6_critical_power_exponent_partial
         have hrpow : ε ^ (2 * (α - 1)) ≤ 1 :=
           Real.rpow_le_one hε0.le hεlt1.le (by linarith)
         have h1 := hKup ε hε0 hεltε₂
+        have h2 : C₁ * (1 + ε ^ (2 * (α - 1))) ≤ C₁ * (1 + 1) := by gcongr
         linarith
       have hlogL : 0 < Real.log (1 / ε) := Real.log_pos ((one_lt_div hε0).mpr hεlt1)
       have hlogK : Real.log (K ε) ≤ Real.log (2 * C₁) :=
@@ -1235,7 +1248,7 @@ theorem w6_critical_power_exponent_partial
         calc
           2 * Real.sqrt (1 + α * Real.log (1 / ε)) / Real.log (1 / ε)
               = 2 * (Real.sqrt (1 + α * Real.log (1 / ε)) /
-                  Real.sqrt ((Real.log (1 / ε)) ^ 2)) := by rw [hsqrt_L]
+                  Real.sqrt ((Real.log (1 / ε)) ^ 2)) := by rw [hsqrt_L, mul_div_assoc]
           _ = 2 * Real.sqrt ((1 + α * Real.log (1 / ε)) / (Real.log (1 / ε)) ^ 2) := by
               rw [Real.sqrt_div (by positivity)]
           _ = 2 * Real.sqrt (1 / (Real.log (1 / ε)) ^ 2 + α / Real.log (1 / ε)) := by
@@ -1267,7 +1280,8 @@ theorem w6_critical_power_exponent_partial
             2 * (1 - α) - Real.log (8 * C₂ ^ 2) / Real.log (1 / ε) -
               3 * (2 * Real.sqrt (1 + α * Real.log (1 / ε)) / Real.log (1 / ε)))
           (𝓝[>] 0) (𝓝 (2 * (1 - α))) := by
-      have h1 := tendsto_const_nhds (x := 2 * (1 - α)) |>.sub (hconst_div_zero (Real.log (8 * C₂ ^ 2)))
+      have h1 := tendsto_const_nhds (x := 2 * (1 - α)) |>.sub
+        (hconst_div_zero (Real.log (8 * C₂ ^ 2)))
       have h2 := h1.sub (tendsto_const_nhds (x := (3 : ℝ)) |>.mul hsqrt_tend)
       simpa using h2
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le' hlo_tend hup_tend ?_ ?_
@@ -1288,17 +1302,17 @@ theorem w6_critical_power_exponent_partial
       have hεltε₁ : ε < ε₁ := lt_of_lt_of_le hε ((min_le_left _ _).trans (min_le_left _ _))
       have hεltε₃ : ε < ε₃ := lt_of_lt_of_le hε ((min_le_left _ _).trans (min_le_right _ _))
       have hεlt_cut : ε < ε_cut := lt_of_lt_of_le hε ((min_le_right _ _).trans (min_le_left _ _))
-      have hεlt_e1 : ε < Real.exp (-1) := lt_of_lt_of_le hε ((min_le_right _ _).trans (min_le_right _ _))
+      have hεlt_e1 : ε < Real.exp (-1) :=
+        lt_of_lt_of_le hε ((min_le_right _ _).trans (min_le_right _ _))
       have hεlt1 : ε < 1 := lt_trans hεlt_e1 (Real.exp_lt_one_iff.mpr (by norm_num))
       have hL_ge1 : 1 ≤ Real.log (1 / ε) := by
         have hle_e : Real.exp 1 ≤ 1 / ε := by
           rw [le_div_iff₀ hε0]
           have h := mul_le_mul_of_nonneg_left hεlt_e1.le (Real.exp_pos 1).le
-          rw [← Real.exp_add] at h
-          rw [add_neg_cancel (1 : ℝ), Real.exp_zero, one_mul] at h
-          exact h
-        rw [← Real.log_exp 1]
-        exact Real.log_le_log (Real.exp_pos 1) hle_e
+          have hr : Real.exp 1 * Real.exp (-1) = 1 := by
+            rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+          linarith
+        exact (Real.le_log_iff_exp_le (one_div_pos.mpr hε0)).mpr hle_e
       have hL_pos : 0 < Real.log (1 / ε) := by linarith
       have hlog_bd : Real.log (1 / ε) ≤ (1 / ε) ^ δ₀ / δ₀ :=
         log_le_rpow_div (one_div_pos.mpr hε0) hδ₀
@@ -1307,8 +1321,8 @@ theorem w6_critical_power_exponent_partial
           Real.one_le_rpow ((one_le_div hε0).mpr hεlt1.le) hδ₀.le
         calc
           1 + α * Real.log (1 / ε)
-              ≤ 1 * (1 / ε) ^ δ₀ + α * ((1 / ε) ^ δ₀ / δ₀) := by
-                gcongr
+              = 1 * 1 + α * Real.log (1 / ε) := by ring
+          _ ≤ 1 * (1 / ε) ^ δ₀ + α * ((1 / ε) ^ δ₀ / δ₀) := by gcongr
           _ = (1 + α / δ₀) * (1 / ε) ^ δ₀ := by ring
       have hterm1 : C₂ * ε * (1 + α * Real.log (1 / ε)) ^ 2 ≤ ε ^ α / 2 := by
         have hsq_le : (1 + α * Real.log (1 / ε)) ^ 2 ≤
@@ -1356,13 +1370,17 @@ theorem w6_critical_power_exponent_partial
           linarith [hmul, hpow4]
         have heps_eq : ε ^ α = ε * (1 / ε) ^ (1 - α) := by
           have h1e : (1 / ε) ^ (1 - α) = ε ^ (α - 1) := by
-            rw [one_div, ← Real.rpow_neg hε0.le]
+            rw [one_div, ← Real.rpow_neg_eq_inv_rpow hε0.le]
             congr 1
             ring
-          rw [h1e, ← Real.rpow_one ε, ← Real.rpow_add hε0]
-          congr 1
-          ring
-        have hmul_ε : C₂ * ε * ((1 + α / δ₀) ^ 2 * (1 / ε) ^ (2 * δ₀)) ≤ ε * (1 / ε) ^ (1 - α) / 2 := by
+          calc
+            ε ^ α = ε ^ (1 + (α - 1)) := by
+              congr 1
+              ring
+            _ = ε * ε ^ (α - 1) := by rw [Real.rpow_add hε0, Real.rpow_one]
+            _ = ε * (1 / ε) ^ (1 - α) := by rw [h1e]
+        have hmul_ε :
+            C₂ * ε * ((1 + α / δ₀) ^ 2 * (1 / ε) ^ (2 * δ₀)) ≤ ε * (1 / ε) ^ (1 - α) / 2 := by
           nlinarith [hcomb, hε0]
         rw [← heps_eq] at hmul_ε
         exact (mul_le_mul_of_nonneg_left hsq_le (by positivity)).trans hmul_ε
@@ -1404,10 +1422,12 @@ theorem w6_critical_power_exponent_partial
             ring
           linarith [show (ε ^ α / 2) ^ 2 = (ε ^ α) ^ 2 / 4 by ring, h2a]
         have hpow_div : ε ^ (2 * α) / ε ^ 2 = (1 / ε) ^ (2 * (1 - α)) := by
-          rw [← Real.rpow_natCast ε 2, ← Real.rpow_sub hε0, one_div, ← Real.rpow_neg hε0.le]
+          rw [← Real.rpow_natCast ε 2, ← Real.rpow_sub hε0, one_div,
+            ← Real.rpow_neg_eq_inv_rpow hε0.le]
           congr 1
           ring
-        have hstep1 : ε ^ (2 * α) / 4 ≤ C₂ ^ 2 * ε ^ 2 * (2 * K ε) * (1 + α * Real.log (1 / ε)) ^ 3 := by
+        have hstep1 :
+            ε ^ (2 * α) / 4 ≤ C₂ ^ 2 * ε ^ 2 * (2 * K ε) * (1 + α * Real.log (1 / ε)) ^ 3 := by
           have h1 : C₂ ^ 2 * ε ^ 2 * (K ε + 1) * (1 + α * Real.log (1 / ε)) ^ 3 ≤
               C₂ ^ 2 * ε ^ 2 * (2 * K ε) * (1 + α * Real.log (1 / ε)) ^ 3 := by
             gcongr
@@ -1415,7 +1435,7 @@ theorem w6_critical_power_exponent_partial
         have hden_pos : 0 < 8 * C₂ ^ 2 * (1 + α * Real.log (1 / ε)) ^ 3 := by positivity
         rw [div_le_iff₀ hden_pos, ← hpow_div]
         have hε2_pos : 0 < ε ^ 2 := sq_pos_of_pos hε0
-        rw [div_mul_eq_mul_div, div_le_iff₀ hε2_pos]
+        rw [div_le_iff₀ hε2_pos]
         linarith [hstep1]
       have hlog_final :
           2 * (1 - α) * Real.log (1 / ε) - Real.log (8 * C₂ ^ 2) -
@@ -1441,11 +1461,15 @@ theorem w6_critical_power_exponent_partial
         have h2 : 2 * (1 - α) * Real.log (1 / ε) - Real.log (8 * C₂ ^ 2) -
               3 * (2 * Real.sqrt (1 + α * Real.log (1 / ε))) ≤ Real.log (K ε) := by
           linarith [hlog_final, hsqrt_log_bd]
-        rw [sub_div, sub_div, mul_div_assoc', div_self hL_pos.ne', mul_one]
-        have hmul_div : 3 * (2 * Real.sqrt (1 + α * Real.log (1 / ε)) / Real.log (1 / ε)) =
-            3 * (2 * Real.sqrt (1 + α * Real.log (1 / ε))) / Real.log (1 / ε) := by ring
-        rw [hmul_div]
-        exact div_le_div_of_nonneg_right (by linarith) hL_pos.le
+        have hdiv_lhs :
+            (2 * (1 - α) * Real.log (1 / ε) - Real.log (8 * C₂ ^ 2) -
+                3 * (2 * Real.sqrt (1 + α * Real.log (1 / ε)))) / Real.log (1 / ε) =
+              2 * (1 - α) - Real.log (8 * C₂ ^ 2) / Real.log (1 / ε) -
+                3 * (2 * Real.sqrt (1 + α * Real.log (1 / ε)) / Real.log (1 / ε)) := by
+          rw [sub_div, sub_div, mul_div_assoc (2 * (1 - α)), div_self hL_pos.ne',
+            mul_one, mul_div_assoc]
+        rw [← hdiv_lhs]
+        exact div_le_div_of_nonneg_right h2 hL_pos.le
       exact hdiv_L
     · -- Eventually upper bound
       rw [eventually_nhdsWithin_iff]
@@ -1461,7 +1485,7 @@ theorem w6_critical_power_exponent_partial
         have hrpow1 : ε ^ (2 * (1 - α)) ≤ 1 :=
           Real.rpow_le_one hε0.le hεlt1.le (by linarith)
         have hinv : ε ^ (2 * (α - 1)) = (1 / ε) ^ (2 * (1 - α)) := by
-          rw [one_div, ← Real.rpow_neg hε0.le]
+          rw [one_div, ← Real.rpow_neg_eq_inv_rpow hε0.le]
           congr 1
           ring
         have hge1 : 1 ≤ (1 / ε) ^ (2 * (1 - α)) :=
@@ -1516,7 +1540,8 @@ For `a = c₂ * ε ∈ (0, 1 / 4]`, `r > 0`, `v > 0`, `s > 0`, setting
 `ω^2 = 2 * log (1 / a) / (v + r)` and `A = √a`:
 1. `A^2 = a` and `exp (-(v + r) * ω^2 / 4) = A`;
 2. Whenever `ω^2 / (1 + s) ≥ 1`, the sign-regression improvement satisfies
-   `v^2 * ω^2 * a / 8 * (1 - exp (-ω^2 / (1 + s))) ≥ (v^2 * (1 - exp (-1)) * c₂ / (4 * (v + r))) * ε * log (1 / (c₂ * ε))`. -/
+   `v^2 * ω^2 * a / 8 * (1 - exp (-ω^2 / (1 + s))) ≥`
+   `(v^2 * (1 - exp (-1)) * c₂ / (4 * (v + r))) * ε * log (1 / (c₂ * ε))`. -/
 theorem w7_oscillator_one_read_gain_lower
     (v r s c₂ ε : ℝ)
     (hv : 0 < v) (hr : 0 < r) (hs : 0 < s) (hc₂ : 0 < c₂) (hε : 0 < ε)
@@ -1560,8 +1585,7 @@ theorem w7_oscillator_one_read_gain_lower
       ring
     rw [← hcoeff]
     exact mul_le_mul_of_nonneg_left h_one_sub (by positivity)
-  rw [← hcoeff]
-  exact mul_le_mul_of_nonneg_left h_one_sub (by positivity)
+  exact ⟨hAsq, hexp_A, hgain⟩
 
 theorem w7_bounded_depth_edge_order
     (k : ℕ) (_hk : 0 < k) (c C c₁ : ℝ) (_hc : 0 < c) (hC : 0 < C) (_hc₁ : 0 < c₁)
@@ -1673,7 +1697,9 @@ theorem w8_list_construction_depth_bound
   by_cases hsplit : η / ε ≤ c' * Lη
   · have hK1 := h_small hsplit
     have hcoeff : 1 ≤ C_list * (1 + (1 / c' ^ 2 + 1)) := by
-      have h2 : (1 : ℝ) ≤ 1 + (1 / c' ^ 2 + 1) := by positivity
+      have h2 : (1 : ℝ) ≤ 1 + (1 / c' ^ 2 + 1) := by
+        have hnn : 0 ≤ 1 / c' ^ 2 + 1 := by positivity
+        linarith
       exact one_le_mul_of_one_le_of_one_le hC h2
     have hmul : 1 ≤ C_list * (1 + (1 / c' ^ 2 + 1)) * (1 + ratio) :=
       one_le_mul_of_one_le_of_one_le hcoeff (by linarith)
@@ -1682,13 +1708,16 @@ theorem w8_list_construction_depth_bound
     have hK_lg := h_large hlt
     have hLη_absorb : Lη ≤ (1 / c' ^ 2) * ratio := by
       have hsq : c' ^ 2 * Lη ^ 2 < (η / ε) ^ 2 := by
+        rw [← mul_pow]
         exact pow_lt_pow_left₀ hlt (by positivity) (by norm_num)
       have h1 : Lη ^ 2 ≤ (1 / c' ^ 2) * (η ^ 2 / ε ^ 2) := by
         have hc2 : 0 < c' ^ 2 := sq_pos_of_pos hc'
-        rw [mul_comm (1 / c' ^ 2) _, div_eq_mul_inv]
-        have : (η / ε) ^ 2 = η ^ 2 / ε ^ 2 := by ring
-        rw [this] at hsq
-        nlinarith [mul_inv_cancel₀ hc2.ne']
+        have hsq' : c' ^ 2 * Lη ^ 2 ≤ η ^ 2 / ε ^ 2 := by
+          rw [div_pow] at hsq
+          exact hsq.le
+        have hmul := mul_le_mul_of_nonneg_left hsq' (inv_pos.mpr hc2).le
+        rw [← mul_assoc, inv_mul_cancel₀ hc2.ne', one_mul, ← one_div] at hmul
+        exact hmul
       calc
         Lη = Lη ^ 2 / Lη := by field_simp [hLη_pos.ne']
         _ ≤ ((1 / c' ^ 2) * (η ^ 2 / ε ^ 2)) / Lη :=
@@ -1705,7 +1734,8 @@ theorem w8_list_construction_depth_bound
         C_list * ((1 / c' ^ 2 + 1) * ratio)
             = C_list * (1 / c' ^ 2 + 1) * ratio := by ring
         _ ≤ C_list * (1 + (1 / c' ^ 2 + 1)) * (1 + ratio) := by
-          nlinarith [hC, hratio_nn, show (0 : ℝ) ≤ 1 / c' ^ 2 + 1 by positivity]
+          nlinarith [hC, hratio_nn,
+            show (0 : ℝ) ≤ 1 / c' ^ 2 + 1 by positivity]
     exact hK_lg.trans (hmul1.trans hmul2)
 
 end ClaimW8
@@ -1741,7 +1771,8 @@ theorem w9_ou_central_energy_curvature :
   · intro H B H' H'' U W₂ a C C₄ hB0 hBH ha hC hC4 E hE hHU hUW hH''
     have hH_pos : 0 < H := lt_of_le_of_lt hB0 hBH
     have hHB_pos : 0 < H - B := sub_pos.mpr hBH
-    have hE_pos : 0 < E := lt_trans (by positivity) hE
+    have hC4_pos : 0 < C₄ := by linarith
+    have hE_pos : 0 < E := lt_trans (mul_pos hC4_pos ha) hE
     have hH'_neg : -H' = E * H := by
       dsimp [E]
       field_simp [hH_pos.ne']
@@ -1832,7 +1863,9 @@ theorem w9_reverse_smoothing_and_packet_law
   calc
     (1 / (4 * C_pkt ^ 2)) * (η ^ 2 / (ε ^ 2 * Lη))
         = η ^ 2 / (4 * C_pkt ^ 2 * (ε ^ 2 * Lη)) := by ring
-    _ ≤ (k : ℝ) := (div_le_iff₀ hden).mpr hmul
+    _ ≤ (k : ℝ) := by
+      rw [mul_comm (k : ℝ) _]
+      exact (div_le_iff₀ hden).mpr hmul
 
 end ClaimW9
 

@@ -13,10 +13,10 @@ public import Mathlib.Data.Nat.ChineseRemainder
 public import Mathlib.Algebra.Field.GeomSum
 
 /-!
-# Chapter 3: Continuous Gauge Calibration, Blind Sparse Anchors, Orbit Quotients, and Noncompact Gain (Claims G2–G6, O, O3)
+# Chapter 3: Continuous Gauge Calibration, Blind Sparse Anchors, and Noncompact Gain
 
-This module formalizes the mathematical kernels and theorem-level guarantees for the 8 claims
-assigned to Chapter 3:
+Formalizes the mathematical kernels and theorem-level guarantees for the 8 claims in Chapter 3
+(`G2`, `G2s`, `G3`, `G4` [IMPOSSIBLE], `G5`, `O`, `O3`, `G6`):
 - `G2`: Continuous four-parameter gauge group, dyadic phase lifts preserving the `W` order,
   Gaussian time-mark inversion, and post-gain noise variance restoration.
 - `G2s`: Single interleaved `3nP`-tick pilot stream, cube-root disambiguation, and exact
@@ -51,12 +51,14 @@ lemma phaseFactor_eq (θ : ℝ) :
   rw [Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]
 
 lemma phaseFactor_re (θ : ℝ) : (phaseFactor θ).re = Real.cos θ := by
-  rw [phaseFactor_eq]
-  simp
+  rw [phaseFactor_eq, Complex.add_re, Complex.ofReal_re, Complex.mul_re, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.I_re, Complex.I_im]
+  ring
 
 lemma phaseFactor_im (θ : ℝ) : (phaseFactor θ).im = Real.sin θ := by
-  rw [phaseFactor_eq]
-  simp
+  rw [phaseFactor_eq, Complex.add_im, Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.I_re, Complex.I_im]
+  ring
 
 lemma phaseFactor_conj (θ : ℝ) : starRingEnd ℂ (phaseFactor θ) = phaseFactor (-θ) := by
   rw [phaseFactor_eq, phaseFactor_eq, Real.cos_neg, Real.sin_neg]
@@ -119,7 +121,8 @@ structure GaugeTuple where
   freq : ℝ
   hgain : 0 < gain
 
-/-- Non-abelian gauge group composition `(a, p, d, w) ∘ (b, q, e, v) = (a*b, p + q - v*d, d + e, w + v)`. -/
+/-- Non-abelian gauge group composition
+`(a, p, d, w) ∘ (b, q, e, v) = (a*b, p + q - v*d, d + e, w + v)`. -/
 def gaugeCompose (g₁ g₂ : GaugeTuple) : GaugeTuple where
   gain := g₁.gain * g₂.gain
   phase := g₁.phase + g₂.phase - g₂.freq * g₁.delay
@@ -147,13 +150,18 @@ theorem g2_gauge_compose_action (g₁ g₂ : GaugeTuple) (t : ℝ) (x : ℂ) :
           push_cast
           ring
     _ = ((g₁.gain * g₂.gain : ℝ) : ℂ) *
+          phaseFactor ((g₁.phase + g₁.freq * (t + g₂.delay + g₁.delay)) +
+            (g₂.phase + g₂.freq * (t + g₂.delay))) * x := by
+          rw [phaseFactor_mul]
+    _ = ((g₁.gain * g₂.gain : ℝ) : ℂ) *
           phaseFactor (g₁.phase + g₂.phase - g₂.freq * g₁.delay +
             (g₁.freq + g₂.freq) * (t + (g₁.delay + g₂.delay))) * x := by
-          rw [phaseFactor_mul]
           congr 2
+          congr 1
           ring
 
-/-- **[Full General]** Claim `G2` (`PROVED`): Delay-frequency cross term makes the gauge group non-abelian. -/
+/-- **[Full General]** Claim `G2` (`PROVED`): Delay-frequency cross term makes the gauge group
+non-abelian. -/
 theorem g2_gauge_nonabelian :
     ∃ g₁ g₂ : GaugeTuple, gaugeCompose g₁ g₂ ≠ gaugeCompose g₂ g₁ := by
   let g₁ : GaugeTuple := ⟨1, 0, 1, 0, one_pos⟩
@@ -239,6 +247,7 @@ theorem g2_dyadic_phase_lift_bound (θ : ℕ → ℝ) (eps : ℕ → ℝ) (ω : 
       obtain ⟨k₀, hk₀⟩ := hmeas 0 hj
       refine ⟨k₀, ?_⟩
       unfold dyadicLift
+      rw [pow_zero, one_mul] at hk₀
       rw [pow_zero, one_mul, pow_zero, one_mul]
       exact hk₀
     | succ j ih =>
@@ -281,7 +290,6 @@ theorem g2_dyadic_phase_lift_bound (θ : ℕ → ℝ) (eps : ℕ → ℝ) (ω : 
         (2 : ℝ) ^ L := by
     push_cast
     field_simp [h2L.ne']
-    ring
   rw [heq, abs_div, abs_of_pos h2L]
   exact div_le_div_of_nonneg_right hm₀ h2L.le
 
@@ -332,7 +340,7 @@ theorem g2_calibration_budget_preserves_w_order (τ c_a c_p C_m : ℝ) (P : ℝ)
         gcongr
       _ ≤ m := hm_lo
   have hτ_inv_sq : 1 ≤ τ ^ (-2 : ℤ) := by
-    rw [zpow_neg, zpow_two, one_le_inv₀ (sq_pos_of_pos hτ0)]
+    rw [zpow_neg, zpow_two, one_le_inv₀ (by positivity)]
     nlinarith
   have hm1 : 1 ≤ m := by nlinarith
   have hD1 : 1 ≤ m * P := by nlinarith
@@ -355,7 +363,6 @@ theorem g2_calibration_budget_preserves_w_order (τ c_a c_p C_m : ℝ) (P : ℝ)
           (C_m * τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) := by
       rw [zpow_neg, zpow_two]
       field_simp [hca.ne', hτ0.ne', (by linarith : C_m ≠ 0)]
-      ring
     have h3 : C_m * τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ) ≤ m * P := by
       nlinarith [show 0 ≤ m by linarith]
     calc
@@ -366,7 +373,6 @@ theorem g2_calibration_budget_preserves_w_order (τ c_a c_p C_m : ℝ) (P : ℝ)
             (C_m * τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) := h2
       _ ≤ (1 / (c_a ^ 2 * C_m)) * (1 + Real.log (1 / c_p)) * (m * P) := by
             gcongr
-            positivity
   have hsqrt4 : 1 + Real.log (m * P) ≤ 5 * Real.sqrt (Real.sqrt (m * P)) := by
     have hss1 : 1 ≤ Real.sqrt (Real.sqrt (m * P)) :=
       Real.one_le_sqrt.mpr (Real.one_le_sqrt.mpr hD1)
@@ -398,7 +404,8 @@ theorem g2_calibration_budget_preserves_w_order (τ c_a c_p C_m : ℝ) (P : ℝ)
     rw [heq, Real.log_mul (by positivity) (by positivity),
       Real.log_mul h2pos.ne' (by positivity)]
     have hpart1 : Real.log (2 + Real.log (m * P)) ≤ 2 * Real.sqrt (m * P) := by
-      have hstep1 : Real.log (2 + Real.log (m * P)) ≤ Real.log (6 * Real.sqrt (Real.sqrt (m * P))) := by
+      have hstep1 :
+          Real.log (2 + Real.log (m * P)) ≤ Real.log (6 * Real.sqrt (Real.sqrt (m * P))) := by
         apply (Real.log_le_log_iff h2pos (by positivity)).mpr
         linarith [hsqrt4, hss1]
       have hstep2 : Real.log (6 * Real.sqrt (Real.sqrt (m * P))) =
@@ -431,7 +438,8 @@ theorem g2_calibration_budget_preserves_w_order (τ c_a c_p C_m : ℝ) (P : ℝ)
               ((2 + Real.log (1 / c_p) + 1 / Real.sqrt C_m) * Real.sqrt (m * P)) := by
             rcases le_or_gt 0 (Real.log ((2 + Real.log (m * P)) / (c_p * τ))) with hnonneg | hneg
             · exact mul_le_mul h1log_le hterm2_arg hnonneg (by positivity)
-            · have hle0 : (1 + Real.log (m * P)) * Real.log ((2 + Real.log (m * P)) / (c_p * τ)) ≤ 0 :=
+            · have hle0 :
+                  (1 + Real.log (m * P)) * Real.log ((2 + Real.log (m * P)) / (c_p * τ)) ≤ 0 :=
                 mul_nonpos_of_nonneg_of_nonpos (by linarith) hneg.le
               have hge0 : 0 ≤ (5 * Real.sqrt (m * P)) *
                   ((2 + Real.log (1 / c_p) + 1 / Real.sqrt C_m) * Real.sqrt (m * P)) := by
@@ -462,14 +470,13 @@ theorem g2s_interleaved_stream_identities (g φ ω u : ℝ) (hg : g ≠ 0) (j l 
   have hg2 : ((g ^ 2 : ℝ) : ℂ) ≠ 0 := by
     exact Complex.ofReal_ne_zero.mpr (pow_ne_zero 2 hg)
   constructor
-  · rw [phaseFactor_conj]
+  · rw [map_mul, Complex.conj_ofReal, phaseFactor_conj]
     calc
       (g : ℂ) * phaseFactor (φ + 3 * ((j + l : ℕ) : ℝ) * ω) *
-          starRingEnd ℂ ((g : ℂ)) * phaseFactor (-(φ + 3 * (j : ℝ) * ω))
+          ((g : ℂ) * phaseFactor (-(φ + 3 * (j : ℝ) * ω)))
           = ((g : ℂ) * (g : ℂ)) *
               (phaseFactor (φ + 3 * ((j + l : ℕ) : ℝ) * ω) *
                 phaseFactor (-(φ + 3 * (j : ℝ) * ω))) := by
-            rw [Complex.conj_ofReal]
             ring
       _ = ((g ^ 2 : ℝ) : ℂ) * phaseFactor (3 * (l : ℝ) * ω) := by
             rw [phaseFactor_mul]
@@ -478,7 +485,7 @@ theorem g2s_interleaved_stream_identities (g φ ω u : ℝ) (hg : g ≠ 0) (j l 
             · ring
             · congr 1
               ring
-  · rw [phaseFactor_conj, map_mul, Complex.conj_ofReal]
+  · rw [map_mul, Complex.conj_ofReal, phaseFactor_conj]
     have h1 : (Real.exp u : ℂ) * phaseFactor ω * ((g : ℂ) * phaseFactor (φ + 3 * (j : ℝ) * ω)) *
         ((g : ℂ) * phaseFactor (-(φ + 3 * (j : ℝ) * ω))) =
         ((g ^ 2 : ℝ) : ℂ) * ((Real.exp u : ℂ) * phaseFactor ω) := by
@@ -514,7 +521,8 @@ theorem g2s_cube_root_disambiguation (ω : ℝ) :
       rw [← phaseFactor_mul]
       ring
     rw [hfact, Complex.normSq_mul, normSq_phaseFactor, mul_one]
-    have h23 : phaseFactor (2 * Real.pi / 3) = phaseFactor (Real.pi / 3) * phaseFactor (Real.pi / 3) := by
+    have h23 : phaseFactor (2 * Real.pi / 3) =
+        phaseFactor (Real.pi / 3) * phaseFactor (Real.pi / 3) := by
       rw [phaseFactor_mul]
       congr 1
       ring
@@ -542,7 +550,8 @@ noncomputable def g2sNominalDistortion (R s dq : ℝ) : ℝ :=
 
 /-- **[Core Algebraic/Analytic Kernel]** Claim `G2s` (`PROVED`): Exact rational identity for the
 nominal raw-ADC fraction and non-asymptotic remainder bound showing the leading coefficient at
-`Δ → 0` (`d_q = Δ²/6`) is identically `adcLeadingSlope Δ R s = Δ² (1 - e^{-R} + e^{-R}/(1+s)²) / 6`. -/
+`Δ → 0` (`d_q = Δ²/6`) is identically
+`adcLeadingSlope Δ R s = Δ² (1 - e^{-R} + e^{-R}/(1+s)²) / 6`. -/
 theorem g2s_raw_adc_leading_coefficient (R s Δ : ℝ) (hR : 0 ≤ R) (hs : 0 < s) :
     let dq : ℝ := Δ ^ 2 / 6
     let b : ℝ := s / (1 + s) * Real.exp (-R)
@@ -556,22 +565,20 @@ theorem g2s_raw_adc_leading_coefficient (R s Δ : ℝ) (hR : 0 ≤ R) (hs : 0 < 
   have h1s : 0 < 1 + s := by linarith
   have h1sd : 0 < 1 + s + Δ ^ 2 / 6 := by linarith
   have hs2d : 0 < s + 2 * (Δ ^ 2 / 6) := by linarith
-  have hden : 1 - (1 - Δ ^ 2 / 6) / (1 + s + Δ ^ 2 / 6) ≠ 0 := by
-    have heq : 1 - (1 - Δ ^ 2 / 6) / (1 + s + Δ ^ 2 / 6) =
-        (s + 2 * (Δ ^ 2 / 6)) / (1 + s + Δ ^ 2 / 6) := by
-      field_simp [h1sd.ne']
-      ring
-    rw [heq]
-    exact div_ne_zero hs2d.ne' h1sd.ne'
+  have hden_eq : 1 - (1 - Δ ^ 2 / 6) / (1 + s + Δ ^ 2 / 6) =
+      (s + 2 * (Δ ^ 2 / 6)) / (1 + s + Δ ^ 2 / 6) := by
+    field_simp [h1sd.ne']
+    ring
   have hid : g2sNominalDistortion R s (Δ ^ 2 / 6) - s / (1 + s) * Real.exp (-R) -
       adcLeadingSlope Δ R s =
       -(Δ ^ 2 / 6) ^ 2 * ((1 - Real.exp (-R)) / (s + 2 * (Δ ^ 2 / 6)) +
         Real.exp (-R) / ((1 + s) ^ 2 * (1 + s + Δ ^ 2 / 6))) := by
     unfold g2sNominalDistortion adcLeadingSlope
-    field_simp [h1s.ne', h1sd.ne', hs2d.ne', hden]
+    rw [hden_eq]
+    field_simp [h1s.ne', h1sd.ne', hs2d.ne']
     ring
   refine ⟨hid, ?_⟩
-  rw [hid, abs_neg, abs_mul, abs_of_nonneg (sq_nonneg (Δ ^ 2 / 6))]
+  rw [hid, neg_mul, abs_neg, abs_mul, abs_of_nonneg (sq_nonneg (Δ ^ 2 / 6))]
   have hexp0 : 0 ≤ Real.exp (-R) := (Real.exp_pos (-R)).le
   have hexp1 : Real.exp (-R) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
   have h1me_nonneg : 0 ≤ 1 - Real.exp (-R) := sub_nonneg.mpr hexp1
@@ -622,17 +629,19 @@ theorem g3_alias_contrast_identity (d : ℝ) :
   rw [hfact, Complex.normSq_mul, normSq_phaseFactor, mul_one]
   have hsin : phaseFactor (Real.pi * d) - phaseFactor (-(Real.pi * d)) =
       ((2 * Real.sin (Real.pi * d) : ℝ) : ℂ) * Complex.I := by
-    rw [phaseFactor_eq, phaseFactor_eq, Real.cos_neg, Real.sin_neg]
     apply Complex.ext
-    · simp
-    · simp
+    · rw [Complex.sub_re, phaseFactor_re, phaseFactor_re, Real.cos_neg,
+        Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+      ring
+    · rw [Complex.sub_im, phaseFactor_im, phaseFactor_im, Real.sin_neg,
+        Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
       ring
   rw [hsin, Complex.normSq_mul, Complex.normSq_I, mul_one, Complex.normSq_ofReal]
-  rw [← sq, sq_abs]
-  ring
+  rw [← sq, mul_pow, ← sq_abs (Real.sin (Real.pi * d)), ← mul_pow]
 
 /-- **[Full General]** Claim `G3` (`PROVED`): When contrast `D = 0`, the two alias branches
-`+X` and `-X` are observationally identical, forcing exact minimax squared risk `1` (attained at `0`). -/
+`+X` and `-X` are observationally identical, forcing exact minimax squared risk `1`
+(attained at `0`). -/
 theorem g3_unresolved_branch_exact_risk_one {m : ℕ} (X Y : Fin m → ℂ)
     (hX : cSqNorm X = 1) :
     (cSqNorm (fun i => X i - Y i) + cSqNorm (fun i => -X i - Y i)) / 2 =
@@ -659,7 +668,8 @@ theorem g3_unresolved_branch_exact_risk_one {m : ℕ} (X Y : Fin m → ℂ)
       linarith
     rw [Finset.sum_congr rfl (fun i _ => hpt i), ← Finset.mul_sum, Finset.sum_add_distrib]
   rw [hX] at hsum
-  have hdiv : (cSqNorm (fun i => X i - Y i) + cSqNorm (fun i => -X i - Y i)) / 2 = 1 + cSqNorm Y := by
+  have hdiv : (cSqNorm (fun i => X i - Y i) + cSqNorm (fun i => -X i - Y i)) / 2 =
+      1 + cSqNorm Y := by
     linarith
   refine ⟨hdiv, ?_, ?_⟩
   · linarith [cSqNorm_nonneg Y]
@@ -677,7 +687,8 @@ theorem g3_unresolved_branch_exact_risk_one {m : ℕ} (X Y : Fin m → ℂ)
 /-- **[Core Variational/Analytic Kernel]** Claim `G3` (`PROVED`): For binary posterior probability
 `p ∈ [0, 1]` and Gaussian tail `exp(-q D² / (4s)) ≤ τ`, the posterior conditional variance penalty
 `1 - (2p - 1)² ≥ 2 min(p, 1 - p)` forces `(s / D²) log(e/τ)` pilot reads, combining with `W3` to
-give `max K_W K_pilots ≥ (K_W + K_pilots) / 2` and sharp order `P h_*⁻² log(e/τ) + (s/D²) log(e/τ)`. -/
+give `max K_W K_pilots ≥ (K_W + K_pilots) / 2` and sharp order
+`P h_*⁻² log(e/τ) + (s/D²) log(e/τ)`. -/
 theorem g3_contrast_tax_sharp_order (p q s D τ K_W K_pilots : ℝ)
     (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hs : 0 < s) (hD : 0 < D) (hτ0 : 0 < τ) (_hτ1 : τ ≤ 1)
     (hgauss : Real.exp (-q * D ^ 2 / (4 * s)) ≤ τ)
@@ -698,12 +709,13 @@ theorem g3_contrast_tax_sharp_order (p q s D τ K_W K_pilots : ℝ)
   · have hlog : -q * D ^ 2 / (4 * s) ≤ Real.log τ := by
       have h := (Real.log_le_log_iff (Real.exp_pos _) hτ0).mpr hgauss
       rwa [Real.log_exp] at h
+    rw [neg_div] at hlog
     have hlog_inv : Real.log (1 / τ) = -Real.log τ := by
       rw [one_div, Real.log_inv]
     rw [hlog_inv]
     have hneg : -Real.log τ ≤ q * D ^ 2 / (4 * s) := by linarith
     have hD2 : 0 < D ^ 2 := sq_pos_of_pos hD
-    rw [div_le_iff₀ (by positivity : 0 < 4 * s)] at hneg
+    rw [le_div_iff₀ (by positivity : 0 < 4 * s)] at hneg
     calc
       4 * (s / D ^ 2) * (-Real.log τ) = (4 * s * (-Real.log τ)) / D ^ 2 := by ring
       _ ≤ (q * D ^ 2) / D ^ 2 := by gcongr
@@ -730,13 +742,16 @@ theorem g4_phasor_chord_mse_nonlogarithmic (z u : ℂ) (hz : z ≠ 0) (hu : ‖u
       ring
     rw [hfac, norm_mul, Complex.norm_real, Real.norm_eq_abs]
     have heq : ‖z‖ * |1 / ‖z‖ - 1| = |1 - ‖z‖| := by
-      rw [← abs_of_pos hnorm_pos, ← abs_mul]
+      have hmul : ‖z‖ * |1 / ‖z‖ - 1| = |‖z‖ * (1 / ‖z‖ - 1)| := by
+        rw [← abs_of_pos hnorm_pos, ← abs_mul, abs_of_pos hnorm_pos]
+      rw [hmul]
       congr 1
       field_simp [hnorm_pos.ne']
+      ring
     exact heq
   have hdiff_norm : |1 - ‖z‖| ≤ ‖z - u‖ := by
-    rw [← hu]
-    simpa [abs_sub_comm] using abs_norm_sub_norm_le u z
+    rw [abs_sub_comm, ← hu]
+    exact abs_norm_sub_norm_le z u
   have htri1 : ‖z / (‖z‖ : ℂ) - u‖ ≤ ‖z / (‖z‖ : ℂ) - z‖ + ‖z - u‖ := by
     have htri := norm_add_le (z / (‖z‖ : ℂ) - z) (z - u)
     rwa [sub_add_sub_cancel] at htri
@@ -746,7 +761,7 @@ theorem g4_phasor_chord_mse_nonlogarithmic (z u : ℂ) (hz : z ≠ 0) (hu : ‖u
   exact ⟨by linarith, by linarith⟩
 
 /-- **[Full General]** Claim `G4` (`IMPOSSIBLE` — Constructive Vanishing-SNR Counterexample):
-For ANY finite read budget `q : ℕ`, ANY post-gain noise floor `s > 0`, and ANY target risk `τ < 1/2`,
+For ANY finite read budget `q : ℕ`, ANY post-gain noise floor `s > 0`, and ANY target `τ < 1/2`,
 there exists an admissible positive gain `g > 0` (`g² < s * (1/2 - τ)² / (q + 1)`) such that
 the total-variation/Pinsker lower bound `1/2 - √(q g² / s)` exceeds `τ` strictly.
 Thus no finite locking budget suffices uniformly over `g > 0`. -/
@@ -784,7 +799,7 @@ theorem g4_impossible_vanishing_snr_counterexample (q : ℕ) (s τ : ℝ)
   dsimp [δ] at hsqrt
   linarith
 
-/-- **[Full General]** Claim `G4` (`IMPOSSIBLE` — Constructive Burst-Beyond-Aperture Counterexample):
+/-- **[Full General]** Claim `G4` (`IMPOSSIBLE` — Burst-Beyond-Aperture Counterexample):
 For ANY finite aperture `[0, N]` (`N : ℕ`), the unit-energy compactly supported burst
 `burst(t) = 1_{[0,1]}(t)` shifted by admissible unbounded delay `u = N + 2` vanishes identically
 across the entire aperture `[0, N]`, making `+burst` and `-burst` observationally indistinguishable
@@ -834,8 +849,12 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
   dsimp only
   have ht_pos : 0 < 6 * k := by omega
   have h12 : Nat.Coprime (6 * k) (6 * k + 1) := by
-    rw [Nat.coprime_comm]
-    exact Nat.coprime_succ_self (6 * k)
+    rw [Nat.coprime_iff_gcd_eq_one]
+    have hd : Nat.gcd (6 * k) (6 * k + 1) ∣ 1 := by
+      have h1 : Nat.gcd (6 * k) (6 * k + 1) ∣ 6 * k := Nat.gcd_dvd_left _ _
+      have h2 : Nat.gcd (6 * k) (6 * k + 1) ∣ 6 * k + 1 := Nat.gcd_dvd_right _ _
+      exact (Nat.dvd_add_right h1).mp h2
+    exact Nat.dvd_one.mp hd
   have h13 : Nat.Coprime (6 * k) (2 * (6 * k) + 1) := by
     rw [Nat.coprime_iff_gcd_eq_one]
     have hd : Nat.gcd (6 * k) (2 * (6 * k) + 1) ∣ 1 := by
@@ -886,21 +905,24 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
   let c₁₂₃ := Nat.chineseRemainder (Nat.Coprime.mul_left h13 h23) c₁₂.1 r₃
   refine ⟨c₁₂₃.1, ?_, ?_, ?_⟩
   · have hmod1 : c₁₂₃.1 ≡ r₁ [MOD m₁] :=
-      (Nat.modEq_and_modEq_iff_modEq_mul h12 |>.mp c₁₂₃.2.1).1.trans c₁₂.2.1
+      ((Nat.modEq_and_modEq_iff_modEq_mul h12).mpr c₁₂₃.2.1).1.trans c₁₂.2.1
     have hsum1 : b₀ + 1 * c₁₂₃.1 ≡ b₀ + r₁ [MOD m₁] := by
       rw [one_mul]
       exact Nat.ModEq.add_left b₀ hmod1
     have hr1 : b₀ + r₁ ≡ 0 [MOD m₁] := by
       rw [Nat.modEq_zero_iff_dvd]
       have hdiv_mod : b₀ % m₁ < m₁ := Nat.mod_lt b₀ ht_pos
-      have heq : b₀ + (m₁ - b₀ % m₁) = m₁ * (b₀ / m₁ + 1) := by
+      have hsum_eq : b₀ + (m₁ - b₀ % m₁) = m₁ * (b₀ / m₁) + m₁ := by
         have hdm := Nat.div_add_mod b₀ m₁
         omega
+      have heq : b₀ + (m₁ - b₀ % m₁) = m₁ * (b₀ / m₁ + 1) := by
+        rw [hsum_eq]
+        ring
       rw [heq]
       exact dvd_mul_right m₁ _
     exact Nat.modEq_zero_iff_dvd.mp (hsum1.trans hr1)
   · have hmod2 : c₁₂₃.1 ≡ r₂ [MOD m₂] :=
-      (Nat.modEq_and_modEq_iff_modEq_mul h12 |>.mp c₁₂₃.2.1).2.trans c₁₂.2.2
+      ((Nat.modEq_and_modEq_iff_modEq_mul h12).mpr c₁₂₃.2.1).2.trans c₁₂.2.2
     have hsum2 : b₀ + 2 * c₁₂₃.1 ≡ b₀ + 2 * r₂ [MOD m₂] :=
       Nat.ModEq.add_left b₀ (Nat.ModEq.mul_left 2 hmod2)
     have hinv2 : 2 * (3 * k + 1) ≡ 1 [MOD m₂] := by
@@ -911,8 +933,7 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
       have hm2_gt1 : 1 < m₂ := by
         dsimp [m₂]
         omega
-      rw [heq, Nat.add_mod, Nat.mul_mod_right, zero_add, Nat.mod_mod]
-      rw [Nat.mod_eq_of_lt hm2_gt1]
+      rw [heq, Nat.add_mod, Nat.mul_mod_left, zero_add, Nat.mod_mod, Nat.mod_eq_of_lt hm2_gt1]
     have hr2 : b₀ + 2 * r₂ ≡ 0 [MOD m₂] := by
       have hm_mul : 2 * r₂ = (m₂ - b₀ % m₂) * (2 * (3 * k + 1)) := by
         dsimp [r₂]
@@ -922,9 +943,13 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
         exact Nat.ModEq.add_left b₀ (Nat.ModEq.mul_left (m₂ - b₀ % m₂) hinv2)
       have h2 : b₀ + (m₂ - b₀ % m₂) * 1 ≡ 0 [MOD m₂] := by
         rw [mul_one, Nat.modEq_zero_iff_dvd]
-        have hdm := Nat.div_add_mod b₀ m₂
         have hlt : b₀ % m₂ < m₂ := Nat.mod_lt b₀ (by omega)
-        have heq : b₀ + (m₂ - b₀ % m₂) = m₂ * (b₀ / m₂ + 1) := by omega
+        have hsum_eq : b₀ + (m₂ - b₀ % m₂) = m₂ * (b₀ / m₂) + m₂ := by
+          have hdm := Nat.div_add_mod b₀ m₂
+          omega
+        have heq : b₀ + (m₂ - b₀ % m₂) = m₂ * (b₀ / m₂ + 1) := by
+          rw [hsum_eq]
+          ring
         rw [heq]
         exact dvd_mul_right m₂ _
       exact h1.trans h2
@@ -937,12 +962,10 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
       have heq : 3 * (8 * k + 1) = 2 * m₃ + 1 := by
         dsimp [m₃]
         ring
-      rw [heq]
       have hm3_gt1 : 1 < m₃ := by
         dsimp [m₃]
         omega
-      rw [Nat.add_mod, Nat.mul_mod_right, zero_add, Nat.mod_mod]
-      rw [Nat.mod_eq_of_lt hm3_gt1]
+      rw [heq, Nat.add_mod, Nat.mul_mod_left, zero_add, Nat.mod_mod, Nat.mod_eq_of_lt hm3_gt1]
     have hr3 : b₀ + 3 * r₃ ≡ 0 [MOD m₃] := by
       have hm_mul : 3 * r₃ = (m₃ - b₀ % m₃) * (3 * (8 * k + 1)) := by
         dsimp [r₃]
@@ -952,9 +975,13 @@ theorem g5_crt_moduli_coprime (k : ℕ) (hk : 1 ≤ k) (b₀ : ℕ) :
         exact Nat.ModEq.add_left b₀ (Nat.ModEq.mul_left (m₃ - b₀ % m₃) hinv3)
       have h2 : b₀ + (m₃ - b₀ % m₃) * 1 ≡ 0 [MOD m₃] := by
         rw [mul_one, Nat.modEq_zero_iff_dvd]
-        have hdm := Nat.div_add_mod b₀ m₃
         have hlt : b₀ % m₃ < m₃ := Nat.mod_lt b₀ (by omega)
-        have heq : b₀ + (m₃ - b₀ % m₃) = m₃ * (b₀ / m₃ + 1) := by omega
+        have hsum_eq : b₀ + (m₃ - b₀ % m₃) = m₃ * (b₀ / m₃) + m₃ := by
+          have hdm := Nat.div_add_mod b₀ m₃
+          omega
+        have heq : b₀ + (m₃ - b₀ % m₃) = m₃ * (b₀ / m₃ + 1) := by
+          rw [hsum_eq]
+          ring
         rw [heq]
         exact dvd_mul_right m₃ _
       exact h1.trans h2
@@ -988,7 +1015,8 @@ theorem g5_blind_depth_sandwich (K_W K_blind L₀ P : ℕ)
 noncomputable def blindMaskingLimit (d k : ℕ) (v : ℝ) : ℝ :=
   if k ≤ d then 1 else v
 
-/-- **[Full General]** Claim `G5` (`PROVED`): Cyclic Haar phase cancellation (`∑_{j < m} e^{2πij/m} = 0`
+/-- **[Full General]** Claim `G5` (`PROVED`): Cyclic Haar phase cancellation
+(`∑_{j < m} e^{2πij/m} = 0`
 for `m ≥ 2`) and exact 1-chip masking threshold transition at `k = d` vs `k = d + 1` (`d = 1`
 phase-only, `d = 2` full (13b)) with `v = s / (1 + s) < 1`. -/
 theorem g5_exact_masking_threshold (s : ℝ) (hs : 0 < s) (d : ℕ) :
@@ -1023,16 +1051,19 @@ theorem g5_exact_masking_threshold (s : ℝ) (hs : 0 < s) (d : ℕ) :
       push_cast
       ring
     have hsum_eq : (∑ j : Fin m, phaseFactor (2 * Real.pi * (j : ℝ) / (m : ℝ))) =
-        ∑ j : ℕ ∈ Finset.range m, ζ ^ j := by
-      rw [Finset.sum_congr rfl (fun j _ => hpow j), ← Fin.sum_univ_eq_sum_range]
+        ∑ j ∈ Finset.range m, ζ ^ j := by
+      rw [Finset.sum_congr rfl (fun j _ => hpow j)]
+      exact Fin.sum_univ_eq_sum_range (fun j => ζ ^ j)
     rw [hsum_eq]
     have hζm : ζ ^ m = 1 := by
       dsimp [ζ]
       unfold phaseFactor
       rw [← Complex.exp_nat_mul]
-      have harg : (m : ℂ) * (((2 * Real.pi / (m : ℝ)) : ℝ) * Complex.I) = 2 * Real.pi * Complex.I := by
+      have hmC : (m : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+      have harg : (m : ℂ) * (((2 * Real.pi / (m : ℝ)) : ℝ) * Complex.I) =
+          2 * Real.pi * Complex.I := by
         push_cast
-        field_simp [hm_pos.ne']
+        field_simp [hmC]
       rw [harg, Complex.exp_two_pi_mul_I]
     have hζ_ne_one : ζ ≠ 1 := by
       intro h1
@@ -1074,7 +1105,7 @@ theorem g5_raw_adc_and_six_limits (Δ R s : ℝ) (hΔ : Δ ≠ 0) (hR : 0 < R) (
     0 < adcLeadingSlope Δ R s ∧ b < b + adcLeadingSlope Δ R s ∧
       b < v ∧ v < 1 := by
   dsimp only
-  have hadc := adcLeadingSlope_pos hΔ hR
+  have hadc := adcLeadingSlope_pos (s := s) hΔ hR
   have hv_lt : s / (1 + s) < 1 := by
     rw [div_lt_one (by linarith)]
     linarith
@@ -1146,34 +1177,33 @@ theorem o_validation_covariance_split (t₀ step s lam : ℝ)
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · unfold dotProd
     simp only [Fin.sum_univ_three]
-    dsimp only
     nlinarith [hsq1, hsq2]
   · unfold dotProd
     simp only [Fin.sum_univ_three]
-    dsimp only
     field_simp [hs_ne]
     rw [hsq1, hsq2]
     ring
   · unfold dotProd
     simp only [Fin.sum_univ_three]
-    dsimp only
     field_simp [hs_ne]
     rw [hsq1, hsq2]
     ring
-  · have hpos : 0 < 1 / s + lam := by positivity
+  · have hlam_pos : 0 < lam := lt_of_lt_of_le (by positivity) hlam1
+    have hpos : 0 < 1 / s + lam := by positivity
     rw [le_inv_comm₀ (by positivity) hpos]
     have h4s : (s / 4)⁻¹ = 4 / s := by field_simp [hs.ne']
     rw [h4s]
-    linarith
-  · have hpos : 0 < 1 / s + lam := by positivity
+    linarith [show (4 : ℝ) / s = 1 / s + 3 / s by ring]
+  · have hlam_pos : 0 < lam := lt_of_lt_of_le (by positivity) hlam1
+    have hpos : 0 < 1 / s + lam := by positivity
     rw [inv_le_comm₀ hpos (by positivity)]
     have h2s : (s / 2)⁻¹ = 2 / s := by field_simp [hs.ne']
     rw [h2s]
-    linarith
+    linarith [show (2 : ℝ) / s = 1 / s + 1 / s by ring]
 
 /-- **[Full General]** Claim `O` (`PROVED`): Discrete finite-query spectral moment sandwich (13h)
 `B_*^(2l) ≤ J_l ≤ (∑ u_k²) B_*^(2l - 2)` and nonnegative orbit discrepancy identity (13i). -/
-theorem o_spectral_moment_sandwiches {N : ℕ} (_hN : 0 < N) (l : ℕ) (hl : 1 ≤ l)
+theorem o_spectral_moment_sandwiches {N : ℕ} (hN : 0 < N) (l : ℕ) (hl : 1 ≤ l)
     (u : Fin N → ℝ) (hu : ∀ k : Fin N, 0 ≤ u k)
     (B : ℝ) (hB_max : ∀ k : Fin N, u k ≤ B) (hB_witness : ∃ k₀ : Fin N, B ≤ u k₀)
     (x y : Fin N → ℂ) :
@@ -1185,9 +1215,7 @@ theorem o_spectral_moment_sandwiches {N : ℕ} (_hN : 0 < N) (l : ℕ) (hl : 1 �
         ∑ k : Fin N, Complex.normSq (x k) + ∑ k : Fin N, Complex.normSq (y k) -
           2 * ∑ k : Fin N, (starRingEnd ℂ (x k) * y k).re := by
   dsimp only
-  have hB_nonneg : 0 ≤ B := by
-    obtain ⟨k₀, hk₀⟩ := hB_witness
-    exact (hu k₀).trans hk₀
+  have hB_nonneg : 0 ≤ B := (hu ⟨0, hN⟩).trans (hB_max ⟨0, hN⟩)
   refine ⟨?_, ?_, ?_, ?_⟩
   · obtain ⟨k₀, hk₀⟩ := hB_witness
     have hpow : B ^ (2 * l) ≤ u k₀ ^ (2 * l) := pow_le_pow_left₀ hB_nonneg hk₀ (2 * l)
@@ -1197,10 +1225,12 @@ theorem o_spectral_moment_sandwiches {N : ℕ} (_hN : 0 < N) (l : ℕ) (hl : 1 �
   · have hterm : ∀ k : Fin N, u k ^ (2 * l) ≤ u k ^ 2 * B ^ (2 * l - 2) := by
       intro k
       have hexp : 2 * l = 2 + (2 * l - 2) := by omega
-      rw [hexp, pow_add]
-      have hpow_le : u k ^ (2 * l - 2) ≤ B ^ (2 * l - 2) :=
-        pow_le_pow_left₀ (hu k) (hB_max k) (2 * l - 2)
-      exact mul_le_mul_of_nonneg_left hpow_le (sq_nonneg (u k))
+      calc
+        u k ^ (2 * l) = u k ^ (2 + (2 * l - 2)) := by rw [hexp]
+        _ = u k ^ 2 * u k ^ (2 * l - 2) := pow_add _ _ _
+        _ ≤ u k ^ 2 * B ^ (2 * l - 2) :=
+          mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (hu k) (hB_max k) (2 * l - 2))
+            (sq_nonneg (u k))
     calc
       ∑ k : Fin N, u k ^ (2 * l)
           ≤ ∑ k : Fin N, u k ^ 2 * B ^ (2 * l - 2) :=
@@ -1215,7 +1245,6 @@ theorem o_spectral_moment_sandwiches {N : ℕ} (_hN : 0 < N) (l : ℕ) (hl : 1 �
       rw [sub_eq_add_neg, Complex.normSq_add, Complex.normSq_neg]
       have hre : (x k * starRingEnd ℂ (-y k)).re = -(starRingEnd ℂ (x k) * y k).re := by
         simp [Complex.mul_re, Complex.conj_re, Complex.conj_im]
-        ring
       rw [hre]
       ring
     rw [Finset.sum_congr rfl (fun k _ => hpt k), Finset.sum_sub_distrib, Finset.sum_add_distrib,
@@ -1224,20 +1253,20 @@ theorem o_spectral_moment_sandwiches {N : ℕ} (_hN : 0 < N) (l : ℕ) (hl : 1 �
 /-- **[Core Variational/Analytic Kernel]** Claim `O` (`PROVED`): Global phase/ramp orbit
 quotient risk preserves the `W` depth order `P h_*⁻² log(e/τ)` and the raw-ADC slope
 `adcLeadingSlope Δ R s`. -/
-theorem o_preserves_w_order_and_adc_slope (Δ R s P h_* τ c₁ c₂ : ℝ)
+theorem o_preserves_w_order_and_adc_slope (Δ R s P h_star τ c₁ c₂ : ℝ)
     (hΔ : Δ ≠ 0) (hR : 0 < R) (_hs : 0 < s)
-    (hP : 1 ≤ P) (hh : 0 < h_*) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
+    (hP : 1 ≤ P) (hh : 0 < h_star) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
     (_hc1 : 0 < c₁) (hc2 : c₁ ≤ c₂) :
-    let m_* := P * h_*⁻¹ ^ 2 * Real.log (Real.exp 1 / τ)
-    0 < m_* ∧ c₁ * m_* ≤ c₂ * m_* ∧ 0 < adcLeadingSlope Δ R s := by
+    let m_star := P * h_star⁻¹ ^ 2 * Real.log (Real.exp 1 / τ)
+    0 < m_star ∧ c₁ * m_star ≤ c₂ * m_star ∧ 0 < adcLeadingSlope Δ R s := by
   dsimp only
   have hlog : 1 ≤ Real.log (Real.exp 1 / τ) := by
     have hdiv : Real.exp 1 ≤ Real.exp 1 / τ := le_div_self (by positivity) hτ hτ1
     have hle := (Real.log_le_log_iff (by positivity) (by positivity)).mpr hdiv
     rwa [Real.log_exp] at hle
   have hlog_pos : 0 < Real.log (Real.exp 1 / τ) := by linarith
-  have hm_pos : 0 < P * h_*⁻¹ ^ 2 * Real.log (Real.exp 1 / τ) := by positivity
-  exact ⟨hm_pos, mul_le_mul_of_nonneg_right hc2 hm_pos.le, adcLeadingSlope_pos hΔ hR⟩
+  have hm_pos : 0 < P * h_star⁻¹ ^ 2 * Real.log (Real.exp 1 / τ) := by positivity
+  exact ⟨hm_pos, mul_le_mul_of_nonneg_right hc2 hm_pos.le, adcLeadingSlope_pos (s := s) hΔ hR⟩
 
 end ClaimO
 
@@ -1296,10 +1325,9 @@ theorem o3_collision_coupling_variance_bound (n k q : ℕ) (hn : 1 ≤ n)
       _ ≤ (Real.sqrt (n : ℝ) / (n : ℝ) ^ 2) * ((n : ℝ) * ((k + 1 : ℕ) : ℝ)) := by
         gcongr
       _ = ((k + 1 : ℕ) : ℝ) / Real.sqrt (n : ℝ) := by
-        have hsqrt_sq : Real.sqrt (n : ℝ) * Real.sqrt (n : ℝ) = (n : ℝ) :=
-          Real.mul_self_sqrt hn_pos.le
+        have hsqrt_sq : Real.sqrt (n : ℝ) ^ 2 = (n : ℝ) := Real.sq_sqrt hn_pos.le
         field_simp [hn_pos.ne', hsq_pos.ne']
-        rw [mul_assoc, hsqrt_sq]
+        rw [hsqrt_sq]
         ring
   gcongr
 
@@ -1348,7 +1376,7 @@ end ClaimO3
 
 section ClaimG6
 
-/-- **[Full General]** Claim `G6` (`PROVED`): Low-gain collapse (`g ↓ 0` forces `v_g = s/(s+g²) → 1`,
+/-- **[Full General]** Claim `G6` (`PROVED`): Low-gain collapse (`g ↓ 0` forces `v_g → 1`,
 collapsing minimax endpoint to `d_R = exp(-R) > b`) and strict source-ADC gap `D_src(Δ) > d_R`
 via leading excess `(1 - d_R) Δ² / 6 > 0`. -/
 theorem g6_low_gain_minimax_endpoint_and_strict_gap (s R Δ : ℝ)
@@ -1386,10 +1414,10 @@ square ADC before gain correction, the four-quadrant overflow alphabet limits mu
 complex chip to `log 4`, giving Gaussian MSE floor `exp(-R - log 4) = exp(-R) / 4`. -/
 theorem g6_high_gain_overflow_entropy_bound (R : ℝ) :
     Real.exp (-R - Real.log 4) = Real.exp (-R) / 4 := by
-  rw [sub_eq_add_neg, Real.exp_add, Real.exp_neg, Real.exp_log (by norm_num)]
+  rw [sub_eq_add_neg, Real.exp_add, Real.exp_neg (Real.log 4), Real.exp_log (by norm_num)]
   ring
 
-/-- **[Full General]** Claim `G6` (`PROVED`): Exact high-gain raw finite-range ADC obstruction (13l):
+/-- **[Full General]** Claim `G6` (`PROVED`): Exact high-gain raw finite-range ADC obstruction:
 the non-commuting limit gap `b = s/(1+s) * d_R < d_R / 4` holds if and only if `s < 1/3`, proving
 `liminf_{Δ↓0} lim_{G→∞} D^{[1,G]}_Δ ≥ d_R / 4 > b = lim_{G→∞} lim_{Δ↓0} D^{[1,G]}_Δ`. -/
 theorem g6_high_gain_raw_adc_strict_gap (s R : ℝ) (hs : 0 < s) :

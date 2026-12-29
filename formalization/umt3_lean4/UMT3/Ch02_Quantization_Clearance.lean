@@ -74,7 +74,6 @@ lemma qEndpoint_lt_qVar {s R : ℝ} (hs : 0 < s) (hR : 0 < R) : qEndpoint s R < 
 inductive ExtRisk where
   | finite (val : ℝ)
   | top
-  deriving Repr
 
 /-- Limit of an extended-risk function `f : ℝ → ExtRisk` as `x ↓ 0`. -/
 def TendstoDownZero (f : ℝ → ExtRisk) (L : ExtRisk) : Prop :=
@@ -243,12 +242,14 @@ theorem q_w4_adc_first_order_expansion (R s : ℝ) (hs : 0 < s) :
       rw [← hden_eq q]
       field_simp [hd_ne]
     have hlin_f : 1 - (1 - q / d0) ^ 2 / (d0 - q) = v + q / d0 ^ 2 := by
-      dsimp [v, d0]
+      dsimp [v]
       field_simp [hd0_pos.ne', hd_ne]
+      dsimp [d0]
       ring
     have hefc : (1 - q) - (1 - q / d0) * (1 - q - q / d0) / (d0 - q) = v - k1 * q := by
-      dsimp [k1, v, d0]
+      dsimp [k1, v]
       field_simp [hd0_pos.ne', hd_ne]
+      dsimp [d0]
       ring
     unfold qLinearRisk qEndpoint qVar adcLeadingSlope
     have hd0s : 1 + s = d0 := rfl
@@ -259,7 +260,7 @@ theorem q_w4_adc_first_order_expansion (R s : ℝ) (hs : 0 < s) :
         q * (1 - Real.exp (-R) + Real.exp (-R) / d0 ^ 2) -
           (1 - Real.exp (-R)) * ((d0 - q) * (v - k1 * q) ^ 2 -
             (v - k2 * q) * (s - m1 * q - m2 * q ^ 2)) / (s - m1 * q - m2 * q ^ 2) := by
-      dsimp [k2, v, d0]
+      dsimp [k2]
       field_simp [hden_ne, hd0_pos.ne']
       ring
     have h_l : 1 - (1 - q / d0) ^ 2 / (d0 - q) -
@@ -268,10 +269,13 @@ theorem q_w4_adc_first_order_expansion (R s : ℝ) (hs : 0 < s) :
           s / d0 * Real.exp (-R) =
         v + q / d0 ^ 2 - (1 - Real.exp (-R)) * ((d0 - q) * (v - k1 * q) ^ 2 /
             (s - m1 * q - m2 * q ^ 2)) - v * Real.exp (-R) := by
-      rw [hlin_f]
-      dsimp [v]
-      field_simp [hden_ne, hd_ne]
-      ring
+      have hterm : (1 - Real.exp (-R)) * (v - k1 * q) ^ 2 /
+            ((s - m1 * q - m2 * q ^ 2) / (d0 - q)) =
+          (1 - Real.exp (-R)) * ((d0 - q) * (v - k1 * q) ^ 2 /
+            (s - m1 * q - m2 * q ^ 2)) := by
+        rw [div_div_eq_mul_div, mul_assoc, mul_div_assoc,
+          mul_comm ((v - k1 * q) ^ 2) (d0 - q)]
+      rw [hlin_f, show s / d0 = v from rfl, hterm]
     rw [h_l, hsub1, hpoly_q]
     field_simp [hq.ne', hden_ne, hd0_pos.ne']
     ring
@@ -355,10 +359,11 @@ theorem q_w4_adc_first_order_expansion (R s : ℝ) (hs : 0 < s) :
             dsimp [M_rem]
             ring
   have hqM_lt : q * M_rem < η := by
+    have hM_nn : 0 ≤ M_rem := by dsimp [M_rem]; positivity
+    have hM1_pos : 0 < M_rem + 1 := by linarith
     have hmul : q * (M_rem + 1) < η := by
-      have h1 := mul_lt_mul_of_pos_right hq_lt_eta (by linarith : 0 < M_rem + 1)
-      have hne : M_rem + 1 ≠ 0 := by linarith
-      field_simp [hne] at h1
+      have h1 := mul_lt_mul_of_pos_right hq_lt_eta hM1_pos
+      rw [div_mul_cancel₀ η hM1_pos.ne'] at h1
       exact h1
     nlinarith [hq_pos]
   exact lt_of_le_of_lt hprod_le hqM_lt
@@ -385,14 +390,15 @@ theorem q_feasibility_dichotomy
     have h1 : D_delta ≤ b + (1 - η / 2) * h_star := by
       dsimp [D_delta]
       linarith
-    have h2 : D_delta < b + h_star := by linarith
+    have h2 : D_delta < b + h_star := by nlinarith [h1, hh, hη0]
     exact ⟨h1, h2⟩
   · intro hcap hr
     rw [abs_le] at hr
     have hCQ_nn : 0 < C_Q * Δ ^ 2 := by positivity
     have h1 : (1 - η / 3) * (C_Q * Δ ^ 2) ≤ C_Q * Δ ^ 2 + r := by linarith
     have h2 : h_star < (1 - η / 3) * ((1 + η) * h_star) := by
-      nlinarith [hh, hη0, hη1]
+      have hprod : 1 < (1 - η / 3) * (1 + η) := by nlinarith [hη0, hη1]
+      nlinarith [hprod, hh]
     have h3 : (1 - η / 3) * ((1 + η) * h_star) ≤ (1 - η / 3) * (C_Q * Δ ^ 2) := by
       have hpos : 0 ≤ 1 - η / 3 := by linarith
       exact mul_le_mul_of_nonneg_left hcap hpos
@@ -477,7 +483,8 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
       dsimp [c1]
       ring
     by_cases hk : k = 0
-    · simp [hk]
+    · dsimp only
+      split_ifs <;> first | contradiction | skip
       intro η hη
       refine ⟨Real.sqrt (ε / (2 * c1)), Real.sqrt_pos.mpr (by positivity), ?_⟩
       intro Δ hΔ0 hΔ_lt
@@ -488,13 +495,15 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
         rw [hadc_eq Δ]
         have h1 := mul_lt_mul_of_pos_left hΔ2 hc1
         field_simp [hc1.ne'] at h1
-        exact h1
+        linarith
       have hnot0 : Δ ≠ 0 := hΔ0.ne'
       have hnot_le : ¬ (ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by
         linarith
-      simp [hnot0, hnot_le, hk]
+      dsimp only
+      split_ifs <;> first | contradiction | skip
       refine ⟨1, rfl, by simpa using hη⟩
-    · simp [hk]
+    · dsimp only
+      split_ifs <;> first | contradiction | skip
       intro η hη
       have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)
       have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
@@ -513,7 +522,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
         rw [hadc_eq Δ]
         have h2 := mul_lt_mul_of_pos_left h1 hc1
         field_simp [hc1.ne'] at h2
-        exact h2
+        linarith
       have hadc_lt_eta : adcLeadingSlope Δ R s * K_lip < η := by
         have h1 : Δ ^ 2 < η / (c1 * K_lip) := lt_of_lt_of_le hΔ2 (min_le_right _ _)
         rw [hadc_eq Δ]
@@ -524,9 +533,11 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
       have hnot0 : Δ ≠ 0 := hΔ0.ne'
       have hnot_le : ¬ (ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by
         linarith
-      simp [hnot0, hnot_le, hk]
+      dsimp only
+      split_ifs <;> first | contradiction | skip
       set d_val : ℝ := qEndpoint s R + adcLeadingSlope Δ R s
-      set r_val : ℝ := d_val + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * (ε - (d_val - qEndpoint s R)))
+      set r_val : ℝ :=
+        d_val + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * (ε - (d_val - qEndpoint s R)))
       refine ⟨r_val, rfl, ?_⟩
       set v0 : ℝ := qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * ε)
       have h1_pos : 0 < 1 + (k : ℝ) * ε := by positivity
@@ -537,7 +548,8 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
           adcLeadingSlope Δ R s + (qVar s - qEndpoint s R) * (k : ℝ) * adcLeadingSlope Δ R s /
             ((1 + (k : ℝ) * (ε - adcLeadingSlope Δ R s)) * (1 + (k : ℝ) * ε)) := by
         dsimp [r_val, v0, d_val]
-        have hsub : qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R = adcLeadingSlope Δ R s := by
+        have hsub :
+            qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R = adcLeadingSlope Δ R s := by
           ring
         rw [hsub]
         field_simp [h1_pos.ne', h2_pos.ne']
@@ -571,16 +583,19 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     have hslack : 0 < ε - (qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by
       linarith
     obtain ⟨K, hK⟩ := exists_nat_gt
-      ((qVar s - qEndpoint s R) / (η * (ε - (qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R))))
+      ((qVar s - qEndpoint s R) /
+        (η * (ε - (qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R))))
     refine ⟨max K 1, ?_⟩
     intro k hk
     have hk_pos : 0 < k := lt_of_lt_of_le Nat.one_pos ((le_max_right K 1).trans hk)
     have hk_ne : k ≠ 0 := hk_pos.ne'
     have hnot0 : Δ ≠ 0 := hΔ.ne'
     have hnot_le : ¬ (ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by linarith
-    simp [hnot0, hnot_le, hk_ne]
+    dsimp only
+    split_ifs <;> first | contradiction | skip
     set d_val : ℝ := qEndpoint s R + adcLeadingSlope Δ R s
-    set r_val : ℝ := d_val + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * (ε - (d_val - qEndpoint s R)))
+    set r_val : ℝ :=
+      d_val + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * (ε - (d_val - qEndpoint s R)))
     refine ⟨r_val, rfl, ?_⟩
     have hden_pos : 0 < 1 + (k : ℝ) * (ε - (d_val - qEndpoint s R)) := by positivity
     have hdiff : r_val - d_val =
@@ -603,14 +618,19 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     nlinarith [hη]
   fixed_mesh_infeasible_wall := by
     intro k Δ ε hΔ _ hwall
-    simp [hΔ.ne', hwall.le]
+    have hnot0 : Δ ≠ 0 := hΔ.ne'
+    dsimp only
+    split_ifs <;> first | contradiction | rfl | (exfalso; linarith)
   fixed_mesh_boundary_exists := by
     intro Δ hΔ
     refine ⟨ExtRisk.top, ⟨0, fun k _ => ?_⟩⟩
-    simp [hΔ.ne']
+    have hnot0 : Δ ≠ 0 := hΔ.ne'
+    dsimp only
+    split_ifs <;> first | contradiction | rfl | (exfalso; linarith)
   d_delta_gt_b := by
     intro Δ hΔ
     have := adcLeadingSlope_pos hΔ.ne' hR
+    dsimp
     linarith
   d_delta_tendsto_b := by
     intro η hη
@@ -635,26 +655,31 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
       have h1 := mul_lt_mul_of_pos_left hΔ2 hc1
       field_simp [hc1.ne'] at h1
       exact h1
-    have hsub : qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R = adcLeadingSlope Δ R s := by ring
+    have hsub :
+        qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R = adcLeadingSlope Δ R s := by ring
     rw [hsub, abs_of_pos hadc_pos]
     exact hlt
   analog_eps_limit := by
     refine ⟨fun k => if k = 0 then ExtRisk.finite 1 else ExtRisk.finite (qVar s), ?_, ?_⟩
     · intro k
       by_cases hk : k = 0
-      · simp [hk]
+      · dsimp only
+        split_ifs <;> first | contradiction | skip
         intro η hη
         refine ⟨1, zero_lt_one, fun ε _ _ => ?_⟩
-        simp [hk]
+        dsimp only
+        split_ifs <;> first | contradiction | skip
         exact ⟨1, rfl, by simpa using hη⟩
-      · simp [hk]
+      · dsimp only
+        split_ifs <;> first | contradiction | skip
         intro η hη
         have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
         have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)
         have hcut : 0 < η / ((k : ℝ) * (qVar s - qEndpoint s R)) := by positivity
         refine ⟨η / ((k : ℝ) * (qVar s - qEndpoint s R)), hcut, ?_⟩
         intro ε hε0 hε_lt
-        simp [hk]
+        dsimp only
+        split_ifs <;> first | contradiction | skip
         set r_val : ℝ := qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * ε)
         refine ⟨r_val, rfl, ?_⟩
         have hden : 0 < 1 + (k : ℝ) * ε := by positivity
@@ -678,7 +703,8 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
         exact lt_of_le_of_lt hle1 hlt2
     · intro k hk
       have hne : k ≠ 0 := by omega
-      simp [hne]
+      dsimp only
+      split_ifs <;> first | contradiction | rfl
   analog_k_limit := by
     intro ε hε
     intro η hη
@@ -687,7 +713,9 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     refine ⟨max K 1, ?_⟩
     intro k hk
     have hk_pos : 0 < k := lt_of_lt_of_le Nat.one_pos ((le_max_right K 1).trans hk)
-    simp [hk_pos.ne']
+    have hk_ne : k ≠ 0 := hk_pos.ne'
+    dsimp only
+    split_ifs <;> first | contradiction | skip
     set r_val : ℝ := qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * ε)
     refine ⟨r_val, rfl, ?_⟩
     have hden : 0 < 1 + (k : ℝ) * ε := by positivity
@@ -729,20 +757,21 @@ theorem q2_limit_k_delta_eps (S : Q2System) :
   choose L_bd hL_bd using S.fixed_mesh_boundary_exists
   let g : ℝ → ℝ → ExtRisk := fun Δ ε =>
     if S.D_delta Δ - qEndpoint S.s S.R < ε then ExtRisk.finite (S.D_delta Δ)
-    else if ε = S.D_delta Δ - qEndpoint S.s S.R then if 0 < Δ then L_bd Δ else ExtRisk.top
+    else if ε = S.D_delta Δ - qEndpoint S.s S.R then
+      if hΔ' : 0 < Δ then L_bd Δ hΔ' else ExtRisk.top
     else ExtRisk.top
   refine ⟨g, ?_, fun _ => ExtRisk.finite (qEndpoint S.s S.R), ?_, tendstoDownZero_const_finite _⟩
-  · intro Δ ε hΔ hε
+  · intro Δ hΔ ε hε
     by_cases hcond : S.D_delta Δ - qEndpoint S.s S.R < ε
     · dsimp [g]
-      simp [hcond]
+      split_ifs <;> first | contradiction | skip
       exact S.fixed_mesh_feasible_limit Δ ε hΔ hcond
     · by_cases heq : ε = S.D_delta Δ - qEndpoint S.s S.R
       · dsimp [g]
-        simp [heq, hΔ]
+        split_ifs <;> first | contradiction | skip
         exact hL_bd Δ hΔ
       · dsimp [g]
-        simp [hcond, heq]
+        split_ifs <;> first | contradiction | skip
         have hlt : ε < S.D_delta Δ - qEndpoint S.s S.R := lt_of_le_of_ne (not_lt.mp hcond) heq
         exact ⟨0, fun k _ => S.fixed_mesh_infeasible_wall k Δ ε hΔ hε hlt⟩
   · intro ε hε η hη
@@ -759,7 +788,7 @@ theorem q2_limit_k_delta_eps (S : Q2System) :
     have hlt_eta : |S.D_delta Δ - qEndpoint S.s S.R| < η :=
       lt_of_lt_of_le hr_dist (min_le_right _ _)
     dsimp [g]
-    simp [hlt_eps]
+    split_ifs <;> first | contradiction | skip
     exact ⟨S.D_delta Δ, rfl, hlt_eta⟩
 
 /-- **Claim Q2 (Iterated Limit 4/6: `k ↑ ∞`, `ε ↓ 0`, `Δ ↓ 0` → `+∞`)** `[Full General]`. -/
@@ -768,20 +797,21 @@ theorem q2_limit_k_eps_delta (S : Q2System) :
   choose L_bd hL_bd using S.fixed_mesh_boundary_exists
   let g : ℝ → ℝ → ExtRisk := fun Δ ε =>
     if S.D_delta Δ - qEndpoint S.s S.R < ε then ExtRisk.finite (S.D_delta Δ)
-    else if ε = S.D_delta Δ - qEndpoint S.s S.R then if 0 < Δ then L_bd Δ else ExtRisk.top
+    else if ε = S.D_delta Δ - qEndpoint S.s S.R then
+      if hΔ' : 0 < Δ then L_bd Δ hΔ' else ExtRisk.top
     else ExtRisk.top
   refine ⟨g, ?_, fun _ => ExtRisk.top, ?_, tendstoDownZero_const_top⟩
-  · intro Δ ε hΔ hε
+  · intro Δ hΔ ε hε
     by_cases hcond : S.D_delta Δ - qEndpoint S.s S.R < ε
     · dsimp [g]
-      simp [hcond]
+      split_ifs <;> first | contradiction | skip
       exact S.fixed_mesh_feasible_limit Δ ε hΔ hcond
     · by_cases heq : ε = S.D_delta Δ - qEndpoint S.s S.R
       · dsimp [g]
-        simp [heq, hΔ]
+        split_ifs <;> first | contradiction | skip
         exact hL_bd Δ hΔ
       · dsimp [g]
-        simp [hcond, heq]
+        split_ifs <;> first | contradiction | skip
         have hlt : ε < S.D_delta Δ - qEndpoint S.s S.R := lt_of_le_of_ne (not_lt.mp hcond) heq
         exact ⟨0, fun k _ => S.fixed_mesh_infeasible_wall k Δ ε hΔ hε hlt⟩
   · intro Δ hΔ
@@ -791,7 +821,7 @@ theorem q2_limit_k_eps_delta (S : Q2System) :
     have hnot : ¬ (S.D_delta Δ - qEndpoint S.s S.R < ε) := not_lt.mpr hε_lt.le
     have hne : ε ≠ S.D_delta Δ - qEndpoint S.s S.R := hε_lt.ne
     dsimp [g]
-    simp [hnot, hne]
+    split_ifs <;> first | contradiction | rfl
 
 /-- **Claim Q2 (Iterated Limit 5/6: `ε ↓ 0`, `Δ ↓ 0`, `k ↑ ∞` → `+∞`)** `[Full General]`. -/
 theorem q2_limit_eps_delta_k (S : Q2System) :
@@ -931,7 +961,7 @@ section ClaimQ4
    `D(R + 1) ≤ b / 2` has any supporting slope `λ` at `r ∈ [R/2, R]` uniformly bounded
    by `b / (R + 2) ≤ λ ≤ 2 / R`.
 2. Combining `n * ℓ + Γ + I_sum ≤ n * R + o_n`, `D_full ≥ D_R - λ * (I_sum / n - R)`, and
-   `D_full ≤ D_R + h + o_d` gives `λ * (ℓ + Γ / n) ≤ h + o_n / n + o_d`. -/
+   `D_full ≤ D_R + h + o_d` gives `λ * (ℓ + Γ / n) ≤ h + λ * (o_n / n) + o_d`. -/
 theorem q4_convex_slope_and_total_correlation
     (R b : ℝ) (hR : 0 < R) (hb : 0 < b)
     (D : ℝ → ℝ) (hD0 : D 0 ≤ 1)
@@ -946,7 +976,7 @@ theorem q4_convex_slope_and_total_correlation
       I_sum = (n : ℝ) * r_aux →
       D_R - lam * (r_aux - R) ≤ D_full →
       D_full ≤ D_R + h + o_d →
-      lam * (ell + Gamma / (n : ℝ)) ≤ h + o_n / (n : ℝ) + o_d) := by
+      lam * (ell + Gamma / (n : ℝ)) ≤ h + lam * (o_n / (n : ℝ)) + o_d) := by
   refine ⟨?_, ?_⟩
   · intro r lam hr1 hr2 hsup
     have h0 := hsup 0 le_rfl
@@ -983,6 +1013,9 @@ theorem q4_convex_slope_and_total_correlation
     have hgap_r : ell + Gamma / (n : ℝ) - o_n / (n : ℝ) ≤ R - r_aux := by linarith
     have hmul := mul_le_mul_of_nonneg_left hgap_r hlam.le
     have hbound : lam * (R - r_aux) ≤ h + o_d := by linarith [hsup, hcap]
+    have hcomb : lam * (ell + Gamma / (n : ℝ) - o_n / (n : ℝ)) ≤ h + o_d :=
+      hmul.trans hbound
+    rw [mul_sub] at hcomb
     linarith
 
 /-- **Claim Q4 (Q4b Exponential Clocks Rank Bound)** `[Full General]`:
@@ -1089,6 +1122,7 @@ theorem q4_uniform_recentered_clearance_law
     refine ⟨c₁, hc₁_pos, hc₁_lt, ?_⟩
     have hM' : (k : ℝ) < c * ((M : ℝ) + 2) := by
       have h1 : (k : ℝ) / c < (M : ℝ) + 2 := by linarith
+      rw [mul_comm c ((M : ℝ) + 2)]
       exact (div_lt_iff₀ hc).mp h1
     have hprod : c * ((M : ℝ) + 2) ≤ c * c₁ ^ (-2 : ℝ) * Real.log (Real.exp 1 / c₁) := by
       have h1 : c * ((M : ℝ) + 2) = c * 1 * ((M : ℝ) + 2) := by ring
@@ -1154,12 +1188,12 @@ theorem q4_six_recentered_limits (S : Q4RecenteredSystem) :
       fun a₀ ha₀ => S.analog_k_limit a₀ ha₀, tendstoDownZero_const_finite _⟩
   · -- 2. `k ↑ ∞`, `Δ ↓ 0`, `a₀ ↓ 0` → `b`
     exact ⟨fun Δ _ => ExtRisk.finite (S.D_delta Δ),
-      fun Δ a₀ hΔ ha₀ => S.fixed_mesh_k_limit Δ a₀ hΔ ha₀,
+      fun Δ hΔ a₀ ha₀ => S.fixed_mesh_k_limit Δ a₀ hΔ ha₀,
       fun _ => ExtRisk.finite (qEndpoint S.s S.R),
       fun _ _ => S.d_delta_tendsto_b, tendstoDownZero_const_finite _⟩
   · -- 3. `k ↑ ∞`, `a₀ ↓ 0`, `Δ ↓ 0` → `b`
     exact ⟨fun Δ _ => ExtRisk.finite (S.D_delta Δ),
-      fun Δ a₀ hΔ ha₀ => S.fixed_mesh_k_limit Δ a₀ hΔ ha₀,
+      fun Δ hΔ a₀ ha₀ => S.fixed_mesh_k_limit Δ a₀ hΔ ha₀,
       fun Δ => ExtRisk.finite (S.D_delta Δ),
       fun Δ _ => tendstoDownZero_const_finite (S.D_delta Δ),
       S.d_delta_tendsto_b⟩
@@ -1189,8 +1223,9 @@ section ClaimQ5
    the quantization residual energy identically: `cSqNorm (cMatVec U e) = cSqNorm e`.
 2. From the cell-restricted Gaussian variance bound (13v) (`Var ≤ Δ^2` on ordinary cells
    and tail `O(Δ^50)` on overflow axes), the within-cell discarded-analog-side information
-   loss `I(X; C | A₀, B₀)` satisfies the uniform `O(n Δ^4)` bound
-   `I_loss ≤ (n * (Δ^2 / 6 + C_err * Δ^4) * Δ^2 / (s^2 / 2)) + n * C_tail * Δ^50 ≤ C_tot * n * Δ^4`. -/
+   loss `I(X; C | A₀, B₀)` satisfies the uniform `O(n Δ^4)` bound:
+   `I_loss ≤ (n * (Δ^2 / 6 + C_err * Δ^4) * Δ^2 / (s^2 / 2)) + n * C_tail * Δ^50`
+   and hence `I_loss ≤ C_tot * n * Δ^4`. -/
 theorem q5_unitary_error_preservation_and_kl_bound :
     (∀ {n : ℕ} (U : Fin n → Fin n → ℂ),
       IsComplexUnitary U → ∀ e : Fin n → ℂ, cSqNorm (cMatVec U e) = cSqNorm e) ∧
@@ -1277,29 +1312,29 @@ theorem q5_unitary_raw_adc_leading_slope (R s : ℝ) (hs : 0 < s) :
           (1 - Real.exp (-R)) * (C2 + C3 * q) / (6 * (d0 + q) * (s + 2 * q))) := by
     intro q hq hdq_ne hsq_ne
     have hlin_f : 1 - 1 ^ 2 / (d0 + q) = v + q / d0 ^ 2 - q ^ 2 / (d0 ^ 2 * (d0 + q)) := by
-      dsimp [v, d0]
+      dsimp [v]
       field_simp [hd0_pos.ne', hdq_ne]
+      dsimp [d0]
       ring
     have hquo : ((1 - q) - 1 * (1 - q) / (d0 + q)) ^ 2 /
           ((1 - q) - (1 - q) ^ 2 / (d0 + q)) =
         (1 - q) * (s + q) ^ 2 / ((d0 + q) * (s + 2 * q)) := by
       have h1 : (1 - q) - 1 * (1 - q) / (d0 + q) = (1 - q) * (s + q) / (d0 + q) := by
-        dsimp [d0]
         field_simp [hdq_ne]
+        dsimp [d0]
         ring
       have h2 : (1 - q) - (1 - q) ^ 2 / (d0 + q) = (1 - q) * (s + 2 * q) / (d0 + q) := by
-        dsimp [d0]
         field_simp [hdq_ne]
+        dsimp [d0]
         ring
       by_cases hq1 : 1 - q = 0
       · rw [hq1]
         simp
       · rw [h1, h2]
         field_simp [hdq_ne, hsq_ne, hq1]
-        ring
     unfold qLinearRisk qEndpoint qVar adcLeadingSlope
     have hd0s : 1 + s = d0 := rfl
-    rw [hd0s, hquo, hlin_f]
+    rw [hd0s, mul_div_assoc, hquo, hlin_f]
     have hpoly_q := hpoly q
     have hsub : (1 - q) * (s + q) ^ 2 / ((d0 + q) * (s + 2 * q)) =
         v + α * q + q ^ 2 * (C2 + C3 * q) / ((d0 + q) * (s + 2 * q)) := by
@@ -1309,9 +1344,8 @@ theorem q5_unitary_raw_adc_leading_slope (R s : ℝ) (hs : 0 < s) :
     rw [hsub]
     have h_v : s / d0 = v := rfl
     rw [h_v]
-    field_simp [hq.ne', hd0_pos.ne', hdq_ne, hsq_ne]
     dsimp [α]
-    field_simp [hd0_pos.ne']
+    field_simp [hq.ne', hd0_pos.ne', hdq_ne, hsq_ne]
     ring
   rw [Metric.tendsto_nhdsWithin_nhds]
   intro η hη
@@ -1379,10 +1413,11 @@ theorem q5_unitary_raw_adc_leading_slope (R s : ℝ) (hs : 0 < s) :
         _ = M_rem := rfl
     exact mul_le_mul_of_nonneg_left hsum hq_pos.le
   have hqM_lt : q * M_rem < η := by
+    have hM_nn : 0 ≤ M_rem := by dsimp [M_rem]; positivity
+    have hM1_pos : 0 < M_rem + 1 := by linarith
     have hmul : q * (M_rem + 1) < η := by
-      have h1 := mul_lt_mul_of_pos_right hq_lt_eta (by linarith : 0 < M_rem + 1)
-      have hne : M_rem + 1 ≠ 0 := by linarith
-      field_simp [hne] at h1
+      have h1 := mul_lt_mul_of_pos_right hq_lt_eta hM1_pos
+      rw [div_mul_cancel₀ η hM1_pos.ne'] at h1
       exact h1
     nlinarith [hq_pos]
   exact lt_of_le_of_lt htri hqM_lt

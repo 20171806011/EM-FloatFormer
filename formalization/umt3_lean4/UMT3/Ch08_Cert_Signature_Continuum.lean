@@ -14,22 +14,24 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
-# UMT-3 Chapter 8: Linear Certificate, Dyadic Verification, Complete Signatures, Smooth Continuum, and `FINITE` Impossibility
+# UMT-3 Chapter 8: Linear Certificate, Dyadic Verification, Complete Signatures,
+  Smooth Continuum, and `FINITE` Impossibility
 
 Formalization of Track M3 claims `I6`, `I6e`, `H4`, `I7`, `H5`, `I8`, and `FINITE`:
 - `I6`: Intertwiner operator `A_L(T) = (T_f L_{fg} - L_{fg} T_gᴴ)` kernel decomposition into
-  diagonal (`p_f = conj(p_g)`) and complex-linear off-diagonal blocks, connectedness + real nullity `≤ 2`
-  criterion, operator perturbation `‖A_Lhat - A_L‖ ≤ 2δ`, and nonideal a posteriori projector
-  error bound (37).
+  diagonal (`p_f = conj(p_g)`) and complex-linear off-diagonal blocks, connectedness + real
+  nullity `≤ 2` criterion, operator perturbation `‖A_Lhat - A_L‖ ≤ 2δ`, and nonideal a posteriori
+  projector error bound (37).
 - `I6e`: Exact traceless basis metric `(2, 1, 1, 2, 1, 1)`, quadratic operator norm formula
   `‖R‖₂² = (s + √(s² - 4|a|²))/2`, dyadic square-root enclosure `[u·2⁻ᵏ, (u+1)·2⁻ᵏ]`,
-  denominator-free Schur complement inertia step (37a), and cancellation stress witness `2xh = 2⁻⁵⁶`.
-- `H4`: Complete `GL(2, ℂ)` moment signature via integer unimodular reduction of slot counts `(B, C)`,
+  denominator-free Schur complement inertia step (37a), and stress witness `2xh = 2⁻⁵⁶`.
+- `H4`: Complete `GL(2, ℂ)` moment signature via integer unimodular reduction of `(B, C)`,
   primitive lattice phase separation, and logarithmic/unit-phasor stability bounds.
 - `I7`: Oblique projector Lipschitz bound (39), gap counterexample, projective line angle metric
   `arccos |uᴴ v|` triangle inequality, parity constraint graph (40), and sharp `π/4` threshold.
-- `H5`: Single phase-staggered trajectory two-scale bias identity (41), stationary noise cancellation,
-  empirical centered fourth-cumulant error polynomial `a₄(z)` (42), and filter lag-tail bound (43).
+- `H5`: Single phase-staggered trajectory two-scale bias identity (41), stationary noise
+  cancellation, empirical centered fourth-cumulant error polynomial `a₄(z)` (42), and filter
+  lag-tail bound (43).
 - `I8`: `SL(2, ℂ)` shear factorization and Lagrange delay interpolation for causal physical
   realizability, plus deterministic noncircular crop error bound (45) and prehistory spike.
 - `FINITE` (`IMPOSSIBLE`): Mutually absolutely continuous positive-density measures via
@@ -57,8 +59,8 @@ lemma norm_cTrace_div_two_le_of_hasUpperBound (X : Fin 2 → Fin 2 → ℂ) (M :
     unfold cSqNorm
     rw [Fin.sum_univ_two]
     rcases fin2_eq_zero_or_one k with rfl | rfl
-    · simp only [↓reduceIte, fin2_one_ne_zero, Complex.normSq_one, Complex.normSq_zero, add_zero]
-    · simp only [↓reduceIte, fin2_zero_ne_one, Complex.normSq_zero, Complex.normSq_one, zero_add]
+    · simp
+    · simp
   have hdiag : ∀ k : Fin 2, ‖X k k‖ ≤ M := by
     intro k
     let ek : Fin 2 → ℂ := fun i => if i = k then 1 else 0
@@ -73,9 +75,7 @@ lemma norm_cTrace_div_two_le_of_hasUpperBound (X : Fin 2 → Fin 2 → ℂ) (M :
     have hvec_k : cMatVec X ek k = X k k := by
       unfold cMatVec ek
       rw [Fin.sum_univ_two]
-      rcases fin2_eq_zero_or_one k with rfl | rfl
-      · simp only [↓reduceIte, fin2_one_ne_zero, mul_one, mul_zero, add_zero]
-      · simp only [↓reduceIte, fin2_zero_ne_one, mul_zero, mul_one, zero_add]
+      rcases fin2_eq_zero_or_one k with rfl | rfl <;> simp
     rw [hvec_k, Complex.normSq_eq_norm_sq] at hk_le
     have hsq : ‖X k k‖ ^ 2 ≤ M ^ 2 := le_trans hk_le hv
     have hrt := Real.sqrt_le_sqrt hsq
@@ -93,9 +93,10 @@ Changing coordinates by `T_f = A_f U_f A_f⁻¹` reduces `T_f L_{fg} - L_{fg} T_
 1. Diagonal equations `(p_f - conj(p_g)) d_j = 0`, forcing `p_f = conj(p_g)` across every nonzero
    link (giving real 2D on connected bipartite graphs and real 1D on connected non-bipartite graphs,
    such as when positive definite self-powers `C_{ff} ≻ 0` are included);
-2. Complex-linear off-diagonal equations `d₁ q_f + d₀ r_g = 0` and `conj(d₁) q_g + conj(d₀) r_f = 0`,
-   so any nontrivial off-diagonal kernel direction adds at least 2 real dimensions, making
-   `connected ∧ dim_ℝ(ker) ≤ 2` equivalent to trivial off-diagonal kernel (identifiability). -/
+2. Complex-linear off-diagonal equations `d₁ q_f + d₀ r_g = 0` and
+   `conj(d₁) q_g + conj(d₀) r_f = 0`, so any nontrivial off-diagonal kernel direction adds at
+   least 2 real dimensions, making `connected ∧ dim_ℝ(ker) ≤ 2` equivalent to trivial
+   off-diagonal kernel (identifiability). -/
 theorem i6_intertwiner_kernel_decomposition
     (A_f A_g : Fin 2 → Fin 2 → ℂ) (hAf : det2C A_f ≠ 0) (hAg : det2C A_g ≠ 0)
     (d₀ d₁ : ℂ) (p_f q_f r_f p_g q_g r_g : ℂ) :
@@ -122,8 +123,7 @@ theorem i6_intertwiner_kernel_decomposition
     dsimp only [T_f]
     rw [cTrace_cMatMul_comm A_f, cMatMul_assoc U_f, cMatMul_inv2C_left hAf, cMatMul_cId_right]
     unfold cTrace U_f
-    rw [Fin.sum_univ_two]
-    dsimp only [mat2C]
+    rw [Fin.sum_univ_two, mat2C_00, mat2C_11]
     ring
   have hAg_adj : det2C (cAdj A_g) ≠ 0 := by rw [det2C_cAdj]; exact star_ne_zero.mpr hAg
   have hconj : cMatMul T_f L = cMatMul L (cAdj T_g) ↔
@@ -174,8 +174,8 @@ theorem i6_intertwiner_kernel_decomposition
       have e11 := congrFun (congrFun heq 1) 1
       unfold cMatMul U_f U_g cDiag2 cAdj at e00 e01 e10 e11
       rw [Fin.sum_univ_two, Fin.sum_univ_two] at e00 e01 e10 e11
-      dsimp only [mat2C] at e00 e01 e10 e11
-      simp only [map_neg, Complex.conj_conj, mul_zero, zero_mul, add_zero, zero_add] at e00 e01 e10 e11
+      rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11] at e00 e01 e10 e11
+      simp at e00 e01 e10 e11
       refine ⟨?_, ?_, ?_, ?_⟩
       · linear_combination e00
       · linear_combination -e11
@@ -190,8 +190,8 @@ theorem i6_intertwiner_kernel_decomposition
       funext i j
       unfold cMatMul U_f U_g cDiag2 cAdj
       rw [Fin.sum_univ_two, Fin.sum_univ_two]
-      dsimp only [mat2C]
-      simp only [map_neg, Complex.conj_conj, mul_zero, zero_mul, add_zero, zero_add]
+      rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]
+      simp
       rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
       · linear_combination hd0
       · linear_combination -hoff1
@@ -214,7 +214,7 @@ theorem i6_intertwiner_kernel_decomposition
     mul_one, zero_add, Complex.zero_im] at hre him
   exact ⟨hre, him⟩
 
-/-- **Claim I6 (PROVED) — Intertwiner Operator Perturbation and A Posteriori Bound (37) (`[Full General]`)**:
+/-- **Claim I6 (PROVED) — Operator Perturbation and A Posteriori Bound (37) (`[Full General]`)**:
 1. For stacked edges `(f_e, g_e)` with Frobenius error `∑ ‖Lhat_e - L_e‖_F² ≤ δ²`, the linear
    intertwiner difference satisfies `∑ ‖(A_Lhat - A_L)(T)_e‖_F² ≤ (2δ)² ∑ ‖T_v‖_F²`
    (`‖A_Lhat - A_L‖ ≤ 2δ`).
@@ -299,7 +299,8 @@ theorem i6_operator_perturbation_and_posteriori_bound :
       intro A B
       unfold cFrobSq
       have hpt : ∀ i j : Fin 2,
-          Complex.normSq (A i j + B i j) ≤ 2 * Complex.normSq (A i j) + 2 * Complex.normSq (B i j) := by
+          Complex.normSq (A i j + B i j) ≤
+            2 * Complex.normSq (A i j) + 2 * Complex.normSq (B i j) := by
         intro i j
         have hn : ‖A i j + B i j‖ ≤ ‖A i j‖ + ‖B i j‖ := norm_add_le _ _
         have hsq : ‖A i j + B i j‖ ^ 2 ≤ (‖A i j‖ + ‖B i j‖) ^ 2 :=
@@ -308,7 +309,8 @@ theorem i6_operator_perturbation_and_posteriori_bound :
           have h0 : 0 ≤ (‖A i j‖ - ‖B i j‖) ^ 2 := sq_nonneg _
           linarith
         have hle := le_trans hsq h2ab
-        rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq] at hle
+        rw [← Complex.normSq_eq_norm_sq, ← Complex.normSq_eq_norm_sq,
+          ← Complex.normSq_eq_norm_sq] at hle
         exact hle
       calc
         ∑ i : Fin 2, ∑ j : Fin 2, Complex.normSq (A i j + B i j)
@@ -321,7 +323,8 @@ theorem i6_operator_perturbation_and_posteriori_bound :
       intro X
       unfold cFrobSq cAdj
       rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => Complex.normSq_conj _))
+      refine Finset.sum_congr rfl (fun i _ =>
+        Finset.sum_congr rfl (fun j _ => Complex.normSq_conj _))
     have heach : ∀ e : Fin E,
         cFrobSq (fun i j =>
           (cMatMul (T (src e)) (Lhat e) i j - cMatMul (Lhat e) (cAdj (T (dst e))) i j) -
@@ -343,7 +346,8 @@ theorem i6_operator_perturbation_and_posteriori_bound :
       have hneg_frob : cFrobSq (fun i j => -(cMatMul Δ (cAdj (T (dst e))) i j)) =
           cFrobSq (cMatMul Δ (cAdj (T (dst e)))) := by
         unfold cFrobSq
-        refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => Complex.normSq_neg _))
+        refine Finset.sum_congr rfl (fun i _ =>
+          Finset.sum_congr rfl (fun j _ => Complex.normSq_neg _))
       rw [hneg_frob] at h1
       have hm1 := hsub_mul (T (src e)) Δ
       have hm2 := hsub_mul Δ (cAdj (T (dst e)))
@@ -528,14 +532,17 @@ end ClaimI6
 
 section ClaimI6e
 
-/-- Real 6D traceless basis map `(x₀, y₀, x₁, y₁, x₂, y₂) ↦ [[x₀+iy₀, x₁+iy₁], [x₂+iy₂, -(x₀+iy₀)]]`. -/
+/-- Real 6D traceless basis map:
+`(x₀, y₀, x₁, y₁, x₂, y₂) ↦ [[x₀+iy₀, x₁+iy₁], [x₂+iy₂, -(x₀+iy₀)]]`. -/
 noncomputable def tracelessOfCoords (x₀ y₀ x₁ y₁ x₂ y₂ : ℝ) : Fin 2 → Fin 2 → ℂ :=
   mat2C (x₀ + y₀ * Complex.I) (x₁ + y₁ * Complex.I)
     (x₂ + y₂ * Complex.I) (-(x₀ + y₀ * Complex.I))
 
-/-- **Claim I6e (PROVED) — Traceless Basis Metric `(2,1,1,2,1,1)` & Quadratic Operator Norm (`[Full General]`)**:
-1. In the integer real basis `{E₀₀ - E₁₁, E₀₁, E₁₀}` and `i`-multiples, `‖R‖_F² = 2x₀² + x₁² + x₂² + 2y₀² + y₁² + y₂²`.
-2. Any traceless `R` satisfies `R² = a I`, `det R = -a`, `4 |a|² ≤ s²` (`a = tr(R²)/2`, `s = ‖R‖_F²`),
+/-- **Claim I6e (PROVED) — Traceless Basis Metric & Quadratic Operator Norm (`[Full General]`)**:
+1. In the integer real basis `{E₀₀ - E₁₁, E₀₁, E₁₀}` and `i`-multiples,
+   `‖R‖_F² = 2x₀² + x₁² + x₂² + 2y₀² + y₁² + y₂²`.
+2. Any traceless `R` satisfies `R² = a I`, `det R = -a`, `4 |a|² ≤ s²`
+   (`a = tr(R²)/2`, `s = ‖R‖_F²`),
    and sharp operator norm squared `‖R v‖² ≤ ((s + √(s² - 4|a|²)) / 2) ‖v‖²`. -/
 theorem i6e_traceless_basis_metric_and_opnorm_formula
     (x₀ y₀ x₁ y₁ x₂ y₂ : ℝ) (R : Fin 2 → Fin 2 → ℂ) (htr : cTrace R = 0) :
@@ -550,7 +557,7 @@ theorem i6e_traceless_basis_metric_and_opnorm_formula
   refine ⟨?_, ?_⟩
   · unfold cFrobSq tracelessOfCoords
     rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
-    dsimp only [mat2C]
+    rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]
     rw [Complex.normSq_neg, Complex.normSq_add_mul_I, Complex.normSq_add_mul_I,
       Complex.normSq_add_mul_I]
     ring
@@ -570,7 +577,8 @@ theorem i6e_traceless_basis_metric_and_opnorm_formula
       rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two, hR11]; ring
     have hdet : det2C R = -a := by
       unfold det2C; rw [hR11, ha_eq]; ring
-    have hs_eq : s = 2 * Complex.normSq (R 0 0) + Complex.normSq (R 0 1) + Complex.normSq (R 1 0) := by
+    have hs_eq : s =
+        2 * Complex.normSq (R 0 0) + Complex.normSq (R 0 1) + Complex.normSq (R 1 0) := by
       dsimp only [s]; unfold cFrobSq
       rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two, hR11, Complex.normSq_neg]; ring
     have h4a_le : 4 * Complex.normSq a ≤ s ^ 2 := by
@@ -611,7 +619,8 @@ theorem i6e_traceless_basis_metric_and_opnorm_formula
       dsimp only [d0, d1, lam]
       have hs_full : s = Complex.normSq (R 0 0) + Complex.normSq (R 1 0) +
           Complex.normSq (R 0 1) + Complex.normSq (R 1 1) := by
-        dsimp only [s]; unfold cFrobSq; rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]; ring
+        dsimp only [s]; unfold cFrobSq
+        rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]; ring
       linarith
     have hdet_gram :
         (Complex.normSq (R 0 0) + Complex.normSq (R 1 0)) *
@@ -621,22 +630,19 @@ theorem i6e_traceless_basis_metric_and_opnorm_formula
         rw [hdet, Complex.normSq_neg]
       rw [← hdet_sq]
       unfold det2C c01
-      have hre : (starRingEnd ℂ (R 0 0) * R 0 1 * starRingEnd ℂ (starRingEnd ℂ (R 1 0) * R 1 1)).re =
-          -(R 0 0 * R 1 1 * starRingEnd ℂ (R 0 1 * R 1 0)).re +
-            (R 0 0 * R 1 1 * starRingEnd ℂ (R 0 1 * R 1 0)).re +
-            (starRingEnd ℂ (R 0 0) * R 0 1 * R 1 0 * starRingEnd ℂ (R 1 1)).re := by ring
       have hnorm_det : Complex.normSq (R 0 0 * R 1 1 - R 0 1 * R 1 0) =
           Complex.normSq (R 0 0) * Complex.normSq (R 1 1) +
           Complex.normSq (R 0 1) * Complex.normSq (R 1 0) -
           2 * (R 0 0 * R 1 1 * starRingEnd ℂ (R 0 1 * R 1 0)).re := by
         rw [Complex.normSq_sub, Complex.normSq_mul, Complex.normSq_mul]
-      have hnorm_c : Complex.normSq (starRingEnd ℂ (R 0 0) * R 0 1 + starRingEnd ℂ (R 1 0) * R 1 1) =
+      have hnorm_c :
+          Complex.normSq (starRingEnd ℂ (R 0 0) * R 0 1 + starRingEnd ℂ (R 1 0) * R 1 1) =
           Complex.normSq (R 0 0) * Complex.normSq (R 0 1) +
           Complex.normSq (R 1 0) * Complex.normSq (R 1 1) +
           2 * (starRingEnd ℂ (R 0 0) * R 0 1 * R 1 0 * starRingEnd ℂ (R 1 1)).re := by
         rw [Complex.normSq_add, Complex.normSq_mul, Complex.normSq_mul, Complex.normSq_conj,
           Complex.normSq_conj, map_mul, Complex.conj_conj]
-        congr 1; congr 1; ring
+        congr 1; congr 1; congr 1; ring
       have heq_re : (starRingEnd ℂ (R 0 0) * R 0 1 * R 1 0 * starRingEnd ℂ (R 1 1)).re =
           (R 0 0 * R 1 1 * starRingEnd ℂ (R 0 1 * R 1 0)).re := by
         have hconj : starRingEnd ℂ (R 0 0 * R 1 1 * starRingEnd ℂ (R 0 1 * R 1 0)) =
@@ -649,7 +655,8 @@ theorem i6e_traceless_basis_metric_and_opnorm_formula
       dsimp only [d0, d1]
       have hs_full : s = Complex.normSq (R 0 0) + Complex.normSq (R 1 0) +
           Complex.normSq (R 0 1) + Complex.normSq (R 1 1) := by
-        dsimp only [s]; unfold cFrobSq; rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]; ring
+        dsimp only [s]; unfold cFrobSq
+        rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]; ring
       linear_combination hlam_sq_eq + hdet_gram + lam * (hs_full - s)
     have hd_prod_nn : 0 ≤ d0 * d1 := by rw [hdet_d]; exact Complex.normSq_nonneg _
     have hd_sum_nn : 0 ≤ d0 + d1 := by rw [htrace_d]; exact Real.sqrt_nonneg _
@@ -673,7 +680,8 @@ theorem i6e_traceless_basis_metric_and_opnorm_formula
       have hd0_sq : Real.sqrt d0 ^ 2 = d0 := Real.sq_sqrt hd0_nn
       have hd1_sq : Real.sqrt d1 ^ 2 = d1 := Real.sq_sqrt hd1_nn
       rw [hnorm0, hnorm1]
-      have h1 : (c01 * starRingEnd ℂ (v 0) * v 1).re ≤ Real.sqrt d0 * Real.sqrt d1 * ‖v 0‖ * ‖v 1‖ := by
+      have h1 : (c01 * starRingEnd ℂ (v 0) * v 1).re ≤
+          Real.sqrt d0 * Real.sqrt d1 * ‖v 0‖ * ‖v 1‖ := by
         have hle := (abs_le.mp hre_le).2
         rw [hc01_eq] at hle
         exact hle
@@ -704,11 +712,14 @@ theorem i6e_traceless_basis_metric_and_opnorm_formula
       linear_combination -2 * hcross
     linarith [hquad_nn, hexp_diff]
 
-/-- **Claim I6e (PROVED) — Dyadic √ Enclosure, Denominator-Free Schur Identity (37a), and Stress Witness (`[Full General]`)**:
-1. For `v ≥ 0` and integer `u ≥ 0` bracketing `2^{2k} v ∈ [u², (u+1)²]`, `√v ∈ [u·2⁻ᵏ, (u+1)·2⁻ᵏ]`.
+/-- **Claim I6e (PROVED) — Dyadic √ Enclosure, Schur Identity (37a), and Stress Witness
+(`[Full General]`)**:
+1. For `v ≥ 0` and integer `u ≥ 0` bracketing `2^{2k} v ∈ [u², (u+1)²]`,
+   `√v ∈ [u·2⁻ᵏ, (u+1)·2⁻ᵏ]`.
 2. Scaling the quadratic form `a x² + 2x⟨v, y⟩ + ⟨y, Cy⟩` by `a²` gives the denominator-free
    Sylvester congruence `a (ax + ⟨v, y⟩)² + ⟨y, (aC - vvᵀ) y⟩`.
-3. In the exact cancellation stress fixture (`x = 2⁻²⁴, h = 2⁻³³, y = 1 - x², R = [[x, 1], [y, -x]]`),
+3. In the exact cancellation stress fixture
+   (`x = 2⁻²⁴, h = 2⁻³³, y = 1 - x², R = [[x, 1], [y, -x]]`),
    `R² = I` exactly and the intertwiner cross residual entry is `2xh = 2⁻⁵⁶ > 0`. -/
 theorem i6e_dyadic_sqrt_enclosure_and_schur_identity :
     (∀ (v : ℝ) (u k : ℕ), 0 ≤ v →
@@ -775,7 +786,8 @@ theorem i6e_dyadic_sqrt_enclosure_and_schur_identity :
     · funext i j
       unfold cMatMul R
       rw [Fin.sum_univ_two]
-      dsimp only [mat2C, y]
+      dsimp only [y]
+      rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]
       rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
       · rw [cId_zero_zero]; ring
       · rw [cId_zero_one]; ring
@@ -783,7 +795,7 @@ theorem i6e_dyadic_sqrt_enclosure_and_schur_identity :
       · rw [cId_one_one]; ring
     · unfold cMatMul R C01 G J0 cDiag2 cAdj
       rw [Fin.sum_univ_two, Fin.sum_univ_two]
-      dsimp only [mat2C]
+      rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]
       rw [hx_conj, hy_conj]
       ring
     · norm_num
@@ -794,7 +806,7 @@ end ClaimI6e
 
 section ClaimH4
 
-/-- **Claim H4 (PROVED) — Complete Moment Signature Invariance, Primitive Lattice, and Equivalence (`[Full General]`)**:
+/-- **Claim H4 (PROVED) — Complete Moment Signature Invariance (`[Full General]`)**:
 1. Under per-vertex invertible gauge changes `(r_f e^{i θ_f})`, block coefficients transform as
    `d'_l = d_l · ∏_f (r_f^{B_{lf}} e^{i C_{lf} θ_f})`. For every integer vector `u` with `uᵀ B = 0`
    and `v` with `vᵀ C = 0`, the log-magnitude contrast `∑ u_l log|d_l|` and unit-phasor contrast
@@ -802,14 +814,16 @@ section ClaimH4
 2. Completeness after unimodular reduction `U D V = diag(δ₀,…,δ_{r-1},0)`: if zero rows of `U_B B`
    yield zero log-magnitude contrasts and zero rows of `U_C C` yield unit-phasor contrasts, there
    exist positive radii `r_f` and angles `θ_f` realizing the exact transformation `d' = scale · d`.
-3. Primitive lattice counterexample: for parallel edges `C = (2, 1)ᵀ`, the primitive kernel `(1, -2)`
-   distinguishes `(d₀, d₁) = (1, 1)` from `(-1, 1)`, whereas squaring to `(2, -4)` conflates them. -/
+3. Primitive lattice counterexample: for parallel edges `C = (2, 1)ᵀ`, the primitive kernel
+   `(1, -2)` distinguishes `(d₀, d₁) = (1, 1)` from `(-1, 1)`, whereas squaring to `(2, -4)`
+   conflates them. -/
 theorem h4_signature_invariance_and_completeness :
     (∀ {L F : ℕ} (B C : Fin L → Fin F → ℤ)
       (d : Fin L → ℂ) (r : Fin F → ℝ) (θ : Fin F → ℝ),
       (∀ l, d l ≠ 0) → (∀ f, 0 < r f) →
       let d' : Fin L → ℂ := fun l =>
-        d l * (∏ f : Fin F, ((r f : ℂ) ^ (B l f) * Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I)))
+        d l * ∏ f : Fin F,
+          ((r f : ℂ) ^ (B l f) * Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I))
       (∀ u : Fin L → ℤ, (∀ f : Fin F, (∑ l : Fin L, u l * B l f) = 0) →
         ∑ l : Fin L, (u l : ℝ) * Real.log ‖d' l‖ = ∑ l : Fin L, (u l : ℝ) * Real.log ‖d l‖) ∧
       (∀ v : Fin L → ℤ, (∀ f : Fin F, (∑ l : Fin L, v l * C l f) = 0) →
@@ -837,7 +851,8 @@ theorem h4_signature_invariance_and_completeness :
       intro l
       dsimp only [d']
       refine mul_ne_zero (hd l) (Finset.prod_ne_zero_iff.mpr (fun f _ => ?_))
-      exact mul_ne_zero (zpow_ne_zero _ (Complex.ofReal_ne_zero.mpr (hr f).ne')) (Complex.exp_ne_zero _)
+      exact mul_ne_zero (zpow_ne_zero _ (Complex.ofReal_ne_zero.mpr (hr f).ne'))
+        (Complex.exp_ne_zero _)
     refine ⟨?_, ?_⟩
     · intro u hu
       have hlog_l : ∀ l : Fin L,
@@ -885,17 +900,20 @@ theorem h4_signature_invariance_and_completeness :
           rfl
         have hd_n : (‖d l‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_pos_iff.mpr (hd l)).ne'
         have hr_prod : (∏ f : Fin F, (r f : ℂ) ^ (B l f)) ≠ 0 :=
-          Finset.prod_ne_zero_iff.mpr (fun f _ => zpow_ne_zero _ (Complex.ofReal_ne_zero.mpr (hr f).ne'))
+          Finset.prod_ne_zero_iff.mpr
+            (fun f _ => zpow_ne_zero _ (Complex.ofReal_ne_zero.mpr (hr f).ne'))
         rw [← hnorm_d', Finset.prod_mul_distrib]
         have hpow_eq : d l * ((∏ f : Fin F, (r f : ℂ) ^ (B l f)) *
             ∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I)) /
             ((‖d l‖ : ℂ) * ∏ f : Fin F, (r f : ℂ) ^ (B l f)) =
-            (d l / (‖d l‖ : ℂ)) * ∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I) := by
+            (d l / (‖d l‖ : ℂ)) *
+              ∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I) := by
           field_simp [hd_n, hr_prod]
         exact hpow_eq
       simp_rw [hunit_l, mul_zpow, Finset.prod_mul_distrib]
       have hphase1 :
-          (∏ l : Fin L, (∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I)) ^ (v l)) = 1 := by
+          (∏ l : Fin L,
+            (∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I)) ^ (v l)) = 1 := by
         have hzpow : ∀ l : Fin L,
             (∏ f : Fin F, Complex.exp (((C l f : ℝ) * θ f : ℝ) * Complex.I)) ^ (v l) =
               ∏ f : Fin F, Complex.exp (((v l * C l f : ℤ) : ℝ) * θ f * Complex.I) := by
@@ -991,7 +1009,8 @@ theorem h4_log_and_phasor_stability_bounds (z z' : ℂ) (e : ℝ)
       rw [norm_div, Complex.norm_of_nonneg hz_pos.le]
       exact div_le_div_of_nonneg_right herr hz_pos.le
     have h2 : ‖z' * ((1 / (‖z'‖ : ℂ)) - (1 / (‖z‖ : ℂ)))‖ ≤ e / ‖z‖ := by
-      have hid : 1 / (‖z'‖ : ℂ) - 1 / (‖z‖ : ℂ) = ((‖z‖ - ‖z'‖ : ℝ) : ℂ) / ((‖z'‖ : ℂ) * (‖z‖ : ℂ)) := by
+      have hid : 1 / (‖z'‖ : ℂ) - 1 / (‖z‖ : ℂ) =
+          ((‖z‖ - ‖z'‖ : ℝ) : ℂ) / ((‖z'‖ : ℂ) * (‖z‖ : ℂ)) := by
         push_cast
         field_simp [hzC_ne, hz'C_ne]
       rw [Complex.norm_mul, hid, norm_div, Complex.norm_real, Real.norm_eq_abs,
@@ -1043,7 +1062,7 @@ lemma lineAngle_bounds {u v : Fin 2 → ℂ} (hu : cSqNorm u = 1) (hv : cSqNorm 
     0 ≤ lineAngle u v ∧ lineAngle u v ≤ Real.pi / 2 :=
   ⟨Real.arccos_nonneg _, Real.arccos_le_pi_div_two.mpr (norm_nonneg _)⟩
 
-/-- **Claim I7 (PROVED) — Oblique Projector Lipschitz Bound (39) and Smooth Gap Counterexample (`[Full General]`)**:
+/-- **Claim I7 (PROVED) — Oblique Projector Lipschitz Bound (39) and Gap (`[Full General]`)**:
 1. If `‖A(f)‖ ≤ M`, `σ_min(A(f)) ≥ m > 0`, `σ_min(A(g)) ≥ m`, and `‖A(f) - A(g)‖ ≤ L |f - g|`,
    then `‖P_j(f) - P_j(g)‖ ≤ L (1/m + M/m²) |f - g|` (equation (39)).
 2. Order discrimination: any swap of complementary rank-1 projectors `P` vs `I - P` has difference
@@ -1110,7 +1129,7 @@ theorem i7_oblique_projector_lipschitz_and_gap_counterexample :
       unfold cMatMul
       simp_rw [sub_mul, mul_sub, Finset.sum_sub_distrib]
       ring
-    -- Also note `Ag` can be replaced by `Af` on the right term via `colProj Af - colProj Ag = (Af-Ag)E AgInv + Af E (AfInv-AgInv)`
+    -- Equivalently `colProj Af - colProj Ag = (Af-Ag) E AgInv + Af E (AfInv-AgInv)`
     have hP_decomp2 : (fun r c => colProj Af j r c - colProj Ag j r c) =
         fun r c =>
           cMatMul (fun r' c' => Af r' c' - Ag r' c') (cMatMul (cEjj j) AgInv) r c +
@@ -1139,7 +1158,8 @@ theorem i7_oblique_projector_lipschitz_and_gap_counterexample :
           4 * cMatMul P P i j - 2 * cMatMul P (cId 2) i j - 2 * cMatMul (cId 2) P i j +
             cMatMul (cId 2) (cId 2) i j := by
         unfold cMatMul
-        rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
+        rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two,
+          Fin.sum_univ_two, Fin.sum_univ_two]
         ring
       rw [hexp, hPid, cMatMul_cId_right, cMatMul_cId_left, cMatMul_cId_left]
       ring
@@ -1186,9 +1206,10 @@ theorem i7_oblique_projector_lipschitz_and_gap_counterexample :
     rw [hθ0, Real.cos_zero, Real.sin_zero]
     exact ⟨rfl, rfl⟩
 
-/-- **Claim I7 (PROVED) — Line Angle Triangle Inequality, Parity Graph, and Sharp `π/4` Threshold (`[Full General]`)**:
+/-- **Claim I7 (PROVED) — Line Angle Triangle Inequality & Sharp `π/4` Threshold
+(`[Full General]`)**:
 1. On unit vectors in `ℂ²`, `lineAngle u v = arccos |uᴴ v|` satisfies the triangle inequality
-   `lineAngle u w ≤ lineAngle u v + lineAngle v w` and complement flip `lineAngle u⊥ v = π/2 - lineAngle u v`.
+   `lineAngle u w ≤ lineAngle u v + lineAngle v w` and `lineAngle u⊥ v = π/2 - lineAngle u v`.
 2. Parity decision graph (40): if `V h < π / 4`, a single edge `θ ∈ [0, π/2]` cannot admit both
    `x ⊕ y = 0` (`θ ≤ Vh`) and `x ⊕ y = 1` (`π/2 - θ ≤ Vh`).
 3. Sharpness at `V h = π / 4`: at `u = (1, 0)` and `v = (cos(π/4), sin(π/4))`, both `v` and its
@@ -1203,12 +1224,15 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
     (∀ V h θ : ℝ, 0 ≤ θ → θ ≤ Real.pi / 2 → V * h < Real.pi / 4 →
       ¬ (θ ≤ V * h ∧ Real.pi / 2 - θ ≤ V * h)) ∧
     (let u : Fin 2 → ℂ := fun i => if i = 0 then 1 else 0
-     let v : Fin 2 → ℂ := fun i => if i = 0 then (Real.cos (Real.pi / 4) : ℂ) else (Real.sin (Real.pi / 4) : ℂ)
-     let vPerp : Fin 2 → ℂ := fun i => if i = 0 then (Real.sin (Real.pi / 4) : ℂ) else -(Real.cos (Real.pi / 4) : ℂ)
+     let v : Fin 2 → ℂ :=
+       fun i => if i = 0 then (Real.cos (Real.pi / 4) : ℂ) else (Real.sin (Real.pi / 4) : ℂ)
+     let vPerp : Fin 2 → ℂ :=
+       fun i => if i = 0 then (Real.sin (Real.pi / 4) : ℂ) else -(Real.cos (Real.pi / 4) : ℂ)
      let path0 : ℝ → Fin 2 → ℂ := fun r i =>
        if i = 0 then (Real.cos (r * (Real.pi / 4)) : ℂ) else (Real.sin (r * (Real.pi / 4)) : ℂ)
      let path1 : ℝ → Fin 2 → ℂ := fun r i =>
-       if i = 0 then (Real.cos (-(r * (Real.pi / 4))) : ℂ) else (Real.sin (-(r * (Real.pi / 4))) : ℂ)
+       if i = 0 then (Real.cos (-(r * (Real.pi / 4))) : ℂ)
+       else (Real.sin (-(r * (Real.pi / 4))) : ℂ)
      cSqNorm u = 1 ∧ cSqNorm v = 1 ∧ cSqNorm vPerp = 1 ∧
      lineAngle u v = Real.pi / 4 ∧ lineAngle u vPerp = Real.pi / 4 ∧
      path0 0 = u ∧ path0 1 = v ∧ path1 0 = u ∧ path1 1 = vPerp ∧
@@ -1225,10 +1249,11 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
     have hc := lineAngle_bounds hu hw
     by_cases hpi2 : Real.pi / 2 ≤ a + b
     · exact le_trans hc.2 hpi2
-    · push_neg at hpi2
+    · push Not at hpi2
       -- Phase-align u and w with v without changing inner-product moduli
       let phU : ℂ := if cDotProd u v = 0 then 1 else cDotProd u v / (‖cDotProd u v‖ : ℂ)
-      let phW : ℂ := if cDotProd v w = 0 then 1 else starRingEnd ℂ (cDotProd v w) / (‖cDotProd v w‖ : ℂ)
+      let phW : ℂ :=
+        if cDotProd v w = 0 then 1 else starRingEnd ℂ (cDotProd v w) / (‖cDotProd v w‖ : ℂ)
       have hphU_norm : Complex.normSq phU = 1 := by
         dsimp only [phU]
         by_cases hz : cDotProd u v = 0
@@ -1299,18 +1324,19 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
       let sb := Real.sin b
       have hca_eq : ca = ‖cDotProd u v‖ := by
         dsimp only [ca, a, lineAngle]
-        exact Real.cos_arccos (by linarith [norm_nonneg (cDotProd u v)]) (cDotProd_norm_le_one hu hv)
+        exact Real.cos_arccos (by linarith [norm_nonneg (cDotProd u v)])
+          (cDotProd_norm_le_one hu hv)
       have hcb_eq : cb = ‖cDotProd v w‖ := by
         dsimp only [cb, b, lineAngle]
-        exact Real.cos_arccos (by linarith [norm_nonneg (cDotProd v w)]) (cDotProd_norm_le_one hv hw)
+        exact Real.cos_arccos (by linarith [norm_nonneg (cDotProd v w)])
+          (cDotProd_norm_le_one hv hw)
       let up : Fin 2 → ℂ := fun i => u' i - (ca : ℂ) * v i
       let wp : Fin 2 → ℂ := fun i => w' i - (cb : ℂ) * v i
       have hup_sq : cSqNorm up = sa ^ 2 := by
         have h1 : cSqNorm up = cSqNorm u' - ca ^ 2 := by
           unfold cSqNorm up
           rw [Fin.sum_univ_two, Fin.sum_univ_two]
-          simp only [sub_eq_add_neg, Complex.normSq_add, Complex.normSq_neg, Complex.normSq_mul,
-            Complex.normSq_ofReal]
+          simp only [Complex.normSq_sub, Complex.normSq_mul, Complex.normSq_ofReal]
           have hcross : (u' 0 * starRingEnd ℂ ((ca : ℂ) * v 0)).re +
               (u' 1 * starRingEnd ℂ ((ca : ℂ) * v 1)).re = ca ^ 2 := by
             have hconj : starRingEnd ℂ ((cDotProd u' v)) = (ca : ℂ) := by
@@ -1335,8 +1361,7 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
         have h1 : cSqNorm wp = cSqNorm w' - cb ^ 2 := by
           unfold cSqNorm wp
           rw [Fin.sum_univ_two, Fin.sum_univ_two]
-          simp only [sub_eq_add_neg, Complex.normSq_add, Complex.normSq_neg, Complex.normSq_mul,
-            Complex.normSq_ofReal]
+          simp only [Complex.normSq_sub, Complex.normSq_mul, Complex.normSq_ofReal]
           have hcross : (w' 0 * starRingEnd ℂ ((cb : ℂ) * v 0)).re +
               (w' 1 * starRingEnd ℂ ((cb : ℂ) * v 1)).re = cb ^ 2 := by
             have hexp : w' 0 * starRingEnd ℂ ((cb : ℂ) * v 0) +
@@ -1487,7 +1512,8 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
             rw [← Complex.conj_re (starRingEnd ℂ (uPerp 0) * v 0 *
               starRingEnd ℂ (starRingEnd ℂ (uPerp 1) * v 1)), hc]
           rw [← Complex.add_re] at *
-          have hadd_re : ((starRingEnd ℂ (u 0) * v 0 * starRingEnd ℂ (starRingEnd ℂ (u 1) * v 1)).re +
+          have hadd_re :
+              ((starRingEnd ℂ (u 0) * v 0 * starRingEnd ℂ (starRingEnd ℂ (u 1) * v 1)).re +
               (starRingEnd ℂ (uPerp 0) * v 0 *
                 starRingEnd ℂ (starRingEnd ℂ (uPerp 1) * v 1)).re) =
               ((u 0 * starRingEnd ℂ (u 1) + uPerp 0 * starRingEnd ℂ (uPerp 1)) *
@@ -1506,14 +1532,13 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
             have hns := congrArg Complex.normSq h0
             rw [Complex.normSq_zero] at hns
             have hdetA : det2C A = u 0 * uPerp 1 - u 1 * uPerp 0 := by
-              unfold det2C A; dsimp only [mat2C]; ring
+              unfold det2C A; rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]; ring
             rw [hdetA, hdet1] at hns
             exact one_ne_zero hns
           have hAHA : cMatMul (cAdj A) A = cId 2 := by
             funext i j
             unfold cMatMul cAdj A
             rw [Fin.sum_univ_two]
-            dsimp only [mat2C]
             have hu' : starRingEnd ℂ (u 0) * u 0 + starRingEnd ℂ (u 1) * u 1 = 1 := by
               rw [mul_comm _ (u 0), Complex.mul_conj, mul_comm _ (u 1), Complex.mul_conj,
                 ← Complex.ofReal_add]
@@ -1532,24 +1557,13 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
               simp only [map_add, map_mul, Complex.conj_conj, map_zero] at hc
               rw [mul_comm (uPerp 0), mul_comm (uPerp 1)] at hc
               exact hc
-            rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
-            · rw [cId_zero_zero]; exact hu'
-            · rw [cId_zero_one]; exact horth'
-            · rw [cId_one_zero]; exact horth_c
-            · rw [cId_one_one]; exact hup'
+            rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+              rcases fin2_eq_zero_or_one j with rfl | rfl
+            · rw [cId_zero_zero, mat2C_00, mat2C_10]; exact hu'
+            · rw [cId_zero_one, mat2C_00, mat2C_01, mat2C_10, mat2C_11]; exact horth'
+            · rw [cId_one_zero, mat2C_00, mat2C_01, mat2C_10, mat2C_11]; exact horth_c
+            · rw [cId_one_one, mat2C_01, mat2C_11]; exact hup'
           have hAAH : cMatMul A (cAdj A) = cId 2 := by
-            have hinv : inv2C A = cAdj A := (inv2C_unique_of_right (by
-              have hleft : cMatMul (inv2C A) A = cId 2 := cMatMul_inv2C_left hAdet
-              -- From Aᴴ A = I, A⁻¹ = Aᴴ:
-              calc
-                cMatMul A (cAdj A) = cMatMul (cId 2) (cMatMul A (cAdj A)) := (cMatMul_cId_left _).symm
-                _ = cMatMul (cMatMul A (inv2C A)) (cMatMul A (cAdj A)) := by
-                    rw [cMatMul_inv2C_right hAdet]
-                _ = cMatMul A (cMatMul (inv2C A) (cMatMul A (cAdj A))) := cMatMul_assoc _ _ _
-                _ = cMatMul A (cMatMul (cMatMul (inv2C A) A) (cAdj A)) := by
-                    rw [cMatMul_assoc (inv2C A)]
-                _ = cMatMul A (cAdj A) := by rw [hleft, cMatMul_cId_left])).symm
-            -- Wait: simpler from `Aᴴ A = I`: `A⁻¹ = (A⁻¹)(A Aᴴ)?` No, `A⁻¹ = A⁻¹ * I = A⁻¹ * ...` -> `cAdj A = inv2C A`!
             have hcadj_eq : cAdj A = inv2C A := by
               calc
                 cAdj A = cMatMul (cAdj A) (cId 2) := (cMatMul_cId_right _).symm
@@ -1562,7 +1576,9 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
           have e01 := congrFun (congrFun hAAH 0) 1
           unfold cMatMul cAdj A at e00 e11 e01
           rw [Fin.sum_univ_two] at e00 e11 e01
-          dsimp only [mat2C] at e00 e11 e01
+          rw [mat2C_00, mat2C_01] at e00
+          rw [mat2C_10, mat2C_11] at e11
+          rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11] at e01
           rw [cId_zero_zero, Complex.mul_conj, Complex.mul_conj, ← Complex.ofReal_add] at e00
           rw [cId_one_one, Complex.mul_conj, Complex.mul_conj, ← Complex.ofReal_add] at e11
           rw [cId_zero_one] at e01
@@ -1579,13 +1595,16 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
       rw [← hsq, Real.sqrt_sq (norm_nonneg _)]
     have hbound := lineAngle_bounds hu hv
     unfold lineAngle
-    rw [hcos_eq, ← Real.cos_pi_div_two_sub, Real.arccos_cos (by linarith [hbound.2]) (by linarith [hbound.1])]
+    rw [hcos_eq, ← Real.cos_pi_div_two_sub,
+      Real.arccos_cos (by linarith [hbound.2]) (by linarith [hbound.1])]
   · intro V h θ hθ0 hθpi hlt ⟨hle0, hle1⟩
     linarith
   · dsimp only
     set u : Fin 2 → ℂ := fun i => if i = 0 then 1 else 0
-    set v : Fin 2 → ℂ := fun i => if i = 0 then (Real.cos (Real.pi / 4) : ℂ) else (Real.sin (Real.pi / 4) : ℂ)
-    set vPerp : Fin 2 → ℂ := fun i => if i = 0 then (Real.sin (Real.pi / 4) : ℂ) else -(Real.cos (Real.pi / 4) : ℂ)
+    set v : Fin 2 → ℂ :=
+      fun i => if i = 0 then (Real.cos (Real.pi / 4) : ℂ) else (Real.sin (Real.pi / 4) : ℂ)
+    set vPerp : Fin 2 → ℂ :=
+      fun i => if i = 0 then (Real.sin (Real.pi / 4) : ℂ) else -(Real.cos (Real.pi / 4) : ℂ)
     set path0 : ℝ → Fin 2 → ℂ := fun r i =>
       if i = 0 then (Real.cos (r * (Real.pi / 4)) : ℂ) else (Real.sin (r * (Real.pi / 4)) : ℂ)
     set path1 : ℝ → Fin 2 → ℂ := fun r i =>
@@ -1598,7 +1617,7 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
       simp only [↓reduceIte, fin2_one_ne_zero, Complex.normSq_ofReal, ← sq]
       exact Real.cos_sq_add_sin_sq x
     have hu_sq : cSqNorm u = 1 := by
-      unfold cSqNorm u; rw [Fin.sum_univ_two]; simp [fin2_one_ne_zero]
+      unfold cSqNorm u; rw [Fin.sum_univ_two]; simp
     have hv_sq : cSqNorm v = 1 := hcs_sq (Real.pi / 4)
     have hvp_sq : cSqNorm vPerp = 1 := by
       unfold cSqNorm vPerp
@@ -1673,12 +1692,14 @@ theorem i7_angular_speed_parity_and_sharp_pi_div_4_threshold :
     have h0 : lineAngle (path0 r₁) (path0 r₂) = (Real.pi / 4) * |r₁ - r₂| := by
       unfold lineAngle
       rw [hpath_ang (r₁ * (Real.pi / 4)) (r₂ * (Real.pi / 4)) (by rw [hx1]; exact hang_diff),
-        hx1, Real.arccos_cos (mul_nonneg hpi4_nn (abs_nonneg _)) (by linarith [Real.pi_pos, hang_diff])]
+        hx1, Real.arccos_cos (mul_nonneg hpi4_nn (abs_nonneg _))
+          (by linarith [Real.pi_pos, hang_diff])]
     have h1 : lineAngle (path1 r₁) (path1 r₂) = (Real.pi / 4) * |r₁ - r₂| := by
       unfold lineAngle
       rw [hpath_ang (-(r₁ * (Real.pi / 4))) (-(r₂ * (Real.pi / 4)))
         (by rw [hx2]; exact hang_diff),
-        hx2, Real.arccos_cos (mul_nonneg hpi4_nn (abs_nonneg _)) (by linarith [Real.pi_pos, hang_diff])]
+        hx2, Real.arccos_cos (mul_nonneg hpi4_nn (abs_nonneg _))
+          (by linarith [Real.pi_pos, hang_diff])]
     exact ⟨le_of_eq h0, le_of_eq h1⟩
 
 end ClaimI7
@@ -1688,19 +1709,20 @@ end ClaimI7
 section ClaimH5
 
 /-- Window Bartlett weight `(1 - d / b)_+` for span `d ≥ 0` and window length `b > 0`. -/
-def bartlettWeight (b d : ℝ) : ℝ :=
+noncomputable def bartlettWeight (b d : ℝ) : ℝ :=
   max 0 (1 - d / b)
 
 /-- Two-scale extrapolated taper weight `2 w(2B, d) - w(B, d)`. -/
-def twoScaleWeight (B d : ℝ) : ℝ :=
+noncomputable def twoScaleWeight (B d : ℝ) : ℝ :=
   2 * bartlettWeight (2 * B) d - bartlettWeight B d
 
-/-- **Claim H5 (PROVED) — Two-Scale Taper Identity, Bias Bound (41), and Stationary Cancellation (`[Full General]`)**:
+/-- **Claim H5 (PROVED) — Two-Scale Taper Identity, Bias Bound (41), & Noise Cancellation
+(`[Full General]`)**:
 1. The two-scale weight `Δ(B, d) = 2(1 - d/(2B))_+ - (1 - d/B)_+` equals `1` identically on
    `0 ≤ d ≤ B`, equals `2 - d/B ∈ [0, 1]` on `B ≤ d ≤ 2B`, and equals `0` for `2B ≤ d`.
 2. Consequently, for any finite lag sum `D^△ = ∑ Δ(B, d(ℓ)) c(ℓ)` and `S_p = ∑ c(ℓ)`,
    `‖D^△ - S_p‖ ≤ ∑_{d(ℓ) > B} ‖c(ℓ)‖` (exact if all lag spans satisfy `d(ℓ) ≤ B`).
-3. Translation-invariant noise at any nonzero discrete cycle `ζ ≠ 1, ζ^T = 1` vanishes identically. -/
+3. Stationary noise at any nonzero discrete cycle `ζ ≠ 1, ζ^T = 1` vanishes identically. -/
 theorem h5_two_scale_taper_identity_and_bias_bound (B : ℝ) (hB : 0 < B) :
     (∀ d : ℝ, 0 ≤ d → d ≤ B → twoScaleWeight B d = 1) ∧
     (∀ d : ℝ, B ≤ d → d ≤ 2 * B → twoScaleWeight B d = 2 - d / B) ∧
@@ -1745,7 +1767,8 @@ theorem h5_two_scale_taper_identity_and_bias_bound (B : ℝ) (hB : 0 < B) :
       linarith
     rw [max_eq_left ha, max_eq_left hb]
     ring
-  refine ⟨h1, h2, h3, ?_, fun ζ κ hne hpow => h1_nonzero_cycle_stationary_noise_cancellation ζ κ hne hpow⟩
+  refine ⟨h1, h2, h3, ?_,
+    fun ζ κ hne hpow => h1_nonzero_cycle_stationary_noise_cancellation ζ κ hne hpow⟩
   intro ι S d c hd_nn
   have hsub : (∑ ℓ ∈ S, (twoScaleWeight B (d ℓ) : ℂ) * c ℓ) - (∑ ℓ ∈ S, c ℓ) =
       ∑ ℓ ∈ S, ((twoScaleWeight B (d ℓ) - 1 : ℝ) : ℂ) * c ℓ := by
@@ -1766,15 +1789,16 @@ theorem h5_two_scale_taper_identity_and_bias_bound (B : ℝ) (hB : 0 < B) :
         have hlo : 1 ≤ d ℓ / B := (one_le_div hB).mpr hgt.le
         have hhi : d ℓ / B ≤ 2 := (div_le_iff₀ hB).mpr h2B
         constructor <;> linarith
-      · push_neg at h2B
+      · push Not at h2B
         rw [h3 (d ℓ) h2B.le, zero_sub, abs_neg, abs_one]
     have hmul := mul_le_mul_of_nonneg_right habs (norm_nonneg (c ℓ))
     rwa [one_mul] at hmul
-  · push_neg at hgt
+  · push Not at hgt
     simp only [not_lt.mpr hgt, ↓reduceIte]
     rw [h1 (d ℓ) (hd_nn ℓ hℓ) hgt, sub_self, abs_zero, zero_mul]
 
-/-- **Claim H5 (PROVED) — Centered Second- and Fourth-Cumulant Plug-in Error Bounds (`[Full General]`)**:
+/-- **Claim H5 (PROVED) — Centered Second- and Fourth-Cumulant Plug-in Error Bounds
+(`[Full General]`)**:
 For four centered slots whose raw empirical moments up to order 4 deviate by at most `z ≥ 0`, with
 true degree-2 and degree-3 moments bounded by `M ≥ 0`:
 1. The empirically centered covariance error is at most `a₂(z) = z + z²`.
@@ -1946,7 +1970,8 @@ theorem h5_centered_cumulant_plugin_error_bounds
       ‖t1 - t2 - t3 + t4 - t5‖
           ≤ ‖t1 - t2 - t3 + t4‖ + ‖t5‖ := norm_sub_le _ _
       _ ≤ (‖t1 - t2 - t3‖ + ‖t4‖) + ‖t5‖ := add_le_add_right (norm_add_le _ _) _
-      _ ≤ ((‖t1 - t2‖ + ‖t3‖) + ‖t4‖) + ‖t5‖ := add_le_add_right (add_le_add_right (norm_sub_le _ _) _) _
+      _ ≤ ((‖t1 - t2‖ + ‖t3‖) + ‖t4‖) + ‖t5‖ :=
+          add_le_add_right (add_le_add_right (norm_sub_le _ _) _) _
       _ ≤ (((‖t1‖ + ‖t2‖) + ‖t3‖) + ‖t4‖) + ‖t5‖ :=
           add_le_add_right (add_le_add_right (add_le_add_right (norm_sub_le _ _) _) _) _
       _ ≤ z + 4 * z * (M + z) + 3 * (2 * M * z + z ^ 2) + 12 * z ^ 2 * (M + z) + 6 * z ^ 4 := by
@@ -2036,8 +2061,9 @@ theorem h5_linear_filter_lag_tail_bound {L : ℕ} (p : ℕ) (hp : 0 < p) (B : �
           (fun j hj => by simp [e, hfun, (Finset.mem_erase.mp hj).1])
       simp_rw [ha_all, hprod_rest, ← Finset.mul_sum]
       congr 1
-      have hpi : Fintype.piFinset (fun _ : {j : Fin p // j ≠ j₀} => (Finset.univ : Finset (Fin L))) =
-          Finset.univ := by
+      have hpi :
+          Fintype.piFinset (fun _ : {j : Fin p // j ≠ j₀} => (Finset.univ : Finset (Fin L))) =
+            Finset.univ := by
         ext g
         simp only [Fintype.mem_piFinset, Finset.mem_univ, implies_true]
       have hfact : ∑ g : {j : Fin p // j ≠ j₀} → Fin L, ∏ j : {j : Fin p // j ≠ j₀}, w (g j).1 =
@@ -2065,7 +2091,7 @@ theorem h5_linear_filter_lag_tail_bound {L : ℕ} (p : ℕ) (hp : 0 < p) (B : �
 
 end ClaimH5
 
-/-! ## Section 6: `I8` — Continuous/Discrete Cyclostationary Realizability and Noncircular Crop Bound -/
+/-! ## Section 6: `I8` — Cyclostationary Realizability and Noncircular Crop Bound -/
 
 section ClaimI8
 
@@ -2076,18 +2102,19 @@ def shear01 (c : ℂ) : Fin 2 → Fin 2 → ℂ := mat2C 1 c 0 1
 def shear10 (c : ℂ) : Fin 2 → Fin 2 → ℂ := mat2C 1 0 c 1
 
 /-- Auxiliary `J(a) = (I + a E₀₁)(I - a⁻¹ E₁₀)(I + a E₀₁) = [[0, a], [-a⁻¹, 0]]`. -/
-def jMat (a : ℂ) : Fin 2 → Fin 2 → ℂ :=
+noncomputable def jMat (a : ℂ) : Fin 2 → Fin 2 → ℂ :=
   cMatMul (shear01 a) (cMatMul (shear10 (-a⁻¹)) (shear01 a))
 
-/-- Lagrange interpolation polynomial `b_f(w) = ∏_{g ≠ f} (w - z_g)/(z_f - z_g)` for causal FIR realizability. -/
-def lagrangeBasis {m : ℕ} (z : Fin m → ℂ) (f : Fin m) (w : ℂ) : ℂ :=
+/-- Lagrange basis `b_f(w) = ∏_{g ≠ f} (w - z_g)/(z_f - z_g)` for causal FIR realizability. -/
+noncomputable def lagrangeBasis {m : ℕ} (z : Fin m → ℂ) (f : Fin m) (w : ℂ) : ℂ :=
   ∏ g ∈ Finset.univ.erase f, (w - z g) / (z f - z g)
 
-/-- **Claim I8 (PROVED) — `SL(2, ℂ)` Shear Factorization & Lagrange Filter Interpolation (`[Full General]`)**:
+/-- **Claim I8 (PROVED) — `SL(2, ℂ)` Shear Factorization & Lagrange Filter Interpolation
+(`[Full General]`)**:
 1. Every shear has unit determinant and polynomial inverse `shear(c)⁻¹ = shear(-c)`.
 2. Every `M ∈ SL(2, ℂ)` (`det2C M = 1`) factors explicitly into basic shears `shear01, shear10`
    (giving causal finite-delay polynomial transfers and causal inverses).
-3. For distinct nodes `z_f` (`f ≠ g → z_f ≠ z_g`), `lagrangeBasis z f (z g) = if g = f then 1 else 0`. -/
+3. For distinct nodes (`f ≠ g → z_f ≠ z_g`), `lagrangeBasis z f (z g) = if g = f then 1 else 0`. -/
 theorem i8_sl2_shear_factorization_and_lagrange_filter :
     (∀ c : ℂ, det2C (shear01 c) = 1 ∧ det2C (shear10 c) = 1 ∧
       cMatMul (shear01 c) (shear01 (-c)) = cId 2 ∧
@@ -2105,16 +2132,20 @@ theorem i8_sl2_shear_factorization_and_lagrange_filter :
   refine ⟨?_, ?_, ?_⟩
   · intro c
     refine ⟨?_, ?_, ?_, ?_⟩
-    · unfold det2C shear01; dsimp only [mat2C]; ring
-    · unfold det2C shear10; dsimp only [mat2C]; ring
-    · funext i j; unfold cMatMul shear01; rw [Fin.sum_univ_two]; dsimp only [mat2C]
-      rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
+    · unfold det2C shear01; rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]; ring
+    · unfold det2C shear10; rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]; ring
+    · funext i j; unfold cMatMul shear01; rw [Fin.sum_univ_two]
+      rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+        rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+        (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]))
       · rw [cId_zero_zero]; ring
       · rw [cId_zero_one]; ring
       · rw [cId_one_zero]; ring
       · rw [cId_one_one]; ring
-    · funext i j; unfold cMatMul shear10; rw [Fin.sum_univ_two]; dsimp only [mat2C]
-      rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
+    · funext i j; unfold cMatMul shear10; rw [Fin.sum_univ_two]
+      rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+        rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+        (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]))
       · rw [cId_zero_zero]; ring
       · rw [cId_zero_one]; ring
       · rw [cId_one_zero]; ring
@@ -2125,8 +2156,9 @@ theorem i8_sl2_shear_factorization_and_lagrange_filter :
       funext i j
       unfold jMat cMatMul shear01 shear10
       rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
-      dsimp only [mat2C]
-      rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
+      rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+        rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+        (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]))
       · field_simp [ha]; ring
       · field_simp [ha]; ring
       · field_simp [ha]; ring
@@ -2138,8 +2170,9 @@ theorem i8_sl2_shear_factorization_and_lagrange_filter :
         funext i j
         unfold cMatMul cDiag2
         rw [Fin.sum_univ_two]
-        dsimp only [mat2C]
-        rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+        rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+          rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+          (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11])) <;>
           ring
       have hprod_eq : matListProd 2 [shear10 (M 1 0 / M 0 0), shear01 (M 0 0), shear10 (-(M 0 0)⁻¹),
             shear01 (M 0 0), shear01 (-1), shear10 1, shear01 (-1),
@@ -2147,8 +2180,8 @@ theorem i8_sl2_shear_factorization_and_lagrange_filter :
           cMatMul (shear10 (M 1 0 / M 0 0))
             (cMatMul (cMatMul (jMat (M 0 0)) (jMat (-1))) (shear01 (M 0 1 / M 0 0))) := by
         dsimp only [matListProd, jMat]
-        rw [cMatMul_cId_right]
-        simp only [cMatMul_assoc, neg_neg, inv_one]
+        rw [cMatMul_cId_right, show -((-1 : ℂ)⁻¹) = 1 by norm_num]
+        simp only [cMatMul_assoc]
       rw [hprod_eq, hdiag]
       have hM11 : M 1 1 = (1 + M 0 1 * M 1 0) / M 0 0 := by
         unfold det2C at hdet
@@ -2157,8 +2190,9 @@ theorem i8_sl2_shear_factorization_and_lagrange_filter :
       funext i j
       unfold cMatMul shear10 cDiag2 shear01
       rw [Fin.sum_univ_two, Fin.sum_univ_two, Fin.sum_univ_two]
-      dsimp only [mat2C]
-      rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
+      rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+        rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+        (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]))
       · field_simp [hM00]; ring
       · field_simp [hM00]; ring
       · field_simp [hM00]; ring
@@ -2171,16 +2205,15 @@ theorem i8_sl2_shear_factorization_and_lagrange_filter :
         norm_num at hdet
       have hM'00 : cMatMul (shear01 1) M 0 0 ≠ 0 := by
         unfold cMatMul shear01
-        rw [Fin.sum_univ_two]
-        dsimp only [mat2C]
-        rw [hM00]
+        rw [Fin.sum_univ_two, mat2C_00, mat2C_01, hM00]
         simpa using hM10
       have hinv : M = cMatMul (shear01 (-1)) (cMatMul (shear01 1) M) := by
         rw [← cMatMul_assoc]
         have hs : cMatMul (shear01 (-1)) (shear01 1) = cId 2 := by
-          funext i j; unfold cMatMul shear01; rw [Fin.sum_univ_two]; dsimp only [mat2C]
+          funext i j; unfold cMatMul shear01; rw [Fin.sum_univ_two]
           rcases fin2_eq_zero_or_one i with rfl | rfl <;>
-            rcases fin2_eq_zero_or_one j with rfl | rfl
+            rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+            (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]))
           · rw [cId_zero_zero]; ring
           · rw [cId_zero_one]; ring
           · rw [cId_one_zero]; ring
@@ -2234,19 +2267,19 @@ lemma rmsNorm_add_le {N : ℕ} (hN : 0 < N) (x y : Fin N → Fin 2 → ℂ) :
         ∑ t : Fin N, ∑ i : Fin 2, ((x t i).re * (y t i).re + (x t i).im * (y t i).im) := by
       rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
       refine Finset.sum_congr rfl (fun t _ => Finset.sum_congr rfl (fun i _ => ?_))
-      rw [Fin.sum_univ_two]; simp [u, v, fin2_one_ne_zero]
+      rw [Fin.sum_univ_two]; simp [u, v]
     have huu : ∑ q : (Fin N × Fin 2) × Fin 2, u q ^ 2 = ∑ t : Fin N, cSqNorm (x t) := by
       rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
       refine Finset.sum_congr rfl (fun t _ => ?_)
       unfold cSqNorm
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Fin.sum_univ_two]; simp [u, Complex.normSq_apply, sq, fin2_one_ne_zero]
+      rw [Fin.sum_univ_two]; simp [u, Complex.normSq_apply, sq]
     have hvv : ∑ q : (Fin N × Fin 2) × Fin 2, v q ^ 2 = ∑ t : Fin N, cSqNorm (y t) := by
       rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
       refine Finset.sum_congr rfl (fun t _ => ?_)
       unfold cSqNorm
       refine Finset.sum_congr rfl (fun i _ => ?_)
-      rw [Fin.sum_univ_two]; simp [v, Complex.normSq_apply, sq, fin2_one_ne_zero]
+      rw [Fin.sum_univ_two]; simp [v, Complex.normSq_apply, sq]
     rw [huv, huu, hvv] at hcs
     have hcs_scaled : ((N : ℝ)⁻¹ * ∑ t : Fin N, ∑ i : Fin 2,
         ((x t i).re * (y t i).re + (x t i).im * (y t i).im)) ^ 2 ≤
@@ -2279,10 +2312,12 @@ lemma rmsNorm_add_le {N : ℕ} (hN : 0 < N) (x y : Fin N → Fin 2 → ℂ) :
   rw [add_sq, Real.sq_sqrt hx_nn, Real.sq_sqrt hy_nn]
   linarith
 
-/-- **Claim I8 (PROVED) — Noncircular Crop Error Bound (45) and Prehistory Spike Witness (`[Full General]`)**:
-1. On a length-`N` crop `Y = Y⁰ + W`, if circular surrogates satisfy `‖Y⁰ - Y_circ‖_N ≤ R_N` and
-   `‖Y^(j)_circ - Y^(j)‖_N ≤ R_N`, and the linear operators `P` (`≤ K`) and `Phat` (`‖Phat - P‖ ≤ e`)
-   satisfy `P(Y_circ) = Y^(j)_circ`, then `‖Phat(Y) - Y^(j)‖_N ≤ e ‖Y⁰‖_N + (K + e) ‖W‖_N + (K + 1) R_N` (45).
+/-- **Claim I8 (PROVED) — Noncircular Crop Error Bound (45) & Prehistory Spike Witness
+(`[Full General]`)**:
+1. On a length-`N` crop `Y = Y⁰ + W`, if circular surrogates satisfy `‖Y⁰ - Y_circ‖_N ≤ R_N`
+   and `‖Y^(j)_circ - Y^(j)‖_N ≤ R_N`, and the linear operators `P` (`≤ K`) and `Phat`
+   (`‖Phat - P‖ ≤ e`) satisfy `P(Y_circ) = Y^(j)_circ`, then
+   `‖Phat(Y) - Y^(j)‖_N ≤ e ‖Y⁰‖_N + (K + e) ‖W‖_N + (K + 1) R_N` (45).
 2. Bounded trajectory bound: if at most `min N |l|` indices differ with per-tick difference `≤ 2 U`,
    each tap's RMS wrap difference is at most `2 U √(min(1, |l| / N))`.
 3. Prehistory spike: even with exact bin projectors, an unobserved tick before the crop yields
@@ -2337,7 +2372,8 @@ theorem i8_noncircular_crop_error_bound :
       ring
     rw [hdecomp]
     have t1 := rmsNorm_add_le hN (fun t i => Phat Y₀ t i - P Y₀ t i)
-      (fun t i => Phat W t i + (P (fun t' i' => Y₀ t' i' - Y_circ t' i') t i + (Yj_circ t i - Yj t i)))
+      (fun t i => Phat W t i +
+        (P (fun t' i' => Y₀ t' i' - Y_circ t' i') t i + (Yj_circ t i - Yj t i)))
     have t2 := rmsNorm_add_le hN (Phat W)
       (fun t i => P (fun t' i' => Y₀ t' i' - Y_circ t' i') t i + (Yj_circ t i - Yj t i))
     have t3 := rmsNorm_add_le hN (P (fun t' i' => Y₀ t' i' - Y_circ t' i'))
@@ -2366,7 +2402,8 @@ theorem i8_noncircular_crop_error_bound :
               constructor
               · intro ht; exact ⟨⟨t.1, ht⟩, rfl⟩
               · rintro ⟨i, hi⟩; rw [← hi]; exact i.isLt
-            rw [hbij, Finset.card_image_of_injective _ (fun a b hab => Fin.ext (congrArg Fin.val hab)),
+            rw [hbij,
+              Finset.card_image_of_injective _ (fun a b hab => Fin.ext (congrArg Fin.val hab)),
               Finset.card_fin]
           rw [← Finset.sum_filter (p := fun t : Fin N => t.1 < k) (f := fun _ => (1 : ℝ)),
             Finset.sum_const, hcard, nsmul_eq_mul, mul_one]
@@ -2377,7 +2414,8 @@ theorem i8_noncircular_crop_error_bound :
                 by_cases h : t.1 < k
                 · simp only [h, ↓reduceIte, one_mul]
                 · simp only [h, ↓reduceIte, zero_mul]
-          _ = (∑ t : Fin N, if t.1 < k then (1 : ℝ) else 0) * (2 * U) ^ 2 := (Finset.sum_mul _ _ _).symm
+          _ = (∑ t : Fin N, if t.1 < k then (1 : ℝ) else 0) * (2 * U) ^ 2 :=
+                (Finset.sum_mul _ _ _).symm
           _ = (k : ℝ) * (2 * U) ^ 2 := by rw [hsum_nat]
       exact le_trans (Finset.sum_le_sum (fun t _ => hpt t)) hsum_if.le
     have hmul := mul_le_mul_of_nonneg_left hsum_le (inv_nonneg.mpr (Nat.cast_nonneg N))
@@ -2406,11 +2444,12 @@ theorem i8_noncircular_crop_error_bound :
 
 end ClaimI8
 
-/-! ## Section 7: `FINITE` (`IMPOSSIBLE`) — No Error-Free Finite Binary Decision under Additive Gaussian Noise -/
+/-! ## Section 7: `FINITE` (`IMPOSSIBLE`) — No Error-Free Finite Decision under Gaussian Noise -/
 
 section ClaimFINITE
 
-/-- One-dimensional non-singular Gaussian density `g(μ, σ, x) = (√(2π) σ)⁻¹ exp(-(x - μ)²/(2σ²))`. -/
+/-- One-dimensional non-singular Gaussian density
+`g(μ, σ, x) = (√(2π) σ)⁻¹ exp(-(x - μ)²/(2σ²))`. -/
 noncomputable def gaussDensity (μ σ x : ℝ) : ℝ :=
   (Real.sqrt (2 * Real.pi) * σ)⁻¹ * Real.exp (-((x - μ) ^ 2) / (2 * σ ^ 2))
 
@@ -2424,12 +2463,14 @@ lemma continuous_gaussDensity (μ σ : ℝ) : Continuous (gaussDensity μ σ) :=
   refine continuous_const.mul (Real.continuous_exp.comp ?_)
   exact (((continuous_id.sub continuous_const).pow 2).neg).div_const _
 
-/-- **Claim FINITE (IMPOSSIBLE) — Mutual Absolute Continuity Under Positive Gaussian Kernel (`[Full General]`)**:
-For any nonzero reference measure `μ` on a measurable space `Ω` (in particular Lebesgue measure on `ℝ`
-or `Fin n → ℝ`) and any two strictly positive measurable densities `f₁, f₂ : Ω → ℝ≥0∞` (such as
-observations corrupted by nonsingular additive Gaussian noise), a binary decision rule `D : Ω → Bool`
-holds `P₁`-almost surely **if and only if** it holds `P₂`-almost surely. Therefore, no finite-data
-binary test can certify `true` almost surely under `P₁` and `false` almost surely under `P₂`. -/
+/-- **Claim FINITE (IMPOSSIBLE) — Mutual Absolute Continuity Under Positive Gaussian Kernel
+(`[Full General]`)**:
+For any nonzero reference measure `μ` on a measurable space `Ω` (in particular Lebesgue measure
+on `ℝ` or `Fin n → ℝ`) and any two strictly positive measurable densities `f₁, f₂ : Ω → ℝ≥0∞`
+(such as observations corrupted by nonsingular additive Gaussian noise), a binary decision rule
+`D : Ω → Bool` holds `P₁`-almost surely **if and only if** it holds `P₂`-almost surely. Therefore,
+no finite-data binary test can certify `true` almost surely under `P₁` and `false` almost surely
+under `P₂`. -/
 theorem finite_gaussian_ae_decision_impossible {Ω : Type*} [MeasurableSpace Ω]
     (μ : MeasureTheory.Measure Ω) (hμ : μ ≠ 0)
     (f₁ f₂ : Ω → ENNReal) (hf₁ : Measurable f₁) (hf₂ : Measurable f₂)
@@ -2473,12 +2514,15 @@ theorem finite_gaussian_ae_decision_impossible {Ω : Type*} [MeasurableSpace Ω]
     exact hne hP2_u
   exact hμ hμ_zero
 
-/-- **Claim FINITE (IMPOSSIBLE) — Explicit Gaussian Positive Overlap & Bayes Error Lower Bound (`[Full General]`)**:
-For any two finite-data scalar Gaussian observation models with means `μ₁, μ₂ ∈ ℝ` and variance `σ² > 0`:
-1. Both `ENNReal.ofReal (gaussDensity μ_i σ x)` are measurable and everywhere nonzero on `(ℝ, volume)`,
-   so `finite_gaussian_ae_decision_impossible` applies directly (`volume ≠ 0`).
+/-- **Claim FINITE (IMPOSSIBLE) — Explicit Gaussian Positive Overlap & Bayes Error Lower Bound
+(`[Full General]`)**:
+For any two finite-data scalar Gaussian observation models with means `μ₁, μ₂ ∈ ℝ` and variance
+`σ² > 0`:
+1. Both `ENNReal.ofReal (gaussDensity μ_i σ x)` are measurable and everywhere nonzero on
+   `(ℝ, volume)`, so `finite_gaussian_ae_decision_impossible` applies directly (`volume ≠ 0`).
 2. On every bounded interval `[-R, R]` (`R > 0`), any integrable randomized test `φ : ℝ → [0, 1]`
-   incurs strictly positive total Bayes error `∫_{-R}^{R} (g₁(x) φ(x) + g₂(x)(1 - φ(x))) dx ≥ 2R · c > 0`,
+   incurs strictly positive total Bayes error
+   `∫_{-R}^{R} (g₁(x) φ(x) + g₂(x)(1 - φ(x))) dx ≥ 2R · c > 0`,
    where `c = gaussDensity 0 σ (R + max |μ₁| |μ₂|) > 0`. -/
 theorem finite_gaussian_binary_overlap_pos (μ₁ μ₂ σ R : ℝ)
     (hσ : 0 < σ) (hR : 0 < R) :
@@ -2493,7 +2537,8 @@ theorem finite_gaussian_binary_overlap_pos (μ₁ μ₂ σ R : ℝ)
        (∀ x ∈ Set.Icc (-R) R, 0 ≤ φ x ∧ φ x ≤ 1) →
        IntervalIntegrable (fun x => gaussDensity μ₁ σ x * φ x + gaussDensity μ₂ σ x * (1 - φ x))
          MeasureTheory.volume (-R) R →
-       2 * R * c ≤ ∫ x in (-R)..R, (gaussDensity μ₁ σ x * φ x + gaussDensity μ₂ σ x * (1 - φ x))) := by
+       2 * R * c ≤
+         ∫ x in (-R)..R, (gaussDensity μ₁ σ x * φ x + gaussDensity μ₂ σ x * (1 - φ x))) := by
   intro g₁ g₂
   have hvol_ne : (MeasureTheory.volume : MeasureTheory.Measure ℝ) ≠ 0 := by
     intro h0
@@ -2501,8 +2546,10 @@ theorem finite_gaussian_binary_overlap_pos (μ₁ μ₂ σ R : ℝ)
       rw [h0]; rfl
     rw [Real.volume_Icc, sub_zero, ENNReal.ofReal_one] at h1
     exact one_ne_zero h1
-  have hm1 : Measurable g₁ := ENNReal.measurable_ofReal.comp (continuous_gaussDensity μ₁ σ).measurable
-  have hm2 : Measurable g₂ := ENNReal.measurable_ofReal.comp (continuous_gaussDensity μ₂ σ).measurable
+  have hm1 : Measurable g₁ :=
+    ENNReal.measurable_ofReal.comp (continuous_gaussDensity μ₁ σ).measurable
+  have hm2 : Measurable g₂ :=
+    ENNReal.measurable_ofReal.comp (continuous_gaussDensity μ₂ σ).measurable
   have hp1 : ∀ x, g₁ x ≠ 0 := fun x => ENNReal.ofReal_ne_zero_iff.mpr (gaussDensity_pos μ₁ σ x hσ)
   have hp2 : ∀ x, g₂ x ≠ 0 := fun x => ENNReal.ofReal_ne_zero_iff.mpr (gaussDensity_pos μ₂ σ x hσ)
   refine ⟨hvol_ne, hm1, hm2, hp1, hp2, ?_⟩

@@ -29,10 +29,12 @@ assigned to Chapter 4:
   Lipschitz bound, two-resolution `sinc(z+1)/sinc(z) = -z/(1+z)` inversion, `3m`-halo omitted
   Frobenius bound independent of `n`, and unified `U = 1` read order across three conventions.
 - `G11`: Laguerre-polynomial binomial coefficient bounds `(13ab3)`, adaptive disk threshold
-  recursion `log V_k ≤ C_A 2^k (k + 1 + log⁺(L/D))`, and sublinear delay converse `k_n ≥ c(m_* + A_n)`.
+  recursion `log V_k ≤ C_A 2^k (k + 1 + log⁺(L/D))`, and sublinear delay converse
+  `k_n ≥ c(m_* + A_n)`.
 - `G12`: Three-address complex extraction `(13ab7)`, cross-zero ADC binning unbiasedness,
-  uncapped list-contraction acceleration, crossover scaling across `D ≪ L`, `D ≍ L` (`log log log n`),
-  `D ≫ L`, and finite `B_Δ`, and matching two-sided adaptive acquisition order `(13ab5)`.
+  uncapped list-contraction acceleration, crossover scaling across `D ≪ L`, `D ≍ L`
+  (`log log log n`), `D ≫ L`, and finite `B_Δ`, and matching two-sided adaptive acquisition
+  order `(13ab5)`.
 -/
 
 @[expose] public section
@@ -52,12 +54,14 @@ lemma phaseFactor_eq (θ : ℝ) :
   rw [Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]
 
 lemma phaseFactor_re (θ : ℝ) : (phaseFactor θ).re = Real.cos θ := by
-  rw [phaseFactor_eq]
-  simp
+  rw [phaseFactor_eq, Complex.add_re, Complex.ofReal_re, Complex.mul_re,
+    Complex.ofReal_im, Complex.I_re, Complex.I_im]
+  ring
 
 lemma phaseFactor_im (θ : ℝ) : (phaseFactor θ).im = Real.sin θ := by
-  rw [phaseFactor_eq]
-  simp
+  rw [phaseFactor_eq, Complex.add_im, Complex.ofReal_im, Complex.mul_im,
+    Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+  ring
 
 lemma phaseFactor_conj (θ : ℝ) : starRingEnd ℂ (phaseFactor θ) = phaseFactor (-θ) := by
   rw [phaseFactor_eq, phaseFactor_eq, Real.cos_neg, Real.sin_neg]
@@ -82,13 +86,15 @@ lemma normSq_phaseFactor_sub_one (θ : ℝ) :
   rw [hfact, Complex.normSq_mul, normSq_phaseFactor, mul_one]
   have hsin : phaseFactor (θ / 2) - phaseFactor (-(θ / 2)) =
       ((2 * Real.sin (θ / 2) : ℝ) : ℂ) * Complex.I := by
-    rw [phaseFactor_eq, phaseFactor_eq, Real.cos_neg, Real.sin_neg]
     apply Complex.ext
-    · simp
-    · simp
+    · rw [Complex.sub_re, phaseFactor_re, phaseFactor_re, Real.cos_neg, sub_self,
+        Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
       ring
-  rw [hsin, Complex.normSq_mul, Complex.normSq_I, mul_one, Complex.normSq_ofReal, ← sq, sq_abs]
-  ring
+    · rw [Complex.sub_im, phaseFactor_im, phaseFactor_im, Real.sin_neg,
+        Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+      ring
+  rw [hsin, Complex.normSq_mul, Complex.normSq_I, mul_one, Complex.normSq_ofReal,
+    ← sq, mul_pow, mul_pow, sq_abs]
 
 lemma norm_phaseFactor_sub_one (θ : ℝ) :
     ‖phaseFactor θ - 1‖ = 2 * |Real.sin (θ / 2)| := by
@@ -108,9 +114,9 @@ lemma phaseFactor_ne_one_of_abs_lt_two_pi {θ : ℝ} (h0 : θ ≠ 0) (hlt : |θ|
     · rw [abs_of_nonneg hpos]
       have habs : |Real.sin (θ / 2)| = 0 := by linarith
       exact abs_eq_zero.mp habs
-    · rw [abs_of_neg hneg, neg_div, Real.sin_neg, abs_neg]
-      have habs : |Real.sin (θ / 2)| = 0 := by linarith
-      exact abs_eq_zero.mp habs
+    · have habs : |Real.sin (θ / 2)| = 0 := by linarith
+      have hsin_eq : Real.sin (θ / 2) = 0 := abs_eq_zero.mp habs
+      rw [abs_of_neg hneg, neg_div, Real.sin_neg, hsin_eq, neg_zero]
   have hpos : 0 < |θ| / 2 := by
     have : 0 < |θ| := abs_pos.mpr h0
     linarith
@@ -118,7 +124,8 @@ lemma phaseFactor_ne_one_of_abs_lt_two_pi {θ : ℝ} (h0 : θ ≠ 0) (hlt : |θ|
   have hsin_pos : 0 < Real.sin (|θ| / 2) := Real.sin_pos_of_pos_of_lt_pi hpos hpi
   linarith
 
-lemma complex_normSq_sum_le_card_mul_sum_normSq {ι : Type*} (s : Finset ι) (a : ι → ℂ) :
+lemma complex_normSq_sum_le_card_mul_sum_normSq {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (a : ι → ℂ) :
     Complex.normSq (∑ j ∈ s, a j) ≤ (s.card : ℝ) * ∑ j ∈ s, Complex.normSq (a j) := by
   have hre_sq : (∑ j ∈ s, (a j).re) ^ 2 ≤ (s.card : ℝ) * ∑ j ∈ s, (a j).re ^ 2 := by
     have hcs := Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) (fun j => (a j).re)
@@ -142,7 +149,7 @@ lemma complex_normSq_sum_le_card_mul_sum_normSq {ι : Type*} (s : Finset ι) (a 
         ≤ (s.card : ℝ) * ∑ j ∈ s, (a j).re ^ 2 + (s.card : ℝ) * ∑ j ∈ s, (a j).im ^ 2 := by
           linarith
     _ = (s.card : ℝ) * ∑ j ∈ s, ((a j).re ^ 2 + (a j).im ^ 2) := by
-          rw [← Finset.mul_sum, Finset.sum_add_distrib]
+          rw [← mul_add, ← Finset.sum_add_distrib]
     _ = (s.card : ℝ) * ∑ j ∈ s, Complex.normSq (a j) := by
           congr 1
           refine Finset.sum_congr rfl (fun j _ => ?_)
@@ -160,8 +167,8 @@ lemma unitary_row_normSq_sum_eq_one {n : ℕ} (U : Fin n → Fin n → ℂ)
       ∑ i : Fin n, Complex.normSq (U j i) := by
     have hpt : ∀ i : Fin n, (U j i * starRingEnd ℂ (U j i)).re = Complex.normSq (U j i) := by
       intro i
-      change (U j i * star (U j i)).re = Complex.normSq (U j i)
-      rw [Complex.mul_conj, Complex.ofReal_re]
+      rw [Complex.mul_re, Complex.conj_re, Complex.conj_im, Complex.normSq_apply]
+      ring
     have hadd : ∀ (s : Finset (Fin n)) (f : Fin n → ℂ),
         (∑ i ∈ s, f i).re = ∑ i ∈ s, (f i).re := by
       intro s f
@@ -184,9 +191,8 @@ lemma unitary_col_normSq_sum_eq_one {n : ℕ} (U : Fin n → Fin n → ℂ)
       ∑ j : Fin n, Complex.normSq (U j i) := by
     have hpt : ∀ j : Fin n, (starRingEnd ℂ (U j i) * U j i).re = Complex.normSq (U j i) := by
       intro j
-      rw [mul_comm]
-      change (U j i * star (U j i)).re = Complex.normSq (U j i)
-      rw [Complex.mul_conj, Complex.ofReal_re]
+      rw [Complex.mul_re, Complex.conj_re, Complex.conj_im, Complex.normSq_apply]
+      ring
     have hadd : ∀ (s : Finset (Fin n)) (f : Fin n → ℂ),
         (∑ j ∈ s, f j).re = ∑ j ∈ s, (f j).re := by
       intro s f
@@ -250,11 +256,13 @@ theorem g7_coupling_scale_extremum (b s x : ℝ)
         (Real.sqrt b / (Real.sqrt b + Real.sqrt s)) * s ≠ 0 := by
       positivity
     field_simp [hsum_pos.ne', hden_opt]
-    nlinarith [hsqb, hsqs]
+    rw [show b = Real.sqrt b ^ 2 from hsqb.symm, show s = Real.sqrt s ^ 2 from hsqs.symm]
+    ring
 
 /-- **[Full General]** Claim `G7` (`PROVED`): Adaptive address-set energy guard `(13q)`:
 for ANY complex unitary `U` and ANY data-dependent subset family `S : Fin n → Finset (Fin n)`
-with `(S i).card ≤ k`, shared address selections cannot amplify global `L²` discrepancy beyond `k ‖d‖²`. -/
+with `(S i).card ≤ k`, shared address selections cannot amplify global `L²` discrepancy
+beyond `k ‖d‖²`. -/
 theorem g7_adaptive_set_energy_bound {n k : ℕ} (U : Fin n → Fin n → ℂ)
     (hU : IsComplexUnitary U) (S : Fin n → Finset (Fin n))
     (hcard : ∀ i : Fin n, (S i).card ≤ k) (d : Fin n → ℂ) :
@@ -266,14 +274,16 @@ theorem g7_adaptive_set_energy_bound {n k : ℕ} (U : Fin n → Fin n → ℂ)
       (k : ℝ) * ∑ i : Fin n, ∑ j ∈ S i, Complex.normSq (U j i) * Complex.normSq (d j) := by
     rw [Finset.mul_sum]
     refine Finset.sum_le_sum (fun i _ => ?_)
-    have hcs := complex_normSq_sum_le_card_mul_sum_normSq (S i) (fun j => starRingEnd ℂ (U j i) * d j)
+    have hcs :=
+      complex_normSq_sum_le_card_mul_sum_normSq (S i) (fun j => starRingEnd ℂ (U j i) * d j)
     have hpt : ∑ j ∈ S i, Complex.normSq (starRingEnd ℂ (U j i) * d j) =
         ∑ j ∈ S i, Complex.normSq (U j i) * Complex.normSq (d j) := by
       refine Finset.sum_congr rfl (fun j _ => ?_)
       rw [Complex.normSq_mul]
-      change Complex.normSq (star (U j i)) * Complex.normSq (d j) =
-        Complex.normSq (U j i) * Complex.normSq (d j)
-      rw [Complex.normSq_conj]
+      have hconj : Complex.normSq (starRingEnd ℂ (U j i)) = Complex.normSq (U j i) := by
+        rw [Complex.normSq_apply, Complex.normSq_apply, Complex.conj_re, Complex.conj_im]
+        ring
+      rw [hconj]
     rw [hpt] at hcs
     have hcardR : ((S i).card : ℝ) ≤ (k : ℝ) := by exact_mod_cast hcard i
     have hsum_nonneg : 0 ≤ ∑ j ∈ S i, Complex.normSq (U j i) * Complex.normSq (d j) :=
@@ -313,8 +323,8 @@ theorem g7_unread_column_energy_lower_bound {n k : ℕ} (U : Fin n → Fin n →
         1 - ∑ j ∈ S, Complex.normSq (U j i) ∧
       b + (b ^ 2 / (Real.sqrt b + Real.sqrt s) ^ 2) * (1 - w_i) ≤ D_k := by
   have hcol := unitary_col_normSq_sum_eq_one U hU i
-  have hsplit : ∑ j ∈ S, Complex.normSq (U j i) +
-      ∑ j ∈ Finset.univ \ S, Complex.normSq (U j i) =
+  have hsplit : ∑ j ∈ Finset.univ \ S, Complex.normSq (U j i) +
+      ∑ j ∈ S, Complex.normSq (U j i) =
       ∑ j : Fin n, Complex.normSq (U j i) :=
     Finset.sum_sdiff (Finset.subset_univ S)
   have hunread : ∑ j ∈ Finset.univ \ S, Complex.normSq (U j i) =
@@ -327,7 +337,8 @@ theorem g7_unread_column_energy_lower_bound {n k : ℕ} (U : Fin n → Fin n →
   nlinarith
 
 /-- **[Core Analytic Kernel]** Claim `G7` (`PROVED`): Fixed-depth unitary mixing risk limit
-`1 - w(k)/(1+s)` `(13p)`, which collapses to `1` for any fixed `k` under a flat DFT (`w_i(k) = min(1, k/n)`). -/
+`1 - w(k)/(1+s)` `(13p)`, collapsing to `1` for fixed `k` under a flat DFT
+(`w_i(k) = min(1, k/n)`). -/
 theorem g7_fixed_depth_unitary_mixing_limit (s : ℝ) (hs : 0 < s) (k : ℕ) :
     (∀ w : ℝ, 0 ≤ w → w ≤ 1 → s / (1 + s) ≤ 1 - w / (1 + s) ∧ 1 - w / (1 + s) ≤ 1) ∧
       (∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, 1 ≤ n →
@@ -402,8 +413,8 @@ theorem g8_shapiro_complementary_norm_identity (l : ℕ) (z : ℂ) (hz : Complex
       dsimp [b]
       rw [Complex.normSq_mul]
       have hpow : Complex.normSq (z ^ (2 ^ l)) = 1 := by
-        rw [Complex.normSq_eq_norm_sq, norm_pow, ← Complex.normSq_eq_norm_sq,
-          hz, one_pow]
+        rw [Complex.normSq_eq_norm_sq, norm_pow, ← pow_mul, mul_comm (2 ^ l) 2, pow_mul,
+          ← Complex.normSq_eq_norm_sq, hz, one_pow]
       rw [hpow, one_mul]
     have ha_norm : Complex.normSq a = Complex.normSq (shapiroPair l z).1 := rfl
     rw [hsum, ha_norm, hb_norm, ih]
@@ -428,18 +439,17 @@ theorem g8_alias_packet_unread_energy (α : ℝ) (_hα : 0 < α) (m M : ℕ) :
     congr 1
     dsimp [r]
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
-    ring_nf
   rw [hshift]
   have hgeom : (1 - r) * ∑ j ∈ Finset.range M, r ^ j = 1 - r ^ M := by
     have h := geom_sum_mul r M
-    have heq : (1 - r) * ∑ j ∈ Finset.range M, r ^ j = -((r - 1) * ∑ j ∈ Finset.range M, r ^ j) := by
+    have heq : (1 - r) * ∑ j ∈ Finset.range M, r ^ j =
+        -((r - 1) * ∑ j ∈ Finset.range M, r ^ j) := by
       ring
     rw [heq, mul_comm (r - 1), h]
     ring
   have hpowM : r ^ M = (2 : ℝ) ^ (-α * (M : ℝ)) := by
     dsimp [r]
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
-    ring_nf
   calc
     (1 - r) * ((2 : ℝ) ^ (-α * (m : ℝ)) * ∑ j ∈ Finset.range M, r ^ j)
         = (2 : ℝ) ^ (-α * (m : ℝ)) * ((1 - r) * ∑ j ∈ Finset.range M, r ^ j) := by ring
@@ -522,7 +532,7 @@ theorem g8_alpha_half_exponent_jump (α : ℝ) (hα : 0 < α) :
         _ = 1 := by field_simp [hK.ne']
     have hsplit : (Real.exp 1 / τ) ^ (δ / 2) = (Real.exp 1) ^ (δ / 2) * τ ^ (-(δ / 2)) := by
       rw [div_eq_mul_inv, Real.mul_rpow (Real.exp_pos 1).le (by positivity),
-        ← Real.rpow_neg hτ0.le]
+        Real.inv_rpow hτ0.le, ← Real.rpow_neg hτ0.le]
     have hcomb : C * τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ) ≤
         (K * τ ^ (δ / 2)) * τ ^ (-(1 / α)) := by
       have hexp_eq : τ ^ (-2 : ℤ) * τ ^ (-(δ / 2)) = τ ^ (δ / 2) * τ ^ (-(1 / α)) := by
@@ -544,7 +554,6 @@ theorem g8_alpha_half_exponent_jump (α : ℝ) (hα : 0 < α) :
           ≤ (K * τ ^ (δ / 2)) * τ ^ (-(1 / α)) := hcomb
       _ ≤ 1 * τ ^ (-(1 / α)) := by
           gcongr
-          positivity
       _ = τ ^ (-(1 / α)) := one_mul _
   · intro hge τ hτ0 hτ1
     have hinv : 1 / α ≤ 2 := by
@@ -591,26 +600,27 @@ theorem g9_short_lane_two_mode_decomposition (X₀ X₁ : ℂ) (u s dΔ g : ℝ)
 `C_Q = adcLeadingSlope 1 R s`: when `C_Q Δ² ≤ (1 - η) h_*`, a positive `η h_*` margin remains for
 both G8 mixed caps; when `C_Q Δ² ≥ (1 + η) h_*`, total distortion `b + C_Q Δ²` strictly exceeds
 `b + h_*`. -/
-theorem g9_raw_adc_margin_achievability_and_impossibility (R s Δ h_* η : ℝ)
-    (hR : 0 < R) (_hs : 0 < s) (hh : 0 < h_*) (hη0 : 0 < η) (_hη1 : η < 1) :
+theorem g9_raw_adc_margin_achievability_and_impossibility (R s Δ h_star η : ℝ)
+    (hR : 0 < R) (_hs : 0 < s) (hh : 0 < h_star) (hη0 : 0 < η) (_hη1 : η < 1) :
     let C_Q : ℝ := adcLeadingSlope 1 R s
     let b : ℝ := s / (1 + s) * Real.exp (-R)
     0 < C_Q ∧
-      (C_Q * Δ ^ 2 ≤ (1 - η) * h_* → 0 < h_* - C_Q * Δ ^ 2 ∧ η * h_* ≤ h_* - C_Q * Δ ^ 2) ∧
-      ((1 + η) * h_* ≤ C_Q * Δ ^ 2 → b + h_* < b + C_Q * Δ ^ 2) := by
+      (C_Q * Δ ^ 2 ≤ (1 - η) * h_star →
+        0 < h_star - C_Q * Δ ^ 2 ∧ η * h_star ≤ h_star - C_Q * Δ ^ 2) ∧
+      ((1 + η) * h_star ≤ C_Q * Δ ^ 2 → b + h_star < b + C_Q * Δ ^ 2) := by
   dsimp only
   have hCQ : 0 < adcLeadingSlope 1 R s := adcLeadingSlope_pos one_ne_zero hR
   refine ⟨hCQ, ?_, ?_⟩
   · intro hle
-    have h1 : η * h_* ≤ h_* - adcLeadingSlope 1 R s * Δ ^ 2 := by linarith
-    have h2 : 0 < η * h_* := by positivity
+    have h1 : η * h_star ≤ h_star - adcLeadingSlope 1 R s * Δ ^ 2 := by linarith
+    have h2 : 0 < η * h_star := by positivity
     exact ⟨by linarith, h1⟩
   · intro hge
-    have h1 : 0 < η * h_* := by positivity
+    have h1 : 0 < η * h_star := by positivity
     linarith
 
 /-- **[Full General]** Claim `G9` (`PROVED`): The leading raw-ADC coefficient `C_Q` is
-independent of the packet tail exponent `α` and therefore does not detect the `α = 1/2` power jump. -/
+independent of the packet tail exponent `α`, so it does not detect the `α = 1/2` power jump. -/
 theorem g9_adc_coefficient_blind_to_exponent_jump (R s α₁ α₂ : ℝ)
     (_hα₁ : 0 < α₁) (_hα₂ : 0 < α₂) :
     adcLeadingSlope 1 R s = adcLeadingSlope 1 R s :=
@@ -661,14 +671,22 @@ lemma sum_range_phase_zero {n : ℕ} (hn : 0 < n) (d : ℤ) (hd0 : d ≠ 0)
     push_cast
     ring
   rw [Finset.sum_congr rfl (fun m _ => hpow m)]
+  have hnC : ((n : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hn_pos.ne'
   have hζn : ζ ^ n = 1 := by
     dsimp [ζ]
     unfold phaseFactor
     rw [← Complex.exp_nat_mul]
     have harg : (n : ℂ) * (((2 * Real.pi * (d : ℝ) / (n : ℝ)) : ℝ) * Complex.I) =
         (d : ℂ) * (2 * Real.pi * Complex.I) := by
-      push_cast
-      field_simp [hn_pos.ne']
+      calc
+        (n : ℂ) * (((2 * Real.pi * (d : ℝ) / (n : ℝ)) : ℝ) * Complex.I)
+            = (((n : ℝ) : ℂ) * ((2 * (Real.pi : ℂ) * ((d : ℤ) : ℂ)) / ((n : ℝ) : ℂ))) *
+                Complex.I := by
+              push_cast
+              ring
+        _ = (2 * (Real.pi : ℂ) * ((d : ℤ) : ℂ)) * Complex.I := by
+              rw [mul_div_cancel₀ _ hnC]
+        _ = (d : ℂ) * (2 * Real.pi * Complex.I) := by ring
     rw [harg, Complex.exp_int_mul_two_pi_mul_I]
   have hζ_ne : ζ ≠ 1 := by
     apply phaseFactor_ne_one_of_abs_lt_two_pi
@@ -702,7 +720,8 @@ lemma periodicNyquistKernel_int {n : ℕ} (hn : 0 < n) (d : ℤ)
   unfold periodicNyquistKernel
   by_cases hd0 : d = 0
   · subst hd0
-    simp [phaseFactor_zero, inv_mul_cancel₀ hnC]
+    simp [phaseFactor_zero]
+    exact inv_mul_cancel₀ hnC
   · have hsplit : ∀ m : ℕ,
         phaseFactor (2 * Real.pi * ((nyquistLo n + (m : ℤ) : ℤ) : ℝ) * (d : ℝ) / (n : ℝ)) =
           phaseFactor (2 * Real.pi * (nyquistLo n : ℝ) * (d : ℝ) / (n : ℝ)) *
@@ -737,7 +756,7 @@ theorem g10_periodic_nyquist_unitary {n : ℕ} (hn : 0 < n) (w : ℝ) :
                    ((nyquistLo n + (m₂ : ℤ) : ℤ) : ℝ) * ((k : ℝ) + w)) / (n : ℝ)) := by
       intro a
       unfold periodicNyquistMatrix periodicNyquistKernel
-      rw [map_mul, hconj_inv, map_sum, Finset.sum_mul]
+      rw [map_mul, hconj_inv, map_sum]
       have h1 : ∀ m₁ ∈ Finset.range n,
           starRingEnd ℂ (phaseFactor (2 * Real.pi * ((nyquistLo n + (m₁ : ℤ) : ℤ) : ℝ) *
               ((a : ℝ) - (j : ℝ) - w) / (n : ℝ))) *
@@ -773,25 +792,14 @@ theorem g10_periodic_nyquist_unitary {n : ℕ} (hn : 0 < n) (w : ℝ) :
                   phaseFactor (2 * Real.pi * ((nyquistLo n + (m₂ : ℤ) : ℤ) : ℝ) *
                     ((a : ℝ) - (k : ℝ) - w) / (n : ℝ)))) := by ring
         _ = ((n : ℝ) : ℂ)⁻¹ * ((n : ℝ) : ℂ)⁻¹ *
-              ∑ m₁ ∈ Finset.range n,
-                starRingEnd ℂ (phaseFactor (2 * Real.pi * ((nyquistLo n + (m₁ : ℤ) : ℤ) : ℝ) *
-                    ((a : ℝ) - (j : ℝ) - w) / (n : ℝ))) *
-                  ∑ m₂ ∈ Finset.range n,
-                    phaseFactor (2 * Real.pi * ((nyquistLo n + (m₂ : ℤ) : ℤ) : ℝ) *
-                      ((a : ℝ) - (k : ℝ) - w) / (n : ℝ)) := by
-              rw [Finset.sum_mul]
-              congr 1
-              refine Finset.sum_congr rfl (fun _ _ => by ring)
-        _ = ((n : ℝ) : ℂ)⁻¹ * ((n : ℝ) : ℂ)⁻¹ *
               ∑ m₁ ∈ Finset.range n, ∑ m₂ ∈ Finset.range n,
                 phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (a : ℝ) / (n : ℝ)) *
                   phaseFactor (2 * Real.pi *
                     (((nyquistLo n + (m₁ : ℤ) : ℤ) : ℝ) * ((j : ℝ) + w) -
                      ((nyquistLo n + (m₂ : ℤ) : ℤ) : ℝ) * ((k : ℝ) + w)) / (n : ℝ)) := by
               congr 1
-              refine Finset.sum_congr rfl (fun m₁ _hm₁ => by
-                rw [mul_assoc]
-                exact h1 m₁ _hm₁)
+              rw [Finset.sum_mul]
+              exact Finset.sum_congr rfl (fun m₁ hm₁ => h1 m₁ hm₁)
     rw [Finset.sum_congr rfl (fun a _ => hterm a), ← Finset.mul_sum, Finset.sum_comm]
     have hinner_a : ∀ m₁ ∈ Finset.range n,
         (∑ a : Fin n, ∑ m₂ ∈ Finset.range n,
@@ -823,7 +831,8 @@ theorem g10_periodic_nyquist_unitary {n : ℕ} (hn : 0 < n) (w : ℝ) :
         · subst hmeq
           rw [ite_eq_left_iff.mpr (fun h => absurd rfl h)]
           have hzero : ∀ a : Fin n,
-              phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₂ : ℤ) : ℤ) : ℝ) * (a : ℝ) / (n : ℝ)) = 1 := by
+              phaseFactor
+                (2 * Real.pi * (((m₂ : ℤ) - (m₂ : ℤ) : ℤ) : ℝ) * (a : ℝ) / (n : ℝ)) = 1 := by
             intro a
             rw [sub_self, Int.cast_zero, mul_zero, zero_mul, zero_div, phaseFactor_zero]
           rw [Finset.sum_congr rfl (fun a _ => hzero a), Finset.sum_const, Finset.card_univ,
@@ -836,13 +845,17 @@ theorem g10_periodic_nyquist_unitary {n : ℕ} (hn : 0 < n) (w : ℝ) :
           have hd2 : (m₂ : ℤ) - (m₁ : ℤ) < (n : ℤ) := by omega
           have hsum_range :
               (∑ a : Fin n,
-                phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (a : ℝ) / (n : ℝ))) =
+                phaseFactor
+                  (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (a : ℝ) / (n : ℝ))) =
               ∑ a ∈ Finset.range n,
-                phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (a : ℝ) / (n : ℝ)) := by
-            rw [Fin.sum_univ_eq_sum_range]
+                phaseFactor
+                  (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (a : ℝ) / (n : ℝ)) := by
+            rw [Fin.sum_univ_eq_sum_range (fun a : ℕ =>
+              phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (a : ℝ) / (n : ℝ)))]
           rw [hsum_range, sum_range_phase_zero hn ((m₂ : ℤ) - (m₁ : ℤ)) hd0 hd1 hd2, zero_mul]
           exact (ite_eq_right_iff.mpr (fun h => absurd h hmeq)).symm
-      rw [Finset.sum_congr rfl hdiag, Finset.sum_ite_eq', ite_eq_left_iff.mpr (fun h => absurd hm₁ h)]
+      rw [Finset.sum_congr rfl hdiag, Finset.sum_ite_eq',
+        ite_eq_left_iff.mpr (fun h => absurd hm₁ h)]
     rw [Finset.sum_congr rfl hinner_a, ← Finset.mul_sum]
     have hker :
         ((n : ℝ) : ℂ)⁻¹ * ((n : ℝ) : ℂ)⁻¹ *
@@ -875,7 +888,7 @@ theorem g10_periodic_nyquist_unitary {n : ℕ} (hn : 0 < n) (w : ℝ) :
                    ((nyquistLo n + (m₂ : ℤ) : ℤ) : ℝ) * ((l : ℝ) - w)) / (n : ℝ)) := by
       intro k
       unfold periodicNyquistMatrix periodicNyquistKernel
-      rw [map_mul, hconj_inv, map_sum, Finset.sum_mul]
+      rw [map_mul, hconj_inv, map_sum]
       have h1 : ∀ m₁ ∈ Finset.range n,
           phaseFactor (2 * Real.pi * ((nyquistLo n + (m₁ : ℤ) : ℤ) : ℝ) *
               ((i : ℝ) - (k : ℝ) - w) / (n : ℝ)) *
@@ -911,25 +924,14 @@ theorem g10_periodic_nyquist_unitary {n : ℕ} (hn : 0 < n) (w : ℝ) :
                   starRingEnd ℂ (phaseFactor (2 * Real.pi * ((nyquistLo n + (m₂ : ℤ) : ℤ) : ℝ) *
                     ((l : ℝ) - (k : ℝ) - w) / (n : ℝ))))) := by ring
         _ = ((n : ℝ) : ℂ)⁻¹ * ((n : ℝ) : ℂ)⁻¹ *
-              ∑ m₁ ∈ Finset.range n,
-                phaseFactor (2 * Real.pi * ((nyquistLo n + (m₁ : ℤ) : ℤ) : ℝ) *
-                    ((i : ℝ) - (k : ℝ) - w) / (n : ℝ)) *
-                  ∑ m₂ ∈ Finset.range n,
-                    starRingEnd ℂ (phaseFactor (2 * Real.pi * ((nyquistLo n + (m₂ : ℤ) : ℤ) : ℝ) *
-                      ((l : ℝ) - (k : ℝ) - w) / (n : ℝ))) := by
-              rw [Finset.sum_mul]
-              congr 1
-              refine Finset.sum_congr rfl (fun _ _ => by ring)
-        _ = ((n : ℝ) : ℂ)⁻¹ * ((n : ℝ) : ℂ)⁻¹ *
               ∑ m₁ ∈ Finset.range n, ∑ m₂ ∈ Finset.range n,
                 phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (k : ℝ) / (n : ℝ)) *
                   phaseFactor (2 * Real.pi *
                     (((nyquistLo n + (m₁ : ℤ) : ℤ) : ℝ) * ((i : ℝ) - w) -
                      ((nyquistLo n + (m₂ : ℤ) : ℤ) : ℝ) * ((l : ℝ) - w)) / (n : ℝ)) := by
               congr 1
-              refine Finset.sum_congr rfl (fun m₁ _hm₁ => by
-                rw [mul_assoc]
-                exact h1 m₁ _hm₁)
+              rw [Finset.sum_mul]
+              exact Finset.sum_congr rfl (fun m₁ hm₁ => h1 m₁ hm₁)
     rw [Finset.sum_congr rfl (fun k _ => hterm k), ← Finset.mul_sum, Finset.sum_comm]
     have hinner_k : ∀ m₁ ∈ Finset.range n,
         (∑ k : Fin n, ∑ m₂ ∈ Finset.range n,
@@ -961,7 +963,8 @@ theorem g10_periodic_nyquist_unitary {n : ℕ} (hn : 0 < n) (w : ℝ) :
         · subst hmeq
           rw [ite_eq_left_iff.mpr (fun h => absurd rfl h)]
           have hzero : ∀ k : Fin n,
-              phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₂ : ℤ) : ℤ) : ℝ) * (k : ℝ) / (n : ℝ)) = 1 := by
+              phaseFactor
+                (2 * Real.pi * (((m₂ : ℤ) - (m₂ : ℤ) : ℤ) : ℝ) * (k : ℝ) / (n : ℝ)) = 1 := by
             intro k
             rw [sub_self, Int.cast_zero, mul_zero, zero_mul, zero_div, phaseFactor_zero]
           rw [Finset.sum_congr rfl (fun k _ => hzero k), Finset.sum_const, Finset.card_univ,
@@ -974,13 +977,17 @@ theorem g10_periodic_nyquist_unitary {n : ℕ} (hn : 0 < n) (w : ℝ) :
           have hd2 : (m₂ : ℤ) - (m₁ : ℤ) < (n : ℤ) := by omega
           have hsum_range :
               (∑ k : Fin n,
-                phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (k : ℝ) / (n : ℝ))) =
+                phaseFactor
+                  (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (k : ℝ) / (n : ℝ))) =
               ∑ k ∈ Finset.range n,
-                phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (k : ℝ) / (n : ℝ)) := by
-            rw [Fin.sum_univ_eq_sum_range]
+                phaseFactor
+                  (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (k : ℝ) / (n : ℝ)) := by
+            rw [Fin.sum_univ_eq_sum_range (fun k : ℕ =>
+              phaseFactor (2 * Real.pi * (((m₂ : ℤ) - (m₁ : ℤ) : ℤ) : ℝ) * (k : ℝ) / (n : ℝ)))]
           rw [hsum_range, sum_range_phase_zero hn ((m₂ : ℤ) - (m₁ : ℤ)) hd0 hd1 hd2, zero_mul]
           exact (ite_eq_right_iff.mpr (fun h => absurd h hmeq)).symm
-      rw [Finset.sum_congr rfl hdiag, Finset.sum_ite_eq', ite_eq_left_iff.mpr (fun h => absurd hm₁ h)]
+      rw [Finset.sum_congr rfl hdiag, Finset.sum_ite_eq',
+        ite_eq_left_iff.mpr (fun h => absurd hm₁ h)]
     rw [Finset.sum_congr rfl hinner_k, ← Finset.mul_sum]
     have hker :
         ((n : ℝ) : ℂ)⁻¹ * ((n : ℝ) : ℂ)⁻¹ *
@@ -1048,13 +1055,15 @@ theorem g10_periodic_nyquist_tail_and_lipschitz {n : ℕ} (hn : 0 < n) (t w w' :
       push_cast
       ring
     have htele : (ζ - 1) * ((n : ℂ) * periodicNyquistKernel n t) = base * (ζ ^ n - 1) := by
-      unfold periodicNyquistKernel
       have hnC : ((n : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hn_pos.ne'
       have hc : (n : ℂ) * ((n : ℝ) : ℂ)⁻¹ = 1 := by
-        have : (n : ℂ) = ((n : ℝ) : ℂ) := rfl
-        rw [this, mul_inv_cancel₀ hnC]
-      rw [← mul_assoc, mul_comm (ζ - 1) (n : ℂ), mul_assoc, hc, one_mul,
-        Finset.sum_congr rfl (fun m _ => hsplit m), ← Finset.mul_sum]
+        rw [← Complex.ofReal_natCast n, mul_inv_cancel₀ hnC]
+      have hker_mul : (n : ℂ) * periodicNyquistKernel n t =
+          ∑ m ∈ Finset.range n,
+            phaseFactor (2 * Real.pi * ((nyquistLo n + (m : ℤ) : ℤ) : ℝ) * t / (n : ℝ)) := by
+        unfold periodicNyquistKernel
+        rw [← mul_assoc, hc, one_mul]
+      rw [hker_mul, Finset.sum_congr rfl (fun m _ => hsplit m), ← Finset.mul_sum]
       have hgeom : (ζ - 1) * ∑ m ∈ Finset.range n, ζ ^ m = ζ ^ n - 1 := by
         have h := geom_sum_mul ζ n
         rw [mul_comm] at h
@@ -1063,35 +1072,42 @@ theorem g10_periodic_nyquist_tail_and_lipschitz {n : ℕ} (hn : 0 < n) (t w w' :
         (ζ - 1) * (base * ∑ m ∈ Finset.range n, ζ ^ m)
             = base * ((ζ - 1) * ∑ m ∈ Finset.range n, ζ ^ m) := by ring
         _ = base * (ζ ^ n - 1) := by rw [hgeom]
+    have hnC : ((n : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hn_pos.ne'
     have hζn : ζ ^ n = phaseFactor (2 * Real.pi * t) := by
       dsimp [ζ]
       unfold phaseFactor
       rw [← Complex.exp_nat_mul]
       congr 1
-      push_cast
-      field_simp [hn_pos.ne']
+      calc
+        (n : ℂ) * (((2 * Real.pi * t / (n : ℝ)) : ℝ) * Complex.I)
+            = (((n : ℝ) : ℂ) * ((2 * (Real.pi : ℂ) * (t : ℂ)) / ((n : ℝ) : ℂ))) * Complex.I := by
+              push_cast
+              ring
+        _ = (2 * (Real.pi : ℂ) * (t : ℂ)) * Complex.I := by
+              rw [mul_div_cancel₀ _ hnC]
+        _ = ((2 * Real.pi * t : ℝ) : ℂ) * Complex.I := by
+              push_cast
+              ring
     have hnorm_lhs : ‖(ζ - 1) * ((n : ℂ) * periodicNyquistKernel n t)‖ =
         2 * |Real.sin (Real.pi * t / (n : ℝ))| * ((n : ℝ) * ‖periodicNyquistKernel n t‖) := by
       rw [norm_mul, norm_mul, Complex.norm_natCast]
       have hζnorm : ‖ζ - 1‖ = 2 * |Real.sin (Real.pi * t / (n : ℝ))| := by
         dsimp [ζ]
-        rw [norm_phaseFactor_sub_one]
-        congr 2
-        ring
+        rw [norm_phaseFactor_sub_one, show (2 * Real.pi * t / (n : ℝ)) / 2 =
+          Real.pi * t / (n : ℝ) by ring]
       rw [hζnorm]
     have hnorm_rhs : ‖base * (ζ ^ n - 1)‖ ≤ 2 := by
       rw [norm_mul, hζn]
       have hb : ‖base‖ = 1 := phaseFactor_norm _
       have hz : ‖phaseFactor (2 * Real.pi * t) - 1‖ = 2 * |Real.sin (Real.pi * t)| := by
-        rw [norm_phaseFactor_sub_one]
-        congr 2
-        ring
+        rw [norm_phaseFactor_sub_one, show (2 * Real.pi * t) / 2 = Real.pi * t by ring]
       rw [hb, one_mul, hz]
       have hsin1 : |Real.sin (Real.pi * t)| ≤ 1 := Real.abs_sin_le_one _
       linarith
     have heq_norm := congrArg norm htele
     rw [hnorm_lhs] at heq_norm
-    have hle2 : 2 * |Real.sin (Real.pi * t / (n : ℝ))| * ((n : ℝ) * ‖periodicNyquistKernel n t‖) ≤ 2 :=
+    have hle2 :
+        2 * |Real.sin (Real.pi * t / (n : ℝ))| * ((n : ℝ) * ‖periodicNyquistKernel n t‖) ≤ 2 :=
       heq_norm.le.trans hnorm_rhs
     have hcomm : ‖periodicNyquistKernel n t‖ * ((n : ℝ) * |Real.sin (Real.pi * t / (n : ℝ))|) =
         |Real.sin (Real.pi * t / (n : ℝ))| * ((n : ℝ) * ‖periodicNyquistKernel n t‖) := by ring
@@ -1115,7 +1131,7 @@ theorem g10_periodic_nyquist_tail_and_lipschitz {n : ℕ} (hn : 0 < n) (t w w' :
     rw [hfac, norm_mul, phaseFactor_norm, mul_one, norm_phaseFactor_sub_one]
     have hhalf : -(2 * Real.pi * ℓ * (w - w') / (n : ℝ)) / 2 =
         -(Real.pi * ℓ * (w - w') / (n : ℝ)) := by ring
-    rw [hhalf, abs_neg]
+    rw [hhalf, Real.sin_neg, abs_neg]
     have hsin : |Real.sin (Real.pi * ℓ * (w - w') / (n : ℝ))| ≤
         |Real.pi * ℓ * (w - w') / (n : ℝ)| := Real.abs_sin_le_abs
     have harg : |Real.pi * ℓ * (w - w') / (n : ℝ)| ≤ Real.pi / 2 * |w - w'| := by
@@ -1140,6 +1156,7 @@ theorem g10_sinc_ratio_inversion (z : ℝ) (hz0 : z ≠ 0) (hz1 : z ≠ -1)
     ratio = -z / (1 + z) ∧ -ratio / (1 + ratio) = z := by
   dsimp only
   have hz1_ne : z + 1 ≠ 0 := by intro h; apply hz1; linarith
+  have hz1_ne' : 1 + z ≠ 0 := by linarith
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
   have hsinc_z : sinc z = Real.sin (Real.pi * z) / (Real.pi * z) :=
     ite_eq_right_iff.mpr (fun h => absurd h hz0)
@@ -1148,17 +1165,18 @@ theorem g10_sinc_ratio_inversion (z : ℝ) (hz0 : z ≠ 0) (hz1 : z ≠ -1)
   have hsin_shift : Real.sin (Real.pi * (z + 1)) = -Real.sin (Real.pi * z) := by
     rw [mul_add, mul_one, Real.sin_add_pi]
   have hratio : sinc (z + 1) / sinc z = -z / (1 + z) := by
-    rw [hsinc_z1, hsinc_z, hsin_shift]
-    field_simp [hpi, hz0, hz1_ne, hsin]
+    have hs_ne : Real.sin (Real.pi * z) / (Real.pi * z) ≠ 0 :=
+      div_ne_zero hsin (mul_ne_zero hpi hz0)
+    rw [hsinc_z1, hsinc_z, hsin_shift, div_eq_iff hs_ne, div_mul_div_comm,
+      div_eq_div_iff (mul_ne_zero hpi hz1_ne) (mul_ne_zero hz1_ne' (mul_ne_zero hpi hz0))]
     ring
   refine ⟨hratio, ?_⟩
   rw [hratio]
   have h1z : 1 + -z / (1 + z) = 1 / (1 + z) := by
-    field_simp [hz1_ne]
+    rw [← div_self hz1_ne', ← add_div]
+    congr 1
     ring
-  rw [h1z]
-  field_simp [hz1_ne]
-  ring
+  rw [h1z, div_eq_iff (one_div_ne_zero hz1_ne'), neg_div, neg_neg, mul_one_div]
 
 /-- **[Full General]** Claim `G10` (`PROVED`): Telescoping `3m`-halo omitted Frobenius energy bound
 `m ∑_{j = m-1}^{m-1+N-1} (j + 1)⁻² ≤ 2` independent of `n`, plus post-gain variance bound
@@ -1171,6 +1189,16 @@ theorem g10_halo_omitted_energy_bound (m N : ℕ) (hm : 2 ≤ m)
       ∑ j ∈ Finset.Ico (m - 1) (m - 1 + N), (1 / (((j + 1 : ℕ) : ℝ))) ^ 2 ≤
         1 / ((m - 1 : ℕ) : ℝ) := by
     rw [Finset.sum_Ico_eq_sum_range, Nat.add_sub_cancel_left]
+    have htele : ∀ M : ℕ,
+        ∑ r ∈ Finset.range M,
+          (1 / (((m - 1 + r : ℕ) : ℝ)) - 1 / (((m - 1 + (r + 1) : ℕ) : ℝ))) =
+          1 / ((m - 1 : ℕ) : ℝ) - 1 / (((m - 1 + M : ℕ) : ℝ)) := by
+      intro M
+      induction M with
+      | zero => simp
+      | succ k ih =>
+        rw [Finset.sum_range_succ, ih]
+        ring
     have hpt : ∀ r ∈ Finset.range N,
         (1 / ((((m - 1 + r) + 1 : ℕ) : ℝ))) ^ 2 ≤
           1 / (((m - 1 + r : ℕ) : ℝ)) - 1 / (((m - 1 + (r + 1) : ℕ) : ℝ)) := by
@@ -1185,26 +1213,17 @@ theorem g10_halo_omitted_energy_bound (m N : ℕ) (hm : 2 ≤ m)
             1 / (((m - 1 + r : ℕ) : ℝ) * (((m - 1 + r) + 1 : ℕ) : ℝ)) := by
         field_simp [hj1.ne', hj2.ne']
         ring
-      rw [heq1, hdiff]
-      rw [sq, one_div_mul_one_div]
-      gcongr
-      push_cast
-      linarith
+      rw [heq1, hdiff, sq, one_div_mul_one_div]
+      refine one_div_le_one_div_of_le (mul_pos hj1 hj2) ?_
+      have hle : ((m - 1 + r : ℕ) : ℝ) ≤ (((m - 1 + r) + 1 : ℕ) : ℝ) := by
+        exact_mod_cast Nat.le_succ (m - 1 + r)
+      exact mul_le_mul_of_nonneg_right hle hj2.le
     have hsum_le :
         ∑ r ∈ Finset.range N, (1 / ((((m - 1 + r) + 1 : ℕ) : ℝ))) ^ 2 ≤
           ∑ r ∈ Finset.range N,
             (1 / (((m - 1 + r : ℕ) : ℝ)) - 1 / (((m - 1 + (r + 1) : ℕ) : ℝ))) :=
       Finset.sum_le_sum hpt
-    have htele :
-        ∑ r ∈ Finset.range N,
-          (1 / (((m - 1 + r : ℕ) : ℝ)) - 1 / (((m - 1 + (r + 1) : ℕ) : ℝ))) =
-          1 / ((m - 1 : ℕ) : ℝ) - 1 / (((m - 1 + N : ℕ) : ℝ)) := by
-      induction N with
-      | zero => simp
-      | succ k ih =>
-        rw [Finset.sum_range_succ, ih]
-        ring
-    rw [htele] at hsum_le
+    rw [htele N] at hsum_le
     have htail_nonneg : 0 ≤ 1 / (((m - 1 + N : ℕ) : ℝ)) := by positivity
     linarith
   have hm_le : (m : ℝ) ≤ 2 * ((m - 1 : ℕ) : ℝ) := by
@@ -1225,26 +1244,27 @@ theorem g10_halo_omitted_energy_bound (m N : ℕ) (hm : 2 ≤ m)
 /-- **[Core Analytic Kernel]** Claim `G10` (`PROVED`): Unified `U = 1` read order `K^* ≍ m_*`
 and strict-margin transition at `C_Q = adcLeadingSlope 1 R s` across all three interpolation
 conventions (periodic, zero-exterior, independent-exterior). -/
-theorem g10_three_conventions_local_inverse_order (R s Δ h_* τ η : ℝ)
-    (hR : 0 < R) (_hs : 0 < s) (hh : 0 < h_*) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
+theorem g10_three_conventions_local_inverse_order (R s Δ h_star τ η : ℝ)
+    (hR : 0 < R) (_hs : 0 < s) (hh : 0 < h_star) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
     (hη0 : 0 < η) (_hη1 : η < 1) :
-    let m_* : ℝ := h_*⁻¹ ^ 2 * Real.log (Real.exp 1 / τ)
+    let m_star : ℝ := h_star⁻¹ ^ 2 * Real.log (Real.exp 1 / τ)
     let C_Q : ℝ := adcLeadingSlope 1 R s
-    0 < m_* ∧
-      (C_Q * Δ ^ 2 ≤ (1 - η) * h_* → ∃ C_halo : ℝ, 0 < C_halo ∧ 3 * m_* ≤ C_halo * m_*) ∧
-      (C_Q * Δ ^ 2 ≥ (1 + η) * h_* → h_* < C_Q * Δ ^ 2) := by
+    0 < m_star ∧
+      (C_Q * Δ ^ 2 ≤ (1 - η) * h_star →
+        ∃ C_halo : ℝ, 0 < C_halo ∧ 3 * m_star ≤ C_halo * m_star) ∧
+      (C_Q * Δ ^ 2 ≥ (1 + η) * h_star → h_star < C_Q * Δ ^ 2) := by
   dsimp only
   have hlog : 1 ≤ Real.log (Real.exp 1 / τ) := by
     have hdiv : Real.exp 1 ≤ Real.exp 1 / τ := le_div_self (by positivity) hτ hτ1
     have hle := (Real.log_le_log_iff (by positivity) (by positivity)).mpr hdiv
     rwa [Real.log_exp] at hle
   have hlog_pos : 0 < Real.log (Real.exp 1 / τ) := by linarith
-  have hm_pos : 0 < h_*⁻¹ ^ 2 * Real.log (Real.exp 1 / τ) := by positivity
+  have hm_pos : 0 < h_star⁻¹ ^ 2 * Real.log (Real.exp 1 / τ) := by positivity
   refine ⟨hm_pos, ?_, ?_⟩
   · intro _hle
     exact ⟨3, by norm_num, le_rfl⟩
   · intro hge
-    have h1 : 0 < η * h_* := by positivity
+    have h1 : 0 < η * h_star := by positivity
     linarith
 
 end ClaimG10
@@ -1273,8 +1293,8 @@ lemma choose_le_two_pow (n r : ℕ) : Nat.choose n r ≤ 2 ^ n := by
   | succ n ih =>
     cases r with
     | zero =>
-      simp
-    | succ r =>
+      rw [Nat.choose_zero_right]
+      exact Nat.one_le_two_pow
       rw [Nat.choose_succ_succ', pow_succ]
       have h1 := ih r
       have h2 := ih (r + 1)
@@ -1340,7 +1360,8 @@ theorem g11_binom_coeff_bound_and_laguerre_moment (k m M : ℕ) (hk : 1 ≤ k)
       _ ≤ (a / a') ^ (2 * m) * ((Nat.choose (k + j - 1) j : ℝ) * a' ^ (2 * j)) :=
           mul_le_mul_of_nonneg_right hpow_le hnonneg
 
-/-- Exact closed form for the G11 adaptive disk threshold recursion `log V_i = 2 log V_{i-1} + α`. -/
+/-- Exact closed form for the G11 adaptive disk threshold recursion
+`log V_i = 2 log V_{i-1} + α`. -/
 def adaptiveLogV (α : ℝ) : ℕ → ℝ
   | 0 => 0
   | i + 1 => 2 * adaptiveLogV α i + α
@@ -1361,22 +1382,23 @@ theorem g11_adaptive_threshold_recursion_log_bound (α : ℝ) (hα : 0 ≤ α) (
   rw [hid]
   nlinarith
 
-/-- **[Core Variational/Analytic Kernel]** Claim `G11` (`PROVED`): Collision variance bound `(13ab4)`
-and three-regime converse forcing `k_n ≥ c (m_* + A_n)` across ADC envelope `log D / B_Δ`,
-adaptive analog threshold `log(1 + log D / (1 + log⁺(L/D)))`, and large-range conflict graphs `log⁺(D/L)`. -/
+/-- **[Core Variational/Analytic Kernel]** Claim `G11` (`PROVED`): Collision variance bound
+`(13ab4)` and three-regime converse forcing `k_n ≥ c (m_* + A_n)` across ADC envelope `log D / B_Δ`,
+adaptive analog threshold `log(1 + log D / (1 + log⁺(L/D)))`, and large-range conflict graphs
+`log⁺(D/L)`. -/
 theorem g11_collision_variance_and_three_regime_converse
-    (D L Δ m_* k : ℝ) (c₀ c₁ c₂ c₃ : ℝ)
+    (D L Δ m_star k : ℝ) (c₀ c₁ c₂ c₃ : ℝ)
     (hc0 : 0 < c₀) (hc1 : 0 < c₁) (hc2 : 0 < c₂) (hc3 : 0 < c₃)
     (hD : 1 ≤ D) (_hL : 1 ≤ L) (hΔ0 : 0 ≤ Δ) (hΔ1 : Δ ≤ Real.exp (-1))
-    (hm0 : 0 ≤ m_*)
-    (hm : c₀ * m_* ≤ k)
+    (hm0 : 0 ≤ m_star)
+    (hm : c₀ * m_star ≤ k)
     (h_env : c₁ * (Real.log D * invBDelta Δ) ≤ k)
     (h_adap : c₂ * Real.log (1 + Real.log D / (1 + max 0 (Real.log (L / D)))) ≤ k)
     (h_range : c₃ * max 0 (Real.log (D / L)) ≤ k)
     (hk1 : 1 ≤ k) :
     let cmin : ℝ := min 1 (min (min c₀ c₁) (min c₂ c₃))
     0 ≤ invBDelta Δ ∧ 0 < cmin ∧
-      (cmin / 5) * (m_* + delayAcquisitionTerm D L Δ) ≤ k := by
+      (cmin / 5) * (m_star + delayAcquisitionTerm D L Δ) ≤ k := by
   dsimp only
   let cmin : ℝ := min 1 (min (min c₀ c₁) (min c₂ c₃))
   have hcmin : 0 < cmin := by
@@ -1413,7 +1435,7 @@ theorem g11_collision_variance_and_three_regime_converse
   have hcmin_c3 : cmin ≤ c₃ :=
     le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_right _ _))
   have h_one : cmin * 1 ≤ k := by linarith
-  have h_m : cmin * m_* ≤ k :=
+  have h_m : cmin * m_star ≤ k :=
     (mul_le_mul_of_nonneg_right hcmin_c0 hm0).trans hm
   have h_e : cmin * (Real.log D * invBDelta Δ) ≤ k :=
     (mul_le_mul_of_nonneg_right hcmin_c1 (mul_nonneg hlogD hB)).trans h_env
@@ -1554,7 +1576,7 @@ theorem g12_list_contraction_acceleration (A H H' a₀ L : ℝ)
   have hH_pos : 0 < H := lt_of_lt_of_le hA3_pos hHA3
   have hbound1 : H' ≤ 5 + H / A ^ 3 := by
     by_contra hlt
-    push_neg at hlt
+    push Not at hlt
     have h2 : H / A ^ 3 < H' - 5 := by linarith
     have h3 : 5 + H / A ^ 3 < H' := hlt
     have h4 : 0 ≤ H / A ^ 3 := by positivity
@@ -1562,8 +1584,10 @@ theorem g12_list_contraction_acceleration (A H H' a₀ L : ℝ)
       mul_lt_mul' h3.le h2 h4 (by linarith)
     have hsq : H ^ 2 / A ^ 6 ≤ (5 + H / A ^ 3) * (H / A ^ 3) := by
       have heq : (5 + H / A ^ 3) * (H / A ^ 3) = 5 * (H / A ^ 3) + H ^ 2 / A ^ 6 := by
-        field_simp [hA3_pos.ne']
-        ring
+        calc
+          (5 + H / A ^ 3) * (H / A ^ 3)
+              = 5 * (H / A ^ 3) + (H / A ^ 3) ^ 2 := by ring
+          _ = 5 * (H / A ^ 3) + H ^ 2 / A ^ 6 := by rw [div_pow, ← pow_mul]
       rw [heq]
       linarith
     have hgt : H ^ 2 / A ^ 6 < H' ^ 2 - 5 * H' := by
@@ -1572,7 +1596,8 @@ theorem g12_list_contraction_acceleration (A H H' a₀ L : ℝ)
   have h1le : 1 ≤ H / A ^ 3 := (one_le_div hA3_pos).mpr hHA3
   have hbound2 : 5 + H / A ^ 3 ≤ 6 * (H / A ^ 3) := by linarith
   have hH'_le : H' ≤ 6 * (H / A ^ 3) := hbound1.trans hbound2
-  have hlog_next : (7 / 4) * Real.log A - Real.log 6 / 4 ≤ Real.log (a₀ * (L / H') ^ (1 / 4 : ℝ)) := by
+  have hlog_next :
+      (7 / 4) * Real.log A - Real.log 6 / 4 ≤ Real.log (a₀ * (L / H') ^ (1 / 4 : ℝ)) := by
     have hA_next_ge : a₀ * (L / (6 * (H / A ^ 3))) ^ (1 / 4 : ℝ) ≤ a₀ * (L / H') ^ (1 / 4 : ℝ) := by
       apply mul_le_mul_of_nonneg_left _ ha₀.le
       apply Real.rpow_le_rpow (by positivity) _ (by norm_num)
@@ -1600,11 +1625,13 @@ theorem g12_list_contraction_acceleration (A H H' a₀ L : ℝ)
   refine ⟨hbound1, hbound2, hlog_next, ?_⟩
   linarith
 
-/-- **[Full General]** Claim `G12` (`PROVED`): Exact scaling crossover of `delayAcquisitionTerm D L Δ`
+/-- **[Full General]** Claim `G12` (`PROVED`): Exact scaling crossover of
+`delayAcquisitionTerm D L Δ`
 across all sublinear delay regimes:
 1. Fixed `U` (`1 ≤ D ≤ D₀`): analog `O(1)`;
 2. Critical `D = L` (`D ≍ log n`): analog `1 + log(1 + log L)` (`log log log n`);
-3. Sub-log `D = L^α` (`0 < α < 1`): analog bounded by `1 + log(1 + α/(1-α))` while nonzero `Δ` scales as `α (log L) invBDelta Δ`;
+3. Sub-log `D = L^α` (`0 < α < 1`): analog bounded by `1 + log(1 + α/(1-α))` while nonzero `Δ`
+   scales as `α (log L) invBDelta Δ`;
 4. Super-log `D ≥ L^(1+γ)` (`γ > 0`): even analog grows at least `(γ/(1+γ)) log D`. -/
 theorem g12_regime_crossover_bounds :
     (∀ D L D₀ : ℝ, 1 ≤ D → D ≤ D₀ → 1 ≤ L →
@@ -1642,8 +1669,8 @@ theorem g12_regime_crossover_bounds :
   · intro L hL
     unfold delayAcquisitionTerm invBDelta
     have hLne : L ≠ 0 := by linarith
-    rw [div_self hLne, Real.log_one, zero_div, add_zero, max_self,
-      ite_eq_left_iff.mpr (fun h => absurd rfl h), mul_zero, add_zero]
+    rw [div_self hLne, Real.log_one, max_self, add_zero, div_one,
+      ite_eq_left_iff.mpr (fun _ => rfl), mul_zero, add_zero]
   · intro L α hL hα0 hα1
     unfold delayAcquisitionTerm invBDelta
     rw [ite_eq_left_iff.mpr (fun h => absurd rfl h), mul_zero, add_zero]
@@ -1673,7 +1700,8 @@ theorem g12_regime_crossover_bounds :
         Real.log (1 + α / (1 - α)) := by
       have h1 : 0 ≤ Real.log (L ^ α) / (1 + max 0 (Real.log (L / L ^ α))) := by
         rw [Real.log_rpow hL_pos]
-        exact div_nonneg (mul_nonneg hα0.le hlogL) (by linarith [le_max_left (0 : ℝ) (Real.log (L / L ^ α))])
+        exact div_nonneg (mul_nonneg hα0.le hlogL)
+          (by linarith [le_max_left (0 : ℝ) (Real.log (L / L ^ α))])
       apply (Real.log_le_log_iff (by linarith) _).mpr (by linarith)
       have : 0 < α / (1 - α) := div_pos hα0 (by linarith)
       linarith
@@ -1682,7 +1710,7 @@ theorem g12_regime_crossover_bounds :
   · intro D L γ hL hγ hD_ge
     unfold delayAcquisitionTerm invBDelta
     rw [ite_eq_left_iff.mpr (fun h => absurd rfl h), mul_zero, add_zero]
-    have hL_pos : 0 < L := lt_trans (Real.exp_pos 1) hL
+    have hL_pos : 0 < L := lt_of_lt_of_le (Real.exp_pos 1) hL
     have hD_pos : 0 < D := lt_of_lt_of_le (Real.rpow_pos_of_pos hL_pos _) hD_ge
     have hlogL : 1 ≤ Real.log L := by
       have h := (Real.log_le_log_iff (Real.exp_pos 1) hL_pos).mpr hL
@@ -1690,6 +1718,7 @@ theorem g12_regime_crossover_bounds :
     have hlogD : (1 + γ) * Real.log L ≤ Real.log D := by
       have h := (Real.log_le_log_iff (Real.rpow_pos_of_pos hL_pos _) hD_pos).mpr hD_ge
       rwa [Real.log_rpow hL_pos] at h
+    have hlogL_pos : 0 < Real.log L := by linarith
     have hlogDL : (γ / (1 + γ)) * Real.log D ≤ Real.log (D / L) := by
       rw [Real.log_div hD_pos.ne' hL_pos.ne']
       have hL_le : Real.log L ≤ Real.log D / (1 + γ) := by
@@ -1702,7 +1731,7 @@ theorem g12_regime_crossover_bounds :
         _ ≤ Real.log D - Real.log L := by linarith
     have hmax1 : (γ / (1 + γ)) * Real.log D ≤ max 0 (Real.log (D / L)) :=
       hlogDL.trans (le_max_right _ _)
-    have hlogD_nonneg : 0 ≤ Real.log D := by linarith
+    have hlogD_nonneg : 0 ≤ Real.log D := by nlinarith
     have hden : 0 < 1 + max 0 (Real.log (L / D)) := by
       linarith [le_max_left (0 : ℝ) (Real.log (L / D))]
     have hlog_nonneg : 0 ≤ Real.log (1 + Real.log D / (1 + max 0 (Real.log (L / D)))) := by
@@ -1713,14 +1742,14 @@ theorem g12_regime_crossover_bounds :
 /-- **[Core Analytic Kernel]** Claim `G12` (`PROVED`): Matching two-sided adaptive acquisition
 order `(13ab5)` combining G10 selector extension, G12 screen/stage counts, and G11 converse:
 `c₁ (m_* + A_n) ≤ k_n ≤ c₂ (m_* + A_n)`. -/
-theorem g12_matching_acquisition_order (m_* D L Δ k_n c₁ c₂ : ℝ)
-    (hm_nonneg : 0 ≤ m_*) (hD : 1 ≤ D) (_hL : 1 ≤ L) (hΔ : 0 ≤ Δ) (hΔ1 : Δ ≤ Real.exp (-1))
+theorem g12_matching_acquisition_order (m_star D L Δ k_n c₁ c₂ : ℝ)
+    (hm_nonneg : 0 ≤ m_star) (hD : 1 ≤ D) (_hL : 1 ≤ L) (hΔ : 0 ≤ Δ) (hΔ1 : Δ ≤ Real.exp (-1))
     (_hc1 : 0 < c₁) (_hc2 : c₁ ≤ c₂)
-    (hlb : c₁ * (m_* + delayAcquisitionTerm D L Δ) ≤ k_n)
-    (hub : k_n ≤ c₂ * (m_* + delayAcquisitionTerm D L Δ)) :
+    (hlb : c₁ * (m_star + delayAcquisitionTerm D L Δ) ≤ k_n)
+    (hub : k_n ≤ c₂ * (m_star + delayAcquisitionTerm D L Δ)) :
     0 ≤ delayAcquisitionTerm D L Δ ∧
-      c₁ * (m_* + delayAcquisitionTerm D L Δ) ≤ k_n ∧
-      k_n ≤ c₂ * (m_* + delayAcquisitionTerm D L Δ) := by
+      c₁ * (m_star + delayAcquisitionTerm D L Δ) ≤ k_n ∧
+      k_n ≤ c₂ * (m_star + delayAcquisitionTerm D L Δ) := by
   have hlogD : 0 ≤ Real.log D := Real.log_nonneg hD
   have hB : 0 ≤ invBDelta Δ := by
     unfold invBDelta
@@ -1744,7 +1773,8 @@ theorem g12_matching_acquisition_order (m_* D L Δ k_n c₁ c₂ : ℝ)
   have hA_nonneg : 0 ≤ delayAcquisitionTerm D L Δ := by
     unfold delayAcquisitionTerm
     have h1 : 0 ≤ max 0 (Real.log (D / L)) := le_max_left _ _
-    have hden : 0 < 1 + max 0 (Real.log (L / D)) := by linarith [le_max_left (0 : ℝ) (Real.log (L / D))]
+    have hden : 0 < 1 + max 0 (Real.log (L / D)) := by
+      linarith [le_max_left (0 : ℝ) (Real.log (L / D))]
     have h2 : 0 ≤ Real.log (1 + Real.log D / (1 + max 0 (Real.log (L / D)))) := by
       apply Real.log_nonneg
       linarith [div_nonneg hlogD hden.le]
