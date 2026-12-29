@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Static Lean hygiene, LF, privacy & coverage audit
-        shell: python3 {0}
+        shell: bash
         run: |
           python3 scripts/audit_umt3_lean_coverage.py --mode auto
 
