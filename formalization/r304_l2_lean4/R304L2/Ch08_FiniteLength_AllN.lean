@@ -1198,7 +1198,6 @@ lemma fw_regime3_lt_9 (xi p : ℝ) (hxi100 : 100 ≤ xi) (hp0 : 0 ≤ p) (hpx : 
               (Real.sqrt p * Real.sqrt p) * (2 * (1 / Real.sqrt p - 1)) =
                 2 * Real.sqrt p - 2 * (Real.sqrt p * Real.sqrt p) := by
             field_simp [hsr_pos.ne']
-            ring
           rwa [hsq] at hid_sr
         linarith only [h2, hid2, hp0]
       have hsr_le : Real.sqrt p ≤ (0.001 : ℝ) := by

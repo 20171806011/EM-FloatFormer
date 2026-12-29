@@ -991,8 +991,6 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
     set v := theta p * (1 - theta p)
     set omega := p.a / (1 - p.a)
     set W := q * (1 - q) - q * (p.a - q) / omega
-    set a_lo : ℝ := 0.17240
-    set a_hi : ℝ := 0.17242
     have hW_eq : W = q * (1 - q) - q * (p.a - q) * (1 - p.a) / p.a := by
       dsimp [W, omega]
       field_simp [ha_pos.ne', h1a_pos.ne']
@@ -1011,36 +1009,37 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       have ht_pos : 0 < theta p := by linarith only [ht_lo]
       have h1t_nn : 0 ≤ 1 - theta p := by linarith only [ht_hi]
       nlinarith only [ht_lo, ht_hi, ht_pos, h1t_nn]
-    have ha_lo_eq : a_lo = (0.17240 : ℝ) := rfl
-    have ha_hi_eq : a_hi = (0.17242 : ℝ) := rfl
     have hmix_bound : R * (q * (1 - q)) + (1 - R) * W ≤
-        q * (1 - (1 - (0.59019 : ℝ)) * a_lo * (1 - a_hi) / a_hi) +
-        q ^ 2 * ((1 - (0.59019 : ℝ)) * (1 - a_hi) / a_hi - 1) := by
+        q * (1 - (1 - (0.59019 : ℝ)) * (0.17240 : ℝ) * (1 - (0.17242 : ℝ)) / (0.17242 : ℝ)) +
+        q ^ 2 * ((1 - (0.59019 : ℝ)) * (1 - (0.17242 : ℝ)) / (0.17242 : ℝ) - 1) := by
       have h_id : R * (q * (1 - q)) + (1 - R) * W =
           q * (1 - q) - (1 - R) * (q * (p.a - q) * (1 - p.a) / p.a) := by
         rw [hW_eq]
         ring
       rw [h_id]
       have h1R_ge : (1 - (0.59019 : ℝ)) ≤ 1 - R := by linarith only [hR_tight_hi]
-      have hqa_nn : 0 ≤ p.a - q := by linarith only [ha_lo, ha_lo_eq, hq_hi]
-      have ha_hi_pos : 0 < a_hi := by dsimp [a_hi]; norm_num
-      have hfrac_ge : (1 - a_hi) / a_hi ≤ (1 - p.a) / p.a := by
+      have hqa_nn : 0 ≤ p.a - q := by linarith only [ha_lo, hq_hi]
+      have ha_hi_pos : (0 : ℝ) < 0.17242 := by norm_num
+      have hfrac_ge : (1 - (0.17242 : ℝ)) / (0.17242 : ℝ) ≤ (1 - p.a) / p.a := by
         rw [div_le_div_iff₀ ha_hi_pos ha_pos]
-        nlinarith only [ha_hi, ha_hi_eq]
-      have hfrac_nn : 0 ≤ (1 - a_hi) / a_hi := by dsimp [a_hi]; norm_num
-      have hterm1 : (1 - (0.59019 : ℝ)) * (q * (a_lo - q) * ((1 - a_hi) / a_hi)) ≤
+        nlinarith only [ha_hi]
+      have hfrac_nn : (0 : ℝ) ≤ (1 - (0.17242 : ℝ)) / (0.17242 : ℝ) := by norm_num
+      have hterm1 : (1 - (0.59019 : ℝ)) *
+            (q * ((0.17240 : ℝ) - q) * ((1 - (0.17242 : ℝ)) / (0.17242 : ℝ))) ≤
           (1 - R) * (q * (p.a - q) * ((1 - p.a) / p.a)) := by
-        have hq_sub : q * (a_lo - q) ≤ q * (p.a - q) := by
+        have hq_sub : q * ((0.17240 : ℝ) - q) ≤ q * (p.a - q) := by
           nlinarith only [hq0, ha_lo]
-        rcases le_total 0 (a_lo - q) with h_nn | h_neg
-        · have h_1 : q * (a_lo - q) * ((1 - a_hi) / a_hi) ≤
+        rcases le_total 0 ((0.17240 : ℝ) - q) with h_nn | h_neg
+        · have h_1 : q * ((0.17240 : ℝ) - q) * ((1 - (0.17242 : ℝ)) / (0.17242 : ℝ)) ≤
               q * (p.a - q) * ((1 - p.a) / p.a) :=
             mul_le_mul hq_sub hfrac_ge hfrac_nn (mul_nonneg hq0 h_nn)
-          have h_2 : 0 ≤ q * (a_lo - q) * ((1 - a_hi) / a_hi) :=
+          have h_2 : 0 ≤ q * ((0.17240 : ℝ) - q) * ((1 - (0.17242 : ℝ)) / (0.17242 : ℝ)) :=
             mul_nonneg (mul_nonneg hq0 h_nn) hfrac_nn
           nlinarith only [h_1, h_2, h1R_ge]
-        · have h_1 : (1 - (0.59019 : ℝ)) * (q * (a_lo - q) * ((1 - a_hi) / a_hi)) ≤ 0 := by
-            have hq_neg : q * (a_lo - q) * ((1 - a_hi) / a_hi) ≤ 0 :=
+        · have h_1 : (1 - (0.59019 : ℝ)) *
+              (q * ((0.17240 : ℝ) - q) * ((1 - (0.17242 : ℝ)) / (0.17242 : ℝ))) ≤ 0 := by
+            have hq_neg :
+                q * ((0.17240 : ℝ) - q) * ((1 - (0.17242 : ℝ)) / (0.17242 : ℝ)) ≤ 0 :=
               mul_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hq0 h_neg) hfrac_nn
             nlinarith only [hq_neg]
           have h_2 : 0 ≤ (1 - R) * (q * (p.a - q) * ((1 - p.a) / p.a)) := by
@@ -1051,9 +1050,11 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
           linarith only [h_1, h_2]
       have h_rew1 : q * (p.a - q) * (1 - p.a) / p.a = q * (p.a - q) * ((1 - p.a) / p.a) := by
         ring
-      have h_rew2 : q * (1 - q) - (1 - (0.59019 : ℝ)) * (q * (a_lo - q) * ((1 - a_hi) / a_hi)) =
-          q * (1 - (1 - (0.59019 : ℝ)) * a_lo * (1 - a_hi) / a_hi) +
-          q ^ 2 * ((1 - (0.59019 : ℝ)) * (1 - a_hi) / a_hi - 1) := by
+      have h_rew2 :
+          q * (1 - q) - (1 - (0.59019 : ℝ)) *
+            (q * ((0.17240 : ℝ) - q) * ((1 - (0.17242 : ℝ)) / (0.17242 : ℝ))) =
+          q * (1 - (1 - (0.59019 : ℝ)) * (0.17240 : ℝ) * (1 - (0.17242 : ℝ)) / (0.17242 : ℝ)) +
+          q ^ 2 * ((1 - (0.59019 : ℝ)) * (1 - (0.17242 : ℝ)) / (0.17242 : ℝ) - 1) := by
         ring
       rw [h_rew1]
       linarith only [hterm1, h_rew2]
@@ -1082,8 +1083,8 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       nlinarith only [hv_hi, hR_tight_hi, hv_nn, hR_pos]
     have hrhs_bound : v * R * (R * (q * (1 - q)) + (1 - R) * W) ≤
         ((0.10994 : ℝ) * (0.59019 : ℝ)) *
-          (q * (1 - (1 - (0.59019 : ℝ)) * a_lo * (1 - a_hi) / a_hi) +
-           q ^ 2 * ((1 - (0.59019 : ℝ)) * (1 - a_hi) / a_hi - 1)) := by
+          (q * (1 - (1 - (0.59019 : ℝ)) * (0.17240 : ℝ) * (1 - (0.17242 : ℝ)) / (0.17242 : ℝ)) +
+           q ^ 2 * ((1 - (0.59019 : ℝ)) * (1 - (0.17242 : ℝ)) / (0.17242 : ℝ) - 1)) := by
       nlinarith only [hvR_hi, hmix_bound, hmix_nn]
     have hlhs_bound : ((0.03701 : ℝ) + (0.34306 : ℝ) * q) ^ 2 ≤
         (U0_val p + (H_val p - theta p) * q) ^ 2 := by
@@ -1099,8 +1100,8 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       rw [div_le_one (by dsimp [L]; norm_num)]
       exact hq_hi
     have hqt : q = L * t := by dsimp [t, L]; ring
-    set c_a : ℝ := 1 - (1 - (0.59019 : ℝ)) * a_lo * (1 - a_hi) / a_hi
-    set c_b2 : ℝ := (1 - (0.59019 : ℝ)) * (1 - a_hi) / a_hi - 1
+    set c_a : ℝ := 1 - (1 - (0.59019 : ℝ)) * (0.17240 : ℝ) * (1 - (0.17242 : ℝ)) / (0.17242 : ℝ)
+    set c_b2 : ℝ := (1 - (0.59019 : ℝ)) * (1 - (0.17242 : ℝ)) / (0.17242 : ℝ) - 1
     set B0 : ℝ := (0.03701 : ℝ) ^ 2
     set B1 : ℝ := 2 * ((0.03701 : ℝ) ^ 2 +
       (2 * (0.03701 : ℝ) * (0.34306 : ℝ) - (0.10994 : ℝ) * (0.59019 : ℝ) * c_a) * L / 2)
@@ -1116,8 +1117,8 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
         dsimp [B0, B1, B2]
         ring
       have hb0 : 0 < B0 := by dsimp [B0]; norm_num
-      have hb1 : 0 < B1 := by dsimp [B1, c_a, a_lo, a_hi, L]; norm_num
-      have hb2 : 0 < B2 := by dsimp [B2, c_a, c_b2, a_lo, a_hi, L]; norm_num
+      have hb1 : 0 < B1 := by dsimp [B1, c_a, L]; norm_num
+      have hb2 : 0 < B2 := by dsimp [B2, c_a, c_b2, L]; norm_num
       have h1t : 0 ≤ 1 - t := by linarith only [ht1]
       have hsq_pos : 0 < (1 - t) ^ 2 + t ^ 2 := by
         rcases le_total t (1 / 2) with h_half | h_half
@@ -1200,7 +1201,7 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
             4 * ((322 : ℝ) / 1000) * (0.3796 : ℝ) := by norm_num
         have h2 : 4 * ((322 : ℝ) / 1000) * (0.3796 : ℝ) < 4 * Ap * bp' := by
           dsimp [Ap]; nlinarith only [hbp'_lo]
-        linarith only [h1, h_num, h2]
+        exact lt_trans h1 (lt_trans h_num h2)
       have h_at_t : M ^ 2 * R * (P_plus - theta p) < 4 * Ap * (bp' + (Ap - M) * theta p) := by
         have hPpt_hi : P_plus - theta p < 1 - 2 * (0.12568 : ℝ) := by
           dsimp [P_plus]; linarith only [ht_lo]
@@ -1222,7 +1223,7 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
                 ((0.3796 : ℝ) + ((322 : ℝ) / 1000 - (0.93763 : ℝ)) * (0.12574 : ℝ)) <
               4 * Ap * (bp' + (Ap - M) * theta p) := by
           dsimp [Ap]; nlinarith only [h_rhs_lo]
-        linarith only [h1, h_num, h2]
+        exact lt_trans h1 (lt_trans h_num h2)
       have he_wt : ∃ lam : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ e' = lam * theta p := by
         refine ⟨e' / theta p, div_nonneg he0 (by linarith only [ht_lo]), ?_, ?_⟩
         · rw [div_le_one (by linarith only [ht_lo])]; exact het

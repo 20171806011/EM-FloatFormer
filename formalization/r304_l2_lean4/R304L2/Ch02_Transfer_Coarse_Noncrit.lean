@@ -1582,7 +1582,7 @@ theorem r3_unconditional_noncritical_sandwich (p : DualBankParams) (gamma : ℝ)
         have hH0_half_inv : H0 ≤ (1 / 2 : ℝ) * eps⁻¹ := by
           have hid_H0 : Real.sqrt eps * eps⁻¹ = H0 := by
             have h_sq_inv : eps⁻¹ = (Real.sqrt eps)⁻¹ * (Real.sqrt eps)⁻¹ := by
-              rw [← Real.mul_self_sqrt heps_pos.le, mul_inv]
+              conv_lhs => rw [← Real.mul_self_sqrt heps_pos.le, mul_inv]
             dsimp [H0]
             rw [h_sq_inv, ← mul_assoc, mul_inv_cancel₀ hse_pos.ne', one_mul, one_div]
           rw [← hid_H0]

@@ -55,10 +55,10 @@ theorem t96_t97_static_variational_edge_balance
     (p_x w_x p_y w_y pi_x pi_y r t s_pow : ℝ)
     (hpx : 0 < p_x) (hwx : 0 < w_x) (hpy : 0 < p_y) (hwy : 0 < w_y)
     (hpix : 0 < pi_x) (hpiy : 0 < pi_y)
-    (ht : 0 < t) (hs : 0 < s_pow)
+    (_ht : 0 < t) (hs : 0 < s_pow)
     (hr_eq : r = p_y * w_y * pi_x / (p_x * w_x * pi_y))
     (hr_pow : t = r * s_pow)
-    (c_nu l_abs : ℝ) (hc_nu : 0 ≤ c_nu) (hl : 0 ≤ l_abs)
+    (c_nu l_abs : ℝ) (_hc_nu : 0 ≤ c_nu) (_hl : 0 ≤ l_abs)
     (hpow_gap_x : c_nu * l_abs * |t - 1| ≤ |1 - s_pow⁻¹|)
     (hpow_gap_y : c_nu * l_abs * |t⁻¹ - 1| ≤ |1 - s_pow|) :
     (p_x * w_x * pi_y * (t - 1) + p_y * w_y * pi_x * (t⁻¹ - 1) =
@@ -515,11 +515,15 @@ theorem iq7_antisymmetric_inverse_operator (p : ℝ) (hp : p ≠ 1 / 2) (F : Boo
     intro h0
     apply hp
     linarith only [h0]
+  have hbeta' : 1 - p * 2 ≠ 0 := by
+    intro h0
+    apply hp
+    linarith only [h0]
   intro z
   cases z <;>
   · simp only [Bool.not_false, Bool.not_true]
     refine ⟨?_, ?_⟩
-    · field_simp [hbeta]
+    · field_simp [hbeta']
       rw [hanti]
       ring
     · field_simp [hbeta]
@@ -894,7 +898,7 @@ theorem iw_binary_score_identity (l_b z_b : Bool) (p : ℝ) (hp0 : 0 ≤ p) (hp1
   cases l_b <;> cases z_b
   · rw [hft, hff, abs_of_nonpos (by linarith only [hp0])]; ring
   · rw [hft, htf, htt, abs_of_nonpos (by linarith only [hp0])]; ring
-  · rw [htt, hft, abs_of_nonneg (by linarith only [hp1])]; ring
+  · rw [htt, hft, abs_of_nonneg (by linarith only [hp1])]
   · rw [htt, abs_of_nonneg (by linarith only [hp1])]
 
 /-- `(IW1–IW11)` Half-score converse weight normalization, `(IW9)` full-calibration upper bound
