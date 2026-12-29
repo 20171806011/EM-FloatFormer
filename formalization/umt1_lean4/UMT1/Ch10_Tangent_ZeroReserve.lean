@@ -1550,7 +1550,7 @@ private lemma qc4a_ratio_and_dual
     (β t z lam m A' d e : ℝ)
     (hβ0 : 0 < β) (ht0 : 0 < t) (ht_ub : t ≤ 2 * β / 3)
     (hz_lo : 11 * β / 10 < z) (hzt_13 : 13 * β / 30 ≤ z - t)
-    (hD_lo : 7 * β / 5 < qcDStar β t z) (hD_hi : qcDStar β t z ≤ 2 * β)
+    (hD_lo : 7 * β / 5 < qcDStar β t z) (_hD_hi : qcDStar β t z ≤ 2 * β)
     (hTan : (z - t) * phiCapDeriv z = phiCap z)
     (he_pos : 0 < e) (he_ub : e ≤ 1 / 64)
     (hd_pos : 0 < d) (hd_eq : d = e ^ 2 * β ^ 2)
@@ -2120,7 +2120,7 @@ theorem qc3b_sqrt_s_contact_bound
     {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
     (Ac : Ω → Bool) (m : Ω → ℝ) (hm : ∀ ω, m ω ∈ Set.Icc (0 : ℝ) 1)
     (β t z w x u lam : ℝ)
-    (hβ0 : 0 < β) (hβ1 : β < 1) (_ht0 : 0 ≤ t) (_htβ : t < β) (hβz : β < z) (hz1 : z ≤ 1)
+    (hβ0 : 0 < β) (hβ1 : β < 1) (_ht0 : 0 ≤ t) (_htβ : t < β) (hβz : β < z) (_hz1 : z ≤ 1)
     (hx_eq : x = t + w * (z - t)) (hu_eq : u = β ^ 2 + w * (z ^ 2 - β ^ 2)) :
     let v : ℝ := ∑ ω : Ω with Ac ω = false, dist.prob ω
     let E_2 : ℝ := ∑ ω, dist.prob ω * (m ω - if Ac ω = false then z else 0) ^ 2

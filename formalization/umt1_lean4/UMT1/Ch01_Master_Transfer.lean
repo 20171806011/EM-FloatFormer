@@ -740,7 +740,7 @@ private theorem exists_nontrivial_linear_comb :
                 rw [hs]
                 have hnot : ¬ ((⟨k.1 + 1, by omega⟩ : Fin (m' + 1)).1 < i0.1) := by dsimp; omega
                 rw [dite_eq_right hnot]
-                apply Fin.ext; dsimp; omega
+                apply Fin.ext; dsimp
             let c : Fin (m' + 1) → ℝ := fun i =>
               if i = i0 then - ∑ k : Fin m', c' k * (v (i0.succAbove k) 0 / v i0 0)
               else c' (idxInv i)
@@ -843,8 +843,7 @@ private lemma log_five_bounds :
   have hl5 : Real.log 5 = 2 * Real.log 2 + Real.log (5 / 4) := by
     have h4 : (5 : ℝ) = 2 ^ 2 * (5 / 4) := by norm_num
     rw [h4, Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
-    push_cast
-    ring
+    norm_num
   rw [hl5]
   constructor <;> linarith [h.1, h.2]
 
@@ -1797,8 +1796,7 @@ theorem m3_hard_row_cover_product_rate {X Q A : Type*}
             dsimp [w]
             have hmemF : (eF.symm d).1 ∈ F := (eF.symm d).2
             by_cases hmem : x ∈ (eF.symm d).1
-            · rw [ite_eq_left hmem, ite_eq_left hmem]
-              simp only [hmemF, ↓reduceDIte, eF.apply_symm_apply d, one_mul]
+            · rw [ite_eq_left hmem, ite_eq_left hmem, dite_eq_left hmemF, eF.apply_symm_apply d, one_mul]
             · rw [ite_eq_right hmem, ite_eq_right hmem, zero_mul]
           have hsymm : (eX.symm (eX ⟨x, hx⟩)).1 = x := by
             have := eX.symm_apply_apply ⟨x, hx⟩
@@ -1840,8 +1838,7 @@ theorem m3_hard_row_cover_product_rate {X Q A : Type*}
           rw [heqS]
           have hmemX : (eX.symm i).1 ∈ Xall := (eX.symm i).2
           by_cases hmem : (eX.symm i).1 ∈ S
-          · rw [ite_eq_left hmem, ite_eq_left hmem]
-            simp only [hmemX, ↓reduceDIte, eX.apply_symm_apply i, mul_one]
+          · rw [ite_eq_left hmem, ite_eq_left hmem, dite_eq_left hmemX, eX.apply_symm_apply i, mul_one]
           · rw [ite_eq_right hmem, ite_eq_right hmem, mul_zero]
         linarith
       · have hsum_X : ∑ x ∈ Xall, y x = ∑ i : Fin Xall.card, b i * I_vec i := by
@@ -3209,7 +3206,9 @@ private lemma bayesSplit_reduce_m_plus_one {T J : Type*} [Fintype T] [Fintype J]
                     have hv_t : ∀ i, v i ⟨(eT t).1, Nat.lt_succ_of_lt (eT t).2⟩ =
                         (bs.post (eS.symm i).1).prob t := fun i => by
                       dsimp [v]
-                      simp only [(eT t).2, ↓reduceDIte, Fin.eta, eT.symm_apply_apply]
+                      split_ifs with hlt
+                      · simp only [Fin.eta, eT.symm_apply_apply]
+                      · exact absurd (eT t).2 hlt
                     simp_rw [hv_t] at hcoord
                     exact hcoord
           let objSum := ∑ i : Fin S.card, cRaw i * obj (eS.symm i).1
@@ -3342,7 +3341,9 @@ private lemma bayesSplit_reduce_m_plus_one {T J : Type*} [Fintype T] [Fintype J]
               have hv_t : ∀ i, v i ⟨(eT t).1, Nat.lt_succ_of_lt (eT t).2⟩ =
                   (bs.post (eS.symm i).1).prob t := fun i => by
                 dsimp [v]
-                simp only [(eT t).2, ↓reduceDIte, Fin.eta, eT.symm_apply_apply]
+                split_ifs with hlt
+                · simp only [Fin.eta, eT.symm_apply_apply]
+                · exact absurd (eT t).2 hlt
               simp_rw [hv_t] at hcoord
               rw [hcoord, mul_zero]
             rw [hw_prior t, hc_t, mul_zero, add_zero] at h
@@ -4141,7 +4142,7 @@ theorem dr1a_output_count_m_plus_1_sharp (m : ℕ) (hm : 2 ≤ m) :
         have hpart : (Finset.univ : Finset (Fin (m + 1))) =
             {⟨0, by omega⟩, ⟨1, by omega⟩} ∪ (Finset.univ : Finset (Fin (m + 1))).filter (fun j => 2 ≤ j.1) := by
           ext j; simp only [Finset.mem_univ, Finset.mem_union, Finset.mem_insert,
-            Finset.mem_singleton, Finset.mem_filter, true_and, Fin.ext_iff]; dsimp; omega
+            Finset.mem_singleton, Finset.mem_filter, true_and, Fin.ext_iff]; omega
         have hdisj : Disjoint ({⟨0, by omega⟩, ⟨1, by omega⟩} : Finset (Fin (m + 1)))
             ((Finset.univ : Finset (Fin (m + 1))).filter (fun j => 2 ≤ j.1)) := by
           rw [Finset.disjoint_left]; intro j hj1 hj2
@@ -5147,7 +5148,7 @@ theorem dr2_margin_cell_and_dependence_cuts {T A : Type*} [Fintype T] [Fintype A
                 rw [hneg1, hl1, hl2, hpZ_eq]; ring
             simp_rw [htz_eq, hz_eq]
             unfold shannonEntropy
-            simp_rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_neg_distrib]
+            simp_rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
             ring
           have hjensen : ∑ z : Z, (-pZC z * Real.log (pZC z / pZA z) - pZRA z * Real.log (pZRA z / pZA z)) ≤
               binEnt v := by
@@ -6618,7 +6619,6 @@ theorem dr5_multiclass_refusal_frontier (m : ℕ) (hm : 2 ≤ m)
         refine Finset.sum_congr rfl (fun j0 _ => ?_)
         rw [Finset.mul_sum]
         conv_rhs => rw [mul_assoc, Finset.sum_mul, Finset.mul_sum]
-        refine Finset.sum_congr rfl (fun j1 _ => by ring)
       linarith
     have haFinal_le1 : aFinal ≤ 1 := by
       dsimp [aFinal]
@@ -6788,7 +6788,7 @@ theorem dr6_binary_local_refusal_region (p s c : ℝ)
           (Finset.univ : Finset J).filter (fun j => ans j = false) := by
         ext j; simp [Bool.not_eq_true]
       rw [heq] at hp
-      exact hp.symm
+      exact hp
     have h1_lo : (w / c) * binEnt c ≤ ∑ j : J with ans j = true, wt.prob j * binEnt (eJ j) := by
       have hid : (w / c) * binEnt c = ∑ j : J with ans j = true, wt.prob j * ((eJ j / c) * binEnt c) := by
         dsimp [w]
@@ -6890,7 +6890,7 @@ theorem dr6_binary_local_refusal_region (p s c : ℝ)
           (Finset.univ : Finset J).filter (fun j => ans j = false) := by
         ext j; simp [Bool.not_eq_true]
       rw [heq] at hp
-      exact hp.symm
+      exact hp
     have h1_hi : ∑ j : J with ans j = true, wt.prob j * binEnt (eJ j) ≤
         if 0 < a then a * binEnt (w / a) else 0 := by
       by_cases ha_pos : 0 < a
