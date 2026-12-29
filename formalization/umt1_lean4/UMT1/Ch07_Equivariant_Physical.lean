@@ -80,10 +80,9 @@ theorem eq1_noisy_quotient_simulation_and_transfer
     ⟨hκ_pos, hκ_le⟩, ?_, ?_, ?_, ?_⟩
   · ring
   · intro hle
-    exact add_le_add_left (mul_le_mul_of_nonneg_left hle hκ_pos.le) β
+    linarith [mul_le_mul_of_nonneg_left hle hκ_pos.le]
   · ring
-  · dsimp only
-    set κ := 1 - 2 * β
+  · set κ := 1 - 2 * β
     have h1l : 0 < 1 - l := by linarith
     have hl_var : 0 < l * (1 - l) := mul_pos hl0 h1l
     have hp_var_ge : l * (1 - l) ≤ p * (1 - p) := by
@@ -182,15 +181,15 @@ lemma revInfoCoeff_le_one {α : ℝ} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) :
     · exfalso; exact absurd hα_pos (not_lt.mpr hle)
     · rw [max_le_iff]
       refine ⟨hα1, ?_⟩
-    have hgt : 1 < 2 / α := by
-      rw [one_lt_div hα_pos]
-      linarith
-    have hlog_pos : 0 < Real.log (2 / α) := Real.log_pos hgt
-    rw [div_le_one hlog_pos]
-    have h2 : (2 : ℝ) ≤ 2 / α := by
-      rw [le_div_iff₀ hα_pos]
-      nlinarith
-    exact Real.log_le_log (by norm_num) h2
+      have hgt : 1 < 2 / α := by
+        rw [one_lt_div hα_pos]
+        linarith
+      have hlog_pos : 0 < Real.log (2 / α) := Real.log_pos hgt
+      rw [div_le_one hlog_pos]
+      have h2 : (2 : ℝ) ≤ 2 / α := by
+        rw [le_div_iff₀ hα_pos]
+        nlinarith
+      exact Real.log_le_log (by norm_num) h2
 
 /-- **EQ3 (`eq3_reverse_info_contraction_tensorization`)**:
 Reverse information contraction constant `c(α) = max(α, log 2 / log(2/α))`:
@@ -217,11 +216,11 @@ theorem eq3_reverse_info_contraction_tensorization
     · exfalso; exact absurd hα_pos (not_lt.mpr hle)
     · rw [max_eq_left]
       have hlog_pos : 0 < Real.log (2 / α) := by
-      apply Real.log_pos
-      rw [one_lt_div hα_pos]
-      linarith
-    rw [div_le_iff₀ hlog_pos]
-    exact alpha_mul_log_two_div_ge_log_two hge hα1
+        apply Real.log_pos
+        rw [one_lt_div hα_pos]
+        linarith
+      rw [div_le_iff₀ hlog_pos]
+      exact alpha_mul_log_two_div_ge_log_two hge hα1
   · have h1 : Real.exp t = (Real.exp (t / 2)) ^ 2 := by
       rw [← Real.exp_nat_mul]
       congr 1
@@ -274,11 +273,11 @@ theorem eq4_raw_bank_redundancy
     · exfalso; exact absurd hα_pos (not_lt.mpr hle)
     · rw [max_eq_left]
       have hlog_pos : 0 < Real.log (2 / (1 - 2 * β)) := by
-      apply Real.log_pos
-      rw [one_lt_div hα_pos]
-      linarith
-    rw [div_le_iff₀ hlog_pos]
-    exact alpha_mul_log_two_div_ge_log_two h12 (by linarith)
+        apply Real.log_pos
+        rw [one_lt_div hα_pos]
+        linarith
+      rw [div_le_iff₀ hlog_pos]
+      exact alpha_mul_log_two_div_ge_log_two h12 (by linarith)
   have hKL0 : 0 ≤ binKL D0 a := binKL_ge_two_sq_of_mem_Icc hD0.1 hD0.2 ha0 ha1 |>.trans' (by positivity)
   have hKLn : 0 ≤ binKL Dn b := binKL_ge_two_sq_of_mem_Icc hDn.1 hDn.2 hb0 hb1 |>.trans' (by positivity)
   have htan0 : binEnt D0 ≤ binEnt a + binEntDeriv a * (D0 - a) := by
@@ -287,13 +286,13 @@ theorem eq4_raw_bank_redundancy
       have h1a : 0 < 1 - a := sub_pos.mpr ha1
       have ht1 : D0 * Real.log (D0 / a) = D0 * Real.log D0 - D0 * Real.log a := by
         rcases eq_or_lt_of_le hD0.1 with h0 | hpos
-        · simp [h0]
+        · rw [← h0]; ring
         · rw [Real.log_div hpos.ne' ha0.ne']; ring
       have ht2 : (1 - D0) * Real.log ((1 - D0) / (1 - a)) =
           (1 - D0) * Real.log (1 - D0) - (1 - D0) * Real.log (1 - a) := by
         rcases eq_or_lt_of_le (sub_nonneg.mpr hD0.2) with h0 | hpos
         · have h1 : D0 = 1 := by linarith
-          simp [h1]
+          rw [h1]; ring
         · rw [Real.log_div hpos.ne' h1a.ne']; ring
       rw [ht1, ht2]; ring
     have haf := binCrossEnt_affine D0 a ha0 ha1
@@ -304,7 +303,7 @@ theorem eq4_raw_bank_redundancy
       have h1b : 0 < 1 - b := sub_pos.mpr hb1
       have ht1 : Dn * Real.log (Dn / b) = Dn * Real.log Dn - Dn * Real.log b := by
         rcases eq_or_lt_of_le hDn.1 with h0 | hpos
-        · simp [h0]
+        · rw [← h0]; ring
         · rw [Real.log_div hpos.ne' hb0.ne']; ring
       have ht2 : (1 - Dn) * Real.log ((1 - Dn) / (1 - b)) =
           (1 - Dn) * Real.log (1 - Dn) - (1 - Dn) * Real.log (1 - b) := by
@@ -365,7 +364,7 @@ satisfy the zero-read (`a`), full-read (`b`), and bounded-depth constraints simu
 theorem eq4b_finite_length_raw_cut
     (a b ε u β : ℝ)
     (_ha : 0 < a) (hb : 0 < b) (hba : b ≤ a)
-    (_hε : 0 ≤ ε) (_hu : 0 ≤ u) (hβ0 : 0 ≤ β)
+    (_hε : 0 ≤ ε) (hε4 : ε ≤ 4) (_hu : 0 ≤ u) (hβ0 : 0 ≤ β)
     (hβ_cond : β ≤ b * (ε + u) / 8) :
     (ε ≥ u →
       let lam := β / b
@@ -381,7 +380,7 @@ theorem eq4b_finite_length_raw_cut
   constructor
   · intro hge
     dsimp only
-    have hβ_le : β ≤ b * ε / 4 := by linarith
+    have hβ_le : β ≤ b * ε / 4 := by nlinarith
     have hlam0 : 0 ≤ β / b := div_nonneg hβ0 hb.le
     have hlam1 : β / b ≤ 1 := (div_le_one hb).mpr (by nlinarith)
     have hid : β + (1 - β / b) * b = b := by field_simp [hb.ne']; ring
@@ -420,7 +419,7 @@ theorem eq4c_clean_plus_beta_upper
     (hhi_beta : g_raw ≤ g_clean + β) :
     max g_clean ((1 - c) * Real.log 2 / Λ) ≤ g_raw ∧ g_raw ≤ g_clean + β := by
   refine ⟨max_le hlo_clean ?_, hhi_beta⟩
-  exact (div_le_iff₀ hΛ).mpr hlo_c
+  exact (div_le_iff₀ hΛ).mpr (by linarith [hlo_c])
 
 end QuotientAndRaw
 
@@ -436,7 +435,7 @@ require `J * M^d ≤ N`. -/
 theorem eq5_circle_finite_label_rigidity
     {G L : Type*} [Group G] [Fintype L]
     (actL : G →* Equiv.Perm L)
-    (hdiv : ∀ g : G, ∃ h : G, h ^ (Fintype.card L)! = g)
+    (hdiv : ∀ g : G, ∃ h : G, h ^ Nat.factorial (Fintype.card L) = g)
     (J M d N : ℕ) (hinj : J * M ^ d ≤ N) :
     (∀ g : G, actL g = 1) ∧
     (∀ g : G, ∀ lbl : L, actL g lbl = lbl) ∧
@@ -484,7 +483,7 @@ theorem eq7_harmonic_visibility_subgroup
     (M : ℕ) (hM : 2 ≤ M)
     {Idx : Type*} [Fintype Idx] (π_q u u_hat : Idx → ℝ)
     (hπ : ∀ j, 0 ≤ π_q j)
-    {Rows : Type*} [Fintype Rows] [Nonempty Rows] (a : Rows → Idx → ℝ)
+    {Rows : Type*} (a : Rows → Idx → ℝ)
     (ha_bd : ∀ k j, |a k j| ≤ 1) :
     ((∀ u_arg : ℝ, u_arg - (h : ℝ) * x_j ∈ harmonicLattice gens → χ u_arg = 0) ↔
       (∀ l ∈ harmonicLattice gens, χ ((h : ℝ) * x_j + l) = 0)) ∧
@@ -539,7 +538,8 @@ theorem eq8_private_phase_cache_rates
   · intro k
     have hexp_le : Real.exp (lam * ∑ j : Fin m, score k j) ≤
         ∑ k' : Fin N, Real.exp (lam * ∑ j : Fin m, score k' j) :=
-      Finset.single_le_sum (fun k' _ => (Real.exp_pos _).le) (Finset.mem_univ k)
+      Finset.single_le_sum (f := fun k' : Fin N => Real.exp (lam * ∑ j : Fin m, score k' j))
+        (fun k' _ => (Real.exp_pos _).le) (Finset.mem_univ k)
     have hprod_pos : 0 < (N : ℝ) * ∏ j : Fin m, Z j :=
       mul_pos (Nat.cast_pos.mpr hN) (Finset.prod_pos (fun j _ => hZ_pos j))
     have hcomb : Real.exp (lam * ∑ j : Fin m, score k j) ≤ (N : ℝ) * ∏ j : Fin m, Z j :=
@@ -551,7 +551,7 @@ theorem eq8_private_phase_cache_rates
     rw [one_div, inv_mul_eq_div, div_le_div_iff₀ hm_pos (mul_pos hm_pos hlam)]
     nlinarith
   · have hconc : ConcaveOn ℝ (Set.Icc (0 : ℝ) Real.pi) Real.sin :=
-      Real.strictConcaveOn_sin_Icc.concaveOn
+      (Real.strictConcaveOn_sin_Icc).concaveOn
     let w : Fin N → ℝ := fun _ => 1 / (N : ℝ)
     have hw0 : ∀ k ∈ (Finset.univ : Finset (Fin N)), 0 ≤ w k := fun _ _ => by positivity
     have hw1 : ∑ k ∈ (Finset.univ : Finset (Fin N)), w k = 1 := by
@@ -562,8 +562,16 @@ theorem eq8_private_phase_cache_rates
     have hj := jensen_finset_concave hconc Finset.univ w (fun k => gaps k / 2) hw0 hw1 hx
     have havg : ∑ k : Fin N, w k * (gaps k / 2) = Real.pi / (N : ℝ) := by
       dsimp [w]
-      simp_rw [one_div, mul_comm ((N : ℝ)⁻¹) _, ← mul_assoc, ← Finset.sum_mul, ← Finset.sum_div, hg_sum]
-      field_simp [(Nat.cast_pos.mpr hN).ne']
+      calc
+        ∑ k : Fin N, 1 / (N : ℝ) * (gaps k / 2)
+            = (1 / (2 * (N : ℝ))) * ∑ k : Fin N, gaps k := by
+              rw [Finset.mul_sum]
+              refine Finset.sum_congr rfl (fun k _ => by ring)
+        _ = (1 / (2 * (N : ℝ))) * (2 * Real.pi) := by rw [hg_sum]
+        _ = Real.pi / (N : ℝ) := by
+              have hN_ne : (N : ℝ) ≠ 0 := (Nat.cast_pos.mpr hN).ne'
+              field_simp [hN_ne]
+              ring
     rw [havg] at hj
     have hsum_sin : ∑ k : Fin N, 2 * Real.sin (gaps k / 2) =
         2 * (N : ℝ) * ∑ k : Fin N, w k * Real.sin (gaps k / 2) := by
@@ -589,7 +597,7 @@ theorem eq8u_uniform_circle_comparison
       (3 + 2 * Real.sqrt (Γ * (1 + Γ)) + 2 * Real.sqrt (γ * (1 + γ)) + 2 * γ) := by
   linarith
 
-end QuotientAndRaw
+end RigidityAndHarmonic
 
 /-! ## Section 3: Three-Time CFO Harmonics, Hellinger Affinity & Exponential Window (`EQ9`–`EQ10a`) -/
 
@@ -615,7 +623,7 @@ theorem eq9_three_time_cfo_harmonic_equivalence
       have himp : ∀ b : ℕ, 0 < b → ∀ a : ℕ, a ^ 2 ≠ 2 * b ^ 2 := by
         intro b
         induction b using Nat.strong_induction_on with
-        | h b ih =>
+        | ind b ih =>
           intro hb_pos a ha
           have ha_even : a % 2 = 0 := by
             by_contra hodd
@@ -681,11 +689,12 @@ theorem eq9a_harmonic_power_series_bound (k : ℕ) (v_k : ℝ) (hv : 0 ≤ v_k)
   have hM_pos : 0 < M_k := by
     have h0_mem : 0 ∈ Finset.range (k + 1) := Finset.mem_range.mpr (Nat.succ_pos k)
     have h0_le : (1 : ℝ) ≤ ∑ j ∈ Finset.range (k + 1), ((k.choose j : ℝ) / (j.factorial : ℝ)) := by
-      have hterm : (k.choose 0 : ℝ) / (Nat.factorial 0 : ℝ) = 1 := by simp
+      have hterm : (k.choose 0 : ℝ) / ((Nat.factorial 0 : ℕ) : ℝ) = 1 := by simp
       rw [← hterm]
-      exact Finset.single_le_sum (fun j _ => by positivity) h0_mem
+      exact Finset.single_le_sum (f := fun j => (k.choose j : ℝ) / (j.factorial : ℝ))
+        (fun j _ => by positivity) h0_mem
     have hk_pos : (0 : ℝ) < (k.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos k
-    exact mul_pos hk_pos h0_le
+    exact mul_pos hk_pos (lt_of_lt_of_le zero_lt_one h0_le)
   refine ⟨hM_le, ?_⟩
   have h1 : 1 / M_k ≤ v_k := (div_le_iff₀ hM_pos).mpr (by linarith)
   have h2 : 1 / ((2 : ℝ) ^ k * (k.factorial : ℝ)) ≤ 1 / M_k :=
@@ -720,7 +729,7 @@ theorem eq9b_alias_blindness_below_scale
           refine Finset.sum_le_sum (fun j hj => ?_)
           have hj_lt : (j : ℝ) ≤ (l : ℝ) := by
             exact_mod_cast (Finset.mem_range.mp hj).le
-          exact (h_ind j).trans (add_le_add_left (mul_le_mul_of_nonneg_right hj_lt hη) _)
+          linarith [h_ind j, mul_le_mul_of_nonneg_right hj_lt hη]
     _ = (l : ℝ) * geom_sum_norm + (l : ℝ) * (l : ℝ) * η := by
           rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
           ring
@@ -738,7 +747,7 @@ theorem eq9c_alignment_strict_deficit
       2 * (Real.sin (h / 2)) ^ 2 * z * (1 - z)) := by
   constructor
   · have h_one : 1 - c * v_M / M ^ 2 ≤ Real.exp (-(c * v_M / M ^ 2)) := by
-      simpa [sub_eq_add_neg] using Real.add_one_le_exp (-(c * v_M / M ^ 2))
+      linarith [Real.add_one_le_exp (-(c * v_M / M ^ 2))]
     have hpow := pow_le_pow_left₀ (by linarith) h_one m
     rw [← Real.exp_nat_mul] at hpow
     convert hpow using 2
@@ -767,7 +776,7 @@ theorem eq9c_alignment_strict_deficit
     set s := 4 * z * (1 - z) * (Real.sin (h / 2)) ^ 2
     have hs0 : 0 ≤ s := by positivity
     have hs1 : s ≤ 1 := by
-      have hzz : 4 * z * (1 - z) ≤ 1 := by nlinarith
+      have hzz : 4 * z * (1 - z) ≤ 1 := by nlinarith [sq_nonneg (2 * z - 1)]
       have hsin : (Real.sin (h / 2)) ^ 2 ≤ 1 := Real.sin_sq_le_one (h / 2)
       nlinarith
     -- For s ∈ [0, 1], √(1 - s) ≤ 1 - s / 2 since (1 - s / 2)^2 = 1 - s + s^2 / 4 ≥ 1 - s
@@ -796,7 +805,7 @@ theorem eq10_gaussian_hellinger_affinity
         linarith
       exact le_of_mul_le_mul_left h1 hpos
   · have h_one : 1 - H_sq / 2 ≤ Real.exp (-(H_sq / 2)) := by
-      simpa [sub_eq_add_neg] using Real.add_one_le_exp (-(H_sq / 2))
+      linarith [Real.add_one_le_exp (-(H_sq / 2))]
     have hpow := pow_le_pow_left₀ (by linarith) h_one m
     rw [← Real.exp_nat_mul] at hpow
     convert hpow using 2
@@ -836,7 +845,7 @@ Fresh independent frame posterior loss `ψ_G(x) = E ψ(|x| V)` using `clippedQua
 radial projection onto the disk `|v| ≤ λ` uniquely minimizes `1 - 2 m r + r^2` over `0 ≤ r ≤ λ`,
 attaining `clippedQuadLoss lam m`. -/
 theorem gx1_fresh_frame_posterior_loss (lam m r : ℝ)
-    (hlam0 : 0 ≤ lam) (_hlam1 : lam ≤ 1) (hm0 : 0 ≤ m) (hr0 : 0 ≤ r) (hr_le : r ≤ lam) :
+    (hlam0 : 0 ≤ lam) (_hlam1 : lam ≤ 1) (hm0 : 0 ≤ m) (_hr0 : 0 ≤ r) (hr_le : r ≤ lam) :
     let r_opt := min m lam
     (0 ≤ r_opt ∧ r_opt ≤ lam) ∧
     (1 - 2 * m * r_opt + r_opt ^ 2 = clippedQuadLoss lam m) ∧
@@ -896,26 +905,27 @@ theorem gx1a_effective_edit_tolerance (lam x V Δ_g T : ℝ)
       · rw [max_eq_left (sub_nonpos.mpr hxV_le_lam), max_eq_right (sub_nonneg.mpr hlam_le_x)]
         have heq : (1 - (|x| * V) ^ 2 + 0 ^ 2) - (1 - x ^ 2 + (|x| - lam) ^ 2) =
             2 * lam * |x| - lam ^ 2 - x ^ 2 * V ^ 2 := by
-          rw [mul_pow, hx_sq]; ring
+          rw [mul_pow]; ring_nf; rw [hx_sq]; ring
         rw [heq]
         constructor
-        · -- need lam * x^2 * (1 - V^2) <= 2*lam*|x| - lam^2 - x^2 * V^2
-          -- Wait: since |x| <= 1, x^2 <= |x|, and (|x| - lam)^2 >= 0!
-          -- Specifically: 2*lam*|x| - lam^2 - lam*x^2 = lam * (2*|x| - lam - x^2)
-          --   >= lam * (|x| - x^2) >= 0 (using lam <= |x| and |x| <= 1)!
-          -- Wait: also (1 - lam) * x^2 * V^2 >= 0!
-          have h_aux : 0 ≤ lam * (|x| - x ^ 2) + lam * (|x| - lam) + (1 - lam) * x ^ 2 * V ^ 2 := by
-            have h1 : x ^ 2 ≤ |x| := by
-              rw [← hx_sq]; nlinarith [abs_nonneg x]
-            positivity
-          linarith
-        · -- need 2*lam*|x| - lam^2 - x^2 * V^2 <= x^2 * (1 - V^2) = x^2 - x^2 * V^2
-          -- i.e. 0 <= (|x| - lam)^2!
-          have : 0 ≤ (|x| - lam) ^ 2 := sq_nonneg _
+        · have hx2V2_le : x ^ 2 * V ^ 2 ≤ lam ^ 2 := by
+            have hsq1 : (|x| * V) ^ 2 ≤ lam ^ 2 :=
+              pow_le_pow_left₀ hxV0 hxV_le_lam 2
+            rw [mul_pow, hx_sq] at hsq1
+            exact hsq1
+          have h1 : (1 - lam) * (x ^ 2 * V ^ 2) ≤ (1 - lam) * lam ^ 2 :=
+            mul_le_mul_of_nonneg_left hx2V2_le (sub_nonneg.mpr hlam1)
+          have h2 : 0 ≤ lam * ((|x| - lam) * (2 - |x| - lam)) := by
+            have ha : 0 ≤ |x| - lam := sub_nonneg.mpr hlam_le_x
+            have hb : 0 ≤ 2 - |x| - lam := by linarith [hx, hlam1]
+            exact mul_nonneg hlam0 (mul_nonneg ha hb)
+          nlinarith [hx_sq]
+        · have : 0 ≤ (|x| - lam) ^ 2 := sq_nonneg _
           linarith
       · rw [max_eq_right (sub_nonneg.mpr hlam_le_xV), max_eq_right (sub_nonneg.mpr hlam_le_x)]
         have heq : (1 - (|x| * V) ^ 2 + (|x| * V - lam) ^ 2) - (1 - x ^ 2 + (|x| - lam) ^ 2) =
-            2 * lam * |x| * (1 - V) := by ring
+            2 * lam * |x| * (1 - V) := by
+          ring_nf; rw [hx_sq]; ring
         rw [heq]
         constructor
         · have h1 : x ^ 2 * (1 - V ^ 2) ≤ 2 * |x| * (1 - V) := by
@@ -923,9 +933,7 @@ theorem gx1a_effective_edit_tolerance (lam x V Δ_g T : ℝ)
             have hVV : 1 - V ^ 2 ≤ 2 * (1 - V) := by nlinarith
             nlinarith [sub_nonneg.mpr hV1, abs_nonneg x]
           nlinarith
-        · -- need 2 * lam * |x| * (1 - V) <= x^2 * (1 - V^2) = x^2 * (1 - V) * (1 + V)!
-          -- Wait: |x|*V >= lam, so 2*lam*|x| <= 2*|x|^2 * V = x^2 * (2*V) <= x^2 * (1 + V)!!
-          have h2V : 2 * lam * |x| ≤ x ^ 2 * (1 + V) := by
+        · have h2V : 2 * lam * |x| ≤ x ^ 2 * (1 + V) := by
             have h1 : lam ≤ |x| * V := hlam_le_xV
             have h2 : 2 * V ≤ 1 + V := by linarith
             rw [← hx_sq]
@@ -934,7 +942,7 @@ theorem gx1a_effective_edit_tolerance (lam x V Δ_g T : ℝ)
   refine ⟨hdiff_general.1, hdiff_general.2, ?_, ?_⟩
   · unfold clippedQuadLoss
     rw [abs_of_nonneg hxV0]
-    have hxV1 : |x| * V ≤ 1 := mul_le_one₀ hx hV0 hV1
+    have hxV1 : |x| * V ≤ 1 := (mul_le_of_le_one_right (abs_nonneg x) hV1).trans hx
     rw [max_eq_left (sub_nonpos.mpr hxV1)]
     rw [mul_pow, sq_abs]
     ring
@@ -956,17 +964,26 @@ theorem gx2_u1_frame_loss_asymptotics
     (Δ_g ≤ min 1 (1 / s_g)) ∧
     (|s_g * Δ_g - 1 / 2| ≤ 1 / (2 * s_g)) := by
   refine ⟨le_min hΔ1 h_upper, ?_⟩
+  have hsum_q : 1 / (4 * s_g ^ 2) + 1 / (4 * s_g ^ 2) = 1 / (2 * s_g ^ 2) := by
+    have hs2_ne : s_g ^ 2 ≠ 0 := (pow_pos hs 2).ne'
+    field_simp [hs2_ne]; ring
   have h1 : 1 / (2 * s_g) - 1 / (2 * s_g ^ 2) ≤ Δ_g := by linarith
   have h2 : Δ_g ≤ 1 / (2 * s_g) + 1 / (4 * s_g ^ 2) := by linarith
   have hs1 : s_g * (1 / (2 * s_g)) = 1 / 2 := by field_simp [hs.ne']
-  have hs2 : s_g * (1 / (2 * s_g ^ 2)) = 1 / (2 * s_g) := by field_simp [hs.ne']
-  have hs3 : s_g * (1 / (4 * s_g ^ 2)) = 1 / (4 * s_g) := by field_simp [hs.ne']
+  have hs2 : s_g * (1 / (2 * s_g ^ 2)) = 1 / (2 * s_g) := by
+    rw [← div_mul_eq_mul_div, mul_comm s_g 1, mul_one, pow_two]
+    field_simp [hs.ne']
+  have hs3 : s_g * (1 / (4 * s_g ^ 2)) = 1 / (4 * s_g) := by
+    rw [← div_mul_eq_mul_div, mul_comm s_g 1, mul_one, pow_two]
+    field_simp [hs.ne']
   rw [abs_le]
   constructor
-  · have := mul_le_mul_of_nonneg_left h1 hs.le
-    nlinarith
-  · have := mul_le_mul_of_nonneg_left h2 hs.le
-    nlinarith
+  · have hmul := mul_le_mul_of_nonneg_left h1 hs.le
+    rw [mul_sub, hs1, hs2] at hmul
+    linarith
+  · have hmul := mul_le_mul_of_nonneg_left h2 hs.le
+    rw [mul_add, hs1, hs3] at hmul
+    linarith
 
 /-- **GX2a (`gx2a_finite_cyclic_regimes`)**:
 Finite cyclic `C_M` frame-loss regimes in `x = s_g u^2`, `u = sin(π / M)`:
@@ -1012,8 +1029,8 @@ theorem gx2a_finite_cyclic_regimes (M j : ℕ) (hM : 2 ≤ M) (hj : 1 ≤ j) (hj
       | succ n ih =>
         intro hn
         have hn' : (n : ℝ) * (Real.pi / (M : ℝ)) ≤ Real.pi / 2 := by
-          have : 0 ≤ Real.pi / (M : ℝ) := hx_pos
-          linarith
+          push_cast at hn
+          nlinarith [hx_pos]
         have hadd : ((n + 1 : ℕ) : ℝ) * (Real.pi / (M : ℝ)) =
             (n : ℝ) * (Real.pi / (M : ℝ)) + Real.pi / (M : ℝ) := by
           push_cast; ring
@@ -1080,9 +1097,9 @@ theorem gx3a_high_snr_constructive_match
   dsimp only
   have hκ : 0 < 1 - 2 * ϑ := by linarith
   have hp_eq : ϑ + (1 - 2 * ϑ) * ((p - ϑ) / (1 - 2 * ϑ)) = p := by
-    field_simp [hκ.ne']; ring
+    rw [mul_div_cancel₀ _ hκ.ne']; ring
   have hq_eq : ϑ + (1 - 2 * ϑ) * ((q - ϑ) / (1 - 2 * ϑ)) = q := by
-    field_simp [hκ.ne']; ring
+    rw [mul_div_cancel₀ _ hκ.ne']; ring
   refine ⟨hκ, ⟨hp_eq, hq_eq⟩,
     ⟨div_nonneg (by linarith) hκ.le, (div_le_iff₀ hκ).mpr (by linarith)⟩,
     ⟨div_nonneg (by linarith) hκ.le, (div_le_iff₀ hκ).mpr (by linarith)⟩, ?_⟩
@@ -1114,10 +1131,14 @@ theorem gx4_solved_contact_rg_formula
     (0 < (4 / 5 - 2 / 5 : ℝ) * phiCapDeriv (4 / 5) - phiCap (4 / 5)) := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · unfold gx4ReadGain
+    have hb2 : b ^ 2 < 1 := by nlinarith [abs_lt.mp hb]
+    have hz2 : z ^ 2 < 1 := by nlinarith [abs_lt.mp hz]
     have h1 : 1 + b * z ≠ 0 := by nlinarith [abs_lt.mp hb, abs_lt.mp hz]
     have h2 : 1 - b * z ≠ 0 := by nlinarith [abs_lt.mp hb, abs_lt.mp hz]
-    have h3 : 1 - b ^ 2 * z ^ 2 ≠ 0 := by nlinarith [sq_abs b, sq_abs z, abs_lt.mp hb, abs_lt.mp hz]
-    field_simp [h1, h2, h3]
+    have h3 : 1 - b ^ 2 * z ^ 2 ≠ 0 := by nlinarith
+    have ha_ne : 2 * (1 + b * z) ≠ 0 := mul_ne_zero two_ne_zero h1
+    have hb_ne : 2 * (1 - b * z) ≠ 0 := mul_ne_zero two_ne_zero h2
+    rw [div_add_div _ _ ha_ne hb_ne, eq_comm, add_div' _ _ _ h3, div_eq_div_iff h3 (mul_ne_zero ha_ne hb_ne)]
     ring
   · unfold gx4RootFn
     constructor <;> norm_num
@@ -1127,9 +1148,10 @@ theorem gx4_solved_contact_rg_formula
         (m₁ ^ 2 - (3 / 5 : ℝ) ^ 2) / (5 * (m₁ - 2 / 5)) =
         (m₂ - m₁) * (5 * m₁ * m₂ - 2 * m₁ - 2 * m₂ + 9 / 5) /
           (25 * (m₂ - 2 / 5) * (m₁ - 2 / 5)) := by
-      have d1 : m₁ - 2 / 5 ≠ 0 := by linarith
-      have d2 : m₂ - 2 / 5 ≠ 0 := by linarith
-      field_simp [d1, d2]
+      have d1 : 5 * (m₁ - 2 / 5) ≠ 0 := by linarith
+      have d2 : 5 * (m₂ - 2 / 5) ≠ 0 := by linarith
+      have d3 : 25 * (m₂ - 2 / 5) * (m₁ - 2 / 5) ≠ 0 := by nlinarith
+      rw [div_sub_div _ _ d2 d1, div_eq_div_iff (mul_ne_zero d2 d1) d3]
       ring
     have hnum1 : 0 < m₂ - m₁ := sub_pos.mpr hlt
     have hnum2 : 0 < 5 * m₁ * m₂ - 2 * m₁ - 2 * m₂ + 9 / 5 := by nlinarith
@@ -1179,7 +1201,7 @@ private lemma log_two_bounds_14 :
   have hdiv : (1 + (1 / 3 : ℝ)) / (1 - 1 / 3) = 2 := by norm_num
   rwa [hdiv] at h
 
-private lemma log_pos_bounds_of_Icc_one_two {y : ℝ} (hy1 : 1 ≤ y) (hy2 : y ≤ 2) (N : ℕ) :
+private lemma log_pos_bounds_of_Icc_one_two {y : ℝ} (hy1 : 1 ≤ y) (_hy2 : y ≤ 2) (N : ℕ) :
     2 * ∑ j ∈ Finset.range N, ((y - 1) / (y + 1)) ^ (2 * j + 1) / (2 * j + 1 : ℝ) ≤ Real.log y ∧
     Real.log y ≤
       2 * ∑ j ∈ Finset.range N, ((y - 1) / (y + 1)) ^ (2 * j + 1) / (2 * j + 1 : ℝ) +
@@ -1348,7 +1370,10 @@ theorem gx4a_pilot_snr32_surcharge
         (m₁ ^ 2 - (3 / 5 : ℝ) ^ 2) / (5 * (m₁ - 2 / 5)) =
         (m₂ - m₁) * (5 * m₁ * m₂ - 2 * m₁ - 2 * m₂ + 9 / 5) /
           (25 * (m₂ - 2 / 5) * (m₁ - 2 / 5)) := by
-      field_simp [(by linarith : m₁ - 2 / 5 ≠ 0), (by linarith : m₂ - 2 / 5 ≠ 0)]
+      have d1 : 5 * (m₁ - 2 / 5) ≠ 0 := by linarith
+      have d2 : 5 * (m₂ - 2 / 5) ≠ 0 := by linarith
+      have d3 : 25 * (m₂ - 2 / 5) * (m₁ - 2 / 5) ≠ 0 := by nlinarith
+      rw [div_sub_div _ _ d2 d1, div_eq_div_iff (mul_ne_zero d2 d1) d3]
       ring
     have hpos : 0 < (m₂ - m₁) * (5 * m₁ * m₂ - 2 * m₁ - 2 * m₂ + 9 / 5) /
         (25 * (m₂ - 2 / 5) * (m₁ - 2 / 5)) :=
@@ -1371,13 +1396,13 @@ theorem gx4a_pilot_snr32_surcharge
   have hm_ge_m0 : m0 ≤ m := by
     by_contra hnot
     have hlt : m < m0 := lt_of_not_ge hnot
-    have := hmono m m0 hm_lo hlt (by norm_num [m0])
-    linarith
+    have h1 := hmono m m0 hm_lo hlt (by norm_num [m0])
+    exact absurd (h1.trans hU_lo) (by rw [hm_eq]; exact lt_irrefl _)
   have hm_le_m1 : m ≤ m1 := by
     by_contra hnot
     have hlt : m1 < m := lt_of_not_ge hnot
-    have := hmono m1 m (by norm_num [m1]) hlt hm_hi
-    linarith
+    have h1 := hmono m1 m (by norm_num [m1]) hlt hm_hi
+    exact absurd (hU_hi.trans h1) (by rw [hm_eq]; exact lt_irrefl _)
   have hphi45_eq : phiCap (4 / 5) = (9 / 5 : ℝ) * Real.log 3 - Real.log 5 := by
     rw [phiCap_eq_binKL_half (by norm_num) (by norm_num)]
     unfold binKL
@@ -1444,40 +1469,40 @@ theorem gx4a_pilot_snr32_surcharge
     have hwy0 : 0 ≤ (y - x) / (y - 4 / 5) := div_nonneg (by linarith) (by linarith)
     have hwy1 : 0 ≤ (x - 4 / 5) / (y - 4 / 5) := div_nonneg (by linarith) (by linarith)
     have hwy_sum : (y - x) / (y - 4 / 5) + (x - 4 / 5) / (y - 4 / 5) = 1 := by
-      field_simp [(by linarith : y - 4 / 5 ≠ 0)]
+      rw [← add_div, div_eq_iff (by linarith : y - 4 / 5 ≠ 0)]
       ring
     have hcv := phiCap_convexOn.2 h45_mem hy_mem hwy0 hwy1 hwy_sum
     have hpt : ((y - x) / (y - 4 / 5)) • (4 / 5 : ℝ) + ((x - 4 / 5) / (y - 4 / 5)) • y = x := by
       simp only [smul_eq_mul]
-      field_simp [(by linarith : y - 4 / 5 ≠ 0)]
+      rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff (by linarith : y - 4 / 5 ≠ 0)]
       ring
     rw [hpt] at hcv
     simp only [smul_eq_mul] at hcv
     have hmul : (y - 4 / 5) * phiCap x ≤ (y - x) * phiCap (4 / 5) + (x - 4 / 5) * phiCap y := by
       have hy45 : 0 < y - 4 / 5 := by linarith
-      have := mul_le_mul_of_nonneg_left hcv hy45.le
-      field_simp [hy45.ne'] at this
-      linarith
+      have h1 := mul_le_mul_of_nonneg_left hcv hy45.le
+      rw [mul_add, ← mul_assoc, mul_div_cancel₀ _ hy45.ne', ← mul_assoc, mul_div_cancel₀ _ hy45.ne'] at h1
+      exact h1
     have hx_base : (x - 2 / 5) * phiCap (4 / 5) ≤ (2 / 5) * phiCap x := by
       rcases eq_or_lt_of_le hax with rfl | hax_lt
       · exact hbase
       · have hwa0 : 0 ≤ (x - a) / (x - 4 / 5) := div_nonneg (by linarith) (by linarith)
         have hwa1 : 0 ≤ (a - 4 / 5) / (x - 4 / 5) := div_nonneg (by linarith) (by linarith)
         have hwa_sum : (x - a) / (x - 4 / 5) + (a - 4 / 5) / (x - 4 / 5) = 1 := by
-          field_simp [(by linarith : x - 4 / 5 ≠ 0)]
+          rw [← add_div, div_eq_iff (by linarith : x - 4 / 5 ≠ 0)]
           ring
         have hcva := phiCap_convexOn.2 h45_mem hx_mem hwa0 hwa1 hwa_sum
         have hpta : ((x - a) / (x - 4 / 5)) • (4 / 5 : ℝ) + ((a - 4 / 5) / (x - 4 / 5)) • x = a := by
           simp only [smul_eq_mul]
-          field_simp [(by linarith : x - 4 / 5 ≠ 0)]
+          rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff (by linarith : x - 4 / 5 ≠ 0)]
           ring
         rw [hpta] at hcva
         simp only [smul_eq_mul] at hcva
         have hmula : (x - 4 / 5) * phiCap a ≤ (x - a) * phiCap (4 / 5) + (a - 4 / 5) * phiCap x := by
           have hx45 : 0 < x - 4 / 5 := by linarith
-          have := mul_le_mul_of_nonneg_left hcva hx45.le
-          field_simp [hx45.ne'] at this
-          linarith
+          have h1 := mul_le_mul_of_nonneg_left hcva hx45.le
+          rw [mul_add, ← mul_assoc, mul_div_cancel₀ _ hx45.ne', ← mul_assoc, mul_div_cancel₀ _ hx45.ne'] at h1
+          exact h1
         have hcomb : (a - 4 / 5) * ((x - 2 / 5) * phiCap (4 / 5) - (2 / 5) * phiCap x) ≤ 0 := by
           have hid : (a - 4 / 5) * ((x - 2 / 5) * phiCap (4 / 5) - (2 / 5) * phiCap x) =
               (2 / 5) * ((x - 4 / 5) * phiCap a - (a - 4 / 5) * phiCap x - (x - a) * phiCap (4 / 5)) +
@@ -1564,8 +1589,8 @@ noncomputable def bSeriesInf (j : ℕ) (u : ℝ) : ℝ :=
 
 lemma bSeriesTrunc_le_bSeriesInf (j D : ℕ) {u : ℝ} (hu : 0 ≤ u) :
     bSeriesTrunc j D u ≤ bSeriesInf j u := by
-  apply le_ciSup
-  exact ⟨Real.exp u, fun _ ⟨D', hD'⟩ => hD' ▸ bSeriesTrunc_le_exp j D' hu⟩
+  unfold bSeriesInf
+  exact le_ciSup ⟨Real.exp u, fun _ ⟨D', hD'⟩ => hD' ▸ bSeriesTrunc_le_exp j D' hu⟩ D
 
 /-- Exact truncated downward recurrence for `bSeriesTrunc`:
 `b_j(u; D+1) = (j + 1) * b_{j+1}(u; D+1) + u * b_{j+2}(u; D)` with zero remainder for all `D`. -/
@@ -1576,7 +1601,7 @@ theorem bSeriesTrunc_recurrence (j D : ℕ) (u : ℝ) :
   unfold bSeriesTrunc
   induction D with
   | zero =>
-    simp only [Nat.zero_add, Finset.range_one, Finset.sum_singleton, pow_zero, Nat.factorial_zero,
+    simp only [Finset.range_one, Finset.sum_singleton, pow_zero, Nat.factorial_zero,
       Nat.cast_one, zero_add, Finset.range_zero, Finset.sum_empty, mul_zero, add_zero]
     have hfac : ((j + 1).factorial : ℝ) = (j + 1 : ℝ) * (j.factorial : ℝ) := by
       rw [Nat.factorial_succ]; push_cast; ring
@@ -1638,11 +1663,11 @@ theorem bSeriesTrunc_tail_bound (j D : ℕ) {u : ℝ} (hu : 0 ≤ u)
     | succ k ihk =>
       have hf1 : ((D + (k + 1)).factorial : ℝ) = ((D + k + 1 : ℕ) : ℝ) * ((D + k).factorial : ℝ) := by
         have : D + (k + 1) = (D + k) + 1 := by omega
-        rw [this, Nat.factorial_succ]
+        rw [this, Nat.factorial_succ]; push_cast; ring
       have hf2 : ((D + (k + 1) + j).factorial : ℝ) =
           ((D + k + j + 1 : ℕ) : ℝ) * ((D + k + j).factorial : ℝ) := by
         have : D + (k + 1) + j = (D + k + j) + 1 := by omega
-        rw [this, Nat.factorial_succ]
+        rw [this, Nat.factorial_succ]; push_cast; ring
       have hden_ge : ((D + 1 : ℝ) * (D + j + 1 : ℝ)) ≤
           ((D + k + 1 : ℕ) : ℝ) * ((D + k + j + 1 : ℕ) : ℝ) := by
         push_cast
@@ -1657,13 +1682,21 @@ theorem bSeriesTrunc_tail_bound (j D : ℕ) {u : ℝ} (hu : 0 ≤ u)
         have hpow : u ^ (D + (k + 1)) = u * u ^ (D + k) := by ring
         rw [hpow]
         ring
-      rw [h_step, pow_succ']
+      rw [h_step]
       calc
         (u / (((D + k + 1 : ℕ) : ℝ) * ((D + k + j + 1 : ℕ) : ℝ))) *
             (u ^ (D + k) / (((D + k).factorial : ℝ) * ((D + k + j).factorial : ℝ)))
             ≤ (1 / 2 : ℝ) * ((1 / 2 : ℝ) ^ k * (u ^ D / ((D.factorial : ℝ) * ((D + j).factorial : ℝ)))) := by
               refine mul_le_mul hfrac ihk (by positivity) (by norm_num)
-        _ = (1 / 2 : ℝ) ^ (k + 1) * (u ^ D / ((D.factorial : ℝ) * ((D + j).factorial : ℝ))) := by ring
+        _ = (1 / 2 : ℝ) ^ (k + 1) * (u ^ D / ((D.factorial : ℝ) * ((D + j).factorial : ℝ))) := by
+              rw [pow_succ']; ring
+  have hgeom : ∀ K' : ℕ, ∑ k ∈ Finset.range K', (1 / 2 : ℝ) ^ k = 2 - 2 * (1 / 2 : ℝ) ^ K' := by
+    intro K'
+    induction K' with
+    | zero => simp
+    | succ K' ih =>
+      rw [Finset.sum_range_succ, ih, pow_succ']
+      ring
   have hdiff : bSeriesTrunc j (D + K) u - bSeriesTrunc j D u =
       ∑ k ∈ Finset.range K,
         u ^ (D + k) / (((D + k).factorial : ℝ) * ((D + k + j).factorial : ℝ)) := by
@@ -1680,13 +1713,7 @@ theorem bSeriesTrunc_tail_bound (j D : ℕ) {u : ℝ} (hu : 0 ≤ u)
           rw [← Finset.sum_mul]
     _ ≤ 2 * (u ^ D / ((D.factorial : ℝ) * ((D + j).factorial : ℝ))) := by
           refine mul_le_mul_of_nonneg_right ?_ (by positivity)
-          have hgeom : ∑ k ∈ Finset.range K, (1 / 2 : ℝ) ^ k = 2 - 2 * (1 / 2 : ℝ) ^ K := by
-            induction K with
-            | zero => simp
-            | succ K ih =>
-              rw [Finset.sum_range_succ, ih, pow_succ']
-              ring
-          rw [hgeom]
+          rw [hgeom K]
           linarith [(by positivity : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ K)]
 
 lemma bSeriesInf_tail_bound (j D : ℕ) {u : ℝ} (hu : 0 ≤ u)
@@ -1797,6 +1824,7 @@ theorem iv1_majorant_tail_bound
     have hH_le : H ≤ (Int.ceil H : ℝ) := Int.le_ceil H
     have h1 : Real.exp H ≤ Real.exp (Int.ceil H : ℝ) := Real.exp_le_exp.mpr hH_le
     lift Int.ceil H to ℕ using h_ceil_nonneg with k
+    push_cast at h1
     have h2 : Real.exp (k : ℝ) = (Real.exp 1) ^ k := by
       rw [← Real.exp_nat_mul, mul_one]
     have h3 : (Real.exp 1) ^ k ≤ (3 : ℝ) ^ k :=

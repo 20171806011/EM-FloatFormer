@@ -3,6 +3,8 @@ module
 public import UMT1.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Data.Fintype.Order
 
 /-!
 # UMT-1 Chapter 4: Conservation Identities, Protected Edits, Contact Faces & Phase Diagram
@@ -47,6 +49,11 @@ lemma umt_sum_neg_distrib {ι β : Type*} [AddCommGroup β] {s : Finset ι} {f :
     ∑ x ∈ s, -f x = -∑ x ∈ s, f x := by
   rw [Finset.sum_neg_distrib]
 
+lemma phiCap_abs (m : ℝ) : phiCap |m| = phiCap m := by
+  rcases abs_choice m with h | h
+  · rw [h]
+  · rw [h, phiCap_even]
+
 /-- Elementary Shannon entropy `- ∑ x, p x * log (p x)` over a `Fintype`. -/
 noncomputable def finEntropy {α : Type*} [Fintype α] (p : α → ℝ) : ℝ :=
   -∑ a : α, p a * Real.log (p a)
@@ -70,7 +77,7 @@ lemma log_ratio_ge_sub {p q : ℝ} (hp : 0 ≤ p) (hq : 0 < q) :
     rw [hlog] at h1
     have h2 : 1 - q / p ≤ Real.log (p / q) := by linarith
     have h3 := mul_le_mul_of_nonneg_left h2 hp_pos.le
-    have hid : p * (1 - q / p) = p - q := by field_simp [hp_pos.ne']; ring
+    have hid : p * (1 - q / p) = p - q := by field_simp [hp_pos.ne']
     linarith
 
 /-- Finite KL divergence `∑ p a * log (p a / q a)` is nonnegative whenever `∑ p a = ∑ q a`, `p ≥ 0`, `q > 0`. -/
@@ -116,7 +123,7 @@ lemma finEntropy_le_log_card {α : Type*} [Fintype α] [Nonempty α] {p : α →
       intro a
       rcases eq_or_lt_of_le (hp0 a) with h0 | hpos
       · rw [← h0]; ring
-      · rw [div_one_div, Real.log_mul hpos.ne' hcard.ne']; ring
+      · rw [one_div_div, Real.log_mul hpos.ne' hcard.ne']; ring
     simp_rw [hpt, Finset.sum_add_distrib, ← Finset.sum_mul, hp1, one_mul]; ring
   linarith
 
@@ -137,7 +144,7 @@ lemma finEntropy_nonneg {α : Type*} [Fintype α] {p : α → ℝ}
 /-- Mutual information `I(X; Y) = H(X) + H(Y) - H(X, Y)` is nonnegative for a scaled distribution. -/
 lemma finMutualInfo_nonneg_of_sum {α β : Type*} [Fintype α] [Fintype β] {p : α × β → ℝ}
     (hp0 : ∀ x, 0 ≤ p x) {S : ℝ} (hS : 0 < S) (hpS : ∑ x, p x = S) :
-    0 ≤ finEntropy (margLeft p) + finEntropy (margRight p) - finEntropy p - S * Real.log S := by
+    0 ≤ finEntropy (margLeft p) + finEntropy (margRight p) - finEntropy p + S * Real.log S := by
   have hmargL : ∀ a, 0 ≤ margLeft p a := fun a => Finset.sum_nonneg (fun b _ => hp0 (a, b))
   have hmargR : ∀ b, 0 ≤ margRight p b := fun b => Finset.sum_nonneg (fun a _ => hp0 (a, b))
   have hL_sum : ∑ a : α, margLeft p a = S := by
@@ -145,10 +152,15 @@ lemma finMutualInfo_nonneg_of_sum {α β : Type*} [Fintype α] [Fintype β] {p :
   have hR_sum : ∑ b : β, margRight p b = S := by
     unfold margRight; rw [← Fintype.sum_prod_type_right]; exact hpS
   have hsum_eq : ∑ x : α × β, p x = ∑ x : α × β, margLeft p x.1 * margRight p x.2 / S := by
-    rw [Fintype.sum_prod_type]
+    rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
     have h1 : ∑ a : α, ∑ b : β, margLeft p a * margRight p b / S =
         (∑ a : α, margLeft p a) * (∑ b : β, margRight p b) / S := by
-      simp_rw [div_eq_mul_inv, ← Finset.sum_mul, ← Finset.mul_sum]; ring
+      calc ∑ a : α, ∑ b : β, margLeft p a * margRight p b / S
+          = ∑ a : α, (margLeft p a * (∑ b : β, margRight p b)) / S := by
+            refine Finset.sum_congr rfl (fun a _ => ?_)
+            simp_rw [div_eq_mul_inv, ← Finset.sum_mul, ← Finset.mul_sum]
+        _ = (∑ a : α, margLeft p a) * (∑ b : β, margRight p b) / S := by
+            simp_rw [div_eq_mul_inv, ← Finset.sum_mul]
     rw [h1, hL_sum, hR_sum, mul_div_cancel_right₀ _ hS.ne', ← Fintype.sum_prod_type]; exact hpS
   have hkl : 0 ≤ ∑ x : α × β, (p x * Real.log (p x) - p x * Real.log (margLeft p x.1 * margRight p x.2 / S)) := by
     have h_le : ∀ x ∈ (Finset.univ : Finset (α × β)),
@@ -169,7 +181,7 @@ lemma finMutualInfo_nonneg_of_sum {α β : Type*} [Fintype α] [Fintype β] {p :
     rw [Finset.sum_sub_distrib, hsum_eq, sub_self] at hs
     exact hs
   have hid : ∑ x : α × β, (p x * Real.log (p x) - p x * Real.log (margLeft p x.1 * margRight p x.2 / S)) =
-      finEntropy (margLeft p) + finEntropy (margRight p) - finEntropy p - S * Real.log S := by
+      finEntropy (margLeft p) + finEntropy (margRight p) - finEntropy p + S * Real.log S := by
     rw [Finset.sum_sub_distrib]
     have h2 : ∑ x : α × β, p x * Real.log (margLeft p x.1 * margRight p x.2 / S) =
         ∑ x : α × β, (p x * Real.log (margLeft p x.1) + p x * Real.log (margRight p x.2) - p x * Real.log S) := by
@@ -183,9 +195,9 @@ lemma finMutualInfo_nonneg_of_sum {α β : Type*} [Fintype α] [Fintype β] {p :
         rw [Real.log_div (mul_pos hL_pos hR_pos).ne' hS.ne', Real.log_mul hL_pos.ne' hR_pos.ne']; ring
     rw [h2, Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_mul, hpS]
     have hL : ∑ x : α × β, p x * Real.log (margLeft p x.1) = -finEntropy (margLeft p) := by
-      rw [Fintype.sum_prod_type]; unfold finEntropy margLeft; simp_rw [← Finset.sum_mul, neg_neg]
+      rw [Fintype.sum_prod_type]; unfold finEntropy margLeft; simp_rw [← Finset.sum_mul]; ring
     have hR : ∑ x : α × β, p x * Real.log (margRight p x.2) = -finEntropy (margRight p) := by
-      rw [Fintype.sum_prod_type_right]; unfold finEntropy margRight; simp_rw [← Finset.sum_mul, neg_neg]
+      rw [Fintype.sum_prod_type_right]; unfold finEntropy margRight; simp_rw [← Finset.sum_mul]; ring
     rw [hL, hR]; unfold finEntropy; ring
   linarith
 
@@ -224,9 +236,9 @@ lemma finCondMutualInfo_nonneg {α β γ : Type*} [Fintype α] [Fintype β] [Fin
       have hpz_nn : ∀ ab, 0 ≤ pz_slice ab := fun ab => hp0 (ab.1, ab.2, z)
       have h_mi := finMutualInfo_nonneg_of_sum hpz_nn hZ_pos (rfl : ∑ ab, pz_slice ab = pZ z)
       unfold finEntropy margLeft margRight at h_mi
-      have hmL : (fun a => ∑ b, pz_slice (a, b)) = (fun a => pXZ (a, z)) := rfl
-      have hmR : (fun b => ∑ a, pz_slice (a, b)) = (fun b => pYZ (b, z)) := rfl
-      rw [hmL, hmR] at h_mi
+      have hmL : ∀ a, (∑ b : β, pz_slice (a, b)) = pXZ (a, z) := fun _ => rfl
+      have hmR : ∀ b, (∑ a : α, pz_slice (a, b)) = pYZ (b, z) := fun _ => rfl
+      simp_rw [hmL, hmR] at h_mi
       linarith
   have hsum := Finset.sum_nonneg h_per_z
   simp_rw [Finset.sum_add_distrib, umt_sum_sub_distrib, umt_sum_neg_distrib] at hsum
@@ -239,7 +251,14 @@ lemma finCondMutualInfo_nonneg {α β γ : Type*} [Fintype α] [Fintype β] [Fin
     rw [Fintype.sum_prod_type_right]
   have h3 : ∑ z : γ, ∑ ab : α × β, p (ab.1, ab.2, z) * Real.log (p (ab.1, ab.2, z)) =
       ∑ x : α × β × γ, p x * Real.log (p x) := by
-    rw [Fintype.sum_prod_type_right]; refine Finset.sum_congr rfl (fun z _ => ?_); rw [← Fintype.sum_prod_type]
+    rw [← Fintype.sum_prod_type (f := fun abz : γ × (α × β) =>
+      p (abz.2.1, abz.2.2, abz.1) * Real.log (p (abz.2.1, abz.2.2, abz.1)))]
+    let e3 : γ × (α × β) ≃ α × β × γ :=
+      { toFun := fun x => (x.2.1, x.2.2, x.1)
+        invFun := fun y => (y.2.2, (y.1, y.2.1))
+        left_inv := fun _ => rfl
+        right_inv := fun _ => rfl }
+    exact Fintype.sum_equiv e3 _ (fun x => p x * Real.log (p x)) (fun _ => rfl)
   change 0 ≤ -∑ xz : α × γ, pXZ xz * Real.log (pXZ xz) + -∑ yz : β × γ, pYZ yz * Real.log (pYZ yz) -
     -∑ z : γ, pZ z * Real.log (pZ z) - -∑ x : α × β × γ, p x * Real.log (p x)
   linarith
@@ -250,7 +269,7 @@ lemma sq_pos_part_add_le (u v t : ℝ) (ht : 0 ≤ t) :
   rcases le_or_gt (u + t * v) 0 with huv0 | huv_pos
   · rw [max_eq_left huv0, zero_pow two_ne_zero]
     rcases le_or_gt u 0 with hu0 | hu_pos
-    · rw [max_eq_left hu0]; positivity
+    · rw [max_eq_left hu0]; nlinarith [sq_nonneg (t * v)]
     · rw [max_eq_right hu_pos.le]
       have hsq : 0 ≤ (u + t * v) ^ 2 := sq_nonneg _
       nlinarith
@@ -374,16 +393,10 @@ theorem ge1_six_term_conservation_identity :
     have hpSMZ2V2_0 : ∀ x, 0 ≤ pSMZ2V2 x := fun x => Finset.sum_nonneg (fun _ _ => hP0 _)
     have hpSZ1Z2_0 : ∀ sz, 0 ≤ pSZ1Z2 sz := fun sz => Finset.sum_nonneg (fun _ _ => hP0 _)
     have hpM_sum : ∑ m : M, pM m = 1 := by
-      rw [← hP1, Fintype.sum_equiv e_M _ _ (fun _ => rfl), Fintype.sum_prod_type]; rfl
+      rw [← hP1, Fintype.sum_equiv e_M P (fun y => P (e_M.symm y)) (fun _ => rfl), Fintype.sum_prod_type]; rfl
     have hpSM_margM : ∀ m, ∑ s : S, pSM (s, m) = pM m := fun m => by
-      have h_eq : ∑ s : S, pSM (s, m) = ∑ x : S × Z1 × Z2 × V1 × V2, P (x.1, x.2.1, x.2.2.1, m, x.2.2.2) := by
-        let em : S × Z1 × Z2 × V1 × V2 ≃ S × (Z1 × Z2 × V1 × V2) :=
-          { toFun := fun x => (x.1, (x.2.1, x.2.2.1, x.2.2.2))
-            invFun := fun y => (y.1, y.2.1, y.2.2.1, y.2.2.2)
-            left_inv := fun _ => rfl
-            right_inv := fun _ => rfl }
-        rw [Fintype.sum_equiv em _ _ (fun _ => rfl), Fintype.sum_prod_type]; rfl
-      exact h_eq
+      dsimp [pSM, pM]
+      rw [← Fintype.sum_prod_type (f := fun x : S × Z1 × Z2 × V1 × V2 => P (x.1, x.2.1, x.2.2.1, m, x.2.2.2))]
     have hK_eq : K_kl = refLoss - (finEntropy pSM - finEntropy pM) := by
       dsimp [K_kl, refLoss]; unfold finEntropy
       have h_pt : ∀ sm : S × M,
@@ -391,7 +404,7 @@ theorem ge1_six_term_conservation_identity :
             pSM sm * Real.log (pSM sm) - pSM sm * Real.log (pM sm.2) - pSM sm * Real.log (ref sm.2 sm.1) := by
         intro sm
         rcases eq_or_lt_of_le (hpSM0 sm) with h0 | hpos
-        · rw [h0]; ring
+        · rw [← h0]; ring
         · have hM_pos : 0 < pM sm.2 := by
             have := Finset.single_le_sum (fun s _ => hpSM0 (s, sm.2)) (Finset.mem_univ sm.1)
             rw [hpSM_margM] at this; exact lt_of_lt_of_le hpos this
@@ -401,7 +414,7 @@ theorem ge1_six_term_conservation_identity :
       have hM_term : ∑ sm : S × M, pSM sm * Real.log (pM sm.2) = ∑ m : M, pM m * Real.log (pM m) := by
         rw [Fintype.sum_prod_type_right]
         refine Finset.sum_congr rfl (fun m _ => ?_)
-        rw [← Finset.sum_mul, hpSM_margM]
+        dsimp only; rw [← Finset.sum_mul, hpSM_margM]
       rw [hM_term]; ring
     have h_id : Real.log (Fintype.card M : ℝ) + refLoss + D_dep - finEntropy pS =
         K_kl + J_info + cap_gap + priv_noise + tc_cond + resid := by
@@ -415,11 +428,11 @@ theorem ge1_six_term_conservation_identity :
           have := Finset.single_le_sum (fun s' _ => hpSM0 (s', m)) (Finset.mem_univ s)
           rw [hpSM_margM, ← hM0] at this; linarith [hpSM0 (s, m)]
         simp [hs0]
-      · exact finKL_nonneg (fun s => hpSM0 (s, m)) (fun s => mul_pos hMpos (href_pos m s))
-          (by rw [hpSM_margM, ← Finset.mul_sum, href_sum m, mul_one])
+      · refine finKL_nonneg (fun s => hpSM0 (s, m)) (fun s => mul_pos hMpos (href_pos m s)) ?_
+        dsimp only; rw [hpSM_margM, ← Finset.mul_sum, href_sum m, mul_one]
     have hJ1_nn : 0 ≤ finEntropy pZ1 + finEntropy pV1 - finEntropy pZ1V1 := by
       have hpZ1V1_sum : ∑ zv : Z1 × V1, pZ1V1 zv = 1 := by
-        rw [← hP1, Fintype.sum_equiv e_Z1V1 _ _ (fun _ => rfl), Fintype.sum_prod_type]; rfl
+        rw [← hP1, Fintype.sum_equiv e_Z1V1 P (fun y => P (e_Z1V1.symm y)) (fun _ => rfl), Fintype.sum_prod_type]; rfl
       have hmi := finMutualInfo_nonneg hpZ1V1_0 hpZ1V1_sum
       have hmL : margLeft pZ1V1 = pZ1 := by
         ext z1; unfold margLeft; dsimp [pZ1V1, pZ1]
@@ -428,7 +441,9 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => (x.2.2.2.1, (x.1, x.2.1, x.2.2.1, x.2.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        rw [← Fintype.sum_prod_type, Fintype.sum_equiv e1 _ _ (fun _ => rfl)]
+        rw [← Fintype.sum_prod_type (f := fun y : V1 × (S × Z2 × M × V2) =>
+          P (y.2.1, z1, y.2.2.1, y.2.2.2.1, y.1, y.2.2.2.2))]
+        exact Fintype.sum_equiv e1 _ (fun x => P (x.1, z1, x.2)) (fun _ => rfl)
       have hmR : margRight pZ1V1 = pV1 := by
         ext v1; unfold margRight; dsimp [pZ1V1, pV1]
         let e1 : Z1 × (S × Z2 × M × V2) ≃ S × Z1 × Z2 × M × V2 :=
@@ -436,11 +451,13 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => (x.2.1, (x.1, x.2.2.1, x.2.2.2.1, x.2.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        rw [← Fintype.sum_prod_type, Fintype.sum_equiv e1 _ _ (fun _ => rfl)]
+        rw [← Fintype.sum_prod_type (f := fun y : Z1 × (S × Z2 × M × V2) =>
+          P (y.2.1, y.1, y.2.2.1, y.2.2.2.1, v1, y.2.2.2.2))]
+        exact Fintype.sum_equiv e1 _ (fun x => P (x.1, x.2.1, x.2.2.1, x.2.2.2.1, v1, x.2.2.2.2)) (fun _ => rfl)
       rwa [hmL, hmR] at hmi
     have hJ2_nn : 0 ≤ finEntropy pZ2 + finEntropy pV2 - finEntropy pZ2V2 := by
       have hpZ2V2_sum : ∑ zv : Z2 × V2, pZ2V2 zv = 1 := by
-        rw [← hP1, Fintype.sum_equiv e_Z2V2 _ _ (fun _ => rfl), Fintype.sum_prod_type]; rfl
+        rw [← hP1, Fintype.sum_equiv e_Z2V2 P (fun y => P (e_Z2V2.symm y)) (fun _ => rfl), Fintype.sum_prod_type]; rfl
       have hmi := finMutualInfo_nonneg hpZ2V2_0 hpZ2V2_sum
       have hmL : margLeft pZ2V2 = pZ2 := by
         ext z2; unfold margLeft; dsimp [pZ2V2, pZ2]
@@ -449,7 +466,9 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => (x.2.2.2.2, (x.1, x.2.1, x.2.2.1, x.2.2.2.1))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        rw [← Fintype.sum_prod_type, Fintype.sum_equiv e2 _ _ (fun _ => rfl)]
+        rw [← Fintype.sum_prod_type (f := fun y : V2 × (S × Z1 × M × V1) =>
+          P (y.2.1, y.2.2.1, z2, y.2.2.2.1, y.2.2.2.2, y.1))]
+        exact Fintype.sum_equiv e2 _ (fun x => P (x.1, x.2.1, z2, x.2.2)) (fun _ => rfl)
       have hmR : margRight pZ2V2 = pV2 := by
         ext v2; unfold margRight; dsimp [pZ2V2, pV2]
         let e2 : Z2 × (S × Z1 × M × V1) ≃ S × Z1 × Z2 × M × V1 :=
@@ -457,7 +476,9 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => (x.2.2.1, (x.1, x.2.1, x.2.2.2.1, x.2.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        rw [← Fintype.sum_prod_type, Fintype.sum_equiv e2 _ _ (fun _ => rfl)]
+        rw [← Fintype.sum_prod_type (f := fun y : Z2 × (S × Z1 × M × V1) =>
+          P (y.2.1, y.2.2.1, y.1, y.2.2.2.1, y.2.2.2.2, v2))]
+        exact Fintype.sum_equiv e2 _ (fun x => P (x.1, x.2.1, x.2.2.1, x.2.2.2.1, x.2.2.2.2, v2)) (fun _ => rfl)
       rwa [hmL, hmR] at hmi
     have hcap_nn : 0 ≤ cap_gap := finEntropy_le_log_card hpM0 hpM_sum
     have hpriv_nn : 0 ≤ priv_noise := by
@@ -469,11 +490,13 @@ theorem ge1_six_term_conservation_identity :
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
       have hH1 : finEntropy pM_SZ = finEntropy pSZ1Z2M := by
-        unfold finEntropy; rw [Fintype.sum_equiv e_swap.symm _ _ (fun _ => rfl)]
+        unfold finEntropy; congr 1
+        exact Fintype.sum_equiv e_swap.symm
+          (fun y => pM_SZ y * Real.log (pM_SZ y))
+          (fun x => pSZ1Z2M x * Real.log (pSZ1Z2M x)) (fun _ => rfl)
       have hH2 : margRight pM_SZ = pSZ1Z2 := by
         ext sz; unfold margRight; dsimp [pM_SZ, pSZ1Z2M, pSZ1Z2]
-        let em : M × (V1 × V2) ≃ M × V1 × V2 := Equiv.refl _
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv em _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun mv : M × V1 × V2 => P (sz.1, sz.2.1, sz.2.2, mv.1, mv.2.1, mv.2.2))]
       rw [hH1, hH2] at hce; exact hce
     have htc_nn : 0 ≤ tc_cond := by
       let pTri : Z1 × Z2 × (S × M) → ℝ := fun x => pSZ1Z2M (x.2.2.1, x.1, x.2.1, x.2.2.2)
@@ -484,17 +507,18 @@ theorem ge1_six_term_conservation_identity :
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
       have hH_all : finEntropy pTri = finEntropy pSZ1Z2M := by
-        unfold finEntropy; rw [Fintype.sum_equiv e_swap.symm _ _ (fun _ => rfl)]
+        unfold finEntropy; congr 1
+        exact Fintype.sum_equiv e_swap.symm
+          (fun y => pTri y * Real.log (pTri y))
+          (fun x => pSZ1Z2M x * Real.log (pSZ1Z2M x)) (fun _ => rfl)
       have hXZ_eq : (fun xz : Z1 × (S × M) => ∑ z2 : Z2, pTri (xz.1, z2, xz.2)) =
           (fun xz => pSMZ1 (xz.2.1, xz.2.2, xz.1)) := by
         ext ⟨z1, s, m⟩; dsimp [pTri, pSZ1Z2M, pSMZ1]
-        let e2 : Z2 × (V1 × V2) ≃ Z2 × V1 × V2 := Equiv.refl _
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e2 _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun zv : Z2 × V1 × V2 => P (s, z1, zv.1, m, zv.2.1, zv.2.2))]
       have hYZ_eq : (fun yz : Z2 × (S × M) => ∑ z1 : Z1, pTri (z1, yz.1, yz.2)) =
           (fun yz => pSMZ2 (yz.2.1, yz.2.2, yz.1)) := by
         ext ⟨z2, s, m⟩; dsimp [pTri, pSZ1Z2M, pSMZ2]
-        let e1 : Z1 × (V1 × V2) ≃ Z1 × V1 × V2 := Equiv.refl _
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e1 _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun zv : Z1 × V1 × V2 => P (s, zv.1, z2, m, zv.2.1, zv.2.2))]
       have hZ_eq : (fun z : S × M => ∑ ab : Z1 × Z2, pTri (ab.1, ab.2, z)) = pSM := by
         ext ⟨s, m⟩; dsimp [pTri, pSZ1Z2M, pSM]
         let e12 : (Z1 × Z2) × (V1 × V2) ≃ Z1 × Z2 × V1 × V2 :=
@@ -502,7 +526,8 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => ((x.1, x.2.1), (x.2.2.1, x.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e12 _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun y : (Z1 × Z2) × (V1 × V2) => P (s, y.1.1, y.1.2, m, y.2.1, y.2.2))]
+        exact Fintype.sum_equiv e12 _ (fun x => P (s, x.1, x.2.1, m, x.2.2.1, x.2.2.2)) (fun _ => rfl)
       let e_smz1 : S × M × Z1 ≃ Z1 × (S × M) :=
         { toFun := fun x => (x.2.2, (x.1, x.2.1))
           invFun := fun y => (y.2.1, y.2.2, y.1)
@@ -514,9 +539,15 @@ theorem ge1_six_term_conservation_identity :
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
       have hH1 : finEntropy pSMZ1 = finEntropy (fun xz : Z1 × (S × M) => ∑ z2 : Z2, pTri (xz.1, z2, xz.2)) := by
-        rw [hXZ_eq]; unfold finEntropy; exact Fintype.sum_equiv e_smz1 _ _ (fun _ => rfl)
+        rw [hXZ_eq]; unfold finEntropy; congr 1
+        exact Fintype.sum_equiv e_smz1
+          (fun x => pSMZ1 x * Real.log (pSMZ1 x))
+          (fun y => pSMZ1 (y.2.1, y.2.2, y.1) * Real.log (pSMZ1 (y.2.1, y.2.2, y.1))) (fun _ => rfl)
       have hH2 : finEntropy pSMZ2 = finEntropy (fun yz : Z2 × (S × M) => ∑ z1 : Z1, pTri (z1, yz.1, yz.2)) := by
-        rw [hYZ_eq]; unfold finEntropy; exact Fintype.sum_equiv e_smz2 _ _ (fun _ => rfl)
+        rw [hYZ_eq]; unfold finEntropy; congr 1
+        exact Fintype.sum_equiv e_smz2
+          (fun x => pSMZ2 x * Real.log (pSMZ2 x))
+          (fun y => pSMZ2 (y.2.1, y.2.2, y.1) * Real.log (pSMZ2 (y.2.1, y.2.2, y.1))) (fun _ => rfl)
       rw [hH_all, hZ_eq, ← hH1, ← hH2] at hcm; exact hcm
     have hres1_nn : 0 ≤ finEntropy pZ1V1 + finEntropy pSMV1 - finEntropy pV1 - finEntropy pSMZ1V1 := by
       let pTri : Z1 × (S × M) × V1 → ℝ := fun x => pSMZ1V1 (x.2.1.1, x.2.1.2, x.1, x.2.2)
@@ -526,14 +557,16 @@ theorem ge1_six_term_conservation_identity :
           invFun := fun y => (y.2.1.1, y.2.1.2, y.1, y.2.2)
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
-      let e_zv : Z1 × V1 ≃ Z1 × V1 := Equiv.refl _
       let e_smv : S × M × V1 ≃ (S × M) × V1 :=
         { toFun := fun x => ((x.1, x.2.1), x.2.2)
           invFun := fun y => (y.1.1, y.1.2, y.2)
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
       have hH_all : finEntropy pTri = finEntropy pSMZ1V1 := by
-        unfold finEntropy; exact Fintype.sum_equiv e_swap.symm _ _ (fun _ => rfl)
+        unfold finEntropy; congr 1
+        exact Fintype.sum_equiv e_swap.symm
+          (fun y => pTri y * Real.log (pTri y))
+          (fun x => pSMZ1V1 x * Real.log (pSMZ1V1 x)) (fun _ => rfl)
       have hXZ_eq : (fun xz : Z1 × V1 => ∑ sm : S × M, pTri (xz.1, sm, xz.2)) = pZ1V1 := by
         ext ⟨z1, v1⟩; dsimp [pTri, pSMZ1V1, pZ1V1]
         let e_rem : (S × M) × (Z2 × V2) ≃ S × Z2 × M × V2 :=
@@ -541,12 +574,12 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => ((x.1, x.2.2.1), (x.2.1, x.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e_rem _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun y : (S × M) × (Z2 × V2) => P (y.1.1, z1, y.2.1, y.1.2, v1, y.2.2))]
+        exact Fintype.sum_equiv e_rem _ (fun x => P (x.1, z1, x.2.1, x.2.2.1, v1, x.2.2.2)) (fun _ => rfl)
       have hYZ_eq : (fun yz : (S × M) × V1 => ∑ z1 : Z1, pTri (z1, yz.1, yz.2)) =
           (fun yz => pSMV1 (yz.1.1, yz.1.2, yz.2)) := by
         ext ⟨⟨s, m⟩, v1⟩; dsimp [pTri, pSMZ1V1, pSMV1]
-        let e_rem : Z1 × (Z2 × V2) ≃ Z1 × Z2 × V2 := Equiv.refl _
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e_rem _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun zv : Z1 × Z2 × V2 => P (s, zv.1, zv.2.1, m, v1, zv.2.2))]
       have hZ_eq : (fun v1 : V1 => ∑ ab : Z1 × (S × M), pTri (ab.1, ab.2, v1)) = pV1 := by
         ext v1; dsimp [pTri, pSMZ1V1, pV1]
         let e_rem : (Z1 × (S × M)) × (Z2 × V2) ≃ S × Z1 × Z2 × M × V2 :=
@@ -554,9 +587,14 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => ((x.2.1, (x.1, x.2.2.2.1)), (x.2.2.1, x.2.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e_rem _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun y : (Z1 × (S × M)) × (Z2 × V2) =>
+          P (y.1.2.1, y.1.1, y.2.1, y.1.2.2, v1, y.2.2))]
+        exact Fintype.sum_equiv e_rem _ (fun x => P (x.1, x.2.1, x.2.2.1, x.2.2.2.1, v1, x.2.2.2.2)) (fun _ => rfl)
       have hH_smv : finEntropy pSMV1 = finEntropy (fun yz : (S × M) × V1 => ∑ z1 : Z1, pTri (z1, yz.1, yz.2)) := by
-        rw [hYZ_eq]; unfold finEntropy; exact Fintype.sum_equiv e_smv _ _ (fun _ => rfl)
+        rw [hYZ_eq]; unfold finEntropy; congr 1
+        exact Fintype.sum_equiv e_smv
+          (fun x => pSMV1 x * Real.log (pSMV1 x))
+          (fun y => pSMV1 (y.1.1, y.1.2, y.2) * Real.log (pSMV1 (y.1.1, y.1.2, y.2))) (fun _ => rfl)
       rw [hH_all, hXZ_eq, hZ_eq, ← hH_smv] at hcm; exact hcm
     have hres2_nn : 0 ≤ finEntropy pZ2V2 + finEntropy pSMV2 - finEntropy pV2 - finEntropy pSMZ2V2 := by
       let pTri : Z2 × (S × M) × V2 → ℝ := fun x => pSMZ2V2 (x.2.1.1, x.2.1.2, x.1, x.2.2)
@@ -572,7 +610,10 @@ theorem ge1_six_term_conservation_identity :
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
       have hH_all : finEntropy pTri = finEntropy pSMZ2V2 := by
-        unfold finEntropy; exact Fintype.sum_equiv e_swap.symm _ _ (fun _ => rfl)
+        unfold finEntropy; congr 1
+        exact Fintype.sum_equiv e_swap.symm
+          (fun y => pTri y * Real.log (pTri y))
+          (fun x => pSMZ2V2 x * Real.log (pSMZ2V2 x)) (fun _ => rfl)
       have hXZ_eq : (fun xz : Z2 × V2 => ∑ sm : S × M, pTri (xz.1, sm, xz.2)) = pZ2V2 := by
         ext ⟨z2, v2⟩; dsimp [pTri, pSMZ2V2, pZ2V2]
         let e_rem : (S × M) × (Z1 × V1) ≃ S × Z1 × M × V1 :=
@@ -580,7 +621,8 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => ((x.1, x.2.2.1), (x.2.1, x.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e_rem _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun y : (S × M) × (Z1 × V1) => P (y.1.1, y.2.1, z2, y.1.2, y.2.2, v2))]
+        exact Fintype.sum_equiv e_rem _ (fun x => P (x.1, x.2.1, z2, x.2.2.1, x.2.2.2, v2)) (fun _ => rfl)
       have hYZ_eq : (fun yz : (S × M) × V2 => ∑ z2 : Z2, pTri (z2, yz.1, yz.2)) =
           (fun yz => pSMV2 (yz.1.1, yz.1.2, yz.2)) := by
         ext ⟨⟨s, m⟩, v2⟩; dsimp [pTri, pSMZ2V2, pSMV2]
@@ -589,7 +631,8 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => (x.2.1, (x.1, x.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e_rem _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun y : Z2 × (Z1 × V1) => P (s, y.2.1, y.1, m, y.2.2, v2))]
+        exact Fintype.sum_equiv e_rem _ (fun x => P (s, x.1, x.2.1, m, x.2.2, v2)) (fun _ => rfl)
       have hZ_eq : (fun v2 : V2 => ∑ ab : Z2 × (S × M), pTri (ab.1, ab.2, v2)) = pV2 := by
         ext v2; dsimp [pTri, pSMZ2V2, pV2]
         let e_rem : (Z2 × (S × M)) × (Z1 × V1) ≃ S × Z1 × Z2 × M × V1 :=
@@ -597,18 +640,22 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => ((x.2.2.1, (x.1, x.2.2.2.1)), (x.2.1, x.2.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e_rem _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun y : (Z2 × (S × M)) × (Z1 × V1) =>
+          P (y.1.2.1, y.2.1, y.1.1, y.1.2.2, y.2.2, v2))]
+        exact Fintype.sum_equiv e_rem _ (fun x => P (x.1, x.2.1, x.2.2.1, x.2.2.2.1, x.2.2.2.2, v2)) (fun _ => rfl)
       have hH_smv : finEntropy pSMV2 = finEntropy (fun yz : (S × M) × V2 => ∑ z2 : Z2, pTri (z2, yz.1, yz.2)) := by
-        rw [hYZ_eq]; unfold finEntropy; exact Fintype.sum_equiv e_smv _ _ (fun _ => rfl)
+        rw [hYZ_eq]; unfold finEntropy; congr 1
+        exact Fintype.sum_equiv e_smv
+          (fun x => pSMV2 x * Real.log (pSMV2 x))
+          (fun y => pSMV2 (y.1.1, y.1.2, y.2) * Real.log (pSMV2 (y.1.1, y.1.2, y.2))) (fun _ => rfl)
       rw [hH_all, hXZ_eq, hZ_eq, ← hH_smv] at hcm; exact hcm
     have hD_nn : 0 ≤ D_dep := by
       have hpSZ1Z2_sum : ∑ sz : S × Z1 × Z2, pSZ1Z2 sz = 1 := by
-        rw [← hP1, Fintype.sum_equiv e_SZ1Z2 _ _ (fun _ => rfl), Fintype.sum_prod_type]
-        simp_rw [Fintype.sum_prod_type]; rfl
+        rw [← hP1, Fintype.sum_equiv e_SZ1Z2 P (fun y => P (e_SZ1Z2.symm y)) (fun _ => rfl), Fintype.sum_prod_type]
+        rw [Fintype.sum_prod_type (f := fun x : S × Z1 × Z2 => ∑ y : M × V1 × V2, P (x.1, x.2.1, x.2.2, y.1, y.2.1, y.2.2))]
+        rfl
       let pS_Z12 : S × (Z1 × Z2) → ℝ := fun x => pSZ1Z2 (x.1, x.2.1, x.2.2)
-      have hpS_Z12_sum : ∑ x, pS_Z12 x = 1 := by
-        let e_1 : S × (Z1 × Z2) ≃ S × Z1 × Z2 := Equiv.refl _
-        rw [Fintype.sum_equiv e_1 _ _ (fun _ => rfl)]; exact hpSZ1Z2_sum
+      have hpS_Z12_sum : ∑ x, pS_Z12 x = 1 := hpSZ1Z2_sum
       have hmi1 := finMutualInfo_nonneg (p := pS_Z12) (fun x => hpSZ1Z2_0 _) hpS_Z12_sum
       have hmL1 : margLeft pS_Z12 = pS := by
         ext s; unfold margLeft; dsimp [pS_Z12, pSZ1Z2, pS]
@@ -617,29 +664,34 @@ theorem ge1_six_term_conservation_identity :
             invFun := fun x => ((x.1, x.2.1), (x.2.2.1, x.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        simp_rw [← Fintype.sum_prod_type]; exact Fintype.sum_equiv e_rem _ _ (fun _ => rfl)
+        rw [← Fintype.sum_prod_type (f := fun y : (Z1 × Z2) × (M × V1 × V2) => P (s, y.1.1, y.1.2, y.2.1, y.2.2.1, y.2.2.2))]
+        exact Fintype.sum_equiv e_rem _ (fun x => P (s, x)) (fun _ => rfl)
       have hmR1_0 : ∀ x, 0 ≤ margRight pS_Z12 x := fun x => Finset.sum_nonneg (fun _ _ => hpSZ1Z2_0 _)
       have hmR1_sum : ∑ x, margRight pS_Z12 x = 1 := by
         unfold margRight; rw [← Fintype.sum_prod_type_right]; exact hpS_Z12_sum
       have hmi2 := finMutualInfo_nonneg hmR1_0 hmR1_sum
       have hmL2 : margLeft (margRight pS_Z12) = pZ1 := by
         ext z1; unfold margLeft margRight; dsimp [pS_Z12, pSZ1Z2, pZ1]
-        let e_rem : Z2 × S × (M × V1 × V2) ≃ S × Z2 × M × V1 × V2 :=
-          { toFun := fun y => (y.2.1, y.1, y.2.2.1, y.2.2.2)
-            invFun := fun x => (x.2.1, (x.1, x.2.2.1, x.2.2.2))
+        let e_rem : (S × Z2) × (M × V1 × V2) ≃ S × Z2 × M × V1 × V2 :=
+          { toFun := fun y => (y.1.1, y.1.2, y.2.1, y.2.2)
+            invFun := fun x => ((x.1, x.2.1), (x.2.2.1, x.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        rw [Finset.sum_comm]; simp_rw [← Fintype.sum_prod_type]
-        exact Fintype.sum_equiv e_rem _ _ (fun _ => rfl)
+        rw [Finset.sum_comm]
+        rw [← Fintype.sum_prod_type (f := fun sz : S × Z2 => ∑ mv : M × V1 × V2, P (sz.1, z1, sz.2, mv.1, mv.2.1, mv.2.2))]
+        rw [← Fintype.sum_prod_type (f := fun y : (S × Z2) × (M × V1 × V2) => P (y.1.1, z1, y.1.2, y.2.1, y.2.2.1, y.2.2.2))]
+        exact Fintype.sum_equiv e_rem _ (fun x => P (x.1, z1, x.2)) (fun _ => rfl)
       have hmR2 : margRight (margRight pS_Z12) = pZ2 := by
         ext z2; unfold margRight; dsimp [pS_Z12, pSZ1Z2, pZ2]
-        let e_rem : Z1 × S × (M × V1 × V2) ≃ S × Z1 × M × V1 × V2 :=
-          { toFun := fun y => (y.2.1, y.1, y.2.2.1, y.2.2.2)
-            invFun := fun x => (x.2.1, (x.1, x.2.2.1, x.2.2.2))
+        let e_rem : (S × Z1) × (M × V1 × V2) ≃ S × Z1 × M × V1 × V2 :=
+          { toFun := fun y => (y.1.1, y.1.2, y.2.1, y.2.2)
+            invFun := fun x => ((x.1, x.2.1), (x.2.2.1, x.2.2.2))
             left_inv := fun _ => rfl
             right_inv := fun _ => rfl }
-        rw [Finset.sum_comm]; simp_rw [← Fintype.sum_prod_type]
-        exact Fintype.sum_equiv e_rem _ _ (fun _ => rfl)
+        rw [Finset.sum_comm]
+        rw [← Fintype.sum_prod_type (f := fun sz : S × Z1 => ∑ mv : M × V1 × V2, P (sz.1, sz.2, z2, mv.1, mv.2.1, mv.2.2))]
+        rw [← Fintype.sum_prod_type (f := fun y : (S × Z1) × (M × V1 × V2) => P (y.1.1, y.1.2, z2, y.2.1, y.2.2.1, y.2.2.2))]
+        exact Fintype.sum_equiv e_rem _ (fun x => P (x.1, x.2.1, z2, x.2.2)) (fun _ => rfl)
       have hH_eq : finEntropy pS_Z12 = finEntropy pSZ1Z2 := by
         unfold finEntropy; rfl
       rw [hmL1, hH_eq] at hmi1; rw [hmL2, hmR2] at hmi2
@@ -655,7 +707,7 @@ theorem ge1_six_term_conservation_identity :
     · dsimp [P]; simp only [Fintype.sum_prod_type, Fintype.sum_bool]
       norm_num
     · intro m s; dsimp [ref]; split_ifs <;> norm_num
-    · intro m; dsimp [ref]; simp only [Fintype.sum_bool]; norm_num
+    · intro m; simp [ref, Fintype.sum_bool]; norm_num
     · have hval : (∑ sm : Bool × Bool, (∑ x : Bool × Bool × Bool × Bool, P (sm.1, x.1, x.2.1, sm.2, x.2.2.1, x.2.2.2)) *
           Real.log ((∑ x : Bool × Bool × Bool × Bool, P (sm.1, x.1, x.2.1, sm.2, x.2.2.1, x.2.2.2)) /
             ((∑ x : Bool × Bool × Bool × Bool × Bool, P (x.1, x.2.1, x.2.2.1, sm.2, x.2.2.2)) * ref sm.2 sm.1))) =
@@ -663,9 +715,7 @@ theorem ge1_six_term_conservation_identity :
         dsimp [P, ref]
         simp only [Fintype.sum_prod_type, Fintype.sum_bool]
         norm_num
-        rw [show (1 / 2 : ℝ) / (1 / 2 * (3 / 5)) = 5 / 3 by norm_num,
-          show (1 / 2 : ℝ) / (1 / 2 * (2 / 5)) = 5 / 2 by norm_num,
-          ← mul_add, ← Real.log_mul (by norm_num) (by norm_num)]
+        rw [← mul_add, ← Real.log_mul (by norm_num) (by norm_num)]
         norm_num
       rw [hval]
       exact mul_pos (by norm_num) (Real.log_pos (by norm_num))
@@ -730,7 +780,8 @@ theorem ge2_posterior_menu_rate_duality :
       rintro r ⟨μ, hμ, rfl⟩
       have h1 := Finset.sum_le_sum (s := Finset.univ)
         (fun ω _ => mul_le_mul_of_nonneg_left (Finset.inf'_le C (Finset.mem_univ ω)) (hμ.1 ω))
-      rwa [← Finset.sum_mul, hμ.2.1, one_mul] at h1
+      rw [← Finset.sum_mul (s := Finset.univ) (f := μ) (a := Cmin), hμ.2.1, one_mul] at h1
+      exact h1
     have h_bdd_D : BddAbove D_set := by
       obtain ⟨μ0, hμ0⟩ := hP_ne
       refine ⟨∑ ω, μ0 ω * C ω, ?_⟩
@@ -763,23 +814,23 @@ theorem ge2_posterior_menu_rate_duality :
           ext μ; simp [Δ]
         rw [h1]
         refine IsClosed.inter (isClosed_iInter (fun ω => isClosed_le continuous_const (continuous_apply ω)))
-          (isClosed_eq (continuous_finset_sum Finset.univ (fun ω _ => continuous_apply ω)) continuous_const)
+          (isClosed_eq (continuous_finsetSum Finset.univ (fun ω _ => continuous_apply ω)) continuous_const)
       refine IsCompact.of_isClosed_subset h_box h_closed (fun μ hμ ω _ => ?_)
       refine ⟨hμ.1 ω, ?_⟩
       have := Finset.single_le_sum (fun x _ => hμ.1 x) (Finset.mem_univ ω); linarith [hμ.2]
     have h_feas_compact : IsCompact P_feas := by
       have h_eq : P_feas = Δ ∩ ((⋂ j : Fin mh, { μ : Ω → ℝ | ∑ ω, μ ω * h j ω = 0 }) ∩
           (⋂ i : Fin md, { μ : Ω → ℝ | ∑ ω, μ ω * d i ω ≤ 0 })) := by
-        ext μ; simp [P_feas, Δ]
+        ext μ; simp only [P_feas, Δ, Set.mem_inter_iff, Set.mem_iInter, Set.mem_setOf_eq]; tauto
       have h_cl1 : IsClosed (⋂ j : Fin mh, { μ : Ω → ℝ | ∑ ω, μ ω * h j ω = 0 }) :=
         isClosed_iInter (fun j => isClosed_eq
-          (continuous_finset_sum Finset.univ (fun ω _ => (continuous_apply ω).mul continuous_const)) continuous_const)
+          (continuous_finsetSum Finset.univ (fun ω _ => (continuous_apply ω).mul continuous_const)) continuous_const)
       have h_cl2 : IsClosed (⋂ i : Fin md, { μ : Ω → ℝ | ∑ ω, μ ω * d i ω ≤ 0 }) :=
         isClosed_iInter (fun i => isClosed_le
-          (continuous_finset_sum Finset.univ (fun ω _ => (continuous_apply ω).mul continuous_const)) continuous_const)
+          (continuous_finsetSum Finset.univ (fun ω _ => (continuous_apply ω).mul continuous_const)) continuous_const)
       rw [h_eq]; exact hΔ_compact.inter_right (h_cl1.inter h_cl2)
     have hcont_C : Continuous (fun μ : Ω → ℝ => ∑ ω, μ ω * C ω) :=
-      continuous_finset_sum Finset.univ (fun ω _ => (continuous_apply ω).mul continuous_const)
+      continuous_finsetSum Finset.univ (fun ω _ => (continuous_apply ω).mul continuous_const)
     obtain ⟨μ_star, hμ_star_mem, hμ_star_min⟩ := h_feas_compact.exists_isMinOn hP_ne hcont_C.continuousOn
     have hR_opt_eq : R_opt = ∑ ω, μ_star ω * C ω := by
       dsimp [R_opt]; apply le_antisymm
@@ -808,14 +859,14 @@ theorem ge2_posterior_menu_rate_duality :
       linarith
     -- Strong duality via quadratic penalty on compact simplex `Δ`
     have h_sup_ge : R_opt ≤ sSup D_set := by
-      letI := Classical.decEq Ω
+      classical
       let pen : (Ω → ℝ) → ℝ := fun μ =>
         ∑ j : Fin mh, (∑ ω, μ ω * h j ω) ^ 2 + ∑ i : Fin md, (max 0 (∑ ω, μ ω * d i ω)) ^ 2
       have hcont_pen : Continuous pen :=
-        (continuous_finset_sum Finset.univ (fun j _ =>
-          (continuous_finset_sum Finset.univ (fun ω _ => (continuous_apply ω).mul continuous_const)).pow 2)).add
-          (continuous_finset_sum Finset.univ (fun i _ =>
-            ((continuous_const.max (continuous_finset_sum Finset.univ
+        (continuous_finsetSum Finset.univ (fun j _ =>
+          (continuous_finsetSum Finset.univ (fun ω _ => (continuous_apply ω).mul continuous_const)).pow 2)).add
+          (continuous_finsetSum Finset.univ (fun i _ =>
+            ((continuous_const.max (continuous_finsetSum Finset.univ
               (fun ω _ => (continuous_apply ω).mul continuous_const)))).pow 2))
       have h_k_exists : ∀ k : ℕ, ∃ (ν : Fin mh → ℝ) (lam : Fin md → ℝ) (μk : Ω → ℝ),
           μk ∈ Δ ∧ (∀ i, 0 ≤ lam i) ∧
@@ -854,20 +905,23 @@ theorem ge2_posterior_menu_rate_duality :
               · intro ω'; dsimp [μt]; split_ifs <;> nlinarith [hμk_mem.1 ω']
               · dsimp [μt]; simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum, hμk_mem.2]
                 rw [Finset.sum_ite_eq' Finset.univ ω (fun _ => (1 : ℝ))]
-                simp; ring
+                simp
             have hFk_le_t : Fk μk ≤ Fk μt := hμk_min hμt_mem
             have hC_diff : ∑ ω', μt ω' * C ω' - ∑ ω', μk ω' * C ω' = t * (C ω - ∑ ω', μk ω' * C ω') := by
-              dsimp [μt]; simp_rw [add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum]
+              dsimp [μt]; simp_rw [add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum,
+                ite_mul, zero_mul, one_mul]
               rw [Finset.sum_ite_eq' Finset.univ ω (fun _ => C ω)]
               simp; ring
             have hh_eq : ∀ j, ∑ ω', μt ω' * h j ω' =
                 ∑ ω', μk ω' * h j ω' + t * (h j ω - ∑ ω', μk ω' * h j ω') := by
-              intro j; dsimp [μt]; simp_rw [add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum]
+              intro j; dsimp [μt]; simp_rw [add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum,
+                ite_mul, zero_mul, one_mul]
               rw [Finset.sum_ite_eq' Finset.univ ω (fun _ => h j ω)]
               simp; ring
             have hd_eq : ∀ i, ∑ ω', μt ω' * d i ω' =
                 ∑ ω', μk ω' * d i ω' + t * (d i ω - ∑ ω', μk ω' * d i ω') := by
-              intro i; dsimp [μt]; simp_rw [add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum]
+              intro i; dsimp [μt]; simp_rw [add_mul, mul_assoc, Finset.sum_add_distrib, ← Finset.mul_sum,
+                ite_mul, zero_mul, one_mul]
               rw [Finset.sum_ite_eq' Finset.univ ω (fun _ => d i ω)]
               simp; ring
             have hpen_diff : (kR / 2) * (pen μt - pen μk) ≤
@@ -895,13 +949,13 @@ theorem ge2_posterior_menu_rate_duality :
                   t ^ 2 * (h j ω - ∑ ω', μk ω' * h j ω') ^ 2) =
                   t * ∑ j, ν j * (h j ω - ∑ ω', μk ω' * h j ω') +
                   t ^ 2 * (kR / 2 * ∑ j, (h j ω - ∑ ω', μk ω' * h j ω') ^ 2) := by
-                simp_rw [Finset.sum_add_distrib, Finset.mul_sum]; dsimp [ν]
+                simp_rw [Finset.sum_add_distrib, mul_add, Finset.mul_sum]; dsimp [ν]
                 congr 1 <;> refine Finset.sum_congr rfl (fun _ _ => by ring)
               have hmul_lam : kR / 2 * ∑ i, (2 * t * max 0 (∑ ω', μk ω' * d i ω') * (d i ω - ∑ ω', μk ω' * d i ω') +
                   t ^ 2 * (d i ω - ∑ ω', μk ω' * d i ω') ^ 2) =
                   t * ∑ i, lam i * (d i ω - ∑ ω', μk ω' * d i ω') +
                   t ^ 2 * (kR / 2 * ∑ i, (d i ω - ∑ ω', μk ω' * d i ω') ^ 2) := by
-                simp_rw [Finset.sum_add_distrib, Finset.mul_sum]; dsimp [lam]
+                simp_rw [Finset.sum_add_distrib, mul_add, Finset.mul_sum]; dsimp [lam]
                 congr 1 <;> refine Finset.sum_congr rfl (fun _ _ => by ring)
               have h3 := mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ kR / 2)
               linarith
@@ -924,7 +978,7 @@ theorem ge2_posterior_menu_rate_duality :
                   ∑ i, lam i * (d i ω - ∑ ω', μk ω' * d i ω') +
                   t * (kR / 2 * (∑ j, (h j ω - ∑ ω', μk ω' * h j ω') ^ 2 +
                     ∑ i, (d i ω - ∑ ω', μk ω' * d i ω') ^ 2)) := by
-              field_simp [ht0.ne']; ring
+              field_simp [ht0.ne']
             rwa [hdiv_eq] at hdiv
           have h_nonneg_cst : 0 ≤ (C ω - ∑ ω', μk ω' * C ω') +
               ∑ j, ν j * (h j ω - ∑ ω', μk ω' * h j ω') +
@@ -965,7 +1019,7 @@ theorem ge2_posterior_menu_rate_duality :
         exact ⟨ν, lam, μk, hμk_mem, hlam0, hFk_le, le_ciInf h_dir⟩
       choose ν_seq lam_seq μ_seq hμ_mem hlam_nn hFk_le h_inf_ge using h_k_exists
       obtain ⟨μ_inf, hμ_inf_mem, h_cl⟩ := hΔ_compact.exists_clusterPt
-        (f := Filter.map μ_seq Filter.atTop) Filter.map_neBot
+        (f := Filter.map μ_seq Filter.atTop)
         (Filter.mem_map.mpr (Filter.Eventually.of_forall hμ_mem))
       have h_pen0 : pen μ_inf = 0 := by
         have hpen_nn : 0 ≤ pen μ_inf := by
@@ -1037,18 +1091,20 @@ theorem ge2_posterior_menu_rate_duality :
       unfold phiCapDeriv; dsimp [x]; exact mul_pos (by norm_num) (Real.log_pos (by norm_num))
     have hpd_mono : StrictMonoOn phiCapDeriv (Set.Ico 0 1) := by
       refine strictMonoOn_of_deriv_pos (convex_Ico 0 1) ?_ ?_
-      · refine (ContinuousOn.log ?_ (fun t ht => by linarith [ht.2])).const_mul (1 / 2)
+      · refine (ContinuousOn.log ?_ (fun t ht => div_ne_zero (by linarith [ht.1]) (by linarith [ht.2]))).const_mul (1 / 2)
         exact (continuousOn_const.add continuousOn_id).div (continuousOn_const.sub continuousOn_id)
           (fun t ht => by linarith [ht.2])
       · intro t ht
         have ht_int : t ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Ico] using ht
         have h1pt : 0 < 1 + t := by linarith [ht_int.1]
         have h1mt : 0 < 1 - t := by linarith [ht_int.2]
-        have d1 := ((hasDerivAt_id t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
-        have d2 := ((hasDerivAt_id t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
+        have d1 : HasDerivAt (fun u : ℝ => Real.log (1 + u)) (1 / (1 + t)) t :=
+          (((hasDerivAt_id t).const_add (1 : ℝ)).congr_deriv (by ring)).log h1pt.ne'
+        have d2 : HasDerivAt (fun u : ℝ => Real.log (1 - u)) ((-1) / (1 - t)) t :=
+          (((hasDerivAt_id t).const_sub (1 : ℝ)).congr_deriv (by ring)).log h1mt.ne'
         have dphi : HasDerivAt phiCapDeriv (1 / (1 - t ^ 2)) t := by
           have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds t := isOpen_Ioo.mem_nhds ⟨by linarith [ht_int.1], ht_int.2⟩
-          refine (((d1.sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
+          refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
             (Filter.eventuallyEq_of_mem hmem (fun u hu => by
               unfold phiCapDeriv
               rw [Real.log_div (by linarith [hu.1] : 0 < 1 + u).ne' (by linarith [hu.2] : 0 < 1 - u).ne']))).congr_deriv ?_
@@ -1121,12 +1177,12 @@ theorem ge2a_irrational_posterior_counterexample :
   intro a
   have hsqrt2_pos : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
   have hsqrt2_lt2 : Real.sqrt 2 < 2 := by
-    rw [show (2 : ℝ) = Real.sqrt 4 by simp]; exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    rw [show (2 : ℝ) = Real.sqrt 4 by norm_num]; exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have ha_bounds : 0 < a ∧ a < 1 := ⟨by dsimp [a]; positivity, by dsimp [a]; linarith⟩
   have h_no_nat_sq : ∀ k m : ℕ, 2 * k ^ 2 = m ^ 2 → k = 0 := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro m hkm
       by_contra hk0
       have hk_pos : 0 < k := Nat.pos_of_ne_zero hk0
@@ -1147,7 +1203,7 @@ theorem ge2a_irrational_posterior_counterexample :
       have ha2 : a ^ 2 = 1 / 8 := by dsimp [a]; nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
       rw [div_pow, ha2, div_eq_div_iff (pow_ne_zero 2 hqR.ne') (by norm_num)] at heq
       have heqN : (8 * pabs ^ 2 : ℕ) = q ^ 2 := by
-        exact_mod_cast (by linarith : (pabs : ℝ) ^ 2 * 8 = (q : ℝ) ^ 2 * 1)
+        exact_mod_cast (by linarith : (8 : ℝ) * (pabs : ℝ) ^ 2 = (q : ℝ) ^ 2)
       have h2N : 2 * (2 * pabs) ^ 2 = q ^ 2 := by linarith
       have h2p0 := h_no_nat_sq (2 * pabs) q h2N
       have hq2_0 : q ^ 2 = 0 := by rw [← h2N, h2p0]; norm_num
@@ -1155,7 +1211,8 @@ theorem ge2a_irrational_posterior_counterexample :
       omega
     have h_abs := hsq_ne p.natAbs
     have hp_sq : (p.natAbs : ℝ) ^ 2 = (p : ℝ) ^ 2 := by
-      have : ((p.natAbs : ℕ) : ℝ) = |(p : ℝ)| := by simp [Int.abs_eq_natAbs]
+      have : ((p.natAbs : ℕ) : ℝ) = |(p : ℝ)| := by
+        rw [← Int.cast_abs, Int.abs_eq_natAbs]
       rw [this, sq_abs]
     constructor
     · intro h
@@ -1175,9 +1232,10 @@ theorem ge2a_irrational_posterior_counterexample :
     rw [hemp_eq]; exact h_irr num cell.card hcard_pos
   · refine ⟨by linarith, by linarith, by linarith, by linarith, by ring, by ring, by ring, ?_⟩
     unfold phiCap
+    rw [binEnt_half]
     have h_symm : binEnt ((1 - a) / 2) = binEnt ((1 + a) / 2) := by
       rw [← binEnt_symm]; congr 1; ring
-    rw [h_symm]; ring
+    dsimp only; rw [h_symm]; ring
 
 /-- **GE3**: Private stochastic moment repair on arbitrary finite posterior menus:
 (1) Given an interior feasible mixture `μ_in` and axis perturbations `μ_plus, μ_minus` of radius
@@ -1223,7 +1281,7 @@ theorem ge3_private_stochastic_moment_repair :
       have h2 : (1 - δ) / δ * |∑ ω, μ ω * h j ω| ≤ r_in / (m : ℝ) := by
         have hmul := mul_le_mul_of_nonneg_left h1 (div_pos (by linarith : 0 < 1 - δ) hδ0).le
         have hid : (1 - δ) / δ * (δ * r_in / ((m : ℝ) * (1 - δ))) = r_in / (m : ℝ) := by
-          field_simp [hδ0.ne', (by linarith : 1 - δ ≠ 0), hmR.ne']; ring
+          field_simp [hδ0.ne', (by linarith : 1 - δ ≠ 0), hmR.ne']
         linarith
       rw [div_le_one hr_in]
       have h3 : (m : ℝ) * ((1 - δ) / δ * |∑ ω, μ ω * h j ω|) ≤ (m : ℝ) * (r_in / (m : ℝ)) :=
@@ -1301,7 +1359,7 @@ theorem ge3_private_stochastic_moment_repair :
           (fun ω _ => mul_le_mul_of_nonneg_left (hCmax ω) (hfb0 ω))
         rwa [← Finset.sum_mul, hfb1, one_mul] at hle
       nlinarith [hδ0]
-  · simp only [Nat.factorial_zero, Nat.factorial_one, Nat.factorial_two, Nat.factorial_succ]
+  · simp only [Nat.factorial_zero, Nat.factorial_succ]
     refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, fun z k => by fin_cases z <;> fin_cases k <;> norm_num⟩
 
 /-- **GE4**: Full-support open-simplex exact posterior representation without fallback or slack:
@@ -1355,7 +1413,6 @@ theorem ge4_full_support_exact_posterior_coding :
       rw [← Finset.mul_sum, hx1, mul_one, Finset.sum_add_distrib, Finset.sum_const,
         Finset.card_fin, nsmul_eq_mul, mul_one] at hsum
       linarith
-    letI := Classical.decEq (Fin d)
     let q : Fin d → Fin d → ℝ := fun t s => ((k s : ℝ) + (if s = t then (r : ℝ) else 0)) / (M : ℝ)
     rcases Nat.eq_zero_or_pos r with hr0_nat | hr_pos_nat
     · have hrR0 : (r : ℝ) = 0 := by exact_mod_cast hr0_nat
@@ -1376,16 +1433,16 @@ theorem ge4_full_support_exact_posterior_coding :
           dsimp [q]; field_simp [hM_pos.ne']; push_cast; rfl
       · intro t; dsimp [q]; rw [← Finset.sum_div, Finset.sum_add_distrib]
         have h_ite : ∑ s : Fin d, (if s = t then (r : ℝ) else 0) = (r : ℝ) := by
-          rw [Finset.sum_ite_eq Finset.univ t]; simp
+          rw [Finset.sum_ite_eq' Finset.univ t]; simp
         rw [h_ite, hr_eq]; field_simp [hM_pos.ne']; ring
       · intro t; dsimp [w]; split_ifs <;> norm_num
-      · dsimp [w]; rw [Finset.sum_ite_eq Finset.univ ⟨0, hd⟩]; simp
+      · dsimp [w]; rw [Finset.sum_ite_eq' Finset.univ (⟨0, hd⟩ : Fin d)]; simp
       · intro s
         have hq_const : ∀ t, q t s = x s := fun t => by
           dsimp [q]; rw [hrR0]; simp only [ite_self, add_zero, hx_eq_k s]; field_simp [hM_pos.ne']
         simp_rw [hq_const, ← Finset.sum_mul]
         have hw1 : ∑ t : Fin d, w t = 1 := by
-          dsimp [w]; rw [Finset.sum_ite_eq Finset.univ ⟨0, hd⟩]; simp
+          dsimp [w]; rw [Finset.sum_ite_eq' Finset.univ (⟨0, hd⟩ : Fin d)]; simp
         rw [hw1, one_mul]
       · intro t s
         have hq_const : q t s = x s := by
@@ -1402,7 +1459,7 @@ theorem ge4_full_support_exact_posterior_coding :
           dsimp [q]; field_simp [hM_pos.ne']; push_cast; rfl
       · intro t; dsimp [q]; rw [← Finset.sum_div, Finset.sum_add_distrib]
         have h_ite : ∑ s : Fin d, (if s = t then (r : ℝ) else 0) = (r : ℝ) := by
-          rw [Finset.sum_ite_eq Finset.univ t]; simp
+          rw [Finset.sum_ite_eq' Finset.univ t]; simp
         rw [h_ite, hr_eq]; field_simp [hM_pos.ne']; ring
       · intro t; dsimp [w]; exact div_nonneg (sub_nonneg.mpr (hk_le t)) hrR_pos.le
       · dsimp [w]; rw [← Finset.sum_div, Finset.sum_sub_distrib, ← Finset.mul_sum, hx1, mul_one, ← hr_eq]
@@ -1413,10 +1470,9 @@ theorem ge4_full_support_exact_posterior_coding :
           exact div_self hrR_pos.ne'
         have hid : ∀ t, w t * q t s = (k s : ℝ) / (M : ℝ) * w t +
             (if t = s then w t * ((r : ℝ) / (M : ℝ)) else 0) := fun t => by
-          dsimp [q]; split_ifs with hst hts <;> first | (subst hst; ring) | (exfalso; exact hts hst.symm) |
-            (exfalso; exact hst hts.symm) | ring
+          by_cases hts : t = s <;> simp [q, hts, eq_comm] <;> ring
         simp_rw [hid, Finset.sum_add_distrib, ← Finset.mul_sum, hw1, mul_one]
-        rw [Finset.sum_ite_eq Finset.univ s]
+        rw [Finset.sum_ite_eq' Finset.univ s]
         simp only [Finset.mem_univ, ↓reduceIte]
         dsimp [w]; field_simp [hrR_pos.ne', hM_pos.ne']; ring
       · intro t s
@@ -1494,7 +1550,7 @@ lemma eucNorm_smul {n : ℕ} (c : ℝ) (x : Fin n → ℝ) : eucNorm (fun i => c
   rw [hid, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
 
 lemma sqNorm_continuous {n : ℕ} : Continuous (sqNorm : (Fin n → ℝ) → ℝ) :=
-  continuous_finset_sum Finset.univ (fun i _ => (continuous_apply i).pow 2)
+  continuous_finsetSum Finset.univ (fun i _ => (continuous_apply i).pow 2)
 
 lemma eucNorm_continuous {n : ℕ} : Continuous (eucNorm : (Fin n → ℝ) → ℝ) :=
   sqNorm_continuous.sqrt
@@ -1564,12 +1620,11 @@ theorem ed0_refutation_zero_cushion_minimum_memory :
       rw [Fintype.card_fin, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]; exact hN
     exact Fintype.exists_ne_map_eq_of_card_lt enc hcard
   · intro n hn ρ_edit hρ G _ g_act hg1
-    have hcard_eq : Fintype.card (Fin n → Bool) = Fintype.card (Fin (2 ^ n)) := by
-      rw [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, Fintype.card_fin]
+    have hcard_eq : Fintype.card (Fin n → Bool) = 2 ^ n := by
+      rw [Fintype.card_fun, Fintype.card_bool, Fintype.card_fin]
     let enc : (Fin n → Bool) ≃ Fin (2 ^ n) := Fintype.equivFinOfCardEq hcard_eq
     let old_ans : (Fin n → Bool) → (Fin n → Bool) := id
     let base_score : (Fin n → Bool) → Fin n → ℝ := fun x i => -(ρ_edit / 2) * (if x i then 1 else -1)
-    letI := Classical.decEq (Fin n)
     let edit_vec : Fin n → ℝ → Fin n → ℝ := fun i y j => if j = i then y else 0
     refine ⟨enc, old_ans, base_score, edit_vec, ?_, fun x => enc.symm_apply_apply x, fun _ => rfl, ?_⟩
     · rw [Fintype.card_fin, Nat.cast_pow, Nat.cast_ofNat, Real.log_pow, sub_self]
@@ -1579,7 +1634,7 @@ theorem ed0_refutation_zero_cushion_minimum_memory :
         have hid : ∑ j : Fin n, (if j = i then y else 0) ^ 2 = y ^ 2 := by
           have hid2 : ∀ j : Fin n, (if j = i then y else 0) ^ 2 = if j = i then y ^ 2 else 0 :=
             fun j => by split_ifs <;> ring
-          simp_rw [hid2]; rw [Finset.sum_ite_eq Finset.univ i]; simp
+          simp_rw [hid2]; rw [Finset.sum_ite_eq' Finset.univ i]; simp
         rw [hid, Real.sqrt_sq_eq_abs]
       refine ⟨hnorm, ?_, ?_, ?_⟩
       · intro x j hji; dsimp [edit_vec]; simp only [hji, ↓reduceIte, zero_mul, add_zero]
@@ -1638,7 +1693,6 @@ theorem ed0a_refutation_paid_panel_and_noisy_frame :
       --    via covariant update `θ = y * c * β * e_i` (`‖θ‖ ≤ ρ_edit`), preserving all other sites
       (Real.log (Fintype.card (Fin (2 ^ n)) : ℝ) - (n : ℝ) * Real.log 2 = 0) ∧
       (∀ (i : Fin n) (y : ℝ), |y| = 1 →
-        letI := Classical.decEq (Fin n)
         let θ : Fin n → ℝ := fun j => if j = i then y * c * β else 0
         eucNorm θ = c * β ∧ eucNorm θ ≤ ρ_edit ∧
         (∀ x : Fin n → Bool, ∀ j : Fin n, j ≠ i → θ j * pm (x j) = 0) ∧
@@ -1649,8 +1703,11 @@ theorem ed0a_refutation_paid_panel_and_noisy_frame :
             c ^ 2 * (1 - β ^ 2 * p_pil ^ 2) ∧
           c ^ 2 * (1 - β ^ 2 * p_pil ^ 2) < c ^ 2)) := by
   intro n d hn hd t β ρ_edit c p_pil ht0 htβ hβ1 hρ hc0 hcβ hp0 hp1 pm prob
+  have hprob : ∀ e Z g u, prob e Z g u =
+      (1 + pm Z * β * ∏ k : Fin d, pm (e k)) / (2 ^ (d + 1) : ℝ) * ((1 + pm u * pm g * p_pil) / 4) :=
+    fun _ _ _ _ => rfl
   have hpm2 : ∀ b, pm b ^ 2 = 1 := fun b => by dsimp [pm]; cases b <;> norm_num
-  have hpm_sum : ∑ b : Bool, pm b = 0 := by dsimp [pm]; rw [Fintype.sum_bool]; norm_num
+  have hpm_sum : ∑ b : Bool, pm b = 0 := by simp [pm]
   have hpm_prod_sq : ∀ e : Fin d → Bool, (∏ k : Fin d, pm (e k)) ^ 2 = 1 := fun e => by
     rw [← Finset.prod_pow]; exact Finset.prod_eq_one (fun k _ => hpm2 (e k))
   have hpm_prod_abs : ∀ e : Fin d → Bool, |∏ k : Fin d, pm (e k)| = 1 := fun e => by
@@ -1689,15 +1746,15 @@ theorem ed0a_refutation_paid_panel_and_noisy_frame :
     simp only [Fintype.sum_bool]; dsimp [pm]; norm_num; ring
   have heZ_sum : ∀ g u : Bool, ∑ e : Fin d → Bool, ∑ Z : Bool, prob e Z g u =
       (1 + pm u * pm g * p_pil) / 4 := by
-    intro g u; dsimp [prob]
+    intro g u; simp_rw [hprob]
     have hZ : ∀ e : Fin d → Bool, ∑ Z : Bool, (1 + pm Z * β * ∏ k : Fin d, pm (e k)) / (2 ^ (d + 1) : ℝ) =
         (1 : ℝ) / (2 ^ d : ℝ) := by
-      intro e; simp only [Fintype.sum_bool]; dsimp [pm]; rw [pow_succ]; norm_num; ring
+      intro e; rw [Fintype.sum_bool]; dsimp [pm]; rw [pow_succ]; norm_num; ring
     simp_rw [← Finset.sum_mul, hZ]
-    rw [Finset.sum_const, Finset.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
     push_cast; rw [mul_one_div_cancel (by positivity : (2 : ℝ) ^ d ≠ 0), one_mul]
   refine ⟨?_, ?_, ?_, ?_, by linarith, ?_, ?_, ?_, ?_⟩
-  · intro e Z g u; dsimp [prob]
+  · intro e Z g u; rw [hprob]
     have h1 : |pm Z * β * ∏ k : Fin d, pm (e k)| ≤ 1 := by
       rw [abs_mul, abs_mul, hpm_prod_abs, mul_one]
       have hz1 : |pm Z| = 1 := by dsimp [pm]; cases Z <;> norm_num
@@ -1709,20 +1766,19 @@ theorem ed0a_refutation_paid_panel_and_noisy_frame :
       rw [hu1, hg1, one_mul, one_mul, abs_of_pos hp0]; exact hp1.le
     have ha := abs_le.mp h1; have hb := abs_le.mp h2
     exact mul_nonneg (div_nonneg (by linarith) (by positivity)) (div_nonneg (by linarith) (by norm_num))
-  · simp_rw [Finset.sum_comm (s := Finset.univ) (t := Finset.univ)]
-    have h_inner : ∀ e : Fin d → Bool, ∑ g : Bool, ∑ u : Bool, ∑ Z : Bool, prob e Z g u =
+  · have h_inner : ∀ e : Fin d → Bool, ∑ g : Bool, ∑ u : Bool, ∑ Z : Bool, prob e Z g u =
         (1 : ℝ) / (2 ^ d : ℝ) := by
       intro e
       have hZ_sum : ∀ g u, ∑ Z : Bool, prob e Z g u =
           ((1 : ℝ) / (2 ^ d : ℝ)) * ((1 + pm u * pm g * p_pil) / 4) := by
-        intro g u; dsimp [prob]; simp_rw [← Finset.sum_mul, Fintype.sum_bool]
+        intro g u; simp_rw [hprob, ← Finset.sum_mul]; rw [Fintype.sum_bool]
         dsimp [pm]; rw [pow_succ]; norm_num; ring
       simp_rw [hZ_sum, ← Finset.mul_sum, hgu_sum, mul_one]
     have h_re : (∑ e : Fin d → Bool, ∑ Z : Bool, ∑ g : Bool, ∑ u : Bool, prob e Z g u) =
         ∑ e : Fin d → Bool, ∑ g : Bool, ∑ u : Bool, ∑ Z : Bool, prob e Z g u := by
       refine Finset.sum_congr rfl (fun e _ => ?_)
       rw [Finset.sum_comm]; refine Finset.sum_congr rfl (fun g _ => ?_); rw [Finset.sum_comm]
-    rw [h_re]; simp_rw [h_inner, Finset.sum_const, Finset.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
+    rw [h_re]; simp_rw [h_inner, Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
     push_cast; exact mul_one_div_cancel (by positivity : (2 : ℝ) ^ d ≠ 0)
   · have h1 := phiCap_ge_sq_div_two (by linarith : (-1 : ℝ) ≤ β) hβ1.le
     nlinarith [sq_pos_of_pos (lt_trans ht0 htβ)]
@@ -1735,12 +1791,11 @@ theorem ed0a_refutation_paid_panel_and_noisy_frame :
         have := hpm_prod_sq e; exact sq_eq_one_iff.mp this
       have hZ_cases : pm Z = 1 ∨ pm Z = -1 := by dsimp [pm]; cases Z <;> simp
       rcases hS_cases with hS1 | hS1 <;> rcases hZ_cases with hZ1 | hZ1 <;>
-        simp [hS1, hZ1]; norm_num
+        simp [hS1, hZ1] <;> norm_num
     simp_rw [h_per_eZ]
     have hZ_eval : ∀ e g u, ∑ Z : Bool, prob e Z g u * ((1 - pm Z * (∏ k : Fin d, pm (e k))) / 2 + (β - t) / 2) =
         ((1 - t) / 2) * ((1 : ℝ) / (2 ^ d : ℝ)) * ((1 + pm u * pm g * p_pil) / 4) := by
-      intro e g u; dsimp [prob]
-      simp only [Fintype.sum_bool]
+      intro e g u; simp_rw [hprob, Fintype.sum_bool]
       have h1 : pm true = 1 := rfl; have h2 : pm false = -1 := rfl
       rw [h1, h2, pow_succ]
       have hSsq := hpm_prod_sq e
@@ -1763,11 +1818,12 @@ theorem ed0a_refutation_paid_panel_and_noisy_frame :
           prob e Z g u * ((1 - pm Z * (∏ k, pm (e k))) / 2 + (β - t) / 2) := by
       refine Finset.sum_congr rfl (fun e _ => ?_)
       rw [Finset.sum_comm]; refine Finset.sum_congr rfl (fun g _ => ?_); rw [Finset.sum_comm]
-    rw [h_re]; simp_rw [hZ_eval, ← Finset.mul_sum, hgu_sum, mul_one]
-    rw [Finset.sum_const, Finset.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
+    rw [h_re]; simp_rw [hZ_eval, mul_assoc, ← Finset.mul_sum, hgu_sum, mul_one]
+    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
     push_cast; field_simp [(by positivity : (2 : ℝ) ^ d ≠ 0)]; ring
   · intro g u
-    rw [← Finset.sum_mul, Finset.sum_comm, heZ_sum g u]; ring
+    simp_rw [← Finset.sum_mul]
+    rw [Finset.sum_comm, heZ_sum g u]; ring
   · have hid_term : ∀ e Z g u, prob e Z g u * (p_pil * pm u) ^ 2 = prob e Z g u * p_pil ^ 2 := by
       intro e Z g u; rw [mul_pow, hpm2 u, mul_one]
     simp_rw [hid_term, ← Finset.sum_mul]
@@ -1782,21 +1838,20 @@ theorem ed0a_refutation_paid_panel_and_noisy_frame :
         intro e
         have hZ_sum : ∀ g u, ∑ Z : Bool, prob e Z g u =
             ((1 : ℝ) / (2 ^ d : ℝ)) * ((1 + pm u * pm g * p_pil) / 4) := by
-          intro g u; dsimp [prob]; simp_rw [← Finset.sum_mul, Fintype.sum_bool]
+          intro g u; simp_rw [hprob, ← Finset.sum_mul]; rw [Fintype.sum_bool]
           dsimp [pm]; rw [pow_succ]; norm_num; ring
         simp_rw [hZ_sum, ← Finset.mul_sum, hgu_sum, mul_one]
-      simp_rw [h_inner, Finset.sum_const, Finset.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
+      simp_rw [h_inner, Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
       push_cast; exact mul_one_div_cancel (by positivity : (2 : ℝ) ^ d ≠ 0)
     rw [hsum1, one_mul]
   · rw [Fintype.card_fin, Nat.cast_pow, Nat.cast_ofNat, Real.log_pow, sub_self]
   · intro i y hy
-    letI := Classical.decEq (Fin n)
     let θ : Fin n → ℝ := fun j => if j = i then y * c * β else 0
     have hnorm : eucNorm θ = c * β := by
       unfold eucNorm sqNorm; dsimp [θ]
       have hid : ∀ j : Fin n, (if j = i then y * c * β else 0) ^ 2 = if j = i then (y * c * β) ^ 2 else 0 :=
         fun j => by split_ifs <;> ring
-      simp_rw [hid]; rw [Finset.sum_ite_eq Finset.univ i]; simp
+      simp_rw [hid]; rw [Finset.sum_ite_eq' Finset.univ i]; simp
       rw [Real.sqrt_sq_eq_abs, abs_mul, abs_mul, hy, one_mul, abs_of_pos hc0, abs_of_pos (lt_trans ht0 htβ)]
     refine ⟨hnorm, by rw [hnorm]; exact hcβ, ?_, ?_⟩
     · intro x j hji; dsimp [θ]; rw [umt_ite_neg hji, zero_mul]
@@ -1827,16 +1882,16 @@ theorem ed0a_refutation_paid_panel_and_noisy_frame :
           intro e
           have hZ_sum : ∀ g u, ∑ Z : Bool, prob e Z g u =
               ((1 : ℝ) / (2 ^ d : ℝ)) * ((1 + pm u * pm g * p_pil) / 4) := by
-            intro g u; dsimp [prob]; simp_rw [← Finset.sum_mul, Fintype.sum_bool]
+            intro g u; simp_rw [hprob, ← Finset.sum_mul]; rw [Fintype.sum_bool]
             dsimp [pm]; rw [pow_succ]; norm_num; ring
           simp_rw [hZ_sum, ← Finset.mul_sum, hgu_sum, mul_one]
-        simp_rw [h_inner, Finset.sum_const, Finset.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
+        simp_rw [h_inner, Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
         push_cast; exact mul_one_div_cancel (by positivity : (2 : ℝ) ^ d ≠ 0)
       have h_cross_sum : ∑ e : Fin d → Bool, ∑ Z : Bool, ∑ g : Bool, ∑ u : Bool,
           prob e Z g u * ((pm Z * ∏ k, pm (e k)) * (pm u * pm g)) = β * p_pil := by
         have hZ_cross : ∀ e g u, ∑ Z : Bool, prob e Z g u * (pm Z * ∏ k, pm (e k)) =
             (β / (2 ^ d : ℝ)) * ((1 + pm u * pm g * p_pil) / 4) := by
-          intro e g u; dsimp [prob]; simp only [Fintype.sum_bool]
+          intro e g u; simp_rw [hprob]; rw [Fintype.sum_bool]
           have h1 : pm true = 1 := rfl; have h2 : pm false = -1 := rfl
           rw [h1, h2, pow_succ]
           have hS2 := hpm_prod_sq e
@@ -1854,8 +1909,8 @@ theorem ed0a_refutation_paid_panel_and_noisy_frame :
           refine Finset.sum_congr rfl (fun u _ => ?_)
           rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun Z _ => by ring)
         rw [h_re]
-        simp_rw [hZ_cross, mul_assoc, ← Finset.mul_sum, hgu_cross, Finset.sum_const,
-          Finset.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
+        simp_rw [hZ_cross, mul_assoc, ← Finset.mul_sum, hgu_cross, Finset.sum_const, Finset.card_univ,
+          Fintype.card_fun, Fintype.card_bool, Fintype.card_fin, nsmul_eq_mul]
         push_cast; field_simp [(by positivity : (2 : ℝ) ^ d ≠ 0)]; ring
       have hid_sum : (∑ e : Fin d → Bool, ∑ Z : Bool, ∑ g : Bool, ∑ u : Bool,
             prob e Z g u * (c ^ 2 * (β ^ 2 * p_pil ^ 2 + 1 - 2 * β * p_pil * (pm Z * ∏ k, pm (e k)) * (pm u * pm g)))) =
@@ -1928,7 +1983,7 @@ theorem ed1_protected_linear_inverse_and_local_stability :
         have hcont_obj : Continuous obj := by
           refine Continuous.comp sqNorm_continuous ?_
           refine continuous_pi (fun i => ?_)
-          exact (continuous_finset_sum Finset.univ (fun j _ => continuous_const.mul (continuous_apply j))).sub
+          exact (continuous_finsetSum Finset.univ (fun j _ => continuous_const.mul (continuous_apply j))).sub
             continuous_const
         obtain ⟨v_star, hv_mem, hv_min⟩ := hB_compact.exists_isMinOn hB_ne hcont_obj.continuousOn
         refine ⟨v_star, hv_mem, ?_⟩
@@ -2202,7 +2257,7 @@ theorem ed1_protected_linear_inverse_and_local_stability :
           simp_rw [hid, Finset.sum_ite_eq Finset.univ ⟨0, hm⟩]; simp
         have hcont_K : Continuous (fun s : Fin m → ℝ => eucNorm (matTmulVec Ke s)) :=
           eucNorm_continuous.comp (continuous_pi fun j =>
-            continuous_finset_sum Finset.univ fun i _ => continuous_const.mul (continuous_apply i))
+            continuous_finsetSum Finset.univ fun i _ => continuous_const.mul (continuous_apply i))
         obtain ⟨s_min, hs_min_mem, hs_min_le⟩ := hS_compact.exists_isMinOn ⟨u0, hu0⟩ hcont_K.continuousOn
         have hs_min_pos : 0 < eucNorm (matTmulVec Ke s_min) := by
           by_contra hle0
@@ -2281,7 +2336,7 @@ theorem ed1_protected_linear_inverse_and_local_stability :
       exact IsCompact.of_isClosed_subset (isCompact_univ_pi (fun _ => isCompact_Icc))
         (isClosed_le eucNorm_continuous continuous_const) hB_box
     obtain ⟨v_lim, hv_lim_mem, h_cl⟩ := hB_compact.exists_clusterPt
-      (f := Filter.map seq Filter.atTop) Filter.map_neBot
+      (f := Filter.map seq Filter.atTop)
       (Filter.mem_map.mpr (Filter.Eventually.of_forall hseq_R))
     have h_diff_zero : eucNorm (T v_lim - v_lim) = 0 := by
       by_contra hne
@@ -2347,7 +2402,7 @@ theorem ed1_protected_linear_inverse_and_local_stability :
     have h_le0 : eucNorm (v' - v_lim) ≤ 0 := nonpos_of_mul_nonpos_right h_eq0 (sub_pos.mpr hη1)
     exact sub_eq_zero.mp ((eucNorm_eq_zero _).mp (le_antisymm h_le0 (eucNorm_nonneg _)))
   · refine ⟨?_, fun u hu => sq_eq_zero_iff.mp hu⟩
-    simpa using ((hasDerivAt_id (0 : ℝ)).pow 2).congr_deriv (by ring)
+    simpa only [pow_one, mul_zero] using hasDerivAt_pow 2 (0 : ℝ)
 
 /-- `ED2` error modulus `g(r) = η * r + L * r^2 / 2`. -/
 def ed2G (η L r : ℝ) : ℝ := η * r + L * r ^ 2 / 2
@@ -2535,7 +2590,7 @@ theorem ed2_derivative_uncertainty_three_optima :
               rw [hg_def]
               have h1 : matMulVec J u i - b i + (-c / eucNorm d) * d i * g =
                   (1 - (c * g) / eucNorm d) * d i := by dsimp [d]; ring
-              rw [h1, hcg_eq]; field_simp [hd_pos.ne']
+              rw [h1, hcg_eq]; field_simp [hd_pos.ne'] <;> ring
             have h_rem_nn : 0 ≤ (eucNorm d - min g (eucNorm d)) / eucNorm d :=
               div_nonneg (sub_nonneg.mpr (min_le_right _ _)) hd_pos.le
             rw [hFu_diff, eucNorm_smul, abs_of_nonneg h_rem_nn, div_mul_cancel₀ _ hd_pos.ne']
@@ -2658,7 +2713,7 @@ theorem ed2_derivative_uncertainty_three_optima :
             rw [← ha0, min_eq_left hη]; linarith [sq_nonneg (eucNorm u)]
           · -- Write `dotProd g u - min a η * dotProd w u = (a - min a η) * (dotProd g u / a)`:
             have h_id : dotProd g u - min a η * dotProd w u = (a - min a η) * (dotProd g u / a) := by
-              rw [h_wu_eq]; field_simp [ha_pos.ne']
+              rw [h_wu_eq]; field_simp [ha_pos.ne'] <;> ring
             have h_diff_nn : 0 ≤ a - min a η := sub_nonneg.mpr (min_le_left _ _)
             have h_ratio_le : dotProd g u / a ≤ eucNorm u := (div_le_iff₀ ha_pos).mpr h_dot_le
             have h_mul := mul_le_mul_of_nonneg_left h_ratio_le h_diff_nn
@@ -2681,10 +2736,10 @@ theorem ed2_derivative_uncertainty_three_optima :
         Finset.prod_eq_zero (Finset.mem_univ i) (by ring)
       rw [hid, mul_zero]
     · have d_id : HasDerivAt (fun u : ℝ => u) 1 0 := hasDerivAt_id 0
-      have d0 := ((hasDerivAt_id 0).sub_const (x_pts 0)).pow 2
-      have d1 := ((hasDerivAt_id 0).sub_const (x_pts 1)).pow 2
-      have d2 := ((hasDerivAt_id 0).sub_const (x_pts 2)).pow 2
-      have d_all := d_id.mul ((d0.mul d1).mul d2)
+      have d0 := ((hasDerivAt_id 0).sub_const (x_pts 0)).fun_pow 2
+      have d1 := ((hasDerivAt_id 0).sub_const (x_pts 1)).fun_pow 2
+      have d2 := ((hasDerivAt_id 0).sub_const (x_pts 2)).fun_pow 2
+      have d_all := d_id.fun_mul ((d0.fun_mul d1).fun_mul d2)
       have h_eq_fn : (fun u : ℝ => u * (((u - x_pts 0) ^ 2 * (u - x_pts 1) ^ 2) * (u - x_pts 2) ^ 2)) =
           (fun u : ℝ => u * ∏ j : Fin 3, (u - x_pts j) ^ 2) := by
         ext u; rw [Fin.prod_univ_three]; ring
@@ -2787,10 +2842,10 @@ theorem ed3_frozen_transcript_protected_ball
     have hΦ_cont : Continuous Φ := by
       refine ((continuous_const.mul (sqNorm_continuous.add continuous_const).sqrt).add ?_).add
         (continuous_const.mul sqNorm_continuous)
-      refine continuous_finset_sum Finset.univ (fun z _ => continuous_const.mul ?_)
+      refine continuous_finsetSum Finset.univ (fun z _ => continuous_const.mul ?_)
       have hr_cont : Continuous (fun v : Fin p → ℝ => matTmulVec (A z) s - matTmulVec (H z) v) :=
         continuous_const.sub (continuous_pi fun k =>
-          continuous_finset_sum Finset.univ fun i _ => continuous_const.mul (continuous_apply i))
+          continuous_finsetSum Finset.univ fun i _ => continuous_const.mul (continuous_apply i))
       exact ((sqNorm_continuous.comp hr_cont).add continuous_const).sqrt
     obtain ⟨v_min, _, hv_isMin⟩ := hB_compact.exists_isMinOn ⟨0, h0_mem⟩ hΦ_cont.continuousOn
     have hv_global : ∀ v : Fin p → ℝ, Φ v_min ≤ Φ v := by
@@ -3097,16 +3152,16 @@ theorem ed3_frozen_transcript_protected_ball
     IsCompact.of_isClosed_subset (isCompact_univ_pi (fun _ => isCompact_univ_pi (fun _ => isCompact_Icc)))
       hK_u_closed hK_u_box
   obtain ⟨u_star, hu_star_ball, h_cl⟩ := hK_u_compact.exists_clusterPt
-    (f := Filter.map seq_uv Filter.atTop) Filter.map_neBot
+    (f := Filter.map seq_uv Filter.atTop)
     (Filter.mem_map.mpr (Filter.Eventually.of_forall (fun k => (hseq_spec k).1)))
   have hcont_H : Continuous (fun u : Z → Fin d → ℝ => eucNorm (∑ z, matMulVec (H z) (u z))) :=
-    eucNorm_continuous.comp (continuous_finset_sum Finset.univ fun z _ =>
-      continuous_pi fun i => continuous_finset_sum Finset.univ fun j _ =>
+    eucNorm_continuous.comp (continuous_finsetSum Finset.univ fun z _ =>
+      continuous_pi fun i => continuous_finsetSum Finset.univ fun j _ =>
         continuous_const.mul ((continuous_apply j).comp (continuous_apply z)))
   have hcont_primal : Continuous primalObj :=
-    continuous_finset_sum Finset.univ fun i _ => continuous_const.mul ((continuous_apply i).comp
-      (continuous_finset_sum Finset.univ fun z _ => continuous_pi fun i' =>
-        continuous_finset_sum Finset.univ fun j _ =>
+    continuous_finsetSum Finset.univ fun i _ => continuous_const.mul ((continuous_apply i).comp
+      (continuous_finsetSum Finset.univ fun z _ => continuous_pi fun i' =>
+        continuous_finsetSum Finset.univ fun j _ =>
           continuous_const.mul ((continuous_apply j).comp (continuous_apply z))))
   have hu_star_prot : eucNorm (∑ z, matMulVec (H z) (u_star z)) ≤ ζ := by
     by_contra hgt
@@ -3412,7 +3467,7 @@ lemma binEnt_ge_two_log_two_mul {x : ℝ} (hx0 : 0 ≤ x) (hx12 : x ≤ 1 / 2) :
   let g : ℝ → ℝ := fun u => binEnt u - 2 * Real.log 2 * u
   have hg_cont : Continuous g := binEnt_continuous.sub (continuous_const.mul continuous_id)
   have hg_deriv : ∀ u ∈ Set.Ioo (0 : ℝ) (1 / 2), HasDerivAt g (binEntDeriv u - 2 * Real.log 2) u := by
-    intro u hu; exact (binEnt_hasDerivAt hu.1 (by linarith [hu.2])).sub ((hasDerivAt_id u).const_mul (2 * Real.log 2))
+    intro u hu; exact (binEnt_hasDerivAt hu.1 (by linarith [hu.2])).fun_sub ((hasDerivAt_id u).const_mul (2 * Real.log 2))
   -- Compare `g'` at `u1 ≤ u2`: since `binEntDeriv` is strictly decreasing, `g` is concave,
   -- equivalently if `g x < 0` on `(0, 1/2)` then either `g` decreases on `(0, x]` or increases on `[x, 1/2)`?
   -- Direct concavity: `u ↦ binEntDeriv u` is antitone on `(0, 1/2)`, so `∃ u0 ∈ (0, 1/2)`? Better:
@@ -3469,7 +3524,7 @@ lemma binEnt_cap_tangent_ineq {t r e : ℝ}
   let g : ℝ → ℝ := fun u => binEnt u - binEntDeriv t * u
   have hg_cont : Continuous g := binEnt_continuous.sub (continuous_const.mul continuous_id)
   have hg_deriv : ∀ u ∈ Set.Ioo (0 : ℝ) (1 / 2), HasDerivAt g (binEntDeriv u - binEntDeriv t) u := by
-    intro u hu; exact (binEnt_hasDerivAt hu.1 (by linarith [hu.2])).sub ((hasDerivAt_id u).const_mul (binEntDeriv t))
+    intro u hu; exact (binEnt_hasDerivAt hu.1 (by linarith [hu.2])).fun_sub ((hasDerivAt_id u).const_mul (binEntDeriv t))
   have h_antitone : ∀ {u v : ℝ}, 0 < u → u ≤ v → v < 1 / 2 → binEntDeriv v ≤ binEntDeriv u := by
     intro u v hu0 huv hv12
     unfold binEntDeriv
@@ -3550,7 +3605,7 @@ theorem ed3b_context_allocation_interval :
   · intro W _ pW e H_rem hp0 hp1 he hH0 hH_ub D_W Δ_lo
     let F : ℝ → ℝ := fun t => ∑ w : W, pW w * binEnt (min (e w) t)
     have hF_cont : Continuous F :=
-      continuous_finset_sum Finset.univ (fun w _ =>
+      continuous_finsetSum Finset.univ (fun w _ =>
         continuous_const.mul (binEnt_continuous.comp (continuous_const.min continuous_id)))
     have hF0 : F 0 = 0 := by
       dsimp [F]
@@ -3991,7 +4046,7 @@ theorem ed3b_context_allocation_interval :
             have hd1 := hasDerivAt_phiCap (by linarith [ht'.1]) (lt_trans ht'.2 hx1)
             have hd2 : HasDerivAt (fun u : ℝ => u ^ 2 / (2 * (1 - x ^ 2))) (t / (1 - x ^ 2)) t := by
               simpa using ((hasDerivAt_pow 2 t).div_const (2 * (1 - x ^ 2))).congr_deriv (by ring)
-            exact (hd1.sub hd2).hasDerivWithinAt
+            exact (hd1.fun_sub hd2).hasDerivWithinAt
           · intro t ht
             have ht' : t ∈ Set.Ioo 0 x := by simpa [interior_Icc] using ht
             have hlog := log_one_plus_div_sub_bounds ht'.1.le (lt_trans ht'.2 hx1) 0
@@ -4023,8 +4078,8 @@ theorem ed3b_context_allocation_interval :
             have hd2 : HasDerivAt (fun u : ℝ => u ^ 2 / 2 + u ^ 4 / 12) (t + t ^ 3 / 3) t := by
               have d2 := ((hasDerivAt_pow 2 t).div_const 2)
               have d4 := ((hasDerivAt_pow 4 t).div_const 12)
-              exact (d2.add d4).congr_deriv (by ring)
-            exact (hd1.sub hd2).hasDerivWithinAt
+              exact (d2.fun_add d4).congr_deriv (by ring)
+            exact (hd1.fun_sub hd2).hasDerivWithinAt
           · intro t ht
             have ht' : t ∈ Set.Ioo 0 x := by simpa [interior_Icc] using ht
             have hlog := (log_one_plus_div_sub_bounds ht'.1.le (lt_trans ht'.2 hx1) 2).1
@@ -4095,7 +4150,7 @@ theorem ge5_zero_cushion_criterion :
         linarith [hμ.2]⟩
     have hΔ_closed : IsClosed Δ :=
       (isClosed_iInter fun ω => isClosed_le continuous_const (continuous_apply ω)).inter
-        (isClosed_eq (continuous_finset_sum Finset.univ fun ω _ => continuous_apply ω) continuous_const)
+        (isClosed_eq (continuous_finsetSum Finset.univ fun ω _ => continuous_apply ω) continuous_const)
     have hΔ_compact : IsCompact Δ :=
       IsCompact.of_isClosed_subset (isCompact_univ_pi (fun _ => isCompact_Icc)) hΔ_closed hΔ_box
     have hP_closed : IsClosed P_feas := by
@@ -4105,17 +4160,17 @@ theorem ge5_zero_cushion_criterion :
         ext μ; simp [P_feas, Δ, Set.mem_iInter]
       have h1 : IsClosed (⋂ j : Fin mh, { μ : Ω → ℝ | ∑ ω, μ ω * h j ω = 0 }) :=
         isClosed_iInter fun j => isClosed_eq
-          (continuous_finset_sum Finset.univ fun ω _ => (continuous_apply ω).mul continuous_const) continuous_const
+          (continuous_finsetSum Finset.univ fun ω _ => (continuous_apply ω).mul continuous_const) continuous_const
       have h2 : IsClosed (⋂ i : Fin md, { μ : Ω → ℝ | ∑ ω, μ ω * d i ω ≤ 0 }) :=
         isClosed_iInter fun i => isClosed_le
-          (continuous_finset_sum Finset.univ fun ω _ => (continuous_apply ω).mul continuous_const) continuous_const
+          (continuous_finsetSum Finset.univ fun ω _ => (continuous_apply ω).mul continuous_const) continuous_const
       rw [h_eq]; exact hΔ_closed.inter (h1.inter h2)
     have hP_compact : IsCompact P_feas :=
       IsCompact.of_isClosed_subset hΔ_compact hP_closed (fun _ hμ => ⟨hμ.1, hμ.2.1⟩)
     have hcont_C : Continuous (fun μ : Ω → ℝ => ∑ ω, μ ω * C ω) :=
-      continuous_finset_sum Finset.univ fun ω _ => (continuous_apply ω).mul continuous_const
+      continuous_finsetSum Finset.univ fun ω _ => (continuous_apply ω).mul continuous_const
     have hcont_b : Continuous (fun μ : Ω → ℝ => ∑ ω, μ ω * b ω) :=
-      continuous_finset_sum Finset.univ fun ω _ => (continuous_apply ω).mul continuous_const
+      continuous_finsetSum Finset.univ fun ω _ => (continuous_apply ω).mul continuous_const
     -- Apply `ge2_posterior_menu_rate_duality.1` to get `μ_init ∈ P_feas` attaining `R_0`
     obtain ⟨⟨μ_init, hμ_init_feas, hμ_init_eq⟩, _, _, _⟩ :=
       ge2_posterior_menu_rate_duality.1 C h d hP_ne
@@ -4151,7 +4206,7 @@ theorem ge5_zero_cushion_criterion :
         else C ω
       obtain ⟨T, w', _, hTcard, hw'0, hw'1, hsum_x, hsum_b⟩ :=
         caratheodory_finset_obj Finset.univ μ_old x b (fun ω _ => hμ_old_mem.1.1 ω) hμ_old_mem.1.2
-      letI := Classical.decEq Ω
+      classical
       let μ_car : Ω → ℝ := fun ω => if ω ∈ T then w' ω else 0
       have h_car_sum : ∀ (f : Ω → ℝ), ∑ ω : Ω, μ_car ω * f ω = ∑ ω ∈ T, w' ω * f ω := by
         intro f
@@ -4451,7 +4506,7 @@ theorem ge5_zero_cushion_criterion :
             v_seq k * (Ψ + ε / 4) < v_seq k * (∑ ω, μ_seq k ω * b ω) - (∑ ω, μ_seq k ω * C ω - R_0) :=
           fun k => Classical.choose_spec (hμ_seq_ex k)
         obtain ⟨μ_lim, hμ_lim_mem, h_cl⟩ := hP_compact.exists_clusterPt
-          (f := Filter.map μ_seq Filter.atTop) Filter.map_neBot
+          (f := Filter.map μ_seq Filter.atTop)
           (Filter.mem_map.mpr (Filter.Eventually.of_forall (fun k => (hμ_seq_spec k).1)))
         have hC_lim : ∑ ω, μ_lim ω * C ω = R_0 := by
           have h_ge : R_0 ≤ ∑ ω, μ_lim ω * C ω :=
@@ -4636,9 +4691,9 @@ theorem ge6_quadratic_contact_price :
       simp_rw [hid, Finset.sum_ite_eq Finset.univ ⟨0, hk⟩]; simp
     let obj_ind : (Fin k → ℝ) → ℝ := fun p => |∑ i, p i| + eucNorm (fun j => ∑ i, p i * a0 i j)
     have hcont_ind : Continuous obj_ind :=
-      (continuous_finset_sum Finset.univ (fun i _ => continuous_apply i)).abs.add
+      (continuous_finsetSum Finset.univ (fun i _ => continuous_apply i)).abs.add
         (eucNorm_continuous.comp (continuous_pi fun j =>
-          continuous_finset_sum Finset.univ (fun i _ => (continuous_apply i).mul continuous_const)))
+          continuous_finsetSum Finset.univ (fun i _ => (continuous_apply i).mul continuous_const)))
     obtain ⟨p_min, hp_min_mem, hp_min_le⟩ := hS_compact.exists_isMinOn ⟨u_e0, hu0⟩ hcont_ind.continuousOn
     have h_cind_pos : 0 < obj_ind p_min := by
       by_contra hle
@@ -4757,21 +4812,21 @@ theorem ge6_quadratic_contact_price :
       rwa [Real.sqrt_sq_eq_abs] at hrt
     have hcont_A : Continuous (fun pu : (Fin k → ℝ) × ((i : Fin k) → Fin (d_dim i) → ℝ) => A_tan pu.1 pu.2) :=
       Continuous.prodMk
-        (continuous_finset_sum Finset.univ (fun i _ => (continuous_apply i).comp continuous_fst))
-        (continuous_pi fun j => continuous_finset_sum Finset.univ fun i _ =>
+        (continuous_finsetSum Finset.univ (fun i _ => (continuous_apply i).comp continuous_fst))
+        (continuous_pi fun j => continuous_finsetSum Finset.univ fun i _ =>
           ((continuous_apply i).comp continuous_fst |>.mul continuous_const).add
-            (continuous_const.mul (continuous_finset_sum Finset.univ fun α _ =>
+            (continuous_const.mul (continuous_finsetSum Finset.univ fun α _ =>
               continuous_const.mul ((continuous_apply α).comp ((continuous_apply i).comp continuous_snd)))))
     have hcont_Q : Continuous (fun pu : (Fin k → ℝ) × ((i : Fin k) → Fin (d_dim i) → ℝ) => Q_form pu.2) :=
-      continuous_finset_sum Finset.univ fun i _ => continuous_const.mul
-        (continuous_finset_sum Finset.univ fun α _ =>
+      continuous_finsetSum Finset.univ fun i _ => continuous_const.mul
+        (continuous_finsetSum Finset.univ fun α _ =>
           ((continuous_apply α).comp ((continuous_apply i).comp continuous_snd)).mul
-            (continuous_finset_sum Finset.univ fun β _ =>
+            (continuous_finsetSum Finset.univ fun β _ =>
               continuous_const.mul ((continuous_apply β).comp ((continuous_apply i).comp continuous_snd))))
     have hcont_g : Continuous (fun pu : (Fin k → ℝ) × ((i : Fin k) → Fin (d_dim i) → ℝ) => g_lin pu.1 pu.2 ^ 2) :=
-      (continuous_finset_sum Finset.univ fun i _ =>
+      (continuous_finsetSum Finset.univ fun i _ =>
         (((continuous_apply i).comp continuous_fst).mul continuous_const).add
-          (continuous_const.mul (continuous_finset_sum Finset.univ fun α _ =>
+          (continuous_const.mul (continuous_finsetSum Finset.univ fun α _ =>
             continuous_const.mul ((continuous_apply α).comp ((continuous_apply i).comp continuous_snd))))).pow 2
     have hK_closed : IsClosed K_pu :=
       (isClosed_eq hcont_A continuous_const).inter (isClosed_le hcont_Q continuous_const)
@@ -5134,9 +5189,9 @@ theorem ge6_quadratic_contact_price :
         simp_rw [hid, Finset.sum_ite_eq Finset.univ ⟨0, hk⟩]; simp
       let obj_ind : (Fin k → ℝ) → ℝ := fun p => |∑ i, p i| + eucNorm (fun j => ∑ i, p i * a0 i j)
       have hcont_ind : Continuous obj_ind :=
-        (continuous_finset_sum Finset.univ (fun i _ => continuous_apply i)).abs.add
+        (continuous_finsetSum Finset.univ (fun i _ => continuous_apply i)).abs.add
           (eucNorm_continuous.comp (continuous_pi fun j =>
-            continuous_finset_sum Finset.univ (fun i _ => (continuous_apply i).mul continuous_const)))
+            continuous_finsetSum Finset.univ (fun i _ => (continuous_apply i).mul continuous_const)))
       obtain ⟨p_min, hp_min_mem, hp_min_le⟩ := hS_compact.exists_isMinOn ⟨u_e0, hu0⟩ hcont_ind.continuousOn
       have h_cind_pos : 0 < obj_ind p_min := by
         by_contra hle
@@ -6264,10 +6319,12 @@ lemma phiCapDeriv_hasDerivAt {t : ℝ} (ht0 : -1 < t) (ht1 : t < 1) :
     HasDerivAt phiCapDeriv (1 / (1 - t ^ 2)) t := by
   have h1pt : 0 < 1 + t := by linarith
   have h1mt : 0 < 1 - t := by linarith
-  have d1 := ((hasDerivAt_id t).const_add 1).congr_deriv (by ring) |>.log h1pt.ne'
-  have d2 := ((hasDerivAt_id t).const_sub 1).congr_deriv (by ring) |>.log h1mt.ne'
+  have d1 : HasDerivAt (fun u : ℝ => Real.log (1 + u)) (1 / (1 + t)) t :=
+    (((hasDerivAt_id t).const_add (1 : ℝ)).congr_deriv (by ring)).log h1pt.ne'
+  have d2 : HasDerivAt (fun u : ℝ => Real.log (1 - u)) ((-1) / (1 - t)) t :=
+    (((hasDerivAt_id t).const_sub (1 : ℝ)).congr_deriv (by ring)).log h1mt.ne'
   have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds t := isOpen_Ioo.mem_nhds ⟨ht0, ht1⟩
-  refine (((d1.sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
+  refine (((d1.fun_sub d2).const_mul (1 / 2)).congr_of_eventuallyEq
     (Filter.eventuallyEq_of_mem hmem (fun u hu => by
       unfold phiCapDeriv
       rw [Real.log_div (by linarith [hu.1] : 0 < 1 + u).ne' (by linarith [hu.2] : 0 < 1 - u).ne']))).congr_deriv ?_
@@ -6324,10 +6381,10 @@ lemma geL_strictMono_left {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     have hden : phiCapDeriv p + phiCapDeriv q ≠ 0 :=
       (add_pos (phiCapDeriv_pos (lt_of_lt_of_le hq0 hp.1) hp.2) (phiCapDeriv_pos hq0 hq1)).ne'
     have hd_num : ContinuousAt (fun u => 2 * (geJ u - geJ q)) p :=
-      (((geJ_hasDerivAt (by linarith [hq0, hp.1]) hp.2).continuousAt).sub continuousAt_const).const_mul 2
+      (((geJ_hasDerivAt (by linarith [hq0, hp.1]) hp.2).continuousAt).fun_sub continuousAt_const).const_mul 2
     have hd_den : ContinuousAt (fun u => phiCapDeriv u + phiCapDeriv q) p :=
-      ((phiCapDeriv_hasDerivAt (by linarith [hq0, hp.1]) hp.2).continuousAt).add continuousAt_const
-    exact (hd_num.div hd_den hden).continuousWithinAt
+      ((phiCapDeriv_hasDerivAt (by linarith [hq0, hp.1]) hp.2).continuousAt).fun_add continuousAt_const
+    exact (hd_num.div₀ hd_den hden).continuousWithinAt
   have h_num_pos : ∀ p ∈ Set.Ioo q 1, 0 < p * (phiCapDeriv p + phiCapDeriv q) - (geJ p - geJ q) := by
     intro p hp
     let f : ℝ → ℝ := fun u => u * (phiCapDeriv u + phiCapDeriv q) - (geJ u - geJ q)
@@ -6335,8 +6392,8 @@ lemma geL_strictMono_left {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
       intro u hu
       have hu_lt : u < 1 := lt_of_le_of_lt hu.2 hp.2
       have hu_gt : -1 < u := by linarith [hq0, hu.1]
-      exact ((continuousAt_id.mul ((phiCapDeriv_hasDerivAt hu_gt hu_lt).continuousAt.add continuousAt_const)).sub
-        ((geJ_hasDerivAt hu_gt hu_lt).continuousAt.sub continuousAt_const)).continuousWithinAt
+      exact ((continuousAt_id.fun_mul ((phiCapDeriv_hasDerivAt hu_gt hu_lt).continuousAt.fun_add continuousAt_const)).fun_sub
+        ((geJ_hasDerivAt hu_gt hu_lt).continuousAt.fun_sub continuousAt_const)).continuousWithinAt
     have hf_mono : MonotoneOn f (Set.Icc q p) := by
       refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun u => phiCapDeriv u + phiCapDeriv q)
         (convex_Icc q p) hf_cont ?_ ?_
@@ -6347,7 +6404,7 @@ lemma geL_strictMono_left {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
         have d_u := hasDerivAt_id u
         have d_PQ := (phiCapDeriv_hasDerivAt hu_gt hu_lt).add_const (phiCapDeriv q)
         have d_J := (geJ_hasDerivAt hu_gt hu_lt).sub_const (geJ q)
-        refine ((d_u.mul d_PQ).sub d_J).congr_deriv ?_ |>.hasDerivWithinAt
+        refine ((d_u.fun_mul d_PQ).fun_sub d_J).congr_deriv ?_ |>.hasDerivWithinAt
         ring
       · intro u hu
         have hu' : u ∈ Set.Ioo q p := by simpa [interior_Icc] using hu
@@ -6370,7 +6427,7 @@ lemma geL_strictMono_left {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
       ((geJ_hasDerivAt (by linarith) hp'.2).sub_const _).const_mul 2
     have d_den : HasDerivAt (fun u => phiCapDeriv u + phiCapDeriv q) (1 / (1 - p ^ 2)) p :=
       (phiCapDeriv_hasDerivAt (by linarith) hp'.2).add_const _
-    refine (d_num.div d_den hden).congr_deriv ?_ |>.hasDerivWithinAt
+    refine (d_num.fun_div d_den hden).congr_deriv ?_ |>.hasDerivWithinAt
     field_simp [hden, (by nlinarith [hp_pos, hp'.2] : 1 - p ^ 2 ≠ 0)]; ring
   · intro p hp
     have hp' : p ∈ Set.Ioo q 1 := by simpa [interior_Ico] using hp
@@ -6385,10 +6442,10 @@ lemma geL_strictAnti_right {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
     have hden : phiCapDeriv p + phiCapDeriv q ≠ 0 :=
       (add_pos (phiCapDeriv_pos hp0 hp1) (phiCapDeriv_pos hq.1 (lt_of_le_of_lt hq.2 hp1))).ne'
     have hd_num : ContinuousAt (fun u => 2 * (geJ p - geJ u)) q :=
-      (continuousAt_const.sub (geJ_hasDerivAt (by linarith [hq.1]) (lt_of_le_of_lt hq.2 hp1)).continuousAt).const_mul 2
+      (continuousAt_const.fun_sub (geJ_hasDerivAt (by linarith [hq.1]) (lt_of_le_of_lt hq.2 hp1)).continuousAt).const_mul 2
     have hd_den : ContinuousAt (fun u => phiCapDeriv p + phiCapDeriv u) q :=
-      continuousAt_const.add (phiCapDeriv_hasDerivAt (by linarith [hq.1]) (lt_of_le_of_lt hq.2 hp1)).continuousAt
-    exact (hd_num.div hd_den hden).continuousWithinAt
+      continuousAt_const.fun_add (phiCapDeriv_hasDerivAt (by linarith [hq.1]) (lt_of_le_of_lt hq.2 hp1)).continuousAt
+    exact (hd_num.div₀ hd_den hden).continuousWithinAt
   refine strictAntiOn_of_hasDerivWithinAt_neg
     (f' := fun q => -2 * (1 / (1 - q ^ 2)) * (q * (phiCapDeriv p + phiCapDeriv q) + (geJ p - geJ q)) /
       (phiCapDeriv p + phiCapDeriv q) ^ 2) (convex_Ioc 0 p) hcont ?_ ?_
@@ -6401,7 +6458,7 @@ lemma geL_strictAnti_right {p : ℝ} (hp0 : 0 < p) (hp1 : p < 1) :
       ((geJ_hasDerivAt (by linarith [hq'.1]) hq_lt1).const_sub _).const_mul 2 |>.congr_deriv (by ring)
     have d_den : HasDerivAt (fun u => phiCapDeriv p + phiCapDeriv u) (1 / (1 - q ^ 2)) q :=
       (phiCapDeriv_hasDerivAt (by linarith [hq'.1]) hq_lt1).const_add _
-    refine (d_num.div d_den hden).congr_deriv ?_ |>.hasDerivWithinAt
+    refine (d_num.fun_div d_den hden).congr_deriv ?_ |>.hasDerivWithinAt
     field_simp [hden, (by nlinarith [hq'.1, hq_lt1] : 1 - q ^ 2 ≠ 0)]; ring
   · intro q hq
     have hq' : q ∈ Set.Ioo 0 p := by simpa [interior_Ioc] using hq
@@ -6465,7 +6522,7 @@ lemma ge_global_dual_min_lemma {p q lam : ℝ}
         (convex_Icc (-1) (-q)) hg_cont.continuousOn ?_ ?_
       · intro u hu
         have hu' : u ∈ Set.Ioo (-1 : ℝ) (-q) := by simpa [interior_Icc] using hu
-        have hd := (hasDerivAt_phiCap hu'.1 (by linarith [hu'.2, hq0])).add ((hasDerivAt_id u).const_mul (α + ν))
+        have hd := (hasDerivAt_phiCap hu'.1 (by linarith [hu'.2, hq0])).fun_add ((hasDerivAt_id u).const_mul (α + ν))
         rw [hαν] at hd; exact hd.hasDerivWithinAt
       · intro u hu
         have hu' : u ∈ Set.Ioo (-1 : ℝ) (-q) := by simpa [interior_Icc] using hu
@@ -6476,7 +6533,7 @@ lemma ge_global_dual_min_lemma {p q lam : ℝ}
         (convex_Icc (-q) 0) hg_cont.continuousOn ?_ ?_
       · intro u hu
         have hu' : u ∈ Set.Ioo (-q) 0 := by simpa [interior_Icc] using hu
-        have hd := (hasDerivAt_phiCap (by linarith [hq1, hu'.1]) (by linarith [hu'.2])).add ((hasDerivAt_id u).const_mul (α + ν))
+        have hd := (hasDerivAt_phiCap (by linarith [hq1, hu'.1]) (by linarith [hu'.2])).fun_add ((hasDerivAt_id u).const_mul (α + ν))
         rw [hαν] at hd; exact hd.hasDerivWithinAt
       · intro u hu
         have hu' : u ∈ Set.Ioo (-q) 0 := by simpa [interior_Icc] using hu
@@ -6499,7 +6556,7 @@ lemma ge_global_dual_min_lemma {p q lam : ℝ}
       have d1 := hasDerivAt_phiCap (by linarith [hu.1]) hu.2
       have d2 := (hasDerivAt_id u).const_mul (α - ν)
       have d3 := (((hasDerivAt_id u).const_mul (2 * lam)).sub_const (lam ^ 2)).const_mul χ
-      refine ((d1.sub d2).sub d3).congr_deriv ?_
+      refine ((d1.fun_sub d2).fun_sub d3).congr_deriv ?_
       have hder : α - ν + 2 * lam * χ = phiCapDeriv p := by dsimp [ν, α]; ring
       linarith
     have hg2_anti : AntitoneOn g2 (Set.Icc 0 p) := by
@@ -6543,7 +6600,7 @@ lemma ge_global_dual_min_lemma {p q lam : ℝ}
         have d1 := hasDerivAt_phiCap (by linarith [hu.1]) hu_lt1
         have d2 := (hasDerivAt_id u).const_mul (α - ν)
         have d3 := (hasDerivAt_pow 2 u).const_mul χ
-        refine ((d1.sub d2).sub d3).congr_deriv ?_; dsimp [dg1]; ring
+        refine ((d1.fun_sub d2).fun_sub d3).congr_deriv ?_; dsimp [dg1]; ring
       -- At `lam`: `g1 lam = g2 lam ≥ g2 p = -geJ q`, and `g1 0 = 0 > -geJ q`, and `dg1 lam ≤ 0`!
       have hg1_lam_eq : g1 lam = g2 lam := by dsimp [g1, g2]; ring
       have hg1_lam_ge : -geJ q ≤ g1 lam := by
@@ -6589,7 +6646,7 @@ lemma ge_global_dual_min_lemma {p q lam : ℝ}
               have hu_lt1 : u < 1 := lt_of_lt_of_le (lt_of_lt_of_le hu'.2 (le_trans hmb hbl)) (lt_of_le_of_lt hlamp hp1)
               have d1 := phiCapDeriv_hasDerivAt (by linarith [ha, hu'.1]) hu_lt1
               have d2 := (hasDerivAt_id u).const_mul (2 * χ)
-              exact ((d1.sub_const (α - ν)).sub d2).congr_deriv (by ring) |>.hasDerivWithinAt
+              refine ((d1.sub_const (α - ν)).fun_sub d2).congr_deriv ?_ |>.hasDerivWithinAt; ring
             · intro u hu
               have hu' : u ∈ Set.Ioo a m_pt := by simpa [interior_Icc] using hu
               have hu_nn : 0 ≤ u := le_trans ha hu'.1.le
@@ -6610,7 +6667,7 @@ lemma ge_global_dual_min_lemma {p q lam : ℝ}
               have hu_lt1 : u < 1 := lt_of_lt_of_le (lt_of_lt_of_le hu'.2 hbl) (lt_of_le_of_lt hlamp hp1)
               have d1 := phiCapDeriv_hasDerivAt (by linarith [ha, hma, hu'.1]) hu_lt1
               have d2 := (hasDerivAt_id u).const_mul (2 * χ)
-              exact ((d1.sub_const (α - ν)).sub d2).congr_deriv (by ring) |>.hasDerivWithinAt
+              refine ((d1.sub_const (α - ν)).fun_sub d2).congr_deriv ?_ |>.hasDerivWithinAt; ring
             · intro u hu
               have hu' : u ∈ Set.Ioo m_pt b := by simpa [interior_Icc] using hu
               have hm_nn : 0 ≤ m_pt := le_trans ha hma
@@ -6867,7 +6924,7 @@ theorem ge7_one_sided_quartic_law :
         have hk_cont : ContinuousOn k (Set.Ico 0 1) := by
           intro u hu
           have h1u2 : 1 - u ^ 2 ≠ 0 := by nlinarith [hu.1, hu.2]
-          exact ((continuousAt_id.div (continuousAt_const.sub (continuousAt_pow 2)) h1u2).sub
+          exact ((continuousAt_id.div₀ (continuousAt_const.fun_sub (continuousAt_pow 2)) h1u2).fun_sub
             (phiCapDeriv_hasDerivAt (by linarith [hu.1]) hu.2).continuousAt).continuousWithinAt
         have hk_mono : MonotoneOn k (Set.Ico 0 1) := by
           refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun u => 2 * u ^ 2 / (1 - u ^ 2) ^ 2)
@@ -6879,10 +6936,10 @@ theorem ge7_one_sided_quartic_law :
               have d_num := hasDerivAt_id u
               have d_den : HasDerivAt (fun w : ℝ => 1 - w ^ 2) (-2 * u) u :=
                 ((hasDerivAt_pow 2 u).const_sub (1 : ℝ)).congr_deriv (by ring)
-              refine (d_num.div d_den h1u2).congr_deriv ?_
+              refine (d_num.fun_div d_den h1u2).congr_deriv ?_
               field_simp [h1u2]; ring
             have d2 := phiCapDeriv_hasDerivAt (by linarith [hu'.1]) hu'.2
-            refine (d1.sub d2).congr_deriv ?_ |>.hasDerivWithinAt
+            refine (d1.fun_sub d2).congr_deriv ?_ |>.hasDerivWithinAt
             field_simp [h1u2]; ring
           · intro u hu
             have hu' : u ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Ico] using hu
@@ -6891,12 +6948,12 @@ theorem ge7_one_sided_quartic_law :
           refine monotoneOn_of_hasDerivWithinAt_nonneg
             (f' := fun u => (u / (1 - u ^ 2) - phiCapDeriv u) / u ^ 2) (convex_Ioo 0 1) ?_ ?_ ?_
           · intro u hu
-            exact ((phiCapDeriv_hasDerivAt (by linarith [hu.1]) hu.2).continuousAt.div continuousAt_id hu.1.ne').continuousWithinAt
+            exact ((phiCapDeriv_hasDerivAt (by linarith [hu.1]) hu.2).continuousAt.div₀ continuousAt_id hu.1.ne').continuousWithinAt
           · intro u hu
             have hu' : u ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Ioo] using hu
             have d1 := phiCapDeriv_hasDerivAt (by linarith [hu'.1]) hu'.2
             have d2 := hasDerivAt_id u
-            refine (d1.div d2 hu'.1.ne').congr_deriv ?_ |>.hasDerivWithinAt
+            refine (d1.fun_div d2 hu'.1.ne').congr_deriv ?_ |>.hasDerivWithinAt
             field_simp [hu'.1.ne']; ring
           · intro u hu
             have hu' : u ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Ioo] using hu
@@ -6914,7 +6971,7 @@ theorem ge7_one_sided_quartic_law :
             have hu' : u ∈ Set.Ioo t 1 := by simpa [interior_Icc] using hu
             have d1 := hasDerivAt_phiCap (by linarith [ht0, hu'.1]) hu'.2
             have d2 := (hasDerivAt_pow 2 u).const_mul (phiCapDeriv t / (2 * t))
-            refine (d1.sub d2).congr_deriv ?_ |>.hasDerivWithinAt
+            refine (d1.fun_sub d2).congr_deriv ?_ |>.hasDerivWithinAt
             ring
           · intro u hu
             have hu' : u ∈ Set.Ioo t 1 := by simpa [interior_Icc] using hu
@@ -6932,7 +6989,7 @@ theorem ge7_one_sided_quartic_law :
               have hu' : u ∈ Set.Ioo 0 t := by simpa [interior_Icc] using hu
               have d1 := hasDerivAt_phiCap (by linarith [hu'.1]) (lt_trans hu'.2 ht1)
               have d2 := (hasDerivAt_pow 2 u).const_mul (phiCapDeriv t / (2 * t))
-              refine (d1.sub d2).congr_deriv ?_ |>.hasDerivWithinAt; ring
+              refine (d1.fun_sub d2).congr_deriv ?_ |>.hasDerivWithinAt; ring
             · intro u hu
               have hu' : u ∈ Set.Ioo 0 t := by simpa [interior_Icc] using hu
               have hr := h_ratio_mono hu'.1 hu'.2.le ht1
@@ -6947,7 +7004,7 @@ theorem ge7_one_sided_quartic_law :
               have hu' : u ∈ Set.Ioo t x := by simpa [interior_Icc] using hu
               have d1 := hasDerivAt_phiCap (by linarith [ht0, hu'.1]) (lt_trans hu'.2 hx_lt1)
               have d2 := (hasDerivAt_pow 2 u).const_mul (phiCapDeriv t / (2 * t))
-              refine (d1.sub d2).congr_deriv ?_ |>.hasDerivWithinAt; ring
+              refine (d1.fun_sub d2).congr_deriv ?_ |>.hasDerivWithinAt; ring
             · intro u hu
               have hu' : u ∈ Set.Ioo t x := by simpa [interior_Icc] using hu
               have hu0 : 0 < u := lt_trans ht0 hu'.1
@@ -7082,14 +7139,14 @@ theorem ge7_one_sided_quartic_law :
         intro u hu
         have hg'_cont : ContinuousOn g' (Set.Icc r_lo r_hi) := by
           intro y hy
-          exact (((phiCapDeriv_hasDerivAt (by linarith [hr_lo_pos, hy.1]) (lt_of_le_of_lt hy.2 hr_hi_lt1)).continuousAt.sub
-            continuousAt_const).sub (continuousAt_const.mul (continuousAt_id.sub continuousAt_const))).continuousWithinAt
+          exact (((phiCapDeriv_hasDerivAt (by linarith [hr_lo_pos, hy.1]) (lt_of_le_of_lt hy.2 hr_hi_lt1)).continuousAt.fun_sub
+            continuousAt_const).fun_sub (continuousAt_const.fun_mul (continuousAt_id.fun_sub continuousAt_const))).continuousWithinAt
         have hg'_deriv : ∀ y ∈ Set.Ioo r_lo r_hi,
             HasDerivAt g' (1 / (1 - y ^ 2) - 1 / (1 - r ^ 2)) y := by
           intro y hy
           have d1 := phiCapDeriv_hasDerivAt (by linarith [hr_lo_pos, hy.1]) (lt_trans hy.2 hr_hi_lt1)
           have d2 := ((hasDerivAt_id y).sub_const r).const_mul (phiCapSecondDeriv r)
-          refine ((d1.sub_const _).sub d2).congr_deriv ?_; unfold phiCapSecondDeriv; ring
+          refine ((d1.sub_const _).fun_sub d2).congr_deriv ?_; unfold phiCapSecondDeriv; ring
         have h2nd_bd : ∀ y ∈ Set.Ioo r_lo r_hi, |1 / (1 - y ^ 2) - 1 / (1 - r ^ 2)| ≤ 2 * K3 * |y - r| := by
           intro y hy
           have h1y2 : 0 < 1 - y ^ 2 := by nlinarith [hr_lo_pos, hy.1, hy.2, hr_hi_lt1]
@@ -7113,9 +7170,9 @@ theorem ge7_one_sided_quartic_law :
                 (hg'_cont.mono (fun _ hy => ⟨by dsimp [r_lo]; linarith [hr0, hy.1], le_trans hy.2 hu.2⟩))) ?_ ?_
             · intro y hy
               have hy' : y ∈ Set.Ioo r u := by simpa [interior_Icc] using hy
-              have d1 := (((hasDerivAt_id y).sub_const r).pow 2).const_mul K3
+              have d1 := (((hasDerivAt_id y).sub_const r).fun_pow 2).const_mul K3
               have d2 := hg'_deriv y ⟨by dsimp [r_lo]; linarith [hr0, hy'.1], lt_of_lt_of_le hy'.2 hu.2⟩
-              exact (d1.sub d2).hasDerivWithinAt
+              exact (d1.fun_sub d2).hasDerivWithinAt
             · intro y hy
               have hy' : y ∈ Set.Ioo r u := by simpa [interior_Icc] using hy
               have hb := h2nd_bd y ⟨by dsimp [r_lo]; linarith [hr0, hy'.1], lt_of_lt_of_le hy'.2 hu.2⟩
@@ -7128,9 +7185,9 @@ theorem ge7_one_sided_quartic_law :
                 (hg'_cont.mono (fun _ hy => ⟨by dsimp [r_lo]; linarith [hr0, hy.1], le_trans hy.2 hu.2⟩))) ?_ ?_
             · intro y hy
               have hy' : y ∈ Set.Ioo r u := by simpa [interior_Icc] using hy
-              have d1 := (((hasDerivAt_id y).sub_const r).pow 2).const_mul K3
+              have d1 := (((hasDerivAt_id y).sub_const r).fun_pow 2).const_mul K3
               have d2 := hg'_deriv y ⟨by dsimp [r_lo]; linarith [hr0, hy'.1], lt_of_lt_of_le hy'.2 hu.2⟩
-              exact (d1.add d2).hasDerivWithinAt
+              exact (d1.fun_add d2).hasDerivWithinAt
             · intro y hy
               have hy' : y ∈ Set.Ioo r u := by simpa [interior_Icc] using hy
               have hb := h2nd_bd y ⟨by dsimp [r_lo]; linarith [hr0, hy'.1], lt_of_lt_of_le hy'.2 hu.2⟩
@@ -7147,9 +7204,9 @@ theorem ge7_one_sided_quartic_law :
                 (hg'_cont.mono (fun _ hy => ⟨le_trans hu.1 hy.1, by dsimp [r_hi]; linarith [hr1, hy.2]⟩))) ?_ ?_
             · intro y hy
               have hy' : y ∈ Set.Ioo u r := by simpa [interior_Icc] using hy
-              have d1 := (((hasDerivAt_id y).sub_const r).pow 2).const_mul K3
+              have d1 := (((hasDerivAt_id y).sub_const r).fun_pow 2).const_mul K3
               have d2 := hg'_deriv y ⟨lt_of_le_of_lt hu.1 hy'.1, by dsimp [r_hi]; linarith [hr1, hy'.2]⟩
-              exact (d1.sub d2).hasDerivWithinAt
+              exact (d1.fun_sub d2).hasDerivWithinAt
             · intro y hy
               have hy' : y ∈ Set.Ioo u r := by simpa [interior_Icc] using hy
               have hb := h2nd_bd y ⟨lt_of_le_of_lt hu.1 hy'.1, by dsimp [r_hi]; linarith [hr1, hy'.2]⟩
@@ -7162,9 +7219,9 @@ theorem ge7_one_sided_quartic_law :
                 (hg'_cont.mono (fun _ hy => ⟨le_trans hu.1 hy.1, by dsimp [r_hi]; linarith [hr1, hy.2]⟩))) ?_ ?_
             · intro y hy
               have hy' : y ∈ Set.Ioo u r := by simpa [interior_Icc] using hy
-              have d1 := (((hasDerivAt_id y).sub_const r).pow 2).const_mul K3
+              have d1 := (((hasDerivAt_id y).sub_const r).fun_pow 2).const_mul K3
               have d2 := hg'_deriv y ⟨lt_of_le_of_lt hu.1 hy'.1, by dsimp [r_hi]; linarith [hr1, hy'.2]⟩
-              exact (d1.add d2).hasDerivWithinAt
+              exact (d1.fun_add d2).hasDerivWithinAt
             · intro y hy
               have hy' : y ∈ Set.Ioo u r := by simpa [interior_Icc] using hy
               have hb := h2nd_bd y ⟨lt_of_le_of_lt hu.1 hy'.1, by dsimp [r_hi]; linarith [hr1, hy'.2]⟩
@@ -7186,8 +7243,8 @@ theorem ge7_one_sided_quartic_law :
         intro u hu
         have d1 := hasDerivAt_phiCap (by linarith [hr_lo_pos, hu.1]) (lt_trans hu.2 hr_hi_lt1)
         have d2 := ((hasDerivAt_id u).sub_const r).const_mul (phiCapDeriv r)
-        have d3 := (((hasDerivAt_id u).sub_const r).pow 2).const_mul (phiCapSecondDeriv r / 2)
-        refine ((d1.sub_const _).sub d2).sub (d3.congr_deriv (by ring)) |>.congr_deriv ?_
+        have d3 := (((hasDerivAt_id u).sub_const r).fun_pow 2).const_mul (phiCapSecondDeriv r / 2)
+        refine ((d1.sub_const _).fun_sub d2).fun_sub d3 |>.congr_deriv ?_
         dsimp [g']; ring
       have hK3_nn : 0 ≤ K3 := by dsimp [K3]; positivity [sq_pos_of_pos h1mrhi2]
       rcases le_or_gt r x with hrx | hxr
@@ -7196,8 +7253,8 @@ theorem ge7_one_sided_quartic_law :
             ((continuousOn_const.mul ((continuousOn_id.sub continuousOn_const).pow 3)).sub hg_cont.continuousOn) ?_ ?_
           · intro u hu
             have hu' : u ∈ Set.Ioo r x := by simpa [interior_Icc] using hu
-            have d1 := (((hasDerivAt_id u).sub_const r).pow 3).const_mul K3
-            exact (d1.sub (hg_deriv u ⟨by dsimp [r_lo]; linarith [hr0, hu'.1], lt_trans hu'.2 hx.2⟩)).hasDerivWithinAt
+            have d1 := (((hasDerivAt_id u).sub_const r).fun_pow 3).const_mul K3
+            exact (d1.fun_sub (hg_deriv u ⟨by dsimp [r_lo]; linarith [hr0, hu'.1], lt_trans hu'.2 hx.2⟩)).hasDerivWithinAt
           · intro u hu
             have hu' : u ∈ Set.Ioo r x := by simpa [interior_Icc] using hu
             have hb := (abs_le.mp (hg'_bound u ⟨by dsimp [r_lo]; linarith [hr0, hu'.1], le_trans hu'.2.le hx.2⟩)).2
@@ -7208,8 +7265,8 @@ theorem ge7_one_sided_quartic_law :
             ((continuousOn_const.mul ((continuousOn_id.sub continuousOn_const).pow 3)).add hg_cont.continuousOn) ?_ ?_
           · intro u hu
             have hu' : u ∈ Set.Ioo r x := by simpa [interior_Icc] using hu
-            have d1 := (((hasDerivAt_id u).sub_const r).pow 3).const_mul K3
-            exact (d1.add (hg_deriv u ⟨by dsimp [r_lo]; linarith [hr0, hu'.1], lt_trans hu'.2 hx.2⟩)).hasDerivWithinAt
+            have d1 := (((hasDerivAt_id u).sub_const r).fun_pow 3).const_mul K3
+            exact (d1.fun_add (hg_deriv u ⟨by dsimp [r_lo]; linarith [hr0, hu'.1], lt_trans hu'.2 hx.2⟩)).hasDerivWithinAt
           · intro u hu
             have hu' : u ∈ Set.Ioo r x := by simpa [interior_Icc] using hu
             have hb := (abs_le.mp (hg'_bound u ⟨by dsimp [r_lo]; linarith [hr0, hu'.1], le_trans hu'.2.le hx.2⟩)).1
@@ -7225,8 +7282,8 @@ theorem ge7_one_sided_quartic_law :
           · intro u hu
             have hu' : u ∈ Set.Ioo x r := by simpa [interior_Icc] using hu
             have d_ru : HasDerivAt (fun w : ℝ => r - w) (-1) u := ((hasDerivAt_id u).const_sub r).congr_deriv (by ring)
-            have d1 := (d_ru.pow 3).const_mul K3
-            exact (d1.sub (hg_deriv u ⟨lt_of_le_of_lt hx.1 hu'.1, by dsimp [r_hi]; linarith [hr1, hu'.2]⟩)).hasDerivWithinAt
+            have d1 := (d_ru.fun_pow 3).const_mul K3
+            exact (d1.fun_sub (hg_deriv u ⟨lt_of_le_of_lt hx.1 hu'.1, by dsimp [r_hi]; linarith [hr1, hu'.2]⟩)).hasDerivWithinAt
           · intro u hu
             have hu' : u ∈ Set.Ioo x r := by simpa [interior_Icc] using hu
             have hb := (abs_le.mp (hg'_bound u ⟨le_trans hx.1 hu'.1.le, by dsimp [r_hi]; linarith [hr1, hu'.2.le]⟩)).1
@@ -7239,8 +7296,8 @@ theorem ge7_one_sided_quartic_law :
           · intro u hu
             have hu' : u ∈ Set.Ioo x r := by simpa [interior_Icc] using hu
             have d_ru : HasDerivAt (fun w : ℝ => r - w) (-1) u := ((hasDerivAt_id u).const_sub r).congr_deriv (by ring)
-            have d1 := (d_ru.pow 3).const_mul K3
-            exact (d1.add (hg_deriv u ⟨lt_of_le_of_lt hx.1 hu'.1, by dsimp [r_hi]; linarith [hr1, hu'.2]⟩)).hasDerivWithinAt
+            have d1 := (d_ru.fun_pow 3).const_mul K3
+            exact (d1.fun_add (hg_deriv u ⟨lt_of_le_of_lt hx.1 hu'.1, by dsimp [r_hi]; linarith [hr1, hu'.2]⟩)).hasDerivWithinAt
           · intro u hu
             have hu' : u ∈ Set.Ioo x r := by simpa [interior_Icc] using hu
             have hb := (abs_le.mp (hg'_bound u ⟨le_trans hx.1 hu'.1.le, by dsimp [r_hi]; linarith [hr1, hu'.2.le]⟩)).2
@@ -7674,9 +7731,9 @@ theorem ge8_exact_phase_diagram {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
       have hu_m : u ∈ Set.Ioc λ1 r := ⟨lt_of_lt_of_le hu_lo_mem.1 hu.1, hu.2⟩
       have hu_p := hp0_props u hu_m
       have hp_cont : ContinuousAt p0_fn u :=
-        (continuousAt_pow 2).div ((continuousAt_const.mul continuousAt_id).sub continuousAt_const) hu_p.1.ne'
+        (continuousAt_pow 2).div₀ ((continuousAt_const.fun_mul continuousAt_id).fun_sub continuousAt_const) hu_p.1.ne'
       have hq_cont : ContinuousAt q0_fn u :=
-        (continuousAt_const.mul hp_cont).div ((continuousAt_const.mul hp_cont).sub continuousAt_const)
+        (continuousAt_const.fun_mul hp_cont).div₀ ((continuousAt_const.fun_mul hp_cont).fun_sub continuousAt_const)
           (by linarith [hr0, hu_p.2.1] : 2 * p0_fn u - r ≠ 0)
       have hden : phiCapDeriv (p0_fn u) + phiCapDeriv (q0_fn u) ≠ 0 :=
         (add_pos (phiCapDeriv_pos (lt_of_lt_of_le hr0 hu_p.2.1) hu_p.2.2.1)
@@ -7689,7 +7746,7 @@ theorem ge8_exact_phase_diagram {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
         (phiCapDeriv_hasDerivAt (by linarith [hr0, hu_p.2.1]) hu_p.2.2.1).continuousAt.comp hp_cont
       have hP_q : ContinuousAt (fun x => phiCapDeriv (q0_fn x)) u :=
         (phiCapDeriv_hasDerivAt (by linarith [hu_p.2.2.2.1]) (lt_of_le_of_lt hu_p.2.2.2.2.1 hr1)).continuousAt.comp hq_cont
-      exact (((hJ_p.sub hJ_q).const_mul 2).div (hP_p.add hP_q) hden |>.sub continuousAt_id).continuousWithinAt
+      exact (((hJ_p.fun_sub hJ_q).const_mul 2).div₀ (hP_p.fun_add hP_q) hden |>.fun_sub continuousAt_id).continuousWithinAt
     obtain ⟨λc, hλc_mem, hλc_eq⟩ := intermediate_value_Icc' hu_lo_mem.2 hcont_G ⟨h_G_r_neg.le, h_G_lo_pos.le⟩
     have hλc_gt : λ1 < λc := lt_of_lt_of_le hu_lo_mem.1 hλc_mem.1
     have hλc_lt : λc < r := lt_of_le_of_ne hλc_mem.2 (fun h => by rw [h] at hλc_eq; linarith)
@@ -7930,8 +7987,8 @@ theorem ge8_exact_phase_diagram {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
       have hp_lt1 : p < 1 := lt_of_le_of_lt hp.2 hp_top_lt1
       have hden_q : 2 * lam * p - lam ^ 2 - B ≠ 0 := (hq_den_pos p hp.1).ne'
       have hq_cont : ContinuousAt q_fn p :=
-        (continuousAt_const.mul continuousAt_id).div
-          (((continuousAt_const.mul continuousAt_id).sub continuousAt_const).sub continuousAt_const) hden_q
+        (continuousAt_const.fun_mul continuousAt_id).div₀
+          (((continuousAt_const.fun_mul continuousAt_id).fun_sub continuousAt_const).fun_sub continuousAt_const) hden_q
       have hden : phiCapDeriv p + phiCapDeriv (q_fn p) ≠ 0 :=
         (add_pos (phiCapDeriv_pos (lt_of_lt_of_le (lt_trans hlam_pos hpd_gt_lam) hp.1) hp_lt1)
           (phiCapDeriv_pos hqp.1 (lt_of_le_of_lt hqp.2 hpd_lt1))).ne'
@@ -7939,7 +7996,7 @@ theorem ge8_exact_phase_diagram {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
       have hJq := (geJ_hasDerivAt (by linarith [hqp.1]) (lt_of_le_of_lt hqp.2 hpd_lt1)).continuousAt.comp hq_cont
       have hPp := (phiCapDeriv_hasDerivAt (by linarith [hlam_pos, hpd_gt_lam, hp.1]) hp_lt1).continuousAt
       have hPq := (phiCapDeriv_hasDerivAt (by linarith [hqp.1]) (lt_of_le_of_lt hqp.2 hpd_lt1)).continuousAt.comp hq_cont
-      exact (((hJp.sub hJq).const_mul 2).div (hPp.add hPq) hden).continuousWithinAt
+      exact (((hJp.fun_sub hJq).const_mul 2).div₀ (hPp.fun_add hPq) hden).continuousWithinAt
     obtain ⟨p_star, hp_mem, hp_eq⟩ := intermediate_value_Icc hp_top_gt.le hcont_G ⟨by linarith, hG_top_gt.le⟩
     have hp_gt_pd : p_d < p_star := lt_of_le_of_ne hp_mem.1 (fun h => by rw [← h, hG_pd0] at hp_eq; linarith)
     have hp_lt_1 : p_star < 1 := lt_of_le_of_lt hp_mem.2 hp_top_lt1
@@ -8109,7 +8166,7 @@ theorem ge8_exact_phase_diagram {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
         have hanti : AntitoneOn g (Set.Icc 0 r) := by
           refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 r) hg_cont.continuousOn
             (fun u hu => ((hasDerivAt_phiCap (by linarith [(by simpa [interior_Icc] using hu).1])
-              (lt_trans (by simpa [interior_Icc] using hu).2 hr1)).sub ((hasDerivAt_id u).const_mul _)).hasDerivWithinAt)
+              (lt_trans (by simpa [interior_Icc] using hu).2 hr1)).fun_sub ((hasDerivAt_id u).const_mul _)).hasDerivWithinAt)
             (fun u hu => by
               have hu' : u ∈ Set.Ioo 0 r := by simpa [interior_Icc] using hu
               have hle := phiCapDeriv_strictMonoOn ⟨by linarith [hu'.1], lt_trans hu'.2 hr1⟩ ⟨by linarith, hr1⟩ hu'.2.le
@@ -8117,7 +8174,7 @@ theorem ge8_exact_phase_diagram {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
         have hmono : MonotoneOn g (Set.Icc r 1) := by
           refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc r 1) hg_cont.continuousOn
             (fun u hu => ((hasDerivAt_phiCap (by linarith [hr0, (by simpa [interior_Icc] using hu).1])
-              (by simpa [interior_Icc] using hu).2).sub ((hasDerivAt_id u).const_mul _)).hasDerivWithinAt)
+              (by simpa [interior_Icc] using hu).2).fun_sub ((hasDerivAt_id u).const_mul _)).hasDerivWithinAt)
             (fun u hu => by
               have hu' : u ∈ Set.Ioo r 1 := by simpa [interior_Icc] using hu
               have hle := phiCapDeriv_strictMonoOn ⟨by linarith, hr1⟩ ⟨by linarith [hr0, hu'.1], hu'.2⟩ hu'.1.le
@@ -8777,9 +8834,9 @@ lemma log_cosh_le_sq_div_two (t : ℝ) : Real.log (Real.cosh t) ≤ t ^ 2 / 2 :=
     intro x hx
     let g : ℝ → ℝ := fun u => u * Real.cosh u - Real.sinh u
     have hg_deriv : ∀ u : ℝ, HasDerivAt g (u * Real.sinh u) u := fun u => by
-      have h1 := (hasDerivAt_id u).mul (Real.hasDerivAt_cosh u)
+      have h1 := (hasDerivAt_id u).fun_mul (Real.hasDerivAt_cosh u)
       have h2 := Real.hasDerivAt_sinh u
-      convert h1.sub h2 using 1
+      convert h1.fun_sub h2 using 1
       simp only [id_eq, one_mul]; ring
     have hg_cont : Continuous g := continuous_id.mul Real.continuous_cosh |>.sub Real.continuous_sinh
     have hg_mono : MonotoneOn g (Set.Icc 0 x) := by
@@ -8801,7 +8858,7 @@ lemma log_cosh_le_sq_div_two (t : ℝ) : Real.log (Real.cosh t) ≤ t ^ 2 / 2 :=
         convert this using 1; ring
       have h2 : HasDerivAt (fun y : ℝ => Real.log (Real.cosh y)) (Real.sinh u / Real.cosh u) u :=
         (Real.hasDerivAt_cosh u).log (Real.cosh_pos u).ne'
-      exact h1.sub h2
+      exact h1.fun_sub h2
     have hf_cont : Continuous f := by
       refine (continuous_pow 2 |>.div_const 2).sub ?_
       exact Real.continuous_cosh.log fun u => (Real.cosh_pos u).ne'
@@ -10267,16 +10324,16 @@ lemma ge9_compact_uniform_bounds {r λ_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
         _ ≤ 2 * Real.log (1 / p_min_ab) := by linarith
         _ ≤ C_slope := h_c
     have hD_avg : (binKL a v + binKL b v) / 2 = R := by
-      have hav : a / v = 1 + p := by dsimp [a, v]; field_simp [hq_pos.ne', hpq_pos.ne']
+      have hav : a / v = 1 + p := by dsimp [a, v]; field_simp [hq_pos.ne', hpq_pos.ne'] <;> ring
       have h1av : (1 - a) / (1 - v) = 1 - q := by
         have h1v : 1 - v = p / (p + q) := by dsimp [v]; field_simp [hpq_pos.ne']; ring
         have h1a : 1 - a = p * (1 - q) / (p + q) := by dsimp [a, v]; field_simp [hpq_pos.ne']; ring
-        rw [h1a, h1v]; field_simp [hp_pos.ne', hpq_pos.ne']
-      have hbv : b / v = 1 - p := by dsimp [b, v]; field_simp [hq_pos.ne', hpq_pos.ne']
+        rw [h1a, h1v]; field_simp [hp_pos.ne', hpq_pos.ne'] <;> ring
+      have hbv : b / v = 1 - p := by dsimp [b, v]; field_simp [hq_pos.ne', hpq_pos.ne'] <;> ring
       have h1bv : (1 - b) / (1 - v) = 1 + q := by
         have h1v : 1 - v = p / (p + q) := by dsimp [v]; field_simp [hpq_pos.ne']; ring
         have h1b : 1 - b = p * (1 + q) / (p + q) := by dsimp [b, v]; field_simp [hpq_pos.ne']; ring
-        rw [h1b, h1v]; field_simp [hp_pos.ne', hpq_pos.ne']
+        rw [h1b, h1v]; field_simp [hp_pos.ne', hpq_pos.ne'] <;> ring
       have h_phi_id : ∀ x : ℝ, -1 < x → x < 1 →
           2 * phiCap x = (1 + x) * Real.log (1 + x) + (1 - x) * Real.log (1 - x) := by
         intro x hx0 hx1
@@ -10301,7 +10358,7 @@ lemma ge9_compact_uniform_bounds {r λ_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
       dsimp [v]
       have h1mv : 1 - q / (p + q) = p / (p + q) := by field_simp [hpq_pos.ne']; ring
       rw [h1mv]
-      field_simp [hpq_pos.ne']
+      field_simp [hpq_pos.ne'] <;> ring
     have h_ab_diff : r ≤ a - b := by
       have hid : a - b = v * |p| + (1 - v) * |-q| := by
         rw [abs_of_pos hp_pos, abs_neg, abs_of_pos hq_pos]
@@ -10483,7 +10540,7 @@ lemma ge9_compact_uniform_bounds {r λ_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
         have h1 : 2 * (geJ p - geJ q) ≤ lam * (phiCapDeriv p + phiCapDeriv q) := (div_le_iff₀ hpq_der).mp h_geL
         dsimp [α, χ]
         have h_eq : 2 * lam * ((geJ p - geJ q) / lam ^ 2) = 2 * (geJ p - geJ q) / lam := by
-          field_simp [hlam0_pos.ne']
+          field_simp [hlam0_pos.ne'] <;> ring
         rw [h_eq]
         have h2 : 2 * (geJ p - geJ q) / lam ≤ phiCapDeriv p + phiCapDeriv q :=
           (div_le_iff₀ hlam0_pos).mpr (by linarith)
@@ -10575,7 +10632,7 @@ lemma ge9_compact_uniform_bounds {r λ_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
               (convex_Icc 0 r) hg_cont.continuousOn ?_ ?_
             · intro y hy
               have hy' : y ∈ Set.Ioo 0 r := by simpa [interior_Icc] using hy
-              exact ((hasDerivAt_phiCap (by linarith [hy'.1]) (lt_trans hy'.2 hr1)).sub
+              exact ((hasDerivAt_phiCap (by linarith [hy'.1]) (lt_trans hy'.2 hr1)).fun_sub
                 ((hasDerivAt_id y).const_mul α)).hasDerivWithinAt
             · intro y hy
               have hy' : y ∈ Set.Ioo 0 r := by simpa [interior_Icc] using hy
@@ -10586,7 +10643,7 @@ lemma ge9_compact_uniform_bounds {r λ_a : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
               (convex_Icc r 1) hg_cont.continuousOn ?_ ?_
             · intro y hy
               have hy' : y ∈ Set.Ioo r 1 := by simpa [interior_Icc] using hy
-              exact ((hasDerivAt_phiCap (by linarith [hr0, hy'.1]) hy'.2).sub
+              exact ((hasDerivAt_phiCap (by linarith [hr0, hy'.1]) hy'.2).fun_sub
                 ((hasDerivAt_id y).const_mul α)).hasDerivWithinAt
             · intro y hy
               have hy' : y ∈ Set.Ioo r 1 := by simpa [interior_Icc] using hy
@@ -11652,16 +11709,16 @@ lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
       omega
     have hj_le : j ≤ m := by
       simpa [j, Finset.card_univ, Fintype.card_fin] using Finset.card_le_univ (Finset.univ.filter fun i : Fin m => x i = true)
-    have hav : a / v = 1 + p := by dsimp [a, v]; field_simp [hq0.ne', hpq_pos.ne']
+    have hav : a / v = 1 + p := by dsimp [a, v]; field_simp [hq0.ne', hpq_pos.ne'] <;> ring
     have h1av : (1 - a) / (1 - v) = 1 - q := by
       have h1v : 1 - v = p / (p + q) := by dsimp [v]; field_simp [hpq_pos.ne']; ring
       have h1a : 1 - a = p * (1 - q) / (p + q) := by dsimp [a, v]; field_simp [hpq_pos.ne']; ring
-      rw [h1a, h1v]; field_simp [hp_pos.ne', hpq_pos.ne']
-    have hbv : b / v = 1 - p := by dsimp [b, v]; field_simp [hq0.ne', hpq_pos.ne']
+      rw [h1a, h1v]; field_simp [hp_pos.ne', hpq_pos.ne'] <;> ring
+    have hbv : b / v = 1 - p := by dsimp [b, v]; field_simp [hq0.ne', hpq_pos.ne'] <;> ring
     have h1bv : (1 - b) / (1 - v) = 1 + q := by
       have h1v : 1 - v = p / (p + q) := by dsimp [v]; field_simp [hpq_pos.ne']; ring
       have h1b : 1 - b = p * (1 + q) / (p + q) := by dsimp [b, v]; field_simp [hpq_pos.ne']; ring
-      rw [h1b, h1v]; field_simp [hp_pos.ne', hpq_pos.ne']
+      rw [h1b, h1v]; field_simp [hp_pos.ne', hpq_pos.ne'] <;> ring
     have h_Dp_exp : D_plus = a * c_plus + Real.log (1 - q) := by
       dsimp [D_plus, c_plus]; unfold binKL; rw [hav, h1av]
       rw [Real.log_div (by linarith) (sub_pos.mpr hq1).ne']; ring
@@ -11850,7 +11907,7 @@ lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
         rw [abs_mul, abs_of_pos hc_p_pos] at h_ce
         have h_div := (le_div_iff₀ hc_p_pos).mpr (by linarith : c_plus * |((e0' : ℝ) - e0)| ≤ c_plus + (l + C_slope * (Real.sqrt (m : ℝ) / 4)))
         have h_inv : (c_plus + (l + C_slope * (Real.sqrt (m : ℝ) / 4))) / c_plus =
-            1 + (l + C_slope * (Real.sqrt (m : ℝ) / 4)) / c_plus := by field_simp [hc_p_pos.ne']
+            1 + (l + C_slope * (Real.sqrt (m : ℝ) / 4)) / c_plus := by field_simp [hc_p_pos.ne'] <;> ring
         have h_mul : (l + C_slope * (Real.sqrt (m : ℝ) / 4)) / c_plus ≤ C_slope * (l + C_slope * (Real.sqrt (m : ℝ) / 4)) := by
           rw [div_le_iff₀ hc_p_pos]
           exact le_mul_of_one_le_right (by positivity) hc1
@@ -13910,7 +13967,7 @@ lemma ge9_boundary_nonuniformity {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
           _ ≤ (2 * (Real.log (1 / r ^ 2) + 2) * (n : ℝ) ^ 2) / (r ^ 2 * (n : ℝ) ^ 2) :=
               div_le_div_of_nonneg_right h_num (by positivity)
           _ = 2 * (Real.log (1 / r ^ 2) + 2) / r ^ 2 := by
-              field_simp [(sq_pos_of_pos hn_pos).ne', (sq_pos_of_pos hr0).ne']
+              field_simp [(sq_pos_of_pos hn_pos).ne', (sq_pos_of_pos hr0).ne'] <;> ring
       have h_t2 : (n : ℝ) * (4 * u) ≤ 4 / r ^ 2 := by
         have hn1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast (by omega : 1 ≤ n)
         dsimp [u]

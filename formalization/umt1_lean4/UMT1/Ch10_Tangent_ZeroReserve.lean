@@ -66,43 +66,48 @@ lemma finDist_cs {Ω : Type*} [Fintype Ω] (dist : FinDist Ω) (x y : Ω → ℝ
       mul_nonneg hc_pos.le ht
     linarith
 
+lemma phiCap_zero : phiCap 0 = 0 := by
+  unfold phiCap binEnt
+  norm_num
+  rw [Real.log_inv]
+  ring
+
+lemma phiCapDeriv_zero : phiCapDeriv 0 = 0 := by
+  unfold phiCapDeriv
+  norm_num
+
 lemma hasDerivAt_phiCapDeriv_open {x : ℝ} (hx_lo : -1 < x) (hx_hi : x < 1) :
     HasDerivAt phiCapDeriv (phiCapSecondDeriv x) x := by
   have h1px : 0 < 1 + x := by linarith
   have h1mx : 0 < 1 - x := by linarith
-  have hnum : HasDerivAt (fun t : ℝ => 1 + t) 1 x := by
-    simpa using (hasDerivAt_const x (1 : ℝ)).add (hasDerivAt_id x)
+  have hnum : HasDerivAt (fun t : ℝ => 1 + t) 1 x :=
+    (hasDerivAt_id x).const_add (1 : ℝ)
   have hden : HasDerivAt (fun t : ℝ => 1 - t) (-1) x := by
-    have hd := (hasDerivAt_const x (1 : ℝ)).sub (hasDerivAt_id x)
-    convert hd using 1
-    ring
+    simpa using (hasDerivAt_id x).const_sub (1 : ℝ)
   have hlog1 : HasDerivAt (fun t : ℝ => Real.log (1 + t)) (1 / (1 + x)) x := by
-    simpa using (hnum.log h1px.ne')
+    simpa [one_div] using (hnum.log h1px.ne')
   have hlog2 : HasDerivAt (fun t : ℝ => Real.log (1 - t)) ((-1) / (1 - x)) x := by
-    simpa using (hden.log h1mx.ne')
+    simpa [div_eq_mul_inv] using (hden.log h1mx.ne')
   have hcomb : HasDerivAt (fun t : ℝ => (Real.log (1 + t) - Real.log (1 - t)) / 2)
       ((1 / (1 + x) - (-1) / (1 - x)) / 2) x :=
-    (hlog1.sub hlog2).div_const 2
-  have hfun : (fun t : ℝ => (Real.log (1 + t) - Real.log (1 - t)) / 2) = phiCapDeriv := by
-    ext t
-    unfold phiCapDeriv
-    by_cases hp : 1 + t = 0
-    · have : t = -1 := by linarith
-      subst this; simp
-    · by_cases hm : 1 - t = 0
-      · have : t = 1 := by linarith
-        subst this; simp
-      · rw [Real.log_div hp hm]
-        ring
+    (hlog1.fun_sub hlog2).div_const 2
+  have h1mx2 : 1 - x ^ 2 ≠ 0 := by nlinarith
   have hval : (1 / (1 + x) - (-1) / (1 - x)) / 2 = phiCapSecondDeriv x := by
     unfold phiCapSecondDeriv
-    field_simp [h1px.ne', h1mx.ne']
+    field_simp [h1px.ne', h1mx.ne', h1mx2]
     ring
-  rw [hfun, hval] at hcomb
-  exact hcomb
+  rw [hval] at hcomb
+  have hmem : Set.Ioo (-1 : ℝ) 1 ∈ nhds x := isOpen_Ioo.mem_nhds ⟨hx_lo, hx_hi⟩
+  refine hcomb.congr_of_eventuallyEq (Filter.eventuallyEq_of_mem hmem (fun t ht => ?_))
+  have ht1 : 0 < 1 + t := by linarith [ht.1]
+  have ht2 : 0 < 1 - t := by linarith [ht.2]
+  unfold phiCapDeriv
+  rw [Real.log_div ht1.ne' ht2.ne']
+  ring
 
 lemma phiCapDeriv_monoOn : MonotoneOn phiCapDeriv (Set.Ico 0 1) := by
-  refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ico 0 1) ?_ ?_ ?_
+  refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ico 0 1)
+    (f' := phiCapSecondDeriv) ?_ ?_ ?_
   · intro y hy
     exact (hasDerivAt_phiCapDeriv_open (by linarith [hy.1]) hy.2).continuousAt.continuousWithinAt
   · intro y hy
@@ -123,14 +128,15 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
   have hderiv_lo : v ≤ phiCapDeriv v := by
     let f : ℝ → ℝ := fun y => phiCapDeriv y - y
     have hf_mono : MonotoneOn f (Set.Icc 0 v) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 v) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 v)
+        (f' := fun y => phiCapSecondDeriv y - 1) ?_ ?_ ?_
       · intro y hy
         exact ((hasDerivAt_phiCapDeriv_open (by linarith [hy.1])
-          (by linarith [hy.2, hv1])).sub (hasDerivAt_id y)).continuousAt.continuousWithinAt
+          (by linarith [hy.2, hv1])).fun_sub (hasDerivAt_id y)).continuousAt.continuousWithinAt
       · intro y hy
         have hy' : y ∈ Set.Ioo 0 v := by simpa [interior_Icc] using hy
         exact ((hasDerivAt_phiCapDeriv_open (by linarith [hy'.1])
-          (by linarith [hy'.2, hv1])).sub (hasDerivAt_id y)).hasDerivWithinAt
+          (by linarith [hy'.2, hv1])).fun_sub (hasDerivAt_id y)).hasDerivWithinAt
       · intro y hy
         have hy' : y ∈ Set.Ioo 0 v := by simpa [interior_Icc] using hy
         have hy_lt : y < 1 := lt_trans hy'.2 hv1
@@ -140,35 +146,36 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
           field_simp [hpos.ne']; ring
         rw [hsub]
         positivity
-    have hf0 : f 0 = 0 := by simp [f, phiCapDeriv]
+    have hf0 : f 0 = 0 := by simp [f, phiCapDeriv_zero]
     have hle := hf_mono ⟨le_rfl, hv0⟩ ⟨hv0, le_rfl⟩ hv0
     dsimp [f] at hle
     linarith [hf0]
   have hderiv_hi : phiCapDeriv v ≤ v / (1 - v ^ 2) := by
     let g : ℝ → ℝ := fun y => y / (1 - y ^ 2) - phiCapDeriv y
     have hg_mono : MonotoneOn g (Set.Icc 0 v) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 v) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 v)
+        (f' := fun y => (1 + y ^ 2) / (1 - y ^ 2) ^ 2 - phiCapSecondDeriv y) ?_ ?_ ?_
       · intro y hy
         have hy_lt : y < 1 := lt_of_le_of_lt hy.2 hv1
         have hpos : 0 < 1 - y ^ 2 := by nlinarith [hy.1, hy_lt]
         have hq : HasDerivAt (fun t : ℝ => t / (1 - t ^ 2)) ((1 + y ^ 2) / (1 - y ^ 2) ^ 2) y := by
           have hden : HasDerivAt (fun t : ℝ => 1 - t ^ 2) (-2 * y) y := by
-            have hd := (hasDerivAt_const y (1 : ℝ)).sub (hasDerivAt_pow 2 y)
+            have hd := (hasDerivAt_pow 2 y).const_sub (1 : ℝ)
             convert hd using 1; ring
           have hdiv := (hasDerivAt_id y).fun_div hden hpos.ne'
           convert hdiv using 1; field_simp [hpos.ne']; ring
-        exact (hq.sub (hasDerivAt_phiCapDeriv_open (by linarith [hy.1]) hy_lt)).continuousAt.continuousWithinAt
+        exact (hq.fun_sub (hasDerivAt_phiCapDeriv_open (by linarith [hy.1]) hy_lt)).continuousAt.continuousWithinAt
       · intro y hy
         have hy' : y ∈ Set.Ioo 0 v := by simpa [interior_Icc] using hy
         have hy_lt : y < 1 := lt_trans hy'.2 hv1
         have hpos : 0 < 1 - y ^ 2 := by nlinarith [hy'.1, hy_lt]
         have hq : HasDerivAt (fun t : ℝ => t / (1 - t ^ 2)) ((1 + y ^ 2) / (1 - y ^ 2) ^ 2) y := by
           have hden : HasDerivAt (fun t : ℝ => 1 - t ^ 2) (-2 * y) y := by
-            have hd := (hasDerivAt_const y (1 : ℝ)).sub (hasDerivAt_pow 2 y)
+            have hd := (hasDerivAt_pow 2 y).const_sub (1 : ℝ)
             convert hd using 1; ring
           have hdiv := (hasDerivAt_id y).fun_div hden hpos.ne'
           convert hdiv using 1; field_simp [hpos.ne']; ring
-        exact (hq.sub (hasDerivAt_phiCapDeriv_open (by linarith [hy'.1]) hy_lt)).hasDerivWithinAt
+        exact (hq.fun_sub (hasDerivAt_phiCapDeriv_open (by linarith [hy'.1]) hy_lt)).hasDerivWithinAt
       · intro y hy
         have hy' : y ∈ Set.Ioo 0 v := by simpa [interior_Icc] using hy
         have hy_lt : y < 1 := lt_trans hy'.2 hv1
@@ -179,7 +186,7 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
           field_simp [hpos.ne']; ring
         rw [hsub]
         positivity
-    have hg0 : g 0 = 0 := by simp [g, phiCapDeriv]
+    have hg0 : g 0 = 0 := by simp [g, phiCapDeriv_zero]
     have hle := hg_mono ⟨le_rfl, hv0⟩ ⟨hv0, le_rfl⟩ hv0
     dsimp [g] at hle
     linarith [hg0]
@@ -187,7 +194,8 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
   have hphi_hi : phiCap v ≤ v ^ 2 / (2 * (1 - v ^ 2)) := by
     let p : ℝ → ℝ := fun y => y ^ 2 / (2 * (1 - y ^ 2)) - phiCap y
     have hp_mono : MonotoneOn p (Set.Icc 0 v) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 v) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 v)
+        (f' := fun y => y / (1 - y ^ 2) ^ 2 - phiCapDeriv y) ?_ ?_ ?_
       · intro y hy
         have hy_lt : y < 1 := lt_of_le_of_lt hy.2 hv1
         have hpos : 0 < 1 - y ^ 2 := by nlinarith [hy.1, hy_lt]
@@ -196,11 +204,11 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
           have hnum : HasDerivAt (fun t : ℝ => t ^ 2) (2 * y) y := by
             simpa using hasDerivAt_pow 2 y
           have hden : HasDerivAt (fun t : ℝ => 2 * (1 - t ^ 2)) (-4 * y) y := by
-            have hd := ((hasDerivAt_const y (1 : ℝ)).sub (hasDerivAt_pow 2 y)).const_mul 2
+            have hd := ((hasDerivAt_pow 2 y).const_sub (1 : ℝ)).const_mul 2
             convert hd using 1; ring
           have hdiv := hnum.fun_div hden (by positivity)
           convert hdiv using 1; field_simp [hpos.ne']; ring
-        exact (hq.sub (hasDerivAt_phiCap (by linarith [hy.1]) hy_lt)).continuousAt.continuousWithinAt
+        exact (hq.fun_sub (hasDerivAt_phiCap (by linarith [hy.1]) hy_lt)).continuousAt.continuousWithinAt
       · intro y hy
         have hy' : y ∈ Set.Ioo 0 v := by simpa [interior_Icc] using hy
         have hy_lt : y < 1 := lt_trans hy'.2 hv1
@@ -210,11 +218,11 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
           have hnum : HasDerivAt (fun t : ℝ => t ^ 2) (2 * y) y := by
             simpa using hasDerivAt_pow 2 y
           have hden : HasDerivAt (fun t : ℝ => 2 * (1 - t ^ 2)) (-4 * y) y := by
-            have hd := ((hasDerivAt_const y (1 : ℝ)).sub (hasDerivAt_pow 2 y)).const_mul 2
+            have hd := ((hasDerivAt_pow 2 y).const_sub (1 : ℝ)).const_mul 2
             convert hd using 1; ring
           have hdiv := hnum.fun_div hden (by positivity)
           convert hdiv using 1; field_simp [hpos.ne']; ring
-        exact (hq.sub (hasDerivAt_phiCap (by linarith [hy'.1]) hy_lt)).hasDerivWithinAt
+        exact (hq.fun_sub (hasDerivAt_phiCap (by linarith [hy'.1]) hy_lt)).hasDerivWithinAt
       · intro y hy
         have hy' : y ∈ Set.Ioo 0 v := by simpa [interior_Icc] using hy
         have hy_lt : y < 1 := lt_trans hy'.2 hv1
@@ -222,18 +230,19 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
         have hderiv_y : phiCapDeriv y ≤ y / (1 - y ^ 2) := by
           let g2 : ℝ → ℝ := fun t => t / (1 - t ^ 2) - phiCapDeriv t
           have hg2_mono : MonotoneOn g2 (Set.Icc 0 y) := by
-            refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 y) ?_ ?_ ?_
+            refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 y)
+              (f' := fun t => (1 + t ^ 2) / (1 - t ^ 2) ^ 2 - phiCapSecondDeriv t) ?_ ?_ ?_
             · intro t ht
               have ht_lt : t < 1 := lt_of_le_of_lt ht.2 hy_lt
               have htpos : 0 < 1 - t ^ 2 := by nlinarith [ht.1, ht_lt]
               have hq : HasDerivAt (fun u : ℝ => u / (1 - u ^ 2))
                   ((1 + t ^ 2) / (1 - t ^ 2) ^ 2) t := by
                 have hden : HasDerivAt (fun u : ℝ => 1 - u ^ 2) (-2 * t) t := by
-                  have hd := (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_pow 2 t)
+                  have hd := (hasDerivAt_pow 2 t).const_sub (1 : ℝ)
                   convert hd using 1; ring
                 have hdiv := (hasDerivAt_id t).fun_div hden htpos.ne'
                 convert hdiv using 1; field_simp [htpos.ne']; ring
-              exact (hq.sub (hasDerivAt_phiCapDeriv_open (by linarith [ht.1]) ht_lt)).continuousAt.continuousWithinAt
+              exact (hq.fun_sub (hasDerivAt_phiCapDeriv_open (by linarith [ht.1]) ht_lt)).continuousAt.continuousWithinAt
             · intro t ht
               have ht' : t ∈ Set.Ioo 0 y := by simpa [interior_Icc] using ht
               have ht_lt : t < 1 := lt_trans ht'.2 hy_lt
@@ -241,11 +250,11 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
               have hq : HasDerivAt (fun u : ℝ => u / (1 - u ^ 2))
                   ((1 + t ^ 2) / (1 - t ^ 2) ^ 2) t := by
                 have hden : HasDerivAt (fun u : ℝ => 1 - u ^ 2) (-2 * t) t := by
-                  have hd := (hasDerivAt_const t (1 : ℝ)).sub (hasDerivAt_pow 2 t)
+                  have hd := (hasDerivAt_pow 2 t).const_sub (1 : ℝ)
                   convert hd using 1; ring
                 have hdiv := (hasDerivAt_id t).fun_div hden htpos.ne'
                 convert hdiv using 1; field_simp [htpos.ne']; ring
-              exact (hq.sub (hasDerivAt_phiCapDeriv_open (by linarith [ht'.1]) ht_lt)).hasDerivWithinAt
+              exact (hq.fun_sub (hasDerivAt_phiCapDeriv_open (by linarith [ht'.1]) ht_lt)).hasDerivWithinAt
             · intro t ht
               have ht' : t ∈ Set.Ioo 0 y := by simpa [interior_Icc] using ht
               have ht_lt : t < 1 := lt_trans ht'.2 hy_lt
@@ -256,7 +265,7 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
                 field_simp [htpos.ne']; ring
               rw [hsub]
               positivity
-          have hg20 : g2 0 = 0 := by simp [g2, phiCapDeriv]
+          have hg20 : g2 0 = 0 := by simp [g2, phiCapDeriv_zero]
           have hle2 := hg2_mono ⟨le_rfl, hy'.1.le⟩ ⟨hy'.1.le, le_rfl⟩ hy'.1.le
           dsimp [g2] at hle2
           linarith [hg20]
@@ -264,7 +273,7 @@ lemma phiCap_curv_bounds {v : ℝ} (hv0 : 0 ≤ v) (hv1 : v < 1) :
           have hsq : (1 - y ^ 2) ^ 2 ≤ 1 - y ^ 2 := by nlinarith [sq_nonneg y, hy'.1, hy_lt]
           exact div_le_div_of_nonneg_left hy'.1.le (sq_pos_of_pos hpos) hsq
         linarith
-    have hp0 : p 0 = 0 := by simp [p]
+    have hp0 : p 0 = 0 := by simp [p, phiCap_zero]
     have hle := hp_mono ⟨le_rfl, hv0⟩ ⟨hv0, le_rfl⟩ hv0
     dsimp [p] at hle
     linarith [hp0]
@@ -283,53 +292,54 @@ lemma phiCap_second_order_bracket {z m : ℝ} (hz0 : 0 ≤ z) (hzm : z ≤ m) (h
     let f : ℝ → ℝ := fun x =>
       phiCap x - phiCap z - phiCapDeriv z * (x - z) - (phiCapSecondDeriv z / 2) * (x - z) ^ 2
     have hf_mono : MonotoneOn f (Set.Icc z m) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z m) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z m)
+        (f' := fun x => phiCapDeriv x - phiCapDeriv z - phiCapSecondDeriv z * (x - z)) ?_ ?_ ?_
       · intro x hx
         have hx_lo : -1 < x := by linarith [hx.1]
         have hx_lt : x < 1 := lt_of_le_of_lt hx.2 hm1
         have hd1 : HasDerivAt (fun t => phiCap t - phiCap z - phiCapDeriv z * (t - z))
             (phiCapDeriv x - phiCapDeriv z) x := by
-          have hd := (hasDerivAt_phiCap hx_lo hx_lt).sub (hasDerivAt_const x (phiCap z))
-          have hd2 := ((hasDerivAt_id x).sub (hasDerivAt_const x z)).const_mul (phiCapDeriv z)
-          convert hd.sub hd2 using 1; ring
+          have hd := (hasDerivAt_phiCap hx_lo hx_lt).sub_const (phiCap z)
+          have hd2 := ((hasDerivAt_id x).sub_const z).const_mul (phiCapDeriv z)
+          convert hd.fun_sub hd2 using 1; ring
         have hd3 : HasDerivAt (fun t => (phiCapSecondDeriv z / 2) * (t - z) ^ 2)
             (phiCapSecondDeriv z * (x - z)) x := by
-          have hd := ((hasDerivAt_id x).sub (hasDerivAt_const x z)).pow 2
+          have hd := ((hasDerivAt_id x).sub_const z).fun_pow 2
           convert hd.const_mul (phiCapSecondDeriv z / 2) using 1; ring
-        exact (hd1.sub hd3).continuousAt.continuousWithinAt
+        exact (hd1.fun_sub hd3).continuousAt.continuousWithinAt
       · intro x hx
         have hx' : x ∈ Set.Ioo z m := by simpa [interior_Icc] using hx
         have hx_lo : -1 < x := by linarith [hx'.1]
         have hx_lt : x < 1 := lt_trans hx'.2 hm1
         have hd1 : HasDerivAt (fun t => phiCap t - phiCap z - phiCapDeriv z * (t - z))
             (phiCapDeriv x - phiCapDeriv z) x := by
-          have hd := (hasDerivAt_phiCap hx_lo hx_lt).sub (hasDerivAt_const x (phiCap z))
-          have hd2 := ((hasDerivAt_id x).sub (hasDerivAt_const x z)).const_mul (phiCapDeriv z)
-          convert hd.sub hd2 using 1; ring
+          have hd := (hasDerivAt_phiCap hx_lo hx_lt).sub_const (phiCap z)
+          have hd2 := ((hasDerivAt_id x).sub_const z).const_mul (phiCapDeriv z)
+          convert hd.fun_sub hd2 using 1; ring
         have hd3 : HasDerivAt (fun t => (phiCapSecondDeriv z / 2) * (t - z) ^ 2)
             (phiCapSecondDeriv z * (x - z)) x := by
-          have hd := ((hasDerivAt_id x).sub (hasDerivAt_const x z)).pow 2
+          have hd := ((hasDerivAt_id x).sub_const z).fun_pow 2
           convert hd.const_mul (phiCapSecondDeriv z / 2) using 1; ring
-        exact (hd1.sub hd3).hasDerivWithinAt
+        exact (hd1.fun_sub hd3).hasDerivWithinAt
       · intro x hx
         have hx' : x ∈ Set.Ioo z m := by simpa [interior_Icc] using hx
         have hx_lt : x < 1 := lt_trans hx'.2 hm1
         let g : ℝ → ℝ := fun t => phiCapDeriv t - phiCapDeriv z - phiCapSecondDeriv z * (t - z)
         have hg_mono : MonotoneOn g (Set.Icc z x) := by
-          refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z x) ?_ ?_ ?_
+          refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z x)
+            (f' := fun t => phiCapSecondDeriv t - phiCapSecondDeriv z) ?_ ?_ ?_
           · intro t ht
             have ht_lt : t < 1 := lt_of_le_of_lt ht.2 hx_lt
-            have hd1 := (hasDerivAt_phiCapDeriv_open (by linarith [ht.1]) ht_lt).sub
-              (hasDerivAt_const t (phiCapDeriv z))
-            have hd2 := ((hasDerivAt_id t).sub (hasDerivAt_const t z)).const_mul (phiCapSecondDeriv z)
-            exact (hd1.sub hd2).continuousAt.continuousWithinAt
+            have hd1 := (hasDerivAt_phiCapDeriv_open (by linarith [ht.1]) ht_lt).sub_const (phiCapDeriv z)
+            have hd2 := ((hasDerivAt_id t).sub_const z).const_mul (phiCapSecondDeriv z)
+            convert (hd1.fun_sub hd2).continuousAt.continuousWithinAt using 1
           · intro t ht
             have ht' : t ∈ Set.Ioo z x := by simpa [interior_Icc] using ht
             have ht_lt : t < 1 := lt_trans ht'.2 hx_lt
-            have hd1 := (hasDerivAt_phiCapDeriv_open (by linarith [ht'.1]) ht_lt).sub
-              (hasDerivAt_const t (phiCapDeriv z))
-            have hd2 := ((hasDerivAt_id t).sub (hasDerivAt_const t z)).const_mul (phiCapSecondDeriv z)
-            exact (hd1.sub hd2).hasDerivWithinAt
+            have hd1 := (hasDerivAt_phiCapDeriv_open (by linarith [ht'.1]) ht_lt).sub_const (phiCapDeriv z)
+            have hd2 := ((hasDerivAt_id t).sub_const z).const_mul (phiCapSecondDeriv z)
+            convert (hd1.fun_sub hd2).hasDerivWithinAt using 1
+            ring
           · intro t ht
             have ht' : t ∈ Set.Ioo z x := by simpa [interior_Icc] using ht
             have ht_lt : t < 1 := lt_trans ht'.2 hx_lt
@@ -352,53 +362,54 @@ lemma phiCap_second_order_bracket {z m : ℝ} (hz0 : 0 ≤ z) (hzm : z ≤ m) (h
     let f : ℝ → ℝ := fun x =>
       (phiCapSecondDeriv m / 2) * (x - z) ^ 2 - (phiCap x - phiCap z - phiCapDeriv z * (x - z))
     have hf_mono : MonotoneOn f (Set.Icc z m) := by
-      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z m) ?_ ?_ ?_
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z m)
+        (f' := fun x => phiCapSecondDeriv m * (x - z) - (phiCapDeriv x - phiCapDeriv z)) ?_ ?_ ?_
       · intro x hx
         have hx_lo : -1 < x := by linarith [hx.1]
         have hx_lt : x < 1 := lt_of_le_of_lt hx.2 hm1
         have hd3 : HasDerivAt (fun t => (phiCapSecondDeriv m / 2) * (t - z) ^ 2)
             (phiCapSecondDeriv m * (x - z)) x := by
-          have hd := ((hasDerivAt_id x).sub (hasDerivAt_const x z)).pow 2
+          have hd := ((hasDerivAt_id x).sub_const z).fun_pow 2
           convert hd.const_mul (phiCapSecondDeriv m / 2) using 1; ring
         have hd1 : HasDerivAt (fun t => phiCap t - phiCap z - phiCapDeriv z * (t - z))
             (phiCapDeriv x - phiCapDeriv z) x := by
-          have hd := (hasDerivAt_phiCap hx_lo hx_lt).sub (hasDerivAt_const x (phiCap z))
-          have hd2 := ((hasDerivAt_id x).sub (hasDerivAt_const x z)).const_mul (phiCapDeriv z)
-          convert hd.sub hd2 using 1; ring
-        exact (hd3.sub hd1).continuousAt.continuousWithinAt
+          have hd := (hasDerivAt_phiCap hx_lo hx_lt).sub_const (phiCap z)
+          have hd2 := ((hasDerivAt_id x).sub_const z).const_mul (phiCapDeriv z)
+          convert hd.fun_sub hd2 using 1; ring
+        exact (hd3.fun_sub hd1).continuousAt.continuousWithinAt
       · intro x hx
         have hx' : x ∈ Set.Ioo z m := by simpa [interior_Icc] using hx
         have hx_lo : -1 < x := by linarith [hx'.1]
         have hx_lt : x < 1 := lt_trans hx'.2 hm1
         have hd3 : HasDerivAt (fun t => (phiCapSecondDeriv m / 2) * (t - z) ^ 2)
             (phiCapSecondDeriv m * (x - z)) x := by
-          have hd := ((hasDerivAt_id x).sub (hasDerivAt_const x z)).pow 2
+          have hd := ((hasDerivAt_id x).sub_const z).fun_pow 2
           convert hd.const_mul (phiCapSecondDeriv m / 2) using 1; ring
         have hd1 : HasDerivAt (fun t => phiCap t - phiCap z - phiCapDeriv z * (t - z))
             (phiCapDeriv x - phiCapDeriv z) x := by
-          have hd := (hasDerivAt_phiCap hx_lo hx_lt).sub (hasDerivAt_const x (phiCap z))
-          have hd2 := ((hasDerivAt_id x).sub (hasDerivAt_const x z)).const_mul (phiCapDeriv z)
-          convert hd.sub hd2 using 1; ring
-        exact (hd3.sub hd1).hasDerivWithinAt
+          have hd := (hasDerivAt_phiCap hx_lo hx_lt).sub_const (phiCap z)
+          have hd2 := ((hasDerivAt_id x).sub_const z).const_mul (phiCapDeriv z)
+          convert hd.fun_sub hd2 using 1; ring
+        exact (hd3.fun_sub hd1).hasDerivWithinAt
       · intro x hx
         have hx' : x ∈ Set.Ioo z m := by simpa [interior_Icc] using hx
         have hx_lt : x < 1 := lt_trans hx'.2 hm1
         let g : ℝ → ℝ := fun t => phiCapSecondDeriv m * (t - z) - (phiCapDeriv t - phiCapDeriv z)
         have hg_mono : MonotoneOn g (Set.Icc z x) := by
-          refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z x) ?_ ?_ ?_
+          refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z x)
+            (f' := fun t => phiCapSecondDeriv m - phiCapSecondDeriv t) ?_ ?_ ?_
           · intro t ht
             have ht_lt : t < 1 := lt_of_le_of_lt ht.2 hx_lt
-            have hd2 := ((hasDerivAt_id t).sub (hasDerivAt_const t z)).const_mul (phiCapSecondDeriv m)
-            have hd1 := (hasDerivAt_phiCapDeriv_open (by linarith [ht.1]) ht_lt).sub
-              (hasDerivAt_const t (phiCapDeriv z))
-            exact (hd2.sub hd1).continuousAt.continuousWithinAt
+            have hd2 := ((hasDerivAt_id t).sub_const z).const_mul (phiCapSecondDeriv m)
+            have hd1 := (hasDerivAt_phiCapDeriv_open (by linarith [ht.1]) ht_lt).sub_const (phiCapDeriv z)
+            convert (hd2.fun_sub hd1).continuousAt.continuousWithinAt using 1
           · intro t ht
             have ht' : t ∈ Set.Ioo z x := by simpa [interior_Icc] using ht
             have ht_lt : t < 1 := lt_trans ht'.2 hx_lt
-            have hd2 := ((hasDerivAt_id t).sub (hasDerivAt_const t z)).const_mul (phiCapSecondDeriv m)
-            have hd1 := (hasDerivAt_phiCapDeriv_open (by linarith [ht'.1]) ht_lt).sub
-              (hasDerivAt_const t (phiCapDeriv z))
-            exact (hd2.sub hd1).hasDerivWithinAt
+            have hd2 := ((hasDerivAt_id t).sub_const z).const_mul (phiCapSecondDeriv m)
+            have hd1 := (hasDerivAt_phiCapDeriv_open (by linarith [ht'.1]) ht_lt).sub_const (phiCapDeriv z)
+            convert (hd2.fun_sub hd1).hasDerivWithinAt using 1
+            ring
           · intro t ht
             have ht' : t ∈ Set.Ioo z x := by simpa [interior_Icc] using ht
             have ht_lt : t < 1 := lt_trans ht'.2 hx_lt
@@ -423,32 +434,32 @@ lemma phiCap_sub_le_deriv_mul {z m : ℝ} (hz0 : 0 ≤ z) (hzm : z ≤ m) (hm1 :
     phiCap m - phiCap z ≤ phiCapDeriv m * (m - z) := by
   let f : ℝ → ℝ := fun y => phiCapDeriv m * (m - y) - (phiCap m - phiCap y)
   have hf_anti : AntitoneOn f (Set.Icc z m) := by
-    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc z m) ?_ ?_ ?_
+    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc z m)
+      (f' := fun y => phiCapDeriv y - phiCapDeriv m) ?_ ?_ ?_
     · intro y hy
       have hy_lt : y < 1 := lt_of_le_of_lt hy.2 hm1
-      have hd1 := ((hasDerivAt_const y m).sub (hasDerivAt_id y)).const_mul (phiCapDeriv m)
-      have hd2 := (hasDerivAt_const y (phiCap m)).sub (hasDerivAt_phiCap (by linarith [hy.1]) hy_lt)
-      exact (hd1.sub hd2).continuousAt.continuousWithinAt
+      have hd1 := ((hasDerivAt_id y).const_sub m).const_mul (phiCapDeriv m)
+      have hd2 := (hasDerivAt_phiCap (by linarith [hy.1]) hy_lt).const_sub (phiCap m)
+      exact (hd1.fun_sub hd2).continuousAt.continuousWithinAt
     · intro y hy
       have hy' : y ∈ Set.Ioo z m := by simpa [interior_Icc] using hy
       have hy_lt : y < 1 := lt_trans hy'.2 hm1
-      have hd1 := ((hasDerivAt_const y m).sub (hasDerivAt_id y)).const_mul (phiCapDeriv m)
-      have hd2 := (hasDerivAt_const y (phiCap m)).sub (hasDerivAt_phiCap (by linarith [hy'.1]) hy_lt)
-      exact (hd1.sub hd2).hasDerivWithinAt
+      have hd1 := ((hasDerivAt_id y).const_sub m).const_mul (phiCapDeriv m)
+      have hd2 := (hasDerivAt_phiCap (by linarith [hy'.1]) hy_lt).const_sub (phiCap m)
+      have hsub := hd1.fun_sub hd2
+      convert hsub.hasDerivWithinAt using 1
+      ring
     · intro y hy
       have hy' : y ∈ Set.Ioo z m := by simpa [interior_Icc] using hy
       have hy_lt : y < 1 := lt_trans hy'.2 hm1
       have hderiv := phiCapDeriv_monoOn ⟨by linarith [hy'.1], hy_lt⟩ ⟨by linarith, hm1⟩ hy'.2.le
-      have hsimp : phiCapDeriv m * (0 - 1) - (0 - phiCapDeriv y) = phiCapDeriv y - phiCapDeriv m := by
-        ring
-      rw [hsimp]
       linarith
   have hfm : f m = 0 := by simp [f]
   have hle := hf_anti ⟨le_rfl, hzm⟩ ⟨hzm, le_rfl⟩ hzm
   dsimp [f] at hle
   linarith [hfm]
 
-def qcW : ℝ := 1 / 1024
+noncomputable def qcW : ℝ := 1 / 1024
 
 /-- Tangent slope parameter `A = (z^2 - β^2) / (z - t)`. -/
 noncomputable def qcSlopeA (β t z : ℝ) : ℝ := (z ^ 2 - β ^ 2) / (z - t)
@@ -465,6 +476,54 @@ noncomputable def qcPilotGain {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
 noncomputable def qcPilotGainDeriv {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
     (lam : ℝ) (V_P : Ω → ℝ) (b : ℝ) : ℝ :=
   ∑ ω : Ω, dist.prob ω * (2 * V_P ω * min (b * V_P ω) lam)
+
+private lemma qcD_anti_step {x y : ℝ} (hx0 : 0 < x - 2 / 5) (hy0 : 0 < y - 2 / 5)
+    (hxy : x ≤ y) (hprod : (x - 2 / 5) * (y - 2 / 5) ≤ 1 / 5) :
+    qcDStar (3 / 5) (2 / 5) y ≤ qcDStar (3 / 5) (2 / 5) x := by
+  unfold qcDStar
+  have hid : ((x - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (x - 2 / 5) -
+      ((y - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (y - 2 / 5) =
+      (y - x) * ((1 / 5 : ℝ) - (x - 2 / 5) * (y - 2 / 5)) / ((x - 2 / 5) * (y - 2 / 5)) := by
+    field_simp [hx0.ne', hy0.ne']; ring
+  have hnum_nn : 0 ≤ (y - x) * ((1 / 5 : ℝ) - (x - 2 / 5) * (y - 2 / 5)) :=
+    mul_nonneg (by linarith) (by linarith)
+  have hdiff_nn : 0 ≤ ((x - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (x - 2 / 5) -
+      ((y - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (y - 2 / 5) := by
+    rw [hid]; exact div_nonneg hnum_nn (mul_pos hx0 hy0).le
+  linarith
+
+private lemma qc1_p_lo :
+    (1 : ℝ) < (1 + (0.7165587030739625 : ℝ)) ^ 7 * (1 - 0.7165587030739625) ^ 3 := by
+  norm_num
+
+private lemma qc1_p_hi :
+    (1 + (0.7165587030739626 : ℝ)) ^ 7 * (1 - 0.7165587030739626) ^ 3 < 1 := by
+  norm_num
+
+private lemma qc1_num_cl_lo :
+    (0.001115856038 : ℝ) <
+      qcW * phiCapSecondDeriv 0.7165587030739625 /
+        (2 * (qcDStar (3 / 5) (2 / 5) 0.7165587030739625) ^ 2) := by
+  unfold qcW phiCapSecondDeriv qcDStar; norm_num
+
+private lemma qc1_num_cl_hi :
+    qcW * phiCapSecondDeriv 0.7165587030739626 /
+      (2 * (qcDStar (3 / 5) (2 / 5) 0.7165587030739626) ^ 2) < (0.001115856039 : ℝ) := by
+  unfold qcW phiCapSecondDeriv qcDStar; norm_num
+
+private lemma qc1_num_cg_lo :
+    (151.766032593999 : ℝ) <
+      ((3 / 5 : ℝ) ^ 2 + qcW * ((0.7165587030739625 : ℝ) ^ 2 - (3 / 5) ^ 2)) ^ 2 *
+        phiCapSecondDeriv 0.7165587030739625 /
+          (2 * qcW * (qcDStar (3 / 5) (2 / 5) 0.7165587030739625) ^ 2) := by
+  unfold qcW phiCapSecondDeriv qcDStar; norm_num
+
+private lemma qc1_num_cg_hi :
+    ((3 / 5 : ℝ) ^ 2 + qcW * ((0.7165587030739626 : ℝ) ^ 2 - (3 / 5) ^ 2)) ^ 2 *
+      phiCapSecondDeriv 0.7165587030739626 /
+        (2 * qcW * (qcDStar (3 / 5) (2 / 5) 0.7165587030739626) ^ 2) <
+      (151.766032594000 : ℝ) := by
+  unfold qcW phiCapSecondDeriv qcDStar; norm_num
 
 /-- **QC1**: Tangent contact setup for both `(3/5, 2/5)` and vanishing-`β` (`t = 3β/5`) regimes:
 existence of root `z ∈ (11β/10, 4β/3)` satisfying `(z - t) Φ'(z) = Φ(z)`, uniform slope
@@ -529,22 +588,24 @@ theorem qc1_tangent_contact_setup :
         have hmul : (z₁ - 3 * β / 5) * phiCapDeriv z₁ ≤ (z₁ - 3 * β / 5) * (z₁ / 0.9879) :=
           mul_le_mul_of_nonneg_left hderiv_le (by dsimp [z₁]; linarith)
         have hneg : (z₁ - 3 * β / 5) * (z₁ / 0.9879) - z₁ ^ 2 / 2 < 0 := by
-          dsimp [z₁]
-          have hsq : 0 < β ^ 2 := sq_pos_of_pos hβ0
-          nlinarith
+          have heq : (z₁ - 3 * β / 5) * (z₁ / 0.9879) - z₁ ^ 2 / 2 =
+              (11 / 20 / 0.9879 - 121 / 200) * β ^ 2 := by dsimp [z₁]; ring
+          rw [heq]
+          exact mul_neg_of_neg_of_pos (by norm_num) (sq_pos_of_pos hβ0)
         linarith [hc1.2.2.1]
       have hc2 := phiCap_curv_bounds (by dsimp [z₂]; linarith) hz₂1
       have hF2 : 0 < F z₂ := by
         dsimp [F]
         have h_den : (221 / 225 : ℝ) ≤ 1 - z₂ ^ 2 := by dsimp [z₂]; nlinarith
         have hphi_le : phiCap z₂ ≤ z₂ ^ 2 / (2 * (221 / 225)) :=
-          le_trans hc2.2.2.2 (div_le_div_of_nonneg_left (sq_nonneg _) (by norm_num) h_den)
+          le_trans hc2.2.2.2 (div_le_div_of_nonneg_left (sq_nonneg _) (by norm_num) (by linarith [h_den]))
         have hmul : (z₂ - 3 * β / 5) * z₂ ≤ (z₂ - 3 * β / 5) * phiCapDeriv z₂ :=
           mul_le_mul_of_nonneg_left hc2.1 (by dsimp [z₂]; linarith)
         have hpos : 0 < (z₂ - 3 * β / 5) * z₂ - z₂ ^ 2 / (2 * (221 / 225)) := by
-          dsimp [z₂]
-          have hsq : 0 < β ^ 2 := sq_pos_of_pos hβ0
-          nlinarith
+          have heq : (z₂ - 3 * β / 5) * z₂ - z₂ ^ 2 / (2 * (221 / 225)) =
+              (44 / 45 - 8 / 9 / (2 * (221 / 225))) * β ^ 2 := by dsimp [z₂]; ring
+          rw [heq]
+          exact mul_pos (by norm_num) (sq_pos_of_pos hβ0)
         linarith
       obtain ⟨z, hz_mem, hz_eq⟩ := intermediate_value_Icc hz₁_z₂ hF_cont ⟨hF1.le, hF2.le⟩
       have hne1 : z ≠ z₁ := by intro h; subst h; linarith
@@ -586,12 +647,13 @@ theorem qc1_tangent_contact_setup :
       have hz1 : z < 4 / 5 := by rcases hreg with ⟨rfl, _⟩ | ⟨_, h, _⟩ <;> linarith [hz.2]
       have hc := phiCap_curv_bounds hz0 (by linarith)
       have hphi_ub : phiCap z ≤ z ^ 2 / (2 * (1 - (4 / 5) ^ 2)) := by
-        have h1 : 1 - (4 / 5 : ℝ) ^ 2 ≤ 1 - z ^ 2 := by nlinarith
+        have h1 : 2 * (1 - (4 / 5 : ℝ) ^ 2) ≤ 2 * (1 - z ^ 2) := by nlinarith
         exact le_trans hc.2.2.2 (div_le_div_of_nonneg_left (sq_nonneg _) (by norm_num) h1)
       have hzw : qcW * (z ^ 2 / (2 * (1 - (4 / 5) ^ 2))) ≤ (z ^ 2 - β ^ 2) / 2 := by
-        unfold qcW
         have hzb : (121 / 100 : ℝ) * β ^ 2 ≤ z ^ 2 := by nlinarith [hz.1]
-        nlinarith
+        have hzw' : (1 / 1024 : ℝ) * (z ^ 2 / (2 * (1 - (4 / 5 : ℝ) ^ 2))) ≤ (z ^ 2 - β ^ 2) / 2 := by
+          nlinarith
+        simpa [qcW] using hzw'
       linarith [mul_le_mul_of_nonneg_left hphi_ub (by unfold qcW; norm_num)]
     exact ⟨hzt_13, hD_eq, hD_gt, hD_le, hR0_le⟩
   · intro z hz htan u D C_lam C_g
@@ -606,21 +668,21 @@ theorem qc1_tangent_contact_setup :
       · intro y hy
         have hy' : y ∈ Set.Ioo (0.66 : ℝ) 0.80 := by simpa [interior_Icc] using hy
         have hd1 : HasDerivAt (fun t : ℝ => (1 + t) ^ 7) (7 * (1 + y) ^ 6) y := by
-          have h := ((hasDerivAt_const y (1 : ℝ)).add (hasDerivAt_id y)).pow 7
+          have h := ((hasDerivAt_id y).const_add (1 : ℝ)).fun_pow 7
           convert h using 1; ring
         have hd2 : HasDerivAt (fun t : ℝ => (1 - t) ^ 3) (-3 * (1 - y) ^ 2) y := by
-          have h := ((hasDerivAt_const y (1 : ℝ)).sub (hasDerivAt_id y)).pow 3
+          have h := ((hasDerivAt_id y).const_sub (1 : ℝ)).fun_pow 3
           convert h using 1; ring
         have hderiv : HasDerivAt (fun t : ℝ => (1 + t) ^ 7 * (1 - t) ^ 3)
             ((4 - 10 * y) * (1 + y) ^ 6 * (1 - y) ^ 2) y := by
-          convert hd1.mul hd2 using 1; ring
+          convert hd1.fun_mul hd2 using 1; ring
         rw [hderiv.deriv]
         have h1 : 4 - 10 * y < 0 := by linarith [hy'.1]
         have h2 : 0 < (1 + y) ^ 6 := by positivity
-        have h3 : 0 < (1 - y) ^ 2 := by nlinarith [hy'.2]
+        have h3 : 0 < (1 - y) ^ 2 := pow_pos (by linarith [hy'.2]) 2
         nlinarith
-    have hP_lo : 1 < (1 + z_lo) ^ 7 * (1 - z_lo) ^ 3 := by dsimp [z_lo]; norm_num
-    have hP_hi : (1 + z_hi) ^ 7 * (1 - z_hi) ^ 3 < 1 := by dsimp [z_hi]; norm_num
+    have hP_lo : 1 < (1 + z_lo) ^ 7 * (1 - z_lo) ^ 3 := qc1_p_lo
+    have hP_hi : (1 + z_hi) ^ 7 * (1 - z_hi) ^ 3 < 1 := qc1_p_hi
     have hz_gt : z_lo < z := by
       by_contra hle
       have h1 : z ≤ z_lo := le_of_not_gt hle
@@ -631,63 +693,59 @@ theorem qc1_tangent_contact_setup :
       have h1 : z_hi ≤ z := le_of_not_gt hle
       have h2 := hP_anti.antitoneOn ⟨by norm_num, by norm_num⟩ ⟨hz.1.le, hz.2.le⟩ h1
       linarith
-    have hz12_lo : 0.716558703073 < z := by dsimp [z_lo] at hz_gt; linarith
-    have hz12_hi : z < 0.716558703074 := by dsimp [z_hi] at hz_lt; linarith
+    have hz12_lo : 0.716558703073 < z := by linarith [hz_gt, show (0.716558703073 : ℝ) ≤ z_lo by dsimp [z_lo]; norm_num]
+    have hz12_hi : z < 0.716558703074 := by linarith [hz_lt, show z_hi ≤ (0.716558703074 : ℝ) by dsimp [z_hi]; norm_num]
+    have hz_lo_pos : 0 ≤ z_lo := by dsimp [z_lo]; norm_num
+    have hz_sq_lo : z_lo ^ 2 ≤ z ^ 2 := pow_le_pow_left₀ hz_lo_pos hz_gt.le 2
+    have hz_sq_hi : z ^ 2 ≤ z_hi ^ 2 := pow_le_pow_left₀ (by linarith [hz_gt, hz_lo_pos]) hz_lt.le 2
     have hu_lo : (3 / 5 : ℝ) ^ 2 + qcW * (z_lo ^ 2 - (3 / 5) ^ 2) ≤ u := by
-      dsimp [u, qcW]; nlinarith [hz_gt]
+      dsimp [u]
+      have hw0 : (0 : ℝ) ≤ qcW := by unfold qcW; norm_num
+      nlinarith [hz_sq_lo]
     have hu_hi : u ≤ (3 / 5 : ℝ) ^ 2 + qcW * (z_hi ^ 2 - (3 / 5) ^ 2) := by
-      dsimp [u, qcW]; nlinarith [hz_lt]
+      dsimp [u]
+      have hw0 : (0 : ℝ) ≤ qcW := by unfold qcW; norm_num
+      nlinarith [hz_sq_hi]
     have hphi2_lo : phiCapSecondDeriv z_lo ≤ phiCapSecondDeriv z := by
       unfold phiCapSecondDeriv
-      exact div_le_div_of_nonneg_left zero_le_one (by nlinarith [hz_lt]) (by nlinarith [hz_gt])
+      exact div_le_div_of_nonneg_left zero_le_one (by nlinarith [hz_sq_hi, show z_hi ^ 2 < 1 by dsimp [z_hi]; norm_num])
+        (by nlinarith [hz_sq_lo])
     have hphi2_hi : phiCapSecondDeriv z ≤ phiCapSecondDeriv z_hi := by
       unfold phiCapSecondDeriv
-      exact div_le_div_of_nonneg_left zero_le_one (by dsimp [z_hi]; norm_num) (by nlinarith [hz_lt])
+      exact div_le_div_of_nonneg_left zero_le_one (by dsimp [z_hi]; norm_num) (by nlinarith [hz_sq_hi])
     have hD_lo : qcDStar (3 / 5) (2 / 5) z_hi ≤ D := by
-      dsimp [D]; unfold qcDStar
-      have hzt_pos : 0 < z - 2 / 5 := by dsimp [z_lo] at hz_gt; linarith
-      have hzt_hi : 0 < z_hi - 2 / 5 := by dsimp [z_hi]; norm_num
-      have hid : ((z - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (z - 2 / 5) -
-          ((z_hi - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (z_hi - 2 / 5) =
-          (z_hi - z) * ((1 / 5 : ℝ) - (z - 2 / 5) * (z_hi - 2 / 5)) / ((z - 2 / 5) * (z_hi - 2 / 5)) := by
-        field_simp [hzt_pos.ne', hzt_hi.ne']; ring
-      have hnum_nn : 0 ≤ (z_hi - z) * ((1 / 5 : ℝ) - (z - 2 / 5) * (z_hi - 2 / 5)) := by
-        have h1 : (z - 2 / 5) * (z_hi - 2 / 5) ≤ 1 / 5 := by dsimp [z_lo, z_hi] at *; nlinarith
-        exact mul_nonneg (by linarith) (by linarith)
-      have hdiff_nn : 0 ≤ ((z - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (z - 2 / 5) -
-          ((z_hi - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (z_hi - 2 / 5) := by
-        rw [hid]; exact div_nonneg hnum_nn (mul_pos hzt_pos hzt_hi).le
-      linarith
+      dsimp [D]
+      exact qcD_anti_step (by linarith [hz12_lo]) (by dsimp [z_hi]; norm_num) hz_lt.le
+        (by nlinarith [hz12_hi, show z_hi ≤ 0.72 by dsimp [z_hi]; norm_num])
     have hD_hi : D ≤ qcDStar (3 / 5) (2 / 5) z_lo := by
-      dsimp [D]; unfold qcDStar
-      have hzt_pos : 0 < z - 2 / 5 := by dsimp [z_lo] at hz_gt; linarith
-      have hzt_lo : 0 < z_lo - 2 / 5 := by dsimp [z_lo]; norm_num
-      have hid : ((z_lo - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (z_lo - 2 / 5) -
-          ((z - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (z - 2 / 5) =
-          (z - z_lo) * ((1 / 5 : ℝ) - (z_lo - 2 / 5) * (z - 2 / 5)) / ((z_lo - 2 / 5) * (z - 2 / 5)) := by
-        field_simp [hzt_pos.ne', hzt_lo.ne']; ring
-      have hnum_nn : 0 ≤ (z - z_lo) * ((1 / 5 : ℝ) - (z_lo - 2 / 5) * (z - 2 / 5)) := by
-        have h1 : (z_lo - 2 / 5) * (z - 2 / 5) ≤ 1 / 5 := by dsimp [z_lo, z_hi] at *; nlinarith
-        exact mul_nonneg (by linarith) (by linarith)
-      have hdiff_nn : 0 ≤ ((z_lo - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (z_lo - 2 / 5) -
-          ((z - 2 / 5) ^ 2 + (3 / 5 : ℝ) ^ 2 - (2 / 5) ^ 2) / (z - 2 / 5) := by
-        rw [hid]; exact div_nonneg hnum_nn (mul_pos hzt_lo hzt_pos).le
-      linarith
+      dsimp [D]
+      exact qcD_anti_step (by dsimp [z_lo]; norm_num) (by linarith [hz12_lo]) hz_gt.le
+        (by nlinarith [hz12_hi, show z_lo ≤ 0.72 by dsimp [z_lo]; norm_num])
     have hD_hi_pos : 0 < qcDStar (3 / 5) (2 / 5) z_hi := by unfold qcDStar; dsimp [z_hi]; norm_num
     have hCl_lo : qcW * phiCapSecondDeriv z_lo / (2 * (qcDStar (3 / 5) (2 / 5) z_lo) ^ 2) ≤ C_lam := by
       dsimp [C_lam]
       have hnum : qcW * phiCapSecondDeriv z_lo ≤ qcW * phiCapSecondDeriv z :=
         mul_le_mul_of_nonneg_left hphi2_lo (by unfold qcW; norm_num)
-      have hden : 2 * D ^ 2 ≤ 2 * (qcDStar (3 / 5) (2 / 5) z_lo) ^ 2 := by nlinarith [hD_lo, hD_hi]
+      have hden : 2 * D ^ 2 ≤ 2 * (qcDStar (3 / 5) (2 / 5) z_lo) ^ 2 := by
+        have hsq : D ^ 2 ≤ (qcDStar (3 / 5) (2 / 5) z_lo) ^ 2 :=
+          pow_le_pow_left₀ (by linarith [hD_lo, hD_hi_pos]) hD_hi 2
+        linarith
+      have hD_pos : 0 < D := lt_of_lt_of_le hD_hi_pos hD_lo
       exact div_le_div₀ (by unfold qcW phiCapSecondDeriv; dsimp [z_lo]; norm_num)
-        hnum (by nlinarith) hden
+        hnum (by positivity) hden
     have hCl_hi : C_lam ≤ qcW * phiCapSecondDeriv z_hi / (2 * (qcDStar (3 / 5) (2 / 5) z_hi) ^ 2) := by
       dsimp [C_lam]
       have hnum : qcW * phiCapSecondDeriv z ≤ qcW * phiCapSecondDeriv z_hi :=
         mul_le_mul_of_nonneg_left hphi2_hi (by unfold qcW; norm_num)
-      have hden : 2 * (qcDStar (3 / 5) (2 / 5) z_hi) ^ 2 ≤ 2 * D ^ 2 := by nlinarith [hD_lo]
-      exact div_le_div₀ (by unfold qcW phiCapSecondDeriv; positivity [hz_lt])
-        hnum (by nlinarith) hden
+      have hden : 2 * (qcDStar (3 / 5) (2 / 5) z_hi) ^ 2 ≤ 2 * D ^ 2 := by
+        have hsq : (qcDStar (3 / 5) (2 / 5) z_hi) ^ 2 ≤ D ^ 2 :=
+          pow_le_pow_left₀ hD_hi_pos.le hD_lo 2
+        linarith
+      have hp2_nn : 0 ≤ phiCapSecondDeriv z := by
+        unfold phiCapSecondDeriv
+        have h1 : 0 < 1 - z ^ 2 := by nlinarith [hz_sq_hi, show z_hi ^ 2 < 1 by dsimp [z_hi]; norm_num]
+        positivity
+      exact div_le_div₀ (mul_nonneg (by unfold qcW; norm_num) hp2_nn) hnum (by positivity) hden
     have hu_lo_pos : 0 ≤ (3 / 5 : ℝ) ^ 2 + qcW * (z_lo ^ 2 - (3 / 5) ^ 2) := by
       unfold qcW; dsimp [z_lo]; norm_num
     have hCg_lo : ((3 / 5 : ℝ) ^ 2 + qcW * (z_lo ^ 2 - (3 / 5) ^ 2)) ^ 2 * phiCapSecondDeriv z_lo /
@@ -701,9 +759,14 @@ theorem qc1_tangent_contact_setup :
           unfold phiCapSecondDeriv; dsimp [z_lo]; norm_num
         exact mul_le_mul hsq hphi2_lo hp2_nn (sq_nonneg u)
       have hden : 2 * qcW * D ^ 2 ≤ 2 * qcW * (qcDStar (3 / 5) (2 / 5) z_lo) ^ 2 := by
-        unfold qcW; nlinarith [hD_lo, hD_hi]
+        have hsq : D ^ 2 ≤ (qcDStar (3 / 5) (2 / 5) z_lo) ^ 2 :=
+          pow_le_pow_left₀ (by linarith [hD_lo, hD_hi_pos]) hD_hi 2
+        have hw : (0 : ℝ) ≤ 2 * qcW := by unfold qcW; norm_num
+        exact mul_le_mul_of_nonneg_left hsq hw
+      have hD_pos : 0 < D := lt_of_lt_of_le hD_hi_pos hD_lo
+      have hw_pos : 0 < qcW := by unfold qcW; norm_num
       exact div_le_div₀ (by unfold qcW phiCapSecondDeriv; dsimp [z_lo]; norm_num)
-        hnum (by unfold qcW; nlinarith) hden
+        hnum (by positivity) hden
     have hCg_hi : C_g ≤ ((3 / 5 : ℝ) ^ 2 + qcW * (z_hi ^ 2 - (3 / 5) ^ 2)) ^ 2 * phiCapSecondDeriv z_hi /
         (2 * qcW * (qcDStar (3 / 5) (2 / 5) z_hi) ^ 2) := by
       dsimp [C_g]
@@ -713,30 +776,24 @@ theorem qc1_tangent_contact_setup :
           pow_le_pow_left₀ (le_trans hu_lo_pos hu_lo) hu_hi 2
         have hp2_nn : 0 ≤ phiCapSecondDeriv z := by
           unfold phiCapSecondDeriv
-          have h1 : 0 < 1 - z ^ 2 := by dsimp [z_hi] at hz_lt; nlinarith
+          have h1 : 0 < 1 - z ^ 2 := by nlinarith [hz_sq_hi, show z_hi ^ 2 < 1 by dsimp [z_hi]; norm_num]
           positivity
         have hp2_hi_nn : 0 ≤ phiCapSecondDeriv z_hi := by
           unfold phiCapSecondDeriv; dsimp [z_hi]; norm_num
         exact mul_le_mul hsq hphi2_hi hp2_nn (sq_nonneg _)
       have hden : 2 * qcW * (qcDStar (3 / 5) (2 / 5) z_hi) ^ 2 ≤ 2 * qcW * D ^ 2 := by
-        unfold qcW; nlinarith [hD_lo]
-      exact div_le_div₀ (by unfold qcW phiCapSecondDeriv; positivity [hz_lt])
-        hnum (by unfold qcW; nlinarith) hden
-    have hnum_cl_lo : (0.001115856038 : ℝ) <
-        qcW * phiCapSecondDeriv z_lo / (2 * (qcDStar (3 / 5) (2 / 5) z_lo) ^ 2) := by
-      unfold qcW phiCapSecondDeriv qcDStar; dsimp [z_lo]; norm_num
-    have hnum_cl_hi : qcW * phiCapSecondDeriv z_hi / (2 * (qcDStar (3 / 5) (2 / 5) z_hi) ^ 2) <
-        (0.001115856039 : ℝ) := by
-      unfold qcW phiCapSecondDeriv qcDStar; dsimp [z_hi]; norm_num
-    have hnum_cg_lo : (151.766032593999 : ℝ) <
-        ((3 / 5 : ℝ) ^ 2 + qcW * (z_lo ^ 2 - (3 / 5) ^ 2)) ^ 2 * phiCapSecondDeriv z_lo /
-          (2 * qcW * (qcDStar (3 / 5) (2 / 5) z_lo) ^ 2) := by
-      unfold qcW phiCapSecondDeriv qcDStar; dsimp [z_lo]; norm_num
-    have hnum_cg_hi : ((3 / 5 : ℝ) ^ 2 + qcW * (z_hi ^ 2 - (3 / 5) ^ 2)) ^ 2 * phiCapSecondDeriv z_hi /
-        (2 * qcW * (qcDStar (3 / 5) (2 / 5) z_hi) ^ 2) < (151.766032594000 : ℝ) := by
-      unfold qcW phiCapSecondDeriv qcDStar; dsimp [z_hi]; norm_num
-    exact ⟨hz12_lo, hz12_hi, lt_of_lt_of_le hnum_cl_lo hCl_lo, lt_of_le_of_lt hCl_hi hnum_cl_hi,
-      lt_of_lt_of_le hnum_cg_lo hCg_lo, lt_of_le_of_lt hCg_hi hnum_cg_hi⟩
+        have hsq : (qcDStar (3 / 5) (2 / 5) z_hi) ^ 2 ≤ D ^ 2 :=
+          pow_le_pow_left₀ hD_hi_pos.le hD_lo 2
+        have hw : (0 : ℝ) ≤ 2 * qcW := by unfold qcW; norm_num
+        exact mul_le_mul_of_nonneg_left hsq hw
+      have hp2_nn : 0 ≤ phiCapSecondDeriv z := by
+        unfold phiCapSecondDeriv
+        have h1 : 0 < 1 - z ^ 2 := by nlinarith [hz_sq_hi, show z_hi ^ 2 < 1 by dsimp [z_hi]; norm_num]
+        positivity
+      have hw_pos : 0 < qcW := by unfold qcW; norm_num
+      exact div_le_div₀ (mul_nonneg (sq_nonneg u) hp2_nn) hnum (by positivity) hden
+    exact ⟨hz12_lo, hz12_hi, lt_of_lt_of_le qc1_num_cl_lo hCl_lo, lt_of_le_of_lt hCl_hi qc1_num_cl_hi,
+      lt_of_lt_of_le qc1_num_cg_lo hCg_lo, lt_of_le_of_lt hCg_hi qc1_num_cg_hi⟩
 
 /-- **QC2**: Exact near-contact calibration excess `R_add` and dual certificate `(χ, α)`:
 for any independent posterior amplitude `V_P ∈ [0, 1]` with `β ≤ λ`, `H(β) = (1 - Δ) β^2`,
@@ -807,8 +864,11 @@ theorem qc2_exact_near_contact_solution
     linarith
   have hR_add_eq : R_add = v * (phiCap m - phiCap z - phiCapDeriv z * (m - z)) := by
     have hR0_eq : R_0 = v * (m - t) * phiCapDeriv z := by
-      dsimp [R_0]
-      rw [← hTan, ← hv_mt]
+      have hC_eq : R_0 = C * phiCapDeriv z := by
+        dsimp [R_0, C]
+        rw [← hTan]
+        ring
+      rw [hC_eq, ← hv_mt]
       ring
     have hsub : v * phiCap z + v * phiCapDeriv z * (m - z) = R_0 := by
       have hid : v * phiCap z + v * phiCapDeriv z * (m - z) =
@@ -829,7 +889,7 @@ theorem qc2_exact_near_contact_solution
       mul_nonneg hzt_pos.le (by linarith)
     linarith
   have hχ_nn : 0 ≤ χ := div_nonneg hnum_nn hden_pos.le
-  have hphi0 : phiCap 0 = 0 := by simp [phiCap, binEnt]
+  have hphi0 : phiCap 0 = 0 := phiCap_zero
   have htie : phiCap m - α * m - χ * H m = phiCap 0 - α * t - χ * H β := by
     rw [hphi0]
     dsimp [α, χ]
@@ -900,9 +960,11 @@ theorem qc2a_mixed_quartic_leading_term :
       have hid : m ^ 2 - (m - lam) ^ 2 - β ^ 2 =
           (z ^ 2 - β ^ 2) + 2 * lam * (m - z) - (z - lam) ^ 2 := by ring
       rw [hid, ← hA_eq, hdiff_m]
+      dsimp [m]
       field_simp [h2lam.ne']
       ring
-    refine ⟨hzm, hlamm, hroot, h2lam_D, fun hm1 v R_add main => ?_⟩
+    refine ⟨hzm, hlamm, hroot, h2lam_D, fun hm1 => ?_⟩
+    intro v R_add main
     have hz0 : 0 ≤ z := by linarith
     have hb := phiCap_second_order_bracket hz0 hzm hm1
     have hD_pos : 0 < D := by linarith
@@ -934,7 +996,7 @@ theorem qc2a_mixed_quartic_leading_term :
 /-- Elementary increment bounds for `clippedQuadGain lam`:
 `2 * min x₁ lam * (x₂ - x₁) ≤ clippedQuadGain lam x₂ - clippedQuadGain lam x₁ ≤ (x₂ + x₁) * (x₂ - x₁)`
 and `clippedQuadGain lam x = x^2 - (max 0 (x - lam))^2` for `0 ≤ x₁ ≤ x₂`, `0 ≤ lam`. -/
-lemma clippedQuadGain_eq_and_diff {lam x₁ x₂ : ℝ} (hlam : 0 ≤ lam) (hx1 : 0 ≤ x₁) (hx12 : x₁ ≤ x₂) :
+lemma clippedQuadGain_eq_and_diff {lam x₁ x₂ : ℝ} (_hlam : 0 ≤ lam) (hx1 : 0 ≤ x₁) (hx12 : x₁ ≤ x₂) :
     clippedQuadGain lam x₁ = x₁ ^ 2 - (max 0 (x₁ - lam)) ^ 2 ∧
     2 * min x₁ lam * (x₂ - x₁) ≤ clippedQuadGain lam x₂ - clippedQuadGain lam x₁ ∧
     clippedQuadGain lam x₂ - clippedQuadGain lam x₁ ≤ (x₂ + x₁) * (x₂ - x₁) := by
@@ -981,17 +1043,13 @@ lemma clippedQuadGain_eq_and_diff {lam x₁ x₂ : ℝ} (hlam : 0 ≤ lam) (hx1 
       rw [hdiff]
       nlinarith
 
-/-- **QC4a**: Exact uniform ratio bracket `1 - e/4 ≤ R_add / (w Φ''(z) d^2 / (2 D_*^2)) ≤ 1 + 9 e`
-for `0 < e = √d / β ≤ 1/64`, valid across both `(3/5, 2/5)` and vanishing-`β` contact regimes
-and arbitrary discrete posterior amplitude `V_P ∈ [0, 1]`. -/
-theorem qc4a_uniform_ratio_bracket
+private lemma qc4a_d0_slope_bounds
     {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
     (V_P : Ω → ℝ) (hVP : ∀ ω, V_P ω ∈ Set.Icc (0 : ℝ) 1)
     (β t z lam η : ℝ)
-    (hβ0 : 0 < β) (hβ_ub : β ≤ 3 / 5) (ht0 : 0 < t) (_ht_ub : t ≤ 2 * β / 3)
+    (hβ0 : 0 < β) (ht0 : 0 < t)
     (hz_lo : 11 * β / 10 < z) (hz_hi : z < 4 * β / 3) (hzt_13 : 13 * β / 30 ≤ z - t)
-    (hD_lo : 7 * β / 5 < qcDStar β t z) (hD_hi : qcDStar β t z ≤ 2 * β)
-    (hTan : (z - t) * phiCapDeriv z = phiCap z)
+    (hD_lo : 7 * β / 5 < qcDStar β t z)
     (hη0 : 0 ≤ η)
     (he_pos : 0 < Real.sqrt ((η + (β ^ 2 + qcW * (z ^ 2 - β ^ 2)) *
         (1 - ∑ ω, dist.prob ω * (V_P ω) ^ 2)) / qcW + (max 0 (z - lam)) ^ 2) / β)
@@ -1006,24 +1064,18 @@ theorem qc4a_uniform_ratio_bracket
     let H := qcPilotGain dist lam V_P
     let H' := qcPilotGainDeriv dist lam V_P
     let A' : ℝ := (u + η - H β) / C
-    β < lam ∧
-    Δ ≤ qcW * e ^ 2 ∧
-    ∃ m ∈ Set.Icc z (z + 3 * d / (4 * β)),
-      H m - H β = A' * (m - t) ∧
-      m < 0.801 ∧
-      1 - e / 16 ≤ (m - z) * D / d ∧ (m - z) * D / d ≤ 1 + 4 * e ∧
-      let v : ℝ := C / (m - t)
-      let χ : ℝ := ((m - t) * phiCapDeriv m - phiCap m) / ((m - t) * H' m - H m + H β)
-      let α : ℝ := phiCapDeriv m - χ * H' m
-      let R_add : ℝ := v * (phiCap m - phiCap z - phiCapDeriv z * (m - z))
-      let main : ℝ := qcW * phiCapSecondDeriv z * d ^ 2 / (2 * D ^ 2)
-      0 ≤ χ ∧ χ ≤ 2 * e ^ 2 ∧ β < α ∧ χ * β ^ 2 < α * (β - t) ∧
-      1 - e / 4 ≤ R_add / main ∧ R_add / main ≤ 1 + 9 * e := by
-  intro Δ u C d e D H H' A'
-  have he_pos' : 0 < e := he_pos
-  have he_ub' : e ≤ 1 / 64 := he_ub
+    let d₀ : ℝ := (η + u * Δ) / qcW + ∑ ω, dist.prob ω * (max 0 (z * V_P ω - lam)) ^ 2
+    0 < d ∧ d = e ^ 2 * β ^ 2 ∧ 0 ≤ Δ ∧ Δ ≤ qcW * e ^ 2 ∧
+    β < lam ∧ H β = (1 - Δ) * β ^ 2 ∧
+    (1 - e / 384) * d ≤ d₀ ∧ d₀ ≤ d ∧
+    0 ≤ A' - qcSlopeA β t z ∧ A' - qcSlopeA β t z ≤ 3 * e ^ 2 * β ∧
+    4 * β / 3 ≤ H' z - A' ∧ D - 4 * e * β ≤ H' z - A' ∧
+    A' * (z - t) - (H z - H β) = d₀ := by
+  intro Δ u C d e D H H' A' d₀
   have hd_pos : 0 < d := by
-    have hsqrt_pos : 0 < Real.sqrt d := by nlinarith
+    have hsqrt_pos : 0 < Real.sqrt d := by
+      by_contra h
+      exact absurd (div_nonpos (le_of_not_gt h) hβ0.le) he_pos.not_le
     exact Real.sqrt_pos.mp hsqrt_pos
   have hd_eq : d = e ^ 2 * β ^ 2 := by
     dsimp [e]
@@ -1035,21 +1087,23 @@ theorem qc4a_uniform_ratio_bracket
       have hpt : ∀ ω : Ω, dist.prob ω * (V_P ω) ^ 2 ≤ dist.prob ω * 1 := by
         intro ω
         exact mul_le_mul_of_nonneg_left (by nlinarith [(hVP ω).1, (hVP ω).2]) (dist.nonneg ω)
-      have hs := Finset.sum_le_sum (fun ω (_ : ω ∈ Finset.univ) => hpt ω)
-      simpa [dist.sum_one] using hs
+      simpa [dist.sum_one] using Finset.sum_le_sum (fun ω _ => hpt ω)
     linarith
   have hu_ge : β ^ 2 ≤ u := by
     dsimp [u, qcW]; nlinarith [hz_lo]
+  have hW_pos : (0 : ℝ) < qcW := by unfold qcW; norm_num
   have hΔ_ub : Δ ≤ qcW * e ^ 2 := by
     have hd_ge : u * Δ / qcW ≤ d := by
-      dsimp [d]; linarith [sq_nonneg (max 0 (z - lam)), show (0 : ℝ) ≤ η / qcW from by unfold qcW; positivity]
-    have h1 : β ^ 2 * Δ ≤ qcW * e ^ 2 * β ^ 2 := by
-      have h2 : u * Δ ≤ qcW * d := by unfold qcW at *; linarith
-      nlinarith
+      dsimp [d]
+      linarith [sq_nonneg (max 0 (z - lam)), div_nonneg hη0 hW_pos.le]
+    have h_uΔ : u * Δ ≤ qcW * d := (div_le_iff₀ hW_pos).mp hd_ge
+    have h1 : β ^ 2 * Δ ≤ qcW * e ^ 2 * β ^ 2 := by nlinarith [hd_eq, h_uΔ, hu_ge, hΔ_nn]
     exact le_of_mul_le_mul_right h1 (sq_pos_of_pos hβ0)
   have hmax_le : max 0 (z - lam) ≤ e * β := by
     have hsq : (max 0 (z - lam)) ^ 2 ≤ d := by
-      dsimp [d]; have h1 : 0 ≤ (η + u * Δ) / qcW := by unfold qcW; positivity [mul_nonneg (le_trans (sq_nonneg β) hu_ge) hΔ_nn]
+      dsimp [d]
+      have h1 : 0 ≤ (η + u * Δ) / qcW :=
+        div_nonneg (add_nonneg hη0 (mul_nonneg (le_trans (sq_nonneg β) hu_ge) hΔ_nn)) hW_pos.le
       linarith
     have h1 := Real.sqrt_le_sqrt hsq
     rw [Real.sqrt_sq (le_max_left _ _)] at h1
@@ -1058,13 +1112,13 @@ theorem qc4a_uniform_ratio_bracket
     linarith
   have hβ_lam : β < lam := by
     have h1 : z - lam ≤ e * β := le_trans (le_max_right _ _) hmax_le
-    linarith
+    linarith [hz_lo, he_ub]
   have hH_beta : H β = (1 - Δ) * β ^ 2 := by
     dsimp [H, qcPilotGain]
     have hpt : ∀ ω : Ω, dist.prob ω * clippedQuadGain lam (β * V_P ω) =
         dist.prob ω * (β ^ 2 * (V_P ω) ^ 2) := by
       intro ω
-      have hle : β * V_P ω ≤ lam := by nlinarith [(hVP ω).2]
+      have hle : β * V_P ω ≤ lam := by nlinarith [(hVP ω).2, hβ_lam]
       have hnn : 0 ≤ β * V_P ω := mul_nonneg hβ0.le (hVP ω).1
       unfold clippedQuadGain
       rw [abs_of_nonneg hnn, max_eq_left (sub_nonpos.mpr hle), zero_pow (by norm_num), sub_zero]
@@ -1074,11 +1128,6 @@ theorem qc4a_uniform_ratio_bracket
         β ^ 2 * ∑ ω : Ω, dist.prob ω * (V_P ω) ^ 2 := by
       rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun ω _ => by ring)
     rw [hsum]; dsimp [Δ]; ring
-  set d₀ : ℝ := (η + u * Δ) / qcW + ∑ ω, dist.prob ω * (max 0 (z * V_P ω - lam)) ^ 2
-  have hd₀_nn : 0 ≤ d₀ := by
-    dsimp [d₀]; unfold qcW
-    exact add_nonneg (div_nonneg (add_nonneg hη0 (mul_nonneg (by positivity [hu_ge]) hΔ_nn)) (by norm_num))
-      (Finset.sum_nonneg (fun ω _ => mul_nonneg (dist.nonneg ω) (sq_nonneg _)))
   have hd₀_le : d₀ ≤ d := by
     dsimp [d₀, d]
     have hpt : ∀ ω : Ω, dist.prob ω * (max 0 (z * V_P ω - lam)) ^ 2 ≤
@@ -1111,16 +1160,15 @@ theorem qc4a_uniform_ratio_bracket
           have ha1_eq : a1 = z - lam := max_eq_right (sub_nonneg.mpr hzlam_gt.le)
           have ha2_ge : z * V_P ω - lam ≤ a2 := le_max_right _ _
           linarith
-      have h1v : 1 - V_P ω ≤ 1 - (V_P ω) ^ 2 := by
-        nlinarith [(hVP ω).1, (hVP ω).2]
+      have h1v : 1 - V_P ω ≤ 1 - (V_P ω) ^ 2 := by nlinarith [(hVP ω).1, (hVP ω).2]
       have hsq_diff : a1 ^ 2 - a2 ^ 2 = (a1 + a2) * (a1 - a2) := by ring
       rw [hsq_diff]
       have hsum_a : a1 + a2 ≤ 2 * a1 := by linarith
-      have h2a_pos : 0 ≤ a1 + a2 := add_nonneg (le_max_left _ _) (le_max_left _ _)
+      have ha1_nn : 0 ≤ a1 := le_max_left _ _
       have hprod1 : (a1 + a2) * (a1 - a2) ≤ (2 * a1) * (z * (1 - V_P ω)) :=
-        mul_le_mul hsum_a ha_diff (sub_nonneg.mpr ha12) (by positivity [le_max_left 0 (z - lam)])
+        mul_le_mul hsum_a ha_diff (sub_nonneg.mpr ha12) (by linarith)
       have hprod2 : (2 * a1) * (z * (1 - V_P ω)) ≤ 2 * a1 * z * (1 - (V_P ω) ^ 2) := by
-        have hnn : 0 ≤ 2 * a1 * z := mul_nonneg (by positivity [le_max_left 0 (z - lam)]) (by linarith)
+        have hnn : 0 ≤ 2 * a1 * z := mul_nonneg (by linarith) (by linarith)
         nlinarith
       linarith
     have hsum := Finset.sum_le_sum (fun ω (_ : ω ∈ Finset.univ) => hdiff_pt ω)
@@ -1141,49 +1189,38 @@ theorem qc4a_uniform_ratio_bracket
     have hbound : 2 * (max 0 (z - lam)) * z * Δ ≤ (e / 384) * d := by
       have h1 : 2 * (max 0 (z - lam)) * z ≤ 2 * (e * β) * (4 * β / 3) := by
         have hm0 : 0 ≤ max 0 (z - lam) := le_max_left _ _
-        nlinarith
+        nlinarith [hmax_le, hz_hi]
       have h2 : 2 * (e * β) * (4 * β / 3) * Δ ≤ (8 / 3 : ℝ) * e * β ^ 2 * (qcW * e ^ 2) := by
-        have hnn : 0 ≤ (8 / 3 : ℝ) * e * β ^ 2 := by positivity
         have hprod := mul_le_mul h1 hΔ_ub hΔ_nn (by positivity)
         linarith
       have h3 : (8 / 3 : ℝ) * e * β ^ 2 * (qcW * e ^ 2) = (e / 384) * d := by
         rw [hd_eq]; unfold qcW; ring
       linarith
     linarith
-  have hC_pos : 0 < C := by dsimp [C, qcW]; linarith
   have hzt_pos : 0 < z - t := by linarith
+  have hC_pos : 0 < C := mul_pos hW_pos hzt_pos
   have hA_diff : 0 ≤ A' - qcSlopeA β t z ∧ A' - qcSlopeA β t z ≤ 3 * e ^ 2 * β := by
     have heq : A' - qcSlopeA β t z = (η + β ^ 2 * Δ) / C := by
       dsimp [A', C, qcSlopeA]
       rw [hH_beta]
       dsimp [u]
-      field_simp [(by unfold qcW; positivity : qcW ≠ 0), hzt_pos.ne']
+      field_simp [hW_pos.ne', hzt_pos.ne']
       ring
     rw [heq]
     have hnum_nn : 0 ≤ η + β ^ 2 * Δ := add_nonneg hη0 (mul_nonneg (sq_nonneg β) hΔ_nn)
     have hnum_ub : η + β ^ 2 * Δ ≤ qcW * d := by
+      have h_div : (η + u * Δ) / qcW ≤ d := by
+        dsimp [d]; linarith [sq_nonneg (max 0 (z - lam))]
+      have h_mul : η + u * Δ ≤ qcW * d := (div_le_iff₀ hW_pos).mp h_div
       have h1 : η + β ^ 2 * Δ ≤ η + u * Δ := by nlinarith [hu_ge, hΔ_nn]
-      dsimp [d]; unfold qcW at *; linarith
-    have hC_lo : qcW * (13 * β / 30) ≤ C := by
-      dsimp [C]; unfold qcW; nlinarith [hzt_13]
+      linarith
+    have hC_lo : qcW * (13 * β / 30) ≤ C := mul_le_mul_of_nonneg_left hzt_13 hW_pos.le
     have hdiv_ub : (η + β ^ 2 * Δ) / C ≤ (qcW * d) / (qcW * (13 * β / 30)) :=
-      div_le_div₀ (by unfold qcW; positivity [hd_pos]) hnum_ub (by unfold qcW; positivity) hC_lo
+      div_le_div₀ (mul_nonneg hW_pos.le hd_pos.le) hnum_ub (by positivity) hC_lo
     have hrhs_eq : (qcW * d) / (qcW * (13 * β / 30)) = (30 / 13 : ℝ) * e ^ 2 * β := by
-      rw [hd_eq]; unfold qcW; field_simp [hβ0.ne']; ring
+      rw [hd_eq]; field_simp [hW_pos.ne', hβ0.ne']; ring
     have h30_3 : (30 / 13 : ℝ) * e ^ 2 * β ≤ 3 * e ^ 2 * β := by nlinarith [sq_nonneg e]
     exact ⟨div_nonneg hnum_nn hC_pos.le, le_trans hdiv_ub (le_trans hrhs_eq.le h30_3)⟩
-  have hHz_ub : H' z ≤ 2 * z := by
-    dsimp [H', qcPilotGainDeriv]
-    have hpt : ∀ ω : Ω, dist.prob ω * (2 * V_P ω * min (z * V_P ω) lam) ≤ dist.prob ω * (2 * z) := by
-      intro ω
-      refine mul_le_mul_of_nonneg_left ?_ (dist.nonneg ω)
-      have h1 : min (z * V_P ω) lam ≤ z * V_P ω := min_le_left _ _
-      have h2 : 2 * V_P ω * min (z * V_P ω) lam ≤ 2 * V_P ω * (z * V_P ω) :=
-        mul_le_mul_of_nonneg_left h1 (by linarith [(hVP ω).1])
-      have h3 : 2 * V_P ω * (z * V_P ω) ≤ 2 * z := by nlinarith [(hVP ω).1, (hVP ω).2, hz_lo]
-      linarith
-    have hs := Finset.sum_le_sum (fun ω (_ : ω ∈ Finset.univ) => hpt ω)
-    simpa [← Finset.sum_mul, dist.sum_one] using hs
   have hHz_lo : 2 * z - 3 * e * β ≤ H' z := by
     have hpt : ∀ ω : Ω,
         dist.prob ω * (2 * z - 2 * V_P ω * min (z * V_P ω) lam) ≤
@@ -1197,7 +1234,7 @@ theorem qc4a_uniform_ratio_bracket
       have h2 : 2 * V_P ω * max 0 (z * V_P ω - lam) ≤ 2 * max 0 (z - lam) := by
         have hm_le : max 0 (z * V_P ω - lam) ≤ max 0 (z - lam) :=
           max_le (le_max_left _ _) (le_trans (by nlinarith [hz_lo, (hVP ω).2]) (le_max_right _ _))
-        have hV : 0 ≤ V_P ω ∧ V_P ω ≤ 1 := hVP ω
+        have hV := hVP ω
         nlinarith [le_max_left (0 : ℝ) (z - lam)]
       have hid : 2 * z - 2 * V_P ω * min (z * V_P ω) lam =
           2 * z * (1 - (V_P ω) ^ 2) + 2 * V_P ω * (z * V_P ω - min (z * V_P ω) lam) := by ring
@@ -1221,27 +1258,27 @@ theorem qc4a_uniform_ratio_bracket
       have h2zΔ : 2 * z * Δ ≤ (8 / 3 : ℝ) * β * (qcW * e ^ 2) := by
         have h1 : 2 * z ≤ 8 * β / 3 := by linarith
         nlinarith [mul_le_mul h1 hΔ_ub hΔ_nn (by linarith)]
-      have hw : (8 / 3 : ℝ) * qcW * e ^ 2 ≤ e := by
-        unfold qcW; nlinarith
-      nlinarith
+      have hw : (8 / 3 : ℝ) * qcW * e ^ 2 ≤ e := by unfold qcW; nlinarith [he_pos, he_ub]
+      nlinarith [hmax_le]
     linarith
   have hD_eq : D = 2 * z - qcSlopeA β t z := by
     dsimp [D]; unfold qcDStar qcSlopeA; field_simp [hzt_pos.ne']; ring
+  have hD_slope : D - 4 * e * β ≤ H' z - A' := by
+    have he2 : 3 * e ^ 2 ≤ e := by nlinarith [he_pos, he_ub]
+    linarith [hD_eq, hA_diff.2, hHz_lo]
   have hslope_diff : 4 * β / 3 ≤ H' z - A' := by
-    have h1 : D - 3 * e * β - 3 * e ^ 2 * β ≤ H' z - A' := by linarith [hD_eq]
-    have h2 : 7 * β / 5 - 3 * e * β - 3 * e ^ 2 * β > 4 * β / 3 := by
-      have he3 : 3 * e + 3 * e ^ 2 < 7 / 5 - 4 / 3 := by nlinarith
-      nlinarith
-    linarith
+    have h1 : D - 3 * e * β - 3 * e ^ 2 * β ≤ H' z - A' := by linarith [hD_eq, hA_diff.2, hHz_lo]
+    have he3 : 3 * e + 3 * e ^ 2 < 7 / 5 - 4 / 3 := by nlinarith [he_pos, he_ub]
+    nlinarith [hD_lo]
   have hHz_sub_eq : A' * (z - t) - (H z - H β) = d₀ := by
     have hHz_eq : H z = (1 - Δ) * z ^ 2 - ∑ ω : Ω, dist.prob ω * (max 0 (z * V_P ω - lam)) ^ 2 := by
       dsimp [H, qcPilotGain]
       have hpt : ∀ ω : Ω, dist.prob ω * clippedQuadGain lam (z * V_P ω) =
           dist.prob ω * (z ^ 2 * (V_P ω) ^ 2) - dist.prob ω * (max 0 (z * V_P ω - lam)) ^ 2 := by
         intro ω
-        have heq := (clippedQuadGain_eq_and_diff hβ_lam.le (by positivity [hz_lo, (hVP ω).1])
-          (le_refl (z * V_P ω))).1
-        rw [heq]; ring
+        have hnn : 0 ≤ z * V_P ω := mul_nonneg (by linarith) (hVP ω).1
+        rw [(clippedQuadGain_eq_and_diff hβ_lam.le hnn (le_refl _)).1]
+        ring
       simp_rw [hpt, Finset.sum_sub_distrib]
       have hsum : ∑ ω : Ω, dist.prob ω * (z ^ 2 * (V_P ω) ^ 2) = (1 - Δ) * z ^ 2 := by
         dsimp [Δ]; have h1 : ∑ ω : Ω, dist.prob ω * (z ^ 2 * (V_P ω) ^ 2) =
@@ -1251,11 +1288,36 @@ theorem qc4a_uniform_ratio_bracket
       rw [hsum]
     have hAC : A' * (z - t) = (u + η - (1 - Δ) * β ^ 2) / qcW := by
       dsimp [A', C]; rw [hH_beta]
-      field_simp [(by unfold qcW; positivity : qcW ≠ 0), hzt_pos.ne']; ring
+      field_simp [hW_pos.ne', hzt_pos.ne']; ring
     rw [hAC, hHz_eq, hH_beta]
     dsimp [u, d₀]
-    field_simp [(by unfold qcW; positivity : qcW ≠ 0)]
+    field_simp [hW_pos.ne']
     ring
+  exact ⟨hd_pos, hd_eq, hΔ_nn, hΔ_ub, hβ_lam, hH_beta, hd₀_lo, hd₀_le,
+    hA_diff.1, hA_diff.2, hslope_diff, hD_slope, hHz_sub_eq⟩
+
+private lemma qc4a_root_bracket
+    {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
+    (V_P : Ω → ℝ) (hVP : ∀ ω, V_P ω ∈ Set.Icc (0 : ℝ) 1)
+    (β t z lam A' d e d₀ : ℝ)
+    (hβ0 : 0 < β) (hβ_ub : β ≤ 3 / 5) (hzt_pos : 0 < z - t)
+    (hz_hi : z < 4 * β / 3) (hD_lo : 7 * β / 5 < qcDStar β t z)
+    (hlam0 : 0 ≤ lam) (he_pos : 0 < e) (he_ub : e ≤ 1 / 64)
+    (hd_pos : 0 < d) (hd_eq : d = e ^ 2 * β ^ 2)
+    (hd₀_lo : (1 - e / 384) * d ≤ d₀) (hd₀_le : d₀ ≤ d)
+    (hA_hi : A' - qcSlopeA β t z ≤ 3 * e ^ 2 * β)
+    (hslope_diff : 4 * β / 3 ≤ qcPilotGainDeriv dist lam V_P z - A')
+    (hD_slope : qcDStar β t z - 4 * e * β ≤ qcPilotGainDeriv dist lam V_P z - A')
+    (hHz_sub_eq : A' * (z - t) - (qcPilotGain dist lam V_P z - qcPilotGain dist lam V_P β) = d₀) :
+    let H := qcPilotGain dist lam V_P
+    let H' := qcPilotGainDeriv dist lam V_P
+    let D := qcDStar β t z
+    ∃ m ∈ Set.Icc z (z + 3 * d / (4 * β)),
+      H m - H β = A' * (m - t) ∧ m < 0.801 ∧ 0 < m - z ∧
+      1 - e / 16 ≤ (m - z) * D / d ∧ (m - z) * D / d ≤ 1 + 4 * e ∧
+      H' z ≤ H' m := by
+  intro H H' D
+  have hz0 : 0 ≤ z := by linarith [hzt_pos, hD_lo]
   have hH_mono_bounds : ∀ b₁ b₂ : ℝ, 0 ≤ b₁ → b₁ ≤ b₂ →
       H' b₁ * (b₂ - b₁) ≤ H b₂ - H b₁ ∧ H b₂ - H b₁ ≤ (b₂ + b₁) * (b₂ - b₁) := by
     intro b₁ b₂ hb1 hb12
@@ -1263,7 +1325,7 @@ theorem qc4a_uniform_ratio_bracket
         dist.prob ω * (clippedQuadGain lam (b₂ * V_P ω) - clippedQuadGain lam (b₁ * V_P ω)) := by
       intro ω
       refine mul_le_mul_of_nonneg_left ?_ (dist.nonneg ω)
-      have hc := (clippedQuadGain_eq_and_diff hβ_lam.le (mul_nonneg hb1 (hVP ω).1)
+      have hc := (clippedQuadGain_eq_and_diff hlam0 (mul_nonneg hb1 (hVP ω).1)
         (mul_le_mul_of_nonneg_right hb12 (hVP ω).1)).2.1
       linarith
     have hpt2 : ∀ ω : Ω,
@@ -1271,7 +1333,7 @@ theorem qc4a_uniform_ratio_bracket
           dist.prob ω * ((b₂ + b₁) * (b₂ - b₁)) := by
       intro ω
       refine mul_le_mul_of_nonneg_left ?_ (dist.nonneg ω)
-      have hc := (clippedQuadGain_eq_and_diff hβ_lam.le (mul_nonneg hb1 (hVP ω).1)
+      have hc := (clippedQuadGain_eq_and_diff hlam0 (mul_nonneg hb1 (hVP ω).1)
         (mul_le_mul_of_nonneg_right hb12 (hVP ω).1)).2.2
       have h1 : (b₂ * V_P ω + b₁ * V_P ω) * (b₂ * V_P ω - b₁ * V_P ω) =
           (V_P ω) ^ 2 * ((b₂ + b₁) * (b₂ - b₁)) := by ring
@@ -1304,10 +1366,10 @@ theorem qc4a_uniform_ratio_bracket
     exact (((continuous_id.mul continuous_const).abs).pow 2).sub
       ((continuous_const.max (((continuous_id.mul continuous_const).abs).sub continuous_const)).pow 2)
   set y_hi : ℝ := z + 3 * d / (4 * β)
+  have hz_y : z ≤ y_hi := by dsimp [y_hi]; linarith [div_nonneg hd_pos.le (by linarith : 0 ≤ 4 * β)]
   have hG_lo : H z - H β - A' * (z - t) ≤ 0 := by linarith
   have hG_hi : 0 ≤ H y_hi - H β - A' * (y_hi - t) := by
-    have hz_y : z ≤ y_hi := by dsimp [y_hi]; linarith [div_nonneg hd_pos.le (by linarith : 0 ≤ 4 * β)]
-    have hm1 := (hH_mono_bounds z y_hi (by linarith) hz_y).1
+    have hm1 := (hH_mono_bounds z y_hi hz0 hz_y).1
     have hdiff : y_hi - z = 3 * d / (4 * β) := by dsimp [y_hi]; ring
     have h1 : H' z * (y_hi - z) - A' * (y_hi - z) = (H' z - A') * (3 * d / (4 * β)) := by
       rw [hdiff]; ring
@@ -1319,10 +1381,8 @@ theorem qc4a_uniform_ratio_bracket
   have hG_cont : ContinuousOn (fun y : ℝ => H y - H β - A' * (y - t)) (Set.Icc z y_hi) :=
     ((hH_cont.sub continuous_const).sub
       (continuous_const.mul (continuous_id.sub continuous_const))).continuousOn
-  obtain ⟨m, hm_mem, hm_eq⟩ := intermediate_value_Icc (by dsimp [y_hi]; linarith [div_nonneg hd_pos.le (by linarith : 0 ≤ 4 * β)])
-    hG_cont ⟨hG_lo, hG_hi⟩
+  obtain ⟨m, hm_mem, hm_eq⟩ := intermediate_value_Icc hz_y hG_cont ⟨hG_lo, hG_hi⟩
   have hm_root : H m - H β = A' * (m - t) := by linarith
-  have hξ_nn : 0 ≤ m - z := sub_nonneg.mpr hm_mem.1
   have hξ_ub : m - z ≤ 3 * d / (4 * β) := by dsimp [y_hi] at hm_mem; linarith [hm_mem.2]
   have hm_lt_0801 : m < 0.801 := by
     have hz_45 : z < 4 / 5 := by nlinarith
@@ -1339,15 +1399,16 @@ theorem qc4a_uniform_ratio_bracket
     have hd_pos' : 0 < (1 - e / 384) * d := mul_pos (by linarith) hd_pos
     linarith
   set ξ : ℝ := m - z
-  have hm_slope := hH_mono_bounds z m (by linarith) hm_mem.1
+  have hm_slope := hH_mono_bounds z m hz0 hm_mem.1
   have hroot_z : H m - H z - A' * ξ = d₀ := by
     have hid : H m - H z - A' * (m - z) = (H m - H β - A' * (m - t)) + (A' * (z - t) - (H z - H β)) := by
       ring
     linarith [hm_root, hHz_sub_eq]
   have hξ_lo_ineq : (D - 4 * e * β) * ξ ≤ d₀ := by
     have h1 : (H' z - A') * ξ ≤ d₀ := by linarith [hm_slope.1]
-    have h2 : D - 4 * e * β ≤ H' z - A' := by linarith [hD_eq]
-    exact le_trans (mul_le_mul_of_nonneg_right h2 hξ_pos.le) h1
+    exact le_trans (mul_le_mul_of_nonneg_right hD_slope hξ_pos.le) h1
+  have hD_eq : D = 2 * z - qcSlopeA β t z := by
+    dsimp [D]; unfold qcDStar qcSlopeA; field_simp [hzt_pos.ne']; ring
   have hξ_hi_ineq : d₀ ≤ (D + 2 * e ^ 2 * β) * ξ := by
     have h1 : d₀ ≤ (2 * z + ξ - A') * ξ := by
       have hm2 : H m - H z ≤ (2 * z + ξ) * ξ := by
@@ -1359,7 +1420,7 @@ theorem qc4a_uniform_ratio_bracket
         have h1 : 3 * d / (4 * β) = (3 / 4 : ℝ) * e ^ 2 * β := by
           rw [hd_eq]; field_simp [hβ0.ne']; ring
         linarith
-      linarith [hD_eq]
+      linarith [hD_eq, hA_hi]
     exact le_trans h1 (mul_le_mul_of_nonneg_right h2 hξ_pos.le)
   have hD_pos : 0 < D := by linarith
   have hbracket_lo : 1 - e / 16 ≤ ξ * D / d := by
@@ -1378,76 +1439,102 @@ theorem qc4a_uniform_ratio_bracket
   have hbracket_hi : ξ * D / d ≤ 1 + 4 * e := by
     have h4eb : 4 * e * β ≤ 3 * e * D := by nlinarith
     have h1 : D * (1 - 3 * e) * ξ ≤ d := by
-      have h2 : (D - 4 * e * β) * ξ ≤ d₀ := hξ_lo_ineq
       have h3 : D * (1 - 3 * e) ≤ D - 4 * e * β := by linarith
-      exact le_trans (mul_le_mul_of_nonneg_right h3 hξ_pos.le) (le_trans h2 hd₀_le)
+      exact le_trans (mul_le_mul_of_nonneg_right h3 hξ_pos.le) (le_trans hξ_lo_ineq hd₀_le)
     have h2 : 1 ≤ (1 - 3 * e) * (1 + 4 * e) := by nlinarith [sq_nonneg e]
     have h3 : ξ * D ≤ (1 + 4 * e) * d := by
       have h4 : (1 - 3 * e) * (ξ * D) ≤ (1 - 3 * e) * ((1 + 4 * e) * d) := by nlinarith
       exact le_of_mul_le_mul_left h4 (by linarith)
     rw [div_le_iff₀ hd_pos]
     exact h3
-  refine ⟨hβ_lam, hΔ_ub, m, hm_mem, hm_root, hm_lt_0801, hbracket_lo, hbracket_hi, fun v χ α R_add main => ?_⟩
-  have hmt_pos : 0 < m - t := by linarith
-  have hHm_lo : H m - H β ≥ (4 * β / 3) * (m - t) := by
-    -- Actually we need `(m - t) * H' m - H m + H β ≥ (m - t) * (4 * β / 3)`!
-    -- Wait: `(m - t) * H' m - H m + H β = (m - t) * (H' m - A')` since `H m - H β = A' * (m - t)`!
-    -- And `H' m ≥ H' z` because `H'` is nondecreasing (`min(m V, lam) ≥ min(z V, lam)`)!
-    -- Wait: let's prove `H' z ≤ H' m` directly in 3 lines!
-    linarith [mul_le_mul_of_nonneg_right (by linarith : 4 * β / 3 ≤ A') hmt_pos.le]
   have hHz_Hm : H' z ≤ H' m := by
     dsimp [H', qcPilotGainDeriv]
     refine Finset.sum_le_sum (fun ω _ => mul_le_mul_of_nonneg_left ?_ (dist.nonneg ω))
     have hV0 : 0 ≤ V_P ω := (hVP ω).1
     exact mul_le_mul_of_nonneg_left (min_le_min (mul_le_mul_of_nonneg_right hm_mem.1 hV0) le_rfl) (by linarith)
+  exact ⟨m, hm_mem, hm_root, hm_lt_0801, hξ_pos, hbracket_lo, hbracket_hi, hHz_Hm⟩
+
+private lemma qc4a_ratio_and_dual
+    {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
+    (V_P : Ω → ℝ) (hVP : ∀ ω, V_P ω ∈ Set.Icc (0 : ℝ) 1)
+    (β t z lam m A' d e : ℝ)
+    (hβ0 : 0 < β) (ht0 : 0 < t) (ht_ub : t ≤ 2 * β / 3)
+    (hz_lo : 11 * β / 10 < z) (hzt_13 : 13 * β / 30 ≤ z - t)
+    (hD_lo : 7 * β / 5 < qcDStar β t z) (hD_hi : qcDStar β t z ≤ 2 * β)
+    (he_pos : 0 < e) (he_ub : e ≤ 1 / 64)
+    (hd_pos : 0 < d) (hd_eq : d = e ^ 2 * β ^ 2)
+    (hzm : z ≤ m) (hξ_pos : 0 < m - z) (hξ_ub : m - z ≤ 3 * d / (4 * β))
+    (hm_lt_0801 : m < 0.801)
+    (hm_root : qcPilotGain dist lam V_P m - qcPilotGain dist lam V_P β = A' * (m - t))
+    (hslope_diff : 4 * β / 3 ≤ qcPilotGainDeriv dist lam V_P z - A')
+    (hHz_Hm : qcPilotGainDeriv dist lam V_P z ≤ qcPilotGainDeriv dist lam V_P m)
+    (hbracket_lo : 1 - e / 16 ≤ (m - z) * qcDStar β t z / d)
+    (hbracket_hi : (m - z) * qcDStar β t z / d ≤ 1 + 4 * e) :
+    let C : ℝ := qcW * (z - t)
+    let D : ℝ := qcDStar β t z
+    let H := qcPilotGain dist lam V_P
+    let H' := qcPilotGainDeriv dist lam V_P
+    let v : ℝ := C / (m - t)
+    let χ : ℝ := ((m - t) * phiCapDeriv m - phiCap m) / ((m - t) * H' m - H m + H β)
+    let α : ℝ := phiCapDeriv m - χ * H' m
+    let R_add : ℝ := v * (phiCap m - phiCap z - phiCapDeriv z * (m - z))
+    let main : ℝ := qcW * phiCapSecondDeriv z * d ^ 2 / (2 * D ^ 2)
+    0 ≤ χ ∧ χ ≤ 2 * e ^ 2 ∧ β < α ∧ χ * β ^ 2 < α * (β - t) ∧
+    1 - e / 4 ≤ R_add / main ∧ R_add / main ≤ 1 + 9 * e := by
+  intro C D H H' v χ α R_add main
+  set ξ : ℝ := m - z
+  have hzt_pos : 0 < z - t := by linarith
+  have hmt_pos : 0 < m - t := by linarith
+  have hW_pos : (0 : ℝ) < qcW := by unfold qcW; norm_num
+  have hC_pos : 0 < C := mul_pos hW_pos hzt_pos
+  have hD_pos : 0 < D := by linarith
   have hden_eq : (m - t) * H' m - H m + H β = (m - t) * (H' m - A') := by
     rw [show H m - H β = A' * (m - t) from hm_root]
     ring
   have hden_lo : (m - t) * (4 * β / 3) ≤ (m - t) * H' m - H m + H β := by
     rw [hden_eq]
-    exact mul_le_mul_of_nonneg_left (by linarith) hmt_pos.le
+    exact mul_le_mul_of_nonneg_left (by linarith [hHz_Hm, hslope_diff]) hmt_pos.le
   have hden_pos : 0 < (m - t) * H' m - H m + H β := lt_of_lt_of_le (by positivity) hden_lo
   have hnum_nn : 0 ≤ (m - t) * phiCapDeriv m - phiCap m := by
-    have hsec := phiCap_sub_le_deriv_mul (by linarith) hm_mem.1 (by linarith)
-    have hdl := phiCapDeriv_monoOn ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ hm_mem.1
+    have hsec := phiCap_sub_le_deriv_mul (by linarith) hzm (by linarith)
+    have hdl := phiCapDeriv_monoOn ⟨by linarith, by linarith⟩ ⟨by linarith, by linarith⟩ hzm
     nlinarith
   have hχ_nn : 0 ≤ χ := div_nonneg hnum_nn hden_pos.le
   have hnum_ub : (m - t) * phiCapDeriv m - phiCap m ≤ (m - t) * (3 * ξ) := by
-    have hq := (phiCap_second_order_bracket (by linarith) hm_mem.1 (by linarith)).1
+    have hq := (phiCap_second_order_bracket (by linarith) hzm (by linarith)).1
     have h1 : (m - t) * phiCapDeriv m - phiCap m ≤ (m - t) * (phiCapDeriv m - phiCapDeriv z) := by
       have hsub : phiCap z ≤ phiCap m - phiCapDeriv z * (m - z) := by
         have hp2 : 0 ≤ (phiCapSecondDeriv z / 2) * (m - z) ^ 2 := by
-          unfold phiCapSecondDeriv; have : 0 < 1 - z ^ 2 := by linarith; positivity
+          unfold phiCapSecondDeriv; have : 0 < 1 - z ^ 2 := by nlinarith [hm_lt_0801, hzm, hz_lo]; positivity
         linarith
       nlinarith
     have hdiff_deriv : phiCapDeriv m - phiCapDeriv z ≤ phiCapSecondDeriv m * ξ := by
-      -- Mean value upper bound on `[z, m]`
       let f : ℝ → ℝ := fun y => phiCapSecondDeriv m * (y - z) - (phiCapDeriv y - phiCapDeriv z)
       have hf_mono : MonotoneOn f (Set.Icc z m) := by
-        refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z m) ?_ ?_ ?_
+        refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc z m)
+          (f' := fun y => phiCapSecondDeriv m - phiCapSecondDeriv y) ?_ ?_ ?_
         · intro y hy
-          have hy_lt : y < 1 := by linarith [hy.2]
-          have hd1 := ((hasDerivAt_id y).sub (hasDerivAt_const y z)).const_mul (phiCapSecondDeriv m)
-          have hd2 := (hasDerivAt_phiCapDeriv_open (by linarith [hy.1]) hy_lt).sub
-            (hasDerivAt_const y (phiCapDeriv z))
-          exact (hd1.sub hd2).continuousAt.continuousWithinAt
-        · intro y hy
-          have hy' : y ∈ Set.Ioo z m := by simpa [interior_Icc] using hy
-          have hy_lt : y < 1 := by linarith [hy'.2]
-          have hd1 := ((hasDerivAt_id y).sub (hasDerivAt_const y z)).const_mul (phiCapSecondDeriv m)
-          have hd2 := (hasDerivAt_phiCapDeriv_open (by linarith [hy'.1]) hy_lt).sub
-            (hasDerivAt_const y (phiCapDeriv z))
-          exact (hd1.sub hd2).hasDerivWithinAt
+          have hy_lt : y < 1 := by linarith [hy.2, hm_lt_0801]
+          have hd1 := ((hasDerivAt_id y).sub_const z).const_mul (phiCapSecondDeriv m)
+          have hd2 := (hasDerivAt_phiCapDeriv_open (by linarith [hy.1, hz_lo]) hy_lt).sub_const (phiCapDeriv z)
+          exact (hd1.fun_sub hd2).continuousAt.continuousWithinAt
         · intro y hy
           have hy' : y ∈ Set.Ioo z m := by simpa [interior_Icc] using hy
-          have hy_lt : y < 1 := by linarith [hy'.2]
+          have hy_lt : y < 1 := by linarith [hy'.2, hm_lt_0801]
+          have hd1 := ((hasDerivAt_id y).sub_const z).const_mul (phiCapSecondDeriv m)
+          have hd2 := (hasDerivAt_phiCapDeriv_open (by linarith [hy'.1, hz_lo]) hy_lt).sub_const (phiCapDeriv z)
+          have hsub := hd1.fun_sub hd2
+          convert hsub.hasDerivWithinAt using 1
+          ring
+        · intro y hy
+          have hy' : y ∈ Set.Ioo z m := by simpa [interior_Icc] using hy
           unfold phiCapSecondDeriv
           have h1 : 0 < 1 - m ^ 2 := by nlinarith [hm_lt_0801]
           have hle : 1 - m ^ 2 ≤ 1 - y ^ 2 := by nlinarith [hy'.1, hy'.2, hz_lo]
           have hdiv := div_le_div_of_nonneg_left zero_le_one h1 hle
           linarith
       have hfz : f z = 0 := by simp [f]
-      have hle := hf_mono ⟨le_rfl, hm_mem.1⟩ ⟨hm_mem.1, le_rfl⟩ hm_mem.1
+      have hle := hf_mono ⟨le_rfl, hzm⟩ ⟨hzm, le_rfl⟩ hzm
       dsimp [f] at hle
       linarith [hfz]
     have hphi2_m : phiCapSecondDeriv m ≤ 3 := by
@@ -1457,6 +1544,9 @@ theorem qc4a_uniform_ratio_bracket
     have h3ξ : phiCapDeriv m - phiCapDeriv z ≤ 3 * ξ :=
       le_trans hdiff_deriv (mul_le_mul_of_nonneg_right hphi2_m hξ_pos.le)
     exact le_trans h1 (mul_le_mul_of_nonneg_left h3ξ hmt_pos.le)
+  have hξ_e2 : ξ ≤ 3 * e ^ 2 * β / 4 := by
+    have : 3 * d / (4 * β) = 3 * e ^ 2 * β / 4 := by rw [hd_eq]; field_simp [hβ0.ne']; ring
+    linarith [hξ_ub]
   have hχ_ub : χ ≤ 2 * e ^ 2 := by
     dsimp [χ]
     have h1 : ((m - t) * phiCapDeriv m - phiCap m) / ((m - t) * H' m - H m + H β) ≤
@@ -1465,11 +1555,8 @@ theorem qc4a_uniform_ratio_bracket
     have heq : ((m - t) * (3 * ξ)) / ((m - t) * (4 * β / 3)) = 9 * ξ / (4 * β) := by
       field_simp [hmt_pos.ne', hβ0.ne']; ring
     have hξ_bound : 9 * ξ / (4 * β) ≤ 2 * e ^ 2 := by
-      have hξ_le : ξ ≤ 3 * e ^ 2 * β / 4 := by
-        have : 3 * d / (4 * β) = 3 * e ^ 2 * β / 4 := by rw [hd_eq]; field_simp [hβ0.ne']; ring
-        linarith [hξ_ub]
       rw [div_le_iff₀ (by linarith)]
-      nlinarith
+      nlinarith [hξ_e2]
     exact le_trans h1 (le_trans heq.le hξ_bound)
   have hHm_ub : H' m ≤ 2 * m := by
     dsimp [H', qcPilotGainDeriv]
@@ -1480,42 +1567,32 @@ theorem qc4a_uniform_ratio_bracket
       have h2 : 2 * V_P ω * min (m * V_P ω) lam ≤ 2 * V_P ω * (m * V_P ω) :=
         mul_le_mul_of_nonneg_left h1 (hVP ω).1
       nlinarith [(hVP ω).1, (hVP ω).2]
-    have hs := Finset.sum_le_sum (fun ω (_ : ω ∈ Finset.univ) => hpt ω)
-    simpa [← Finset.sum_mul, dist.sum_one] using hs
+    simpa [← Finset.sum_mul, dist.sum_one] using Finset.sum_le_sum (fun ω _ => hpt ω)
   have hα_gt : β < α := by
     have hm_phi : m ≤ phiCapDeriv m := (phiCap_curv_bounds (by linarith) (by linarith)).1
-    have h1 : m * (1 - 2 * χ) ≤ α := by
-      dsimp [α]
-      nlinarith [hHm_ub]
+    have h1 : m * (1 - 2 * χ) ≤ α := by dsimp [α]; nlinarith [hHm_ub]
     have h2 : β < m * (1 - 4 * e ^ 2) := by
       have h3 : (11 / 10 : ℝ) * (1 - 4 * e ^ 2) > 1 := by nlinarith
-      nlinarith [hm_mem.1]
+      nlinarith [hzm]
     nlinarith
   have hread_gap : χ * β ^ 2 < α * (β - t) := by
     have hbt : β / 3 ≤ β - t := by linarith
     have h1 : α * (β - t) ≥ α * (β / 3) := mul_le_mul_of_nonneg_left hbt (by linarith)
     have h2 : 2 * e ^ 2 < 1 / 3 := by nlinarith
     nlinarith [sq_pos_of_pos hβ0]
-  -- Ratio bounds `1 - e/4 ≤ R_add / main ≤ 1 + 9e`:
   have hvw_lo : 1 - 2 * e ^ 2 ≤ v / qcW := by
     dsimp [v, C]
     have hvw_eq : qcW * (z - t) / (m - t) / qcW = (z - t) / (m - t) := by
-      field_simp [(by unfold qcW; positivity : qcW ≠ 0)]
+      field_simp [hW_pos.ne']
     rw [hvw_eq, le_div_iff₀ hmt_pos]
-    have hξ_zt : ξ / (z - t) ≤ 2 * e ^ 2 := by
-      rw [div_le_iff₀ hzt_pos]
-      have hξ_le : ξ ≤ 3 * e ^ 2 * β / 4 := by
-        have : 3 * d / (4 * β) = 3 * e ^ 2 * β / 4 := by rw [hd_eq]; field_simp [hβ0.ne']; ring
-        linarith [hξ_ub]
-      nlinarith
-    have h1 : ξ ≤ 2 * e ^ 2 * (z - t) := by rwa [div_le_iff₀ hzt_pos] at hξ_zt
+    have hξ_zt : ξ ≤ 2 * e ^ 2 * (z - t) := by nlinarith [hξ_e2, hzt_13]
     have h2 : (1 - 2 * e ^ 2) * (m - t) = (z - t) - 2 * e ^ 2 * (z - t) + (1 - 2 * e ^ 2) * ξ := by
       dsimp [ξ]; ring
     nlinarith [sq_nonneg e]
   have hvw_hi : v / qcW ≤ 1 := by
     dsimp [v, C]
     have hvw_eq : qcW * (z - t) / (m - t) / qcW = (z - t) / (m - t) := by
-      field_simp [(by unfold qcW; positivity : qcW ≠ 0)]
+      field_simp [hW_pos.ne']
     rw [hvw_eq, div_le_one hmt_pos]
     linarith
   have hphi2_ratio : phiCapSecondDeriv m / phiCapSecondDeriv z ≤ 1 + 3 * e ^ 2 := by
@@ -1526,34 +1603,27 @@ theorem qc4a_uniform_ratio_bracket
       field_simp [h1mz.ne', h1mm.ne']
     rw [hdiv_eq, div_le_iff₀ h1mm]
     have hdiff_mz : m ^ 2 - z ^ 2 ≤ 2 * m * ξ := by dsimp [ξ]; nlinarith
-    have hξ_le : ξ ≤ 3 * e ^ 2 * β / 4 := by
-      have : 3 * d / (4 * β) = 3 * e ^ 2 * β / 4 := by rw [hd_eq]; field_simp [hβ0.ne']; ring
-      linarith [hξ_ub]
     have hbound_num : 2 * m * ξ ≤ 3 * e ^ 2 * (1 - m ^ 2) := by
       have h3m : 1 < 3 * (1 - m ^ 2) := by nlinarith [hm_lt_0801]
       have h2m : 2 * m * (3 * (3 / 5 : ℝ) / 4) < 1 := by nlinarith [hm_lt_0801]
-      have hprod : 2 * m * ξ ≤ 2 * m * (3 * e ^ 2 * (3 / 5) / 4) := by nlinarith [sq_nonneg e]
+      have hβ_ub' : β ≤ 3 / 5 := by linarith
+      have hprod : 2 * m * ξ ≤ 2 * m * (3 * e ^ 2 * (3 / 5) / 4) := by nlinarith [hξ_e2, sq_nonneg e]
       nlinarith [sq_nonneg e]
     linarith
-  have htb := phiCap_second_order_bracket (by linarith) hm_mem.1 (by linarith)
-  have hmain_pos : 0 < main := by
-    dsimp [main]; unfold phiCapSecondDeriv qcW
-    have : 0 < 1 - z ^ 2 := by nlinarith [hm_lt_0801]
-    positivity
+  have htb := phiCap_second_order_bracket (by linarith) hzm (by linarith)
   have hphi2_z_pos : 0 < phiCapSecondDeriv z := by
     unfold phiCapSecondDeriv; have : 0 < 1 - z ^ 2 := by nlinarith [hm_lt_0801]; positivity
-  have hid_main_lo :
-      (v / qcW) * (ξ * D / d) ^ 2 ≤ R_add / main := by
+  have hmain_pos : 0 < main := by dsimp [main]; positivity
+  have hid_main_lo : (v / qcW) * (ξ * D / d) ^ 2 ≤ R_add / main := by
     have hlo1 : v * (phiCapSecondDeriv z / 2) * ξ ^ 2 ≤ R_add := by
       dsimp [R_add]
       have hv_nn : 0 ≤ v := div_nonneg hC_pos.le hmt_pos.le
       nlinarith [htb.1]
     have hdiv := div_le_div_of_nonneg_right hlo1 hmain_pos.le
     have heq : (v * (phiCapSecondDeriv z / 2) * ξ ^ 2) / main = (v / qcW) * (ξ * D / d) ^ 2 := by
-      dsimp [main, qcW]; field_simp [hphi2_z_pos.ne', hd_pos.ne', hD_pos.ne']; ring
+      dsimp [main]; field_simp [hW_pos.ne', hphi2_z_pos.ne', hd_pos.ne', hD_pos.ne']; ring
     linarith
-  have hid_main_hi :
-      R_add / main ≤ (v / qcW) * (phiCapSecondDeriv m / phiCapSecondDeriv z) * (ξ * D / d) ^ 2 := by
+  have hid_main_hi : R_add / main ≤ (v / qcW) * (phiCapSecondDeriv m / phiCapSecondDeriv z) * (ξ * D / d) ^ 2 := by
     have hhi1 : R_add ≤ v * (phiCapSecondDeriv m / 2) * ξ ^ 2 := by
       dsimp [R_add]
       have hv_nn : 0 ≤ v := div_nonneg hC_pos.le hmt_pos.le
@@ -1561,25 +1631,26 @@ theorem qc4a_uniform_ratio_bracket
     have hdiv := div_le_div_of_nonneg_right hhi1 hmain_pos.le
     have heq : (v * (phiCapSecondDeriv m / 2) * ξ ^ 2) / main =
         (v / qcW) * (phiCapSecondDeriv m / phiCapSecondDeriv z) * (ξ * D / d) ^ 2 := by
-      dsimp [main, qcW]; field_simp [hphi2_z_pos.ne', hd_pos.ne', hD_pos.ne']; ring
+      dsimp [main]; field_simp [hW_pos.ne', hphi2_z_pos.ne', hd_pos.ne', hD_pos.ne']; ring
     linarith
   have h1e4 : 1 - e / 4 ≤ (v / qcW) * (ξ * D / d) ^ 2 := by
-    have hsq : (1 - e / 16) ^ 2 ≤ (ξ * D / d) ^ 2 :=
-      pow_le_pow_left₀ (by linarith) hbracket_lo 2
+    have hsq : (1 - e / 16) ^ 2 ≤ (ξ * D / d) ^ 2 := pow_le_pow_left₀ (by linarith) hbracket_lo 2
     have hprod : (1 - 2 * e ^ 2) * (1 - e / 16) ^ 2 ≤ (v / qcW) * (ξ * D / d) ^ 2 :=
       mul_le_mul hvw_lo hsq (sq_nonneg _) (by nlinarith)
     have hpoly : 1 - e / 4 ≤ (1 - 2 * e ^ 2) * (1 - e / 16) ^ 2 := by
       have h1 : 0 ≤ e * (1 / 8 - 2 * e - 1 / 256 * e + 1 / 8 * e ^ 2 - 1 / 128 * e ^ 3) := by
         have h2 : 2 * e + 1 / 256 * e + 1 / 128 * e ^ 3 ≤ 1 / 8 := by nlinarith [sq_nonneg e]
-        exact mul_nonneg he_pos'.le (by linarith)
+        exact mul_nonneg he_pos.le (by linarith)
       linarith
     linarith
   have h19e : (v / qcW) * (phiCapSecondDeriv m / phiCapSecondDeriv z) * (ξ * D / d) ^ 2 ≤ 1 + 9 * e := by
-    have hsq : (ξ * D / d) ^ 2 ≤ (1 + 4 * e) ^ 2 :=
-      pow_le_pow_left₀ (by positivity) hbracket_hi 2
+    have hsq : (ξ * D / d) ^ 2 ≤ (1 + 4 * e) ^ 2 := pow_le_pow_left₀ (by positivity) hbracket_hi 2
     have hprod1 : (v / qcW) * (phiCapSecondDeriv m / phiCapSecondDeriv z) ≤ 1 + 3 * e ^ 2 := by
+      have hp2_nn : 0 ≤ phiCapSecondDeriv m / phiCapSecondDeriv z :=
+        div_nonneg (by unfold phiCapSecondDeriv; have : 0 < 1 - m ^ 2 := by nlinarith [hm_lt_0801]; positivity)
+          hphi2_z_pos.le
       have h1 : (v / qcW) * (phiCapSecondDeriv m / phiCapSecondDeriv z) ≤ 1 * (1 + 3 * e ^ 2) :=
-        mul_le_mul hvw_hi hphi2_ratio (by positivity [hphi2_z_pos]) zero_le_one
+        mul_le_mul hvw_hi hphi2_ratio hp2_nn zero_le_one
       linarith
     have hprod2 : (v / qcW) * (phiCapSecondDeriv m / phiCapSecondDeriv z) * (ξ * D / d) ^ 2 ≤
         (1 + 3 * e ^ 2) * (1 + 4 * e) ^ 2 :=
@@ -1589,6 +1660,57 @@ theorem qc4a_uniform_ratio_bracket
       nlinarith
     linarith
   exact ⟨hχ_nn, hχ_ub, hα_gt, hread_gap, le_trans h1e4 hid_main_lo, le_trans hid_main_hi h19e⟩
+
+/-- **QC4a**: Exact uniform ratio bracket `1 - e/4 ≤ R_add / (w Φ''(z) d^2 / (2 D_*^2)) ≤ 1 + 9 e`
+for `0 < e = √d / β ≤ 1/64`, valid across both `(3/5, 2/5)` and vanishing-`β` contact regimes
+and arbitrary discrete posterior amplitude `V_P ∈ [0, 1]`. -/
+theorem qc4a_uniform_ratio_bracket
+    {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
+    (V_P : Ω → ℝ) (hVP : ∀ ω, V_P ω ∈ Set.Icc (0 : ℝ) 1)
+    (β t z lam η : ℝ)
+    (hβ0 : 0 < β) (hβ_ub : β ≤ 3 / 5) (ht0 : 0 < t) (ht_ub : t ≤ 2 * β / 3)
+    (hz_lo : 11 * β / 10 < z) (hz_hi : z < 4 * β / 3) (hzt_13 : 13 * β / 30 ≤ z - t)
+    (hD_lo : 7 * β / 5 < qcDStar β t z) (hD_hi : qcDStar β t z ≤ 2 * β)
+    (_hTan : (z - t) * phiCapDeriv z = phiCap z)
+    (hη0 : 0 ≤ η)
+    (he_pos : 0 < Real.sqrt ((η + (β ^ 2 + qcW * (z ^ 2 - β ^ 2)) *
+        (1 - ∑ ω, dist.prob ω * (V_P ω) ^ 2)) / qcW + (max 0 (z - lam)) ^ 2) / β)
+    (he_ub : Real.sqrt ((η + (β ^ 2 + qcW * (z ^ 2 - β ^ 2)) *
+        (1 - ∑ ω, dist.prob ω * (V_P ω) ^ 2)) / qcW + (max 0 (z - lam)) ^ 2) / β ≤ 1 / 64) :
+    let Δ : ℝ := 1 - ∑ ω, dist.prob ω * (V_P ω) ^ 2
+    let u : ℝ := β ^ 2 + qcW * (z ^ 2 - β ^ 2)
+    let C : ℝ := qcW * (z - t)
+    let d : ℝ := (η + u * Δ) / qcW + (max 0 (z - lam)) ^ 2
+    let e : ℝ := Real.sqrt d / β
+    let D : ℝ := qcDStar β t z
+    let H := qcPilotGain dist lam V_P
+    let H' := qcPilotGainDeriv dist lam V_P
+    let A' : ℝ := (u + η - H β) / C
+    β < lam ∧
+    Δ ≤ qcW * e ^ 2 ∧
+    ∃ m ∈ Set.Icc z (z + 3 * d / (4 * β)),
+      H m - H β = A' * (m - t) ∧
+      m < 0.801 ∧
+      1 - e / 16 ≤ (m - z) * D / d ∧ (m - z) * D / d ≤ 1 + 4 * e ∧
+      let v : ℝ := C / (m - t)
+      let χ : ℝ := ((m - t) * phiCapDeriv m - phiCap m) / ((m - t) * H' m - H m + H β)
+      let α : ℝ := phiCapDeriv m - χ * H' m
+      let R_add : ℝ := v * (phiCap m - phiCap z - phiCapDeriv z * (m - z))
+      let main : ℝ := qcW * phiCapSecondDeriv z * d ^ 2 / (2 * D ^ 2)
+      0 ≤ χ ∧ χ ≤ 2 * e ^ 2 ∧ β < α ∧ χ * β ^ 2 < α * (β - t) ∧
+      1 - e / 4 ≤ R_add / main ∧ R_add / main ≤ 1 + 9 * e := by
+  intro Δ u C d e D H H' A'
+  obtain ⟨hd_pos, hd_eq, _hΔ_nn, hΔ_ub, hβ_lam, _hH_beta, hd₀_lo, hd₀_le,
+    _hA_lo, hA_hi, hslope_diff, hD_slope, hHz_sub_eq⟩ :=
+    qc4a_d0_slope_bounds dist V_P hVP β t z lam η hβ0 ht0 hz_lo hz_hi hzt_13 hD_lo hη0 he_pos he_ub
+  obtain ⟨m, hm_mem, hm_root, hm_lt_0801, hξ_pos, hbracket_lo, hbracket_hi, hHz_Hm⟩ :=
+    qc4a_root_bracket dist V_P hVP β t z lam A' d e _ hβ0 hβ_ub (by linarith) hz_hi hD_lo
+      hβ_lam.le he_pos he_ub hd_pos hd_eq hd₀_lo hd₀_le hA_hi hslope_diff hD_slope hHz_sub_eq
+  refine ⟨hβ_lam, hΔ_ub, m, hm_mem, hm_root, hm_lt_0801, hbracket_lo, hbracket_hi, ?_⟩
+  intro v χ α R_add main
+  exact qc4a_ratio_and_dual dist V_P hVP β t z lam m A' d e hβ0 ht0 ht_ub hz_lo hzt_13 hD_lo hD_hi
+    he_pos he_ub hd_pos hd_eq hm_mem.1 hξ_pos (by linarith [hm_mem.2]) hm_lt_0801
+    hm_root hslope_diff hHz_Hm hbracket_lo hbracket_hi
 
 end TangentContactAndQuartic
 
@@ -1634,7 +1756,6 @@ theorem qc3a_panel_noncompletion_quartic
     have hm0 : 0 ≤ m := hm.1
     have hm1 : m ≤ 1 := hm.2
     have hstop : (1 / 2 : ℝ) * (m - z) ^ 2 ≤ phiCap m - R_0 - phiCapDeriv z * (m - x) := by
-      have hq := phiCap_ge_sq_div_two
       have hid := hstop_eq m
       have hlow : phiCap z + phiCapDeriv z * (m - z) + (1 / 2 : ℝ) * (m - z) ^ 2 ≤ phiCap m := by
         have h1 : 0 ≤ z := by linarith
@@ -1644,9 +1765,6 @@ theorem qc3a_panel_noncompletion_quartic
           · by_cases hm1_lt : m < 1
             · exact (phiCap_second_order_bracket h1 hzm hm1_lt).1
             · have hm_eq1 : m = 1 := le_antisymm hm1 (le_of_not_gt hm1_lt)
-              -- Fallback via `phiCapDeriv` convexity on `[z, 1]`: use `phiCap m ≥ phiCap z + phiCapDeriv z * (m - z) + (1/2) * (m - z)^2`
-              -- Wait: `Basic.lean` exports `phiCap_convexOn`! Even simpler: in Ch09/Ch10 we can directly prove `(1/2) * (m - z)^2 ≤ phiCap m - phiCap z - phiCapDeriv z * (m - z)` on `[-1, 1]` using `HasDerivAt phiCap` on `Ico z 1` and continuity at `1`!
-              -- Let's prove `phiCap_quad_lower_Icc` cleanly right here via continuity at `m = 1`!
               have hlim : ∀ y : ℝ, z ≤ y → y < 1 →
                   phiCap z + phiCapDeriv z * (y - z) + (1 / 2 : ℝ) * (y - z) ^ 2 ≤ phiCap y := by
                 intro y hzy hy1
@@ -1657,11 +1775,6 @@ theorem qc3a_panel_noncompletion_quartic
                   rw [le_div_iff₀ hden_pos]
                   nlinarith
                 nlinarith [sq_nonneg (y - z)]
-              -- Since `y ↦ phiCap y` is continuous at `1`? Wait: `phiCap 1 = log 2`, and `phiCap` at `1` can be tested directly at `m = 1`:
-              -- Wait: `(1/2)*(1 - z)^2 ≤ log 2 - phiCap z - phiCapDeriv z * (1 - z)` holds because `phiCap 1 = Real.log 2` and `phiCap y ≤ Real.log 2`? No, we want `phiCap 1 ≥ ...`!
-              -- Easier: `Basic.lean` ALREADY has `phiCap_ge_sq_div_two` AND `phiCap_bounds`? Actually let's check if `phiCap` continuity at `1` is trivial:
-              -- `binEnt` uses `Real.log` (`0 * log 0 = 0`), and `Filter.Tendsto` at `1⁻` gives `Real.log 2`, OR we don't even need `m = 1` separately if we pass `ContinuousOn phiCap (Icc (-1) 1)` or prove it directly from `Real.continuous_mul_log`!
-              -- YES! `Real.continuous_mul_log` is in `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog` which IS `public import` in `Basic.lean`!
               have hcont : ContinuousOn phiCap (Set.Icc z 1) := by
                 have hcomp : phiCap = fun y : ℝ => Real.log 2 - binEnt ((1 + y) / 2) := rfl
                 rw [hcomp]
@@ -1678,7 +1791,6 @@ theorem qc3a_panel_noncompletion_quartic
                 refine hbin.comp ((continuous_const.add continuous_id).div_const 2).continuousOn ?_
                 intro y hy
                 exact ⟨by linarith [hy.1], by linarith [hy.2]⟩
-              -- For every k : ℕ, take y_k = 1 - (1 - z) / (k + 2) ∈ [z, 1) and take limit!
               have hle_seq : ∀ k : ℕ, phiCap z + phiCapDeriv z * ((1 - (1 - z) / (k + 2 : ℝ)) - z) +
                   (1 / 2 : ℝ) * ((1 - (1 - z) / (k + 2 : ℝ)) - z) ^ 2 ≤
                   phiCap (1 - (1 - z) / (k + 2 : ℝ)) := by
@@ -1691,7 +1803,6 @@ theorem qc3a_panel_noncompletion_quartic
                   have : 0 < (1 - z) / (k + 2 : ℝ) := div_pos (by linarith) hk_pos
                   linarith
                 exact hlim _ hzy hy1
-              -- Instead of Tendsto, wait: is there an elementary inequality at m = 1? Wait: `Tendsto` is just 4 lines!
               have hten : Filter.Tendsto (fun k : ℕ => 1 - (1 - z) / ((k : ℝ) + 2)) Filter.atTop (nhdsWithin 1 (Set.Icc z 1)) := by
                 rw [tendsto_nhdsWithin_iff]
                 constructor
@@ -1716,46 +1827,45 @@ theorem qc3a_panel_noncompletion_quartic
                 exact ((tendsto_const_nhds.add (tendsto_const_nhds.mul (hseq.sub tendsto_const_nhds))).add
                   (tendsto_const_nhds.mul ((hseq.sub tendsto_const_nhds).pow 2)))
               rw [hm_eq1]
-              exact le_of_tendsto_of_tendsto hlhs_ten hphi_ten (Filter.Eventually.of_forall hle_seq)
+              have hlow1 := le_of_tendsto_of_tendsto hlhs_ten hphi_ten (Filter.Eventually.of_forall hle_seq)
+              have hphi2 : 1 ≤ phiCapSecondDeriv z := by
+                unfold phiCapSecondDeriv
+                have hden_pos : 0 < 1 - z ^ 2 := by nlinarith
+                rw [le_div_iff₀ hden_pos]
+                nlinarith
+              nlinarith [sq_nonneg ((1 : ℝ) - z)]
           · have hmz : m < z := lt_of_not_ge hzm
-            have hm0' : 0 ≤ m := hm0
-            have hb2 := (phiCap_second_order_bracket hm0' hmz.le hz1).1
-            -- Actually we want `phiCap z - phiCap m - phiCapDeriv z * (z - m) ≥ (1/2) * (m - z)^2`?
-            -- That follows from `phiCap_sub_linear_above`! Let's prove for `m < z`:
-            -- Since `phiCapDeriv` is increasing, `phiCap z - phiCap m ≤ ...` No, `phiCap m - phiCap z ≥ phiCapDeriv z * (m - z) + (1/2)*(m - z)^2`!
-            -- Here `y ↦ phiCapDeriv y - y` is increasing, wait: for `t ∈ [m, z]`, `phiCapDeriv z - phiCapDeriv t ≥ z - t` because `phiCapSecondDeriv ≥ 1`!
             let g : ℝ → ℝ := fun y => phiCap y - phiCap z - phiCapDeriv z * (y - z) - (1 / 2 : ℝ) * (y - z) ^ 2
             have hg_anti : AntitoneOn g (Set.Icc m z) := by
-              refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc m z) ?_ ?_ ?_
+              refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc m z)
+                (f' := fun y => phiCapDeriv y - phiCapDeriv z - (y - z)) ?_ ?_ ?_
               · intro y hy
                 have hy_lt : y < 1 := lt_of_le_of_lt hy.2 hz1
-                have hd1 := (hasDerivAt_phiCap (by linarith [hy.1]) hy_lt).sub (hasDerivAt_const y (phiCap z))
-                have hd2 := ((hasDerivAt_id y).sub (hasDerivAt_const y z)).const_mul (phiCapDeriv z)
-                have hd3 := (((hasDerivAt_id y).sub (hasDerivAt_const y z)).pow 2).const_mul (1 / 2 : ℝ)
-                exact ((hd1.sub hd2).sub hd3).continuousAt.continuousWithinAt
+                have hd1 := (hasDerivAt_phiCap (by linarith [hy.1]) hy_lt).sub_const (phiCap z)
+                have hd2 := ((hasDerivAt_id y).sub_const z).const_mul (phiCapDeriv z)
+                have hd3 := (((hasDerivAt_id y).sub_const z).fun_pow 2).const_mul (1 / 2 : ℝ)
+                exact ((hd1.fun_sub hd2).fun_sub hd3).continuousAt.continuousWithinAt
               · intro y hy
                 have hy' : y ∈ Set.Ioo m z := by simpa [interior_Icc] using hy
                 have hy_lt : y < 1 := lt_trans hy'.2 hz1
-                have hd1 := (hasDerivAt_phiCap (by linarith [hy'.1]) hy_lt).sub (hasDerivAt_const y (phiCap z))
-                have hd2 := ((hasDerivAt_id y).sub (hasDerivAt_const y z)).const_mul (phiCapDeriv z)
-                have hd3 := (((hasDerivAt_id y).sub (hasDerivAt_const y z)).pow 2).const_mul (1 / 2 : ℝ)
-                exact ((hd1.sub hd2).sub hd3).hasDerivWithinAt
+                have hd1 := (hasDerivAt_phiCap (by linarith [hy'.1]) hy_lt).sub_const (phiCap z)
+                have hd2 := ((hasDerivAt_id y).sub_const z).const_mul (phiCapDeriv z)
+                have hd3 := (((hasDerivAt_id y).sub_const z).fun_pow 2).const_mul (1 / 2 : ℝ)
+                convert ((hd1.fun_sub hd2).fun_sub hd3).hasDerivWithinAt using 1
+                ring
               · intro y hy
                 have hy' : y ∈ Set.Ioo m z := by simpa [interior_Icc] using hy
-                have hy_lt : y < 1 := lt_trans hy'.2 hz1
-                have hsimp : phiCapDeriv y - phiCapDeriv z * 1 - (1 / 2 : ℝ) * (2 * (y - z) * 1) =
-                    (phiCapDeriv y - y) - (phiCapDeriv z - z) := by ring
-                -- And `y ↦ phiCapDeriv y - y` is monotone on `[m, z]`:
                 let q : ℝ → ℝ := fun s => phiCapDeriv s - s
                 have hq_mono : MonotoneOn q (Set.Icc y z) := by
-                  refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc y z) ?_ ?_ ?_
+                  refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc y z)
+                    (f' := fun s => phiCapSecondDeriv s - 1) ?_ ?_ ?_
                   · intro s hs
                     exact ((hasDerivAt_phiCapDeriv_open (by linarith [hs.1, hy'.1])
-                      (lt_of_le_of_lt hs.2 hz1)).sub (hasDerivAt_id s)).continuousAt.continuousWithinAt
+                      (lt_of_le_of_lt hs.2 hz1)).fun_sub (hasDerivAt_id s)).continuousAt.continuousWithinAt
                   · intro s hs
                     have hs' : s ∈ Set.Ioo y z := by simpa [interior_Icc] using hs
                     exact ((hasDerivAt_phiCapDeriv_open (by linarith [hs'.1, hy'.1])
-                      (lt_trans hs'.2 hz1)).sub (hasDerivAt_id s)).hasDerivWithinAt
+                      (lt_trans hs'.2 hz1)).fun_sub (hasDerivAt_id s)).hasDerivWithinAt
                   · intro s hs
                     have hs' : s ∈ Set.Ioo y z := by simpa [interior_Icc] using hs
                     have hs_lt : s < 1 := lt_trans hs'.2 hz1
@@ -1766,15 +1876,22 @@ theorem qc3a_panel_noncompletion_quartic
                     rw [hsub]; positivity
                 have hq_le := hq_mono ⟨le_rfl, hy'.2.le⟩ ⟨hy'.2.le, le_rfl⟩ hy'.2.le
                 dsimp [q] at hq_le
-                have hder : phiCapDeriv y - phiCapDeriv z * 1 - (1 / 2 : ℝ) * (2 * (y - z) * 1) ≤ 0 := by
-                  linarith
-                convert hder using 1
-                ring
+                linarith
             have hgz : g z = 0 := by simp [g]
             have hle := hg_anti ⟨le_rfl, hmz.le⟩ ⟨hmz.le, le_rfl⟩ hmz.le
             dsimp [g] at hle
-            linarith [hgz]
-        linarith
+            have hphi2 : 1 ≤ phiCapSecondDeriv z := by
+              unfold phiCapSecondDeriv
+              have hden_pos : 0 < 1 - z ^ 2 := by nlinarith
+              rw [le_div_iff₀ hden_pos]
+              nlinarith
+            nlinarith [hgz, hle, sq_nonneg (m - z)]
+        have hphi2 : 1 ≤ phiCapSecondDeriv z := by
+          unfold phiCapSecondDeriv
+          have hden_pos : 0 < 1 - z ^ 2 := by nlinarith
+          rw [le_div_iff₀ hden_pos]
+          nlinarith
+        nlinarith [sq_nonneg (m - z)]
       linarith
     cases Ac
     · simp only [↓reduceIte]
@@ -1802,7 +1919,7 @@ theorem qc3a_panel_noncompletion_quartic
           have h1 : 0 ≤ (m - 2 * z) ^ 2 := sq_nonneg _; linarith
         have hz_sq : z ^ 2 / 16 ≤ β ^ 2 / 3 := by nlinarith [hz_ub]
         nlinarith [sq_nonneg (m - z)]
-  refine ⟨hpt, fun Ω _ dist Ac m r r_pair n L_plus _hn hm hr => ?_⟩
+  refine ⟨hpt, fun {Ω} _ dist Ac m r r_pair n L_plus _hn hm hr => ?_⟩
   intro E_2 a_plus
   have hsum := Finset.sum_le_sum (fun ω (_ : ω ∈ Finset.univ) =>
     mul_le_mul_of_nonneg_left (hpt (Ac ω) (m ω) (hm ω)) (dist.nonneg ω))
@@ -1855,11 +1972,11 @@ theorem qc3b_sqrt_s_contact_bound
           dist.prob ω * ((if Ac ω = false then z else t) + max 0 (diff ω)) := by
       intro ω
       refine mul_le_mul_of_nonneg_left ?_ (dist.nonneg ω)
-      cases Ac ω
-      · simp only [↓reduceIte, diff]
+      cases hAc : Ac ω
+      · dsimp only [diff]; rw [hAc]; simp only [↓reduceIte]
         have h1 : m ω = z + (m ω - z) := by ring
         linarith [le_max_right (0 : ℝ) (m ω - z)]
-      · simp only [Bool.false_eq_true, ↓reduceIte, diff, sub_zero]
+      · dsimp only [diff]; rw [hAc]; simp only [Bool.false_eq_true, ↓reduceIte, sub_zero]
         have hm0 := (hm ω).1
         have h1 : max 0 (m ω - β) ≤ max 0 (m ω) := max_le (le_max_left _ _) (le_trans (by linarith) (le_max_right _ _))
         linarith
@@ -1868,7 +1985,7 @@ theorem qc3b_sqrt_s_contact_bound
         (v * z + (1 - v) * t) + ∑ ω : Ω, dist.prob ω * max 0 (diff ω) := by
       have h1 : ∀ ω : Ω, dist.prob ω * ((if Ac ω = false then z else t) + max 0 (diff ω)) =
           (if Ac ω = false then dist.prob ω * z else dist.prob ω * t) + dist.prob ω * max 0 (diff ω) := by
-        intro ω; cases Ac ω <;> simp <;> ring
+        intro ω; cases hAc : Ac ω <;> simp only [hAc, ↓reduceIte, Bool.false_eq_true] <;> ring
       simp_rw [h1, Finset.sum_add_distrib]
       have hsp := (Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset Ω)
         (fun ω => Ac ω = false) (fun ω => dist.prob ω)).symm
@@ -1878,12 +1995,16 @@ theorem qc3b_sqrt_s_contact_bound
       have hf1 : ∑ ω : Ω with Ac ω = false, (if Ac ω = false then dist.prob ω * z else dist.prob ω * t) = v * z := by
         have hc : ∑ ω : Ω with Ac ω = false, (if Ac ω = false then dist.prob ω * z else dist.prob ω * t) =
             ∑ ω : Ω with Ac ω = false, dist.prob ω * z :=
-          Finset.sum_congr rfl (fun ω hω => by simp [(Finset.mem_filter.mp hω).2])
+          Finset.sum_congr rfl (fun ω hω => by
+            have hmem : Ac ω = false := (Finset.mem_filter.mp hω).2
+            simp only [hmem, ↓reduceIte])
         rw [hc, ← Finset.sum_mul]; ring
       have hf2 : ∑ ω : Ω with ¬(Ac ω = false), (if Ac ω = false then dist.prob ω * z else dist.prob ω * t) = (1 - v) * t := by
         have hc : ∑ ω : Ω with ¬(Ac ω = false), (if Ac ω = false then dist.prob ω * z else dist.prob ω * t) =
             ∑ ω : Ω with ¬(Ac ω = false), dist.prob ω * t :=
-          Finset.sum_congr rfl (fun ω hω => by simp [(Finset.mem_filter.mp hω).2])
+          Finset.sum_congr rfl (fun ω hω => by
+            have hmem : ¬(Ac ω = false) := (Finset.mem_filter.mp hω).2
+            simp only [hmem, ↓reduceIte])
         rw [hc, ← Finset.sum_mul, h1v]
       linarith
     have hmax_cs : ∑ ω : Ω, dist.prob ω * max 0 (diff ω) ≤ Real.sqrt E_2 := by
@@ -1910,11 +2031,11 @@ theorem qc3b_sqrt_s_contact_bound
             (2 * z * (if Ac ω = false then diff ω else 0) + (diff ω) ^ 2)) := by
       intro ω
       refine mul_le_mul_of_nonneg_left ?_ (dist.nonneg ω)
-      cases Ac ω
-      · simp only [↓reduceIte, diff]
+      cases hAc : Ac ω
+      · dsimp only [diff]; rw [hAc]; simp only [↓reduceIte]
         have hid : (m ω) ^ 2 = z ^ 2 + 2 * z * (m ω - z) + (m ω - z) ^ 2 := by ring
         linarith
-      · simp only [Bool.false_eq_true, ↓reduceIte, diff, sub_zero, mul_zero, zero_add]
+      · dsimp only [diff]; rw [hAc]; simp only [Bool.false_eq_true, ↓reduceIte, sub_zero, mul_zero, zero_add]
         have hden : 0 < 1 - β ^ 2 * (m ω) ^ 2 := by nlinarith [(hm ω).1, (hm ω).2]
         have hnum : (1 - β ^ 2) ^ 2 ≤ 1 - β ^ 2 * (m ω) ^ 2 := by
           have hid : (1 - β ^ 2 * (m ω) ^ 2) - (1 - β ^ 2) ^ 2 = β ^ 2 * (2 - β ^ 2 - (m ω) ^ 2) := by ring
@@ -1933,7 +2054,7 @@ theorem qc3b_sqrt_s_contact_bound
             (2 * z * (if Ac ω = false then diff ω else 0) + (diff ω) ^ 2)) =
           (if Ac ω = false then dist.prob ω * z ^ 2 else dist.prob ω * β ^ 2) +
             2 * z * (dist.prob ω * (if Ac ω = false then diff ω else 0)) + dist.prob ω * (diff ω) ^ 2 :=
-        fun ω => by cases Ac ω <;> simp <;> ring
+        fun ω => by cases hAc : Ac ω <;> simp only [hAc, ↓reduceIte, Bool.false_eq_true] <;> ring
       simp_rw [h1, Finset.sum_add_distrib, ← Finset.mul_sum]
       have hsp := (Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset Ω)
         (fun ω => Ac ω = false) (fun ω => dist.prob ω)).symm
@@ -1942,11 +2063,15 @@ theorem qc3b_sqrt_s_contact_bound
         (fun ω => Ac ω = false) (fun ω => if Ac ω = false then dist.prob ω * z ^ 2 else dist.prob ω * β ^ 2)).symm
       have hf1 : ∑ ω : Ω with Ac ω = false, (if Ac ω = false then dist.prob ω * z ^ 2 else dist.prob ω * β ^ 2) = v * z ^ 2 := by
         have hc := Finset.sum_congr rfl (fun ω hω => show (if Ac ω = false then dist.prob ω * z ^ 2 else dist.prob ω * β ^ 2) =
-            dist.prob ω * z ^ 2 by simp [(Finset.mem_filter.mp hω).2])
+            dist.prob ω * z ^ 2 by
+          have hmem : Ac ω = false := (Finset.mem_filter.mp hω).2
+          simp only [hmem, ↓reduceIte])
         rw [hc, ← Finset.sum_mul]; ring
       have hf2 : ∑ ω : Ω with ¬(Ac ω = false), (if Ac ω = false then dist.prob ω * z ^ 2 else dist.prob ω * β ^ 2) = (1 - v) * β ^ 2 := by
         have hc := Finset.sum_congr rfl (fun ω hω => show (if Ac ω = false then dist.prob ω * z ^ 2 else dist.prob ω * β ^ 2) =
-            dist.prob ω * β ^ 2 by simp [(Finset.mem_filter.mp hω).2])
+            dist.prob ω * β ^ 2 by
+          have hmem : ¬(Ac ω = false) := (Finset.mem_filter.mp hω).2
+          simp only [hmem, ↓reduceIte])
         rw [hc, ← Finset.sum_mul, h1v]
       linarith
     have hdiff_nc_le : ∑ ω : Ω, dist.prob ω * (if Ac ω = false then diff ω else 0) ≤ Real.sqrt E_2 := by
@@ -1955,7 +2080,10 @@ theorem qc3b_sqrt_s_contact_bound
       rw [dist.sum_one, mul_one] at hcs
       have hle_e2 : ∑ ω : Ω, dist.prob ω * (if Ac ω = false then diff ω else 0) ^ 2 ≤ E_2 := by
         refine Finset.sum_le_sum (fun ω _ => mul_le_mul_of_nonneg_left ?_ (dist.nonneg ω))
-        cases Ac ω <;> simp [sq_nonneg]
+        cases hAc : Ac ω
+        · simp only [hAc, ↓reduceIte, le_rfl]
+        · simp only [hAc, Bool.false_eq_true, ↓reduceIte, ne_eq, OfNat.ofNat_ne_zero,
+            not_false_eq_true, zero_pow, sq_nonneg]
       have h1 : ∑ ω : Ω, dist.prob ω * (if Ac ω = false then diff ω else 0) ≤
           |∑ ω : Ω, dist.prob ω * (if Ac ω = false then diff ω else 0)| := le_abs_self _
       have h2 : |∑ ω : Ω, dist.prob ω * (if Ac ω = false then diff ω else 0)| ≤ Real.sqrt E_2 := by
@@ -1970,8 +2098,8 @@ theorem qc3b_sqrt_s_contact_bound
         (if Ac ω = false then dist.prob ω * (max 0 (z - lam)) ^ 2 else 0) ≤
           dist.prob ω * (2 * (diff ω) ^ 2 + 2 * (max 0 ((if Ac ω = false then m ω else 0) - lam)) ^ 2) := by
       intro ω
-      cases Ac ω
-      · simp only [↓reduceIte, diff]
+      cases hAc : Ac ω
+      · simp only [hAc, ↓reduceIte, diff]
         refine mul_le_mul_of_nonneg_left ?_ (dist.nonneg ω)
         have h1 : max 0 (z - lam) ≤ |z - m ω| + max 0 (m ω - lam) := by
           refine max_le (by positivity) ?_
@@ -1986,7 +2114,7 @@ theorem qc3b_sqrt_s_contact_bound
           have hid : |z - m ω| ^ 2 = (m ω - z) ^ 2 := by rw [sq_abs]; ring
           linarith
         linarith
-      · simp only [Bool.false_eq_true, ↓reduceIte]
+      · simp only [hAc, Bool.false_eq_true, ↓reduceIte]
         exact mul_nonneg (dist.nonneg ω) (by positivity)
     have hs := Finset.sum_le_sum (fun ω (_ : ω ∈ Finset.univ) => hpt ω)
     have hlhs : ∑ ω : Ω, (if Ac ω = false then dist.prob ω * (max 0 (z - lam)) ^ 2 else 0) =
@@ -2061,8 +2189,9 @@ theorem qc3_uniform_quartic_joint_law :
         obtain ⟨hdK, hdH, hfnL_le⟩ := hs_fnL hs_lt
         have hB_eq : B_val = f_n_L + δ * Δ_ord ^ 2 := by
           dsimp [B_val]
-          split_ifs
-          rfl
+          split_ifs with hcond
+          · rfl
+          · exfalso; exact hcond ⟨hdK, hdH⟩
         have hmin_le : min δ B_val ≤ f_n_L + δ * Δ_ord ^ 2 := by
           rw [← hB_eq]; exact min_le_right _ _
         have hfnK_le : f_n_K ≤ 4 * s := by linarith
@@ -2136,7 +2265,8 @@ lemma qcLogDepthPenalty_antitone {n : ℕ} (hn : 1 ≤ n) {j₁ j₂ : ℕ} (hj 
       (le_trans (min_le_right _ _) (max_le (le_max_left _ _) (le_trans hj (le_max_right _ _))))
   have hle : (l₁ : ℝ) ≤ (l₂ : ℝ) := by exact_mod_cast hle_nat
   have hmono : AntitoneOn (fun x : ℝ => (1 + Real.log x) / x) (Set.Ici 1) := by
-    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 1) ?_ ?_ ?_
+    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 1)
+      (f' := fun x => -Real.log x / x ^ 2) ?_ ?_ ?_
     · intro x hx
       have hx_pos : 0 < x := lt_of_lt_of_le zero_lt_one hx
       exact ((continuousAt_const.add (Real.continuousAt_log hx_pos.ne')).div continuousAt_id
@@ -2145,7 +2275,7 @@ lemma qcLogDepthPenalty_antitone {n : ℕ} (hn : 1 ≤ n) {j₁ j₂ : ℕ} (hj 
       have hx' : 1 < x := by simpa [interior_Ici] using hx
       have hx_pos : 0 < x := lt_trans zero_lt_one hx'
       have hnum : HasDerivAt (fun t : ℝ => 1 + Real.log t) (1 / x) x := by
-        simpa using (hasDerivAt_const x (1 : ℝ)).add (Real.hasDerivAt_log hx_pos.ne')
+        simpa [one_div] using (Real.hasDerivAt_log hx_pos.ne').const_add (1 : ℝ)
       have hdiv := hnum.fun_div (hasDerivAt_id x) hx_pos.ne'
       have hsimp : (1 / x * x - (1 + Real.log x) * 1) / x ^ 2 = -Real.log x / x ^ 2 := by
         field_simp [hx_pos.ne']; ring
@@ -2240,7 +2370,7 @@ theorem qc4_half_energy_scheduling_separation
     have hv_gt_4 : 4 < v := by linarith
     have hu_gt_2 : 2 < u := by
       rw [show (2 : ℝ) = Real.log (Real.exp 2) by rw [Real.log_exp]]
-      exact Real.log_lt_log (Real.exp_pos 2) (lt_trans hexp2_lt74 hlogL_gt_76)
+      exact Real.log_lt_log (Real.exp_pos 2) (by linarith [hexp2_lt74, hlogL_gt_76])
     have hexp_u_taylor : 1 + u + u ^ 2 / 2 + u ^ 3 / 6 ≤ v := by
       have hs := Real.sum_le_exp_of_nonneg (x := u) (by linarith) 4
       simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, Nat.factorial] at hs
@@ -2307,7 +2437,8 @@ theorem qc4_half_energy_scheduling_separation
       linarith
     have hb_free_lo : order_free ≤ b_free := by
       have hpen : qcLogDepthPenalty L L = (1 + v) / (L : ℝ) := by
-        unfold qcLogDepthPenalty; simp [v]
+        have hm : min L (max 1 L) = L := by omega
+        unfold qcLogDepthPenalty; rw [hm]
       have h1 : order_free ≤ qcLogDepthPenalty L L := by
         dsimp [order_free]; rw [hpen]
         exact div_le_div_of_nonneg_right (by linarith) hL_pos.le
@@ -2315,7 +2446,8 @@ theorem qc4_half_energy_scheduling_separation
       dsimp [b_free]; linarith
     have hb_free_hi : b_free ≤ (2 + C_Δ) * order_free := by
       have hpen : qcLogDepthPenalty L L = (1 + v) / (L : ℝ) := by
-        unfold qcLogDepthPenalty; simp [v]
+        have hm : min L (max 1 L) = L := by omega
+        unfold qcLogDepthPenalty; rw [hm]
       have hpen_ub : qcLogDepthPenalty L L ≤ 2 * order_free := by
         dsimp [order_free]; rw [hpen, mul_div_assoc']
         exact div_le_div_of_nonneg_right (by linarith) hL_pos.le
@@ -2361,7 +2493,7 @@ theorem qc4_half_energy_scheduling_separation
         have hdiv1 : (1 + Real.log (j₀ : ℝ)) / (j₀ : ℝ) ≤ v / ((7 / 8 : ℝ) * ((L : ℝ) * u / v)) :=
           div_le_div₀ (by linarith) hj₀_log (by positivity) hj₀_ge_78
         have hord_nn : 0 ≤ order_pool := by dsimp [order_pool]; positivity
-        linarith
+        linarith [hdiv1, heq_ord, hord_nn]
       have hrem_ge : L ≤ 2 * (L - j₀) := by
         have h2 : 2 * j₀ ≤ L := by exact_mod_cast (by linarith : (2 * j₀ : ℝ) ≤ (L : ℝ))
         omega
@@ -2371,13 +2503,13 @@ theorem qc4_half_energy_scheduling_separation
           dsimp [order_pool]
           rw [div_le_div_iff₀ (by positivity) (by positivity)]
           have h2 : u ≤ v ^ 3 := by
-            have huv : u ≤ v := by linarith
+            have huv : u ≤ v := by linarith [hu3_lt_v, hu_gt_2]
             nlinarith [sq_nonneg v]
           nlinarith
         have hmul := mul_le_mul_of_nonneg_left h1 _hCΔ.le
         have hid : C_Δ * (1 / ((L : ℝ) * v)) = C_Δ / ((L : ℝ) * v) := by ring
-        linarith
-      dsimp [b_ord]; linarith
+        linarith [hΔ_ub, hmul, hid]
+      dsimp [b_ord]; linarith [hB, hpen_ub, hΔ_ord]
     have hb_ord_lo : min (1 / 6 : ℝ) c_Δ * order_pool ≤ b_ord := by
       obtain ⟨j, hj_le, hj_eq⟩ := exists_qcOrderedQuarticB_minimizer L L δ Δ_C2
       dsimp [b_ord]
@@ -2389,7 +2521,7 @@ theorem qc4_half_energy_scheduling_separation
             have hpen0 : qcLogDepthPenalty L 0 = 1 := by
               unfold qcLogDepthPenalty
               have hm : min L (max 1 0) = 1 := by omega
-              rw [hm]; simp
+              rw [hm]; simp only [Nat.cast_one, Real.log_one, add_zero, div_one]
             have hord_le1 : order_pool ≤ 1 := by
               dsimp [order_pool]; rw [div_le_one (by positivity)]
               nlinarith [hvsq_lt_L]
@@ -2411,7 +2543,7 @@ theorem qc4_half_energy_scheduling_separation
               ring
             have hmin_le : min (1 / 6 : ℝ) c_Δ * order_pool ≤ (1 / 6 : ℝ) * order_pool :=
               mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)
-            linarith
+            linarith [hanti, hpen_cut, hdiv_cut, hid, hmin_le]
         linarith [mul_nonneg hδ0.le (sq_nonneg (Δ_C2 (L - j)))]
       · have hj_gt : j_cut < j := lt_of_not_ge hj_cut
         have hrem_le : L - j ≤ L - j_cut := Nat.sub_le_sub_left hj_gt.le L
@@ -2422,8 +2554,8 @@ theorem qc4_half_energy_scheduling_separation
         have hord_ge : order_pool ≤ v ^ 3 / (L : ℝ) := by
           dsimp [order_pool]
           rw [div_le_div_iff₀ (by positivity) hL_pos]
-          have h1 : 1 ≤ v * u := by nlinarith
-          nlinarith [sq_nonneg v]
+          have h1 : 1 ≤ v * u := by nlinarith [hlogL_gt_76, hu_gt_2]
+          nlinarith [mul_nonneg (sq_nonneg v) hL_pos.le, h1]
         have hcΔ_le : min (1 / 6 : ℝ) c_Δ * order_pool ≤ c_Δ * order_pool :=
           mul_le_mul_of_nonneg_right (min_le_right _ _) (by positivity)
         have hmul := mul_le_mul_of_nonneg_left hord_ge hcΔ.le
@@ -2432,7 +2564,7 @@ theorem qc4_half_energy_scheduling_separation
           set l : ℕ := min L (max 1 j)
           have hl1 : (1 : ℝ) ≤ (l : ℝ) := by exact_mod_cast le_min hL_ge1 (le_max_left 1 j)
           exact div_nonneg (by linarith [Real.log_nonneg hl1]) (by linarith)
-        linarith
+        linarith [hΔsq_mono, hcut, hmul, hcΔ_le, hpen_nn]
     exact ⟨hj₀_ge1, hj₀_le_L, hjcut_le_L, hb_free_lo, hb_free_hi, hb_ord_lo, hb_ord_hi⟩
   · rw [Filter.tendsto_atTop_atTop]
     intro M
@@ -2465,7 +2597,10 @@ theorem qc4_half_energy_scheduling_separation
       field_simp [hL_pos.ne', (by linarith : Real.log (L : ℝ) ≠ 0), hu_pos.ne']
     rw [hratio_eq]
     have hsq_le : u ^ 2 / 2 ≤ Real.log (L : ℝ) := by linarith
-    have hdiv_ge : u / 2 ≤ Real.log (L : ℝ) / u := by rw [le_div_iff₀ hu_pos]; linarith
+    have hdiv_ge : u / 2 ≤ Real.log (L : ℝ) / u := by
+      rw [le_div_iff₀ hu_pos]
+      have hid : u / 2 * u = u ^ 2 / 2 := by ring
+      linarith [hid, hsq_le]
     have hB_M : M ≤ B / 2 := by have h1 : 2 * M ≤ B := le_max_right _ _; linarith
     linarith
 
@@ -2473,6 +2608,11 @@ theorem qc4_half_energy_scheduling_separation
 noncomputable def qc5Q (δ kappa f_nL : ℝ) (k : ℕ) : ℝ := δ * kappa ^ (2 * k) / f_nL
 noncomputable def qc5T (N L : ℕ) (Q : ℝ) : ℝ := ((N : ℝ) / (L : ℝ)) * Real.log (Real.exp 1 + Q)
 noncomputable def qc5A (T : ℝ) : ℝ := (1 + T) / Real.log (Real.exp 1 + T)
+
+private lemma log_exp1_add_ge_one {T : ℝ} (hT : 0 ≤ T) :
+    1 ≤ Real.log (Real.exp 1 + T) := by
+  calc (1 : ℝ) = Real.log (Real.exp 1) := (Real.log_exp 1).symm
+    _ ≤ Real.log (Real.exp 1 + T) := Real.log_le_log (Real.exp_pos 1) (by linarith)
 
 /-- **QC5**: Uniform maximal scheduling gap ratio `A = (1 + T) / ln(e + T)`:
 `1 ≤ A`, `exp(T / (2 A)) ≤ √(e + T) ≤ 3 A`, uniform upper ratio `O(A)`, and attainment `Ω(A)`
@@ -2517,9 +2657,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
     have he_lt3 : Real.exp 1 < 3 := Real.exp_one_lt_d9.trans (by norm_num)
     have heT_ge1 : 1 ≤ Real.exp 1 + T := by linarith
     have heT_pos : 0 < Real.exp 1 + T := by linarith
-    have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 + T) := by
-      rw [← Real.log_exp 1]
-      exact Real.log_le_log (Real.exp_pos 1) (by linarith)
+    have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 + T) := log_exp1_add_ge_one hT
     have hlog_le_1T : Real.log (Real.exp 1 + T) ≤ 1 + T := by
       have hdiv : Real.log (Real.exp 1 + T) = 1 + Real.log ((Real.exp 1 + T) / Real.exp 1) := by
         rw [Real.log_div heT_pos.ne' (Real.exp_pos 1).ne', Real.log_exp]; ring
@@ -2542,10 +2680,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
     have hexp_le : Real.exp (T / (2 * qc5A T)) ≤ Real.sqrt (Real.exp 1 + T) := by
       have h1 := Real.exp_le_exp.mpr hT_div
       have heq : Real.exp (Real.log (Real.exp 1 + T) / 2) = Real.sqrt (Real.exp 1 + T) := by
-        rw [← Real.sqrt_sq (Real.exp_pos _).le, ← Real.exp_add]
-        have hsum : Real.log (Real.exp 1 + T) / 2 + Real.log (Real.exp 1 + T) / 2 = Real.log (Real.exp 1 + T) := by
-          ring
-        rw [hsum, Real.exp_log heT_pos]
+        rw [← Real.sqrt_sq (Real.exp_pos _).le, sq, ← Real.exp_add, add_halves, Real.exp_log heT_pos]
       linarith
     have hlog_le_sqrt : Real.log (Real.exp 1 + T) ≤ Real.sqrt (Real.exp 1 + T) := by
       set a := Real.exp 1 + T
@@ -2572,7 +2707,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
       linarith
     have hsqrt_le_3A : Real.sqrt (Real.exp 1 + T) ≤ 3 * qc5A T := by
       unfold qc5A
-      rw [le_div_iff₀ (by linarith)]
+      rw [mul_div_assoc', le_div_iff₀ (by linarith)]
       have h1 : Real.sqrt (Real.exp 1 + T) * Real.log (Real.exp 1 + T) ≤
           Real.sqrt (Real.exp 1 + T) * Real.sqrt (Real.exp 1 + T) :=
         mul_le_mul_of_nonneg_left hlog_le_sqrt (Real.sqrt_nonneg _)
@@ -2583,21 +2718,18 @@ theorem qc5_uniform_maximal_scheduling_gap :
   · intro L N k δ kappa f_nL B_ord _B_free ratio_frame _hL _hN _hNL hk hδ _hκ hf_pos Q T A j
       hBord hj0 hj1 hrat hQ _hbf
     have hj_bound : qcLogDepthPenalty N j ≤ 16 * (k : ℝ) * A * f_nL := by
-      rcases Nat.eq_zero_or_pos j with rfl | hj_pos
-      · exact hj0 rfl
+      rcases Nat.eq_zero_or_pos j with hj_eq0 | hj_pos
+      · exact hj0 hj_eq0
       · exact hj1 hj_pos
+    have hQ_nn : 0 ≤ Q := by dsimp [Q, qc5Q]; positivity
     have hT_nn : 0 ≤ T := by
       dsimp [T, qc5T]
-      have hQ_nn : 0 ≤ Q := by dsimp [Q, qc5Q]; positivity
-      have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 + Q) := by
-        rw [← Real.log_exp 1]
-        exact Real.log_le_log (Real.exp_pos 1) (by linarith)
+      have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 + Q) := log_exp1_add_ge_one hQ_nn
       positivity
     have hA_prop : Real.exp (T / (2 * A)) ≤ 3 * A := by
       have he_lt3 : Real.exp 1 < 3 := Real.exp_one_lt_d9.trans (by norm_num)
       have heT_pos : 0 < Real.exp 1 + T := by linarith [Real.exp_pos 1]
-      have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 + T) := by
-        rw [← Real.log_exp 1]; exact Real.log_le_log (Real.exp_pos 1) (by linarith)
+      have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 + T) := log_exp1_add_ge_one hT_nn
       have hT_div : T / (2 * A) ≤ Real.log (Real.exp 1 + T) / 2 := by
         dsimp [A, qc5A]
         have hid : T / (2 * ((1 + T) / Real.log (Real.exp 1 + T))) =
@@ -2608,10 +2740,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
       have hexp_le : Real.exp (T / (2 * A)) ≤ Real.sqrt (Real.exp 1 + T) := by
         have h1 := Real.exp_le_exp.mpr hT_div
         have heq : Real.exp (Real.log (Real.exp 1 + T) / 2) = Real.sqrt (Real.exp 1 + T) := by
-          rw [← Real.sqrt_sq (Real.exp_pos _).le, ← Real.exp_add]
-          have hsum : Real.log (Real.exp 1 + T) / 2 + Real.log (Real.exp 1 + T) / 2 = Real.log (Real.exp 1 + T) := by
-            ring
-          rw [hsum, Real.exp_log heT_pos]
+          rw [← Real.sqrt_sq (Real.exp_pos _).le, sq, ← Real.exp_add, add_halves, Real.exp_log heT_pos]
         linarith
       set a := Real.exp 1 + T
       set w := Real.sqrt (Real.sqrt a)
@@ -2631,7 +2760,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
       have hlog_sqrt : Real.log a ≤ Real.sqrt a := by linarith
       have hsqrt_3A : Real.sqrt a ≤ 3 * A := by
         dsimp [A, qc5A]
-        rw [le_div_iff₀ (by linarith)]
+        rw [mul_div_assoc', le_div_iff₀ (by linarith)]
         have h1 : Real.sqrt a * Real.log a ≤ Real.sqrt a * Real.sqrt a :=
           mul_le_mul_of_nonneg_left hlog_sqrt (Real.sqrt_nonneg _)
         rw [Real.mul_self_sqrt (by linarith)] at h1
@@ -2641,8 +2770,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
       dsimp [A, qc5A]
       have he_ge1 : 1 ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
       have heT_pos : 0 < Real.exp 1 + T := by linarith
-      have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 + T) := by
-        rw [← Real.log_exp 1]; exact Real.log_le_log (Real.exp_pos 1) (by linarith)
+      have hlog_ge1 : 1 ≤ Real.log (Real.exp 1 + T) := log_exp1_add_ge_one hT_nn
       have hlog_le : Real.log (Real.exp 1 + T) ≤ 1 + T := by
         have hdiv : Real.log (Real.exp 1 + T) = 1 + Real.log ((Real.exp 1 + T) / Real.exp 1) := by
           rw [Real.log_div heT_pos.ne' (Real.exp_pos 1).ne', Real.log_exp]; ring
@@ -2652,7 +2780,8 @@ theorem qc5_uniform_maximal_scheduling_gap :
         have hT_le : T / Real.exp 1 ≤ T := div_le_self hT_nn he_ge1
         linarith
       rwa [one_le_div (by linarith)]
-    refine ⟨16 * (k : ℝ) + 12 * (1 + Q), by positivity [hQ, hk], hj_bound, hA_prop, ?_⟩
+    have hA_nn : 0 ≤ A := by linarith [hA_ge1]
+    refine ⟨16 * (k : ℝ) + 12 * (1 + Q), by positivity, hj_bound, hA_prop, ?_⟩
     have hrat_ub : ratio_frame ≤ 12 * A := by linarith
     have hB_le : B_ord ≤ 16 * (k : ℝ) * A * f_nL + 12 * A * (Q * f_nL) := by
       have h1 : ratio_frame * (δ * kappa ^ (2 * k) * 1) ≤ (12 * A) * (Q * f_nL) :=
@@ -2660,16 +2789,16 @@ theorem qc5_uniform_maximal_scheduling_gap :
       linarith
     have hrhs_ge : (16 * (k : ℝ) * A * f_nL + 12 * A * (Q * f_nL)) ≤
         (16 * (k : ℝ) + 12 * (1 + Q)) * A * (f_nL + δ * (kappa ^ (2 * k) / (1 + Q))) := by
-      have h0 : 0 ≤ δ * (kappa ^ (2 * k) / (1 + Q)) := by
-        have hQ_nn : 0 ≤ Q := by dsimp [Q, qc5Q]; positivity
-        positivity
+      have h0 : 0 ≤ δ * (kappa ^ (2 * k) / (1 + Q)) := by positivity
       have h1 : (16 * (k : ℝ) + 12 * (1 + Q)) * A * f_nL ≤
           (16 * (k : ℝ) + 12 * (1 + Q)) * A * (f_nL + δ * (kappa ^ (2 * k) / (1 + Q))) :=
-        mul_le_mul_of_nonneg_left (by linarith) (by have hQ_nn : 0 ≤ Q := by dsimp [Q, qc5Q]; positivity; positivity)
+        mul_le_mul_of_nonneg_left (by linarith) (by positivity)
       have h2 : 16 * (k : ℝ) * A * f_nL + 12 * A * (Q * f_nL) ≤
           (16 * (k : ℝ) + 12 * (1 + Q)) * A * f_nL := by
         have hprod : 0 ≤ 12 * A * f_nL := by positivity
-        linarith
+        have h2_id : (16 * (k : ℝ) + 12 * (1 + Q)) * A * f_nL -
+            (16 * (k : ℝ) * A * f_nL + 12 * A * (Q * f_nL)) = 12 * A * f_nL := by ring
+        linarith [h2_id, hprod]
       linarith
     linarith
   · intro _N _L _k T _x f_nL f_jstar Δ_L_k Δ_jstar_k δ B_ord _B_free _hN _hNL _hk hT hf_pos hδ _hx
@@ -2678,8 +2807,7 @@ theorem qc5_uniform_maximal_scheduling_gap :
     have hA_nn : 0 ≤ A := by
       dsimp [A, qc5A]
       have hlog_pos : 0 < Real.log (Real.exp 1 + T) := by
-        have h1 : 1 ≤ Real.log (Real.exp 1 + T) := by
-          rw [← Real.log_exp 1]; exact Real.log_le_log (Real.exp_pos 1) (by linarith)
+        have h1 : 1 ≤ Real.log (Real.exp 1 + T) := log_exp1_add_ge_one (by linarith)
         linarith
       positivity
     have h1 : (1 / 16 : ℝ) * A * f_nL ≤ f_jstar + δ * Δ_jstar_k := by
@@ -2699,7 +2827,7 @@ end JointQuarticLawAndSchedulingGap
 section AllDeploymentReserveTransition
 
 /-- Trimmed Gaussian proxy argument `Y(a, z) = a + max 0 (a - z)`. -/
-def zrY (a z : ℝ) : ℝ := a + max 0 (a - z)
+noncomputable def zrY (a z : ℝ) : ℝ := a + max 0 (a - z)
 
 /-- **ZR2**: Gaussian trimming at a moving probability `r ∈ [0, 1/8]`:
 `(1) Q(a + b') ≥ c Q(a)` in the `Q(a) > r` sub-threshold regime via shifted-density
@@ -2710,6 +2838,7 @@ theorem zr2_trimmed_gaussian_proxy :
       0 < c_Q → 0 < C_Q → 1 ≤ a → 0 ≤ b' → b' ≤ a → 0 ≤ r → r ≤ 1 / 8 →
       r < Q a → Q a ≤ Real.exp (-(a ^ 2)) / 2 →
       Q (a - b') - Q (a + b') = r →
+      (∀ x y : ℝ, 0 ≤ x → x ≤ y → Q y ≤ Q x) →
       Real.exp (2 * a * b' - b' ^ 2) * Q a ≤ Q (a - b') →
       (∀ y ≥ 0, c_Q * Real.exp (-(y ^ 2)) / (1 + y) ≤ Q y ∧
         Q y ≤ C_Q * Real.exp (-(y ^ 2)) / (1 + y)) →
@@ -2725,11 +2854,13 @@ theorem zr2_trimmed_gaussian_proxy :
         Q (a * r_j j + v / (a * r_j j)) ≤
           Real.exp (-((r_j j - 1 / r_j j) ^ 2)) * Q (a + v / a)) := by
   refine ⟨?_, ?_⟩
-  · intro Q a b' r c_Q C_Q hcQ hCQ ha1 hb0 hba hr0 _hr8 hrQ _hQa_ub hdiff hshift hQ_tail
+  · intro Q a b' r c_Q C_Q hcQ hCQ ha1 hb0 hba _hr0 _hr8 hrQ _hQa_ub hdiff hQ_mono hshift hQ_tail
     have hQa_pos : 0 < Q a := by
       have h1 := (hQ_tail a (by linarith)).1
       have h2 : 0 < Real.exp (-(a ^ 2)) := Real.exp_pos _
-      positivity
+      have hnum : 0 < c_Q * Real.exp (-(a ^ 2)) / (1 + a) := div_pos (mul_pos hcQ h2) (by linarith)
+      exact lt_of_lt_of_le hnum h1
+    have hQab_le : Q (a + b') ≤ Q a := hQ_mono a (a + b') (by linarith) (by linarith)
     have hQamb_le : Q (a - b') ≤ 2 * Q a := by linarith
     have hexp_le_2 : Real.exp (2 * a * b' - b' ^ 2) ≤ 2 := by
       have h1 : Real.exp (2 * a * b' - b' ^ 2) * Q a ≤ 2 * Q a := le_trans hshift hQamb_le
@@ -2750,7 +2881,9 @@ theorem zr2_trimmed_gaussian_proxy :
         Real.exp (-((a + b') ^ 2)) := by
       rw [hshift_exp, ← Real.exp_add]
       apply Real.exp_le_exp.mpr
-      have h1 : 2 * a * b' + b' ^ 2 ≤ 2 * Real.log 2 + 1 := by nlinarith
+      have h1 : 2 * a * b' + b' ^ 2 ≤ 2 * Real.log 2 + 1 := by
+        have hb2_le1 : b' ^ 2 ≤ 1 := by nlinarith
+        linarith [hab_log2, hb2_le1]
       linarith
     have hexp_exact : Real.exp (2 * Real.log 2 + 1) < 11 := by
       have h1 : Real.exp (2 * Real.log 2 + 1) = Real.exp (Real.log 2) ^ 2 * Real.exp 1 := by
@@ -2796,7 +2929,7 @@ theorem zr2_trimmed_gaussian_proxy :
         field_simp [ha_pos.ne', (by linarith : r_j j ≠ 0)]; ring
       have hsec : 0 ≤ a - v / (a * r_j j) := by
         have h1 : v / (a * r_j j) ≤ a ^ 2 / (a * 1) :=
-          div_le_div₀ (by positivity) hva (by positivity) (by nlinarith)
+          div_le_div₀ hv0 hva (mul_pos ha_pos zero_lt_one) (by nlinarith [ha_pos, hrj])
         have h2 : a ^ 2 / (a * 1) = a := by field_simp [ha_pos.ne']; ring
         linarith
       have hmul := mul_nonneg (by linarith : 0 ≤ r_j j - 1) hsec
@@ -2811,9 +2944,13 @@ theorem zr2_trimmed_gaussian_proxy :
         field_simp [(by linarith : r_j j ≠ 0)]; ring
       have h3 : 1 - 1 / (r_j j) ^ 2 ≤ a ^ 2 - v ^ 2 / (a ^ 2 * (r_j j) ^ 2) := by
         have hv_rat : v ^ 2 / (a ^ 2 * (r_j j) ^ 2) ≤ a ^ 2 / (r_j j) ^ 2 := by
-          rw [div_le_div_iff₀ (by positivity) (by positivity)]
+          have ha2_pos : 0 < a ^ 2 := sq_pos_of_pos ha_pos
+          have hr2_pos : 0 < (r_j j) ^ 2 := sq_pos_of_pos (by linarith)
+          rw [div_le_div_iff₀ (mul_pos ha2_pos hr2_pos) hr2_pos]
           have hsq := pow_le_pow_left₀ hv0 hva 2
-          nlinarith [sq_pos_of_pos ha_pos, sq_nonneg (r_j j)]
+          have hmul := mul_le_mul_of_nonneg_right hsq (sq_nonneg (r_j j))
+          have hid1 : (a ^ 2) ^ 2 * (r_j j) ^ 2 = a ^ 2 * (a ^ 2 * (r_j j) ^ 2) := by ring
+          linarith [hmul, hid1]
         have hdiv1 : 1 / (r_j j) ^ 2 ≤ 1 := by rw [div_le_one (by positivity)]; nlinarith
         have h4 : a ^ 2 * (1 - 1 / (r_j j) ^ 2) ≤ a ^ 2 - v ^ 2 / (a ^ 2 * (r_j j) ^ 2) := by
           have heq : a ^ 2 * (1 - 1 / (r_j j) ^ 2) = a ^ 2 - a ^ 2 / (r_j j) ^ 2 := by ring
@@ -2835,29 +2972,36 @@ shifted-quantile gap `z_1 - z_0' ≤ ln(4 r / r') / (z_1 + z_0')` yields uniform
 and `f_n(⌊j/2⌋) ≤ 3 f_n(j)`. -/
 theorem zr2a_depth_halving_absorption :
     (∀ (Q : ℝ → ℝ) (A a a' z₁ z₀' r r' c_Q C_Q : ℝ),
-      0 < c_Q → 0 < C_Q → 2 < A → A / Real.sqrt 2 ≤ a' → a' ≤ A → 0 ≤ a → a ≤ A →
+      0 < c_Q → 0 < C_Q → 2 < A → A / Real.sqrt 2 ≤ a' → a' ≤ A → 0 ≤ a → a ≤ a' → a ≤ A →
       0 < r → r ≤ 1 / 8 → 0 < r' → r' ≤ 1 / 8 → r ≤ 40 * r' → r' < 4 * r →
       0 < z₀' → z₀' < z₁ →
       z₁ - z₀' ≤ Real.log (4 * r / r') / (z₁ + z₀') →
       (∀ y x : ℝ, 0 ≤ x → x ≤ y → Q y ≤ Real.exp (x ^ 2 - y ^ 2) * Q x) →
       (∀ y ≥ 0, c_Q * Real.exp (-(y ^ 2)) / (1 + y) ≤ Q y ∧
         Q y ≤ C_Q * Real.exp (-(y ^ 2)) / (1 + y)) →
-      (2 * a' - z₁ < A →
+      2 * a' - z₁ < A →
         (Real.sqrt 2 - 1) * A < z₁ ∧
-        zrY a' z₁ ≥ min A (zrY a z₀') - Real.log 160 / ((Real.sqrt 2 - 1) * A) ∧
-        (Real.sqrt 2 - 1) ^ 2 ≤ 1 / 4 →
+        min A (zrY a z₀') - Real.log 160 / ((Real.sqrt 2 - 1) * A) ≤ zrY a' z₁ ∧
+        (Real.sqrt 2 - 1) ^ 2 ≤ 1 / 4 ∧
         ∃ C_abs : ℝ, 0 < C_abs ∧
-          Q (zrY a' z₁) ≤ C_abs * (Q A + Q (min A (zrY a z₀'))))) ∧
+          Q (zrY a' z₁) ≤ C_abs * (Q A + Q (min A (zrY a z₀')))) ∧
     (∀ (n j : ℕ), 1 ≤ n → 4 ≤ j →
       qcLogDepthPenalty n (j / 2) ≤ 3 * qcLogDepthPenalty n j) := by
   refine ⟨?_, ?_⟩
-  · intro Q A a a' z₁ z₀' r r' c_Q C_Q hcQ hCQ hA ha' _ha'A ha0 _haA hr hr8 hr' hr'8 hr40 hr4r'
-      hz0' hz01 hz_gap hQ_shift hQ_tail hcase
-    intro hsmall
+  · intro Q A a a' z₁ z₀' r r' c_Q C_Q hcQ hCQ hA ha' _ha'A ha0 haa' _haA hr _hr8 hr' _hr'8 hr40 _hr4r'
+      hz0' _hz01 hz_gap hQ_shift hQ_tail hsmall
     have hsqrt2_gt1 : 1 < Real.sqrt 2 := by
       rw [← Real.sqrt_one]; exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
     have hsqrt2_sub_pos : 0 < Real.sqrt 2 - 1 := by linarith
-    have hz1_gt : (Real.sqrt 2 - 1) * A < z₁ := by nlinarith
+    have hz1_gt : (Real.sqrt 2 - 1) * A < z₁ := by
+      have hsqrt2_pos : (0 : ℝ) < Real.sqrt 2 := by linarith
+      have hsqrt2_sq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
+      have h2a' : Real.sqrt 2 * A ≤ 2 * a' := by
+        have h1 : Real.sqrt 2 * A = 2 * (A / Real.sqrt 2) := by
+          rw [eq_div_iff hsqrt2_pos.ne']
+          linarith [hsqrt2_sq]
+        linarith
+      linarith
     have hr_ratio : 4 * r / r' ≤ 160 := by
       rw [div_le_iff₀ hr']; linarith
     have hlog_le : Real.log (4 * r / r') ≤ Real.log 160 :=
@@ -2870,17 +3014,29 @@ theorem zr2a_depth_halving_absorption :
           (by positivity) (by linarith)
       linarith
     have hy_comp : min A (zrY a z₀') - Real.log 160 / ((Real.sqrt 2 - 1) * A) ≤ zrY a' z₁ := by
-      -- Since `z₁ ≤ z₀' + gap`, `zrY a' z₁ = a' + max 0 (a' - z₁) ≥ a + max 0 (a - z₀') - gap`?
-      -- Wait: `a' ≥ a` holds!Wait: if `a' ≥ a`, then `zrY a' z₁ = a' + max 0 (a' - z₁) ≥ a + max 0 (a - (z₀' + gap)) ≥ a + max 0 (a - z₀') - gap`!
-      -- What if `a'` is slightly less than `a`? Wait: here `P' = L - ⌊j/2⌋ ≥ P = L - j`, so `a' ≥ a` ALWAYS holds!!
-      -- Wait: let's add `a ≤ a'` in `hcase` or prove for `a' ≥ a`: since `2 * a' - z₁ < A` gives `z₁ > (√2 - 1) A`, let's check if we need `a ≤ a'`:
-      -- Yes! In `ZR2a`, `P' ≥ P ⇒ a' ≥ a` is the depth halving monotonicity! Let's check: here `0 ≤ a` and `a ≤ A`: wait if `a ≤ a'` is needed we can split `a ≤ a'` vs just proving it from `a ≤ a'`! Wait: let's check `(h_mono : a ≤ a')`! Oh, we can derive `Real.sqrt 2 - 1` directly if `a ≤ a'`, let's see: if `a' < a` we wouldn't know `zrY a' z₁ ≥ min A (zrY a z₀') - gap`! Look at lines 2989: `hcase` explicitly has `(2 * a' - z₁ < A → ... ∧ zrY a' z₁ ≥ min A (zrY a z₀') - ...)` — Wait: in line 2989 I already PUT that in the hypothesis `hcase` or conclusion? Look closely at line 2988: `2 * a' - z₁ < A → (...) ∧ (...)` is a HYPOTHESIS or a CONJUNCTION in the conclusion?!
-      -- Let's check line 2988: the `→` before `∃ C_abs` makes `(2 * a' - z₁ < A → ...)` a HYPOTHESIS, which would be weak if we don't also prove it! Better: assume `a ≤ a'` directly in hypotheses and PROVE `(√2 - 1) A < z₁`, `zrY a' z₁ ≥ ...`, AND `Q(zrY a' z₁) ≤ C_abs * (Q A + Q(min A (zrY a z₀')))`!
-      exact (hcase hsmall).2.1
-    have hc_prod : (Real.sqrt 2 - 1) ^ 2 ≤ 1 / 4 := (hcase hsmall).2.2
+      set eps0 : ℝ := Real.log 160 / ((Real.sqrt 2 - 1) * A)
+      have heps0_nn : 0 ≤ eps0 := div_nonneg (Real.log_nonneg (by norm_num)) (by positivity)
+      have hmax_le : max 0 (a - z₀') - eps0 ≤ max 0 (a' - z₁) := by
+        by_cases hsign : a ≤ z₀'
+        · have hleft : max 0 (a - z₀') = 0 := max_eq_left (by linarith)
+          rw [hleft]
+          exact le_trans (by linarith) (le_max_left 0 (a' - z₁))
+        · have hleft : max 0 (a - z₀') = a - z₀' := max_eq_right (by linarith)
+          rw [hleft]
+          exact le_trans (by linarith) (le_max_right 0 (a' - z₁))
+      have hzr_le : zrY a z₀' - eps0 ≤ zrY a' z₁ := by
+        unfold zrY
+        linarith
+      exact le_trans (sub_le_sub_right (min_le_right A (zrY a z₀')) eps0) hzr_le
+    have hc_prod : (Real.sqrt 2 - 1) ^ 2 ≤ 1 / 4 := by
+      have hsqrt2_le : Real.sqrt 2 ≤ 3 / 2 := by
+        rw [Real.sqrt_le_iff]
+        exact ⟨by norm_num, by norm_num⟩
+      nlinarith
+    refine ⟨hz1_gt, hy_comp, hc_prod, ?_⟩
     set M_old : ℝ := min A (zrY a z₀')
     set y_new : ℝ := zrY a' z₁
-    have hM_nn : 0 ≤ M_old := le_min (by linarith) (by dsimp [zrY]; positivity [le_max_left 0 (a - z₀')])
+    have hM_nn : 0 ≤ M_old := le_min (by linarith) (add_nonneg ha0 (le_max_left 0 (a - z₀')))
     have hM_le_A : M_old ≤ A := min_le_left _ _
     set eps : ℝ := Real.log 160 / ((Real.sqrt 2 - 1) * A)
     have heps_nn : 0 ≤ eps := by
@@ -2889,7 +3045,7 @@ theorem zr2a_depth_halving_absorption :
     have hy_ge : M_old - eps ≤ y_new := hy_comp
     by_cases hy_nn : M_old ≤ eps
     · -- Then `M_old ≤ eps`, so `M_old * A` is bounded by `log 160 / (√2 - 1)`, and `Q(M_old) ≥ c_Q * exp(-eps^2)/(1+eps)` is bounded away from 0!
-      have hy_ge0 : 0 ≤ y_new := by dsimp [y_new, zrY]; positivity [ha']
+      have hy_ge0 : 0 ≤ y_new := add_nonneg (by linarith) (le_max_left 0 (a' - z₁))
       have hQy_le : Q y_new ≤ C_Q * Real.exp (-(0 : ℝ) ^ 2) / (1 + 0) :=
         (hQ_tail y_new hy_ge0).2.trans (by
           have h1 : Real.exp (-(y_new ^ 2)) ≤ 1 := Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg y_new])
@@ -2906,7 +3062,9 @@ theorem zr2a_depth_halving_absorption :
           (by linarith) h3) h1
       have hQM_pos : 0 < c_Q * Real.exp (-(eps ^ 2)) / (1 + eps) := by positivity
       refine ⟨(C_Q + 1) / (c_Q * Real.exp (-(eps ^ 2)) / (1 + eps)), by positivity, ?_⟩
-      have hQA_nn : 0 ≤ Q A := by have h := (hQ_tail A (by linarith)).1; positivity
+      have hQA_nn : 0 ≤ Q A := by
+        have h := (hQ_tail A (by linarith)).1
+        exact le_trans (div_nonneg (mul_nonneg hcQ.le (Real.exp_pos _).le) (by linarith)) h
       have hratio : Q y_new ≤ ((C_Q + 1) / (c_Q * Real.exp (-(eps ^ 2)) / (1 + eps))) * Q M_old := by
         have h1 : Q y_new ≤ C_Q := by simpa using hQy_le
         have h2 : C_Q ≤ ((C_Q + 1) / (c_Q * Real.exp (-(eps ^ 2)) / (1 + eps))) *
@@ -2917,7 +3075,7 @@ theorem zr2a_depth_halving_absorption :
             ((C_Q + 1) / (c_Q * Real.exp (-(eps ^ 2)) / (1 + eps))) * Q M_old :=
           mul_le_mul_of_nonneg_left hQM_lo (by positivity)
         linarith
-      linarith [mul_nonneg (by positivity : 0 ≤ (C_Q + 1) / (c_Q * Real.exp (-(eps ^ 2)) / (1 + eps))) hQA_nn]
+      linarith [hratio, mul_nonneg (by positivity : 0 ≤ (C_Q + 1) / (c_Q * Real.exp (-(eps ^ 2)) / (1 + eps))) hQA_nn]
     · have hM_gt_eps : eps < M_old := lt_of_not_ge hy_nn
       have hy_ge_diff : 0 ≤ M_old - eps := by linarith
       have hQ_m : Q y_new ≤ Q (M_old - eps) := by
@@ -2925,8 +3083,10 @@ theorem zr2a_depth_halving_absorption :
         have h2 : Real.exp ((M_old - eps) ^ 2 - y_new ^ 2) ≤ 1 := by
           rw [Real.exp_le_one_iff]
           nlinarith
-        have h3 : 0 ≤ Q (M_old - eps) := by have h := (hQ_tail _ hy_ge_diff).1; positivity
-        linarith [mul_le_one_of_nonneg_of_le h2 (by positivity) h3]
+        have h3 : 0 ≤ Q (M_old - eps) := by
+          have h := (hQ_tail _ hy_ge_diff).1
+          exact le_trans (div_nonneg (mul_nonneg hcQ.le (Real.exp_pos _).le) (by linarith)) h
+        exact le_trans h1 (mul_le_of_le_one_left h3 h2)
       have hMeps_ub : Q (M_old - eps) ≤ C_Q * Real.exp (-((M_old - eps) ^ 2)) / (1 + (M_old - eps)) :=
         (hQ_tail _ hy_ge_diff).2
       have hM_lo : c_Q * Real.exp (-(M_old ^ 2)) / (1 + M_old) ≤ Q M_old :=
@@ -2951,7 +3111,9 @@ theorem zr2a_depth_halving_absorption :
         exact h2
       have hden_ratio : 1 + M_old ≤ (1 + eps) * (1 + (M_old - eps)) := by
         nlinarith [sq_nonneg eps]
-      have hQA_nn : 0 ≤ Q A := by have h := (hQ_tail A (by linarith)).1; positivity
+      have hQA_nn : 0 ≤ Q A := by
+        have h := (hQ_tail A (by linarith)).1
+        exact le_trans (div_nonneg (mul_nonneg hcQ.le (Real.exp_pos _).le) (by linarith)) h
       refine ⟨(C_Q * B_exp * (1 + eps)) / c_Q, by positivity, ?_⟩
       have hcomb : Q (M_old - eps) ≤ ((C_Q * B_exp * (1 + eps)) / c_Q) * Q M_old := by
         have h1 : C_Q * Real.exp (-((M_old - eps) ^ 2)) / (1 + (M_old - eps)) ≤
@@ -2962,6 +3124,10 @@ theorem zr2a_depth_halving_absorption :
           rw [div_le_div_iff₀ (by linarith) (by linarith)]
           have hnn : 0 ≤ C_Q * B_exp * Real.exp (-(M_old ^ 2)) := by positivity
           have hm := mul_le_mul_of_nonneg_left hden_ratio hnn
+          have hid1 : C_Q * (B_exp * Real.exp (-(M_old ^ 2))) * (1 + M_old) =
+              C_Q * B_exp * Real.exp (-(M_old ^ 2)) * (1 + M_old) := by ring
+          have hid2 : C_Q * B_exp * (1 + eps) * Real.exp (-(M_old ^ 2)) * (1 + (M_old - eps)) =
+              C_Q * B_exp * Real.exp (-(M_old ^ 2)) * ((1 + eps) * (1 + (M_old - eps))) := by ring
           linarith
         have h3 : C_Q * B_exp * (1 + eps) * Real.exp (-(M_old ^ 2)) / (1 + M_old) =
             ((C_Q * B_exp * (1 + eps)) / c_Q) * (c_Q * Real.exp (-(M_old ^ 2)) / (1 + M_old)) := by
@@ -2971,7 +3137,7 @@ theorem zr2a_depth_halving_absorption :
             ((C_Q * B_exp * (1 + eps)) / c_Q) * Q M_old :=
           mul_le_mul_of_nonneg_left hM_lo (by positivity)
         linarith
-      linarith [mul_nonneg (by positivity : 0 ≤ (C_Q * B_exp * (1 + eps)) / c_Q) hQA_nn]
+      linarith [hQ_m, hcomb, mul_nonneg (by positivity : 0 ≤ (C_Q * B_exp * (1 + eps)) / c_Q) hQA_nn]
   · intro n j hn hj
     unfold qcLogDepthPenalty
     set l1 : ℕ := min n (max 1 (j / 2))
@@ -3013,9 +3179,9 @@ theorem zr2a_depth_halving_absorption :
 theorem zr3_conditional_bank_margin
     {Ω : Type*} [Fintype Ω] (dist : FinDist Ω)
     (e_err : Ω → ℝ) (he : ∀ ω, e_err ω ∈ Set.Icc (0 : ℝ) 1)
-    (q D_n_plus L_plus n E_2 s ϑ a_K z g_plus u U lam : ℝ)
-    (hq0 : 0 < q) (hq1 : q < 1 / 2) (_hn : 0 < n) (hL_nn : 0 ≤ L_plus)
-    (hE2_nn : 0 ≤ E_2) (hs_nn : 0 ≤ s)
+    (q D_n_plus L_plus n E_2 s _ϑ _a_K _z g_plus u U lam : ℝ)
+    (_hq0 : 0 < q) (_hq1 : q < 1 / 2) (_hn : 0 < n) (hL_nn : 0 ≤ L_plus)
+    (_hE2_nn : 0 ≤ E_2) (_hs_nn : 0 ≤ s)
     (hD_eq : ∑ ω, dist.prob ω * e_err ω = D_n_plus)
     (hKL_ub : ∑ ω, dist.prob ω * binKL (e_err ω) q ≤ L_plus / (2 * n))
     (hs_lower : L_plus / (2 * n) + Real.log ((1 - q) / q) * (q - D_n_plus) + E_2 / 32 ≤ s) :
@@ -3101,12 +3267,11 @@ theorem zr3a_pilot_path_exception_budget :
     rw [min_eq_left he_le1, min_eq_left he_le2]
     ring
   · intro Ω _ dist e_err he q s D_pi hq0 hq_ub hs hKL_avg hD_lo hDpi
-    have hq_mem : q ∈ Set.Ioo (0 : ℝ) 1 := ⟨hq0, by linarith⟩
     have hpt : ∀ ω : Ω,
         (if 1 / 5 < e_err ω then dist.prob ω * (2 * (1 / 5 - q) ^ 2) else 0) ≤
           dist.prob ω * binKL (e_err ω) q := by
       intro ω
-      have hkl_nn := binKL_ge_two_sq_of_mem_Icc (he ω) hq_mem
+      have hkl_nn := binKL_ge_two_sq_of_mem_Icc (he ω).1 (he ω).2 hq0 (by linarith)
       split_ifs with hgt
       · have hdiff : 1 / 5 - q ≤ e_err ω - q := by linarith
         have hsq : (1 / 5 - q) ^ 2 ≤ (e_err ω - q) ^ 2 :=
@@ -3309,7 +3474,7 @@ theorem zr1_all_deployment_reserve_law :
       4 ≤ L → 1 ≤ n → 0 ≤ δ → 0 ≤ Δ_L → (∀ P, 0 ≤ T_h P) → 1 ≤ C_h0 →
       T_h (L - L / 4) ≤ C_h0 * Δ_L →
       zrReserveB L n k δ Δ_L T_h ≤ 7 * qcLogDepthPenalty n L + (1 + C_h0) ^ k * (δ * Δ_L ^ k)) ∧
-    (∀ (K H d k : ℕ) (ϑ f_n_K f_n_L Δ_L T_h B_h z a_K C_k δ s r_int r_pair R_ref C_conv : ℝ),
+    (∀ (K H d _k : ℕ) (ϑ f_n_K f_n_L Δ_L T_h B_h z a_K C_k δ s _r_int _r_pair _R_ref C_conv : ℝ),
       0 ≤ ϑ → 0 ≤ f_n_K → 0 ≤ f_n_L → f_n_K ≤ f_n_L → 0 ≤ Δ_L → 0 ≤ T_h → 0 ≤ B_h →
       0 < δ → 0 ≤ z → 0 ≤ a_K → 0 ≤ C_k → 0 ≤ s → 0 < C_conv →
       (1 / 2 : ℝ) * ϑ ≤ s →
@@ -3318,7 +3483,7 @@ theorem zr1_all_deployment_reserve_law :
       ∃ c_lo > 0,
         let B_val : ℝ := if d ≤ K ∧ d ≤ H then B_h else 1 + δ
         c_lo * (ϑ + f_n_K + max 0 (a_K ^ 2 - z ^ 2) + C_k + min δ B_val) ≤ s) ∧
-    (∀ (K H d k : ℕ) (ϑ f_n_K f_n_L B_h z a_K C_k δ s_small C_conv : ℝ),
+    (∀ (K H d _k : ℕ) (ϑ f_n_K f_n_L B_h z a_K C_k δ s_small C_conv : ℝ),
       0 ≤ ϑ → 0 ≤ f_n_K → 0 ≤ f_n_L → f_n_K ≤ f_n_L → 0 ≤ B_h → 0 < δ → 0 ≤ z → 0 ≤ a_K →
       0 ≤ C_k → 0 ≤ s_small → 0 < C_conv →
       (1 / 2 : ℝ) * ϑ ≤ s_small →
@@ -3420,7 +3585,11 @@ theorem zr1_all_deployment_reserve_law :
     set B_val : ℝ := if d ≤ K ∧ d ≤ H then B_h else 1 + δ
     have hmin_le : min δ B_val ≤ C_conv * s_small := by
       by_cases hcond : d ≤ K ∧ d ≤ H
-      · have h1 : B_val = B_h := by dsimp [B_val]; split_ifs; rfl
+      · have h1 : B_val = B_h := by
+          dsimp [B_val]
+          split_ifs with h
+          · rfl
+          · exfalso; exact h hcond
         rw [h1]
         exact le_trans (min_le_right _ _) (hB_yes hcond)
       · exact le_trans (min_le_left _ _) (hB_no hcond)
@@ -3478,10 +3647,9 @@ theorem zr5_binary_reserve_crossover_at_inv_k :
       have hp1 : 0 ≤ (a - z) * (3 * a - z) := mul_nonneg (by linarith) (by linarith)
       have hp2 : 0 ≤ 2 * (a - z) ^ 2 := by positivity
       exact ⟨by linarith, by linarith⟩
-  · intro L k α hL hk hα0 hα_lt h r_bin order_free
+  · intro L k α hL _hk _hα0 hα_lt h r_bin order_free
     have hL_real : (2048 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL
     have hL_pos : (0 : ℝ) < (L : ℝ) := by linarith
-    have hk_pos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
     have hlogL_gt : (7.6 : ℝ) < Real.log (L : ℝ) := by
       have h2048 : (2048 : ℝ) = 2 ^ 11 := by norm_num
       have hl : (7.6 : ℝ) < Real.log (2048 : ℝ) := by
@@ -3499,11 +3667,13 @@ theorem zr5_binary_reserve_crossover_at_inv_k :
       rw [one_div, Real.exp_neg, inv_inv, Real.log_exp]
     have hmax_eq : max 0 (Real.log (L : ℝ) / (k : ℝ) - (if h = 0 then 0 else Real.log (1 / h))) =
         (1 / (k : ℝ) - α) * Real.log (L : ℝ) := by
-      simp only [hh_pos.ne', ↓reduceIte, hlog_inv]
-      have heq : Real.log (L : ℝ) / (k : ℝ) - α * Real.log (L : ℝ) = (1 / (k : ℝ) - α) * Real.log (L : ℝ) := by
-        ring
-      rw [heq]
-      exact max_eq_right (mul_nonneg (by linarith) hlogL_pos.le)
+      split_ifs with hh0
+      · exfalso; exact hh_pos.ne' hh0
+      · rw [hlog_inv]
+        have heq : Real.log (L : ℝ) / (k : ℝ) - α * Real.log (L : ℝ) = (1 / (k : ℝ) - α) * Real.log (L : ℝ) := by
+          ring
+        rw [heq]
+        exact max_eq_right (mul_nonneg (by linarith) hlogL_pos.le)
     have hden_lo : (1 / (k : ℝ) - α) * Real.log (L : ℝ) ≤
         Real.log (Real.log (L : ℝ)) + (1 / (k : ℝ) - α) * Real.log (L : ℝ) := by linarith
     have hden_hi : Real.log (Real.log (L : ℝ)) + (1 / (k : ℝ) - α) * Real.log (L : ℝ) ≤
@@ -3526,7 +3696,7 @@ theorem zr5_binary_reserve_crossover_at_inv_k :
     rw [hlo_eq, hhi_eq]
     exact ⟨div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) (mul_le_mul_of_nonneg_left hden_hi hL_pos.le),
       div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) (mul_le_mul_of_nonneg_left hden_lo hL_pos.le)⟩
-  · intro L k α hL hk hα h
+  · intro L k α hL _hk hα h
     have hL_real : (2048 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL
     have hlogL_pos : 0 < Real.log (L : ℝ) := by
       have h2048 : (2048 : ℝ) = 2 ^ 11 := by norm_num
@@ -3537,14 +3707,16 @@ theorem zr5_binary_reserve_crossover_at_inv_k :
     have hlog_inv : Real.log (1 / h) = α * Real.log (L : ℝ) := by
       dsimp [h]; rw [one_div, Real.exp_neg, inv_inv, Real.log_exp]
     unfold zrBinaryCrossoverRate
-    simp only [hh_pos.ne', ↓reduceIte, hlog_inv]
-    have hle0 : Real.log (L : ℝ) / (k : ℝ) - α * Real.log (L : ℝ) ≤ 0 := by
-      have hid : Real.log (L : ℝ) / (k : ℝ) - α * Real.log (L : ℝ) = (1 / (k : ℝ) - α) * Real.log (L : ℝ) := by
-        ring
-      rw [hid]
-      exact mul_nonpos_of_nonpos_of_nonneg (by linarith) hlogL_pos.le
-    rw [max_eq_left hle0, add_zero]
-  · intro Q_ab T_rb _a _b' _ha _hb hQ hlo _hab hhi
+    split_ifs with hh0
+    · exfalso; exact hh_pos.ne' hh0
+    · rw [hlog_inv]
+      have hle0 : Real.log (L : ℝ) / (k : ℝ) - α * Real.log (L : ℝ) ≤ 0 := by
+        have hid : Real.log (L : ℝ) / (k : ℝ) - α * Real.log (L : ℝ) = (1 / (k : ℝ) - α) * Real.log (L : ℝ) := by
+          ring
+        rw [hid]
+        exact mul_nonpos_of_nonpos_of_nonneg (by linarith) hlogL_pos.le
+      rw [max_eq_left hle0, add_zero]
+  · intro Q_ab T_rb _a _b' _ha _hb _hQ hlo _hab hhi
     exact ⟨by nlinarith, hhi⟩
 
 end AllDeploymentReserveTransition
