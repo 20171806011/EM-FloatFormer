@@ -2731,7 +2731,7 @@ theorem s8_gaussian_normalized_bound_kernel :
         rcases eq_or_lt_of_le hs.1 with rfl | hs_pos
         · simp only [mul_zero, zero_mul, zero_div]
           rcases eq_or_ne k 0 with hk0 | hk0
-          · simp only [hk0, pow_zero, one_mul, Nat.factorial_zero, Nat.cast_one, div_one,
+          · simp only [hk0, pow_zero, Nat.factorial_zero, Nat.cast_one, div_one,
               neg_zero, Real.exp_zero, mul_one]
             exact div_nonneg hq.le (by linarith [show (2 : ℝ) ≤ (d : ℝ) by exact_mod_cast hd])
           · simp [zero_pow hk0]

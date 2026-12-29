@@ -7825,13 +7825,8 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
         rw [Fin.sum_univ_one]
         have hha_ne : ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) ≠ 0 :=
           Complex.ofReal_ne_zero.mpr (hha_pos _).ne'
-        have hpow3 : (h ^ (1 / 2 : ℝ)) ^ 3 / h ^ (1 / 2 : ℝ) = h := by
-          have hs : (h ^ (1 / 2 : ℝ)) ^ 2 = h := by
-            rw [← Real.sqrt_eq_rpow, Real.sq_sqrt hh0.le]
-          calc
-            (h ^ (1 / 2 : ℝ)) ^ 3 / h ^ (1 / 2 : ℝ) = (h ^ (1 / 2 : ℝ)) ^ 2 := by
-              rw [pow_succ, mul_div_cancel_right₀ _ (hha_pos _).ne']
-            _ = h := hs
+        have ha2 : ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) ^ 2 = (h : ℂ) := by
+          rw [← Complex.ofReal_pow, ← Real.sqrt_eq_rpow, Real.sq_sqrt hh0.le]
         have hval_diff : ∀ i₁ i₂ p₁ p₂ : Fin 2,
             Complex.normSq
               ((Yh.b4 0).val i₁ i₂ p₁ p₂ - ((sharpHalfFamily m).b4 0).val i₁ i₂ p₁ p₂) =
@@ -7862,20 +7857,11 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
                     (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) = 0 := by ring
                  rw [h2e, Complex.normSq_zero]
                  exact (ite_eq_right_iff.mpr (by intro hbad; omega)).symm)
-              | (have h3e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) *
-                    ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) -
-                    (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) * (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) *
-                    (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) /
-                    (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) = (h : ℂ) := by
-                    have h3r : ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) ^ 3 /
-                        ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) = (h : ℂ) := by
-                      norm_cast; exact hpow3
-                    calc
-                      _ = ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) ^ 3 / ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) := by
-                        field_simp [hha_ne]; ring
-                      _ = (h : ℂ) := h3r
-                 rw [h3e, Complex.normSq_ofReal]
-                 simp only [ite_true, sq])
+              | (rw [ite_true]
+                 rw [sq, ← Complex.normSq_ofReal h]
+                 congr 1
+                 rw [div_eq_iff (mul_ne_zero (by norm_num) hha_ne)]
+                 linear_combination 2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ha2)
               | (have h4e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) *
                     ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) -
                     (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) * (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) *

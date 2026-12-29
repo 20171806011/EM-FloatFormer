@@ -176,11 +176,12 @@ theorem i6_intertwiner_kernel_decomposition
       have e11 := congrFun (congrFun heq 1) 1
       unfold cMatMul U_f U_g cDiag2 cAdj at e00 e01 e10 e11
       rw [Fin.sum_univ_two, Fin.sum_univ_two] at e00 e01 e10 e11
-      rw [mat2C_00, mat2C_01, mat2C_10] at e00
-      rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11] at e01 e10
-      rw [mat2C_01, mat2C_10, mat2C_11] at e11
-      simp only [mul_zero, zero_mul, add_zero, zero_add] at e00 e01 e10 e11
-      simp only [map_neg, Complex.conj_conj] at e01 e11
+      simp only [mat2C_00, mat2C_01, mat2C_10, mul_zero, zero_mul, add_zero] at e00
+      simp only [mat2C_00, mat2C_01, mat2C_10, mat2C_11, mul_zero, zero_mul,
+        add_zero, zero_add, map_neg, Complex.conj_conj] at e01
+      simp only [mat2C_00, mat2C_01, mat2C_10, mat2C_11, mul_zero, zero_mul,
+        add_zero, zero_add] at e10
+      simp only [mat2C_01, mat2C_10, mat2C_11, mul_zero, zero_mul, zero_add, map_neg] at e11
       refine ⟨?_, ?_, ?_, ?_⟩
       · linear_combination e00
       · linear_combination -e11
@@ -1992,7 +1993,7 @@ theorem h5_centered_cumulant_plugin_error_bounds
 For any nonnegative filter tap norms `w : ℕ → ℝ` over a truncation `Fin L` and order `p ∈ ℕ`, if a
 lag tuple `(l₁,…,l_p)` has span `max_j l_j - min_j l_j > B`, then at least one `l_j > B`; hence
 the sum of `∏_j w(l_j)` over tuples with span `> B` is at most `p · h₀^{p-1} · h_{B+1}`. -/
-theorem h5_linear_filter_lag_tail_bound {L : ℕ} (p : ℕ) (hp : 0 < p) (B : ℕ) (w : ℕ → ℝ)
+theorem h5_linear_filter_lag_tail_bound {L : ℕ} (p : ℕ) (_hp : 0 < p) (B : ℕ) (w : ℕ → ℝ)
     (hw : ∀ l, 0 ≤ w l) :
     let h₀ := ∑ l : Fin L, w l.1
     let hTail := ∑ l : Fin L, if B < l.1 then w l.1 else 0
