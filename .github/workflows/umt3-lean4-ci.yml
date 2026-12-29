@@ -1,0 +1,70 @@
+name: UMT-3 Lean 4.36.0 Formalization CI
+
+on:
+  push:
+    branches:
+      - 'formalization/umt3-lean4-full'
+      - 'main'
+    paths:
+      - 'formalization/umt3_lean4/**'
+      - '.github/workflows/umt3-lean4-ci.yml'
+  pull_request:
+    paths:
+      - 'formalization/umt3_lean4/**'
+      - '.github/workflows/umt3-lean4-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-umt3-lean4:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: formalization/umt3_lean4
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Static Lean hygiene, LF, privacy & coverage audit
+        shell: python3 {0}
+        run: |
+          python3 scripts/audit_umt3_lean_coverage.py --mode auto
+
+      - name: Install elan and Lean v4.36.0
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+          "$HOME/.elan/bin/elan" show
+
+      - name: Cache Mathlib .lake artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            formalization/umt3_lean4/.lake
+          key: ${{ runner.os }}-umt3-lean-v4.36.0-${{ hashFiles('formalization/umt3_lean4/lean-toolchain', 'formalization/umt3_lean4/lakefile.toml', 'formalization/umt3_lean4/lake-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-umt3-lean-v4.36.0-
+
+      - name: Fetch Mathlib olean cache (with fallback)
+        shell: bash
+        run: |
+          if [ ! -f lake-manifest.json ]; then
+            lake update mathlib || true
+          fi
+          lake exe cache get || true
+
+      - name: Build UMT3 library
+        shell: bash
+        run: |
+          lake build UMT3
+
+      - name: Kernel axiom audit via lake env lean UMT3.lean
+        shell: bash
+        run: |
+          lake env lean UMT3.lean | tee lean_axiom_output.log
+          python3 scripts/audit_umt3_lean_coverage.py --mode auto --axiom-log lean_axiom_output.log
