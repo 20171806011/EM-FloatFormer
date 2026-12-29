@@ -1175,6 +1175,11 @@ lemma polyPowTrunc_ternary_sum (n : ℕ) :
         ∑ d ∈ Finset.range 81, ternaryWeightCount n d :=
     Finset.sum_congr rfl (fun d hd => polyPowTrunc_ternary_eq n d (Finset.mem_range.mp hd))
   rw [hsum_eq]
+  exact ternaryWeightCount_sum81_eq n
+
+private lemma ternaryWeightCount_sum81_eq (n : ℕ) :
+    (Finset.univ.filter (fun w : Fin n → Fin 3 => ∑ i : Fin n, (w i).1 ≤ 80)).card =
+      ∑ d ∈ Finset.range 81, ternaryWeightCount n d := by
   unfold ternaryWeightCount
   have hpart :
       Finset.univ.filter (fun w : Fin n → Fin 3 => ∑ i : Fin n, (w i).1 ≤ 80) =
@@ -1233,6 +1238,7 @@ private lemma ternary_kron_sum_mod (n B : ℕ) :
             (if 2 ≤ d then f (d - 2) else 0)) * B ^ d = _
           ring
         simp_rw [hterm, Finset.sum_add_distrib]
+        rfl
       have hT1 : (∑ d ∈ Finset.range 81, (if 1 ≤ d then f (d - 1) else 0) * B ^ d) +
           f 80 * B ^ 81 = B * S := by
         rw [Finset.sum_range_succ']
@@ -1241,7 +1247,7 @@ private lemma ternary_kron_sum_mod (n B : ℕ) :
         simp only [h0_false, ↓reduceIte, zero_mul, add_zero, h1_true, Nat.add_sub_cancel]
         have hcongr : (∑ d ∈ Finset.range 80, f d * B ^ (d + 1)) + f 80 * B ^ 81 =
             ∑ d ∈ Finset.range 81, f d * B ^ (d + 1) := by
-          rw [Finset.sum_range_succ]
+          conv_rhs => rw [Finset.sum_range_succ]
         rw [hcongr]
         dsimp [S]
         rw [Finset.mul_sum]
@@ -1283,7 +1289,8 @@ private lemma sum_ternary_mod_pred (n B : ℕ) (hB : 1 ≤ B) :
   have hB1 : B ≡ 1 [MOD (B - 1)] := by
     change B % (B - 1) = 1 % (B - 1)
     have hsub : B = 1 + 1 * (B - 1) := by omega
-    conv_lhs => rw [hsub, Nat.add_mul_mod_self_right]
+    conv_lhs => arg 1; rw [hsub]
+    rw [Nat.add_mul_mod_self_right]
   suffices hgen : ∀ k : ℕ,
       ∑ d ∈ Finset.range k, ternaryWeightCount n d * B ^ d ≡
         ∑ d ∈ Finset.range k, ternaryWeightCount n d [MOD (B - 1)] from hgen 81
@@ -1296,79 +1303,107 @@ private lemma sum_ternary_mod_pred (n B : ℕ) (hB : 1 ≤ B) :
     have hpow : B ^ k ≡ 1 [MOD (B - 1)] := by simpa using hB1.pow k
     simpa using (Nat.ModEq.refl (ternaryWeightCount n k)).mul hpow
 
-private lemma h81_mul_3_240_lt_B : 81 * 3 ^ 240 < 2 ^ 392 := by decide
+private def kronB : ℕ := 16 ^ 98
 
-private lemma h3_240_lt_B_sub_1 : 3 ^ 240 < 2 ^ 392 - 1 := by decide
+private def kronM : ℕ := kronB ^ 81
+
+private def kronPowMod : ℕ → ℕ → ℕ → ℕ → ℕ
+  | 0, acc, _, _ => acc % kronM
+  | fuel + 1, acc, a, n =>
+    if n = 0 then acc % kronM
+    else kronPowMod fuel (if n % 2 = 1 then (acc * a) % kronM else acc % kronM)
+      ((a * a) % kronM) (n / 2)
+
+private lemma kronPowMod_spec : ∀ (fuel acc a n : ℕ), n < 2 ^ fuel →
+    kronPowMod fuel acc a n = (acc * a ^ n) % kronM
+  | 0, acc, a, n, hn => by
+    have hn0 : n = 0 := by simpa using hn
+    subst hn0; simp [kronPowMod]
+  | fuel + 1, acc, a, n, hn => by
+    by_cases hn0 : n = 0
+    · subst hn0; simp [kronPowMod]
+    · have hn_half : n / 2 < 2 ^ fuel := by
+        have : 2 ^ (fuel + 1) = 2 * 2 ^ fuel := by rw [pow_succ']
+        omega
+      have ih := kronPowMod_spec fuel
+        (if n % 2 = 1 then (acc * a) % kronM else acc % kronM) ((a * a) % kronM) (n / 2)
+        hn_half
+      rw [kronPowMod]
+      simp only [hn0, ↓reduceIte]
+      rw [ih]
+      have hsq : (a * a) % kronM ≡ a ^ 2 [MOD kronM] := by
+        change ((a * a) % kronM) % kronM = a ^ 2 % kronM
+        rw [Nat.mod_mod, sq]
+      have hpow := hsq.pow (n / 2)
+      rcases Nat.mod_two_eq_zero_or_one n with hm | hm
+      · simp only [hm, zero_ne_one, ↓reduceIte]
+        have hn_eq : n = 2 * (n / 2) := by omega
+        have hacc : acc % kronM ≡ acc [MOD kronM] := Nat.mod_modEq acc kronM
+        have hmul := hacc.mul hpow
+        change (acc % kronM * ((a * a) % kronM) ^ (n / 2)) % kronM = (acc * a ^ n) % kronM
+        conv_rhs => rw [hn_eq, pow_mul]
+        exact hmul
+      · simp only [hm, ↓reduceIte]
+        have hn_eq : n = 1 + 2 * (n / 2) := by omega
+        have hacc : (acc * a) % kronM ≡ acc * a [MOD kronM] := Nat.mod_modEq (acc * a) kronM
+        have hmul := hacc.mul hpow
+        change ((acc * a) % kronM * ((a * a) % kronM) ^ (n / 2)) % kronM =
+          (acc * a ^ n) % kronM
+        conv_rhs => rw [hn_eq, pow_add, pow_one, pow_mul, ← mul_assoc]
+        exact hmul
+
+private lemma h81_mul_3_240_lt_B : 81 * 3 ^ 240 < kronB := by
+  unfold kronB; decide
+
+private lemma h3_240_lt_B_sub_1 : 3 ^ 240 < kronB - 1 := by
+  unfold kronB; decide
 
 private lemma kron81_eq_sum_ternary_240 :
-    ((1 + 2 ^ 392 + (2 ^ 392) ^ 2) ^ 240 % (2 ^ 392) ^ 81) % (2 ^ 392 - 1) =
+    (kronPowMod 9 1 (1 + kronB + kronB ^ 2) 240) % (kronB - 1) =
       (polyPowTrunc 81 [1, 1, 1] 240).sum := by
-  let B : ℕ := 2 ^ 392
-  have hB_ge1 : 1 ≤ B := Nat.one_le_pow _ _ (by decide)
-  have hsum_lt_pow : ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d * B ^ d < B ^ 81 := by
+  have hpow_mod :
+      kronPowMod 9 1 (1 + kronB + kronB ^ 2) 240 =
+        (1 + kronB + kronB ^ 2) ^ 240 % kronM := by
+    rw [kronPowMod_spec 9 1 (1 + kronB + kronB ^ 2) 240 (by decide), one_mul]
+  rw [hpow_mod]
+  change ((1 + kronB + kronB ^ 2) ^ 240 % kronB ^ 81) % (kronB - 1) = _
+  have hB_ge1 : 1 ≤ kronB := by
+    unfold kronB
+    exact Nat.one_le_pow _ _ (by decide)
+  have hsum_lt_pow :
+      ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d * kronB ^ d < kronB ^ 81 := by
     have hterm : ∀ d ∈ Finset.range 81,
-        ternaryWeightCount 240 d * B ^ d ≤ 3 ^ 240 * B ^ 80 := fun d hd => by
+        ternaryWeightCount 240 d * kronB ^ d ≤ 3 ^ 240 * kronB ^ 80 := fun d hd => by
       have hd80 : d ≤ 80 := Nat.le_of_lt_succ (Finset.mem_range.mp hd)
       exact Nat.mul_le_mul (ternaryWeightCount_le_pow 240 d)
-        (Nat.pow_le_pow_right (by positivity) hd80)
-    have hsum_le : ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d * B ^ d ≤
-        81 * (3 ^ 240 * B ^ 80) := by
+        (Nat.pow_le_pow_right hB_ge1 hd80)
+    have hsum_le : ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d * kronB ^ d ≤
+        81 * (3 ^ 240 * kronB ^ 80) := by
       simpa [Finset.card_range, smul_eq_mul] using
         Finset.sum_le_card_nsmul (Finset.range 81) _ _ hterm
-    have hlt : 81 * (3 ^ 240 * B ^ 80) < B ^ 81 := by
-      calc 81 * (3 ^ 240 * B ^ 80) = (81 * 3 ^ 240) * B ^ 80 := by ring
-        _ < B * B ^ 80 :=
-            Nat.mul_lt_mul_of_pos_right h81_mul_3_240_lt_B (Nat.pow_pos (by positivity))
-        _ = B ^ 81 := by rw [← pow_succ']
+    have hlt : 81 * (3 ^ 240 * kronB ^ 80) < kronB ^ 81 := by
+      calc 81 * (3 ^ 240 * kronB ^ 80) = (81 * 3 ^ 240) * kronB ^ 80 := by ring
+        _ < kronB * kronB ^ 80 :=
+            Nat.mul_lt_mul_of_pos_right h81_mul_3_240_lt_B (Nat.pow_pos hB_ge1)
+        _ = kronB ^ 81 := by rw [← pow_succ']
     exact lt_of_le_of_lt hsum_le hlt
   have hmod81 :
-      (1 + B + B ^ 2) ^ 240 % B ^ 81 =
-        ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d * B ^ d := by
-    have hcong := (ternary_kron_sum_mod 240 B).symm
-    change (1 + B + B ^ 2) ^ 240 % B ^ 81 = _ % B ^ 81 at hcong
+      (1 + kronB + kronB ^ 2) ^ 240 % kronB ^ 81 =
+        ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d * kronB ^ d := by
+    have hcong := (ternary_kron_sum_mod 240 kronB).symm
+    change (1 + kronB + kronB ^ 2) ^ 240 % kronB ^ 81 = _ % kronB ^ 81 at hcong
     rwa [Nat.mod_eq_of_lt hsum_lt_pow] at hcong
-  have hsum_lt_B1 : ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d < B - 1 := by
-    have hcard : (Finset.univ.filter (fun w : Fin 240 → Fin 3 =>
-        ∑ i : Fin 240, (w i).1 ≤ 80)).card = ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d := by
-      rw [← polyPowTrunc_ternary_sum 240]
-      have hpart : Finset.univ.filter (fun w : Fin 240 → Fin 3 => ∑ i : Fin 240, (w i).1 ≤ 80) =
-          Finset.biUnion (Finset.range 81) (fun d =>
-            Finset.univ.filter (fun w : Fin 240 → Fin 3 => ∑ i : Fin 240, (w i).1 = d)) := by
-        ext w
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_biUnion,
-          Finset.mem_range]
-        exact ⟨fun h => ⟨_, Nat.lt_succ_of_le h, rfl⟩, fun ⟨d, hd, hs⟩ => by omega⟩
-      rw [hpart, Finset.card_biUnion]
-      · rfl
-      · intro d1 _ d2 _ hne
-        rw [Function.onFun, Finset.disjoint_left]
-        intro w h1 h2
-        simp only [Finset.mem_filter] at h1 h2
-        exact hne (h1.2.symm.trans h2.2)
+  have hsum_lt_B1 : ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d < kronB - 1 := by
     have hle : ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d ≤ 3 ^ 240 := by
-      rw [← hcard]
+      rw [← ternaryWeightCount_sum81_eq 240]
       exact le_trans (Finset.card_filter_le _ _) (by simp [Fintype.card_fin])
     exact lt_of_le_of_lt hle h3_240_lt_B_sub_1
-  have hmodB1 := sum_ternary_mod_pred 240 B hB_ge1
-  change _ % (B - 1) = _ % (B - 1) at hmodB1
+  have hmodB1 := sum_ternary_mod_pred 240 kronB hB_ge1
+  change _ % (kronB - 1) = _ % (kronB - 1) at hmodB1
   rw [← hmod81, Nat.mod_eq_of_lt hsum_lt_B1] at hmodB1
   have hsum_poly : (polyPowTrunc 81 [1, 1, 1] 240).sum =
-      ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d := by
-    rw [polyPowTrunc_ternary_sum 240]
-    have hpart : Finset.univ.filter (fun w : Fin 240 → Fin 3 => ∑ i : Fin 240, (w i).1 ≤ 80) =
-        Finset.biUnion (Finset.range 81) (fun d =>
-          Finset.univ.filter (fun w : Fin 240 → Fin 3 => ∑ i : Fin 240, (w i).1 = d)) := by
-      ext w
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_biUnion,
-        Finset.mem_range]
-      exact ⟨fun h => ⟨_, Nat.lt_succ_of_le h, rfl⟩, fun ⟨d, hd, hs⟩ => by omega⟩
-    rw [hpart, Finset.card_biUnion]
-    · rfl
-    · intro d1 _ d2 _ hne
-      rw [Function.onFun, Finset.disjoint_left]
-      intro w h1 h2
-      simp only [Finset.mem_filter] at h1 h2
-      exact hne (h1.2.symm.trans h2.2)
+      ∑ d ∈ Finset.range 81, ternaryWeightCount 240 d :=
+    (polyPowTrunc_ternary_sum 240).trans (ternaryWeightCount_sum81_eq 240)
   exact hmodB1.trans hsum_poly.symm
 
 end Helpers
@@ -4846,7 +4881,7 @@ private lemma block_single_type_cover (T : LossTable) (b : ℕ+) {D : ℚ} (hD :
                     ∑ y : Y0, ((f y : ℝ) * y.1 u + (if y ∈ S then y.1 u else 0)) := by
                   refine Finset.sum_congr rfl (fun y _ => ?_)
                   dsimp [nRow]
-                  by_cases hy : y ∈ S <;> simp [hy] <;> ring
+                  (by_cases hy : y ∈ S <;> simp [hy]); ring
                 rw [h1, Finset.sum_add_distrib, ← Finset.sum_filter]
                 congr 1; congr 1; ext y; simp
           _ ≤ ∑ y : Y0, (f y : ℝ) * y.1 u + ∑ y : Y0, rem y * y.1 u := by linarith
@@ -5094,7 +5129,9 @@ private lemma block_single_type_cover (T : LossTable) (b : ℕ+) {D : ℚ} (hD :
           Finset.sum_congr rfl (fun y _ => by simp [W_N, hcu])
         rw [h1, hπ_sum]
       · have hcu_pos : (0 : ℝ) < (c u : ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hcu)
-        refine ⟨fun y => by simp [W_N, hcu]; positivity, ?_⟩
+        refine ⟨fun y => ?_, ?_⟩
+        · simp only [W_N, hcu, ↓reduceIte]
+          exact div_nonneg (Nat.cast_nonneg _) hcu_pos.le
         have h1 : ∑ y : Y0, W_N u y = (∑ y : Y0, (N u y : ℝ)) * (c u : ℝ)⁻¹ := by
           calc ∑ y : Y0, W_N u y = ∑ y : Y0, (N u y : ℝ) * (c u : ℝ)⁻¹ :=
                 Finset.sum_congr rfl (fun _ _ => by simp [W_N, hcu, div_eq_mul_inv])
@@ -5857,7 +5894,7 @@ private lemma block_type_card_sum_fin {ι : Type*} [Fintype ι] (K : ι → ℕ)
   exact Finset.sum_congr rfl (fun c _ => by rw [Fintype.card_fin])
 
 private lemma block_type_single_term_ub (T : LossTable) (b : ℕ+) {D : ℚ} (hD : 0 < D)
-    {ε C_pi : ℝ} (hε : 0 < ε) (hC_pi_nn : 0 ≤ C_pi)
+    {ε C_pi : ℝ} (hε : 0 < ε) (_hC_pi_nn : 0 ≤ C_pi)
     {mU mY k : ℕ} (hk_err1 : (mU * mY : ℝ) * (3 / Real.log 2) / Real.sqrt (k : ℝ) +
       (mU * mY : ℝ) * C_pi / (k : ℝ) ≤ ε * (b.1 : ℝ) / 4)
     {Kc_val : ℝ}
@@ -5966,7 +6003,8 @@ private lemma block_type_agg_bound (T : LossTable) (b : ℕ+) {D : ℚ} (hD : 0 
     have h1 : log2 ((k + 1 : ℝ) ^ (mU + mU * mY) *
         (1 + (k : ℝ) * (b.1 : ℝ) * Real.log (T.X : ℝ) + 1) + 1) ≤
         ((k : ℝ) * (b.1 : ℝ)) * (ε / 2) := by
-      rw [← div_le_iff₀ (by positivity)]
+      have hkbR : (0 : ℝ) < (k : ℝ) * (b.1 : ℝ) := by positivity
+      have hk_err2' := (div_le_iff₀ hkbR).mp hk_err2
       linarith
     rwa [hkb_eq]
   linarith
@@ -6160,8 +6198,7 @@ theorem block_type_covering_bound (T : LossTable) (b : ℕ+) {D : ℚ} (hD : 0 <
       div_le_div_of_nonneg_right (log2_le_log2 (by exact_mod_cast K_L_ge_one T kb D hD.le)
         (by exact_mod_cast hKL_le)) (Nat.cast_nonneg _)
     subst hb1
-    have hb1_coe : ((1 : ℕ+) : ℝ) = 1 := by norm_num
-    rw [hb1_coe, div_one] at hlogK_bound
+    simp only [PNat.one_coe, Nat.cast_one, div_one] at hlogK_bound
     linarith
 
 theorem R_J_le_R_b_div (T : LossTable) (b : ℕ+) {D : ℚ} (hD : 0 < D) :
@@ -6845,9 +6882,8 @@ theorem conflict_graph_tensor_ineq {n : ℕ} (edge : Fin n → Fin n → Bool)
           · rw [mul_one]
             have hAi : a i ≤ A y := by
               have := hA i y
-              split_ifs at this
-              · contradiction
-              · simpa only [mul_one] using this
+              simp only [he, ↓reduceIte, mul_one] at this
+              exact this
             refine max_le ?_ hAi
             calc M_a * T⁻¹ ≤ M_a * 1 := mul_le_mul_of_nonneg_left
                   (by rw [inv_le_one_iff₀]; exact Or.inr hT) hMa_pos.le
@@ -8625,14 +8661,15 @@ private lemma R_L_zero_le_log2_fracCover (T : LossTable) (h : ℝ) (hh : 0 < h) 
     have hcard : ((Finset.univ : Finset (Word T.X k.1)).card : ℝ) = (T.X : ℝ) ^ k.1 := by
       simp [Fintype.card_fin]
     have hceil : (K : ℝ) < (1 + (k.1 : ℝ) * Real.log (T.X : ℝ)) / P_cov + 1 := by
-      have hlt := Nat.ceil_lt_add_one (div_nonneg (by
-        have hc : 1 ≤ ((Finset.univ : Finset (Word T.X k.1)).card : ℝ) := by
-          rw [hcard]; exact one_le_pow₀ hX1
-        linarith [Real.log_nonneg hc]) hP_pos.le)
-      rw [Real.log_pow] at hlt
+      have hc : 1 ≤ ((Finset.univ : Finset (Word T.X k.1)).card : ℝ) := by
+        rw [hcard]; exact one_le_pow₀ hX1
+      have hlt := Nat.ceil_lt_add_one
+        (a := (1 + Real.log ((Finset.univ : Finset (Word T.X k.1)).card : ℝ)) / P_cov)
+        (div_nonneg (by linarith [Real.log_nonneg hc]) hP_pos.le)
+      rw [hcard, Real.log_pow] at hlt
       exact hlt
     have hinvP : 1 / P_cov = t ^ k.1 := by
-      dsimp [P_cov]; rw [div_pow, one_pow, div_one, one_div_div]
+      dsimp [P_cov]; rw [div_pow, one_pow, one_div_div]
     have ht_k_ge1 : 1 ≤ t ^ k.1 := one_le_pow₀ (by linarith)
     calc (K : ℝ) ≤ (1 + (k.1 : ℝ) * Real.log (T.X : ℝ)) * t ^ k.1 + 1 := by
           rw [div_eq_mul_one_div, hinvP] at hceil; linarith
@@ -8838,7 +8875,7 @@ theorem single_question_g_concave (T : LossTable) (hQ1 : T.Q = 1) (p : Fin T.X �
 uniform zero-loss action), then `R_J = R_C = R_L` for all budgets `0 < D ≤ 1`. -/
 theorem essential_single_question_additive (T : LossTable) (qStar : Fin T.Q)
     (hfree : ∀ q : Fin T.Q, q ≠ qStar → ∃ a : Fin T.A, ∀ x : Fin T.X, T.c x q a = 0)
-    (D : ℚ) (hD0 : 0 < D) (hD1 : D ≤ 1) :
+    (D : ℚ) (hD0 : 0 < D) (_hD1 : D ≤ 1) :
     R_J T D hD0.le = R_C T D hD0.le ∧ R_C T D hD0.le = R_L T D hD0.le := by
   have hVb_le : ∀ (b : ℕ+) {s : ℝ} (_hs : 0 ≤ s), V_b T b s ≤ V_b T 1 s ^ b.1 := by
     intro b s hs
@@ -9350,8 +9387,7 @@ theorem hamming_2x1x2_witness :
       simp only [ch03_sum_fin1 pnat_one_val, ch03_sum_fin2 (rfl : hamming212Table.A = 2)]
         at h0 h1
       simp [hamming212Table, pnat_one_val, D] at h0 h1
-      have hsum : (dec 0 q0).probs ⟨0, by decide⟩ +
-          (dec 0 q0).probs ⟨1, by decide⟩ = 1 := by
+      have hsum : (dec 0 q0).probs 0 + (dec 0 q0).probs 1 = 1 := by
         have hs := (dec 0 q0).sum_one
         rwa [ch03_sum_fin2 (rfl : hamming212Table.A = 2)] at hs
       linarith
@@ -9673,10 +9709,11 @@ private noncomputable def stratA_probs (h : Fin 3) (q1 q2 : Fin tableA.Q) (pos :
     let p : ℝ := if qoth < 3 then (pEE24 s : ℝ) / 24 else (pEU24 s : ℝ) / 24
     ⟨fun a => if a.1 = 0 then p else if a.1 = 1 then 1 - p else 0,
       fun a => by
-        rcases a with ⟨a, ha⟩
-        interval_cases a <;> dsimp [p]
-        · simp only [↓reduceIte]; split_ifs <;> positivity
-        · simp only [one_ne_zero, ↓reduceIte]
+        fin_cases a <;> dsimp [p]
+        · have h0 : ((0 : Fin 3).1 = 0) := rfl
+          simp only [h0, ↓reduceIte]; split_ifs <;> positivity
+        · have h1 : ((1 : Fin 3).1 ≠ 0) := by decide
+          simp only [h1, ↓reduceIte]
           split_ifs
           · by_cases hs0 : s = 0
             · norm_num [hs0, pEE24]
@@ -9684,7 +9721,9 @@ private noncomputable def stratA_probs (h : Fin 3) (q1 q2 : Fin tableA.Q) (pos :
           · by_cases hs0 : s = 0
             · norm_num [hs0, pEU24]
             · by_cases hs1 : s = 1 <;> norm_num [hs0, hs1, pEU24]
-        · simp only [OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte]; exact le_rfl,
+        · have h20 : ((2 : Fin 3).1 ≠ 0) := by decide
+          have h21 : ((2 : Fin 3).1 ≠ 1) := by decide
+          simp only [h20, h21, ↓reduceIte]; exact le_rfl,
       by rw [Fin.sum_univ_three]; simp⟩
 
 private lemma z3_offset_mod (i i' j k h : ℕ) (hi : i < 3) (hi' : i' < 3) (hj : j < 3)
@@ -9753,10 +9792,18 @@ private lemma stratA_two_pos_loss_le (h : Fin 3) (u : Word tableA.X 2)
       simp only [hqge, hqlt, ↓reduceIte] at hid ⊢
       have hp_mem : (if (if pos.1 = 0 then (q 1).1 else (q 0).1) < 3
           then pEE24 s else pEU24 s) ∈ [0, 6, 8, 12] := by
-        split_ifs
-        · rcases s with _ | _ | _ <;> simp [pEE24]
-        · rcases s with _ | _ | _ <;> simp [pEU24]
-      have hid_p := of_decide_eq_true (hid _ hp_mem)
+        split_ifs <;> interval_cases hs : s <;> decide
+      have hid_p : (if (if pos.1 = 0 then (q 1).1 else (q 0).1) < 3
+            then pEE24 s else pEU24 s) * rawLossA (u pos).1 (q pos).1 0 +
+          (24 - (if (if pos.1 = 0 then (q 1).1 else (q 0).1) < 3
+            then pEE24 s else pEU24 s)) * rawLossA (u pos).1 (q pos).1 1 =
+          12 * vecE24 (if (if pos.1 = 0 then (q 1).1 else (q 0).1) < 3
+            then pEE24 s else pEU24 s) (((u pos).1 / 2 + 3 - (q pos).1 % 3) % 3) := by
+        simp only [Bool.and_eq_true, beq_iff_eq, and_assoc] at hid
+        have hp_cases := hp_mem
+        simp only [List.mem_cons, List.not_mem_nil, or_false] at hp_cases
+        rcases hp_cases with hp | hp | hp | hp <;> rw [hp] <;>
+          first | exact hid.1 | exact hid.2.1 | exact hid.2.2.1 | exact hid.2.2.2
       have hle24 : (if (if pos.1 = 0 then (q 1).1 else (q 0).1) < 3
           then pEE24 s else pEU24 s) ≤ 24 := by
         rcases hp_mem with h1 | h1 | h1 | h1 <;> rw [h1] <;> omega
@@ -9837,8 +9884,8 @@ private lemma tableA_two_pos_upperVector (h : Fin 3) :
     have ht_le : ((u 0).1 / 2 + (u 1).1 / 2 + 3 - h.1) % 3 ≤ 2 := by omega
     have hr_le : (((((u 0).1 / 2 + (u 1).1 / 2 + 3 - h.1) % 3 : ℕ) : ℚ) : ℝ) ≤ 2 := by
       exact_mod_cast ht_le
-    have h2_eq : ((2 : ℕ+) : ℝ) = 2 := by norm_num
-    rw [h2_eq]
+    have h2_eq : ((2 : ℕ+).1 : ℝ) = 2 := by norm_num [PNat.val_ofNat]
+    erw [h2_eq]
     linarith
   · let m_pos : Fin 2 → Fin tableA.X → ℝ := fun pos x =>
       ∑ u : Word tableA.X (2 : ℕ+).1, if u pos = x then μ u else 0
@@ -10118,7 +10165,8 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
           have hr0 : r = 0 := Fin.ext (Nat.lt_one_iff.mp (Nat.lt_of_lt_of_eq r.2 pnat_one_val))
           rw [hr0])
       rwa [heq])
-  let lr : Fin 3 → Fin 2 → ℝ := fun i u => 12 * l1 ⟨i.1 * 2 + u.1, by omega⟩
+  let lr : Fin 3 → Fin 2 → ℝ := fun i u =>
+    12 * l1 ⟨i.1 * 2 + u.1, by change i.1 * 2 + u.1 < 6; omega⟩
   have hlr_nn : ∀ i u, 0 ≤ lr i u := fun i u => mul_nonneg (by norm_num) (hl1.1 _).1
   have h2a : ∀ i : Fin 3, ∀ u v : Fin 2,
       2 * (4 - lr i u) + (4 - lr ⟨(i.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩ v) ≤ 0 := by
@@ -10138,7 +10186,7 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl (fun x _ => ?_)
         by_cases h1x : x = x1
-        · subst h1x; simp
+        · subst h1x; simp [hx_ne]
         · by_cases h2x : x = x2
           · subst h2x; simp [hx_ne.symm]
           · simp [h1x, h2x]
@@ -10153,7 +10201,7 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
             (if x = x2 then (1 / 3) * (tableA.c x q act : ℝ) else 0) := fun x => by
           dsimp [p]
           by_cases h1x : x = x1
-          · subst h1x; simp
+          · subst h1x; simp [hx_ne]
           · by_cases h2x : x = x2
             · subst h2x; simp [hx_ne.symm]
             · simp [h1x, h2x]
@@ -10166,7 +10214,7 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
       have hx2_i : x2.1 / 2 = (i.1 + 1) % 3 := by dsimp [x2]; omega
       have hne1 : (i.1 + 1) % 3 ≠ i.1 := by omega
       dsimp [tableA, rawLossA]
-      simp only [hq3, ↓reduceIte, hx1_i, hx2_i, hq_val, hne1, eq_self]
+      simp only [↓reduceIte, hx1_i, hx2_i, hq_val, hne1, eq_self]
       fin_cases act <;> norm_num
     have hg_lb : (4 / 12 : ℝ) ≤ ∑ x : Fin tableA.X, p x * l1 x :=
       le_trans hq_lb (le_trans (Finset.le_sup' (fun q' => h_q tableA p q') (Finset.mem_univ q))
@@ -10177,7 +10225,7 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
         fun x => by
         dsimp [p]
         by_cases h1x : x = x1
-        · subst h1x; simp
+        · subst h1x; simp [hx_ne]
         · by_cases h2x : x = x2
           · subst h2x; simp [hx_ne.symm]
           · simp [h1x, h2x]
@@ -10222,10 +10270,20 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
   have hex_mean_le : (1 / 6 : ℝ) * ∑ x : Fin tableA.X, z ^ (4 - 12 * l1 x) ≤ 1 := by
     have hsplit : ∑ x : Fin tableA.X, z ^ (4 - 12 * l1 x) =
         ∑ i : Fin 3, (z ^ (4 - lr i 0) + z ^ (4 - lr i 1)) := by
-      change (∑ x : Fin 6, z ^ (4 - 12 * l1 x)) = _
-      rw [Fin.sum_univ_six, Fin.sum_univ_three]
-      simp [lr]
-      ring
+      let e32 : Fin 3 × Fin 2 ≃ Fin tableA.X :=
+        { toFun := fun p => ⟨p.1.1 * 2 + p.2.1, by change p.1.1 * 2 + p.2.1 < 6; omega⟩
+          invFun := fun x =>
+            (⟨x.1 / 2, by have := x.2; change x.1 < 6 at this; omega⟩,
+             ⟨x.1 % 2, Nat.mod_lt _ (by decide)⟩)
+          left_inv := fun ⟨a, b⟩ => by
+            have ha := a.2
+            have hb := b.2
+            exact Prod.ext (Fin.ext (by dsimp; omega)) (Fin.ext (by dsimp; omega))
+          right_inv := fun x => Fin.ext (by dsimp; omega) }
+      rw [← Equiv.sum_comp e32, Fintype.sum_prod_type]
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [Fin.sum_univ_two]
+      dsimp [lr, e32]; rfl
     rw [hsplit]
     by_cases hall : ∀ i : Fin 3, aAdv i ≤ 0
     · have hle1 : ∀ i : Fin 3, ∀ u : Fin 2, z ^ (4 - lr i u) ≤ 1 := fun i u => by
@@ -10294,7 +10352,7 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
                 rw [← Finset.sum_add_distrib]
                 refine Finset.sum_congr rfl (fun x _ => ?_)
                 by_cases h1x : x = xStar
-                · subst h1x; simp
+                · subst h1x; simp [hx_ne]
                 · by_cases h2x : x = xAlt
                   · subst h2x; simp [hx_ne.symm]
                   · simp [h1x, h2x]
@@ -10309,7 +10367,7 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
                     (if x = xAlt then (1 / 4) * (tableA.c x q act : ℝ) else 0) := fun x => by
                   dsimp [p]
                   by_cases h1x : x = xStar
-                  · subst h1x; simp
+                  · subst h1x; simp [hx_ne]
                   · by_cases h2x : x = xAlt
                     · subst h2x; simp [hx_ne.symm]
                     · simp [h1x, h2x]
@@ -10328,19 +10386,19 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
                 by_cases hu : uStar.1 = 0
                 · have h0s : (0 : ℕ) = uStar.1 := hu.symm
                   have h0a : (0 : ℕ) ≠ uAlt.1 := by intro h; exact hne (Fin.ext (by omega))
-                  simp only [Fin.val_zero, h02, ↓reduceIte, h0s, h0a]; norm_num
-                · have h0s : (0 : ℕ) ≠ uStar.1 := Ne.symm hu
-                  have h0a : (0 : ℕ) = uAlt.1 := by omega
-                  simp only [Fin.val_zero, h02, ↓reduceIte, h0s, h0a]; norm_num
+                  simp only [Fin.val_zero, h02, ↓reduceIte, ← h0s, eq_self, h0a]; norm_num
+                · have h0a : (0 : ℕ) = uAlt.1 := by omega
+                  rw [← h0a]
+                  simp only [Fin.val_zero, h02, ↓reduceIte, Ne.symm hu, eq_self]; norm_num
               · have h12 : (1 : ℕ) ≠ 2 := by decide
                 by_cases hu : uStar.1 = 1
                 · have h1s : (1 : ℕ) = uStar.1 := hu.symm
                   have h1a : (1 : ℕ) ≠ uAlt.1 := by intro h; exact hne (Fin.ext (by omega))
-                  simp only [Fin.val_one, h12, ↓reduceIte, h1s, h1a]; norm_num
-                · have h1s : (1 : ℕ) ≠ uStar.1 := Ne.symm hu
-                  have h1a : (1 : ℕ) = uAlt.1 := by omega
-                  simp only [Fin.val_one, h12, ↓reduceIte, h1s, h1a]; norm_num
-              · simp only [Fin.val_two, ↓reduceIte]; norm_num
+                  simp only [Fin.val_one, h12, ↓reduceIte, ← h1s, eq_self, h1a]; norm_num
+                · have h1a : (1 : ℕ) = uAlt.1 := by omega
+                  rw [← h1a]
+                  simp only [Fin.val_one, h12, ↓reduceIte, Ne.symm hu, eq_self]; norm_num
+              · simp only [↓reduceIte]; norm_num
             have hg_lb : (3 / 12 : ℝ) ≤ ∑ x : Fin tableA.X, p x * l1 x :=
               le_trans hq_lb (le_trans (Finset.le_sup' (fun q' => h_q tableA p q')
                 (Finset.mem_univ q)) (hl1.2 p hp))
@@ -10351,7 +10409,7 @@ private lemma tableA_causal_exp_bound (z : ℝ) (hz1 : 1 ≤ z)
                   (if x = xAlt then (1 / 4) * l1 x else 0) := fun x => by
                 dsimp [p]
                 by_cases h1x : x = xStar
-                · subst h1x; simp
+                · subst h1x; simp [hx_ne]
                 · by_cases h2x : x = xAlt
                   · subst h2x; simp [hx_ne.symm]
                   · simp [h1x, h2x]
@@ -10503,7 +10561,7 @@ private lemma witnessA_747_240_check :
 private lemma witnessA_2_139_lt_747_240 : 2 ^ 139 * 500 ^ 240 < 747 ^ 240 := by
   let r : ℚ := 747 ^ 2 / (2 * 500 ^ 2)
   have hr_eq : r = ((747 ^ 2 : ℕ) : ℚ) / ((2 * 500 ^ 2 : ℕ) : ℚ) := by
-    dsimp [r]; push_cast; rfl
+    dsimp [r]; norm_num
   have hdn := powDn_nat_spec (a := 747 ^ 2) (b := 2 * 500 ^ 2) (by decide) 120
   rw [← hr_eq] at hdn
   have hchk :
@@ -10538,6 +10596,167 @@ private lemma mod3_sub_add_cancel (d c : ℕ) (hd : d < 3) (hc : c < 3) :
 
 private lemma mod3_sub_sub_inv (y c : ℕ) (hy : y < 3) (hc : c < 3) :
     (y + 3 - (y + 3 - c) % 3) % 3 = c := by
+  omega
+
+private lemma witnessA_V240_pos : 0 < witnessA_V240 := by
+  unfold witnessA_V240
+  refine Finset.card_pos.mpr ⟨fun _ => 0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩⟩
+  rw [Finset.sum_eq_zero (fun _ _ => rfl)]
+  decide
+
+private lemma witnessA_KJ480_lt_of_V (V' : ℕ) (hV_eq : V' = witnessA_V240)
+    (hV_pos : 0 < V') (hV_lt250 : V' < 2 ^ 250) (hV_cov : 3 ^ 240 * 176 < V' * 2 ^ 139)
+    (hD0 : 0 ≤ (7 / 24 : ℚ)) :
+    K_J tableA 480 (7 / 24) hD0 < 2 ^ 139 := by
+  let D : ℚ := 7 / 24
+  let U240 : Finset (Fin 240 → Fin 3) := Finset.univ
+  let B240 : (Fin 240 → Fin 3) → Finset (Fin 240 → Fin 3) := fun c =>
+    U240.filter (fun y => ∑ r : Fin 240, ((y r).1 + 3 - (c r).1) % 3 ≤ 80)
+  have hB_card : ∀ c, (B240 c).card = V' := fun c => by
+    let ec : (Fin 240 → Fin 3) ≃ (Fin 240 → Fin 3) :=
+      { toFun := fun y r => ⟨((y r).1 + 3 - (c r).1) % 3, Nat.mod_lt _ (by decide)⟩
+        invFun := fun d r => ⟨((c r).1 + (d r).1) % 3, Nat.mod_lt _ (by decide)⟩
+        left_inv := fun y => funext (fun r => Fin.ext
+          (mod3_add_sub_cancel (y r).1 (c r).1 (y r).2 (c r).2))
+        right_inv := fun d => funext (fun r => Fin.ext
+          (mod3_sub_add_cancel (d r).1 (c r).1 (d r).2 (c r).2)) }
+    rw [hV_eq]
+    refine Finset.card_bij (fun y _ => ec y) ?_ ?_ ?_
+    · intro y hy; simp only [B240, U240, Finset.mem_filter, Finset.mem_univ, true_and, ec] at hy ⊢
+      exact hy
+    · intro y1 _ y2 _ heq; exact ec.injective heq
+    · intro d hd; simp only [B240, U240, Finset.mem_filter, Finset.mem_univ, true_and] at hd ⊢
+      refine ⟨ec.symm d, ?_, ec.apply_symm_apply d⟩
+      dsimp [ec]
+      refine le_trans (le_of_eq (Finset.sum_congr rfl (fun r _ => ?_))) hd
+      exact mod3_sub_add_cancel (d r).1 (c r).1 (d r).2 (c r).2
+  have hcov_card : ∀ y ∈ U240, V' ≤ (Finset.univ.filter (fun c => y ∈ B240 c)).card := by
+    intro y _
+    let ey : (Fin 240 → Fin 3) ≃ (Fin 240 → Fin 3) :=
+      { toFun := fun c r => ⟨((y r).1 + 3 - (c r).1) % 3, Nat.mod_lt _ (by decide)⟩
+        invFun := fun d r => ⟨((y r).1 + 3 - (d r).1) % 3, Nat.mod_lt _ (by decide)⟩
+        left_inv := fun c => funext (fun r => Fin.ext
+          (mod3_sub_sub_inv (y r).1 (c r).1 (y r).2 (c r).2))
+        right_inv := fun d => funext (fun r => Fin.ext
+          (mod3_sub_sub_inv (y r).1 (d r).1 (y r).2 (d r).2)) }
+    rw [hV_eq]
+    refine le_of_eq (Eq.symm (Finset.card_bij (fun c _ => ey c) ?_ ?_ ?_))
+    · intro c hc; simp only [B240, U240, Finset.mem_filter, Finset.mem_univ, true_and, ey] at hc ⊢
+      exact hc
+    · intro c1 _ c2 _ heq; exact ey.injective heq
+    · intro d hd; simp only [B240, U240, Finset.mem_filter, Finset.mem_univ, true_and] at hd ⊢
+      refine ⟨ey.symm d, ?_, ey.apply_symm_apply d⟩
+      dsimp [ey]
+      refine le_trans (le_of_eq (Finset.sum_congr rfl (fun r _ => ?_))) hd
+      exact mod3_sub_sub_inv (y r).1 (d r).1 (y r).2 (d r).2
+  obtain ⟨K, f, hf_cov, hK_bound⟩ := greedy_cover_harmonic_charge U240 B240
+    V' V' hV_pos (fun c => (hB_card c).le) hcov_card
+  have hK_lt : K < 2 ^ 139 := by
+    have hV_lt250R : (V' : ℝ) < (2 : ℝ) ^ (250 : ℕ) := by exact_mod_cast hV_lt250
+    have hmaxV : (max V' 1 : ℝ) = (V' : ℝ) := by exact_mod_cast Nat.max_eq_left hV_pos
+    have hlogV : Real.log (max V' 1 : ℝ) < 175 := by
+      rw [hmaxV]
+      have h1 : Real.log (V' : ℝ) < Real.log ((2 : ℝ) ^ (250 : ℕ)) :=
+        Real.log_lt_log (by exact_mod_cast hV_pos) hV_lt250R
+      rw [Real.log_pow] at h1
+      have hln2 : Real.log 2 < (0.7 : ℝ) := by linarith [Real.log_two_lt_d9]
+      linarith
+    have hcard_U : (Fintype.card (Fin 240 → Fin 3) : ℝ) = (3 ^ 240 : ℝ) := by
+      simp [Fintype.card_fin]
+    have hKm_lt : (K : ℝ) * (V' : ℝ) < (3 ^ 240 : ℝ) * 176 := by
+      have hpos_U : (0 : ℝ) < (Fintype.card (Fin 240 → Fin 3) : ℝ) := by
+        rw [hcard_U]; positivity
+      have hlt1 : (Fintype.card (Fin 240 → Fin 3) : ℝ) *
+            (1 + Real.log (max V' 1 : ℝ)) <
+          (3 ^ 240 : ℝ) * 176 := by
+        rw [hcard_U]; nlinarith
+      exact lt_of_le_of_lt hK_bound hlt1
+    have hcov_139 : (3 ^ 240 * 176 : ℝ) < (V' * 2 ^ 139 : ℝ) := by exact_mod_cast hV_cov
+    have hKV_nat : (K : ℝ) * (V' : ℝ) < (2 ^ 139 : ℝ) * (V' : ℝ) := by linarith
+    exact_mod_cast lt_of_mul_lt_mul_right hKV_nat (Nat.cast_nonneg V')
+  have hK_pos : 1 ≤ K := by
+    by_contra h0
+    have hK0 : K = 0 := by omega
+    subst hK0
+    obtain ⟨k, _⟩ := hf_cov (fun _ => 0) (Finset.mem_univ _)
+    exact Fin.elim0 k
+  have hfeas480 : HasJCoverSize tableA 480 D K := by
+    let proj : Word tableA.X 480 → (Fin 240 → Fin 3) := fun u r =>
+      ⟨((u ⟨2 * r.1, by omega⟩).1 / 2 + (u ⟨2 * r.1 + 1, by omega⟩).1 / 2) % 3,
+        Nat.mod_lt _ (by decide)⟩
+    refine ⟨hK_pos, fun k => Finset.univ.filter (fun u => proj u ∈ B240 (f k)),
+      fun u => by
+        obtain ⟨k, hk⟩ := hf_cov (proj u) (Finset.mem_univ _)
+        exact ⟨k, Finset.mem_filter.mpr ⟨Finset.mem_univ u, hk⟩⟩,
+      fun k => ?_⟩
+    let dec : JDecoder tableA 480 := fun q i =>
+      let r : Fin 240 := ⟨i.1 / 2, by omega⟩
+      let pos : Fin 2 := ⟨i.1 % 2, Nat.mod_lt _ (by decide)⟩
+      stratA_probs (f k r) (q ⟨2 * r.1, by omega⟩) (q ⟨2 * r.1 + 1, by omega⟩) pos
+    refine ⟨dec, fun u hu q => ?_⟩
+    have huB : proj u ∈ B240 (f k) := (Finset.mem_filter.mp hu).2
+    have hsum_t : ∑ r : Fin 240, ((proj u r).1 + 3 - (f k r).1) % 3 ≤ 80 :=
+      (Finset.mem_filter.mp huB).2
+    let e480 : Fin 480 ≃ Fin 240 × Fin 2 :=
+      { toFun := fun i => (⟨i.1 / 2, by omega⟩, ⟨i.1 % 2, Nat.mod_lt _ (by decide)⟩)
+        invFun := fun p => ⟨2 * p.1.1 + p.2.1, by omega⟩
+        left_inv := fun i => Fin.ext (by omega)
+        right_inv := fun p => Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega)) }
+    rw [← Equiv.sum_comp e480.symm, Fintype.sum_prod_type]
+    have hpair_le : ∀ r : Fin 240,
+        (∑ pos : Fin 2, ∑ a : Fin 3,
+          (dec q (e480.symm (r, pos))).probs a *
+            (tableA.c (u (e480.symm (r, pos))) (q (e480.symm (r, pos))) a : ℝ)) ≤
+        ((6 + 3 * (((proj u r).1 + 3 - (f k r).1) % 3 : ℕ) : ℚ) : ℝ) / 12 := by
+      intro r
+      let ur : Word tableA.X 2 := fun pos => u ⟨2 * r.1 + pos.1, by omega⟩
+      let qr : Fin 2 → Fin tableA.Q := fun pos => q ⟨2 * r.1 + pos.1, by omega⟩
+      have hstep := stratA_two_pos_loss_le (f k r) ur qr
+      have heq_lhs : (∑ pos : Fin 2, ∑ a : Fin 3,
+          (dec q (e480.symm (r, pos))).probs a *
+            (tableA.c (u (e480.symm (r, pos))) (q (e480.symm (r, pos))) a : ℝ)) =
+          ∑ pos : Fin 2, ∑ a : Fin 3,
+            (stratA_probs (f k r) (qr 0) (qr 1) pos).probs a *
+              (tableA.c (ur pos) (qr pos) a : ℝ) := by
+        refine Finset.sum_congr rfl (fun pos _ => Finset.sum_congr rfl (fun a _ => ?_))
+        have hid_r : (e480.symm (r, pos)).1 / 2 = r.1 := by dsimp [e480]; omega
+        have hid_p : (e480.symm (r, pos)).1 % 2 = pos.1 := by dsimp [e480]; omega
+        have hq_r : (⟨(e480.symm (r, pos)).1 / 2, (by omega : (e480.symm (r, pos)).1 / 2 < 240)⟩ :
+            Fin 240) = r := Fin.ext hid_r
+        have hp_r : (⟨(e480.symm (r, pos)).1 % 2, (by omega : (e480.symm (r, pos)).1 % 2 < 2)⟩ :
+            Fin 2) = pos := Fin.ext hid_p
+        dsimp [dec, ur, qr, e480]
+        simp only [Fin.ext_iff] at hq_r hp_r
+        rw [show (⟨(2 * r.1 + pos.1) / 2, by omega⟩ : Fin 240) = r from Fin.ext (by omega),
+          show (⟨(2 * r.1 + pos.1) % 2, Nat.mod_lt _ (by decide)⟩ : Fin 2) = pos from
+            Fin.ext (by omega)]
+        rfl
+      have hmod_eq : ((ur 0).1 / 2 + (ur 1).1 / 2 + 3 - (f k r).1) % 3 =
+          ((proj u r).1 + 3 - (f k r).1) % 3 := by
+        dsimp [ur, proj]; omega
+      rw [heq_lhs, ← hmod_eq]
+      exact hstep
+    calc ∑ r : Fin 240, ∑ pos : Fin 2, ∑ a : Fin 3,
+            (dec q (e480.symm (r, pos))).probs a *
+              (tableA.c (u (e480.symm (r, pos))) (q (e480.symm (r, pos))) a : ℝ)
+        ≤ ∑ r : Fin 240,
+            ((6 + 3 * (((proj u r).1 + 3 - (f k r).1) % 3 : ℕ) : ℚ) : ℝ) / 12 :=
+          Finset.sum_le_sum (fun r _ => hpair_le r)
+      _ = ((240 * 6 + 3 * ∑ r : Fin 240, ((proj u r).1 + 3 - (f k r).1) % 3 : ℕ) : ℝ) / 12 := by
+          simp_rw [div_eq_mul_inv]
+          rw [← Finset.sum_mul, ← div_eq_mul_inv]
+          congr 1
+          push_cast
+          rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_fin, nsmul_eq_mul,
+            ← Finset.mul_sum]
+          ring
+      _ ≤ ((240 * 6 + 3 * 80 : ℕ) : ℝ) / 12 := by
+          gcongr; exact_mod_cast hsum_t
+      _ = ((480 : ℕ+) : ℝ) * (D : ℝ) := by norm_num [D]
+  have hKJ_le_K : K_J tableA 480 D hD0 ≤ K := by
+    by_cases hle : K ≤ tableA.X ^ 480
+    · exact Nat.find_min' (exists_exact_J_cover tableA 480 D hD0) ⟨hle, hfeas480⟩
+    · exact le_trans (K_J_spec tableA 480 D hD0).1 (le_of_not_ge hle)
   omega
 
 /-- Full Witness A separation theorem at `D = 7/24` (§11.2):
@@ -10697,7 +10916,8 @@ theorem witness_A_L2_separation :
         simp only [log2_pow_eq (by norm_num : (0 : ℝ) < 100),
           log2_pow_eq (by norm_num : (0 : ℝ) < 3),
           log2_pow_eq (by norm_num : (0 : ℝ) < 11),
-          log2_pow_eq (by norm_num : (0 : ℝ) < 15), log2_one]
+          log2_pow_eq (by norm_num : (0 : ℝ) < 15)]
+      simp only [log2_one]
       ring
     have h15_rhs : 15 * log2 (149 / 100 : ℝ) =
         log2 ((149 ^ 15 * 15 ^ 15 : ℝ) / (100 ^ 15 * 15 ^ 15 : ℝ)) := by
@@ -10726,7 +10946,7 @@ theorem witness_A_L2_separation :
     have hz_pos : 0 < z := lt_of_lt_of_le zero_lt_one hz1
     let P_unif : Fin tableA.X → ℝ := fun _ => 1 / 6
     have hPu : IsProbDist P_unif := ⟨fun _ => by norm_num, by
-      simp [P_unif, tableA, Fintype.card_fin]⟩
+      simp [P_unif, tableA, Finset.card_fin]⟩
     let s : ℝ := 12 * log2 z
     have hs_nn : 0 ≤ s := mul_nonneg (by norm_num) (log2_nonneg hz1)
     have hM1 := tableA_causal_exp_bound z hz1 hbr1 hbr1_sq hbr2
@@ -10770,172 +10990,14 @@ theorem witness_A_L2_separation :
     linarith
   have hKC480_ge : (747 / 500 : ℝ) ^ 240 ≤ (K_C tableA 480 D hD0 : ℝ) := by
     have h := hKC_bound (747 / 500 : ℝ) (by norm_num) (by norm_num) (by norm_num) (by norm_num) 480
-    have h480 : ((480 : ℕ+) : ℝ) / 2 = 240 := by norm_num
-    rw [h480, Real.rpow_natCast] at h
-    exact h
-  have hKJ480_lt : K_J tableA 480 D hD0 < 2 ^ 139 := by
-    let U240 : Finset (Fin 240 → Fin 3) := Finset.univ
-    let B240 : (Fin 240 → Fin 3) → Finset (Fin 240 → Fin 3) := fun c =>
-      U240.filter (fun y => ∑ r : Fin 240, ((y r).1 + 3 - (c r).1) % 3 ≤ 80)
-    have hV'_eq : witnessA_V240 = witnessA_V240 := rfl
-    have hV'_pos : 0 < witnessA_V240 := by
-      exact Finset.card_pos.mpr ⟨fun _ => 0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simp⟩⟩
-    have hB_card : ∀ c, (B240 c).card = witnessA_V240 := fun c => by
-      let ec : (Fin 240 → Fin 3) ≃ (Fin 240 → Fin 3) :=
-        { toFun := fun y r => ⟨((y r).1 + 3 - (c r).1) % 3, Nat.mod_lt _ (by decide)⟩
-          invFun := fun d r => ⟨((c r).1 + (d r).1) % 3, Nat.mod_lt _ (by decide)⟩
-          left_inv := fun y => funext (fun r => Fin.ext
-            (mod3_add_sub_cancel (y r).1 (c r).1 (y r).2 (c r).2))
-          right_inv := fun d => funext (fun r => Fin.ext
-            (mod3_sub_add_cancel (d r).1 (c r).1 (d r).2 (c r).2)) }
-      refine Finset.card_bij (fun y _ => ec y) ?_ ?_ ?_
-      · intro y hy; simp only [B240, U240, Finset.mem_filter, Finset.mem_univ, true_and, ec] at hy ⊢
-        exact hy
-      · intro y1 _ y2 _ heq; exact ec.injective heq
-      · intro d hd; simp only [B240, U240, Finset.mem_filter, Finset.mem_univ, true_and] at hd ⊢
-        refine ⟨ec.symm d, ?_, ec.apply_symm_apply d⟩
-        dsimp [ec]
-        refine le_trans (le_of_eq (Finset.sum_congr rfl (fun r _ => ?_))) hd
-        exact mod3_sub_add_cancel (d r).1 (c r).1 (d r).2 (c r).2
-    have hcov_card : ∀ y ∈ U240,
-        witnessA_V240 ≤ (Finset.univ.filter (fun c => y ∈ B240 c)).card := by
-      intro y _
-      let ey : (Fin 240 → Fin 3) ≃ (Fin 240 → Fin 3) :=
-        { toFun := fun c r => ⟨((y r).1 + 3 - (c r).1) % 3, Nat.mod_lt _ (by decide)⟩
-          invFun := fun d r => ⟨((y r).1 + 3 - (d r).1) % 3, Nat.mod_lt _ (by decide)⟩
-          left_inv := fun c => funext (fun r => Fin.ext
-            (mod3_sub_sub_inv (y r).1 (c r).1 (y r).2 (c r).2))
-          right_inv := fun d => funext (fun r => Fin.ext
-            (mod3_sub_sub_inv (y r).1 (d r).1 (y r).2 (d r).2)) }
-      refine le_of_eq (Eq.symm (Finset.card_bij (fun c _ => ey c) ?_ ?_ ?_))
-      · intro c hc; simp only [B240, U240, Finset.mem_filter, Finset.mem_univ, true_and, ey] at hc ⊢
-        exact hc
-      · intro c1 _ c2 _ heq; exact ey.injective heq
-      · intro d hd; simp only [B240, U240, Finset.mem_filter, Finset.mem_univ, true_and] at hd ⊢
-        refine ⟨ey.symm d, ?_, ey.apply_symm_apply d⟩
-        dsimp [ey]
-        refine le_trans (le_of_eq (Finset.sum_congr rfl (fun r _ => ?_))) hd
-        exact mod3_sub_sub_inv (y r).1 (d r).1 (y r).2 (d r).2
-    obtain ⟨K, f, hf_cov, hK_bound⟩ := greedy_cover_harmonic_charge U240 B240
-      witnessA_V240 witnessA_V240 hV'_pos (fun c => (hB_card c).le) hcov_card
-    have hK_lt : K < 2 ^ 139 := by
-      have hV_lt250 : (witnessA_V240 : ℝ) < (2 : ℝ) ^ (250 : ℕ) := by
-        exact_mod_cast (by rw [witnessA_V240_eq_poly]; exact witnessA_poly240_lt_250)
-      have hmaxV : (max witnessA_V240 1 : ℝ) = (witnessA_V240 : ℝ) := by
-        exact_mod_cast Nat.max_eq_left hV'_pos
-      have hlogV : Real.log (max witnessA_V240 1 : ℝ) < 175 := by
-        rw [hmaxV]
-        have h1 : Real.log (witnessA_V240 : ℝ) < Real.log ((2 : ℝ) ^ (250 : ℕ)) :=
-          Real.log_lt_log (by exact_mod_cast hV'_pos) hV_lt250
-        rw [Real.log_pow] at h1
-        have hln2 : Real.log 2 < (0.7 : ℝ) := by linarith [Real.log_two_lt_d9]
-        linarith
-      have hcard_U : (Fintype.card (Fin 240 → Fin 3) : ℝ) = (3 ^ 240 : ℝ) := by
-        simp [Fintype.card_fin]
-      have hKm_lt : (K : ℝ) * (witnessA_V240 : ℝ) < (3 ^ 240 : ℝ) * 176 := by
-        have hpos_U : (0 : ℝ) < (Fintype.card (Fin 240 → Fin 3) : ℝ) := by
-          rw [hcard_U]; positivity
-        have hlt1 : (Fintype.card (Fin 240 → Fin 3) : ℝ) *
-              (1 + Real.log (max witnessA_V240 1 : ℝ)) <
-            (3 ^ 240 : ℝ) * 176 := by
-          rw [hcard_U]; nlinarith
-        exact lt_of_le_of_lt hK_bound hlt1
-      have hcov_139 : (3 ^ 240 * 176 : ℝ) < (witnessA_V240 * 2 ^ 139 : ℝ) := by
-        have hnat : 3 ^ 240 * 176 < witnessA_V240 * 2 ^ 139 := by
-          rw [witnessA_V240_eq_poly]
-          linarith [witnessA_poly240_cov_139]
-        exact_mod_cast hnat
-      have hKV_nat : (K : ℝ) * (witnessA_V240 : ℝ) < (2 ^ 139 : ℝ) * (witnessA_V240 : ℝ) := by
-        linarith
-      exact_mod_cast lt_of_mul_lt_mul_right hKV_nat (Nat.cast_nonneg witnessA_V240)
-    have hK_pos : 1 ≤ K := by
-      by_contra h0
-      have hK0 : K = 0 := by omega
-      subst hK0
-      obtain ⟨k, _⟩ := hf_cov (fun _ => 0) (Finset.mem_univ _)
-      exact Fin.elim0 k
-    have hfeas480 : HasJCoverSize tableA 480 D K := by
-      let proj : Word tableA.X 480 → (Fin 240 → Fin 3) := fun u r =>
-        ⟨((u ⟨2 * r.1, by omega⟩).1 / 2 + (u ⟨2 * r.1 + 1, by omega⟩).1 / 2) % 3,
-          Nat.mod_lt _ (by decide)⟩
-      refine ⟨hK_pos, fun k => Finset.univ.filter (fun u => proj u ∈ B240 (f k)),
-        fun u => by
-          obtain ⟨k, hk⟩ := hf_cov (proj u) (Finset.mem_univ _)
-          exact ⟨k, Finset.mem_filter.mpr ⟨Finset.mem_univ u, hk⟩⟩,
-        fun k => ?_⟩
-      let dec : JDecoder tableA 480 := fun q i =>
-        let r : Fin 240 := ⟨i.1 / 2, by omega⟩
-        let pos : Fin 2 := ⟨i.1 % 2, Nat.mod_lt _ (by decide)⟩
-        stratA_probs (f k r) (q ⟨2 * r.1, by omega⟩) (q ⟨2 * r.1 + 1, by omega⟩) pos
-      refine ⟨dec, fun u hu q => ?_⟩
-      have huB : proj u ∈ B240 (f k) := (Finset.mem_filter.mp hu).2
-      have hsum_t : ∑ r : Fin 240, ((proj u r).1 + 3 - (f k r).1) % 3 ≤ 80 :=
-        (Finset.mem_filter.mp huB).2
-      let e480 : Fin 480 ≃ Fin 240 × Fin 2 :=
-        { toFun := fun i => (⟨i.1 / 2, by omega⟩, ⟨i.1 % 2, Nat.mod_lt _ (by decide)⟩)
-          invFun := fun p => ⟨2 * p.1.1 + p.2.1, by omega⟩
-          left_inv := fun i => Fin.ext (by omega)
-          right_inv := fun p => Prod.ext (Fin.ext (by omega)) (Fin.ext (by omega)) }
-      rw [← Equiv.sum_comp e480.symm, Fintype.sum_prod_type]
-      have hpair_le : ∀ r : Fin 240,
-          (∑ pos : Fin 2, ∑ a : Fin 3,
-            (dec q (e480.symm (r, pos))).probs a *
-              (tableA.c (u (e480.symm (r, pos))) (q (e480.symm (r, pos))) a : ℝ)) ≤
-          ((6 + 3 * (((proj u r).1 + 3 - (f k r).1) % 3 : ℕ) : ℚ) : ℝ) / 12 := by
-        intro r
-        let ur : Word tableA.X 2 := fun pos => u ⟨2 * r.1 + pos.1, by omega⟩
-        let qr : Fin 2 → Fin tableA.Q := fun pos => q ⟨2 * r.1 + pos.1, by omega⟩
-        have hstep := stratA_two_pos_loss_le (f k r) ur qr
-        have heq_lhs : (∑ pos : Fin 2, ∑ a : Fin 3,
-            (dec q (e480.symm (r, pos))).probs a *
-              (tableA.c (u (e480.symm (r, pos))) (q (e480.symm (r, pos))) a : ℝ)) =
-            ∑ pos : Fin 2, ∑ a : Fin 3,
-              (stratA_probs (f k r) (qr 0) (qr 1) pos).probs a *
-                (tableA.c (ur pos) (qr pos) a : ℝ) := by
-          refine Finset.sum_congr rfl (fun pos _ => Finset.sum_congr rfl (fun a _ => ?_))
-          have hid_r : (e480.symm (r, pos)).1 / 2 = r.1 := by dsimp [e480]; omega
-          have hid_p : (e480.symm (r, pos)).1 % 2 = pos.1 := by dsimp [e480]; omega
-          have hq_r : (⟨(e480.symm (r, pos)).1 / 2, (by omega : (e480.symm (r, pos)).1 / 2 < 240)⟩ :
-              Fin 240) = r := Fin.ext hid_r
-          have hp_r : (⟨(e480.symm (r, pos)).1 % 2, (by omega : (e480.symm (r, pos)).1 % 2 < 2)⟩ :
-              Fin 2) = pos := Fin.ext hid_p
-          have hidx0 : (⟨2 * r.1, by omega⟩ : Fin 480) = ⟨2 * r.1 + (0 : Fin 2).1, by omega⟩ :=
-            Fin.ext (by simp)
-          have hidx1 : (⟨2 * r.1 + 1, by omega⟩ : Fin 480) = ⟨2 * r.1 + (1 : Fin 2).1, by omega⟩ :=
-            Fin.ext (by simp)
-          dsimp [dec, ur, qr, e480]
-          simp only [Fin.ext_iff] at hq_r hp_r
-          rw [show (⟨(2 * r.1 + pos.1) / 2, by omega⟩ : Fin 240) = r from Fin.ext (by omega),
-            show (⟨(2 * r.1 + pos.1) % 2, Nat.mod_lt _ (by decide)⟩ : Fin 2) = pos from
-              Fin.ext (by omega)]
-          rfl
-        have hmod_eq : ((ur 0).1 / 2 + (ur 1).1 / 2 + 3 - (f k r).1) % 3 =
-            ((proj u r).1 + 3 - (f k r).1) % 3 := by
-          dsimp [ur, proj]; omega
-        rw [heq_lhs, ← hmod_eq]
-        exact hstep
-      calc ∑ r : Fin 240, ∑ pos : Fin 2, ∑ a : Fin 3,
-              (dec q (e480.symm (r, pos))).probs a *
-                (tableA.c (u (e480.symm (r, pos))) (q (e480.symm (r, pos))) a : ℝ)
-          ≤ ∑ r : Fin 240,
-              ((6 + 3 * (((proj u r).1 + 3 - (f k r).1) % 3 : ℕ) : ℚ) : ℝ) / 12 :=
-            Finset.sum_le_sum (fun r _ => hpair_le r)
-        _ = ((240 * 6 + 3 * ∑ r : Fin 240, ((proj u r).1 + 3 - (f k r).1) % 3 : ℕ) : ℝ) / 12 := by
-            simp_rw [div_eq_mul_inv]
-            rw [← Finset.sum_mul, ← div_eq_mul_inv]
-            congr 1
-            push_cast
-            rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_fin, nsmul_eq_mul,
-              ← Finset.mul_sum]
-            ring
-        _ ≤ ((240 * 6 + 3 * 80 : ℕ) : ℝ) / 12 := by
-            gcongr; exact_mod_cast hsum_t
-        _ = ((480 : ℕ+) : ℝ) * (D : ℝ) := by norm_num [D]
-    have hKJ_le_K : K_J tableA 480 D hD0 ≤ K := by
-      by_cases hle : K ≤ tableA.X ^ 480
-      · exact Nat.find_min' (exists_exact_J_cover tableA 480 D hD0) ⟨hle, hfeas480⟩
-      · exact le_trans (K_J_spec tableA 480 D hD0).1 (le_of_not_ge hle)
-    omega
+    have h480 : ((480 : ℕ+).1 : ℝ) = 480 := by norm_num [PNat.val_ofNat]
+    erw [h480] at h
+    norm_num at h
+    rwa [Real.rpow_natCast] at h
+  have hKJ480_lt : K_J tableA 480 D hD0 < 2 ^ 139 :=
+    witnessA_KJ480_lt_of_V witnessA_V240 rfl witnessA_V240_pos
+      (by rw [witnessA_V240_eq_poly]; exact witnessA_poly240_lt_250)
+      (by rw [witnessA_V240_eq_poly]; linarith [witnessA_poly240_cov_139]) hD0
   have hsep480 : (2 ^ 139 : ℝ) < (747 / 500 : ℝ) ^ 240 := by
     have hq : ((2 ^ 139 * 500 ^ 240 : ℕ) : ℝ) < (747 ^ 240 : ℕ) := by
       exact_mod_cast witnessA_2_139_lt_747_240
@@ -10947,6 +11009,12 @@ theorem witness_A_L2_separation :
   exact ⟨hRJ_le_R2, hR2_le, hEnt_lt, hRC_ge, hKJ480_lt, hsep480, hKC480_ge⟩
 
 end WitnessA
+
+private lemma const_two_upperVector (T : LossTable) :
+    IsUpperVector T 2 (fun _ => (2 : ℝ)) := by
+  have h := const_upperVector T 2
+  have h2 : ((2 : ℕ+).1 : ℝ) = 2 := by norm_num [PNat.val_ofNat]
+  simpa only [h2] using h
 
 
 
@@ -10990,8 +11058,10 @@ def table342 : LossTable where
     have hH_pos : (0 : ℚ) < H342 := by norm_num [H342]
     refine ⟨by positivity, ?_⟩
     rw [div_le_one hH_pos]
-    fin_cases x <;> fin_cases q <;> fin_cases a <;> simp [rawLoss342] <;> exact_mod_cast (by
-      omega : _ ≤ H342)
+    have hleH : rawLoss342 x.1 q.1 a.1 ≤ H342 := by
+      dsimp [rawLoss342]
+      split_ifs <;> first | exact le_rfl | exact le_trans (by decide) hH
+    exact_mod_cast hleH
   h_row_min x q := by
     fin_cases x <;> fin_cases q
     · exact ⟨1, by simp [rawLoss342]⟩
@@ -11015,8 +11085,7 @@ private lemma table342_one_letter_strategy (pE pF : ℚ) (hpE0 : 0 ≤ pE) (hpE1
       else (max (15 * (1 - pF)) 6 : ℝ) / H342
     IsUpperVector table342 1 (fun u : Word table342.X 1 => l (u 0)) := by
   intro l
-  change IsUpperVector table342 1 (fun u : Word table342.X 1 => (l : Fin table342.X → ℝ) (u 0))
-  rw [isUpperVector_one_iff]
+  refine (isUpperVector_one_iff table342 (fun x : Fin table342.X => l x)).mp ?_
   change (∀ x : Fin 3, 0 ≤ l x ∧ l x ≤ 1) ∧
     ∀ p : Fin 3 → ℝ, IsProbDist p → g table342 p ≤ ∑ x : Fin 3, p x * l x
   have hH : (48 : ℝ) ≤ H342 := by norm_num [H342]
@@ -11135,21 +11204,21 @@ private lemma table342_joint_upperVector :
       let p : ℝ := if qoth.1 = 2 then 1 / 4 else 0
       ⟨fun a => if a.1 = 0 then p else 1 - p,
         fun a => by
-          rcases a with ⟨a, ha⟩
-          dsimp [table342] at ha
-          interval_cases a <;> dsimp [p]
-          · simp only [↓reduceIte]; split_ifs <;> norm_num
-          · simp only [one_ne_zero, ↓reduceIte]; split_ifs <;> norm_num,
+          fin_cases a <;> dsimp [p]
+          · have h0 : ((0 : Fin 2).1 = 0) := rfl
+            simp only [h0, ↓reduceIte]; split_ifs <;> norm_num
+          · have h1 : ((1 : Fin 2).1 ≠ 0) := by decide
+            simp only [h1, ↓reduceIte]; split_ifs <;> norm_num,
         by rw [ch03_sum_fin2 (rfl : table342.A = 2)]; simp⟩
     else if qme.1 = 1 then
       let p : ℝ := if qoth.1 = 2 then 2 / 5 else 3 / 5
       ⟨fun a => if a.1 = 0 then p else 1 - p,
         fun a => by
-          rcases a with ⟨a, ha⟩
-          dsimp [table342] at ha
-          interval_cases a <;> dsimp [p]
-          · simp only [↓reduceIte]; split_ifs <;> norm_num
-          · simp only [one_ne_zero, ↓reduceIte]; split_ifs <;> norm_num,
+          fin_cases a <;> dsimp [p]
+          · have h0 : ((0 : Fin 2).1 = 0) := rfl
+            simp only [h0, ↓reduceIte]; split_ifs <;> norm_num
+          · have h1 : ((1 : Fin 2).1 ≠ 0) := by decide
+            simp only [h1, ↓reduceIte]; split_ifs <;> norm_num,
         by rw [ch03_sum_fin2 (rfl : table342.A = 2)]; simp⟩
     else diracSimplex table342.hA ⟨0, by decide⟩
   have hdec1 : ∀ (qme qoth : Fin 4) (x : Fin 3),
@@ -11162,9 +11231,10 @@ private lemma table342_joint_upperVector :
     dsimp [decL]
     fin_cases qme <;> fin_cases x <;>
       simp only [Fin.isValue, Fin.sum_univ_two, diracSimplex, table342, rawLoss342,
-        pairedE342, pairedF342, pairedU342, pairedV342] <;>
-      try (fin_cases qoth <;> simp <;> (first | norm_num | ring); done)
-    all_goals norm_num
+        pairedE342, pairedF342, pairedU342, pairedV342]
+    all_goals
+      by_cases hq2 : qoth.1 = 2 <;> simp [hq2] <;>
+        first | (norm_num; done) | (ring; done) | (field_simp [hH_pos.ne']; norm_num)
   have hdec2 : ∀ (q : Fin 2 → Fin 4) (u : Word 3 2),
       (∑ pos : Fin 2, ∑ a : Fin 2, (decL q pos).probs a * (table342.c (u pos) (q pos) a : ℝ)) ≤
       lL u := by
@@ -11180,7 +11250,8 @@ private lemma table342_joint_upperVector :
       have hq_eq : (fun pos : Fin 2 => if pos.1 = 0 then q 0 else q 1) = q :=
         funext fun pos => by fin_cases pos <;> rfl
       have h := hdec1 (q 0) (q 1) (u 0)
-      rwa [hq_eq] at h
+      erw [hq_eq] at h
+      exact h
     have hp1 : (∑ a : Fin 2, (decL q 1).probs a * (table342.c (u 1) (q 1) a : ℝ)) =
         ((if (q 1).1 = 0 then pairedE342 (q 0).1 (u 1).1
           else if (q 1).1 = 1 then pairedF342 (q 0).1 (u 1).1
@@ -11211,8 +11282,8 @@ private lemma table342_joint_upperVector :
     dsimp [lL]
     rw [div_le_iff₀ hH_pos]
     have hR : (L342Raw (u 0) (u 1) : ℝ) ≤ 18 := by exact_mod_cast h18
-    have h2_eq : ((2 : ℕ+) : ℝ) = 2 := by norm_num
-    rw [h2_eq]
+    have h2_eq : ((2 : ℕ+).1 : ℝ) = 2 := by norm_num [PNat.val_ofNat]
+    erw [h2_eq]
     linarith
   · let m_pos : Fin 2 → Fin table342.X → ℝ := fun pos x =>
       ∑ u : Word table342.X (2 : ℕ+).1, if u pos = x then μ u else 0
@@ -11274,7 +11345,7 @@ private noncomputable def theta342 (t : ℝ) : Fin 3 → ℝ :=
   let T := 1 + z ^ 3 * (1 + z + z ^ 2) / (1 + z) + (1 + z ^ 4 / (1 + z))
   ![1 / T, (z ^ 3 * (1 + z + z ^ 2) / (1 + z)) / T, (1 + z ^ 4 / (1 + z)) / T]
 
-private noncomputable def v342 (t : ℝ) : ℝ :=
+noncomputable def v342 (t : ℝ) : ℝ :=
   let z := t⁻¹
   let S := (t - 1) / (1 + z ^ 3) + t + 1
   z ^ 6 * (1 - (t / S) * (1 - z ^ 3))
@@ -11308,7 +11379,13 @@ private lemma w342_W_eq_v {t : ℝ} (ht : 0 < t) :
       have hnum : 0 < (t - 1) + t * (1 + t⁻¹ ^ 3) := by
         have hinv : t * t⁻¹ ^ 3 = t⁻¹ ^ 2 := by
           rw [pow_succ', ← mul_assoc, mul_inv_cancel₀ ht.ne', one_mul]
-        nlinarith [sq_nonneg (t⁻¹)]
+        by_cases ht1 : 1 ≤ t
+        · have hpos2 : 0 < t * (1 + t⁻¹ ^ 3) := by positivity
+          linarith
+        · have ht_lt1 : t < 1 := lt_of_not_ge ht1
+          have hinv_gt1 : 1 < t⁻¹ := (one_lt_inv₀ ht_pos).mpr ht_lt1
+          have hinv2_gt1 : 1 < t⁻¹ ^ 2 := one_lt_pow₀ hinv_gt1 (by decide)
+          linarith
       nlinarith [div_pos hnum this]
     exact this.ne'
   have h1z : 1 + t⁻¹ ^ 3 ≠ 0 := by positivity
@@ -11325,7 +11402,14 @@ private lemma W_theta342_eq_v {t : ℝ} (ht : 0 < t) :
     have : 0 < 1 + t⁻¹ ^ 3 := by positivity
     have hinv : t * t⁻¹ ^ 3 = t⁻¹ ^ 2 := by
       rw [pow_succ', ← mul_assoc, mul_inv_cancel₀ ht.ne', one_mul]
-    have hnum : 0 < (t - 1) + t * (1 + t⁻¹ ^ 3) := by nlinarith [sq_nonneg (t⁻¹)]
+    have hnum : 0 < (t - 1) + t * (1 + t⁻¹ ^ 3) := by
+      by_cases ht1 : 1 ≤ t
+      · have hpos2 : 0 < t * (1 + t⁻¹ ^ 3) := by positivity
+        linarith
+      · have ht_lt1 : t < 1 := lt_of_not_ge ht1
+        have hinv_gt1 : 1 < t⁻¹ := (one_lt_inv₀ ht_pos).mpr ht_lt1
+        have hinv2_gt1 : 1 < t⁻¹ ^ 2 := one_lt_pow₀ hinv_gt1 (by decide)
+        linarith
     have hsum : (t - 1) / (1 + t⁻¹ ^ 3) + t = ((t - 1) + t * (1 + t⁻¹ ^ 3)) / (1 + t⁻¹ ^ 3) := by
       field_simp [this.ne']
     linarith [div_pos hnum this]
@@ -11354,13 +11438,15 @@ private lemma table342_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 1003 /
   have hz_pos : 0 < z := inv_pos.mpr ht_pos
   have hz_nn : 0 ≤ z := hz_pos.le
   have hz_lt1 : z < 1 := inv_lt_one_of_one_lt₀ ht_lo
-  have hH_pos : (0 : ℝ) < (H342 : ℝ) := by positivity
+  have hH_pos : (0 : ℝ) < (H342 : ℝ) := Nat.cast_pos.mpr (by unfold H342; positivity)
   let s : ℝ := (H342 : ℝ) * log2 t
   have hs_nn : 0 ≤ s := mul_nonneg hH_pos.le (log2_nonneg ht_lo.le)
   have hpow_z : ∀ x : ℝ, (2 : ℝ) ^ (-s * (x / H342)) = z ^ x := fun x => by
     have heq : -s * (x / H342) = log2 t * (-x) := by dsimp [s]; field [hH_pos.ne']
     rw [heq, Real.rpow_mul (by norm_num), two_rpow_log2_eq ht_pos, Real.rpow_neg ht_pos.le,
-      inv_rpow ht_pos.le]
+      Real.inv_rpow ht_pos.le]
+  have hpow_z' : ∀ x : ℝ, (2 : ℝ) ^ (-(s * (x / H342))) = z ^ x := fun x => by
+    rw [← neg_mul]; exact hpow_z x
   let lA : Fin 3 → ℝ :=
     fun x => if x.1 = 0 then 12 / H342 else if x.1 = 1 then 6 / H342 else 9 / H342
   let lB : Fin 3 → ℝ :=
@@ -11369,19 +11455,19 @@ private lemma table342_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 1003 /
     fun x => if x.1 = 0 then 6 / H342 else if x.1 = 1 then 9 / H342 else 6 / H342
   have hlA : IsUpperVector table342 1 (fun u => lA (u 0)) := by
     convert table342_one_letter_strategy (1 / 4) (2 / 5) (by norm_num) (by norm_num)
-      (by norm_num) (by norm_num) using 2
+      (by norm_num) (by norm_num) using 1
     ext u
     obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
     rw [hx0]; fin_cases x0 <;> simp [lA] <;> norm_num
   have hlB : IsUpperVector table342 1 (fun u => lB (u 0)) := by
     convert table342_one_letter_strategy (1 / 8) (7 / 15) (by norm_num) (by norm_num)
-      (by norm_num) (by norm_num) using 2
+      (by norm_num) (by norm_num) using 1
     ext u
     obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
     rw [hx0]; fin_cases x0 <;> simp [lB] <;> norm_num
   have hlC : IsUpperVector table342 1 (fun u => lC (u 0)) := by
     convert table342_one_letter_strategy 0 (3 / 5) (by norm_num) (by norm_num)
-      (by norm_num) (by norm_num) using 2
+      (by norm_num) (by norm_num) using 1
     ext u
     obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
     rw [hx0]; fin_cases x0 <;> simp [lC] <;> norm_num
@@ -11396,7 +11482,8 @@ private lemma table342_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 1003 /
       refine ⟨1, ?_⟩; rintro w ⟨l, hl, rfl⟩
       calc ∑ u, P u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P u * 1 :=
             Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
-              (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by nlinarith [hl.1 u, hs_nn]))
+              (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
+                (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs_nn) (hl.1 u)))
               (hP.1 u))
         _ = 1 := by simpa using hP.2
     let lcol : Fin 3 → Word table342.X 1 → ℝ := fun j u =>
@@ -11410,7 +11497,10 @@ private lemma table342_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 1003 /
         obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
         rw [hx0]
         fin_cases x0 <;> fin_cases j <;>
-          simp [lcol, lA, lB, lC, W342, hpow_z, Real.rpow_natCast]
+          simp only [lcol, lA, lB, lC, W342, Fin.val_zero, Fin.val_one, Fin.val_two,
+            Nat.one_ne_zero, Nat.zero_ne_one, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one, ↓reduceIte,
+            Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+            Matrix.tail_cons, Matrix.head_cons, hpow_z'] <;> norm_cast
       simp_rw [hterm, mul_comm (theta342 t _)]
       exact W_theta342_eq_v ht_pos (u 0)
     have havg : v342 t = ∑ j : Fin 3, theta342 t j *
@@ -11435,12 +11525,15 @@ private lemma table342_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 1003 /
               mul_le_mul_of_nonneg_left (hall j).le (hth.1 j))
             ⟨j0, Finset.mem_univ j0, mul_lt_mul_of_pos_left (hall j0) hj0⟩
         _ = v342 t := by rw [← Finset.sum_mul, hth.2, one_mul]
-    linarith
+    exact lt_irrefl _ (havg ▸ hsum_lt)
   have hub : V_b table342 1 s ≤ v342 t + 6072 / (H342 : ℝ) := by
     let Pw : Word table342.X 1 → ℝ := fun u => w342 t (u 0)
     have hw := w342_prob ht_lo.le
     have hPw : IsProbDist Pw := ⟨fun u => hw.1 _, by
-      rw [← Equiv.sum_comp e1.symm]; simpa [Pw, e1] using hw.2⟩
+      have hs_eq : ∑ u : Word table342.X 1, Pw u = ∑ x : Fin 3, w342 t x := by
+        rw [← Equiv.sum_comp e1.symm]
+        exact Finset.sum_congr rfl (fun x _ => rfl)
+      exact hs_eq.trans hw.2⟩
     refine le_trans (csInf_le ⟨0, by
       rintro v ⟨P', hP', rfl⟩
       exact le_trans (Finset.sum_nonneg (fun u _ =>
@@ -11450,7 +11543,7 @@ private lemma table342_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 1003 /
           calc ∑ u, P' u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P' u * 1 :=
                 Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
                   (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
-                    (by nlinarith [hl.1 u, hs_nn])) (hP'.1 u))
+                    (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs_nn) (hl.1 u))) (hP'.1 u))
             _ = 1 := by simpa using hP'.2⟩
           ⟨fun _ => 1,
             by simpa only [pnat_one_val, Nat.cast_one] using const_upperVector table342 1,
@@ -11463,11 +11556,12 @@ private lemma table342_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 1003 /
       have hu : l u = lr (u 0) / H342 := by
         have hu0 : u = (fun _ => u 0) := by
           ext i
-          have hzero := Nat.lt_one_iff.mp (Nat.lt_of_lt_of_eq i.2 pnat_one_val)
-          exact Fin.ext (by simp [hzero])
-        rw [← hu0]; dsimp [lr]; field [hH_pos.ne']
+          exact Fin.ext (Nat.lt_one_iff.mp (Nat.lt_of_lt_of_eq i.2 pnat_one_val))
+        dsimp [lr]
+        conv_lhs => rw [hu0]
+        field [hH_pos.ne']
       rw [hu, hpow_z]
-    rw [← Equiv.sum_comp e1.symm]
+    erw [← Equiv.sum_comp e1.symm]
     have hsum_rew : (∑ x : Fin 3, Pw (e1.symm x) * (2 : ℝ) ^ (-s * l (e1.symm x))) =
         ∑ x : Fin 3, w342 t x * z ^ (lr x) := by
       refine Finset.sum_congr rfl (fun x _ => ?_)
@@ -11797,7 +11891,9 @@ private lemma table342_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 1003 /
               have hcomb : ∀ x : Fin 3,
                   (1 - lam) * (if x.1 = 0 then (6 : ℝ) else if x.1 = 1 then 9 else 6) +
                   lam * (if x.1 = 0 then (6 : ℝ) else if x.1 = 1 then 7 else 8) ≤ l' x := by
-                intro x; fin_cases x <;> simp [lam] <;> linarith [hl'_ge6 0]
+                intro x; fin_cases x
+              all_goals simp [lam]
+              all_goals linarith [hl'_ge6 0]
               calc ∑ x : Fin 3, w342 t x * z ^ (l' x)
                   ≤ ∑ x : Fin 3, w342 t x * ((1 - lam) * z ^ (if x.1 = 0 then (6 : ℝ) else
                       if x.1 = 1 then 9 else 6) + lam * z ^ (if x.1 = 0 then (6 : ℝ) else
@@ -11827,7 +11923,9 @@ private lemma table342_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 1003 /
               have hcomb : ∀ x : Fin 3,
                   (1 - lam) * (if x.1 = 0 then (6 : ℝ) else if x.1 = 1 then 7 else 8) +
                   lam * (if x.1 = 0 then (12 : ℝ) else if x.1 = 1 then 6 else 9) ≤ l' x := by
-                intro x; fin_cases x <;> simp [lam] <;> linarith
+                intro x; fin_cases x
+              all_goals simp [lam]
+              all_goals linarith
               calc ∑ x : Fin 3, w342 t x * z ^ (l' x)
                   ≤ ∑ x : Fin 3, w342 t x * ((1 - lam) * z ^ (if x.1 = 0 then (6 : ℝ) else
                       if x.1 = 1 then 7 else 8) + lam * z ^ (if x.1 = 0 then (12 : ℝ) else
@@ -11908,25 +12006,55 @@ private lemma w342_joint_gain_eq {t : ℝ} (ht : 0 < t) :
     Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, Fin.isValue]
   linear_combination (w342 t 0 * z ^ 6 + w342 t 0 * z ^ 6) * hAC
 
-private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_hi : t ≤ 1003 / 1000) :
-    V_b table342 1 ((H342 : ℝ) * log2 t) ^ 2 < V_b table342 2 ((H342 : ℝ) * log2 t) := by
+private lemma table342_v_bounds {t : ℝ} (ht1 : 1 < t) (ht_hi : t ≤ 1003 / 1000) :
+    (1 / 2 : ℝ) < v342 t ∧ v342 t ≤ 1 := by
+  have ht_pos : 0 < t := by linarith
+  let z : ℝ := t⁻¹
+  have hz_pos : 0 < z := inv_pos.mpr ht_pos
+  have hz_lt1 : z < 1 := inv_lt_one_of_one_lt₀ ht1
+  have hz_lo : (1000 / 1003 : ℝ) ≤ z := by
+    dsimp [z]; rw [inv_eq_one_div, le_div_iff₀ ht_pos]; linarith
+  have hw := w342_prob ht1.le
+  have hC_eq : ∑ i : Fin 3,
+      w342 t i * z ^ (if i.1 = 0 then (6 : ℕ) else if i.1 = 1 then 9 else 6) = v342 t := by
+    simpa [W342, z] using w342_W_eq_v ht_pos 2
+  have hv_ge_half : (1 / 2 : ℝ) < v342 t := by
+    have hz9 : (1 / 2 : ℝ) < z ^ 9 := by
+      have := pow_le_pow_left₀ (by norm_num) hz_lo 9
+      linarith [this, (by norm_num : (1 / 2 : ℝ) < (1000 / 1003 : ℝ) ^ 9)]
+    have h9_le : z ^ 9 ≤ v342 t := by
+      rw [← hC_eq]
+      calc z ^ 9 = ∑ i : Fin 3, w342 t i * z ^ 9 := by rw [← Finset.sum_mul, hw.2, one_mul]
+        _ ≤ _ := Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (by
+            fin_cases i <;>
+              [exact pow_le_pow_of_le_one hz_pos.le hz_lt1.le (by decide); exact le_rfl;
+              exact pow_le_pow_of_le_one hz_pos.le hz_lt1.le (by decide)]) (hw.1 i))
+    linarith
+  have hv_le_1 : v342 t ≤ 1 := by
+    rw [← hC_eq]
+    calc ∑ i : Fin 3, w342 t i * z ^ _ ≤ ∑ i : Fin 3, w342 t i * 1 :=
+          Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left
+            (pow_le_one₀ hz_pos.le hz_lt1.le) (hw.1 i))
+      _ = 1 := by simpa using hw.2
+  exact ⟨hv_ge_half, hv_le_1⟩
+
+private lemma table342_matrix_gap {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_hi : t ≤ 1003 / 1000) :
+    ∃ wt : Fin 3 → Fin 3 → ℝ,
+      (∀ a b : Fin 3, 0 ≤ wt a b) ∧
+      (∀ u0 u1 : Fin 3,
+        (∑ a : Fin 3, ∑ b : Fin 3, wt a b * (W342 t⁻¹ u0 a * W342 t⁻¹ u1 b)) +
+          (10 : ℝ) ^ (-26 : ℤ) * t⁻¹ ^ (L342Raw u0 u1) = v342 t ^ 2) ∧
+      (∑ a : Fin 3, ∑ b : Fin 3, wt a b) + (10 : ℝ) ^ (-26 : ℤ) ≤ 1 - (10 : ℝ) ^ (-42 : ℤ) := by
   have ht1 : 1 < t := by linarith
   have ht_pos : 0 < t := by linarith
   let z : ℝ := t⁻¹
   have hz_pos : 0 < z := inv_pos.mpr ht_pos
   have hz_lt1 : z < 1 := inv_lt_one_of_one_lt₀ ht1
   have hz_lo : (1000 / 1003 : ℝ) ≤ z := by
-    dsimp [z]; rw [le_inv_comm₀ (by norm_num) ht_pos]; exact ht_hi
+    dsimp [z]; rw [inv_eq_one_div, le_div_iff₀ ht_pos]; linarith
   have hz_hi : z ≤ 20000 / 20001 := by
-    dsimp [z]; rw [inv_le_comm₀ ht_pos (by norm_num)]; exact ht_lo
+    dsimp [z]; rw [inv_eq_one_div, div_le_iff₀ ht_pos]; linarith
   have h1z_lo : (1 / 20001 : ℝ) ≤ 1 - z := by linarith
-  have hH_pos : (0 : ℝ) < (H342 : ℝ) := by positivity
-  let s : ℝ := (H342 : ℝ) * log2 t
-  have hs_nn : 0 ≤ s := mul_nonneg hH_pos.le (log2_nonneg ht1.le)
-  have hpow_z : ∀ x : ℝ, (2 : ℝ) ^ (-s * (x / H342)) = z ^ x := fun x => by
-    have heq : -s * (x / H342) = log2 t * (-x) := by dsimp [s]; field [hH_pos.ne']
-    rw [heq, Real.rpow_mul (by norm_num), two_rpow_log2_eq ht_pos, Real.rpow_neg ht_pos.le,
-      inv_rpow ht_pos.le]
   have hdet_lb : (10 : ℝ) ^ (-10 : ℤ) < |detW342 z| := by
     have hz18 : (1 / 2 : ℝ) < z ^ 18 := by
       have := pow_le_pow_left₀ (by norm_num) hz_lo 18
@@ -11936,16 +12064,17 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
       rw [heq]; nlinarith [hz_pos]
     have h1z6 : (1 / 20001 : ℝ) ≤ 1 - z ^ 6 := by
       have heq : 1 - z ^ 6 = (1 - z) * (1 + z + z ^ 2 + z ^ 3 + z ^ 4 + z ^ 5) := by ring
-      rw [heq]; have : 1 ≤ 1 + z + z ^ 2 + z ^ 3 + z ^ 4 + z ^ 5 := by
-        have := hz_pos; positivity
+      rw [heq]
+      have hge1 : 1 ≤ 1 + z + z ^ 2 + z ^ 3 + z ^ 4 + z ^ 5 := by
+        linarith [(by positivity : 0 ≤ z + z ^ 2 + z ^ 3 + z ^ 4 + z ^ 5)]
       nlinarith
     have hzz3 : (1 : ℝ) ≤ z + z ^ 3 := by
       have := pow_le_pow_left₀ (by norm_num) hz_lo 3
       linarith [hz_lo, this, (by norm_num : (1 : ℝ) ≤ 1000 / 1003 + (1000 / 1003) ^ 3)]
     have hpos_det : 0 <
       z ^ 18 * (1 - z ^ 2) * ((1 - z ^ 6) * (z + z ^ 3) + (1 - z ^ 3) * (1 - z)) := by
-      have h13 : 0 < (1 - z ^ 3) * (1 - z) := mul_pos (sub_pos.mpr (pow_lt_one₀ hz_pos.le hz_lt1
-        (by decide))) (by linarith)
+      have h13 : 0 < (1 - z ^ 3) * (1 - z) :=
+        mul_pos (sub_pos.mpr (pow_lt_one₀ hz_pos.le hz_lt1 (by decide))) (by linarith)
       positivity
     have hdet_abs : |detW342 z| =
         z ^ 18 * (1 - z ^ 2) * ((1 - z ^ 6) * (z + z ^ 3) + (1 - z ^ 3) * (1 - z)) := by
@@ -11954,38 +12083,33 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
         -(z ^ 18 * (1 - z ^ 2) * ((1 - z ^ 6) * (z + z ^ 3) + (1 - z ^ 3) * (1 - z))) by ring,
         abs_neg, abs_of_pos hpos_det]
     rw [hdet_abs]
-    have h13 : 0 ≤ (1 - z ^ 3) * (1 - z) := mul_nonneg (sub_nonneg.mpr (pow_le_one₀ hz_pos.le
-      hz_lt1.le)) (by linarith)
-    have hbr : (1 / 20001 : ℝ) ≤ (1 - z ^ 6) * (z + z ^ 3) + (1 - z ^ 3) * (1 - z) := by
-      nlinarith
+    have h13 : 0 ≤ (1 - z ^ 3) * (1 - z) :=
+      mul_nonneg (sub_nonneg.mpr (pow_le_one₀ hz_pos.le hz_lt1.le)) (by linarith)
+    have hbr : (1 / 20001 : ℝ) ≤ (1 - z ^ 6) * (z + z ^ 3) + (1 - z ^ 3) * (1 - z) := by nlinarith
+    have h1 : (1 / 2 : ℝ) * (1 / 20001) < z ^ 18 * (1 - z ^ 2) := by nlinarith
     have hmul : (1 / 2 : ℝ) * (1 / 20001) * (1 / 20001) <
-        z ^ 18 * (1 - z ^ 2) * ((1 - z ^ 6) * (z + z ^ 3) + (1 - z ^ 3) * (1 - z)) := by
-      have h1 : (1 / 2 : ℝ) * (1 / 20001) < z ^ 18 * (1 - z ^ 2) :=
-        mul_lt_mul' hz18.le h1z2 (by norm_num) (by positivity) |> fun _ =>
-          by nlinarith
-      exact mul_lt_mul h1 hbr (by norm_num) (by positivity)
-    linarith [hmul, (by norm_num : (10 : ℝ) ^ (-10 : ℤ) < (1 / 2 : ℝ) * (1 / 20001) * (1 / 20001))]
+        z ^ 18 * (1 - z ^ 2) * ((1 - z ^ 6) * (z + z ^ 3) + (1 - z ^ 3) * (1 - z)) :=
+      mul_lt_mul h1 hbr (by norm_num) (by positivity)
+    exact lt_trans (by norm_num) hmul
   have hdet_ne : detW342 z ≠ 0 := fun h => by
     rw [h, abs_zero] at hdet_lb; linarith [(by positivity : (0 : ℝ) ≤ (10 : ℝ) ^ (-10 : ℤ))]
-  have hadj_abs : ∀ i j : Fin 3, |adjW342 z i j| ≤ 1 := by
-    have hW_01 : ∀ i j : Fin 3, 0 ≤ W342 z i j ∧ W342 z i j ≤ 1 := fun i j => by
-      fin_cases i <;> fin_cases j <;> simp [W342] <;>
-        exact ⟨pow_nonneg hz_pos.le _, pow_le_one₀ hz_pos.le hz_lt1.le⟩
-    intro i j; dsimp [adjW342]
-    have ha := hW_01 ⟨(i.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩ ⟨(j.1 + 1) % 3,
-      Nat.mod_lt _ (by decide)⟩
-    have hb := hW_01 ⟨(i.1 + 2) % 3, Nat.mod_lt _ (by decide)⟩ ⟨(j.1 + 2) % 3,
-      Nat.mod_lt _ (by decide)⟩
-    have hc := hW_01 ⟨(i.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩ ⟨(j.1 + 2) % 3,
-      Nat.mod_lt _ (by decide)⟩
-    have hd := hW_01 ⟨(i.1 + 2) % 3, Nat.mod_lt _ (by decide)⟩ ⟨(j.1 + 1) % 3,
-      Nat.mod_lt _ (by decide)⟩
-    rw [abs_le]
-    constructor <;> nlinarith [ha.1, ha.2, hb.1, hb.2, hc.1, hc.2, hd.1, hd.2]
   let Winv : Fin 3 → Fin 3 → ℝ := fun j k => adjW342 z k j / detW342 z
-  have hWinv_abs : ∀ j k : Fin 3, |Winv j k| < (10 : ℝ) ^ (10 : ℕ) := fun j k => by
-    dsimp [Winv]
-    rw [abs_div]
+  have hWinv_abs : ∀ j k : Fin 3, |Winv j k| < (10 : ℝ) ^ (10 : ℕ) := by
+    have hadj_abs : ∀ i j : Fin 3, |adjW342 z i j| ≤ 1 := by
+      have hW_01 : ∀ i j : Fin 3, 0 ≤ W342 z i j ∧ W342 z i j ≤ 1 := fun i j => by
+        fin_cases i <;> fin_cases j <;> simp [W342] <;>
+          exact ⟨pow_nonneg hz_pos.le _, pow_le_one₀ hz_pos.le hz_lt1.le⟩
+      intro i j; dsimp [adjW342]
+      have ha := hW_01 ⟨(i.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩ ⟨(j.1 + 1) % 3,
+        Nat.mod_lt _ (by decide)⟩
+      have hb := hW_01 ⟨(i.1 + 2) % 3, Nat.mod_lt _ (by decide)⟩ ⟨(j.1 + 2) % 3,
+        Nat.mod_lt _ (by decide)⟩
+      have hc := hW_01 ⟨(i.1 + 1) % 3, Nat.mod_lt _ (by decide)⟩ ⟨(j.1 + 2) % 3,
+        Nat.mod_lt _ (by decide)⟩
+      have hd := hW_01 ⟨(i.1 + 2) % 3, Nat.mod_lt _ (by decide)⟩ ⟨(j.1 + 1) % 3,
+        Nat.mod_lt _ (by decide)⟩
+      rw [abs_le]; constructor <;> nlinarith [ha.1, ha.2, hb.1, hb.2, hc.1, hc.2, hd.1, hd.2]
+    intro j k; dsimp [Winv]; rw [abs_div]
     calc |adjW342 z k j| / |detW342 z| ≤ 1 / |detW342 z| :=
           div_le_div_of_nonneg_right (hadj_abs k j) (abs_nonneg _)
       _ < 1 / (10 : ℝ) ^ (-10 : ℤ) := one_div_lt_one_div_of_lt (by positivity) hdet_lb
@@ -12016,19 +12140,7 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
         Finset.sum_lt_sum (fun j _ => (hterm 0 j).le) ⟨0, Finset.mem_univ 0, hterm 0 0⟩⟩
     linarith [hsum, hlt, (by norm_num : 9 * (10 : ℝ) ^ (20 : ℕ) < (10 : ℝ) ^ (22 : ℕ))]
   have htheta_ge : ∀ i : Fin 3, (1 / 5 : ℝ) ≤ theta342 t i := by
-    have hT_ub : 1 + z ^ 3 * (1 + z + z ^ 2) / (1 + z) + (1 + z ^ 4 / (1 + z)) ≤ 4 := by
-      have h1 : z ^ 3 * (1 + z + z ^ 2) / (1 + z) ≤ 3 / 2 := by
-        have hz3 : z ^ 3 ≤ 1 := pow_le_one₀ hz_pos.le hz_lt1.le
-        have h12 : 1 + z + z ^ 2 ≤ 3 := by nlinarith [hz_pos, hz_lt1]
-        have hden : 1 ≤ 1 + z := by linarith [hz_pos]
-        calc _ ≤ 1 * 3 / (1 + z) := by gcongr; positivity
-          _ ≤ 3 / 1 := by gcongr
-          _ = 3 := by norm_num
-        -- Wait: `3 / 2` needs `z + 1 ≥ 2`? No!
-        -- At `z ≤ 1`, `1 + z ≈ 2`, at `z = 1000/1003`, `(1+z) ≥ 1.99`!
-        -- Better use `4.5 ≤ 5` so numerator ≤ 3/2 is NOT needed, just ≤ 1 + 1.6 + 1.6 = 4.2 ≤ 5!
-      have hT_pos : 0 < 1 + z ^ 3 * (1 + z + z ^ 2) / (1 + z) + (1 + z ^ 4 / (1 + z)) := by
-        positivity
+    have hT_ub : 1 + z ^ 3 * (1 + z + z ^ 2) / (1 + z) + (1 + z ^ 4 / (1 + z)) ≤ 5 := by
       have h1z_ge : (3 / 2 : ℝ) ≤ 1 + z := by linarith [hz_lo]
       have h2 : z ^ 3 * (1 + z + z ^ 2) / (1 + z) ≤ 2 := by
         have hz3 : z ^ 3 ≤ 1 := pow_le_one₀ hz_pos.le hz_lt1.le
@@ -12038,10 +12150,9 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
         have hz4 : z ^ 4 ≤ 1 := pow_le_one₀ hz_pos.le hz_lt1.le
         rw [div_le_one (by linarith)]; linarith
       linarith
-    have hT_le5 : 1 + z ^ 3 * (1 + z + z ^ 2) / (1 + z) + (1 + z ^ 4 / (1 + z)) ≤ 5 := by linarith
-    have hT_pos : 0 < 1 + z ^ 3 * (1 + z + z ^ 2) / (1 + z) + (1 + z ^ 4 / (1 + z)) := by positivity
-    intro i
-    fin_cases i
+    have hT_pos : 0 < 1 + z ^ 3 * (1 + z + z ^ 2) / (1 + z) + (1 + z ^ 4 / (1 + z)) := by
+      positivity
+    intro i; fin_cases i
     · dsimp [theta342]; rw [le_div_iff₀ hT_pos]; linarith
     · dsimp [theta342]; rw [le_div_iff₀ hT_pos]
       have hnum : (1 : ℝ) ≤ z ^ 3 * (1 + z + z ^ 2) / (1 + z) := by
@@ -12061,14 +12172,12 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
   have hwt_nn : ∀ a b : Fin 3, 0 ≤ wt a b := fun a b => by
     have h1 : (1 / 25 : ℝ) ≤ theta342 t a * theta342 t b :=
       mul_le_mul (htheta_ge a) (htheta_ge b) (by norm_num) (by linarith [htheta_ge a])
-    have h2 : eta * gamma a b ≤ (10 : ℝ) ^ (-4 : ℤ) := by
+    have h2 : eta * gamma a b ≤ 1 / 10000 := by
       have hab : gamma a b ≤ |gamma a b| := le_abs_self _
-      have := (hgamma_abs a b).le
       calc eta * gamma a b ≤ eta * (10 : ℝ) ^ (22 : ℕ) :=
-            mul_le_mul_of_nonneg_left (le_trans hab this) heta_pos.le
-        _ = (10 : ℝ) ^ (-4 : ℤ) := by dsimp [eta]; norm_num
-    dsimp [wt]; linarith [(by norm_num : (10 : ℝ) ^ (-4 : ℤ) ≤ 1 / 25)]
-  let tot : ℝ := (∑ a : Fin 3, ∑ b : Fin 3, wt a b) + eta
+            mul_le_mul_of_nonneg_left (le_trans hab (hgamma_abs a b).le) heta_pos.le
+        _ = 1 / 10000 := by dsimp [eta]; norm_num
+    dsimp [wt]; linarith
   have hrow_sum : ∀ u0 u1 : Fin 3,
       (∑ a : Fin 3, ∑ b : Fin 3, wt a b * (W342 z u0 a * W342 z u1 b)) + eta * z ^ (L342Raw u0 u1) =
       v342 t ^ 2 := by
@@ -12078,9 +12187,17 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
       have hexp : ∀ a b : Fin 3, gamma a b * (W342 z u0 a * W342 z u1 b) =
           ∑ i : Fin 3, ∑ j : Fin 3,
             (W342 z u0 a * Winv a i) * (W342 z u1 b * Winv b j) * z ^ (L342Raw i j) := by
-        intro a b; dsimp [gamma]; simp_rw [Finset.sum_mul]; refine Finset.sum_congr rfl (fun i _ =>
-          Finset.sum_congr rfl (fun j _ => by ring))
+        intro a b; dsimp [gamma]; simp_rw [Finset.sum_mul]
+        exact Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by ring))
       simp_rw [hexp]
+      have hinner : ∀ i j : Fin 3,
+          (∑ a : Fin 3, ∑ b : Fin 3,
+            (W342 z u0 a * Winv a i) * (W342 z u1 b * Winv b j) * z ^ (L342Raw i j)) =
+          (∑ a : Fin 3, W342 z u0 a * Winv a i) * (∑ b : Fin 3, W342 z u1 b * Winv b j) *
+            z ^ (L342Raw i j) := fun i j => by
+        rw [Finset.sum_mul]
+        simp_rw [Finset.mul_sum, Finset.sum_mul]
+        exact Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => by ring))
       have hcomm1 : (∑ a, ∑ b, ∑ i, ∑ j,
           (W342 z u0 a * Winv a i) * (W342 z u1 b * Winv b j) * z ^ (L342Raw i j)) =
           ∑ i, ∑ j, (∑ a, W342 z u0 a * Winv a i) * (∑ b, W342 z u1 b * Winv b j) *
@@ -12098,16 +12215,14 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
                       (W342 z u0 a * Winv a i) * (W342 z u1 b * Winv b j) * z ^ (L342Raw i j) :=
                     Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
                 _ = _ := Finset.sum_comm
-          _ = _ := Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by
-              simp_rw [← Finset.sum_mul, ← Finset.mul_sum]; ring))
+          _ = _ := Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => hinner i j))
       rw [hcomm1]
       have hWW : ∀ u k : Fin 3, ∑ a : Fin 3, W342 z u a * Winv a k = if u = k then 1 else 0 := by
         intro u k
         have heq : ∑ a : Fin 3, W342 z u a * Winv a k =
             (∑ a : Fin 3, W342 z u a * adjW342 z k a) / detW342 z := by
           simp only [Winv, div_eq_mul_inv, ← mul_assoc, ← Finset.sum_mul]
-        rw [heq, W342_adj_id z u k]
-        split_ifs <;> simp [div_self hdet_ne]
+        rw [heq, W342_adj_id z u k]; split_ifs <;> simp [div_self hdet_ne]
       simp_rw [hWW]
       rw [Finset.sum_eq_single u0 _ (fun h => False.elim (h (Finset.mem_univ _)))]
       · rw [Finset.sum_eq_single u1 _ (fun h => False.elim (h (Finset.mem_univ _)))]
@@ -12135,8 +12250,8 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
       linarith [this, (by norm_num : (1 / 2 : ℝ) < (1000 / 1003 : ℝ) ^ 12)]
     have hw0_lb : (t - 1) / 6 ≤ w342 t 0 := by
       have hS_le3 : (t - 1) / (1 + z ^ 3) + t + 1 ≤ 3 := by
-        have : (t - 1) / (1 + z ^ 3) ≤ t - 1 :=
-          div_le_self (by linarith) (by have := hz_pos; positivity)
+        have h1 : (t - 1) / (1 + z ^ 3) ≤ t - 1 :=
+          div_le_self (by linarith) (le_add_of_nonneg_right (pow_nonneg hz_pos.le 3))
         linarith
       have h1z3 : 1 + z ^ 3 ≤ 2 := by have := pow_le_one₀ hz_pos.le hz_lt1.le; linarith
       dsimp [w342]
@@ -12149,40 +12264,16 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
       pow_le_pow_left₀ (by norm_num) (by linarith) 2
     have h1z6 : (1 / 40000 : ℝ) ≤ 1 - z ^ 6 := by
       have heq : 1 - z ^ 6 = (1 - z) * (1 + z + z ^ 2 + z ^ 3 + z ^ 4 + z ^ 5) := by ring
-      rw [heq]; have : 1 ≤ 1 + z + z ^ 2 + z ^ 3 + z ^ 4 + z ^ 5 := by have := hz_pos; positivity
+      rw [heq]
+      have hge1 : 1 ≤ 1 + z + z ^ 2 + z ^ 3 + z ^ 4 + z ^ 5 := by
+        linarith [(by positivity : 0 ≤ z + z ^ 2 + z ^ 3 + z ^ 4 + z ^ 5)]
       nlinarith [h1z_lo]
+    have h1 : (1 / 2 : ℝ) * (1 / 120000) ^ 2 < z ^ 12 * (w342 t 0) ^ 2 := by nlinarith
     have hmul : (1 / 2 : ℝ) * (1 / 120000) ^ 2 * (1 / 40000) <
-        z ^ 12 * (w342 t 0) ^ 2 * (1 - z ^ 6) := by
-      have h1 : (1 / 2 : ℝ) * (1 / 120000) ^ 2 < z ^ 12 * (w342 t 0) ^ 2 := by nlinarith
-      nlinarith
-    linarith [hmul, (by norm_num : (10 : ℝ) ^ (-16 : ℤ) < (1 / 2 : ℝ) * (1 / 120000) ^ 2 *
-      (1 / 40000))]
-  have hv_ge_half : (1 / 2 : ℝ) < v342 t := by
-    have hz9 : (1 / 2 : ℝ) < z ^ 9 := by
-      have := pow_le_pow_left₀ (by norm_num) hz_lo 9
-      linarith [this, (by norm_num : (1 / 2 : ℝ) < (1000 / 1003 : ℝ) ^ 9)]
-    have hw := w342_prob ht1.le
-    have hC_eq : ∑ i : Fin 3,
-      w342 t i * z ^ (if i.1 = 0 then (6 : ℕ) else if i.1 = 1 then 9 else 6) =
-        v342 t := by simpa [W342, z] using w342_W_eq_v ht_pos 2
-    have h9_le : z ^ 9 ≤ v342 t := by
-      rw [← hC_eq]
-      calc z ^ 9 = ∑ i : Fin 3, w342 t i * z ^ 9 := by rw [← Finset.sum_mul, hw.2, one_mul]
-        _ ≤ _ := Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (by
-            fin_cases i <;>
-              [exact pow_le_pow_of_le_one hz_pos.le hz_lt1.le (by decide); exact le_rfl;
-              exact pow_le_pow_of_le_one hz_pos.le hz_lt1.le (by decide)]) (hw.1 i))
-    linarith
-  have hv_le_1 : v342 t ≤ 1 := by
-    have hw := w342_prob ht1.le
-    have hC_eq : ∑ i : Fin 3,
-      w342 t i * z ^ (if i.1 = 0 then (6 : ℕ) else if i.1 = 1 then 9 else 6) =
-        v342 t := by simpa [W342, z] using w342_W_eq_v ht_pos 2
-    rw [← hC_eq]
-    calc ∑ i : Fin 3, w342 t i * z ^ _ ≤ ∑ i : Fin 3, w342 t i * 1 :=
-          Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left
-            (pow_le_one₀ hz_pos.le hz_lt1.le) (hw.1 i))
-      _ = 1 := by simpa using hw.2
+        z ^ 12 * (w342 t 0) ^ 2 * (1 - z ^ 6) := by nlinarith
+    exact lt_trans (by norm_num) hmul
+  obtain ⟨hv_ge_half, hv_le_1⟩ := table342_v_bounds ht1 ht_hi
+  let tot : ℝ := (∑ a : Fin 3, ∑ b : Fin 3, wt a b) + eta
   have htot_id : tot * v342 t ^ 2 =
       v342 t ^ 2 - eta * ((∑ i : Fin 3, ∑ j : Fin 3, w342 t i * w342 t j * z ^ (L342Raw i j)) -
         v342 t ^ 2) := by
@@ -12199,14 +12290,13 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
             eta * z ^ (L342Raw u0 u1)) =
         (∑ a : Fin 3, ∑ b : Fin 3, wt a b * v342 t ^ 2) +
           eta * ∑ u0 : Fin 3, ∑ u1 : Fin 3, w342 t u0 * w342 t u1 * z ^ (L342Raw u0 u1) := by
-      simp_rw [mul_add, Finset.sum_add_distrib]
-      congr 1
+      simp_rw [mul_add, Finset.sum_add_distrib]; congr 1
       · have h2 : ∀ a b : Fin 3,
             (∑ u0 : Fin 3, ∑ u1 : Fin 3, w342 t u0 * w342 t u1 *
               (wt a b * (W342 z u0 a * W342 z u1 b))) =
             wt a b * ((∑ u0, w342 t u0 * W342 z u0 a) * (∑ u1, w342 t u1 * W342 z u1 b)) := by
           intro a b; simp_rw [Finset.mul_sum, Finset.sum_mul]
-          refine Finset.sum_congr rfl (fun u0 _ => Finset.sum_congr rfl (fun u1 _ => by ring))
+          exact Finset.sum_congr rfl (fun u0 _ => Finset.sum_congr rfl (fun u1 _ => by ring))
         calc ∑ u0, ∑ u1, ∑ a, ∑ b, w342 t u0 * w342 t u1 *
                 (wt a b * (W342 z u0 a * W342 z u1 b))
             = ∑ a, ∑ b, ∑ u0, ∑ u1, w342 t u0 * w342 t u1 *
@@ -12228,13 +12318,8 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
           eta * ∑ u0 : Fin 3, ∑ u1 : Fin 3, w342 t u0 * w342 t u1 * z ^ (L342Raw u0 u1) =
         v342 t ^ 2 := by
       have hr : ∑ a : Fin 3, ∑ b : Fin 3, wt a b * v342 t ^ 2 =
-          (∑ a : Fin 3, ∑ b : Fin 3, wt a b) * v342 t ^ 2 := by
-        simp_rw [← Finset.sum_mul]
+          (∑ a : Fin 3, ∑ b : Fin 3, wt a b) * v342 t ^ 2 := by simp_rw [← Finset.sum_mul]
       linarith [hsum_eq, hw_row, hlhs_w, hr]
-    dsimp [tot]; linarith
-  have htot_pos : 0 < tot := by
-    have h1 : 0 < ∑ a : Fin 3, ∑ b : Fin 3, wt a b :=
-      Finset.sum_nonneg (fun a _ => Finset.sum_nonneg (fun b _ => hwt_nn a b))
     dsimp [tot]; linarith
   have htot_ub : tot ≤ 1 - (10 : ℝ) ^ (-42 : ℤ) := by
     have hv2_pos : 0 < v342 t ^ 2 := pow_pos (by linarith) 2
@@ -12251,6 +12336,29 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
     have h4 : (v342 t ^ 2 - (10 : ℝ) ^ (-42 : ℤ)) / v342 t ^ 2 =
         1 - (10 : ℝ) ^ (-42 : ℤ) / v342 t ^ 2 := by field_simp [hv2_pos.ne']
     linarith
+  exact ⟨wt, hwt_nn, hrow_sum, htot_ub⟩
+
+private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_hi : t ≤ 1003 / 1000) :
+    V_b table342 1 ((H342 : ℝ) * log2 t) ^ 2 < V_b table342 2 ((H342 : ℝ) * log2 t) := by
+  have ht1 : 1 < t := by linarith
+  have ht_pos : 0 < t := by linarith
+  let z : ℝ := t⁻¹
+  have hH_pos : (0 : ℝ) < (H342 : ℝ) := Nat.cast_pos.mpr (by unfold H342; positivity)
+  let s : ℝ := (H342 : ℝ) * log2 t
+  have hs_nn : 0 ≤ s := mul_nonneg hH_pos.le (log2_nonneg ht1.le)
+  have hpow_z : ∀ x : ℝ, (2 : ℝ) ^ (-s * (x / H342)) = z ^ x := fun x => by
+    have heq : -s * (x / H342) = log2 t * (-x) := by dsimp [s]; field [hH_pos.ne']
+    rw [heq, Real.rpow_mul (by norm_num), two_rpow_log2_eq ht_pos, Real.rpow_neg ht_pos.le,
+      Real.inv_rpow ht_pos.le]
+  let eta : ℝ := (10 : ℝ) ^ (-26 : ℤ)
+  have heta_pos : 0 < eta := by positivity
+  obtain ⟨wt, hwt_nn, hrow_sum, htot_ub⟩ := table342_matrix_gap ht_lo ht_hi
+  obtain ⟨hv_ge_half, hv_le_1⟩ := table342_v_bounds ht1 ht_hi
+  let tot : ℝ := (∑ a : Fin 3, ∑ b : Fin 3, wt a b) + eta
+  have htot_pos : 0 < tot := by
+    have h1 : 0 ≤ ∑ a : Fin 3, ∑ b : Fin 3, wt a b :=
+      Finset.sum_nonneg (fun a _ => Finset.sum_nonneg (fun b _ => hwt_nn a b))
+    dsimp [tot]; linarith
   have hV2_lb : v342 t ^ 2 / (1 - (10 : ℝ) ^ (-42 : ℤ)) ≤ V_b table342 2 s := by
     refine le_csInf (ch03_outer_Vb_nonempty table342 2 s) ?_
     rintro _ ⟨P, hP, rfl⟩
@@ -12259,7 +12367,8 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
       refine ⟨1, ?_⟩; rintro w ⟨l, hl, rfl⟩
       calc ∑ u, P u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P u * 1 :=
             Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
-              (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by nlinarith [hl.1 u, hs_nn]))
+              (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
+                (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs_nn) (hl.1 u)))
               (hP.1 u))
         _ = 1 := by simpa using hP.2
     let lA : Fin 3 → ℝ :=
@@ -12273,17 +12382,17 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
           else lC (u 0)) := fun j => by
       fin_cases j
       · convert table342_one_letter_strategy (1 / 4) (2 / 5) (by norm_num) (by norm_num)
-          (by norm_num) (by norm_num) using 2
+          (by norm_num) (by norm_num) using 1
         ext u
         obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
         rw [hx0]; fin_cases x0 <;> simp [lA] <;> norm_num
       · convert table342_one_letter_strategy (1 / 8) (7 / 15) (by norm_num) (by norm_num)
-          (by norm_num) (by norm_num) using 2
+          (by norm_num) (by norm_num) using 1
         ext u
         obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
         rw [hx0]; fin_cases x0 <;> simp [lB] <;> norm_num
       · convert table342_one_letter_strategy 0 (3 / 5) (by norm_num) (by norm_num)
-          (by norm_num) (by norm_num) using 2
+          (by norm_num) (by norm_num) using 1
         ext u
         obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
         rw [hx0]; fin_cases x0 <;> simp [lC] <;> norm_num
@@ -12344,7 +12453,11 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
               (2 : ℝ) ^ (-s * (if c.1 = 0 then lA x else if c.1 = 1 then lB x else lC x)) =
               W342 z x c := fun c x => by
             fin_cases c <;> fin_cases x <;>
-              simp [lA, lB, lC, W342, hpow_z, Real.rpow_natCast]
+              simp only [lA, lB, lC, W342, Fin.val_zero, Fin.val_one, Fin.val_two,
+                Nat.one_ne_zero, Nat.zero_ne_one, OfNat.ofNat_ne_zero, OfNat.ofNat_ne_one,
+                ↓reduceIte, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+                Matrix.tail_cons, Matrix.head_cons] <;>
+              first | (rw [hpow_z]; norm_cast) | (rw [← neg_mul, hpow_z]; norm_cast)
           rw [mul_add, Real.rpow_add (by norm_num), h1 a (u 0), h1 b (u 1)]
         have hp_J : (2 : ℝ) ^ (-s * lJ u) = z ^ (L342Raw (u 0) (u 1)) := by
           dsimp [lJ]; rw [hpow_z, Real.rpow_natCast]
@@ -12389,7 +12502,7 @@ private lemma table342_V2_gt_V1_sq {t : ℝ} (ht_lo : 20001 / 20000 ≤ t) (ht_h
   have hV1 := (table342_V1_bounds ht1 ht_hi).2
   have hgap : (v342 t + 6072 / (H342 : ℝ)) ^ 2 < v342 t ^ 2 / (1 - (10 : ℝ) ^ (-42 : ℤ)) := by
     have h_eps : (6072 / (H342 : ℝ)) ≤ (10 : ℝ) ^ (-46 : ℤ) := by
-      norm_num [H342]
+      unfold H342; norm_num
     have h_sq_diff : (v342 t + 6072 / (H342 : ℝ)) ^ 2 ≤ v342 t ^ 2 + 3 * (10 : ℝ) ^ (-46 : ℤ) := by
       have h1 : 0 ≤ 6072 / (H342 : ℝ) := by positivity
       have h2 : (6072 / (H342 : ℝ)) ^ 2 ≤ (10 : ℝ) ^ (-46 : ℤ) := by
@@ -12411,19 +12524,19 @@ private def v342Q (t : ℚ) : ℚ :=
   let S := (t - 1) / (1 + z ^ 3) + t + 1
   z ^ 6 * (1 - (t / S) * (1 - z ^ 3))
 
-private lemma v342_eq_cast (t : ℚ) (ht : 0 < t) : v342 (t : ℝ) = (v342Q t : ℝ) := by
+private lemma v342_eq_cast (t : ℚ) (_ht : 0 < t) : v342 (t : ℝ) = (v342Q t : ℝ) := by
   dsimp [v342, v342Q]
   push_cast
   rfl
 
-private lemma h6072_lt_2_neg155 : 6072 * 2 ^ 155 < H342 := by decide
+private lemma h6072_lt_2_150 : 6072 * 2 ^ 150 < H342 := by decide
 
 private def num342Pos : ℕ := 4033171568216458729
 private def den342Pos : ℕ := 4039189540810486000
 private def num342Neg : ℕ :=
-  91595482290294165172666815356807526579104495018878034070153733964814500220566012001
+  2862358821571692661645837979900235205597015471297393158705129292814500220566012001
 private def den342Neg : ℕ :=
-  91641199865436688214176743220835948591330605084802187387731968000000000000000000000
+  2863787495794896506693023225651123393479081408900068355866624000000000000000000000
 
 private lemma pow_check_342_pos :
     fpBase * 1000 ^ 249 < powDn (natDivDn num342Pos den342Pos) 500 * 1003 ^ 249 := by
@@ -12459,8 +12572,8 @@ private lemma v342_500_inequalities :
       linarith
     have hq : (1 : ℚ) < r ^ 500 * (1003 / 1000) ^ 249 :=
       lt_of_lt_of_le hchk (mul_le_mul_of_nonneg_right hdn (by positivity))
-    have hR : (1 : ℝ) < (r : ℝ) ^ 500 * t_p ^ 249 := by exact_mod_cast hq
-    have heq : (r : ℝ) ^ 500 * t_p ^ 249 = v342 t_p ^ 500 * t_p ^ 3749 := by
+    have hR : (1 : ℝ) < (r : ℝ) ^ 500 * ((1003 / 1000 : ℚ) : ℝ) ^ 249 := by exact_mod_cast hq
+    have heq : (r : ℝ) ^ 500 * ((1003 / 1000 : ℚ) : ℝ) ^ 249 = v342 t_p ^ 500 * t_p ^ 3749 := by
       have hv := v342_eq_cast (1003 / 1000) (by norm_num)
       have htp : t_p = ((1003 / 1000 : ℚ) : ℝ) := by norm_num [t_p]
       rw [htp, hv]
@@ -12468,12 +12581,12 @@ private lemma v342_500_inequalities :
       push_cast
       rw [mul_pow, ← pow_mul, mul_assoc, ← pow_add]
     rwa [heq] at hR
-  have h6072_eps : (6072 : ℝ) / (H342 : ℝ) < 1 / (2 : ℝ) ^ 155 := by
-    have hq : (6072 * 2 ^ 155 : ℝ) < (H342 : ℝ) := by exact_mod_cast h6072_lt_2_neg155
+  have h6072_eps : (6072 : ℝ) / (H342 : ℝ) < 1 / (2 : ℝ) ^ 150 := by
+    have hq : (6072 * 2 ^ 150 : ℝ) < (H342 : ℝ) := by exact_mod_cast h6072_lt_2_150
     rw [div_lt_div_iff₀ (by positivity) (by positivity)]
     linarith
   have h3 : (v342 t_m + 6072 / (H342 : ℝ)) ^ 500 * t_m ^ 3749 * t_n < 1 := by
-    let r : ℚ := (v342Q (1001 / 1000) + 1 / 2 ^ 155) * (1001 / 1000) ^ 7
+    let r : ℚ := (v342Q (1001 / 1000) + 1 / 2 ^ 150) * (1001 / 1000) ^ 7
     have hr_eq : r = (num342Neg : ℚ) / (den342Neg : ℚ) := by
       dsimp [r, v342Q, num342Neg, den342Neg]; norm_num
     have hup := powUp_nat_spec (a := num342Neg) (b := den342Neg) (by decide) 500
@@ -12490,31 +12603,35 @@ private lemma v342_500_inequalities :
     have hq : r ^ 500 * (1001 / 1000) ^ 249 * (20001 / 20000) < 1 :=
       lt_of_le_of_lt (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hup (by positivity))
         (by positivity)) hchk
-    have hR : (r : ℝ) ^ 500 * t_m ^ 249 * t_n < 1 := by exact_mod_cast hq
+    have hR : (r : ℝ) ^ 500 * ((1001 / 1000 : ℚ) : ℝ) ^ 249 * ((20001 / 20000 : ℚ) : ℝ) < 1 := by
+      exact_mod_cast hq
     have hv_tm : v342 t_m = (v342Q (1001 / 1000) : ℝ) := v342_eq_cast (1001 / 1000) (by norm_num)
     have htm_nn : 0 ≤ v342 t_m + 6072 / (H342 : ℝ) := by
-      rw [hv_tm]; dsimp [v342Q]; norm_num [H342]
+      refine add_nonneg ?_ (by positivity)
+      rw [hv_tm]; dsimp [v342Q]; norm_num
     have hmono : (v342 t_m + 6072 / (H342 : ℝ)) ^ 500 ≤
-        (v342 t_m + 1 / (2 : ℝ) ^ 155) ^ 500 :=
+        (v342 t_m + 1 / (2 : ℝ) ^ 150) ^ 500 :=
       pow_le_pow_left₀ htm_nn (by linarith) 500
-    have heq : (r : ℝ) ^ 500 * t_m ^ 249 * t_n =
-        (v342 t_m + 1 / (2 : ℝ) ^ 155) ^ 500 * t_m ^ 3749 * t_n := by
+    have heq : (r : ℝ) ^ 500 * ((1001 / 1000 : ℚ) : ℝ) ^ 249 * ((20001 / 20000 : ℚ) : ℝ) =
+        (v342 t_m + 1 / (2 : ℝ) ^ 150) ^ 500 * t_m ^ 3749 * t_n := by
       have htm_cast : t_m = ((1001 / 1000 : ℚ) : ℝ) := by norm_num [t_m]
-      rw [htm_cast, hv_tm]
+      have htn_cast : t_n = ((20001 / 20000 : ℚ) : ℝ) := by norm_num [t_n]
+      rw [htm_cast, htn_cast, hv_tm]
       dsimp [r]
       push_cast
       rw [mul_pow, ← pow_mul]
       ring
     rw [heq] at hR
     have hmul : (v342 t_m + 6072 / (H342 : ℝ)) ^ 500 * t_m ^ 3749 * t_n ≤
-        (v342 t_m + 1 / (2 : ℝ) ^ 155) ^ 500 * t_m ^ 3749 * t_n := by
+        (v342 t_m + 1 / (2 : ℝ) ^ 150) ^ 500 * t_m ^ 3749 * t_n := by
       gcongr
     exact lt_of_le_of_lt hmul hR
   have h2 : (v342 t_m + 6036 / (H342 : ℝ)) ^ 500 * t_m ^ 3749 * t_n < 1 := by
     have hle : v342 t_m + 6036 / (H342 : ℝ) ≤ v342 t_m + 6072 / (H342 : ℝ) := by gcongr; norm_num
     have hv_tm : v342 t_m = (v342Q (1001 / 1000) : ℝ) := v342_eq_cast (1001 / 1000) (by norm_num)
     have hnn : 0 ≤ v342 t_m + 6036 / (H342 : ℝ) := by
-      rw [hv_tm]; dsimp [v342Q]; norm_num [H342]
+      refine add_nonneg ?_ (by positivity)
+      rw [hv_tm]; dsimp [v342Q]; norm_num
     have hpow := pow_le_pow_left₀ hnn hle 500
     have hmul : (v342 t_m + 6036 / (H342 : ℝ)) ^ 500 * t_m ^ 3749 * t_n ≤
         (v342 t_m + 6072 / (H342 : ℝ)) ^ 500 * t_m ^ 3749 * t_n := by gcongr
@@ -12536,7 +12653,7 @@ theorem witness_3x4x2_minimal_action :
   intro t_p t_m t_n
   have hD0 : 0 ≤ D342 := by norm_num [D342, d342, H342]
   have hD_pos : 0 < D342 := by norm_num [D342, d342, H342]
-  have hH_pos : (0 : ℝ) < (H342 : ℝ) := by positivity
+  have hH_pos : (0 : ℝ) < (H342 : ℝ) := Nat.cast_pos.mpr (by unfold H342; positivity)
   obtain ⟨hpos_500, hneg_6036, hneg_6072⟩ := v342_500_inequalities
   have hV2_int : ∀ t : ℝ, t_n ≤ t → t ≤ t_p →
       V_b table342 1 ((H342 : ℝ) * log2 t) ^ 2 < V_b table342 2 ((H342 : ℝ) * log2 t) :=
@@ -12566,7 +12683,9 @@ theorem witness_3x4x2_minimal_action :
       log2_mul_add (pow_pos (V_b_pos table342 1 hsm_nn) 500) (by norm_num [t_m]),
       log2_pow_eq (V_b_pos table342 1 hsm_nn) 500,
       log2_pow_eq (by norm_num [t_m]) 3749] at hlog_lt
-    have hD_eq : (D342 : ℝ) = 3749 / (500 * (H342 : ℝ)) := by norm_num [D342, d342]
+    simp only [Nat.cast_ofNat] at hlog_lt
+    have hD_eq : (D342 : ℝ) = 3749 / (500 * (H342 : ℝ)) := by
+      dsimp [D342, d342]; push_cast; rw [div_div]
     have hobj_gt : log2 t_n / 500 < C_b table342 1 sm - sm * ((1 : ℕ+) : ℕ) * (D342 : ℝ) := by
       unfold C_b
       rw [hD_eq]
@@ -12576,37 +12695,43 @@ theorem witness_3x4x2_minimal_action :
           3749 * log2 t_m / 500 := by field_simp [hH_pos.ne']
       rw [hcancel]
       linarith
-    have hR1_mem := le_csSup (R_b_set_bddAbove table342 1 hD0) ⟨sm, hsm_nn, rfl⟩
+    have hR1_mem : C_b table342 1 sm - sm * ((1 : ℕ+) : ℕ) * (D342 : ℝ) ≤
+        R_b table342 1 D342 :=
+      le_csSup (R_b_set_bddAbove table342 1 hD0) ⟨sm, hsm_nn, rfl⟩
     linarith
   have hobj2_le_zero : ∀ {s : ℝ}, (H342 : ℝ) * log2 t_p ≤ s →
       C_b table342 2 s - s * ((2 : ℕ+) : ℕ) * (D342 : ℝ) ≤ 0 := by
     intro s hs_ge
     let sp : ℝ := (H342 : ℝ) * log2 t_p
     have hsp_pos : 0 < sp := mul_pos hH_pos (by
-      have := log2_le_log2 (by norm_num) (by norm_num [t_p] : (1 : ℝ) ≤ t_p)
-      rw [log2_one] at this
       unfold log2; exact div_pos (Real.log_pos (by norm_num [t_p])) log_two_pos)
+    have hv_tp_pos : 0 < v342 t_p := by
+      have htp : t_p = ((1003 / 1000 : ℚ) : ℝ) := by norm_num [t_p]
+      rw [htp, v342_eq_cast (1003 / 1000) (by norm_num)]; dsimp [v342Q]; norm_num
     have hV1_sp := (table342_V1_bounds (by norm_num [t_p] : 1 < t_p) le_rfl).1
     have hV2_sp : v342 t_p ^ 2 ≤ V_b table342 2 sp := by
       have h1 : V_b table342 1 sp ^ 2 ≤ V_b table342 2 sp :=
         (hV2_int t_p (by norm_num [t_n, t_p]) le_rfl).le
-      exact le_trans (pow_le_pow_left₀ (by dsimp [v342]; norm_num [t_p]) hV1_sp 2) h1
+      exact le_trans (pow_le_pow_left₀ hv_tp_pos.le hV1_sp 2) h1
     have hC2_sp : C_b table342 2 sp ≤ 2 * (-log2 (v342 t_p)) := by
       unfold C_b
-      have hlog := log2_le_log2 (by dsimp [v342]; positivity) hV2_sp
-      rw [log2_pow_eq (by dsimp [v342]; norm_num [t_p])] at hlog
+      have hlog := log2_le_log2 (pow_pos hv_tp_pos 2) hV2_sp
+      rw [log2_pow_eq hv_tp_pos 2, Nat.cast_two] at hlog
       linarith
     have hobj_sp : C_b table342 2 sp - sp * ((2 : ℕ+) : ℕ) * (D342 : ℝ) < 0 := by
       have hlog_pos := Real.log_pos hpos_500
       have hlog2_pos : 0 < log2 (v342 t_p ^ 500 * t_p ^ 3749) :=
         div_pos hlog_pos log_two_pos
-      rw [log2_mul_add (pow_pos (by dsimp [v342]; norm_num [t_p]) 500) (by norm_num [t_p]),
-        log2_pow_eq (by dsimp [v342]; norm_num [t_p]) 500,
+      rw [log2_mul_add (pow_pos hv_tp_pos 500) (by norm_num [t_p]),
+        log2_pow_eq hv_tp_pos 500,
         log2_pow_eq (by norm_num [t_p]) 3749] at hlog2_pos
-      have hD_eq : (D342 : ℝ) = 3749 / (500 * (H342 : ℝ)) := by norm_num [D342, d342]
+      simp only [Nat.cast_ofNat] at hlog2_pos
+      have hD_eq : (D342 : ℝ) = 3749 / (500 * (H342 : ℝ)) := by
+        dsimp [D342, d342]; push_cast; rw [div_div]
       rw [hD_eq]
       dsimp [sp]
-      simp only [PNat.val_ofNat, Nat.cast_two]
+      have h2_eq : ((2 : ℕ+) : ℕ) = 2 := rfl
+      rw [h2_eq, Nat.cast_two]
       have hcancel : (H342 : ℝ) * log2 t_p * 2 * (3749 / (500 * (H342 : ℝ))) =
           2 * (3749 * log2 t_p / 500) := by field [hH_pos.ne']
       rw [hcancel]
@@ -12630,7 +12755,8 @@ theorem witness_3x4x2_minimal_action :
         refine ⟨1, ?_⟩; rintro w ⟨l, hl, rfl⟩
         calc ∑ u, P u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P u * 1 :=
               Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
-                (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by nlinarith [hl.1 u, hs_nn]))
+                (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
+                  (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs_nn) (hl.1 u)))
                 (hP.1 u))
           _ = 1 := by simpa using hP.2
       have hbdd_sp : BddAbove { w : ℝ | ∃ l : Word table342.X 2 → ℝ, IsUpperVector table342 2 l ∧
@@ -12639,7 +12765,7 @@ theorem witness_3x4x2_minimal_action :
         calc ∑ u, P u * (2 : ℝ) ^ (-sp * l u) ≤ ∑ u, P u * 1 :=
               Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
                 (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
-                  (by nlinarith [hl.1 u, hsp_pos.le]))
+                  (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hsp_pos.le) (hl.1 u)))
                 (hP.1 u))
           _ = 1 := by simpa using hP.2
       have hV_sp_le_sup : V_b table342 2 sp ≤ sSup { w : ℝ | ∃ l : Word table342.X 2 → ℝ,
@@ -12650,11 +12776,10 @@ theorem witness_3x4x2_minimal_action :
             calc ∑ u, P' u * (2 : ℝ) ^ (-sp * l u) ≤ ∑ u, P' u * 1 :=
                   Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
                     (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
-                      (by nlinarith [hl.1 u, hsp_pos.le])) (hP'.1 u))
+                      (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hsp_pos.le) (hl.1 u)))
+                    (hP'.1 u))
               _ = 1 := by simpa using hP'.2⟩
-            ⟨fun _ => 2,
-              by simpa only [pnat_two_val, Nat.cast_two] using const_upperVector table342 2,
-              rfl⟩)⟩ ⟨P, hP, rfl⟩
+            ⟨fun _ => 2, const_two_upperVector table342, rfl⟩)⟩ ⟨P, hP, rfl⟩
       have hsup_le : sSup { w : ℝ | ∃ l : Word table342.X 2 → ℝ, IsUpperVector table342 2 l ∧
           w = ∑ u, P u * (2 : ℝ) ^ (-sp * l u) } ^ (s / sp) ≤
           sSup { w : ℝ | ∃ l : Word table342.X 2 → ℝ, IsUpperVector table342 2 l ∧
@@ -12665,8 +12790,9 @@ theorem witness_3x4x2_minimal_action :
             sSup { w : ℝ | ∃ l : Word table342.X 2 → ℝ, IsUpperVector table342 2 l ∧
               w = ∑ u, P u * (2 : ℝ) ^ (-s * l u) } := by
           intro l hl
-          have hj := hconv_r.map_sum_le (fun u _ => hP.1 u) hP.2 (fun u _ =>
-            Real.rpow_nonneg (by norm_num) _)
+          have hj := hconv_r.map_sum_le (s := Finset.univ) (w := P)
+            (p := fun u => (2 : ℝ) ^ (-sp * l u)) (fun u _ => hP.1 u) hP.2
+            (fun u _ => Real.rpow_nonneg (by norm_num) _)
           simp only [smul_eq_mul] at hj
           have hrpow_eq : (∑ u, P u * ((2 : ℝ) ^ (-sp * l u)) ^ (s / sp)) =
               ∑ u, P u * (2 : ℝ) ^ (-s * l u) := by
@@ -12679,9 +12805,7 @@ theorem witness_3x4x2_minimal_action :
           w = ∑ u, P u * (2 : ℝ) ^ (-s * l u) }
         have hS_s_nn : 0 ≤ S_s := le_trans (Finset.sum_nonneg (fun u _ =>
           mul_nonneg (hP.1 u) (Real.rpow_nonneg (by norm_num) _)))
-          (le_csSup hbdd_s ⟨fun _ => 2,
-            by simpa only [pnat_two_val, Nat.cast_two] using const_upperVector table342 2,
-            rfl⟩)
+          (le_csSup hbdd_s ⟨fun _ => 2, const_two_upperVector table342, rfl⟩)
         have hinv_r : sSup { w : ℝ | ∃ l : Word table342.X 2 → ℝ, IsUpperVector table342 2 l ∧
             w = ∑ u, P u * (2 : ℝ) ^ (-sp * l u) } ≤ S_s ^ (sp / s) := by
           refine csSup_le (ch03_inner_Vb_nonempty table342 2 sp P) ?_
@@ -12700,9 +12824,7 @@ theorem witness_3x4x2_minimal_action :
             (div_pos hsp_pos hs_pos).le
         have h2 := Real.rpow_le_rpow (le_trans (Finset.sum_nonneg (fun u _ =>
           mul_nonneg (hP.1 u) (Real.rpow_nonneg (by norm_num) _)))
-          (le_csSup hbdd_sp ⟨fun _ => 2,
-            by simpa only [pnat_two_val, Nat.cast_two] using const_upperVector table342 2,
-            rfl⟩)) hinv_r
+          (le_csSup hbdd_sp ⟨fun _ => 2, const_two_upperVector table342, rfl⟩)) hinv_r
           (by positivity)
         have heq_Ss : (S_s ^ (sp / s)) ^ (s / sp) = S_s := by
           rw [← Real.rpow_mul hS_s_nn]
@@ -12736,7 +12858,7 @@ theorem witness_3x4x2_minimal_action :
         if (u 0).1 = 0 then (6 : ℝ) / H342 else if (u 0).1 = 1 then (15 / 2 : ℝ) / H342
           else (15 / 2 : ℝ) / H342) := by
       convert table342_one_letter_strategy 0 (1 / 2) (by norm_num) (by norm_num)
-        (by norm_num) (by norm_num) using 2
+        (by norm_num) (by norm_num) using 1
       ext u
       obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
       rw [hx0]; fin_cases x0 <;> simp <;> norm_num
@@ -12791,7 +12913,8 @@ theorem witness_3x4x2_minimal_action :
         refine ⟨1, ?_⟩; rintro w ⟨l, hl, rfl⟩
         calc ∑ u, P u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P u * 1 :=
               Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
-                (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by nlinarith [hl.1 u, hs]))
+                (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
+                  (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs) (hl.1 u)))
                 (hP.1 u))
           _ = 1 := by simpa using hP.2
       calc (2 : ℝ) ^ (-s * (15 / (H342 : ℝ)))
@@ -12880,7 +13003,7 @@ theorem witness_3x4x2_minimal_action :
         unfold log2
         exact div_lt_div_of_pos_right (Real.log_lt_log (pow_pos (V_b_pos table342 1 hsStar_nn) 2)
           hV2_star) log_two_pos
-      rw [log2_pow_eq (V_b_pos table342 1 hsStar_nn) 2] at hlog
+      rw [log2_pow_eq (V_b_pos table342 1 hsStar_nn) 2, Nat.cast_two] at hlog
       dsimp [f2]; unfold C_b
       simp only [PNat.val_ofNat, PNat.one_coe, Nat.cast_two, Nat.cast_one, mul_one]
       linarith
@@ -13031,8 +13154,10 @@ theorem table342_deletions_additive :
         hpair := fun x₁ x₂ hx => ⟨⟨1, by decide⟩, fun a => by
           have hne : x₁ ≠ x₂ := of_decide_eq_true hx
           fin_cases x₁ <;> fin_cases x₂ <;> fin_cases a <;>
-            simp_all [dropInput342, table342, rawLoss342, h15] <;> field_simp [hH_pos.ne'] <;>
-            norm_num⟩
+            first
+            | (simp_all [dropInput342, table342, rawLoss342, h15]; done)
+            | (simp_all [dropInput342, table342, rawLoss342, h15]
+               field_simp [hH_pos.ne']; norm_num)⟩
         his_zero := fun S hS q => by
           fin_cases q
           · refine ⟨⟨0, by decide⟩,
@@ -13146,9 +13271,8 @@ theorem table342_deletions_additive :
         have hH_pos : (0 : ℝ) < H342 := by positivity
         rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1 | hq2 | hq3 <;>
           simp [dec, diracSimplex, dropInput342, table342, rawLoss342, D342, d342,
-            hu0, hu1, hq0, hq1, hq2, hq3] <;> try positivity
-        · gcongr; norm_num
-        · gcongr; norm_num
+            hu0, hu1, hq0, hq1, hq2, hq3]
+        all_goals first | positivity | (gcongr; norm_num)
       exact Nat.find_min' (exists_exact_L_cover (dropInput342 1) 1 D342 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput342 1).hX, hfeas⟩
     apply le_antisymm _ (R_L_nonneg _ D342 hD0)
@@ -13185,12 +13309,12 @@ theorem table342_deletions_additive :
         have hH_pos : (0 : ℝ) < H342 := by positivity
         rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1 | hq2 | hq3 <;>
           simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, D342, d342,
-            ch03_sum_fin2 (rfl : (dropInput342 2).A = 2), hu0, hu1, hq0, hq1, hq2, hq3] <;>
-          try positivity
-        · rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
-        · rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
-        · gcongr; norm_num
-        · gcongr; norm_num
+            ch03_sum_fin2 (rfl : (dropInput342 2).A = 2), hu0, hu1, hq0, hq1, hq2, hq3]
+        all_goals
+          first
+          | positivity
+          | (rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le)
+          | (gcongr; norm_num)
       exact Nat.find_min' (exists_exact_L_cover (dropInput342 2) 1 D342 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput342 2).hX, hfeas⟩
     apply le_antisymm _ (R_L_nonneg _ D342 hD0)
@@ -13280,8 +13404,8 @@ def table323 : LossTable where
     have hH_pos : (0 : ℚ) < H323 := by norm_num [H323]
     refine ⟨by positivity, ?_⟩
     rw [div_le_one hH_pos]
-    fin_cases x <;> fin_cases q <;> fin_cases a <;> simp [rawLoss323] <;> exact_mod_cast (by
-      omega : _ ≤ H323)
+    dsimp [rawLoss323]
+    split_ifs <;> exact_mod_cast (by omega : _ ≤ H323)
   h_row_min x q := by
     fin_cases x <;> fin_cases q
     · exact ⟨1, by simp [rawLoss323]⟩
@@ -13303,7 +13427,7 @@ private lemma table323_one_letter_strategy (a : ℚ) (ha0 : 0 ≤ a) (ha1 : a �
   change (∀ x : Fin 3, 0 ≤ l x ∧ l x ≤ 1) ∧
     ∀ p : Fin 3 → ℝ, IsProbDist p → g table323 p ≤ ∑ x : Fin 3, p x * l x
   have hH : (18 : ℝ) ≤ H323 := by norm_num [H323]
-  have hH_pos : (0 : ℝ) < H323 := by positivity
+  have hH_pos : (0 : ℝ) < H323 := Nat.cast_pos.mpr (by unfold H323; positivity)
   refine ⟨fun x => ⟨?_, ?_⟩, fun p hp => ?_⟩
   · fin_cases x <;> dsimp [l]
     · positivity
@@ -13336,7 +13460,10 @@ private lemma table323_one_letter_strategy (a : ℚ) (ha0 : 0 ≤ a) (ha1 : a �
         _ = p 0 * ((18 * (a : ℝ)) / H323) + p 1 * ((12 - 12 * (a : ℝ)) / H323) +
               p 2 * ((9 + 6 * (a : ℝ)) / H323) := by
             rw [Fin.sum_univ_three, Fin.sum_univ_three]
-            simp [table323, rawLoss323]; ring
+            dsimp [table323, rawLoss323]
+            simp only [Fin.val_zero, Fin.val_one, Fin.val_two]
+            norm_num
+            ring
         _ ≤ ∑ x : Fin 3, p x * l x := by
             rw [Fin.sum_univ_three]
             have h0 : (18 * (a : ℝ)) / H323 ≤ l 0 :=
@@ -13372,7 +13499,7 @@ private lemma table323_joint_upperVector :
     let lL : Word table323.X 2 → ℝ := fun u => (L323Raw (u 0) (u 1) : ℝ) / H323
     IsUpperVector table323 2 lL := by
   intro lL
-  have hH_pos : (0 : ℝ) < H323 := by norm_num [H323]
+  have hH_pos : (0 : ℝ) < H323 := Nat.cast_pos.mpr (by unfold H323; positivity)
   let decL : JDecoder table323 2 := fun q pos =>
     let qme := if pos.1 = 0 then q 0 else q 1
     let qoth := if pos.1 = 0 then q 1 else q 0
@@ -13394,11 +13521,12 @@ private lemma table323_joint_upperVector :
       ((if qme.1 = 0 then pairedU323 x.1 else pairedW323 qoth.1 x.1 : ℕ) : ℝ) / H323 := by
     intro qme qoth x
     dsimp [decL]
-    fin_cases qme <;> fin_cases x <;>
+    fin_cases qme <;> fin_cases x <;> fin_cases qoth
+    all_goals
       simp only [Fin.isValue, Fin.sum_univ_three, diracSimplex, table323, rawLoss323,
-        pairedU323, pairedW323] <;>
-      try (fin_cases qoth <;> simp <;> (first | norm_num | ring); done)
-    all_goals norm_num
+        pairedU323, pairedW323]
+      dsimp
+      norm_num
   have hdec2 : ∀ (q : Fin 2 → Fin 2) (u : Word 3 2),
       (∑ pos : Fin 2, ∑ a : Fin 3, (decL q pos).probs a * (table323.c (u pos) (q pos) a : ℝ)) ≤
       lL u := by
@@ -13413,7 +13541,8 @@ private lemma table323_joint_upperVector :
       have hq_eq : (fun pos : Fin 2 => if pos.1 = 0 then q 0 else q 1) = q :=
         funext fun pos => by fin_cases pos <;> rfl
       have h := hdec1 (q 0) (q 1) (u 0)
-      rwa [hq_eq] at h
+      erw [hq_eq] at h
+      exact h
     have hp1 : (∑ a : Fin 3, (decL q 1).probs a * (table323.c (u 1) (q 1) a : ℝ)) =
         ((if (q 1).1 = 0 then pairedU323 (u 1).1 else pairedW323 (q 0).1 (u 1).1 : ℕ) : ℝ) /
           H323 := by
@@ -13442,8 +13571,8 @@ private lemma table323_joint_upperVector :
     have hH24 : (24 : ℝ) ≤ 2 * H323 := by norm_num [H323]
     dsimp [lL]; rw [div_le_iff₀ hH_pos]
     have hR : (L323Raw (u 0) (u 1) : ℝ) ≤ 24 := by exact_mod_cast h24
-    have h2_eq : ((2 : ℕ+) : ℝ) = 2 := by norm_num
-    rw [h2_eq]
+    have h2_eq : ((2 : ℕ+).1 : ℝ) = 2 := by norm_num [PNat.val_ofNat]
+    erw [h2_eq]
     linarith
   · let m_pos : Fin 2 → Fin table323.X → ℝ := fun pos x =>
       ∑ u : Word table323.X (2 : ℕ+).1, if u pos = x then μ u else 0
@@ -13507,7 +13636,7 @@ private noncomputable def theta323 (t : ℝ) : Fin 3 → ℝ :=
   let b := p ^ 3 / ((1 + p + p ^ 2) * (1 + 2 * p ^ 3))
   ![b, p ^ 2 * b, 1 - b - p ^ 2 * b]
 
-private noncomputable def v323 (t : ℝ) : ℝ :=
+noncomputable def v323 (t : ℝ) : ℝ :=
   let z := t⁻¹
   let p := z ^ 3
   p ^ 3 - p ^ 6 * (1 - p) / (1 + 2 * p ^ 3)
@@ -13538,7 +13667,7 @@ private lemma theta323_bounds {t : ℝ} (ht_lo : 1 ≤ t) (ht_hi : t ≤ 41 / 40
   let p := z ^ 3
   have ht_pos : 0 < t := by linarith
   have hz_ge : (40 / 41 : ℝ) ≤ z := by
-    dsimp [z]; rw [le_inv_comm₀ (by norm_num) ht_pos]; exact ht_hi
+    dsimp [z]; rw [inv_eq_one_div, le_div_iff₀ ht_pos]; exact ht_hi
   have hz_le1 : z ≤ 1 := inv_le_one_of_one_le₀ ht_lo
   have hp_ge : (40 / 41 : ℝ) ^ 3 ≤ p := pow_le_pow_left₀ (by norm_num) hz_ge 3
   have hp_le1 : p ≤ 1 := pow_le_one₀ (by linarith) hz_le1
@@ -13620,37 +13749,37 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
   have hz_pos : 0 < z := inv_pos.mpr ht_pos
   have hz_lt1 : z < 1 := inv_lt_one_of_one_lt₀ ht_lo
   have hz_ge : (40 / 41 : ℝ) ≤ z := by
-    dsimp [z]; rw [le_inv_comm₀ (by norm_num) ht_pos]; exact ht_hi
+    dsimp [z]; rw [inv_eq_one_div, le_div_iff₀ ht_pos]; exact ht_hi
   have hp_pos : 0 < p := pow_pos hz_pos 3
   have hp_lt1 : p < 1 := pow_lt_one₀ hz_pos.le hz_lt1 (by decide)
   have hp_ge : (40 / 41 : ℝ) ^ 3 ≤ p := pow_le_pow_left₀ (by norm_num) hz_ge 3
-  have hH_pos : (0 : ℝ) < (H323 : ℝ) := by positivity
+  have hH_pos : (0 : ℝ) < (H323 : ℝ) := Nat.cast_pos.mpr (by unfold H323; positivity)
   let s : ℝ := (H323 : ℝ) * log2 t
   have hs_nn : 0 ≤ s := mul_nonneg hH_pos.le (log2_nonneg ht_lo.le)
   have hpow_z : ∀ x : ℝ, (2 : ℝ) ^ (-s * (x / H323)) = z ^ x := fun x => by
     have heq : -s * (x / H323) = log2 t * (-x) := by dsimp [s]; field [hH_pos.ne']
     rw [heq, Real.rpow_mul (by norm_num), two_rpow_log2_eq ht_pos, Real.rpow_neg ht_pos.le,
-      inv_rpow ht_pos.le]
+      Real.inv_rpow ht_pos.le]
   let lA : Fin 3 → ℝ := fun x => if x.1 = 0 then 18 / H323 else if x.1 = 1 then 0 else 15 / H323
   let lB : Fin 3 → ℝ :=
     fun x => if x.1 = 0 then 9 / H323 else if x.1 = 1 then 6 / H323 else 12 / H323
   let lC : Fin 3 → ℝ :=
     fun x => if x.1 = 0 then 9 / H323 else if x.1 = 1 then 12 / H323 else 9 / H323
   have hlA : IsUpperVector table323 1 (fun u => lA (u 0)) := by
-    convert table323_one_letter_strategy 1 (by norm_num) (by norm_num) using 2
+    convert table323_one_letter_strategy 1 (by norm_num) (by norm_num) using 1
     ext u
     obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
-    rw [hx0]; fin_cases x0 <;> simp [lA] <;> norm_num
+    rw [hx0]; fin_cases x0 <;> (dsimp [lA]; norm_num)
   have hlB : IsUpperVector table323 1 (fun u => lB (u 0)) := by
-    convert table323_one_letter_strategy (1 / 2) (by norm_num) (by norm_num) using 2
+    convert table323_one_letter_strategy (1 / 2) (by norm_num) (by norm_num) using 1
     ext u
     obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
-    rw [hx0]; fin_cases x0 <;> simp [lB] <;> norm_num
+    rw [hx0]; fin_cases x0 <;> (dsimp [lB]; norm_num)
   have hlC : IsUpperVector table323 1 (fun u => lC (u 0)) := by
-    convert table323_one_letter_strategy 0 (by norm_num) (by norm_num) using 2
+    convert table323_one_letter_strategy 0 (by norm_num) (by norm_num) using 1
     ext u
     obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
-    rw [hx0]; fin_cases x0 <;> simp [lC] <;> norm_num
+    rw [hx0]; fin_cases x0 <;> (dsimp [lC]; norm_num)
   let e1 : Word table323.X 1 ≃ Fin 3 :=
     { toFun := fun u => u 0, invFun := fun x _ => x,
       left_inv := fun u => by ext i; rw [Subsingleton.elim i 0], right_inv := fun _ => rfl }
@@ -13662,7 +13791,8 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
       refine ⟨1, ?_⟩; rintro w ⟨l, hl, rfl⟩
       calc ∑ u, P u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P u * 1 :=
             Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
-              (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by nlinarith [hl.1 u, hs_nn]))
+              (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
+                (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs_nn) (hl.1 u)))
               (hP.1 u))
         _ = 1 := by simpa using hP.2
     let lcol : Fin 3 → Word table323.X 1 → ℝ := fun j u =>
@@ -13701,12 +13831,15 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
               mul_le_mul_of_nonneg_left (hall j).le (hth.1 j))
             ⟨j0, Finset.mem_univ j0, mul_lt_mul_of_pos_left (hall j0) hj0⟩
         _ = v323 t := by rw [← Finset.sum_mul, hth.2, one_mul]
-    linarith
+    exact lt_irrefl _ (havg ▸ hsum_lt)
   have hub : V_b table323 1 s ≤ v323 t + 90 / (H323 : ℝ) := by
     have hw := w323_prob ht_lo.le ht_hi
     let Pw : Word table323.X 1 → ℝ := fun u => w323 t (u 0)
     have hPw : IsProbDist Pw := ⟨fun u => hw.1 _, by
-      rw [← Equiv.sum_comp e1.symm]; simpa [Pw, e1] using hw.2⟩
+      have hs_eq : (∑ x : Word table323.X 1, Pw x) = ∑ x : Fin 3, w323 t x := by
+        erw [← Equiv.sum_comp e1.symm]
+        rfl
+      exact hs_eq.trans hw.2⟩
     refine le_trans (csInf_le ⟨0, by
       rintro v ⟨P', hP', rfl⟩
       exact le_trans (Finset.sum_nonneg (fun u _ =>
@@ -13716,7 +13849,8 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
           calc ∑ u, P' u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P' u * 1 :=
                 Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
                   (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
-                    (by nlinarith [hl.1 u, hs_nn])) (hP'.1 u))
+                    (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs_nn) (hl.1 u)))
+                  (hP'.1 u))
             _ = 1 := by simpa using hP'.2⟩
           ⟨fun _ => 1,
             by simpa only [pnat_one_val, Nat.cast_one] using const_upperVector table323 1,
@@ -13730,10 +13864,10 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
         have hu0 : u = (fun _ => u 0) := by
           ext i
           have hzero := Nat.lt_one_iff.mp (Nat.lt_of_lt_of_eq i.2 pnat_one_val)
-          exact Fin.ext (by simp [hzero])
+          exact Fin.ext hzero
         rw [← hu0]; dsimp [lr]; field [hH_pos.ne']
       rw [hu, hpow_z]
-    rw [← Equiv.sum_comp e1.symm]
+    erw [← Equiv.sum_comp e1.symm]
     have hsum_rew : (∑ x : Fin 3, Pw (e1.symm x) * (2 : ℝ) ^ (-s * l (e1.symm x))) =
         ∑ x : Fin 3, w323 t x * z ^ (lr x) := by
       refine Finset.sum_congr rfl (fun x _ => ?_)
@@ -13783,7 +13917,8 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
       linarith
     have hz10_lb : 1 - 10 * (t - 1) ≤ z ^ 10 := by
       have h1_sub : 1 - (t - 1) ≤ z := by
-        dsimp [z]; rw [sub_le_iff_le_add, le_inv_comm₀ ht_pos]; nlinarith [sq_nonneg (t - 1)]
+        dsimp [z]; rw [sub_le_iff_le_add, inv_eq_one_div, le_div_iff₀ ht_pos]
+        nlinarith [sq_nonneg (t - 1)]
       have hbern := one_add_mul_le_pow (by linarith [ht_hi] : (-1 : ℝ) ≤ -(t - 1)) 10
       calc 1 - 10 * (t - 1) = 1 + (10 : ℕ) * (-(t - 1)) := by push_cast; ring
         _ ≤ (1 + -(t - 1)) ^ 10 := hbern
@@ -13845,7 +13980,7 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
           convert hl using 1
           ext u; congr 1; ext r
           have hzero := Nat.lt_one_iff.mp (Nat.lt_of_lt_of_eq r.2 pnat_one_val)
-          exact Fin.ext (by simp [hzero]))
+          exact Fin.ext hzero)
       have h9H : (9 : ℝ) ≤ H323 := by norm_num [H323]
       have hguard2 : 9 - 1881 / (H323 : ℝ) ≤ lr 2 := by
         let pW : Fin 3 → ℝ := fun x =>
@@ -13856,8 +13991,10 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
           by rw [Fin.sum_univ_three]; simp [pW]⟩
         have hq1 : (9 * (1 - 9 / (H323 : ℝ))) / H323 ≤ h_q table323 pW 1 := by
           refine Finset.le_inf' (fin_univ_nonempty table323.hA) _ (fun a _ => ?_)
-          rw [Fin.sum_univ_three]; fin_cases a <;>
-            simp [pW, table323, rawLoss323] <;> field_simp [hH_pos.ne'] <;> nlinarith
+          rw [Fin.sum_univ_three]
+          fin_cases a <;> simp only [pW, table323, rawLoss323, Fin.isValue] <;>
+            field_simp [hH_pos.ne']
+          all_goals nlinarith
         have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q table323 pW q)
           (Finset.mem_univ 1)) (hl1.2 pW hpW))
         rw [Fin.sum_univ_three] at hle; simp only [pW, Fin.isValue] at hle
@@ -13879,8 +14016,10 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
             by rw [Fin.sum_univ_three]; simp [pU]⟩
           have hq0 : (9 * (1 - 9 / (H323 : ℝ))) / H323 ≤ h_q table323 pU 0 := by
             refine Finset.le_inf' (fin_univ_nonempty table323.hA) _ (fun a _ => ?_)
-            rw [Fin.sum_univ_three]; fin_cases a <;>
-              simp [pU, table323, rawLoss323] <;> field_simp [hH_pos.ne'] <;> nlinarith
+            rw [Fin.sum_univ_three]
+            fin_cases a <;> simp only [pU, table323, rawLoss323, Fin.isValue] <;>
+              field_simp [hH_pos.ne']
+            all_goals nlinarith
           have hle := le_trans hq0 (le_trans (Finset.le_sup' (fun q => h_q table323 pU q)
             (Finset.mem_univ 0)) (hl1.2 pU hpU))
           rw [Fin.sum_univ_three] at hle; simp only [pU, Fin.isValue] at hle
@@ -13895,8 +14034,10 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
           rw [Fin.sum_univ_three]; norm_num [p01]⟩
         have hq1 : (36 / 5 : ℝ) / H323 ≤ h_q table323 p01 1 := by
           refine Finset.le_inf' (fin_univ_nonempty table323.hA) _ (fun a _ => ?_)
-          rw [Fin.sum_univ_three]; fin_cases a <;>
-            simp [p01, table323, rawLoss323] <;> field_simp [hH_pos.ne'] <;> norm_num
+          rw [Fin.sum_univ_three]
+          fin_cases a <;> simp only [p01, table323, rawLoss323, Fin.isValue] <;>
+            field_simp [hH_pos.ne']
+          all_goals norm_num
         have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q table323 p01 q)
           (Finset.mem_univ 1)) (hl1.2 p01 hp01))
         rw [Fin.sum_univ_three] at hle; simp only [p01, Fin.isValue] at hle
@@ -13909,8 +14050,10 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
           rw [Fin.sum_univ_three]; norm_num [p12]⟩
         have hq1 : (10 : ℝ) / H323 ≤ h_q table323 p12 1 := by
           refine Finset.le_inf' (fin_univ_nonempty table323.hA) _ (fun a _ => ?_)
-          rw [Fin.sum_univ_three]; fin_cases a <;>
-            simp [p12, table323, rawLoss323] <;> field_simp [hH_pos.ne'] <;> norm_num
+          rw [Fin.sum_univ_three]
+          fin_cases a <;> simp only [p12, table323, rawLoss323, Fin.isValue] <;>
+            field_simp [hH_pos.ne']
+          all_goals norm_num
         have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q table323 p12 q)
           (Finset.mem_univ 1)) (hl1.2 p12 hp12))
         rw [Fin.sum_univ_three] at hle; simp only [p12, Fin.isValue] at hle
@@ -13920,9 +14063,13 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
       let l' : Fin 3 → ℝ := fun x => if x.1 = 1 then lr 1 else max (lr x) 9
       have hl'_diff : ∀ x, l' x - lr x ≤ 1881 / (H323 : ℝ) := fun x => by
         fin_cases x <;> dsimp [l']
-        · rw [max_sub_eq_right]; linarith [hguard0]
+        · rw [sub_le_iff_le_add]
+          exact max_le (by linarith [div_nonneg (by norm_num : (0 : ℝ) ≤ 1881) hH_pos.le])
+            (by linarith [hguard0])
         · linarith [(by positivity : (0 : ℝ) ≤ 1881 / (H323 : ℝ))]
-        · rw [max_sub_eq_right]; linarith [hguard2]
+        · rw [sub_le_iff_le_add]
+          exact max_le (by linarith [div_nonneg (by norm_num : (0 : ℝ) ≤ 1881) hH_pos.le])
+            (by linarith [hguard2])
       have hstep_log : ∀ x, z ^ (lr x) - z ^ (l' x) ≤ 90 / (H323 : ℝ) := fun x => by
         have hle_exp : z ^ (lr x) - z ^ (l' x) = z ^ (lr x) * (1 - z ^ (l' x - lr x)) := by
           rw [mul_sub, mul_one, ← Real.rpow_add hz_pos, add_sub_cancel]
@@ -13979,7 +14126,9 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
             have hcomb : ∀ x : Fin 3,
                 (1 - lam) * (if x.1 = 0 then (9 : ℝ) else if x.1 = 1 then 12 else 9) +
                 lam * (if x.1 = 0 then (9 : ℝ) else if x.1 = 1 then 6 else 12) ≤ l' x := by
-              intro x; fin_cases x <;> simp [lam] <;> linarith
+              intro x; fin_cases x
+              all_goals simp [lam]
+              all_goals linarith
             calc ∑ x : Fin 3, w323 t x * z ^ (l' x)
                 ≤ ∑ x : Fin 3, w323 t x * ((1 - lam) * z ^ (if x.1 = 0 then (9 : ℝ) else
                     if x.1 = 1 then 12 else 9) + lam * z ^ (if x.1 = 0 then (9 : ℝ) else
@@ -14009,7 +14158,9 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
             have hcomb : ∀ x : Fin 3,
                 (1 - lam) * (if x.1 = 0 then (18 : ℝ) else if x.1 = 1 then 0 else 15) +
                 lam * (if x.1 = 0 then (9 : ℝ) else if x.1 = 1 then 6 else 12) ≤ l' x := by
-              intro x; fin_cases x <;> simp [lam] <;> linarith
+              intro x; fin_cases x
+              all_goals simp [lam]
+              all_goals linarith
             calc ∑ x : Fin 3, w323 t x * z ^ (l' x)
                 ≤ ∑ x : Fin 3, w323 t x * ((1 - lam) * z ^ (if x.1 = 0 then (18 : ℝ) else
                     if x.1 = 1 then 0 else 15) + lam * z ^ (if x.1 = 0 then (9 : ℝ) else
@@ -14061,8 +14212,9 @@ private noncomputable def detM323 (z : ℝ) : ℝ :=
 private lemma M323_adj_id (z : ℝ) (i k : Fin 3) :
     ∑ j : Fin 3, M323 z i j * adjM323 z k j = if i = k then detM323 z else 0 := by
   rw [Fin.sum_univ_three]
-  fin_cases i <;> fin_cases k <;>
-    simp [M323, adjM323, detM323, pref323] <;> ring
+  fin_cases i <;> fin_cases k
+  all_goals simp [M323, adjM323, detM323, pref323]
+  all_goals ring
 
 private lemma w323_joint_gain_eq {t : ℝ} (ht : 0 < t) :
     let z := t⁻¹
@@ -14115,25 +14267,92 @@ private lemma abs_zpow_sub_le {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1) {a b : �
     · linarith [h1 b a hle hab]
     · linarith [mul_nonneg (by norm_num : (0 : ℝ) ≤ 21) (sub_nonneg.mpr hz1)]
 
-private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : t ≤ 41 / 40) :
-    V_b table323 1 ((H323 : ℝ) * log2 t) ^ 2 < V_b table323 2 ((H323 : ℝ) * log2 t) := by
+private lemma table323_v_bounds {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : t ≤ 41 / 40) :
+    (1 / 2 : ℝ) < v323 t ^ 2 ∧ 0 < v323 t ∧ v323 t ≤ 1 := by
   have ht1 : 1 < t := by linarith
   have ht_pos : 0 < t := by linarith
   let z : ℝ := t⁻¹
   have hz_pos : 0 < z := inv_pos.mpr ht_pos
   have hz_lt1 : z < 1 := inv_lt_one_of_one_lt₀ ht1
   have hz_lo : (40 / 41 : ℝ) ≤ z := by
-    dsimp [z]; rw [le_inv_comm₀ (by norm_num) ht_pos]; exact ht_hi
+    dsimp [z]; rw [inv_eq_one_div, le_div_iff₀ ht_pos]; exact ht_hi
+  have hv_sq_gt_half : (1 / 2 : ℝ) < v323 t ^ 2 := by
+    have hz10_ge : (40 / 41 : ℝ) ^ 10 ≤ z ^ 10 := pow_le_pow_left₀ (by norm_num) hz_lo 10
+    have hv_ge : z ^ 10 ≤ v323 t := by
+      have h1z9 : 0 ≤ 1 - z ^ 9 := sub_nonneg.mpr (pow_le_one₀ hz_pos.le hz_lt1.le)
+      have h2zz : 0 ≤ 2 - z - z ^ 2 := by nlinarith [hz_pos, hz_lt1]
+      have hden : 0 < 1 + 2 * z ^ 9 := by positivity
+      have hineq : z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9) ≤ 1 - z := by
+        rw [div_le_iff₀ hden]
+        have hfac : z ^ 9 * (1 - z ^ 3) = (1 - z) * (z ^ 9 * (1 + z + z ^ 2)) := by ring
+        rw [hfac]; exact mul_le_mul_of_nonneg_left (by nlinarith) (by linarith)
+      have hmul : z ^ 10 ≤ z ^ 9 * (1 - z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9)) := by
+        rw [show z ^ 10 = z ^ 9 * z by ring]
+        exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+      have hv_eq : v323 t = z ^ 9 * (1 - z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9)) := by
+        dsimp [v323]; ring
+      linarith
+    have h20 : (1 / 2 : ℝ) < (40 / 41 : ℝ) ^ 20 := by norm_num
+    have hsq : ((40 / 41 : ℝ) ^ 10) ^ 2 ≤ v323 t ^ 2 :=
+      pow_le_pow_left₀ (by positivity) (by linarith) 2
+    linarith [hsq, (by norm_num : ((40 / 41 : ℝ) ^ 10) ^ 2 = (40 / 41 : ℝ) ^ 20)]
+  have hv_le1 : v323 t ≤ 1 := by
+    dsimp [v323]
+    have hp1 : z ^ 3 ≤ 1 := pow_le_one₀ hz_pos.le hz_lt1.le
+    have hp9 : (z ^ 3) ^ 3 ≤ 1 := pow_le_one₀ (by positivity) hp1
+    have h0 : 0 ≤ (z ^ 3) ^ 6 * (1 - z ^ 3) / (1 + 2 * (z ^ 3) ^ 3) :=
+      div_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr hp1)) (by positivity)
+    linarith
+  have hv_pos : 0 < v323 t := by
+    by_contra hle; push Not at hle
+    have h1 : v323 t ^ 2 ≤ 1 := by
+      have : -1 ≤ v323 t := by
+        dsimp [v323]
+        have hz3_nn : 0 ≤ z ^ 3 := by positivity
+        have hz9_nn : 0 ≤ (z ^ 3) ^ 3 := by positivity
+        have hp1 : z ^ 3 ≤ 1 := pow_le_one₀ hz_pos.le hz_lt1.le
+        have hnum : (z ^ 3) ^ 6 * (1 - z ^ 3) ≤ 1 := by
+          calc (z ^ 3) ^ 6 * (1 - z ^ 3)
+              ≤ 1 * 1 := mul_le_mul (pow_le_one₀ (by positivity) hp1)
+                  (by linarith [hz3_nn]) (sub_nonneg.mpr hp1) zero_le_one
+            _ = 1 := one_mul 1
+        have hden : 1 ≤ 1 + 2 * (z ^ 3) ^ 3 := by positivity
+        have hdiv : (z ^ 3) ^ 6 * (1 - z ^ 3) / (1 + 2 * (z ^ 3) ^ 3) ≤ 1 :=
+          (div_le_one (by positivity)).mpr (by linarith)
+        linarith [hz9_nn]
+      nlinarith
+    have h1z9 : 0 ≤ 1 - z ^ 9 := sub_nonneg.mpr (pow_le_one₀ hz_pos.le hz_lt1.le)
+    have h2zz : 0 ≤ 2 - z - z ^ 2 := by nlinarith [hz_pos, hz_lt1]
+    have hden : 0 < 1 + 2 * z ^ 9 := by positivity
+    have hineq : z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9) ≤ 1 - z := by
+      rw [div_le_iff₀ hden]
+      have hfac : z ^ 9 * (1 - z ^ 3) = (1 - z) * (z ^ 9 * (1 + z + z ^ 2)) := by ring
+      rw [hfac]; exact mul_le_mul_of_nonneg_left (by nlinarith) (by linarith)
+    have hv_eq : v323 t = z ^ 9 * (1 - z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9)) := by
+      dsimp [v323]; ring
+    have hz10_pos : 0 < z ^ 10 := pow_pos hz_pos 10
+    nlinarith [pow_pos hz_pos 9]
+  exact ⟨hv_sq_gt_half, hv_pos, hv_le1⟩
+
+private lemma table323_matrix_gap {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : t ≤ 41 / 40) :
+    ∃ (wt : Fin 3 → Fin 3 → ℝ) (eta : ℝ),
+      0 < eta ∧ (∀ a b, 0 ≤ wt a b) ∧
+      (let tot := (∑ a : Fin 3, ∑ b : Fin 3, wt a b) + eta
+       0 < tot ∧ tot ≤ 1 - (10 : ℝ) ^ (-13 : ℤ) ∧
+       ∀ u0 u1 : Fin 3,
+         (∑ a : Fin 3, ∑ b : Fin 3, wt a b * (M323 t⁻¹ u0 a * M323 t⁻¹ u1 b)) +
+           eta * (t⁻¹) ^ (L323Raw u0 u1) = v323 t ^ 2) := by
+  have ht1 : 1 < t := by linarith
+  have ht_pos : 0 < t := by linarith
+  let z : ℝ := t⁻¹
+  have hz_pos : 0 < z := inv_pos.mpr ht_pos
+  have hz_lt1 : z < 1 := inv_lt_one_of_one_lt₀ ht1
+  have hz_lo : (40 / 41 : ℝ) ≤ z := by
+    dsimp [z]; rw [inv_eq_one_div, le_div_iff₀ ht_pos]; exact ht_hi
   have hz_hi : z ≤ 250 / 251 := by
-    dsimp [z]; rw [inv_le_comm₀ ht_pos (by norm_num)]; exact ht_lo
+    dsimp [z]; rw [inv_eq_one_div, div_le_iff₀ ht_pos]; exact ht_lo
   have h1z_lo : (1 / 251 : ℝ) ≤ 1 - z := by linarith
-  have hH_pos : (0 : ℝ) < (H323 : ℝ) := by positivity
-  let s : ℝ := (H323 : ℝ) * log2 t
-  have hs_nn : 0 ≤ s := mul_nonneg hH_pos.le (log2_nonneg ht1.le)
-  have hpow_z : ∀ x : ℝ, (2 : ℝ) ^ (-s * (x / H323)) = z ^ x := fun x => by
-    have heq : -s * (x / H323) = log2 t * (-x) := by dsimp [s]; field [hH_pos.ne']
-    rw [heq, Real.rpow_mul (by norm_num), two_rpow_log2_eq ht_pos, Real.rpow_neg ht_pos.le,
-      inv_rpow ht_pos.le]
+  obtain ⟨_, hv_pos, hv_le1⟩ := table323_v_bounds ht_lo ht_hi
   have hpref_gt : (35 : ℝ) < pref323 z := by
     dsimp [pref323]
     have h18 : (40 / 41 : ℝ) ^ 18 ≤ z ^ 18 := pow_le_pow_left₀ (by norm_num) hz_lo 18
@@ -14198,7 +14417,9 @@ private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : 
         congr 1; exact Finset.sum_congr rfl (fun i _ => mul_comm _ _)
       have hmat : ∑ i : Fin 3, adjM323 z i k * M323 z i 2 = if k = 2 then detM323 z else 0 := by
         rw [Fin.sum_univ_three]
-        fin_cases k <;> simp [adjM323, M323, detM323, pref323] <;> ring
+        fin_cases k
+        all_goals simp [adjM323, M323, detM323, pref323]
+        all_goals ring
       rw [hid, hmat]
       split_ifs <;> simp [div_self hdet_ne]
     have hdecomp : gamma a b = (if a = 2 then (1 : ℝ) else 0) * (if b = 2 then 1 else 0) +
@@ -14336,62 +14557,6 @@ private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : 
         (2 * z ^ 9 + 1) ^ 2 := by ring
     rw [hmul_rew]
     linarith
-  have hv_sq_gt_half : (1 / 2 : ℝ) < v323 t ^ 2 := by
-    have hz10_ge : (40 / 41 : ℝ) ^ 10 ≤ z ^ 10 := pow_le_pow_left₀ (by norm_num) hz_lo 10
-    have hv_ge : z ^ 10 ≤ v323 t := by
-      have h1z9 : 0 ≤ 1 - z ^ 9 := sub_nonneg.mpr (pow_le_one₀ hz_pos.le hz_lt1.le)
-      have h2zz : 0 ≤ 2 - z - z ^ 2 := by nlinarith [hz_pos, hz_lt1]
-      have hden : 0 < 1 + 2 * z ^ 9 := by positivity
-      have hineq : z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9) ≤ 1 - z := by
-        rw [div_le_iff₀ hden]
-        have hfac : z ^ 9 * (1 - z ^ 3) = (1 - z) * (z ^ 9 * (1 + z + z ^ 2)) := by ring
-        rw [hfac]; exact mul_le_mul_of_nonneg_left (by nlinarith) (by linarith)
-      have hmul : z ^ 10 ≤ z ^ 9 * (1 - z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9)) := by
-        rw [show z ^ 10 = z ^ 9 * z by ring]
-        exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-      have hv_eq : v323 t = z ^ 9 * (1 - z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9)) := by
-        dsimp [v323]; ring
-      linarith
-    have h20 : (1 / 2 : ℝ) < (40 / 41 : ℝ) ^ 20 := by norm_num
-    have hsq : ((40 / 41 : ℝ) ^ 10) ^ 2 ≤ v323 t ^ 2 :=
-      pow_le_pow_left₀ (by positivity) (by linarith) 2
-    linarith [hsq, (by norm_num : ((40 / 41 : ℝ) ^ 10) ^ 2 = (40 / 41 : ℝ) ^ 20)]
-  have hv_le1 : v323 t ≤ 1 := by
-    dsimp [v323]
-    have hp1 : z ^ 3 ≤ 1 := pow_le_one₀ hz_pos.le hz_lt1.le
-    have hp9 : (z ^ 3) ^ 3 ≤ 1 := pow_le_one₀ (by positivity) hp1
-    have h0 : 0 ≤ (z ^ 3) ^ 6 * (1 - z ^ 3) / (1 + 2 * (z ^ 3) ^ 3) :=
-      div_nonneg (mul_nonneg (by positivity) (sub_nonneg.mpr hp1)) (by positivity)
-    linarith
-  have hv_pos : 0 < v323 t := by
-    by_contra hle; push Not at hle
-    have h1 : v323 t ^ 2 ≤ 1 := by
-      have : -1 ≤ v323 t := by
-        dsimp [v323]
-        have hp1 : z ^ 3 ≤ 1 := pow_le_one₀ hz_pos.le hz_lt1.le
-        have hnum : (z ^ 3) ^ 6 * (1 - z ^ 3) ≤ 1 := by
-          calc (z ^ 3) ^ 6 * (1 - z ^ 3)
-              ≤ 1 * 1 := mul_le_mul (pow_le_one₀ (by positivity) hp1)
-                  (by linarith [by positivity : (0 : ℝ) ≤ z ^ 3])
-                  (sub_nonneg.mpr hp1) zero_le_one
-            _ = 1 := one_mul 1
-        have hden : 1 ≤ 1 + 2 * (z ^ 3) ^ 3 := by positivity
-        have hdiv : (z ^ 3) ^ 6 * (1 - z ^ 3) / (1 + 2 * (z ^ 3) ^ 3) ≤ 1 :=
-          (div_le_one (by positivity)).mpr (by linarith)
-        linarith [by positivity : (0 : ℝ) ≤ (z ^ 3) ^ 3]
-      nlinarith
-    -- Actually `v323 t ≥ z^10 > 0` directly!
-    have h1z9 : 0 ≤ 1 - z ^ 9 := sub_nonneg.mpr (pow_le_one₀ hz_pos.le hz_lt1.le)
-    have h2zz : 0 ≤ 2 - z - z ^ 2 := by nlinarith [hz_pos, hz_lt1]
-    have hden : 0 < 1 + 2 * z ^ 9 := by positivity
-    have hineq : z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9) ≤ 1 - z := by
-      rw [div_le_iff₀ hden]
-      have hfac : z ^ 9 * (1 - z ^ 3) = (1 - z) * (z ^ 9 * (1 + z + z ^ 2)) := by ring
-      rw [hfac]; exact mul_le_mul_of_nonneg_left (by nlinarith) (by linarith)
-    have hv_eq : v323 t = z ^ 9 * (1 - z ^ 9 * (1 - z ^ 3) / (1 + 2 * z ^ 9)) := by
-      dsimp [v323]; ring
-    have hz10_pos : 0 < z ^ 10 := pow_pos hz_pos 10
-    nlinarith [pow_pos hz_pos 9]
   let eta : ℝ := 1 / 500000
   have heta_pos : 0 < eta := by norm_num
   let wt : Fin 3 → Fin 3 → ℝ := fun a b => theta323 t a * theta323 t b - eta * gamma a b
@@ -14420,6 +14585,14 @@ private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : 
           (M323 z u0 a * Minv a i) * (M323 z u1 b * Minv b j) * z ^ (L323Raw i j)) =
           ∑ i, ∑ j, (∑ a, M323 z u0 a * Minv a i) * (∑ b, M323 z u1 b * Minv b j) *
             z ^ (L323Raw i j) := by
+        have hinner : ∀ i j : Fin 3,
+            (∑ a : Fin 3, ∑ b : Fin 3,
+              (M323 z u0 a * Minv a i) * (M323 z u1 b * Minv b j) * z ^ (L323Raw i j)) =
+            (∑ a, M323 z u0 a * Minv a i) * (∑ b, M323 z u1 b * Minv b j) *
+              z ^ (L323Raw i j) := fun i j => by
+          rw [Finset.sum_mul, Finset.sum_mul]
+          refine Finset.sum_congr rfl (fun a _ => ?_)
+          rw [Finset.mul_sum, Finset.sum_mul]
         calc _ = ∑ a, ∑ i, ∑ b, ∑ j,
                 (M323 z u0 a * Minv a i) * (M323 z u1 b * Minv b j) * z ^ (L323Raw i j) :=
               Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
@@ -14433,8 +14606,7 @@ private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : 
                       (M323 z u0 a * Minv a i) * (M323 z u1 b * Minv b j) * z ^ (L323Raw i j) :=
                     Finset.sum_congr rfl (fun a _ => Finset.sum_comm)
                 _ = _ := Finset.sum_comm
-          _ = _ := Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by
-              simp_rw [← Finset.sum_mul, ← Finset.mul_sum]; ring))
+          _ = _ := Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => hinner i j))
       rw [hcomm1]
       have hMM : ∀ u k : Fin 3, ∑ a : Fin 3, M323 z u a * Minv a k = if u = k then 1 else 0 := by
         intro u k
@@ -14523,6 +14695,24 @@ private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : 
     have h4 : (v323 t ^ 2 - (10 : ℝ) ^ (-13 : ℤ)) / v323 t ^ 2 =
         1 - (10 : ℝ) ^ (-13 : ℤ) / v323 t ^ 2 := by field_simp [hv2_pos.ne']
     linarith
+  exact ⟨wt, eta, heta_pos, hwt_nn, htot_pos, htot_ub, hrow_sum⟩
+
+private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : t ≤ 41 / 40) :
+    V_b table323 1 ((H323 : ℝ) * log2 t) ^ 2 < V_b table323 2 ((H323 : ℝ) * log2 t) := by
+  have ht1 : 1 < t := by linarith
+  have ht_pos : 0 < t := by linarith
+  let z : ℝ := t⁻¹
+  have hH_pos : (0 : ℝ) < (H323 : ℝ) := Nat.cast_pos.mpr (by unfold H323; positivity)
+  let s : ℝ := (H323 : ℝ) * log2 t
+  have hs_nn : 0 ≤ s := mul_nonneg hH_pos.le (log2_nonneg ht1.le)
+  have hpow_z : ∀ x : ℝ, (2 : ℝ) ^ (-s * (x / H323)) = z ^ x := fun x => by
+    have heq : -s * (x / H323) = log2 t * (-x) := by dsimp [s]; field [hH_pos.ne']
+    rw [heq, Real.rpow_mul (by norm_num), two_rpow_log2_eq ht_pos, Real.rpow_neg ht_pos.le,
+      Real.inv_rpow ht_pos.le]
+  obtain ⟨hv_sq_gt_half, _, hv_le1⟩ := table323_v_bounds ht_lo ht_hi
+  obtain ⟨wt, eta, heta_pos, hwt_nn, htot_pos, htot_ub, hrow_sum⟩ :=
+    table323_matrix_gap ht_lo ht_hi
+  let tot : ℝ := (∑ a : Fin 3, ∑ b : Fin 3, wt a b) + eta
   have hV2_lb : v323 t ^ 2 / (1 - (10 : ℝ) ^ (-13 : ℤ)) ≤ V_b table323 2 s := by
     refine le_csInf (ch03_outer_Vb_nonempty table323 2 s) ?_
     rintro _ ⟨P, hP, rfl⟩
@@ -14531,7 +14721,8 @@ private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : 
       refine ⟨1, ?_⟩; rintro w ⟨l, hl, rfl⟩
       calc ∑ u, P u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P u * 1 :=
             Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
-              (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by nlinarith [hl.1 u, hs_nn]))
+              (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
+                (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs_nn) (hl.1 u)))
               (hP.1 u))
         _ = 1 := by simpa using hP.2
     let lA : Fin 3 → ℝ := fun x => if x.1 = 0 then 18 / H323 else if x.1 = 1 then 0 else 15 / H323
@@ -14543,18 +14734,18 @@ private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : 
         (fun u : Word table323.X 1 => if j.1 = 0 then lA (u 0) else if j.1 = 1 then lB (u 0)
           else lC (u 0)) := fun j => by
       fin_cases j
-      · convert table323_one_letter_strategy 1 (by norm_num) (by norm_num) using 2
+      · convert table323_one_letter_strategy 1 (by norm_num) (by norm_num) using 1
         ext u
         obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
-        rw [hx0]; fin_cases x0 <;> simp [lA] <;> norm_num
-      · convert table323_one_letter_strategy (1 / 2) (by norm_num) (by norm_num) using 2
+        rw [hx0]; fin_cases x0 <;> (dsimp [lA]; norm_num)
+      · convert table323_one_letter_strategy (1 / 2) (by norm_num) (by norm_num) using 1
         ext u
         obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
-        rw [hx0]; fin_cases x0 <;> simp [lB] <;> norm_num
-      · convert table323_one_letter_strategy 0 (by norm_num) (by norm_num) using 2
+        rw [hx0]; fin_cases x0 <;> (dsimp [lB]; norm_num)
+      · convert table323_one_letter_strategy 0 (by norm_num) (by norm_num) using 1
         ext u
         obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
-        rw [hx0]; fin_cases x0 <;> simp [lC] <;> norm_num
+        rw [hx0]; fin_cases x0 <;> (dsimp [lC]; norm_num)
     let lprod : Fin 3 → Fin 3 → Word table323.X 2 → ℝ := fun a b u =>
       (if a.1 = 0 then lA (u 0) else if a.1 = 1 then lB (u 0) else lC (u 0)) +
       (if b.1 = 0 then lA (u 1) else if b.1 = 1 then lB (u 1) else lC (u 1))
@@ -14657,7 +14848,7 @@ private lemma table323_V2_gt_V1_sq {t : ℝ} (ht_lo : 251 / 250 ≤ t) (ht_hi : 
   have hV1 := (table323_V1_bounds ht1 ht_hi).2
   have hgap : (v323 t + 90 / (H323 : ℝ)) ^ 2 < v323 t ^ 2 / (1 - (10 : ℝ) ^ (-13 : ℤ)) := by
     have h_diff : (v323 t + 90 / (H323 : ℝ)) ^ 2 - v323 t ^ 2 < (1 / (2 * 10 ^ 13) : ℝ) := by
-      have h90 : (90 / (H323 : ℝ)) = 9 * (10 : ℝ) ^ (-15 : ℤ) := by norm_num [H323]
+      have h90 : (90 / (H323 : ℝ)) = 9 * (10 : ℝ) ^ (-15 : ℤ) := by dsimp [H323]; norm_num
       have h1 : (v323 t + 90 / (H323 : ℝ)) ^ 2 - v323 t ^ 2 =
           (2 * v323 t + 90 / (H323 : ℝ)) * (90 / (H323 : ℝ)) := by ring
       rw [h1, h90]
@@ -14721,10 +14912,10 @@ private lemma v323_100_inequalities :
       linarith
     have hq : (1 : ℚ) < r ^ 100 * (41 / 40) ^ 91 :=
       lt_of_lt_of_le hchk (mul_le_mul_of_nonneg_right hdn (by positivity))
-    have hR : (1 : ℝ) < (r : ℝ) ^ 100 * high ^ 91 := by exact_mod_cast hq
-    have heq : (r : ℝ) ^ 100 * high ^ 91 = v323 high ^ 100 * high ^ 991 := by
+    have hR : (1 : ℝ) < (r : ℝ) ^ 100 * ((41 / 40 : ℚ) : ℝ) ^ 91 := by exact_mod_cast hq
+    have heq : (r : ℝ) ^ 100 * ((41 / 40 : ℚ) : ℝ) ^ 91 = v323 high ^ 100 * high ^ 991 := by
       have hv := v323_eq_cast (41 / 40)
-      have hh : high = ((41 / 40 : ℚ) : ℝ) := by norm_num [high]
+      have hh : ((41 / 40 : ℚ) : ℝ) = high := by norm_num [high]
       rw [hh, hv]; dsimp [r]; push_cast
       rw [mul_pow, ← pow_mul, mul_assoc, ← pow_add]
     rwa [heq] at hR
@@ -14750,16 +14941,19 @@ private lemma v323_100_inequalities :
     have hq : r ^ 100 * (253 / 250) ^ 91 * (251 / 250) ^ 9 < 1 :=
       lt_of_le_of_lt (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hup (by positivity))
         (by positivity)) hchk
-    have hR : (r : ℝ) ^ 100 * mid ^ 91 * low ^ 9 < 1 := by exact_mod_cast hq
+    have hR : (r : ℝ) ^ 100 * ((253 / 250 : ℚ) : ℝ) ^ 91 * ((251 / 250 : ℚ) : ℝ) ^ 9 < 1 := by
+      exact_mod_cast hq
     have hv_mid : v323 mid = (v323Q (253 / 250) : ℝ) := v323_eq_cast (253 / 250)
     have hnn : 0 ≤ v323 mid + 90 / (H323 : ℝ) := by
-      rw [hv_mid]; dsimp [v323Q]; norm_num [H323]
+      refine add_nonneg ?_ (by positivity)
+      rw [hv_mid]; dsimp [v323Q]; norm_num
     have hmono : (v323 mid + 90 / (H323 : ℝ)) ^ 100 ≤ (v323 mid + 1 / (2 : ℝ) ^ 45) ^ 100 :=
       pow_le_pow_left₀ hnn (by linarith) 100
-    have heq : (r : ℝ) ^ 100 * mid ^ 91 * low ^ 9 =
+    have heq : (r : ℝ) ^ 100 * ((253 / 250 : ℚ) : ℝ) ^ 91 * ((251 / 250 : ℚ) : ℝ) ^ 9 =
         (v323 mid + 1 / (2 : ℝ) ^ 45) ^ 100 * mid ^ 991 * low ^ 9 := by
-      have hm_cast : mid = ((253 / 250 : ℚ) : ℝ) := by norm_num [mid]
-      rw [hm_cast, hv_mid]; dsimp [r]; push_cast
+      have hm_cast : ((253 / 250 : ℚ) : ℝ) = mid := by norm_num [mid]
+      have hl_cast : ((251 / 250 : ℚ) : ℝ) = low := by norm_num [low]
+      rw [hm_cast, hl_cast, hv_mid]; dsimp [r]; push_cast
       rw [mul_pow, ← pow_mul]; ring
     rw [heq] at hR
     have hmul : (v323 mid + 90 / (H323 : ℝ)) ^ 100 * mid ^ 991 * low ^ 9 ≤
@@ -14783,7 +14977,7 @@ theorem witness_3x2x3_minimal_question :
   intro high mid low
   have hD0 : 0 ≤ D323 := by norm_num [D323, d323, H323]
   have hD_pos : 0 < D323 := by norm_num [D323, d323, H323]
-  have hH_pos : (0 : ℝ) < (H323 : ℝ) := by positivity
+  have hH_pos : (0 : ℝ) < (H323 : ℝ) := Nat.cast_pos.mpr (by unfold H323; positivity)
   obtain ⟨hpos_100, hneg_100⟩ := v323_100_inequalities
   have hV2_int : ∀ t : ℝ, low ≤ t → t ≤ high →
       V_b table323 1 ((H323 : ℝ) * log2 t) ^ 2 < V_b table323 2 ((H323 : ℝ) * log2 t) :=
@@ -14820,7 +15014,9 @@ theorem witness_3x2x3_minimal_question :
       log2_mul_add (pow_pos (V_b_pos table323 1 hsm_nn) 100) (by norm_num [mid]),
       log2_pow_eq (V_b_pos table323 1 hsm_nn) 100,
       log2_pow_eq (by norm_num [mid]) 991, log2_pow_eq (by norm_num [low]) 9] at hlog_lt
-    have hD_eq : (D323 : ℝ) = 991 / (100 * (H323 : ℝ)) := by norm_num [D323, d323]
+    simp only [Nat.cast_ofNat] at hlog_lt
+    have hD_eq : (D323 : ℝ) = 991 / (100 * (H323 : ℝ)) := by
+      dsimp [D323, d323]; push_cast; rw [div_div]
     have hobj_gt : (9 / 100 : ℝ) * log2 low <
         C_b table323 1 sm - sm * ((1 : ℕ+) : ℕ) * (D323 : ℝ) := by
       unfold C_b; rw [hD_eq]; dsimp [sm]
@@ -14828,7 +15024,8 @@ theorem witness_3x2x3_minimal_question :
       have hcancel : (H323 : ℝ) * log2 mid * (991 / (100 * (H323 : ℝ))) =
           991 * log2 mid / 100 := by field_simp [hH_pos.ne']
       rw [hcancel]; linarith
-    have hR1_mem := le_csSup (R_b_set_bddAbove table323 1 hD0) ⟨sm, hsm_nn, rfl⟩
+    have hR1_mem : C_b table323 1 sm - sm * ((1 : ℕ+) : ℕ) * (D323 : ℝ) ≤ R_b table323 1 D323 :=
+      le_csSup (R_b_set_bddAbove table323 1 hD0) ⟨sm, hsm_nn, rfl⟩
     linarith
   have hobj2_le_zero : ∀ {s : ℝ}, (H323 : ℝ) * log2 high ≤ s →
       C_b table323 2 s - s * ((2 : ℕ+) : ℕ) * (D323 : ℝ) ≤ 0 := by
@@ -14836,23 +15033,25 @@ theorem witness_3x2x3_minimal_question :
     let sp : ℝ := (H323 : ℝ) * log2 high
     have hsp_pos : 0 < sp := mul_pos hH_pos (by
       unfold log2; exact div_pos (Real.log_pos (by norm_num [high])) log_two_pos)
+    have hv_high_pos : 0 < v323 high := by dsimp [v323]; norm_num [high]
     have hV1_sp := (table323_V1_bounds (by norm_num [high] : 1 < high) le_rfl).1
     have hV2_sp : v323 high ^ 2 ≤ V_b table323 2 sp := by
       have h1 : V_b table323 1 sp ^ 2 ≤ V_b table323 2 sp :=
         (hV2_int high (by norm_num [low, high]) le_rfl).le
-      exact le_trans (pow_le_pow_left₀ (by dsimp [v323]; norm_num [high]) hV1_sp 2) h1
+      exact le_trans (pow_le_pow_left₀ hv_high_pos.le hV1_sp 2) h1
     have hC2_sp : C_b table323 2 sp ≤ 2 * (-log2 (v323 high)) := by
       unfold C_b
-      have hlog := log2_le_log2 (by dsimp [v323]; norm_num [high]) hV2_sp
-      rw [log2_pow_eq (by dsimp [v323]; norm_num [high])] at hlog
+      have hlog := log2_le_log2 (pow_pos hv_high_pos 2) hV2_sp
+      rw [log2_pow_eq hv_high_pos 2, Nat.cast_two] at hlog
       linarith
     have hobj_sp : C_b table323 2 sp - sp * ((2 : ℕ+) : ℕ) * (D323 : ℝ) < 0 := by
       have hlog_pos := Real.log_pos hpos_100
       have hlog2_pos : 0 < log2 (v323 high ^ 100 * high ^ 991) := div_pos hlog_pos log_two_pos
-      rw [log2_mul_add (pow_pos (by dsimp [v323]; norm_num [high]) 100) (by norm_num [high]),
-        log2_pow_eq (by dsimp [v323]; norm_num [high]) 100,
-        log2_pow_eq (by norm_num [high]) 991] at hlog2_pos
-      have hD_eq : (D323 : ℝ) = 991 / (100 * (H323 : ℝ)) := by norm_num [D323, d323]
+      rw [log2_mul_add (pow_pos hv_high_pos 100) (by norm_num [high]),
+        log2_pow_eq hv_high_pos 100, log2_pow_eq (by norm_num [high]) 991] at hlog2_pos
+      simp only [Nat.cast_ofNat] at hlog2_pos
+      have hD_eq : (D323 : ℝ) = 991 / (100 * (H323 : ℝ)) := by
+        dsimp [D323, d323]; push_cast; rw [div_div]
       rw [hD_eq]; dsimp [sp]
       simp only [PNat.val_ofNat, Nat.cast_two]
       have hcancel : (H323 : ℝ) * log2 high * 2 * (991 / (100 * (H323 : ℝ))) =
@@ -14868,7 +15067,8 @@ theorem witness_3x2x3_minimal_question :
         refine ⟨1, ?_⟩; rintro w ⟨l, hl, rfl⟩
         calc ∑ u, P u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P u * 1 :=
               Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
-                (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by nlinarith [hl.1 u, hs_nn]))
+                (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
+                  (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs_nn) (hl.1 u)))
                 (hP.1 u))
           _ = 1 := by simpa using hP.2
       have hbdd_sp : BddAbove { w : ℝ | ∃ l : Word table323.X 2 → ℝ, IsUpperVector table323 2 l ∧
@@ -14877,7 +15077,7 @@ theorem witness_3x2x3_minimal_question :
         calc ∑ u, P u * (2 : ℝ) ^ (-sp * l u) ≤ ∑ u, P u * 1 :=
               Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
                 (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
-                  (by nlinarith [hl.1 u, hsp_pos.le]))
+                  (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hsp_pos.le) (hl.1 u)))
                 (hP.1 u))
           _ = 1 := by simpa using hP.2
       have hV_sp_le_sup : V_b table323 2 sp ≤ sSup { w : ℝ | ∃ l : Word table323.X 2 → ℝ,
@@ -14888,11 +15088,10 @@ theorem witness_3x2x3_minimal_question :
             calc ∑ u, P' u * (2 : ℝ) ^ (-sp * l u) ≤ ∑ u, P' u * 1 :=
                   Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
                     (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
-                      (by nlinarith [hl.1 u, hsp_pos.le])) (hP'.1 u))
+                      (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hsp_pos.le) (hl.1 u)))
+                    (hP'.1 u))
               _ = 1 := by simpa using hP'.2⟩
-            ⟨fun _ => 2,
-              by simpa only [pnat_two_val, Nat.cast_two] using const_upperVector table323 2,
-              rfl⟩)⟩ ⟨P, hP, rfl⟩
+            ⟨fun _ => 2, const_two_upperVector table323, rfl⟩)⟩ ⟨P, hP, rfl⟩
       have hsup_le : sSup { w : ℝ | ∃ l : Word table323.X 2 → ℝ, IsUpperVector table323 2 l ∧
           w = ∑ u, P u * (2 : ℝ) ^ (-sp * l u) } ^ (s / sp) ≤
           sSup { w : ℝ | ∃ l : Word table323.X 2 → ℝ, IsUpperVector table323 2 l ∧
@@ -14903,8 +15102,9 @@ theorem witness_3x2x3_minimal_question :
             sSup { w : ℝ | ∃ l : Word table323.X 2 → ℝ, IsUpperVector table323 2 l ∧
               w = ∑ u, P u * (2 : ℝ) ^ (-s * l u) } := by
           intro l hl
-          have hj := hconv_r.map_sum_le (fun u _ => hP.1 u) hP.2 (fun u _ =>
-            Real.rpow_nonneg (by norm_num) _)
+          have hj := hconv_r.map_sum_le (s := Finset.univ) (w := P)
+            (p := fun u => (2 : ℝ) ^ (-sp * l u)) (fun u _ => hP.1 u) hP.2
+            (fun u _ => Real.rpow_nonneg (by norm_num) _)
           simp only [smul_eq_mul] at hj
           have hrpow_eq : (∑ u, P u * ((2 : ℝ) ^ (-sp * l u)) ^ (s / sp)) =
               ∑ u, P u * (2 : ℝ) ^ (-s * l u) := by
@@ -14916,9 +15116,7 @@ theorem witness_3x2x3_minimal_question :
           w = ∑ u, P u * (2 : ℝ) ^ (-s * l u) }
         have hS_s_nn : 0 ≤ S_s := le_trans (Finset.sum_nonneg (fun u _ =>
           mul_nonneg (hP.1 u) (Real.rpow_nonneg (by norm_num) _)))
-          (le_csSup hbdd_s ⟨fun _ => 2,
-            by simpa only [pnat_two_val, Nat.cast_two] using const_upperVector table323 2,
-            rfl⟩)
+          (le_csSup hbdd_s ⟨fun _ => 2, const_two_upperVector table323, rfl⟩)
         have hinv_r : sSup { w : ℝ | ∃ l : Word table323.X 2 → ℝ, IsUpperVector table323 2 l ∧
             w = ∑ u, P u * (2 : ℝ) ^ (-sp * l u) } ≤ S_s ^ (sp / s) := by
           refine csSup_le (ch03_inner_Vb_nonempty table323 2 sp P) ?_
@@ -14937,9 +15135,7 @@ theorem witness_3x2x3_minimal_question :
             (div_pos hsp_pos hs_pos).le
         have h2 := Real.rpow_le_rpow (le_trans (Finset.sum_nonneg (fun u _ =>
           mul_nonneg (hP.1 u) (Real.rpow_nonneg (by norm_num) _)))
-          (le_csSup hbdd_sp ⟨fun _ => 2,
-            by simpa only [pnat_two_val, Nat.cast_two] using const_upperVector table323 2,
-            rfl⟩)) hinv_r
+          (le_csSup hbdd_sp ⟨fun _ => 2, const_two_upperVector table323, rfl⟩)) hinv_r
           (by positivity)
         have heq_Ss : (S_s ^ (sp / s)) ^ (s / sp) = S_s := by
           rw [← Real.rpow_mul hS_s_nn]
@@ -14969,22 +15165,22 @@ theorem witness_3x2x3_minimal_question :
       (if (u 1).1 = 0 then (9 : ℝ) / H323 else (10 : ℝ) / H323)
     have hlmid1 : IsUpperVector table323 1 (fun u : Word table323.X 1 =>
         if (u 0).1 = 0 then (9 : ℝ) / H323 else (10 : ℝ) / H323) := by
-      convert table323_one_letter_strategy (1 / 6) (by norm_num) (by norm_num) using 2
+      convert table323_one_letter_strategy (1 / 6) (by norm_num) (by norm_num) using 1
       ext u
       obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
-      rw [hx0]; fin_cases x0 <;> simp <;> norm_num
+      rw [hx0]; fin_cases x0 <;> (dsimp; norm_num)
     have hmax_le : ∀ u : Word table323.X 2, lmid u ≤ 20 / (H323 : ℝ) := fun u => by
       dsimp [lmid]
       have h0 : (if (u 0).1 = 0 then (9 : ℝ) / H323 else (10 : ℝ) / H323) ≤ (10 : ℝ) / H323 := by
         obtain ⟨x0, hx0⟩ : ∃ x0 : Fin 3, u 0 = x0 := ⟨u 0, rfl⟩
         rw [hx0]
-        fin_cases x0 <;> simp <;>
-          first | exact le_rfl | exact div_le_div_of_nonneg_right (by norm_num) (by positivity)
+        fin_cases x0 <;> dsimp <;>
+          [exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le; exact le_rfl; exact le_rfl]
       have h1 : (if (u 1).1 = 0 then (9 : ℝ) / H323 else (10 : ℝ) / H323) ≤ (10 : ℝ) / H323 := by
         obtain ⟨x1, hx1⟩ : ∃ x1 : Fin 3, u 1 = x1 := ⟨u 1, rfl⟩
         rw [hx1]
-        fin_cases x1 <;> simp <;>
-          first | exact le_rfl | exact div_le_div_of_nonneg_right (by norm_num) (by positivity)
+        fin_cases x1 <;> dsimp <;>
+          [exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le; exact le_rfl; exact le_rfl]
       linarith
     have hlmid2 : IsUpperVector table323 2 lmid := by
       have hm1 := (isUpperVector_one_iff table323 _).mp hlmid1
@@ -15018,7 +15214,8 @@ theorem witness_3x2x3_minimal_question :
         refine ⟨1, ?_⟩; rintro w ⟨l, hl, rfl⟩
         calc ∑ u, P u * (2 : ℝ) ^ (-s * l u) ≤ ∑ u, P u * 1 :=
               Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
-                (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num) (by nlinarith [hl.1 u, hs]))
+                (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
+                  (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs) (hl.1 u)))
                 (hP.1 u))
           _ = 1 := by simpa using hP.2
       calc (2 : ℝ) ^ (-s * (20 / (H323 : ℝ)))
@@ -15026,7 +15223,8 @@ theorem witness_3x2x3_minimal_question :
             rw [← Finset.sum_mul, hP.2, one_mul]
         _ ≤ ∑ u : Word table323.X 2, P u * (2 : ℝ) ^ (-s * lmid u) :=
             Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left
-              (Real.rpow_le_rpow_of_exponent_le (by norm_num) (by nlinarith [hmax_le u, hs]))
+              (Real.rpow_le_rpow_of_exponent_le (by norm_num)
+                (mul_le_mul_of_nonpos_left (hmax_le u) (neg_nonpos.mpr hs)))
               (hP.1 u))
         _ ≤ _ := le_csSup hbdd ⟨lmid, hlmid2, rfl⟩
     have hC2_ub : C_b table323 2 s ≤ s * (20 / (H323 : ℝ)) := by
@@ -15034,7 +15232,8 @@ theorem witness_3x2x3_minimal_question :
       have hlog := log2_le_log2 (Real.rpow_pos_of_pos (by norm_num) _) hV2_lb
       rw [log2_two_rpow] at hlog
       linarith
-    have hD_eq : (D323 : ℝ) = 991 / (100 * (H323 : ℝ)) := by norm_num [D323, d323]
+    have hD_eq : (D323 : ℝ) = 991 / (100 * (H323 : ℝ)) := by
+      dsimp [D323, d323]; push_cast; rw [div_div]
     have hdiff : s * (20 / (H323 : ℝ)) - s * ((2 : ℕ+) : ℕ) * (D323 : ℝ) =
         (s / (100 * (H323 : ℝ))) * 18 := by
       rw [hD_eq]; simp only [PNat.val_ofNat, Nat.cast_two]; field [hH_pos.ne']
@@ -15103,7 +15302,7 @@ theorem witness_3x2x3_minimal_question :
         unfold log2
         exact div_lt_div_of_pos_right (Real.log_lt_log (pow_pos (V_b_pos table323 1 hsStar_nn) 2)
           hV2_star) log_two_pos
-      rw [log2_pow_eq (V_b_pos table323 1 hsStar_nn) 2] at hlog
+      rw [log2_pow_eq (V_b_pos table323 1 hsStar_nn) 2, Nat.cast_two] at hlog
       dsimp [f2]; unfold C_b
       simp only [PNat.val_ofNat, PNat.one_coe, Nat.cast_two, Nat.cast_one, mul_one]; linarith
     have hf2_lt_R1 : f2 sStar < R_b table323 1 D323 :=
@@ -15220,7 +15419,7 @@ theorem table323_minimality_and_control :
       fin_cases x <;> simp [dropInput323, table323, rawLoss323]
     · exact False.elim (hq rfl)
   have hk0_pos : 0 < R_J (dropInput323 0) D323 hD0 := by
-    have hH_pos : (0 : ℝ) < H323 := by positivity
+    have hH_pos : (0 : ℝ) < H323 := Nat.cast_pos.mpr (by unfold H323; positivity)
     let t_test : ℝ := 1001 / 1000
     let z : ℝ := 1000 / 1001
     have hz_eq : t_test⁻¹ = z := by norm_num [t_test, z]
@@ -15234,7 +15433,7 @@ theorem table323_minimality_and_control :
       rw [hx0]; fin_cases x0 <;> norm_num [P0], by
       let e1 : Word 2 1 ≃ Fin 2 := { toFun := fun u => u 0, invFun := fun x _ => x,
         left_inv := fun u => by ext i; rw [Subsingleton.elim i 0], right_inv := fun _ => rfl }
-      rw [← Equiv.sum_comp e1.symm, Fin.sum_univ_two]; norm_num [P0, e1]⟩
+      erw [← Equiv.sum_comp e1.symm, Fin.sum_univ_two]; norm_num [P0, e1]⟩
     have hM : ∃ M : ℝ, 0 < M ∧ M ^ 100 * t_test ^ 991 < 1 ∧
         ∀ l : Word (dropInput323 0).X 1 → ℝ, IsUpperVector (dropInput323 0) 1 l →
           ∑ x : Word (dropInput323 0).X 1, P0 x * (2 : ℝ) ^ (-s * l x) ≤ M := by
@@ -15255,11 +15454,12 @@ theorem table323_minimality_and_control :
                 (1001 / 1000) ^ 91 < 1 := by
             have hfp : (0 : ℚ) < fpBase := Nat.cast_pos.mpr fpBase_pos
             rw [div_pow, div_mul_div_comm, div_lt_one (by positivity)]; linarith
-          have hR : (r : ℝ) ^ 100 * t_test ^ 91 < 1 := by
+          have hR : (r : ℝ) ^ 100 * ((1001 / 1000 : ℚ) : ℝ) ^ 91 < 1 := by
             exact_mod_cast lt_of_le_of_lt (mul_le_mul_of_nonneg_right hup (by positivity)) hchk
-          have heq : (r : ℝ) ^ 100 * t_test ^ 91 =
+          have heq : (r : ℝ) ^ 100 * ((1001 / 1000 : ℚ) : ℝ) ^ 91 =
               (1 / 3 + 2 / 3 * z ^ 15 + 1 / (2 : ℝ) ^ 45) ^ 100 * t_test ^ 991 := by
-            dsimp [r, z, t_test]; push_cast; rw [mul_pow, ← pow_mul]; ring
+            have ht_cast : ((1001 / 1000 : ℚ) : ℝ) = t_test := by norm_num [t_test]
+            rw [ht_cast]; dsimp [r, z, t_test]; push_cast; rw [mul_pow, ← pow_mul]; ring
           rwa [heq] at hR
         have hchk2 : (1 / 3 * z ^ 12 + 2 / 3 * z ^ 9 + 1 / (2 : ℝ) ^ 45) ^ 100 * t_test ^ 991 < 1 :=
           by
@@ -15277,11 +15477,12 @@ theorem table323_minimality_and_control :
                 (1001 / 1000) ^ 91 < 1 := by
             have hfp : (0 : ℚ) < fpBase := Nat.cast_pos.mpr fpBase_pos
             rw [div_pow, div_mul_div_comm, div_lt_one (by positivity)]; linarith
-          have hR : (r : ℝ) ^ 100 * t_test ^ 91 < 1 := by
+          have hR : (r : ℝ) ^ 100 * ((1001 / 1000 : ℚ) : ℝ) ^ 91 < 1 := by
             exact_mod_cast lt_of_le_of_lt (mul_le_mul_of_nonneg_right hup (by positivity)) hchk
-          have heq : (r : ℝ) ^ 100 * t_test ^ 91 =
+          have heq : (r : ℝ) ^ 100 * ((1001 / 1000 : ℚ) : ℝ) ^ 91 =
               (1 / 3 * z ^ 12 + 2 / 3 * z ^ 9 + 1 / (2 : ℝ) ^ 45) ^ 100 * t_test ^ 991 := by
-            dsimp [r, z, t_test]; push_cast; rw [mul_pow, ← pow_mul]; ring
+            have ht_cast : ((1001 / 1000 : ℚ) : ℝ) = t_test := by norm_num [t_test]
+            rw [ht_cast]; dsimp [r, z, t_test]; push_cast; rw [mul_pow, ← pow_mul]; ring
           rwa [heq] at hR
         rcases max_choice (1 / 3 + 2 / 3 * z ^ 15 + 1 / (2 : ℝ) ^ 45)
             (1 / 3 * z ^ 12 + 2 / 3 * z ^ 9 + 1 / (2 : ℝ) ^ 45) with hm | hm <;>
@@ -15294,10 +15495,10 @@ theorem table323_minimality_and_control :
           have heq : -s * (x / H323) = log2 t_test * (-x) := by
             dsimp [s]; field [hH_pos.ne']
           rw [heq, Real.rpow_mul (by norm_num), two_rpow_log2_eq (by norm_num [t_test]),
-            Real.rpow_neg (by norm_num [t_test]), inv_rpow (by norm_num [t_test]), hz_eq]
+            Real.rpow_neg (by norm_num [t_test]), Real.inv_rpow (by norm_num [t_test]), hz_eq]
         have hsum_rew : ∑ x : Word 2 1, P0 x * (2 : ℝ) ^ (-s * l x) =
             1 / 3 * z ^ (lr 0) + 2 / 3 * z ^ (lr 1) := by
-          rw [← Equiv.sum_comp e1.symm, Fin.sum_univ_two]
+          erw [← Equiv.sum_comp e1.symm, Fin.sum_univ_two]
           have h0 : l (e1.symm 0) = lr 0 / H323 := by dsimp [lr, e1]; field_simp [hH_pos.ne']
           have h1 : l (e1.symm 1) = lr 1 / H323 := by dsimp [lr, e1]; field_simp [hH_pos.ne']
           simp only [P0, e1, Fin.isValue]
@@ -15319,7 +15520,7 @@ theorem table323_minimality_and_control :
             convert hl using 1
             ext u; congr 1; ext r
             have hzero := Nat.lt_one_iff.mp (Nat.lt_of_lt_of_eq r.2 pnat_one_val)
-            exact Fin.ext (by simp [hzero]))
+            exact Fin.ext hzero)
           have h9H : (9 : ℝ) ≤ H323 := by norm_num [H323]
           have hg1 : 9 - 1881 / (H323 : ℝ) ≤ lr 1 := by
             let pW : Fin 2 → ℝ := fun x => if x.1 = 0 then 9 / (H323 : ℝ) else 1 - 9 / (H323 : ℝ)
@@ -15328,9 +15529,10 @@ theorem table323_minimality_and_control :
               by rw [Fin.sum_univ_two]; simp [pW]⟩
             have hq1 : (9 * (1 - 9 / (H323 : ℝ))) / H323 ≤ h_q (dropInput323 0) pW 1 := by
               refine Finset.le_inf' (fin_univ_nonempty (dropInput323 0).hA) _ (fun a _ => ?_)
-              rw [Fin.sum_univ_two]; fin_cases a <;>
-                simp [pW, dropInput323, table323, rawLoss323] <;> field_simp [hH_pos.ne'] <;>
-                nlinarith
+              rw [Fin.sum_univ_two]
+              fin_cases a <;> simp only [pW, dropInput323, table323, rawLoss323, Fin.isValue] <;>
+                field_simp [hH_pos.ne']
+              all_goals nlinarith
             have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q (dropInput323 0) pW q)
               (Finset.mem_univ 1)) (hl1.2 pW hpW))
             rw [Fin.sum_univ_two] at hle; simp only [pW, Fin.isValue] at hle
@@ -15345,9 +15547,10 @@ theorem table323_minimality_and_control :
               by rw [Fin.sum_univ_two]; norm_num [pW]⟩
             have hq1 : (10 : ℝ) / H323 ≤ h_q (dropInput323 0) pW 1 := by
               refine Finset.le_inf' (fin_univ_nonempty (dropInput323 0).hA) _ (fun a _ => ?_)
-              rw [Fin.sum_univ_two]; fin_cases a <;>
-                simp [pW, dropInput323, table323, rawLoss323] <;>
-                  field_simp [hH_pos.ne'] <;> norm_num
+              rw [Fin.sum_univ_two]
+              fin_cases a <;> simp only [pW, dropInput323, table323, rawLoss323, Fin.isValue] <;>
+                field_simp [hH_pos.ne']
+              all_goals norm_num
             have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q (dropInput323 0) pW q)
               (Finset.mem_univ 1)) (hl1.2 pW hpW))
             rw [Fin.sum_univ_two] at hle; simp only [pW, Fin.isValue] at hle
@@ -15356,7 +15559,9 @@ theorem table323_minimality_and_control :
             nlinarith [hH_pos]
           let lr1' : ℝ := max (lr 1) 9
           have hdiff : lr1' - lr 1 ≤ 1881 / (H323 : ℝ) := by
-            dsimp [lr1']; rw [max_sub_eq_right]; linarith
+            dsimp [lr1']; rw [sub_le_iff_le_add]
+            exact max_le (by linarith [div_nonneg (by norm_num : (0 : ℝ) ≤ 1881) hH_pos.le])
+              (by linarith)
           have hlog_step : z ^ (lr 1) - z ^ lr1' ≤ 1 / (2 : ℝ) ^ 45 := by
             have hle_exp : z ^ (lr 1) - z ^ lr1' = z ^ (lr 1) * (1 - z ^ (lr1' - lr 1)) := by
               rw [mul_sub, mul_one, ← Real.rpow_add hz_pos, add_sub_cancel]
@@ -15439,6 +15644,7 @@ theorem table323_minimality_and_control :
         exact div_neg_of_neg_of_pos (Real.log_neg (by positivity) hM_lt1) log_two_pos
       rw [log2_mul_add (pow_pos hM_pos 100) (by norm_num [t_test]), log2_pow_eq hM_pos 100,
         log2_pow_eq (by norm_num [t_test]) 991] at hlog_neg
+      simp only [Nat.cast_ofNat] at hlog_neg
       have hgap_pos : 0 < -log2 M - (991 / 100 : ℝ) * log2 t_test := by linarith
       refine lt_of_lt_of_le hgap_pos (le_ciInf (fun n => ?_))
       have hkc := causal_cover_size_lower_of_exp (dropInput323 0) P0 hP0 s hs_nn M hM_pos
@@ -15449,7 +15655,8 @@ theorem table323_minimality_and_control :
       rw [log2_two_rpow, log2_mul_add hk_pos (pow_pos hM_pos n.1), log2_pow_eq hM_pos n.1] at hlog
       have hn_pos : (0 : ℝ) < (n.1 : ℝ) := Nat.cast_pos.mpr n.2
       rw [le_div_iff₀ hn_pos]
-      have hD_eq : (D323 : ℝ) = 991 / (100 * (H323 : ℝ)) := by norm_num [D323, d323]
+      have hD_eq : (D323 : ℝ) = 991 / (100 * (H323 : ℝ)) := by
+        dsimp [D323, d323]; push_cast; rw [div_div]
       have hcancel : s * (n.1 : ℝ) * (D323 : ℝ) = (n.1 : ℝ) * ((991 / 100 : ℝ) * log2 t_test) := by
         rw [hD_eq]; dsimp [s]; field [hH_pos.ne']
       linarith
@@ -15470,11 +15677,24 @@ theorem table323_minimality_and_control :
         have hq : q 0 = ⟨0, by decide⟩ ∨ q 0 = ⟨1, by decide⟩ := by
           have hlt : (q 0).1 < 2 := by simpa [dropInput323] using (q 0).2
           rcases (by omega : (q 0).1 = 0 ∨ (q 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
-        have hH_pos : (0 : ℝ) < H323 := by positivity
-        rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1 <;>
-          simp [dec, diracSimplex, dropInput323, table323, rawLoss323, D323, d323,
-            hu0, hu1, hq0, hq1] <;> try positivity
-        gcongr; norm_num
+        have hH_pos : (0 : ℝ) < H323 := Nat.cast_pos.mpr (by unfold H323; positivity)
+        rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1
+        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec u q).probs a *
+              ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 9 / (H323 : ℝ) := by
+            simp [dec, diracSimplex, dropInput323, table323, rawLoss323, hu0, hq0]
+          rw [hlhs]; dsimp [D323, d323]; push_cast; rw [div_div]; gcongr; norm_num
+        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec u q).probs a *
+              ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 0 := by
+            simp [dec, diracSimplex, dropInput323, table323, rawLoss323, hu0, hq1]
+          rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
+        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec u q).probs a *
+              ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 0 := by
+            simp [dec, diracSimplex, dropInput323, table323, rawLoss323, hu1, hq0]
+          rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
+        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec u q).probs a *
+              ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 0 := by
+            simp [dec, diracSimplex, dropInput323, table323, rawLoss323, hu1, hq1]
+          rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
       exact Nat.find_min' (exists_exact_L_cover (dropInput323 1) 1 D323 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput323 1).hX, hfeas⟩
     apply le_antisymm _ (R_L_nonneg _ D323 hD0)
@@ -15503,13 +15723,30 @@ theorem table323_minimality_and_control :
         have hq : q 0 = ⟨0, by decide⟩ ∨ q 0 = ⟨1, by decide⟩ := by
           have hlt : (q 0).1 < 2 := by simpa [dropInput323] using (q 0).2
           rcases (by omega : (q 0).1 = 0 ∨ (q 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
-        have hH_pos : (0 : ℝ) < H323 := by positivity
-        rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1 <;>
-          simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323, D323, d323,
-            ch03_sum_fin3 (rfl : (dropInput323 2).A = 3), hu0, hu1, hq0, hq1] <;> try positivity
-        · gcongr; norm_num
-        · rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
-        · rw [← mul_div_assoc]; exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
+        have hH_pos : (0 : ℝ) < H323 := Nat.cast_pos.mpr (by unfold H323; positivity)
+        rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1
+        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec u q).probs a *
+              ((dropInput323 2).c (u 0) (q 0) a : ℝ) = 9 / (H323 : ℝ) := by
+            simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323,
+              ch03_sum_fin3 (rfl : (dropInput323 2).A = 3), hu0, hq0]
+          rw [hlhs]; dsimp [D323, d323]; push_cast; rw [div_div]; gcongr; norm_num
+        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec u q).probs a *
+              ((dropInput323 2).c (u 0) (q 0) a : ℝ) = (2 / 5 : ℝ) * (18 / (H323 : ℝ)) := by
+            simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323,
+              ch03_sum_fin3 (rfl : (dropInput323 2).A = 3), hu0, hq1]
+          rw [hlhs, ← mul_div_assoc]; dsimp [D323, d323]; push_cast; rw [div_div]
+          exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
+        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec u q).probs a *
+              ((dropInput323 2).c (u 0) (q 0) a : ℝ) = 0 := by
+            simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323,
+              ch03_sum_fin3 (rfl : (dropInput323 2).A = 3), hu1, hq0]
+          rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
+        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec u q).probs a *
+              ((dropInput323 2).c (u 0) (q 0) a : ℝ) = (3 / 5 : ℝ) * (12 / (H323 : ℝ)) := by
+            simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323,
+              ch03_sum_fin3 (rfl : (dropInput323 2).A = 3), hu1, hq1]
+          rw [hlhs, ← mul_div_assoc]; dsimp [D323, d323]; push_cast; rw [div_div]
+          exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
       exact Nat.find_min' (exists_exact_L_cover (dropInput323 2) 1 D323 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput323 2).hX, hfeas⟩
     apply le_antisymm _ (R_L_nonneg _ D323 hD0)
@@ -15640,13 +15877,15 @@ theorem table323_minimality_and_control :
               fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323]⟩
           · exact False.elim (hne rfl)
           · refine ⟨⟨1, by decide⟩, fun a => by
-              fin_cases a <;> simp [table323OnePrice, rawLoss323] <;>
-                norm_num [show H323 ≠ 0 by norm_num [H323]]⟩
+              fin_cases a
+              all_goals simp [table323OnePrice, rawLoss323]
+              all_goals norm_num [show H323 ≠ 0 by norm_num [H323]]⟩
           · exact ⟨⟨0, by decide⟩,
               fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323]⟩
           · refine ⟨⟨1, by decide⟩, fun a => by
-              fin_cases a <;> simp [table323OnePrice, rawLoss323] <;>
-                norm_num [show H323 ≠ 0 by norm_num [H323]]⟩
+              fin_cases a
+              all_goals simp [table323OnePrice, rawLoss323]
+              all_goals norm_num [show H323 ≠ 0 by norm_num [H323]]⟩
           · exact False.elim (hne rfl)
         his_zero := fun S hS q => by
           have hcard : S.card ≤ 1 := by
@@ -15671,18 +15910,18 @@ theorem table323_minimality_and_control :
               ⟨fun a => by fin_cases a <;> norm_num, by
                 rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]; norm_num⟩,
               fun x => by
-                fin_cases x <;>
-                  (rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]
-                   simp [table323OnePrice, rawLoss323]
-                   norm_num [show H323 ≠ 0 by norm_num [H323]])⟩
+                fin_cases x
+                all_goals rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]
+                all_goals simp [table323OnePrice, rawLoss323]
+                all_goals norm_num [show H323 ≠ 0 by norm_num [H323]]⟩
           · refine ⟨fun a => if a.1 = 0 then 1 / 2 else if a.1 = 2 then 1 / 2 else 0,
               ⟨fun a => by fin_cases a <;> norm_num, by
                 rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]; norm_num⟩,
               fun x => by
-                fin_cases x <;>
-                  (rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]
-                   simp [table323OnePrice, rawLoss323]
-                   norm_num [show H323 ≠ 0 by norm_num [H323]])⟩ }
+                fin_cases x
+                all_goals rw [ch03_sum_fin3 (rfl : table323OnePrice.A = 3)]
+                all_goals simp [table323OnePrice, rawLoss323]
+                all_goals norm_num [show H323 ≠ 0 by norm_num [H323]]⟩ }
     obtain ⟨hRJ_RC, hRC_Ft⟩ := theorem_G_exact_formula table323OnePrice 1 zero_lt_one 3 hspec
       D323 hD0 hD1
     have hD_small : (D323 : ℝ) / 1 < 1 / 3 := by norm_num [D323, d323, H323]
