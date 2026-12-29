@@ -4232,7 +4232,7 @@ theorem dr1a_output_count_m_plus_1_sharp (m : ℕ) (hm : 2 ≤ m) :
           intro h; have := congrArg Fin.val h; dsimp at this; omega
         rw [← Finset.add_sum_erase _ _ (Finset.mem_univ ⟨t.1, Nat.lt_succ_of_lt t.2⟩)]
         rw [← Finset.add_sum_erase _ _ (Finset.mem_erase.mpr ⟨hne_tm.symm, Finset.mem_univ _⟩)]
-        have hrest : ∑ j ∈ ((Finset.univ : Finset (Fin (m + 1))).erase _).erase _,
+        have hrest : ∑ j ∈ ((Finset.univ : Finset (Fin (m + 1))).erase ⟨t.1, Nat.lt_succ_of_lt t.2⟩).erase ⟨m, Nat.lt_succ_self m⟩,
             wtProb j * (postFn j).prob t = 0 := by
           refine Finset.sum_eq_zero (fun j hj => ?_)
           have h1 := (Finset.mem_erase.mp hj).1

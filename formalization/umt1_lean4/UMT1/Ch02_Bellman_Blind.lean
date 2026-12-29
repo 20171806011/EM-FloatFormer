@@ -4846,7 +4846,10 @@ private lemma two_col_next_marg {T Obs : Type*} {n : ℕ} [Fintype Obs]
     rw [Fintype.sum_prod_type]
     have h1 : ∀ z : Obs, (∑ w : SubWord Obs ((U.erase j).erase i),
         if z = zi then W i t z * ∏ u', W u'.1 t (w u') else 0) =
-        if z = zi then W i t z * ∑ w, ∏ u', W u'.1 t (w u') else 0 := by
+        if z = zi then W i t z *
+          ∑ w : SubWord Obs ((U.erase j).erase i),
+            ∏ u' : {u : Fin n // u ∈ (U.erase j).erase i}, W u'.1 t (w u')
+        else 0 := by
       intro z; split_ifs <;> simp [Finset.mul_sum]
     have hprod1 : (∑ w : SubWord Obs ((U.erase j).erase i),
         ∏ u' : {u : Fin n // u ∈ (U.erase j).erase i}, W u'.1 t (w u')) = 1 := by
@@ -4872,8 +4875,7 @@ private lemma two_col_next_marg {T Obs : Type*} {n : ℕ} [Fintype Obs]
       (fun v => by
         have hs1 : ((subWordSplitEquiv hj) v).1 = v ⟨j, hj⟩ := rfl
         have hs2 : ((subWordSplitEquiv hj) v).2 ⟨i, Finset.mem_erase.mpr ⟨hne, hi⟩⟩ = v ⟨i, hi⟩ := rfl
-        rw [hs1, hs2, (subWordSplitEquiv hj).symm_apply_apply v]
-        by_cases h1 : v ⟨i, hi⟩ = zi <;> by_cases h2 : v ⟨j, hj⟩ = zj <;> simp [h1, h2])]
+        rw [hs1, hs2, (subWordSplitEquiv hj).symm_apply_apply v])]
     rw [Fintype.sum_prod_type]
     have h_eq : (∑ z : Obs, ∑ v' : SubWord Obs (U.erase j),
           if v' ⟨i, Finset.mem_erase.mpr ⟨hne, hi⟩⟩ = zi ∧ z = zj
@@ -4953,7 +4955,7 @@ private lemma two_col_half_eq {T Obs : Type*} {n : ℕ} [Fintype T] [Fintype Obs
       · change q t' * P_pair t' (zi, zj) =
           sj zj * (q t' * mj t' zj / sj zj * if mj t' zj = 0 then W i t' zi else P_pair t' (zi, zj) / mj t' zj)
         rw [ite_eq_right (show mj t' zj ≠ 0 from hmj_pos.ne')]
-        field_simp [hsj_pos.ne', (show mj t' zj ≠ 0 from hmj_pos.ne')]
+        field_simp [(show sj zj ≠ 0 from hsj_pos.ne'), (show mj t' zj ≠ 0 from hmj_pos.ne')]
   have hLHS_1 :
       (∑ t : T, q t * klDiv (mj t) sj) +
         ∑ zj : Obs, sj zj * ∑ t : T, nextPosterior U q P_U ⟨j, hj⟩ zj t *
@@ -5054,7 +5056,7 @@ private lemma two_col_half_eq {T Obs : Type*} {n : ℕ} [Fintype T] [Fintype Obs
           intro zi
           rw [hNext_j_marg_i zj t zi, ite_eq_right (show mj t zj ≠ 0 from hmj_pos.ne')]
           rcases eq_or_lt_of_le (hPair_nn t (zi, zj)) with hp0 | hp_pos
-          · dsimp only [P_pair] at hp0
+          · dsimp only [P_pair] at hp0 ⊢
             rw [← hp0]; simp
           · rw [hPpair_eq_j zi zj]
             set avg_i := ∑ t' : T, nextPosterior U q P_U ⟨j, hj⟩ zj t' *
@@ -10417,7 +10419,7 @@ private lemma detCols_hadamard {r : ℕ} (cols : Fin r → Fin r → ℝ) :
         hj0 i (Finset.mem_univ i)
       exact sq_eq_zero_iff.mp this
     have hdet0 : detCols r cols = 0 := by
-      have heq0 : cols = Function.update cols j0 (fun _ => 0 * (0 : Fin r → ℝ) _) := by
+      have heq0 : cols = Function.update cols j0 (fun i => (0 : ℝ) * (0 : Fin r → ℝ) i) := by
         funext j i
         by_cases hjj : j = j0
         · subst hjj; rw [Function.update_self, hj_col0]; simp
