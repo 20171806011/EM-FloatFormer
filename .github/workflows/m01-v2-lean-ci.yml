@@ -1,0 +1,110 @@
+name: M01 v2.0 Lean 4.36.0 Formalization CI
+
+on:
+  push:
+    paths:
+      - 'formalization/m01_v2_lean4/**'
+      - '.github/workflows/m01-v2-lean-ci.yml'
+  pull_request:
+    paths:
+      - 'formalization/m01_v2_lean4/**'
+      - '.github/workflows/m01-v2-lean-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-lean4-core:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: formalization/m01_v2_lean4
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Static Lean hygiene & axiom-footer audit
+        shell: python3 {0}
+        run: |
+          from pathlib import Path
+          import re
+
+          root = Path('.')
+          files = [root / 'lean-toolchain', root / 'lakefile.toml', root / 'M01V2Core.lean']
+          for fp in files:
+              raw = fp.read_bytes()
+              assert not raw.startswith(b'\xef\xbb\xbf'), f'UTF-8 BOM detected in {fp}'
+              assert b'\r' not in raw, f'CRLF detected in {fp}'
+              fp.read_text(encoding='utf-8')
+
+          lean_src = (root / 'M01V2Core.lean').read_text(encoding='utf-8')
+          for kw in ['sorry', 'admit', 'native_decide']:
+              assert not re.search(rf'\b{kw}\b', lean_src), f'Forbidden token {kw} found'
+          assert not re.search(r'(?m)^\s*axiom\b', lean_src), 'Custom axiom declaration found'
+          axiom_prints = re.findall(r'(?m)^\s*#print\s+axioms\s+', lean_src)
+          assert len(axiom_prints) >= 12, f'Expected >= 12 #print axioms checks, found {len(axiom_prints)}'
+          print(f'Static hygiene PASS: {len(axiom_prints)} #print axioms audited.')
+
+      - name: Install elan and Lean v4.36.0
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+          "$HOME/.elan/bin/elan" show
+
+      - name: Cache Mathlib .lake artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            formalization/m01_v2_lean4/.lake
+          key: ${{ runner.os }}-lean-v4.36.0-${{ hashFiles('formalization/m01_v2_lean4/lean-toolchain', 'formalization/m01_v2_lean4/lakefile.toml', 'formalization/m01_v2_lean4/lake-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-lean-v4.36.0-
+
+      - name: Fetch Mathlib olean cache (with fallback)
+        shell: bash
+        run: |
+          if [ ! -f lake-manifest.json ]; then
+            lake update mathlib || true
+          fi
+          lake exe cache get || true
+
+      - name: Build M01V2Core
+        shell: bash
+        run: |
+          lake build M01V2Core
+
+      - name: Kernel axiom audit via lake env lean
+        shell: bash
+        run: |
+          lake env lean M01V2Core.lean | tee lean_axiom_output.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          log = Path('lean_axiom_output.log').read_text(encoding='utf-8')
+          assert "declaration uses 'sorry'" not in log, "Compiler reported sorry!"
+          assert not re.search(r'(?m)^[^\n]*\bwarning:', log), f"Compiler warnings detected:\n{log}"
+
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          audited = {}
+          for line in log.splitlines():
+              m = re.match(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", line.strip())
+              if m:
+                  thm = m.group(1)
+                  axs = [x.strip() for x in m.group(2).split(',') if x.strip()]
+                  bad = [x for x in axs if x not in allowed]
+                  assert not bad, f'Disallowed axioms {bad} on {thm}'
+                  audited[thm] = axs
+              m0 = re.match(r"^'([^']+)' does not depend on any axioms", line.strip())
+              if m0:
+                  audited[m0.group(1)] = []
+
+          assert len(audited) >= 12, f'Expected >= 12 audited theorems, got {len(audited)}'
+          print(f'Kernel axiom audit PASS ({len(audited)} theorems):')
+          for k, v in audited.items():
+              print(f'  {k}: {v}')
+          PY
