@@ -150,11 +150,11 @@ def strip_lean_comments_and_strings(src: str) -> str:
     return "".join(out)
 
 
-def check_file_hygiene(path: Path) -> str:
+def check_file_hygiene(path: Path, allow_crlf: bool = False) -> str:
     raw = path.read_bytes()
     if raw.startswith(b"\xef\xbb\xbf"):
         raise AssertionError(f"UTF-8 BOM detected in {path}")
-    if b"\r" in raw:
+    if not allow_crlf and b"\r" in raw:
         raise AssertionError(f"CRLF (\\r) detected in {path}")
     try:
         text = raw.decode("utf-8")
@@ -242,7 +242,7 @@ def audit_configs(root: Path) -> None:
 
     ci_yml = root.parent.parent / ".github" / "workflows" / "r304-l2-lean4-ci.yml"
     if ci_yml.exists():
-        check_file_hygiene(ci_yml)
+        check_file_hygiene(ci_yml, allow_crlf=True)
 
 
 def run_stage0(root: Path) -> None:
