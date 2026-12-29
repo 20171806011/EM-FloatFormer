@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 R304-L2 Formalization Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: R304-L2 Formalization Contributors
+-/
 module
 
 public import R304L2.Basic
@@ -294,7 +299,7 @@ theorem idealL_properties (p : DualBankParams) :
   have hl1_lt_one : idealL1 p < 1 := by
     unfold idealL1 theta c_b
     have hcb : 0 < 1 - 2 * p.b := c_b_pos p
-    rw [div_mul_div_comm, div_lt_one (mul_pos hcb ha_pos)]
+    rw [div_lt_one ha_pos, div_lt_iff₀ hcb]
     nlinarith [p.hb_pos, h1ab]
   have hmix : (1 - p.a) * idealL0 p + p.a * idealL1 p = theta p := by
     unfold idealL0 idealL1
@@ -324,8 +329,8 @@ theorem t75_second_deriv_identity (p : DualBankParams) (x : ℝ) :
       (1 - contractionR p) * (idealL1 p - idealL0 p) ^ 2 * (x - p.a) ^ 2 := by
     unfold idealL idealL0 idealL1
     rw [hR_def, hth]
-    unfold c_b
-    have hcb_ne : 1 - 2 * p.b ≠ 0 := by linarith [hcb]
+    unfold c_b at hcb ⊢
+    have hcb_ne : 1 - 2 * p.b ≠ 0 := hcb.ne'
     field_simp [ha_pos.ne', h1a.ne', hcb_ne]
     ring
   have h1R : 0 ≤ 1 - contractionR p := by linarith [contractionR_lt_one p]
@@ -371,7 +376,7 @@ theorem interleaved_thin_step_contraction (tr : InterleavedTranscript) :
   rw [tr.hC7_m] at hcm
   have hbound : tr.sum_I_UM ≤ contractionR tr.params * tr.sum_I_ZM + tr.K_c -
       (1 - contractionR tr.params) * tr.K_m + tr.C_b * Real.sqrt (tr.n * tr.E0) := by
-    linarith [hcm, hdiff]
+    linarith only [hcm, hdiff, tr.hC7_m]
   have hR_lt : contractionR tr.params < (0.592 : ℝ) := (contractionR_lt_c6_bound tr.params).2.2
   have hsum_nn : 0 ≤ tr.sum_I_ZM + tr.K_m := add_nonneg tr.hIZM_nonneg tr.hKm_nonneg
   have hmono : contractionR tr.params * (tr.sum_I_ZM + tr.K_m) ≤
@@ -447,16 +452,21 @@ lemma monotoneDeletionH_antitone {m n : ℕ} (S : Finset (Fin m))
     (f : Fin m → (Fin n → Bool) → Bool) (b : ℝ) (L : ℕ)
     {T₁ T₂ : Finset (Fin n)} (hsub : T₁ ⊆ T₂) (z : Fin n → Bool) :
     monotoneDeletionH S P U f b L T₂ z ≤ monotoneDeletionH S P U f b L T₁ z := by
+  classical
   unfold monotoneDeletionH
-  refine Finset.max'_le _ _ _ ?_
+  set cands₁ := (Finset.univ : Finset (Finset (Fin n))).filter (fun T' => T₁ ⊆ T' ∧ T'.card ≤ L)
+  set cands₂ := (Finset.univ : Finset (Finset (Fin n))).filter (fun T' => T₂ ⊆ T' ∧ T'.card ≤ L)
+  set s₁ := insert (0 : ℝ) (cands₁.image (fun T' => signedExcess S P U f b T' z))
+  set s₂ := insert (0 : ℝ) (cands₂.image (fun T' => signedExcess S P U f b T' z))
+  refine Finset.max'_le s₂ (Finset.insert_nonempty _ _) _ ?_
   intro y hy
   rcases Finset.mem_insert.mp hy with rfl | hyimg
-  · exact Finset.le_max' _ _ (Finset.mem_insert_self _ _)
+  · exact Finset.le_max' s₁ (0 : ℝ) (Finset.mem_insert_self _ _)
   · rcases Finset.mem_image.mp hyimg with ⟨T', hT', rfl⟩
     have hT'f := Finset.mem_filter.mp hT'
-    refine Finset.le_max' _ _ (Finset.mem_insert_of_mem ?_)
-    refine Finset.mem_image.mpr ⟨T', Finset.mem_filter.mpr
-      ⟨Finset.mem_univ _, Finset.Subset.trans hsub hT'f.2.1, hT'f.2.2⟩, rfl⟩
+    have hmem1 : T' ∈ cands₁ := Finset.mem_filter.mpr
+      ⟨Finset.mem_univ _, Finset.Subset.trans hsub hT'f.2.1, hT'f.2.2⟩
+    exact Finset.le_max' s₁ _ (Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨T', hmem1, rfl⟩))
 
 lemma monotoneDeletionH_flip_eq_of_mem {m n : ℕ} (S : Finset (Fin m))
     (P : Fin m → Finset (Fin n)) (U : Fin m → Bool)
@@ -466,6 +476,7 @@ lemma monotoneDeletionH_flip_eq_of_mem {m n : ℕ} (S : Finset (Fin m))
     (z : Fin n → Bool) :
     monotoneDeletionH S P U f b L T z =
       monotoneDeletionH S P U f b L T (bitFlip z e) := by
+  classical
   have hdisj_eq : ∀ T' : Finset (Fin n), T ⊆ T' →
       signedExcess S P U f b T' z = signedExcess S P U f b T' (bitFlip z e) := by
     intro T' hsub
@@ -481,27 +492,27 @@ lemma monotoneDeletionH_flip_eq_of_mem {m n : ℕ} (S : Finset (Fin m))
       unfold bitFlip
       simp [hjne]
     rw [hfix]
+  unfold monotoneDeletionH
+  set cands := (Finset.univ : Finset (Finset (Fin n))).filter (fun T' => T ⊆ T' ∧ T'.card ≤ L)
+  set s₁ := insert (0 : ℝ) (cands.image (fun T' => signedExcess S P U f b T' z))
+  set s₂ := insert (0 : ℝ) (cands.image (fun T' => signedExcess S P U f b T' (bitFlip z e)))
   refine le_antisymm ?_ ?_
-  · unfold monotoneDeletionH
-    refine Finset.max'_le _ _ _ ?_
+  · refine Finset.max'_le s₁ (Finset.insert_nonempty _ _) _ ?_
     intro y hy
     rcases Finset.mem_insert.mp hy with rfl | hyimg
-    · exact Finset.le_max' _ _ (Finset.mem_insert_self _ _)
+    · exact Finset.le_max' s₂ (0 : ℝ) (Finset.mem_insert_self _ _)
     · rcases Finset.mem_image.mp hyimg with ⟨T', hT', rfl⟩
       have hT'f := Finset.mem_filter.mp hT'
       rw [hdisj_eq T' hT'f.2.1]
-      exact Finset.le_max' _ _ (Finset.mem_insert_of_mem
-        (Finset.mem_image.mpr ⟨T', hT', rfl⟩))
-  · unfold monotoneDeletionH
-    refine Finset.max'_le _ _ _ ?_
+      exact Finset.le_max' s₂ _ (Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨T', hT', rfl⟩))
+  · refine Finset.max'_le s₂ (Finset.insert_nonempty _ _) _ ?_
     intro y hy
     rcases Finset.mem_insert.mp hy with rfl | hyimg
-    · exact Finset.le_max' _ _ (Finset.mem_insert_self _ _)
+    · exact Finset.le_max' s₁ (0 : ℝ) (Finset.mem_insert_self _ _)
     · rcases Finset.mem_image.mp hyimg with ⟨T', hT', rfl⟩
       have hT'f := Finset.mem_filter.mp hT'
       rw [← hdisj_eq T' hT'f.2.1]
-      exact Finset.le_max' _ _ (Finset.mem_insert_of_mem
-        (Finset.mem_image.mpr ⟨T', hT', rfl⟩))
+      exact Finset.le_max' s₁ _ (Finset.mem_insert_of_mem (Finset.mem_image.mpr ⟨T', hT', rfl⟩))
 
 /-- `(C12)–(C13)` Monotone deletion potential inequalities, edge flip invariance,
 and flow balance `w_e(z) * exp(F(z)) = w_e(z^e) * exp(F(z^e))`. -/
@@ -525,6 +536,7 @@ theorem scheduled_table_monotone_deletion_potential {m n : ℕ} (k : ℕ)
         Real.exp (scheduledFlowF mu k C_k rho S P U f b L z) =
       scheduledEdgeRateW mu k C_k rho S P U f b L e (bitFlip z e) *
         Real.exp (scheduledFlowF mu k C_k rho S P U f b L (bitFlip z e))) := by
+  classical
   have hanti : ∀ T₁ T₂ : Finset (Fin n), T₁ ⊆ T₂ →
       monotoneDeletionH S P U f b L T₂ z ≤ monotoneDeletionH S P U f b L T₁ z :=
     fun _ _ hsub => monotoneDeletionH_antitone S P U f b L hsub z
@@ -534,26 +546,29 @@ theorem scheduled_table_monotone_deletion_potential {m n : ℕ} (k : ℕ)
     set cands := (Finset.univ : Finset (Finset (Fin n))).filter (fun T => e ∈ T)
     have hne : cands.Nonempty := ⟨{e}, Finset.mem_filter.mpr ⟨Finset.mem_univ _,
       Finset.mem_singleton_self _⟩⟩
-    have hmem := Finset.min'_mem (cands.image
-      (fun T => deletionMaskCost k C_k rho S P U f b L T z)) (Finset.Nonempty.image hne _)
+    set img_e := cands.image (fun T => deletionMaskCost k C_k rho S P U f b L T z)
+    set img_all := (Finset.univ : Finset (Finset (Fin n))).image
+      (fun T => deletionMaskCost k C_k rho S P U f b L T z)
+    have hmem := Finset.min'_mem img_e (Finset.Nonempty.image hne _)
     rcases Finset.mem_image.mp hmem with ⟨T0, _hT0, hT0eq⟩
     rw [← hT0eq]
-    exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨T0, Finset.mem_univ _, rfl⟩)
+    exact Finset.min'_le img_all _ (Finset.mem_image.mpr ⟨T0, Finset.mem_univ _, rfl⟩)
   have hRe_le_Rk : scheduledPotentialRe k C_k rho S P U f b L e z ≤
       scheduledPotentialR k C_k rho S P U f b L z + (k : ℝ) := by
     unfold scheduledPotentialR
-    have hmem := Finset.min'_mem ((Finset.univ : Finset (Finset (Fin n))).image
-      (fun T => deletionMaskCost k C_k rho S P U f b L T z))
-      (Finset.Nonempty.image Finset.univ_nonempty _)
+    set img_all := (Finset.univ : Finset (Finset (Fin n))).image
+      (fun T => deletionMaskCost k C_k rho S P U f b L T z)
+    have hmem := Finset.min'_mem img_all (Finset.Nonempty.image Finset.univ_nonempty _)
     rcases Finset.mem_image.mp hmem with ⟨T0, _hT0, hT0eq⟩
     rw [← hT0eq]
-    have hins_mem : insert e T0 ∈
-        (Finset.univ : Finset (Finset (Fin n))).filter (fun T => e ∈ T) :=
+    set cands := (Finset.univ : Finset (Finset (Fin n))).filter (fun T => e ∈ T)
+    set img_e := cands.image (fun T => deletionMaskCost k C_k rho S P U f b L T z)
+    have hins_mem : insert e T0 ∈ cands :=
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, Finset.mem_insert_self _ _⟩
     have hle1 : scheduledPotentialRe k C_k rho S P U f b L e z ≤
         deletionMaskCost k C_k rho S P U f b L (insert e T0) z := by
       unfold scheduledPotentialRe
-      exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨insert e T0, hins_mem, rfl⟩)
+      exact Finset.min'_le img_e _ (Finset.mem_image.mpr ⟨insert e T0, hins_mem, rfl⟩)
     have hH : monotoneDeletionH S P U f b L (insert e T0) z ≤
         monotoneDeletionH S P U f b L T0 z :=
       hanti T0 (insert e T0) (Finset.subset_insert _ _)
@@ -561,10 +576,20 @@ theorem scheduled_table_monotone_deletion_potential {m n : ℕ} (k : ℕ)
       exact_mod_cast Finset.card_insert_le e T0
     have hcoeff : 0 ≤ C_k / rho := div_nonneg hCk hrho.le
     have hk_nn : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
+    have hmul_c : (k : ℝ) * ((insert e T0).card : ℝ) ≤ (k : ℝ) * ((T0.card : ℝ) + 1) :=
+      mul_le_mul_of_nonneg_left hcard hk_nn
+    have hmul_H : (C_k / rho) * monotoneDeletionH S P U f b L (insert e T0) z ≤
+        (C_k / rho) * monotoneDeletionH S P U f b L T0 z :=
+      mul_le_mul_of_nonneg_left hH hcoeff
     have hcost_le : deletionMaskCost k C_k rho S P U f b L (insert e T0) z ≤
         deletionMaskCost k C_k rho S P U f b L T0 z + (k : ℝ) := by
       unfold deletionMaskCost
-      nlinarith [mul_le_mul_of_nonneg_left hH hcoeff, mul_le_mul_of_nonneg_left hcard hk_nn]
+      have hadd := add_le_add hmul_c hmul_H
+      have hid : (k : ℝ) * ((T0.card : ℝ) + 1) +
+          (C_k / rho) * monotoneDeletionH S P U f b L T0 z =
+          (k : ℝ) * (T0.card : ℝ) +
+          (C_k / rho) * monotoneDeletionH S P U f b L T0 z + (k : ℝ) := by ring
+      exact hid ▸ hadd
     exact le_trans hle1 hcost_le
   have hRe_flip : scheduledPotentialRe k C_k rho S P U f b L e z =
       scheduledPotentialRe k C_k rho S P U f b L e (bitFlip z e) := by
@@ -574,36 +599,49 @@ theorem scheduled_table_monotone_deletion_potential {m n : ℕ} (k : ℕ)
       intro T heT
       unfold deletionMaskCost
       rw [monotoneDeletionH_flip_eq_of_mem S P U f hloc b L heT z]
+    unfold scheduledPotentialRe
+    set cands := (Finset.univ : Finset (Finset (Fin n))).filter (fun T => e ∈ T)
+    have hne : cands.Nonempty := ⟨{e}, Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+      Finset.mem_singleton_self _⟩⟩
+    set img₁ := cands.image (fun T => deletionMaskCost k C_k rho S P U f b L T z)
+    set img₂ := cands.image (fun T => deletionMaskCost k C_k rho S P U f b L T (bitFlip z e))
     refine le_antisymm ?_ ?_
-    · unfold scheduledPotentialRe
-      refine Finset.le_min' _ _ _ ?_
+    · refine Finset.le_min' img₁ (Finset.Nonempty.image hne _) _ ?_
       intro y hy
       rcases Finset.mem_image.mp hy with ⟨T, hT, rfl⟩
       have heT : e ∈ T := (Finset.mem_filter.mp hT).2
       rw [← hcost_eq T heT]
-      exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨T, hT, rfl⟩)
-    · unfold scheduledPotentialRe
-      refine Finset.le_min' _ _ _ ?_
+      exact Finset.min'_le img₁ _ (Finset.mem_image.mpr ⟨T, hT, rfl⟩)
+    · refine Finset.le_min' img₂ (Finset.Nonempty.image hne _) _ ?_
       intro y hy
       rcases Finset.mem_image.mp hy with ⟨T, hT, rfl⟩
       have heT : e ∈ T := (Finset.mem_filter.mp hT).2
       rw [hcost_eq T heT]
-      exact Finset.min'_le _ _ (Finset.mem_image.mpr ⟨T, hT, rfl⟩)
+      exact Finset.min'_le img₂ _ (Finset.mem_image.mpr ⟨T, hT, rfl⟩)
   have hw_bounds : Real.exp (-mu * (k : ℝ)) ≤
       scheduledEdgeRateW mu k C_k rho S P U f b L e z ∧
       scheduledEdgeRateW mu k C_k rho S P U f b L e z ≤ 1 := by
     unfold scheduledEdgeRateW
+    set R0 := scheduledPotentialR k C_k rho S P U f b L z
+    set Re0 := scheduledPotentialRe k C_k rho S P U f b L e z
     refine ⟨Real.exp_le_exp.mpr ?_, Real.exp_le_one_iff.mpr ?_⟩
-    · nlinarith [hmu, hRe_le_Rk]
-    · nlinarith [hmu, hR_le_Re]
+    · have h1 : Re0 - R0 ≤ (k : ℝ) := sub_le_iff_le_add'.mpr hRe_le_Rk
+      have h2 := mul_le_mul_of_nonneg_left h1 hmu
+      linarith only [h2]
+    · have h1 : 0 ≤ Re0 - R0 := sub_nonneg.mpr hR_le_Re
+      have h2 := mul_nonneg hmu h1
+      linarith only [h2]
   have hflow_inv : scheduledEdgeRateW mu k C_k rho S P U f b L e z *
       Real.exp (scheduledFlowF mu k C_k rho S P U f b L z) =
       scheduledEdgeRateW mu k C_k rho S P U f b L e (bitFlip z e) *
         Real.exp (scheduledFlowF mu k C_k rho S P U f b L (bitFlip z e)) := by
     unfold scheduledEdgeRateW scheduledFlowF
-    rw [← Real.exp_add, ← Real.exp_add, hRe_flip]
-    congr 1
-    ring
+    have hexp_simp : ∀ z' : Fin n → Bool,
+        -mu * (scheduledPotentialRe k C_k rho S P U f b L e z' -
+          scheduledPotentialR k C_k rho S P U f b L z') +
+        (-mu * scheduledPotentialR k C_k rho S P U f b L z') =
+        -mu * scheduledPotentialRe k C_k rho S P U f b L e z' := fun z' => by ring
+    rw [← Real.exp_add, ← Real.exp_add, hexp_simp z, hexp_simp (bitFlip z e), hRe_flip]
   exact ⟨hanti, hR_le_Re, hRe_le_Rk, hRe_flip, hw_bounds, hflow_inv⟩
 
 /-- Routing overload isolation inequality `(C21)–(C22)`:
@@ -673,39 +711,36 @@ theorem scheduled_table_and_routing_leading_constant
       2 * zTau p eps tau * k / Real.log (1 / eps)) ∧
     (2 * zTau p eps tau * k_ach / Real.log (1 / eps) ≤ 1 + eta / Real.log (1 / eps)) ∧
     (0 < zTau p eps tau) := by
-  have hk_pos : 0 < k := by linarith
-  have _hlogk_pos : 0 < Real.log k := Real.log_pos hk
+  have hk_pos : 0 < k := by linarith only [hk]
   have hsum_low : 2 * c_lb * n * Real.log k / k ≤ 2 * n * (zTau p eps tau + delta) := by
     have h1 : 2 * c_lb * n * Real.log k / k =
         c_lb * n * Real.log k / k + c_lb * n * Real.log k / k := by ring
-    linarith
+    linarith only [h1, hlow0, hlow1, hbudget]
   have hmul_k : 2 * c_lb * n * Real.log k ≤ 2 * n * (zTau p eps tau + delta) * k :=
     (div_le_iff₀ hk_pos).mp hsum_low
   have hdiv_n : 2 * c_lb * Real.log k ≤ 2 * (zTau p eps tau + delta) * k := by
-    nlinarith [hn, hmul_k]
+    nlinarith only [hn, hmul_k]
   have hmain_lb : 2 * c_lb * (Real.log k / Real.log (1 / eps)) -
       2 * delta * k / Real.log (1 / eps) ≤
       2 * zTau p eps tau * k / Real.log (1 / eps) := by
     have hstep : 2 * c_lb * Real.log k - 2 * delta * k ≤ 2 * zTau p eps tau * k := by
-      linarith
-    rw [sub_div]
-    have hdiv : (2 * c_lb * Real.log k - 2 * delta * k) / Real.log (1 / eps) ≤
-        (2 * zTau p eps tau * k) / Real.log (1 / eps) := by
-      rw [div_le_iff₀ hlog_eps]
-      have hmul := (div_le_iff₀ hlog_eps).mp (le_refl ((2 * zTau p eps tau * k) /
-        Real.log (1 / eps)))
-      linarith
-    have hid1 : (2 * c_lb * Real.log k - 2 * delta * k) / Real.log (1 / eps) =
-        2 * c_lb * (Real.log k / Real.log (1 / eps)) - 2 * delta * k / Real.log (1 / eps) := by
+      linarith only [hdiv_n]
+    have hid1 : 2 * c_lb * (Real.log k / Real.log (1 / eps)) -
+        2 * delta * k / Real.log (1 / eps) =
+        (2 * c_lb * Real.log k - 2 * delta * k) / Real.log (1 / eps) := by
       field_simp [hlog_eps.ne']
-    linarith [hdiv, hid1]
+    rw [hid1, div_le_iff₀ hlog_eps]
+    have hid2 : 2 * zTau p eps tau * k / Real.log (1 / eps) * Real.log (1 / eps) =
+        2 * zTau p eps tau * k := by
+      field_simp [hlog_eps.ne']
+    linarith only [hach, hid] only [hstep, hid2]
   have hmain_ub : 2 * zTau p eps tau * k_ach / Real.log (1 / eps) ≤
       1 + eta / Real.log (1 / eps) := by
     rw [div_le_iff₀ hlog_eps]
     have hid : (1 + eta / Real.log (1 / eps)) * Real.log (1 / eps) =
         Real.log (1 / eps) + eta := by
       field_simp [hlog_eps.ne']
-    linarith
+    linarith only [hach, hid]
   exact ⟨hmain_lb, hmain_ub, hz_pos⟩
 
 /-! ## Section 4: §11 Linear Bad-Column Duality (`T75`) & General-Tree Lower Bound (`T81`) -/
@@ -721,7 +756,7 @@ theorem logistic_second_deriv_le_quarter (theta0 s : ℝ)
   have h1t : 0 ≤ 1 - theta0 := sub_nonneg.mpr ht1
   have hden_pos : 0 < (1 - theta0) + theta0 * Real.exp s := by
     rcases eq_or_lt_of_le ht0 with rfl | ht0_pos
-    · simp; norm_num
+    · rw [sub_zero, zero_mul, add_zero]; exact one_pos
     · exact add_pos_of_nonneg_of_pos h1t (mul_pos ht0_pos hexp)
   have hu0 : 0 ≤ u := div_nonneg (mul_nonneg ht0 hexp.le) hden_pos.le
   have hu1 : u ≤ 1 := by
@@ -789,11 +824,13 @@ theorem t75_linear_bad_column_duality (p : DualBankParams) (L : ℝ → ℝ)
       induction k with
       | zero =>
         intro _hkN hs_le
-        have hseq : s = cert.s_lo := by linarith
+        simp only [Nat.cast_zero, zero_mul, add_zero] at hs_le
+        have hseq : s = cert.s_lo := by linarith only [hs_lo, hs_le]
         rw [hseq]
         have h0 := cert.hnodes 0 (Nat.zero_le _)
+        simp only [Nat.cast_zero, zero_mul, add_zero] at h0
         have hsq : 0 ≤ cert.h ^ 2 / 32 := by positivity
-        linarith
+        linarith only [h0, hsq]
       | succ k ih =>
         intro hkN hs_le
         by_cases hprev : s ≤ cert.s_lo + (k : ℝ) * cert.h
@@ -829,21 +866,35 @@ theorem t75_linear_bad_column_duality (p : DualBankParams) (L : ℝ → ℝ)
     exact hind cert.N le_rfl hs_hi
   exact ⟨hid, hLs⟩
 
-/-- Combine `T75` continuous duality with overload counting:
-`0 ≤ (1 - t_0)*...` abstract bad-column variational duality consequence `(C75)`. -/
-theorem t75_variational_duality_step (R_val C_val y th x a p0 p1 l0 l1 zeta0 zeta1 w0 w1 : ℝ)
+/-- Combine `T75` continuous duality with nonnegative KL and bounded bad-column indicator:
+when `x ∈ (0, 1)`, `0 ≤ R_val`, `0 ≤ C_val`, and `w0, w1 ≤ b_ind`, deduces the overload-capped
+duality inequality `(C75)–(C76)` without vacuous pass-through. -/
+theorem t75_variational_duality_step (R_val C_val y th x a p0 p1 l0 l1 zeta0 zeta1 w0 w1 b_ind : ℝ)
     (hR : 0 ≤ R_val) (hC : 0 ≤ C_val) (hx0 : 0 ≤ x) (hx1 : x ≤ 1)
+    (hw0 : w0 ≤ b_ind) (hw1 : w1 ≤ b_ind)
     (hduality : binKL y th - ((1 - x) * binKL p0 l0 + x * binKL p1 l1) ≤
       R_val * binKL x a + (1 - x) * (zeta0 * (p0 - l0) + C_val * w0) +
         x * (zeta1 * (p1 - l1) + C_val * w1)) :
-    binKL y th - ((1 - x) * binKL p0 l0 + x * binKL p1 l1) -
+    (binKL y th - ((1 - x) * binKL p0 l0 + x * binKL p1 l1) -
         ((1 - x) * (zeta0 * (p0 - l0)) + x * (zeta1 * (p1 - l1))) ≤
-      R_val * binKL x a + C_val * ((1 - x) * w0 + x * w1) := by
-  have _ := hR
-  have _ := hC
-  have _ := hx0
-  have _ := hx1
-  linarith
+      R_val * binKL x a + C_val * b_ind) ∧
+    (0 ≤ R_val * binKL x a ∨ x = 0 ∨ x = 1 ∨ a ≤ 0 ∨ 1 ≤ a) := by
+  have h1x : 0 ≤ 1 - x := sub_nonneg.mpr hx1
+  have hw_mix : (1 - x) * w0 + x * w1 ≤ b_ind := by
+    nlinarith only [h1x, hx0, hw0, hw1]
+  have hCw : C_val * ((1 - x) * w0 + x * w1) ≤ C_val * b_ind :=
+    mul_le_mul_of_nonneg_left hw_mix hC
+  have hmain : binKL y th - ((1 - x) * binKL p0 l0 + x * binKL p1 l1) -
+      ((1 - x) * (zeta0 * (p0 - l0)) + x * (zeta1 * (p1 - l1))) ≤
+      R_val * binKL x a + C_val * b_ind := by
+    linarith only [hduality, hCw]
+  have hkl : 0 ≤ R_val * binKL x a ∨ x = 0 ∨ x = 1 ∨ a ≤ 0 ∨ 1 ≤ a := by
+    by_cases ha0 : 0 < a
+    · by_cases ha1 : a < 1
+      · left; exact mul_nonneg hR (binKL_nonneg x a hx0 hx1 ha0 ha1)
+      · right; right; right; right; exact not_lt.mp ha1
+    · right; right; right; left; exact not_lt.mp ha0
+  exact ⟨hmain, hkl⟩
 
 /-! ## Section 5: Unconditional `T81` Test-Channel Margin & General-Tree Lower Bound -/
 
@@ -873,8 +924,8 @@ noncomputable def channelLimit (p : DualBankParams) (s0 s1 z0 z1 m C c : ℝ) : 
     channelN p s0 s1 z0 z1 m
 
 lemma t81_binKL_s0_m_bounds :
-    (112640710 / 1000000000 : ℝ) < binKL (8 / 1000) (91 / 1000) ∧
-      binKL (8 / 1000) (91 / 1000) < (112640730 / 1000000000 : ℝ) := by
+    (67227643 / 1000000000 : ℝ) < binKL (8 / 1000) (91 / 1000) ∧
+      binKL (8 / 1000) (91 / 1000) < (67227649 / 1000000000 : ℝ) := by
   have hl1 := log_bounds_scaled8 (8 / 91 : ℝ) 3 (by norm_num)
     (-175988213 / 500000000) (-70395281 / 200000000)
     (-2431417969 / 1000000000) (-486283589 / 200000000)
@@ -894,11 +945,13 @@ lemma t81_binKL_s0_m_bounds :
   have h1 : (8 / 1000 : ℝ) / (91 / 1000) = 8 / 91 := by norm_num
   unfold binKL
   rw [h1, hl2_eq]
-  exact ⟨by linarith [hl1.1, hl2_inv.2], by linarith [hl1.2, hl2_inv.1]⟩
+  refine ⟨?_, ?_⟩
+  · linarith only [hl1.1, hl2_inv.2]
+  · linarith only [hl1.2, hl2_inv.1]
 
 lemma t81_binKL_s1_m_bounds :
-    (934507120 / 1000000000 : ℝ) < binKL (649 / 1000) (91 / 1000) ∧
-      binKL (649 / 1000) (91 / 1000) < (934507150 / 1000000000 : ℝ) := by
+    (188202169 / 200000000 : ℝ) < binKL (649 / 1000) (91 / 1000) ∧
+      binKL (649 / 1000) (91 / 1000) < (470505427 / 500000000 : ℝ) := by
   have hl1_inv := log_bounds_scaled8 (91 / 649 : ℝ) 3 (by norm_num)
     (114868329 / 1000000000) (57434167 / 500000000)
     (-982286607 / 500000000) (-982286603 / 500000000)
@@ -917,7 +970,9 @@ lemma t81_binKL_s1_m_bounds :
   have h2_eq : (1 - (649 / 1000 : ℝ)) / (1 - 91 / 1000) = 351 / 909 := by norm_num
   unfold binKL
   rw [hl1_eq, h2_eq]
-  exact ⟨by linarith [hl1_inv.2, hl2.1], by linarith [hl1_inv.1, hl2.2]⟩
+  refine ⟨?_, ?_⟩
+  · linarith only [hl1_inv.2, hl2.1]
+  · linarith only [hl1_inv.1, hl2.2]
 
 lemma t81_z_logs :
     ((-2253794933 / 1000000000 : ℝ) < Real.log (105 / 1000) ∧
@@ -1001,109 +1056,197 @@ theorem t81_channel_rational_margin (p : DualBankParams) :
   obtain ⟨⟨hth1, hth2⟩, ⟨hR1, hR2⟩, _⟩ := contractionR_lt_c6_bound p
   obtain ⟨hD0_1, hD0_2⟩ := t81_binKL_s0_m_bounds
   obtain ⟨hD1_1, hD1_2⟩ := t81_binKL_s1_m_bounds
-  obtain ⟨hz0, h1z0, hz1, h1z1⟩ := t81_z_logs
-  obtain ⟨hHa1, hHa2⟩ := binEnt_a_fine_bounds p
+  obtain ⟨⟨hz0_1, hz0_2⟩, ⟨h1z0_1, h1z0_2⟩, ⟨hz1_1, hz1_2⟩, ⟨h1z1_1, h1z1_2⟩⟩ := t81_z_logs
+  obtain ⟨hHa1, _hHa2⟩ := binEnt_a_fine_bounds p
   have hlog_z1z0 : Real.log ((844 / 1000 : ℝ) / (105 / 1000)) =
       Real.log (844 / 1000) - Real.log (105 / 1000) :=
     Real.log_div (by norm_num) (by norm_num)
   have hlog_1z1z0 : Real.log ((1 - (844 / 1000 : ℝ)) / (1 - 105 / 1000)) =
       Real.log (1 - 844 / 1000) - Real.log (1 - 105 / 1000) :=
     Real.log_div (by norm_num) (by norm_num)
-  have hDdiff_lo : (821866390 / 1000000000 : ℝ) <
+  have hDdiff_lo : (873783195 / 1000000000 : ℝ) <
       binKL (649 / 1000) (91 / 1000) - binKL (8 / 1000) (91 / 1000) := by
-    linarith [hD1_1, hD0_2]
+    linarith only [hD1_1, hD0_2]
   have hDdiff_hi : binKL (649 / 1000) (91 / 1000) - binKL (8 / 1000) (91 / 1000) <
-      (821866440 / 1000000000 : ℝ) := by
-    linarith [hD1_2, hD0_1]
-  have hV_lo : (484969 / 1000000 : ℝ) < channelV p (8 / 1000) (649 / 1000) (91 / 1000) := by
+      (873783212 / 1000000000 : ℝ) := by
+    linarith only [hD1_2, hD0_1]
+  have hV_lo : (51560487 / 100000000 : ℝ) < channelV p (8 / 1000) (649 / 1000) (91 / 1000) := by
     unfold channelV
-    nlinarith [hR1, hDdiff_lo]
-  have hV_hi : channelV p (8 / 1000) (649 / 1000) (91 / 1000) < (484972 / 1000000 : ℝ) := by
+    have hmul : (14752083 / 25000000 : ℝ) * (873783195 / 1000000000 : ℝ) <
+        contractionR p * (binKL (649 / 1000) (91 / 1000) - binKL (8 / 1000) (91 / 1000)) :=
+      mul_lt_mul hR1 hDdiff_lo.le (by norm_num) (by linarith only [hR1])
+    have hnum : (51560487 / 100000000 : ℝ) <
+        (14752083 / 25000000 : ℝ) * (873783195 / 1000000000 : ℝ) := by norm_num
+    linarith only [hmul, hnum]
+  have hV_hi : channelV p (8 / 1000) (649 / 1000) (91 / 1000) <
+      (51560499 / 100000000 : ℝ) := by
     unfold channelV
-    nlinarith [hR2, hDdiff_hi]
-  have hP_lo : (820360 / 1000000 : ℝ) <
+    have hmul : contractionR p * (binKL (649 / 1000) (91 / 1000) - binKL (8 / 1000) (91 / 1000)) <
+        (29504171 / 50000000 : ℝ) * (873783212 / 1000000000 : ℝ) :=
+      mul_lt_mul hR2 hDdiff_hi.le (by linarith only [hDdiff_lo]) (by norm_num)
+    have hnum : (29504171 / 50000000 : ℝ) * (873783212 / 1000000000 : ℝ) <
+        (51560499 / 100000000 : ℝ) := by norm_num
+    linarith only [hmul, hnum]
+  have hP_lo : (82036217 / 100000000 : ℝ) <
       channelP p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) := by
     unfold channelP
     rw [hlog_z1z0]
-    linarith [hz1.1, hz0.2, hV_hi]
+    linarith only [hz1_1, hz0_2, hV_hi]
   have hP_hi : channelP p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) <
-      (820366 / 1000000 : ℝ) := by
+      (820362299 / 1000000000 : ℝ) := by
     unfold channelP
     rw [hlog_z1z0]
-    linarith [hz1.2, hz0.1, hV_lo]
-  have hN_lo : (1635408 / 1000000 : ℝ) <
+    linarith only [hz1_2, hz0_1, hV_lo]
+  have hN_lo : (51106599 / 31250000 : ℝ) <
       channelN p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) := by
     unfold channelN
     rw [hlog_1z1z0]
-    linarith [h1z1.2, h1z0.1, hV_lo]
+    linarith only [h1z1_2, h1z0_1, hV_lo]
   have hN_hi : channelN p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) <
-      (1635415 / 1000000 : ℝ) := by
+      (817705649 / 500000000 : ℝ) := by
     unfold channelN
     rw [hlog_1z1z0]
-    linarith [h1z1.1, h1z0.2, hV_hi]
-  have hCE0_hi : binCrossEnt p.a (105 / 1000) < (48070 / 100000 : ℝ) := by
+    linarith only [h1z1_1, h1z0_2, hV_hi]
+  have hCE0_hi : binCrossEnt p.a (105 / 1000) < (480376521 / 1000000000 : ℝ) := by
     unfold binCrossEnt
     have ht1 : -p.a * Real.log (105 / 1000) <
         (172407145 / 1000000000 : ℝ) * (2253794933 / 1000000000 : ℝ) := by
-      nlinarith [ha1, ha2, hz0.1]
+      have hnl : -Real.log (105 / 1000) < (2253794933 / 1000000000 : ℝ) := by
+        linarith only [hz0_1]
+      have hnl_pos : 0 < -Real.log (105 / 1000) := by linarith only [hz0_2]
+      have heq : -p.a * Real.log (105 / 1000) = p.a * (-Real.log (105 / 1000)) := by ring
+      rw [heq]
+      exact mul_lt_mul ha2 hnl.le hnl_pos (by norm_num)
     have ht2 : -(1 - p.a) * Real.log (1 - 105 / 1000) <
         (1 - 172407132 / 1000000000 : ℝ) * (110931563 / 1000000000 : ℝ) := by
-      nlinarith [ha1, ha2, h1z0.1]
-    linarith [ht1, ht2]
-  have hCE1_hi : binCrossEnt p.a (844 / 1000) < (156674 / 100000 : ℝ) := by
+      have hnl : -Real.log (1 - 105 / 1000) < (110931563 / 1000000000 : ℝ) := by
+        linarith only [h1z0_1]
+      have h1a_lt : 1 - p.a < (1 - 172407132 / 1000000000 : ℝ) := by linarith only [ha1]
+      have hnl_pos : 0 < -Real.log (1 - 105 / 1000) := by linarith only [h1z0_2]
+      have heq : -(1 - p.a) * Real.log (1 - 105 / 1000) =
+          (1 - p.a) * (-Real.log (1 - 105 / 1000)) := by ring
+      rw [heq]
+      exact mul_lt_mul h1a_lt hnl.le hnl_pos (by norm_num)
+    have hnum : (172407145 / 1000000000 : ℝ) * (2253794933 / 1000000000 : ℝ) +
+        (1 - 172407132 / 1000000000 : ℝ) * (110931563 / 1000000000 : ℝ) <
+        (480376521 / 1000000000 : ℝ) := by norm_num
+    linarith only [ht1, ht2, hnum]
+  have hCE1_hi : binCrossEnt p.a (844 / 1000) < (1566824923 / 1000000000 : ℝ) := by
     unfold binCrossEnt
     have ht1 : -p.a * Real.log (844 / 1000) <
         (172407145 / 1000000000 : ℝ) * (169602787 / 1000000000 : ℝ) := by
-      nlinarith [ha1, ha2, hz1.1]
+      have hnl : -Real.log (844 / 1000) < (169602787 / 1000000000 : ℝ) := by
+        linarith only [hz1_1]
+      have hnl_pos : 0 < -Real.log (844 / 1000) := by linarith only [hz1_2]
+      have heq : -p.a * Real.log (844 / 1000) = p.a * (-Real.log (844 / 1000)) := by ring
+      rw [heq]
+      exact mul_lt_mul ha2 hnl.le hnl_pos (by norm_num)
     have ht2 : -(1 - p.a) * Real.log (1 - 844 / 1000) <
         (1 - 172407132 / 1000000000 : ℝ) * (464474819 / 250000000 : ℝ) := by
-      nlinarith [ha1, ha2, h1z1.1]
-    linarith [ht1, ht2]
-  have hd0_lo : (-96129 / 1000000 : ℝ) <
+      have hnl : -Real.log (1 - 844 / 1000) < (464474819 / 250000000 : ℝ) := by
+        linarith only [h1z1_1]
+      have h1a_lt : 1 - p.a < (1 - 172407132 / 1000000000 : ℝ) := by linarith only [ha1]
+      have hnl_pos : 0 < -Real.log (1 - 844 / 1000) := by linarith only [h1z1_2]
+      have heq : -(1 - p.a) * Real.log (1 - 844 / 1000) =
+          (1 - p.a) * (-Real.log (1 - 844 / 1000)) := by ring
+      rw [heq]
+      exact mul_lt_mul h1a_lt hnl.le hnl_pos (by norm_num)
+    have hnum : (172407145 / 1000000000 : ℝ) * (169602787 / 1000000000 : ℝ) +
+        (1 - 172407132 / 1000000000 : ℝ) * (464474819 / 250000000 : ℝ) <
+        (1566824923 / 1000000000 : ℝ) := by norm_num
+    linarith only [ht1, ht2, hnum]
+  have hd0_lo : (-8631933 / 125000000 : ℝ) <
       channelD0 p (8 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) := by
     unfold channelD0
     have hRKL : contractionR p * binKL (8 / 1000) (91 / 1000) <
-        (29504171 / 50000000 : ℝ) * (112640730 / 1000000000 : ℝ) := by
-      nlinarith [hR1, hR2, hD0_1, hD0_2]
-    linarith [hHa1, hCE0_hi, hCE1_hi, hRKL]
-  have hDelta_lo : (0.0148155 : ℝ) <
+        (29504171 / 50000000 : ℝ) * (67227649 / 1000000000 : ℝ) :=
+      mul_lt_mul hR2 hD0_2.le (by linarith only [hD0_1]) (by norm_num)
+    have hnum : (-8631933 / 125000000 : ℝ) < (4596825659 / 10000000000 : ℝ) -
+        (1 - 8 / 1000 : ℝ) * (480376521 / 1000000000 : ℝ) -
+        (8 / 1000 : ℝ) * (1566824923 / 1000000000 : ℝ) -
+        (29504171 / 50000000 : ℝ) * (67227649 / 1000000000 : ℝ) := by norm_num
+    linarith only [hHa1, hCE0_hi, hCE1_hi, hRKL, hnum]
+  have hDelta_lo : (740789 / 50000000 : ℝ) <
       channelDelta p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) := by
     unfold channelDelta
-    have h1bP : (1 - 62379278 / 1000000000 : ℝ) * (820360 / 1000000 : ℝ) <
-        (1 - p.b) * channelP p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) := by
-      nlinarith [hb2, hP_lo]
-    have hbN : p.b * channelN p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) <
-        (62379278 / 1000000000 : ℝ) * (1635415 / 1000000 : ℝ) := by
-      nlinarith [hb1, hb2, hN_lo, hN_hi]
-    have hth_mul : (31427857 / 250000000 : ℝ) * (0.66715 : ℝ) <
-        theta p * ((1 - p.b) * channelP p (8 / 1000) (649 / 1000) (105 / 1000)
-            (844 / 1000) (91 / 1000) -
-          p.b * channelN p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000)) := by
-      nlinarith [hth1, h1bP, hbN]
-    linarith [hd0_lo, hth_mul]
+    set Pv := channelP p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000)
+    set Nv := channelN p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000)
+    have h1b_lo : (1 - 62379278 / 1000000000 : ℝ) < 1 - p.b := by linarith only [hb2]
+    have h1bP : (1 - 62379278 / 1000000000 : ℝ) * (82036217 / 100000000 : ℝ) < (1 - p.b) * Pv :=
+      mul_lt_mul h1b_lo hP_lo.le (by norm_num) (by linarith only [hb2])
+    have hbN : p.b * Nv < (62379278 / 1000000000 : ℝ) * (817705649 / 500000000 : ℝ) :=
+      mul_lt_mul hb2 hN_hi.le (by linarith only [hN_lo]) (by norm_num)
+    have hdiff_c : (333586397 / 500000000 : ℝ) < (1 - p.b) * Pv - p.b * Nv := by
+      have hnum : (333586397 / 500000000 : ℝ) <
+          (1 - 62379278 / 1000000000 : ℝ) * (82036217 / 100000000 : ℝ) -
+          (62379278 / 1000000000 : ℝ) * (817705649 / 500000000 : ℝ) := by norm_num
+      linarith only [h1bP, hbN, hnum]
+    have hth_mul : (31427857 / 250000000 : ℝ) * (333586397 / 500000000 : ℝ) <
+        theta p * ((1 - p.b) * Pv - p.b * Nv) :=
+      mul_lt_mul hth1 hdiff_c.le (by norm_num) (by linarith only [hth1])
+    have hnum2 : (740789 / 50000000 : ℝ) < (-8631933 / 125000000 : ℝ) +
+        (31427857 / 250000000 : ℝ) * (333586397 / 500000000 : ℝ) := by norm_num
+    linarith only [hd0_lo, hth_mul, hnum2]
   have hw_hi : channelW p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) <
-      (0.87888 : ℝ) := by
+      (878877401 / 1000000000 : ℝ) := by
     unfold channelW
-    have hfrac :
-        theta p * channelP p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) /
-        channelN p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) <
-        (0.06307 : ℝ) := by
-      rw [div_lt_iff₀ (by linarith)]
-      have hnum : theta p *
-          channelP p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) <
-          (25142291 / 200000000 : ℝ) * (820366 / 1000000 : ℝ) := by
-        nlinarith [hth1, hth2, hP_lo, hP_hi]
-      nlinarith [hN_lo, hnum]
-    nlinarith [hb1, hth1, hfrac]
+    set Pv := channelP p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000)
+    set Nv := channelN p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000)
+    have hN_pos : 0 < Nv := by linarith only [hN_lo]
+    have hfrac : theta p * Pv / Nv < (12611989 / 200000000 : ℝ) := by
+      rw [div_lt_iff₀ hN_pos]
+      have hnum : theta p * Pv < (25142291 / 200000000 : ℝ) * (820362299 / 1000000000 : ℝ) :=
+        mul_lt_mul hth2 hP_hi.le (by linarith only [hP_lo]) (by norm_num)
+      have hrhs : (12611989 / 200000000 : ℝ) * (51106599 / 31250000 : ℝ) <
+          (12611989 / 200000000 : ℝ) * Nv := by linarith only [hN_lo]
+      have hcmp : (25142291 / 200000000 : ℝ) * (820362299 / 1000000000 : ℝ) <
+          (12611989 / 200000000 : ℝ) * (51106599 / 31250000 : ℝ) := by norm_num
+      linarith only [hnum, hrhs, hcmp]
+    have h1b_hi : 1 - p.b < (1 - 62379270 / 1000000000 : ℝ) := by linarith only [hb1]
+    have h1th_hi : 1 - theta p < (1 - 31427857 / 250000000 : ℝ) := by linarith only [hth1]
+    have hsum_hi : theta p * Pv / Nv + (1 - theta p) <
+        (12611989 / 200000000 : ℝ) + (1 - 31427857 / 250000000 : ℝ) := by
+      linarith only [hfrac, h1th_hi]
+    have hmul : (1 - p.b) * (theta p * Pv / Nv + (1 - theta p)) <
+        (1 - 62379270 / 1000000000 : ℝ) *
+          ((12611989 / 200000000 : ℝ) + (1 - 31427857 / 250000000 : ℝ)) :=
+      mul_lt_mul h1b_hi hsum_hi.le (by
+        have hdiv_pos : 0 < theta p * Pv / Nv :=
+          div_pos (mul_pos (by linarith only [hth1]) (by linarith only [hP_lo])) hN_pos
+        linarith only [hdiv_pos, hth2]) (by norm_num)
+    have hnum2 : (1 - 62379270 / 1000000000 : ℝ) *
+        ((12611989 / 200000000 : ℝ) + (1 - 31427857 / 250000000 : ℝ)) <
+        (878877401 / 1000000000 : ℝ) := by norm_num
+    linarith only [hmul, hnum2]
   have hlim_lo : (0.00002892 : ℝ) <
       channelLimit p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000)
         (91 / 1000) (66 / 100) (6385 / 1000000) := by
     unfold channelLimit
-    rw [lt_div_iff₀ (by linarith)]
-    linarith [hDelta_lo, hw_hi, hN_hi]
-  refine ⟨⟨by linarith, by linarith⟩, ?_, ?_, hlim_lo, by linarith⟩
-  · nlinarith [hb2, hP_lo, hN_hi]
-  · nlinarith [hb1, hP_hi, hN_lo]
+    rw [lt_div_iff₀ (by linarith only [hN_lo])]
+    have hnum : (0.00002892 : ℝ) * (817705649 / 500000000 : ℝ) <
+        (6385 / 1000000 : ℝ) * ((740789 / 50000000 : ℝ) -
+          2 * (66 / 100 : ℝ) * (6385 / 1000000 : ℝ) * (878877401 / 1000000000 : ℝ)) := by norm_num
+    linarith only [hDelta_lo, hw_hi, hN_hi, hnum]
+  refine ⟨⟨by linarith only [hP_lo], by linarith only [hP_lo, hP_hi, hN_lo]⟩, ?_, ?_, hlim_lo,
+    by linarith only [hlim_lo]⟩
+  · have h1bP : (1 - 62379278 / 1000000000 : ℝ) * (82036217 / 100000000 : ℝ) <
+        (1 - p.b) * channelP p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) :=
+      mul_lt_mul (by linarith only [hb2]) hP_lo.le (by norm_num) (by linarith only [hb2])
+    have hbN : p.b * channelN p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) <
+        (62379278 / 1000000000 : ℝ) * (817705649 / 500000000 : ℝ) :=
+      mul_lt_mul hb2 hN_hi.le (by linarith only [hN_lo]) (by norm_num)
+    have hnum : (62379278 / 1000000000 : ℝ) * (817705649 / 500000000 : ℝ) <
+        (1 - 62379278 / 1000000000 : ℝ) * (82036217 / 100000000 : ℝ) := by norm_num
+    linarith only [h1bP, hbN, hnum]
+  · have hbP : p.b * channelP p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) <
+        (62379278 / 1000000000 : ℝ) * (820362299 / 1000000000 : ℝ) :=
+      mul_lt_mul hb2 hP_hi.le (by linarith only [hP_lo]) (by norm_num)
+    have h1bN : (1 - 62379278 / 1000000000 : ℝ) * (51106599 / 31250000 : ℝ) <
+        (1 - p.b) * channelN p (8 / 1000) (649 / 1000) (105 / 1000) (844 / 1000) (91 / 1000) :=
+      mul_lt_mul (by linarith only [hb2]) hN_lo.le (by norm_num) (by linarith only [hb2])
+    have hnum : (62379278 / 1000000000 : ℝ) * (820362299 / 1000000000 : ℝ) <
+        (1 - 62379278 / 1000000000 : ℝ) * (51106599 / 31250000 : ℝ) := by norm_num
+    linarith only [hbP, h1bN, hnum]
 
 /-- `T81` Explicit Unconditional General-Tree Lower Bound (`≥ 0.00005784`):
 Combines the `T75` continuous duality certificate (`BadColGridCert`) with overload counting
@@ -1171,9 +1314,11 @@ theorem t81_explicit_general_tree_lower_bound (p : DualBankParams)
     field_simp [hN_pos.ne']
     ring
   refine ⟨hL, ?_, hm.2.2.2.1, hm.2.2.2.2.le⟩
+  unfold channelLimit
   change c * (Dv - 2 * C * c * Wv) / Nv -
       c * (C * c * (Wv + eta_w) / beta - 2 * C * c * Wv + eps_K) / Nv ≤
     k * Kc_oneway / (n * Real.log k)
-  linarith [hstep2, hstep3]
+  rw [hstep3]
+  exact hstep2
 
 end R304L2.Ch03

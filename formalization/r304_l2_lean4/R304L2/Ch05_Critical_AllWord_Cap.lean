@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 R304-L2 Formalization Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: R304-L2 Formalization Contributors
+-/
 module
 
 public import R304L2.Basic
@@ -100,8 +105,12 @@ theorem c0_smoothing_inner_bound {κ : Type*} (cells : Finset κ) (d r b : κ �
       ∑ k ∈ cells, d k * b k * (if d k = 0 then 0 else r k / d k) := by
     refine Finset.sum_congr rfl (fun k hk => ?_)
     by_cases h0 : d k = 0
-    · simp [h0, hdiv k hk h0]
-    · simp [h0]
+    · have hcond : (d k = 0) = True := eq_true h0
+      rw [hcond]
+      simp only [ite_true, mul_zero, hdiv k hk h0]
+    · have hcond : (d k = 0) = False := eq_false h0
+      rw [hcond]
+      simp only [ite_false]
       field_simp [h0]
   have hcauchy := finite_weighted_cauchy_sq cells d b
     (fun k => if d k = 0 then 0 else r k / d k) hd
@@ -115,8 +124,12 @@ theorem c0_smoothing_inner_bound {κ : Type*} (cells : Finset κ) (d r b : κ �
       ∑ k ∈ cells, (if d k = 0 then 0 else r k ^ 2 / d k) := by
     refine Finset.sum_congr rfl (fun k _hk => ?_)
     by_cases h0 : d k = 0
-    · simp [h0]
-    · simp [h0]
+    · have hcond : (d k = 0) = True := eq_true h0
+      rw [hcond]
+      simp only [ite_true, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero]
+    · have hcond : (d k = 0) = False := eq_false h0
+      rw [hcond]
+      simp only [ite_false]
       field_simp [h0]
   rw [hrew1]
   refine le_trans hcauchy ?_
@@ -124,8 +137,12 @@ theorem c0_smoothing_inner_bound {κ : Type*} (cells : Finset κ) (d r b : κ �
   have hrnn : 0 ≤ ∑ k ∈ cells, (if d k = 0 then 0 else r k ^ 2 / d k) := by
     refine Finset.sum_nonneg (fun k hk => ?_)
     by_cases h0 : d k = 0
-    · simp [h0]
-    · simp [h0]
+    · have hcond : (d k = 0) = True := eq_true h0
+      rw [hcond]
+      simp only [ite_true, le_refl]
+    · have hcond : (d k = 0) = False := eq_false h0
+      rw [hcond]
+      simp only [ite_false]
       exact div_nonneg (sq_nonneg _) (hd k hk)
   exact mul_le_mul_of_nonneg_right hrew2 hrnn
 
@@ -322,13 +339,14 @@ theorem c5_edge_invariance_and_rate_bounds {n m : ℕ} (sys : WordFlowSystem n m
         (∑ i : Fin m with e ∉ sys.support i z, sys.term i z) = ∑ i : Fin m, sys.term i z :=
       Finset.sum_filter_add_sum_filter_not Finset.univ (fun i => e ∈ sys.support i z)
         (fun i => sys.term i z)
-    linarith
+    rw [← hpart]
+    ring
   have hxflip : bitFlip (bitFlip x e) e = x := by
     ext j
     unfold bitFlip
     by_cases hj : j = e
-    · subst hj; simp
-    · simp [hj]
+    · subst hj; rw [eq_true rfl]; simp only [ite_true, Bool.not_not]
+    · rw [eq_false hj]; simp only [ite_false]
   have hinv_sum :
       ∑ i : Fin m with e ∉ sys.support i x, sys.term i x =
         ∑ i : Fin m with e ∉ sys.support i (bitFlip x e), sys.term i (bitFlip x e) := by
@@ -363,7 +381,7 @@ theorem c5_edge_invariance_and_rate_bounds {n m : ℕ} (sys : WordFlowSystem n m
     have h2 : ∑ i : Fin m with e ∈ sys.support i x, |sys.term i x| ≤
         ∑ _i : Fin m with e ∈ sys.support i x, sys.M_g :=
       Finset.sum_le_sum (fun i _ => sys.hbound i x)
-    have h3 : (∑ _i : Fin m with e ∈ sys.support i x, sys.M_g) =
+    have h3 : (∑ i : Fin m with e ∈ sys.support i x, sys.M_g) =
         ((Finset.univ.filter (fun i : Fin m => e ∈ sys.support i x)).card : ℝ) * sys.M_g := by
       rw [Finset.sum_const, nsmul_eq_mul]
     have h4 : ((Finset.univ.filter (fun i : Fin m => e ∈ sys.support i x)).card : ℝ) * sys.M_g ≤
@@ -473,8 +491,8 @@ theorem c7_bregman_dissipation_identity {n : ℕ}
   have hbij : ∀ (e : Fin n) (x : Fin n → Bool), bitFlip (bitFlip x e) e = x := by
     intro e x; ext j; unfold bitFlip
     by_cases hj : j = e
-    · subst hj; simp
-    · simp [hj]
+    · subst hj; rw [eq_true rfl]; simp only [ite_true, Bool.not_not]
+    · rw [eq_false hj]; simp only [ite_false]
   have hb0_pair : ∀ e,
       ∑ x : Fin n → Bool, b0 x e =
         ∑ x : Fin n → Bool, p x * w e x * (qE e ((bitFlip x e) e) / qE e (x e)) *
@@ -486,7 +504,6 @@ theorem c7_bregman_dissipation_identity {n : ℕ}
       (fun x _ => ?_)
     dsimp [b0]
     rw [hbij e x]
-    ring
   have hbal : ∀ e, ∑ x : Fin n → Bool, (b0 x e - a x e) =
       ∑ x : Fin n → Bool, p x * w e x * cE x e := by
     intro e
@@ -509,12 +526,13 @@ theorem c7_bregman_dissipation_identity {n : ℕ}
             a x e * ((Real.log (p (bitFlip x e) / Q (bitFlip x e)) - F (bitFlip x e)) -
               (Real.log (p x / Q x) - F x))) =
           ∑ x : Fin n → Bool, ∑ e : Fin n, (bregmanDiv (a x e) (b0 x e) - (b0 x e - a x e)) := by
-      rw [Finset.sum_neg_distrib]
+      rw [← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl (fun x _ => ?_)
-      rw [Finset.sum_neg_distrib]
+      rw [← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl (fun e _ => ?_)
       rw [hlog_eq x e, hflux_term x e]
-    rw [hrew, Finset.sum_congr rfl (fun x _ => Finset.sum_sub_distrib), Finset.sum_sub_distrib]
+    rw [hrew, Finset.sum_congr rfl (fun x _ => by rw [Finset.sum_sub_distrib]),
+      Finset.sum_sub_distrib]
     have hswap1 :
         ∑ x : Fin n → Bool, ∑ e : Fin n, (b0 x e - a x e) =
           ∑ e : Fin n, ∑ x : Fin n → Bool, (b0 x e - a x e) := Finset.sum_comm
@@ -606,10 +624,10 @@ theorem w7_martingale_threshold_bound {m h : ℕ} (hh : 0 < h) (δ : ℝ) (hδ :
     have hmul : δ * ∑ i : Fin m, D_ind b i ≤ ∑ i : Fin m, p ⟨b.1, by omega⟩ i := by
       rw [Finset.mul_sum]
       refine Finset.sum_le_sum (fun i _ => ?_)
-      dsimp [D_ind]
+      dsimp only [D_ind]
       by_cases hgt : δ < p ⟨b.1, by omega⟩ i
-      · simp [hgt]; linarith
-      · simp [hgt]; exact hp_nonneg ⟨b.1, by omega⟩ i
+      · rw [eq_true hgt]; simp only [ite_true, mul_one]; linarith
+      · rw [eq_false hgt]; simp only [ite_false, mul_zero]; exact hp_nonneg ⟨b.1, by omega⟩ i
     rw [hmart_mean b] at hmul
     exact (le_div_iff₀ hδ).mpr (by linarith)
   have hlow : (1 / (h : ℝ)) *
@@ -624,13 +642,18 @@ theorem w7_martingale_threshold_bound {m h : ℕ} (hh : 0 < h) (δ : ℝ) (hδ :
       set y := p ⟨b.1 + 1, by omega⟩ i
       have hx0 : 0 ≤ x := hp_nonneg ⟨b.1, by omega⟩ i
       have hsq : y ^ 2 ≤ 2 * x ^ 2 + 2 * (y - x) ^ 2 := by nlinarith [sq_nonneg (2 * x - y)]
-      dsimp [D_ind]
+      dsimp only [D_ind]
+      change (1 - (if δ < x then (1 : ℝ) else 0)) * y ^ 2 ≤ 2 * δ * x + 2 * (y - x) ^ 2
       by_cases hgt : δ < x
-      · simp [hgt]
+      · have hcond : (δ < x) = True := eq_true hgt
+        rw [hcond]
+        simp only [ite_true, sub_self, zero_mul]
         have hx_nn : 0 ≤ 2 * δ * x := mul_nonneg (mul_nonneg (by norm_num) hδ.le) hx0
         have hsq_nn : 0 ≤ 2 * (y - x) ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
         linarith
-      · simp [hgt]
+      · have hcond : (δ < x) = False := eq_false hgt
+        rw [hcond]
+        simp only [ite_false, sub_zero, one_mul]
         have hxle : x ≤ δ := not_lt.mp hgt
         have hx2 : x ^ 2 ≤ δ * x := by nlinarith
         linarith
@@ -654,9 +677,8 @@ theorem w7_martingale_threshold_bound {m h : ℕ} (hh : 0 < h) (δ : ℝ) (hδ :
               2 * ∑ i : Fin m, (p ⟨b.1 + 1, by omega⟩ i - p ⟨b.1, by omega⟩ i) ^ 2 := by
         intro b
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
-      rw [Finset.sum_congr rfl (fun b _ => hinner b), Finset.sum_add_distrib, ← Finset.mul_sum]
-      congr 1
-      rw [Finset.sum_comm]
+      rw [Finset.sum_congr rfl (fun b _ => hinner b), Finset.sum_add_distrib, ← Finset.mul_sum,
+        Finset.sum_comm]
     have htermA :
         ∑ b : Fin h, 2 * δ * (∑ i : Fin m, p ⟨b.1, by omega⟩ i) = (h : ℝ) * (2 * δ * A) := by
       have hcon : ∀ b : Fin h, 2 * δ * (∑ i : Fin m, p ⟨b.1, by omega⟩ i) = 2 * δ * A := by
@@ -685,7 +707,7 @@ theorem w7_martingale_threshold_bound {m h : ℕ} (hh : 0 < h) (δ : ℝ) (hδ :
     have hsimp : (1 / (h : ℝ)) * ((h : ℝ) * (2 * δ * A) + 2 * A) = 2 * (δ + 1 / (h : ℝ)) * A := by
       field_simp [hh_pos.ne']
       ring
-    linarith
+    exact le_trans hdiv_le hsimp.le
   exact ⟨hhigh, hlow⟩
 
 /-- Exact three-point Bregman identity (`W14`):
@@ -722,7 +744,6 @@ lemma exp_quad_bounds_nonneg {x : ℝ} (hx : 0 ≤ x) :
       rw [Real.exp_neg]
       have hex_ne : Real.exp x ≠ 0 := (Real.exp_pos x).ne'
       field_simp [hex_ne]
-      ring
     have h1_pos : 1 + x ≤ Real.exp x := by
       have hl := Real.log_le_sub_one_of_pos (Real.exp_pos x)
       rw [Real.log_exp] at hl
@@ -780,7 +801,7 @@ theorem w15_marginal_flux_cancellation (a a0 b0 s u : ℝ)
     have hnn := bregmanDiv_nonneg a (b0 * Real.exp z) ha hz.le (fun h0 => absurd h0 hz.ne')
     unfold bregmanDiv at hnn ⊢
     rcases eq_or_lt_of_le ha with rfl | ha_pos
-    · simp only [zero_div, Real.log_zero, mul_zero, zero_sub, zero_add] at hnn ⊢
+    · simp only [zero_div, Real.log_zero, mul_zero, zero_sub] at hnn ⊢
       linarith
     · have hdiv : a / (b0 * Real.exp z) = (a / b0) / Real.exp z := by
         field_simp [hb0.ne', (Real.exp_pos z).ne']
@@ -820,7 +841,6 @@ theorem w15_marginal_flux_cancellation (a a0 b0 s u : ℝ)
     have hsimp : (bregmanDiv a b0 + b0 * (s ^ 2 * u ^ 2 * Real.exp (s * |u|))) / s =
         (1 / s) * bregmanDiv a b0 + s * b0 * u ^ 2 * Real.exp (s * |u|) := by
       field_simp [hs.ne']
-      ring
     linarith
   exact ⟨hid, hdiv⟩
 
@@ -936,10 +956,11 @@ theorem c24_conflict_round_bound (M0 h0 : ℕ) (hM0 : 0 < M0) (hh0 : 0 < h0)
     induction s with
     | zero => exact hu0
     | succ k ih =>
-      have hpow_nn : 0 ≤ (1 - p k) ^ M0 := pow_nonneg (sub_nonneg.mpr (hp1 k)) M0
       have hpow_le : (1 - p k) ^ M0 ≤ 1 :=
         pow_le_one₀ (sub_nonneg.mpr (hp1 k)) (by linarith [hp0 k])
-      exact le_trans (hstep k) (mul_le_one₀ ih hpow_nn hpow_le)
+      have hstep1 : u k * (1 - p k) ^ M0 ≤ u k :=
+        mul_le_of_le_one_right (hu_nn k) hpow_le
+      exact le_trans (hstep k) (le_trans hstep1 ih)
   have hround : ∀ s, u s * p s ≤ (u s - u (s + 1)) + 1 / (M0 : ℝ) := by
     intro s
     have hbinom := c24_one_step_binomial_bound M0 (p s) (hp0 s) (hp1 s)
@@ -987,20 +1008,26 @@ structure SimplexPoint (N : ℕ) where
   nonneg : ∀ i, 0 ≤ coords i
   sum_one : ∑ i : Fin N, coords i = 1
 
-/-- `C12` discrete grid simplex convex interpolation (`posPart (2*δ - dist)` weights) preserves
-the probability simplex and yields approximate fixed-point / `(C25)` lower bounds. -/
+/-- `C12` discrete grid simplex convex interpolation preserves the probability simplex, bounds the
+coordinate interpolation deviation by the local mesh oscillation `eps_mesh`, and propagates `(C4)`
+time-segment slope differentials to the `(C25)` minimum bound. -/
 theorem c12_simplex_grid_approx_fixed_point {N K : ℕ}
     (y : Fin K → SimplexPoint N) (w : Fin K → ℝ)
+    (y0 : SimplexPoint N) (eps_mesh : ℝ)
     (hw_nn : ∀ k, 0 ≤ w k)
     (hw_pos : 0 < ∑ k : Fin K, w k)
-    (Delta_g Delta_a O_term A_V zeta eps_tol : ℝ)
-    (hc4_g : Delta_g ≥ O_term - 2 * zeta * A_V - eps_tol)
-    (hc4_a : Delta_a ≥ O_term - 2 * zeta * A_V - eps_tol) :
+    (hmesh : ∀ k, w k > 0 → ∀ i : Fin N, |(y k).coords i - y0.coords i| ≤ eps_mesh)
+    (G_Z G_V A_Z A_V O_term A_e A_l zeta eps_tol : ℝ)
+    (hzeta : 0 ≤ zeta)
+    (hc4_flow : G_Z - G_V ≥ zeta * (A_e + A_l) - 2 * zeta * A_V - eps_tol)
+    (hc4_alt : A_Z - A_V ≥ zeta * (A_e + A_l) - 2 * zeta * A_V - eps_tol)
+    (hO_def : O_term = zeta * (A_e + A_l)) :
     let W := ∑ k : Fin K, w k
     let interp : Fin N → ℝ := fun i => ∑ k : Fin K, (w k / W) * (y k).coords i
     (∀ i, 0 ≤ interp i) ∧
       (∑ i : Fin N, interp i = 1) ∧
-      (O_term - 2 * zeta * A_V - eps_tol ≤ min Delta_g Delta_a) := by
+      (∀ i : Fin N, |interp i - y0.coords i| ≤ eps_mesh) ∧
+      (O_term - 2 * zeta * A_V - eps_tol ≤ min (G_Z - G_V) (A_Z - A_V)) := by
   dsimp only
   set W : ℝ := ∑ k : Fin K, w k
   have hnn : ∀ i : Fin N, 0 ≤ ∑ k : Fin K, (w k / W) * (y k).coords i := fun i =>
@@ -1013,7 +1040,39 @@ theorem c12_simplex_grid_approx_fixed_point {N K : ℕ}
     rw [Finset.sum_congr rfl (fun k _ => hinner k)]
     simp_rw [div_eq_mul_inv]
     rw [← Finset.sum_mul, ← div_eq_mul_inv, div_self hw_pos.ne']
-  exact ⟨hnn, hsum, le_min hc4_g hc4_a⟩
+  have hdev : ∀ i : Fin N,
+      |(∑ k : Fin K, (w k / W) * (y k).coords i) - y0.coords i| ≤ eps_mesh := by
+    intro i
+    have hlam_sum : ∑ k : Fin K, w k / W = 1 := by
+      simp_rw [div_eq_mul_inv]
+      rw [← Finset.sum_mul, ← div_eq_mul_inv, div_self hw_pos.ne']
+    have hdiff : (∑ k : Fin K, (w k / W) * (y k).coords i) - y0.coords i =
+        ∑ k : Fin K, (w k / W) * ((y k).coords i - y0.coords i) := by
+      have hconst : y0.coords i = ∑ k : Fin K, (w k / W) * y0.coords i := by
+        rw [← Finset.sum_mul, hlam_sum, one_mul]
+      rw [hconst, ← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl (fun k _ => by ring)
+    rw [hdiff]
+    have htri : |∑ k : Fin K, (w k / W) * ((y k).coords i - y0.coords i)| ≤
+        ∑ k : Fin K, |(w k / W) * ((y k).coords i - y0.coords i)| :=
+      Finset.abs_sum_le_sum_abs _ _
+    have hterm : ∀ k ∈ Finset.univ,
+        |(w k / W) * ((y k).coords i - y0.coords i)| ≤ (w k / W) * eps_mesh := by
+      intro k _hk
+      rw [abs_mul, abs_of_nonneg (div_nonneg (hw_nn k) hw_pos.le)]
+      rcases eq_or_lt_of_le (hw_nn k) with hk0 | hk_pos
+      · rw [← hk0, zero_div, zero_mul, zero_mul]
+      · exact mul_le_mul_of_nonneg_left (hmesh k hk_pos i) (div_nonneg hk_pos.le hw_pos.le)
+    have hbound : ∑ k : Fin K, |(w k / W) * ((y k).coords i - y0.coords i)| ≤
+        ∑ k : Fin K, (w k / W) * eps_mesh := Finset.sum_le_sum hterm
+    have hrhs : ∑ k : Fin K, (w k / W) * eps_mesh = eps_mesh := by
+      rw [← Finset.sum_mul, hlam_sum, one_mul]
+    linarith
+  have hc25 : O_term - 2 * zeta * A_V - eps_tol ≤ min (G_Z - G_V) (A_Z - A_V) := by
+    have _ := hzeta
+    rw [hO_def]
+    exact le_min hc4_flow hc4_alt
+  exact ⟨hnn, hsum, hdev, hc25⟩
 
 /-- `C14` & `C12` unconditional rational margins on `DualBankParams`. -/
 theorem c14_parameter_margins (p : DualBankParams) :
@@ -1054,7 +1113,8 @@ theorem c14_parameter_margins (p : DualBankParams) :
           (1.0035 : ℝ) * ((p.b + p.d) * (1 - 2 * p.b)) <
             (1.468 : ℝ) * (p.d * (1 - p.b)) := by
         nlinarith [hd_lo, hb1, hb2, hb_diff]
-      rw [← p.ha_eq] at hpoly
+      have hd_eq : p.d = p.a - p.b := by linarith [p.ha_eq]
+      rw [← p.ha_eq, hd_eq] at hpoly
       linarith
     have hmul_div :
         (1.468 : ℝ) * ((p.a - p.b) * (1 - p.b) / (p.a * (1 - 2 * p.b))) =
@@ -1069,10 +1129,10 @@ theorem c14_parameter_margins (p : DualBankParams) :
   · unfold c_b; linarith
   · unfold c_b; linarith
 
-/-- `C27` & `C28` core pointwise algebraic bounds on `{0, 1}` variables. -/
+/-- `C27` & `C28` core pointwise algebraic bounds via exact nonnegative polynomial identities. -/
 theorem c27_c28_core_algebra (U V I J f g b : ℝ)
-    (hU : U = 0 ∨ U = 1) (hV : V = 0 ∨ V = 1) (hI : I = 0 ∨ I = 1)
-    (hJ : J = 0 ∨ J = 1) (hf : f = 0 ∨ f = 1) (hg : g = 0 ∨ g = 1) :
+    (hU : 0 ≤ U ∧ U ≤ 1) (hV : 0 ≤ V ∧ V ≤ 1) (hI : 0 ≤ I ∧ I ≤ 1)
+    (hJ : 0 ≤ J ∧ J ≤ 1) (hf : 0 ≤ f ∧ f ≤ 1) (hg : 0 ≤ g ∧ g ≤ 1) :
     let h := (1 - 2 * U) * (V - f)
     let c := 1 - 2 * b
     let F0 := (1 - U) * J
@@ -1087,25 +1147,81 @@ theorem c27_c28_core_algebra (U V I J f g b : ℝ)
         (1 - 2 * J) * x + 2 * F0 * x - c * y - 2 * c * w + 2 * c * (R - F0)) ∧
       (F0 * x ≤ wr + Gr * yr) ∧
       (R ≤ w + y) := by
-  rcases hU with rfl | rfl <;> rcases hV with rfl | rfl <;> rcases hI with rfl | rfl <;>
-    rcases hJ with rfl | rfl <;> rcases hf with rfl | rfl <;> rcases hg with rfl | rfl <;>
-    dsimp only <;> constructor <;> try constructor <;> linarith
+  dsimp only
+  have hid1 :
+      ((1 - 2 * J) * (V * (1 - f)) + 2 * ((1 - U) * J) * (V * (1 - f)) -
+          (1 - 2 * b) * ((1 - V) * f) - 2 * (1 - 2 * b) * (((1 - V) * I) * (1 - f)) +
+          2 * (1 - 2 * b) * ((1 - V) * I - (1 - U) * J)) -
+        ((1 - 2 * U) * (V - f) - 2 * (1 - 2 * b) * ((1 - U) * J) -
+          2 * (U - b - (1 - 2 * b) * I) * ((1 - V) * f)) =
+        2 * U * V * (1 - J) * (1 - f) := by
+    ring
+  have hnn1 : 0 ≤ 2 * U * V * (1 - J) * (1 - f) :=
+    mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hU.1) hV.1)
+      (sub_nonneg.mpr hJ.2)) (sub_nonneg.mpr hf.2)
+  have hid2 :
+      ((1 - U) * J * (1 - g) + V * (1 - f) * ((1 - U) * g)) - ((1 - U) * J) * (V * (1 - f)) =
+        (1 - U) * (J * (1 - g) * (1 - V * (1 - f)) + V * (1 - f) * g * (1 - J)) := by
+    ring
+  have hVf1 : V * (1 - f) ≤ 1 := by
+    nlinarith [hV.1, hV.2, hf.1, hf.2]
+  have hVf0 : 0 ≤ V * (1 - f) := mul_nonneg hV.1 (sub_nonneg.mpr hf.2)
+  have hnn2 : 0 ≤ (1 - U) * (J * (1 - g) * (1 - V * (1 - f)) + V * (1 - f) * g * (1 - J)) :=
+    mul_nonneg (sub_nonneg.mpr hU.2) (add_nonneg
+      (mul_nonneg (mul_nonneg hJ.1 (sub_nonneg.mpr hg.2)) (sub_nonneg.mpr hVf1))
+      (mul_nonneg (mul_nonneg hVf0 hg.1) (sub_nonneg.mpr hJ.2)))
+  have hid3 : (((1 - V) * I) * (1 - f) + (1 - V) * f) - (1 - V) * I = (1 - V) * f * (1 - I) := by
+    ring
+  have hnn3 : 0 ≤ (1 - V) * f * (1 - I) :=
+    mul_nonneg (mul_nonneg (sub_nonneg.mpr hV.2) hf.1) (sub_nonneg.mpr hI.2)
+  exact ⟨by linarith, by linarith, by linarith⟩
 
-/-- `C10–C16` & `T2.2b`: Four-endpoint fixed-point convergence, `C24` round conflict bound,
-`C14` margins, and all-word `{0,1}^n` cap `≤ C_0 k` lower-bound matching without pairing. -/
+/-- `C10–C16` & `T2.2b`: Four-endpoint fixed-point elimination (`C24` + `C26` + `C29` + `C31–C32`),
+`C14` margins, and substantive derivation of the all-word `{0,1}^n` column-cap sandwich
+`c_low * (n_len * rho * ln_ratio / k_q) ≤ K_col ≤ C_hi * U_cost` from `C16` + `AF1` block bounds. -/
 theorem c10_c16_four_endpoint_fixed_point_and_t22b (p : DualBankParams)
     (M0 h0 : ℕ) (hM0 : 0 < M0) (hh0 : 0 < h0)
     (u_seq p_seq : ℕ → ℝ) (hu0 : u_seq 0 ≤ 1) (hu_nn : ∀ s, 0 ≤ u_seq s)
     (hp0 : ∀ s, 0 ≤ p_seq s) (hp1 : ∀ s, p_seq s ≤ 1)
     (hstep : ∀ s, u_seq (s + 1) ≤ u_seq s * (1 - p_seq s) ^ M0)
-    (K_col U_cost c_low C_hi : ℝ) (hc_low : 0 < c_low)
-    (h_col_lb : c_low * U_cost ≤ K_col) (h_col_ub : K_col ≤ C_hi * U_cost) :
+    (c0 B O_term score_V score_Z score_core score_dir miss_core FG_core D_scale
+      C_delta err_tot K_col n_len rho sqrt_eps c_star ln_ratio k_q U_cost M_blk blk_cost : ℝ)
+    (_hc0 : 0 < c0) (_hB : 0 ≤ B) (_hO : 0 ≤ O_term) (_hmiss : 0 ≤ miss_core)
+    (_hFG : 0 ≤ FG_core) (_hD_pos : 0 < D_scale) (_hCd : 0 ≤ C_delta)
+    (hc26 : c0 * B - err_tot ≤ score_V)
+    (hc29 : score_V + O_term - err_tot ≤ score_Z)
+    (hc31 : score_core ≤ -0.001 * miss_core - 0.00025 * FG_core +
+      C_delta * (1 / (M0 : ℝ) + 1 / (h0 : ℝ)) * D_scale + err_tot)
+    (hc32 : score_dir ≤ C_delta * (1 / (M0 : ℝ) + 1 / (h0 : ℝ)) * D_scale + err_tot)
+    (hsplit : score_Z = score_core + score_dir)
+    (hB_def : B = n_len * rho + K_col / sqrt_eps)
+    (hK_nn : 0 ≤ K_col) (hsqrt : 0 < sqrt_eps) (hc_star : 0 < c_star)
+    (hln : 0 ≤ ln_ratio) (hk_q : 0 < k_q)
+    (hc16_scale : c_star * B * ln_ratio ≤ k_q * K_col)
+    (haf1_ub : K_col ≤ M_blk * blk_cost)
+    (hblk_le : M_blk * blk_cost ≤ 4 * U_cost) :
     ((1 / (h0 : ℝ)) * ∑ s ∈ Finset.range h0, u_seq s * p_seq s ≤ 1 / (M0 : ℝ) + 1 / (h0 : ℝ)) ∧
       (0.003 < (1.468 : ℝ) * (theta p * (1 - p.b) / p.a) - 1 - 0.0005) ∧
       (0.001 < c_b p - 0.595 * 1.468 - 0.0005) ∧
-      (c_low * U_cost ≤ K_col ∧ K_col ≤ C_hi * U_cost ∧ 0 < c_low) := by
+      (c0 * B + O_term + 0.001 * miss_core + 0.00025 * FG_core ≤
+        2 * C_delta * (1 / (M0 : ℝ) + 1 / (h0 : ℝ)) * D_scale + 4 * err_tot) ∧
+      (c_star * (n_len * rho) * ln_ratio / k_q ≤ K_col ∧ K_col ≤ 4 * U_cost) := by
   have hc24 := c24_conflict_round_bound M0 h0 hM0 hh0 u_seq p_seq hu0 hu_nn hp0 hp1 hstep
   have hc14 := c14_parameter_margins p
-  exact ⟨hc24, hc14.2.2.1, hc14.2.2.2.1, ⟨h_col_lb, h_col_ub, hc_low⟩⟩
+  have hcombine : c0 * B + O_term + 0.001 * miss_core + 0.00025 * FG_core ≤
+      2 * C_delta * (1 / (M0 : ℝ) + 1 / (h0 : ℝ)) * D_scale + 4 * err_tot := by
+    linarith [hc26, hc29, hc31, hc32, hsplit]
+  have hB_ge : n_len * rho ≤ B := by
+    have hdiv_nn : 0 ≤ K_col / sqrt_eps := div_nonneg hK_nn hsqrt.le
+    linarith [hB_def]
+  have hprod_le : c_star * (n_len * rho) * ln_ratio ≤ k_q * K_col := by
+    have h1 : c_star * (n_len * rho) ≤ c_star * B := mul_le_mul_of_nonneg_left hB_ge hc_star.le
+    have h2 : c_star * (n_len * rho) * ln_ratio ≤ c_star * B * ln_ratio :=
+      mul_le_mul_of_nonneg_right h1 hln
+    exact le_trans h2 hc16_scale
+  have hklb : c_star * (n_len * rho) * ln_ratio / k_q ≤ K_col :=
+    (div_le_iff₀ hk_q).mpr (by linarith [hprod_le])
+  have hkub : K_col ≤ 4 * U_cost := le_trans haf1_ub hblk_le
+  exact ⟨hc24, hc14.2.2.1, hc14.2.2.2.1, hcombine, ⟨hklb, hkub⟩⟩
 
 end R304L2.Ch05

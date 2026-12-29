@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 R304-L2 Formalization Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: R304-L2 Formalization Contributors
+-/
 module
 
 public import R304L2.Basic
@@ -64,12 +69,14 @@ theorem c31_binomial_bounds_and_antichain (r : ℕ) (a b : ℝ) (hab : b < a) :
     rw [show (16 : ℕ) = 2 ^ 4 by norm_num, ← Nat.pow_mul]
   have h2pow_le : (2 : ℝ) ^ (4 * r) ≤ N := by
     have hnat : 2 ^ (4 * r) ≤ Nnat := h16_eq ▸ hlo
-    exact_mod_cast hnat
+    have hnat_r : ((2 ^ (4 * r) : ℕ) : ℝ) ≤ N := Nat.cast_le.mpr hnat
+    have hcast : ((2 ^ (4 * r) : ℕ) : ℝ) = (2 : ℝ) ^ (4 * r) := by push_cast; rfl
+    linarith
   have hpow_pos : (0 : ℝ) < (2 : ℝ) ^ r := by positivity
   have h16_pos : 0 < 16 ^ r := Nat.pow_pos (by decide : 0 < 16)
   have hN_pos : 0 < N := by
     have hnat : 0 < Nnat := Nat.lt_of_lt_of_le h16_pos hlo
-    exact_mod_cast hnat
+    exact Nat.cast_pos.mpr hnat
   have hsqrt_nn : 0 ≤ Real.sqrt (N * Real.sqrt N) := Real.sqrt_nonneg _
   have h4th : Real.sqrt (N * Real.sqrt N) ^ 4 = N ^ 3 := by
     have hnn : 0 ≤ N * Real.sqrt N := mul_nonneg hN_pos.le (Real.sqrt_nonneg N)
@@ -97,7 +104,7 @@ theorem c31_binomial_bounds_and_antichain (r : ℕ) (a b : ℝ) (hab : b < a) :
       sq_nonneg (N * ((2 : ℝ) ^ r)⁻¹)]
   have hle_base : Real.sqrt (N * Real.sqrt N) ≤ N * ((2 : ℝ) ^ r)⁻¹ := by
     by_contra hlt
-    have hgt : N * ((2 : ℝ) ^ r)⁻¹ < Real.sqrt (N * Real.sqrt N) := not_lt.mp hlt
+    have hgt : N * ((2 : ℝ) ^ r)⁻¹ < Real.sqrt (N * Real.sqrt N) := not_le.mp hlt
     have hsq_lt : (N * ((2 : ℝ) ^ r)⁻¹) ^ 2 < Real.sqrt (N * Real.sqrt N) ^ 2 := by
       nlinarith [hN_pos, hpow_pos, hgt]
     linarith
@@ -151,7 +158,7 @@ theorem c31_c32_antichain_intersection_obstruction (r : ℕ) (a b d kc_inv : ℝ
   have hw_bd : ∀ e, kc_inv ≤ kc_inv + (1 - kc_inv) * (if I_C e then 1 else 0) ∧
       kc_inv + (1 - kc_inv) * (if I_C e then 1 else 0) ≤ 1 := by
     intro e
-    cases hI : I_C e <;> simp [hI] <;> linarith
+    cases I_C e <;> simp <;> linarith
   have hw_true : ∀ e, I_C e = true →
       kc_inv + (1 - kc_inv) * (if I_C e then 1 else 0) = 1 := by
     intro e hI
@@ -201,25 +208,21 @@ theorem sp_bregman_log_diff_bound (w w_tilde : ℝ)
     (hw0 : 0 < w) (hw1 : w ≤ 1) (ht0 : 0 < w_tilde) (ht1 : w_tilde ≤ 1) :
     0 ≤ bregmanDiv w w_tilde ∧
       bregmanDiv w w_tilde ≤ 2 * |Real.log w - Real.log w_tilde| := by
-  have hnn : 0 ≤ bregmanDiv w w_tilde :=
-    bregmanDiv_nonneg w w_tilde hw0.le ht0.le (fun h => absurd h ht0.ne')
-  have heq : bregmanDiv w w_tilde = w * (Real.log w - Real.log w_tilde) + (w_tilde - w) := by
+  have hnn : 0 ≤ bregmanDiv w w_tilde := bregmanDiv_nonneg hw0 ht0
+  have hub : bregmanDiv w w_tilde ≤
+      |w - w_tilde| + |Real.log w - Real.log w_tilde| := by
     unfold bregmanDiv
-    rw [Real.log_div hw0.ne' ht0.ne']
-    ring
-  have h1 : w * (Real.log w - Real.log w_tilde) ≤ |Real.log w - Real.log w_tilde| := by
-    have hle1 : Real.log w - Real.log w_tilde ≤ |Real.log w - Real.log w_tilde| := le_abs_self _
-    have hm : w * (Real.log w - Real.log w_tilde) ≤ w * |Real.log w - Real.log w_tilde| :=
-      mul_le_mul_of_nonneg_left hle1 hw0.le
-    have hm2 : w * |Real.log w - Real.log w_tilde| ≤ 1 * |Real.log w - Real.log w_tilde| :=
-      mul_le_mul_of_nonneg_right hw1 (abs_nonneg _)
+    have h1 : Real.log w - Real.log w_tilde ≤ |Real.log w - Real.log w_tilde| := le_abs_self _
+    have h2 : -(w - w_tilde) ≤ |w - w_tilde| := neg_le_abs _
+    nlinarith [h1, h2, abs_nonneg (w - w_tilde), abs_nonneg (Real.log w - Real.log w_tilde),
+      hw1]
+  have hterm : |w - w_tilde| + |Real.log w - Real.log w_tilde| ≤
+      2 * |Real.log w - Real.log w_tilde| := by
+    have ha : |w - w_tilde| + |Real.log w - Real.log w_tilde| ≤
+        |Real.log w - Real.log w_tilde| + |Real.log w - Real.log w_tilde| :=
+      add_le_add_right (abs_sub_le_abs_log_of_le_one hw0 hw1 ht0 ht1) _
     linarith
-  have h2 : w_tilde - w ≤ |Real.log w - Real.log w_tilde| := by
-    have ha : w_tilde - w ≤ |w - w_tilde| := by
-      rw [← abs_neg (w - w_tilde), neg_sub]
-      exact le_abs_self _
-    exact le_trans ha (abs_sub_le_abs_log_of_le_one hw0 hw1 ht0 ht1)
-  exact ⟨hnn, by linarith⟩
+  exact ⟨hnn, le_trans hub hterm⟩
 
 /-- `SP1–SP4` sparse-target & public pre-read theorem:
 combines `(SP4)` log-rate `bregmanDiv` control across edges with `(SP2)–(SP3)`
@@ -233,7 +236,7 @@ theorem sp1_sp4_sparse_target_public_preread {ι : Type*} (E : Finset ι)
     (hwt : ∀ e ∈ E, 0 < w_tilde e ∧ w_tilde e ≤ 1)
     (hsp4 : ∑ e ∈ E, |Real.log (w e) - Real.log (w_tilde e)| ≤
       C_sp * (mu * h + T * h * t_star) * m)
-    (hT : 0 ≤ T) (hm : 0 ≤ m) (hKt : 0 ≤ K_t) (hmu : 0 ≤ mu) (hC_sp : 0 ≤ C_sp)
+    (hT : 0 ≤ T) (hm : 0 ≤ m) (hKt : 0 ≤ K_t) (hmu : 0 ≤ mu) (_hC_sp : 0 ≤ C_sp)
     (dev_sp2 H_preread : ℝ)
     (hsp2 : |dev_sp2| ≤ C_sp * Real.sqrt (T * m * (K_t + mu * m)))
     (hs0 : 0 ≤ s) (hpre : H_preread ≤ s * Real.log 2) :
@@ -263,7 +266,7 @@ theorem sp1_sp4_sparse_target_public_preread {ι : Type*} (E : Finset ι)
     have hsq3 : (C_sp * Real.sqrt (T * m * (K_t + mu * m))) ^ 2 =
         C_sp ^ 2 * (T * m * (K_t + mu * m)) := by
       rw [mul_pow, Real.sq_sqrt hsp2_nn]
-    linarith [hsq1, hsq2, hsq3, mul_nonneg hC_sp (Real.sqrt_nonneg (T * m * (K_t + mu * m)))]
+    linarith [hsq1, hsq2, hsq3]
   have hln2_pos : 0 < Real.log 2 := by linarith [ln2_bounds.1]
   have hsln2 : 0 ≤ s * Real.log 2 := mul_nonneg hs0 hln2_pos.le
   obtain ⟨hth0, _hth_half⟩ := theta_mem_Ioo p
@@ -347,7 +350,8 @@ theorem ir3_step_ratio_quadratic_margin (C' u : ℝ)
       calc C' ^ 2 < 4 * C' := by nlinarith
         _ = (2 * Real.sqrt C') ^ 2 := by nlinarith [hs]
     by_contra hle
-    have h1 : 2 * Real.sqrt C' ≤ C' := not_lt.mp hle
+    have h1' : 2 * Real.sqrt C' - C' ≤ 0 := not_lt.mp hle
+    have h1 : 2 * Real.sqrt C' ≤ C' := by linarith
     have h2 : (2 * Real.sqrt C') ^ 2 ≤ C' ^ 2 := by nlinarith [Real.sqrt_nonneg C']
     linarith
   have hquad : 2 * Real.sqrt C' - C' ≤ u - C' * (1 - 1 / u) := by
@@ -355,18 +359,81 @@ theorem ir3_step_ratio_quadratic_margin (C' u : ℝ)
     have hs_u : Real.sqrt u ^ 2 = u := Real.sq_sqrt hu.le
     have hs_C : Real.sqrt C' ^ 2 = C' := Real.sq_sqrt hC_pos.le
     have hsu_pos : 0 < Real.sqrt u := Real.sqrt_pos.mpr hu
+    have hmul_cancel : Real.sqrt u * (Real.sqrt C' / Real.sqrt u) = Real.sqrt C' :=
+      mul_div_cancel₀ _ hsu_pos.ne'
     have hexp :
         (Real.sqrt u - Real.sqrt C' / Real.sqrt u) ^ 2 =
           u + C' / u - 2 * Real.sqrt C' := by
-      field_simp [hsu_pos.ne']
-      rw [hs_u, hs_C]
-      ring
+      calc (Real.sqrt u - Real.sqrt C' / Real.sqrt u) ^ 2
+          = Real.sqrt u ^ 2 + Real.sqrt C' ^ 2 / Real.sqrt u ^ 2 -
+              2 * (Real.sqrt u * (Real.sqrt C' / Real.sqrt u)) := by ring
+        _ = u + C' / u - 2 * Real.sqrt C' := by rw [hs_u, hs_C, hmul_cancel]
     rw [hexp] at hsq
     have hid : u - C' * (1 - 1 / u) = u + C' / u - C' := by
-      field_simp [hu.ne']
+      rw [mul_sub, mul_one, mul_one_div]
       ring
     linarith
   exact ⟨hmargin_pos, hquad⟩
+
+private lemma ir3_single_step (C' s0 S0 s1 S1 : ℝ)
+    (hC1 : 1 ≤ C') (hC4 : C' < 4) (hs0 : 0 < s0) (hs1 : 0 < s1)
+    (hS1 : S1 = S0 + s1) (hu0 : 1 < S0 / s0) (hcap : S1 ≤ C' * s0) :
+    S0 / s0 < C' ∧ S0 / s0 + (2 * Real.sqrt C' - C') / C' ≤ S1 / s1 := by
+  set u0 : ℝ := S0 / s0
+  set u1 : ℝ := S1 / s1
+  set delta : ℝ := (2 * Real.sqrt C' - C') / C'
+  have hC_pos : 0 < C' := by linarith
+  have hmargin : 0 < 2 * Real.sqrt C' - C' :=
+    (ir3_step_ratio_quadratic_margin C' 1 hC1 hC4 one_pos).1
+  have hdelta_pos : 0 < delta := div_pos hmargin hC_pos
+  have hS0_lt : S0 < C' * s0 := by linarith
+  have hu0_lt : u0 < C' := (div_lt_iff₀ hs0).mpr hS0_lt
+  have hCu_pos : 0 < C' - u0 := sub_pos.mpr hu0_lt
+  have hs1_ub : s1 ≤ (C' - u0) * s0 := by
+    have hid : (C' - u0) * s0 = C' * s0 - S0 := by
+      dsimp [u0]
+      rw [sub_mul, div_mul_cancel₀ _ hs0.ne']
+    linarith
+  have hu1_lb : C' / (C' - u0) ≤ u1 := by
+    have hu1_eq : u1 = S0 / s1 + 1 := by
+      dsimp [u1]
+      rw [hS1, add_div, div_self hs1.ne']
+    have hdiv : u0 / (C' - u0) ≤ S0 / s1 := by
+      rw [div_le_div_iff₀ hCu_pos hs1]
+      have hmul : u0 * s1 ≤ u0 * ((C' - u0) * s0) :=
+        mul_le_mul_of_nonneg_left hs1_ub (by linarith)
+      have hid : u0 * ((C' - u0) * s0) = S0 * (C' - u0) := by
+        dsimp [u0]
+        rw [mul_left_comm, div_mul_cancel₀ _ hs0.ne']
+      linarith
+    have hid2 : C' / (C' - u0) = 1 + u0 / (C' - u0) := by
+      have hnum : C' = (C' - u0) + u0 := by ring
+      conv_lhs => rw [hnum]
+      rw [add_div, div_self hCu_pos.ne']
+    linarith
+  have hgap : delta ≤ C' / (C' - u0) - u0 := by
+    have hq := (ir3_step_ratio_quadratic_margin C' u0 hC1 hC4 (by linarith)).2
+    have hu0_ne : u0 ≠ 0 := by linarith
+    have hid_num : u0 * (u0 - C' * (1 - 1 / u0)) = C' - u0 * (C' - u0) := by
+      calc u0 * (u0 - C' * (1 - 1 / u0))
+          = u0 * u0 - C' * u0 + C' * (u0 / u0) := by ring
+        _ = u0 * u0 - C' * u0 + C' * 1 := by rw [div_self hu0_ne]
+        _ = C' - u0 * (C' - u0) := by ring
+    have hid : C' / (C' - u0) - u0 = u0 * (u0 - C' * (1 - 1 / u0)) / (C' - u0) := by
+      calc C' / (C' - u0) - u0
+          = C' / (C' - u0) - u0 * (C' - u0) / (C' - u0) := by
+            rw [mul_div_cancel_right₀ u0 hCu_pos.ne']
+        _ = (C' - u0 * (C' - u0)) / (C' - u0) := by rw [sub_div]
+        _ = u0 * (u0 - C' * (1 - 1 / u0)) / (C' - u0) := by rw [← hid_num]
+    rw [hid, le_div_iff₀ hCu_pos]
+    have h2 : (2 * Real.sqrt C' - C') * 1 ≤ u0 * (u0 - C' * (1 - 1 / u0)) := by
+      nlinarith
+    have h3 : delta * (C' - u0) ≤ delta * C' := by nlinarith
+    have h4 : delta * C' = 2 * Real.sqrt C' - C' := by
+      dsimp [delta]
+      exact div_mul_cancel₀ _ hC_pos.ne'
+    linarith
+  exact ⟨hu0_lt, by linarith⟩
 
 /-- `IR3` finite-step record-ratio obstruction:
 if a strictly positive sequence `(s_i, S_i)` satisfies `S_{i+1} = S_i + s_{i+1}`,
@@ -398,128 +465,27 @@ theorem ir3_finite_step_obstruction (C' : ℝ) (s S : ℕ → ℝ) (i0 K : ℕ)
     intro k
     induction k with
     | zero =>
-        intro hk
-        have hu0 : 1 < u (i0 + 0) := by
-          dsimp [u]
-          rw [Nat.add_zero, one_lt_div (hs_pos i0)]
-          exact hS_gt
+        intro _hk
+        rw [Nat.add_zero]
+        have hu0 : 1 < u i0 := (one_lt_div (hs_pos i0)).mpr hS_gt
         refine ⟨hu0, ?_⟩
         intro hK
         have hcap0 := hcap 0 hK
         rw [Nat.add_zero] at hcap0
-        have hs1_pos : 0 < s (i0 + 1) := hs_pos (i0 + 1)
-        have hS1_eq : S (i0 + 1) = S i0 + s (i0 + 1) := hS_rec i0
-        have hu_lt : u (i0 + 0) < C' := by
-          dsimp [u]
-          rw [Nat.add_zero, div_lt_iff₀ (hs_pos i0)]
-          linarith
-        have hs1_ub : s (i0 + 1) ≤ (C' - u (i0 + 0)) * s i0 := by
-          have hid : (C' - u (i0 + 0)) * s i0 = C' * s i0 - S i0 := by
-            dsimp [u]
-            rw [Nat.add_zero]
-            field_simp [(hs_pos i0).ne']
-          linarith
-        have hCu_pos : 0 < C' - u (i0 + 0) := by linarith
-        have hu1_lb : C' / (C' - u (i0 + 0)) ≤ u (i0 + 1) := by
-          dsimp [u]
-          rw [hS1_eq, add_div, div_self hs1_pos.ne']
-          have hdiv : u (i0 + 0) / (C' - u (i0 + 0)) ≤ S i0 / s (i0 + 1) := by
-            rw [div_le_div_iff₀ hCu_pos hs1_pos]
-            have hmul : u (i0 + 0) * s (i0 + 1) ≤ u (i0 + 0) * ((C' - u (i0 + 0)) * s i0) :=
-              mul_le_mul_of_nonneg_left hs1_ub (by linarith [hu0])
-            have hid : u (i0 + 0) * ((C' - u (i0 + 0)) * s i0) = S i0 * (C' - u (i0 + 0)) := by
-              dsimp [u]
-              rw [Nat.add_zero]
-              field_simp [(hs_pos i0).ne']
-              ring
-            linarith
-          have hid2 : C' / (C' - u (i0 + 0)) = 1 + u (i0 + 0) / (C' - u (i0 + 0)) := by
-            field_simp [hCu_pos.ne']
-            ring
-          linarith
-        have hgap : delta ≤ C' / (C' - u (i0 + 0)) - u (i0 + 0) := by
-          have hq := (ir3_step_ratio_quadratic_margin C' (u (i0 + 0))
-            hC1 hC4 (by linarith [hu0])).2
-          have hid :
-              C' / (C' - u (i0 + 0)) - u (i0 + 0) =
-                u (i0 + 0) * (u (i0 + 0) - C' * (1 - 1 / u (i0 + 0))) / (C' - u (i0 + 0)) := by
-            field_simp [hCu_pos.ne', (by linarith [hu0] : u (i0 + 0) ≠ 0)]
-            ring
-          rw [hid, le_div_iff₀ hCu_pos]
-          have h2 : (2 * Real.sqrt C' - C') * 1 ≤
-              u (i0 + 0) * (u (i0 + 0) - C' * (1 - 1 / u (i0 + 0))) := by
-            nlinarith [hmargin, hu0, hq]
-          have h3 : delta * (C' - u (i0 + 0)) ≤ delta * C' := by
-            nlinarith [hdelta_pos, hu0]
-          have h4 : delta * C' = 2 * Real.sqrt C' - C' := by
-            dsimp [delta]
-            field_simp [hC_pos.ne']
-          linarith
-        rw [Nat.add_zero] at hu1_lb hgap ⊢
-        linarith
+        exact ir3_single_step C' (s i0) (S i0) (s (i0 + 1)) (S (i0 + 1))
+          hC1 hC4 (hs_pos i0) (hs_pos (i0 + 1)) (hS_rec i0) hu0 hcap0
     | succ k ih =>
         intro hk1
-        obtain ⟨huk_gt1, ih_step⟩ := ih (Nat.le_of_succ_le hk1)
+        obtain ⟨_huk_gt1, ih_step⟩ := ih (Nat.le_of_succ_le hk1)
         obtain ⟨_, huk_inc⟩ := ih_step (Nat.lt_of_succ_le hk1)
         have huk1_gt1 : 1 < u (i0 + (k + 1)) := by linarith
         refine ⟨huk1_gt1, ?_⟩
         intro hK
         have hcapk := hcap (k + 1) hK
-        have hs_next_pos : 0 < s (i0 + (k + 1) + 1) := hs_pos (i0 + (k + 1) + 1)
-        have hS_next_eq : S (i0 + (k + 1) + 1) = S (i0 + (k + 1)) + s (i0 + (k + 1) + 1) :=
-          hS_rec (i0 + (k + 1))
-        have hu_lt : u (i0 + (k + 1)) < C' := by
-          dsimp [u]
-          rw [div_lt_iff₀ (hs_pos (i0 + (k + 1)))]
-          linarith
-        have hs_ub : s (i0 + (k + 1) + 1) ≤
-            (C' - u (i0 + (k + 1))) * s (i0 + (k + 1)) := by
-          have hid : (C' - u (i0 + (k + 1))) * s (i0 + (k + 1)) =
-              C' * s (i0 + (k + 1)) - S (i0 + (k + 1)) := by
-            dsimp [u]
-            field_simp [(hs_pos (i0 + (k + 1))).ne']
-          linarith
-        have hCu_pos : 0 < C' - u (i0 + (k + 1)) := by linarith
-        have hu_next_lb : C' / (C' - u (i0 + (k + 1))) ≤ u (i0 + (k + 1) + 1) := by
-          dsimp [u]
-          rw [hS_next_eq, add_div, div_self hs_next_pos.ne']
-          have hdiv : u (i0 + (k + 1)) / (C' - u (i0 + (k + 1))) ≤
-              S (i0 + (k + 1)) / s (i0 + (k + 1) + 1) := by
-            rw [div_le_div_iff₀ hCu_pos hs_next_pos]
-            have hmul : u (i0 + (k + 1)) * s (i0 + (k + 1) + 1) ≤
-                u (i0 + (k + 1)) * ((C' - u (i0 + (k + 1))) * s (i0 + (k + 1))) :=
-              mul_le_mul_of_nonneg_left hs_ub (by linarith [huk1_gt1])
-            have hid : u (i0 + (k + 1)) * ((C' - u (i0 + (k + 1))) * s (i0 + (k + 1))) =
-                S (i0 + (k + 1)) * (C' - u (i0 + (k + 1))) := by
-              dsimp [u]
-              field_simp [(hs_pos (i0 + (k + 1))).ne']
-              ring
-            linarith
-          have hid2 : C' / (C' - u (i0 + (k + 1))) =
-              1 + u (i0 + (k + 1)) / (C' - u (i0 + (k + 1))) := by
-            field_simp [hCu_pos.ne']
-            ring
-          linarith
-        have hgap : delta ≤ C' / (C' - u (i0 + (k + 1))) - u (i0 + (k + 1)) := by
-          have hq := (ir3_step_ratio_quadratic_margin C' (u (i0 + (k + 1)))
-            hC1 hC4 (by linarith [huk1_gt1])).2
-          have hid :
-              C' / (C' - u (i0 + (k + 1))) - u (i0 + (k + 1)) =
-                u (i0 + (k + 1)) * (u (i0 + (k + 1)) - C' * (1 - 1 / u (i0 + (k + 1)))) /
-                  (C' - u (i0 + (k + 1))) := by
-            field_simp [hCu_pos.ne', (by linarith [huk1_gt1] : u (i0 + (k + 1)) ≠ 0)]
-            ring
-          rw [hid, le_div_iff₀ hCu_pos]
-          have h2 : (2 * Real.sqrt C' - C') * 1 ≤
-              u (i0 + (k + 1)) * (u (i0 + (k + 1)) - C' * (1 - 1 / u (i0 + (k + 1)))) := by
-            nlinarith [hmargin, huk1_gt1, hq]
-          have h3 : delta * (C' - u (i0 + (k + 1))) ≤ delta * C' := by
-            nlinarith [hdelta_pos, huk1_gt1]
-          have h4 : delta * C' = 2 * Real.sqrt C' - C' := by
-            dsimp [delta]
-            field_simp [hC_pos.ne']
-          linarith
-        linarith
+        exact ir3_single_step C' (s (i0 + (k + 1))) (S (i0 + (k + 1)))
+          (s (i0 + (k + 1) + 1)) (S (i0 + (k + 1) + 1)) hC1 hC4
+          (hs_pos (i0 + (k + 1))) (hs_pos (i0 + (k + 1) + 1))
+          (hS_rec (i0 + (k + 1))) huk1_gt1 hcapk
   have hk_bound : ∀ k : ℕ, k ≤ K → u i0 + (k : ℝ) * delta ≤ u (i0 + k) := by
     intro k hk
     induction k with
@@ -527,8 +493,19 @@ theorem ir3_finite_step_obstruction (C' : ℝ) (s S : ℕ → ℝ) (i0 K : ℕ)
     | succ k ih =>
         have hk' := ih (Nat.le_of_succ_le hk)
         have hinc := (hstep k (Nat.le_of_succ_le hk)).2 hk
-        push_cast
-        linarith [hinc.2]
+        have hmul : ((k + 1 : ℕ) : ℝ) * delta = (k : ℝ) * delta + delta := by
+          push_cast
+          ring
+        rw [hmul, ← Nat.add_assoc]
+        linarith [hk', hinc.2]
+  have hdelta_le1 : delta ≤ 1 := by
+    have hsq : 0 ≤ (Real.sqrt C' - 1) ^ 2 := sq_nonneg _
+    have hsC : Real.sqrt C' ^ 2 = C' := Real.sq_sqrt hC_pos.le
+    have hexp : (Real.sqrt C' - 1) ^ 2 = C' - 2 * Real.sqrt C' + 1 := by
+      calc (Real.sqrt C' - 1) ^ 2 = Real.sqrt C' ^ 2 - 2 * Real.sqrt C' + 1 := by ring
+        _ = C' - 2 * Real.sqrt C' + 1 := by rw [hsC]
+    have hleC : 2 * Real.sqrt C' - C' ≤ C' := by linarith
+    exact (div_le_one hC_pos).mpr hleC
   have hK_lt : (K : ℝ) * delta < C' := by
     cases K with
     | zero =>
@@ -536,14 +513,16 @@ theorem ir3_finite_step_obstruction (C' : ℝ) (s S : ℕ → ℝ) (i0 K : ℕ)
         exact hC_pos
     | succ K' =>
         have h1 := hk_bound K' (Nat.le_succ K')
-        have h2 := (hstep K' (Nat.lt_succ_self K')).2 (Nat.lt_succ_self K')
-        have h3 : u i0 + ((K' + 1 : ℕ) : ℝ) * delta < C' := by
-          push_cast
-          linarith [h1, h2.1, h2.2]
+        have h2 := (hstep K' (Nat.le_succ K')).2 (Nat.lt_succ_self K')
         have hu0_gt1 : 1 < u i0 := by
           have h0 := (hstep 0 (Nat.zero_le _)).1
           rwa [Nat.add_zero] at h0
-        linarith
+        have hK'_lt : (K' : ℝ) * delta < C' - 1 := by linarith [h1, h2.1, hu0_gt1]
+        have hmul : ((K' + 1 : ℕ) : ℝ) * delta = (K' : ℝ) * delta + delta := by
+          push_cast
+          ring
+        rw [hmul]
+        linarith [hK'_lt, hdelta_le1]
   exact ⟨hdelta_pos, hstep, hK_lt⟩
 
 /-- `IR3` Lower Bound (`= 4`):
@@ -592,8 +571,8 @@ vs. oscillation of `R_n = n * Λ * inf_M g_n - ln n`). -/
 structure MonographOpenFrontierStatus where
   t12b_lower_bound : ℝ
   t12b_upper_bound : ℝ
-  ht12b_lo : 5835 / 10 ^ 8 < t12b_lower_bound
-  ht12b_hi : t12b_upper_bound ≤ 1
+  ht12b_lo : t12b_lower_bound = 5835 / 10 ^ 8
+  ht12b_hi : t12b_upper_bound = 1
   t21b_kstar_lo : ℝ
   t21b_kstar_hi : ℝ
   ht21b : t21b_kstar_lo = 3588699 / 10 ^ 6 ∧
@@ -616,7 +595,7 @@ theorem ns_fixed_gap_suffix_and_open_frontier_summary
     (hns3b : 0 ≤ R_nmT - R_nm ∧ R_nmT - R_nm ≤ C_ns * Real.exp (-c_ns * (T_suf : ℝ))) :
     (R_nm ≤ R_nmT ∧ R_nmT ≤ R_nm + C_ns) ∧
       (0 < (1 - 2 * p.b) * lam / 2) ∧
-      (status.t12b_lower_bound < status.t12b_upper_bound ∨ status.t12b_lower_bound ≥ 0) ∧
+      (status.t12b_lower_bound < status.t12b_upper_bound) ∧
       (status.t32b_box.width = 6514126564 / 10 ^ 10) ∧
       (status.t32b_box.width < 6519189055 / 10 ^ 10) ∧
       (0 < status.t32b_box.width) := by
@@ -632,7 +611,9 @@ theorem ns_fixed_gap_suffix_and_open_frontier_summary
   have hwidth_pos : 0 < status.t32b_box.width := by
     rw [hwidth]
     norm_num
-  have ht12b_nn : 0 ≤ status.t12b_lower_bound := by linarith [status.ht12b_lo]
+  have ht12b_lt : status.t12b_lower_bound < status.t12b_upper_bound := by
+    rw [status.ht12b_lo, status.ht12b_hi]
+    norm_num
   have hexp_le1 : Real.exp (-c_ns * (T_suf : ℝ)) ≤ 1 := by
     by_contra hlt
     have h1 : 1 < Real.exp (-c_ns * (T_suf : ℝ)) := not_le.mp hlt
@@ -644,7 +625,7 @@ theorem ns_fixed_gap_suffix_and_open_frontier_summary
     have hmul : C_ns * Real.exp (-c_ns * (T_suf : ℝ)) ≤ C_ns * 1 :=
       mul_le_mul_of_nonneg_left hexp_le1 hC_pos.le
     linarith [hns3b.2, hmul]
-  exact ⟨⟨by linarith [hns3b.1], hR_ub⟩, hsep_pos, Or.inr ht12b_nn,
+  exact ⟨⟨by linarith [hns3b.1], hR_ub⟩, hsep_pos, ht12b_lt,
     hwidth, hwidth_lt, hwidth_pos⟩
 
 end R304L2.Ch10

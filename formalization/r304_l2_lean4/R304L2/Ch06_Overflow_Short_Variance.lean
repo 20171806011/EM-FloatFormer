@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 R304-L2 Formalization Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: R304-L2 Formalization Contributors
+-/
 module
 
 public import R304L2.Basic
@@ -72,8 +77,8 @@ lemma bitFlip_involutive {n : ℕ} (x : Fin n → Bool) (e : Fin n) :
   ext j
   unfold bitFlip
   by_cases hj : j = e
-  · subst hj; simp
-  · simp [hj]
+  · subst hj; rw [eq_true rfl]; simp only [ite_true, Bool.not_not]
+  · rw [eq_false hj]; simp only [ite_false]
 
 /-- `OF2`: Overload indicator is invariant under flipping column `e`: `I_e(x^e) = I_e(x)`. -/
 theorem of_overload_indicator_flip_invariant {n m : ℕ} (sys : OverflowFlowSystem n m)
@@ -115,8 +120,7 @@ theorem of_edge_deletion_invariance {n m : ℕ} (sys : OverflowFlowSystem n m) (
     unfold ofEdgeRate
     rw [hflip]
     cases hind : overloadInd sys cap e x
-    · simp only [Bool.false_eq_true]
-      simp only [ite_false]
+    · simp only [Bool.false_eq_true, ite_false]
       have hbit : ∀ z : Fin n → Bool,
           -(sys.T / sys.k) * (∑ i : Fin m with e ∈ sys.support i z, sys.term i z) +
             (sys.T / sys.k) * (∑ i : Fin m, sys.term i z) =
@@ -126,7 +130,8 @@ theorem of_edge_deletion_invariance {n m : ℕ} (sys : OverflowFlowSystem n m) (
             (∑ i : Fin m with e ∉ sys.support i z, sys.term i z) = ∑ i : Fin m, sys.term i z :=
           Finset.sum_filter_add_sum_filter_not Finset.univ (fun i => e ∈ sys.support i z)
             (fun i => sys.term i z)
-        linarith
+        rw [← hpart]
+        ring
       have hfilt : (Finset.univ.filter (fun i : Fin m => e ∉ sys.support i x)) =
           Finset.univ.filter (fun i : Fin m => e ∉ sys.support i (bitFlip x e)) := by
         ext i
@@ -151,7 +156,7 @@ theorem of_edge_deletion_invariance {n m : ℕ} (sys : OverflowFlowSystem n m) (
         exact (sys.hlocal i x e horig).2.symm
       unfold ofPot
       rw [← Real.exp_add, ← Real.exp_add, hbit x, hbit (bitFlip x e), hinv_sum]
-    · simp only [↓reduceIte, zero_mul]
+    · simp only [ite_true, zero_mul]
   exact ⟨hzero, hinv⟩
 
 /-- `OF3`: Exponential-moment tail bound via Donsker-Varadhan and `(OF4)` self-absorption. -/
@@ -193,11 +198,12 @@ theorem of3_exponential_moment_tail_bound {ι : Type*} (S : Finset ι) (p q N : 
   have hrew2 : 2 * (P245 * D / k + (P241 / k) * D_N) / lam =
       2 * P245 * D / (k * lam) + (2 * P241 / (k * lam)) * D_N := by
     field_simp [hlam.ne', hk.ne']
-    ring
   rw [hrew2] at hsub
   have hhalf : (2 * P241 / (k * lam)) * D_N ≤ (1 / 2 : ℝ) * D_N :=
     mul_le_mul_of_nonneg_right habs hdn_nn
-  linarith
+  have hmul2 : 4 * C2 * B / (k * lam) = 2 * (2 * C2 * B / (k * lam)) := by ring
+  have hmul2b : 4 * P245 * D / (k * lam) = 2 * (2 * P245 * D / (k * lam)) := by ring
+  linarith [hsub, hhalf, hmul2, hmul2b]
 
 /-- `T2.2d` / `OF1–3`: Combined dynamic overflow flip-invariance, deleted-edge flow balance,
 and exponential-moment tail absorption. -/
@@ -370,19 +376,23 @@ theorem br7_bijection_discrepancy_sandwich {n : ℕ} (σ : Fin n → Fin n)
       (∑ i : Fin n, |(f i - v (σ i)) - (g i - w (σ i))|) -
           (∑ i : Fin n, |f i - g i| - ∑ i : Fin n, |v i - w i|) =
         ∑ i : Fin n, (|(f i - v (σ i)) - (g i - w (σ i))| - |f i - g i| + |v (σ i) - w (σ i)|) := by
-    rw [← hreidx, Finset.sum_sub_distrib, Finset.sum_add_distrib]
-    have hcon :
-        ∑ i : Fin n, (|(f i - v (σ i)) - (g i - w (σ i))| - |f i - g i|) =
-          ∑ i : Fin n, |(f i - v (σ i)) - (g i - w (σ i))| - ∑ i : Fin n, |f i - g i| :=
-      Finset.sum_sub_distrib
-    rw [hcon]
+    rw [← hreidx]
+    have hsplit :
+        ∑ i : Fin n,
+            (|(f i - v (σ i)) - (g i - w (σ i))| - |f i - g i| + |v (σ i) - w (σ i)|) =
+          (∑ i : Fin n, |(f i - v (σ i)) - (g i - w (σ i))| - ∑ i : Fin n, |f i - g i|) +
+            ∑ i : Fin n, |v (σ i) - w (σ i)| := by
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    rw [hsplit]
     ring
   rw [hrew]
   refine ⟨Finset.sum_nonneg (fun i _ => (br7_pointwise_triangle_sandwich _ _ _ _
       (hf i) (hg i) (hv (σ i)) (hw (σ i))).1), ?_⟩
   rw [Finset.mul_sum]
-  exact Finset.sum_le_sum (fun i _ => (br7_pointwise_triangle_sandwich _ _ _ _
-    (hf i) (hg i) (hv (σ i)) (hw (σ i))).2)
+  refine Finset.sum_le_sum (fun i _ => ?_)
+  have hbnd := (br7_pointwise_triangle_sandwich _ _ _ _
+    (hf i) (hg i) (hv (σ i)) (hw (σ i))).2
+  linarith
 
 /-- `T2.2e` / `BR1–8`: Exact replica conditional variance identity (`BR3`), `(BR7)` discrepancy
 control, and arbitrary-tree necessary bound `(BR2)` `B + q0 ≤ C * (K / t + Δ_+)`. -/
@@ -393,22 +403,22 @@ theorem br1_br8_two_arm_conditional_variance_bound {α : Type*} [Fintype α] {n 
     (B q0 K t Δ J C_N : ℝ) (ht : 0 < t) (hCN : 0 < C_N)
     (hB : 0 ≤ B) (hq0 : 0 ≤ q0) (hK : 0 ≤ K)
     (hN2 : B + q0 ≤ C_N * (K / t + J))
-    (hBR7 : J ≤ posPart Δ + (1 / (4 * C_N)) * (B + q0) + C_N * (K / t)) :
+    (hBR7 : J ≤ R304L2.Basic.posPart Δ + (1 / (4 * C_N)) * (B + q0) + C_N * (K / t)) :
     (2 * ∑ i : Fin n, (finVar μ (f i) - finVar μ (v i)) =
       ∑ x : α, ∑ y : α, μ.prob x * μ.prob y *
         ((∑ i : Fin n, |f i x - f i y|) - ∑ i : Fin n, |v i x - v i y|)) ∧
-      (B + q0 ≤ (4 / 3) * C_N * (1 + C_N) * (K / t + posPart Δ)) := by
+      (B + q0 ≤ (4 / 3) * C_N * (1 + C_N) * (K / t + R304L2.Basic.posPart Δ)) := by
   have hbr3 := br3_exact_replica_variance_identity μ f v hf_bin hv_bin
-  have hsub : B + q0 ≤ C_N * (K / t + posPart Δ + C_N * (K / t)) + (1 / 4 : ℝ) * (B + q0) := by
+  set dp : ℝ := R304L2.Basic.posPart Δ
+  have hsub : B + q0 ≤ C_N * (K / t + dp + C_N * (K / t)) + (1 / 4 : ℝ) * (B + q0) := by
     have hmul : C_N * (1 / (4 * C_N) * (B + q0)) = (1 / 4 : ℝ) * (B + q0) := by
       field_simp [hCN.ne']
     nlinarith [hN2, hBR7, hmul]
-  have h34 : (3 / 4 : ℝ) * (B + q0) ≤ C_N * (1 + C_N) * (K / t + posPart Δ) := by
-    have hpos_d : 0 ≤ posPart Δ := le_max_left 0 Δ
-    have hkt_nn : 0 ≤ K / t := div_nonneg hK ht.le
+  have hpos_d : 0 ≤ dp := le_max_left 0 Δ
+  have hkt_nn : 0 ≤ K / t := div_nonneg hK ht.le
+  have h34 : (3 / 4 : ℝ) * (B + q0) ≤ C_N * (1 + C_N) * (K / t + dp) := by
     nlinarith [hsub, hCN, hpos_d, hkt_nn, hB, hq0]
-  refine ⟨hbr3, ?_⟩
-  linarith
+  exact ⟨hbr3, by linarith [h34]⟩
 
 /-! ## Section 4: Signed Deletion ODE, Drift Proxy & Counterexample (`§15C`, `HJ1–9`) -/
 
@@ -437,35 +447,35 @@ theorem hj1_psi_convex_and_slope_bounds (v v' H : ℝ) (hvv' : v ≤ v') (hvH : 
     intro z
     unfold hjPsi
     by_cases hz : z ≤ 0
-    · simp [hz]
-    · simp [hz]
+    · rw [eq_true hz]; simp only [ite_true, le_refl]
+    · rw [eq_false hz]; simp only [ite_false]
       linarith [hexp_ge_lin z]
   have hpsi_mono : hjPsi v ≤ hjPsi v' := by
     unfold hjPsi
     by_cases hv : v ≤ 0 <;> by_cases hv' : v' ≤ 0
-    · simp [hv, hv', hvv']
-    · simp [hv, hv']
+    · rw [eq_true hv, eq_true hv']; simp only [ite_true]; exact hvv'
+    · rw [eq_true hv, eq_false hv']; simp only [ite_true, ite_false]
       have h1 : 1 ≤ Real.exp v' := Real.one_le_exp (lt_of_not_ge hv').le
       linarith
     · exfalso; linarith
-    · simp [hv, hv']
-      exact Real.exp_le_exp.mpr hvv'
+    · rw [eq_false hv, eq_false hv']; simp only [ite_false]
+      linarith [Real.exp_le_exp.mpr hvv']
   have hphi_nn : 0 ≤ hjPhi v H := by
     unfold hjPhi
     by_cases hv : 0 < v
-    · simp [hv]
+    · rw [eq_true hv]; simp only [ite_true]
       linarith [hexp_ge_lin v]
-    · simp [hv, hvH]
+    · rw [eq_false hv]; simp only [ite_false, add_zero]; exact hvH
   have hexp_diff_nn : 0 ≤ Real.exp v - Real.exp (-H) := by
     have hle : -H ≤ v := by linarith
     linarith [Real.exp_le_exp.mpr hle]
   have hexp_diff_ub : Real.exp v - Real.exp (-H) ≤ hjPhi v H := by
     unfold hjPhi
     by_cases hv : 0 < v
-    · simp [hv]
+    · rw [eq_true hv]; simp only [ite_true]
       have h1 : 1 - H ≤ Real.exp (-H) := by linarith [hexp_ge_lin (-H)]
       linarith
-    · simp [hv]
+    · rw [eq_false hv]; simp only [ite_false, add_zero]
       have hv0 : v ≤ 0 := not_lt.mp hv
       have hexpv_le1 : Real.exp v ≤ 1 := Real.exp_le_one_iff.mpr hv0
       have hstep : Real.exp v * (1 - Real.exp (-(v + H))) ≤ (v + H) * Real.exp v := by
@@ -498,7 +508,8 @@ lemma log_convex_combo_ge (q u : ℝ) (hq0 : 0 < q) (hq1 : q ≤ 1) (hu : 0 < u)
     linarith
   have h1 : Real.log (u / z) ≤ u / z - 1 := Real.log_le_sub_one_of_pos (div_pos hu hz)
   have h2 : Real.log (1 / z) ≤ 1 / z - 1 := Real.log_le_sub_one_of_pos (div_pos one_pos hz)
-  rw [Real.log_div hu.ne' hz.ne', Real.log_div one_pos.ne' hz.ne', Real.log_one, zero_sub] at h1 h2
+  rw [Real.log_div hu.ne' hz.ne'] at h1
+  rw [Real.log_div one_pos.ne' hz.ne', Real.log_one, zero_sub] at h2
   have hcomb : q * (Real.log u - Real.log z) + (1 - q) * (-Real.log z) ≤
       q * (u / z - 1) + (1 - q) * (1 / z - 1) :=
     add_le_add (mul_le_mul_of_nonneg_left h1 hq0.le)
@@ -540,8 +551,8 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
   have hr_bnd : 0 ≤ hjSingletonR q h ∧ hjSingletonR q h ≤ 1 := by
     unfold hjSingletonR
     by_cases hh : 0 ≤ h
-    · simp [hh]
-    · simp [hh]
+    · rw [eq_true hh]; simp only [ite_true]; exact ⟨zero_le_one, le_rfl⟩
+    · rw [eq_false hh]; simp only [ite_false]
       have hden_pos : 0 < 1 - q + q * Real.exp (h / q) := by
         have h1q : 0 ≤ 1 - q := sub_nonneg.mpr hq1
         have hqu : 0 < q * Real.exp (h / q) := mul_pos hq0 (Real.exp_pos _)
@@ -556,8 +567,8 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
   have hf_bnd : |hjSingletonF q h| ≤ |h| := by
     unfold hjSingletonF
     by_cases hh : 0 ≤ h
-    · simp [hh]
-    · simp [hh]
+    · rw [eq_true hh]; simp only [ite_true, abs_zero]; exact abs_nonneg h
+    · rw [eq_false hh]; simp only [ite_false]
       have hneg : h < 0 := lt_of_not_ge hh
       have hlog_ge : h ≤ Real.log (1 - q + q * Real.exp (h / q)) := by
         have hcc := log_convex_combo_ge q (Real.exp (h / q)) hq0 hq1 (Real.exp_pos _)
@@ -591,7 +602,10 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
       have hr0 : 0 ≤ st.r_deriv i := (st.hr_bounds i).1
       have hneg_abs : -st.h_coeff i ≤ |st.h_coeff i| := neg_le_abs _
       nlinarith
-    linarith [st.hv_tangent e]
+    have htan : 0 ≤ st.v_edge e +
+        ∑ i : Fin m with e ∈ st.support i, st.r_deriv i * st.h_coeff i := by
+      simpa using st.hv_tangent e
+    linarith [htan, hH_le]
   have hsum_D :
       (∑ e : Fin n, ∑ i : Fin m with e ∈ st.support i, st.r_deriv i * |st.h_coeff i|) ≤
         (st.k : ℝ) * ∑ i : Fin m, |st.h_coeff i| := by
@@ -608,9 +622,9 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
           (if e ∈ st.support i then |st.h_coeff i| else 0) := by
       intro e
       by_cases he : e ∈ st.support i
-      · simp [he]
+      · rw [eq_true he]; simp only [ite_true]
         exact mul_le_of_le_one_left (abs_nonneg _) (st.hr_bounds i).2
-      · simp [he]
+      · rw [eq_false he]; simp only [ite_false, le_refl]
     have hsum_i :
         (∑ e : Fin n, if e ∈ st.support i then st.r_deriv i * |st.h_coeff i| else 0) ≤
           ∑ e : Fin n, if e ∈ st.support i then |st.h_coeff i| else 0 :=
@@ -620,7 +634,7 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
           ((st.support i).card : ℝ) * |st.h_coeff i| := by
       rw [← Finset.sum_filter]
       have hfil : Finset.univ.filter (fun e : Fin n => e ∈ st.support i) = st.support i := by
-        ext e; simp
+        ext e; simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       rw [hfil, Finset.sum_const, nsmul_eq_mul]
     have hcard_le : ((st.support i).card : ℝ) * |st.h_coeff i| ≤ (st.k : ℝ) * |st.h_coeff i| := by
       have hk_le : ((st.support i).card : ℝ) ≤ (st.k : ℝ) := by exact_mod_cast st.hcard i
@@ -654,7 +668,7 @@ theorem hj9_unselected_calibrated_counterexample_witness (q u : ℝ)
     rw [div_le_iff₀ (by linarith)]
     nlinarith [hu_le, hden]
   refine ⟨by norm_num, hr_le, ?_⟩
-  linarith
+  nlinarith [hr_le]
 
 /-- `HJ1–9`: Combined monotone deletion-ODE bounds, singleton solution `(HJ8)`, and explicit
 `(HJ9)` calibrated-unselected counterexample witness. -/
@@ -671,9 +685,12 @@ theorem hj1_hj9_signed_deletion_ode_and_counterexample {m n : ℕ} (st : Deletio
   have hq1 : q ≤ 1 := by linarith
   have h2 := fun h : ℝ => hj2_deletion_ode_bounds_and_singleton_solution st q h hq0 hq1
   have h9 := hj9_unselected_calibrated_counterexample_witness q u hq0 hq_half hu0 hu_le
+  have h9c : (1 / 9 : ℝ) ≤ (1 / 2 : ℝ) * (1 / 4 : ℝ) +
+      (1 / 2 : ℝ) * ((u / (1 - q + q * u)) * (-3 / 4 : ℝ)) := by
+    nlinarith [h9.2.2]
   refine ⟨⟨h1.2.2.1, h1.2.2.2.1, h1.2.2.2.2⟩,
     fun h => ⟨(h2 h).1.1, (h2 h).1.2, (h2 h).2.1⟩,
-    st.hr_bounds, st.hF_bound, h9.2.2⟩
+    st.hr_bounds, st.hF_bound, h9c⟩
 
 /-! ## Section 5: Static Heat Separation & Multi-Period Pulses (`§15D`, `ET`, `EO`, `T2.2f`) -/
 
@@ -707,8 +724,10 @@ theorem et3_exponential_endpoint_kl_identity {α : Type*} (S : Finset α)
     obtain ⟨z0, hz0⟩ := hnonempty
     have hterm_pos : 0 < N_t z0 * Real.exp (mu * G z0) :=
       mul_pos (hN_pos z0 hz0) (Real.exp_pos _)
-    have hle : N_t z0 * Real.exp (mu * G z0) ≤ Z :=
-      Finset.single_le_sum (fun z hz => mul_nonneg (hN_pos z hz).le (Real.exp_nonneg _)) hz0
+    have hle : N_t z0 * Real.exp (mu * G z0) ≤ Z := by
+      change N_t z0 * Real.exp (mu * G z0) ≤ ∑ z ∈ S, N_t z * Real.exp (mu * G z)
+      exact Finset.single_le_sum (f := fun z => N_t z * Real.exp (mu * G z))
+        (fun z hz => mul_nonneg (hN_pos z hz).le (Real.exp_nonneg _)) hz0
     linarith
   have hPG_nn : ∀ z ∈ S, 0 ≤ P_G z := fun z hz =>
     div_nonneg (mul_nonneg (hN_pos z hz).le (Real.exp_nonneg _)) hZ_pos.le
@@ -828,10 +847,19 @@ lemma harmonic_inv_le_expect {α : Type*} [Fintype α] (p u : α → ℝ)
             t ^ 2 * (p z * u z) - 2 * t * p z + p z / u z := by
         intro z
         have hsq : Real.sqrt (u z) ^ 2 = u z := Real.sq_sqrt (hu z).le
-        have hsq_pos : Real.sqrt (u z) ≠ 0 := (Real.sqrt_pos.mpr (hu z)).ne'
-        field_simp [hsq_pos]
-        rw [← hsq]
-        ring
+        have hinv_sq : (1 / Real.sqrt (u z)) ^ 2 = 1 / u z := by
+          rw [div_pow, one_pow, hsq]
+        have hcancel : Real.sqrt (u z) * (1 / Real.sqrt (u z)) = 1 := by
+          have hsq_pos : Real.sqrt (u z) ≠ 0 := (Real.sqrt_pos.mpr (hu z)).ne'
+          exact mul_one_div_cancel hsq_pos
+        calc
+          p z * (t * Real.sqrt (u z) - 1 / Real.sqrt (u z)) ^ 2
+              = p z * (t ^ 2 * Real.sqrt (u z) ^ 2 -
+                  2 * t * (Real.sqrt (u z) * (1 / Real.sqrt (u z))) +
+                  (1 / Real.sqrt (u z)) ^ 2) := by ring
+          _ = p z * (t ^ 2 * u z - 2 * t * 1 + 1 / u z) := by
+              rw [hsq, hcancel, hinv_sq]
+          _ = t ^ 2 * (p z * u z) - 2 * t * p z + p z / u z := by ring
       rw [Finset.sum_congr rfl (fun z _ => hterm z), Finset.sum_add_distrib,
         Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hp_sum, mul_one]
       ring
@@ -862,7 +890,7 @@ theorem et5_reversible_q_kernel_bound {α : Type*} [Fintype α]
     intro z
     have hnonempty : Nonempty α := by
       by_contra hmt
-      haveI : IsEmpty α := not_nonempty_iff.mp hmt
+      have : IsEmpty α := not_nonempty_iff.mp hmt
       rw [Finset.univ_eq_empty, Finset.sum_empty] at hq_sum
       linarith
     obtain ⟨y0⟩ := hnonempty
@@ -923,10 +951,13 @@ theorem eo1_pulse_score_and_witness (k s : ℝ) (v : ℝ) (in_pulse : Bool)
   cases in_pulse
   · simp only [Bool.false_eq_true, ite_false]
     refine ⟨by ring, ?_⟩
-    have hle : (2 * v - 1) * s ≤ s := by nlinarith [hs0, hv0, hv1]
+    have hle : (1 - v) * -s + v * s ≤ s := by nlinarith [hs0, hv0, hv1]
     exact le_trans hle (le_max_left s (k - s))
   · simp only [ite_true]
-    refine ⟨by ring, le_max_right s (k - s)⟩
+    have hrew : (1 - v) * (k - s) + v * (k - s) = k - s := by ring
+    refine ⟨hrew, ?_⟩
+    rw [hrew]
+    exact le_max_right s (k - s)
 
 /-- `T2.2f` / `ET1–2`, `EO1–4`: Static exponential endpoint KL identity, two-branch reduction,
 reversible `Q`-kernel bound, and pulse-mode separation. -/
@@ -990,14 +1021,12 @@ theorem nm_threshold_randomization_and_chord_bound
       by nlinarith [ht0.2, ht1.2, hp0.1, hp0.2]⟩
   have hrec : (1 - alpha) * |t_i - z_i| ≤ |(1 - alpha) * t_i + alpha * q_star - z_i| := by
     rcases hz with rfl | rfl <;> rcases hq_star with rfl | rfl
-    · rw [sub_zero, add_zero, sub_zero, abs_of_nonneg ht_bounds.1,
+    · rw [sub_zero, mul_zero, add_zero, sub_zero, abs_of_nonneg ht_bounds.1,
         abs_of_nonneg (mul_nonneg (sub_nonneg.mpr halpha1) ht_bounds.1)]
-    · rw [sub_zero, sub_zero, abs_of_nonneg ht_bounds.1,
-        abs_of_nonneg (add_nonneg (mul_nonneg (sub_nonneg.mpr halpha1) ht_bounds.1)
-          (mul_nonneg halpha0 zero_le_one))]
+    · rw [sub_zero, mul_one, sub_zero, abs_of_nonneg ht_bounds.1,
+        abs_of_nonneg (add_nonneg (mul_nonneg (sub_nonneg.mpr halpha1) ht_bounds.1) halpha0)]
       nlinarith
-    · have h1t : 0 ≤ 1 - t_i := sub_nonneg.mpr ht_bounds.2
-      have h1q : (1 - alpha) * t_i + alpha * 0 - 1 ≤ 0 := by nlinarith [ht_bounds.2, halpha1]
+    · have h1q : (1 - alpha) * t_i + alpha * 0 - 1 ≤ 0 := by nlinarith [ht_bounds.2, halpha1]
       rw [abs_of_nonpos (sub_nonpos.mpr ht_bounds.2), abs_of_nonpos h1q]
       nlinarith [halpha0, ht_bounds.1]
     · have hrew : (1 - alpha) * t_i + alpha * 1 - 1 = (1 - alpha) * (t_i - 1) := by ring
@@ -1065,25 +1094,31 @@ theorem mh_stratified_resampling_and_conflict_remainder {ι : Type*} (rows : Fin
   · rw [hfi, hzsi, hzpi]
     have hnn : b i * 0 + (1 - b i) * 0 - 1 = -1 := by ring
     rw [hnn]
-    norm_num [(hb i hi).1]
+    norm_num
+    exact (hb i hi).2
   · rw [hfi, hzsi, hzpi]
+    have h0 : (0 : ℝ) - 0 = 0 := by norm_num
     have hnn : b i * 0 + (1 - b i) * 1 - 0 = 1 - b i := by ring
-    rw [hnn, zero_sub, abs_zero, mul_zero, abs_of_nonneg (sub_nonneg.mpr (hb i hi).2)]
+    rw [hnn, h0, abs_zero, mul_zero, abs_of_nonneg (sub_nonneg.mpr (hb i hi).2)]
     linarith [(hb i hi).2]
   · rw [hfi, hzsi, hzpi]
+    have h0 : (0 : ℝ) - 1 = -1 := by norm_num
     have hnn : b i * 0 + (1 - b i) * 1 - 1 = -b i := by ring
-    rw [hnn, zero_sub, abs_neg, abs_one, mul_one, abs_neg, abs_of_nonneg (hb i hi).1]
+    rw [hnn, h0, abs_neg, abs_one, mul_one, abs_neg, abs_of_nonneg (hb i hi).1]
   · rw [hfi, hzsi, hzpi]
+    have h1 : (1 : ℝ) - 0 = 1 := by norm_num
     have hnn : b i * 1 + (1 - b i) * 0 - 0 = b i := by ring
-    rw [hnn, sub_zero, abs_one, mul_one, abs_of_nonneg (hb i hi).1]
+    rw [hnn, h1, abs_one, mul_one, abs_of_nonneg (hb i hi).1]
   · rw [hfi, hzsi, hzpi]
+    have h0 : (1 : ℝ) - 1 = 0 := by norm_num
     have hnn : b i * 1 + (1 - b i) * 0 - 1 = -(1 - b i) := by ring
-    rw [hnn, sub_self, abs_zero, mul_zero, abs_neg, abs_of_nonneg (sub_nonneg.mpr (hb i hi).2)]
+    rw [hnn, h0, abs_zero, mul_zero, abs_neg, abs_of_nonneg (sub_nonneg.mpr (hb i hi).2)]
     linarith [(hb i hi).2]
   · rw [hfi, hzsi, hzpi]
     have hnn : b i * 1 + (1 - b i) * 1 - 0 = 1 := by ring
     rw [hnn]
-    norm_num [(hb i hi).2]
+    norm_num
+    exact (hb i hi).2
   · rw [hfi, hzsi, hzpi]
     have hnn : b i * 1 + (1 - b i) * 1 - 1 = 0 := by ring
     rw [hnn]
@@ -1136,16 +1171,23 @@ theorem hx_rare_coefficient_and_event_bound
     intro hIR0
     rw [hIR0, sub_zero] at hI_XR_eq
     rw [hIR0, add_zero, hI_XR_eq] at hphi
-    have h1 : I_Y_given_R - r * I_X_given_R - gamma * (1 + rho) * I_X_given_R ≤ 0 := by
-      have hgam_nn : 0 ≤ gamma * I_X := mul_nonneg hgamma.le hI_X_nn
-      linarith
-    dsimp [lam]
-    linarith
+    have hexp_phi : gamma * (I_X - (1 + rho) * I_XR) =
+        gamma * I_X - gamma * (1 + rho) * I_XR := by ring
+    rw [hexp_phi] at hphi
+    have hgam_nn : 0 ≤ gamma * I_X := mul_nonneg hgamma.le hI_X_nn
+    have hlam_eq : lam * I_X_given_R = r * I_XR + gamma * (1 + rho) * I_XR := by
+      rw [hI_XR_eq]; dsimp [lam]; ring
+    linarith [hphi, hgam_nn, hlam_eq]
   have hhx6 : (gamma / lam) * I_X + ((gamma + r) / lam) * I_R ≤ I_XR := by
     rw [hI_XR_eq] at hphi
-    have hmul : gamma * I_X + (gamma + r) * I_R ≤ lam * I_XR := by
-      dsimp [lam]
-      linarith
+    have hmul : gamma * I_X + (gamma + r) * I_R ≤ I_XR * lam := by
+      have hexp_phi : r * (I_XR - I_R) = r * I_XR - r * I_R := by ring
+      have hexp_phi2 : gamma * (I_X + I_R - (1 + rho) * I_XR) =
+          gamma * I_X + gamma * I_R - gamma * (1 + rho) * I_XR := by ring
+      have hlam_eq : I_XR * lam = r * I_XR + gamma * (1 + rho) * I_XR := by
+        dsimp [lam]; ring
+      rw [hexp_phi, hexp_phi2] at hphi
+      linarith [hphi, hI_Y_nn, hlam_eq]
     have hdiv : (gamma * I_X + (gamma + r) * I_R) / lam ≤ I_XR :=
       (div_le_iff₀ hlam_pos).mpr hmul
     have hrew : (gamma * I_X + (gamma + r) * I_R) / lam =
@@ -1179,7 +1221,8 @@ theorem nm_mh_hx_masked_endpoint_transfer
     (by ring)
   have hterm1 : P_E * (2 * lam_hx + log_ratio) ≤ (zeta / 2) * P_E := by
     have hsum : 2 * lam_hx + log_ratio ≤ zeta / 2 := by linarith [hlam_bnd, hlog_bnd]
-    exact mul_le_mul_of_nonneg_left hsum hPE
+    have h1 := mul_le_mul_of_nonneg_left hsum hPE
+    linarith [h1]
   have hterm2 : sqrt_om * P_G ≤ xi * P_G := mul_le_mul_of_nonneg_right hsqrt_bnd hPG
   exact ⟨hnm.2.1, hnm.1, by linarith [hsplit, htail, hterm1, hterm2]⟩
 

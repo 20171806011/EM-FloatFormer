@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 R304-L2 Formalization Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: R304-L2 Formalization Contributors
+-/
 module
 
 public import R304L2.Basic
@@ -182,47 +187,94 @@ theorem e2_two_state_flag_achievability_mix (P u v : ℝ)
   have hsymm : ∀ x y : Bool,
       flagJointMass false r0 u v x y = flagJointMass false r0 u v y x ∧
       flagJointMass true r1 u v x y = flagJointMass true r1 u v y x := by
+    have hf01 : flagJointMass false r0 u v false true = r0 * (1 - v) := by
+      simp [flagJointMass]
+    have hf10 : flagJointMass false r0 u v true false = (1 - r0) * u := by
+      simp [flagJointMass]
+    have ht01 : flagJointMass true r1 u v false true = r1 * v := by
+      simp [flagJointMass]
+    have ht10 : flagJointMass true r1 u v true false = (1 - r1) * u := by
+      simp [flagJointMass]
     intro x y
-    cases x <;> cases y <;>
-      · simp only [flagJointMass, r0, r1]
-        constructor <;> · field_simp [hd0.ne', hd1.ne']; ring
+    cases x <;> cases y
+    · exact ⟨rfl, rfl⟩
+    · rw [hf01, hf10, ht01, ht10]
+      constructor
+      · dsimp [r0]; field_simp [hd0.ne']; all_goals ring
+      · dsimp [r1]; field_simp [hd1.ne']; all_goals ring
+    · rw [hf10, hf01, ht10, ht01]
+      constructor
+      · dsimp [r0]; field_simp [hd0.ne']; all_goals ring
+      · dsimp [r1]; field_simp [hd1.ne']; all_goals ring
+    · exact ⟨rfl, rfl⟩
   have hnorm0 : flagJointMass false r0 u v false false + flagJointMass false r0 u v false true +
       flagJointMass false r0 u v true false + flagJointMass false r0 u v true true = 1 := by
-    simp only [flagJointMass]
+    have hf00 : flagJointMass false r0 u v false false = (1 - r0) * (1 - u) := by
+      simp [flagJointMass]
+    have hf01 : flagJointMass false r0 u v false true = r0 * (1 - v) := by
+      simp [flagJointMass]
+    have hf10 : flagJointMass false r0 u v true false = (1 - r0) * u := by
+      simp [flagJointMass]
+    have hf11 : flagJointMass false r0 u v true true = r0 * v := by
+      simp [flagJointMass]
+    rw [hf00, hf01, hf10, hf11]
     ring
   have hnorm1 : flagJointMass true r1 u v false false + flagJointMass true r1 u v false true +
       flagJointMass true r1 u v true false + flagJointMass true r1 u v true true = 1 := by
-    simp only [flagJointMass]
+    have ht00 : flagJointMass true r1 u v false false = (1 - r1) * (1 - u) := by
+      simp [flagJointMass]
+    have ht01 : flagJointMass true r1 u v false true = r1 * v := by
+      simp [flagJointMass]
+    have ht10 : flagJointMass true r1 u v true false = (1 - r1) * u := by
+      simp [flagJointMass]
+    have ht11 : flagJointMass true r1 u v true true = r1 * (1 - v) := by
+      simp [flagJointMass]
+    rw [ht00, ht01, ht10, ht11]
     ring
   have hmarg : (1 - pS) *
         (flagJointMass false r0 u v true false + flagJointMass false r0 u v true true) +
       pS * (flagJointMass true r1 u v true false + flagJointMass true r1 u v true true) = P := by
+    have hf10 : flagJointMass false r0 u v true false = (1 - r0) * u := by
+      simp [flagJointMass]
+    have hf11 : flagJointMass false r0 u v true true = r0 * v := by
+      simp [flagJointMass]
+    have ht10 : flagJointMass true r1 u v true false = (1 - r1) * u := by
+      simp [flagJointMass]
+    have ht11 : flagJointMass true r1 u v true true = r1 * (1 - v) := by
+      simp [flagJointMass]
     have h0 : flagJointMass false r0 u v true false +
         flagJointMass false r0 u v true true = r0 := by
-      simp only [flagJointMass, r0]
+      rw [hf10, hf11]
+      dsimp [r0]
       field_simp [hd0.ne']
-      ring
+      all_goals ring
     have h1 : flagJointMass true r1 u v true false + flagJointMass true r1 u v true true = r1 := by
-      simp only [flagJointMass, r1]
+      rw [ht10, ht11]
+      dsimp [r1]
       field_simp [hd1.ne']
-      ring
+      all_goals ring
     rw [h0, h1, hmix]
   have hfull : (1 - pS) *
         (flagJointMass false r0 u v true false + flagJointMass false r0 u v true true) +
       pS * (flagJointMass true r1 u v false true + flagJointMass true r1 u v true false) =
       (1 - P) * u + P * v := by
+    have hf10 : flagJointMass false r0 u v true false = (1 - r0) * u := by
+      simp [flagJointMass]
+    have hf11 : flagJointMass false r0 u v true true = r0 * v := by
+      simp [flagJointMass]
+    have ht01 : flagJointMass true r1 u v false true = r1 * v := by
+      simp [flagJointMass]
+    have ht10 : flagJointMass true r1 u v true false = (1 - r1) * u := by
+      simp [flagJointMass]
     have h0 : flagJointMass false r0 u v true false + flagJointMass false r0 u v true true =
         (1 - r0) * u + r0 * v := by
-      simp only [flagJointMass, r0]
-      field_simp [hd0.ne']
-      ring
+      rw [hf10, hf11]
     have h1 : flagJointMass true r1 u v false true + flagJointMass true r1 u v true false =
         (1 - r1) * u + r1 * v := by
-      simp only [flagJointMass, r1]
-      field_simp [hd1.ne']
+      rw [ht01, ht10]
       ring
     rw [h0, h1]
-    have hm1 : (1 - pS) * (1 - r0) + pS * (1 - r1) = 1 - P := by linarith [hmix]
+    have hm1 : (1 - pS) * (1 - r0) + pS * (1 - r1) = 1 - P := by linarith only [hmix]
     calc
       (1 - pS) * ((1 - r0) * u + r0 * v) + pS * ((1 - r1) * u + r1 * v)
           = ((1 - pS) * (1 - r0) + pS * (1 - r1)) * u + ((1 - pS) * r0 + pS * r1) * v := by ring
@@ -231,18 +283,28 @@ theorem e2_two_state_flag_achievability_mix (P u v : ℝ)
         (flagJointMass false r0 u v true false + flagJointMass false r0 u v false true) +
       pS * (flagJointMass true r1 u v true false + flagJointMass true r1 u v false true) =
       2 * (1 - P) * u := by
+    have hf10 : flagJointMass false r0 u v true false = (1 - r0) * u := by
+      simp [flagJointMass]
+    have hf01 : flagJointMass false r0 u v false true = r0 * (1 - v) := by
+      simp [flagJointMass]
+    have ht10 : flagJointMass true r1 u v true false = (1 - r1) * u := by
+      simp [flagJointMass]
+    have ht01 : flagJointMass true r1 u v false true = r1 * v := by
+      simp [flagJointMass]
     have h0 : flagJointMass false r0 u v true false + flagJointMass false r0 u v false true =
         2 * (1 - r0) * u := by
-      simp only [flagJointMass, r0]
+      rw [hf10, hf01]
+      dsimp [r0]
       field_simp [hd0.ne']
-      ring
+      all_goals ring
     have h1 : flagJointMass true r1 u v true false + flagJointMass true r1 u v false true =
         2 * (1 - r1) * u := by
-      simp only [flagJointMass, r1]
+      rw [ht10, ht01]
+      dsimp [r1]
       field_simp [hd1.ne']
-      ring
+      all_goals ring
     rw [h0, h1]
-    have hm1 : (1 - pS) * (1 - r0) + pS * (1 - r1) = 1 - P := by linarith [hmix]
+    have hm1 : (1 - pS) * (1 - r0) + pS * (1 - r1) = 1 - P := by linarith only [hmix]
     calc
       (1 - pS) * (2 * (1 - r0) * u) + pS * (2 * (1 - r1) * u)
           = 2 * ((1 - pS) * (1 - r0) + pS * (1 - r1)) * u := by ring
@@ -265,8 +327,8 @@ theorem e3_pointwise_support_identity (X Y f I : Bool) (zeta : ℝ)
   cases X <;> cases Y <;> cases f <;> cases I <;>
     · simp only [b2r]
       constructor
-      · norm_num; ring
-      · norm_num; nlinarith
+      · norm_num; all_goals ring
+      · norm_num; all_goals nlinarith only [hzeta0, hzeta1]
 
 /-- Conditional cross-entropy term for the `(u, v)` clipped support channel. -/
 noncomputable def condCrossEntUV (D0 Dn S0 u v : ℝ) : ℝ :=
@@ -291,7 +353,7 @@ lemma e3_support_cross_ent_identity (D0 Dn S0 P Q u v : ℝ)
   have h1v : 0 < 1 - v := sub_pos.mpr hv1
   rw [Real.log_div h1u.ne' h1v.ne', Real.log_div h1u.ne' hu0.ne',
     Real.log_div h1v.ne' hv0.ne', hQ, ← hroot]
-  unfold binEnt binEntDeriv
+  unfold binEnt
   rw [Real.log_div h1P.ne' hP0.ne']
   ring
 
@@ -333,9 +395,10 @@ theorem e3_clipped_support_identity_and_bound (p : DualBankParams)
   set K' := (n * binCrossEnt D0U P - HU) + (n * binCrossEnt D0V P - HV) +
     (n * condCrossEntUV D0U DnU S0U u v - HU_given_V) +
     (n * condCrossEntUV D0V DnV S0V u v - HV_given_U)
-  have hP1 : P < 1 := by linarith
-  have hu1 : u < 1 := by linarith
-  have hv1 : v < 1 := by linarith
+  have hP1 : P < 1 := by linarith only [hP_half]
+  have hv_pos : 0 < v := lt_trans hu_pos huv
+  have hu1 : u < 1 := by linarith only [huv, hv_half]
+  have hv1 : v < 1 := by linarith only [hv_half]
   have h1u_pos : 0 < 1 - u := sub_pos.mpr hu1
   have h1v_pos : 0 < 1 - v := sub_pos.mpr hv1
   have h1P_pos : 0 < 1 - P := sub_pos.mpr hP1
@@ -344,9 +407,9 @@ theorem e3_clipped_support_identity_and_bound (p : DualBankParams)
     unfold binEntDeriv
     have hlt : (1 - v) / v < (1 - u) / u := by
       rw [div_lt_div_iff₀ hv_pos hu_pos]
-      nlinarith
+      nlinarith only [huv]
     have hlog := Real.log_lt_log (div_pos h1v_pos hv_pos) hlt
-    linarith
+    linarith only [hlog]
   have havg_ce : n * binCrossEnt D0U P + n * binCrossEnt D0V P +
       n * condCrossEntUV D0U DnU S0U u v + n * condCrossEntUV D0V DnV S0V u v =
       2 * n * (binCrossEnt D0 P + condCrossEntUV D0 Dn S0 u v) := by
@@ -356,8 +419,9 @@ theorem e3_clipped_support_identity_and_bound (p : DualBankParams)
   have hK'_eq : K' = 2 * n * (binCrossEnt D0 P + condCrossEntUV D0 Dn S0 u v - Real.log 2) -
       2 * (HUV - n * Real.log 2) := by
     dsimp [K']
-    have hsumH : HU + HV + HU_given_V + HV_given_U = 2 * HUV := by linarith
-    linarith [havg_ce]
+    have hsumH : HU + HV + HU_given_V + HV_given_U = 2 * HUV := by
+      linarith only [hchain1, hchain2]
+    linarith only [havg_ce, hsumH]
   have hid := e3_support_cross_ent_identity D0 Dn S0 P Q u v hP_pos hP1 hu_pos hu1 hv_pos hv1
     hQ_mix hroot
   dsimp only at hid
@@ -367,10 +431,14 @@ theorem e3_clipped_support_identity_and_bound (p : DualBankParams)
     apply Real.log_nonneg
     have hden_pos : 0 < P * (1 - v) := mul_pos hP_pos h1v_pos
     have hmul_eq :
-        ((1 - P) / P) * ((1 - u) / (1 - v)) = ((1 - P) * (1 - u)) / (P * (1 - v)) := by
-      ring
+        ((1 - P) / P) * ((1 - u) / (1 - v)) = ((1 - P) * (1 - u)) / (P * (1 - v)) :=
+      div_mul_div_comm (1 - P) P (1 - u) (1 - v)
     rw [hmul_eq, one_le_div hden_pos]
-    nlinarith
+    have h1 : P * (1 - v) ≤ (1 - P) * (1 - v) :=
+      mul_le_mul_of_nonneg_right (by linarith only [hP_half]) h1v_pos.le
+    have h2 : (1 - P) * (1 - v) ≤ (1 - P) * (1 - u) :=
+      mul_le_mul_of_nonneg_left (by linarith only [huv]) h1P_pos.le
+    exact le_trans h1 h2
   have hc2_nn : 0 ≤ binEntDeriv v := binEntDeriv_nonneg_of_le_half v hv_pos hv_half.le
   have hslack_le : binCrossEnt D0 P + condCrossEntUV D0 Dn S0 u v - Real.log 2 ≤
       delta_ell * (S0 - (1 - P) * u) := by
@@ -379,11 +447,15 @@ theorem e3_clipped_support_identity_and_bound (p : DualBankParams)
       mul_nonpos_of_nonneg_of_nonpos hc1_nn (sub_nonpos.mpr hD0_le)
     have h2 : binEntDeriv v * (Dn - Q) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos hc2_nn (sub_nonpos.mpr hDn_le)
-    linarith
+    linarith only [h1, h2]
   have hΔH_nn : 0 ≤ HUV - n * Real.log 2 := sub_nonneg.mpr hHUV
   have hK'_le : K' ≤ 2 * n * delta_ell * (S0 - (1 - P) * u) := by
     rw [hK'_eq]
-    nlinarith
+    have hmul_le :
+        2 * n * (binCrossEnt D0 P + condCrossEntUV D0 Dn S0 u v - Real.log 2) ≤
+          2 * n * (delta_ell * (S0 - (1 - P) * u)) :=
+      mul_le_mul_of_nonneg_left hslack_le (by positivity)
+    linarith only [hmul_le, hΔH_nn]
   have hK_unif : D0 - p.a ≤ eps → Dn - p.b ≤ eps →
       (n * binCrossEnt D0U p.a - HU) + (n * binCrossEnt D0V p.a - HV) +
       (n * binCrossEnt DnU p.b - HU_given_V) + (n * binCrossEnt DnV p.b - HV_given_U) ≤
@@ -400,13 +472,15 @@ theorem e3_clipped_support_identity_and_bound (p : DualBankParams)
     change _ ≤ 2 * n * (binEntDeriv p.a + binEntDeriv p.b) * max (D0 - p.a) (Dn - p.b) -
       2 * (HUV - n * Real.log 2) at hle
     rw [hid_Lam] at hle
-    nlinarith
+    have hmul_max : 2 * n * Lambda p * max (D0 - p.a) (Dn - p.b) ≤ 2 * n * Lambda p * eps :=
+      mul_le_mul_of_nonneg_left hmax_le (mul_nonneg (mul_nonneg (by norm_num) hn.le) hLam_nn)
+    linarith only [hle, hmul_max, hΔH_nn]
   have hE3_rhs : 2 * n * (D_dec - 2 * S0) ≤
       -2 * n * (2 * (1 - P) * u - D_dec) - 2 * K' / delta_ell := by
     have hdiv : 2 * K' / delta_ell ≤ 4 * n * (S0 - (1 - P) * u) := by
       rw [div_le_iff₀ hdelta_pos]
-      nlinarith
-    linarith
+      nlinarith only [hK'_le]
+    linarith only [hdiv]
   refine ⟨hdelta_pos, hK'_le, hK_unif, ⟨hNf, hE3_rhs⟩⟩
 
 /-- Scaled Donsker-Varadhan tilting inequality from `Basic.donsker_varadhan_finite`. -/
@@ -431,7 +505,7 @@ def varTiltT0 (P u z : ℝ) : ℝ :=
   P * z ^ 3 + (1 - P) * (1 - u + u * z ^ 2) ^ 3
 
 /-- Variational union factor `T2(P, z) = (1 - P)^2 + (2 * P - P^2) * z^(-3)`. -/
-def varTiltT2 (P z : ℝ) : ℝ :=
+noncomputable def varTiltT2 (P z : ℝ) : ℝ :=
   (1 - P) ^ 2 + (2 * P - P ^ 2) / z ^ 3
 
 /-- `E4` Variational tilting bounds via `donsker_varadhan_scaled`: derives the `T2` lower bound
@@ -493,12 +567,9 @@ theorem e4_variational_tilting_bounds (P u lam : ℝ)
   have hmgf_T2 : ∑ ij : Fin 2 × Fin 2, q2 ij * Real.exp (3 * lam * (-unionInd ij)) =
       varTiltT2 P z := by
     rw [Fintype.sum_prod_type, Fin.sum_univ_two, Fin.sum_univ_two]
-    have h01_ne : ¬((0 : Fin 2) = 0 ∧ (1 : Fin 2) = 0) := by decide
-    have h10_ne : ¬((1 : Fin 2) = 0 ∧ (0 : Fin 2) = 0) := by decide
-    have h11_ne : ¬((1 : Fin 2) = 0 ∧ (1 : Fin 2) = 0) := by decide
     have h10 : (1 : Fin 2) ≠ 0 := by decide
     dsimp only [q2, unionInd]
-    simp [h01_ne, h10_ne, h11_ne, h10, hz_neg3]
+    simp [h10, hz_neg3]
     unfold varTiltT2
     ring
   have hT2_pos : 0 < varTiltT2 P z := by
@@ -518,7 +589,10 @@ theorem e4_variational_tilting_bounds (P u lam : ℝ)
         ∑ ij : Fin 2 × Fin 2, p2 ij * unionInd ij := by
     have hsplit : (finiteKL Finset.univ p2 q2 + Real.log (varTiltT2 P z)) / (3 * lam) =
         Real.log (varTiltT2 P z) / (3 * lam) + finiteKL Finset.univ p2 q2 / (3 * lam) := by ring
-    linarith
+    have hneg_div :
+        -Real.log (varTiltT2 P z) / (3 * lam) = -(Real.log (varTiltT2 P z) / (3 * lam)) :=
+      neg_div _ _
+    linarith only [hdv2, hsplit, hneg_div]
   have hq4_pos : ∀ x, 0 < q4 x := by
     intro ⟨y, a, b, c⟩
     fin_cases y <;> fin_cases a <;> fin_cases b <;> fin_cases c <;> simp only [q4] <;> positivity
@@ -530,28 +604,10 @@ theorem e4_variational_tilting_bounds (P u lam : ℝ)
     have h01 : (0 : Fin 2) ≠ 1 := by decide
     dsimp only [q4, score4]
     simp [h10, h01]
-    have he0 : Real.exp (lam * (2 * (0 + 0 + 0))) = 1 := by
-      have hz0 : lam * (2 * ((0 : ℝ) + 0 + 0)) = 0 := by ring
-      rw [hz0, Real.exp_zero]
-    have he2 : Real.exp (lam * (2 * (0 + 0 + 1))) = z ^ 2 := by
-      have harg : lam * (2 * ((0 : ℝ) + 0 + 1)) = 2 * lam := by ring
-      rw [harg, hz2_eq]
-    have he2b : Real.exp (lam * (2 * (0 + 1 + 0))) = z ^ 2 := by
-      have harg : lam * (2 * ((0 : ℝ) + 1 + 0)) = 2 * lam := by ring
-      rw [harg, hz2_eq]
-    have he2c : Real.exp (lam * (2 * (1 + 0 + 0))) = z ^ 2 := by
-      have harg : lam * (2 * ((1 : ℝ) + 0 + 0)) = 2 * lam := by ring
-      rw [harg, hz2_eq]
-    have he4a : Real.exp (lam * (2 * (0 + 1 + 1))) = z ^ 4 := by
-      have harg : lam * (2 * ((0 : ℝ) + 1 + 1)) = 2 * lam + 2 * lam := by ring
-      rw [harg, Real.exp_add, hz2_eq]
-      ring
-    have he4b : Real.exp (lam * (2 * (1 + 0 + 1))) = z ^ 4 := by
-      have harg : lam * (2 * ((1 : ℝ) + 0 + 1)) = 2 * lam + 2 * lam := by ring
-      rw [harg, Real.exp_add, hz2_eq]
-      ring
-    have he4c : Real.exp (lam * (2 * (1 + 1 + 0))) = z ^ 4 := by
-      have harg : lam * (2 * ((1 : ℝ) + 1 + 0)) = 2 * lam + 2 * lam := by ring
+    have he2 : Real.exp (lam * 2) = z ^ 2 := by
+      rw [mul_comm, hz2_eq]
+    have he4 : Real.exp (lam * (2 * (1 + 1))) = z ^ 4 := by
+      have harg : lam * (2 * ((1 : ℝ) + 1)) = 2 * lam + 2 * lam := by ring
       rw [harg, Real.exp_add, hz2_eq]
       ring
     have he6 : Real.exp (lam * (2 * (1 + 1 + 1))) = z ^ 6 := by
@@ -560,7 +616,7 @@ theorem e4_variational_tilting_bounds (P u lam : ℝ)
       ring
     have he3 : Real.exp (lam * 3) = z ^ 3 := by
       rw [mul_comm, hz3_eq]
-    rw [he0, he2, he2b, he2c, he4a, he4b, he4c, he6, he3]
+    rw [he2, he4, he6, he3]
     unfold varTiltT0
     ring
   have hT0_pos : 0 < varTiltT0 P u z := by
@@ -572,7 +628,8 @@ theorem e4_variational_tilting_bounds (P u lam : ℝ)
   rw [hmgf_T0] at hdv4
   have hT0_bound : ∑ x : Fin 2 × Fin 2 × Fin 2 × Fin 2, p4 x * score4 x ≤
       (Real.log (varTiltT0 P u z) + finiteKL Finset.univ p4 q4) / lam := by
-    linarith
+    rw [add_comm (Real.log (varTiltT0 P u z))]
+    exact hdv4
   exact ⟨hT2_bound, hT0_bound⟩
 
 /-- `E4` Unconditional numeric verification & finite converse kernel:
@@ -602,15 +659,21 @@ theorem e4_one_read_finite_converse_kernel (P u D1 E1_star K' n p_out delta_ell 
   set P_hi : ℝ := 17242 / 100000
   set P_lo : ℝ := 17240 / 100000
   set u_hi : ℝ := 6239 / 100000
+  have hP_pos : 0 < P := by dsimp [P_lo] at hP_lo; linarith only [hP_lo]
+  have hP_lt1 : P < 1 := by dsimp [P_hi] at hP_hi; linarith only [hP_hi]
+  have hu_lt1 : u < 1 := by dsimp [u_hi] at hu_hi; linarith only [hu_hi]
+  have h1u_pos : 0 < 1 - u := by linarith only [hu_lt1]
+  have h1P_pos : 0 < 1 - P := by linarith only [hP_lt1]
   have hz_gt1 : 1 < z := by dsimp [z]; norm_num
   have hlam_pos : 0 < lam := Real.log_pos hz_gt1
-  have hlam_le : lam ≤ z - 1 := Real.log_le_sub_one_of_pos (by linarith)
+  have hlam_le : lam ≤ z - 1 := Real.log_le_sub_one_of_pos (by linarith only [hz_gt1])
   have hbase_le : 1 - u + u * z ^ 2 ≤ 1 - u_hi + u_hi * z ^ 2 := by
     have hz2 : 0 ≤ z ^ 2 - 1 := by dsimp [z]; norm_num
-    nlinarith
+    nlinarith only [hu_hi, hz2]
   have hbase_pos : 0 ≤ 1 - u + u * z ^ 2 := by
     have hz2 : 0 ≤ z ^ 2 := by dsimp [z]; norm_num
-    nlinarith
+    have huz : 0 ≤ u * z ^ 2 := mul_nonneg hu_lo hz2
+    linarith only [h1u_pos, huz]
   have hbase_le_z : 1 - u_hi + u_hi * z ^ 2 ≤ z := by
     dsimp [u_hi, z]
     norm_num
@@ -623,14 +686,13 @@ theorem e4_one_read_finite_converse_kernel (P u D1 E1_star K' n p_out delta_ell 
     unfold varTiltT0
     have hstep1 : P * z ^ 3 + (1 - P) * (1 - u + u * z ^ 2) ^ 3 ≤
         P * z ^ 3 + (1 - P) * (1 - u_hi + u_hi * z ^ 2) ^ 3 := by
-      have h1P : 0 ≤ 1 - P := by linarith
-      nlinarith
+      nlinarith only [h1P_pos, hcub_u]
     have hstep2 : P * z ^ 3 + (1 - P) * (1 - u_hi + u_hi * z ^ 2) ^ 3 ≤
         P_hi * z ^ 3 + (1 - P_hi) * (1 - u_hi + u_hi * z ^ 2) ^ 3 := by
       have hgap : (1 - u_hi + u_hi * z ^ 2) ^ 3 ≤ z ^ 3 :=
         pow_le_pow_left₀ (by dsimp [u_hi, z]; norm_num) hbase_le_z 3
-      nlinarith
-    linarith
+      nlinarith only [hP_hi, hgap]
+    linarith only [hstep1, hstep2]
   have hz3_pos : 0 < z ^ 3 := by dsimp [z]; norm_num
   have hT2_le : T2 ≤ varTiltT2 P_lo z := by
     dsimp [T2]
@@ -645,24 +707,27 @@ theorem e4_one_read_finite_converse_kernel (P u D1 E1_star K' n p_out delta_ell 
       ring
     rw [hidP, hidPlo]
     have h1z3 : 0 ≤ 1 - 1 / z ^ 3 := by dsimp [z]; norm_num
-    have hsq : (1 - P) ^ 2 ≤ (1 - P_lo) ^ 2 := by nlinarith
-    nlinarith
+    have h1Plo_nn : 0 ≤ 1 - P_lo := by dsimp [P_lo]; norm_num
+    have hsq : (1 - P) ^ 2 ≤ (1 - P_lo) ^ 2 := by
+      nlinarith only [hP_lo, h1P_pos, h1Plo_nn]
+    have hmul : (1 - 1 / z ^ 3) * (1 - P) ^ 2 ≤ (1 - 1 / z ^ 3) * (1 - P_lo) ^ 2 :=
+      mul_le_mul_of_nonneg_left hsq h1z3
+    linarith only [hmul]
   have hT0_pos : 0 < T0 := by
     dsimp [T0]
     unfold varTiltT0
-    have h1P : 0 < 1 - P := by linarith
-    have h1_pos : 0 < P * z ^ 3 := mul_pos (by linarith) hz3_pos
+    have h1_pos : 0 < P * z ^ 3 := mul_pos hP_pos hz3_pos
     have h2_nn : 0 ≤ (1 - P) * (1 - u + u * z ^ 2) ^ 3 :=
-      mul_nonneg h1P.le (pow_nonneg hbase_pos 3)
-    linarith
+      mul_nonneg h1P_pos.le (pow_nonneg hbase_pos 3)
+    linarith only [h1_pos, h2_nn]
   have hT2_pos : 0 < T2 := by
     dsimp [T2]
     unfold varTiltT2
     have h1 : 0 ≤ (1 - P) ^ 2 := sq_nonneg _
     have h2 : 0 < (2 * P - P ^ 2) / z ^ 3 := by
       apply div_pos _ hz3_pos
-      nlinarith
-    linarith
+      nlinarith only [hP_pos, hP_lt1]
+    linarith only [h1, h2]
   have hnum_lt : varTiltT0 P_hi u_hi z * varTiltT2 P_lo z < (999 : ℝ) / 1000 := by
     unfold varTiltT0 varTiltT2
     dsimp [P_hi, P_lo, u_hi, z]
@@ -677,21 +742,20 @@ theorem e4_one_read_finite_converse_kernel (P u D1 E1_star K' n p_out delta_ell 
   have hlog_le : Real.log (T0 * T2) ≤ T0 * T2 - 1 :=
     Real.log_le_sub_one_of_pos (mul_pos hT0_pos hT2_pos)
   have hneg_log_gt : 3 * lam / 200 < -Real.log (T0 * T2) := by
-    have h1 : 3 * lam ≤ 3 * (z - 1) := by linarith
-    linarith
+    have h1 : 3 * lam / 200 ≤ 3 * (z - 1) / 200 := by linarith only [hlam_le]
+    linarith only [hnum_margin, hprod_le, hlog_le, h1]
   have hrate_gt : (1 : ℝ) / 200 < -Real.log (T0 * T2) / (3 * lam) := by
-    rw [lt_div_iff₀ (by linarith)]
-    linarith
+    rw [lt_div_iff₀ (by linarith only [hlam_pos])]
+    linarith only [hneg_log_gt]
   have hD1_final : E1_star + (2 / delta_ell - 1 / lam) * (K' / (2 * n)) + p_out / 200 ≤ D1 := by
     have hp_mul : p_out / 200 ≤ p_out * (-Real.log (T0 * T2) / (3 * lam)) := by
       have hsub : 0 ≤ -Real.log (T0 * T2) / (3 * lam) - 1 / 200 := sub_nonneg.mpr hrate_gt.le
-      nlinarith
+      nlinarith only [hp_out_nn, hsub]
     have hrew : (2 / delta_ell - 1 / lam) * (K' / (2 * n)) =
         K' / (n * delta_ell) - K' / (2 * n * lam) := by
       field_simp [hdelta_pos.ne', hlam_pos.ne', hn_pos.ne']
-      ring
     rw [hrew]
-    linarith [hD1_var, hp_mul]
+    linarith only [hD1_var, hp_mul]
   exact ⟨hprod_lt, hrate_gt, hD1_final⟩
 
 /-! ## Section 2: Single-Coordinate Calibration, Rigidity & Quantitative Stability (`S0`-`S8`) -/
@@ -701,7 +765,7 @@ def M_val (p : DualBankParams) : ℝ :=
   1 - p.b
 
 /-- `H = M / 2 = (1 - b) / 2`. -/
-def H_val (p : DualBankParams) : ℝ :=
+noncomputable def H_val (p : DualBankParams) : ℝ :=
   M_val p / 2
 
 /-- `U0 = M * (θ - a / 2)`. -/
@@ -738,7 +802,7 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       let P_plus := 1 - theta p
       let P_minus := theta p
       let beta_plus := M * (1 - p.a) / 2 - p.b * theta p
-      let beta_minus := U0_val p
+      let beta_minus := U0_val p;
       -d0 ≤ -c_b p * e' +
         ((M * e' - beta_plus) * s_plus +
           M * Real.sqrt (R * e' * (P_plus - e') * s_plus * (1 - s_plus))) +
@@ -999,7 +1063,7 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       let P_plus := 1 - theta p
       let P_minus := theta p
       let beta_plus := M * (1 - p.a) / 2 - p.b * theta p
-      let beta_minus := U0_val p
+      let beta_minus := U0_val p;
       -d0 ≤ -c_b p * e' +
         ((M * e' - beta_plus) * s_plus +
           M * Real.sqrt (R * e' * (P_plus - e') * s_plus * (1 - s_plus))) +
@@ -1301,10 +1365,15 @@ theorem u11_concavity_switch_bound (eta S : ℝ)
     have hderiv_nn : 0 ≤ binEntDeriv p := by linarith
     have hmul_1 : (L / 2) * (eta * (3 / 4)) ≤ binEntDeriv p * (p - eta) := by
       rw [h_p_eta]
-      have ha : 0 ≤ L / 2 := by linarith
-      have hb : 0 ≤ eta * (3 / 4) := by linarith
-      nlinarith
-    linarith
+      have h_bin_ge : L / 2 ≤ binEntDeriv p := le_trans hlog_L hlog_ge
+      have h_eta_12e : eta * (3 / 4) ≤ eta * (1 - 2 * eta) :=
+        mul_le_mul_of_nonneg_left h12e_ge heta_pos.le
+      exact mul_le_mul h_bin_ge h_eta_12e (by positivity) (by linarith only [hderiv_nn])
+    have h_38 : eta * L / 4 ≤ (L / 2) * (eta * (3 / 4)) := by
+      have h_eq : (L / 2) * (eta * (3 / 4)) - eta * L / 4 = eta * L / 8 := by ring
+      have h_nn : 0 ≤ eta * L / 8 := by positivity
+      linarith only [h_eq, h_nn]
+    linarith only [hdiff_ge, hmul_1, h_38]
   rw [le_div_iff₀ hL_pos]
   rcases le_total S eta with hSe | heS
   · have hmin : min S eta = S := min_eq_left hSe
@@ -1349,13 +1418,23 @@ theorem u11_concavity_switch_bound (eta S : ℝ)
                 binEntDeriv x * ((1 - t) * (eta - x) + t * (y - x)) := by ring
           _ = (1 - t) * binEnt eta + t * binEnt y := by rw [h_cancel, mul_zero, add_zero]
       have h_bin : (1 - t) * binEnt eta + t * binEnt y ≤ binEnt x := by
-        have h1 : binEnt eta + binEntDeriv x * (eta - x) ≤ binEnt x := by linarith
-        have h2 : binEnt y + binEntDeriv x * (y - x) ≤ binEnt x := by linarith
-        have hcomb : (1 - t) * (binEnt eta + binEntDeriv x * (eta - x)) +
-            t * (binEnt y + binEntDeriv x * (y - x)) ≤
-            (1 - t) * binEnt x + t * binEnt x := by
-          nlinarith
-        linarith
+        have h1 : binEnt eta ≤ binEnt x + binEntDeriv x * (eta - x) := by
+          linarith only [hid1, haff1, hkl_1]
+        have h2 : binEnt y ≤ binEnt x + binEntDeriv x * (y - x) := by
+          linarith only [hid2, haff2, hkl_2]
+        have hcomb : (1 - t) * binEnt eta + t * binEnt y ≤
+            (1 - t) * (binEnt x + binEntDeriv x * (eta - x)) +
+              t * (binEnt x + binEntDeriv x * (y - x)) := by
+          nlinarith only [ht0, ht1, h1, h2]
+        have h_rhs : (1 - t) * (binEnt x + binEntDeriv x * (eta - x)) +
+            t * (binEnt x + binEntDeriv x * (y - x)) = binEnt x := by
+          have h_cancel : (1 - t) * (eta - x) + t * (y - x) = 0 := by linarith only [hx_eq]
+          calc
+            (1 - t) * (binEnt x + binEntDeriv x * (eta - x)) +
+                t * (binEnt x + binEntDeriv x * (y - x))
+                = binEnt x + binEntDeriv x * ((1 - t) * (eta - x) + t * (y - x)) := by ring
+            _ = binEnt x := by rw [h_cancel, mul_zero, add_zero]
+        linarith only [hcomb, h_rhs]
       linarith
     have hmul_S : S * L / 4 ≤ (S / eta) * (eta * L / 4) := by
       have hid : (S / eta) * (eta * L / 4) = S * L / 4 := by

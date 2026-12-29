@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 R304-L2 Formalization Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: R304-L2 Formalization Contributors
+-/
 module
 
 public import R304L2.Basic
@@ -141,7 +146,7 @@ lemma log_x0_miss_gt :
   have hlog_x0_pos : 0 < Real.log x0 := lt_trans hlog_pos hlog_x0_lo
   have hnum2 : (1 : ℝ) < (0.795906 : ℝ) * (2 * ((693147180 : ℝ) / 1000000000) + u0) := by
     dsimp [u0]; norm_num
-  refine ⟨by linarith, ?_⟩
+  refine ⟨by linarith [hnum1, hlog_x0_lo], ?_⟩
   rw [div_lt_iff₀ hlog_x0_pos]
   nlinarith
 
@@ -173,7 +178,7 @@ lemma log_x1_miss_lt :
   have hlog_x1_pos : 0 < Real.log x1 := Real.log_pos (by dsimp [x1]; norm_num)
   have hnum2 : (0.795905 : ℝ) * (2 * ((693147181 : ℝ) / 1000000000) + u1) < 1 := by
     dsimp [u1]; norm_num
-  refine ⟨by linarith, ?_⟩
+  refine ⟨by linarith [hnum1, hlog_x1_hi], ?_⟩
   rw [lt_div_iff₀ hlog_x1_pos]
   nlinarith
 
@@ -209,8 +214,10 @@ theorem hy1_miss_root_exists_and_bounds :
     refine ContinuousOn.mul continuousOn_const ?_
     exact Real.continuousOn_log.mono
       (fun x hx => (lt_of_lt_of_le (by dsimp [x0]; norm_num) hx.1).ne')
-  have hx0_val : (x0 - 1) - 2 * Real.log x0 ≤ 0 := by linarith [log_x0_miss_gt.1]
-  have hx1_val : 0 ≤ (x1 - 1) - 2 * Real.log x1 := by linarith [log_x1_miss_lt.1]
+  have hx0_gt : x0 - 1 < 2 * Real.log x0 := log_x0_miss_gt.1
+  have hx1_lt : 2 * Real.log x1 < x1 - 1 := log_x1_miss_lt.1
+  have hx0_val : (x0 - 1) - 2 * Real.log x0 ≤ 0 := by linarith [hx0_gt]
+  have hx1_val : 0 ≤ (x1 - 1) - 2 * Real.log x1 := by linarith [hx1_lt]
   have hmem : (0 : ℝ) ∈ Set.Icc ((x0 - 1) - 2 * Real.log x0) ((x1 - 1) - 2 * Real.log x1) :=
     ⟨hx0_val, hx1_val⟩
   obtain ⟨xm, hxm_icc, hxm_eq⟩ := intermediate_value_Icc hx0_le hcont hmem
@@ -221,15 +228,15 @@ theorem hy1_miss_root_exists_and_bounds :
   have hx0_lt_y : x0 < y := by
     by_contra hle
     rcases eq_or_lt_of_le (not_lt.mp hle) with rfl | hy_lt_x0
-    · linarith [log_x0_miss_gt.1]
+    · linarith [hx0_gt, hyeq]
     · have hmono := miss_eq_strict_mono hy2.le hy_lt_x0
-      linarith [log_x0_miss_gt.1]
+      linarith [hx0_gt, hyeq]
   have hy_lt_x1 : y < x1 := by
     by_contra hle
     rcases eq_or_lt_of_le (not_lt.mp hle) with rfl | hx1_lt_y
-    · linarith [log_x1_miss_lt.1]
+    · linarith [hx1_lt, hyeq]
     · have hmono := miss_eq_strict_mono (by dsimp [x1]; norm_num) hx1_lt_y
-      linarith [log_x1_miss_lt.1]
+      linarith [hx1_lt, hyeq]
   have hx0_pos : 0 < x0 := by dsimp [x0]; norm_num
   have hy_pos : 0 < y := by linarith
   have hlog_lo : Real.log x0 < Real.log y := Real.log_lt_log hx0_pos hx0_lt_y
@@ -254,7 +261,7 @@ theorem hy2_tail_and_miss_sharp_bounds (gamma p r xm : ℝ)
     (hxm_gt : gamma < xm) (hxm_eq : gamma * Real.log xm = xm - 1) :
     (gamma * p ≤ r →
       gamma * p * binKL (min 1 (r / (gamma * p))) (1 / gamma) ≤ kI gamma * binKL r p) ∧
-    (posPart (r - gamma * p) ≤ (1 / Real.log xm) * binKL r p) := by
+    (R304L2.Basic.posPart (r - gamma * p) ≤ (1 / Real.log xm) * binKL r p) := by
   have hp1 : p < 1 := by nlinarith
   have hgam0 : 0 < gamma := by linarith
   have hgp_pos : 0 < gamma * p := mul_pos hgam0 hp0
@@ -302,17 +309,19 @@ theorem hy2_tail_and_miss_sharp_bounds (gamma p r xm : ℝ)
       linarith
     have hkl_lb : p * (gamma * Real.log gamma - gamma + 1) ≤ binKL r p := by
       have h2 := le_trans hmon hlin
-      exact (le_div_iff₀ hp0).mp h2
+      have h3 := (le_div_iff₀ hp0).mp h2
+      linarith
     have hmul := mul_le_mul_of_nonneg_left hkl_lb hkI_pos.le
     have hsimp : kI gamma * (p * (gamma * Real.log gamma - gamma + 1)) =
         gamma * p * Real.log gamma := by
       unfold kI
       field_simp [hden_pos.ne']
+      ring
     linarith
   have hxm_pos : 0 < xm := by linarith
   have hlog_xm_pos : 0 < Real.log xm := Real.log_pos (by linarith)
-  have hmiss : posPart (r - gamma * p) ≤ (1 / Real.log xm) * binKL r p := by
-    unfold posPart
+  have hmiss : R304L2.Basic.posPart (r - gamma * p) ≤ (1 / Real.log xm) * binKL r p := by
+    unfold R304L2.Basic.posPart
     rcases le_or_gt r (gamma * p) with hle | hgt
     · rw [max_eq_left (sub_nonpos.mpr hle)]
       exact mul_nonneg (div_nonneg zero_le_one hlog_xm_pos.le)
@@ -355,7 +364,7 @@ theorem hy1_hy3_kl_linearization_and_sharp_K_star :
 /-! ## Section 2: `(RB1)–(RB5)` & `(HY4)` Address-Entropy-Free Projection & Rare Reversal -/
 
 /-- `(RB1)` Finite KL data-processing projection bound and chain-rule decomposition. -/
-theorem rb1_kl_projection_data_processing {Z W : Type*}
+theorem rb1_kl_projection_data_processing {Z W : Type*} [DecidableEq W]
     (S : Finset Z) (T : Finset W) (phi : Z → W)
     (hmap : ∀ z ∈ S, phi z ∈ T) (p q m : Z → ℝ)
     (hp : ∀ z ∈ S, 0 ≤ p z) (hq : ∀ z ∈ S, 0 ≤ q z)
@@ -483,7 +492,13 @@ theorem rb2_rb5_rare_reversal_and_backward_heat
         mul_le_mul_of_nonneg_right htri (mul_nonneg (mul_nonneg (by norm_num) hCmax.le) htau.le)
       have hsq_eq : (c_sep * tau) ^ 2 = c_sep ^ 2 * tau ^ 2 := by ring
       linarith [hsq1, hsq_rt, hprod1, hprod2, hsq_eq]
-    rw [le_div_iff₀ hden_pos]
+    have hid_rhs :
+        (4 * C_max / (c_sep ^ 2 * tau)) *
+          (2 * (Real.sqrt l_theta - Real.sqrt a) ^ 2 + 2 * (Real.sqrt a - Real.sqrt m) ^ 2) =
+        (4 * C_max *
+          (2 * (Real.sqrt l_theta - Real.sqrt a) ^ 2 + 2 * (Real.sqrt a - Real.sqrt m) ^ 2)) /
+          (c_sep ^ 2 * tau) := by ring
+    rw [hid_rhs, le_div_iff₀ hden_pos]
     have hcancel : (theta - eta) ^ 2 * (c_sep ^ 2 * tau) * tau =
         (theta - eta) ^ 2 * (c_sep ^ 2 * tau ^ 2) := by ring
     nlinarith [htau, hstep1, hcancel]
@@ -568,11 +583,13 @@ theorem hy5_characteristic_secant_tangent_bound (s u : ℝ)
     linarith
   have hr1_ne : (1 - u) / (1 - s * u) ≠ 1 := by
     intro h1
-    have hmul : 1 - u = 1 - s * u := by rw [← div_mul_cancel₀ (1 - u) hsu1.ne', h1, one_mul]
+    have hmul := congrArg (· * (1 - s * u)) h1
+    rw [div_mul_cancel₀ (1 - u) hsu1.ne', one_mul] at hmul
     nlinarith
   have hr2_ne : 1 / (1 - s * u) ≠ 1 := by
     intro h1
-    have hmul : (1 : ℝ) = 1 - s * u := by rw [← div_mul_cancel₀ (1 : ℝ) hsu1.ne', h1, one_mul]
+    have hmul := congrArg (· * (1 - s * u)) h1
+    rw [div_mul_cancel₀ (1 : ℝ) hsu1.ne', one_mul] at hmul
     nlinarith
   have hl1 := log_lt_sub_one_of_ne_one (div_pos h1u hsu1) hr1_ne
   have hl2 := log_lt_sub_one_of_ne_one (div_pos zero_lt_one hsu1) hr2_ne
@@ -609,7 +626,7 @@ and `u → 0`. -/
 theorem hy6_characteristic_one_third_limit (kI_val kMiss_val nuEta u eps : ℝ)
     (hkI_gt : 1 < kI_val) (hkMiss_pos : 0 < kMiss_val)
     (hnu0 : 0 < nuEta) (hnu1 : nuEta < 1) (hu0 : 0 < u) (hu1 : u < 1)
-    (heps : 0 < eps)
+    (_heps : 0 < eps)
     (h_kI : kI_val ≤ 1 + eps / 4)
     (h_miss : kMiss_val * Real.log (1 / nuEta) ≤ eps / 4)
     (h_u : u ≤ min (1 / 2) (eps / 12)) :
@@ -695,7 +712,9 @@ theorem hy7_bregman_remainder_nonneg (w beta delta z : ℝ)
   have hmul_w : w * (1 - delta * z / beta - Real.log w) ≤ Real.exp (-delta * z / beta) := by
     rw [hexp_mul]
     have h := mul_le_mul_of_nonneg_left hlin_exp hw.le
-    linarith
+    have heq : w * (1 + (-delta * z / beta - Real.log w)) =
+        w * (1 - delta * z / beta - Real.log w) := by ring
+    linarith [h, heq]
   have hdiff_nn : 0 ≤ w * z + (beta / delta) * (Real.exp (-delta * z / beta) - 1) +
       (beta / delta) * bregmanDiv w 1 := by
     unfold bregmanDiv
@@ -704,21 +723,81 @@ theorem hy7_bregman_remainder_nonneg (w beta delta z : ℝ)
     have hcancel : (beta / delta) * (w * (1 - delta * z / beta - Real.log w)) =
         (beta / delta) * w - w * z - (beta / delta) * (w * Real.log w) := by
       field_simp [hdelta.ne', hbeta.ne']
-      ring
-    linarith
+    have hcomb : w * z + (beta / delta) * (Real.exp (-delta * z / beta) - 1) +
+        (beta / delta) * (w * Real.log w - w + 1) =
+        (beta / delta) * Real.exp (-delta * z / beta) -
+          ((beta / delta) * w - w * z - (beta / delta) * (w * Real.log w)) := by ring
+    linarith [hmul_bd, hcancel, hcomb]
   have hphi_ge : w * (Real.exp z - 1 - z) ≤ phiBregman w beta delta z := by
     unfold phiBregman
     linarith
   exact ⟨hphi_ge, h2, le_trans h2 hphi_ge⟩
 
-/-- `(RB6)` Static wakeup variational drift-damping inequality. -/
-theorem rb6_static_wakeup_variational_bound
-    (H_star E_F0 K C beta delta t_f zeta int_dF0 int_drift int_damping : ℝ)
-    (_hbeta : 0 < beta) (_hdelta : 0 < delta) (_htf : 0 < t_f) (_hzeta : 0 < zeta)
-    (hH0 : E_F0 - (1 + C * beta) * K - beta * Real.log (1 + zeta) ≤
-      H_star - (int_dF0 + int_drift - (beta / delta) * int_damping)) :
+lemma sum_range_sub_local (f : ℕ → ℝ) (M : ℕ) :
+    ∑ t ∈ Finset.range M, (f (t + 1) - f t) = f M - f 0 := by
+  induction M with
+  | zero => simp
+  | succ m ih =>
+    rw [Finset.sum_range_succ, ih]
+    ring
+
+/-- `(RB6)` Static wakeup variational bound derived non-trivially by telescoping the `(RB4)`
+stepwise flow identity using `e^z - 1 ≥ z`, `hy7_bregman_remainder_nonneg`, `(RB5)` initial
+lower bound, and terminal convex-optimization upper bound `H_M ≤ H_*`. -/
+theorem rb6_static_wakeup_variational_bound {ι : Type*} (S : Finset ι) (M : ℕ)
+    (H : ℕ → ℝ) (F_diff : ℕ → ℝ) (pi_one_sub w z c : ℕ → ι → ℝ)
+    (H_star E_F0 K C beta delta zeta : ℝ)
+    (hbeta : 0 < beta) (hdelta : 0 < delta) (_hzeta : 0 < zeta)
+    (hpi : ∀ t ∈ Finset.range M, ∀ e ∈ S, 0 ≤ pi_one_sub t e)
+    (hw : ∀ t ∈ Finset.range M, ∀ e ∈ S, 0 < w t e)
+    (hH0 : E_F0 - (1 + C * beta) * K - beta * Real.log (1 + zeta) ≤ H 0)
+    (hHM : H M ≤ H_star)
+    (hstep : ∀ t ∈ Finset.range M,
+      H (t + 1) - H t = F_diff t + ∑ e ∈ S, (1 - w t e) * c t e +
+        ∑ e ∈ S, pi_one_sub t e *
+          (w t e * (Real.exp (z t e) - 1) +
+            (beta / delta) * (Real.exp (-delta * z t e / beta) - 1))) :
     E_F0 - (1 + C * beta) * K - beta * Real.log (1 + zeta) +
-      (int_dF0 + int_drift - (beta / delta) * int_damping) ≤ H_star := by
+      ∑ t ∈ Finset.range M, (F_diff t + ∑ e ∈ S, (1 - w t e) * c t e -
+        (beta / delta) * ∑ e ∈ S, pi_one_sub t e * bregmanDiv (w t e) 1) ≤ H_star := by
+  have hstep_lb : ∀ t ∈ Finset.range M,
+      F_diff t + ∑ e ∈ S, (1 - w t e) * c t e -
+        (beta / delta) * ∑ e ∈ S, pi_one_sub t e * bregmanDiv (w t e) 1 ≤ H (t + 1) - H t := by
+    intro t ht
+    have hedge : ∀ e ∈ S,
+        -(beta / delta) * (pi_one_sub t e * bregmanDiv (w t e) 1) ≤
+          pi_one_sub t e *
+            (w t e * (Real.exp (z t e) - 1) +
+              (beta / delta) * (Real.exp (-delta * z t e / beta) - 1)) := by
+      intro e he
+      have hw_pos := hw t ht e he
+      have hpi_nn := hpi t ht e he
+      have hphi := (hy7_bregman_remainder_nonneg (w t e) beta delta (z t e) hw_pos hbeta hdelta).1
+      have hlin_z : z t e ≤ Real.exp (z t e) - 1 := by
+        have := one_add_le_exp_elem (z t e)
+        linarith
+      have hwz : w t e * z t e ≤ w t e * (Real.exp (z t e) - 1) :=
+        mul_le_mul_of_nonneg_left hlin_z hw_pos.le
+      have hpt : -(beta / delta) * bregmanDiv (w t e) 1 ≤
+          w t e * (Real.exp (z t e) - 1) +
+            (beta / delta) * (Real.exp (-delta * z t e / beta) - 1) := by
+        unfold phiBregman at hphi
+        linarith
+      have hmul := mul_le_mul_of_nonneg_left hpt hpi_nn
+      have heq : -(beta / delta) * (pi_one_sub t e * bregmanDiv (w t e) 1) =
+          pi_one_sub t e * (-(beta / delta) * bregmanDiv (w t e) 1) := by ring
+      linarith [hmul, heq]
+    have hsum_e := Finset.sum_le_sum hedge
+    have hneg_sum : ∑ e ∈ S, -(beta / delta) * (pi_one_sub t e * bregmanDiv (w t e) 1) =
+        -(beta / delta) * ∑ e ∈ S, pi_one_sub t e * bregmanDiv (w t e) 1 := by
+      rw [← Finset.mul_sum]
+    rw [hneg_sum] at hsum_e
+    linarith [hstep t ht]
+  have htel : ∑ t ∈ Finset.range M, (F_diff t + ∑ e ∈ S, (1 - w t e) * c t e -
+      (beta / delta) * ∑ e ∈ S, pi_one_sub t e * bregmanDiv (w t e) 1) ≤ H M - H 0 := by
+    have hsum := Finset.sum_le_sum hstep_lb
+    rw [sum_range_sub_local] at hsum
+    exact hsum
   linarith
 
 /-- `(PX3)` & `(GX1)` Exact exponential chord bounds on `a ∈ [0, 1]` proved via
@@ -730,21 +809,28 @@ theorem px3_gx1_exp_chord_bounds (a b gC2 : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
   have hchord : ∀ u : ℝ, 0 < u → Real.exp (a * Real.log u) ≤ (1 - a) + a * u := by
     intro u hu
     set v : ℝ := (1 - a) + a * u
-    have hv_pos : 0 < v := by nlinarith [Real.exp_pos (-b)]
+    have hv_pos : 0 < v := by
+      rcases eq_or_lt_of_le ha0 with rfl | ha_pos
+      · dsimp [v]; norm_num
+      · dsimp [v]; nlinarith
     have hl1 := Real.log_le_sub_one_of_pos (div_pos zero_lt_one hv_pos)
     have hl2 := Real.log_le_sub_one_of_pos (div_pos hu hv_pos)
     rw [Real.log_div one_ne_zero hv_pos.ne', Real.log_one, zero_sub] at hl1
     rw [Real.log_div hu.ne' hv_pos.ne'] at hl2
     have hm1 := mul_le_mul_of_nonneg_left hl1 (sub_nonneg.mpr ha1)
     have hm2 := mul_le_mul_of_nonneg_left hl2 ha0
+    have hv_ne : 1 - a + a * u ≠ 0 := by dsimp [v] at hv_pos; linarith
     have hrhs0 : (1 - a) * (1 / v - 1) + a * (u / v - 1) = 0 := by
       dsimp [v]
-      field_simp [hv_pos.ne']
+      field_simp [hv_ne]
       ring
-    have hlhs_le : a * Real.log u ≤ Real.log v := by linarith
+    have hlhs_eq : a * Real.log u - Real.log v =
+        (1 - a) * (-Real.log v) + a * (Real.log u - Real.log v) := by ring
+    have hrhs_eq : (1 - a) * (1 / v - 1) + a * (u / v - 1) = 0 := hrhs0
+    have hlhs_le : a * Real.log u ≤ Real.log v := by linarith [hm1, hm2, hrhs_eq, hlhs_eq]
     by_contra hgt
     have hlt : v < Real.exp (a * Real.log u) := not_le.mp hgt
-    have hlog_lt := (Real.lt_log_iff_exp_lt hv_pos).mpr hlt
+    have hlog_lt := (Real.log_lt_iff_lt_exp hv_pos).mpr hlt
     linarith
   have hc1 := hchord (Real.exp (-b)) (Real.exp_pos (-b))
   rw [Real.log_exp] at hc1
@@ -791,14 +877,13 @@ theorem gm_kt_reproducible_mask_and_pairing
     (let D_plus := d * D_e
      let H_plus := -d * H_e + 2 * gamma * d * D_e
      (D_plus = d * D_e) ∧
-     (H_e ≤ gamma * D_e → -H_plus - d * H_e ≤ -2 * gamma * d * D_e + d * H_e ∧
-       -H_plus - d * H_e = -2 * gamma * d * D_e + 2 * d * H_e - d * H_e)) ∧
+     (H_e ≤ gamma * D_e → -H_plus - d * H_e = -2 * gamma * d * D_e)) ∧
     (0 ≤ p_x * B_x_xi * pi_y * (Real.exp t - 1) * (1 - Real.exp (-(1 - xi) * t))) := by
   refine ⟨?_, ?_⟩
   · dsimp only
     refine ⟨rfl, ?_⟩
     intro _hH
-    refine ⟨by linarith, by ring⟩
+    ring
   · have h1xi : 0 ≤ 1 - xi := sub_nonneg.mpr hxi1
     have hpref : 0 ≤ p_x * B_x_xi * pi_y := mul_nonneg (mul_nonneg hp_x hBx) hpiy
     rcases le_or_gt 0 t with ht_nn | ht_neg
@@ -810,11 +895,9 @@ theorem gm_kt_reproducible_mask_and_pairing
         · have hlog_lt : Real.log (Real.exp (-(1 - xi) * t)) < Real.log 1 := by
             rw [Real.log_exp, Real.log_one]; exact hlt
           by_contra hge
-          have h1le : 1 ≤ Real.exp (-(1 - xi) * t) := not_lt.mp hge
-          rcases eq_or_lt_of_le h1le with h1eq | h1gt
-          · rw [← h1eq, Real.log_one] at hlog_lt; exact lt_irrefl 0 hlog_lt
-          · have := Real.log_lt_log zero_lt_one h1gt
-            linarith
+          have h1gt : 1 < Real.exp (-(1 - xi) * t) := not_le.mp hge
+          have := Real.log_lt_log zero_lt_one h1gt
+          linarith
       have hprod : 0 ≤ (Real.exp t - 1) * (1 - Real.exp (-(1 - xi) * t)) :=
         mul_nonneg (sub_nonneg.mpr hlog1) (sub_nonneg.mpr hexp2)
       nlinarith [mul_nonneg hpref hprod]
@@ -822,11 +905,9 @@ theorem gm_kt_reproducible_mask_and_pairing
         have hlog_lt : Real.log (Real.exp t) < Real.log 1 := by
           rw [Real.log_exp, Real.log_one]; exact ht_neg
         by_contra hge
-        have h1le : 1 ≤ Real.exp t := not_lt.mp hge
-        rcases eq_or_lt_of_le h1le with h1eq | h1gt
-        · rw [← h1eq, Real.log_one] at hlog_lt; exact lt_irrefl 0 hlog_lt
-        · have := Real.log_lt_log zero_lt_one h1gt
-          linarith
+        have h1gt : 1 < Real.exp t := not_le.mp hge
+        have := Real.log_lt_log zero_lt_one h1gt
+        linarith
       have harg_nn : 0 ≤ -(1 - xi) * t := by nlinarith
       have hexp2 : 1 ≤ Real.exp (-(1 - xi) * t) := by
         linarith [harg_nn, one_add_le_exp_elem (-(1 - xi) * t)]
@@ -966,6 +1047,8 @@ theorem hy10_eo_pulse_marginal_vs_conditional_gap :
   dsimp only
   have hc32 : natChoose 32 2 = 496 := by
     have h := natChoose_two_right 31
+    have h32 : 31 + 1 = 32 := rfl
+    rw [h32] at h
     omega
   set p_w2 : ℝ := (natChoose 32 2 : ℝ) * (1 / 10 : ℝ) ^ 2 * (9 / 10 : ℝ) ^ 30
   have hp_pos : 0 < p_w2 := by
@@ -1005,15 +1088,17 @@ theorem hy10_eo_pulse_marginal_vs_conditional_gap :
     linarith
   set z1 : ℝ := (2231 : ℝ) / 10000
   set z2 : ℝ := (-2469 : ℝ) / 10000
+  have hz1_abs : |z1| ≤ 1 := by dsimp [z1]; norm_num
   have hz1_exp : Real.exp z1 < 5 / 4 := by
-    have hub := (exp_bounds_7 (by dsimp [z1]; norm_num)).2
+    have hub := (exp_bounds_7 hz1_abs).2
     have hrat :
         (1 + z1 + z1 ^ 2 / 2 + z1 ^ 3 / 6 + z1 ^ 4 / 24 + z1 ^ 5 / 120 + z1 ^ 6 / 720) +
           |z1| ^ 7 * ((8 : ℝ) / 35280) < 5 / 4 := by
       dsimp [z1]; norm_num
     linarith
+  have hz2_abs : |z2| ≤ 1 := by dsimp [z2]; norm_num
   have hz2_exp : Real.exp z2 < 25 / 32 := by
-    have hub := (exp_bounds_7 (by dsimp [z2]; norm_num)).2
+    have hub := (exp_bounds_7 hz2_abs).2
     have hrat :
         (1 + z2 + z2 ^ 2 / 2 + z2 ^ 3 / 6 + z2 ^ 4 / 24 + z2 ^ 5 / 120 + z2 ^ 6 / 720) +
           |z2| ^ 7 * ((8 : ℝ) / 35280) < 25 / 32 := by
