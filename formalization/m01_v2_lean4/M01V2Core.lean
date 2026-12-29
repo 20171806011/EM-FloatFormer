@@ -379,9 +379,8 @@ theorem anytime_eprocess_supermartingale_iut {Ω : Type*} [Fintype Ω]
             if t < tau ω then P ω * E kStar (t + 1) ω - P ω * E kStar t ω else 0 := by
         intro ω
         by_cases h : t < tau ω
-        · have h1 : min (t + 1) (tau ω) = t + 1 := min_eq_left h
-          have h2 : min t (tau ω) = t := min_eq_left (Nat.le_of_lt h)
-          simp [h, h1, h2]
+        · have h2 : min t (tau ω) = t := min_eq_left (Nat.le_of_lt h)
+          simp [h, h2]
         · have hle : tau ω ≤ t := Nat.le_of_not_lt h
           have h1 : min (t + 1) (tau ω) = tau ω := min_eq_right (Nat.le_trans hle (Nat.le_succ t))
           have h2 : min t (tau ω) = tau ω := min_eq_right hle
@@ -450,7 +449,7 @@ theorem multistep_nonregression_budget_telescoping
     (hdelta_sum : ∑ s : Fin T, delta s ≤ tauCum)
     (hker : ∀ (s : Fin T) (l : Fin mNL), dotProd (J_NL l) (u s) = 0)
     (hstep : ∀ (s : Fin T) (k : Fin mProt), -delta s ≤ df s k)
-    (heta0 : 0 ≤ eta0) (hL_pos : 0 < L_lip)
+    (_heta0 : 0 ≤ eta0) (hL_pos : 0 < L_lip)
     (hbudget : eta0 * (∑ s : Fin T, r s) + (L_lip / 2) * (∑ s : Fin T, r s) ^ 2 ≤ tauCum) :
     (∀ l : Fin mNL, dotProd (J_NL l) (fun j => ∑ s : Fin T, u s j) = 0) ∧
     (∀ k : Fin mProt, -tauCum ≤ ∑ s : Fin T, df s k) ∧
@@ -481,7 +480,7 @@ theorem multistep_nonregression_budget_telescoping
           (L_lip * S_T + eta0) ^ 2 =
             eta0 ^ 2 + 2 * L_lip * (eta0 * S_T + (L_lip / 2) * S_T ^ 2) := by
         ring
-      linarith [heta0]
+      linarith
     have hroot : L_lip * S_T + eta0 ≤ Real.sqrt (eta0 ^ 2 + 2 * L_lip * tauCum) :=
       Real.le_sqrt_of_sq_le hsq_bound
     have h_div : S_T ≤ (-eta0 + Real.sqrt (eta0 ^ 2 + 2 * L_lip * tauCum)) / L_lip := by
@@ -726,7 +725,6 @@ theorem subset_curvature_improvement_cap {r mProt : ℕ}
         (∑ j : Fin r, (q j * x j - (L_eff * (1 + lamSum) / 2) * (x j) ^ 2)) ≤
           ∑ j : Fin r, (q j) ^ 2 / (2 * L_eff * (1 + lamSum)) :=
       Finset.sum_le_sum (fun j _ => hcoord j)
-    unfold dotProd vecSqNorm at hs ⊢
     rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hrhs_div] at hs
     exact hs
   have hlhs_le : dotProd g x - (L_eff / 2) * vecSqNorm x ≤
