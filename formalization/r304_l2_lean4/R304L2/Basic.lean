@@ -1,19 +1,21 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Order.ConditionallyCompleteLattice.Indexed
-import Mathlib.Data.Finset.Max
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
 
 /-!
 # R304-L2 Shared Mathematical Foundation (`R304L2/Basic.lean`)
@@ -26,6 +28,8 @@ Mathlib4 formalization of the `R304-L2` monograph (Rev 6).
 All theorems depend solely on Lean's standard axioms `[propext, Classical.choice, Quot.sound]`
 (or empty set), with zero `sorry`, zero `admit`, zero `native_decide`, and zero custom axioms.
 -/
+
+@[expose] public section
 
 namespace R304L2.Basic
 
@@ -262,20 +266,22 @@ theorem natChoose_symm {n k : ℕ} (h : k ≤ n) : natChoose n (n - k) = natChoo
     | zero => rw [Nat.sub_zero, natChoose_self, natChoose_zero_right]
     | succ k =>
       rcases eq_or_lt_of_le h with h_eq | h_lt
-      · subst h_eq
+      · obtain rfl : k = n := Nat.succ.inj h_eq
         rw [Nat.sub_self, natChoose_zero_right, natChoose_self]
       · have hkn : k + 1 ≤ n := Nat.le_of_lt_succ h_lt
         have hsub1 : n + 1 - (k + 1) = n - k := Nat.succ_sub_succ n k
         have hsub2 : n - k = (n - (k + 1)) + 1 := by omega
-        rw [hsub1, hsub2, natChoose_succ_succ, ih (Nat.le_trans (Nat.le_succ k) hkn)]
-        rw [← hsub2, ih hkn, natChoose_succ_succ, Nat.add_comm]
+        rw [hsub1, hsub2, natChoose_succ_succ, ← hsub2,
+          ih (Nat.le_trans (Nat.le_succ k) hkn), ih hkn, natChoose_succ_succ, Nat.add_comm]
 
 theorem natChoose_le_two_pow (n k : ℕ) : natChoose n k ≤ 2 ^ n := by
   induction n generalizing k with
   | zero =>
     cases k with
     | zero => decide
-    | succ _ => decide
+    | succ _ =>
+      rw [natChoose_zero_succ]
+      exact Nat.zero_le _
   | succ n ih =>
     cases k with
     | zero =>
@@ -462,7 +468,7 @@ theorem kl_nonneg_finite {ι : Type*} (S : Finset ι) (p q : ι → ℝ)
   rw [Finset.sum_sub_distrib, hmass, sub_self] at hsum
   exact hsum
 
-theorem data_processing_ineq_finite {Z W : Type*} [DecidableEq Z] [DecidableEq W]
+theorem data_processing_ineq_finite {Z W : Type*} [DecidableEq W]
     (S : Finset Z) (T : Finset W) (phi : Z → W)
     (hmap : ∀ z ∈ S, phi z ∈ T)
     (p q : Z → ℝ)
@@ -473,6 +479,7 @@ theorem data_processing_ineq_finite {Z W : Type*} [DecidableEq Z] [DecidableEq W
     let q' := fun w : W => ∑ z ∈ S with phi z = w, q z
     finiteKL T p' q' ≤ finiteKL S p q := by
   dsimp only
+  classical
   unfold finiteKL
   set p' := fun w : W => ∑ z ∈ S with phi z = w, p z
   set q' := fun w : W => ∑ z ∈ S with phi z = w, q z
@@ -486,7 +493,8 @@ theorem data_processing_ineq_finite {Z W : Type*} [DecidableEq Z] [DecidableEq W
     intro w _hw
     rcases eq_or_lt_of_le (hp'_nonneg w) with hp0 | hp_pos
     · have hp_zero : ∀ z ∈ S.filter (fun z => phi z = w), p z = 0 :=
-        (Finset.sum_eq_zero_iff_of_nonneg (fun z hz => hp z (Finset.mem_filter.mp hz).1)).mp hp0.symm
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun z hz => hp z (Finset.mem_filter.mp hz).1)).mp hp0.symm
       have hrhs : ∑ z ∈ S with phi z = w, p z * Real.log (p z / q z) = 0 :=
         Finset.sum_eq_zero (fun z hz => by rw [hp_zero z hz, zero_mul])
       rw [← hp0, zero_mul, hrhs]
@@ -578,13 +586,15 @@ theorem donsker_varadhan_finite {ι : Type*} (S : Finset ι) (p q f : ι → ℝ
           p i * Real.log (p i / q i) + p i * Real.log Z - p i * f i := by
       intro i hi
       rcases eq_or_lt_of_le (hp i hi) with hp0 | hp_pos
-      · rw [← hp0, zero_mul, zero_mul, zero_mul, add_zero, sub_zero]
+      · rw [← hp0]
+        simp only [zero_mul, add_zero, sub_zero]
       · have hqi_ne : q i ≠ 0 := fun h0 => absurd (hac i hi h0) hp_pos.ne'
         have hqi_pos : 0 < q i := lt_of_le_of_ne (hq i hi) (Ne.symm hqi_ne)
         have hratio : p i / qTilt i = (p i / q i) * Z / Real.exp (f i) := by
           dsimp [qTilt]
           field_simp [hqi_pos.ne', hZ_pos.ne', (Real.exp_pos (f i)).ne']
-        rw [hratio, Real.log_div (mul_pos (div_pos hp_pos hqi_pos) hZ_pos).ne' (Real.exp_pos (f i)).ne',
+        rw [hratio,
+          Real.log_div (mul_pos (div_pos hp_pos hqi_pos) hZ_pos).ne' (Real.exp_pos (f i)).ne',
           Real.log_mul (div_pos hp_pos hqi_pos).ne' hZ_pos.ne', Real.log_exp]
         ring
     calc
@@ -615,7 +625,6 @@ lemma sum_range_7_div_factorial (u : ℝ) :
   have hf6 : Nat.factorial 6 = 720 := by rw [Nat.factorial_succ, hf5]
   rw [hf0, hf1, hf2, hf3, hf4, hf5, hf6]
   norm_num
-  ring
 
 lemma sum_range_8_div_factorial (u : ℝ) :
     (∑ m ∈ Finset.range 8, u ^ m / (m.factorial : ℝ)) =
@@ -631,7 +640,6 @@ lemma sum_range_8_div_factorial (u : ℝ) :
   have hf7 : Nat.factorial 7 = 5040 := by rw [Nat.factorial_succ, hf6]
   rw [hf7]
   norm_num
-  ring
 
 lemma exp_bounds_8 {u : ℝ} (hu : |u| ≤ 1) :
     (1 + u + u ^ 2 / 2 + u ^ 3 / 6 + u ^ 4 / 24 + u ^ 5 / 120 + u ^ 6 / 720 + u ^ 7 / 5040) -
@@ -682,7 +690,8 @@ lemma exp_bounds_7 {u : ℝ} (hu : |u| ≤ 1) :
   have hpair := abs_sub_le_iff.mp hb
   exact ⟨by linarith [hpair.2], by linarith [hpair.1]⟩
 
-/-- High-precision enclosure `0.693147180 < ln 2 < 0.693147181` from `Real.exp_bound` + `exp(x/16)^16`. -/
+/-- High-precision enclosure `0.693147180 < ln 2 < 0.693147181`
+from `Real.exp_bound` + `exp(x/16)^16`. -/
 theorem ln2_bounds_fine :
     ((693147180 : ℝ) / 1000000000 < Real.log 2) ∧ (Real.log 2 < (693147181 : ℝ) / 1000000000) := by
   have h2pos : (0 : ℝ) < 2 := by norm_num
@@ -702,34 +711,35 @@ theorem ln2_bounds_fine :
       linarith
     have hpow2 : Real.exp u ^ 2 < (109050773261 : ℝ) / 100000000000 := by
       have h1 : Real.exp u ^ 2 < ((326335557 : ℝ) / 312500000) ^ 2 := by
-        nlinarith [Real.exp_pos u]
+        nlinarith [Real.exp_pos u, hexp_u]
       have h2 : ((326335557 : ℝ) / 312500000) ^ 2 < (109050773261 : ℝ) / 100000000000 := by
         norm_num
-      linarith
+      exact lt_trans h1 h2
     have hpow4 : (Real.exp u ^ 2) ^ 2 < (118920711489 : ℝ) / 100000000000 := by
       have h1 : (Real.exp u ^ 2) ^ 2 < ((109050773261 : ℝ) / 100000000000) ^ 2 := by
-        nlinarith [sq_nonneg (Real.exp u)]
+        nlinarith [sq_nonneg (Real.exp u), hpow2]
       have h2 : ((109050773261 : ℝ) / 100000000000) ^ 2 < (118920711489 : ℝ) / 100000000000 := by
         norm_num
-      linarith
+      exact lt_trans h1 h2
     have hpow8 : ((Real.exp u ^ 2) ^ 2) ^ 2 < (141421356211 : ℝ) / 100000000000 := by
       have h1 : ((Real.exp u ^ 2) ^ 2) ^ 2 < ((118920711489 : ℝ) / 100000000000) ^ 2 := by
-        nlinarith [sq_nonneg (Real.exp u ^ 2)]
+        nlinarith [sq_nonneg (Real.exp u ^ 2), hpow4]
       have h2 : ((118920711489 : ℝ) / 100000000000) ^ 2 < (141421356211 : ℝ) / 100000000000 := by
         norm_num
-      linarith
+      exact lt_trans h1 h2
     have hpow16 : (((Real.exp u ^ 2) ^ 2) ^ 2) ^ 2 < 2 := by
       have h1 : (((Real.exp u ^ 2) ^ 2) ^ 2) ^ 2 < ((141421356211 : ℝ) / 100000000000) ^ 2 := by
-        nlinarith [sq_nonneg ((Real.exp u ^ 2) ^ 2)]
+        nlinarith [sq_nonneg ((Real.exp u ^ 2) ^ 2), hpow8]
       have h2 : ((141421356211 : ℝ) / 100000000000) ^ 2 < (2 : ℝ) := by norm_num
-      linarith
+      exact lt_trans h1 h2
     have hexp_mul : Real.exp ((693147180 : ℝ) / 1000000000) = (((Real.exp u ^ 2) ^ 2) ^ 2) ^ 2 := by
       have hmul : (693147180 : ℝ) / 1000000000 = ((16 : ℕ) : ℝ) * u := by
         dsimp [u]
         norm_num
       rw [hmul, Real.exp_nat_mul]
       ring
-    linarith
+    rw [hexp_mul]
+    exact hpow16
   have hhi : Real.log 2 < (693147181 : ℝ) / 1000000000 := by
     rw [Real.log_lt_iff_lt_exp h2pos]
     set v : ℝ := (693147181 : ℝ) / 16000000000
@@ -747,34 +757,35 @@ theorem ln2_bounds_fine :
       linarith
     have hpow2 : (109050773271 : ℝ) / 100000000000 < Real.exp v ^ 2 := by
       have h1 : ((20885475649 : ℝ) / 20000000000) ^ 2 < Real.exp v ^ 2 := by
-        nlinarith [Real.exp_pos v]
+        nlinarith [Real.exp_pos v, hexp_v]
       have h2 : (109050773271 : ℝ) / 100000000000 < ((20885475649 : ℝ) / 20000000000) ^ 2 := by
         norm_num
-      linarith
+      exact lt_trans h2 h1
     have hpow4 : (11892071151 : ℝ) / 10000000000 < (Real.exp v ^ 2) ^ 2 := by
       have h1 : ((109050773271 : ℝ) / 100000000000) ^ 2 < (Real.exp v ^ 2) ^ 2 := by
-        nlinarith [sq_nonneg (Real.exp v)]
+        nlinarith [sq_nonneg (Real.exp v), hpow2]
       have h2 : (11892071151 : ℝ) / 10000000000 < ((109050773271 : ℝ) / 100000000000) ^ 2 := by
         norm_num
-      linarith
+      exact lt_trans h2 h1
     have hpow8 : (7071067813 : ℝ) / 5000000000 < ((Real.exp v ^ 2) ^ 2) ^ 2 := by
       have h1 : ((11892071151 : ℝ) / 10000000000) ^ 2 < ((Real.exp v ^ 2) ^ 2) ^ 2 := by
-        nlinarith [sq_nonneg (Real.exp v ^ 2)]
+        nlinarith [sq_nonneg (Real.exp v ^ 2), hpow4]
       have h2 : (7071067813 : ℝ) / 5000000000 < ((11892071151 : ℝ) / 10000000000) ^ 2 := by
         norm_num
-      linarith
+      exact lt_trans h2 h1
     have hpow16 : (2 : ℝ) < (((Real.exp v ^ 2) ^ 2) ^ 2) ^ 2 := by
       have h1 : ((7071067813 : ℝ) / 5000000000) ^ 2 < (((Real.exp v ^ 2) ^ 2) ^ 2) ^ 2 := by
-        nlinarith [sq_nonneg ((Real.exp v ^ 2) ^ 2)]
+        nlinarith [sq_nonneg ((Real.exp v ^ 2) ^ 2), hpow8]
       have h2 : (2 : ℝ) < ((7071067813 : ℝ) / 5000000000) ^ 2 := by norm_num
-      linarith
+      exact lt_trans h2 h1
     have hexp_mul : Real.exp ((693147181 : ℝ) / 1000000000) = (((Real.exp v ^ 2) ^ 2) ^ 2) ^ 2 := by
       have hmul : (693147181 : ℝ) / 1000000000 = ((16 : ℕ) : ℝ) * v := by
         dsimp [v]
         norm_num
       rw [hmul, Real.exp_nat_mul]
       ring
-    linarith
+    rw [hexp_mul]
+    exact hpow16
   exact ⟨hlo, hhi⟩
 
 /-- Standard 7-digit enclosure `0.6931471 < Real.log 2 < 0.6931472`. -/
@@ -988,53 +999,53 @@ noncomputable def contractionR (p : DualBankParams) : ℝ :=
   (c_b p) ^ 2 * theta p * (1 - theta p) / (p.a * (1 - p.a))
 
 theorem exists_dualBankParams : Nonempty DualBankParams := by
-  set dLo : ℝ := (110025 : ℝ) / 1000000
-  set dHi : ℝ := (110030 : ℝ) / 1000000
-  have hd_le : dLo ≤ dHi := by dsimp [dLo, dHi]; norm_num
+  let dLo : ℝ := (110025 : ℝ) / 1000000
+  let dHi : ℝ := (110030 : ℝ) / 1000000
+  have hd_le : dLo ≤ dHi := by linarith
   have hd_cont : ContinuousOn binEnt (Set.Icc dLo dHi) :=
-    continuousOn_binEnt_Icc (by dsimp [dLo]; norm_num) (by dsimp [dHi]; norm_num)
+    continuousOn_binEnt_Icc (by linarith) (by linarith)
+  have hd_lo_eq : binEnt dLo = binEnt ((110025 : ℝ) / 1000000) := rfl
+  have hd_hi_eq : binEnt dHi = binEnt ((110030 : ℝ) / 1000000) := rfl
   have hd_mem : (1 / 2 : ℝ) * Real.log 2 ∈ Set.Icc (binEnt dLo) (binEnt dHi) :=
-    ⟨binEnt_d_lo_lt.le, binEnt_d_hi_gt.le⟩
+    ⟨by rw [hd_lo_eq]; exact binEnt_d_lo_lt.le, by rw [hd_hi_eq]; exact binEnt_d_hi_gt.le⟩
   obtain ⟨d, hd_icc, hd_eq⟩ := intermediate_value_Icc hd_le hd_cont hd_mem
   have hd_ge : dLo ≤ d := hd_icc.1
   have hd_le_hi : d ≤ dHi := hd_icc.2
-  set bLo : ℝ := (62376 : ℝ) / 1000000
-  set bHi : ℝ := (62384 : ℝ) / 1000000
-  have hb_le : bLo ≤ bHi := by dsimp [bLo, bHi]; norm_num
+  let bLo : ℝ := (62376 : ℝ) / 1000000
+  let bHi : ℝ := (62384 : ℝ) / 1000000
+  have hb_le : bLo ≤ bHi := by linarith
   let f : ℝ → ℝ := fun t => binEnt (t + d) + binEnt t
   have hf_cont : ContinuousOn f (Set.Icc bLo bHi) := by
     have hshift : ContinuousOn (fun t : ℝ => binEnt (t + d)) (Set.Icc bLo bHi) := by
       refine ContinuousOn.comp'
-        (continuousOn_binEnt_Icc (by dsimp [bLo]; linarith) (by dsimp [bHi, dHi]; linarith))
+        (continuousOn_binEnt_Icc (by linarith) (by linarith))
         (continuousOn_id.add continuousOn_const) ?_
       intro t ht
       exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
     have hbase : ContinuousOn binEnt (Set.Icc bLo bHi) :=
-      continuousOn_binEnt_Icc (by dsimp [bLo]; norm_num) (by dsimp [bHi]; norm_num)
+      continuousOn_binEnt_Icc (by linarith) (by linarith)
     exact hshift.add hbase
   have hf_lo : f bLo ≤ Real.log 2 := by
     dsimp [f]
-    have hle1 : binEnt (bLo + d) ≤ binEnt ((172406 : ℝ) / 1000000) := by
-      refine binEnt_le_binEnt_of_le (by dsimp [bLo]; linarith) ?_ (by norm_num)
-      dsimp [bLo, dHi] at *
-      linarith
+    have hle1 : binEnt (bLo + d) ≤ binEnt ((172406 : ℝ) / 1000000) :=
+      binEnt_le_binEnt_of_le (by linarith) (by linarith) (by norm_num)
+    have hbe : binEnt bLo = binEnt ((62376 : ℝ) / 1000000) := rfl
     have hle2 := binEnt_ab_lo_lt
-    dsimp [bLo] at hle1 ⊢
+    rw [hbe]
     linarith
   have hf_hi : Real.log 2 ≤ f bHi := by
     dsimp [f]
-    have hle1 : binEnt ((172409 : ℝ) / 1000000) ≤ binEnt (bHi + d) := by
-      refine binEnt_le_binEnt_of_le (by norm_num) ?_ (by dsimp [bHi, dHi]; linarith)
-      dsimp [bHi, dLo] at *
-      linarith
+    have hle1 : binEnt ((172409 : ℝ) / 1000000) ≤ binEnt (bHi + d) :=
+      binEnt_le_binEnt_of_le (by norm_num) (by linarith) (by linarith)
+    have hbe : binEnt bHi = binEnt ((62384 : ℝ) / 1000000) := rfl
     have hle2 := binEnt_ab_hi_gt
-    dsimp [bHi] at hle1 ⊢
+    rw [hbe]
     linarith
   obtain ⟨b, hb_icc, hb_eq⟩ := intermediate_value_Icc hb_le hf_cont ⟨hf_lo, hf_hi⟩
-  have hb_pos : 0 < b := by dsimp [bLo] at hb_icc; linarith [hb_icc.1]
-  have hb_lt_d : b < d := by dsimp [bHi, dLo] at hb_icc hd_ge; linarith [hb_icc.2]
+  have hb_pos : 0 < b := by linarith [hb_icc.1]
+  have hb_lt_d : b < d := by linarith [hb_icc.2, hd_ge]
   have hd_lt_a : d < b + d := by linarith
-  have ha_lt_half : b + d < 1 / 2 := by dsimp [bHi, dHi] at hb_icc hd_le_hi; linarith [hb_icc.2]
+  have ha_lt_half : b + d < 1 / 2 := by linarith [hb_icc.2, hd_le_hi]
   exact ⟨{
     a := b + d
     b := b
@@ -1277,7 +1288,7 @@ theorem g_n_pos_of_strict_kl (arch : DualBankArchive) (hkl : 0 < arch.fourKLSum)
 
 /-! ## Section 6: Adaptive Query Tree Model (`AdaptiveQueryTree`) -/
 
-/-- Adaptive causal decision tree querying coordinates `Idx`, receiving `Obs`, and outputting `Out`. -/
+/-- Adaptive causal decision tree querying `Idx`, receiving `Obs`, and outputting `Out`. -/
 inductive AdaptiveQueryTree (Idx Obs Out : Type*) : Type _
   | leaf (out : Out) : AdaptiveQueryTree Idx Obs Out
   | branch (coord : Idx) (next : Obs → AdaptiveQueryTree Idx Obs Out) :
