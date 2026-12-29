@@ -1033,8 +1033,10 @@ theorem g5_blind_depth_sandwich (K_W K_ord L₀ P extra : ℕ) (ref₁ ref₂ : 
     calc
       ∑ l : Fin L₀, ref₂ l ≤ ∑ _l : Fin L₀, P := Finset.sum_le_sum (fun l _ => href₂ l)
       _ = L₀ * P := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
+  have h2LP : 2 * L₀ * P = L₀ * P + L₀ * P := by ring
   have hanc_ub : blindAnchorCount L₀ ref₁ ref₂ extra ≤ 2 * L₀ * P + 1 := by
     unfold blindAnchorCount
+    rw [h2LP]
     omega
   refine ⟨hanc_ub, by omega, by omega, ?_⟩
   intro h1 h2 hex
@@ -1045,6 +1047,7 @@ theorem g5_blind_depth_sandwich (K_W K_ord L₀ P extra : ℕ) (ref₁ ref₂ : 
   have hs2 : ∑ l : Fin L₀, ref₂ l = L₀ * P := by
     rw [Finset.sum_congr rfl (fun l _ => h2 l), Finset.sum_const, Finset.card_univ,
       Fintype.card_fin, smul_eq_mul]
+  rw [h2LP]
   omega
 
 /-- Exact 1-chip masking threshold curve (13d) for `P = 1`. -/

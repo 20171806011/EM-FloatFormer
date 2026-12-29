@@ -1250,29 +1250,17 @@ noncomputable def q4_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) :
       exact hlt
     intro k a₀ _ha₀
     by_cases hk : k = 0
-    · have hfn : (fun Δ => if k = 0 then ExtRisk.finite 1
-          else ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
-            (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
-          fun _ => ExtRisk.finite 1 := by
-        funext Δ
-        split_ifs
-        rfl
-      dsimp only
-      split_ifs
-      rw [hfn]
+    · split_ifs
       exact tendstoDownZero_const_finite 1
-    · have hfn : (fun Δ => if k = 0 then ExtRisk.finite 1
-          else ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
+    · split_ifs
+      have hfn : (fun Δ => ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
             (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
           fun Δ => ExtRisk.finite (qEndpoint s R +
             (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀) +
             adcLeadingSlope Δ R s) := by
         funext Δ
-        split_ifs
         congr 1
         ring
-      dsimp only
-      split_ifs
       rw [hfn]
       exact hadc_tendsto (qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))
   fixed_mesh_k_limit := by
@@ -1338,26 +1326,11 @@ noncomputable def q4_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) :
     refine ⟨fun k => if k = 0 then ExtRisk.finite 1 else ExtRisk.finite (qVar s), ?_, ?_⟩
     · intro k
       by_cases hk : k = 0
-      · have hfn : (fun a₀ => if k = 0 then ExtRisk.finite 1
-            else ExtRisk.finite (qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
-            fun _ => ExtRisk.finite 1 := by
-          funext a₀
-          split_ifs
-          rfl
-        dsimp only
+      · dsimp only
         split_ifs
-        rw [hfn]
         exact tendstoDownZero_const_finite 1
-      · have hfn : (fun a₀ => if k = 0 then ExtRisk.finite 1
-            else ExtRisk.finite (qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
-            fun a₀ =>
-              ExtRisk.finite (qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀)) := by
-          funext a₀
-          split_ifs
-          rfl
-        dsimp only
+      · dsimp only
         split_ifs
-        rw [hfn]
         intro η hη
         have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)
         have hcut : 0 < η / ((k : ℝ) * (qVar s - qEndpoint s R)) := by positivity
@@ -1453,28 +1426,11 @@ noncomputable def q4_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) :
       ?_, ?_, ?_⟩
     · intro k Δ _hΔ
       by_cases hk : k = 0
-      · have hfn : (fun a₀ => if k = 0 then ExtRisk.finite 1
-            else ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
-              (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
-            fun _ => ExtRisk.finite 1 := by
-          funext a₀
-          split_ifs
-          rfl
-        dsimp only
+      · dsimp only
         split_ifs
-        rw [hfn]
         exact tendstoDownZero_const_finite 1
-      · have hfn : (fun a₀ => if k = 0 then ExtRisk.finite 1
-            else ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
-              (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀))) =
-            fun a₀ => ExtRisk.finite (qEndpoint s R + adcLeadingSlope Δ R s +
-              (qVar s - qEndpoint s R) / (1 + (k : ℝ) * a₀)) := by
-          funext a₀
-          split_ifs
-          rfl
-        dsimp only
+      · dsimp only
         split_ifs
-        rw [hfn]
         intro η hη
         have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)
         have hcut : 0 < η / ((k : ℝ) * (qVar s - qEndpoint s R)) := by positivity
@@ -1505,25 +1461,11 @@ noncomputable def q4_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) :
     · refine ⟨fun k => if k = 0 then ExtRisk.finite 1 else ExtRisk.finite (qVar s), ?_, ?_⟩
       · intro k
         by_cases hk : k = 0
-        · have hfn : (fun Δ => if k = 0 then ExtRisk.finite 1
-              else ExtRisk.finite (qVar s + adcLeadingSlope Δ R s)) =
-              fun _ => ExtRisk.finite 1 := by
-            funext Δ
-            split_ifs
-            rfl
-          dsimp only
+        · dsimp only
           split_ifs
-          rw [hfn]
           exact tendstoDownZero_const_finite 1
-        · have hfn : (fun Δ => if k = 0 then ExtRisk.finite 1
-              else ExtRisk.finite (qVar s + adcLeadingSlope Δ R s)) =
-              fun Δ => ExtRisk.finite (qVar s + adcLeadingSlope Δ R s) := by
-            funext Δ
-            split_ifs
-            rfl
-          dsimp only
+        · dsimp only
           split_ifs
-          rw [hfn]
           exact hadc_tendsto_v
       · intro η hη
         refine ⟨1, fun k hk => ?_⟩

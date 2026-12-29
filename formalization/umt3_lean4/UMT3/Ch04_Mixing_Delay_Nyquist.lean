@@ -752,7 +752,7 @@ theorem g9_adc_coefficient_blind_to_exponent_jump (R s Δ α₁ α₂ : ℝ)
         dsimp [δ]
         ring
       have h1 : τ ^ (-(1 / α₂)) ≤ τ ^ δ * (τ ^ (-2 : ℤ) * Real.log (Real.exp 1 / τ)) := by
-        rw [hnum_eq, mul_assoc]
+        rw [hnum_eq]
         have hτδ_nonneg : 0 ≤ τ ^ δ := by positivity
         have hτ2_nonneg : 0 ≤ τ ^ (-2 : ℤ) := by positivity
         calc
