@@ -927,8 +927,8 @@ lemma rowMat_cellA0_sqNorm (s : Fin 2 → ℂ) (v : ℂ) (hT : ℝ) (hhT : 0 < h
       dsimp [k, cellK]
       simp only [map_mul, Complex.conj_ofReal]
       ring
-    rw [Complex.normSq_add, Complex.normSq_add, Complex.normSq_mul, Complex.normSq_mul,
-      Complex.normSq_mul, Complex.normSq_mul, Complex.normSq_ofReal]
+    rw [Complex.normSq_add, Complex.normSq_add]
+    simp only [Complex.normSq_mul, Complex.normSq_ofReal]
     have hcross_re :
         ((a : ℂ) * sperp 0 * conj (w * k 0)).re + ((a : ℂ) * sperp 1 * conj (w * k 1)).re = 0 := by
       rw [← Complex.add_re, hc1, horth, mul_zero, Complex.zero_re]
@@ -2023,8 +2023,8 @@ theorem s4_transported_residual_invariant
         dsimp [k, cellK]
         simp only [map_mul, Complex.conj_ofReal]
         ring
-      rw [Complex.normSq_add, Complex.normSq_add, Complex.normSq_mul, Complex.normSq_mul,
-        Complex.normSq_mul, Complex.normSq_mul, Complex.normSq_ofReal]
+      rw [Complex.normSq_add, Complex.normSq_add]
+      simp only [Complex.normSq_mul, Complex.normSq_ofReal]
       have hcross_re :
           (((1 - a : ℝ) : ℂ) * rperp 0 * conj (w * k 0)).re +
             (((1 - a : ℝ) : ℂ) * rperp 1 * conj (w * k 1)).re = 0 := by
@@ -2113,7 +2113,7 @@ theorem s4_machin_phase_reduction_and_precision :
     rw [h2pow, div_lt_div_iff₀ (by positivity) (by positivity)]
     have hmul : (513 : ℝ) * (2 : ℝ) ^ 2289 < (2 : ℝ) ^ 15 * (2 : ℝ) ^ 2289 :=
       mul_lt_mul_of_pos_right h513 (by positivity)
-    linarith
+    simpa only [one_mul] using hmul
   · have h2pow : (2 : ℝ) ^ 2289 = (2 : ℝ) ^ 2048 * (2 : ℝ) ^ 241 := by rw [← pow_add]
     have hpos : (2 : ℝ) ^ 2048 ≠ 0 := by positivity
     rw [h2pow]
@@ -2202,7 +2202,16 @@ theorem s5_inactive_exact_preservation {α β : Type} {d : ℕ}
   have heq := runSteps_false_eq native side n st
   refine ⟨heq, congrArg serialize heq, ?_⟩
   intro k _hk i
-  rw [heq]
+  have hget : ∀ (l₁ l₂ : List β) (_h : l₁ = l₂)
+      (hk1 : k < l₁.length) (hk2 : k < l₂.length),
+      l₁.get ⟨k, hk1⟩ = l₂.get ⟨k, hk2⟩ := by
+    intro l₁ l₂ h
+    subst h
+    intro _ _
+    rfl
+  rw [hget (runSteps native side false n st).1 (runNativeOnly native n st).1
+    (congrArg Prod.fst heq) _hk
+    (by rw [← runSteps_false_eq native side n st]; exact _hk)]
   simp only [sub_self, abs_zero]
 
 /-- **Claim S5 (`[Full General]`) — Orthogonal protected-subspace injection annihilation**:

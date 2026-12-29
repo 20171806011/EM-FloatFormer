@@ -770,9 +770,28 @@ theorem i9_three_way_kernel_decision {n : ℕ} (edges : List (PairEdge n))
       ring
     change (v0.addSmul (t : ℂ) w0).q.re = 1 + bcoef * t + ccoef * t ^ 2
     rw [hexpand]
-    simp only [Complex.add_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-      zero_mul, sub_zero]
+    simp only [Complex.add_re, Complex.re_ofReal_mul]
+    dsimp only [bcoef, ccoef]
     rw [hq1re]
+    ring
+
+lemma intertwines_mat2C_iff {n : ℕ} (T : Fin n → Traceless2C) (f g : Fin n)
+    (a b c d : ℂ) :
+    Intertwines T ⟨f, g, mat2C a b c d⟩ ↔
+      (T f).p * a + (T f).b * c =
+        a * starRingEnd ℂ (T g).p + b * starRingEnd ℂ (T g).b ∧
+      (T f).p * b + (T f).b * d =
+        a * starRingEnd ℂ (T g).c - b * starRingEnd ℂ (T g).p ∧
+      (T f).c * a - (T f).p * c =
+        c * starRingEnd ℂ (T g).p + d * starRingEnd ℂ (T g).b ∧
+      (T f).c * b - (T f).p * d =
+        c * starRingEnd ℂ (T g).c - d * starRingEnd ℂ (T g).p := by
+  unfold Intertwines
+  rw [mat2C_eq_iff]
+  unfold cMatMul adjoint2C Traceless2C.toMat mat2C
+  simp only [Fin.sum_univ_two, Fin.isValue, map_neg]
+  refine and_congr ?_ (and_congr ?_ (and_congr ?_ ?_)) <;>
+    exact ⟨fun h => by linear_combination h, fun h => by linear_combination h⟩
     dsimp only [bcoef, ccoef]
     ring
   have hq_pos : 0 < ((T₀ r).addSmul (t0 : ℂ) (W r)).q.re := by
@@ -909,7 +928,8 @@ theorem i9_odd_cycle_skew_obstruction :
     ¬ ∃ T : Fin 3 → Traceless2C, IsCompatibleTuple edges T := by
   intro L₁₂ edges
   refine ⟨?_, ?_, ?_⟩
-  · let Tw : Fin 3 → Traceless2C := fun f => if f = 0 then ⟨0, 1, -1⟩ else ⟨0, -1, 1⟩
+  · let Tw : Fin 3 → Traceless2C := fun f =>
+      match f.1 with | 0 => ⟨0, 1, -1⟩ | _ => ⟨0, -1, 1⟩
     refine ⟨Tw, ?_, ?_⟩
     · intro f h
       rcases f with ⟨_ | _ | _ | k, hk⟩
@@ -920,20 +940,20 @@ theorem i9_odd_cycle_skew_obstruction :
     · intro e he
       simp only [edges, List.mem_cons, List.not_mem_nil, or_false] at he
       rcases he with rfl | rfl | rfl
-      · unfold Intertwines; rw [mat2C_eq_iff]
+      · unfold id2C
+        rw [intertwines_mat2C_iff]
         dsimp only [Tw]
-        unfold cMatMul adjoint2C id2C Traceless2C.toMat mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, map_neg, map_one, map_zero, neg_zero]
+        simp only [map_neg, map_one, map_zero]
         refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
-      · unfold Intertwines; rw [mat2C_eq_iff]
+      · unfold id2C
+        rw [intertwines_mat2C_iff]
         dsimp only [Tw]
-        unfold cMatMul adjoint2C id2C Traceless2C.toMat mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, map_neg, map_one, map_zero, neg_zero]
+        simp only [map_neg, map_one, map_zero]
         refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
-      · unfold Intertwines; rw [mat2C_eq_iff]
-        dsimp only [L₁₂, Tw]
-        unfold cMatMul adjoint2C Traceless2C.toMat mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, map_neg, map_one, map_zero, neg_zero]
+      · dsimp only [L₁₂]
+        rw [intertwines_mat2C_iff]
+        dsimp only [Tw]
+        simp only [map_neg, map_one, map_zero]
         refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
   · intro T hcomp
     have h01 : Intertwines T ⟨0, 1, id2C⟩ := hcomp _ (by simp [edges])
@@ -999,7 +1019,8 @@ theorem i9_odd_cycle_skew_obstruction :
     rw [hq_final]
     refine ⟨?_, ?_⟩
     · simp only [sq, Complex.neg_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
-        mul_zero, add_zero, neg_zero]
+        mul_zero]
+      ring
     · simp only [sq, Complex.neg_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
         mul_zero, sub_zero]
       nlinarith [sq_nonneg (T 0).b.re]
@@ -1077,8 +1098,11 @@ theorem i9_jordan_nilpotent_obstruction :
   intro Jmat edges
   refine ⟨?_, ?_⟩
   · let Tw : Fin 4 → Traceless2C := fun f =>
-      if f = 0 then ⟨0, 1, 0⟩ else if f = 1 then ⟨0, 0, 1⟩
-      else if f = 2 then ⟨0, 1, 0⟩ else ⟨0, 0, 1⟩
+      match f.1 with
+      | 0 => ⟨0, 1, 0⟩
+      | 1 => ⟨0, 0, 1⟩
+      | 2 => ⟨0, 1, 0⟩
+      | _ => ⟨0, 0, 1⟩
     refine ⟨Tw, ?_, ?_⟩
     · intro f h
       rcases f with ⟨_ | _ | _ | _ | k, hk⟩
@@ -1090,25 +1114,25 @@ theorem i9_jordan_nilpotent_obstruction :
     · intro e he
       simp only [edges, List.mem_cons, List.not_mem_nil, or_false] at he
       rcases he with rfl | rfl | rfl | rfl
-      · unfold Intertwines; rw [mat2C_eq_iff]
+      · unfold id2C
+        rw [intertwines_mat2C_iff]
         dsimp only [Tw]
-        unfold cMatMul adjoint2C id2C Traceless2C.toMat mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero, neg_zero]
+        simp only [map_one, map_zero]
         refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
-      · unfold Intertwines; rw [mat2C_eq_iff]
+      · unfold id2C
+        rw [intertwines_mat2C_iff]
         dsimp only [Tw]
-        unfold cMatMul adjoint2C id2C Traceless2C.toMat mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero, neg_zero]
+        simp only [map_one, map_zero]
         refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
-      · unfold Intertwines; rw [mat2C_eq_iff]
+      · unfold id2C
+        rw [intertwines_mat2C_iff]
         dsimp only [Tw]
-        unfold cMatMul adjoint2C id2C Traceless2C.toMat mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero, neg_zero]
+        simp only [map_one, map_zero]
         refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
-      · unfold Intertwines; rw [mat2C_eq_iff]
-        dsimp only [Jmat, Tw]
-        unfold cMatMul adjoint2C Traceless2C.toMat mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero, neg_zero]
+      · dsimp only [Jmat]
+        rw [intertwines_mat2C_iff]
+        dsimp only [Tw]
+        simp only [map_one, map_zero]
         refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
   · rintro ⟨T, hq, hcomp⟩
     have h01 : Intertwines T ⟨0, 1, id2C⟩ := hcomp _ (by simp [edges])
@@ -1455,8 +1479,10 @@ theorem i10_tree_design_always_ambiguous {n : ℕ} (hn : 0 < n)
           rw [heval_root (k + 1) (fun _ => R) f hp]
           exact hRq
         | some p =>
-          change (match (tree f).parent with | none => R | some q =>
-              propagateChild (tree f).edgeMat (evalAt k (fun _ => R) q)).q = 1
+          change (match (tree f).parent with
+            | none => R
+            | some q =>
+                propagateChild (tree f).edgeMat (evalAt k (fun _ => R) q)).q = 1
           rw [hp]
           exact (propagateChild_intertwines_and_q (tree f).edgeMat (tree f).hdet
             (evalAt k (fun _ => R) p) (ih p)).2
@@ -1467,8 +1493,10 @@ theorem i10_tree_design_always_ambiguous {n : ℕ} (hn : 0 < n)
       intro f p hp
       have h1 : build R f = propagateChild (tree f).edgeMat (evalAt maxD (fun _ => R) p) := by
         dsimp only [build]
-        change (match (tree f).parent with | none => R | some q =>
-          propagateChild (tree f).edgeMat (evalAt maxD (fun _ => R) q)) = _
+        change (match (tree f).parent with
+          | none => R
+          | some q =>
+              propagateChild (tree f).edgeMat (evalAt maxD (fun _ => R) q)) = _
         rw [hp]
       rw [h1, ← heval_stabilize maxD (fun _ => R) p (hle_max p)]
     rcases hvalid.2 e he with ⟨hp, hmat⟩ | ⟨hp, hmat⟩
@@ -1589,17 +1617,17 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
     · intro e he
       simp only [edges0, List.mem_cons, List.not_mem_nil, or_false] at he
       rcases he with rfl | rfl | rfl <;>
-        · unfold Intertwines; rw [mat2C_eq_iff]
-          unfold cMatMul adjoint2C id2C Traceless2C.toMat mat2C
-          simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero, map_neg]
+        · unfold id2C
+          rw [intertwines_mat2C_iff]
+          simp only [map_one, map_zero]
           refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
     · intro _; unfold Traceless2C.q; ring
     · intro e he
       simp only [edges0, List.mem_cons, List.not_mem_nil, or_false] at he
       rcases he with rfl | rfl | rfl <;>
-        · unfold Intertwines; rw [mat2C_eq_iff]
-          unfold cMatMul adjoint2C id2C Traceless2C.toMat mat2C
-          simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero]
+        · unfold id2C
+          rw [intertwines_mat2C_iff]
+          simp only [map_one, map_zero]
           refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
     · intro hEq
       exact one_ne_zero (congrArg Traceless2C.p (congrFun hEq 0))
@@ -1611,18 +1639,17 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
     intro e he
     simp only [edgesε, List.mem_cons, List.not_mem_nil, or_false] at he
     rcases he with rfl | rfl | rfl
-    · unfold Intertwines; rw [mat2C_eq_iff]
-      unfold cMatMul adjoint2C id2C Traceless2C.toMat mat2C
-      simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero, map_neg]
+    · unfold id2C
+      rw [intertwines_mat2C_iff]
+      simp only [map_one, map_zero]
       refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
-    · unfold Intertwines; rw [mat2C_eq_iff]
-      unfold cMatMul adjoint2C id2C Traceless2C.toMat mat2C
-      simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero, map_neg]
+    · unfold id2C
+      rw [intertwines_mat2C_iff]
+      simp only [map_one, map_zero]
       refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
-    · unfold Intertwines; rw [mat2C_eq_iff]
-      dsimp only [Dε]
-      unfold cMatMul adjoint2C Traceless2C.toMat mat2C
-      simp only [Fin.sum_univ_two, Fin.isValue, map_one, map_zero, map_neg]
+    · dsimp only [Dε]
+      rw [intertwines_mat2C_iff]
+      simp only [map_one, map_zero]
       refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
   · intro T hcomp
     have h01 := hcomp.2 ⟨0, 1, id2C⟩ (by simp [edgesε])
@@ -1650,22 +1677,23 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
     rw [mat2C_eq_iff] at h12
     dsimp only [Dε] at h12
     unfold cMatMul adjoint2C Traceless2C.toMat mat2C at h12
-    simp only [Fin.sum_univ_two, Fin.isValue, map_add, map_mul, map_one, Complex.conj_ofReal,
-      Complex.conj_I, mul_one, mul_zero, one_mul, zero_mul, add_zero, zero_add] at h12
+    simp only [Fin.sum_univ_two, Fin.isValue, mul_one, mul_zero, one_mul, zero_mul, add_zero,
+      zero_add] at h12
     rcases h12 with ⟨_, e01, e10, _⟩
     simp only [hb1, hc1, hb2, hc2, hss] at e01 e10
-    have hb_eq : (T 0).b * (1 - (ε : ℂ) * Complex.I) = (T 0).b * 1 := by
-      linear_combination -e10
-    have hc_eq : (T 0).c * (1 - (ε : ℂ) * Complex.I) = (T 0).c * 1 := by
-      linear_combination e01
     have hεI_ne : (ε : ℂ) * Complex.I ≠ 0 :=
       mul_ne_zero (Complex.ofReal_ne_zero.mpr hε) Complex.I_ne_zero
-    have hb_zero : (T 0).b = 0 := by
-      have hmul : (T 0).b * ((ε : ℂ) * Complex.I) = 0 := by linear_combination -hb_eq
-      exact (mul_eq_zero.mp hmul).resolve_right hεI_ne
+    have e01c := congrArg (starRingEnd ℂ) e01
+    simp only [map_mul, map_add, map_one, Complex.conj_ofReal, Complex.conj_I, hss] at e01c
     have hc_zero : (T 0).c = 0 := by
-      have hmul : (T 0).c * ((ε : ℂ) * Complex.I) = 0 := by linear_combination -hc_eq
-      exact (mul_eq_zero.mp hmul).resolve_right hεI_ne
+      have hmul : (T 0).c * (2 * ((ε : ℂ) * Complex.I)) = 0 := by
+        linear_combination -e01c + e10
+      have h2εI : (2 : ℂ) * ((ε : ℂ) * Complex.I) ≠ 0 :=
+        mul_ne_zero (by norm_num) hεI_ne
+      exact (mul_eq_zero.mp hmul).resolve_right h2εI
+    have hb_zero : (T 0).b = 0 := by
+      rw [hc_zero, map_zero, zero_mul] at e01
+      exact e01.symm
     have hq0 := hcomp.1 0
     unfold Traceless2C.q at hq0
     rw [hb_zero, hc_zero, mul_zero, add_zero] at hq0
@@ -1689,9 +1717,9 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
         · rw [hc2, hb_zero, map_zero]
       funext f
       rcases f with ⟨_ | _ | _ | k, hk⟩
-      · exact hT0
-      · exact hT1
-      · exact hT2
+      · rw [hT0]; ext <;> simp [negTuple, Traceless2C.neg]
+      · rw [hT1]; ext <;> simp [negTuple, Traceless2C.neg]
+      · rw [hT2]; ext <;> simp [negTuple, Traceless2C.neg]
       · omega
     · right
       have hT0 : T 0 = ⟨-1, 0, 0⟩ := by ext <;> assumption
@@ -1707,9 +1735,9 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
         · rw [hc2, hb_zero, map_zero]
       funext f
       rcases f with ⟨_ | _ | _ | k, hk⟩
-      · exact hT0
-      · exact hT1
-      · exact hT2
+      · rw [hT0]; ext <;> simp [negTuple, Traceless2C.neg]
+      · rw [hT1]; ext <;> simp [negTuple, Traceless2C.neg]
+      · rw [hT2]; ext <;> simp [negTuple, Traceless2C.neg]
       · omega
 
 /-- Stacked Frobenius norm squared `G(T) = ∑ f, ‖T_f‖_F²`. -/
@@ -1982,8 +2010,6 @@ theorem i10_odd_cycle_radius_certificate :
       dsimp only [p1r, p1i, c1r, c1i, p2r, p2i, c2r, c2i]
       ring
     unfold frobSq2C
-    rw [Fin.sum_univ_two, Fin.sum_univ_two]
-    dsimp only [Fin.isValue]
     rw [he00, he01, he10, he11]
     ring
   have htf : tupleFrobSq T =
@@ -2031,69 +2057,86 @@ theorem i10_odd_cycle_radius_certificate :
   have hzero : B1 = 0 ∧ B2 = 0 := ⟨by linarith, by linarith⟩
   have hsq_zero : ∀ {c x : ℝ}, 0 < c → c * x ^ 2 = 0 → x = 0 := fun {c x} hc h =>
     sq_eq_zero_iff.mp ((mul_eq_zero.mp h).resolve_left hc.ne')
-  have h9_zero : ∀ {c1 c2 c3 c4 c5 c6 c7 c8 c9 x1 x2 x3 x4 x5 x6 x7 x8 x9 : ℝ},
-      0 < c1 → 0 < c2 → 0 < c3 → 0 < c4 → 0 < c5 → 0 < c6 → 0 < c7 → 0 < c8 → 0 < c9 →
-      c1 * x1 ^ 2 + c2 * x2 ^ 2 + c3 * x3 ^ 2 + c4 * x4 ^ 2 + c5 * x5 ^ 2 +
-        c6 * x6 ^ 2 + c7 * x7 ^ 2 + c8 * x8 ^ 2 + c9 * x9 ^ 2 = 0 →
-      x1 = 0 ∧ x2 = 0 ∧ x3 = 0 ∧ x4 = 0 ∧ x5 = 0 ∧ x6 = 0 ∧ x7 = 0 ∧ x8 = 0 ∧ x9 = 0 := by
-    intro c1 c2 c3 c4 c5 c6 c7 c8 c9 x1 x2 x3 x4 x5 x6 x7 x8 x9
-      h1 h2 h3 h4 h5 h6 h7 h8 h9 hsum
-    have t1 : 0 ≤ c1 * x1 ^ 2 := mul_nonneg h1.le (sq_nonneg _)
-    have t2 : 0 ≤ c2 * x2 ^ 2 := mul_nonneg h2.le (sq_nonneg _)
-    have t3 : 0 ≤ c3 * x3 ^ 2 := mul_nonneg h3.le (sq_nonneg _)
-    have t4 : 0 ≤ c4 * x4 ^ 2 := mul_nonneg h4.le (sq_nonneg _)
-    have t5 : 0 ≤ c5 * x5 ^ 2 := mul_nonneg h5.le (sq_nonneg _)
-    have t6 : 0 ≤ c6 * x6 ^ 2 := mul_nonneg h6.le (sq_nonneg _)
-    have t7 : 0 ≤ c7 * x7 ^ 2 := mul_nonneg h7.le (sq_nonneg _)
-    have t8 : 0 ≤ c8 * x8 ^ 2 := mul_nonneg h8.le (sq_nonneg _)
-    have t9 : 0 ≤ c9 * x9 ^ 2 := mul_nonneg h9.le (sq_nonneg _)
-    exact ⟨
-      hsq_zero h1 (le_antisymm (by linarith only [t2, t3, t4, t5, t6, t7, t8, t9, hsum]) t1),
-      hsq_zero h2 (le_antisymm (by linarith only [t1, t3, t4, t5, t6, t7, t8, t9, hsum]) t2),
-      hsq_zero h3 (le_antisymm (by linarith only [t1, t2, t4, t5, t6, t7, t8, t9, hsum]) t3),
-      hsq_zero h4 (le_antisymm (by linarith only [t1, t2, t3, t5, t6, t7, t8, t9, hsum]) t4),
-      hsq_zero h5 (le_antisymm (by linarith only [t1, t2, t3, t4, t6, t7, t8, t9, hsum]) t5),
-      hsq_zero h6 (le_antisymm (by linarith only [t1, t2, t3, t4, t5, t7, t8, t9, hsum]) t6),
-      hsq_zero h7 (le_antisymm (by linarith only [t1, t2, t3, t4, t5, t6, t8, t9, hsum]) t7),
-      hsq_zero h8 (le_antisymm (by linarith only [t1, t2, t3, t4, t5, t6, t7, t9, hsum]) t8),
-      hsq_zero h9 (le_antisymm (by linarith only [t1, t2, t3, t4, t5, t6, t7, t8, hsum]) t9)⟩
+  have hsum2_zero : ∀ {u v : ℝ}, 0 ≤ u → 0 ≤ v → u + v = 0 → u = 0 ∧ v = 0 :=
+    fun hu hv huv => ⟨le_antisymm (by linarith only [hv, huv]) hu,
+      le_antisymm (by linarith only [hu, huv]) hv⟩
   have h1_all : u0₁ = 0 ∧ ubp₁ = 0 ∧ ubm₁ = 0 ∧ sp₁ = 0 ∧ dp₁ = 0 ∧
       sbp₁ = 0 ∧ sbm₁ = 0 ∧ dbp₁ = 0 ∧ dbm₁ = 0 := by
     have hB1z : B1 = 0 := hzero.1
     dsimp only [B1] at hB1z
-    rcases h9_zero (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-        (by norm_num) (by norm_num) (by norm_num) (by norm_num) hB1z with
-      ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9⟩
-    exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith,
+    rcases hsum2_zero (by positivity) (by positivity) hB1z with ⟨s18, t9⟩
+    rcases hsum2_zero (by positivity) (by positivity) s18 with ⟨s17, t8⟩
+    rcases hsum2_zero (by positivity) (by positivity) s17 with ⟨s16, t7⟩
+    rcases hsum2_zero (by positivity) (by positivity) s16 with ⟨s15, t6⟩
+    rcases hsum2_zero (by positivity) (by positivity) s15 with ⟨s14, t5⟩
+    rcases hsum2_zero (by positivity) (by positivity) s14 with ⟨s13, t4⟩
+    rcases hsum2_zero (by positivity) (by positivity) s13 with ⟨s12, t3⟩
+    rcases hsum2_zero (by positivity) (by positivity) s12 with ⟨t1, t2⟩
+    have e1 := hsq_zero (by norm_num) t1
+    have e2 := hsq_zero (by norm_num) t2
+    have e3 := hsq_zero (by norm_num) t3
+    have e4 := hsq_zero (by norm_num) t4
+    have e5 := hsq_zero (by norm_num) t5
+    have e6 := hsq_zero (by norm_num) t6
+    have e7 := hsq_zero (by norm_num) t7
+    have e8 := hsq_zero (by norm_num) t8
+    have e9 := hsq_zero (by norm_num) t9
+    exact ⟨by linarith only [e1, e4, e6, e8], by linarith only [e2, e6],
+      by linarith only [e3, e7], by linarith only [e4, e8], by linarith only [e5, e6],
       e6, e7, e8, e9⟩
   have h2_all : u0₂ = 0 ∧ ubp₂ = 0 ∧ ubm₂ = 0 ∧ sp₂ = 0 ∧ dp₂ = 0 ∧
       sbp₂ = 0 ∧ sbm₂ = 0 ∧ dbp₂ = 0 ∧ dbm₂ = 0 := by
     have hB2z : B2 = 0 := hzero.2
     dsimp only [B2] at hB2z
-    rcases h9_zero (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-        (by norm_num) (by norm_num) (by norm_num) (by norm_num) hB2z with
-      ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9⟩
-    exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith,
+    rcases hsum2_zero (by positivity) (by positivity) hB2z with ⟨s18, t9⟩
+    rcases hsum2_zero (by positivity) (by positivity) s18 with ⟨s17, t8⟩
+    rcases hsum2_zero (by positivity) (by positivity) s17 with ⟨s16, t7⟩
+    rcases hsum2_zero (by positivity) (by positivity) s16 with ⟨s15, t6⟩
+    rcases hsum2_zero (by positivity) (by positivity) s15 with ⟨s14, t5⟩
+    rcases hsum2_zero (by positivity) (by positivity) s14 with ⟨s13, t4⟩
+    rcases hsum2_zero (by positivity) (by positivity) s13 with ⟨s12, t3⟩
+    rcases hsum2_zero (by positivity) (by positivity) s12 with ⟨t1, t2⟩
+    have e1 := hsq_zero (by norm_num) t1
+    have e2 := hsq_zero (by norm_num) t2
+    have e3 := hsq_zero (by norm_num) t3
+    have e4 := hsq_zero (by norm_num) t4
+    have e5 := hsq_zero (by norm_num) t5
+    have e6 := hsq_zero (by norm_num) t6
+    have e7 := hsq_zero (by norm_num) t7
+    have e8 := hsq_zero (by norm_num) t8
+    have e9 := hsq_zero (by norm_num) t9
+    exact ⟨by linarith only [e1, e4, e6, e8], by linarith only [e2, e6],
+      by linarith only [e3, e7], by linarith only [e4, e8], by linarith only [e5, e6],
       e6, e7, e8, e9⟩
   obtain ⟨f, hf⟩ := hnz
   rcases h1_all with ⟨hp0r, hubp1, hubm1, hsp1, hdp1, hsbp1, hsbm1, hdbp1, hdbm1⟩
   rcases h2_all with ⟨hp0i, hubp2, hubm2, hsp2, hdp2, hsbp2, hsbm2, hdbp2, hdbm2⟩
-  have hzero_coords :
-      (p0r = 0 ∧ p0i = 0 ∧ b0r = 0 ∧ b0i = 0 ∧ c0r = 0 ∧ c0i = 0) ∧
-      (p1r = 0 ∧ p1i = 0 ∧ b1r = 0 ∧ b1i = 0 ∧ c1r = 0 ∧ c1i = 0) ∧
-      (p2r = 0 ∧ p2i = 0 ∧ b2r = 0 ∧ b2i = 0 ∧ c2r = 0 ∧ c2i = 0) := by
-    refine ⟨⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩ <;>
-      linarith
+  clear he01 he02 he12 htf hq0re hB1_eq hB2_eq hid hB1_nn hB2_nn hle hzero hsq_zero hsum2_zero
+  have hp0r' : p0r = 0 := hp0r
+  have hp0i' : p0i = 0 := hp0i
+  have hb0r' : b0r = 0 := by linarith only [hubp2, hubm2]
+  have hc0r' : c0r = 0 := by linarith only [hubp2, hubm2]
+  have hb0i' : b0i = 0 := by linarith only [hubp1, hubm1]
+  have hc0i' : c0i = 0 := by linarith only [hubp1, hubm1]
+  have hp1r' : p1r = 0 := by linarith only [hsp1, hdp1]
+  have hp2r' : p2r = 0 := by linarith only [hsp1, hdp1]
+  have hp1i' : p1i = 0 := by linarith only [hsp2, hdp2]
+  have hp2i' : p2i = 0 := by linarith only [hsp2, hdp2]
+  have hb1i' : b1i = 0 := by linarith only [hsbp1, hsbm1, hdbp1, hdbm1]
+  have hb2i' : b2i = 0 := by linarith only [hsbp1, hsbm1, hdbp1, hdbm1]
+  have hc1i' : c1i = 0 := by linarith only [hsbp1, hsbm1, hdbp1, hdbm1]
+  have hc2i' : c2i = 0 := by linarith only [hsbp1, hsbm1, hdbp1, hdbm1]
+  have hb1r' : b1r = 0 := by linarith only [hsbp2, hsbm2, hdbp2, hdbm2]
+  have hb2r' : b2r = 0 := by linarith only [hsbp2, hsbm2, hdbp2, hdbm2]
+  have hc1r' : c1r = 0 := by linarith only [hsbp2, hsbm2, hdbp2, hdbm2]
+  have hc2r' : c2r = 0 := by linarith only [hsbp2, hsbm2, hdbp2, hdbm2]
   rcases f with ⟨_ | _ | _ | k, hk⟩
-  · apply hf; ext <;> [exact hzero_coords.1.1; exact hzero_coords.1.2.1;
-      exact hzero_coords.1.2.2.1; exact hzero_coords.1.2.2.2.1;
-      exact hzero_coords.1.2.2.2.2.1; exact hzero_coords.1.2.2.2.2.2]
-  · apply hf; ext <;> [exact hzero_coords.2.1.1; exact hzero_coords.2.1.2.1;
-      exact hzero_coords.2.1.2.2.1; exact hzero_coords.2.1.2.2.2.1;
-      exact hzero_coords.2.1.2.2.2.2.1; exact hzero_coords.2.1.2.2.2.2.2]
-  · apply hf; ext <;> [exact hzero_coords.2.2.1; exact hzero_coords.2.2.2.1;
-      exact hzero_coords.2.2.2.2.1; exact hzero_coords.2.2.2.2.2.1;
-      exact hzero_coords.2.2.2.2.2.2.1; exact hzero_coords.2.2.2.2.2.2.2]
+  · apply hf; ext <;> [exact hp0r'; exact hp0i'; exact hb0r'; exact hb0i';
+      exact hc0r'; exact hc0i']
+  · apply hf; ext <;> [exact hp1r'; exact hp1i'; exact hb1r'; exact hb1i';
+      exact hc1r'; exact hc1i']
+  · apply hf; ext <;> [exact hp2r'; exact hp2i'; exact hb2r'; exact hb2i';
+      exact hc2r'; exact hc2i']
   · omega
 
 end ClaimI10
@@ -2135,16 +2178,9 @@ theorem h6_iq_imbalance_inverse (α β c₁ c₂ : ℂ)
     rw [div_eq_iff hden_ne']
     ring
   · unfold iqImbalanceInv iqImbalanceMap
-    simp only [map_div₀, map_sub, map_mul, hss, Complex.conj_ofReal,
-      Complex.ofReal_sub, hnorm_eq]
-    have hsplit : α * ((starRingEnd ℂ α * c₁ - β * starRingEnd ℂ c₁) /
-          (α * starRingEnd ℂ α - β * starRingEnd ℂ β)) +
-        β * ((α * starRingEnd ℂ c₁ - starRingEnd ℂ β * c₁) /
-          (α * starRingEnd ℂ α - β * starRingEnd ℂ β)) =
-        (α * (starRingEnd ℂ α * c₁ - β * starRingEnd ℂ c₁) +
-          β * (α * starRingEnd ℂ c₁ - starRingEnd ℂ β * c₁)) /
-          (α * starRingEnd ℂ α - β * starRingEnd ℂ β) := by ring
-    rw [hsplit, div_eq_iff hden_ne']
+    simp only [map_div₀, map_sub, map_mul, hss, Complex.conj_ofReal]
+    rw [mul_div_assoc', mul_div_assoc', ← add_div, div_eq_iff hden_ne]
+    rw [Complex.ofReal_sub, hnorm_eq α, hnorm_eq β]
     ring
   · unfold iqImbalanceMap
     simp only [Complex.normSq_apply, map_add, map_mul, hss, Complex.mul_im, Complex.add_im,
@@ -2307,31 +2343,35 @@ theorem h6_one_port_characterization {n : ℕ} (_hn : 0 < n) :
         simp only [Complex.sub_re, Complex.one_re, Complex.mul_re, Complex.I_re,
           Complex.ofReal_re, Complex.I_im, Complex.ofReal_im, Complex.zero_re] at hre
         linarith
+      have hss : starRingEnd ℂ (starRingEnd ℂ zf1) = zf1 :=
+        Complex.ext (by simp) (by simp)
+      have h_ite0 : ∀ a b : ℂ, (if (0 : Fin 2) = 0 then a else b) = a :=
+        fun _ _ => by simp
+      have h_ite1 : ∀ a b : ℂ, (if (1 : Fin 2) = 0 then a else b) = b :=
+        fun _ _ => by simp
       refine ⟨1, starRingEnd ℂ zf1, one_ne_zero, ?_, hb_ne, hc_ne, ?_, ?_⟩
       · intro hc0
         exact hzf1_ne ((starRingEnd ℂ).injective (by rw [hc0, map_zero]))
       · rw [vec2C_eq_iff]
         unfold mulVec2C Traceless2C.toMat mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue]
-        rw [hpf]
+        simp only [Fin.isValue]
+        rw [h_ite0, h_ite1, hpf, hss]
         refine ⟨?_, ?_⟩
-        · dsimp only [zf1, d₁]; simp only [mul_one, map_one]; field_simp [hb_ne]; ring
+        · dsimp only [zf1, d₁]; simp only [mul_one, one_mul]; field_simp [hb_ne]; ring
         · have hc_eq : (T f).c = (1 + (t : ℂ) ^ 2) / (T f).b := by
             field_simp [hb_ne]; linear_combination hbc.symm
           rw [hc_eq]
           dsimp only [zf1, d₁]
-          simp only [mul_one, map_one]
+          simp only [mul_one, one_mul]
           field_simp [hb_ne]
           have hI2 : Complex.I ^ 2 = -1 := Complex.I_sq
           linear_combination (t : ℂ) ^ 2 * hI2
       · rw [vec2C_eq_iff]
-        have hss : starRingEnd ℂ (starRingEnd ℂ zf1) = zf1 :=
-          Complex.ext (by simp) (by simp)
         unfold mulVec2C Traceless2C.toMat mat2C
-        simp only [Fin.sum_univ_two, Fin.isValue]
-        rw [hpf]
+        simp only [Fin.isValue]
+        rw [h_ite0, h_ite1, hpf, hss]
         dsimp only [d₂]
-        rw [one_mul, hss]
+        rw [one_mul]
         have hratio_d : zf1 * starRingEnd ℂ ((t : ℂ) + Complex.I) =
             ((-1 - Complex.I * (t : ℂ)) / (T f).b) * ((t : ℂ) + Complex.I) := by
           simp only [zf1, map_add, Complex.conj_ofReal, Complex.conj_I]
@@ -2404,7 +2444,7 @@ theorem i11_odd_cycle_interval_and_fiber :
     · unfold OddCycleEq
       simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
         Finset.sum_const_zero, zero_add]
-      field_simp [ht_ne, ha_ne] <;> ring
+      field_simp [ht_ne, ha_ne]
     · intro hr _
       let j0 : Fin r := ⟨0, hr⟩
       refine ⟨fun _ => 0, (1 - c' * t ^ 2) / (2 * t * a),
@@ -2412,7 +2452,7 @@ theorem i11_odd_cycle_interval_and_fiber :
       · unfold OddCycleEq
         simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero,
           Finset.sum_const_zero, zero_add]
-        field_simp [ht_ne, ha_ne] <;> ring
+        field_simp [ht_ne, ha_ne]
       · unfold OddCycleEq
         have hsum : ∑ j : Fin r, h j * (if j = j0 then (1 : ℝ) else 0) ^ 2 = h j0 := by
           have hitem : ∀ j : Fin r, h j * (if j = j0 then (1 : ℝ) else 0) ^ 2 =
@@ -2534,8 +2574,8 @@ theorem i11_bipartite_quadratic_fiber :
         have hrew : a * z₀ ^ 2 + lin * z₀ + c = -(lin ^ 2 - 4 * a * c) / (4 * a) := by
           dsimp only [z₀]; field_simp [ha]; ring
         refine ⟨z₀, z₀, ?_, ?_, ?_, ?_⟩
-        · rw [hrew, hdisc, zero_div]
-        · rw [hrew, hdisc, zero_div]
+        · rw [hrew, hdisc, neg_zero, zero_div]
+        · rw [hrew, hdisc, neg_zero, zero_div]
         · intro _ z hz
           have hsq : (2 * a * z + lin) ^ 2 = 0 := by linear_combination 4 * a * hz + hdisc
           have hlin : 2 * a * z + lin = 0 := eq_zero_of_pow_eq_zero hsq
@@ -2584,8 +2624,12 @@ theorem i11_rank1_anchor_equation (t : ℝ) (lam : ℂ) (hlam : lam = 1 ∨ lam 
   · simp only [b0]; field_simp [ha₁]; ring
   · unfold T0 Traceless2C.q
     simp only [b0, c0]
-    field_simp [ha₀, ha₁]
-    linear_combination (a 1 * a 0) * hlam2
+    have hq_alg : ((lam - Complex.I * (t : ℂ)) * a 0 / a 1) *
+        ((lam + Complex.I * (t : ℂ)) * a 1 / a 0) = lam ^ 2 - (Complex.I * (t : ℂ)) ^ 2 := by
+      field_simp [ha₀, ha₁]
+      ring
+    rw [hq_alg]
+    linear_combination hlam2
   · rw [vec2C_eq_iff]
     unfold mulVec2C T0 Traceless2C.toMat mat2C
     simp only [b0, c0]
@@ -2774,21 +2818,20 @@ theorem i11_global_fiber_count {k : ℕ} (Sol : Fin k → ℝ → Set (Fin 1 →
         have hj01 : j0 ≠ j1 := by
           intro h
           exact Nat.zero_ne_one (congrArg Fin.val h)
-        have h0sol := h0_mem.2 j0
-        rw [hsqrt0] at h0sol
-        let X₁ : Fin k → Fin 1 → Traceless2C := fun j => Classical.choose (h0_mem.2 j)
+        have h0sol : ∀ j : Fin k, ∃ x, x ∈ Sol j 0 := fun j => by
+          have h := h0_mem.2 j
+          rwa [hsqrt0] at h
+        let X₁ : Fin k → Fin 1 → Traceless2C := fun j => Classical.choose (h0sol j)
         let X₂ : Fin k → Fin 1 → Traceless2C := fun j =>
           if j = j0 then negTuple (X₁ j0) else X₁ j
-        have hX₁ : ∀ j, X₁ j ∈ Sol j 0 := fun j => by
-          have hs := Classical.choose_spec (h0_mem.2 j)
-          rwa [hsqrt0] at hs
+        have hX₁ : ∀ j, X₁ j ∈ Sol j 0 := fun j => Classical.choose_spec (h0sol j)
         have hX₂ : ∀ j, X₂ j ∈ Sol j 0 := by
           intro j
           by_cases hj : j = j0
-          · subst hj
-            have hite : X₂ j = negTuple (X₁ j) := by simp [X₂]
+          · rw [hj]
+            have hite : X₂ j0 = negTuple (X₁ j0) := by simp [X₂]
             rw [hite]
-            have h1 := (hsym j 0 (X₁ j)).mp (hX₁ j)
+            have h1 := (hsym j0 0 (X₁ j0)).mp (hX₁ j0)
             rwa [neg_zero] at h1
           · have hite : X₂ j = X₁ j := by simp [X₂, hj]
             rw [hite]
@@ -2852,8 +2895,10 @@ theorem i11_caf_tree_identifiable :
   have hint_check : ∀ (t : ℝ) (b c : ℂ),
       let T₀ : Traceless2C := ⟨Complex.I * (t : ℂ), b, c⟩
       (∃ T₁ T₂ : Traceless2C, (T₁.p = Complex.I * (t : ℂ) ∧ T₂.p = Complex.I * (t : ℂ)) ∧
-        Intertwines (fun f => if f = 0 then T₀ else if f = 1 then T₁ else T₂) ⟨0, 1, L₀₁⟩ ∧
-        Intertwines (fun f => if f = 0 then T₀ else if f = 1 then T₁ else T₂) ⟨0, 2, L₀₂⟩) →
+        Intertwines (fun (f : Fin 3) => if f = 0 then T₀ else if f = 1 then T₁ else T₂)
+          ⟨0, 1, L₀₁⟩ ∧
+        Intertwines (fun (f : Fin 3) => if f = 0 then T₀ else if f = 1 then T₁ else T₂)
+          ⟨0, 2, L₀₂⟩) →
       b = (t : ℂ) ∧ c = 2 * (t : ℂ) := by
     intro t b c T₀ ⟨T₁, T₂, ⟨hp1, hp2⟩, h01, h02⟩
     unfold Intertwines at h01 h02
@@ -3055,7 +3100,7 @@ lemma vecNorm_add_le {d : ℕ} (x y : Fin d → ℝ) :
     have hy := Real.sq_sqrt (vecSqNorm_nonneg y)
     unfold vecNorm at hcs ⊢
     nlinarith
-  have hroot := Real.le_sqrt_of_sq_le hsq
+  have hroot := Real.sqrt_le_sqrt hsq
   rwa [Real.sqrt_sq (add_nonneg (vecNorm_nonneg x) (vecNorm_nonneg y))] at hroot
 
 /-- Euclidean vector norm of `(-v)` equals `vecNorm v`. -/
@@ -3128,7 +3173,6 @@ lemma q_sub_abs_le (X Y : Traceless2C) (M e : ℝ)
   let S : Traceless2C := ⟨X.p + Y.p, X.b + Y.b, X.c + Y.c⟩
   have hD_frob : D.frobSq = frobSq2C (fun i j => Y.toMat i j - X.toMat i j) := by
     unfold D Traceless2C.frobSq frobSq2C Traceless2C.toMat mat2C
-    simp only [Fin.sum_univ_two, Fin.isValue]
     have hneg : -Y.p - -X.p = -(Y.p - X.p) := by ring
     rw [hneg, Complex.normSq_neg]
     ring
@@ -3286,7 +3330,7 @@ theorem i12_quantitative_stability_bounds :
       have hsq : ‖z₀‖ ^ 2 = (1 / Real.sqrt ‖lam‖) ^ 2 := by
         rw [div_pow, one_pow, Real.sq_sqrt (le_of_lt hnorm_pos)]
         field_simp [hnorm_pos.ne']
-        linear_combination hz0_sq.symm
+        linear_combination hz0_sq
       have hrt := congrArg Real.sqrt hsq
       rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (by positivity)] at hrt
     have hrt_pos : 0 < Real.sqrt ‖lam‖ := Real.sqrt_pos.mpr hnorm_pos
@@ -3300,8 +3344,8 @@ theorem i12_quantitative_stability_bounds :
     have hfinal : Real.sqrt ‖lam‖ * ‖z - z₀‖ ≤ A := by
       have hrew : Real.sqrt ‖lam‖ * ‖z - z₀‖ =
           ‖lam‖ * ‖z - z₀‖ * (1 / Real.sqrt ‖lam‖) := by
+        rw [← hsq]
         field_simp [hrt_pos.ne']
-        linear_combination hsq
       rw [hrew]
       exact hmul_le
     exact (le_div_iff₀ hrt_pos).mpr (by linarith)
@@ -3398,11 +3442,11 @@ theorem i12_double_root_holder_obstruction :
     intro x
     rw [← hc0_eq x]
     have hcosh_pos : 0 < coshAlg x := lt_of_lt_of_le zero_lt_one (one_le_coshAlg x)
-    have hden_ne : (Real.sqrt 2 * coshAlg x : ℂ) ≠ 0 :=
-      Complex.ofReal_ne_zero.mpr (mul_ne_zero hsqrt2_pos.ne' hcosh_pos.ne')
+    have hden_ne1 : (Real.sqrt 2 : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hsqrt2_pos.ne'
+    have hden_ne2 : (coshAlg x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hcosh_pos.ne'
     unfold hFn b0Fn c0Fn coshAlg
     push_cast
-    field_simp [hden_ne]
+    field_simp [hden_ne1, hden_ne2]
     ring
   have hdet_pos : ∀ x : ℝ, 0 < 1 - (hFn x) ^ 2 := by
     intro x
@@ -3452,7 +3496,7 @@ theorem i12_double_root_holder_obstruction :
           x ^ 2 / (Real.sqrt 2 * coshAlg x) :=
         div_le_div_of_nonneg_right hc_sub (le_of_lt (mul_pos hsqrt2_pos hcosh_pos))
       have h2 : x ^ 2 / (Real.sqrt 2 * coshAlg x) ≤ x ^ 2 / Real.sqrt 2 := by
-        rw [div_le_iff₀ hsqrt2_pos]
+        rw [le_div_iff₀ hsqrt2_pos]
         have hmul : x ^ 2 / (Real.sqrt 2 * coshAlg x) * Real.sqrt 2 = x ^ 2 / coshAlg x := by
           field_simp [hsqrt2_pos.ne', hcosh_pos.ne']
         rw [hmul, div_le_iff₀ hcosh_pos]
@@ -3465,9 +3509,9 @@ theorem i12_double_root_holder_obstruction :
         rw [← sq_abs (hFn x - hFn 0)]
         exact pow_le_pow_left₀ (abs_nonneg _) hh_diff 2
       have hdiv2 : (x ^ 2 / Real.sqrt 2) ^ 2 = x ^ 4 / 2 := by
-        rw [div_pow, sq, hsqrt2_sq]
+        rw [div_pow, Real.sq_sqrt zero_le_two]
         ring
-      linarith
+      linarith [hsq, hdiv2]
     have h2_bound : frobSq2C (fun i j => L02Fn x i j - L02Fn 0 i j) ≤ 32 * x ^ 4 := by
       have h0_zero : L02Fn 0 = fun _ _ => 0 := by
         funext i j
@@ -3526,7 +3570,8 @@ theorem i12_double_root_holder_obstruction :
         mul_le_mul_of_nonneg_left hexp_ge (le_of_lt hsqrt2_pos)
       have h2 : (Real.sqrt 2 * x) ^ 2 ≤ (Real.sqrt 2 * (Real.exp x - 1)) ^ 2 :=
         pow_le_pow_left₀ (mul_nonneg (le_of_lt hsqrt2_pos) hx0) h1 2
-      have h3 : 2 * x ^ 2 = (Real.sqrt 2 * x) ^ 2 := by rw [mul_pow, sq, hsqrt2_sq]; ring
+      have h3 : 2 * x ^ 2 = (Real.sqrt 2 * x) ^ 2 := by
+        rw [mul_pow, Real.sq_sqrt zero_le_two]
       rw [← sq]
       linarith [h2, h3]
     exact ⟨h1_bound, h2_bound, h3_bound⟩
@@ -3553,11 +3598,11 @@ theorem i12_double_root_holder_obstruction :
       have htr : M 0 0 + M 1 1 = 0 := by
         unfold M cMatMul adjugate2C T0 T0Fn Traceless2C.toMat L L01Fn mat2C
         simp only [Fin.sum_univ_two, Fin.isValue]; ring
-      have hM00_eq : M 0 0 = Complex.I * ((d : ℝ) : ℂ) := by
+      have hM00_eq : M 0 0 = -Complex.I * ((d : ℝ) : ℂ) := by
         have h58x := h58 x
         rw [← hc0_eq x] at h58x
-        unfold cMatMul adjugate2C Traceless2C.toMat mat2C
         dsimp only [M, T0, T0Fn, L, L01Fn, d]
+        unfold cMatMul adjugate2C Traceless2C.toMat mat2C
         simp only [Fin.sum_univ_two, Fin.isValue]
         push_cast
         calc
@@ -3565,7 +3610,7 @@ theorem i12_double_root_holder_obstruction :
               -(hFn x : ℂ) * (c0Fn x * 1 + -Complex.I * (hFn x : ℂ))
               = Complex.I * (1 + (hFn x : ℂ) ^ 2) + (hFn x : ℂ) * (b0Fn x - c0Fn x) := by ring
           _ = Complex.I * (1 + (hFn x : ℂ) ^ 2) + (-2 * Complex.I) := by rw [h58x]
-          _ = Complex.I * (1 - (hFn x : ℂ) ^ 2) := by ring
+          _ = -Complex.I * (1 - (hFn x : ℂ) ^ 2) := by ring
       have hd_ne : (d : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (hdet_pos x).ne'
       let T1 : Traceless2C :=
         ⟨starRingEnd ℂ (M 0 0 / (d : ℂ)), starRingEnd ℂ (M 1 0 / (d : ℂ)),
@@ -3573,9 +3618,9 @@ theorem i12_double_root_holder_obstruction :
       have hp1 : T1.p = Complex.I := by
         unfold T1
         rw [hM00_eq]
-        have hdiv : Complex.I * (d : ℂ) / (d : ℂ) = Complex.I := by
-          field_simp [hd_ne] <;> ring
-        rw [hdiv, Complex.conj_I]
+        have hdiv : -Complex.I * (d : ℂ) / (d : ℂ) = -Complex.I :=
+          mul_div_cancel_right₀ (-Complex.I) hd_ne
+        rw [hdiv, map_neg, Complex.conj_I, neg_neg]
       have hq1 : T1.q = 1 := by
         unfold T1 Traceless2C.q
         rw [← map_pow, ← map_mul, ← map_add]
@@ -3607,9 +3652,9 @@ theorem i12_double_root_holder_obstruction :
         rw [mat2C_eq_iff]
         unfold adjoint2C T1 Traceless2C.toMat mat2C
         refine ⟨?_, ?_, ?_, ?_⟩
-        · simp only [hss]; rfl
-        · simp only [hss]; rfl
-        · simp only [hss]; rfl
+        · simp only [hss]
+        · simp only [hss]
+        · simp only [hss]
         · simp only [map_neg, hss]; change -(M 0 0 / (d : ℂ)) = M 1 1 / (d : ℂ); rw [hM11]; ring
       rw [hadj1]
       have hmul : cMatMul L (fun i j => M i j / (d : ℂ)) =
@@ -3648,7 +3693,9 @@ theorem i12_double_root_holder_obstruction :
         have ha2_1 : (if (1 : Fin 2) = 0 then (1 : ℂ) else 1 - Complex.I) =
             1 - Complex.I := by simp
         rw [ha2_0, ha2_1]
-        refine ⟨by ring, by ring⟩
+        refine ⟨by ring, ?_⟩
+        have hI2 : Complex.I ^ 2 = -1 := Complex.I_sq
+        linear_combination hI2
       have hout : cMatMul (T0Fn x).toMat (outer2C (a0Fn x) a2) =
           cMatMul (outer2C (a0Fn x) a2) (adjoint2C T2.toMat) := by
         refine (i9_rank_one_line_characterization (T0Fn x) T2 (a0Fn x) a2
@@ -3675,7 +3722,7 @@ theorem i12_double_root_holder_obstruction :
       have hB_ge1 : 1 ≤ B := le_max_left _ _
       have hN_pos : 0 < N := by
         have h1 : (1 : ℝ) < (N : ℝ) := lt_of_le_of_lt hB_ge1 hN
-        exact Nat.cast_pos.mp (by linarith)
+        exact Nat.cast_pos.mp (zero_lt_one.trans h1)
       have hN_rpos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr hN_pos
       have hx_le1 : (1 : ℝ) / (N : ℝ) ≤ 1 := by
         rw [div_le_one hN_rpos]
@@ -3696,7 +3743,12 @@ theorem i12_double_root_holder_obstruction :
           exact hle
         have hpow4 : ((1 : ℝ) / (N : ℝ)) ^ 4 ≤ ((1 : ℝ) / (N : ℝ)) ^ 2 := by
           have h01 : 0 ≤ (1 : ℝ) / (N : ℝ) := by positivity
-          nlinarith
+          have hsq_le1 : ((1 : ℝ) / (N : ℝ)) ^ 2 ≤ 1 := by nlinarith
+          calc
+            ((1 : ℝ) / (N : ℝ)) ^ 4 = ((1 : ℝ) / (N : ℝ)) ^ 2 * ((1 : ℝ) / (N : ℝ)) ^ 2 := by ring
+            _ ≤ 1 * ((1 : ℝ) / (N : ℝ)) ^ 2 :=
+              mul_le_mul_of_nonneg_right hsq_le1 (sq_nonneg _)
+            _ = ((1 : ℝ) / (N : ℝ)) ^ 2 := one_mul _
         have h34_le : 34 * ((1 : ℝ) / (N : ℝ)) ^ 2 ≤ η ^ 2 := by
           rw [div_pow, one_pow, mul_one_div, div_le_iff₀ (pow_pos hN_rpos 2)]
           have hmul := (div_le_iff₀ (pow_pos hη 2)).mp hsq
@@ -3841,6 +3893,7 @@ theorem i13_parameter_derivative_bounds (U m V : ℝ) (hU : 0 ≤ U) (hm : 0 < m
     have hc2 : ‖(onePortMat t b).c‖ ^ 2 ≤ ((1 + U ^ 2) / m) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) hnorm_c 2
     have hsum : (2 * U) ^ 2 + V ^ 2 + ((1 + U ^ 2) / m) ^ 2 ≤ H0 ^ 2 := by
+      have hV_nn : 0 ≤ V := hm.le.trans hV
       have h1 : 0 ≤ 2 * U * V := by positivity
       have h2 : 0 ≤ 2 * U * ((1 + U ^ 2) / m) := by positivity
       have h3 : 0 ≤ V * ((1 + U ^ 2) / m) := by positivity
@@ -3915,8 +3968,14 @@ theorem i13_parameter_derivative_bounds (U m V : ℝ) (hU : 0 ≤ U) (hm : 0 < m
         (2 * U / m) * |t₁ - t₂| + ((1 + U ^ 2) / m ^ 2) * ‖b₁ - b₂‖ := hbd_c
     refine ⟨hbd_c, ?_⟩
     rw [hbd_p, hbd_b]
-    have h2Um : 1 + 2 * U / m ≤ H1 := by unfold H1; positivity
-    have h1Um : 1 + (1 + U ^ 2) / m ^ 2 ≤ H1 := by unfold H1; positivity
+    have h2Um : 1 + 2 * U / m ≤ H1 := by
+      unfold H1
+      have hnn : 0 ≤ (1 + U ^ 2) / m ^ 2 := by positivity
+      linarith
+    have h1Um : 1 + (1 + U ^ 2) / m ^ 2 ≤ H1 := by
+      unfold H1
+      have hnn : 0 ≤ 2 * U / m := by positivity
+      linarith
     have ha : (1 + 2 * U / m) * |t₁ - t₂| ≤ H1 * |t₁ - t₂| :=
       mul_le_mul_of_nonneg_right h2Um (abs_nonneg _)
     have hb : (1 + (1 + U ^ 2) / m ^ 2) * ‖b₁ - b₂‖ ≤ H1 * ‖b₁ - b₂‖ :=
@@ -3971,13 +4030,17 @@ theorem i13_frozen_contraction_and_newton {d : ℕ} (Φ : (Fin d → ℝ) → (F
       induction k with
       | zero =>
         refine ⟨?_, ?_⟩
-        · have hzero : vecNorm (fun i => xseq 0 i - x₀ i) = 0 := by
-            unfold vecNorm vecSqNorm xseq
-            simp only [sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+        · have hx0 : ∀ i, xseq 0 i = x₀ i := fun _ => rfl
+          have hzero : vecNorm (fun i => xseq 0 i - x₀ i) = 0 := by
+            unfold vecNorm vecSqNorm
+            simp only [hx0, sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
               Finset.sum_const_zero, Real.sqrt_zero]
-          rw [hzero]
-          norm_num
-        · simpa only [pow_zero, one_mul, xseq] using le_refl δ₀
+          have hz : (2 - 2 * (1 : ℝ)) * δ₀ = 0 := by ring
+          rw [hzero, pow_zero, hz]
+        · have hrew : (fun i => xseq 1 i - xseq 0 i) = (fun i => Φ x₀ i - x₀ i) :=
+            funext fun i => rfl
+          rw [hrew, pow_zero, one_mul]
+          exact le_refl δ₀
       | succ k ih =>
         have hball_k : vecNorm (fun i => xseq k i - x₀ i) ≤ r₀ := by
           have h2 : (2 - 2 * (1 / 2 : ℝ) ^ k) * δ₀ ≤ 2 * δ₀ := by
@@ -4017,7 +4080,7 @@ theorem i13_frozen_contraction_and_newton {d : ℕ} (Φ : (Fin d → ℝ) → (F
     have hball_all : ∀ k : ℕ, vecNorm (fun i => xseq k i - x₀ i) ≤ 2 * δ₀ := by
       intro k
       have hpow : 0 ≤ (1 / 2 : ℝ) ^ k := by positivity
-      linarith [(hgeom k).1]
+      nlinarith [(hgeom k).1, hpow, hδ₀_nn]
     have hdiff_tail : ∀ m p : ℕ,
         vecNorm (fun i => xseq (m + p) i - xseq m i) ≤ 2 * (1 / 2 : ℝ) ^ m * δ₀ := by
       intro m p
@@ -4044,6 +4107,7 @@ theorem i13_frozen_contraction_and_newton {d : ℕ} (Φ : (Fin d → ℝ) → (F
               (2 - 2 * (1 / 2 : ℝ) ^ p) * ((1 / 2 : ℝ) ^ m * δ₀) =
               (2 - 2 * (1 / 2 : ℝ) ^ (p + 1)) * ((1 / 2 : ℝ) ^ m * δ₀) := by
             rw [pow_succ]; ring
+          rw [← add_assoc m p 1]
           linarith
       have hpow_p : 0 ≤ (1 / 2 : ℝ) ^ p := by positivity
       have hm_nn : 0 ≤ (1 / 2 : ℝ) ^ m * δ₀ := by positivity
@@ -4063,7 +4127,7 @@ theorem i13_frozen_contraction_and_newton {d : ℕ} (Φ : (Fin d → ℝ) → (F
         let pm := m - N
         have hpn : N + pn = n := Nat.add_sub_of_le hn
         have hpm : N + pm = m := Nat.add_sub_of_le hm
-        rw [← hpn, ← hpm]
+        rw [← hpn, ← hpm] at htri ⊢
         have h1 := (abs_coord_le_vecNorm (fun j => xseq (N + pn) j - xseq N j) i).trans
           (hdiff_tail N pn)
         have h2 := (abs_coord_le_vecNorm (fun j => xseq (N + pm) j - xseq N j) i).trans
@@ -4105,8 +4169,7 @@ theorem i13_frozen_contraction_and_newton {d : ℕ} (Φ : (Fin d → ℝ) → (F
         have hsq := pow_le_pow_left₀ (vecNorm_nonneg _) hk 2
         unfold vecNorm at hsq
         rwa [Real.sq_sqrt (vecSqNorm_nonneg _)] at hsq
-      have hrt := Real.le_sqrt_of_sq_le hsq_le
-      rwa [Real.sqrt_sq (by linarith)] at hrt
+      exact (Real.sqrt_le_iff.mpr ⟨by linarith, hsq_le⟩)
     have hstar_r4 : vecNorm (fun i => x_star i - x₀ i) ≤ r₀ / 4 := by
       linarith [hstar_ball, hstep0]
     have hstar_r : vecNorm (fun i => x_star i - x₀ i) ≤ r₀ := by linarith
@@ -4132,8 +4195,7 @@ theorem i13_frozen_contraction_and_newton {d : ℕ} (Φ : (Fin d → ℝ) → (F
         have hsq := pow_le_pow_left₀ (vecNorm_nonneg _) hp 2
         unfold vecNorm at hsq
         rwa [Real.sq_sqrt (vecSqNorm_nonneg _)] at hsq
-      have hrt := Real.le_sqrt_of_sq_le hsq_le
-      rwa [Real.sqrt_sq (by positivity)] at hrt
+      exact (Real.sqrt_le_iff.mpr ⟨by positivity, hsq_le⟩)
     have hfp : Φ x_star = x_star := by
       have hzero : vecNorm (fun i => Φ x_star i - x_star i) ≤ 0 := by
         have hlim : Tendsto (fun m : ℕ => 3 * (1 / 2 : ℝ) ^ m * δ₀) atTop (nhds 0) := by
@@ -4174,7 +4236,7 @@ theorem i13_frozen_contraction_and_newton {d : ℕ} (Φ : (Fin d → ℝ) → (F
       have hi : |Φ x_star i - x_star i| ≤ 0 := by
         calc
           |Φ x_star i - x_star i| ≤ vecNorm (fun j => Φ x_star j - x_star j) :=
-            abs_coord_le_vecNorm _ i
+            abs_coord_le_vecNorm (fun j => Φ x_star j - x_star j) i
           _ ≤ 0 := hzero
       exact sub_eq_zero.mp (abs_nonpos_iff.mp hi)
     refine ⟨x_star, hfp, hstar_ball, hstar_r4, ?_, ?_⟩
@@ -4199,7 +4261,11 @@ theorem i13_frozen_contraction_and_newton {d : ℕ} (Φ : (Fin d → ℝ) → (F
         intro k
         induction k with
         | zero =>
-          refine ⟨by linarith, by simp only [pow_zero, one_mul, seq, le_refl]⟩
+          have hseq0 : (fun i => seq 0 i - x₀ i) = (fun i => x_init i - x₀ i) := rfl
+          have hseq0' : (fun i => seq 0 i - x_star i) = (fun i => x_init i - x_star i) := rfl
+          refine ⟨by rw [hseq0]; linarith, ?_⟩
+          rw [hseq0', pow_zero, one_mul]
+          exact le_refl _
         | succ k ih =>
           have hstep_seq : seq (k + 1) = Φ (seq k) := rfl
           have hk_contr := hcontr (seq k) x_star ih.1 hstar_r
@@ -4290,9 +4356,12 @@ theorem i13_escaping_regular_solution_counterexample :
               = -Complex.I ^ 2 * (h : ℂ) - Complex.I * (h : ℂ) +
                   Complex.I ^ 2 * (h : ℂ) := by ring
           _ = -Complex.I * (h : ℂ) := by ring
-      · have hI2 : Complex.I ^ 2 = -1 := Complex.I_sq
-        field_simp [hh_ne]
-        linear_combination -(h : ℂ) * hI2
+      · have h_term : (2 * Complex.I / (h : ℂ)) * (-Complex.I * (h : ℂ)) = 2 := by
+          field_simp [hh_ne]
+          rw [Complex.I_sq]
+          ring
+        rw [h_term, Complex.I_sq]
+        ring
     have heig2 : mulVec2C T2.toMat a2 = a2 := by
       rw [vec2C_eq_iff]
       unfold mulVec2C T2 Traceless2C.toMat a2 mat2C
@@ -4300,7 +4369,9 @@ theorem i13_escaping_regular_solution_counterexample :
       have ha2_1 : (if (1 : Fin 2) = 0 then (1 : ℂ) else 1 - Complex.I) =
           1 - Complex.I := by simp
       rw [ha2_0, ha2_1]
-      refine ⟨by ring, by ring⟩
+      refine ⟨by ring, ?_⟩
+      have hI2 : Complex.I ^ 2 = -1 := Complex.I_sq
+      linear_combination hI2
     have hout : cMatMul (T0Fn h).toMat (L02Fn h) = cMatMul (L02Fn h) (adjoint2C T2.toMat) := by
       have ha0_1_ne : a0Fn h 1 ≠ 0 := by
         have ha1v : a0Fn h 1 = 1 - Complex.I := by simp [a0Fn]
@@ -4331,7 +4402,7 @@ theorem i13_escaping_regular_solution_counterexample :
     have htr : M 0 0 + M 1 1 = 0 := by
       unfold M cMatMul adjugate2C T0Fn Traceless2C.toMat L L01Fn mat2C
       simp only [Fin.sum_univ_two, Fin.isValue]; ring
-    have hM00_eq : M 0 0 = Complex.I * (d : ℂ) := by
+    have hM00_eq : M 0 0 = -Complex.I * (d : ℂ) := by
       unfold M cMatMul adjugate2C T0Fn Traceless2C.toMat L L01Fn mat2C d u
       simp only [Fin.sum_univ_two, Fin.isValue]
       push_cast
@@ -4343,9 +4414,9 @@ theorem i13_escaping_regular_solution_counterexample :
     have hp1 : T1.p = Complex.I := by
       unfold T1
       rw [hM00_eq]
-      have hdiv : Complex.I * (d : ℂ) / (d : ℂ) = Complex.I := by
-        field_simp [hd_ne] <;> ring
-      rw [hdiv, Complex.conj_I]
+      have hdiv : -Complex.I * (d : ℂ) / (d : ℂ) = -Complex.I :=
+        mul_div_cancel_right₀ (-Complex.I) hd_ne
+      rw [hdiv, map_neg, Complex.conj_I, neg_neg]
     have hq1 : T1.q = 1 := by
       unfold T1 Traceless2C.q
       rw [← map_pow, ← map_mul, ← map_add]
@@ -4371,9 +4442,9 @@ theorem i13_escaping_regular_solution_counterexample :
       have hadj1 : adjoint2C T1.toMat = fun i j => M i j / (d : ℂ) := by
         rw [mat2C_eq_iff]; unfold adjoint2C T1 Traceless2C.toMat mat2C
         refine ⟨?_, ?_, ?_, ?_⟩
-        · simp only [hss]; rfl
-        · simp only [hss]; rfl
-        · simp only [hss]; rfl
+        · simp only [hss]
+        · simp only [hss]
+        · simp only [hss]
         · simp only [map_neg, hss]; change -(M 0 0 / (d : ℂ)) = M 1 1 / (d : ℂ); rw [hM11]; ring
       rw [hadj1]
       have hmul : cMatMul L (fun i j => M i j / (d : ℂ)) =
@@ -4399,11 +4470,18 @@ theorem i13_escaping_regular_solution_counterexample :
     exact ⟨hdet, hq0, ⟨T1, hp1, hq1, hlink⟩, hout, hfrob_low⟩
   · intro h hh0 hh1
     have h1 : frobSq2C (fun i j => L01Fn h i j - L01Fn 0 i j) ≤ h ^ 2 := by
+      have hL0 : L01Fn 0 = mat2C 1 0 1 1 := by
+        unfold L01Fn
+        have hz : ((0 - (0 : ℝ) ^ 2 / 2 : ℝ) : ℂ) = 0 := by norm_num
+        rw [hz]
+      rw [hL0]
       unfold frobSq2C L01Fn mat2C
-      simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_zero,
-        Complex.ofReal_zero, sub_self, Complex.normSq_zero, zero_add, add_zero,
-        Complex.normSq_ofReal]
-      nlinarith
+      simp only [sub_self, sub_zero, Complex.normSq_zero, Complex.normSq_ofReal, zero_add, add_zero]
+      have hfact : h ^ 2 - (h - h ^ 2 / 2) ^ 2 = h ^ 2 * h * (1 - h / 4) := by ring
+      have h14 : 0 ≤ 1 - h / 4 := by linarith
+      have hnonneg : 0 ≤ h ^ 2 * h * (1 - h / 4) :=
+        mul_nonneg (mul_nonneg (sq_nonneg h) hh0) h14
+      linarith
     have h2 : frobSq2C (fun i j => L02Fn h i j - L02Fn 0 i j) ≤ 18 * h ^ 2 := by
       have h0_zero : L02Fn 0 = fun _ _ => 0 := by
         funext i j; unfold L02Fn; simp only [Complex.ofReal_zero, zero_mul]

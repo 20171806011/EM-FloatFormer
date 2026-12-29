@@ -2805,8 +2805,8 @@ theorem s9_invariant_radius_five_thirteenths :
         dsimp [k, cellK]
         simp only [map_mul, Complex.conj_ofReal]
         ring
-      rw [Complex.normSq_add, Complex.normSq_add, Complex.normSq_mul, Complex.normSq_mul,
-        Complex.normSq_mul, Complex.normSq_mul, hz, one_mul, Complex.normSq_ofReal]
+      rw [Complex.normSq_add, Complex.normSq_add]
+      simp only [Complex.normSq_mul, Complex.normSq_ofReal, hz, one_mul]
       have hcross_re :
           (z * (a : ℂ) * sperp 0 * conj (w * k 0)).re +
             (z * (a : ℂ) * sperp 1 * conj (w * k 1)).re = 0 := by

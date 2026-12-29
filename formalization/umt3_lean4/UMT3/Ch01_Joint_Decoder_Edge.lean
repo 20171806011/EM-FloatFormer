@@ -302,7 +302,7 @@ theorem g1_marked_chart_invariance
     have hpfj : phaseFactor ((j : ℝ) * (ω * h)) ≠ 0 := Complex.exp_ne_zero _
     have hpow_ne : (chartStep r₀ r₁) ^ j ≠ 0 := pow_ne_zero j hd_ne
     field_simp [hgC, hpf0, hpfj, hr₀, hpow_ne]
-    rw [mul_right_comm, mul_inv_cancel₀ (Complex.exp_ne_zero _), one_mul]
+    rw [mul_comm _ z, mul_div_cancel_right₀ _ (Complex.exp_ne_zero _)]
   exact ⟨hd, hnorm_eq, hcoord⟩
 
 /-- **Claim G1 (Finite-Dimensional Weyl Determinant Obstruction)** `[Full General]`:

@@ -134,6 +134,7 @@ lemma complex_normSq_sum_le_card_mul_sum_normSq {ι : Type*}
     | @insert x s hx ih =>
       rw [Finset.sum_insert hx, Finset.sum_insert hx, Complex.add_re, ih]
   have hsum_im : (∑ j ∈ s, a j).im = ∑ j ∈ s, (a j).im := by
+    clear hsum_re
     induction s using Finset.induction with
     | empty => simp
     | @insert x s hx ih =>
@@ -262,16 +263,36 @@ theorem g7_coupling_scale_extremum (b s x : ℝ)
         (congrArg (Real.sqrt b * ·) hsqs).symm
       rw [h1, h2]
       ring
-    rw [hden_simp]
     have hb_ne : Real.sqrt b ≠ 0 := (Real.sqrt_pos.mpr hb).ne'
     have hs_ne : Real.sqrt s ≠ 0 := (Real.sqrt_pos.mpr hs).ne'
-    calc
-      b ^ 2 * (Real.sqrt b / (Real.sqrt b + Real.sqrt s)) *
-          (Real.sqrt s / (Real.sqrt b + Real.sqrt s)) / (Real.sqrt b * Real.sqrt s)
-          = (b ^ 2 / (Real.sqrt b + Real.sqrt s) ^ 2) *
-              ((Real.sqrt b * Real.sqrt s) / (Real.sqrt b * Real.sqrt s)) := by ring
-      _ = b ^ 2 / (Real.sqrt b + Real.sqrt s) ^ 2 := by
-            rw [div_self (mul_ne_zero hb_ne hs_ne), mul_one]
+    rw [hden_simp, div_eq_iff (mul_ne_zero hb_ne hs_ne)]
+    have h1 : (Real.sqrt b / (Real.sqrt b + Real.sqrt s)) * (Real.sqrt b + Real.sqrt s) =
+        Real.sqrt b := div_mul_cancel₀ _ hsum_pos.ne'
+    have h2 : (Real.sqrt s / (Real.sqrt b + Real.sqrt s)) * (Real.sqrt b + Real.sqrt s) =
+        Real.sqrt s := div_mul_cancel₀ _ hsum_pos.ne'
+    have hsq_den : (Real.sqrt b + Real.sqrt s) ^ 2 ≠ 0 := pow_ne_zero 2 hsum_pos.ne'
+    have hL_eq :
+        b ^ 2 * (Real.sqrt b / (Real.sqrt b + Real.sqrt s)) *
+            (Real.sqrt s / (Real.sqrt b + Real.sqrt s)) * (Real.sqrt b + Real.sqrt s) ^ 2 =
+          b ^ 2 * (Real.sqrt b * Real.sqrt s) := by
+      calc
+        b ^ 2 * (Real.sqrt b / (Real.sqrt b + Real.sqrt s)) *
+            (Real.sqrt s / (Real.sqrt b + Real.sqrt s)) * (Real.sqrt b + Real.sqrt s) ^ 2
+            = b ^ 2 * ((Real.sqrt b / (Real.sqrt b + Real.sqrt s) * (Real.sqrt b + Real.sqrt s)) *
+                (Real.sqrt s / (Real.sqrt b + Real.sqrt s) * (Real.sqrt b + Real.sqrt s))) := by
+              ring
+        _ = b ^ 2 * (Real.sqrt b * Real.sqrt s) := by rw [h1, h2]
+    have hR_eq :
+        (b ^ 2 / (Real.sqrt b + Real.sqrt s) ^ 2) * (Real.sqrt b * Real.sqrt s) *
+            (Real.sqrt b + Real.sqrt s) ^ 2 =
+          b ^ 2 * (Real.sqrt b * Real.sqrt s) := by
+      calc
+        (b ^ 2 / (Real.sqrt b + Real.sqrt s) ^ 2) * (Real.sqrt b * Real.sqrt s) *
+            (Real.sqrt b + Real.sqrt s) ^ 2
+            = (b ^ 2 / (Real.sqrt b + Real.sqrt s) ^ 2 * (Real.sqrt b + Real.sqrt s) ^ 2) *
+                (Real.sqrt b * Real.sqrt s) := by ring
+        _ = b ^ 2 * (Real.sqrt b * Real.sqrt s) := by rw [div_mul_cancel₀ _ hsq_den]
+    exact mul_right_cancel₀ hsq_den (hL_eq.trans hR_eq.symm)
 
 /-- **[Full General]** Claim `G7` (`PROVED`): Adaptive address-set energy guard `(13q)`:
 for ANY complex unitary `U` and ANY data-dependent subset family `S : Fin n → Finset (Fin n)`

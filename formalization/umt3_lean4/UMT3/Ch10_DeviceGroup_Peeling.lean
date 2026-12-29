@@ -731,7 +731,7 @@ theorem h7_gl2_word_bound_31 (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1)
       dsimp only [a, b, c, d]
       unfold det2C
       have ha' : B 0 0 ≠ 0 := ha_ne
-      field_simp [ha'] <;> ring
+      field_simp [ha']
     intro h0
     rw [h0, mul_zero] at hdet_eq
     exact hdet (by rw [← hdetB, hdet_eq])
@@ -1167,7 +1167,7 @@ theorem h7_single_stage_word_bound_62 {n : ℕ} (r : ℝ) (hr0 : 0 < r) (hr1 : r
       dsimp only [a, b, c, d, schur]
       unfold det2C
       have hBf00 : B f 0 0 ≠ 0 := ha_ne f
-      field_simp [hBf00] <;> ring
+      field_simp [hBf00]
     rw [h0, mul_zero] at hdet_eq
     exact hdet f (by rw [← hdetB, hdet_eq])
   let word : List (UniformStep n r) :=
@@ -1273,7 +1273,8 @@ theorem h7_panel_row_space_complete_invariant {k : ℕ} (X Y : Fin 2 → Fin k �
           ((c₀ * H 0 0 + c₁ * H 1 0) * (G 0 0 * X 0 j + G 0 1 * X 1 j) +
             (c₀ * H 0 1 + c₁ * H 1 1) * (G 1 0 * X 0 j + G 1 1 * X 1 j)) / d := by ring
       dsimp only [H, d] at h1 ⊢
-      unfold matMulPanel adjugate2C det2C mat2C at h1 ⊢
+      unfold adjugate2C det2C mat2C at h1
+      unfold matMulPanel adjugate2C det2C mat2C
       rw [h1, eq_comm, eq_div_iff hdet']
       ring
     · rintro ⟨d₀, d₁, rfl⟩
@@ -1598,7 +1599,7 @@ section ClaimH8
 theorem h8_whitened_transform_and_lift
     (S Sinv S' S'inv C C' : Fin 2 → Fin 2 → ℂ)
     (hS_herm : adjoint2C S = S) (hS_sq : cMatMul S S = C)
-    (hSinv_l : cMatMul Sinv S = id2C) (hSinv_r : cMatMul S Sinv = id2C)
+    (hSinv_l : cMatMul Sinv S = id2C) (_hSinv_r : cMatMul S Sinv = id2C)
     (_hSinv_herm : adjoint2C Sinv = Sinv)
     (hS'_herm : adjoint2C S' = S') (hS'_sq : cMatMul S' S' = C')
     (hS'inv_l : cMatMul S'inv S' = id2C) (hS'inv_r : cMatMul S' S'inv = id2C)
@@ -1986,16 +1987,18 @@ lemma unitaryAction_sub {n m₂ m₄ : ℕ} (U : Fin n → Fin 2 → Fin 2 → �
     dsimp only at hfp hfn
     congr 1
     funext i j
-    rw [hfp, hfn]
     unfold cMatMul adjoint2C
+    dsimp only
+    rw [hfp, hfn]
     simp only [Fin.sum_univ_two, Fin.isValue]; ring
   · funext k
     obtain ⟨h1, h2, h3, h4⟩ := hmatch4 k
     dsimp only at h1 h2 h3 h4
     congr 1
     funext i₁ i₂ j₁ j₂
-    rw [h1, h2, h3, h4]
     unfold actBlock4 actLeg1 actLeg2 actLeg3Conj actLeg4Conj
+    dsimp only
+    rw [h1, h2, h3, h4]
     simp only [Fin.sum_univ_two, Fin.isValue]; ring
 
 lemma stackSqNorm_nonneg {n m₂ m₄ : ℕ} (X : WhitenedList n m₂ m₄) : 0 ≤ stackSqNorm X := by
@@ -3503,11 +3506,17 @@ theorem h8_power_error_budget (a e₀ : ℝ) (ha : 0 < a) (he₀ : 0 ≤ e₀) :
           (cMatMul A (cMatMul (K.b2 k).val ΔB))
         have htri2 := frobNorm2C_add_le
           (cMatMul ΔA (cMatMul (K.b2 k).val B)) (cMatMul A (cMatMul ΔK B))
+        have heps_mul : epsW * (1 / Real.sqrt a) = e₀ / (2 * a ^ 2) := by
+          unfold epsW
+          calc
+            e₀ / (2 * a * Real.sqrt a) * (1 / Real.sqrt a)
+                = e₀ / (2 * a * (Real.sqrt a * Real.sqrt a)) := by ring
+            _ = e₀ / (2 * a * a) := by rw [Real.mul_self_sqrt ha.le]
+            _ = e₀ / (2 * a ^ 2) := by ring
         have hcomb : (1 / a) * e₂ k + epsW * (1 / Real.sqrt a) * frobNorm2C (K.b2 k).val +
             (1 / Real.sqrt a) * epsW * frobNorm2C (K.b2 k).val =
             (1 / a) * (e₂ k + (2 * e₀ / (2 * a)) * frobNorm2C (K.b2 k).val) := by
-          unfold epsW
-          field_simp [ha.ne', hsa.ne']
+          rw [mul_comm (1 / Real.sqrt a) epsW, heps_mul]
           ring
         linarith
       have hnn_rhs : 0 ≤ (1 / a) * (e₂ k + (2 * e₀ / (2 * a)) * frobNorm2C (K.b2 k).val) := by
@@ -4050,7 +4059,7 @@ lemma grid_snap_circle (k : ℕ) (hk : 0 < k) (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x
     have h2pi : Complex.I * ((2 * Real.pi * (k : ℝ) / (k : ℝ) : ℝ) : ℂ) =
         2 * (Real.pi : ℂ) * Complex.I := by
       have hkc : (k : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hk.ne'
-      push_cast; field_simp [hkc] <;> ring
+      push_cast; field_simp [hkc]
     rw [h2pi, Complex.exp_two_pi_mul_I]
     simp only [Nat.cast_zero, mul_zero, zero_div, Complex.ofReal_zero, Complex.exp_zero]
   · have hm_lt_k : m < k := lt_of_le_of_ne hm_le_k hmk
@@ -4459,7 +4468,7 @@ theorem h8_grid_discretization_bound {n m₂ m₄ : ℕ} (k : ℕ) (hk : 0 < k)
           actBlock4 (V (Y.b4 k).f₁) (V (Y.b4 k).f₂) (V (Y.b4 k).g₁) (U₀ (Y.b4 k).g₂)
             (Y.b4 k).val⟩ }
     have hstep1 : stackNorm (subList (unitaryAction U₀ Y) L₁) ≤ δ * stackNorm Y := by
-      unfold stackNorm
+      unfold stackNorm stackSqNorm
       rw [← Real.sqrt_sq hδ_nn, ← Real.sqrt_mul (sq_nonneg δ)]
       apply Real.sqrt_le_sqrt
       rw [mul_add, Finset.mul_sum, Finset.mul_sum]
@@ -4496,7 +4505,7 @@ theorem h8_grid_discretization_bound {n m₂ m₄ : ℕ} (k : ℕ) (hk : 0 < k)
               rw [frobSq4_actLeg2 _ (hU₀ _), frobSq4_actLeg3Conj _ (hU₀ _),
                 frobSq4_actLeg4Conj _ (hU₀ _)]
     have hstep2 : stackNorm (subList L₁ L₂) ≤ δ * stackNorm Y := by
-      unfold stackNorm
+      unfold stackNorm stackSqNorm
       rw [← Real.sqrt_sq hδ_nn, ← Real.sqrt_mul (sq_nonneg δ)]
       apply Real.sqrt_le_sqrt
       rw [mul_add, Finset.mul_sum, Finset.mul_sum]
@@ -4532,7 +4541,7 @@ theorem h8_grid_discretization_bound {n m₂ m₄ : ℕ} (k : ℕ) (hk : 0 < k)
           _ = δ ^ 2 * frobSq4 (Y.b4 m).val := by
               rw [frobSq4_actLeg3Conj _ (hU₀ _), frobSq4_actLeg4Conj _ (hU₀ _)]
     have hstep3 : stackNorm (subList L₂ L₃) ≤ δ * stackNorm Y := by
-      unfold stackNorm
+      unfold stackNorm stackSqNorm
       rw [← Real.sqrt_sq hδ_nn, ← Real.sqrt_mul (sq_nonneg δ)]
       apply Real.sqrt_le_sqrt
       rw [mul_add, Finset.mul_sum, Finset.mul_sum]
@@ -4557,7 +4566,7 @@ theorem h8_grid_discretization_bound {n m₂ m₄ : ℕ} (k : ℕ) (hk : 0 < k)
             frobSq4_actLeg3Conj_le _ _ (hΔ_opc _) _
           _ = δ ^ 2 * frobSq4 (Y.b4 m).val := by rw [frobSq4_actLeg4Conj _ (hU₀ _)]
     have hstep4 : stackNorm (subList L₃ (unitaryAction V Y)) ≤ δ * stackNorm Y := by
-      unfold stackNorm
+      unfold stackNorm stackSqNorm
       rw [← Real.sqrt_sq hδ_nn, ← Real.sqrt_mul (sq_nonneg δ)]
       apply Real.sqrt_le_sqrt
       rw [mul_add, Finset.mul_sum, Finset.mul_sum]
@@ -4584,6 +4593,8 @@ theorem h8_grid_discretization_bound {n m₂ m₄ : ℕ} (k : ℕ) (hk : 0 < k)
     have ht123 := subList_add_cancel (unitaryAction U₀ Y) L₂ L₃
     have ht1234 := subList_add_cancel (unitaryAction U₀ Y) L₃ (unitaryAction V Y)
     have h4 : 4 * δ = 20 * Real.pi / (k : ℝ) := by unfold δ; ring
+    have h4' : 4 * (δ * stackNorm Y) = (20 * Real.pi / (k : ℝ)) * stackNorm Y := by
+      rw [← mul_assoc, h4]
     linarith
   rw [hd_eq]
   linarith
@@ -4620,7 +4631,7 @@ theorem h8_cauchy_limit_nonrealizable_witness :
           (1 / Real.sqrt ε) ^ 4 = 1 / (Real.sqrt ε ^ 2) ^ 2 := by ring
           _ = 1 / ε ^ 2 := by rw [hsq]
       rw [h4, div_pow, one_pow, hsq]
-      field_simp [hε0.ne', (by linarith : 1 + ε ≠ 0)] <;> ring
+      field_simp [hε0.ne', (by linarith : 1 + ε ≠ 0)]
   · intro Ef Eg Ec Ed c4f c4g hf hg hc hdiff himp hc4f hc4g
     have hd0 : Ed = 0 := by rw [hdiff, hf, hg, hc]; norm_num
     have heq := himp hd0
@@ -4758,13 +4769,9 @@ lemma activeResidualSq_eq_zero_iff {n m₂ m₄ : ℕ} (S : Fin n → Prop) [Dec
         actBlock4Slot j₂ (T ((X.b4 k).slotVertex j₂)).toMat (X.b4 k).val i₁ i₂ p₁ p₂)
       else 0) := by
     intro k j₁ j₂
-    by_cases h : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-    · have hite : (if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧
-          S ((X.b4 k).slotVertex j₂) then _ else (0 : ℝ)) = _ := by simp [h]
-      rw [hite]; exact hf4_nn _
-    · have hite : (if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧
-          S ((X.b4 k).slotVertex j₂) then _ else (0 : ℝ)) = 0 := by simp [h]
-      rw [hite]
+    split_ifs
+    · exact hf4_nn _
+    · exact le_refl 0
   constructor
   · intro h0
     unfold activeResidualSq at h0
@@ -4993,8 +5000,8 @@ theorem i14_nonneg_quadratic_zero_set_linear {d : ℕ} (B : (Fin d → ℝ) → 
               have hN0g0 : N₀ g = ⟨0, 0, 0⟩ := by
                 have e := heq2
                 change addT N₀ (smulT (k₂ : ℝ) Nf) g = ⟨0, 0, 0⟩ at e
-                rw [hNfg0] at e
                 unfold addT smulT at e
+                rw [hNfg0] at e
                 cases hn0 : N₀ g with | mk p₀ b₀ c₀ =>
                 rw [hn0] at e
                 dsimp only at e
@@ -5093,7 +5100,8 @@ theorem i14_active_slot_perturbation_bound {n m₂ m₄ : ℕ}
             cMatMul E (adjoint2C (T (X.b2 k).fNeg).toMat) i j := by
         funext i j
         have hk0 := congrFun (congrFun hker_k i) j
-        unfold E cMatMul
+        unfold E
+        unfold cMatMul at hk0 ⊢
         simp only [Fin.sum_univ_two, Fin.isValue] at hk0 ⊢
         linear_combination -hk0
       rw [hdiff]
@@ -5217,12 +5225,18 @@ theorem i14_active_slot_perturbation_bound {n m₂ m₄ : ℕ}
       intro Z
       unfold vecSqNorm toVec32
       let e := (Fintype.equivFin (Fin 2 × Fin 2 × Fin 2 × Fin 2 × Fin 2)).symm
-      rw [Fintype.sum_equiv e (fun t => (if (e t).2.2.2.2 = 0 then
-          (Z (e t).1 (e t).2.1 (e t).2.2.1 (e t).2.2.2.1).re else
-          (Z (e t).1 (e t).2.1 (e t).2.2.1 (e t).2.2.2.1).im) ^ 2)
-        (fun x => (if x.2.2.2.2 = 0 then
-          (Z x.1 x.2.1 x.2.2.1 x.2.2.2.1).re else (Z x.1 x.2.1 x.2.2.1 x.2.2.2.1).im) ^ 2)
-        (fun _ => rfl)]
+      have heq_sum : ∑ t : Fin 32, (if (e t).2.2.2.2 = 0 then
+            (Z (e t).1 (e t).2.1 (e t).2.2.1 (e t).2.2.2.1).re else
+            (Z (e t).1 (e t).2.1 (e t).2.2.1 (e t).2.2.2.1).im) ^ 2 =
+          ∑ x : Fin 2 × Fin 2 × Fin 2 × Fin 2 × Fin 2,
+            (if x.2.2.2.2 = 0 then
+              (Z x.1 x.2.1 x.2.2.1 x.2.2.2.1).re else
+              (Z x.1 x.2.1 x.2.2.1 x.2.2.2.1).im) ^ 2 :=
+        Fintype.sum_equiv e _ _ (fun _ => rfl)
+      change (∑ t : Fin 32, (if (e t).2.2.2.2 = 0 then
+            (Z (e t).1 (e t).2.1 (e t).2.2.1 (e t).2.2.2.1).re else
+            (Z (e t).1 (e t).2.1 (e t).2.2.1 (e t).2.2.2.1).im) ^ 2) = _
+      rw [heq_sum]
       rw [Fintype.sum_prod_type]
       unfold frobSq4
       refine Finset.sum_congr rfl (fun i₁ _ => ?_)
@@ -5243,8 +5257,8 @@ theorem i14_active_slot_perturbation_bound {n m₂ m₄ : ℕ}
           fun t => toVec32 Z₁ t - toVec32 Z₂ t := by
       intro Z₁ Z₂; funext t; unfold toVec32
       by_cases h0 : ((Fintype.equivFin (Fin 2 × Fin 2 × Fin 2 × Fin 2 × Fin 2)).symm t).2.2.2.2 = 0
-      · simp only [h0, Complex.sub_re]
-      · simp only [h0, Complex.sub_im]
+      · simp only [h0, ite_true, Complex.sub_re]
+      · simp only [h0, ite_false, Complex.sub_im]
     -- Each `(j₁ < j₂)` pair appears twice in `∑ j₁, ∑ j₂, frobSq4 (fE j₁ - fE j₂)` (symmetry):
     have hpair_le : ∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
         (if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
@@ -5306,10 +5320,10 @@ theorem i14_active_slot_perturbation_bound {n m₂ m₄ : ℕ}
           refine Finset.sum_congr rfl (fun _ _ => Finset.sum_congr rfl (fun _ _ =>
             Finset.sum_congr rfl (fun _ _ => Finset.sum_congr rfl (fun _ _ => ?_))))
           rw [← Complex.normSq_neg]; congr 1; ring
-        split_ifs with h12 h21
+        split_ifs with h12 h21 h21'
         · exact False.elim (lt_asymm h12.1 h21.1)
         · rw [add_zero, hdiff_eq j₁ j₂ h12.1 h12.2.1 h12.2.2]
-        · rw [zero_add, hdiff_eq j₂ j₁ h21.1 h21.2.1 h21.2.2, hsymm]
+        · rw [zero_add, hdiff_eq j₂ j₁ h21'.1 h21'.2.1 h21'.2.2, hsymm]
         · rw [zero_add]; exact hf_nn
       let g := fun j₁ j₂ : Fin 4 =>
         if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
@@ -5342,7 +5356,7 @@ theorem i14_active_slot_perturbation_bound {n m₂ m₄ : ℕ}
           ∑ j₁ : Fin 4, ∑ j₂ : Fin 4, vecSqNorm (fun t => toVec32 (fE j₁) t -
             toVec32 (fE j₂) t) := by
         refine Finset.sum_congr rfl (fun j₁ _ => Finset.sum_congr rfl (fun j₂ _ => ?_))
-        rw [← htoVec_sub, htoVec]
+        rw [← htoVec (fun i₁ i₂ p₁ p₂ => fE j₁ i₁ i₂ p₁ p₂ - fE j₂ i₁ i₂ p₁ p₂), htoVec_sub]
       rw [hrew, fin_sum_pair_sq_eq]
       have hsub_le : 2 * ((4 : ℕ) : ℝ) * (∑ j : Fin 4, vecSqNorm (toVec32 (fE j))) -
           2 * vecSqNorm (fun t => ∑ j : Fin 4, toVec32 (fE j) t) ≤
@@ -5523,10 +5537,8 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
       have hc : ∀ idx : Fin 6, Continuous (fun u : Fin n → Fin 6 → ℝ => u f idx) := fun idx =>
         (continuous_apply idx).comp (continuous_apply f)
       unfold frob6
-      exact (((continuous_const (y := (2 : ℝ))).mul
-          (((hc 0).mul (hc 0)).add ((hc 1).mul (hc 1)))).add
-        (((hc 2).mul (hc 2)).add ((hc 3).mul (hc 3)))).add
-        (((hc 4).mul (hc 4)).add ((hc 5).mul (hc 5)))
+      exact (((((continuous_const.mul (((hc 0).pow 2).add ((hc 1).pow 2))).add
+        ((hc 2).pow 2)).add ((hc 3).pow 2)).add ((hc 4).pow 2)).add ((hc 5).pow 2))
     have hcont_normSum : Continuous normSum := by
       unfold normSum
       refine continuous_sum_univ _ (fun f => ?_)
@@ -5690,28 +5702,30 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
             exact ⟨(hcont_T _ b a).1, (hcont_T _ b a).2.neg⟩
           have hm1 := hcont_mul _ _ (hcont_T (X.b2 k).fPos) hX_c
           have hm2 := hcont_mul _ _ hX_c hadj_c
-          have hdiff_c : ∀ i j, Continuous (fun u =>
+          have hdiff_c : ∀ i j, Continuous (fun u : Fin n → Fin 6 → ℝ =>
                 (cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j -
                   cMatMul (X.b2 k).val
                     (adjoint2C (real6ToTraceless (u (X.b2 k).fNeg)).toMat) i j).re) ∧
-              Continuous (fun u =>
+              Continuous (fun u : Fin n → Fin 6 → ℝ =>
                 (cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j -
                   cMatMul (X.b2 k).val
                     (adjoint2C (real6ToTraceless (u (X.b2 k).fNeg)).toMat) i j).im) := by
             intro i j
-            have hr : (fun u =>
+            have hr : (fun u : Fin n → Fin 6 → ℝ =>
                 (cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j -
                   cMatMul (X.b2 k).val
                     (adjoint2C (real6ToTraceless (u (X.b2 k).fNeg)).toMat) i j).re) =
-                fun u => (cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j).re +
+                fun u : Fin n → Fin 6 → ℝ =>
+                  (cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j).re +
                   (-1) * (cMatMul (X.b2 k).val
                     (adjoint2C (real6ToTraceless (u (X.b2 k).fNeg)).toMat) i j).re := by
               funext u; rw [Complex.sub_re]; ring
-            have hi : (fun u =>
+            have hi : (fun u : Fin n → Fin 6 → ℝ =>
                 (cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j -
                   cMatMul (X.b2 k).val
                     (adjoint2C (real6ToTraceless (u (X.b2 k).fNeg)).toMat) i j).im) =
-                fun u => (cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j).im +
+                fun u : Fin n → Fin 6 → ℝ =>
+                  (cMatMul (real6ToTraceless (u (X.b2 k).fPos)).toMat (X.b2 k).val i j).im +
                   (-1) * (cMatMul (X.b2 k).val
                     (adjoint2C (real6ToTraceless (u (X.b2 k).fNeg)).toMat) i j).im := by
               funext u; rw [Complex.sub_im]; ring
@@ -5976,10 +5990,9 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
             rcases lt_or_eq_of_le (hres_nn u_r) with hlt | heq
             · exact hlt
             · exfalso
-              have hle_mq : (-qFn) u_k ≤ (-qFn) u_r := hmin_k ⟨hu_r.1, heq.symm⟩
-              change -qFn u_k ≤ -qFn u_r at hle_mq
-              dsimp only [m_q] at hu_r hmq_pos
-              linarith [hu_r.2, hmq_pos]
+              have hur_le : -qFn u_r ≤ m_q / 2 := hu_r.2
+              have hle_mq : m_q ≤ -qFn u_r := hmin_k ⟨hu_r.1, heq.symm⟩
+              linarith [hur_le, hle_mq, hmq_pos]
           have hq_max_le : ∀ u ∈ Sphere, qFn u ≤ qFn u_q := fun u hu => by
             have hle := hmin_q hu
             change -qFn u_q ≤ -qFn u at hle
@@ -6098,7 +6111,7 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
         have hdiv_sum : (∑ f : Fin n, (if S f then (T f).frobSq else 0) / N ^ 2) =
             (∑ f : Fin n, if S f then (T f).frobSq else 0) / N ^ 2 := by
           simp only [div_eq_mul_inv, ← Finset.sum_mul]
-        rw [hdiv_sum, hN_sq, div_self (sq_pos_of_pos hN_pos).ne']
+        rw [hdiv_sum, ← hN_sq, div_self (sq_pos_of_pos hN_pos).ne']
     have hhom_T : ∀ f, real6ToTraceless (u f) =
         ⟨(T f).p / (N : ℂ), (T f).b / (N : ℂ), (T f).c / (N : ℂ)⟩ := fun f => by
       unfold real6ToTraceless u tracelessToReal6
@@ -6111,13 +6124,13 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
       have hmat_sc : ∀ f i j, (real6ToTraceless (u f)).toMat i j =
           ((1 / N : ℝ) : ℂ) * (T f).toMat i j := by
         intro f i j
-        rw [hhom_T f]
+        have hinv : ((1 / N : ℝ) : ℂ) = (N : ℂ)⁻¹ := by
+          rw [one_div, Complex.ofReal_inv]
+        rw [hhom_T f, hinv]
         unfold Traceless2C.toMat mat2C
-        have hc_div : ∀ z : ℂ, z / (N : ℂ) = ((1 / N : ℝ) : ℂ) * z := fun z => by
-          push_cast; ring
         rcases fin2_eq_zero_or_one i with rfl | rfl <;>
           rcases fin2_eq_zero_or_one j with rfl | rfl <;>
-          (rw [hc_div] <;> ring)
+          ring
       have hslot_sc : ∀ j (f : Fin n) (Z : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) i₁ i₂ p₁ p₂,
           actBlock4Slot j (real6ToTraceless (u f)).toMat Z i₁ i₂ p₁ p₂ =
             ((1 / N : ℝ) : ℂ) * actBlock4Slot j (T f).toMat Z i₁ i₂ p₁ p₂ := by
@@ -6316,17 +6329,43 @@ lemma pathInvolution_spec (v w : Fin 2 → ℂ) (hdet : det2C (cols2C v w) ≠ 0
   let Binv := mat2C (B 1 1 / d) (-B 0 1 / d) (-B 1 0 / d) (B 0 0 / d)
   let R := cMatMul B (cMatMul M Binv)
   have hBBinv : cMatMul B Binv = id2C := by
-    have hdet' : B 0 0 * B 1 1 - B 0 1 * B 1 0 ≠ 0 := hdet
-    rw [mat2C_eq_iff]; unfold cMatMul Binv id2C d det2C mat2C
+    have hd_ne : d ≠ 0 := hdet
+    rw [mat2C_eq_iff]; unfold cMatMul Binv id2C mat2C
     simp only [Fin.sum_univ_two, Fin.isValue]
-    refine ⟨by field_simp [hdet'] <;> ring, by field_simp [hdet'] <;> ring,
-      by field_simp [hdet'] <;> ring, by field_simp [hdet'] <;> ring⟩
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · calc B 0 0 * (B 1 1 / d) + B 0 1 * (-B 1 0 / d)
+          = (B 0 0 * B 1 1 - B 0 1 * B 1 0) / d := by ring
+        _ = d / d := by unfold d det2C; ring
+        _ = 1 := div_self hd_ne
+    · calc B 0 0 * (-B 0 1 / d) + B 0 1 * (B 0 0 / d)
+          = 0 / d := by ring
+        _ = 0 := zero_div _
+    · calc B 1 0 * (B 1 1 / d) + B 1 1 * (-B 1 0 / d)
+          = 0 / d := by ring
+        _ = 0 := zero_div _
+    · calc B 1 0 * (-B 0 1 / d) + B 1 1 * (B 0 0 / d)
+          = (B 0 0 * B 1 1 - B 0 1 * B 1 0) / d := by ring
+        _ = d / d := by unfold d det2C; ring
+        _ = 1 := div_self hd_ne
   have hBinvB : cMatMul Binv B = id2C := by
-    have hdet' : B 0 0 * B 1 1 - B 0 1 * B 1 0 ≠ 0 := hdet
-    rw [mat2C_eq_iff]; unfold cMatMul Binv id2C d det2C mat2C
+    have hd_ne : d ≠ 0 := hdet
+    rw [mat2C_eq_iff]; unfold cMatMul Binv id2C mat2C
     simp only [Fin.sum_univ_two, Fin.isValue]
-    refine ⟨by field_simp [hdet'] <;> ring, by field_simp [hdet'] <;> ring,
-      by field_simp [hdet'] <;> ring, by field_simp [hdet'] <;> ring⟩
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · calc (B 1 1 / d) * B 0 0 + (-B 0 1 / d) * B 1 0
+          = (B 0 0 * B 1 1 - B 0 1 * B 1 0) / d := by ring
+        _ = d / d := by unfold d det2C; ring
+        _ = 1 := div_self hd_ne
+    · calc (B 1 1 / d) * B 0 1 + (-B 0 1 / d) * B 1 1
+          = 0 / d := by ring
+        _ = 0 := zero_div _
+    · calc (-B 1 0 / d) * B 0 0 + (B 0 0 / d) * B 1 0
+          = 0 / d := by ring
+        _ = 0 := zero_div _
+    · calc (-B 1 0 / d) * B 0 1 + (B 0 0 / d) * B 1 1
+          = (B 0 0 * B 1 1 - B 0 1 * B 1 0) / d := by ring
+        _ = d / d := by unfold d det2C; ring
+        _ = 1 := div_self hd_ne
   have htrR : R 0 0 + R 1 1 = 0 := by
     unfold R cMatMul M Binv mat2C
     simp only [Fin.sum_univ_two, Fin.isValue]; ring
@@ -6334,15 +6373,16 @@ lemma pathInvolution_spec (v w : Fin 2 → ℂ) (hdet : det2C (cols2C v w) ≠ 0
     rw [mat2C_eq_iff]
     unfold Traceless2C.toMat T pathInvolution mat2C
     refine ⟨rfl, rfl, rfl, ?_⟩
-    exact eq_neg_of_add_eq_zero_right htrR
+    linear_combination -htrR
   have hdetM : det2C M = -1 := by
-    unfold det2C M mat2C; field_simp [hha_ne] <;> ring
+    unfold det2C M mat2C
+    rw [zero_mul, zero_sub, one_div, inv_mul_cancel₀ hha_ne]
   have hdetBinv : det2C Binv = 1 / d := by
     have hdet' : B 0 0 * B 1 1 - B 0 1 * B 1 0 ≠ 0 := hdet
     unfold det2C Binv mat2C
     have hmul : B 1 1 / d * (B 0 0 / d) - -B 0 1 / d * (-B 1 0 / d) =
         (B 0 0 * B 1 1 - B 0 1 * B 1 0) / d ^ 2 := by
-      field_simp [hdet'] <;> ring
+      ring
     rw [hmul]
     change d / d ^ 2 = 1 / d
     have hd_ne : d ≠ 0 := hdet
@@ -6357,37 +6397,53 @@ lemma pathInvolution_spec (v w : Fin 2 → ℂ) (hdet : det2C (cols2C v w) ≠ 0
     have hdt : det2C T.toMat = -T.q := by
       unfold det2C Traceless2C.toMat Traceless2C.q mat2C; ring
     rw [hT_eq_R, hdetR] at hdt
-    linear_combination -hdt
+    linear_combination hdt
   have heig : mulVec2C T.toMat vp = vp ∧ mulVec2C T.toMat vm = (fun i => -vm i) := by
     have hmv : ∀ x : Fin 2 → ℂ, mulVec2C B (mulVec2C M (mulVec2C Binv x)) = mulVec2C R x := by
       intro x; funext i; unfold R mulVec2C cMatMul
       simp only [Fin.sum_univ_two, Fin.isValue]; ring
     have hbv : mulVec2C Binv v = fun i => if i = 0 then 1 else 0 := by
-      have hdet' : v 0 * w 1 - w 0 * v 1 ≠ 0 := hdet
-      rw [vec2C_eq_iff]; unfold mulVec2C Binv B cols2C d det2C mat2C
+      have hd_ne : d ≠ 0 := hdet
+      rw [vec2C_eq_iff]; unfold mulVec2C Binv mat2C
       have hi0 : (if (0 : Fin 2) = 0 then (1 : ℂ) else 0) = 1 := by simp
       have hi1 : (if (1 : Fin 2) = 0 then (1 : ℂ) else 0) = 0 := by simp
       rw [hi0, hi1]
-      refine ⟨by field_simp [hdet'] <;> ring, by field_simp [hdet'] <;> ring⟩
+      refine ⟨?_, ?_⟩
+      · calc (B 1 1 / d) * v 0 + (-B 0 1 / d) * v 1
+            = (B 1 1 * B 0 0 - B 0 1 * B 1 0) / d := by unfold B cols2C mat2C; ring
+          _ = d / d := by unfold d det2C; ring
+          _ = 1 := div_self hd_ne
+      · calc (-B 1 0 / d) * v 0 + (B 0 0 / d) * v 1
+            = (-B 1 0 * B 0 0 + B 0 0 * B 1 0) / d := by unfold B cols2C mat2C; ring
+          _ = 0 / d := by ring
+          _ = 0 := zero_div _
     have hbw : mulVec2C Binv w = fun i => if i = 0 then 0 else 1 := by
-      have hdet' : v 0 * w 1 - w 0 * v 1 ≠ 0 := hdet
-      rw [vec2C_eq_iff]; unfold mulVec2C Binv B cols2C d det2C mat2C
+      have hd_ne : d ≠ 0 := hdet
+      rw [vec2C_eq_iff]; unfold mulVec2C Binv mat2C
       have hi0 : (if (0 : Fin 2) = 0 then (0 : ℂ) else 1) = 0 := by simp
       have hi1 : (if (1 : Fin 2) = 0 then (0 : ℂ) else 1) = 1 := by simp
       rw [hi0, hi1]
-      refine ⟨by field_simp [hdet'] <;> ring, by field_simp [hdet'] <;> ring⟩
+      refine ⟨?_, ?_⟩
+      · calc (B 1 1 / d) * w 0 + (-B 0 1 / d) * w 1
+            = (B 1 1 * B 0 1 - B 0 1 * B 1 1) / d := by unfold B cols2C mat2C; ring
+          _ = 0 / d := by ring
+          _ = 0 := zero_div _
+      · calc (-B 1 0 / d) * w 0 + (B 0 0 / d) * w 1
+            = (-B 1 0 * B 0 1 + B 0 0 * B 1 1) / d := by unfold B cols2C mat2C; ring
+          _ = d / d := by unfold d det2C; ring
+          _ = 1 := div_self hd_ne
     have hTv : mulVec2C R v = fun i => ha * w i := by
       rw [← hmv, hbv]
       have hm : mulVec2C M (fun i : Fin 2 => if i = 0 then (1 : ℂ) else 0) =
           fun i => if i = 0 then 0 else ha := by
-        rw [vec2C_eq_iff]; unfold mulVec2C M mat2C
+        rw [vec2C_eq_iff]; unfold mulVec2C M mat2C; dsimp only
         have h0 : (if (0 : Fin 2) = 0 then (1 : ℂ) else 0) = 1 := by simp
         have h1 : (if (1 : Fin 2) = 0 then (1 : ℂ) else 0) = 0 := by simp
         have h0' : (if (0 : Fin 2) = 0 then (0 : ℂ) else ha) = 0 := by simp
         have h1' : (if (1 : Fin 2) = 0 then (0 : ℂ) else ha) = ha := by simp
         rw [h0, h1, h0', h1']; refine ⟨by ring, by ring⟩
       rw [hm]
-      rw [vec2C_eq_iff]; unfold mulVec2C B cols2C mat2C
+      rw [vec2C_eq_iff]; unfold mulVec2C B cols2C mat2C; dsimp only
       have h0' : (if (0 : Fin 2) = 0 then (0 : ℂ) else ha) = 0 := by simp
       have h1' : (if (1 : Fin 2) = 0 then (0 : ℂ) else ha) = ha := by simp
       rw [h0', h1']; refine ⟨by ring, by ring⟩
@@ -6395,14 +6451,14 @@ lemma pathInvolution_spec (v w : Fin 2 → ℂ) (hdet : det2C (cols2C v w) ≠ 0
       rw [← hmv, hbw]
       have hm : mulVec2C M (fun i : Fin 2 => if i = 0 then (0 : ℂ) else 1) =
           fun i => if i = 0 then 1 / ha else 0 := by
-        rw [vec2C_eq_iff]; unfold mulVec2C M mat2C
+        rw [vec2C_eq_iff]; unfold mulVec2C M mat2C; dsimp only
         have h0 : (if (0 : Fin 2) = 0 then (0 : ℂ) else 1) = 0 := by simp
         have h1 : (if (1 : Fin 2) = 0 then (0 : ℂ) else 1) = 1 := by simp
         have h0' : (if (0 : Fin 2) = 0 then 1 / ha else 0) = 1 / ha := by simp
         have h1' : (if (1 : Fin 2) = 0 then 1 / ha else 0) = 0 := by simp
         rw [h0, h1, h0', h1']; refine ⟨by ring, by ring⟩
       rw [hm]
-      rw [vec2C_eq_iff]; unfold mulVec2C B cols2C mat2C
+      rw [vec2C_eq_iff]; unfold mulVec2C B cols2C mat2C; dsimp only
       have h0' : (if (0 : Fin 2) = 0 then 1 / ha else 0) = 1 / ha := by simp
       have h1' : (if (1 : Fin 2) = 0 then 1 / ha else 0) = 0 := by simp
       rw [h0', h1']; refine ⟨by ring, by ring⟩
@@ -6414,16 +6470,16 @@ lemma pathInvolution_spec (v w : Fin 2 → ℂ) (hdet : det2C (cols2C v w) ≠ 0
       have h1 : mulVec2C R vp 1 = mulVec2C R v 1 + ha * mulVec2C R w 1 := by
         unfold mulVec2C vp; ring
       rw [h0, h1, hTv, hTw]
-      refine ⟨by unfold vp; field_simp [hha_ne] <;> ring,
-        by unfold vp; field_simp [hha_ne] <;> ring⟩
+      refine ⟨by unfold vp; field_simp [hha_ne]; ring,
+        by unfold vp; field_simp [hha_ne]; ring⟩
     · rw [vec2C_eq_iff]
       have h0 : mulVec2C R vm 0 = mulVec2C R v 0 - ha * mulVec2C R w 0 := by
         unfold mulVec2C vm; ring
       have h1 : mulVec2C R vm 1 = mulVec2C R v 1 - ha * mulVec2C R w 1 := by
         unfold mulVec2C vm; ring
       rw [h0, h1, hTv, hTw]
-      refine ⟨by unfold vm; field_simp [hha_ne] <;> ring,
-        by unfold vm; field_simp [hha_ne] <;> ring⟩
+      refine ⟨by unfold vm; field_simp [hha_ne]; ring,
+        by unfold vm; field_simp [hha_ne]; ring⟩
   exact ⟨hdet_pm, hdet_pm_ne, hq, heig.1, heig.2⟩
 
 /-- **Claim I14 (Equations 70-71, Closure Path Approximation `O_X(h)`)**:
@@ -6701,23 +6757,28 @@ theorem i14_closure_path_approximation (v w : Fin 4 → Fin 2 → ℂ)
       simp only [Fintype.sum_bool, Fin.sum_univ_four]
       unfold target V0 Wj W4 W_sub maskFn targetCoeff
       have h0 : (fun k : Fin 4 => if k = 0 then w k else v k) =
-          (fun j : Fin 4 => if (match j with | 0 => true | 1 => false | 2 => false
-            | 3 => false) then w j else v j) := by
+          (fun j : Fin 4 =>
+            if (match j with | 0 => true | 1 => false | 2 => false | 3 => false)
+            then w j else v j) := by
         funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
       have h1 : (fun k : Fin 4 => if k = 1 then w k else v k) =
-          (fun j : Fin 4 => if (match j with | 0 => false | 1 => true | 2 => false
-            | 3 => false) then w j else v j) := by
+          (fun j : Fin 4 =>
+            if (match j with | 0 => false | 1 => true | 2 => false | 3 => false)
+            then w j else v j) := by
         funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
       have h2 : (fun k : Fin 4 => if k = 2 then w k else v k) =
-          (fun j : Fin 4 => if (match j with | 0 => false | 1 => false | 2 => true
-            | 3 => false) then w j else v j) := by
+          (fun j : Fin 4 =>
+            if (match j with | 0 => false | 1 => false | 2 => true | 3 => false)
+            then w j else v j) := by
         funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
       have h3 : (fun k : Fin 4 => if k = 3 then w k else v k) =
-          (fun j : Fin 4 => if (match j with | 0 => false | 1 => false | 2 => false
-            | 3 => true) then w j else v j) := by
+          (fun j : Fin 4 =>
+            if (match j with | 0 => false | 1 => false | 2 => false | 3 => true)
+            then w j else v j) := by
         funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
-      have hv0 : v = fun j : Fin 4 => if (match j with | 0 => false | 1 => false | 2 => false
-          | 3 => false) then w j else v j := by
+      have hv0 : v = fun j : Fin 4 =>
+          if (match j with | 0 => false | 1 => false | 2 => false | 3 => false)
+          then w j else v j := by
         funext k; rcases fin4_eq k with rfl | rfl | rfl | rfl <;> rfl
       rw [← h0, ← h1, ← h2, ← h3, ← hv0]
       have hmulJ : ∀ j : Fin 4, d * (if J j then Wj j i₁ i₂ p₁ p₂ else 0) =
@@ -6895,7 +6956,7 @@ theorem i14_closure_path_approximation (v w : Fin 4 → Fin 2 → ℂ)
             ((1 * (-1) * (-1) * (-1) : ℝ) : ℂ) *
               ((1 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
             d * (((h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) / ha0_c) := by
-          push_cast; field_simp [hha0_ne] <;> ring
+          push_cast; field_simp [hha0_ne]; ring
         dsimp only; rw [h3]; exact hodd_3 1 2 3
       · have h1 : c * ((((h ^ a_exp 0 * 1 * 1 * 1 : ℝ) : ℂ) +
             (((-1) * 1 * 1 * 1 : ℝ) : ℂ) * ((h ^ a_exp 0 * 1 * 1 * 1 : ℝ) : ℂ)) / 2) +
@@ -6929,7 +6990,7 @@ theorem i14_closure_path_approximation (v w : Fin 4 → Fin 2 → ℂ)
             (((-1) * 1 * (-1) * (-1) : ℝ) : ℂ) *
               ((h ^ a_exp 0 * 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
             d * (((h ^ a_exp 0 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) / ha0_c) := by
-          push_cast; field_simp [hha0_ne] <;> ring
+          push_cast; field_simp [hha0_ne]; ring
         dsimp only; rw [h3]; exact hodd_3 0 2 3
       · have h2 : c * ((((h ^ a_exp 0 * h ^ a_exp 1 * 1 * 1 : ℝ) : ℂ) +
             (((-1) * (-1) * 1 * 1 : ℝ) : ℂ) *
@@ -6946,7 +7007,7 @@ theorem i14_closure_path_approximation (v w : Fin 4 → Fin 2 → ℂ)
             (((-1) * (-1) * 1 * (-1) : ℝ) : ℂ) *
               ((h ^ a_exp 0 * h ^ a_exp 1 * 1 * h ^ a_exp 3 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
             d * (((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 3 : ℝ) : ℂ) / ha0_c) := by
-          push_cast; field_simp [hha0_ne] <;> ring
+          push_cast; field_simp [hha0_ne]; ring
         dsimp only; rw [h3]; exact hodd_3 0 1 3
       · have h3 : c * ((((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ) +
             (((-1) * (-1) * (-1) * 1 : ℝ) : ℂ) *
@@ -6955,7 +7016,7 @@ theorem i14_closure_path_approximation (v w : Fin 4 → Fin 2 → ℂ)
             (((-1) * (-1) * (-1) * 1 : ℝ) : ℂ) *
               ((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * 1 : ℝ) : ℂ)) / (2 * ha0_c)) - 0 =
             d * (((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 : ℝ) : ℂ) / ha0_c) := by
-          push_cast; field_simp [hha0_ne] <;> ring
+          push_cast; field_simp [hha0_ne]; ring
         dsimp only; rw [h3]; exact hodd_3 0 1 2
       · have h4 : c * ((((h ^ a_exp 0 * h ^ a_exp 1 * h ^ a_exp 2 * h ^ a_exp 3 : ℝ) : ℂ) +
             (((-1) * (-1) * (-1) * (-1) : ℝ) : ℂ) *
@@ -7092,8 +7153,8 @@ theorem i14_same_sign_obstruction_witness :
     have h01_p := congrArg (fun M => M 0 1 0 1) h01
     unfold actBlock4Slot actLeg1 actLeg2 Traceless2C.toMat X Block4.slotVertex val id2C
       mat2C at h01_00 h01_11 h01_p
-    simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, add_zero, zero_add, mul_one] at
-      h01_00 h01_11 h01_p
+    simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, add_zero, zero_add, mul_one] at h01_00
+      h01_11 h01_p
     have hbc : (T 0).b = (T 0).c := h01_00
     have hcI : (T 0).c = (T 0).b * Complex.I := h01_11
     have hb0 : (T 0).b = 0 := by
@@ -7172,7 +7233,6 @@ theorem i15_layer_decay_kernel (T U : Traceless2C) (r ξ : ℝ) (hr : 0 ≤ r) (
       unfold vecSqNorm x Traceless2C.frobSq
       rw [Fin.sum_univ_three]
       simp only [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Complex.sq_norm]
-      ring
     have hy_sq : vecSqNorm y = Δ.frobSq := by
       unfold vecSqNorm y Traceless2C.frobSq
       rw [Fin.sum_univ_three]
@@ -7197,7 +7257,8 @@ theorem i15_layer_decay_kernel (T U : Traceless2C) (r ξ : ℝ) (hr : 0 ≤ r) (
       have h1 := norm_add_le (2 * U.p * Δ.p + U.b * Δ.c) (U.c * Δ.b)
       have h2 := norm_add_le (2 * U.p * Δ.p) (U.b * Δ.c)
       have hnorm2 : ‖(2 : ℂ)‖ = 2 := by norm_num
-      rw [norm_mul, norm_mul, norm_mul, norm_mul, hnorm2] at h1 h2
+      rw [norm_mul] at h1
+      rw [norm_mul, norm_mul, norm_mul, hnorm2] at h2
       linarith
     have hmul : U.frobNorm * Δ.frobNorm ≤ U.frobNorm * ξ :=
       mul_le_mul_of_nonneg_left hΔ_norm (Real.sqrt_nonneg _)
@@ -7210,7 +7271,7 @@ theorem i15_layer_decay_kernel (T U : Traceless2C) (r ξ : ℝ) (hr : 0 ≤ r) (
         nlinarith [sq_nonneg (‖Δ.b‖ - ‖Δ.c‖)]
       unfold Traceless2C.frobSq
       rw [← Complex.sq_norm, ← Complex.sq_norm, ← Complex.sq_norm]
-      linarith [sq_nonneg ‖Δ.p‖]
+      linarith [sq_nonneg ‖Δ.p‖, mul_nonneg (norm_nonneg Δ.b) (norm_nonneg Δ.c)]
     exact h1.trans (h2.trans hΔ_sq)
   have heq76 : 1 + r ^ 2 ≤ ξ * (2 * U.frobNorm + ξ) := by
     have htri := norm_add_le (2 * U.p * Δ.p + U.b * Δ.c + U.c * Δ.b) (Δ.p ^ 2 + Δ.b * Δ.c)
@@ -7389,11 +7450,10 @@ lemma norm_entry_le_frobNorm2C (A : Fin 2 → Fin 2 → ℂ) (i j : Fin 2) :
     ‖A i j‖ ≤ frobNorm2C A := by
   have hsq : Complex.normSq (A i j) ≤ frobSq2C A := by
     unfold frobSq2C
-    rcases i with ⟨_ | _ | r, hr⟩ <;> rcases j with ⟨_ | _ | s, hs⟩ <;>
-      first
-      | linarith [Complex.normSq_nonneg (A 0 0), Complex.normSq_nonneg (A 0 1),
-          Complex.normSq_nonneg (A 1 0), Complex.normSq_nonneg (A 1 1)]
-      | omega
+    rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+      rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+      linarith [Complex.normSq_nonneg (A 0 0), Complex.normSq_nonneg (A 0 1),
+        Complex.normSq_nonneg (A 1 0), Complex.normSq_nonneg (A 1 1)]
   have hrt := Real.sqrt_le_sqrt hsq
   rwa [← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)] at hrt
 
@@ -7402,15 +7462,22 @@ lemma norm_entry_le_frobNorm4 (Z : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) 
     ‖Z i₁ i₂ p₁ p₂‖ ≤ Real.sqrt (frobSq4 Z) := by
   have h4 : ∑ x : Fin 2, ∑ y : Fin 2, ∑ z : Fin 2, ∑ w : Fin 2, Complex.normSq (Z x y z w) ≥
       Complex.normSq (Z i₁ i₂ p₁ p₂) := by
-    have h1 := Finset.single_le_sum (fun x _ => Finset.sum_nonneg (fun _ _ =>
-      Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ =>
-        Complex.normSq_nonneg _)))) (Finset.mem_univ i₁)
-    have h2 := Finset.single_le_sum (fun y _ => Finset.sum_nonneg (fun _ _ =>
-      Finset.sum_nonneg (fun _ _ => Complex.normSq_nonneg _))) (Finset.mem_univ i₂)
-    have h3 := Finset.single_le_sum (fun z _ => Finset.sum_nonneg (fun _ _ =>
-      Complex.normSq_nonneg _)) (Finset.mem_univ p₁)
-    have h4' := Finset.single_le_sum (fun w _ =>
-      Complex.normSq_nonneg (Z i₁ i₂ p₁ w)) (Finset.mem_univ p₂)
+    have h1 := Finset.single_le_sum
+      (f := fun x : Fin 2 => ∑ y : Fin 2, ∑ z : Fin 2, ∑ w : Fin 2, Complex.normSq (Z x y z w))
+      (fun x _ => Finset.sum_nonneg (fun _ _ =>
+        Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg (fun _ _ =>
+          Complex.normSq_nonneg _)))) (Finset.mem_univ i₁)
+    have h2 := Finset.single_le_sum
+      (f := fun y : Fin 2 => ∑ z : Fin 2, ∑ w : Fin 2, Complex.normSq (Z i₁ y z w))
+      (fun y _ => Finset.sum_nonneg (fun _ _ =>
+        Finset.sum_nonneg (fun _ _ => Complex.normSq_nonneg _))) (Finset.mem_univ i₂)
+    have h3 := Finset.single_le_sum
+      (f := fun z : Fin 2 => ∑ w : Fin 2, Complex.normSq (Z i₁ i₂ z w))
+      (fun z _ => Finset.sum_nonneg (fun _ _ =>
+        Complex.normSq_nonneg _)) (Finset.mem_univ p₁)
+    have h4' := Finset.single_le_sum
+      (f := fun w : Fin 2 => Complex.normSq (Z i₁ i₂ p₁ w))
+      (fun w _ => Complex.normSq_nonneg (Z i₁ i₂ p₁ w)) (Finset.mem_univ p₂)
     exact h4'.trans (h3.trans (h2.trans h1))
   have hrt := Real.sqrt_le_sqrt h4
   rwa [← Complex.sq_norm, Real.sqrt_sq (norm_nonneg _)] at hrt
@@ -7471,8 +7538,8 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
     have hb_eq := congrFun (congrFun (congrFun (congrFun hm02 0) 0) 0) 0
     unfold actBlock4Slot actLeg1 actLeg2 actLeg3Conj Traceless2C.toMat sharpHalfFamily
       selfFourHalf Block4.slotVertex mat2C at hc_eq hp_eq hb_eq
-    simp only [Fin.sum_univ_two, Fin.isValue, mul_one, mul_zero, add_zero, zero_add] at
-      hc_eq hp_eq hb_eq
+    simp only [Fin.sum_univ_two, Fin.isValue, mul_one, mul_zero, add_zero, zero_add] at hc_eq
+      hp_eq hb_eq
     have hc0 : (T f_m).c = 0 := hc_eq
     have hp0 : (T f_m).p = 0 := by
       have h2p : 2 * (T f_m).p = 0 := by linear_combination hp_eq
@@ -7636,7 +7703,7 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
             rw [← Real.sqrt_eq_rpow, Real.sq_sqrt hh0.le]
           calc
             (h ^ (1 / 2 : ℝ)) ^ 3 / h ^ (1 / 2 : ℝ) = (h ^ (1 / 2 : ℝ)) ^ 2 := by
-              field_simp [(hha_pos _).ne'] <;> ring
+              rw [pow_succ, mul_div_cancel_right₀ _ (hha_pos _).ne']
             _ = h := hs
         have hval_diff : ∀ i₁ i₂ p₁ p₂ : Fin 2,
             Complex.normSq
@@ -7658,7 +7725,8 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
                     ite_false])
                | (have h1e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) - -((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) /
                     (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) - 1 = 0 := by
-                    field_simp [hha_ne] <;> ring
+                    rw [sub_neg_eq_add, ← two_mul]
+                    rw [div_self (mul_ne_zero (by norm_num) hha_ne), sub_self]
                   rw [h1e, Complex.normSq_zero]; simp only [Nat.reduceAdd, OfNat.one_ne_ofNat,
                     ite_false])
                | (have h2e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) -
@@ -7676,7 +7744,7 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
                       norm_cast; exact hpow3
                     calc
                       _ = ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) ^ 3 / ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) := by
-                        field_simp [hha_ne] <;> ring
+                        field_simp [hha_ne]; ring
                       _ = (h : ℂ) := h3r
                   rw [h3e, Complex.normSq_ofReal, sq]
                   simp only [Nat.reduceAdd, ite_true])
@@ -8166,7 +8234,7 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
           have h2 : (if j = f_m then (T f_m).frobSq else 0) = 0 := by simp [hj]
           rw [h1, h2]
       rw [Finset.sum_congr rfl (fun j _ => hsingle j), Finset.sum_ite_eq']
-      simp only [Finset.mem_univ, if_true]
+      simp only [Finset.mem_univ, ite_true]
     have hMm_low : (1 / Real.sqrt 8) * δ ^ (-(1 / 2 : ℝ)) ≤ M m := by
       have hrt : (1 / Real.sqrt 8) * δ ^ (-(1 / 2 : ℝ)) = Real.sqrt (1 / (8 * δ)) := by
         have hsqrt_inv : Real.sqrt (δ⁻¹) = δ ^ (-(1 / 2 : ℝ)) := by
@@ -8190,7 +8258,7 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
       apply Finset.sum_congr rfl
       intro j _
       have h0 : (0 : ℕ) ≤ j.1 := Nat.zero_le j.1
-      simp only [h0, if_true]
+      simp only [h0, ite_true]
     have hMm_chain := hchain m (le_refl m)
     have hpow_mul : (C_step * δ) ^ m * M 0 = C_step ^ m * δ ^ (m : ℝ) * M 0 := by
       rw [mul_pow, Real.rpow_natCast]
@@ -8256,8 +8324,8 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
     have hp_eq := congrFun (congrFun (congrFun (congrFun hm02 0) 0) 0) 0
     unfold actBlock4Slot actLeg1 actLeg2 actLeg3Conj Traceless2C.toMat sharpIntFamily
       selfFourInt Block4.slotVertex mat2C at hb_eq hc_eq hp_eq
-    simp only [Fin.sum_univ_two, Fin.isValue, mul_one, mul_zero, add_zero, zero_add] at
-      hb_eq hc_eq hp_eq
+    simp only [Fin.sum_univ_two, Fin.isValue, mul_one, mul_zero, add_zero, zero_add] at hb_eq
+      hc_eq hp_eq
     have hb0 : (T f_m).b = 0 := hb_eq
     have hc0 : (T f_m).c = 0 := hc_eq
     have him : ((T f_m).p).im = 0 := by
@@ -8315,7 +8383,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
             simp only [map_one, map_zero, map_neg]
             exact ⟨rfl, rfl, rfl, rfl⟩
           have hval : (Yh.b2 k).val = mat2C 1 1 0 (h : ℂ) := by
-            unfold Yh; simp only [hlast, if_true]
+            unfold Yh; simp only [hlast, ite_true]
           have hpow1 : m - 1 - k.1 = 0 := by omega
           have hpow2 : m - k.1 = 1 := by omega
           rw [h1, h2, hval]
@@ -8323,7 +8391,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
           simp only [Fin.sum_univ_two, Fin.isValue, hpow1, hpow2, pow_zero, pow_one,
             Complex.ofReal_one, mul_one, mul_zero, zero_mul, add_zero, zero_add]
           refine ⟨rfl, ?_, rfl, ?_⟩
-          · push_cast; field_simp [hne] <;> ring
+          · push_cast; field_simp [hne]; ring
           · ring
         · have hk_lt : k.1 < m := by omega
           have hk1_lt : k.1 + 1 < m := by omega
@@ -8353,7 +8421,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
             simp only [Complex.conj_ofReal, map_zero, map_neg]
             exact ⟨rfl, rfl, rfl, rfl⟩
           have hval : (Yh.b2 k).val = mat2C 0 1 (h : ℂ) 0 := by
-            unfold Yh; simp only [hlast, if_false]
+            unfold Yh; simp only [hlast, ite_false]
           have hpow_p : m - 1 - k.1 = (m - 1 - (k.1 + 1)) + 1 := by omega
           have hpow_b : m - k.1 = (m - (k.1 + 1)) + 1 := by omega
           rw [h1, h2, hval]
@@ -8361,7 +8429,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
           simp only [Fin.sum_univ_two, Fin.isValue, hpow_p, hpow_b, pow_succ, mul_zero, zero_mul,
             add_zero, zero_add, mul_one]
           refine ⟨?_, ?_, ?_, rfl⟩
-          · push_cast; field_simp [hne] <;> ring
+          · push_cast; field_simp [hne]; ring
           · push_cast; ring
           · push_cast; ring
       · have hk0 : k = 0 := Fin.ext (by omega)
@@ -8422,10 +8490,10 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
             (Yh.b2 k).val i j - ((sharpIntFamily m hm).b2 k).val i j) = h ^ 2 := fun k => by
           by_cases hlast : k.1 + 1 = m
           · unfold Yh sharpIntFamily cafLastIntMat frobSq2C mat2C
-            simp only [hlast, if_true, sub_self, sub_zero, Complex.normSq_zero,
+            simp only [hlast, ite_true, sub_self, sub_zero, Complex.normSq_zero,
               Complex.normSq_ofReal, zero_add, add_zero, sq]
           · unfold Yh sharpIntFamily cafEdgeMat frobSq2C mat2C
-            simp only [hlast, if_false, sub_self, sub_zero, Complex.normSq_zero,
+            simp only [hlast, ite_false, sub_self, sub_zero, Complex.normSq_zero,
               Complex.normSq_ofReal, zero_add, add_zero, sq]
         rw [Finset.sum_congr rfl (fun k _ => hterm k)]
         simp only [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
@@ -8702,7 +8770,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
       have hval : ((sharpIntFamily m hm).b2 idx_last).val = cafLastIntMat := by
         unfold sharpIntFamily
         have heq : idx_last.1 + 1 = m := by simp [idx_last]; omega
-        simp only [heq, if_true]
+        simp only [heq, ite_true]
       rw [hval] at hdf
       have hentry : ∀ a b, ‖cMatMul (T ⟨m - 1, by omega⟩).toMat cafLastIntMat a b -
           cMatMul cafLastIntMat (adjoint2C (T f_m).toMat) a b‖ ≤ 2 * δ * M (m - 1) := by
@@ -8800,7 +8868,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
       have hne : j.1 + 1 ≠ m := by omega
       have hval : ((sharpIntFamily m hm).b2 j).val = cafEdgeMat := by
         unfold sharpIntFamily
-        simp only [hne, if_false]
+        simp only [hne, ite_false]
       rw [hval] at hdf
       have hentry : ∀ a b, ‖cMatMul (T ⟨j.1, by omega⟩).toMat cafEdgeMat a b -
           cMatMul cafEdgeMat (adjoint2C (T ⟨j.1 + 1, by omega⟩).toMat) a b‖ ≤ 2 * δ * M j.1 :=
@@ -9026,7 +9094,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
           have h2 : (if j = f_m then (T f_m).frobSq else 0) = 0 := by simp [hj]
           rw [h1, h2]
       rw [Finset.sum_congr rfl (fun j _ => hsingle j), Finset.sum_ite_eq']
-      simp only [Finset.mem_univ, if_true]
+      simp only [Finset.mem_univ, ite_true]
     have hm_low : 2 ≤ (T f_m).frobSq := by
       have hq1 : (T f_m).q = 1 := hq f_m trivial
       have hq_norm : (1 : ℝ) = ‖(T f_m).p ^ 2 + (T f_m).b * (T f_m).c‖ := by
@@ -9054,7 +9122,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
       apply Finset.sum_congr rfl
       intro j _
       have h0 : (0 : ℕ) ≤ j.1 := Nat.zero_le j.1
-      simp only [h0, if_true]
+      simp only [h0, ite_true]
     have hMm_chain := hchain m (le_refl m)
     have hpow_mul : (C_step * δ) ^ m * M 0 = C_step ^ m * δ ^ (m : ℝ) * M 0 := by
       rw [mul_pow, Real.rpow_natCast]
@@ -9082,11 +9150,8 @@ section ClaimI16
 lemma traceless_sq_mulVec (T : Traceless2C) (v : Fin 2 → ℂ) :
     mulVec2C T.toMat (mulVec2C T.toMat v) = fun i => T.q * v i := by
   funext i
-  unfold mulVec2C Traceless2C.toMat Traceless2C.q mat2C
-  rcases i with ⟨_ | _ | r, hr⟩
-  · simp only [Fin.sum_univ_two, Fin.isValue]; ring
-  · simp only [Fin.sum_univ_two, Fin.isValue]; ring
-  · omega
+  rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+    (unfold mulVec2C Traceless2C.toMat Traceless2C.q mat2C; ring)
 
 /-- Adjoint of a `Traceless2C` matrix as a `Traceless2C`. -/
 def Traceless2C.adj (T : Traceless2C) : Traceless2C :=
@@ -9199,7 +9264,7 @@ theorem i16_signed_slice_rank1_equiv (Tf Tg : Traceless2C) (a b : Fin 2 → ℂ)
         have h1 := congrFun ha_eig 0
         have h2 := congrFun ha_eig 1
         unfold mulVec2C at h1 h2
-        simp only [Fin.sum_univ_two, Fin.isValue] at h1 h2 ⊢
+        simp only [Fin.isValue] at h1 h2 ⊢
         rcases fin2_eq_zero_or_one i₀ with rfl | rfl
         · linear_combination lam * h1
         · linear_combination lam * h2
@@ -9210,15 +9275,15 @@ theorem i16_signed_slice_rank1_equiv (Tf Tg : Traceless2C) (a b : Fin 2 → ℂ)
       let RgT : Traceless2C := if s then Tg else Tg.adj
       have hRgT_toMat : RgT.toMat = adjoint2C Rg := by
         cases s
-        · simp only [RgT, Rg, Bool.false_eq_true, if_false, Traceless2C.adj_toMat]
-        · simp only [RgT, Rg, if_true]
+        · simp only [RgT, Rg, Bool.false_eq_true, ite_false, Traceless2C.adj_toMat]
+        · simp only [RgT, Rg, ite_true]
           ext i j
           unfold adjoint2C
           simp only [RingHomCompTriple.comp_apply, RingHom.id_apply]
       have hRgT_q : RgT.q = 0 := by
         cases s
-        · simp only [RgT, Bool.false_eq_true, if_false, Traceless2C.adj_q, hqg, map_zero]
-        · simp only [RgT, if_true, hqg]
+        · simp only [RgT, Bool.false_eq_true, ite_false, Traceless2C.adj_q, hqg, map_zero]
+        · simp only [RgT, ite_true, hqg]
       have hsq := congrFun (traceless_sq_mulVec RgT b) j₀
       rw [hRgT_toMat] at hsq
       have heig2 : mulVec2C (adjoint2C Rg) (mulVec2C (adjoint2C Rg) b) j₀ =
@@ -9228,7 +9293,7 @@ theorem i16_signed_slice_rank1_equiv (Tf Tg : Traceless2C) (a b : Fin 2 → ℂ)
         have h1 := congrFun hb_eig 0
         have h2 := congrFun hb_eig 1
         unfold mulVec2C at h1 h2
-        simp only [Fin.sum_univ_two, Fin.isValue] at h1 h2 ⊢
+        simp only [Fin.isValue] at h1 h2 ⊢
         rcases fin2_eq_zero_or_one j₀ with rfl | rfl
         · linear_combination starRingEnd ℂ lam * h1
         · linear_combination starRingEnd ℂ lam * h2
@@ -9239,8 +9304,8 @@ theorem i16_signed_slice_rank1_equiv (Tf Tg : Traceless2C) (a b : Fin 2 → ℂ)
       simpa using this
   subst hlam0
   refine ⟨?_, ?_⟩
-  · funext i; rw [ha_eig, zero_mul]
-  · funext j; rw [hb_eig, map_zero, zero_mul]
+  · funext i; rw [ha_eig]; dsimp only; rw [zero_mul]
+  · funext j; rw [hb_eig]; dsimp only; rw [map_zero, zero_mul]
 
 /-- Pointwise sum of two `Traceless2C` structures. -/
 def Traceless2C.add (T₁ T₂ : Traceless2C) : Traceless2C :=
@@ -9253,21 +9318,23 @@ def Traceless2C.smul (r : ℝ) (T : Traceless2C) : Traceless2C :=
 lemma Traceless2C.add_toMat (T₁ T₂ : Traceless2C) (i j : Fin 2) :
     (Traceless2C.add T₁ T₂).toMat i j = T₁.toMat i j + T₂.toMat i j := by
   unfold Traceless2C.add Traceless2C.toMat mat2C
-  rcases i with ⟨_ | _ | r1, h1⟩ <;> rcases j with ⟨_ | _ | r2, h2⟩ <;>
-    first | omega | (dsimp only; ring)
+  rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+    rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+    first | rfl | (dsimp only; ring)
 
 lemma Traceless2C.smul_toMat (r : ℝ) (T : Traceless2C) (i j : Fin 2) :
     (Traceless2C.smul r T).toMat i j = (r : ℂ) * T.toMat i j := by
   unfold Traceless2C.smul Traceless2C.toMat mat2C
-  rcases i with ⟨_ | _ | r1, h1⟩ <;> rcases j with ⟨_ | _ | r2, h2⟩ <;>
-    first | omega | (dsimp only; ring)
+  rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+    rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+    first | rfl | (dsimp only; ring)
 
 lemma Traceless2C.real6_roundtrip (T : Traceless2C) :
     real6ToTraceless (tracelessToReal6 T) = T := by
   cases T with
   | mk p b c =>
     unfold real6ToTraceless tracelessToReal6
-    congr 1 <;> exact Complex.eta _
+    congr 1
 
 /-- Real Frobenius inner product of two 2x2 complex matrices. -/
 def frobInner2C (A B : Fin 2 → Fin 2 → ℂ) : ℝ :=
@@ -9289,9 +9356,8 @@ lemma conj_mul_re_symm (z w : ℂ) :
 
 lemma frobInner2C_self (A : Fin 2 → Fin 2 → ℂ) : frobInner2C A A = frobSq2C A := by
   unfold frobInner2C frobSq2C
-  apply Finset.sum_congr rfl; intro i _
-  apply Finset.sum_congr rfl; intro j _
-  exact conj_mul_re_self (A i j)
+  simp only [Fin.sum_univ_two, Fin.isValue, conj_mul_re_self]
+  ring
 
 lemma frobInner4_self (A : Fin 2 → Fin 2 → Fin 2 → Fin 2 → ℂ) :
     frobInner4 A A = frobSq4 A := by
@@ -9425,42 +9491,44 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
       ∀ T₁ T₂, gramBilin S' X T₁ T₂ = gramBilin S X T₁ T₂ - droppedGram S S' X T₁ T₂) := by
   have hdiag : ∀ T, gramBilin S X T T = activeResidualSq S X T := by
     intro T
-    unfold gramBilin activeResidualSq edgeDiff2C blockDiff4
-    congr 1
+    unfold gramBilin activeResidualSq
+    refine congrArg₂ (· + ·) ?_ ?_
     · apply Finset.sum_congr rfl; intro k _
       by_cases hk : S (X.b2 k).fPos ∧ S (X.b2 k).fNeg
-      · simp only [hk, and_self, if_true]
+      · simp only [hk, and_self, ite_true]
         exact frobInner2C_self _
-      · simp only [hk, and_self, if_false]
+      · simp only [hk, and_self, ite_false]
     · apply Finset.sum_congr rfl; intro k _
       apply Finset.sum_congr rfl; intro j₁ _
       apply Finset.sum_congr rfl; intro j₂ _
       by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-      · simp only [hk, if_true]
+      · simp only [hk, ite_true]
         exact frobInner4_self _
-      · simp only [hk, if_false]
+      · simp only [hk, ite_false]
   have hsymm : ∀ T₁ T₂, gramBilin S X T₁ T₂ = gramBilin S X T₂ T₁ := by
     intro T₁ T₂
-    unfold gramBilin frobInner2C frobInner4
-    congr 1
+    unfold gramBilin
+    refine congrArg₂ (· + ·) ?_ ?_
     · apply Finset.sum_congr rfl; intro k _
       by_cases hk : S (X.b2 k).fPos ∧ S (X.b2 k).fNeg
-      · simp only [hk, and_self, if_true]
+      · simp only [hk, and_self, ite_true]
+        unfold frobInner2C
         apply Finset.sum_congr rfl; intro i _
         apply Finset.sum_congr rfl; intro j _
         exact conj_mul_re_symm _ _
-      · simp only [hk, and_self, if_false]
+      · simp only [hk, and_self, ite_false]
     · apply Finset.sum_congr rfl; intro k _
       apply Finset.sum_congr rfl; intro j₁ _
       apply Finset.sum_congr rfl; intro j₂ _
       by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-      · simp only [hk, if_true]
+      · simp only [hk, ite_true]
+        unfold frobInner4
         apply Finset.sum_congr rfl; intro i₁ _
         apply Finset.sum_congr rfl; intro i₂ _
         apply Finset.sum_congr rfl; intro p₁ _
         apply Finset.sum_congr rfl; intro p₂ _
         exact conj_mul_re_symm _ _
-      · simp only [hk, if_false]
+      · simp only [hk, ite_false]
   have hadd : ∀ T₁ T₂ U, gramBilin S X (fun f => Traceless2C.add (T₁ f) (T₂ f)) U =
       gramBilin S X T₁ U + gramBilin S X T₂ U := by
     intro T₁ T₂ U
@@ -9475,13 +9543,13 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
       rw [← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl; intro k _
       by_cases hk : S (X.b2 k).fPos ∧ S (X.b2 k).fNeg
-      · simp only [hk, and_self, if_true]
+      · simp only [hk, and_self, ite_true]
         unfold frobInner2C
         simp_rw [← Finset.sum_add_distrib]
         apply Finset.sum_congr rfl; intro i _
         apply Finset.sum_congr rfl; intro j _
         rw [edgeDiff2C_add, map_add, add_mul, Complex.add_re]
-      · simp only [hk, and_self, if_false, add_zero]
+      · simp only [hk, and_self, ite_false, add_zero]
     have h4 : (∑ k : Fin m₄, ∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
         if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
           frobInner4 (blockDiff4 X k j₁ j₂ (fun f => Traceless2C.add (T₁ f) (T₂ f)))
@@ -9497,7 +9565,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
       apply Finset.sum_congr rfl; intro j₁ _
       apply Finset.sum_congr rfl; intro j₂ _
       by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-      · simp only [hk, if_true]
+      · simp only [hk, ite_true]
         unfold frobInner4
         simp_rw [← Finset.sum_add_distrib]
         apply Finset.sum_congr rfl; intro i₁ _
@@ -9505,7 +9573,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         apply Finset.sum_congr rfl; intro p₁ _
         apply Finset.sum_congr rfl; intro p₂ _
         rw [blockDiff4_add, map_add, add_mul, Complex.add_re]
-      · simp only [hk, if_false, add_zero]
+      · simp only [hk, ite_false, add_zero]
     rw [h2, h4]; ring
   have hsmul : ∀ r T U, gramBilin S X (fun f => Traceless2C.smul r (T f)) U =
       r * gramBilin S X T U := by
@@ -9519,13 +9587,13 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl; intro k _
       by_cases hk : S (X.b2 k).fPos ∧ S (X.b2 k).fNeg
-      · simp only [hk, and_self, if_true]
+      · simp only [hk, and_self, ite_true]
         unfold frobInner2C
         simp_rw [Finset.mul_sum]
         apply Finset.sum_congr rfl; intro i _
         apply Finset.sum_congr rfl; intro j _
         rw [edgeDiff2C_smul, map_mul, Complex.conj_ofReal, mul_assoc, Complex.re_ofReal_mul]
-      · simp only [hk, and_self, if_false, mul_zero]
+      · simp only [hk, and_self, ite_false, mul_zero]
     have h4 : (∑ k : Fin m₄, ∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
         if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
           frobInner4 (blockDiff4 X k j₁ j₂ (fun f => Traceless2C.smul r (T f)))
@@ -9538,7 +9606,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
       apply Finset.sum_congr rfl; intro j₁ _
       apply Finset.sum_congr rfl; intro j₂ _
       by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-      · simp only [hk, if_true]
+      · simp only [hk, ite_true]
         unfold frobInner4
         simp_rw [Finset.mul_sum]
         apply Finset.sum_congr rfl; intro i₁ _
@@ -9546,7 +9614,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         apply Finset.sum_congr rfl; intro p₁ _
         apply Finset.sum_congr rfl; intro p₂ _
         rw [blockDiff4_smul, map_mul, Complex.conj_ofReal, mul_assoc, Complex.re_ofReal_mul]
-      · simp only [hk, if_false, mul_zero]
+      · simp only [hk, ite_false, mul_zero]
     rw [h2, h4]; ring
   have hker_iff : ∀ T, InKerA S X T ↔ ∀ U, gramBilin S X T U = 0 := by
     intro T
@@ -9557,13 +9625,13 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
           frobInner2C (edgeDiff2C X k T) (edgeDiff2C X k U) else 0) = 0 := by
         apply Finset.sum_eq_zero; intro k _
         by_cases hk : S (X.b2 k).fPos ∧ S (X.b2 k).fNeg
-        · simp only [hk, and_self, if_true]
+        · simp only [hk, and_self, ite_true]
           unfold frobInner2C edgeDiff2C
           apply Finset.sum_eq_zero; intro i _
           apply Finset.sum_eq_zero; intro j _
           have heq := congrFun (congrFun (hker.1 k hk.1 hk.2) i) j
           rw [heq, sub_self, map_zero, zero_mul, Complex.zero_re]
-        · simp only [hk, and_self, if_false]
+        · simp only [hk, and_self, ite_false]
       have h4 : (∑ k : Fin m₄, ∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
           if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
             frobInner4 (blockDiff4 X k j₁ j₂ T) (blockDiff4 X k j₁ j₂ U) else 0) = 0 := by
@@ -9571,7 +9639,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         apply Finset.sum_eq_zero; intro j₁ _
         apply Finset.sum_eq_zero; intro j₂ _
         by_cases hk : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
-        · simp only [hk, if_true]
+        · simp only [hk, ite_true]
           unfold frobInner4 blockDiff4
           apply Finset.sum_eq_zero; intro i₁ _
           apply Finset.sum_eq_zero; intro i₂ _
@@ -9580,7 +9648,7 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
           have heq := congrFun (congrFun (congrFun (congrFun
             (hker.2 k j₁ j₂ hk.1 hk.2.1 hk.2.2) i₁) i₂) p₁) p₂
           rw [heq, sub_self, map_zero, zero_mul, Complex.zero_re]
-        · simp only [hk, if_false]
+        · simp only [hk, ite_false]
       rw [h2, h4, add_zero]
     · intro hzero
       have hact0 : activeResidualSq S X T = 0 := by
@@ -9617,12 +9685,12 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         apply Finset.sum_congr rfl; intro k _
         by_cases hs : S (X.b2 k).fPos ∧ S (X.b2 k).fNeg
         · by_cases hs' : S' (X.b2 k).fPos ∧ S' (X.b2 k).fNeg
-          · simp only [hs, hs', and_self, not_true_eq_false, and_false, if_true, if_false,
+          · simp only [hs, hs', and_self, not_true_eq_false, and_false, ite_true, ite_false,
               add_zero]
-          · simp only [hs, hs', and_self, not_false_eq_true, if_true, if_false, zero_add]
+          · simp only [hs, hs', and_self, not_false_eq_true, ite_true, ite_false, zero_add]
         · have hs' : ¬ (S' (X.b2 k).fPos ∧ S' (X.b2 k).fNeg) :=
             fun h => hs ⟨hsub_mem _ h.1, hsub_mem _ h.2⟩
-          simp only [hs, hs', false_and, if_false, add_zero]
+          simp only [hs, hs', false_and, ite_false, add_zero]
       have h4 : (∑ k : Fin m₄, ∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
           if j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
             frobInner4 (blockDiff4 X k j₁ j₂ T₁) (blockDiff4 X k j₁ j₂ T₂) else 0) =
@@ -9639,12 +9707,12 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         apply Finset.sum_congr rfl; intro j₂ _
         by_cases hs : j₁ < j₂ ∧ S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂)
         · by_cases hs' : j₁ < j₂ ∧ S' ((X.b4 k).slotVertex j₁) ∧ S' ((X.b4 k).slotVertex j₂)
-          · simp only [hs, hs', and_self, not_true_eq_false, and_false, if_true, if_false,
+          · simp only [hs, hs', and_self, not_true_eq_false, and_false, ite_true, ite_false,
               add_zero]
-          · simp only [hs, hs', and_self, not_false_eq_true, if_true, if_false, zero_add]
+          · simp only [hs, hs', and_self, not_false_eq_true, ite_true, ite_false, zero_add]
         · have hs' : ¬ (j₁ < j₂ ∧ S' ((X.b4 k).slotVertex j₁) ∧ S' ((X.b4 k).slotVertex j₂)) :=
             fun h => hs ⟨h.1, hsub_mem _ h.2.1, hsub_mem _ h.2.2⟩
-          simp only [hs, hs', false_and, if_false, add_zero]
+          simp only [hs, hs', false_and, ite_false, add_zero]
       rw [h2, h4]; ring
     linarith
   exact ⟨hdiag, hsymm, hadd, hsmul, hker_iff, hreal6, hsub⟩
@@ -9708,24 +9776,24 @@ theorem i16_normalizable_hereditary {n m₂ m₄ : ℕ} (X : WhitenedList n m₂
       · intro f _
         by_cases hst : step S f = true
         · have hsf : S f = true := hshrink S f hst
-          simp only [hst, hsf, if_true, le_refl]
+          simp only [hst, hsf, ite_true, le_refl]
         · have hst_f : step S f = false := Bool.eq_false_iff.mpr hst
-          simp only [hst_f, Bool.false_eq_true, if_false]
+          simp only [hst_f, Bool.false_eq_true, ite_false]
           by_cases hsf : S f = true
-          · simp only [hsf, if_true]; omega
+          · simp only [hsf, ite_true]; omega
           · have hsf_f : S f = false := Bool.eq_false_iff.mpr hsf
-            simp only [hsf_f, Bool.false_eq_true, if_false, le_refl]
+            simp only [hsf_f, Bool.false_eq_true, ite_false, le_refl]
       · refine ⟨f₀, Finset.mem_univ f₀, ?_⟩
-        simp only [hsf₀, hst₀, Bool.false_eq_true, if_true, if_false]
+        simp only [hsf₀, hst₀, Bool.false_eq_true, ite_true, ite_false]
         omega
     have hS0_cnt : activeCount S₀ = n := by
       unfold activeCount S₀
-      simp only [if_true, Finset.sum_const, Finset.card_fin, smul_eq_mul, mul_one]
+      simp only [ite_true, Finset.sum_const, Finset.card_fin, smul_eq_mul, mul_one]
     have hinv : ∀ k : ℕ, step (step^[k] S₀) = step^[k] S₀ ∨
         activeCount (step^[k] S₀) + k ≤ n := by
       intro k
       induction k with
-      | zero => right; rw [Function.iterate_zero_apply, hS0_cnt]
+      | zero => right; rw [Function.iterate_zero_apply, hS0_cnt]; omega
       | succ k ih =>
         rcases ih with hfix | hbd
         · left
@@ -9767,7 +9835,7 @@ def peelBSearch (P : ℕ → Prop) [DecidablePred P] (lo hi : ℕ) : ℕ :=
   else lo
 termination_by hi - lo
 decreasing_by
-  · exact Nat.sub_lt_sub_right (Nat.le_of_not_lt (fun hlt => by omega)) (by omega)
+  · exact Nat.sub_lt_sub_right (by omega) (by omega)
   · exact Nat.sub_lt_sub_left h (by omega)
 
 /-- Exact number of oracle evaluations performed by `peelBSearch`. -/
@@ -9778,7 +9846,7 @@ def peelBSearchSteps (P : ℕ → Prop) [DecidablePred P] (lo hi : ℕ) : ℕ :=
   else 0
 termination_by hi - lo
 decreasing_by
-  · exact Nat.sub_lt_sub_right (Nat.le_of_not_lt (fun hlt => by omega)) (by omega)
+  · exact Nat.sub_lt_sub_right (by omega) (by omega)
   · exact Nat.sub_lt_sub_left h (by omega)
 
 /-- Peeling tree realized at round `l` depending on whether failing components enter a
@@ -9790,12 +9858,11 @@ def peelRoundTree (l : ℕ) (isHalfTail : Bool) : PeelTree :=
 
 lemma peelTree_step_iterate_nu (d : ℕ) (t : PeelTree) :
     (PeelTree.step^[d] t).nu = (d : ℝ) + t.nu := by
+  have hstep : ∀ x : PeelTree, (PeelTree.step x).nu = 1 + x.nu := fun _ => rfl
   induction d with
-  | zero => simp
+  | zero => rw [Function.iterate_zero_apply, Nat.cast_zero, zero_add]
   | succ d ih =>
-    rw [Function.iterate_succ_apply']
-    unfold PeelTree.nu
-    rw [ih]
+    rw [Function.iterate_succ_apply', hstep, ih]
     push_cast; ring
 
 /-- **Claim I16 (Equation 79, Binary Search Correctness, Log Bound & Sharp Exponent Formula)**:
@@ -9895,20 +9962,20 @@ theorem i16_binary_search_exponent_formula (P : ℕ → Prop) [DecidablePred P]
   intro l hl
   have htrue : (peelRoundTree l true).nu = (l : ℝ) - 1 / 2 := by
     unfold peelRoundTree
-    simp only [if_true, peelTree_step_iterate_nu]
+    simp only [ite_true, peelTree_step_iterate_nu]
     have hsub : ((l - 1 : ℕ) : ℝ) = (l : ℝ) - 1 := by rw [Nat.cast_sub hl, Nat.cast_one]
     have he : PeelTree.empty.nu = 1 / 2 := rfl
     rw [hsub, he]
     ring
   have hfalse : (peelRoundTree l false).nu = (l : ℝ) := by
     unfold peelRoundTree
-    simp only [Bool.false_eq_true, if_false, peelTree_step_iterate_nu]
+    simp only [Bool.false_eq_true, ite_false, peelTree_step_iterate_nu]
     have ht : PeelTree.term.nu = 0 := rfl
     rw [ht]
     ring
   have htrue1 : (peelRoundTree (l + 1) true).nu = (l : ℝ) + 1 / 2 := by
     unfold peelRoundTree
-    simp only [if_true, peelTree_step_iterate_nu]
+    simp only [ite_true, peelTree_step_iterate_nu]
     have he : PeelTree.empty.nu = 1 / 2 := rfl
     rw [Nat.add_sub_cancel, he]
   refine ⟨htrue, hfalse, ?_, ?_⟩

@@ -81,7 +81,8 @@ lemma norm_cTrace_div_two_le_of_hasUpperBound (X : Fin 2 → Fin 2 → ℂ) (M :
     have hrt := Real.sqrt_le_sqrt hsq
     rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq hX.1] at hrt
   unfold cTrace
-  rw [Fin.sum_univ_two, norm_div, Complex.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+  have h2C : ‖(2 : ℂ)‖ = 2 := by norm_num
+  rw [Fin.sum_univ_two, norm_div, h2C]
   have htri : ‖X 0 0 + X 1 1‖ ≤ ‖X 0 0‖ + ‖X 1 1‖ := norm_add_le _ _
   have h0 := hdiag 0
   have h1 := hdiag 1
@@ -482,10 +483,11 @@ theorem i6_operator_perturbation_and_posteriori_bound :
       field_simp [hpf_ne]
       ring
     rw [hP_decomp]
+    have h2C : ‖(2 : ℂ)‖ = 2 := by norm_num
     have hterm_m : HasUpperBound (fun i j => (m_f / 2) * cId 2 i j) (‖m_f‖ / 2) := by
       have hm := hasUpperBound_smul (m_f / 2) (hasUpperBound_cId 2)
       have hsc : ‖m_f / 2‖ * 1 = ‖m_f‖ / 2 := by
-        rw [norm_div, Complex.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2), mul_one]
+        rw [norm_div, h2C, mul_one]
       rwa [hsc] at hm
     have hRT_neg : HasUpperBound (fun i j => R_f i j - T_f i j) q := by
       have hn := hasUpperBound_neg hTf_err
@@ -495,9 +497,11 @@ theorem i6_operator_perturbation_and_posteriori_bound :
     have hterm_rt := hasUpperBound_smul (1 / (2 * p_f)) hRT_neg
     have hterm_r := hasUpperBound_smul ((p_f - 1) / (2 * p_f)) hRf_up
     have hcomb := hasUpperBound_add hterm_m (hasUpperBound_add hterm_rt hterm_r)
-    refine ⟨by positivity, fun v => ?_⟩
+    have he_nn : 0 ≤ e := le_trans (norm_nonneg _) hpf_m1
+    refine ⟨add_nonneg (div_nonneg hq (by positivity))
+      (div_nonneg (mul_nonneg hRf_up.1 he_nn) (by positivity)), fun v => ?_⟩
     have hsc1 : ‖1 / (2 * p_f)‖ * q ≤ q / (2 * Real.sqrt (1 - e)) := by
-      rw [norm_div, norm_one, Complex.norm_mul, Complex.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+      rw [norm_div, norm_one, Complex.norm_mul, h2C]
       have hinv : (2 * ‖p_f‖)⁻¹ ≤ (2 * Real.sqrt (1 - e))⁻¹ :=
         inv_anti₀ (mul_pos (by norm_num) (Real.sqrt_pos.mpr h1me_pos)) (by linarith)
       calc
@@ -505,10 +509,9 @@ theorem i6_operator_perturbation_and_posteriori_bound :
         _ ≤ (2 * Real.sqrt (1 - e))⁻¹ * q := mul_le_mul_of_nonneg_right hinv hq
         _ = q / (2 * Real.sqrt (1 - e)) := by ring
     have hsc2 : ‖(p_f - 1) / (2 * p_f)‖ * r_f_op ≤ r_f_op * e / (2 * Real.sqrt (1 - e)) := by
-      rw [norm_div, Complex.norm_mul, Complex.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+      rw [norm_div, Complex.norm_mul, h2C]
       have hinv : (2 * ‖p_f‖)⁻¹ ≤ (2 * Real.sqrt (1 - e))⁻¹ :=
         inv_anti₀ (mul_pos (by norm_num) (Real.sqrt_pos.mpr h1me_pos)) (by linarith)
-      have he_nn : 0 ≤ e := le_trans (norm_nonneg _) hpf_m1
       calc
         ‖p_f - 1‖ / (2 * ‖p_f‖) * r_f_op
             = ‖p_f - 1‖ * (2 * ‖p_f‖)⁻¹ * r_f_op := by rw [div_eq_mul_inv]
@@ -1934,7 +1937,7 @@ theorem h5_centered_cumulant_plugin_error_bounds
         _ ≤ 3 * (2 * M * z + z ^ 2) := by linarith [hm2_pair 0 1, hm2_pair 2 3, hm2_pair 4 5]
     have ht4 : ‖t4‖ ≤ 12 * z ^ 2 * (M + z) := by
       dsimp only [t4]
-      rw [Complex.norm_mul, Complex.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 2)]
+      rw [Complex.norm_mul, show ‖(2 : ℂ)‖ = 2 by norm_num]
       have hsum6 :
           ‖m1_h 0 * m1_h 1 * m2_h 1 + m1_h 2 * m1_h 3 * m2_h 0 +
             m1_h 0 * m1_h 2 * m2_h 3 + m1_h 1 * m1_h 3 * m2_h 2 +
@@ -1966,7 +1969,7 @@ theorem h5_centered_cumulant_plugin_error_bounds
       linarith
     have ht5 : ‖t5‖ ≤ 6 * z ^ 4 := by
       dsimp only [t5]
-      rw [Complex.norm_mul, Complex.norm_of_nonneg (by norm_num : (0 : ℝ) ≤ 6)]
+      rw [Complex.norm_mul, show ‖(6 : ℂ)‖ = 6 by norm_num]
       linarith [hm1_4]
     rw [hsplit]
     calc

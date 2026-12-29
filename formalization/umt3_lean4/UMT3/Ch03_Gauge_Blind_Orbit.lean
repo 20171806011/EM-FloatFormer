@@ -709,6 +709,10 @@ theorem g3_contrast_tax_sharp_order (p q s D τ K_W K_pilots : ℝ)
   · have hlog : -q * D ^ 2 / (4 * s) ≤ Real.log τ := by
       have h := (Real.log_le_log_iff (Real.exp_pos _) hτ0).mpr hgauss
       rwa [Real.log_exp] at h
+    have hlog' : -(q * D ^ 2 / (4 * s)) ≤ Real.log τ := by
+      have heq : -(q * D ^ 2 / (4 * s)) = -q * D ^ 2 / (4 * s) := by ring
+      rw [heq]
+      exact hlog
     have hlog_inv : Real.log (1 / τ) = -Real.log τ := by
       rw [one_div, Real.log_inv]
     rw [hlog_inv]
@@ -717,8 +721,8 @@ theorem g3_contrast_tax_sharp_order (p q s D τ K_W K_pilots : ℝ)
     rw [le_div_iff₀ (by positivity : 0 < 4 * s)] at hneg
     calc
       4 * (s / D ^ 2) * (-Real.log τ) = (4 * s * (-Real.log τ)) / D ^ 2 := by ring
-      _ ≤ (q * D ^ 2) / D ^ 2 := by gcongr
-      _ = q := by field_simp [hD2.ne']
+      _ ≤ (q * D ^ 2) / D ^ 2 := div_le_div_of_nonneg_right (by linarith) hD2.le
+      _ = q := mul_div_cancel_right₀ q hD2.ne'
   · linarith [le_max_left K_W K_pilots, le_max_right K_W K_pilots]
 
 end ClaimG3
@@ -1168,7 +1172,6 @@ theorem o_validation_covariance_split (t₀ step s lam : ℝ)
       dotProd (A 0) (A 1) = 1 ∧
       dotProd (A 1) (A 1) = 1 + extra ∧
       s / 4 ≤ (1 / s + lam)⁻¹ ∧ (1 / s + lam)⁻¹ ≤ s / 2 := by
-  dsimp only
   have hsq1 : Real.sqrt t₀ * Real.sqrt t₀ = t₀ := Real.mul_self_sqrt ht₀.le
   have hsq2 : Real.sqrt step * Real.sqrt step = step := Real.mul_self_sqrt hstep.le
   have hs_ne : Real.sqrt step ≠ 0 := (Real.sqrt_pos.mpr hstep).ne'

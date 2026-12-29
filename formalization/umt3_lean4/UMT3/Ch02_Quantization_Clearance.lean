@@ -511,7 +511,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
       ring
     by_cases hk : k = 0
     · dsimp only
-      split_ifs <;> first | contradiction | skip
+      split_ifs
       intro η hη
       refine ⟨Real.sqrt (ε / (2 * c1)), Real.sqrt_pos.mpr (by positivity), ?_⟩
       intro Δ hΔ0 hΔ_lt
@@ -527,10 +527,10 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
       have hnot_le : ¬ (ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by
         linarith
       dsimp only
-      split_ifs <;> first | contradiction | skip
+      split_ifs
       refine ⟨1, rfl, by simpa using hη⟩
     · dsimp only
-      split_ifs <;> first | contradiction | skip
+      split_ifs
       intro η hη
       have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)
       have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
@@ -561,7 +561,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
       have hnot_le : ¬ (ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by
         linarith
       dsimp only
-      split_ifs <;> first | contradiction | skip
+      split_ifs
       set d_val : ℝ := qEndpoint s R + adcLeadingSlope Δ R s
       set r_val : ℝ :=
         d_val + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * (ε - (d_val - qEndpoint s R)))
@@ -619,7 +619,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     have hnot0 : Δ ≠ 0 := hΔ.ne'
     have hnot_le : ¬ (ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by linarith
     dsimp only
-    split_ifs <;> first | contradiction | skip
+    split_ifs
     set d_val : ℝ := qEndpoint s R + adcLeadingSlope Δ R s
     set r_val : ℝ :=
       d_val + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * (ε - (d_val - qEndpoint s R)))
@@ -646,18 +646,24 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
   fixed_mesh_infeasible_wall := by
     intro k Δ ε hΔ _ hwall
     have hnot0 : Δ ≠ 0 := hΔ.ne'
+    have hle : ε ≤ qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R := by
+      dsimp at hwall
+      exact hwall.le
     dsimp only
-    split_ifs <;> first | contradiction | rfl | (exfalso; linarith)
+    split_ifs
+    rfl
   fixed_mesh_boundary_exists := by
     intro Δ hΔ
     refine ⟨ExtRisk.top, ⟨0, fun k _ => ?_⟩⟩
     have hnot0 : Δ ≠ 0 := hΔ.ne'
+    have hle : qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R ≤
+        qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R := le_rfl
     dsimp only
-    split_ifs <;> first | contradiction | rfl | (exfalso; linarith)
+    split_ifs
+    rfl
   d_delta_gt_b := by
     intro Δ hΔ
     have hpos : 0 < adcLeadingSlope Δ R s := adcLeadingSlope_pos hΔ.ne' hR
-    dsimp
     linarith
   d_delta_tendsto_b := by
     intro η hη
@@ -691,12 +697,12 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     · intro k
       by_cases hk : k = 0
       · dsimp only
-        split_ifs <;> first | contradiction | skip
+        split_ifs
         intro η hη
         refine ⟨1, zero_lt_one, fun ε _ _ => ?_⟩
         exact ⟨1, rfl, by simpa using hη⟩
       · dsimp only
-        split_ifs <;> first | contradiction | skip
+        split_ifs
         intro η hη
         have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
         have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)
@@ -727,7 +733,8 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     · intro k hk
       have hne : k ≠ 0 := by omega
       dsimp only
-      split_ifs <;> first | contradiction | rfl
+      split_ifs
+      rfl
   analog_k_limit := by
     intro ε hε
     intro η hη
@@ -738,7 +745,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     have hk_pos : 0 < k := lt_of_lt_of_le Nat.one_pos ((le_max_right K 1).trans hk)
     have hk_ne : k ≠ 0 := hk_pos.ne'
     dsimp only
-    split_ifs <;> first | contradiction | skip
+    split_ifs
     set r_val : ℝ := qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * ε)
     refine ⟨r_val, rfl, ?_⟩
     have hden : 0 < 1 + (k : ℝ) * ε := by positivity
@@ -787,15 +794,15 @@ theorem q2_limit_k_delta_eps (S : Q2System) :
   · intro Δ hΔ ε hε
     by_cases hcond : S.D_delta Δ - qEndpoint S.s S.R < ε
     · dsimp [g]
-      split_ifs <;> first | contradiction | skip
+      split_ifs
       exact S.fixed_mesh_feasible_limit Δ ε hΔ hcond
     · by_cases heq : ε = S.D_delta Δ - qEndpoint S.s S.R
       · dsimp [g]
-        split_ifs <;> first | contradiction | skip
+        split_ifs
         rw [heq]
         exact hL_bd Δ hΔ
       · dsimp [g]
-        split_ifs <;> first | contradiction | skip
+        split_ifs
         have hlt : ε < S.D_delta Δ - qEndpoint S.s S.R := lt_of_le_of_ne (not_lt.mp hcond) heq
         exact ⟨0, fun k _ => S.fixed_mesh_infeasible_wall k Δ ε hΔ hε hlt⟩
   · intro ε hε η hη
@@ -812,7 +819,7 @@ theorem q2_limit_k_delta_eps (S : Q2System) :
     have hlt_eta : |S.D_delta Δ - qEndpoint S.s S.R| < η :=
       lt_of_lt_of_le hr_dist (min_le_right _ _)
     dsimp [g]
-    split_ifs <;> first | contradiction | skip
+    split_ifs
     exact ⟨S.D_delta Δ, rfl, hlt_eta⟩
 
 /-- **Claim Q2 (Iterated Limit 4/6: `k ↑ ∞`, `ε ↓ 0`, `Δ ↓ 0` → `+∞`)** `[Full General]`. -/
@@ -828,15 +835,15 @@ theorem q2_limit_k_eps_delta (S : Q2System) :
   · intro Δ hΔ ε hε
     by_cases hcond : S.D_delta Δ - qEndpoint S.s S.R < ε
     · dsimp [g]
-      split_ifs <;> first | contradiction | skip
+      split_ifs
       exact S.fixed_mesh_feasible_limit Δ ε hΔ hcond
     · by_cases heq : ε = S.D_delta Δ - qEndpoint S.s S.R
       · dsimp [g]
-        split_ifs <;> first | contradiction | skip
+        split_ifs
         rw [heq]
         exact hL_bd Δ hΔ
       · dsimp [g]
-        split_ifs <;> first | contradiction | skip
+        split_ifs
         have hlt : ε < S.D_delta Δ - qEndpoint S.s S.R := lt_of_le_of_ne (not_lt.mp hcond) heq
         exact ⟨0, fun k _ => S.fixed_mesh_infeasible_wall k Δ ε hΔ hε hlt⟩
   · intro Δ hΔ
@@ -846,7 +853,8 @@ theorem q2_limit_k_eps_delta (S : Q2System) :
     have hnot : ¬ (S.D_delta Δ - qEndpoint S.s S.R < ε) := not_lt.mpr hε_lt.le
     have hne : ε ≠ S.D_delta Δ - qEndpoint S.s S.R := hε_lt.ne
     dsimp [g]
-    split_ifs <;> first | contradiction | rfl
+    split_ifs
+    rfl
 
 /-- **Claim Q2 (Iterated Limit 5/6: `ε ↓ 0`, `Δ ↓ 0`, `k ↑ ∞` → `+∞`)** `[Full General]`. -/
 theorem q2_limit_eps_delta_k (S : Q2System) :
