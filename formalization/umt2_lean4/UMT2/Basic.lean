@@ -322,7 +322,7 @@ theorem klDiv_nonneg {α : Type*} [Fintype α] {p q : α → ℝ}
   have hsum_nat : 0 ≤ ∑ x : α, (if p x = 0 then 0 else p x * Real.log (p x / q x)) := by
     have h0 : ∑ x : α, (p x - q x) = 0 := by
       rw [Finset.sum_sub_distrib, hp.2, hq.2, sub_self]
-    have hle := Finset.sum_le_sum (fun x _ => hpoint x)
+    have hle := Finset.sum_le_sum (s := Finset.univ) (fun x _ => hpoint x)
     linarith
   have hkl_eq : klDiv p q =
       (∑ x : α, (if p x = 0 then 0 else p x * Real.log (p x / q x))) / Real.log 2 := by
@@ -967,7 +967,7 @@ lemma C_b_le (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤ s) :
     Real.log_le_log hz_pos (zpow_neg_le_V_b T b hs)
   rw [Real.log_zpow, Int.cast_neg, Int.cast_natCast, neg_mul] at hlog
   unfold C_b log2
-  simp only [neg_div, neg_le_iff_add_nonneg]
+  simp only [neg_le_iff_add_nonneg]
   have hsub : 0 ≤ (Real.log (V_b T b s) + (b.1 : ℝ) * Real.log (T.X : ℝ)) / Real.log 2 :=
     div_nonneg (by linarith) log_two_pos.le
   have heq :
@@ -1051,7 +1051,7 @@ structure MetricLossTable extends LossTable where
 /-- Two-price metric predicate with `0 < L < H ≤ 2L` and off-diagonal prices in `{L, H}`. -/
 def IsTwoPriceMetric (L H : ℚ) (T : MetricLossTable) : Prop :=
   0 < L ∧ L < H ∧ H ≤ 2 * L ∧
-    ∀ x y q, x.1 ≠ y.1 →
+    ∀ (x y : Fin T.X) (q : Fin T.Q), x.1 ≠ y.1 →
       (T.c x q ⟨y.1, T.eq_dim ▸ y.2⟩ = L ∨ T.c x q ⟨y.1, T.eq_dim ▸ y.2⟩ = H)
 
 /-- Membership in the metric class `M_{L,H}^{metr}`. -/
