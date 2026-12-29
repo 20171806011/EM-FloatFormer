@@ -234,7 +234,7 @@ theorem randomized_mixture_restores_minimax_equality {s : ℕ} {Λ : Type*}
     (phi : Fin s → Λ → ℝ)
     (vLow vRand vDet : ℝ)
     (h_weak : vLow ≤ vRand)
-    (h_det : vRand ≤ vDet)
+    (_h_det : vRand ≤ vDet)
     (h_dual_ub : ∀ lam : Λ, (∑ k : Fin s, w k * phi k lam) ≤ vLow)
     (h_rand_le : ∀ M : ℝ, (∀ lam : Λ, (∑ k : Fin s, w k * phi k lam) ≤ M) → vRand ≤ M) :
     (∀ (lb : Λ → ℝ), (∀ k lam, lb lam ≤ phi k lam) →
@@ -381,11 +381,11 @@ theorem anytime_eprocess_supermartingale_iut {Ω : Type*} [Fintype Ω]
         by_cases h : t < tau ω
         · have h1 : min (t + 1) (tau ω) = t + 1 := min_eq_left h
           have h2 : min t (tau ω) = t := min_eq_left (Nat.le_of_lt h)
-          rw [if_pos h, h1, h2]
+          simp [h, h1, h2]
         · have hle : tau ω ≤ t := Nat.le_of_not_lt h
           have h1 : min (t + 1) (tau ω) = tau ω := min_eq_right (Nat.le_trans hle (Nat.le_succ t))
           have h2 : min t (tau ω) = tau ω := min_eq_right hle
-          rw [if_neg h, h1, h2, sub_self]
+          simp [h, h1, h2]
       have hle_sum :
           ∑ ω : Ω,
             (P ω * E kStar (min (t + 1) (tau ω)) ω - P ω * E kStar (min t (tau ω)) ω) ≤ 0 := by
@@ -398,8 +398,8 @@ theorem anytime_eprocess_supermartingale_iut {Ω : Type*} [Fintype Ω]
                 refine Finset.sum_congr rfl (fun ω _ => ?_)
                 by_cases h : t < tau ω <;> simp [h]
           _ = (∑ ω : Ω, if t < tau ω then P ω * E kStar (t + 1) ω else 0) -
-                (∑ ω : Ω, if t < tau ω then P ω * E kStar t ω else 0) :=
-                Finset.sum_sub_distrib
+                (∑ ω : Ω, if t < tau ω then P ω * E kStar t ω else 0) := by
+                rw [Finset.sum_sub_distrib]
           _ ≤ 0 := sub_nonpos.mpr (hsuper t hlt)
       rw [Finset.sum_sub_distrib, sub_nonpos] at hle_sum
       exact le_trans hle_sum hprev
@@ -469,8 +469,8 @@ theorem multistep_nonregression_budget_telescoping
   · intro k
     have hsum1 : ∑ s : Fin T, (-delta s) ≤ ∑ s : Fin T, df s k :=
       Finset.sum_le_sum (fun s _ => hstep s k)
-    have hsum2 : ∑ s : Fin T, (-delta s) = -(∑ s : Fin T, delta s) :=
-      Finset.sum_neg_distrib
+    have hsum2 : ∑ s : Fin T, (-delta s) = -(∑ s : Fin T, delta s) := by
+      rw [Finset.sum_neg_distrib]
     linarith
   · set S_T : ℝ := ∑ s : Fin T, r s
     have hS_nonneg : 0 ≤ S_T := Finset.sum_nonneg (fun s _ => hr_nonneg s)
@@ -644,7 +644,8 @@ theorem farkas_forbidden_group_exclusion {d mProt mNL : ℕ}
               (∑ l : Fin mNL, (NS l j * dx j) * nu l)) :=
             Finset.sum_congr rfl (fun j _ => hg_eq j)
       _ = -(∑ j : Fin d, ((∑ i : Fin mProt, (AS i j * dx j) * lam i) +
-              (∑ l : Fin mNL, (NS l j * dx j) * nu l))) := Finset.sum_neg_distrib
+              (∑ l : Fin mNL, (NS l j * dx j) * nu l))) := by
+            rw [Finset.sum_neg_distrib]
       _ = -((∑ j : Fin d, ∑ i : Fin mProt, (AS i j * dx j) * lam i) +
               (∑ j : Fin d, ∑ l : Fin mNL, (NS l j * dx j) * nu l)) := by
             rw [Finset.sum_add_distrib]
@@ -721,7 +722,10 @@ theorem subset_curvature_improvement_cap {r mProt : ℕ}
   have hsum_coord :
       dotProd q x - (L_eff * (1 + lamSum) / 2) * vecSqNorm x ≤
         vecSqNorm q / (2 * L_eff * (1 + lamSum)) := by
-    have hs := Finset.sum_le_sum (fun j _ => hcoord j)
+    have hs :
+        (∑ j : Fin r, (q j * x j - (L_eff * (1 + lamSum) / 2) * (x j) ^ 2)) ≤
+          ∑ j : Fin r, (q j) ^ 2 / (2 * L_eff * (1 + lamSum)) :=
+      Finset.sum_le_sum (fun j _ => hcoord j)
     unfold dotProd vecSqNorm at hs ⊢
     rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hrhs_div] at hs
     exact hs
@@ -905,6 +909,7 @@ theorem cone_restricted_irrepresentable_recovery
         rw [Finset.sum_congr rfl (fun k _ => hk k), Finset.sum_add_distrib, Finset.sum_add_distrib]
       rw [Finset.sum_congr rfl (fun j _ => hin j), Finset.sum_add_distrib, Finset.sum_add_distrib]
     rw [hsplit, hpart1, hpart2, hpart3]
+    rfl
   have h_q_pos : 0 < dotProdGrp qStar h := by
     rw [h_q_dot_expand]
     have hnl0 : ∑ l : Fin mNL, nuStar l * dotProdGrp (jNL l) h = 0 :=
@@ -994,7 +999,8 @@ theorem cone_restricted_irrepresentable_recovery
           ≤ ∑ j : Fin G, (w j * vecNorm (addGrp thetaStar h j) - w j * vecNorm (thetaStar j)) :=
             Finset.sum_le_sum (fun j _ => h_grp_diff j)
       _ = (∑ j : Fin G, w j * vecNorm (addGrp thetaStar h j)) -
-            (∑ j : Fin G, w j * vecNorm (thetaStar j)) := Finset.sum_sub_distrib
+            (∑ j : Fin G, w j * vecNorm (thetaStar j)) := by
+            rw [Finset.sum_sub_distrib]
   linarith
 
 end Track6SparseFarkas
