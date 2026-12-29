@@ -598,8 +598,8 @@ theorem g2s_raw_adc_leading_coefficient (R s Δ : ℝ) (hR : 0 ≤ R) (hs : 0 < 
           ≤ 1 / ((1 + s) ^ 2 * (1 + s + Δ ^ 2 / 6)) := by
         gcongr
       _ ≤ 1 / ((1 + s) ^ 2 * (1 + s)) := by
-        gcongr
-        linarith
+        refine one_div_le_one_div_of_le (by positivity) ?_
+        exact mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg _)
   have hsum_nonneg : 0 ≤ (1 - Real.exp (-R)) / (s + 2 * (Δ ^ 2 / 6)) +
       Real.exp (-R) / ((1 + s) ^ 2 * (1 + s + Δ ^ 2 / 6)) := by
     positivity
@@ -709,7 +709,6 @@ theorem g3_contrast_tax_sharp_order (p q s D τ K_W K_pilots : ℝ)
   · have hlog : -q * D ^ 2 / (4 * s) ≤ Real.log τ := by
       have h := (Real.log_le_log_iff (Real.exp_pos _) hτ0).mpr hgauss
       rwa [Real.log_exp] at h
-    rw [neg_div] at hlog
     have hlog_inv : Real.log (1 / τ) = -Real.log τ := by
       rw [one_div, Real.log_inv]
     rw [hlog_inv]
@@ -747,7 +746,6 @@ theorem g4_phasor_chord_mse_nonlogarithmic (z u : ℂ) (hz : z ≠ 0) (hu : ‖u
       rw [hmul]
       congr 1
       field_simp [hnorm_pos.ne']
-      ring
     exact heq
   have hdiff_norm : |1 - ‖z‖| ≤ ‖z - u‖ := by
     rw [abs_sub_comm, ← hu]
@@ -1053,7 +1051,7 @@ theorem g5_exact_masking_threshold (s : ℝ) (hs : 0 < s) (d : ℕ) :
     have hsum_eq : (∑ j : Fin m, phaseFactor (2 * Real.pi * (j : ℝ) / (m : ℝ))) =
         ∑ j ∈ Finset.range m, ζ ^ j := by
       rw [Finset.sum_congr rfl (fun j _ => hpow j)]
-      exact Fin.sum_univ_eq_sum_range (fun j => ζ ^ j)
+      exact Fin.sum_univ_eq_sum_range (fun j => ζ ^ j) m
     rw [hsum_eq]
     have hζm : ζ ^ m = 1 := by
       dsimp [ζ]
@@ -1174,19 +1172,27 @@ theorem o_validation_covariance_split (t₀ step s lam : ℝ)
   have hsq1 : Real.sqrt t₀ * Real.sqrt t₀ = t₀ := Real.mul_self_sqrt ht₀.le
   have hsq2 : Real.sqrt step * Real.sqrt step = step := Real.mul_self_sqrt hstep.le
   have hs_ne : Real.sqrt step ≠ 0 := (Real.sqrt_pos.mpr hstep).ne'
+  have hA00 : A 0 0 = 1 := rfl
+  have hA01 : A 0 1 = Real.sqrt t₀ := rfl
+  have hA02 : A 0 2 = Real.sqrt step := rfl
+  have hA10 : A 1 0 = 1 := rfl
+  have hA11 : A 1 1 = Real.sqrt t₀ := rfl
+  have hA12 : A 1 2 = -t₀ / Real.sqrt step := rfl
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · unfold dotProd
-    simp only [Fin.sum_univ_three]
-    nlinarith [hsq1, hsq2]
-  · unfold dotProd
-    simp only [Fin.sum_univ_three]
-    field_simp [hs_ne]
+    rw [Fin.sum_univ_three, hA00, hA01, hA02]
+    dsimp [t]
     rw [hsq1, hsq2]
     ring
   · unfold dotProd
-    simp only [Fin.sum_univ_three]
-    field_simp [hs_ne]
-    rw [hsq1, hsq2]
+    rw [Fin.sum_univ_three, hA00, hA01, hA02, hA10, hA11, hA12]
+    rw [mul_one, mul_div_cancel₀ _ hs_ne, hsq1]
+    ring
+  · unfold dotProd
+    rw [Fin.sum_univ_three, hA10, hA11, hA12]
+    dsimp [extra, t]
+    rw [mul_one, ← sq, ← sq, neg_div, neg_sq, div_pow, Real.sq_sqrt ht₀.le, Real.sq_sqrt hstep.le]
+    rw [add_mul, add_div, mul_div_cancel_right₀ _ hstep.ne']
     ring
   · have hlam_pos : 0 < lam := lt_of_lt_of_le (by positivity) hlam1
     have hpos : 0 < 1 / s + lam := by positivity
@@ -1226,7 +1232,7 @@ theorem o_spectral_moment_sandwiches {N : ℕ} (hN : 0 < N) (l : ℕ) (hl : 1 �
       intro k
       have hexp : 2 * l = 2 + (2 * l - 2) := by omega
       calc
-        u k ^ (2 * l) = u k ^ (2 + (2 * l - 2)) := by rw [hexp]
+        u k ^ (2 * l) = u k ^ (2 + (2 * l - 2)) := congrArg (u k ^ ·) hexp
         _ = u k ^ 2 * u k ^ (2 * l - 2) := pow_add _ _ _
         _ ≤ u k ^ 2 * B ^ (2 * l - 2) :=
           mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (hu k) (hB_max k) (2 * l - 2))
@@ -1328,7 +1334,6 @@ theorem o3_collision_coupling_variance_bound (n k q : ℕ) (hn : 1 ≤ n)
         have hsqrt_sq : Real.sqrt (n : ℝ) ^ 2 = (n : ℝ) := Real.sq_sqrt hn_pos.le
         field_simp [hn_pos.ne', hsq_pos.ne']
         rw [hsqrt_sq]
-        ring
   gcongr
 
 /-- Abstract fixed-depth `(k, Δ)` code-frontier representation capturing exact finite-length

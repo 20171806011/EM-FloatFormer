@@ -189,17 +189,19 @@ theorem i6_intertwiner_kernel_decomposition
     · rintro ⟨hd0, hd1, hoff1, hoff2⟩
       funext i j
       unfold cMatMul U_f U_g cDiag2 cAdj
-      rw [Fin.sum_univ_two, Fin.sum_univ_two]
-      rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]
-      simp
-      rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
-      · linear_combination hd0
-      · linear_combination -hoff1
-      · have hconj2 : starRingEnd ℂ (starRingEnd ℂ d₁ * q_g + starRingEnd ℂ d₀ * r_f) =
-            starRingEnd ℂ 0 := congrArg (starRingEnd ℂ) hoff2
-        simp only [map_add, map_mul, Complex.conj_conj, map_zero] at hconj2
-        linear_combination -hconj2
-      · linear_combination -hd1
+      simp_rw [Fin.sum_univ_two]
+      rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+        rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+        · repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11])
+          simp
+          first
+          | linear_combination hd0
+          | linear_combination -hoff1
+          | linear_combination -hd1
+          | (have hconj2 : starRingEnd ℂ (starRingEnd ℂ d₁ * q_g + starRingEnd ℂ d₀ * r_f) =
+                starRingEnd ℂ 0 := congrArg (starRingEnd ℂ) hoff2
+             simp only [map_add, map_mul, Complex.conj_conj, map_zero] at hconj2
+             linear_combination -hconj2)
   refine ⟨htr, hconj, hdec, fun q₀ r₀ hne a b hq hr => ?_⟩
   have hc_zero : (a : ℂ) + (b : ℂ) * Complex.I = 0 := by
     rcases hne with hq0 | hr0
@@ -787,14 +789,15 @@ theorem i6e_dyadic_sqrt_enclosure_and_schur_identity :
       unfold cMatMul R
       rw [Fin.sum_univ_two]
       dsimp only [y]
-      rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]
-      rcases fin2_eq_zero_or_one i with rfl | rfl <;> rcases fin2_eq_zero_or_one j with rfl | rfl
+      rcases fin2_eq_zero_or_one i with rfl | rfl <;>
+        rcases fin2_eq_zero_or_one j with rfl | rfl <;>
+        (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]))
       · rw [cId_zero_zero]; ring
       · rw [cId_zero_one]; ring
       · rw [cId_one_zero]; ring
       · rw [cId_one_one]; ring
     · unfold cMatMul R C01 G J0 cDiag2 cAdj
-      rw [Fin.sum_univ_two, Fin.sum_univ_two]
+      simp_rw [Fin.sum_univ_two]
       rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]
       rw [hx_conj, hy_conj]
       ring
@@ -1855,7 +1858,7 @@ theorem h5_centered_cumulant_plugin_error_bounds
           ≤ ‖(m2_h i - m2_t i) * m2_t j + m2_t i * (m2_h j - m2_t j)‖ +
             ‖(m2_h i - m2_t i) * (m2_h j - m2_t j)‖ := norm_add_le _ _
       _ ≤ (‖(m2_h i - m2_t i) * m2_t j‖ + ‖m2_t i * (m2_h j - m2_t j)‖) +
-            ‖(m2_h i - m2_t i) * (m2_h j - m2_t j)‖ := add_le_add_right (norm_add_le _ _) _
+            ‖(m2_h i - m2_t i) * (m2_h j - m2_t j)‖ := add_le_add (norm_add_le _ _) le_rfl
       _ = ‖m2_h i - m2_t i‖ * ‖m2_t j‖ + ‖m2_t i‖ * ‖m2_h j - m2_t j‖ +
             ‖m2_h i - m2_t i‖ * ‖m2_h j - m2_t j‖ := by simp only [Complex.norm_mul]
       _ ≤ z * M + M * z + z * z := by
@@ -1914,9 +1917,9 @@ theorem h5_centered_cumulant_plugin_error_bounds
             ≤ ‖m1_h 0 * m3_h 0 + m1_h 1 * m3_h 1 + m1_h 2 * m3_h 2‖ + ‖m1_h 3 * m3_h 3‖ :=
               norm_add_le _ _
         _ ≤ (‖m1_h 0 * m3_h 0 + m1_h 1 * m3_h 1‖ + ‖m1_h 2 * m3_h 2‖) + ‖m1_h 3 * m3_h 3‖ :=
-            add_le_add_right (norm_add_le _ _) _
+            add_le_add (norm_add_le _ _) le_rfl
         _ ≤ ((‖m1_h 0 * m3_h 0‖ + ‖m1_h 1 * m3_h 1‖) + ‖m1_h 2 * m3_h 2‖) + ‖m1_h 3 * m3_h 3‖ :=
-            add_le_add_right (add_le_add_right (norm_add_le _ _) _) _
+            add_le_add (add_le_add (norm_add_le _ _) le_rfl) le_rfl
         _ ≤ 4 * z * (M + z) := by
             linarith [hm1_m3 0 0, hm1_m3 1 1, hm1_m3 2 2, hm1_m3 3 3]
     have ht3 : ‖t3‖ ≤ 3 * (2 * M * z + z ^ 2) := by
@@ -1927,7 +1930,7 @@ theorem h5_centered_cumulant_plugin_error_bounds
             ≤ ‖(m2_h 0 * m2_h 1 - m2_t 0 * m2_t 1) + (m2_h 2 * m2_h 3 - m2_t 2 * m2_t 3)‖ +
               ‖m2_h 4 * m2_h 5 - m2_t 4 * m2_t 5‖ := norm_add_le _ _
         _ ≤ (‖m2_h 0 * m2_h 1 - m2_t 0 * m2_t 1‖ + ‖m2_h 2 * m2_h 3 - m2_t 2 * m2_t 3‖) +
-              ‖m2_h 4 * m2_h 5 - m2_t 4 * m2_t 5‖ := add_le_add_right (norm_add_le _ _) _
+              ‖m2_h 4 * m2_h 5 - m2_t 4 * m2_t 5‖ := add_le_add (norm_add_le _ _) le_rfl
         _ ≤ 3 * (2 * M * z + z ^ 2) := by linarith [hm2_pair 0 1, hm2_pair 2 3, hm2_pair 4 5]
     have ht4 : ‖t4‖ ≤ 12 * z ^ 2 * (M + z) := by
       dsimp only [t4]
@@ -1943,20 +1946,20 @@ theorem h5_centered_cumulant_plugin_error_bounds
           _ ≤ (‖m1_h 0 * m1_h 1 * m2_h 1 + m1_h 2 * m1_h 3 * m2_h 0 +
               m1_h 0 * m1_h 2 * m2_h 3 + m1_h 1 * m1_h 3 * m2_h 2‖ +
               ‖m1_h 0 * m1_h 3 * m2_h 5‖) + ‖m1_h 1 * m1_h 2 * m2_h 4‖ :=
-              add_le_add_right (norm_add_le _ _) _
+              add_le_add (norm_add_le _ _) le_rfl
           _ ≤ ((‖m1_h 0 * m1_h 1 * m2_h 1 + m1_h 2 * m1_h 3 * m2_h 0 +
               m1_h 0 * m1_h 2 * m2_h 3‖ + ‖m1_h 1 * m1_h 3 * m2_h 2‖) +
               ‖m1_h 0 * m1_h 3 * m2_h 5‖) + ‖m1_h 1 * m1_h 2 * m2_h 4‖ :=
-              add_le_add_right (add_le_add_right (norm_add_le _ _) _) _
+              add_le_add (add_le_add (norm_add_le _ _) le_rfl) le_rfl
           _ ≤ (((‖m1_h 0 * m1_h 1 * m2_h 1 + m1_h 2 * m1_h 3 * m2_h 0‖ +
               ‖m1_h 0 * m1_h 2 * m2_h 3‖) + ‖m1_h 1 * m1_h 3 * m2_h 2‖) +
               ‖m1_h 0 * m1_h 3 * m2_h 5‖) + ‖m1_h 1 * m1_h 2 * m2_h 4‖ :=
-              add_le_add_right (add_le_add_right (add_le_add_right (norm_add_le _ _) _) _) _
+              add_le_add (add_le_add (add_le_add (norm_add_le _ _) le_rfl) le_rfl) le_rfl
           _ ≤ ((((‖m1_h 0 * m1_h 1 * m2_h 1‖ + ‖m1_h 2 * m1_h 3 * m2_h 0‖) +
               ‖m1_h 0 * m1_h 2 * m2_h 3‖) + ‖m1_h 1 * m1_h 3 * m2_h 2‖) +
               ‖m1_h 0 * m1_h 3 * m2_h 5‖) + ‖m1_h 1 * m1_h 2 * m2_h 4‖ :=
-              add_le_add_right (add_le_add_right (add_le_add_right
-                (add_le_add_right (norm_add_le _ _) _) _) _) _
+              add_le_add (add_le_add (add_le_add
+                (add_le_add (norm_add_le _ _) le_rfl) le_rfl) le_rfl) le_rfl
           _ ≤ 6 * (z ^ 2 * (M + z)) := by
               linarith [hm12_m2 0 1 1, hm12_m2 2 3 0, hm12_m2 0 2 3, hm12_m2 1 3 2,
                 hm12_m2 0 3 5, hm12_m2 1 2 4]
@@ -1969,11 +1972,11 @@ theorem h5_centered_cumulant_plugin_error_bounds
     calc
       ‖t1 - t2 - t3 + t4 - t5‖
           ≤ ‖t1 - t2 - t3 + t4‖ + ‖t5‖ := norm_sub_le _ _
-      _ ≤ (‖t1 - t2 - t3‖ + ‖t4‖) + ‖t5‖ := add_le_add_right (norm_add_le _ _) _
+      _ ≤ (‖t1 - t2 - t3‖ + ‖t4‖) + ‖t5‖ := add_le_add (norm_add_le _ _) le_rfl
       _ ≤ ((‖t1 - t2‖ + ‖t3‖) + ‖t4‖) + ‖t5‖ :=
-          add_le_add_right (add_le_add_right (norm_sub_le _ _) _) _
+          add_le_add (add_le_add (norm_sub_le _ _) le_rfl) le_rfl
       _ ≤ (((‖t1‖ + ‖t2‖) + ‖t3‖) + ‖t4‖) + ‖t5‖ :=
-          add_le_add_right (add_le_add_right (add_le_add_right (norm_sub_le _ _) _) _) _
+          add_le_add (add_le_add (add_le_add (norm_sub_le _ _) le_rfl) le_rfl) le_rfl
       _ ≤ z + 4 * z * (M + z) + 3 * (2 * M * z + z ^ 2) + 12 * z ^ 2 * (M + z) + 6 * z ^ 4 := by
           linarith [hm4, ht2, ht3, ht4, ht5]
 

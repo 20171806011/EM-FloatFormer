@@ -260,10 +260,21 @@ theorem q_w4_adc_first_order_expansion (R s : ℝ) (hs : 0 < s) :
         q * (1 - Real.exp (-R) + Real.exp (-R) / d0 ^ 2) -
           (1 - Real.exp (-R)) * ((d0 - q) * (v - k1 * q) ^ 2 -
             (v - k2 * q) * (s - m1 * q - m2 * q ^ 2)) / (s - m1 * q - m2 * q ^ 2) := by
-      dsimp [k2]
-      field_simp [hden_ne, hd0_pos.ne']
-      ring
-    have h_l : 1 - (1 - q / d0) ^ 2 / (d0 - q) -
+      have hr : (1 - Real.exp (-R)) * ((d0 - q) * (v - k1 * q) ^ 2 -
+            (v - k2 * q) * (s - m1 * q - m2 * q ^ 2)) / (s - m1 * q - m2 * q ^ 2) =
+          (1 - Real.exp (-R)) * ((d0 - q) * (v - k1 * q) ^ 2 / (s - m1 * q - m2 * q ^ 2)) -
+            (1 - Real.exp (-R)) * (v - k2 * q) := by
+        rw [mul_sub, sub_div, mul_div_assoc (1 - Real.exp (-R)) _ (s - m1 * q - m2 * q ^ 2),
+          ← mul_assoc (1 - Real.exp (-R)), mul_div_cancel_right₀ _ hden_ne]
+      rw [hr]
+      have hlin_eq : v + q / d0 ^ 2 - v * Real.exp (-R) =
+          q * (1 - Real.exp (-R) + Real.exp (-R) / d0 ^ 2) +
+            (1 - Real.exp (-R)) * (v - k2 * q) := by
+        dsimp [k2]
+        field_simp [hd0_pos.ne']
+        ring
+      linarith
+    have h_l : v + q / d0 ^ 2 -
           (1 - Real.exp (-R)) * (v - k1 * q) ^ 2 /
             ((s - m1 * q - m2 * q ^ 2) / (d0 - q)) -
           s / d0 * Real.exp (-R) =
@@ -275,9 +286,25 @@ theorem q_w4_adc_first_order_expansion (R s : ℝ) (hs : 0 < s) :
             (s - m1 * q - m2 * q ^ 2)) := by
         rw [div_div_eq_mul_div, mul_assoc, mul_div_assoc,
           mul_comm ((v - k1 * q) ^ 2) (d0 - q)]
-      rw [hlin_f, show s / d0 = v from rfl, hterm]
+      rw [show s / d0 = v from rfl, hterm]
     rw [h_l, hsub1, hpoly_q]
-    field_simp [hq.ne', hden_ne, hd0_pos.ne']
+    have h1 : (q * (1 - Real.exp (-R) + Real.exp (-R) / d0 ^ 2)) / (6 * q) =
+        1 ^ 2 * (1 - Real.exp (-R) + Real.exp (-R) / d0 ^ 2) / 6 := by
+      field_simp [hq.ne']
+    have h2 : ((1 - Real.exp (-R)) * (q ^ 2 * (A2 + A3 * q)) / (s - m1 * q - m2 * q ^ 2)) /
+          (6 * q) =
+        ((1 - Real.exp (-R)) / 6) * q * ((A2 + A3 * q) / (s - m1 * q - m2 * q ^ 2)) := by
+      have hq2 : q ^ 2 / (6 * q) = q / 6 := by
+        field_simp [hq.ne']
+      calc
+        ((1 - Real.exp (-R)) * (q ^ 2 * (A2 + A3 * q)) / (s - m1 * q - m2 * q ^ 2)) / (6 * q)
+            = (1 - Real.exp (-R)) * (q ^ 2 / (6 * q)) *
+                ((A2 + A3 * q) / (s - m1 * q - m2 * q ^ 2)) := by ring
+        _ = (1 - Real.exp (-R)) * (q / 6) * ((A2 + A3 * q) / (s - m1 * q - m2 * q ^ 2)) := by
+              rw [hq2]
+        _ = ((1 - Real.exp (-R)) / 6) * q * ((A2 + A3 * q) / (s - m1 * q - m2 * q ^ 2)) := by
+              ring
+    rw [sub_div, h1, h2]
     ring
   rw [Metric.tendsto_nhdsWithin_nhds]
   intro η hη
@@ -629,7 +656,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
     split_ifs <;> first | contradiction | rfl | (exfalso; linarith)
   d_delta_gt_b := by
     intro Δ hΔ
-    have := adcLeadingSlope_pos hΔ.ne' hR
+    have hpos : 0 < adcLeadingSlope Δ R s := adcLeadingSlope_pos hΔ.ne' hR
     dsimp
     linarith
   d_delta_tendsto_b := by
@@ -667,8 +694,6 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
         split_ifs <;> first | contradiction | skip
         intro η hη
         refine ⟨1, zero_lt_one, fun ε _ _ => ?_⟩
-        dsimp only
-        split_ifs <;> first | contradiction | skip
         exact ⟨1, rfl, by simpa using hη⟩
       · dsimp only
         split_ifs <;> first | contradiction | skip
@@ -678,8 +703,6 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
         have hcut : 0 < η / ((k : ℝ) * (qVar s - qEndpoint s R)) := by positivity
         refine ⟨η / ((k : ℝ) * (qVar s - qEndpoint s R)), hcut, ?_⟩
         intro ε hε0 hε_lt
-        dsimp only
-        split_ifs <;> first | contradiction | skip
         set r_val : ℝ := qEndpoint s R + (qVar s - qEndpoint s R) / (1 + (k : ℝ) * ε)
         refine ⟨r_val, rfl, ?_⟩
         have hden : 0 < 1 + (k : ℝ) * ε := by positivity
@@ -769,6 +792,7 @@ theorem q2_limit_k_delta_eps (S : Q2System) :
     · by_cases heq : ε = S.D_delta Δ - qEndpoint S.s S.R
       · dsimp [g]
         split_ifs <;> first | contradiction | skip
+        rw [heq]
         exact hL_bd Δ hΔ
       · dsimp [g]
         split_ifs <;> first | contradiction | skip
@@ -809,6 +833,7 @@ theorem q2_limit_k_eps_delta (S : Q2System) :
     · by_cases heq : ε = S.D_delta Δ - qEndpoint S.s S.R
       · dsimp [g]
         split_ifs <;> first | contradiction | skip
+        rw [heq]
         exact hL_bd Δ hΔ
       · dsimp [g]
         split_ifs <;> first | contradiction | skip

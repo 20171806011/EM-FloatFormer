@@ -302,7 +302,7 @@ theorem g1_marked_chart_invariance
     have hpfj : phaseFactor ((j : ℝ) * (ω * h)) ≠ 0 := Complex.exp_ne_zero _
     have hpow_ne : (chartStep r₀ r₁) ^ j ≠ 0 := pow_ne_zero j hd_ne
     field_simp [hgC, hpf0, hpfj, hr₀, hpow_ne]
-    ring
+    rw [mul_right_comm, mul_inv_cancel₀ (Complex.exp_ne_zero _), one_mul]
   exact ⟨hd, hnorm_eq, hcoord⟩
 
 /-- **Claim G1 (Finite-Dimensional Weyl Determinant Obstruction)** `[Full General]`:
@@ -407,7 +407,9 @@ theorem g1_gain_noise_and_prior_obstruction :
         exact heq
       exact mul_right_cancel₀ hvZ.ne' h'
     have hfac : (g - 1) * (g + 1) = 0 := by linarith
-    rcases mul_eq_zero.mp hfac with h | h <;> linarith
+    rcases mul_eq_zero.mp hfac with h | h
+    · exact hg1 (by linarith)
+    · linarith
   · intro μ c hconst hbound
     by_contra hc
     have hc_pos : 0 < c := lt_of_not_ge hc
@@ -852,9 +854,9 @@ theorem w4_spherical_linear_risk_identity
     have herR : er * Real.exp R' = 1 := by
       dsimp [er]
       rw [← Real.exp_add, neg_add_cancel, Real.exp_zero]
-    rw [h2, h1, div_div_div_cancel_right₀ hden_pos.ne', mul_div_cancel_left₀ _ h1r,
-      div_eq_iff her_pos.ne']
-    exact herR.symm
+    rw [h2, h1, div_div_div_cancel_right₀ hden_pos.ne',
+      div_eq_iff (mul_ne_zero her_pos.ne' h1r), ← mul_assoc,
+      mul_comm (Real.exp R') er, herR, one_mul]
   have hrate : -Real.log (1 - l2) + Real.log (1 - l2 * rho2) = R' := by
     have h1_pos : 0 < 1 - l2 := sub_pos.mpr hl2_lt_one
     have h2_pos : 0 < 1 - l2 * rho2 := sub_pos.mpr hl2_rho2_lt_one
@@ -1370,7 +1372,7 @@ theorem w6_critical_power_exponent_partial
           linarith [hmul, hpow4]
         have heps_eq : ε ^ α = ε * (1 / ε) ^ (1 - α) := by
           have h1e : (1 / ε) ^ (1 - α) = ε ^ (α - 1) := by
-            rw [one_div, ← Real.rpow_neg_eq_inv_rpow hε0.le]
+            rw [one_div, ← Real.rpow_neg_eq_inv_rpow]
             congr 1
             ring
           calc
@@ -1423,7 +1425,7 @@ theorem w6_critical_power_exponent_partial
           linarith [show (ε ^ α / 2) ^ 2 = (ε ^ α) ^ 2 / 4 by ring, h2a]
         have hpow_div : ε ^ (2 * α) / ε ^ 2 = (1 / ε) ^ (2 * (1 - α)) := by
           rw [← Real.rpow_natCast ε 2, ← Real.rpow_sub hε0, one_div,
-            ← Real.rpow_neg_eq_inv_rpow hε0.le]
+            ← Real.rpow_neg_eq_inv_rpow]
           congr 1
           ring
         have hstep1 :
@@ -1485,7 +1487,7 @@ theorem w6_critical_power_exponent_partial
         have hrpow1 : ε ^ (2 * (1 - α)) ≤ 1 :=
           Real.rpow_le_one hε0.le hεlt1.le (by linarith)
         have hinv : ε ^ (2 * (α - 1)) = (1 / ε) ^ (2 * (1 - α)) := by
-          rw [one_div, ← Real.rpow_neg_eq_inv_rpow hε0.le]
+          rw [one_div, ← Real.rpow_neg_eq_inv_rpow]
           congr 1
           ring
         have hge1 : 1 ≤ (1 / ε) ^ (2 * (1 - α)) :=
@@ -1544,7 +1546,7 @@ For `a = c₂ * ε ∈ (0, 1 / 4]`, `r > 0`, `v > 0`, `s > 0`, setting
    `(v^2 * (1 - exp (-1)) * c₂ / (4 * (v + r))) * ε * log (1 / (c₂ * ε))`. -/
 theorem w7_oscillator_one_read_gain_lower
     (v r s c₂ ε : ℝ)
-    (hv : 0 < v) (hr : 0 < r) (hs : 0 < s) (hc₂ : 0 < c₂) (hε : 0 < ε)
+    (hv : 0 < v) (hr : 0 < r) (_hs : 0 < s) (hc₂ : 0 < c₂) (hε : 0 < ε)
     (ha_small : c₂ * ε ≤ 1 / 4)
     (hω_ge : 1 ≤ (2 * Real.log (1 / (c₂ * ε)) / (v + r)) / (1 + s)) :
     let a := c₂ * ε
@@ -1864,7 +1866,7 @@ theorem w9_reverse_smoothing_and_packet_law
     (1 / (4 * C_pkt ^ 2)) * (η ^ 2 / (ε ^ 2 * Lη))
         = η ^ 2 / (4 * C_pkt ^ 2 * (ε ^ 2 * Lη)) := by ring
     _ ≤ (k : ℝ) := by
-      rw [mul_comm (k : ℝ) _]
+      rw [mul_comm] at hmul
       exact (div_le_iff₀ hden).mpr hmul
 
 end ClaimW9

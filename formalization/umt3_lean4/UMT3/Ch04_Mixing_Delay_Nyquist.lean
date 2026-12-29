@@ -124,15 +124,10 @@ lemma phaseFactor_ne_one_of_abs_lt_two_pi {θ : ℝ} (h0 : θ ≠ 0) (hlt : |θ|
   have hsin_pos : 0 < Real.sin (|θ| / 2) := Real.sin_pos_of_pos_of_lt_pi hpos hpi
   linarith
 
-lemma complex_normSq_sum_le_card_mul_sum_normSq {ι : Type*} [DecidableEq ι]
+lemma complex_normSq_sum_le_card_mul_sum_normSq {ι : Type*}
     (s : Finset ι) (a : ι → ℂ) :
     Complex.normSq (∑ j ∈ s, a j) ≤ (s.card : ℝ) * ∑ j ∈ s, Complex.normSq (a j) := by
-  have hre_sq : (∑ j ∈ s, (a j).re) ^ 2 ≤ (s.card : ℝ) * ∑ j ∈ s, (a j).re ^ 2 := by
-    have hcs := Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) (fun j => (a j).re)
-    simpa using hcs
-  have him_sq : (∑ j ∈ s, (a j).im) ^ 2 ≤ (s.card : ℝ) * ∑ j ∈ s, (a j).im ^ 2 := by
-    have hcs := Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) (fun j => (a j).im)
-    simpa using hcs
+  classical
   have hsum_re : (∑ j ∈ s, a j).re = ∑ j ∈ s, (a j).re := by
     induction s using Finset.induction with
     | empty => simp
@@ -143,6 +138,12 @@ lemma complex_normSq_sum_le_card_mul_sum_normSq {ι : Type*} [DecidableEq ι]
     | empty => simp
     | @insert x s hx ih =>
       rw [Finset.sum_insert hx, Finset.sum_insert hx, Complex.add_im, ih]
+  have hre_sq : (∑ j ∈ s, (a j).re) ^ 2 ≤ (s.card : ℝ) * ∑ j ∈ s, (a j).re ^ 2 := by
+    have hcs := Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) (fun j => (a j).re)
+    simpa using hcs
+  have him_sq : (∑ j ∈ s, (a j).im) ^ 2 ≤ (s.card : ℝ) * ∑ j ∈ s, (a j).im ^ 2 := by
+    have hcs := Finset.sum_mul_sq_le_sq_mul_sq s (fun _ => (1 : ℝ)) (fun j => (a j).im)
+    simpa using hcs
   rw [Complex.normSq_apply, hsum_re, hsum_im, ← sq, ← sq]
   calc
     (∑ j ∈ s, (a j).re) ^ 2 + (∑ j ∈ s, (a j).im) ^ 2
@@ -252,12 +253,25 @@ theorem g7_coupling_scale_extremum (b s x : ℝ)
     rw [h1mopt]
     have hsqb : Real.sqrt b ^ 2 = b := Real.sq_sqrt hb.le
     have hsqs : Real.sqrt s ^ 2 = s := Real.sq_sqrt hs.le
-    have hden_opt : (Real.sqrt s / (Real.sqrt b + Real.sqrt s)) * b +
-        (Real.sqrt b / (Real.sqrt b + Real.sqrt s)) * s ≠ 0 := by
-      positivity
-    field_simp [hsum_pos.ne', hden_opt]
-    rw [show b = Real.sqrt b ^ 2 from hsqb.symm, show s = Real.sqrt s ^ 2 from hsqs.symm]
-    ring
+    have hden_simp : (Real.sqrt s / (Real.sqrt b + Real.sqrt s)) * b +
+        (Real.sqrt b / (Real.sqrt b + Real.sqrt s)) * s = Real.sqrt b * Real.sqrt s := by
+      rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, div_eq_iff hsum_pos.ne']
+      have h1 : Real.sqrt s * b = Real.sqrt s * Real.sqrt b ^ 2 :=
+        (congrArg (Real.sqrt s * ·) hsqb).symm
+      have h2 : Real.sqrt b * s = Real.sqrt b * Real.sqrt s ^ 2 :=
+        (congrArg (Real.sqrt b * ·) hsqs).symm
+      rw [h1, h2]
+      ring
+    rw [hden_simp]
+    have hb_ne : Real.sqrt b ≠ 0 := (Real.sqrt_pos.mpr hb).ne'
+    have hs_ne : Real.sqrt s ≠ 0 := (Real.sqrt_pos.mpr hs).ne'
+    calc
+      b ^ 2 * (Real.sqrt b / (Real.sqrt b + Real.sqrt s)) *
+          (Real.sqrt s / (Real.sqrt b + Real.sqrt s)) / (Real.sqrt b * Real.sqrt s)
+          = (b ^ 2 / (Real.sqrt b + Real.sqrt s) ^ 2) *
+              ((Real.sqrt b * Real.sqrt s) / (Real.sqrt b * Real.sqrt s)) := by ring
+      _ = b ^ 2 / (Real.sqrt b + Real.sqrt s) ^ 2 := by
+            rw [div_self (mul_ne_zero hb_ne hs_ne), mul_one]
 
 /-- **[Full General]** Claim `G7` (`PROVED`): Adaptive address-set energy guard `(13q)`:
 for ANY complex unitary `U` and ANY data-dependent subset family `S : Fin n → Finset (Fin n)`
@@ -720,8 +734,19 @@ lemma periodicNyquistKernel_int {n : ℕ} (hn : 0 < n) (d : ℤ)
   unfold periodicNyquistKernel
   by_cases hd0 : d = 0
   · subst hd0
-    simp [phaseFactor_zero]
-    exact inv_mul_cancel₀ hnC
+    have hsum1 : ∑ m ∈ Finset.range n,
+        phaseFactor (2 * Real.pi * ((nyquistLo n + (m : ℤ) : ℤ) : ℝ) * ((0 : ℤ) : ℝ) /
+          (n : ℝ)) = ((n : ℝ) : ℂ) := by
+      have hpt : ∀ m ∈ Finset.range n,
+          phaseFactor (2 * Real.pi * ((nyquistLo n + (m : ℤ) : ℤ) : ℝ) * ((0 : ℤ) : ℝ) /
+            (n : ℝ)) = 1 := by
+        intro m _
+        rw [Int.cast_zero, mul_zero, zero_div, phaseFactor_zero]
+      rw [Finset.sum_congr rfl hpt, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one,
+        Complex.ofReal_natCast]
+    have hif : (if (0 : ℤ) = 0 then (1 : ℂ) else 0) = 1 :=
+      ite_eq_left_iff.mpr (fun h => absurd rfl h)
+    rw [hsum1, inv_mul_cancel₀ hnC, hif]
   · have hsplit : ∀ m : ℕ,
         phaseFactor (2 * Real.pi * ((nyquistLo n + (m : ℤ) : ℤ) : ℝ) * (d : ℝ) / (n : ℝ)) =
           phaseFactor (2 * Real.pi * (nyquistLo n : ℝ) * (d : ℝ) / (n : ℝ)) *
@@ -1126,8 +1151,9 @@ theorem g10_periodic_nyquist_tail_and_lipschitz {n : ℕ} (hn : 0 < n) (t w w' :
         (phaseFactor (-(2 * Real.pi * ℓ * (w - w') / (n : ℝ))) - 1) *
           phaseFactor (-(2 * Real.pi * ℓ * w' / (n : ℝ))) := by
       rw [sub_mul, one_mul, phaseFactor_mul]
-      congr 1
-      ring
+      have harg : -(2 * Real.pi * ℓ * (w - w') / (n : ℝ)) +
+          -(2 * Real.pi * ℓ * w' / (n : ℝ)) = -(2 * Real.pi * ℓ * w / (n : ℝ)) := by ring
+      rw [harg]
     rw [hfac, norm_mul, phaseFactor_norm, mul_one, norm_phaseFactor_sub_one]
     have hhalf : -(2 * Real.pi * ℓ * (w - w') / (n : ℝ)) / 2 =
         -(Real.pi * ℓ * (w - w') / (n : ℝ)) := by ring
@@ -1156,7 +1182,7 @@ theorem g10_sinc_ratio_inversion (z : ℝ) (hz0 : z ≠ 0) (hz1 : z ≠ -1)
     ratio = -z / (1 + z) ∧ -ratio / (1 + ratio) = z := by
   dsimp only
   have hz1_ne : z + 1 ≠ 0 := by intro h; apply hz1; linarith
-  have hz1_ne' : 1 + z ≠ 0 := by linarith
+  have hz1_ne' : 1 + z ≠ 0 := by simpa [add_comm] using hz1_ne
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
   have hsinc_z : sinc z = Real.sin (Real.pi * z) / (Real.pi * z) :=
     ite_eq_right_iff.mpr (fun h => absurd h hz0)
@@ -1173,9 +1199,10 @@ theorem g10_sinc_ratio_inversion (z : ℝ) (hz0 : z ≠ 0) (hz1 : z ≠ -1)
   refine ⟨hratio, ?_⟩
   rw [hratio]
   have h1z : 1 + -z / (1 + z) = 1 / (1 + z) := by
-    rw [← div_self hz1_ne', ← add_div]
-    congr 1
-    ring
+    calc
+      1 + -z / (1 + z) = (1 + z) / (1 + z) + -z / (1 + z) := by rw [div_self hz1_ne']
+      _ = ((1 + z) + -z) / (1 + z) := (add_div _ _ _).symm
+      _ = 1 / (1 + z) := by rw [add_assoc, add_neg_cancel, add_zero]
   rw [h1z, div_eq_iff (one_div_ne_zero hz1_ne'), neg_div, neg_neg, mul_one_div]
 
 /-- **[Full General]** Claim `G10` (`PROVED`): Telescoping `3m`-halo omitted Frobenius energy bound
@@ -1211,7 +1238,11 @@ theorem g10_halo_omitted_energy_bound (m N : ℕ) (hm : 2 ≤ m)
       have hdiff :
           1 / (((m - 1 + r : ℕ) : ℝ)) - 1 / (((m - 1 + r) + 1 : ℕ) : ℝ) =
             1 / (((m - 1 + r : ℕ) : ℝ) * (((m - 1 + r) + 1 : ℕ) : ℝ)) := by
-        field_simp [hj1.ne', hj2.ne']
+        have hsucc : (((m - 1 + r) + 1 : ℕ) : ℝ) = ((m - 1 + r : ℕ) : ℝ) + 1 := by
+          rw [Nat.cast_add, Nat.cast_one]
+        have hj2' : ((m - 1 + r : ℕ) : ℝ) + 1 ≠ 0 := by linarith
+        rw [hsucc, div_sub_div _ _ hj1.ne' hj2']
+        congr 1
         ring
       rw [heq1, hdiff, sq, one_div_mul_one_div]
       refine one_div_le_one_div_of_le (mul_pos hj1 hj2) ?_
@@ -1245,7 +1276,7 @@ theorem g10_halo_omitted_energy_bound (m N : ℕ) (hm : 2 ≤ m)
 and strict-margin transition at `C_Q = adcLeadingSlope 1 R s` across all three interpolation
 conventions (periodic, zero-exterior, independent-exterior). -/
 theorem g10_three_conventions_local_inverse_order (R s Δ h_star τ η : ℝ)
-    (hR : 0 < R) (_hs : 0 < s) (hh : 0 < h_star) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
+    (_hR : 0 < R) (_hs : 0 < s) (hh : 0 < h_star) (hτ : 0 < τ) (hτ1 : τ ≤ 1)
     (hη0 : 0 < η) (_hη1 : η < 1) :
     let m_star : ℝ := h_star⁻¹ ^ 2 * Real.log (Real.exp 1 / τ)
     let C_Q : ℝ := adcLeadingSlope 1 R s
@@ -1295,6 +1326,7 @@ lemma choose_le_two_pow (n r : ℕ) : Nat.choose n r ≤ 2 ^ n := by
     | zero =>
       rw [Nat.choose_zero_right]
       exact Nat.one_le_two_pow
+    | succ r =>
       rw [Nat.choose_succ_succ', pow_succ]
       have h1 := ih r
       have h2 := ih (r + 1)
@@ -1670,7 +1702,7 @@ theorem g12_regime_crossover_bounds :
     unfold delayAcquisitionTerm invBDelta
     have hLne : L ≠ 0 := by linarith
     rw [div_self hLne, Real.log_one, max_self, add_zero, div_one,
-      ite_eq_left_iff.mpr (fun _ => rfl), mul_zero, add_zero]
+      ite_eq_left_iff.mpr (fun h => absurd rfl h), mul_zero, add_zero]
   · intro L α hL hα0 hα1
     unfold delayAcquisitionTerm invBDelta
     rw [ite_eq_left_iff.mpr (fun h => absurd rfl h), mul_zero, add_zero]
@@ -1743,7 +1775,7 @@ theorem g12_regime_crossover_bounds :
 order `(13ab5)` combining G10 selector extension, G12 screen/stage counts, and G11 converse:
 `c₁ (m_* + A_n) ≤ k_n ≤ c₂ (m_* + A_n)`. -/
 theorem g12_matching_acquisition_order (m_star D L Δ k_n c₁ c₂ : ℝ)
-    (hm_nonneg : 0 ≤ m_star) (hD : 1 ≤ D) (_hL : 1 ≤ L) (hΔ : 0 ≤ Δ) (hΔ1 : Δ ≤ Real.exp (-1))
+    (_hm_nonneg : 0 ≤ m_star) (hD : 1 ≤ D) (_hL : 1 ≤ L) (hΔ : 0 ≤ Δ) (hΔ1 : Δ ≤ Real.exp (-1))
     (_hc1 : 0 < c₁) (_hc2 : c₁ ≤ c₂)
     (hlb : c₁ * (m_star + delayAcquisitionTerm D L Δ) ≤ k_n)
     (hub : k_n ≤ c₂ * (m_star + delayAcquisitionTerm D L Δ)) :
