@@ -401,7 +401,7 @@ theorem br1_br8_two_arm_conditional_variance_bound {α : Type*} [Fintype α] {n 
     (hf_bin : ∀ i x, f i x = 0 ∨ f i x = 1)
     (hv_bin : ∀ i x, v i x = 0 ∨ v i x = 1)
     (B q0 K t Δ J C_N : ℝ) (ht : 0 < t) (hCN : 0 < C_N)
-    (hB : 0 ≤ B) (hq0 : 0 ≤ q0) (hK : 0 ≤ K)
+    (_hB : 0 ≤ B) (_hq0 : 0 ≤ q0) (hK : 0 ≤ K)
     (hN2 : B + q0 ≤ C_N * (K / t + J))
     (hBR7 : J ≤ R304L2.Basic.posPart Δ + (1 / (4 * C_N)) * (B + q0) + C_N * (K / t)) :
     (2 * ∑ i : Fin n, (finVar μ (f i) - finVar μ (v i)) =
@@ -420,7 +420,7 @@ theorem br1_br8_two_arm_conditional_variance_bound {α : Type*} [Fintype α] {n 
     have hdiff : C_N * (K / t + dp + C_N * (K / t)) ≤ C_N * (1 + C_N) * (K / t + dp) := by
       have hcn_sq_dp : 0 ≤ C_N ^ 2 * dp := mul_nonneg (sq_nonneg C_N) hpos_d
       linarith [hcn_sq_dp]
-    linarith [hsub, hdiff, hkt_nn, hB, hq0]
+    linarith [hsub, hdiff, hkt_nn]
   exact ⟨hbr3, by linarith [h34]⟩
 
 /-! ## Section 4: Signed Deletion ODE, Drift Proxy & Counterexample (`§15C`, `HJ1–9`) -/
@@ -570,7 +570,7 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
   have hf_bnd : |hjSingletonF q h| ≤ |h| := by
     unfold hjSingletonF
     by_cases hh : 0 ≤ h
-    · simp only [hh, ite_true, abs_zero]; exact abs_nonneg h
+    · simp only [hh, ite_true]; exact le_rfl
     · simp only [hh, ite_false]
       have hneg : h < 0 := lt_of_not_ge hh
       have hlog_ge : h ≤ Real.log (1 - q + q * Real.exp (h / q)) := by

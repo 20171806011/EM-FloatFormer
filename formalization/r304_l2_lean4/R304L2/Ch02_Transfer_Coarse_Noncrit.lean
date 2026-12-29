@@ -229,6 +229,7 @@ theorem n1_n5_two_way_transfer_identity (p : DualBankParams)
           -(2 * p1 - 1) * x - c_b p * y - 2 * c_b p * w + 2 * z := by
       dsimp [p1]
       ring
+    have _hD_om : 0 ≤ D * omega := mul_nonneg hD homega
     rw [hp1_eq] at hN2_step
     have hD_om_eq : D * omega = omega * D := mul_comm D omega
     rw [hD_om_eq] at hN2_step
@@ -533,6 +534,7 @@ theorem q1_thinning_delay_clock_bound (N : ℕ) (hN : 1 ≤ N) (J0 : ℝ) (_hJ0 
           · exact (Real.log_lt_log (div_pos hnum_pos hden_pos) hlt).le
         · have hlt : k + N < (h : ℕ) := by omega
           simp only [hk, ite_false, hlt, ite_true]
+          exact le_rfl
       have h_split : ∑ k ∈ Finset.range (N + 1),
             (if k + N < (h : ℕ) then (0 : ℝ)
              else Real.log ((4 * (N : ℝ)) / (((k + N - (h : ℕ) : ℕ) : ℝ) + 1))) ≤
@@ -600,7 +602,7 @@ theorem q1_thinning_delay_clock_bound (N : ℕ) (hN : 1 ≤ N) (J0 : ℝ) (_hJ0 
           refine Finset.sum_congr rfl (fun h _ => Finset.sum_congr rfl (fun k _ => ?_))
           by_cases hk : (h : ℕ) ≤ N + (k : ℕ)
           · simp only [hk, ite_true]
-          · simp only [hk, ite_false]
+          · simp only [hk, ite_false, mul_zero]
       _ = ∑ h : Fin (2 * N + 1), M_h h * ∑ k : Fin (N + 1),
             (if (h : ℕ) ≤ N + (k : ℕ) then
               Real.log ((4 * (N : ℝ) - (h : ℝ) + 1) / ((N : ℝ) + (k : ℕ) - (h : ℝ) + 1))
@@ -1204,7 +1206,7 @@ lemma sum_visited_indicator_le_length {n : ℕ} :
       · simp only [he1, true_or, ite_true, le_add_iff_nonneg_right]
         split_ifs <;> norm_num
       · by_cases he2 : e ∈ visitedCoords (next (x idx)) x <;> simp [he1, he2]
-    have hsum_le := Finset.sum_le_sum (fun e _ => hterm e)
+    have hsum_le := Finset.sum_le_sum (s := Finset.univ) (fun e _ => hterm e)
     rw [Finset.sum_add_distrib] at hsum_le
     have h_delta : ∑ e : Fin n, (if e = idx then (1 : ℝ) else 0) = 1 := by
       rw [Finset.sum_eq_single idx]
@@ -1292,7 +1294,6 @@ theorem t1_t11_labeled_tree_sparse_sampling {n m : ℕ} {Label : Type*}
       have hpart := Finset.sum_filter_add_sum_filter_not S (fun i => e ∈ visitedCoords (trees i) x)
         (fun i => h_score i (B i) ((trees i).eval x))
       have hpart_mul := congrArg (fun s => (mu / rho) * s) hpart
-      dsimp only at hpart_mul
       rw [mul_add] at hpart_mul
       linarith only [hpart_mul]
     have hdiff_y : -sparseEdgeLoad S trees B h_score mu rho e (bitFlip x e) +
@@ -1304,7 +1305,6 @@ theorem t1_t11_labeled_tree_sparse_sampling {n m : ℕ} {Label : Type*}
         (fun i => e ∈ visitedCoords (trees i) (bitFlip x e))
         (fun i => h_score i (B i) ((trees i).eval (bitFlip x e)))
       have hpart_mul := congrArg (fun s => (mu / rho) * s) hpart
-      dsimp only at hpart_mul
       rw [mul_add] at hpart_mul
       linarith only [hpart_mul]
     rw [hdiff_x, hdiff_y]
@@ -1570,6 +1570,7 @@ theorem r3_unconditional_noncritical_sandwich (p : DualBankParams) (gamma : ℝ)
           have h_log32 : (3 : ℝ) < Real.log 32 := by
             have h32 : (32 : ℝ) = 2 ^ 5 := by norm_num
             rw [h32, Real.log_pow]
+            push_cast
             linarith only [ln2_bounds.1]
           have h_lt : Real.log 32 < L_min := by
             dsimp [L_min]
@@ -1580,9 +1581,10 @@ theorem r3_unconditional_noncritical_sandwich (p : DualBankParams) (gamma : ℝ)
           linarith only [heps_lt_one]
         have hH0_half_inv : H0 ≤ (1 / 2 : ℝ) * eps⁻¹ := by
           have hid_H0 : Real.sqrt eps * eps⁻¹ = H0 := by
+            have h_sq_inv : eps⁻¹ = (Real.sqrt eps)⁻¹ * (Real.sqrt eps)⁻¹ := by
+              rw [← Real.mul_self_sqrt heps_pos.le, mul_inv]
             dsimp [H0]
-            rw [← Real.mul_self_sqrt heps_pos.le, mul_inv, ← mul_assoc,
-              mul_inv_cancel₀ hse_pos.ne', one_mul, one_div]
+            rw [h_sq_inv, ← mul_assoc, mul_inv_cancel₀ hse_pos.ne', one_mul, one_div]
           rw [← hid_H0]
           exact mul_le_mul_of_nonneg_right h_se_half (inv_nonneg.mpr heps_pos.le)
         have h_quad_third : H0 * (H0 / L) ≤ (1 / 3 : ℝ) * eps⁻¹ := by

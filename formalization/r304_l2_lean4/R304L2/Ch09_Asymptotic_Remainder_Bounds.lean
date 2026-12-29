@@ -1012,6 +1012,7 @@ theorem kco4a_harmonic_fourth_moment_tail {α : Type*} [Fintype α]
                   (|h1 x| ^ (j - 2) * |h2 x| ^ (m - j - 2)) * (|h1 x| ^ 2 * |h2 x| ^ 2) := by
                 conv_lhs => rw [hmj_eq, hj_eq, pow_add, pow_add]
                 ring
+                rw [show 2 + (j - 2) = j by omega]
               rw [hmul]
               calc (|h1 x| ^ (j - 2) * |h2 x| ^ (m - j - 2)) * (|h1 x| ^ 2 * |h2 x| ^ 2)
                   ≤ M_h ^ (m - 4) * (|h1 x| ^ 2 * |h2 x| ^ 2) :=

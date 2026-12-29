@@ -327,8 +327,8 @@ theorem e3_pointwise_support_identity (X Y f I : Bool) (zeta : ℝ)
   cases X <;> cases Y <;> cases f <;> cases I <;>
     · simp only [b2r]
       constructor
-      · first | norm_num | (norm_num; ring)
-      · first | norm_num | (norm_num; nlinarith only [hzeta0, hzeta1])
+      · first | (norm_num; done) | (norm_num; ring)
+      · first | (norm_num; done) | (norm_num; nlinarith only [hzeta0, hzeta1])
 
 /-- Conditional cross-entropy term for the `(u, v)` clipped support channel. -/
 noncomputable def condCrossEntUV (D0 Dn S0 u v : ℝ) : ℝ :=
@@ -998,14 +998,21 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       field_simp [ha_pos.ne', h1a_pos.ne']
     have hR_tight_hi : R < (0.59019 : ℝ) := hR_tight_global
     have hU0_lo : (0.03701 : ℝ) < U0_val p := by
+      have ht_lo2 : (0.125688 : ℝ) < theta p := by
+        unfold theta
+        rw [lt_div_iff₀ hcb_pos]
+        unfold c_b
+        linarith only [ha_lo, hb_lo, hb_hi]
       unfold U0_val
-      nlinarith only [hM_lo, ht_lo, ha_hi]
+      nlinarith only [hM_lo, ht_lo2, ha_hi]
     have hell_lo : (0.34306 : ℝ) < H_val p - theta p := by linarith only [hH_lo, ht_hi]
     have hv_hi : v < (0.10994 : ℝ) := by
       dsimp [v]
       have ht_pos : 0 < theta p := by linarith only [ht_lo]
       have h1t_nn : 0 ≤ 1 - theta p := by linarith only [ht_hi]
       nlinarith only [ht_lo, ht_hi, ht_pos, h1t_nn]
+    have ha_lo_eq : a_lo = (0.17240 : ℝ) := rfl
+    have ha_hi_eq : a_hi = (0.17242 : ℝ) := rfl
     have hmix_bound : R * (q * (1 - q)) + (1 - R) * W ≤
         q * (1 - (1 - (0.59019 : ℝ)) * a_lo * (1 - a_hi) / a_hi) +
         q ^ 2 * ((1 - (0.59019 : ℝ)) * (1 - a_hi) / a_hi - 1) := by
@@ -1015,22 +1022,20 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
         ring
       rw [h_id]
       have h1R_ge : (1 - (0.59019 : ℝ)) ≤ 1 - R := by linarith only [hR_tight_hi]
-      have hqa_nn : 0 ≤ p.a - q := by linarith only [ha_lo, hq_hi]
+      have hqa_nn : 0 ≤ p.a - q := by linarith only [ha_lo, ha_lo_eq, hq_hi]
       have ha_hi_pos : 0 < a_hi := by dsimp [a_hi]; norm_num
       have hfrac_ge : (1 - a_hi) / a_hi ≤ (1 - p.a) / p.a := by
         rw [div_le_div_iff₀ ha_hi_pos ha_pos]
-        dsimp [a_hi]
-        nlinarith only [ha_hi]
+        nlinarith only [ha_hi, ha_hi_eq]
       have hfrac_nn : 0 ≤ (1 - a_hi) / a_hi := by dsimp [a_hi]; norm_num
       have hterm1 : (1 - (0.59019 : ℝ)) * (q * (a_lo - q) * ((1 - a_hi) / a_hi)) ≤
           (1 - R) * (q * (p.a - q) * ((1 - p.a) / p.a)) := by
         have hq_sub : q * (a_lo - q) ≤ q * (p.a - q) := by
-          dsimp [a_lo]
           nlinarith only [hq0, ha_lo]
         rcases le_total 0 (a_lo - q) with h_nn | h_neg
         · have h_1 : q * (a_lo - q) * ((1 - a_hi) / a_hi) ≤
-              q * (p.a - q) * ((1 - p.a) / p.a) := by
-            nlinarith only [hq_sub, hfrac_ge, hfrac_nn, h_nn, hq0]
+              q * (p.a - q) * ((1 - p.a) / p.a) :=
+            mul_le_mul hq_sub hfrac_ge hfrac_nn (mul_nonneg hq0 h_nn)
           have h_2 : 0 ≤ q * (a_lo - q) * ((1 - a_hi) / a_hi) :=
             mul_nonneg (mul_nonneg hq0 h_nn) hfrac_nn
           nlinarith only [h_1, h_2, h1R_ge]
@@ -1089,7 +1094,10 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
     set L : ℝ := 139 / 1000
     set t : ℝ := q / L
     have ht0 : 0 ≤ t := by dsimp [t, L]; positivity
-    have ht1 : t ≤ 1 := by dsimp [t, L]; rw [div_le_one (by norm_num)]; linarith only [hq_hi]
+    have ht1 : t ≤ 1 := by
+      dsimp [t]
+      rw [div_le_one (by dsimp [L]; norm_num)]
+      exact hq_hi
     have hqt : q = L * t := by dsimp [t, L]; ring
     set c_a : ℝ := 1 - (1 - (0.59019 : ℝ)) * a_lo * (1 - a_hi) / a_hi
     set c_b2 : ℝ := (1 - (0.59019 : ℝ)) * (1 - a_hi) / a_hi - 1
@@ -1126,7 +1134,10 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       have h_b1_nn : 0 ≤ B1 * (1 - t) * t :=
         mul_nonneg (mul_nonneg hb1.le h1t) ht0
       have h_core_pos : 0 < c_min * ((1 - t) ^ 2 + t ^ 2) := mul_pos hcmin_pos hsq_pos
-      linarith only [h_id, h_b02, h_b1_nn, h_core_pos]
+      have h_pos_sum : 0 < B0 * (1 - t) ^ 2 + B1 * (1 - t) * t + B2 * t ^ 2 := by
+        linarith only [h_b02, h_b1_nn, h_core_pos]
+      rw [← h_id] at h_pos_sum
+      exact sub_pos.mp h_pos_sum
     linarith only [hrhs_bound, hlhs_bound, hbern]
   have hcol : ∀ e' s_plus s_minus d0 : ℝ,
       0 ≤ e' → e' ≤ theta p → 0 ≤ s_plus → s_plus ≤ 1 / 2 → 0 ≤ s_minus → s_minus ≤ 1 / 2 →
@@ -1157,40 +1168,61 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
     set bp' := beta_plus - res
     set bm' := beta_minus - res
     have hbp'_lo : (0.3796 : ℝ) < bp' := by
-      dsimp [bp', beta_plus, res, M]
-      nlinarith only [hM_lo, ha_hi, hb_hi, ht_hi]
+      dsimp [bp', beta_plus, res]
+      have h1 : (0.93761 : ℝ) * (1 - (0.17242 : ℝ)) / 2 < M * (1 - p.a) / 2 := by
+        nlinarith only [hM_lo, ha_hi]
+      have h2 : p.b * theta p < (0.06239 : ℝ) * (0.12574 : ℝ) := by
+        have hbp_nn : 0 ≤ p.b := p.hb_pos.le
+        have hth_nn : 0 ≤ theta p := by linarith only [ht_lo]
+        nlinarith only [hb_hi, ht_hi, hbp_nn, hth_nn]
+      linarith only [h1, h2]
     have hbm'_lo : (0.0365 : ℝ) < bm' := by
+      have ht_lo2 : (0.125688 : ℝ) < theta p := by
+        unfold theta
+        rw [lt_div_iff₀ hcb_pos]
+        unfold c_b
+        linarith only [ha_lo, hb_lo, hb_hi]
       dsimp [bm', beta_minus, res]
       unfold U0_val
-      nlinarith only [hM_lo, ht_lo, ha_hi]
+      nlinarith only [hM_lo, ht_lo2, ha_hi]
     have hAp_quad : 4 * Ap * (bp' + (Ap - M) * e') ≥ M ^ 2 * R * (P_plus - e') := by
       have hM_nn : 0 ≤ M := by linarith only [hM_lo]
       have hR_nn : 0 ≤ R := hR_pos.le
       have hM2_hi : M ^ 2 < (0.93763 : ℝ) ^ 2 := by nlinarith only [hM_hi, hM_nn]
+      have hMR_hi : M ^ 2 * R < (0.93763 : ℝ) ^ 2 * (0.59019 : ℝ) := by
+        nlinarith only [hM2_hi, hR_tight_global, hM_nn, hR_nn]
       have h_at0 : M ^ 2 * R * P_plus < 4 * Ap * bp' := by
         have hPp_hi : P_plus < 1 - (0.12568 : ℝ) := by dsimp [P_plus]; linarith only [ht_lo]
         have hPp_nn : 0 ≤ P_plus := by dsimp [P_plus]; linarith only [ht_hi]
         have h1 : M ^ 2 * R * P_plus < (0.93763 : ℝ) ^ 2 * (0.59019 : ℝ) * (1 - (0.12568 : ℝ)) := by
-          nlinarith only [hM2_hi, hR_tight_global, hPp_hi, hPp_nn, hM_nn, hR_nn]
-        have h2 : 4 * Ap * (0.3796 : ℝ) < 4 * Ap * bp' := by dsimp [Ap]; nlinarith only [hbp'_lo]
-        linarith only [h1, h2]
+          nlinarith only [hMR_hi, hPp_hi, hPp_nn, hM_nn, hR_nn]
+        have h_num : (0.93763 : ℝ) ^ 2 * (0.59019 : ℝ) * (1 - (0.12568 : ℝ)) <
+            4 * ((322 : ℝ) / 1000) * (0.3796 : ℝ) := by norm_num
+        have h2 : 4 * ((322 : ℝ) / 1000) * (0.3796 : ℝ) < 4 * Ap * bp' := by
+          dsimp [Ap]; nlinarith only [hbp'_lo]
+        linarith only [h1, h_num, h2]
       have h_at_t : M ^ 2 * R * (P_plus - theta p) < 4 * Ap * (bp' + (Ap - M) * theta p) := by
         have hPpt_hi : P_plus - theta p < 1 - 2 * (0.12568 : ℝ) := by
           dsimp [P_plus]; linarith only [ht_lo]
         have hPpt_nn : 0 ≤ P_plus - theta p := by dsimp [P_plus]; linarith only [ht_hi]
         have h1 : M ^ 2 * R * (P_plus - theta p) <
             (0.93763 : ℝ) ^ 2 * (0.59019 : ℝ) * (1 - 2 * (0.12568 : ℝ)) := by
-          nlinarith only [hM2_hi, hR_tight_global, hPpt_hi, hPpt_nn, hM_nn, hR_nn]
-        have h_rhs_lo : (0.3796 : ℝ) + (Ap - (0.93763 : ℝ)) * (0.12574 : ℝ) <
+          nlinarith only [hMR_hi, hPpt_hi, hPpt_nn, hM_nn, hR_nn]
+        have h_rhs_lo : (0.3796 : ℝ) + ((322 : ℝ) / 1000 - (0.93763 : ℝ)) * (0.12574 : ℝ) <
             bp' + (Ap - M) * theta p := by
           dsimp [Ap]
           have hth_nn : 0 ≤ theta p := by linarith only [ht_lo]
           nlinarith only [hbp'_lo, hM_hi, ht_hi, hth_nn]
-        have h2 : 4 * Ap * ((0.3796 : ℝ) + (Ap - (0.93763 : ℝ)) * (0.12574 : ℝ)) <
-            4 * Ap * (bp' + (Ap - M) * theta p) := by
+        have h_num : (0.93763 : ℝ) ^ 2 * (0.59019 : ℝ) * (1 - 2 * (0.12568 : ℝ)) <
+            4 * ((322 : ℝ) / 1000) *
+              ((0.3796 : ℝ) + ((322 : ℝ) / 1000 - (0.93763 : ℝ)) * (0.12574 : ℝ)) := by
+          norm_num
+        have h2 :
+            4 * ((322 : ℝ) / 1000) *
+                ((0.3796 : ℝ) + ((322 : ℝ) / 1000 - (0.93763 : ℝ)) * (0.12574 : ℝ)) <
+              4 * Ap * (bp' + (Ap - M) * theta p) := by
           dsimp [Ap]; nlinarith only [h_rhs_lo]
-        dsimp [Ap] at h2 ⊢
-        linarith only [h1, h2]
+        linarith only [h1, h_num, h2]
       have he_wt : ∃ lam : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧ e' = lam * theta p := by
         refine ⟨e' / theta p, div_nonneg he0 (by linarith only [ht_lo]), ?_, ?_⟩
         · rw [div_le_one (by linarith only [ht_lo])]; exact het
@@ -1241,7 +1273,7 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
     have hminus : (M * e' - bm') * s_minus +
         M * Real.sqrt (R * e' * (P_minus - e') * s_minus * (1 - s_minus)) ≤ Am * e' := by
       set U0q := bm' / theta p
-      have hU0q_pos : 0 < U0q := div_pos hbm'_lo (by linarith only [ht_lo])
+      have hU0q_pos : 0 < U0q := div_pos (by linarith only [hbm'_lo]) (by linarith only [ht_lo])
       have hU0q_lo : (0.29028 : ℝ) < U0q := by
         dsimp [U0q]
         rw [lt_div_iff₀ (by linarith only [ht_lo])]
@@ -1254,12 +1286,13 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       have hP_e : 0 ≤ P_minus - e' := by dsimp [P_minus]; linarith only [het]
       have hX_nn : 0 ≤ X := mul_nonneg (mul_nonneg hU0q_pos.le hP_e) hm0
       have hY_nn : 0 ≤ Y := by
-        have hnum : 0 ≤ M ^ 2 * R * e' * (1 - s_minus) := by
-          nlinarith only [sq_nonneg M, hR_pos.le, he0, (by linarith only [hm1] : 0 ≤ 1 - s_minus)]
+        have hnum : 0 ≤ M ^ 2 * R * e' * (1 - s_minus) :=
+          mul_nonneg (mul_nonneg (mul_nonneg (sq_nonneg M) hR_pos.le) he0)
+            (by linarith only [hm1])
         exact div_nonneg hnum (by linarith only [hU0q_pos])
-      have hrad_nn : 0 ≤ R * e' * (P_minus - e') * s_minus * (1 - s_minus) := by
-        nlinarith only [mul_nonneg (mul_nonneg hR_pos.le he0) hP_e,
-          mul_nonneg hm0 (by linarith only [hm1] : 0 ≤ 1 - s_minus)]
+      have hrad_nn : 0 ≤ R * e' * (P_minus - e') * s_minus * (1 - s_minus) :=
+        mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hR_pos.le he0) hP_e) hm0)
+          (by linarith only [hm1])
       have hsq : M ^ 2 * (R * e' * (P_minus - e') * s_minus * (1 - s_minus)) ≤ (X + Y) ^ 2 := by
         have h4XY : 4 * X * Y ≤ (X + Y) ^ 2 := by nlinarith only [sq_nonneg (X - Y)]
         have h4_eq : 4 * X * Y = M ^ 2 * (R * e' * (P_minus - e') * s_minus * (1 - s_minus)) := by
@@ -1287,7 +1320,9 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       have h_lin : (M * e' - bm') * s_minus + (X + Y) =
           ((M - U0q) * s_minus + M ^ 2 * R * (1 - s_minus) / (4 * U0q)) * e' := by
         dsimp [X, Y, P_minus]
-        have h_b : bm' * s_minus = U0q * theta p * s_minus := by rw [← hU0q_hi]
+        have h_b : (M * e' - bm') * s_minus = M * e' * s_minus - U0q * theta p * s_minus := by
+          rw [← hU0q_hi]
+          ring
         rw [h_b]
         ring
       have h_coeff : (M - U0q) * s_minus + M ^ 2 * R * (1 - s_minus) / (4 * U0q) ≤ Am := by
@@ -1319,7 +1354,11 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
               linarith only [hU0q_lo, hM_hi]
             have h_neg : -2 * U0q * (2 * ((552 : ℝ) / 1000) + U0q - M) <
                 -2 * (0.29028 : ℝ) * (2 * ((552 : ℝ) / 1000) + (0.29028 : ℝ) - (0.93763 : ℝ)) := by
-              nlinarith only [hU0q_lo, h_br]
+              have h_pos_prod :
+                  2 * (0.29028 : ℝ) * (2 * ((552 : ℝ) / 1000) + (0.29028 : ℝ) - (0.93763 : ℝ)) <
+                    2 * U0q * (2 * ((552 : ℝ) / 1000) + U0q - M) := by
+                nlinarith only [hU0q_lo, h_br]
+              linarith only [h_pos_prod]
             linarith only [h_rew, h_neg, hM2R_hi]
           have hpos4 : 0 < 4 * U0q := by linarith only [hU0q_pos]
           nlinarith only [hmul, hcmp, hpos4]
@@ -1348,7 +1387,15 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
       have hid : (M * e' - beta_minus) * s_minus = (M * e' - bm') * s_minus - res * s_minus := by
         dsimp [bm']; ring
       linarith only [hid, hminus]
-    nlinarith only [hd0, hplus_orig, hminus_orig, h_res_sum, he0]
+    have he_res : res * e' ≤ (c_b p - Ap - Am) * e' :=
+      mul_le_mul_of_nonneg_right h_res_sum.le he0
+    have he_res_exp : (c_b p - Ap - Am) * e' = c_b p * e' - Ap * e' - Am * e' := by ring
+    have h_res_exp : res * (e' + s_plus + s_minus) = res * e' + res * s_plus + res * s_minus := by
+      ring
+    have h_res_mul : res * (e' + s_plus + s_minus) ≤ d0 := by
+      linarith only [hd0, hplus_orig, hminus_orig, he_res, he_res_exp, h_res_exp]
+    dsimp [res] at h_res_mul
+    exact h_res_mul
   refine ⟨⟨hR_pos, hR_lt1⟩, ⟨hU0_pos, hUH_lt1⟩, ⟨h_tan, h_tan_sq⟩, hq_ge_a, hq_small, hcol⟩
 
 /-- `S3` Entropy rate bound: for `0 < g ≤ e`, `g * ln(e / g) ≤ 2 * √e * √g`,

@@ -105,9 +105,7 @@ theorem c31_binomial_bounds_and_antichain (r : ℕ) (a b : ℝ) (hab : b < a) :
   have hle_base : Real.sqrt (N * Real.sqrt N) ≤ N * ((2 : ℝ) ^ r)⁻¹ := by
     by_contra hlt
     have hgt : N * ((2 : ℝ) ^ r)⁻¹ < Real.sqrt (N * Real.sqrt N) := not_le.mp hlt
-    have hsq_lt : (N * ((2 : ℝ) ^ r)⁻¹) ^ 2 < Real.sqrt (N * Real.sqrt N) ^ 2 := by
-      nlinarith [hN_pos, hpow_pos, hgt]
-    linarith
+    exact absurd (pow_lt_pow_left₀ hgt (by positivity) two_ne_zero) (not_lt.mpr hsq2)
   have hab_pos : 0 < 2 * (a - b) := by linarith
   have hfinal : 2 * (a - b) * Real.sqrt (N * Real.sqrt N) ≤
       2 * (a - b) * N * ((2 : ℝ) ^ r)⁻¹ := by
@@ -512,7 +510,7 @@ theorem ir3_finite_step_obstruction (C' : ℝ) (s S : ℕ → ℝ) (i0 K : ℕ)
   have hK_lt : (K : ℝ) * delta < C' := by
     cases K with
     | zero =>
-        simp
+        rw [Nat.cast_zero, zero_mul]
         exact hC_pos
     | succ K' =>
         have h1 := hk_bound K' (Nat.le_succ K')

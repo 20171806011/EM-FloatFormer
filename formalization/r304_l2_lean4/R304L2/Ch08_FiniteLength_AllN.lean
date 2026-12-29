@@ -907,11 +907,11 @@ theorem fw1a_quadratic_cutoff_identity (y q s e : ℝ)
     unfold binKL binEnt binCrossEnt
     by_cases hy0 : y = 0
     · subst hy0
-      simp [Real.log_div one_ne_zero h1q.ne']
+      simp
     · by_cases hy1 : 1 - y = 0
       · have hy_eq : y = 1 := by linarith only [hy1]
         subst hy_eq
-        simp [Real.log_div one_ne_zero hq0.ne']
+        simp
       · rw [Real.log_div hy0 hq0.ne', Real.log_div hy1 h1q.ne']
         ring
   rw [hkl_id, binCrossEnt_affine y q hq0 hq1]
@@ -1193,15 +1193,13 @@ lemma fw_regime3_lt_9 (xi p : ℝ) (hxi100 : 100 ≤ xi) (hp0 : 0 ≤ p) (hpx : 
           have h := mul_le_mul_of_nonneg_left h1 hp0
           linarith only [h]
         have hid2 : p * (2 * (1 / Real.sqrt p - 1)) = 2 * Real.sqrt p - 2 * p := by
-          have hsq : Real.sqrt p * Real.sqrt p = p := by
-            rw [← sq, Real.sq_sqrt hp0]
-          calc
-            p * (2 * (1 / Real.sqrt p - 1))
-                = (Real.sqrt p * Real.sqrt p) * (2 * (1 / Real.sqrt p - 1)) := by rw [← hsq]
-            _ = 2 * Real.sqrt p - 2 * (Real.sqrt p * Real.sqrt p) := by
-                field_simp [hsr_pos.ne']
-                ring
-            _ = 2 * Real.sqrt p - 2 * p := by rw [hsq]
+          have hsq : Real.sqrt p * Real.sqrt p = p := Real.mul_self_sqrt hp0
+          have hid_sr :
+              (Real.sqrt p * Real.sqrt p) * (2 * (1 / Real.sqrt p - 1)) =
+                2 * Real.sqrt p - 2 * (Real.sqrt p * Real.sqrt p) := by
+            field_simp [hsr_pos.ne']
+            ring
+          rwa [hsq] at hid_sr
         linarith only [h2, hid2, hp0]
       have hsr_le : Real.sqrt p ≤ (0.001 : ℝ) := by
         have hsq : Real.sqrt p ^ 2 ≤ (0.001 : ℝ) ^ 2 := by

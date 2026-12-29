@@ -460,6 +460,7 @@ theorem rb2_rb5_rare_reversal_and_backward_heat
     have hct_nn : 0 ≤ c_sep * tau := mul_nonneg hcsep.le htau.le
     have hsq_sep : (c_sep * tau) ^ 2 ≤ (l1 - l0) ^ 2 := by
       have habs : (c_sep * tau) ^ 2 ≤ |l1 - l0| ^ 2 := by
+        rw [sq, sq]
         exact mul_le_mul hl_sep hl_sep hct_nn (abs_nonneg _)
       rwa [sq_abs] at habs
     have h1 : (theta - eta) ^ 2 * (c_sep * tau) ^ 2 ≤ (theta - eta) ^ 2 * (l1 - l0) ^ 2 :=

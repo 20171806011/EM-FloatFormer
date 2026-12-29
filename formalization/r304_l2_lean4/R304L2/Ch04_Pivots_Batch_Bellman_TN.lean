@@ -87,10 +87,8 @@ theorem t96_t97_static_variational_edge_balance
     ring
   set flux : ℝ := p_x * w_x * pi_y * (t - 1) + p_y * w_y * pi_x * (t⁻¹ - 1)
   have hfx_abs : |flux| = p_x * w_x * pi_y * |t - 1| * |1 - s_pow⁻¹| := by
-    change |p_x * w_x * pi_y * (t - 1) + p_y * w_y * pi_x * (t⁻¹ - 1)| = _
     rw [hid_x, abs_mul, abs_mul, abs_of_pos (mul_pos (mul_pos hpx hwx) hpiy)]
   have hfy_abs : |flux| = p_y * w_y * pi_x * |t⁻¹ - 1| * |1 - s_pow| := by
-    change |p_x * w_x * pi_y * (t - 1) + p_y * w_y * pi_x * (t⁻¹ - 1)| = _
     rw [hid_y, abs_mul, abs_mul, abs_of_pos (mul_pos (mul_pos hpy hwy) hpix)]
   have hsq_x : (pi_y * (t - 1)) ^ 2 = pi_y ^ 2 * |t - 1| * |t - 1| := by
     rw [mul_pow, ← sq_abs (t - 1)]
@@ -130,7 +128,7 @@ lemma finset_exp_jensen {ι : Type*} (S : Finset ι) (w x : ι → ℝ)
     Real.exp (∑ i ∈ S, w i * x i) ≤ ∑ i ∈ S, w i * Real.exp (x i) := by
   set m : ℝ := ∑ i ∈ S, w i * x i
   have hterm : ∀ i ∈ S, w i * (1 + (x i - m)) ≤ w i * Real.exp (x i - m) := fun i hi =>
-    mul_le_mul_of_nonneg_left (Real.add_one_le_exp (x i - m)) (hw_nn i hi)
+    mul_le_mul_of_nonneg_left (by rw [add_comm]; exact Real.add_one_le_exp (x i - m)) (hw_nn i hi)
   have hsum := Finset.sum_le_sum hterm
   have hleft : ∑ i ∈ S, w i * (1 + (x i - m)) = 1 := by
     have hpt : ∀ i ∈ S, w i * (1 + (x i - m)) = w i + (w i * x i - w i * m) := fun i _ => by ring
@@ -140,11 +138,11 @@ lemma finset_exp_jensen {ι : Type*} (S : Finset ι) (w x : ι → ℝ)
     ring
   have hright : ∑ i ∈ S, w i * Real.exp (x i - m) =
       (∑ i ∈ S, w i * Real.exp (x i)) / Real.exp m := by
-    have hpt : ∀ i ∈ S, w i * Real.exp (x i - m) = (w i * Real.exp (x i)) / Real.exp m := by
+    have hpt : ∀ i ∈ S, w i * Real.exp (x i - m) = (w i * Real.exp (x i)) * (Real.exp m)⁻¹ := by
       intro i _
-      rw [Real.exp_sub]
+      rw [Real.exp_sub, div_eq_mul_inv]
       ring
-    rw [Finset.sum_congr rfl hpt, ← Finset.sum_div]
+    rw [Finset.sum_congr rfl hpt, ← Finset.sum_mul, ← div_eq_mul_inv]
   rw [hleft, hright, le_div_iff₀ (Real.exp_pos m), one_mul] at hsum
   exact hsum
 
@@ -169,11 +167,8 @@ theorem t99_screened_replay_remainder_bound {n : ℕ} (hn : 0 < n) (u : Fin n �
     have hmul : lam * ∑ e : Fin n, u e ≤ lam * ((n : ℝ) * rho) :=
       mul_le_mul_of_nonneg_left hload hlam
     have hstep : -(lam * ((n : ℝ) * rho)) ≤ -(lam * ∑ e : Fin n, u e) := by linarith only [hmul]
-    have hdiv : -(lam * ((n : ℝ) * rho)) / (n : ℝ) ≤ -(lam * ∑ e : Fin n, u e) / (n : ℝ) := by
-      rw [div_le_iff₀ hn_pos]
-      have hid0 : -(lam * ((n : ℝ) * rho)) / (n : ℝ) * (n : ℝ) = -(lam * ((n : ℝ) * rho)) := by
-        field_simp [hn_pos.ne']
-      linarith only [hstep, hid0]
+    have hdiv : -(lam * ((n : ℝ) * rho)) / (n : ℝ) ≤ -(lam * ∑ e : Fin n, u e) / (n : ℝ) :=
+      div_le_div_of_nonneg_right hstep hn_pos.le
     have hid1 : -(lam * ((n : ℝ) * rho)) / (n : ℝ) = -lam * rho := by
       field_simp [hn_pos.ne']
     have hid2 : -(lam * ∑ e : Fin n, u e) / (n : ℝ) = (-lam / (n : ℝ)) * ∑ e : Fin n, u e := by
@@ -184,8 +179,9 @@ theorem t99_screened_replay_remainder_bound {n : ℕ} (hn : 0 < n) (u : Fin n �
     have hrhs : ∑ e : Fin n, w e * Real.exp (-lam * u e) =
         (∑ e : Fin n, Real.exp (-lam * u e)) / (n : ℝ) := by
       dsimp [w]
-      rw [← Finset.sum_div]
-      refine Finset.sum_congr rfl (fun e _ => by ring)
+      have hpt' : ∀ e : Fin n, (1 : ℝ) / (n : ℝ) * Real.exp (-lam * u e) =
+          Real.exp (-lam * u e) * (n : ℝ)⁻¹ := fun e => by ring
+      rw [Finset.sum_congr rfl (fun e _ => hpt' e), ← Finset.sum_mul, ← div_eq_mul_inv]
     rw [hrhs, le_div_iff₀ hn_pos] at hstep
     linarith only [hstep]
   have htail : ∑ e : Fin n with v ≤ u e, Real.exp (-lam * u e) ≤
@@ -194,7 +190,8 @@ theorem t99_screened_replay_remainder_bound {n : ℕ} (hn : 0 < n) (u : Fin n �
         Real.exp (-lam * u e) ≤ Real.exp (-lam * v) := by
       intro e he
       have hv : v ≤ u e := (Finset.mem_filter.mp he).2
-      exact Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_left hv hlam))
+      have hneg := neg_le_neg (mul_le_mul_of_nonneg_left hv hlam)
+      exact Real.exp_le_exp.mpr (by linarith only [hneg])
     have hsum1 := Finset.sum_le_sum hpt
     have hcard : (((Finset.univ : Finset (Fin n)).filter (fun e => v ≤ u e)).card : ℝ) ≤
         (n : ℝ) := by
@@ -378,11 +375,12 @@ theorem pf1_flow_projection_identity {E : Type*} (S : Finset E)
       rcases eq_or_lt_of_le (hA e he) with hA0 | hApos
       · rw [← hA0]
         simp only [zero_mul, sub_zero, zero_add]
-        ring
       · rw [Real.log_div hApos.ne' (hB_hat e he).ne',
           Real.log_div hApos.ne' (hA_hat e he).ne',
           Real.log_div (hA_hat e he).ne' (hB_hat e he).ne']
         ring
+    have hzero : ∑ e ∈ S, (B_hat e - A_hat e) = 0 := by
+      rw [Finset.sum_sub_distrib, hmass, sub_self]
     calc
       ∑ e ∈ S, A e * Real.log (A_hat e / B_hat e)
           = (∑ e ∈ S, (A e * Real.log (A_hat e / B_hat e) + (B_hat e - A_hat e))) -
@@ -390,8 +388,7 @@ theorem pf1_flow_projection_identity {E : Type*} (S : Finset E)
             rw [Finset.sum_add_distrib]
             ring
       _ = (∑ e ∈ S, (bregmanDiv (A e) (B_hat e) - bregmanDiv (A e) (A_hat e))) - 0 := by
-            rw [Finset.sum_congr rfl (fun e he => (hpt e he).symm),
-              Finset.sum_sub_distrib, hmass, sub_self]
+            rw [Finset.sum_congr rfl (fun e he => (hpt e he).symm), hzero]
       _ = (∑ e ∈ S, bregmanDiv (A e) (B_hat e)) - (∑ e ∈ S, bregmanDiv (A e) (A_hat e)) := by
             rw [sub_zero, Finset.sum_sub_distrib]
   have hhell : ∑ e ∈ S, (Real.sqrt (w e) - Real.sqrt (w_hat e)) ^ 2 ≤
@@ -523,9 +520,11 @@ theorem iq7_antisymmetric_inverse_operator (p : ℝ) (hp : p ≠ 1 / 2) (F : Boo
   · simp only [Bool.not_false, Bool.not_true]
     refine ⟨?_, ?_⟩
     · field_simp [hbeta]
-      linarith only [hanti]
+      rw [hanti]
+      ring
     · field_simp [hbeta]
-      linarith only [hanti]
+      rw [hanti]
+      ring
 
 /-- `IR1_priv`: Private verification query budget `3 < k` and `L * ln(ln k) ≤ eps * ln k`. -/
 def IR1_priv (L_val eps k : ℝ) : Prop :=
@@ -768,7 +767,6 @@ theorem ib1_ib9_public_replay_variational_balance {α β : Type*} [Fintype α] [
                     M.beta * (M.mu.prob u * ((M.p u).prob x - (M.pStar u).prob x) *
                       Real.log (M.mStar.prob x / M.w.prob x)) := fun u => by ring
                 rw [Finset.sum_congr rfl (fun u _ => hpt u), ← Finset.mul_sum, ← Finset.sum_mul]
-                ring
           _ = ∑ u : α, ∑ x : β, M.mu.prob u * ((M.p u).prob x - (M.pStar u).prob x) *
                 (M.beta * Real.log (M.mStar.prob x / M.w.prob x)) := Finset.sum_comm
           _ = ∑ u : α, M.mu.prob u * ∑ x : β, ((M.p u).prob x - (M.pStar u).prob x) *
@@ -853,9 +851,9 @@ theorem ib1_ib9_public_replay_variational_balance {α β : Type*} [Fintype α] [
   have hcs := finset_cauchy_sq (Finset.univ : Finset (Fin n)) (fun i => Real.sqrt (L_row i / 2))
   rw [Finset.card_univ, Fintype.card_fin] at hcs
   have hsq_sum : ∑ i : Fin n, Real.sqrt (L_row i / 2) ^ 2 = (∑ i : Fin n, L_row i) / 2 := by
-    have hpt : ∀ i : Fin n, Real.sqrt (L_row i / 2) ^ 2 = L_row i / 2 := fun i =>
-      Real.sq_sqrt (div_nonneg (hL_row i) (by norm_num))
-    rw [Finset.sum_congr rfl (fun i _ => hpt i), ← Finset.sum_div]
+    have hpt : ∀ i : Fin n, Real.sqrt (L_row i / 2) ^ 2 = L_row i * (2 : ℝ)⁻¹ := fun i => by
+      rw [Real.sq_sqrt (div_nonneg (hL_row i) (by norm_num)), div_eq_mul_inv]
+    rw [Finset.sum_congr rfl (fun i _ => hpt i), ← Finset.sum_mul, ← div_eq_mul_inv]
   have hsum_sqrt : c' * (n : ℝ) ≤ ∑ i : Fin n, Real.sqrt (L_row i / 2) :=
     le_trans herr_sum (Finset.sum_le_sum (fun i _ => hpinsker i))
   rw [hsq_sum] at hcs
@@ -889,11 +887,15 @@ theorem ib1_ib9_public_replay_variational_balance {α β : Type*} [Fintype α] [
 theorem iw_binary_score_identity (l_b z_b : Bool) (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
     |boolIndicator (l_b = true) - p| * (2 * boolIndicator (z_b = l_b) - 1) =
       (boolIndicator (l_b = true) - p) * (2 * boolIndicator (z_b = true) - 1) := by
-  cases l_b <;> cases z_b <;> simp [boolIndicator]
-  · rw [abs_of_nonpos (by linarith only [hp0])]; ring
-  · rw [abs_of_nonpos (by linarith only [hp0])]; ring
-  · rw [abs_of_nonneg (by linarith only [hp1])]; ring
-  · rw [abs_of_nonneg (by linarith only [hp1])]; ring
+  have hff : boolIndicator (false = false) = 1 := by unfold boolIndicator; simp
+  have htt : boolIndicator (true = true) = 1 := by unfold boolIndicator; simp
+  have hft : boolIndicator (false = true) = 0 := by unfold boolIndicator; simp
+  have htf : boolIndicator (true = false) = 0 := by unfold boolIndicator; simp
+  cases l_b <;> cases z_b
+  · rw [hft, hff, abs_of_nonpos (by linarith only [hp0])]; ring
+  · rw [hft, htf, htt, abs_of_nonpos (by linarith only [hp0])]; ring
+  · rw [htt, hft, abs_of_nonneg (by linarith only [hp1])]; ring
+  · rw [htt, abs_of_nonneg (by linarith only [hp1])]
 
 /-- `(IW1–IW11)` Half-score converse weight normalization, `(IW9)` full-calibration upper bound
 `≤ (1/2 + o(1)) n`, and `(IW11)` shielding covariance difference remainder. -/
@@ -1473,10 +1475,6 @@ theorem tn4_improved_unconditional_lower_bound (p : DualBankParams)
 
 /-! ## Section 7: `TN5–TN8` Conditional Closure & Honest Open-Frontier Guard for `T1.2b` -/
 
-private lemma sum_bool_eq (f : Bool → ℝ) : ∑ b : Bool, f b = f true + f false := by
-  have hu : (Finset.univ : Finset Bool) = {true, false} := by decide
-  rw [hu, Finset.sum_pair (by decide)]
-
 /-- Explicit finite 4-cell witness (`Bool × Bool`, `n = 1`, `T_bg(x) = x`, `p_pin = 1/2`)
 proving that `(IW11)` shielding covariance `Δ_cov(Y)` is strictly positive (`= 1/4 ≠ 0`)
 and equals `H_detached - H_coupled`. -/
@@ -1509,12 +1507,12 @@ theorem iw11_concrete_nonzero_witness :
       (1 / (4 * V_pin)) * cov_term ≠ 0 := by
   dsimp only
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · simp [sum_bool_eq]; norm_num
-  · simp [sum_bool_eq, boolIndicator]; norm_num
-  · simp [sum_bool_eq, boolIndicator]; norm_num
-  · simp [sum_bool_eq, boolIndicator]; norm_num
-  · simp [sum_bool_eq, boolIndicator]; norm_num
-  · simp [sum_bool_eq, boolIndicator]; norm_num
+  · simp; norm_num
+  · simp [boolIndicator]; norm_num
+  · simp [boolIndicator]; norm_num
+  · simp [boolIndicator]; norm_num
+  · simp [boolIndicator]; norm_num
+  · simp [boolIndicator]; norm_num
 
 /-- `(TN7)` Conditional Closure contradiction for `T1.2b`:
 when `H_coupled ≤ (1/2 + eps) n`, `H_detached ≥ (1 - delta1) n`,
@@ -1553,7 +1551,6 @@ theorem tn8_threefold_obstruction_witnesses
   have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
   refine ⟨⟨fun _ => 2 * c' ^ 2, ?_, fun _ => hB1_regime⟩, ?_, ?_⟩
   · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_comm]
-    exact le_rfl
   · rw [lt_div_iff₀ hbeta_pos, mul_assoc]
     exact mul_lt_mul_of_pos_left hB2_regime hn_pos
   · have hm := iw11_concrete_nonzero_witness
