@@ -9368,18 +9368,15 @@ lemma cone_lp_duality {k E : ℕ} (n : Fin k → Fin E → ℝ) (F : Fin k → �
               have h2 : k + (j : ℕ) < k + E := by omega
               rw [dite_eq_right h1, dite_eq_left h2, Fin.snoc_castSucc]
               have hjE : j.1 < E := j.2
-              have he_eq : (⟨k + j.1 - k, by omega⟩ : Fin E) = j := by ext; omega
-              have hidx : Fin.natAdd k j.castSucc = (⟨k + j.1, by omega⟩ : Fin (k + E + 1)) := by
-                ext; simp only [Fin.val_natAdd, Fin.val_castSucc]
-              rw [hidx]
+              have he_eq : (⟨k + j.1 - k, by omega⟩ : Fin E) = j := by ext; dsimp; omega
               by_cases hje : j = e
               · subst hje
                 have h_cond : e = ⟨k + e.1 - k, by omega⟩ := he_eq.symm
                 rw [umt_ite_pos h_cond, umt_ite_pos rfl, mul_one]
-                congr 1; ext; rfl
+                congr 1; ext; simp only [Fin.val_castSucc, Fin.val_natAdd]
               · have h_cond1 : ¬ (e = ⟨k + j.1 - k, by omega⟩) := by
                   intro h; exact hje (h.trans he_eq).symm
-                rw [umt_ite_neg h_cond1, umt_ite_neg (Ne.symm hje), mul_zero]
+                rw [umt_ite_neg h_cond1, umt_ite_neg hje, mul_zero]
             simp_rw [hterm]
             simp
           rw [hk_part, hE_part]
@@ -13448,7 +13445,8 @@ private lemma rg5b_small_B_aux {eps : ℝ} (heps : 0 < eps) :
     have ha : (1 + 2 * del) / 2 = 1 / 2 + del := by ring
     have hb : (1 - 2 * del) / 2 = 1 / 2 - del := by ring
     have h1mh : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
-    rw [h1mh, ha, hb, Real.log_div h1pd.ne' (by norm_num), Real.log_div h1md.ne' (by norm_num)]
+    have hlog_half : Real.log (1 / 2 : ℝ) = -Real.log 2 := by rw [one_div, Real.log_inv]
+    rw [h1mh, ha, hb, Real.log_div h1pd.ne' (by norm_num), Real.log_div h1md.ne' (by norm_num), hlog_half]
     ring
   have hphi_b : 2 * del ^ 2 ≤ Real.log 2 - binEnt l ∧ Real.log 2 - binEnt l ≤ 2 * del ^ 2 + 8 / 3 * del ^ 4 := by
     rw [hphi_id]
@@ -14391,588 +14389,588 @@ private lemma rg7_part1_aux
   have ht0 : 0 < t := _ht0
   have htb : t < beta := _htb
   have hb1 : beta < 1 := _hb1
-    have hpJ := parityJ_props hb0 hb1
-    have hpA := parityA_props hb0 hb1
-    rcases hpJ with ⟨hcontJ, _hdJ, hantiJ, _hconcJ, hJ0, hJb_pos, hJb_lt⟩
-    rcases hpA with ⟨hA_at_J, _hA_range, hA_anti, hA_cont, hA_conc, _h_le_m, _h_m_le⟩
-    have hA0 : parityA beta 0 = beta := by unfold parityA; rw [umt_ite_pos hJb_pos.le]
-    have hAd : parityA beta delta = 0 := by
-      unfold parityA; rw [umt_ite_neg (not_le.mpr hJb_lt), umt_ite_neg (lt_irrefl _)]
-    have hA_range0 : ∀ s : ℝ, 0 ≤ s → 0 ≤ parityA beta s ∧ parityA beta s ≤ beta := by
-      intro s hs
-      rcases le_total s delta with hle | hge
-      · exact ⟨le_trans hAd.ge (hA_anti hs (le_trans hJb_pos.le hJb_lt.le) hle),
-          le_trans (hA_anti le_rfl hs hs) hA0.le⟩
-      · have hA0s : parityA beta s = 0 := by
-          unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_of_lt_of_le hJb_lt hge)), umt_ite_neg (not_lt.mpr hge)]
-        rw [hA0s]; exact ⟨le_rfl, hb0.le⟩
-    have hdelta_pos : 0 < delta := lt_trans hJb_pos hJb_lt
-    have hJt_pos : 0 < parityJ beta t := by
-      have h1 := hantiJ ⟨ht0.le, htb.le⟩ ⟨hb0.le, le_rfl⟩ htb
+  have hpJ := parityJ_props hb0 hb1
+  have hpA := parityA_props hb0 hb1
+  rcases hpJ with ⟨hcontJ, _hdJ, hantiJ, _hconcJ, hJ0, hJb_pos, hJb_lt⟩
+  rcases hpA with ⟨hA_at_J, _hA_range, hA_anti, hA_cont, hA_conc, _h_le_m, _h_m_le⟩
+  have hA0 : parityA beta 0 = beta := by unfold parityA; rw [umt_ite_pos hJb_pos.le]
+  have hAd : parityA beta delta = 0 := by
+    unfold parityA; rw [umt_ite_neg (not_le.mpr hJb_lt), umt_ite_neg (lt_irrefl _)]
+  have hA_range0 : ∀ s : ℝ, 0 ≤ s → 0 ≤ parityA beta s ∧ parityA beta s ≤ beta := by
+    intro s hs
+    rcases le_total s delta with hle | hge
+    · exact ⟨le_trans hAd.ge (hA_anti hs (le_trans hJb_pos.le hJb_lt.le) hle),
+        le_trans (hA_anti le_rfl hs hs) hA0.le⟩
+    · have hA0s : parityA beta s = 0 := by
+        unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_of_lt_of_le hJb_lt hge)), umt_ite_neg (not_lt.mpr hge)]
+      rw [hA0s]; exact ⟨le_rfl, hb0.le⟩
+  have hdelta_pos : 0 < delta := lt_trans hJb_pos hJb_lt
+  have hJt_pos : 0 < parityJ beta t := by
+    have h1 := hantiJ ⟨ht0.le, htb.le⟩ ⟨hb0.le, le_rfl⟩ htb
+    linarith
+  have hJt_lt_d : parityJ beta t < delta := by
+    dsimp [delta]
+    rw [← hJ0]
+    exact hantiJ ⟨le_rfl, hb0.le⟩ ⟨ht0.le, htb.le⟩ ht0
+  have herr_bdd : ∀ p : ℝ, 0 < p →
+      BddAbove { v : ℝ | ∃ y ∈ Set.Icc (0 : ℝ) 1, v = |parityA beta (y * p) - (beta - omega * y)| } ∧
+      { v : ℝ | ∃ y ∈ Set.Icc (0 : ℝ) 1, v = |parityA beta (y * p) - (beta - omega * y)| }.Nonempty := by
+    intro p _hp
+    refine ⟨⟨beta + beta, by
+      rintro v ⟨y, hy, rfl⟩
+      have hAy := hA_range0 (y * p) (mul_nonneg hy.1 _hp.le)
+      have hby : 0 ≤ beta - omega * y := by dsimp [omega]; nlinarith [hy.1, hy.2]
+      have hoy : 0 ≤ omega * y := mul_nonneg hω_pos.le hy.1
+      rw [abs_le]; constructor <;> linarith only [hAy.1, hAy.2, hby, hoy]⟩,
+      ⟨|parityA beta (0 * p) - (beta - omega * 0)|, 0, ⟨le_rfl, zero_le_one⟩, rfl⟩⟩
+  have hFp_bdd : ∀ p : ℝ, 0 < p →
+      BddAbove { v : ℝ | ∃ m ∈ Set.Icc t beta, v = m - beta + omega * parityJ beta m / p } ∧
+      { v : ℝ | ∃ m ∈ Set.Icc t beta, v = m - beta + omega * parityJ beta m / p }.Nonempty := by
+    intro p hp
+    refine ⟨⟨omega * delta / p, by
+      rintro v ⟨m, hm, rfl⟩
+      have hJm : parityJ beta m ≤ delta := by
+        dsimp [delta]; rw [← hJ0]; exact hantiJ.antitoneOn ⟨le_rfl, hb0.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩
+          (le_trans ht0.le hm.1)
+      have hdiv : omega * parityJ beta m / p ≤ omega * delta / p :=
+        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hJm hω_pos.le) hp.le
+      linarith [hm.2]⟩, ⟨omega * parityJ beta beta / p, beta, ⟨htb.le, le_rfl⟩, by ring⟩⟩
+  have hFp_pos : ∀ p : ℝ, 0 < p → omega * parityJ beta beta / p ≤ F_plus p := fun p hp =>
+    le_csSup (hFp_bdd p hp).1 ⟨beta, ⟨htb.le, le_rfl⟩, by ring⟩
+  have hFm_nn : ∀ p : ℝ, parityJ beta t ≤ p → 0 ≤ F_minus p := by
+    intro p hp
+    dsimp [F_minus]
+    split_ifs with hpd
+    · have h1 : parityA beta p ≤ parityA beta (parityJ beta t) :=
+        hA_anti hJt_pos.le (le_trans hJt_pos.le hp) hp
+      rw [hA_at_J t ⟨ht0.le, htb.le⟩] at h1
       linarith
-    have hJt_lt_d : parityJ beta t < delta := by
-      dsimp [delta]
-      rw [← hJ0]
-      exact hantiJ ⟨le_rfl, hb0.le⟩ ⟨ht0.le, htb.le⟩ ht0
-    have herr_bdd : ∀ p : ℝ, 0 < p →
-        BddAbove { v : ℝ | ∃ y ∈ Set.Icc (0 : ℝ) 1, v = |parityA beta (y * p) - (beta - omega * y)| } ∧
-        { v : ℝ | ∃ y ∈ Set.Icc (0 : ℝ) 1, v = |parityA beta (y * p) - (beta - omega * y)| }.Nonempty := by
-      intro p _hp
-      refine ⟨⟨beta + beta, by
-        rintro v ⟨y, hy, rfl⟩
-        have hAy := hA_range0 (y * p) (mul_nonneg hy.1 _hp.le)
-        have hby : 0 ≤ beta - omega * y := by dsimp [omega]; nlinarith [hy.1, hy.2]
-        have hoy : 0 ≤ omega * y := mul_nonneg hω_pos.le hy.1
-        rw [abs_le]; constructor <;> linarith only [hAy.1, hAy.2, hby, hoy]⟩,
-        ⟨|parityA beta (0 * p) - (beta - omega * 0)|, 0, ⟨le_rfl, zero_le_one⟩, rfl⟩⟩
-    have hFp_bdd : ∀ p : ℝ, 0 < p →
-        BddAbove { v : ℝ | ∃ m ∈ Set.Icc t beta, v = m - beta + omega * parityJ beta m / p } ∧
-        { v : ℝ | ∃ m ∈ Set.Icc t beta, v = m - beta + omega * parityJ beta m / p }.Nonempty := by
-      intro p hp
-      refine ⟨⟨omega * delta / p, by
-        rintro v ⟨m, hm, rfl⟩
-        have hJm : parityJ beta m ≤ delta := by
-          dsimp [delta]; rw [← hJ0]; exact hantiJ.antitoneOn ⟨le_rfl, hb0.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩
-            (le_trans ht0.le hm.1)
-        have hdiv : omega * parityJ beta m / p ≤ omega * delta / p :=
-          div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hJm hω_pos.le) hp.le
-        linarith [hm.2]⟩, ⟨omega * parityJ beta beta / p, beta, ⟨htb.le, le_rfl⟩, by ring⟩⟩
-    have hFp_pos : ∀ p : ℝ, 0 < p → omega * parityJ beta beta / p ≤ F_plus p := fun p hp =>
-      le_csSup (hFp_bdd p hp).1 ⟨beta, ⟨htb.le, le_rfl⟩, by ring⟩
-    have hFm_nn : ∀ p : ℝ, parityJ beta t ≤ p → 0 ≤ F_minus p := by
-      intro p hp
-      dsimp [F_minus]
-      split_ifs with hpd
-      · have h1 : parityA beta p ≤ parityA beta (parityJ beta t) :=
-          hA_anti hJt_pos.le (le_trans hJt_pos.le hp) hp
-        rw [hA_at_J t ⟨ht0.le, htb.le⟩] at h1
-        linarith
-      · have hdp : delta / p ≤ 1 := (div_le_one (lt_of_lt_of_le hJt_pos hp)).mpr (not_le.mp hpd).le
-        have h1 : omega * (delta / p) ≤ omega := mul_le_of_le_one_right hω_pos.le hdp
-        have h2 : omega * delta / p = omega * (delta / p) := by ring
-        dsimp [omega] at h1 ⊢; linarith
-    have herr_eq_max : ∀ p : ℝ, parityJ beta t ≤ p → err_inf p = max (F_plus p) (F_minus p) := by
-      intro p hp
-      have hp_pos : 0 < p := lt_of_lt_of_le hJt_pos hp
+    · have hdp : delta / p ≤ 1 := (div_le_one (lt_of_lt_of_le hJt_pos hp)).mpr (not_le.mp hpd).le
+      have h1 : omega * (delta / p) ≤ omega := mul_le_of_le_one_right hω_pos.le hdp
+      have h2 : omega * delta / p = omega * (delta / p) := by ring
+      dsimp [omega] at h1 ⊢; linarith
+  have herr_eq_max : ∀ p : ℝ, parityJ beta t ≤ p → err_inf p = max (F_plus p) (F_minus p) := by
+    intro p hp
+    have hp_pos : 0 < p := lt_of_lt_of_le hJt_pos hp
+    apply le_antisymm
+    · refine csSup_le (herr_bdd p hp_pos).2 (fun v ⟨y, hy, hv⟩ => ?_)
+      rw [hv, abs_sub_le_iff]
+      refine ⟨?_, ?_⟩
+      · rcases le_or_gt t (parityA beta (y * p)) with hAt | hAt
+        · set m := parityA beta (y * p)
+          have hm_mem : m ∈ Set.Icc t beta := ⟨hAt, (hA_range0 _ (mul_nonneg hy.1 hp_pos.le)).2⟩
+          have hJm_ge : y * p ≤ parityJ beta m := by
+            by_contra hlt
+            have hJm_lt : parityJ beta m < y * p := lt_of_not_ge hlt
+            have hJm_lt_d : parityJ beta m < delta := by
+              dsimp [delta]; rw [← hJ0]; exact hantiJ ⟨le_rfl, hb0.le⟩ ⟨le_trans ht0.le hm_mem.1, hm_mem.2⟩
+                (lt_of_lt_of_le ht0 hm_mem.1)
+            have hm_pos : 0 < m := lt_of_lt_of_le ht0 hm_mem.1
+            have hy_p_lt_d_or : delta ≤ y * p ∨ y * p < delta := le_or_gt delta (y * p)
+            rcases hy_p_lt_d_or with hds | hds
+            · have hA0s : parityA beta (y * p) = 0 := by
+                unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_of_lt_of_le hJb_lt hds)), umt_ite_neg (not_lt.mpr hds)]
+              linarith
+            · have hJb_lt_yp : parityJ beta beta < y * p :=
+                lt_of_le_of_lt (hantiJ.antitoneOn ⟨le_trans ht0.le hm_mem.1, hm_mem.2⟩ ⟨hb0.le, le_rfl⟩ hm_mem.2) hJm_lt
+              have hrg := _hA_range (y * p) ⟨hJb_lt_yp.le, hds.le⟩
+              have hm_eq_A : m = parityA beta (y * p) := rfl
+              rw [← hrg.2] at hJm_lt
+              have hJ_le := hantiJ.antitoneOn ⟨le_trans ht0.le hm_mem.1, hm_mem.2⟩ hrg.1 hm_eq_A.le
+              linarith
+          have hy_le : y ≤ parityJ beta m / p := (le_div_iff₀ hp_pos).mpr hJm_ge
+          have h1 : parityA beta (y * p) - (beta - omega * y) ≤
+              m - beta + omega * parityJ beta m / p := by
+            have hm_eq : m = parityA beta (y * p) := rfl
+            have : omega * y ≤ omega * (parityJ beta m / p) := mul_le_mul_of_nonneg_left hy_le hω_pos.le
+            rw [← hm_eq]; linarith only [this]
+          exact le_trans h1 (le_trans (le_csSup (hFp_bdd p hp_pos).1 ⟨m, hm_mem, rfl⟩) (le_max_left _ _))
+        · have h1 : parityA beta (y * p) - (beta - omega * y) ≤ t - (beta - omega * 1) := by
+            nlinarith [hy.2]
+          have h2 : t - (beta - omega * 1) = 0 := by dsimp [omega]; ring
+          have hFp_nn : 0 ≤ F_plus p :=
+            le_trans (div_nonneg (mul_nonneg hω_pos.le hJb_pos.le) hp_pos.le) (hFp_pos p hp_pos)
+          exact le_trans (by linarith) (le_max_left _ _)
+      · set y0 := min 1 (delta / p)
+        have hy0_pos : 0 < y0 := lt_min zero_lt_one (div_pos hdelta_pos hp_pos)
+        have hy0_le1 : y0 ≤ 1 := min_le_left _ _
+        have hy0p_le : y0 * p ≤ delta := by
+          calc
+            y0 * p ≤ (delta / p) * p := mul_le_mul_of_nonneg_right (min_le_right _ _) hp_pos.le
+            _ = delta := by field_simp [hp_pos.ne']
+        have hFy0 : beta - omega * y0 - parityA beta (y0 * p) = F_minus p := by
+          dsimp [y0, F_minus]
+          split_ifs with hpd
+          · have hm1 : min 1 (delta / p) = 1 := min_eq_left ((one_le_div hp_pos).mpr hpd)
+            rw [hm1, one_mul, mul_one]; dsimp [omega]; ring
+          · have hlt_1 : delta / p < 1 := (div_lt_one hp_pos).mpr (not_le.mp hpd)
+            have hm1 : min 1 (delta / p) = delta / p := min_eq_right hlt_1.le
+            rw [hm1]
+            have hdp : delta / p * p = delta := by field_simp [hp_pos.ne']
+            rw [hdp, hAd]
+            ring
+        rcases le_or_gt (y * p) delta with hyp_le | hyp_gt
+        · have hy_le_y0 : y ≤ y0 := le_min hy.2 ((le_div_iff₀ hp_pos).mpr hyp_le)
+          set al := y / y0
+          have hal0 : 0 ≤ al := div_nonneg hy.1 hy0_pos.le
+          have hal1 : al ≤ 1 := (div_le_one hy0_pos).mpr hy_le_y0
+          have hcv := hA_conc.2 ⟨le_rfl, hdelta_pos.le⟩ ⟨mul_nonneg hy0_pos.le hp_pos.le, hy0p_le⟩
+            (show 0 ≤ 1 - al by linarith) hal0 (by ring)
+          have hpt : (1 - al) • (0 : ℝ) + al • (y0 * p) = y * p := by
+            simp only [smul_eq_mul]; dsimp [al]; field_simp [hy0_pos.ne']; ring
+          rw [hpt, hA0] at hcv
+          simp only [smul_eq_mul] at hcv
+          have hy_eq : y = al * y0 := by dsimp [al]; field_simp [hy0_pos.ne']
+          have hdiff : beta - omega * y - parityA beta (y * p) ≤
+              al * (beta - omega * y0 - parityA beta (y0 * p)) := by
+            have hcv' : beta - al * beta + al * parityA beta (y0 * p) ≤ parityA beta (y * p) := by
+              linarith only [hcv, show (1 - al) * beta = beta - al * beta by ring]
+            rw [hy_eq] at ⊢; have hAy_eq : parityA beta (al * y0 * p) = parityA beta (y * p) := by rw [← hy_eq]
+            linarith only [hcv', hAy_eq, show omega * (al * y0) = al * (omega * y0) by ring]
+          rw [hFy0] at hdiff
+          have hFm_al : al * F_minus p ≤ F_minus p := mul_le_of_le_one_left (hFm_nn p hp) hal1
+          exact le_trans (le_trans hdiff hFm_al) (le_max_right _ _)
+        · have hA0y : parityA beta (y * p) = 0 := by
+            unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_trans hJb_lt hyp_gt)), umt_ite_neg (not_lt.mpr hyp_gt.le)]
+          have hdp_lt : delta / p < 1 := (div_lt_one hp_pos).mpr (by
+            have : delta < p := by nlinarith [hy.2]
+            exact this)
+          have hFm_eq : F_minus p = beta - omega * delta / p := by
+            dsimp [F_minus]; rw [umt_ite_neg (not_le.mpr (by nlinarith [hy.2]))]
+          have hdy : delta / p < y := (div_lt_iff₀ hp_pos).mpr hyp_gt
+          have h1 : beta - omega * y - parityA beta (y * p) ≤ F_minus p := by
+            rw [hA0y, hFm_eq, sub_zero]
+            have : omega * (delta / p) < omega * y := mul_lt_mul_of_pos_left hdy hω_pos
+            have : omega * delta / p = omega * (delta / p) := by ring
+            linarith
+          exact le_trans h1 (le_max_right _ _)
+    · refine max_le ?_ ?_
+      · refine csSup_le (hFp_bdd p hp_pos).2 (fun v ⟨m, hm, hv⟩ => ?_)
+        rw [hv]
+        set y := parityJ beta m / p
+        have hy0 : 0 ≤ y := div_nonneg (le_trans hJb_pos.le
+          (hantiJ.antitoneOn ⟨le_trans ht0.le hm.1, hm.2⟩ ⟨hb0.le, le_rfl⟩ hm.2)) hp_pos.le
+        have hy1 : y ≤ 1 := (div_le_one hp_pos).mpr (le_trans
+          (hantiJ.antitoneOn ⟨ht0.le, htb.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩ hm.1) hp)
+        have hAy : parityA beta (y * p) = m := by
+          have hid : y * p = parityJ beta m := by dsimp [y]; field_simp [hp_pos.ne']
+          rw [hid]; exact hA_at_J m ⟨le_trans ht0.le hm.1, hm.2⟩
+        have hle_err : |parityA beta (y * p) - (beta - omega * y)| ≤ err_inf p :=
+          le_csSup (herr_bdd p hp_pos).1 ⟨y, ⟨hy0, hy1⟩, rfl⟩
+        rw [hAy] at hle_err
+        have hid : m - beta + omega * parityJ beta m / p = m - (beta - omega * y) := by
+          dsimp [y]; ring
+        rw [hid]
+        exact (abs_le.mp hle_err).2.trans (le_refl _)
+      · set y0 := min 1 (delta / p)
+        have hy0 : y0 ∈ Set.Icc (0 : ℝ) 1 := ⟨le_min zero_le_one (div_nonneg hdelta_pos.le hp_pos.le), min_le_left _ _⟩
+        have hle_err : |parityA beta (y0 * p) - (beta - omega * y0)| ≤ err_inf p :=
+          le_csSup (herr_bdd p hp_pos).1 ⟨y0, hy0, rfl⟩
+        have hFy0 : beta - omega * y0 - parityA beta (y0 * p) = F_minus p := by
+          dsimp [y0, F_minus]
+          split_ifs with hpd
+          · rw [min_eq_left ((one_le_div hp_pos).mpr hpd), one_mul, mul_one]; dsimp [omega]; ring
+          · have hlt_1 : delta / p < 1 := (div_lt_one hp_pos).mpr (not_le.mp hpd)
+            rw [min_eq_right hlt_1.le]
+            have hdp : delta / p * p = delta := by field_simp [hp_pos.ne']
+            rw [hdp, hAd]; ring
+        rw [← hFy0]
+        exact (abs_sub_le_iff.mp hle_err).2
+  -- Prove strict monotonicity/continuity of `F_plus` and `F_minus` for unique crossing `p_star`
+  have hFp_anti : StrictAntiOn F_plus (Set.Ici (parityJ beta t)) := by
+    intro p1 hp1 p2 hp2 hp12
+    have hp1_pos : 0 < p1 := lt_of_lt_of_le hJt_pos hp1
+    have hp2_pos : 0 < p2 := lt_of_lt_of_le hJt_pos hp2
+    have hcontJ' : ContinuousOn (parityJ beta) (Set.Icc t beta) :=
+      hcontJ.mono (fun m hm => ⟨le_trans ht0.le hm.1, hm.2⟩)
+    have hf_cont : ContinuousOn (fun m => m - beta + omega * parityJ beta m / p2) (Set.Icc t beta) :=
+      ((continuousOn_id.sub continuousOn_const).add
+        ((continuousOn_const.mul hcontJ').div_const p2))
+    rcases isCompact_Icc.exists_isMaxOn ⟨beta, htb.le, le_rfl⟩ hf_cont with ⟨m2, hm2, hm2_max⟩
+    have hFp2_eq : F_plus p2 = m2 - beta + omega * parityJ beta m2 / p2 := by
       apply le_antisymm
-      · refine csSup_le (herr_bdd p hp_pos).2 (fun v ⟨y, hy, hv⟩ => ?_)
-        rw [hv, abs_sub_le_iff]
-        refine ⟨?_, ?_⟩
-        · rcases le_or_gt t (parityA beta (y * p)) with hAt | hAt
-          · set m := parityA beta (y * p)
-            have hm_mem : m ∈ Set.Icc t beta := ⟨hAt, (hA_range0 _ (mul_nonneg hy.1 hp_pos.le)).2⟩
-            have hJm_ge : y * p ≤ parityJ beta m := by
-              by_contra hlt
-              have hJm_lt : parityJ beta m < y * p := lt_of_not_ge hlt
-              have hJm_lt_d : parityJ beta m < delta := by
-                dsimp [delta]; rw [← hJ0]; exact hantiJ ⟨le_rfl, hb0.le⟩ ⟨le_trans ht0.le hm_mem.1, hm_mem.2⟩
-                  (lt_of_lt_of_le ht0 hm_mem.1)
-              have hm_pos : 0 < m := lt_of_lt_of_le ht0 hm_mem.1
-              have hy_p_lt_d_or : delta ≤ y * p ∨ y * p < delta := le_or_gt delta (y * p)
-              rcases hy_p_lt_d_or with hds | hds
-              · have hA0s : parityA beta (y * p) = 0 := by
-                  unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_of_lt_of_le hJb_lt hds)), umt_ite_neg (not_lt.mpr hds)]
-                linarith
-              · have hJb_lt_yp : parityJ beta beta < y * p :=
-                  lt_of_le_of_lt (hantiJ.antitoneOn ⟨le_trans ht0.le hm_mem.1, hm_mem.2⟩ ⟨hb0.le, le_rfl⟩ hm_mem.2) hJm_lt
-                have hrg := _hA_range (y * p) ⟨hJb_lt_yp.le, hds.le⟩
-                have hm_eq_A : m = parityA beta (y * p) := rfl
-                rw [← hrg.2] at hJm_lt
-                have hJ_le := hantiJ.antitoneOn ⟨le_trans ht0.le hm_mem.1, hm_mem.2⟩ hrg.1 hm_eq_A.le
-                linarith
-            have hy_le : y ≤ parityJ beta m / p := (le_div_iff₀ hp_pos).mpr hJm_ge
-            have h1 : parityA beta (y * p) - (beta - omega * y) ≤
-                m - beta + omega * parityJ beta m / p := by
-              have hm_eq : m = parityA beta (y * p) := rfl
-              have : omega * y ≤ omega * (parityJ beta m / p) := mul_le_mul_of_nonneg_left hy_le hω_pos.le
-              rw [← hm_eq]; linarith only [this]
-            exact le_trans h1 (le_trans (le_csSup (hFp_bdd p hp_pos).1 ⟨m, hm_mem, rfl⟩) (le_max_left _ _))
-          · have h1 : parityA beta (y * p) - (beta - omega * y) ≤ t - (beta - omega * 1) := by
-              nlinarith [hy.2]
-            have h2 : t - (beta - omega * 1) = 0 := by dsimp [omega]; ring
-            have hFp_nn : 0 ≤ F_plus p :=
-              le_trans (div_nonneg (mul_nonneg hω_pos.le hJb_pos.le) hp_pos.le) (hFp_pos p hp_pos)
-            exact le_trans (by linarith) (le_max_left _ _)
-        · set y0 := min 1 (delta / p)
-          have hy0_pos : 0 < y0 := lt_min zero_lt_one (div_pos hdelta_pos hp_pos)
-          have hy0_le1 : y0 ≤ 1 := min_le_left _ _
-          have hy0p_le : y0 * p ≤ delta := by
-            calc
-              y0 * p ≤ (delta / p) * p := mul_le_mul_of_nonneg_right (min_le_right _ _) hp_pos.le
-              _ = delta := by field_simp [hp_pos.ne']
-          have hFy0 : beta - omega * y0 - parityA beta (y0 * p) = F_minus p := by
-            dsimp [y0, F_minus]
-            split_ifs with hpd
-            · have hm1 : min 1 (delta / p) = 1 := min_eq_left ((one_le_div hp_pos).mpr hpd)
-              rw [hm1, one_mul, mul_one]; dsimp [omega]; ring
-            · have hlt_1 : delta / p < 1 := (div_lt_one hp_pos).mpr (not_le.mp hpd)
-              have hm1 : min 1 (delta / p) = delta / p := min_eq_right hlt_1.le
-              rw [hm1]
-              have hdp : delta / p * p = delta := by field_simp [hp_pos.ne']
-              rw [hdp, hAd]
-              ring
-          rcases le_or_gt (y * p) delta with hyp_le | hyp_gt
-          · have hy_le_y0 : y ≤ y0 := le_min hy.2 ((le_div_iff₀ hp_pos).mpr hyp_le)
-            set al := y / y0
-            have hal0 : 0 ≤ al := div_nonneg hy.1 hy0_pos.le
-            have hal1 : al ≤ 1 := (div_le_one hy0_pos).mpr hy_le_y0
-            have hcv := hA_conc.2 ⟨le_rfl, hdelta_pos.le⟩ ⟨mul_nonneg hy0_pos.le hp_pos.le, hy0p_le⟩
-              (show 0 ≤ 1 - al by linarith) hal0 (by ring)
-            have hpt : (1 - al) • (0 : ℝ) + al • (y0 * p) = y * p := by
-              simp only [smul_eq_mul]; dsimp [al]; field_simp [hy0_pos.ne']; ring
-            rw [hpt, hA0] at hcv
-            simp only [smul_eq_mul] at hcv
-            have hy_eq : y = al * y0 := by dsimp [al]; field_simp [hy0_pos.ne']
-            have hdiff : beta - omega * y - parityA beta (y * p) ≤
-                al * (beta - omega * y0 - parityA beta (y0 * p)) := by
-              have hcv' : beta - al * beta + al * parityA beta (y0 * p) ≤ parityA beta (y * p) := by
-                linarith only [hcv, show (1 - al) * beta = beta - al * beta by ring]
-              rw [hy_eq] at ⊢; have hAy_eq : parityA beta (al * y0 * p) = parityA beta (y * p) := by rw [← hy_eq]
-              linarith only [hcv', hAy_eq, show omega * (al * y0) = al * (omega * y0) by ring]
-            rw [hFy0] at hdiff
-            have hFm_al : al * F_minus p ≤ F_minus p := mul_le_of_le_one_left (hFm_nn p hp) hal1
-            exact le_trans (le_trans hdiff hFm_al) (le_max_right _ _)
-          · have hA0y : parityA beta (y * p) = 0 := by
-              unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_trans hJb_lt hyp_gt)), umt_ite_neg (not_lt.mpr hyp_gt.le)]
-            have hdp_lt : delta / p < 1 := (div_lt_one hp_pos).mpr (by
-              have : delta < p := by nlinarith [hy.2]
-              exact this)
-            have hFm_eq : F_minus p = beta - omega * delta / p := by
-              dsimp [F_minus]; rw [umt_ite_neg (not_le.mpr (by nlinarith [hy.2]))]
-            have hdy : delta / p < y := (div_lt_iff₀ hp_pos).mpr hyp_gt
-            have h1 : beta - omega * y - parityA beta (y * p) ≤ F_minus p := by
-              rw [hA0y, hFm_eq, sub_zero]
-              have : omega * (delta / p) < omega * y := mul_lt_mul_of_pos_left hdy hω_pos
-              have : omega * delta / p = omega * (delta / p) := by ring
-              linarith
-            exact le_trans h1 (le_max_right _ _)
-      · refine max_le ?_ ?_
-        · refine csSup_le (hFp_bdd p hp_pos).2 (fun v ⟨m, hm, hv⟩ => ?_)
-          rw [hv]
-          set y := parityJ beta m / p
-          have hy0 : 0 ≤ y := div_nonneg (le_trans hJb_pos.le
-            (hantiJ.antitoneOn ⟨le_trans ht0.le hm.1, hm.2⟩ ⟨hb0.le, le_rfl⟩ hm.2)) hp_pos.le
-          have hy1 : y ≤ 1 := (div_le_one hp_pos).mpr (le_trans
-            (hantiJ.antitoneOn ⟨ht0.le, htb.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩ hm.1) hp)
-          have hAy : parityA beta (y * p) = m := by
-            have hid : y * p = parityJ beta m := by dsimp [y]; field_simp [hp_pos.ne']
-            rw [hid]; exact hA_at_J m ⟨le_trans ht0.le hm.1, hm.2⟩
-          have hle_err : |parityA beta (y * p) - (beta - omega * y)| ≤ err_inf p :=
-            le_csSup (herr_bdd p hp_pos).1 ⟨y, ⟨hy0, hy1⟩, rfl⟩
-          rw [hAy] at hle_err
-          have hid : m - beta + omega * parityJ beta m / p = m - (beta - omega * y) := by
-            dsimp [y]; ring
-          rw [hid]
-          exact (abs_le.mp hle_err).2.trans (le_refl _)
-        · set y0 := min 1 (delta / p)
-          have hy0 : y0 ∈ Set.Icc (0 : ℝ) 1 := ⟨le_min zero_le_one (div_nonneg hdelta_pos.le hp_pos.le), min_le_left _ _⟩
-          have hle_err : |parityA beta (y0 * p) - (beta - omega * y0)| ≤ err_inf p :=
-            le_csSup (herr_bdd p hp_pos).1 ⟨y0, hy0, rfl⟩
-          have hFy0 : beta - omega * y0 - parityA beta (y0 * p) = F_minus p := by
-            dsimp [y0, F_minus]
-            split_ifs with hpd
-            · rw [min_eq_left ((one_le_div hp_pos).mpr hpd), one_mul, mul_one]; dsimp [omega]; ring
-            · have hlt_1 : delta / p < 1 := (div_lt_one hp_pos).mpr (not_le.mp hpd)
-              rw [min_eq_right hlt_1.le]
-              have hdp : delta / p * p = delta := by field_simp [hp_pos.ne']
-              rw [hdp, hAd]; ring
-          rw [← hFy0]
-          exact (abs_sub_le_iff.mp hle_err).2
-    -- Prove strict monotonicity/continuity of `F_plus` and `F_minus` for unique crossing `p_star`
-    have hFp_anti : StrictAntiOn F_plus (Set.Ici (parityJ beta t)) := by
-      intro p1 hp1 p2 hp2 hp12
-      have hp1_pos : 0 < p1 := lt_of_lt_of_le hJt_pos hp1
-      have hp2_pos : 0 < p2 := lt_of_lt_of_le hJt_pos hp2
-      have hcontJ' : ContinuousOn (parityJ beta) (Set.Icc t beta) :=
-        hcontJ.mono (fun m hm => ⟨le_trans ht0.le hm.1, hm.2⟩)
-      have hf_cont : ContinuousOn (fun m => m - beta + omega * parityJ beta m / p2) (Set.Icc t beta) :=
-        ((continuousOn_id.sub continuousOn_const).add
-          ((continuousOn_const.mul hcontJ').div_const p2))
-      rcases isCompact_Icc.exists_isMaxOn ⟨beta, htb.le, le_rfl⟩ hf_cont with ⟨m2, hm2, hm2_max⟩
-      have hFp2_eq : F_plus p2 = m2 - beta + omega * parityJ beta m2 / p2 := by
-        apply le_antisymm
-        · exact csSup_le (hFp_bdd p2 hp2_pos).2 (fun v ⟨m, hm, hv⟩ => hv ▸ hm2_max hm)
-        · exact le_csSup (hFp_bdd p2 hp2_pos).1 ⟨m2, hm2, rfl⟩
-      have hJm2_pos : 0 < parityJ beta m2 :=
-        lt_of_lt_of_le hJb_pos (hantiJ.antitoneOn ⟨le_trans ht0.le hm2.1, hm2.2⟩ ⟨hb0.le, le_rfl⟩ hm2.2)
-      have hstrict : m2 - beta + omega * parityJ beta m2 / p2 < m2 - beta + omega * parityJ beta m2 / p1 := by
-        have h1 : 1 / p2 < 1 / p1 := one_div_lt_one_div_of_lt hp1_pos hp12
-        have h2 : omega * parityJ beta m2 / p2 < omega * parityJ beta m2 / p1 := by
-          have hmul : omega * parityJ beta m2 * (1 / p2) < omega * parityJ beta m2 * (1 / p1) :=
-            mul_lt_mul_of_pos_left h1 (mul_pos hω_pos hJm2_pos)
-          simpa only [mul_div_assoc, mul_one] using hmul
-        linarith only [h2]
-      calc F_plus p2 = m2 - beta + omega * parityJ beta m2 / p2 := hFp2_eq
-        _ < m2 - beta + omega * parityJ beta m2 / p1 := hstrict
-        _ ≤ F_plus p1 := le_csSup (hFp_bdd p1 hp1_pos).1 ⟨m2, hm2, rfl⟩
-    have hFm_mono : StrictMonoOn F_minus (Set.Ici (parityJ beta t)) := by
-      intro p1 hp1 p2 hp2 hp12
-      have hp1_pos : 0 < p1 := lt_of_lt_of_le hJt_pos hp1
-      have hp2_pos : 0 < p2 := lt_of_lt_of_le hJt_pos hp2
-      by_cases h1 : p1 ≤ delta <;> by_cases h2 : p2 ≤ delta
-      · have hJb_lt_p1 : parityJ beta beta < p1 :=
-          lt_of_lt_of_le (hantiJ ⟨ht0.le, htb.le⟩ ⟨hb0.le, le_rfl⟩ htb) hp1
-        have hJb_lt_p2 : parityJ beta beta < p2 := lt_trans hJb_lt_p1 hp12
-        have hp1_lt_d : p1 < delta := lt_of_lt_of_le hp12 h2
-        have hrg1 := _hA_range p1 ⟨hJb_lt_p1.le, hp1_lt_d.le⟩
-        have hrg2 := _hA_range p2 ⟨hJb_lt_p2.le, h2⟩
-        have hA2_lt_A1 : parityA beta p2 < parityA beta p1 := by
-          by_contra hge
-          have hJ_le := hantiJ.antitoneOn hrg1.1 hrg2.1 (not_lt.mp hge)
-          linarith [hrg1.2, hrg2.2]
-        rw [umt_ite_pos h1, umt_ite_pos h2]; linarith
-      · have hA1_nn : 0 ≤ parityA beta p1 := (hA_range0 p1 hp1_pos.le).1
-        have h1' : delta / p2 < 1 := (div_lt_one hp2_pos).mpr (not_le.mp h2)
-        have h2' : omega * (delta / p2) < omega * 1 := mul_lt_mul_of_pos_left h1' hω_pos
-        have hdp_lt1 : omega * delta / p2 < omega := by
-          rw [← mul_div_assoc]; simpa only [mul_one] using h2'
-        dsimp [omega] at hdp_lt1
-        rw [umt_ite_pos h1, umt_ite_neg h2]; linarith
-      · exfalso; exact h1 (le_trans h2 hp12.le)
-      · have h1' : 1 / p2 < 1 / p1 := one_div_lt_one_div_of_lt hp1_pos hp12
-        have h2' : omega * delta * (1 / p2) < omega * delta * (1 / p1) :=
-          mul_lt_mul_of_pos_left h1' (mul_pos hω_pos hdelta_pos)
-        have hdiv : omega * delta / p2 < omega * delta / p1 := by
-          simpa only [mul_div_assoc, mul_one] using h2'
-        rw [umt_ite_neg h1, umt_ite_neg h2]; linarith
-    have hFm_cont : ContinuousOn F_minus (Set.Ici (parityJ beta t)) := by
-      have h1_c : ContinuousOn F_minus (Set.Icc (parityJ beta t) delta) := by
-        have heq : Set.EqOn (fun p => t - parityA beta p) F_minus (Set.Icc (parityJ beta t) delta) :=
-          fun p hp => by dsimp [F_minus]; rw [umt_ite_pos hp.2]
-        have hA_c : ContinuousOn (parityA beta) (Set.Icc (parityJ beta t) delta) :=
-          hA_cont.mono (fun p hp => le_trans hJt_pos.le hp.1)
-        exact (continuousOn_const.sub hA_c).congr heq.symm
-      have h2_c : ContinuousOn F_minus (Set.Ici delta) := by
-        have heq : Set.EqOn (fun p => beta - omega * delta / p) F_minus (Set.Ici delta) := fun p hp => by
-          dsimp [F_minus]; split_ifs with hpd
-          · have hpeq : p = delta := le_antisymm hpd hp
-            rw [hpeq, hAd, mul_div_cancel_right₀ _ hdelta_pos.ne']; dsimp [omega]; ring
-          · rfl
-        exact (continuousOn_const.sub (continuousOn_const.div continuousOn_id
-          (fun p hp => (lt_of_lt_of_le hdelta_pos hp).ne'))).congr heq.symm
-      have hun : Set.Icc (parityJ beta t) delta ∪ Set.Ici delta = Set.Ici (parityJ beta t) :=
-        Set.Icc_union_Ici_eq_Ici hJt_lt_d.le
-      rw [← hun]
-      exact ContinuousOn.union_of_isClosed h1_c h2_c isClosed_Icc isClosed_Ici
-    have hFp_cont : ContinuousOn F_plus (Set.Ici (parityJ beta t)) := by
-      rw [Metric.continuousOn_iff]
-      intro p hp eps heps
-      have hp_pos : 0 < p := lt_of_lt_of_le hJt_pos hp
-      set p_half := p / 2
-      have hph_pos : 0 < p_half := half_pos hp_pos
-      have hbound_lip : ∀ p1 p2 : ℝ, p_half ≤ p1 → p_half ≤ p2 →
-          F_plus p1 - F_plus p2 ≤ omega * delta * |p1 - p2| / (p_half ^ 2) := by
-        intro p1 p2 hp1' hp2'
-        have hp1_pos : 0 < p1 := lt_of_lt_of_le hph_pos hp1'
-        have hp2_pos : 0 < p2 := lt_of_lt_of_le hph_pos hp2'
-        rw [sub_le_iff_le_add]
-        refine csSup_le (hFp_bdd p1 hp1_pos).2 (fun v ⟨m, hm, hv⟩ => ?_)
-        rw [hv]
-        have h2 := le_csSup (hFp_bdd p2 hp2_pos).1 ⟨m, hm, rfl⟩
-        have hJm_le : parityJ beta m ≤ delta := by
-          dsimp [delta]; rw [← hJ0]
-          exact hantiJ.antitoneOn ⟨le_rfl, hb0.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩ (le_trans ht0.le hm.1)
-        have hJm_nn : 0 ≤ parityJ beta m :=
-          le_trans hJb_pos.le (hantiJ.antitoneOn ⟨le_trans ht0.le hm.1, hm.2⟩ ⟨hb0.le, le_rfl⟩ hm.2)
-        have hdiff_inv : |1 / p1 - 1 / p2| ≤ |p1 - p2| / p_half ^ 2 := by
-          have hid : 1 / p1 - 1 / p2 = (p2 - p1) / (p1 * p2) := by field_simp [hp1_pos.ne', hp2_pos.ne']
-          rw [hid, abs_div, abs_sub_comm p2 p1, abs_of_pos (mul_pos hp1_pos hp2_pos)]
-          exact div_le_div_of_nonneg_left (abs_nonneg _) (sq_pos_of_pos hph_pos)
-            (mul_le_mul hp1' hp2' hph_pos.le hp1_pos.le)
-        have hmul : omega * parityJ beta m * (1 / p1 - 1 / p2) ≤ omega * delta * |p1 - p2| / p_half ^ 2 := by
-          have h1 : omega * parityJ beta m * (1 / p1 - 1 / p2) ≤
-              omega * parityJ beta m * |1 / p1 - 1 / p2| :=
-            mul_le_mul_of_nonneg_left (le_abs_self _) (mul_nonneg hω_pos.le hJm_nn)
-          have h2' : omega * parityJ beta m * |1 / p1 - 1 / p2| ≤
-              omega * delta * (|p1 - p2| / p_half ^ 2) :=
-            mul_le_mul (mul_le_mul_of_nonneg_left hJm_le hω_pos.le) hdiff_inv (abs_nonneg _)
-              (mul_nonneg hω_pos.le hdelta_pos.le)
-          linarith only [h1, h2', show omega * delta * (|p1 - p2| / p_half ^ 2) = omega * delta * |p1 - p2| / p_half ^ 2 by ring]
-        have hdiv1 : omega * parityJ beta m / p1 - omega * parityJ beta m / p2 =
-            omega * parityJ beta m * (1 / p1 - 1 / p2) := by ring
-        linarith only [h2, hmul, hdiv1]
-      set L := omega * delta / p_half ^ 2 + 1
-      have hL_pos : 0 < L := by positivity
-      refine ⟨min p_half (eps / L), lt_min hph_pos (div_pos heps hL_pos), fun p' _hp' hdist => ?_⟩
-      have hp'_ge : p_half ≤ p' := by
-        have hlt := (abs_lt.mp (by simpa only [Real.dist_eq] using hdist)).1
-        have hmin : min p_half (eps / L) ≤ p_half := min_le_left p_half (eps / L)
-        have hp_eq : p_half = p / 2 := rfl
-        linarith only [hlt, hmin, hp_eq]
-      have hp_ge : p_half ≤ p := by dsimp [p_half]; linarith only [hp_pos]
-      have h1 := hbound_lip p' p hp'_ge hp_ge
-      have h2 := hbound_lip p p' hp_ge hp'_ge
-      have h2' : F_plus p - F_plus p' ≤ omega * delta * |p' - p| / p_half ^ 2 := by
-        rwa [abs_sub_comm] at h2
-      have h_ab : |F_plus p' - F_plus p| ≤ omega * delta * |p' - p| / p_half ^ 2 := by
-        rw [abs_le]; exact ⟨by linarith only [h2'], by linarith only [h1]⟩
-      have hdist_lt : |p' - p| < eps / L :=
-        lt_of_lt_of_le (by simpa only [Real.dist_eq] using hdist) (min_le_right _ _)
-      have h_fin : omega * delta * |p' - p| / p_half ^ 2 < eps := by
-        have h1' : omega * delta * |p' - p| / p_half ^ 2 = (omega * delta / p_half ^ 2) * |p' - p| := by ring
-        rw [h1']
-        calc
-          (omega * delta / p_half ^ 2) * |p' - p| ≤ L * |p' - p| :=
-              mul_le_mul_of_nonneg_right (by dsimp [L]; linarith) (abs_nonneg _)
-          _ < L * (eps / L) := mul_lt_mul_of_pos_left hdist_lt hL_pos
-          _ = eps := by field_simp [hL_pos.ne']
-      rw [Real.dist_eq]; exact lt_of_le_of_lt h_ab h_fin
-    -- Crossing existence and uniqueness
-    set P_hi := max (delta + 1) (2 * omega * delta / beta + 1)
-    have hJt_le_Phi : parityJ beta t < P_hi := lt_of_lt_of_le hJt_lt_d (le_trans (by linarith) (le_max_left _ _))
-    have hdiff_0 : 0 < F_plus (parityJ beta t) - F_minus (parityJ beta t) := by
-      have hFm0 : F_minus (parityJ beta t) = 0 := by
-        dsimp [F_minus]; rw [umt_ite_pos hJt_lt_d.le, hA_at_J t ⟨ht0.le, htb.le⟩, sub_self]
-      have hFp_p := hFp_pos (parityJ beta t) hJt_pos
-      have hpos : 0 < omega * parityJ beta beta / parityJ beta t :=
-        div_pos (mul_pos hω_pos hJb_pos) hJt_pos
+      · exact csSup_le (hFp_bdd p2 hp2_pos).2 (fun v ⟨m, hm, hv⟩ => hv ▸ hm2_max hm)
+      · exact le_csSup (hFp_bdd p2 hp2_pos).1 ⟨m2, hm2, rfl⟩
+    have hJm2_pos : 0 < parityJ beta m2 :=
+      lt_of_lt_of_le hJb_pos (hantiJ.antitoneOn ⟨le_trans ht0.le hm2.1, hm2.2⟩ ⟨hb0.le, le_rfl⟩ hm2.2)
+    have hstrict : m2 - beta + omega * parityJ beta m2 / p2 < m2 - beta + omega * parityJ beta m2 / p1 := by
+      have h1 : 1 / p2 < 1 / p1 := one_div_lt_one_div_of_lt hp1_pos hp12
+      have h2 : omega * parityJ beta m2 / p2 < omega * parityJ beta m2 / p1 := by
+        have hmul : omega * parityJ beta m2 * (1 / p2) < omega * parityJ beta m2 * (1 / p1) :=
+          mul_lt_mul_of_pos_left h1 (mul_pos hω_pos hJm2_pos)
+        simpa only [mul_div_assoc, mul_one] using hmul
+      linarith only [h2]
+    calc F_plus p2 = m2 - beta + omega * parityJ beta m2 / p2 := hFp2_eq
+      _ < m2 - beta + omega * parityJ beta m2 / p1 := hstrict
+      _ ≤ F_plus p1 := le_csSup (hFp_bdd p1 hp1_pos).1 ⟨m2, hm2, rfl⟩
+  have hFm_mono : StrictMonoOn F_minus (Set.Ici (parityJ beta t)) := by
+    intro p1 hp1 p2 hp2 hp12
+    have hp1_pos : 0 < p1 := lt_of_lt_of_le hJt_pos hp1
+    have hp2_pos : 0 < p2 := lt_of_lt_of_le hJt_pos hp2
+    by_cases h1 : p1 ≤ delta <;> by_cases h2 : p2 ≤ delta
+    · have hJb_lt_p1 : parityJ beta beta < p1 :=
+        lt_of_lt_of_le (hantiJ ⟨ht0.le, htb.le⟩ ⟨hb0.le, le_rfl⟩ htb) hp1
+      have hJb_lt_p2 : parityJ beta beta < p2 := lt_trans hJb_lt_p1 hp12
+      have hp1_lt_d : p1 < delta := lt_of_lt_of_le hp12 h2
+      have hrg1 := _hA_range p1 ⟨hJb_lt_p1.le, hp1_lt_d.le⟩
+      have hrg2 := _hA_range p2 ⟨hJb_lt_p2.le, h2⟩
+      have hA2_lt_A1 : parityA beta p2 < parityA beta p1 := by
+        by_contra hge
+        have hJ_le := hantiJ.antitoneOn hrg1.1 hrg2.1 (not_lt.mp hge)
+        linarith [hrg1.2, hrg2.2]
+      rw [umt_ite_pos h1, umt_ite_pos h2]; linarith
+    · have hA1_nn : 0 ≤ parityA beta p1 := (hA_range0 p1 hp1_pos.le).1
+      have h1' : delta / p2 < 1 := (div_lt_one hp2_pos).mpr (not_le.mp h2)
+      have h2' : omega * (delta / p2) < omega * 1 := mul_lt_mul_of_pos_left h1' hω_pos
+      have hdp_lt1 : omega * delta / p2 < omega := by
+        rw [← mul_div_assoc]; simpa only [mul_one] using h2'
+      dsimp [omega] at hdp_lt1
+      rw [umt_ite_pos h1, umt_ite_neg h2]; linarith
+    · exfalso; exact h1 (le_trans h2 hp12.le)
+    · have h1' : 1 / p2 < 1 / p1 := one_div_lt_one_div_of_lt hp1_pos hp12
+      have h2' : omega * delta * (1 / p2) < omega * delta * (1 / p1) :=
+        mul_lt_mul_of_pos_left h1' (mul_pos hω_pos hdelta_pos)
+      have hdiv : omega * delta / p2 < omega * delta / p1 := by
+        simpa only [mul_div_assoc, mul_one] using h2'
+      rw [umt_ite_neg h1, umt_ite_neg h2]; linarith
+  have hFm_cont : ContinuousOn F_minus (Set.Ici (parityJ beta t)) := by
+    have h1_c : ContinuousOn F_minus (Set.Icc (parityJ beta t) delta) := by
+      have heq : Set.EqOn (fun p => t - parityA beta p) F_minus (Set.Icc (parityJ beta t) delta) :=
+        fun p hp => by dsimp [F_minus]; rw [umt_ite_pos hp.2]
+      have hA_c : ContinuousOn (parityA beta) (Set.Icc (parityJ beta t) delta) :=
+        hA_cont.mono (fun p hp => le_trans hJt_pos.le hp.1)
+      exact (continuousOn_const.sub hA_c).congr heq.symm
+    have h2_c : ContinuousOn F_minus (Set.Ici delta) := by
+      have heq : Set.EqOn (fun p => beta - omega * delta / p) F_minus (Set.Ici delta) := fun p hp => by
+        dsimp [F_minus]; split_ifs with hpd
+        · have hpeq : p = delta := le_antisymm hpd hp
+          rw [hpeq, hAd, mul_div_cancel_right₀ _ hdelta_pos.ne']; dsimp [omega]; ring
+        · rfl
+      exact (continuousOn_const.sub (continuousOn_const.div continuousOn_id
+        (fun p hp => (lt_of_lt_of_le hdelta_pos hp).ne'))).congr heq.symm
+    have hun : Set.Icc (parityJ beta t) delta ∪ Set.Ici delta = Set.Ici (parityJ beta t) :=
+      Set.Icc_union_Ici_eq_Ici hJt_lt_d.le
+    rw [← hun]
+    exact ContinuousOn.union_of_isClosed h1_c h2_c isClosed_Icc isClosed_Ici
+  have hFp_cont : ContinuousOn F_plus (Set.Ici (parityJ beta t)) := by
+    rw [Metric.continuousOn_iff]
+    intro p hp eps heps
+    have hp_pos : 0 < p := lt_of_lt_of_le hJt_pos hp
+    set p_half := p / 2
+    have hph_pos : 0 < p_half := half_pos hp_pos
+    have hbound_lip : ∀ p1 p2 : ℝ, p_half ≤ p1 → p_half ≤ p2 →
+        F_plus p1 - F_plus p2 ≤ omega * delta * |p1 - p2| / (p_half ^ 2) := by
+      intro p1 p2 hp1' hp2'
+      have hp1_pos : 0 < p1 := lt_of_lt_of_le hph_pos hp1'
+      have hp2_pos : 0 < p2 := lt_of_lt_of_le hph_pos hp2'
+      rw [sub_le_iff_le_add]
+      refine csSup_le (hFp_bdd p1 hp1_pos).2 (fun v ⟨m, hm, hv⟩ => ?_)
+      rw [hv]
+      have h2 := le_csSup (hFp_bdd p2 hp2_pos).1 ⟨m, hm, rfl⟩
+      have hJm_le : parityJ beta m ≤ delta := by
+        dsimp [delta]; rw [← hJ0]
+        exact hantiJ.antitoneOn ⟨le_rfl, hb0.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩ (le_trans ht0.le hm.1)
+      have hJm_nn : 0 ≤ parityJ beta m :=
+        le_trans hJb_pos.le (hantiJ.antitoneOn ⟨le_trans ht0.le hm.1, hm.2⟩ ⟨hb0.le, le_rfl⟩ hm.2)
+      have hdiff_inv : |1 / p1 - 1 / p2| ≤ |p1 - p2| / p_half ^ 2 := by
+        have hid : 1 / p1 - 1 / p2 = (p2 - p1) / (p1 * p2) := by field_simp [hp1_pos.ne', hp2_pos.ne']
+        rw [hid, abs_div, abs_sub_comm p2 p1, abs_of_pos (mul_pos hp1_pos hp2_pos)]
+        exact div_le_div_of_nonneg_left (abs_nonneg _) (sq_pos_of_pos hph_pos)
+          (mul_le_mul hp1' hp2' hph_pos.le hp1_pos.le)
+      have hmul : omega * parityJ beta m * (1 / p1 - 1 / p2) ≤ omega * delta * |p1 - p2| / p_half ^ 2 := by
+        have h1 : omega * parityJ beta m * (1 / p1 - 1 / p2) ≤
+            omega * parityJ beta m * |1 / p1 - 1 / p2| :=
+          mul_le_mul_of_nonneg_left (le_abs_self _) (mul_nonneg hω_pos.le hJm_nn)
+        have h2' : omega * parityJ beta m * |1 / p1 - 1 / p2| ≤
+            omega * delta * (|p1 - p2| / p_half ^ 2) :=
+          mul_le_mul (mul_le_mul_of_nonneg_left hJm_le hω_pos.le) hdiff_inv (abs_nonneg _)
+            (mul_nonneg hω_pos.le hdelta_pos.le)
+        linarith only [h1, h2', show omega * delta * (|p1 - p2| / p_half ^ 2) = omega * delta * |p1 - p2| / p_half ^ 2 by ring]
+      have hdiv1 : omega * parityJ beta m / p1 - omega * parityJ beta m / p2 =
+          omega * parityJ beta m * (1 / p1 - 1 / p2) := by ring
+      linarith only [h2, hmul, hdiv1]
+    set L := omega * delta / p_half ^ 2 + 1
+    have hL_pos : 0 < L := by positivity
+    refine ⟨min p_half (eps / L), lt_min hph_pos (div_pos heps hL_pos), fun p' _hp' hdist => ?_⟩
+    have hp'_ge : p_half ≤ p' := by
+      have hlt := (abs_lt.mp (by simpa only [Real.dist_eq] using hdist)).1
+      have hmin : min p_half (eps / L) ≤ p_half := min_le_left p_half (eps / L)
+      have hp_eq : p_half = p / 2 := rfl
+      linarith only [hlt, hmin, hp_eq]
+    have hp_ge : p_half ≤ p := by dsimp [p_half]; linarith only [hp_pos]
+    have h1 := hbound_lip p' p hp'_ge hp_ge
+    have h2 := hbound_lip p p' hp_ge hp'_ge
+    have h2' : F_plus p - F_plus p' ≤ omega * delta * |p' - p| / p_half ^ 2 := by
+      rwa [abs_sub_comm] at h2
+    have h_ab : |F_plus p' - F_plus p| ≤ omega * delta * |p' - p| / p_half ^ 2 := by
+      rw [abs_le]; exact ⟨by linarith only [h2'], by linarith only [h1]⟩
+    have hdist_lt : |p' - p| < eps / L :=
+      lt_of_lt_of_le (by simpa only [Real.dist_eq] using hdist) (min_le_right _ _)
+    have h_fin : omega * delta * |p' - p| / p_half ^ 2 < eps := by
+      have h1' : omega * delta * |p' - p| / p_half ^ 2 = (omega * delta / p_half ^ 2) * |p' - p| := by ring
+      rw [h1']
+      calc
+        (omega * delta / p_half ^ 2) * |p' - p| ≤ L * |p' - p| :=
+            mul_le_mul_of_nonneg_right (by dsimp [L]; linarith) (abs_nonneg _)
+        _ < L * (eps / L) := mul_lt_mul_of_pos_left hdist_lt hL_pos
+        _ = eps := by field_simp [hL_pos.ne']
+    rw [Real.dist_eq]; exact lt_of_le_of_lt h_ab h_fin
+  -- Crossing existence and uniqueness
+  set P_hi := max (delta + 1) (2 * omega * delta / beta + 1)
+  have hJt_le_Phi : parityJ beta t < P_hi := lt_of_lt_of_le hJt_lt_d (le_trans (by linarith) (le_max_left _ _))
+  have hdiff_0 : 0 < F_plus (parityJ beta t) - F_minus (parityJ beta t) := by
+    have hFm0 : F_minus (parityJ beta t) = 0 := by
+      dsimp [F_minus]; rw [umt_ite_pos hJt_lt_d.le, hA_at_J t ⟨ht0.le, htb.le⟩, sub_self]
+    have hFp_p := hFp_pos (parityJ beta t) hJt_pos
+    have hpos : 0 < omega * parityJ beta beta / parityJ beta t :=
+      div_pos (mul_pos hω_pos hJb_pos) hJt_pos
+    linarith
+  have hdiff_hi : F_plus P_hi - F_minus P_hi < 0 := by
+    have hP_gt_d : delta < P_hi := lt_of_lt_of_le (by linarith) (le_max_left _ _)
+    have hP_pos : 0 < P_hi := lt_trans hdelta_pos hP_gt_d
+    have hP_ge : 2 * omega * delta / beta < P_hi := lt_of_lt_of_le (by linarith) (le_max_right _ _)
+    have hwd : omega * delta / P_hi < beta / 2 := by
+      rw [div_lt_iff₀ hP_pos]
+      have h1 : 2 * omega * delta < beta * P_hi := by linarith only [(div_lt_iff₀ hb0).mp hP_ge]
+      linarith only [h1]
+    have hFm_hi : beta / 2 < F_minus P_hi := by
+      dsimp [F_minus]; rw [umt_ite_neg (not_le.mpr hP_gt_d)]; linarith
+    have hFp_hi : F_plus P_hi < beta / 2 := by
+      refine lt_of_le_of_lt (csSup_le (hFp_bdd P_hi hP_pos).2 (fun v ⟨m, hm, hv⟩ => ?_)) hwd
+      rw [hv]
+      have hJm_le : parityJ beta m ≤ delta := by
+        dsimp [delta]; rw [← hJ0]
+        exact hantiJ.antitoneOn ⟨le_rfl, hb0.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩ (le_trans ht0.le hm.1)
+      have hdiv : omega * parityJ beta m / P_hi ≤ omega * delta / P_hi :=
+        div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hJm_le hω_pos.le) hP_pos.le
+      linarith [hm.2]
+    linarith
+  have hcross_ex : ∃! p_star : ℝ, parityJ beta t < p_star ∧ F_plus p_star = F_minus p_star := by
+    have hcont_diff : ContinuousOn (fun p => F_plus p - F_minus p) (Set.Icc (parityJ beta t) P_hi) :=
+      (hFp_cont.sub hFm_cont).mono (fun p hp => hp.1)
+    have hiv : (0 : ℝ) ∈ Set.Icc (-(F_plus (parityJ beta t) - F_minus (parityJ beta t)))
+        (-(F_plus P_hi - F_minus P_hi)) := ⟨by linarith, by linarith⟩
+    rcases intermediate_value_Icc hJt_le_Phi.le hcont_diff.neg hiv with ⟨ps, hps_mem, hps_eq⟩
+    have hps_eq' : -(F_plus ps - F_minus ps) = 0 := hps_eq
+    have hps_eq0 : F_plus ps = F_minus ps := by linarith only [hps_eq']
+    have hps_gt : parityJ beta t < ps :=
+      lt_of_le_of_ne hps_mem.1 (fun heq => by linarith [heq ▸ hps_eq0])
+    refine ⟨ps, ⟨hps_gt, hps_eq0⟩, fun p' ⟨hp'_gt, hp'_eq⟩ => ?_⟩
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · have h1 := hFp_anti hp'_gt.le hps_gt.le hlt
+      have h2 := hFm_mono hp'_gt.le hps_gt.le hlt
       linarith
-    have hdiff_hi : F_plus P_hi - F_minus P_hi < 0 := by
-      have hP_gt_d : delta < P_hi := lt_of_lt_of_le (by linarith) (le_max_left _ _)
-      have hP_pos : 0 < P_hi := lt_trans hdelta_pos hP_gt_d
-      have hP_ge : 2 * omega * delta / beta < P_hi := lt_of_lt_of_le (by linarith) (le_max_right _ _)
-      have hwd : omega * delta / P_hi < beta / 2 := by
-        rw [div_lt_iff₀ hP_pos]
-        have h1 : 2 * omega * delta < beta * P_hi := by linarith only [(div_lt_iff₀ hb0).mp hP_ge]
-        linarith only [h1]
-      have hFm_hi : beta / 2 < F_minus P_hi := by
-        dsimp [F_minus]; rw [umt_ite_neg (not_le.mpr hP_gt_d)]; linarith
-      have hFp_hi : F_plus P_hi < beta / 2 := by
-        refine lt_of_le_of_lt (csSup_le (hFp_bdd P_hi hP_pos).2 (fun v ⟨m, hm, hv⟩ => ?_)) hwd
-        rw [hv]
-        have hJm_le : parityJ beta m ≤ delta := by
-          dsimp [delta]; rw [← hJ0]
-          exact hantiJ.antitoneOn ⟨le_rfl, hb0.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩ (le_trans ht0.le hm.1)
-        have hdiv : omega * parityJ beta m / P_hi ≤ omega * delta / P_hi :=
-          div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hJm_le hω_pos.le) hP_pos.le
-        linarith [hm.2]
+    · have h1 := hFp_anti hps_gt.le hp'_gt.le hgt
+      have h2 := hFm_mono hps_gt.le hp'_gt.le hgt
       linarith
-    have hcross_ex : ∃! p_star : ℝ, parityJ beta t < p_star ∧ F_plus p_star = F_minus p_star := by
-      have hcont_diff : ContinuousOn (fun p => F_plus p - F_minus p) (Set.Icc (parityJ beta t) P_hi) :=
-        (hFp_cont.sub hFm_cont).mono (fun p hp => hp.1)
-      have hiv : (0 : ℝ) ∈ Set.Icc (-(F_plus (parityJ beta t) - F_minus (parityJ beta t)))
-          (-(F_plus P_hi - F_minus P_hi)) := ⟨by linarith, by linarith⟩
-      rcases intermediate_value_Icc hJt_le_Phi.le hcont_diff.neg hiv with ⟨ps, hps_mem, hps_eq⟩
-      have hps_eq' : -(F_plus ps - F_minus ps) = 0 := hps_eq
-      have hps_eq0 : F_plus ps = F_minus ps := by linarith only [hps_eq']
-      have hps_gt : parityJ beta t < ps :=
-        lt_of_le_of_ne hps_mem.1 (fun heq => by linarith [heq ▸ hps_eq0])
-      refine ⟨ps, ⟨hps_gt, hps_eq0⟩, fun p' ⟨hp'_gt, hp'_eq⟩ => ?_⟩
-      by_contra hne
-      rcases lt_or_gt_of_ne hne with hlt | hgt
-      · have h1 := hFp_anti hp'_gt.le hps_gt.le hlt
-        have h2 := hFm_mono hp'_gt.le hps_gt.le hlt
-        linarith
-      · have h1 := hFp_anti hps_gt.le hp'_gt.le hgt
-        have h2 := hFm_mono hps_gt.le hp'_gt.le hgt
-        linarith
-    have hR_inf_eq : ∀ p_star : ℝ, parityJ beta t < p_star → F_plus p_star = F_minus p_star →
-        R_inf = (1 / 2 : ℝ) * F_plus p_star := by
-      intro p_star hps_gt hps_eq
-      have hinf_eq : sInf { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } = F_plus p_star := by
-        have hS_ne : { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p }.Nonempty :=
-          ⟨err_inf p_star, p_star, lt_trans hJt_pos hps_gt, rfl⟩
-        apply le_antisymm
-        · have hmem : F_plus p_star ∈ { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } := by
-            refine ⟨p_star, lt_trans hJt_pos hps_gt, ?_⟩
-            rw [herr_eq_max p_star hps_gt.le, hps_eq, max_self]
-          exact csInf_le ⟨0, fun v ⟨p, hp0, hv⟩ => hv ▸ le_trans (abs_nonneg _)
-            (le_csSup (herr_bdd p hp0).1 ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩)⟩ hmem
-        · refine le_csInf hS_ne (fun v ⟨p, hp0, hv⟩ => ?_)
-          rw [hv]
-          rcases le_or_gt p (parityJ beta t) with hp_le | hp_gt
-          · have herr_ge_Jt : F_plus (parityJ beta t) ≤ err_inf p := by
-              have hFmJt : F_minus (parityJ beta t) = 0 := by
-                dsimp [F_minus]; rw [umt_ite_pos hJt_lt_d.le, hA_at_J t ⟨ht0.le, htb.le⟩, sub_self]
-              have hFp_ge_Jt : F_minus (parityJ beta t) ≤ F_plus (parityJ beta t) := by
-                rw [hFmJt]; exact le_trans (div_nonneg (mul_nonneg hω_pos.le hJb_pos.le) hJt_pos.le)
-                  (hFp_pos (parityJ beta t) hJt_pos)
-              rw [herr_eq_max (parityJ beta t) le_rfl, max_eq_left hFp_ge_Jt]
-              -- Compare pointwise for `y ∈ [0, 1]`: `F_+(J(t))` is sup over `m ∈ [t, β]` of `m - β + ω J(m)/J(t)`
-              refine csSup_le (hFp_bdd (parityJ beta t) hJt_pos).2 (fun w ⟨m, hm, hw⟩ => ?_)
-              rw [hw]
-              set y := parityJ beta m / parityJ beta t
-              have hy0 : 0 ≤ y := div_nonneg (le_trans hJb_pos.le
-                (hantiJ.antitoneOn ⟨le_trans ht0.le hm.1, hm.2⟩ ⟨hb0.le, le_rfl⟩ hm.2)) hJt_pos.le
-              have hy1 : y ≤ 1 := (div_le_one hJt_pos).mpr
-                (hantiJ.antitoneOn ⟨ht0.le, htb.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩ hm.1)
-              have hAy_ge : m ≤ parityA beta (y * p) := by
-                have hid : m = parityA beta (y * parityJ beta t) := by
-                  have hJm : y * parityJ beta t = parityJ beta m := by dsimp [y]; field_simp [hJt_pos.ne']
-                  rw [hJm]; exact (hA_at_J m ⟨le_trans ht0.le hm.1, hm.2⟩).symm
-                rw [hid]
-                exact hA_anti (mul_nonneg hy0 hp0.le) (mul_nonneg hy0 hJt_pos.le)
-                  (mul_le_mul_of_nonneg_left hp_le hy0)
-              have hle_e : |parityA beta (y * p) - (beta - omega * y)| ≤ err_inf p :=
-                le_csSup (herr_bdd p hp0).1 ⟨y, ⟨hy0, hy1⟩, rfl⟩
-              have h1 : m - (beta - omega * y) ≤ parityA beta (y * p) - (beta - omega * y) := by linarith
-              have hid2 : m - beta + omega * parityJ beta m / parityJ beta t = m - (beta - omega * y) := by
-                dsimp [y]; ring
-              rw [hid2]
-              exact le_trans h1 (abs_sub_le_iff.mp hle_e).1
-            have hFp_mono_Jt : F_plus p_star ≤ F_plus (parityJ beta t) :=
-              (hFp_anti le_rfl hps_gt.le hps_gt).le
-            exact hFp_mono_Jt.trans herr_ge_Jt
-          · rw [herr_eq_max p hp_gt.le]
-            rcases le_total p p_star with hle | hge
-            · exact le_trans (by rcases eq_or_lt_of_le hle with rfl | hlt; exact le_rfl; exact (hFp_anti hp_gt.le hps_gt.le hlt).le)
-                (le_max_left _ _)
-            · rw [hps_eq]
-              exact le_trans (by rcases eq_or_lt_of_le hge with rfl | hlt; exact le_rfl; exact (hFm_mono hps_gt.le hp_gt.le hlt).le)
-                (le_max_right _ _)
-      dsimp [R_inf]; rw [hinf_eq]
-    refine ⟨hcross_ex, hR_inf_eq, ?_⟩
-    intro d hd tr err_d R_d
-    have hd_pos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (by omega : 0 < d)
-    have hS_d_ne : { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_d c }.Nonempty :=
-      ⟨err_d delta, delta, hdelta_pos, le_rfl, rfl⟩
-    have hS_d_bdd : BddBelow { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_d c } :=
-      ⟨0, by
-        rintro v ⟨c, _, _, rfl⟩
-        exact le_trans (abs_nonneg _)
-          (Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c) - tr r|)
-            (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩))⟩
-    have hS_inf_ne : { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p }.Nonempty :=
-      ⟨err_inf delta, delta, hdelta_pos, rfl⟩
-    have hS_inf_bdd : BddBelow { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } :=
-      ⟨0, fun v ⟨p, hp0, hv⟩ => hv ▸ le_trans (abs_nonneg _)
-        (le_csSup (herr_bdd p hp0).1 ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩)⟩
-    have hRd_le_Rinf : R_d ≤ R_inf := by
-      have hinf_le : sInf { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_d c } ≤
-          sInf { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } := by
-        refine le_csInf hS_inf_ne (fun v ⟨p, hp0, hv⟩ => ?_)
+  have hR_inf_eq : ∀ p_star : ℝ, parityJ beta t < p_star → F_plus p_star = F_minus p_star →
+      R_inf = (1 / 2 : ℝ) * F_plus p_star := by
+    intro p_star hps_gt hps_eq
+    have hinf_eq : sInf { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } = F_plus p_star := by
+      have hS_ne : { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p }.Nonempty :=
+        ⟨err_inf p_star, p_star, lt_trans hJt_pos hps_gt, rfl⟩
+      apply le_antisymm
+      · have hmem : F_plus p_star ∈ { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } := by
+          refine ⟨p_star, lt_trans hJt_pos hps_gt, ?_⟩
+          rw [herr_eq_max p_star hps_gt.le, hps_eq, max_self]
+        exact csInf_le ⟨0, fun v ⟨p, hp0, hv⟩ => hv ▸ le_trans (abs_nonneg _)
+          (le_csSup (herr_bdd p hp0).1 ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩)⟩ hmem
+      · refine le_csInf hS_ne (fun v ⟨p, hp0, hv⟩ => ?_)
         rw [hv]
-        rcases le_or_gt p ((d : ℝ) * delta) with hpd | hpd
-        · set c := p / (d : ℝ)
-          have hc0 : 0 < c := div_pos hp0 hd_pos
-          have hcd : c ≤ delta := (div_le_iff₀' hd_pos).mpr hpd
-          have herr_le : err_d c ≤ err_inf p := by
+        rcases le_or_gt p (parityJ beta t) with hp_le | hp_gt
+        · have herr_ge_Jt : F_plus (parityJ beta t) ≤ err_inf p := by
+            have hFmJt : F_minus (parityJ beta t) = 0 := by
+              dsimp [F_minus]; rw [umt_ite_pos hJt_lt_d.le, hA_at_J t ⟨ht0.le, htb.le⟩, sub_self]
+            have hFp_ge_Jt : F_minus (parityJ beta t) ≤ F_plus (parityJ beta t) := by
+              rw [hFmJt]; exact le_trans (div_nonneg (mul_nonneg hω_pos.le hJb_pos.le) hJt_pos.le)
+                (hFp_pos (parityJ beta t) hJt_pos)
+            rw [herr_eq_max (parityJ beta t) le_rfl, max_eq_left hFp_ge_Jt]
+            -- Compare pointwise for `y ∈ [0, 1]`: `F_+(J(t))` is sup over `m ∈ [t, β]` of `m - β + ω J(m)/J(t)`
+            refine csSup_le (hFp_bdd (parityJ beta t) hJt_pos).2 (fun w ⟨m, hm, hw⟩ => ?_)
+            rw [hw]
+            set y := parityJ beta m / parityJ beta t
+            have hy0 : 0 ≤ y := div_nonneg (le_trans hJb_pos.le
+              (hantiJ.antitoneOn ⟨le_trans ht0.le hm.1, hm.2⟩ ⟨hb0.le, le_rfl⟩ hm.2)) hJt_pos.le
+            have hy1 : y ≤ 1 := (div_le_one hJt_pos).mpr
+              (hantiJ.antitoneOn ⟨ht0.le, htb.le⟩ ⟨le_trans ht0.le hm.1, hm.2⟩ hm.1)
+            have hAy_ge : m ≤ parityA beta (y * p) := by
+              have hid : m = parityA beta (y * parityJ beta t) := by
+                have hJm : y * parityJ beta t = parityJ beta m := by dsimp [y]; field_simp [hJt_pos.ne']
+                rw [hJm]; exact (hA_at_J m ⟨le_trans ht0.le hm.1, hm.2⟩).symm
+              rw [hid]
+              exact hA_anti (mul_nonneg hy0 hp0.le) (mul_nonneg hy0 hJt_pos.le)
+                (mul_le_mul_of_nonneg_left hp_le hy0)
+            have hle_e : |parityA beta (y * p) - (beta - omega * y)| ≤ err_inf p :=
+              le_csSup (herr_bdd p hp0).1 ⟨y, ⟨hy0, hy1⟩, rfl⟩
+            have h1 : m - (beta - omega * y) ≤ parityA beta (y * p) - (beta - omega * y) := by linarith
+            have hid2 : m - beta + omega * parityJ beta m / parityJ beta t = m - (beta - omega * y) := by
+              dsimp [y]; ring
+            rw [hid2]
+            exact le_trans h1 (abs_sub_le_iff.mp hle_e).1
+          have hFp_mono_Jt : F_plus p_star ≤ F_plus (parityJ beta t) :=
+            (hFp_anti le_rfl hps_gt.le hps_gt).le
+          exact hFp_mono_Jt.trans herr_ge_Jt
+        · rw [herr_eq_max p hp_gt.le]
+          rcases le_total p p_star with hle | hge
+          · exact le_trans (by rcases eq_or_lt_of_le hle with rfl | hlt; exact le_rfl; exact (hFp_anti hp_gt.le hps_gt.le hlt).le)
+              (le_max_left _ _)
+          · rw [hps_eq]
+            exact le_trans (by rcases eq_or_lt_of_le hge with rfl | hlt; exact le_rfl; exact (hFm_mono hps_gt.le hp_gt.le hlt).le)
+              (le_max_right _ _)
+    dsimp [R_inf]; rw [hinf_eq]
+  refine ⟨hcross_ex, hR_inf_eq, ?_⟩
+  intro d hd tr err_d R_d
+  have hd_pos : (0 : ℝ) < (d : ℝ) := by exact_mod_cast (by omega : 0 < d)
+  have hS_d_ne : { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_d c }.Nonempty :=
+    ⟨err_d delta, delta, hdelta_pos, le_rfl, rfl⟩
+  have hS_d_bdd : BddBelow { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_d c } :=
+    ⟨0, by
+      rintro v ⟨c, _, _, rfl⟩
+      exact le_trans (abs_nonneg _)
+        (Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c) - tr r|)
+          (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩))⟩
+  have hS_inf_ne : { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p }.Nonempty :=
+    ⟨err_inf delta, delta, hdelta_pos, rfl⟩
+  have hS_inf_bdd : BddBelow { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } :=
+    ⟨0, fun v ⟨p, hp0, hv⟩ => hv ▸ le_trans (abs_nonneg _)
+      (le_csSup (herr_bdd p hp0).1 ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩)⟩
+  have hRd_le_Rinf : R_d ≤ R_inf := by
+    have hinf_le : sInf { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_d c } ≤
+        sInf { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } := by
+      refine le_csInf hS_inf_ne (fun v ⟨p, hp0, hv⟩ => ?_)
+      rw [hv]
+      rcases le_or_gt p ((d : ℝ) * delta) with hpd | hpd
+      · set c := p / (d : ℝ)
+        have hc0 : 0 < c := div_pos hp0 hd_pos
+        have hcd : c ≤ delta := (div_le_iff₀' hd_pos).mpr hpd
+        have herr_le : err_d c ≤ err_inf p := by
+          dsimp [err_d]
+          refine Finset.sup'_le _ _ (fun r hr => ?_)
+          have hy_mem : (r : ℝ) / (d : ℝ) ∈ Set.Icc (0 : ℝ) 1 :=
+            ⟨div_nonneg (Nat.cast_nonneg r) hd_pos.le,
+              (div_le_one hd_pos).mpr (by exact_mod_cast (Finset.mem_Icc.mp hr).2)⟩
+          have hrc : (r : ℝ) * c = ((r : ℝ) / (d : ℝ)) * p := by dsimp [c]; ring
+          have htr_eq : tr r = beta - omega * ((r : ℝ) / (d : ℝ)) := by dsimp [tr]; ring
+          rw [hrc, htr_eq]
+          exact le_csSup (herr_bdd p hp0).1 ⟨(r : ℝ) / (d : ℝ), hy_mem, rfl⟩
+        exact le_trans (csInf_le hS_d_bdd ⟨c, hc0, hcd, rfl⟩) herr_le
+      · have herr_le : err_d delta ≤ err_inf p := by
+          have hd_tr1 : err_d delta = tr 1 := by
             dsimp [err_d]
-            refine Finset.sup'_le _ _ (fun r hr => ?_)
-            have hy_mem : (r : ℝ) / (d : ℝ) ∈ Set.Icc (0 : ℝ) 1 :=
-              ⟨div_nonneg (Nat.cast_nonneg r) hd_pos.le,
-                (div_le_one hd_pos).mpr (by exact_mod_cast (Finset.mem_Icc.mp hr).2)⟩
-            have hrc : (r : ℝ) * c = ((r : ℝ) / (d : ℝ)) * p := by dsimp [c]; ring
-            have htr_eq : tr r = beta - omega * ((r : ℝ) / (d : ℝ)) := by dsimp [tr]; ring
-            rw [hrc, htr_eq]
-            exact le_csSup (herr_bdd p hp0).1 ⟨(r : ℝ) / (d : ℝ), hy_mem, rfl⟩
-          exact le_trans (csInf_le hS_d_bdd ⟨c, hc0, hcd, rfl⟩) herr_le
-        · have herr_le : err_d delta ≤ err_inf p := by
-            have hd_tr1 : err_d delta = tr 1 := by
-              dsimp [err_d]
-              apply le_antisymm
-              · refine Finset.sup'_le _ _ (fun r hr => ?_)
-                have hr1 : (1 : ℝ) ≤ (r : ℝ) := by exact_mod_cast (Finset.mem_Icc.mp hr).1
-                have hrd : (r : ℝ) ≤ (d : ℝ) := by exact_mod_cast (Finset.mem_Icc.mp hr).2
-                have hrd_pos : delta ≤ (r : ℝ) * delta := le_mul_of_one_le_left hdelta_pos.le hr1
-                have hA0r : parityA beta ((r : ℝ) * delta) = 0 := by
-                  unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_of_lt_of_le hJb_lt hrd_pos)),
-                    umt_ite_neg (not_lt.mpr hrd_pos)]
-                have htr_nn : 0 ≤ tr r := by dsimp [tr, omega]; nlinarith [(div_le_one hd_pos).mpr hrd]
-                have htr_le1 : tr r ≤ tr 1 := by
-                  dsimp [tr]; nlinarith [div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hr1 hω_pos.le) hd_pos.le]
-                rw [hA0r, zero_sub, abs_neg, abs_of_nonneg htr_nn]; exact htr_le1
-              · have h1 := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * delta) - tr r|)
-                  (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩)
-                have hA01 : parityA beta ((1 : ℝ) * delta) = 0 := by
-                  rw [one_mul]; exact hAd
-                have htr1_nn : 0 ≤ tr 1 := by
-                  dsimp [tr, omega]
-                  have h1d : (1 : ℝ) / (d : ℝ) ≤ 1 := (div_le_one hd_pos).mpr (by exact_mod_cast (by omega : 1 ≤ d))
-                  nlinarith
-                rw [Nat.cast_one, hA01, zero_sub, abs_neg, abs_of_nonneg htr1_nn] at h1
-                exact h1
-            have hy_mem : (1 : ℝ) / (d : ℝ) ∈ Set.Icc (0 : ℝ) 1 :=
-              ⟨one_div_nonneg.mpr hd_pos.le, (div_le_one hd_pos).mpr (by exact_mod_cast (by omega : 1 ≤ d))⟩
-            have hyp_gt : delta < ((1 : ℝ) / (d : ℝ)) * p := by
-              rw [div_mul_eq_mul_div, lt_div_iff₀' hd_pos]; linarith
-            have hAy0 : parityA beta (((1 : ℝ) / (d : ℝ)) * p) = 0 := by
-              unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_trans hJb_lt hyp_gt)), umt_ite_neg (not_lt.mpr hyp_gt.le)]
-            have h1 := le_csSup (herr_bdd p hp0).1 ⟨(1 : ℝ) / (d : ℝ), hy_mem, rfl⟩
-            have htr1_eq : beta - omega * ((1 : ℝ) / (d : ℝ)) = tr 1 := by dsimp [tr]; ring
-            have htr1_nn : 0 ≤ tr 1 := by
-              dsimp [tr, omega]
-              have h1d : (1 : ℝ) / (d : ℝ) ≤ 1 := (div_le_one hd_pos).mpr (by exact_mod_cast (by omega : 1 ≤ d))
-              nlinarith
-            rw [hAy0, htr1_eq, zero_sub, abs_neg, abs_of_nonneg htr1_nn] at h1
-            linarith
-          exact le_trans (csInf_le hS_d_bdd ⟨delta, hdelta_pos, le_rfl, rfl⟩) herr_le
-      dsimp [R_d, R_inf]; linarith
-    have hRinf_le_Rd : R_inf ≤ R_d + omega / (2 * (d : ℝ)) := by
-      have hrg6 := (rg6_parity_panel_uniform_tariff hd ht0 htb hb1).2.1
-      rcases hrg6 with ⟨_hR6_pos, c_star, hc_star_pos, hc_star_d, hR6_eq⟩
-      set p := (d : ℝ) * c_star
-      have hp0 : 0 < p := mul_pos hd_pos hc_star_pos
-      have herr_inf_le : err_inf p ≤ err_d c_star + omega / (d : ℝ) := by
-        refine csSup_le (herr_bdd p hp0).2 (fun v ⟨y, hy, hv⟩ => ?_)
-        rw [hv, abs_sub_le_iff]
-        set r_lo := Nat.floor ((d : ℝ) * y)
-        set r_hi := Nat.ceil ((d : ℝ) * y)
-        have hdy_nn : 0 ≤ (d : ℝ) * y := mul_nonneg hd_pos.le hy.1
-        have hdy_le : (d : ℝ) * y ≤ (d : ℝ) := mul_le_of_le_one_right hd_pos.le hy.2
-        have hr_lo_le : (r_lo : ℝ) ≤ (d : ℝ) * y := Nat.floor_le hdy_nn
-        have hdy_lt_rlo : (d : ℝ) * y < (r_lo : ℝ) + 1 := Nat.lt_floor_add_one _
-        have hr_hi_ge : (d : ℝ) * y ≤ (r_hi : ℝ) := Nat.le_ceil _
-        have hr_hi_lt : (r_hi : ℝ) < (d : ℝ) * y + 1 := Nat.ceil_lt_add_one hdy_nn
-        have hr_lo_d : r_lo ≤ d := Nat.floor_le_of_le (by exact_mod_cast hdy_le)
-        have hr_hi_d : r_hi ≤ d := Nat.ceil_le.mpr (by exact_mod_cast hdy_le)
-        refine ⟨?_, ?_⟩
-        · by_cases hr0 : r_lo = 0
-          · have hdy_lt1 : (d : ℝ) * y < 1 := by simpa [hr0] using hdy_lt_rlo
-            have hy_le1d : omega * y ≤ omega / (d : ℝ) := by
+            apply le_antisymm
+            · refine Finset.sup'_le _ _ (fun r hr => ?_)
+              have hr1 : (1 : ℝ) ≤ (r : ℝ) := by exact_mod_cast (Finset.mem_Icc.mp hr).1
+              have hrd : (r : ℝ) ≤ (d : ℝ) := by exact_mod_cast (Finset.mem_Icc.mp hr).2
+              have hrd_pos : delta ≤ (r : ℝ) * delta := le_mul_of_one_le_left hdelta_pos.le hr1
+              have hA0r : parityA beta ((r : ℝ) * delta) = 0 := by
+                unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_of_lt_of_le hJb_lt hrd_pos)),
+                  umt_ite_neg (not_lt.mpr hrd_pos)]
+              have htr_nn : 0 ≤ tr r := by dsimp [tr, omega]; nlinarith [(div_le_one hd_pos).mpr hrd]
+              have htr_le1 : tr r ≤ tr 1 := by
+                dsimp [tr]; nlinarith [div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hr1 hω_pos.le) hd_pos.le]
+              rw [hA0r, zero_sub, abs_neg, abs_of_nonneg htr_nn]; exact htr_le1
+            · have h1 := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * delta) - tr r|)
+                (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩)
+              have hA01 : parityA beta ((1 : ℝ) * delta) = 0 := by
+                rw [one_mul]; exact hAd
+              have htr1_nn : 0 ≤ tr 1 := by
+                dsimp [tr, omega]
+                have h1d : (1 : ℝ) / (d : ℝ) ≤ 1 := (div_le_one hd_pos).mpr (by exact_mod_cast (by omega : 1 ≤ d))
+                nlinarith
+              rw [Nat.cast_one, hA01, zero_sub, abs_neg, abs_of_nonneg htr1_nn] at h1
+              exact h1
+          have hy_mem : (1 : ℝ) / (d : ℝ) ∈ Set.Icc (0 : ℝ) 1 :=
+            ⟨one_div_nonneg.mpr hd_pos.le, (div_le_one hd_pos).mpr (by exact_mod_cast (by omega : 1 ≤ d))⟩
+          have hyp_gt : delta < ((1 : ℝ) / (d : ℝ)) * p := by
+            rw [div_mul_eq_mul_div, lt_div_iff₀' hd_pos]; linarith
+          have hAy0 : parityA beta (((1 : ℝ) / (d : ℝ)) * p) = 0 := by
+            unfold parityA; rw [umt_ite_neg (not_le.mpr (lt_trans hJb_lt hyp_gt)), umt_ite_neg (not_lt.mpr hyp_gt.le)]
+          have h1 := le_csSup (herr_bdd p hp0).1 ⟨(1 : ℝ) / (d : ℝ), hy_mem, rfl⟩
+          have htr1_eq : beta - omega * ((1 : ℝ) / (d : ℝ)) = tr 1 := by dsimp [tr]; ring
+          have htr1_nn : 0 ≤ tr 1 := by
+            dsimp [tr, omega]
+            have h1d : (1 : ℝ) / (d : ℝ) ≤ 1 := (div_le_one hd_pos).mpr (by exact_mod_cast (by omega : 1 ≤ d))
+            nlinarith
+          rw [hAy0, htr1_eq, zero_sub, abs_neg, abs_of_nonneg htr1_nn] at h1
+          linarith
+        exact le_trans (csInf_le hS_d_bdd ⟨delta, hdelta_pos, le_rfl, rfl⟩) herr_le
+    dsimp [R_d, R_inf]; linarith
+  have hRinf_le_Rd : R_inf ≤ R_d + omega / (2 * (d : ℝ)) := by
+    have hrg6 := (rg6_parity_panel_uniform_tariff hd ht0 htb hb1).2.1
+    rcases hrg6 with ⟨_hR6_pos, c_star, hc_star_pos, hc_star_d, hR6_eq⟩
+    set p := (d : ℝ) * c_star
+    have hp0 : 0 < p := mul_pos hd_pos hc_star_pos
+    have herr_inf_le : err_inf p ≤ err_d c_star + omega / (d : ℝ) := by
+      refine csSup_le (herr_bdd p hp0).2 (fun v ⟨y, hy, hv⟩ => ?_)
+      rw [hv, abs_sub_le_iff]
+      set r_lo := Nat.floor ((d : ℝ) * y)
+      set r_hi := Nat.ceil ((d : ℝ) * y)
+      have hdy_nn : 0 ≤ (d : ℝ) * y := mul_nonneg hd_pos.le hy.1
+      have hdy_le : (d : ℝ) * y ≤ (d : ℝ) := mul_le_of_le_one_right hd_pos.le hy.2
+      have hr_lo_le : (r_lo : ℝ) ≤ (d : ℝ) * y := Nat.floor_le hdy_nn
+      have hdy_lt_rlo : (d : ℝ) * y < (r_lo : ℝ) + 1 := Nat.lt_floor_add_one _
+      have hr_hi_ge : (d : ℝ) * y ≤ (r_hi : ℝ) := Nat.le_ceil _
+      have hr_hi_lt : (r_hi : ℝ) < (d : ℝ) * y + 1 := Nat.ceil_lt_add_one hdy_nn
+      have hr_lo_d : r_lo ≤ d := Nat.floor_le_of_le (by exact_mod_cast hdy_le)
+      have hr_hi_d : r_hi ≤ d := Nat.ceil_le.mpr (by exact_mod_cast hdy_le)
+      refine ⟨?_, ?_⟩
+      · by_cases hr0 : r_lo = 0
+        · have hdy_lt1 : (d : ℝ) * y < 1 := by simpa [hr0] using hdy_lt_rlo
+          have hy_le1d : omega * y ≤ omega / (d : ℝ) := by
+            rw [le_div_iff₀ hd_pos]; nlinarith
+          have hA_le_b : parityA beta (y * p) ≤ beta := (hA_range0 _ (mul_nonneg hy.1 hp0.le)).2
+          have herr_nn : 0 ≤ err_d c_star := by
+            dsimp [err_d]; exact le_trans (abs_nonneg _)
+              (Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c_star) - tr r|)
+                (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩))
+          linarith
+        · have hr1 : 1 ≤ r_lo := Nat.pos_of_ne_zero hr0
+          have hlo_mem : r_lo ∈ Finset.Icc 1 d := Finset.mem_Icc.mpr ⟨hr1, hr_lo_d⟩
+          have hA_le : parityA beta (y * p) ≤ parityA beta ((r_lo : ℝ) * c_star) :=
+            hA_anti (mul_nonneg (Nat.cast_nonneg r_lo) hc_star_pos.le) (mul_nonneg hy.1 hp0.le)
+              (by have : (r_lo : ℝ) * c_star ≤ ((d : ℝ) * y) * c_star :=
+                    mul_le_mul_of_nonneg_right hr_lo_le hc_star_pos.le
+                  dsimp [p]; linarith)
+          have hsup := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c_star) - tr r|) hlo_mem
+          have hAr_le : parityA beta ((r_lo : ℝ) * c_star) ≤ tr r_lo + err_d c_star :=
+            by linarith [(abs_sub_le_iff.mp hsup).1]
+          have htr_diff : tr r_lo - (beta - omega * y) ≤ omega / (d : ℝ) := by
+            dsimp [tr]
+            have : omega * (y - (r_lo : ℝ) / (d : ℝ)) ≤ omega / (d : ℝ) := by
               rw [le_div_iff₀ hd_pos]; nlinarith
-            have hA_le_b : parityA beta (y * p) ≤ beta := (hA_range0 _ (mul_nonneg hy.1 hp0.le)).2
-            have herr_nn : 0 ≤ err_d c_star := by
-              dsimp [err_d]; exact le_trans (abs_nonneg _)
-                (Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c_star) - tr r|)
-                  (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩))
             linarith
-          · have hr1 : 1 ≤ r_lo := Nat.pos_of_ne_zero hr0
-            have hlo_mem : r_lo ∈ Finset.Icc 1 d := Finset.mem_Icc.mpr ⟨hr1, hr_lo_d⟩
-            have hA_le : parityA beta (y * p) ≤ parityA beta ((r_lo : ℝ) * c_star) :=
-              hA_anti (mul_nonneg (Nat.cast_nonneg r_lo) hc_star_pos.le) (mul_nonneg hy.1 hp0.le)
-                (by have : (r_lo : ℝ) * c_star ≤ ((d : ℝ) * y) * c_star :=
-                      mul_le_mul_of_nonneg_right hr_lo_le hc_star_pos.le
-                    dsimp [p]; linarith)
-            have hsup := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c_star) - tr r|) hlo_mem
-            have hAr_le : parityA beta ((r_lo : ℝ) * c_star) ≤ tr r_lo + err_d c_star :=
-              by linarith [(abs_sub_le_iff.mp hsup).1]
-            have htr_diff : tr r_lo - (beta - omega * y) ≤ omega / (d : ℝ) := by
-              dsimp [tr]
-              have : omega * (y - (r_lo : ℝ) / (d : ℝ)) ≤ omega / (d : ℝ) := by
-                rw [le_div_iff₀ hd_pos]; nlinarith
-              linarith
+          linarith
+      · by_cases hy0 : y = 0
+        · rw [hy0, zero_mul, mul_zero, sub_zero, hA0, sub_self]
+          have herr_nn : 0 ≤ err_d c_star := by
+            dsimp [err_d]; exact le_trans (abs_nonneg _)
+              (Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c_star) - tr r|)
+                (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩))
+          linarith [div_pos hω_pos hd_pos]
+        · have hy_pos : 0 < y := lt_of_le_of_ne hy.1 (Ne.symm hy0)
+          have hr1 : 1 ≤ r_hi := Nat.ceil_pos.mpr (mul_pos hd_pos hy_pos)
+          have hhi_mem : r_hi ∈ Finset.Icc 1 d := Finset.mem_Icc.mpr ⟨hr1, hr_hi_d⟩
+          have hA_ge : parityA beta ((r_hi : ℝ) * c_star) ≤ parityA beta (y * p) :=
+            hA_anti (mul_nonneg hy.1 hp0.le) (mul_nonneg (Nat.cast_nonneg r_hi) hc_star_pos.le)
+              (by have : ((d : ℝ) * y) * c_star ≤ (r_hi : ℝ) * c_star :=
+                    mul_le_mul_of_nonneg_right hr_hi_ge hc_star_pos.le
+                  dsimp [p]; linarith)
+          have hsup := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c_star) - tr r|) hhi_mem
+          have hAr_ge : tr r_hi - err_d c_star ≤ parityA beta ((r_hi : ℝ) * c_star) :=
+            by linarith [(abs_sub_le_iff.mp hsup).2]
+          have htr_diff : (beta - omega * y) - tr r_hi ≤ omega / (d : ℝ) := by
+            dsimp [tr]
+            have : omega * ((r_hi : ℝ) / (d : ℝ) - y) ≤ omega / (d : ℝ) := by
+              rw [le_div_iff₀ hd_pos]; nlinarith
             linarith
-        · by_cases hy0 : y = 0
-          · rw [hy0, zero_mul, mul_zero, sub_zero, hA0, sub_self]
-            have herr_nn : 0 ≤ err_d c_star := by
-              dsimp [err_d]; exact le_trans (abs_nonneg _)
-                (Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c_star) - tr r|)
-                  (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩))
-            linarith [div_pos hω_pos hd_pos]
-          · have hy_pos : 0 < y := lt_of_le_of_ne hy.1 (Ne.symm hy0)
-            have hr1 : 1 ≤ r_hi := Nat.ceil_pos.mpr (mul_pos hd_pos hy_pos)
-            have hhi_mem : r_hi ∈ Finset.Icc 1 d := Finset.mem_Icc.mpr ⟨hr1, hr_hi_d⟩
-            have hA_ge : parityA beta ((r_hi : ℝ) * c_star) ≤ parityA beta (y * p) :=
-              hA_anti (mul_nonneg hy.1 hp0.le) (mul_nonneg (Nat.cast_nonneg r_hi) hc_star_pos.le)
-                (by have : ((d : ℝ) * y) * c_star ≤ (r_hi : ℝ) * c_star :=
-                      mul_le_mul_of_nonneg_right hr_hi_ge hc_star_pos.le
-                    dsimp [p]; linarith)
-            have hsup := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c_star) - tr r|) hhi_mem
-            have hAr_ge : tr r_hi - err_d c_star ≤ parityA beta ((r_hi : ℝ) * c_star) :=
-              by linarith [(abs_sub_le_iff.mp hsup).2]
-            have htr_diff : (beta - omega * y) - tr r_hi ≤ omega / (d : ℝ) := by
-              dsimp [tr]
-              have : omega * ((r_hi : ℝ) / (d : ℝ) - y) ≤ omega / (d : ℝ) := by
-                rw [le_div_iff₀ hd_pos]; nlinarith
-              linarith
-            linarith
-      have hinf_le : sInf { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } ≤ err_inf p :=
-        csInf_le hS_inf_bdd ⟨p, hp0, rfl⟩
-      have hR_eq_c : R_d = (1 / 2 : ℝ) * err_d c_star := hR6_eq.symm
-      dsimp [R_inf]
-      linarith
-    exact ⟨by linarith only [hRd_le_Rinf], by linarith only [hRinf_le_Rd]⟩
+          linarith
+    have hinf_le : sInf { v : ℝ | ∃ p : ℝ, 0 < p ∧ v = err_inf p } ≤ err_inf p :=
+      csInf_le hS_inf_bdd ⟨p, hp0, rfl⟩
+    have hR_eq_c : R_d = (1 / 2 : ℝ) * err_d c_star := hR6_eq.symm
+    dsimp [R_inf]
+    linarith
+  exact ⟨by linarith only [hRd_le_Rinf], by linarith only [hRinf_le_Rd]⟩
 
 private lemma rg7_part2_aux :
     (let beta : ℝ := 3 / 5
@@ -14995,410 +14993,410 @@ private lemma rg7_part2_aux :
      0.1927 < delta ∧ delta < 0.1928 ∧
      R_2 = 1 / 20) := by
   intro beta t omega delta err_inf R_inf tr2 err_2 R_2
-    have ht0 : (0 : ℝ) < t := by dsimp [t]; norm_num
-    have htb : t < beta := by dsimp [t, beta]; norm_num
-    have hb1 : beta < 1 := by dsimp [beta]; norm_num
-    have hb0 : 0 < beta := lt_trans ht0 htb
-    have hω_pos : 0 < omega := sub_pos.mpr htb
-    have hpJ := parityJ_props hb0 hb1
-    have hpA := parityA_props hb0 hb1
-    rcases hpJ with ⟨hcJ, hdJ, hantiJ, _hconcJ, hJ0, hJb_pos, hJb_lt⟩
-    rcases hpA with ⟨hA_at_J, _hA_range, hA_anti, _hA_cont, _hA_conc, _h_le_m, _h_m_le⟩
-    -- Certified `Real.log` enclosures using split bases
-    have hln2_lo : (2 * ratLogGeOneLo (4 / 3) 8 + ratLogGeOneLo (9 / 8) 6 : ℝ) ≤ Real.log 2 := by
-      have h1 := (ratLogGeOne_spec (q := 4 / 3) (by norm_num) 8).1
-      have h2 := (ratLogGeOne_spec (q := 9 / 8) (by norm_num) 6).1
-      have hid : Real.log (2 : ℝ) = 2 * Real.log (4 / 3 : ℝ) + Real.log (9 / 8 : ℝ) := by
-        have h2eq : (2 : ℝ) = (4 / 3 : ℝ) ^ 2 * (9 / 8 : ℝ) := by norm_num
-        conv_lhs => rw [h2eq]
-        rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]; push_cast; ring
-      push_cast; rw [hid]; push_cast at h1 h2; linarith
-    have hln2_hi : Real.log 2 ≤ (2 * ratLogGeOneHi (4 / 3) 8 + ratLogGeOneHi (9 / 8) 6 : ℝ) := by
-      have h1 := (ratLogGeOne_spec (q := 4 / 3) (by norm_num) 8).2
-      have h2 := (ratLogGeOne_spec (q := 9 / 8) (by norm_num) 6).2
-      have hid : Real.log (2 : ℝ) = 2 * Real.log (4 / 3 : ℝ) + Real.log (9 / 8 : ℝ) := by
-        have h2eq : (2 : ℝ) = (4 / 3 : ℝ) ^ 2 * (9 / 8 : ℝ) := by norm_num
-        conv_lhs => rw [h2eq]
-        rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]; push_cast; ring
-      push_cast; rw [hid]; push_cast at h1 h2; linarith
-    have hphi_beta_eq : phiCap (3 / 5 : ℝ) =
-        (4 / 5 : ℝ) * Real.log (8 / 5) - (1 / 5 : ℝ) * (Real.log 2 + Real.log (5 / 4)) := by
-      unfold phiCap binEnt
-      have h1 : (1 + (3 / 5 : ℝ)) / 2 = 4 / 5 := by norm_num
-      have h2 : (1 : ℝ) - 4 / 5 = 1 / 5 := by norm_num
-      have h45 : Real.log (4 / 5 : ℝ) = Real.log (8 / 5) - Real.log 2 := by
-        rw [show (4 / 5 : ℝ) = (8 / 5) / 2 by norm_num, Real.log_div (by norm_num) (by norm_num)]
-      have h15 : Real.log (1 / 5 : ℝ) = -(Real.log 2 + Real.log (5 / 4)) - Real.log 2 := by
-        rw [show (1 / 5 : ℝ) = (2 * 2 * (5 / 4 : ℝ))⁻¹ by norm_num,
-          Real.log_inv, Real.log_mul (by norm_num) (by norm_num), Real.log_mul (by norm_num) (by norm_num)]
-        ring
-      rw [h1, h2, h45, h15]; ring
-    have hphi_beta2_eq : phiCap (9 / 25 : ℝ) =
-        (17 / 25 : ℝ) * Real.log (34 / 25) - (8 / 25 : ℝ) * Real.log (25 / 16) := by
-      unfold phiCap binEnt
-      have h1 : (1 + (9 / 25 : ℝ)) / 2 = 17 / 25 := by norm_num
-      have h2 : (1 : ℝ) - 17 / 25 = 8 / 25 := by norm_num
-      have h17 : Real.log (17 / 25 : ℝ) = Real.log (34 / 25) - Real.log 2 := by
-        rw [show (17 / 25 : ℝ) = (34 / 25) / 2 by norm_num, Real.log_div (by norm_num) (by norm_num)]
-      have h8 : Real.log (8 / 25 : ℝ) = -Real.log (25 / 16) - Real.log 2 := by
-        rw [show (8 / 25 : ℝ) = (25 / 16 : ℝ)⁻¹ / 2 by norm_num,
-          Real.log_div (by positivity) (by norm_num), Real.log_inv]
-      rw [h1, h2, h17, h8]; ring
-    have hsplit_log : ∀ {q q0 : ℚ} (_hq : 0 < q) (_hq0 : 0 < q0) (N0 N1 : ℕ),
-        (ratLogLo q0 N0 + ratLogLo (q / q0) N1 : ℝ) ≤ Real.log (q : ℝ) ∧
-        Real.log (q : ℝ) ≤ (ratLogHi q0 N0 + ratLogHi (q / q0) N1 : ℝ) := by
-      intro q q0 hq hq0 N0 N1
-      have h1 := ratLog_spec hq0 N0
-      have h2 := ratLog_spec (div_pos hq hq0) N1
-      have hid : Real.log (q : ℝ) = Real.log (q0 : ℝ) + Real.log ((q / q0 : ℚ) : ℝ) := by
-        push_cast
-        have hq0_pos : (0 : ℝ) < (q0 : ℝ) := by exact_mod_cast hq0
-        have hq_pos : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq
-        rw [← Real.log_mul hq0_pos.ne' (div_pos hq_pos hq0_pos).ne']
-        congr 1; field_simp [hq0_pos.ne']
-      rw [hid]; push_cast at h1 h2 ⊢
-      exact ⟨by linarith only [h1.1, h2.1], by linarith only [h1.2, h2.2]⟩
-    have h85 := ratLogGeOne_spec (q := 8 / 5) (by norm_num) 12
-    have h54 := ratLogGeOne_spec (q := 5 / 4) (by norm_num) 8
-    have h34 := ratLogGeOne_spec (q := 34 / 25) (by norm_num) 10
-    have h25 := ratLogGeOne_spec (q := 25 / 16) (by norm_num) 11
-    set m_lo_q : ℚ := 259898638025 / 10 ^ 12
-    set m_hi_q : ℚ := 2598986380258 / 10 ^ 13
-    have hm_lo_eq := hsplit_log (q := 1 + (3 / 5) * m_lo_q) (q0 := 29 / 25) (by norm_num) (by norm_num) 10 2
-    have hm_lo_m_eq := hsplit_log (q := 1 - (3 / 5) * m_lo_q) (q0 := 21 / 25) (by norm_num) (by norm_num) 10 2
-    have hm_hi_eq := hsplit_log (q := 1 + (3 / 5) * m_hi_q) (q0 := 29 / 25) (by norm_num) (by norm_num) 10 2
-    have hm_hi_m_eq := hsplit_log (q := 1 - (3 / 5) * m_hi_q) (q0 := 21 / 25) (by norm_num) (by norm_num) 10 2
-    have hrat_cert :
-        (let ln2_lo := 2 * ratLogGeOneLo (4 / 3) 8 + ratLogGeOneLo (9 / 8) 6
-         let ln2_hi := 2 * ratLogGeOneHi (4 / 3) 8 + ratLogGeOneHi (9 / 8) 6
-         let phb_lo := (4 / 5) * ratLogGeOneLo (8 / 5) 12 - (1 / 5) * (ln2_hi + ratLogGeOneHi (5 / 4) 8)
-         let phb_hi := (4 / 5) * ratLogGeOneHi (8 / 5) 12 - (1 / 5) * (ln2_lo + ratLogGeOneLo (5 / 4) 8)
-         let phb2_lo := (17 / 25) * ratLogGeOneLo (34 / 25) 10 - (8 / 25) * ratLogGeOneHi (25 / 16) 11
-         let phb2_hi := (17 / 25) * ratLogGeOneHi (34 / 25) 10 - (8 / 25) * ratLogGeOneLo (25 / 16) 11
-         let Jb_lo := phb_lo - phb2_hi
-         let Jb_hi := phb_hi - phb2_lo
-         let pml_lo := ((1 + (3 / 5) * m_lo_q) / 2) * (ratLogLo (29 / 25) 10 + ratLogLo ((1 + (3 / 5) * m_lo_q) / (29 / 25)) 2) +
-           ((1 - (3 / 5) * m_lo_q) / 2) * (ratLogLo (21 / 25) 10 + ratLogLo ((1 - (3 / 5) * m_lo_q) / (21 / 25)) 2)
-         let pml_hi := ((1 + (3 / 5) * m_lo_q) / 2) * (ratLogHi (29 / 25) 10 + ratLogHi ((1 + (3 / 5) * m_lo_q) / (29 / 25)) 2) +
-           ((1 - (3 / 5) * m_lo_q) / 2) * (ratLogHi (21 / 25) 10 + ratLogHi ((1 - (3 / 5) * m_lo_q) / (21 / 25)) 2)
-         let pmh_lo := ((1 + (3 / 5) * m_hi_q) / 2) * (ratLogLo (29 / 25) 10 + ratLogLo ((1 + (3 / 5) * m_hi_q) / (29 / 25)) 2) +
-           ((1 - (3 / 5) * m_hi_q) / 2) * (ratLogLo (21 / 25) 10 + ratLogLo ((1 - (3 / 5) * m_hi_q) / (21 / 25)) 2)
-         let pmh_hi := ((1 + (3 / 5) * m_hi_q) / 2) * (ratLogHi (29 / 25) 10 + ratLogHi ((1 + (3 / 5) * m_hi_q) / (29 / 25)) 2) +
-           ((1 - (3 / 5) * m_hi_q) / 2) * (ratLogHi (21 / 25) 10 + ratLogHi ((1 - (3 / 5) * m_hi_q) / (21 / 25)) 2)
-         let Jml_lo := phb_lo - pml_hi
-         let Jml_hi := phb_hi - pml_lo
-         let Jmh_lo := phb_lo - pmh_hi
-         let Jmh_hi := phb_hi - pmh_lo
-         (2 / 5 - m_lo_q) * Jml_lo > (1 / 5) * Jb_hi ∧
-         (2 / 5 - m_hi_q) * Jmh_hi < (1 / 5) * Jb_lo ∧
-         180536480519 / 10 ^ 12 < Jmh_lo ∧ Jml_hi < 180536480520 / 10 ^ 12 ∧
-         70050680987 / 10 ^ 12 < (2 / 5 - m_hi_q) / 2 ∧ (2 / 5 - m_lo_q) / 2 < 70050680988 / 10 ^ 12 ∧
-         1264 / 10000 < Jb_lo ∧ Jb_hi < 1265 / 10000 ∧
-         1927 / 10000 < phb_lo ∧ phb_hi < 1928 / 10000) := by
-      dsimp only [m_lo_q, m_hi_q]
-      exact rg7CertQR_sound
-    have hdelta_b : (0.1927 : ℝ) < delta ∧ delta < 0.1928 := by
-      have h1 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.2.2.2.2.2.1
-      have h2 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.2.2.2.2.2.2
-      push_cast at h1 h2 h85 h54 hln2_lo hln2_hi
-      dsimp [delta, beta]; rw [hphi_beta_eq]
-      exact ⟨by linarith only [h1, h85.1, h54.2, hln2_hi], by linarith only [h2, h85.2, h54.1, hln2_lo]⟩
-    have hJb_b : (0.1264 : ℝ) < parityJ beta beta ∧ parityJ beta beta < 0.1265 := by
-      have hJb1 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.2.2.2.1
-      have hJb2 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.2.2.2.2.1
-      push_cast at hJb1 hJb2 h85 h54 h34 h25 hln2_lo hln2_hi
-      dsimp [parityJ, beta]; rw [show (3 / 5 : ℝ) * (3 / 5) = 9 / 25 by norm_num, hphi_beta_eq, hphi_beta2_eq]
-      exact ⟨by linarith only [hJb1, h85.1, h54.2, h34.2, h25.1, hln2_hi],
-        by linarith only [hJb2, h85.2, h54.1, h34.1, h25.2, hln2_lo]⟩
-    have h_solve_eq : ∃ p_star : ℝ, parityJ beta t < p_star ∧
-        (t - parityA beta p_star) * p_star = omega * parityJ beta beta ∧
-        0.180536480519 < p_star ∧ p_star < 0.180536480520 ∧
-        0.070050680987 < R_inf ∧ R_inf < 0.070050680988 := by
-      set m_lo : ℝ := (m_lo_q : ℝ)
-      set m_hi : ℝ := (m_hi_q : ℝ)
-      have hm_lo_0 : 0 < m_lo := by dsimp [m_lo, m_lo_q]; norm_num
-      have hm_lo_hi : m_lo ≤ m_hi := by dsimp [m_lo, m_hi, m_lo_q, m_hi_q]; norm_num
-      have hm_hi_t : m_hi < t := by dsimp [m_hi, m_hi_q, t]; norm_num
-      have hm_hi_b : m_hi ≤ beta := le_trans hm_hi_t.le htb.le
-      have hphi_at_q : ∀ {q : ℚ} (_hq0 : 0 < q) (_hq1 : q < 3 / 5)
-          {l1 u1 l2 u2 : ℝ},
-          l1 ≤ Real.log (1 + (3 / 5 : ℝ) * (q : ℝ)) →
-          Real.log (1 + (3 / 5 : ℝ) * (q : ℝ)) ≤ u1 →
-          l2 ≤ Real.log (1 - (3 / 5 : ℝ) * (q : ℝ)) →
-          Real.log (1 - (3 / 5 : ℝ) * (q : ℝ)) ≤ u2 →
-          ((1 + (3 / 5 : ℝ) * (q : ℝ)) / 2) * l1 + ((1 - (3 / 5 : ℝ) * (q : ℝ)) / 2) * l2 ≤
-            phiCap ((3 / 5 : ℝ) * (q : ℝ)) ∧
-          phiCap ((3 / 5 : ℝ) * (q : ℝ)) ≤
-            ((1 + (3 / 5 : ℝ) * (q : ℝ)) / 2) * u1 + ((1 - (3 / 5 : ℝ) * (q : ℝ)) / 2) * u2 := by
-        intro q hq0 hq1 l1 u1 l2 u2 hl1 hu1 hl2 hu2
-        have hq0r : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq0
-        have hq1r : (q : ℝ) < ((3 / 5 : ℚ) : ℝ) := Rat.cast_lt.mpr hq1
-        push_cast at hq1r
-        have hc1 : 0 ≤ (1 + (3 / 5 : ℝ) * (q : ℝ)) / 2 := by linarith only [hq0r]
-        have hc2 : 0 ≤ (1 - (3 / 5 : ℝ) * (q : ℝ)) / 2 := by linarith only [hq1r]
-        unfold phiCap
-        constructor <;> nlinarith only [hc1, hc2, hl1, hu1, hl2, hu2]
-      have hm_lo_eq' : ((1 + (3 / 5 : ℝ) * m_lo) / 2) * Real.log (1 + (3 / 5 : ℝ) * m_lo) =
-          ((1 + (3 / 5 : ℝ) * m_lo) / 2) * Real.log (1 + (3 / 5 : ℝ) * m_lo) := rfl
-      clear hm_lo_eq'
-      have hphi_ml := hphi_at_q (q := m_lo_q) (by dsimp [m_lo_q]; norm_num) (by dsimp [m_lo_q]; norm_num)
-        (by simpa [m_lo] using hm_lo_eq.1) (by simpa [m_lo] using hm_lo_eq.2)
-        (by simpa [m_lo] using hm_lo_m_eq.1) (by simpa [m_lo] using hm_lo_m_eq.2)
-      have hphi_mh := hphi_at_q (q := m_hi_q) (by dsimp [m_hi_q]; norm_num) (by dsimp [m_hi_q]; norm_num)
-        (by simpa [m_hi] using hm_hi_eq.1) (by simpa [m_hi] using hm_hi_eq.2)
-        (by simpa [m_hi] using hm_hi_m_eq.1) (by simpa [m_hi] using hm_hi_m_eq.2)
-      have hJml_lo_gt : (180536480519 / 10 ^ 12 : ℝ) < parityJ beta m_hi := by
-        have hc := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.1
-        dsimp [parityJ, beta, m_hi] at hphi_mh ⊢
-        rw [hphi_beta_eq] at ⊢
-        push_cast at h85 h54 hln2_lo hln2_hi hc hphi_mh
-        linarith only [h85.1, h54.2, hln2_hi, hc, hphi_mh.2]
-      have hJml_hi_lt : parityJ beta m_lo < (180536480520 / 10 ^ 12 : ℝ) := by
-        have hc := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.1
-        dsimp [parityJ, beta, m_lo] at hphi_ml ⊢
-        rw [hphi_beta_eq] at ⊢
-        push_cast at h85 h54 hln2_lo hln2_hi hc hphi_ml
-        linarith only [h85.2, h54.1, hln2_lo, hc, hphi_ml.1]
-      let G : ℝ → ℝ := fun m => (t - m) * parityJ beta m - omega * parityJ beta beta
-      have hG_lo : 0 < G m_lo := by
-        set Jml_lo_r : ℝ :=
-          ((4 / 5 : ℝ) * (ratLogGeOneLo (8 / 5) 12 : ℝ) -
-            (1 / 5 : ℝ) * ((2 * (ratLogGeOneHi (4 / 3) 8 : ℝ) + (ratLogGeOneHi (9 / 8) 6 : ℝ)) +
-              (ratLogGeOneHi (5 / 4) 8 : ℝ))) -
-          (((1 + (3 / 5 : ℝ) * (m_lo_q : ℝ)) / 2) *
-              ((ratLogHi (29 / 25) 10 : ℝ) + (ratLogHi ((1 + (3 / 5 : ℝ) * m_lo_q) / (29 / 25)) 2 : ℝ)) +
-            ((1 - (3 / 5 : ℝ) * (m_lo_q : ℝ)) / 2) *
-              ((ratLogHi (21 / 25) 10 : ℝ) + (ratLogHi ((1 - (3 / 5 : ℝ) * m_lo_q) / (21 / 25)) 2 : ℝ)))
-        set Jb_hi_r : ℝ :=
-          ((4 / 5 : ℝ) * (ratLogGeOneHi (8 / 5) 12 : ℝ) -
-            (1 / 5 : ℝ) * ((2 * (ratLogGeOneLo (4 / 3) 8 : ℝ) + (ratLogGeOneLo (9 / 8) 6 : ℝ)) +
-              (ratLogGeOneLo (5 / 4) 8 : ℝ))) -
-          ((17 / 25 : ℝ) * (ratLogGeOneLo (34 / 25) 10 : ℝ) - (8 / 25 : ℝ) * (ratLogGeOneHi (25 / 16) 11 : ℝ))
-        have hc : (1 / 5 : ℝ) * Jb_hi_r < (2 / 5 - (m_lo_q : ℝ)) * Jml_lo_r := by
-          have hc0 := Rat.cast_lt (K := ℝ).mpr hrat_cert.1
-          dsimp [Jml_lo_r, Jb_hi_r]; push_cast at hc0 ⊢; exact hc0
-        have hJml_ge : Jml_lo_r ≤ parityJ beta m_lo := by
-          dsimp [Jml_lo_r, parityJ, beta, m_lo]; rw [hphi_beta_eq]
-          push_cast at h85 h54 hln2_lo hln2_hi hphi_ml
-          linarith only [h85.1, h54.2, hln2_hi, hphi_ml.2]
-        have hJb_le : parityJ beta beta ≤ Jb_hi_r := by
-          dsimp [Jb_hi_r, parityJ, beta]; rw [show (3 / 5 : ℝ) * (3 / 5) = 9 / 25 by norm_num, hphi_beta_eq, hphi_beta2_eq]
-          push_cast at h85 h54 h34 h25 hln2_lo hln2_hi
-          linarith only [h85.2, h54.1, h34.1, h25.2, hln2_lo]
-        have htm_pos : 0 ≤ (2 / 5 : ℝ) - (m_lo_q : ℝ) := by dsimp [m_lo_q]; norm_num
-        have hmul1 : ((2 / 5 : ℝ) - (m_lo_q : ℝ)) * Jml_lo_r ≤ (t - m_lo) * parityJ beta m_lo := by
-          have h1 : t - m_lo = (2 / 5 : ℝ) - (m_lo_q : ℝ) := by dsimp [t, m_lo]; rfl
-          rw [h1]
-          exact mul_le_mul_of_nonneg_left hJml_ge htm_pos
-        have hom_eq : omega = 1 / 5 := by dsimp [omega, beta, t]; norm_num
-        have hJb_le' : omega * parityJ beta beta ≤ (1 / 5 : ℝ) * Jb_hi_r := by
-          rw [hom_eq]; linarith only [hJb_le]
-        dsimp [G]; linarith only [hc, hmul1, hJb_le']
-      have hG_hi : G m_hi < 0 := by
-        set Jmh_hi_r : ℝ :=
-          ((4 / 5 : ℝ) * (ratLogGeOneHi (8 / 5) 12 : ℝ) -
-            (1 / 5 : ℝ) * ((2 * (ratLogGeOneLo (4 / 3) 8 : ℝ) + (ratLogGeOneLo (9 / 8) 6 : ℝ)) +
-              (ratLogGeOneLo (5 / 4) 8 : ℝ))) -
-          (((1 + (3 / 5 : ℝ) * (m_hi_q : ℝ)) / 2) *
-              ((ratLogLo (29 / 25) 10 : ℝ) + (ratLogLo ((1 + (3 / 5 : ℝ) * m_hi_q) / (29 / 25)) 2 : ℝ)) +
-            ((1 - (3 / 5 : ℝ) * (m_hi_q : ℝ)) / 2) *
-              ((ratLogLo (21 / 25) 10 : ℝ) + (ratLogLo ((1 - (3 / 5 : ℝ) * m_hi_q) / (21 / 25)) 2 : ℝ)))
-        set Jb_lo_r : ℝ :=
-          ((4 / 5 : ℝ) * (ratLogGeOneLo (8 / 5) 12 : ℝ) -
-            (1 / 5 : ℝ) * ((2 * (ratLogGeOneHi (4 / 3) 8 : ℝ) + (ratLogGeOneHi (9 / 8) 6 : ℝ)) +
-              (ratLogGeOneHi (5 / 4) 8 : ℝ))) -
-          ((17 / 25 : ℝ) * (ratLogGeOneHi (34 / 25) 10 : ℝ) - (8 / 25 : ℝ) * (ratLogGeOneLo (25 / 16) 11 : ℝ))
-        have hc : (2 / 5 - (m_hi_q : ℝ)) * Jmh_hi_r < (1 / 5 : ℝ) * Jb_lo_r := by
-          have hc0 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.1
-          dsimp [Jmh_hi_r, Jb_lo_r]; push_cast at hc0 ⊢; exact hc0
-        have hJmh_le : parityJ beta m_hi ≤ Jmh_hi_r := by
-          dsimp [Jmh_hi_r, parityJ, beta, m_hi]; rw [hphi_beta_eq]
-          push_cast at h85 h54 hln2_lo hln2_hi hphi_mh
-          linarith only [h85.2, h54.1, hln2_lo, hphi_mh.1]
-        have hJb_ge : Jb_lo_r ≤ parityJ beta beta := by
-          dsimp [Jb_lo_r, parityJ, beta]; rw [show (3 / 5 : ℝ) * (3 / 5) = 9 / 25 by norm_num, hphi_beta_eq, hphi_beta2_eq]
-          push_cast at h85 h54 h34 h25 hln2_lo hln2_hi
-          linarith only [h85.1, h54.2, h34.2, h25.1, hln2_hi]
-        have htm_pos : 0 ≤ (2 / 5 : ℝ) - (m_hi_q : ℝ) := by dsimp [m_hi_q]; norm_num
-        have hmul1 : (t - m_hi) * parityJ beta m_hi ≤ ((2 / 5 : ℝ) - (m_hi_q : ℝ)) * Jmh_hi_r := by
-          have h1 : t - m_hi = (2 / 5 : ℝ) - (m_hi_q : ℝ) := by dsimp [t, m_hi]; rfl
-          rw [h1]
-          exact mul_le_mul_of_nonneg_left hJmh_le htm_pos
-        have hom_eq : omega = 1 / 5 := by dsimp [omega, beta, t]; norm_num
-        have hJb_ge' : (1 / 5 : ℝ) * Jb_lo_r ≤ omega * parityJ beta beta := by
-          rw [hom_eq]; linarith only [hJb_ge]
-        dsimp [G]; linarith only [hc, hmul1, hJb_ge']
-      have hG_cont : ContinuousOn G (Set.Icc m_lo m_hi) := by
-        refine (continuousOn_const.sub continuousOn_id).mul (hcJ.mono ?_) |>.sub continuousOn_const
-        intro x hx; exact ⟨le_trans hm_lo_0.le hx.1, le_trans hx.2 hm_hi_b⟩
-      obtain ⟨m_star, hm_mem, hm_eq0⟩ :=
-        intermediate_value_Icc' hm_lo_hi hG_cont ⟨hG_hi.le, hG_lo.le⟩
-      have hm_lt_t : m_star < t := lt_of_le_of_lt hm_mem.2 hm_hi_t
-      have hm_gt_0 : 0 < m_star := lt_of_lt_of_le hm_lo_0 hm_mem.1
-      let p_star := parityJ beta m_star
-      have hJt_lt_ps : parityJ beta t < p_star :=
-        hantiJ ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩ ⟨ht0.le, htb.le⟩ hm_lt_t
-      have hps_lt_d : p_star < delta := by
-        dsimp [delta]; rw [← hJ0]
-        exact hantiJ ⟨le_rfl, hb0.le⟩ ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩ hm_gt_0
-      have hps_lo : (0.180536480519 : ℝ) < p_star := by
-        have h1 : parityJ beta m_hi ≤ p_star :=
-          hantiJ.antitoneOn ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩
-            ⟨le_trans hm_lo_0.le hm_lo_hi, hm_hi_b⟩ hm_mem.2
-        linarith
-      have hps_hi : p_star < (0.180536480520 : ℝ) := by
-        have h1 : p_star ≤ parityJ beta m_lo :=
-          hantiJ.antitoneOn ⟨hm_lo_0.le, le_trans hm_lo_hi hm_hi_b⟩
-            ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩ hm_mem.1
-        linarith
-      have hA_ps : parityA beta p_star = m_star :=
-        hA_at_J m_star ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩
-      have heq_mul : (t - parityA beta p_star) * p_star = omega * parityJ beta beta := by
-        rw [hA_ps]; dsimp [G] at hm_eq0; linarith
-      have hp1 := rg7_part1_aux ht0 htb hb1
-      dsimp only at hp1
-      have hphiD_le : ∀ x ∈ Set.Icc (0 : ℝ) (9 / 25), phiCapDeriv x ≤ 9 / 16 := by
-        intro x hx
-        unfold phiCapDeriv
-        have h1px : 0 < 1 + x := by linarith [hx.1]
-        have h1mx : 0 < 1 - x := by linarith [hx.2]
-        have hlog := Real.log_le_sub_one_of_pos (div_pos h1px h1mx)
-        have hfrac : (1 + x) / (1 - x) - 1 ≤ 9 / 8 := by
-          rw [div_sub_one h1mx.ne', div_le_iff₀ h1mx]
-          linarith [hx.2]
-        linarith
-      let F_plus : ℝ → ℝ := fun p =>
-        sSup { v : ℝ | ∃ m ∈ Set.Icc t beta, v = m - beta + omega * parityJ beta m / p }
-      let F_minus : ℝ → ℝ := fun p =>
-        if p ≤ delta then t - parityA beta p else beta - omega * delta / p
-      have hps_pos : 0 < p_star := by linarith
-      have hmono_Fp : MonotoneOn (fun m => m - beta + omega * parityJ beta m / p_star) (Set.Icc t beta) := by
-        refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun m : ℝ => 1 + omega * (-beta * phiCapDeriv (beta * m)) / p_star) (convex_Icc t beta) ?_ ?_ ?_
-        · exact (continuousOn_id.sub continuousOn_const).add
-            ((continuousOn_const.mul (hcJ.mono (fun m hm => ⟨le_trans ht0.le hm.1, hm.2⟩))).div_const p_star)
-        · intro m hm
-          have hm_int : m ∈ Set.Ioo t beta := by simpa [interior_Icc] using hm
-          have hm_mem' : m ∈ Set.Icc (0 : ℝ) beta := ⟨le_trans ht0.le hm_int.1.le, hm_int.2.le⟩
-          have dJ := hdJ m hm_mem'
-          have hid_m : HasDerivAt (fun w : ℝ => w) 1 m := hasDerivAt_id' m
-          have df := (hid_m.sub_const beta).fun_add
-            ((dJ.const_mul omega).div_const p_star)
-          exact df.hasDerivWithinAt
-        · intro m hm
-          have hm_int : m ∈ Set.Ioo t beta := by simpa [interior_Icc] using hm
-          have hbm : beta * m ∈ Set.Icc (0 : ℝ) (9 / 25) := by
-            dsimp [beta]; exact ⟨by nlinarith [ht0.le, hm_int.1.le], by nlinarith [hm_int.2.le]⟩
-          have hD := hphiD_le (beta * m) hbm
-          have hnum : omega * beta * phiCapDeriv (beta * m) ≤ p_star := by
-            have hom : omega = 1 / 5 := by dsimp [omega, beta, t]; norm_num
-            have hbe : beta = 3 / 5 := rfl
-            rw [hom, hbe]
-            linarith
-          have hdiv : omega * (-beta * phiCapDeriv (beta * m)) / p_star =
-              -(omega * beta * phiCapDeriv (beta * m) / p_star) := by ring
-          rw [hdiv]
-          have hle1 : omega * beta * phiCapDeriv (beta * m) / p_star ≤ 1 :=
-            (div_le_one hps_pos).mpr hnum
+  have ht0 : (0 : ℝ) < t := by dsimp [t]; norm_num
+  have htb : t < beta := by dsimp [t, beta]; norm_num
+  have hb1 : beta < 1 := by dsimp [beta]; norm_num
+  have hb0 : 0 < beta := lt_trans ht0 htb
+  have hω_pos : 0 < omega := sub_pos.mpr htb
+  have hpJ := parityJ_props hb0 hb1
+  have hpA := parityA_props hb0 hb1
+  rcases hpJ with ⟨hcJ, hdJ, hantiJ, _hconcJ, hJ0, hJb_pos, hJb_lt⟩
+  rcases hpA with ⟨hA_at_J, _hA_range, hA_anti, _hA_cont, _hA_conc, _h_le_m, _h_m_le⟩
+  -- Certified `Real.log` enclosures using split bases
+  have hln2_lo : (2 * ratLogGeOneLo (4 / 3) 8 + ratLogGeOneLo (9 / 8) 6 : ℝ) ≤ Real.log 2 := by
+    have h1 := (ratLogGeOne_spec (q := 4 / 3) (by norm_num) 8).1
+    have h2 := (ratLogGeOne_spec (q := 9 / 8) (by norm_num) 6).1
+    have hid : Real.log (2 : ℝ) = 2 * Real.log (4 / 3 : ℝ) + Real.log (9 / 8 : ℝ) := by
+      have h2eq : (2 : ℝ) = (4 / 3 : ℝ) ^ 2 * (9 / 8 : ℝ) := by norm_num
+      conv_lhs => rw [h2eq]
+      rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]; push_cast; ring
+    push_cast; rw [hid]; push_cast at h1 h2; linarith
+  have hln2_hi : Real.log 2 ≤ (2 * ratLogGeOneHi (4 / 3) 8 + ratLogGeOneHi (9 / 8) 6 : ℝ) := by
+    have h1 := (ratLogGeOne_spec (q := 4 / 3) (by norm_num) 8).2
+    have h2 := (ratLogGeOne_spec (q := 9 / 8) (by norm_num) 6).2
+    have hid : Real.log (2 : ℝ) = 2 * Real.log (4 / 3 : ℝ) + Real.log (9 / 8 : ℝ) := by
+      have h2eq : (2 : ℝ) = (4 / 3 : ℝ) ^ 2 * (9 / 8 : ℝ) := by norm_num
+      conv_lhs => rw [h2eq]
+      rw [Real.log_mul (by positivity) (by positivity), Real.log_pow]; push_cast; ring
+    push_cast; rw [hid]; push_cast at h1 h2; linarith
+  have hphi_beta_eq : phiCap (3 / 5 : ℝ) =
+      (4 / 5 : ℝ) * Real.log (8 / 5) - (1 / 5 : ℝ) * (Real.log 2 + Real.log (5 / 4)) := by
+    unfold phiCap binEnt
+    have h1 : (1 + (3 / 5 : ℝ)) / 2 = 4 / 5 := by norm_num
+    have h2 : (1 : ℝ) - 4 / 5 = 1 / 5 := by norm_num
+    have h45 : Real.log (4 / 5 : ℝ) = Real.log (8 / 5) - Real.log 2 := by
+      rw [show (4 / 5 : ℝ) = (8 / 5) / 2 by norm_num, Real.log_div (by norm_num) (by norm_num)]
+    have h15 : Real.log (1 / 5 : ℝ) = -(Real.log 2 + Real.log (5 / 4)) - Real.log 2 := by
+      rw [show (1 / 5 : ℝ) = (2 * 2 * (5 / 4 : ℝ))⁻¹ by norm_num,
+        Real.log_inv, Real.log_mul (by norm_num) (by norm_num), Real.log_mul (by norm_num) (by norm_num)]
+      ring
+    rw [h1, h2, h45, h15]; ring
+  have hphi_beta2_eq : phiCap (9 / 25 : ℝ) =
+      (17 / 25 : ℝ) * Real.log (34 / 25) - (8 / 25 : ℝ) * Real.log (25 / 16) := by
+    unfold phiCap binEnt
+    have h1 : (1 + (9 / 25 : ℝ)) / 2 = 17 / 25 := by norm_num
+    have h2 : (1 : ℝ) - 17 / 25 = 8 / 25 := by norm_num
+    have h17 : Real.log (17 / 25 : ℝ) = Real.log (34 / 25) - Real.log 2 := by
+      rw [show (17 / 25 : ℝ) = (34 / 25) / 2 by norm_num, Real.log_div (by norm_num) (by norm_num)]
+    have h8 : Real.log (8 / 25 : ℝ) = -Real.log (25 / 16) - Real.log 2 := by
+      rw [show (8 / 25 : ℝ) = (25 / 16 : ℝ)⁻¹ / 2 by norm_num,
+        Real.log_div (by positivity) (by norm_num), Real.log_inv]
+    rw [h1, h2, h17, h8]; ring
+  have hsplit_log : ∀ {q q0 : ℚ} (_hq : 0 < q) (_hq0 : 0 < q0) (N0 N1 : ℕ),
+      (ratLogLo q0 N0 + ratLogLo (q / q0) N1 : ℝ) ≤ Real.log (q : ℝ) ∧
+      Real.log (q : ℝ) ≤ (ratLogHi q0 N0 + ratLogHi (q / q0) N1 : ℝ) := by
+    intro q q0 hq hq0 N0 N1
+    have h1 := ratLog_spec hq0 N0
+    have h2 := ratLog_spec (div_pos hq hq0) N1
+    have hid : Real.log (q : ℝ) = Real.log (q0 : ℝ) + Real.log ((q / q0 : ℚ) : ℝ) := by
+      push_cast
+      have hq0_pos : (0 : ℝ) < (q0 : ℝ) := by exact_mod_cast hq0
+      have hq_pos : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq
+      rw [← Real.log_mul hq0_pos.ne' (div_pos hq_pos hq0_pos).ne']
+      congr 1; field_simp [hq0_pos.ne']
+    rw [hid]; push_cast at h1 h2 ⊢
+    exact ⟨by linarith only [h1.1, h2.1], by linarith only [h1.2, h2.2]⟩
+  have h85 := ratLogGeOne_spec (q := 8 / 5) (by norm_num) 12
+  have h54 := ratLogGeOne_spec (q := 5 / 4) (by norm_num) 8
+  have h34 := ratLogGeOne_spec (q := 34 / 25) (by norm_num) 10
+  have h25 := ratLogGeOne_spec (q := 25 / 16) (by norm_num) 11
+  set m_lo_q : ℚ := 259898638025 / 10 ^ 12
+  set m_hi_q : ℚ := 2598986380258 / 10 ^ 13
+  have hm_lo_eq := hsplit_log (q := 1 + (3 / 5) * m_lo_q) (q0 := 29 / 25) (by norm_num) (by norm_num) 10 2
+  have hm_lo_m_eq := hsplit_log (q := 1 - (3 / 5) * m_lo_q) (q0 := 21 / 25) (by norm_num) (by norm_num) 10 2
+  have hm_hi_eq := hsplit_log (q := 1 + (3 / 5) * m_hi_q) (q0 := 29 / 25) (by norm_num) (by norm_num) 10 2
+  have hm_hi_m_eq := hsplit_log (q := 1 - (3 / 5) * m_hi_q) (q0 := 21 / 25) (by norm_num) (by norm_num) 10 2
+  have hrat_cert :
+      (let ln2_lo := 2 * ratLogGeOneLo (4 / 3) 8 + ratLogGeOneLo (9 / 8) 6
+       let ln2_hi := 2 * ratLogGeOneHi (4 / 3) 8 + ratLogGeOneHi (9 / 8) 6
+       let phb_lo := (4 / 5) * ratLogGeOneLo (8 / 5) 12 - (1 / 5) * (ln2_hi + ratLogGeOneHi (5 / 4) 8)
+       let phb_hi := (4 / 5) * ratLogGeOneHi (8 / 5) 12 - (1 / 5) * (ln2_lo + ratLogGeOneLo (5 / 4) 8)
+       let phb2_lo := (17 / 25) * ratLogGeOneLo (34 / 25) 10 - (8 / 25) * ratLogGeOneHi (25 / 16) 11
+       let phb2_hi := (17 / 25) * ratLogGeOneHi (34 / 25) 10 - (8 / 25) * ratLogGeOneLo (25 / 16) 11
+       let Jb_lo := phb_lo - phb2_hi
+       let Jb_hi := phb_hi - phb2_lo
+       let pml_lo := ((1 + (3 / 5) * m_lo_q) / 2) * (ratLogLo (29 / 25) 10 + ratLogLo ((1 + (3 / 5) * m_lo_q) / (29 / 25)) 2) +
+         ((1 - (3 / 5) * m_lo_q) / 2) * (ratLogLo (21 / 25) 10 + ratLogLo ((1 - (3 / 5) * m_lo_q) / (21 / 25)) 2)
+       let pml_hi := ((1 + (3 / 5) * m_lo_q) / 2) * (ratLogHi (29 / 25) 10 + ratLogHi ((1 + (3 / 5) * m_lo_q) / (29 / 25)) 2) +
+         ((1 - (3 / 5) * m_lo_q) / 2) * (ratLogHi (21 / 25) 10 + ratLogHi ((1 - (3 / 5) * m_lo_q) / (21 / 25)) 2)
+       let pmh_lo := ((1 + (3 / 5) * m_hi_q) / 2) * (ratLogLo (29 / 25) 10 + ratLogLo ((1 + (3 / 5) * m_hi_q) / (29 / 25)) 2) +
+         ((1 - (3 / 5) * m_hi_q) / 2) * (ratLogLo (21 / 25) 10 + ratLogLo ((1 - (3 / 5) * m_hi_q) / (21 / 25)) 2)
+       let pmh_hi := ((1 + (3 / 5) * m_hi_q) / 2) * (ratLogHi (29 / 25) 10 + ratLogHi ((1 + (3 / 5) * m_hi_q) / (29 / 25)) 2) +
+         ((1 - (3 / 5) * m_hi_q) / 2) * (ratLogHi (21 / 25) 10 + ratLogHi ((1 - (3 / 5) * m_hi_q) / (21 / 25)) 2)
+       let Jml_lo := phb_lo - pml_hi
+       let Jml_hi := phb_hi - pml_lo
+       let Jmh_lo := phb_lo - pmh_hi
+       let Jmh_hi := phb_hi - pmh_lo
+       (2 / 5 - m_lo_q) * Jml_lo > (1 / 5) * Jb_hi ∧
+       (2 / 5 - m_hi_q) * Jmh_hi < (1 / 5) * Jb_lo ∧
+       180536480519 / 10 ^ 12 < Jmh_lo ∧ Jml_hi < 180536480520 / 10 ^ 12 ∧
+       70050680987 / 10 ^ 12 < (2 / 5 - m_hi_q) / 2 ∧ (2 / 5 - m_lo_q) / 2 < 70050680988 / 10 ^ 12 ∧
+       1264 / 10000 < Jb_lo ∧ Jb_hi < 1265 / 10000 ∧
+       1927 / 10000 < phb_lo ∧ phb_hi < 1928 / 10000) := by
+    dsimp only [m_lo_q, m_hi_q]
+    exact rg7CertQR_sound
+  have hdelta_b : (0.1927 : ℝ) < delta ∧ delta < 0.1928 := by
+    have h1 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.2.2.2.2.2.1
+    have h2 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.2.2.2.2.2.2
+    push_cast at h1 h2 h85 h54 hln2_lo hln2_hi
+    dsimp [delta, beta]; rw [hphi_beta_eq]
+    exact ⟨by linarith only [h1, h85.1, h54.2, hln2_hi], by linarith only [h2, h85.2, h54.1, hln2_lo]⟩
+  have hJb_b : (0.1264 : ℝ) < parityJ beta beta ∧ parityJ beta beta < 0.1265 := by
+    have hJb1 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.2.2.2.1
+    have hJb2 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.2.2.2.2.1
+    push_cast at hJb1 hJb2 h85 h54 h34 h25 hln2_lo hln2_hi
+    dsimp [parityJ, beta]; rw [show (3 / 5 : ℝ) * (3 / 5) = 9 / 25 by norm_num, hphi_beta_eq, hphi_beta2_eq]
+    exact ⟨by linarith only [hJb1, h85.1, h54.2, h34.2, h25.1, hln2_hi],
+      by linarith only [hJb2, h85.2, h54.1, h34.1, h25.2, hln2_lo]⟩
+  have h_solve_eq : ∃ p_star : ℝ, parityJ beta t < p_star ∧
+      (t - parityA beta p_star) * p_star = omega * parityJ beta beta ∧
+      0.180536480519 < p_star ∧ p_star < 0.180536480520 ∧
+      0.070050680987 < R_inf ∧ R_inf < 0.070050680988 := by
+    set m_lo : ℝ := (m_lo_q : ℝ)
+    set m_hi : ℝ := (m_hi_q : ℝ)
+    have hm_lo_0 : 0 < m_lo := by dsimp [m_lo, m_lo_q]; norm_num
+    have hm_lo_hi : m_lo ≤ m_hi := by dsimp [m_lo, m_hi, m_lo_q, m_hi_q]; norm_num
+    have hm_hi_t : m_hi < t := by dsimp [m_hi, m_hi_q, t]; norm_num
+    have hm_hi_b : m_hi ≤ beta := le_trans hm_hi_t.le htb.le
+    have hphi_at_q : ∀ {q : ℚ} (_hq0 : 0 < q) (_hq1 : q < 3 / 5)
+        {l1 u1 l2 u2 : ℝ},
+        l1 ≤ Real.log (1 + (3 / 5 : ℝ) * (q : ℝ)) →
+        Real.log (1 + (3 / 5 : ℝ) * (q : ℝ)) ≤ u1 →
+        l2 ≤ Real.log (1 - (3 / 5 : ℝ) * (q : ℝ)) →
+        Real.log (1 - (3 / 5 : ℝ) * (q : ℝ)) ≤ u2 →
+        ((1 + (3 / 5 : ℝ) * (q : ℝ)) / 2) * l1 + ((1 - (3 / 5 : ℝ) * (q : ℝ)) / 2) * l2 ≤
+          phiCap ((3 / 5 : ℝ) * (q : ℝ)) ∧
+        phiCap ((3 / 5 : ℝ) * (q : ℝ)) ≤
+          ((1 + (3 / 5 : ℝ) * (q : ℝ)) / 2) * u1 + ((1 - (3 / 5 : ℝ) * (q : ℝ)) / 2) * u2 := by
+      intro q hq0 hq1 l1 u1 l2 u2 hl1 hu1 hl2 hu2
+      have hq0r : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq0
+      have hq1r : (q : ℝ) < ((3 / 5 : ℚ) : ℝ) := Rat.cast_lt.mpr hq1
+      push_cast at hq1r
+      have hc1 : 0 ≤ (1 + (3 / 5 : ℝ) * (q : ℝ)) / 2 := by linarith only [hq0r]
+      have hc2 : 0 ≤ (1 - (3 / 5 : ℝ) * (q : ℝ)) / 2 := by linarith only [hq1r]
+      unfold phiCap
+      constructor <;> nlinarith only [hc1, hc2, hl1, hu1, hl2, hu2]
+    have hm_lo_eq' : ((1 + (3 / 5 : ℝ) * m_lo) / 2) * Real.log (1 + (3 / 5 : ℝ) * m_lo) =
+        ((1 + (3 / 5 : ℝ) * m_lo) / 2) * Real.log (1 + (3 / 5 : ℝ) * m_lo) := rfl
+    clear hm_lo_eq'
+    have hphi_ml := hphi_at_q (q := m_lo_q) (by dsimp [m_lo_q]; norm_num) (by dsimp [m_lo_q]; norm_num)
+      (by simpa [m_lo] using hm_lo_eq.1) (by simpa [m_lo] using hm_lo_eq.2)
+      (by simpa [m_lo] using hm_lo_m_eq.1) (by simpa [m_lo] using hm_lo_m_eq.2)
+    have hphi_mh := hphi_at_q (q := m_hi_q) (by dsimp [m_hi_q]; norm_num) (by dsimp [m_hi_q]; norm_num)
+      (by simpa [m_hi] using hm_hi_eq.1) (by simpa [m_hi] using hm_hi_eq.2)
+      (by simpa [m_hi] using hm_hi_m_eq.1) (by simpa [m_hi] using hm_hi_m_eq.2)
+    have hJml_lo_gt : (180536480519 / 10 ^ 12 : ℝ) < parityJ beta m_hi := by
+      have hc := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.1
+      dsimp [parityJ, beta, m_hi] at hphi_mh ⊢
+      rw [hphi_beta_eq] at ⊢
+      push_cast at h85 h54 hln2_lo hln2_hi hc hphi_mh
+      linarith only [h85.1, h54.2, hln2_hi, hc, hphi_mh.2]
+    have hJml_hi_lt : parityJ beta m_lo < (180536480520 / 10 ^ 12 : ℝ) := by
+      have hc := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.2.2.1
+      dsimp [parityJ, beta, m_lo] at hphi_ml ⊢
+      rw [hphi_beta_eq] at ⊢
+      push_cast at h85 h54 hln2_lo hln2_hi hc hphi_ml
+      linarith only [h85.2, h54.1, hln2_lo, hc, hphi_ml.1]
+    let G : ℝ → ℝ := fun m => (t - m) * parityJ beta m - omega * parityJ beta beta
+    have hG_lo : 0 < G m_lo := by
+      set Jml_lo_r : ℝ :=
+        ((4 / 5 : ℝ) * (ratLogGeOneLo (8 / 5) 12 : ℝ) -
+          (1 / 5 : ℝ) * ((2 * (ratLogGeOneHi (4 / 3) 8 : ℝ) + (ratLogGeOneHi (9 / 8) 6 : ℝ)) +
+            (ratLogGeOneHi (5 / 4) 8 : ℝ))) -
+        (((1 + (3 / 5 : ℝ) * (m_lo_q : ℝ)) / 2) *
+            ((ratLogHi (29 / 25) 10 : ℝ) + (ratLogHi ((1 + (3 / 5 : ℝ) * m_lo_q) / (29 / 25)) 2 : ℝ)) +
+          ((1 - (3 / 5 : ℝ) * (m_lo_q : ℝ)) / 2) *
+            ((ratLogHi (21 / 25) 10 : ℝ) + (ratLogHi ((1 - (3 / 5 : ℝ) * m_lo_q) / (21 / 25)) 2 : ℝ)))
+      set Jb_hi_r : ℝ :=
+        ((4 / 5 : ℝ) * (ratLogGeOneHi (8 / 5) 12 : ℝ) -
+          (1 / 5 : ℝ) * ((2 * (ratLogGeOneLo (4 / 3) 8 : ℝ) + (ratLogGeOneLo (9 / 8) 6 : ℝ)) +
+            (ratLogGeOneLo (5 / 4) 8 : ℝ))) -
+        ((17 / 25 : ℝ) * (ratLogGeOneLo (34 / 25) 10 : ℝ) - (8 / 25 : ℝ) * (ratLogGeOneHi (25 / 16) 11 : ℝ))
+      have hc : (1 / 5 : ℝ) * Jb_hi_r < (2 / 5 - (m_lo_q : ℝ)) * Jml_lo_r := by
+        have hc0 := Rat.cast_lt (K := ℝ).mpr hrat_cert.1
+        dsimp [Jml_lo_r, Jb_hi_r]; push_cast at hc0 ⊢; exact hc0
+      have hJml_ge : Jml_lo_r ≤ parityJ beta m_lo := by
+        dsimp [Jml_lo_r, parityJ, beta, m_lo]; rw [hphi_beta_eq]
+        push_cast at h85 h54 hln2_lo hln2_hi hphi_ml
+        linarith only [h85.1, h54.2, hln2_hi, hphi_ml.2]
+      have hJb_le : parityJ beta beta ≤ Jb_hi_r := by
+        dsimp [Jb_hi_r, parityJ, beta]; rw [show (3 / 5 : ℝ) * (3 / 5) = 9 / 25 by norm_num, hphi_beta_eq, hphi_beta2_eq]
+        push_cast at h85 h54 h34 h25 hln2_lo hln2_hi
+        linarith only [h85.2, h54.1, h34.1, h25.2, hln2_lo]
+      have htm_pos : 0 ≤ (2 / 5 : ℝ) - (m_lo_q : ℝ) := by dsimp [m_lo_q]; norm_num
+      have hmul1 : ((2 / 5 : ℝ) - (m_lo_q : ℝ)) * Jml_lo_r ≤ (t - m_lo) * parityJ beta m_lo := by
+        have h1 : t - m_lo = (2 / 5 : ℝ) - (m_lo_q : ℝ) := by dsimp [t, m_lo]; rfl
+        rw [h1]
+        exact mul_le_mul_of_nonneg_left hJml_ge htm_pos
+      have hom_eq : omega = 1 / 5 := by dsimp [omega, beta, t]; norm_num
+      have hJb_le' : omega * parityJ beta beta ≤ (1 / 5 : ℝ) * Jb_hi_r := by
+        rw [hom_eq]; linarith only [hJb_le]
+      dsimp [G]; linarith only [hc, hmul1, hJb_le']
+    have hG_hi : G m_hi < 0 := by
+      set Jmh_hi_r : ℝ :=
+        ((4 / 5 : ℝ) * (ratLogGeOneHi (8 / 5) 12 : ℝ) -
+          (1 / 5 : ℝ) * ((2 * (ratLogGeOneLo (4 / 3) 8 : ℝ) + (ratLogGeOneLo (9 / 8) 6 : ℝ)) +
+            (ratLogGeOneLo (5 / 4) 8 : ℝ))) -
+        (((1 + (3 / 5 : ℝ) * (m_hi_q : ℝ)) / 2) *
+            ((ratLogLo (29 / 25) 10 : ℝ) + (ratLogLo ((1 + (3 / 5 : ℝ) * m_hi_q) / (29 / 25)) 2 : ℝ)) +
+          ((1 - (3 / 5 : ℝ) * (m_hi_q : ℝ)) / 2) *
+            ((ratLogLo (21 / 25) 10 : ℝ) + (ratLogLo ((1 - (3 / 5 : ℝ) * m_hi_q) / (21 / 25)) 2 : ℝ)))
+      set Jb_lo_r : ℝ :=
+        ((4 / 5 : ℝ) * (ratLogGeOneLo (8 / 5) 12 : ℝ) -
+          (1 / 5 : ℝ) * ((2 * (ratLogGeOneHi (4 / 3) 8 : ℝ) + (ratLogGeOneHi (9 / 8) 6 : ℝ)) +
+            (ratLogGeOneHi (5 / 4) 8 : ℝ))) -
+        ((17 / 25 : ℝ) * (ratLogGeOneHi (34 / 25) 10 : ℝ) - (8 / 25 : ℝ) * (ratLogGeOneLo (25 / 16) 11 : ℝ))
+      have hc : (2 / 5 - (m_hi_q : ℝ)) * Jmh_hi_r < (1 / 5 : ℝ) * Jb_lo_r := by
+        have hc0 := Rat.cast_lt (K := ℝ).mpr hrat_cert.2.1
+        dsimp [Jmh_hi_r, Jb_lo_r]; push_cast at hc0 ⊢; exact hc0
+      have hJmh_le : parityJ beta m_hi ≤ Jmh_hi_r := by
+        dsimp [Jmh_hi_r, parityJ, beta, m_hi]; rw [hphi_beta_eq]
+        push_cast at h85 h54 hln2_lo hln2_hi hphi_mh
+        linarith only [h85.2, h54.1, hln2_lo, hphi_mh.1]
+      have hJb_ge : Jb_lo_r ≤ parityJ beta beta := by
+        dsimp [Jb_lo_r, parityJ, beta]; rw [show (3 / 5 : ℝ) * (3 / 5) = 9 / 25 by norm_num, hphi_beta_eq, hphi_beta2_eq]
+        push_cast at h85 h54 h34 h25 hln2_lo hln2_hi
+        linarith only [h85.1, h54.2, h34.2, h25.1, hln2_hi]
+      have htm_pos : 0 ≤ (2 / 5 : ℝ) - (m_hi_q : ℝ) := by dsimp [m_hi_q]; norm_num
+      have hmul1 : (t - m_hi) * parityJ beta m_hi ≤ ((2 / 5 : ℝ) - (m_hi_q : ℝ)) * Jmh_hi_r := by
+        have h1 : t - m_hi = (2 / 5 : ℝ) - (m_hi_q : ℝ) := by dsimp [t, m_hi]; rfl
+        rw [h1]
+        exact mul_le_mul_of_nonneg_left hJmh_le htm_pos
+      have hom_eq : omega = 1 / 5 := by dsimp [omega, beta, t]; norm_num
+      have hJb_ge' : (1 / 5 : ℝ) * Jb_lo_r ≤ omega * parityJ beta beta := by
+        rw [hom_eq]; linarith only [hJb_ge]
+      dsimp [G]; linarith only [hc, hmul1, hJb_ge']
+    have hG_cont : ContinuousOn G (Set.Icc m_lo m_hi) := by
+      refine (continuousOn_const.sub continuousOn_id).mul (hcJ.mono ?_) |>.sub continuousOn_const
+      intro x hx; exact ⟨le_trans hm_lo_0.le hx.1, le_trans hx.2 hm_hi_b⟩
+    obtain ⟨m_star, hm_mem, hm_eq0⟩ :=
+      intermediate_value_Icc' hm_lo_hi hG_cont ⟨hG_hi.le, hG_lo.le⟩
+    have hm_lt_t : m_star < t := lt_of_le_of_lt hm_mem.2 hm_hi_t
+    have hm_gt_0 : 0 < m_star := lt_of_lt_of_le hm_lo_0 hm_mem.1
+    let p_star := parityJ beta m_star
+    have hJt_lt_ps : parityJ beta t < p_star :=
+      hantiJ ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩ ⟨ht0.le, htb.le⟩ hm_lt_t
+    have hps_lt_d : p_star < delta := by
+      dsimp [delta]; rw [← hJ0]
+      exact hantiJ ⟨le_rfl, hb0.le⟩ ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩ hm_gt_0
+    have hps_lo : (0.180536480519 : ℝ) < p_star := by
+      have h1 : parityJ beta m_hi ≤ p_star :=
+        hantiJ.antitoneOn ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩
+          ⟨le_trans hm_lo_0.le hm_lo_hi, hm_hi_b⟩ hm_mem.2
+      linarith
+    have hps_hi : p_star < (0.180536480520 : ℝ) := by
+      have h1 : p_star ≤ parityJ beta m_lo :=
+        hantiJ.antitoneOn ⟨hm_lo_0.le, le_trans hm_lo_hi hm_hi_b⟩
+          ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩ hm_mem.1
+      linarith
+    have hA_ps : parityA beta p_star = m_star :=
+      hA_at_J m_star ⟨hm_gt_0.le, le_trans hm_lt_t.le htb.le⟩
+    have heq_mul : (t - parityA beta p_star) * p_star = omega * parityJ beta beta := by
+      rw [hA_ps]; dsimp [G] at hm_eq0; linarith
+    have hp1 := rg7_part1_aux ht0 htb hb1
+    dsimp only at hp1
+    have hphiD_le : ∀ x ∈ Set.Icc (0 : ℝ) (9 / 25), phiCapDeriv x ≤ 9 / 16 := by
+      intro x hx
+      unfold phiCapDeriv
+      have h1px : 0 < 1 + x := by linarith [hx.1]
+      have h1mx : 0 < 1 - x := by linarith [hx.2]
+      have hlog := Real.log_le_sub_one_of_pos (div_pos h1px h1mx)
+      have hfrac : (1 + x) / (1 - x) - 1 ≤ 9 / 8 := by
+        rw [div_sub_one h1mx.ne', div_le_iff₀ h1mx]
+        linarith [hx.2]
+      linarith
+    let F_plus : ℝ → ℝ := fun p =>
+      sSup { v : ℝ | ∃ m ∈ Set.Icc t beta, v = m - beta + omega * parityJ beta m / p }
+    let F_minus : ℝ → ℝ := fun p =>
+      if p ≤ delta then t - parityA beta p else beta - omega * delta / p
+    have hps_pos : 0 < p_star := by linarith
+    have hmono_Fp : MonotoneOn (fun m => m - beta + omega * parityJ beta m / p_star) (Set.Icc t beta) := by
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun m : ℝ => 1 + omega * (-beta * phiCapDeriv (beta * m)) / p_star) (convex_Icc t beta) ?_ ?_ ?_
+      · exact (continuousOn_id.sub continuousOn_const).add
+          ((continuousOn_const.mul (hcJ.mono (fun m hm => ⟨le_trans ht0.le hm.1, hm.2⟩))).div_const p_star)
+      · intro m hm
+        have hm_int : m ∈ Set.Ioo t beta := by simpa [interior_Icc] using hm
+        have hm_mem' : m ∈ Set.Icc (0 : ℝ) beta := ⟨le_trans ht0.le hm_int.1.le, hm_int.2.le⟩
+        have dJ := hdJ m hm_mem'
+        have hid_m : HasDerivAt (fun w : ℝ => w) 1 m := hasDerivAt_id' m
+        have df := (hid_m.sub_const beta).fun_add
+          ((dJ.const_mul omega).div_const p_star)
+        exact df.hasDerivWithinAt
+      · intro m hm
+        have hm_int : m ∈ Set.Ioo t beta := by simpa [interior_Icc] using hm
+        have hbm : beta * m ∈ Set.Icc (0 : ℝ) (9 / 25) := by
+          dsimp [beta]; exact ⟨by nlinarith [ht0.le, hm_int.1.le], by nlinarith [hm_int.2.le]⟩
+        have hD := hphiD_le (beta * m) hbm
+        have hnum : omega * beta * phiCapDeriv (beta * m) ≤ p_star := by
+          have hom : omega = 1 / 5 := by dsimp [omega, beta, t]; norm_num
+          have hbe : beta = 3 / 5 := rfl
+          rw [hom, hbe]
           linarith
-      have hFp_eq : F_plus p_star = omega * parityJ beta beta / p_star := by
-        apply le_antisymm
-        · refine csSup_le ⟨omega * parityJ beta beta / p_star, beta, ⟨htb.le, le_rfl⟩, by ring⟩ ?_
+        have hdiv : omega * (-beta * phiCapDeriv (beta * m)) / p_star =
+            -(omega * beta * phiCapDeriv (beta * m) / p_star) := by ring
+        rw [hdiv]
+        have hle1 : omega * beta * phiCapDeriv (beta * m) / p_star ≤ 1 :=
+          (div_le_one hps_pos).mpr hnum
+        linarith
+    have hFp_eq : F_plus p_star = omega * parityJ beta beta / p_star := by
+      apply le_antisymm
+      · refine csSup_le ⟨omega * parityJ beta beta / p_star, beta, ⟨htb.le, le_rfl⟩, by ring⟩ ?_
+        rintro v ⟨m, hm, rfl⟩
+        have hle := hmono_Fp hm ⟨htb.le, le_rfl⟩ hm.2
+        linarith
+      · exact le_csSup ⟨omega * parityJ beta beta / p_star, by
           rintro v ⟨m, hm, rfl⟩
           have hle := hmono_Fp hm ⟨htb.le, le_rfl⟩ hm.2
-          linarith
-        · exact le_csSup ⟨omega * parityJ beta beta / p_star, by
-            rintro v ⟨m, hm, rfl⟩
-            have hle := hmono_Fp hm ⟨htb.le, le_rfl⟩ hm.2
-            linarith⟩ ⟨beta, ⟨htb.le, le_rfl⟩, by ring⟩
-      have hFm_eq : F_minus p_star = t - m_star := by
-        dsimp [F_minus]; rw [umt_ite_pos hps_lt_d.le, hA_ps]
-      have hcross : F_plus p_star = F_minus p_star := by
-        rw [hFp_eq, hFm_eq, eq_comm, ← heq_mul, hA_ps]
-        field_simp [hps_pos.ne']
-      have hR_eq : R_inf = (t - m_star) / 2 := by
-        have h1 := hp1.2.1 p_star hJt_lt_ps hcross
-        rw [h1, hcross, hFm_eq]; ring
-      have hR_lo : (0.070050680987 : ℝ) < R_inf := by
-        have hc : (70050680987 / 10 ^ 12 : ℝ) < (2 / 5 - m_hi) / 2 := by
-          exact_mod_cast hrat_cert.2.2.2.2.1
-        rw [hR_eq]
-        have hteq : t = 2 / 5 := rfl
-        rw [hteq]
-        linarith [hm_mem.2]
-      have hR_hi : R_inf < (0.070050680988 : ℝ) := by
-        have hc : (2 / 5 - m_lo) / 2 < (70050680988 / 10 ^ 12 : ℝ) := by
-          exact_mod_cast hrat_cert.2.2.2.2.2.1
-        rw [hR_eq]
-        have hteq : t = 2 / 5 := rfl
-        rw [hteq]
-        linarith [hm_mem.1]
-      exact ⟨p_star, hJt_lt_ps, heq_mul, hps_lo, hps_hi, hR_lo, hR_hi⟩
-    have hR2_eq : R_2 = 1 / 20 := by
-      have hA_gt_d : ∀ s : ℝ, delta < s → parityA beta s = 0 := by
-        intro s hs
-        unfold parityA
-        rw [umt_ite_neg (not_le.mpr (lt_trans hJb_lt hs)), umt_ite_neg (not_lt.mpr hs.le)]
-      have hS_bdd : BddBelow { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_2 c } := by
-        refine ⟨0, ?_⟩
-        rintro v ⟨c, _hc0, _hcd, rfl⟩
-        dsimp [err_2]
-        exact le_trans (abs_nonneg _) (Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c) - tr2 r|)
-          (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩))
-      have h_ge_10 : ∀ c : ℝ, 0 < c → c ≤ delta → (1 / 10 : ℝ) ≤ err_2 c := by
-        intro c hc0 _hcd
-        rcases le_or_gt c (parityJ beta beta) with hle | hgt
-        · have hAc : parityA beta ((1 : ℕ) * c) = beta := by
-            have h1c : ((1 : ℕ) : ℝ) * c = c := by norm_num
-            rw [h1c]; unfold parityA; rw [umt_ite_pos hle]
-          have hsup := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c) - tr2 r|)
-            (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩ : 1 ∈ Finset.Icc (1 : ℕ) 2)
-          have hval : |parityA beta ((1 : ℕ) * c) - tr2 1| = 1 / 10 := by
-            rw [hAc]; dsimp [tr2, omega, beta, t]; norm_num
-          linarith
-        · have h2c_gt : delta < (2 : ℕ) * c := by
-            have h1 : (0.1264 : ℝ) < parityJ beta beta := hJb_b.1
-            have h2 : delta < 0.1928 := hdelta_b.2
-            have hc2 : ((2 : ℕ) : ℝ) * c = 2 * c := by norm_num
-            rw [hc2]; linarith
-          have hA2c : parityA beta ((2 : ℕ) * c) = 0 := hA_gt_d _ h2c_gt
-          have hsup := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c) - tr2 r|)
-            (Finset.mem_Icc.mpr ⟨by omega, le_rfl⟩ : 2 ∈ Finset.Icc (1 : ℕ) 2)
-          have hval : |parityA beta ((2 : ℕ) * c) - tr2 2| = 2 / 5 := by
-            rw [hA2c]; dsimp [tr2, omega, beta, t]; norm_num
-          linarith
-      let c_0 : ℝ := parityJ beta t / 2
-      have hJt_pos : 0 < parityJ beta t := by
-        have h1 := hantiJ ⟨ht0.le, htb.le⟩ ⟨hb0.le, le_rfl⟩ htb
+          linarith⟩ ⟨beta, ⟨htb.le, le_rfl⟩, by ring⟩
+    have hFm_eq : F_minus p_star = t - m_star := by
+      dsimp [F_minus]; rw [umt_ite_pos hps_lt_d.le, hA_ps]
+    have hcross : F_plus p_star = F_minus p_star := by
+      rw [hFp_eq, hFm_eq, eq_comm, ← heq_mul, hA_ps]
+      field_simp [hps_pos.ne']
+    have hR_eq : R_inf = (t - m_star) / 2 := by
+      have h1 := hp1.2.1 p_star hJt_lt_ps hcross
+      rw [h1, hcross, hFm_eq]; ring
+    have hR_lo : (0.070050680987 : ℝ) < R_inf := by
+      have hc : (70050680987 / 10 ^ 12 : ℝ) < (2 / 5 - m_hi) / 2 := by
+        exact_mod_cast hrat_cert.2.2.2.2.1
+      rw [hR_eq]
+      have hteq : t = 2 / 5 := rfl
+      rw [hteq]
+      linarith [hm_mem.2]
+    have hR_hi : R_inf < (0.070050680988 : ℝ) := by
+      have hc : (2 / 5 - m_lo) / 2 < (70050680988 / 10 ^ 12 : ℝ) := by
+        exact_mod_cast hrat_cert.2.2.2.2.2.1
+      rw [hR_eq]
+      have hteq : t = 2 / 5 := rfl
+      rw [hteq]
+      linarith [hm_mem.1]
+    exact ⟨p_star, hJt_lt_ps, heq_mul, hps_lo, hps_hi, hR_lo, hR_hi⟩
+  have hR2_eq : R_2 = 1 / 20 := by
+    have hA_gt_d : ∀ s : ℝ, delta < s → parityA beta s = 0 := by
+      intro s hs
+      unfold parityA
+      rw [umt_ite_neg (not_le.mpr (lt_trans hJb_lt hs)), umt_ite_neg (not_lt.mpr hs.le)]
+    have hS_bdd : BddBelow { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_2 c } := by
+      refine ⟨0, ?_⟩
+      rintro v ⟨c, _hc0, _hcd, rfl⟩
+      dsimp [err_2]
+      exact le_trans (abs_nonneg _) (Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c) - tr2 r|)
+        (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩))
+    have h_ge_10 : ∀ c : ℝ, 0 < c → c ≤ delta → (1 / 10 : ℝ) ≤ err_2 c := by
+      intro c hc0 _hcd
+      rcases le_or_gt c (parityJ beta beta) with hle | hgt
+      · have hAc : parityA beta ((1 : ℕ) * c) = beta := by
+          have h1c : ((1 : ℕ) : ℝ) * c = c := by norm_num
+          rw [h1c]; unfold parityA; rw [umt_ite_pos hle]
+        have hsup := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c) - tr2 r|)
+          (Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩ : 1 ∈ Finset.Icc (1 : ℕ) 2)
+        have hval : |parityA beta ((1 : ℕ) * c) - tr2 1| = 1 / 10 := by
+          rw [hAc]; dsimp [tr2, omega, beta, t]; norm_num
         linarith
-      have hJt_lt_d : parityJ beta t < delta := by
-        dsimp [delta]; rw [← hJ0]
-        exact hantiJ ⟨le_rfl, hb0.le⟩ ⟨ht0.le, htb.le⟩ ht0
-      have hc0_pos : 0 < c_0 := by dsimp [c_0]; linarith
-      have hc0_le_d : c_0 ≤ delta := by dsimp [c_0]; linarith
-      have hc0_le_Jb : c_0 ≤ parityJ beta beta := by
-        dsimp [c_0]; linarith [hJt_lt_d, hdelta_b.2, hJb_b.1]
-      have herr_c0 : err_2 c_0 ≤ 1 / 10 := by
-        dsimp [err_2]
-        refine Finset.sup'_le _ _ (fun r hr => ?_)
-        have hr_bounds : r = 1 ∨ r = 2 := by
-          have := Finset.mem_Icc.mp hr; omega
-        rcases hr_bounds with rfl | rfl
-        · have hA1 : parityA beta ((1 : ℕ) * c_0) = beta := by
-            have h1c : ((1 : ℕ) : ℝ) * c_0 = c_0 := by norm_num
-            rw [h1c]; unfold parityA; rw [umt_ite_pos hc0_le_Jb]
-          rw [hA1]; dsimp [tr2, omega, beta, t]; norm_num
-        · have hA2 : parityA beta ((2 : ℕ) * c_0) = t := by
-            have h2c : ((2 : ℕ) : ℝ) * c_0 = parityJ beta t := by dsimp [c_0]; ring
-            rw [h2c]; exact hA_at_J t ⟨ht0.le, htb.le⟩
-          rw [hA2]; dsimp [tr2, omega, beta, t]; norm_num
-      have hinf_eq : sInf { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_2 c } = 1 / 10 := by
-        apply le_antisymm
-        · exact le_trans (csInf_le hS_bdd ⟨c_0, hc0_pos, hc0_le_d, rfl⟩) herr_c0
-        · refine le_csInf ⟨err_2 c_0, c_0, hc0_pos, hc0_le_d, rfl⟩ ?_
-          rintro v ⟨c, hc0, hcd, rfl⟩
-          exact h_ge_10 c hc0 hcd
-      dsimp [R_2]; rw [hinf_eq]; norm_num
-    exact ⟨h_solve_eq, hJb_b.1, hJb_b.2, hdelta_b.1, hdelta_b.2, hR2_eq⟩
+      · have h2c_gt : delta < (2 : ℕ) * c := by
+          have h1 : (0.1264 : ℝ) < parityJ beta beta := hJb_b.1
+          have h2 : delta < 0.1928 := hdelta_b.2
+          have hc2 : ((2 : ℕ) : ℝ) * c = 2 * c := by norm_num
+          rw [hc2]; linarith
+        have hA2c : parityA beta ((2 : ℕ) * c) = 0 := hA_gt_d _ h2c_gt
+        have hsup := Finset.le_sup' (fun r => |parityA beta ((r : ℝ) * c) - tr2 r|)
+          (Finset.mem_Icc.mpr ⟨by omega, le_rfl⟩ : 2 ∈ Finset.Icc (1 : ℕ) 2)
+        have hval : |parityA beta ((2 : ℕ) * c) - tr2 2| = 2 / 5 := by
+          rw [hA2c]; dsimp [tr2, omega, beta, t]; norm_num
+        linarith
+    let c_0 : ℝ := parityJ beta t / 2
+    have hJt_pos : 0 < parityJ beta t := by
+      have h1 := hantiJ ⟨ht0.le, htb.le⟩ ⟨hb0.le, le_rfl⟩ htb
+      linarith
+    have hJt_lt_d : parityJ beta t < delta := by
+      dsimp [delta]; rw [← hJ0]
+      exact hantiJ ⟨le_rfl, hb0.le⟩ ⟨ht0.le, htb.le⟩ ht0
+    have hc0_pos : 0 < c_0 := by dsimp [c_0]; linarith
+    have hc0_le_d : c_0 ≤ delta := by dsimp [c_0]; linarith
+    have hc0_le_Jb : c_0 ≤ parityJ beta beta := by
+      dsimp [c_0]; linarith [hJt_lt_d, hdelta_b.2, hJb_b.1]
+    have herr_c0 : err_2 c_0 ≤ 1 / 10 := by
+      dsimp [err_2]
+      refine Finset.sup'_le _ _ (fun r hr => ?_)
+      have hr_bounds : r = 1 ∨ r = 2 := by
+        have := Finset.mem_Icc.mp hr; omega
+      rcases hr_bounds with rfl | rfl
+      · have hA1 : parityA beta ((1 : ℕ) * c_0) = beta := by
+          have h1c : ((1 : ℕ) : ℝ) * c_0 = c_0 := by norm_num
+          rw [h1c]; unfold parityA; rw [umt_ite_pos hc0_le_Jb]
+        rw [hA1]; dsimp [tr2, omega, beta, t]; norm_num
+      · have hA2 : parityA beta ((2 : ℕ) * c_0) = t := by
+          have h2c : ((2 : ℕ) : ℝ) * c_0 = parityJ beta t := by dsimp [c_0]; ring
+          rw [h2c]; exact hA_at_J t ⟨ht0.le, htb.le⟩
+        rw [hA2]; dsimp [tr2, omega, beta, t]; norm_num
+    have hinf_eq : sInf { v : ℝ | ∃ c : ℝ, 0 < c ∧ c ≤ delta ∧ v = err_2 c } = 1 / 10 := by
+      apply le_antisymm
+      · exact le_trans (csInf_le hS_bdd ⟨c_0, hc0_pos, hc0_le_d, rfl⟩) herr_c0
+      · refine le_csInf ⟨err_2 c_0, c_0, hc0_pos, hc0_le_d, rfl⟩ ?_
+        rintro v ⟨c, hc0, hcd, rfl⟩
+        exact h_ge_10 c hc0 hcd
+    dsimp [R_2]; rw [hinf_eq]; norm_num
+  exact ⟨h_solve_eq, hJb_b.1, hJb_b.2, hdelta_b.1, hdelta_b.2, hR2_eq⟩
 
 theorem rg7_continuum_sqrt_scale :
     -- (1) General continuum crossing and nonasymptotic sandwich `0 ≤ R_∞ - R_d ≤ ω / (2 d)`
@@ -15487,6 +15485,7 @@ theorem rg7a_grid_sandwich_min_scale {a eps : ℝ} (ha0 : 0 < a) (ha1 : a < 1) (
       (fun c => (Finset.Icc (1 : ℕ) d).sup' ⟨1, Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩⟩
         (fun r => |parityA beta ((r : ℝ) * c) - tr r|)) = err_d := by
     ext c; dsimp [err_d]; simp [show 1 ≤ d by omega]
+  conv_lhs at herr_d_eq => dsimp [tr, omega, t]
   dsimp only at hp1
   rw [herr_d_eq] at hp1
   have hR_sand : 0 ≤ R_inf - R_d ∧ R_inf - R_d ≤ omega / (2 * (d : ℝ)) := hp1
@@ -16059,10 +16058,11 @@ lemma pcG_props :
               have hc := (pc_cosh_pos w).ne'
               field_simp [hc]; ring
             · intro w hw
-              have hsw : w ≤ Real.sinh w := h_u_le_sinh w hw
+              have hw0 : 0 ≤ w := interior_subset hw
+              have hsw : w ≤ Real.sinh w := h_u_le_sinh w hw0
               have h1cw : 1 ≤ Real.cosh w := h_1_le_cosh w
               have hnum : 0 ≤ Real.sinh w * Real.cosh w - w := by
-                have := mul_le_mul hsw h1cw (by norm_num) (by linarith only [hw, hsw])
+                have := mul_le_mul hsw h1cw (by norm_num) (by linarith only [hw0, hsw])
                 linarith only [this]
               exact div_nonneg hnum (by positivity)
           have hle := hm le_rfl ht_pos.le ht_pos.le
@@ -16202,7 +16202,8 @@ lemma pc_phiCap_tanh_legendre {gam : ℝ} (hgam : 0 ≤ gam) :
         have hf_le := hmono_le ⟨hw.1, hlt.le⟩ ⟨pc_tanh_nonneg_of_nonneg hgam, le_rfl⟩ hlt.le
         dsimp [f] at hf_le; linarith
     · have hanti_ge : AntitoneOn f (Set.Ico (Real.tanh gam) 1) := by
-        refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ico (Real.tanh gam) 1)
+        refine antitoneOn_of_hasDerivWithinAt_nonpos (f' := fun t : ℝ => gam - phiCapDeriv t)
+          (convex_Ico (Real.tanh gam) 1)
           (hf_cont.mono (fun t ht => ⟨le_trans (pc_tanh_nonneg_of_nonneg hgam) ht.1, ht.2.le⟩)) ?_ ?_
         · intro t ht
           have ht_int : t ∈ Set.Ioo (Real.tanh gam) 1 := by simpa [interior_Ico] using ht
@@ -16312,7 +16313,7 @@ lemma pc_phiCap_convex_fin_sum {k : ℕ} {w z : Fin k → ℝ}
             (by field_simp [hc.ne']; ring)
           have hpt : (w a / c) • z a + ((c - w a) / c) • ((∑ i ∈ s, w i * z i) / (c - w a)) =
               (w a * z a + ∑ i ∈ s, w i * z i) / c := by
-            simp only [smul_eq_mul]; field_simp [hc.ne', hcw_pos.ne']; ring
+            simp only [smul_eq_mul]; field_simp [hc.ne', hcw_pos.ne']
           rw [hpt] at hconv
           have hih := ih (c - w a) hcw_pos (fun i hi => hwn i (Finset.mem_insert_of_mem hi)) hsa
           have hrhs : (w a / c) • phiCap (z a) + ((c - w a) / c) • phiCap ((∑ i ∈ s, w i * z i) / (c - w a)) ≤
@@ -16321,9 +16322,11 @@ lemma pc_phiCap_convex_fin_sum {k : ℕ} {w z : Fin k → ℝ}
             have hmul := mul_le_mul_of_nonneg_left hih (div_nonneg hcw_pos.le hc.le)
             have hid3 : (c - w a) / c * ((∑ i ∈ s, w i * phiCap (z i)) / (c - w a)) =
                 (∑ i ∈ s, w i * phiCap (z i)) / c := by field_simp [hc.ne', hcw_pos.ne']
-            linarith
-          rw [Finset.sum_insert ha, Finset.sum_insert ha, ← hcw_eq]
-          linarith
+            have h_add : (w a / c) * phiCap (z a) + (∑ i ∈ s, w i * phiCap (z i)) / c =
+                (w a * phiCap (z a) + ∑ i ∈ s, w i * phiCap (z i)) / c := by ring
+            linarith only [hmul, hid3, h_add]
+          rw [Finset.sum_insert ha, Finset.sum_insert ha]
+          linarith only [hconv, hrhs]
   have h1 := hgen Finset.univ 1 one_pos (fun i _ => hw0 i) hw1
   simpa using h1
 
@@ -16342,7 +16345,7 @@ lemma pcL_pcU_bounds {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hB0 : 0 ≤ B)
     · nlinarith [hp_pos, hle1]
     · nlinarith [he_ge1, hp1]
 
-lemma pcL_pcU_tanh {m B : ℝ} (hm0 : 0 ≤ m) (hm1 : m < 1) (hB0 : 0 ≤ B) :
+lemma pcL_pcU_tanh {m B : ℝ} (hm0 : 0 ≤ m) (hm1 : m < 1) (_hB0 : 0 ≤ B) :
     let p := (1 - m) / 2
     let q := B / 2
     let v := (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))
@@ -16637,11 +16640,11 @@ private lemma pc_phiCap_three_point_log_id {x m : ℝ}
       field_simp [h1pmx.ne']; ring
     have hd1 : (1 + x) * (1 + m) / (2 * (1 + m * x)) / (1 / 2 : ℝ) =
         (1 + x) * (1 + m) / (1 + m * x) := by
-      rw [div_div_eq_mul_div, mul_comm ((1 + x) * (1 + m)) 2, mul_div_mul_left _ _ two_ne_zero]
+      rw [div_div, mul_comm 2 (1 + m * x), mul_assoc, show (2 : ℝ) * (1 / 2 : ℝ) = 1 by norm_num, mul_one]
     have hd2 : (1 - x) * (1 - m) / (2 * (1 + m * x)) / (1 - 1 / 2 : ℝ) =
         (1 - x) * (1 - m) / (1 + m * x) := by
-      rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, div_div_eq_mul_div,
-        mul_comm ((1 - x) * (1 - m)) 2, mul_div_mul_left _ _ two_ne_zero]
+      rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, div_div, mul_comm 2 (1 + m * x), mul_assoc,
+        show (2 : ℝ) * (1 / 2 : ℝ) = 1 by norm_num, mul_one]
     rw [h1, he1, he2, hd1, hd2, Real.log_div (mul_pos h1px h1pm).ne' h1pmx.ne',
       Real.log_div (mul_pos h1mx h1mm).ne' h1pmx.ne',
       Real.log_mul h1px.ne' h1pm.ne', Real.log_mul h1mx.ne' h1mm.ne']
@@ -16659,11 +16662,11 @@ private lemma pc_phiCap_three_point_log_id {x m : ℝ}
       field_simp [h1mmx.ne', h1mmx']; ring
     have hd1 : (1 + x) * (1 - m) / (2 * (1 - m * x)) / (1 / 2 : ℝ) =
         (1 + x) * (1 - m) / (1 - m * x) := by
-      rw [div_div_eq_mul_div, mul_comm ((1 + x) * (1 - m)) 2, mul_div_mul_left _ _ two_ne_zero]
+      rw [div_div, mul_comm 2 (1 - m * x), mul_assoc, show (2 : ℝ) * (1 / 2 : ℝ) = 1 by norm_num, mul_one]
     have hd2 : (1 - x) * (1 + m) / (2 * (1 - m * x)) / (1 - 1 / 2 : ℝ) =
         (1 - x) * (1 + m) / (1 - m * x) := by
-      rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, div_div_eq_mul_div,
-        mul_comm ((1 - x) * (1 + m)) 2, mul_div_mul_left _ _ two_ne_zero]
+      rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, div_div, mul_comm 2 (1 - m * x), mul_assoc,
+        show (2 : ℝ) * (1 / 2 : ℝ) = 1 by norm_num, mul_one]
     rw [h1, he1, he2, hd1, hd2, Real.log_div (mul_pos h1px h1mm).ne' h1mmx.ne',
       Real.log_div (mul_pos h1mx h1pm).ne' h1mmx.ne',
       Real.log_mul h1px.ne' h1mm.ne', Real.log_mul h1mx.ne' h1pm.ne']
@@ -16768,8 +16771,8 @@ lemma pcSplit_three_point_info_upper {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : 
         simp only [smul_eq_mul]; dsimp [theta]; field_simp [hab_pos.ne']; ring
       have h1mth : 0 ≤ 1 - theta := by linarith only [hth1]
       have hconv := phiCap_convexOn.2
-        (⟨by dsimp [a]; linarith only [hb.1], ha_le1⟩ : a ∈ Set.Icc (-1) 1)
-        (⟨by dsimp [b]; linarith only [hb.2.2.2], by dsimp [b]; linarith only [hb.2.1]⟩ : -b ∈ Set.Icc (-1) 1)
+        (⟨by dsimp [a]; linarith only [hb.2.1, hp1], ha_le1⟩ : a ∈ Set.Icc (-1) 1)
+        (⟨by dsimp [b]; linarith only [hb.2.2.2], by dsimp [b]; linarith only [hp0, hb.2.2.1]⟩ : -b ∈ Set.Icc (-1) 1)
         h1mth hth0 (by ring)
       rw [hpt] at hconv
       have h1mt : 1 - theta = (1 - 2 * y + b) / (a + b) := by
@@ -16787,7 +16790,7 @@ lemma pcSplit_three_point_info_upper {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : 
             have hmean1 : ∑ i, s.w i * (1 - 2 * s.x i) = m := by
               simp_rw [mul_sub, mul_one, umt_sum_sub_distrib, ← mul_assoc, mul_comm (s.w _) 2, mul_assoc,
                 ← Finset.mul_sum, s.hw_sum, s.hx_mean]
-              dsimp [m]; ring
+              dsimp [m]
             have hterm : ∀ i, s.w i * (((1 - 2 * s.x i + b) / (a + b)) * phiCap a +
                 ((a - (1 - 2 * s.x i)) / (a + b)) * phiCap b) =
                 (s.w i * (1 - 2 * s.x i + b)) * (phiCap a / (a + b)) +
@@ -16796,7 +16799,8 @@ lemma pcSplit_three_point_info_upper {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : 
             have hnum1 : ∑ i, s.w i * (1 - 2 * s.x i + b) = m + b := by
               simp_rw [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, s.hw_sum, one_mul, hmean1]
             have hnum2 : ∑ i, s.w i * (a - (1 - 2 * s.x i)) = a - m := by
-              simp_rw [mul_sub, umt_sum_sub_distrib, ← Finset.sum_mul, s.hw_sum, one_mul, hmean1]
+              rw [Finset.sum_congr rfl (fun i _ => mul_sub (s.w i) a (1 - 2 * s.x i)),
+                umt_sum_sub_distrib, ← Finset.sum_mul, s.hw_sum, one_mul, hmean1]
             rw [hnum1, hnum2]; ring
     have h_tanh_id : ((m + b) / (a + b)) * phiCap a + ((a - m) / (a + b)) * phiCap b =
         phiCap x - phiCap (m * x) + phiCap m := by
@@ -16809,10 +16813,16 @@ lemma pcSplit_three_point_info_upper {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : 
       have h1pmx : 0 < 1 + m * x := by nlinarith only [hx_pos, hm0]
       have h1mmx : 0 < 1 - m * x := by nlinarith only [hx_lt1, hm0, hm1]
       have h1m2 : 1 - m ^ 2 ≠ 0 := by nlinarith only [hm0, hm1]
+      have h_ab_eq : a + b = 2 * x * (1 - m ^ 2) / ((1 + m * x) * (1 - m * x)) := by
+        rw [hta, htb]; field_simp [h1pmx.ne', h1mmx.ne']; ring
+      have h_mb_eq : m + b = x * (1 - m ^ 2) / (1 - m * x) := by
+        rw [htb]; field_simp [h1mmx.ne']; ring
+      have h_am_eq : a - m = x * (1 - m ^ 2) / (1 + m * x) := by
+        rw [hta]; field_simp [h1pmx.ne']; ring
       have hcoeff1 : (m + b) / (a + b) = (1 + m * x) / 2 := by
-        rw [hta, htb]; field_simp [h1pmx.ne', h1mmx.ne', hx_pos.ne', h1m2]; ring
+        rw [h_mb_eq, h_ab_eq]; field_simp [h1pmx.ne', h1mmx.ne', hx_pos.ne', h1m2]; ring
       have hcoeff2 : (a - m) / (a + b) = (1 - m * x) / 2 := by
-        rw [hta, htb]; field_simp [h1pmx.ne', h1mmx.ne', hx_pos.ne', h1m2]; ring
+        rw [h_am_eq, h_ab_eq]; field_simp [h1pmx.ne', h1mmx.ne', hx_pos.ne', h1m2]; ring
       rw [hcoeff1, hcoeff2, hta, htb]
       linarith only [pc_phiCap_three_point_log_id hx_pos hx_lt1 hm0 hm1]
     exact ⟨hd0, by linarith only [hI_eq, hsum_le, h_tanh_id]⟩
@@ -16857,7 +16867,7 @@ lemma pcSplit_three_point_info_upper {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : 
       have hmean1 : ∑ i, s.w i * (1 - 2 * s.x i) = m := by
         simp_rw [mul_sub, mul_one, umt_sum_sub_distrib, ← mul_assoc, mul_comm (s.w _) 2, mul_assoc,
           ← Finset.mul_sum, s.hw_sum, s.hx_mean]
-        dsimp [m]; ring
+        dsimp [m]
       simp_rw [mul_add, Finset.sum_add_distrib, hmean1, hsum_del]
     have hsum_phi : ∑ i, s.w i * phiCap (1 - 2 * s.x i) ≤
         ((m + pcDelta p s) / a) * phiCap a + (pcDelta p s / b) * phiCap b := by
@@ -16865,8 +16875,10 @@ lemma pcSplit_three_point_info_upper {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : 
           ≤ ∑ i, s.w i * (((1 - 2 * s.x i + del i) / a) * phiCap a + (del i / b) * phiCap b) :=
             Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (hpt_le i) (s.hw_nn i))
         _ = ((m + pcDelta p s) / a) * phiCap a + (pcDelta p s / b) * phiCap b := by
-            simp_rw [mul_add, Finset.sum_add_distrib, mul_div_assoc', ← Finset.sum_mul, div_eq_mul_inv,
-              ← Finset.sum_mul, hsum_z, hsum_del]
+            have h1 : ∀ i, s.w i * (((1 - 2 * s.x i + del i) / a) * phiCap a + (del i / b) * phiCap b) =
+                (s.w i * (1 - 2 * s.x i + del i)) * (phiCap a / a) + (s.w i * del i) * (phiCap b / b) :=
+              fun i => by ring
+            simp_rw [h1, Finset.sum_add_distrib, ← Finset.sum_mul, hsum_z, hsum_del]; ring
     have hSB_eq : pcS_B B m = m * (phiCap a / a) - phiCap m := by
       unfold pcS_B
       have hmx_le : m ≤ Real.tanh (B / 2) := hmx.le
@@ -16896,14 +16908,14 @@ lemma pcSplit_symm {p B : ℝ} {k : ℕ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1) (hB0 : 
     ∃ s' : PCSplit (1 - p) B k, pcDelta (1 - p) s' = pcDelta p s ∧ pcInfo (1 - p) s' = pcInfo p s := by
   have hL_eq : pcL (1 - p) B = 1 - pcU p B := by
     unfold pcL pcU
-    have he := Real.exp_pos B
-    have h1 : 0 < p * Real.exp B + (1 - p) := by nlinarith only [hp0, hp1, he]
+    have he1 : 1 ≤ Real.exp B := Real.one_le_exp hB0
+    have h1 : 0 < p * Real.exp B + (1 - p) := by nlinarith only [hp0, hp1, he1]
     have h2 : (1 - p) + (1 - (1 - p)) * Real.exp B = p * Real.exp B + (1 - p) := by ring
     rw [h2]; field_simp [h1.ne']; ring
   have hU_eq : pcU (1 - p) B = 1 - pcL p B := by
     unfold pcL pcU
-    have he := Real.exp_pos B
-    have h1 : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp1, he]
+    have he1 : 1 ≤ Real.exp B := Real.one_le_exp hB0
+    have h1 : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp1, he1]
     have h2 : (1 - p) * Real.exp B + (1 - (1 - p)) = p + (1 - p) * Real.exp B := by ring
     rw [h2]; field_simp [h1.ne']; ring
   refine ⟨⟨s.w, fun i => 1 - s.x i, s.hw_nn, s.hw_sum,
@@ -16939,6 +16951,135 @@ lemma pcSplit_two_point_exists {p B x0 x1 : ℝ} (_hp0 : 0 ≤ p) (_hp1 : p ≤ 
   have hx_mean : ∑ i : Fin 2, w i * x i = p := by
     rw [Fin.sum_univ_two]; dsimp [w, x]; field_simp [hden.ne']; ring
   exact ⟨⟨w, x, hw_nn, hw_sum, hx_lo, hx_hi, hx_mean⟩, rfl, rfl, rfl, rfl⟩
+
+private lemma pc_binEntDeriv_strictAntiOn : StrictAntiOn binEntDeriv (Set.Ioo 0 1) := by
+  refine strictAntiOn_of_deriv_neg (convex_Ioo 0 1) ?_ ?_
+  · refine ContinuousOn.log ?_ (fun t ht => div_ne_zero (sub_pos.mpr ht.2).ne' ht.1.ne')
+    exact (continuousOn_const.sub continuousOn_id).div continuousOn_id (fun t ht => ht.1.ne')
+  · intro t ht
+    have ht_int : t ∈ Set.Ioo (0 : ℝ) 1 := by simpa [interior_Ioo] using ht
+    rw [(hasDerivAt_binEntDeriv ht_int.1 ht_int.2).deriv]
+    exact div_neg_of_neg_of_pos (by norm_num) (mul_pos ht_int.1 (sub_pos.mpr ht_int.2))
+
+private lemma pc_rg5_F_le_zero_aux {l u y : ℝ} (hl0 : 0 < l) (hu12 : 1 / 2 < u) (hu1 : u < 1)
+    (h2u1 : 0 < 2 * u - 1) (hy_pos : 0 < y) (hy_le_1mu : y ≤ 1 - u) (hy_lt1 : y < 1) :
+    ∀ z ∈ Set.Icc l u,
+      binEnt z - binEnt y - binEntDeriv y * (z - y) + (binKL u y / (2 * u - 1)) * max 0 (2 * z - 1) ≤ 0 := by
+  let c1 : ℝ := binKL u y / (2 * u - 1)
+  let F : ℝ → ℝ := fun z => binEnt z - binEnt y - binEntDeriv y * (z - y) + c1 * max 0 (2 * z - 1)
+  have hFu : F u = 0 := by
+    have hu_gt : 0 ≤ 2 * u - 1 := h2u1.le
+    have hid1 : binEnt y + binEntDeriv y * (u - y) - binEnt u = binKL u y := by
+      unfold binEnt binEntDeriv binKL
+      rw [Real.log_div (by linarith only [hy_lt1] : 0 < 1 - y).ne' hy_pos.ne',
+        Real.log_div (by linarith only [hu12] : 0 < u).ne' hy_pos.ne',
+        Real.log_div (by linarith only [hu1] : 0 < 1 - u).ne' (by linarith only [hy_lt1] : 0 < 1 - y).ne']
+      ring
+    have hcu : c1 * max 0 (2 * u - 1) = binKL u y := by
+      rw [max_eq_right hu_gt]; dsimp [c1]; field_simp [h2u1.ne']
+    dsimp [F]; rw [hcu]; linarith only [hid1]
+  intro z hz
+  have hz0 : 0 < z := lt_of_lt_of_le hl0 hz.1
+  have hz1 : z < 1 := lt_of_le_of_lt hz.2 hu1
+  have hbin_conc : binEnt z ≤ binEnt y + binEntDeriv y * (z - y) := by
+    have hkl := binKL_ge_two_sq hz0 hz1 hy_pos hy_lt1
+    have hid : binEnt y + binEntDeriv y * (z - y) - binEnt z = binKL z y := by
+      unfold binEnt binEntDeriv binKL
+      rw [Real.log_div (by linarith only [hy_lt1] : 0 < 1 - y).ne' hy_pos.ne',
+        Real.log_div hz0.ne' hy_pos.ne',
+        Real.log_div (by linarith only [hz1] : 0 < 1 - z).ne' (by linarith only [hy_lt1] : 0 < 1 - y).ne']
+      ring
+    linarith only [hkl, hid, sq_nonneg (z - y)]
+  rcases le_or_gt z (1 / 2) with hle12 | hgt12
+  · have hmax0 : max 0 (2 * z - 1) = 0 := max_eq_left (by linarith only [hle12])
+    dsimp [F]; rw [hmax0, mul_zero, add_zero]; linarith only [hbin_conc]
+  · let F2 : ℝ → ℝ := fun w => binEnt w - binEnt y - binEntDeriv y * (w - y) + c1 * (2 * w - 1)
+    have hF2_eq : ∀ w : ℝ, 1 / 2 ≤ w → F w = F2 w := fun w hw => by
+      dsimp [F, F2]; rw [max_eq_right (by linarith only [hw] : 0 ≤ 2 * w - 1)]
+    have hF2_cont : ContinuousOn F2 (Set.Icc (1 / 2) u) := by
+      have hbin_c : ContinuousOn binEnt (Set.Icc (1 / 2) u) :=
+        binEnt_continuous.continuousOn
+      exact ((hbin_c.sub continuousOn_const).sub
+        (continuousOn_const.mul (continuousOn_id.sub continuousOn_const))).add
+        (continuousOn_const.mul ((continuousOn_const.mul continuousOn_id).sub continuousOn_const))
+    have hderiv_u : 0 ≤ binEntDeriv u - binEntDeriv y + 2 * c1 := by
+      have hy_prod : y * (1 - y) ≤ u * (1 - u) := by nlinarith only [hy_le_1mu, hu12, hu1, hy_pos]
+      have hkl_y_ge : binKL (1 / 2) u ≤ binKL (1 / 2) y := by
+        unfold binKL
+        have h1u : (1 : ℝ) - 1 / 2 = 1 / 2 := by ring
+        rw [h1u]
+        have hu_pos : 0 < u := by linarith only [hu12]
+        have h1mu : 0 < 1 - u := by linarith only [hu1]
+        have h1my : 0 < 1 - y := by linarith only [hy_lt1]
+        have hlu0 : 0 < u * (1 - u) := mul_pos hu_pos h1mu
+        have hly0 : 0 < y * (1 - y) := mul_pos hy_pos h1my
+        have hid_u : (1 / 2 : ℝ) * Real.log ((1 / 2) / u) + (1 / 2) * Real.log ((1 / 2) / (1 - u)) =
+            -(1 / 2) * Real.log (4 * (u * (1 - u))) := by
+          rw [Real.log_div (by norm_num) hu_pos.ne',
+            Real.log_div (by norm_num) h1mu.ne',
+            Real.log_mul (by norm_num) hlu0.ne', Real.log_mul hu_pos.ne' h1mu.ne',
+            show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow, show (1 / 2 : ℝ) = 2⁻¹ by norm_num, Real.log_inv]
+          push_cast; ring
+        have hid_y : (1 / 2 : ℝ) * Real.log ((1 / 2) / y) + (1 / 2) * Real.log ((1 / 2) / (1 - y)) =
+            -(1 / 2) * Real.log (4 * (y * (1 - y))) := by
+          rw [Real.log_div (by norm_num) hy_pos.ne',
+            Real.log_div (by norm_num) h1my.ne',
+            Real.log_mul (by norm_num) hly0.ne', Real.log_mul hy_pos.ne' h1my.ne',
+            show (4 : ℝ) = 2 ^ 2 by norm_num, Real.log_pow, show (1 / 2 : ℝ) = 2⁻¹ by norm_num, Real.log_inv]
+          push_cast; ring
+        rw [hid_u, hid_y]
+        have hlog : Real.log (4 * (y * (1 - y))) ≤ Real.log (4 * (u * (1 - u))) :=
+          Real.log_le_log (by linarith only [hly0]) (by linarith only [hy_prod])
+        linarith only [hlog]
+      have hid_du : (2 * u - 1) * (binEntDeriv u - binEntDeriv y + 2 * c1) =
+          2 * (binKL (1 / 2) y - binKL (1 / 2) u) := by
+        have hc1_mul : (2 * u - 1) * (2 * c1) = 2 * binKL u y := by
+          dsimp [c1]; field_simp [h2u1.ne']; ring
+        have h_eq1 : (2 * u - 1) * (binEntDeriv u - binEntDeriv y + 2 * c1) =
+            (2 * u - 1) * binEntDeriv u - (2 * u - 1) * binEntDeriv y + 2 * binKL u y := by
+          rw [← hc1_mul]; ring
+        rw [h_eq1]
+        unfold binEntDeriv binKL
+        have h12 : (1 : ℝ) - 1 / 2 = 1 / 2 := by ring
+        have hu_pos : 0 < u := by linarith only [hu12]
+        have h1mu : 0 < 1 - u := by linarith only [hu1]
+        have h1my : 0 < 1 - y := by linarith only [hy_lt1]
+        rw [h12,
+          Real.log_div h1mu.ne' hu_pos.ne',
+          Real.log_div h1my.ne' hy_pos.ne',
+          Real.log_div (by norm_num) hy_pos.ne',
+          Real.log_div (by norm_num) h1my.ne',
+          Real.log_div (by norm_num) hu_pos.ne',
+          Real.log_div (by norm_num) h1mu.ne',
+          Real.log_div hu_pos.ne' hy_pos.ne',
+          Real.log_div h1mu.ne' h1my.ne']
+        ring
+      have hnonneg : 0 ≤ (2 * u - 1) * (binEntDeriv u - binEntDeriv y + 2 * c1) := by
+        linarith only [hid_du, hkl_y_ge]
+      exact nonneg_of_mul_nonneg_right hnonneg h2u1
+    have hF2_mono : MonotoneOn F2 (Set.Icc (1 / 2) u) := by
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun w => binEntDeriv w - binEntDeriv y + 2 * c1)
+        (convex_Icc (1 / 2) u) hF2_cont ?_ ?_
+      · intro w hw
+        have hw_int : w ∈ Set.Ioo (1 / 2) u := by simpa [interior_Icc] using hw
+        have hw0 : 0 < w := by linarith only [hw_int.1]
+        have hw1 : w < 1 := lt_trans hw_int.2 hu1
+        have dbin := hasDerivAt_binEnt hw0 hw1
+        have dlin1 : HasDerivAt (fun t : ℝ => binEntDeriv y * (t - y)) (binEntDeriv y) w :=
+          (((hasDerivAt_id' w).sub_const y).const_mul (binEntDeriv y)).congr_deriv (by ring)
+        have dlin2 : HasDerivAt (fun t : ℝ => c1 * (2 * t - 1)) (2 * c1) w :=
+          ((((hasDerivAt_id' w).const_mul 2).sub_const 1).const_mul c1).congr_deriv (by ring)
+        exact (((dbin.sub_const _).fun_sub dlin1).fun_add dlin2).hasDerivWithinAt
+      · intro w hw
+        have hw_int : w ∈ Set.Ioo (1 / 2) u := by simpa [interior_Icc] using hw
+        have hanti_bd : binEntDeriv u ≤ binEntDeriv w :=
+          (pc_binEntDeriv_strictAntiOn ⟨by linarith only [hw_int.1], lt_trans hw_int.2 hu1⟩
+            ⟨by linarith only [hu12], hu1⟩ hw_int.2).le
+        linarith only [hanti_bd, hderiv_u]
+    have hFz : F z ≤ F u := by
+      rw [hF2_eq z hgt12.le, hF2_eq u hu12.le]
+      exact hF2_mono ⟨hgt12.le, hz.2⟩ ⟨hu12.le, le_rfl⟩ hz.2
+    linarith only [hFz, hFu]
 
 lemma pcSplit_rg5_lower {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) (hB0 : 0 < B)
     (hmx : 1 - 2 * p < Real.tanh (B / 2)) (s : PCSplit p B k) :
@@ -16976,7 +17117,8 @@ lemma pcSplit_rg5_lower {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) 
     dsimp [l]; unfold pcL
     have h1 : 1 < Real.exp B := Real.one_lt_exp_iff.mpr hB0
     have hden : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp1, h1]
-    rw [div_lt_iff₀ hden]; nlinarith only [hp0, hp1, h1]
+    have h_gt1 : 1 < p + (1 - p) * Real.exp B := by nlinarith only [hp1, h1]
+    rw [div_lt_iff₀ hden]; nlinarith only [hp0, h_gt1]
   have hlu : l ≤ 1 - u := by
     have ha_ge_b : 1 - 2 * l ≥ 2 * u - 1 := by
       have h1 := htu.1; have h2 := htu.2
@@ -17023,7 +17165,9 @@ lemma pcSplit_rg5_lower {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) 
         _ = ((p - l) / (u - l)) * (2 * u - 1) := by
             rw [Finset.sum_congr rfl (fun i _ => hpt_eq i), ← Finset.sum_mul, ← Finset.sum_div,
               umt_sum_sub_distrib, s.hx_mean, ← Finset.sum_mul, s.hw_sum, one_mul]
-    unfold rg5_tmax; linarith
+    unfold rg5_tmax
+    rw [div_mul_eq_mul_div] at hsum_ub
+    linarith only [hsum_del, hsum_ub]
   refine ⟨hd_le_tmax, ?_⟩
   have hj := pcSplit_info_jensen_lower hp0.le hp1 hB0.le s
   have hd_nn : 0 ≤ pcDelta p s := hj.1
@@ -17049,7 +17193,8 @@ lemma pcSplit_rg5_lower {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) 
         unfold rg5_tmax
         have hul : 0 < u - l := by linarith
         have hrat : (p - l) / (u - l) < 1 := (div_lt_one hul).mpr (by linarith)
-        nlinarith
+        rw [← div_mul_eq_mul_div]
+        nlinarith only [hrat, h2u1]
       dsimp [v]; exact (div_lt_one h2u1).mpr (lt_of_le_of_lt h1 htmax_lt)
     have h1mv : 0 < 1 - v := sub_pos.mpr hv_lt1
     have hy_ge_l : l ≤ y := by
@@ -17223,11 +17368,13 @@ lemma pcSplit_rg5_lower {p B : ℝ} {k : ℕ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) 
         ring
       have hvd : pcDelta p s = v * (2 * u - 1) := by dsimp [v]; field_simp [h2u1.ne']
       rw [hvd]; dsimp [c1]; rw [hkl]; field_simp [h2u1.ne']
+    have hpy_mul : binEntDeriv y * (p - y) = v * (binEntDeriv y * (u - y)) := by
+      rw [hpy_eq]; ring
     have hsum_bin_le : ∑ i, s.w i * binEnt (s.x i) ≤ (1 - v) * binEnt y + v * binEnt u := by
-      linarith
+      linarith only [hsum_F, hsum_exp, hpy_mul, hc1_eq]
     unfold pcInfo
     dsimp [v, y] at hsum_bin_le ⊢
-    linarith
+    linarith only [hsum_bin_le]
 
 lemma pcSplit_from_rg5 {p B t : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) (hB0 : 0 < B)
     (hmx : 1 - 2 * p < Real.tanh (B / 2))
@@ -17301,7 +17448,8 @@ lemma pcSplit_from_rg5 {p B t : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) (hB0 : 0 
         unfold rg5_tmax
         have hul : 0 < u - l := by linarith
         have hrat : (p - l) / (u - l) < 1 := (div_lt_one hul).mpr (by linarith)
-        nlinarith
+        rw [← div_mul_eq_mul_div]
+        nlinarith only [hrat, h2u1]
       dsimp [v]; exact (div_lt_one h2u1).mpr (lt_of_le_of_lt htmax htmax_lt)
     have h1mv : 0 < 1 - v := sub_pos.mpr hv_lt1
     have hy_ge_l : l ≤ y := by
@@ -17325,15 +17473,14 @@ lemma pcSplit_from_rg5 {p B t : ℝ} (hp0 : 0 < p) (hp1 : p ≤ 1 / 2) (hB0 : 0 
         linarith
       linarith
     have hw_eq1 : s.w 1 = v := by
-      rw [hw1]; dsimp [y]; field_simp [h1mv.ne', (sub_pos.mpr hy_lt_u).ne']
-      have : (u - p) * (1 - v) + (p - u * v) = u - p + v * (p - u) := by ring
-      clear this
-      -- Wait: `(p - (p - u*v)/(1 - v)) / (u - (p - u*v)/(1 - v)) = ((u - p)*v) / (u - p) = v`!
+      rw [hw1]; dsimp [y]
       have hid : p - (p - u * v) / (1 - v) = (u - p) * v / (1 - v) := by
         field_simp [h1mv.ne']; ring
       have hid2 : u - (p - u * v) / (1 - v) = (u - p) / (1 - v) := by
         field_simp [h1mv.ne']; ring
-      rw [hid, hid2]; field_simp [h1mv.ne', (by linarith : u - p ≠ 0)]
+      rw [hid, hid2]
+      have hup_ne : u - p ≠ 0 := by linarith only [hy_le_p, hy_lt_u]
+      field_simp [h1mv.ne', hup_ne]
     have hw_eq0 : s.w 0 = 1 - v := by
       have hsum := s.hw_sum; rw [Fin.sum_univ_two, hw_eq1] at hsum; linarith
     refine ⟨s, ?_, ?_⟩
@@ -17356,7 +17503,7 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
   have hm1 : m ≤ 1 := by dsimp [m]; linarith
   have hb := pcL_pcU_bounds hp0 (by linarith) hB0.le
   rcases eq_or_lt_of_le hp0 with rfl | hp_pos
-  · have hm_eq1 : 1 - 2 * (0 : ℝ) = 1 := by norm_num
+  · have hm_eq1 : m = 1 := by dsimp [m]; norm_num
     rw [hm_eq1]
     have hx_lt1 : x < 1 := pc_tanh_lt_one q
     have hSB1 : pcS_B B 1 = 0 := by
@@ -17371,7 +17518,7 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
     have htu := pcL_pcU_tanh hm0 hm_lt1 hB0.le
     rcases le_or_gt m x with hmx | hxm
     · rcases eq_or_lt_of_le hp1 with rfl | hp_lt12
-      · have hm_eq0 : 1 - 2 * (1 / 2 : ℝ) = 0 := by norm_num
+      · have hm_eq0 : m = 0 := by dsimp [m]; norm_num
         rw [hm_eq0]
         have hx_pos : 0 < x := pc_tanh_pos_of_pos (by dsimp [q]; linarith)
         have hSB0 : pcS_B B 0 = 0 := by
@@ -17384,7 +17531,12 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
           unfold pcL
           have h1 : 1 < Real.exp B := Real.one_lt_exp_iff.mpr hB0
           have hden : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp1, h1]
-          rw [div_lt_iff₀ hden]; nlinarith only [hp0, hp1, h1]
+          have h_gt1 : 1 < p + (1 - p) * Real.exp B := by nlinarith only [hp1, h1]
+          rw [div_lt_iff₀ hden]; nlinarith only [hp0, h_gt1]
+        have htu2 : 2 * pcU p B - 1 = Real.tanh (q - (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))) := by
+          simpa [show (1 - m) / 2 = p by dsimp [m]; ring] using htu.2
+        have htu1 : 1 - 2 * pcL p B = Real.tanh (q + (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))) := by
+          simpa [show (1 - m) / 2 = p by dsimp [m]; ring] using htu.1
         obtain ⟨s, hw0, hw1, hx0, hx1⟩ :=
           pcSplit_two_point_exists hp0 (by linarith) hB0.le le_rfl hl_lt_p.le hp1
             (by -- `1/2 ≤ pcU p B` since `m ≤ x`!
@@ -17395,7 +17547,7 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
                 have h1 := pc_tanh_strictMono (lt_of_not_ge hqv)
                 rw [htm] at h1; linarith
               have hb_nn : 0 ≤ 2 * pcU p B - 1 := by
-                rw [htu.2]; exact pc_tanh_nonneg_of_nonneg (by linarith)
+                rw [htu2]; exact pc_tanh_nonneg_of_nonneg (by linarith)
               linarith) (by linarith)
         refine ⟨s, ?_, ?_⟩
         · unfold pcDelta
@@ -17404,7 +17556,7 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
           have hsum := s.hx_mean
           rw [Fin.sum_univ_two, hx0, hx1] at hsum
           linarith
-        · have ha_eq : 1 - 2 * pcL p B = Real.tanh (q + (1 / 2) * Real.log ((1 + m) / (1 - m))) := htu.1
+        · have ha_eq : 1 - 2 * pcL p B = Real.tanh (q + (1 / 2) * Real.log ((1 + m) / (1 - m))) := htu1
           have ha_pos : 0 < 1 - 2 * pcL p B := by linarith
           have ha_le1 : 1 - 2 * pcL p B ≤ 1 := by linarith [hb.1]
           have hG_eq : pcG (q + (1 / 2) * Real.log ((1 + m) / (1 - m))) =
@@ -17416,7 +17568,7 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
               dsimp [q]; linarith
             unfold pcG; rw [umt_ite_neg hqv_pos.ne', ← ha_eq]
           have hSB_eq : pcS_B B m = m * (phiCap (1 - 2 * pcL p B) / (1 - 2 * pcL p B)) - phiCap m := by
-            unfold pcS_B; rw [umt_ite_pos hmx, umt_ite_pos hm_lt1]; dsimp [q]; rw [hG_eq]
+            unfold pcS_B; rw [umt_ite_pos hmx, umt_ite_pos hm_lt1, hG_eq]
           have hbin_eq : ∀ y : ℝ, binEnt y = Real.log 2 - phiCap (1 - 2 * y) := by
             intro y; unfold phiCap
             have h1 : (1 + (1 - 2 * y)) / 2 = 1 - y := by ring
@@ -17426,18 +17578,28 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
           have hid : 1 - 2 * p = m := rfl
           rw [hid]
           have hcoeff : (1 / 2 - p) / (1 / 2 - pcL p B) = m / (1 - 2 * pcL p B) := by
-            dsimp [m]; field_simp [(by linarith : 1 / 2 - pcL p B ≠ 0), ha_pos.ne']; ring
-          rw [hcoeff]; ring
+            dsimp [m]; field_simp [(by linarith : 1 / 2 - pcL p B ≠ 0), ha_pos.ne']
+          have hw01 : (1 / 2 - p) / (1 / 2 - pcL p B) + (p - pcL p B) / (1 / 2 - pcL p B) = 1 := by
+            field_simp [(by linarith : 1 / 2 - pcL p B ≠ 0)]; ring
+          rw [hcoeff] at hw01 ⊢
+          have hsub : (p - pcL p B) / (1 / 2 - pcL p B) = 1 - m / (1 - 2 * pcL p B) := by linarith only [hw01]
+          rw [hsub]; ring
     · have hl_lt_p : pcL p B < p := by
         unfold pcL
         have h1 : 1 < Real.exp B := Real.one_lt_exp_iff.mpr hB0
         have hden : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp1, h1]
-        rw [div_lt_iff₀ hden]; nlinarith only [hp0, hp1, h1]
+        have h_gt1 : 1 < p + (1 - p) * Real.exp B := by nlinarith only [hp1, h1]
+        rw [div_lt_iff₀ hden]; nlinarith only [hp0, h_gt1]
       have hp_lt_u : p < pcU p B := by
         unfold pcU
         have h1 : 1 < Real.exp B := Real.one_lt_exp_iff.mpr hB0
         have hden : 0 < p * Real.exp B + (1 - p) := by nlinarith only [hp0, hp1, h1]
-        rw [lt_div_iff₀ hden]; nlinarith only [hp0, hp1, h1]
+        have h_gt1 : 1 < p * Real.exp B + (1 - p) := by nlinarith only [hp0, h1]
+        rw [lt_div_iff₀ hden]; nlinarith only [hp0, h_gt1]
+      have htu1 : 1 - 2 * pcL p B = Real.tanh (q + (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))) := by
+        simpa [show (1 - m) / 2 = p by dsimp [m]; ring] using htu.1
+      have htu2 : 2 * pcU p B - 1 = Real.tanh (q - (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))) := by
+        simpa [show (1 - m) / 2 = p by dsimp [m]; ring] using htu.2
       have hu_le : pcU p B ≤ 1 / 2 := by
         have hv_gt_q : q < (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m)) := by
           have htm : Real.tanh ((1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))) = m :=
@@ -17449,7 +17611,7 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
             · exact (pc_tanh_strictMono hlt).le
           rw [htm] at h1; linarith
         have hb_neg : 2 * pcU p B - 1 < 0 := by
-          rw [htu.2]
+          rw [htu2]
           have h1 : Real.tanh (q - (1 / 2) * Real.log ((1 + m) / (1 - m))) < Real.tanh 0 :=
             pc_tanh_strictMono (by linarith)
           have ht0 : Real.tanh 0 = 0 := by rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq]; simp
@@ -17467,8 +17629,8 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
         linarith
       · set a := 1 - 2 * pcL p B
         set b := 2 * pcU p B - 1
-        have ha_eq : a = Real.tanh (q + (1 / 2) * Real.log ((1 + m) / (1 - m))) := htu.1
-        have hb_eq : b = Real.tanh (q - (1 / 2) * Real.log ((1 + m) / (1 - m))) := htu.2
+        have ha_eq : a = Real.tanh (q + (1 / 2) * Real.log ((1 + m) / (1 - m))) := htu1
+        have hb_eq : b = Real.tanh (q - (1 / 2) * Real.log ((1 + m) / (1 - m))) := htu2
         have hbin_eq : ∀ y : ℝ, binEnt y = Real.log 2 - phiCap (1 - 2 * y) := by
           intro y; unfold phiCap
           have h1 : (1 + (1 - 2 * y)) / 2 = 1 - y := by ring
@@ -17480,13 +17642,13 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
           have h_id_1 : 1 - 2 * pcU p B = -b := by dsimp [b]; ring
           rw [h_id_1, pc_phiCap_even b]
           have h1 : (pcU p B - p) / (pcU p B - pcL p B) = (m + b) / (a + b) := by
-            have hab_pos : 0 < a + b := by dsimp [a, b]; linarith
-            have hul_pos : 0 < pcU p B - pcL p B := by linarith
-            dsimp [m, a, b]; field_simp [hul_pos.ne', hab_pos.ne']; ring
+            have h1_num : pcU p B - p = (m + b) / 2 := by dsimp [m, b]; ring
+            have h1_den : pcU p B - pcL p B = (a + b) / 2 := by dsimp [a, b]; ring
+            rw [h1_num, h1_den, div_div_div_cancel_right₀ _ two_ne_zero]
           have h2 : (p - pcL p B) / (pcU p B - pcL p B) = (a - m) / (a + b) := by
-            have hab_pos : 0 < a + b := by dsimp [a, b]; linarith
-            have hul_pos : 0 < pcU p B - pcL p B := by linarith
-            dsimp [m, a, b]; field_simp [hul_pos.ne', hab_pos.ne']; ring
+            have h2_num : p - pcL p B = (a - m) / 2 := by dsimp [m, a]; ring
+            have h2_den : pcU p B - pcL p B = (a + b) / 2 := by dsimp [a, b]; ring
+            rw [h2_num, h2_den, div_div_div_cancel_right₀ _ two_ne_zero]
           rw [h1, h2]
           have hid : 1 - 2 * p = m := rfl
           rw [hid]
@@ -17517,9 +17679,17 @@ lemma pcSplit_zero_gain_witness {p B : ℝ} (hp0 : 0 ≤ p) (hp1 : p ≤ 1 / 2) 
           have h1mmx : 0 < 1 - m * x := by nlinarith only [hx_lt1, hm0, hm_lt1]
           have h1m2 : 1 - m ^ 2 ≠ 0 := by nlinarith only [hm0, hm_lt1]
           have hcoeff1 : (m + b) / (a + b) = (1 + m * x) / 2 := by
-            rw [hta, htb]; field_simp [h1pmx.ne', h1mmx.ne', hx_pos.ne', h1m2]; ring
+            have h_ab_eq : a + b = 2 * x * (1 - m ^ 2) / ((1 + m * x) * (1 - m * x)) := by
+              rw [hta, htb]; field_simp [h1pmx.ne', h1mmx.ne']; ring
+            have h_mb_eq : m + b = x * (1 - m ^ 2) / (1 - m * x) := by
+              rw [htb]; field_simp [h1mmx.ne']; ring
+            rw [h_mb_eq, h_ab_eq]; field_simp [h1pmx.ne', h1mmx.ne', hx_pos.ne', h1m2]; ring
           have hcoeff2 : (a - m) / (a + b) = (1 - m * x) / 2 := by
-            rw [hta, htb]; field_simp [h1pmx.ne', h1mmx.ne', hx_pos.ne', h1m2]; ring
+            have h_ab_eq : a + b = 2 * x * (1 - m ^ 2) / ((1 + m * x) * (1 - m * x)) := by
+              rw [hta, htb]; field_simp [h1pmx.ne', h1mmx.ne']; ring
+            have h_am_eq : a - m = x * (1 - m ^ 2) / (1 + m * x) := by
+              rw [hta]; field_simp [h1pmx.ne']; ring
+            rw [h_am_eq, h_ab_eq]; field_simp [h1pmx.ne', h1mmx.ne', hx_pos.ne', h1m2]; ring
           rw [hcoeff1, hcoeff2, hta, htb]
           exact pc_phiCap_three_point_log_id hx_pos hx_lt1 hm0 hm_lt1
         have hSB_eq : pcS_B B m = phiCap x - phiCap (m * x) := by
@@ -17544,7 +17714,8 @@ lemma pc_phiCap_lt_three_fourths_sq {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
     have hm' : StrictMonoOn (fun t : ℝ => (3 / 2 : ℝ) * t - phiCapDeriv t) (Set.Icc 0 c) := by
       refine strictMonoOn_of_deriv_pos (convex_Icc 0 c) ?_ ?_
       · refine (continuousOn_const.mul continuousOn_id).sub ?_
-        refine (ContinuousOn.log ?_ (fun t ht => (by linarith [ht.2, hc_lt1] : 1 - t ≠ 0))).const_mul (1 / 2)
+        refine (ContinuousOn.log ?_ (fun t ht =>
+          div_ne_zero (by linarith only [ht.1] : 1 + t ≠ 0) (by linarith only [ht.2, hc_lt1] : 1 - t ≠ 0))).const_mul (1 / 2)
         exact (continuousOn_const.add continuousOn_id).div (continuousOn_const.sub continuousOn_id)
           (fun t ht => by linarith [ht.2, hc_lt1])
       · intro t ht
@@ -17590,7 +17761,10 @@ lemma pc_phiCap_lt_three_fourths_sq {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
           push_cast at hq
           exact hq
         have hcr : (2 * (ratLogGeOneHi (4 / 3) 2 : ℝ) + (ratLogGeOneHi (9 / 8) 2 : ℝ)) < 3 / 4 := by
-          exact_mod_cast hcert
+          have hcr' : ((2 * ratLogGeOneHi (4 / 3) 2 + ratLogGeOneHi (9 / 8) 2 : ℚ) : ℝ) < ((3 / 4 : ℚ) : ℝ) :=
+            Rat.cast_lt.mpr hcert
+          push_cast at hcr'
+          exact hcr'
         push_cast at h1 h2; linarith
       linarith
     have h_conc : ConcaveOn ℝ (Set.Icc c 1) h := by
@@ -17626,13 +17800,117 @@ lemma pc_phiCap_lt_three_fourths_sq {a : ℝ} (ha0 : 0 < a) (ha1 : a ≤ 1) :
       have hmin : 0 < (1 - theta) • h c + theta • h 1 := by
         simp only [smul_eq_mul]
         rcases eq_or_lt_of_le hth0 with h0 | hpos
-        · have h1m : 1 - theta = 1 := by linarith
-          rw [← h0, h1m]; linarith
+        · have h1m : 1 - theta = 1 := by linarith only [h0]
+          rw [h1m, ← h0]; linarith only [hc_pos_h]
         · have h1nn : 0 ≤ (1 - theta) * h c := mul_nonneg h1mth hc_pos_h.le
           have h2p : 0 < theta * h 1 := mul_pos hpos h1_pos_h
           linarith
       linarith
     dsimp [h] at ha_pos_h; linarith
+
+private lemma pc_join_tanh_id {q : ℝ} (hq_pos : 0 < q) :
+    Real.tanh q * pcG (2 * q) - phiCap (Real.tanh q) = phiCap (Real.tanh q) - phiCap (Real.tanh q ^ 2) := by
+  set x := Real.tanh q
+  have ht2q : Real.tanh (2 * q) = 2 * x / (1 + x ^ 2) := by
+    rw [Real.tanh_eq_sinh_div_cosh, show 2 * q = q + q by ring]
+    have hsh : Real.sinh (q + q) = 2 * Real.sinh q * Real.cosh q := by
+      rw [Real.sinh_eq, Real.sinh_eq, Real.cosh_eq, Real.exp_add,
+        show -(q + q) = -q + -q by ring, Real.exp_add]; ring
+    have hch : Real.cosh (q + q) = Real.cosh q ^ 2 + Real.sinh q ^ 2 := by
+      rw [Real.cosh_eq, Real.cosh_eq, Real.sinh_eq, Real.exp_add,
+        show -(q + q) = -q + -q by ring, Real.exp_add]; ring
+    rw [hsh, hch]; dsimp [x]; rw [Real.tanh_eq_sinh_div_cosh]
+    have hc := (pc_cosh_pos q).ne'
+    have hden : Real.cosh q ^ 2 + Real.sinh q ^ 2 ≠ 0 := by positivity
+    field_simp [hc, hden]
+  have hG2q : pcG (2 * q) = phiCap (2 * x / (1 + x ^ 2)) / (2 * x / (1 + x ^ 2)) := by
+    unfold pcG; rw [umt_ite_neg (by linarith only [hq_pos] : 2 * q ≠ 0), ht2q]
+  have hx_pos : 0 < x := pc_tanh_pos_of_pos hq_pos
+  have hx_lt1 : x < 1 := pc_tanh_lt_one q
+  have h1px : 0 < 1 + x := by linarith only [hx_pos]
+  have h1mx : 0 < 1 - x := by linarith only [hx_lt1]
+  have h1x2 : 0 < 1 + x ^ 2 := by positivity
+  have h2x_lt : 2 * x / (1 + x ^ 2) < 1 := by
+    rw [div_lt_one h1x2]; nlinarith only [hx_lt1]
+  have hphi_2x : phiCap (2 * x / (1 + x ^ 2)) =
+      ((1 + x) ^ 2 / (1 + x ^ 2)) * Real.log (1 + x) +
+      ((1 - x) ^ 2 / (1 + x ^ 2)) * Real.log (1 - x) - Real.log (1 + x ^ 2) := by
+    rw [phiCap_eq_binKL_half (div_nonneg (by positivity) h1x2.le) h2x_lt.le]
+    unfold binKL
+    have he1 : (1 + 2 * x / (1 + x ^ 2)) / 2 = (1 + x) ^ 2 / (2 * (1 + x ^ 2)) := by
+      field_simp [h1x2.ne']; ring
+    have he2 : 1 - (1 + x) ^ 2 / (2 * (1 + x ^ 2)) = (1 - x) ^ 2 / (2 * (1 + x ^ 2)) := by
+      field_simp [h1x2.ne']; ring
+    have hd1 : (1 + x) ^ 2 / (2 * (1 + x ^ 2)) / (1 / 2 : ℝ) = (1 + x) ^ 2 / (1 + x ^ 2) := by
+      rw [div_div, mul_comm 2 (1 + x ^ 2), mul_assoc, show (2 : ℝ) * (1 / 2 : ℝ) = 1 by norm_num, mul_one]
+    have hd2 : (1 - x) ^ 2 / (2 * (1 + x ^ 2)) / (1 - 1 / 2 : ℝ) = (1 - x) ^ 2 / (1 + x ^ 2) := by
+      rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, div_div, mul_comm 2 (1 + x ^ 2), mul_assoc,
+        show (2 : ℝ) * (1 / 2 : ℝ) = 1 by norm_num, mul_one]
+    rw [he1, he2, hd1, hd2, Real.log_div (pow_pos h1px 2).ne' h1x2.ne',
+      Real.log_div (pow_pos h1mx 2).ne' h1x2.ne', Real.log_pow, Real.log_pow]
+    push_cast; ring
+  have hpx : phiCap x = ((1 + x) / 2) * Real.log (1 + x) + ((1 - x) / 2) * Real.log (1 - x) := by
+    rw [phiCap_eq_binKL_half (by linarith only [hx_pos]) hx_lt1.le]; unfold binKL
+    have h1 : 1 - (1 + x) / 2 = (1 - x) / 2 := by ring
+    have hd1 : (1 + x) / 2 / (1 / 2 : ℝ) = 1 + x := by ring
+    have hd2 : (1 - x) / 2 / (1 - 1 / 2 : ℝ) = 1 - x := by ring
+    rw [h1, hd1, hd2]
+  have hpx2 : phiCap (x ^ 2) = ((1 + x ^ 2) / 2) * Real.log (1 + x ^ 2) +
+      ((1 - x ^ 2) / 2) * (Real.log (1 + x) + Real.log (1 - x)) := by
+    rw [phiCap_eq_binKL_half (by nlinarith only [hx_pos]) (by nlinarith only [hx_pos, hx_lt1])]
+    unfold binKL
+    have h1 : 1 - (1 + x ^ 2) / 2 = (1 - x ^ 2) / 2 := by ring
+    have hd1 : (1 + x ^ 2) / 2 / (1 / 2 : ℝ) = 1 + x ^ 2 := by ring
+    have hd2 : (1 - x ^ 2) / 2 / (1 - 1 / 2 : ℝ) = 1 - x ^ 2 := by ring
+    have hsq : 1 - x ^ 2 = (1 + x) * (1 - x) := by ring
+    rw [h1, hd1, hd2, hsq, Real.log_mul h1px.ne' h1mx.ne']
+  have hmul_eq : x * (phiCap (2 * x / (1 + x ^ 2)) / (2 * x / (1 + x ^ 2))) =
+      ((1 + x ^ 2) / 2) * phiCap (2 * x / (1 + x ^ 2)) := by
+    field_simp [hx_pos.ne', h1x2.ne']
+  rw [hG2q, hmul_eq, hphi_2x, hpx, hpx2]
+  field_simp [h1x2.ne']; ring
+
+private lemma pc_phiCapDeriv_ge_id {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+    z ≤ phiCapDeriv z := by
+  have hm : MonotoneOn (fun w : ℝ => phiCapDeriv w - w) (Set.Icc 0 z) := by
+    refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun w : ℝ => 1 / (1 - w ^ 2) - 1)
+      (convex_Icc 0 z) ?_ ?_ ?_
+    · refine ((ContinuousOn.log ?_ (fun w hw =>
+        div_ne_zero (by linarith only [hw.1] : 1 + w ≠ 0) (by linarith only [hw.2, hz1] : 1 - w ≠ 0))).const_mul (1 / 2)).sub continuousOn_id
+      exact (continuousOn_const.add continuousOn_id).div (continuousOn_const.sub continuousOn_id)
+        (fun w hw => by linarith only [hw.2, hz1])
+    · intro w hw
+      have hw_int : w ∈ Set.Ioo (0 : ℝ) z := by simpa [interior_Icc] using hw
+      have dphi := hasDerivAt_phiCapDeriv (by linarith only [hw_int.1]) (lt_trans hw_int.2 hz1)
+      exact (dphi.fun_sub (hasDerivAt_id' w)).hasDerivWithinAt
+    · intro w hw
+      have hw_int : w ∈ Set.Ioo (0 : ℝ) z := by simpa [interior_Icc] using hw
+      have hw1 : w < 1 := lt_trans hw_int.2 hz1
+      have h1w2 : 0 < 1 - w ^ 2 := by nlinarith only [hw_int.1, hw1]
+      have hle : 1 ≤ 1 / (1 - w ^ 2) := (one_le_div h1w2).mpr (by nlinarith only [hw_int.1])
+      linarith only [hle]
+  have h0z := hm ⟨le_rfl, hz0.le⟩ ⟨hz0.le, le_rfl⟩ hz0.le
+  have h0_eq : phiCapDeriv 0 - 0 = 0 := by simp [phiCapDeriv]
+  linarith only [h0z, h0_eq]
+
+private lemma pc_tanh_add_le {x1 x2 : ℝ} (hx1 : 0 ≤ x1) (hx2 : 0 ≤ x2) :
+    Real.tanh (x1 + x2) ≤ Real.tanh x1 + Real.tanh x2 := by
+  have h1 := pc_tanh_nonneg_of_nonneg hx1
+  have h2 := pc_tanh_nonneg_of_nonneg hx2
+  have hc1 := (pc_cosh_pos x1).ne'
+  have hc2 := (pc_cosh_pos x2).ne'
+  have hch : Real.cosh (x1 + x2) = Real.cosh x1 * Real.cosh x2 + Real.sinh x1 * Real.sinh x2 := by
+    rw [Real.cosh_eq, Real.cosh_eq, Real.cosh_eq, Real.sinh_eq, Real.sinh_eq,
+      show -(x1 + x2) = -x1 + -x2 by ring, Real.exp_add, Real.exp_add]; ring
+  have hsh : Real.sinh (x1 + x2) = Real.sinh x1 * Real.cosh x2 + Real.cosh x1 * Real.sinh x2 := by
+    rw [Real.sinh_eq, Real.sinh_eq, Real.sinh_eq, Real.cosh_eq, Real.cosh_eq,
+      show -(x1 + x2) = -x1 + -x2 by ring, Real.exp_add, Real.exp_add]; ring
+  have hden : Real.cosh (x1 + x2) ≠ 0 := (pc_cosh_pos (x1 + x2)).ne'
+  have hden2 : 0 < 1 + Real.tanh x1 * Real.tanh x2 := by nlinarith only [h1, h2]
+  have heq : Real.tanh (x1 + x2) = (Real.tanh x1 + Real.tanh x2) / (1 + Real.tanh x1 * Real.tanh x2) := by
+    rw [Real.tanh_eq_sinh_div_cosh, hsh, hch, Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh]
+    field_simp [hc1, hc2, hden, hden2.ne']; ring
+  rw [heq]; exact div_le_self (by linarith only [h1, h2]) (by nlinarith only [h1, h2])
 
 /-- **PC1a**: Zero-gain capacity `S_B(m)`, single-column optimality on `[x, 1]`,
 concavity bound `κ ≤ 2 g(q)`, and `RG5` constrained-branch optimizer elimination (`S'(t) ≤ κ → S(t) < s_0`). -/
@@ -17663,162 +17941,52 @@ theorem pc1a_capped_optimizer_MB :
   · intro B m hB0 hm0 hm1 p
     have hp0 : 0 ≤ p := by dsimp [p]; linarith
     have hp1 : p ≤ 1 / 2 := by dsimp [p]; linarith
-    refine ⟨?_, pcSplit_zero_gain_witness hp0 hp1 hB0⟩
-    intro k s hd0
-    rcases eq_or_lt_of_le hp0 with hp_eq0 | hp_pos
-    · have hm_eq1 : m = 1 := by dsimp [p] at hp_eq0; linarith
-      have hx_lt1 : Real.tanh (B / 2) < 1 := pc_tanh_lt_one _
-      have hSB1 : pcS_B B 1 = 0 := by unfold pcS_B; rw [umt_ite_neg (not_le.mpr hx_lt1), one_mul, sub_self]
-      have hxi0 : ∀ i, s.x i = 0 := fun i => by
-        have hl : pcL 0 B = 0 := by simp [pcL]
-        have hu : pcU 0 B = 0 := by simp [pcU]
-        have hlo := s.hx_lo i; have hhi := s.hx_hi i
-        rw [← hp_eq0, hl] at hlo; rw [← hp_eq0, hu] at hhi; linarith
-      have hI0 : pcInfo p s = 0 := by
-        unfold pcInfo; rw [← hp_eq0, binEnt_zero, zero_sub]
-        have hsum0 : ∑ i, s.w i * binEnt (s.x i) = 0 :=
-          Finset.sum_eq_zero (fun i _ => by rw [hxi0 i, binEnt_zero, mul_zero])
-        rw [hsum0]; ring
-      rw [hm_eq1, hSB1, hI0]
-    · have h3 := pcSplit_three_point_info_upper hp_pos hp1 hB0 s
-      rcases le_or_gt (Real.tanh (B / 2)) m with hxm | hmx
-      · have hSB_eq : pcS_B B m = phiCap (Real.tanh (B / 2)) - phiCap (m * Real.tanh (B / 2)) := by
-          unfold pcS_B
-          rcases eq_or_lt_of_le hxm with heq | hlt
-          · rw [← heq, umt_ite_pos le_rfl]
-            have hm_lt1 : m < 1 := by dsimp [p] at hp_pos; linarith
-            rw [umt_ite_pos hm_lt1]
-            have hq_pos : 0 < B / 2 := by linarith
-            have htx : (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m)) = B / 2 := by
-              rw [← heq, pc_one_add_tanh_div (B / 2), Real.log_exp]; ring
-            rw [htx]
-            -- Simplify `x * pcG B - phiCap x = phiCap x - phiCap (x^2)`:
-            have hx_eq : m = Real.tanh (B / 2) := heq.symm
-            set q := B / 2
-            set x := Real.tanh q
-            have ht2q : Real.tanh (2 * q) = 2 * x / (1 + x ^ 2) := by
-              rw [Real.tanh_eq_sinh_div_cosh, show 2 * q = q + q by ring]
-              have hsh : Real.sinh (q + q) = 2 * Real.sinh q * Real.cosh q := by
-                rw [Real.sinh_eq, Real.sinh_eq, Real.cosh_eq, Real.exp_add, Real.exp_neg]; ring
-              have hch : Real.cosh (q + q) = Real.cosh q ^ 2 + Real.sinh q ^ 2 := by
-                rw [Real.cosh_eq, Real.cosh_eq, Real.sinh_eq, Real.exp_add, Real.exp_neg]; ring
-              rw [hsh, hch]; dsimp [x]; rw [Real.tanh_eq_sinh_div_cosh]
-              have hc := (pc_cosh_pos q).ne'
-              have hden : Real.cosh q ^ 2 + Real.sinh q ^ 2 ≠ 0 := by positivity
-              field_simp [hc, hden]; ring
-            have hG2q : pcG (2 * q) = phiCap (2 * x / (1 + x ^ 2)) / (2 * x / (1 + x ^ 2)) := by
-              unfold pcG; rw [umt_ite_neg (by linarith : 2 * q ≠ 0), ht2q]
-            have hx_pos : 0 < x := pc_tanh_pos_of_pos hq_pos
-            have hx_lt1 : x < 1 := pc_tanh_lt_one q
-            have h1px : 0 < 1 + x := by linarith
-            have h1mx : 0 < 1 - x := by linarith
-            have h1x2 : 0 < 1 + x ^ 2 := by positivity
-            have h2x_lt : 2 * x / (1 + x ^ 2) < 1 := by
-              rw [div_lt_one h1x2]; nlinarith
-            have hphi_2x : phiCap (2 * x / (1 + x ^ 2)) =
-                ((1 + x) ^ 2 / (1 + x ^ 2)) * Real.log (1 + x) +
-                ((1 - x) ^ 2 / (1 + x ^ 2)) * Real.log (1 - x) - Real.log (1 + x ^ 2) := by
-              rw [phiCap_eq_binKL_half (by positivity : -1 ≤ 2 * x / (1 + x ^ 2)) h2x_lt.le]
-              unfold binKL
-              have he1 : (1 + 2 * x / (1 + x ^ 2)) / 2 = (1 + x) ^ 2 / (2 * (1 + x ^ 2)) := by
-                field_simp [h1x2.ne']; ring
-              have he2 : 1 - (1 + x) ^ 2 / (2 * (1 + x ^ 2)) = (1 - x) ^ 2 / (2 * (1 + x ^ 2)) := by
-                field_simp [h1x2.ne']; ring
-              have hd1 : (1 + x) ^ 2 / (2 * (1 + x ^ 2)) / (1 / 2 : ℝ) = (1 + x) ^ 2 / (1 + x ^ 2) := by
-                rw [div_div_eq_mul_div, mul_comm ((1 + x) ^ 2) 2, mul_div_mul_left _ _ two_ne_zero]
-              have hd2 : (1 - x) ^ 2 / (2 * (1 + x ^ 2)) / (1 - 1 / 2 : ℝ) = (1 - x) ^ 2 / (1 + x ^ 2) := by
-                rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, div_div_eq_mul_div,
-                  mul_comm ((1 - x) ^ 2) 2, mul_div_mul_left _ _ two_ne_zero]
-              rw [he1, he2, hd1, hd2, Real.log_div (pow_pos h1px 2).ne' h1x2.ne',
-                Real.log_div (pow_pos h1mx 2).ne' h1x2.ne', Real.log_pow, Real.log_pow]
-              push_cast; ring
-            have hpx : phiCap x = ((1 + x) / 2) * Real.log (1 + x) + ((1 - x) / 2) * Real.log (1 - x) := by
-              rw [phiCap_eq_binKL_half (by linarith) hx_lt1.le]; unfold binKL
-              have h1 : 1 - (1 + x) / 2 = (1 - x) / 2 := by ring
-              have hd1 : (1 + x) / 2 / (1 / 2 : ℝ) = 1 + x := by ring
-              have hd2 : (1 - x) / 2 / (1 - 1 / 2 : ℝ) = 1 - x := by ring
-              rw [h1, hd1, hd2]
-            have hpx2 : phiCap (x ^ 2) = ((1 + x ^ 2) / 2) * Real.log (1 + x ^ 2) +
-                ((1 - x ^ 2) / 2) * (Real.log (1 + x) + Real.log (1 - x)) := by
-              rw [phiCap_eq_binKL_half (by nlinarith : -1 ≤ x ^ 2) (by nlinarith : x ^ 2 ≤ 1)]
-              unfold binKL
-              have h1 : 1 - (1 + x ^ 2) / 2 = (1 - x ^ 2) / 2 := by ring
-              have hd1 : (1 + x ^ 2) / 2 / (1 / 2 : ℝ) = 1 + x ^ 2 := by ring
-              have hd2 : (1 - x ^ 2) / 2 / (1 - 1 / 2 : ℝ) = 1 - x ^ 2 := by ring
-              have hsq : 1 - x ^ 2 = (1 + x) * (1 - x) := by ring
-              rw [h1, hd1, hd2, hsq, Real.log_mul h1px.ne' h1mx.ne']
-            have hmul_eq : x * (phiCap (2 * x / (1 + x ^ 2)) / (2 * x / (1 + x ^ 2))) =
-                ((1 + x ^ 2) / 2) * phiCap (2 * x / (1 + x ^ 2)) := by
-              field_simp [hx_pos.ne', h1x2.ne']; ring
-            have h_id_fin : x * pcG (2 * q) - phiCap x = phiCap x - phiCap (x ^ 2) := by
-              rw [hG2q, hmul_eq, hphi_2x, hpx, hpx2]
-              field_simp [h1x2.ne']; ring
-            have h2q : B / 2 + B / 2 = 2 * q := by dsimp [q]; ring
-            rw [h2q, ← hx_eq, h_id_fin, hx_eq]
-          · rw [umt_ite_neg (not_le.mpr hlt)]
-        rw [hSB_eq]; exact (h3.1 hxm).2
-      · have h1 := h3.2 hmx
-        dsimp [p] at h1; rw [hd0, mul_zero, add_zero] at h1
-        have hid : 1 - 2 * ((1 - m) / 2) = m := by ring
-        rw [hid] at h1; exact h1
+    refine ⟨?_, ?_⟩
+    · intro k s hd0
+      rcases eq_or_lt_of_le hp0 with hp_eq0 | hp_pos
+      · have hm_eq1 : m = 1 := by dsimp [p] at hp_eq0; linarith
+        have hx_lt1 : Real.tanh (B / 2) < 1 := pc_tanh_lt_one _
+        have hSB1 : pcS_B B 1 = 0 := by unfold pcS_B; rw [umt_ite_neg (not_le.mpr hx_lt1), one_mul, sub_self]
+        have hxi0 : ∀ i, s.x i = 0 := fun i => by
+          have hl : pcL 0 B = 0 := by simp [pcL]
+          have hu : pcU 0 B = 0 := by simp [pcU]
+          have hlo := s.hx_lo i; have hhi := s.hx_hi i
+          rw [← hp_eq0, hl] at hlo; rw [← hp_eq0, hu] at hhi; linarith
+        have hI0 : pcInfo p s = 0 := by
+          unfold pcInfo
+          have hbin_p : binEnt p = 0 := by rw [← hp_eq0, binEnt_zero]
+          have hsum0 : ∑ i, s.w i * binEnt (s.x i) = 0 :=
+            Finset.sum_eq_zero (fun i _ => by rw [hxi0 i, binEnt_zero, mul_zero])
+          rw [hbin_p, hsum0, sub_zero]
+        rw [hm_eq1, hSB1, hI0]
+      · have h3 := pcSplit_three_point_info_upper hp_pos hp1 hB0 s
+        have hm_id : 1 - 2 * p = m := by dsimp [p]; ring
+        rw [hm_id] at h3
+        rcases le_or_gt (Real.tanh (B / 2)) m with hxm | hmx
+        · have hSB_eq : pcS_B B m = phiCap (Real.tanh (B / 2)) - phiCap (m * Real.tanh (B / 2)) := by
+            unfold pcS_B
+            rcases eq_or_lt_of_le hxm with heq | hlt
+            · have hx_lt1 : Real.tanh (B / 2) < 1 := pc_tanh_lt_one (B / 2)
+              rw [← heq, umt_ite_pos le_rfl, umt_ite_pos hx_lt1]
+              have hq_pos : 0 < B / 2 := by linarith
+              have htx : (1 / 2 : ℝ) * Real.log ((1 + Real.tanh (B / 2)) / (1 - Real.tanh (B / 2))) = B / 2 := by
+                rw [pc_one_add_tanh_div (B / 2), Real.log_exp]; ring
+              rw [htx, show B / 2 + B / 2 = 2 * (B / 2) by ring]
+              exact pc_join_tanh_id hq_pos
+            · rw [umt_ite_neg (not_le.mpr hlt)]
+          rw [hSB_eq]; exact (h3.1 hxm).2
+        · have h1 := h3.2 hmx
+          rw [hd0, mul_zero, add_zero] at h1
+          exact h1
+    · obtain ⟨s, hd, hi⟩ := pcSplit_zero_gain_witness hp0 hp1 hB0
+      have hm_id : 1 - 2 * p = m := by dsimp [p]; ring
+      rw [hm_id] at hi
+      exact ⟨s, hd, hi⟩
   · intro B hB0 q x
     have hq_pos : 0 < q := by dsimp [q]; linarith
     have hx_pos : 0 < x := pc_tanh_pos_of_pos hq_pos
     have hx_lt1 : x < 1 := pc_tanh_lt_one q
-    have hjoin : x * pcG (2 * q) - phiCap x = phiCap x - phiCap (x ^ 2) := by
-      have ht2q : Real.tanh (2 * q) = 2 * x / (1 + x ^ 2) := by
-        rw [Real.tanh_eq_sinh_div_cosh, show 2 * q = q + q by ring]
-        have hsh : Real.sinh (q + q) = 2 * Real.sinh q * Real.cosh q := by
-          rw [Real.sinh_eq, Real.sinh_eq, Real.cosh_eq, Real.exp_add, Real.exp_neg]; ring
-        have hch : Real.cosh (q + q) = Real.cosh q ^ 2 + Real.sinh q ^ 2 := by
-          rw [Real.cosh_eq, Real.cosh_eq, Real.sinh_eq, Real.exp_add, Real.exp_neg]; ring
-        rw [hsh, hch]; dsimp [x]; rw [Real.tanh_eq_sinh_div_cosh]
-        have hc := (pc_cosh_pos q).ne'
-        have hden : Real.cosh q ^ 2 + Real.sinh q ^ 2 ≠ 0 := by positivity
-        field_simp [hc, hden]; ring
-      have hG2q : pcG (2 * q) = phiCap (2 * x / (1 + x ^ 2)) / (2 * x / (1 + x ^ 2)) := by
-        unfold pcG; rw [umt_ite_neg (by linarith : 2 * q ≠ 0), ht2q]
-      have h1px : 0 < 1 + x := by linarith
-      have h1mx : 0 < 1 - x := by linarith
-      have h1x2 : 0 < 1 + x ^ 2 := by positivity
-      have h2x_lt : 2 * x / (1 + x ^ 2) < 1 := by rw [div_lt_one h1x2]; nlinarith
-      have hphi_2x : phiCap (2 * x / (1 + x ^ 2)) =
-          ((1 + x) ^ 2 / (1 + x ^ 2)) * Real.log (1 + x) +
-          ((1 - x) ^ 2 / (1 + x ^ 2)) * Real.log (1 - x) - Real.log (1 + x ^ 2) := by
-        rw [phiCap_eq_binKL_half (by positivity : -1 ≤ 2 * x / (1 + x ^ 2)) h2x_lt.le]
-        unfold binKL
-        have he1 : (1 + 2 * x / (1 + x ^ 2)) / 2 = (1 + x) ^ 2 / (2 * (1 + x ^ 2)) := by
-          field_simp [h1x2.ne']; ring
-        have he2 : 1 - (1 + x) ^ 2 / (2 * (1 + x ^ 2)) = (1 - x) ^ 2 / (2 * (1 + x ^ 2)) := by
-          field_simp [h1x2.ne']; ring
-        have hd1 : (1 + x) ^ 2 / (2 * (1 + x ^ 2)) / (1 / 2 : ℝ) = (1 + x) ^ 2 / (1 + x ^ 2) := by
-          rw [div_div_eq_mul_div, mul_comm ((1 + x) ^ 2) 2, mul_div_mul_left _ _ two_ne_zero]
-        have hd2 : (1 - x) ^ 2 / (2 * (1 + x ^ 2)) / (1 - 1 / 2 : ℝ) = (1 - x) ^ 2 / (1 + x ^ 2) := by
-          rw [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num, div_div_eq_mul_div,
-            mul_comm ((1 - x) ^ 2) 2, mul_div_mul_left _ _ two_ne_zero]
-        rw [he1, he2, hd1, hd2, Real.log_div (pow_pos h1px 2).ne' h1x2.ne',
-          Real.log_div (pow_pos h1mx 2).ne' h1x2.ne', Real.log_pow, Real.log_pow]
-        push_cast; ring
-      have hpx : phiCap x = ((1 + x) / 2) * Real.log (1 + x) + ((1 - x) / 2) * Real.log (1 - x) := by
-        rw [phiCap_eq_binKL_half (by linarith) hx_lt1.le]; unfold binKL
-        have h1 : 1 - (1 + x) / 2 = (1 - x) / 2 := by ring
-        have hd1 : (1 + x) / 2 / (1 / 2 : ℝ) = 1 + x := by ring
-        have hd2 : (1 - x) / 2 / (1 - 1 / 2 : ℝ) = 1 - x := by ring
-        rw [h1, hd1, hd2]
-      have hpx2 : phiCap (x ^ 2) = ((1 + x ^ 2) / 2) * Real.log (1 + x ^ 2) +
-          ((1 - x ^ 2) / 2) * (Real.log (1 + x) + Real.log (1 - x)) := by
-        rw [phiCap_eq_binKL_half (by nlinarith : -1 ≤ x ^ 2) (by nlinarith : x ^ 2 ≤ 1)]
-        unfold binKL
-        have h1 : 1 - (1 + x ^ 2) / 2 = (1 - x ^ 2) / 2 := by ring
-        have hd1 : (1 + x ^ 2) / 2 / (1 / 2 : ℝ) = 1 + x ^ 2 := by ring
-        have hd2 : (1 - x ^ 2) / 2 / (1 - 1 / 2 : ℝ) = 1 - x ^ 2 := by ring
-        have hsq : 1 - x ^ 2 = (1 + x) * (1 - x) := by ring
-        rw [h1, hd1, hd2, hsq, Real.log_mul h1px.ne' h1mx.ne']
-      have hmul_eq : x * (phiCap (2 * x / (1 + x ^ 2)) / (2 * x / (1 + x ^ 2))) =
-          ((1 + x ^ 2) / 2) * phiCap (2 * x / (1 + x ^ 2)) := by
-        field_simp [hx_pos.ne', h1x2.ne']; ring
-      rw [hG2q, hmul_eq, hphi_2x, hpx, hpx2]
-      field_simp [h1x2.ne']; ring
+    have hjoin : x * pcG (2 * q) - phiCap x = phiCap x - phiCap (x ^ 2) := pc_join_tanh_id hq_pos
     have hanti : StrictAntiOn (pcS_B B) (Set.Icc x 1) := by
       intro m1 hm1 m2 hm2 hm12
       have hval : ∀ m ∈ Set.Icc x 1, pcS_B B m = phiCap x - phiCap (m * x) := by
@@ -17827,18 +17995,18 @@ theorem pc1a_capped_optimizer_MB :
         · unfold pcS_B; rw [umt_ite_pos le_rfl, umt_ite_pos hx_lt1]
           have htx : (1 / 2 : ℝ) * Real.log ((1 + x) / (1 - x)) = q := by
             dsimp [x]; rw [pc_one_add_tanh_div q, Real.log_exp]; ring
-          dsimp [q]; rw [htx, show B / 2 + B / 2 = 2 * q by dsimp [q]; ring]
+          rw [show B / 2 = q by rfl, htx, show q + q = 2 * q by ring]
           exact hjoin
         · unfold pcS_B; rw [umt_ite_neg (not_le.mpr hx_lt)]
       rw [hval m1 hm1, hval m2 hm2]
       have hlt : phiCap (m1 * x) < phiCap (m2 * x) :=
-        phiCap_strictMonoOn ⟨by nlinarith [hm1.1], by nlinarith [hm1.2]⟩
-          ⟨by nlinarith [hm2.1], by nlinarith [hm2.2]⟩ (by nlinarith)
-      linarith
+        phiCap_strictMonoOn ⟨by nlinarith only [hm1.1, hx_pos], by nlinarith only [hm1.2, hx_pos, hx_lt1]⟩
+          ⟨by nlinarith only [hm2.1, hx_pos], by nlinarith only [hm2.2, hx_pos, hx_lt1]⟩ (by nlinarith only [hm12, hx_pos])
+      linarith only [hlt]
     have hMB_eq : pcM_B B = sSup { v : ℝ | ∃ m ∈ Set.Icc 0 x, v = pcS_B B m } := by
       unfold pcM_B
       apply le_antisymm
-      · refine csSup_le ⟨pcS_B B x, x, ⟨hx_pos.le, le_rfl⟩, rfl⟩ ?_
+      · refine csSup_le ⟨pcS_B B x, x, ⟨hx_pos.le, hx_lt1.le⟩, rfl⟩ ?_
         rintro v ⟨m, hm, rfl⟩
         have hbdd : BddAbove { w : ℝ | ∃ m' ∈ Set.Icc 0 x, w = pcS_B B m' } := by
           refine ⟨Real.log 2 + B / 2, ?_⟩
@@ -17874,7 +18042,7 @@ theorem pc1a_capped_optimizer_MB :
             have h1 : 0 ≤ (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m)) := by
               apply mul_nonneg (by norm_num)
               exact Real.log_nonneg ((one_le_div (by linarith [hmx, hx_lt1])).mpr (by linarith [hm.1]))
-            have hg := (pcG_props.2.2.2.2 _ (by dsimp [q]; linarith [hm.1])).2
+            have hg := (pcG_props.2.2.2.2 _ (by linarith only [hB0, h1])).2
             have hphi_nn : 0 ≤ phiCap m := by
               have := phiCap_ge_sq_div_two (by linarith [hm.1]) (by linarith [hmx, hx_lt1])
               linarith [sq_nonneg m]
@@ -17888,12 +18056,12 @@ theorem pc1a_capped_optimizer_MB :
             nlinarith [hm.1, hmx, hx_lt1]
           · unfold pcS_B; rw [umt_ite_neg (not_le.mpr hxm)]
             have hpx : phiCap x ≤ Real.log 2 := by
-              have := phiCap_strictMonoOn ⟨le_rfl, zero_le_one⟩ ⟨hx_pos.le, hx_lt1.le⟩ hx_lt1
+              have := phiCap_strictMonoOn ⟨hx_pos.le, hx_lt1.le⟩ ⟨le_rfl, zero_le_one⟩ hx_lt1
               rw [phiCap_one] at this; exact this.le
             have hpmx : 0 ≤ phiCap (m * x) := by
-              have := phiCap_ge_sq_div_two (by nlinarith [hm.1, hx_pos]) (by nlinarith [hm.2, hx_lt1])
-              linarith [sq_nonneg (m * x)]
-            linarith
+              have := phiCap_ge_sq_div_two (mul_nonneg hm.1 hx_pos.le) (mul_le_one₀ hm.2 hx_pos.le hx_lt1.le)
+              linarith only [this, sq_nonneg (m * x)]
+            linarith only [hpx, hpmx, hB0]
         refine csSup_le ⟨pcS_B B 0, 0, ⟨le_rfl, hx_pos.le⟩, rfl⟩ ?_
         rintro v ⟨m, hm, rfl⟩
         exact le_csSup hbdd ⟨m, ⟨hm.1, le_trans hm.2 hx_lt1.le⟩, rfl⟩
@@ -17962,16 +18130,19 @@ theorem pc1a_capped_optimizer_MB :
         have hlp : l < p := by
           dsimp [l]; unfold pcL
           have h1 : 1 < Real.exp B := Real.one_lt_exp_iff.mpr hB0
-          have hden : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp1, h1]
-          rw [div_lt_iff₀ hden]; nlinarith only [hp0, hp1, h1]
+          have hden : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp12, h1]
+          have h_gt1 : 1 < p + (1 - p) * Real.exp B := by nlinarith only [hp12, h1]
+          rw [div_lt_iff₀ hden]; nlinarith only [hp0, h_gt1]
         have hpu : p < u := by
           dsimp [u]; unfold pcU
           have h1 : 1 < Real.exp B := Real.one_lt_exp_iff.mpr hB0
-          have hden : 0 < p * Real.exp B + (1 - p) := by nlinarith only [hp0, hp1, h1]
-          rw [lt_div_iff₀ hden]; nlinarith only [hp0, hp1, h1]
-        have hul : 0 < u - l := by linarith
-        have hrat : (p - l) / (u - l) < 1 := (div_lt_one hul).mpr (by linarith)
-        nlinarith
+          have hden : 0 < p * Real.exp B + (1 - p) := by nlinarith only [hp0, hp12, h1]
+          have h_gt1 : 1 < p * Real.exp B + (1 - p) := by nlinarith only [hp0, h1]
+          rw [lt_div_iff₀ hden]; nlinarith only [hp0, h_gt1]
+        have hul : 0 < u - l := by linarith only [hlp, hpu]
+        have hrat : (p - l) / (u - l) < 1 := (div_lt_one hul).mpr (by linarith only [hpu])
+        rw [← div_mul_eq_mul_div]
+        nlinarith only [hrat, h2u1]
       dsimp [v]; exact (div_lt_one h2u1).mpr (lt_of_le_of_lt htmax htmax_lt)
     have h1mv : 0 < 1 - v := sub_pos.mpr hv_lt1
     have hy_ge_l : l ≤ y := by
@@ -17981,9 +18152,16 @@ theorem pc1a_capped_optimizer_MB :
         have hlp : l < p := by
           dsimp [l]; unfold pcL
           have h1' : 1 < Real.exp B := Real.one_lt_exp_iff.mpr hB0
-          have hden : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp1, h1']
-          rw [div_lt_iff₀ hden]; nlinarith only [hp0, hp1, h1']
-        linarith
+          have hden : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp12, h1']
+          have h_gt1 : 1 < p + (1 - p) * Real.exp B := by nlinarith only [hp12, h1']
+          rw [div_lt_iff₀ hden]; nlinarith only [hp0, h_gt1]
+        have hpu : p < u := by
+          dsimp [u]; unfold pcU
+          have h1' : 1 < Real.exp B := Real.one_lt_exp_iff.mpr hB0
+          have hden : 0 < p * Real.exp B + (1 - p) := by nlinarith only [hp0, hp12, h1']
+          have h_gt1 : 1 < p * Real.exp B + (1 - p) := by nlinarith only [hp0, h1']
+          rw [lt_div_iff₀ hden]; nlinarith only [hp0, h_gt1]
+        linarith only [hlp, hpu]
       have h2 := (le_div_iff₀ hul).mp h1
       have hveq : v * (u - l) ≤ p - l := by
         dsimp [v]; rw [div_mul_eq_mul_div, div_le_iff₀ h2u1]; linarith
@@ -18006,10 +18184,7 @@ theorem pc1a_capped_optimizer_MB :
       unfold rg5_kappa; rw [hbin_eq l, hbin_eq u]
       have hid1 : 1 - 2 * l = a := rfl
       have hid2 : 1 - 2 * u = -b := by dsimp [b]; ring
-      rw [hid1, hid2, pc_phiCap_even b]
-      have ha_eq' : 1 - 2 * l = a := rfl
-      have hb_eq' : 2 * u - 1 = b := rfl
-      rw [ha_eq', hb_eq']; ring
+      rw [hid1, hid2, pc_phiCap_even b]; ring
     have hKL_id : binKL u y = phiCap b - phiCap z + (z + b) * phiCapDeriv z := by
       unfold binKL phiCapDeriv
       have hpx : phiCap b = ((1 + b) / 2) * Real.log (1 + b) + ((1 - b) / 2) * Real.log (1 - b) := by
@@ -18044,75 +18219,38 @@ theorem pc1a_capped_optimizer_MB :
     have hphi_a_ge : (3 / 2 : ℝ) * z ≤ phiCap a / a := by
       have h1 : phiCap b / b + (phiCapDeriv z + (z * phiCapDeriv z - phiCap z) / b) = binKL u y / b := by
         rw [hKL_id]; field_simp [hb_pos.ne']; ring
+      have h_le : binKL u y / b ≤ phiCap a / a + phiCap b / b := by
+        rw [← hS'eq, ← hkap_eq]; exact hS'le
       have h2 : phiCapDeriv z + (z * phiCapDeriv z - phiCap z) / b ≤ phiCap a / a := by
-        rw [← hS'eq, ← hkap_eq] at *; linarith
-      have h_dz : z ≤ phiCapDeriv z := by
-        have hpd_ge : ∀ w ∈ Set.Icc (0 : ℝ) z, 1 ≤ 1 / (1 - w ^ 2) := fun w hw => by
-          have hw1 : w < 1 := lt_of_le_of_lt hw.2 hz_lt1
-          have h1w2 : 0 < 1 - w ^ 2 := by nlinarith [hw.1]
-          exact (one_le_div h1w2).mpr (by nlinarith [hw.1])
-        have hm : MonotoneOn (fun w : ℝ => phiCapDeriv w - w) (Set.Icc 0 z) := by
-          refine monotoneOn_of_hasDerivWithinAt_nonneg (f' := fun w : ℝ => 1 / (1 - w ^ 2) - 1) (convex_Icc 0 z) ?_ ?_ ?_
-          · refine ((ContinuousOn.log ?_ (fun w hw => (by linarith [hw.2, hz_lt1] : 1 - w ≠ 0))).const_mul (1 / 2)).sub continuousOn_id
-            exact (continuousOn_const.add continuousOn_id).div (continuousOn_const.sub continuousOn_id)
-              (fun w hw => by linarith [hw.2, hz_lt1])
-          · intro w hw
-            have hw_int : w ∈ Set.Ioo (0 : ℝ) z := by simpa [interior_Icc] using hw
-            have dphi := hasDerivAt_phiCapDeriv (by linarith [hw_int.1]) (lt_trans hw_int.2 hz_lt1)
-            have hid_w : HasDerivAt (fun x : ℝ => x) 1 w := hasDerivAt_id' w
-            exact (dphi.fun_sub hid_w).hasDerivWithinAt
-          · intro w hw
-            have hw_int : w ∈ Set.Ioo (0 : ℝ) z := by simpa [interior_Icc] using hw
-            have hle := hpd_ge w ⟨hw_int.1.le, hw_int.2.le⟩
-            linarith
-        have h0z := hm ⟨le_rfl, hz_pos.le⟩ ⟨hz_pos.le, le_rfl⟩ hz_pos.le
-        have h0_eq : phiCapDeriv 0 - 0 = 0 := by simp [phiCapDeriv]
-        linarith
+        linarith only [h1, h_le]
+      have h_dz : z ≤ phiCapDeriv z := pc_phiCapDeriv_ge_id hz_pos hz_lt1
       have h_rem : z ^ 2 / 2 ≤ z * phiCapDeriv z - phiCap z := by
         have h_id : z * phiCapDeriv z - phiCap z = -(1 / 2 : ℝ) * Real.log (1 - z ^ 2) := by
-          have hid := pc_phiCap_formula (by linarith : -1 < z) hz_lt1
+          have hid := pc_phiCap_formula (by linarith only [hz_pos] : -1 < z) hz_lt1
           rw [hid]; unfold phiCapDeriv; ring
         rw [h_id]
         have hlog : Real.log (1 - z ^ 2) ≤ -z ^ 2 := by
-          have h1z2 : 0 < 1 - z ^ 2 := by nlinarith
+          have h1z2 : 0 < 1 - z ^ 2 := by nlinarith only [hz_pos, hz_lt1]
           have h := Real.log_le_sub_one_of_pos h1z2
-          linarith
-        linarith
+          linarith only [h]
+        linarith only [hlog]
       have h_div : z / 2 ≤ (z * phiCapDeriv z - phiCap z) / b := by
         rw [le_div_iff₀ hb_pos]
-        calc z / 2 * b ≤ z / 2 * z := mul_le_mul_of_nonneg_left hz_ge_b (by linarith)
+        calc z / 2 * b ≤ z / 2 * z := mul_le_mul_of_nonneg_left hz_ge_b (by linarith only [hz_pos])
           _ = z ^ 2 / 2 := by ring
           _ ≤ z * phiCapDeriv z - phiCap z := h_rem
-      linarith
+      linarith only [h2, h_dz, h_div]
     have h2z_le_a : 2 * z < a := by
       have hlt := pc_phiCap_lt_three_fourths_sq ha_pos ha_lt1.le
       have h_mul : (3 / 2 : ℝ) * z * a ≤ phiCap a := (le_div_iff₀ ha_pos).mp hphi_a_ge
-      nlinarith
+      nlinarith only [hlt, h_mul, ha_pos]
     have ha_le_b2m : a ≤ b + 2 * m := by
-      have ht_add : ∀ x1 x2 : ℝ, 0 ≤ x1 → 0 ≤ x2 → Real.tanh (x1 + x2) ≤ Real.tanh x1 + Real.tanh x2 := by
-        intro x1 x2 hx1 hx2
-        have h1 := pc_tanh_nonneg_of_nonneg hx1
-        have h2 := pc_tanh_nonneg_of_nonneg hx2
-        have hc1 := (pc_cosh_pos x1).ne'
-        have hc2 := (pc_cosh_pos x2).ne'
-        have hch : Real.cosh (x1 + x2) = Real.cosh x1 * Real.cosh x2 + Real.sinh x1 * Real.sinh x2 := by
-          rw [Real.cosh_eq, Real.cosh_eq, Real.cosh_eq, Real.sinh_eq, Real.sinh_eq,
-            show -(x1 + x2) = -x1 + -x2 by ring, Real.exp_add, Real.exp_add]; ring
-        have hsh : Real.sinh (x1 + x2) = Real.sinh x1 * Real.cosh x2 + Real.cosh x1 * Real.sinh x2 := by
-          rw [Real.sinh_eq, Real.sinh_eq, Real.sinh_eq, Real.cosh_eq, Real.cosh_eq,
-            show -(x1 + x2) = -x1 + -x2 by ring, Real.exp_add, Real.exp_add]; ring
-        have hden : Real.cosh (x1 + x2) ≠ 0 := (pc_cosh_pos (x1 + x2)).ne'
-        have hden2 : 0 < 1 + Real.tanh x1 * Real.tanh x2 := by nlinarith
-        have heq : Real.tanh (x1 + x2) = (Real.tanh x1 + Real.tanh x2) / (1 + Real.tanh x1 * Real.tanh x2) := by
-          rw [Real.tanh_eq_sinh_div_cosh, hsh, hch, Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh]
-          field_simp [hc1, hc2, hden, hden2.ne']; ring
-        rw [heq]; exact div_le_self (by linarith) (by nlinarith)
-      have h1 := ht_add (q - v_m) (2 * v_m) (by linarith) (by linarith)
+      have h1 := pc_tanh_add_le (by linarith only [hq_pos, hv_lt_q] : 0 ≤ q - v_m) (by linarith only [hv_pos] : 0 ≤ 2 * v_m)
       have h2 : Real.tanh (2 * v_m) ≤ 2 * m := by
         rw [show 2 * v_m = v_m + v_m by ring, ← htm_v]
-        linarith [ht_add v_m v_m hv_pos.le hv_pos.le]
+        linarith only [pc_tanh_add_le hv_pos.le hv_pos.le]
       rw [show (q - v_m) + 2 * v_m = q + v_m by ring] at h1
-      rw [ha_eq, hb_eq]; linarith
+      rw [ha_eq, hb_eq]; linarith only [h1, h2]
     have hm_gt_half_z : z / 2 < m := by linarith
     have hS_lt_z : rg5_S p u t + phiCap m ≤ phiCap z := by
       unfold rg5_S; rw [umt_ite_neg (not_le.mpr htp)]
@@ -18340,7 +18478,8 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
     dsimp [l]; unfold pcL
     have h1 : 1 < Real.exp B := Real.one_lt_exp_iff.mpr hB_pos
     have hden : 0 < p + (1 - p) * Real.exp B := by nlinarith only [hp0, hp12, h1]
-    rw [div_lt_iff₀ hden]; nlinarith only [hp0, hp12, h1]
+    have h_gt1 : 1 < p + (1 - p) * Real.exp B := by nlinarith only [hp12, h1]
+    rw [div_lt_iff₀ hden]; nlinarith only [hp0, h_gt1]
   have hl_le_lc : l ≤ lc := by
     rw [h_l_val]; dsimp [lc]
     exact div_le_div_of_nonneg_left (pow_nonneg hp0.le 2) h_den_lc (by nlinarith)
@@ -18426,7 +18565,8 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
           unfold rg5_tmax
           have hul : 0 < u - l := by linarith
           have hrat : (p - l) / (u - l) < 1 := (div_lt_one hul).mpr (by linarith)
-          nlinarith
+          rw [← div_mul_eq_mul_div]
+          nlinarith only [hrat, h2u1_pos]
         dsimp [vt]; exact (div_lt_one h2u1_pos).mpr (lt_of_le_of_lt ht.2 htmax_lt)
       have h1mvt : 0 < 1 - vt := sub_pos.mpr hvt_lt1
       have hyt_ge_l : l ≤ yt := by
@@ -18469,10 +18609,11 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
             (f' := fun w => (Real.log (w / yt) + 1) + -(Real.log ((1 - w) / (1 - yt)) + 1))
             (convex_Icc (1 / 2) u) ?_ ?_ ?_
           · unfold binKL
-            refine ((continuousOn_id.mul (ContinuousOn.log (continuousOn_id.div_const yt) (fun w hw => by linarith [hw.1]))).add
+            refine ((continuousOn_id.mul (ContinuousOn.log (continuousOn_id.div_const yt)
+              (fun w hw => div_ne_zero (by linarith only [hw.1]) hyt_pos.ne'))).add
               ((continuousOn_const.sub continuousOn_id).mul
                 (ContinuousOn.log ((continuousOn_const.sub continuousOn_id).div_const (1 - yt))
-                  (fun w hw => by linarith [hw.2, hu1]))))
+                  (fun w hw => div_ne_zero (by linarith only [hw.2, hu1]) (by linarith only [hyt_lt_12])))))
           · intro w hw
             have hw_int : w ∈ Set.Ioo (1 / 2) u := by simpa [interior_Icc] using hw
             have hw0 : 0 < w := by linarith [hw_int.1]
@@ -18821,7 +18962,8 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
           have htmax_lt : rg5_tmax p l u < 2 * u - 1 := by
             unfold rg5_tmax; have hul : 0 < u - l := by linarith
             have hrat : (p - l) / (u - l) < 1 := (div_lt_one hul).mpr (by linarith)
-            nlinarith
+            rw [← div_mul_eq_mul_div]
+            nlinarith only [hrat, h2u1_pos]
           dsimp [vc]; exact (div_lt_one h2u1_pos).mpr (lt_of_le_of_lt h_c_mem.2 htmax_lt)
         have h1mvc : 0 < 1 - vc := sub_pos.mpr hvc_lt1
         have hyc_ge_l : l ≤ yc := by
@@ -18861,10 +19003,11 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
               (f' := fun w => (Real.log (w / yc) + 1) + -(Real.log ((1 - w) / (1 - yc)) + 1))
               (convex_Icc (1 / 2) u) ?_ ?_ ?_
             · unfold binKL
-              exact ((continuousOn_id.mul (ContinuousOn.log (continuousOn_id.div_const yc) (fun w hw => by linarith [hw.1]))).add
+              exact ((continuousOn_id.mul (ContinuousOn.log (continuousOn_id.div_const yc)
+                (fun w hw => div_ne_zero (by linarith only [hw.1]) hyc_pos.ne'))).add
                 ((continuousOn_const.sub continuousOn_id).mul
                   (ContinuousOn.log ((continuousOn_const.sub continuousOn_id).div_const (1 - yc))
-                    (fun w hw => by linarith [hw.2, hu1]))))
+                    (fun w hw => div_ne_zero (by linarith only [hw.2, hu1]) (by linarith only [hyc_lt_12])))))
             · intro w hw
               have hw_int : w ∈ Set.Ioo (1 / 2) u := by simpa [interior_Icc] using hw
               have hw0 : 0 < w := by linarith [hw_int.1]
@@ -18979,7 +19122,8 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
       have hden1 : (2 * u - 1) - t0 ≠ 0 := by
         have htmax_lt : rg5_tmax p l u < 2 * u - 1 := by
           unfold rg5_tmax; have hrat : (p - l) / (u - l) < 1 := (div_lt_one hul).mpr (by linarith)
-          nlinarith
+          rw [← div_mul_eq_mul_div]
+          nlinarith only [hrat, h2u1_pos]
         linarith
       field_simp [h2u1_pos.ne', h1mv0.ne', hul.ne', hden1]; ring
     have hden_lo : h / 4 * (1 / 2 - p) ≤ (2 * u - 1) - t0 := by
@@ -19021,10 +19165,11 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
     obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope (fun w : ℝ => binKL w y0)
       (fun w : ℝ => Real.log (w / y0) - Real.log ((1 - w) / (1 - y0))) hu12
       (by unfold binKL
-          exact ((continuousOn_id.mul (ContinuousOn.log (continuousOn_id.div_const y0) (fun w hw => by linarith [hw.1]))).add
+          exact ((continuousOn_id.mul (ContinuousOn.log (continuousOn_id.div_const y0)
+            (fun w hw => div_ne_zero (by linarith only [hw.1]) hy0_pos.ne'))).add
             ((continuousOn_const.sub continuousOn_id).mul
               (ContinuousOn.log ((continuousOn_const.sub continuousOn_id).div_const (1 - y0))
-                (fun w hw => by linarith [hw.2, hu_le_34])))))
+                (fun w hw => div_ne_zero (by linarith only [hw.2, hu_le_34]) (by linarith only [hy0_le_p, hp12])))))
       (fun w hw => by
         have hw0 : 0 < w := by linarith [hw.1]
         have h1w : 0 < 1 - w := by linarith [hw.2, hu_le_34]
@@ -19151,10 +19296,11 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
           (f' := fun w => (Real.log (w / y0) + 1) + -(Real.log ((1 - w) / (1 - y0)) + 1))
           (convex_Icc (1 / 2) u) ?_ ?_ ?_
         · unfold binKL
-          exact ((continuousOn_id.mul (ContinuousOn.log (continuousOn_id.div_const y0) (fun w hw => by linarith [hw.1]))).add
+          exact ((continuousOn_id.mul (ContinuousOn.log (continuousOn_id.div_const y0)
+            (fun w hw => div_ne_zero (by linarith only [hw.1]) hy0_pos.ne'))).add
             ((continuousOn_const.sub continuousOn_id).mul
               (ContinuousOn.log ((continuousOn_const.sub continuousOn_id).div_const (1 - y0))
-                (fun w hw => by linarith [hw.2, hu1]))))
+                (fun w hw => div_ne_zero (by linarith only [hw.2, hu1]) (by linarith only [hy0_lt_12])))))
         · intro w hw
           have hw_int : w ∈ Set.Ioo (1 / 2) u := by simpa [interior_Icc] using hw
           have hw0 : 0 < w := by linarith [hw_int.1]
@@ -19586,7 +19732,8 @@ theorem pc2_exact_global_minimax_price :
     -- Helper: `phiCapDeriv` is strictly increasing on `[0, 1)` and equals `gam` at `z0`
     have hpd_mono : StrictMonoOn phiCapDeriv (Set.Ico 0 1) := by
       refine strictMonoOn_of_deriv_pos (convex_Ico 0 1) ?_ ?_
-      · refine (ContinuousOn.log ?_ (fun t ht => by linarith [ht.2])).const_mul (1 / 2)
+      · refine (ContinuousOn.log ?_ (fun t ht =>
+          div_ne_zero (by linarith only [ht.1] : 1 + t ≠ 0) (by linarith only [ht.2] : 1 - t ≠ 0))).const_mul (1 / 2)
         exact (continuousOn_const.add continuousOn_id).div (continuousOn_const.sub continuousOn_id)
           (fun t ht => by linarith [ht.2])
       · intro t ht
@@ -21864,7 +22011,9 @@ theorem pc3_worst_zero_gain_prior_transition :
         have h1 : (ratLogGeOneLo ((5 / 4) / q_lo) 4 : ℝ) ≤ Real.log ((5 / 4 : ℝ) / (q_lo : ℝ)) := by
           simpa using hl_qlo.1
         linarith
-      have hdec' : (ln_qlo_hi : ℝ) < 2 * (M_lo : ℝ) := by exact_mod_cast hdecQ1
+      have hdec' : (ln_qlo_hi : ℝ) < 2 * (M_lo : ℝ) := by
+        have hq : (ln_qlo_hi : ℝ) < ((2 * M_lo : ℚ) : ℝ) := Rat.cast_lt.mpr hdecQ1
+        push_cast at hq; exact hq
       linarith [hM_bound.1]
     have hlc_hi : pcM_B (Real.log 3) < Real.log (Real.cosh gam_hiR) := by
       have hid := h_lcosh_half (z := (z_hi : ℝ)) (by norm_num [z_hi]) (by norm_num [z_hi])
@@ -21881,7 +22030,9 @@ theorem pc3_worst_zero_gain_prior_transition :
         have h1 : Real.log ((5 / 4 : ℝ) / (q_hi : ℝ)) ≤ (ratLogGeOneHi ((5 / 4) / q_hi) 4 : ℝ) := by
           simpa using hl_qhi.2
         linarith
-      have hdec' : 2 * (M_hi : ℝ) < (ln_qhi_lo : ℝ) := by exact_mod_cast hdecQ2
+      have hdec' : 2 * (M_hi : ℝ) < (ln_qhi_lo : ℝ) := by
+        have hq : ((2 * M_hi : ℚ) : ℝ) < (ln_qhi_lo : ℝ) := Rat.cast_lt.mpr hdecQ2
+        push_cast at hq; exact hq
       linarith [hM_bound.2]
     obtain ⟨_, _, _, hlog_cosh_ln3, hgam_gt_ln3, _, _⟩ := pcGam_props hln3_pos
     have hgam_ln3_pos : 0 < pcGam (Real.log 3) :=
@@ -21929,18 +22080,10 @@ theorem pc3_worst_zero_gain_prior_transition :
     have hUB_bound : ((M_lo / (2 * gam_hi) : ℚ) : ℝ) < pcUB (Real.log 3) ∧
         pcUB (Real.log 3) < ((M_hi / (2 * gam_lo) : ℚ) : ℝ) := by
       rw [hUB_eq]; push_cast
-      have h1 : (M_lo : ℝ) / (2 * (gam_hi : ℝ)) < pcM_B (Real.log 3) / (2 * (gam_hi : ℝ)) :=
-        div_lt_div_of_pos_right (by linarith [hM_bound.1, hgam_bound.1]) (by linarith)
-      have h1' : (M_lo : ℝ) / (2 * (gam_hi : ℝ)) < pcM_B (Real.log 3) / (2 * pcGam (Real.log 3)) :=
-        lt_of_le_of_lt (div_le_div_of_nonneg_left hM_lo_pos.le (by linarith) (by linarith [hgam_bound.2]))
-          (div_lt_div_of_pos_right (lt_of_le_of_lt hM_bound.1 (by
-            -- actually M_lo ≤ pcM_B and 2*pcGam < 2*gam_hi so combine strictly!
-            have h_div : (M_lo : ℝ) / (2 * (gam_hi : ℝ)) < (M_lo : ℝ) / (2 * pcGam (Real.log 3)) :=
-              div_lt_div_of_pos_left hM_lo_pos (by linarith) (by linarith [hgam_bound.2])
-            linarith)) (by linarith) |> fun _ => by
-            have h_div : (M_lo : ℝ) / (2 * (gam_hi : ℝ)) < (M_lo : ℝ) / (2 * pcGam (Real.log 3)) :=
-              div_lt_div_of_pos_left hM_lo_pos (by linarith) (by linarith [hgam_bound.2])
-            exact lt_of_lt_of_le h_div (div_le_div_of_nonneg_right hM_bound.1 (by linarith)))
+      have h1' : (M_lo : ℝ) / (2 * (gam_hi : ℝ)) < pcM_B (Real.log 3) / (2 * pcGam (Real.log 3)) := by
+        have h_div : (M_lo : ℝ) / (2 * (gam_hi : ℝ)) < (M_lo : ℝ) / (2 * pcGam (Real.log 3)) :=
+          div_lt_div_of_pos_left hM_lo_pos (by linarith [hgam_ln3_pos]) (by linarith [hgam_bound.2])
+        exact lt_of_lt_of_le h_div (div_le_div_of_nonneg_right hM_bound.1 (by linarith [hgam_ln3_pos]))
       have h2' : pcM_B (Real.log 3) / (2 * pcGam (Real.log 3)) < (M_hi : ℝ) / (2 * (gam_lo : ℝ)) := by
         have h_div : pcM_B (Real.log 3) / (2 * pcGam (Real.log 3)) < pcM_B (Real.log 3) / (2 * (gam_lo : ℝ)) :=
           div_lt_div_of_pos_left (lt_of_lt_of_le hM_lo_pos hM_bound.1) (by linarith) (by linarith [hgam_bound.1])
