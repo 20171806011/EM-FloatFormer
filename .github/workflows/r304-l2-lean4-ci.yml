@@ -1,0 +1,123 @@
+name: R304-L2 Lean 4.36.0 Formalization CI
+
+on:
+  push:
+    paths:
+      - 'formalization/r304_l2_lean4/**'
+      - '.github/workflows/r304-l2-lean4-ci.yml'
+  pull_request:
+    paths:
+      - 'formalization/r304_l2_lean4/**'
+      - '.github/workflows/r304-l2-lean4-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-r304l2-lean4:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: formalization/r304_l2_lean4
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Static Lean hygiene & coverage audit
+        shell: bash
+        run: |
+          python3 scripts/audit_r304l2_lean_coverage.py --mode auto
+
+      - name: Install elan and Lean v4.36.0
+        shell: bash
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.36.0
+          "$HOME/.elan/bin/elan" show
+
+      - name: Cache Mathlib .lake artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            formalization/r304_l2_lean4/.lake
+          key: ${{ runner.os }}-lean-v4.36.0-${{ hashFiles('formalization/r304_l2_lean4/lean-toolchain', 'formalization/r304_l2_lean4/lakefile.toml', 'formalization/r304_l2_lean4/lake-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-lean-v4.36.0-
+
+      - name: Fetch Mathlib olean cache (with fallback)
+        shell: bash
+        run: |
+          lake exe cache get || true
+
+      - name: Build R304L2 Lean targets (Stage-0 or Full)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f R304L2.lean ]; then
+            echo "Running Full build: lake build R304L2"
+            lake build R304L2 2>&1 | tee lake_build.log
+          else
+            echo "Running Stage-0 smoke build: lake build R304L2.Basic"
+            lake build R304L2.Basic 2>&1 | tee lake_build.log
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          log = Path('lake_build.log').read_text(encoding='utf-8', errors='replace')
+          assert "declaration uses 'sorry'" not in log, "Build reported sorry!"
+          assert not re.search(r'\bwarning:', log), f"Build warnings detected:\n{log}"
+          print("Build warning & sorry audit PASS.")
+          PY
+
+      - name: Kernel axiom audit via lake env lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f R304L2.lean ]; then
+            echo "Running Full kernel axiom audit: lake env lean R304L2.lean"
+            lake env lean R304L2.lean 2>&1 | tee lean_axiom_output.log
+          else
+            echo "Running Stage-0 kernel axiom audit: lake env lean R304L2/Basic.lean"
+            lake env lean R304L2/Basic.lean 2>&1 | tee lean_axiom_output.log
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          log = Path('lean_axiom_output.log').read_text(encoding='utf-8', errors='replace')
+          assert "declaration uses 'sorry'" not in log, "Compiler reported sorry!"
+          assert not re.search(r'\bwarning:', log), f"Compiler warnings detected:\n{log}"
+
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          audited = {}
+          for line in log.splitlines():
+              s = line.strip()
+              m = re.match(r"^'([^']+)' depends on axioms:\s*\[([^\]]*)\]", s)
+              if m:
+                  thm = m.group(1)
+                  axs = [x.strip() for x in m.group(2).split(',') if x.strip()]
+                  bad = [x for x in axs if x not in allowed]
+                  assert not bad, f'Disallowed axioms {bad} on {thm}'
+                  audited[thm] = axs
+              m0 = re.match(r"^'([^']+)' does not depend on any axioms", s)
+              if m0:
+                  audited[m0.group(1)] = []
+
+          is_full = Path('R304L2.lean').exists()
+          if is_full:
+              assert len(audited) >= 100, f'Expected >= 100 audited theorems in Full mode, got {len(audited)}'
+              from scripts.audit_r304l2_lean_coverage import collect_exported_theorems
+              expected = set()
+              for mod, thm in collect_exported_theorems(Path('.')):
+                  expected.add(f'{mod}.{thm}')
+              missing = sorted(expected - set(audited.keys()))
+              assert not missing, f'Missing #print axioms output for exported theorems: {missing[:15]}'
+              print(f'Full kernel axiom audit PASS ({len(audited)} theorems, 100% exported coverage).')
+          else:
+              assert len(audited) >= 20, f'Expected >= 20 audited theorems in Stage-0 mode, got {len(audited)}'
+              print(f'Stage-0 kernel axiom audit PASS ({len(audited)} theorems).')
+          PY
