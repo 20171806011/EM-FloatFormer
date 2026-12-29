@@ -1,28 +1,35 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Indexed
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Computability.Halting
-import Mathlib.Computability.Reduce
-import Mathlib.Data.Nat.Pairing
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+/-
+Copyright (c) 2026 UMT-2 Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: UMT-2 Contributors
+-/
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Computability.Halting
+public import Mathlib.Computability.Reduce
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
 
 /-!
 # UMT-2 Shared Mathematical Core (`UMT2/Basic.lean`)
@@ -34,6 +41,8 @@ Mathlib's `Nat.Partrec.Code` / `ComputablePred.halting_problem`, Gödel encoding
 `Nat.pair`, arithmetical hierarchy classes (`Sigma01`..`Sigma03`), and the explicit
 uniform-gap promise structure `BCVIIPromise`.
 -/
+
+@[expose] public section
 
 namespace UMT2
 
@@ -79,7 +88,8 @@ lemma rowMin_le (T : RawLossTable) (x : Fin T.X) (q : Fin T.Q) (a : Fin T.A) :
 
 lemma exists_action_eq_rowMin (T : RawLossTable) (x : Fin T.X) (q : Fin T.Q) :
     ∃ a : Fin T.A, T.c x q a = rowMin T x q := by
-  obtain ⟨a, _, ha⟩ := Finset.exists_mem_eq_inf' (fin_univ_nonempty T.hA) (fun a' => T.c x q a')
+  obtain ⟨a, _, ha⟩ :=
+    Finset.exists_mem_eq_inf' (fin_univ_nonempty T.hA) (fun a' => T.c x q a')
   exact ⟨a, ha.symm⟩
 
 /-- Row-minimum normalization of a `RawLossTable` scaled by `M ≥ max_excess`. -/
@@ -107,7 +117,8 @@ def rowNormalize (T : RawLossTable) (M : ℚ) (hM_pos : 0 < M)
 theorem rowNormalize_bounds_and_zero (T : RawLossTable) (M : ℚ) (hM_pos : 0 < M)
     (hM_bound : ∀ x q a, T.c x q a - rowMin T x q ≤ M) :
     let T' := rowNormalize T M hM_pos hM_bound
-    (∀ x q a, 0 ≤ T'.c x q a ∧ T'.c x q a ≤ 1) ∧ (∀ x q, ∃ a, T'.c x q a = 0) :=
+    (∀ x q a, 0 ≤ T'.c x q a ∧ T'.c x q a ≤ 1) ∧
+      (∀ x q, ∃ a, T'.c x q a = 0) :=
   ⟨(rowNormalize T M hM_pos hM_bound).h_bounds,
     (rowNormalize T M hM_pos hM_bound).h_row_min⟩
 
@@ -147,7 +158,8 @@ lemma isProbDist_le_one {α : Type*} [Fintype α] {p : α → ℝ} (hp : IsProbD
 
 /-- Question-specific Bayes risk `h_q(T, p, q)`. -/
 noncomputable def h_q (T : LossTable) (p : Fin T.X → ℝ) (q : Fin T.Q) : ℝ :=
-  Finset.univ.inf' (fin_univ_nonempty T.hA) (fun a : Fin T.A => ∑ x : Fin T.X, p x * (T.c x q a : ℝ))
+  Finset.univ.inf' (fin_univ_nonempty T.hA)
+    (fun a : Fin T.A => ∑ x : Fin T.X, p x * (T.c x q a : ℝ))
 
 /-- Worst-case one-letter Bayes risk `g(T, p)`. -/
 noncomputable def g (T : LossTable) (p : Fin T.X → ℝ) : ℝ :=
@@ -169,7 +181,7 @@ lemma h_q_le_one (T : LossTable) {p : Fin T.X → ℝ} (hp : IsProbDist p) (q : 
       ∑ x : Fin T.X, p x * (T.c x q a0 : ℝ)
           ≤ ∑ x : Fin T.X, p x * (1 : ℝ) :=
             Finset.sum_le_sum (fun x _ => mul_le_mul_of_nonneg_left
-              (Rat.cast_le_one.mpr (T.h_bounds x q a0).2) (hp.1 x))
+              (by exact_mod_cast (T.h_bounds x q a0).2) (hp.1 x))
       _ = ∑ x : Fin T.X, p x := by simp
       _ = 1 := hp.2
   exact le_trans hle hsum
@@ -185,20 +197,23 @@ lemma g_le_one (T : LossTable) {p : Fin T.X → ℝ} (hp : IsProbDist p) : g T p
   refine Finset.sup'_le (fin_univ_nonempty T.hQ) _ (fun q _ => h_q_le_one T hp q)
 
 /-- Valid finite convex mixture splitting `p = ∑ i, lam i * ps i`. -/
-def IsConcaveSplit {n : ℕ} (_T : LossTable) (p : Fin T.X → ℝ) (lam : Fin n → ℝ)
+def IsConcaveSplit {n : ℕ} (T : LossTable) (p : Fin T.X → ℝ) (lam : Fin n → ℝ)
     (ps : Fin n → Fin T.X → ℝ) : Prop :=
-  0 < n ∧ IsProbDist lam ∧ (∀ i, IsProbDist (ps i)) ∧ ∀ x, ∑ i : Fin n, lam i * ps i x = p x
+  0 < n ∧ IsProbDist lam ∧ (∀ i, IsProbDist (ps i)) ∧
+    ∀ x, ∑ i : Fin n, lam i * ps i x = p x
 
 /-- Concave envelope `gHat(T, p)` over Carathéodory-bounded splits (`n ≤ |X| + 1`). -/
 noncomputable def gHat (T : LossTable) (p : Fin T.X → ℝ) : ℝ :=
   sSup
     { v : ℝ |
-      ∃ (n : ℕ) (_ : 0 < n) (_ : n ≤ T.X + 1) (lam : Fin n → ℝ) (ps : Fin n → Fin T.X → ℝ),
+      ∃ (n : ℕ) (_ : 0 < n) (_ : n ≤ T.X + 1)
+        (lam : Fin n → ℝ) (ps : Fin n → Fin T.X → ℝ),
         IsConcaveSplit T p lam ps ∧ v = ∑ i : Fin n, lam i * g T (ps i) }
 
 lemma gHat_set_nonempty (T : LossTable) {p : Fin T.X → ℝ} (hp : IsProbDist p) :
     { v : ℝ |
-      ∃ (n : ℕ) (_ : 0 < n) (_ : n ≤ T.X + 1) (lam : Fin n → ℝ) (ps : Fin n → Fin T.X → ℝ),
+      ∃ (n : ℕ) (_ : 0 < n) (_ : n ≤ T.X + 1)
+        (lam : Fin n → ℝ) (ps : Fin n → Fin T.X → ℝ),
         IsConcaveSplit T p lam ps ∧ v = ∑ i : Fin n, lam i * g T (ps i) }.Nonempty := by
   refine ⟨g T p, 1, Nat.one_pos, Nat.succ_le_succ (Nat.zero_le _),
     fun _ => 1, fun _ => p, ⟨Nat.one_pos, ?_, fun _ => hp, ?_⟩, ?_⟩
@@ -210,14 +225,16 @@ lemma gHat_set_nonempty (T : LossTable) {p : Fin T.X → ℝ} (hp : IsProbDist p
 lemma gHat_set_bddAbove (T : LossTable) (p : Fin T.X → ℝ) :
     BddAbove
       { v : ℝ |
-        ∃ (n : ℕ) (_ : 0 < n) (_ : n ≤ T.X + 1) (lam : Fin n → ℝ) (ps : Fin n → Fin T.X → ℝ),
+        ∃ (n : ℕ) (_ : 0 < n) (_ : n ≤ T.X + 1)
+          (lam : Fin n → ℝ) (ps : Fin n → Fin T.X → ℝ),
           IsConcaveSplit T p lam ps ∧ v = ∑ i : Fin n, lam i * g T (ps i) } := by
   refine ⟨1, ?_⟩
   rintro v ⟨n, _, _, lam, ps, ⟨_, hlam, hps, _⟩, rfl⟩
   calc
     ∑ i : Fin n, lam i * g T (ps i)
         ≤ ∑ i : Fin n, lam i * 1 :=
-          Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (g_le_one T (hps i)) (hlam.1 i))
+          Finset.sum_le_sum (fun i _ =>
+            mul_le_mul_of_nonneg_left (g_le_one T (hps i)) (hlam.1 i))
     _ = ∑ i : Fin n, lam i := by simp
     _ = 1 := hlam.2
 
@@ -225,7 +242,8 @@ lemma gHat_set_bddAbove (T : LossTable) (p : Fin T.X → ℝ) :
 theorem g_le_gHat (T : LossTable) {p : Fin T.X → ℝ} (hp : IsProbDist p) : g T p ≤ gHat T p := by
   refine le_csSup (gHat_set_bddAbove T p) ?_
   refine ⟨1, Nat.one_pos, Nat.succ_le_succ (Nat.zero_le _),
-    fun _ => 1, fun _ => p, ⟨Nat.one_pos, ⟨fun _ => zero_le_one, by simp⟩, fun _ => hp, ?_⟩, ?_⟩
+    fun _ => 1, fun _ => p,
+    ⟨Nat.one_pos, ⟨fun _ => zero_le_one, by simp⟩, fun _ => hp, ?_⟩, ?_⟩
   · intro x
     simp
   · simp
@@ -237,7 +255,8 @@ theorem gHat_le_one (T : LossTable) {p : Fin T.X → ℝ} (hp : IsProbDist p) : 
   calc
     ∑ i : Fin n, lam i * g T (ps i)
         ≤ ∑ i : Fin n, lam i * 1 :=
-          Finset.sum_le_sum (fun i _ => mul_le_mul_of_nonneg_left (g_le_one T (hps i)) (hlam.1 i))
+          Finset.sum_le_sum (fun i _ =>
+            mul_le_mul_of_nonneg_left (g_le_one T (hps i)) (hlam.1 i))
     _ = 1 := by simpa using hlam.2
 
 lemma gHat_nonneg (T : LossTable) {p : Fin T.X → ℝ} (hp : IsProbDist p) : 0 ≤ gHat T p :=
@@ -287,8 +306,8 @@ theorem klDiv_nonneg {α : Type*} [Fintype α] {p q : α → ℝ}
   have hpoint : ∀ x : α, p x - q x ≤ (if p x = 0 then 0 else p x * Real.log (p x / q x)) := by
     intro x
     by_cases hpx : p x = 0
-    · simp only [hpx, ↓reduceIte, zero_sub, neg_le_zero]
-      exact hq.1 x
+    · simp only [hpx, ↓reduceIte, zero_sub]
+      exact neg_nonpos.mpr (hq.1 x)
     · simp only [hpx, ↓reduceIte]
       have hqx_pos : 0 < q x := hac x hpx
       have hratio_nn : 0 ≤ p x / q x := div_nonneg (hp.1 x) hqx_pos.le
@@ -297,10 +316,8 @@ theorem klDiv_nonneg {α : Type*} [Fintype α] {p q : α → ℝ}
       have hmul := mul_le_mul_of_nonneg_right hineq hqx_pos.le
       have hleft : (p x / q x - 1) * q x = p x - q x := by
         field_simp [hqx_pos.ne']
-        ring
       have hright : (p x / q x) * Real.log (p x / q x) * q x = p x * Real.log (p x / q x) := by
         field_simp [hqx_pos.ne']
-        ring
       linarith
   have hsum_nat : 0 ≤ ∑ x : α, (if p x = 0 then 0 else p x * Real.log (p x / q x)) := by
     have h0 : ∑ x : α, (p x - q x) = 0 := by
@@ -310,12 +327,14 @@ theorem klDiv_nonneg {α : Type*} [Fintype α] {p q : α → ℝ}
   have hkl_eq : klDiv p q =
       (∑ x : α, (if p x = 0 then 0 else p x * Real.log (p x / q x))) / Real.log 2 := by
     unfold klDiv log2
-    rw [Finset.sum_div]
-    refine Finset.sum_congr rfl (fun x _ => ?_)
-    by_cases hpx : p x = 0
-    · simp [hpx]
-    · simp only [hpx, ↓reduceIte]
-      ring
+    have hterm : ∀ x : α,
+        (if p x = 0 then 0 else p x * (Real.log (p x / q x) / Real.log 2)) =
+          (if p x = 0 then 0 else p x * Real.log (p x / q x)) * (Real.log 2)⁻¹ := by
+      intro x
+      by_cases hpx : p x = 0
+      · simp [hpx]
+      · simp only [hpx, ↓reduceIte, div_eq_mul_inv, mul_assoc]
+    rw [Finset.sum_congr rfl (fun x _ => hterm x), ← Finset.sum_mul, ← div_eq_mul_inv]
   rw [hkl_eq]
   exact div_nonneg hsum_nat log_two_pos.le
 
@@ -337,7 +356,7 @@ lemma shannonEntropy_le_log2_card {α : Type*} [Fintype α] [Nonempty α] {p : �
   let u : α → ℝ := fun _ => 1 / N
   have hu : IsProbDist u := by
     refine ⟨fun _ => div_nonneg zero_le_one hN_pos.le, ?_⟩
-    show ∑ _x : α, (1 / N) = 1
+    change ∑ _x : α, (1 / N) = 1
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one_div, div_self hN_pos.ne']
   have hkl : 0 ≤ klDiv p u := klDiv_nonneg hp hu (fun _ _ => div_pos zero_lt_one hN_pos)
   have hdecomp : klDiv p u = log2 N - shannonEntropy p := by
@@ -385,7 +404,7 @@ theorem binEntropy_bounds {δ : ℝ} (hδ : 0 ≤ δ ∧ δ ≤ 1) :
 
 end ProbabilityAndEntropy
 
-/-! ## Section 3: Hypergraphs, Operational Codes (`J`, `C`, `L`), Exponential Game (`V_b`, `R_b`) & Rates -/
+/-! ## Section 3: Hypergraphs, Operational Codes (`J`, `C`, `L`), Exponential Game & Rates -/
 
 section OperationalAndRates
 
@@ -421,6 +440,7 @@ lemma fracCover_set_nonempty {X : ℕ} (H : Hypergraph X) :
       simp [z, hF0, hx0]
     have h2 : (if x ∈ F0 then z F0 else 0) ≤ ∑ F ∈ H.edges, if x ∈ F then z F else 0 :=
       Finset.single_le_sum
+        (f := fun F => if x ∈ F then z F else 0)
         (fun F hF => by by_cases hx : x ∈ F <;> simp [z, hF, hx])
         hF0
     exact le_trans h1 h2
@@ -454,6 +474,7 @@ lemma fracCover_le_edges_card {X : ℕ} (H : Hypergraph X) :
     have h1 : (1 : ℝ) ≤ if x ∈ F0 then z F0 else 0 := by simp [z, hF0, hx0]
     have h2 : (if x ∈ F0 then z F0 else 0) ≤ ∑ F ∈ H.edges, if x ∈ F then z F else 0 :=
       Finset.single_le_sum
+        (f := fun F => if x ∈ F then z F else 0)
         (fun F hF => by by_cases hx : x ∈ F <;> simp [z, hF, hx])
         hF0
     exact le_trans h1 h2
@@ -463,9 +484,10 @@ lemma fracCover_le_edges_card {X : ℕ} (H : Hypergraph X) :
       ∑ F ∈ H.edges, z F = ∑ _F ∈ H.edges, (1 : ℝ) :=
         Finset.sum_congr rfl (fun F hF => by simp [z, hF])
       _ = (H.edges.card : ℝ) := by simp
-  linarith
+  rw [hsum] at hle
+  exact hle
 
-/-- Hypergraph `F_D` of subsets admitting a common single-letter strategy within budget `max D 0`. -/
+/-- Hypergraph `F_D` of subsets admitting a common single-letter strategy. -/
 noncomputable def zeroCoverHypergraph (T : LossTable) (D : ℚ) : Hypergraph T.X := by
   classical
   exact
@@ -579,9 +601,11 @@ theorem exists_exact_L_cover (T : LossTable) (b : ℕ+) (D : ℚ) (hD : 0 ≤ D)
     refine ⟨dec, fun x hx q => ?_⟩
     rw [Finset.mem_singleton.mp hx]
     have hsum0 :
-        (∑ i : Fin b.1, ∑ a : Fin T.A, (dec i (q i)).probs a * (T.c (x0 i) (q i) a : ℝ)) = 0 := by
+        (∑ i : Fin b.1, ∑ a : Fin T.A,
+          (dec i (q i)).probs a * (T.c (x0 i) (q i) a : ℝ)) = 0 := by
       refine Finset.sum_eq_zero (fun i _ => ?_)
-      have hmin : T.c (x0 i) (q i) (Classical.choose (T.h_row_min (x0 i) (q i))) = 0 :=
+      have hmin :
+          T.c (x0 i) (q i) (Classical.choose (T.h_row_min (x0 i) (q i))) = 0 :=
         Classical.choose_spec (T.h_row_min (x0 i) (q i))
       simp [dec, diracSimplex, hmin]
     rw [hsum0]
@@ -706,10 +730,12 @@ lemma spike_upperVector (T : LossTable) (b : ℕ+) (uStar : Word T.X b.1) :
             ∑ x : Fin T.X, (∑ u : Word T.X b.1, if u i = x then μ u else 0) * (T.c x q a : ℝ))
           (Finset.mem_univ a0)
       have hswap :
-          ∑ x : Fin T.X, (∑ u : Word T.X b.1, if u i = x then μ u else 0) * (T.c x q a0 : ℝ) =
-            ∑ u : Word T.X b.1, μ u * (T.c (u i) q a0 : ℝ) := by
+          ∑ x : Fin T.X,
+            (∑ u : Word T.X b.1, if u i = x then μ u else 0) * (T.c x q a0 : ℝ) =
+              ∑ u : Word T.X b.1, μ u * (T.c (u i) q a0 : ℝ) := by
         calc
-          ∑ x : Fin T.X, (∑ u : Word T.X b.1, if u i = x then μ u else 0) * (T.c x q a0 : ℝ)
+          ∑ x : Fin T.X,
+            (∑ u : Word T.X b.1, if u i = x then μ u else 0) * (T.c x q a0 : ℝ)
               = ∑ x : Fin T.X, ∑ u : Word T.X b.1,
                   (if u i = x then μ u * (T.c x q a0 : ℝ) else 0) := by
                 refine Finset.sum_congr rfl (fun x _ => ?_)
@@ -729,7 +755,7 @@ lemma spike_upperVector (T : LossTable) (b : ℕ+) (uStar : Word T.X b.1) :
         · simp only [hu, ↓reduceIte]
           calc
             μ u * (T.c (u i) q a0 : ℝ) ≤ μ u * 1 :=
-              mul_le_mul_of_nonneg_left (Rat.cast_le_one.mpr (T.h_bounds (u i) q a0).2) (hμ.1 u)
+              mul_le_mul_of_nonneg_left (by exact_mod_cast (T.h_bounds (u i) q a0).2) (hμ.1 u)
             _ = μ u := mul_one _
       have hind_eq : (∑ u : Word T.X b.1, if u = uStar then 0 else μ u) = 1 - μ uStar := by
         have hsplit :
@@ -743,7 +769,8 @@ lemma spike_upperVector (T : LossTable) (b : ℕ+) (uStar : Word T.X b.1) :
     calc
       ∑ i : Fin b.1, g T (fun x => ∑ u : Word T.X b.1, if u i = x then μ u else 0)
           ≤ ∑ _i : Fin b.1, (1 - μ uStar) := Finset.sum_le_sum (fun i _ => hg_bound i)
-      _ = (b.1 : ℝ) * (1 - μ uStar) := by simp
+      _ = (b.1 : ℝ) * (1 - μ uStar) := by
+          rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
       _ = ∑ u : Word T.X b.1, μ u * (if u = uStar then 0 else (b.1 : ℝ)) := by
           have hsum_rhs :
               ∑ u : Word T.X b.1, μ u * (if u = uStar then 0 else (b.1 : ℝ)) =
@@ -751,7 +778,8 @@ lemma spike_upperVector (T : LossTable) (b : ℕ+) (uStar : Word T.X b.1) :
             rw [Finset.sum_mul]
             refine Finset.sum_congr rfl (fun u _ => ?_)
             by_cases hu : u = uStar <;> simp [hu]
-          have hind_eq : (∑ u : Word T.X b.1, if u = uStar then 0 else μ u) = 1 - μ uStar := by
+          have hind_eq :
+              (∑ u : Word T.X b.1, if u = uStar then 0 else μ u) = 1 - μ uStar := by
             have hsplit :
                 ∑ u : Word T.X b.1, ((if u = uStar then (0 : ℝ) else μ u) +
                   (if u = uStar then μ u else 0)) = ∑ u : Word T.X b.1, μ u :=
@@ -802,7 +830,8 @@ private lemma outer_Vb_nonempty (T : LossTable) (b : ℕ+) (s : ℝ) :
         v = sSup
           { w : ℝ |
             ∃ l : Word T.X b.1 → ℝ,
-              IsUpperVector T b l ∧ w = ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) } }.Nonempty := by
+              IsUpperVector T b l ∧
+                w = ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) } }.Nonempty := by
   classical
   let u0 : Word T.X b.1 := (word_nonempty T b).some
   let P0 : Word T.X b.1 → ℝ := fun u => if u = u0 then 1 else 0
@@ -812,7 +841,9 @@ lemma pow_neg_le_V_b (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤ s) :
     (2 : ℝ) ^ (-s * (b.1 : ℝ)) ≤ V_b T b s := by
   refine le_csInf (outer_Vb_nonempty T b s) ?_
   rintro v ⟨P, hP, rfl⟩
-  have h1 : (2 : ℝ) ^ (-s * (b.1 : ℝ)) = ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * (b.1 : ℝ)) := by
+  have h1 :
+      (2 : ℝ) ^ (-s * (b.1 : ℝ)) =
+        ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * (b.1 : ℝ)) := by
     rw [← Finset.sum_mul, hP.2, one_mul]
   rw [h1]
   exact le_csSup (inner_Vb_bddAbove T b hs hP) ⟨fun _ => (b.1 : ℝ), const_upperVector T b, rfl⟩
@@ -820,7 +851,7 @@ lemma pow_neg_le_V_b (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤ s) :
 /-- Lower bound `|X|^{-b} ≤ V_b(T, b, s)` for all `s ≥ 0`. -/
 theorem zpow_neg_le_V_b (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤ s) :
     (T.X : ℝ) ^ (-(b.1 : ℤ)) ≤ V_b T b s := by
-  haveI : Nonempty (Word T.X b.1) := word_nonempty T b
+  have : Nonempty (Word T.X b.1) := word_nonempty T b
   have hcard_eq : Fintype.card (Word T.X b.1) = T.X ^ b.1 := by
     simp only [Fintype.card_fun, Fintype.card_fin]
   have hN_pos : (0 : ℝ) < (T.X ^ b.1 : ℕ) := Nat.cast_pos.mpr (pow_pos T.hX b.1)
@@ -831,8 +862,10 @@ theorem zpow_neg_le_V_b (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤ s) :
   rintro v ⟨P, hP, rfl⟩
   have hex : ∃ uStar : Word T.X b.1, 1 / (T.X ^ b.1 : ℕ) ≤ P uStar := by
     by_contra h
-    push_neg at h
-    have hlt : ∑ u : Word T.X b.1, P u < ∑ _u : Word T.X b.1, (1 / (T.X ^ b.1 : ℕ) : ℝ) :=
+    push Not at h
+    have hlt :
+        ∑ u : Word T.X b.1, P u <
+          ∑ _u : Word T.X b.1, (1 / (T.X ^ b.1 : ℕ) : ℝ) :=
       Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty (fun u _ => h u)
     have hsum_const :
         (∑ _u : Word T.X b.1, (1 / (T.X ^ b.1 : ℕ) : ℝ)) = 1 := by
@@ -850,8 +883,10 @@ theorem zpow_neg_le_V_b (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤ s) :
     ⟨l, hl, rfl⟩
   have hterm : P uStar ≤ ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) := by
     have hsingle :
-        P uStar * (2 : ℝ) ^ (-s * l uStar) ≤ ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) :=
+        P uStar * (2 : ℝ) ^ (-s * l uStar) ≤
+          ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) :=
       Finset.single_le_sum
+        (f := fun u => P u * (2 : ℝ) ^ (-s * l u))
         (fun u _ => mul_nonneg (hP.1 u) (Real.rpow_nonneg (by norm_num) _))
         (Finset.mem_univ uStar)
     have hu0 : l uStar = 0 := by simp [l]
@@ -877,12 +912,16 @@ theorem V_b_le_one (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤ s) : V_b T b
             v = sSup
               { w : ℝ |
                 ∃ l : Word T.X b.1 → ℝ,
-                  IsUpperVector T b l ∧ w = ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) } } :=
+                  IsUpperVector T b l ∧
+                    w = ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) } } :=
     ⟨0, by
       rintro v ⟨P, hP, rfl⟩
-      refine le_csSup_of_le (inner_Vb_bddAbove T b hs hP) ?_
-        (Finset.sum_nonneg (fun u _ => mul_nonneg (hP.1 u) (Real.rpow_nonneg (by norm_num) _)))
-      exact ⟨fun _ => (b.1 : ℝ), const_upperVector T b, rfl⟩⟩
+      have h0 :
+          (0 : ℝ) ≤ ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * (b.1 : ℝ)) :=
+        Finset.sum_nonneg
+          (fun u _ => mul_nonneg (hP.1 u) (Real.rpow_nonneg (by norm_num) _))
+      exact le_csSup_of_le (inner_Vb_bddAbove T b hs hP)
+        ⟨fun _ => (b.1 : ℝ), const_upperVector T b, rfl⟩ h0⟩
   have hinf := csInf_le hbdd ⟨P0, hP0, rfl⟩
   have hsup :
       sSup
@@ -928,15 +967,14 @@ lemma C_b_le (T : LossTable) (b : ℕ+) {s : ℝ} (hs : 0 ≤ s) :
     Real.log_le_log hz_pos (zpow_neg_le_V_b T b hs)
   rw [Real.log_zpow, Int.cast_neg, Int.cast_natCast, neg_mul] at hlog
   unfold C_b log2
-  rw [neg_div, neg_le_iff_add_nonneg]
+  simp only [neg_div, neg_le_iff_add_nonneg]
   have hsub : 0 ≤ (Real.log (V_b T b s) + (b.1 : ℝ) * Real.log (T.X : ℝ)) / Real.log 2 :=
     div_nonneg (by linarith) log_two_pos.le
   have heq :
       Real.log (V_b T b s) / Real.log 2 + (b.1 : ℝ) * (Real.log (T.X : ℝ) / Real.log 2) =
         (Real.log (V_b T b s) + (b.1 : ℝ) * Real.log (T.X : ℝ)) / Real.log 2 := by
     ring
-  rw [heq]
-  exact hsub
+  linarith [hsub, heq]
 
 /-- Exponential-game Legendre rate `R_b(T, b, D)`. -/
 noncomputable def R_b (T : LossTable) (b : ℕ+) (D : ℚ) : ℝ :=
@@ -1000,18 +1038,21 @@ end OperationalAndRates
 
 section Metrics
 
-/-- Loss table satisfying metric axioms (zero diagonal, symmetry, triangle inequality) per question. -/
+/-- Loss table satisfying metric axioms per question. -/
 structure MetricLossTable extends LossTable where
   eq_dim : A = X
-  diag_zero : ∀ x q, c x q ⟨x.1, eq_dim ▸ x.2⟩ = 0
-  symm : ∀ x y q, c x q ⟨y.1, eq_dim ▸ y.2⟩ = c y q ⟨x.1, eq_dim ▸ x.2⟩
-  tri : ∀ x y z q,
-    c x q ⟨z.1, eq_dim ▸ z.2⟩ ≤ c x q ⟨y.1, eq_dim ▸ y.2⟩ + c y q ⟨z.1, eq_dim ▸ z.2⟩
+  diag_zero : ∀ (x : Fin X) (q : Fin Q), c x q ⟨x.1, eq_dim ▸ x.2⟩ = 0
+  symm : ∀ (x y : Fin X) (q : Fin Q),
+    c x q ⟨y.1, eq_dim ▸ y.2⟩ = c y q ⟨x.1, eq_dim ▸ x.2⟩
+  tri : ∀ (x y z : Fin X) (q : Fin Q),
+    c x q ⟨z.1, eq_dim ▸ z.2⟩ ≤
+      c x q ⟨y.1, eq_dim ▸ y.2⟩ + c y q ⟨z.1, eq_dim ▸ z.2⟩
 
 /-- Two-price metric predicate with `0 < L < H ≤ 2L` and off-diagonal prices in `{L, H}`. -/
 def IsTwoPriceMetric (L H : ℚ) (T : MetricLossTable) : Prop :=
   0 < L ∧ L < H ∧ H ≤ 2 * L ∧
-    ∀ x y q, x.1 ≠ y.1 → (T.c x q ⟨y.1, T.eq_dim ▸ y.2⟩ = L ∨ T.c x q ⟨y.1, T.eq_dim ▸ y.2⟩ = H)
+    ∀ x y q, x.1 ≠ y.1 →
+      (T.c x q ⟨y.1, T.eq_dim ▸ y.2⟩ = L ∨ T.c x q ⟨y.1, T.eq_dim ▸ y.2⟩ = H)
 
 /-- Membership in the metric class `M_{L,H}^{metr}`. -/
 def InMetricClassLH (L H : ℚ) (T : MetricLossTable) : Prop :=
@@ -1069,7 +1110,8 @@ lemma acceptanceFrac_le_one (T : PermTest) (M : FinitePermModel T) :
   have hM : (0 : ℚ) < (M.size : ℚ) := Nat.cast_pos.mpr M.hSize
   rw [acceptanceFrac, div_le_one hM]
   have hcard :
-      (Finset.univ.filter (fun v : Fin M.size => vertexPasses T M v = true)).card ≤ M.size := by
+      (Finset.univ.filter (fun v : Fin M.size => vertexPasses T M v = true)).card ≤
+        M.size := by
     calc
       (Finset.univ.filter (fun v : Fin M.size => vertexPasses T M v = true)).card
           ≤ (Finset.univ : Finset (Fin M.size)).card := Finset.card_filter_le _ _
@@ -1083,16 +1125,18 @@ noncomputable def testValue (T : PermTest) : ℝ :=
 /-- `0 ≤ testValue T ≤ 1` for every permutation test `T`. -/
 theorem testValue_bounds (T : PermTest) : 0 ≤ testValue T ∧ testValue T ≤ 1 := by
   let M1 : FinitePermModel T := ⟨1, Nat.one_pos, fun _ => 1⟩
-  have hne : { v : ℝ | ∃ M : FinitePermModel T, v = (acceptanceFrac T M : ℝ) }.Nonempty :=
+  have hne :
+      { v : ℝ | ∃ M : FinitePermModel T, v = (acceptanceFrac T M : ℝ) }.Nonempty :=
     ⟨(acceptanceFrac T M1 : ℝ), M1, rfl⟩
-  have hbdd : BddAbove { v : ℝ | ∃ M : FinitePermModel T, v = (acceptanceFrac T M : ℝ) } :=
-    ⟨1, by rintro v ⟨M, rfl⟩; exact Rat.cast_le_one.mpr (acceptanceFrac_le_one T M)⟩
+  have hbdd :
+      BddAbove { v : ℝ | ∃ M : FinitePermModel T, v = (acceptanceFrac T M : ℝ) } :=
+    ⟨1, by rintro v ⟨M, rfl⟩; exact_mod_cast acceptanceFrac_le_one T M⟩
   refine ⟨?_, ?_⟩
   · refine le_csSup_of_le hbdd ⟨M1, rfl⟩ ?_
     exact Rat.cast_nonneg.mpr (acceptanceFrac_nonneg T M1)
   · refine csSup_le hne ?_
     rintro v ⟨M, rfl⟩
-    exact Rat.cast_le_one.mpr (acceptanceFrac_le_one T M)
+    exact_mod_cast acceptanceFrac_le_one T M
 
 /-- Concrete Gödel encoding of `ℤ` via `Nat.pair`. -/
 def encodeInt (z : ℤ) : ℕ :=
@@ -1114,7 +1158,8 @@ def encodeLossTable (T : LossTable) : ℕ :=
   let entries : List ℕ :=
     ((List.finRange T.X).map fun x =>
       ((List.finRange T.Q).map fun q =>
-        (List.finRange T.A).map fun a => encodeRat (T.c x q a)).foldr (· ++ ·) []).foldr (· ++ ·) []
+        (List.finRange T.A).map fun a =>
+          encodeRat (T.c x q a)).foldr (· ++ ·) []).foldr (· ++ ·) []
   Nat.pair T.X (Nat.pair T.Q (Nat.pair T.A (encodeNatList entries)))
 
 /-- Concrete Gödel encoding of `MetricLossTable`. -/
@@ -1128,7 +1173,8 @@ def maskToBoolList : ℕ → ℕ → List Bool
 
 /-- Concrete Gödel encoding of `PermTest` via `Nat.pair`. -/
 def encodePermTest (T : PermTest) : ℕ :=
-  let encWords : ℕ := encodeNatList (T.words.map (fun w => encodeNatList (w.map encodeInt)))
+  let encWords : ℕ :=
+    encodeNatList (T.words.map (fun w => encodeNatList (w.map encodeInt)))
   let truthTable : List ℕ :=
     (List.range (2 ^ T.words.length)).map
       (fun m => if T.accept (maskToBoolList T.words.length m) then 1 else 0)
@@ -1152,7 +1198,7 @@ structure ComputableModel where
   halts_re : ∃ R : ℕ → ℕ → Bool, ComputablePred2 R ∧ ∀ e, Halts e ↔ ∃ k, R e k = true
   halts_undecidable : ¬ ∃ p : ℕ → Bool, ComputablePred1 p ∧ ∀ e, p e = true ↔ Halts e
 
-/-- Canonical step-indexed evaluator `evalStep e input k` anchored to `Nat.Partrec.Code.evaln`. -/
+/-- Canonical step-indexed evaluator `evalStep e input k` via `Nat.Partrec.Code.evaln`. -/
 def evalStep (e input k : ℕ) : Option ℕ :=
   Nat.Partrec.Code.evaln k (Denumerable.ofNat Nat.Partrec.Code e) input
 
@@ -1166,7 +1212,7 @@ lemma evalStep_primrec :
     Primrec.snd.comp Primrec.fst
   exact Nat.Partrec.Code.primrec_evaln.comp (h1.pair h2)
 
-/-- Concrete `ComputableModel` instantiated from Mathlib's `Nat.Partrec.Code` and `Computable`. -/
+/-- Concrete `ComputableModel` instantiated from Mathlib's `Nat.Partrec.Code`. -/
 def mathlibComputableModel : ComputableModel where
   Halts := fun e => (Nat.Partrec.Code.eval (Denumerable.ofNat Nat.Partrec.Code e) 0).Dom
   ComputableFn := fun f => Computable f
@@ -1205,13 +1251,14 @@ def mathlibComputableModel : ComputableModel where
         exact Part.dom_iff_mem.mpr ⟨x, hmem⟩
   halts_undecidable := by
     rintro ⟨p, hp_comp, hp_spec⟩
-    have hpred : ComputablePred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c 0).Dom) := by
+    have hpred :
+        ComputablePred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c 0).Dom) := by
       refine ComputablePred.computable_iff.mpr ⟨fun c => p (Encodable.encode c), ?_, ?_⟩
       · exact hp_comp.comp Computable.encode
       · funext c
         apply propext
         have hspec := hp_spec (Encodable.encode c)
-        simpa [Denumerable.ofNat_encode] using hspec
+        simpa [Denumerable.ofNat_encode] using hspec.symm
     exact ComputablePred.halting_problem 0 hpred
 
 /-- Diagonal halting problem for `mathlibComputableModel` is undecidable via Mathlib. -/
@@ -1243,19 +1290,21 @@ def Sigma02 (C : ComputableModel) (L : ℕ → Prop) : Prop :=
 
 /-- `Σ⁰₃` arithmetical hierarchy predicate class. -/
 def Sigma03 (C : ComputableModel) (L : ℕ → Prop) : Prop :=
-  ∃ R : ℕ → ℕ → ℕ → ℕ → Bool, C.ComputablePred4 R ∧ ∀ x, L x ↔ ∃ i, ∀ j, ∃ k, R x i j k = true
+  ∃ R : ℕ → ℕ → ℕ → ℕ → Bool, C.ComputablePred4 R ∧
+    ∀ x, L x ↔ ∃ i, ∀ j, ∃ k, R x i j k = true
 
 /-- Computable decider on encoded `LossTable`s. -/
 def ComputableOnLossTable (C : ComputableModel) (P : LossTable → Prop) : Prop :=
-  ∃ dec : ℕ → Bool, C.ComputablePred1 dec ∧ ∀ T : LossTable, dec (encodeLossTable T) = true ↔ P T
+  ∃ dec : ℕ → Bool, C.ComputablePred1 dec ∧
+    ∀ T : LossTable, dec (encodeLossTable T) = true ↔ P T
 
 /-- Computable decider on encoded `MetricLossTable`s. -/
 def ComputableOnMetricTable (C : ComputableModel) (P : MetricLossTable → Prop) : Prop :=
   ∃ dec : ℕ → Bool, C.ComputablePred1 dec ∧
     ∀ T : MetricLossTable, dec (encodeMetricTable T) = true ↔ P T
 
-/-- External premise `S` (Bowen–Chapman–Vidick II, Thm 2.31) with uniform constant gap `gap : ℚ`. -/
-structure BCVIIPromise (C : ComputableModel) : Prop where
+/-- External premise `S` (Bowen–Chapman–Vidick II, Thm 2.31) with uniform gap `gap : ℚ`. -/
+structure BCVIIPromise (C : ComputableModel) where
   compile : ℕ → PermTest
   compile_comp : C.ComputableEncodePermTest compile
   gap : ℚ

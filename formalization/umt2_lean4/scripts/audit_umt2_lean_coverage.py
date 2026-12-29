@@ -180,7 +180,7 @@ def audit_lean_sources(umt2_dir: Path, mode: str, repo_root: Path) -> int:
             assert m is None, f"Forbidden Lean construct `{label}` found in {rel}"
 
     root_stripped = strip_lean_comments(root_lean.read_text(encoding="utf-8"))
-    assert re.search(r"(?m)^\s*import\s+UMT2\.Basic\b", root_stripped), (
+    assert re.search(r"(?m)^\s*(?:(?:public|meta)\s+)*import\s+UMT2\.Basic\b", root_stripped), (
         "UMT2.lean must import UMT2.Basic"
     )
 
@@ -194,9 +194,10 @@ def audit_lean_sources(umt2_dir: Path, mode: str, repo_root: Path) -> int:
         for mod in CHAPTER_MODULES:
             mod_file = umt2_dir / "UMT2" / f"{mod}.lean"
             assert mod_file.exists(), f"Missing chapter module UMT2/{mod}.lean"
-            assert re.search(rf"(?m)^\s*import\s+UMT2\.{re.escape(mod)}\b", root_stripped), (
-                f"UMT2.lean must import UMT2.{mod}"
-            )
+            assert re.search(
+                rf"(?m)^\s*(?:(?:public|meta)\s+)*import\s+UMT2\.{re.escape(mod)}\b",
+                root_stripped,
+            ), f"UMT2.lean must import UMT2.{mod}"
 
         ledger_path = umt2_dir / "UMT2_FORMALIZATION_LEDGER.md"
         assert ledger_path.exists(), "Missing UMT2_FORMALIZATION_LEDGER.md in full mode"
