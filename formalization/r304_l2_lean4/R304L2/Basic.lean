@@ -710,26 +710,26 @@ theorem ln2_bounds_fine :
         norm_num
       linarith
     have hpow2 : Real.exp u ^ 2 < (109050773261 : ℝ) / 100000000000 := by
-      have h1 : Real.exp u ^ 2 < ((326335557 : ℝ) / 312500000) ^ 2 := by
-        nlinarith [Real.exp_pos u, hexp_u]
+      have h1 : Real.exp u ^ 2 < ((326335557 : ℝ) / 312500000) ^ 2 :=
+        pow_lt_pow_left₀ hexp_u (Real.exp_pos u).le two_ne_zero
       have h2 : ((326335557 : ℝ) / 312500000) ^ 2 < (109050773261 : ℝ) / 100000000000 := by
         norm_num
       exact lt_trans h1 h2
     have hpow4 : (Real.exp u ^ 2) ^ 2 < (118920711489 : ℝ) / 100000000000 := by
-      have h1 : (Real.exp u ^ 2) ^ 2 < ((109050773261 : ℝ) / 100000000000) ^ 2 := by
-        nlinarith [sq_nonneg (Real.exp u), hpow2]
+      have h1 : (Real.exp u ^ 2) ^ 2 < ((109050773261 : ℝ) / 100000000000) ^ 2 :=
+        pow_lt_pow_left₀ hpow2 (sq_nonneg (Real.exp u)) two_ne_zero
       have h2 : ((109050773261 : ℝ) / 100000000000) ^ 2 < (118920711489 : ℝ) / 100000000000 := by
         norm_num
       exact lt_trans h1 h2
     have hpow8 : ((Real.exp u ^ 2) ^ 2) ^ 2 < (141421356211 : ℝ) / 100000000000 := by
-      have h1 : ((Real.exp u ^ 2) ^ 2) ^ 2 < ((118920711489 : ℝ) / 100000000000) ^ 2 := by
-        nlinarith [sq_nonneg (Real.exp u ^ 2), hpow4]
+      have h1 : ((Real.exp u ^ 2) ^ 2) ^ 2 < ((118920711489 : ℝ) / 100000000000) ^ 2 :=
+        pow_lt_pow_left₀ hpow4 (sq_nonneg (Real.exp u ^ 2)) two_ne_zero
       have h2 : ((118920711489 : ℝ) / 100000000000) ^ 2 < (141421356211 : ℝ) / 100000000000 := by
         norm_num
       exact lt_trans h1 h2
     have hpow16 : (((Real.exp u ^ 2) ^ 2) ^ 2) ^ 2 < 2 := by
-      have h1 : (((Real.exp u ^ 2) ^ 2) ^ 2) ^ 2 < ((141421356211 : ℝ) / 100000000000) ^ 2 := by
-        nlinarith [sq_nonneg ((Real.exp u ^ 2) ^ 2), hpow8]
+      have h1 : (((Real.exp u ^ 2) ^ 2) ^ 2) ^ 2 < ((141421356211 : ℝ) / 100000000000) ^ 2 :=
+        pow_lt_pow_left₀ hpow8 (sq_nonneg ((Real.exp u ^ 2) ^ 2)) two_ne_zero
       have h2 : ((141421356211 : ℝ) / 100000000000) ^ 2 < (2 : ℝ) := by norm_num
       exact lt_trans h1 h2
     have hexp_mul : Real.exp ((693147180 : ℝ) / 1000000000) = (((Real.exp u ^ 2) ^ 2) ^ 2) ^ 2 := by
@@ -756,26 +756,26 @@ theorem ln2_bounds_fine :
         norm_num
       linarith
     have hpow2 : (109050773271 : ℝ) / 100000000000 < Real.exp v ^ 2 := by
-      have h1 : ((20885475649 : ℝ) / 20000000000) ^ 2 < Real.exp v ^ 2 := by
-        nlinarith [Real.exp_pos v, hexp_v]
+      have h1 : ((20885475649 : ℝ) / 20000000000) ^ 2 < Real.exp v ^ 2 :=
+        pow_lt_pow_left₀ hexp_v (by norm_num) two_ne_zero
       have h2 : (109050773271 : ℝ) / 100000000000 < ((20885475649 : ℝ) / 20000000000) ^ 2 := by
         norm_num
       exact lt_trans h2 h1
     have hpow4 : (11892071151 : ℝ) / 10000000000 < (Real.exp v ^ 2) ^ 2 := by
-      have h1 : ((109050773271 : ℝ) / 100000000000) ^ 2 < (Real.exp v ^ 2) ^ 2 := by
-        nlinarith [sq_nonneg (Real.exp v), hpow2]
+      have h1 : ((109050773271 : ℝ) / 100000000000) ^ 2 < (Real.exp v ^ 2) ^ 2 :=
+        pow_lt_pow_left₀ hpow2 (by norm_num) two_ne_zero
       have h2 : (11892071151 : ℝ) / 10000000000 < ((109050773271 : ℝ) / 100000000000) ^ 2 := by
         norm_num
       exact lt_trans h2 h1
     have hpow8 : (7071067813 : ℝ) / 5000000000 < ((Real.exp v ^ 2) ^ 2) ^ 2 := by
-      have h1 : ((11892071151 : ℝ) / 10000000000) ^ 2 < ((Real.exp v ^ 2) ^ 2) ^ 2 := by
-        nlinarith [sq_nonneg (Real.exp v ^ 2), hpow4]
+      have h1 : ((11892071151 : ℝ) / 10000000000) ^ 2 < ((Real.exp v ^ 2) ^ 2) ^ 2 :=
+        pow_lt_pow_left₀ hpow4 (by norm_num) two_ne_zero
       have h2 : (7071067813 : ℝ) / 5000000000 < ((11892071151 : ℝ) / 10000000000) ^ 2 := by
         norm_num
       exact lt_trans h2 h1
     have hpow16 : (2 : ℝ) < (((Real.exp v ^ 2) ^ 2) ^ 2) ^ 2 := by
-      have h1 : ((7071067813 : ℝ) / 5000000000) ^ 2 < (((Real.exp v ^ 2) ^ 2) ^ 2) ^ 2 := by
-        nlinarith [sq_nonneg ((Real.exp v ^ 2) ^ 2), hpow8]
+      have h1 : ((7071067813 : ℝ) / 5000000000) ^ 2 < (((Real.exp v ^ 2) ^ 2) ^ 2) ^ 2 :=
+        pow_lt_pow_left₀ hpow8 (by norm_num) two_ne_zero
       have h2 : (2 : ℝ) < ((7071067813 : ℝ) / 5000000000) ^ 2 := by norm_num
       exact lt_trans h2 h1
     have hexp_mul : Real.exp ((693147181 : ℝ) / 1000000000) = (((Real.exp v ^ 2) ^ 2) ^ 2) ^ 2 := by
@@ -999,48 +999,41 @@ noncomputable def contractionR (p : DualBankParams) : ℝ :=
   (c_b p) ^ 2 * theta p * (1 - theta p) / (p.a * (1 - p.a))
 
 theorem exists_dualBankParams : Nonempty DualBankParams := by
-  let dLo : ℝ := (110025 : ℝ) / 1000000
-  let dHi : ℝ := (110030 : ℝ) / 1000000
-  have hd_le : dLo ≤ dHi := by linarith
-  have hd_cont : ContinuousOn binEnt (Set.Icc dLo dHi) :=
-    continuousOn_binEnt_Icc (by linarith) (by linarith)
-  have hd_lo_eq : binEnt dLo = binEnt ((110025 : ℝ) / 1000000) := rfl
-  have hd_hi_eq : binEnt dHi = binEnt ((110030 : ℝ) / 1000000) := rfl
-  have hd_mem : (1 / 2 : ℝ) * Real.log 2 ∈ Set.Icc (binEnt dLo) (binEnt dHi) :=
-    ⟨by rw [hd_lo_eq]; exact binEnt_d_lo_lt.le, by rw [hd_hi_eq]; exact binEnt_d_hi_gt.le⟩
+  have hd_le : (110025 : ℝ) / 1000000 ≤ (110030 : ℝ) / 1000000 := by norm_num
+  have hd_cont : ContinuousOn binEnt
+      (Set.Icc ((110025 : ℝ) / 1000000) ((110030 : ℝ) / 1000000)) :=
+    continuousOn_binEnt_Icc (by norm_num) (by norm_num)
+  have hd_mem : (1 / 2 : ℝ) * Real.log 2 ∈
+      Set.Icc (binEnt ((110025 : ℝ) / 1000000)) (binEnt ((110030 : ℝ) / 1000000)) :=
+    ⟨binEnt_d_lo_lt.le, binEnt_d_hi_gt.le⟩
   obtain ⟨d, hd_icc, hd_eq⟩ := intermediate_value_Icc hd_le hd_cont hd_mem
-  have hd_ge : dLo ≤ d := hd_icc.1
-  have hd_le_hi : d ≤ dHi := hd_icc.2
-  let bLo : ℝ := (62376 : ℝ) / 1000000
-  let bHi : ℝ := (62384 : ℝ) / 1000000
-  have hb_le : bLo ≤ bHi := by linarith
+  have hd_ge : (110025 : ℝ) / 1000000 ≤ d := hd_icc.1
+  have hd_le_hi : d ≤ (110030 : ℝ) / 1000000 := hd_icc.2
+  have hb_le : (62376 : ℝ) / 1000000 ≤ (62384 : ℝ) / 1000000 := by norm_num
   let f : ℝ → ℝ := fun t => binEnt (t + d) + binEnt t
-  have hf_cont : ContinuousOn f (Set.Icc bLo bHi) := by
-    have hshift : ContinuousOn (fun t : ℝ => binEnt (t + d)) (Set.Icc bLo bHi) := by
-      refine ContinuousOn.comp'
-        (continuousOn_binEnt_Icc (by linarith) (by linarith))
-        (continuousOn_id.add continuousOn_const) ?_
-      intro t ht
-      exact ⟨by linarith [ht.1], by linarith [ht.2]⟩
-    have hbase : ContinuousOn binEnt (Set.Icc bLo bHi) :=
-      continuousOn_binEnt_Icc (by linarith) (by linarith)
+  have hf_cont : ContinuousOn f
+      (Set.Icc ((62376 : ℝ) / 1000000) ((62384 : ℝ) / 1000000)) := by
+    have hOuter : ContinuousOn binEnt
+        (Set.Icc ((172401 : ℝ) / 1000000) ((172414 : ℝ) / 1000000)) :=
+      continuousOn_binEnt_Icc (by norm_num) (by norm_num)
+    have hshift : ContinuousOn (fun t : ℝ => binEnt (t + d))
+        (Set.Icc ((62376 : ℝ) / 1000000) ((62384 : ℝ) / 1000000)) :=
+      ContinuousOn.comp' hOuter (continuousOn_id.add continuousOn_const)
+        (fun t ht => ⟨by linarith [ht.1, hd_ge], by linarith [ht.2, hd_le_hi]⟩)
+    have hbase : ContinuousOn binEnt
+        (Set.Icc ((62376 : ℝ) / 1000000) ((62384 : ℝ) / 1000000)) :=
+      continuousOn_binEnt_Icc (by norm_num) (by norm_num)
     exact hshift.add hbase
-  have hf_lo : f bLo ≤ Real.log 2 := by
+  have hf_lo : f ((62376 : ℝ) / 1000000) ≤ Real.log 2 := by
     dsimp [f]
-    have hle1 : binEnt (bLo + d) ≤ binEnt ((172406 : ℝ) / 1000000) :=
-      binEnt_le_binEnt_of_le (by linarith) (by linarith) (by norm_num)
-    have hbe : binEnt bLo = binEnt ((62376 : ℝ) / 1000000) := rfl
-    have hle2 := binEnt_ab_lo_lt
-    rw [hbe]
-    linarith
-  have hf_hi : Real.log 2 ≤ f bHi := by
+    have hle1 : binEnt ((62376 : ℝ) / 1000000 + d) ≤ binEnt ((172406 : ℝ) / 1000000) :=
+      binEnt_le_binEnt_of_le (by linarith [hd_ge]) (by linarith [hd_le_hi]) (by norm_num)
+    linarith [hle1, binEnt_ab_lo_lt]
+  have hf_hi : Real.log 2 ≤ f ((62384 : ℝ) / 1000000) := by
     dsimp [f]
-    have hle1 : binEnt ((172409 : ℝ) / 1000000) ≤ binEnt (bHi + d) :=
-      binEnt_le_binEnt_of_le (by norm_num) (by linarith) (by linarith)
-    have hbe : binEnt bHi = binEnt ((62384 : ℝ) / 1000000) := rfl
-    have hle2 := binEnt_ab_hi_gt
-    rw [hbe]
-    linarith
+    have hle1 : binEnt ((172409 : ℝ) / 1000000) ≤ binEnt ((62384 : ℝ) / 1000000 + d) :=
+      binEnt_le_binEnt_of_le (by norm_num) (by linarith [hd_ge]) (by linarith [hd_le_hi])
+    linarith [hle1, binEnt_ab_hi_gt]
   obtain ⟨b, hb_icc, hb_eq⟩ := intermediate_value_Icc hb_le hf_cont ⟨hf_lo, hf_hi⟩
   have hb_pos : 0 < b := by linarith [hb_icc.1]
   have hb_lt_d : b < d := by linarith [hb_icc.2, hd_ge]
