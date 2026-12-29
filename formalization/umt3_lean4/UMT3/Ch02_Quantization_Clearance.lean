@@ -604,8 +604,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
       rw [abs_of_nonneg hdiff_nn]
       exact lt_of_le_of_lt hdiff_le hadc_lt_eta
   fixed_mesh_feasible_limit := by
-    intro Δ ε hΔ hfeas
-    intro η hη
+    intro Δ ε hΔ hfeas η hη
     have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
     have hslack : 0 < ε - (qEndpoint s R + adcLeadingSlope Δ R s - qEndpoint s R) := by
       linarith
@@ -734,8 +733,7 @@ noncomputable def q2_canonical_witness (s R : ℝ) (hs : 0 < s) (hR : 0 < R) : Q
       split_ifs
       rfl
   analog_k_limit := by
-    intro ε hε
-    intro η hη
+    intro ε hε η hη
     have hgap : 0 < qVar s - qEndpoint s R := sub_pos.mpr (qEndpoint_lt_qVar hs hR)
     obtain ⟨K, hK⟩ := exists_nat_gt ((qVar s - qEndpoint s R) / (η * ε))
     refine ⟨max K 1, ?_⟩

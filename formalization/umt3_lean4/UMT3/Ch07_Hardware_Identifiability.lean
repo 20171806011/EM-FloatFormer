@@ -773,7 +773,7 @@ theorem h1_cyclic_second_and_fourth_laws {R V : ℕ} (w : Fin R → ℝ)
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl (fun j₂ _ => ?_)
               rw [Finset.sum_mul, Finset.mul_sum]
-              refine Finset.sum_congr rfl (fun r _ => by ring)
+              refine Finset.sum_congr rfl (fun r _ => by rw [map_mul]; ring)
     have hp1 : pairUnconj w Y a b p.1 p.2 * starRingEnd ℂ (pairUnconj w Y c d q.1 q.2) =
         ∑ p' : Fin 2 × Fin 2, kron2 (A a) (A b) p p' *
           ∑ q' : Fin 2 × Fin 2,
@@ -808,7 +808,7 @@ theorem h1_cyclic_second_and_fourth_laws {R V : ℕ} (w : Fin R → ℝ)
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl (fun j₁ _ => ?_)
               rw [Finset.mul_sum]
-              refine Finset.sum_congr rfl (fun j₂ _ => by ring)
+              refine Finset.sum_congr rfl (fun j₂ _ => by rw [map_mul]; ring)
     have hc1 : cafCov w Y a c p.1 q.1 * cafCov w Y b d p.2 q.2 =
         ∑ p' : Fin 2 × Fin 2, kron2 (A a) (A b) p p' *
           ∑ q' : Fin 2 × Fin 2,
@@ -855,7 +855,7 @@ theorem h1_cyclic_second_and_fourth_laws {R V : ℕ} (w : Fin R → ℝ)
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl (fun j₁ _ => ?_)
               rw [Finset.mul_sum]
-              refine Finset.sum_congr rfl (fun j₂ _ => by ring)
+              refine Finset.sum_congr rfl (fun j₂ _ => by rw [map_mul]; ring)
     have hc2 : cafCov w Y a d p.1 q.2 * cafCov w Y b c p.2 q.1 =
         ∑ p' : Fin 2 × Fin 2, kron2 (A a) (A b) p p' *
           ∑ q' : Fin 2 × Fin 2,
@@ -906,7 +906,7 @@ theorem h1_cyclic_second_and_fourth_laws {R V : ℕ} (w : Fin R → ℝ)
               rw [Finset.mul_sum]
               refine Finset.sum_congr rfl (fun j₁ _ => ?_)
               rw [Finset.mul_sum]
-              refine Finset.sum_congr rfl (fun j₂ _ => by ring)
+              refine Finset.sum_congr rfl (fun j₂ _ => by rw [map_mul]; ring)
     have h4' : gMatMul (kron2 (A a) (A b))
         (gMatMul (mom4Tensor w X a b c d) (gAdj (kron2 (A c) (A d)))) p q =
         ∑ p' : Fin 2 × Fin 2, kron2 (A a) (A b) p p' *
@@ -1711,14 +1711,11 @@ lemma i2_nonscalar_similarity_unique_projectors
       rcases fin2_eq_zero_or_one r with rfl | rfl <;>
         rcases fin2_eq_zero_or_one i with rfl | rfl <;>
         rcases fin2_eq_zero_or_one j with rfl | rfl <;>
-        · repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11])
-          repeat (first | rw [cEjj0_00] | rw [cEjj0_01] | rw [cEjj0_10] | rw [cEjj0_11] |
-            rw [cEjj1_00] | rw [cEjj1_01] | rw [cEjj1_10] | rw [cEjj1_11])
-          simp only [zero_mul, mul_zero, add_zero, zero_add, sub_zero, zero_sub,
-            mul_one, one_mul, neg_zero]
-          first
-          | rfl
-          | (rw [← hd]; ring)
+        (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]);
+         repeat (first | rw [cEjj0_00] | rw [cEjj0_01] | rw [cEjj0_10] | rw [cEjj0_11] |
+           rw [cEjj1_00] | rw [cEjj1_01] | rw [cEjj1_10] | rw [cEjj1_11]);
+         simp only [zero_mul, mul_zero, add_zero, zero_add, sub_zero, one_mul, neg_zero])
+      all_goals (rw [← hd]; ring)
     constructor
     · unfold colProj
       rw [hCt_inv, hC_U]
@@ -1743,14 +1740,11 @@ lemma i2_nonscalar_similarity_unique_projectors
       simp_rw [Fin.sum_univ_two]
       rcases fin2_eq_zero_or_one i with rfl | rfl <;>
         rcases fin2_eq_zero_or_one j with rfl | rfl <;>
-        · repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11])
-          repeat (first | rw [cEjj0_00] | rw [cEjj0_01] | rw [cEjj0_10] | rw [cEjj0_11] |
-            rw [cEjj1_00] | rw [cEjj1_01] | rw [cEjj1_10] | rw [cEjj1_11])
-          simp only [zero_mul, mul_zero, add_zero, zero_add, sub_zero, zero_sub,
-            mul_one, one_mul, neg_zero]
-          first
-          | rfl
-          | (rw [← hd]; ring)
+        (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]);
+         repeat (first | rw [cEjj0_00] | rw [cEjj0_01] | rw [cEjj0_10] | rw [cEjj0_11] |
+           rw [cEjj1_00] | rw [cEjj1_01] | rw [cEjj1_10] | rw [cEjj1_11]);
+         simp only [zero_mul, mul_zero, add_zero, zero_sub, one_mul])
+      all_goals (rw [← hd]; ring)
     have hswap1 : cMatMul U (cMatMul (cEjj 1) (inv2C U)) = cEjj 0 := by
       funext i j
       rw [hUeq]
@@ -1758,14 +1752,11 @@ lemma i2_nonscalar_similarity_unique_projectors
       simp_rw [Fin.sum_univ_two]
       rcases fin2_eq_zero_or_one i with rfl | rfl <;>
         rcases fin2_eq_zero_or_one j with rfl | rfl <;>
-        · repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11])
-          repeat (first | rw [cEjj0_00] | rw [cEjj0_01] | rw [cEjj0_10] | rw [cEjj0_11] |
-            rw [cEjj1_00] | rw [cEjj1_01] | rw [cEjj1_10] | rw [cEjj1_11])
-          simp only [zero_mul, mul_zero, add_zero, zero_add, sub_zero, zero_sub,
-            mul_one, one_mul, neg_zero]
-          first
-          | rfl
-          | (rw [← hd]; ring)
+        (repeat (first | rw [mat2C_00] | rw [mat2C_01] | rw [mat2C_10] | rw [mat2C_11]);
+         repeat (first | rw [cEjj0_00] | rw [cEjj0_01] | rw [cEjj0_10] | rw [cEjj0_11] |
+           rw [cEjj1_00] | rw [cEjj1_01] | rw [cEjj1_10] | rw [cEjj1_11]);
+         simp only [zero_mul, mul_zero, add_zero, zero_add, zero_sub, one_mul])
+      all_goals (rw [← hd]; ring)
     constructor
     · unfold colProj
       rw [hCt_inv, hC_U]
@@ -3474,21 +3465,24 @@ theorem i4_perturbation_bound_and_unitary_converse
   have hP_ne0 : colProj U 0 ≠ cEjj 0 := by
     intro heq
     have h01 := congrFun (congrFun heq 0) 1
-    unfold colProj cMatMul inv2C adj2C U at h01
+    unfold colProj cMatMul inv2C adj2C at h01
     rw [hdetU, inv_one] at h01
     simp_rw [Fin.sum_univ_two] at h01
+    rw [mat2C_01, mat2C_11] at h01
+    unfold U at h01
     rw [mat2C_00, mat2C_01] at h01
-    repeat (first | rw [cEjj0_00] at h01 | rw [cEjj0_01] at h01 |
-      rw [cEjj0_10] at h01 | rw [cEjj0_11] at h01)
+    rw [cEjj0_00, cEjj0_01, cEjj0_10, cEjj0_11] at h01
     have hs0 : s * s = 0 := by linear_combination -h01
     rw [hs2] at hs0
     norm_num at hs0
   have hP_ne1 : colProj U 0 ≠ cEjj 1 := by
     intro heq
     have h00 := congrFun (congrFun heq 0) 0
-    unfold colProj cMatMul inv2C adj2C U at h00
+    unfold colProj cMatMul inv2C adj2C at h00
     rw [hdetU, inv_one] at h00
     simp_rw [Fin.sum_univ_two] at h00
+    rw [mat2C_00, mat2C_10] at h00
+    unfold U at h00
     rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11] at h00
     rw [cEjj0_00, cEjj0_01, cEjj0_10, cEjj0_11, cEjj1_00] at h00
     have hs0 : s * s = 0 := by linear_combination h00
@@ -3843,7 +3837,7 @@ theorem i5_row_selection_conditioning_gap :
     simp
     dsimp only [eps]
     have h10C : ‖(10 : ℂ)‖ = 10 := by norm_num
-    rw [Complex.normSq_eq_norm_sq, Complex.norm_pow, Complex.norm_inv, h10C]
+    rw [Complex.normSq_eq_norm_sq, Complex.norm_pow, norm_inv, h10C]
   · refine ⟨zero_le_one, fun v => ?_⟩
     rw [one_pow, one_mul]
     unfold cSqNorm cMatVec R_good cDiag2

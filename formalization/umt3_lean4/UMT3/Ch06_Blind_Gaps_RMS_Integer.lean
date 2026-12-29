@@ -347,6 +347,8 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
       · dsimp [g]
         rw [hg_sq]
         field_simp [hx0_pos.ne']
+        dsimp [x0, y0]
+        ring
       · rcases eq_or_ne k 1 with rfl | hk1
         · have hk3 : 0 + 2 < N := by omega
           have hm := (hmatch 0 hk3).1
@@ -379,10 +381,22 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
                 Complex.normSq (x ⟨1, hk⟩) * tSqNorm Y0 := (div_eq_div_iff hY0_ne hX0_ne).mp hdiv1
             have hcross2 : Complex.normSq y0 * tSqNorm X0 =
                 Complex.normSq x0 * tSqNorm Y0 := (div_eq_div_iff hY0_ne hX0_ne).mp hdiv2
-            nlinarith [hX0_pos, hY0_pos]
+            have hmul :
+                Complex.normSq (y ⟨1, hk⟩) * Complex.normSq x0 * tSqNorm X0 =
+                  Complex.normSq (x ⟨1, hk⟩) * Complex.normSq y0 * tSqNorm X0 := by
+              calc
+                Complex.normSq (y ⟨1, hk⟩) * Complex.normSq x0 * tSqNorm X0
+                    = (Complex.normSq (y ⟨1, hk⟩) * tSqNorm X0) * Complex.normSq x0 := by ring
+                _ = (Complex.normSq (x ⟨1, hk⟩) * tSqNorm Y0) * Complex.normSq x0 := by
+                      rw [hcross1]
+                _ = Complex.normSq (x ⟨1, hk⟩) * (Complex.normSq x0 * tSqNorm Y0) := by ring
+                _ = Complex.normSq (x ⟨1, hk⟩) * (Complex.normSq y0 * tSqNorm X0) := by
+                      rw [← hcross2]
+                _ = Complex.normSq (x ⟨1, hk⟩) * Complex.normSq y0 * tSqNorm X0 := by ring
+            exact mul_right_cancel₀ hX0_ne hmul
           rw [hg_sq]
           field_simp [hx0_pos.ne']
-          exact hratio
+          linarith [hratio]
         · have hk2_ge : 2 ≤ k := by omega
           set m : ℕ := k - 2
           have hm_lt : m + 2 < N := by omega
@@ -422,9 +436,27 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
             (div_eq_div_iff hYm_ne hXm_ne).mp hdiv2
           have hprod : Complex.normSq (y ⟨m + 2, hm_lt⟩) * Complex.normSq (x ⟨m, by omega⟩) =
               Complex.normSq (x ⟨m + 2, hm_lt⟩) * (g ^ 2 * Complex.normSq (x ⟨m, by omega⟩)) := by
-            nlinarith [hXm_pos, hYm_pos, hy_m_eq]
-          have hfin_eq : (⟨m + 2, hm_lt⟩ : Fin N) = ⟨k, hk⟩ := by
-            ext; omega
+            have hmul :
+                Complex.normSq (y ⟨m + 2, hm_lt⟩) * Complex.normSq (x ⟨m, by omega⟩) *
+                    tSqNorm Xm =
+                  Complex.normSq (x ⟨m + 2, hm_lt⟩) *
+                    (g ^ 2 * Complex.normSq (x ⟨m, by omega⟩)) * tSqNorm Xm := by
+              calc
+                Complex.normSq (y ⟨m + 2, hm_lt⟩) * Complex.normSq (x ⟨m, by omega⟩) *
+                      tSqNorm Xm
+                    = (Complex.normSq (y ⟨m + 2, hm_lt⟩) * tSqNorm Xm) *
+                        Complex.normSq (x ⟨m, by omega⟩) := by ring
+                _ = (Complex.normSq (x ⟨m + 2, hm_lt⟩) * tSqNorm Ym) *
+                      Complex.normSq (x ⟨m, by omega⟩) := by rw [hcross0]
+                _ = Complex.normSq (x ⟨m + 2, hm_lt⟩) *
+                      (Complex.normSq (x ⟨m, by omega⟩) * tSqNorm Ym) := by ring
+                _ = Complex.normSq (x ⟨m + 2, hm_lt⟩) *
+                      (Complex.normSq (y ⟨m, by omega⟩) * tSqNorm Xm) := by rw [← hcross2]
+                _ = Complex.normSq (x ⟨m + 2, hm_lt⟩) *
+                      (g ^ 2 * Complex.normSq (x ⟨m, by omega⟩)) * tSqNorm Xm := by
+                      rw [hy_m_eq]; ring
+            exact mul_right_cancel₀ hXm_ne hmul
+          have hfin_eq : (⟨m + 2, hm_lt⟩ : Fin N) = ⟨k, hk⟩ := Fin.ext (by dsimp [m]; omega)
           rw [← hfin_eq]
           nlinarith [hx_m_pos]
   let w : ∀ (k : ℕ) (hk : k < N), ℂ := fun k hk => y ⟨k, hk⟩ / ((g : ℂ) * x ⟨k, hk⟩)
@@ -551,7 +583,7 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
           have hstep := hw_ramp_step m hm_lt
           have ihm := ih m (by omega) (by omega)
           have ihm1 := ih (m + 1) (by omega) (by omega)
-          have hfin : (⟨m + 2, hm_lt⟩ : Fin N) = ⟨k, hk⟩ := by ext; omega
+          have hfin : (⟨m + 2, hm_lt⟩ : Fin N) = ⟨k, hk⟩ := Fin.ext (by dsimp [m]; omega)
           have hw_eq : w (m + 2) hm_lt = w k hk := by
             dsimp [w]; rw [hfin]
           rw [← hw_eq]
@@ -565,14 +597,17 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
             ring
           rw [hrhs] at hcancel
           have hum_ne : u₀ * z ^ m ≠ 0 := mul_ne_zero hu₀_ne (pow_ne_zero m hz_ne)
-          have := mul_right_cancel₀ hum_ne hcancel
-          rwa [show m + 2 = k by omega] at this
+          have hres := mul_right_cancel₀ hum_ne hcancel
+          have hmk : m + 2 = k := by dsimp [m]; omega
+          calc
+            w (m + 2) hm_lt = u₀ * z ^ (m + 2) := hres
+            _ = u₀ * z ^ k := by rw [hmk]
   refine ⟨g, u₀, z, hg_pos, hu₀_norm, hz_norm, ?_⟩
   intro i
   have hwi := hw_formula i.val i.isLt
   have hg_ne : (g : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hg_pos.ne'
   dsimp [w] at hwi
-  rw [← hwi]
+  rw [mul_assoc (g : ℂ) u₀ (z ^ (i : ℕ)), ← hwi]
   field_simp [hg_ne, hx i]
 
 /-- **Claim S6 (`[Full General]`) — Zero-gap obstruction to triplet completeness**:
@@ -620,18 +655,22 @@ theorem s6_zero_gap_counterexample :
         unfold blindPowers blindNorm tNorm
         simp only [hnorm_b, hnorm_a, hsq_ne, ite_false]
         fin_cases j
-        · simp only [Matrix.cons_val_zero, Complex.normSq_div, Complex.normSq_ofReal,
-            Complex.normSq_neg, Complex.normSq_one,
-            Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
-        · simp only [Matrix.cons_val_succ, Matrix.cons_val_zero, Complex.normSq_div,
-            Complex.normSq_zero, zero_div]
-        · simp only [Matrix.cons_val_succ, Matrix.cons_val_zero, Complex.normSq_div,
-            Complex.normSq_ofReal, Complex.normSq_one,
-            Real.mul_self_sqrt (by norm_num : (0 : ℝ) ≤ 2)]
+        · have hb0 : (![(-1 : ℂ), 0, 1] ⟨0, by decide⟩) = -1 := rfl
+          have ha0 : (![(1 : ℂ), 0, 1] ⟨0, by decide⟩) = 1 := rfl
+          rw [hb0, ha0]
+          simp only [Complex.normSq_div, Complex.normSq_neg, Complex.normSq_one]
+        · have hb1 : (![(-1 : ℂ), 0, 1] ⟨1, by decide⟩) = 0 := rfl
+          have ha1 : (![(1 : ℂ), 0, 1] ⟨1, by decide⟩) = 0 := rfl
+          rw [hb1, ha1]
+        · have hb2 : (![(-1 : ℂ), 0, 1] ⟨2, by decide⟩) = 1 := rfl
+          have ha2 : (![(1 : ℂ), 0, 1] ⟨2, by decide⟩) = 1 := rfl
+          rw [hb2, ha2]
       · unfold blindInvariant blindNorm tNorm
         simp only [hnorm_b, hnorm_a, hsq_ne, ite_false]
-        simp only [Matrix.cons_val_succ, Matrix.cons_val_zero, zero_div, map_zero,
-          zero_pow (by norm_num : 2 ≠ 0), mul_zero]
+        have hb1 : (![(-1 : ℂ), 0, 1] 1) = 0 := rfl
+        have ha1 : (![(1 : ℂ), 0, 1] 1) = 0 := rfl
+        rw [hb1, ha1]
+        simp
   · rintro ⟨g, u₀, z, h⟩
     have ha0 : a 0 = 1 := rfl
     have hb0 : b 0 = 1 := rfl
@@ -770,7 +809,8 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
     have h1 : Complex.normSq (blindNorm Y j - blindNorm X j) ≤
         tSqNorm (fun i => blindNorm Y i - blindNorm X i) := by
       unfold tSqNorm
-      exact Finset.single_le_sum (fun i _ => Complex.normSq_nonneg _) (Finset.mem_univ j)
+      exact Finset.single_le_sum (fun i _ => Complex.normSq_nonneg (blindNorm Y i - blindNorm X i))
+        (Finset.mem_univ j)
     unfold cAbs
     exact (Real.sqrt_le_sqrt h1).trans hd_bound
   have hb_unit : ∀ (Z : Triplet) (j : Fin 3), cAbs (blindNorm Z j) ≤ 1 := by
@@ -846,8 +886,12 @@ theorem s6_perturbation_stability (X Y : Triplet) (r_star σ : ℝ)
     have ha1 : cAbs ((y0 - x0) * y2 * y1 ^ 2) ≤ d := by
       rw [cAbs_mul, cAbs_mul, sq, cAbs_mul]
       have h11 : cAbs y1 * cAbs y1 ≤ 1 := by nlinarith [hy1, cAbs_nonneg y1]
-      nlinarith [hd0, hy2, h11, cAbs_nonneg (y0 - x0), cAbs_nonneg y2,
-        mul_nonneg (cAbs_nonneg y1) (cAbs_nonneg y1)]
+      calc
+        cAbs (y0 - x0) * cAbs y2 * (cAbs y1 * cAbs y1)
+            ≤ d * 1 * 1 := by
+              refine mul_le_mul (mul_le_mul hd0 hy2 (cAbs_nonneg _) hd_nonneg) h11
+                (mul_nonneg (cAbs_nonneg _) (cAbs_nonneg _)) (by positivity)
+        _ = d := by ring
     have ha2 : cAbs (x0 * (y2 - x2) * y1 ^ 2) ≤ d := by
       rw [cAbs_mul, cAbs_mul, sq, cAbs_mul]
       have h11 : cAbs y1 * cAbs y1 ≤ 1 := by nlinarith [hy1, cAbs_nonneg y1]
@@ -959,11 +1003,12 @@ theorem s7_gcd_bezout_coefficients (g m : ℕ) (hg : 0 < g) (hgm : g < m) :
       unfold gapCoeffs
       have hgu : g / Nat.gcd g m = 1 := hu1
       simp only [hgu, ite_true]
-      rfl
+      change (h, 1, v, 1, 0) = (h, u, v, 1, 0)
+      rw [hu1]
     rw [hgc]
     dsimp only
     refine ⟨rfl, rfl, rfl, ?_, ?_, fun _ => ⟨rfl, rfl⟩, fun hlt => (by omega), ?_⟩
-    · simp
+    · simp [hu1]
     · calc
         (1 : ℤ) * (g : ℤ) + (0 : ℤ) * (m : ℤ) = (g : ℤ) := by ring
         _ = ((u * h : ℕ) : ℤ) := by rw [hu_mul]
@@ -1112,6 +1157,10 @@ noncomputable def gapStep (st : GapState) (x : ℂ) : GapOut × GapState :=
           let sNew := st.s + ceilLog2 (Int.natAbs A + Int.natAbs B)
           (⟨1, mag, c⟩, { st with tick := n + 1, g := h, s := sNew, d := dNew })
 
+private lemma hasAnchor_false_eq_false {b : Bool} (hb : b = true) :
+    (b = false) = False := by
+  subst hb; simp
+
 /-- Encode an entire finite record causally from `GapState.init`. -/
 noncomputable def gapEncodeList : GapState → List ℂ → List GapOut
   | _, [] => []
@@ -1217,8 +1266,8 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                 (cAbs v') (v' / (cAbs v' : ℂ)) 0 0 1) := by
             unfold gapStep; simp only [hv', ha1, ite_false, ite_true]
           have hs2 : gapStep st₂ v =
-              (⟨1, 1 / 2, 0⟩, { tick := st₂.tick + 1, hasAnchor := true, anchorIdx := st₂.tick,
-                anchorMag := cAbs v, anchorDir := v / (cAbs v : ℂ), g := 0, s := 0, d := 1 }) := by
+              (⟨1, 1 / 2, 0⟩, GapState.mk (st₂.tick + 1) true st₂.tick
+                (cAbs v) (v / (cAbs v : ℂ)) 0 0 1) := by
             unfold gapStep; simp only [hv, ha2, ite_false, ite_true]
           rw [hs1, hs2]
           dsimp
@@ -1228,7 +1277,6 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
             (fun _ => Nat.lt_succ_self _)
         · have ha2_true : st₂.hasAnchor = true := Bool.eq_true_of_not_eq_false ha2
           have ha1 : st₁.hasAnchor = true := hha.trans ha2_true
-          have ha1_not_false : st₁.hasAnchor ≠ false := by simp [ha1]
           have ⟨hanc_dir, hanc_mag⟩ := hanc ha2_true
           have hanc_lt := hidx ha2_true
           have hmag_eq :
@@ -1263,12 +1311,14 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                 (⟨1, cAbs v' / (st₁.anchorMag + cAbs v'), 0⟩,
                   { st₁ with tick := st₁.tick + 1, g := st₁.tick - st₁.anchorIdx,
                     d := (v' / (cAbs v' : ℂ)) * conj st₁.anchorDir }) := by
-              unfold gapStep; simp only [hv', ha1_not_false, hg1, ite_false, ite_true]
+              unfold gapStep
+              simp only [hv', hasAnchor_false_eq_false ha1, hg1, ite_false, ite_true]
             have hs2 : gapStep st₂ v =
                 (⟨1, cAbs v / (st₂.anchorMag + cAbs v), 0⟩,
                   { st₂ with tick := st₂.tick + 1, g := st₂.tick - st₂.anchorIdx,
                     d := (v / (cAbs v : ℂ)) * conj st₂.anchorDir }) := by
-              unfold gapStep; simp only [hv, ha2, hg2, ite_false, ite_true]
+              unfold gapStep
+              simp only [hv, hasAnchor_false_eq_false ha2_true, hg2, ite_false, ite_true]
             rw [hs1, hs2]
             dsimp
             rw [hmag_eq]
@@ -1286,7 +1336,8 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                         (((v' / (cAbs v' : ℂ)) * conj st₁.anchorDir) *
                           (conj st₁.d) ^ ((st₁.tick - st₁.anchorIdx) / st₁.g))⟩,
                     { st₁ with tick := st₁.tick + 1 }) := by
-                unfold gapStep; simp only [hv', ha1_not_false, hg1, hdiv1, ite_false, ite_true]
+                unfold gapStep
+                simp only [hv', hasAnchor_false_eq_false ha1, hg1, hdiv1, ite_false, ite_true]
               have hs2 : gapStep st₂ v =
                   (⟨1, cAbs v / (st₂.anchorMag + cAbs v),
                       (((2⁻¹ : ℝ) ^
@@ -1294,7 +1345,8 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                         (((v / (cAbs v : ℂ)) * conj st₂.anchorDir) *
                           (conj st₂.d) ^ ((st₂.tick - st₂.anchorIdx) / st₂.g))⟩,
                     { st₂ with tick := st₂.tick + 1 }) := by
-                unfold gapStep; simp only [hv, ha2, hg2, hdiv2, ite_false, ite_true]
+                unfold gapStep
+                simp only [hv, hasAnchor_false_eq_false ha2_true, hg2, hdiv2, ite_false, ite_true]
               rw [hs1, hs2]
               dsimp
               have hraw_eq :
@@ -1343,7 +1395,8 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                       d := st₁.d ^ (gapCoeffs st₁.g (st₁.tick - st₁.anchorIdx)).2.2.2.1 *
                         ((v' / (cAbs v' : ℂ)) * conj st₁.anchorDir) ^
                           (gapCoeffs st₁.g (st₁.tick - st₁.anchorIdx)).2.2.2.2 }) := by
-                unfold gapStep; simp only [hv', ha1_not_false, hg1, hdiv1, ite_false]
+                unfold gapStep
+                simp only [hv', hasAnchor_false_eq_false ha1, hg1, hdiv1, ite_false]
               have hs2 : gapStep st₂ v =
                   (⟨1, cAbs v / (st₂.anchorMag + cAbs v),
                       (((2⁻¹ : ℝ) ^ (st₂.s +
@@ -1360,7 +1413,8 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                       d := st₂.d ^ (gapCoeffs st₂.g (st₂.tick - st₂.anchorIdx)).2.2.2.1 *
                         ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) ^
                           (gapCoeffs st₂.g (st₂.tick - st₂.anchorIdx)).2.2.2.2 }) := by
-                unfold gapStep; simp only [hv, ha2, hg2, hdiv2, ite_false]
+                unfold gapStep
+                simp only [hv, hasAnchor_false_eq_false ha2_true, hg2, hdiv2, ite_false]
               rw [hs1, hs2]
               dsimp
               rw [hm_eq, hg, hs]
@@ -1400,18 +1454,32 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
               have hAgBm : A * (st₂.g : ℤ) + B * (m : ℤ) = (h : ℤ) := by
                 have hc_bez : A * (u : ℤ) + B * (wv : ℤ) = 1 := by
                   by_cases hu1 : u = 1
-                  · have hA1 : A = 1 := by dsimp [A, c, gapCoeffs]; simp [hu1]
-                    have hB0 : B = 0 := by dsimp [B, c, gapCoeffs]; simp [hu1]
+                  · have hc_eq : c = (h, u, wv, 1, 0) := by
+                      dsimp [c, gapCoeffs]
+                      have hgu : st₂.g / Nat.gcd st₂.g m = 1 := hu1
+                      simp only [hgu, ite_true]
+                      change (h, 1, wv, 1, 0) = (h, u, wv, 1, 0)
+                      rw [hu1]
+                    have hA1 : A = 1 := by dsimp [A]; rw [hc_eq]
+                    have hB0 : B = 0 := by dsimp [B]; rw [hc_eq]
                     rw [hu1, hA1, hB0]; ring
                   · have hh_pos : 0 < h := Nat.gcd_pos_of_pos_left m hg_pos'
                     have hcop : Nat.Coprime u wv := Nat.coprime_div_gcd_div_gcd hh_pos
                     have hu_pos : 0 < u := Nat.div_pos (Nat.le_of_dvd hg_pos' hdiv_g) hh_pos
                     have hu_zpos : (0 : ℤ) < (u : ℤ) := by exact_mod_cast hu_pos
                     set b0 : ℤ := Nat.gcdB u wv % (u : ℤ)
+                    set B' : ℤ := if b0 ≤ 0 then b0 + (u : ℤ) else b0
+                    set A' : ℤ := (1 - B' * (wv : ℤ)) / (u : ℤ)
+                    have hc_eq : c = (h, u, wv, A', B') := by
+                      dsimp [c, gapCoeffs]
+                      have hgu : st₂.g / Nat.gcd st₂.g m ≠ 1 := hu1
+                      simp only [hgu, ite_false]
+                      rfl
+                    have hA_eq : A = A' := by dsimp [A]; rw [hc_eq]
+                    have hB_eq' : B = B' := by dsimp [B]; rw [hc_eq]
                     have hb0_ge : 0 ≤ b0 := Int.emod_nonneg _ hu_zpos.ne'
                     have hbez : (1 : ℤ) = (u : ℤ) * Nat.gcdA u wv + (wv : ℤ) * Nat.gcdB u wv := by
-                      have := Nat.gcd_eq_gcd_ab u wv
-                      rwa [hcop] at this
+                      simpa [hcop] using Nat.gcd_eq_gcd_ab u wv
                     have hb0_ne : b0 ≠ 0 := by
                       intro hz0
                       obtain ⟨q, hq⟩ := Int.dvd_of_emod_eq_zero hz0
@@ -1420,22 +1488,21 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                       have : u ≤ 1 := by exact_mod_cast Int.le_of_dvd zero_lt_one hu_dvd1
                       omega
                     have hB_eq : B = b0 := by
-                      dsimp [B, c, gapCoeffs]
-                      simp only [hu1, ite_false]
-                      have hnot : ¬ Nat.gcdB u wv % (u : ℤ) ≤ 0 :=
+                      rw [hB_eq']
+                      dsimp [B']
+                      have hnot : ¬ b0 ≤ 0 :=
                         not_le.mpr (lt_of_le_of_ne hb0_ge (Ne.symm hb0_ne))
                       simp only [hnot, ite_false]
+                    have hmod_b : (Nat.gcdB u wv - b0) % (u : ℤ) = 0 := by
+                      dsimp [b0]; rw [Int.sub_emod, Int.emod_emod, sub_self, Int.zero_emod]
                     have hdvd_u : (u : ℤ) ∣ 1 - B * (wv : ℤ) := by
-                      obtain ⟨q, hq⟩ := Int.dvd_of_emod_eq_zero
-                        (by dsimp [b0]; rw [Int.sub_emod, Int.emod_self, sub_self, Int.zero_emod])
+                      obtain ⟨q, hq⟩ := Int.dvd_of_emod_eq_zero hmod_b
                       rw [hB_eq]
                       exact ⟨Nat.gcdA u wv + (wv : ℤ) * q, by linarith⟩
                     have hAu : A * (u : ℤ) = 1 - B * (wv : ℤ) := by
-                      have hA_def : A = (1 - B * (wv : ℤ)) / (u : ℤ) := by
-                        dsimp [A, B, c, gapCoeffs]
-                        simp only [hu1, ite_false]
-                        rfl
-                      rw [hA_def]
+                      rw [hA_eq]
+                      dsimp [A']
+                      rw [← hB_eq']
                       exact Int.ediv_mul_cancel hdvd_u
                     linarith
                 have hg_z : (st₂.g : ℤ) = (u : ℤ) * (h : ℤ) := by
@@ -1574,7 +1641,8 @@ private lemma gapStep_support (st : GapState) (x : ℂ) :
   unfold gapStep
   by_cases hx : Complex.normSq x = 0
   · have hx0 : x = 0 := Complex.normSq_eq_zero.mp hx
-    simp only [hx, ite_true, hx0]
+    simp only [hx, ite_true]
+    simp only [hx0, ite_true]
   · have hx0 : x ≠ 0 := fun hc => hx (by rw [hc, Complex.normSq_zero])
     simp only [hx, ite_false, hx0]
     split_ifs <;> rfl
@@ -1584,14 +1652,15 @@ private lemma gapStep_hasAnchor (st : GapState) (x : ℂ) :
   unfold gapStep
   by_cases hx : Complex.normSq x = 0
   · have hx0 : x = 0 := Complex.normSq_eq_zero.mp hx
-    simp only [hx, ite_true, hx0]
+    simp only [hx, ite_true]
+    simp only [hx0, ite_true]
   · have hx0 : x ≠ 0 := fun hc => hx (by rw [hc, Complex.normSq_zero])
     simp only [hx, ite_false, hx0]
     by_cases ha : st.hasAnchor = false
     · simp only [ha, ite_true]
     · have ha_true : st.hasAnchor = true := Bool.eq_true_of_not_eq_false ha
-      simp only [ha, ite_false]
-      split_ifs <;> exact ha_true
+      simp only [hasAnchor_false_eq_false ha_true, ite_false]
+      split_ifs <;> first | rfl | exact ha_true
 
 private lemma gapStep_anchorMag_pos (st : GapState) (x : ℂ)
     (hanc : st.hasAnchor = true → 0 < st.anchorMag)
@@ -1606,7 +1675,7 @@ private lemma gapStep_anchorMag_pos (st : GapState) (x : ℂ)
     · simp only [ha, ite_true]
       exact cAbs_pos_of_normSq_ne hx
     · have ha_true : st.hasAnchor = true := Bool.eq_true_of_not_eq_false ha
-      simp only [ha, ite_false]
+      simp only [hasAnchor_false_eq_false ha_true, ite_false]
       split_ifs <;> exact hanc ha_true
 
 private lemma gapStep_anchorMag_eq (st : GapState) (x : ℂ) (ha : st.hasAnchor = true) :
@@ -1614,16 +1683,14 @@ private lemma gapStep_anchorMag_eq (st : GapState) (x : ℂ) (ha : st.hasAnchor 
   unfold gapStep
   by_cases hx : Complex.normSq x = 0
   · simp only [hx, ite_true]
-  · have ha_nf : st.hasAnchor ≠ false := by simp [ha]
-    simp only [hx, ha_nf, ite_false]
+  · simp only [hx, hasAnchor_false_eq_false ha, ite_false]
     split_ifs <;> rfl
 
 private lemma gapStep_magRatio (st : GapState) (x : ℂ) (hx : x ≠ 0) (ha : st.hasAnchor = true) :
     (gapStep st x).1.magRatio = cAbs x / (st.anchorMag + cAbs x) := by
   have hnx : Complex.normSq x ≠ 0 := fun hc => hx (Complex.normSq_eq_zero.mp hc)
-  have ha_nf : st.hasAnchor ≠ false := by simp [ha]
   unfold gapStep
-  simp only [hnx, ha_nf, ite_false]
+  simp only [hnx, hasAnchor_false_eq_false ha, ite_false]
   split_ifs <;> rfl
 
 /-- **Claim S7 (`[Full General]`) — Completeness of `GapCode` on arbitrary supports**:
@@ -1774,7 +1841,7 @@ theorem s7_gapcode_completeness (xs ys : List ℂ) (hlen : xs.length = ys.length
                 hstep_ha1 hzero' hxa hxk
   have ⟨hs_sup, _, hs_anc⟩ :=
     hsupport_gen xs ys GapState.init GapState.init hlen rfl (by simp [GapState.init]) heq
-  refine ⟨hs_sup, ?_, unit_circle_exists_root, ?_⟩
+  refine ⟨hs_sup, ?_, fun w g hw hg => unit_circle_exists_root w hw g hg, ?_⟩
   · intro a k ha hk hzero hxa hxk
     exact hs_anc a k ha hk rfl hzero hxa hxk
   · intro d₁ d₂ v₁ v₂ g m hg hgm hd1 hd2 hv1 hv2 hraw z hz
@@ -1802,21 +1869,22 @@ theorem s7_gapcode_completeness (xs ys : List ℂ) (hlen : xs.length = ys.length
       have hconj2 : conj d₂ = d₂⁻¹ := conj_unit_eq_inv hd2
       rw [hconj1, hconj2] at hraw
       dsimp [vm, d]
-      rw [div_zpow, div_zpow, zpow_neg, inv_zpow, inv_zpow, zpow_natCast, zpow_natCast]
+      rw [zpow_neg, zpow_natCast, zpow_natCast, div_pow, div_pow]
       have hv2_pow_ne : v₂ ^ u ≠ 0 := pow_ne_zero u hv2_ne
       have hd1_pow_ne : d₁ ^ wv ≠ 0 := pow_ne_zero wv hd1_ne
       have hd2_pow_ne : d₂ ^ wv ≠ 0 := pow_ne_zero wv hd2_ne
-      rw [show (v₁ ^ u * (d₁⁻¹) ^ wv) = (v₂ ^ u * (d₂⁻¹) ^ wv) from hraw]
-      rw [inv_pow, inv_pow] at *
-      field_simp [hv2_pow_ne, hd1_pow_ne, hd2_pow_ne]
+      have hraw' : v₁ ^ u * (d₁⁻¹) ^ wv = v₂ ^ u * (d₂⁻¹) ^ wv := hraw
+      rw [inv_pow, inv_pow, ← div_eq_mul_inv, ← div_eq_mul_inv,
+        div_eq_div_iff hd1_pow_ne hd2_pow_ne] at hraw'
+      rw [inv_div, div_mul_div_comm, div_eq_one_iff_eq (mul_ne_zero hv2_pow_ne hd1_pow_ne)]
+      exact hraw'
     have hinv := unimodular_unit_circle_inverse d vm (d ^ A * vm ^ B) 1 u wv A B
       hd_ne hvm_ne hbez rfl hraw_div.symm
     have hzh : z ^ (h : ℤ) = d ^ A * vm ^ B := by
-      rw [hz]
+      have hz' : z ^ (h : ℤ) = d₁ ^ A * v₁ ^ B / (d₂ ^ A * v₂ ^ B) := hz
+      rw [hz']
       dsimp [d, vm]
-      rw [div_zpow, div_zpow]
-      field_simp [hd2_ne, hv2_ne]
-      ring
+      rw [div_zpow, div_zpow, div_mul_div_comm]
     have hdiv_g : h ∣ g := hh_eq ▸ Nat.gcd_dvd_left g m
     have hdiv_m : h ∣ m := hh_eq ▸ Nat.gcd_dvd_right g m
     have hug : (h : ℤ) * (u : ℤ) = (g : ℤ) := by
@@ -2310,7 +2378,8 @@ lemma hasDerivAt_erlangAntideriv (k : ℕ) (s : ℝ) :
     rw [hsplit]
     have hexp_neg : HasDerivAt (fun t : ℝ => Real.exp (-t)) (-Real.exp (-s)) s := by
       convert (Real.hasDerivAt_exp (-s)).comp s (hasDerivAt_neg s) using 1
-      ring
+      · funext t; rfl
+      · ring
     have hpow : HasDerivAt (fun t : ℝ => t ^ (k + 1)) (((k + 1 : ℕ) : ℝ) * s ^ k) s := by
       simpa using hasDerivAt_pow (k + 1) s
     have hprod : HasDerivAt (fun t : ℝ => Real.exp (-t) * t ^ (k + 1) / (Nat.factorial (k + 1) : ℝ))
@@ -2479,7 +2548,8 @@ theorem s8_gaussian_normalized_bound_kernel :
         have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
           (fun s _ => (by
             convert ((Real.hasDerivAt_exp (-s)).comp s (hasDerivAt_neg s)).neg using 1
-            ring :
+            · funext t; rfl
+            · ring :
               HasDerivAt (fun t : ℝ => -Real.exp (-t)) (Real.exp (-s)) s))
           (hcont_exp.intervalIntegrable 1 R)
         linarith
@@ -2620,13 +2690,15 @@ theorem s8_rank1_fade_logarithmic_lower_bound :
     have hr_pos : 0 < r := by linarith
     have hden_pos : 0 < 3 * r ^ 2 + a := by nlinarith [mul_pos hr_pos hσ]
     have hden_le : 3 * r ^ 2 + a ≤ 17 * r ^ 2 / 4 := by linarith
-    have h3 : (3 : ℝ) ≠ 0 := by norm_num
     have heq : (r ^ 2 + a) / (3 * r ^ 2 + a) - 1 / 3 = (2 * a) / (3 * (3 * r ^ 2 + a)) := by
-      field_simp [hden_pos.ne', h3]
+      rw [div_sub_div _ _ hden_pos.ne' (by norm_num : (3 : ℝ) ≠ 0),
+        div_eq_div_iff (mul_ne_zero hden_pos.ne' (by norm_num))
+          (mul_ne_zero (by norm_num) hden_pos.ne')]
       ring
     rw [heq]
+    have ha_nonneg : 0 ≤ a := by nlinarith [mul_pos hr_pos hσ, ha_lo]
     have hlow : (2 * (r * σ)) / (3 * (17 * r ^ 2 / 4)) ≤ (2 * a) / (3 * (3 * r ^ 2 + a)) :=
-      div_le_div₀ (mul_nonneg (by norm_num) (mul_nonneg hr_pos.le hσ.le))
+      div_le_div₀ (mul_nonneg (by norm_num) ha_nonneg)
         (by linarith) (mul_pos (by norm_num) hden_pos) (by linarith)
     have hsimp : (2 * (r * σ)) / (3 * (17 * r ^ 2 / 4)) = (8 / 51 : ℝ) * (σ / r) := by
       field_simp [hr_pos.ne']
@@ -2835,7 +2907,6 @@ theorem s9_invariant_radius_five_thirteenths :
         dsimp [k, cellK]; simp only [Complex.normSq_ofReal, ← sq]; exact hk_sum
       have hsperp_sum : (∑ i : Fin 2, Complex.normSq (sperp i)) =
           Complex.normSq (sperp 0) + Complex.normSq (sperp 1) := Fin.sum_univ_two _
-      unfold cSqNorm
       rw [hsperp_sum]
       linear_combination 2 * hcross_re + Complex.normSq w * hksq_sum
     set y : ℝ := cAbs spar
