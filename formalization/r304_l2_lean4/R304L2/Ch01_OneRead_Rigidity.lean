@@ -1032,7 +1032,7 @@ theorem s0_rigidity_constants_and_contraction (p : DualBankParams) :
         rcases le_total 0 ((0.17240 : ℝ) - q) with h_nn | h_neg
         · have h_1 : q * ((0.17240 : ℝ) - q) * ((1 - (0.17242 : ℝ)) / (0.17242 : ℝ)) ≤
               q * (p.a - q) * ((1 - p.a) / p.a) :=
-            mul_le_mul hq_sub hfrac_ge hfrac_nn (mul_nonneg hq0 h_nn)
+            mul_le_mul hq_sub hfrac_ge hfrac_nn (mul_nonneg hq0 hqa_nn)
           have h_2 : 0 ≤ q * ((0.17240 : ℝ) - q) * ((1 - (0.17242 : ℝ)) / (0.17242 : ℝ)) :=
             mul_nonneg (mul_nonneg hq0 h_nn) hfrac_nn
           nlinarith only [h_1, h_2, h1R_ge]
