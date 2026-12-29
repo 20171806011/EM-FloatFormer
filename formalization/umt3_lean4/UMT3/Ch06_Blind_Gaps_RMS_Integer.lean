@@ -347,6 +347,7 @@ theorem s6_lag_one_completeness {N : ℕ} (hN : 3 ≤ N) (x y : Fin N → ℂ)
       · dsimp [g]
         rw [hg_sq]
         field_simp [hx0_pos.ne']
+        rfl
       · rcases eq_or_ne k 1 with rfl | hk1
         · have hk3 : 0 + 2 < N := by omega
           have hm := (hmatch 0 hk3).1
@@ -1207,9 +1208,9 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
   have hgen : ∀ (xs : List ℂ) (st₁ st₂ : GapState),
       st₁.tick = st₂.tick →
       st₁.hasAnchor = st₂.hasAnchor →
-      st₁.anchorIdx = st₂.anchorIdx →
-      st₁.anchorMag = g₀ * st₂.anchorMag →
-      st₁.anchorDir = u₀ * z ^ st₂.anchorIdx * st₂.anchorDir →
+      (st₂.hasAnchor = true → st₁.anchorIdx = st₂.anchorIdx) →
+      (st₂.hasAnchor = true → st₁.anchorMag = g₀ * st₂.anchorMag) →
+      (st₂.hasAnchor = true → st₁.anchorDir = u₀ * z ^ st₂.anchorIdx * st₂.anchorDir) →
       st₁.g = st₂.g →
       st₁.s = st₂.s →
       st₁.d = z ^ st₂.g * st₂.d →
@@ -1270,26 +1271,31 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
           rw [hs1, hs2]
           dsimp
           congr 1
-          refine ih _ _ ?_ rfl htick hr' ?_ rfl rfl ?_ ?_
-            (fun _ => ⟨dir_normSq_one hv, cAbs_pos_of_normSq_ne hv⟩)
-            (fun _ => Nat.lt_succ_self _)
+          refine ih _ _ ?_ rfl ?_ ?_ ?_ rfl rfl ?_ ?_
+            (fun _ => ⟨dir_normSq_one hv, cAbs_pos_of_normSq_ne hv⟩) ?_
           · dsimp; omega
-          · dsimp; rw [htick, hdir']
+          · intro _; dsimp; exact htick
+          · intro _; dsimp; exact hr'
+          · intro _; dsimp; rw [htick, hdir']
           · dsimp; simp
           · exact Complex.normSq_one
+          · intro _; dsimp; exact Nat.lt_succ_self _
         · have ha2_true : st₂.hasAnchor = true := Bool.eq_true_of_not_eq_false ha2
           have ha1 : st₁.hasAnchor = true := hha.trans ha2_true
+          have hai' : st₁.anchorIdx = st₂.anchorIdx := hai ha2_true
+          have ham' : st₁.anchorMag = g₀ * st₂.anchorMag := ham ha2_true
+          have had' : st₁.anchorDir = u₀ * z ^ st₂.anchorIdx * st₂.anchorDir := had ha2_true
           have ⟨hanc_dir, hanc_mag⟩ := hanc ha2_true
           have hanc_lt := hidx ha2_true
           have hmag_eq :
               cAbs v' / (st₁.anchorMag + cAbs v') = cAbs v / (st₂.anchorMag + cAbs v) := by
             have hden : st₂.anchorMag + cAbs v ≠ 0 := by
               linarith [hanc_mag, cAbs_pos_of_normSq_ne hv]
-            rw [hr', ham]
+            rw [hr', ham']
             field_simp [hg₀.ne', hden]
           have hvm_eq : (v' / (cAbs v' : ℂ)) * conj st₁.anchorDir =
               z ^ (st₂.tick - st₂.anchorIdx) * ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) := by
-            rw [hdir', had, map_mul, map_mul, conj_unit_eq_inv hu₀,
+            rw [hdir', had', map_mul, map_mul, conj_unit_eq_inv hu₀,
               conj_unit_eq_inv (by rw [c_normSq_pow, hz, one_pow])]
             have hpow_sub :
                 z ^ st₂.tick * (z ^ st₂.anchorIdx)⁻¹ = z ^ (st₂.tick - st₂.anchorIdx) := by
@@ -1305,7 +1311,7 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                       rw [mul_inv_cancel₀ hu₀_ne, hpow_sub]
               _ = z ^ (st₂.tick - st₂.anchorIdx) *
                     ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) := by rw [one_mul]
-          have hm_eq : st₁.tick - st₁.anchorIdx = st₂.tick - st₂.anchorIdx := by rw [htick, hai]
+          have hm_eq : st₁.tick - st₁.anchorIdx = st₂.tick - st₂.anchorIdx := by rw [htick, hai']
           by_cases hg2 : st₂.g = 0
           · have hg1 : st₁.g = 0 := hg.trans hg2
             have hs1 : gapStep st₁ v' =
@@ -1328,12 +1334,14 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
             dsimp
             rw [hmag_eq]
             congr 1
-            refine ih _ _ ?_ hha hai ham had hm_eq hs ?_ ?_
-              (fun _ => ⟨hanc_dir, hanc_mag⟩) (fun _ => Nat.lt_succ_of_lt hanc_lt)
+            refine ih _ _ ?_ hha hai ham had ?_ hs ?_ ?_
+              (fun _ => ⟨hanc_dir, hanc_mag⟩) ?_
             · dsimp; omega
+            · dsimp; exact hm_eq
             · dsimp; rw [hvm_eq]
             · dsimp
               rw [Complex.normSq_mul, dir_normSq_one hv, Complex.normSq_conj, hanc_dir, mul_one]
+            · intro _; dsimp; exact Nat.lt_succ_of_lt hanc_lt
           · have hg1 : st₁.g ≠ 0 := fun hc => hg2 (hg.symm.trans hc)
             by_cases hdiv2 : (st₂.tick - st₂.anchorIdx) % st₂.g = 0
             · have hdiv1 : (st₁.tick - st₁.anchorIdx) % st₁.g = 0 := by rwa [hm_eq, hg]
@@ -1368,25 +1376,24 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                   Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero hdiv2)
                 have hcancel : z ^ (st₂.tick - st₂.anchorIdx) *
                     (z ^ st₂.g)⁻¹ ^ ((st₂.tick - st₂.anchorIdx) / st₂.g) = 1 := by
-                  rw [← inv_pow, ← pow_mul, hk_mul]
+                  rw [← inv_pow, ← pow_mul, hk_mul, inv_pow]
                   exact mul_inv_cancel₀ (pow_ne_zero _ hz_ne)
                 calc
                   z ^ (st₂.tick - st₂.anchorIdx) * ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) *
-                      (((z⁻¹) ^ st₂.g) ^ ((st₂.tick - st₂.anchorIdx) / st₂.g) *
+                      (((z ^ st₂.g)⁻¹) ^ ((st₂.tick - st₂.anchorIdx) / st₂.g) *
                         (conj st₂.d) ^ ((st₂.tick - st₂.anchorIdx) / st₂.g))
                       = (z ^ (st₂.tick - st₂.anchorIdx) *
                           (z ^ st₂.g)⁻¹ ^ ((st₂.tick - st₂.anchorIdx) / st₂.g)) *
                           (((v / (cAbs v : ℂ)) * conj st₂.anchorDir) *
-                            (conj st₂.d) ^ ((st₂.tick - st₂.anchorIdx) / st₂.g)) := by
-                          rw [inv_pow]; ring
+                            (conj st₂.d) ^ ((st₂.tick - st₂.anchorIdx) / st₂.g)) := by ring
                   _ = ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) *
                         (conj st₂.d) ^ ((st₂.tick - st₂.anchorIdx) / st₂.g) := by
                         rw [hcancel, one_mul]
-              rw [hmag_eq, hm_eq, hg, hs, hraw_eq]
+              rw [hmag_eq, hraw_eq, hm_eq, hg, hs]
               congr 1
-              refine ih _ _ ?_ hha hai ham had hg hs hd hd_norm hanc
-                (fun _ => Nat.lt_succ_of_lt hanc_lt)
-              dsimp; omega
+              refine ih _ _ ?_ hha hai ham had hg hs hd hd_norm hanc ?_
+              · dsimp; omega
+              · intro _; dsimp; exact Nat.lt_succ_of_lt hanc_lt
             · have hdiv1 : (st₁.tick - st₁.anchorIdx) % st₁.g ≠ 0 := by rwa [hm_eq, hg]
               have hs1 : gapStep st₁ v' =
                   (⟨1, cAbs v' / (st₁.anchorMag + cAbs v'),
@@ -1437,11 +1444,19 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
               set A := c.2.2.2.1
               set B := c.2.2.2.2
               have hg_pos' : 0 < st₂.g := Nat.pos_of_ne_zero hg2
-              have hdiv_g : h ∣ st₂.g := Nat.gcd_dvd_left st₂.g m
-              have hdiv_m : h ∣ m := Nat.gcd_dvd_right st₂.g m
+              have hh_def : h = Nat.gcd st₂.g m := by
+                dsimp [h, c, gapCoeffs]; split_ifs <;> rfl
+              have hu_def : u = st₂.g / h := by
+                dsimp [u, c, gapCoeffs]; rw [hh_def]; split_ifs <;> rfl
+              have hwv_def : wv = m / h := by
+                dsimp [wv, c, gapCoeffs]; rw [hh_def]; split_ifs <;> rfl
+              have hdiv_g : h ∣ st₂.g := hh_def.symm ▸ Nat.gcd_dvd_left st₂.g m
+              have hdiv_m : h ∣ m := hh_def.symm ▸ Nat.gcd_dvd_right st₂.g m
               have hcancel_uv : m * u = st₂.g * wv := by
-                have hg_m : u * h = st₂.g := Nat.div_mul_cancel hdiv_g
-                have hm_m : wv * h = m := Nat.div_mul_cancel hdiv_m
+                have hg_m : u * h = st₂.g := by
+                  rw [hu_def]; exact Nat.div_mul_cancel hdiv_g
+                have hm_m : wv * h = m := by
+                  rw [hwv_def]; exact Nat.div_mul_cancel hdiv_m
                 calc
                   m * u = (wv * h) * u := by rw [hm_m]
                   _ = (u * h) * wv := by ring
@@ -1449,7 +1464,7 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
               have hraw_eq :
                   ((v' / (cAbs v' : ℂ)) * conj st₁.anchorDir) ^ u * (conj st₁.d) ^ wv =
                     ((v / (cAbs v : ℂ)) * conj st₂.anchorDir) ^ u * (conj st₂.d) ^ wv := by
-                rw [hvm_eq, hd, map_mul, map_pow, conj_unit_eq_inv hz, inv_pow, mul_pow, mul_pow,
+                rw [hvm_eq, hd, map_mul, map_pow, conj_unit_eq_inv hz, mul_pow, mul_pow,
                   ← pow_mul, ← pow_mul, hcancel_uv]
                 have hinv_cancel : z ^ (st₂.g * wv) * (z⁻¹) ^ (st₂.g * wv) = 1 := by
                   rw [inv_pow]; exact mul_inv_cancel₀ (pow_ne_zero _ hz_ne)
@@ -1466,26 +1481,35 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                 have hc_bez : A * (u : ℤ) + B * (wv : ℤ) = 1 := by
                   by_cases hu1 : u = 1
                   · have hc_eq : c = (h, u, wv, 1, 0) := by
-                      dsimp [c, gapCoeffs]
-                      have hgu : st₂.g / Nat.gcd st₂.g m = 1 := hu1
-                      simp only [hgu, ite_true]
-                      change (h, 1, wv, 1, 0) = (h, u, wv, 1, 0)
-                      rw [hu1]
+                      have hgu : st₂.g / Nat.gcd st₂.g m = 1 := by
+                        rw [← hh_def, ← hu_def, hu1]
+                      have hc_raw : c =
+                          (Nat.gcd st₂.g m, 1, m / Nat.gcd st₂.g m, 1, 0) := by
+                        dsimp [c, gapCoeffs]
+                        simp only [hgu, ite_true]
+                        rw [hgu]
+                      rw [hc_raw, ← hh_def, ← hwv_def, hu1]
                     have hA1 : A = 1 := by dsimp [A]; rw [hc_eq]
                     have hB0 : B = 0 := by dsimp [B]; rw [hc_eq]
                     rw [hu1, hA1, hB0]; ring
-                  · have hh_pos : 0 < h := Nat.gcd_pos_of_pos_left m hg_pos'
-                    have hcop : Nat.Coprime u wv := Nat.coprime_div_gcd_div_gcd hh_pos
-                    have hu_pos : 0 < u := Nat.div_pos (Nat.le_of_dvd hg_pos' hdiv_g) hh_pos
+                  · have hh_pos : 0 < h := hh_def.symm ▸ Nat.gcd_pos_of_pos_left m hg_pos'
+                    have hcop : Nat.Coprime u wv := by
+                      rw [hu_def, hwv_def, hh_def]
+                      exact Nat.coprime_div_gcd_div_gcd (hh_def ▸ hh_pos)
+                    have hu_pos : 0 < u := by
+                      rw [hu_def]
+                      exact Nat.div_pos (Nat.le_of_dvd hg_pos' hdiv_g) hh_pos
                     have hu_zpos : (0 : ℤ) < (u : ℤ) := by exact_mod_cast hu_pos
                     set b0 : ℤ := Nat.gcdB u wv % (u : ℤ)
                     set B' : ℤ := if b0 ≤ 0 then b0 + (u : ℤ) else b0
                     set A' : ℤ := (1 - B' * (wv : ℤ)) / (u : ℤ)
                     have hc_eq : c = (h, u, wv, A', B') := by
+                      have hgu : st₂.g / Nat.gcd st₂.g m ≠ 1 := by
+                        rw [← hh_def, ← hu_def]; exact hu1
                       dsimp [c, gapCoeffs]
-                      have hgu : st₂.g / Nat.gcd st₂.g m ≠ 1 := hu1
                       simp only [hgu, ite_false]
-                      rfl
+                      dsimp [A', B', b0]
+                      rw [← hh_def, ← hu_def, ← hwv_def]
                     have hA_eq : A = A' := by dsimp [A]; rw [hc_eq]
                     have hB_eq' : B = B' := by dsimp [B]; rw [hc_eq]
                     have hb0_ge : 0 ≤ b0 := Int.emod_nonneg _ hu_zpos.ne'
@@ -1508,8 +1532,16 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                       dsimp [b0]; rw [Int.sub_emod, Int.emod_emod, sub_self, Int.zero_emod]
                     have hdvd_u : (u : ℤ) ∣ 1 - B * (wv : ℤ) := by
                       obtain ⟨q, hq⟩ := Int.dvd_of_emod_eq_zero hmod_b
+                      have hqb : Nat.gcdB u wv = b0 + (u : ℤ) * q := by linarith
                       rw [hB_eq]
-                      exact ⟨Nat.gcdA u wv + (wv : ℤ) * q, by linarith⟩
+                      refine ⟨Nat.gcdA u wv + (wv : ℤ) * q, ?_⟩
+                      calc
+                        1 - b0 * (wv : ℤ)
+                            = ((u : ℤ) * Nat.gcdA u wv + (wv : ℤ) * Nat.gcdB u wv) -
+                                b0 * (wv : ℤ) := by rw [← hbez]
+                        _ = ((u : ℤ) * Nat.gcdA u wv + (wv : ℤ) * (b0 + (u : ℤ) * q)) -
+                              b0 * (wv : ℤ) := by rw [hqb]
+                        _ = (u : ℤ) * (Nat.gcdA u wv + (wv : ℤ) * q) := by ring
                     have hAu : A * (u : ℤ) = 1 - B * (wv : ℤ) := by
                       rw [hA_eq]
                       dsimp [A']
@@ -1517,8 +1549,10 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                       exact Int.ediv_mul_cancel hdvd_u
                     linarith
                 have hg_z : (st₂.g : ℤ) = (u : ℤ) * (h : ℤ) := by
+                  rw [hu_def]
                   exact_mod_cast (Nat.div_mul_cancel hdiv_g).symm
                 have hm_z : (m : ℤ) = (wv : ℤ) * (h : ℤ) := by
+                  rw [hwv_def]
                   exact_mod_cast (Nat.div_mul_cancel hdiv_m).symm
                 rw [hg_z, hm_z]
                 calc
@@ -1564,12 +1598,16 @@ theorem s7_gapcode_invariance (x : List ℂ) (g₀ : ℝ) (u₀ z : ℂ)
                   one_zpow, one_zpow, mul_one]
               rw [hmag_eq, hraw_eq]
               congr 1
-              refine ih _ _ ?_ hha hai ham had rfl rfl hd_new_eq hd_new_norm
-                (fun _ => ⟨hanc_dir, hanc_mag⟩) (fun _ => Nat.lt_succ_of_lt hanc_lt)
-              dsimp; omega
-  exact hgen x GapState.init GapState.init rfl rfl rfl (by simp [GapState.init])
-    (by simp [GapState.init]) rfl rfl (by simp [GapState.init]) (by simp [GapState.init])
-    (by simp [GapState.init]) (by simp [GapState.init])
+              refine ih _ _ ?_ hha hai ham had ?_ ?_ ?_ hd_new_norm
+                (fun _ => ⟨hanc_dir, hanc_mag⟩) ?_
+              · dsimp; omega
+              · dsimp; rfl
+              · dsimp; rfl
+              · dsimp; exact hd_new_eq
+              · intro _; dsimp; exact Nat.lt_succ_of_lt hanc_lt
+  exact hgen x GapState.init GapState.init rfl rfl (by simp [GapState.init])
+    (by simp [GapState.init]) (by simp [GapState.init]) rfl rfl (by simp [GapState.init])
+    (by simp [GapState.init]) (by simp [GapState.init]) (by simp [GapState.init])
 
 /-- Unimodular `2 × 2` integer update `(dNew, raw) = (d^A v^B, v^u d⁻ᵛ)` is inverted on `U(1)`
 by `(d, v) = (dNew^u raw⁻ᴮ, dNew^v raw^A)`. In particular, when `raw = 1`, `d = dNew^u`
@@ -2639,7 +2677,7 @@ theorem s8_gaussian_normalized_bound_kernel :
           clippedRatio q s * (s ^ (d - 1) * Real.exp (-s) / (Nat.factorial (d - 1) : ℝ)) ≤
             (q / ((d : ℝ) - 1)) * (s ^ k * Real.exp (-s) / (Nat.factorial k : ℝ)) := by
         intro s hs
-        rw [← hk1, pow_succ, hdm1_eq, hdm1_real]
+        rw [hdm1_eq, hdm1_real, ← hk1, pow_succ]
         rcases eq_or_lt_of_le hs.1 with rfl | hs_pos
         · simp only [mul_zero, zero_mul, zero_div]
           rcases eq_or_ne k 0 with rfl | hk0

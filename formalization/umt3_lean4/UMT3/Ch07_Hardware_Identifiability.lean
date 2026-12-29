@@ -3836,7 +3836,8 @@ theorem i5_row_selection_conditioning_gap :
   · unfold cSqNorm cMatVec R_weak cDiag2 e₁
     simp_rw [Fin.sum_univ_two]
     rw [mat2C_00, mat2C_01, mat2C_10, mat2C_11]
-    simp
+    simp only [Fin.isValue, zero_ne_one, ↓reduceIte, mul_zero, mul_one,
+      add_zero, map_zero, zero_add, inv_pow]
     dsimp only [eps]
     have h10C : ‖(10 : ℂ)‖ = 10 := by norm_num
     rw [Complex.normSq_eq_norm_sq, Complex.norm_pow, norm_inv, h10C]

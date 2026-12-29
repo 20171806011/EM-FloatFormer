@@ -1624,8 +1624,8 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
         · unfold id2C
           rw [intertwines_mat2C_iff]
           dsimp only
-          simp only [map_neg, map_one, map_zero]
-          refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+          simp only [map_one, map_zero]
+          refine ⟨?_, ?_, ?_, ?_⟩ <;> first | trivial | ring
     · intro _; unfold Traceless2C.q; ring
     · intro e he
       simp only [edges0, List.mem_cons, List.not_mem_nil, or_false] at he
@@ -1648,18 +1648,18 @@ theorem i10_perturbation_breaks_ambiguity (ε : ℝ) (hε : ε ≠ 0) :
     · unfold id2C
       rw [intertwines_mat2C_iff]
       dsimp only
-      simp only [map_neg, map_one, map_zero]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+      simp only [map_one, map_zero]
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> first | trivial | ring
     · unfold id2C
       rw [intertwines_mat2C_iff]
       dsimp only
-      simp only [map_neg, map_one, map_zero]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+      simp only [map_one, map_zero]
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> first | trivial | ring
     · dsimp only [Dε]
       rw [intertwines_mat2C_iff]
       dsimp only
-      simp only [map_neg, map_one, map_zero]
-      refine ⟨?_, ?_, ?_, ?_⟩ <;> ring
+      simp only [map_one, map_zero]
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> first | trivial | ring
   · intro T hcomp
     have h01 := hcomp.2 ⟨0, 1, id2C⟩ (by simp [edgesε])
     have h02 := hcomp.2 ⟨0, 2, id2C⟩ (by simp [edgesε])
@@ -2174,12 +2174,18 @@ theorem i10_odd_cycle_radius_certificate :
   rcases h1_all with ⟨hp0r', hb0i', hc0i', hp1r', hb1i', hc1i', hp2r', hb2i', hc2i'⟩
   rcases h2_all with ⟨hp0i', hb0r', hc0r', hp1i', hb1r', hc1r', hp2i', hb2r', hc2r'⟩
   rcases f with ⟨_ | _ | _ | k, hk⟩
-  · apply hf; ext <;> [exact hp0r'; exact hp0i'; exact hb0r'; exact hb0i';
-      exact hc0r'; exact hc0i']
-  · apply hf; ext <;> [exact hp1r'; exact hp1i'; exact hb1r'; exact hb1i';
-      exact hc1r'; exact hc1i']
-  · apply hf; ext <;> [exact hp2r'; exact hp2i'; exact hb2r'; exact hb2i';
-      exact hc2r'; exact hc2i']
+  · apply hf; ext
+    · exact Complex.ext hp0r' hp0i'
+    · exact Complex.ext hb0r' hb0i'
+    · exact Complex.ext hc0r' hc0i'
+  · apply hf; ext
+    · exact Complex.ext hp1r' hp1i'
+    · exact Complex.ext hb1r' hb1i'
+    · exact Complex.ext hc1r' hc1i'
+  · apply hf; ext
+    · exact Complex.ext hp2r' hp2i'
+    · exact Complex.ext hb2r' hb2i'
+    · exact Complex.ext hc2r' hc2i'
   · omega
 
 end ClaimI10
@@ -2394,16 +2400,17 @@ theorem h6_one_port_characterization {n : ℕ} (_hn : 0 < n) :
         exact hzf1_ne ((starRingEnd ℂ).injective (by rw [hc0, map_zero]))
       · rw [vec2C_eq_iff]
         unfold mulVec2C Traceless2C.toMat mat2C
-        simp only [h1_eq, ite_true, ite_false, Fin.isValue, map_one]
+        simp only [h1_eq, ite_true, ite_false, Fin.isValue]
         rw [hpf, hss]
         refine ⟨?_, ?_⟩
-        · dsimp only [zf1, d₁]; simp only [mul_one]; field_simp [hb_ne]; ring
+        · dsimp only [zf1, d₁]; simp only [mul_one, map_one]; field_simp [hb_ne]; ring
         · have hc_eq : (T f).c = (1 + (t : ℂ) ^ 2) / (T f).b := by
             rw [eq_div_iff hb_ne, mul_comm]; exact hbc
           rw [hc_eq]
           dsimp only [zf1, d₁]
-          simp only [mul_one]
+          simp only [mul_one, map_one]
           field_simp [hb_ne]
+          rw [Complex.I_sq]
           ring
       · rw [vec2C_eq_iff]
         unfold mulVec2C Traceless2C.toMat mat2C
@@ -3713,7 +3720,7 @@ theorem i12_double_root_holder_obstruction :
           (simp only [Fin.sum_univ_two, Fin.isValue]; ring)
       rw [hLM]
       funext i j
-      field_simp [hd_ne] <;> ring
+      field_simp [hd_ne]; ring
     · -- T0(x) L02(x) = L02(x) T2ᴴ
       have heig0 : mulVec2C (T0Fn x).toMat (a0Fn x) = a0Fn x := by
         rw [vec2C_eq_iff]

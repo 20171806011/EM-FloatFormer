@@ -4814,7 +4814,7 @@ lemma activeResidualSq_eq_zero_iff {n m₂ m₄ : ℕ} (S : Fin n → Prop) [Dec
             cMatMul (X.b2 k).val (adjoint2C (T (X.b2 k).fNeg).toMat) i j) := by simp [hp, hn]
       rw [hite] at hk
       unfold frobSq2C at hk
-      simp only [Fin.sum_univ_two, Fin.isValue] at hk
+      simp only [Fin.isValue] at hk
       funext i j
       have hij : Complex.normSq (cMatMul (T (X.b2 k).fPos).toMat (X.b2 k).val i j -
           cMatMul (X.b2 k).val (adjoint2C (T (X.b2 k).fNeg).toMat) i j) = 0 := by
@@ -5149,9 +5149,7 @@ theorem i14_active_slot_perturbation_bound {n m₂ m₄ : ℕ}
         Real.sq_sqrt (frobSq2C_nonneg _)] at hsq
       have he_nn : 0 ≤ frobSq2C E := frobSq2C_nonneg _
       nlinarith [mul_nonneg he_nn hMsq_nn]
-    · have hite : (if S (X.b2 k).fPos ∧ S (X.b2 k).fNeg then _ else (0 : ℝ)) = 0 := by
-        simp [hact]
-      rw [hite]
+    · simp only [hact, ite_false]
       exact mul_nonneg (mul_nonneg (by norm_num) (frobSq2C_nonneg _)) hMsq_nn
   have hb4_bound : ∀ k : Fin m₄,
       (∑ j₁ : Fin 4, ∑ j₂ : Fin 4,
@@ -5946,7 +5944,12 @@ theorem i14_positive_margin_obstruction {n m₂ m₄ : ℕ} (S : Fin n → Prop)
             (by rw [hi']; exact hs1.2.add ((continuous_const (y := (-1 : ℝ))).mul hs2.2))
         · have hite : (fun u : Fin n → Fin 6 → ℝ => if j₁ < j₂ ∧
               S ((X.b4 k).slotVertex j₁) ∧ S ((X.b4 k).slotVertex j₂) then
-              _ else (0 : ℝ)) = fun _ => 0 := by funext u; simp [hact]
+              frobSq4 (fun i₁ i₂ p₁ p₂ =>
+                actBlock4Slot j₁ (real6ToTraceless (u ((X.b4 k).slotVertex j₁))).toMat
+                  (X.b4 k).val i₁ i₂ p₁ p₂ -
+                actBlock4Slot j₂ (real6ToTraceless (u ((X.b4 k).slotVertex j₂))).toMat
+                  (X.b4 k).val i₁ i₂ p₁ p₂) else (0 : ℝ)) = fun _ => 0 := by
+            funext u; simp [hact]
           rw [hite]; exact continuous_const
       exact hc_b2.add hc_b4
     -- On `Sphere`: `resFn u ≥ 0`, and `resFn u = 0 → -qFn u > 0`.
@@ -7841,17 +7844,17 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
           intro i₁ i₂ p₁ p₂
           unfold Yh sharpHalfFamily e₁ e₂
           dsimp only
-          rcases i₁ with ⟨_ | _ | r1, h1⟩ <;> rcases i₂ with ⟨_ | _ | r2, h2⟩ <;>
-            rcases p₁ with ⟨_ | _ | r3, h3⟩ <;> rcases p₂ with ⟨_ | _ | r4, h4⟩ <;>
-            first
-            | omega
-            | (unfold selfFourHalf
-               simp only [mul_one, one_mul, mul_zero, add_zero, zero_add, sub_zero, zero_sub,
-                 map_one, map_neg, Complex.conj_ofReal]
-               first
-               | (have h0 : ((1 - 1 : ℂ) / (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) = 0 := by ring
-                  rw [h0, Complex.normSq_zero]; simp only [Nat.reduceAdd, OfNat.zero_ne_ofNat,
-                    ite_false])
+          rcases fin2_eq_zero_or_one i₁ with rfl | rfl <;>
+            rcases fin2_eq_zero_or_one i₂ with rfl | rfl <;>
+            rcases fin2_eq_zero_or_one p₁ with rfl | rfl <;>
+            rcases fin2_eq_zero_or_one p₂ with rfl | rfl <;>
+            · unfold selfFourHalf
+              dsimp only
+              simp only [mul_one, one_mul, mul_zero, add_zero, zero_add, sub_zero, zero_sub,
+                map_one, map_neg, Complex.conj_ofReal]
+              first
+              | (have h0 : ((1 - 1 : ℂ) / (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) = 0 := by ring
+                 rw [h0, Complex.normSq_zero]; simp only [OfNat.zero_ne_ofNat, ite_false])
                | (have h1e : ((((h ^ (1 / 2 : ℝ) : ℝ) : ℂ) - -((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) /
                     (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) - 1 = 0 := by
                     rw [sub_neg_eq_add, ← two_mul]
@@ -7883,7 +7886,7 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
                     (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ)) * (-((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) /
                     (2 * ((h ^ (1 / 2 : ℝ) : ℝ) : ℂ))) = 0 := by ring
                   rw [h4e, Complex.normSq_zero]; simp only [Nat.reduceAdd, Nat.reduceEqDiff,
-                    ite_false]))
+                    ite_false])
         unfold frobSq4
         simp only [Fin.sum_univ_two, Fin.isValue, hval_diff]
         norm_num
@@ -8092,7 +8095,8 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
             cMatMul (T ⟨j.1, by omega⟩).toMat E2 a b) := by
         funext a b
         have heq := congrFun (congrFun hb2 a) b
-        unfold cMatMul E2 at heq ⊢
+        unfold E2
+        unfold cMatMul at heq ⊢
         simp only [Fin.sum_univ_two, Fin.isValue] at heq ⊢
         linear_combination heq
       have hfrob_diff : frobNorm2C (fun a b => cMatMul (T ⟨j.1, by omega⟩).toMat cafEdgeMat a b -
@@ -8136,7 +8140,6 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
             simp only [Complex.normSq_neg]
           rw [hneg] at hadd
           convert hadd using 2
-          funext a b; ring
         linarith
       have hentry : ∀ a b, ‖cMatMul (T ⟨j.1, by omega⟩).toMat cafEdgeMat a b -
           cMatMul cafEdgeMat (adjoint2C (T ⟨j.1 + 1, by omega⟩).toMat) a b‖ ≤ 2 * δ * M j.1 :=
@@ -8158,7 +8161,7 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
         have h01 := hentry 0 1
         unfold cMatMul cafEdgeMat adjoint2C Traceless2C.toMat mat2C at h01
         simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, zero_mul, mul_one, one_mul, add_zero,
-          zero_add] at h01
+          zero_add, map_neg] at h01
         have heq : (T ⟨j.1, by omega⟩).p - -starRingEnd ℂ (T ⟨j.1 + 1, by omega⟩).p =
             (T ⟨j.1, by omega⟩).p + starRingEnd ℂ (T ⟨j.1 + 1, by omega⟩).p := by ring
         rwa [heq] at h01
@@ -8378,7 +8381,8 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
           (1 / Real.sqrt 8) * δ ^ (-(1 / 2 : ℝ)) = (1 / Real.sqrt 8) * Real.sqrt (δ⁻¹) := by
             rw [hsqrt_inv]
           _ = Real.sqrt (1 / 8) * Real.sqrt (δ⁻¹) := by rw [h18]
-          _ = Real.sqrt ((1 / 8) * δ⁻¹) := (Real.sqrt_mul (by norm_num)).symm
+          _ = Real.sqrt ((1 / 8) * δ⁻¹) :=
+            (Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 1 / 8) (δ⁻¹)).symm
           _ = Real.sqrt (1 / (8 * δ)) := by ring_nf
       rw [hrt]
       unfold M
@@ -8403,7 +8407,8 @@ theorem i15_sharp_half_integer_family (m : ℕ) :
       have hCpow_pos : 0 < C_step ^ m := pow_pos hCs_pos m
       have hδpow_pos : 0 < δ ^ (m : ℝ) := Real.rpow_pos_of_pos hδ0 _
       have hexp : δ ^ (-((m : ℝ) + 1 / 2)) = δ ^ (-(1 / 2 : ℝ)) / δ ^ (m : ℝ) := by
-        rw [div_eq_mul_inv, ← Real.rpow_neg hδ0.le (m : ℝ), ← Real.rpow_add hδ0]
+        rw [div_eq_mul_inv (δ ^ (-(1 / 2 : ℝ))) (δ ^ (m : ℝ)),
+          ← Real.rpow_neg hδ0.le (m : ℝ), ← Real.rpow_add hδ0]
         ring_nf
       rw [hexp]
       calc
@@ -8527,7 +8532,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
             Complex.ofReal_one]
           refine ⟨?_, ?_, ?_, ?_⟩
           · ring
-          · field_simp [hne]; ring
+          · push_cast; field_simp [hne]; ring
           · ring
           · ring
         · have hk_lt : k.1 < m := by omega
@@ -8947,7 +8952,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
           (starRingEnd ℂ (T f_m).c - starRingEnd ℂ (T f_m).p)‖ ≤ 2 * δ * M (m - 1) := by
         have h := hentry 0 1
         unfold cMatMul cafLastIntMat adjoint2C Traceless2C.toMat mat2C at h
-        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, add_zero] at h
+        simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, add_zero, map_neg] at h
         have heq : (T ⟨m - 1, by omega⟩).p -
             (starRingEnd ℂ (T f_m).c - starRingEnd ℂ (T f_m).p) =
             (T ⟨m - 1, by omega⟩).p * 1 -
@@ -9029,7 +9034,7 @@ theorem i15_sharp_integer_family (m : ℕ) (hm : 1 ≤ m) :
         have h01 := hentry 0 1
         unfold cMatMul cafEdgeMat adjoint2C Traceless2C.toMat mat2C at h01
         simp only [Fin.sum_univ_two, Fin.isValue, mul_zero, zero_mul, mul_one, one_mul, add_zero,
-          zero_add] at h01
+          zero_add, map_neg] at h01
         have heq : (T ⟨j.1, by omega⟩).p - -starRingEnd ℂ (T ⟨j.1 + 1, by omega⟩).p =
             (T ⟨j.1, by omega⟩).p + starRingEnd ℂ (T ⟨j.1 + 1, by omega⟩).p := by ring
         rwa [heq] at h01
@@ -9828,7 +9833,8 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         · by_cases hs' : S' (X.b2 k).fPos ∧ S' (X.b2 k).fNeg
           · simp only [hs, hs', and_self, not_true_eq_false, and_false, ite_true, ite_false,
               add_zero]
-          · simp only [hs, hs', and_self, not_false_eq_true, ite_true, ite_false, zero_add]
+          · simp only [eq_true hs, eq_false hs', not_false_eq_true, and_self, ite_true,
+              ite_false, zero_add]
         · have hs' : ¬ (S' (X.b2 k).fPos ∧ S' (X.b2 k).fNeg) :=
             fun h => hs ⟨hsub_mem _ h.1, hsub_mem _ h.2⟩
           simp only [hs, hs', false_and, ite_false, add_zero]
@@ -9850,7 +9856,8 @@ theorem i16_gram_kernel_eq {n m₂ m₄ : ℕ} (S : Fin n → Prop) [DecidablePr
         · by_cases hs' : j₁ < j₂ ∧ S' ((X.b4 k).slotVertex j₁) ∧ S' ((X.b4 k).slotVertex j₂)
           · simp only [hs, hs', and_self, not_true_eq_false, and_false, ite_true, ite_false,
               add_zero]
-          · simp only [hs, hs', and_self, not_false_eq_true, ite_true, ite_false, zero_add]
+          · simp only [eq_true hs, eq_false hs', not_false_eq_true, and_self, ite_true,
+              ite_false, zero_add]
         · have hs' : ¬ (j₁ < j₂ ∧ S' ((X.b4 k).slotVertex j₁) ∧ S' ((X.b4 k).slotVertex j₂)) :=
             fun h => hs ⟨h.1, hsub_mem _ h.2.1, hsub_mem _ h.2.2⟩
           simp only [hs, hs', false_and, ite_false, add_zero]
