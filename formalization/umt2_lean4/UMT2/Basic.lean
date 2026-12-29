@@ -1052,7 +1052,8 @@ structure MetricLossTable extends LossTable where
 def IsTwoPriceMetric (L H : ℚ) (T : MetricLossTable) : Prop :=
   0 < L ∧ L < H ∧ H ≤ 2 * L ∧
     ∀ (x y : Fin T.X) (q : Fin T.Q), x.1 ≠ y.1 →
-      (T.c x q ⟨y.1, T.eq_dim ▸ y.2⟩ = L ∨ T.c x q ⟨y.1, T.eq_dim ▸ y.2⟩ = H)
+      (T.c x q ⟨y.1, Nat.lt_of_lt_of_eq y.2 T.eq_dim.symm⟩ = L ∨
+        T.c x q ⟨y.1, Nat.lt_of_lt_of_eq y.2 T.eq_dim.symm⟩ = H)
 
 /-- Membership in the metric class `M_{L,H}^{metr}`. -/
 def InMetricClassLH (L H : ℚ) (T : MetricLossTable) : Prop :=
