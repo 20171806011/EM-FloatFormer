@@ -105,12 +105,8 @@ theorem c0_smoothing_inner_bound {κ : Type*} (cells : Finset κ) (d r b : κ �
       ∑ k ∈ cells, d k * b k * (if d k = 0 then 0 else r k / d k) := by
     refine Finset.sum_congr rfl (fun k hk => ?_)
     by_cases h0 : d k = 0
-    · have hcond : (d k = 0) = True := eq_true h0
-      rw [hcond]
-      simp only [ite_true, mul_zero, hdiv k hk h0]
-    · have hcond : (d k = 0) = False := eq_false h0
-      rw [hcond]
-      simp only [ite_false]
+    · simp only [h0, ite_true, hdiv k hk h0, mul_zero]
+    · simp only [h0, ite_false]
       field_simp [h0]
   have hcauchy := finite_weighted_cauchy_sq cells d b
     (fun k => if d k = 0 then 0 else r k / d k) hd
@@ -124,12 +120,9 @@ theorem c0_smoothing_inner_bound {κ : Type*} (cells : Finset κ) (d r b : κ �
       ∑ k ∈ cells, (if d k = 0 then 0 else r k ^ 2 / d k) := by
     refine Finset.sum_congr rfl (fun k _hk => ?_)
     by_cases h0 : d k = 0
-    · have hcond : (d k = 0) = True := eq_true h0
-      rw [hcond]
-      simp only [ite_true, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero]
-    · have hcond : (d k = 0) = False := eq_false h0
-      rw [hcond]
-      simp only [ite_false]
+    · simp only [h0, ite_true]
+      norm_num
+    · simp only [h0, ite_false]
       field_simp [h0]
   rw [hrew1]
   refine le_trans hcauchy ?_
@@ -137,12 +130,8 @@ theorem c0_smoothing_inner_bound {κ : Type*} (cells : Finset κ) (d r b : κ �
   have hrnn : 0 ≤ ∑ k ∈ cells, (if d k = 0 then 0 else r k ^ 2 / d k) := by
     refine Finset.sum_nonneg (fun k hk => ?_)
     by_cases h0 : d k = 0
-    · have hcond : (d k = 0) = True := eq_true h0
-      rw [hcond]
-      simp only [ite_true, le_refl]
-    · have hcond : (d k = 0) = False := eq_false h0
-      rw [hcond]
-      simp only [ite_false]
+    · simp only [h0, ite_true, le_refl]
+    · simp only [h0, ite_false]
       exact div_nonneg (sq_nonneg _) (hd k hk)
   exact mul_le_mul_of_nonneg_right hrew2 hrnn
 
@@ -345,8 +334,8 @@ theorem c5_edge_invariance_and_rate_bounds {n m : ℕ} (sys : WordFlowSystem n m
     ext j
     unfold bitFlip
     by_cases hj : j = e
-    · subst hj; rw [eq_true rfl]; simp only [ite_true, Bool.not_not]
-    · rw [eq_false hj]; simp only [ite_false]
+    · simp only [hj, ite_true, Bool.not_not]
+    · simp only [hj, ite_false]
   have hinv_sum :
       ∑ i : Fin m with e ∉ sys.support i x, sys.term i x =
         ∑ i : Fin m with e ∉ sys.support i (bitFlip x e), sys.term i (bitFlip x e) := by
@@ -379,7 +368,7 @@ theorem c5_edge_invariance_and_rate_bounds {n m : ℕ} (sys : WordFlowSystem n m
         ∑ i : Fin m with e ∈ sys.support i x, |sys.term i x| :=
       Finset.abs_sum_le_sum_abs _ _
     have h2 : ∑ i : Fin m with e ∈ sys.support i x, |sys.term i x| ≤
-        ∑ _i : Fin m with e ∈ sys.support i x, sys.M_g :=
+        ∑ i : Fin m with e ∈ sys.support i x, sys.M_g :=
       Finset.sum_le_sum (fun i _ => sys.hbound i x)
     have h3 : (∑ i : Fin m with e ∈ sys.support i x, sys.M_g) =
         ((Finset.univ.filter (fun i : Fin m => e ∈ sys.support i x)).card : ℝ) * sys.M_g := by
@@ -491,8 +480,8 @@ theorem c7_bregman_dissipation_identity {n : ℕ}
   have hbij : ∀ (e : Fin n) (x : Fin n → Bool), bitFlip (bitFlip x e) e = x := by
     intro e x; ext j; unfold bitFlip
     by_cases hj : j = e
-    · subst hj; rw [eq_true rfl]; simp only [ite_true, Bool.not_not]
-    · rw [eq_false hj]; simp only [ite_false]
+    · simp only [hj, ite_true, Bool.not_not]
+    · simp only [hj, ite_false]
   have hb0_pair : ∀ e,
       ∑ x : Fin n → Bool, b0 x e =
         ∑ x : Fin n → Bool, p x * w e x * (qE e ((bitFlip x e) e) / qE e (x e)) *
@@ -626,8 +615,8 @@ theorem w7_martingale_threshold_bound {m h : ℕ} (hh : 0 < h) (δ : ℝ) (hδ :
       refine Finset.sum_le_sum (fun i _ => ?_)
       dsimp only [D_ind]
       by_cases hgt : δ < p ⟨b.1, by omega⟩ i
-      · rw [eq_true hgt]; simp only [ite_true, mul_one]; linarith
-      · rw [eq_false hgt]; simp only [ite_false, mul_zero]; exact hp_nonneg ⟨b.1, by omega⟩ i
+      · simp only [hgt, ite_true, mul_one]; linarith
+      · simp only [hgt, ite_false, mul_zero]; exact hp_nonneg ⟨b.1, by omega⟩ i
     rw [hmart_mean b] at hmul
     exact (le_div_iff₀ hδ).mpr (by linarith)
   have hlow : (1 / (h : ℝ)) *
@@ -645,15 +634,11 @@ theorem w7_martingale_threshold_bound {m h : ℕ} (hh : 0 < h) (δ : ℝ) (hδ :
       dsimp only [D_ind]
       change (1 - (if δ < x then (1 : ℝ) else 0)) * y ^ 2 ≤ 2 * δ * x + 2 * (y - x) ^ 2
       by_cases hgt : δ < x
-      · have hcond : (δ < x) = True := eq_true hgt
-        rw [hcond]
-        simp only [ite_true, sub_self, zero_mul]
+      · simp only [hgt, ite_true, sub_self, zero_mul]
         have hx_nn : 0 ≤ 2 * δ * x := mul_nonneg (mul_nonneg (by norm_num) hδ.le) hx0
         have hsq_nn : 0 ≤ 2 * (y - x) ^ 2 := mul_nonneg (by norm_num) (sq_nonneg _)
         linarith
-      · have hcond : (δ < x) = False := eq_false hgt
-        rw [hcond]
-        simp only [ite_false, sub_zero, one_mul]
+      · simp only [hgt, ite_false, sub_zero, one_mul]
         have hxle : x ≤ δ := not_lt.mp hgt
         have hx2 : x ^ 2 ≤ δ * x := by nlinarith
         linarith
@@ -677,8 +662,13 @@ theorem w7_martingale_threshold_bound {m h : ℕ} (hh : 0 < h) (δ : ℝ) (hδ :
               2 * ∑ i : Fin m, (p ⟨b.1 + 1, by omega⟩ i - p ⟨b.1, by omega⟩ i) ^ 2 := by
         intro b
         rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum]
-      rw [Finset.sum_congr rfl (fun b _ => hinner b), Finset.sum_add_distrib, ← Finset.mul_sum,
-        Finset.sum_comm]
+      rw [Finset.sum_congr rfl (fun b _ => hinner b), Finset.sum_add_distrib]
+      have hB :
+          ∑ b : Fin h, 2 * ∑ i : Fin m, (p ⟨b.1 + 1, by omega⟩ i - p ⟨b.1, by omega⟩ i) ^ 2 =
+            2 * ∑ i : Fin m,
+              ∑ b : Fin h, (p ⟨b.1 + 1, by omega⟩ i - p ⟨b.1, by omega⟩ i) ^ 2 := by
+        rw [← Finset.mul_sum, Finset.sum_comm]
+      rw [hB]
     have htermA :
         ∑ b : Fin h, 2 * δ * (∑ i : Fin m, p ⟨b.1, by omega⟩ i) = (h : ℝ) * (2 * δ * A) := by
       have hcon : ∀ b : Fin h, 2 * δ * (∑ i : Fin m, p ⟨b.1, by omega⟩ i) = 2 * δ * A := by
@@ -706,7 +696,6 @@ theorem w7_martingale_threshold_bound {m h : ℕ} (hh : 0 < h) (δ : ℝ) (hδ :
       mul_le_mul_of_nonneg_left htot (by positivity)
     have hsimp : (1 / (h : ℝ)) * ((h : ℝ) * (2 * δ * A) + 2 * A) = 2 * (δ + 1 / (h : ℝ)) * A := by
       field_simp [hh_pos.ne']
-      ring
     exact le_trans hdiv_le hsimp.le
   exact ⟨hhigh, hlow⟩
 
@@ -1050,8 +1039,14 @@ theorem c12_simplex_grid_approx_fixed_point {N K : ℕ}
         ∑ k : Fin K, (w k / W) * ((y k).coords i - y0.coords i) := by
       have hconst : y0.coords i = ∑ k : Fin K, (w k / W) * y0.coords i := by
         rw [← Finset.sum_mul, hlam_sum, one_mul]
-      rw [hconst, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl (fun k _ => by ring)
+      calc
+        (∑ k : Fin K, (w k / W) * (y k).coords i) - y0.coords i
+            = (∑ k : Fin K, (w k / W) * (y k).coords i) -
+                ∑ k : Fin K, (w k / W) * y0.coords i := by rw [← hconst]
+        _ = ∑ k : Fin K, ((w k / W) * (y k).coords i - (w k / W) * y0.coords i) := by
+              rw [← Finset.sum_sub_distrib]
+        _ = ∑ k : Fin K, (w k / W) * ((y k).coords i - y0.coords i) :=
+              Finset.sum_congr rfl (fun k _ => by ring)
     rw [hdiff]
     have htri : |∑ k : Fin K, (w k / W) * ((y k).coords i - y0.coords i)| ≤
         ∑ k : Fin K, |(w k / W) * ((y k).coords i - y0.coords i)| :=

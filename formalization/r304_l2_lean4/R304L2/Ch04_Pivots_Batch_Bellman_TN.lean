@@ -194,7 +194,7 @@ theorem t99_screened_replay_remainder_bound {n : ℕ} (hn : 0 < n) (u : Fin n �
         Real.exp (-lam * u e) ≤ Real.exp (-lam * v) := by
       intro e he
       have hv : v ≤ u e := (Finset.mem_filter.mp he).2
-      exact Real.exp_le_exp.mpr (by nlinarith only [hlam, hv])
+      exact Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_left hv hlam))
     have hsum1 := Finset.sum_le_sum hpt
     have hcard : (((Finset.univ : Finset (Fin n)).filter (fun e => v ≤ u e)).card : ℝ) ≤
         (n : ℝ) := by
@@ -267,7 +267,9 @@ theorem t111_t119_screened_prefix_converse (p : DualBankParams)
   have hb_half : p.b < 1 / 2 := lt_trans p.hb_lt_d (lt_trans p.hd_lt_a p.ha_lt_half)
   have h1b : 0 < 1 - p.b := by linarith only [hb_half]
   have hsq_pos : 0 < (p.b - (1 - p.b)) ^ 2 := sq_pos_of_ne_zero (by linarith only [hb_half])
-  have h4b : 4 * (p.b * (1 - p.b)) < 1 := by nlinarith only [hsq_pos]
+  have h4b : 4 * (p.b * (1 - p.b)) < 1 := by
+    have hid4 : 1 - 4 * (p.b * (1 - p.b)) = (p.b - (1 - p.b)) ^ 2 := by ring
+    linarith only [hid4, hsq_pos]
   have hbhat : 2 * Real.sqrt (p.b * (1 - p.b)) < 1 := by
     have hsqrt_sq : (2 * Real.sqrt (p.b * (1 - p.b))) ^ 2 = 4 * (p.b * (1 - p.b)) := by
       rw [mul_pow, Real.sq_sqrt (mul_nonneg p.hb_pos.le h1b.le)]
@@ -350,7 +352,9 @@ theorem ba1_ba7_batch_adaptive_sharp_constant {N n : ℕ} (mu : ℝ) (m_sz : Fin
       ring
     rw [hsum1, hsum2, Finset.sum_congr rfl (fun j _ => hflip_inv j)]
   have hbot : d_cov * kappa0 * n_len ≤ 2 * delta := by
-    nlinarith only [hBA7, hcover, hkappa]
+    have hmul := mul_le_mul_of_nonneg_left hcover hkappa.le
+    have hid : kappa0 * (E_M - d_cov * n_len) = kappa0 * E_M - d_cov * kappa0 * n_len := by ring
+    linarith only [hBA7, hmul, hid]
   exact ⟨hflow_eq, hbot⟩
 
 /-! ## Section 3: §11F Flow Projection (`PF1–PF4`) & Paired Substitution (`GT1–GT5`) -/
@@ -581,7 +585,12 @@ theorem iq_ig_ir_priv_pivot_omega_k_over_log_k
   have hmul_inter : u * (n * p * (r - v)) ≤ u * E_inter :=
     mul_le_mul_of_nonneg_left hE_inter hu0
   have hIQ3 : n * p * (u * (r - v) - (Real.exp u - 1) * (p + v) - B_val) ≤ K_c := by
-    nlinarith only [hIQ4, hIQ5, hmul_EA, hmul_inter]
+    have hchain : u * (n * p * (r - v)) - p * (Real.exp u - 1) * (n * (p + v)) - B_val * p * n ≤
+        K_c := by linarith only [hIQ4, hIQ5, hmul_EA, hmul_inter]
+    have hid : n * p * (u * (r - v) - (Real.exp u - 1) * (p + v) - B_val) =
+        u * (n * p * (r - v)) - p * (Real.exp u - 1) * (n * (p + v)) - B_val * p * n := by ring
+    rw [hid]
+    exact hchain
   have hs_lb : c_press ^ 2 / lam ≤ s_piv := by
     rw [div_le_iff₀ hlam_pos]
     linarith only [hIG8]
@@ -849,21 +858,30 @@ theorem ib1_ib9_public_replay_variational_balance {α β : Type*} [Fintype α] [
     rw [Finset.sum_congr rfl (fun i _ => hpt i), ← Finset.sum_div]
   have hsum_sqrt : c' * (n : ℝ) ≤ ∑ i : Fin n, Real.sqrt (L_row i / 2) :=
     le_trans herr_sum (Finset.sum_le_sum (fun i _ => hpinsker i))
-  have hsq_le : (c' * (n : ℝ)) ^ 2 ≤ (∑ i : Fin n, Real.sqrt (L_row i / 2)) ^ 2 := by
-    nlinarith only [mul_nonneg hc' hn_pos.le, hsum_sqrt]
+  rw [hsq_sum] at hcs
+  have hsq_le : c' ^ 2 * (n : ℝ) ^ 2 ≤ (∑ i : Fin n, Real.sqrt (L_row i / 2)) ^ 2 := by
+    have hid : c' ^ 2 * (n : ℝ) ^ 2 = (c' * (n : ℝ)) ^ 2 := by ring
+    rw [hid]
+    exact pow_le_pow_left₀ (mul_nonneg hc' hn_pos.le) hsum_sqrt 2
   have hL_sum_lb : 2 * c' ^ 2 * (n : ℝ) ≤ ∑ i : Fin n, L_row i := by
-    have h1 : c' ^ 2 * (n : ℝ) ^ 2 ≤ (n : ℝ) * ((∑ i : Fin n, L_row i) / 2) := by
-      linarith only [hcs, hsq_sum, hsq_le]
-    nlinarith only [hn_pos, h1]
+    have h1 : c' ^ 2 * (n : ℝ) ^ 2 ≤ (n : ℝ) * ((∑ i : Fin n, L_row i) / 2) :=
+      le_trans hsq_le hcs
+    have hmul : (n : ℝ) * (2 * c' ^ 2 * (n : ℝ)) ≤ (n : ℝ) * ∑ i : Fin n, L_row i := by
+      have hid1 : (n : ℝ) * (2 * c' ^ 2 * (n : ℝ)) = 2 * (c' ^ 2 * (n : ℝ) ^ 2) := by ring
+      have hid2 : (n : ℝ) * ∑ i : Fin n, L_row i =
+          2 * ((n : ℝ) * ((∑ i : Fin n, L_row i) / 2)) := by ring
+      linarith only [h1, hid1, hid2]
+    exact le_of_mul_le_mul_left hmul hn_pos
   have hlen_sum : 2 * c' ^ 2 * (n : ℝ) / (c * q) ≤ ∑ i : Fin n, len_row i := by
-    have hsum_ib7 : ∑ i : Fin n, L_row i ≤ (c * q) * ∑ i : Fin n, len_row i := by
+    have hsum_ib7 : ∑ i : Fin n, L_row i ≤ (∑ i : Fin n, len_row i) * (c * q) := by
       calc
         ∑ i : Fin n, L_row i ≤ ∑ i : Fin n, c * q * len_row i :=
           Finset.sum_le_sum (fun i _ => hIB7 i)
         _ = (c * q) * ∑ i : Fin n, len_row i := by rw [← Finset.mul_sum]
+        _ = (∑ i : Fin n, len_row i) * (c * q) := mul_comm _ _
     have hcq : 0 < c * q := mul_pos hc hq
     rw [div_le_iff₀ hcq]
-    linarith only [hL_sum_lb, hsum_ib7]
+    exact le_trans hL_sum_lb hsum_ib7
   exact ⟨hIB2, hB_nn, hB_next, hL_sum_lb, hlen_sum⟩
 
 /-- Fundamental `(IW)` binary score identity:
@@ -893,22 +911,24 @@ theorem iw1_iw11_half_score_converse_and_cov {n : ℕ} (hn : 0 < n)
     (H_detached = H_coupled + ((n : ℝ) / (4 * V)) * cov_sum) := by
   dsimp only
   have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
-  have hV_pos : 0 < V := by nlinarith only [hc_star, hn_pos, hV_lb]
+  have hV_pos : 0 < V := lt_of_lt_of_le (mul_pos hc_star hn_pos) hV_lb
   have hcoef_pos : 0 < (n : ℝ) / (2 * V) := div_pos hn_pos (by linarith only [hV_pos])
   have hA_bounds : ∀ i : Fin n,
       0 ≤ ((n : ℝ) / (2 * V)) * a_cond i ∧
         ((n : ℝ) / (2 * V)) * a_cond i ≤ 1 / (2 * c_star) := by
     intro i
     refine ⟨mul_nonneg hcoef_pos.le (ha_nn i), ?_⟩
-    have h1 : ((n : ℝ) / (2 * V)) * a_cond i ≤ ((n : ℝ) / (2 * V)) * 1 :=
-      mul_le_mul_of_nonneg_left (ha_le i) hcoef_pos.le
+    have h1 : ((n : ℝ) / (2 * V)) * a_cond i ≤ (n : ℝ) / (2 * V) := by
+      have h1a := mul_le_mul_of_nonneg_left (ha_le i) hcoef_pos.le
+      rw [mul_one] at h1a
+      exact h1a
     have h2 : (n : ℝ) / (2 * V) ≤ 1 / (2 * c_star) := by
       rw [div_le_iff₀ (by linarith only [hV_pos])]
       have hdiv1 : (1 : ℝ) / (2 * c_star) * (2 * V) = V / c_star := by
         field_simp [hc_star.ne']
-      rw [hdiv1, le_div_iff₀ hc_star]
-      nlinarith only [hV_lb]
-    linarith only [h1, h2]
+      rw [hdiv1, le_div_iff₀ hc_star, mul_comm]
+      exact hV_lb
+    exact le_trans h1 h2
   have hA_sum : ∑ i : Fin n, ((n : ℝ) / (2 * V)) * a_cond i = (n : ℝ) := by
     rw [← Finset.mul_sum, ha_sum]
     field_simp [hV_pos.ne']
@@ -919,8 +939,8 @@ theorem iw1_iw11_half_score_converse_and_cov {n : ℕ} (hn : 0 < n)
         rw [div_le_iff₀ (by linarith only [hV_pos])]
         have hdiv1 : (1 : ℝ) / (4 * c_star) * (4 * V) = V / c_star := by
           field_simp [hc_star.ne']
-        rw [hdiv1, le_div_iff₀ hc_star]
-        nlinarith only [hV_lb]
+        rw [hdiv1, le_div_iff₀ hc_star, mul_comm]
+        exact hV_lb
       have hmul := mul_le_mul_of_nonneg_right hcoef2 herr
       have hid : (1 / (4 * c_star)) * err_corr = err_corr / (4 * c_star) := by ring
       linarith only [hIW_corr, hmul, hid]
@@ -1509,9 +1529,13 @@ theorem tn7_tn8_conditional_closure_and_threefold_obstruction
     (hGap : delta1 + eps < delta0) :
     False := by
   have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
-  have h1 : (1 - delta1) * (n : ℝ) ≤ (1 - delta0 + eps) * (n : ℝ) := by
+  have hsum : (1 - delta1) * (n : ℝ) ≤ (1 / 2 + eps) * (n : ℝ) + (1 / 2 - delta0) * (n : ℝ) := by
     linarith only [hIW8_ub, hDet_lb, hIW11_eq, hCov_ub]
-  nlinarith only [hn_pos, hGap, h1]
+  have hmul_eq : (1 / 2 + eps) * (n : ℝ) + (1 / 2 - delta0) * (n : ℝ) =
+      (1 - delta0 + eps) * (n : ℝ) := by ring
+  rw [hmul_eq] at hsum
+  have hle : 1 - delta1 ≤ 1 - delta0 + eps := le_of_mul_le_mul_right hsum hn_pos
+  linarith only [hle, hGap]
 
 /-- Honest `TN8` structural separation theorem packaging `(B1)`, `(B2)`, and `(B3)`
 confirming why unrestricted `T1.2b` remains an open frontier above `0.00005835`. -/
@@ -1528,11 +1552,10 @@ theorem tn8_threefold_obstruction_witnesses
     (∃ V_pin cov_term : ℝ, 0 < V_pin ∧ (1 / (4 * V_pin)) * cov_term ≠ 0) := by
   have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
   refine ⟨⟨fun _ => 2 * c' ^ 2, ?_, fun _ => hB1_regime⟩, ?_, ?_⟩
-  · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    ring_nf
+  · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_comm]
     exact le_rfl
-  · rw [lt_div_iff₀ hbeta_pos]
-    nlinarith only [hn_pos, hB2_regime]
+  · rw [lt_div_iff₀ hbeta_pos, mul_assoc]
+    exact mul_lt_mul_of_pos_left hB2_regime hn_pos
   · have hm := iw11_concrete_nonzero_witness
     dsimp only at hm
     obtain ⟨hV, _, _, hCov, _, hne⟩ := hm

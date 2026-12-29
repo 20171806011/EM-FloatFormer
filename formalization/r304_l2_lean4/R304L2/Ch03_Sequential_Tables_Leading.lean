@@ -299,8 +299,10 @@ theorem idealL_properties (p : DualBankParams) :
   have hl1_lt_one : idealL1 p < 1 := by
     unfold idealL1 theta c_b
     have hcb : 0 < 1 - 2 * p.b := c_b_pos p
-    rw [div_lt_one ha_pos, div_lt_iff₀ hcb]
-    nlinarith [p.hb_pos, h1ab]
+    rw [div_lt_one ha_pos, mul_div_assoc', div_lt_iff₀ hcb]
+    have hid : p.a * (1 - 2 * p.b) - (1 - p.b) * (p.a - p.b) = p.b * (1 - p.a - p.b) := by ring
+    have hpos : 0 < p.b * (1 - p.a - p.b) := mul_pos p.hb_pos h1ab
+    linarith only [hid, hpos]
   have hmix : (1 - p.a) * idealL0 p + p.a * idealL1 p = theta p := by
     unfold idealL0 idealL1
     field_simp [ha_pos.ne', h1a.ne']
@@ -605,19 +607,23 @@ theorem scheduled_table_monotone_deletion_potential {m n : ℕ} (k : ℕ)
       Finset.mem_singleton_self _⟩⟩
     set img₁ := cands.image (fun T => deletionMaskCost k C_k rho S P U f b L T z)
     set img₂ := cands.image (fun T => deletionMaskCost k C_k rho S P U f b L T (bitFlip z e))
-    refine le_antisymm ?_ ?_
-    · refine Finset.le_min' img₁ (Finset.Nonempty.image hne _) _ ?_
+    have h12 : img₁.min' (Finset.Nonempty.image hne _) ≤
+        img₂.min' (Finset.Nonempty.image hne _) := by
+      refine Finset.le_min' img₂ (Finset.Nonempty.image hne _) _ ?_
       intro y hy
       rcases Finset.mem_image.mp hy with ⟨T, hT, rfl⟩
       have heT : e ∈ T := (Finset.mem_filter.mp hT).2
       rw [← hcost_eq T heT]
       exact Finset.min'_le img₁ _ (Finset.mem_image.mpr ⟨T, hT, rfl⟩)
-    · refine Finset.le_min' img₂ (Finset.Nonempty.image hne _) _ ?_
+    have h21 : img₂.min' (Finset.Nonempty.image hne _) ≤
+        img₁.min' (Finset.Nonempty.image hne _) := by
+      refine Finset.le_min' img₁ (Finset.Nonempty.image hne _) _ ?_
       intro y hy
       rcases Finset.mem_image.mp hy with ⟨T, hT, rfl⟩
       have heT : e ∈ T := (Finset.mem_filter.mp hT).2
       rw [hcost_eq T heT]
       exact Finset.min'_le img₂ _ (Finset.mem_image.mpr ⟨T, hT, rfl⟩)
+    exact le_antisymm h12 h21
   have hw_bounds : Real.exp (-mu * (k : ℝ)) ≤
       scheduledEdgeRateW mu k C_k rho S P U f b L e z ∧
       scheduledEdgeRateW mu k C_k rho S P U f b L e z ≤ 1 := by
@@ -733,7 +739,7 @@ theorem scheduled_table_and_routing_leading_constant
     have hid2 : 2 * zTau p eps tau * k / Real.log (1 / eps) * Real.log (1 / eps) =
         2 * zTau p eps tau * k := by
       field_simp [hlog_eps.ne']
-    linarith only [hach, hid] only [hstep, hid2]
+    linarith only [hstep, hid2]
   have hmain_ub : 2 * zTau p eps tau * k_ach / Real.log (1 / eps) ≤
       1 + eta / Real.log (1 / eps) := by
     rw [div_le_iff₀ hlog_eps]

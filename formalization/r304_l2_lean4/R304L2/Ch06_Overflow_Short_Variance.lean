@@ -77,8 +77,8 @@ lemma bitFlip_involutive {n : ℕ} (x : Fin n → Bool) (e : Fin n) :
   ext j
   unfold bitFlip
   by_cases hj : j = e
-  · subst hj; rw [eq_true rfl]; simp only [ite_true, Bool.not_not]
-  · rw [eq_false hj]; simp only [ite_false]
+  · simp only [hj, ite_true, Bool.not_not]
+  · simp only [hj, ite_false]
 
 /-- `OF2`: Overload indicator is invariant under flipping column `e`: `I_e(x^e) = I_e(x)`. -/
 theorem of_overload_indicator_flip_invariant {n m : ℕ} (sys : OverflowFlowSystem n m)
@@ -417,7 +417,10 @@ theorem br1_br8_two_arm_conditional_variance_bound {α : Type*} [Fintype α] {n 
   have hpos_d : 0 ≤ dp := le_max_left 0 Δ
   have hkt_nn : 0 ≤ K / t := div_nonneg hK ht.le
   have h34 : (3 / 4 : ℝ) * (B + q0) ≤ C_N * (1 + C_N) * (K / t + dp) := by
-    nlinarith [hsub, hCN, hpos_d, hkt_nn, hB, hq0]
+    have hdiff : C_N * (K / t + dp + C_N * (K / t)) ≤ C_N * (1 + C_N) * (K / t + dp) := by
+      have hcn_sq_dp : 0 ≤ C_N ^ 2 * dp := mul_nonneg (sq_nonneg C_N) hpos_d
+      linarith [hcn_sq_dp]
+    linarith [hsub, hdiff, hkt_nn, hB, hq0]
   exact ⟨hbr3, by linarith [h34]⟩
 
 /-! ## Section 4: Signed Deletion ODE, Drift Proxy & Counterexample (`§15C`, `HJ1–9`) -/
@@ -447,35 +450,35 @@ theorem hj1_psi_convex_and_slope_bounds (v v' H : ℝ) (hvv' : v ≤ v') (hvH : 
     intro z
     unfold hjPsi
     by_cases hz : z ≤ 0
-    · rw [eq_true hz]; simp only [ite_true, le_refl]
-    · rw [eq_false hz]; simp only [ite_false]
+    · simp only [hz, ite_true, le_refl]
+    · simp only [hz, ite_false]
       linarith [hexp_ge_lin z]
   have hpsi_mono : hjPsi v ≤ hjPsi v' := by
     unfold hjPsi
     by_cases hv : v ≤ 0 <;> by_cases hv' : v' ≤ 0
-    · rw [eq_true hv, eq_true hv']; simp only [ite_true]; exact hvv'
-    · rw [eq_true hv, eq_false hv']; simp only [ite_true, ite_false]
+    · simp only [hv, hv', ite_true]; exact hvv'
+    · simp only [hv, hv', ite_true, ite_false]
       have h1 : 1 ≤ Real.exp v' := Real.one_le_exp (lt_of_not_ge hv').le
       linarith
     · exfalso; linarith
-    · rw [eq_false hv, eq_false hv']; simp only [ite_false]
+    · simp only [hv, hv', ite_false]
       linarith [Real.exp_le_exp.mpr hvv']
   have hphi_nn : 0 ≤ hjPhi v H := by
     unfold hjPhi
     by_cases hv : 0 < v
-    · rw [eq_true hv]; simp only [ite_true]
+    · simp only [hv, ite_true]
       linarith [hexp_ge_lin v]
-    · rw [eq_false hv]; simp only [ite_false, add_zero]; exact hvH
+    · simp only [hv, ite_false, add_zero]; exact hvH
   have hexp_diff_nn : 0 ≤ Real.exp v - Real.exp (-H) := by
     have hle : -H ≤ v := by linarith
     linarith [Real.exp_le_exp.mpr hle]
   have hexp_diff_ub : Real.exp v - Real.exp (-H) ≤ hjPhi v H := by
     unfold hjPhi
     by_cases hv : 0 < v
-    · rw [eq_true hv]; simp only [ite_true]
+    · simp only [hv, ite_true]
       have h1 : 1 - H ≤ Real.exp (-H) := by linarith [hexp_ge_lin (-H)]
       linarith
-    · rw [eq_false hv]; simp only [ite_false, add_zero]
+    · simp only [hv, ite_false, add_zero]
       have hv0 : v ≤ 0 := not_lt.mp hv
       have hexpv_le1 : Real.exp v ≤ 1 := Real.exp_le_one_iff.mpr hv0
       have hstep : Real.exp v * (1 - Real.exp (-(v + H))) ≤ (v + H) * Real.exp v := by
@@ -551,8 +554,8 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
   have hr_bnd : 0 ≤ hjSingletonR q h ∧ hjSingletonR q h ≤ 1 := by
     unfold hjSingletonR
     by_cases hh : 0 ≤ h
-    · rw [eq_true hh]; simp only [ite_true]; exact ⟨zero_le_one, le_rfl⟩
-    · rw [eq_false hh]; simp only [ite_false]
+    · simp only [hh, ite_true]; exact ⟨zero_le_one, le_rfl⟩
+    · simp only [hh, ite_false]
       have hden_pos : 0 < 1 - q + q * Real.exp (h / q) := by
         have h1q : 0 ≤ 1 - q := sub_nonneg.mpr hq1
         have hqu : 0 < q * Real.exp (h / q) := mul_pos hq0 (Real.exp_pos _)
@@ -567,8 +570,8 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
   have hf_bnd : |hjSingletonF q h| ≤ |h| := by
     unfold hjSingletonF
     by_cases hh : 0 ≤ h
-    · rw [eq_true hh]; simp only [ite_true, abs_zero]; exact abs_nonneg h
-    · rw [eq_false hh]; simp only [ite_false]
+    · simp only [hh, ite_true, abs_zero]; exact abs_nonneg h
+    · simp only [hh, ite_false]
       have hneg : h < 0 := lt_of_not_ge hh
       have hlog_ge : h ≤ Real.log (1 - q + q * Real.exp (h / q)) := by
         have hcc := log_convex_combo_ge q (Real.exp (h / q)) hq0 hq1 (Real.exp_pos _)
@@ -595,17 +598,14 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
     have hD_nn : 0 ≤ ∑ i : Fin m with e ∈ st.support i, st.r_deriv i * |st.h_coeff i| :=
       Finset.sum_nonneg (fun i _ => mul_nonneg (st.hr_bounds i).1 (abs_nonneg _))
     refine max_le hD_nn ?_
-    have hH_le : -∑ i : Fin m with e ∈ st.support i, st.r_deriv i * st.h_coeff i ≤
+    have hH_le : ∑ i : Fin m with e ∈ st.support i, st.r_deriv i * st.h_coeff i ≤
         ∑ i : Fin m with e ∈ st.support i, st.r_deriv i * |st.h_coeff i| := by
-      rw [← Finset.sum_neg_distrib]
       refine Finset.sum_le_sum (fun i _ => ?_)
-      have hr0 : 0 ≤ st.r_deriv i := (st.hr_bounds i).1
-      have hneg_abs : -st.h_coeff i ≤ |st.h_coeff i| := neg_le_abs _
-      nlinarith
-    have htan : 0 ≤ st.v_edge e +
+      exact mul_le_mul_of_nonneg_left (le_abs_self _) (st.hr_bounds i).1
+    have htan : -st.v_edge e ≤
         ∑ i : Fin m with e ∈ st.support i, st.r_deriv i * st.h_coeff i := by
-      simpa using st.hv_tangent e
-    linarith [htan, hH_le]
+      linarith [st.hv_tangent e]
+    exact le_trans htan hH_le
   have hsum_D :
       (∑ e : Fin n, ∑ i : Fin m with e ∈ st.support i, st.r_deriv i * |st.h_coeff i|) ≤
         (st.k : ℝ) * ∑ i : Fin m, |st.h_coeff i| := by
@@ -622,9 +622,9 @@ theorem hj2_deletion_ode_bounds_and_singleton_solution {m n : ℕ} (st : Deletio
           (if e ∈ st.support i then |st.h_coeff i| else 0) := by
       intro e
       by_cases he : e ∈ st.support i
-      · rw [eq_true he]; simp only [ite_true]
+      · simp only [he, ite_true]
         exact mul_le_of_le_one_left (abs_nonneg _) (st.hr_bounds i).2
-      · rw [eq_false he]; simp only [ite_false, le_refl]
+      · simp only [he, ite_false, le_refl]
     have hsum_i :
         (∑ e : Fin n, if e ∈ st.support i then st.r_deriv i * |st.h_coeff i| else 0) ≤
           ∑ e : Fin n, if e ∈ st.support i then |st.h_coeff i| else 0 :=
@@ -655,8 +655,8 @@ theorem hj9_unselected_calibrated_counterexample_witness (q u : ℝ)
     let g_J0_min : ℝ := 0 - eta1
     let r_neg : ℝ := u / (1 - q + q * u)
     let raw_expect : ℝ :=
-      (1 / 2 : ℝ) * ((1 / 4 : ℝ) * (0 - eta0) + (3 / 4 : ℝ) * (1 - eta1)) +
-        (1 / 2 : ℝ) * ((3 / 4 : ℝ) * (0 - eta0) + (1 / 4 : ℝ) * (0 - eta1))
+      (1 / 2 : ℝ) * ((1 / 4 : ℝ) * (1 - eta0) + (3 / 4 : ℝ) * (0 - eta0)) +
+        (1 / 2 : ℝ) * ((3 / 4 : ℝ) * (1 - eta1) + (1 / 4 : ℝ) * (0 - eta1))
     (raw_expect = 0) ∧
       (r_neg ≤ 1 / 64) ∧
       ((1 / 9 : ℝ) ≤ (1 / 2 : ℝ) * (1 * g_J1_min) + (1 / 2 : ℝ) * (r_neg * g_J0_min)) := by
@@ -668,7 +668,7 @@ theorem hj9_unselected_calibrated_counterexample_witness (q u : ℝ)
     rw [div_le_iff₀ (by linarith)]
     nlinarith [hu_le, hden]
   refine ⟨by norm_num, hr_le, ?_⟩
-  nlinarith [hr_le]
+  linarith [hr_le]
 
 /-- `HJ1–9`: Combined monotone deletion-ODE bounds, singleton solution `(HJ8)`, and explicit
 `(HJ9)` calibrated-unselected counterexample witness. -/
@@ -941,7 +941,7 @@ theorem et5_reversible_q_kernel_bound {α : Type*} [Fintype α]
 
 /-- `EO1` pulse literal score identity and multi-period remainder grid bound (`EO1–EO4`). -/
 theorem eo1_pulse_score_and_witness (k s : ℝ) (v : ℝ) (in_pulse : Bool)
-    (hs0 : 0 ≤ s) (_hsk : s ≤ k) (hv0 : 0 ≤ v) (hv1 : v ≤ 1) :
+    (hs0 : 0 ≤ s) (_hsk : s ≤ k) (_hv0 : 0 ≤ v) (hv1 : v ≤ 1) :
     let h := if in_pulse then k - s else -s
     let a := if in_pulse then k - s else s
     let G := (1 - v) * h + v * a
@@ -951,7 +951,7 @@ theorem eo1_pulse_score_and_witness (k s : ℝ) (v : ℝ) (in_pulse : Bool)
   cases in_pulse
   · simp only [Bool.false_eq_true, ite_false]
     refine ⟨by ring, ?_⟩
-    have hle : (1 - v) * -s + v * s ≤ s := by nlinarith [hs0, hv0, hv1]
+    have hle : (1 - v) * -s + v * s ≤ s := by nlinarith [hs0, hv1]
     exact le_trans hle (le_max_left s (k - s))
   · simp only [ite_true]
     have hrew : (1 - v) * (k - s) + v * (k - s) = k - s := by ring

@@ -199,8 +199,9 @@ theorem n1_n5_two_way_transfer_identity (p : DualBankParams)
   have hcb_pos : 0 < c_b p := c_b_pos p
   have hcb_lo : (0.87522 : ℝ) < c_b p := by unfold c_b; linarith only [hb_hi]
   have ht_lo : (0.12568 : ℝ) < theta p := by
-    unfold theta c_b
+    unfold theta
     rw [lt_div_iff₀ hcb_pos]
+    unfold c_b
     linarith only [ha_lo, hb_lo, hb_hi]
   set p1 := theta p * (1 - p.b) / p.a
   have hp1_lo : (0.6834 : ℝ) < p1 := by
@@ -508,7 +509,7 @@ theorem q1_thinning_delay_clock_bound (N : ℕ) (hN : 1 ≤ N) (J0 : ℝ) (_hJ0 
         intro k _
         by_cases hk : (h : ℕ) ≤ N + k
         · have hnot : ¬(k + N < (h : ℕ)) := by omega
-          simp [hk, hnot]
+          simp only [hk, ite_true, hnot, ite_false]
           have hcast_eq : (((k + N - (h : ℕ) : ℕ) : ℝ) + 1) = (N : ℝ) + k - (h : ℝ) + 1 := by
             have h_r : (h : ℝ) ≤ (N : ℝ) + k := by exact_mod_cast hk
             have h_le_n : (h : ℕ) ≤ k + N := by omega
@@ -531,7 +532,7 @@ theorem q1_thinning_delay_clock_bound (N : ℕ) (hN : 1 ≤ N) (J0 : ℝ) (_hJ0 
           · rw [heq]
           · exact (Real.log_lt_log (div_pos hnum_pos hden_pos) hlt).le
         · have hlt : k + N < (h : ℕ) := by omega
-          simp [hk, hlt]
+          simp only [hk, ite_false, hlt, ite_true]
       have h_split : ∑ k ∈ Finset.range (N + 1),
             (if k + N < (h : ℕ) then (0 : ℝ)
              else Real.log ((4 * (N : ℝ)) / (((k + N - (h : ℕ) : ℕ) : ℝ) + 1))) ≤
@@ -550,9 +551,9 @@ theorem q1_thinning_delay_clock_bound (N : ℕ) (hN : 1 ≤ N) (J0 : ℝ) (_hJ0 
             refine Finset.sum_congr rfl (fun k _ => ?_)
             by_cases hk : k + N < (h : ℕ)
             · have hnot : ¬((h : ℕ) ≤ k + N) := by omega
-              simp [hk, hnot]
+              simp only [hk, ite_true, hnot, ite_false]
             · have hle : (h : ℕ) ≤ k + N := by omega
-              simp [hk, hle]
+              simp only [hk, ite_false, hle, ite_true]
           rw [h_filter]
           refine Finset.sum_bij (fun k _ => k + N - (h : ℕ)) ?_ ?_ ?_ ?_
           · intro k hk
@@ -597,7 +598,9 @@ theorem q1_thinning_delay_clock_bound (N : ℕ) (hN : 1 ≤ N) (J0 : ℝ) (_hJ0 
             else 0) := by
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl (fun h _ => Finset.sum_congr rfl (fun k _ => ?_))
-          by_cases hk : (h : ℕ) ≤ N + (k : ℕ) <;> simp [hk]
+          by_cases hk : (h : ℕ) ≤ N + (k : ℕ)
+          · simp only [hk, ite_true]
+          · simp only [hk, ite_false]
       _ = ∑ h : Fin (2 * N + 1), M_h h * ∑ k : Fin (N + 1),
             (if (h : ℕ) ≤ N + (k : ℕ) then
               Real.log ((4 * (N : ℝ) - (h : ℝ) + 1) / ((N : ℝ) + (k : ℕ) - (h : ℝ) + 1))
@@ -711,12 +714,12 @@ theorem q3_two_reference_calibration (x m_z l0 l1 q_post eta_z s : ℝ)
     have hq_nn : 0 ≤ (q_post - eta_z) ^ 2 := sq_nonneg _
     have hmul := mul_le_mul_of_nonneg_right h_gap_sq hq_nn
     linarith only [hmul, h_l_diff_sq]
-  have h_id_lhs : 64 * ((s / 8) ^ 2 * (q_post - eta_z) ^ 2) = s * (s * (q_post - eta_z) ^ 2) := by
+  have h_id_lhs : 64 * ((s / 8) ^ 2 * (q_post - eta_z) ^ 2) = s * ((q_post - eta_z) ^ 2 * s) := by
     ring
   have h_id_rhs : 64 * (12 * s * (binKL x m_z + binKL x l_bar)) =
       s * (768 * (binKL x m_z + binKL x l_bar)) := by
     ring
-  have h_64' : s * (s * (q_post - eta_z) ^ 2) ≤ s * (768 * (binKL x m_z + binKL x l_bar)) := by
+  have h_64' : s * ((q_post - eta_z) ^ 2 * s) ≤ s * (768 * (binKL x m_z + binKL x l_bar)) := by
     linarith only [h_64, h_id_lhs, h_id_rhs]
   exact le_of_mul_le_mul_left h_64' hs_pos
 
@@ -1127,7 +1130,7 @@ theorem af1_full_band_block_upper_bound (p : DualBankParams)
 /-! ## Section 7: Labeled Query Trees & Semi-Log Threshold (`T1`-`T11`, `C1`-`C5`) -/
 
 /-- Observation stream induced along an adaptive query tree by an oracle `o : Idx → Obs`. -/
-def oracleStream {Idx Obs Out : Type*} [Nonempty Obs] :
+noncomputable def oracleStream {Idx Obs Out : Type*} [Nonempty Obs] :
     AdaptiveQueryTree Idx Obs Out → (Idx → Obs) → (ℕ → Obs)
   | .leaf _, _ => fun _ => Classical.arbitrary Obs
   | .branch idx next, o => fun n =>
@@ -1137,7 +1140,7 @@ def oracleStream {Idx Obs Out : Type*} [Nonempty Obs] :
 
 /-- Exact list of coordinates queried by an adaptive query tree along `o : Idx → Obs`,
 defined via `Basic.AdaptiveQueryTree.traceCoords`. -/
-def visitedCoords {Idx Obs Out : Type*} [Nonempty Obs]
+noncomputable def visitedCoords {Idx Obs Out : Type*} [Nonempty Obs]
     (t : AdaptiveQueryTree Idx Obs Out) (o : Idx → Obs) : List Idx :=
   t.traceCoords (oracleStream t o)
 
@@ -1198,7 +1201,8 @@ lemma sum_visited_indicator_le_length {n : ℕ} :
           (if e ∈ visitedCoords (next (x idx)) x then (1 : ℝ) else 0) := by
       intro e
       by_cases he1 : e = idx
-      · simp [he1]
+      · simp only [he1, true_or, ite_true, le_add_iff_nonneg_right]
+        split_ifs <;> norm_num
       · by_cases he2 : e ∈ visitedCoords (next (x idx)) x <;> simp [he1, he2]
     have hsum_le := Finset.sum_le_sum (fun e _ => hterm e)
     rw [Finset.sum_add_distrib] at hsum_le
@@ -1287,7 +1291,10 @@ theorem t1_t11_labeled_tree_sparse_sampling {n m : ℕ} {Label : Type*}
       unfold sparseEdgeLoad sparsePotential
       have hpart := Finset.sum_filter_add_sum_filter_not S (fun i => e ∈ visitedCoords (trees i) x)
         (fun i => h_score i (B i) ((trees i).eval x))
-      linarith only [hpart]
+      have hpart_mul := congrArg (fun s => (mu / rho) * s) hpart
+      dsimp only at hpart_mul
+      rw [mul_add] at hpart_mul
+      linarith only [hpart_mul]
     have hdiff_y : -sparseEdgeLoad S trees B h_score mu rho e (bitFlip x e) +
         sparsePotential S trees B h_score mu rho (bitFlip x e) =
         (mu / rho) * ∑ i ∈ S with e ∉ visitedCoords (trees i) (bitFlip x e),
@@ -1296,7 +1303,10 @@ theorem t1_t11_labeled_tree_sparse_sampling {n m : ℕ} {Label : Type*}
       have hpart := Finset.sum_filter_add_sum_filter_not S
         (fun i => e ∈ visitedCoords (trees i) (bitFlip x e))
         (fun i => h_score i (B i) ((trees i).eval (bitFlip x e)))
-      linarith only [hpart]
+      have hpart_mul := congrArg (fun s => (mu / rho) * s) hpart
+      dsimp only at hpart_mul
+      rw [mul_add] at hpart_mul
+      linarith only [hpart_mul]
     rw [hdiff_x, hdiff_y]
     congr 1
     have heq_filt : S.filter (fun i => e ∉ visitedCoords (trees i) x) =
@@ -1312,7 +1322,7 @@ theorem t1_t11_labeled_tree_sparse_sampling {n m : ℕ} {Label : Type*}
       · intro hnot
         have hinv := (adaptive_tree_flip_invariant (trees i) (bitFlip x e) e hnot).2
         rw [bitFlip_involutive x e] at hinv
-        rw [← hinv]
+        rw [hinv]
         exact hnot
     rw [heq_filt]
     refine Finset.sum_congr rfl (fun i hi => ?_)
@@ -1507,67 +1517,104 @@ theorem r3_unconditional_noncritical_sandwich (p : DualBankParams) (gamma : ℝ)
       refine max_le (div_nonneg hH0_pos.le hL_pos.le) ?_
       have hsub := Real.log_le_sub_one_of_pos (div_pos hH0_pos hL_pos)
       linarith only [hsub]
-    have h_term1 : H0 ≤ eps⁻¹ * Real.log eps⁻¹ := by
-      have hln2_ge : (1 : ℝ) ≤ Real.log eps⁻¹ := by
-        rw [← heps_inv]
-        have h4 : (4 : ℝ) ≤ 1 / eps := by rw [le_div_iff₀ heps_pos]; linarith only [heps_lt_one]
-        have hln4 : 1 < Real.log 4 := by
-          have h4eq : Real.log 4 = 2 * Real.log 2 := by
-            have h2sq : (4 : ℝ) = 2 ^ 2 := by norm_num
-            rw [h2sq, Real.log_pow]; ring
-          linarith only [h4eq, ln2_bounds.1]
-        have hln_le : Real.log 4 ≤ Real.log (1 / eps) := by
-          rcases eq_or_lt_of_le h4 with heq | hlt
-          · rw [← heq]
-          · exact (Real.log_lt_log (by norm_num) hlt).le
-        linarith only [hln4, hln_le]
-      have h_inv_le : eps⁻¹ ≤ eps⁻¹ * Real.log eps⁻¹ := by
-        calc
-          eps⁻¹ = eps⁻¹ * 1 := (mul_one _).symm
-          _ ≤ eps⁻¹ * Real.log eps⁻¹ :=
-            mul_le_mul_of_nonneg_left hln2_ge (inv_nonneg.mpr heps_pos.le)
-      exact le_trans hH0_le_inv h_inv_le
-    have h_term2 : H0 * (H0 / L) ≤ (1 / (2 * L_min)) * (eps⁻¹ * Real.log eps⁻¹) := by
+    have h_sum_bound : H0 * (1 + posLog (H0 / L)) ≤
+        (1 / (2 * L_min) + 1) * (eps⁻¹ * Real.log eps⁻¹) := by
       have hH0_sq : H0 * H0 = eps⁻¹ := by
         dsimp [H0]
         rw [div_mul_div_comm, one_mul, Real.mul_self_sqrt heps_pos.le, one_div]
-      have hln4_ge : (1 / 2 : ℝ) ≤ Real.log eps⁻¹ / 2 := by
-        rw [← heps_inv]
-        have h4 : (4 : ℝ) ≤ 1 / eps := by rw [le_div_iff₀ heps_pos]; linarith only [heps_lt_one]
-        have hln4 : 1 < Real.log 4 := by
-          have h4eq : Real.log 4 = 2 * Real.log 2 := by
-            have h2sq : (4 : ℝ) = 2 ^ 2 := by norm_num
-            rw [h2sq, Real.log_pow]; ring
-          linarith only [h4eq, ln2_bounds.1]
-        have hln_le : Real.log 4 ≤ Real.log (1 / eps) := by
-          rcases eq_or_lt_of_le h4 with heq | hlt
-          · rw [← heq]
-          · exact (Real.log_lt_log (by norm_num) hlt).le
-        linarith only [hln4, hln_le]
+      have h_pos_mul : H0 * posLog (H0 / L) ≤ H0 * (H0 / L) :=
+        mul_le_mul_of_nonneg_left hposlog_le hH0_pos.le
+      have h_add : H0 * (1 + posLog (H0 / L)) = H0 + H0 * posLog (H0 / L) := by ring
       have hL_inv : 1 / L ≤ 1 / L_min := by
         rw [div_le_div_iff₀ hL_pos hL_min_pos]
         linarith only [hL_ge]
-      calc
-        H0 * (H0 / L) = (H0 * H0) * (1 / L) := by ring
-        _ = eps⁻¹ * (1 / L) := by rw [hH0_sq]
-        _ ≤ eps⁻¹ * (1 / L_min) := mul_le_mul_of_nonneg_left hL_inv (inv_nonneg.mpr heps_pos.le)
-        _ = (1 / (2 * L_min)) * (eps⁻¹ * 2) := by ring
-        _ ≤ (1 / (2 * L_min)) * (eps⁻¹ * (2 * (Real.log eps⁻¹ / 2))) := by
-            have h2_le : 2 ≤ 2 * (Real.log eps⁻¹ / 2) := by linarith only [hln4_ge]
-            exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h2_le
-              (inv_nonneg.mpr heps_pos.le)) (by positivity)
-        _ = (1 / (2 * L_min)) * (eps⁻¹ * Real.log eps⁻¹) := by ring
-    have h_pos_mul : H0 * posLog (H0 / L) ≤ H0 * (H0 / L) :=
-      mul_le_mul_of_nonneg_left hposlog_le hH0_pos.le
-    have h_add : H0 * (1 + posLog (H0 / L)) = H0 + H0 * posLog (H0 / L) := by ring
-    have h_rhs : (1 / (2 * L_min) + 1) * (eps⁻¹ * Real.log eps⁻¹) =
-        eps⁻¹ * Real.log eps⁻¹ + (1 / (2 * L_min)) * (eps⁻¹ * Real.log eps⁻¹) := by ring
-    linarith only [h_add, h_rhs, h_term1, h_pos_mul, h_term2]
+      have h_quad_inv : H0 * (H0 / L) ≤ eps⁻¹ * (1 / L_min) := by
+        calc
+          H0 * (H0 / L) = (H0 * H0) * (1 / L) := by ring
+          _ = eps⁻¹ * (1 / L) := by rw [hH0_sq]
+          _ ≤ eps⁻¹ * (1 / L_min) := mul_le_mul_of_nonneg_left hL_inv (inv_nonneg.mpr heps_pos.le)
+      have hln4_ge : Real.log 4 ≤ Real.log eps⁻¹ := by
+        rw [← heps_inv]
+        have h4 : (4 : ℝ) ≤ 1 / eps := by rw [le_div_iff₀ heps_pos]; linarith only [heps_lt_one]
+        rcases eq_or_lt_of_le h4 with heq | hlt
+        · rw [← heq]
+        · exact (Real.log_lt_log (by norm_num) hlt).le
+      have hln4_num : (1.38 : ℝ) ≤ Real.log 4 := by
+        have h4eq : Real.log 4 = 2 * Real.log 2 := by
+          have h2sq : (4 : ℝ) = 2 ^ 2 := by norm_num
+          rw [h2sq, Real.log_pow]; ring
+        linarith only [h4eq, ln2_bounds.1]
+      rcases le_or_gt (2 : ℝ) (Real.log eps⁻¹) with hlog2 | hlog2_lt
+      · have h_term1 : H0 ≤ eps⁻¹ * Real.log eps⁻¹ := by
+          have h_inv_le : eps⁻¹ ≤ eps⁻¹ * Real.log eps⁻¹ := by
+            calc
+              eps⁻¹ = eps⁻¹ * 1 := (mul_one _).symm
+              _ ≤ eps⁻¹ * Real.log eps⁻¹ :=
+                mul_le_mul_of_nonneg_left (by linarith only [hlog2]) (inv_nonneg.mpr heps_pos.le)
+          exact le_trans hH0_le_inv h_inv_le
+        have h_term2 : H0 * (H0 / L) ≤ (1 / (2 * L_min)) * (eps⁻¹ * Real.log eps⁻¹) := by
+          calc
+            H0 * (H0 / L) ≤ eps⁻¹ * (1 / L_min) := h_quad_inv
+            _ = (1 / (2 * L_min)) * (eps⁻¹ * 2) := by ring
+            _ ≤ (1 / (2 * L_min)) * (eps⁻¹ * Real.log eps⁻¹) :=
+                mul_le_mul_of_nonneg_left
+                  (mul_le_mul_of_nonneg_left hlog2 (inv_nonneg.mpr heps_pos.le)) (by positivity)
+        have h_rhs : (1 / (2 * L_min) + 1) * (eps⁻¹ * Real.log eps⁻¹) =
+            eps⁻¹ * Real.log eps⁻¹ + (1 / (2 * L_min)) * (eps⁻¹ * Real.log eps⁻¹) := by ring
+        linarith only [h_add, h_rhs, h_term1, h_pos_mul, h_term2]
+      · have hL_min_gt3 : (3 : ℝ) < L_min := by
+          have hds_hi : deltaStar p < (0.04089 : ℝ) := (deltaStar_enclosure p).2
+          have h_pow : (32 : ℝ) < Real.exp 1 / deltaStar p := by
+            rw [lt_div_iff₀ hds_pos]
+            nlinarith only [he1_gt, hds_hi]
+          have h_log32 : (3 : ℝ) < Real.log 32 := by
+            have h32 : (32 : ℝ) = 2 ^ 5 := by norm_num
+            rw [h32, Real.log_pow]
+            linarith only [ln2_bounds.1]
+          have h_lt : Real.log 32 < L_min := by
+            dsimp [L_min]
+            exact Real.log_lt_log (by norm_num) h_pow
+          linarith only [h_log32, h_lt]
+        have h_se_half : Real.sqrt eps ≤ 1 / 2 := by
+          rw [Real.sqrt_le_left (by norm_num)]
+          linarith only [heps_lt_one]
+        have hH0_half_inv : H0 ≤ (1 / 2 : ℝ) * eps⁻¹ := by
+          have hid_H0 : Real.sqrt eps * eps⁻¹ = H0 := by
+            dsimp [H0]
+            rw [← Real.mul_self_sqrt heps_pos.le, mul_inv, ← mul_assoc,
+              mul_inv_cancel₀ hse_pos.ne', one_mul, one_div]
+          rw [← hid_H0]
+          exact mul_le_mul_of_nonneg_right h_se_half (inv_nonneg.mpr heps_pos.le)
+        have h_quad_third : H0 * (H0 / L) ≤ (1 / 3 : ℝ) * eps⁻¹ := by
+          have hL_inv3 : 1 / L_min ≤ 1 / 3 := by
+            rw [div_le_div_iff₀ hL_min_pos (by norm_num)]
+            linarith only [hL_min_gt3]
+          have h3 : eps⁻¹ * (1 / L_min) ≤ (1 / 3 : ℝ) * eps⁻¹ := by
+            have hmul := mul_le_mul_of_nonneg_left hL_inv3 (inv_nonneg.mpr heps_pos.le)
+            linarith only [hmul]
+          exact le_trans h_quad_inv h3
+        have h_lhs_le : H0 * (1 + posLog (H0 / L)) ≤ (5 / 6 : ℝ) * eps⁻¹ := by
+          linarith only [h_add, h_pos_mul, hH0_half_inv, h_quad_third]
+        have h_rhs_ge : (1.38 : ℝ) * eps⁻¹ ≤
+            (1 / (2 * L_min) + 1) * (eps⁻¹ * Real.log eps⁻¹) := by
+          have hfac1 : (1 : ℝ) ≤ 1 / (2 * L_min) + 1 := by
+            have : 0 ≤ 1 / (2 * L_min) := by positivity
+            linarith only [this]
+          have hfac2 : (1.38 : ℝ) * eps⁻¹ ≤ eps⁻¹ * Real.log eps⁻¹ := by
+            have hmul := mul_le_mul_of_nonneg_left (le_trans hln4_num hln4_ge)
+              (inv_nonneg.mpr heps_pos.le)
+            linarith only [hmul]
+          have h_nn : 0 ≤ eps⁻¹ * Real.log eps⁻¹ :=
+            mul_nonneg (inv_nonneg.mpr heps_pos.le) hlog_pos.le
+          have hmul := mul_le_mul_of_nonneg_right hfac1 h_nn
+          linarith only [hmul, hfac2]
+        have heps_inv_nn : 0 ≤ eps⁻¹ := inv_nonneg.mpr heps_pos.le
+        linarith only [h_lhs_le, h_rhs_ge, heps_inv_nn]
+    exact h_sum_bound
   have h_upper : k ≤ C_AF * ((1 / (2 * L_min) + 1) + deltaStar p) * (eps⁻¹ * Real.log eps⁻¹) := by
     have hC_AF_nn : 0 ≤ C_AF := le_trans hCr (le_max_right _ _)
-    have h_eta_term : (eta / eps) * Real.log (1 / eps) ≤
+    have h_eta_term : (eta / eps) * Real.log eps⁻¹ ≤
         deltaStar p * (eps⁻¹ * Real.log eps⁻¹) := by
-      rw [heps_inv]
       have hid : eta / eps * Real.log eps⁻¹ = eta * (eps⁻¹ * Real.log eps⁻¹) := by ring
       rw [hid]
       exact mul_le_mul_of_nonneg_right heta_le (mul_nonneg (inv_nonneg.mpr heps_pos.le) hlog_pos.le)
@@ -1577,7 +1624,11 @@ theorem r3_unconditional_noncritical_sandwich (p : DualBankParams) (gamma : ℝ)
           (1 + posLog ((1 / Real.sqrt eps) / Real.log (Real.exp 1 / eta))) +
         eta / eps * Real.log eps⁻¹ ≤
         ((1 / (2 * L_min) + 1) + deltaStar p) * (eps⁻¹ * Real.log eps⁻¹) := by
-      linarith only [hH0_log_le, h_eta_term]
+      have h_dist : ((1 / (2 * L_min) + 1) + deltaStar p) * (eps⁻¹ * Real.log eps⁻¹) =
+          (1 / (2 * L_min) + 1) * (eps⁻¹ * Real.log eps⁻¹) +
+            deltaStar p * (eps⁻¹ * Real.log eps⁻¹) := by
+        ring
+      linarith only [hH0_log_le, h_eta_term, h_dist]
     have hmul := mul_le_mul_of_nonneg_left h_combine hC_AF_nn
     have hassoc : C_AF * (((1 / (2 * L_min) + 1) + deltaStar p) * (eps⁻¹ * Real.log eps⁻¹)) =
         C_AF * ((1 / (2 * L_min) + 1) + deltaStar p) * (eps⁻¹ * Real.log eps⁻¹) := by ring

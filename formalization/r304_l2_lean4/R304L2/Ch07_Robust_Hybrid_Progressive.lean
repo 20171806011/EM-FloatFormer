@@ -146,9 +146,12 @@ lemma log_x0_miss_gt :
   have hlog_x0_pos : 0 < Real.log x0 := lt_trans hlog_pos hlog_x0_lo
   have hnum2 : (1 : ℝ) < (0.795906 : ℝ) * (2 * ((693147180 : ℝ) / 1000000000) + u0) := by
     dsimp [u0]; norm_num
-  refine ⟨by linarith [hnum1, hlog_x0_lo], ?_⟩
+  have h2x0 : x0 - 1 < 2 * Real.log x0 :=
+    lt_trans hnum1 (mul_lt_mul_of_pos_left hlog_x0_lo (by norm_num : (0 : ℝ) < 2))
+  refine ⟨h2x0, ?_⟩
   rw [div_lt_iff₀ hlog_x0_pos]
-  nlinarith
+  have hmul2 := mul_lt_mul_of_pos_left hlog_x0_lo (by norm_num : (0 : ℝ) < 0.795906)
+  linarith only [hnum2, hmul2]
 
 lemma log_x1_miss_lt :
     2 * Real.log ((35128625 : ℝ) / 10000000) < ((35128625 : ℝ) / 10000000) - 1 ∧
@@ -178,9 +181,12 @@ lemma log_x1_miss_lt :
   have hlog_x1_pos : 0 < Real.log x1 := Real.log_pos (by dsimp [x1]; norm_num)
   have hnum2 : (0.795905 : ℝ) * (2 * ((693147181 : ℝ) / 1000000000) + u1) < 1 := by
     dsimp [u1]; norm_num
-  refine ⟨by linarith [hnum1, hlog_x1_hi], ?_⟩
+  have h2x1 : 2 * Real.log x1 < x1 - 1 :=
+    lt_trans (mul_lt_mul_of_pos_left hlog_x1_hi (by norm_num : (0 : ℝ) < 2)) hnum1
+  refine ⟨h2x1, ?_⟩
   rw [lt_div_iff₀ hlog_x1_pos]
-  nlinarith
+  have hmul2 := mul_lt_mul_of_pos_left hlog_x1_hi (by norm_num : (0 : ℝ) < 0.795905)
+  linarith only [hnum2, hmul2]
 
 lemma miss_eq_strict_mono {u v : ℝ} (hu : 2 ≤ u) (huv : u < v) :
     (u - 1) - 2 * Real.log u < (v - 1) - 2 * Real.log v := by
@@ -314,8 +320,10 @@ theorem hy2_tail_and_miss_sharp_bounds (gamma p r xm : ℝ)
     have hmul := mul_le_mul_of_nonneg_left hkl_lb hkI_pos.le
     have hsimp : kI gamma * (p * (gamma * Real.log gamma - gamma + 1)) =
         gamma * p * Real.log gamma := by
-      unfold kI
-      field_simp [hden_pos.ne']
+      have hk_mul : kI gamma * (gamma * Real.log gamma - gamma + 1) = gamma * Real.log gamma := by
+        unfold kI
+        exact div_mul_cancel₀ _ hden_pos.ne'
+      rw [← mul_assoc, mul_comm (kI gamma) p, mul_assoc, hk_mul]
       ring
     linarith
   have hxm_pos : 0 < xm := by linarith
@@ -447,34 +455,46 @@ theorem rb2_rb5_rare_reversal_and_backward_heat
   set l_theta : ℝ := (1 - theta) * l0 + theta * l1
   have hdiff : l_theta - m = (theta - eta) * (l1 - l0) := by
     dsimp [l_theta]
-    linarith [hl_eq]
+    linarith only [hl_eq]
   have hsq1 : (theta - eta) ^ 2 * (c_sep * tau) ^ 2 ≤ (l_theta - m) ^ 2 := by
     have hct_nn : 0 ≤ c_sep * tau := mul_nonneg hcsep.le htau.le
     have hsq_sep : (c_sep * tau) ^ 2 ≤ (l1 - l0) ^ 2 := by
-      have habs : (c_sep * tau) ^ 2 ≤ |l1 - l0| ^ 2 := by nlinarith
+      have habs : (c_sep * tau) ^ 2 ≤ |l1 - l0| ^ 2 := by
+        exact mul_le_mul hl_sep hl_sep hct_nn (abs_nonneg _)
       rwa [sq_abs] at habs
     have h1 : (theta - eta) ^ 2 * (c_sep * tau) ^ 2 ≤ (theta - eta) ^ 2 * (l1 - l0) ^ 2 :=
       mul_le_mul_of_nonneg_left hsq_sep (sq_nonneg _)
     have h2 : (l_theta - m) ^ 2 = (theta - eta) ^ 2 * (l1 - l0) ^ 2 := by
       rw [hdiff]; ring
-    linarith
+    linarith only [h1, h2]
   have hsq_rt : (l_theta - m) ^ 2 =
       (Real.sqrt l_theta - Real.sqrt m) ^ 2 * (Real.sqrt l_theta + Real.sqrt m) ^ 2 := by
     have hs1 : Real.sqrt l_theta ^ 2 = l_theta := Real.sq_sqrt hl_theta_0
     have hs2 : Real.sqrt m ^ 2 = m := Real.sq_sqrt hm_0
-    nlinarith [hs1, hs2]
+    set s1 := Real.sqrt l_theta
+    set s2 := Real.sqrt m
+    have hring : (l_theta - m) ^ 2 - (s1 - s2) ^ 2 * (s1 + s2) ^ 2 =
+        (l_theta - s1 ^ 2 + (s2 ^ 2 - m)) * (l_theta - m + (s1 ^ 2 - s2 ^ 2)) := by ring
+    rw [hs1, hs2] at hring
+    linarith only [hring]
   have hsum_rt_sq : (Real.sqrt l_theta + Real.sqrt m) ^ 2 ≤ 4 * C_max * tau := by
     have hs1 : Real.sqrt l_theta ^ 2 ≤ C_max * tau := by
       rw [Real.sq_sqrt hl_theta_0]; exact hl_theta_cap
     have hs2 : Real.sqrt m ^ 2 ≤ C_max * tau := by
       rw [Real.sq_sqrt hm_0]; exact hm_cap
-    have h2ab : 2 * Real.sqrt l_theta * Real.sqrt m ≤
-        Real.sqrt l_theta ^ 2 + Real.sqrt m ^ 2 := by
-      nlinarith [sq_nonneg (Real.sqrt l_theta - Real.sqrt m)]
-    nlinarith
+    have h2ab : 0 ≤ (Real.sqrt l_theta - Real.sqrt m) ^ 2 := sq_nonneg _
+    have hring : (Real.sqrt l_theta + Real.sqrt m) ^ 2 =
+        2 * Real.sqrt l_theta ^ 2 + 2 * Real.sqrt m ^ 2 -
+          (Real.sqrt l_theta - Real.sqrt m) ^ 2 := by ring
+    linarith only [hs1, hs2, h2ab, hring]
   have htri : (Real.sqrt l_theta - Real.sqrt m) ^ 2 ≤
       2 * (Real.sqrt l_theta - Real.sqrt a) ^ 2 + 2 * (Real.sqrt a - Real.sqrt m) ^ 2 := by
-    nlinarith [sq_nonneg ((Real.sqrt l_theta - Real.sqrt a) - (Real.sqrt a - Real.sqrt m))]
+    have hsq : 0 ≤ ((Real.sqrt l_theta - Real.sqrt a) - (Real.sqrt a - Real.sqrt m)) ^ 2 :=
+      sq_nonneg _
+    have hring : 2 * (Real.sqrt l_theta - Real.sqrt a) ^ 2 + 2 * (Real.sqrt a - Real.sqrt m) ^ 2 -
+        (Real.sqrt l_theta - Real.sqrt m) ^ 2 =
+        ((Real.sqrt l_theta - Real.sqrt a) - (Real.sqrt a - Real.sqrt m)) ^ 2 := by ring
+    linarith only [hsq, hring]
   have hden_pos : 0 < c_sep ^ 2 * tau := mul_pos (sq_pos_of_pos hcsep) htau
   have hrb2 : (theta - eta) ^ 2 ≤
       (4 * C_max / (c_sep ^ 2 * tau)) *
@@ -491,7 +511,7 @@ theorem rb2_rb5_rare_reversal_and_backward_heat
             (4 * C_max * tau) :=
         mul_le_mul_of_nonneg_right htri (mul_nonneg (mul_nonneg (by norm_num) hCmax.le) htau.le)
       have hsq_eq : (c_sep * tau) ^ 2 = c_sep ^ 2 * tau ^ 2 := by ring
-      linarith [hsq1, hsq_rt, hprod1, hprod2, hsq_eq]
+      linarith only [hsq1, hsq_rt, hprod1, hprod2, hsq_eq]
     have hid_rhs :
         (4 * C_max / (c_sep ^ 2 * tau)) *
           (2 * (Real.sqrt l_theta - Real.sqrt a) ^ 2 + 2 * (Real.sqrt a - Real.sqrt m) ^ 2) =
@@ -501,7 +521,17 @@ theorem rb2_rb5_rare_reversal_and_backward_heat
     rw [hid_rhs, le_div_iff₀ hden_pos]
     have hcancel : (theta - eta) ^ 2 * (c_sep ^ 2 * tau) * tau =
         (theta - eta) ^ 2 * (c_sep ^ 2 * tau ^ 2) := by ring
-    nlinarith [htau, hstep1, hcancel]
+    have hmul_tau : (theta - eta) ^ 2 * (c_sep ^ 2 * tau) * tau ≤
+        (4 * C_max *
+          (2 * (Real.sqrt l_theta - Real.sqrt a) ^ 2 + 2 * (Real.sqrt a - Real.sqrt m) ^ 2)) *
+          tau := by
+      have hid4 : (4 * C_max * tau) *
+          (2 * (Real.sqrt l_theta - Real.sqrt a) ^ 2 + 2 * (Real.sqrt a - Real.sqrt m) ^ 2) =
+          (4 * C_max *
+          (2 * (Real.sqrt l_theta - Real.sqrt a) ^ 2 + 2 * (Real.sqrt a - Real.sqrt m) ^ 2)) *
+          tau := by ring
+      linarith only [hstep1, hcancel, hid4]
+    exact le_of_mul_le_mul_right hmul_tau htau
   refine ⟨hrb2, ?_⟩
   intro ι S q f b C K delta hq hq_sum hZ_pos hdelta _hC hdC hvar
   set Z : ℝ := ∑ i ∈ S, q i * Real.exp (delta * f i)
@@ -548,7 +578,11 @@ theorem rb2_rb5_rare_reversal_and_backward_heat
       delta * (b + C * (K + finiteKL S qTilt q)) :=
     mul_le_mul_of_nonneg_left hvar_qT hdelta.le
   rw [← hsum_mul] at hdelta_var
-  nlinarith [hkl_nn, hdC, hid, hdelta_var]
+  have hmul_kl : delta * C * finiteKL S qTilt q ≤ 1 * finiteKL S qTilt q :=
+    mul_le_mul_of_nonneg_right hdC hkl_nn
+  have hexp_d : delta * (b + C * (K + finiteKL S qTilt q)) =
+      delta * (b + C * K) + delta * C * finiteKL S qTilt q := by ring
+  linarith only [hdelta_var, hexp_d, hmul_kl, hid]
 
 /-! ## Section 3: `(HY5)–(HY6)` Characteristic Line Integral & `1/3` Backward Transfer Limit -/
 

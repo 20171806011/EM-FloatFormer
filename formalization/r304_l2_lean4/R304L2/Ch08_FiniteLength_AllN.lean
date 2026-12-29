@@ -122,15 +122,18 @@ theorem fp2a_posterior_gap_and_hellinger_bound (p : DualBankParams) (r : ℝ)
     have hcb_eq : c_b p = 1 - 2 * p.b := rfl
     linarith only [h1, hcb_eq]
   have hq_pos : 0 < p.b + c_b p * r := lt_of_lt_of_le hb_pos hq_gt
-  have h1q_pos : 0 < 1 - (p.b + c_b p * r) := by linarith only [hq_lt, hb_half]
+  have h1q_pos : 0 < 1 - (p.b + c_b p * r) := by linarith only [hq_lt, hb_pos]
   have hq1q_pos : 0 < (p.b + c_b p * r) * (1 - (p.b + c_b p * r)) := mul_pos hq_pos h1q_pos
   have hdiff_eq : eta1 p.b r - eta0 p.b r =
       c_b p * r * (1 - r) / ((p.b + c_b p * r) * (1 - (p.b + c_b p * r))) := by
-    have hq_ne : p.b + (1 - 2 * p.b) * r ≠ 0 := by
-      unfold c_b at hq_pos; exact hq_pos.ne'
-    have h1q_ne : 1 - (p.b + (1 - 2 * p.b) * r) ≠ 0 := by
-      unfold c_b at h1q_pos; exact h1q_pos.ne'
-    unfold eta1 eta0 c_b
+    set q : ℝ := p.b + (1 - 2 * p.b) * r
+    have hq_eq : p.b + c_b p * r = q := rfl
+    have hq_ne : q ≠ 0 := by unfold c_b at hq_pos; exact hq_pos.ne'
+    have h1q_ne : 1 - q ≠ 0 := by unfold c_b at h1q_pos; exact h1q_pos.ne'
+    have he0 : eta0 p.b r = p.b * r / (1 - q) := rfl
+    have he1 : eta1 p.b r = (1 - p.b) * r / q := rfl
+    have hcb_eq : c_b p = 1 - 2 * p.b := rfl
+    rw [he1, he0, hq_eq, hcb_eq]
     field_simp [hq_ne, h1q_ne]
     ring
   have hq1q_cap : (p.b + c_b p * r) * (1 - (p.b + c_b p * r)) ≤ 1 / 4 := by
@@ -182,8 +185,9 @@ theorem fp2a_posterior_gap_and_hellinger_bound (p : DualBankParams) (r : ℝ)
     unfold eta0
     rw [div_le_iff₀ h1q_pos_un]
     have hbr_le : p.b * r ≤ (1 / 2) * r := mul_le_mul_of_nonneg_right hb_half.le hr0
-    have hr1q : (1 / 2) * r ≤ r * (1 - (p.b + (1 - 2 * p.b) * r)) :=
-      mul_le_mul_of_nonneg_left h1q_ge_half hr0
+    have hr1q : (1 / 2) * r ≤ r * (1 - (p.b + (1 - 2 * p.b) * r)) := by
+      have h := mul_le_mul_of_nonneg_left h1q_ge_half hr0
+      linarith only [h]
     linarith only [hbr_le, hr1q]
   have heta1_le : eta1 p.b r ≤ 16 * r := by
     unfold eta1
@@ -192,8 +196,8 @@ theorem fp2a_posterior_gap_and_hellinger_bound (p : DualBankParams) (r : ℝ)
     have h1 : (1 - p.b) * r ≤ 16 * p.b * r := mul_le_mul_of_nonneg_right h1b_lt hr0
     have hcr_nn : 0 ≤ (1 - 2 * p.b) * r := mul_nonneg (by linarith only [hb_half]) hr0
     have h2 : 16 * p.b * r ≤ 16 * r * (p.b + (1 - 2 * p.b) * r) := by
-      have hmul := mul_le_mul_of_nonneg_left hcr_nn (by norm_num : (0 : ℝ) ≤ 16 * r)
-      nlinarith only [hmul, hr0]
+      have hmul := mul_le_mul_of_nonneg_left hcr_nn (by linarith only [hr0] : (0 : ℝ) ≤ 16 * r)
+      linarith only [hmul]
     linarith only [h1, h2]
   have hsum_sq : (Real.sqrt (eta0 p.b r) + Real.sqrt (eta1 p.b r)) ^ 2 ≤ 25 * r := by
     have hs0 : Real.sqrt (eta0 p.b r) ^ 2 ≤ r := by
@@ -203,8 +207,8 @@ theorem fp2a_posterior_gap_and_hellinger_bound (p : DualBankParams) (r : ℝ)
     set s0 := Real.sqrt (eta0 p.b r)
     set s1 := Real.sqrt (eta1 p.b r)
     have hsq_cross : 0 ≤ (2 * s0 - (1 / 2 : ℝ) * s1) ^ 2 := sq_nonneg _
-    have hring : (s0 + s1) ^ 2 = (5 / 4 : ℝ) * (4 * s0 ^ 2 + (1 / 4 : ℝ) * s1 ^ 2) -
-        (2 * s0 - (1 / 2 : ℝ) * s1) ^ 2 := by ring
+    have hring : (s0 + s1) ^ 2 =
+        5 * s0 ^ 2 + (5 / 4 : ℝ) * s1 ^ 2 - (2 * s0 - (1 / 2 : ℝ) * s1) ^ 2 := by ring
     linarith only [hs0, hs1, hsq_cross, hring]
   have hmin_r : min r (1 - r) = r := min_eq_left (by linarith only [hr_half_le])
   rw [hmin_r] at hgap_lb
@@ -396,8 +400,15 @@ theorem stirling_difference_bounds (l : ℕ) (hl : 0 < l) :
     dsimp [u]
     field_simp [h2l1_ne]
   have hstirl_eq : 1 / (12 * (l : ℝ) * ((l : ℝ) + 1)) = u ^ 2 / (3 * (1 - u ^ 2)) := by
+    have hl1_ne : (l : ℝ) + 1 ≠ 0 := by linarith only [hl_pos]
+    have h1u2_eq : 1 - u ^ 2 =
+        4 * (l : ℝ) * ((l : ℝ) + 1) / (2 * (l : ℝ) + 1) ^ 2 := by
+      dsimp [u]
+      field_simp [h2l1_ne]
+      ring
+    rw [h1u2_eq]
     dsimp [u]
-    field_simp [hl_pos.ne', h2l1_ne]
+    field_simp [hl_pos.ne', hl1_ne, h2l1_ne]
     ring
   have hu_abs : |u| ≤ 1 := by
     rw [abs_of_pos hu_pos]
@@ -440,7 +451,7 @@ theorem stirling_difference_bounds (l : ℕ) (hl : 0 < l) :
   have hstirl_pos : 0 < stirlingDiff l := by
     unfold stirlingDiff
     rw [hratio_eq, hhalf_eq]
-    have hmul := mul_lt_mul_of_pos_left hlog_lb (div_pos zero_lt_one (by linarith only [hu_pos]))
+    have hmul := mul_lt_mul_of_pos_left hlog_lb (by positivity : 0 < 1 / (2 * u))
     have hid : 1 / (2 * u) * (2 * u) = 1 := by field_simp [hu_pos.ne']
     linarith only [hmul, hid]
   have h2u_abs : |-2 * u| ≤ 1 := by
@@ -493,7 +504,7 @@ theorem stirling_difference_bounds (l : ℕ) (hl : 0 < l) :
   have hstirl_ub : stirlingDiff l < 1 / (12 * (l : ℝ) * ((l : ℝ) + 1)) := by
     unfold stirlingDiff
     rw [hratio_eq, hhalf_eq, hstirl_eq]
-    have hmul := mul_lt_mul_of_pos_left hlog_ub (div_pos zero_lt_one (by linarith only [hu_pos]))
+    have hmul := mul_lt_mul_of_pos_left hlog_ub (by positivity : 0 < 1 / (2 * u))
     have hid1 : 1 / (2 * u) * (2 * u + 2 * u ^ 3 / (3 * (1 - u ^ 2))) - 1 =
         u ^ 2 / (3 * (1 - u ^ 2)) := by
       field_simp [hu_pos.ne', h1u2_pos.ne']
@@ -786,7 +797,6 @@ theorem ft_joint_outer_inner_modular_code_upper_bound (p : DualBankParams) (n : 
       rw [max_eq_left (by linarith only [hmul])]
   rw [hmax_split]
   obtain ⟨_, _, _, hft1, hft2⟩ := ft_param_enclosures_and_endpoints_lt_2_7 p
-  dsimp only at hft1 hft2
   apply max_le
   · by_cases hlt : n < 128
     · obtain ⟨c, hcJ, _⟩ := hcert.1 hlt
@@ -897,15 +907,11 @@ theorem fw1a_quadratic_cutoff_identity (y q s e : ℝ)
     unfold binKL binEnt binCrossEnt
     by_cases hy0 : y = 0
     · subst hy0
-      rw [zero_div, Real.log_zero, mul_zero, zero_mul, neg_zero, sub_zero, zero_add, sub_zero,
-        one_mul, one_div, Real.log_inv, Real.log_one]
-      ring
+      simp [Real.log_div one_ne_zero h1q.ne']
     · by_cases hy1 : 1 - y = 0
       · have hy_eq : y = 1 := by linarith only [hy1]
         subst hy_eq
-        rw [sub_self, zero_div, Real.log_zero, mul_zero, zero_mul, add_zero, sub_zero, one_mul,
-          one_div, Real.log_inv, Real.log_one]
-        ring
+        simp [Real.log_div one_ne_zero hq0.ne']
       · rw [Real.log_div hy0 hq0.ne', Real.log_div hy1 h1q.ne']
         ring
   rw [hkl_id, binCrossEnt_affine y q hq0 hq1]
@@ -1069,8 +1075,10 @@ lemma fw_regime1_lt_9 (xi p : ℝ) (hxi16 : 16.44 ≤ xi) (_hxi24 : xi ≤ 24)
       have hcoef : (1 : ℝ) / 7.44 + 1 / (2 * 1.365) ≤ 1 := by norm_num
       have hnonneg : 0 ≤ xi - 16.44 := sub_nonneg.mpr hxi16
       have hmul := mul_le_mul_of_nonneg_left hcoef hnonneg
+      have hdist : (xi - 16.44) / 7.44 + (xi - 16.44) / (2 * 1.365) =
+          (xi - 16.44) * (1 / 7.44 + 1 / (2 * 1.365)) := by ring
       have harg : (xi - 16.44) / 7.44 + (xi - 16.44) / (2 * 1.365) ≤ xi - 16.44 := by
-        linarith only [hmul]
+        linarith only [hmul, hdist]
       rcases eq_or_lt_of_le harg with heq | hlt
       · rw [heq]
       · by_contra hgt
@@ -1181,12 +1189,19 @@ lemma fw_regime3_lt_9 (xi p : ℝ) (hxi100 : 100 ≤ xi) (hp0 : 0 ≤ p) (hpx : 
           conv_lhs => rw [hid, Real.log_pow]
           ring
         have h1 : -Real.log p ≤ 2 * (1 / Real.sqrt p - 1) := by linarith only [hl, hlog_p]
-        have h2 : -p * Real.log p ≤ p * (2 * (1 / Real.sqrt p - 1)) :=
-          mul_le_mul_of_nonneg_left h1 hp0
+        have h2 : -p * Real.log p ≤ p * (2 * (1 / Real.sqrt p - 1)) := by
+          have h := mul_le_mul_of_nonneg_left h1 hp0
+          linarith only [h]
         have hid2 : p * (2 * (1 / Real.sqrt p - 1)) = 2 * Real.sqrt p - 2 * p := by
-          have hs2 : p = Real.sqrt p * Real.sqrt p := (Real.sq_sqrt hp_pos.le).symm.trans (sq _)
-          conv_lhs => rw [hs2]
-          field_simp [hsr_pos.ne']
+          have hsq : Real.sqrt p * Real.sqrt p = p := by
+            rw [← sq, Real.sq_sqrt hp0]
+          calc
+            p * (2 * (1 / Real.sqrt p - 1))
+                = (Real.sqrt p * Real.sqrt p) * (2 * (1 / Real.sqrt p - 1)) := by rw [← hsq]
+            _ = 2 * Real.sqrt p - 2 * (Real.sqrt p * Real.sqrt p) := by
+                field_simp [hsr_pos.ne']
+                ring
+            _ = 2 * Real.sqrt p - 2 * p := by rw [hsq]
         linarith only [h2, hid2, hp0]
       have hsr_le : Real.sqrt p ≤ (0.001 : ℝ) := by
         have hsq : Real.sqrt p ^ 2 ≤ (0.001 : ℝ) ^ 2 := by

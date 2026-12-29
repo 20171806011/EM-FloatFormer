@@ -111,8 +111,8 @@ theorem c31_binomial_bounds_and_antichain (r : ℕ) (a b : ℝ) (hab : b < a) :
   have hab_pos : 0 < 2 * (a - b) := by linarith
   have hfinal : 2 * (a - b) * Real.sqrt (N * Real.sqrt N) ≤
       2 * (a - b) * N * ((2 : ℝ) ^ r)⁻¹ := by
-    have hmul := mul_le_mul_of_nonneg_left hle_base hab_pos.le
-    linarith
+    rw [mul_assoc (2 * (a - b)) N _]
+    exact mul_le_mul_of_nonneg_left hle_base hab_pos.le
   exact ⟨hlo, hhi, hfinal⟩
 
 /-- `C31–C32` antichain intersection & monotone deletion potential obstruction:
@@ -208,20 +208,21 @@ theorem sp_bregman_log_diff_bound (w w_tilde : ℝ)
     (hw0 : 0 < w) (hw1 : w ≤ 1) (ht0 : 0 < w_tilde) (ht1 : w_tilde ≤ 1) :
     0 ≤ bregmanDiv w w_tilde ∧
       bregmanDiv w w_tilde ≤ 2 * |Real.log w - Real.log w_tilde| := by
-  have hnn : 0 ≤ bregmanDiv w w_tilde := bregmanDiv_nonneg hw0 ht0
+  have hnn : 0 ≤ bregmanDiv w w_tilde :=
+    bregmanDiv_nonneg w w_tilde hw0.le ht0.le (fun h => absurd h ht0.ne')
   have hub : bregmanDiv w w_tilde ≤
       |w - w_tilde| + |Real.log w - Real.log w_tilde| := by
     unfold bregmanDiv
-    have h1 : Real.log w - Real.log w_tilde ≤ |Real.log w - Real.log w_tilde| := le_abs_self _
-    have h2 : -(w - w_tilde) ≤ |w - w_tilde| := neg_le_abs _
-    nlinarith [h1, h2, abs_nonneg (w - w_tilde), abs_nonneg (Real.log w - Real.log w_tilde),
-      hw1]
+    rw [Real.log_div hw0.ne' ht0.ne']
+    have h1 : w * (Real.log w - Real.log w_tilde) ≤ w * |Real.log w - Real.log w_tilde| :=
+      mul_le_mul_of_nonneg_left (le_abs_self _) hw0.le
+    have h2 : w * |Real.log w - Real.log w_tilde| ≤ 1 * |Real.log w - Real.log w_tilde| :=
+      mul_le_mul_of_nonneg_right hw1 (abs_nonneg _)
+    have h3 : -(w - w_tilde) ≤ |w - w_tilde| := neg_le_abs _
+    linarith
   have hterm : |w - w_tilde| + |Real.log w - Real.log w_tilde| ≤
       2 * |Real.log w - Real.log w_tilde| := by
-    have ha : |w - w_tilde| + |Real.log w - Real.log w_tilde| ≤
-        |Real.log w - Real.log w_tilde| + |Real.log w - Real.log w_tilde| :=
-      add_le_add_right (abs_sub_le_abs_log_of_le_one hw0 hw1 ht0 ht1) _
-    linarith
+    linarith [abs_sub_le_abs_log_of_le_one hw0 hw1 ht0 ht1]
   exact ⟨hnn, le_trans hub hterm⟩
 
 /-- `SP1–SP4` sparse-target & public pre-read theorem:
@@ -404,12 +405,13 @@ private lemma ir3_single_step (C' s0 S0 s1 S1 : ℝ)
         mul_le_mul_of_nonneg_left hs1_ub (by linarith)
       have hid : u0 * ((C' - u0) * s0) = S0 * (C' - u0) := by
         dsimp [u0]
-        rw [mul_left_comm, div_mul_cancel₀ _ hs0.ne']
+        rw [mul_left_comm, div_mul_cancel₀ _ hs0.ne', mul_comm]
       linarith
     have hid2 : C' / (C' - u0) = 1 + u0 / (C' - u0) := by
-      have hnum : C' = (C' - u0) + u0 := by ring
-      conv_lhs => rw [hnum]
-      rw [add_div, div_self hCu_pos.ne']
+      calc C' / (C' - u0)
+          = ((C' - u0) + u0) / (C' - u0) := by rw [sub_add_cancel]
+        _ = (C' - u0) / (C' - u0) + u0 / (C' - u0) := by rw [add_div]
+        _ = 1 + u0 / (C' - u0) := by rw [div_self hCu_pos.ne']
     linarith
   have hgap : delta ≤ C' / (C' - u0) - u0 := by
     have hq := (ir3_step_ratio_quadratic_margin C' u0 hC1 hC4 (by linarith)).2
@@ -478,6 +480,7 @@ theorem ir3_finite_step_obstruction (C' : ℝ) (s S : ℕ → ℝ) (i0 K : ℕ)
         intro hk1
         obtain ⟨_huk_gt1, ih_step⟩ := ih (Nat.le_of_succ_le hk1)
         obtain ⟨_, huk_inc⟩ := ih_step (Nat.lt_of_succ_le hk1)
+        rw [Nat.add_assoc] at huk_inc
         have huk1_gt1 : 1 < u (i0 + (k + 1)) := by linarith
         refine ⟨huk1_gt1, ?_⟩
         intro hK

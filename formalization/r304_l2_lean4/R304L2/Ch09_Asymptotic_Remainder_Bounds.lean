@@ -774,8 +774,6 @@ theorem kco4a_harmonic_fourth_moment_tail {α : Type*} [Fintype α]
         congr 1
         field_simp [hom1.ne', hm_pos.ne']
       rw [hbase, pow_succ']
-      have h2m : (2 : ℝ) ^ m * 2 = 2 * (2 : ℝ) ^ m := by ring
-      rw [h2m]
       calc
         (2 * (2 : ℝ) ^ m * ((1 + om / 2) * (m + 1) * ((1 + om / 2) * (m + 1)) ^ (m - 2)) /
             (4 * ((m + 1) * m.factorial))) /
@@ -963,7 +961,7 @@ theorem kco4a_harmonic_fourth_moment_tail {α : Type*} [Fintype α]
               have hmj_eq : m - j = 1 := by omega
               have hpow_eq : |h1 x| ^ j * |h2 x| ^ (m - j) =
                   |h1 x| ^ (m - 4) * (|h2 x| * |h1 x| ^ 3) := by
-                conv_lhs => rw [hj_eq, hmj_eq, pow_add, pow_one]
+                conv_lhs => rw [hmj_eq, hj_eq, pow_add, pow_one]
                 ring
               have hy : |h2 x| * |h1 x| ^ 3 ≤
                   (3 / 4 : ℝ) * |h1 x| ^ 4 + (1 / 4 : ℝ) * |h2 x| ^ 4 := by
@@ -1012,7 +1010,7 @@ theorem kco4a_harmonic_fourth_moment_tail {α : Type*} [Fintype α]
                   (by positivity) (by positivity)
               have hmul : |h1 x| ^ j * |h2 x| ^ (m - j) =
                   (|h1 x| ^ (j - 2) * |h2 x| ^ (m - j - 2)) * (|h1 x| ^ 2 * |h2 x| ^ 2) := by
-                conv_lhs => rw [hj_eq, hmj_eq, pow_add, pow_add]
+                conv_lhs => rw [hmj_eq, hj_eq, pow_add, pow_add]
                 ring
               rw [hmul]
               calc (|h1 x| ^ (j - 2) * |h2 x| ^ (m - j - 2)) * (|h1 x| ^ 2 * |h2 x| ^ 2)
@@ -1318,12 +1316,12 @@ theorem kco1_kco5_oscillatory_microphase_upper_bound (cap : KCOQuadratureCap) :
       exact mul_nonneg (mul_nonneg hJ_nn hdiv) (by dsimp [z]; norm_num)
     have ht2_nn : 0 ≤ z ^ 2 * cap.Vh / 2 := by
       have hz2 : 0 ≤ z ^ 2 := by dsimp [z]; norm_num
-      linarith only [mul_nonneg hz2 cap.hVh_nn]
+      exact div_nonneg (mul_nonneg hz2 cap.hVh_nn) (by norm_num)
     have ht3_nn : 0 ≤ z ^ 3 * B3 * e3 := by
       have hz3 : 0 ≤ z ^ 3 := by dsimp [z]; norm_num
       exact mul_nonneg (mul_nonneg hz3 hB3_nn) (Real.sqrt_nonneg _)
     dsimp [d_inf]
-    linarith only [hprod_nn, ht2_nn, ht3_nn, htail_nn]
+    exact add_nonneg (add_nonneg (add_nonneg hprod_nn ht2_nn) ht3_nn) htail_nn
   have hrem_hi : d_inf ^ 2 / (2 * (1 - d_inf) ^ 2) ≤ (5 : ℝ) / 10 ^ 14 := by
     have h1d_lo : 1 - (305 : ℝ) / 10 ^ 9 ≤ 1 - d_inf := by linarith only [hd_inf_hi]
     have hden_sq : (1 - (305 : ℝ) / 10 ^ 9) ^ 2 ≤ (1 - d_inf) ^ 2 :=
@@ -1348,6 +1346,7 @@ theorem kco1_kco5_oscillatory_microphase_upper_bound (cap : KCOQuadratureCap) :
       dsimp [z]; linarith only [hc2_hi]
     have h3 : c3 * z ^ 3 ≤ ((93 : ℝ) / 10 ^ 9) * (49 / 1000) ^ 3 := by
       dsimp [z]; linarith only [hc3_hi]
+    dsimp [c1, c2, c3, z, B3, e3, B4, tail4, d_inf] at h1 h2 h3 htail4_hi hrem_hi
     linarith only [hcmp, h1, h2, h3, htail4_hi, hrem_hi, kco_gain_arith_check.1]
   have hupper : cap.limsup_Rn ≤ -14963138436 / 10 ^ 10 := by
     linarith only [cap.hC0, cap.ha_star.2.2, cap.himpl, hCz_diff]
@@ -1654,8 +1653,8 @@ private lemma ki2_disc_from_enclosures (L0 x y m a0k a1k : ℝ)
           ((9778499881631 : ℝ) / 10000000000000) := by
     nlinarith only [hL0xy_hi, ha0a1_lo, hm_nn, hm_hi]
   set q1 := y * m ^ 2 - (2 * L0 * x * y - 2 * a0k * a1k) * m + L0 * y
-  have hq1_lo : -(786197362553 : ℝ) / 10000000000000 < q1 := by
-    have hrat : -(786197362553 : ℝ) / 10000000000000 <
+  have hq1_lo : -(786197362555 : ℝ) / 10000000000000 < q1 := by
+    have hrat : -(786197362555 : ℝ) / 10000000000000 <
         ((665293242377 : ℝ) / 10000000000000) * ((2444624970227 : ℝ) / 2500000000000) ^ 2 -
           (2 * ((7828262895959 : ℝ) / 2500000000000) *
               ((338556869259 : ℝ) / 1250000000000) * ((83161655303 : ℝ) / 1250000000000) +
@@ -1684,7 +1683,7 @@ private lemma ki2_disc_from_enclosures (L0 x y m a0k a1k : ℝ)
     rw [hmul]
     nlinarith only [hL0y_hi, hy_nn, hy_hi, hL0_nn]
   set q2 := (a1k ^ 2 - L0 * y ^ 2) * m
-  have hq2_lo : (37386950773 : ℝ) / 312500000000 < q2 := by
+  have hq2_lo : (1196382424735 : ℝ) / 10000000000000 < q2 := by
     have hfac : ((3690635273910 : ℝ) / 10000000000000) ^ 2 -
         ((7828262895959 : ℝ) / 2500000000000) * ((83161655303 : ℝ) / 1250000000000) ^ 2 <
         a1k ^ 2 - L0 * y ^ 2 := by
@@ -1696,7 +1695,7 @@ private lemma ki2_disc_from_enclosures (L0 x y m a0k a1k : ℝ)
         ((7828262895959 : ℝ) / 2500000000000) * ((83161655303 : ℝ) / 1250000000000) ^ 2) *
         ((2444624970227 : ℝ) / 2500000000000) < (a1k ^ 2 - L0 * y ^ 2) * m := by
       nlinarith only [hfac, hfac_pos, hm_lo]
-    have hrat : (37386950773 : ℝ) / 312500000000 <
+    have hrat : (1196382424735 : ℝ) / 10000000000000 <
         (((3690635273910 : ℝ) / 10000000000000) ^ 2 -
           ((7828262895959 : ℝ) / 2500000000000) * ((83161655303 : ℝ) / 1250000000000) ^ 2) *
           ((2444624970227 : ℝ) / 2500000000000) := by
@@ -1704,17 +1703,17 @@ private lemma ki2_disc_from_enclosures (L0 x y m a0k a1k : ℝ)
     dsimp [q2]
     linarith only [hmul, hrat]
   have hq2_pos : 0 < q2 := by linarith only [hq2_lo]
-  have hq1_sq_hi : q1 ^ 2 < ((786197362553 : ℝ) / 10000000000000) ^ 2 := by
+  have hq1_sq_hi : q1 ^ 2 < ((786197362555 : ℝ) / 10000000000000) ^ 2 := by
     nlinarith only [hq1_lo, hq1_hi]
   have hfrac_hi : q1 ^ 2 / (4 * q2) <
-      ((786197362553 : ℝ) / 10000000000000) ^ 2 /
-        (4 * ((37386950773 : ℝ) / 312500000000)) := by
+      ((786197362555 : ℝ) / 10000000000000) ^ 2 /
+        (4 * ((1196382424735 : ℝ) / 10000000000000)) := by
     rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
     nlinarith only [hq1_sq_hi, hq2_lo]
   have hrat_disc : (292 : ℝ) / 10 ^ 8 <
       (129190747567 : ℝ) / 10000000000000 -
-        ((786197362553 : ℝ) / 10000000000000) ^ 2 /
-          (4 * ((37386950773 : ℝ) / 312500000000)) := by
+        ((786197362555 : ℝ) / 10000000000000) ^ 2 /
+          (4 * ((1196382424735 : ℝ) / 10000000000000)) := by
     norm_num
   have hdisc : (292 : ℝ) / 10 ^ 8 <
       (x * m ^ 2 - (1 + L0 * x ^ 2 - a0k ^ 2) * m + L0 * x) - q1 ^ 2 / (4 * q2) := by
@@ -1761,11 +1760,26 @@ theorem ki2_discriminant_pos_unconditional (p : DualBankParams) :
   have hL0_lo : (15656525791253 : ℝ) / 5000000000000 < L0 := by
     dsimp [L0]; rw [lt_div_iff₀ p.hb_pos]; nlinarith only [hLs_lo, hb2]
   have hL0_hi : L0 < (7828262895959 : ℝ) / 2500000000000 := by
-    dsimp [L0]; rw [div_lt_iff₀ p.hb_pos]; nlinarith only [hLs_hi, hb1]
+    dsimp [L0]; rw [div_lt_iff₀ p.hb_pos]
+    have h1b_lt : 1 - p.b < 1 - (623792733375 : ℝ) / 10 ^ 13 := by linarith only [hb1]
+    have hLs_pos : 0 < Ls := by linarith only [hLs_lo]
+    have hm := mul_lt_mul'' hLs_hi h1b_lt hLs_pos.le h1b_pos.le
+    have hrat : ((2083236161739 : ℝ) / 10 ^ 13) * (1 - (623792733375 : ℝ) / 10 ^ 13) ≤
+        ((7828262895959 : ℝ) / 2500000000000) * ((623792733375 : ℝ) / 10 ^ 13) := by norm_num
+    have hrb : ((7828262895959 : ℝ) / 2500000000000) * ((623792733375 : ℝ) / 10 ^ 13) <
+        ((7828262895959 : ℝ) / 2500000000000) * p.b := by linarith only [hb1]
+    linarith only [hm, hrat, hrb]
   have hL1_lo : (34649073517 : ℝ) / 2500000000000 < L1 := by
     dsimp [L1]; rw [lt_div_iff₀ h1b_pos]; nlinarith only [hLs_lo, hb1]
   have hL1_hi : L1 < (5543851763 : ℝ) / 400000000000 := by
-    dsimp [L1]; rw [div_lt_iff₀ h1b_pos]; nlinarith only [hLs_hi, hb2]
+    dsimp [L1]; rw [div_lt_iff₀ h1b_pos]
+    have hLs_pos : 0 < Ls := by linarith only [hLs_lo]
+    have hm := mul_lt_mul'' hLs_hi hb2 hLs_pos.le p.hb_pos.le
+    have hrat : ((2083236161739 : ℝ) / 10 ^ 13) * ((623792733390 : ℝ) / 10 ^ 13) ≤
+        ((5543851763 : ℝ) / 400000000000) * (1 - (623792733390 : ℝ) / 10 ^ 13) := by norm_num
+    have hrb : ((5543851763 : ℝ) / 400000000000) * (1 - (623792733390 : ℝ) / 10 ^ 13) <
+        ((5543851763 : ℝ) / 400000000000) * (1 - p.b) := by linarith only [hb2]
+    linarith only [hm, hrat, hrb]
   have hgap_pos : 0 < gap := by dsimp [gap]; linarith only [hL0_lo, hLs_hi]
   have hx_lo : (677113738483 : ℝ) / 2500000000000 < x := by
     dsimp [x, gap]; rw [lt_div_iff₀ hgap_pos]; nlinarith only [hLs_hi, hL0_hi]
@@ -2099,7 +2113,7 @@ structure KLOScanlineCert (p : DualBankParams) where
     0 < P_mix ∧ -1 - Real.log (Z_star * P_mix) ≤ liminf_Rn
 
 private lemma exp_2295453_gt :
-    (19857865600487 : ℝ) / 2000000000000 < Real.exp ((2295453 : ℝ) / 1000000) := by
+    (19857865600487 : ℝ) / 2000000000000 < Real.exp ((2295453 : ℝ) / 10 ^ 6) := by
   set v : ℝ := (2295453 : ℝ) / 16000000
   have hv : |v| ≤ 1 := by dsimp [v]; norm_num
   have h0 : (115426734861757 : ℝ) / 100000000000000 < Real.exp v := by
@@ -2131,8 +2145,8 @@ private lemma exp_2295453_gt :
     have hr : (19857865600487 : ℝ) / 2000000000000 <
         ((315102091396479 : ℝ) / 100000000000000) ^ 2 := by norm_num
     exact lt_trans hr h1
-  have hm : Real.exp ((2295453 : ℝ) / 1000000) = (((Real.exp v ^ 2) ^ 2) ^ 2) ^ 2 := by
-    have hmul : (2295453 : ℝ) / 1000000 = ((16 : ℕ) : ℝ) * v := by dsimp [v]; norm_num
+  have hm : Real.exp ((2295453 : ℝ) / 10 ^ 6) = (((Real.exp v ^ 2) ^ 2) ^ 2) ^ 2 := by
+    have hmul : (2295453 : ℝ) / 10 ^ 6 = ((16 : ℕ) : ℝ) * v := by dsimp [v]; norm_num
     rw [hmul, Real.exp_nat_mul]
     ring
   rw [hm]
@@ -2163,7 +2177,7 @@ theorem ki_kd_klo1_klo4_joint_lower_optimization (p : DualBankParams)
       field_simp [hB_pos.ne']
     rw [hsimp, div_lt_iff₀ (by norm_num)]
     have hmul : cert.TV_deriv * B p < (34000 : ℝ) * ((2710112463 : ℝ) / 10 ^ 9) :=
-      mul_lt_mul' cert.hTV.2 hB_hi hB_pos.le (by norm_num)
+      mul_lt_mul'' cert.hTV.2 hB_hi (by linarith only [cert.hTV.1]) hB_pos.le
     have hrat : (34000 : ℝ) * ((2710112463 : ℝ) / 10 ^ 9) ≤
         (393 : ℝ) / 10 ^ 8 * (8 * ((54200 : ℝ) ^ 2)) := by norm_num
     linarith only [hmul, hrat]
@@ -2232,10 +2246,15 @@ theorem ki_kd_klo1_klo4_joint_lower_optimization (p : DualBankParams)
     linarith only [h1, hdiff, hrat]
   have hneg_u : -u = -(645907 / 10 ^ 6) * (598 / 10 ^ 6) := by
     dsimp [u, b0, om]; ring
+  have hlam_eq :
+      Real.exp (-(645907 / 10 ^ 6 : ℝ) * (598 / 10 ^ 6)) = lam := by
+    dsimp [lam]; rw [hneg_u]
   have hP_mix_pos : 0 < P_mix := by
-    have h := cert.hliminf.1
-    dsimp only at h
-    rw [← hneg_u] at h
+    have h : 0 < cert.P_full * Real.exp (-(645907 / 10 ^ 6 : ℝ) * (598 / 10 ^ 6)) +
+        cert.P_hard * (1 - Real.exp (-(645907 / 10 ^ 6 : ℝ) * (598 / 10 ^ 6))) :=
+      cert.hliminf.1
+    dsimp [P_mix]
+    rw [← hlam_eq]
     exact h
   have hZ_sq_inv_lb :
       (18173139 : ℝ) / 10 ^ 7 <
@@ -2324,9 +2343,14 @@ theorem ki_kd_klo1_klo4_joint_lower_optimization (p : DualBankParams)
       pow_le_pow_left_nn (Real.exp_pos _).le hge 2
     linarith only [hsq_lt, hsq_ge]
   have hlim_gt : -21477265 / 10 ^ 7 < cert.liminf_Rn := by
-    have hcmp := cert.hliminf.2
-    dsimp only at hcmp
-    rw [← hneg_u] at hcmp
+    have hcmp :
+        -1 - Real.log (Z_star *
+          (cert.P_full * Real.exp (-(645907 / 10 ^ 6 : ℝ) * (598 / 10 ^ 6)) +
+            cert.P_hard * (1 - Real.exp (-(645907 / 10 ^ 6 : ℝ) * (598 / 10 ^ 6))))) ≤
+          cert.liminf_Rn := cert.hliminf.2
+    rw [hlam_eq] at hcmp
+    have hP_mix_def : cert.P_full * lam + cert.P_hard * (1 - lam) = P_mix := rfl
+    rw [hP_mix_def] at hcmp
     linarith only [hcmp, hlog_lt]
   have hlim_old : -2148232748 / 10 ^ 9 < cert.liminf_Rn := by linarith only [hlim_gt]
   exact ⟨htrap, hP_full, hP_hard, hlim_gt, hlim_old⟩
