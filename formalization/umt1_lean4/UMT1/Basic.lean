@@ -108,8 +108,8 @@ noncomputable def condTotalCorr {T Y₁ Y₂ : Type*} [Fintype T] [Fintype Y₁]
     let pY : Y₂ → ℝ := fun y2 => ∑ y1 : Y₁, pXY t (y1, y2)
     pT t * klDiv (pXY t) (fun y => pX y.1 * pY y.2)
 
-/-- Conditional total correlation of a `d`-column joint law on `(Fin d → Y)` given `T`. -/
 open Classical in
+/-- Conditional total correlation of a `d`-column joint law on `(Fin d → Y)` given `T`. -/
 noncomputable def condTotalCorrFin {T Y : Type*} [Fintype T] [Fintype Y] {d : ℕ}
     (pT : T → ℝ) (pVec : T → (Fin d → Y) → ℝ)
     (marg : T → (i : Fin d) → Y → ℝ)
@@ -694,8 +694,7 @@ theorem pinsker_ineq {α : Type*} [Fintype α] (p q : α → ℝ)
               have hmem : ¬(φ x = true) := (Finset.mem_filter.mp hx).2
               have hle : p x ≤ q x := by
                 by_contra hlt
-                push_neg at hlt
-                exact hmem (decide_eq_true hlt)
+                exact hmem (decide_eq_true (lt_of_not_ge hlt))
               rw [abs_sub_comm]
               exact abs_of_nonneg (sub_nonneg.mpr hle)
         _ = (∑ x ∈ (Finset.univ : Finset α) with ¬(φ x = true), q x) -
@@ -866,10 +865,10 @@ theorem caratheodory_finset {ι : Type*} {d : ℕ} (S : Finset ι)
   have hbar_mem : bar ∈ convexHull ℝ ((S.image x : Finset (Fin d → ℝ)) : Set (Fin d → ℝ)) := by
     refine mem_convexHull_of_exists_fintype (fun i : S => w i.1) (fun i : S => x i.1) ?_ ?_ ?_ ?_
     · exact fun i => hw0 i.1 i.2
-    · rw [Finset.sum_coe_sort, Finset.sum_attach S w]
+    · rw [Finset.sum_coe_sort S w]
       exact hw1
     · exact fun i => Finset.mem_coe.mpr (Finset.mem_image_of_mem x i.2)
-    · rw [Finset.sum_coe_sort, Finset.sum_attach S (fun i => w i • x i)]
+    · exact Finset.sum_coe_sort S (fun i => w i • x i)
   obtain ⟨κ, hfin, z, u, hz_range, hz_indep, hu_pos, hu_sum, hu_bar⟩ :=
     eq_pos_convex_span_of_mem_convexHull hbar_mem
   have hcard_le : Fintype.card κ ≤ d + 1 := by
