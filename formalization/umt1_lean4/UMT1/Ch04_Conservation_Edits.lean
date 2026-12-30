@@ -13183,7 +13183,10 @@ private lemma ge9_strip_fwd_pt_aux {m j d0' : ℕ}
       _ = ((Nat.choose j e0' : ℝ) * pe ^ e0' * (1 - pe) ^ (j - e0')) *
           ((Nat.choose (m - j) d0' : ℝ) * pd ^ d0' * (1 - pd) ^ ((m - j) - d0')) *
           Real.exp (-((j : ℝ) * binKL pe a + ((m - j : ℕ) : ℝ) * binKL pd b)) := by
-          rw [h_kl_e, h_kl_d, neg_add, Real.exp_add]; ring
+          have hexp_eq : Real.exp (-((j : ℝ) * binKL pe a + ((m - j : ℕ) : ℝ) * binKL pd b)) =
+              Real.exp (-(j : ℝ) * binKL pe a) * Real.exp (-((m - j : ℕ) : ℝ) * binKL pd b) := by
+            rw [neg_add, neg_mul, neg_mul, Real.exp_add]
+          rw [h_kl_e, h_kl_d, hexp_eq]; ring
   have h_exp_kl : Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ))) ≤
       Real.exp (-((j : ℝ) * binKL pe a + ((m - j : ℕ) : ℝ) * binKL pd b)) := by
     apply Real.exp_le_exp.mpr
@@ -13252,6 +13255,320 @@ private lemma ge9_d_neg_valid_aux {m j : ℕ} {p_min_ab d0 : ℝ}
     linarith only [h_hi_r, h_d0_hi, h_sqrt_small, h_sqrt_pos, h_ge]
   refine ⟨by linarith only [h_hi_r], by linarith only [h_lo_r], hd_1, hd_mj⟩
 
+private lemma ge9_strip_e_offset_bd_aux {m : ℕ}
+    {p_min_ab C_slope A_const T D_plus D_minus c_plus c_minus d0 u l : ℝ}
+    (hp_min_pos : 0 < p_min_ab) (hC_slope_pos : 0 < C_slope) (hA_ge1 : 1 ≤ A_const)
+    (hc_p_pos : 0 < c_plus) (h_cm_pos : 0 < -c_minus)
+    (hc_p_lo : 1 / C_slope ≤ c_plus) (hc_p_hi : c_plus ≤ C_slope)
+    (hc_m_hi : -c_minus ≤ C_slope) (hD_diff : |D_plus - D_minus| ≤ C_slope)
+    (hT_ub_u3 : |T| ≤ 6 * u ^ 3) (hl_nn : 0 ≤ l) (hl_bd : l ≤ 110 * A_const * u)
+    (hu_ge10 : 10 < u) (hu_sq : u ^ 2 = Real.sqrt (m : ℝ)) (hu4 : u ^ 4 = (m : ℝ))
+    (h_u_cond : 80 * C_slope ^ 2 * A_const / p_min_ab < u) :
+    ∀ d : ℕ, |((d : ℝ) - d0)| ≤ Real.sqrt (m : ℝ) / 4 →
+      |T * (D_plus - D_minus) / c_plus| + |(-l - c_minus * ((d : ℝ) - d0)) / c_plus| + 2 ≤
+        p_min_ab / 4 * (m : ℝ) := by
+  intro d hd_abs
+  have h_t1 : |T * (D_plus - D_minus) / c_plus| ≤ C_slope ^ 2 * |T| := by
+    rw [abs_div, abs_mul, abs_of_pos hc_p_pos, div_le_iff₀ hc_p_pos]
+    have hc1 : 1 ≤ C_slope * c_plus := by
+      have := (div_le_iff₀ hC_slope_pos).mp hc_p_lo; linarith only [this]
+    calc |T| * |D_plus - D_minus| ≤ |T| * C_slope := mul_le_mul_of_nonneg_left hD_diff (abs_nonneg T)
+      _ ≤ |T| * C_slope * (C_slope * c_plus) :=
+          le_mul_of_one_le_right (mul_nonneg (abs_nonneg T) hC_slope_pos.le) hc1
+      _ = C_slope ^ 2 * |T| * c_plus := by ring
+  have h_t2 : |(-l - c_minus * ((d : ℝ) - d0)) / c_plus| ≤ C_slope * l + C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4) := by
+    rw [abs_div, abs_of_pos hc_p_pos, div_le_iff₀ hc_p_pos]
+    have htri : |-l - c_minus * ((d : ℝ) - d0)| ≤ l + (-c_minus) * |((d : ℝ) - d0)| := by
+      have h1 := umt_abs_sub_le (-l) (c_minus * ((d : ℝ) - d0))
+      rw [abs_neg, abs_of_nonneg hl_nn, abs_mul, show |c_minus| = -c_minus by rw [← abs_neg, abs_of_pos h_cm_pos]] at h1
+      exact h1
+    have h_num : l + (-c_minus) * |((d : ℝ) - d0)| ≤ l + C_slope * (Real.sqrt (m : ℝ) / 4) := by
+      gcongr
+    have hc1 : 1 ≤ C_slope * c_plus := by
+      have := (div_le_iff₀ hC_slope_pos).mp hc_p_lo; linarith only [this]
+    calc |-l - c_minus * ((d : ℝ) - d0)|
+        ≤ l + C_slope * (Real.sqrt (m : ℝ) / 4) := le_trans htri h_num
+      _ ≤ (l + C_slope * (Real.sqrt (m : ℝ) / 4)) * (C_slope * c_plus) :=
+          le_mul_of_one_le_right (by positivity) hc1
+      _ = (C_slope * l + C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4)) * c_plus := by ring
+  have h_u_mul : 80 * C_slope ^ 2 * A_const < p_min_ab * u := ((div_lt_iff₀ hp_min_pos).mp h_u_cond).trans_eq (mul_comm _ _)
+  have hCsl_ge1 : 1 ≤ C_slope := by
+    have h1 : 1 / C_slope ≤ C_slope := le_trans hc_p_lo hc_p_hi
+    have h2 : 1 ≤ C_slope * C_slope := (div_le_iff₀ hC_slope_pos).mp h1
+    nlinarith only [h2, hC_slope_pos]
+  have h_comb : C_slope ^ 2 * |T| + C_slope * l + C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4) + 2 ≤
+      p_min_ab / 4 * (m : ℝ) := by
+    have h1 : C_slope ^ 2 * |T| ≤ 6 * C_slope ^ 2 * u ^ 3 := by
+      calc C_slope ^ 2 * |T| ≤ C_slope ^ 2 * (6 * u ^ 3) := by gcongr
+        _ = 6 * C_slope ^ 2 * u ^ 3 := by ring
+    have h2 : C_slope * l ≤ 110 * C_slope * A_const * u := by
+      calc C_slope * l ≤ C_slope * (110 * A_const * u) := by gcongr
+        _ = 110 * C_slope * A_const * u := by ring
+    have h3 : C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4) = C_slope ^ 2 / 4 * u ^ 2 := by rw [← hu_sq]; ring
+    have hu2_ge : 100 ≤ u ^ 2 := by nlinarith only [hu_ge10]
+    have hC2_ge1 : 1 ≤ C_slope ^ 2 := by nlinarith only [hCsl_ge1]
+    have hu_nn : 0 ≤ u := by linarith only [hu_ge10]
+    have hCA_nn : 0 ≤ C_slope ^ 2 * A_const := mul_nonneg (sq_nonneg C_slope) (by linarith only [hA_ge1])
+    have h_t1_ca : 6 * C_slope ^ 2 * u ^ 3 ≤ 6 * C_slope ^ 2 * A_const * u ^ 3 := by
+      calc 6 * C_slope ^ 2 * u ^ 3 = (6 * C_slope ^ 2 * u ^ 3) * 1 := by ring
+        _ ≤ (6 * C_slope ^ 2 * u ^ 3) * A_const := mul_le_mul_of_nonneg_left hA_ge1 (by positivity)
+        _ = 6 * C_slope ^ 2 * A_const * u ^ 3 := by ring
+    have h_t2_ca : 110 * C_slope * A_const * u ≤ 2 * C_slope ^ 2 * A_const * u ^ 3 := by
+      have hCA1 : C_slope * A_const ≤ C_slope ^ 2 * A_const :=
+        mul_le_mul_of_nonneg_right (by nlinarith only [hCsl_ge1]) (by linarith only [hA_ge1])
+      have h110 : 110 * u ≤ 2 * (u * u ^ 2) := by nlinarith only [hu2_ge, hu_nn]
+      calc 110 * C_slope * A_const * u ≤ 110 * (C_slope ^ 2 * A_const) * u := by
+            nlinarith only [hCA1, hu_nn]
+        _ ≤ 2 * (C_slope ^ 2 * A_const) * (u * u ^ 2) := by
+            nlinarith only [h110, hCA_nn]
+        _ = 2 * C_slope ^ 2 * A_const * u ^ 3 := by ring
+    have h_t3_ca : C_slope ^ 2 / 4 * u ^ 2 ≤ C_slope ^ 2 * A_const * u ^ 3 := by
+      have hu2_le_u3 : u ^ 2 ≤ u ^ 3 := by nlinarith only [hu_ge10, sq_nonneg u]
+      calc C_slope ^ 2 / 4 * u ^ 2 ≤ C_slope ^ 2 * u ^ 2 := by nlinarith only [hC2_ge1, sq_nonneg u]
+        _ ≤ C_slope ^ 2 * u ^ 3 := mul_le_mul_of_nonneg_left hu2_le_u3 (sq_nonneg C_slope)
+        _ = (C_slope ^ 2 * u ^ 3) * 1 := by ring
+        _ ≤ (C_slope ^ 2 * u ^ 3) * A_const := mul_le_mul_of_nonneg_left hA_ge1 (by positivity)
+        _ = C_slope ^ 2 * A_const * u ^ 3 := by ring
+    have h_t4_ca : (2 : ℝ) ≤ C_slope ^ 2 * A_const * u ^ 3 := by
+      have h_u3_ge : 1000 ≤ u ^ 3 := by nlinarith only [hu_ge10, hu2_ge]
+      have h_ca_ge1 : 1 ≤ C_slope ^ 2 * A_const := by nlinarith only [hC2_ge1, hA_ge1]
+      nlinarith only [h_u3_ge, h_ca_ge1]
+    have h_rhs : 20 * C_slope ^ 2 * A_const * u ^ 3 ≤ p_min_ab / 4 * u ^ 4 := by
+      have hu3_nn : 0 ≤ u ^ 3 := pow_nonneg hu_nn 3
+      calc 20 * C_slope ^ 2 * A_const * u ^ 3 = (80 * C_slope ^ 2 * A_const) * (u ^ 3 / 4) := by ring
+        _ ≤ (p_min_ab * u) * (u ^ 3 / 4) := mul_le_mul_of_nonneg_right h_u_mul.le (by positivity)
+        _ = p_min_ab / 4 * u ^ 4 := by ring
+    have h_u_comb : C_slope ^ 2 * |T| + C_slope * l + C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4) + 2 ≤
+        p_min_ab / 4 * u ^ 4 := by
+      have hCAu3_nn : 0 ≤ C_slope ^ 2 * A_const * u ^ 3 := mul_nonneg hCA_nn (pow_nonneg hu_nn 3)
+      linarith only [h1, h2, h3, h_t1_ca, h_t2_ca, h_t3_ca, h_t4_ca, h_rhs, hCAu3_nn]
+    simpa only [hu4] using h_u_comb
+  linarith only [h_t1, h_t2, h_comb]
+
+open Classical in
+private lemma ge9_strip_sum_side_aux {m : ℕ} (x : Fin m → Bool) (e_of_d : ℕ → ℕ)
+    (v R g : ℝ) (D_set : Finset ℕ) (S_set : Finset (Fin m → Bool))
+    (hm_real_pos : (0 : ℝ) < (m : ℝ)) (h_sqrt_pos : 0 < Real.sqrt (m : ℝ))
+    (hv_nn : 0 ≤ v) (hv_le1 : v ≤ 1)
+    (h_in_S : ∀ d0' ∈ D_set, ∀ y : Fin m → Bool,
+      (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card = e_of_d d0' →
+      (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card = d0' →
+      y ∈ S_set)
+    (h_pt_d : ∀ d0' ∈ D_set, (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
+      ∑ y ∈ Finset.univ.filter (fun y : Fin m → Bool =>
+        (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card = e_of_d d0' ∧
+        (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card = d0'),
+        (∏ i : Fin m, (if y i then v else 1 - v)))
+    (h_card : Real.sqrt (m : ℝ) / 16 ≤ (D_set.card : ℝ)) :
+    (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
+      ∑ y ∈ S_set, (∏ i : Fin m, (if y i then v else 1 - v)) := by
+  let fib : ℕ → Finset (Fin m → Bool) := fun d0' => Finset.univ.filter (fun y : Fin m → Bool =>
+    (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card = e_of_d d0' ∧
+    (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card = d0')
+  have h_sub : D_set.biUnion fib ⊆ S_set := by
+    intro y hy
+    rw [Finset.mem_biUnion] at hy
+    rcases hy with ⟨d0', hd0', hy_fib⟩
+    have hy' := (Finset.mem_filter.mp hy_fib).2
+    exact h_in_S d0' hd0' y hy'.1 hy'.2
+  have h_disj : Set.PairwiseDisjoint (D_set : Set ℕ) fib := by
+    intro d1 _ d2 _ hne
+    dsimp [Function.onFun]; rw [Finset.disjoint_left]; intro y h1 h2
+    have h1' := (Finset.mem_filter.mp h1).2.2
+    have h2' := (Finset.mem_filter.mp h2).2.2
+    exact hne (by rw [← h1', h2'])
+  have h_sum_sub : ∑ y ∈ D_set.biUnion fib, (∏ i : Fin m, (if y i then v else 1 - v)) ≤
+      ∑ y ∈ S_set, (∏ i : Fin m, (if y i then v else 1 - v)) := by
+    refine Finset.sum_le_sum_of_subset_of_nonneg h_sub fun y _ _ => ?_
+    exact Finset.prod_nonneg fun i _ => by split_ifs <;> linarith only [hv_nn, hv_le1]
+  rw [Finset.sum_biUnion h_disj] at h_sum_sub
+  have h_tot : (D_set.card : ℝ) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) ≤
+      ∑ y ∈ S_set, (∏ i : Fin m, (if y i then v else 1 - v)) := by
+    calc (D_set.card : ℝ) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g))
+        = ∑ _d ∈ D_set, ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) := by
+          rw [Finset.sum_const, nsmul_eq_mul]
+      _ ≤ ∑ d ∈ D_set, ∑ y ∈ fib d, (∏ i : Fin m, (if y i then v else 1 - v)) :=
+          Finset.sum_le_sum h_pt_d
+      _ ≤ ∑ y ∈ S_set, (∏ i : Fin m, (if y i then v else 1 - v)) := h_sum_sub
+  have h_576 : (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
+      (D_set.card : ℝ) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) := by
+    have h_mul := mul_le_mul_of_nonneg_right h_card
+      (by positivity : 0 ≤ (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g))
+    have h_eq : (Real.sqrt (m : ℝ) / 16) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) =
+        (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) := by
+      have hm_sq : (m : ℝ) = Real.sqrt (m : ℝ) * Real.sqrt (m : ℝ) := (Real.mul_self_sqrt hm_real_pos.le).symm
+      conv_lhs => rw [hm_sq]
+      field_simp [h_sqrt_pos.ne']; ring
+    linarith only [h_mul, h_eq]
+  exact le_trans h_576 h_tot
+
+open Classical in
+private lemma ge9_strip_hit_core_aux {m j : ℕ} (x : Fin m → Bool)
+    {p_min_ab v a b c_plus c_minus R d0 e0 C_kl T l g : ℝ}
+    (e_of_d : ℕ → ℕ)
+    (hm_real_pos : (0 : ℝ) < (m : ℝ)) (hm_ge_1024 : (1024 : ℝ) ≤ (m : ℝ))
+    (h_sqrt_pos : 0 < Real.sqrt (m : ℝ)) (hp_min_pos : 0 < p_min_ab)
+    (hv_nn : 0 ≤ v) (hv_le1 : v ≤ 1) (hCkl_nn : 0 ≤ C_kl)
+    (h_l2_small : C_kl * l ^ 2 / (m : ℝ) ≤ 1)
+    (hl_eq : l = (2 * C_kl + 2) * (1 + T ^ 2 / (m : ℝ)) + g)
+    (h_d0_lo : p_min_ab * (5 / 12 : ℝ) * (m : ℝ) ≤ d0)
+    (h_d0_hi : d0 ≤ ((m - j : ℕ) : ℝ) - p_min_ab * (5 / 12 : ℝ) * (m : ℝ))
+    (h_sqrt_small : Real.sqrt (m : ℝ) / 4 + 2 ≤ p_min_ab * (5 / 12 : ℝ) * (m : ℝ))
+    (h_ed_bij : ∀ (e0' d0' : ℕ), e0' ≤ j → d0' ≤ m - j →
+      ∑ y ∈ Finset.univ.filter (fun y : Fin m → Bool =>
+        (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card = e0' ∧
+        (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card = d0'),
+          (∏ i : Fin m, (if y i then v else 1 - v)) =
+        (Nat.choose j e0' : ℝ) * (Nat.choose (m - j) d0' : ℝ) *
+          v ^ (e0' + d0') * (1 - v) ^ (m - e0' - d0'))
+    (h_dens_ratio : ∀ (e0' d0' : ℕ), e0' ≤ j → d0' ≤ m - j →
+      v ^ (e0' + d0') * (1 - v) ^ (m - e0' - d0') =
+        (a ^ e0' * (1 - a) ^ (j - e0')) * (b ^ d0' * (1 - b) ^ ((m - j) - d0')) *
+          Real.exp (-((m : ℝ) * R + c_plus * ((e0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0))))
+    (h_fwd_pt : ∀ d0' : ℕ, |((d0' : ℝ) - d0)| ≤ Real.sqrt (m : ℝ) / 4 →
+      1 ≤ d0' → d0' ≤ m - j - 1 →
+      (1 ≤ e_of_d d0' ∧ e_of_d d0' ≤ j - 1) ∧
+      (1 / (36 * (m : ℝ))) * Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ))) ≤
+        (Nat.choose j (e_of_d d0') : ℝ) * a ^ (e_of_d d0') * (1 - a) ^ (j - e_of_d d0') *
+        ((Nat.choose (m - j) d0' : ℝ) * b ^ d0' * (1 - b) ^ ((m - j) - d0')) ∧
+      |c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0)| ≤ l + c_plus ∧
+      Real.exp (-(m : ℝ) * R + l) ≤
+        Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0)))) :
+    let S_pos := Finset.univ.filter (fun y : Fin m → Bool =>
+      let e_y := (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card
+      let d_y := (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card
+      Real.sqrt (m : ℝ) / 8 ≤ (d_y : ℝ) - d0 ∧ (d_y : ℝ) - d0 ≤ Real.sqrt (m : ℝ) / 4 ∧
+      e_y = e_of_d d_y)
+    let S_neg := Finset.univ.filter (fun y : Fin m → Bool =>
+      let e_y := (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card
+      let d_y := (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card
+      Real.sqrt (m : ℝ) / 8 ≤ d0 - (d_y : ℝ) ∧ d0 - (d_y : ℝ) ≤ Real.sqrt (m : ℝ) / 4 ∧
+      e_y = e_of_d d_y)
+    (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
+      ∑ y ∈ S_pos, (∏ i : Fin m, (if y i then v else 1 - v)) ∧
+    (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
+      ∑ y ∈ S_neg, (∏ i : Fin m, (if y i then v else 1 - v)) ∧
+    (∀ y ∈ S_pos ∪ S_neg,
+      let e_y := (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card
+      let d_y := (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card
+      |c_plus * ((e_y : ℝ) - e0) + c_minus * ((d_y : ℝ) - d0)| ≤ l + c_plus) := by
+  intro S_pos S_neg
+  let D_pos_set := Finset.Icc (Nat.ceil (d0 + Real.sqrt (m : ℝ) / 8)) (Nat.floor (d0 + Real.sqrt (m : ℝ) / 4))
+  let D_neg_set := Finset.Icc (Nat.ceil (d0 - Real.sqrt (m : ℝ) / 4)) (Nat.floor (d0 - Real.sqrt (m : ℝ) / 8))
+  have h_sqrt_ge32 : (32 : ℝ) ≤ Real.sqrt (m : ℝ) := by
+    have : (32 : ℝ) ^ 2 ≤ (m : ℝ) := by linarith only [hm_ge_1024]
+    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 32)]
+    exact Real.sqrt_le_sqrt this
+  have h_d_pos_valid : ∀ d0' ∈ D_pos_set,
+      Real.sqrt (m : ℝ) / 8 ≤ (d0' : ℝ) - d0 ∧ (d0' : ℝ) - d0 ≤ Real.sqrt (m : ℝ) / 4 ∧
+      1 ≤ d0' ∧ d0' ≤ m - j - 1 := fun d0' hd0' =>
+    ge9_d_pos_valid_aux hp_min_pos h_sqrt_pos h_d0_lo h_d0_hi h_sqrt_small hd0'
+  have h_d_neg_valid : ∀ d0' ∈ D_neg_set,
+      Real.sqrt (m : ℝ) / 8 ≤ d0 - (d0' : ℝ) ∧ d0 - (d0' : ℝ) ≤ Real.sqrt (m : ℝ) / 4 ∧
+      1 ≤ d0' ∧ d0' ≤ m - j - 1 := fun d0' hd0' =>
+    ge9_d_neg_valid_aux hp_min_pos h_sqrt_pos h_d0_lo h_d0_hi h_sqrt_small hd0'
+  have h_d0_nn : 0 ≤ d0 := by
+    have : 0 ≤ p_min_ab * (5 / 12 : ℝ) * (m : ℝ) :=
+      mul_nonneg (mul_nonneg hp_min_pos.le (by norm_num)) hm_real_pos.le
+    linarith only [this, h_d0_lo]
+  have hD_pos_card : Real.sqrt (m : ℝ) / 16 ≤ (D_pos_set.card : ℝ) :=
+    ge9_strip_icc_card_aux m h_sqrt_ge32 (d0 + Real.sqrt (m : ℝ) / 8) (d0 + Real.sqrt (m : ℝ) / 4)
+      (add_nonneg h_d0_nn (div_nonneg h_sqrt_pos.le (by norm_num))) (by linarith only [h_sqrt_pos])
+  have hD_neg_lb : 0 ≤ d0 - Real.sqrt (m : ℝ) / 4 := by
+    have h1 : Real.sqrt (m : ℝ) / 4 ≤ p_min_ab * (5 / 12 : ℝ) * (m : ℝ) := by linarith only [h_sqrt_small]
+    linarith only [h1, h_d0_lo]
+  have hD_neg_card : Real.sqrt (m : ℝ) / 16 ≤ (D_neg_set.card : ℝ) :=
+    ge9_strip_icc_card_aux m h_sqrt_ge32 (d0 - Real.sqrt (m : ℝ) / 4) (d0 - Real.sqrt (m : ℝ) / 8)
+      hD_neg_lb (by linarith only [h_sqrt_pos])
+  have h_pt_hit : ∀ d0' : ℕ, |((d0' : ℝ) - d0)| ≤ Real.sqrt (m : ℝ) / 4 →
+      1 ≤ d0' → d0' ≤ m - j - 1 →
+      (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
+        ∑ y ∈ Finset.univ.filter (fun y : Fin m → Bool =>
+          (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card = e_of_d d0' ∧
+          (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card = d0'),
+          (∏ i : Fin m, (if y i then v else 1 - v)) := by
+    intro d0' hd_abs hd_lo hd_hi
+    obtain ⟨⟨_, he_hi⟩, h_fwd, _, h_exp⟩ := h_fwd_pt d0' hd_abs hd_lo hd_hi
+    have he_le_j : e_of_d d0' ≤ j := by omega
+    have hd_le_mj : d0' ≤ m - j := by omega
+    rw [h_ed_bij (e_of_d d0') d0' he_le_j hd_le_mj, h_dens_ratio (e_of_d d0') d0' he_le_j hd_le_mj]
+    have h_exp_g : Real.exp (-(m : ℝ) * R + g) ≤
+        Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ))) *
+          Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0))) := by
+      have h_mul := mul_le_mul_of_nonneg_left h_exp (Real.exp_pos (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)))).le
+      rw [← Real.exp_add] at h_mul ⊢
+      refine le_trans (Real.exp_le_exp.mpr ?_) h_mul
+      have h_tr : 0 ≤ T ^ 2 / (m : ℝ) := by positivity
+      have h_kl_part : C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)) ≤ 2 * C_kl * (1 + T ^ 2 / (m : ℝ)) + 2 := by
+        nlinarith only [hCkl_nn, h_tr, h_l2_small]
+      linarith only [hl_eq, h_kl_part, h_tr, hCkl_nn]
+    calc (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)
+        ≤ (1 / (36 * (m : ℝ))) * (Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ))) *
+            Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0)))) := by
+          gcongr
+      _ = ((1 / (36 * (m : ℝ))) * Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)))) *
+            Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0))) := by ring
+      _ ≤ ((Nat.choose j (e_of_d d0') : ℝ) * a ^ (e_of_d d0') * (1 - a) ^ (j - e_of_d d0') *
+            ((Nat.choose (m - j) d0' : ℝ) * b ^ d0' * (1 - b) ^ ((m - j) - d0'))) *
+            Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0))) := by
+          gcongr
+      _ = (Nat.choose j (e_of_d d0') : ℝ) * (Nat.choose (m - j) d0' : ℝ) *
+            ((a ^ (e_of_d d0') * (1 - a) ^ (j - e_of_d d0')) *
+            (b ^ d0' * (1 - b) ^ ((m - j) - d0')) *
+            Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0)))) := by ring
+  have h_pos_sum : (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
+      ∑ y ∈ S_pos, (∏ i : Fin m, (if y i then v else 1 - v)) := by
+    refine ge9_strip_sum_side_aux x e_of_d v R g D_pos_set S_pos hm_real_pos h_sqrt_pos hv_nn hv_le1 ?_ ?_ hD_pos_card
+    · intro d0' hd0' y he_y hd_y
+      have hd_v := h_d_pos_valid d0' hd0'
+      rw [Finset.mem_filter]
+      refine ⟨Finset.mem_univ y, ?_, ?_, ?_⟩
+      · rw [hd_y]; exact hd_v.1
+      · rw [hd_y]; exact hd_v.2.1
+      · rw [he_y, hd_y]
+    · intro d0' hd0'
+      have hd_v := h_d_pos_valid d0' hd0'
+      exact h_pt_hit d0' (abs_le.mpr ⟨by linarith only [hd_v.1], hd_v.2.1⟩) hd_v.2.2.1 hd_v.2.2.2
+  have h_neg_sum : (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
+      ∑ y ∈ S_neg, (∏ i : Fin m, (if y i then v else 1 - v)) := by
+    refine ge9_strip_sum_side_aux x e_of_d v R g D_neg_set S_neg hm_real_pos h_sqrt_pos hv_nn hv_le1 ?_ ?_ hD_neg_card
+    · intro d0' hd0' y he_y hd_y
+      have hd_v := h_d_neg_valid d0' hd0'
+      rw [Finset.mem_filter]
+      refine ⟨Finset.mem_univ y, ?_, ?_, ?_⟩
+      · rw [hd_y]; exact hd_v.1
+      · rw [hd_y]; exact hd_v.2.1
+      · rw [he_y, hd_y]
+    · intro d0' hd0'
+      have hd_v := h_d_neg_valid d0' hd0'
+      exact h_pt_hit d0' (abs_le.mpr ⟨by linarith only [hd_v.2.1], by linarith only [hd_v.1]⟩) hd_v.2.2.1 hd_v.2.2.2
+  refine ⟨h_pos_sum, h_neg_sum, fun y hy => ?_⟩
+  let e_y := (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card
+  let d_y := (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card
+  have hd_abs : |(d_y : ℝ) - d0| ≤ Real.sqrt (m : ℝ) / 4 := by
+    rcases Finset.mem_union.mp hy with hp | hn
+    · have hp' := (Finset.mem_filter.mp hp).2
+      exact abs_le.mpr ⟨by linarith only [hp'.1], hp'.2.1⟩
+    · have hn' := (Finset.mem_filter.mp hn).2
+      exact abs_le.mpr ⟨by linarith only [hn'.2.1], by linarith only [hn'.1]⟩
+  have he_eq : e_y = e_of_d d_y := by
+    rcases Finset.mem_union.mp hy with hp | hn
+    · exact (Finset.mem_filter.mp hp).2.2.2
+    · exact (Finset.mem_filter.mp hn).2.2.2
+  have hd_1 : 1 ≤ d_y := by
+    by_contra hlt
+    have hdy0 : (d_y : ℝ) = 0 := by
+      have : d_y = 0 := by omega
+      rw [this, Nat.cast_zero]
+    rw [abs_le] at hd_abs; linarith only [hd_abs.1, h_d0_lo, h_sqrt_small, hdy0]
+  have hd_mj : d_y ≤ m - j - 1 := by
+    by_contra hgt
+    have h_ge : ((m - j : ℕ) : ℝ) ≤ (d_y : ℝ) := by exact_mod_cast (by omega : m - j ≤ d_y)
+    rw [abs_le] at hd_abs; linarith only [hd_abs.2, h_d0_hi, h_sqrt_small, h_ge]
+  have h_pt := h_fwd_pt d_y hd_abs hd_1 hd_mj
+  rw [he_eq]
+  exact h_pt.2.2.1
+
 open Classical in
 lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
     (hp_min_pos : 0 < p_min_ab) (hp_min_le_half : p_min_ab ≤ 1 / 2) (hC_slope_pos : 0 < C_slope) :
@@ -13312,7 +13629,7 @@ lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
   let M0 : ℕ := max 1024 (U_nat ^ 4)
   refine ⟨A_const, M0, hA_ge1, le_trans (by omega) (le_max_left _ _), ?_⟩
   intro m hm p q hq0 hqp hp1 v a b D_plus D_minus c_plus c_minus R
-    ha0 ha1 hb0 hb1 hv0 hv1 hc_p_lo hc_p_hi hc_m_lo hc_m_hi hD_diff
+    ha0 ha1 hb0 hb1 _hv0 _hv1 hc_p_lo hc_p_hi hc_m_lo hc_m_hi hD_diff
     x g hg0 hg_hi j T hT_bd d0 e0 l e_of_d S_pos S_neg
   have hm_pos : 0 < m := by omega
   have hm_real_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm_pos
@@ -13439,91 +13756,15 @@ lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
   -- Bounds ensuring `0 ≤ d ≤ m - j` and `0 ≤ e_of_d d ≤ j`
   have hc_p_pos : 0 < c_plus := lt_of_lt_of_le (by positivity) hc_p_lo
   have h_cm_pos : 0 < -c_minus := lt_of_lt_of_le (by positivity) hc_m_lo
+  have hl_nn : 0 ≤ l := by dsimp [l]; positivity
+  have h_u_cond : 80 * C_slope ^ 2 * A_const / p_min_ab < u := by
+    have h1 := lt_of_le_of_lt (le_trans (le_max_right _ _) (le_max_right _ _)) hu_gt_B
+    linarith only [h1, (by positivity : 0 ≤ 100 * C_kl * A_const ^ 2 + 100)]
   have h_e_offset_bd : ∀ d : ℕ, |((d : ℝ) - d0)| ≤ Real.sqrt (m : ℝ) / 4 →
       |T * (D_plus - D_minus) / c_plus| + |(-l - c_minus * ((d : ℝ) - d0)) / c_plus| + 2 ≤
-        p_min_ab / 4 * (m : ℝ) := by
-    intro d hd_abs
-    have h_t1 : |T * (D_plus - D_minus) / c_plus| ≤ C_slope ^ 2 * |T| := by
-      rw [abs_div, abs_mul, abs_of_pos hc_p_pos, div_le_iff₀ hc_p_pos]
-      have hc1 : 1 ≤ C_slope * c_plus := by
-        have := (div_le_iff₀ hC_slope_pos).mp hc_p_lo; linarith
-      calc |T| * |D_plus - D_minus| ≤ |T| * C_slope := mul_le_mul_of_nonneg_left hD_diff (abs_nonneg T)
-        _ ≤ |T| * C_slope * (C_slope * c_plus) := by
-            exact le_mul_of_one_le_right (mul_nonneg (abs_nonneg T) hC_slope_pos.le) hc1
-        _ = C_slope ^ 2 * |T| * c_plus := by ring
-    have h_t2 : |(-l - c_minus * ((d : ℝ) - d0)) / c_plus| ≤ C_slope * l + C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4) := by
-      rw [abs_div, abs_of_pos hc_p_pos, div_le_iff₀ hc_p_pos]
-      have hl_nn : 0 ≤ l := by dsimp [l]; positivity
-      have htri : |-l - c_minus * ((d : ℝ) - d0)| ≤ l + (-c_minus) * |((d : ℝ) - d0)| := by
-        have h1 := umt_abs_sub_le (-l) (c_minus * ((d : ℝ) - d0))
-        rw [abs_neg, abs_of_nonneg hl_nn, abs_mul, show |c_minus| = -c_minus by rw [← abs_neg, abs_of_pos h_cm_pos]] at h1
-        exact h1
-      have h_num : l + (-c_minus) * |((d : ℝ) - d0)| ≤ l + C_slope * (Real.sqrt (m : ℝ) / 4) := by
-        gcongr
-      have hc1 : 1 ≤ C_slope * c_plus := by
-        have := (div_le_iff₀ hC_slope_pos).mp hc_p_lo; linarith
-      calc |-l - c_minus * ((d : ℝ) - d0)|
-          ≤ l + C_slope * (Real.sqrt (m : ℝ) / 4) := le_trans htri h_num
-        _ ≤ (l + C_slope * (Real.sqrt (m : ℝ) / 4)) * (C_slope * c_plus) :=
-            le_mul_of_one_le_right (by positivity) hc1
-        _ = (C_slope * l + C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4)) * c_plus := by ring
-    have h_u_cond : 80 * C_slope ^ 2 * A_const / p_min_ab < u := by
-      have h1 := lt_of_le_of_lt (le_trans (le_max_right _ _) (le_max_right _ _)) hu_gt_B
-      linarith [show 0 ≤ 100 * C_kl * A_const ^ 2 + 100 by positivity]
-    have h_u_mul : 80 * C_slope ^ 2 * A_const < p_min_ab * u := ((div_lt_iff₀ hp_min_pos).mp h_u_cond).trans_eq (mul_comm _ _)
-    have hCsl_ge1 : 1 ≤ C_slope := by
-      have h1 : 1 / C_slope ≤ C_slope := le_trans hc_p_lo hc_p_hi
-      have h2 : 1 ≤ C_slope * C_slope := (div_le_iff₀ hC_slope_pos).mp h1
-      nlinarith only [h2, hC_slope_pos]
-    have h_comb : C_slope ^ 2 * |T| + C_slope * l + C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4) + 2 ≤
-        p_min_ab / 4 * (m : ℝ) := by
-      have h1 : C_slope ^ 2 * |T| ≤ 6 * C_slope ^ 2 * u ^ 3 := by
-        calc C_slope ^ 2 * |T| ≤ C_slope ^ 2 * (6 * u ^ 3) := by gcongr
-          _ = 6 * C_slope ^ 2 * u ^ 3 := by ring
-      have h2 : C_slope * l ≤ 110 * C_slope * A_const * u := by
-        calc C_slope * l ≤ C_slope * (110 * A_const * u) := by gcongr
-          _ = 110 * C_slope * A_const * u := by ring
-      have h3 : C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4) = C_slope ^ 2 / 4 * u ^ 2 := by rw [← hu_sq]; ring
-      have hu2_ge : 100 ≤ u ^ 2 := by nlinarith only [hu_ge10]
-      have hC2_ge1 : 1 ≤ C_slope ^ 2 := by nlinarith only [hCsl_ge1]
-      have hu_nn : 0 ≤ u := by linarith only [hu_ge10]
-      have hCA_nn : 0 ≤ C_slope ^ 2 * A_const := mul_nonneg (sq_nonneg C_slope) (by linarith only [hA_ge1])
-      have h_t1_ca : 6 * C_slope ^ 2 * u ^ 3 ≤ 6 * C_slope ^ 2 * A_const * u ^ 3 := by
-        have : 6 * C_slope ^ 2 * u ^ 3 = (6 * C_slope ^ 2 * u ^ 3) * 1 := by ring
-        calc 6 * C_slope ^ 2 * u ^ 3 = (6 * C_slope ^ 2 * u ^ 3) * 1 := by ring
-          _ ≤ (6 * C_slope ^ 2 * u ^ 3) * A_const := mul_le_mul_of_nonneg_left hA_ge1 (by positivity)
-          _ = 6 * C_slope ^ 2 * A_const * u ^ 3 := by ring
-      have h_t2_ca : 110 * C_slope * A_const * u ≤ 2 * C_slope ^ 2 * A_const * u ^ 3 := by
-        have hCA1 : C_slope * A_const ≤ C_slope ^ 2 * A_const :=
-          mul_le_mul_of_nonneg_right (by nlinarith only [hCsl_ge1]) (by linarith only [hA_ge1])
-        have h110 : 110 * u ≤ 2 * (u * u ^ 2) := by nlinarith only [hu2_ge, hu_nn]
-        calc 110 * C_slope * A_const * u ≤ 110 * (C_slope ^ 2 * A_const) * u := by
-              nlinarith only [hCA1, hu_nn]
-          _ ≤ 2 * (C_slope ^ 2 * A_const) * (u * u ^ 2) := by
-              nlinarith only [h110, hCA_nn]
-          _ = 2 * C_slope ^ 2 * A_const * u ^ 3 := by ring
-      have h_t3_ca : C_slope ^ 2 / 4 * u ^ 2 ≤ C_slope ^ 2 * A_const * u ^ 3 := by
-        have hu2_le_u3 : u ^ 2 ≤ u ^ 3 := by nlinarith only [hu_ge10, sq_nonneg u]
-        calc C_slope ^ 2 / 4 * u ^ 2 ≤ C_slope ^ 2 * u ^ 2 := by nlinarith only [hC2_ge1, sq_nonneg u]
-          _ ≤ C_slope ^ 2 * u ^ 3 := mul_le_mul_of_nonneg_left hu2_le_u3 (sq_nonneg C_slope)
-          _ = (C_slope ^ 2 * u ^ 3) * 1 := by ring
-          _ ≤ (C_slope ^ 2 * u ^ 3) * A_const := mul_le_mul_of_nonneg_left hA_ge1 (by positivity)
-          _ = C_slope ^ 2 * A_const * u ^ 3 := by ring
-      have h_t4_ca : (2 : ℝ) ≤ C_slope ^ 2 * A_const * u ^ 3 := by
-        have h_u3_ge : 1000 ≤ u ^ 3 := by nlinarith only [hu_ge10, hu2_ge]
-        have h_ca_ge1 : 1 ≤ C_slope ^ 2 * A_const := by nlinarith only [hC2_ge1, hA_ge1]
-        nlinarith only [h_u3_ge, h_ca_ge1]
-      have h_rhs : 20 * C_slope ^ 2 * A_const * u ^ 3 ≤ p_min_ab / 4 * u ^ 4 := by
-        have hu3_nn : 0 ≤ u ^ 3 := pow_nonneg hu_nn 3
-        calc 20 * C_slope ^ 2 * A_const * u ^ 3 = (80 * C_slope ^ 2 * A_const) * (u ^ 3 / 4) := by ring
-          _ ≤ (p_min_ab * u) * (u ^ 3 / 4) := mul_le_mul_of_nonneg_right h_u_mul.le (by positivity)
-          _ = p_min_ab / 4 * u ^ 4 := by ring
-      have h_u_comb : C_slope ^ 2 * |T| + C_slope * l + C_slope ^ 2 * (Real.sqrt (m : ℝ) / 4) + 2 ≤
-          p_min_ab / 4 * u ^ 4 := by
-        have hCAu3_nn : 0 ≤ C_slope ^ 2 * A_const * u ^ 3 := mul_nonneg hCA_nn (pow_nonneg hu_nn 3)
-        linarith only [h1, h2, h3, h_t1_ca, h_t2_ca, h_t3_ca, h_t4_ca, h_rhs, hCAu3_nn]
-      simpa only [hu4] using h_u_comb
-    linarith only [h_t1, h_t2, h_comb]
+        p_min_ab / 4 * (m : ℝ) :=
+    ge9_strip_e_offset_bd_aux hp_min_pos hC_slope_pos hA_ge1 hc_p_pos h_cm_pos
+      hc_p_lo hc_p_hi hc_m_hi hD_diff hT_ub_u3 hl_nn hl_bd hu_ge10 hu_sq hu4 h_u_cond
   -- Exact density-ratio identity and strip lower bounds
   have h_ed_bij : ∀ (e0' d0' : ℕ) (_he : e0' ≤ j) (_hd : d0' ≤ m - j),
       ∑ y ∈ Finset.univ.filter (fun y : Fin m → Bool =>
@@ -13558,7 +13799,6 @@ lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
     have h1 : 1 / C_slope ≤ C_slope := le_trans hc_p_lo hc_p_hi
     have h2 : 1 ≤ C_slope * C_slope := (div_le_iff₀ hC_slope_pos).mp h1
     nlinarith only [h2, hC_slope_pos]
-  have hl_nn : 0 ≤ l := by dsimp [l]; positivity
   -- Helper proving `fwd(e0', d0')` lower bound for any `(e0', d0')` in either strip
   have h_fwd_pt : ∀ d0' : ℕ, |((d0' : ℝ) - d0)| ≤ Real.sqrt (m : ℝ) / 4 →
       1 ≤ d0' → d0' ≤ m - j - 1 →
@@ -13612,192 +13852,11 @@ lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
         _ = p_min_ab * u ^ 4 := by ring
     rw [← hu_sq, ← hu4]
     nlinarith only [hu_ge10, hu2_ge, h72_u3]
-  let D_pos_set := Finset.Icc (Nat.ceil (d0 + Real.sqrt (m : ℝ) / 8)) (Nat.floor (d0 + Real.sqrt (m : ℝ) / 4))
-  let D_neg_set := Finset.Icc (Nat.ceil (d0 - Real.sqrt (m : ℝ) / 4)) (Nat.floor (d0 - Real.sqrt (m : ℝ) / 8))
-  have h_sqrt_ge32 : (32 : ℝ) ≤ Real.sqrt (m : ℝ) := by
-    have : (32 : ℝ) ^ 2 ≤ (m : ℝ) := by linarith only [hm_ge_1024]
-    rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 32)]
-    exact Real.sqrt_le_sqrt this
-  have h_d_pos_valid : ∀ d0' ∈ D_pos_set,
-      Real.sqrt (m : ℝ) / 8 ≤ (d0' : ℝ) - d0 ∧ (d0' : ℝ) - d0 ≤ Real.sqrt (m : ℝ) / 4 ∧
-      1 ≤ d0' ∧ d0' ≤ m - j - 1 := fun d0' hd0' =>
-    ge9_d_pos_valid_aux hp_min_pos h_sqrt_pos h_d0_lo h_d0_hi h_sqrt_small hd0'
-  have h_d_neg_valid : ∀ d0' ∈ D_neg_set,
-      Real.sqrt (m : ℝ) / 8 ≤ d0 - (d0' : ℝ) ∧ d0 - (d0' : ℝ) ≤ Real.sqrt (m : ℝ) / 4 ∧
-      1 ≤ d0' ∧ d0' ≤ m - j - 1 := fun d0' hd0' =>
-    ge9_d_neg_valid_aux hp_min_pos h_sqrt_pos h_d0_lo h_d0_hi h_sqrt_small hd0'
-  have h_Icc_card_ge : ∀ a_r b_r : ℝ, 0 ≤ a_r → Real.sqrt (m : ℝ) / 8 ≤ b_r - a_r →
-      Real.sqrt (m : ℝ) / 16 ≤ ((Finset.Icc (Nat.ceil a_r) (Nat.floor b_r)).card : ℝ) :=
-    fun a_r b_r ha0' hgap => ge9_strip_icc_card_aux m h_sqrt_ge32 a_r b_r ha0' hgap
-  have hD_pos_card : Real.sqrt (m : ℝ) / 16 ≤ (D_pos_set.card : ℝ) :=
-    h_Icc_card_ge (d0 + Real.sqrt (m : ℝ) / 8) (d0 + Real.sqrt (m : ℝ) / 4) (by positivity) (by linarith only [h_sqrt_pos])
-  have hD_neg_card : Real.sqrt (m : ℝ) / 16 ≤ (D_neg_set.card : ℝ) :=
-    h_Icc_card_ge (d0 - Real.sqrt (m : ℝ) / 4) (d0 - Real.sqrt (m : ℝ) / 8)
-      (sub_nonneg.mpr (le_trans (by linarith only [h_sqrt_small] : Real.sqrt (m : ℝ) / 4 ≤ p_min_ab * (5 / 12) * (m : ℝ)) h_d0_lo)) (by linarith only [h_sqrt_pos])
-  have h_pt_hit : ∀ d0' : ℕ, |((d0' : ℝ) - d0)| ≤ Real.sqrt (m : ℝ) / 4 →
-      1 ≤ d0' → d0' ≤ m - j - 1 →
-      (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
-        ∑ y ∈ Finset.univ.filter (fun y : Fin m → Bool =>
-          (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card = e_of_d d0' ∧
-          (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card = d0'),
-          (∏ i : Fin m, (if y i then v else 1 - v)) := by
-    intro d0' hd_abs hd_lo hd_hi
-    obtain ⟨⟨_, he_hi⟩, h_fwd, _, h_exp⟩ := h_fwd_pt d0' hd_abs hd_lo hd_hi
-    have he_le_j : e_of_d d0' ≤ j := by omega
-    have hd_le_mj : d0' ≤ m - j := by omega
-    rw [h_ed_bij (e_of_d d0') d0' he_le_j hd_le_mj, h_dens_ratio (e_of_d d0') d0' he_le_j hd_le_mj]
-    have h_exp_g : Real.exp (-(m : ℝ) * R + g) ≤
-        Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ))) *
-          Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0))) := by
-      have h_mul := mul_le_mul_of_nonneg_left h_exp (Real.exp_pos (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)))).le
-      rw [← Real.exp_add] at h_mul ⊢
-      refine le_trans (Real.exp_le_exp.mpr ?_) h_mul
-      have h_tr : 0 ≤ T ^ 2 / (m : ℝ) := by positivity
-      have hCkl_nn : 0 ≤ C_kl := by dsimp [C_kl]; positivity
-      have h_kl_part : C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)) ≤ 2 * C_kl * (1 + T ^ 2 / (m : ℝ)) + 2 := by
-        nlinarith only [hCkl_nn, h_tr, h_l2_small]
-      have hl_eq : l = (2 * C_kl + 2) * (1 + T ^ 2 / (m : ℝ)) + g := rfl
-      linarith only [hl_eq, h_kl_part, h_tr, hCkl_nn]
-    calc (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)
-        ≤ (1 / (36 * (m : ℝ))) * (Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ))) *
-            Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0)))) := by
-          gcongr
-      _ = ((1 / (36 * (m : ℝ))) * Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)))) *
-            Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0))) := by ring
-      _ ≤ ((Nat.choose j (e_of_d d0') : ℝ) * a ^ (e_of_d d0') * (1 - a) ^ (j - e_of_d d0') *
-            ((Nat.choose (m - j) d0' : ℝ) * b ^ d0' * (1 - b) ^ ((m - j) - d0'))) *
-            Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0))) := by
-          gcongr
-      _ = (Nat.choose j (e_of_d d0') : ℝ) * (Nat.choose (m - j) d0' : ℝ) *
-            ((a ^ (e_of_d d0') * (1 - a) ^ (j - e_of_d d0')) *
-            (b ^ d0' * (1 - b) ^ ((m - j) - d0')) *
-            Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0)))) := by ring
-  have h_pos_sum : (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
-      ∑ y ∈ S_pos, (∏ i : Fin m, (if y i then v else 1 - v)) := by
-    let fib : ℕ → Finset (Fin m → Bool) := fun d0' => Finset.univ.filter (fun y : Fin m → Bool =>
-      (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card = e_of_d d0' ∧
-      (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card = d0')
-    have h_sub : D_pos_set.biUnion fib ⊆ S_pos := by
-      intro y hy
-      rw [Finset.mem_biUnion] at hy
-      rcases hy with ⟨d0', hd0', hy_fib⟩
-      have hd_v := h_d_pos_valid d0' hd0'
-      have hy' := (Finset.mem_filter.mp hy_fib).2
-      rw [Finset.mem_filter]
-      refine ⟨Finset.mem_univ y, ?_, ?_, ?_⟩
-      · rw [hy'.2]; exact hd_v.1
-      · rw [hy'.2]; exact hd_v.2.1
-      · rw [hy'.1, hy'.2]
-    have h_disj : Set.PairwiseDisjoint (D_pos_set : Set ℕ) fib := by
-      intro d1 _ d2 _ hne
-      dsimp [Function.onFun]; rw [Finset.disjoint_left]; intro y h1 h2
-      have h1' := (Finset.mem_filter.mp h1).2.2
-      have h2' := (Finset.mem_filter.mp h2).2.2
-      exact hne (by rw [← h1', h2'])
-    have h_sum_sub : ∑ y ∈ D_pos_set.biUnion fib, (∏ i : Fin m, (if y i then v else 1 - v)) ≤
-        ∑ y ∈ S_pos, (∏ i : Fin m, (if y i then v else 1 - v)) := by
-      refine Finset.sum_le_sum_of_subset_of_nonneg h_sub fun y _ _ => ?_
-      exact Finset.prod_nonneg fun i _ => by split_ifs <;> linarith only [hv0, hv1]
-    rw [Finset.sum_biUnion h_disj] at h_sum_sub
-    have h_each : ∀ d0' ∈ D_pos_set, (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
-        ∑ y ∈ fib d0', (∏ i : Fin m, (if y i then v else 1 - v)) := by
-      intro d0' hd0'
-      have hd_v := h_d_pos_valid d0' hd0'
-      exact h_pt_hit d0' (abs_le.mpr ⟨by linarith only [hd_v.1], hd_v.2.1⟩) hd_v.2.2.1 hd_v.2.2.2
-    have h_tot : (D_pos_set.card : ℝ) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) ≤
-        ∑ y ∈ S_pos, (∏ i : Fin m, (if y i then v else 1 - v)) := by
-      calc (D_pos_set.card : ℝ) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g))
-          = ∑ _d ∈ D_pos_set, ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) := by
-            rw [Finset.sum_const, nsmul_eq_mul]
-        _ ≤ ∑ d ∈ D_pos_set, ∑ y ∈ fib d, (∏ i : Fin m, (if y i then v else 1 - v)) :=
-            Finset.sum_le_sum h_each
-        _ ≤ ∑ y ∈ S_pos, (∏ i : Fin m, (if y i then v else 1 - v)) := h_sum_sub
-    have h_576 : (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
-        (D_pos_set.card : ℝ) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) := by
-      have h_mul := mul_le_mul_of_nonneg_right hD_pos_card (by positivity : 0 ≤ (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g))
-      have h_eq : (Real.sqrt (m : ℝ) / 16) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) =
-          (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) := by
-        have hm_sq : (m : ℝ) = Real.sqrt (m : ℝ) * Real.sqrt (m : ℝ) := (Real.mul_self_sqrt hm_real_pos.le).symm
-        conv_lhs => rw [hm_sq]
-        field_simp [h_sqrt_pos.ne']; ring
-      linarith only [h_mul, h_eq]
-    exact le_trans h_576 h_tot
-  have h_neg_sum : (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
-      ∑ y ∈ S_neg, (∏ i : Fin m, (if y i then v else 1 - v)) := by
-    let fib : ℕ → Finset (Fin m → Bool) := fun d0' => Finset.univ.filter (fun y : Fin m → Bool =>
-      (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card = e_of_d d0' ∧
-      (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card = d0')
-    have h_sub : D_neg_set.biUnion fib ⊆ S_neg := by
-      intro y hy
-      rw [Finset.mem_biUnion] at hy
-      rcases hy with ⟨d0', hd0', hy_fib⟩
-      have hd_v := h_d_neg_valid d0' hd0'
-      have hy' := (Finset.mem_filter.mp hy_fib).2
-      rw [Finset.mem_filter]
-      refine ⟨Finset.mem_univ y, ?_, ?_, ?_⟩
-      · rw [hy'.2]; exact hd_v.1
-      · rw [hy'.2]; exact hd_v.2.1
-      · rw [hy'.1, hy'.2]
-    have h_disj : Set.PairwiseDisjoint (D_neg_set : Set ℕ) fib := by
-      intro d1 _ d2 _ hne
-      dsimp [Function.onFun]; rw [Finset.disjoint_left]; intro y h1 h2
-      have h1' := (Finset.mem_filter.mp h1).2.2
-      have h2' := (Finset.mem_filter.mp h2).2.2
-      exact hne (by rw [← h1', h2'])
-    have h_sum_sub : ∑ y ∈ D_neg_set.biUnion fib, (∏ i : Fin m, (if y i then v else 1 - v)) ≤
-        ∑ y ∈ S_neg, (∏ i : Fin m, (if y i then v else 1 - v)) := by
-      refine Finset.sum_le_sum_of_subset_of_nonneg h_sub fun y _ _ => ?_
-      exact Finset.prod_nonneg fun i _ => by split_ifs <;> linarith only [hv0, hv1]
-    rw [Finset.sum_biUnion h_disj] at h_sum_sub
-    have h_each : ∀ d0' ∈ D_neg_set, (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
-        ∑ y ∈ fib d0', (∏ i : Fin m, (if y i then v else 1 - v)) := by
-      intro d0' hd0'
-      have hd_v := h_d_neg_valid d0' hd0'
-      exact h_pt_hit d0' (abs_le.mpr ⟨by linarith only [hd_v.2.1], by linarith only [hd_v.1]⟩) hd_v.2.2.1 hd_v.2.2.2
-    have h_tot : (D_neg_set.card : ℝ) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) ≤
-        ∑ y ∈ S_neg, (∏ i : Fin m, (if y i then v else 1 - v)) := by
-      calc (D_neg_set.card : ℝ) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g))
-          = ∑ _d ∈ D_neg_set, ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) := by
-            rw [Finset.sum_const, nsmul_eq_mul]
-        _ ≤ ∑ d ∈ D_neg_set, ∑ y ∈ fib d, (∏ i : Fin m, (if y i then v else 1 - v)) :=
-            Finset.sum_le_sum h_each
-        _ ≤ ∑ y ∈ S_neg, (∏ i : Fin m, (if y i then v else 1 - v)) := h_sum_sub
-    have h_576 : (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
-        (D_neg_set.card : ℝ) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) := by
-      have h_mul := mul_le_mul_of_nonneg_right hD_neg_card (by positivity : 0 ≤ (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g))
-      have h_eq : (Real.sqrt (m : ℝ) / 16) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) =
-          (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) := by
-        have hm_sq : (m : ℝ) = Real.sqrt (m : ℝ) * Real.sqrt (m : ℝ) := (Real.mul_self_sqrt hm_real_pos.le).symm
-        conv_lhs => rw [hm_sq]
-        field_simp [h_sqrt_pos.ne']; ring
-      linarith only [h_mul, h_eq]
-    exact le_trans h_576 h_tot
-  refine ⟨h_pos_sum, h_neg_sum, fun y hy => ?_⟩
-  let e_y := (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card
-  let d_y := (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card
-  have hd_abs : |(d_y : ℝ) - d0| ≤ Real.sqrt (m : ℝ) / 4 := by
-    rcases Finset.mem_union.mp hy with hp | hn
-    · have hp' := (Finset.mem_filter.mp hp).2
-      exact abs_le.mpr ⟨by linarith only [hp'.1], hp'.2.1⟩
-    · have hn' := (Finset.mem_filter.mp hn).2
-      exact abs_le.mpr ⟨by linarith only [hn'.2.1], by linarith only [hn'.1]⟩
-  have he_eq : e_y = e_of_d d_y := by
-    rcases Finset.mem_union.mp hy with hp | hn
-    · exact (Finset.mem_filter.mp hp).2.2.2
-    · exact (Finset.mem_filter.mp hn).2.2.2
-  have hd_1 : 1 ≤ d_y := by
-    by_contra hlt
-    have hdy0 : (d_y : ℝ) = 0 := by
-      have : d_y = 0 := by omega
-      rw [this, Nat.cast_zero]
-    rw [abs_le] at hd_abs; linarith only [hd_abs.1, h_d0_lo, h_sqrt_small, hdy0]
-  have hd_mj : d_y ≤ m - j - 1 := by
-    by_contra hgt
-    have h_ge : ((m - j : ℕ) : ℝ) ≤ (d_y : ℝ) := by exact_mod_cast (by omega : m - j ≤ d_y)
-    rw [abs_le] at hd_abs; linarith only [hd_abs.2, h_d0_hi, h_sqrt_small, h_ge]
-  have h_pt := h_fwd_pt d_y hd_abs hd_1 hd_mj
-  rw [he_eq]
-  exact h_pt.2.2.1
+  have hCkl_nn : 0 ≤ C_kl := by dsimp [C_kl]; positivity
+  have hl_eq : l = (2 * C_kl + 2) * (1 + T ^ 2 / (m : ℝ)) + g := by dsimp [l, A_const]; ring
+  exact ge9_strip_hit_core_aux x e_of_d hm_real_pos hm_ge_1024 h_sqrt_pos hp_min_pos
+    hv_pos.le (by linarith only [h1mv_pos]) hCkl_nn h_l2_small hl_eq
+    h_d0_lo h_d0_hi h_sqrt_small h_ed_bij h_dens_ratio h_fwd_pt
 
 open Classical in
 private lemma ge9_prob_list_exists_aux {m N_list g_max : ℕ}
@@ -14242,7 +14301,7 @@ lemma ge9_two_strip_block_achievability {p_min_ab C_slope : ℝ}
   let M0 : ℕ := max M0_s (max 16 (Nat.ceil (2 / c_hit + 10)))
   refine ⟨M0, M_err, C_list, le_trans hM0_s16 (le_max_left _ _), hM_err_pos, hC_list_pos, ?_⟩
   intro m hm p q hq0 hqp hp1 v a b D_plus D_minus c_plus c_minus R
-    ha0 ha1 hb0 hb1 hv0 hv1 hc_p_lo hc_p_hi hc_m_lo hc_m_hi hD_diff hR_pos
+    ha0 ha1 hb0 hb1 _hv0 _hv1 hc_p_lo hc_p_hi hc_m_lo hc_m_hi hD_diff hR_pos
   have hm_s : M0_s ≤ m := le_trans (le_max_left _ _) hm
   have hm_16 : 16 ≤ m := le_trans (le_trans (le_max_left 16 _) (le_max_right M0_s _)) hm
   have hm_c : Nat.ceil (2 / c_hit + 10) ≤ m :=
