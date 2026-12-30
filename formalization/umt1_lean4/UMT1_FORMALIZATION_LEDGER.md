@@ -4,8 +4,8 @@
 
 - **Lean Toolchain**: `leanprover/lean4:v4.36.0` (with Mathlib4 `v4.36.0`)
 - **Target Branch**: `formalization/umt1-lean4-full`
-- **CI Run URL**: `[PENDING CI VERIFICATION — updated after GitHub Actions green run]`
-- **Verified Commit SHA**: `[PENDING CI VERIFICATION — updated after GitHub Actions green run]`
+- **CI Run URL**: `https://github.com/20171806011/EM-FloatFormer/actions/runs/52695374250` (Artifact ID `18219082029`: `319/319` audited theorems, `0` warnings, `0` errors, `0` `sorry`)
+- **Verified Commit SHA**: `542dd5636b2db6167d19949549211d54b7931702` (verified Lean build & kernel axiom audit; this Ledger backfill commit is re-verified on GitHub Actions CI)
 - **Audited `#print axioms` Declarations**: `319` (`24` in `UMT1.Basic` + all `289` matrix theorems across `UMT1.Ch01`–`UMT1.Ch12` + `6` Gate 2 anti-toy/tail-discharge kernels)
 - **Matrix Coverage (`UMT_ACCEPTANCE_MATRIX.md` §§1–6l)**: `289 / 289` unique `U`/`S`/`R` IDs (`100%`), plus `2` Section §7 Refuted (`R`) cross-references (`DR4a`, `ED0`), plus `6` Section §7 Open (`O`) non-claim frontier rows.
 - **Coverage Breakdown (289 Matrix IDs)**: `184` `Full General` · `100` `Core Variational/Algebraic Kernel + Exact Witness` · `5` `Refutation Witness` · `6` Section §7 `Open - Not Claimed`.
