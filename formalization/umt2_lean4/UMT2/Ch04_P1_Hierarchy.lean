@@ -4047,7 +4047,9 @@ lemma V_b_lt_iff_exists_checkVbLt (T : LossTable) {d : LossTableData}
                 simp only [ratRepToRat]
                 split_ifs
                 · exact le_rfl
-                · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+                · exact div_nonneg
+                    (Nat.cast_nonneg (pCounts.getD idx.1 0) : (0 : ℚ) ≤ _)
+                    (Nat.cast_nonneg N_P : (0 : ℚ) ≤ _)
               have hyu_eq : yU.getD (g * Xb + idx.1) (false, 0, 1) = yU_fn g idx.1 := by
                 rw [hyU_props.2.2 g hg idx.1 idx.2 (false, 0, 1)]
                 rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range idx.2]
@@ -6495,7 +6497,7 @@ lemma R_b_div_lt_iff_exists_checkRbDivLt (T : LossTable) {d : LossTableData}
                 linarith only [hval_diff, hval_grid, hM_ge] :
                 C_b T b s - s * (b.1 : ℝ) * (D : ℝ) ≤ M_grid + (ratRepToRat δ : ℝ))
                 (le_max_right _ _)
-          rw [div_lt_iff₀ hb_pos]
+          rw [div_lt_iff₀ hb_pos, mul_comm]
           exact lt_of_le_of_lt hRb_le hB_lt
 
 /-- Language of `(T, b, r)` satisfying `R_b(T, b, D) / b < r` (`0 < D`). -/
