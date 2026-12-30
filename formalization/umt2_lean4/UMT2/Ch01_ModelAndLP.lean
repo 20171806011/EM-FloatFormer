@@ -6731,7 +6731,7 @@ private lemma hasLCoverSize_of_block_cover (T : LossTable) (b k : ℕ+) (D : ℚ
         (k.1 : ℝ) * ((b.1 : ℝ) * (D : ℝ)) :=
       (Finset.mem_filter.mp hu).2.2
     have hfin_b_eq : ∀ i : Fin b.1, i = ⟨0, b.2⟩ := fun i =>
-      Fin.ext (Nat.eq_zero_of_lt_one (hb_eq1 ▸ i.2))
+      Fin.ext (by have hi : i.1 < 1 := hb_eq1 ▸ i.2; change i.1 = 0; omega)
     have hstep : ∀ j : Fin k.1,
         ∑ a : Fin T.A, (decL j (q j)).probs a * (T.c (u j) (q j) a : ℝ) ≤
           cost_of (cs_of n m j) (block1 u j) := by
@@ -8110,8 +8110,8 @@ theorem method_of_types_achievability (T : LossTable) (b : ℕ+) (D : ℚ) (hD0 
     exact final_L_rate_step T b k D hD0 hb1 hL_cov hlogTotal_le
   refine ⟨le_of_forall_pos_lt_add (fun ε hε => ?_), fun hb1 =>
       le_of_forall_pos_lt_add (fun ε hε => ?_)⟩
-  · linarith only [(h_eps (ε / 2) (half_pos hε)).1]
-  · linarith only [(h_eps (ε / 2) (half_pos hε)).2 hb1]
+  · linarith only [hε, (h_eps (ε / 2) (half_pos hε)).1]
+  · linarith only [hε, (h_eps (ε / 2) (half_pos hε)).2 hb1]
 
 private lemma mul_log2_fracCover_le_R_b_zero (T : LossTable) (b : ℕ+) :
     (b.1 : ℝ) * log2 (fracCover (zeroCoverHypergraph T 0)) ≤ R_b T b 0 := by
