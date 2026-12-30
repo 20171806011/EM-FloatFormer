@@ -1977,7 +1977,6 @@ private lemma card_filter_pi {α : Type*} [Fintype α] [DecidableEq α] {β : α
   rw [h1, h2, h3]
   refine Finset.prod_congr rfl (fun a _ => ?_)
   rw [Fintype.card_subtype]
-  exact filter_card_congr_dec _ _ _ _
 
 private def permTest_coordEquiv (k : ℕ+) {M_size : ℕ} (hM : 0 < M_size) (k₂ : ℕ) :
     (Fin k.1 × Fin M_size) ⊕ Fin k₂ ≃ Fin (k.1 * M_size + k₂) where
@@ -2463,6 +2462,13 @@ private lemma permTest_uvNu_C_eq (T : PermTest) (P : CompilerParams) (L : LossTa
         then μ w else 0 := by
   ext x
   dsimp only [permTest_uvNu]
+  trans ∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q), ∑ w : Word L.X (k.1 * M.size + k₂),
+      if mc.2 ℓ = x then
+        (if (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+          permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v = mc.2
+        then μ w else 0)
+      else 0
+  · exact Finset.sum_congr rfl (fun mc _ => ite_sum_zero _ _ _)
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl (fun w _ => ?_)
   have hlt : (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
@@ -2489,8 +2495,8 @@ private lemma permTest_uvNu_C_eq (T : PermTest) (P : CompilerParams) (L : LossTa
       refine Finset.sum_congr rfl (fun mc _ => ?_)
       by_cases hmc : mc = mc0
       · subst hmc
-        have hc1 := (hiff mc).mpr rfl
-        simp only [hc1, hcx, ↓reduceIte]
+        have hc1 := (hiff mc0).mpr rfl
+        simp only [mc0, hc1, hcx, ↓reduceIte]
       · have hc1 : ¬ ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf =
             mc.1.1 ∧
             permTest_centerOfRaw T P M k jV
@@ -2541,7 +2547,7 @@ private lemma permTest_uvNu_pr_eq (T : PermTest) (P : CompilerParams) (L : LossT
     · intro h; subst h; exact ⟨rfl, rfl⟩
   by_cases hne : mainSig P ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf) ℓ ≠
       permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v ℓ
-  · refine Eq.trans ?_ (ite_cond_eq_true _ _ (eq_true hne)).symm
+  · refine Eq.trans ?_ (ite_eq_left_of_eq_true _ _ (eq_true hne)).symm
     have hs' : (∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
         if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then
           (if (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
@@ -2551,8 +2557,8 @@ private lemma permTest_uvNu_pr_eq (T : PermTest) (P : CompilerParams) (L : LossT
       refine Finset.sum_congr rfl (fun mc _ => ?_)
       by_cases hmc : mc = mc0
       · subst hmc
-        have hc1 := (hiff mc).mpr rfl
-        simp only [hc1, hne, ↓reduceIte]
+        have hc1 := (hiff mc0).mpr rfl
+        simp only [mc0, hc1, hne, ↓reduceIte]
       · have hc1 : ¬ ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf =
             mc.1.1 ∧
             permTest_centerOfRaw T P M k jV
@@ -2560,7 +2566,7 @@ private lemma permTest_uvNu_pr_eq (T : PermTest) (P : CompilerParams) (L : LossT
           fun h => hmc ((hiff mc).mp h)
         simp only [hmc, hc1, ↓reduceIte, ite_self]
     rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-  · refine Eq.trans ?_ (ite_cond_eq_false _ _ (eq_false hne)).symm
+  · refine Eq.trans ?_ (ite_eq_right_of_eq_false _ _ (eq_false hne)).symm
     refine Finset.sum_eq_zero (fun mc _ => ?_)
     by_cases hmc : mc = mc0
     · subst hmc; simp only [mc0, hne, ↓reduceIte]
@@ -2709,7 +2715,7 @@ private lemma permTest_uvPx_buf_eq (P : CompilerParams) (L : LossTable)
       refine Finset.sum_congr rfl (fun m _ => ?_)
       by_cases hm1 : m = m0
       · subst hm1
-        have heq := (hm_eq m).mpr ⟨hwy, rfl⟩
+        have heq := (hm_eq m0).mpr ⟨hwy, rfl⟩
         simp only [heq, ↓reduceIte]
       · have hne : w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v))) ≠
             Fin.cast hX.symm ⟨m.1 * P.N_buf + y.1, by
