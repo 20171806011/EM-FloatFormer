@@ -100,19 +100,27 @@ explicitly as theorem hypotheses.
 
 ### 3.4 `UMT2.Ch04_ArithmeticHierarchyAndS` — Arithmetic Hierarchy, Compiler & Conditional `S`-Reductions
 
+`UMT2.Ch04_ArithmeticHierarchyAndS` aggregates and re-exports five modular sub-files:
+`UMT2.Ch04_P0_Coding` (computable `Nat`/`Rat`/`LossTable` coding), `UMT2.Ch04_P1_Hierarchy`
+(arithmetic hierarchy upper bounds), `UMT2.Ch04_P2_GridAndPermTest` (Lipschitz continuity,
+scaling & `PermTest` compiler definitions), `UMT2.Ch04_P3_Combinatorics` (Pinsker, method of types,
+32-color balanced partition & `permTest_completeness`), and `UMT2.Ch04_P4_Soundness`
+(`permTest_soundness_core`, `permTest_equality_iff`, `permTest_gap_transfer` and `S`-reductions
+in the `Ch04` chain).
+
 | Lean Constant | Classification | Summary of Formalized Claim |
 |---|---|---|
-| `UMT2.R_J_lt_iff_exists_pow`, `UMT2.R_J_lt_in_Sigma01`, `UMT2.R_J_fixed_lt_in_Sigma01` | `[Full General]` | Exact `Sigma01` upper bounds for rational `< r` and fixed-cut `< r₀` decision sets of `R_J`. |
-| `UMT2.R_J_ge_in_Pi01`, `UMT2.R_J_le_eq_in_Pi02` | `[Full General]` | Exact `Pi01` upper bound for `R_J >= r` and `Pi02` upper bounds for `R_J <= r` and `R_J = r`. |
-| `UMT2.R_b_div_gt_in_Sigma01`, `UMT2.R_b_div_lt_in_Sigma01`, `UMT2.strict_advantage_in_Sigma01`, `UMT2.attaining_block_in_Sigma02`, `UMT2.recognition_in_Sigma03` | `[Full General]` | Exact arithmetic-hierarchy upper bounds (`Sigma01`, `Sigma02`, `Sigma03`) for finite-block advantage, attainment, and computable-rate recognition. |
-| `UMT2.price_perturbation_R_J_lip`, `UMT2.finite_grid_rounding_error`, `UMT2.bounded_alphabet_nonuniform_decidability` | `[Full General]` | Continuity of `R_J` in table prices, grid-rounding bound, and nonuniform decidability on bounded alphabets `X <= m`. |
-| `UMT2.parallel_product_rate_scaling`, `UMT2.margin_amplification` | `[Full General]` | Exact rate scaling `R_J (parallelProduct T m) = m * R_J T` and constant-margin amplification. |
-| `UMT2.cofinite_or_noncomputable_index_reduction`, `UMT2.Liouville_transcendence_criterion` | `[Full General]` | Index-set `Sigma03` reduction helper and Diophantine Liouville criterion. |
-| `UMT2.permTestToLossTable_computable`, `UMT2.klDiv_ge_two_sq_tv`, `UMT2.method_of_types_card_lower_bound`, `UMT2.one_coord_domination_3_1`, `UMT2.coloring_lemma_5_1` | `[Full General]` | Computable `PermTest -> LossTable` compiler, Pinsker inequality, type-cardinality bound, single-coordinate domination, and 32-color balanced-partition lemma. |
-| `UMT2.permTest_completeness`, `UMT2.permTest_soundness`, `UMT2.permTest_equality_iff`, `UMT2.permTest_gap_transfer` | `[Full General]` | Unconditional completeness, soundness, equality, and additive-vs-separated gap transfer for compiled `PermTest` instances. |
-| `UMT2.attaining_block_Sigma02_direct` | `[Full General]` | `S`-free structural `Sigma02` kernel: `FiniteEnumSet` `Sigma02`-completeness and reduction from `e/2`-block selectors to `e`-approximators. |
-| `UMT2.strict_cut_Sigma01_hard_cond`, `UMT2.strict_cut_Sigma01_hard_mathlib_cond`, `UMT2.complement_cut_Pi01_hard_cond`, `UMT2.complement_cut_Pi01_hard_mathlib_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | Conditional `Sigma01` / `Pi01` completeness for strict and complement rational cuts given `(hS : BCVIIPromise C)`. |
-| `UMT2.approx_degree_0prime_cond`, `UMT2.approx_degree_0prime_mathlib_cond`, `UMT2.equality_Pi02_cond`, `UMT2.strict_advantage_Sigma01_cond`, `UMT2.fixed_dim_transfer_cond`, `UMT2.recognition_Sigma03_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | Conditional `0'` approximation hardness, `Pi02` equality completeness, strict-advantage `Sigma01`, fixed-dimension transfer, and `Sigma03` recognition hardness given `(hS : BCVIIPromise C)`. |
+| `UMT2.R_J_lt_iff_exists_pow`, `UMT2.R_J_lt_in_Sigma01`, `UMT2.R_J_fixed_lt_in_Sigma01` | `[Full General]` | (`P1`) Exact `Sigma01` upper bounds for rational `< r` and fixed-cut `< r₀` decision sets of `R_J`. |
+| `UMT2.R_J_ge_in_Pi01`, `UMT2.R_J_le_eq_in_Pi02` | `[Full General]` | (`P1`) Exact `Pi01` upper bound for `R_J >= r` and `Pi02` upper bounds for `R_J <= r` and `R_J = r`. |
+| `UMT2.R_b_div_gt_in_Sigma01`, `UMT2.R_b_div_lt_in_Sigma01`, `UMT2.strict_advantage_in_Sigma01`, `UMT2.attaining_block_in_Sigma02`, `UMT2.recognition_in_Sigma03` | `[Full General]` | (`P1`) Exact arithmetic-hierarchy upper bounds (`Sigma01`, `Sigma02`, `Sigma03`) for finite-block advantage, attainment, and computable-rate recognition. |
+| `UMT2.price_perturbation_R_J_lip`, `UMT2.finite_grid_rounding_error`, `UMT2.bounded_alphabet_nonuniform_decidability` | `[Full General]` | (`P2`) Continuity of `R_J` in table prices, grid-rounding bound, and nonuniform decidability on bounded alphabets `X <= m`. |
+| `UMT2.parallel_product_rate_scaling`, `UMT2.margin_amplification` | `[Full General]` | (`P2`) Exact rate scaling `R_J (parallelProduct T m) = m * R_J T` and constant-margin amplification. |
+| `UMT2.cofinite_or_noncomputable_index_reduction`, `UMT2.Liouville_transcendence_criterion` | `[Full General]` | (`P0`/`P2`) Index-set `Sigma03` reduction helper and Diophantine Liouville criterion. |
+| `UMT2.permTestToLossTable_computable`, `UMT2.klDiv_ge_two_sq_tv`, `UMT2.method_of_types_card_lower_bound`, `UMT2.one_coord_domination_3_1`, `UMT2.coloring_lemma_5_1` | `[Full General]` | (`P2`/`P3`) Computable `PermTest -> LossTable` compiler, Pinsker inequality, type-cardinality bound, single-coordinate domination, and 32-color balanced-partition lemma. |
+| `UMT2.permTest_completeness`, `UMT2.permTest_soundness`, `UMT2.permTest_soundness_core`, `UMT2.permTest_equality_iff`, `UMT2.permTest_gap_transfer` | `[Full General]` | (`P3`/`P4`/`Ch04`) Unconditional completeness, soundness, equality, and additive-vs-separated gap transfer for compiled `PermTest` instances. |
+| `UMT2.attaining_block_Sigma02_direct` | `[Full General]` | (`Ch04`) `S`-free structural `Sigma02` kernel: `FiniteEnumSet` `Sigma02`-completeness and reduction from `e/2`-block selectors to `e`-approximators. |
+| `UMT2.strict_cut_Sigma01_hard_cond`, `UMT2.strict_cut_Sigma01_hard_mathlib_cond`, `UMT2.complement_cut_Pi01_hard_cond`, `UMT2.complement_cut_Pi01_hard_mathlib_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | (`Ch04`) Conditional `Sigma01` / `Pi01` completeness for strict and complement rational cuts given `(hS : BCVIIPromise C)`. |
+| `UMT2.approx_degree_0prime_cond`, `UMT2.approx_degree_0prime_mathlib_cond`, `UMT2.equality_Pi02_cond`, `UMT2.strict_advantage_Sigma01_cond`, `UMT2.fixed_dim_transfer_cond`, `UMT2.recognition_Sigma03_cond` | `[Core Structural/Conditional Kernel + Exact Witness]` | (`Ch04`) Conditional `0'` approximation hardness, `Pi02` equality completeness, strict-advantage `Sigma01`, fixed-dimension transfer, and `Sigma03` recognition hardness given `(hS : BCVIIPromise C)`. |
 
 ### 3.5 `UMT2.Ch05_BinaryLiftAndTwoPrices` — Binary Lift, Dichotomy & Two-Price Minimality
 

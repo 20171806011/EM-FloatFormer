@@ -1497,8 +1497,10 @@ lemma twoScaleMetric_live_aux_eq_affine (ρ : LossTable)
   rw [twoScaleMetric_live_aux]
   rcases hbin x q act with h0 | h1
   · simp [h0]
-  · have hne : ρ.c x q act ≠ 0 := by rw [h1]; exact one_ne_zero
-    simp only [hne, ↓reduceIte, h1, Rat.cast_one]
+  · have hc_ne : ¬(u = u ∧ ρ.c x q act = 0) :=
+      fun h => by rw [h1] at h; exact one_ne_zero h.2
+    simp only [hc_ne, ↓reduceIte]
+    rw [h1, Rat.cast_one]
     ring
 
 /-- Unscaled linear deficit `r_t'(x) = 1 - ((P_0 - 1) / d_0) * (x - d_0)` in `(21.5)`. -/
@@ -3267,12 +3269,14 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
           ring
         have hsplit_tot := fin_pred_sum_split
           (fun xuv => if νL xuv = 0 then (0 : ℝ) else νL xuv * log2 (νL xuv)) OutSet
-        have hbin : binEntropy b_U =
-            -(b_U * log2 b_U) - (if 1 - b_U = 0 then 0 else (1 - b_U) * log2 (1 - b_U)) := by
+        have hsum : binEntropy b_U =
+            -(b_U * log2 b_U + (if 1 - b_U = 0 then 0 else (1 - b_U) * log2 (1 - b_U))) := by
           unfold binEntropy shannonEntropy
           rw [Fintype.sum_bool]
-          simp only [↓reduceIte, hbU_pos.ne']
-          ring
+          simp [hbU_pos.ne']
+        have hbin : binEntropy b_U =
+            -(b_U * log2 b_U) - (if 1 - b_U = 0 then 0 else (1 - b_U) * log2 (1 - b_U)) := by
+          rw [hsum]; ring
         unfold shannonEntropy
         linarith
       have hH_out_ub :

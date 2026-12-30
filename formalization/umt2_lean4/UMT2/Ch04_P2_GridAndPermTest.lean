@@ -8101,7 +8101,7 @@ private lemma tableEntryRep_mainCost_eq (T : PermTest) (P : CompilerParams) (c :
           rw [ratRepToRat_add, ratRepToRat_add, ratRepToRat_mul, heps_val,
             hprobePsi_eq, hBEq, hlS]
           rw [show ratRepToRat (false, P.B, 1) = (P.B : ℚ) from by simp [ratRepToRat]]
-          congr 2; congr 1
+          congr 2
           rw [ratRepToRat_ratSumRange, hqEq, hM0Eq]
           refine Finset.sum_congr rfl (fun ℓ _ => ?_)
           rw [ratRepToRat_mul, ratRepToRat_sub]
@@ -8324,12 +8324,11 @@ private lemma tableEntryRep_eq_of_params (T : PermTest) (P : CompilerParams) (c 
 
 private lemma tableEntryRep_dims_eq_params (T : PermTest) (D r0 rt : ℚ) :
     let c := makeCtx (ratToRatRep D) (ratToRatRep r0) (encodePermTest T) (ratToRatRep rt)
-    let P := compilerParamsOf T D r0 rt
-    cn_M (ctx_cn c) = P.M ∧
-    cn_M0 (ctx_cn c) * cn_M0 (ctx_cn c) + cn_M0 (ctx_cn c) ^ cn_q (ctx_cn c) =
-      P.M0 * P.M0 + P.M0 ^ P.q ∧
-    2 * (cn_q (ctx_cn c) * cn_N_buf (ctx_cn c)) = 2 * (P.q * P.N_buf) := by
-  intro c _P
+    let L := permTestToLossTable T D r0 rt
+    cn_M (ctx_cn c) = L.X ∧
+    cn_M0 (ctx_cn c) * cn_M0 (ctx_cn c) + cn_M0 (ctx_cn c) ^ cn_q (ctx_cn c) = L.Q ∧
+    2 * (cn_q (ctx_cn c) * cn_N_buf (ctx_cn c)) = L.A := by
+  intro c L
   have hf := decodePermTest_fields_of_encode T
   have hcn_eq : ctx_cn c = buildCompiledNums (ratToRatRep D) (ratToRatRep r0) T.numGens
       (T.words.map (List.map intToIntRep)) (opRelList T) (ratToRatRep rt) := by
@@ -8339,20 +8338,16 @@ private lemma tableEntryRep_dims_eq_params (T : PermTest) (D r0 rt : ℚ) :
   rw [← hcn_eq] at hbp
   rcases hbp with ⟨_, _, _, _, hqEq, _, _, _, _, _, _, _, _, hNEq, _, hM0Eq, hMEq, _⟩
   refine ⟨hMEq, ?_, ?_⟩
-  · rw [hM0Eq, hqEq]
-  · rw [hqEq, hNEq]
+  · rw [hM0Eq, hqEq]; rfl
+  · rw [hqEq, hNEq]; rfl
 
 private lemma tableEntryRep_entry_eq_params (T : PermTest) (D r0 rt : ℚ) :
     let c := makeCtx (ratToRatRep D) (ratToRatRep r0) (encodePermTest T) (ratToRatRep rt)
-    let P := compilerParamsOf T D r0 rt
-    ∀ (x : Fin P.M) (q : Fin (P.M0 * P.M0 + P.M0 ^ P.q)) (a : Fin (2 * (P.q * P.N_buf))),
-      encodeRatRep (tableEntryRep c x.1 q.1 a.1) =
-        encodeRat (if a.1 < P.q * P.N_buf then
-          (mainQuestionCostQ T P (x.1 / P.N_buf) q.1 (a.1 / P.N_buf) +
-            bufCostQ P ⟨x.1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩
-              ⟨a.1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩) / P.denom
-          else P.P0 / P.denom) := by
-  intro c P
+    let L := permTestToLossTable T D r0 rt
+    ∀ (x : Fin L.X) (q : Fin L.Q) (a : Fin L.A),
+      encodeRatRep (tableEntryRep c x.1 q.1 a.1) = encodeRat (L.c x q a) := by
+  intro c L x q a
+  let P := compilerParamsOf T D r0 rt
   have hf := decodePermTest_fields_of_encode T
   have hrels_eq : ctx_rels c = opRelList T := by
     dsimp only [c, makeCtx, ctx_rels]
@@ -8373,11 +8368,11 @@ private lemma tableEntryRep_entry_eq_params (T : PermTest) (D r0 rt : ℚ) :
     hHEq, hNEq, hN0Eq, hM0Eq, _hMEq, hP0Eq⟩
   have heps_val : ratRepToRat (ctx_eps c) = P.eps := by
     have : ctx_eps c = (false, 1, cn_epsInv (ctx_cn c)) := rfl
-    rw [this, hepsEq]
+    have heps_eq : (compilerParamsOf T D r0 rt).epsInv = P.epsInv := rfl
+    rw [this, hepsEq, heps_eq]
     unfold CompilerParams.eps ratRepToRat
     have hpos : P.epsInv ≠ 0 := P.epsInv_pos.ne'
     simp [hpos]
-    rfl
   have hP0_val : ratRepToRat (ctx_P0 c) = P.P0 := by
     have : ctx_P0 c = (false, cn_P0_nat (ctx_cn c), 1) := rfl
     rw [this, hP0Eq]
@@ -8391,8 +8386,15 @@ private lemma tableEntryRep_entry_eq_params (T : PermTest) (D r0 rt : ℚ) :
       ratRepToRat_effDRep]
     simp only [ratRepToRat_ratToRatRep]
     rfl
+  have hL_c : L.c x q a =
+      if a.1 < P.q * P.N_buf then
+        (mainQuestionCostQ T P (x.1 / P.N_buf) q.1 (a.1 / P.N_buf) +
+          bufCostQ P ⟨x.1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩
+            ⟨a.1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩) / P.denom
+      else P.P0 / P.denom := rfl
+  rw [hL_c]
   exact tableEntryRep_eq_of_params T P c rfl rfl rfl rfl hcn_g hwords_c htt_c hrels_eq hmW hnO
-    hlS hqEq hKEq hBEq hTEq hHEq hNEq hN0Eq hM0Eq heps_val hP0_val hden_val
+    hlS hqEq hKEq hBEq hTEq hHEq hNEq hN0Eq hM0Eq heps_val hP0_val hden_val x q a
 
 /-- Value equivalence between `tableEntryRep` on encoded `T` and `(permTestToLossTable T ...).c`. -/
 lemma tableEntryRep_eq_permTestToLossTable (T : PermTest) (D r0 rt : ℚ) :
@@ -8403,8 +8405,7 @@ lemma tableEntryRep_eq_permTestToLossTable (T : PermTest) (D r0 rt : ℚ) :
      2 * (cn_q (ctx_cn c) * cn_N_buf (ctx_cn c)) = L.A) ∧
     ∀ (x : Fin L.X) (q : Fin L.Q) (a : Fin L.A),
       encodeRatRep (tableEntryRep c x.1 q.1 a.1) = encodeRat (L.c x q a) :=
-  ⟨tableEntryRep_dims_eq_params T D r0 rt,
-    fun x q a => tableEntryRep_entry_eq_params T D r0 rt x q a⟩
+  ⟨tableEntryRep_dims_eq_params T D r0 rt, tableEntryRep_entry_eq_params T D r0 rt⟩
 
 lemma compilePermTestTableCode_eq (T : PermTest) (D r0 rt : ℚ) :
     compilePermTestTableCode (ratToRatRep D) (ratToRatRep r0) (encodePermTest T)

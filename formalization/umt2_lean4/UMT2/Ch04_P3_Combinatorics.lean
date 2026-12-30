@@ -4549,7 +4549,7 @@ private lemma permTest_g_le_P0 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
   refine le_trans (Finset.inf'_le (fun a : Fin L.A => ∑ x : Fin L.X, p x * (L.c x q a : ℝ))
     (Finset.mem_univ aPen)) ?_
   have hcost : ∀ x : Fin L.X, (L.c x q aPen : ℝ) = (P.P0 : ℝ) / (P.denom : ℝ) := by
-    intro x
+    intro _x
     change ((if aPen.1 < P.q * P.N_buf then _ else P.P0 / P.denom) : ℝ) = _
     have hnot : ¬ aPen.1 < P.q * P.N_buf := by dsimp [aPen]; omega
     simp [hnot]
