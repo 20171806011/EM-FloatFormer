@@ -3907,7 +3907,7 @@ private lemma probe_hzc_ne_ge_two_3_1 (P : CompilerParams) (hq_pos : 0 < P.q)
         have hdiv : ((P.q : ℝ) - 1) / (P.q : ℝ) ≤ _ :=
           div_le_div_of_nonneg_right hx0R hqR_pos.le
         have hq_id : ((P.q : ℝ) - 1) / (P.q : ℝ) = 1 - 1 / (P.q : ℝ) := by
-          field_simp [hqR_pos.ne']; ring
+          field_simp [hqR_pos.ne']
         linarith
       have hdU_C := sum_sub_le_dU_R (hqc₁_prob ℓ₀).2 ({x0} : Finset (Fin P.q))
       simp only [Finset.sum_singleton] at hdU_C
@@ -4257,13 +4257,12 @@ private lemma probe_hcontact_3_1 (T : PermTest) (P : CompilerParams)
                 hnear
               simp only [hnear_b, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
                 hpure_b, hF_m0, zero_ne_one]
-            have hj0_fin : Fin (9 ^ P.mWords) := ⟨j0, hj0⟩
             have hle_j0 := Finset.inf'_le (fun j : Fin (9 ^ P.mWords) =>
                 psiPolyQ P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j.1
                   (fun i => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩))
                   (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1
                     ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)))
-              (Finset.mem_univ hj0_fin)
+              (Finset.mem_univ (⟨j0, hj0⟩ : Fin (9 ^ P.mWords)))
             rw [← hprobe_eqQ] at hle_j0
             have hle_j0R : (probePsiQ T P xs : ℝ) ≤ (psiPolyQ P.mWords P.nOps (opRelList T)
                 (wordNameIdx T) T.accept j0
@@ -4480,7 +4479,7 @@ private lemma probe_hcontact_3_1 (T : PermTest) (P : CompilerParams)
                     ∑ c, if mainSig P (xs r).1 mIdx ≠ c mIdx then ν₁ (xs r, c) else 0 := by
                   intro r
                   by_cases hr_ne : mainSig P (xs r).1 mIdx ≠ affMap (tOfR r)
-                  · simp only [hr_ne, ↓reduceIte]
+                  · rw [ite_eq_left_of_eq_true _ _ (eq_true hr_ne)]
                     have hall : (∑ c, if mainSig P (xs r).1 mIdx ≠ c mIdx then
                         ν₁ (xs r, c) else 0) = ∑ c, ν₁ (xs r, c) := by
                       refine Finset.sum_congr rfl (fun c _ => ?_)
@@ -4488,10 +4487,13 @@ private lemma probe_hcontact_3_1 (T : PermTest) (P : CompilerParams)
                       · simp [h0]
                       · obtain ⟨r', hr', hcm⟩ := hm_support (xs r, c) h0
                         have hr_id : r' = r := xs_inj hr'
-                        subst hr_id; simp [hcm, hr_ne]
+                        subst hr_id
+                        have hne_c : mainSig P (xs r).1 mIdx ≠ c mIdx := by
+                          dsimp only at hcm; rw [hcm]; exact hr_ne
+                        rw [ite_eq_left_of_eq_true _ _ (eq_true hne_c)]
                     have hex_r : ∃ r' : Fin P.q, xs r' = xs r := ⟨r, rfl⟩
                     rw [hall, hν₁_sum_m (xs r), ite_eq_left_of_eq_true _ _ (eq_true hex_r)]
-                  · simp only [hr_ne, ↓reduceIte]
+                  · rw [ite_eq_right_of_eq_false _ _ (eq_false hr_ne)]
                     exact Finset.sum_nonneg (fun c _ => by
                       split_ifs <;> [exact hν₁.1 _; exact le_rfl])
                 calc
@@ -4828,7 +4830,7 @@ private lemma probe_domination_3_1 (T : PermTest) (P : CompilerParams)
         have hpsiR : -1 < (P.eps : ℝ) * (probePsiQ T P xs : ℝ) := by
           have h1 : (-1 : ℝ) < (P.eps * probePsiQ T P xs : ℝ) := by
             exact_mod_cast (abs_lt.mp hpsi_bd).1
-          push_cast at h1; exact h1
+          exact h1
         have hH_def : H = (P.B : ℝ) + (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
             ((V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ) -
               (V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ)) : ℝ))) +
