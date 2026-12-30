@@ -1622,12 +1622,10 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
                   · rw [hu, ← hsh]; exact hmod_ne m2 a0 (arc100_range _) ha0_spec.2
                 have hij' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 =
                     ((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 := hij
-                dsimp only [iu, r] at hne_mod
-                have hndvd : ¬ (3 : ℤ) ∣ ((a0.1 : ℤ) - arc100
-                    ((((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).2.1 + 20 -
-                      2 * (((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).2.1 - 1)) % 20)) :=
-                  fun hd => hne_mod (Int.dvd_iff_emod_eq_zero.mp hd)
-                simp only [hij', ↓reduceIte]; simp only [hndvd, ↓reduceIte]; norm_num
+                dsimp only [iu, r, jr] at hne_mod
+                simp only [hij', ↓reduceIte]; split_ifs with hdiv
+                · exfalso; exact hne_mod hdiv
+                · norm_num
               · by_cases hij1 : iu.1.1 = (jr.1.1 + 1) % 5
                 · have hne_j : ¬ (jr.1.1 = k ∨ jr.1.1 = (k + 2) % 5) := by
                     have hk5 := pku.1.2; have hj5 := jr.1.2; have hi5 := iu.1.2
@@ -1642,19 +1640,10 @@ lemma table100_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
                     have := jr.1.2; omega
                   have hij1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 =
                       (((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 + 1) % 5 := hij1
-                  dsimp only [iu, r] at hne_mod
-                  have hndvd : ¬ (3 : ℤ) ∣ ((a0.1 : ℤ) - arc100
-                      ((((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).2.1 + 19 -
-                        2 * (((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).2.1 - 1)) %
-                        20)) := by
-                    intro hd
-                    rw [show (((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).2.1 + 19 -
-                          2 * (((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).2.1 - 1)) =
-                        (((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).2.1 + 20 -
-                          (2 * (((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).2.1 - 1) + 1))
-                        by omega] at hd
-                    exact hne_mod (Int.dvd_iff_emod_eq_zero.mp hd)
-                  simp only [hij1', hj_ne, ↓reduceIte]; simp only [hndvd, ↓reduceIte]; norm_num
+                  dsimp only [iu, r, jr] at hne_mod
+                  simp only [hij1', hj_ne, ↓reduceIte]; split_ifs with hdiv
+                  · exfalso; exact hne_mod hdiv
+                  · norm_num
                 · have hij' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 ≠
                       ((finProdEquiv 5 6).symm (Fin.cast table100_Q q0)).1.1 := hij
                   have hij1' : ((finProdEquiv 5 20).symm (Fin.cast table100_X w0)).1.1 ≠
