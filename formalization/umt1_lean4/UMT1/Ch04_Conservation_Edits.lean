@@ -13396,9 +13396,10 @@ private lemma ge9_strip_sum_side_aux {m : ℕ} (x : Fin m → Bool) (e_of_d : �
       (by positivity : 0 ≤ (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g))
     have h_eq : (Real.sqrt (m : ℝ) / 16) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) =
         (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) := by
-      have hm_sq : (m : ℝ) = Real.sqrt (m : ℝ) * Real.sqrt (m : ℝ) := (Real.mul_self_sqrt hm_real_pos.le).symm
-      conv_lhs => rw [hm_sq]
-      field_simp [h_sqrt_pos.ne']; ring
+      have hm_sq : Real.sqrt (m : ℝ) ^ 2 = (m : ℝ) := Real.sq_sqrt hm_real_pos.le
+      have h_fac : (Real.sqrt (m : ℝ) / 16) * (1 / (36 * (m : ℝ))) = 1 / (576 * Real.sqrt (m : ℝ)) := by
+        rw [← hm_sq]; field_simp [h_sqrt_pos.ne']; ring
+      rw [← mul_assoc, h_fac]
     linarith only [h_mul, h_eq]
   exact le_trans h_576 h_tot
 
@@ -13491,7 +13492,8 @@ private lemma ge9_strip_hit_core_aux {m j : ℕ} (x : Fin m → Bool)
     obtain ⟨⟨_, he_hi⟩, h_fwd, _, h_exp⟩ := h_fwd_pt d0' hd_abs hd_lo hd_hi
     have he_le_j : e_of_d d0' ≤ j := by omega
     have hd_le_mj : d0' ≤ m - j := by omega
-    rw [h_ed_bij (e_of_d d0') d0' he_le_j hd_le_mj, h_dens_ratio (e_of_d d0') d0' he_le_j hd_le_mj]
+    rw [h_ed_bij (e_of_d d0') d0' he_le_j hd_le_mj, mul_assoc (_ * _),
+      h_dens_ratio (e_of_d d0') d0' he_le_j hd_le_mj]
     have h_exp_g : Real.exp (-(m : ℝ) * R + g) ≤
         Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ))) *
           Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0))) := by
@@ -13521,40 +13523,40 @@ private lemma ge9_strip_hit_core_aux {m j : ℕ} (x : Fin m → Bool)
     refine ge9_strip_sum_side_aux x e_of_d v R g D_pos_set S_pos hm_real_pos h_sqrt_pos hv_nn hv_le1 ?_ ?_ hD_pos_card
     · intro d0' hd0' y he_y hd_y
       have hd_v := h_d_pos_valid d0' hd0'
-      rw [Finset.mem_filter]
+      rw [Finset.mem_filter]; dsimp only
       refine ⟨Finset.mem_univ y, ?_, ?_, ?_⟩
       · rw [hd_y]; exact hd_v.1
       · rw [hd_y]; exact hd_v.2.1
       · rw [he_y, hd_y]
     · intro d0' hd0'
       have hd_v := h_d_pos_valid d0' hd0'
-      exact h_pt_hit d0' (abs_le.mpr ⟨by linarith only [hd_v.1], hd_v.2.1⟩) hd_v.2.2.1 hd_v.2.2.2
+      exact h_pt_hit d0' (abs_le.mpr ⟨by linarith only [hd_v.1, h_sqrt_pos], hd_v.2.1⟩) hd_v.2.2.1 hd_v.2.2.2
   have h_neg_sum : (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) ≤
       ∑ y ∈ S_neg, (∏ i : Fin m, (if y i then v else 1 - v)) := by
     refine ge9_strip_sum_side_aux x e_of_d v R g D_neg_set S_neg hm_real_pos h_sqrt_pos hv_nn hv_le1 ?_ ?_ hD_neg_card
     · intro d0' hd0' y he_y hd_y
       have hd_v := h_d_neg_valid d0' hd0'
-      rw [Finset.mem_filter]
+      rw [Finset.mem_filter]; dsimp only
       refine ⟨Finset.mem_univ y, ?_, ?_, ?_⟩
       · rw [hd_y]; exact hd_v.1
       · rw [hd_y]; exact hd_v.2.1
       · rw [he_y, hd_y]
     · intro d0' hd0'
       have hd_v := h_d_neg_valid d0' hd0'
-      exact h_pt_hit d0' (abs_le.mpr ⟨by linarith only [hd_v.2.1], by linarith only [hd_v.1]⟩) hd_v.2.2.1 hd_v.2.2.2
+      exact h_pt_hit d0' (abs_le.mpr ⟨by linarith only [hd_v.2.1, h_sqrt_pos], by linarith only [hd_v.1, h_sqrt_pos]⟩) hd_v.2.2.1 hd_v.2.2.2
   refine ⟨h_pos_sum, h_neg_sum, fun y hy => ?_⟩
   let e_y := (Finset.univ.filter fun i : Fin m => x i = true ∧ y i = true).card
   let d_y := (Finset.univ.filter fun i : Fin m => x i = false ∧ y i = true).card
   have hd_abs : |(d_y : ℝ) - d0| ≤ Real.sqrt (m : ℝ) / 4 := by
     rcases Finset.mem_union.mp hy with hp | hn
-    · have hp' := (Finset.mem_filter.mp hp).2
-      exact abs_le.mpr ⟨by linarith only [hp'.1], hp'.2.1⟩
-    · have hn' := (Finset.mem_filter.mp hn).2
-      exact abs_le.mpr ⟨by linarith only [hn'.2.1], by linarith only [hn'.1]⟩
+    · have hp' := (Finset.mem_filter.mp hp).2; dsimp only at hp'
+      exact abs_le.mpr ⟨by linarith only [hp'.1, h_sqrt_pos], hp'.2.1⟩
+    · have hn' := (Finset.mem_filter.mp hn).2; dsimp only at hn'
+      exact abs_le.mpr ⟨by linarith only [hn'.2.1, h_sqrt_pos], by linarith only [hn'.1, h_sqrt_pos]⟩
   have he_eq : e_y = e_of_d d_y := by
     rcases Finset.mem_union.mp hy with hp | hn
-    · exact (Finset.mem_filter.mp hp).2.2.2
-    · exact (Finset.mem_filter.mp hn).2.2.2
+    · have hmem := (Finset.mem_filter.mp hp).2; dsimp only at hmem; exact hmem.2.2
+    · have hmem := (Finset.mem_filter.mp hn).2; dsimp only at hmem; exact hmem.2.2
   have hd_1 : 1 ≤ d_y := by
     by_contra hlt
     have hdy0 : (d_y : ℝ) = 0 := by
@@ -13566,6 +13568,8 @@ private lemma ge9_strip_hit_core_aux {m j : ℕ} (x : Fin m → Bool)
     have h_ge : ((m - j : ℕ) : ℝ) ≤ (d_y : ℝ) := by exact_mod_cast (by omega : m - j ≤ d_y)
     rw [abs_le] at hd_abs; linarith only [hd_abs.2, h_d0_hi, h_sqrt_small, h_ge]
   have h_pt := h_fwd_pt d_y hd_abs hd_1 hd_mj
+  dsimp only
+  change |c_plus * ((e_y : ℝ) - e0) + c_minus * ((d_y : ℝ) - d0)| ≤ l + c_plus
   rw [he_eq]
   exact h_pt.2.2.1
 
@@ -13853,7 +13857,7 @@ lemma ge9_strip_hit_lower {p_min_ab C_slope : ℝ}
     rw [← hu_sq, ← hu4]
     nlinarith only [hu_ge10, hu2_ge, h72_u3]
   have hCkl_nn : 0 ≤ C_kl := by dsimp [C_kl]; positivity
-  have hl_eq : l = (2 * C_kl + 2) * (1 + T ^ 2 / (m : ℝ)) + g := by dsimp [l, A_const]; ring
+  have hl_eq : l = (2 * C_kl + 2) * (1 + T ^ 2 / (m : ℝ)) + g := by dsimp [l, A_const]
   exact ge9_strip_hit_core_aux x e_of_d hm_real_pos hm_ge_1024 h_sqrt_pos hp_min_pos
     hv_pos.le (by linarith only [h1mv_pos]) hCkl_nn h_l2_small hl_eq
     h_d0_lo h_d0_hi h_sqrt_small h_ed_bij h_dens_ratio h_fwd_pt
@@ -14301,7 +14305,7 @@ lemma ge9_two_strip_block_achievability {p_min_ab C_slope : ℝ}
   let M0 : ℕ := max M0_s (max 16 (Nat.ceil (2 / c_hit + 10)))
   refine ⟨M0, M_err, C_list, le_trans hM0_s16 (le_max_left _ _), hM_err_pos, hC_list_pos, ?_⟩
   intro m hm p q hq0 hqp hp1 v a b D_plus D_minus c_plus c_minus R
-    ha0 ha1 hb0 hb1 _hv0 _hv1 hc_p_lo hc_p_hi hc_m_lo hc_m_hi hD_diff hR_pos
+    ha0 ha1 hb0 hb1 hv0 hv1 hc_p_lo hc_p_hi hc_m_lo hc_m_hi hD_diff hR_pos
   have hm_s : M0_s ≤ m := le_trans (le_max_left _ _) hm
   have hm_16 : 16 ≤ m := le_trans (le_trans (le_max_left 16 _) (le_max_right M0_s _)) hm
   have hm_c : Nat.ceil (2 / c_hit + 10) ≤ m :=
