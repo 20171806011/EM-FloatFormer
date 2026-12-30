@@ -13602,9 +13602,9 @@ theorem table342_deletions_additive :
           rcases (by omega : (q 0).1 = 0 ∨ (q 0).1 = 1 ∨ (q 0).1 = 2 ∨ (q 0).1 = 3) with
             h | h | h | h <;> simp [Fin.ext_iff, h]
         have hH_pos : (0 : ℝ) < H342 := Nat.cast_pos.mpr (by unfold H342; positivity)
-        have hlhs : (dec 0 q).probs ⟨0, by decide⟩ *
+        have hlhs : (dec 0 (q 0)).probs ⟨0, by decide⟩ *
               ((dropInput342 1).c (u 0) (q 0) ⟨0, by decide⟩ : ℝ) +
-            (dec 0 q).probs ⟨1, by decide⟩ *
+            (dec 0 (q 0)).probs ⟨1, by decide⟩ *
               ((dropInput342 1).c (u 0) (q 0) ⟨1, by decide⟩ : ℝ) =
             if ((u 0).1 = 0 ∧ (q 0).1 = 2) ∨ ((u 0).1 = 1 ∧ (q 0).1 = 3)
             then (6 : ℝ) / H342 else 0 := by
@@ -13653,56 +13653,56 @@ theorem table342_deletions_additive :
             h | h | h | h <;> simp [Fin.ext_iff, h]
         have hH_pos : (0 : ℝ) < H342 := Nat.cast_pos.mpr (by unfold H342; positivity)
         rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1 | hq2 | hq3
-        · have hlhs : (dec 0 q).probs ⟨0, by decide⟩ *
+        · have hlhs : (dec 0 (q 0)).probs ⟨0, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨0, by decide⟩ : ℝ) +
-              (dec 0 q).probs ⟨1, by decide⟩ *
+              (dec 0 (q 0)).probs ⟨1, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨1, by decide⟩ : ℝ) =
               (1 / 7 : ℝ) * (48 / H342) := by
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu0, hq0]
           rw [hlhs, ← mul_div_assoc]; dsimp [D342, d342]; push_cast; rw [div_div]
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
-        · have hlhs : (dec 0 q).probs ⟨0, by decide⟩ *
+        · have hlhs : (dec 0 (q 0)).probs ⟨0, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨0, by decide⟩ : ℝ) +
-              (dec 0 q).probs ⟨1, by decide⟩ *
+              (dec 0 (q 0)).probs ⟨1, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨1, by decide⟩ : ℝ) = 0 := by
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu0, hq1]
           rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
-        · have hlhs : (dec 0 q).probs ⟨0, by decide⟩ *
+        · have hlhs : (dec 0 (q 0)).probs ⟨0, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨0, by decide⟩ : ℝ) +
-              (dec 0 q).probs ⟨1, by decide⟩ *
+              (dec 0 (q 0)).probs ⟨1, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨1, by decide⟩ : ℝ) = 6 / H342 := by
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu0, hq2]
           rw [hlhs]; dsimp [D342, d342]; push_cast; rw [div_div]
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
-        · have hlhs : (dec 0 q).probs ⟨0, by decide⟩ *
+        · have hlhs : (dec 0 (q 0)).probs ⟨0, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨0, by decide⟩ : ℝ) +
-              (dec 0 q).probs ⟨1, by decide⟩ *
+              (dec 0 (q 0)).probs ⟨1, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨1, by decide⟩ : ℝ) = 0 := by
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu0, hq3]
           rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
-        · have hlhs : (dec 0 q).probs ⟨0, by decide⟩ *
+        · have hlhs : (dec 0 (q 0)).probs ⟨0, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨0, by decide⟩ : ℝ) +
-              (dec 0 q).probs ⟨1, by decide⟩ *
+              (dec 0 (q 0)).probs ⟨1, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨1, by decide⟩ : ℝ) =
               (6 / 7 : ℝ) * (8 / H342) := by
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu1, hq0]
           rw [hlhs, ← mul_div_assoc]; dsimp [D342, d342]; push_cast; rw [div_div]
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
-        · have hlhs : (dec 0 q).probs ⟨0, by decide⟩ *
+        · have hlhs : (dec 0 (q 0)).probs ⟨0, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨0, by decide⟩ : ℝ) +
-              (dec 0 q).probs ⟨1, by decide⟩ *
+              (dec 0 (q 0)).probs ⟨1, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨1, by decide⟩ : ℝ) = 0 := by
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu1, hq1]
           rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
-        · have hlhs : (dec 0 q).probs ⟨0, by decide⟩ *
+        · have hlhs : (dec 0 (q 0)).probs ⟨0, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨0, by decide⟩ : ℝ) +
-              (dec 0 q).probs ⟨1, by decide⟩ *
+              (dec 0 (q 0)).probs ⟨1, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨1, by decide⟩ : ℝ) = 0 := by
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu1, hq2]
           rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
-        · have hlhs : (dec 0 q).probs ⟨0, by decide⟩ *
+        · have hlhs : (dec 0 (q 0)).probs ⟨0, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨0, by decide⟩ : ℝ) +
-              (dec 0 q).probs ⟨1, by decide⟩ *
+              (dec 0 (q 0)).probs ⟨1, by decide⟩ *
               ((dropInput342 2).c (u 0) (q 0) ⟨1, by decide⟩ : ℝ) = 6 / H342 := by
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu1, hq3]
           rw [hlhs]; dsimp [D342, d342]; push_cast; rw [div_div]
@@ -13933,7 +13933,9 @@ private lemma table323_joint_upperVector :
           diracSimplex table323.hA ⟨0, by decide⟩ := by simp [decL]
       have hp0 : (decL (fun pos => if pos.1 = 0 then (0 : Fin 2) else (0 : Fin 2)) 0).probs
           (0 : Fin 3) = 1 := by
-        rw [hdec00]; dsimp only [diracSimplex]; split_ifs with h; rfl; exact absurd rfl h
+        rw [hdec00]; dsimp only [diracSimplex]; split_ifs with h
+        · rfl
+        · exact absurd rfl h
       have hp1 : (decL (fun pos => if pos.1 = 0 then (0 : Fin 2) else (0 : Fin 2)) 0).probs
           (1 : Fin 3) = 0 := by
         rw [hdec00]; dsimp only [diracSimplex]; split_ifs with h
@@ -13951,7 +13953,9 @@ private lemma table323_joint_upperVector :
           diracSimplex table323.hA ⟨0, by decide⟩ := by simp [decL]
       have hp0 : (decL (fun pos => if pos.1 = 0 then (0 : Fin 2) else (1 : Fin 2)) 0).probs
           (0 : Fin 3) = 1 := by
-        rw [hdec01]; dsimp only [diracSimplex]; split_ifs with h; rfl; exact absurd rfl h
+        rw [hdec01]; dsimp only [diracSimplex]; split_ifs with h
+        · rfl
+        · exact absurd rfl h
       have hp1 : (decL (fun pos => if pos.1 = 0 then (0 : Fin 2) else (1 : Fin 2)) 0).probs
           (1 : Fin 3) = 0 := by
         rw [hdec01]; dsimp only [diracSimplex]; split_ifs with h
@@ -14413,8 +14417,8 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
         fin_cases x0 <;> fin_cases j
         all_goals dsimp [lA, lB, lC, M323]
         all_goals first
-          | (simp only [mul_zero, Real.rpow_zero]; done)
-          | (rw [hpow_z, ← Real.rpow_natCast]; norm_num; done)
+          | simp only [mul_zero, Real.rpow_zero]
+          | (rw [hpow_z, ← Real.rpow_natCast]; norm_num)
       simp_rw [hterm, mul_comm (theta323 t _)]
       exact M_theta323_eq_v ht_pos (u 0)
     have havg : v323 t = ∑ j : Fin 3, theta323 t j *
@@ -14624,13 +14628,16 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
             field_simp [hH_pos.ne']; linarith only []
         have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q table323 pW q)
           (Finset.mem_univ (⟨1, by decide⟩ : Fin table323.Q))) (hl1.2 pW hpW))
-        rw [Fin.sum_univ_three] at hle; simp [pW] at hle
+        have hle_sum : (9 * (1 - 9 / (H323 : ℝ))) / H323 ≤
+            9 / (H323 : ℝ) * l (fun _ => (1 : Fin 3)) +
+              (1 - 9 / (H323 : ℝ)) * l (fun _ => (2 : Fin 3)) := by
+          rw [Fin.sum_univ_three] at hle; simpa [pW] using hle
         have hl1_eq : l (fun _ => (1 : Fin 3)) = lr 1 / (H323 : ℝ) := by
           dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
         have hl2_eq : l (fun _ => (2 : Fin 3)) = lr 2 / (H323 : ℝ) := by
           dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
-        rw [hl1_eq, hl2_eq] at hle
-        have hle' := mul_le_mul_of_nonneg_right hle hH_pos.le
+        rw [hl1_eq, hl2_eq] at hle_sum
+        have hle' := mul_le_mul_of_nonneg_right hle_sum hH_pos.le
         have hmul : (9 / (H323 : ℝ)) * lr 1 + (1 - 9 / (H323 : ℝ)) * lr 2 ≥
             9 * (1 - 9 / (H323 : ℝ)) := by
           field_simp [hH_pos.ne'] at hle' ⊢; linarith only [hle']
@@ -14669,13 +14676,16 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
               field_simp [hH_pos.ne']; linarith only []
           have hle := le_trans hq0 (le_trans (Finset.le_sup' (fun q => h_q table323 pU q)
             (Finset.mem_univ (⟨0, by decide⟩ : Fin table323.Q))) (hl1.2 pU hpU))
-          rw [Fin.sum_univ_three] at hle; simp [pU] at hle
+          have hle_sum : (9 * (1 - 9 / (H323 : ℝ))) / H323 ≤
+              (1 - 9 / (H323 : ℝ)) * l (fun _ => (0 : Fin 3)) +
+                9 / (H323 : ℝ) * l (fun _ => (1 : Fin 3)) := by
+            rw [Fin.sum_univ_three] at hle; simpa [pU] using hle
           have hl0_eq : l (fun _ => (0 : Fin 3)) = lr 0 / (H323 : ℝ) := by
             dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
           have hl1_eq : l (fun _ => (1 : Fin 3)) = lr 1 / (H323 : ℝ) := by
             dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
-          rw [hl0_eq, hl1_eq] at hle
-          have hle' := mul_le_mul_of_nonneg_right hle hH_pos.le
+          rw [hl0_eq, hl1_eq] at hle_sum
+          have hle' := mul_le_mul_of_nonneg_right hle_sum hH_pos.le
           have hmul : (1 - 9 / (H323 : ℝ)) * lr 0 + (9 / (H323 : ℝ)) * lr 1 ≥
               9 * (1 - 9 / (H323 : ℝ)) := by
             field_simp [hH_pos.ne'] at hle' ⊢; linarith only [hle']
@@ -14705,13 +14715,15 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
             field_simp [hH_pos.ne']; linarith only [h18H]
         have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q table323 p01 q)
           (Finset.mem_univ (⟨1, by decide⟩ : Fin table323.Q))) (hl1.2 p01 hp01))
-        rw [Fin.sum_univ_three] at hle; simp [p01] at hle
+        have hle_sum : (36 / 5 : ℝ) / H323 ≤
+            2 / 5 * l (fun _ => (0 : Fin 3)) + 3 / 5 * l (fun _ => (1 : Fin 3)) := by
+          rw [Fin.sum_univ_three] at hle; simpa [p01] using hle
         have hl0_eq : l (fun _ => (0 : Fin 3)) = lr 0 / (H323 : ℝ) := by
           dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
         have hl1_eq : l (fun _ => (1 : Fin 3)) = lr 1 / (H323 : ℝ) := by
           dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
-        rw [hl0_eq, hl1_eq] at hle
-        have hle' := mul_le_mul_of_nonneg_right hle hH_pos.le
+        rw [hl0_eq, hl1_eq] at hle_sum
+        have hle' := mul_le_mul_of_nonneg_right hle_sum hH_pos.le
         field_simp [hH_pos.ne'] at hle'
         linarith only [hle']
       have hedge12 : 30 ≤ lr 1 + 2 * lr 2 := by
@@ -14734,13 +14746,15 @@ private lemma table323_V1_bounds {t : ℝ} (ht_lo : 1 < t) (ht_hi : t ≤ 41 / 4
             field_simp [hH_pos.ne']; linarith only [h30H]
         have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q table323 p12 q)
           (Finset.mem_univ (⟨1, by decide⟩ : Fin table323.Q))) (hl1.2 p12 hp12))
-        rw [Fin.sum_univ_three] at hle; simp [p12] at hle
+        have hle_sum : (10 : ℝ) / H323 ≤
+            1 / 3 * l (fun _ => (1 : Fin 3)) + 2 / 3 * l (fun _ => (2 : Fin 3)) := by
+          rw [Fin.sum_univ_three] at hle; simpa [p12] using hle
         have hl1_eq : l (fun _ => (1 : Fin 3)) = lr 1 / (H323 : ℝ) := by
           dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
         have hl2_eq : l (fun _ => (2 : Fin 3)) = lr 2 / (H323 : ℝ) := by
           dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
-        rw [hl1_eq, hl2_eq] at hle
-        have hle' := mul_le_mul_of_nonneg_right hle hH_pos.le
+        rw [hl1_eq, hl2_eq] at hle_sum
+        have hle' := mul_le_mul_of_nonneg_right hle_sum hH_pos.le
         field_simp [hH_pos.ne'] at hle'
         linarith only [hle']
       let l' : Fin 3 → ℝ := fun x => if x.1 = 1 then lr 1 else max (lr x) 9
@@ -16183,8 +16197,9 @@ theorem table323_minimality_and_control :
             rw [mul_pow, ← pow_mul, mul_assoc, ← pow_add, show 9 * 100 + 91 = 991 by decide]
           rwa [heq] at hR
         rcases max_choice (1 / 3 + 2 / 3 * z ^ 15 + 1 / (2 : ℝ) ^ 45)
-            (1 / 3 * z ^ 12 + 2 / 3 * z ^ 9 + 1 / (2 : ℝ) ^ 45) with hm | hm <;>
-          (dsimp [M]; rw [hm] <;> assumption)
+            (1 / 3 * z ^ 12 + 2 / 3 * z ^ 9 + 1 / (2 : ℝ) ^ 45) with hm | hm
+        · dsimp [M]; rw [hm]; exact hchk1
+        · dsimp [M]; rw [hm]; exact hchk2
       · let e1 : Word (dropInput323 0).X 1 ≃ Fin (dropInput323 0).X :=
           { toFun := fun u => u 0, invFun := fun x _ => x,
             left_inv := fun u => by
@@ -16256,13 +16271,21 @@ theorem table323_minimality_and_control :
                 field_simp [hH_pos.ne']; linarith only []
             have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q (dropInput323 0) pW q)
               (Finset.mem_univ (⟨1, by decide⟩ : Fin (dropInput323 0).Q))) (hl1.2 pW hpW))
-            rw [ch03_sum_fin2 (rfl : (dropInput323 0).X = 2)] at hle; simp [pW] at hle
-            have hl0_eq : l (fun _ => (0 : Fin 2)) = lr ⟨0, by decide⟩ / (H323 : ℝ) := by
+            have hle_sum : (9 * (1 - 9 / (H323 : ℝ))) / H323 ≤
+                9 / (H323 : ℝ) * l (fun _ => (⟨0, by decide⟩ : Fin (dropInput323 0).X)) +
+                  (1 - 9 / (H323 : ℝ)) *
+                    l (fun _ => (⟨1, by decide⟩ : Fin (dropInput323 0).X)) := by
+              rw [ch03_sum_fin2 (rfl : (dropInput323 0).X = 2)] at hle; simpa [pW] using hle
+            have hl0_eq :
+                l (fun _ => (⟨0, by decide⟩ : Fin (dropInput323 0).X)) =
+                  lr ⟨0, by decide⟩ / (H323 : ℝ) := by
               dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
-            have hl1_eq : l (fun _ => (1 : Fin 2)) = lr ⟨1, by decide⟩ / (H323 : ℝ) := by
+            have hl1_eq :
+                l (fun _ => (⟨1, by decide⟩ : Fin (dropInput323 0).X)) =
+                  lr ⟨1, by decide⟩ / (H323 : ℝ) := by
               dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
-            rw [hl0_eq, hl1_eq] at hle
-            have hle' := mul_le_mul_of_nonneg_right hle hH_pos.le
+            erw [hl0_eq, hl1_eq] at hle_sum
+            have hle' := mul_le_mul_of_nonneg_right hle_sum hH_pos.le
             have hmul : (9 / (H323 : ℝ)) * lr ⟨0, by decide⟩ +
                 (1 - 9 / (H323 : ℝ)) * lr ⟨1, by decide⟩ ≥ 9 * (1 - 9 / (H323 : ℝ)) := by
               field_simp [hH_pos.ne'] at hle' ⊢; linarith only [hle']
@@ -16293,13 +16316,20 @@ theorem table323_minimality_and_control :
                 field_simp [hH_pos.ne']; linarith only [h30H]
             have hle := le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q (dropInput323 0) pW q)
               (Finset.mem_univ (⟨1, by decide⟩ : Fin (dropInput323 0).Q))) (hl1.2 pW hpW))
-            rw [ch03_sum_fin2 (rfl : (dropInput323 0).X = 2)] at hle; simp [pW] at hle
-            have hl0_eq : l (fun _ => (0 : Fin 2)) = lr ⟨0, by decide⟩ / (H323 : ℝ) := by
+            have hle_sum : (10 : ℝ) / H323 ≤
+                1 / 3 * l (fun _ => (⟨0, by decide⟩ : Fin (dropInput323 0).X)) +
+                  2 / 3 * l (fun _ => (⟨1, by decide⟩ : Fin (dropInput323 0).X)) := by
+              rw [ch03_sum_fin2 (rfl : (dropInput323 0).X = 2)] at hle; simpa [pW] using hle
+            have hl0_eq :
+                l (fun _ => (⟨0, by decide⟩ : Fin (dropInput323 0).X)) =
+                  lr ⟨0, by decide⟩ / (H323 : ℝ) := by
               dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
-            have hl1_eq : l (fun _ => (1 : Fin 2)) = lr ⟨1, by decide⟩ / (H323 : ℝ) := by
+            have hl1_eq :
+                l (fun _ => (⟨1, by decide⟩ : Fin (dropInput323 0).X)) =
+                  lr ⟨1, by decide⟩ / (H323 : ℝ) := by
               dsimp [lr]; exact (mul_div_cancel_left₀ _ hH_pos.ne').symm
-            rw [hl0_eq, hl1_eq] at hle
-            have hle' := mul_le_mul_of_nonneg_right hle hH_pos.le
+            erw [hl0_eq, hl1_eq] at hle_sum
+            have hle' := mul_le_mul_of_nonneg_right hle_sum hH_pos.le
             field_simp [hH_pos.ne'] at hle'
             linarith only [hle']
           let lr1' : ℝ := max (lr ⟨1, by decide⟩) 9
@@ -16469,22 +16499,22 @@ theorem table323_minimality_and_control :
           rcases (by omega : (q 0).1 = 0 ∨ (q 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
         have hH_pos : (0 : ℝ) < H323 := Nat.cast_pos.mpr (by unfold H323; positivity)
         rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1
-        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec 0 q).probs a *
+        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec 0 (q 0)).probs a *
               ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 9 / (H323 : ℝ) := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 1).A = 3)]
             simp [dec, diracSimplex, dropInput323, table323, rawLoss323, hu0, hq0]
           rw [hlhs]; dsimp [D323, d323]; push_cast; rw [div_div]; gcongr; norm_num
-        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec 0 q).probs a *
+        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec 0 (q 0)).probs a *
               ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 0 := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 1).A = 3)]
             simp [dec, diracSimplex, dropInput323, table323, rawLoss323, hu0, hq1]
           rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
-        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec 0 q).probs a *
+        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec 0 (q 0)).probs a *
               ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 0 := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 1).A = 3)]
             simp [dec, diracSimplex, dropInput323, table323, rawLoss323, hu1, hq0]
           rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
-        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec 0 q).probs a *
+        · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec 0 (q 0)).probs a *
               ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 0 := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 1).A = 3)]
             simp [dec, diracSimplex, dropInput323, table323, rawLoss323, hu1, hq1]
@@ -16521,23 +16551,23 @@ theorem table323_minimality_and_control :
           rcases (by omega : (q 0).1 = 0 ∨ (q 0).1 = 1) with h | h <;> simp [Fin.ext_iff, h]
         have hH_pos : (0 : ℝ) < H323 := Nat.cast_pos.mpr (by unfold H323; positivity)
         rcases hu with hu0 | hu1 <;> rcases hq with hq0 | hq1
-        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 q).probs a *
+        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 (q 0)).probs a *
               ((dropInput323 2).c (u 0) (q 0) a : ℝ) = 9 / (H323 : ℝ) := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 2).A = 3)]
             simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323, hu0, hq0]
           rw [hlhs]; dsimp [D323, d323]; push_cast; rw [div_div]; gcongr; norm_num
-        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 q).probs a *
+        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 (q 0)).probs a *
               ((dropInput323 2).c (u 0) (q 0) a : ℝ) = (2 / 5 : ℝ) * (18 / (H323 : ℝ)) := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 2).A = 3)]
             simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323, hu0, hq1]
           rw [hlhs, ← mul_div_assoc]; dsimp [D323, d323]; push_cast; rw [div_div]
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
-        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 q).probs a *
+        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 (q 0)).probs a *
               ((dropInput323 2).c (u 0) (q 0) a : ℝ) = 0 := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 2).A = 3)]
             simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323, hu1, hq0]
           rw [hlhs]; exact Rat.cast_nonneg.mpr hD0
-        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 q).probs a *
+        · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 (q 0)).probs a *
               ((dropInput323 2).c (u 0) (q 0) a : ℝ) = (3 / 5 : ℝ) * (12 / (H323 : ℝ)) := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 2).A = 3)]
             simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323, hu1, hq1]
@@ -16673,27 +16703,23 @@ theorem table323_minimality_and_control :
           fin_cases x₁ <;> fin_cases x₂
           · exact False.elim (hne rfl)
           · exact ⟨⟨0, by decide⟩,
-              fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323]⟩
+              fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323, hH_ne]⟩
           · exact ⟨⟨0, by decide⟩,
-              fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323]⟩
+              fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323, hH_ne]⟩
           · exact ⟨⟨0, by decide⟩,
-              fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323]⟩
+              fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323, hH_ne]⟩
           · exact False.elim (hne rfl)
           · refine ⟨⟨1, by decide⟩, fun a => by
               fin_cases a
               · simp [table323OnePrice, rawLoss323]
-              · suffices (1 : ℝ) ≤ 1 + 1 by
-                  simpa [table323OnePrice, rawLoss323] using this
-                norm_num
+              · simp [table323OnePrice, rawLoss323]
               · simp [table323OnePrice, rawLoss323, hH_ne]⟩
           · exact ⟨⟨0, by decide⟩,
-              fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323]⟩
+              fun a => by fin_cases a <;> simp [table323OnePrice, rawLoss323, hH_ne]⟩
           · refine ⟨⟨1, by decide⟩, fun a => by
               fin_cases a
               · simp [table323OnePrice, rawLoss323]
-              · suffices (1 : ℝ) ≤ 1 + 1 by
-                  simpa [table323OnePrice, rawLoss323] using this
-                norm_num
+              · simp [table323OnePrice, rawLoss323]
               · simp [table323OnePrice, rawLoss323, hH_ne]⟩
           · exact False.elim (hne rfl)
         his_zero := fun S hS q => by
@@ -16739,7 +16765,7 @@ theorem table323_minimality_and_control :
     have hD_small : (D323 : ℝ) / 1 < 1 / 3 := by norm_num [D323, d323, H323]
     have hFt_pos : 0 < F_t 3 (D323 : ℝ) := by
       have hD_rpos : 0 < (D323 : ℝ) := Rat.cast_pos.mpr hD_pos
-      have hD_le : (D323 : ℝ) ≤ 1 / 3 := hD_small.le
+      have hD_le : (D323 : ℝ) ≤ 1 / 3 := by linarith only [hD_small]
       dsimp [F_t]
       simp only [not_le_of_gt hD_rpos, hD_le, ↓reduceIte]
       have hlog3 : (1 : ℝ) < log2 3 := by
