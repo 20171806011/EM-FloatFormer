@@ -499,17 +499,41 @@ theorem eq4b_finite_length_raw_cut
     linarith
 
 /-- **EQ4c (`eq4c_clean_plus_beta_upper`)**:
-Finite-length sandwich for `u = 0`:
-`max g_clean ((1 - c) * log 2 / Λ) ≤ g_raw ≤ g_clean + β`. -/
+Finite-length sandwich for `u = 0`: given finite profile weights `w ≥ 0` and clean/raw
+error profiles with `clean_err i ≤ raw_err i` and weighted TV-mark discrepancy
+`∑ i, w i * |raw_err i - clean_err i| ≤ β`, the raw expectation `g_raw = ∑ i, w i * raw_err i`
+satisfies `max g_clean ((1 - c) * log 2 / Λ) ≤ g_raw ≤ g_clean + β`. -/
 theorem eq4c_clean_plus_beta_upper
-    (g_clean g_raw c β Λ : ℝ)
+    {Idx : Type*} [Fintype Idx]
+    (w raw_err clean_err : Idx → ℝ)
+    (hw0 : ∀ i, 0 ≤ w i)
+    (hdom : ∀ i, clean_err i ≤ raw_err i)
+    (c β Λ : ℝ)
     (hΛ : 0 < Λ)
-    (hlo_clean : g_clean ≤ g_raw)
-    (hlo_c : (1 - c) * Real.log 2 ≤ Λ * g_raw)
-    (hhi_beta : g_raw ≤ g_clean + β) :
+    (htv : ∑ i, w i * |raw_err i - clean_err i| ≤ β)
+    (hlo_c : (1 - c) * Real.log 2 ≤ Λ * (∑ i, w i * raw_err i)) :
+    let g_clean := ∑ i, w i * clean_err i
+    let g_raw := ∑ i, w i * raw_err i
     max g_clean ((1 - c) * Real.log 2 / Λ) ≤ g_raw ∧ g_raw ≤ g_clean + β := by
-  refine ⟨max_le hlo_clean ?_, hhi_beta⟩
-  exact (div_le_iff₀ hΛ).mpr (by linarith [hlo_c])
+  dsimp only
+  have hlo_clean : ∑ i, w i * clean_err i ≤ ∑ i, w i * raw_err i :=
+    Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (hdom i) (hw0 i)
+  have hlo_div : (1 - c) * Real.log 2 / Λ ≤ ∑ i, w i * raw_err i :=
+    (div_le_iff₀ hΛ).mpr (by linarith [hlo_c])
+  have hdiff_le : ∑ i, w i * raw_err i - ∑ i, w i * clean_err i ≤ β := by
+    calc
+      ∑ i, w i * raw_err i - ∑ i, w i * clean_err i
+          = ∑ i, (w i * raw_err i - w i * clean_err i) := by
+            rw [← Finset.sum_sub_distrib]
+      _ = ∑ i, w i * (raw_err i - clean_err i) := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            ring
+      _ ≤ ∑ i, w i * |raw_err i - clean_err i| := by
+            refine Finset.sum_le_sum fun i _ => ?_
+            exact mul_le_mul_of_nonneg_left (le_abs_self _) (hw0 i)
+      _ ≤ β := htv
+  refine ⟨max_le hlo_clean hlo_div, ?_⟩
+  linarith [hdiff_le]
 
 end QuotientAndRaw
 
@@ -520,15 +544,19 @@ section RigidityAndHarmonic
 /-- **EQ5 (`eq5_circle_finite_label_rigidity`)**:
 Any equivariant action on a finite label set `L` of cardinality `N` by a divisible group `G`
 (where every `g` has an `N!`-th root `h ^ (N!) = g`) is necessarily trivial;
-and `N` labels on `C_M^d` (recovering `J` invariant symbols and `d` frame coordinates)
-require `J * M^d ≤ N`. -/
+and any injective decoding `dec : Fin J × (Fin d → Fin M) → L` into `L` with `Fintype.card L ≤ N`
+forces `J * M^d ≤ Fintype.card L ≤ N`. -/
 theorem eq5_circle_finite_label_rigidity
     {G L : Type*} [Group G] [Fintype L]
     (actL : G →* Equiv.Perm L)
     (hdiv : ∀ g : G, ∃ h : G, h ^ Nat.factorial (Fintype.card L) = g)
-    (J M d N : ℕ) (hinj : J * M ^ d ≤ N) :
+    (J M d N : ℕ)
+    (dec : Fin J × (Fin d → Fin M) → L)
+    (hdec : Function.Injective dec)
+    (hcard : Fintype.card L ≤ N) :
     (∀ g : G, actL g = 1) ∧
     (∀ g : G, ∀ lbl : L, actL g lbl = lbl) ∧
+    (J * M ^ d ≤ Fintype.card L) ∧
     (J * M ^ d ≤ N) := by
   have htriv : ∀ g : G, actL g = 1 := by
     classical
@@ -537,12 +565,17 @@ theorem eq5_circle_finite_label_rigidity
     have hpow : (actL h) ^ Fintype.card (Equiv.Perm L) = 1 := pow_card_eq_one
     rw [Fintype.card_perm] at hpow
     rw [← hh, map_pow, hpow]
-  refine ⟨htriv, fun g lbl => by rw [htriv g]; rfl, hinj⟩
+  have hle_L : J * M ^ d ≤ Fintype.card L := by
+    have hle := Fintype.card_le_of_injective dec hdec
+    simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin] at hle
+    exact hle
+  exact ⟨htriv, fun g lbl => by rw [htriv g]; rfl, hle_L, hle_L.trans hcard⟩
 
 /-- **EQ6 (`eq6_pilot_charge_and_interleaved_hard_cut`)**:
 Pilot charge `C = 4 λ sin²(h/2)`, pilot-only information lower bound, truncation fee
 `ζ_p = min 1 (η + min (w^(d - p)) U_val)`, and interleaved budget cut
-`D_{K - p - 1} ≤ D_joint + (1/2) ζ_p` with `ζ_p ≤ 3ξ / 4` at `η ≤ ξ / 4`. -/
+`D_{K - p - 1} ≤ D_joint + (1/2) ζ_p` combined with `ζ_p ≤ 3ξ / 4` to yield
+`D_trunc ≤ D_joint + 3ξ / 8`. -/
 theorem eq6_pilot_charge_and_interleaved_hard_cut
     (lam h w η ξ U_val D_joint D_trunc : ℝ) (d p : ℕ)
     (_hlam : 0 < lam) (_hη0 : 0 < η) (hη_le : η ≤ ξ / 4) (_hξ : 0 < ξ)
@@ -552,14 +585,16 @@ theorem eq6_pilot_charge_and_interleaved_hard_cut
     let ζ_p := min 1 (η + min (w ^ (d - p)) U_val)
     (0 ≤ C) ∧
     (ζ_p ≤ 3 * ξ / 4) ∧
-    (D_trunc ≤ D_joint + (1 / 2 : ℝ) * ζ_p) := by
+    (D_trunc ≤ D_joint + 3 * ξ / 8) := by
   dsimp only
-  refine ⟨by positivity, ?_, hcut⟩
   have hmin_le : min (w ^ (d - p)) U_val ≤ ξ / 2 := by
     rcases hw_bound with h1 | h2
     · exact (min_le_left _ _).trans h1
     · exact (min_le_right _ _).trans h2
-  exact (min_le_right _ _).trans (by linarith)
+  have hζ_le : min 1 (η + min (w ^ (d - p)) U_val) ≤ 3 * ξ / 4 :=
+    (min_le_right _ _).trans (by linarith)
+  refine ⟨by positivity, hζ_le, ?_⟩
+  linarith [hcut, hζ_le]
 
 /-- Additive subgroup generated by pilot/payload offset differences in `ℝ`. -/
 def harmonicLattice (gens : Set ℝ) : AddSubgroup ℝ :=

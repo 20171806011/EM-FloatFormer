@@ -3689,7 +3689,6 @@ theorem ra7_superlevel_refinement {d : ℕ} (hd : 1 ≤ d)
     (hs_pos : ∀ i : Fin d, 0 < s i.castSucc)
     (hlast : s ⟨d, Nat.lt_succ_self d⟩ = 0)
     (hdec : ∀ i : Fin d, s i.succ ≤ s i.castSucc)
-    (hZ_ge1 : 1 ≤ ∑ i : Fin d, (s i.castSucc - s i.succ) / s i.castSucc)
     (I_cond : ℝ) (hI_le : I_cond ≤ Real.log (∑ i : Fin d, (s i.castSucc - s i.succ) / s i.castSucc)) :
     let Z := ∑ i : Fin d, (s i.castSucc - s i.succ) / s i.castSucc
     let s_top := s ⟨0, by omega⟩
@@ -3807,10 +3806,15 @@ theorem ra7_superlevel_refinement {d : ℕ} (hd : 1 ≤ d)
     rw [sVal_eq s (by omega), sVal_eq s (by omega)] at h
     exact h
   have hs_bot_pos : 0 < s_bot := hs_pos ilast
+  have hZ_ge1 : 1 ≤ Z := by
+    have hrem_nn : 0 ≤ ∑ i ∈ Finset.univ.erase ilast, (s i.castSucc - s i.succ) / s i.castSucc :=
+      Finset.sum_nonneg (fun i _ =>
+        div_nonneg (sub_nonneg.mpr (hdec i)) (hs_pos i).le)
+    linarith only [hsplit, hlast_one, hrem_nn]
   have hZ_ub : Z ≤ 1 + Real.log (s_top / s_bot) := by
     rw [hsplit, hlast_one]
-    linarith
-  have hZ_pos : 0 < Z := by linarith
+    linarith only [hsum_log_le, hteles]
+  have hZ_pos : 0 < Z := by linarith only [hZ_ge1]
   have hlog_nn : 0 ≤ Real.log (s_top / s_bot) :=
     Real.log_nonneg ((one_le_div hs_bot_pos).mpr hs_bot_le_top)
   have hI_ub : I_cond ≤ Real.log (1 + Real.log (s_top / s_bot)) :=
