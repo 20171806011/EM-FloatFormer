@@ -2065,18 +2065,19 @@ private lemma primrec_checkVbLtStep_yOk :
   let Q := P × ℕ
   have qp : Primrec (fun q : Q => q.1) := Primrec.fst
   have qu : Primrec (fun q : Q => q.2) := Primrec.snd
-  have hb : Primrec (fun q : Q => q.1.1.1.2.1) :=
+  have hq1 : Primrec (fun q : Q => q.1.1.1) := Primrec.fst.comp (Primrec.fst.comp qp)
+  have hq2 : Primrec (fun q : Q => q.1.1.2.1) :=
     Primrec.fst.comp (Primrec.snd.comp (Primrec.fst.comp qp))
+  have hq3 : Primrec (fun q : Q => q.1.1.2.2) :=
+    Primrec.snd.comp (Primrec.snd.comp (Primrec.fst.comp qp))
+  have hb : Primrec (fun q : Q => q.1.1.1.2.1) := Primrec.fst.comp (Primrec.snd.comp hq1)
   have hNl : Primrec (fun q : Q => q.1.1.1.2.2.2.1) :=
-    Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.fst.comp qp))))
-  have hXb_raw := primrec_nat_pow.comp
-    (Primrec.fst.comp (Primrec.fst.comp (Primrec.fst.comp (Primrec.fst.comp qp)))) hb
-  have hXb : Primrec (fun q : Q => q.1.1.1.1.1 ^ q.1.1.1.2.1) := hXb_raw.of_eq (fun _ => rfl)
+    Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp hq1)))
+  have hX : Primrec (fun q : Q => q.1.1.1.1.1) := Primrec.fst.comp (Primrec.fst.comp hq1)
+  have hXb : Primrec (fun q : Q => q.1.1.1.1.1 ^ q.1.1.1.2.1) := primrec_nat_pow.comp hX hb
   have hg : Primrec (fun q : Q => q.1.2) := Primrec.snd.comp qp
-  have hs : Primrec (fun q : Q => q.1.1.2.1.1) :=
-    Primrec.fst.comp (Primrec.fst.comp (Primrec.snd.comp (Primrec.fst.comp qp)))
-  have hyU : Primrec (fun q : Q => q.1.1.2.2.2.1) :=
-    Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.fst.comp qp))))
+  have hs : Primrec (fun q : Q => q.1.1.2.1.1) := Primrec.fst.comp hq2
+  have hyU : Primrec (fun q : Q => q.1.1.2.2.2.1) := Primrec.fst.comp (Primrec.snd.comp hq3)
   have hLcnt : Primrec (fun q : Q => q.1.1.1.2.1 * q.1.1.1.2.2.2.1 + 1) :=
     Primrec.succ.comp (Primrec.nat_mul.comp hb hNl)
   have qyu := (Primrec.list_getD (false, 0, 1)).comp hyU
@@ -2098,18 +2099,17 @@ private lemma primrec_checkVbLtStep_sum :
   let Q := P × ℕ
   have qp : Primrec (fun q : Q => q.1) := Primrec.fst
   have qu : Primrec (fun q : Q => q.2) := Primrec.snd
-  have hb : Primrec (fun q : Q => q.1.1.1.2.1) :=
-    Primrec.fst.comp (Primrec.snd.comp (Primrec.fst.comp qp))
+  have hq1 : Primrec (fun q : Q => q.1.1.1) := Primrec.fst.comp (Primrec.fst.comp qp)
+  have hq3 : Primrec (fun q : Q => q.1.1.2.2) :=
+    Primrec.snd.comp (Primrec.snd.comp (Primrec.fst.comp qp))
+  have hb : Primrec (fun q : Q => q.1.1.1.2.1) := Primrec.fst.comp (Primrec.snd.comp hq1)
   have hNP : Primrec (fun q : Q => q.1.1.1.2.2.1) :=
-    Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.fst.comp qp)))
-  have hXb_raw := primrec_nat_pow.comp
-    (Primrec.fst.comp (Primrec.fst.comp (Primrec.fst.comp (Primrec.fst.comp qp)))) hb
-  have hXb : Primrec (fun q : Q => q.1.1.1.1.1 ^ q.1.1.1.2.1) := hXb_raw.of_eq (fun _ => rfl)
+    Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp hq1))
+  have hX : Primrec (fun q : Q => q.1.1.1.1.1) := Primrec.fst.comp (Primrec.fst.comp hq1)
+  have hXb : Primrec (fun q : Q => q.1.1.1.1.1 ^ q.1.1.1.2.1) := primrec_nat_pow.comp hX hb
   have hg : Primrec (fun q : Q => q.1.2) := Primrec.snd.comp qp
-  have hpC : Primrec (fun q : Q => q.1.1.2.2.1) :=
-    Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.fst.comp qp)))
-  have hyU : Primrec (fun q : Q => q.1.1.2.2.2.1) :=
-    Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.snd.comp (Primrec.fst.comp qp))))
+  have hpC : Primrec (fun q : Q => q.1.1.2.2.1) := Primrec.fst.comp hq3
+  have hyU : Primrec (fun q : Q => q.1.1.2.2.2.1) := Primrec.fst.comp (Primrec.snd.comp hq3)
   have hfalse : Primrec (fun _ : Q => false) := Primrec.const false
   have qpu := Primrec.pair hfalse (Primrec.pair ((Primrec.list_getD 0).comp hpC qu) hNP)
   have qyu := (Primrec.list_getD (false, 0, 1)).comp hyU
@@ -4030,8 +4030,9 @@ lemma V_b_lt_iff_exists_checkVbLt (T : LossTable) {d : LossTableData}
                   (∑ u : Word T.X b.1, P0 u * (2 : ℝ) ^ (-(ratRepToRat s : ℝ) * l_of g u)) +
                     eps := by
               have h1 : ∀ u, P0 u * ((2 : ℝ) ^ (-((ratRepToRat s : ℝ) * l_of g u)) + eps) =
-                  P0 u * (2 : ℝ) ^ (-(ratRepToRat s : ℝ) * l_of g u) + P0 u * eps :=
-                fun u => mul_add (P0 u) _ eps
+                  P0 u * (2 : ℝ) ^ (-(ratRepToRat s : ℝ) * l_of g u) + P0 u * eps := by
+                intro u
+                rw [mul_add, neg_mul]
               rw [Finset.sum_congr rfl (fun u _ => h1 u), Finset.sum_add_distrib,
                 ← Finset.sum_mul, hP0_prob.2, one_mul]
             have hbound_sum := hP0_sup (l_of g) hup
@@ -6449,7 +6450,10 @@ lemma R_b_div_lt_iff_exists_checkRbDivLt (T : LossTable) {d : LossTableData}
                   linarith
                 · rw [sub_le_iff_le_add, div_le_iff₀ hNsR, add_mul, div_mul_cancel₀ _ hNsR.ne']
                   linarith
-              have hlip := C_b_lipschitz T b hs (div_nonneg (Nat.cast_nonneg _) hNsR.le)
+              have hlip :
+                  |C_b T b s - C_b T b ((k : ℝ) / (N_s : ℝ))| ≤
+                    (b.1 : ℝ) * |s - (k : ℝ) / (N_s : ℝ)| :=
+                C_b_lipschitz T b hs (div_nonneg (Nat.cast_nonneg k) hNsR.le)
               have hval_diff : (C_b T b s - s * (b.1 : ℝ) * (D : ℝ)) -
                   (C_b T b ((k : ℝ) / (N_s : ℝ)) -
                     ((k : ℝ) / (N_s : ℝ)) * (b.1 : ℝ) * (D : ℝ)) < (ratRepToRat δ : ℝ) := by
@@ -8480,11 +8484,6 @@ private lemma primrec_checkAlgRateStep (D : RatRep) :
   refine hres.of_eq (fun t => ?_)
   unfold checkAlgRateStep
   dsimp only
-  cases decodeLossTableData t.1
-  · rfl
-  · cases decodeRatRep (Nat.unpair (Nat.unpair t.2.1).2).1
-    · rfl
-    · cases decodeRatRep (Nat.unpair (Nat.unpair t.2.1).2).2 <;> rfl
 
 /-- §20.1 Recognition of computable, rational, and algebraic `R_J` in `Sigma03`. -/
 theorem recognition_in_Sigma03_core (D : ℚ) (hD0 : 0 < D) (hD1 : D ≤ 1) :
@@ -8909,7 +8908,7 @@ theorem recognition_in_Sigma03_core (D : ℚ) (hD0 : 0 < D) (hD1 : D ≤ 1) :
               rw [hdb] at hz'
               dsimp only at hz'
               simp only [Nat.unpair_pair] at hz'
-              rw [← ratToRatRep_ratRepToRat_of_canonical a ha_can] at hwLo
+              rw [ratToRatRep_ratRepToRat_of_canonical a ha_can] at hwLo
               simp only [Bool.and_eq_true, Bool.not_eq_true'] at hz'
               rw [hwLo] at hz'
               exact Bool.false_ne_true hz'.1.2.symm
@@ -9001,8 +9000,10 @@ theorem recognition_in_Sigma03_core (D : ℚ) (hD0 : 0 < D) (hD1 : D ≤ 1) :
                 dsimp only at hz'
                 simp only [Nat.unpair_pair, decodeRatRep_encodeRat] at hz'
                 rw [ratToRatRep_ratRepToRat_of_canonical u hu_can] at hz'
-                simp only [Bool.and_eq_true, hu_can, hau_le, hub_le, ↓reduceIte, hPu_lt,
-                  Bool.not_eq_true'] at hz'
+                rw [ratToRatRep_ratRepToRat_of_canonical u hu_can] at hwLo
+                dsimp only [cs, pi] at hPu_lt
+                simp only [Bool.and_eq_true, hu_can, hau_le, hub_le, and_self, ↓reduceIte,
+                  hPu_lt, Bool.not_eq_true'] at hz'
                 rw [hwLo] at hz'
                 exact Bool.false_ne_true hz'.2.symm
               · have ha_lt_RJ : (ratRepToRat a : ℝ) < R_J T D hD0.le := by
@@ -9060,17 +9061,20 @@ theorem recognition_in_Sigma03_core (D : ℚ) (hD0 : 0 < D) (hD1 : D ≤ 1) :
                 dsimp only at hz'
                 simp only [Nat.unpair_pair, decodeRatRep_encodeRat] at hz'
                 rw [ratToRatRep_ratRepToRat_of_canonical u hu_can] at hz'
-                simp only [Bool.and_eq_true, hu_can, hau_le, hub_le, ↓reduceIte, hPu_nlt,
+                dsimp only [cs, pi] at hPu_nlt hPu_gt
+                simp only [Bool.and_eq_true, hu_can, hau_le, hub_le, and_self, ↓reduceIte, hPu_nlt,
                   Bool.false_eq_true, hPu_gt] at hz'
                 have hu_add_eq : ratRepAdd u (false, 1, k + 1) =
                     ratToRatRep (ratRepToRat u + 1 / ((k + 1 : ℕ) : ℚ)) := by
                   refine ratRepCanonical_eq_of_ratRepToRat_eq _ _ (ratRepAdd_canonical _ _)
                     (ratToRatRep_canonical _) ?_
-                  rw [ratRepToRat_add]
+                  rw [ratRepToRat_add, ratRepToRat_ratToRatRep]
                   simp [ratRepToRat]
                 have hcov := hz'.2
                 rw [hu_add_eq] at hcov
-                have hlt := (R_J_lt_iff_exists_ratJCover T D hD0 hD1 _ d hdec_T).mpr ⟨_, hcov⟩
+                have hlt := (R_J_lt_iff_exists_ratJCover T D hD0 hD1
+                  (ratRepToRat u + 1 / ((k + 1 : ℕ) : ℚ)) d hdec_T).mpr
+                  ⟨(Nat.unpair z').2, hcov⟩
                 have hlt' : R_J T D hD0.le < (ratRepToRat u : ℝ) + 1 / ((k : ℝ) + 1) := by
                   simpa using hlt
                 linarith

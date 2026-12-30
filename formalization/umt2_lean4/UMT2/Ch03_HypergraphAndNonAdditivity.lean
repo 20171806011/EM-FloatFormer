@@ -3598,7 +3598,7 @@ lemma upperVectorSet_isCompact (T : LossTable) (b : ℕ+) :
   rw [heq] at hsub
   exact IsCompact.of_isClosed_subset isCompact_Icc ((hc1.inter hc2).inter hc3) hsub
 
-lemma exists_finite_upperVector_net (T : LossTable) (b : ℕ+) {δ : ℝ} (hδ : 0 < δ) :
+private lemma ch03_exists_finite_upperVector_net (T : LossTable) (b : ℕ+) {δ : ℝ} (hδ : 0 < δ) :
     ∃ Y0 : Finset (Word T.X b.1 → ℝ), Y0.Nonempty ∧
       (∀ y ∈ Y0, IsUpperVector T b y) ∧
       ∀ l : Word T.X b.1 → ℝ, IsUpperVector T b l → ∃ y ∈ Y0, ∀ u, y u ≤ l u + δ := by
@@ -4076,7 +4076,7 @@ lemma exists_channel_R_b (T : LossTable) (b : ℕ+) {D : ℚ} (hD : 0 < D)
     have h1 := min_le_right ((b.1 : ℝ) * D_half / 2) ((ε / 4) / (S_max + 1))
     have hpos : 0 < S_max + 1 := by positivity
     exact (le_div_iff₀ hpos).mp h1
-  obtain ⟨Y0, hY0_ne, hY0_sub, hY0_net⟩ := exists_finite_upperVector_net T b hδ_pos
+  obtain ⟨Y0, hY0_ne, hY0_sub, hY0_net⟩ := ch03_exists_finite_upperVector_net T b hδ_pos
   have : Nonempty Y0 := ⟨⟨hY0_ne.choose, hY0_ne.choose_spec⟩⟩
   let η0 : ℝ := min (1 / 4) (1 - (2 : ℝ) ^ (-(ε / 4)))
   have hη0_pos : 0 < η0 := by
