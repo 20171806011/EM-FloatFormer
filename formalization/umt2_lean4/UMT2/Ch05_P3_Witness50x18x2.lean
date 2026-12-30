@@ -371,7 +371,7 @@ private lemma table50_mark_s13_ub (q' : Fin table50.Q) (u' : Fin table50.X)
       rw [← h1, hj.1]
     by_cases hb : mark5HasBit ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).2
         (markQSpec km).1.2 = true <;>
-      simp [h1, hi_eq, hb] <;> norm_num
+      (simp [h1, hi_eq, hb]; norm_num)
   · cases h2 : (markQSpec km).2 with
     | none => simp [h1]; split_ifs <;> norm_num
     | some p =>
@@ -381,7 +381,7 @@ private lemma table50_mark_s13_ub (q' : Fin table50.Q) (u' : Fin table50.X)
           rw [← hp]; exact hj.2 p h2
         by_cases hb : mark5HasBit ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).2
             p.2 = true <;>
-          simp [h1, hp, hi_eq, hb] <;> norm_num
+          (simp [h1, hp, hi_eq, hb]; norm_num)
       · simp [h1, hp]; split_ifs <;> norm_num
 
 lemma table50_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
@@ -628,8 +628,9 @@ lemma table50_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
                         rw [← hp]; exact congrArg Fin.val hp1
                       have hsp_eq : (markQSpec km).1.1.1 = j.1 := congrArg Fin.val hj1
                       rw [hsp_eq]; have := hprot.1; rw [hi_eq] at this; omega
-                    have hbit_eq : bit = p.2 := by dsimp [bit, sp]; simp [hnot1, h2]
-                    dsimp only [bit, sp] at hbit_eq
+                    have hbit_eq : (if (markQSpec km).1.1.1 = k ∨
+                        (markQSpec km).1.1.1 = (k + 2) % 5 then (markQSpec km).1.2 else p.2) =
+                        p.2 := by simp [hnot1]
                     exact le_of_eq (h_zero _ _ hbit_eq)
                   · simp [hp]
           · have hprot_ite : ((iu.1.1 = k ∨ iu.1.1 = (k + 2) % 5) ∧ iu.2 = u0) = False :=
@@ -1065,10 +1066,22 @@ private lemma table50OnePrice_hpair (x1 x2 : Fin table50OnePrice.X)
         table50_mark_row_val]
       rcases hk_eq with hk1 | hk2
       · have hi1 := congrArg Prod.fst hk1; have hb_eq := congrArg Prod.snd hk1
-        simp [hi1, hb_eq, hb_val]; cases val <;> fin_cases a' <;> norm_num
+        have h_iu : (iu.1 = iu.1) = True := eq_true rfl
+        cases val
+        · simp only [hi1, hb_eq, hb_val, h_iu, Bool.false_eq_true, ↓reduceIte]
+          fin_cases a' <;> norm_num
+        · have h_tt : (true = true) = True := eq_true rfl
+          simp only [hi1, hb_eq, hb_val, h_iu, h_tt, ↓reduceIte]
+          fin_cases a' <;> norm_num
       · have hne1 : (markQSpec k).1.1 ≠ iu.1 := fun hh =>
           markQSpec_distinct_groups k (iu.1, bit) hk2 (by rw [hh])
-        simp [hne1, hk2, hb_val]; cases val <;> fin_cases a' <;> norm_num
+        have h_iu : (iu.1 = iu.1) = True := eq_true rfl
+        cases val
+        · simp only [eq_false hne1, hk2, hb_val, h_iu, Bool.false_eq_true, ↓reduceIte]
+          fin_cases a' <;> norm_num
+        · have h_tt : (true = true) = True := eq_true rfl
+          simp only [eq_false hne1, hk2, hb_val, h_iu, h_tt, ↓reduceIte]
+          fin_cases a' <;> norm_num
     have hc1 : ∀ a', table50OnePrice.c (Fin.cast table50OnePrice_X.symm x1')
         (Fin.cast table50OnePrice_Q.symm q') (Fin.cast table50OnePrice_A.symm a') =
         if a'.1 = 0 then 1 else 0 :=
@@ -1193,13 +1206,13 @@ private lemma table50OnePrice_his_zero (S : Finset (Fin table50OnePrice.X))
               | none => simp [hc, h2] at hx0
               | some p =>
                 by_cases hp : p.1 = ((finProdEquiv 5 10).symm x).1
-                · rw [← hp, hj2 p h2, hj1]; rfl
+                · rw [← hp, hj2 p h2, hj1]
                 · simp [hc, h2, hp] at hx0
           have hi1 := hmk x1' ⟨0, by decide⟩ h00_x1
           have hi2 := hmk x2' ⟨1, by decide⟩ h00_x2
           rcases hi1 with ha | ha <;> rcases hi2 with hb | hb <;>
-            first | (left; rw [ha, hb]; rfl) | (right; left; rw [ha, hb]; rfl) |
-              (right; right; rw [ha, hb]; rfl)
+            first | (left; rw [ha, hb]; done) | (right; left; rw [ha, hb]; done) |
+              (right; right; rw [ha, hb]; done)
       have hfalse := hS x1 hx1 x2 hx2; rw [h_edge] at hfalse; exact Bool.noConfusion hfalse
 
 private lemma table50OnePrice_spec :
@@ -1451,7 +1464,9 @@ theorem restricted_minimality_50x18x2_core :
         rw [← Fintype.card_subtype (fun π : G => S = pref π d),
           ← Fintype.card_congr eFib, Fintype.card_prod,
           Fintype.card_perm, Fintype.card_perm, Fintype.card_fin, Fintype.card_fin]
-      rw [hcard_eq]; interval_cases d <;> decide
+      have hfac : ∀ k : ℕ, k ≤ 4 → 4 ≤ Nat.factorial k * Nat.factorial (4 - k) := by
+        intro k hk; interval_cases k <;> decide
+      rw [hcard_eq]; exact hfac d hd4
     have h4mul : 4 * 𝒜.card ≤ 24 := by
       calc 4 * 𝒜.card = ∑ _S ∈ 𝒜, 4 := by rw [Finset.sum_const, smul_eq_mul, mul_comm]
         _ ≤ ∑ S ∈ 𝒜, (Finset.univ.filter (fun π : G => S = pref π S.card)).card :=

@@ -176,7 +176,8 @@ private def permTest_prodFinEquiv (P : CompilerParams) (L : LossTable) (heq_XM :
 private lemma permTest_prodFinEquiv_val (P : CompilerParams) (L : LossTable)
     (heq_XM : L.X = P.M) (m : Fin P.M0) (y : Fin P.N_buf) :
     (permTest_prodFinEquiv P L heq_XM (m, y)).1 = m.1 * P.N_buf + y.1 := by
-  dsimp only [permTest_prodFinEquiv]; exact fin_val_cast_p3b _ _
+  dsimp only [permTest_prodFinEquiv, Equiv.coe_fn_mk]
+  exact fin_val_cast_p3b heq_XM.symm _
 
 private lemma permTestToLossTable_c_split (T : PermTest) (P : CompilerParams)
     (m : Fin P.M0) (y : Fin P.N_buf) (qIdx : Fin (P.M0 * P.M0 + P.M0 ^ P.q))
@@ -979,9 +980,13 @@ private lemma shiftPermX_bufCost_eq (P : CompilerParams) (s x : Fin P.M)
       (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs).1 := by
     rw [permAShift_lt_val P bs a ha]
     exact nat_mul_add_mod_self _ _ _ (Fin.isLt _)
+  have hx_fin : (⟨(shiftPermX P s x).1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) =
+      ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs := Fin.ext hx_mod
+  have ha_fin : (⟨(permAShift P bs a).1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) =
+      ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs := Fin.ext ha_mod
+  rw [hx_fin, ha_fin]
   unfold bufCostQ
   dsimp only
-  rw [hx_mod, ha_mod]
   let xb : Fin P.N_buf := ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
   let ab : Fin P.N_buf := ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
   have hsub_mod : ((xb + bs).1 + P.N_buf - (ab + bs).1) % P.N_buf =
@@ -1951,8 +1956,8 @@ private lemma filter_card_congr_dec {α : Type*} (s : Finset α) (p : α → Pro
 
 private lemma card_filter_pi {α : Type*} [Fintype α] [DecidableEq α] {β : α → Type*}
     [∀ a, Fintype (β a)] (p : ∀ a, β a → Prop)
-    {dAll : DecidablePred (fun f : (a : α) → β a => ∀ a, p a (f a))}
-    {dOne : ∀ a, DecidablePred (fun y : β a => p a y)} :
+    [dAll : DecidablePred (fun f : (a : α) → β a => ∀ a, p a (f a))]
+    [dOne : ∀ a, DecidablePred (fun y : β a => p a y)] :
     (@Finset.filter ((a : α) → β a) (fun f => ∀ a, p a (f a)) dAll Finset.univ).card =
       ∏ a : α, (@Finset.filter (β a) (fun y => p a y) (dOne a) Finset.univ).card := by
   classical
@@ -1960,10 +1965,7 @@ private lemma card_filter_pi {α : Type*} [Fintype α] [DecidableEq α] {β : α
       (@Finset.filter ((a : α) → β a) (fun f => ∀ a, p a (f a))
         (Classical.decPred _) Finset.univ).card :=
     filter_card_congr_dec _ _ _ _
-  have h_one : ∀ a, (@Finset.filter (β a) (fun y => p a y) (dOne a) Finset.univ).card =
-      (@Finset.filter (β a) (fun y => p a y) (Classical.decPred _) Finset.univ).card :=
-    fun a => filter_card_congr_dec _ _ _ _
-  rw [h_all]; simp_rw [h_one]
+  rw [h_all]
   have h1 : (Finset.univ.filter (fun f : (a : α) → β a => ∀ a, p a (f a))).card =
       Fintype.card {f : (a : α) → β a // ∀ a, p a (f a)} :=
     (Fintype.card_subtype _).symm
@@ -1972,11 +1974,10 @@ private lemma card_filter_pi {α : Type*} [Fintype α] [DecidableEq α] {β : α
     Fintype.card_congr (Equiv.subtypePiEquivPi (p := p))
   have h3 : Fintype.card ((a : α) → {y : β a // p a y}) =
       ∏ a : α, Fintype.card {y : β a // p a y} := Fintype.card_pi
-  have h4 : (∏ a : α, Fintype.card {y : β a // p a y}) =
-      ∏ a : α, (Finset.univ.filter (fun y : β a => p a y)).card := by
-    refine Finset.prod_congr rfl (fun a _ => ?_)
-    exact Fintype.card_subtype _
-  exact h1.trans (h2.trans (h3.trans h4))
+  refine (h1.trans (h2.trans h3)).trans ?_
+  refine Finset.prod_congr rfl (fun a _ => ?_)
+  rw [Fintype.card_subtype]
+  exact filter_card_congr_dec _ _ _ _
 
 private def permTest_coordEquiv (k : ℕ+) {M_size : ℕ} (hM : 0 < M_size) (k₂ : ℕ) :
     (Fin k.1 × Fin M_size) ⊕ Fin k₂ ≃ Fin (k.1 * M_size + k₂) where
@@ -2120,23 +2121,33 @@ private def permTest_fullEquiv (T : PermTest) (P : CompilerParams) (L : LossTabl
     dsimp only
     cases hsp : (permTest_coordEquiv k M.hSize k₂).symm pos with
     | inl uv =>
-      dsimp only [permTest_rawOf, permTest_errOf, permTest_sigOf, permTest_bufOf]
-      simp only [Prod.mk.eta]
-      have hsub : (fun ℓ => permTest_centerOfRaw T P M k jV
-            (fun uv' => (permTest_xEquiv P L hX
-              (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl uv')))).1) uv.1 uv.2 ℓ +
-          ((permTest_xEquiv P L hX
-              (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl uv)))).2.1 ℓ -
+      dsimp only [permTest_errOf]
+      have hmid : (fun ℓ => permTest_centerOfRaw T P M k jV
+            (permTest_rawOf P L hX M.hSize k k₂ w) uv.1 uv.2 ℓ +
+          (permTest_sigOf P L hX M.hSize k k₂ w (uv.1, uv.2) ℓ -
             permTest_centerOfRaw T P M k jV
-              (fun uv' => (permTest_xEquiv P L hX
-                (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl uv')))).1) uv.1 uv.2 ℓ)) =
-          (permTest_xEquiv P L hX
-            (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl uv)))).2.1 := by
+              (permTest_rawOf P L hX M.hSize k k₂ w) uv.1 uv.2 ℓ)) =
+          permTest_sigOf P L hX M.hSize k k₂ w (uv.1, uv.2) := by
         funext ℓ; exact fin_add_sub_cancel_self _ _
-      rw [hsub]
+      have htuple : (permTest_rawOf P L hX M.hSize k k₂ w uv,
+          fun ℓ => permTest_centerOfRaw T P M k jV
+            (permTest_rawOf P L hX M.hSize k k₂ w) uv.1 uv.2 ℓ +
+            (permTest_sigOf P L hX M.hSize k k₂ w (uv.1, uv.2) ℓ -
+              permTest_centerOfRaw T P M k jV
+                (permTest_rawOf P L hX M.hSize k k₂ w) uv.1 uv.2 ℓ),
+          (permTest_xEquiv P L hX (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl uv)))).2.2.1,
+          permTest_bufOf P L hX M.hSize k k₂ w (uv.1, uv.2)) =
+          permTest_xEquiv P L hX (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl uv))) :=
+        Prod.ext rfl (Prod.ext hmid (Prod.ext rfl rfl))
       have hpos : permTest_coordEquiv k M.hSize k₂ (Sum.inl uv) = pos := by
         rw [← hsp]; exact (permTest_coordEquiv k M.hSize k₂).apply_symm_apply pos
-      rw [(permTest_xEquiv P L hX).symm_apply_apply, hpos]
+      calc
+        (permTest_xEquiv P L hX).symm _ = (permTest_xEquiv P L hX).symm
+            (permTest_xEquiv P L hX (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl uv)))) :=
+          congrArg (permTest_xEquiv P L hX).symm htuple
+        _ = w (permTest_coordEquiv k M.hSize k₂ (Sum.inl uv)) :=
+          (permTest_xEquiv P L hX).symm_apply_apply _
+        _ = w pos := congrArg w hpos
     | inr t =>
       dsimp only
       have hpos : permTest_coordEquiv k M.hSize k₂ (Sum.inr t) = pos := by
@@ -2294,18 +2305,26 @@ private lemma permTest_B0_card_and_nonempty (T : PermTest) (P : CompilerParams) 
         (Finset.univ.filter (fun u : Fin k.1 → Fin P.q => ∀ e, wordCount u e = cSig ℓ e)).card ^
           M.size := by
       dsimp only [errSet]
-      rw [card_filter_pi (fun (vℓ : Fin M.size × Fin P.lSig) (u : Fin k.1 → Fin P.q) =>
-        ∀ e, wordCount u e = cSig vℓ.2 e)]
+      refine (card_filter_pi (fun (vℓ : Fin M.size × Fin P.lSig) (u : Fin k.1 → Fin P.q) =>
+        ∀ e, wordCount u e = cSig vℓ.2 e)).trans ?_
       rw [Fintype.prod_prod_type, Finset.prod_comm]
       refine Finset.prod_congr rfl (fun ℓ _ => ?_)
-      simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+      calc
+        _ = ∏ _v : Fin M.size, (Finset.univ.filter (fun u : Fin k.1 → Fin P.q =>
+            ∀ e, wordCount u e = cSig ℓ e)).card :=
+          Finset.prod_congr rfl (fun _ _ => filter_card_congr_dec _ _ _ _)
+        _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     have hbuf_card : bufSet.card =
         (Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
           ∀ y, wordCount u y = cBuf y)).card ^ M.size := by
       dsimp only [bufSet]
-      rw [card_filter_pi (fun (_ : Fin M.size) (u : Fin k.1 → Fin P.N_buf) =>
-        ∀ y, wordCount u y = cBuf y)]
-      simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+      refine (card_filter_pi (fun (_ : Fin M.size) (u : Fin k.1 → Fin P.N_buf) =>
+        ∀ y, wordCount u y = cBuf y)).trans ?_
+      calc
+        _ = ∏ _v : Fin M.size, (Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
+            ∀ y, wordCount u y = cBuf y)).card :=
+          Finset.prod_congr rfl (fun _ _ => filter_card_congr_dec _ _ _ _)
+        _ = _ := by rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
     rw [herr_card, hbuf_card, mul_pow]
     ring
   refine ⟨hB₀_card, ?_⟩
@@ -2330,6 +2349,381 @@ private lemma permTest_B0_card_and_nonempty (T : PermTest) (P : CompilerParams) 
     mul_pos (mul_pos (mul_pos (pow_pos (mul_pos (pow_pos hq_pos _) P.T_tag_pos) _) hprod_pos)
       (pow_pos hBuf_ne _)) (pow_pos L.hX _)
   omega
+
+private lemma permTest_uvPx_isProbDist (P : CompilerParams) (L : LossTable)
+    {M_size : ℕ} (hM : 0 < M_size) (k : ℕ+) (k₂ : ℕ)
+    (μ : Word L.X (k.1 * M_size + k₂) → ℝ) (hμ : IsProbDist μ)
+    (u : Fin k.1) (v : Fin M_size) :
+    IsProbDist (fun x : Fin L.X => ∑ w : Word L.X (k.1 * M_size + k₂),
+      if w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v))) = x then μ w else 0) := by
+  refine ⟨fun x => Finset.sum_nonneg (fun w _ => by
+      split_ifs <;> [exact hμ.1 w; exact le_rfl]), ?_⟩
+  rw [Finset.sum_comm]
+  calc
+    _ = ∑ w : Word L.X (k.1 * M_size + k₂), μ w := by
+      refine Finset.sum_congr rfl (fun w _ => ?_)
+      simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+    _ = 1 := hμ.2
+
+private noncomputable def permTest_uvNu (T : PermTest) (P : CompilerParams) (L : LossTable)
+    (hX : L.X = P.M) (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ) (jV : Fin M.size → ℕ)
+    (μ : Word L.X (k.1 * M.size + k₂) → ℝ) (u : Fin k.1) (v : Fin M.size)
+    (mc : Fin P.M0 × (Fin P.lSig → Fin P.q)) : ℝ :=
+  ∑ w : Word L.X (k.1 * M.size + k₂),
+    if (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+      permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v = mc.2
+    then μ w else 0
+
+private lemma permTest_uvNu_isProbDist (T : PermTest) (P : CompilerParams) (L : LossTable)
+    (hX : L.X = P.M) (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ) (jV : Fin M.size → ℕ)
+    (μ : Word L.X (k.1 * M.size + k₂) → ℝ) (hμ : IsProbDist μ)
+    (u : Fin k.1) (v : Fin M.size) :
+    IsProbDist (permTest_uvNu T P L hX M k k₂ jV μ u v) := by
+  refine ⟨fun mc => Finset.sum_nonneg (fun w _ => by
+      split_ifs <;> [exact hμ.1 w; exact le_rfl]), ?_⟩
+  dsimp only [permTest_uvNu]
+  rw [Finset.sum_comm]
+  calc
+    _ = ∑ w : Word L.X (k.1 * M.size + k₂), μ w := by
+      refine Finset.sum_congr rfl (fun w _ => ?_)
+      let m0 : Fin P.M0 := ⟨(w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf,
+        Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))⟩
+      have heq : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+          ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+            permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v = mc.2) ↔
+          mc = (m0, permTest_centerOfRaw T P M k jV
+            (permTest_rawOf P L hX M.hSize k k₂ w) u v) := fun mc => by
+        constructor
+        · rintro ⟨h1, h2⟩; exact Prod.ext (Fin.ext h1.symm) h2.symm
+        · intro h; subst h; exact ⟨rfl, rfl⟩
+      simp only [heq, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+    _ = 1 := hμ.2
+
+private lemma permTest_uvNu_margLeft (T : PermTest) (P : CompilerParams) (L : LossTable)
+    (hX : L.X = P.M) (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ) (jV : Fin M.size → ℕ)
+    (μ : Word L.X (k.1 * M.size + k₂) → ℝ) (u : Fin k.1) (v : Fin M.size) :
+    margLeft (permTest_uvNu T P L hX M k k₂ jV μ u v) = fun m : Fin P.M0 =>
+      ∑ w : Word L.X (k.1 * M.size + k₂),
+        if (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = m.1
+        then μ w else 0 := by
+  ext m
+  dsimp only [margLeft, permTest_uvNu]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun w _ => ?_)
+  by_cases hm_eq : (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = m.1 <;>
+    simp only [hm_eq, ↓reduceIte, Finset.sum_ite_eq', Finset.mem_univ, Finset.sum_const_zero]
+
+private lemma permTest_uvNu_raw_eq (T : PermTest) (P : CompilerParams) (L : LossTable)
+    (hX : L.X = P.M) (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ) (jV : Fin M.size → ℕ)
+    (μ : Word L.X (k.1 * M.size + k₂) → ℝ) (u : Fin k.1) (v : Fin M.size) (s : Fin 4) :
+    (fun x : Fin P.q => ∑ m : Fin P.M0,
+      if mainRaw P m.1 s = x then margLeft (permTest_uvNu T P L hX M k k₂ jV μ u v) m else 0) =
+      fun x : Fin P.q => ∑ w : Word L.X (k.1 * M.size + k₂),
+        if permTest_rawOf P L hX M.hSize k k₂ w (u, v) s = x then μ w else 0 := by
+  ext x
+  rw [permTest_uvNu_margLeft]
+  dsimp only [permTest_rawOf, permTest_xEquiv]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun w _ => ?_)
+  have hlt : (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
+    Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))
+  by_cases hrx :
+      mainRaw P ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf) s = x
+  · simp only [hrx, ↓reduceIte]
+    have hs' : (∑ m : Fin P.M0, if mainRaw P m.1 s = x then
+        (if (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = m.1
+          then μ w else 0) else 0) =
+        ∑ m : Fin P.M0,
+          if m = ⟨(w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩
+          then μ w else 0 := by
+      refine Finset.sum_congr rfl (fun m _ => ?_)
+      by_cases hm_eq :
+          m = ⟨(w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩
+      · subst hm_eq; simp only [hrx, ↓reduceIte]
+      · have hne : (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf ≠ m.1 :=
+          fun h => hm_eq (Fin.ext h.symm)
+        simp only [hm_eq, ↓reduceIte, hne, ite_self]
+    rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  · simp only [hrx, ↓reduceIte]
+    refine Finset.sum_eq_zero (fun m _ => ?_)
+    by_cases hm_eq : (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = m.1
+    · rw [← hm_eq]; simp only [hrx, ↓reduceIte]
+    · simp only [hm_eq, ↓reduceIte, ite_self]
+
+private lemma permTest_uvNu_C_eq (T : PermTest) (P : CompilerParams) (L : LossTable)
+    (hX : L.X = P.M) (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ) (jV : Fin M.size → ℕ)
+    (μ : Word L.X (k.1 * M.size + k₂) → ℝ) (u : Fin k.1) (v : Fin M.size) (ℓ : Fin P.lSig) :
+    (fun x : Fin P.q => ∑ mc, if mc.2 ℓ = x then permTest_uvNu T P L hX M k k₂ jV μ u v mc else 0) =
+      fun x : Fin P.q => ∑ w : Word L.X (k.1 * M.size + k₂),
+        if permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v ℓ = x
+        then μ w else 0 := by
+  ext x
+  dsimp only [permTest_uvNu]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun w _ => ?_)
+  have hlt : (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
+    Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))
+  let mc0 : Fin P.M0 × (Fin P.lSig → Fin P.q) :=
+    (⟨(w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩,
+      permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v)
+  have hiff : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+      ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+        permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v = mc.2) ↔
+      mc = mc0 := fun mc => by
+    constructor
+    · rintro ⟨h1, h2⟩; exact Prod.ext (Fin.ext h1.symm) h2.symm
+    · intro h; subst h; exact ⟨rfl, rfl⟩
+  by_cases hcx :
+      permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v ℓ = x
+  · simp only [hcx, ↓reduceIte]
+    have hs' : (∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+        if mc.2 ℓ = x then
+          (if (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+            permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v = mc.2
+          then μ w else 0) else 0) =
+        ∑ mc, if mc = mc0 then μ w else 0 := by
+      refine Finset.sum_congr rfl (fun mc _ => ?_)
+      rw [hiff mc]
+      by_cases hmc : mc = mc0
+      · subst hmc; simp only [mc0, hcx, ↓reduceIte]
+      · simp only [hmc, ↓reduceIte, ite_self]
+    rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  · simp only [hcx, ↓reduceIte]
+    refine Finset.sum_eq_zero (fun mc _ => ?_)
+    rw [hiff mc]
+    by_cases hmc : mc = mc0
+    · subst hmc; simp only [mc0, hcx, ↓reduceIte]
+    · simp only [hmc, ↓reduceIte, ite_self]
+
+private lemma permTest_uvNu_pr_eq (T : PermTest) (P : CompilerParams) (L : LossTable)
+    (hX : L.X = P.M) (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ) (jV : Fin M.size → ℕ)
+    (μ : Word L.X (k.1 * M.size + k₂) → ℝ) (u : Fin k.1) (v : Fin M.size) (ℓ : Fin P.lSig) :
+    (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then permTest_uvNu T P L hX M k k₂ jV μ u v mc else 0) =
+      ∑ w : Word L.X (k.1 * M.size + k₂),
+        if permTest_sigOf P L hX M.hSize k k₂ w (u, v) ℓ ≠
+          permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v ℓ
+        then μ w else 0 := by
+  dsimp only [permTest_uvNu, permTest_sigOf, permTest_xEquiv]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun w _ => ?_)
+  have hlt : (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
+    Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))
+  let mc0 : Fin P.M0 × (Fin P.lSig → Fin P.q) :=
+    (⟨(w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩,
+      permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v)
+  have hiff : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+      ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+        permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v = mc.2) ↔
+      mc = mc0 := fun mc => by
+    constructor
+    · rintro ⟨h1, h2⟩; exact Prod.ext (Fin.ext h1.symm) h2.symm
+    · intro h; subst h; exact ⟨rfl, rfl⟩
+  by_cases hne : mainSig P ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf) ℓ ≠
+      permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v ℓ
+  · simp only [hne, ↓reduceIte]
+    have hs' : (∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+        if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then
+          (if (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+            permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v = mc.2
+          then μ w else 0) else 0) =
+        ∑ mc, if mc = mc0 then μ w else 0 := by
+      refine Finset.sum_congr rfl (fun mc _ => ?_)
+      rw [hiff mc]
+      by_cases hmc : mc = mc0
+      · subst hmc; simp only [mc0, hne, ↓reduceIte]
+      · simp only [hmc, ↓reduceIte, ite_self]
+    rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  · simp only [hne, ↓reduceIte]
+    refine Finset.sum_eq_zero (fun mc _ => ?_)
+    rw [hiff mc]
+    by_cases hmc : mc = mc0
+    · subst hmc; simp only [mc0, hne, ↓reduceIte]
+    · simp only [hmc, ↓reduceIte, ite_self]
+
+private lemma permTest_uvNu_marker (T : PermTest) (P : CompilerParams) (L : LossTable)
+    (hX : L.X = P.M) (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ) (jV : Fin M.size → ℕ)
+    (μ : Word L.X (k.1 * M.size + k₂) → ℝ) (u : Fin k.1) (v : Fin M.size) :
+    ∀ m c, permTest_uvNu T P L hX M k k₂ jV μ u v (m, c) ≠ 0 →
+      (c ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩).1 =
+        affineMarker P.q (jV v) 0 (mainRaw P m.1 3).1 := by
+  intro m c hmc
+  have hex : ∃ w : Word L.X (k.1 * M.size + k₂),
+      (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = m.1 ∧
+      permTest_centerOfRaw T P M k jV (permTest_rawOf P L hX M.hSize k k₂ w) u v = c := by
+    by_contra hno
+    exact hmc (Finset.sum_eq_zero (fun w _ => by
+      split_ifs with hc1
+      · exfalso; exact hno ⟨w, hc1⟩
+      · rfl))
+  obtain ⟨w, hwm, hwc⟩ := hex
+  rw [← hwc, ← hwm]
+  dsimp only [permTest_centerOfRaw, permTest_rawOf, permTest_xEquiv]
+  have hnot : ¬ P.lSig - 1 < P.lSig - 1 := Nat.lt_irrefl _
+  simp only [hnot, ↓reduceDIte]
+
+private lemma permTest_uvPx_main_eq (T : PermTest) (P : CompilerParams) (L : LossTable)
+    (hX : L.X = P.M) (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ) (jV : Fin M.size → ℕ)
+    (μ : Word L.X (k.1 * M.size + k₂) → ℝ) (u : Fin k.1) (v : Fin M.size) (m : Fin P.M0) :
+    margLeft (permTest_uvNu T P L hX M k k₂ jV μ u v) m =
+      ∑ y : Fin P.N_buf, (fun x : Fin L.X => ∑ w : Word L.X (k.1 * M.size + k₂),
+        if w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v))) = x then μ w else 0)
+        (Fin.cast hX.symm ⟨m.1 * P.N_buf + y.1, by
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩) := by
+  have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
+  rw [permTest_uvNu_margLeft, Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun w _ => ?_)
+  have hm_eq : (∃ y : Fin P.N_buf,
+      (Fin.cast hX.symm ⟨m.1 * P.N_buf + y.1, by
+        calc
+          m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+          _ = (m.1 + 1) * P.N_buf := by ring
+          _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩ : Fin L.X) =
+      w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))) ↔
+      (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = m.1 := by
+    constructor
+    · rintro ⟨y, hy⟩
+      have h1 := congrArg (fun x : Fin L.X => x.1 / P.N_buf) hy
+      dsimp only at h1
+      rw [fin_val_cast_p3b, nat_mul_add_div_self _ _ _ hN_pos y.2] at h1
+      exact h1.symm
+    · intro hd
+      refine ⟨⟨(w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 % P.N_buf,
+        Nat.mod_lt _ hN_pos⟩, ?_⟩
+      ext; dsimp only; rw [fin_val_cast_p3b, ← hd]; exact Nat.div_add_mod' _ P.N_buf
+  by_cases hd : (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf = m.1
+  · simp only [hd, ↓reduceIte]
+    obtain ⟨y0, hy0⟩ := hm_eq.mpr hd
+    have hs' : (∑ y : Fin P.N_buf, if w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v))) =
+        Fin.cast hX.symm ⟨m.1 * P.N_buf + y.1, by
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩ then μ w else 0) =
+        ∑ y : Fin P.N_buf, if y = y0 then μ w else 0 := by
+      refine Finset.sum_congr rfl (fun y _ => ?_)
+      by_cases hy : y = y0
+      · subst hy; simp only [hy0, ↓reduceIte]
+      · have hne : w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v))) ≠
+            Fin.cast hX.symm ⟨m.1 * P.N_buf + y.1, by
+              calc
+                m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+                _ = (m.1 + 1) * P.N_buf := by ring
+                _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩ := by
+          intro heq
+          have h2 := hy0.trans heq
+          have hmod := congrArg (fun z : Fin L.X => z.1 % P.N_buf) h2
+          dsimp only at hmod
+          rw [fin_val_cast_p3b, fin_val_cast_p3b, nat_mul_add_mod_self _ _ _ y0.2,
+            nat_mul_add_mod_self _ _ _ y.2] at hmod
+          exact hy (Fin.ext hmod.symm)
+        simp only [hy, ↓reduceIte, hne]
+    rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  · simp only [hd, ↓reduceIte]
+    symm
+    refine Finset.sum_eq_zero (fun y _ => ?_)
+    have hne : w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v))) ≠
+        Fin.cast hX.symm ⟨m.1 * P.N_buf + y.1, by
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩ :=
+      fun heq => hd (hm_eq.mp ⟨y, heq.symm⟩)
+    simp only [hne, ↓reduceIte]
+
+private lemma permTest_uvPx_buf_eq (P : CompilerParams) (L : LossTable)
+    {M_size : ℕ} (hM : 0 < M_size) (hX : L.X = P.M) (k : ℕ+) (k₂ : ℕ)
+    (μ : Word L.X (k.1 * M_size + k₂) → ℝ) (u : Fin k.1) (v : Fin M_size) (y : Fin P.N_buf) :
+    (∑ w : Word L.X (k.1 * M_size + k₂),
+      if permTest_bufOf P L hX hM k k₂ w (u, v) = y then μ w else 0) =
+      ∑ m : Fin P.M0, (fun x : Fin L.X => ∑ w : Word L.X (k.1 * M_size + k₂),
+        if w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v))) = x then μ w else 0)
+        (Fin.cast hX.symm ⟨m.1 * P.N_buf + y.1, by
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩) := by
+  have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
+  dsimp only [permTest_bufOf, permTest_xEquiv]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun w _ => ?_)
+  have hm_eq : ∀ m : Fin P.M0, (w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v))) =
+      Fin.cast hX.symm ⟨m.1 * P.N_buf + y.1, by
+        calc
+          m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+          _ = (m.1 + 1) * P.N_buf := by ring
+          _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩) ↔
+      ((w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v)))).1 % P.N_buf = y.1 ∧
+        (w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v)))).1 / P.N_buf = m.1) := fun m => by
+    constructor
+    · intro heq
+      have h1 := congrArg Fin.val heq
+      dsimp only at h1; rw [h1, fin_val_cast_p3b]
+      exact ⟨nat_mul_add_mod_self _ _ _ y.2, nat_mul_add_div_self _ _ _ hN_pos y.2⟩
+    · rintro ⟨hm1, hm2⟩; ext; dsimp only; rw [fin_val_cast_p3b, ← hm1, ← hm2]
+      exact Nat.div_add_mod' _ P.N_buf
+  by_cases hwy : (w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v)))).1 % P.N_buf = y.1
+  · have hwy_fin : (⟨(w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v)))).1 % P.N_buf,
+        Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = y := Fin.ext hwy
+    simp only [hwy_fin, ↓reduceIte]
+    let m0 : Fin P.M0 := ⟨(w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v)))).1 / P.N_buf,
+      Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))⟩
+    have hs' : (∑ m : Fin P.M0, if w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v))) =
+        Fin.cast hX.symm ⟨m.1 * P.N_buf + y.1, by
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩ then μ w else 0) =
+        ∑ m : Fin P.M0, if m = m0 then μ w else 0 := by
+      refine Finset.sum_congr rfl (fun m _ => ?_)
+      rw [hm_eq m]
+      by_cases hm1 : m = m0
+      · subst hm1; simp only [m0, hwy, ↓reduceIte, true_and]
+      · have hne : (w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v)))).1 / P.N_buf ≠ m.1 :=
+          fun h => hm1 (Fin.ext h.symm)
+        simp only [hm1, ↓reduceIte, hne, and_false]
+    rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+  · have hwy_fin : (⟨(w (permTest_coordEquiv k hM k₂ (Sum.inl (u, v)))).1 % P.N_buf,
+        Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) ≠ y := fun h => hwy (congrArg Fin.val h)
+    simp only [hwy_fin, ↓reduceIte]
+    symm
+    refine Finset.sum_eq_zero (fun m _ => ?_)
+    rw [hm_eq m]; simp only [hwy, false_and, ↓reduceIte]
+
+private lemma permTest_one_coord_dom_sup (T : PermTest) (P : CompilerParams)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length)
+    (j0 : ℕ) (hj0 : j0 < 9 ^ P.mWords)
+    (ν : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) (hν : IsProbDist ν)
+    (hmarker : ∀ m c, ν (m, c) ≠ 0 →
+      (c ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩).1 =
+        affineMarker P.q j0 0 (mainRaw P m.1 3).1)
+    (pRaw : Fin 4 → Fin P.q → ℝ)
+    (hpRaw : ∀ s, (fun x => ∑ m : Fin P.M0,
+      if mainRaw P m.1 s = x then margLeft ν m else 0) = pRaw s)
+    (pC : Fin P.lSig → Fin P.q → ℝ)
+    (hpC : ∀ ℓ, (fun x => ∑ mc, if mc.2 ℓ = x then ν mc else 0) = pC ℓ)
+    (pr : Fin P.lSig → ℝ)
+    (hpr : ∀ ℓ, (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0) = pr ℓ) :
+    let hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+    Finset.univ.sup' (fin_univ_nonempty (by
+      have hM0_pos : 0 < P.M0 := by
+        unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
+      exact Nat.add_pos_left (Nat.mul_pos hM0_pos hM0_pos) (P.M0 ^ P.q) :
+      0 < P.M0 * P.M0 + P.M0 ^ P.q)) (fun qIdx => mainBayesLoss T P qIdx (margLeft ν)) ≤
+      (P.B : ℝ) +
+      ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+        (pr ℓ + V_R hq_pos (pC ℓ) - V_R hq_pos (pRaw (sigRawSlot P ℓ))) +
+      (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
+        (fun i => F_R (pRaw ⟨i.1, by omega⟩))
+        (fun ℓ => F_R (pC ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) := by
+  intro hq_pos
+  refine Finset.sup'_le _ _ (fun qIdx _ => ?_)
+  have hdom := one_coord_domination_3_1 T P hm hn hr j0 0 hj0 ν hν hmarker qIdx
+  simp_rw [hpRaw, hpC, hpr] at hdom
+  exact hdom
 
 private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTable)
     (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
@@ -2369,278 +2763,24 @@ private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTab
   intro hq_pos pRawUV pBufUV pCUV prUV
   have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
   have hden_pos : (0 : ℝ) < (P.denom : ℝ) := by exact_mod_cast P.denom_bounds.1
-  let coordEquiv := permTest_coordEquiv k M.hSize k₂
-  let xEquiv := permTest_xEquiv P L hX
-  let centerOfRaw := permTest_centerOfRaw T P M k jV
-  let rawOf := permTest_rawOf P L hX M.hSize k k₂
-  let sigOf := permTest_sigOf P L hX M.hSize k k₂
-  let bufOf := permTest_bufOf P L hX M.hSize k k₂
   let b0 : Fin P.N_buf := ⟨0, hN_pos⟩
-  let mIdx : Fin P.lSig := ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩
-  let px : Fin L.X → ℝ := fun x =>
-    ∑ w : Word L.X (k.1 * M.size + k₂), if w (coordEquiv (Sum.inl (u, v))) = x then μ w else 0
-  have hpx : IsProbDist px :=
-    ⟨fun x => Finset.sum_nonneg (fun w _ => by split_ifs <;> [exact hμ.1 w; exact le_rfl]),
-      by
-        dsimp only [px]; rw [Finset.sum_comm]
-        simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, hμ.2]⟩
-  have hmy_lt : ∀ (m : Fin P.M0) (y : Fin P.N_buf), m.1 * P.N_buf + y.1 < L.X := by
-    intro m y; rw [hX]; change m.1 * P.N_buf + y.1 < P.M0 * P.N_buf
-    calc
-      m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
-      _ = (m.1 + 1) * P.N_buf := by ring
-      _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2
+  let px : Fin L.X → ℝ := fun x => ∑ w : Word L.X (k.1 * M.size + k₂),
+    if w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v))) = x then μ w else 0
+  have hpx : IsProbDist px := permTest_uvPx_isProbDist P L M.hSize k k₂ μ hμ u v
+  let ν := permTest_uvNu T P L hX M k k₂ jV μ u v
+  have hν : IsProbDist ν := permTest_uvNu_isProbDist T P L hX M k k₂ jV μ hμ u v
   have hg_split := permTest_g_le_main_add_buf_aux T P L hX hQ hA hc px
-    (fun m => ∑ y : Fin P.N_buf, px ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩)
-    (fun _ => Finset.sum_congr rfl (fun _ _ =>
-      congrArg px (Fin.ext (fin_val_cast_p3b _ _).symm)))
-    (fun y => ∑ m : Fin P.M0, px ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩)
-    (fun _ => Finset.sum_congr rfl (fun _ _ =>
-      congrArg px (Fin.ext (fin_val_cast_p3b _ _).symm)))
-    b0
-  let ν : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ := fun mc =>
-    ∑ w : Word L.X (k.1 * M.size + k₂),
-      if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
-        centerOfRaw (rawOf w) u v = mc.2 then μ w else 0
-  have hν : IsProbDist ν := by
-    refine ⟨fun mc => Finset.sum_nonneg (fun w _ => by
-        split_ifs <;> [exact hμ.1 w; exact le_rfl]), ?_⟩
-    dsimp only [ν]; rw [Finset.sum_comm]
-    have hw1 : ∀ w : Word L.X (k.1 * M.size + k₂), ∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
-        (if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
-          centerOfRaw (rawOf w) u v = mc.2 then μ w else 0) = μ w := by
-      intro w
-      let m0 : Fin P.M0 := ⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf,
-        Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))⟩
-      have heq : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
-          ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
-            centerOfRaw (rawOf w) u v = mc.2) ↔
-          mc = (m0, centerOfRaw (rawOf w) u v) := fun mc => by
-        constructor
-        · rintro ⟨h1, h2⟩; exact Prod.ext (Fin.ext h1.symm) h2.symm
-        · intro h; subst h; exact ⟨rfl, rfl⟩
-      simp only [heq, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-    simp_rw [hw1, hμ.2]
-  let pMainUV (m : Fin P.M0) : ℝ :=
-    ∑ w : Word L.X (k.1 * M.size + k₂),
-      if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1 then μ w else 0
-  have hmL_eq : margLeft ν = pMainUV := by
-    ext m; dsimp only [margLeft, ν, pMainUV]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun w _ => ?_)
-    by_cases hm_eq : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1 <;>
-      simp only [hm_eq, ↓reduceIte, Finset.sum_ite_eq', Finset.mem_univ, Finset.sum_const_zero]
-  have hraw_eq : ∀ s : Fin 4,
-      (fun x : Fin P.q => ∑ m : Fin P.M0, if mainRaw P m.1 s = x then margLeft ν m else 0) =
-      pRawUV s := by
-    intro s; ext x; rw [hmL_eq]
-    dsimp only [pMainUV, pRawUV, rawOf, permTest_rawOf, xEquiv, permTest_xEquiv]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun w _ => ?_)
-    have hlt : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
-      Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))
-    by_cases hrx : mainRaw P ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf) s = x
-    · simp only [hrx, ↓reduceIte]
-      have hs' : (∑ m : Fin P.M0, if mainRaw P m.1 s = x then
-          (if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1 then μ w else 0) else 0) =
-          ∑ m : Fin P.M0, if m = ⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩
-            then μ w else 0 := by
-        refine Finset.sum_congr rfl (fun m _ => ?_)
-        by_cases hm_eq : m = ⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩
-        · subst hm_eq; simp only [hrx, ↓reduceIte]
-        · have hne : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf ≠ m.1 := fun h =>
-            hm_eq (Fin.ext h.symm)
-          simp only [hm_eq, ↓reduceIte, hne, ite_self]
-      rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-    · simp only [hrx, ↓reduceIte]
-      refine Finset.sum_eq_zero (fun m _ => ?_)
-      by_cases hm_eq : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1
-      · rw [← hm_eq]; simp only [hrx, ↓reduceIte]
-      · simp only [hm_eq, ↓reduceIte, ite_self]
-  have hC_eq : ∀ ℓ : Fin P.lSig,
-      (fun x : Fin P.q => ∑ mc, if mc.2 ℓ = x then ν mc else 0) = pCUV ℓ := by
-    intro ℓ; ext x; dsimp only [ν, pCUV]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun w _ => ?_)
-    have hlt : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
-      Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))
-    let mc0 : Fin P.M0 × (Fin P.lSig → Fin P.q) :=
-      (⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩, centerOfRaw (rawOf w) u v)
-    have hiff : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
-        ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
-          centerOfRaw (rawOf w) u v = mc.2) ↔ mc = mc0 := fun mc => by
-      constructor
-      · rintro ⟨h1, h2⟩; exact Prod.ext (Fin.ext h1.symm) h2.symm
-      · intro h; subst h; exact ⟨rfl, rfl⟩
-    by_cases hcx : centerOfRaw (rawOf w) u v ℓ = x
-    · simp only [hcx, ↓reduceIte]
-      have hs' : (∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
-          if mc.2 ℓ = x then (if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
-            centerOfRaw (rawOf w) u v = mc.2 then μ w else 0) else 0) =
-          ∑ mc, if mc = mc0 then μ w else 0 := by
-        refine Finset.sum_congr rfl (fun mc _ => ?_)
-        rw [hiff mc]
-        by_cases hmc : mc = mc0
-        · subst hmc; simp only [mc0, hcx, ↓reduceIte]
-        · simp only [hmc, ↓reduceIte, ite_self]
-      rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-    · simp only [hcx, ↓reduceIte]
-      refine Finset.sum_eq_zero (fun mc _ => ?_)
-      rw [hiff mc]
-      by_cases hmc : mc = mc0
-      · subst hmc; simp only [mc0, hcx, ↓reduceIte]
-      · simp only [hmc, ↓reduceIte, ite_self]
-  have hpr_eq : ∀ ℓ : Fin P.lSig,
-      (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0) = prUV ℓ := by
-    intro ℓ; dsimp only [ν, prUV, sigOf, permTest_sigOf, xEquiv, permTest_xEquiv]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun w _ => ?_)
-    have hlt : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
-      Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))
-    let mc0 : Fin P.M0 × (Fin P.lSig → Fin P.q) :=
-      (⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩, centerOfRaw (rawOf w) u v)
-    have hiff : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
-        ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
-          centerOfRaw (rawOf w) u v = mc.2) ↔ mc = mc0 := fun mc => by
-      constructor
-      · rintro ⟨h1, h2⟩; exact Prod.ext (Fin.ext h1.symm) h2.symm
-      · intro h; subst h; exact ⟨rfl, rfl⟩
-    by_cases hne : mainSig P ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf) ℓ ≠
-        centerOfRaw (rawOf w) u v ℓ
-    · simp only [hne, ↓reduceIte]
-      have hs' : (∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
-          if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then
-            (if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
-              centerOfRaw (rawOf w) u v = mc.2 then μ w else 0) else 0) =
-          ∑ mc, if mc = mc0 then μ w else 0 := by
-        refine Finset.sum_congr rfl (fun mc _ => ?_)
-        rw [hiff mc]
-        by_cases hmc : mc = mc0
-        · subst hmc; simp only [mc0, hne, ↓reduceIte]
-        · simp only [hmc, ↓reduceIte, ite_self]
-      rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-    · simp only [hne, ↓reduceIte]
-      refine Finset.sum_eq_zero (fun mc _ => ?_)
-      rw [hiff mc]
-      by_cases hmc : mc = mc0
-      · subst hmc; simp only [mc0, hne, ↓reduceIte]
-      · simp only [hmc, ↓reduceIte, ite_self]
-  have hmarker : ∀ m c, ν (m, c) ≠ 0 →
-      (c mIdx).1 = affineMarker P.q (jV v) 0 (mainRaw P m.1 3).1 := by
-    intro m c hmc
-    have hex : ∃ w : Word L.X (k.1 * M.size + k₂),
-        (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1 ∧
-        centerOfRaw (rawOf w) u v = c := by
-      by_contra hno
-      exact hmc (Finset.sum_eq_zero (fun w _ => by
-        split_ifs with hc1
-        · exfalso; exact hno ⟨w, hc1⟩
-        · rfl))
-    obtain ⟨w, hwm, hwc⟩ := hex
-    rw [← hwc, ← hwm]
-    dsimp only [centerOfRaw, permTest_centerOfRaw, mIdx, rawOf, permTest_rawOf, xEquiv,
-      permTest_xEquiv]
-    have hnot : ¬ P.lSig - 1 < P.lSig - 1 := Nat.lt_irrefl _
-    simp only [hnot, ↓reduceDIte]
-  have hpM_eq : (fun m : Fin P.M0 => ∑ y : Fin P.N_buf, px ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩) =
-      margLeft ν := by
-    rw [hmL_eq]; ext m; dsimp only [px, pMainUV]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun w _ => ?_)
-    have hm_eq : (∃ y : Fin P.N_buf, (⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ : Fin L.X) =
-        w (coordEquiv (Sum.inl (u, v)))) ↔
-        (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1 := by
-      constructor
-      · rintro ⟨y, hy⟩
-        have h1 := congrArg (fun x : Fin L.X => x.1 / P.N_buf) hy
-        dsimp only at h1
-        rw [nat_mul_add_div_self _ _ _ hN_pos y.2] at h1
-        exact h1.symm
-      · intro hd
-        refine ⟨⟨(w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf, Nat.mod_lt _ hN_pos⟩, ?_⟩
-        ext; dsimp only; rw [← hd]; exact Nat.div_add_mod' _ P.N_buf
-    by_cases hd : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1
-    · simp only [hd, ↓reduceIte]
-      obtain ⟨y0, hy0⟩ := hm_eq.mpr hd
-      have hs' : (∑ y : Fin P.N_buf, if w (coordEquiv (Sum.inl (u, v))) =
-          ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ then μ w else 0) =
-          ∑ y : Fin P.N_buf, if y = y0 then μ w else 0 := by
-        refine Finset.sum_congr rfl (fun y _ => ?_)
-        by_cases hy : y = y0
-        · subst hy; simp only [hy0, ↓reduceIte]
-        · have hne : w (coordEquiv (Sum.inl (u, v))) ≠
-              ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ := by
-            intro heq
-            have h2 := hy0.trans heq
-            have hmod := congrArg (fun z : Fin L.X => z.1 % P.N_buf) h2
-            dsimp only at hmod
-            rw [nat_mul_add_mod_self _ _ _ y0.2, nat_mul_add_mod_self _ _ _ y.2] at hmod
-            exact hy (Fin.ext hmod.symm)
-          simp only [hy, ↓reduceIte, hne]
-      rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-    · simp only [hd, ↓reduceIte]
-      refine Finset.sum_eq_zero (fun y _ => ?_)
-      have hne : w (coordEquiv (Sum.inl (u, v))) ≠ ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ :=
-        fun heq => hd (hm_eq.mp ⟨y, heq.symm⟩)
-      simp only [hne, ↓reduceIte]
-  have hpB_eq : (fun y : Fin P.N_buf => ∑ m : Fin P.M0, px ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩) =
-      pBufUV := by
-    ext y; dsimp only [px, pBufUV, bufOf, permTest_bufOf, xEquiv, permTest_xEquiv]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl (fun w _ => ?_)
-    have hm_eq : ∀ m : Fin P.M0, (w (coordEquiv (Sum.inl (u, v))) =
-        ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩) ↔
-        ((w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf = y.1 ∧
-          (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1) := fun m => by
-      constructor
-      · intro heq
-        have h1 := congrArg Fin.val heq
-        dsimp only at h1; rw [h1]
-        exact ⟨nat_mul_add_mod_self _ _ _ y.2, nat_mul_add_div_self _ _ _ hN_pos y.2⟩
-      · rintro ⟨hm1, hm2⟩; ext; dsimp only; rw [← hm1, ← hm2]; exact Nat.div_add_mod' _ P.N_buf
-    by_cases hwy : (w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf = y.1
-    · have hwy_fin : (⟨(w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf,
-          Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = y := Fin.ext hwy
-      simp only [hwy_fin, ↓reduceIte]
-      let m0 : Fin P.M0 := ⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf,
-        Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq (lt_of_lt_of_eq (w _).2 hX) (Nat.mul_comm _ _))⟩
-      have hs' : (∑ m : Fin P.M0, if w (coordEquiv (Sum.inl (u, v))) =
-          ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ then μ w else 0) =
-          ∑ m : Fin P.M0, if m = m0 then μ w else 0 := by
-        refine Finset.sum_congr rfl (fun m _ => ?_)
-        rw [hm_eq m]
-        by_cases hm1 : m = m0
-        · subst hm1; simp only [m0, hwy, ↓reduceIte, true_and]
-        · have hne : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf ≠ m.1 := fun h =>
-            hm1 (Fin.ext h.symm)
-          simp only [hm1, ↓reduceIte, hne, and_false]
-      rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-    · have hwy_fin : (⟨(w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf,
-          Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) ≠ y := fun h => hwy (congrArg Fin.val h)
-      simp only [hwy_fin, ↓reduceIte]
-      refine Finset.sum_eq_zero (fun m _ => ?_)
-      rw [hm_eq m]; simp only [hwy, false_and, ↓reduceIte]
-  have hsup_le : Finset.univ.sup' (fin_univ_nonempty (by
-      have hM0_pos : 0 < P.M0 := by
-        unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
-      exact Nat.add_pos_left (Nat.mul_pos hM0_pos hM0_pos) (P.M0 ^ P.q) :
-      0 < P.M0 * P.M0 + P.M0 ^ P.q)) (fun qIdx => mainBayesLoss T P qIdx (margLeft ν)) ≤
-      (P.B : ℝ) +
-      ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-        (prUV ℓ + V_R hq_pos (pCUV ℓ) - V_R hq_pos (pRawUV (sigRawSlot P ℓ))) +
-      (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept (jV v)
-        (fun i => F_R (pRawUV ⟨i.1, by omega⟩))
-        (fun ℓ => F_R (pCUV ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) := by
-    refine Finset.sup'_le _ _ (fun qIdx _ => ?_)
-    have hdom := one_coord_domination_3_1 T P hm hn hr (jV v) 0 (hjV_lt v) ν hν hmarker qIdx
-    simp_rw [hraw_eq, hC_eq, hpr_eq] at hdom
-    exact hdom
-  rw [hpM_eq, hpB_eq] at hg_split
-  refine le_trans hg_split (div_le_div_of_nonneg_right ?_ hden_pos.le)
-  have hbuf_eq : ∑ y : Fin P.N_buf, pBufUV y * (bufCostQ P y b0 : ℝ) =
+    (margLeft ν) (permTest_uvPx_main_eq T P L hX M k k₂ jV μ u v)
+    pBufUV (permTest_uvPx_buf_eq P L M.hSize hX k k₂ μ u v) b0
+  have hsup_le := permTest_one_coord_dom_sup T P hm hn hr (jV v) (hjV_lt v) ν hν
+    (permTest_uvNu_marker T P L hX M k k₂ jV μ u v)
+    pRawUV (permTest_uvNu_raw_eq T P L hX M k k₂ jV μ u v)
+    pCUV (permTest_uvNu_C_eq T P L hX M k k₂ jV μ u v)
+    prUV (permTest_uvNu_pr_eq T P L hX M k k₂ jV μ u v)
+  have hbuf_eq : (∑ y : Fin P.N_buf, pBufUV y * (bufCostQ P y b0 : ℝ)) =
       ∑ y : Fin P.N_buf, pBufUV y * gibbsBufCost P y := rfl
-  rw [hbuf_eq]
-  linarith only [hsup_le]
+  rw [hbuf_eq] at hg_split
+  exact le_trans hg_split (div_le_div_of_nonneg_right (add_le_add_right hsup_le _) hden_pos.le)
 
 private lemma permTest_V_sum_zero (T : PermTest) (P : CompilerParams) (L : LossTable)
     (hX : L.X = P.M) (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ) (jV : Fin M.size → ℕ)
@@ -2827,9 +2967,7 @@ private lemma permTest_psi_sum_abstract (T : PermTest) (P : CompilerParams)
         else 0) = 0 := by
       refine Finset.sum_eq_zero (fun r _ => ?_)
       by_cases hbit : colorMatchBit (jV v) r.1 = true
-      · split_ifs
-        · contradiction
-        · rfl
+      · simp only [hbit, ↓reduceIte]
         have hlt_w : wordNameIdx T r.1 < P.nOps := by rw [hn]; exact wordNameIdx_lt T r.1
         rw [hreadF (wordNameIdx T r.1) hlt_w 0]
         have hp_eq := hjV_spec v r
@@ -2843,9 +2981,7 @@ private lemma permTest_psi_sum_abstract (T : PermTest) (P : CompilerParams)
             List.getElem?_eq_getElem hr_lt]
           rfl
         rw [hw_eq, Equiv.Perm.inv_eq_iff_eq.mpr hfix.symm, sub_self, sq, zero_mul]
-      · split_ifs
-        · contradiction
-        · rfl
+      · simp only [hbit, ↓reduceIte]
     have hrel_sum : (∑ idx : Fin (opRelList T).length, ((2 ^ idx.1 : ℕ) : ℝ) *
         (psiReadF P.nOps (fR v) (gC v) (opRelList T)[idx].1 0 *
           psiReadF P.nOps (fR v) (gC v) (opRelList T)[idx].2.1 1 -
