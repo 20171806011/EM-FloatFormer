@@ -277,7 +277,11 @@ private lemma offDiagCoordOp_eq {q d : ℕ} (hq : 2 ≤ q) (i : Fin d)
   unfold offDiagCoordOp avgCoordOp diffCoordOp
   have hsplit := Finset.add_sum_erase Finset.univ (fun a : Fin q => φ (Function.update x i a) y)
     (Finset.mem_univ (x i))
-  have hself : Function.update x i (x i) = x := Function.update_eq_self (x i) x
+  have hself : Function.update x i (x i) = x := by
+    funext j
+    by_cases hj : j = i
+    · subst hj; exact Function.update_self i (x i) x
+    · exact Function.update_of_ne hj (x i) x
   rw [hself] at hsplit
   have hq0 : (q : ℝ) ≠ 0 := by exact_mod_cast (by omega : q ≠ 0)
   have hqm1 : (q : ℝ) - 1 ≠ 0 := by
@@ -1318,7 +1322,14 @@ private lemma coord_proj_eq_anova_sum {q d : ℕ} (hq : 0 < q) :
       have hi_fin : i ∉ l.toFinset := by simpa using hi_not
       by_cases hiS : i ∈ S
       · have htoF : (i :: l).toFinset ∩ S = insert i (l.toFinset ∩ S) := by
-          ext k; simp [hiS]; tauto
+          ext k; simp only [List.toFinset_cons, Finset.mem_inter, Finset.mem_insert]
+          constructor
+          · rintro ⟨rfl | hkl, hkS⟩
+            · exact Or.inl rfl
+            · exact Or.inr ⟨hkl, hkS⟩
+          · rintro (rfl | ⟨hkl, hkS⟩)
+            · exact ⟨Or.inl rfl, hiS⟩
+            · exact ⟨Or.inr hkl, hkS⟩
         have hi_inter : i ∉ l.toFinset ∩ S := fun h => hi_fin (Finset.mem_inter.mp h).1
         rw [htoF, Finset.powerset_insert]
         have hdisj : Disjoint (l.toFinset ∩ S).powerset
@@ -1500,7 +1511,7 @@ private lemma sum_merge_eq_avgComplList {q d : ℕ} (hq : 0 < q) :
             φ (fun j => if j ∈ l ∧ j ∈ S then z j else x j) y := fun z => by
           congr 1; ext j
           by_cases hj : j = i
-          · subst hj; simp [hiS, hi_not]
+          · subst hj; simp only [hiS, and_false, ↓reduceIte]
           · simp [hj]
         rw [Finset.sum_congr rfl (fun z _ => hsame z),
           sum_merge_eq_avgComplList hq l hl' S φ x x' y]
@@ -2480,9 +2491,10 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
               dsimp [Y]
               by_cases h1 : f (z00 p.1) p.2.1 = y <;> by_cases h2 : f (z10 p.1) p.2.2.1 = y
               · exfalso; exact hne (h1.trans h2.symm)
-              · simp [h1, h2, eq_comm]
-              · simp [h1, h2, eq_comm]
-              · simp [h1, h2, eq_comm]
+              · simp only [h1, h2, Ne.symm h2, ↓reduceIte, sub_zero, one_pow, add_zero]
+              · simp only [h1, h2, Ne.symm h1, ↓reduceIte, zero_sub, neg_sq, one_pow, zero_add]
+              · simp only [h1, h2, Ne.symm h1, Ne.symm h2, ↓reduceIte]
+                norm_num
             rw [Finset.sum_congr rfl (fun y _ => hpt_y y), Finset.sum_add_distrib]
             simp
           have hL_gt : 1 / 4 < ∑ y : Fin q, (L (z00 p.1) y - L (z10 p.1) y) ^ 2 := by
@@ -2549,9 +2561,10 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
               intro y; dsimp [Y]
               by_cases h1 : f (z00 p.1) p.2.1 = y <;> by_cases h2 : f (z01 p.1) p.2.2.2.1 = y
               · exfalso; exact hne (h1.trans h2.symm)
-              · simp [h1, h2, eq_comm]
-              · simp [h1, h2, eq_comm]
-              · simp [h1, h2, eq_comm]
+              · simp only [h1, h2, Ne.symm h2, ↓reduceIte, sub_zero, one_pow, add_zero]
+              · simp only [h1, h2, Ne.symm h1, ↓reduceIte, zero_sub, neg_sq, one_pow, zero_add]
+              · simp only [h1, h2, Ne.symm h1, Ne.symm h2, ↓reduceIte]
+                norm_num
             rw [Finset.sum_congr rfl (fun y _ => hpt_y y), Finset.sum_add_distrib]
             simp
           have hL_gt : 1 / 4 < ∑ y : Fin q, (L (z00 p.1) y - L (z01 p.1) y) ^ 2 := by
@@ -2725,8 +2738,8 @@ private lemma rect_WS_WT_le_272 {q d : ℕ} (hq : 32 ≤ q) {Ξ : Type*} [Fintyp
         exact Fintype.card_congr (Equiv.subtypeEquivRight (fun j => (Finset.mem_compl).symm))
       rw [hcc, ← pow_add, two_mul]
     have hpow_ST : (q : ℝ) ^ (2 * S.card) * (q : ℝ) ^ (2 * (Sᶜ).card) = ((q ^ d : ℕ) : ℝ) ^ 2 := by
-      rw [← pow_add, ← mul_add, Finset.card_add_card_compl]
-      push_cast; rw [pow_mul, mul_comm 2 d, pow_mul]
+      rw [← pow_add, ← mul_add, Finset.card_add_card_compl, Fintype.card_fin]
+      push_cast; rw [mul_comm 2 d, pow_mul]
     have hpS_fact : pL_S = (∑ a12, fS a12) / (q : ℝ) ^ (2 * S.card) := by
       dsimp [pL_S]
       simp_rw [hfS_eq]
@@ -3152,9 +3165,8 @@ theorem coloring_lemma_5_1 {q d : ℕ} (hq : 32 ≤ q) (hd : 1 ≤ d)
           by_cases heq : i = j
           · subst heq
             have h0 : (Finset.univ.filter (fun S : Finset (Fin d) => i ∈ S ∧ i ∉ S)).card = 0 := by
-              rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
-              intro S hS
-              have hc := (Finset.mem_filter.mp hS).2
+              rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
+              intro S _ hc
               exact hc.2 hc.1
             simp [h0]
           · simp only [heq, ↓reduceIte]
