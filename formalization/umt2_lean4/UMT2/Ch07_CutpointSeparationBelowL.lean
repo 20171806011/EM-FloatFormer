@@ -539,20 +539,20 @@ lemma ratRepEq_iff (a b : RatRep) : ratRepEq a b = true ↔ ratRepToRat a = ratR
   exact ⟨fun h => le_antisymm h.1 h.2, fun h => ⟨h.le, h.symm.le⟩⟩
 
 lemma primrec_ratRepEq : Primrec₂ ratRepEq :=
-  Primrec₂.to₂ (Primrec.and.comp (primrec_ratRepLe.comp Primrec.fst Primrec.snd)
+  Primrec.to₂ (Primrec.and.comp (primrec_ratRepLe.comp Primrec.fst Primrec.snd)
     (primrec_ratRepLe.comp Primrec.snd Primrec.fst))
 
 /-- Bitmask encoding a single question slice `q` by positions where `cost = H`. -/
 def qMaskOf (Hrep : RatRep) (d : LossTableData) (q : ℕ) : ℕ :=
-  sumRange (d.1 * d.1)
-    (fun idx => if ratRepEq (tableDataCost d (idx / d.1) q (idx % d.1)) Hrep then 2 ^ idx else 0)
+  sumRange (d.1 * d.1) (fun idx =>
+    if ratRepEq (tableDataCost d (idx / d.1) q (idx % d.1)) Hrep = true then 2 ^ idx else 0)
 
 lemma primrec_qMaskOf (Hrep : RatRep) :
     Primrec (fun p : LossTableData × ℕ => qMaskOf Hrep p.1 p.2) := by
   unfold qMaskOf
   refine primrec_sumRange (Primrec.nat_mul.comp (Primrec.fst.comp Primrec.fst)
     (Primrec.fst.comp Primrec.fst)) ?_
-  refine Primrec₂.to₂ ?_
+  refine Primrec.to₂ ?_
   have hd : Primrec (fun s : (LossTableData × ℕ) × ℕ => s.1.1) := Primrec.fst.comp Primrec.fst
   have hq : Primrec (fun s : (LossTableData × ℕ) × ℕ => s.1.2) := Primrec.snd.comp Primrec.fst
   have hidx : Primrec (fun s : (LossTableData × ℕ) × ℕ => s.2) := Primrec.snd
@@ -561,11 +561,12 @@ lemma primrec_qMaskOf (Hrep : RatRep) :
   have hy := Primrec.nat_mod.comp hidx hX
   have hcost := primrec_tableDataCost.comp (Primrec.pair hd (Primrec.pair hx (Primrec.pair hq hy)))
   have hcond := primrec_ratRepEq.comp hcost (Primrec.const Hrep)
-  exact Primrec.ite hcond (primrec_nat_pow.comp (Primrec.const 2) hidx) (Primrec.const 0)
+  exact Primrec.ite (Primrec.eq.comp hcond (Primrec.const true))
+    (primrec_nat_pow.comp (Primrec.const 2) hidx) (Primrec.const 0)
 
 /-- Filter `List.range n` by a Boolean predicate via `List.foldr`. -/
 def natListFilterRange (n : ℕ) (p : ℕ → Bool) : List ℕ :=
-  (List.range n).foldr (fun m acc => if p m then m :: acc else acc) []
+  (List.range n).foldr (fun m acc => if p m = true then m :: acc else acc) []
 
 lemma natListFilterRange_sublist (n : ℕ) (p : ℕ → Bool) :
     (natListFilterRange n p).Sublist (List.range n) := by
@@ -624,21 +625,22 @@ lemma primrec_metricCanonSig (Hrep : RatRep) : Primrec (metricCanonSig Hrep) := 
         (Primrec.nat_mul.comp Primrec.fst Primrec.fst))
     have hpred : Primrec₂ (fun (d : LossTableData) (m : ℕ) =>
         anyRange d.2.1 (fun q => decide (qMaskOf Hrep d q = m))) := by
-      refine Primrec₂.to₂ ?_
+      refine Primrec.to₂ ?_
       refine primrec_anyRange (Primrec.fst.comp (Primrec.snd.comp Primrec.fst)) ?_
-      refine Primrec₂.to₂ ?_
+      refine Primrec.to₂ ?_
       have hd := Primrec.fst.comp Primrec.fst
       have hm := Primrec.snd.comp Primrec.fst
       have hq := Primrec.snd
       have hmask := (primrec_qMaskOf Hrep).comp (Primrec.pair hd hq)
-      exact (Primrec.primrecRel_iff_primrec_decide.mp Primrec.eq).comp hmask hm
-    refine Primrec.list_foldr hn (Primrec.const []) (Primrec₂.to₂ ?_)
+      exact (PrimrecRel.decide Primrec.eq).comp hmask hm
+    refine Primrec.list_foldr hn (Primrec.const []) (Primrec.to₂ ?_)
     have hcond := hpred.comp Primrec.fst (Primrec.fst.comp Primrec.snd)
     have hcons := Primrec.list_cons.comp (Primrec.fst.comp Primrec.snd)
       (Primrec.snd.comp Primrec.snd)
-    exact Primrec.ite hcond hcons (Primrec.snd.comp Primrec.snd)
+    exact Primrec.ite (Primrec.eq.comp hcond (Primrec.const true))
+      hcons (Primrec.snd.comp Primrec.snd)
   refine (Primrec.option_casesOn primrec_decodeLossTableData (Primrec.const 0)
-    (Primrec₂.to₂ ?_)).of_eq (fun x => by
+    (Primrec.to₂ ?_)).of_eq (fun x => by
       unfold metricCanonSig
       cases decodeLossTableData x <;> rfl)
   exact Primrec.succ.comp (Primrec₂.natPair.comp (Primrec.fst.comp Primrec.snd)
@@ -657,7 +659,7 @@ private lemma sumRange_two_pow_bit (n : ℕ) (p : ℕ → Bool) {i : ℕ} (hi : 
         Fin.sum_univ_castSucc]
       have ih' : (List.map (fun j => if p j then 2 ^ j else 0) (List.range m)).sum =
           ∑ j : Fin m, if p j.1 then 2 ^ j.1 else 0 := ih (by omega)
-      simp only [Fin.coe_castSucc, Fin.val_last] at ih' ⊢
+      simp only [Fin.val_castSucc, Fin.val_last] at ih' ⊢
       rw [← ih']
   have hsplit : ∑ j : Fin n, (if p j.1 then 2 ^ j.1 else 0) =
       (∑ j ∈ Finset.univ.filter (fun j : Fin n => j.1 < i),
@@ -910,7 +912,7 @@ lemma primrec_natMemList (l : List ℕ) : Primrec (fun s => natMemList s l) := b
   induction l with
   | nil => exact Primrec.const false
   | cons a l ih =>
-    exact Primrec.or.comp ((Primrec.primrecRel_iff_primrec_decide.mp Primrec.eq).comp
+    exact Primrec.or.comp ((PrimrecRel.decide Primrec.eq).comp
       Primrec.id (Primrec.const a)) ih
 
 private lemma nonuniform_metric_below_Mstar_decidable (r D L H : ℚ) (hr : 0 < r)
@@ -973,10 +975,9 @@ private lemma nonuniform_metric_below_Mstar_decidable (r D L H : ℚ) (hr : 0 < 
     | none => false
   have hdec_prim : Primrec dec := by
     refine (Primrec.option_casesOn primrec_decodeLossTableData (Primrec.const false)
-      (Primrec₂.to₂ ?_)).of_eq (fun x => by
+      (Primrec.to₂ ?_)).of_eq (fun x => by
         dsimp [dec]; cases decodeLossTableData x <;> rfl)
-    have hlt := (Primrec.primrecRel_iff_primrec_decide.mp Primrec.nat_lt).comp
-      (Primrec.fst.comp Primrec.snd) (Primrec.const M)
+    have hlt := Primrec.nat_lt.comp (Primrec.fst.comp Primrec.snd) (Primrec.const M)
     have hmem := (primrec_natMemList L_const).comp
       ((primrec_metricCanonSig (ratToRatRep H)).comp Primrec.fst)
     exact Primrec.ite hlt hmem (Primrec.const b_high)
@@ -1208,10 +1209,10 @@ theorem d_zero_input_cutpoint_decidable :
   have hprim : Primrec dZeroMetricLtDecider := by
     have hd := primrec_decodeLossTableData.comp (Primrec.fst.comp Primrec.unpair)
     have hr := primrec_decodeRatRep.comp (Primrec.snd.comp Primrec.unpair)
-    refine (Primrec.option_casesOn hd (Primrec.const false) (Primrec₂.to₂ ?_)).of_eq (fun x => by
+    refine (Primrec.option_casesOn hd (Primrec.const false) (Primrec.to₂ ?_)).of_eq (fun x => by
       unfold dZeroMetricLtDecider
       cases decodeLossTableData (Nat.unpair x).1 <;> cases decodeRatRep (Nat.unpair x).2 <;> rfl)
-    refine Primrec.option_casesOn (hr.comp Primrec.fst) (Primrec.const false) (Primrec₂.to₂ ?_)
+    refine Primrec.option_casesOn (hr.comp Primrec.fst) (Primrec.const false) (Primrec.to₂ ?_)
     have hpos := primrec_ratRepLt.comp (Primrec.const (false, 0, 1)) Primrec.snd
     have hd1 : Primrec (fun s : (ℕ × LossTableData) × RatRep => s.1.2.1) :=
       Primrec.fst.comp (Primrec.snd.comp Primrec.fst)
@@ -1219,7 +1220,7 @@ theorem d_zero_input_cutpoint_decidable :
       Primrec.snd.comp (Primrec.snd.comp Primrec.snd)
     have hnum : Primrec (fun s : (ℕ × LossTableData) × RatRep => s.2.2.1) :=
       Primrec.fst.comp (Primrec.snd.comp Primrec.snd)
-    have hpow := (Primrec.primrecRel_iff_primrec_decide.mp Primrec.nat_lt).comp
+    have hpow := (PrimrecRel.decide Primrec.nat_lt).comp
       (primrec_nat_pow.comp hd1 hden) (primrec_nat_pow.comp (Primrec.const 2) hnum)
     exact Primrec.and.comp hpos hpow
   refine ⟨primrec_to_compPred1 hprim, fun L H _ _ _ T hT => ?_⟩
@@ -3573,12 +3574,12 @@ lemma primrec_checkMetricDataLH (L H : ℚ) : Primrec (checkMetricDataLH L H) :=
   have h1 : Primrec (fun _ : LossTableData => decide (0 < L ∧ L < H ∧ H ≤ 2 * L)) :=
     Primrec.const _
   have h2 : Primrec (fun d : LossTableData => decide (d.1 = d.2.2.1)) :=
-    (Primrec.primrecRel_iff_primrec_decide.mp Primrec.eq).comp hdX hdA
+    (PrimrecRel.decide Primrec.eq).comp hdX hdA
   have h3 : Primrec (fun d : LossTableData =>
       allRange d.2.1 (fun q =>
         allRange d.1 (fun x => ratRepEq (tableDataCost d x q x) (false, 0, 1)))) := by
-    refine primrec_allRange hdQ (Primrec₂.to₂ ?_)
-    refine primrec_allRange (hdX.comp Primrec.fst) (Primrec₂.to₂ ?_)
+    refine primrec_allRange hdQ (Primrec.to₂ ?_)
+    refine primrec_allRange (hdX.comp Primrec.fst) (Primrec.to₂ ?_)
     have sd := Primrec.fst.comp Primrec.fst
     have sq := Primrec.snd.comp Primrec.fst
     exact primrec_ratRepEq.comp (primrec_tableDataCost.comp
@@ -3587,9 +3588,9 @@ lemma primrec_checkMetricDataLH (L H : ℚ) : Primrec (checkMetricDataLH L H) :=
   have h4 : Primrec (fun d : LossTableData =>
       allRange d.2.1 (fun q => allRange d.1 (fun x => allRange d.1 (fun y =>
         ratRepEq (tableDataCost d x q y) (tableDataCost d y q x))))) := by
-    refine primrec_allRange hdQ (Primrec₂.to₂ ?_)
-    refine primrec_allRange (hdX.comp Primrec.fst) (Primrec₂.to₂ ?_)
-    refine primrec_allRange (hdX.comp (Primrec.fst.comp Primrec.fst)) (Primrec₂.to₂ ?_)
+    refine primrec_allRange hdQ (Primrec.to₂ ?_)
+    refine primrec_allRange (hdX.comp Primrec.fst) (Primrec.to₂ ?_)
+    refine primrec_allRange (hdX.comp (Primrec.fst.comp Primrec.fst)) (Primrec.to₂ ?_)
     have sd := Primrec.fst.comp (Primrec.fst.comp Primrec.fst)
     have sq := Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
     have sx := Primrec.snd.comp Primrec.fst
@@ -3600,11 +3601,11 @@ lemma primrec_checkMetricDataLH (L H : ℚ) : Primrec (checkMetricDataLH L H) :=
       allRange d.2.1 (fun q => allRange d.1 (fun x => allRange d.1 (fun y =>
         allRange d.1 (fun z => ratRepLe (tableDataCost d x q z)
           (ratRepAdd (tableDataCost d x q y) (tableDataCost d y q z))))))) := by
-    refine primrec_allRange hdQ (Primrec₂.to₂ ?_)
-    refine primrec_allRange (hdX.comp Primrec.fst) (Primrec₂.to₂ ?_)
-    refine primrec_allRange (hdX.comp (Primrec.fst.comp Primrec.fst)) (Primrec₂.to₂ ?_)
+    refine primrec_allRange hdQ (Primrec.to₂ ?_)
+    refine primrec_allRange (hdX.comp Primrec.fst) (Primrec.to₂ ?_)
+    refine primrec_allRange (hdX.comp (Primrec.fst.comp Primrec.fst)) (Primrec.to₂ ?_)
     refine primrec_allRange
-      (hdX.comp (Primrec.fst.comp (Primrec.fst.comp Primrec.fst))) (Primrec₂.to₂ ?_)
+      (hdX.comp (Primrec.fst.comp (Primrec.fst.comp Primrec.fst))) (Primrec.to₂ ?_)
     have sd := Primrec.fst.comp (Primrec.fst.comp (Primrec.fst.comp Primrec.fst))
     have sq := Primrec.snd.comp (Primrec.fst.comp (Primrec.fst.comp Primrec.fst))
     have sx := Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
@@ -3620,16 +3621,16 @@ lemma primrec_checkMetricDataLH (L H : ℚ) : Primrec (checkMetricDataLH L H) :=
         decide (x = y) ||
         (ratRepEq (tableDataCost d x q y) (ratToRatRep L) ||
           ratRepEq (tableDataCost d x q y) (ratToRatRep H)))))) := by
-    refine primrec_allRange hdQ (Primrec₂.to₂ ?_)
-    refine primrec_allRange (hdX.comp Primrec.fst) (Primrec₂.to₂ ?_)
-    refine primrec_allRange (hdX.comp (Primrec.fst.comp Primrec.fst)) (Primrec₂.to₂ ?_)
+    refine primrec_allRange hdQ (Primrec.to₂ ?_)
+    refine primrec_allRange (hdX.comp Primrec.fst) (Primrec.to₂ ?_)
+    refine primrec_allRange (hdX.comp (Primrec.fst.comp Primrec.fst)) (Primrec.to₂ ?_)
     have sd := Primrec.fst.comp (Primrec.fst.comp Primrec.fst)
     have sq := Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
     have sx := Primrec.snd.comp Primrec.fst
     have c_xy := primrec_tableDataCost.comp
       (Primrec.pair sd (Primrec.pair sx (Primrec.pair sq Primrec.snd)))
     exact Primrec.or.comp
-      ((Primrec.primrecRel_iff_primrec_decide.mp Primrec.eq).comp sx Primrec.snd)
+      ((PrimrecRel.decide Primrec.eq).comp sx Primrec.snd)
       (Primrec.or.comp (primrec_ratRepEq.comp c_xy (Primrec.const (ratToRatRep L)))
         (primrec_ratRepEq.comp c_xy (Primrec.const (ratToRatRep H))))
   exact Primrec.and.comp (Primrec.and.comp (Primrec.and.comp
@@ -3713,11 +3714,11 @@ theorem metric_rat_lt_in_Sigma01 (L H D : ℚ)
     | some d, some r => checkMetricDataLH L H d && checkRatJCover d (ratToRatRep D) r w
     | _, _ => false
   have hR_prim : Primrec₂ R_m := by
-    refine Primrec₂.to₂ ?_
+    refine Primrec.to₂ ?_
     have h1 := primrec_decodeLossTableData.comp (Primrec.fst.comp (Primrec.unpair.comp Primrec.fst))
     have h2 := primrec_decodeRatRep.comp (Primrec.snd.comp (Primrec.unpair.comp Primrec.fst))
-    refine Primrec.option_casesOn h1 (Primrec.const false) (Primrec₂.to₂ ?_)
-    refine Primrec.option_casesOn (h2.comp Primrec.fst) (Primrec.const false) (Primrec₂.to₂ ?_)
+    refine Primrec.option_casesOn h1 (Primrec.const false) (Primrec.to₂ ?_)
+    refine Primrec.option_casesOn (h2.comp Primrec.fst) (Primrec.const false) (Primrec.to₂ ?_)
     exact Primrec.and.comp ((primrec_checkMetricDataLH L H).comp (Primrec.snd.comp Primrec.fst))
       (primrec_checkRatJCover.comp (Primrec.pair
         (Primrec.pair (Primrec.snd.comp Primrec.fst)
@@ -3762,13 +3763,13 @@ theorem metric_rat_ge_in_Pi01 (L H D : ℚ)
   have hval_prim : Primrec validMetricPair := by
     have h1 := primrec_decodeLossTableData.comp (Primrec.fst.comp Primrec.unpair)
     have h2 := primrec_decodeRatRep.comp (Primrec.snd.comp Primrec.unpair)
-    refine Primrec.option_casesOn h1 (Primrec.const false) (Primrec₂.to₂ ?_)
-    refine Primrec.option_casesOn (h2.comp Primrec.fst) (Primrec.const false) (Primrec₂.to₂ ?_)
+    refine Primrec.option_casesOn h1 (Primrec.const false) (Primrec.to₂ ?_)
+    refine Primrec.option_casesOn (h2.comp Primrec.fst) (Primrec.const false) (Primrec.to₂ ?_)
     exact (primrec_checkMetricDataLH L H).comp (Primrec.snd.comp Primrec.fst)
   let R_ge : ℕ → ℕ → Bool := fun x w => validMetricPair x && !(R_lt x w)
   have hR_ge_comp : mathlibComputableModel.ComputablePred2 R_ge :=
-    Computable.comp₂ Primrec.and.to_comp (hval_prim.to_comp.comp Computable.fst)
-      (Primrec.not.to_comp.comp hR_lt_comp)
+    Primrec.and.to_comp.comp ((hval_prim.to_comp.comp Computable.fst).pair
+      (Primrec.not.to_comp.comp hR_lt_comp))
   refine ⟨R_ge, hR_ge_comp, fun x => ?_⟩
   constructor
   · rintro ⟨T, r, hT, rfl, hge⟩ w
@@ -3819,7 +3820,7 @@ def minNatBelow (N : ℕ) (p : ℕ → Bool) : ℕ :=
 lemma primrec_minNatBelow {α : Type*} [Primcodable α] {fn : α → ℕ} {p : α → ℕ → Bool}
     (hfn : Primrec fn) (hp : Primrec₂ p) :
     Primrec (fun a => minNatBelow (fn a) (p a)) := by
-  refine (Primrec.list_foldr (Primrec.list_range.comp hfn) hfn (Primrec₂.to₂ ?_)).of_eq
+  refine (Primrec.list_foldr (Primrec.list_range.comp hfn) hfn (Primrec.to₂ ?_)).of_eq
     (fun _ => rfl)
   exact Primrec.ite (Primrec.eq.comp (hp.comp Primrec.fst (Primrec.fst.comp Primrec.snd))
     (Primrec.const true)) (Primrec.fst.comp Primrec.snd) (Primrec.snd.comp Primrec.snd)
@@ -3878,10 +3879,10 @@ lemma primrec_ceilPow2Root :
       (Primrec.nat_mul.comp (Primrec.fst.comp Primrec.fst) Primrec.snd))
   have hp : Primrec₂ (fun (s : (ℕ × ℕ) × ℕ) (k : ℕ) =>
       decide (1 ≤ k ∧ 2 ^ (s.1.1 * s.2) ≤ k ^ s.1.2)) := by
-    refine Primrec₂.to₂ ?_
-    have h1 := (Primrec.primrecRel_iff_primrec_decide.mp Primrec.nat_le).comp
+    refine Primrec.to₂ ?_
+    have h1 := (PrimrecRel.decide Primrec.nat_le).comp
       (Primrec.const 1) Primrec.snd
-    have h2 := (Primrec.primrecRel_iff_primrec_decide.mp Primrec.nat_le).comp
+    have h2 := (PrimrecRel.decide Primrec.nat_le).comp
       (primrec_nat_pow.comp (Primrec.const 2)
         (Primrec.nat_mul.comp (Primrec.fst.comp (Primrec.fst.comp Primrec.fst))
           (Primrec.snd.comp Primrec.fst)))
@@ -4036,18 +4037,18 @@ lemma primrec_twoScaleMetricCode (Lrep Hrep : RatRep) :
         let Xplus := d.1 * K * M1 + d.2.2.1 * K; let Qplus := d.2.1
         let i := idx / (Qplus * Xplus); let rem := idx % (Qplus * Xplus)
         encodeRatRep (twoScaleEntryRatRep d Lrep Hrep K M1 i (rem / Xplus) (rem % Xplus))) := by
-      refine Primrec₂.to₂ ?_
+      refine Primrec.to₂ ?_
       let zXp := sXp.comp Primrec.fst
       let zQX := Primrec.nat_mul.comp (sQp.comp Primrec.fst) zXp
       let zrem := Primrec.nat_mod.comp Primrec.snd zQX
       exact primrec_encodeRatRep.comp ((primrec_twoScaleEntryRatRep Lrep Hrep).comp
         (Primrec.pair Primrec.fst (Primrec.pair (Primrec.nat_div.comp Primrec.snd zQX)
           (Primrec.pair (Primrec.nat_div.comp zrem zXp) (Primrec.nat_mod.comp zrem zXp)))))
-    exact Primrec.natPair.comp sXp (Primrec.natPair.comp sQp (Primrec.natPair.comp sXp
+    exact Primrec₂.natPair.comp sXp (Primrec₂.natPair.comp sQp (Primrec₂.natPair.comp sXp
       (primrec_encodeNatList.comp (Primrec.list_map (Primrec.list_range.comp
         (Primrec.nat_mul.comp (Primrec.nat_mul.comp sXp sQp) sXp)) hentry))))
   have hdec := Primrec.option_casesOn (primrec_decodeLossTableData.comp Primrec.snd)
-    (Primrec.const 0) (Primrec₂.to₂ (hstep.comp (Primrec.pair (Primrec.pair Primrec.snd
+    (Primrec.const 0) (Primrec.to₂ (hstep.comp (Primrec.pair (Primrec.pair Primrec.snd
       (Primrec.fst.comp (Primrec.fst.comp Primrec.fst)))
       (Primrec.snd.comp (Primrec.fst.comp Primrec.fst)))))
   have hcond := Primrec.ite (Primrec.eq.comp (Primrec.nat_mul.comp
@@ -5061,7 +5062,7 @@ lemma step6_mathlib_pair_computable
         obtain ⟨_, _, _, _, _, _, hKn, hMn, hTeq⟩ := hspec e
         rw [hTeq hKn hMn]
         exact twoScaleMetricCode_eq _ _ L H (lt_trans hD0 hDL) hLH hH2L.le hH1 _ _ hKn hMn)
-  exact Primrec.natPair.to_comp.comp (hTp_comp.pair hcut_comp)
+  exact Primrec₂.natPair.to_comp.comp (hTp_comp.pair hcut_comp)
 
 /-- Input-cutpoint `Σ⁰₁`-completeness below `L`. -/
 theorem input_cut_lt_Sigma01_complete_below_L
@@ -5342,7 +5343,7 @@ lemma primrec_scaleLossTableCode (Lrep : RatRep) : Primrec (scaleLossTableCode L
         let x := idx / (d.2.1 * d.2.2.1)
         let rem := idx % (d.2.1 * d.2.2.1)
         encodeRatRep (ratRepMul Lrep (tableDataCost d x (rem / d.2.2.1) (rem % d.2.2.1)))) := by
-      refine Primrec₂.to₂ ?_
+      refine Primrec.to₂ ?_
       let dQA := Primrec.nat_mul.comp (hdQ.comp Primrec.fst) (hdA.comp Primrec.fst)
       let drem := Primrec.nat_mod.comp Primrec.snd dQA
       exact primrec_encodeRatRep.comp (primrec_ratRepMul.comp (Primrec.const Lrep)
@@ -5350,11 +5351,11 @@ lemma primrec_scaleLossTableCode (Lrep : RatRep) : Primrec (scaleLossTableCode L
           (Primrec.pair (Primrec.nat_div.comp Primrec.snd dQA)
             (Primrec.pair (Primrec.nat_div.comp drem (hdA.comp Primrec.fst))
               (Primrec.nat_mod.comp drem (hdA.comp Primrec.fst)))))))
-    exact Primrec.natPair.comp hdX (Primrec.natPair.comp hdQ (Primrec.natPair.comp hdA
+    exact Primrec₂.natPair.comp hdX (Primrec₂.natPair.comp hdQ (Primrec₂.natPair.comp hdA
       (primrec_encodeNatList.comp (Primrec.list_map (Primrec.list_range.comp
         (Primrec.nat_mul.comp (Primrec.nat_mul.comp hdX hdQ) hdA)) hentry))))
   refine (Primrec.option_casesOn primrec_decodeLossTableData (Primrec.const 0)
-    (Primrec₂.to₂ (hstep.comp Primrec.snd))).of_eq (fun x => ?_)
+    (Primrec.to₂ (hstep.comp Primrec.snd))).of_eq (fun x => ?_)
   dsimp [scaleLossTableCode]; cases decodeLossTableData x <;> rfl
 
 lemma scaleLossTableCode_eq (L : ℚ) (hL0 : 0 ≤ L) (hL1 : L ≤ 1) (T : LossTable) :

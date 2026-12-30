@@ -856,7 +856,7 @@ lemma hamming_sup_legendre_eq (M : ℕ) (hM : 2 ≤ M) {δ : ℝ} (hδ0 : 0 ≤ 
         rw [Fintype.sum_bool]
         have h1d_pos : 0 < 1 - δ := by linarith
         have hx1_eq : 1 + x = 1 / (1 - δ) := by dsimp [x]; field [h1d_pos.ne']
-        simp only [ite_true, ite_false, hδ_pos.ne', h1d_pos.ne', ↓reduceIte]
+        simp only [hδ_pos.ne', h1d_pos.ne', ↓reduceIte]
         rw [hx1_eq, one_div, log2_inv_aux h1d_pos]
         have hlogx : log2 x = log2 δ - log2 (1 - δ) := log2_div_sub hδ_pos h1d_pos
         rw [hlogx]
@@ -872,8 +872,7 @@ lemma hamming_sup_legendre_eq (M : ℕ) (hM : 2 ≤ M) {δ : ℝ} (hδ0 : 0 ≤ 
 where
   two_rpow_eq_of_log2_aux {y : ℝ} (hy : 0 < y) : (2 : ℝ) ^ log2 y = y := by
     unfold log2
-    rw [div_eq_mul_inv, mul_comm, Real.rpow_mul (by norm_num),
-      Real.rpow_inv_log hy (by norm_num) (by norm_num)]
+    rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2), mul_div_cancel₀ _ log_two_pos.ne']
     exact Real.exp_log hy
   log2_inv_aux {y : ℝ} (hy : 0 < y) : log2 y⁻¹ = -log2 y := by
     unfold log2
@@ -1120,7 +1119,7 @@ theorem hammingRateFormula_lt_rat_iff_nat (M : ℕ) (hM : 2 ≤ M)
         field_simp [hb_pos.ne']
       have hne1 : (a : ℝ) / (b : ℝ) ≠ 0 := (div_pos ha_pos hb_pos).ne'
       have hne2 : ((b - a : ℕ) : ℝ) / (b : ℝ) ≠ 0 := (div_pos hbaR_pos hb_pos).ne'
-      simp only [ite_true, ite_false, hne1, ↓reduceIte]
+      simp only [hne1, ↓reduceIte]
       rw [h1m]
       simp only [hne2, ↓reduceIte]
       ring_nf
@@ -2156,7 +2155,8 @@ theorem metric_extension_V_b_eq (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
                 rw [hc0, Rat.cast_zero, sub_zero]
                 by_cases hu : u_i = u₀
                 · subst hu
-                  simp only [↓reduceIte, Rat.cast_zero, zero_div, zero_sub, mul_neg, neg_neg]
+                  simp only [↓reduceIte, Rat.cast_zero, zero_div, zero_sub]
+                  congr 1; ring
                 · have hne : (Sum.inl (x₀, u_i) : (Fin ρ.X × Fin N) ⊕ Fin Y) ≠
                       Sum.inl (x₀, u₀) := by
                     intro h; exact hu (Prod.ext_iff.mp (Sum.inl.inj h)).2
@@ -2580,8 +2580,9 @@ theorem sparse_cyclic_bounded_band_12 (η : ℕ → ℚ) (B : ℚ)
           have : 0 < 1 / 2 - η t := by linarith
           exact_mod_cast (lt_trans this (hdist_band u0 v0 huv).1).le
         rw [hc0 (u 0), hc1 (u 0)]
-        have hD2R : ((1 : ℕ+) : ℕ) * (D2 : ℝ) = 1 / 4 + (η t : ℝ) / 2 := by
-          dsimp [D2]; push_cast; ring
+        have hD2R : (((1 : ℕ+) : ℕ) : ℝ) * (D2 : ℝ) = 1 / 4 + (η t : ℝ) / 2 := by
+          simp only [PNat.one_coe, Nat.cast_one, one_mul]
+          dsimp [D2]; push_cast; rfl
         rw [hD2R]
         by_cases hxu : u 0 = u0
         · subst hxu
@@ -4330,8 +4331,8 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
           have hUk_pos : (0 : ℝ) < ((Uk k).card : ℝ) := Nat.cast_pos.mpr hUk.card_pos
           have h2eq : (2 : ℝ) ^ log2 ((Uk k).card : ℝ) = ((Uk k).card : ℝ) := by
             unfold log2
-            rw [div_eq_mul_inv, mul_comm, Real.rpow_mul (by norm_num),
-              Real.rpow_inv_log hUk_pos (by norm_num) (by norm_num)]
+            rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2),
+              mul_div_cancel₀ _ log_two_pos.ne']
             exact Real.exp_log hUk_pos
           rwa [h2eq] at hpow
         have hfib_le : ∀ u ∈ Uk k,
@@ -4349,8 +4350,8 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
           have hfu_pos : (0 : ℝ) < ((fiber u).card : ℝ) := Nat.cast_pos.mpr hu_spec.1.card_pos
           have h2eq : (2 : ℝ) ^ log2 ((fiber u).card : ℝ) = ((fiber u).card : ℝ) := by
             unfold log2
-            rw [div_eq_mul_inv, mul_comm, Real.rpow_mul (by norm_num),
-              Real.rpow_inv_log hfu_pos (by norm_num) (by norm_num)]
+            rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2),
+              mul_div_cancel₀ _ log_two_pos.ne']
             exact Real.exp_log hfu_pos
           rwa [h2eq] at hpow
         calc
@@ -4571,7 +4572,8 @@ theorem metr_prescribed_band_bounded_21_2 (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1)
             rcases hT.2.2.2 (u 0) y0 (q 0) hxy with hl | hh
             · rw [hl]; exact_mod_cast hT.2.1.le
             · rw [hh]
-        simpa using hle_H
+        simp only [PNat.one_coe, Nat.cast_one, one_mul]
+        exact hle_H
       exact Nat.find_min' (exists_exact_J_cover T.toLossTable 1 H_t hHt_pos)
         ⟨Nat.one_le_pow 1 T.X T.hX, hfeas⟩
     have hbdd : BddBelow (Set.range (fun b' : ℕ+ =>
@@ -4873,21 +4875,21 @@ theorem base54_rate_formula :
           · have h1 : z S02 = 1 := by simp [z]
             have hle := Finset.single_le_sum (s := H54.edges)
               (f := fun S => if (0 : Fin 3) ∈ S then z S else 0)
-              (fun S _ => by split_ifs <;> dsimp [z] <;> split_ifs <;> norm_num) hS02
+              (fun S _ => by dsimp [z]; split_ifs <;> norm_num) hS02
             have h0in : (0 : Fin 3) ∈ S02 := by simp [S02]
             simp only [h0in, ↓reduceIte, h1] at hle
             exact hle
           · have h1 : z S1 = 1 := by simp [z]
             have hle := Finset.single_le_sum (s := H54.edges)
               (f := fun S => if (1 : Fin 3) ∈ S then z S else 0)
-              (fun S _ => by split_ifs <;> dsimp [z] <;> split_ifs <;> norm_num) hS1
+              (fun S _ => by dsimp [z]; split_ifs <;> norm_num) hS1
             have h1in : (1 : Fin 3) ∈ S1 := by simp [S1]
             simp only [h1in, ↓reduceIte, h1] at hle
             exact hle
           · have h1 : z S02 = 1 := by simp [z]
             have hle := Finset.single_le_sum (s := H54.edges)
               (f := fun S => if (2 : Fin 3) ∈ S then z S else 0)
-              (fun S _ => by split_ifs <;> dsimp [z] <;> split_ifs <;> norm_num) hS02
+              (fun S _ => by dsimp [z]; split_ifs <;> norm_num) hS02
             have h2in : (2 : Fin 3) ∈ S02 := by simp [S02]
             simp only [h2in, ↓reduceIte, h1] at hle
             exact hle
@@ -4957,47 +4959,46 @@ theorem base54_rate_formula :
       hpair := fun x₁ x₂ hx => by
         fin_cases x₁ <;> fin_cases x₂
         · simp [edge54] at hx
-        · exact ⟨0, fun a => by fin_cases a <;> simp [base54] <;> norm_num⟩
+        · exact ⟨0, fun a => by fin_cases a <;> simp [base54]⟩
         · simp [edge54] at hx
-        · exact ⟨0, fun a => by fin_cases a <;> simp [base54] <;> norm_num⟩
+        · exact ⟨0, fun a => by fin_cases a <;> simp [base54]⟩
         · simp [edge54] at hx
-        · exact ⟨1, fun a => by fin_cases a <;> simp [base54] <;> norm_num⟩
+        · exact ⟨1, fun a => by fin_cases a <;> simp [base54]⟩
         · simp [edge54] at hx
-        · exact ⟨1, fun a => by fin_cases a <;> simp [base54] <;> norm_num⟩
+        · exact ⟨1, fun a => by fin_cases a <;> simp [base54]⟩
         · simp [edge54] at hx
       his_zero := fun S hS q => by
         fin_cases q
         · by_cases h0 : (0 : Fin 3) ∈ S
-          · refine ⟨1, fun x hx => ?_, fun x => ?_⟩
-            · have hx1 : x ≠ 1 := by
-                intro heq; subst heq
-                have he := hS 0 h0 1 hx; simp [edge54] at he
-              have hv : x.1 ≠ 1 := fun h => hx1 (Fin.ext h)
-              simp [base54, hv]
-            · fin_cases x <;> simp [base54] <;> norm_num
-          · refine ⟨0, fun x hx => ?_, fun x => ?_⟩
-            · have hx0 : x ≠ 0 := fun heq => h0 (heq ▸ hx)
-              have hv : x.1 ≠ 0 := fun h => hx0 (Fin.ext h)
-              simp [base54, hv]
-            · fin_cases x <;> simp [base54] <;> norm_num
+          · refine ⟨1, fun x hx => ?_, fun x => exact_mod_cast (base54.h_bounds x 0 1).2⟩
+            have hx1 : x ≠ 1 := by
+              intro heq; subst heq
+              have he := hS 0 h0 1 hx; simp [edge54] at he
+            have hv : x.1 ≠ 1 := fun h => hx1 (Fin.ext h)
+            simp [base54, hv]
+          · refine ⟨0, fun x hx => ?_, fun x => exact_mod_cast (base54.h_bounds x 0 0).2⟩
+            have hx0 : x ≠ 0 := fun heq => h0 (heq ▸ hx)
+            have hv : x.1 ≠ 0 := fun h => hx0 (Fin.ext h)
+            simp [base54, hv]
         · by_cases h1 : (1 : Fin 3) ∈ S
-          · refine ⟨1, fun x hx => ?_, fun x => ?_⟩
-            · have hx2 : x ≠ 2 := by
-                intro heq; subst heq
-                have he := hS 1 h1 2 hx; simp [edge54] at he
-              have hv : x.1 ≠ 2 := fun h => hx2 (Fin.ext h)
-              simp [base54, hv]
-            · fin_cases x <;> simp [base54] <;> norm_num
-          · refine ⟨0, fun x hx => ?_, fun x => ?_⟩
-            · have hx1 : x ≠ 1 := fun heq => h1 (heq ▸ hx)
-              have hv : x.1 ≠ 1 := fun h => hx1 (Fin.ext h)
-              simp [base54, hv]
-            · fin_cases x <;> simp [base54] <;> norm_num
+          · refine ⟨1, fun x hx => ?_, fun x => exact_mod_cast (base54.h_bounds x 1 1).2⟩
+            have hx2 : x ≠ 2 := by
+              intro heq; subst heq
+              have he := hS 1 h1 2 hx; simp [edge54] at he
+            have hv : x.1 ≠ 2 := fun h => hx2 (Fin.ext h)
+            simp [base54, hv]
+          · refine ⟨0, fun x hx => ?_, fun x => exact_mod_cast (base54.h_bounds x 1 0).2⟩
+            have hx1 : x ≠ 1 := fun heq => h1 (heq ▸ hx)
+            have hv : x.1 ≠ 1 := fun h => hx1 (Fin.ext h)
+            simp [base54, hv]
       hunif_half := fun q => by
         refine ⟨fun _ => 1 / 2,
           ⟨fun _ => by norm_num, by rw [Fin.sum_univ_two]; norm_num⟩, fun x => ?_⟩
-        fin_cases q <;> fin_cases x <;>
-          (rw [Fin.sum_univ_two]; simp [base54]; norm_num) }
+        have hsum1 : (base54.c x q 0 : ℝ) + (base54.c x q 1 : ℝ) ≤ 1 := by
+          fin_cases q <;> fin_cases x <;> simp [base54]
+        rw [Fin.sum_univ_two]
+        dsimp only
+        linarith }
   obtain ⟨hRJ, hRC, hRL, hRb⟩ :=
     theorem_G_full base54 1 one_pos 2 hspec (2 / 5) (by norm_num) (by norm_num)
   have hFt : F_t 2 (((2 / 5 : ℚ) : ℝ) / 1) = 1 - binEntropy (2 / 5) := by
@@ -5005,7 +5006,7 @@ theorem base54_rate_formula :
     rw [hdiv]
     unfold F_t
     have hn0 : ¬ ((2 / 5 : ℝ) ≤ 0) := by norm_num
-    have hle12 : (2 / 5 : ℝ) ≤ 1 / 2 := by norm_num
+    have hle12 : (2 / 5 : ℝ) ≤ 1 / (2 : ℝ) := by norm_num
     simp only [hn0, hle12, ↓reduceIte]
     have h21 : (2 : ℝ) - 1 = 1 := by norm_num
     rw [log2_two, h21, log2_one]
@@ -5017,8 +5018,9 @@ theorem base54_rate_formula :
       rw [Fintype.sum_bool]
       have h1 : (2 / 5 : ℝ) ≠ 0 := by norm_num
       have h2 : (1 - (2 / 5 : ℝ)) ≠ 0 := by norm_num
+      have h35 : (1 - (2 / 5 : ℝ)) = 3 / 5 := by norm_num
       simp only [h1, h2, ↓reduceIte]
-      norm_num
+      rw [h35]
     have h5 : 5 * (1 - binEntropy (2 / 5)) = log2 ((3456 : ℝ) / 3125) := by
       rw [hbin, log2_div_sub (by norm_num) (by norm_num),
         log2_div_sub (by norm_num) (by norm_num),
@@ -5070,7 +5072,8 @@ theorem witness_54x54_metric :
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) hY
   have hbin : ∀ x q a, base54.c x q a = 0 ∨ base54.c x q a = 1 := by
     intro x q a
-    fin_cases q <;> simp [base54] <;> split_ifs <;> simp
+    dsimp [base54]
+    split_ifs <;> norm_num
   have hLH : InMetricClassLH (1 / 2) 1 witness54Table := hax.2.2.2.2.2.2.2 hbin
   have h21_eq1 :
       1 / (17 : ℝ) + (1 - 1 / (17 : ℝ)) * (2 : ℝ) ^ (-(4 : ℝ) * ((1 : ℝ) + 1)) = 1 / 16 := by
