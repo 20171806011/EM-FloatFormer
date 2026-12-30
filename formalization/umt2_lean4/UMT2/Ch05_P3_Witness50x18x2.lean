@@ -370,8 +370,9 @@ private lemma table50_mark_s13_ub (q' : Fin table50.Q) (u' : Fin table50.X)
         (table50_q_supp (Fin.cast table50_Q q')).1.1 := by
       rw [← h1, hj.1]
     by_cases hb : mark5HasBit ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).2
-        (markQSpec km).1.2 = true <;>
-      (simp [h1, hi_eq, hb]; norm_num)
+        (markQSpec km).1.2 = true
+    · simp [h1, hi_eq, hb]
+    · simp [h1, hi_eq, hb]; norm_num
   · cases h2 : (markQSpec km).2 with
     | none => simp [h1]; split_ifs <;> norm_num
     | some p =>
@@ -380,8 +381,9 @@ private lemma table50_mark_s13_ub (q' : Fin table50.Q) (u' : Fin table50.X)
             ((table50_q_supp (Fin.cast table50_Q q')).1.1 + 1) % 5 := by
           rw [← hp]; exact hj.2 p h2
         by_cases hb : mark5HasBit ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).2
-            p.2 = true <;>
-          (simp [h1, hp, hi_eq, hb]; norm_num)
+            p.2 = true
+        · simp [h1, hp, hi_eq, hb]
+        · simp [h1, hp, hi_eq, hb]; norm_num
       · simp [h1, hp]; split_ifs <;> norm_num
 
 lemma table50_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
@@ -1066,21 +1068,17 @@ private lemma table50OnePrice_hpair (x1 x2 : Fin table50OnePrice.X)
         table50_mark_row_val]
       rcases hk_eq with hk1 | hk2
       · have hi1 := congrArg Prod.fst hk1; have hb_eq := congrArg Prod.snd hk1
-        have h_iu : (iu.1 = iu.1) = True := eq_true rfl
         cases val
-        · simp only [hi1, hb_eq, hb_val, h_iu, Bool.false_eq_true, ↓reduceIte]
+        · simp only [hi1, hb_eq, hb_val, Bool.false_eq_true, ↓reduceIte]
           fin_cases a' <;> norm_num
-        · have h_tt : (true = true) = True := eq_true rfl
-          simp only [hi1, hb_eq, hb_val, h_iu, h_tt, ↓reduceIte]
+        · simp only [hi1, hb_eq, hb_val, ↓reduceIte]
           fin_cases a' <;> norm_num
       · have hne1 : (markQSpec k).1.1 ≠ iu.1 := fun hh =>
           markQSpec_distinct_groups k (iu.1, bit) hk2 (by rw [hh])
-        have h_iu : (iu.1 = iu.1) = True := eq_true rfl
         cases val
-        · simp only [eq_false hne1, hk2, hb_val, h_iu, Bool.false_eq_true, ↓reduceIte]
+        · simp only [eq_false hne1, hk2, hb_val, Bool.false_eq_true, ↓reduceIte]
           fin_cases a' <;> norm_num
-        · have h_tt : (true = true) = True := eq_true rfl
-          simp only [eq_false hne1, hk2, hb_val, h_iu, h_tt, ↓reduceIte]
+        · simp only [eq_false hne1, hk2, hb_val, ↓reduceIte]
           fin_cases a' <;> norm_num
     have hc1 : ∀ a', table50OnePrice.c (Fin.cast table50OnePrice_X.symm x1')
         (Fin.cast table50OnePrice_Q.symm q') (Fin.cast table50OnePrice_A.symm a') =
@@ -1212,7 +1210,7 @@ private lemma table50OnePrice_his_zero (S : Finset (Fin table50OnePrice.X))
           have hi2 := hmk x2' ⟨1, by decide⟩ h00_x2
           rcases hi1 with ha | ha <;> rcases hi2 with hb | hb <;>
             first | (left; rw [ha, hb]; done) | (right; left; rw [ha, hb]; done) |
-              (right; right; rw [ha, hb]; done)
+              (right; right; rw [ha, hb])
       have hfalse := hS x1 hx1 x2 hx2; rw [h_edge] at hfalse; exact Bool.noConfusion hfalse
 
 private lemma table50OnePrice_spec :
