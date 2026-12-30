@@ -15075,7 +15075,8 @@ private lemma rg7_part2_cross_aux
       linarith only [heq_mul]
     have homega : omega = 1 / 5 := by dsimp [omega, beta, t]; norm_num
     have hbeta : beta = 3 / 5 := rfl
-    rw [hFp_eq, hFm_eq, eq_comm, homega, hbeta, ← heq_mul', hA_ps]
+    have ht : t = 2 / 5 := rfl
+    rw [hFp_eq, hFm_eq, ht, eq_comm, homega, hbeta, ← heq_mul', hA_ps]
     field_simp [hps_pos.ne']
   have hR_eq : R_inf = (t - m_star) / 2 := by
     have h1 := hp1.2.1 p_star hJt_lt_ps hcross
@@ -19337,16 +19338,20 @@ theorem pc1b_first_crossing_slope {p : ℝ} (hp0 : 0 < p) (hp12 : p < 1 / 2) :
     have hmul_h := mul_le_mul_of_nonneg_right h_lhs hh0.le
     have hid1 : 2 * binKL (1 / 2) p / h * (rg5_tmax p l u - t0) * h =
         2 * binKL (1 / 2) p * (rg5_tmax p l u - t0) := by
-      rw [div_mul_cancel₀ _ hh0.ne']
+      calc 2 * binKL (1 / 2) p / h * (rg5_tmax p l u - t0) * h
+          = (2 * binKL (1 / 2) p * (rg5_tmax p l u - t0)) * (h / h) := by ring
+        _ = 2 * binKL (1 / 2) p * (rg5_tmax p l u - t0) := by rw [div_self hh0.ne', mul_one]
     rw [hid1] at hmul_h; linarith only [hmul_h]
   have h_t0_bound : |t0 / h - p * (1 - p)| ≤ C * h := by
     have h_sub : |t0 / h - rg5_tmax p l u / h| ≤ C_gap * h := by
-      rw [show t0 / h - rg5_tmax p l u / h = -(rg5_tmax p l u - t0) / h by ring, abs_neg,
+      rw [show t0 / h - rg5_tmax p l u / h = -(rg5_tmax p l u - t0) / h by ring, neg_div, abs_neg,
         abs_div, abs_of_pos hh0, div_le_iff₀ hh0]
-      rw [abs_of_pos (sub_pos.mpr ht0_lt_max)]; nlinarith only [h_gap_bd, hh0]
+      rw [abs_of_pos (sub_pos.mpr ht0_lt_max)]
+      linarith only [h_gap_bd, show C_gap * h * h = C_gap * h ^ 2 by ring]
     have htri := abs_sub_le (t0 / h) (rg5_tmax p l u / h) (p * (1 - p))
     have hC_ge : K_tm + C_gap ≤ C := le_max_left _ _
-    nlinarith only [h_tmax_err, h_sub, htri, hC_ge, hh0]
+    have hsum : |t0 / h - p * (1 - p)| ≤ (K_tm + C_gap) * h := by linarith only [h_tmax_err, h_sub, htri]
+    exact le_trans hsum (mul_le_mul_of_nonneg_right hC_ge hh0.le)
   -- Bound `|rg5_S' p u t0 * h - 2 * m_kl|` and conclude `|lam_star / h - 1 / (2 * m_kl)| ≤ C * h`
   set v0 := t0 / (2 * u - 1)
   set y0 := (p - u * v0) / (1 - v0)
@@ -20238,9 +20243,7 @@ private lemma pc2_LB_pos_aux {B : ℝ} (hB0 : 0 < B) : 0 < pcLB B := by
             exact le_trans h1' (mul_nonneg hlam0_pos.le hln2_1_pos.le)
           · exact mul_le_mul hle (by linarith only [hi1_le]) hi_nn hlam0_pos.le
         have h2 : lam0 * (Real.log 2 + 1) = pcDelta p1 s1 / 2 := by
-          calc lam0 * (Real.log 2 + 1)
-              = (pcDelta p1 s1 / 2) * ((Real.log 2 + 1) / (Real.log 2 + 1)) := by dsimp [lam0]; ring
-            _ = pcDelta p1 s1 / 2 := by rw [div_self hln2_1_pos.ne', mul_one]
+          dsimp [lam0]; rw [div_mul_eq_mul_div, mul_div_mul_right _ _ hln2_1_pos.ne']
         linarith only [h1, h2]
       exact le_trans (min_le_left _ _) (by linarith only [hge, hI_le])
     · have hge := pcRegret_ge_sub hp1_mem.1 hp1_mem.2 hB0.le hlam Nat.one_pos Nat.two_pos s0 s_cap
@@ -20625,9 +20628,10 @@ private lemma pc2_finite_strict_gap_aux {B : ℝ} (hB0 : 0 < B) : pcLB B < pcUB 
     have hgam_eq : 1 / (2 * lam_B) = gam := by dsimp [lam_B]; field_simp [hgam_pos.ne']
     rw [hgam_eq] at hgen
     rcases eq_or_lt_of_le hm_le with heq | hlt
-    · have hge_m : Real.tanh gam ≤ 1 - 2 * p := heq.le
+    · have hz0_def : z0 = Real.tanh gam := rfl
+      have hge_m : Real.tanh gam ≤ 1 - 2 * p := by dsimp [m] at heq; rw [← hz0_def, heq]
       rw [umt_ite_pos hge_m] at hgen
-      rw [show (1 - 2 * p : ℝ) = Real.tanh gam from heq.symm] at hgen
+      rw [show (1 - 2 * p : ℝ) = Real.tanh gam by dsimp [m] at heq; rw [← hz0_def, heq]] at hgen
       exact hgen.trans (le_max_right _ _)
     · rw [umt_ite_neg (not_le.mpr hlt : ¬(Real.tanh gam ≤ m))] at hgen
       set vm := (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))
@@ -20702,7 +20706,7 @@ private lemma pc2_finite_strict_gap_aux {B : ℝ} (hB0 : 0 < B) : pcLB B < pcUB 
     have hlt' : pcS_B B m < mid_z1 := by
       rw [Real.dist_eq] at hlt_mid
       have h1 := (abs_lt.mp hlt_mid).2
-      dsimp [mid_z1]; linarith only [h1]
+      dsimp [mid_z1] at h1 ⊢; linarith only [h1]
     exact hgen.trans (mul_le_mul_of_nonneg_left hlt'.le hlamB_pos.le)
   have hlamB_midz1_lt : lam_B * mid_z1 < U_B := by
     have hUB' : U_B = lam_B * pcM_B B := by dsimp [U_B, lam_B]; ring
@@ -21508,8 +21512,8 @@ private lemma pcTrans_cert_brackets_aux :
     unfold pcTrans; rw [hc_Blo, hs_Blo]; rw [hc_Blo] at hlnc_lo
     have h1 : (0 : ℝ) < 2 * (c_lo : ℝ) - 1 := by norm_num [c_lo, R_lo]
     have h2 : (0 : ℝ) < ((R_lo : ℝ) - 1 / (R_lo : ℝ)) / 2 := by norm_num [R_lo]
-    have hdec' : (f_lo_hi : ℝ) < 0 := by exact_mod_cast hdec1
-    dsimp [f_lo_hi] at hdec'; push_cast at hdec'; simp only [← one_div] at hdec'
+    have hdec' : (2 * (c_lo : ℝ) - 1) * (lnc_lo_hi : ℝ) - (((R_lo : ℝ) - 1 / (R_lo : ℝ)) / 2) * (ln_Rlo_lo : ℝ) < 0 := by
+      exact_mod_cast (hdec1 : (2 * c_lo - 1) * lnc_lo_hi - (R_lo - 1 / R_lo) / 2 * ln_Rlo_lo < 0)
     have h_p1 : (2 * (c_lo : ℝ) - 1) * Real.log (c_lo : ℝ) ≤ (2 * (c_lo : ℝ) - 1) * (lnc_lo_hi : ℝ) := mul_le_mul_of_nonneg_left hlnc_lo h1.le
     have h_p2 : (((R_lo : ℝ) - 1 / (R_lo : ℝ)) / 2) * (ln_Rlo_lo : ℝ) ≤ (((R_lo : ℝ) - 1 / (R_lo : ℝ)) / 2) * B_lo := mul_le_mul_of_nonneg_left hB_lo_ge h2.le
     rw [mul_comm B_lo (((R_lo : ℝ) - 1 / (R_lo : ℝ)) / 2)]
@@ -21518,8 +21522,8 @@ private lemma pcTrans_cert_brackets_aux :
     unfold pcTrans; rw [hc_Bhi, hs_Bhi]; rw [hc_Bhi] at hlnc_hi
     have h1 : (0 : ℝ) < 2 * (c_hi : ℝ) - 1 := by norm_num [c_hi, R_hi]
     have h2 : (0 : ℝ) < ((R_hi : ℝ) - 1 / (R_hi : ℝ)) / 2 := by norm_num [R_hi]
-    have hdec' : (0 : ℝ) < (f_hi_lo : ℝ) := by exact_mod_cast hdec2
-    dsimp [f_hi_lo] at hdec'; push_cast at hdec'; simp only [← one_div] at hdec'
+    have hdec' : (0 : ℝ) < (2 * (c_hi : ℝ) - 1) * (lnc_hi_lo : ℝ) - (((R_hi : ℝ) - 1 / (R_hi : ℝ)) / 2) * (ln_Rhi_hi : ℝ) := by
+      exact_mod_cast (hdec2 : 0 < (2 * c_hi - 1) * lnc_hi_lo - (R_hi - 1 / R_hi) / 2 * ln_Rhi_hi)
     have h_p1 : (2 * (c_hi : ℝ) - 1) * (lnc_hi_lo : ℝ) ≤ (2 * (c_hi : ℝ) - 1) * Real.log (c_hi : ℝ) := mul_le_mul_of_nonneg_left hlnc_hi h1.le
     have h_p2 : (((R_hi : ℝ) - 1 / (R_hi : ℝ)) / 2) * B_hi ≤ (((R_hi : ℝ) - 1 / (R_hi : ℝ)) / 2) * (ln_Rhi_hi : ℝ) := mul_le_mul_of_nonneg_left hB_hi_le h2.le
     rw [mul_comm B_hi (((R_hi : ℝ) - 1 / (R_hi : ℝ)) / 2)]
@@ -21831,8 +21835,8 @@ private lemma pc3_MB_ln3_eq_aux
                 · exact (pc_tanh_strictMono hlt').le
               rw [htu] at h1; linarith only [h1, hu_int.2]
             have hK_lt : K s < K (Real.log 3) :=
-              hK_mono (by dsimp [s, q]; linarith only [hv_pos])
-                (by dsimp [q]; linarith only [hln3_pos])
+              hK_mono (Set.mem_Ici.mpr (by dsimp [s]; linarith only [hv_pos]))
+                (Set.mem_Ici.mpr (by dsimp [q]; linarith only [hln3_pos]))
                 (by have hs : s = q + v := rfl; have hq : q = Real.log 3 / 2 := rfl; linarith only [hs, hq, hv_lt_q])
             have h_end_eq : q - Real.sinh q * K (Real.log 3) = -pcTrans (Real.log 3) / (2 * Real.sinh (Real.log 3)) := by
               have hshB := pc_sinh_pos_of_pos hln3_pos
@@ -22076,7 +22080,9 @@ private lemma pc3_ln3_brackets_aux
       1 / (2 * pcGam (Real.log 3)) < (1104028420708 / 10 ^ 12 : ℝ) := by
     have h1 : ((1104028420707 / 10 ^ 12 : ℚ) : ℝ) < ((1 / (2 * gam_hi) : ℚ) : ℝ) := by exact_mod_cast hdecL1
     have h2 : ((1 / (2 * gam_lo) : ℚ) : ℝ) < ((1104028420708 / 10 ^ 12 : ℚ) : ℝ) := by exact_mod_cast hdecL2
-    push_cast at h1 h2; norm_num at h1 h2; exact ⟨lt_trans h1 hlam_bound.1, lt_trans hlam_bound.2 h2⟩
+    have h1' : (1104028420707 / 10 ^ 12 : ℝ) = ((1104028420707 / 10 ^ 12 : ℚ) : ℝ) := by push_cast; rfl
+    have h2' : ((1104028420708 / 10 ^ 12 : ℚ) : ℝ) = (1104028420708 / 10 ^ 12 : ℝ) := by push_cast; rfl
+    exact ⟨h1' ▸ lt_trans h1 hlam_bound.1, h2' ▸ lt_trans hlam_bound.2 h2⟩
   have hUB_eq := (pc2_exact_global_minimax_price.1 hln3_pos).2.2.2.2.1
   have hUB_bound : ((M_lo / (2 * gam_hi) : ℚ) : ℝ) < pcUB (Real.log 3) ∧
       pcUB (Real.log 3) < ((M_hi / (2 * gam_lo) : ℚ) : ℝ) := by
@@ -22094,7 +22100,9 @@ private lemma pc3_ln3_brackets_aux
       pcUB (Real.log 3) < (109550635400 / 10 ^ 12 : ℝ) := by
     have h1 : ((109550635399 / 10 ^ 12 : ℚ) : ℝ) < ((M_lo / (2 * gam_hi) : ℚ) : ℝ) := by exact_mod_cast hdecU1
     have h2 : ((M_hi / (2 * gam_lo) : ℚ) : ℝ) < ((109550635400 / 10 ^ 12 : ℚ) : ℝ) := by exact_mod_cast hdecU2
-    norm_num at h1 h2; exact ⟨lt_trans h1 hUB_bound.1, lt_trans hUB_bound.2 h2⟩
+    have h1' : (109550635399 / 10 ^ 12 : ℝ) = ((109550635399 / 10 ^ 12 : ℚ) : ℝ) := by push_cast; rfl
+    have h2' : ((109550635400 / 10 ^ 12 : ℚ) : ℝ) = (109550635400 / 10 ^ 12 : ℝ) := by push_cast; rfl
+    exact ⟨h1' ▸ lt_trans h1 hUB_bound.1, h2' ▸ lt_trans hUB_bound.2 h2⟩
   exact ⟨hM_encl.1, hM_encl.2, hgam_encl.1, hgam_encl.2, hlam_encl.1, hlam_encl.2, hUB_encl.1, hUB_encl.2⟩
 
 theorem pc3_worst_zero_gain_prior_transition :
@@ -22701,273 +22709,286 @@ private lemma pc_tanh_log_cosh_poly_enclosure {s : ℝ} (hs0 : 0 ≤ s) (hs1 : s
     simp only [Real.cosh_zero, Real.log_one] at h1; norm_num at h1; linarith
   exact ⟨⟨hth_lo s ⟨hs0, hs1⟩, hth_hi s ⟨hs0, hs1⟩⟩, hlc_lo, hlc_hi⟩
 
+private lemma pc3a_M_err_aux {B : ℝ} (hB0 : 0 < B) (hB12 : B ≤ 1 / 2) :
+    |pcM_B B - (B ^ 2 / 8 - 3 / 64 * B ^ 4)| ≤ (1 / 16 : ℝ) * B ^ 6 := by
+  obtain ⟨Bc, hBc0, hBc_eq⟩ := pc3_worst_zero_gain_prior_transition.1.exists
+  have hBc_props := pc3_worst_zero_gain_prior_transition.2.1 hBc0 hBc_eq
+  have hB_le_Bc : B ≤ Bc := by linarith only [hB12, hBc_props.1]
+  have hMB_eq := (hBc_props.2.2.1 hB0 hB_le_Bc).1
+  set x := Real.tanh (B / 2)
+  have hB2_nn : 0 ≤ B / 2 := by linarith only [hB0]
+  have hth_bd := (pc_tanh_log_cosh_poly_enclosure hB2_nn (by linarith only [hB12])).1
+  have hx_pos : 0 < x := pc_tanh_pos_of_pos (by linarith only [hB0])
+  have hx_le12 : x ≤ 1 / 2 := by
+    have h1 : B / 2 ≤ 1 / 4 := by linarith only [hB12]
+    have h2 : x ≤ B / 2 - (B / 2) ^ 3 / 3 + 2 / 15 * (B / 2) ^ 5 := hth_bd.2
+    have hsq : (B / 2) ^ 2 ≤ 1 := by nlinarith only [hB2_nn, h1]
+    have h_pow5 : (B / 2) ^ 5 ≤ (B / 2) ^ 3 := by nlinarith only [pow_nonneg hB2_nn 3, hsq]
+    nlinarith only [h1, h2, h_pow5, pow_nonneg hB2_nn 3]
+  have hx2_le12 : x ^ 2 ≤ 1 / 2 := by nlinarith only [hx_pos, hx_le12]
+  have hphi_x := pc_phiCap_poly_enclosure hx_pos.le hx_le12
+  have hphi_x2 := pc_phiCap_poly_enclosure (sq_nonneg x) hx2_le12
+  set x_lo := B / 2 - B ^ 3 / 24
+  set x_hi := B / 2 - B ^ 3 / 24 + B ^ 5 / 240
+  have hB2_le : B ^ 2 ≤ 1 / 4 := by nlinarith only [hB0, hB12]
+  have hx_lo_nn : 0 ≤ x_lo := by dsimp [x_lo]; nlinarith only [hB0, hB2_le]
+  have hx_mem : x_lo ≤ x ∧ x ≤ x_hi := by
+    dsimp [x_lo, x_hi]
+    have hid1 : (B / 2) ^ 3 / 3 = B ^ 3 / 24 := by ring
+    have hid2 : 2 / 15 * (B / 2) ^ 5 = B ^ 5 / 240 := by ring
+    refine ⟨?_, ?_⟩ <;> linarith only [hth_bd.1, hth_bd.2, hid1, hid2]
+  have hx_hi_nn : 0 ≤ x_hi := le_trans hx_lo_nn (le_trans hx_mem.1 hx_mem.2)
+  have hM_lo : x_lo ^ 2 / 2 + x_lo ^ 4 / 12 - (x_hi ^ 4 / 2 + x_hi ^ 8 / 12 + x_hi ^ 12) ≤ pcM_B B := by
+    rw [hMB_eq]
+    have hx2_lo : x_lo ^ 2 ≤ x ^ 2 := pow_le_pow_left₀ hx_lo_nn hx_mem.1 2
+    have hpx_ge : x_lo ^ 2 / 2 + x_lo ^ 4 / 12 ≤ phiCap x := by
+      have h4 : x_lo ^ 4 ≤ x ^ 4 := pow_le_pow_left₀ hx_lo_nn hx_mem.1 4
+      linarith only [hphi_x.1, hx2_lo, h4]
+    have hpx2_le : phiCap (x ^ 2) ≤ x_hi ^ 4 / 2 + x_hi ^ 8 / 12 + x_hi ^ 12 := by
+      have h4 : (x ^ 2) ^ 2 ≤ x_hi ^ 4 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_pos.le hx_mem.2 4
+      have h8 : (x ^ 2) ^ 4 ≤ x_hi ^ 8 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_pos.le hx_mem.2 8
+      have h12 : (x ^ 2) ^ 6 ≤ x_hi ^ 12 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_pos.le hx_mem.2 12
+      linarith only [hphi_x2.2, h4, h8, h12]
+    linarith only [hpx_ge, hpx2_le]
+  have hM_hi : pcM_B B ≤ x_hi ^ 2 / 2 + x_hi ^ 4 / 12 + x_hi ^ 6 - (x_lo ^ 4 / 2 + x_lo ^ 8 / 12) := by
+    rw [hMB_eq]
+    have hx2_hi : x ^ 2 ≤ x_hi ^ 2 := pow_le_pow_left₀ hx_pos.le hx_mem.2 2
+    have hpx_le : phiCap x ≤ x_hi ^ 2 / 2 + x_hi ^ 4 / 12 + x_hi ^ 6 := by
+      have h4 : x ^ 4 ≤ x_hi ^ 4 := pow_le_pow_left₀ hx_pos.le hx_mem.2 4
+      have h6 : x ^ 6 ≤ x_hi ^ 6 := pow_le_pow_left₀ hx_pos.le hx_mem.2 6
+      linarith only [hphi_x.2, hx2_hi, h4, h6]
+    have hpx2_ge : x_lo ^ 4 / 2 + x_lo ^ 8 / 12 ≤ phiCap (x ^ 2) := by
+      have h4 : x_lo ^ 4 ≤ (x ^ 2) ^ 2 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_lo_nn hx_mem.1 4
+      have h8 : x_lo ^ 8 ≤ (x ^ 2) ^ 4 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_lo_nn hx_mem.1 8
+      linarith only [hphi_x2.1, h4, h8]
+    linarith only [hpx_le, hpx2_ge]
+  have hB4_le : B ^ 4 ≤ 1 / 16 := (pow_le_pow_left₀ hB0.le hB12 4).trans_eq (by norm_num)
+  have hB6_le : B ^ 6 ≤ 1 / 64 := (pow_le_pow_left₀ hB0.le hB12 6).trans_eq (by norm_num)
+  have hB3_nn : 0 ≤ B ^ 3 := pow_nonneg hB0.le 3
+  have hB5_le : B ^ 5 ≤ B ^ 3 / 4 := by calc B ^ 5 = B ^ 3 * B ^ 2 := by ring
+      _ ≤ B ^ 3 * (1 / 4) := mul_le_mul_of_nonneg_left hB2_le hB3_nn
+      _ = B ^ 3 / 4 := by ring
+  have hB6_nn : 0 ≤ B ^ 6 := pow_nonneg hB0.le 6
+  have hB8_nn : 0 ≤ B ^ 8 := pow_nonneg hB0.le 8
+  have hB10_le : B ^ 10 ≤ B ^ 8 / 4 := by calc B ^ 10 = B ^ 8 * B ^ 2 := by ring
+      _ ≤ B ^ 8 * (1 / 4) := mul_le_mul_of_nonneg_left hB2_le hB8_nn
+      _ = B ^ 8 / 4 := by ring
+  have hx_hi_le : x_hi ≤ B / 2 := by dsimp [x_hi]; linarith only [hB3_nn, hB5_le]
+  have hid1 : x_hi ^ 2 / 2 - B ^ 2 / 8 + x_hi ^ 4 / 12 + B ^ 4 / 64 ≤ (1 / 32 : ℝ) * B ^ 6 := by
+    have hx_hi4 : x_hi ^ 4 ≤ B ^ 4 / 16 := (pow_le_pow_left₀ hx_hi_nn hx_hi_le 4).trans_eq (by ring)
+    have hx_hi2_id : x_hi ^ 2 / 2 - B ^ 2 / 8 + B ^ 4 / 48 =
+        B ^ 6 * (1 / 480 + 1 / 1152) - B ^ 8 / 5760 + B ^ 10 / 115200 := by
+      dsimp [x_hi]; ring
+    linarith only [hx_hi4, hx_hi2_id, hB6_nn, hB8_nn, hB10_le]
+  have hx_lo_sq_id : x_lo ^ 2 = B ^ 2 / 4 - B ^ 4 / 24 + B ^ 6 / 576 := by dsimp [x_lo]; ring
+  have hx_lo_sq_ge : B ^ 2 / 4 - B ^ 4 / 24 ≤ x_lo ^ 2 := by linarith only [hx_lo_sq_id, hB6_nn]
+  have hsq_pos : 0 ≤ B ^ 2 / 4 - B ^ 4 / 24 := by nlinarith only [hB0, hB2_le]
+  have hx_lo4_sq : (B ^ 2 / 4 - B ^ 4 / 24) ^ 2 ≤ x_lo ^ 4 := by
+    have : (x_lo ^ 2) ^ 2 = x_lo ^ 4 := by ring
+    nlinarith only [hx_lo_sq_ge, hsq_pos, this]
+  have hx_lo4 : B ^ 4 / 16 - B ^ 6 / 48 ≤ x_lo ^ 4 := by
+    have hid : (B ^ 2 / 4 - B ^ 4 / 24) ^ 2 = B ^ 4 / 16 - B ^ 6 / 48 + B ^ 8 / 576 := by ring
+    linarith only [hx_lo4_sq, hid, hB8_nn]
+  have h_upper : x_hi ^ 2 / 2 + x_hi ^ 4 / 12 + x_hi ^ 6 - (x_lo ^ 4 / 2 + x_lo ^ 8 / 12) ≤
+      B ^ 2 / 8 - 3 / 64 * B ^ 4 + (1 / 16 : ℝ) * B ^ 6 := by
+    have hx6 : x_hi ^ 6 ≤ B ^ 6 / 64 := (pow_le_pow_left₀ hx_hi_nn hx_hi_le 6).trans_eq (by ring)
+    have hx_lo8 : 0 ≤ x_lo ^ 8 := pow_nonneg hx_lo_nn 8
+    linarith only [hid1, hx6, hx_lo4, hx_lo8, hB6_nn]
+  have h_lower : B ^ 2 / 8 - 3 / 64 * B ^ 4 - (1 / 16 : ℝ) * B ^ 6 ≤
+      x_lo ^ 2 / 2 + x_lo ^ 4 / 12 - (x_hi ^ 4 / 2 + x_hi ^ 8 / 12 + x_hi ^ 12) := by
+    have hx_lo_bd : B ^ 2 / 8 - B ^ 4 / 48 ≤ x_lo ^ 2 / 2 := by linarith only [hx_lo_sq_id, hB6_nn]
+    have hx_lo4_bd : B ^ 4 / 192 - B ^ 6 / 384 ≤ x_lo ^ 4 / 12 := by linarith only [hx_lo4]
+    have hx_hi4_le : x_hi ^ 4 ≤ B ^ 4 / 16 := (pow_le_pow_left₀ hx_hi_nn hx_hi_le 4).trans_eq (by ring)
+    have hx_hi8_le : x_hi ^ 8 ≤ B ^ 6 / 64 := by
+      calc x_hi ^ 8 ≤ (B / 2) ^ 8 := pow_le_pow_left₀ hx_hi_nn hx_hi_le 8
+        _ = (B ^ 6 * B ^ 2) / 256 := by ring
+        _ ≤ (B ^ 6 * (1 / 4)) / 256 := by linarith only [mul_le_mul_of_nonneg_left hB2_le hB6_nn]
+        _ ≤ B ^ 6 / 64 := by linarith only [hB6_nn]
+    have hx_hi12_le : x_hi ^ 12 ≤ B ^ 6 / 64 := by
+      calc x_hi ^ 12 ≤ (B / 2) ^ 12 := pow_le_pow_left₀ hx_hi_nn hx_hi_le 12
+        _ = (B ^ 6 * B ^ 6) / 4096 := by ring
+        _ ≤ (B ^ 6 * (1 / 64)) / 4096 := by linarith only [mul_le_mul_of_nonneg_left hB6_le hB6_nn]
+        _ ≤ B ^ 6 / 64 := by linarith only [hB6_nn]
+    linarith only [hx_lo_bd, hx_lo4_bd, hx_hi4_le, hx_hi8_le, hx_hi12_le, hB6_nn]
+  exact abs_le.mpr ⟨by linarith only [hM_lo, h_lower], by linarith only [hM_hi, h_upper]⟩
+
+private lemma pc3a_gam_err_aux {B : ℝ} (hB0 : 0 < B) (hB12 : B ≤ 1 / 2)
+    (h_M_err : |pcM_B B - (B ^ 2 / 8 - 3 / 64 * B ^ 4)| ≤ (1 / 16 : ℝ) * B ^ 6) :
+    |pcGam B - (B / 2 - B ^ 3 / 12)| ≤ B ^ 5 := by
+  have hB2_le : B ^ 2 ≤ 1 / 4 := by nlinarith only [hB0, hB12]
+  have hB4_le : B ^ 4 ≤ 1 / 16 := (pow_le_pow_left₀ hB0.le hB12 4).trans_eq (by norm_num)
+  have hB6_le : B ^ 6 ≤ 1 / 64 := (pow_le_pow_left₀ hB0.le hB12 6).trans_eq (by norm_num)
+  obtain ⟨_, _, _, hlog_cosh, hgam_gt, _, _⟩ := pcGam_props hB0
+  have hgam_pos : 0 < pcGam B := lt_trans (pcG_props.2.2.2.2 (B / 2) (by linarith only [hB0])).1 hgam_gt
+  set g_lo := B / 2 - B ^ 3 / 12 - B ^ 5
+  set g_hi := B / 2 - B ^ 3 / 12 + B ^ 5
+  have hB4_2 : B ^ 4 ≤ B ^ 2 / 4 := by calc B ^ 4 = B ^ 2 * B ^ 2 := by ring
+      _ ≤ B ^ 2 * (1 / 4) := mul_le_mul_of_nonneg_left hB2_le (sq_nonneg B)
+      _ = B ^ 2 / 4 := by ring
+  have hB6_2 : B ^ 6 ≤ B ^ 2 / 16 := by calc B ^ 6 = B ^ 2 * B ^ 4 := by ring
+      _ ≤ B ^ 2 * (1 / 16) := mul_le_mul_of_nonneg_left hB4_le (sq_nonneg B)
+      _ = B ^ 2 / 16 := by ring
+  have hB5_1 : B ^ 5 ≤ B / 16 := by calc B ^ 5 = B * B ^ 4 := by ring
+      _ ≤ B * (1 / 16) := mul_le_mul_of_nonneg_left hB4_le hB0.le
+      _ = B / 16 := by ring
+  have hB3_1 : B ^ 3 ≤ B / 4 := by calc B ^ 3 = B * B ^ 2 := by ring
+      _ ≤ B * (1 / 4) := mul_le_mul_of_nonneg_left hB2_le hB0.le
+      _ = B / 4 := by ring
+  have hg_lo_nn : 0 ≤ g_lo := by dsimp [g_lo]; linarith only [hB0, hB3_1, hB5_1]
+  have hg_hi_le1 : g_hi ≤ 1 := by dsimp [g_hi]; linarith only [hB12, pow_nonneg hB0.le 3, hB5_1]
+  have hg_lo_le_hi : g_lo ≤ g_hi := by dsimp [g_lo, g_hi]; linarith only [pow_nonneg hB0.le 5]
+  have hlc_glo := (pc_tanh_log_cosh_poly_enclosure hg_lo_nn (le_trans hg_lo_le_hi hg_hi_le1)).2.2
+  have hlc_ghi := (pc_tanh_log_cosh_poly_enclosure (le_trans hg_lo_nn hg_lo_le_hi) hg_hi_le1).2.1
+  have hM_abs := abs_le.mp h_M_err
+  have hB6_pos : 0 < B ^ 6 := pow_pos hB0 6
+  have hB8_nn : 0 ≤ B ^ 8 := pow_nonneg hB0.le 8
+  have hB8_le : B ^ 8 ≤ B ^ 6 / 4 := by calc B ^ 8 = B ^ 6 * B ^ 2 := by ring
+      _ ≤ B ^ 6 * (1 / 4) := mul_le_mul_of_nonneg_left hB2_le hB6_pos.le
+      _ = B ^ 6 / 4 := by ring
+  have hB10_le : B ^ 10 ≤ B ^ 6 / 16 := by calc B ^ 10 = B ^ 6 * B ^ 4 := by ring
+      _ ≤ B ^ 6 * (1 / 16) := mul_le_mul_of_nonneg_left hB4_le hB6_pos.le
+      _ = B ^ 6 / 16 := by ring
+  have hB12_le : B ^ 12 ≤ B ^ 6 / 64 := by calc B ^ 12 = B ^ 6 * B ^ 6 := by ring
+      _ ≤ B ^ 6 * (1 / 64) := mul_le_mul_of_nonneg_left hB6_le hB6_pos.le
+      _ = B ^ 6 / 64 := by ring
+  have h_glo_lt : Real.log (Real.cosh g_lo) < pcM_B B := by
+    have hpoly : g_lo ^ 2 / 2 - g_lo ^ 4 / 12 + g_lo ^ 6 < B ^ 2 / 8 - 3 / 64 * B ^ 4 - (1 / 16 : ℝ) * B ^ 6 := by
+      have hg_sq_id : g_lo ^ 2 = B ^ 2 / 4 - B ^ 4 / 12 - (143 / 144 : ℝ) * B ^ 6 + B ^ 8 / 6 + B ^ 10 := by
+        dsimp [g_lo]; ring
+      have hg_leB : g_lo ≤ B / 2 := by dsimp [g_lo]; linarith only [pow_nonneg hB0.le 3, pow_nonneg hB0.le 5]
+      have hg2_ge_val : B ^ 2 / 4 - B ^ 4 / 12 - B ^ 6 ≤ g_lo ^ 2 := by
+        linarith only [hg_sq_id, hB6_pos, hB8_nn, pow_nonneg hB0.le 10]
+      have hg2_val_nn : 0 ≤ B ^ 2 / 4 - B ^ 4 / 12 - B ^ 6 := by linarith only [hB4_2, hB6_2, sq_nonneg B]
+      have hg4_sq : (B ^ 2 / 4 - B ^ 4 / 12 - B ^ 6) ^ 2 ≤ g_lo ^ 4 := by
+        have : (g_lo ^ 2) ^ 2 = g_lo ^ 4 := by ring
+        nlinarith only [hg2_ge_val, hg2_val_nn, this]
+      have hg4_exp : (B ^ 2 / 4 - B ^ 4 / 12 - B ^ 6) ^ 2 =
+          B ^ 4 / 16 - B ^ 6 / 24 - (71 / 144 : ℝ) * B ^ 8 + B ^ 10 / 6 + B ^ 12 := by ring
+      have hg4_ge : B ^ 4 / 16 - B ^ 6 / 24 - B ^ 8 ≤ g_lo ^ 4 := by
+        linarith only [hg4_sq, hg4_exp, hB8_nn, pow_nonneg hB0.le 10, pow_nonneg hB0.le 12]
+      have hg_6 : g_lo ^ 6 ≤ B ^ 6 / 64 := (pow_le_pow_left₀ hg_lo_nn hg_leB 6).trans_eq (by ring)
+      linarith only [hg_sq_id, hg4_ge, hg_6, hB8_le, hB10_le, hB6_pos]
+    linarith only [hM_abs.1, hlc_glo, hpoly]
+  have h_ghi_gt : pcM_B B < Real.log (Real.cosh g_hi) := by
+    have hpoly : B ^ 2 / 8 - 3 / 64 * B ^ 4 + (1 / 16 : ℝ) * B ^ 6 < g_hi ^ 2 / 2 - g_hi ^ 4 / 12 := by
+      have hg_sq_id : g_hi ^ 2 = B ^ 2 / 4 - B ^ 4 / 12 + (145 / 144 : ℝ) * B ^ 6 - B ^ 8 / 6 + B ^ 10 := by
+        dsimp [g_hi]; ring
+      have hg2_ge : B ^ 2 / 4 - B ^ 4 / 12 + (139 / 144 : ℝ) * B ^ 6 ≤ g_hi ^ 2 := by
+        linarith only [hg_sq_id, hB8_le, pow_nonneg hB0.le 10]
+      have hg2_le : g_hi ^ 2 ≤ B ^ 2 / 4 + 2 * B ^ 6 := by
+        linarith only [hg_sq_id, pow_nonneg hB0.le 4, hB8_nn, hB10_le, hB6_pos]
+      have hg2_nn : 0 ≤ g_hi ^ 2 := sq_nonneg g_hi
+      have hg_4 : g_hi ^ 4 ≤ B ^ 4 / 16 + (5 / 16 : ℝ) * B ^ 6 := by
+        have h4_bd : g_hi ^ 4 ≤ (B ^ 2 / 4 + 2 * B ^ 6) ^ 2 := by
+          have : (g_hi ^ 2) ^ 2 = g_hi ^ 4 := by ring
+          nlinarith only [hg2_le, hg2_nn, this]
+        have hexp : (B ^ 2 / 4 + 2 * B ^ 6) ^ 2 = B ^ 4 / 16 + B ^ 8 + 4 * B ^ 12 := by ring
+        linarith only [h4_bd, hexp, hB8_le, hB12_le]
+      linarith only [hg2_ge, hg_4, hB6_pos]
+    linarith only [hM_abs.2, hlc_ghi, hpoly]
+  have h1 : g_lo < pcGam B := by
+    by_contra hle
+    rcases eq_or_lt_of_le (not_lt.mp hle) with heq | hlt
+    · rw [heq, hlog_cosh] at h_glo_lt; exact absurd h_glo_lt (lt_irrefl _)
+    · have hle' := Real.log_le_log (pc_cosh_pos _) (pc_cosh_strictMono hgam_pos.le (lt_trans hgam_pos hlt).le hlt).le
+      linarith only [hle', hlog_cosh, h_glo_lt]
+  have h2 : pcGam B < g_hi := by
+    by_contra hle
+    rcases eq_or_lt_of_le (not_lt.mp hle) with heq | hlt
+    · rw [← heq, hlog_cosh] at h_ghi_gt; exact absurd h_ghi_gt (lt_irrefl _)
+    · have hg_hi_nn : 0 ≤ g_hi := le_trans hg_lo_nn hg_lo_le_hi
+      have hle' := Real.log_le_log (pc_cosh_pos _) (pc_cosh_strictMono hg_hi_nn (le_trans hg_hi_nn hlt.le) hlt).le
+      linarith only [hle', hlog_cosh, h_ghi_gt]
+  exact abs_le.mpr ⟨by dsimp [g_lo] at h1; linarith only [h1], by dsimp [g_hi] at h2; linarith only [h2]⟩
+
 private lemma pc3a_nonasymp_bounds_aux {B : ℝ} (hB0 : 0 < B) (hB12 : B ≤ 1 / 2) :
     |pcM_B B - (B ^ 2 / 8 - 3 / 64 * B ^ 4)| ≤ (1 / 16 : ℝ) * B ^ 6 ∧
     |pcGam B - (B / 2 - B ^ 3 / 12)| ≤ B ^ 5 ∧
     |1 / (2 * pcGam B) - (1 / B + B / 6)| ≤ 5 * B ^ 3 ∧
     |pcUB B - (B / 8 - 5 / 192 * B ^ 3)| ≤ 2 * B ^ 5 := by
-    obtain ⟨Bc, hBc0, hBc_eq⟩ := pc3_worst_zero_gain_prior_transition.1.exists
-    have hBc_props := pc3_worst_zero_gain_prior_transition.2.1 hBc0 hBc_eq
-    have hB_le_Bc : B ≤ Bc := by linarith only [hB12, hBc_props.1]
-    have hMB_eq := (hBc_props.2.2.1 hB0 hB_le_Bc).1
-    set x := Real.tanh (B / 2)
-    have hB2_nn : 0 ≤ B / 2 := by linarith only [hB0]
-    have hth_bd := (pc_tanh_log_cosh_poly_enclosure hB2_nn (by linarith only [hB12])).1
-    have hx_pos : 0 < x := pc_tanh_pos_of_pos (by linarith only [hB0])
-    have hx_le12 : x ≤ 1 / 2 := by
-      have h1 : B / 2 ≤ 1 / 4 := by linarith only [hB12]
-      have h2 : x ≤ B / 2 - (B / 2) ^ 3 / 3 + 2 / 15 * (B / 2) ^ 5 := hth_bd.2
-      have h_pow5 : (B / 2) ^ 5 ≤ (B / 2) ^ 3 := by nlinarith only [hB2_nn, h1]
-      nlinarith only [h1, h2, h_pow5, pow_nonneg hB2_nn 3]
-    have hx2_le12 : x ^ 2 ≤ 1 / 2 := by nlinarith only [hx_pos, hx_le12]
-    have hphi_x := pc_phiCap_poly_enclosure hx_pos.le hx_le12
-    have hphi_x2 := pc_phiCap_poly_enclosure (sq_nonneg x) hx2_le12
-    -- Polynomial arithmetic on `[x_lo, x_hi]`
-    set x_lo := B / 2 - B ^ 3 / 24
-    set x_hi := B / 2 - B ^ 3 / 24 + B ^ 5 / 240
-    have hB2_le : B ^ 2 ≤ 1 / 4 := by nlinarith only [hB0, hB12]
-    have hx_lo_nn : 0 ≤ x_lo := by dsimp [x_lo]; nlinarith only [hB0, hB2_le]
-    have hx_mem : x_lo ≤ x ∧ x ≤ x_hi := by
-      dsimp [x_lo, x_hi]
-      have hid1 : (B / 2) ^ 3 / 3 = B ^ 3 / 24 := by ring
-      have hid2 : 2 / 15 * (B / 2) ^ 5 = B ^ 5 / 240 := by ring
-      refine ⟨?_, ?_⟩ <;> linarith only [hth_bd.1, hth_bd.2, hid1, hid2]
-    have hx_hi_nn : 0 ≤ x_hi := le_trans hx_lo_nn (le_trans hx_mem.1 hx_mem.2)
-    have hM_lo : x_lo ^ 2 / 2 + x_lo ^ 4 / 12 - (x_hi ^ 4 / 2 + x_hi ^ 8 / 12 + x_hi ^ 12) ≤ pcM_B B := by
-      rw [hMB_eq]
-      have hx2_lo : x_lo ^ 2 ≤ x ^ 2 := pow_le_pow_left₀ hx_lo_nn hx_mem.1 2
-      have hpx_ge : x_lo ^ 2 / 2 + x_lo ^ 4 / 12 ≤ phiCap x := by
-        have h4 : x_lo ^ 4 ≤ x ^ 4 := pow_le_pow_left₀ hx_lo_nn hx_mem.1 4
-        linarith only [hphi_x.1, hx2_lo, h4]
-      have hpx2_le : phiCap (x ^ 2) ≤ x_hi ^ 4 / 2 + x_hi ^ 8 / 12 + x_hi ^ 12 := by
-        have h4 : (x ^ 2) ^ 2 ≤ x_hi ^ 4 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_pos.le hx_mem.2 4
-        have h8 : (x ^ 2) ^ 4 ≤ x_hi ^ 8 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_pos.le hx_mem.2 8
-        have h12 : (x ^ 2) ^ 6 ≤ x_hi ^ 12 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_pos.le hx_mem.2 12
-        linarith only [hphi_x2.2, h4, h8, h12]
-      linarith only [hpx_ge, hpx2_le]
-    have hM_hi : pcM_B B ≤ x_hi ^ 2 / 2 + x_hi ^ 4 / 12 + x_hi ^ 6 - (x_lo ^ 4 / 2 + x_lo ^ 8 / 12) := by
-      rw [hMB_eq]
-      have hx2_hi : x ^ 2 ≤ x_hi ^ 2 := pow_le_pow_left₀ hx_pos.le hx_mem.2 2
-      have hpx_le : phiCap x ≤ x_hi ^ 2 / 2 + x_hi ^ 4 / 12 + x_hi ^ 6 := by
-        have h4 : x ^ 4 ≤ x_hi ^ 4 := pow_le_pow_left₀ hx_pos.le hx_mem.2 4
-        have h6 : x ^ 6 ≤ x_hi ^ 6 := pow_le_pow_left₀ hx_pos.le hx_mem.2 6
-        linarith only [hphi_x.2, hx2_hi, h4, h6]
-      have hpx2_ge : x_lo ^ 4 / 2 + x_lo ^ 8 / 12 ≤ phiCap (x ^ 2) := by
-        have h4 : x_lo ^ 4 ≤ (x ^ 2) ^ 2 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_lo_nn hx_mem.1 4
-        have h8 : x_lo ^ 8 ≤ (x ^ 2) ^ 4 := by simpa only [← pow_mul] using pow_le_pow_left₀ hx_lo_nn hx_mem.1 8
-        linarith only [hphi_x2.1, h4, h8]
-      linarith only [hpx_le, hpx2_ge]
-    -- Polynomial expansion bounds for `x_lo, x_hi` on `0 < B ≤ 1/2`
-    have hB_pows : B ^ 2 ≤ 1 / 4 ∧ B ^ 4 ≤ 1 / 16 ∧ B ^ 6 ≤ 1 / 64 :=
-      ⟨hB2_le, by simpa only [← pow_mul] using (by norm_num : (1 / 2 : ℝ) ^ 4 = 1 / 16) ▸ pow_le_pow_left₀ hB0.le hB12 4,
-        by simpa only [← pow_mul] using (by norm_num : (1 / 2 : ℝ) ^ 6 = 1 / 64) ▸ pow_le_pow_left₀ hB0.le hB12 6⟩
-    have hx_hi_le_B : x_hi ≤ B := by
-      dsimp [x_hi]; have hB4 : B ^ 4 ≤ 1 := by linarith only [hB_pows.2.1]
-      nlinarith only [hB0, hB2_le, hB4, sq_nonneg B]
-    have hx_hi_ge_0 : 0 ≤ x_hi := hx_hi_nn
-    have h_M_err : |pcM_B B - (B ^ 2 / 8 - 3 / 64 * B ^ 4)| ≤ (1 / 16 : ℝ) * B ^ 6 := by
-      have hB3_nn : 0 ≤ B ^ 3 := pow_nonneg hB0.le 3
-      have hB5_le : B ^ 5 ≤ B ^ 3 / 4 := by nlinarith only [hB3_nn, hB_pows.1]
-      have hB6_nn : 0 ≤ B ^ 6 := pow_nonneg hB0.le 6
-      have hB8_nn : 0 ≤ B ^ 8 := pow_nonneg hB0.le 8
-      have hB10_le : B ^ 10 ≤ B ^ 8 / 4 := by nlinarith only [hB8_nn, hB_pows.1]
-      have hx_hi_le : x_hi ≤ B / 2 := by dsimp [x_hi]; linarith only [hB3_nn, hB5_le]
-      have hid1 : x_hi ^ 2 / 2 - B ^ 2 / 8 + x_hi ^ 4 / 12 + B ^ 4 / 64 ≤ (1 / 32 : ℝ) * B ^ 6 := by
-        have hx_hi4 : x_hi ^ 4 ≤ B ^ 4 / 16 := by
-          have h2 : x_hi ^ 2 ≤ B ^ 2 / 4 := by nlinarith only [hx_hi_le, hx_hi_ge_0, hB0]
-          nlinarith only [h2, sq_nonneg x_hi, sq_nonneg B]
-        have hx_hi2_id : x_hi ^ 2 / 2 - B ^ 2 / 8 + B ^ 4 / 48 =
-            B ^ 6 * (1 / 480 + 1 / 1152) - B ^ 8 / 5760 + B ^ 10 / 115200 := by
-          dsimp [x_hi]; ring
-        linarith only [hx_hi4, hx_hi2_id, hB6_nn, hB8_nn, hB10_le]
-      have h_upper : x_hi ^ 2 / 2 + x_hi ^ 4 / 12 + x_hi ^ 6 - (x_lo ^ 4 / 2 + x_lo ^ 8 / 12) ≤
-          B ^ 2 / 8 - 3 / 64 * B ^ 4 + (1 / 16 : ℝ) * B ^ 6 := by
-        have hx6 : x_hi ^ 6 ≤ B ^ 6 / 64 := by
-          have h2 : x_hi ^ 2 ≤ (B / 2) ^ 2 := by nlinarith only [hx_hi_le, hx_hi_ge_0, hB0]
-          have h4 : x_hi ^ 4 ≤ (B / 2) ^ 4 := by nlinarith only [h2, sq_nonneg x_hi, sq_nonneg (B / 2)]
-          have h6 : x_hi ^ 6 ≤ (B / 2) ^ 6 := by nlinarith only [h2, h4, sq_nonneg x_hi, sq_nonneg (B / 2)]
-          linarith only [h6]
-        have hx_lo_sq_id : x_lo ^ 2 = B ^ 2 / 4 - B ^ 4 / 24 + B ^ 6 / 576 := by dsimp [x_lo]; ring
-        have hx_lo_sq_ge : B ^ 2 / 4 - B ^ 4 / 24 ≤ x_lo ^ 2 := by linarith only [hx_lo_sq_id, hB6_nn]
-        have hsq_pos : 0 ≤ B ^ 2 / 4 - B ^ 4 / 24 := by nlinarith only [hB0, hB_pows.1]
-        have hx_lo4_sq : (B ^ 2 / 4 - B ^ 4 / 24) ^ 2 ≤ x_lo ^ 4 := by
-          have : (x_lo ^ 2) ^ 2 = x_lo ^ 4 := by ring
-          nlinarith only [hx_lo_sq_ge, hsq_pos, this]
-        have hx_lo4 : B ^ 4 / 16 - B ^ 6 / 48 ≤ x_lo ^ 4 := by
-          have hid : (B ^ 2 / 4 - B ^ 4 / 24) ^ 2 = B ^ 4 / 16 - B ^ 6 / 48 + B ^ 8 / 576 := by ring
-          linarith only [hx_lo4_sq, hid, hB8_nn]
-        have hx_lo8 : 0 ≤ x_lo ^ 8 := pow_nonneg hx_lo_nn 8
-        linarith only [hid1, hx6, hx_lo4, hx_lo8]
-      have h_lower : B ^ 2 / 8 - 3 / 64 * B ^ 4 - (1 / 16 : ℝ) * B ^ 6 ≤
-          x_lo ^ 2 / 2 + x_lo ^ 4 / 12 - (x_hi ^ 4 / 2 + x_hi ^ 8 / 12 + x_hi ^ 12) := by
-        have hx_lo_sq_id : x_lo ^ 2 = B ^ 2 / 4 - B ^ 4 / 24 + B ^ 6 / 576 := by dsimp [x_lo]; ring
-        have hx_lo_bd : B ^ 2 / 8 - B ^ 4 / 48 ≤ x_lo ^ 2 / 2 := by linarith only [hx_lo_sq_id, hB6_nn]
-        have hx_lo_sq_ge : B ^ 2 / 4 - B ^ 4 / 24 ≤ x_lo ^ 2 := by linarith only [hx_lo_sq_id, hB6_nn]
-        have hsq_pos : 0 ≤ B ^ 2 / 4 - B ^ 4 / 24 := by nlinarith only [hB0, hB_pows.1]
-        have hx_lo4_sq : (B ^ 2 / 4 - B ^ 4 / 24) ^ 2 ≤ x_lo ^ 4 := by
-          have : (x_lo ^ 2) ^ 2 = x_lo ^ 4 := by ring
-          nlinarith only [hx_lo_sq_ge, hsq_pos, this]
-        have hx_lo4_bd : B ^ 4 / 192 - B ^ 6 / 384 ≤ x_lo ^ 4 / 12 := by
-          have hid : (B ^ 2 / 4 - B ^ 4 / 24) ^ 2 = B ^ 4 / 16 - B ^ 6 / 48 + B ^ 8 / 576 := by ring
-          linarith only [hx_lo4_sq, hid, hB8_nn, hB6_nn]
-        have hx_hi4_le : x_hi ^ 4 ≤ B ^ 4 / 16 := by
-          have h2 : x_hi ^ 2 ≤ B ^ 2 / 4 := by nlinarith only [hx_hi_le, hx_hi_ge_0, hB0]
-          nlinarith only [h2, sq_nonneg x_hi, sq_nonneg B]
-        have hx_hi8_le : x_hi ^ 8 ≤ B ^ 6 / 64 := by
-          have h1 : x_hi ^ 2 ≤ 1 / 16 := by nlinarith only [hx_hi_le, hx_hi_ge_0, hB_pows.1]
-          nlinarith only [h1, pow_nonneg hx_hi_ge_0 4, hx_hi4_le, hB_pows.1]
-        have hx_hi12_le : x_hi ^ 12 ≤ B ^ 6 / 64 := by
-          have h1 : x_hi ^ 2 ≤ 1 / 16 := by nlinarith only [hx_hi_le, hx_hi_ge_0, hB_pows.1]
-          nlinarith only [h1, pow_nonneg hx_hi_ge_0 8, hx_hi8_le]
-        linarith only [hx_lo_bd, hx_lo4_bd, hx_hi4_le, hx_hi8_le, hx_hi12_le]
-      exact abs_le.mpr ⟨by linarith only [hM_lo, h_lower], by linarith only [hM_hi, h_upper]⟩
-    -- Invert `log (cosh gam) = pcM_B B` to get `|gam - (B/2 - B^3/12)| ≤ B^5`
-    obtain ⟨_, _, _, hlog_cosh, hgam_gt, _, _⟩ := pcGam_props hB0
-    have hgam_pos : 0 < pcGam B := lt_trans (pcG_props.2.2.2.2 (B / 2) (by linarith)).1 hgam_gt
-    set g_lo := B / 2 - B ^ 3 / 12 - B ^ 5
-    set g_hi := B / 2 - B ^ 3 / 12 + B ^ 5
-    have hg_lo_nn : 0 ≤ g_lo := by dsimp [g_lo]; nlinarith only [hB0, hB12, hB_pows.1, hB_pows.2.1]
-    have hg_hi_le1 : g_hi ≤ 1 := by dsimp [g_hi]; nlinarith only [hB0, hB12, hB_pows.1, hB_pows.2.1]
-    have hg_lo_le_hi : g_lo ≤ g_hi := by dsimp [g_lo, g_hi]; linarith only [pow_nonneg hB0.le 5]
-    have hlc_glo := (pc_tanh_log_cosh_poly_enclosure hg_lo_nn (le_trans hg_lo_le_hi hg_hi_le1)).2.2
-    have hlc_ghi := (pc_tanh_log_cosh_poly_enclosure (le_trans hg_lo_nn hg_lo_le_hi) hg_hi_le1).2.1
-    have hM_abs := abs_le.mp h_M_err
-    have h_glo_lt : Real.log (Real.cosh g_lo) < pcM_B B := by
-      have hpoly : g_lo ^ 2 / 2 - g_lo ^ 4 / 12 + g_lo ^ 6 < B ^ 2 / 8 - 3 / 64 * B ^ 4 - (1 / 16 : ℝ) * B ^ 6 := by
-        have hB6_pos : 0 < B ^ 6 := pow_pos hB0 6
-        have hB8_nn : 0 ≤ B ^ 8 := pow_nonneg hB0.le 8
-        have hB10_le : B ^ 10 ≤ B ^ 6 / 16 := by nlinarith only [hB6_pos, hB_pows.2.1]
-        have hB8_le : B ^ 8 ≤ B ^ 6 / 4 := by nlinarith only [hB6_pos, hB_pows.1]
-        have hg_sq_id : g_lo ^ 2 = B ^ 2 / 4 - B ^ 4 / 12 - (143 / 144 : ℝ) * B ^ 6 + B ^ 8 / 6 + B ^ 10 := by
-          dsimp [g_lo]; ring
-        have hg_leB : g_lo ≤ B / 2 := by dsimp [g_lo]; nlinarith [pow_nonneg hB0.le 3]
-        have hg2_ge_val : B ^ 2 / 4 - B ^ 4 / 12 - B ^ 6 ≤ g_lo ^ 2 := by
-          linarith only [hg_sq_id, hB6_pos, hB8_nn, pow_nonneg hB0.le 10]
-        have hg2_val_nn : 0 ≤ B ^ 2 / 4 - B ^ 4 / 12 - B ^ 6 := by
-          nlinarith only [hB0, hB_pows.1, hB_pows.2.1]
-        have hg4_sq : (B ^ 2 / 4 - B ^ 4 / 12 - B ^ 6) ^ 2 ≤ g_lo ^ 4 := by
-          have : (g_lo ^ 2) ^ 2 = g_lo ^ 4 := by ring
-          nlinarith only [hg2_ge_val, hg2_val_nn, this]
-        have hg4_exp : (B ^ 2 / 4 - B ^ 4 / 12 - B ^ 6) ^ 2 =
-            B ^ 4 / 16 - B ^ 6 / 24 - (71 / 144 : ℝ) * B ^ 8 + B ^ 10 / 6 + B ^ 12 := by ring
-        have hg4_ge : B ^ 4 / 16 - B ^ 6 / 24 - B ^ 8 ≤ g_lo ^ 4 := by
-          linarith only [hg4_sq, hg4_exp, hB8_nn, pow_nonneg hB0.le 10, pow_nonneg hB0.le 12]
-        have hg_6 : g_lo ^ 6 ≤ B ^ 6 / 64 := by
-          have : g_lo ^ 2 ≤ B ^ 2 / 4 := by nlinarith only [hg_leB, hg_lo_nn, hB0]
-          have h4 : g_lo ^ 4 ≤ B ^ 4 / 16 := by nlinarith only [this, sq_nonneg g_lo, sq_nonneg B]
-          have h6 : g_lo ^ 6 ≤ B ^ 6 / 64 := by nlinarith only [this, h4, sq_nonneg g_lo, sq_nonneg B]
-          exact h6
-        linarith only [hg_sq_id, hg4_ge, hg_6, hB8_le, hB10_le, hB6_pos]
-      linarith only [hM_abs.1, hlc_glo, hpoly]
-    have h_ghi_gt : pcM_B B < Real.log (Real.cosh g_hi) := by
-      have hpoly : B ^ 2 / 8 - 3 / 64 * B ^ 4 + (1 / 16 : ℝ) * B ^ 6 < g_hi ^ 2 / 2 - g_hi ^ 4 / 12 := by
-        have hB6_pos : 0 < B ^ 6 := pow_pos hB0 6
-        have hB8_le : B ^ 8 ≤ B ^ 6 / 4 := by nlinarith only [hB6_pos, hB_pows.1]
-        have hg_sq_id : g_hi ^ 2 = B ^ 2 / 4 - B ^ 4 / 12 + (145 / 144 : ℝ) * B ^ 6 - B ^ 8 / 6 + B ^ 10 := by
-          dsimp [g_hi]; ring
-        have hg2_ge : B ^ 2 / 4 - B ^ 4 / 12 + (139 / 144 : ℝ) * B ^ 6 ≤ g_hi ^ 2 := by
-          linarith only [hg_sq_id, hB8_le, pow_nonneg hB0.le 10]
-        have hg2_le : g_hi ^ 2 ≤ B ^ 2 / 4 + 2 * B ^ 6 := by
-          have hB4_nn : 0 ≤ B ^ 4 := pow_nonneg hB0.le 4
-          have hB8_nn : 0 ≤ B ^ 8 := pow_nonneg hB0.le 8
-          have hB10_le : B ^ 10 ≤ B ^ 6 / 16 := by nlinarith only [hB6_pos, hB_pows.2.1]
-          linarith only [hg_sq_id, hB4_nn, hB8_nn, hB10_le, hB6_pos]
-        have hg2_nn : 0 ≤ g_hi ^ 2 := sq_nonneg g_hi
-        have hg_4 : g_hi ^ 4 ≤ B ^ 4 / 16 + (5 / 16 : ℝ) * B ^ 6 := by
-          have h4_bd : g_hi ^ 4 ≤ (B ^ 2 / 4 + 2 * B ^ 6) ^ 2 := by
-            have : (g_hi ^ 2) ^ 2 = g_hi ^ 4 := by ring
-            nlinarith only [hg2_le, hg2_nn, this]
-          have hexp : (B ^ 2 / 4 + 2 * B ^ 6) ^ 2 = B ^ 4 / 16 + B ^ 8 + 4 * B ^ 12 := by ring
-          have hB12_le : B ^ 12 ≤ B ^ 6 / 64 := by
-            nlinarith only [hB6_pos, hB_pows.2.2]
-          linarith only [h4_bd, hexp, hB8_le, hB12_le]
-        linarith only [hg2_ge, hg_4, hB6_pos]
-      linarith only [hM_abs.2, hlc_ghi, hpoly]
-    have h_gam_err : |pcGam B - (B / 2 - B ^ 3 / 12)| ≤ B ^ 5 := by
-      have h1 : g_lo < pcGam B := by
-        by_contra hle
-        rcases eq_or_lt_of_le (not_lt.mp hle) with heq | hlt
-        · rw [heq, hlog_cosh] at h_glo_lt; exact absurd h_glo_lt (lt_irrefl _)
-        · have hle' := Real.log_le_log (pc_cosh_pos _) (pc_cosh_strictMono hgam_pos.le (lt_trans hgam_pos hlt).le hlt).le
-          linarith only [hle', hlog_cosh, h_glo_lt]
-      have h2 : pcGam B < g_hi := by
-        by_contra hle
-        rcases eq_or_lt_of_le (not_lt.mp hle) with heq | hlt
-        · rw [← heq, hlog_cosh] at h_ghi_gt; exact absurd h_ghi_gt (lt_irrefl _)
-        · have hg_hi_nn : 0 ≤ g_hi := le_trans hg_lo_nn hg_lo_le_hi
-          have hle' := Real.log_le_log (pc_cosh_pos _) (pc_cosh_strictMono hg_hi_nn (le_trans hg_hi_nn hlt.le) hlt).le
-          linarith only [hle', hlog_cosh, h_ghi_gt]
-      exact abs_le.mpr ⟨by dsimp [g_lo] at h1; linarith only [h1], by dsimp [g_hi] at h2; linarith only [h2]⟩
-    have hgam_abs := abs_le.mp h_gam_err
-    have hgam_lo_pos : B / 3 ≤ pcGam B := by
-      have h3 : B / 3 ≤ g_lo := by dsimp [g_lo]; nlinarith only [hB0, hB12, hB_pows.1, hB_pows.2.1]
-      linarith only [h3, hgam_abs.1]
-    have h_lam_err : |1 / (2 * pcGam B) - (1 / B + B / 6)| ≤ 5 * B ^ 3 := by
-      have hid : 1 / (2 * pcGam B) - (1 / B + B / 6) =
-          (B - (2 * pcGam B) * (1 + B ^ 2 / 6)) / (2 * pcGam B * B) := by
-        field_simp [hgam_pos.ne', hB0.ne']; ring
-      have hnum : |B - (2 * pcGam B) * (1 + B ^ 2 / 6)| ≤ 3 * B ^ 5 := by
-        have h1 : 2 * pcGam B = B - B ^ 3 / 6 + 2 * (pcGam B - (B / 2 - B ^ 3 / 12)) := by ring
-        have h2 : |B - (2 * pcGam B) * (1 + B ^ 2 / 6)| =
-            |B ^ 5 / 36 - 2 * (1 + B ^ 2 / 6) * (pcGam B - (B / 2 - B ^ 3 / 12))| := by
-          rw [h1]; congr 1; ring
-        rw [h2]
-        have htri_b := abs_sub (B ^ 5 / 36) (2 * (1 + B ^ 2 / 6) * (pcGam B - (B / 2 - B ^ 3 / 12)))
-        have h3 : |2 * (1 + B ^ 2 / 6) * (pcGam B - (B / 2 - B ^ 3 / 12))| ≤ 2 * (1 + 1 / 24) * B ^ 5 := by
-          have h2_pos : 0 < 2 * (1 + B ^ 2 / 6) := mul_pos two_pos (by linarith only [sq_nonneg B])
-          rw [abs_mul, abs_of_pos h2_pos]
-          exact mul_le_mul (by linarith only [hB_pows.1]) h_gam_err (abs_nonneg _) (by norm_num)
-        have h4 : |B ^ 5 / 36| = B ^ 5 / 36 := abs_of_nonneg (div_nonneg (pow_nonneg hB0.le 5) (by norm_num))
-        have hB5_nn : 0 ≤ B ^ 5 := pow_nonneg hB0.le 5
-        linarith only [htri_b, h3, h4, hB5_nn]
-      have h2gB_pos : 0 < 2 * pcGam B * B := mul_pos (mul_pos two_pos hgam_pos) hB0
-      rw [hid, abs_div, abs_of_pos h2gB_pos, div_le_iff₀ h2gB_pos]
-      have hden_ge : 2 / 3 * B ^ 2 ≤ 2 * pcGam B * B := by nlinarith only [hgam_lo_pos, hB0]
-      have h5 : 3 * B ^ 5 ≤ 5 * B ^ 3 * (2 / 3 * B ^ 2) := by
-        have : 0 ≤ B ^ 5 := pow_nonneg hB0.le 5
-        linarith only [this, show (5 : ℝ) * B ^ 3 * (2 / 3 * B ^ 2) = 10 / 3 * B ^ 5 by ring]
-      have h6 : 5 * B ^ 3 * (2 / 3 * B ^ 2) ≤ 5 * B ^ 3 * (2 * pcGam B * B) :=
-        mul_le_mul_of_nonneg_left hden_ge (mul_nonneg (by norm_num) (pow_nonneg hB0.le 3))
-      linarith only [hnum, h5, h6]
-    have hUB_eq := (pc2_exact_global_minimax_price.1 hB0).2.2.2.2.1
-    have h_UB_err : |pcUB B - (B / 8 - 5 / 192 * B ^ 3)| ≤ 2 * B ^ 5 := by
-      rw [hUB_eq, show pcM_B B / (2 * pcGam B) = (1 / (2 * pcGam B)) * pcM_B B by ring]
-      set lam := 1 / (2 * pcGam B)
-      set eL := lam - (1 / B + B / 6)
-      set eM := pcM_B B - (B ^ 2 / 8 - 3 / 64 * B ^ 4)
-      have hid : lam * pcM_B B - (B / 8 - 5 / 192 * B ^ 3) =
-          -5 / 640 * 0 + (B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL + (1 / B + B / 6) * eM + eL * eM -
-            5 / 64 * B ^ 5 / 8 * 0 - 3 / 384 * B ^ 5 := by
-        dsimp [eL, eM]; ring
-      rw [hid]
-      have h1 : |(B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL| ≤ (1 / 8 * B ^ 2) * (5 * B ^ 3) := by
-        rw [abs_mul]
-        have h_pos : 0 ≤ B ^ 2 / 8 - 3 / 64 * B ^ 4 := by nlinarith [hB_pows.1]
-        have h_le : B ^ 2 / 8 - 3 / 64 * B ^ 4 ≤ B ^ 2 / 8 := by nlinarith [pow_nonneg hB0.le 4]
-        rw [abs_of_nonneg h_pos]
-        exact mul_le_mul h_le h_lam_err (abs_nonneg _) (by positivity)
-      have h2 : |(1 / B + B / 6) * eM| ≤ (2 / B) * ((1 / 16 : ℝ) * B ^ 6) := by
-        rw [abs_mul, abs_of_pos (by positivity : 0 < 1 / B + B / 6)]
-        have hle2 : 1 / B + B / 6 ≤ 2 / B := by
-          have : B / 6 ≤ 1 / B := by
-            rw [div_le_div_iff₀ (by norm_num) hB0]; nlinarith [hB_pows.1]
-          linarith
-        exact mul_le_mul hle2 h_M_err (abs_nonneg _) (by positivity)
-      have h3 : |eL * eM| ≤ (5 * B ^ 3) * ((1 / 16 : ℝ) * B ^ 6) := by
-        rw [abs_mul]; exact mul_le_mul h_lam_err h_M_err (abs_nonneg _) (mul_nonneg (by norm_num) (pow_nonneg hB0.le 3))
-      have h_simp1 : (1 / 8 * B ^ 2) * (5 * B ^ 3) = 5 / 8 * B ^ 5 := by ring
-      have h_simp2 : (2 / B) * ((1 / 16 : ℝ) * B ^ 6) = 1 / 8 * B ^ 5 := by
-        calc (2 / B) * ((1 / 16 : ℝ) * B ^ 6) = (B / B) * (1 / 8 * B ^ 5) := by ring
-          _ = 1 / 8 * B ^ 5 := by rw [div_self hB0.ne', one_mul]
-      have h_simp3 : (5 * B ^ 3) * ((1 / 16 : ℝ) * B ^ 6) ≤ B ^ 5 := by
-        have h4 : 5 / 16 * B ^ 4 ≤ 1 := by linarith only [hB_pows.2.1]
-        nlinarith only [h4, pow_nonneg hB0.le 5]
-      have h4 : |3 / 384 * B ^ 5| = 3 / 384 * B ^ 5 := abs_of_nonneg (mul_nonneg (by norm_num) (pow_nonneg hB0.le 5))
-      have htri := abs_sub ((B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL + (1 / B + B / 6) * eM + eL * eM) (3 / 384 * B ^ 5)
-      have htri2 := abs_add_le ((B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL + (1 / B + B / 6) * eM) (eL * eM)
-      have htri3 := abs_add_le ((B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL) ((1 / B + B / 6) * eM)
-      linarith only [htri, htri2, htri3, h1, h2, h3, h4, h_simp1, h_simp2, h_simp3, pow_nonneg hB0.le 5]
-    exact ⟨h_M_err, h_gam_err, h_lam_err, h_UB_err⟩
+  have h_M_err := pc3a_M_err_aux hB0 hB12
+  have h_gam_err := pc3a_gam_err_aux hB0 hB12 h_M_err
+  have hB2_le : B ^ 2 ≤ 1 / 4 := by nlinarith only [hB0, hB12]
+  have hB4_le : B ^ 4 ≤ 1 / 16 := (pow_le_pow_left₀ hB0.le hB12 4).trans_eq (by norm_num)
+  have hgam_abs := abs_le.mp h_gam_err
+  have hgam_lo_pos : B / 3 ≤ pcGam B := by
+    have h3 : B / 3 ≤ B / 2 - B ^ 3 / 12 - B ^ 5 := by
+      have hB3_1 : B ^ 3 ≤ B / 4 := by calc B ^ 3 = B * B ^ 2 := by ring
+      _ ≤ B * (1 / 4) := mul_le_mul_of_nonneg_left hB2_le hB0.le
+      _ = B / 4 := by ring
+      have hB5_1 : B ^ 5 ≤ B / 16 := by calc B ^ 5 = B * B ^ 4 := by ring
+      _ ≤ B * (1 / 16) := mul_le_mul_of_nonneg_left hB4_le hB0.le
+      _ = B / 16 := by ring
+      linarith only [hB0, hB3_1, hB5_1]
+    linarith only [h3, hgam_abs.1]
+  have hgam_pos : 0 < pcGam B := lt_of_lt_of_le (div_pos hB0 (by norm_num)) hgam_lo_pos
+  have h_lam_err : |1 / (2 * pcGam B) - (1 / B + B / 6)| ≤ 5 * B ^ 3 := by
+    have hid : 1 / (2 * pcGam B) - (1 / B + B / 6) =
+        (B - (2 * pcGam B) * (1 + B ^ 2 / 6)) / (2 * pcGam B * B) := by
+      field_simp [hgam_pos.ne', hB0.ne']; ring
+    have hnum : |B - (2 * pcGam B) * (1 + B ^ 2 / 6)| ≤ 3 * B ^ 5 := by
+      have h1 : 2 * pcGam B = B - B ^ 3 / 6 + 2 * (pcGam B - (B / 2 - B ^ 3 / 12)) := by ring
+      have h2 : |B - (2 * pcGam B) * (1 + B ^ 2 / 6)| =
+          |B ^ 5 / 36 - 2 * (1 + B ^ 2 / 6) * (pcGam B - (B / 2 - B ^ 3 / 12))| := by
+        rw [h1]; congr 1; ring
+      rw [h2]
+      have htri_b := abs_sub (B ^ 5 / 36) (2 * (1 + B ^ 2 / 6) * (pcGam B - (B / 2 - B ^ 3 / 12)))
+      have h3 : |2 * (1 + B ^ 2 / 6) * (pcGam B - (B / 2 - B ^ 3 / 12))| ≤ 2 * (1 + 1 / 24) * B ^ 5 := by
+        have h2_pos : 0 < 2 * (1 + B ^ 2 / 6) := mul_pos two_pos (by linarith only [sq_nonneg B])
+        rw [abs_mul, abs_of_pos h2_pos]
+        exact mul_le_mul (by linarith only [hB2_le]) h_gam_err (abs_nonneg _) (by norm_num)
+      have h4 : |B ^ 5 / 36| = B ^ 5 / 36 := abs_of_nonneg (div_nonneg (pow_nonneg hB0.le 5) (by norm_num))
+      have hB5_nn : 0 ≤ B ^ 5 := pow_nonneg hB0.le 5
+      linarith only [htri_b, h3, h4, hB5_nn]
+    have h2gB_pos : 0 < 2 * pcGam B * B := mul_pos (mul_pos two_pos hgam_pos) hB0
+    rw [hid, abs_div, abs_of_pos h2gB_pos, div_le_iff₀ h2gB_pos]
+    have hden_ge : 2 / 3 * B ^ 2 ≤ 2 * pcGam B * B := by nlinarith only [hgam_lo_pos, hB0]
+    have h5 : 3 * B ^ 5 ≤ 5 * B ^ 3 * (2 / 3 * B ^ 2) := by
+      have : 0 ≤ B ^ 5 := pow_nonneg hB0.le 5
+      linarith only [this, show (5 : ℝ) * B ^ 3 * (2 / 3 * B ^ 2) = 10 / 3 * B ^ 5 by ring]
+    have h6 : 5 * B ^ 3 * (2 / 3 * B ^ 2) ≤ 5 * B ^ 3 * (2 * pcGam B * B) :=
+      mul_le_mul_of_nonneg_left hden_ge (mul_nonneg (by norm_num) (pow_nonneg hB0.le 3))
+    linarith only [hnum, h5, h6]
+  have hUB_eq := (pc2_exact_global_minimax_price.1 hB0).2.2.2.2.1
+  have h_UB_err : |pcUB B - (B / 8 - 5 / 192 * B ^ 3)| ≤ 2 * B ^ 5 := by
+    rw [hUB_eq, show pcM_B B / (2 * pcGam B) = (1 / (2 * pcGam B)) * pcM_B B by ring]
+    set lam := 1 / (2 * pcGam B)
+    set eL := lam - (1 / B + B / 6)
+    set eM := pcM_B B - (B ^ 2 / 8 - 3 / 64 * B ^ 4)
+    have hid : lam * pcM_B B - (B / 8 - 5 / 192 * B ^ 3) =
+        -5 / 640 * 0 + (B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL + (1 / B + B / 6) * eM + eL * eM -
+          5 / 64 * B ^ 5 / 8 * 0 - 3 / 384 * B ^ 5 := by
+      dsimp [eL, eM]; ring
+    rw [hid]
+    have h1 : |(B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL| ≤ (1 / 8 * B ^ 2) * (5 * B ^ 3) := by
+      rw [abs_mul]
+      have h_pos : 0 ≤ B ^ 2 / 8 - 3 / 64 * B ^ 4 := by nlinarith only [hB2_le]
+      have h_le : B ^ 2 / 8 - 3 / 64 * B ^ 4 ≤ B ^ 2 / 8 := by nlinarith only [pow_nonneg hB0.le 4]
+      rw [abs_of_nonneg h_pos]
+      exact mul_le_mul h_le h_lam_err (abs_nonneg _) (mul_nonneg (by norm_num) (sq_nonneg B))
+    have h2 : |(1 / B + B / 6) * eM| ≤ (2 / B) * ((1 / 16 : ℝ) * B ^ 6) := by
+      have h1B_pos : 0 < 1 / B + B / 6 := add_pos (one_div_pos.mpr hB0) (div_pos hB0 (by norm_num))
+      rw [abs_mul, abs_of_pos h1B_pos]
+      have hle2 : 1 / B + B / 6 ≤ 2 / B := by
+        have : B / 6 ≤ 1 / B := by
+          rw [div_le_div_iff₀ (by norm_num) hB0]; nlinarith only [hB2_le]
+        linarith only [this]
+      exact mul_le_mul hle2 h_M_err (abs_nonneg _) (div_nonneg (by norm_num) hB0.le)
+    have h3 : |eL * eM| ≤ (5 * B ^ 3) * ((1 / 16 : ℝ) * B ^ 6) := by
+      rw [abs_mul]; exact mul_le_mul h_lam_err h_M_err (abs_nonneg _) (mul_nonneg (by norm_num) (pow_nonneg hB0.le 3))
+    have h_simp1 : (1 / 8 * B ^ 2) * (5 * B ^ 3) = 5 / 8 * B ^ 5 := by ring
+    have h_simp2 : (2 / B) * ((1 / 16 : ℝ) * B ^ 6) = 1 / 8 * B ^ 5 := by
+      calc (2 / B) * ((1 / 16 : ℝ) * B ^ 6) = (B / B) * (1 / 8 * B ^ 5) := by ring
+        _ = 1 / 8 * B ^ 5 := by rw [div_self hB0.ne', one_mul]
+    have h_simp3 : (5 * B ^ 3) * ((1 / 16 : ℝ) * B ^ 6) ≤ B ^ 5 := by
+      have h4 : 5 / 16 * B ^ 4 ≤ 1 := by linarith only [hB4_le]
+      nlinarith only [h4, pow_nonneg hB0.le 5]
+    have h4 : |3 / 384 * B ^ 5| = 3 / 384 * B ^ 5 := abs_of_nonneg (mul_nonneg (by norm_num) (pow_nonneg hB0.le 5))
+    have htri := abs_sub ((B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL + (1 / B + B / 6) * eM + eL * eM) (3 / 384 * B ^ 5)
+    have htri2 := abs_add_le ((B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL + (1 / B + B / 6) * eM) (eL * eM)
+    have htri3 := abs_add_le ((B ^ 2 / 8 - 3 / 64 * B ^ 4) * eL) ((1 / B + B / 6) * eM)
+    linarith only [htri, htri2, htri3, h1, h2, h3, h4, h_simp1, h_simp2, h_simp3, pow_nonneg hB0.le 5]
+  exact ⟨h_M_err, h_gam_err, h_lam_err, h_UB_err⟩
 
 /-- **PC3a**: Small-diameter asymptotic expansions (`0 < B ≤ 1/2` nonasymptotic errors and `B → 0+` limits)
 for `M_B`, `γ_B`, `λ_B = 1 / (2 γ_B)`, and `U_B = M_B / (2 γ_B)`. -/
@@ -22990,8 +23011,8 @@ theorem pc3a_small_diameter_expansion :
   have hIoo_mem : Set.Ioo (0 : ℝ) (1 / 2) ∈ nhdsWithin 0 (Set.Ioi 0) :=
     Filter.inter_mem self_mem_nhdsWithin (nhdsWithin_le_nhds (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)))
   have hB2_lim : Filter.Tendsto (fun B : ℝ => B ^ 2) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
-    have h1 := ((continuous_id.pow 2).tendsto (0 : ℝ)).mono_left nhdsWithin_le_nhds
-    simpa using h1
+    simpa only [zero_pow (by norm_num : 2 ≠ 0)] using
+      ((continuous_pow 2).tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
   refine ⟨h_nonasymp, ?_, ?_, ?_, ?_⟩
   · have h_ev : ∀ᶠ B in nhdsWithin (0 : ℝ) (Set.Ioi 0),
         -3 / 64 - (1 / 16 : ℝ) * B ^ 2 ≤ (pcM_B B - B ^ 2 / 8) / B ^ 4 ∧
@@ -23301,9 +23322,10 @@ private lemma pc4_Rc_props :
     pc4Rc * (1 + pc4Rc) = 1 / 4 ∧
     (∀ {r : ℝ}, 0 ≤ r → (r ≤ pc4Rc ↔ r * (1 + r) ≤ 1 / 4) ∧ (r < pc4Rc ↔ r * (1 + r) < 1 / 4)) := by
   have hsqrt2_gt : 1 < Real.sqrt 2 := by
-    rw [show (1 : ℝ) = Real.sqrt 1 by norm_num]; exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    rw [← Real.sqrt_one]; exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have hsqrt2_lt2 : Real.sqrt 2 < 2 := by
-    rw [show (2 : ℝ) = Real.sqrt 4 by norm_num]; exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    rw [show (2 : ℝ) = Real.sqrt 4 by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have hrc_pos : 0 < pc4Rc := by unfold pc4Rc; linarith only [hsqrt2_gt]
   have hrc_lt13 : pc4Rc < 1 / 3 := by
     unfold pc4Rc
@@ -23518,7 +23540,7 @@ private lemma pc4_sup_star_eq {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
                     (Real.sqrt (1 - 2 * r + r ^ 2) + Real.sqrt (x + r ^ 2)) :=
                   (mul_div_cancel_right₀ _ hs1_pos.ne').symm
               _ = (Real.sqrt (1 - 2 * r + r ^ 2) ^ 2 - Real.sqrt (x + r ^ 2) ^ 2) /
-                    (Real.sqrt (1 - 2 * r + r ^ 2) + Real.sqrt (x + r ^ 2)) := by rw [← sq_sub_sq]
+                    (Real.sqrt (1 - 2 * r + r ^ 2) + Real.sqrt (x + r ^ 2)) := by rw [mul_comm, ← sq_sub_sq]
               _ = (1 - 2 * r - x) / (Real.sqrt (1 - 2 * r + r ^ 2) + Real.sqrt (x + r ^ 2)) := by
                   rw [ha, hb]; ring
           have h_sum_le : Real.sqrt (1 - 2 * r + r ^ 2) + Real.sqrt (x + r ^ 2) ≤ 2 * (1 - r) := by
@@ -23562,7 +23584,7 @@ private lemma pc4_minimax_single {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     dsimp [l_star]; unfold pc4BestSlope
     split_ifs with h1 h2
     · norm_num
-    · have hprod_ge : 1 / 4 < r * (1 + r) := not_le.mp ((hrc_rel hr0).1.mp.mt h1)
+    · have hprod_ge : 1 / 4 < r * (1 + r) := not_le.mp ((hrc_rel hr0).1.mpr.mt h1)
       have hs_ge : 1 / 2 < Real.sqrt (r * (1 + r)) := by
         rw [← Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 1 / 2)]
         exact Real.sqrt_lt_sqrt (by norm_num) (by linarith only [hprod_ge])
@@ -23593,7 +23615,7 @@ private lemma pc4_minimax_single {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
     have h1 := le_csSup h_ub_sup ⟨x_hi, hhi, rfl⟩
     have h2 := csInf_le h_lb_inf ⟨x_lo, hlo, rfl⟩
     linarith
-  unfold pc4RegimeR pc4BestSlope at *
+  unfold pc4RegimeR pc4BestSlope
   split_ifs with h1 h2
   · -- Regime 1 (`r ≤ pc4Rc`): `l_star = 1/2`, `R = 1/8 + r^2/2`
     have hx0_mem : 1 / 4 - r ^ 2 ∈ Set.Icc (0 : ℝ) 1 :=
@@ -23985,7 +24007,8 @@ private lemma pc4_LB_div_local_lo {B : ℝ} (hB0 : 0 < B) (hB14 : B < 1 / 4) :
   have hx_hi : x ≤ B / 2 := by
     have hB2_nn : 0 ≤ B / 2 := by linarith only [hB0]
     have h1 : B / 2 ≤ 1 / 8 := by linarith only [hB14]
-    have h_pow5 : (B / 2) ^ 5 ≤ (B / 2) ^ 3 := by nlinarith only [hB2_nn, h1]
+    have hsq : (B / 2) ^ 2 ≤ 1 := by nlinarith only [hB2_nn, h1]
+    have h_pow5 : (B / 2) ^ 5 ≤ (B / 2) ^ 3 := by nlinarith only [pow_nonneg hB2_nn 3, hsq]
     nlinarith only [hx_bd.2, h1, h_pow5, pow_nonneg hB2_nn 3]
   have hx_le18 : x ≤ 1 / 8 := by linarith only [hx_hi, hB14]
   have hx_lt1 : x < 1 := by linarith only [hx_le18]
@@ -24011,29 +24034,56 @@ private lemma pc4_LB_div_local_lo {B : ℝ} (hB0 : 0 < B) (hB14 : B < 1 / 4) :
   -- Split `s_plus` at `x0 = 1/2 - r_pk * x` and `x1 = 1/2 + (1 - r_pk) * x / 2`
   set xp0 := (1 : ℝ) / 2 - r_pk * x
   set xp1 := (1 : ℝ) / 2 + (1 - r_pk) * x / 2
+  have hx_mk : x * m_pk ≤ 1 / 64 := by
+    have hm_le : m_pk ≤ 1 / 8 := le_trans hm_pk_lt_x.le hx_le18
+    nlinarith only [hx_pos, hx_le18, hm_pk_pos, hm_le]
   have hxp0_gt_L : pcL p_pk B ≤ xp0 := by
     have h1 : 2 * r_pk * (1 + x * m_pk) ≤ 1 + r_pk := by
-      dsimp [m_pk]; nlinarith only [hr_gt13, hr_lt12, hx_pos, hx_le18]
+      have h2r_nn : 0 ≤ 2 * r_pk := by linarith only [hr_gt13]
+      have ha : 2 * r_pk * (1 + x * m_pk) ≤ 2 * r_pk * (1 + 1 / 64) :=
+        mul_le_mul_of_nonneg_left (by linarith only [hx_mk]) h2r_nn
+      linarith only [ha, hr_gt13, hr_lt12]
     have h1xm_pos : 0 < 1 + x * m_pk := by nlinarith only [hx_pos, hm_pk_pos]
     have h2 : 1 - 2 * xp0 ≤ 1 - 2 * pcL p_pk B := by
       rw [hvp_eq, show 1 - 2 * xp0 = 2 * r_pk * x by dsimp [xp0]; ring, le_div_iff₀ h1xm_pos]
-      dsimp [m_pk] at h1 ⊢; nlinarith only [h1, hx_pos]
+      calc 2 * r_pk * x * (1 + x * m_pk) = (2 * r_pk * (1 + x * m_pk)) * x := by ring
+        _ ≤ (1 + r_pk) * x := mul_le_mul_of_nonneg_right h1 hx_pos.le
+        _ = (x + m_pk) := by dsimp [m_pk]; ring
     linarith only [h2]
   have hxp1_le_U : xp1 ≤ pcU p_pk B := by
-    have h1mxm_pos : 0 < 1 - x * m_pk := by nlinarith only [hx_pos, hx_le18, hm_pk_pos, hm_pk_lt_x]
+    have h1mxm_pos : 0 < 1 - x * m_pk := by linarith only [hx_mk]
     have h1 : 2 * xp1 - 1 ≤ 2 * pcU p_pk B - 1 := by
       rw [hvm_eq, show 2 * xp1 - 1 = (1 - r_pk) * x by dsimp [xp1]; ring, le_div_iff₀ h1mxm_pos]
-      dsimp [m_pk]; nlinarith only [hx_pos, hr_gt13, hr_lt12, hm_pk_pos]
+      have h1mr_nn : 0 ≤ 1 - r_pk := by linarith only [hr_lt12]
+      have h1xm_le : 1 - x * m_pk ≤ 1 := by linarith only [mul_nonneg hx_pos.le hm_pk_pos.le]
+      have h_mul1 : (1 - r_pk) * (1 - x * m_pk) ≤ (1 - r_pk) * 1 :=
+        mul_le_mul_of_nonneg_left h1xm_le h1mr_nn
+      have h_diff : (1 - r_pk) * x * (1 - x * m_pk) ≤ (x - m_pk) := by
+        have hid : x - m_pk = (1 - r_pk) * x := by dsimp [m_pk]; ring
+        rw [hid]
+        calc (1 - r_pk) * x * (1 - x * m_pk) = ((1 - r_pk) * (1 - x * m_pk)) * x := by ring
+          _ ≤ ((1 - r_pk) * 1) * x := mul_le_mul_of_nonneg_right h_mul1 hx_pos.le
+          _ = (1 - r_pk) * x := by ring
+      exact h_diff
     linarith only [h1]
   obtain ⟨s_p, hwp0, hwp1, hxp0_eq, hxp1_eq⟩ := pcSplit_two_point_exists hp_pk_mem.1 hp_pk_mem.2 hB0.le
-    hxp0_gt_L (by dsimp [xp0, p_pk, m_pk]; linarith only [hr_gt13, hr_lt12, hx_pos])
-    (by dsimp [xp1, p_pk, m_pk]; linarith only [hr_lt12, hx_pos])
-    hxp1_le_U (by dsimp [xp0, xp1]; linarith only [hr_gt13, hr_lt12, hx_pos])
+    hxp0_gt_L (by dsimp [xp0, p_pk]; linarith only [hm_pk_pos])
+    (by dsimp [xp1, p_pk]; linarith only [hx_pos, hm_pk_pos, show (1 - r_pk) * x = x - m_pk by dsimp [m_pk]; ring])
+    hxp1_le_U (by dsimp [xp0, xp1]; linarith only [hx_pos, hm_pk_pos, show (1 - r_pk) * x = x - m_pk by dsimp [m_pk]; ring])
   have h1pr_ne : 1 + r_pk ≠ 0 := by linarith only [hr_gt13]
+  have hx2_ne : (x / 2) ≠ 0 := (div_pos hx_pos two_pos).ne'
   have hwp0_val : s_p.w 0 = 1 / (1 + r_pk) := by
-    rw [hwp0]; dsimp [xp0, xp1, p_pk, m_pk]; field_simp [hx_pos.ne', h1pr_ne]; ring
+    rw [hwp0]; dsimp [xp0, xp1, p_pk, m_pk]
+    calc (1 / 2 + (1 - r_pk) * x / 2 - (1 - r_pk * x) / 2) /
+            (1 / 2 + (1 - r_pk) * x / 2 - (1 / 2 - r_pk * x))
+        = (1 * (x / 2)) / ((1 + r_pk) * (x / 2)) := by ring
+      _ = 1 / (1 + r_pk) := mul_div_mul_right 1 (1 + r_pk) hx2_ne
   have hwp1_val : s_p.w 1 = r_pk / (1 + r_pk) := by
-    rw [hwp1]; dsimp [xp0, xp1, p_pk, m_pk]; field_simp [hx_pos.ne', h1pr_ne]; ring
+    rw [hwp1]; dsimp [xp0, xp1, p_pk, m_pk]
+    calc ((1 - r_pk * x) / 2 - (1 / 2 - r_pk * x)) /
+            (1 / 2 + (1 - r_pk) * x / 2 - (1 / 2 - r_pk * x))
+        = (r_pk * (x / 2)) / ((1 + r_pk) * (x / 2)) := by ring
+      _ = r_pk / (1 + r_pk) := mul_div_mul_right r_pk (1 + r_pk) hx2_ne
   have hd_p : pcDelta p_pk s_p = r_pk ^ 2 * x := by
     unfold pcDelta
     rw [min_eq_left (by dsimp [p_pk, m_pk]; linarith), Fin.sum_univ_two, hwp0_val, hwp1_val, hxp0_eq, hxp1_eq,
@@ -24061,50 +24111,57 @@ private lemma pc4_LB_div_local_lo {B : ℝ} (hB0 : 0 < B) (hB14 : B < 1 / 4) :
           r_pk / (1 + r_pk) * (Real.log 2 - phiCap ((1 - r_pk) * x)) =
           Real.log 2 - (1 / (1 + r_pk) * phiCap (2 * r_pk * x) + r_pk / (1 + r_pk) * phiCap ((1 - r_pk) * x)) by
         have := congr_arg (· * Real.log 2) hsum_w; linarith]
-    have h_p1 := pc_phiCap_poly_enclosure (by positivity : 0 ≤ 2 * r_pk * x) (by nlinarith [hx_le18])
-    have h_p2 := pc_phiCap_poly_enclosure (by positivity : 0 ≤ (1 - r_pk) * x) (by nlinarith [hx_le18])
-    have h_pm := pc_phiCap_poly_enclosure (by positivity : 0 ≤ r_pk * x) (by nlinarith [hx_le18])
+    have h2r_nn : 0 ≤ 2 * r_pk * x := mul_nonneg (by linarith only [hr_gt13]) hx_pos.le
+    have h1r_nn : 0 ≤ (1 - r_pk) * x := mul_nonneg (by linarith only [hr_lt12]) hx_pos.le
+    have hr_nn : 0 ≤ r_pk * x := hm_pk_pos.le
+    have h1 : 2 * r_pk ≤ 1 := by linarith only [hr_lt12]
+    have h2 : 1 - r_pk ≤ 1 := by linarith only [hr_gt13]
+    have h2rx_le : 2 * r_pk * x ≤ x := (mul_le_mul_of_nonneg_right h1 hx_pos.le).trans_eq (one_mul x)
+    have h1rx_le : (1 - r_pk) * x ≤ x := (mul_le_mul_of_nonneg_right h2 hx_pos.le).trans_eq (one_mul x)
+    have hrx_le : r_pk * x ≤ x := hm_pk_lt_x.le
+    have h_p1 := pc_phiCap_poly_enclosure h2r_nn (le_trans h2rx_le (by linarith only [hx_le18]))
+    have h_p2 := pc_phiCap_poly_enclosure h1r_nn (le_trans h1rx_le (by linarith only [hx_le18]))
+    have h_pm := pc_phiCap_poly_enclosure hr_nn (le_trans hrx_le (by linarith only [hx_le18]))
     have hquad : 1 / (1 + r_pk) * ((2 * r_pk * x) ^ 2 / 2) +
         r_pk / (1 + r_pk) * (((1 - r_pk) * x) ^ 2 / 2) - (r_pk * x) ^ 2 / 2 = r_pk * x ^ 2 / 2 := by
-      field_simp [(by linarith : 1 + r_pk ≠ 0)]; ring
+      field_simp [h1pr_ne]; ring
+    have hw1_nn : 0 ≤ 1 / (1 + r_pk) := div_nonneg zero_le_one (by linarith only [hr_gt13])
+    have hw2_nn : 0 ≤ r_pk / (1 + r_pk) := div_nonneg (by linarith only [hr_gt13]) (by linarith only [hr_gt13])
     have h_err4 : 1 / (1 + r_pk) * ((2 * r_pk * x) ^ 4 / 12 + (2 * r_pk * x) ^ 6) +
         r_pk / (1 + r_pk) * (((1 - r_pk) * x) ^ 4 / 12 + ((1 - r_pk) * x) ^ 6) +
         ((r_pk * x) ^ 4 / 12 + (r_pk * x) ^ 6) ≤ x ^ 4 := by
-      have hx6 : x ^ 6 ≤ x ^ 4 := by nlinarith [pow_nonneg hx_pos.le 4, hx_le18]
-      have h1 : 2 * r_pk ≤ 1 := by linarith
-      have h2 : 1 - r_pk ≤ 1 := by linarith
-      have h3 : (2 * r_pk * x) ^ 4 ≤ x ^ 4 := by nlinarith [pow_nonneg hx_pos.le 4, h1]
-      have h4 : ((1 - r_pk) * x) ^ 4 ≤ x ^ 4 := by nlinarith [pow_nonneg hx_pos.le 4, h2]
-      have h5 : (r_pk * x) ^ 4 ≤ x ^ 4 := by nlinarith [pow_nonneg hx_pos.le 4]
-      have h6 : (2 * r_pk * x) ^ 6 ≤ x ^ 4 := by
-        have := pow_le_pow_left₀ (by positivity) (by nlinarith : 2 * r_pk * x ≤ x) 6; linarith
-      have h7 : ((1 - r_pk) * x) ^ 6 ≤ x ^ 4 := by
-        have := pow_le_pow_left₀ (by positivity) (by nlinarith : (1 - r_pk) * x ≤ x) 6; linarith
-      have h8 : (r_pk * x) ^ 6 ≤ x ^ 4 := by
-        have := pow_le_pow_left₀ (by positivity) (by nlinarith : r_pk * x ≤ x) 6; linarith
-      have hw_le : 1 / (1 + r_pk) ≤ 1 ∧ r_pk / (1 + r_pk) ≤ 1 :=
-        ⟨(div_le_one (by linarith)).mpr (by linarith), (div_le_one (by linarith)).mpr (by linarith)⟩
-      nlinarith [hw_le.1, hw_le.2, pow_nonneg hx_pos.le 4]
+      have h3 : (2 * r_pk * x) ^ 4 ≤ x ^ 4 := pow_le_pow_left₀ h2r_nn h2rx_le 4
+      have h4 : ((1 - r_pk) * x) ^ 4 ≤ x ^ 4 := pow_le_pow_left₀ h1r_nn h1rx_le 4
+      have h5 : (r_pk * x) ^ 4 ≤ x ^ 4 := pow_le_pow_left₀ hr_nn hrx_le 4
+      have hw1_le : 1 / (1 + r_pk) ≤ 1 := (div_le_one (by linarith only [hr_gt13])).mpr (by linarith only [hr_gt13])
+      have hw2_le : r_pk / (1 + r_pk) ≤ 1 := (div_le_one (by linarith only [hr_gt13])).mpr (by norm_num)
+      have hx4_nn : 0 ≤ x ^ 4 := pow_nonneg hx_pos.le 4
+      have hx2_le64 : x ^ 2 ≤ 1 / 64 := by nlinarith only [hx_pos, hx_le18]
+      have hx6_64 : x ^ 6 ≤ x ^ 4 / 64 := by calc x ^ 6 = x ^ 4 * x ^ 2 := by ring
+        _ ≤ x ^ 4 * (1 / 64) := mul_le_mul_of_nonneg_left hx2_le64 hx4_nn
+        _ = x ^ 4 / 64 := by ring
+      have h6' : (2 * r_pk * x) ^ 6 ≤ x ^ 4 / 64 := le_trans (pow_le_pow_left₀ h2r_nn h2rx_le 6) hx6_64
+      have h7' : ((1 - r_pk) * x) ^ 6 ≤ x ^ 4 / 64 := le_trans (pow_le_pow_left₀ h1r_nn h1rx_le 6) hx6_64
+      have h8' : (r_pk * x) ^ 6 ≤ x ^ 4 / 64 := le_trans (pow_le_pow_left₀ hr_nn hrx_le 6) hx6_64
+      have ht1' : 1 / (1 + r_pk) * ((2 * r_pk * x) ^ 4 / 12 + (2 * r_pk * x) ^ 6) ≤
+          1 * (x ^ 4 / 12 + x ^ 4 / 64) := mul_le_mul hw1_le (by linarith only [h3, h6']) (add_nonneg (div_nonneg (pow_nonneg h2r_nn 4) (by norm_num)) (pow_nonneg h2r_nn 6)) zero_le_one
+      have ht2' : r_pk / (1 + r_pk) * (((1 - r_pk) * x) ^ 4 / 12 + ((1 - r_pk) * x) ^ 6) ≤
+          1 * (x ^ 4 / 12 + x ^ 4 / 64) := mul_le_mul hw2_le (by linarith only [h4, h7']) (add_nonneg (div_nonneg (pow_nonneg h1r_nn 4) (by norm_num)) (pow_nonneg h1r_nn 6)) zero_le_one
+      linarith only [ht1', ht2', h5, h8', hx4_nn]
     rw [hI_eq]
     refine abs_le.mpr ⟨?_, ?_⟩
-    · have h_lo_q : 1 / (1 + r_pk) * ((2 * r_pk * x) ^ 2 / 2) +
-          r_pk / (1 + r_pk) * (((1 - r_pk) * x) ^ 2 / 2) -
-          ((r_pk * x) ^ 2 / 2 + (r_pk * x) ^ 4 / 12 + (r_pk * x) ^ 6) ≤
-          1 / (1 + r_pk) * phiCap (2 * r_pk * x) + r_pk / (1 + r_pk) * phiCap ((1 - r_pk) * x) -
-          phiCap (r_pk * x) := by
-        have ha := mul_le_mul_of_nonneg_left h_p1.1 (by positivity : 0 ≤ 1 / (1 + r_pk))
-        have hb := mul_le_mul_of_nonneg_left h_p2.1 (by positivity : 0 ≤ r_pk / (1 + r_pk))
-        linarith [h_pm.2]
-      nlinarith [hquad, h_err4]
-    · have h_hi_q : 1 / (1 + r_pk) * phiCap (2 * r_pk * x) +
-          r_pk / (1 + r_pk) * phiCap ((1 - r_pk) * x) - phiCap (r_pk * x) ≤
-          1 / (1 + r_pk) * ((2 * r_pk * x) ^ 2 / 2 + (2 * r_pk * x) ^ 4 / 12 + (2 * r_pk * x) ^ 6) +
-          r_pk / (1 + r_pk) * (((1 - r_pk) * x) ^ 2 / 2 + ((1 - r_pk) * x) ^ 4 / 12 + ((1 - r_pk) * x) ^ 6) -
-          ((r_pk * x) ^ 2 / 2 + (r_pk * x) ^ 4 / 12) := by
-        have ha := mul_le_mul_of_nonneg_left h_p1.2 (by positivity : 0 ≤ 1 / (1 + r_pk))
-        have hb := mul_le_mul_of_nonneg_left h_p2.2 (by positivity : 0 ≤ r_pk / (1 + r_pk))
-        linarith [h_pm.1]
-      nlinarith [hquad, h_err4]
+    · have ha := mul_le_mul_of_nonneg_left h_p1.1 hw1_nn
+      have hb := mul_le_mul_of_nonneg_left h_p2.1 hw2_nn
+      have ht_nn1 : 0 ≤ 1 / (1 + r_pk) * ((2 * r_pk * x) ^ 4 / 12 + (2 * r_pk * x) ^ 6) :=
+        mul_nonneg hw1_nn (add_nonneg (div_nonneg (pow_nonneg h2r_nn 4) (by norm_num)) (pow_nonneg h2r_nn 6))
+      have ht_nn2 : 0 ≤ r_pk / (1 + r_pk) * (((1 - r_pk) * x) ^ 4 / 12 + ((1 - r_pk) * x) ^ 6) :=
+        mul_nonneg hw2_nn (add_nonneg (div_nonneg (pow_nonneg h1r_nn 4) (by norm_num)) (pow_nonneg h1r_nn 6))
+      linarith only [ha, hb, h_pm.2, hquad, h_err4, ht_nn1, ht_nn2]
+    · have ha := mul_le_mul_of_nonneg_left h_p1.2 hw1_nn
+      have hb := mul_le_mul_of_nonneg_left h_p2.2 hw2_nn
+      have hpm4_nn : 0 ≤ (r_pk * x) ^ 4 / 12 := div_nonneg (pow_nonneg hr_nn 4) (by norm_num)
+      have hpm6_nn : 0 ≤ (r_pk * x) ^ 6 := pow_nonneg hr_nn 6
+      linarith only [ha, hb, h_pm.1, hquad, h_err4, hpm4_nn, hpm6_nn]
   -- Split `s_minus` at `pcL p_pk B` and `1/2`: zero gain, `I ≈ r_pk * x^2 / 2`
   have hL_lt_p : pcL p_pk B ≤ p_pk := (pcL_pcU_bounds hp_pk_mem.1 hp_pk_mem.2 hB0.le).2.1
   have hp_lt_12 : p_pk < 1 / 2 := by dsimp [p_pk]; linarith
@@ -24287,6 +24344,168 @@ private lemma pc4_LB_div_local_lo {B : ℝ} (hB0 : 0 < B) (hB14 : B < 1 / 4) :
     rw [le_div_iff₀ hB0]; linarith [show (r_pk ^ 2 / 2 - 10 * B ^ 2) * B = r_pk ^ 2 / 2 * B - 10 * B ^ 3 by ring]
   exact hLB_lo
 
+private lemma pc4_split_eval_aux {B x p' r' : ℝ}
+    (hB0 : 0 < B) (hB14 : B < 1 / 4) (hx_pos : 0 < x) (hx_hi : x ≤ B / 2)
+    (hx_le18 : x ≤ 1 / 8) (hx_lt1 : x < 1) (hx_eq : x = Real.tanh (B / 2))
+    (hp' : p' ∈ Set.Icc (0 : ℝ) (1 / 2)) (hmx : 1 - 2 * p' < x)
+    (hr'_eq : r' = (1 - x ^ 2) * (1 - 2 * p') / x)
+    {k : ℕ} (s : PCSplit p' B k) :
+    let z : Fin k → ℝ := fun i => 2 * (1 - x ^ 2) * (s.x i - p') / x
+    let Xn := ∑ i, s.w i * z i ^ 2
+    let Tn := ∑ i, s.w i * max 0 (z i - r')
+    (∀ i, z i ∈ Set.Icc (-1 : ℝ) 1) ∧ ∑ i, s.w i * z i = 0 ∧
+    pcDelta p' s = (x / (1 - x ^ 2)) * Tn ∧
+    |pcInfo p' s - x ^ 2 / (2 * (1 - x ^ 2) ^ 2) * Xn| ≤ 2 * B ^ 4 := by
+  intro z Xn Tn
+  set m := 1 - 2 * p'
+  have hm0 : 0 ≤ m := by dsimp [m]; linarith only [hp'.2]
+  have hbin_eq : ∀ y : ℝ, binEnt y = Real.log 2 - phiCap (1 - 2 * y) := by
+    intro y; unfold phiCap; rw [show (1 + (1 - 2 * y)) / 2 = 1 - y by ring, binEnt_symm]; ring
+  have h1x2 : 0 < 1 - x ^ 2 := by nlinarith only [hx_pos, hx_le18]
+  have htu' := pcL_pcU_tanh hm0 (lt_trans hmx hx_lt1) hB0.le
+  have hL_eq : 1 - 2 * pcL p' B = (x + m) / (1 + x * m) := by
+    set vm := (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))
+    have htm : Real.tanh vm = m := pc_tanh_half_log_div (by linarith only [hm0]) (lt_trans hmx hx_lt1)
+    have h1 := htu'.1; rw [show (1 - m) / 2 = p' by dsimp [m]; ring] at h1
+    rw [h1, ← hx_eq, pc_tanh_add, htm]
+  have hU_eq : 2 * pcU p' B - 1 = (x - m) / (1 - x * m) := by
+    set vm := (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))
+    have htm : Real.tanh vm = m := pc_tanh_half_log_div (by linarith only [hm0]) (lt_trans hmx hx_lt1)
+    have h2 := htu'.2; rw [show (1 - m) / 2 = p' by dsimp [m]; ring] at h2
+    rw [h2, ← hx_eq, pc_tanh_sub, htm]
+  have h1xm_pos : 0 < 1 + x * m := add_pos_of_pos_of_nonneg one_pos (mul_nonneg hx_pos.le hm0)
+  have h1mxm_pos : 0 < 1 - x * m := by nlinarith only [hx_pos, hx_le18, hm0, hmx]
+  have hz_mem : ∀ i, z i ∈ Set.Icc (-1 : ℝ) 1 := by
+    intro i
+    have hlo := s.hx_lo i; have hhi := s.hx_hi i
+    have h_diff_lo : -x ≤ 2 * (s.x i - p') := by
+      have h1 : 1 - 2 * s.x i ≤ 1 - 2 * pcL p' B := by linarith only [hlo]
+      rw [hL_eq] at h1
+      have h2 : (x + m) / (1 + x * m) - m = x * (1 - m ^ 2) / (1 + x * m) := by
+        field_simp [h1xm_pos.ne']; ring
+      have h3 : x * (1 - m ^ 2) / (1 + x * m) ≤ x := by
+        rw [div_le_iff₀ h1xm_pos]; nlinarith only [sq_nonneg m, hm0, hx_pos]
+      have h4 : 2 * (s.x i - p') = m - (1 - 2 * s.x i) := by dsimp [m]; ring
+      linarith only [h1, h2, h3, h4]
+    have h_diff_hi : 2 * (s.x i - p') ≤ x / (1 - x ^ 2) := by
+      have h1 : 2 * s.x i - 1 ≤ 2 * pcU p' B - 1 := by linarith only [hhi]
+      rw [hU_eq] at h1
+      have h2 : (x - m) / (1 - x * m) + m = x * (1 - m ^ 2) / (1 - x * m) := by
+        field_simp [h1mxm_pos.ne']; ring
+      have h3 : x * (1 - m ^ 2) / (1 - x * m) ≤ x / (1 - x ^ 2) := by
+        rw [div_le_div_iff₀ h1mxm_pos h1x2]
+        have ha : 1 - m ^ 2 ≤ 1 := by linarith only [sq_nonneg m]
+        have hb : 1 - x ^ 2 ≤ 1 - x * m := by nlinarith only [hx_pos, hmx]
+        calc x * (1 - m ^ 2) * (1 - x ^ 2) = x * ((1 - m ^ 2) * (1 - x ^ 2)) := by ring
+          _ ≤ x * (1 * (1 - x * m)) := mul_le_mul_of_nonneg_left (mul_le_mul ha hb h1x2.le zero_le_one) hx_pos.le
+          _ = x * (1 - x * m) := by ring
+      have h4 : 2 * (s.x i - p') = (2 * s.x i - 1) + m := by dsimp [m]; ring
+      linarith only [h1, h2, h3, h4]
+    dsimp [z]; constructor
+    · rw [le_div_iff₀ hx_pos]
+      have h1x2_le : 1 - x ^ 2 ≤ 1 := by linarith only [sq_nonneg x]
+      have h_mul_lo : -x ≤ (1 - x ^ 2) * (2 * (s.x i - p')) := by
+        rcases le_total 0 (2 * (s.x i - p')) with hnn | hnp
+        · exact le_trans (by linarith only [hx_pos]) (mul_nonneg h1x2.le hnn)
+        · have h_prod := mul_le_mul_of_nonneg_right h1x2_le (neg_nonneg.mpr hnp)
+          linarith only [h_prod, h_diff_lo]
+      linarith only [h_mul_lo]
+    · rw [div_le_iff₀ hx_pos]
+      have h1 : (1 - x ^ 2) * (2 * (s.x i - p')) ≤ (1 - x ^ 2) * (x / (1 - x ^ 2)) :=
+        mul_le_mul_of_nonneg_left h_diff_hi h1x2.le
+      have h2 : (1 - x ^ 2) * (x / (1 - x ^ 2)) = x := by field_simp [h1x2.ne']
+      linarith only [h1, h2]
+  have hz_mean : ∑ i, s.w i * z i = 0 := by
+    have hid : ∀ i, s.w i * z i = 2 * (1 - x ^ 2) / x * (s.w i * s.x i - p' * s.w i) := fun i => by
+      dsimp [z]; ring
+    simp_rw [hid, ← Finset.mul_sum, umt_sum_sub_distrib, ← Finset.mul_sum, s.hw_sum, s.hx_mean]; ring
+  have hDelta_eq : pcDelta p' s = (x / (1 - x ^ 2)) * Tn := by
+    unfold pcDelta
+    rw [min_eq_left (by linarith only [hp'.2] : p' ≤ 1 - p')]
+    have h_pt : ∀ i, s.w i * min (s.x i) (1 - s.x i) =
+        s.w i * s.x i - (x / (1 - x ^ 2)) * (s.w i * max 0 (z i - r')) := by
+      intro i
+      have hid_zr : x / (1 - x ^ 2) * (z i - r') = 2 * s.x i - 1 := by
+        dsimp [z]; rw [hr'_eq]; field_simp [hx_pos.ne', h1x2.ne']; dsimp [m]; ring
+      rcases le_or_gt (s.x i) (1 / 2) with hle | hgt
+      · rw [min_eq_left (by linarith only [hle])]
+        have hzr : z i - r' ≤ 0 := by
+          have : x / (1 - x ^ 2) * (z i - r') ≤ 0 := by rw [hid_zr]; linarith only [hle]
+          exact nonpos_of_mul_nonneg_right this (div_pos hx_pos h1x2)
+        rw [max_eq_left hzr]; ring
+      · rw [min_eq_right (by linarith only [hgt])]
+        have hzr : 0 ≤ z i - r' := by
+          have : 0 ≤ x / (1 - x ^ 2) * (z i - r') := by rw [hid_zr]; linarith only [hgt]
+          exact nonneg_of_mul_nonneg_right this (div_pos hx_pos h1x2)
+        rw [max_eq_right hzr, mul_comm (s.w i) (z i - r'), ← mul_assoc, mul_comm _ (s.w i), mul_assoc, hid_zr]
+        ring
+    simp_rw [h_pt, umt_sum_sub_distrib, ← Finset.mul_sum, s.hx_mean]; dsimp [Tn]; ring
+  have hI_bd : |pcInfo p' s - x ^ 2 / (2 * (1 - x ^ 2) ^ 2) * Xn| ≤ 2 * B ^ 4 := by
+    have hI_eq : pcInfo p' s = ∑ i, s.w i * phiCap (1 - 2 * s.x i) - phiCap m := by
+      unfold pcInfo
+      have hid : ∀ i, s.w i * binEnt (s.x i) = s.w i * Real.log 2 - s.w i * phiCap (1 - 2 * s.x i) :=
+        fun i => by rw [hbin_eq]; ring
+      simp_rw [hid, umt_sum_sub_distrib, ← Finset.sum_mul, s.hw_sum, one_mul, hbin_eq]; dsimp [m]; ring
+    have h_abs_sx : ∀ i, |1 - 2 * s.x i| ≤ 2 * x := by
+      intro i
+      have hlo := s.hx_lo i; have hhi := s.hx_hi i
+      have h1 : 1 - 2 * s.x i ≤ 1 - 2 * pcL p' B := by linarith only [hlo]
+      have h2 : -(1 - 2 * s.x i) = 2 * s.x i - 1 := by ring
+      have h3 : 2 * s.x i - 1 ≤ 2 * pcU p' B - 1 := by linarith only [hhi]
+      rw [hL_eq] at h1; rw [hU_eq] at h3
+      have ha : (x + m) / (1 + x * m) ≤ 2 * x := by rw [div_le_iff₀ h1xm_pos]; nlinarith only [hx_pos, hmx, hm0]
+      have hb : (x - m) / (1 - x * m) ≤ 2 * x := by rw [div_le_iff₀ h1mxm_pos]; nlinarith only [hx_le18, hx_pos, hm0, hmx]
+      exact abs_le.mpr ⟨by linarith only [h2, h3, hb], by linarith only [h1, ha]⟩
+    have h_sum_quad : ∑ i, s.w i * (1 - 2 * s.x i) ^ 2 / 2 - m ^ 2 / 2 =
+        x ^ 2 / (2 * (1 - x ^ 2) ^ 2) * Xn := by
+      have hid : ∀ i, 1 - 2 * s.x i = m - (x / (1 - x ^ 2)) * z i := fun i => by
+        dsimp [z, m]; field_simp [hx_pos.ne', h1x2.ne']; ring
+      have h_pt : ∀ i, s.w i * (1 - 2 * s.x i) ^ 2 / 2 =
+          (m ^ 2 / 2) * s.w i - (m * (x / (1 - x ^ 2))) * (s.w i * z i) +
+            (x ^ 2 / (2 * (1 - x ^ 2) ^ 2)) * (s.w i * z i ^ 2) := fun i => by rw [hid i]; ring
+      simp_rw [h_pt, Finset.sum_add_distrib, umt_sum_sub_distrib, ← Finset.mul_sum, s.hw_sum, hz_mean]
+      dsimp [Xn]; ring
+    have h_phi_err : ∀ t : ℝ, |t| ≤ 2 * x → |phiCap t - t ^ 2 / 2| ≤ B ^ 4 := by
+      intro t ht
+      rw [← phiCap_abs]
+      have ht_le12 : |t| ≤ 1 / 2 := by linarith only [ht, hx_le18]
+      have hp := pc_phiCap_poly_enclosure (abs_nonneg t) ht_le12
+      have h_sq_abs : |t| ^ 2 = t ^ 2 := sq_abs t
+      have ht4 : |t| ^ 4 / 12 + |t| ^ 6 ≤ B ^ 4 := by
+        have h1 : |t| ≤ B := by linarith only [ht, hx_hi]
+        have h4 : |t| ^ 4 ≤ B ^ 4 := pow_le_pow_left₀ (abs_nonneg _) h1 4
+        have hB2_le : B ^ 2 ≤ 1 / 16 := by nlinarith only [hB0, hB14]
+        have hB6 : B ^ 6 ≤ B ^ 4 := by calc B ^ 6 = B ^ 4 * B ^ 2 := by ring
+          _ ≤ B ^ 4 * 1 := mul_le_mul_of_nonneg_left (by linarith only [hB2_le] : B ^ 2 ≤ 1) (pow_nonneg hB0.le 4)
+          _ = B ^ 4 := by ring
+        have h6 : |t| ^ 6 ≤ B ^ 4 := le_trans (pow_le_pow_left₀ (abs_nonneg _) h1 6) hB6
+        linarith only [h4, h6, pow_nonneg hB0.le 4]
+      rw [h_sq_abs] at hp
+      exact abs_le.mpr ⟨by linarith only [hp.1, pow_nonneg (abs_nonneg t) 4], by linarith only [hp.2, ht4]⟩
+    have h_sum_err : |∑ i, s.w i * phiCap (1 - 2 * s.x i) - ∑ i, s.w i * ((1 - 2 * s.x i) ^ 2 / 2)| ≤ B ^ 4 := by
+      rw [← umt_sum_sub_distrib]
+      have hid : ∀ i, s.w i * phiCap (1 - 2 * s.x i) - s.w i * ((1 - 2 * s.x i) ^ 2 / 2) =
+          s.w i * (phiCap (1 - 2 * s.x i) - (1 - 2 * s.x i) ^ 2 / 2) := fun i => by ring
+      simp_rw [hid]
+      refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+      have h_pt : ∀ i ∈ (Finset.univ : Finset (Fin k)),
+          |s.w i * (phiCap (1 - 2 * s.x i) - (1 - 2 * s.x i) ^ 2 / 2)| ≤ s.w i * B ^ 4 := by
+        intro i _
+        rw [abs_mul, abs_of_nonneg (s.hw_nn i)]
+        exact mul_le_mul_of_nonneg_left (h_phi_err _ (h_abs_sx i)) (s.hw_nn i)
+      have hs := Finset.sum_le_sum (s := Finset.univ) h_pt
+      rwa [← Finset.sum_mul, s.hw_sum, one_mul] at hs
+    have hm_abs : |m| ≤ 2 * x := by rw [abs_of_nonneg hm0]; linarith only [hmx]
+    have hm_err := h_phi_err m hm_abs
+    have hid_tot : pcInfo p' s - x ^ 2 / (2 * (1 - x ^ 2) ^ 2) * Xn =
+        (∑ i, s.w i * phiCap (1 - 2 * s.x i) - ∑ i, s.w i * ((1 - 2 * s.x i) ^ 2 / 2)) -
+          (phiCap m - m ^ 2 / 2) := by
+      rw [hI_eq, ← h_sum_quad]; ring
+    rw [hid_tot]
+    linarith only [abs_sub_le (∑ i, s.w i * phiCap (1 - 2 * s.x i) - ∑ i, s.w i * ((1 - 2 * s.x i) ^ 2 / 2)) 0
+      (phiCap m - m ^ 2 / 2), h_sum_err, hm_err]
+  exact ⟨hz_mem, hz_mean, hDelta_eq, hI_bd⟩
+
 private lemma pc4_LB_div_local_hi {B : ℝ} (hB0 : 0 < B) (hB14 : B < 1 / 4) :
     pcLB B / B ≤ (Real.sqrt 2 - 1) ^ 2 / 2 + 20 * B ^ 2 := by
   have h_minimax := @pc4_minimax_single
@@ -24308,12 +24527,11 @@ private lemma pc4_LB_div_local_hi {B : ℝ} (hB0 : 0 < B) (hB14 : B < 1 / 4) :
   have hx_hi : x ≤ B / 2 := by
     have hB2_nn : 0 ≤ B / 2 := by linarith only [hB0]
     have h1 : B / 2 ≤ 1 / 8 := by linarith only [hB14]
-    have h_pow5 : (B / 2) ^ 5 ≤ (B / 2) ^ 3 := by nlinarith only [hB2_nn, h1]
+    have hsq : (B / 2) ^ 2 ≤ 1 := by nlinarith only [hB2_nn, h1]
+    have h_pow5 : (B / 2) ^ 5 ≤ (B / 2) ^ 3 := by nlinarith only [pow_nonneg hB2_nn 3, hsq]
     nlinarith only [hx_bd.2, h1, h_pow5, pow_nonneg hB2_nn 3]
   have hx_le18 : x ≤ 1 / 8 := by linarith only [hx_hi, hB14]
   have hx_lt1 : x < 1 := by linarith only [hx_le18]
-  have hbin_eq : ∀ y : ℝ, binEnt y = Real.log 2 - phiCap (1 - 2 * y) := by
-    intro y; unfold phiCap; rw [show (1 + (1 - 2 * y)) / 2 = 1 - y by ring, binEnt_symm]; ring
   -- 2) Uniform upper bound `pcLB B / B ≤ r_pk^2 / 2 + 20 * B^2` via `p ↦ lam_p`
   have hLB_hi : pcLB B / B ≤ r_pk ^ 2 / 2 + 20 * B ^ 2 := by
     suffices h_ub : pcLB B ≤ r_pk ^ 2 / 2 * B + 20 * B ^ 3 by
@@ -24348,17 +24566,18 @@ private lemma pc4_LB_div_local_hi {B : ℝ} (hB0 : 0 < B) (hB14 : B < 1 / 4) :
             ext d; constructor
             · rintro ⟨k, _, s, rfl⟩
               have hxi0 : ∀ i, s.x i = 0 := fun i => by
-                have h1 := s.hx_lo i; have h2 := s.hx_hi i; simp only [pcL, pcU, zero_div] at h1 h2; linarith
+                have h1 := s.hx_lo i; have h2 := s.hx_hi i
+                simp only [pcL, pcU, zero_mul, zero_add, zero_div] at h1 h2; linarith only [h1, h2]
               have hd0 : pcDelta 0 s = 0 := by
                 unfold pcDelta
-                rw [min_eq_left (by norm_num : (0 : ℝ) ≤ 1),
-                  Finset.sum_eq_zero (fun i _ => by rw [hxi0 i, min_self, mul_zero]), sub_zero]
+                have hmin0 : ∀ i, min (s.x i) (1 - s.x i) = 0 := fun i => by rw [hxi0 i]; norm_num
+                simp only [hmin0, mul_zero, Finset.sum_const_zero, sub_zero]; norm_num
               have hi0 : pcInfo 0 s = 0 := by
                 unfold pcInfo; rw [binEnt_zero, zero_sub]
                 rw [Finset.sum_eq_zero (fun i _ => by rw [hxi0 i, binEnt_zero, mul_zero])]; ring
-              rw [hd0, hi0]; ring
+              rw [hd0, hi0, mul_zero, sub_zero]; rfl
             · rintro rfl; obtain ⟨s0, hd0, hi0⟩ := pcSplit_trivial_mem le_rfl zero_le_one hB0.le
-              exact ⟨1, Nat.one_pos, s0, by rw [hd0, hi0]; ring⟩
+              exact ⟨1, Nat.one_pos, s0, by rw [hd0, hi0, mul_zero, sub_zero]⟩
           unfold pcRegret; rw [hset, csSup_singleton, csInf_singleton, sub_self]
         rw [hreg0] at h0_le; exact le_trans h0_le (by positivity)
       · have h_all_eps : ∀ eps > 0, sInf { r : ℝ | ∃ lam > 0, r = pcRegret p' B lam } ≤ eps := by
@@ -24389,184 +24608,40 @@ private lemma pc4_LB_div_local_hi {B : ℝ} (hB0 : 0 < B) (hB14 : B < 1 / 4) :
               rw [h3.1, zero_sub]; nlinarith
             unfold pcRegret; linarith [Real.log_pos (by norm_num : (1 : ℝ) < 2)]
           have hle_eps : lam_e * (Real.log 2 + 1) = eps := by
-            dsimp [lam_e]; field_simp [(by positivity : Real.log 2 + 1 ≠ 0)]; ring
+            dsimp [lam_e]; field_simp [(by positivity : Real.log 2 + 1 ≠ 0)]
           exact le_trans (csInf_le h_bdd_inf ⟨lam_e, hlame_pos, rfl⟩) (hreg_le.trans_eq hle_eps)
         have h_le0 : sInf { r : ℝ | ∃ lam > 0, r = pcRegret p' B lam } ≤ 0 :=
           le_of_forall_pos_le_add (fun eps heps => by simpa using h_all_eps eps heps)
         exact le_trans h_le0 (by positivity)
     · -- `0 ≤ m < x`: rescale to `Z_i ∈ [-1, 1]` with `r' = (1 - x^2) * m / x ∈ [0, 1)`
       set r' := (1 - x ^ 2) * m / x
-      have hr'0 : 0 ≤ r' := div_nonneg (mul_nonneg (by nlinarith) hm0) hx_pos.le
+      have h1x2 : 0 < 1 - x ^ 2 := by nlinarith only [hx_pos, hx_le18]
+      have hr'0 : 0 ≤ r' := div_nonneg (mul_nonneg h1x2.le hm0) hx_pos.le
       have hr'1 : r' < 1 := by
-        dsimp [r']; rw [div_lt_one hx_pos]; nlinarith [sq_nonneg x]
+        dsimp [r']; rw [div_lt_one hx_pos]; nlinarith only [hx_pos, sq_nonneg x, hmx]
       obtain ⟨hl'_pos, hl'_le12, h_sup_r', _⟩ := h_minimax hr'0 hr'1
       set l_best := pc4BestSlope r'
       set lam_p := 2 * (1 - x ^ 2) / x * l_best
-      have hlam_p_pos : 0 < lam_p := by positivity
+      have hlam_p_pos : 0 < lam_p := mul_pos (div_pos (mul_pos two_pos h1x2) hx_pos) hl'_pos
       have hlam_p_le : lam_p ≤ 4 / B := by
-        have hx_ge_B3 : B / 3 ≤ x := by nlinarith [hx_lo, hB14]
+        have hx_ge_B3 : B / 3 ≤ x := by nlinarith only [hx_lo, hB0, hB14]
         have h1 : lam_p ≤ (1 - x ^ 2) / x := by
-          dsimp [lam_p]; nlinarith [hl'_le12, hx_pos]
+          dsimp [lam_p]
+          exact (mul_le_mul_of_nonneg_left hl'_le12 (div_pos (mul_pos two_pos h1x2) hx_pos).le).trans_eq (by ring)
         have h2 : (1 - x ^ 2) / x ≤ 1 / (B / 3) := by
-          rw [div_le_div_iff₀ hx_pos (by linarith)]; nlinarith [sq_nonneg x]
-        linarith [show 1 / (B / 3) = 3 / B by field_simp [hB0.ne'], show 3 / B ≤ 4 / B by
-          exact div_le_div_of_nonneg_right (by norm_num) hB0.le]
-      -- Evaluate `Delta p' s - lam_p * Info p' s` for any split `s : PCSplit p' B k`
+          rw [div_le_div_iff₀ hx_pos (div_pos hB0 (by norm_num))]
+          nlinarith only [hx_ge_B3, sq_nonneg x, hB0]
+        have hid3 : 1 / (B / 3) = 3 / B := one_div_div B 3
+        have h34 : 3 / B ≤ 4 / B := div_le_div_of_nonneg_right (by norm_num) hB0.le
+        linarith only [h1, h2, hid3, h34]
       have h_split_eval : ∀ {k : ℕ} (s : PCSplit p' B k),
           let z : Fin k → ℝ := fun i => 2 * (1 - x ^ 2) * (s.x i - p') / x
           let Xn := ∑ i, s.w i * z i ^ 2
           let Tn := ∑ i, s.w i * max 0 (z i - r')
           (∀ i, z i ∈ Set.Icc (-1 : ℝ) 1) ∧ ∑ i, s.w i * z i = 0 ∧
           pcDelta p' s = (x / (1 - x ^ 2)) * Tn ∧
-          |pcInfo p' s - x ^ 2 / (2 * (1 - x ^ 2) ^ 2) * Xn| ≤ 2 * B ^ 4 := by
-        intro k s z Xn Tn
-        have h1x2 : 0 < 1 - x ^ 2 := by nlinarith [hx_le18]
-        have htu' := pcL_pcU_tanh hm0 (lt_trans hmx hx_lt1) hB0.le
-        have hL_eq : 1 - 2 * pcL p' B = (x + m) / (1 + x * m) := by
-          set vm := (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))
-          have htm : Real.tanh vm = m := pc_tanh_half_log_div (by linarith only [hm0]) (lt_trans hmx hx_lt1)
-          have h1 := htu'.1; dsimp only at h1; rw [show (1 - m) / 2 = p' by dsimp [m]; ring] at h1
-          rw [h1, pc_tanh_add, htm]
-        have hU_eq : 2 * pcU p' B - 1 = (x - m) / (1 - x * m) := by
-          set vm := (1 / 2 : ℝ) * Real.log ((1 + m) / (1 - m))
-          have htm : Real.tanh vm = m := pc_tanh_half_log_div (by linarith only [hm0]) (lt_trans hmx hx_lt1)
-          have h2 := htu'.2; dsimp only at h2; rw [show (1 - m) / 2 = p' by dsimp [m]; ring] at h2
-          rw [h2, pc_tanh_sub, htm]
-        have hz_mem : ∀ i, z i ∈ Set.Icc (-1 : ℝ) 1 := by
-          intro i
-          have hlo := s.hx_lo i; have hhi := s.hx_hi i
-          have h_diff_lo : -x ≤ 2 * (s.x i - p') := by
-            have h1 : 1 - 2 * s.x i ≤ 1 - 2 * pcL p' B := by linarith
-            rw [hL_eq] at h1
-            have h2 : (x + m) / (1 + x * m) - m = x * (1 - m ^ 2) / (1 + x * m) := by
-              field_simp [(by positivity : 1 + x * m ≠ 0)]; ring
-            have h3 : x * (1 - m ^ 2) / (1 + x * m) ≤ x := by
-              rw [div_le_iff₀ (by positivity)]; nlinarith [sq_nonneg m, hm0, hx_pos]
-            have h4 : 2 * (s.x i - p') = m - (1 - 2 * s.x i) := by dsimp [m]; ring
-            linarith
-          have h_diff_hi : 2 * (s.x i - p') ≤ x / (1 - x ^ 2) := by
-            have h1 : 2 * s.x i - 1 ≤ 2 * pcU p' B - 1 := by linarith
-            rw [hU_eq] at h1
-            have h2 : (x - m) / (1 - x * m) + m = x * (1 - m ^ 2) / (1 - x * m) := by
-              field_simp [(by nlinarith [hx_le18, hmx] : 1 - x * m ≠ 0)]; ring
-            have h3 : x * (1 - m ^ 2) / (1 - x * m) ≤ x / (1 - x ^ 2) := by
-              rw [div_le_div_iff₀ (by nlinarith [hx_le18, hmx]) h1x2]
-              have hid : x * (1 - m ^ 2) * (1 - x ^ 2) - x * (1 - x * m) =
-                  x * (x - m) * ((1 + x * m) * m - x) := by ring
-              -- Simply: `1 - m^2 ≤ 1` and `1 - x^2 ≤ 1 - x * m`!
-              have ha : 1 - m ^ 2 ≤ 1 := by nlinarith [sq_nonneg m]
-              have hb : 1 - x ^ 2 ≤ 1 - x * m := by nlinarith [hx_pos, hmx]
-              nlinarith [mul_le_mul ha hb h1x2.le zero_le_one]
-            have h4 : 2 * (s.x i - p') = (2 * s.x i - 1) + m := by dsimp [m]; ring
-            linarith
-          dsimp [z]; constructor
-          · rw [le_div_iff₀ hx_pos]; nlinarith [show (1 - x ^ 2) * (2 * (s.x i - p')) ≥ -x by
-              have h1 : -x * 1 ≤ (1 - x ^ 2) * (2 * (s.x i - p')) := by
-                nlinarith [h1x2, show (1 - x ^ 2) ≤ 1 by nlinarith [sq_nonneg x]]
-              linarith]
-          · rw [div_le_iff₀ hx_pos]
-            have h1 : (1 - x ^ 2) * (2 * (s.x i - p')) ≤ (1 - x ^ 2) * (x / (1 - x ^ 2)) :=
-              mul_le_mul_of_nonneg_left h_diff_hi h1x2.le
-            have h2 : (1 - x ^ 2) * (x / (1 - x ^ 2)) = x := by field_simp [h1x2.ne']
-            linarith
-        have hz_mean : ∑ i, s.w i * z i = 0 := by
-          have hid : ∀ i, s.w i * z i = 2 * (1 - x ^ 2) / x * (s.w i * s.x i - p' * s.w i) := fun i => by
-            dsimp [z]; ring
-          simp_rw [hid, ← Finset.mul_sum, umt_sum_sub_distrib, ← Finset.mul_sum, s.hw_sum, s.hx_mean]
-          ring
-        have hDelta_eq : pcDelta p' s = (x / (1 - x ^ 2)) * Tn := by
-          unfold pcDelta
-          rw [min_eq_left (by linarith [hp'.2] : p' ≤ 1 - p')]
-          have h_pt : ∀ i, s.w i * min (s.x i) (1 - s.x i) =
-              s.w i * s.x i - (x / (1 - x ^ 2)) * (s.w i * max 0 (z i - r')) := by
-            intro i
-            have hid_zr : x / (1 - x ^ 2) * (z i - r') = 2 * s.x i - 1 := by
-              dsimp [z, r']; field_simp [hx_pos.ne', h1x2.ne']; dsimp [m]; ring
-            rcases le_or_gt (s.x i) (1 / 2) with hle | hgt
-            · rw [min_eq_left (by linarith)]
-              have hzr : z i - r' ≤ 0 := by
-                have : x / (1 - x ^ 2) * (z i - r') ≤ 0 := by rw [hid_zr]; linarith
-                exact nonpos_of_mul_nonneg_right this (div_pos hx_pos h1x2)
-              rw [max_eq_left hzr]; ring
-            · rw [min_eq_right (by linarith)]
-              have hzr : 0 ≤ z i - r' := by
-                have : 0 ≤ x / (1 - x ^ 2) * (z i - r') := by rw [hid_zr]; linarith
-                exact nonneg_of_mul_nonneg_right this (div_pos hx_pos h1x2)
-              rw [max_eq_right hzr, mul_comm (s.w i) (z i - r'), ← mul_assoc, mul_comm _ (s.w i), mul_assoc, hid_zr]
-              ring
-          simp_rw [h_pt, umt_sum_sub_distrib, ← Finset.mul_sum, s.hx_mean]
-          dsimp [Tn]; ring
-        have hI_bd : |pcInfo p' s - x ^ 2 / (2 * (1 - x ^ 2) ^ 2) * Xn| ≤ 2 * B ^ 4 := by
-          have hI_eq : pcInfo p' s = ∑ i, s.w i * phiCap (1 - 2 * s.x i) - phiCap m := by
-            unfold pcInfo
-            have hid : ∀ i, s.w i * binEnt (s.x i) = s.w i * Real.log 2 - s.w i * phiCap (1 - 2 * s.x i) :=
-              fun i => by rw [hbin_eq]; ring
-            simp_rw [hid, umt_sum_sub_distrib, ← Finset.sum_mul, s.hw_sum, one_mul, hbin_eq]
-            dsimp [m]; ring
-          have h_abs_sx : ∀ i, |1 - 2 * s.x i| ≤ 2 * x := by
-            intro i
-            have hlo := s.hx_lo i; have hhi := s.hx_hi i
-            have h1 : 1 - 2 * s.x i ≤ 1 - 2 * pcL p' B := by linarith
-            have h2 : -(1 - 2 * s.x i) = 2 * s.x i - 1 := by ring
-            have h3 : 2 * s.x i - 1 ≤ 2 * pcU p' B - 1 := by linarith
-            rw [hL_eq] at h1; rw [hU_eq] at h3
-            have ha : (x + m) / (1 + x * m) ≤ 2 * x := by
-              rw [div_le_iff₀ (by positivity)]; nlinarith [hx_pos, hmx]
-            have hb : (x - m) / (1 - x * m) ≤ 2 * x := by
-              rw [div_le_iff₀ (by nlinarith [hx_le18, hmx])]; nlinarith [hx_le18, hx_pos, hm0]
-            exact abs_le.mpr ⟨by linarith, by linarith⟩
-          have h_sum_quad : ∑ i, s.w i * (1 - 2 * s.x i) ^ 2 / 2 - m ^ 2 / 2 =
-              x ^ 2 / (2 * (1 - x ^ 2) ^ 2) * Xn := by
-            have hid : ∀ i, 1 - 2 * s.x i = m - (x / (1 - x ^ 2)) * z i := fun i => by
-              dsimp [z, m]; field_simp [hx_pos.ne', h1x2.ne']; ring
-            have h_pt : ∀ i, s.w i * (1 - 2 * s.x i) ^ 2 / 2 =
-                (m ^ 2 / 2) * s.w i - (m * (x / (1 - x ^ 2))) * (s.w i * z i) +
-                  (x ^ 2 / (2 * (1 - x ^ 2) ^ 2)) * (s.w i * z i ^ 2) := fun i => by
-              rw [hid i]; ring
-            simp_rw [h_pt, Finset.sum_add_distrib, umt_sum_sub_distrib, ← Finset.mul_sum,
-              s.hw_sum, hz_mean]
-            dsimp [Xn]; ring
-          have h_phi_err : ∀ t : ℝ, |t| ≤ 2 * x → |phiCap t - t ^ 2 / 2| ≤ B ^ 4 := by
-            intro t ht
-            rw [← phiCap_abs]
-            have ht_le12 : |t| ≤ 1 / 2 := by linarith [hx_le18]
-            have hp := pc_phiCap_poly_enclosure (abs_nonneg t) ht_le12
-            have h_sq_abs : |t| ^ 2 = t ^ 2 := sq_abs t
-            have ht4 : |t| ^ 4 / 12 + |t| ^ 6 ≤ B ^ 4 := by
-              have h1 : |t| ≤ B := by linarith [hx_hi]
-              have h4 : |t| ^ 4 ≤ B ^ 4 := pow_le_pow_left₀ (abs_nonneg _) h1 4
-              have h6 : |t| ^ 6 ≤ B ^ 4 := by
-                have := pow_le_pow_left₀ (abs_nonneg _) h1 6
-                have hB6 : B ^ 6 ≤ B ^ 4 := by nlinarith [pow_nonneg hB0.le 4, hB14]
-                linarith
-              nlinarith
-            rw [h_sq_abs] at hp
-            exact abs_le.mpr ⟨by linarith [hp.1, pow_nonneg (abs_nonneg t) 4], by linarith [hp.2]⟩
-          have h_sum_err : |∑ i, s.w i * phiCap (1 - 2 * s.x i) - ∑ i, s.w i * ((1 - 2 * s.x i) ^ 2 / 2)| ≤ B ^ 4 := by
-            rw [← umt_sum_sub_distrib]
-            have hid : ∀ i, s.w i * phiCap (1 - 2 * s.x i) - s.w i * ((1 - 2 * s.x i) ^ 2 / 2) =
-                s.w i * (phiCap (1 - 2 * s.x i) - (1 - 2 * s.x i) ^ 2 / 2) := fun i => by ring
-            simp_rw [hid]
-            refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-            have h_pt : ∀ i ∈ (Finset.univ : Finset (Fin k)),
-                |s.w i * (phiCap (1 - 2 * s.x i) - (1 - 2 * s.x i) ^ 2 / 2)| ≤ s.w i * B ^ 4 := by
-              intro i _
-              rw [abs_mul, abs_of_nonneg (s.hw_nn i)]
-              exact mul_le_mul_of_nonneg_left (h_phi_err _ (h_abs_sx i)) (s.hw_nn i)
-            have hs := Finset.sum_le_sum (s := Finset.univ) h_pt
-            rwa [← Finset.sum_mul, s.hw_sum, one_mul] at hs
-          have hm_abs : |m| ≤ 2 * x := by rw [abs_of_nonneg hm0]; linarith
-          have hm_err := h_phi_err m hm_abs
-          have hid_tot : pcInfo p' s - x ^ 2 / (2 * (1 - x ^ 2) ^ 2) * Xn =
-              (∑ i, s.w i * phiCap (1 - 2 * s.x i) - ∑ i, s.w i * ((1 - 2 * s.x i) ^ 2 / 2)) -
-                (phiCap m - m ^ 2 / 2) := by
-            rw [hI_eq, ← h_sum_quad]; ring
-          rw [hid_tot]
-          have htri := abs_sub_le (∑ i, s.w i * phiCap (1 - 2 * s.x i) - ∑ i, s.w i * ((1 - 2 * s.x i) ^ 2 / 2))
-            (phiCap m - m ^ 2 / 2) 0
-          linarith [abs_sub_le (∑ i, s.w i * phiCap (1 - 2 * s.x i) - ∑ i, s.w i * ((1 - 2 * s.x i) ^ 2 / 2)) 0
-            (phiCap m - m ^ 2 / 2), h_sum_err, hm_err]
-        exact ⟨hz_mem, hz_mean, hDelta_eq, hI_bd⟩
+          |pcInfo p' s - x ^ 2 / (2 * (1 - x ^ 2) ^ 2) * Xn| ≤ 2 * B ^ 4 :=
+        fun {_} s => pc4_split_eval_aux hB0 hB14 hx_pos hx_hi hx_le18 hx_lt1 rfl hp' hmx rfl s
       -- Now apply `(s1, s2)` difference at `lam_p` and `h_minimax`
       have h_pair_ub : ∀ {k1 k2 : ℕ} (s1 : PCSplit p' B k1) (s2 : PCSplit p' B k2),
           (pcDelta p' s1 - lam_p * pcInfo p' s1) - (pcDelta p' s2 - lam_p * pcInfo p' s2) ≤
@@ -24705,7 +24780,8 @@ theorem pc4_three_local_moving_margin_regimes :
   have hIoo_mem : Set.Ioo (0 : ℝ) (1 / 4) ∈ nhdsWithin 0 (Set.Ioi 0) :=
     Filter.inter_mem self_mem_nhdsWithin (nhdsWithin_le_nhds (Iio_mem_nhds (by norm_num : (0 : ℝ) < 1 / 4)))
   have hB2_lim : Filter.Tendsto (fun B : ℝ => B ^ 2) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
-    simpa using ((continuous_id.pow 2).tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
+    simpa only [zero_pow (by norm_num : 2 ≠ 0)] using
+      ((continuous_pow 2).tendsto (0 : ℝ)).mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
   have h_tendsto_UB_div : Filter.Tendsto (fun B : ℝ => pcUB B / B) (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 / 8)) := by
     have h_ev : ∀ᶠ B in nhdsWithin (0 : ℝ) (Set.Ioi 0),
         1 / 8 - 3 * B ^ 2 ≤ pcUB B / B ∧ pcUB B / B ≤ 1 / 8 + 3 * B ^ 2 := by

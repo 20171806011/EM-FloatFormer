@@ -13507,8 +13507,15 @@ private lemma ge9_strip_hit_core_aux {m j : ℕ} (x : Fin m → Bool)
       rw [← Real.exp_add]
       refine le_trans (Real.exp_le_exp.mpr ?_) h_mul
       have h_tr : 0 ≤ T ^ 2 / (m : ℝ) := by positivity
+      have h_l2' : C_kl * (l ^ 2 / (m : ℝ)) ≤ 1 := by
+        calc C_kl * (l ^ 2 / (m : ℝ)) = C_kl * l ^ 2 / (m : ℝ) := by ring
+          _ ≤ 1 := h_l2_small
+      have h_kl1 : 0 ≤ C_kl * (1 + T ^ 2 / (m : ℝ)) :=
+        mul_nonneg hCkl_nn (by linarith only [h_tr])
       have h_kl_part : C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)) ≤ 2 * C_kl * (1 + T ^ 2 / (m : ℝ)) + 2 := by
-        nlinarith only [hCkl_nn, h_tr, h_l2_small]
+        have hid : C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)) =
+            C_kl * (1 + T ^ 2 / (m : ℝ)) + C_kl * (l ^ 2 / (m : ℝ)) := by ring
+        linarith only [hid, h_kl1, h_l2']
       linarith only [hl_eq, h_kl_part, h_tr, hCkl_nn]
     calc (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)
         ≤ (1 / (36 * (m : ℝ))) * (Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ))) *
