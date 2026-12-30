@@ -2676,17 +2676,10 @@ theorem binaryLift_pullback_isUpperVector (T : LossTable) (S : ℕ) (hS : 0 < S)
                   · simp
                   · simp only [Fin.ext_iff]; rename_i m
                     have hi_lt : i.1 < b.1 := i.2; have hm_lt : m.1 < b.1 - 1 := m.2
-                    by_cases hm : m.1 < i.1
-                    · split_ifs with h_eq
-                      · exfalso; have hv := Fin.ext_iff.mp h_eq
-                        simp only [hm, ↓reduceIte] at hv; omega
-                      · simp only [hm, ↓reduceIte]; rfl
-                    · split_ifs with h_eq
-                      · exfalso; have hv := Fin.ext_iff.mp h_eq
-                        simp only [hm, ↓reduceIte] at hv; omega
-                      · have hlt2 : ¬ m.1 + 1 < i.1 := by omega
-                        simp only [hm, ↓reduceIte, hlt2]
-                        exact Nat.add_sub_cancel m.1 1 }
+                    split_ifs <;> first
+                      | omega
+                      | rfl
+                      | (congr 2; exact Fin.ext (Nat.add_sub_cancel m.1 1)) }
             trans ∑ p : Fin K × (Fin (b.1 - 1) → Fin K), c_res (x i) p.1
             · exact Fintype.sum_equiv eJ (fun j => c_res (x i) (j i))
                 (fun p => c_res (x i) p.1) (fun _ => rfl)
@@ -2705,7 +2698,10 @@ theorem binaryLift_pullback_isUpperVector (T : LossTable) (S : ℕ) (hS : 0 < S)
             have hcard : (Finset.univ.filter (fun r : Fin K =>
                 (r.1 + az.2.1) % K < lossNum T (x i) (q_opt i) az.1)).card =
                 lossNum T (x i) (q_opt i) az.1 := by
-              rw [← hcnt]; congr 1; ext r; simp [add_comm]
+              trans (Finset.univ.filter (fun z : Fin K =>
+                  (az.2.1 + z.1) % K < lossNum T (x i) (q_opt i) az.1)).card
+              · congr 1; ext r; simp [Nat.add_comm]
+              · exact hcnt
             have hcardR : ((Finset.univ.filter (fun r : Fin K =>
                 (r.1 + az.2.1) % K < lossNum T (x i) (q_opt i) az.1)).card : ℝ) =
                 (lossNum T (x i) (q_opt i) az.1 : ℝ) := by exact_mod_cast hcard
@@ -2721,7 +2717,9 @@ theorem binaryLift_pullback_isUpperVector (T : LossTable) (S : ℕ) (hS : 0 < S)
                   field_simp [hUf_pos.ne']
               _ = _ := by rw [hUk_cancel]; ring
           rw [hnum_eq]; dsimp only [K]
-          exact_mod_cast (lossNum_div_commonDenom T (x i) (q_opt i) az.1).symm
+          have hq := congrArg ((↑) : ℚ → ℝ)
+            (lossNum_div_commonDenom T (x i) (q_opt i) az.1).symm
+          push_cast at hq; exact hq
         calc (∑ x : Word T.X b.1, ν x * ∑ u : Word N b.1, ∑ j : Fin b.1 → Fin K,
               Qx x u (splitFJ.symm (f, j)) * c_res (x i) (j i)) / Uf
             = ∑ x : Word T.X b.1, ν x * (T.c (x i) (q_opt i) az.1 : ℝ) := by

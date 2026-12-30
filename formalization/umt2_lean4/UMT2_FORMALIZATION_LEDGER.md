@@ -103,8 +103,10 @@ explicitly as theorem hypotheses.
 `UMT2.Ch04_ArithmeticHierarchyAndS` aggregates and re-exports five modular sub-files:
 `UMT2.Ch04_P0_Coding` (computable `Nat`/`Rat`/`LossTable` coding), `UMT2.Ch04_P1_Hierarchy`
 (arithmetic hierarchy upper bounds), `UMT2.Ch04_P2_GridAndPermTest` (Lipschitz continuity,
-scaling & `PermTest` compiler definitions), `UMT2.Ch04_P3_Combinatorics` (Pinsker, method of types,
-32-color balanced partition & `permTest_completeness`), and `UMT2.Ch04_P4_Soundness`
+scaling & `PermTest` compiler definitions), `UMT2.Ch04_P3_Combinatorics` (umbrella aggregating
+`UMT2.Ch04_P3A_InfoAndDomination`, `UMT2.Ch04_P3B_Completeness`, `UMT2.Ch04_P3C_Soundness6AB`,
+and `UMT2.Ch04_P3D_AnovaColoring6D`: Pinsker, method of types, 32-color balanced partition,
+`permTest_completeness`, and ANOVA coloring), and `UMT2.Ch04_P4_Soundness`
 (`permTest_soundness_core`, `permTest_equality_iff`, `permTest_gap_transfer` and `S`-reductions
 in the `Ch04` chain).
 

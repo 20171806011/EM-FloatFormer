@@ -1,0 +1,3746 @@
+/-
+Copyright (c) 2026 UMT-2 Contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: UMT-2 Contributors
+-/
+module
+
+public import UMT2.Basic
+public import UMT2.Ch01_ModelAndLP
+public import UMT2.Ch04_P0_Coding
+public import UMT2.Ch04_P2_GridAndPermTest
+public import UMT2.Ch04_P3A_InfoAndDomination
+public import Mathlib.Computability.Primrec.Basic
+public import Mathlib.Computability.Primrec.List
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.RingTheory.Algebraic.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Tactic.Field
+
+/-!
+# UMT-2 Chapter 4 Part 3B: PermTest Completeness & Gibbs Equilibrium
+-/
+
+@[expose] public section
+
+namespace UMT2
+
+open scoped BigOperators
+
+section PermTestCompleteness
+
+/-! ### Completeness Helpers: χ² KL Bound, `g` Splitting, and Shift Automorphisms -/
+
+private lemma fin_val_cast_p3b {n m : ℕ} (h : n = m) (i : Fin n) : (Fin.cast h i).1 = i.1 := by
+  subst h; rfl
+
+private lemma klDiv_le_chiSq {α : Type*} [Fintype α] {t p : α → ℝ}
+    (ht : IsProbDist t) (hp : IsProbDist p) (hp_pos : ∀ x, 0 < p x) :
+    klDiv t p ≤ (∑ x : α, (t x - p x) ^ 2 / p x) / Real.log 2 := by
+  unfold klDiv log2
+  have hlog : ∀ x : α, (if t x = 0 then (0 : ℝ) else t x * Real.log (t x / p x)) ≤
+      (t x - p x) ^ 2 / p x + (t x - p x) := by
+    intro x
+    by_cases htx : t x = 0
+    · simp only [htx, ↓reduceIte, zero_sub, neg_sq]
+      have hpx := (hp_pos x).ne'
+      have hzero : p x ^ 2 / p x + -p x = 0 := by field [hpx]
+      linarith
+    · simp only [htx, ↓reduceIte]
+      have htx_pos : 0 < t x := lt_of_le_of_ne (ht.1 x) (Ne.symm htx)
+      have h1 := Real.log_le_sub_one_of_pos (div_pos htx_pos (hp_pos x))
+      have h2 : t x * Real.log (t x / p x) ≤ t x * (t x / p x - 1) :=
+        mul_le_mul_of_nonneg_left h1 htx_pos.le
+      have hid : t x * (t x / p x - 1) = (t x - p x) ^ 2 / p x + (t x - p x) := by
+        have hpx := (hp_pos x).ne'
+        field [hpx]
+      linarith
+  have hsum_zero : ∑ x : α, (t x - p x) = 0 := by
+    rw [Finset.sum_sub_distrib, ht.2, hp.2, sub_self]
+  have hsum_le : ∑ x : α, (if t x = 0 then (0 : ℝ) else t x * Real.log (t x / p x)) ≤
+      ∑ x : α, (t x - p x) ^ 2 / p x := by
+    calc
+      _ ≤ ∑ x : α, ((t x - p x) ^ 2 / p x + (t x - p x)) := Finset.sum_le_sum (fun x _ => hlog x)
+      _ = (∑ x : α, (t x - p x) ^ 2 / p x) + ∑ x : α, (t x - p x) := Finset.sum_add_distrib
+      _ = ∑ x : α, (t x - p x) ^ 2 / p x := by rw [hsum_zero, add_zero]
+  have hrew : (∑ x : α, (if t x = 0 then (0 : ℝ) else t x * (Real.log (t x / p x) / Real.log 2))) =
+      (∑ x : α, (if t x = 0 then (0 : ℝ) else t x * Real.log (t x / p x))) / Real.log 2 := by
+    rw [finset_sum_div]
+    refine Finset.sum_congr rfl (fun x _ => ?_)
+    split_ifs <;> [simp; ring]
+  rw [hrew]
+  exact div_le_div_of_nonneg_right hsum_le log_two_pos.le
+
+private lemma K_J_le_of_hasJCoverSize_ch4 {T : LossTable} {b : ℕ+} {D : ℚ} {hD : 0 ≤ D} {K : ℕ}
+    (h : HasJCoverSize T b D K) : K_J T b D hD ≤ K := by
+  classical
+  by_cases hle : K ≤ T.X ^ b.1
+  · exact Nat.find_min' (exists_exact_J_cover T b D hD) ⟨hle, h⟩
+  · exact le_trans (K_J_spec T b D hD).1 (le_of_not_ge hle)
+
+private lemma permTest_g_le_P0 (T : PermTest) {D r0 rt : ℚ} (_hD0 : 0 < D) (_hD1 : D < 1)
+    (_hr0 : 0 < r0) (_hrt1 : r0 / 2 ≤ rt) (_hrt2 : rt ≤ r0)
+    {p : Fin (permTestToLossTable T D r0 rt).X → ℝ} (hp : IsProbDist p) :
+    let P := compilerParamsOf T D r0 rt
+    g (permTestToLossTable T D r0 rt) p ≤ (P.P0 : ℝ) / (P.denom : ℝ) := by
+  intro P
+  set L := permTestToLossTable T D r0 rt
+  have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
+  have hA_eq : L.A = 2 * (P.q * P.N_buf) := permTestToLossTable_A T D r0 rt
+  have ha_pen_lt : P.q * P.N_buf < L.A := by
+    rw [hA_eq]
+    have : 0 < P.q * P.N_buf := Nat.mul_pos hq_pos hN_pos
+    omega
+  let aPen : Fin L.A := ⟨P.q * P.N_buf, ha_pen_lt⟩
+  refine Finset.sup'_le (fin_univ_nonempty L.hQ) _ (fun q _ => ?_)
+  refine le_trans (Finset.inf'_le (fun a : Fin L.A => ∑ x : Fin L.X, p x * (L.c x q a : ℝ))
+    (Finset.mem_univ aPen)) ?_
+  have hcost : ∀ x : Fin L.X, (L.c x q aPen : ℝ) = (P.P0 : ℝ) / (P.denom : ℝ) := by
+    intro x
+    rw [permTestToLossTable_c_eq T D r0 rt rfl (permTestToLossTable_X T D r0 rt)
+      (permTestToLossTable_Q T D r0 rt) hA_eq x q aPen]
+    have ha_cast : (Fin.cast hA_eq aPen).1 = aPen.1 := fin_val_cast_p3b hA_eq aPen
+    have hnot : ¬ (Fin.cast hA_eq aPen).1 < P.q * P.N_buf := by
+      rw [ha_cast]; dsimp [aPen]; omega
+    simp [hnot]
+  simp_rw [hcost, ← Finset.sum_mul, hp.2, one_mul]
+  exact le_rfl
+
+private lemma permTest_g_le_main_add_buf (T : PermTest) {D r0 rt : ℚ} (_hD0 : 0 < D) (_hD1 : D < 1)
+    (_hr0 : 0 < r0) (_hrt1 : r0 / 2 ≤ rt) (_hrt2 : rt ≤ r0)
+    {p : Fin (permTestToLossTable T D r0 rt).X → ℝ} (_hp : IsProbDist p) :
+    let P := compilerParamsOf T D r0 rt
+    let p_main : Fin P.M0 → ℝ := fun m => ∑ y : Fin P.N_buf,
+      p ⟨m.1 * P.N_buf + y.1, by
+        have h1 : m.1 * P.N_buf + y.1 < P.M := by
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2
+        exact h1⟩
+    let p_buf : Fin P.N_buf → ℝ := fun y => ∑ m : Fin P.M0,
+      p ⟨m.1 * P.N_buf + y.1, by
+        have h1 : m.1 * P.N_buf + y.1 < P.M := by
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2
+        exact h1⟩
+    ∀ aBuf : Fin P.N_buf,
+      g (permTestToLossTable T D r0 rt) p ≤
+        ((Finset.univ.sup' (fin_univ_nonempty (by
+            have hq : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+            have hM0 : 0 < P.M0 := by
+              unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq _) P.T_tag_pos
+            positivity : 0 < P.M0 * P.M0 + P.M0 ^ P.q))
+            (fun qIdx => mainBayesLoss T P qIdx p_main)) +
+          ∑ y : Fin P.N_buf, p_buf y * (bufCostQ P y aBuf : ℝ)) / (P.denom : ℝ) := by
+  intro P p_main p_buf aBuf
+  set L := permTestToLossTable T D r0 rt
+  have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
+  have hden_pos : (0 : ℝ) < (P.denom : ℝ) := by exact_mod_cast P.denom_bounds.1
+  have heq_XM : L.X = P.M := permTestToLossTable_X T D r0 rt
+  have heq_X : L.X = P.M0 * P.N_buf := heq_XM
+  have heq_Q : L.Q = P.M0 * P.M0 + P.M0 ^ P.q := permTestToLossTable_Q T D r0 rt
+  have heq_A : L.A = 2 * (P.q * P.N_buf) := permTestToLossTable_A T D r0 rt
+  refine Finset.sup'_le (fin_univ_nonempty L.hQ) _ (fun q _ => ?_)
+  let qIdx : Fin (P.M0 * P.M0 + P.M0 ^ P.q) := Fin.cast heq_Q q
+  obtain ⟨aMain, _, haMain⟩ := Finset.exists_mem_eq_inf' (fin_univ_nonempty hq_pos)
+    (fun aM : Fin P.q => ∑ m : Fin P.M0, p_main m * (mainQuestionCostQ T P m.1 qIdx.1 aM.1 : ℝ))
+  have ha_lt : aMain.1 * P.N_buf + aBuf.1 < P.q * P.N_buf := by
+    calc
+      aMain.1 * P.N_buf + aBuf.1 < aMain.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left aBuf.2 _
+      _ = (aMain.1 + 1) * P.N_buf := by ring
+      _ ≤ P.q * P.N_buf := Nat.mul_le_mul_right _ aMain.2
+  have ha_lt_A : aMain.1 * P.N_buf + aBuf.1 < L.A := by
+    rw [heq_A]
+    omega
+  let act : Fin L.A := ⟨aMain.1 * P.N_buf + aBuf.1, ha_lt_A⟩
+  refine le_trans (Finset.inf'_le (fun a : Fin L.A => ∑ x : Fin L.X, p x * (L.c x q a : ℝ))
+    (Finset.mem_univ act)) ?_
+  have hact_div : act.1 / P.N_buf = aMain.1 := by
+    dsimp [act]; rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
+      Nat.div_eq_of_lt aBuf.2, zero_add]
+  have hact_mod : act.1 % P.N_buf = aBuf.1 := by
+    dsimp [act]; rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt aBuf.2]
+  let e : Fin P.M0 × Fin P.N_buf ≃ Fin L.X :=
+    { toFun := fun my => ⟨my.1.1 * P.N_buf + my.2.1, by
+        rw [heq_X]
+        calc
+          my.1.1 * P.N_buf + my.2.1 < my.1.1 * P.N_buf + P.N_buf :=
+            Nat.add_lt_add_left my.2.2 _
+          _ = (my.1.1 + 1) * P.N_buf := by ring
+          _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ my.1.2⟩
+      invFun := fun x => (⟨x.1 / P.N_buf, Nat.div_lt_of_lt_mul (by
+        rw [mul_comm]; exact lt_of_lt_of_eq x.2 heq_X)⟩,
+        ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩)
+      left_inv := fun my => by
+        ext
+        · simp [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos, Nat.div_eq_of_lt my.2.2]
+        · simp [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt my.2.2]
+      right_inv := fun x => by
+        ext; simp [Nat.div_add_mod] }
+  have hsum_split : ∑ x : Fin L.X, p x * (L.c x q act : ℝ) =
+      ((∑ m : Fin P.M0, p_main m * (mainQuestionCostQ T P m.1 qIdx.1 aMain.1 : ℝ)) +
+        ∑ y : Fin P.N_buf, p_buf y * (bufCostQ P y aBuf : ℝ)) / (P.denom : ℝ) := by
+    rw [← Equiv.sum_comp e]
+    rw [Fintype.sum_prod_type]
+    have hterm : ∀ m : Fin P.M0, ∀ y : Fin P.N_buf,
+        p (e (m, y)) * (L.c (e (m, y)) q act : ℝ) =
+        p (e (m, y)) * ((mainQuestionCostQ T P m.1 qIdx.1 aMain.1 : ℝ) +
+          (bufCostQ P y aBuf : ℝ)) / (P.denom : ℝ) := by
+      intro m y
+      have hdiv : (e (m, y)).1 / P.N_buf = m.1 := by
+        dsimp [e]; rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
+          Nat.div_eq_of_lt y.2, zero_add]
+      have hmod : (e (m, y)).1 % P.N_buf = y.1 := by
+        dsimp [e]; rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt y.2]
+      rw [permTestToLossTable_c_eq T D r0 rt rfl heq_XM heq_Q heq_A (e (m, y)) q act]
+      have hx_c : (Fin.cast heq_XM (e (m, y))).1 = (e (m, y)).1 := fin_val_cast_p3b _ _
+      have ha_c : (Fin.cast heq_A act).1 = act.1 := fin_val_cast_p3b _ _
+      have hq_c : (Fin.cast heq_Q q).1 = qIdx.1 := rfl
+      have hy_fin : (⟨(Fin.cast heq_XM (e (m, y))).1 % P.N_buf,
+          Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = y := by
+        ext; rw [hx_c]; exact hmod
+      have ha_fin : (⟨(Fin.cast heq_A act).1 % P.N_buf,
+          Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = aBuf := by
+        ext; rw [ha_c]; exact hact_mod
+      have ha_lt_c : (Fin.cast heq_A act).1 < P.q * P.N_buf := by rw [ha_c]; exact ha_lt
+      have hdiv_c : (Fin.cast heq_XM (e (m, y))).1 / P.N_buf = m.1 := by rw [hx_c]; exact hdiv
+      have hact_div_c : (Fin.cast heq_A act).1 / P.N_buf = aMain.1 := by
+        rw [ha_c]; exact hact_div
+      simp only [ha_lt_c, ↓reduceIte, hdiv_c, hact_div_c, hq_c, hy_fin, ha_fin,
+        Rat.cast_div, Rat.cast_add]
+      ring
+    simp_rw [hterm, ← finset_sum_div]
+    congr 1
+    have hsplit_my : ∑ m : Fin P.M0, ∑ y : Fin P.N_buf,
+        p (e (m, y)) * ((mainQuestionCostQ T P m.1 qIdx.1 aMain.1 : ℝ) +
+          (bufCostQ P y aBuf : ℝ)) =
+        (∑ m : Fin P.M0, ∑ y : Fin P.N_buf,
+          p (e (m, y)) * (mainQuestionCostQ T P m.1 qIdx.1 aMain.1 : ℝ)) +
+        ∑ m : Fin P.M0, ∑ y : Fin P.N_buf, p (e (m, y)) * (bufCostQ P y aBuf : ℝ) := by
+      rw [← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl (fun m _ => by rw [← Finset.sum_add_distrib]; refine
+        Finset.sum_congr rfl (fun y _ => by ring))
+    rw [hsplit_my]
+    congr 1
+    · refine Finset.sum_congr rfl (fun m _ => ?_)
+      rw [← Finset.sum_mul]
+      refine congrArg (· * _) (Finset.sum_congr rfl (fun y _ => congrArg p (Fin.ext rfl)))
+    · rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun y _ => ?_)
+      rw [← Finset.sum_mul]
+      refine congrArg (· * _) (Finset.sum_congr rfl (fun m _ => congrArg p (Fin.ext rfl)))
+  rw [hsum_split]
+  refine div_le_div_of_nonneg_right ?_ hden_pos.le
+  have hmbl : (∑ m : Fin P.M0, p_main m * (mainQuestionCostQ T P m.1 qIdx.1 aMain.1 : ℝ)) =
+      mainBayesLoss T P qIdx p_main := haMain.symm
+  rw [hmbl]
+  have hsup := Finset.le_sup' (fun q' : Fin (P.M0 * P.M0 + P.M0 ^ P.q) =>
+      mainBayesLoss T P q' p_main) (Finset.mem_univ qIdx)
+  linarith
+
+lemma mainIdxEncode_eta (P : CompilerParams) (m : Fin P.M0) :
+    mainIdxEncode P (mainRaw P m.1) (mainSig P m.1) (mainTag P m.1) = m := by
+  unfold mainIdxEncode mainRaw mainSig mainTag
+  set hq : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  set L : ℕ := 4 + P.lSig
+  have hu : (fun i : Fin L => if h : i.1 < 4 then
+      natToTuple hq L (m.1 % P.q ^ L) ⟨i.1, by omega⟩
+      else natToTuple hq L (m.1 % P.q ^ L) ⟨4 + (i.1 - 4), by omega⟩) =
+      natToTuple hq L (m.1 % P.q ^ L) := by
+    ext i
+    by_cases hi : i.1 < 4
+    · simp [hi]
+    · have heq : (⟨4 + (i.1 - 4), by omega⟩ : Fin L) = i := by ext; omega
+      simp [hi, heq]
+  rw [hu, tupleToNat_natToTuple hq L (m.1 % P.q ^ L) (Nat.mod_lt _ (pow_pos hq L))]
+  have hdiv_lt : m.1 / P.q ^ L < P.T_tag := by
+    have hm := m.2
+    unfold CompilerParams.M0 at hm
+    exact Nat.div_lt_of_lt_mul (by simpa [mul_comm] using hm)
+  ext
+  rw [Nat.mod_eq_of_lt hdiv_lt, Nat.div_add_mod']
+
+private lemma findAffineDatum_shift_any_imp (q j d3 dm : ℕ) (hq : 0 < q) (obsA obsB : ℕ → ℕ)
+    (hA_lt : ∀ t : Fin q, obsA t.1 < q)
+    (hrel : ∀ t : Fin q, obsB ((t.1 + d3) % q) = (obsA t.1 + dm) % q)
+    (hex : ∃ γB < q, q - 1 ≤
+      ((List.range q).filter (fun t => decide (affineMarker q j γB t = obsB t))).length) :
+    ∃ γA < q, q - 1 ≤
+      ((List.range q).filter (fun t => decide (affineMarker q j γA t = obsA t))).length := by
+  obtain ⟨γB, _, hcnt⟩ := hex
+  let γA := (γB + (2 * j + 1) * d3 + (q - dm % q)) % q
+  refine ⟨γA, Nat.mod_lt _ hq, ?_⟩
+  rw [list_range_filter_len_eq_fin_card] at hcnt ⊢
+  let f : Fin q → Fin q := fun t => ⟨(t.1 + d3) % q, Nat.mod_lt _ hq⟩
+  let g : Fin q → Fin q := fun t' => ⟨(t'.1 + (q - d3 % q)) % q, Nat.mod_lt _ hq⟩
+  have hfg : ∀ t' : Fin q, f (g t') = t' := by
+    intro t'; ext; dsimp [f, g]
+    rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+    have hd_lt : d3 % q < q := Nat.mod_lt _ hq
+    have hmod := Nat.div_add_mod d3 q
+    have h1 : t'.1 + (q - d3 % q) + d3 = t'.1 + (d3 / q + 1) * q := by
+      rw [Nat.add_mul, one_mul, mul_comm (d3 / q) q]; omega
+    rw [h1, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt t'.2]
+  have hgf : ∀ t : Fin q, g (f t) = t := by
+    intro t; ext; dsimp [f, g]
+    rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+    have hd_lt : d3 % q < q := Nat.mod_lt _ hq
+    have hmod := Nat.div_add_mod d3 q
+    have h1 : t.1 + d3 + (q - d3 % q) = t.1 + (d3 / q + 1) * q := by
+      rw [Nat.add_mul, one_mul, mul_comm (d3 / q) q]; omega
+    rw [h1, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt t.2]
+  have hcard_eq : (Finset.univ.filter (fun t' : Fin q =>
+      decide (affineMarker q j γB t'.1 = obsB t'.1) = true)).card =
+      (Finset.univ.filter (fun t : Fin q =>
+      decide (affineMarker q j γB (f t).1 = obsB (f t).1) = true)).card := by
+    symm
+    refine Finset.card_nbij' f g ?_ ?_ (fun t _ => hgf t) (fun t' _ => hfg t')
+    · intro t ht; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ht ⊢; exact ht
+    · intro t' ht'; simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ht' ⊢
+      rwa [hfg t']
+  rw [hcard_eq] at hcnt
+  refine le_trans hcnt (Finset.card_le_card (fun t ht => ?_))
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, decide_eq_true_eq] at ht ⊢
+  have hm_eq : affineMarker q j γB (f t).1 = (obsA t.1 + dm) % q := ht.trans (hrel t)
+  have haff : affineMarker q j γB (f t).1 = (affineMarker q j γA t.1 + dm) % q := by
+    unfold affineMarker γA; dsimp [f]
+    have hdm_lt : dm % q < q := Nat.mod_lt _ hq
+    have hmod := Nat.div_add_mod dm q
+    have hsum1 : ((2 * j + 1) * t.1 + (γB + (2 * j + 1) * d3 + (q - dm % q)) + dm) =
+        ((2 * j + 1) * (t.1 + d3) + γB) + (dm / q + 1) * q := by
+      have h1 : (q - dm % q) + dm = (dm / q + 1) * q := by
+        rw [Nat.add_mul, one_mul, mul_comm (dm / q) q]; omega
+      calc
+        (2 * j + 1) * t.1 + (γB + (2 * j + 1) * d3 + (q - dm % q)) + dm
+            = (2 * j + 1) * t.1 + (2 * j + 1) * d3 + γB + ((q - dm % q) + dm) := by ring
+        _ = (2 * j + 1) * (t.1 + d3) + γB + (dm / q + 1) * q := by rw [h1]; ring
+    calc
+      ((2 * j + 1) * ((t.1 + d3) % q) + γB) % q
+          = ((2 * j + 1) * (t.1 + d3) + γB) % q := by
+            rw [Nat.add_mod, Nat.mul_mod (2 * j + 1), Nat.mod_mod, ← Nat.mul_mod, ← Nat.add_mod]
+      _ = (((2 * j + 1) * (t.1 + d3) + γB) + (dm / q + 1) * q) % q :=
+            (Nat.add_mul_mod_self_right _ _ _).symm
+      _ = ((2 * j + 1) * t.1 + (γB + (2 * j + 1) * d3 + (q - dm % q)) + dm) % q := by
+            rw [hsum1]
+      _ = ((2 * j + 1) * t.1 + (γB + (2 * j + 1) * d3 + (q - dm % q)) % q + dm) % q := by
+            rw [Nat.add_mod _ dm, Nat.add_mod ((2 * j + 1) * t.1), Nat.mod_mod,
+              ← Nat.add_mod ((2 * j + 1) * t.1), ← Nat.add_mod _ dm]
+      _ = (((2 * j + 1) * t.1 + γA) % q + dm) % q := by
+            rw [Nat.add_mod _ dm, Nat.mod_mod, ← Nat.add_mod _ dm]
+  have hmod_cancel : (affineMarker q j γA t.1 + dm) % q = (obsA t.1 + dm) % q := by
+    rw [← haff, hm_eq]
+  have hlt1 : affineMarker q j γA t.1 < q := Nat.mod_lt _ hq
+  have hlt2 : obsA t.1 < q := hA_lt t
+  have hdm_lt : dm % q < q := Nat.mod_lt _ hq
+  have hmod := Nat.div_add_mod dm q
+  have hcancel : ∀ x : ℕ, x < q → (x + dm + (q - dm % q)) % q = x := fun x hx => by
+    have h1 : x + dm + (q - dm % q) = x + (dm / q + 1) * q := by
+      rw [Nat.add_mul, one_mul, mul_comm (dm / q) q]; omega
+    rw [h1, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hx]
+  calc
+    affineMarker q j γA t.1
+        = ((affineMarker q j γA t.1 + dm) + (q - dm % q)) % q := (hcancel _ hlt1).symm
+    _ = ((affineMarker q j γA t.1 + dm) % q + (q - dm % q)) % q := by
+          rw [Nat.add_mod _ (q - dm % q), Nat.mod_mod, ← Nat.add_mod _ (q - dm % q)]
+    _ = ((obsA t.1 + dm) % q + (q - dm % q)) % q := by rw [hmod_cancel]
+    _ = ((obsA t.1 + dm) + (q - dm % q)) % q := by
+          rw [Nat.add_mod _ (q - dm % q), Nat.mod_mod, ← Nat.add_mod _ (q - dm % q)]
+    _ = obsA t.1 := hcancel _ hlt2
+
+private lemma findAffineDatum_shift_eq (q mWords : ℕ) (hq : 0 < q) (d3 dm : ℕ)
+    (obs1 obs2 : ℕ → ℕ)
+    (h1_lt : ∀ t : Fin q, obs1 t.1 < q) (h2_lt : ∀ t : Fin q, obs2 t.1 < q)
+    (hrel : ∀ t : Fin q, obs2 ((t.1 + d3) % q) = (obs1 t.1 + dm) % q) :
+    findAffineDatum q mWords obs2 = findAffineDatum q mWords obs1 := by
+  unfold findAffineDatum
+  congr 1; funext j
+  simp only [Bool.eq_iff_iff, List.any_iff_exists, List.mem_range, decide_eq_true_eq]
+  constructor
+  · exact findAffineDatum_shift_any_imp q j d3 dm hq obs1 obs2 h1_lt hrel
+  · refine findAffineDatum_shift_any_imp q j (q - d3 % q) (q - dm % q) hq obs2 obs1 h2_lt ?_
+    intro t'
+    let t : Fin q := ⟨(t'.1 + (q - d3 % q)) % q, Nat.mod_lt _ hq⟩
+    have htf : (t.1 + d3) % q = t'.1 := by
+      dsimp [t]
+      rw [Nat.add_mod, Nat.mod_mod, ← Nat.add_mod]
+      have hd_lt : d3 % q < q := Nat.mod_lt _ hq
+      have hmod := Nat.div_add_mod d3 q
+      have h1 : t'.1 + (q - d3 % q) + d3 = t'.1 + (d3 / q + 1) * q := by
+        rw [Nat.add_mul, one_mul, mul_comm (d3 / q) q]; omega
+      rw [h1, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt t'.2]
+    have h1 := hrel t
+    rw [htf] at h1
+    have hdm_lt : dm % q < q := Nat.mod_lt _ hq
+    have hmod := Nat.div_add_mod dm q
+    calc
+      obs1 t.1 = (obs1 t.1 + (dm / q + 1) * q) % q := by
+            rw [Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt (h1_lt t)]
+      _ = (obs1 t.1 + dm + (q - dm % q)) % q := by
+            congr 1; rw [Nat.add_mul, one_mul, mul_comm (dm / q) q]; omega
+      _ = ((obs1 t.1 + dm) % q + (q - dm % q)) % q := by
+            rw [Nat.add_mod _ (q - dm % q), Nat.mod_mod, ← Nat.add_mod _ (q - dm % q)]
+      _ = (obs2 t'.1 + (q - dm % q)) % q := by rw [← h1]
+
+/-- Permutation on `Fin P.M0` shifting `(raw, sig, tag)` by `(dRaw, dSig, dTag)`. -/
+def shiftPermM (P : CompilerParams) (dRaw : Fin 4 → Fin P.q)
+    (dSig : Fin P.lSig → Fin P.q) (dTag : Fin P.T_tag) : Equiv.Perm (Fin P.M0) where
+  toFun m := mainIdxEncode P (fun r => mainRaw P m.1 r + dRaw r)
+    (fun ℓ => mainSig P m.1 ℓ + dSig ℓ) (mainTag P m.1 + dTag)
+  invFun m := mainIdxEncode P (fun r => mainRaw P m.1 r - dRaw r)
+    (fun ℓ => mainSig P m.1 ℓ - dSig ℓ) (mainTag P m.1 - dTag)
+  left_inv m := by
+    simp only [mainRaw_mainIdxEncode, mainSig_mainIdxEncode, mainTag_mainIdxEncode,
+      add_sub_cancel_right]
+    exact mainIdxEncode_eta P m
+  right_inv m := by
+    simp only [mainRaw_mainIdxEncode, mainSig_mainIdxEncode, mainTag_mainIdxEncode,
+      sub_add_cancel]
+    exact mainIdxEncode_eta P m
+
+private lemma shiftPermM_fields (P : CompilerParams) (dRaw : Fin 4 → Fin P.q)
+    (dSig : Fin P.lSig → Fin P.q) (dTag : Fin P.T_tag) (m : Fin P.M0) :
+    (∀ r, mainRaw P (shiftPermM P dRaw dSig dTag m).1 r = mainRaw P m.1 r + dRaw r) ∧
+    (∀ ℓ, mainSig P (shiftPermM P dRaw dSig dTag m).1 ℓ = mainSig P m.1 ℓ + dSig ℓ) ∧
+    mainTag P (shiftPermM P dRaw dSig dTag m).1 = mainTag P m.1 + dTag :=
+  ⟨fun r => mainRaw_mainIdxEncode P _ _ _ r,
+   fun ℓ => mainSig_mainIdxEncode P _ _ _ ℓ,
+   mainTag_mainIdxEncode P _ _ _⟩
+
+/-- Permutation on `Fin P.M` shifting `(raw, sig, tag, buf)` by decoded shift `s : Fin P.M`. -/
+def shiftPermX (P : CompilerParams) (s : Fin P.M) : Equiv.Perm (Fin P.M) :=
+  let hN := P.N_buf_bounds.1
+  let ms := s.1 / P.N_buf
+  let bs : Fin P.N_buf := ⟨s.1 % P.N_buf, Nat.mod_lt _ hN⟩
+  let σM := shiftPermM P (mainRaw P ms) (mainSig P ms) (mainTag P ms)
+  { toFun := fun x =>
+      let m : Fin P.M0 := ⟨x.1 / P.N_buf, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact x.2)⟩
+      let b : Fin P.N_buf := ⟨x.1 % P.N_buf, Nat.mod_lt _ hN⟩
+      ⟨(σM m).1 * P.N_buf + (b + bs).1, by
+        unfold CompilerParams.M
+        calc
+          (σM m).1 * P.N_buf + (b + bs).1 < (σM m).1 * P.N_buf + P.N_buf :=
+            Nat.add_lt_add_left (b + bs).2 _
+          _ = ((σM m).1 + 1) * P.N_buf := by ring
+          _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ (σM m).2⟩
+    invFun := fun x =>
+      let m : Fin P.M0 := ⟨x.1 / P.N_buf, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact x.2)⟩
+      let b : Fin P.N_buf := ⟨x.1 % P.N_buf, Nat.mod_lt _ hN⟩
+      ⟨(σM.symm m).1 * P.N_buf + (b - bs).1, by
+        unfold CompilerParams.M
+        calc
+          (σM.symm m).1 * P.N_buf + (b - bs).1 < (σM.symm m).1 * P.N_buf + P.N_buf :=
+            Nat.add_lt_add_left (b - bs).2 _
+          _ = ((σM.symm m).1 + 1) * P.N_buf := by ring
+          _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ (σM.symm m).2⟩
+    left_inv := fun x => by
+      dsimp
+      have hdiv : ∀ (a : Fin P.M0) (c : Fin P.N_buf), (a.1 * P.N_buf + c.1) / P.N_buf = a.1 :=
+        fun a c => by
+          rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN, Nat.div_eq_of_lt c.2, zero_add]
+      have hmod : ∀ (a : Fin P.M0) (c : Fin P.N_buf), (a.1 * P.N_buf + c.1) % P.N_buf = c.1 :=
+        fun a c => by
+          rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt c.2]
+      ext
+      simp only [hdiv, hmod, Fin.eta, Equiv.symm_apply_apply, add_sub_cancel_right]
+      exact Nat.div_add_mod' x.1 P.N_buf
+    right_inv := fun x => by
+      dsimp
+      have hdiv : ∀ (a : Fin P.M0) (c : Fin P.N_buf), (a.1 * P.N_buf + c.1) / P.N_buf = a.1 :=
+        fun a c => by
+          rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN, Nat.div_eq_of_lt c.2, zero_add]
+      have hmod : ∀ (a : Fin P.M0) (c : Fin P.N_buf), (a.1 * P.N_buf + c.1) % P.N_buf = c.1 :=
+        fun a c => by
+          rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt c.2]
+      ext
+      simp only [hdiv, hmod, Fin.eta, Equiv.apply_symm_apply, sub_add_cancel]
+      exact Nat.div_add_mod' x.1 P.N_buf }
+
+private lemma shiftPermX_transitive_unique (P : CompilerParams) (x0 y : Fin P.M) :
+    ∃! s : Fin P.M, shiftPermX P s x0 = y := by
+  have hN := P.N_buf_bounds.1
+  let m0 : Fin P.M0 := ⟨x0.1 / P.N_buf, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact x0.2)⟩
+  let b0 : Fin P.N_buf := ⟨x0.1 % P.N_buf, Nat.mod_lt _ hN⟩
+  let m1 : Fin P.M0 := ⟨y.1 / P.N_buf, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact y.2)⟩
+  let b1 : Fin P.N_buf := ⟨y.1 % P.N_buf, Nat.mod_lt _ hN⟩
+  let ms := mainIdxEncode P (fun r => mainRaw P m1.1 r - mainRaw P m0.1 r)
+    (fun ℓ => mainSig P m1.1 ℓ - mainSig P m0.1 ℓ) (mainTag P m1.1 - mainTag P m0.1)
+  let bs := b1 - b0
+  let s : Fin P.M := ⟨ms.1 * P.N_buf + bs.1, by
+    unfold CompilerParams.M
+    calc
+      ms.1 * P.N_buf + bs.1 < ms.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left bs.2 _
+      _ = (ms.1 + 1) * P.N_buf := by ring
+      _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ ms.2⟩
+  refine ⟨s, ?_, ?_⟩
+  · ext
+    have hs_div : s.1 / P.N_buf = ms.1 := by
+      dsimp [s]; rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN,
+        Nat.div_eq_of_lt bs.2, zero_add]
+    have hs_mod : s.1 % P.N_buf = bs.1 := by
+      dsimp [s]; rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt bs.2]
+    dsimp [shiftPermX]
+    rw [hs_div, hs_mod]
+    have hσM : shiftPermM P (mainRaw P ms.1) (mainSig P ms.1) (mainTag P ms.1) m0 = m1 := by
+      unfold shiftPermM
+      dsimp [ms]
+      simp only [mainRaw_mainIdxEncode, mainSig_mainIdxEncode, mainTag_mainIdxEncode,
+        sub_add_cancel]
+      exact mainIdxEncode_eta P m1
+    rw [hσM]
+    have hbx : (⟨bs.1, Nat.mod_lt _ hN⟩ : Fin P.N_buf) = bs := Fin.ext rfl
+    have hadd : b0 + bs = b1 := sub_add_cancel b1 b0
+    rw [hbx, show (⟨x0.1 % P.N_buf, Nat.mod_lt _ hN⟩ : Fin P.N_buf) = b0 from rfl, hadd]
+    dsimp [b1, m1]
+    exact Nat.div_add_mod' y.1 P.N_buf
+  · intro s' hs'
+    have hs'_div : s'.1 / P.N_buf < P.M0 := Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact s'.2)
+    have hx_eq : (shiftPermX P s' x0).1 = y.1 := congrArg Fin.val hs'
+    have hdiv_y : ((shiftPermX P s' x0).1) / P.N_buf = y.1 / P.N_buf := congrArg (· / P.N_buf) hx_eq
+    have hmod_y : ((shiftPermX P s' x0).1) % P.N_buf = y.1 % P.N_buf := congrArg (· % P.N_buf) hx_eq
+    dsimp [shiftPermX] at hdiv_y hmod_y
+    rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN, Nat.div_eq_of_lt (Fin.isLt _),
+      zero_add] at hdiv_y
+    rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (Fin.isLt _)] at hmod_y
+    have hσ_eq : shiftPermM P (mainRaw P (s'.1 / P.N_buf)) (mainSig P (s'.1 / P.N_buf))
+        (mainTag P (s'.1 / P.N_buf)) m0 = m1 := Fin.ext hdiv_y
+    have hfields := shiftPermM_fields P (mainRaw P (s'.1 / P.N_buf))
+      (mainSig P (s'.1 / P.N_buf)) (mainTag P (s'.1 / P.N_buf)) m0
+    have hr_s : ∀ r, mainRaw P (s'.1 / P.N_buf) r = mainRaw P m1.1 r - mainRaw P m0.1 r := by
+      intro r
+      have h1 := hfields.1 r
+      rw [hσ_eq] at h1
+      exact eq_sub_of_add_eq' h1.symm
+    have hsg_s : ∀ ℓ, mainSig P (s'.1 / P.N_buf) ℓ = mainSig P m1.1 ℓ - mainSig P m0.1 ℓ := by
+      intro ℓ
+      have h1 := hfields.2.1 ℓ
+      rw [hσ_eq] at h1
+      exact eq_sub_of_add_eq' h1.symm
+    have htg_s : mainTag P (s'.1 / P.N_buf) = mainTag P m1.1 - mainTag P m0.1 := by
+      have h1 := hfields.2.2
+      rw [hσ_eq] at h1
+      exact eq_sub_of_add_eq' h1.symm
+    have hm_s' : (⟨s'.1 / P.N_buf, hs'_div⟩ : Fin P.M0) = ms := by
+      rw [← mainIdxEncode_eta P ⟨s'.1 / P.N_buf, hs'_div⟩]
+      dsimp [ms]
+      congr 1 <;> [exact funext hr_s; exact funext hsg_s; exact htg_s]
+    have hb_s' : (⟨s'.1 % P.N_buf, Nat.mod_lt _ hN⟩ : Fin P.N_buf) = bs := by
+      have hb_eq : b0 + ⟨s'.1 % P.N_buf, Nat.mod_lt _ hN⟩ = b1 := Fin.ext hmod_y
+      dsimp [bs]
+      exact eq_sub_of_add_eq' hb_eq
+    ext
+    dsimp [s]
+    rw [← congrArg Fin.val hm_s', ← congrArg Fin.val hb_s']
+    exact Nat.div_add_mod' s'.1 P.N_buf
+
+private lemma empiricalCounts_perm_image {q : ℕ} (σ : Equiv.Perm (Fin q)) (vals : Fin q → Fin q)
+    (x : Fin q) :
+    empiricalCounts q (fun r => σ (vals r)) (σ x) = empiricalCounts q vals x := by
+  unfold empiricalCounts
+  congr 1; ext r; simp [σ.apply_eq_iff_eq]
+
+private lemma dU_empQ_perm {q : ℕ} (σ : Equiv.Perm (Fin q)) (vals : Fin q → Fin q) :
+    dU_empQ q (fun r => σ (vals r)) = dU_empQ q vals := by
+  unfold dU_empQ
+  congr 1
+  refine congrArg Nat.cast ?_
+  rw [← Equiv.sum_comp σ]
+  refine Finset.sum_congr rfl (fun x _ => ?_)
+  rw [empiricalCounts_perm_image]
+
+private lemma V_empQ_perm {q : ℕ} (σ : Equiv.Perm (Fin q)) (vals : Fin q → Fin q) :
+    V_empQ q (fun r => σ (vals r)) = V_empQ q vals := by
+  unfold V_empQ
+  have hsup : Finset.univ.sup (empiricalCounts q (fun r => σ (vals r))) =
+      Finset.univ.sup (empiricalCounts q vals) := by
+    refine le_antisymm ?_ ?_
+    · refine Finset.sup_le (fun y _ => ?_)
+      rw [← σ.apply_symm_apply y, empiricalCounts_perm_image]
+      exact Finset.le_sup (Finset.mem_univ (σ.symm y))
+    · refine Finset.sup_le (fun x _ => ?_)
+      rw [← empiricalCounts_perm_image σ vals x]
+      exact Finset.le_sup (Finset.mem_univ (σ x))
+  rw [hsup, dU_empQ_perm]
+
+private lemma F_empQ_perm {q : ℕ} (σ : Equiv.Perm (Fin q)) (vals : Fin q → Fin q) :
+    F_empQ q (fun r => σ (vals r)) = F_empQ q vals := by
+  unfold F_empQ; rw [dU_empQ_perm]
+
+private lemma isNearPrototypeQ_perm {q : ℕ} (σ : Equiv.Perm (Fin q)) (vals : Fin q → Fin q) :
+    isNearPrototypeQ q (fun r => σ (vals r)) = isNearPrototypeQ q vals := by
+  unfold isNearPrototypeQ
+  have hsup : Finset.univ.sup (empiricalCounts q (fun r => σ (vals r))) =
+      Finset.univ.sup (empiricalCounts q vals) := by
+    refine le_antisymm ?_ ?_
+    · refine Finset.sup_le (fun y _ => ?_)
+      rw [← σ.apply_symm_apply y, empiricalCounts_perm_image]
+      exact Finset.le_sup (Finset.mem_univ (σ.symm y))
+    · refine Finset.sup_le (fun x _ => ?_)
+      rw [← empiricalCounts_perm_image σ vals x]
+      exact Finset.le_sup (Finset.mem_univ (σ x))
+  rw [hsup, dU_empQ_perm]
+
+private lemma isPureTuple_perm {q : ℕ} (hq : 0 < q) (σ : Equiv.Perm (Fin q))
+    (vals : Fin q → Fin q) :
+    isPureTuple q hq (fun r => σ (vals r)) = isPureTuple q hq vals := by
+  unfold isPureTuple; simp [σ.apply_eq_iff_eq]
+
+private lemma isLatinTuple_perm {q : ℕ} (σ : Equiv.Perm (Fin q)) (vals : Fin q → Fin q) :
+    isLatinTuple q (fun r => σ (vals r)) = isLatinTuple q vals := by
+  unfold isLatinTuple
+  simp only [Bool.eq_iff_iff, decide_eq_true_eq]
+  constructor
+  · intro h x; obtain ⟨r, hr⟩ := h (σ x); exact ⟨r, σ.injective hr⟩
+  · intro h y; obtain ⟨r, hr⟩ := h (σ.symm y); exact ⟨r, by rw [hr, σ.apply_symm_apply]⟩
+
+private lemma shiftPermX_table_equiv (T : PermTest) (D r0 rt : ℚ)
+    (s : Fin (permTestToLossTable T D r0 rt).X) :
+    let L := permTestToLossTable T D r0 rt
+    let P := compilerParamsOf T D r0 rt
+    ∃ (qShift : Equiv.Perm (Fin L.Q)) (aShift : Fin L.Q → Equiv.Perm (Fin L.A)),
+      ∀ x q a, L.c (shiftPermX P s x) (qShift q) (aShift q a) = L.c x q a := by
+  intro L P
+  have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
+  have hM0_pos : 0 < P.M0 := by
+    unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
+  let ms := s.1 / P.N_buf
+  let bs : Fin P.N_buf := ⟨s.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+  let dRaw := mainRaw P ms
+  let dSig := mainSig P ms
+  let dTag := mainTag P ms
+  let σM : Equiv.Perm (Fin P.M0) := shiftPermM P dRaw dSig dTag
+  let qFun : Equiv.Perm (Fin P.M0) → Fin L.Q → Fin L.Q := fun π q =>
+    if hq : q.1 < P.M0 * P.M0 then
+      let m1 : Fin P.M0 := ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩
+      let m2 : Fin P.M0 := ⟨q.1 % P.M0, Nat.mod_lt _ hM0_pos⟩
+      ⟨(π m1).1 * P.M0 + (π m2).1, by
+        change (π m1).1 * P.M0 + (π m2).1 < P.M0 * P.M0 + P.M0 ^ P.q
+        have hlt : (π m1).1 * P.M0 + (π m2).1 < P.M0 * P.M0 := by
+          calc
+            (π m1).1 * P.M0 + (π m2).1 < (π m1).1 * P.M0 + P.M0 := Nat.add_lt_add_left (π m2).2 _
+            _ = ((π m1).1 + 1) * P.M0 := by ring
+            _ ≤ P.M0 * P.M0 := Nat.mul_le_mul_right _ (π m1).2
+        omega⟩
+    else
+      let pIdx := q.1 - P.M0 * P.M0
+      let xs := natToTuple hM0_pos P.q pIdx
+      let tup := tupleToNat P.M0 P.q (fun r => π (xs r))
+      ⟨P.M0 * P.M0 + tup, by
+        change P.M0 * P.M0 + tup < P.M0 * P.M0 + P.M0 ^ P.q
+        have htup := tupleToNat_lt hM0_pos P.q (fun r => π (xs r))
+        omega⟩
+  have hqFun_comp : ∀ (π₁ π₂ : Equiv.Perm (Fin P.M0)) (q : Fin L.Q),
+      qFun π₁ (qFun π₂ q) = qFun (π₁ * π₂) q := by
+    intro π₁ π₂ q
+    by_cases hq : q.1 < P.M0 * P.M0
+    · dsimp [qFun]
+      have hlt2 : (π₂ ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩).1 * P.M0 +
+          (π₂ ⟨q.1 % P.M0, Nat.mod_lt _ hM0_pos⟩).1 < P.M0 * P.M0 := by
+        calc
+          _ < (π₂ ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩).1 * P.M0 + P.M0 :=
+            Nat.add_lt_add_left (Fin.isLt _) _
+          _ = ((π₂ ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩).1 + 1) * P.M0 := by ring
+          _ ≤ P.M0 * P.M0 := Nat.mul_le_mul_right _ (Fin.isLt _)
+      simp only [hq, ↓reduceDIte, hlt2]
+      ext
+      have hdiv : ((π₂ ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩).1 * P.M0 +
+          (π₂ ⟨q.1 % P.M0, Nat.mod_lt _ hM0_pos⟩).1) / P.M0 =
+          (π₂ ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩).1 := by
+        rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hM0_pos,
+          Nat.div_eq_of_lt (Fin.isLt _), zero_add]
+      have hmod : ((π₂ ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩).1 * P.M0 +
+          (π₂ ⟨q.1 % P.M0, Nat.mod_lt _ hM0_pos⟩).1) % P.M0 =
+          (π₂ ⟨q.1 % P.M0, Nat.mod_lt _ hM0_pos⟩).1 := by
+        rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (Fin.isLt _)]
+      have hm1 : (⟨((π₂ ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩).1 * P.M0 +
+          (π₂ ⟨q.1 % P.M0, Nat.mod_lt _ hM0_pos⟩).1) / P.M0,
+          Nat.div_lt_of_lt_mul hlt2⟩ : Fin P.M0) = π₂ ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩ := by
+        ext; exact hdiv
+      have hm2 : (⟨((π₂ ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq⟩).1 * P.M0 +
+          (π₂ ⟨q.1 % P.M0, Nat.mod_lt _ hM0_pos⟩).1) % P.M0,
+          Nat.mod_lt _ hM0_pos⟩ : Fin P.M0) = π₂ ⟨q.1 % P.M0, Nat.mod_lt _ hM0_pos⟩ := by
+        ext; exact hmod
+      rw [hm1, hm2]; rfl
+    · dsimp [qFun]
+      have htup2 : tupleToNat P.M0 P.q (fun r => π₂ (natToTuple hM0_pos P.q (q.1 - P.M0 *
+          P.M0) r)) <
+          P.M0 ^ P.q := tupleToNat_lt hM0_pos P.q _
+      have hge2 : ¬ (P.M0 * P.M0 + tupleToNat P.M0 P.q
+          (fun r => π₂ (natToTuple hM0_pos P.q (q.1 - P.M0 * P.M0) r)) < P.M0 * P.M0) := by omega
+      simp only [hq, ↓reduceDIte, hge2]
+      ext
+      rw [show P.M0 * P.M0 + tupleToNat P.M0 P.q _ - P.M0 * P.M0 =
+          tupleToNat P.M0 P.q (fun r => π₂ (natToTuple hM0_pos P.q (q.1 - P.M0 * P.M0) r)) from by
+          omega]
+      rw [natToTuple_tupleToNat hM0_pos P.q]
+      rfl
+  have hqFun_one : ∀ q : Fin L.Q, qFun 1 q = q := by
+    intro q
+    by_cases hq : q.1 < P.M0 * P.M0
+    · dsimp [qFun]; simp only [hq, ↓reduceDIte, Equiv.Perm.one_apply]
+      ext; exact Nat.div_add_mod' q.1 P.M0
+    · dsimp [qFun]; simp only [hq, ↓reduceDIte, Equiv.Perm.one_apply]
+      have hlt_q : q.1 - P.M0 * P.M0 < P.M0 ^ P.q := by
+        have hq' : q.1 < P.M0 * P.M0 + P.M0 ^ P.q := q.2
+        omega
+      ext
+      rw [tupleToNat_natToTuple hM0_pos P.q (q.1 - P.M0 * P.M0) hlt_q]
+      omega
+  let qShift : Equiv.Perm (Fin L.Q) :=
+    { toFun := qFun σM
+      invFun := qFun σM.symm
+      left_inv := fun q => by
+        change qFun σM⁻¹ (qFun σM q) = q
+        rw [hqFun_comp, inv_mul_cancel, hqFun_one]
+      right_inv := fun q => by
+        change qFun σM (qFun σM⁻¹ q) = q
+        rw [hqFun_comp, mul_inv_cancel, hqFun_one] }
+  let aShift : Fin L.Q → Equiv.Perm (Fin L.A) := fun _ =>
+    { toFun := fun a =>
+        if ha : a.1 < P.q * P.N_buf then
+          let aM := a.1 / P.N_buf
+          let aB : Fin P.N_buf := ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+          ⟨aM * P.N_buf + (aB + bs).1, by
+            change aM * P.N_buf + (aB + bs).1 < 2 * (P.q * P.N_buf)
+            have haM : aM < P.q := Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact ha)
+            calc
+              aM * P.N_buf + (aB + bs).1 < aM * P.N_buf + P.N_buf :=
+                Nat.add_lt_add_left (aB + bs).2 _
+              _ = (aM + 1) * P.N_buf := by ring
+              _ ≤ P.q * P.N_buf := Nat.mul_le_mul_right _ haM
+              _ < 2 * (P.q * P.N_buf) := by
+                have hpos : 0 < P.q * P.N_buf := Nat.mul_pos hq_pos hN_pos
+                omega⟩
+        else a
+      invFun := fun a =>
+        if ha : a.1 < P.q * P.N_buf then
+          let aM := a.1 / P.N_buf
+          let aB : Fin P.N_buf := ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+          ⟨aM * P.N_buf + (aB - bs).1, by
+            change aM * P.N_buf + (aB - bs).1 < 2 * (P.q * P.N_buf)
+            have haM : aM < P.q := Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact ha)
+            calc
+              aM * P.N_buf + (aB - bs).1 < aM * P.N_buf + P.N_buf :=
+                Nat.add_lt_add_left (aB - bs).2 _
+              _ = (aM + 1) * P.N_buf := by ring
+              _ ≤ P.q * P.N_buf := Nat.mul_le_mul_right _ haM
+              _ < 2 * (P.q * P.N_buf) := by
+                have hpos : 0 < P.q * P.N_buf := Nat.mul_pos hq_pos hN_pos
+                omega⟩
+        else a
+      left_inv := fun a => by
+        by_cases ha : a.1 < P.q * P.N_buf
+        · have haM : a.1 / P.N_buf < P.q := Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact ha)
+          have hlt' : (a.1 / P.N_buf) * P.N_buf +
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs).1 < P.q * P.N_buf := by
+            calc
+              _ < (a.1 / P.N_buf) * P.N_buf + P.N_buf := Nat.add_lt_add_left (Fin.isLt _) _
+              _ = (a.1 / P.N_buf + 1) * P.N_buf := by ring
+              _ ≤ P.q * P.N_buf := Nat.mul_le_mul_right _ haM
+          dsimp; simp only [ha, ↓reduceDIte, hlt']
+          have hdiv : ((a.1 / P.N_buf) * P.N_buf +
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs).1) / P.N_buf = a.1 / P.N_buf := by
+            rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
+              Nat.div_eq_of_lt (Fin.isLt _), zero_add]
+          have hmod : ((a.1 / P.N_buf) * P.N_buf +
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs).1) % P.N_buf =
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs).1 := by
+            rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (Fin.isLt _)]
+          have hb_eq : (⟨((a.1 / P.N_buf) * P.N_buf +
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs).1) % P.N_buf,
+              Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) =
+              ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs := by ext; exact hmod
+          ext; rw [hdiv, hb_eq, add_sub_cancel_right]
+          exact Nat.div_add_mod' a.1 P.N_buf
+        · dsimp; simp [ha]
+      right_inv := fun a => by
+        by_cases ha : a.1 < P.q * P.N_buf
+        · have haM : a.1 / P.N_buf < P.q := Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact ha)
+          have hlt' : (a.1 / P.N_buf) * P.N_buf +
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ - bs).1 < P.q * P.N_buf := by
+            calc
+              _ < (a.1 / P.N_buf) * P.N_buf + P.N_buf := Nat.add_lt_add_left (Fin.isLt _) _
+              _ = (a.1 / P.N_buf + 1) * P.N_buf := by ring
+              _ ≤ P.q * P.N_buf := Nat.mul_le_mul_right _ haM
+          dsimp; simp only [ha, ↓reduceDIte, hlt']
+          have hdiv : ((a.1 / P.N_buf) * P.N_buf +
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ - bs).1) / P.N_buf = a.1 / P.N_buf := by
+            rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
+              Nat.div_eq_of_lt (Fin.isLt _), zero_add]
+          have hmod : ((a.1 / P.N_buf) * P.N_buf +
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ - bs).1) % P.N_buf =
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ - bs).1 := by
+            rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (Fin.isLt _)]
+          have hb_eq : (⟨((a.1 / P.N_buf) * P.N_buf +
+              (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ - bs).1) % P.N_buf,
+              Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) =
+              ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ - bs := by ext; exact hmod
+          ext; rw [hdiv, hb_eq, sub_add_cancel]
+          exact Nat.div_add_mod' a.1 P.N_buf
+        · dsimp; simp [ha] }
+  refine ⟨qShift, aShift, fun x q a => ?_⟩
+  have hX_eq : L.X = P.M := permTestToLossTable_X T D r0 rt
+  have hQ_eq : L.Q = P.M0 * P.M0 + P.M0 ^ P.q := permTestToLossTable_Q T D r0 rt
+  have hA_eq : L.A = 2 * (P.q * P.N_buf) := permTestToLossTable_A T D r0 rt
+  by_cases ha : a.1 < P.q * P.N_buf
+  · have haM : a.1 / P.N_buf < P.q := Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact ha)
+    have ha_shift_lt : (aShift q a).1 < P.q * P.N_buf := by
+      dsimp [aShift]; simp only [ha, ↓reduceDIte]
+      calc
+        _ < (a.1 / P.N_buf) * P.N_buf + P.N_buf := Nat.add_lt_add_left (Fin.isLt _) _
+        _ = (a.1 / P.N_buf + 1) * P.N_buf := by ring
+        _ ≤ P.q * P.N_buf := Nat.mul_le_mul_right _ haM
+    rw [permTestToLossTable_c_eq T D r0 rt rfl hX_eq hQ_eq hA_eq
+        (shiftPermX P s x) (qShift q) (aShift q a),
+      permTestToLossTable_c_eq T D r0 rt rfl hX_eq hQ_eq hA_eq x q a]
+    have ha_shift_c : (Fin.cast hA_eq (aShift q a)).1 = (aShift q a).1 := fin_val_cast_p3b _ _
+    have ha_c : (Fin.cast hA_eq a).1 = a.1 := fin_val_cast_p3b _ _
+    have hq_shift_c : (Fin.cast hQ_eq (qShift q)).1 = (qShift q).1 := fin_val_cast_p3b _ _
+    have hq_c : (Fin.cast hQ_eq q).1 = q.1 := fin_val_cast_p3b _ _
+    have hx_shift_c : (Fin.cast hX_eq (shiftPermX P s x)).1 = (shiftPermX P s x).1 :=
+      fin_val_cast_p3b _ _
+    have hx_c : (Fin.cast hX_eq x).1 = x.1 := fin_val_cast_p3b _ _
+    simp only [ha_shift_c, ha_c, hq_shift_c, hq_c, hx_shift_c, hx_c,
+      ha_shift_lt, ↓reduceIte, ha]
+    have hx_div : (shiftPermX P s x).1 / P.N_buf =
+        (σM ⟨x.1 / P.N_buf, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact x.2)⟩).1 := by
+      dsimp [shiftPermX]
+      rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos, Nat.div_eq_of_lt (Fin.isLt _),
+        zero_add]
+      rfl
+    have hx_mod : (shiftPermX P s x).1 % P.N_buf =
+        (⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs).1 := by
+      dsimp [shiftPermX]
+      rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (Fin.isLt _)]
+      rfl
+    have ha_div : (aShift q a).1 / P.N_buf = a.1 / P.N_buf := by
+      dsimp [aShift]; simp only [ha, ↓reduceDIte]
+      rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos, Nat.div_eq_of_lt (Fin.isLt _),
+        zero_add]
+    have ha_mod : (aShift q a).1 % P.N_buf =
+        (⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ + bs).1 := by
+      dsimp [aShift]; simp only [ha, ↓reduceDIte]
+      rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (Fin.isLt _)]
+    have hbuf_eq : bufCostQ P ⟨(shiftPermX P s x).1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+        ⟨(aShift q a).1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ =
+        bufCostQ P ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+          ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ := by
+      unfold bufCostQ
+      rw [hx_mod, ha_mod]
+      let xb : Fin P.N_buf := ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+      let ab : Fin P.N_buf := ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+      have hsub_mod : ((xb + bs).1 + P.N_buf - (ab + bs).1) % P.N_buf =
+          (xb.1 + P.N_buf - ab.1) % P.N_buf := by
+        have hxb' : (xb + bs).1 = (xb.1 + bs.1) % P.N_buf := Fin.val_add xb bs
+        have hab' : (ab + bs).1 = (ab.1 + bs.1) % P.N_buf := Fin.val_add ab bs
+        have h1 : (xb.1 + bs.1) % P.N_buf < P.N_buf := Nat.mod_lt _ hN_pos
+        have h2 : (ab.1 + bs.1) % P.N_buf < P.N_buf := Nat.mod_lt _ hN_pos
+        have hmod1 := Nat.div_add_mod' (xb.1 + bs.1) P.N_buf
+        have hmod2 := Nat.div_add_mod' (ab.1 + bs.1) P.N_buf
+        have hdiff_eq : (xb + bs).1 + P.N_buf - (ab + bs).1 +
+            ((xb.1 + bs.1) / P.N_buf + 2) * P.N_buf =
+            (xb.1 + P.N_buf - ab.1) + ((ab.1 + bs.1) / P.N_buf + 2) * P.N_buf := by
+          rw [hxb', hab', Nat.add_mul, Nat.add_mul]
+          have hxb_lt := xb.2; have hab_lt := ab.2
+          omega
+        have hleft := Nat.add_mul_mod_self_right ((xb + bs).1 + P.N_buf - (ab + bs).1)
+          P.N_buf ((xb.1 + bs.1) / P.N_buf + 2)
+        have hright := Nat.add_mul_mod_self_right (xb.1 + P.N_buf - ab.1)
+          P.N_buf ((ab.1 + bs.1) / P.N_buf + 2)
+        rw [← hleft, ← hright, hdiff_eq]
+      simp [hsub_mod]
+    have hmain_eq : mainQuestionCostQ T P ((shiftPermX P s x).1 / P.N_buf) (qShift q).1
+        ((aShift q a).1 / P.N_buf) =
+        mainQuestionCostQ T P (x.1 / P.N_buf) q.1 (a.1 / P.N_buf) := by
+      rw [hx_div, ha_div]
+      let mx : Fin P.M0 := ⟨x.1 / P.N_buf, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact x.2)⟩
+      by_cases hq_lt : q.1 < P.M0 * P.M0
+      · have hq'_lt : (qShift q).1 < P.M0 * P.M0 := by
+          dsimp [qShift, qFun]; simp only [hq_lt, ↓reduceDIte]
+          calc
+            _ < (σM ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq_lt⟩).1 * P.M0 + P.M0 :=
+              Nat.add_lt_add_left (Fin.isLt _) _
+            _ = ((σM ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq_lt⟩).1 + 1) * P.M0 := by ring
+            _ ≤ P.M0 * P.M0 := Nat.mul_le_mul_right _ (Fin.isLt _)
+        let m1 : Fin P.M0 := ⟨q.1 / P.M0, Nat.div_lt_of_lt_mul hq_lt⟩
+        let m2 : Fin P.M0 := ⟨q.1 % P.M0, Nat.mod_lt _ hM0_pos⟩
+        have hq'_div : (qShift q).1 / P.M0 = (σM m1).1 := by
+          dsimp [qShift, qFun]; simp only [hq_lt, ↓reduceDIte]
+          rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hM0_pos,
+            Nat.div_eq_of_lt (Fin.isLt _), zero_add]
+        have hq'_mod : (qShift q).1 % P.M0 = (σM m2).1 := by
+          dsimp [qShift, qFun]; simp only [hq_lt, ↓reduceDIte]
+          rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt (Fin.isLt _)]
+        unfold mainQuestionCostQ
+        simp only [hq'_lt, ↓reduceIte, hq_lt]
+        rw [hq'_div, hq'_mod]
+        have hne_iff : ((σM m1).1 ≠ (σM m2).1 ∧
+            ∀ r : Fin 4, mainRaw P (σM m1).1 r = mainRaw P (σM m2).1 r) ↔
+            (m1.1 ≠ m2.1 ∧ ∀ r : Fin 4, mainRaw P m1.1 r = mainRaw P m2.1 r) := by
+          have h1 : (σM m1).1 ≠ (σM m2).1 ↔ m1.1 ≠ m2.1 := by
+            rw [ne_eq, ne_eq, ← Fin.ext_iff, ← Fin.ext_iff, σM.injective.eq_iff]
+          have h2 : (∀ r : Fin 4, mainRaw P (σM m1).1 r = mainRaw P (σM m2).1 r) ↔
+              ∀ r : Fin 4, mainRaw P m1.1 r = mainRaw P m2.1 r := by
+            refine forall_congr' (fun r => ?_)
+            rw [(shiftPermM_fields P dRaw dSig dTag m1).1 r,
+              (shiftPermM_fields P dRaw dSig dTag m2).1 r]
+            simp
+          exact and_congr h1 h2
+        have hp_eq : pairHeightQ P (σM m1).1 (σM m2).1 = pairHeightQ P m1.1 m2.1 := by
+          unfold pairHeightQ
+          congr 2; congr 1
+          refine Finset.sum_congr rfl (fun ℓ _ => ?_)
+          rw [(shiftPermM_fields P dRaw dSig dTag m1).2.1 ℓ,
+            (shiftPermM_fields P dRaw dSig dTag m2).2.1 ℓ]
+          simp
+        have hmeq1 : (σM mx).1 = (σM m1).1 ↔ mx.1 = m1.1 := by
+          rw [← Fin.ext_iff, ← Fin.ext_iff, σM.injective.eq_iff]
+        have hmeq2 : (σM mx).1 = (σM m2).1 ↔ mx.1 = m2.1 := by
+          rw [← Fin.ext_iff, ← Fin.ext_iff, σM.injective.eq_iff]
+        by_cases hc : m1.1 ≠ m2.1 ∧ ∀ r : Fin 4, mainRaw P m1.1 r = mainRaw P m2.1 r
+        · have hc' : (σM m1).1 ≠ (σM m2).1 ∧
+              ∀ r : Fin 4, mainRaw P (σM m1).1 r = mainRaw P (σM m2).1 r := hne_iff.mpr hc
+          simp only [hc, hc', ↓reduceIte, hp_eq, hmeq1, hmeq2]
+        · have hc' : ¬ ((σM m1).1 ≠ (σM m2).1 ∧
+              ∀ r : Fin 4, mainRaw P (σM m1).1 r =
+                  mainRaw P (σM m2).1 r) := fun h => hc (hne_iff.mp h)
+          simp only [hc, hc', ↓reduceIte]
+      · have hq'_ge : ¬ (qShift q).1 < P.M0 * P.M0 := by
+          dsimp [qShift, qFun]; simp only [hq_lt, ↓reduceDIte]; omega
+        let xs : Fin P.q → Fin P.M0 := natToTuple hM0_pos P.q (q.1 - P.M0 * P.M0)
+        let xs' : Fin P.q → Fin P.M0 := fun r => σM (xs r)
+        have hxs'_eq : natToTuple hM0_pos P.q ((qShift q).1 - P.M0 * P.M0) = xs' := by
+          dsimp [qShift, qFun]
+          simp only [hq_lt, ↓reduceDIte]
+          rw [show P.M0 * P.M0 + tupleToNat P.M0 P.q (fun r => σM (xs r)) - P.M0 * P.M0 =
+              tupleToNat P.M0 P.q (fun r => σM (xs r)) from by omega]
+          exact natToTuple_tupleToNat hM0_pos P.q _
+        unfold mainQuestionCostQ
+        simp only [hq'_ge, ↓reduceIte, hq_lt]
+        dsimp only
+        rw [hxs'_eq]
+        let σRaw : Fin 4 → Equiv.Perm (Fin P.q) := fun s =>
+          { toFun := fun x => x + dRaw s
+            invFun := fun x => x - dRaw s
+            left_inv := fun x => add_sub_cancel_right x (dRaw s)
+            right_inv := fun x => sub_add_cancel x (dRaw s) }
+        let σSig : Fin P.lSig → Equiv.Perm (Fin P.q) := fun ℓ =>
+          { toFun := fun x => x + dSig ℓ
+            invFun := fun x => x - dSig ℓ
+            left_inv := fun x => add_sub_cancel_right x (dSig ℓ)
+            right_inv := fun x => sub_add_cancel x (dSig ℓ) }
+        let σTag : Equiv.Perm (Fin P.T_tag) :=
+          { toFun := fun x => x + dTag
+            invFun := fun x => x - dTag
+            left_inv := fun x => add_sub_cancel_right x dTag
+            right_inv := fun x => sub_add_cancel x dTag }
+        have hraw_s : ∀ s r, mainRaw P (xs' r).1 s = σRaw s (mainRaw P (xs r).1 s) := fun s r =>
+          (shiftPermM_fields P dRaw dSig dTag (xs r)).1 s
+        have hsig_ℓ : ∀ ℓ r, mainSig P (xs' r).1 ℓ = σSig ℓ (mainSig P (xs r).1 ℓ) := fun ℓ r =>
+          (shiftPermM_fields P dRaw dSig dTag (xs r)).2.1 ℓ
+        have htag_r : ∀ r, mainTag P (xs' r).1 = σTag (mainTag P (xs r).1) := fun r =>
+          (shiftPermM_fields P dRaw dSig dTag (xs r)).2.2
+        have hval_eq : isValidProbe P xs' = isValidProbe P xs := by
+          unfold isValidProbe
+          have h1 : (∀ r1 r2 : Fin P.q, mainTag P (xs' r1).1 = mainTag P (xs' r2).1 → r1 = r2) ↔
+              (∀ r1 r2 : Fin P.q, mainTag P (xs r1).1 = mainTag P (xs r2).1 → r1 = r2) := by
+            simp only [htag_r, σTag.apply_eq_iff_eq]
+          have h2 : (∀ s : Fin 4,
+              isPureTuple P.q hq_pos (fun r => mainRaw P (xs' r).1 s) = true ∨
+              isLatinTuple P.q (fun r => mainRaw P (xs' r).1 s) = true) ↔
+              (∀ s : Fin 4,
+              isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 s) = true ∨
+              isLatinTuple P.q (fun r => mainRaw P (xs r).1 s) = true) := by
+            refine forall_congr' (fun s => ?_)
+            have hp : (fun r => mainRaw P (xs' r).1 s) = fun r => σRaw s (mainRaw P (xs r).1 s) :=
+              funext (hraw_s s)
+            rw [hp, isPureTuple_perm hq_pos (σRaw s), isLatinTuple_perm (σRaw s)]
+          simp only [Bool.eq_iff_iff, Bool.and_eq_true, decide_eq_true_eq, h1, h2]
+        rw [hval_eq]
+        by_cases hv : isValidProbe P xs = true
+        · simp only [hv, ↓reduceIte, haM]
+          have hmeq : (xs' ⟨a.1 / P.N_buf, haM⟩).1 = (σM mx).1 ↔
+              (xs ⟨a.1 / P.N_buf, haM⟩).1 = mx.1 := by
+            dsimp [xs']
+            rw [← Fin.ext_iff, ← Fin.ext_iff, σM.injective.eq_iff]
+          have hprobe_eq : probeHeightQ T P xs' = probeHeightQ T P xs := by
+            unfold probeHeightQ
+            have hVs : ∀ ℓ, V_empQ P.q (fun r => mainSig P (xs' r).1 ℓ) =
+                V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) := fun ℓ => by
+              rw [show (fun r => mainSig P (xs' r).1 ℓ) = fun r => σSig ℓ (mainSig P (xs r).1 ℓ)
+                from funext (hsig_ℓ ℓ), V_empQ_perm]
+            have hVr : ∀ s, V_empQ P.q (fun r => mainRaw P (xs' r).1 s) =
+                V_empQ P.q (fun r => mainRaw P (xs r).1 s) := fun s => by
+              rw [show (fun r => mainRaw P (xs' r).1 s) = fun r => σRaw s (mainRaw P (xs r).1 s)
+                from funext (hraw_s s), V_empQ_perm]
+            have hpsi : probePsiQ T P xs' = probePsiQ T P xs := by
+              unfold probePsiQ
+              have hnear : (List.finRange P.lSig).all (fun ℓ =>
+                  isNearPrototypeQ P.q (fun r => mainSig P (xs' r).1 ℓ)) =
+                  (List.finRange P.lSig).all (fun ℓ =>
+                  isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) := by
+                congr 1; funext ℓ
+                rw [show (fun r => mainSig P (xs' r).1 ℓ) = fun r => σSig ℓ (mainSig P (xs r).1 ℓ)
+                  from funext (hsig_ℓ ℓ), isNearPrototypeQ_perm]
+              have hFs : ∀ ℓ, F_empQ P.q (fun r => mainSig P (xs' r).1 ℓ) =
+                  F_empQ P.q (fun r => mainSig P (xs r).1 ℓ) := fun ℓ => by
+                rw [show (fun r => mainSig P (xs' r).1 ℓ) = fun r => σSig ℓ (mainSig P (xs r).1 ℓ)
+                  from funext (hsig_ℓ ℓ), F_empQ_perm]
+              have hFr : ∀ s, F_empQ P.q (fun r => mainRaw P (xs' r).1 s) =
+                  F_empQ P.q (fun r => mainRaw P (xs r).1 s) := fun s => by
+                rw [show (fun r => mainRaw P (xs' r).1 s) = fun r => σRaw s (mainRaw P (xs r).1 s)
+                  from funext (hraw_s s), F_empQ_perm]
+              have hpure : isPureTuple P.q hq_pos (fun r => mainRaw P (xs' r).1 3) =
+                  isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 3) := by
+                rw [show (fun r => mainRaw P (xs' r).1 3) = fun r => σRaw 3 (mainRaw P (xs r).1 3)
+                  from funext (hraw_s 3), isPureTuple_perm]
+              dsimp only
+              simp only [hnear, hpure]
+              simp_rw [hFs, hFr]
+              by_cases hnear_b : (List.finRange P.lSig).all
+                  (fun ℓ => isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = true
+              · simp only [hnear_b, Bool.not_true, ↓reduceIte]
+                by_cases hp3 : isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 3) = true
+                · simp only [hp3, ↓reduceIte]
+                · simp only [hp3, ↓reduceIte]
+                  have hv_raw3 : isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 3) = true ∨
+                      isLatinTuple P.q (fun r => mainRaw P (xs r).1 3) = true := by
+                    have h1' := hv; unfold isValidProbe at h1'
+                    simp only [Bool.and_eq_true, decide_eq_true_eq] at h1'
+                    exact h1'.2 3
+                  have hlat3 : isLatinTuple P.q (fun r => mainRaw P (xs r).1 3) = true := by
+                    rcases hv_raw3 with h3p | h3l
+                    · exfalso; exact hp3 h3p
+                    · exact h3l
+                  unfold isLatinTuple at hlat3
+                  rw [decide_eq_true_eq] at hlat3
+                  let mIdx : Fin P.lSig := ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩
+                  have hobs_lt : ∀ obs_xs : Fin P.q → Fin P.M0, ∀ t : Fin P.q,
+                      probeObservedMarker P obs_xs t.1 < P.q := fun obs_xs t => by
+                    unfold probeObservedMarker
+                    cases (List.finRange P.q).find?
+                        (fun r => decide ((mainRaw P (obs_xs r).1 3).1 = t.1)) with
+                    | none => exact hq_pos
+                    | some r => exact (mainSig P (obs_xs r).1 mIdx).2
+                  have hrel : ∀ t : Fin P.q,
+                      probeObservedMarker P xs' ((t.1 + (dRaw 3).1) % P.q) =
+                        (probeObservedMarker P xs t.1 + (dSig mIdx).1) % P.q := by
+                    intro t
+                    unfold probeObservedMarker
+                    have hpred : ∀ r : Fin P.q,
+                        decide ((mainRaw P (xs' r).1 3).1 = (t.1 + (dRaw 3).1) % P.q) =
+                        decide ((mainRaw P (xs r).1 3).1 = t.1) := fun r => by
+                      have hraw_eq : mainRaw P (xs' r).1 3 = mainRaw P (xs r).1 3 + dRaw 3 :=
+                        (shiftPermM_fields P dRaw dSig dTag (xs r)).1 3
+                      simp only [Bool.eq_iff_iff, decide_eq_true_eq]
+                      rw [← Fin.val_add t (dRaw 3)]
+                      rw [show ((mainRaw P (xs' r).1 3).1 = (t + dRaw 3).1) ↔
+                          mainRaw P (xs' r).1 3 = t + dRaw 3 from Fin.ext_iff.symm, hraw_eq,
+                        show ((mainRaw P (xs r).1 3).1 = t.1) ↔
+                          mainRaw P (xs r).1 3 = t from Fin.ext_iff.symm]
+                      exact add_right_inj (dRaw 3)
+                    simp_rw [hpred]
+                    obtain ⟨r0, hr0⟩ := hlat3 t
+                    cases hf : (List.finRange P.q).find?
+                        (fun r => decide ((mainRaw P (xs r).1 3).1 = t.1)) with
+                    | none =>
+                      have hnone := list_find?_eq_none _ _ hf r0 (List.mem_finRange r0)
+                      have htrue : decide ((mainRaw P (xs r0).1 3).1 = t.1) = true :=
+                        decide_eq_true (congrArg Fin.val hr0)
+                      rw [htrue] at hnone
+                      cases hnone
+                    | some r =>
+                      dsimp
+                      have hsig_eq : mainSig P (xs' r).1 mIdx =
+                          mainSig P (xs r).1 mIdx + dSig mIdx :=
+                        (shiftPermM_fields P dRaw dSig dTag (xs r)).2.1 mIdx
+                      exact (congrArg Fin.val hsig_eq).trans (Fin.val_add _ _)
+                  have hfind_eq := findAffineDatum_shift_eq P.q P.mWords hq_pos (dRaw 3).1
+                    (dSig mIdx).1 (probeObservedMarker P xs) (probeObservedMarker P xs')
+                    (hobs_lt xs) (hobs_lt xs') hrel
+                  rw [hfind_eq]
+              · simp only [hnear_b, Bool.not_false, ↓reduceIte]
+            simp_rw [hVs, hVr, hpsi]
+          simp only [hmeq, hprobe_eq]
+        · simp [hv]
+    rw [hmain_eq, hbuf_eq]
+  · have ha_shift_ge : ¬ (aShift q a).1 < P.q * P.N_buf := by
+      dsimp [aShift]; simp [ha]
+    rw [permTestToLossTable_c_eq T D r0 rt rfl hX_eq hQ_eq hA_eq
+        (shiftPermX P s x) (qShift q) (aShift q a),
+      permTestToLossTable_c_eq T D r0 rt rfl hX_eq hQ_eq hA_eq x q a]
+    have ha_shift_c : (Fin.cast hA_eq (aShift q a)).1 = (aShift q a).1 := fin_val_cast_p3b _ _
+    have ha_c : (Fin.cast hA_eq a).1 = a.1 := fin_val_cast_p3b _ _
+    have ha_shift_ge' : ¬ (Fin.cast hA_eq (aShift q a)).1 < P.q * P.N_buf := by
+      rw [ha_shift_c]; exact ha_shift_ge
+    have ha' : ¬ (Fin.cast hA_eq a).1 < P.q * P.N_buf := by
+      rw [ha_c]; exact ha
+    simp [ha_shift_ge', ha']
+
+private lemma hasJCoverSize_of_feasible_shift_orbit (T : PermTest) {D r0 rt : ℚ}
+    (_hD0 : 0 ≤ D) (b : ℕ+) (B : Finset (Word (permTestToLossTable T D r0 rt).X b.1))
+    (hB : B.Nonempty) (dec : JDecoder (permTestToLossTable T D r0 rt) b.1)
+    (hfeas : IsJFeasible (permTestToLossTable T D r0 rt) b D B dec) :
+    ∃ K : ℕ, 1 ≤ K ∧
+      K ≤ Nat.ceil ((Real.log (((permTestToLossTable T D r0 rt).X ^ b.1 : ℕ) : ℝ) + 1) /
+        ((B.card : ℝ) / ((permTestToLossTable T D r0 rt).X ^ b.1 : ℝ))) ∧
+      HasJCoverSize (permTestToLossTable T D r0 rt) b D K := by
+  classical
+  let L := permTestToLossTable T D r0 rt
+  let P := compilerParamsOf T D r0 rt
+  let covers : Word L.X b.1 → Word L.X b.1 → Prop := fun τ u =>
+    (fun i => (shiftPermX P (τ i)).symm (u i)) ∈ B
+  let π : Word L.X b.1 → ℝ := fun _ => 1 / ((L.X ^ b.1 : ℕ) : ℝ)
+  have hcard_W : Fintype.card (Word L.X b.1) = L.X ^ b.1 := by
+    simp [Fintype.card_fin]
+  have hW_pos : (0 : ℝ) < ((L.X ^ b.1 : ℕ) : ℝ) :=
+    Nat.cast_pos.mpr (pow_pos L.hX b.1)
+  have hπ : IsProbDist π := by
+    refine ⟨fun _ => by positivity, ?_⟩
+    simp [π, hcard_W, div_self hW_pos.ne']
+  let p_min : ℝ := (B.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ)
+  have hp0 : 0 < p_min := div_pos (Nat.cast_pos.mpr hB.card_pos) hW_pos
+  have hp1 : p_min ≤ 1 := by
+    rw [div_le_one hW_pos]
+    have hle : B.card ≤ (Finset.univ : Finset (Word L.X b.1)).card := Finset.card_le_univ B
+    rw [Finset.card_univ, hcard_W] at hle
+    exact_mod_cast hle
+  have hcov_prob : ∀ u ∈ (Finset.univ : Finset (Word L.X b.1)),
+      p_min ≤ ∑ τ : Word L.X b.1, if covers τ u then π τ else 0 := by
+    intro u _
+    let f : Word L.X b.1 → Word L.X b.1 := fun w0 i =>
+      Classical.choose (shiftPermX_transitive_unique P (w0 i) (u i)).exists
+    have hf_spec : ∀ w0 i, shiftPermX P (f w0 i) (w0 i) = u i := fun w0 i =>
+      Classical.choose_spec (shiftPermX_transitive_unique P (w0 i) (u i)).exists
+    have hf_inj : Set.InjOn f (B : Set (Word L.X b.1)) := by
+      intro w1 _ w2 _ hfeq
+      ext1 i
+      have h1 := hf_spec w1 i
+      have h2 := hf_spec w2 i
+      have hs : f w1 i = f w2 i := congrFun hfeq i
+      rw [← hs] at h2
+      exact congrArg Fin.val ((shiftPermX P (f w1 i)).injective (h1.trans h2.symm))
+    have hf_mem : ∀ w0 ∈ B, f w0 ∈ Finset.univ.filter (fun τ => covers τ u) := by
+      intro w0 hw0
+      refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+      dsimp [covers]
+      have heq : (fun i => (shiftPermX P (f w0 i)).symm (u i)) = w0 := by
+        ext1 i; exact (shiftPermX P (f w0 i)).symm_apply_eq.mpr (hf_spec w0 i).symm
+      rwa [heq]
+    have hcard_le : B.card ≤ (Finset.univ.filter (fun τ => covers τ u)).card :=
+      Finset.card_le_card_of_injOn f hf_mem hf_inj
+    have hsum_eq : (∑ τ : Word L.X b.1, if covers τ u then π τ else 0) =
+        ((Finset.univ.filter (fun τ => covers τ u)).card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ) := by
+      rw [← Finset.sum_filter]
+      simp [π, div_eq_mul_inv]
+    rw [hsum_eq]
+    exact div_le_div_of_nonneg_right (by exact_mod_cast hcard_le) hW_pos.le
+  obtain ⟨K, hK1, hKle, cs, hcs⟩ := exists_greedy_cover covers π hπ Finset.univ
+    Finset.univ_nonempty p_min hp0 hp1 hcov_prob
+  refine ⟨K, hK1, ?_, hK1, fun k => Finset.univ.filter (covers (cs k)), ?_, ?_⟩
+  · simpa [Finset.card_univ, hcard_W] using hKle
+  · intro u
+    obtain ⟨k, hk⟩ := hcs u (Finset.mem_univ u)
+    exact ⟨k, Finset.mem_filter.mpr ⟨Finset.mem_univ u, hk⟩⟩
+  · intro k
+    let τ := cs k
+    let qs (i : Fin b.1) := Classical.choose (shiftPermX_table_equiv T D r0 rt (τ i))
+    let as (i : Fin b.1) :=
+      Classical.choose (Classical.choose_spec (shiftPermX_table_equiv T D r0 rt (τ i)))
+    have hcs_eq : ∀ i x q a,
+        L.c (shiftPermX P (τ i) x) (qs i q) (as i q a) = L.c x q a := fun i =>
+      Classical.choose_spec
+        (Classical.choose_spec (shiftPermX_table_equiv T D r0 rt (τ i)))
+    let dec' : JDecoder L b.1 := fun q i =>
+      let q' : Fin L.Q := (qs i).symm (q i)
+      let p0 := dec (fun j => (qs j).symm (q j)) i
+      { probs := fun a => p0.probs ((as i q').symm a)
+        nonneg := fun a => p0.nonneg _
+        sum_one := by
+          rw [← Equiv.sum_comp (as i q').symm]
+          exact p0.sum_one }
+    refine ⟨dec', fun x hx q => ?_⟩
+    have hx_mem : (fun i => (shiftPermX P (τ i)).symm (x i)) ∈ B :=
+      (Finset.mem_filter.mp hx).2
+    let x0 : Word L.X b.1 := fun i => (shiftPermX P (τ i)).symm (x i)
+    let q0 : Fin b.1 → Fin L.Q := fun i => (qs i).symm (q i)
+    have hfeas0 := hfeas x0 hx_mem q0
+    have hsum_eq : (∑ i : Fin b.1, ∑ a : Fin L.A, (dec' q i).probs a * (L.c (x i) (q i) a : ℝ)) =
+        ∑ i : Fin b.1, ∑ a0 : Fin L.A, (dec q0 i).probs a0 * (L.c (x0 i) (q0 i) a0 : ℝ) := by
+      refine Finset.sum_congr rfl (fun i _ => ?_)
+      rw [← Equiv.sum_comp (as i (q0 i))]
+      refine Finset.sum_congr rfl (fun a0 _ => ?_)
+      dsimp [dec', q0]
+      rw [Equiv.symm_apply_apply]
+      have hx_eq : x i = shiftPermX P (τ i) (x0 i) :=
+        ((shiftPermX P (τ i)).apply_symm_apply (x i)).symm
+      have hq_eq : q i = qs i (q0 i) := ((qs i).apply_symm_apply (q i)).symm
+      rw [hx_eq, hq_eq, hcs_eq i (x0 i) (q0 i) a0]
+    rw [hsum_eq]
+    exact hfeas0
+
+private lemma exists_colorDatum_of_pairs (m : ℕ) (f : Fin m → Fin 3 × Fin 3) :
+    ∃ j : ℕ, j < 9 ^ m ∧ ∀ r : Fin m, colorPairAt j r.1 = f r := by
+  let u : Fin m → Fin 9 := fun r => ⟨3 * (f r).1.1 + (f r).2.1, by
+    have h1 := (f r).1.2; have h2 := (f r).2.2; omega⟩
+  refine ⟨tupleToNat 9 m u, tupleToNat_lt (by norm_num) m u, fun r => ?_⟩
+  unfold colorPairAt
+  have hd : digitAt 9 (tupleToNat 9 m u) r.1 = (u r).1 :=
+    digitAt_tupleToNat (by norm_num) m u r
+  have hdiv : (tupleToNat 9 m u / 9 ^ r.1) % 9 = 3 * (f r).1.1 + (f r).2.1 := hd
+  dsimp only
+  rw [hdiv]
+  have h1 := (f r).1.2
+  have h2 := (f r).2.2
+  ext
+  · dsimp only
+    omega
+  · dsimp only
+    omega
+
+private lemma colorMatchVec_of_pairs (m : ℕ) (f : Fin m → Fin 3 × Fin 3)
+    (j : ℕ) (hj : ∀ r : Fin m, colorPairAt j r.1 = f r) :
+    colorMatchVec m j = (List.finRange m).map (fun r => decide ((f r).1 = (f r).2)) := by
+  unfold colorMatchVec
+  have hr : List.range m = (List.finRange m).map Fin.val :=
+    List.ext_getElem (by simp) (fun i _ _ => by simp)
+  rw [hr, List.map_map]
+  refine List.map_congr_left (fun r _ => ?_)
+  dsimp [Function.comp_apply, colorMatchBit]
+  rw [hj r]
+
+noncomputable def gibbsSigCost (P : CompilerParams) (ℓ : Fin P.lSig) (e : Fin P.q) : ℝ :=
+  if e.1 = 0 then 0 else (P.aSig ℓ.1 : ℝ)
+
+noncomputable def gibbsSigZ (P : CompilerParams) (ℓ : Fin P.lSig) : ℝ :=
+  ∑ e : Fin P.q, (2 : ℝ) ^ (-gibbsSigCost P ℓ e)
+
+noncomputable def gibbsSigProb (P : CompilerParams) (ℓ : Fin P.lSig) (e : Fin P.q) : ℝ :=
+  (2 : ℝ) ^ (-gibbsSigCost P ℓ e) / gibbsSigZ P ℓ
+
+lemma permTest_gibbs_sig_prop (P : CompilerParams) :
+    (∀ ℓ, IsProbDist (gibbsSigProb P ℓ) ∧ ∀ e, 0 < gibbsSigProb P ℓ e) ∧
+    (∑ ℓ : Fin P.lSig, ∑ e : Fin P.q, gibbsSigProb P ℓ e * gibbsSigCost P ℓ e) < 1 ∧
+    (∑ ℓ : Fin P.lSig, log2 (gibbsSigZ P ℓ)) = log2 (P.Z_num : ℝ) - (P.Sa : ℝ) := by
+  have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  have hqR_pos : (0 : ℝ) < P.q := Nat.cast_pos.mpr hq_pos
+  let e0 : Fin P.q := ⟨0, hq_pos⟩
+  have hZ_eq : ∀ ℓ : Fin P.lSig, gibbsSigZ P ℓ =
+      ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) / ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) := by
+    intro ℓ
+    unfold gibbsSigZ gibbsSigCost
+    have hsplit := Finset.add_sum_erase Finset.univ
+      (fun e : Fin P.q => (2 : ℝ) ^ (-(if e.1 = 0 then (0 : ℝ) else (P.aSig ℓ.1 : ℝ))))
+      (Finset.mem_univ e0)
+    have he0 : (2 : ℝ) ^ (-(if e0.1 = 0 then (0 : ℝ) else (P.aSig ℓ.1 : ℝ))) = 1 := by
+      simp [e0]
+    have hrest : ∑ e ∈ Finset.univ.erase e0,
+        (2 : ℝ) ^ (-(if e.1 = 0 then (0 : ℝ) else (P.aSig ℓ.1 : ℝ))) =
+        ((P.q - 1 : ℕ) : ℝ) / ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) := by
+      have hconst : ∀ e ∈ Finset.univ.erase e0,
+          (2 : ℝ) ^ (-(if e.1 = 0 then (0 : ℝ) else (P.aSig ℓ.1 : ℝ))) =
+            1 / ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) := by
+        intro e he
+        have hne : e.1 ≠ 0 := fun h => (Finset.mem_erase.mp he).1 (Fin.ext h)
+        simp only [hne, ↓reduceIte, Real.rpow_neg zero_le_two, Real.rpow_natCast, one_div]
+        push_cast; rfl
+      rw [Finset.sum_congr rfl hconst, Finset.sum_const, Finset.card_erase_of_mem
+        (Finset.mem_univ e0), Finset.card_fin, nsmul_eq_mul, mul_one_div]
+    rw [← hsplit, he0, hrest]
+    have h2pos : (0 : ℝ) < ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) := by positivity
+    have h1q : 1 ≤ P.q := by omega
+    have h2le : 1 ≤ 2 ^ P.aSig ℓ.1 := Nat.one_le_two_pow
+    have hcast : ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) =
+        ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) + ((P.q - 1 : ℕ) : ℝ) := by
+      rw [show 2 ^ P.aSig ℓ.1 + P.q - 1 = 2 ^ P.aSig ℓ.1 + (P.q - 1) from by omega]
+      push_cast; rfl
+    rw [hcast]
+    field_simp [h2pos.ne']
+  have hZ_pos : ∀ ℓ, 0 < gibbsSigZ P ℓ := fun ℓ => by
+    rw [hZ_eq ℓ]
+    have hq32 := P.q_ge_32
+    have hnum : (0 : ℝ) < ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) := by
+      exact_mod_cast (by omega : 0 < 2 ^ P.aSig ℓ.1 + P.q - 1)
+    exact div_pos hnum (by positivity)
+  refine ⟨fun ℓ => ⟨⟨fun e => div_nonneg (Real.rpow_pos_of_pos zero_lt_two _).le
+      (hZ_pos ℓ).le, by
+    dsimp [gibbsSigProb]; rw [← finset_sum_div]; exact div_self (hZ_pos ℓ).ne'⟩,
+    fun e => div_pos (Real.rpow_pos_of_pos zero_lt_two _) (hZ_pos ℓ)⟩, ?_, ?_⟩
+  · have hpow_cube : ∀ n : ℕ, 32 ≤ n → n ^ 3 ≤ 2 ^ n := by
+      intro n hn
+      induction n, hn using Nat.le_induction with
+      | base => norm_num
+      | succ m hm ih => rw [pow_succ]; nlinarith
+    have hterm : ∀ ℓ : Fin P.lSig,
+        (∑ e : Fin P.q, gibbsSigProb P ℓ e * gibbsSigCost P ℓ e) ≤
+          ((2 : ℝ) ^ (ℓ.1 + 4))⁻¹ := by
+      intro ℓ
+      have hsplit := Finset.add_sum_erase Finset.univ
+        (fun e : Fin P.q => gibbsSigProb P ℓ e * gibbsSigCost P ℓ e) (Finset.mem_univ e0)
+      have he0 : gibbsSigProb P ℓ e0 * gibbsSigCost P ℓ e0 = 0 := by
+        simp [gibbsSigCost, e0]
+      have hrest : ∑ e ∈ Finset.univ.erase e0, gibbsSigProb P ℓ e * gibbsSigCost P ℓ e =
+          ((P.q - 1 : ℕ) : ℝ) * (P.aSig ℓ.1 : ℝ) / ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) := by
+        have hconst : ∀ e ∈ Finset.univ.erase e0,
+            gibbsSigProb P ℓ e * gibbsSigCost P ℓ e =
+              (P.aSig ℓ.1 : ℝ) / ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) := by
+          intro e he
+          have hne : e.1 ≠ 0 := fun h => (Finset.mem_erase.mp he).1 (Fin.ext h)
+          unfold gibbsSigProb gibbsSigCost
+          rw [hZ_eq ℓ]
+          simp only [hne, ↓reduceIte, Real.rpow_neg zero_le_two, Real.rpow_natCast]
+          have h2pos : (0 : ℝ) < ((2 ^ P.aSig ℓ.1 : ℕ) : ℝ) := by positivity
+          have hnum : (0 : ℝ) < ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) := by
+            have := P.q_ge_32
+            exact_mod_cast (by omega : 0 < 2 ^ P.aSig ℓ.1 + P.q - 1)
+          push_cast
+          field_simp [h2pos.ne', hnum.ne']
+        rw [Finset.sum_congr rfl hconst, Finset.sum_const, Finset.card_erase_of_mem
+          (Finset.mem_univ e0), Finset.card_fin, nsmul_eq_mul]
+        ring
+      rw [← hsplit, he0, zero_add, hrest]
+      have ha_ge : 32 ≤ P.aSig ℓ.1 := by
+        unfold CompilerParams.aSig CompilerParams.wSig
+        have h1 : 1 ≤ 2 ^ ℓ.1 := Nat.one_le_two_pow
+        nlinarith [P.q_ge_32]
+      have hpow_a := hpow_cube (P.aSig ℓ.1) ha_ge
+      have hpow_l : 16 * 2 ^ ℓ.1 = 2 ^ (ℓ.1 + 4) := by rw [pow_add]; ring
+      have hq_le_a : P.q - 1 ≤ P.aSig ℓ.1 := by
+        unfold CompilerParams.aSig CompilerParams.wSig
+        have h1 : 1 ≤ 2 ^ ℓ.1 := Nat.one_le_two_pow
+        nlinarith [P.q_ge_32]
+      have h2a_le : 2 ^ (ℓ.1 + 4) ≤ P.aSig ℓ.1 := by
+        unfold CompilerParams.aSig CompilerParams.wSig
+        rw [← hpow_l]
+        have hq32 := P.q_ge_32
+        nlinarith
+      have h1 : (P.q - 1) * P.aSig ℓ.1 * 2 ^ (ℓ.1 + 4) ≤ (P.aSig ℓ.1) ^ 3 := by
+        calc
+          (P.q - 1) * P.aSig ℓ.1 * 2 ^ (ℓ.1 + 4)
+              ≤ P.aSig ℓ.1 * P.aSig ℓ.1 * P.aSig ℓ.1 :=
+                Nat.mul_le_mul (Nat.mul_le_mul_right _ hq_le_a) h2a_le
+          _ = (P.aSig ℓ.1) ^ 3 := by ring
+      have hq1 : 1 ≤ P.q := by omega
+      have hnat_le : (P.q - 1) * P.aSig ℓ.1 * 2 ^ (ℓ.1 + 4) ≤ 2 ^ P.aSig ℓ.1 + P.q - 1 := by
+        have := le_trans h1 hpow_a
+        omega
+      have hnum : (0 : ℝ) < ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) := by
+        exact_mod_cast (by omega : 0 < 2 ^ P.aSig ℓ.1 + P.q - 1)
+      rw [div_le_iff₀ hnum, mul_comm ((2 : ℝ) ^ (ℓ.1 + 4))⁻¹ _, ← div_eq_mul_inv,
+        le_div_iff₀ (by positivity)]
+      have hnatR : ((P.q - 1 : ℕ) : ℝ) * (P.aSig ℓ.1 : ℝ) * ((2 : ℝ) ^ (ℓ.1 + 4)) ≤
+          ((2 ^ P.aSig ℓ.1 + P.q - 1 : ℕ) : ℝ) := by exact_mod_cast hnat_le
+      linarith
+    have hgeom : ∀ L : ℕ, ∑ ℓ ∈ Finset.range L, ((2 : ℝ) ^ (ℓ + 4))⁻¹ ≤
+        1 / 8 - ((2 : ℝ) ^ (L + 3))⁻¹ := by
+      intro L
+      induction L with
+      | zero => norm_num
+      | succ k ih =>
+        rw [Finset.sum_range_succ]
+        have hstep : ((2 : ℝ) ^ (k + 3))⁻¹ = 2 * ((2 : ℝ) ^ (k + 4))⁻¹ := by
+          have h2p : (2 : ℝ) ^ (k + 3) ≠ 0 := by positivity
+          rw [show k + 4 = (k + 3) + 1 from by omega, pow_succ]
+          field [h2p]
+        have hstep2 : ((2 : ℝ) ^ (k + 1 + 3))⁻¹ = ((2 : ℝ) ^ (k + 4))⁻¹ := by
+          congr 1; omega
+        linarith
+    calc
+      ∑ ℓ : Fin P.lSig, ∑ e : Fin P.q, gibbsSigProb P ℓ e * gibbsSigCost P ℓ e
+          ≤ ∑ ℓ : Fin P.lSig, ((2 : ℝ) ^ (ℓ.1 + 4))⁻¹ :=
+            Finset.sum_le_sum (fun ℓ _ => hterm ℓ)
+      _ = ∑ ℓ ∈ Finset.range P.lSig, ((2 : ℝ) ^ (ℓ + 4))⁻¹ := by
+            rw [Fin.sum_univ_eq_sum_range]
+      _ ≤ 1 / 8 - ((2 : ℝ) ^ (P.lSig + 3))⁻¹ := hgeom P.lSig
+      _ < 1 := by
+            have hinv_pos : (0 : ℝ) < ((2 : ℝ) ^ (P.lSig + 3))⁻¹ := by positivity
+            linarith
+  · have hprod_eq : ∏ ℓ : Fin P.lSig, gibbsSigZ P ℓ =
+        (P.Z_num : ℝ) / ((2 ^ P.Sa : ℕ) : ℝ) := by
+      have h1 : ∏ ℓ : Fin P.lSig, gibbsSigZ P ℓ =
+          ∏ ℓ ∈ Finset.range P.lSig,
+            ((2 ^ P.aSig ℓ + P.q - 1 : ℕ) : ℝ) / ((2 ^ P.aSig ℓ : ℕ) : ℝ) := by
+        rw [Fin.prod_univ_eq_prod_range]
+        refine Finset.prod_congr rfl (fun ℓ hℓ => ?_)
+        exact hZ_eq ⟨ℓ, Finset.mem_range.mp hℓ⟩
+      rw [h1, Finset.prod_div_distrib]
+      congr 1
+      · unfold CompilerParams.Z_num; push_cast; rfl
+      · unfold CompilerParams.Sa
+        clear h1 hZ_eq hZ_pos
+        induction P.lSig with
+        | zero => simp
+        | succ n ih =>
+          rw [Finset.prod_range_succ, Finset.sum_range_succ, pow_add]; push_cast; rw [ih]
+    have hlog_prod : ∀ (L : ℕ) (f : ℕ → ℝ), (∀ i < L, 0 < f i) →
+        log2 (∏ i ∈ Finset.range L, f i) = ∑ i ∈ Finset.range L, log2 (f i) := by
+      intro L f hf
+      induction L with
+      | zero => simp
+      | succ k ih =>
+        have hpos_prod : 0 < ∏ i ∈ Finset.range k, f i :=
+          Finset.prod_pos (fun i hi => hf i (Nat.lt_succ_of_lt (Finset.mem_range.mp hi)))
+        have hfk : 0 < f k := hf k (Nat.lt_succ_self k)
+        rw [Finset.prod_range_succ, Finset.sum_range_succ]
+        unfold log2
+        rw [Real.log_mul hpos_prod.ne' hfk.ne', add_div]
+        congr 1
+        exact ih (fun i hi => hf i (Nat.lt_succ_of_lt hi))
+    have hsum_log : (∑ ℓ : Fin P.lSig, log2 (gibbsSigZ P ℓ)) =
+        log2 (∏ ℓ : Fin P.lSig, gibbsSigZ P ℓ) := by
+      let f : ℕ → ℝ := fun ℓ =>
+        ((2 ^ P.aSig ℓ + P.q - 1 : ℕ) : ℝ) / ((2 ^ P.aSig ℓ : ℕ) : ℝ)
+      have hf : ∀ ℓ < P.lSig, 0 < f ℓ := fun ℓ _ => by
+        dsimp [f]
+        have := P.q_ge_32
+        exact div_pos (by exact_mod_cast (by omega : 0 < 2 ^ P.aSig ℓ + P.q - 1)) (by positivity)
+      have hs : (∑ ℓ : Fin P.lSig, log2 (gibbsSigZ P ℓ)) =
+          ∑ ℓ ∈ Finset.range P.lSig, log2 (f ℓ) := by
+        rw [Fin.sum_univ_eq_sum_range]
+        refine Finset.sum_congr rfl (fun ℓ hℓ => ?_)
+        rw [hZ_eq ⟨ℓ, Finset.mem_range.mp hℓ⟩]
+      have hp : (∏ ℓ : Fin P.lSig, gibbsSigZ P ℓ) = ∏ ℓ ∈ Finset.range P.lSig, f ℓ := by
+        rw [Fin.prod_univ_eq_prod_range]
+        refine Finset.prod_congr rfl (fun ℓ hℓ => ?_)
+        rw [hZ_eq ⟨ℓ, Finset.mem_range.mp hℓ⟩]
+      rw [hs, hp, hlog_prod P.lSig f hf]
+    rw [hsum_log, hprod_eq]
+    have hZ_pos_R : (0 : ℝ) < (P.Z_num : ℝ) := by
+      exact_mod_cast lt_trans (by positivity) P.Z_num_bounds.1
+    have hSa_pos : (0 : ℝ) < ((2 ^ P.Sa : ℕ) : ℝ) := by positivity
+    unfold log2
+    rw [Real.log_div hZ_pos_R.ne' hSa_pos.ne', sub_div]
+    congr 1
+    rw [Nat.cast_pow, Real.log_pow, mul_div_assoc]
+    have h2ne : Real.log 2 ≠ 0 := log_two_pos.ne'
+    have hlog2_eq : Real.log (2 : ℕ) / Real.log 2 = 1 := by
+      rw [Nat.cast_ofNat, div_self h2ne]
+    rw [hlog2_eq, mul_one]
+
+noncomputable def gibbsBufCost (P : CompilerParams) (y : Fin P.N_buf) : ℝ :=
+  (bufCostQ P y ⟨0, P.N_buf_bounds.1⟩ : ℝ)
+
+noncomputable def gibbsBufZ (P : CompilerParams) : ℝ :=
+  ∑ y : Fin P.N_buf, (2 : ℝ) ^ (-gibbsBufCost P y)
+
+noncomputable def gibbsBufProb (P : CompilerParams) (y : Fin P.N_buf) : ℝ :=
+  (2 : ℝ) ^ (-gibbsBufCost P y) / gibbsBufZ P
+
+lemma permTest_gibbs_buf_prop (P : CompilerParams) :
+    IsProbDist (gibbsBufProb P) ∧ (∀ y, 0 < gibbsBufProb P y) ∧
+    (∑ y : Fin P.N_buf, gibbsBufProb P y * gibbsBufCost P y) < 1 ∧
+    log2 (gibbsBufZ P) = (1 + (P.Sa : ℝ) - (P.h : ℝ)) + log2 ((2 ^ P.H_buf - 1 : ℕ) : ℝ) := by
+  have hN := P.N_buf_bounds
+  have hN_pos : 0 < P.N_buf := hN.1
+  have hN0_lt : P.N0 < P.N_buf := hN.2.1
+  have hZ_lt := hN.2.2
+  have hb_cost : ∀ y : Fin P.N_buf,
+      gibbsBufCost P y = if y.1 < P.N0 then 0 else (P.H_buf : ℝ) := fun y => by
+    unfold gibbsBufCost bufCostQ
+    have hmod : (y.1 + P.N_buf - 0) % P.N_buf = y.1 := by
+      rw [Nat.sub_zero, Nat.add_mod_right, Nat.mod_eq_of_lt y.2]
+    simp only [hmod]
+    split_ifs <;> simp
+  have hc1 : (Finset.univ.filter (fun y : Fin P.N_buf => y.1 < P.N0)).card = P.N0 := by
+    symm
+    rw [← Fintype.card_fin P.N0]
+    refine Finset.card_nbij'
+      (fun a : Fin P.N0 => ⟨a.1, lt_trans a.2 hN0_lt⟩)
+      (fun y : Fin P.N_buf => if h : y.1 < P.N0 then ⟨y.1, h⟩ else ⟨0, by
+        unfold CompilerParams.N0; omega⟩)
+      ?_ ?_ ?_ ?_
+    · intro a _; simp [a.2]
+    · intro _ _; exact Finset.mem_univ _
+    · intro a _; simp [a.2]
+    · intro y hy
+      have hy' : y.1 < P.N0 := (Finset.mem_filter.mp hy).2
+      ext; simp [hy']
+  have hc2 : (Finset.univ.filter (fun y : Fin P.N_buf => ¬ y.1 < P.N0)).card = P.N_buf - P.N0 := by
+    have htot := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset (Fin P.N_buf)))
+      (p := fun y : Fin P.N_buf => y.1 < P.N0)
+    rw [Finset.card_univ, Fintype.card_fin, hc1] at htot
+    omega
+  have hZ_sum : gibbsBufZ P =
+      (P.N0 : ℝ) + ((P.N_buf - P.N0 : ℕ) : ℝ) * (2 : ℝ) ^ (-(P.H_buf : ℝ)) := by
+    unfold gibbsBufZ
+    simp_rw [hb_cost]
+    have hpart : ∀ y : Fin P.N_buf,
+        (2 : ℝ) ^ (-(if y.1 < P.N0 then (0 : ℝ) else (P.H_buf : ℝ))) =
+          (if y.1 < P.N0 then 1 else 0) +
+          (if ¬ y.1 < P.N0 then (2 : ℝ) ^ (-(P.H_buf : ℝ)) else 0) := by
+      intro y; by_cases hy : y.1 < P.N0 <;> simp [hy]
+    simp_rw [hpart, Finset.sum_add_distrib, ← Finset.sum_filter]
+    rw [Finset.sum_const, hc1, nsmul_eq_mul, mul_one, Finset.sum_const, hc2, nsmul_eq_mul]
+  have hH_ge : 34 ≤ P.H_buf := by
+    have h1 := P.h_bounds.1
+    have h2 : 32 ≤ P.s0 := by unfold CompilerParams.s0; omega
+    unfold CompilerParams.H_buf; omega
+  have h2H_ge1 : 1 ≤ 2 ^ P.H_buf := Nat.one_le_two_pow
+  have hZ_factor : gibbsBufZ P =
+      (2 : ℝ) ^ (1 + (P.Sa : ℝ) - (P.h : ℝ)) * ((2 ^ P.H_buf - 1 : ℕ) : ℝ) := by
+    have hN0_eq : (P.N0 : ℝ) = (2 : ℝ) ^ (1 + (P.Sa : ℝ) + (P.s0 : ℝ)) - (P.Z_num : ℝ) := by
+      unfold CompilerParams.N0
+      rw [Nat.cast_sub hZ_lt.le, Nat.cast_pow, Nat.cast_ofNat,
+        ← Real.rpow_natCast (2 : ℝ) (1 + P.Sa + P.s0)]
+      push_cast; rfl
+    have hNbuf_eq : (P.N_buf : ℝ) =
+        (P.Z_num : ℝ) * (((2 : ℝ) ^ (P.H_buf : ℝ)) - 1) := by
+      unfold CompilerParams.N_buf
+      rw [Nat.cast_mul, Nat.cast_sub h2H_ge1, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one,
+        ← Real.rpow_natCast (2 : ℝ) P.H_buf]
+    have hdiff_eq : ((P.N_buf - P.N0 : ℕ) : ℝ) =
+        (P.Z_num : ℝ) * (2 : ℝ) ^ (P.H_buf : ℝ) -
+          (2 : ℝ) ^ (1 + (P.Sa : ℝ) + (P.s0 : ℝ)) := by
+      rw [Nat.cast_sub hN0_lt.le, hNbuf_eq, hN0_eq]; ring
+    have h2H_pos : (0 : ℝ) < (2 : ℝ) ^ (P.H_buf : ℝ) := Real.rpow_pos_of_pos zero_lt_two _
+    have hmul_pow : (2 : ℝ) ^ (1 + (P.Sa : ℝ) + (P.s0 : ℝ)) * (2 : ℝ) ^ (-(P.H_buf : ℝ)) =
+        (2 : ℝ) ^ (1 + (P.Sa : ℝ) - (P.h : ℝ)) := by
+      rw [← Real.rpow_add zero_lt_two]
+      congr 1
+      have hHb : (P.H_buf : ℝ) = (P.h : ℝ) + (P.s0 : ℝ) := by
+        unfold CompilerParams.H_buf; push_cast; rfl
+      rw [hHb]; ring
+    have hpow_H : (2 : ℝ) ^ (1 + (P.Sa : ℝ) - (P.h : ℝ)) * (2 : ℝ) ^ (P.H_buf : ℝ) =
+        (2 : ℝ) ^ (1 + (P.Sa : ℝ) + (P.s0 : ℝ)) := by
+      rw [← Real.rpow_add zero_lt_two]
+      congr 1
+      have hHb : (P.H_buf : ℝ) = (P.h : ℝ) + (P.s0 : ℝ) := by
+        unfold CompilerParams.H_buf; push_cast; rfl
+      rw [hHb]; ring
+    have hsub_cast : ((2 ^ P.H_buf - 1 : ℕ) : ℝ) = (2 : ℝ) ^ (P.H_buf : ℝ) - 1 := by
+      rw [Nat.cast_sub h2H_ge1, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one,
+        ← Real.rpow_natCast (2 : ℝ) P.H_buf]
+    rw [hZ_sum, hdiff_eq, hN0_eq, sub_mul, mul_assoc, ← Real.rpow_add zero_lt_two,
+      add_neg_cancel, Real.rpow_zero, mul_one, hmul_pow, hsub_cast, mul_sub, mul_one, hpow_H]
+    ring
+  have hZ_pos : 0 < gibbsBufZ P := by
+    rw [hZ_factor]
+    have h2pos : (0 : ℝ) < (2 : ℝ) ^ (1 + (P.Sa : ℝ) - (P.h : ℝ)) :=
+      Real.rpow_pos_of_pos zero_lt_two _
+    have h2H_gt1 : (0 : ℝ) < ((2 ^ P.H_buf - 1 : ℕ) : ℝ) := by
+      have : 4 ≤ 2 ^ P.H_buf := le_trans (by norm_num) (Nat.pow_le_pow_right (by norm_num) hH_ge)
+      exact_mod_cast (by omega : 0 < 2 ^ P.H_buf - 1)
+    exact mul_pos h2pos h2H_gt1
+  refine ⟨⟨fun y => div_nonneg (Real.rpow_pos_of_pos zero_lt_two _).le hZ_pos.le, by
+      dsimp [gibbsBufProb]; rw [← finset_sum_div]; exact div_self hZ_pos.ne'⟩,
+    fun y => div_pos (Real.rpow_pos_of_pos zero_lt_two _) hZ_pos, ?_, ?_⟩
+  · have hsum_cost : (∑ y : Fin P.N_buf, gibbsBufProb P y * gibbsBufCost P y) =
+        ((P.N_buf - P.N0 : ℕ) : ℝ) * (2 : ℝ) ^ (-(P.H_buf : ℝ)) * (P.H_buf : ℝ) / gibbsBufZ P := by
+      unfold gibbsBufProb
+      simp_rw [hb_cost]
+      have hpart : ∀ y : Fin P.N_buf,
+          (2 : ℝ) ^ (-(if y.1 < P.N0 then (0 : ℝ) else (P.H_buf : ℝ))) / gibbsBufZ P *
+            (if y.1 < P.N0 then (0 : ℝ) else (P.H_buf : ℝ)) =
+          if ¬ y.1 < P.N0 then (2 : ℝ) ^ (-(P.H_buf : ℝ)) * (P.H_buf : ℝ) / gibbsBufZ P else 0 := by
+        intro y; by_cases hy : y.1 < P.N0 <;> simp [hy]
+      simp_rw [hpart, ← Finset.sum_filter, Finset.sum_const, hc2, nsmul_eq_mul]
+      ring
+    rw [hsum_cost, div_lt_one hZ_pos]
+    have hnum_lt : ((P.N_buf - P.N0 : ℕ) : ℝ) * (2 : ℝ) ^ (-(P.H_buf : ℝ)) <
+        (2 : ℝ) ^ (1 + (P.Sa : ℝ)) := by
+      have hNbuf_eq : (P.N_buf : ℝ) =
+          (P.Z_num : ℝ) * (((2 : ℝ) ^ (P.H_buf : ℝ)) - 1) := by
+        unfold CompilerParams.N_buf
+        rw [Nat.cast_mul, Nat.cast_sub h2H_ge1, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_one,
+          ← Real.rpow_natCast (2 : ℝ) P.H_buf]
+      have hdiff_le : ((P.N_buf - P.N0 : ℕ) : ℝ) ≤ (P.N_buf : ℝ) := by
+        exact_mod_cast Nat.sub_le P.N_buf P.N0
+      have hle_Z : ((P.N_buf - P.N0 : ℕ) : ℝ) * (2 : ℝ) ^ (-(P.H_buf : ℝ)) ≤ (P.Z_num : ℝ) := by
+        calc
+          ((P.N_buf - P.N0 : ℕ) : ℝ) * (2 : ℝ) ^ (-(P.H_buf : ℝ))
+              ≤ (P.Z_num : ℝ) * (((2 : ℝ) ^ (P.H_buf : ℝ)) - 1) *
+                (2 : ℝ) ^ (-(P.H_buf : ℝ)) := by
+                refine mul_le_mul_of_nonneg_right ?_ (Real.rpow_pos_of_pos zero_lt_two _).le
+                linarith
+          _ = (P.Z_num : ℝ) * (1 - (2 : ℝ) ^ (-(P.H_buf : ℝ))) := by
+                rw [mul_assoc, sub_mul, one_mul, ← Real.rpow_add zero_lt_two, add_neg_cancel,
+                  Real.rpow_zero]
+          _ ≤ (P.Z_num : ℝ) := by
+                refine mul_le_of_le_one_right (Nat.cast_nonneg _) ?_
+                have hpos : (0 : ℝ) < (2 : ℝ) ^ (-(P.H_buf : ℝ)) :=
+                  Real.rpow_pos_of_pos zero_lt_two _
+                linarith
+      have hZ_ltR : (P.Z_num : ℝ) < (2 : ℝ) ^ (1 + (P.Sa : ℝ)) := by
+        have h1 : (P.Z_num : ℝ) < ((2 ^ (1 + P.Sa) : ℕ) : ℝ) := by
+          exact_mod_cast P.Z_num_bounds.2
+        rwa [Nat.cast_pow, Nat.cast_ofNat, ← Real.rpow_natCast (2 : ℝ) (1 + P.Sa), Nat.cast_add,
+          Nat.cast_one] at h1
+      exact lt_of_le_of_lt hle_Z hZ_ltR
+    have hZ_ge : (2 : ℝ) ^ ((P.Sa : ℝ) + (P.s0 : ℝ)) ≤ gibbsBufZ P := by
+      rw [hZ_factor]
+      have h2H_half : (2 : ℝ) ^ ((P.H_buf : ℝ) - 1) ≤ ((2 ^ P.H_buf - 1 : ℕ) : ℝ) := by
+        have h1 : 2 ^ (P.H_buf - 1) + 1 ≤ 2 ^ P.H_buf := by
+          have hp : 2 ^ P.H_buf = 2 * 2 ^ (P.H_buf - 1) := by
+            rw [← pow_succ', Nat.sub_add_cancel (by omega : 1 ≤ P.H_buf)]
+          have hp1 : 1 ≤ 2 ^ (P.H_buf - 1) := Nat.one_le_two_pow
+          omega
+        have h1R : ((2 ^ (P.H_buf - 1) : ℕ) : ℝ) ≤ ((2 ^ P.H_buf - 1 : ℕ) : ℝ) := by
+          exact_mod_cast (by omega : 2 ^ (P.H_buf - 1) ≤ 2 ^ P.H_buf - 1)
+        rwa [Nat.cast_pow, Nat.cast_ofNat, ← Real.rpow_natCast (2 : ℝ) (P.H_buf - 1),
+          Nat.cast_sub (by omega : 1 ≤ P.H_buf), Nat.cast_one] at h1R
+      have hmul_half : (2 : ℝ) ^ ((P.Sa : ℝ) + (P.s0 : ℝ)) =
+          (2 : ℝ) ^ (1 + (P.Sa : ℝ) - (P.h : ℝ)) * (2 : ℝ) ^ ((P.H_buf : ℝ) - 1) := by
+        rw [← Real.rpow_add zero_lt_two]
+        congr 1
+        have hHb : (P.H_buf : ℝ) = (P.h : ℝ) + (P.s0 : ℝ) := by
+          unfold CompilerParams.H_buf; push_cast; rfl
+        rw [hHb]; ring
+      rw [hmul_half]
+      exact mul_le_mul_of_nonneg_left h2H_half (Real.rpow_pos_of_pos zero_lt_two _).le
+    have hHb_lt : 2 * (P.H_buf : ℝ) < (2 : ℝ) ^ (P.s0 : ℝ) := by
+      have hb : 2 * (P.h + P.s0) < 2 ^ P.s0 := P.h_bounds.2.2
+      have hbR : (2 * (P.h + P.s0) : ℝ) < ((2 ^ P.s0 : ℕ) : ℝ) := by exact_mod_cast hb
+      have hHb : (P.H_buf : ℝ) = (P.h : ℝ) + (P.s0 : ℝ) := by
+        unfold CompilerParams.H_buf; push_cast; rfl
+      rw [Nat.cast_pow, Nat.cast_ofNat, ← Real.rpow_natCast (2 : ℝ) P.s0] at hbR
+      linarith
+    have hH_nn : (0 : ℝ) ≤ (P.H_buf : ℝ) := Nat.cast_nonneg _
+    have hmul_lt : ((P.N_buf - P.N0 : ℕ) : ℝ) * (2 : ℝ) ^ (-(P.H_buf : ℝ)) * (P.H_buf : ℝ) ≤
+        (2 : ℝ) ^ (1 + (P.Sa : ℝ)) * (P.H_buf : ℝ) :=
+      mul_le_mul_of_nonneg_right hnum_lt.le hH_nn
+    have hsplit_2 : (2 : ℝ) ^ ((P.Sa : ℝ) + (P.s0 : ℝ)) =
+        (2 : ℝ) ^ (P.Sa : ℝ) * (2 : ℝ) ^ (P.s0 : ℝ) := Real.rpow_add zero_lt_two _ _
+    have hsplit_1 : (2 : ℝ) ^ (1 + (P.Sa : ℝ)) = 2 * (2 : ℝ) ^ (P.Sa : ℝ) := by
+      rw [Real.rpow_add zero_lt_two, Real.rpow_one]
+    have hSa_pos : (0 : ℝ) < (2 : ℝ) ^ (P.Sa : ℝ) := Real.rpow_pos_of_pos zero_lt_two _
+    have hfin_lt : (2 : ℝ) ^ (1 + (P.Sa : ℝ)) * (P.H_buf : ℝ) <
+        (2 : ℝ) ^ ((P.Sa : ℝ) + (P.s0 : ℝ)) := by
+      rw [hsplit_1, hsplit_2]
+      calc
+        2 * (2 : ℝ) ^ (P.Sa : ℝ) * (P.H_buf : ℝ) = (2 : ℝ) ^ (P.Sa : ℝ) * (2 * (P.H_buf : ℝ)) := by
+          ring
+        _ < (2 : ℝ) ^ (P.Sa : ℝ) * (2 : ℝ) ^ (P.s0 : ℝ) := mul_lt_mul_of_pos_left hHb_lt hSa_pos
+    exact lt_of_le_of_lt hmul_lt (lt_of_lt_of_le hfin_lt hZ_ge)
+  · rw [hZ_factor]
+    have h2pos : (0 : ℝ) < (2 : ℝ) ^ (1 + (P.Sa : ℝ) - (P.h : ℝ)) :=
+      Real.rpow_pos_of_pos zero_lt_two _
+    have h2H_gt1 : (0 : ℝ) < ((2 ^ P.H_buf - 1 : ℕ) : ℝ) := by
+      have : 4 ≤ 2 ^ P.H_buf := le_trans (by norm_num) (Nat.pow_le_pow_right (by norm_num) hH_ge)
+      exact_mod_cast (by omega : 0 < 2 ^ P.H_buf - 1)
+    unfold log2
+    rw [Real.log_mul h2pos.ne' h2H_gt1.ne', add_div, Real.log_rpow zero_lt_two]
+    congr 1
+    have h2ne : Real.log 2 ≠ 0 := log_two_pos.ne'
+    field_simp [h2ne]
+
+private lemma card_filter_pi {α : Type*} [Fintype α] [DecidableEq α] {β : α → Type*}
+    [∀ a, Fintype (β a)] (p : ∀ a, β a → Prop) [∀ a, DecidablePred (p a)] :
+    (Finset.univ.filter (fun f : (a : α) → β a => ∀ a, p a (f a))).card =
+      ∏ a : α, (Finset.univ.filter (fun y : β a => p a y)).card := by
+  classical
+  have h1 : (Finset.univ.filter (fun f : (a : α) → β a => ∀ a, p a (f a))).card =
+      Fintype.card {f : (a : α) → β a // ∀ a, p a (f a)} := by
+    rw [Fintype.card_coe]; rfl
+  have h2 : Fintype.card {f : (a : α) → β a // ∀ a, p a (f a)} =
+      Fintype.card ((a : α) → {y : β a // p a y}) :=
+    Fintype.card_congr (Equiv.subtypePiEquivPi (p := p))
+  have h3 : Fintype.card ((a : α) → {y : β a // p a y}) =
+      ∏ a : α, Fintype.card {y : β a // p a y} := Fintype.card_pi
+  have h4 : (∏ a : α, Fintype.card {y : β a // p a y}) =
+      ∏ a : α, (Finset.univ.filter (fun y : β a => p a y)).card := by
+    refine Finset.prod_congr rfl (fun a _ => ?_)
+    rw [Fintype.card_coe]
+    rfl
+  exact h1.trans (h2.trans (h3.trans h4))
+
+private lemma permTest_type_set_feasible_and_card (T : PermTest) {D r0 rt : ℚ}
+    (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0) (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0)
+    (M : FinitePermModel T) (k : ℕ+) (k₂ : ℕ)
+    (cSig : Fin (compilerParamsOf T D r0 rt).lSig → Fin (compilerParamsOf T D r0 rt).q → ℕ)
+    (hcSig : ∀ ℓ, ∑ e, cSig ℓ e = k.1)
+    (cBuf : Fin (compilerParamsOf T D r0 rt).N_buf → ℕ) (hcBuf : ∑ y, cBuf y = k.1)
+    (hbudget :
+      let P := compilerParamsOf T D r0 rt
+      let dS_type : ℝ := ∑ ℓ : Fin P.lSig, ∑ e : Fin P.q,
+        ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e
+      let dB_type : ℝ := ∑ y : Fin P.N_buf, ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y
+      ((k.1 * M.size + k₂ : ℕ) : ℝ) * (rt : ℝ) ≤
+        ((k.1 * M.size : ℕ) : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + (P.h : ℝ) - 1 -
+          dS_type - dB_type - (P.eps : ℝ) * (1 - (acceptanceFrac T M : ℝ)))) :
+    let P := compilerParamsOf T D r0 rt
+    let L := permTestToLossTable T D r0 rt
+    let b : ℕ+ := ⟨k.1 * M.size + k₂, Nat.add_pos_left (Nat.mul_pos k.2 M.hSize) k₂⟩
+    ∃ B : Finset (Word L.X b.1), B.Nonempty ∧
+      (∃ dec : JDecoder L b.1, IsJFeasible L b D B dec) ∧
+      ((B.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ)) =
+        (∏ ℓ : Fin P.lSig,
+          (((Finset.univ.filter (fun u : Fin k.1 → Fin P.q =>
+            ∀ e, wordCount u e = cSig ℓ e)).card : ℝ) / ((P.q ^ k.1 : ℕ) : ℝ)) ^ M.size) *
+        (((Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
+          ∀ y, wordCount u y = cBuf y)).card : ℝ) / ((P.N_buf ^ k.1 : ℕ) : ℝ)) ^ M.size := by
+  classical
+  intro P L b
+  have hP_exact := compilerParamsOf_exact hD0 hD1 hr0 hrt1 hrt2
+  have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
+  have hden_pos : (0 : ℝ) < (P.denom : ℝ) := by exact_mod_cast P.denom_bounds.1
+  let e0 : Fin P.q := ⟨0, hq_pos⟩
+  let b0 : Fin P.N_buf := ⟨0, hN_pos⟩
+  let mIdx : Fin P.lSig := ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩
+  have hm : P.mWords = T.words.length := rfl
+  have hn : P.nOps = totalOps T := rfl
+  have hr : P.numRels = (opRelList T).length := rfl
+  have hlSig_eq : P.lSig = 3 * (P.nOps - 1) + 1 := rfl
+  -- Three-coloring for every tested word `r : Fin T.words.length`:
+  let col : Fin T.words.length → Fin M.size → Fin 3 := fun r =>
+    Classical.choose (perm_three_coloring M.size (evalWord M.gens T.words[r]))
+  have hcol : ∀ r v, col r v = col r ((evalWord M.gens T.words[r])⁻¹ v) ↔
+      evalWord M.gens T.words[r] v = v := fun r =>
+    Classical.choose_spec (perm_three_coloring M.size (evalWord M.gens T.words[r]))
+  let bCol : Fin T.words.length → Fin M.size → Fin 3 := fun r v =>
+    col r ((evalWord M.gens T.words[r])⁻¹ v)
+  let jV : Fin M.size → ℕ := fun v =>
+    Classical.choose (exists_colorDatum_of_pairs P.mWords
+      (fun r => (col ⟨r.1, hm ▸ r.2⟩ v, bCol ⟨r.1, hm ▸ r.2⟩ v)))
+  have hjV_spec : ∀ v, jV v < 9 ^ P.mWords ∧ ∀ r : Fin P.mWords,
+      colorPairAt (jV v) r.1 = (col ⟨r.1, hm ▸ r.2⟩ v, bCol ⟨r.1, hm ▸ r.2⟩ v) := fun v =>
+    Classical.choose_spec (exists_colorDatum_of_pairs P.mWords
+      (fun r => (col ⟨r.1, hm ▸ r.2⟩ v, bCol ⟨r.1, hm ▸ r.2⟩ v)))
+  -- Coordinate split `Fin b.1 ≃ (Fin k.1 × Fin M.size) ⊕ Fin k₂`:
+  let coordEquiv : (Fin k.1 × Fin M.size) ⊕ Fin k₂ ≃ Fin b.1 :=
+    { toFun := fun
+        | Sum.inl uv => ⟨uv.1.1 * M.size + uv.2.1, by
+            dsimp [b]
+            calc
+              uv.1.1 * M.size + uv.2.1 < uv.1.1 * M.size + M.size := Nat.add_lt_add_left uv.2.2 _
+              _ = (uv.1.1 + 1) * M.size := by ring
+              _ ≤ k.1 * M.size := Nat.mul_le_mul_right _ uv.1.2
+              _ ≤ k.1 * M.size + k₂ := Nat.le_add_right _ _⟩
+        | Sum.inr t => ⟨k.1 * M.size + t.1, by have ht := t.2; dsimp [b]; omega⟩
+      invFun := fun pos =>
+        if h : pos.1 < k.1 * M.size then
+          Sum.inl (⟨pos.1 / M.size, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact h)⟩,
+            ⟨pos.1 % M.size, Nat.mod_lt _ M.hSize⟩)
+        else Sum.inr ⟨pos.1 - k.1 * M.size, by
+          have hpos : pos.1 < k.1 * M.size + k₂ := pos.2
+          omega⟩
+      left_inv := fun
+        | Sum.inl uv => by
+          have hlt : uv.1.1 * M.size + uv.2.1 < k.1 * M.size := by
+            calc
+              _ < uv.1.1 * M.size + M.size := Nat.add_lt_add_left uv.2.2 _
+              _ = (uv.1.1 + 1) * M.size := by ring
+              _ ≤ k.1 * M.size := Nat.mul_le_mul_right _ uv.1.2
+          simp only [hlt, ↓reduceDIte]
+          congr 1; ext
+          · rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ M.hSize,
+              Nat.div_eq_of_lt uv.2.2, zero_add]
+          · rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt uv.2.2]
+        | Sum.inr t => by
+          have hge : ¬ k.1 * M.size + t.1 < k.1 * M.size := by omega
+          simp [hge]
+      right_inv := fun pos => by
+        by_cases h : pos.1 < k.1 * M.size
+        · simp only [h, ↓reduceDIte]; ext; exact Nat.div_add_mod' pos.1 M.size
+        · simp only [h, ↓reduceDIte]; ext; omega }
+  -- Single-letter split `Fin L.X ≃ (Fin 4 → Fin P.q) × (Fin P.lSig → Fin P.q) × Fin P.T_tag × Fin
+  -- P.N_buf`:
+  let xEquiv : Fin L.X ≃
+      (Fin 4 → Fin P.q) × (Fin P.lSig → Fin P.q) × Fin P.T_tag × Fin P.N_buf :=
+    { toFun := fun x =>
+        let m : Fin P.M0 := ⟨x.1 / P.N_buf, Nat.div_lt_of_lt_mul (by
+          rw [mul_comm]; exact x.2)⟩
+        let y : Fin P.N_buf := ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
+        (mainRaw P m.1, mainSig P m.1, mainTag P m.1, y)
+      invFun := fun rst =>
+        let m := mainIdxEncode P rst.1 rst.2.1 rst.2.2.1
+        ⟨m.1 * P.N_buf + rst.2.2.2.1, by
+          change m.1 * P.N_buf + rst.2.2.2.1 < P.M0 * P.N_buf
+          calc
+            m.1 * P.N_buf + rst.2.2.2.1 < m.1 * P.N_buf + P.N_buf :=
+              Nat.add_lt_add_left rst.2.2.2.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩
+      left_inv := fun x => by
+        dsimp
+        have hm_eq : mainIdxEncode P (mainRaw P (x.1 / P.N_buf)) (mainSig P (x.1 / P.N_buf))
+            (mainTag P (x.1 / P.N_buf)) =
+            ⟨x.1 / P.N_buf, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact x.2)⟩ :=
+          mainIdxEncode_eta P ⟨x.1 / P.N_buf, _⟩
+        ext
+        rw [congrArg Fin.val hm_eq]
+        exact Nat.div_add_mod' x.1 P.N_buf
+      right_inv := fun rst => by
+        dsimp
+        have hdiv : ((mainIdxEncode P rst.1 rst.2.1 rst.2.2.1).1 * P.N_buf + rst.2.2.2.1) /
+            P.N_buf = (mainIdxEncode P rst.1 rst.2.1 rst.2.2.1).1 := by
+          rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
+            Nat.div_eq_of_lt rst.2.2.2.2, zero_add]
+        have hmod : ((mainIdxEncode P rst.1 rst.2.1 rst.2.2.1).1 * P.N_buf + rst.2.2.2.1) %
+            P.N_buf = rst.2.2.2.1 := by
+          rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt rst.2.2.2.2]
+        rcases rst with ⟨rw1, sg1, tg1, bf1⟩
+        dsimp at hdiv hmod ⊢
+        rw [hdiv]
+        have hmr := mainRaw_mainIdxEncode P rw1 sg1 tg1
+        have hms := mainSig_mainIdxEncode P rw1 sg1 tg1
+        have hmt := mainTag_mainIdxEncode P rw1 sg1 tg1
+        exact Prod.ext hmr (Prod.ext hms (Prod.ext hmt (Fin.ext hmod))) }
+  let opPerm : Fin P.lSig → Equiv.Perm (Fin M.size) := fun ℓ =>
+    if ℓ.1 < P.lSig - 1 then evalOpName T M (ℓ.1 / 3 + 1) else 1
+  let centerOfRaw : ((Fin k.1 × Fin M.size) → Fin 4 → Fin P.q) →
+      Fin k.1 → Fin M.size → Fin P.lSig → Fin P.q := fun rawVec u v ℓ =>
+    if hℓ : ℓ.1 < P.lSig - 1 then
+      rawVec (u, (opPerm ℓ)⁻¹ v) (sigRawSlot P ℓ)
+    else
+      ⟨affineMarker P.q (jV v) 0 (rawVec (u, v) 3).1, Nat.mod_lt _ hq_pos⟩
+  let rawOf (w : Word L.X b.1) (uv : Fin k.1 × Fin M.size) : Fin 4 → Fin P.q :=
+    (xEquiv (w (coordEquiv (Sum.inl uv)))).1
+  let sigOf (w : Word L.X b.1) (uv : Fin k.1 × Fin M.size) : Fin P.lSig → Fin P.q :=
+    (xEquiv (w (coordEquiv (Sum.inl uv)))).2.1
+  let bufOf (w : Word L.X b.1) (uv : Fin k.1 × Fin M.size) : Fin P.N_buf :=
+    (xEquiv (w (coordEquiv (Sum.inl uv)))).2.2.2
+  let errOf (w : Word L.X b.1) (v : Fin M.size) (ℓ : Fin P.lSig) (u : Fin k.1) : Fin P.q :=
+    sigOf w (u, v) ℓ - centerOfRaw (rawOf w) u v ℓ
+  let B₀ : Finset (Word L.X b.1) := Finset.univ.filter (fun w =>
+    (∀ v : Fin M.size, ∀ ℓ : Fin P.lSig, ∀ e : Fin P.q,
+      wordCount (errOf w v ℓ) e = cSig ℓ e) ∧
+    (∀ v : Fin M.size, ∀ y : Fin P.N_buf,
+      wordCount (fun u : Fin k.1 => bufOf w (u, v)) y = cBuf y))
+  -- Exact equivalence for `Word L.X b.1` separating `(raw, tag, err, buf, tail)`:
+  let fullEquiv : Word L.X b.1 ≃
+      ((Fin k.1 × Fin M.size) → Fin 4 → Fin P.q) ×
+      ((Fin k.1 × Fin M.size) → Fin P.T_tag) ×
+      ((Fin M.size × Fin P.lSig) → (Fin k.1 → Fin P.q)) ×
+      (Fin M.size → (Fin k.1 → Fin P.N_buf)) ×
+      (Fin k₂ → Fin L.X) :=
+    { toFun := fun w =>
+        (rawOf w, fun uv => (xEquiv (w (coordEquiv (Sum.inl uv)))).2.2.1,
+          fun vℓ => errOf w vℓ.1 vℓ.2, fun v u => bufOf w (u, v),
+          fun t => w (coordEquiv (Sum.inr t)))
+      invFun := fun data pos =>
+        match coordEquiv.symm pos with
+        | Sum.inl uv => xEquiv.symm (data.1 uv,
+            fun ℓ => centerOfRaw data.1 uv.1 uv.2 ℓ + data.2.2.1 (uv.2, ℓ) uv.1,
+            data.2.1 uv, data.2.2.2.1 uv.2 uv.1)
+        | Sum.inr t => data.2.2.2.2 t
+      left_inv := fun w => by
+        ext1 pos
+        cases hsp : coordEquiv.symm pos with
+        | inl uv =>
+          dsimp
+          have hpos : coordEquiv (Sum.inl uv) = pos := by
+            rw [← hsp]; exact coordEquiv.apply_symm_apply pos
+          rw [← hpos]
+          dsimp [rawOf, sigOf, bufOf]
+          have hsub : (fun ℓ => centerOfRaw (fun uv => (xEquiv (w (coordEquiv (Sum.inl uv)))).1)
+              uv.1 uv.2 ℓ + ((xEquiv (w (coordEquiv (Sum.inl (uv.1, uv.2))))).2.1 ℓ -
+              centerOfRaw (fun uv => (xEquiv (w (coordEquiv (Sum.inl uv)))).1) uv.1 uv.2 ℓ)) =
+              (xEquiv (w (coordEquiv (Sum.inl uv)))).2.1 := by
+            ext ℓ; exact add_sub_cancel _ _
+          rw [hsub]
+          exact xEquiv.symm_apply_apply _
+        | inr t =>
+          dsimp
+          have hpos : coordEquiv (Sum.inr t) = pos := by
+            rw [← hsp]; exact coordEquiv.apply_symm_apply pos
+          rw [hpos]
+      right_inv := fun data => by
+        rcases data with ⟨rwV, tgV, errV, bfV, tlV⟩
+        have hraw : rawOf (fun pos => match coordEquiv.symm pos with
+            | Sum.inl uv => xEquiv.symm (rwV uv, fun ℓ => centerOfRaw rwV uv.1 uv.2 ℓ +
+                errV (uv.2, ℓ) uv.1, tgV uv, bfV uv.2 uv.1)
+            | Sum.inr t => tlV t) = rwV := by
+          ext1 uv; dsimp [rawOf]
+          rw [coordEquiv.symm_apply_apply, xEquiv.apply_symm_apply]
+        have hsig : ∀ uv ℓ, sigOf (fun pos => match coordEquiv.symm pos with
+            | Sum.inl uv => xEquiv.symm (rwV uv, fun ℓ => centerOfRaw rwV uv.1 uv.2 ℓ +
+                errV (uv.2, ℓ) uv.1, tgV uv, bfV uv.2 uv.1)
+            | Sum.inr t => tlV t) uv ℓ = centerOfRaw rwV uv.1 uv.2 ℓ + errV (uv.2, ℓ) uv.1 := by
+          intro uv ℓ; dsimp [sigOf]
+          rw [coordEquiv.symm_apply_apply, xEquiv.apply_symm_apply]
+        have htg : (fun uv => (xEquiv ((fun pos => match coordEquiv.symm pos with
+            | Sum.inl uv => xEquiv.symm (rwV uv, fun ℓ => centerOfRaw rwV uv.1 uv.2 ℓ +
+                errV (uv.2, ℓ) uv.1, tgV uv, bfV uv.2 uv.1)
+            | Sum.inr t => tlV t) (coordEquiv (Sum.inl uv)))).2.2.1) = tgV := by
+          ext1 uv; dsimp; rw [coordEquiv.symm_apply_apply, xEquiv.apply_symm_apply]
+        have hbf : (fun v u => bufOf (fun pos => match coordEquiv.symm pos with
+            | Sum.inl uv => xEquiv.symm (rwV uv, fun ℓ => centerOfRaw rwV uv.1 uv.2 ℓ +
+                errV (uv.2, ℓ) uv.1, tgV uv, bfV uv.2 uv.1)
+            | Sum.inr t => tlV t) (u, v)) = bfV := by
+          ext1 v; ext1 u; dsimp [bufOf]
+          rw [coordEquiv.symm_apply_apply, xEquiv.apply_symm_apply]
+        have herr : (fun vℓ : Fin M.size × Fin P.lSig => errOf (fun pos =>
+            match coordEquiv.symm pos with
+            | Sum.inl uv => xEquiv.symm (rwV uv, fun ℓ => centerOfRaw rwV uv.1 uv.2 ℓ +
+                errV (uv.2, ℓ) uv.1, tgV uv, bfV uv.2 uv.1)
+            | Sum.inr t => tlV t) vℓ.1 vℓ.2) = errV := by
+          ext1 vℓ; ext1 u; dsimp [errOf]
+          rw [hraw, hsig (u, vℓ.1) vℓ.2, add_sub_cancel_left]
+        have htl : (fun t => (fun pos => match coordEquiv.symm pos with
+            | Sum.inl uv => xEquiv.symm (rwV uv, fun ℓ => centerOfRaw rwV uv.1 uv.2 ℓ +
+                errV (uv.2, ℓ) uv.1, tgV uv, bfV uv.2 uv.1)
+            | Sum.inr t => tlV t) (coordEquiv (Sum.inr t))) = tlV := by
+          ext1 t; dsimp; rw [coordEquiv.symm_apply_apply]
+        ext1
+        · exact hraw
+        · ext1
+          · exact htg
+          · ext1
+            · exact herr
+            · ext1
+              · exact hbf
+              · exact htl }
+  -- Compute `B₀.card` and show `B₀.Nonempty`:
+  have hB₀_card : B₀.card =
+      ((P.q ^ 4 * P.T_tag) ^ (k.1 * M.size)) *
+      (∏ ℓ : Fin P.lSig,
+        (Finset.univ.filter (fun u : Fin k.1 → Fin P.q => ∀ e, wordCount u e = cSig ℓ e)).card ^
+          M.size) *
+      ((Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
+        ∀ y, wordCount u y = cBuf y)).card ^ M.size) *
+      (L.X ^ k₂) := by
+    let errSet := Finset.univ.filter
+      (fun ef : (Fin M.size × Fin P.lSig) → (Fin k.1 → Fin P.q) =>
+        ∀ vℓ : Fin M.size × Fin P.lSig, ∀ e, wordCount (ef vℓ) e = cSig vℓ.2 e)
+    let bufSet := Finset.univ.filter
+      (fun bf : Fin M.size → (Fin k.1 → Fin P.N_buf) =>
+        ∀ v : Fin M.size, ∀ y, wordCount (bf v) y = cBuf y)
+    let imgSet := Finset.univ ×ˢ Finset.univ ×ˢ errSet ×ˢ bufSet ×ˢ Finset.univ
+    have hcard_bij : B₀.card = imgSet.card := by
+      refine Finset.card_nbij' fullEquiv fullEquiv.symm ?_ ?_
+        (fun w _ => fullEquiv.left_inv w) (fun d _ => fullEquiv.right_inv d)
+      · intro w hw
+        have hw' := (Finset.mem_filter.mp hw).2
+        simp only [imgSet, Finset.mem_product, Finset.mem_univ, true_and, errSet, bufSet,
+          Finset.mem_filter]
+        exact ⟨fun vℓ => hw'.1 vℓ.1 vℓ.2, hw'.2⟩
+      · intro d hd
+        simp only [imgSet, Finset.mem_product, Finset.mem_univ, true_and, errSet, bufSet,
+          Finset.mem_filter] at hd
+        refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+        have hback := fullEquiv.right_inv d
+        have herr_eq : (fun vℓ : Fin M.size × Fin P.lSig =>
+            errOf (fullEquiv.symm d) vℓ.1 vℓ.2) = d.2.2.1 :=
+          congrArg (fun z => z.2.2.1) hback
+        have hbuf_eq : (fun v u => bufOf (fullEquiv.symm d) (u, v)) = d.2.2.2.1 :=
+          congrArg (fun z => z.2.2.2.1) hback
+        refine ⟨fun v ℓ => ?_, fun v => ?_⟩
+        · have he := congrFun herr_eq (v, ℓ)
+          dsimp at he
+          rw [he]
+          exact hd.1 (v, ℓ)
+        · have hb := congrFun hbuf_eq v
+          dsimp at hb
+          rw [hb]
+          exact hd.2 v
+    rw [hcard_bij]
+    simp only [imgSet, Finset.card_product, Finset.card_univ, Fintype.card_fun, Fintype.card_prod,
+      Fintype.card_fin]
+    have herr_card : errSet.card = ∏ ℓ : Fin P.lSig,
+        (Finset.univ.filter (fun u : Fin k.1 → Fin P.q => ∀ e, wordCount u e = cSig ℓ e)).card ^
+          M.size := by
+      dsimp [errSet]
+      rw [card_filter_pi (fun (vℓ : Fin M.size × Fin P.lSig) (u : Fin k.1 → Fin P.q) =>
+        ∀ e, wordCount u e = cSig vℓ.2 e)]
+      rw [Fintype.prod_prod_type, Finset.prod_comm]
+      refine Finset.prod_congr rfl (fun ℓ _ => by simp)
+    have hbuf_card : bufSet.card =
+        (Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
+          ∀ y, wordCount u y = cBuf y)).card ^ M.size := by
+      dsimp [bufSet]
+      rw [card_filter_pi (fun (_ : Fin M.size) (u : Fin k.1 → Fin P.N_buf) =>
+        ∀ y, wordCount u y = cBuf y)]
+      simp
+    rw [herr_card, hbuf_card]
+    have hpow_rt : (P.q ^ 4) ^ (k.1 * M.size) * P.T_tag ^ (k.1 * M.size) =
+        (P.q ^ 4 * P.T_tag) ^ (k.1 * M.size) := by rw [← mul_pow]
+    calc
+      (P.q ^ 4) ^ (k.1 * M.size) * (P.T_tag ^ (k.1 * M.size) * (errSet.card *
+          (bufSet.card * L.X ^ k₂)))
+          = ((P.q ^ 4) ^ (k.1 * M.size) * P.T_tag ^ (k.1 * M.size)) * errSet.card *
+              bufSet.card * L.X ^ k₂ := by ring
+      _ = _ := by rw [hpow_rt, herr_card, hbuf_card]
+  have hB₀_ne : B₀.Nonempty := by
+    rw [Finset.nonempty_iff_ne_empty]
+    intro hmt
+    have hc0 : B₀.card = 0 := by rw [hmt]; simp
+    rw [hB₀_card] at hc0
+    have hSig_ne : ∀ ℓ, 0 < (Finset.univ.filter (fun u : Fin k.1 → Fin P.q =>
+        ∀ e, wordCount u e = cSig ℓ e)).card := fun ℓ => by
+      have hm := method_of_types_card_lower_bound k.2 (cSig ℓ) (hcSig ℓ)
+      have hpos : (0 : ℝ) < ((k.1 + 1 : ℝ) ^ (-(Fintype.card (Fin P.q) : ℝ))) *
+          (2 : ℝ) ^ ((k.1 : ℝ) * shannonEntropy (fun e => (cSig ℓ e : ℝ) / (k.1 : ℝ))) :=
+        mul_pos (Real.rpow_pos_of_pos (by positivity) _) (Real.rpow_pos_of_pos zero_lt_two _)
+      exact_mod_cast lt_of_lt_of_le hpos hm
+    have hBuf_ne : 0 < (Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
+        ∀ y, wordCount u y = cBuf y)).card := by
+      have hm := method_of_types_card_lower_bound k.2 cBuf hcBuf
+      have hpos : (0 : ℝ) < ((k.1 + 1 : ℝ) ^ (-(Fintype.card (Fin P.N_buf) : ℝ))) *
+          (2 : ℝ) ^ ((k.1 : ℝ) * shannonEntropy (fun y => (cBuf y : ℝ) / (k.1 : ℝ))) :=
+        mul_pos (Real.rpow_pos_of_pos (by positivity) _) (Real.rpow_pos_of_pos zero_lt_two _)
+      exact_mod_cast lt_of_lt_of_le hpos hm
+    have hprod_pos : 0 < ∏ ℓ : Fin P.lSig,
+        (Finset.univ.filter (fun u : Fin k.1 → Fin P.q => ∀ e, wordCount u e = cSig ℓ e)).card ^
+          M.size := Finset.prod_pos (fun ℓ _ => pow_pos (hSig_ne ℓ) _)
+    have hpos_all : 0 < ((P.q ^ 4 * P.T_tag) ^ (k.1 * M.size)) *
+        (∏ ℓ : Fin P.lSig, (Finset.univ.filter (fun u : Fin k.1 → Fin P.q =>
+          ∀ e, wordCount u e = cSig ℓ e)).card ^ M.size) *
+        ((Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
+          ∀ y, wordCount u y = cBuf y)).card ^ M.size) * (L.X ^ k₂) :=
+      mul_pos (mul_pos (mul_pos (pow_pos (mul_pos (pow_pos hq_pos _) P.T_tag_pos) _) hprod_pos)
+        (pow_pos hBuf_ne _)) (pow_pos L.hX _)
+    omega
+  -- Prove `IsJFeasible L b D B₀ dec` via `posterior_risk_1_2_J`:
+  have hfeas : ∃ dec : JDecoder L b.1, IsJFeasible L b D B₀ dec := by
+    rw [posterior_risk_1_2_J L b D B₀ hB₀_ne]
+    intro μ hμ hsupp
+    have hμ_sumB : ∑ w ∈ B₀, μ w = 1 := by
+      rw [← hμ.2]
+      symm
+      exact Finset.sum_subset (Finset.subset_univ B₀) (fun w _ hw => hsupp w hw)
+    have hpos_split : (∑ pos : Fin b.1, g L (fun x => ∑ w : Word L.X b.1,
+        if w pos = x then μ w else 0)) =
+        (∑ u : Fin k.1, ∑ v : Fin M.size, g L (fun x => ∑ w : Word L.X b.1,
+          if w (coordEquiv (Sum.inl (u, v))) = x then μ w else 0)) +
+        ∑ t : Fin k₂, g L (fun x => ∑ w : Word L.X b.1,
+          if w (coordEquiv (Sum.inr t)) = x then μ w else 0) := by
+      rw [← Equiv.sum_comp coordEquiv, Fintype.sum_sum_type, Fintype.sum_prod_type]
+    rw [hpos_split]
+    have htail_le : ∑ t : Fin k₂, g L (fun x => ∑ w : Word L.X b.1,
+        if w (coordEquiv (Sum.inr t)) = x then μ w else 0) ≤
+        (k₂ : ℝ) * ((P.P0 : ℝ) / (P.denom : ℝ)) := by
+      calc
+        _ ≤ ∑ _t : Fin k₂, ((P.P0 : ℝ) / (P.denom : ℝ)) := by
+          refine Finset.sum_le_sum (fun t _ => permTest_g_le_P0 T hD0 hD1 hr0 hrt1 hrt2 ?_)
+          exact ⟨fun x => Finset.sum_nonneg (fun w _ => by split_ifs <;> [exact hμ.1 w; exact
+              le_rfl]),
+            by rw [Finset.sum_comm]; simp [hμ.2]⟩
+        _ = (k₂ : ℝ) * ((P.P0 : ℝ) / (P.denom : ℝ)) := by simp
+    -- Active coordinates `(u, v) : Fin k.1 × Fin M.size`:
+    let pMainUV (u : Fin k.1) (v : Fin M.size) (m : Fin P.M0) : ℝ :=
+      ∑ w : Word L.X b.1, if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1 then μ w else 0
+    let pRawUV (u : Fin k.1) (v : Fin M.size) (s : Fin 4) (x : Fin P.q) : ℝ :=
+      ∑ w : Word L.X b.1, if rawOf w (u, v) s = x then μ w else 0
+    let pBufUV (u : Fin k.1) (v : Fin M.size) (y : Fin P.N_buf) : ℝ :=
+      ∑ w : Word L.X b.1, if bufOf w (u, v) = y then μ w else 0
+    let pCUV (u : Fin k.1) (v : Fin M.size) (ℓ : Fin P.lSig) (x : Fin P.q) : ℝ :=
+      ∑ w : Word L.X b.1, if centerOfRaw (rawOf w) u v ℓ = x then μ w else 0
+    let prUV (u : Fin k.1) (v : Fin M.size) (ℓ : Fin P.lSig) : ℝ :=
+      ∑ w : Word L.X b.1,
+        if sigOf w (u, v) ℓ ≠ centerOfRaw (rawOf w) u v ℓ then μ w else 0
+    have huv_bound : ∀ u : Fin k.1, ∀ v : Fin M.size,
+        g L (fun x => ∑ w : Word L.X b.1,
+          if w (coordEquiv (Sum.inl (u, v))) = x then μ w else 0) ≤
+        ((P.B : ℝ) +
+          ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+            (prUV u v ℓ + V_R hq_pos (pCUV u v ℓ) - V_R hq_pos (pRawUV u v (sigRawSlot P ℓ))) +
+          (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept (jV v)
+            (fun i => F_R (pRawUV u v ⟨i.1, by omega⟩))
+            (fun ℓ => F_R (pCUV u v ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) +
+          ∑ y : Fin P.N_buf, pBufUV u v y * gibbsBufCost P y) / (P.denom : ℝ) := by
+      intro u v
+      let px : Fin L.X → ℝ := fun x =>
+        ∑ w : Word L.X b.1, if w (coordEquiv (Sum.inl (u, v))) = x then μ w else 0
+      have hpx : IsProbDist px :=
+        ⟨fun x => Finset.sum_nonneg (fun w _ => by split_ifs <;> [exact hμ.1 w; exact le_rfl]),
+          by dsimp [px]; rw [Finset.sum_comm]; simp [hμ.2]⟩
+      have hg_split := permTest_g_le_main_add_buf T hD0 hD1 hr0 hrt1 hrt2 hpx b0
+      let ν : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ := fun mc =>
+        ∑ w : Word L.X b.1,
+          if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+            centerOfRaw (rawOf w) u v = mc.2 then μ w else 0
+      have hν : IsProbDist ν := by
+        refine ⟨fun mc => Finset.sum_nonneg (fun w _ => by
+            split_ifs <;> [exact hμ.1 w; exact le_rfl]), ?_⟩
+        dsimp [ν]
+        rw [Finset.sum_comm]
+        have hw1 : ∀ w : Word L.X b.1, ∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+            (if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+              centerOfRaw (rawOf w) u v = mc.2 then μ w else 0) = μ w := by
+          intro w
+          let m0 : Fin P.M0 := ⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf,
+            Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact (w _).2)⟩
+          have heq : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+              ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+                centerOfRaw (rawOf w) u v = mc.2) ↔
+              mc = (m0, centerOfRaw (rawOf w) u v) := fun mc => by
+            constructor
+            · rintro ⟨h1, h2⟩; exact Prod.ext (Fin.ext h1.symm) h2.symm
+            · intro h; subst h; exact ⟨rfl, rfl⟩
+          simp [heq]
+        simp_rw [hw1, hμ.2]
+      have hmL_eq : margLeft ν = pMainUV u v := by
+        ext m; dsimp [margLeft, ν, pMainUV]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun w _ => ?_)
+        by_cases hm_eq : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1
+        · simp [hm_eq]
+        · simp [hm_eq]
+      have hraw_eq : ∀ s : Fin 4,
+          (fun x : Fin P.q => ∑ m : Fin P.M0, if mainRaw P m.1 s = x then margLeft ν m else 0) =
+          pRawUV u v s := by
+        intro s; ext x; rw [hmL_eq]
+        dsimp [pMainUV, pRawUV, rawOf, xEquiv]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun w _ => ?_)
+        have hlt : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
+          Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact (w _).2)
+        by_cases hrx : mainRaw P ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf) s = x
+        · simp only [hrx, ↓reduceIte]
+          have hs' : (∑ m : Fin P.M0, if mainRaw P m.1 s = x then
+              (if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1 then μ w else 0) else 0) =
+              ∑ m : Fin P.M0, if m = ⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩
+                then μ w else 0 := by
+            refine Finset.sum_congr rfl (fun m _ => ?_)
+            by_cases hm_eq : m = ⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩
+            · subst hm_eq; simp [hrx]
+            · have hne : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf ≠ m.1 := fun h =>
+                hm_eq (Fin.ext h.symm)
+              simp [hm_eq, hne]
+          rw [hs']; simp
+        · simp only [hrx, ↓reduceIte]
+          refine Finset.sum_eq_zero (fun m _ => ?_)
+          by_cases hm_eq : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1
+          · rw [← hm_eq]; simp [hrx]
+          · simp [hm_eq]
+      have hC_eq : ∀ ℓ : Fin P.lSig,
+          (fun x : Fin P.q => ∑ mc, if mc.2 ℓ = x then ν mc else 0) = pCUV u v ℓ := by
+        intro ℓ; ext x; dsimp [ν, pCUV]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun w _ => ?_)
+        have hlt : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
+          Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact (w _).2)
+        let mc0 : Fin P.M0 × (Fin P.lSig → Fin P.q) :=
+          (⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩, centerOfRaw (rawOf w) u v)
+        have hiff : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+            ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+              centerOfRaw (rawOf w) u v = mc.2) ↔ mc = mc0 := fun mc => by
+          constructor
+          · rintro ⟨h1, h2⟩; exact Prod.ext (Fin.ext h1.symm) h2.symm
+          · intro h; subst h; exact ⟨rfl, rfl⟩
+        by_cases hcx : centerOfRaw (rawOf w) u v ℓ = x
+        · simp only [hcx, ↓reduceIte]
+          have hs' : (∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+              if mc.2 ℓ = x then (if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+                centerOfRaw (rawOf w) u v = mc.2 then μ w else 0) else 0) =
+              ∑ mc, if mc = mc0 then μ w else 0 := by
+            refine Finset.sum_congr rfl (fun mc _ => ?_)
+            rw [hiff mc]
+            by_cases hmc : mc = mc0
+            · subst hmc; simp [mc0, hcx]
+            · simp [hmc]
+          rw [hs']; simp
+        · simp only [hcx, ↓reduceIte]
+          refine Finset.sum_eq_zero (fun mc _ => ?_)
+          rw [hiff mc]
+          by_cases hmc : mc = mc0
+          · subst hmc; simp [mc0, hcx]
+          · simp [hmc]
+      have hpr_eq : ∀ ℓ : Fin P.lSig,
+          (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0) = prUV u v ℓ := by
+        intro ℓ; dsimp [ν, prUV, sigOf, xEquiv]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun w _ => ?_)
+        have hlt : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf < P.M0 :=
+          Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact (w _).2)
+        let mc0 : Fin P.M0 × (Fin P.lSig → Fin P.q) :=
+          (⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf, hlt⟩, centerOfRaw (rawOf w) u v)
+        have hiff : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+            ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+              centerOfRaw (rawOf w) u v = mc.2) ↔ mc = mc0 := fun mc => by
+          constructor
+          · rintro ⟨h1, h2⟩; exact Prod.ext (Fin.ext h1.symm) h2.symm
+          · intro h; subst h; exact ⟨rfl, rfl⟩
+        by_cases hne : mainSig P ((w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf) ℓ ≠
+            centerOfRaw (rawOf w) u v ℓ
+        · simp only [hne, ↓reduceIte]
+          have hs' : (∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+              if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then
+                (if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
+                  centerOfRaw (rawOf w) u v = mc.2 then μ w else 0) else 0) =
+              ∑ mc, if mc = mc0 then μ w else 0 := by
+            refine Finset.sum_congr rfl (fun mc _ => ?_)
+            rw [hiff mc]
+            by_cases hmc : mc = mc0
+            · subst hmc; simp [mc0, hne]
+            · simp [hmc]
+          rw [hs']; simp
+        · simp only [hne, ↓reduceIte]
+          refine Finset.sum_eq_zero (fun mc _ => ?_)
+          rw [hiff mc]
+          by_cases hmc : mc = mc0
+          · subst hmc; simp [mc0, hne]
+          · simp [hmc]
+      have hmarker : ∀ m c, ν (m, c) ≠ 0 →
+          (c mIdx).1 = affineMarker P.q (jV v) 0 (mainRaw P m.1 3).1 := by
+        intro m c hmc
+        have hex : ∃ w : Word L.X b.1,
+            (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1 ∧
+            centerOfRaw (rawOf w) u v = c := by
+          by_contra hno
+          exact hmc (Finset.sum_eq_zero (fun w _ => by
+            split_ifs with hc
+            · exfalso; exact hno ⟨w, hc⟩
+            · rfl))
+        obtain ⟨w, hwm, hwc⟩ := hex
+        rw [← hwc, ← hwm]
+        dsimp [centerOfRaw, mIdx, rawOf, xEquiv]
+        have hnot : ¬ P.lSig - 1 < P.lSig - 1 := Nat.lt_irrefl _
+        simp [hnot]
+      have hmy_lt : ∀ (m : Fin P.M0) (y : Fin P.N_buf), m.1 * P.N_buf + y.1 < L.X := by
+        intro m y
+        rw [permTestToLossTable_X T D r0 rt]
+        change m.1 * P.N_buf + y.1 < P.M0 * P.N_buf
+        calc
+          m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+          _ = (m.1 + 1) * P.N_buf := by ring
+          _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2
+      have hpM_eq : (fun m : Fin P.M0 => ∑ y : Fin P.N_buf, px ⟨m.1 * P.N_buf + y.1, by
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩) = margLeft ν := by
+        rw [hmL_eq]; ext m; dsimp [px, pMainUV]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun w _ => ?_)
+        have hlt_w : (w (coordEquiv (Sum.inl (u, v)))).1 < P.M0 * P.N_buf := (w _).2
+        have hm_eq : (∃ y : Fin P.N_buf, (⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ : Fin L.X) =
+            w (coordEquiv (Sum.inl (u, v)))) ↔
+            (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1 := by
+          constructor
+          · rintro ⟨y, hy⟩
+            have h1 := congrArg (fun x : Fin L.X => x.1 / P.N_buf) hy
+            dsimp at h1
+            rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos, Nat.div_eq_of_lt y.2,
+              zero_add] at h1
+            exact h1.symm
+          · intro hd
+            refine ⟨⟨(w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf, Nat.mod_lt _ hN_pos⟩, ?_⟩
+            ext; dsimp; rw [← hd]; exact Nat.div_add_mod' _ P.N_buf
+        by_cases hd : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1
+        · simp only [hd, ↓reduceIte]
+          obtain ⟨y0, hy0⟩ := hm_eq.mpr hd
+          have hs' : (∑ y : Fin P.N_buf, if w (coordEquiv (Sum.inl (u, v))) =
+              ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ then μ w else 0) =
+              ∑ y : Fin P.N_buf, if y = y0 then μ w else 0 := by
+            refine Finset.sum_congr rfl (fun y _ => ?_)
+            by_cases hy : y = y0
+            · subst hy; simp [hy0]
+            · have hne : w (coordEquiv (Sum.inl (u, v))) ≠
+                  ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ := by
+                intro heq
+                have h2 := hy0.trans heq
+                have hmod := congrArg (fun z : Fin L.X => z.1 % P.N_buf) h2
+                dsimp at hmod
+                rw [add_comm (m.1 * P.N_buf), mul_comm m.1 P.N_buf,
+                  Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt y0.2,
+                  add_comm (m.1 * P.N_buf), mul_comm m.1 P.N_buf,
+                  Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt y.2] at hmod
+                exact hy (Fin.ext hmod.symm)
+              simp [hy, hne]
+          rw [hs']; simp
+        · simp only [hd, ↓reduceIte]
+          refine Finset.sum_eq_zero (fun y _ => ?_)
+          have hne : w (coordEquiv (Sum.inl (u, v))) ≠ ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ :=
+            fun heq => hd (hm_eq.mp ⟨y, heq.symm⟩)
+          simp [hne]
+      have hpB_eq : (fun y : Fin P.N_buf => ∑ m : Fin P.M0, px ⟨m.1 * P.N_buf + y.1, by
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩) = pBufUV u v := by
+        ext y; dsimp [px, pBufUV, bufOf, xEquiv]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun w _ => ?_)
+        have hm_eq : ∀ m : Fin P.M0, (w (coordEquiv (Sum.inl (u, v))) =
+            ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩) ↔
+            ((w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf = y.1 ∧
+              (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1) := fun m => by
+          constructor
+          · intro heq
+            have h1 := congrArg Fin.val heq
+            dsimp at h1
+            rw [h1]
+            exact ⟨by rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt y.2],
+              by rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
+                Nat.div_eq_of_lt y.2, zero_add]⟩
+          · rintro ⟨hm1, hm2⟩
+            ext; dsimp; rw [← hm1, ← hm2]; exact Nat.div_add_mod' _ P.N_buf
+        by_cases hwy : (w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf = y.1
+        · have hwy_fin : (⟨(w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf,
+              Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = y := Fin.ext hwy
+          simp only [hwy_fin, ↓reduceIte]
+          let m0 : Fin P.M0 := ⟨(w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf,
+            Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact (w _).2)⟩
+          have hs' : (∑ m : Fin P.M0, if w (coordEquiv (Sum.inl (u, v))) =
+              ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ then μ w else 0) =
+              ∑ m : Fin P.M0, if m = m0 then μ w else 0 := by
+            refine Finset.sum_congr rfl (fun m _ => ?_)
+            rw [hm_eq m]
+            by_cases hm : m = m0
+            · subst hm; simp [m0, hwy]
+            · have hne : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf ≠ m.1 := fun h =>
+                hm (Fin.ext h.symm)
+              simp [hm, hne]
+          rw [hs']; simp
+        · have hwy_fin : (⟨(w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf,
+              Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) ≠ y := fun h => hwy (congrArg Fin.val h)
+          simp only [hwy_fin, ↓reduceIte]
+          refine Finset.sum_eq_zero (fun m _ => ?_)
+          rw [hm_eq m]; simp [hwy]
+      have hsup_le : Finset.univ.sup' (fin_univ_nonempty (by positivity :
+          0 < P.M0 * P.M0 + P.M0 ^ P.q)) (fun qIdx => mainBayesLoss T P qIdx (margLeft ν)) ≤
+          (P.B : ℝ) +
+          ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+            (prUV u v ℓ + V_R hq_pos (pCUV u v ℓ) - V_R hq_pos (pRawUV u v (sigRawSlot P ℓ))) +
+          (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept (jV v)
+            (fun i => F_R (pRawUV u v ⟨i.1, by omega⟩))
+            (fun ℓ => F_R (pCUV u v ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) := by
+        refine Finset.sup'_le _ _ (fun qIdx _ => ?_)
+        have hdom := one_coord_domination_3_1 T P hm hn hr (jV v) 0 (hjV_spec v).1 ν hν
+          hmarker qIdx
+        dsimp at hdom
+        simp_rw [hraw_eq, hC_eq, hpr_eq] at hdom
+        exact hdom
+      dsimp at hg_split
+      rw [hpM_eq, hpB_eq] at hg_split
+      refine le_trans hg_split (div_le_div_of_nonneg_right ?_ hden_pos.le)
+      have hbuf_eq : ∑ y : Fin P.N_buf, pBufUV u v y * (bufCostQ P y b0 : ℝ) =
+          ∑ y : Fin P.N_buf, pBufUV u v y * gibbsBufCost P y := rfl
+      rw [hbuf_eq]
+      linarith
+    -- Sum `huv_bound` over `u` and `v`, using permutation invariance for `V_R` and `psiPolyR`:
+    have hpC_shift : ∀ (u : Fin k.1) (v : Fin M.size) (ℓ : Fin P.lSig),
+        ℓ.1 < P.lSig - 1 → pCUV u v ℓ = pRawUV u ((opPerm ℓ)⁻¹ v) (sigRawSlot P ℓ) := by
+      intro u v ℓ hℓ
+      ext x; dsimp [pCUV, pRawUV, centerOfRaw]
+      simp [hℓ]
+    have hVm_zero : ∀ (u : Fin k.1) (v : Fin M.size),
+        V_R hq_pos (pCUV u v mIdx) = V_R hq_pos (pRawUV u v (sigRawSlot P mIdx)) := by
+      intro u v
+      let aff : Equiv.Perm (Fin P.q) :=
+        have hk : P.q = 2 ^ P.kPow := rfl
+        have hbij0 := affineMarker_bijective_pow2 P.kPow (jV v) 0
+        Equiv.ofBijective (fun t : Fin P.q => ⟨affineMarker P.q (jV v) 0 t.1, Nat.mod_lt _ hq_pos⟩)
+          (Finite.injective_iff_bijective.mp (fun t1 t2 heq => by
+            let t1' : Fin (2 ^ P.kPow) := Fin.cast hk t1
+            let t2' : Fin (2 ^ P.kPow) := Fin.cast hk t2
+            have ht1 : t1'.1 = t1.1 := fin_val_cast_p3b hk t1
+            have ht2 : t2'.1 = t2.1 := fin_val_cast_p3b hk t2
+            have h1 : (⟨affineMarker (2 ^ P.kPow) (jV v) 0 t1'.1,
+                Nat.mod_lt _ (pow_pos (by norm_num) P.kPow)⟩ : Fin (2 ^ P.kPow)) =
+                ⟨affineMarker (2 ^ P.kPow) (jV v) 0 t2'.1,
+                Nat.mod_lt _ (pow_pos (by norm_num) P.kPow)⟩ := by
+              ext; rw [ht1, ht2, ← hk]; exact congrArg Fin.val heq
+            have hinj := congrArg Fin.val (hbij0.injective h1)
+            exact Fin.ext (by rw [← ht1, ← ht2]; exact hinj)))
+      have hslot : sigRawSlot P mIdx = 3 := by
+        unfold sigRawSlot; dsimp [mIdx]; simp [Nat.lt_irrefl]
+      rw [hslot]
+      have hpush : ∀ x : Fin P.q, pCUV u v mIdx (aff x) = pRawUV u v 3 x := by
+        intro x; dsimp [pCUV, pRawUV, centerOfRaw, mIdx]
+        refine Finset.sum_congr rfl (fun w _ => ?_)
+        have hnot : ¬ P.lSig - 1 < P.lSig - 1 := Nat.lt_irrefl _
+        simp only [hnot, ↓reduceDIte]
+        have heq_aff : (⟨affineMarker P.q (jV v) 0 (rawOf w (u, v) 3).1,
+            Nat.mod_lt _ hq_pos⟩ : Fin P.q) = aff (rawOf w (u, v) 3) := rfl
+        rw [heq_aff, aff.apply_eq_iff_eq]
+      have hdU_eq : dU_R (pCUV u v mIdx) = dU_R (pRawUV u v 3) := by
+        unfold dU_R; congr 1; rw [← Equiv.sum_comp aff]
+        refine Finset.sum_congr rfl (fun x _ => by rw [hpush x])
+      have hsup_eq : Finset.univ.sup' (fin_univ_nonempty hq_pos) (pCUV u v mIdx) =
+          Finset.univ.sup' (fin_univ_nonempty hq_pos) (pRawUV u v 3) := by
+        refine le_antisymm ?_ ?_
+        · refine Finset.sup'_le _ _ (fun y _ => ?_)
+          rw [← aff.apply_symm_apply y, hpush]
+          exact Finset.le_sup' (pRawUV u v 3) (Finset.mem_univ (aff.symm y))
+        · refine Finset.sup'_le _ _ (fun x _ => ?_)
+          rw [← hpush x]
+          exact Finset.le_sup' (pCUV u v mIdx) (Finset.mem_univ (aff x))
+      unfold V_R; rw [hdU_eq, hsup_eq]
+    have hV_sum_zero : ∀ u : Fin k.1,
+        ∑ v : Fin M.size, ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+          (V_R hq_pos (pCUV u v ℓ) - V_R hq_pos (pRawUV u v (sigRawSlot P ℓ))) = 0 := by
+      intro u
+      rw [Finset.sum_comm]
+      refine Finset.sum_eq_zero (fun ℓ _ => ?_)
+      rw [← Finset.mul_sum]
+      by_cases hℓ : ℓ.1 < P.lSig - 1
+      · have heq : (∑ v : Fin M.size, (V_R hq_pos (pCUV u v ℓ) -
+            V_R hq_pos (pRawUV u v (sigRawSlot P ℓ)))) = 0 := by
+          rw [Finset.sum_sub_distrib]
+          have h1 : ∑ v : Fin M.size, V_R hq_pos (pCUV u v ℓ) =
+              ∑ v : Fin M.size, V_R hq_pos (pRawUV u v (sigRawSlot P ℓ)) := by
+            simp_rw [hpC_shift u _ ℓ hℓ]
+            exact Equiv.sum_comp (opPerm ℓ)⁻¹ (fun v' => V_R hq_pos (pRawUV u v' (sigRawSlot P ℓ)))
+          rw [h1, sub_self]
+        rw [heq, mul_zero]
+      · have hm_eq : ℓ = mIdx := Fin.ext (by
+          have hlt := ℓ.2
+          dsimp [mIdx]; omega)
+        subst hm_eq
+        have heq : (∑ v : Fin M.size, (V_R hq_pos (pCUV u v mIdx) -
+            V_R hq_pos (pRawUV u v (sigRawSlot P mIdx)))) = 0 :=
+          Finset.sum_eq_zero (fun v _ => by rw [hVm_zero u v, sub_self])
+        rw [heq, mul_zero]
+    have hpsi_sum : ∀ u : Fin k.1,
+        ∑ v : Fin M.size, psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept (jV v)
+          (fun i => F_R (pRawUV u v ⟨i.1, by omega⟩))
+          (fun ℓ => F_R (pCUV u v ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) =
+        (M.size : ℝ) * (1 - (acceptanceFrac T M : ℝ)) := by
+      intro u
+      let fR (v : Fin M.size) (i : Fin 3) : ℝ := F_R (pRawUV u v ⟨i.1, by omega⟩)
+      have hread_id : ∀ v : Fin M.size, ∀ opIdx : ℕ, opIdx < P.nOps → ∀ i : Fin 3,
+          (if opIdx = 0 then fR v i
+          else if h : 3 * (opIdx - 1) + i.1 < 3 * (P.nOps - 1) + 1 then
+            F_R (pCUV u v ⟨3 * (opIdx - 1) + i.1, by unfold CompilerParams.lSig; exact h⟩)
+          else 0) = fR ((evalOpName T M opIdx)⁻¹ v) i := by
+        intro v opIdx hop i
+        by_cases h0 : opIdx = 0
+        · subst h0; simp [evalOpName_zero]
+        · have hlt_sig : 3 * (opIdx - 1) + i.1 < 3 * (P.nOps - 1) + 1 := by omega
+          have hlt_m : 3 * (opIdx - 1) + i.1 < P.lSig - 1 := by rw [hlSig_eq]; omega
+          simp only [h0, ↓reduceIte, hlt_sig, ↓reduceDIte]
+          let ℓ_op : Fin P.lSig := ⟨3 * (opIdx - 1) + i.1, by rw [hlSig_eq]; exact hlt_sig⟩
+          rw [hpC_shift u v ℓ_op hlt_m]
+          have hop_eq : opPerm ℓ_op = evalOpName T M opIdx := by
+            dsimp [opPerm, ℓ_op]
+            simp only [hlt_m, ↓reduceIte]
+            have hi3 := i.2
+            congr 1; omega
+          have hslot_eq : sigRawSlot P ℓ_op = ⟨i.1, by omega⟩ := by
+            unfold sigRawSlot; simp only [hlt_m, ↓reduceDIte]
+            have hi3 := i.2
+            ext; dsimp [ℓ_op]; omega
+          rw [hop_eq, hslot_eq]
+      have hterm_v : ∀ v : Fin M.size,
+          psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept (jV v)
+            (fun i => F_R (pRawUV u v ⟨i.1, by omega⟩))
+            (fun ℓ => F_R (pCUV u v ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) =
+          (1 - (if vertexPasses T M v then (1 : ℝ) else 0)) +
+          (∑ idx : Fin (opRelList T).length, ((2 ^ idx.1 : ℕ) : ℝ) *
+            (fR ((evalOpName T M (opRelList T)[idx].1)⁻¹ v) 0 *
+              fR ((evalOpName T M (opRelList T)[idx].2.1)⁻¹ v) 1 -
+              fR ((evalOpName T M (opRelList T)[idx].2.2)⁻¹ v) 0 * fR v 1)) +
+          (∑ op : Fin P.nOps, ((2 ^ ((opRelList T).length + op.1) : ℕ) : ℝ) *
+            (fR ((evalOpName T M op.1)⁻¹ v) 0 * fR ((evalOpName T M op.1)⁻¹ v) 2 -
+              fR v 0 * fR v 2)) +
+          (∑ rd : Fin P.mWords × Fin 3,
+            let r := rd.1.1; let d := rd.2
+            let bEq : ℝ := if bCol ⟨r, hm ▸ rd.1.2⟩ v = d then 1 else 0
+            let cEq : ℝ := if col ⟨r, hm ▸ rd.1.2⟩ v = d then 1 else 0
+            ((2 ^ ((opRelList T).length + P.nOps + 3 * r + d.1) : ℕ) : ℝ) *
+              (bEq * fR ((evalOpName T M (wordNameIdx T r))⁻¹ v) 0 *
+                (fR ((evalOpName T M (wordNameIdx T r))⁻¹ v) 1 -
+                 fR ((evalOpName T M (wordNameIdx T r))⁻¹ v) 2) -
+                cEq * fR v 0 * (fR v 1 - fR v 2))) := by
+        intro v
+        unfold psiPolyR
+        have hn_pos : 0 < P.nOps := by rw [hn]; exact totalOps_pos T
+        have hacc : T.accept (colorMatchVec P.mWords (jV v)) = vertexPasses T M v := by
+          rw [colorMatchVec_of_pairs P.mWords _ (jV v) (hjV_spec v).2]
+          unfold vertexPasses
+          congr 1
+          refine List.ext_getElem (by simp [hm]) (fun i h1 _h2 => ?_)
+          simp only [List.getElem_map, List.getElem_finRange]
+          dsimp only
+          exact decide_eq_decide.mpr (hcol ⟨i, by simpa [hm] using h1⟩ v)
+        have hwordSq0 : (∑ r : Fin P.mWords,
+            if colorMatchBit (jV v) r.1 then
+              ((if wordNameIdx T r.1 = 0 then fR v 0
+                else if h : 3 * (wordNameIdx T r.1 - 1) + 0 < 3 * (P.nOps - 1) + 1 then
+                  F_R (pCUV u v ⟨3 * (wordNameIdx T r.1 - 1) + 0,
+                    by unfold CompilerParams.lSig; exact h⟩)
+                else 0) - fR v 0) ^ 2 else 0) = 0 := by
+          refine Finset.sum_eq_zero (fun r _ => ?_)
+          by_cases hbit : colorMatchBit (jV v) r.1 = true
+          · simp only [hbit, ↓reduceIte]
+            have hlt_w : wordNameIdx T r.1 < P.nOps := by rw [hn]; exact wordNameIdx_lt T r.1
+            rw [hread_id v (wordNameIdx T r.1) hlt_w 0]
+            have hp_eq := (hjV_spec v).2 r
+            have hmatch : col ⟨r.1, hm ▸ r.2⟩ v = bCol ⟨r.1, hm ▸ r.2⟩ v := by
+              unfold colorMatchBit at hbit
+              rw [hp_eq] at hbit
+              exact of_decide_eq_true hbit
+            have hfix : evalWord M.gens T.words[⟨r.1, hm ▸ r.2⟩] v = v := (hcol _ v).mp hmatch
+            have hw_eq : evalOpName T M (wordNameIdx T r.1) =
+                evalWord M.gens T.words[⟨r.1, hm ▸ r.2⟩] := by
+              rw [evalOpName_wordNameIdx, List.getD_eq_getElem?_getD,
+                List.getElem?_eq_getElem (hm ▸ r.2)]
+              rfl
+            rw [hw_eq, Equiv.Perm.inv_eq_iff_eq.mpr hfix.symm, sub_self, sq, zero_mul]
+          · simp [hbit]
+        have hrel_rw : ∀ idx : Fin (opRelList T).length,
+            (let rel := (opRelList T)[idx];
+            (if rel.1 = 0 then fR v 0 else if h : 3 * (rel.1 - 1) + 0 < 3 * (P.nOps - 1) + 1 then
+              F_R (pCUV u v ⟨3 * (rel.1 - 1) + 0, by unfold CompilerParams.lSig; exact h⟩)
+              else 0) *
+            (if rel.2.1 = 0 then fR v 1
+              else if h : 3 * (rel.2.1 - 1) + 1 < 3 * (P.nOps - 1) + 1 then
+                F_R (pCUV u v ⟨3 * (rel.2.1 - 1) + 1, by unfold CompilerParams.lSig; exact h⟩)
+              else 0) -
+            (if rel.2.2 = 0 then fR v 0
+              else if h : 3 * (rel.2.2 - 1) + 0 < 3 * (P.nOps - 1) + 1 then
+                F_R (pCUV u v ⟨3 * (rel.2.2 - 1) + 0, by unfold CompilerParams.lSig; exact h⟩)
+              else 0) * fR v 1) =
+            (fR ((evalOpName T M (opRelList T)[idx].1)⁻¹ v) 0 *
+              fR ((evalOpName T M (opRelList T)[idx].2.1)⁻¹ v) 1 -
+              fR ((evalOpName T M (opRelList T)[idx].2.2)⁻¹ v) 0 * fR v 1) := by
+          intro idx
+          dsimp only
+          have hlt := opRelList_lt T (opRelList T)[idx] (List.getElem_mem idx.2)
+          rw [← hn] at hlt
+          rw [hread_id v _ hlt.1 0, hread_id v _ hlt.2.1 1, hread_id v _ hlt.2.2 0]
+        have hdiag_rw : ∀ op : Fin P.nOps,
+            ((if op.1 = 0 then fR v 0 else if h : 3 * (op.1 - 1) + 0 < 3 * (P.nOps - 1) + 1 then
+              F_R (pCUV u v ⟨3 * (op.1 - 1) + 0, by unfold CompilerParams.lSig; exact h⟩)
+              else 0) *
+            (if op.1 = 0 then fR v 2 else if h : 3 * (op.1 - 1) + 2 < 3 * (P.nOps - 1) + 1 then
+              F_R (pCUV u v ⟨3 * (op.1 - 1) + 2, by unfold CompilerParams.lSig; exact h⟩)
+              else 0) - fR v 0 * fR v 2) =
+            (fR ((evalOpName T M op.1)⁻¹ v) 0 * fR ((evalOpName T M op.1)⁻¹ v) 2 -
+              fR v 0 * fR v 2) := fun op => by
+          rw [hread_id v op.1 op.2 0, hread_id v op.1 op.2 2]
+        have hcol_rw : ∀ rd : Fin P.mWords × Fin 3,
+            (let r := rd.1.1; let d := rd.2; let p := colorPairAt (jV v) r;
+            let bEq : ℝ := if p.2 = d then 1 else 0;
+            let cEq : ℝ := if p.1 = d then 1 else 0;
+            let idx := (opRelList T).length + P.nOps + 3 * r + d.1;
+            ((2 ^ idx : ℕ) : ℝ) *
+              (bEq * (if wordNameIdx T r = 0 then fR v 0
+                else if h : 3 * (wordNameIdx T r - 1) + 0 < 3 * (P.nOps - 1) + 1 then
+                  F_R (pCUV u v ⟨3 * (wordNameIdx T r - 1) + 0,
+                    by unfold CompilerParams.lSig; exact h⟩) else 0) *
+                ((if wordNameIdx T r = 0 then fR v 1
+                  else if h : 3 * (wordNameIdx T r - 1) + 1 < 3 * (P.nOps - 1) + 1 then
+                    F_R (pCUV u v ⟨3 * (wordNameIdx T r - 1) + 1,
+                      by unfold CompilerParams.lSig; exact h⟩) else 0) -
+                 (if wordNameIdx T r = 0 then fR v 2
+                  else if h : 3 * (wordNameIdx T r - 1) + 2 < 3 * (P.nOps - 1) + 1 then
+                    F_R (pCUV u v ⟨3 * (wordNameIdx T r - 1) + 2,
+                      by unfold CompilerParams.lSig; exact h⟩) else 0)) -
+                cEq * fR v 0 * (fR v 1 - fR v 2))) =
+            ((2 ^ ((opRelList T).length + P.nOps + 3 * rd.1.1 + rd.2.1) : ℕ) : ℝ) *
+              ((if bCol ⟨rd.1.1, hm ▸ rd.1.2⟩ v = rd.2 then (1 : ℝ) else 0) *
+                fR ((evalOpName T M (wordNameIdx T rd.1.1))⁻¹ v) 0 *
+                (fR ((evalOpName T M (wordNameIdx T rd.1.1))⁻¹ v) 1 -
+                 fR ((evalOpName T M (wordNameIdx T rd.1.1))⁻¹ v) 2) -
+                (if col ⟨rd.1.1, hm ▸ rd.1.2⟩ v = rd.2 then (1 : ℝ) else 0) *
+                  fR v 0 * (fR v 1 - fR v 2)) := by
+          intro rd
+          have hlt_w : wordNameIdx T rd.1.1 < P.nOps := by rw [hn]; exact wordNameIdx_lt T rd.1.1
+          have hp_eq := (hjV_spec v).2 rd.1
+          dsimp
+          rw [hp_eq, hread_id v _ hlt_w 0, hread_id v _ hlt_w 1, hread_id v _ hlt_w 2]
+        rw [hacc]
+        simp only [↓reduceIte]
+        dsimp only
+        rw [hwordSq0, add_zero]
+        simp_rw [hrel_rw, hdiag_rw, hcol_rw]
+      simp_rw [hterm_v, Finset.sum_add_distrib]
+      have hs1 : ∑ v : Fin M.size, (1 - (if vertexPasses T M v then (1 : ℝ) else 0)) =
+          (M.size : ℝ) * (1 - (acceptanceFrac T M : ℝ)) := by
+        rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
+        unfold acceptanceFrac
+        have hM_posR : (0 : ℝ) < (M.size : ℝ) := Nat.cast_pos.mpr M.hSize
+        have hc_eq : (∑ v : Fin M.size, if vertexPasses T M v then (1 : ℝ) else 0) =
+            ((Finset.univ.filter (fun v : Fin M.size => vertexPasses T M v = true)).card : ℝ) := by
+          rw [Finset.card_filter, Nat.cast_sum]
+          refine Finset.sum_congr rfl (fun v _ => by split_ifs <;> simp)
+        rw [hc_eq]
+        push_cast
+        field_simp [hM_posR.ne']
+      have hs2 : ∑ v : Fin M.size, ∑ idx : Fin (opRelList T).length, ((2 ^ idx.1 : ℕ) : ℝ) *
+          (fR ((evalOpName T M (opRelList T)[idx].1)⁻¹ v) 0 *
+            fR ((evalOpName T M (opRelList T)[idx].2.1)⁻¹ v) 1 -
+            fR ((evalOpName T M (opRelList T)[idx].2.2)⁻¹ v) 0 * fR v 1) = 0 := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_eq_zero (fun idx _ => ?_)
+        rw [← Finset.mul_sum, Finset.sum_sub_distrib]
+        have hrel_eq := evalOpName_rel_eq T M (opRelList T)[idx] (List.getElem_mem idx.2)
+        have hcomp : ∑ v : Fin M.size,
+            fR ((evalOpName T M (opRelList T)[idx].1)⁻¹ v) 0 *
+              fR ((evalOpName T M (opRelList T)[idx].2.1)⁻¹ v) 1 =
+            ∑ v' : Fin M.size,
+              fR ((evalOpName T M (opRelList T)[idx].2.2)⁻¹ v') 0 * fR v' 1 := by
+          rw [hrel_eq, mul_inv_rev]
+          exact Equiv.sum_comp (evalOpName T M (opRelList T)[idx].2.1)⁻¹
+            (fun v' => fR ((evalOpName T M (opRelList T)[idx].2.2)⁻¹ v') 0 * fR v' 1)
+        rw [hcomp, sub_self, mul_zero]
+      have hs3 : ∑ v : Fin M.size, ∑ op : Fin P.nOps,
+          ((2 ^ ((opRelList T).length + op.1) : ℕ) : ℝ) *
+            (fR ((evalOpName T M op.1)⁻¹ v) 0 * fR ((evalOpName T M op.1)⁻¹ v) 2 -
+              fR v 0 * fR v 2) = 0 := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_eq_zero (fun op _ => ?_)
+        rw [← Finset.mul_sum, Finset.sum_sub_distrib]
+        have hcomp := Equiv.sum_comp (evalOpName T M op.1)⁻¹ (fun v' => fR v' 0 * fR v' 2)
+        rw [hcomp, sub_self, mul_zero]
+      have hs4 : ∑ v : Fin M.size, ∑ rd : Fin P.mWords × Fin 3,
+          ((2 ^ ((opRelList T).length + P.nOps + 3 * rd.1.1 + rd.2.1) : ℕ) : ℝ) *
+            ((if bCol ⟨rd.1.1, hm ▸ rd.1.2⟩ v = rd.2 then (1 : ℝ) else 0) *
+              fR ((evalOpName T M (wordNameIdx T rd.1.1))⁻¹ v) 0 *
+              (fR ((evalOpName T M (wordNameIdx T rd.1.1))⁻¹ v) 1 -
+               fR ((evalOpName T M (wordNameIdx T rd.1.1))⁻¹ v) 2) -
+              (if col ⟨rd.1.1, hm ▸ rd.1.2⟩ v = rd.2 then (1 : ℝ) else 0) *
+                fR v 0 * (fR v 1 - fR v 2)) = 0 := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_eq_zero (fun rd _ => ?_)
+        rw [← Finset.mul_sum, Finset.sum_sub_distrib]
+        have hw_eq : evalOpName T M (wordNameIdx T rd.1.1) =
+            evalWord M.gens T.words[⟨rd.1.1, hm ▸ rd.1.2⟩] := by
+          rw [evalOpName_wordNameIdx, List.getD_eq_getElem?_getD,
+            List.getElem?_eq_getElem (hm ▸ rd.1.2)]
+          rfl
+        have hcomp := Equiv.sum_comp (evalWord M.gens T.words[⟨rd.1.1, hm ▸ rd.1.2⟩])⁻¹
+          (fun v' => (if col ⟨rd.1.1, hm ▸ rd.1.2⟩ v' = rd.2 then (1 : ℝ) else 0) *
+            fR v' 0 * (fR v' 1 - fR v' 2))
+        have hb_eq : ∀ v : Fin M.size,
+            bCol ⟨rd.1.1, hm ▸ rd.1.2⟩ v =
+              col ⟨rd.1.1, hm ▸ rd.1.2⟩ ((evalWord M.gens T.words[⟨rd.1.1, hm ▸ rd.1.2⟩])⁻¹ v) :=
+          fun _ => rfl
+        simp_rw [hw_eq, hb_eq]
+        rw [hcomp, sub_self, mul_zero]
+      rw [hs1, hs2, hs3, hs4, add_zero, add_zero, add_zero]
+    have hpr_sum : ∑ u : Fin k.1, ∑ v : Fin M.size, ∑ ℓ : Fin P.lSig,
+        (P.aSig ℓ.1 : ℝ) * prUV u v ℓ =
+        ((k.1 * M.size : ℕ) : ℝ) * ∑ ℓ : Fin P.lSig, ∑ e : Fin P.q,
+          ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e := by
+      have hswap : (∑ u : Fin k.1, ∑ v : Fin M.size, ∑ ℓ : Fin P.lSig,
+          (P.aSig ℓ.1 : ℝ) * prUV u v ℓ) =
+          ∑ v : Fin M.size, ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * ∑ u : Fin k.1, prUV u v ℓ := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl (fun v _ => by
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun ℓ _ => by rw [Finset.mul_sum]))
+      rw [hswap]
+      have hpr_vℓ : ∀ v : Fin M.size, ∀ ℓ : Fin P.lSig,
+          (P.aSig ℓ.1 : ℝ) * (∑ u : Fin k.1, prUV u v ℓ) =
+            (k.1 : ℝ) * ∑ e : Fin P.q, ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e := by
+        intro v ℓ
+        haveI : NeZero P.q := ⟨hq_pos.ne'⟩
+        have hk_posR : (0 : ℝ) < k.1 := Nat.cast_pos.mpr k.2
+        have hcost_eq : (k.1 : ℝ) * ∑ e : Fin P.q,
+            ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e =
+            ∑ e : Fin P.q, (cSig ℓ e : ℝ) * gibbsSigCost P ℓ e := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun e _ => by field_simp [hk_posR.ne'])
+        rw [hcost_eq]
+        dsimp [prUV]
+        rw [Finset.sum_comm]
+        have hsum_w : (∑ w : Word L.X b.1, ∑ u : Fin k.1,
+            if sigOf w (u, v) ℓ ≠ centerOfRaw (rawOf w) u v ℓ then μ w else 0) =
+            ∑ w ∈ B₀, μ w * ∑ u : Fin k.1,
+              if sigOf w (u, v) ℓ ≠ centerOfRaw (rawOf w) u v ℓ then (1 : ℝ) else 0 := by
+          rw [← Finset.sum_subset (Finset.subset_univ B₀) (fun w _ hw => by
+            simp [hsupp w hw])]
+          refine Finset.sum_congr rfl (fun w _ => ?_)
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun u _ => by split_ifs <;> ring)
+        rw [hsum_w, Finset.mul_sum]
+        have hw_const : ∀ w ∈ B₀, (P.aSig ℓ.1 : ℝ) * (μ w * ∑ u : Fin k.1,
+            if sigOf w (u, v) ℓ ≠ centerOfRaw (rawOf w) u v ℓ then (1 : ℝ) else 0) =
+            μ w * ∑ e : Fin P.q, (cSig ℓ e : ℝ) * gibbsSigCost P ℓ e := by
+          intro w hw
+          have hw_cnt := (Finset.mem_filter.mp hw).2.1 v ℓ
+          have hsum_e : ∑ u : Fin k.1,
+              (if errOf w v ℓ u ≠ 0 then (P.aSig ℓ.1 : ℝ) else 0) =
+              ∑ e : Fin P.q, (cSig ℓ e : ℝ) * gibbsSigCost P ℓ e := by
+            have hpart := Finset.sum_fiberwise (Finset.univ : Finset (Fin k.1)) (errOf w v ℓ)
+              (fun u => if errOf w v ℓ u ≠ 0 then (P.aSig ℓ.1 : ℝ) else 0)
+            rw [← hpart]
+            refine Finset.sum_congr rfl (fun e _ => ?_)
+            have hc_e : (Finset.univ.filter (fun u : Fin k.1 => errOf w v ℓ u = e)).card =
+                cSig ℓ e := hw_cnt e
+            by_cases he0 : e.1 = 0
+            · have he_eq0 : e = e0 := Fin.ext he0
+              subst he_eq0
+              have h0 : ∑ u ∈ Finset.univ.filter (fun u : Fin k.1 => errOf w v ℓ u = e0),
+                  (if errOf w v ℓ u ≠ 0 then (P.aSig ℓ.1 : ℝ) else 0) = 0 :=
+                Finset.sum_eq_zero (fun u hu => by
+                  have hthis : errOf w v ℓ u = 0 := (Finset.mem_filter.mp hu).2.trans (Fin.ext rfl)
+                  simp [hthis])
+              rw [h0]; simp only [gibbsSigCost, he0, ↓reduceIte, mul_zero]
+            · have he_ne0 : e ≠ 0 := fun h => he0 (congrArg Fin.val h)
+              have h1 : ∑ u ∈ Finset.univ.filter (fun u : Fin k.1 => errOf w v ℓ u = e),
+                  (if errOf w v ℓ u ≠ 0 then (P.aSig ℓ.1 : ℝ) else 0) =
+                  (cSig ℓ e : ℝ) * (P.aSig ℓ.1 : ℝ) := by
+                have hconst : ∀ u ∈ Finset.univ.filter (fun u : Fin k.1 => errOf w v ℓ u = e),
+                    (if errOf w v ℓ u ≠ 0 then (P.aSig ℓ.1 : ℝ) else 0) = (P.aSig ℓ.1 : ℝ) := by
+                  intro u hu; simp [(Finset.mem_filter.mp hu).2, he_ne0]
+                rw [Finset.sum_congr rfl hconst, Finset.sum_const, hc_e, nsmul_eq_mul]
+              rw [h1]; simp [gibbsSigCost, he0]
+          have herr_ne : ∀ u : Fin k.1,
+              (sigOf w (u, v) ℓ ≠ centerOfRaw (rawOf w) u v ℓ) ↔ (errOf w v ℓ u ≠ 0) :=
+            fun u => sub_ne_zero
+          simp_rw [herr_ne]
+          calc
+            (P.aSig ℓ.1 : ℝ) * (μ w * ∑ u : Fin k.1, if errOf w v ℓ u ≠ 0 then (1 : ℝ) else 0)
+                = μ w * ∑ u : Fin k.1, if errOf w v ℓ u ≠ 0 then (P.aSig ℓ.1 : ℝ) else 0 := by
+                  rw [mul_left_comm, Finset.mul_sum]
+                  congr 1; refine Finset.sum_congr rfl (fun u _ => by split_ifs <;> ring)
+            _ = μ w * ∑ e : Fin P.q, (cSig ℓ e : ℝ) * gibbsSigCost P ℓ e := by rw [hsum_e]
+        rw [Finset.sum_congr rfl hw_const, ← Finset.sum_mul, hμ_sumB, one_mul]
+      simp_rw [hpr_vℓ, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      push_cast; ring
+    have hbuf_sum : ∑ u : Fin k.1, ∑ v : Fin M.size, ∑ y : Fin P.N_buf,
+        pBufUV u v y * gibbsBufCost P y =
+        ((k.1 * M.size : ℕ) : ℝ) * ∑ y : Fin P.N_buf,
+          ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y := by
+      have hswap : (∑ u : Fin k.1, ∑ v : Fin M.size, ∑ y : Fin P.N_buf,
+          pBufUV u v y * gibbsBufCost P y) =
+          ∑ v : Fin M.size, ∑ u : Fin k.1, ∑ y : Fin P.N_buf, pBufUV u v y * gibbsBufCost P y :=
+        Finset.sum_comm
+      rw [hswap]
+      have hbuf_v : ∀ v : Fin M.size,
+          (∑ u : Fin k.1, ∑ y : Fin P.N_buf, pBufUV u v y * gibbsBufCost P y) =
+            (k.1 : ℝ) * ∑ y : Fin P.N_buf, ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y := by
+        intro v
+        have hk_posR : (0 : ℝ) < k.1 := Nat.cast_pos.mpr k.2
+        have hcost_eq : (k.1 : ℝ) * ∑ y : Fin P.N_buf,
+            ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y =
+            ∑ y : Fin P.N_buf, (cBuf y : ℝ) * gibbsBufCost P y := by
+          rw [Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun y _ => by field_simp [hk_posR.ne'])
+        rw [hcost_eq]
+        dsimp [pBufUV]
+        simp_rw [Finset.sum_mul]
+        rw [Finset.sum_comm]
+        have hswap2 : (∑ y : Fin P.N_buf, ∑ u : Fin k.1, ∑ w : Word L.X b.1,
+            (if bufOf w (u, v) = y then μ w else 0) * gibbsBufCost P y) =
+            ∑ w ∈ B₀, μ w * ∑ u : Fin k.1, ∑ y : Fin P.N_buf,
+              if bufOf w (u, v) = y then gibbsBufCost P y else 0 := by
+          rw [Finset.sum_comm]
+          have h1 : (∑ u : Fin k.1, ∑ y : Fin P.N_buf, ∑ w : Word L.X b.1,
+              (if bufOf w (u, v) = y then μ w else 0) * gibbsBufCost P y) =
+              ∑ w : Word L.X b.1, μ w * ∑ u : Fin k.1, ∑ y : Fin P.N_buf,
+                if bufOf w (u, v) = y then gibbsBufCost P y else 0 := by
+            rw [Finset.sum_comm]
+            have h2 : ∀ u : Fin k.1, (∑ y : Fin P.N_buf, ∑ w : Word L.X b.1,
+                (if bufOf w (u, v) = y then μ w else 0) * gibbsBufCost P y) =
+                ∑ w : Word L.X b.1, ∑ y : Fin P.N_buf,
+                  (if bufOf w (u, v) = y then μ w else 0) * gibbsBufCost P y :=
+              fun u => Finset.sum_comm
+            simp_rw [h2]
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl (fun w _ => ?_)
+            rw [Finset.mul_sum]
+            refine Finset.sum_congr rfl (fun u _ => ?_)
+            rw [Finset.mul_sum]
+            refine Finset.sum_congr rfl (fun y _ => by split_ifs <;> ring)
+          rw [h1, ← Finset.sum_subset (Finset.subset_univ B₀) (fun w _ hw => by simp [hsupp w hw])]
+        rw [hswap2]
+        have hw_const : ∀ w ∈ B₀, μ w * (∑ u : Fin k.1, ∑ y : Fin P.N_buf,
+            if bufOf w (u, v) = y then gibbsBufCost P y else 0) =
+            μ w * ∑ y : Fin P.N_buf, (cBuf y : ℝ) * gibbsBufCost P y := by
+          intro w hw
+          have hw_cnt := (Finset.mem_filter.mp hw).2.2 v
+          have hsum_u : ∑ u : Fin k.1, ∑ y : Fin P.N_buf,
+              (if bufOf w (u, v) = y then gibbsBufCost P y else 0) =
+              ∑ y : Fin P.N_buf, (cBuf y : ℝ) * gibbsBufCost P y := by
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl (fun y _ => ?_)
+            have hconst : ∑ u : Fin k.1, (if bufOf w (u, v) = y then gibbsBufCost P y else 0) =
+                ((Finset.univ.filter (fun u : Fin k.1 => bufOf w (u, v) = y)).card : ℝ) *
+                  gibbsBufCost P y := by
+              rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+            rw [hconst, show (Finset.univ.filter (fun u : Fin k.1 => bufOf w (u, v) = y)).card =
+              cBuf y from hw_cnt y]
+          rw [hsum_u]
+        rw [Finset.sum_congr rfl hw_const, ← Finset.sum_mul, hμ_sumB, one_mul]
+      simp_rw [hbuf_v, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      push_cast; ring
+    have hact_sum_le : ∑ u : Fin k.1, ∑ v : Fin M.size, g L (fun x => ∑ w : Word L.X b.1,
+        if w (coordEquiv (Sum.inl (u, v))) = x then μ w else 0) ≤
+        ((k.1 * M.size : ℕ) : ℝ) * ((P.B : ℝ) +
+          (∑ ℓ : Fin P.lSig, ∑ e : Fin P.q, ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e) +
+          (∑ y : Fin P.N_buf, ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y) +
+          (P.eps : ℝ) * (1 - (acceptanceFrac T M : ℝ))) / (P.denom : ℝ) := by
+      calc
+        _ ≤ ∑ u : Fin k.1, ∑ v : Fin M.size,
+            (((P.B : ℝ) +
+              ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+                (prUV u v ℓ + V_R hq_pos (pCUV u v ℓ) - V_R hq_pos (pRawUV u v (sigRawSlot P ℓ))) +
+              (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept (jV v)
+                (fun i => F_R (pRawUV u v ⟨i.1, by omega⟩))
+                (fun ℓ => F_R (pCUV u v ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) +
+              ∑ y : Fin P.N_buf, pBufUV u v y * gibbsBufCost P y) / (P.denom : ℝ)) :=
+          Finset.sum_le_sum (fun u _ => Finset.sum_le_sum (fun v _ => huv_bound u v))
+        _ = (∑ u : Fin k.1, ∑ v : Fin M.size,
+            ((P.B : ℝ) +
+              ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+                (prUV u v ℓ + V_R hq_pos (pCUV u v ℓ) - V_R hq_pos (pRawUV u v (sigRawSlot P ℓ))) +
+              (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept (jV v)
+                (fun i => F_R (pRawUV u v ⟨i.1, by omega⟩))
+                (fun ℓ => F_R (pCUV u v ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) +
+              ∑ y : Fin P.N_buf, pBufUV u v y * gibbsBufCost P y)) / (P.denom : ℝ) := by
+          simp_rw [← finset_sum_div]
+        _ = _ := by
+          congr 1
+          have hsplit_sig : ∀ u v, (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+              (prUV u v ℓ + V_R hq_pos (pCUV u v ℓ) - V_R hq_pos (pRawUV u v (sigRawSlot P ℓ)))) =
+              (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * prUV u v ℓ) +
+              ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+                (V_R hq_pos (pCUV u v ℓ) - V_R hq_pos (pRawUV u v (sigRawSlot P ℓ))) := by
+            intro u v; rw [← Finset.sum_add_distrib]
+            refine Finset.sum_congr rfl (fun ℓ _ => by ring)
+          simp_rw [hsplit_sig, Finset.sum_add_distrib, ← Finset.mul_sum, hV_sum_zero,
+            hpsi_sum, hpr_sum, hbuf_sum, Finset.sum_const, Finset.card_univ,
+            Fintype.card_fin, nsmul_eq_mul]
+          push_cast; ring
+    have hD_eq : (P.denom : ℝ) * (D : ℝ) = (P.P0 : ℝ) - (rt : ℝ) := by
+      have hden_def : P.denom = (P.P0 - P.rt) / P.D := rfl
+      have hdenR : (P.denom : ℝ) = ((P.P0 : ℝ) - (rt : ℝ)) / (D : ℝ) := by
+        rw [hden_def, hP_exact.2.2, hP_exact.1]
+        push_cast; rfl
+      have hD_ne : (D : ℝ) ≠ 0 := (by exact_mod_cast hD0.ne')
+      rw [hdenR, div_mul_cancel₀ _ hD_ne]
+    have hP0_eq : (P.P0 : ℝ) = (P.B : ℝ) + ((P.lSig : ℝ) * (P.kPow : ℝ) + (P.h : ℝ) - 1) := by
+      unfold CompilerParams.P0 CompilerParams.P0_nat
+      have hle : 1 ≤ P.B + P.lSig * P.kPow + P.h := by have := P.B_pos; omega
+      rw [Nat.cast_sub hle]; push_cast; ring
+    have htot_mul : ((k.1 * M.size : ℕ) : ℝ) * ((P.B : ℝ) +
+          (∑ ℓ : Fin P.lSig, ∑ e : Fin P.q, ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e) +
+          (∑ y : Fin P.N_buf, ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y) +
+          (P.eps : ℝ) * (1 - (acceptanceFrac T M : ℝ))) + (k₂ : ℝ) * (P.P0 : ℝ) ≤
+        (b.1 : ℝ) * ((P.denom : ℝ) * (D : ℝ)) := by
+      have hb_cast : (b.1 : ℝ) = ((k.1 * M.size : ℕ) : ℝ) + (k₂ : ℝ) := by
+        dsimp [b]; push_cast; rfl
+      rw [hD_eq, hb_cast]
+      have hbd := hbudget
+      dsimp at hbd
+      have hb_cast' : ((k.1 * M.size + k₂ : ℕ) : ℝ) = ((k.1 * M.size : ℕ) : ℝ) + (k₂ : ℝ) := by
+        push_cast; rfl
+      rw [hb_cast'] at hbd
+      rw [hP0_eq]
+      linarith
+    calc
+      _ ≤ ((k.1 * M.size : ℕ) : ℝ) * ((P.B : ℝ) +
+            (∑ ℓ : Fin P.lSig, ∑ e : Fin P.q, ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e) +
+            (∑ y : Fin P.N_buf, ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y) +
+            (P.eps : ℝ) * (1 - (acceptanceFrac T M : ℝ))) / (P.denom : ℝ) +
+          (k₂ : ℝ) * ((P.P0 : ℝ) / (P.denom : ℝ)) := add_le_add hact_sum_le htail_le
+      _ = (((k.1 * M.size : ℕ) : ℝ) * ((P.B : ℝ) +
+            (∑ ℓ : Fin P.lSig, ∑ e : Fin P.q, ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e) +
+            (∑ y : Fin P.N_buf, ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y) +
+            (P.eps : ℝ) * (1 - (acceptanceFrac T M : ℝ))) + (k₂ : ℝ) * (P.P0 : ℝ)) /
+            (P.denom : ℝ) := by ring
+      _ ≤ ((b.1 : ℝ) * ((P.denom : ℝ) * (D : ℝ))) / (P.denom : ℝ) :=
+          div_le_div_of_nonneg_right htot_mul hden_pos.le
+      _ = (b.1 : ℝ) * (D : ℝ) := by field_simp [hden_pos.ne']
+  -- Finally compute the exact card ratio `B₀.card / L.X ^ b.1`:
+  refine ⟨B₀, hB₀_ne, hfeas, ?_⟩
+  have hX_split : ((L.X ^ b.1 : ℕ) : ℝ) =
+      ((P.q ^ 4 * P.T_tag : ℕ) : ℝ) ^ (k.1 * M.size) *
+      (((P.q ^ k.1 : ℕ) : ℝ) ^ M.size) ^ P.lSig *
+      ((P.N_buf ^ k.1 : ℕ) : ℝ) ^ M.size *
+      ((L.X ^ k₂ : ℕ) : ℝ) := by
+    have hLX : L.X = P.q ^ (4 + P.lSig) * P.T_tag * P.N_buf := rfl
+    have hb1 : b.1 = k.1 * M.size + k₂ := rfl
+    rw [hb1, pow_add]
+    conv_lhs => rw [hLX]
+    have hnat : (P.q ^ (4 + P.lSig) * P.T_tag * P.N_buf) ^ (k.1 * M.size) =
+        (P.q ^ 4 * P.T_tag) ^ (k.1 * M.size) * ((P.q ^ k.1) ^ M.size) ^ P.lSig *
+          (P.N_buf ^ k.1) ^ M.size := by
+      rw [mul_pow, mul_pow, pow_add, mul_pow]
+      have h1 : (P.q ^ P.lSig) ^ (k.1 * M.size) = ((P.q ^ k.1) ^ M.size) ^ P.lSig := by
+        rw [← pow_mul, ← pow_mul, ← pow_mul]; congr 1; ring
+      rw [h1]; ring
+    push_cast
+    rw [← Nat.cast_pow, ← Nat.cast_pow, ← Nat.cast_pow, ← Nat.cast_pow, ← Nat.cast_mul,
+      ← Nat.cast_mul, ← Nat.cast_mul, ← hnat]
+    push_cast; rfl
+  have hprod_sig : ∏ ℓ : Fin P.lSig,
+      (((Finset.univ.filter (fun u : Fin k.1 → Fin P.q =>
+        ∀ e, wordCount u e = cSig ℓ e)).card : ℝ) / ((P.q ^ k.1 : ℕ) : ℝ)) ^ M.size =
+      (∏ ℓ : Fin P.lSig, ((Finset.univ.filter (fun u : Fin k.1 → Fin P.q =>
+        ∀ e, wordCount u e = cSig ℓ e)).card : ℝ) ^ M.size) /
+        (((P.q ^ k.1 : ℕ) : ℝ) ^ M.size) ^ P.lSig := by
+    simp_rw [div_pow, Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ,
+        Fintype.card_fin]
+  rw [hB₀_card, hX_split, hprod_sig]
+  have h1_pos : (0 : ℝ) < ((P.q ^ 4 * P.T_tag : ℕ) : ℝ) ^ (k.1 * M.size) := by
+    have := P.T_tag_pos; positivity
+  have h2_pos : (0 : ℝ) < (((P.q ^ k.1 : ℕ) : ℝ) ^ M.size) ^ P.lSig := by positivity
+  have h3_pos : (0 : ℝ) < ((P.N_buf ^ k.1 : ℕ) : ℝ) ^ M.size := by positivity
+  have h4_pos : (0 : ℝ) < ((L.X ^ k₂ : ℕ) : ℝ) := by have := L.hX; positivity
+  push_cast
+  rw [div_pow]
+  field_simp [h1_pos.ne', h2_pos.ne', h3_pos.ne', h4_pos.ne']
+
+/-- Exact §3.5 + §6.6 + §7.5 Completeness: if `testValue T = 1`, then
+    `R_J (permTestToLossTable T D r0 rt) D ≤ (rt : ℝ)`. -/
+theorem permTest_completeness_core (T : PermTest) (hval : testValue T = 1)
+    {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1) (hr0 : 0 < r0)
+    (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0) :
+    R_J (permTestToLossTable T D r0 rt) D hD0.le ≤ (rt : ℝ) := by
+  classical
+  let P := compilerParamsOf T D r0 rt
+  let L := permTestToLossTable T D r0 rt
+  have hP_exact := compilerParamsOf_exact hD0 hD1 hr0 hrt1 hrt2
+  have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
+  have hsig := permTest_gibbs_sig_prop P
+  have hbuf := permTest_gibbs_buf_prop P
+  let d_s : ℝ := ∑ ℓ : Fin P.lSig, ∑ e : Fin P.q, gibbsSigProb P ℓ e * gibbsSigCost P ℓ e
+  let d_b : ℝ := ∑ y : Fin P.N_buf, gibbsBufProb P y * gibbsBufCost P y
+  have hds_nn : 0 ≤ d_s := Finset.sum_nonneg (fun ℓ _ => Finset.sum_nonneg (fun e _ =>
+    mul_nonneg ((hsig.1 ℓ).1.1 e) (by unfold gibbsSigCost; split_ifs <;> positivity)))
+  have hdb_nn : 0 ≤ d_b := Finset.sum_nonneg (fun y _ =>
+    mul_nonneg (hbuf.1.1 y) (by unfold gibbsBufCost bufCostQ; split_ifs <;> positivity))
+  have hds_lt1 : d_s < 1 := hsig.2.1
+  have hdb_lt1 : d_b < 1 := hbuf.2.2.1
+  let r_ideal : ℝ := (P.lSig : ℝ) * (P.kPow : ℝ) + (P.h : ℝ) - 1 - (d_s + d_b)
+  have hrt_pos : (0 : ℝ) < (rt : ℝ) := by
+    have hr0R : (0 : ℝ) < (r0 : ℝ) := by exact_mod_cast hr0
+    have hrt1R : (r0 : ℝ) / 2 ≤ (rt : ℝ) := by exact_mod_cast hrt1
+    linarith
+  have hr_ideal_ge : (rt : ℝ) + 6 ≤ r_ideal := by
+    have hbh := P.h_bounds.2.1
+    have h1mD_le : (1 - (P.D : ℝ)) ≤ 1 := by
+      have hD_nn : (0 : ℝ) ≤ (P.D : ℝ) := by rw [hP_exact.1]; exact_mod_cast hD0.le
+      linarith
+    have hh_nn : (0 : ℝ) ≤ (P.h : ℝ) := Nat.cast_nonneg _
+    have hbhR : 2 * (P.q : ℝ) * (P.B : ℝ) + (P.s0 : ℝ) + (P.r0 : ℝ) + 5 ≤
+        (1 - (P.D : ℝ)) * (P.h : ℝ) := by exact_mod_cast hbh
+    have h1mD_le_h : (1 - (P.D : ℝ)) * (P.h : ℝ) ≤ (P.h : ℝ) :=
+      mul_le_of_le_one_left hh_nn h1mD_le
+    have hq_nn : (0 : ℝ) ≤ (P.q : ℝ) := Nat.cast_nonneg _
+    have hB_nn : (0 : ℝ) ≤ (P.B : ℝ) := Nat.cast_nonneg _
+    have hs0_nn : (0 : ℝ) ≤ (P.s0 : ℝ) := Nat.cast_nonneg _
+    have hr0_le_h : (r0 : ℝ) + 5 ≤ (P.h : ℝ) := by
+      rw [← hP_exact.2.1]
+      linarith [mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hq_nn) hB_nn]
+    have hrt_le_r0 : (rt : ℝ) ≤ (r0 : ℝ) := by exact_mod_cast hrt2
+    have hlk_ge : (5 : ℝ) ≤ (P.lSig : ℝ) * (P.kPow : ℝ) := by
+      have h1 : 1 ≤ P.lSig := P.lSig_pos
+      have h2 : 5 ≤ P.kPow := P.five_le_kPow
+      exact_mod_cast Nat.mul_le_mul h1 h2
+    dsimp [r_ideal]
+    linarith
+  refine le_of_forall_pos_le_add (fun δ_err hδ => ?_)
+  have heps_pos : (0 : ℝ) < (P.eps : ℝ) := by exact_mod_cast P.eps_pos
+  -- Choose `α > 0` small enough so that `P.eps * α ≤ 1` and `(rt * P.eps * α) / (r_ideal - 1) ≤
+  -- δ_err / 4`:
+  let α : ℝ := min (1 / (P.eps : ℝ))
+    ((δ_err / 4) * (r_ideal - 1) / ((rt : ℝ) * (P.eps : ℝ)))
+  have hri_gt1 : 0 < r_ideal - 1 := by linarith
+  have hα_pos : 0 < α := lt_min (div_pos one_pos heps_pos)
+    (div_pos (mul_pos (div_pos hδ (by norm_num)) hri_gt1) (mul_pos hrt_pos heps_pos))
+  have heps_α_le1 : (P.eps : ℝ) * α ≤ 1 := by
+    have h1 := mul_le_mul_of_nonneg_left (min_le_left _ _) heps_pos.le
+    rwa [mul_div_cancel₀ _ heps_pos.ne'] at h1
+  have heps_α_gap : (rt : ℝ) * ((P.eps : ℝ) * α) ≤ (δ_err / 4) * (r_ideal - 1) := by
+    have h1 := mul_le_mul_of_nonneg_left (min_le_right _ _) (mul_pos hrt_pos heps_pos).le
+    have hrew : (rt : ℝ) * (P.eps : ℝ) *
+        ((δ_err / 4) * (r_ideal - 1) / ((rt : ℝ) * (P.eps : ℝ))) = (δ_err / 4) * (r_ideal - 1) := by
+      field_simp [hrt_pos.ne', heps_pos.ne']
+    linarith [hrew]
+  -- Extract a finite permutation model `M` with `1 - α < acceptanceFrac T M`:
+  let S_acc : Set ℝ := { v : ℝ | ∃ M : FinitePermModel T, v = (acceptanceFrac T M : ℝ) }
+  have hS_ne : S_acc.Nonempty := by
+    let M1 : FinitePermModel T := ⟨1, Nat.one_pos, fun _ => 1⟩
+    exact ⟨(acceptanceFrac T M1 : ℝ), M1, rfl⟩
+  have hS_lt : 1 - α < sSup S_acc := by
+    change 1 - α < testValue T
+    linarith [hval]
+  obtain ⟨vM, ⟨M, rfl⟩, hvM⟩ := exists_lt_of_lt_csSup hS_ne hS_lt
+  let α_M : ℝ := 1 - (acceptanceFrac T M : ℝ)
+  have hαM_nn : 0 ≤ α_M := by
+    have hle1 : (acceptanceFrac T M : ℝ) ≤ 1 := by exact_mod_cast acceptanceFrac_le_one T M
+    linarith
+  have hαM_lt : α_M < α := by dsimp [α_M]; linarith
+  -- Choose `k₁ : ℕ+` so the rounded Gibbs types have `kl_sig + kl_buf ≤ δ_err / 4`:
+  let e0 : Fin P.q := ⟨0, hq_pos⟩
+  let b0 : Fin P.N_buf := ⟨0, hN_pos⟩
+  obtain ⟨eMin, _, heMin⟩ := Finset.exists_mem_eq_inf' (fin_univ_nonempty hq_pos)
+    (fun e : Fin P.q => Finset.univ.inf' (fin_univ_nonempty P.lSig_pos)
+      (fun ℓ : Fin P.lSig => gibbsSigProb P ℓ e))
+  let p_sig_min : ℝ := Finset.univ.inf' (fin_univ_nonempty P.lSig_pos)
+    (fun ℓ : Fin P.lSig => gibbsSigProb P ℓ eMin)
+  have hp_sig_min_pos : 0 < p_sig_min := by
+    dsimp [p_sig_min]
+    obtain ⟨ℓ0, _, hℓ0⟩ := Finset.exists_mem_eq_inf' (fin_univ_nonempty P.lSig_pos)
+      (fun ℓ : Fin P.lSig => gibbsSigProb P ℓ eMin)
+    rw [hℓ0]; exact (hsig.1 ℓ0).2 eMin
+  have hp_sig_ge : ∀ ℓ e, p_sig_min ≤ gibbsSigProb P ℓ e := fun ℓ e => by
+    have h1 := Finset.inf'_le (fun e' : Fin P.q => Finset.univ.inf' (fin_univ_nonempty P.lSig_pos)
+      (fun ℓ' : Fin P.lSig => gibbsSigProb P ℓ' e')) (Finset.mem_univ e)
+    have h2 := Finset.inf'_le (fun ℓ' : Fin P.lSig => gibbsSigProb P ℓ' e) (Finset.mem_univ ℓ)
+    dsimp [p_sig_min]
+    linarith [heMin]
+  obtain ⟨yMin, _, hyMin⟩ := Finset.exists_mem_eq_inf' (fin_univ_nonempty hN_pos)
+    (gibbsBufProb P)
+  let p_buf_min : ℝ := gibbsBufProb P yMin
+  have hp_buf_min_pos : 0 < p_buf_min := hbuf.2.1 yMin
+  have hp_buf_ge : ∀ y, p_buf_min ≤ gibbsBufProb P y := fun y => by
+    dsimp [p_buf_min]; rw [hyMin]
+    exact Finset.inf'_le (gibbsBufProb P) (Finset.mem_univ y)
+  let C_kl : ℝ := ((P.lSig : ℝ) * (P.q : ℝ) ^ 3 / p_sig_min +
+    (P.N_buf : ℝ) ^ 3 / p_buf_min) / Real.log 2
+  let k₁_nat : ℕ := Nat.ceil (C_kl / (δ_err / 4)) + 1
+  let k₁ : ℕ+ := ⟨k₁_nat, Nat.succ_pos _⟩
+  have hk₁_ge : C_kl ≤ (k₁.1 : ℝ) * (δ_err / 4) := by
+    have h1 : C_kl / (δ_err / 4) ≤ (k₁.1 : ℝ) := by
+      dsimp [k₁, k₁_nat]; push_cast; linarith [Nat.le_ceil (C_kl / (δ_err / 4))]
+    exact (div_le_iff₀ (div_pos hδ (by norm_num))).mp h1
+  let cSig₀ : Fin P.lSig → Fin P.q → ℕ := fun ℓ e =>
+    if e.1 = 0 then k₁.1 - ∑ e' ∈ Finset.univ.erase e0,
+      Nat.floor ((k₁.1 : ℝ) * gibbsSigProb P ℓ e')
+    else Nat.floor ((k₁.1 : ℝ) * gibbsSigProb P ℓ e)
+  let cBuf₀ : Fin P.N_buf → ℕ := fun y =>
+    if y.1 = 0 then k₁.1 - ∑ y' ∈ Finset.univ.erase b0,
+      Nat.floor ((k₁.1 : ℝ) * gibbsBufProb P y')
+    else Nat.floor ((k₁.1 : ℝ) * gibbsBufProb P y)
+  have hcSig₀_le : ∀ ℓ (e : Fin P.q), e ≠ e0 →
+      (cSig₀ ℓ e : ℝ) ≤ (k₁.1 : ℝ) * gibbsSigProb P ℓ e := fun ℓ e hne => by
+    have hne0 : e.1 ≠ 0 := fun h => hne (Fin.ext h)
+    dsimp [cSig₀]; simp only [hne0, ↓reduceIte]
+    exact Nat.floor_le (mul_nonneg (Nat.cast_nonneg _) ((hsig.1 ℓ).1.1 e))
+  have hcSig₀_sum_erase : ∀ ℓ : Fin P.lSig,
+      ∑ e' ∈ Finset.univ.erase e0, Nat.floor ((k₁.1 : ℝ) * gibbsSigProb P ℓ e') ≤ k₁.1 := by
+    intro ℓ
+    have h1 : ((∑ e' ∈ Finset.univ.erase e0,
+        Nat.floor ((k₁.1 : ℝ) * gibbsSigProb P ℓ e') : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by
+      rw [Nat.cast_sum]
+      calc
+        _ ≤ ∑ e' ∈ Finset.univ.erase e0, (k₁.1 : ℝ) * gibbsSigProb P ℓ e' :=
+          Finset.sum_le_sum (fun e' _ =>
+            Nat.floor_le (mul_nonneg (Nat.cast_nonneg _) ((hsig.1 ℓ).1.1 e')))
+        _ ≤ ∑ e' : Fin P.q, (k₁.1 : ℝ) * gibbsSigProb P ℓ e' :=
+          Finset.sum_le_univ_sum_of_nonneg (fun e' =>
+            mul_nonneg (Nat.cast_nonneg _) ((hsig.1 ℓ).1.1 e'))
+        _ = (k₁.1 : ℝ) := by rw [← Finset.mul_sum, (hsig.1 ℓ).1.2, mul_one]
+    exact_mod_cast h1
+  have hcSig₀_sum : ∀ ℓ, ∑ e, cSig₀ ℓ e = k₁.1 := by
+    intro ℓ
+    rw [← Finset.add_sum_erase Finset.univ (cSig₀ ℓ) (Finset.mem_univ e0)]
+    have h0 : cSig₀ ℓ e0 = k₁.1 - ∑ e' ∈ Finset.univ.erase e0,
+        Nat.floor ((k₁.1 : ℝ) * gibbsSigProb P ℓ e') := by simp [cSig₀, e0]
+    have hrest : ∑ e' ∈ Finset.univ.erase e0, cSig₀ ℓ e' =
+        ∑ e' ∈ Finset.univ.erase e0, Nat.floor ((k₁.1 : ℝ) * gibbsSigProb P ℓ e') := by
+      refine Finset.sum_congr rfl (fun e' he' => ?_)
+      have hne : e'.1 ≠ 0 := fun h => (Finset.mem_erase.mp he').1 (Fin.ext h)
+      simp [cSig₀, hne]
+    rw [h0, hrest, Nat.sub_add_cancel (hcSig₀_sum_erase ℓ)]
+  have hcBuf₀_le : ∀ y : Fin P.N_buf, y ≠ b0 →
+      (cBuf₀ y : ℝ) ≤ (k₁.1 : ℝ) * gibbsBufProb P y := fun y hne => by
+    have hne0 : y.1 ≠ 0 := fun h => hne (Fin.ext h)
+    dsimp [cBuf₀]; simp only [hne0, ↓reduceIte]
+    exact Nat.floor_le (mul_nonneg (Nat.cast_nonneg _) (hbuf.1.1 y))
+  have hcBuf₀_sum_erase :
+      ∑ y' ∈ Finset.univ.erase b0, Nat.floor ((k₁.1 : ℝ) * gibbsBufProb P y') ≤ k₁.1 := by
+    have h1 : ((∑ y' ∈ Finset.univ.erase b0,
+        Nat.floor ((k₁.1 : ℝ) * gibbsBufProb P y') : ℕ) : ℝ) ≤ (k₁.1 : ℝ) := by
+      rw [Nat.cast_sum]
+      calc
+        _ ≤ ∑ y' ∈ Finset.univ.erase b0, (k₁.1 : ℝ) * gibbsBufProb P y' :=
+          Finset.sum_le_sum (fun y' _ =>
+            Nat.floor_le (mul_nonneg (Nat.cast_nonneg _) (hbuf.1.1 y')))
+        _ ≤ ∑ y' : Fin P.N_buf, (k₁.1 : ℝ) * gibbsBufProb P y' :=
+          Finset.sum_le_univ_sum_of_nonneg (fun y' => mul_nonneg (Nat.cast_nonneg _) (hbuf.1.1 y'))
+        _ = (k₁.1 : ℝ) := by rw [← Finset.mul_sum, hbuf.1.2, mul_one]
+    exact_mod_cast h1
+  have hcBuf₀_sum : ∑ y, cBuf₀ y = k₁.1 := by
+    rw [← Finset.add_sum_erase Finset.univ cBuf₀ (Finset.mem_univ b0)]
+    have h0 : cBuf₀ b0 = k₁.1 - ∑ y' ∈ Finset.univ.erase b0,
+        Nat.floor ((k₁.1 : ℝ) * gibbsBufProb P y') := by simp [cBuf₀, b0]
+    have hrest : ∑ y' ∈ Finset.univ.erase b0, cBuf₀ y' =
+        ∑ y' ∈ Finset.univ.erase b0, Nat.floor ((k₁.1 : ℝ) * gibbsBufProb P y') := by
+      refine Finset.sum_congr rfl (fun y' hy' => ?_)
+      have hne : y'.1 ≠ 0 := fun h => (Finset.mem_erase.mp hy').1 (Fin.ext h)
+      simp [cBuf₀, hne]
+    rw [h0, hrest, Nat.sub_add_cancel hcBuf₀_sum_erase]
+  let tSig₀ : Fin P.lSig → Fin P.q → ℝ := fun ℓ e => (cSig₀ ℓ e : ℝ) / (k₁.1 : ℝ)
+  let tBuf₀ : Fin P.N_buf → ℝ := fun y => (cBuf₀ y : ℝ) / (k₁.1 : ℝ)
+  have htSig₀_prob : ∀ ℓ, IsProbDist (tSig₀ ℓ) := fun ℓ =>
+    ⟨fun e => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _), by
+      dsimp [tSig₀]; rw [← finset_sum_div, ← Nat.cast_sum, hcSig₀_sum,
+        div_self (Nat.cast_ne_zero.mpr k₁.2.ne')]⟩
+  have htBuf₀_prob : IsProbDist tBuf₀ :=
+    ⟨fun y => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _), by
+      dsimp [tBuf₀]; rw [← finset_sum_div, ← Nat.cast_sum, hcBuf₀_sum,
+        div_self (Nat.cast_ne_zero.mpr k₁.2.ne')]⟩
+  let dS_type : ℝ := ∑ ℓ : Fin P.lSig, ∑ e : Fin P.q, tSig₀ ℓ e * gibbsSigCost P ℓ e
+  let dB_type : ℝ := ∑ y : Fin P.N_buf, tBuf₀ y * gibbsBufCost P y
+  have hdS_le : dS_type ≤ d_s := by
+    refine Finset.sum_le_sum (fun ℓ _ => Finset.sum_le_sum (fun e _ => ?_))
+    by_cases he : e = e0
+    · subst he; simp [gibbsSigCost, e0]
+    · have hk1_pos : (0 : ℝ) < (k₁.1 : ℝ) := Nat.cast_pos.mpr k₁.2
+      have hle : tSig₀ ℓ e ≤ gibbsSigProb P ℓ e :=
+        (div_le_iff₀ hk1_pos).mpr (by rw [mul_comm]; exact hcSig₀_le ℓ e he)
+      exact mul_le_mul_of_nonneg_right hle (by unfold gibbsSigCost; split_ifs <;> positivity)
+  have hdB_le : dB_type ≤ d_b := by
+    refine Finset.sum_le_sum (fun y _ => ?_)
+    by_cases hy : y = b0
+    · subst hy
+      have hbc : gibbsBufCost P b0 = 0 := by
+        unfold gibbsBufCost bufCostQ b0
+        have hN0_pos : 0 < P.N0 := by have := P.N_buf_bounds.2.2; unfold CompilerParams.N0; omega
+        simp [hN0_pos]
+      rw [hbc, mul_zero, mul_zero]
+    · have hk1_pos : (0 : ℝ) < (k₁.1 : ℝ) := Nat.cast_pos.mpr k₁.2
+      have hle : tBuf₀ y ≤ gibbsBufProb P y :=
+        (div_le_iff₀ hk1_pos).mpr (by rw [mul_comm]; exact hcBuf₀_le y hy)
+      exact mul_le_mul_of_nonneg_right hle (by unfold gibbsBufCost bufCostQ; split_ifs <;>
+          positivity)
+  have hk₁_pos : (0 : ℝ) < (k₁.1 : ℝ) := Nat.cast_pos.mpr k₁.2
+  have hdiff_sig : ∀ ℓ e, |tSig₀ ℓ e - gibbsSigProb P ℓ e| ≤ (P.q : ℝ) / (k₁.1 : ℝ) := by
+    intro ℓ e
+    have hpt : ∀ e' ≠ e0, |tSig₀ ℓ e' - gibbsSigProb P ℓ e'| ≤ 1 / (k₁.1 : ℝ) := by
+      intro e' he'
+      have hne0 : e'.1 ≠ 0 := fun h => he' (Fin.ext h)
+      have h1 : (cSig₀ ℓ e' : ℝ) ≤ (k₁.1 : ℝ) * gibbsSigProb P ℓ e' := hcSig₀_le ℓ e' he'
+      have h2 : (k₁.1 : ℝ) * gibbsSigProb P ℓ e' - 1 < (cSig₀ ℓ e' : ℝ) := by
+        dsimp [cSig₀]; simp only [hne0, ↓reduceIte]
+        linarith [Nat.lt_floor_add_one ((k₁.1 : ℝ) * gibbsSigProb P ℓ e')]
+      rw [abs_le]; constructor
+      · have := div_lt_div_of_pos_right h2 hk₁_pos
+        rw [sub_div, mul_div_cancel_left₀ _ hk₁_pos.ne'] at this
+        linarith
+      · have := div_le_div_of_nonneg_right h1 hk₁_pos.le
+        rw [mul_div_cancel_left₀ _ hk₁_pos.ne'] at this
+        linarith
+    by_cases he : e = e0
+    · subst he
+      have hsum0 : tSig₀ ℓ e0 - gibbsSigProb P ℓ e0 =
+          - ∑ e' ∈ Finset.univ.erase e0, (tSig₀ ℓ e' - gibbsSigProb P ℓ e') := by
+        have htot : ∑ e' : Fin P.q, (tSig₀ ℓ e' - gibbsSigProb P ℓ e') = 0 := by
+          rw [Finset.sum_sub_distrib, (htSig₀_prob ℓ).2, (hsig.1 ℓ).1.2, sub_self]
+        rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ e0)] at htot
+        linarith
+      rw [hsum0, abs_neg]
+      refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+      calc
+        ∑ e' ∈ Finset.univ.erase e0, |tSig₀ ℓ e' - gibbsSigProb P ℓ e'|
+            ≤ ∑ _e' ∈ Finset.univ.erase e0, (1 / (k₁.1 : ℝ)) :=
+              Finset.sum_le_sum (fun e' he' => hpt e' (Finset.mem_erase.mp he').1)
+        _ = ((P.q - 1 : ℕ) : ℝ) / (k₁.1 : ℝ) := by
+              rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ e0),
+                Finset.card_fin, nsmul_eq_mul, mul_one_div]
+        _ ≤ (P.q : ℝ) / (k₁.1 : ℝ) := by
+              refine div_le_div_of_nonneg_right ?_ hk₁_pos.le
+              exact_mod_cast Nat.sub_le P.q 1
+    · refine le_trans (hpt e he) ?_
+      refine div_le_div_of_nonneg_right ?_ hk₁_pos.le
+      exact_mod_cast (by omega : 1 ≤ P.q)
+  have hdiff_buf : ∀ y, |tBuf₀ y - gibbsBufProb P y| ≤ (P.N_buf : ℝ) / (k₁.1 : ℝ) := by
+    intro y
+    have hpt : ∀ y' ≠ b0, |tBuf₀ y' - gibbsBufProb P y'| ≤ 1 / (k₁.1 : ℝ) := by
+      intro y' hy'
+      have hne0 : y'.1 ≠ 0 := fun h => hy' (Fin.ext h)
+      have h1 : (cBuf₀ y' : ℝ) ≤ (k₁.1 : ℝ) * gibbsBufProb P y' := hcBuf₀_le y' hy'
+      have h2 : (k₁.1 : ℝ) * gibbsBufProb P y' - 1 < (cBuf₀ y' : ℝ) := by
+        dsimp [cBuf₀]; simp only [hne0, ↓reduceIte]
+        linarith [Nat.lt_floor_add_one ((k₁.1 : ℝ) * gibbsBufProb P y')]
+      rw [abs_le]; constructor
+      · have := div_lt_div_of_pos_right h2 hk₁_pos
+        rw [sub_div, mul_div_cancel_left₀ _ hk₁_pos.ne'] at this
+        linarith
+      · have := div_le_div_of_nonneg_right h1 hk₁_pos.le
+        rw [mul_div_cancel_left₀ _ hk₁_pos.ne'] at this
+        linarith
+    by_cases hy : y = b0
+    · subst hy
+      have hsum0 : tBuf₀ b0 - gibbsBufProb P b0 =
+          - ∑ y' ∈ Finset.univ.erase b0, (tBuf₀ y' - gibbsBufProb P y') := by
+        have htot : ∑ y' : Fin P.N_buf, (tBuf₀ y' - gibbsBufProb P y') = 0 := by
+          rw [Finset.sum_sub_distrib, htBuf₀_prob.2, hbuf.1.2, sub_self]
+        rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ b0)] at htot
+        linarith
+      rw [hsum0, abs_neg]
+      refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+      calc
+        ∑ y' ∈ Finset.univ.erase b0, |tBuf₀ y' - gibbsBufProb P y'|
+            ≤ ∑ _y' ∈ Finset.univ.erase b0, (1 / (k₁.1 : ℝ)) :=
+              Finset.sum_le_sum (fun y' hy' => hpt y' (Finset.mem_erase.mp hy').1)
+        _ = ((P.N_buf - 1 : ℕ) : ℝ) / (k₁.1 : ℝ) := by
+              rw [Finset.sum_const, Finset.card_erase_of_mem (Finset.mem_univ b0),
+                Finset.card_fin, nsmul_eq_mul, mul_one_div]
+        _ ≤ (P.N_buf : ℝ) / (k₁.1 : ℝ) := by
+              refine div_le_div_of_nonneg_right ?_ hk₁_pos.le
+              exact_mod_cast Nat.sub_le P.N_buf 1
+    · refine le_trans (hpt y hy) ?_
+      refine div_le_div_of_nonneg_right ?_ hk₁_pos.le
+      exact_mod_cast hN_pos
+  let kl_sig : ℝ := ∑ ℓ : Fin P.lSig, klDiv (tSig₀ ℓ) (gibbsSigProb P ℓ)
+  let kl_buf : ℝ := klDiv tBuf₀ (gibbsBufProb P)
+  have hkl_tot_le : kl_sig + kl_buf ≤ δ_err / 4 := by
+    have hk1_ge1 : (1 : ℝ) ≤ (k₁.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt k₁.2
+    have hks : kl_sig ≤ ((P.lSig : ℝ) * (P.q : ℝ) ^ 3 / p_sig_min) /
+        ((k₁.1 : ℝ) * Real.log 2) := by
+      calc
+        kl_sig ≤ ∑ ℓ : Fin P.lSig,
+            (∑ e : Fin P.q, (tSig₀ ℓ e - gibbsSigProb P ℓ e) ^ 2 / gibbsSigProb P ℓ e) /
+              Real.log 2 := Finset.sum_le_sum (fun ℓ _ =>
+                klDiv_le_chiSq (htSig₀_prob ℓ) (hsig.1 ℓ).1 (hsig.1 ℓ).2)
+        _ ≤ ∑ ℓ : Fin P.lSig,
+            (∑ _e : Fin P.q, ((P.q : ℝ) / (k₁.1 : ℝ)) ^ 2 / p_sig_min) / Real.log 2 := by
+              refine Finset.sum_le_sum (fun ℓ _ => div_le_div_of_nonneg_right
+                (Finset.sum_le_sum (fun e _ => ?_)) log_two_pos.le)
+              have hsq : (tSig₀ ℓ e - gibbsSigProb P ℓ e) ^ 2 ≤ ((P.q : ℝ) / (k₁.1 : ℝ)) ^ 2 := by
+                rw [← sq_abs]
+                exact pow_le_pow_left₀ (abs_nonneg _) (hdiff_sig ℓ e) 2
+              exact div_le_div₀ (by positivity) hsq hp_sig_min_pos (hp_sig_ge ℓ e)
+        _ = ((P.lSig : ℝ) * (P.q : ℝ) ^ 3 / p_sig_min) / ((k₁.1 : ℝ) ^ 2 * Real.log 2) := by
+              simp only [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]; ring
+        _ ≤ _ := by
+              refine div_le_div_of_nonneg_left (by positivity)
+                (mul_pos hk₁_pos log_two_pos) ?_
+              have hk_sq : (k₁.1 : ℝ) ≤ (k₁.1 : ℝ) ^ 2 := by nlinarith
+              exact mul_le_mul_of_nonneg_right hk_sq log_two_pos.le
+    have hkb : kl_buf ≤ ((P.N_buf : ℝ) ^ 3 / p_buf_min) / ((k₁.1 : ℝ) * Real.log 2) := by
+      calc
+        kl_buf ≤ (∑ y : Fin P.N_buf, (tBuf₀ y - gibbsBufProb P y) ^ 2 / gibbsBufProb P y) /
+            Real.log 2 := klDiv_le_chiSq htBuf₀_prob hbuf.1 hbuf.2.1
+        _ ≤ (∑ _y : Fin P.N_buf, ((P.N_buf : ℝ) / (k₁.1 : ℝ)) ^ 2 / p_buf_min) / Real.log 2 := by
+              refine div_le_div_of_nonneg_right (Finset.sum_le_sum (fun y _ => ?_)) log_two_pos.le
+              have hsq : (tBuf₀ y - gibbsBufProb P y) ^ 2 ≤ ((P.N_buf : ℝ) / (k₁.1 : ℝ)) ^ 2 := by
+                rw [← sq_abs]
+                exact pow_le_pow_left₀ (abs_nonneg _) (hdiff_buf y) 2
+              exact div_le_div₀ (by positivity) hsq hp_buf_min_pos (hp_buf_ge y)
+        _ = ((P.N_buf : ℝ) ^ 3 / p_buf_min) / ((k₁.1 : ℝ) ^ 2 * Real.log 2) := by
+              simp only [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]; ring
+        _ ≤ _ := by
+              refine div_le_div_of_nonneg_left (by positivity)
+                (mul_pos hk₁_pos log_two_pos) ?_
+              have hk_sq : (k₁.1 : ℝ) ≤ (k₁.1 : ℝ) ^ 2 := by nlinarith
+              exact mul_le_mul_of_nonneg_right hk_sq log_two_pos.le
+    have hsum_div : kl_sig + kl_buf ≤ C_kl / (k₁.1 : ℝ) := by
+      dsimp [C_kl]
+      have heq : (((P.lSig : ℝ) * (P.q : ℝ) ^ 3 / p_sig_min +
+          (P.N_buf : ℝ) ^ 3 / p_buf_min) / Real.log 2) / (k₁.1 : ℝ) =
+          ((P.lSig : ℝ) * (P.q : ℝ) ^ 3 / p_sig_min) / ((k₁.1 : ℝ) * Real.log 2) +
+          ((P.N_buf : ℝ) ^ 3 / p_buf_min) / ((k₁.1 : ℝ) * Real.log 2) := by ring
+      linarith
+    exact le_trans hsum_div ((div_le_iff₀ hk₁_pos).mpr hk₁_ge)
+  -- Define `r_type` and `r_lo`, and choose multiplier `m₁ : ℕ+` to absorb all `O(log b / b)` terms:
+  let r_type : ℝ := (P.lSig : ℝ) * (P.kPow : ℝ) + (P.h : ℝ) - 1 - (dS_type + dB_type)
+  let r_lo : ℝ := r_type - (P.eps : ℝ) * α_M
+  have hr_type_ge : r_ideal ≤ r_type := by dsimp [r_type, r_ideal]; linarith
+  have hr_lo_gt : (rt : ℝ) + 5 ≤ r_lo := by
+    have heps_aM : (P.eps : ℝ) * α_M ≤ 1 :=
+      le_trans (mul_le_mul_of_nonneg_left hαM_lt.le heps_pos.le) heps_α_le1
+    dsimp [r_lo]; linarith
+  have hr_lo_pos : 0 < r_lo := by linarith
+  have hmain_rate_le : ((rt : ℝ) / r_lo) * (r_type + kl_sig + kl_buf) ≤ (rt : ℝ) + δ_err / 2 := by
+    have hrt_le_rlo : (rt : ℝ) / r_lo ≤ 1 := (div_le_one hr_lo_pos).mpr (by linarith)
+    have hkl_nn : 0 ≤ kl_sig + kl_buf := add_nonneg
+      (Finset.sum_nonneg (fun ℓ _ => klDiv_nonneg (htSig₀_prob ℓ) (hsig.1 ℓ).1))
+      (klDiv_nonneg htBuf₀_prob hbuf.1)
+    have hterm2 : ((rt : ℝ) / r_lo) * (kl_sig + kl_buf) ≤ δ_err / 4 :=
+      le_trans (mul_le_mul_of_nonneg_right hrt_le_rlo hkl_nn) hkl_tot_le
+    have hterm1 : ((rt : ℝ) / r_lo) * r_type ≤ (rt : ℝ) + δ_err / 4 := by
+      have heps_aM : (P.eps : ℝ) * α_M ≤ (P.eps : ℝ) * α :=
+        mul_le_mul_of_nonneg_left hαM_lt.le heps_pos.le
+      have hden_ge : r_ideal - 1 ≤ r_lo := by linarith
+      have h1 : (rt : ℝ) * r_type - (rt : ℝ) * r_lo = (rt : ℝ) * ((P.eps : ℝ) * α_M) := by
+        dsimp [r_lo]; ring
+      have h2 : (rt : ℝ) * ((P.eps : ℝ) * α_M) ≤ (δ_err / 4) * r_lo := by
+        calc
+          (rt : ℝ) * ((P.eps : ℝ) * α_M) ≤ (rt : ℝ) * ((P.eps : ℝ) * α) :=
+            mul_le_mul_of_nonneg_left heps_aM hrt_pos.le
+          _ ≤ (δ_err / 4) * (r_ideal - 1) := heps_α_gap
+          _ ≤ (δ_err / 4) * r_lo := mul_le_mul_of_nonneg_left hden_ge (by positivity)
+      have h3 : (rt : ℝ) * r_type ≤ ((rt : ℝ) + δ_err / 4) * r_lo := by rw [add_mul]; linarith
+      calc
+        ((rt : ℝ) / r_lo) * r_type = ((rt : ℝ) * r_type) / r_lo := by ring
+        _ ≤ (((rt : ℝ) + δ_err / 4) * r_lo) / r_lo := div_le_div_of_nonneg_right h3 hr_lo_pos.le
+        _ = (rt : ℝ) + δ_err / 4 := by field_simp [hr_lo_pos.ne']
+    linarith [show ((rt : ℝ) / r_lo) * (r_type + kl_sig + kl_buf) =
+      ((rt : ℝ) / r_lo) * r_type + ((rt : ℝ) / r_lo) * (kl_sig + kl_buf) from by ring]
+  -- Bound the tail error from `m₁` using `log x ≤ 2 * sqrt x`:
+  let C_dim : ℝ := (M.size : ℝ) * ((P.lSig : ℝ) * (P.q : ℝ) + (P.N_buf : ℝ))
+  let C_log : ℝ := 2 * (Real.sqrt (Real.log (L.X : ℝ) + 2) + 2 * C_dim + 2) / Real.log 2 +
+    (r_type + kl_sig + kl_buf + 2)
+  have hClog_pos : 0 < C_log := by
+    have h1 : 0 ≤ Real.sqrt (Real.log (L.X : ℝ) + 2) := Real.sqrt_nonneg _
+    have h2 : 0 ≤ C_dim := by positivity
+    have hkl_nn : 0 ≤ kl_sig + kl_buf := add_nonneg
+      (Finset.sum_nonneg (fun ℓ _ => klDiv_nonneg (htSig₀_prob ℓ) (hsig.1 ℓ).1))
+      (klDiv_nonneg htBuf₀_prob hbuf.1)
+    have hrt_nn : 0 ≤ r_type := by linarith
+    have hdiv_pos : 0 < 2 * (Real.sqrt (Real.log (L.X : ℝ) + 2) + 2 * C_dim + 2) / Real.log 2 :=
+      div_pos (by linarith) log_two_pos
+    linarith
+  let m₁_nat : ℕ := Nat.ceil ((C_log / (δ_err / 2)) ^ 2) + 1
+  let m₁ : ℕ+ := ⟨m₁_nat, Nat.succ_pos _⟩
+  let k : ℕ+ := ⟨m₁.1 * k₁.1, Nat.mul_pos m₁.2 k₁.2⟩
+  let cSig : Fin P.lSig → Fin P.q → ℕ := fun ℓ e => m₁.1 * cSig₀ ℓ e
+  let cBuf : Fin P.N_buf → ℕ := fun y => m₁.1 * cBuf₀ y
+  have hcSig_sum : ∀ ℓ, ∑ e, cSig ℓ e = k.1 := fun ℓ => by
+    dsimp [cSig, k]; rw [← Finset.mul_sum, hcSig₀_sum]
+  have hcBuf_sum : ∑ y, cBuf y = k.1 := by
+    dsimp [cBuf, k]; rw [← Finset.mul_sum, hcBuf₀_sum]
+  have hdS_eq : (∑ ℓ : Fin P.lSig, ∑ e : Fin P.q,
+      ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e) = dS_type := by
+    refine Finset.sum_congr rfl (fun ℓ _ => Finset.sum_congr rfl (fun e _ => ?_))
+    dsimp [cSig, k, tSig₀]
+    have hm1_ne : (m₁.1 : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr m₁.2.ne'
+    push_cast; rw [mul_div_mul_left _ _ hm1_ne]
+  have hdB_eq : (∑ y : Fin P.N_buf, ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y) = dB_type := by
+    refine Finset.sum_congr rfl (fun y _ => ?_)
+    dsimp [cBuf, k, tBuf₀]
+    have hm1_ne : (m₁.1 : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr m₁.2.ne'
+    push_cast; rw [mul_div_mul_left _ _ hm1_ne]
+  let k₂ : ℕ := Nat.floor (((k.1 * M.size : ℕ) : ℝ) * (r_lo - (rt : ℝ)) / (rt : ℝ))
+  let b : ℕ+ := ⟨k.1 * M.size + k₂, Nat.add_pos_left (Nat.mul_pos k.2 M.hSize) k₂⟩
+  have hbudget : ((k.1 * M.size + k₂ : ℕ) : ℝ) * (rt : ℝ) ≤
+      ((k.1 * M.size : ℕ) : ℝ) * ((P.lSig : ℝ) * (P.kPow : ℝ) + (P.h : ℝ) - 1 -
+        (∑ ℓ : Fin P.lSig, ∑ e : Fin P.q, ((cSig ℓ e : ℝ) / (k.1 : ℝ)) * gibbsSigCost P ℓ e) -
+        (∑ y : Fin P.N_buf, ((cBuf y : ℝ) / (k.1 : ℝ)) * gibbsBufCost P y) -
+        (P.eps : ℝ) * (1 - (acceptanceFrac T M : ℝ))) := by
+    rw [hdS_eq, hdB_eq]
+    have hk₂_le : (k₂ : ℝ) ≤ ((k.1 * M.size : ℕ) : ℝ) * (r_lo - (rt : ℝ)) / (rt : ℝ) :=
+      Nat.floor_le (div_nonneg (mul_nonneg (Nat.cast_nonneg _) (by linarith)) hrt_pos.le)
+    have hmul : (k₂ : ℝ) * (rt : ℝ) ≤ ((k.1 * M.size : ℕ) : ℝ) * (r_lo - (rt : ℝ)) :=
+      (le_div_iff₀ hrt_pos).mp hk₂_le
+    have hadd : ((k.1 * M.size : ℕ) : ℝ) * (rt : ℝ) + (k₂ : ℝ) * (rt : ℝ) ≤
+        ((k.1 * M.size : ℕ) : ℝ) * r_lo := by linarith
+    have hr_lo_eq : r_lo = (P.lSig : ℝ) * (P.kPow : ℝ) + (P.h : ℝ) - 1 -
+        dS_type - dB_type - (P.eps : ℝ) * (1 - (acceptanceFrac T M : ℝ)) := by
+      dsimp [r_lo, r_type, α_M]; ring
+    rw [← hr_lo_eq]; push_cast; linarith
+  obtain ⟨B₀, hB₀_ne, ⟨dec, hfeas⟩, hcard_ratio⟩ :=
+    permTest_type_set_feasible_and_card T hD0 hD1 hr0 hrt1 hrt2 M k k₂ cSig hcSig_sum
+      cBuf hcBuf_sum hbudget
+  obtain ⟨K, hK1, hKle, hJcov⟩ := hasJCoverSize_of_feasible_shift_orbit T hD0.le b B₀ hB₀_ne
+    dec hfeas
+  have hKJ_le : (K_J L b D hD0.le : ℝ) ≤ (K : ℝ) := by
+    exact_mod_cast K_J_le_of_hasJCoverSize_ch4 hJcov
+  -- Lower bound `(B₀.card / L.X ^ b.1)` via `method_of_types_card_lower_bound` and
+  -- `klDiv_gibbs_eq`:
+  have hratio_lb : ((k.1 + 1 : ℝ) ^ (-C_dim)) *
+      (2 : ℝ) ^ (-((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) ≤
+      (B₀.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ) := by
+    have hsig_lb : ∀ ℓ : Fin P.lSig,
+        ((k.1 + 1 : ℝ) ^ (-(P.q : ℝ))) * (2 : ℝ) ^ ((k.1 : ℝ) * shannonEntropy (tSig₀ ℓ)) ≤
+        ((Finset.univ.filter (fun u : Fin k.1 → Fin P.q => ∀ e, wordCount u e = cSig ℓ e)).card :
+          ℝ) := fun ℓ => by
+      have hm := method_of_types_card_lower_bound k.2 (cSig ℓ) (hcSig_sum ℓ)
+      have hfreq : (fun e : Fin P.q => (cSig ℓ e : ℝ) / (k.1 : ℝ)) = tSig₀ ℓ := by
+        ext e; dsimp [cSig, k, tSig₀]
+        have hm1_ne : (m₁.1 : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr m₁.2.ne'
+        push_cast; rw [mul_div_mul_left _ _ hm1_ne]
+      rw [hfreq] at hm
+      simpa only [Fintype.card_fin] using hm
+    have hbuf_lb :
+        ((k.1 + 1 : ℝ) ^ (-(P.N_buf : ℝ))) * (2 : ℝ) ^ ((k.1 : ℝ) * shannonEntropy tBuf₀) ≤
+        ((Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
+          ∀ y, wordCount u y = cBuf y)).card : ℝ) := by
+      have hm := method_of_types_card_lower_bound k.2 cBuf hcBuf_sum
+      have hfreq : (fun y : Fin P.N_buf => (cBuf y : ℝ) / (k.1 : ℝ)) = tBuf₀ := by
+        ext y; dsimp [cBuf, k, tBuf₀]
+        have hm1_ne : (m₁.1 : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr m₁.2.ne'
+        push_cast; rw [mul_div_mul_left _ _ hm1_ne]
+      rw [hfreq] at hm
+      simpa only [Fintype.card_fin] using hm
+    have hq_pow_eq : ((P.q ^ k.1 : ℕ) : ℝ) = (2 : ℝ) ^ ((k.1 : ℝ) * (P.kPow : ℝ)) := by
+      have hq_def : P.q = 2 ^ P.kPow := rfl
+      rw [hq_def, ← pow_mul, mul_comm P.kPow k.1, Nat.cast_pow, Nat.cast_ofNat,
+        ← Real.rpow_natCast (2 : ℝ) (k.1 * P.kPow), Nat.cast_mul]
+    have hN_pow_eq : ((P.N_buf ^ k.1 : ℕ) : ℝ) = (2 : ℝ) ^ ((k.1 : ℝ) * log2 (P.N_buf : ℝ)) := by
+      have hN_posR : (0 : ℝ) < (P.N_buf : ℝ) := Nat.cast_pos.mpr hN_pos
+      rw [Nat.cast_pow, ← Real.rpow_natCast (P.N_buf : ℝ) k.1]
+      have hid : (P.N_buf : ℝ) = (2 : ℝ) ^ log2 (P.N_buf : ℝ) := by
+        unfold log2
+        rw [← Real.exp_log hN_posR]
+        conv_lhs => rw [← Real.exp_log hN_posR]
+        rw [Real.rpow_def_of_pos zero_lt_two, mul_div_cancel₀ _ log_two_pos.ne']
+      conv_lhs => rw [hid, ← Real.rpow_mul zero_lt_two, mul_comm (log2 (P.N_buf : ℝ)) (k.1 : ℝ)]
+    have hsig_div : ∀ ℓ : Fin P.lSig,
+        ((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.q : ℝ)))) *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ))) ≤
+        (((Finset.univ.filter (fun u : Fin k.1 → Fin P.q => ∀ e, wordCount u e = cSig ℓ e)).card :
+          ℝ) / ((P.q ^ k.1 : ℕ) : ℝ)) ^ M.size := fun ℓ => by
+      have h1 : ((k.1 + 1 : ℝ) ^ (-(P.q : ℝ))) *
+          (2 : ℝ) ^ ((k.1 : ℝ) * (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ))) ≤
+          ((Finset.univ.filter (fun u : Fin k.1 → Fin P.q =>
+            ∀ e, wordCount u e = cSig ℓ e)).card : ℝ) / ((P.q ^ k.1 : ℕ) : ℝ) := by
+        rw [hq_pow_eq, mul_sub, Real.rpow_sub zero_lt_two, mul_div_assoc]
+        exact div_le_div_of_nonneg_right (hsig_lb ℓ) (Real.rpow_pos_of_pos zero_lt_two _).le
+      have hpow := pow_le_pow_left₀ (by positivity) h1 M.size
+      have hlhs : (((k.1 + 1 : ℝ) ^ (-(P.q : ℝ))) *
+          (2 : ℝ) ^ ((k.1 : ℝ) * (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ)))) ^ M.size =
+          ((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.q : ℝ)))) *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ))) := by
+        rw [mul_pow, ← Real.rpow_natCast ((k.1 + 1 : ℝ) ^ (-(P.q : ℝ))) M.size,
+          ← Real.rpow_mul (by positivity), ← Real.rpow_natCast ((2 : ℝ) ^ _) M.size,
+          ← Real.rpow_mul zero_lt_two]
+        congr 1 <;> [congr 1; congr 1]
+        · ring
+        · push_cast; ring
+      rwa [hlhs] at hpow
+    have hbuf_div :
+        ((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.N_buf : ℝ)))) *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ))) ≤
+        (((Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
+          ∀ y, wordCount u y = cBuf y)).card : ℝ) / ((P.N_buf ^ k.1 : ℕ) : ℝ)) ^ M.size := by
+      have h1 : ((k.1 + 1 : ℝ) ^ (-(P.N_buf : ℝ))) *
+          (2 : ℝ) ^ ((k.1 : ℝ) * (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ))) ≤
+          ((Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
+            ∀ y, wordCount u y = cBuf y)).card : ℝ) / ((P.N_buf ^ k.1 : ℕ) : ℝ) := by
+        rw [hN_pow_eq, mul_sub, Real.rpow_sub zero_lt_two, mul_div_assoc]
+        exact div_le_div_of_nonneg_right hbuf_lb (Real.rpow_pos_of_pos zero_lt_two _).le
+      have hpow := pow_le_pow_left₀ (by positivity) h1 M.size
+      have hlhs : (((k.1 + 1 : ℝ) ^ (-(P.N_buf : ℝ))) *
+          (2 : ℝ) ^ ((k.1 : ℝ) * (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ)))) ^ M.size =
+          ((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.N_buf : ℝ)))) *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) *
+            (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ))) := by
+        rw [mul_pow, ← Real.rpow_natCast ((k.1 + 1 : ℝ) ^ (-(P.N_buf : ℝ))) M.size,
+          ← Real.rpow_mul (by positivity), ← Real.rpow_natCast ((2 : ℝ) ^ _) M.size,
+          ← Real.rpow_mul zero_lt_two]
+        congr 1 <;> [congr 1; congr 1]
+        · ring
+        · push_cast; ring
+      rwa [hlhs] at hpow
+    have hprod_sig_lb :
+        ((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.lSig : ℝ) * (P.q : ℝ)))) *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) *
+            (∑ ℓ : Fin P.lSig, (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ)))) ≤
+        ∏ ℓ : Fin P.lSig,
+          (((Finset.univ.filter (fun u : Fin k.1 → Fin P.q => ∀ e, wordCount u e = cSig ℓ e)).card :
+            ℝ) / ((P.q ^ k.1 : ℕ) : ℝ)) ^ M.size := by
+      calc
+        _ = ∏ ℓ : Fin P.lSig, (((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.q : ℝ)))) *
+            (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ)))) := by
+          rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_fin,
+            ← Real.rpow_natCast ((k.1 + 1 : ℝ) ^ _) P.lSig, ← Real.rpow_mul (by positivity)]
+          have h2p : ∏ ℓ : Fin P.lSig,
+              (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ))) =
+              (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) *
+                ∑ ℓ : Fin P.lSig, (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ))) := by
+            clear hsig_div hbuf_div
+            rw [Finset.mul_sum]
+            induction (Finset.univ : Finset (Fin P.lSig)) using Finset.induction with
+            | empty => simp
+            | @insert x s hx ih =>
+              rw [Finset.prod_insert hx, Finset.sum_insert hx, Real.rpow_add zero_lt_two, ih]
+          rw [h2p]; congr 2; ring
+        _ ≤ _ := Finset.prod_le_prod (fun ℓ _ => by positivity) (fun ℓ _ => hsig_div ℓ)
+    have hgibbs_sum_id :
+        (∑ ℓ : Fin P.lSig, (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ))) +
+          (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ)) =
+        -(r_type + kl_sig + kl_buf) := by
+      have hsig_id : ∀ ℓ : Fin P.lSig, shannonEntropy (tSig₀ ℓ) =
+          (∑ e : Fin P.q, tSig₀ ℓ e * gibbsSigCost P ℓ e) + log2 (gibbsSigZ P ℓ) -
+            klDiv (tSig₀ ℓ) (gibbsSigProb P ℓ) := fun ℓ => by
+        have hke := klDiv_gibbs_eq (gibbsSigCost P ℓ) (htSig₀_prob ℓ)
+        change shannonEntropy (tSig₀ ℓ) - ∑ e : Fin P.q, tSig₀ ℓ e * gibbsSigCost P ℓ e =
+          log2 (gibbsSigZ P ℓ) - klDiv (tSig₀ ℓ) (gibbsSigProb P ℓ) at hke
+        linarith
+      have hbuf_id : shannonEntropy tBuf₀ =
+          (∑ y : Fin P.N_buf, tBuf₀ y * gibbsBufCost P y) + log2 (gibbsBufZ P) -
+            klDiv tBuf₀ (gibbsBufProb P) := by
+        have hke := klDiv_gibbs_eq (gibbsBufCost P) htBuf₀_prob
+        change shannonEntropy tBuf₀ - ∑ y : Fin P.N_buf, tBuf₀ y * gibbsBufCost P y =
+          log2 (gibbsBufZ P) - klDiv tBuf₀ (gibbsBufProb P) at hke
+        linarith
+      have hlogN : log2 (P.N_buf : ℝ) =
+          log2 (P.Z_num : ℝ) + log2 ((2 ^ P.H_buf - 1 : ℕ) : ℝ) := by
+        unfold CompilerParams.N_buf
+        have hZ_posR : (0 : ℝ) < (P.Z_num : ℝ) := by
+          exact_mod_cast lt_trans (by positivity) P.Z_num_bounds.1
+        have h2H_gt1 : (0 : ℝ) < ((2 ^ P.H_buf - 1 : ℕ) : ℝ) := by
+          have hH_ge : 34 ≤ P.H_buf := by
+            have h1 := P.h_bounds.1
+            have h2 : 32 ≤ P.s0 := by unfold CompilerParams.s0; omega
+            unfold CompilerParams.H_buf; omega
+          have : 4 ≤
+              2 ^ P.H_buf := le_trans (by norm_num) (Nat.pow_le_pow_right (by norm_num) hH_ge)
+          exact_mod_cast (by omega : 0 < 2 ^ P.H_buf - 1)
+        rw [Nat.cast_mul]
+        unfold log2
+        rw [Real.log_mul hZ_posR.ne' h2H_gt1.ne', add_div]
+      simp_rw [hsig_id]
+      rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+      have hconst_k : ∑ _ℓ : Fin P.lSig, (P.kPow : ℝ) = (P.lSig : ℝ) * (P.kPow : ℝ) := by simp
+      rw [hconst_k, hsig.2.2, hbuf_id, hbuf.2.2.2, hlogN]
+      dsimp [dS_type, dB_type, kl_sig, kl_buf, r_type]
+      ring
+    rw [hcard_ratio]
+    have hmul_all := mul_le_mul hprod_sig_lb hbuf_div (by positivity) (by positivity)
+    have hlhs_eq :
+        (((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.lSig : ℝ) * (P.q : ℝ)))) *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) *
+            (∑ ℓ : Fin P.lSig, (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ))))) *
+        (((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.N_buf : ℝ)))) *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ)))) =
+        ((k.1 + 1 : ℝ) ^ (-C_dim)) *
+          (2 : ℝ) ^ (-((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by
+      have hk_pow : ((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.lSig : ℝ) * (P.q : ℝ)))) *
+          ((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.N_buf : ℝ)))) = (k.1 + 1 : ℝ) ^ (-C_dim) := by
+        rw [← Real.rpow_add (by positivity)]
+        congr 1; dsimp [C_dim]; ring
+      have h2_pow : (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) *
+            (∑ ℓ : Fin P.lSig, (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ)))) *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ))) =
+          (2 : ℝ) ^ (-((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by
+        rw [← Real.rpow_add zero_lt_two, ← mul_add, hgibbs_sum_id]
+        congr 1; ring
+      calc
+        _ = (((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.lSig : ℝ) * (P.q : ℝ)))) *
+              ((k.1 + 1 : ℝ) ^ (-((M.size : ℝ) * (P.N_buf : ℝ))))) *
+            ((2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) *
+              (∑ ℓ : Fin P.lSig, (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ)))) *
+              (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) *
+                (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ)))) := by ring
+        _ = _ := by rw [hk_pow, h2_pow]
+    linarith
+  -- Bound `log2 (K_J L b D hD0.le) / b.1`:
+  have hlog_sqrt : ∀ x : ℝ, 1 ≤ x → Real.log x ≤ 2 * Real.sqrt x := fun x hx => by
+    have hsq_pos : 0 < Real.sqrt x := Real.sqrt_pos.mpr (by linarith)
+    have h1 := Real.log_le_sub_one_of_pos hsq_pos
+    have hlog2 : Real.log x = 2 * Real.log (Real.sqrt x) := by
+      conv_lhs => rw [← Real.sq_sqrt (by linarith : 0 ≤ x), Real.log_pow]
+      ring
+    linarith
+  have hK_upper : (K_J L b D hD0.le : ℝ) ≤
+      ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) * (k.1 + 1 : ℝ) ^ C_dim *
+        (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by
+    have hceil_le : (K : ℝ) ≤
+        ((Real.log (((L.X ^ b.1 : ℕ) : ℝ)) + 1) / ((B₀.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ))) + 1 := by
+      have hc := Nat.ceil_lt_add_one (div_nonneg (add_nonneg
+        (Real.log_nonneg (Nat.one_le_cast.mpr (Nat.one_le_pow b.1 L.X L.hX))) zero_le_one)
+        (div_nonneg (Nat.cast_nonneg _) (by positivity)))
+      have hc_le : (K : ℝ) ≤ (Nat.ceil ((Real.log (((L.X ^ b.1 : ℕ) : ℝ)) + 1) /
+          ((B₀.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ))) : ℝ) := by exact_mod_cast hKle
+      linarith
+    have hlog_X : Real.log (((L.X ^ b.1 : ℕ) : ℝ)) = (b.1 : ℝ) * Real.log (L.X : ℝ) := by
+      rw [Nat.cast_pow, Real.log_pow]
+    have hdiv_le : (Real.log (((L.X ^ b.1 : ℕ) : ℝ)) + 1) /
+        ((B₀.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ)) + 1 ≤
+        ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) * (k.1 + 1 : ℝ) ^ C_dim *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by
+      have hl_pos : 0 < ((k.1 + 1 : ℝ) ^ (-C_dim)) *
+          (2 : ℝ) ^ (-((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by positivity
+      have hnum_nn : 0 ≤ (b.1 : ℝ) * Real.log (L.X : ℝ) + 1 :=
+        add_nonneg (mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast L.hX)))
+          zero_le_one
+      have hinv_eq : (((k.1 + 1 : ℝ) ^ (-C_dim)) *
+          (2 : ℝ) ^ (-((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)))⁻¹ =
+          (k.1 + 1 : ℝ) ^ C_dim *
+            (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by
+        rw [mul_inv, Real.rpow_neg (by positivity), inv_inv]
+        congr 1
+        rw [show -((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf) =
+          -(((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) from by ring,
+          Real.rpow_neg zero_le_two, inv_inv]
+      have h1 : ((b.1 : ℝ) * Real.log (L.X : ℝ) + 1) / ((B₀.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ)) ≤
+          ((b.1 : ℝ) * Real.log (L.X : ℝ) + 1) * (k.1 + 1 : ℝ) ^ C_dim *
+            (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by
+        rw [div_eq_mul_inv]
+        calc
+          _ ≤ ((b.1 : ℝ) * Real.log (L.X : ℝ) + 1) *
+              (((k.1 + 1 : ℝ) ^ (-C_dim)) *
+                (2 : ℝ) ^ (-((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)))⁻¹ :=
+            mul_le_mul_of_nonneg_left (inv_anti₀ hl_pos hratio_lb) hnum_nn
+          _ = _ := by rw [hinv_eq, mul_assoc]
+      have hprod_ge1 : 1 ≤ (k.1 + 1 : ℝ) ^ C_dim *
+          (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by
+        have h1_c : 1 ≤ (k.1 + 1 : ℝ) ^ C_dim :=
+          Real.one_le_rpow (by linarith [show (0 : ℝ) ≤ k.1 from Nat.cast_nonneg _]) (by positivity)
+        have h2_c : 1 ≤ (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by
+          have hkl_nn : 0 ≤ kl_sig + kl_buf := add_nonneg
+            (Finset.sum_nonneg (fun ℓ _ => klDiv_nonneg (htSig₀_prob ℓ) (hsig.1 ℓ).1))
+            (klDiv_nonneg htBuf₀_prob hbuf.1)
+          exact Real.one_le_rpow (by norm_num) (mul_nonneg (Nat.cast_nonneg _) (by linarith))
+        nlinarith
+      rw [hlog_X]
+      linarith
+    exact le_trans hKJ_le (le_trans hceil_le hdiv_le)
+  have hb_posR : (0 : ℝ) < (b.1 : ℝ) := Nat.cast_pos.mpr b.2
+  have hRJ_le_b : R_J L D hD0.le ≤ log2 (K_J L b D hD0.le : ℝ) / (b.1 : ℝ) := by
+    have hbdd : BddBelow (Set.range (fun b' : ℕ+ => log2 (K_J L b' D hD0.le : ℝ) / (b'.1 : ℝ))) :=
+      ⟨0, by rintro _ ⟨b', rfl⟩; exact div_nonneg (log2_nonneg
+        (by exact_mod_cast K_J_ge_one L b' D hD0.le)) (Nat.cast_nonneg _)⟩
+    exact ciInf_le hbdd b
+  have hKJ_pos : (0 : ℝ) < (K_J L b D hD0.le : ℝ) := by exact_mod_cast K_J_ge_one L b D hD0.le
+  have hlogK_le : log2 (K_J L b D hD0.le : ℝ) ≤
+      ((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf) +
+        (Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) + C_dim * Real.log (k.1 + 1 : ℝ)) /
+          Real.log 2 := by
+    have h1 := log2_le_log2 hKJ_pos hK_upper
+    have hpos1 : 0 < (b.1 : ℝ) * Real.log (L.X : ℝ) + 2 := by
+      have hLX_ge1 : (1 : ℝ) ≤ (L.X : ℝ) := by exact_mod_cast L.hX
+      linarith [mul_nonneg hb_posR.le (Real.log_nonneg hLX_ge1)]
+    have hpos2 : 0 < (k.1 + 1 : ℝ) ^ C_dim := Real.rpow_pos_of_pos (by positivity) _
+    have hpos3 : 0 < (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) :=
+      Real.rpow_pos_of_pos zero_lt_two _
+    unfold log2 at h1 ⊢
+    rw [Real.log_mul (mul_pos hpos1 hpos2).ne' hpos3.ne', Real.log_mul hpos1.ne' hpos2.ne',
+      Real.log_rpow (by positivity : (0 : ℝ) < k.1 + 1), Real.log_rpow zero_lt_two] at h1
+    have hrew : (Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) + C_dim * Real.log (k.1 + 1 : ℝ) +
+        ((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf) * Real.log 2) / Real.log 2 =
+        ((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf) +
+          (Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) + C_dim * Real.log (k.1 + 1 : ℝ)) /
+            Real.log 2 := by
+      field [log_two_pos.ne']
+    linarith
+  have hkm_div_le : ((k.1 * M.size : ℕ) : ℝ) / (b.1 : ℝ) ≤ (rt : ℝ) / r_lo + 1 / (b.1 : ℝ) := by
+    have hk₂_gt : ((k.1 * M.size : ℕ) : ℝ) * (r_lo - (rt : ℝ)) / (rt : ℝ) - 1 < (k₂ : ℝ) := by
+      have := Nat.lt_floor_add_one (((k.1 * M.size : ℕ) : ℝ) * (r_lo - (rt : ℝ)) / (rt : ℝ))
+      linarith
+    have hmul_lt : ((k.1 * M.size : ℕ) : ℝ) * r_lo < ((b.1 : ℝ) + 1) * (rt : ℝ) := by
+      have hb_eq : (b.1 : ℝ) = ((k.1 * M.size : ℕ) : ℝ) + (k₂ : ℝ) := by dsimp [b]; push_cast; rfl
+      have h1 : ((k.1 * M.size : ℕ) : ℝ) * (r_lo - (rt : ℝ)) - (rt : ℝ) < (k₂ : ℝ) * (rt : ℝ) := by
+        have hlt := mul_lt_mul_of_pos_right hk₂_gt hrt_pos
+        rw [sub_mul, div_mul_cancel₀ _ hrt_pos.ne'] at hlt
+        linarith
+      rw [hb_eq]; linarith
+    have h1 : ((k.1 * M.size : ℕ) : ℝ) / (b.1 : ℝ) ≤ ((b.1 : ℝ) + 1) / (b.1 : ℝ) *
+        ((rt : ℝ) / r_lo) := by
+      rw [div_le_iff₀ hb_posR]
+      calc
+        ((k.1 * M.size : ℕ) : ℝ) = (((k.1 * M.size : ℕ) : ℝ) * r_lo) / r_lo := by
+          field_simp [hr_lo_pos.ne']
+        _ ≤ (((b.1 : ℝ) + 1) * (rt : ℝ)) / r_lo :=
+          div_le_div_of_nonneg_right hmul_lt.le hr_lo_pos.le
+        _ = ((b.1 : ℝ) + 1) / (b.1 : ℝ) * ((rt : ℝ) / r_lo) * (b.1 : ℝ) := by
+          field_simp [hb_posR.ne', hr_lo_pos.ne']
+    have h2 : ((b.1 : ℝ) + 1) / (b.1 : ℝ) * ((rt : ℝ) / r_lo) =
+        (rt : ℝ) / r_lo + (1 / (b.1 : ℝ)) * ((rt : ℝ) / r_lo) := by
+      field [hb_posR.ne']
+    have hrt_le1 : (rt : ℝ) / r_lo ≤ 1 := (div_le_one hr_lo_pos).mpr (by linarith)
+    have h3 : (1 / (b.1 : ℝ)) * ((rt : ℝ) / r_lo) ≤ 1 / (b.1 : ℝ) :=
+      mul_le_of_le_one_right (by positivity) hrt_le1
+    linarith
+  have hsqrt_b : C_log / Real.sqrt (b.1 : ℝ) ≤ δ_err / 2 := by
+    have hb_ge_m1 : (m₁.1 : ℝ) ≤ (b.1 : ℝ) := by
+      have hm1_le : m₁.1 ≤ b.1 := by
+        dsimp [b, k]
+        have hk1 : 1 ≤ k₁.1 := k₁.2
+        have hM1 : 1 ≤ M.size := M.hSize
+        nlinarith
+      exact_mod_cast hm1_le
+    have hm1_ge : (C_log / (δ_err / 2)) ^ 2 ≤ (m₁.1 : ℝ) := by
+      dsimp [m₁, m₁_nat]; push_cast; linarith [Nat.le_ceil ((C_log / (δ_err / 2)) ^ 2)]
+    have hsqrt_ge : C_log / (δ_err / 2) ≤ Real.sqrt (b.1 : ℝ) := by
+      rw [← Real.sqrt_sq hClog_pos.le]
+      exact Real.sqrt_le_sqrt (le_trans hm1_ge hb_ge_m1)
+    rw [div_le_iff₀ (Real.sqrt_pos.mpr hb_posR)]
+    have hmul := mul_le_mul_of_nonneg_left hsqrt_ge (div_pos hδ (by norm_num)).le
+    have heq : (δ_err / 2) * (C_log / (δ_err / 2)) = C_log := by field_simp [hδ.ne']
+    linarith
+  have hb_ge1 : (1 : ℝ) ≤ (b.1 : ℝ) := by exact_mod_cast Nat.succ_le_of_lt b.2
+  have htail_err : (Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) +
+      C_dim * Real.log (k.1 + 1 : ℝ)) / ((b.1 : ℝ) * Real.log 2) +
+      (1 / (b.1 : ℝ)) * (r_type + kl_sig + kl_buf) ≤ δ_err / 2 := by
+    have harg1 : 1 ≤ (b.1 : ℝ) * Real.log (L.X : ℝ) + 2 := by
+      have hLX : (1 : ℝ) ≤ (L.X : ℝ) := by exact_mod_cast L.hX
+      linarith [mul_nonneg hb_posR.le (Real.log_nonneg hLX)]
+    have harg2 : 1 ≤ (k.1 + 1 : ℝ) := by linarith [show (0 : ℝ) ≤ k.1 from Nat.cast_nonneg _]
+    have hlog1 := hlog_sqrt _ harg1
+    have hlog2 := hlog_sqrt _ harg2
+    have hsq1 : Real.sqrt ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) ≤
+        Real.sqrt (b.1 : ℝ) * Real.sqrt (Real.log (L.X : ℝ) + 2) := by
+      have hle : (b.1 : ℝ) * Real.log (L.X : ℝ) + 2 ≤
+          (b.1 : ℝ) * (Real.log (L.X : ℝ) + 2) := by nlinarith
+      calc
+        _ ≤ Real.sqrt ((b.1 : ℝ) * (Real.log (L.X : ℝ) + 2)) := Real.sqrt_le_sqrt hle
+        _ = Real.sqrt (b.1 : ℝ) * Real.sqrt (Real.log (L.X : ℝ) + 2) :=
+          Real.sqrt_mul hb_posR.le _
+    have hsq2 : Real.sqrt (k.1 + 1 : ℝ) ≤ Real.sqrt (b.1 : ℝ) * 2 := by
+      have hk_le_b : (k.1 + 1 : ℝ) ≤ 4 * (b.1 : ℝ) := by
+        have hk_le : k.1 ≤ b.1 := by dsimp [b]; nlinarith [M.hSize]
+        have hk_leR : (k.1 : ℝ) ≤ (b.1 : ℝ) := by exact_mod_cast hk_le
+        linarith
+      calc
+        _ ≤ Real.sqrt (4 * (b.1 : ℝ)) := Real.sqrt_le_sqrt hk_le_b
+        _ = Real.sqrt (2 ^ 2 * (b.1 : ℝ)) := by norm_num
+        _ = 2 * Real.sqrt (b.1 : ℝ) := by
+          rw [Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
+        _ = Real.sqrt (b.1 : ℝ) * 2 := by ring
+    have hb_eq_sq : (b.1 : ℝ) = Real.sqrt (b.1 : ℝ) * Real.sqrt (b.1 : ℝ) :=
+      (Real.mul_self_sqrt hb_posR.le).symm
+    have hsqrt_pos : 0 < Real.sqrt (b.1 : ℝ) := Real.sqrt_pos.mpr hb_posR
+    have hsqrt_ge1 : 1 ≤ Real.sqrt (b.1 : ℝ) := by
+      rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt hb_ge1
+    have hkl_nn : 0 ≤ kl_sig + kl_buf := add_nonneg
+      (Finset.sum_nonneg (fun ℓ _ => klDiv_nonneg (htSig₀_prob ℓ) (hsig.1 ℓ).1))
+      (klDiv_nonneg htBuf₀_prob hbuf.1)
+    have hr_nn : 0 ≤ r_type + kl_sig + kl_buf := by linarith
+    have hterm1_le : (Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) +
+        C_dim * Real.log (k.1 + 1 : ℝ)) / ((b.1 : ℝ) * Real.log 2) ≤
+        (2 * (Real.sqrt (Real.log (L.X : ℝ) + 2) + 2 * C_dim + 2) / Real.log 2) /
+          Real.sqrt (b.1 : ℝ) := by
+      have hC_nn : 0 ≤ C_dim := by positivity
+      have hnum : Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) +
+          C_dim * Real.log (k.1 + 1 : ℝ) ≤
+          2 * (Real.sqrt (Real.log (L.X : ℝ) + 2) + 2 * C_dim + 2) * Real.sqrt (b.1 : ℝ) := by
+        calc
+          _ ≤ 2 * (Real.sqrt (b.1 : ℝ) * Real.sqrt (Real.log (L.X : ℝ) + 2)) +
+              C_dim * (2 * (Real.sqrt (b.1 : ℝ) * 2)) := by
+                have hc1 := mul_le_mul_of_nonneg_left hsq1 (by norm_num : (0 : ℝ) ≤ 2)
+                have hc2 := mul_le_mul_of_nonneg_left hsq2 (by norm_num : (0 : ℝ) ≤ 2)
+                linarith [mul_le_mul_of_nonneg_left (le_trans hlog2 hc2) hC_nn]
+          _ = 2 * (Real.sqrt (Real.log (L.X : ℝ) + 2) + 2 * C_dim) * Real.sqrt (b.1 : ℝ) := by ring
+          _ ≤ _ := by nlinarith [hsqrt_pos]
+      calc
+        (Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) + C_dim * Real.log (k.1 + 1 : ℝ)) /
+            ((b.1 : ℝ) * Real.log 2)
+            ≤ (2 * (Real.sqrt (Real.log (L.X : ℝ) + 2) + 2 * C_dim + 2) * Real.sqrt (b.1 : ℝ)) /
+                (Real.sqrt (b.1 : ℝ) * Real.sqrt (b.1 : ℝ) * Real.log 2) := by
+              rw [← hb_eq_sq]
+              exact div_le_div_of_nonneg_right hnum (mul_pos hb_posR log_two_pos).le
+        _ = (2 * (Real.sqrt (Real.log (L.X : ℝ) + 2) + 2 * C_dim + 2) / Real.log 2) /
+              Real.sqrt (b.1 : ℝ) := by
+            field_simp [hsqrt_pos.ne', log_two_pos.ne']
+    have hterm2_le : (1 / (b.1 : ℝ)) * (r_type + kl_sig + kl_buf) ≤
+        (r_type + kl_sig + kl_buf + 2) / Real.sqrt (b.1 : ℝ) := by
+      have hsqrt_le_b : Real.sqrt (b.1 : ℝ) ≤ (b.1 : ℝ) := by
+        calc
+          Real.sqrt (b.1 : ℝ) = 1 * Real.sqrt (b.1 : ℝ) := (one_mul _).symm
+          _ ≤ Real.sqrt (b.1 : ℝ) * Real.sqrt (b.1 : ℝ) :=
+            mul_le_mul_of_nonneg_right hsqrt_ge1 hsqrt_pos.le
+          _ = (b.1 : ℝ) := hb_eq_sq.symm
+      calc
+        (1 / (b.1 : ℝ)) * (r_type + kl_sig + kl_buf) = (r_type + kl_sig + kl_buf) / (b.1 : ℝ) := by
+          ring
+        _ ≤ (r_type + kl_sig + kl_buf + 2) / (b.1 : ℝ) :=
+          div_le_div_of_nonneg_right (by linarith) hb_posR.le
+        _ ≤ (r_type + kl_sig + kl_buf + 2) / Real.sqrt (b.1 : ℝ) :=
+          div_le_div_of_nonneg_left (by linarith) hsqrt_pos hsqrt_le_b
+    have hsum_le : (Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) +
+        C_dim * Real.log (k.1 + 1 : ℝ)) / ((b.1 : ℝ) * Real.log 2) +
+        (1 / (b.1 : ℝ)) * (r_type + kl_sig + kl_buf) ≤ C_log / Real.sqrt (b.1 : ℝ) := by
+      dsimp [C_log]
+      linarith [show ((2 * (Real.sqrt (Real.log (L.X : ℝ) + 2) + 2 * C_dim + 2) / Real.log 2 +
+        (r_type + kl_sig + kl_buf + 2)) / Real.sqrt (b.1 : ℝ)) =
+        (2 * (Real.sqrt (Real.log (L.X : ℝ) + 2) + 2 * C_dim + 2) / Real.log 2) /
+          Real.sqrt (b.1 : ℝ) +
+        (r_type + kl_sig + kl_buf + 2) / Real.sqrt (b.1 : ℝ) from by ring]
+    exact le_trans hsum_le hsqrt_b
+  have hfin : R_J L D hD0.le ≤ (rt : ℝ) + δ_err := by
+    have h1 := div_le_div_of_nonneg_right hlogK_le hb_posR.le
+    have hkl_nn : 0 ≤ kl_sig + kl_buf := add_nonneg
+      (Finset.sum_nonneg (fun ℓ _ => klDiv_nonneg (htSig₀_prob ℓ) (hsig.1 ℓ).1))
+      (klDiv_nonneg htBuf₀_prob hbuf.1)
+    have hr_nn : 0 ≤ r_type + kl_sig + kl_buf := by linarith
+    have hmul_le : (((k.1 * M.size : ℕ) : ℝ) / (b.1 : ℝ)) * (r_type + kl_sig + kl_buf) ≤
+        ((rt : ℝ) / r_lo) * (r_type + kl_sig + kl_buf) +
+          (1 / (b.1 : ℝ)) * (r_type + kl_sig + kl_buf) := by
+      calc
+        _ ≤ ((rt : ℝ) / r_lo + 1 / (b.1 : ℝ)) * (r_type + kl_sig + kl_buf) :=
+          mul_le_mul_of_nonneg_right hkm_div_le hr_nn
+        _ = _ := by ring
+    have hrew1 : (((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf) +
+        (Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) + C_dim * Real.log (k.1 + 1 : ℝ)) /
+          Real.log 2) / (b.1 : ℝ) =
+        (((k.1 * M.size : ℕ) : ℝ) / (b.1 : ℝ)) * (r_type + kl_sig + kl_buf) +
+          (Real.log ((b.1 : ℝ) * Real.log (L.X : ℝ) + 2) + C_dim * Real.log (k.1 + 1 : ℝ)) /
+            ((b.1 : ℝ) * Real.log 2) := by
+      ring
+    linarith
+  exact hfin
+
+
+end PermTestCompleteness
+
+end UMT2
