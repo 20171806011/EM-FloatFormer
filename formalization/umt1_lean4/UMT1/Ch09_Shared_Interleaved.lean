@@ -4232,7 +4232,11 @@ private lemma fi1_phiCap_ratio_le_fourteen
     linarith only [hpb.2.2.2, hdiv, hid, sq_nonneg β]
   have hratio_le : phiCap z / (z ^ 2 - β ^ 2) ≤ 14 := by
     rw [div_le_iff₀ hden_pos]
-    linarith only [hden_lo, hphi_ub]
+    have hid_14 : 14 * ((21 / 100 : ℝ) * β ^ 2) = (147 / 50 : ℝ) * β ^ 2 := by ring
+    have h14 : (25 / 9 : ℝ) * β ^ 2 ≤ (147 / 50 : ℝ) * β ^ 2 := by linarith only [sq_nonneg β]
+    have h2 : 14 * ((21 / 100 : ℝ) * β ^ 2) ≤ 14 * (z ^ 2 - β ^ 2) :=
+      mul_le_mul_of_nonneg_left hden_lo (by norm_num)
+    linarith only [hphi_ub, hid_14, h14, h2]
   exact ⟨hz0, hz45, hden_pos, hphi_nn, hphi_ub, hratio_le⟩
 
 private lemma fi1_converse_part :
@@ -4275,7 +4279,7 @@ private lemma fi1_converse_part :
   have hb_rad : max 0 (z - lam) ^ 2 ≤ 40000 * s := by
     have h1 : (0.00055 : ℝ) * max 0 (z - lam) ^ 2 ≤ v * max 0 (z - lam) ^ 2 :=
       mul_le_mul_of_nonneg_right hv (sq_nonneg _)
-    linarith only [h1, hrad_g, hg_20]
+    linarith only [h1, hrad_g, hg_20, _hs_nn]
   set F_n_val : ℝ := if d ≤ K ∧ d ≤ H then f_n_L + δ * Δ_L else 1 + δ
   have hb_fn_and_min : f_n_K + min δ F_n_val ≤ 100004 * s := by
     by_cases hs_big : 0.00001 * β ^ 2 ≤ s
@@ -4302,11 +4306,11 @@ private lemma fi1_converse_part :
         have h1 : 0 ≤ β ^ 2 * Δ_L := mul_nonneg (sq_nonneg β) hΔ0
         nlinarith only [hχ_lo, h1]
       have hchi_s : 72 * χ * s ≤ 72 * (1 / 5) * s := by nlinarith only [hχ_hi, _hs_nn]
-      have hβΔ_le : β ^ 2 * Δ_L ≤ 320 * s := by linarith only [hfr, hcoef_lo, hchi_s]
+      have hβΔ_le : β ^ 2 * Δ_L ≤ 320 * s := by linarith only [hfr, hcoef_lo, hchi_s, _hs_nn]
       have hδΔ_le : δ * Δ_L ≤ 320 * s := by
         have h1 : δ * Δ_L ≤ β ^ 2 * Δ_L := mul_le_mul_of_nonneg_right hδ_ub hΔ0
         linarith only [h1, hβΔ_le]
-      linarith only [hfnK_le, hmin_le, hfnL_le4, hδΔ_le]
+      linarith only [hfnK_le, hmin_le, hfnL_le4, hδΔ_le, _hs_nn]
   refine ⟨1 / 150000, by norm_num, ?_⟩
   dsimp only
   linarith only [hb_theta, hb_ak, hb_rad, hb_fn_and_min, _hs_nn]
@@ -4338,13 +4342,18 @@ private lemma fi1_achievability_main
       (z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2) * (phiCap z / (z ^ 2 - β ^ 2)) := by
     dsimp [w_shift]; ring
   have hw_phi_ub : w_shift * phiCap z ≤ 14 * (z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2) := by
-    rw [hw_phi_eq]
-    exact mul_le_mul_of_nonneg_left hratio_le (by positivity)
+    have hnum_nn : 0 ≤ z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2 :=
+      add_nonneg (mul_nonneg (sq_nonneg z) hbar0) (sq_nonneg _)
+    have hm := mul_le_mul_of_nonneg_left hratio_le hnum_nn
+    have hid_m : (z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2) * 14 =
+        14 * (z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2) := by ring
+    linarith only [hw_phi_eq, hm, hid_m]
   have hzΔ_ub : z ^ 2 * barDelta ≤ (8 * C_0) * (δ * Δ_L) := by
     have hz2_le : z ^ 2 ≤ 2 * β ^ 2 := by nlinarith only [hz0, hz_hi]
     have hβ2_le : β ^ 2 ≤ 4 * δ := by linarith only [hδ_lo]
+    have h8δ_nn : 0 ≤ 8 * δ := by linarith only [hδ_lo, sq_nonneg β]
     have h1 : z ^ 2 * barDelta ≤ (8 * δ) * (C_0 * Δ_L) :=
-      mul_le_mul (by linarith only [hz2_le, hβ2_le]) hbar_le hbar0 (by positivity)
+      mul_le_mul (by linarith only [hz2_le, hβ2_le]) hbar_le hbar0 h8δ_nn
     have hid : (8 * δ) * (C_0 * Δ_L) = (8 * C_0) * (δ * Δ_L) := by ring
     linarith only [h1, hid]
   have hS_terms : ϑ ≤ S_free ∧ f_n_K ≤ S_free ∧ (max 0 (z - lam)) ^ 2 ≤ S_free ∧
@@ -4352,7 +4361,7 @@ private lemma fi1_achievability_main
     rw [hS_eq]
     refine ⟨?_, ?_, ?_, ?_⟩ <;>
       linarith only [hϑ, hfnK_nn, hmin_nn, sq_nonneg (max 0 (z - lam)), le_max_left (0 : ℝ) (a_K ^ 2 - z ^ 2)]
-  have hs_ub : s_ach ≤ (112 * C_0 + 17) * S_free := by
+  have hs_ub : s_ach ≤ (112 * C_0 + 18) * S_free := by
     dsimp [s_ach]
     have h1 : 14 * (z ^ 2 * barDelta) ≤ (112 * C_0) * min δ F_n_val := by
       have h2 : (8 * C_0) * (δ * Δ_L) ≤ (8 * C_0) * min δ F_n_val :=
@@ -4363,10 +4372,10 @@ private lemma fi1_achievability_main
       le_trans h1 (mul_le_mul_of_nonneg_left hS_terms.2.2.2 (by linarith only [hC0]))
     have hsum_id : 14 * (z ^ 2 * barDelta + (max 0 (z - lam)) ^ 2) =
         14 * (z ^ 2 * barDelta) + 14 * (max 0 (z - lam)) ^ 2 := by ring
-    have hrhs_id : (112 * C_0 + 17) * S_free =
-        (112 * C_0) * S_free + S_free + 3 * S_free + 14 * S_free - S_free := by ring
+    have hrhs_id : (112 * C_0 + 18) * S_free =
+        (112 * C_0) * S_free + S_free + 3 * S_free + 14 * S_free := by ring
     linarith only [hfL_le, hw_phi_ub, hsum_id, h1_S, hS_terms.1, hS_terms.2.1, hS_terms.2.2.1, hrhs_id]
-  have hC_cmp : 112 * C_0 + 17 ≤ (80000 : ℝ) * (C_0 + (d : ℝ)) := by
+  have hC_cmp : 112 * C_0 + 18 ≤ (80000 : ℝ) * (C_0 + (d : ℝ)) := by
     have hd_r : (1 : ℝ) ≤ (d : ℝ) := by exact_mod_cast hd
     linarith only [hd_r, hC0]
   have hmul := mul_le_mul_of_nonneg_right hC_cmp hS_nn

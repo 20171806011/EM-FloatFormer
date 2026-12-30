@@ -1271,9 +1271,10 @@ theorem ar5d_return_to_indep_coords {k : ℕ} {α : Fin k → Type*}
       have hratio : P_joint.prob x / prodQ x =
           (P_joint.prob x / prodP x) * ∏ i : Fin k, ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
         have hdiv_prod :
-            (∏ i : Fin k, (P_marg i).prob (x i) / (Q_marg i).prob (x i)) = prodP x / prodQ x := by
-          dsimp [prodP, prodQ]
-          exact Finset.prod_div_distrib
+            (∏ i : Fin k, (P_marg i).prob (x i) / (Q_marg i).prob (x i)) = prodP x / prodQ x :=
+          Finset.prod_div_distrib (s := Finset.univ)
+            (f := fun i : Fin k => (P_marg i).prob (x i))
+            (g := fun i : Fin k => (Q_marg i).prob (x i))
         rw [hdiv_prod]
         field_simp [hpP.ne', hpQ.ne']
       have hlog : Real.log (P_joint.prob x / prodQ x) =
@@ -1307,13 +1308,22 @@ theorem ar5d_return_to_indep_coords {k : ℕ} {α : Fin k → Type*}
       _ = ∑ x : (∀ j : Fin k, α j),
             P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) := by
           refine Finset.sum_congr rfl (fun x _ => ?_)
-          apply Finset.sum_eq_single (x i)
-          · intro a _ hne
-            split_ifs with h
-            · exact (hne h.symm).elim
-            · rfl
-          · intro h
-            exact (h (Finset.mem_univ _)).elim
+          have hite :
+              (∑ a : α i, if x i = a then
+                P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) else 0) =
+              (if x i = x i then
+                P_joint.prob x * Real.log ((P_marg i).prob (x i) / (Q_marg i).prob (x i)) else 0) := by
+            apply Finset.sum_eq_single (x i)
+            · intro a _ hne
+              split_ifs with h
+              · exact (hne h.symm).elim
+              · rfl
+            · intro h
+              exact (h (Finset.mem_univ _)).elim
+          rw [hite]
+          split_ifs with h
+          · rfl
+          · exact (h rfl).elim
   have hdecomp : klDiv P_joint.prob prodQ =
       (∑ i : Fin k, klDiv (P_marg i).prob (Q_marg i).prob) + klDiv P_joint.prob prodP := by
     change (∑ x : (∀ i : Fin k, α i), P_joint.prob x * Real.log (P_joint.prob x / prodQ x)) =
