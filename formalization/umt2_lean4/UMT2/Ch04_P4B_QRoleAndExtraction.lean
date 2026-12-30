@@ -1830,16 +1830,16 @@ structure ForcedCenterModel (T : PermTest) (P : CompilerParams) (n_len : ℕ) wh
   [nonemptySeed : Nonempty Seed]
   pSeed : Seed → ℝ
   hpSeed : IsProbDist pSeed
-  C : Word (Fin 4 → Fin P.q) n_len → Seed → Fin n_len → Fin P.lSig → Fin P.q
+  C : (Fin n_len → Fin 4 → Fin P.q) → Seed → Fin n_len → Fin P.lSig → Fin P.q
 
 attribute [instance] ForcedCenterModel.fintypeSeed ForcedCenterModel.nonemptySeed
 
 def IsValidProbeRawJoint (P : CompilerParams) (n_len : ℕ)
-    (J : (Fin P.q → Word (Fin 4 → Fin P.q) n_len) → ℝ) : Prop :=
+    (J : (Fin P.q → Fin n_len → Fin 4 → Fin P.q) → ℝ) : Prop :=
   have hq : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
   IsProbDist J ∧
-  (∀ (r : Fin P.q) (R : Word (Fin 4 → Fin P.q) n_len),
-    (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, if Rq r = R then J Rq else 0) =
+  (∀ (r : Fin P.q) (R : Fin n_len → Fin 4 → Fin P.q),
+    (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, if Rq r = R then J Rq else 0) =
       1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) ∧
   (∀ Rq, J Rq ≠ 0 → ∀ (i : Fin n_len) (s : Fin 4),
     isPureTuple P.q hq (fun r => Rq r i s) = true ∨
@@ -1847,8 +1847,8 @@ def IsValidProbeRawJoint (P : CompilerParams) (n_len : ℕ)
 
 noncomputable def probeEq44LHS (T : PermTest) (P : CompilerParams) (n_len : ℕ)
     (M : ForcedCenterModel T P n_len)
-    (J : (Fin P.q → Word (Fin 4 → Fin P.q) n_len) → ℝ) : ℝ :=
-  ∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+    (J : (Fin P.q → Fin n_len → Fin 4 → Fin P.q) → ℝ) : ℝ :=
+  ∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
     ∑ sq : Fin P.q → M.Seed, (∏ r : Fin P.q, M.pSeed (sq r)) *
       ∑ i : Fin n_len, ∑ η : ProbeNoiseSpace P, probeNoiseProb P η *
         ((probeHeightQ T P (probeNoiseTuple P (fun r => Rq r i)
@@ -1862,39 +1862,39 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
     (s u : ℝ) (hu0 : 0 < u) (hsu1 : s ≤ u)
     (hs_eq : (b.1 : ℝ) * (rt : ℝ) + (b.1 : ℝ) * s =
       (b.1 : ℝ) * log2 ((permTestToLossTable T D r0 rt).X : ℝ) - shannonEntropy μ)
-    (pRaw : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 → ℝ)
+    (pRaw : (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) → ℝ)
     (hpRaw_prob : IsProbDist pRaw)
-    (pFib : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 →
+    (pFib : (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) →
       (∀ k : Fin (b.1 * ((compilerParamsOf T D r0 rt).lSig + 1)),
         stepAlpha (compilerParamsOf T D r0 rt) b.1 k) → ℝ)
-    (S_mask : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 → Fin b.1 → Bool)
+    (S_mask : (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) → Fin b.1 → Bool)
     (hraw_nn : 0 ≤ (b.1 : ℝ) * 4 * ((compilerParamsOf T D r0 rt).kPow : ℝ) - shannonEntropy pRaw)
     (hH_px : shannonEntropy (margLeft (fun xy =>
         μ ((permTestMainEquivBuf (compilerParamsOf T D r0 rt) b.1).symm xy))) =
       shannonEntropy pRaw +
-        ∑ R : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1,
+        ∑ R : Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q,
           pRaw R * shannonEntropy (pFib R))
-    (γRaw : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 ×
-      Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 → ℝ)
+    (γRaw : (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) ×
+      (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) → ℝ)
     (hraw_cpl : IsProbDist γRaw ∧ margLeft γRaw = pRaw ∧
-      (∀ R' : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1,
+      (∀ R' : Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q,
         margRight γRaw R' = 1 / (((compilerParamsOf T D r0 rt).q ^ (b.1 * 4) : ℕ) : ℝ)) ∧
-      ∑ RR' : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 ×
-          Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1,
+      ∑ RR' : (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) ×
+          (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q),
         γRaw RR' * ∑ i : Fin b.1, (if RR'.1 i ≠ RR'.2 i then (1 : ℝ) else 0) ≤
         Real.sqrt (2 * (b.1 : ℝ) *
           ((b.1 : ℝ) * 4 * ((compilerParamsOf T D r0 rt).kPow : ℝ) - shannonEntropy pRaw)))
-    (pIdealFib : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 →
+    (pIdealFib : (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) →
       (∀ k : Fin (b.1 * ((compilerParamsOf T D r0 rt).lSig + 1)),
         stepAlpha (compilerParamsOf T D r0 rt) b.1 k) → ℝ)
-    (γFib : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 →
+    (γFib : (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) →
       ((∀ k : Fin (b.1 * ((compilerParamsOf T D r0 rt).lSig + 1)),
           stepAlpha (compilerParamsOf T D r0 rt) b.1 k) ×
        (∀ k : Fin (b.1 * ((compilerParamsOf T D r0 rt).lSig + 1)),
           stepAlpha (compilerParamsOf T D r0 rt) b.1 k) → ℝ))
     (hfib_cpl : (∀ R, IsProbDist (pIdealFib R) ∧ IsProbDist (γFib R) ∧
       margLeft (γFib R) = pFib R ∧ margRight (γFib R) = pIdealFib R) ∧
-      (∑ R : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1, pRaw R *
+      (∑ R : Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q, pRaw R *
         ∑ yy' : (∀ k : Fin (b.1 * ((compilerParamsOf T D r0 rt).lSig + 1)),
             stepAlpha (compilerParamsOf T D r0 rt) b.1 k) ×
           (∀ k : Fin (b.1 * ((compilerParamsOf T D r0 rt).lSig + 1)),
@@ -1903,25 +1903,25 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             (if yy'.1 k ≠ yy'.2 k then (1 : ℝ) else 0)) ≤
         (b.1 : ℝ) * (((compilerParamsOf T D r0 rt).lSig : ℝ) + 6) * u ∧
       ((b.1 : ℝ) * 4 * ((compilerParamsOf T D r0 rt).kPow : ℝ) +
-        ∑ R : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1,
+        ∑ R : Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q,
           pRaw R * shannonEntropy (pFib R)) ≤
         (b.1 : ℝ) * log2 ((compilerParamsOf T D r0 rt).M0 : ℝ) -
           permTestRa (compilerParamsOf T D r0 rt) *
-            ∑ R : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1, pRaw R *
+            ∑ R : Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q, pRaw R *
               ∑ i : Fin b.1, (if S_mask R i then (1 : ℝ) else 0) +
           (b.1 : ℝ) * ((compilerParamsOf T D r0 rt).Sa : ℝ) *
             (((compilerParamsOf T D r0 rt).lSig : ℝ) + 5) * u)
-    (pSeedRaw : (Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 →
-      Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1) → ℝ)
+    (pSeedRaw : ((Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) →
+      Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) → ℝ)
     (hcondRaw : (∀ b0, IsProbDist (condRightDist γRaw b0)) ∧
-      (∀ a, ∑ b0 : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1,
+      (∀ a, ∑ b0 : Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q,
         margRight γRaw b0 * condRightDist γRaw b0 a = margLeft γRaw a))
     (hpSeedRaw : IsProbDist pSeedRaw)
-    (uRaw : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 → ℝ)
+    (uRaw : (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) → ℝ)
     (huRaw_eq : ∀ R, uRaw R = 1 / (((compilerParamsOf T D r0 rt).q ^ (b.1 * 4) : ℕ) : ℝ))
     (γ_1role : Word (compilerParamsOf T D r0 rt).M0 b.1 ×
-      ((Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 →
-        Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1) ×
+      (((Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) →
+        Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) ×
         Word (compilerParamsOf T D r0 rt).M0 b.1) → ℝ)
     (hγ1_prob : IsProbDist γ_1role)
     (hγ1_left : margLeft γ_1role = margLeft (fun xy =>
@@ -1931,8 +1931,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
         pIdealFib (f (rawFiberEquiv (compilerParamsOf T D r0 rt) b.1 y_id).1)
           (rawFiberEquiv (compilerParamsOf T D r0 rt) b.1 y_id).2)
     (hγ1_edits : ∑ xy : Word (compilerParamsOf T D r0 rt).M0 b.1 ×
-      ((Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 →
-        Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1) ×
+      (((Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) →
+        Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) ×
         Word (compilerParamsOf T D r0 rt).M0 b.1),
       γ_1role xy * ∑ i : Fin b.1, (if xy.1 i ≠ xy.2.2 i then (1 : ℝ) else 0) ≤
       (b.1 : ℝ) * (((compilerParamsOf T D r0 rt).lSig : ℝ) + 8) * u)
@@ -1945,8 +1945,8 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
              (rawFiberEquiv (compilerParamsOf T D r0 rt) b.1 y_id).2)
       else 0)
     (hγ1_mask : ∑ xy : Word (compilerParamsOf T D r0 rt).M0 b.1 ×
-      ((Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 →
-        Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1) ×
+      (((Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) →
+        Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) ×
         Word (compilerParamsOf T D r0 rt).M0 b.1),
       γ_1role xy * ∑ i : Fin b.1, |permTestTheta (compilerParamsOf T D r0 rt)
         (fun y => ∑ v : Word (compilerParamsOf T D r0 rt).N_buf b.1,
@@ -1955,7 +1955,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
         (if S_mask (xy.2.1 (rawFiberEquiv (compilerParamsOf T D r0 rt) b.1 xy.2.2).1) i
           then (1 : ℝ) else 0)| ≤
       4 * ((b.1 : ℝ) * u))
-    (fibPosMarg : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1 → Fin b.1 →
+    (fibPosMarg : (Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q) → Fin b.1 →
       ((Fin (compilerParamsOf T D r0 rt).lSig → Fin (compilerParamsOf T D r0 rt).q) ×
         Fin (compilerParamsOf T D r0 rt).T_tag) → ℝ)
     (hfibPos_prob : ∀ R_tr i, IsProbDist (fibPosMarg R_tr i))
@@ -1967,7 +1967,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
               (prodStepEquiv (compilerParamsOf T D r0 rt) b.1 (i, ℓ.castSucc))) (st.1 ℓ)
         else 1 / ((compilerParamsOf T D r0 rt).q : ℝ)) *
         (1 / ((compilerParamsOf T D r0 rt).T_tag : ℝ)))
-    (hpIdeal_pos_eq : ∀ (R_tr : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1)
+    (hpIdeal_pos_eq : ∀ (R_tr : Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q)
       (y_id : Word (compilerParamsOf T D r0 rt).M0 b.1),
       pIdealFib R_tr (rawFiberEquiv (compilerParamsOf T D r0 rt) b.1 y_id).2 = ∏ i : Fin b.1,
         fibPosMarg R_tr i
@@ -1975,7 +1975,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
            mainTag (compilerParamsOf T D r0 rt) (y_id i).1))
     (p_mask : Fin b.1 → ℝ)
     (hp_mask_eq : ∀ i, p_mask i =
-      ∑ R : Word (Fin 4 → Fin (compilerParamsOf T D r0 rt).q) b.1, pRaw R *
+      ∑ R : Fin b.1 → Fin 4 → Fin (compilerParamsOf T D r0 rt).q, pRaw R *
         (if S_mask R i then (1 : ℝ) else 0)) :
     ∑ i : Fin b.1, p_mask i * (1 - p_mask i) ≤
       (b.1 : ℝ) * (permTestE0 (compilerParamsOf T D r0 rt) : ℝ) * u := by
@@ -1994,7 +1994,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
   have hqR : (0 : ℝ) < (P.q : ℝ) := Nat.cast_pos.mpr hq
   have hb_pos : (0 : ℝ) < (b.1 : ℝ) := Nat.cast_pos.mpr b.2
   let eRF := rawFiberEquiv P b.1
-  let SeedRaw := Word (Fin 4 → Fin P.q) b.1 → Word (Fin 4 → Fin P.q) b.1
+  let SeedRaw := (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q
   let Ω1 := SeedRaw × Word P.M0 b.1
   let PermSpace := Fin b.1 → Fin 4 → Equiv.Perm (Fin P.q)
   let pPerm : PermSpace → ℝ := fun _ => 1 / ((Fintype.card PermSpace : ℕ) : ℝ)
@@ -2011,13 +2011,13 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
   let κ_all := PermSpace × (Fin P.q → SeedRaw) × (Fin b.1 → PosChoice)
   let posProb : PermSpace → (Fin P.q → SeedRaw) → Fin b.1 → PosChoice → ℝ :=
     fun π fs i pc =>
-      let R_id : Fin P.q → Word (Fin 4 → Fin P.q) b.1 := fun r i' s => (π i' s) r
+      let R_id : Fin P.q → Fin b.1 → Fin 4 → Fin P.q := fun r i' s => (π i' s) r
       if ∀ r, S_mask (fs r (R_id r)) i = true then
         probeNoiseProb P pc.1 * (if pc.2 = freeDef then 1 else 0)
       else
         (if pc.1 = ηDef then 1 else 0) * ∏ r : Fin P.q, fibPosMarg (fs r (R_id r)) i (pc.2 r)
   have hposProb : ∀ π fs i, IsProbDist (posProb π fs i) := fun π fs i => by
-    let R_id : Fin P.q → Word (Fin 4 → Fin P.q) b.1 := fun r i' s => (π i' s) r
+    let R_id : Fin P.q → Fin b.1 → Fin 4 → Fin P.q := fun r i' s => (π i' s) r
     have hpn := (probeNoiseProb_props P (fun r => R_id r i) (fun _ _ => ⟨0, hq⟩)).1
     have hfp := prod_pi_isProbDist (fun _ : Fin P.q => (Fin P.lSig → Fin P.q) × Fin P.T_tag)
       (fun r => fibPosMarg (fs r (R_id r)) i) (fun r => hfibPos_prob (fs r (R_id r)) i)
@@ -2056,7 +2056,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
         mul_one]
     rw [Finset.sum_congr rfl (fun π _ => h1 π), hpPerm.2]
   let projAll : κ_all → Fin P.q → Ω1 := fun ⟨π, fs, pv⟩ r =>
-    let R_id : Word (Fin 4 → Fin P.q) b.1 := fun i s => (π i s) r
+    let R_id : Fin b.1 → Fin 4 → Fin P.q := fun i s => (π i s) r
     let y_id : Word P.M0 b.1 := fun i =>
       if ∀ r', S_mask (fs r' (fun i' s => (π i' s) r')) i = true then
         probeNoiseTuple P (fun r' => (π i ·) r')
@@ -2127,7 +2127,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             obtain ⟨i0, hi0⟩ := hex
             exact (Finset.prod_eq_zero (Finset.mem_univ i0) (by simp [hi0])).symm
         have hfac_prod := (Fintype.prod_sum (fun i (pc : PosChoice) =>
-          let R_id : Fin P.q → Word (Fin 4 → Fin P.q) b.1 := fun r' i' s => (π i' s) r'
+          let R_id : Fin P.q → Fin b.1 → Fin 4 → Fin P.q := fun r' i' s => (π i' s) r'
           let y_i : Fin P.M0 := if ∀ r', S_mask (fs r' (R_id r')) i = true then
               probeNoiseTuple P (fun r' => (π i ·) r')
                 (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (R_id r')))
@@ -2138,7 +2138,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
             ∏ i : Fin b.1, (if (projAll ⟨π, fs, pv⟩ r).2 i = y_id0 i then
               posProb π fs i (pv i) else 0)) =
             ∏ i : Fin b.1, ∑ pc : PosChoice,
-              (let R_id : Fin P.q → Word (Fin 4 → Fin P.q) b.1 := fun r' i' s => (π i' s) r'
+              (let R_id : Fin P.q → Fin b.1 → Fin 4 → Fin P.q := fun r' i' s => (π i' s) r'
                let y_i : Fin P.M0 := if ∀ r', S_mask (fs r' (R_id r')) i = true then
                    probeNoiseTuple P (fun r' => (π i ·) r')
                      (fun ℓ r' => stepDetCenter P b.1 (S_mask (fs r' (R_id r')))
@@ -2148,7 +2148,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
           rw [← hfac_prod]; rfl
         rw [Finset.sum_congr rfl (fun pv _ => hpos_match pv), heq_fsum]
         refine Finset.prod_congr rfl (fun i _ => ?_)
-        let R_id : Fin P.q → Word (Fin 4 → Fin P.q) b.1 := fun r' i' s => (π i' s) r'
+        let R_id : Fin P.q → Fin b.1 → Fin 4 → Fin P.q := fun r' i' s => (π i' s) r'
         have hR_raw_eq : R_id r i = mainRaw P (y_id0 i).1 := by
           have h1 : R_id r = R_id0 := hrf.1
           have h2 : R_id0 i = mainRaw P (y_id0 i).1 := by
@@ -2663,7 +2663,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
   have hSbar_sum_eq : ∑ α : κ_all, pAll α * ∑ i : Fin b.1,
       ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
         (if S_mask (α.2.1 r (fun i' s => (α.1 i' s) r)) i then (1 : ℝ) else 0)) =
-      ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+      ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
         (if S_mask R i then (1 : ℝ) else 0) := by
     have hsplit : (∑ α : κ_all, pAll α * ∑ i : Fin b.1,
         ((1 / (P.q : ℝ)) * ∑ r : Fin P.q,
@@ -2694,7 +2694,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
       congr 1; exact Finset.sum_comm
     have hrole : ∀ r : Fin P.q, (∑ α : κ_all, pAll α * ∑ i : Fin b.1,
         (if S_mask ((projAll α r).1 (eRF (projAll α r).2).1) i then (1 : ℝ) else 0)) =
-        ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+        ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
           (if S_mask R i then (1 : ℝ) else 0) := by
       intro r
       have hmarg_m : (∑ α : κ_all, pAll α * ∑ i : Fin b.1,
@@ -2724,7 +2724,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
       have hcollapse : (∑ y_id : Word P.M0 b.1, ∑ f : SeedRaw, ∑ x_tr : Word P.M0 b.1,
           γ_1role (x_tr, (f, y_id)) * ∑ i : Fin b.1,
               (if S_mask (f (eRF y_id).1) i then (1 : ℝ) else 0)) =
-          ∑ R_tr : Word (Fin 4 → Fin P.q) b.1, pRaw R_tr * ∑ i : Fin b.1,
+          ∑ R_tr : Fin b.1 → Fin 4 → Fin P.q, pRaw R_tr * ∑ i : Fin b.1,
             (if S_mask R_tr i then (1 : ℝ) else 0) := by
         rw [← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
         simp_rw [← Equiv.sum_comp eRF.symm, Fintype.sum_prod_type]
@@ -2767,7 +2767,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
           rw [Finset.sum_congr rfl (fun f _ => hf_step f)]
           have hgrp : (∑ f : SeedRaw, pSeedRaw f * uRaw R_id *
               ∑ i : Fin b.1, (if S_mask (f R_id) i then (1 : ℝ) else 0)) =
-              ∑ R_tr : Word (Fin 4 → Fin P.q) b.1,
+              ∑ R_tr : Fin b.1 → Fin 4 → Fin P.q,
                 (∑ f : SeedRaw, if f R_id = R_tr then pSeedRaw f else 0) * uRaw R_id *
                   ∑ i : Fin b.1, (if S_mask R_tr i then (1 : ℝ) else 0) := by
             have hpt : ∀ f : SeedRaw, pSeedRaw f * uRaw R_id *
@@ -2783,7 +2783,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
               simp_rw [← Finset.sum_mul])
           rw [hgrp]
           refine Finset.sum_congr rfl (fun R_tr _ => ?_)
-          have hm1 := prod_pi_eval_marginal (fun _ => Word (Fin 4 → Fin P.q) b.1)
+          have hm1 := prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
             (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr
           rw [hm1, mul_comm _ (uRaw _), hu_eq_mr]
           by_cases hu0 : margRight γRaw R_id = 0
@@ -2921,7 +2921,7 @@ private lemma permTest_extract_mask_var (T : PermTest) {D r0 rt : ℚ}
               (if S_mask ((projAll α r).1 (eRF (projAll α r).2).1) i then (1 : ℝ) else 0))
             (1 - (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
               (if S_mask ((projAll α r).1 (eRF (projAll α r).2).1) i then (1 : ℝ) else 0)))) +
-        permTestRa P * ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+        permTestRa P * ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
           (if S_mask R i then (1 : ℝ) else 0) := by
       rw [← hSbar_sum_eq, Finset.mul_sum]
       rw [← Finset.sum_add_distrib]
@@ -3408,7 +3408,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     let c : ℝ := (r0 : ℝ) / (8 * (permTestD1 P : ℝ))
     ∃ (n_len : ℕ) (_ : 0 < n_len) (_ : c * (b.1 : ℝ) ≤ (n_len : ℝ))
       (M : ForcedCenterModel T P n_len),
-      ∀ (J : (Fin P.q → Word (Fin 4 → Fin P.q) n_len) → ℝ),
+      ∀ (J : (Fin P.q → Fin n_len → Fin 4 → Fin P.q) → ℝ),
         IsValidProbeRawJoint P n_len J →
         probeEq44LHS T P n_len M J ≤ (n_len : ℝ) * ((permTestE2 P : ℝ) / c) * u := by
   classical
@@ -3430,12 +3430,12 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   let pbuf : Word P.M0 b.1 → Fin b.1 → Fin P.N_buf → ℝ := fun x i y =>
     ∑ v : Word P.N_buf b.1, if v i = y then condProb (fun xy => μ (eMB.symm xy)) x v else 0
   let eRF := rawFiberEquiv P b.1
-  let pRaw : Word (Fin 4 → Fin P.q) b.1 → ℝ := margLeft (fun Ry => px (eRF.symm Ry))
-  let pFib : Word (Fin 4 → Fin P.q) b.1 →
+  let pRaw : (Fin b.1 → Fin 4 → Fin P.q) → ℝ := margLeft (fun Ry => px (eRF.symm Ry))
+  let pFib : (Fin b.1 → Fin 4 → Fin P.q) →
       (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ := fun R y =>
     if pRaw R = 0 then (if y = stepAlphaInhab P b.1 then 1 else 0)
     else condProb (fun Ry => px (eRF.symm Ry)) R y
-  let S_mask : Word (Fin 4 → Fin P.q) b.1 → Fin b.1 → Bool := fun R i =>
+  let S_mask : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Bool := fun R i =>
     decide (1 / 2 ≤ ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
       pFib R y * permTestTheta P (pbuf (eRF.symm (R, y)) i))
   have hjoint : IsProbDist (fun xy : Word P.M0 b.1 × Word P.N_buf b.1 => μ (eMB.symm xy)) :=
@@ -3478,14 +3478,14 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R) (heq62.2.2.2.1 PUnit.unit R))
   have heq62_m' : (gammaCorr + gammaBuf) +
       ((b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw) +
-      ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R *
+      ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
         (expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
           (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
           (permTestStepSlack P b.1 (S_mask R)) +
          (1 / 4 : ℝ) * ∑ i : Fin b.1, ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
            pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
              (if S_mask R i then (1 : ℝ) else 0)|) ≤ (b.1 : ℝ) * s := heq62_m
-  have hsplit_main : ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R *
+  have hsplit_main : ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
       (expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
         (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
         (permTestStepSlack P b.1 (S_mask R)) +
@@ -3495,12 +3495,12 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       (∑ R, pRaw R * expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
         (stepAlphaInhab P b.1) (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
         (permTestStepSlack P b.1 (S_mask R))) +
-      (1 / 4 : ℝ) * ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+      (1 / 4 : ℝ) * ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
         ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
           pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
             (if S_mask R i then (1 : ℝ) else 0)| := by
     simp_rw [mul_add, Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum]
-  have hdiff_nn : 0 ≤ ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+  have hdiff_nn : 0 ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
       ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
         pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
           (if S_mask R i then (1 : ℝ) else 0)| :=
@@ -3508,7 +3508,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       Finset.sum_nonneg (fun y _ => mul_nonneg ((hpFib_prob R).1 y) (abs_nonneg _)))))
   have hraw_def_le : (b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw ≤ (b.1 : ℝ) * u ^ 2 := by
     have h1 : (b.1 : ℝ) * 4 * (P.kPow : ℝ) - shannonEntropy pRaw ≤ (b.1 : ℝ) * s := by
-      have hsum_nn : 0 ≤ ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R *
+      have hsum_nn : 0 ≤ ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
           (expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
             (pFib R) (pFib R) (permTestStepOp P b.1 (S_mask R))
             (permTestStepSlack P b.1 (S_mask R)) +
@@ -3536,30 +3536,30 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   have hfib_cpl := oneRole_fib_coupling_and_H_bound P b pRaw hpRaw_prob pFib hpFib_prob S_mask
     hu0 hu1 hslack_le
   dsimp only at hraw_cpl
-  let γRaw : Word (Fin 4 → Fin P.q) b.1 × Word (Fin 4 → Fin P.q) b.1 → ℝ :=
+  let γRaw : (Fin b.1 → Fin 4 → Fin P.q) × (Fin b.1 → Fin 4 → Fin P.q) → ℝ :=
     fun RR' => buildStepCoupling (b.1 * 4) (fun _ => Fin P.q) (fun _ => ⟨0, hq⟩)
       (fun v => pRaw ((rawSlotFlatEquiv P.q b.1).symm v))
       (fun _ => 1 / ((P.q ^ (b.1 * 4) : ℕ) : ℝ))
       (maxStepOp (fun _ : Fin (b.1 * 4) => Fin P.q))
       (rawSlotFlatEquiv P.q b.1 RR'.1, rawSlotFlatEquiv P.q b.1 RR'.2)
-  let pIdealFib : Word (Fin 4 → Fin P.q) b.1 →
+  let pIdealFib : (Fin b.1 → Fin 4 → Fin P.q) →
       (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ := fun R y =>
     ∏ k : Fin (b.1 * (P.lSig + 1)), idealFibStepMarg P b.1 (S_mask R) (pFib R) k (y k)
-  let γFib : Word (Fin 4 → Fin P.q) b.1 →
+  let γFib : (Fin b.1 → Fin 4 → Fin P.q) →
       ((∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) ×
        (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) → ℝ) := fun R =>
     buildStepCoupling (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
       (pFib R) (pIdealFib R) (maxStepOp (stepAlpha P b.1))
-  let SeedRaw := Word (Fin 4 → Fin P.q) b.1 → Word (Fin 4 → Fin P.q) b.1
+  let SeedRaw := (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 → Fin 4 → Fin P.q
   let pSeedRaw : SeedRaw → ℝ := fun f =>
-    ∏ R_id : Word (Fin 4 → Fin P.q) b.1, condRightDist γRaw R_id (f R_id)
+    ∏ R_id : Fin b.1 → Fin 4 → Fin P.q, condRightDist γRaw R_id (f R_id)
   have hcondRaw := condRightDist_props hraw_cpl.1
   have hpSeedRaw : IsProbDist pSeedRaw :=
-    prod_pi_isProbDist (fun _ => Word (Fin 4 → Fin P.q) b.1) (fun R_id => condRightDist γRaw R_id)
+    prod_pi_isProbDist (fun _ => Fin b.1 → Fin 4 → Fin P.q) (fun R_id => condRightDist γRaw R_id)
       (fun R_id => hcondRaw.1 R_id)
-  let uRaw : Word (Fin 4 → Fin P.q) b.1 → ℝ := fun _ => 1 / ((P.q ^ (b.1 * 4) : ℕ) : ℝ)
+  let uRaw : (Fin b.1 → Fin 4 → Fin P.q) → ℝ := fun _ => 1 / ((P.q ^ (b.1 * 4) : ℕ) : ℝ)
   have huRaw_prob : IsProbDist uRaw := ⟨fun _ => by positivity, by
-    dsimp [uRaw, Word]
+    dsimp [uRaw]
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun, Fintype.card_fin,
       nsmul_eq_mul]
     rw [← pow_mul, mul_comm 4 b.1, mul_one_div, div_self (by positivity)]⟩
@@ -3577,7 +3577,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       · exact le_rfl
     · rw [Fintype.sum_prod_type]
       have hswap : (∑ x : Word P.M0 b.1, ∑ fy : Ω1, γ_1role (x, fy)) =
-          ∑ f : SeedRaw, pSeedRaw f * ∑ R_id : Word (Fin 4 → Fin P.q) b.1, uRaw R_id *
+          ∑ f : SeedRaw, pSeedRaw f * ∑ R_id : Fin b.1 → Fin 4 → Fin P.q, uRaw R_id *
             ∑ y_fib_id, ∑ y_fib_tr, γFib (f R_id) (y_fib_tr, y_fib_id) := by
         rw [Finset.sum_comm]
         have h1 : (∑ fy : Ω1, ∑ x : Word P.M0 b.1, γ_1role (x, fy)) =
@@ -3608,9 +3608,9 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           simp_rw [hr_single, ← Finset.mul_sum]
         simp_rw [hstep_y, ← Finset.mul_sum]; ring
       rw [hswap]
-      have hmid : ∑ f : SeedRaw, pSeedRaw f * ∑ R_id : Word (Fin 4 → Fin P.q) b.1, uRaw R_id *
+      have hmid : ∑ f : SeedRaw, pSeedRaw f * ∑ R_id : Fin b.1 → Fin 4 → Fin P.q, uRaw R_id *
           ∑ y_fib_id, ∑ y_fib_tr, γFib (f R_id) (y_fib_tr, y_fib_id) =
-          ∑ f : SeedRaw, pSeedRaw f * ∑ R_id : Word (Fin 4 → Fin P.q) b.1, uRaw R_id * 1 := by
+          ∑ f : SeedRaw, pSeedRaw f * ∑ R_id : Fin b.1 → Fin 4 → Fin P.q, uRaw R_id * 1 := by
         refine Finset.sum_congr rfl (fun f _ => congrArg (pSeedRaw f * ·)
           (Finset.sum_congr rfl (fun R_id _ => congrArg (uRaw R_id * ·) ?_)))
         rw [← Fintype.sum_prod_type]
@@ -3620,7 +3620,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     ext x_tr
     unfold margLeft
     have hsum_fy : (∑ fy : Ω1, γ_1role (x_tr, fy)) =
-        ∑ f : SeedRaw, pSeedRaw f * ∑ R_id : Word (Fin 4 → Fin P.q) b.1, uRaw R_id *
+        ∑ f : SeedRaw, pSeedRaw f * ∑ R_id : Fin b.1 → Fin 4 → Fin P.q, uRaw R_id *
           (if (eRF x_tr).1 = f R_id then pFib (f R_id) (eRF x_tr).2 else 0) := by
       rw [Fintype.sum_prod_type]
       refine Finset.sum_congr rfl (fun f _ => ?_)
@@ -3639,7 +3639,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         · simp [hR]
       rw [hm_fib]; ring
     rw [hsum_fy, Finset.sum_comm]
-    have hpt_R : ∀ R_id : Word (Fin 4 → Fin P.q) b.1,
+    have hpt_R : ∀ R_id : Fin b.1 → Fin 4 → Fin P.q,
         (∑ f : SeedRaw, pSeedRaw f * (uRaw R_id *
           if (eRF x_tr).1 = f R_id then pFib (f R_id) (eRF x_tr).2 else 0)) =
         uRaw R_id * pFib (eRF x_tr).1 (eRF x_tr).2 * condRightDist γRaw R_id (eRF x_tr).1 := by
@@ -3649,14 +3649,14 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           (uRaw R_id * pFib (eRF x_tr).1 (eRF x_tr).2) *
             (if f R_id = (eRF x_tr).1 then pSeedRaw f else 0) := fun f => by
         by_cases hf : f R_id = (eRF x_tr).1
-        · simp only [hf, hf.symm, ↓reduceIte]; ring
+        · simp only [hf, eq_self_iff_true, ↓reduceIte]; ring
         · simp [hf, Ne.symm hf]
       rw [Finset.sum_congr rfl (fun f _ => hfactor f), ← Finset.mul_sum]
       congr 1
-      exact prod_pi_eval_marginal (fun _ => Word (Fin 4 → Fin P.q) b.1)
+      exact prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
         (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id (eRF x_tr).1
     rw [Finset.sum_congr rfl (fun R_id _ => hpt_R R_id)]
-    have hmul_sum : (∑ R_id : Word (Fin 4 → Fin P.q) b.1,
+    have hmul_sum : (∑ R_id : Fin b.1 → Fin 4 → Fin P.q,
         uRaw R_id * pFib (eRF x_tr).1 (eRF x_tr).2 * condRightDist γRaw R_id (eRF x_tr).1) =
         pFib (eRF x_tr).1 (eRF x_tr).2 *
           ∑ R_id, uRaw R_id * condRightDist γRaw R_id (eRF x_tr).1 := by
@@ -3777,7 +3777,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         2 * (b.1 : ℝ) * u := by
       have heq_raw : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
           ∑ i : Fin b.1, (if (eRF xy.1).1 i ≠ (eRF xy.2.2).1 i then (1 : ℝ) else 0)) =
-          ∑ RR' : Word (Fin 4 → Fin P.q) b.1 × Word (Fin 4 → Fin P.q) b.1,
+          ∑ RR' : (Fin b.1 → Fin 4 → Fin P.q) × (Fin b.1 → Fin 4 → Fin P.q),
             γRaw RR' * ∑ i : Fin b.1, (if RR'.1 i ≠ RR'.2 i then (1 : ℝ) else 0) := by
         rw [Fintype.sum_prod_type, Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm,
           Fintype.sum_prod_type]
@@ -3785,7 +3785,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             γ_1role (eRF.symm (R_tr, y_fib_tr), (f, y_id)) *
               ∑ i : Fin b.1, (if (eRF (eRF.symm (R_tr, y_fib_tr))).1 i ≠ (eRF y_id).1 i
                 then (1 : ℝ) else 0)) =
-            ∑ R_id : Word (Fin 4 → Fin P.q) b.1,
+            ∑ R_id : Fin b.1 → Fin 4 → Fin P.q,
               uRaw R_id * condRightDist γRaw R_id R_tr * pFib R_tr y_fib_tr *
                 ∑ i : Fin b.1, (if R_tr i ≠ R_id i then (1 : ℝ) else 0) := by
           intro R_tr y_fib_tr
@@ -3814,7 +3814,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
               simp only [hf, ↓reduceIte, zero_mul]
               exact Finset.sum_eq_zero (fun y_fib_id _ => by dsimp [γ_1role]; simp [hne])
           rw [Finset.sum_congr rfl (fun f _ => hf_step f), ← Finset.sum_mul,
-            prod_pi_eval_marginal (fun _ => Word (Fin 4 → Fin P.q) b.1)
+            prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
               (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr]
           ring
         simp_rw [hinner_R]
@@ -3864,7 +3864,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       have heq_fib : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
           ∑ k : Fin (b.1 * (P.lSig + 1)),
             (if (eRF xy.1).2 k ≠ (eRF xy.2.2).2 k then (1 : ℝ) else 0)) =
-          ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R *
+          ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
             ∑ yy', γFib R yy' * ∑ k : Fin (b.1 * (P.lSig + 1)),
               (if yy'.1 k ≠ yy'.2 k then (1 : ℝ) else 0) := by
         rw [Fintype.sum_prod_type, Fintype.sum_prod_type, ← Equiv.sum_comp eRF.symm,
@@ -3897,7 +3897,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
               · have hne : R_tr ≠ f R_id := Ne.symm hf
                 dsimp [γ_1role]; simp [hf, hne]
             rw [Finset.sum_congr rfl (fun f _ => hf_pt f), ← Finset.sum_mul,
-              prod_pi_eval_marginal (fun _ => Word (Fin 4 → Fin P.q) b.1)
+              prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
                 (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr]
             ring
           rw [Finset.sum_congr rfl (fun R_id _ => hR_step R_id), ← Finset.sum_mul]; ring
@@ -3919,7 +3919,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     have heq_m : (∑ xy : Word P.M0 b.1 × Ω1, γ_1role xy *
         ∑ i : Fin b.1, |permTestTheta P (pbuf xy.1 i) -
           (if S_mask (xy.2.1 (eRF xy.2.2).1) i then (1 : ℝ) else 0)|) =
-        ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+        ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
           ∑ y : ∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k,
             pFib R y * |permTestTheta P (pbuf (eRF.symm (R, y)) i) -
               (if S_mask R i then (1 : ℝ) else 0)| := by
@@ -3959,7 +3959,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
             pRaw R_tr := by
           have h1 : ∀ R_id, (∑ f : SeedRaw, if f R_id = R_tr then pSeedRaw f else 0) =
               condRightDist γRaw R_id R_tr := fun R_id =>
-            prod_pi_eval_marginal (fun _ => Word (Fin 4 → Fin P.q) b.1)
+            prod_pi_eval_marginal (fun _ => Fin b.1 → Fin 4 → Fin P.q)
               (fun R' => condRightDist γRaw R') (fun R' => hcondRaw.1 R') R_id R_tr
           simp_rw [h1, mul_comm _ (uRaw _), hu_eq_mr]
           rw [hcondRaw.2 R_tr, hraw_cpl.2.1]
@@ -3979,7 +3979,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     Fintype.card_pos_iff.mpr ⟨fun _ _ => Equiv.refl _⟩
   have hpPerm : IsProbDist pPerm := ⟨fun _ => by positivity, by
     simp [pPerm, (Nat.cast_pos.mpr hPerm_card_pos).ne']⟩
-  let fibPosMarg : Word (Fin 4 → Fin P.q) b.1 → Fin b.1 →
+  let fibPosMarg : (Fin b.1 → Fin 4 → Fin P.q) → Fin b.1 →
       ((Fin P.lSig → Fin P.q) × Fin P.T_tag) → ℝ := fun R_tr i st =>
     (∏ ℓ : Fin P.lSig,
       if S_mask R_tr i then
@@ -4003,7 +4003,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       div_self (Nat.cast_pos.mpr P.T_tag_pos).ne', mul_one]
     exact hp1.2
   -- Equivalence between `pIdealFib R_tr y_fib` and `∏ i, fibPosMarg R_tr i ...`
-  have hpIdeal_pos_eq : ∀ (R_tr : Word (Fin 4 → Fin P.q) b.1) (y_id : Word P.M0 b.1),
+  have hpIdeal_pos_eq : ∀ (R_tr : Fin b.1 → Fin 4 → Fin P.q) (y_id : Word P.M0 b.1),
       pIdealFib R_tr (eRF y_id).2 = ∏ i : Fin b.1,
         fibPosMarg R_tr i (fun ℓ => mainSig P (y_id i).1 ℓ, mainTag P (y_id i).1) := by
     intro R_tr y_id
@@ -4079,7 +4079,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   let freeDef : Fin P.q → (Fin P.lSig → Fin P.q) × Fin P.T_tag :=
     fun _ => (fun _ => ⟨0, hq⟩, ⟨0, P.T_tag_pos⟩)
   let p_mask : Fin b.1 → ℝ := fun i =>
-    ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * (if S_mask R i then (1 : ℝ) else 0)
+    ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * (if S_mask R i then (1 : ℝ) else 0)
   have hp_mask_bnd : ∀ i, 0 ≤ p_mask i ∧ p_mask i ≤ 1 := fun i => by
     refine ⟨Finset.sum_nonneg (fun R _ => mul_nonneg (hpRaw_prob.1 R) (by split_ifs <;> norm_num)),
       ?_⟩
@@ -4088,7 +4088,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         mul_le_mul_of_nonneg_left (by split_ifs <;> norm_num) (hpRaw_prob.1 R))
       _ = 1 := by simp [hpRaw_prob.2]
   have hH_px : shannonEntropy px =
-      shannonEntropy pRaw + ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * shannonEntropy (pFib R) := by
+      shannonEntropy pRaw + ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * shannonEntropy (pFib R) := by
     have h1 : shannonEntropy (fun Ry => px (eRF.symm Ry)) = shannonEntropy px :=
       shannonEntropy_equiv_invariant eRF.symm px
     rw [← h1, entropy_chain_rule hpx_rf]
@@ -4144,7 +4144,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           u) := mul_le_mul_of_nonneg_left hp_mask_var (by norm_num)
   have hS_tot_ge : 2 * c * (b.1 : ℝ) ≤ ∑ i : Fin b.1, p_mask i := by
     have hsum_eq : ∑ i : Fin b.1, p_mask i =
-        ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+        ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
           (if S_mask R i then (1 : ℝ) else 0) := by
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl (fun R _ => (Finset.mul_sum _ _ _).symm)
@@ -4187,11 +4187,11 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   -- §6.5: Build ForcedCenterModel on `n_len = A_set.card` and lift any `IsValidProbeRawJoint`
   let n_len : ℕ := A_set.card
   let eA : Fin n_len ≃ A_set := (Fintype.equivFin A_set).symm
-  let splice : Word (Fin 4 → Fin P.q) n_len → Word (Fin 4 → Fin P.q) b.1 →
-      Word (Fin 4 → Fin P.q) b.1 := fun R_live R_pad i =>
+  let splice : (Fin n_len → Fin 4 → Fin P.q) → (Fin b.1 → Fin 4 → Fin P.q) →
+      Fin b.1 → Fin 4 → Fin P.q := fun R_live R_pad i =>
     if hi : i ∈ A_set then R_live (eA.symm ⟨i, hi⟩) else R_pad i
   let M : ForcedCenterModel T P n_len :=
-    { Seed := SeedRaw × Word (Fin 4 → Fin P.q) b.1
+    { Seed := SeedRaw × (Fin b.1 → Fin 4 → Fin P.q)
       pSeed := fun s => pSeedRaw s.1 * uRaw s.2
       hpSeed := ⟨fun s => mul_nonneg (hpSeedRaw.1 s.1) (huRaw_prob.1 s.2), by
         rw [Fintype.sum_prod_type]
@@ -4201,16 +4201,16 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         stepDetCenter P b.1 (S_mask R_tr) (pFib R_tr)
           (prodStepEquiv P b.1 ((eA j).1, ℓ.castSucc)) }
   refine ⟨n_len, hA_pos, hc_le_A, M, fun J hJ => ?_⟩
-  let κ_J := (Fin P.q → Word (Fin 4 → Fin P.q) n_len) × (Fin P.q → M.Seed) × (Fin b.1 → PosChoice)
-  let posProbJ : (Fin P.q → Word (Fin 4 → Fin P.q) n_len) → (Fin P.q → M.Seed) →
+  let κ_J := (Fin P.q → Fin n_len → Fin 4 → Fin P.q) × (Fin P.q → M.Seed) × (Fin b.1 → PosChoice)
+  let posProbJ : (Fin P.q → Fin n_len → Fin 4 → Fin P.q) → (Fin P.q → M.Seed) →
       Fin b.1 → PosChoice → ℝ := fun Rq sq i pc =>
-    let R_tr : Fin P.q → Word (Fin 4 → Fin P.q) b.1 := fun r => (sq r).1 (splice (Rq r) (sq r).2)
+    let R_tr : Fin P.q → Fin b.1 → Fin 4 → Fin P.q := fun r => (sq r).1 (splice (Rq r) (sq r).2)
     if (i ∈ A_set ∧ ∀ r, S_mask (R_tr r) i = true) ∧ J Rq ≠ 0 then
       probeNoiseProb P pc.1 * (if pc.2 = freeDef then (1 : ℝ) else 0)
     else
       (if pc.1 = ηDef then (1 : ℝ) else 0) * ∏ r : Fin P.q, fibPosMarg (R_tr r) i (pc.2 r)
   have hposProbJ : ∀ Rq sq i, IsProbDist (posProbJ Rq sq i) := fun Rq sq i => by
-    let R_tr : Fin P.q → Word (Fin 4 → Fin P.q) b.1 := fun r => (sq r).1 (splice (Rq r) (sq r).2)
+    let R_tr : Fin P.q → Fin b.1 → Fin 4 → Fin P.q := fun r => (sq r).1 (splice (Rq r) (sq r).2)
     have hp1 : IsProbDist (probeNoiseProb P) := (probeNoiseProb_props P _ _).1
     refine ⟨fun pc => ?_, ?_⟩
     · dsimp [posProbJ]; split_ifs
@@ -4262,13 +4262,13 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     let f0 := y.1
     rw [hγ1_right y.1 y.2]
     have hsplit_all : (∑ α : κ_J, if projJ α r = y then pJ α else 0) =
-        (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len,
+        (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q,
           ∑ sq : Fin P.q → M.Seed,
             if splice (Rq r) (sq r).2 = R_id0 ∧ (sq r).1 = f0 then
               J Rq * (∏ r', M.pSeed (sq r')) *
               pIdealFib (f0 R_id0) (eRF y_id0).2
             else 0) := by
-      have hpi_sum_pv : ∀ (Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len) (sq : Fin P.q → M.Seed),
+      have hpi_sum_pv : ∀ (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q) (sq : Fin P.q → M.Seed),
           splice (Rq r) (sq r).2 = R_id0 → (sq r).1 = f0 →
           (∑ pv : Fin b.1 → PosChoice,
             (if (fun i => (projJ ⟨Rq, sq, pv⟩ r).2 i) = y_id0 then
@@ -4413,7 +4413,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           · simp only [↓reduceIte, hRid, hRf0]
           · intro st _ hne; simp [hne.symm]
           · intro hk; exact (hk (Finset.mem_univ _)).elim
-      have hiff : ∀ (Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len) (sq : Fin P.q → M.Seed)
+      have hiff : ∀ (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q) (sq : Fin P.q → M.Seed)
           (pv : Fin b.1 → PosChoice),
           projJ ⟨Rq, sq, pv⟩ r = y ↔
           splice (Rq r) (sq r).2 = R_id0 ∧ (sq r).1 = f0 ∧
@@ -4455,7 +4455,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       · simp only [hrf, false_and, ↓reduceIte]
         exact Finset.sum_eq_zero (fun _ _ => rfl)
     rw [hsplit_all]
-    have hfactor : ∀ (Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len) (sq : Fin P.q → M.Seed),
+    have hfactor : ∀ (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q) (sq : Fin P.q → M.Seed),
         (if splice (Rq r) (sq r).2 = R_id0 ∧ (sq r).1 = f0 then
           J Rq * (∏ r', M.pSeed (sq r')) * pIdealFib (f0 R_id0) (eRF y_id0).2 else 0) =
         J Rq * ((∏ r', M.pSeed (sq r')) *
@@ -4463,7 +4463,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           pIdealFib (f0 R_id0) (eRF y_id0).2 := fun Rq sq => by split_ifs <;> ring
     simp_rw [hfactor, ← Finset.sum_mul]
     congr 1
-    have hsum_sq : ∀ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len,
+    have hsum_sq : ∀ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q,
         (∑ sq : Fin P.q → M.Seed, J Rq * ((∏ r', M.pSeed (sq r')) *
           (if splice (Rq r) (sq r).2 = R_id0 ∧ (sq r).1 = f0 then (1 : ℝ) else 0))) =
         J Rq * (if ∀ j : Fin n_len, Rq r j = R_id0 (eA j).1 then
@@ -4513,12 +4513,13 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         · simp only [h1, h2, and_false, ↓reduceIte, mul_zero, zero_mul]
         · simp only [h1, h2, false_and, ↓reduceIte, mul_zero]
         · simp only [h1, h2, false_and, ↓reduceIte, mul_zero, zero_mul]
-      simp_rw [hseed_eq, ← Finset.mul_sum, ← Finset.sum_mul, Finset.sum_ite_eq', Finset.mem_univ,
-        ↓reduceIte]
+      simp_rw [hseed_eq, ← Finset.mul_sum, ← Finset.sum_mul]
+      rw [Finset.sum_ite_eq' Finset.univ f0 pSeedRaw]
+      simp only [Finset.mem_univ, ↓reduceIte]
       by_cases hlive : ∀ j : Fin n_len, Rq r j = R_id0 (eA j).1
       · simp only [hlive, ↓reduceIte]
         congr 1
-        have hspl_iff : ∀ R_pad : Word (Fin 4 → Fin P.q) b.1,
+        have hspl_iff : ∀ R_pad : Fin b.1 → Fin 4 → Fin P.q,
             splice (Rq r) R_pad = R_id0 ↔
             ∀ i : Fin b.1, i ∉ A_set → R_pad i = R_id0 i := fun R_pad => by
           constructor <;> intro h
@@ -4531,7 +4532,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
                     i := congrArg Subtype.val (eA.apply_symm_apply _)
                 rw [hj, he]
             · simp only [hi, ↓reduceDIte]; exact h i hi
-        have hu_prod : ∀ R_pad : Word (Fin 4 → Fin P.q) b.1,
+        have hu_prod : ∀ R_pad : Fin b.1 → Fin 4 → Fin P.q,
             (if splice (Rq r) R_pad = R_id0 then uRaw R_pad else 0) =
             ∏ i : Fin b.1, if i ∈ A_set then 1 / ((P.q ^ 4 : ℕ) : ℝ)
               else (if R_pad i = R_id0 i then 1 / ((P.q ^ 4 : ℕ) : ℝ) else 0) := fun R_pad => by
@@ -4541,7 +4542,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
               ← pow_mul, mul_comm 4 b.1]
           by_cases hp : ∀ i : Fin b.1, i ∉ A_set → R_pad i = R_id0 i
           · simp only [hp, ↓reduceIte, hu_p]
-            refine Finset.prod_congr rfl (fun i _ => by split_ifs with hi <;> simp [hp i])
+            refine Finset.prod_congr rfl (fun i _ => by split_ifs with hi <;> [rfl; simp [hp i hi]])
           · simp only [hp, ↓reduceIte]
             have hex : ∃ i0, i0 ∉ A_set ∧ R_pad i0 ≠ R_id0 i0 := by
               by_contra hall; apply hp; intro i hi; by_contra hne; exact hall ⟨i, hi, hne⟩
@@ -4576,7 +4577,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         have hex : ∃ j0, Rq r j0 ≠ R_id0 (eA j0).1 := by
           by_contra hall; apply hlive; intro j; by_contra hne; exact hall ⟨j, hne⟩
         obtain ⟨j0, hj0⟩ := hex
-        have hzero : (∑ R_pad : Word (Fin 4 → Fin P.q) b.1,
+        have hzero : (∑ R_pad : Fin b.1 → Fin 4 → Fin P.q,
             if splice (Rq r) R_pad = R_id0 then uRaw R_pad else 0) = 0 := by
           refine Finset.sum_eq_zero (fun R_pad _ => ?_)
           have hne_s : splice (Rq r) R_pad ≠ R_id0 := fun h => hj0 (by
@@ -4587,7 +4588,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           simp [hne_s]
         rw [hzero, mul_zero]
     simp_rw [hsum_sq]
-    have hsplit_Rq : (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len,
+    have hsplit_Rq : (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q,
         J Rq * (if ∀ j : Fin n_len, Rq r j = R_id0 (eA j).1 then
           pSeedRaw f0 * (1 / ((P.q ^ (4 * (b.1 - n_len)) : ℕ) : ℝ)) else 0)) =
         (∑ Rq, if Rq r = (fun j => R_id0 (eA j).1) then J Rq else 0) *
@@ -4614,7 +4615,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
     pJ hpJ projJ hmarg_J
   dsimp only at hq61_J
   have hprobe_J_ge : ∀ α : κ_J, ∀ i : Fin b.1,
-      let R_tr : Fin P.q → Word (Fin 4 → Fin P.q) b.1 :=
+      let R_tr : Fin P.q → Fin b.1 → Fin 4 → Fin P.q :=
         fun r => (α.2.1 r).1 (splice (α.1 r) (α.2.1 r).2)
       let Sbar_i := (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
         (if S_mask (R_tr r) i then (1 : ℝ) else 0)
@@ -4898,7 +4899,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
   have hSbar_J_sum : (∑ α : κ_J, pJ α * ∑ i : Fin b.1,
       (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
         (if S_mask ((α.2.1 r).1 (splice (α.1 r) (α.2.1 r).2)) i then (1 : ℝ) else 0)) =
-      ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+      ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
         (if S_mask R i then (1 : ℝ) else 0) := by
     have h1 : (∑ α : κ_J, pJ α * ∑ i : Fin b.1,
         (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
@@ -4932,7 +4933,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       congr 1; exact Finset.sum_comm
     have hrole : ∀ r : Fin P.q, (∑ α : κ_J, pJ α * ∑ i : Fin b.1,
         (if S_mask ((projJ α r).1 (eRF (projJ α r).2).1) i then (1 : ℝ) else 0)) =
-        ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+        ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
           (if S_mask R i then (1 : ℝ) else 0) := by
       intro r
       have hm_y : (∑ α : κ_J, pJ α * ∑ i : Fin b.1,
@@ -5119,7 +5120,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       have hBq : (4 : ℝ) ≤ 2 * (P.B : ℝ) * (P.q : ℝ) := by nlinarith
       push_cast; nlinarith
     have hH_px : shannonEntropy px =
-        shannonEntropy pRaw + ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R *
+        shannonEntropy pRaw + ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R *
             shannonEntropy (pFib R) := by
       have h1 : shannonEntropy (fun Ry => px (eRF.symm Ry)) = shannonEntropy px :=
         shannonEntropy_equiv_invariant eRF.symm px
@@ -5163,7 +5164,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
               (if S_mask ((projJ α r).1 (eRF (projJ α r).2).1) i then (1 : ℝ) else 0))
             (1 - (1 / (P.q : ℝ)) * ∑ r : Fin P.q,
               (if S_mask ((projJ α r).1 (eRF (projJ α r).2).1) i then (1 : ℝ) else 0)))) +
-        permTestRa P * ∑ R : Word (Fin 4 → Fin P.q) b.1, pRaw R * ∑ i : Fin b.1,
+        permTestRa P * ∑ R : Fin b.1 → Fin 4 → Fin P.q, pRaw R * ∑ i : Fin b.1,
           (if S_mask R i then (1 : ℝ) else 0) := by
       rw [← hSbar_J_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun α _ => ?_)
@@ -5437,20 +5438,20 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         mul_le_mul_of_nonneg_left hsu1 hb_pos.le]
   -- Compare `probeEq44LHS T P n_len M J` with `hprobe_J_upper` + inactive failure penalty on
   -- `A_set`
-  have hfail_A : (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+  have hfail_A : (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
       ∑ sq : Fin P.q → M.Seed, (∏ r : Fin P.q, M.pSeed (sq r)) *
         ∑ i ∈ A_set, 2 * (P.B : ℝ) * ∑ r : Fin P.q,
           (if S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i = false then (1 : ℝ) else 0)) ≤
       4 * (P.B : ℝ) * (P.q : ℝ) * ((b.1 : ℝ) * (permTestE0 P : ℝ) * u) := by
-    have hswap1 : (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+    have hswap1 : (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
         ∑ sq : Fin P.q → M.Seed, (∏ r : Fin P.q, M.pSeed (sq r)) *
           ∑ i ∈ A_set, 2 * (P.B : ℝ) * ∑ r : Fin P.q,
             (if S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i = false then (1 : ℝ) else 0)) =
         2 * (P.B : ℝ) * ∑ i ∈ A_set, ∑ r : Fin P.q,
-          ∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+          ∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
             ∑ sq : Fin P.q → M.Seed, (∏ r', M.pSeed (sq r')) *
               (if S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i = false then (1 : ℝ) else 0) := by
-      have hinner : ∀ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len,
+      have hinner : ∀ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q,
           (J Rq * ∑ sq : Fin P.q → M.Seed, (∏ r : Fin P.q, M.pSeed (sq r)) *
             ∑ i ∈ A_set, 2 * (P.B : ℝ) * ∑ r : Fin P.q,
               (if S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i = false
@@ -5491,7 +5492,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl (fun i _ => Finset.sum_comm)
     have hrole_i : ∀ (i : Fin b.1) (r : Fin P.q),
-        (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+        (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
           ∑ sq : Fin P.q → M.Seed, (∏ r', M.pSeed (sq r')) *
             (if S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i = false then (1 : ℝ) else 0)) =
         1 - p_mask i := by
@@ -5505,7 +5506,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
         (prod_pi_isProbDist (fun _ => M.Seed) (fun _ => M.pSeed) (fun _ => M.hpSeed)).2,
         hJ.1.2]
       congr 1
-      have hsum_eq1 : (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+      have hsum_eq1 : (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
           ∑ sq : Fin P.q → M.Seed, (∏ r', M.pSeed (sq r')) *
             (if S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i then (1 : ℝ) else 0)) =
           ∑ α : κ_J, pJ α * (if S_mask ((α.2.1 r).1 (splice (α.1 r) (α.2.1 r).2)) i
@@ -5624,7 +5625,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           (if J α.1 ≠ 0 then
             (probeHeightQ T P (fun r => (projJ α r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P)
           else 0) else 0) else 0) +
-      (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+      (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
         ∑ sq : Fin P.q → M.Seed, (∏ r : Fin P.q, M.pSeed (sq r)) *
           ∑ i ∈ A_set, 2 * (P.B : ℝ) * ∑ r : Fin P.q,
             (if S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i = false then (1 : ℝ) else 0)) := by
@@ -5722,7 +5723,7 @@ lemma permTest_extract_forced_model (T : PermTest) {D r0 rt : ℚ}
           (if J α.1 ≠ 0 then
             (probeHeightQ T P (fun r => (projJ α r).2 i) : ℝ) - ((P.B : ℝ) + permTestDs P)
           else 0) else 0) else 0) =
-        ∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+        ∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
           ∑ sq : Fin P.q → M.Seed, (∏ r : Fin P.q, M.pSeed (sq r)) *
             ∑ i ∈ A_set, ∑ pv : Fin b.1 → PosChoice, (∏ k, posProbJ Rq sq k (pv k)) *
               if ∀ r, S_mask ((sq r).1 (splice (Rq r) (sq r).2)) i = true then

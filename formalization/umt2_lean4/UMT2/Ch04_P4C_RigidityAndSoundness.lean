@@ -916,7 +916,7 @@ private lemma maskSlotDist_props {q : ℕ} (hq : 0 < q) (b : Bool) :
       rw [h0, zero_div] at hne; exact hne rfl
 
 noncomputable def permTestJMask (P : CompilerParams) {n_len : ℕ}
-    (z : Fin n_len → Fin 4 → Bool) (Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len) : ℝ :=
+    (z : Fin n_len → Fin 4 → Bool) (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q) : ℝ :=
   ∏ i : Fin n_len, ∏ s : Fin 4, maskSlotDist P.q (z i s) (fun r => Rq r i s)
 
 private lemma permTestJMask_valid (P : CompilerParams) {n_len : ℕ}
@@ -924,7 +924,7 @@ private lemma permTestJMask_valid (P : CompilerParams) {n_len : ℕ}
     IsValidProbeRawJoint P n_len (permTestJMask P z) := by
   have hq : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
   let eSlot : (Fin n_len → Fin 4 → (Fin P.q → Fin P.q)) ≃
-      (Fin P.q → Word (Fin 4 → Fin P.q) n_len) :=
+      (Fin P.q → Fin n_len → Fin 4 → Fin P.q) :=
     { toFun := fun g r i s => g i s r
       invFun := fun Rq i s r => Rq r i s
       left_inv := fun _ => rfl
@@ -1109,14 +1109,14 @@ private lemma permTest_swap_same (T : PermTest) (P : CompilerParams)
     (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
     (hr : P.numRels = (opRelList T).length) (n_len : ℕ)
     {S_t : Type} [Fintype S_t] [Nonempty S_t] (pS : S_t → ℝ) (hpS : IsProbDist pS)
-    (C_a C_b : Word (Fin 4 → Fin P.q) n_len → S_t → Fin n_len → Fin P.lSig → Fin P.q)
-    (J : (Fin P.q → Word (Fin 4 → Fin P.q) n_len) → ℝ)
+    (C_a C_b : (Fin n_len → Fin 4 → Fin P.q) → S_t → Fin n_len → Fin P.lSig → Fin P.q)
+    (J : (Fin P.q → Fin n_len → Fin 4 → Fin P.q) → ℝ)
     (hJ : IsValidProbeRawJoint P n_len J) :
     let M_a : ForcedCenterModel T P n_len := ⟨S_t, pS, hpS, C_a⟩
     let M_b : ForcedCenterModel T P n_len := ⟨S_t, pS, hpS, C_b⟩
     probeEq44LHS T P n_len M_b J ≤ probeEq44LHS T P n_len M_a J +
       2 * (P.B : ℝ) * (P.q : ℝ) * ∑ i : Fin n_len,
-        ∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ s : S_t,
+        ∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ s : S_t,
           (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * pS s *
             (if (fun ℓ => C_a R s i ℓ) ≠ (fun ℓ => C_b R s i ℓ) then (1 : ℝ) else 0) := by
   classical
@@ -1180,7 +1180,7 @@ private lemma permTest_swap_same (T : PermTest) (P : CompilerParams)
           _ = 2 * (P.B : ℝ) := by rw [← Finset.sum_mul, hpn_b.2, one_mul]
       linarith
   have hsum_all : probeEq44LHS T P n_len M_b J ≤ probeEq44LHS T P n_len M_a J +
-      ∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+      ∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
         ∑ sq : Fin P.q → S_t, (∏ r : Fin P.q, pS (sq r)) *
           ∑ i : Fin n_len, 2 * (P.B : ℝ) * ∑ r : Fin P.q,
             (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
@@ -1196,13 +1196,13 @@ private lemma permTest_swap_same (T : PermTest) (P : CompilerParams)
         (Finset.prod_nonneg (fun r _ => hpS.1 _))
       rw [← Finset.sum_add_distrib]
       exact Finset.sum_le_sum (fun i _ => hdiff_pt Rq hJnz sq i)
-  have herr_eq : (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, J Rq *
+  have herr_eq : (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, J Rq *
       ∑ sq : Fin P.q → S_t, (∏ r : Fin P.q, pS (sq r)) *
         ∑ i : Fin n_len, 2 * (P.B : ℝ) * ∑ r : Fin P.q,
           (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
             then (1 : ℝ) else 0)) =
       2 * (P.B : ℝ) * (P.q : ℝ) * ∑ i : Fin n_len,
-        ∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ s : S_t,
+        ∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ s : S_t,
           (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * pS s *
           (if (fun ℓ => C_a R s i ℓ) ≠ (fun ℓ => C_b R s i ℓ) then (1 : ℝ) else 0) := by
     have hswap1 : (∑ Rq, J Rq * ∑ sq : Fin P.q → S_t, (∏ r', pS (sq r')) * ∑ i : Fin n_len,
@@ -1222,7 +1222,7 @@ private lemma permTest_swap_same (T : PermTest) (P : CompilerParams)
     have hrole : ∀ r i, (∑ Rq, J Rq * ∑ sq : Fin P.q → S_t, (∏ r', pS (sq r')) *
         (if (fun ℓ => C_a (Rq r) (sq r) i ℓ) ≠ (fun ℓ => C_b (Rq r) (sq r) i ℓ)
           then (1 : ℝ) else 0)) =
-        ∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ s : S_t,
+        ∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ s : S_t,
           (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * pS s *
           (if (fun ℓ => C_a R s i ℓ) ≠ (fun ℓ => C_b R s i ℓ) then (1 : ℝ) else 0) := by
       intro r i
@@ -1249,7 +1249,7 @@ private lemma permTest_swap_same (T : PermTest) (P : CompilerParams)
       have hpt_Rq : ∀ Rq, J Rq * ∑ s : S_t, pS s *
           (if (fun ℓ => C_a (Rq r) s i ℓ) ≠ (fun ℓ => C_b (Rq r) s i ℓ)
             then (1 : ℝ) else 0) =
-          ∑ R : Word (Fin 4 → Fin P.q) n_len, (if Rq r = R then J Rq else 0) *
+          ∑ R : Fin n_len → Fin 4 → Fin P.q, (if Rq r = R then J Rq else 0) *
             ∑ s : S_t, pS s * (if (fun ℓ => C_a R s i ℓ) ≠
               (fun ℓ => C_b R s i ℓ) then (1 : ℝ) else 0) := fun Rq => by
         rw [Finset.sum_eq_single (Rq r)]
@@ -1321,7 +1321,7 @@ private lemma permTest_read1 (P : CompilerParams)
 private lemma permTest_det_sig_eval (_T : PermTest) (P : CompilerParams) (hq : 0 < P.q)
     (n_len : ℕ) (p : Fin n_len → Fin P.lSig → Fin n_len × Fin 4)
     (σ : Fin n_len → Fin P.lSig → Equiv.Perm (Fin P.q)) (z : Fin n_len → Fin 4 → Bool)
-    (Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len) (hJnz : permTestJMask P z Rq ≠ 0)
+    (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q) (hJnz : permTestJMask P z Rq ≠ 0)
     (i : Fin n_len) (ℓ : Fin P.lSig) :
     let C_ℓ : Fin P.q → Fin P.q := fun r => σ i ℓ (Rq r (p i ℓ).1 (p i ℓ).2)
     let raw_ℓ : Fin P.q → Fin P.q := fun r => Rq r i (sigRawSlot P ℓ)
@@ -1455,7 +1455,7 @@ private lemma permTest_M2_signal0 (T : PermTest) (P : CompilerParams) (hq : 0 < 
     (σ_fn : Fin n_len → Fin P.lSig → Equiv.Perm (Fin P.q))
     (π_fn : Fin P.lSig → Equiv.Perm (Fin n_len))
     (hp_eq : ∀ i ℓ, p_fn i ℓ = (π_fn ℓ i, sigRawSlot P ℓ))
-    (z : Fin n_len → Fin 4 → Bool) (Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len)
+    (z : Fin n_len → Fin 4 → Bool) (Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q)
     (hJnz : permTestJMask P z Rq ≠ 0) :
     (∑ i : Fin n_len, ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
       ((∑ idx : DisjointErrIdx P.q, disjointErrSigDist P ℓ idx *
@@ -1512,7 +1512,7 @@ private lemma permTest_soundness_step3_Bm (T : PermTest) (P : CompilerParams)
   have hdet_sig_eval := permTest_det_sig_eval T P hq n_len
   have haff_inj := permTest_aff_inj P hq
   have hM2_signal0 := permTest_M2_signal0 T P hq n_len
-  let C2 : Word (Fin 4 → Fin P.q) n_len → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
+  let C2 : (Fin n_len → Fin 4 → Fin P.q) → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
     fun R _ i ℓ => σ1 i ℓ (R (π_op ℓ i) (sigRawSlot P ℓ))
   let B_m_moved := Finset.univ.filter (fun i : Fin n_len => π_op mIdx i ≠ i)
   have hBm_card : (B_m_moved.card : ℝ) ≤ 2 * (n_len : ℝ) * (m2 : ℝ) * (P.epsInv : ℝ) * e0 := by
@@ -1897,7 +1897,7 @@ private lemma permTest_soundness_step4 (T : PermTest) (P : CompilerParams)
   have hdet_sig_eval := permTest_det_sig_eval T P hq n_len
   have hM2_signal0 := permTest_M2_signal0 T P hq n_len
   have haff_unique := permTest_aff_unique P hq
-  let C4 : Word (Fin 4 → Fin P.q) n_len → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
+  let C4 : (Fin n_len → Fin 4 → Fin P.q) → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
     fun R _ i ℓ => σ4 i ℓ (R (π_op3 ℓ i) (sigRawSlot P ℓ))
   let M4 : ForcedCenterModel T P n_len := ⟨PUnit, ptPUnitDist, ptHpUnit, C4⟩
   -- Step 4 (§5.4): Bit-column tests `D_fail + Z(z0) + C(z0, z1, z2) ≤ n_len * ν`
@@ -3184,7 +3184,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
     have hzAll1_valid := permTestJMask_valid P zAll1
     have hM_lat := hM_probe (permTestJMask P zAll1) hzAll1_valid
     have hM_nonLat_sum : (∑ i : Fin n_len, ∑ ℓ : Fin P.lSig,
-        ∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, permTestJMask P zAll1 Rq *
+        ∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, permTestJMask P zAll1 Rq *
           ∑ sq : Fin P.q → M.Seed, (∏ r, M.pSeed (sq r)) *
             (if isLatinTuple P.q (fun r => M.C (Rq r) (sq r) i ℓ) = false
               then (1 : ℝ) else 0)) ≤ (n_len : ℝ) * e0 := by
@@ -3355,7 +3355,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
             rw [mul_neg] at h2
             exact h2
           linarith
-      have hsum_step : (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, permTestJMask P zAll1 Rq *
+      have hsum_step : (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, permTestJMask P zAll1 Rq *
           ∑ sq : Fin P.q → M.Seed, (∏ r, M.pSeed (sq r)) * ∑ i : Fin n_len,
             ∑ ℓ : Fin P.lSig, if isLatinTuple P.q (fun r => M.C (Rq r) (sq r) i ℓ) = false
               then (1 : ℝ) else 0) ≤ (n_len : ℝ) * e0 := by
@@ -3366,7 +3366,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
             (Finset.sum_le_sum (fun i _ => hpt Rq hJnz sq i))
             (Finset.prod_nonneg (fun r _ => M.hpSeed.1 _)))) (hzAll1_valid.1.1 Rq)
       have hswap_out : (∑ i : Fin n_len, ∑ ℓ : Fin P.lSig,
-          ∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, permTestJMask P zAll1 Rq *
+          ∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, permTestJMask P zAll1 Rq *
             ∑ sq : Fin P.q → M.Seed, (∏ r, M.pSeed (sq r)) *
               (if isLatinTuple P.q (fun r => M.C (Rq r) (sq r) i ℓ) = false
                 then (1 : ℝ) else 0)) =
@@ -3389,7 +3389,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
         simp_rw [h1]; rw [Finset.sum_comm]; refine Finset.sum_congr rfl (fun i _ => Finset.sum_comm)
       rw [hswap_out]; exact hsum_step
     -- Apply `coloring_lemma_5_1` to each `(i, ℓ)`
-    let eSlotRaw : Word (Fin 4 → Fin P.q) n_len ≃ (Fin (n_len * 4) → Fin P.q) :=
+    let eSlotRaw : (Fin n_len → Fin 4 → Fin P.q) ≃ (Fin (n_len * 4) → Fin P.q) :=
       rawSlotFlatEquiv P.q n_len
     let r0_q : Fin P.q := ⟨0, hq⟩
     let r1_q : Fin P.q := ⟨1, by omega⟩
@@ -3432,13 +3432,13 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
       · simp [hba]
       · simp only [hba, ↓reduceIte, hqm1]; ring
     have hJlat_pair : ∀ x x' : Fin (n_len * 4) → Fin P.q,
-        (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, permTestJMask P zAll1 Rq *
+        (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, permTestJMask P zAll1 Rq *
           (if eSlotRaw (Rq r0_q) = x ∧ eSlotRaw (Rq r1_q) = x' then (1 : ℝ) else 0)) =
         (P.q : ℝ) ^ (-((n_len * 4 : ℕ) : ℤ)) *
           ∏ k : Fin (n_len * 4), if x' k = x k then (0 : ℝ) else 1 / ((P.q : ℝ) - 1) := by
       intro x x'
       let eSlot : (Fin n_len → Fin 4 → (Fin P.q → Fin P.q)) ≃
-          (Fin P.q → Word (Fin 4 → Fin P.q) n_len) :=
+          (Fin P.q → Fin n_len → Fin 4 → Fin P.q) :=
         { toFun := fun g r i s => g i s r
           invFun := fun Rq i s r => Rq r i s
           left_inv := fun _ => rfl
@@ -3536,7 +3536,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
             (P.q : ℝ) ^ (-((n_len * 4 : ℕ) : ℤ)) * M.pSeed s *
               (if M.C (eSlotRaw.symm x) s i ℓ ≠ σ (x k) then (1 : ℝ) else 0) ≤
           (100000 * (P.q : ℝ) ^ 2) *
-            (∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, permTestJMask P zAll1 Rq *
+            (∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, permTestJMask P zAll1 Rq *
               ∑ sq : Fin P.q → M.Seed, (∏ r, M.pSeed (sq r)) *
                 (if isLatinTuple P.q (fun r => M.C (Rq r) (sq r) i ℓ) = false
                   then (1 : ℝ) else 0)) := by
@@ -3549,7 +3549,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
             (∏ j : Fin (n_len * 4), if x' j = x j then (0 : ℝ) else 1 / ((P.q : ℝ) - 1)) *
             M.pSeed s1 * M.pSeed s2 *
             (if M.C (eSlotRaw.symm x) s1 i ℓ = M.C (eSlotRaw.symm x') s2 i ℓ then (1 : ℝ) else 0)) =
-          ∑ Rq : Fin P.q → Word (Fin 4 → Fin P.q) n_len, permTestJMask P zAll1 Rq *
+          ∑ Rq : Fin P.q → Fin n_len → Fin 4 → Fin P.q, permTestJMask P zAll1 Rq *
             ∑ sq : Fin P.q → M.Seed, (∏ r, M.pSeed (sq r)) *
               (if M.C (Rq r0_q) (sq r0_q) i ℓ = M.C (Rq r1_q) (sq r1_q) i ℓ
                 then (1 : ℝ) else 0) := by
@@ -3597,7 +3597,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
             split_ifs <;> simp [M.hpSeed.2]
           simp_rw [hfac]
           rw [← Finset.mul_prod_erase Finset.univ _ (Finset.mem_univ r0_q)]
-          simp only [↓reduceIte]
+          simp only [eq_self_iff_true, ↓reduceIte]
           have hm1 : r1_q ∈ Finset.univ.erase r0_q := Finset.mem_erase.mpr
             ⟨hne01_q.symm, Finset.mem_univ _⟩
           rw [← Finset.mul_prod_erase (Finset.univ.erase r0_q) _ hm1]
@@ -3647,7 +3647,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
     let p1 : Fin n_len → Fin P.lSig → Fin n_len × Fin 4 := fun i ℓ =>
       (⟨(k1 i ℓ).1 / 4, Nat.div_lt_of_lt_mul (by rw [mul_comm]; exact (k1 i ℓ).2)⟩,
        ⟨(k1 i ℓ).1 % 4, Nat.mod_lt _ (by omega)⟩)
-    let C1 : Word (Fin 4 → Fin P.q) n_len → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
+    let C1 : (Fin n_len → Fin 4 → Fin P.q) → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
       fun R _ i ℓ => σ1 i ℓ (R (p1 i ℓ).1 (p1 i ℓ).2)
     -- uses top-level `ptPUnitDist` and `ptHpUnit`
     let M1 : ForcedCenterModel T P n_len := ⟨PUnit, ptPUnitDist, ptHpUnit, C1⟩
@@ -3660,7 +3660,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
     have hM1_probe : ∀ J, IsValidProbeRawJoint P n_len J →
         probeEq44LHS T P n_len M1 J ≤ (n_len : ℝ) * (m1 : ℝ) * e0 := by
       intro J hJ
-      let C1_M : Word (Fin 4 → Fin P.q) n_len → M.Seed → Fin n_len → Fin P.lSig → Fin P.q :=
+      let C1_M : (Fin n_len → Fin 4 → Fin P.q) → M.Seed → Fin n_len → Fin P.lSig → Fin P.q :=
         fun R _ i ℓ => C1 R PUnit.unit i ℓ
       let M1_M : ForcedCenterModel T P n_len := ⟨M.Seed, M.pSeed, M.hpSeed, C1_M⟩
       have heq_M1 : probeEq44LHS T P n_len M1 J = probeEq44LHS T P n_len M1_M J := by
@@ -3684,7 +3684,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
         rfl
       rw [heq_M1]
       have hsw := hswap_same M.pSeed M.hpSeed M.C C1_M J hJ
-      have herr_sum : (∑ i : Fin n_len, ∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ s : M.Seed,
+      have herr_sum : (∑ i : Fin n_len, ∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ s : M.Seed,
           (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * M.pSeed s *
             (if (fun ℓ => M.C R s i ℓ) ≠ (fun ℓ => C1_M R s i ℓ) then (1 : ℝ) else 0)) ≤
           (100000 * (P.q : ℝ) ^ 2) * ((n_len : ℝ) * e0) := by
@@ -3701,20 +3701,20 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
             simp only [hℓ0, ↓reduceIte] at hle_single
             exact hle_single
           · exact Finset.sum_nonneg (fun _ _ => by split_ifs <;> norm_num)
-        have hle_sum : (∑ i : Fin n_len, ∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ s : M.Seed,
+        have hle_sum : (∑ i : Fin n_len, ∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ s : M.Seed,
             (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * M.pSeed s *
               (if (fun ℓ => M.C R s i ℓ) ≠ (fun ℓ => C1_M R s i ℓ) then (1 : ℝ) else 0)) ≤
             ∑ i : Fin n_len, ∑ ℓ : Fin P.lSig, ∑ x : Fin (n_len * 4) → Fin P.q, ∑ s : M.Seed,
               (P.q : ℝ) ^ (-((n_len * 4 : ℕ) : ℤ)) * M.pSeed s *
                 (if M.C (eSlotRaw.symm x) s i ℓ ≠ σ1 i ℓ (x (k1 i ℓ)) then (1 : ℝ) else 0) := by
-          have hpt_i : ∀ i : Fin n_len, (∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ s : M.Seed,
+          have hpt_i : ∀ i : Fin n_len, (∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ s : M.Seed,
               (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * M.pSeed s *
                 (if (fun ℓ => M.C R s i ℓ) ≠ (fun ℓ => C1_M R s i ℓ) then (1 : ℝ) else 0)) ≤
               ∑ ℓ : Fin P.lSig, ∑ x : Fin (n_len * 4) → Fin P.q, ∑ s : M.Seed,
                 (P.q : ℝ) ^ (-((n_len * 4 : ℕ) : ℤ)) * M.pSeed s *
                   (if M.C (eSlotRaw.symm x) s i ℓ ≠ σ1 i ℓ (x (k1 i ℓ)) then (1 : ℝ) else 0) := by
             intro i
-            have hle' : (∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ s : M.Seed,
+            have hle' : (∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ s : M.Seed,
                 (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * M.pSeed s *
                   (if (fun ℓ => M.C R s i ℓ) ≠ (fun ℓ => C1_M R s i ℓ) then (1 : ℝ) else 0)) ≤
                 ∑ R, ∑ s, (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * M.pSeed s *
@@ -3723,7 +3723,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
                 mul_le_mul_of_nonneg_left (h1 i R s) (mul_nonneg (by positivity) (M.hpSeed.1 s))))
             refine le_trans hle' (le_of_eq ?_)
             simp_rw [Finset.mul_sum]; rw [Finset.sum_comm]
-            have hswap_Rs : ∀ R : Word (Fin 4 → Fin P.q) n_len,
+            have hswap_Rs : ∀ R : Fin n_len → Fin 4 → Fin P.q,
                 (∑ s : M.Seed, ∑ ℓ : Fin P.lSig, (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) *
                   M.pSeed s * (if M.C R s i ℓ ≠ C1_M R s i ℓ then (1 : ℝ) else 0)) =
                 ∑ ℓ : Fin P.lSig, ∑ s : M.Seed, (P.q : ℝ) ^ (-((n_len * 4 : ℕ) : ℤ)) *
@@ -4141,19 +4141,19 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
       have hmulq := mul_le_mul_of_nonneg_right hq32R hnn
       linarith
     obtain ⟨π_op, hπ_diff⟩ := permTest_repair_slots P hn_pos p1
-    let C2 : Word (Fin 4 → Fin P.q) n_len → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
+    let C2 : (Fin n_len → Fin 4 → Fin P.q) → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
       fun R _ i ℓ => σ1 i ℓ (R (π_op ℓ i) (sigRawSlot P ℓ))
     let M2 : ForcedCenterModel T P n_len := ⟨PUnit, ptPUnitDist, ptHpUnit, C2⟩
     have hM2_probe : ∀ J, IsValidProbeRawJoint P n_len J →
         probeEq44LHS T P n_len M2 J ≤ (n_len : ℝ) * (m2 : ℝ) * e0 := by
       intro J hJ
       have hsw := hswap_same ptPUnitDist ptHpUnit C1 C2 J hJ
-      have herr : (∑ i : Fin n_len, ∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ _s : PUnit,
+      have herr : (∑ i : Fin n_len, ∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ _s : PUnit,
           (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * ptPUnitDist PUnit.unit *
             (if (fun ℓ => C1 R PUnit.unit i ℓ) ≠ (fun ℓ => C2 R PUnit.unit i ℓ)
               then (1 : ℝ) else 0)) ≤
           ((P.lSig * P.Gprod * P_plus : ℕ) : ℝ) := by
-        have hpt_i : ∀ i : Fin n_len, (∑ R : Word (Fin 4 → Fin P.q) n_len,
+        have hpt_i : ∀ i : Fin n_len, (∑ R : Fin n_len → Fin 4 → Fin P.q,
             (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) *
               (if (fun ℓ => C1 R PUnit.unit i ℓ) ≠ (fun ℓ => C2 R PUnit.unit i ℓ)
                 then (1 : ℝ) else 0)) ≤
@@ -4175,12 +4175,12 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
               exact_mod_cast hpos
             · exact Nat.cast_nonneg _
           calc
-            _ ≤ ∑ _R : Word (Fin 4 → Fin P.q) n_len, (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) *
+            _ ≤ ∑ _R : Fin n_len → Fin 4 → Fin P.q, (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) *
                   ((Finset.univ.filter (fun ℓ : Fin P.lSig =>
                     p1 i ℓ ≠ (π_op ℓ i, sigRawSlot P ℓ))).card : ℝ) :=
                 Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left (h1 R) (by positivity))
             _ = _ := by
-                simp only [Finset.sum_const, Finset.card_univ, Word, Fintype.card_fun,
+                simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun,
                   Fintype.card_fin, nsmul_eq_mul]
                 rw [← mul_assoc]
                 have h1 : (((P.q ^ 4) ^ n_len : ℕ) : ℝ) * (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) =
@@ -4188,7 +4188,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
                   rw [← pow_mul, mul_comm 4 n_len, mul_one_div, div_self (by positivity)]
                 linarith
         calc
-          _ = ∑ i : Fin n_len, ∑ R : Word (Fin 4 → Fin P.q) n_len,
+          _ = ∑ i : Fin n_len, ∑ R : Fin n_len → Fin 4 → Fin P.q,
                 (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) *
                   (if (fun ℓ => C1 R PUnit.unit i ℓ) ≠ (fun ℓ => C2 R PUnit.unit i ℓ)
                     then (1 : ℝ) else 0) := by
@@ -4244,28 +4244,28 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
     -- Reset `π_op mIdx` to identity (`M3`, bound `m3`)
     let π_op3 : Fin P.lSig → Equiv.Perm (Fin n_len) := fun ℓ =>
       if ℓ = mIdx then 1 else π_op ℓ
-    let C3 : Word (Fin 4 → Fin P.q) n_len → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
+    let C3 : (Fin n_len → Fin 4 → Fin P.q) → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
       fun R _ i ℓ => σ1 i ℓ (R (π_op3 ℓ i) (sigRawSlot P ℓ))
     let M3 : ForcedCenterModel T P n_len := ⟨PUnit, ptPUnitDist, ptHpUnit, C3⟩
     have hM3_probe : ∀ J, IsValidProbeRawJoint P n_len J →
         probeEq44LHS T P n_len M3 J ≤ (n_len : ℝ) * (m3 : ℝ) * e0 := by
       intro J hJ
       have hsw := hswap_same ptPUnitDist ptHpUnit C2 C3 J hJ
-      have herr : (∑ i : Fin n_len, ∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ _s : PUnit,
+      have herr : (∑ i : Fin n_len, ∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ _s : PUnit,
           (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * ptPUnitDist PUnit.unit *
             (if (fun ℓ => C2 R PUnit.unit i ℓ) ≠ (fun ℓ => C3 R PUnit.unit i ℓ)
               then (1 : ℝ) else 0)) ≤ (B_m_moved.card : ℝ) := by
-        have hpt_i : ∀ i : Fin n_len, (∑ R : Word (Fin 4 → Fin P.q) n_len,
+        have hpt_i : ∀ i : Fin n_len, (∑ R : Fin n_len → Fin 4 → Fin P.q,
             (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) *
               (if (fun ℓ => C2 R PUnit.unit i ℓ) ≠ (fun ℓ => C3 R PUnit.unit i ℓ)
                 then (1 : ℝ) else 0)) ≤ if i ∈ B_m_moved then (1 : ℝ) else 0 := fun i => by
           by_cases hi : i ∈ B_m_moved
           · simp only [hi, ↓reduceIte]
-            calc _ ≤ ∑ _R : Word (Fin 4 → Fin P.q) n_len, (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * 1 :=
+            calc _ ≤ ∑ _R : Fin n_len → Fin 4 → Fin P.q, (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * 1 :=
                   Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left
                     (by split_ifs <;> norm_num) (by positivity))
               _ = 1 := by
-                  simp only [Finset.sum_const, Finset.card_univ, Word, Fintype.card_fun,
+                  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun,
                     Fintype.card_fin, nsmul_eq_mul, mul_one]
                   rw [← pow_mul, mul_comm 4 n_len, mul_one_div, div_self (by positivity)]
           · have hpi : π_op mIdx i = i := by
@@ -4277,7 +4277,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
               · simp [hℓ]
             simp [hi, h0]
         calc
-          _ = ∑ i : Fin n_len, ∑ R : Word (Fin 4 → Fin P.q) n_len,
+          _ = ∑ i : Fin n_len, ∑ R : Fin n_len → Fin 4 → Fin P.q,
                 (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) *
                   (if (fun ℓ => C2 R PUnit.unit i ℓ) ≠ (fun ℓ => C3 R PUnit.unit i ℓ)
                     then (1 : ℝ) else 0) :=
@@ -4591,29 +4591,29 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
           ((Fintype.bijective_iff_injective_and_card _).mpr ⟨haff_inj (j_i i) (γ_i i), rfl⟩)
       else σ1 i ℓ
     have hσ4_mIdx : ∀ i t, (σ4 i mIdx t).1 = affineMarker P.q (j_i i) (γ_i i) t.1 := by
-      intro i t; dsimp [σ4]; simp only [↓reduceIte]; rfl
-    let C4 : Word (Fin 4 → Fin P.q) n_len → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
+      intro i t; dsimp [σ4]; simp only [eq_self_iff_true, ↓reduceIte]; rfl
+    let C4 : (Fin n_len → Fin 4 → Fin P.q) → PUnit → Fin n_len → Fin P.lSig → Fin P.q :=
       fun R _ i ℓ => σ4 i ℓ (R (π_op3 ℓ i) (sigRawSlot P ℓ))
     let M4 : ForcedCenterModel T P n_len := ⟨PUnit, ptPUnitDist, ptHpUnit, C4⟩
     have hM4_probe : ∀ J, IsValidProbeRawJoint P n_len J →
         probeEq44LHS T P n_len M4 J ≤ (n_len : ℝ) * (m4 : ℝ) * e0 := by
       intro J hJ
       have hsw := hswap_same ptPUnitDist ptHpUnit C3 C4 J hJ
-      have herr : (∑ i : Fin n_len, ∑ R : Word (Fin 4 → Fin P.q) n_len, ∑ _s : PUnit,
+      have herr : (∑ i : Fin n_len, ∑ R : Fin n_len → Fin 4 → Fin P.q, ∑ _s : PUnit,
           (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * ptPUnitDist PUnit.unit *
             (if (fun ℓ => C3 R PUnit.unit i ℓ) ≠ (fun ℓ => C4 R PUnit.unit i ℓ)
               then (1 : ℝ) else 0)) ≤ (Bad_m_inv.card : ℝ) := by
-        have hpt_i : ∀ i : Fin n_len, (∑ R : Word (Fin 4 → Fin P.q) n_len,
+        have hpt_i : ∀ i : Fin n_len, (∑ R : Fin n_len → Fin 4 → Fin P.q,
             (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) *
               (if (fun ℓ => C3 R PUnit.unit i ℓ) ≠ (fun ℓ => C4 R PUnit.unit i ℓ)
                 then (1 : ℝ) else 0)) ≤ if i ∈ Bad_m_inv then (1 : ℝ) else 0 := fun i => by
           by_cases hi : i ∈ Bad_m_inv
           · simp only [hi, ↓reduceIte]
-            calc _ ≤ ∑ _R : Word (Fin 4 → Fin P.q) n_len, (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * 1 :=
+            calc _ ≤ ∑ _R : Fin n_len → Fin 4 → Fin P.q, (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) * 1 :=
                   Finset.sum_le_sum (fun R _ => mul_le_mul_of_nonneg_left
                     (by split_ifs <;> norm_num) (by positivity))
               _ = 1 := by
-                  simp only [Finset.sum_const, Finset.card_univ, Word, Fintype.card_fun,
+                  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fun,
                     Fintype.card_fin, nsmul_eq_mul, mul_one]
                   rw [← pow_mul, mul_comm 4 n_len, mul_one_div, div_self (by positivity)]
           · have hex : ∃ j < 9 ^ P.mWords, ∃ γ < P.q,
@@ -4630,7 +4630,7 @@ private lemma permTest_soundness_aux (T : PermTest) {D r0 rt : ℚ}
               · dsimp [σ4]; simp [hℓ]
             simp [hi, h0]
         calc
-          _ = ∑ i : Fin n_len, ∑ R : Word (Fin 4 → Fin P.q) n_len,
+          _ = ∑ i : Fin n_len, ∑ R : Fin n_len → Fin 4 → Fin P.q,
                 (1 / ((P.q ^ (n_len * 4) : ℕ) : ℝ)) *
                   (if (fun ℓ => C3 R PUnit.unit i ℓ) ≠ (fun ℓ => C4 R PUnit.unit i ℓ)
                     then (1 : ℝ) else 0) :=
