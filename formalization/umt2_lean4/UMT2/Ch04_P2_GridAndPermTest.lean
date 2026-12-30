@@ -7908,7 +7908,7 @@ private lemma tableEntryRep_probePsi_eq (T : PermTest) (P : CompilerParams) (c :
   rw [hnear_eq]
   cases hna : (List.finRange P.lSig).all (fun ℓ => isNearPrototypeQ P.q
       (fun r => mainSig P (natToTuple hM0_pos P.q pIdx r).1 ℓ))
-  · simp only [Bool.not_false, ↓reduceIte, ratRepToRat, Nat.one_ne_zero, div_one]
+  · simp only [Bool.not_false, ↓reduceIte, ratRepToRat, Nat.one_ne_zero, Nat.cast_one, div_one]
   · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
     have hzRQ : ∀ i : Fin 3, ratRepToRat (F_empRepFn P.q
         (fun r => mainRawNat c (digitAt P.M0 pIdx r) i.1)) =
@@ -7985,16 +7985,26 @@ private lemma tableEntryRep_probePsi_eq (T : PermTest) (P : CompilerParams) (c :
             ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩) = 1) ↔ False := iff_false_intro hne
         simp only [Bool.false_eq_true, hne_f, ↓reduceIte]
         have h9pos : 0 < 9 ^ P.mWords := pow_pos (by norm_num) _
+        have hinit : ∀ j : Fin (9 ^ P.mWords), ratRepToRat (psiPolyRep c j.1
+            (fun i => F_empRepFn P.q (fun r => mainRawNat c (digitAt P.M0 pIdx r) i))
+            (fun ℓ => F_empRepFn P.q (fun r => mainSigNat c (digitAt P.M0 pIdx r) ℓ))) ≤
+            ratRepToRat (false, P.K, 1) := by
+          intro j
+          rw [hpsi_j j.1]
+          have hbound := abs_psiPolyQ_le_K T P hmW_T hnO_T hr_T j.1
+            (fun i => F_empQ_bounds P.q (fun r => mainRaw P (natToTuple hM0_pos P.q pIdx r).1
+              ⟨i.1, by omega⟩))
+            (fun ℓ => F_empQ_bounds P.q (fun r => mainSig P (natToTuple hM0_pos P.q pIdx r).1
+              ⟨ℓ.1, by rw [hlP]; exact ℓ.2⟩))
+          have hK_rat : ratRepToRat (false, P.K, 1) = (P.K : ℚ) := by
+            simp only [ratRepToRat, Nat.one_ne_zero, ↓reduceIte, Bool.false_eq_true,
+              Nat.cast_one, div_one]
+          rw [hK_rat]
+          exact (abs_le.mp hbound).2
         have hmin := ratRepToRat_ratMinRange_pos h9pos (fun j => psiPolyRep c j
             (fun i => F_empRepFn P.q (fun r => mainRawNat c (digitAt P.M0 pIdx r) i))
             (fun ℓ => F_empRepFn P.q (fun r => mainSigNat c (digitAt P.M0 pIdx r) ℓ)))
-          (false, P.K, 1) (fun j => by
-            rw [hpsi_j j.1]
-            have hbound := abs_psiPolyQ_le_K T P hmW_T hnO_T hr_T j.1
-              (fun i => F_empQ_bounds P.q _) (fun ℓ => F_empQ_bounds P.q _)
-            simp only [ratRepToRat, Nat.one_ne_zero, ↓reduceIte, Bool.false_eq_true,
-              Nat.cast_one, div_one]
-            exact (abs_le.mp hbound).2)
+          (false, P.K, 1) hinit
         exact hmin.trans (congrArg (Finset.univ.inf' _) (funext fun j => hpsi_j j.1))
       · have heq : F_empQ P.q (fun r => mainSig P (natToTuple hM0_pos P.q pIdx r).1
             ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩) = 1 := of_decide_eq_true hmark
@@ -8019,6 +8029,8 @@ private lemma tableEntryRep_mainCost_eq (T : PermTest) (P : CompilerParams) (c :
     ratRepToRat (mainQuestionCostRep c mainIdx qIdx actMain) =
       mainQuestionCostQ T P mainIdx qIdx actMain := by
   have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
+  have h0_rat : ratRepToRat (false, 0, 1) = 0 := by simp [ratRepToRat]
+  have h2_rat : ratRepToRat (false, 2, 1) = 2 := by simp [ratRepToRat]
   unfold mainQuestionCostRep mainQuestionCostQ
   dsimp only
   rw [hM0Eq, hqEq]
@@ -8050,7 +8062,8 @@ private lemma tableEntryRep_mainCost_eq (T : PermTest) (P : CompilerParams) (c :
         rw [ratRepToRat_mul]
         unfold pairHeightRep pairHeightQ
         rw [ratRepToRat_add, ratRepToRat_mul, hBEq, hlS, hqEq]
-        simp only [ratRepToRat, Nat.one_ne_zero, ↓reduceIte, Bool.false_eq_true, div_one]
+        simp only [ratRepToRat, Nat.one_ne_zero, ↓reduceIte, Bool.false_eq_true,
+          Nat.cast_one, div_one, h2_rat]
         congr 2
         rw [ratRepToRat_ratSumRange]
         refine Finset.sum_congr rfl (fun ℓ _ => ?_)
@@ -8060,7 +8073,7 @@ private lemma tableEntryRep_mainCost_eq (T : PermTest) (P : CompilerParams) (c :
         · have hne : (mainSig P (qIdx / P.M0) ℓ).1 ≠ (mainSig P (qIdx % P.M0) ℓ).1 :=
             fun e => hs (Fin.ext e)
           simp [hs, hne, ratRepToRat, CompilerParams.aSig, CompilerParams.wSig]
-      · simp only [hact, ↓reduceIte, ratRepToRat]
+      · simp only [hact, ↓reduceIte, h0_rat]
     · have hc2 : ¬(qIdx / P.M0 ≠ qIdx % P.M0 ∧ ∀ r : Fin 4,
           mainRaw P (qIdx / P.M0) r = mainRaw P (qIdx % P.M0) r) := fun h => hc1 (hc_eq.mpr h)
       have h1_f : (qIdx / P.M0 ≠ qIdx % P.M0 ∧ allRange 4 (fun r =>
@@ -8069,12 +8082,12 @@ private lemma tableEntryRep_mainCost_eq (T : PermTest) (P : CompilerParams) (c :
       have h2_f : (qIdx / P.M0 ≠ qIdx % P.M0 ∧ ∀ r : Fin 4,
           mainRaw P (qIdx / P.M0) r = mainRaw P (qIdx % P.M0) r) ↔ False :=
         iff_false_intro hc2
-      simp only [h1_f, h2_f, ↓reduceIte, ratRepToRat]
+      simp only [h1_f, h2_f, ↓reduceIte, h0_rat]
   · simp only [hpair, ↓reduceIte]
     rw [hvalid_eq]
     cases hv : isValidProbe P (natToTuple hM0_pos P.q (qIdx - P.M0 * P.M0))
-    · simp only [hv, Bool.false_eq_true, ↓reduceIte, ratRepToRat]
-    · simp only [hv, ↓reduceIte]
+    · simp only [Bool.false_eq_true, ↓reduceIte, h0_rat]
+    · simp only [↓reduceIte]
       by_cases ha : actMain < P.q
       · simp only [ha, ↓reduceDIte, ↓reduceIte]
         by_cases hd : digitAt P.M0 (qIdx - P.M0 * P.M0) actMain = mainIdx
@@ -8089,7 +8102,7 @@ private lemma tableEntryRep_mainCost_eq (T : PermTest) (P : CompilerParams) (c :
             hprobePsi_eq, hBEq, hlS]
           rw [show ratRepToRat (false, P.B, 1) = (P.B : ℚ) from by simp [ratRepToRat]]
           congr 2; congr 1
-          rw [ratRepToRat_ratSumRange, hqEq]
+          rw [ratRepToRat_ratSumRange, hqEq, hM0Eq]
           refine Finset.sum_congr rfl (fun ℓ _ => ?_)
           rw [ratRepToRat_mul, ratRepToRat_sub]
           have ha_rat : ratRepToRat (false, 64 * P.q * 2 ^ ℓ.1, 1) = (P.aSig ℓ.1 : ℚ) := by
@@ -8105,11 +8118,11 @@ private lemma tableEntryRep_mainCost_eq (T : PermTest) (P : CompilerParams) (c :
               (sigRawSlot P ℓ))
             (fun r => mainRawNat c (digitAt P.M0 (qIdx - P.M0 * P.M0) r)
               (if ℓ.1 < P.lSig - 1 then ℓ.1 % 3 else 3))
-            (fun r => by dsimp only [natToTuple]; rw [hmainRaw_eq, hrslot_eq])
+            (fun r => by dsimp only [natToTuple]; rw [hrslot_eq, hmainRaw_eq])
           rw [ha_rat, hv1, hv2]
         · have hd' : (natToTuple hM0_pos P.q (qIdx - P.M0 * P.M0) ⟨actMain, ha⟩).1 ≠ mainIdx := hd
-          simp only [hd, hd', ↓reduceIte, ratRepToRat]
-      · simp only [ha, ↓reduceDIte, ↓reduceIte, ratRepToRat]
+          simp only [hd, hd', ↓reduceIte, h0_rat]
+      · simp only [ha, ↓reduceDIte, ↓reduceIte, h0_rat]
 
 private lemma ratRepCanonical_ratRepDiv (a b : RatRep) :
     ratRepCanonical (ratRepDiv a b) = true := by
@@ -8193,6 +8206,7 @@ private lemma tableEntryRep_valid_eq (P : CompilerParams) (c : CtxData)
         unfold isPureTuple at hp
         rw [allRange_iff_forall]
         intro r
+        dsimp only
         rw [decide_eq_true_eq, hmainRaw_eq, hmainRaw_eq]
         exact congrArg Fin.val (of_decide_eq_true hp r)
       · right
@@ -8203,6 +8217,7 @@ private lemma tableEntryRep_valid_eq (P : CompilerParams) (c : CtxData)
         rw [anyRange_iff_exists]
         obtain ⟨r, hr⟩ := of_decide_eq_true hl xv
         refine ⟨r, ?_⟩
+        dsimp only
         rw [decide_eq_true_eq, hmainRaw_eq]
         exact congrArg Fin.val hr
 
@@ -8265,7 +8280,7 @@ private lemma tableEntryRep_eq_of_params (T : PermTest) (P : CompilerParams) (c 
   intro x q a
   have hcan := ratRepCanonical_tableEntryRep c x.1 q.1 a.1
   rw [← encodeRat_ratRepToRat_of_canonical hcan]
-  congr 1
+  refine congrArg encodeRat ?_
   have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
   have hM0_pos : 0 < P.M0 := by
     unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
@@ -8356,11 +8371,13 @@ lemma tableEntryRep_eq_permTestToLossTable (T : PermTest) (D r0 rt : ℚ) :
     rw [this, hP0Eq]
     unfold CompilerParams.P0 ratRepToRat
     simp
+    rfl
   have hden_val : ratRepToRat (ctx_denom c) = P.denom := by
     have : ctx_denom c = ratRepDiv (ratRepSub (ctx_P0 c)
         (effRtRep (ratToRatRep r0) (ratToRatRep rt))) (effDRep (ratToRatRep D)) := rfl
     rw [this, ratRepToRat_div, ratRepToRat_sub, hP0_val, ratRepToRat_effRtRep,
-      ratRepToRat_effDRep, ratRepToRat_ratToRatRep, ratRepToRat_ratToRatRep]
+      ratRepToRat_effDRep]
+    simp only [ratRepToRat_ratToRatRep]
     rfl
   refine ⟨hdims, fun x q a => ?_⟩
   have hL_c : L.c x q a =
@@ -8401,31 +8418,38 @@ lemma compilePermTestTableCode_eq (T : PermTest) (D r0 rt : ℚ) :
   simp only [List.getElem_map, List.getElem_range, List.getElem_finRange]
   exact hentry x q ⟨i, hiA⟩
 
-private lemma computable_decodeRatRep_getD :
-    Computable (fun n : ℕ => (decodeRatRep n).getD (false, 0, 1)) :=
-  (Primrec.option_getD.comp primrec_decodeRatRep
-    (Primrec.const (false, 0, 1) : Primrec (fun _ : ℕ => (false, 0, 1)))).to_comp
+def compilePermTestTableCodeNat (dRep r0Rep : RatRep) (z : ℕ) : ℕ :=
+  compilePermTestTableCode dRep r0Rep (Nat.unpair z).1
+    ((decodeRatRep (Nat.unpair z).2).getD (false, 0, 1))
 
-private lemma computable_ratToRatRep_of {f : ℕ → ℚ}
-    (hf : Computable (fun e => encodeRat (f e))) :
-    Computable (fun e => ratToRatRep (f e)) := by
-  have hdec : Computable (fun e => (decodeRatRep (encodeRat (f e))).getD (false, 0, 1)) :=
-    computable_decodeRatRep_getD.comp hf
-  exact hdec.of_eq (fun e => by rw [decodeRatRep_encodeRat]; rfl)
+private lemma primrec_compilePermTestTableCodeNat (dRep r0Rep : RatRep) :
+    Primrec (compilePermTestTableCodeNat dRep r0Rep) := by
+  unfold compilePermTestTableCodeNat
+  have h1 : Primrec (fun z : ℕ => (Nat.unpair z).1) := Primrec.fst.comp Primrec.unpair
+  have h2 : Primrec (fun z : ℕ => (decodeRatRep (Nat.unpair z).2).getD (false, 0, 1)) :=
+    (Primrec.option_getD.comp primrec_decodeRatRep
+      (Primrec.const (false, 0, 1) : Primrec (fun _ : ℕ => (false, 0, 1)))).comp
+      (Primrec.snd.comp Primrec.unpair)
+  exact (primrec_compilePermTestTableCode dRep r0Rep).comp (h1.pair h2)
 
-private lemma computable_compilePermTestTableCode_of (dRep r0Rep : RatRep)
-    {fc : ℕ → ℕ} {fr : ℕ → RatRep} (hc : Computable fc) (hr : Computable fr) :
-    Computable (fun e => compilePermTestTableCode dRep r0Rep (fc e) (fr e)) :=
-  (primrec_compilePermTestTableCode dRep r0Rep).to_comp.comp (hc.pair hr)
+private lemma computable_compilePermTestTableCodeNat (dRep r0Rep : RatRep) :
+    Computable (compilePermTestTableCodeNat dRep r0Rep) :=
+  (primrec_compilePermTestTableCodeNat dRep r0Rep).to_comp
 
 theorem permTestToLossTable_computable (D r0 : ℚ) (rt : ℕ → ℚ)
     (hrt : Computable (fun e => encodeRat (rt e)))
     (compile : ℕ → PermTest)
     (hcomp : mathlibComputableModel.ComputableEncodePermTest compile) :
-    Computable (fun e => encodeLossTable (permTestToLossTable (compile e) D r0 (rt e))) :=
-  (computable_compilePermTestTableCode_of (ratToRatRep D) (ratToRatRep r0) hcomp
-    (computable_ratToRatRep_of hrt)).of_eq
-    (fun e => compilePermTestTableCode_eq (compile e) D r0 (rt e))
+    Computable (fun e => encodeLossTable (permTestToLossTable (compile e) D r0 (rt e))) := by
+  have hnatPair : Computable₂ Nat.pair := Primrec₂.natPair.to_comp
+  have hpair : Computable (fun e => Nat.pair (encodePermTest (compile e)) (encodeRat (rt e))) :=
+    hnatPair.comp hcomp hrt
+  have hmain := (computable_compilePermTestTableCodeNat (ratToRatRep D) (ratToRatRep r0)).comp
+    hpair
+  refine hmain.of_eq (fun e => ?_)
+  unfold compilePermTestTableCodeNat
+  rw [Nat.unpair_pair, decodeRatRep_encodeRat]
+  exact compilePermTestTableCode_eq (compile e) D r0 (rt e)
 
 theorem permTestToLossTable_computable_const (D r0 rt : ℚ)
     (compile : ℕ → PermTest)
