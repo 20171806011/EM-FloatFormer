@@ -23974,9 +23974,10 @@ private lemma pc4_minimax_regime3_aux {r l : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) 
           (min_le_left (r / 2) ((3 * r - 1) / 2))
         dsimp [x']; linarith only [hmin, hr_pos]
       have hx'_not_left : ¬(x' ≤ 1 - 2 * r) := by
-        have hmin := le_trans (min_le_left (min (r / 2) ((3 * r - 1) / 2)) ((1 + r) * (l - l3) / (2 * l)))
-          (min_le_right (r / 2) ((3 * r - 1) / 2))
-        dsimp [x']; linarith only [hmin]
+        have hd_le : d_step ≤ (3 * r - 1) / 2 :=
+          le_trans (min_le_left (min (r / 2) ((3 * r - 1) / 2)) ((1 + r) * (l - l3) / (2 * l)))
+            (min_le_right (r / 2) ((3 * r - 1) / 2))
+        dsimp [x']; linarith only [hd_le, hr_gt13]
       have hUx' : pc4U r x' = (1 - r) * x' / (1 + x') := by unfold pc4U; rw [umt_ite_neg hx'_not_left]
       have hge := h_diff_ge x' r ⟨hx'_gt0.le, by linarith only [hx'_lt_r, hr1]⟩ ⟨hr0, hr1.le⟩
       rw [hUx', hLr] at hge
@@ -24842,12 +24843,12 @@ private lemma pc4_LB_hi_pair_ub_aux {B x r_pk p' r' l_best lam_p : ℝ}
       ∑ i, s1.w i * (2 * (1 - x ^ 2) * (s1.x i - p') / x) ^ 2) =
       (x / (1 - x ^ 2)) * (∑ i, s1.w i * max 0 (2 * (1 - x ^ 2) * (s1.x i - p') / x - r') -
         l_best * ∑ i, s1.w i * (2 * (1 - x ^ 2) * (s1.x i - p') / x) ^ 2) := by
-    rw [he1.2.2.1, hlam_eq]; field_simp [hx_pos.ne', h1x2.ne']; ring
+    rw [he1.2.2.1, hlam_eq]; field_simp [hx_pos.ne', h1x2.ne']
   have h_id2 : pcDelta p' s2 - lam_p * (x ^ 2 / (2 * (1 - x ^ 2) ^ 2) *
       ∑ i, s2.w i * (2 * (1 - x ^ 2) * (s2.x i - p') / x) ^ 2) =
       (x / (1 - x ^ 2)) * (∑ i, s2.w i * max 0 (2 * (1 - x ^ 2) * (s2.x i - p') / x - r') -
         l_best * ∑ i, s2.w i * (2 * (1 - x ^ 2) * (s2.x i - p') / x) ^ 2) := by
-    rw [he2.2.2.1, hlam_eq]; field_simp [hx_pos.ne', h1x2.ne']; ring
+    rw [he2.2.2.1, hlam_eq]; field_simp [hx_pos.ne', h1x2.ne']
   have h_diff_scaled : (pcDelta p' s1 - lam_p * (x ^ 2 / (2 * (1 - x ^ 2) ^ 2) *
         ∑ i, s1.w i * (2 * (1 - x ^ 2) * (s1.x i - p') / x) ^ 2)) -
       (pcDelta p' s2 - lam_p * (x ^ 2 / (2 * (1 - x ^ 2) ^ 2) *
