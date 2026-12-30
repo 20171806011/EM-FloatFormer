@@ -59,7 +59,7 @@ lemma exp_two_convex_sum {ι : Type*} [Fintype ι] (w f : ι → ℝ) (hw : IsPr
       ∑ i : ι, w i * (2 : ℝ) ^ (-s * f i) := by
     refine Finset.sum_congr rfl (fun i _ => ?_)
     simp only [smul_eq_mul]
-    rw [Real.rpow_def_of_pos h2pos, mul_comm (-s * f i) (Real.log 2)]
+    rw [Real.rpow_def_of_pos h2pos]
   rw [harg, hrhs] at hj
   have hlhs : (2 : ℝ) ^ (-s * ∑ i : ι, w i * f i) =
       Real.exp (Real.log 2 * (-s * ∑ i : ι, w i * f i)) := by
@@ -89,8 +89,8 @@ lemma two_rpow_seg_le (c s S : ℝ) (hs0 : 0 ≤ s) (hsS : s ≤ S) (hS : 0 < S)
     rw [Real.rpow_def_of_pos h2pos]
     congr 1
     field_simp [hS.ne']
-  have hrhs : (2 : ℝ) ^ (c * S) = Real.exp (c * S * Real.log 2) :=
-    Real.rpow_def_of_pos h2pos (c * S)
+  have hrhs : (2 : ℝ) ^ (c * S) = Real.exp (c * S * Real.log 2) := by
+    rw [Real.rpow_def_of_pos h2pos (c * S), mul_comm]
   rw [hlhs, hrhs]
   exact hj
 
@@ -108,7 +108,7 @@ lemma isUpperVector_of_jdecoder_bound (T : LossTable) (b : ℕ+) (dec : JDecoder
       h_q T (fun x => ∑ u : Word T.X b.1, if u i = x then μ u else 0) (qBest i) :=
     fun i => (Finset.univ.exists_mem_eq_sup' (fin_univ_nonempty T.hQ)
       (fun q => h_q T (fun x => ∑ u : Word T.X b.1, if u i = x then μ u else 0)
-        q)).choose_spec.2.symm
+        q)).choose_spec.2
   have hswap : ∀ i : Fin b.1, ∀ a : Fin T.A,
       ∑ x : Fin T.X, (∑ u : Word T.X b.1, if u i = x then μ u else 0) *
         (T.c x (qBest i) a : ℝ) =
@@ -147,18 +147,29 @@ lemma isUpperVector_of_jdecoder_bound (T : LossTable) (b : ℕ+) (dec : JDecoder
     _ = ∑ u : Word T.X b.1, μ u * ∑ i : Fin b.1, ∑ a : Fin T.A,
           (dec qBest i).probs a * (T.c (u i) (qBest i) a : ℝ) := by
           simp_rw [hswap, Finset.mul_sum]
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun u _ => ?_)
-          rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl (fun i _ => ?_)
-          rw [Finset.mul_sum]
-          exact Finset.sum_congr rfl (fun a _ => by ring)
+          calc
+            ∑ i : Fin b.1, ∑ a : Fin T.A, ∑ u : Word T.X b.1,
+                (dec qBest i).probs a * (μ u * (T.c (u i) (qBest i) a : ℝ))
+                = ∑ i : Fin b.1, ∑ u : Word T.X b.1, ∑ a : Fin T.A,
+                    (dec qBest i).probs a * (μ u * (T.c (u i) (qBest i) a : ℝ)) :=
+                  Finset.sum_congr rfl (fun i _ => Finset.sum_comm)
+            _ = ∑ u : Word T.X b.1, ∑ i : Fin b.1, ∑ a : Fin T.A,
+                    (dec qBest i).probs a * (μ u * (T.c (u i) (qBest i) a : ℝ)) :=
+                  Finset.sum_comm
+            _ = ∑ u : Word T.X b.1, μ u * ∑ i : Fin b.1, ∑ a : Fin T.A,
+                    (dec qBest i).probs a * (T.c (u i) (qBest i) a : ℝ) := by
+                  refine Finset.sum_congr rfl (fun u _ => ?_)
+                  rw [Finset.mul_sum]
+                  refine Finset.sum_congr rfl (fun i _ => ?_)
+                  rw [Finset.mul_sum]
+                  exact Finset.sum_congr rfl (fun a _ => by ring)
     _ ≤ ∑ u : Word T.X b.1, μ u * l u :=
           Finset.sum_le_sum (fun u _ => mul_le_mul_of_nonneg_left (hdec u qBest) (hμ.1 u))
 
 lemma shannonEntropy_le_one_add_one_sub_max {α : Type*} [Fintype α] [Nonempty α]
-    [DecidableEq α] {p : α → ℝ} (hp : IsProbDist p) (x₀ : α) :
+    {p : α → ℝ} (hp : IsProbDist p) (x₀ : α) :
     shannonEntropy p ≤ 1 + (1 - p x₀) * log2 (Fintype.card α : ℝ) := by
+  classical
   let m : ℝ := p x₀
   have hm0 : 0 ≤ m := hp.1 x₀
   have hm1 : m ≤ 1 := isProbDist_le_one hp x₀
@@ -223,7 +234,6 @@ lemma shannonEntropy_le_one_add_one_sub_max {α : Type*} [Fintype α] [Nonempty 
       have h1m_ne : 1 - m ≠ 0 := h1mm_pos.ne'
       simp only [h1m_ne, ↓reduceIte]
       unfold shannonEntropy
-      rw [Finset.mul_sum]
       have hterm : ∀ x : Rest,
           (1 - m) * (-(if q x = 0 then 0 else q x * log2 (q x))) =
             -(if p x.1 = 0 then 0 else p x.1 * log2 (p x.1)) + p x.1 * log2 (1 - m) := by
@@ -258,7 +268,8 @@ lemma shannonEntropy_le_one_add_one_sub_max {α : Type*} [Fintype α] [Nonempty 
         (fun x : α => if p x = 0 then 0 else p x * log2 (p x)) (Finset.mem_univ x₀)]
       have hsub : ∑ x ∈ Finset.univ.erase x₀, (if p x = 0 then 0 else p x * log2 (p x)) =
           ∑ x : Rest, if p x.1 = 0 then 0 else p x.1 * log2 (p x.1) := by
-        rw [← Finset.sum_subtype (Finset.univ.erase x₀) (fun x => by simp)]
+        exact (Finset.sum_subtype (Finset.univ.erase x₀) (fun x => by simp)
+          (fun x => if p x = 0 then 0 else p x * log2 (p x))).symm
       rw [hsub]
       dsimp [m]
       ring
@@ -267,7 +278,7 @@ lemma shannonEntropy_le_one_add_one_sub_max {α : Type*} [Fintype α] [Nonempty 
           (if 1 - m = 0 then 0 else (1 - m) * log2 (1 - m)) := by
       unfold binEntropy shannonEntropy
       rw [Fintype.sum_bool]
-      simp only [ite_true, ite_false]
+      simp only [↓reduceIte]
       ring
     have hbin_le1 : binEntropy m ≤ 1 := (binEntropy_bounds ⟨hm0, hm1⟩).2
     have hmul_le : (1 - m) * shannonEntropy q ≤ (1 - m) * log2 (Fintype.card α : ℝ) :=
@@ -351,7 +362,7 @@ lemma one_price_hamming_V_b (T : MetricLossTable) (hM : 2 ≤ T.X) (p : ℚ)
       rw [ha_eq]
       exact_mod_cast hp.2 x y q hxy
   have h1 : V1 ^ b.1 ≤ V_b T.toLossTable b s := by
-    refine le_csInf ⟨_, fun _ => 1, isProbDist_dirac (word_nonempty T.toLossTable b).some, rfl⟩ ?_
+    refine le_csInf ⟨_, _, isProbDist_dirac (word_nonempty T.toLossTable b).some, rfl⟩ ?_
     rintro v ⟨P, hP, rfl⟩
     have hbdd : BddAbove { w : ℝ | ∃ l : Word T.X b.1 → ℝ, IsUpperVector T.toLossTable b l ∧
         w = ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l u) } := by
@@ -425,7 +436,8 @@ lemma one_price_hamming_V_b (T : MetricLossTable) (hM : 2 ≤ T.X) (p : ℚ)
             · have h' : x ≠ u i := fun he => h he.symm
               simp [h, h']
           simp_rw [hadd, Finset.sum_add_distrib, Finset.sum_const, Finset.card_fin, nsmul_eq_mul,
-            Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+            Finset.sum_ite_eq']
+          simp only [Finset.mem_univ, ↓reduceIte]
           dsimp [V1]
           field [hXpos.ne']
         calc
@@ -442,7 +454,7 @@ lemma one_price_hamming_V_b (T : MetricLossTable) (hM : 2 ≤ T.X) (p : ℚ)
           ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l_u uStar u) < V1 ^ b.1 :=
         fun uStar => lt_of_not_ge (fun hle => hnone ⟨uStar, hle⟩)
       have hcard_eq : Fintype.card (Word T.X b.1) = T.X ^ b.1 := by
-        simp [Fintype.card_fun, Fintype.card_fin]
+        simp only [Fintype.card_fun, Fintype.card_fin]
       have hsum_lt :
           ∑ uStar : Word T.X b.1, ∑ u : Word T.X b.1, P u * (2 : ℝ) ^ (-s * l_u uStar u) <
             (T.X : ℝ) ^ b.1 * V1 ^ b.1 := by
@@ -460,7 +472,7 @@ lemma one_price_hamming_V_b (T : MetricLossTable) (hM : 2 ≤ T.X) (p : ℚ)
     have hP_unif : IsProbDist P_unif := by
       refine ⟨fun _ => inv_nonneg.mpr (pow_nonneg hXpos.le _), ?_⟩
       have hcard_eq : Fintype.card (Word T.X b.1) = T.X ^ b.1 := by
-        simp [Fintype.card_fun, Fintype.card_fin]
+        simp only [Fintype.card_fun, Fintype.card_fin]
       rw [Finset.sum_const, Finset.card_univ, hcard_eq, nsmul_eq_mul, Nat.cast_pow]
       exact mul_inv_cancel₀ (pow_pos hXpos _).ne'
     have hbdd_outer : BddBelow { v : ℝ | ∃ P : Word T.X b.1 → ℝ, IsProbDist P ∧
@@ -632,7 +644,7 @@ lemma hamming_sup_legendre_eq (M : ℕ) (hM : 2 ≤ M) {δ : ℝ} (hδ0 : 0 ≤ 
     have h2 : 1 - (1 - 1 / (M : ℝ)) = 1 / (M : ℝ) := by ring
     have hne1 : ((M : ℝ) - 1) / (M : ℝ) ≠ 0 := (div_pos hM1_pos hMpos).ne'
     have hne2 : (1 / (M : ℝ)) ≠ 0 := (div_pos zero_lt_one hMpos).ne'
-    simp only [ite_true, ite_false]
+    simp only [↓reduceIte]
     rw [h1, h2]
     simp only [hne1, hne2, ↓reduceIte]
     rw [log2_div_sub hM1_pos hMpos, log2_div_sub zero_lt_one hMpos, log2_one, zero_sub]
@@ -704,16 +716,23 @@ lemma hamming_sup_legendre_eq (M : ℕ) (hM : 2 ≤ M) {δ : ℝ} (hδ0 : 0 ≤ 
             field_simp [hx1_pos.ne']
           rw [hdiv, log2_mul_add hpf_pos hx1_pos]
           ring
-        have hfalse_eq : (if p false = 0 then 0 else p false * log2 (p false)) =
+        have hfalse_eq : (if (fun b => if b = true then 1 - 1 / (M : ℝ) else
+            1 - (1 - 1 / (M : ℝ))) false = 0 then 0 else
+              (fun b => if b = true then 1 - 1 / (M : ℝ) else
+                1 - (1 - 1 / (M : ℝ))) false * log2 ((fun b => if b = true then
+                  1 - 1 / (M : ℝ) else 1 - (1 - 1 / (M : ℝ))) false)) =
             (if 1 - (1 - 1 / (M : ℝ)) = 0 then 0 else
               (1 - (1 - 1 / (M : ℝ))) * log2 (1 - (1 - 1 / (M : ℝ)))) := by
-          have hpf : p false = 1 - (1 - 1 / (M : ℝ)) := by dsimp [p]; ring
-          rw [hpf]
-        have htrue_eq : (if p true = 0 then 0 else p true * log2 (p true)) =
+          simp only [↓reduceIte]
+        have htrue_eq : (if (fun b => if b = true then 1 - 1 / (M : ℝ) else
+            1 - (1 - 1 / (M : ℝ))) true = 0 then 0 else
+              (fun b => if b = true then 1 - 1 / (M : ℝ) else
+                1 - (1 - 1 / (M : ℝ))) true * log2 ((fun b => if b = true then
+                  1 - 1 / (M : ℝ) else 1 - (1 - 1 / (M : ℝ))) true)) =
             (if (1 - 1 / (M : ℝ)) = 0 then 0 else
-              (1 - 1 / (M : ℝ)) * log2 (1 - 1 / (M : ℝ))) := rfl
+              (1 - 1 / (M : ℝ)) * log2 (1 - 1 / (M : ℝ))) := by
+          simp only [↓reduceIte]
         rw [ht1, hf1, hfalse_eq, htrue_eq]
-        simp only [ite_true, ite_false]
         ring
       have hrate_le0 : -log2 (V_H s') - s' * (1 - 1 / (M : ℝ)) ≤ 0 := by
         rw [hlogVH, hs'_eq, hbin_one_sub] at *
@@ -789,8 +808,7 @@ lemma hamming_sup_legendre_eq (M : ℕ) (hM : 2 ≤ M) {δ : ℝ} (hδ0 : 0 ≤ 
       simp only [neg_zero, Real.rpow_zero, mul_one]
       field [hMpos.ne']
     have h0 : -log2 (V_H 0) - 0 * δ = 0 := by rw [hVH0, log2_one]; ring
-    rw [← h0]
-    exact le_csSup hbdd ⟨0, le_rfl, rfl⟩
+    exact le_trans (le_of_eq h0.symm) (le_csSup hbdd ⟨0, le_rfl, rfl⟩)
   · have hδ_lt : δ < 1 - 1 / (M : ℝ) := not_le.mp hδ_ge
     have hδ_lt1 : δ < 1 := by
       have : 0 < 1 / (M : ℝ) := div_pos zero_lt_one hMpos
@@ -825,9 +843,14 @@ lemma hamming_sup_legendre_eq (M : ℕ) (hM : 2 ≤ M) {δ : ℝ} (hδ0 : 0 ≤ 
         dsimp [V_H]
         exact div_le_div_of_nonneg_right (by linarith) hMpos.le
       have hlog := log2_le_log2 (hVH_pos s') hVH_ub
-      rw [log2_div_sub (by linarith) hMpos] at hlog
+      have hlog_lhs : log2 (V_H s') =
+          log2 (1 + ((M : ℝ) - 1) * (2 : ℝ) ^ (-s')) - log2 (M : ℝ) := by
+        dsimp [V_H]
+        exact log2_div_sub (by positivity) hMpos
+      have hlog_rhs : log2 ((1 + x) / (M : ℝ)) = log2 (1 + x) - log2 (M : ℝ) :=
+        log2_div_sub (add_pos zero_lt_one hx_pos) hMpos
       have h1x_eq : 1 + x = (2 : ℝ) ^ ε := by dsimp [x]; ring
-      rw [h1x_eq, log2_two_rpow] at hlog
+      rw [hlog_lhs, hlog_rhs, h1x_eq, log2_two_rpow] at hlog
       have hmem := le_csSup hbdd ⟨s', hs'_nn, rfl⟩
       linarith
     · have hδ_pos : 0 < δ := lt_of_le_of_ne hδ0 (Ne.symm hδ_zero)
@@ -849,14 +872,26 @@ lemma hamming_sup_legendre_eq (M : ℕ) (hM : 2 ≤ M) {δ : ℝ} (hδ0 : 0 ≤ 
         two_rpow_eq_of_log2_aux (div_pos hM1_pos hx_pos)
       have hVH_eq : V_H s' = (1 + x) / (M : ℝ) := by
         dsimp [V_H]
-        rw [Real.rpow_neg (by norm_num), h2s, div_div_eq_mul_div,
-          mul_div_cancel_left₀ _ hM1_pos.ne']
+        have hmul : ((M : ℝ) - 1) * (x / ((M : ℝ) - 1)) = x := mul_div_cancel₀ x hM1_pos.ne'
+        rw [Real.rpow_neg (by norm_num), h2s, inv_div, hmul]
       have hbin_eq : binEntropy δ = log2 (1 + x) - δ * log2 x := by
         unfold binEntropy shannonEntropy
         rw [Fintype.sum_bool]
         have h1d_pos : 0 < 1 - δ := by linarith
         have hx1_eq : 1 + x = 1 / (1 - δ) := by dsimp [x]; field [h1d_pos.ne']
-        simp only [hδ_pos.ne', h1d_pos.ne', ↓reduceIte]
+        have hδ_ne : δ ≠ 0 := hδ_pos.ne'
+        have h1d_ne : 1 - δ ≠ 0 := h1d_pos.ne'
+        simp only [↓reduceIte]
+        have hif1 : (if δ = 0 then (0 : ℝ) else δ * log2 δ) = δ * log2 δ := by
+          split_ifs with h
+          · exact absurd h hδ_ne
+          · rfl
+        have hif2 : (if 1 - δ = 0 then (0 : ℝ) else (1 - δ) * log2 (1 - δ)) =
+            (1 - δ) * log2 (1 - δ) := by
+          split_ifs with h
+          · exact absurd h h1d_ne
+          · rfl
+        rw [hif1, hif2]
         rw [hx1_eq, one_div, log2_inv_aux h1d_pos]
         have hlogx : log2 x = log2 δ - log2 (1 - δ) := log2_div_sub hδ_pos h1d_pos
         rw [hlogx]
@@ -898,6 +933,7 @@ theorem one_price_hamming_rate_formula (T : MetricLossTable) (hM : 2 ≤ T.X) (p
     have hVH_pos : ∀ s' : ℝ, 0 < V_H s' := fun s' => by
       dsimp [V_H]
       have : (2 : ℝ) ≤ (T.X : ℝ) := by exact_mod_cast hM
+      have hTX1 : 0 ≤ (T.X : ℝ) - 1 := by linarith
       positivity
     have hset :
         { v : ℝ | ∃ s : ℝ, 0 ≤ s ∧
@@ -943,7 +979,9 @@ theorem one_price_hamming_rate_formula (T : MetricLossTable) (hM : 2 ≤ T.X) (p
         rintro v ⟨s', hs', rfl⟩
         have h1x : 1 ≤ 1 + ((T.X : ℝ) - 1) * (2 : ℝ) ^ (-s') := by
           have : (2 : ℝ) ≤ (T.X : ℝ) := by exact_mod_cast hM
-          have : 0 ≤ ((T.X : ℝ) - 1) * (2 : ℝ) ^ (-s') := by positivity
+          have hTX1 : 0 ≤ (T.X : ℝ) - 1 := by linarith
+          have : 0 ≤ ((T.X : ℝ) - 1) * (2 : ℝ) ^ (-s') :=
+            mul_nonneg hTX1 (Real.rpow_nonneg (by norm_num) _)
           linarith
         have hlog1x : 0 ≤ log2 (1 + ((T.X : ℝ) - 1) * (2 : ℝ) ^ (-s')) := log2_nonneg h1x
         have hXpos : (0 : ℝ) < (T.X : ℝ) := Nat.cast_pos.mpr T.hX
@@ -953,16 +991,31 @@ theorem one_price_hamming_rate_formula (T : MetricLossTable) (hM : 2 ≤ T.X) (p
           exact log2_div_sub (by linarith) hXpos
         have hsD : 0 ≤ s' * ((D : ℝ) / (p : ℝ)) := mul_nonneg hs' hδ_nn
         linarith
-      rw [← MonotoneOn.map_csSup_of_continuousAt (f := fun y : ℝ => (b.1 : ℝ) * y) ?_ hne hbdd ?_]
-      · rw [hamming_sup_legendre_eq T.X hM hδ_nn]
-      · exact (continuous_const.mul continuous_id).continuousAt
-      · intro x _ y _ hxy
-        exact mul_le_mul_of_nonneg_left hxy hb_pos.le
+      have hS_eq : sSup ((fun y : ℝ => (b.1 : ℝ) * y) ''
+          { v : ℝ | ∃ s' : ℝ, 0 ≤ s' ∧ v = -log2 (V_H s') - s' * ((D : ℝ) / (p : ℝ)) }) =
+          (b.1 : ℝ) * sSup { v : ℝ | ∃ s' : ℝ, 0 ≤ s' ∧
+            v = -log2 (V_H s') - s' * ((D : ℝ) / (p : ℝ)) } := by
+        have hbdd_img : BddAbove ((fun y : ℝ => (b.1 : ℝ) * y) ''
+            { v : ℝ | ∃ s' : ℝ, 0 ≤ s' ∧
+              v = -log2 (V_H s') - s' * ((D : ℝ) / (p : ℝ)) }) := by
+          obtain ⟨M0, hM0⟩ := hbdd
+          exact ⟨(b.1 : ℝ) * M0,
+            by rintro _ ⟨y, hy, rfl⟩; exact mul_le_mul_of_nonneg_left (hM0 hy) hb_pos.le⟩
+        refine le_antisymm ?_ ?_
+        · refine csSup_le (hne.image _) ?_
+          rintro _ ⟨y, hy, rfl⟩
+          exact mul_le_mul_of_nonneg_left (le_csSup hbdd hy) hb_pos.le
+        · rw [← le_div_iff₀' hb_pos]
+          refine csSup_le hne (fun y hy => ?_)
+          rw [le_div_iff₀' hb_pos]
+          exact le_csSup hbdd_img ⟨y, hy, rfl⟩
+      rw [hS_eq, hamming_sup_legendre_eq T.X hM hδ_nn]
     rw [hRb_val, mul_div_cancel_left₀ _ hb_pos.ne']
   obtain ⟨hRC_RL, hRL_R1, hRJ_inf⟩ := operational_bridge_R_C_eq_R_L_eq_R_1 T.toLossTable D hD0 hD1
   have hR1 : R_b T.toLossTable 1 D = hammingRateFormula T.X ((D : ℝ) / (p : ℝ)) := by
     have h1 := hRb_eq 1
-    simpa using h1
+    simp only [PNat.one_coe, Nat.cast_one, div_one] at h1
+    exact h1
   have hRJ_eq : R_J T.toLossTable D hD0 = hammingRateFormula T.X ((D : ℝ) / (p : ℝ)) := by
     rw [hRJ_inf]
     have hfun : (fun b : ℕ+ => R_b T.toLossTable b D / (b.1 : ℝ)) =
@@ -989,7 +1042,7 @@ theorem one_price_hamming_g_concave (T : MetricLossTable) (p : ℚ)
       intro q
       let eAX : Fin T.A ≃ Fin T.X :=
         { toFun := fun a => ⟨a.1, Nat.lt_of_lt_of_eq a.2 T.eq_dim⟩
-          invFun := fun x => ⟨x.1, T.eq_dim ▸ x.2⟩
+          invFun := fun x => ⟨x.1, Nat.lt_of_lt_of_eq x.2 T.eq_dim.symm⟩
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
       have ha_eq : ∀ a : Fin T.A,
@@ -1001,8 +1054,8 @@ theorem one_price_hamming_g_concave (T : MetricLossTable) (p : ℚ)
           by_cases hx : x = eAX a
           · subst hx
             have ha' : a = ⟨(eAX a).1, T.eq_dim ▸ (eAX a).2⟩ := Fin.ext rfl
-            rw [ha']
-            simp [T.diag_zero]
+            rw [ha', T.diag_zero (eAX a) q, Rat.cast_zero, mul_zero]
+            simp
           · simp only [hx, ↓reduceIte]
             have hne : x.1 ≠ (eAX a).1 := fun h => hx (Fin.ext h)
             have ha' : a = ⟨(eAX a).1, Nat.lt_of_lt_of_eq (eAX a).2 T.eq_dim.symm⟩ := Fin.ext rfl
@@ -1102,7 +1155,10 @@ theorem hammingRateFormula_lt_rat_iff_nat (M : ℕ) (hM : 2 ≤ M)
     exact_mod_cast hltR
   have hba_pos : 0 < b - a := Nat.sub_pos_of_lt ha_lt_b
   have hbaR_pos : (0 : ℝ) < ((b - a : ℕ) : ℝ) := Nat.cast_pos.mpr hba_pos
-  have hδ_lt : (a : ℝ) / (b : ℝ) < 1 - 1 / (M : ℝ) := by exact_mod_cast hlt_thresh
+  have hδ_lt : (a : ℝ) / (b : ℝ) < 1 - 1 / (M : ℝ) := by
+    have hltR := Rat.cast_lt (K := ℝ).mpr hlt_thresh
+    push_cast at hltR
+    exact hltR
   have hnot : ¬ (1 - 1 / (M : ℝ) ≤ (a : ℝ) / (b : ℝ)) := not_le_of_gt hδ_lt
   have hF_eq : (b : ℝ) * hammingRateFormula M ((a : ℝ) / (b : ℝ)) =
       log2 (((M : ℝ) ^ b * (a : ℝ) ^ a * ((b - a : ℕ) : ℝ) ^ (b - a)) /
@@ -1119,9 +1175,21 @@ theorem hammingRateFormula_lt_rat_iff_nat (M : ℕ) (hM : 2 ≤ M)
         field_simp [hb_pos.ne']
       have hne1 : (a : ℝ) / (b : ℝ) ≠ 0 := (div_pos ha_pos hb_pos).ne'
       have hne2 : ((b - a : ℕ) : ℝ) / (b : ℝ) ≠ 0 := (div_pos hbaR_pos hb_pos).ne'
-      simp only [hne1, ↓reduceIte]
-      rw [h1m]
-      simp only [hne2, ↓reduceIte]
+      simp only [↓reduceIte]
+      have hif1 : (if (a : ℝ) / (b : ℝ) = 0 then (0 : ℝ) else
+          ((a : ℝ) / (b : ℝ)) * log2 ((a : ℝ) / (b : ℝ))) =
+          ((a : ℝ) / (b : ℝ)) * log2 ((a : ℝ) / (b : ℝ)) := by
+        split_ifs with h
+        · exact absurd h hne1
+        · rfl
+      have hif2 : (if 1 - (a : ℝ) / (b : ℝ) = 0 then (0 : ℝ) else
+          (1 - (a : ℝ) / (b : ℝ)) * log2 (1 - (a : ℝ) / (b : ℝ))) =
+          (((b - a : ℕ) : ℝ) / (b : ℝ)) * log2 (((b - a : ℕ) : ℝ) / (b : ℝ)) := by
+        rw [h1m]
+        split_ifs with h
+        · exact absurd h hne2
+        · rfl
+      rw [hif1, hif2]
       ring_nf
       rw [show (a : ℝ) * (b : ℝ)⁻¹ * (b : ℝ) = (a : ℝ) by field_simp [hb_pos.ne']]
       rw [show ((b - a : ℕ) : ℝ) * (b : ℝ)⁻¹ * (b : ℝ) = ((b - a : ℕ) : ℝ) by
@@ -1139,10 +1207,12 @@ theorem hammingRateFormula_lt_rat_iff_nat (M : ℕ) (hM : 2 ≤ M)
         (b : ℝ) * log2 (M : ℝ) - (b : ℝ) * binEntropy ((a : ℝ) / (b : ℝ)) -
           (a : ℝ) * log2 ((M : ℝ) - 1) := by
       have ha_mul : (b : ℝ) * ((a : ℝ) / (b : ℝ)) = (a : ℝ) := by field_simp [hb_pos.ne']
-      linarith
+      rw [mul_sub, mul_sub, ← mul_assoc, ha_mul]
     rw [hsub_mul, hbin_eq, log2_div_sub ha_pos hb_pos, log2_div_sub hbaR_pos hb_pos]
     have hba_add : ((b - a : ℕ) : ℝ) + (a : ℝ) = (b : ℝ) := by
       rw [Nat.cast_sub ha_lt_b.le]; ring
+    have hlogb_sum : ((b - a : ℕ) : ℝ) * log2 (b : ℝ) + (a : ℝ) * log2 (b : ℝ) =
+        (b : ℝ) * log2 (b : ℝ) := by rw [← add_mul, hba_add]
     linarith
   let num : ℕ := M ^ b * a ^ a * (b - a) ^ (b - a)
   let den : ℕ := b ^ b * (M - 1) ^ a
@@ -1208,15 +1278,10 @@ theorem one_price_hamming_lower_bound_ineq (M : ℕ) (hM : 2 ≤ M) {δ : ℝ} (
   · dsimp [hammingRateFormula]
     simp only [hδ_ge, ↓reduceIte]
     have hlogM_le_M : log2 (M : ℝ) ≤ (M : ℝ) := by
-      have h1 : Real.log (M : ℝ) ≤ (M : ℝ) - 1 := Real.log_le_sub_one_of_pos hMpos
-      have h2 : (M : ℝ) * Real.log 2 ≥ (M : ℝ) * (1 / 2) := by
-        have hlog2_ge : 1 / 2 ≤ Real.log 2 := by
-          have := Real.log_two_gt_d9
-          linarith
-        exact mul_le_mul_of_nonneg_left hlog2_ge hMpos.le
-      unfold log2
-      rw [div_le_iff₀ log_two_pos]
-      linarith
+      have hpow : (M : ℝ) ≤ (2 : ℝ) ^ M := by
+        exact_mod_cast (Nat.lt_two_pow_self (n := M)).le
+      have hle := log2_le_log2 hMpos hpow
+      rwa [log2_pow_eq (by norm_num) M, log2_two, mul_one] at hle
     have h1d_le : 1 - δ ≤ 1 / (M : ℝ) := by linarith
     have hmul : (1 - δ) * log2 (M : ℝ) ≤ (1 / (M : ℝ)) * (M : ℝ) :=
       mul_le_mul h1d_le hlogM_le_M (log2_nonneg hMge1) (div_nonneg zero_le_one hMpos.le)
@@ -1270,15 +1335,16 @@ theorem one_price_metric_lower_bound (T : MetricLossTable) (L H : ℚ)
         symm := fun x y _ => by by_cases h : x.1 = y.1 <;> simp [h, eq_comm]
         tri := fun x y z _ => by
           by_cases hxz : x.1 = z.1
-          · simp [hxz]
-            by_cases hxy : x.1 = y.1 <;> by_cases hyz : y.1 = z.1 <;> simp [hxy, hyz, hL_pos.le]
+          · simp only [hxz, ↓reduceIte]
+            by_cases hxy : x.1 = y.1 <;> by_cases hyz : y.1 = z.1 <;>
+              simp only [hxy, hyz, ↓reduceIte] <;> linarith
           · simp only [hxz, ↓reduceIte]
             by_cases hxy : x.1 = y.1
             · have hyz : y.1 ≠ z.1 := by omega
               simp [hxy, hyz]
             · by_cases hyz : y.1 = z.1
               · simp [hxy, hyz]
-              · simp [hxy, hyz, hL_pos.le] }
+              · simp only [hxy, hyz, ↓reduceIte]; linarith }
     have h_one : IsOnePriceHamming T_low L := ⟨hL_pos, fun x y _ hxy => by simp [T_low, hxy]⟩
     have hle_entry : ∀ (x : Fin T.X) (q : Fin T.Q) (a : Fin T.A),
         T_low.c x 0 ⟨a.1, Nat.lt_of_lt_of_eq a.2 T.eq_dim⟩ ≤ T.c x q a := by
@@ -1445,7 +1511,7 @@ def metricExtensionTable (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
     dsimp [metricExtPairDist]
     by_cases hij : (extEquiv ρ.X N Y).symm i = (extEquiv ρ.X N Y).symm j
     · have hji : (extEquiv ρ.X N Y).symm j = (extEquiv ρ.X N Y).symm i := hij.symm
-      simp [hij, hji]
+      simp only [hij, hji, ↓reduceIte]
     · have hji : (extEquiv ρ.X N Y).symm j ≠ (extEquiv ρ.X N Y).symm i := fun h => hij h.symm
       simp only [hij, hji, ↓reduceIte]
       rcases (extEquiv ρ.X N Y).symm i with ⟨x, u⟩ | y <;>
@@ -1457,14 +1523,14 @@ def metricExtensionTable (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
     change metricExtPairDist ρ L H N Y π q a c ≤
       metricExtPairDist ρ L H N Y π q a b + metricExtPairDist ρ L H N Y π q b c
     by_cases hac : a = c
-    · subst hac
+    · rw [hac]
       simp only [metricExtPairDist, ↓reduceIte]
-      exact add_nonneg (metricExtPairDist_nonneg ρ L H N Y π q hL0 hLH a b)
-        (metricExtPairDist_nonneg ρ L H N Y π q hL0 hLH b a)
+      exact add_nonneg (metricExtPairDist_nonneg ρ L H N Y π q hL0 hLH c b)
+        (metricExtPairDist_nonneg ρ L H N Y π q hL0 hLH b c)
     · by_cases hab : a = b
-      · subst hab; simp [metricExtPairDist]
+      · rw [hab]; simp only [metricExtPairDist, ↓reduceIte, zero_add, le_rfl]
       · by_cases hbc : b = c
-        · subst hbc; simp [metricExtPairDist]
+        · rw [hbc]; simp only [metricExtPairDist, ↓reduceIte, add_zero, le_rfl]
         · have h1 := (metricExtPairDist_bounds ρ L H N Y π q hLH a c hac).2
           have h2 := (metricExtPairDist_bounds ρ L H N Y π q hLH a b hab).1
           have h3 := (metricExtPairDist_bounds ρ L H N Y π q hLH b c hbc).1
@@ -1526,13 +1592,19 @@ theorem metric_extension_axioms (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
       rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
       simp [metricExtPairDist, hne]
   · refine ⟨hL0, hLH, hH2L, fun i j q hij => ?_⟩
-    have hij' : i ≠ j := fun he => hij (congrArg Fin.val he)
-    have hne : (extEquiv ρ.X N Y).symm i ≠ (extEquiv ρ.X N Y).symm j :=
+    let i0 : Fin (ρ.X * N + Y) := ⟨i.1, i.2⟩
+    let j0 : Fin (ρ.X * N + Y) := ⟨j.1, j.2⟩
+    have hij' : i0 ≠ j0 := fun he => hij (congrArg Fin.val he)
+    have hne : (extEquiv ρ.X N Y).symm i0 ≠ (extEquiv ρ.X N Y).symm j0 :=
       fun he => hij' ((extEquiv ρ.X N Y).symm.injective he)
-    dsimp [Tplus, metricExtensionTable, metricExtPairDist]
+    change metricExtPairDist ρ L H N Y π q
+      ((extEquiv ρ.X N Y).symm i0) ((extEquiv ρ.X N Y).symm j0) = L ∨
+      metricExtPairDist ρ L H N Y π q
+        ((extEquiv ρ.X N Y).symm i0) ((extEquiv ρ.X N Y).symm j0) = H
+    dsimp [metricExtPairDist]
     simp only [hne, ↓reduceIte]
-    rcases (extEquiv ρ.X N Y).symm i with ⟨x, u⟩ | y <;>
-      rcases (extEquiv ρ.X N Y).symm j with ⟨x', u'⟩ | y'
+    rcases (extEquiv ρ.X N Y).symm i0 with ⟨x, u⟩ | y <;>
+      rcases (extEquiv ρ.X N Y).symm j0 with ⟨x', u'⟩ | y'
     · exact Or.inr rfl
     · rcases hbin x q (π y') with h0 | h1
       · left; rw [h0]; ring
@@ -1549,8 +1621,9 @@ lemma ceil_tag_count_satisfies_21_1 (S : ℝ) (P : ℚ) (hS1 : 1 ≤ S) (hP0 : 0
       (2 : ℝ) ^ (-S * (P : ℝ))) := by
   intro N
   have hSP1_pos : 0 < S * ((P : ℝ) + 1) := by
-    have : (0 : ℝ) < (P : ℝ) := Rat.cast_pos.mpr hP0
-    linarith
+    have hP0R : (0 : ℝ) < (P : ℝ) := Rat.cast_pos.mpr hP0
+    have hS0 : 0 < S := by linarith
+    positivity
   have he_pos : 1 ≤ Nat.ceil (S * ((P : ℝ) + 1)) := Nat.ceil_pos.mpr hSP1_pos
   have hN2 : 2 ≤ N := by
     dsimp [N]
@@ -1632,11 +1705,12 @@ theorem metric_extension_V_b_ge (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
         (L : ℝ) + ((H : ℝ) - (L : ℝ)) * (ρ.c (projX w_i) q_i a : ℝ) := by
     intro w_i q_i a
     dsimp [Tplus, metricExtensionTable, auxAct, auxLetter, projX, metricExtPairDist]
-    rw [Equiv.symm_apply_apply]
+    simp only [Equiv.symm_apply_apply]
     rcases (extEquiv ρ.X N Y).symm w_i with ⟨x, u⟩ | y
     · have hne : (Sum.inl (x, u) : (Fin ρ.X × Fin N) ⊕ Fin Y) ≠ Sum.inr (repY a) := by
         intro h; cases h
       simp only [hne, ↓reduceIte, hrepY a]
+      push_cast
       exact le_rfl
     · by_cases hy : (Sum.inr y : (Fin ρ.X × Fin N) ⊕ Fin Y) = Sum.inr (repY a)
       · simp only [hy, ↓reduceIte, Rat.cast_zero]
@@ -1645,10 +1719,11 @@ theorem metric_extension_V_b_ge (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
           mul_nonneg hHL_pos.le (Rat.cast_nonneg.mpr (ρ.h_bounds _ _ _).1)
         linarith
       · simp only [hy, ↓reduceIte]
+        push_cast
         have h2 : 0 ≤ ((H : ℝ) - (L : ℝ)) * (ρ.c ⟨0, ρ.hX⟩ q_i a : ℝ) :=
           mul_nonneg hHL_pos.le (Rat.cast_nonneg.mpr (ρ.h_bounds _ _ _).1)
         linarith
-  refine le_csInf ⟨_, fun _ => 1, isProbDist_dirac (word_nonempty Tplus.toLossTable b).some, rfl⟩ ?_
+  refine le_csInf ⟨_, _, isProbDist_dirac (word_nonempty Tplus.toLossTable b).some, rfl⟩ ?_
   rintro v ⟨Pplus, hPplus, rfl⟩
   have hbdd_plus : BddAbove { w : ℝ | ∃ l : Word Tplus.X b.1 → ℝ,
       IsUpperVector Tplus.toLossTable b l ∧
@@ -1699,10 +1774,8 @@ theorem metric_extension_V_b_ge (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
     have hne_old : { w : ℝ | ∃ l : Word ρ.X b.1 → ℝ, IsUpperVector ρ b l ∧
         w = ∑ u : Word ρ.X b.1, P_old u * (2 : ℝ) ^ (-s * l u) }.Nonempty :=
       ⟨_, fun _ => (b.1 : ℝ), const_upperVector ρ b, rfl⟩
-    have hcs := MonotoneOn.map_csSup_of_continuousAt
-      (f := fun y : ℝ => (2 : ℝ) ^ (-s * (b.1 : ℝ) * (P : ℝ)) * y)
-      (by intro x _ y _ hxy; exact mul_le_mul_of_nonneg_left hxy h2pos)
-      hne_old
+    have hbdd_old : BddAbove { w : ℝ | ∃ l : Word ρ.X b.1 → ℝ, IsUpperVector ρ b l ∧
+        w = ∑ u : Word ρ.X b.1, P_old u * (2 : ℝ) ^ (-s * l u) } :=
       ⟨1, by
         rintro w ⟨l, hl, rfl⟩
         calc
@@ -1710,8 +1783,32 @@ theorem metric_extension_V_b_ge (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
             mul_le_mul_of_nonneg_left (Real.rpow_le_one_of_one_le_of_nonpos (by norm_num)
               (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs) (hl.1 u))) (hP_old.1 u))
           _ = 1 := by simpa using hP_old.2⟩
-      (continuous_const.mul continuous_id).continuousAt
-    rw [hcs]
+    have hmul_eq_csSup :
+        (2 : ℝ) ^ (-s * (b.1 : ℝ) * (P : ℝ)) *
+          sSup { w : ℝ | ∃ l : Word ρ.X b.1 → ℝ, IsUpperVector ρ b l ∧
+            w = ∑ u : Word ρ.X b.1, P_old u * (2 : ℝ) ^ (-s * l u) } =
+        sSup ((fun y : ℝ => (2 : ℝ) ^ (-s * (b.1 : ℝ) * (P : ℝ)) * y) ''
+          { w : ℝ | ∃ l : Word ρ.X b.1 → ℝ, IsUpperVector ρ b l ∧
+            w = ∑ u : Word ρ.X b.1, P_old u * (2 : ℝ) ^ (-s * l u) }) := by
+      have hbdd_img : BddAbove ((fun y : ℝ => (2 : ℝ) ^ (-s * (b.1 : ℝ) * (P : ℝ)) * y) ''
+          { w : ℝ | ∃ l : Word ρ.X b.1 → ℝ, IsUpperVector ρ b l ∧
+            w = ∑ u : Word ρ.X b.1, P_old u * (2 : ℝ) ^ (-s * l u) }) := by
+        obtain ⟨M0, hM0⟩ := hbdd_old
+        exact ⟨(2 : ℝ) ^ (-s * (b.1 : ℝ) * (P : ℝ)) * M0, by
+          rintro _ ⟨y, hy, rfl⟩; exact mul_le_mul_of_nonneg_left (hM0 hy) h2pos⟩
+      refine (le_antisymm ?_ ?_).symm
+      · refine csSup_le (hne_old.image _) ?_
+        rintro _ ⟨y, hy, rfl⟩
+        exact mul_le_mul_of_nonneg_left (le_csSup hbdd_old hy) h2pos
+      · by_cases h2z : (2 : ℝ) ^ (-s * (b.1 : ℝ) * (P : ℝ)) = 0
+        · rw [h2z, zero_mul]
+          exact le_csSup hbdd_img ⟨_, hne_old.choose_spec, by rw [h2z, zero_mul]⟩
+        · have h2p : 0 < (2 : ℝ) ^ (-s * (b.1 : ℝ) * (P : ℝ)) := lt_of_le_of_ne h2pos (Ne.symm h2z)
+          rw [← le_div_iff₀' h2p]
+          refine csSup_le hne_old (fun y hy => ?_)
+          rw [le_div_iff₀' h2p]
+          exact le_csSup hbdd_img ⟨y, hy, rfl⟩
+    rw [hmul_eq_csSup]
     refine csSup_le (Set.Nonempty.image _ hne_old) ?_
     rintro _ ⟨_, ⟨l, hl, rfl⟩, rfl⟩
     obtain ⟨_, _, dec, hdec⟩ := (upperVector_duality ρ b l).mp hl
@@ -1880,8 +1977,9 @@ theorem metric_extension_V_b_eq (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
               (s / S) * ((1 / (N : ℝ)) * (2 : ℝ) ^ (S * (P : ℝ)) +
                 (1 - 1 / (N : ℝ)) * (2 : ℝ) ^ (-S)) := by linarith
       _ ≤ (1 - s / S) * 1 + (s / S) * 1 := by
-            gcongr
-            linarith
+            have h1_eq : 1 / (N : ℝ) + (1 - 1 / (N : ℝ)) = 1 := by ring
+            rw [h1_eq, mul_one]
+            exact add_le_add_left (mul_le_mul_of_nonneg_left h21_1_scaled hsS_nn) _
       _ = 1 := by ring
   obtain ⟨PStar, hPStar, hPStar_eq⟩ := exists_optimal_prior_V_b ρ b hs0
   let liftWord : Word ρ.X b.1 → (Fin b.1 → Fin N) → Word Tplus.X b.1 :=
@@ -1917,7 +2015,7 @@ theorem metric_extension_V_b_eq (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
       intro x
       have hconst : ∑ u : Fin b.1 → Fin N, PStar x * ((N : ℝ) ^ b.1)⁻¹ = PStar x := by
         have hcard : Fintype.card (Fin b.1 → Fin N) = N ^ b.1 := by
-          simp [Fintype.card_fun, Fintype.card_fin]
+          simp only [Fintype.card_fun, Fintype.card_fin]
         rw [Finset.sum_const, Finset.card_univ, hcard, nsmul_eq_mul, Nat.cast_pow,
           ← mul_assoc, mul_comm ((N : ℝ) ^ b.1) (PStar x), mul_assoc,
           mul_inv_cancel₀ (pow_pos hN_pos _).ne', mul_one]
@@ -1972,7 +2070,9 @@ theorem metric_extension_V_b_eq (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
       have h0 : 0 ≤ ∑ i : Fin b.1, ∑ a : Fin ρ.A, (dec q0 i).probs a * (ρ.c (x i) (q0 i) a : ℝ) :=
         Finset.sum_nonneg (fun i _ => Finset.sum_nonneg (fun a _ =>
           mul_nonneg ((dec q0 i).nonneg a) (Rat.cast_nonneg.mpr (ρ.h_bounds _ _ _).1)))
-      exact le_trans h0 (Finset.le_sup' _ (Finset.mem_univ q0))
+      exact le_trans h0 (Finset.le_sup' (fun q : Fin b.1 → Fin ρ.Q =>
+        ∑ i : Fin b.1, ∑ a : Fin ρ.A, (dec q i).probs a * (ρ.c (x i) (q i) a : ℝ))
+        (Finset.mem_univ q0))
     · intro x
       refine Finset.sup'_le hQne _ (fun q _ => ?_)
       calc
@@ -1986,7 +2086,9 @@ theorem metric_extension_V_b_eq (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
                 _ = 1 := by simpa using (dec q i).sum_one)
         _ = (b.1 : ℝ) := by simp
     · intro x q
-      exact Finset.le_sup' _ (Finset.mem_univ q)
+      exact Finset.le_sup' (fun q' : Fin b.1 → Fin ρ.Q =>
+        ∑ i : Fin b.1, ∑ a : Fin ρ.A, (dec q' i).probs a * (ρ.c (x i) (q' i) a : ℝ))
+        (Finset.mem_univ q)
   have hsum_Pplus :
       ∑ w : Word Tplus.X b.1, Pplus w * (2 : ℝ) ^ (-(s / ((H : ℝ) - (L : ℝ))) * lPlus w) =
         ∑ x : Word ρ.X b.1, PStar x * (((N : ℝ) ^ b.1)⁻¹ *
@@ -2017,8 +2119,8 @@ theorem metric_extension_V_b_eq (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
         ∑ u : Fin b.1 → Fin N, PStar x * ((N : ℝ) ^ b.1)⁻¹ *
           (2 : ℝ) ^ (-(s / ((H : ℝ) - (L : ℝ))) * lPlus (liftWord x u)) :=
       Finset.sum_congr rfl (fun u _ => by simp)
-    rw [hinner, ← Finset.mul_sum, ← Finset.mul_sum]
-    ring_nf
+    rw [hinner, ← Finset.mul_sum]
+    exact mul_assoc _ _ _
   have hper_x : ∀ x : Word ρ.X b.1,
       ((N : ℝ) ^ b.1)⁻¹ * ∑ u : Fin b.1 → Fin N,
           (2 : ℝ) ^ (-(s / ((H : ℝ) - (L : ℝ))) * lPlus (liftWord x u)) ≤
@@ -2030,7 +2132,7 @@ theorem metric_extension_V_b_eq (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
         (decPlus qStar i).probs a' * (ρ.c (x i) (qStar i) (projAct (qStar i) a') : ℝ) := by
       have hl_q : l x =
           ∑ i : Fin b.1, ∑ a : Fin ρ.A, (dec qStar i).probs a * (ρ.c (x i) (qStar i) a : ℝ) :=
-        hqStar.symm
+        hqStar
       rw [hl_q]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       dsimp [dec, pullSimplex]
@@ -2139,7 +2241,7 @@ theorem metric_extension_V_b_eq (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
             (N : ℝ)⁻¹ * ∑ u_i : Fin N, (2 : ℝ) ^ (-s * δ i a' u_i) ≤ 1 := by
           intro a'
           dsimp [δ, Tplus, metricExtensionTable, liveLetter, projAct, metricExtPairDist]
-          rw [Equiv.symm_apply_apply]
+          simp only [Equiv.symm_apply_apply]
           rcases h_a' : (extEquiv ρ.X N Y).symm a' with ⟨x₀, u₀⟩ | y
           · by_cases hx : x₀ = x i
             · subst hx
@@ -2176,7 +2278,8 @@ theorem metric_extension_V_b_eq (ρ : LossTable) (L H : ℚ) (N Y : ℕ)
                   intro u_i
                   by_cases hu : u_i = u₀ <;> simp [hu]
                 simp_rw [hsplit, Finset.sum_add_distrib, Finset.sum_const, Finset.card_fin,
-                  nsmul_eq_mul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+                  nsmul_eq_mul, Finset.sum_ite_eq']
+                simp only [Finset.mem_univ, ↓reduceIte]
                 field [hN_pos.ne']
               have hsum_eq :
                   ∑ u_i : Fin N, (2 : ℝ) ^ (-s *
@@ -2362,6 +2465,7 @@ theorem metric_extension_moment_transfer (ρ : LossTable) (L H : ℚ) (N Y : ℕ
         dsimp [s]
         ring
       have hmem := le_csSup (R_b_set_bddAbove ρ b hd'0.le) ⟨s, hs0, rfl⟩
+      change C_b ρ b s - s * (b.1 : ℝ) * (d' : ℝ) ≤ R_b ρ b d' at hmem
       linarith
     have h2 : R_b ρ b d' ≤ R_b Tplus.toLossTable b D' := by
       refine csSup_le (R_b_set_nonempty ρ b d') ?_
@@ -2385,6 +2489,8 @@ theorem metric_extension_moment_transfer (ρ : LossTable) (L H : ℚ) (N Y : ℕ
           dsimp [s_norm]
           field [hHL_pos.ne']
         have hmem := le_csSup (R_b_set_bddAbove Tplus.toLossTable b hD'0) ⟨s_norm, hs_norm0, rfl⟩
+        change C_b Tplus.toLossTable b s_norm - s_norm * (b.1 : ℝ) * (D' : ℝ) ≤
+          R_b Tplus.toLossTable b D' at hmem
         linarith
       · have hS_lt : S < s := not_le.mp hsS
         have hC_le := C_b_le ρ b hs0
@@ -2433,12 +2539,11 @@ def cycSub {M : ℕ} (hM : 0 < M) (x y : Fin M) : Fin M :=
 def cycNeg {M : ℕ} (hM : 0 < M) (x : Fin M) : Fin M :=
   ⟨(M - x.1) % M, Nat.mod_lt _ hM⟩
 
-lemma cycSub_self {M : ℕ} (hM : 0 < M) (x : Fin M) : cycSub hM x x = 0 := by
+lemma cycSub_self {M : ℕ} (hM : 0 < M) (x : Fin M) : cycSub hM x x = ⟨0, hM⟩ := by
   ext
   dsimp [cycSub]
   have : x.1 + M - x.1 = M := by omega
   rw [this, Nat.mod_self]
-  rfl
 
 lemma cycNeg_cycSub {M : ℕ} (hM : 0 < M) (x y : Fin M) :
     cycNeg hM (cycSub hM x y) = cycSub hM y x := by
@@ -2467,28 +2572,35 @@ lemma cycSub_cycAdd {M : ℕ} (hM : 0 < M) (c x y : Fin M) :
   · rw [Nat.mod_eq_of_lt h1, Nat.mod_eq_of_lt h2]
     congr 1; omega
   · have h2' : (c.1 + y.1) % M = c.1 + y.1 - M := by
-      have : c.1 + y.1 = M + (c.1 + y.1 - M) := by omega
-      rw [this, Nat.add_mod_left, Nat.mod_eq_of_lt (by omega)]
+      calc (c.1 + y.1) % M
+        _ = (M + (c.1 + y.1 - M)) % M := by congr 1; omega
+        _ = (c.1 + y.1 - M) % M := Nat.add_mod_left _ _
+        _ = c.1 + y.1 - M := Nat.mod_eq_of_lt (by omega)
     rw [Nat.mod_eq_of_lt h1, h2']
     have heq : (c.1 + x.1 + M - (c.1 + y.1 - M)) = M + (x.1 + M - y.1) := by omega
-    rw [heq, Nat.add_mod_left]
+    conv_lhs => rw [heq, Nat.add_mod_left]
   · have h1' : (c.1 + x.1) % M = c.1 + x.1 - M := by
-      have : c.1 + x.1 = M + (c.1 + x.1 - M) := by omega
-      rw [this, Nat.add_mod_left, Nat.mod_eq_of_lt (by omega)]
+      calc (c.1 + x.1) % M
+        _ = (M + (c.1 + x.1 - M)) % M := by congr 1; omega
+        _ = (c.1 + x.1 - M) % M := Nat.add_mod_left _ _
+        _ = c.1 + x.1 - M := Nat.mod_eq_of_lt (by omega)
     rw [h1', Nat.mod_eq_of_lt h2]
     by_cases hxy : x.1 ≤ y.1
-    · have heq : c.1 + x.1 - M + M - (c.1 + y.1) = 0 := by omega
-      -- Wait: `c.1 + x.1 >= M` and `c.1 + y.1 < M` forces `y.1 < x.1`!
-      omega
+    · omega
     · have heq : c.1 + x.1 - M + M - (c.1 + y.1) = x.1 - y.1 := by omega
       have heq2 : x.1 + M - y.1 = M + (x.1 - y.1) := by omega
-      rw [heq, heq2, Nat.add_mod_left]
+      conv_lhs => rw [heq]
+      conv_rhs => rw [heq2, Nat.add_mod_left]
   · have h1' : (c.1 + x.1) % M = c.1 + x.1 - M := by
-      have : c.1 + x.1 = M + (c.1 + x.1 - M) := by omega
-      rw [this, Nat.add_mod_left, Nat.mod_eq_of_lt (by omega)]
+      calc (c.1 + x.1) % M
+        _ = (M + (c.1 + x.1 - M)) % M := by congr 1; omega
+        _ = (c.1 + x.1 - M) % M := Nat.add_mod_left _ _
+        _ = c.1 + x.1 - M := Nat.mod_eq_of_lt (by omega)
     have h2' : (c.1 + y.1) % M = c.1 + y.1 - M := by
-      have : c.1 + y.1 = M + (c.1 + y.1 - M) := by omega
-      rw [this, Nat.add_mod_left, Nat.mod_eq_of_lt (by omega)]
+      calc (c.1 + y.1) % M
+        _ = (M + (c.1 + y.1 - M)) % M := by congr 1; omega
+        _ = (c.1 + y.1 - M) % M := Nat.add_mod_left _ _
+        _ = c.1 + y.1 - M := Nat.mod_eq_of_lt (by omega)
     rw [h1', h2']
     congr 1; omega
 
@@ -2523,8 +2635,9 @@ def IsSparseCyclicMetric12 (t : ℕ) (η : ℚ) (T : LossTable) : Prop :=
     (∀ c x y, dist (cycAdd T.hX c x) (cycAdd T.hX c y) = dist x y) ∧
     (∀ x y, x ≠ y → 1 / 2 - η < dist x y ∧ dist x y < 1 / 2 + η) ∧
     (∀ q : Fin T.Q, ∃ u v : Fin T.X, u ≠ v ∧
-      (∀ x : Fin T.X, T.c x q ⟨0, by omega⟩ = if x = u then dist u v else 0) ∧
-      (∀ x : Fin T.X, T.c x q ⟨1, by omega⟩ = if x = v then dist u v else 0))
+      ∀ a0 a1 : Fin T.A, a0.1 = 0 → a1.1 = 1 →
+        (∀ x : Fin T.X, T.c x q a0 = if x = u then dist u v else 0) ∧
+        (∀ x : Fin T.X, T.c x q a1 = if x = v then dist u v else 0))
 
 /-- Bounded-band side of §12 at `D = 1/4`: when `t * η(t) ≤ B`, exact time-sharing fraction
     `2 * η(t) / (1 + 2 * η(t))` yields `R_J(T, 1/4) ≤ 2 * t * η(t) / (1 + 2 * η(t)) ≤ 2 * B`. -/
@@ -2534,7 +2647,8 @@ theorem sparse_cyclic_bounded_band_12 (η : ℕ → ℚ) (B : ℚ)
     R_J T (1 / 4) (by norm_num) ≤
       2 * (t : ℝ) * (η t : ℝ) / (1 + 2 * (η t : ℝ)) ∧
     R_J T (1 / 4) (by norm_num) ≤ 2 * (B : ℝ) := by
-  rcases hT with ⟨_, hη_pos, _, hX_eq, _, dist, _, _, _, _, hdist_band, hq_end⟩
+  classical
+  rcases hT with ⟨_, hη_pos, _, hX_eq, hA_eq, dist, _, _, _, _, hdist_band, hq_end⟩
   have hB_band := (hband t ht).2.2
   let D2 : ℚ := 1 / 4 + η t / 2
   have hD2_pos : 0 ≤ D2 := by dsimp [D2]; linarith
@@ -2562,7 +2676,8 @@ theorem sparse_cyclic_bounded_band_12 (η : ℕ → ℚ) (B : ℚ)
       have hfeas : HasJCoverSize T 1 D2 1 := by
         refine ⟨le_rfl, fun _ => Finset.univ, fun u => ⟨0, Finset.mem_univ u⟩, fun _ => ?_⟩
         refine ⟨fun _ _ => unif2, fun u _ q => ?_⟩
-        obtain ⟨u0, v0, huv, hc0, hc1⟩ := hq_end (q 0)
+        obtain ⟨u0, v0, huv, hc⟩ := hq_end (q 0)
+        obtain ⟨hc0, hc1⟩ := hc ⟨0, by omega⟩ ⟨1, by omega⟩ rfl rfl
         let eA : Fin 2 ≃ Fin T.A :=
           { toFun := fun a => ⟨a.1, by omega⟩
             invFun := fun a => ⟨a.1, by omega⟩
@@ -2603,9 +2718,11 @@ theorem sparse_cyclic_bounded_band_12 (η : ℕ → ℚ) (B : ℚ)
         exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one T b' D2 hD2_pos))
           (Nat.cast_nonneg _)⟩
     have hle0 : R_J T D2 hD2_pos ≤ 0 := by
+      unfold R_J
       have h1 := ciInf_le hbdd 1
       rw [hKJ1] at h1
-      simpa using h1
+      simp only [PNat.one_coe, Nat.cast_one, log2_one, zero_div] at h1
+      exact h1
     exact le_antisymm hle0 (R_J_nonneg T D2 hD2_pos)
   let lam : ℚ := (2 * η t) / (1 + 2 * η t)
   have hden_pos : 0 < 1 + 2 * η t := by linarith
@@ -2704,6 +2821,7 @@ def sparseCyclicTable (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
   let M : ℕ := 2 ^ h
   let hM : 0 < M := pow_pos (by decide) h
   let N : ℕ := 2 ^ (h + J)
+  let hN : 0 < N := pow_pos (by decide) (h + J)
   let proj : Fin N → Fin M := fun z => ⟨z.1 % M, Nat.mod_lt _ hM⟩
   { X := N
     Q := N * N
@@ -2735,7 +2853,6 @@ def sparseCyclicTable (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
             linarith
           have hdiv1 : -(1 / 10 : ℚ) ≤
               (W₀ (cycSub hM (proj u) (proj v)) : ℚ) / (2 * (J : ℚ)) := by
-            rw [neg_div]
             have := div_le_div_of_nonneg_right hWq1 (by positivity : (0 : ℚ) ≤ 2 * (J : ℚ))
             linarith [neg_div (B_int : ℚ) (2 * (J : ℚ))]
           have hdiv2 : (W₀ (cycSub hM (proj u) (proj v)) : ℚ) / (2 * (J : ℚ)) ≤ 1 / 10 := by
@@ -2767,6 +2884,7 @@ lemma sparseCyclicTable_isMetric12 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
   let M : ℕ := 2 ^ h
   let hM : 0 < M := pow_pos (by decide) h
   let N : ℕ := 2 ^ (h + J)
+  let hN : 0 < N := pow_pos (by decide) (h + J)
   let proj : Fin N → Fin M := fun z => ⟨z.1 % M, Nat.mod_lt _ hM⟩
   have hJ_pos : (0 : ℚ) < (J : ℚ) := Nat.cast_pos.mpr (by omega)
   have hband_div : (B_int : ℚ) / (2 * (J : ℚ)) < η := by
@@ -2805,7 +2923,6 @@ lemma sparseCyclicTable_isMetric12 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
       have h1 : (B_int : ℚ) * 10 ≤ 2 * (J : ℚ) := by exact_mod_cast (by omega : B_int * 10 ≤ 2 * J)
       linarith
     have hdiv1 : -(1 / 10 : ℚ) ≤ (W₀ (cycSub hM (proj x) (proj y)) : ℚ) / (2 * (J : ℚ)) := by
-      rw [neg_div]
       have := div_le_div_of_nonneg_right hWq1 (by positivity : (0 : ℚ) ≤ 2 * (J : ℚ))
       linarith [neg_div (B_int : ℚ) (2 * (J : ℚ))]
     have hdiv2 : (W₀ (cycSub hM (proj x) (proj y)) : ℚ) / (2 * (J : ℚ)) ≤ 1 / 10 := by
@@ -2845,7 +2962,7 @@ lemma sparseCyclicTable_isMetric12 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
       · intro heq
         have hs := cycSub_cycAdd T.hX c x y
         rw [heq, cycSub_self] at hs
-        have hzero : cycSub T.hX x y = 0 → x = y := by
+        have hzero : cycSub T.hX x y = ⟨0, T.hX⟩ → x = y := by
           intro h0
           have hv := congrArg Fin.val h0
           dsimp [cycSub] at hv
@@ -2871,9 +2988,11 @@ lemma sparseCyclicTable_isMetric12 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
   · intro q
     have hne_pair := sparsePairOfQ_ne h J (by omega) q
     refine ⟨(sparsePairOfQ h J (by omega) q).1, (sparsePairOfQ h J (by omega) q).2,
-      hne_pair, fun x => ?_, fun x => ?_⟩
-    · dsimp [T, sparseCyclicTable]; rfl
-    · dsimp [T, sparseCyclicTable]; rfl
+      hne_pair, fun a0 a1 ha0 ha1 => ⟨fun x => ?_, fun x => ?_⟩⟩
+    · dsimp [T, sparseCyclicTable]; simp [ha0]
+    · dsimp [T, sparseCyclicTable]
+      have ha1_ne : a1.1 ≠ 0 := by omega
+      simp [ha1_ne]
 
 /-- Endpoint inequality `(12.3)` for `sparseCyclicTable` (`0 ≤ t ≤ 1/2`, `J ≥ 5B`). -/
 lemma sparse_cyclic_endpoint_ineq_12_3 (J B : ℝ) (t W EW : ℝ)
@@ -2900,9 +3019,26 @@ lemma sparse_cyclic_endpoint_ineq_12_3 (J B : ℝ) (t W EW : ℝ)
 noncomputable def cycPsi {h b : ℕ} (hM : 0 < 2 ^ h) (W₀ : Fin (2 ^ h) → ℤ)
     (F : Finset (Word (2 ^ h) b)) : ℝ :=
   if hF : F.Nonempty then
-    Finset.univ.sup' (⟨⟨⟨hF.some, hF.some_mem⟩, ⟨hF.some, hF.some_mem⟩⟩, Finset.mem_univ _⟩)
+    Finset.univ.sup'
+      (⟨⟨⟨hF.choose, hF.choose_spec⟩, ⟨hF.choose, hF.choose_spec⟩⟩, Finset.mem_univ _⟩)
       (fun p : F × F => ∑ i : Fin b, (W₀ (cycSub hM (p.1.1 i) (p.2.1 i)) : ℝ))
   else 0
+
+lemma le_cycPsi {h b : ℕ} (hM : 0 < 2 ^ h) (W₀ : Fin (2 ^ h) → ℤ)
+    {F : Finset (Word (2 ^ h) b)} (hF : F.Nonempty)
+    {u v : Word (2 ^ h) b} (hu : u ∈ F) (hv : v ∈ F) :
+    ∑ i : Fin b, (W₀ (cycSub hM (u i) (v i)) : ℝ) ≤ cycPsi hM W₀ F := by
+  rw [cycPsi, dite_cond_eq_true (eq_true hF)]
+  exact Finset.le_sup' (fun p : F × F =>
+    ∑ i : Fin b, (W₀ (cycSub hM (p.1.1 i) (p.2.1 i)) : ℝ))
+    (Finset.mem_univ (⟨u, hu⟩, ⟨v, hv⟩))
+
+lemma cycPsi_le_of_forall {h b : ℕ} (hM : 0 < 2 ^ h) (W₀ : Fin (2 ^ h) → ℤ)
+    {F : Finset (Word (2 ^ h) b)} (hF : F.Nonempty) {C : ℝ}
+    (hbound : ∀ u ∈ F, ∀ v ∈ F, ∑ i : Fin b, (W₀ (cycSub hM (u i) (v i)) : ℝ) ≤ C) :
+    cycPsi hM W₀ F ≤ C := by
+  rw [cycPsi, dite_cond_eq_true (eq_true hF)]
+  exact Finset.sup'_le _ _ (fun p _ => hbound p.1.1 p.1.2 p.2.1 p.2.2)
 
 /-- Pressure `P_W` of cyclic score `W₀` on `Fin (2^h)`. -/
 noncomputable def cycPW (h : ℕ) (W₀ : Fin (2 ^ h) → ℤ) : ℝ :=
@@ -2919,10 +3055,10 @@ lemma cycAdd_eq_iff_cycSub {M : ℕ} (hM : 0 < M) (c u v : Fin M) :
     cycAdd hM c u = v ↔ c = cycSub hM v u := by
   constructor
   · intro heq
-    have hsub := cycSub_cycAdd hM c u 0
-    have h0 : cycAdd hM c 0 = c := by
+    have hsub := cycSub_cycAdd hM c u ⟨0, hM⟩
+    have h0 : cycAdd hM c ⟨0, hM⟩ = c := by
       ext; dsimp [cycAdd]; simp [Nat.mod_eq_of_lt c.2]
-    have h1 : cycSub hM u 0 = u := by
+    have h1 : cycSub hM u ⟨0, hM⟩ = u := by
       ext; dsimp [cycSub]; simp [Nat.add_mod_right, Nat.mod_eq_of_lt u.2]
     rw [heq, h0, h1] at hsub
     exact hsub.symm
@@ -2964,14 +3100,12 @@ lemma cycSub_inj_right {M : ℕ} (hM : 0 < M) (a u₁ u₂ : Fin M)
 lemma cycPsi_nonneg_of_zero {h b : ℕ} (hM : 0 < 2 ^ h) (W₀ : Fin (2 ^ h) → ℤ)
     (hW_zero : W₀ 0 = 0) {F : Finset (Word (2 ^ h) b)} (hF : F.Nonempty) :
     0 ≤ cycPsi hM W₀ F := by
-  dsimp [cycPsi]
-  simp only [hF, ↓reduceDIte]
-  let u0 : F := ⟨hF.some, hF.some_mem⟩
-  have h0 : ∑ i : Fin b, (W₀ (cycSub hM (u0.1 i) (u0.1 i)) : ℝ) = 0 := by
+  let u0 := hF.choose
+  have hu0 : u0 ∈ F := hF.choose_spec
+  have h0 : ∑ i : Fin b, (W₀ (cycSub hM (u0 i) (u0 i)) : ℝ) = 0 := by
     refine Finset.sum_eq_zero (fun i _ => ?_)
-    rw [cycSub_self, hW_zero, Int.cast_zero]
-  have hle := Finset.le_sup' (fun p : F × F =>
-    ∑ i : Fin b, (W₀ (cycSub hM (p.1.1 i) (p.2.1 i)) : ℝ)) (Finset.mem_univ (u0, u0))
+    rw [cycSub_self, show (⟨0, hM⟩ : Fin (2 ^ h)) = 0 from rfl, hW_zero, Int.cast_zero]
+  have hle := le_cycPsi hM W₀ hF hu0 hu0
   linarith
 
 lemma cycAW_nonempty {h : ℕ} (W₀ : Fin (2 ^ h) → ℤ) (hW_zero : W₀ 0 = 0) :
@@ -2980,16 +3114,14 @@ lemma cycAW_nonempty {h : ℕ} (W₀ : Fin (2 ^ h) → ℤ) (hW_zero : W₀ 0 = 
         r = log2 (F.card : ℝ) / (b.1 : ℝ) }.Nonempty := by
   let u0 : Word (2 ^ h) 1 := fun _ => ⟨0, pow_pos (by decide) h⟩
   let F0 : Finset (Word (2 ^ h) 1) := {u0}
-  refine ⟨0, 1, F0, ⟨u0, Finset.mem_singleton_self u0⟩, ?_, ?_⟩
-  · dsimp [cycPsi]
-    have hF0 : F0.Nonempty := ⟨u0, Finset.mem_singleton_self u0⟩
-    simp only [hF0, ↓reduceDIte]
-    refine Finset.sup'_le _ _ (fun p _ => ?_)
-    have hp1 : p.1.1 = u0 := Finset.mem_singleton.mp p.1.2
-    have hp2 : p.2.1 = u0 := Finset.mem_singleton.mp p.2.2
-    rw [hp1, hp2]
-    simp [cycSub_self, hW_zero]
-  · simp [F0]
+  have hF0 : F0.Nonempty := ⟨u0, Finset.mem_singleton_self u0⟩
+  refine ⟨0, 1, F0, hF0, ?_, ?_⟩
+  · refine cycPsi_le_of_forall (pow_pos (by decide) h) W₀ hF0 (fun u hu v hv => ?_)
+    rw [Finset.mem_singleton.mp hu, Finset.mem_singleton.mp hv]
+    refine Finset.sum_nonpos (fun i _ => ?_)
+    rw [cycSub_self, show (⟨0, pow_pos (by decide) h⟩ : Fin (2 ^ h)) = 0 from rfl,
+      hW_zero, Int.cast_zero]
+  · simp only [F0, Finset.card_singleton, Nat.cast_one, log2_one, zero_div]
 
 lemma cycPW_bddAbove {h : ℕ} (W₀ : Fin (2 ^ h) → ℤ) (hW_zero : W₀ 0 = 0) :
     BddAbove { r : ℝ | ∃ (b : ℕ+) (F : Finset (Word (2 ^ h) b.1)),
@@ -3001,7 +3133,7 @@ lemma cycPW_bddAbove {h : ℕ} (W₀ : Fin (2 ^ h) → ℤ) (hW_zero : W₀ 0 = 
   have hcard_le : (F.card : ℝ) ≤ (2 : ℝ) ^ (h * b.1) := by
     have h1 : F.card ≤ Fintype.card (Word (2 ^ h) b.1) := Finset.card_le_univ _
     have h2 : Fintype.card (Word (2 ^ h) b.1) = (2 ^ h) ^ b.1 := by
-      simp [Fintype.card_fun, Fintype.card_fin]
+      simp only [Fintype.card_fun, Fintype.card_fin]
     have h3 : (2 ^ h) ^ b.1 = 2 ^ (h * b.1) := (pow_mul 2 h b.1).symm
     rw [h2, h3] at h1
     exact_mod_cast h1
@@ -3099,7 +3231,7 @@ lemma shannonEntropy_word_le_sum {X b : ℕ} {μ : Word X b → ℝ} (hμ : IsPr
           rw [hlog_prod, div_eq_mul_inv, Finset.sum_mul]
           refine Finset.sum_congr rfl (fun i _ => ?_)
           simp [(hmi_pos i).ne', div_eq_mul_inv]
-        rw [hlogq, Finset.mul_sum]
+        rw [hlogq, mul_sub, Finset.mul_sum]
         ring
     simp_rw [hterm, Finset.sum_sub_distrib]
     have hsum_marg :
@@ -3178,12 +3310,8 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
             exact cycSub_cycAdd hM (c i) (u i) (v i)
           simp_rw [hsub_eq]
           have hle_psi :
-              ∑ i : Fin b'.1, (W₀ (cycSub hM (u i) (v i)) : ℝ) ≤ cycPsi hM W₀ F' := by
-            dsimp [cycPsi]
-            simp only [hF', ↓reduceDIte]
-            exact Finset.le_sup' (fun p : F' × F' =>
-              ∑ i : Fin b'.1, (W₀ (cycSub hM (p.1.1 i) (p.2.1 i)) : ℝ))
-              (Finset.mem_univ (⟨u, huF⟩, ⟨v, hvF⟩))
+              ∑ i : Fin b'.1, (W₀ (cycSub hM (u i) (v i)) : ℝ) ≤ cycPsi hM W₀ F' :=
+            le_cycPsi hM W₀ hF' huF hvF
           exact le_trans hle_psi hF'_psi
         have hEW_sum_le0 :
             ∑ i : Fin b'.1,
@@ -3409,7 +3537,8 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                 · subst hx
                   simp [sparseCycDist, huv, W_uv, u0, v0]
                 · simp [hx]
-              simp_rw [hterm, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+              simp_rw [hterm, Finset.sum_ite_eq']
+              simp only [Finset.mem_univ, ↓reduceIte]
             have hc_1 :
                 ∑ x : Fin N, μ_i x * (T_cyc.c x q ⟨1, by decide⟩ : ℝ) =
                   μ_i v0 * ((1 / 2 : ℝ) + W_uv / (2 * (J : ℝ))) := by
@@ -3422,7 +3551,8 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                 · subst hx
                   simp [sparseCycDist, huv, W_uv, u0, v0]
                 · simp [hx]
-              simp_rw [hterm, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+              simp_rw [hterm, Finset.sum_ite_eq']
+              simp only [Finset.mem_univ, ↓reduceIte]
             have hle0 : h_q T_cyc μ_i q ≤ μ_i u0 * ((1 / 2 : ℝ) + W_uv / (2 * (J : ℝ))) := by
               rw [← hc_0]
               exact Finset.inf'_le _ (Finset.mem_univ ⟨0, by decide⟩)
@@ -3476,14 +3606,14 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
       rw [div_le_one (pow_pos hM_pos _)]
       have h1 : F'.card ≤ Fintype.card (Word M b'.1) := Finset.card_le_univ _
       have h2 : Fintype.card (Word M b'.1) = M ^ b'.1 := by
-        simp [Fintype.card_fun, Fintype.card_fin]
+        simp only [Fintype.card_fun, Fintype.card_fin]
       rw [h2] at h1
       exact_mod_cast h1
     let π_c : Word M b'.1 → ℝ := fun _ => ((M : ℝ) ^ b'.1)⁻¹
     have hπ_nn : ∀ c, 0 ≤ π_c c := fun _ => inv_nonneg.mpr (pow_nonneg hM_pos.le _)
     have hπ_sum : ∑ c : Word M b'.1, π_c c = 1 := by
       have hcard : Fintype.card (Word M b'.1) = M ^ b'.1 := by
-        simp [Fintype.card_fun, Fintype.card_fin]
+        simp only [Fintype.card_fun, Fintype.card_fin]
       rw [Finset.sum_const, Finset.card_univ, hcard, nsmul_eq_mul, Nat.cast_pow]
       exact mul_inv_cancel₀ (pow_pos hM_pos _).ne'
     have hcov_pt : ∀ z ∈ (Finset.univ : Finset (Word N b'.1)),
@@ -3516,7 +3646,7 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
     let K : ℕ := Nat.ceil ((1 + Real.log ((N : ℝ) ^ b'.1)) / P_cov)
     have hK_ineq : ((Finset.univ : Finset (Word N b'.1)).card : ℝ) * (1 - P_cov) ^ K < 1 := by
       have hcard_eq : (Finset.univ : Finset (Word N b'.1)).card = N ^ b'.1 := by
-        simp [Fintype.card_fun, Fintype.card_fin]
+        simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin]
       rw [hcard_eq]
       have hNpow_ge1 : (1 : ℝ) ≤ (N : ℝ) ^ b'.1 := by
         have : (1 : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN
@@ -3591,18 +3721,16 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
     let Fk : Finset (Word M kb.1) :=
       Finset.image e_kb (Fintype.piFinset (fun _ : Fin k.1 => F))
     have hFk_ne : Fk.Nonempty := by
-      let u0 := hF.some
+      let u0 := hF.choose
       refine ⟨e_kb (fun _ => u0), Finset.mem_image.mpr ⟨fun _ => u0, ?_, rfl⟩⟩
-      exact Fintype.mem_piFinset.mpr (fun _ => hF.some_mem)
+      exact Fintype.mem_piFinset.mpr (fun _ => hF.choose_spec)
     have hFk_card : Fk.card = F.card ^ k.1 := by
       rw [Finset.card_image_of_injective _ e_kb.injective, Fintype.card_piFinset]
       simp
     have hFk_psi : cycPsi hM W₀ Fk ≤ 0 := by
-      dsimp [cycPsi]
-      simp only [hFk_ne, ↓reduceDIte]
-      refine Finset.sup'_le _ _ (fun p _ => ?_)
-      obtain ⟨w1, hw1, hpw1⟩ := Finset.mem_image.mp p.1.2
-      obtain ⟨w2, hw2, hpw2⟩ := Finset.mem_image.mp p.2.2
+      refine cycPsi_le_of_forall hM W₀ hFk_ne (fun u1 hu1 u2 hu2 => ?_)
+      obtain ⟨w1, hw1, hpw1⟩ := Finset.mem_image.mp hu1
+      obtain ⟨w2, hw2, hpw2⟩ := Finset.mem_image.mp hu2
       rw [← hpw1, ← hpw2]
       have hsplit :
           ∑ i : Fin kb.1, (W₀ (cycSub hM (e_kb w1 i) (e_kb w2 i)) : ℝ) =
@@ -3618,12 +3746,8 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
       refine Finset.sum_nonpos (fun r _ => ?_)
       have hw1r : w1 r ∈ F := (Fintype.mem_piFinset.mp hw1) r
       have hw2r : w2 r ∈ F := (Fintype.mem_piFinset.mp hw2) r
-      have hle_psi : ∑ j : Fin b.1, (W₀ (cycSub hM (w1 r j) (w2 r j)) : ℝ) ≤ cycPsi hM W₀ F := by
-        dsimp [cycPsi]
-        simp only [hF, ↓reduceDIte]
-        exact Finset.le_sup' (fun q : F × F =>
-          ∑ j : Fin b.1, (W₀ (cycSub hM (q.1.1 j) (q.2.1 j)) : ℝ))
-          (Finset.mem_univ (⟨w1 r, hw1r⟩, ⟨w2 r, hw2r⟩))
+      have hle_psi : ∑ j : Fin b.1, (W₀ (cycSub hM (w1 r j) (w2 r j)) : ℝ) ≤ cycPsi hM W₀ F :=
+        le_cycPsi hM W₀ hF hw1r hw2r
       exact le_trans hle_psi hF_psi
     have hK_ub := hstep_b kb Fk hFk_ne hFk_psi
     have hbdd : BddBelow (Set.range (fun b' : ℕ+ =>
@@ -3638,7 +3762,8 @@ theorem sparse_cyclic_upper_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
     have hM_ge1 : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM
     have hF_le_M : (F.card : ℝ) ≤ (M : ℝ) ^ b.1 := by
       have h1 : F.card ≤ Fintype.card (Word M b.1) := Finset.card_le_univ _
-      have h2 : Fintype.card (Word M b.1) = M ^ b.1 := by simp [Fintype.card_fun, Fintype.card_fin]
+      have h2 : Fintype.card (Word M b.1) = M ^ b.1 := by
+        simp only [Fintype.card_fun, Fintype.card_fin]
       rw [h2] at h1
       exact_mod_cast h1
     have hFk_pos : (0 : ℝ) < (Fk.card : ℝ) := Nat.cast_pos.mpr hFk_ne.card_pos
@@ -3787,7 +3912,7 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
         have hbi_le : (Finset.univ.biUnion cov).card ≤ ∑ k : Fin K, (cov k).card :=
           Finset.card_biUnion_le
         have hcard_univ : (Finset.univ : Finset (Word N b.1)).card = N ^ b.1 := by
-          simp [Fintype.card_fun, Fintype.card_fin]
+          simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin]
         rw [hcard_univ] at hcard_le
         exact_mod_cast le_trans hcard_le hbi_le
       have hsum_lt : ∑ k : Fin K, ((cov k).card : ℝ) < (N ^ b.1 : ℝ) := by
@@ -3814,7 +3939,7 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
         have hlt := (z i).2
         have hNM : N = M * 2 ^ J := by dsimp [N, M]; rw [pow_add]
         rw [hNM] at hlt
-        exact Nat.div_lt_of_lt_mul (by rwa [mul_comm])⟩
+        exact Nat.div_lt_of_lt_mul hlt⟩
       have hinj : Set.InjOn tagW (fiber u : Set (Word N b.1)) := by
         intro z₁ hz₁ z₂ hz₂ heq
         have hz1p : projW z₁ = u := (Finset.mem_filter.mp hz₁).2
@@ -3828,13 +3953,13 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
           exact congrArg Fin.val (h1.trans h2.symm)
         have h1 := Nat.div_add_mod (z₁ i).1 M
         have h2 := Nat.div_add_mod (z₂ i).1 M
-        linarith
+        rw [← h1, ← h2, hdiv, hmod]
       have hcard_img : (Finset.image tagW (fiber u)).card = (fiber u).card :=
         Finset.card_image_of_injOn hinj
       have hcard_univ : (Finset.image tagW (fiber u)).card ≤ Fintype.card (Word (2 ^ J) b.1) :=
         Finset.card_le_univ _
       have hpow_card : Fintype.card (Word (2 ^ J) b.1) = (2 ^ J) ^ b.1 := by
-        simp [Fintype.card_fun, Fintype.card_fin]
+        simp only [Fintype.card_fun, Fintype.card_fin]
       omega
     let deficit : Word M b.1 → ℝ := fun u =>
       (b.1 : ℝ) * (J : ℝ) - log2 ((fiber u).card : ℝ)
@@ -3871,7 +3996,7 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
           intro i
           by_cases hww' : w i = w' i
           · simp only [hww', ↓reduceIte]
-            exact g_nonneg T_cyc (marginal_isProbDist hμ i).1
+            exact g_nonneg T_cyc (fun x => (marginal_isProbDist hμ i).1 x)
           · simp only [hww', ↓reduceIte]
             let q : Fin T_cyc.Q := finProdFinEquiv (w i, w' i)
             have hq_pair : sparsePairOfQ h J (by omega) q = (w i, w' i) :=
@@ -3903,7 +4028,13 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                 (1 / 2 : ℝ) + (W₀ (cycSub hM (u i) (v i)) : ℝ) / (2 * (J : ℝ)) := by
               dsimp [sparseCycDist]
               simp only [hww', ↓reduceIte]
-              rw [hwu i, hw'v i]
+              have hproj_w :
+                  (⟨(w i).1 % 2 ^ h, Nat.mod_lt _ (pow_pos (by decide) h)⟩ : Fin M) = u i :=
+                hwu i
+              have hproj_w' :
+                  (⟨(w' i).1 % 2 ^ h, Nat.mod_lt _ (pow_pos (by decide) h)⟩ : Fin M) = v i :=
+                hw'v i
+              rw [hproj_w, hproj_w']
               push_cast; rfl
             have hdist_nn : (0 : ℝ) ≤ (sparseCycDist h J W₀ (w i) (w' i) : ℝ) := by
               have hJ_posR : (0 : ℝ) < (J : ℝ) := Nat.cast_pos.mpr (by omega)
@@ -3916,10 +4047,12 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
               have hdiv : -(1 / 10 : ℝ) ≤ (W₀ (cycSub hM (u i) (v i)) : ℝ) / (2 * (J : ℝ)) := by
                 have := div_le_div_of_nonneg_right hWb (mul_pos two_pos hJ_posR).le
                 linarith [neg_div (B_int : ℝ) (2 * (J : ℝ))]
+              rw [hdist_eq]
               linarith
             have hhq_ge : (1 / 4 : ℝ) + (W₀ (cycSub hM (u i) (v i)) : ℝ) / (4 * (J : ℝ)) ≤
                 h_q T_cyc μ_i q := by
               refine Finset.le_inf' (fin_univ_nonempty T_cyc.hA) _ (fun a _ => ?_)
+              have ha_lt : a.1 < 2 := a.2
               have ha_case : a.1 = 0 ∨ a.1 = 1 := by omega
               rcases ha_case with ha0 | ha1
               · have hsum_a : ∑ x : Fin N, μ_i x * (T_cyc.c x q a : ℝ) =
@@ -3934,7 +4067,8 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                     by_cases hx : x = w i
                     · subst hx; simp
                     · simp [hx]
-                  simp_rw [hterm, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+                  simp_rw [hterm, Finset.sum_ite_eq']
+                  simp only [Finset.mem_univ, ↓reduceIte]
                 rw [hsum_a]
                 have h1 := mul_le_mul_of_nonneg_right hm_ge1 hdist_nn
                 rw [hdist_eq] at h1
@@ -3952,7 +4086,8 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                     by_cases hx : x = w' i
                     · subst hx; simp
                     · simp [hx]
-                  simp_rw [hterm, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+                  simp_rw [hterm, Finset.sum_ite_eq']
+                  simp only [Finset.mem_univ, ↓reduceIte]
                 rw [hsum_a]
                 have h1 := mul_le_mul_of_nonneg_right hm_ge2 hdist_nn
                 rw [hdist_eq] at h1
@@ -3974,7 +4109,8 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
           intro i
           by_cases hww' : w i = w' i
           · have heq_uv : u i = v i := by rw [← hwu i, ← hw'v i, hww']
-            simp [hww', heq_uv, cycSub_self, hW_zero]
+            rw [heq_uv, cycSub_self, show (⟨0, hM⟩ : Fin (2 ^ h)) = 0 from rfl, hW_zero]
+            simp [hww']
           · simp only [hww', ↓reduceIte, sub_zero]
             field [hJ_posR.ne']
         simp_rw [hterm_eq, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_const,
@@ -4148,7 +4284,9 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                   have ht := t.2
                   have hu := (w_u i).2
                   have hNM : N = M * 2 ^ J := by dsimp [N, M]; rw [pow_add]
-                  have h1 : t.1 * M + (w_u i).1 < (t.1 + 1) * M := by linarith
+                  have h1 : t.1 * M + (w_u i).1 < (t.1 + 1) * M := by
+                    rw [Nat.add_mul, Nat.one_mul]
+                    exact Nat.add_lt_add_left hu (t.1 * M)
                   have h2 : (t.1 + 1) * M ≤ (2 ^ J) * M := Nat.mul_le_mul_right M ht
                   rw [hNM, mul_comm M (2 ^ J)]
                   exact lt_of_lt_of_le h1 h2⟩, by
@@ -4159,7 +4297,7 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                   have hz := z.1.2
                   have hNM : N = M * 2 ^ J := by dsimp [N, M]; rw [pow_add]
                   rw [hNM] at hz
-                  exact Nat.div_lt_of_lt_mul (by rwa [mul_comm])⟩
+                  exact Nat.div_lt_of_lt_mul hz⟩
                 left_inv := fun t => by
                   ext
                   have hu := (w_u i).2
@@ -4168,7 +4306,7 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
                   ext
                   have hp : (z.1.1 % M) = (w_u i).1 := congrArg Fin.val z.2
                   have hd := Nat.div_add_mod z.1.1 M
-                  linarith }
+                  rw [Nat.mul_comm, ← hp, hd] }
             rw [← Fintype.card_congr e, Fintype.card_fin]
           have hS_i_ne : Nonempty S_i := by
             have h0 : 0 < Fintype.card S_i := by rw [hS_i_card]; exact pow_pos (by decide) J
@@ -4303,22 +4441,18 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
       by_cases hUk : (Uk k).Nonempty
       · have hb_pos : (0 : ℝ) < (b.1 : ℝ) := Nat.cast_pos.mpr b.2
         have hpsi_le : cycPsi hM W₀ (Uk k) ≤ ((k : ℝ) + 2) * (b.1 : ℝ) := by
-          dsimp [cycPsi]
-          simp only [hUk, ↓reduceDIte]
-          refine Finset.sup'_le _ _ (fun p _ => ?_)
-          have hu1 := (Finset.mem_filter.mp p.1.2).2
-          have hu2 := (Finset.mem_filter.mp p.2.2).2
-          have hd1 : deficit p.1.1 < ((k : ℝ) + 1) * (b.1 : ℝ) := by
-            have hlt : deficit p.1.1 / (b.1 : ℝ) < (bucket p.1.1 : ℝ) + 1 :=
-              Nat.lt_floor_add_one _
-            rw [hu1.2] at hlt
+          refine cycPsi_le_of_forall hM W₀ hUk (fun u1 hu1 u2 hu2 => ?_)
+          have hfu1 := (Finset.mem_filter.mp hu1).2
+          have hfu2 := (Finset.mem_filter.mp hu2).2
+          have hd1 : deficit u1 < ((k : ℝ) + 1) * (b.1 : ℝ) := by
+            have hlt : deficit u1 / (b.1 : ℝ) < (bucket u1 : ℝ) + 1 := Nat.lt_floor_add_one _
+            rw [hfu1.2] at hlt
             exact (div_lt_iff₀ hb_pos).mp hlt
-          have hd2 : deficit p.2.1 < ((k : ℝ) + 1) * (b.1 : ℝ) := by
-            have hlt : deficit p.2.1 / (b.1 : ℝ) < (bucket p.2.1 : ℝ) + 1 :=
-              Nat.lt_floor_add_one _
-            rw [hu2.2] at hlt
+          have hd2 : deficit u2 < ((k : ℝ) + 1) * (b.1 : ℝ) := by
+            have hlt : deficit u2 / (b.1 : ℝ) < (bucket u2 : ℝ) + 1 := Nat.lt_floor_add_one _
+            rw [hfu2.2] at hlt
             exact (div_lt_iff₀ hb_pos).mp hlt
-          have hpd := hpair_deficit p.1.1 p.2.1 hu1.1 hu2.1
+          have hpd := hpair_deficit u1 u2 hfu1.1 hfu2.1
           linarith
         have hUk_card_le : ((Uk k).card : ℝ) ≤
             (2 : ℝ) ^ ((b.1 : ℝ) * (cycPW h W₀ + (k : ℝ) + 2)) := by
@@ -4470,7 +4604,7 @@ theorem sparse_cyclic_lower_12_3 (h J : ℕ) (hh : 1 ≤ h) (hJ : 1 ≤ J)
     have h2 := hN0 n hN0_le
     rw [Real.dist_eq] at h2
     have hlt := (abs_lt.mp h2).2
-    simp only [hn_pos, ↓reduceDIte] at hlt
+    rw [dite_cond_eq_true (eq_true hn_pos)] at hlt
     linarith
   refine le_of_forall_pos_le_add (fun ε hε => ?_)
   linarith [hbound_eps ε hε]
@@ -4537,6 +4671,7 @@ theorem metr_prescribed_band_bounded_21_2 (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1)
       (t : ℝ) * (η t : ℝ) / (2 * (D : ℝ) + (η t : ℝ)) ∧
     R_J T.toLossTable D hD0.le ≤ (B : ℝ) / (2 * (D : ℝ)) ∧
     R_J T.toLossTable D hD0.le ≤ (B : ℝ) / (2 * (D : ℝ)) + 1 := by
+  classical
   have _ := hD1
   have hη_spec := hband t ht
   have hη_pos : 0 < η t := hη_spec.1
@@ -4564,14 +4699,16 @@ theorem metr_prescribed_band_bounded_21_2 (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1)
         let y0 : Fin T.X := ⟨a0.1, Nat.lt_of_lt_of_eq a0.2 T.eq_dim⟩
         have hle_H : (T.c (u 0) (q 0) a0 : ℝ) ≤ (H_t : ℝ) := by
           by_cases hxy : (u 0).1 = y0.1
-          · have ha_eq : a0 = ⟨(u 0).1, T.eq_dim ▸ (u 0).2⟩ := Fin.ext hxy.symm
-            rw [ha_eq, T.diag_zero]
-            simpa using Rat.cast_nonneg.mpr hHt_pos
+          · have ha_eq : a0 = ⟨(u 0).1, Nat.lt_of_lt_of_eq (u 0).2 T.eq_dim.symm⟩ :=
+              Fin.ext hxy.symm
+            rw [ha_eq, T.diag_zero, Rat.cast_zero]
+            exact Rat.cast_nonneg.mpr hHt_pos
           · have ha_eq : a0 = ⟨y0.1, Nat.lt_of_lt_of_eq y0.2 T.eq_dim.symm⟩ := Fin.ext rfl
             rw [ha_eq]
             rcases hT.2.2.2 (u 0) y0 (q 0) hxy with hl | hh
-            · rw [hl]; exact_mod_cast hT.2.1.le
+            · rw [hl]; exact_mod_cast (by linarith [hη_pos] : D - η t / 2 ≤ H_t)
             · rw [hh]
+              exact le_rfl
         simp only [PNat.one_coe, Nat.cast_one, one_mul]
         exact hle_H
       exact Nat.find_min' (exists_exact_J_cover T.toLossTable 1 H_t hHt_pos)
@@ -4583,9 +4720,11 @@ theorem metr_prescribed_band_bounded_21_2 (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1)
         exact div_nonneg (log2_nonneg (by exact_mod_cast K_J_ge_one T.toLossTable b' H_t hHt_pos))
           (Nat.cast_nonneg _)⟩
     have hle0 : R_J T.toLossTable H_t hHt_pos ≤ 0 := by
+      unfold R_J
       have h1 := ciInf_le hbdd 1
       rw [hKJ1] at h1
-      simpa using h1
+      simp only [PNat.one_coe, Nat.cast_one, log2_one, zero_div] at h1
+      exact h1
     exact le_antisymm hle0 (R_J_nonneg T.toLossTable H_t hHt_pos)
   let lam : ℚ := η t / (2 * D + η t)
   have hden_pos : 0 < 2 * D + η t := by linarith
@@ -4797,8 +4936,13 @@ theorem metr_prescribed_band_unbounded_21_2 (D : ℚ) (hD0 : 0 < D) (hD1 : D < 1
       (by norm_num) (by norm_num) hS_log).2.1
     have hD_eq : L_t + (H_t - L_t) * (1 / 2 : ℚ) = D := by
       dsimp [L_t, H_t]; ring
-    convert htr using 2
-    exact hD_eq.symm
+    let Tplus := metricExtensionTable ρ L_t H_t N Y (defaultSurj ρ.A Y ρ.hA)
+      hLt0 hLtH hH2L hHt1 hN2
+    have hcongr : ∀ {D₁ D₂ : ℚ} (h1 : 0 ≤ D₁) (h2 : 0 ≤ D₂), D₁ = D₂ →
+        R_J Tplus.toLossTable D₁ h1 = R_J Tplus.toLossTable D₂ h2 := by
+      intro D₁ D₂ h1 h2 heq; subst heq; rfl
+    rw [← hcongr _ hD0.le hD_eq]
+    exact htr
 
 end PrescribedBandwidth
 
@@ -4903,7 +5047,8 @@ theorem base54_rate_formula :
           · by_cases h2 : S = S1
             · subst h2; simp [h1]
             · simp [h1, h2]
-        simp_rw [hsplit, Finset.sum_add_distrib, Finset.sum_ite_eq', hS02, hS1, ↓reduceIte]
+        simp_rw [hsplit, Finset.sum_add_distrib, Finset.sum_ite_eq']
+        simp only [hS02, hS1, ↓reduceIte]
         norm_num
       rw [← hz_sum]
       exact csInf_le ⟨0, fun v ⟨z', hz', hv⟩ => hv ▸ Finset.sum_nonneg (fun S _ => hz'.1 S)⟩
@@ -4958,22 +5103,23 @@ theorem base54_rate_formula :
       ht_ge2 := le_rfl
       hpair := fun x₁ x₂ hx => by
         fin_cases x₁ <;> fin_cases x₂
-        · simp [edge54] at hx
+        · exact absurd hx (by decide)
         · exact ⟨0, fun a => by fin_cases a <;> simp [base54]⟩
-        · simp [edge54] at hx
+        · exact absurd hx (by decide)
         · exact ⟨0, fun a => by fin_cases a <;> simp [base54]⟩
-        · simp [edge54] at hx
+        · exact absurd hx (by decide)
         · exact ⟨1, fun a => by fin_cases a <;> simp [base54]⟩
-        · simp [edge54] at hx
+        · exact absurd hx (by decide)
         · exact ⟨1, fun a => by fin_cases a <;> simp [base54]⟩
-        · simp [edge54] at hx
+        · exact absurd hx (by decide)
       his_zero := fun S hS q => by
         fin_cases q
         · by_cases h0 : (0 : Fin 3) ∈ S
           · refine ⟨1, fun x hx => ?_, fun x => exact_mod_cast (base54.h_bounds x 0 1).2⟩
             have hx1 : x ≠ 1 := by
               intro heq; subst heq
-              have he := hS 0 h0 1 hx; simp [edge54] at he
+              have he := hS 0 h0 1 hx
+              exact absurd he (by decide)
             have hv : x.1 ≠ 1 := fun h => hx1 (Fin.ext h)
             simp [base54, hv]
           · refine ⟨0, fun x hx => ?_, fun x => exact_mod_cast (base54.h_bounds x 0 0).2⟩
@@ -4984,7 +5130,8 @@ theorem base54_rate_formula :
           · refine ⟨1, fun x hx => ?_, fun x => exact_mod_cast (base54.h_bounds x 1 1).2⟩
             have hx2 : x ≠ 2 := by
               intro heq; subst heq
-              have he := hS 1 h1 2 hx; simp [edge54] at he
+              have he := hS 1 h1 2 hx
+              exact absurd he (by decide)
             have hv : x.1 ≠ 2 := fun h => hx2 (Fin.ext h)
             simp [base54, hv]
           · refine ⟨0, fun x hx => ?_, fun x => exact_mod_cast (base54.h_bounds x 1 0).2⟩
@@ -5091,7 +5238,7 @@ theorem witness_54x54_metric :
         (2 : ℝ) ^ (-(4 : ℝ) * ((1 / 2 : ℚ) / (1 - 1 / 2) : ℚ)) := by
     have hP : ((1 / 2 : ℚ) / (1 - 1 / 2) : ℚ) = 1 := by norm_num
     rw [hP]
-    push_cast
+    simp only [Rat.cast_one]
     rw [h21_eq1, h21_eq2]
   have hS_log : log2 (base54.X : ℝ) ≤ (4 : ℝ) * ((2 / 5 : ℚ) : ℝ) := by
     have hX3 : (base54.X : ℝ) = 3 := by simp [base54]

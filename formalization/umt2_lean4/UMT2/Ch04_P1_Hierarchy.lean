@@ -4043,8 +4043,11 @@ lemma V_b_lt_iff_exists_checkVbLt (T : LossTable) {d : LossTableData}
               rw [ratRepToRat_mul]
               push_cast
               have h1 : (0 : ℝ) ≤ (ratRepToRat (false, pCounts.getD idx.1 0, N_P) : ℝ) := by
-                simp [ratRepToRat]
-                split_ifs <;> positivity
+                rw [Rat.cast_nonneg]
+                simp only [ratRepToRat]
+                split_ifs
+                · exact le_rfl
+                · exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
               have hyu_eq : yU.getD (g * Xb + idx.1) (false, 0, 1) = yU_fn g idx.1 := by
                 rw [hyU_props.2.2 g hg idx.1 idx.2 (false, 0, 1)]
                 rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_range idx.2]
@@ -6464,32 +6467,36 @@ lemma R_b_div_lt_iff_exists_checkRbDivLt (T : LossTable) {d : LossTableData}
                       (s - (k : ℝ) / (N_s : ℝ)) * ((b.1 : ℝ) * (D : ℝ)) := by ring
                 rw [heq]
                 have h2 : -(s - (k : ℝ) / (N_s : ℝ)) * ((b.1 : ℝ) * (D : ℝ)) ≤
-                    |s - (k : ℝ) / (N_s : ℝ)| * ((b.1 : ℝ) * (D : ℝ)) := by
-                  rw [← neg_mul]
-                  exact mul_le_mul_of_nonneg_right (neg_le_abs _) (mul_nonneg hb_pos.le hD_posR.le)
+                    |s - (k : ℝ) / (N_s : ℝ)| * ((b.1 : ℝ) * (D : ℝ)) :=
+                  mul_le_mul_of_nonneg_right (neg_le_abs _) (mul_nonneg hb_pos.le hD_posR.le)
                 have h1 : C_b T b s - C_b T b ((k : ℝ) / (N_s : ℝ)) ≤
                     (b.1 : ℝ) * |s - (k : ℝ) / (N_s : ℝ)| := le_trans (le_abs_self _) hlip
                 calc
                   (C_b T b s - C_b T b ((k : ℝ) / (N_s : ℝ))) -
                       (s - (k : ℝ) / (N_s : ℝ)) * ((b.1 : ℝ) * (D : ℝ))
                       ≤ (b.1 : ℝ) * |s - (k : ℝ) / (N_s : ℝ)| +
-                          |s - (k : ℝ) / (N_s : ℝ)| * ((b.1 : ℝ) * (D : ℝ)) := by linarith
+                          |s - (k : ℝ) / (N_s : ℝ)| * ((b.1 : ℝ) * (D : ℝ)) := by
+                        linarith only [h1, h2]
                   _ = |s - (k : ℝ) / (N_s : ℝ)| * ((b.1 : ℝ) * (1 + (D : ℝ))) := by ring
                   _ ≤ (1 / (N_s : ℝ)) * ((b.1 : ℝ) * (1 + (D : ℝ))) :=
-                        mul_le_mul_of_nonneg_right hdiff_s (mul_nonneg hb_pos.le (by linarith))
+                        mul_le_mul_of_nonneg_right hdiff_s
+                          (mul_nonneg hb_pos.le (add_nonneg zero_le_one hD_posR.le))
                   _ = (b.1 : ℝ) * (1 + (D : ℝ)) / (N_s : ℝ) := by ring
                   _ < (ratRepToRat δ : ℝ) := hNs_δR
-              have hkC := (hgrid_lt ⟨k, hk_lt⟩).2
+              let kFin : Fin (K_max + 1) := ⟨k, hk_lt⟩
+              have hkC := (hgrid_lt kFin).2
               have hval_grid : C_b T b ((k : ℝ) / (N_s : ℝ)) -
-                  ((k : ℝ) / (N_s : ℝ)) * (b.1 : ℝ) * (D : ℝ) < valGrid ⟨k, hk_lt⟩ := by
-                dsimp [valGrid]
-                linarith
-              have hM_ge : valGrid ⟨k, hk_lt⟩ ≤ M_grid :=
-                Finset.le_sup' valGrid (Finset.mem_univ ⟨k, hk_lt⟩)
-              exact le_trans (by linarith : C_b T b s - s * (b.1 : ℝ) * (D : ℝ) ≤
-                M_grid + (ratRepToRat δ : ℝ)) (le_max_right _ _)
+                  ((k : ℝ) / (N_s : ℝ)) * (b.1 : ℝ) * (D : ℝ) < valGrid kFin := by
+                dsimp [valGrid, kFin]
+                linarith only [hkC]
+              have hM_ge : valGrid kFin ≤ M_grid :=
+                Finset.le_sup' (f := valGrid) (Finset.mem_univ kFin)
+              exact le_trans (by
+                linarith only [hval_diff, hval_grid, hM_ge] :
+                C_b T b s - s * (b.1 : ℝ) * (D : ℝ) ≤ M_grid + (ratRepToRat δ : ℝ))
+                (le_max_right _ _)
           rw [div_lt_iff₀ hb_pos]
-          linarith
+          exact lt_of_le_of_lt hRb_le hB_lt
 
 /-- Language of `(T, b, r)` satisfying `R_b(T, b, D) / b < r` (`0 < D`). -/
 def RbDivLtSet (D : ℚ) (_hD0 : 0 < D) : ℕ → Prop :=
