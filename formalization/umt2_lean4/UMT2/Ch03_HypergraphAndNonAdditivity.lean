@@ -13617,7 +13617,7 @@ theorem table342_deletions_additive :
             simp [dec, diracSimplex, dropInput342, table342, rawLoss342, *]
         rw [hlhs]
         split_ifs
-        · dsimp [D342, d342]; push_cast; rw [div_div]
+        · dsimp [D342, d342]; push_cast
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · exact Rat.cast_nonneg.mpr hD0
       exact Nat.find_min' (exists_exact_L_cover (dropInput342 1) 1 D342 hD0)
@@ -13662,7 +13662,7 @@ theorem table342_deletions_additive :
               ((dropInput342 2).c (u 0) (q 0) a : ℝ) = (1 / 7 : ℝ) * (48 / H342) := by
             rw [ch03_sum_fin2 (rfl : (dropInput342 2).A = 2)]
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu0, hq0]
-          rw [hlhs, ← mul_div_assoc]; dsimp [D342, d342]; push_cast; rw [div_div]
+          rw [hlhs, ← mul_div_assoc]; dsimp [D342, d342]; push_cast
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · have hlhs : ∑ a : Fin (dropInput342 2).A, (dec 0 (q 0)).probs a *
               ((dropInput342 2).c (u 0) (q 0) a : ℝ) = 0 := by
@@ -13673,7 +13673,7 @@ theorem table342_deletions_additive :
               ((dropInput342 2).c (u 0) (q 0) a : ℝ) = 6 / H342 := by
             rw [ch03_sum_fin2 (rfl : (dropInput342 2).A = 2)]
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu0, hq2]
-          rw [hlhs]; dsimp [D342, d342]; push_cast; rw [div_div]
+          rw [hlhs]; dsimp [D342, d342]; push_cast
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · have hlhs : ∑ a : Fin (dropInput342 2).A, (dec 0 (q 0)).probs a *
               ((dropInput342 2).c (u 0) (q 0) a : ℝ) = 0 := by
@@ -13684,7 +13684,7 @@ theorem table342_deletions_additive :
               ((dropInput342 2).c (u 0) (q 0) a : ℝ) = (6 / 7 : ℝ) * (8 / H342) := by
             rw [ch03_sum_fin2 (rfl : (dropInput342 2).A = 2)]
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu1, hq0]
-          rw [hlhs, ← mul_div_assoc]; dsimp [D342, d342]; push_cast; rw [div_div]
+          rw [hlhs, ← mul_div_assoc]; dsimp [D342, d342]; push_cast
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · have hlhs : ∑ a : Fin (dropInput342 2).A, (dec 0 (q 0)).probs a *
               ((dropInput342 2).c (u 0) (q 0) a : ℝ) = 0 := by
@@ -13700,7 +13700,7 @@ theorem table342_deletions_additive :
               ((dropInput342 2).c (u 0) (q 0) a : ℝ) = 6 / H342 := by
             rw [ch03_sum_fin2 (rfl : (dropInput342 2).A = 2)]
             simp [dec, mixE, diracSimplex, dropInput342, table342, rawLoss342, hu1, hq3]
-          rw [hlhs]; dsimp [D342, d342]; push_cast; rw [div_div]
+          rw [hlhs]; dsimp [D342, d342]; push_cast
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
       exact Nat.find_min' (exists_exact_L_cover (dropInput342 2) 1 D342 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput342 2).hX, hfeas⟩
@@ -16268,8 +16268,8 @@ theorem table323_minimality_and_control :
                 ∑ x : Fin (dropInput323 0).X, pW x * l (fun _ => x) :=
               le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q (dropInput323 0) pW q)
                 (Finset.mem_univ (⟨1, by decide⟩ : Fin (dropInput323 0).Q))) (hl1.2 pW hpW))
-            have hpW0 : pW ⟨0, by decide⟩ = 9 / (H323 : ℝ) := by dsimp [pW]; simp
-            have hpW1 : pW ⟨1, by decide⟩ = 1 - 9 / (H323 : ℝ) := by dsimp [pW]; simp
+            have hpW0 : pW ⟨0, by decide⟩ = 9 / (H323 : ℝ) := by dsimp [pW]
+            have hpW1 : pW ⟨1, by decide⟩ = 1 - 9 / (H323 : ℝ) := by dsimp [pW]
             have hl0_eq :
                 l (fun _ => (⟨0, by decide⟩ : Fin (dropInput323 0).X)) =
                   lr ⟨0, by decide⟩ / (H323 : ℝ) := by
@@ -16313,8 +16313,8 @@ theorem table323_minimality_and_control :
                 ∑ x : Fin (dropInput323 0).X, pW x * l (fun _ => x) :=
               le_trans hq1 (le_trans (Finset.le_sup' (fun q => h_q (dropInput323 0) pW q)
                 (Finset.mem_univ (⟨1, by decide⟩ : Fin (dropInput323 0).Q))) (hl1.2 pW hpW))
-            have hpW0 : pW ⟨0, by decide⟩ = 1 / 3 := by dsimp [pW]; simp
-            have hpW1 : pW ⟨1, by decide⟩ = 2 / 3 := by dsimp [pW]; simp
+            have hpW0 : pW ⟨0, by decide⟩ = 1 / 3 := by dsimp [pW]
+            have hpW1 : pW ⟨1, by decide⟩ = 2 / 3 := by dsimp [pW]
             have hl0_eq :
                 l (fun _ => (⟨0, by decide⟩ : Fin (dropInput323 0).X)) =
                   lr ⟨0, by decide⟩ / (H323 : ℝ) := by
@@ -16501,7 +16501,8 @@ theorem table323_minimality_and_control :
               ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 9 / (H323 : ℝ) := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 1).A = 3)]
             simp [dec, diracSimplex, dropInput323, table323, rawLoss323, hu0, hq0]
-          rw [hlhs]; dsimp [D323, d323]; push_cast; rw [div_div]; gcongr; norm_num
+          rw [hlhs]; dsimp [D323, d323]; push_cast
+          exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · have hlhs : ∑ a : Fin (dropInput323 1).A, (dec 0 (q 0)).probs a *
               ((dropInput323 1).c (u 0) (q 0) a : ℝ) = 0 := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 1).A = 3)]
@@ -16555,12 +16556,13 @@ theorem table323_minimality_and_control :
               ((dropInput323 2).c (u 0) (q 0) a : ℝ) = 9 / (H323 : ℝ) := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 2).A = 3)]
             simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323, hu0, hq0]
-          rw [hlhs]; dsimp [D323, d323]; push_cast; rw [div_div]; gcongr; norm_num
+          rw [hlhs]; dsimp [D323, d323]; push_cast
+          exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 (q 0)).probs a *
               ((dropInput323 2).c (u 0) (q 0) a : ℝ) = (2 / 5 : ℝ) * (18 / (H323 : ℝ)) := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 2).A = 3)]
             simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323, hu0, hq1]
-          rw [hlhs, ← mul_div_assoc]; dsimp [D323, d323]; push_cast; rw [div_div]
+          rw [hlhs, ← mul_div_assoc]; dsimp [D323, d323]; push_cast
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
         · have hlhs : ∑ a : Fin (dropInput323 2).A, (dec 0 (q 0)).probs a *
               ((dropInput323 2).c (u 0) (q 0) a : ℝ) = 0 := by
@@ -16571,7 +16573,7 @@ theorem table323_minimality_and_control :
               ((dropInput323 2).c (u 0) (q 0) a : ℝ) = (3 / 5 : ℝ) * (12 / (H323 : ℝ)) := by
             rw [ch03_sum_fin3 (rfl : (dropInput323 2).A = 3)]
             simp [dec, mixW, diracSimplex, dropInput323, table323, rawLoss323, hu1, hq1]
-          rw [hlhs, ← mul_div_assoc]; dsimp [D323, d323]; push_cast; rw [div_div]
+          rw [hlhs, ← mul_div_assoc]; dsimp [D323, d323]; push_cast
           exact div_le_div_of_nonneg_right (by norm_num) hH_pos.le
       exact Nat.find_min' (exists_exact_L_cover (dropInput323 2) 1 D323 hD0)
         ⟨Nat.one_le_pow _ _ (dropInput323 2).hX, hfeas⟩

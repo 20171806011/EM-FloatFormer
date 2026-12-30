@@ -403,19 +403,23 @@ private lemma primrec_tableQuestionMask_any (N : ℕ) :
     Primrec.fst.comp (Primrec.snd.comp Primrec.snd)
   have hlen : Primrec (fun t : ((LossTableData × ℕ) × ℕ) × ℕ => t.1.1.1.2.2.1) :=
     hd_A.comp (Primrec.fst.comp (Primrec.fst.comp Primrec.fst))
-  refine primrec_anyRange hlen (Primrec₂.mk ?_)
-  have ud : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ => u.1.1.1.1) :=
-    Primrec.fst.comp (Primrec.fst.comp (Primrec.fst.comp Primrec.fst))
-  have uq : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ => u.1.1.2) :=
-    Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
-  have ua : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ => u.2) := Primrec.snd
-  have uk : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ => u.1.2) :=
-    Primrec.snd.comp Primrec.fst
-  have hrow : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ =>
-      tableRowCode u.1.1.1.1 N u.1.1.2 u.2) :=
-    (primrec_tableRowCode N).comp
-      (Primrec.pair (Primrec.pair (Primrec.pair ud uq) ua) (Primrec.const 0))
-  exact (PrimrecRel.decide Primrec.eq).comp hrow uk
+  let pred : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ → Bool :=
+    fun u => decide (tableRowCode u.1.1.1.1 N u.1.1.2 u.2 = u.1.2)
+  have hpred : Primrec pred := by
+    have ud : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ => u.1.1.1.1) :=
+      Primrec.fst.comp (Primrec.fst.comp (Primrec.fst.comp Primrec.fst))
+    have uq : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ => u.1.1.2) :=
+      Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
+    have ua : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ => u.2) := Primrec.snd
+    have uk : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ => u.1.2) :=
+      Primrec.snd.comp Primrec.fst
+    have hrow : Primrec (fun u : (((LossTableData × ℕ) × ℕ) × ℕ) × ℕ =>
+        tableRowCode u.1.1.1.1 N u.1.1.2 u.2) :=
+      (primrec_tableRowCode N).comp
+        (Primrec.pair (Primrec.pair (Primrec.pair ud uq) ua) (Primrec.const 0))
+    exact (PrimrecRel.decide Primrec.eq).comp hrow uk
+  have hres := primrec_anyRange hlen (Primrec₂.mk hpred)
+  exact hres.of_eq (fun _ => rfl)
 
 private lemma primrec_tableQuestionMask (N : ℕ) :
     Primrec (fun p : (LossTableData × ℕ) × ℕ => tableQuestionMask p.1.1 N p.2) := by
@@ -441,13 +445,17 @@ private lemma primrec_canonGridSig_any (N : ℕ) :
     Primrec (fun t : LossTableData × ℕ =>
       anyRange t.1.2.1 (fun q => decide (tableQuestionMask t.1 N q = t.2))) := by
   have hd_Q : Primrec (fun d : LossTableData => d.2.1) := Primrec.fst.comp Primrec.snd
-  refine primrec_anyRange (hd_Q.comp Primrec.fst) (Primrec₂.mk ?_)
-  have ud : Primrec (fun u : (LossTableData × ℕ) × ℕ => u.1.1) := Primrec.fst.comp Primrec.fst
-  have uq : Primrec (fun u : (LossTableData × ℕ) × ℕ => u.2) := Primrec.snd
-  have um : Primrec (fun u : (LossTableData × ℕ) × ℕ => u.1.2) := Primrec.snd.comp Primrec.fst
-  have hmask : Primrec (fun u : (LossTableData × ℕ) × ℕ => tableQuestionMask u.1.1 N u.2) :=
-    (primrec_tableQuestionMask N).comp (Primrec.pair (Primrec.pair ud (Primrec.const 0)) uq)
-  exact (PrimrecRel.decide Primrec.eq).comp hmask um
+  let pred : (LossTableData × ℕ) × ℕ → Bool :=
+    fun u => decide (tableQuestionMask u.1.1 N u.2 = u.1.2)
+  have hpred : Primrec pred := by
+    have ud : Primrec (fun u : (LossTableData × ℕ) × ℕ => u.1.1) := Primrec.fst.comp Primrec.fst
+    have uq : Primrec (fun u : (LossTableData × ℕ) × ℕ => u.2) := Primrec.snd
+    have um : Primrec (fun u : (LossTableData × ℕ) × ℕ => u.1.2) := Primrec.snd.comp Primrec.fst
+    have hmask : Primrec (fun u : (LossTableData × ℕ) × ℕ => tableQuestionMask u.1.1 N u.2) :=
+      (primrec_tableQuestionMask N).comp (Primrec.pair (Primrec.pair ud (Primrec.const 0)) uq)
+    exact (PrimrecRel.decide Primrec.eq).comp hmask um
+  have hres := primrec_anyRange (hd_Q.comp Primrec.fst) (Primrec₂.mk hpred)
+  exact hres.of_eq (fun _ => rfl)
 
 lemma primrec_canonGridSig (N : ℕ) : Primrec (canonGridSig N) := by
   unfold canonGridSig
@@ -531,7 +539,7 @@ lemma sumRange_pow2_bit (K : ℕ) (p : ℕ → Bool) {k : ℕ} (hk : k < K) :
       · simp only [hpk, ↓reduceIte, Nat.div_self (pow_pos (by norm_num : 0 < 2) k),
           Nat.mod_self, add_zero, hdiv0, hmod_lt]
         split_ifs with hbad
-        · exact absurd hbad hnot
+        · omega
         · rfl
       · simp [hpk, hdiv0, hmod_lt, hnot]
     · have hkm' : k < m := by omega
@@ -581,8 +589,15 @@ lemma tableDataCost_unit_fields {T : LossTable} {d : LossTableData}
   subst hdec
   have hcan : ratRepCanonical (tableDataCost (T.X, T.Q, T.A, rs) x.1 q.1 a.1) = true := by
     have hvalid : validLossTableData (T.X, T.Q, T.A, rs) = true := by
+      have hXeq : (Nat.unpair (encodeLossTable T)).1 = T.X := by
+        unfold encodeLossTable; rw [Nat.unpair_pair]
+      have hQeq : (Nat.unpair (Nat.unpair (encodeLossTable T)).2).1 = T.Q := by
+        unfold encodeLossTable; simp only [Nat.unpair_pair]
+      have hAeq : (Nat.unpair (Nat.unpair (Nat.unpair (encodeLossTable T)).2).2).1 = T.A := by
+        unfold encodeLossTable; simp only [Nat.unpair_pair]
       unfold decodeLossTableData at hd
       dsimp only at hd
+      rw [hXeq, hQeq, hAeq] at hd
       cases hrs : decodeRatList
           (decodeNatList (Nat.unpair (Nat.unpair (Nat.unpair (encodeLossTable T)).2).2).2) with
       | none => simp [hrs] at hd
@@ -779,9 +794,11 @@ theorem R_J_grid_eq_of_canonGridSig_eq (T₁ T₂ : LossTable) {d₁ d₂ : Loss
       tableRowCode_eq_tupleToNat hd2 hN q₂ a₂] at hcode_eq
     have hdig := congrArg (fun idx => digitAt (N + 1) idx x.1) hcode_eq
     have hdig1 := digitAt_tupleToNat (Nat.succ_pos N) T₁.X
-      (fun x' => gridCostNat N (tableDataCost d₁ x'.1 q₁.1 a₁.1)) x
+      (fun x' => ⟨gridCostNat N (tableDataCost d₁ x'.1 q₁.1 a₁.1),
+        (gridCostNat_eq_and_lt hd1 hN x' q₁ a₁).2⟩) x
     have hdig2 := digitAt_tupleToNat (Nat.succ_pos N) T₂.X
-      (fun x' => gridCostNat N (tableDataCost d₂ x'.1 q₂.1 a₂.1)) (Fin.cast hX x)
+      (fun x' => ⟨gridCostNat N (tableDataCost d₂ x'.1 q₂.1 a₂.1),
+        (gridCostNat_eq_and_lt hd2 hN x' q₂ a₂).2⟩) (Fin.cast hX x)
     have hx_val : (Fin.cast hX x).1 = x.1 := rfl
     rw [← hx_val] at hdig
     rw [hdig1, hdig2] at hdig
@@ -840,9 +857,11 @@ theorem R_J_grid_eq_of_canonGridSig_eq (T₁ T₂ : LossTable) {d₁ d₂ : Loss
       tableRowCode_eq_tupleToNat hd2 hN q₂ a₂] at hcode_eq
     have hdig := congrArg (fun idx => digitAt (N + 1) idx x.1) hcode_eq
     have hdig1 := digitAt_tupleToNat (Nat.succ_pos N) T₁.X
-      (fun x' => gridCostNat N (tableDataCost d₁ x'.1 q₁.1 a₁.1)) x
+      (fun x' => ⟨gridCostNat N (tableDataCost d₁ x'.1 q₁.1 a₁.1),
+        (gridCostNat_eq_and_lt hd1 hN x' q₁ a₁).2⟩) x
     have hdig2 := digitAt_tupleToNat (Nat.succ_pos N) T₂.X
-      (fun x' => gridCostNat N (tableDataCost d₂ x'.1 q₂.1 a₂.1)) (Fin.cast hX x)
+      (fun x' => ⟨gridCostNat N (tableDataCost d₂ x'.1 q₂.1 a₂.1),
+        (gridCostNat_eq_and_lt hd2 hN x' q₂ a₂).2⟩) (Fin.cast hX x)
     have hx_val : (Fin.cast hX x).1 = x.1 := rfl
     rw [← hx_val] at hdig
     rw [hdig1, hdig2] at hdig
@@ -1118,6 +1137,7 @@ theorem bounded_alphabet_nonuniform_decidability_core
         (R_J T D hD0.le < (r : ℝ) - (e : ℝ) → P T) ∧
         ((r : ℝ) + (e : ℝ) < R_J T D hD0.le → ¬ P T) := by
   classical
+  let _ := hm
   let m_eff : ℕ := max m 2
   have hm_eff_pos : 0 < m_eff := lt_of_lt_of_le (by norm_num) (le_max_right m 2)
   have hlog_pos : 0 < log2 (m_eff : ℝ) := by
@@ -1285,6 +1305,7 @@ def wordProdEquiv (base : ℕ) (hbase : 0 < base) (m b : ℕ) :
       rw [hi_eq]
       congr 1
       exact Fin.ext hmod
+    dsimp only
     rw [h_inner]
     exact tupleToNat_natToTuple hbase m (u i).1 (u i).2
   right_inv := fun v => by
@@ -1454,7 +1475,7 @@ theorem K_J_parallelProduct_eq (T : LossTable) (m b : ℕ+) (D : ℚ) (hD0 : 0 �
             ∑ ij : Fin b.1 × Fin m.1, ∑ a : Fin T.A,
               (dec1 (eQ q') (idxPair ij)).probs a *
                 (T.c (u (idxPair ij)) (eQ q' (idxPair ij)) a : ℝ) :=
-          Fintype.sum_prod_type.symm
+          (Fintype.sum_prod_type).symm
         rw [hpair, Fintype.sum_equiv idxPair _ (fun k' : Fin mb.1 =>
           ∑ a : Fin T.A, (dec1 (eQ q') k').probs a * (T.c (u k') (eQ q' k') a : ℝ))
           (fun _ => rfl)]
@@ -1779,7 +1800,8 @@ private lemma parallelProduct_entries_eq (T : LossTable) (m : ℕ+) {rs : List R
       have ha' : (⟨digitAt T.A a j.1, digitAt_lt T.hA a j.1⟩ : Fin T.A) =
           natToTuple T.hA m.1 a j := rfl
       rw [← hx', ← hq', ← ha']
-      exact hcost _ _ _
+      exact hcost ⟨digitAt T.X x j.1, digitAt_lt T.hX x j.1⟩
+        ⟨digitAt T.Q q j.1, digitAt_lt T.hQ q j.1⟩ ⟨digitAt T.A a j.1, digitAt_lt T.hA a j.1⟩
     rw [encodeRat_eq_encodeRatRep, ← hr_eq, ratToRatRep_ratRepToRat_of_canonical r hr_can]
 
 private lemma primrec_parallelEntry (m : ℕ+) :
@@ -1880,7 +1902,9 @@ lemma parallelProduct_computable_fn (m : ℕ+) :
   rw [hdec]
   dsimp [step]
   have hL := parallelProduct_entries_eq T m hcost
-  rw [← hL]
+  dsimp only
+  rw [hL]
+  unfold encodeLossTable
   rfl
 
 /-- Index set of codes whose domain is cofinite in `ℕ` (`Cof`). -/
@@ -1923,7 +1947,7 @@ private lemma primrec_listFoldrMax : Primrec (fun L : List ℕ => L.foldr max 0)
     induction L with
     | nil => rfl
     | cons a L ih =>
-      dsimp only at ih ⊢
+      dsimp only [id] at ih ⊢
       rw [List.foldr_cons, ih, Nat.max_def]
       split_ifs <;> rfl)
 
@@ -1955,7 +1979,8 @@ private lemma primrec_markerRpred {R : ℕ → ℕ → ℕ → ℕ → Bool}
   have hinner_len : Primrec (fun w : (U × ℕ) × ℕ => w.1.1.1.2 + 1) :=
     Primrec.succ.comp (us.comp (Primrec.fst.comp Primrec.fst))
   refine primrec_anyRange hinner_len (Primrec₂.mk ?_)
-  have qp := Primrec.fst.comp Primrec.fst
+  have qp : Primrec (fun w : ((U × ℕ) × ℕ) × ℕ => w.1.1.1) :=
+    Primrec.fst.comp (Primrec.fst.comp Primrec.fst)
   have qi := Primrec.snd.comp (Primrec.fst.comp Primrec.fst)
   have qj := Primrec.snd.comp Primrec.fst
   have qk := Primrec.snd
@@ -2031,7 +2056,9 @@ private lemma primrec_markerNewAdd :
       simp only [List.foldr_cons, List.filter_cons, ih]
       cases p a <;> rfl
   exact snewAdd.of_eq (fun v => by
+    dsimp only
     rw [hfold_flt]
+    simp only [Nat.succ_eq_add_one]
     refine List.filter_congr (fun n _ => ?_)
     simp [List.any_eq_true, decide_eq_true_eq])
 
@@ -2296,7 +2323,11 @@ private lemma markerState_invariants (R : ℕ → ℕ → ℕ → ℕ → Bool) 
                 rfl
               have hcont : kept.contains (markers.getD j 0) = true :=
                 List.contains_iff_mem.mpr hmem_kept
-              simp [hcont] at h2
+              have h2' := h2.2
+              simp only [Bool.not_eq_true'] at h2'
+              change kept.contains (markers.getD j 0) = false at h2'
+              rw [hcont] at h2'
+              exact Bool.noConfusion h2'
           · have hji : i ≤ j := le_of_not_gt hj_kept
             have hj_sub : j - i < tailLen := by omega
             have hgetJ : newMarkers.getD j 0 = fresh + (j - i) := by
@@ -2336,7 +2367,9 @@ private lemma markerState_invariants (R : ℕ → ℕ → ℕ → ℕ → Bool) 
     | none =>
       rw [markerStep_none htrig]
       change markers.getD i 0 ≤ (markers ++ [fresh]).getD i 0
-      rw [List.getD_eq_getElem?_getD, List.getElem?_append_left hi, ← List.getD_eq_getElem?_getD]
+      conv_rhs =>
+        rw [List.getD_eq_getElem?_getD, List.getElem?_append_left hi, ← List.getD_eq_getElem?_getD]
+      exact le_rfl
     | some j =>
       rw [markerStep_some htrig]
       change markers.getD i 0 ≤ ((markers.take j) ++
@@ -2344,9 +2377,11 @@ private lemma markerState_invariants (R : ℕ → ℕ → ℕ → ℕ → Bool) 
       have hj_lt : j < markers.length := List.mem_range.mp (List.mem_of_find?_eq_some htrig)
       have hkept_len : (markers.take j).length = j := List.length_take_of_le hj_lt.le
       by_cases hij : i < j
-      · rw [List.getD_eq_getElem?_getD,
-          List.getElem?_append_left (by rw [hkept_len]; exact hij),
-          List.getElem?_take_of_lt hij, ← List.getD_eq_getElem?_getD]
+      · conv_rhs =>
+          rw [List.getD_eq_getElem?_getD,
+            List.getElem?_append_left (by rw [hkept_len]; exact hij),
+            List.getElem?_take_of_lt hij, ← List.getD_eq_getElem?_getD]
+        exact le_rfl
       · have hji : j ≤ i := le_of_not_gt hij
         have hisub : i - j < markers.length - j + 1 := by omega
         have hget : ((markers.take j) ++
@@ -2397,7 +2432,6 @@ private lemma list_range_find?_min (N : ℕ) (p : ℕ → Bool) {z : ℕ}
         have hnone := List.find?_eq_none.mp hm w (List.mem_range.mpr hw)
         rw [hpt] at hnone
         simp at hnone
-      · simp at hz
 
 /-- §20.2 Reduction from arbitrary `Σ⁰₃` predicates to cofinite-domain c.e. indices. -/
 theorem cofinite_or_noncomputable_index_reduction (S : ℕ → Prop)
@@ -2416,18 +2450,10 @@ theorem cofinite_or_noncomputable_index_reduction (S : ℕ → Prop)
         match t with
         | some t' => Part.some (Encodable.encode (R t'.1 t'.2.1 t'.2.2.1 t'.2.2.2))
         | none => Part.some 0) := by
-      have htot : Computable (fun n : ℕ =>
-          Option.casesOn (Encodable.decode (α := ℕ × ℕ × ℕ × ℕ) n) (0 : ℕ)
-            (fun t' : ℕ × ℕ × ℕ × ℕ => Encodable.encode (R t'.1 t'.2.1 t'.2.2.1 t'.2.2.2))) :=
-        Computable.option_casesOn (Computable.decode (α := ℕ × ℕ × ℕ × ℕ)) (Computable.const 0)
-          (Computable.to₂ (hcomp_enc.comp Computable.snd))
-      have hpart0 : Nat.Partrec (fun n : ℕ =>
-          ((Option.casesOn (Encodable.decode (α := ℕ × ℕ × ℕ × ℕ) n) 0
-            (fun t' : ℕ × ℕ × ℕ × ℕ => Encodable.encode (R t'.1 t'.2.1 t'.2.2.1 t'.2.2.2)) :
-              ℕ) : Part ℕ)) :=
-        htot.partrec
-      refine hpart0.of_eq (fun n => ?_)
-      cases Encodable.decode (α := ℕ × ℕ × ℕ × ℕ) n <;> rfl
+      have htot := Computable.option_casesOn (Computable.decode (α := ℕ × ℕ × ℕ × ℕ))
+        (Computable.const 0) (Computable.to₂ (hcomp_enc.comp Computable.snd))
+      exact (htot.partrec).of_eq (fun n => by
+        cases Encodable.decode (α := ℕ × ℕ × ℕ × ℕ) n <;> rfl)
     obtain ⟨cR, hcR⟩ := Nat.Partrec.Code.exists_code.mp hpart
     refine ⟨cR, fun x i j k => ?_⟩
     rw [hcR]
@@ -2508,7 +2534,9 @@ theorem cofinite_or_noncomputable_index_reduction (S : ℕ → Prop)
         rw [decide_eq_true_eq] at hm_eq; subst hm_eq; exact hn hm_mem
       · have hm_mem : (Nat.unpair xn).2 ∈ (markerState R_prim (Nat.unpair xn).1 s).1 :=
           of_decide_eq_true h
-        exact Eq.symm (List.any_eq_true.mpr ⟨_, hm_mem, decide_eq_true rfl⟩))
+        symm
+        rw [List.any_eq_true]
+        exact ⟨_, hm_mem, decide_eq_true rfl⟩)
   have hf_part : Nat.Partrec (fun xn => Nat.rfind (f_pred xn)) :=
     Partrec.nat_iff.mp (Partrec.rfind (hf_prim.to_comp.partrec₂))
   obtain ⟨c_global, hc_global⟩ := Nat.Partrec.Code.exists_code.mp hf_part
@@ -2767,7 +2795,7 @@ theorem cofinite_or_noncomputable_index_reduction (S : ℕ → Prop)
         exact hS_no s_big (le_trans hSc hs_big_ge) i_hit (lt_of_not_ge hlt) hi_hit
       have heq_i0 : i_hit = i0 := le_antisymm hlt_i0 hge_i0
       subst heq_i0
-      exact ⟨s_big, hs_big_ge, hi_hit⟩
+      exact False.elim (hno_hit s_big hs_big_ge hi_hit)
     have hhit_inc : ∀ s ≥ S_star, trigAt x s = some i0 →
         (markerState R_prim x s).2.getD i0 0 < (markerState R_prim x (s + 1)).2.getD i0 0 := by
       intro s hs htr
@@ -2826,7 +2854,10 @@ theorem cofinite_or_noncomputable_index_reduction (S : ℕ → Prop)
     refine ⟨by omega, ?_⟩
     rw [hkept_const s_hit hs_ge]
     by_contra hbad
-    have hcont : kept0.contains n = true := by cases h : kept0.contains n <;> simp_all
+    have hcont : kept0.contains n = true := by
+      cases h : kept0.contains n with
+      | false => exfalso; exact hbad h
+      | true => rfl
     have hn_mem := List.contains_iff_mem.mp hcont
     have hle_max := list_foldr_max_ge hn_mem
     dsimp [M0] at hn
@@ -3266,10 +3297,8 @@ lemma maskToBoolList_boolListToMask (bs : List Bool) :
     have hdiv : ((if b then 1 else 0) + 2 * boolListToMask bs) / 2 = boolListToMask bs := by
       cases b
       · simp only [Bool.false_eq_true, ↓reduceIte, zero_add]
-        rw [decide_eq_false_iff_not]
         omega
       · simp only [↓reduceIte]
-        rw [decide_eq_true_iff]
         omega
     have hmod : decide (((if b then 1 else 0) + 2 * boolListToMask bs) % 2 = 1) = b := by
       cases b
@@ -3363,6 +3392,7 @@ theorem testValue_decodePermTest_encodePermTest (T : PermTest) :
     congr 1
     unfold acceptanceFrac
     congr 1
+    congr 1
     refine congrArg Finset.card (Finset.filter_congr (fun v _ => ?_))
     unfold vertexPasses
     have hmap : T.words.map (fun w => decide (evalWord (fun i =>
@@ -3382,6 +3412,7 @@ theorem testValue_decodePermTest_encodePermTest (T : PermTest) :
     refine ⟨⟨M.size, M.hSize, fun i => M.gens (Fin.cast hnum i)⟩, ?_⟩
     congr 1
     unfold acceptanceFrac
+    congr 1
     congr 1
     refine congrArg Finset.card (Finset.filter_congr (fun v _ => ?_))
     unfold vertexPasses
@@ -3482,7 +3513,7 @@ lemma suffixNameIdxData_lt (g : ℕ) (lens : List ℕ) (r p : ℕ) :
         rw [List.getD_eq_getElem?_getD, List.getElem?_eq_none (Nat.le_of_not_lt hr)]
         rfl
       omega
-  · rw [List.getD_eq_getElem?_getD] at hp
+  · rw [List.getD_eq_getElem?_getD] at hp ⊢
     simp only [hp, ↓reduceIte]
     omega
 
@@ -3516,9 +3547,9 @@ def opRelList (T : PermTest) : List (ℕ × ℕ × ℕ) :=
 lemma opRelList_lt (T : PermTest) (rel : ℕ × ℕ × ℕ) (hmem : rel ∈ opRelList T) :
     rel.1 < totalOps T ∧ rel.2.1 < totalOps T ∧ rel.2.2 < totalOps T := by
   unfold opRelList opRelListRep at hmem
-  unfold totalOps at hmem ⊢
+  unfold totalOps
   simp only [List.mem_append, List.mem_map, List.mem_flatMap, List.mem_range,
-    List.length_map, List.mem_cons, List.mem_singleton] at hmem
+    List.length_map, List.mem_cons, List.not_mem_nil, or_false] at hmem
   rcases hmem with (⟨u, hu, rfl⟩ | ⟨s, hs, hinv⟩) | ⟨r, hr, p, hp, rfl⟩
   · refine ⟨by simpa [totalOpsData] using hu, by simpa [totalOpsData] using hu,
       totalOpsData_pos _ _⟩
@@ -3586,9 +3617,8 @@ lemma evalOpName_zero (T : PermTest) (M : FinitePermModel T) :
 
 lemma evalOpName_posGen (T : PermTest) (M : FinitePermModel T) {s : ℕ} (hs : s < T.numGens) :
     evalOpName T M (1 + s) = M.gens ⟨s, hs⟩ := by
-  have h0 : 1 + s ≠ 0 := by omega
   have h1 : 1 + s < 1 + T.numGens := by omega
-  simp [evalOpName, h0, h1]
+  simp [evalOpName, h1]
 
 lemma evalOpName_negGen (T : PermTest) (M : FinitePermModel T) {s : ℕ} (hs : s < T.numGens) :
     evalOpName T M (1 + T.numGens + s) = (M.gens ⟨s, hs⟩).symm := by
@@ -3598,7 +3628,7 @@ lemma evalOpName_negGen (T : PermTest) (M : FinitePermModel T) {s : ℕ} (hs : s
   simp only [evalOpName, h0, h1, h2, ↓reduceDIte]
   congr 1
   ext
-  simp; omega
+  simp
 
 lemma evalOpName_letterNameIdx (T : PermTest) (M : FinitePermModel T) (z : ℤ) :
     evalOpName T M (letterNameIdx T.numGens z) = evalLetter M.gens z := by
@@ -3609,7 +3639,7 @@ lemma evalOpName_letterNameIdx (T : PermTest) (M : FinitePermModel T) (z : ℤ) 
     by_cases hn0 : n = 0
     · simp [hn0, evalOpName_zero]
     · have hnz : (Int.ofNat n : ℤ) ≠ 0 := Int.ofNat_ne_zero.mpr hn0
-      have hpos : (0 : ℤ) < Int.ofNat n := by omega
+      have hpos : (0 : ℤ) < Int.ofNat n := Int.natCast_pos.mpr (Nat.pos_of_ne_zero hn0)
       have habs : (Int.ofNat n).natAbs = n := rfl
       by_cases hle : n ≤ T.numGens
       · have hs : n - 1 < T.numGens := by omega
@@ -3625,6 +3655,8 @@ lemma evalOpName_letterNameIdx (T : PermTest) (M : FinitePermModel T) (z : ℤ) 
     by_cases hle : n + 1 ≤ T.numGens
     · simp only [hle, ↓reduceIte, hnz, ↓reduceDIte, habs, hnotpos]
       rw [evalOpName_negGen T M (by omega)]
+      congr 1
+      exact congrArg M.gens (Fin.ext (by dsimp; omega))
     · simp [hle, hnz, habs, evalOpName_zero]
 
 lemma evalOpName_suffixNameIdx (T : PermTest) (M : FinitePermModel T) (r p : ℕ) :
@@ -3644,7 +3676,9 @@ lemma evalOpName_suffixNameIdx (T : PermTest) (M : FinitePermModel T) (r p : ℕ
     · simp only [hp, ↓reduceIte]
       set u := wordOffsetData T.numGens (T.words.map List.length) r + p
       have hu_ge : 1 + 2 * T.numGens ≤ u := by
-        unfold wordOffsetData; omega
+        dsimp [u]
+        unfold wordOffsetData
+        omega
       have hu0 : u ≠ 0 := by omega
       have hu1 : ¬ u < 1 + T.numGens := by omega
       have hu2 : ¬ u < 1 + 2 * T.numGens := by omega
@@ -3673,7 +3707,7 @@ lemma evalOpName_rel_eq (T : PermTest) (M : FinitePermModel T) (rel : ℕ × ℕ
     evalOpName T M rel.1 = evalOpName T M rel.2.1 * evalOpName T M rel.2.2 := by
   unfold opRelList opRelListRep at hmem
   simp only [List.mem_append, List.mem_map, List.mem_flatMap, List.mem_range,
-    List.length_map, List.mem_cons, List.mem_singleton] at hmem
+    List.length_map, List.mem_cons, List.not_mem_nil, or_false] at hmem
   rcases hmem with (⟨u, hu, rfl⟩ | ⟨s, hs, hinv⟩) | ⟨r, hr, p, hp, rfl⟩
   · simp [evalOpName_zero]
   · rcases hinv with rfl | rfl
@@ -3688,10 +3722,12 @@ lemma evalOpName_rel_eq (T : PermTest) (M : FinitePermModel T) (rel : ℕ × ℕ
       simp [List.map_map, Function.comp_apply]
     have hlet_eq : ((T.words.map (List.map intToIntRep)).getD r []).getD p (false, 0) =
         intToIntRep ((T.words.getD r []).getD p 0) := by
-      rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem hr]
-      dsimp only [Option.map_some, Option.getD_some]
-      rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem hp']
-      dsimp only [Option.map_some, Option.getD_some]
+      have hw : (T.words.map (List.map intToIntRep)).getD r [] =
+          (T.words.getD r []).map intToIntRep := by
+        rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem hr]
+        conv_rhs => rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hr]
+        rfl
+      rw [hw, List.getD_eq_getElem?_getD, List.getElem?_map, List.getElem?_eq_getElem hp']
       conv_rhs => rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hp']
       rfl
     change evalOpName T M (suffixNameIdxData T.numGens
@@ -3761,7 +3797,7 @@ lemma primrec_minPow2Exp : Primrec minPow2Exp := by
     have hpow : Primrec (fun p : ℕ × ℕ × ℕ => 2 ^ p.2.1) :=
       primrec_nat_pow.comp (Primrec.const 2) hk
     have hcond : PrimrecPred (fun p : ℕ × ℕ × ℕ => p.1 ≤ 2 ^ p.2.1) :=
-      Primrec.nat_le.comp (hn.pair hpow)
+      Primrec.nat_le.comp hn hpow
     exact Primrec.ite hcond hk hacc
   exact Primrec.list_foldr (Primrec.list_range.comp Primrec.succ) Primrec.id hstep
 
@@ -3792,6 +3828,7 @@ lemma effR0_pos (r0 : ℚ) : 0 < effR0 r0 := by
 
 lemma effRt_bounds (r0 rt : ℚ) : effR0 r0 / 2 ≤ effRt r0 rt ∧ effRt r0 rt ≤ effR0 r0 := by
   unfold effRt
+  dsimp only
   split_ifs with h
   · exact h
   · have hr := effR0_pos r0
@@ -3905,6 +3942,8 @@ lemma CompilerParams.eps_mul_K_lt_one (P : CompilerParams) : P.eps * (P.K : ℚ)
   have hpos : (0 : ℚ) < (1000 * P.q * P.K * (P.lSig + 1) * P.Gprod : ℕ) := by
     exact_mod_cast P.epsInv_pos
   rw [one_div_mul_eq_div, div_lt_one (by exact_mod_cast P.epsInv_pos)]
+  have hl : (1 : ℚ) ≤ (P.lSig : ℚ) + 1 := by
+    linarith [show (0 : ℚ) ≤ (P.lSig : ℚ) from Nat.cast_nonneg _]
   push_cast
   nlinarith
 
@@ -3925,7 +3964,7 @@ lemma CompilerParams.kInv_spec (P : CompilerParams) :
     linarith [Nat.le_ceil ((1 - P.D)⁻¹)]
   rw [div_le_iff₀ (Nat.cast_pos.mpr hk_pos)]
   have h := mul_le_mul_of_nonneg_left hceil h1mD.le
-  rwa [mul_inv_cancel₀ h1mD.ne', mul_comm] at h
+  rwa [mul_inv_cancel₀ h1mD.ne'] at h
 
 lemma CompilerParams.h_bounds (P : CompilerParams) :
     P.s0 ≤ P.h ∧
@@ -3936,7 +3975,8 @@ lemma CompilerParams.h_bounds (P : CompilerParams) :
   have hkInv := P.kInv_spec
   have hk_posQ : (0 : ℚ) < (P.kInv : ℚ) := Nat.cast_pos.mpr hkInv.1
   have h1mD : (1 : ℚ) ≤ (P.kInv : ℚ) * (1 - P.D) := by
-    rwa [div_le_iff₀ hk_posQ, mul_comm] at hkInv.2
+    have hk2 := hkInv.2
+    rwa [div_le_iff₀ hk_posQ, mul_comm] at hk2
   have hceil_r0 : P.r0 ≤ (Nat.ceil P.r0 : ℚ) := Nat.le_ceil P.r0
   have hmain : (2 * P.q * P.B + P.s0 + P.r0 + 5 : ℚ) ≤ (1 - P.D) * (P.h : ℚ) := by
     have h1 : (P.h : ℚ) ≥ (P.kInv : ℚ) * ((2 * P.q * P.B + P.s0 + Nat.ceil P.r0 + 5 : ℕ) : ℚ) := by
@@ -3949,11 +3989,15 @@ lemma CompilerParams.h_bounds (P : CompilerParams) :
         ((2 * P.q * P.B + P.s0 + Nat.ceil P.r0 + 5 : ℕ) : ℚ) ≥
         1 * ((2 * P.q * P.B + P.s0 + Nat.ceil P.r0 + 5 : ℕ) : ℚ) := by
       refine mul_le_mul_of_nonneg_right (by linarith) (Nat.cast_nonneg _)
-    push_cast at h3
+    push_cast at h1 h2 h3
     linarith
   have hexp : 2 * (P.h + P.s0) < 2 ^ P.s0 := by
     have hs_dom : 4 * P.kInv ≤ P.s0 ∧ 2 * P.q * P.B + Nat.ceil P.r0 + 5 ≤ P.s0 := by
-      unfold s0; constructor <;> omega
+      have hk1 : 1 ≤ P.kInv := hkInv.1
+      have hmul : 2 * P.q * P.B + Nat.ceil P.r0 + 5 ≤
+          P.kInv * (2 * P.q * P.B + Nat.ceil P.r0 + 5) := Nat.le_mul_of_pos_left _ hk1
+      unfold s0
+      constructor <;> omega
     have hh_le : P.h ≤ P.kInv * (2 * P.s0) + P.s0 := by
       unfold h
       have harg : 2 * P.q * P.B + P.s0 + Nat.ceil P.r0 + 5 ≤ 2 * P.s0 := by omega
@@ -3963,7 +4007,7 @@ lemma CompilerParams.h_bounds (P : CompilerParams) :
         calc
           2 * P.kInv * (2 * P.s0) = (4 * P.kInv) * P.s0 := by ring
           _ ≤ P.s0 * P.s0 := Nat.mul_le_mul_right _ hs_dom.1
-      omega
+      nlinarith [hh_le, hk4]
     have hpow_sq : ∀ n : ℕ, 32 ≤ n → n * n + 4 * n < 2 ^ n := by
       intro n hn
       induction n, hn using Nat.le_induction with
@@ -4011,10 +4055,25 @@ lemma CompilerParams.Z_num_bounds (P : CompilerParams) :
       | zero => simp
       | succ n ih => rw [Finset.sum_range_succ, pow_add, ih, Finset.prod_range_succ]
     rw [hpow]
-    refine Finset.prod_lt_prod' ?_ ⟨0, Finset.mem_range.mpr P.lSig_pos, hterm_ge 0
-      (Finset.mem_range.mpr P.lSig_pos)⟩
-    intro ℓ hℓ
-    exact (hterm_ge ℓ hℓ).le
+    have hprod_lt : ∀ L : ℕ, 1 ≤ L →
+        (∀ ℓ < L, 2 ^ P.aSig ℓ < 2 ^ P.aSig ℓ + P.q - 1) →
+        ∏ ℓ ∈ Finset.range L, 2 ^ P.aSig ℓ <
+          ∏ ℓ ∈ Finset.range L, (2 ^ P.aSig ℓ + P.q - 1) := by
+      intro L hL
+      induction L, hL using Nat.le_induction with
+      | base =>
+        intro hlt
+        simpa using hlt 0 zero_lt_one
+      | succ k _hk ih =>
+        intro hlt
+        rw [Finset.prod_range_succ, Finset.prod_range_succ]
+        have ih' := ih (fun ℓ hℓ => hlt ℓ (Nat.lt_succ_of_lt hℓ))
+        have hlast := hlt k (Nat.lt_succ_self k)
+        have hpos1 : 0 < ∏ ℓ ∈ Finset.range k, 2 ^ P.aSig ℓ :=
+          Finset.prod_pos (fun _ _ => pow_pos (by norm_num) _)
+        have hpos2 : 0 < 2 ^ P.aSig k := pow_pos (by norm_num) _
+        nlinarith
+    exact hprod_lt P.lSig P.lSig_pos (fun ℓ hℓ => hterm_ge ℓ (Finset.mem_range.mpr hℓ))
   have hlt : P.Z_num < 2 ^ (1 + P.Sa) := by
     have hnat_lt_pow : ∀ n : ℕ, n + 1 ≤ 2 ^ n := by
       intro n
@@ -4057,19 +4116,19 @@ lemma CompilerParams.Z_num_bounds (P : CompilerParams) :
     have hprod_le : (P.Z_num : ℚ) ≤
         ((2 ^ P.Sa : ℕ) : ℚ) * ∏ ℓ ∈ Finset.range P.lSig, (1 + ((2 : ℚ) ^ (ℓ + 4))⁻¹) := by
       unfold Z_num Sa
-      push_cast
+      rw [Nat.cast_prod]
       have hpow : ((2 ^ (∑ ℓ ∈ Finset.range P.lSig, P.aSig ℓ) : ℕ) : ℚ) =
           ∏ ℓ ∈ Finset.range P.lSig, ((2 ^ P.aSig ℓ : ℕ) : ℚ) := by
         induction P.lSig with
         | zero => simp
         | succ n ih =>
-          rw [Finset.sum_range_succ, pow_add]; push_cast; rw [ih, Finset.prod_range_succ]
+          rw [Finset.sum_range_succ, pow_add, Nat.cast_mul, ih, Finset.prod_range_succ]
       rw [hpow, ← Finset.prod_mul_distrib]
       exact Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun ℓ _ => hrat_term ℓ)
-    have hprod_lt2 := lt_of_le_of_lt (prod_one_add_inv_pow_le P.lSig)
-      (by
-        have hinv_pos : (0 : ℚ) < ((2 : ℚ) ^ (P.lSig + 2))⁻¹ := by positivity
-        linarith)
+    have hprod_lt2 : ∏ ℓ ∈ Finset.range P.lSig, (1 + ((2 : ℚ) ^ (ℓ + 4))⁻¹) < 2 := by
+      have h1 := prod_one_add_inv_pow_le P.lSig
+      have hinv_pos : (0 : ℚ) < ((2 : ℚ) ^ (P.lSig + 2))⁻¹ := by positivity
+      linarith
     have hZ_lt : (P.Z_num : ℚ) < ((2 ^ (1 + P.Sa) : ℕ) : ℚ) := by
       calc
         (P.Z_num : ℚ) ≤ ((2 ^ P.Sa : ℕ) : ℚ) *
@@ -4094,7 +4153,7 @@ lemma CompilerParams.N_buf_bounds (P : CompilerParams) :
   have hN_pos : 0 < P.N_buf := by
     unfold N_buf
     have hpow : 1 < 2 ^ P.H_buf := by
-      exact lt_of_lt_of_le (by norm_num) (Nat.pow_le_pow_right (by norm_num) (by omega))
+      exact lt_of_lt_of_le (by norm_num : 1 < 2 ^ 1) (Nat.pow_le_pow_right (by norm_num) (by omega))
     exact Nat.mul_pos (lt_trans (by positivity) hZ.1) (by omega)
   have hN0_lt : P.N0 < P.N_buf := by
     unfold N0 N_buf
@@ -4111,7 +4170,7 @@ lemma CompilerParams.N_buf_bounds (P : CompilerParams) :
     have hmul : 2 ^ P.Sa * (2 ^ P.H_buf - 1) < P.Z_num * (2 ^ P.H_buf - 1) :=
       Nat.mul_lt_mul_of_pos_right hZ.1 (by
         have h1 : 4 ≤ 2 ^ P.H_buf :=
-          le_trans (by norm_num) (Nat.pow_le_pow_right (by norm_num) (by omega))
+          le_trans (by norm_num : 4 ≤ 2 ^ 2) (Nat.pow_le_pow_right (by norm_num) (by omega))
         omega)
     omega
   exact ⟨hN_pos, hN0_lt, hZ_lt_big⟩
@@ -4143,7 +4202,7 @@ lemma CompilerParams.denom_bounds (P : CompilerParams) :
       have : (1 : ℚ) ≤ (P.B : ℚ) + (P.lSig : ℚ) * (P.kPow : ℚ) := by exact_mod_cast hBlk
       linarith
     rw [hP0_eq, hH_eq]
-    nlinarith
+    linarith [h1, h2, hBl_nn, hrt_le]
   have hgap2 : P.D * P.P0 ≤ P.P0 - P.rt := by
     have h1 : 2 * (P.q : ℚ) * (P.B : ℚ) + (P.s0 : ℚ) + P.r0 + 5 ≤ (1 - P.D) * (P.h : ℚ) := by
       exact_mod_cast hb.2.1
@@ -4151,8 +4210,9 @@ lemma CompilerParams.denom_bounds (P : CompilerParams) :
       have : (1 : ℚ) ≤ (P.B : ℚ) + (P.lSig : ℚ) * (P.kPow : ℚ) := by exact_mod_cast hBlk
       linarith
     have hrt_le : P.rt ≤ P.r0 := P.hrt.2
+    have hD_Bl := mul_le_mul_of_nonneg_right P.hD.2.le hBl_nn
     rw [hP0_eq]
-    nlinarith
+    linarith [h1, hD_Bl, hrt_le]
   have h2qB_pos : 0 < 2 * (P.q : ℚ) * (P.B : ℚ) + (P.H_buf : ℚ) := by
     have := P.q_ge_32
     have := P.B_pos
@@ -4220,13 +4280,23 @@ lemma two_mul_sub_eq_mod_count_le (q j1 j2 γ1 γ2 : ℕ) (hq : 0 < q) (heven : 
           (2 * j2 + 1 : ℤ) * ((t.1 : ℤ) - (t0.1 : ℤ)) := by ring
       rw [hsimp1, hsimp2] at hsub
       have hsub2 := hsub.sub_right ((2 * j2 + 1 : ℤ) * ((t.1 : ℤ) - (t0.1 : ℤ)))
-      simpa [sub_mul, sub_self] using hsub2
+      have hl : ((2 * j1 + 1 : ℤ) - (2 * j2 + 1 : ℤ)) * ((t.1 : ℤ) - (t0.1 : ℤ)) =
+          (2 * j1 + 1 : ℤ) * ((t.1 : ℤ) - (t0.1 : ℤ)) -
+          (2 * j2 + 1 : ℤ) * ((t.1 : ℤ) - (t0.1 : ℤ)) := by ring
+      have hr : (0 : ℤ) =
+          (2 * j2 + 1 : ℤ) * ((t.1 : ℤ) - (t0.1 : ℤ)) -
+          (2 * j2 + 1 : ℤ) * ((t.1 : ℤ) - (t0.1 : ℤ)) := by ring
+      rw [hl, hr]
+      exact hsub2
     let d : ℕ := if j1 < j2 then j2 - j1 else j1 - j2
-    have hd_pos : 0 < d := by dsimp [d]; by_cases h : j1 < j2 <;> omega
+    have hd_pos : 0 < d := by dsimp [d]; split_ifs <;> omega
     have h2d_lt : 2 * d < q := by
       dsimp [d]
       obtain ⟨k, hk⟩ := heven
-      by_cases h : j1 < j2 <;> omega
+      rw [hk] at hj1 hj2 ⊢
+      have hdiv2 : 2 * k / 2 = k := Nat.mul_div_right k (by norm_num)
+      rw [hdiv2] at hj1 hj2
+      split_ifs <;> omega
     let g := Nat.gcd (2 * d) q
     have hg_pos : 0 < g := Nat.gcd_pos_of_pos_left q (by omega)
     have hg_dvd_a : g ∣ 2 * d := Nat.gcd_dvd_left _ _
@@ -4260,7 +4330,7 @@ lemma two_mul_sub_eq_mod_count_le (q j1 j2 γ1 γ2 : ℕ) (hq : 0 < q) (heven : 
         Int.dvd_of_emod_eq_zero (by simpa [Int.ModEq, Int.zero_emod] using hm)
       have habs_eq : Int.natAbs ((2 * j1 + 1 : ℤ) - (2 * j2 + 1 : ℤ)) = 2 * d := by
         dsimp [d]
-        by_cases h : j1 < j2 <;> omega
+        split_ifs <;> omega
       have hq_nat : q ∣ (2 * d) * Int.natAbs ((t.1 : ℤ) - (t0.1 : ℤ)) := by
         rw [← habs_eq, ← Int.natAbs_mul]
         exact Int.ofNat_dvd_left.mp hqdvd
@@ -4275,30 +4345,30 @@ lemma two_mul_sub_eq_mod_count_le (q j1 j2 γ1 γ2 : ℕ) (hq : 0 < q) (heven : 
         exact hcop_rev.symm
       have hdvd_nat : step ∣ Int.natAbs ((t.1 : ℤ) - (t0.1 : ℤ)) :=
         hcop.dvd_of_dvd_mul_left hstep_dvd
-      exact Int.natAbs_dvd.mp hdvd_nat
+      exact Int.dvd_natAbs.mpr (Int.natCast_dvd_natCast.mpr hdvd_nat)
     have hinj : Set.InjOn (fun t : Fin q => (⟨t.1 / step, by
-        have ht := t.2
-        rw [← hstep_mul, mul_comm] at ht
+        have ht : t.1 < step * g := lt_of_lt_of_eq t.2 hstep_mul.symm
+        rw [mul_comm] at ht
         exact Nat.div_lt_of_lt_mul ht⟩ : Fin g)) (S : Set (Fin q)) := by
       intro t1 ht1 t2 ht2 heq
       have hdiv_eq : t1.1 / step = t2.1 / step := congrArg Fin.val heq
       have hd1 := hdvd_step t1 ht1
       have hd2 := hdvd_step t2 ht2
-      have hdiff_dvd : (step : ℤ) ∣ (t1.1 : ℤ) - (t2.1 : ℤ) := by
-        have heq_sub : (t1.1 : ℤ) - (t2.1 : ℤ) =
-            ((t1.1 : ℤ) - (t0.1 : ℤ)) - ((t2.1 : ℤ) - (t0.1 : ℤ)) := by ring
+      have hdiff_dvd : (step : ℤ) ∣ (t2.1 : ℤ) - (t1.1 : ℤ) := by
+        have heq_sub : (t2.1 : ℤ) - (t1.1 : ℤ) =
+            ((t2.1 : ℤ) - (t0.1 : ℤ)) - ((t1.1 : ℤ) - (t0.1 : ℤ)) := by ring
         rw [heq_sub]
-        exact dvd_sub hd1 hd2
+        exact dvd_sub hd2 hd1
       have hmod_eq : t1.1 % step = t2.1 % step := by
         have hmeq : (t1.1 : ℤ) ≡ (t2.1 : ℤ) [ZMOD (step : ℤ)] :=
-          Int.modEq_iff_dvd.mpr hdiff_dvd.symm
+          Int.modEq_iff_dvd.mpr hdiff_dvd
         rw [Int.ModEq] at hmeq
         exact_mod_cast hmeq
       ext
       rw [← Nat.div_add_mod t1.1 step, ← Nat.div_add_mod t2.1 step, hdiv_eq, hmod_eq]
     have hcard_le := Finset.card_le_card_of_injOn (fun t : Fin q => (⟨t.1 / step, by
-        have ht := t.2
-        rw [← hstep_mul, mul_comm] at ht
+        have ht : t.1 < step * g := lt_of_lt_of_eq t.2 hstep_mul.symm
+        rw [mul_comm] at ht
         exact Nat.div_lt_of_lt_mul ht⟩ : Fin g))
       (fun _ _ => Finset.mem_univ _) hinj
     simp only [Finset.card_univ, Fintype.card_fin] at hcard_le
@@ -4348,6 +4418,7 @@ lemma empiricalCounts_sum (q : ℕ) (vals : Fin q → Fin q) :
       ∑ x : Fin q, (Finset.univ.filter (fun t : Fin q => vals t = x)).card =
         (Finset.univ : Finset (Fin q)).card := by
     rw [← Finset.card_biUnion (fun x _ y _ hxy => by
+      dsimp [Function.onFun]
       rw [Finset.disjoint_left]
       intro t ht1 ht2
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ht1 ht2
@@ -4365,7 +4436,7 @@ lemma dU_empQ_cast {q : ℕ} (hq : 0 < q) (vals : Fin q → Fin q) :
   have hsum : (∑ x : Fin q, (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℝ)) /
       (2 * (q : ℝ)) =
       (1 / 2 : ℝ) * ∑ x : Fin q, |(empiricalCounts q vals x : ℝ) / (q : ℝ) - 1 / (q : ℝ)| := by
-    rw [Finset.mul_sum, div_eq_mul_inv, Finset.sum_mul, mul_comm (1 / 2 : ℝ)]
+    rw [Finset.mul_sum, div_eq_mul_inv, Finset.sum_mul]
     refine Finset.sum_congr rfl (fun x _ => ?_)
     have habs : (Int.natAbs ((empiricalCounts q vals x : ℤ) - 1) : ℝ) =
         |(empiricalCounts q vals x : ℝ) - 1| := by
@@ -4458,7 +4529,13 @@ lemma V_empQ_bounds {q : ℕ} (hq : 0 < q) (vals : Fin q → Fin q) :
       div_self (Nat.cast_ne_zero.mpr hq.ne')]
   have hR := V_R_bounds hq hp
   rw [← V_empQ_cast hq vals] at hR
-  exact ⟨by exact_mod_cast hR.1, by exact_mod_cast hR.2⟩
+  have h1 : ((-(1 / (q : ℚ)) : ℚ) : ℝ) ≤ (V_empQ q vals : ℝ) := by
+    push_cast
+    exact hR.1
+  have h2 : (V_empQ q vals : ℝ) ≤ ((1 : ℚ) : ℝ) := by
+    push_cast
+    exact hR.2
+  exact ⟨Rat.cast_le.mp h1, Rat.cast_le.mp h2⟩
 
 lemma F_empQ_bounds (q : ℕ) (vals : Fin q → Fin q) :
     0 ≤ F_empQ q vals ∧ F_empQ q vals ≤ 1 := by
@@ -4588,8 +4665,10 @@ lemma abs_psiPolyQ_le_K (T : PermTest) (P : CompilerParams)
             refine Finset.sum_le_sum (fun idx _ => ?_)
             rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
             have hd := hprod_diff _ _ _ _
-              (hrf _ 0).1 (hrf _ 0).2 (hrf _ 1).1 (hrf _ 1).2
-              (hrf _ 0).1 (hrf _ 0).2 (hrf _ 1).1 (hrf _ 1).2
+              (hrf (opRelList T)[idx].1 0).1 (hrf (opRelList T)[idx].1 0).2
+              (hrf (opRelList T)[idx].2.1 1).1 (hrf (opRelList T)[idx].2.1 1).2
+              (hrf (opRelList T)[idx].2.2 0).1 (hrf (opRelList T)[idx].2.2 0).2
+              (hrf 0 1).1 (hrf 0 1).2
             linarith [mul_le_mul_of_nonneg_left hd (Nat.cast_nonneg (2 ^ idx.1) : (0 : ℚ) ≤ _)]
       _ = 2 * ∑ idx ∈ Finset.range (opRelList T).length, ((2 ^ idx : ℕ) : ℚ) := by
             rw [← Finset.mul_sum, Fin.sum_univ_eq_sum_range]
@@ -4603,8 +4682,8 @@ lemma abs_psiPolyQ_le_K (T : PermTest) (P : CompilerParams)
             refine Finset.sum_le_sum (fun u _ => ?_)
             rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
             have hd := hprod_diff _ _ _ _
-              (hrf _ 0).1 (hrf _ 0).2 (hrf _ 2).1 (hrf _ 2).2
-              (hrf _ 0).1 (hrf _ 0).2 (hrf _ 2).1 (hrf _ 2).2
+              (hrf u.1 0).1 (hrf u.1 0).2 (hrf u.1 2).1 (hrf u.1 2).2
+              (hrf 0 0).1 (hrf 0 0).2 (hrf 0 2).1 (hrf 0 2).2
             linarith [mul_le_mul_of_nonneg_left hd
               (Nat.cast_nonneg (2 ^ ((opRelList T).length + u.1)) : (0 : ℚ) ≤ _)]
       _ = 2 * ∑ u ∈ Finset.range P.nOps, ((2 ^ ((opRelList T).length + u) : ℕ) : ℚ) := by
@@ -4628,8 +4707,10 @@ lemma abs_psiPolyQ_le_K (T : PermTest) (P : CompilerParams)
       have hc := hcol_diff _ _ _ _ _ _ _ _
         (by split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
         (by split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
-        (hrf _ 0).1 (hrf _ 0).2 (hrf _ 1).1 (hrf _ 1).2 (hrf _ 2).1 (hrf _ 2).2
-        (hrf _ 0).1 (hrf _ 0).2 (hrf _ 1).1 (hrf _ 1).2 (hrf _ 2).1 (hrf _ 2).2
+        (hrf (wordNameIdx T rd.1.1) 0).1 (hrf (wordNameIdx T rd.1.1) 0).2
+        (hrf (wordNameIdx T rd.1.1) 1).1 (hrf (wordNameIdx T rd.1.1) 1).2
+        (hrf (wordNameIdx T rd.1.1) 2).1 (hrf (wordNameIdx T rd.1.1) 2).2
+        (hrf 0 0).1 (hrf 0 0).2 (hrf 0 1).1 (hrf 0 1).2 (hrf 0 2).1 (hrf 0 2).2
       rw [show (opRelList T).length + P.nOps + 3 * rd.1.1 + rd.2.1 =
           (opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1) from by omega]
       exact mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg _)
@@ -5602,9 +5683,9 @@ lemma primrec_letterNameIdxRep : Primrec₂ letterNameIdxRep := by
   have h0 : PrimrecPred (fun p : ℕ × IntRep => p.2.2 = 0) :=
     Primrec.eq.comp hr2 (Primrec.const 0)
   have hle1 : PrimrecPred (fun p : ℕ × IntRep => p.2.2 ≤ p.1) :=
-    Primrec.nat_le.comp (hr2.pair hg)
+    Primrec.nat_le.comp hr2 hg
   have hle2 : PrimrecPred (fun p : ℕ × IntRep => p.2.2 + 1 ≤ p.1) :=
-    Primrec.nat_le.comp ((Primrec.nat_add.comp hr2 (Primrec.const 1)).pair hg)
+    Primrec.nat_le.comp (Primrec.nat_add.comp hr2 (Primrec.const 1)) hg
   have hb1 : Primrec (fun p : ℕ × IntRep => 1 + (p.2.2 - 1)) :=
     Primrec.nat_add.comp (Primrec.const 1) (Primrec.nat_sub.comp hr2 (Primrec.const 1))
   have hb2 : Primrec (fun p : ℕ × IntRep => 1 + p.1 + p.2.2) :=
@@ -5638,7 +5719,7 @@ lemma primrec_suffixNameIdxData :
   have hwo : Primrec (fun p : (ℕ × List ℕ) × (ℕ × ℕ) => wordOffsetData p.1.1 p.1.2 p.2.1) :=
     primrec_wordOffsetData.comp (Primrec.pair (Primrec.fst.comp Primrec.fst)
       (Primrec.pair (Primrec.snd.comp Primrec.fst) (Primrec.fst.comp Primrec.snd)))
-  exact Primrec.ite (Primrec.nat_lt.comp (hp.pair hget)) (Primrec.nat_add.comp hwo hp)
+  exact Primrec.ite (Primrec.nat_lt.comp hp hget) (Primrec.nat_add.comp hwo hp)
     (Primrec.const 0)
 
 lemma primrec_opRelListRep : Primrec₂ opRelListRep := by
@@ -5762,7 +5843,7 @@ lemma primrec_buildCompiledNums (dRep r0Rep : RatRep) :
   have hlSig := Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const 3)
     (Primrec.nat_sub.comp hnOps (Primrec.const 1))) (Primrec.const 1)
   have h9m := Primrec.nat_mul.comp (Primrec.const 2) (primrec_nat_pow.comp (Primrec.const 9) hm)
-  have hmax32 := Primrec.ite (Primrec.nat_le.comp ((Primrec.const 32).pair h9m))
+  have hmax32 := Primrec.ite (Primrec.nat_le.comp (Primrec.const 32) h9m)
     h9m (Primrec.const 32)
   have hkPow := primrec_minPow2Exp.comp hmax32
   have hq := primrec_nat_pow.comp (Primrec.const 2) hkPow
@@ -6077,7 +6158,7 @@ lemma primrec_maxRange {α : Type*} [Primcodable α] {fn : α → ℕ} {f : α �
   refine Primrec.list_foldr (Primrec.list_range.comp hfn) (Primrec.const 0) (Primrec₂.mk ?_)
   have hv := hf.comp Primrec.fst (Primrec.fst.comp Primrec.snd)
   have hacc : Primrec (fun p : α × ℕ × ℕ => p.2.2) := Primrec.snd.comp Primrec.snd
-  exact Primrec.ite (Primrec.nat_le.comp (hv.pair hacc)) hacc hv
+  exact Primrec.ite (Primrec.nat_le.comp hv hacc) hacc hv
 
 lemma maxRange_eq_finSup {n : ℕ} (f : ℕ → ℕ) :
     maxRange n f = Finset.univ.sup (fun i : Fin n => f i.1) := by
@@ -6264,7 +6345,7 @@ lemma primrec_dU_empRepFn {α : Type*} [Primcodable α] {qf : α → ℕ} {ff : 
       if cnt ≤ 1 then 1 - cnt else cnt - 1)) := by
     refine primrec_sumRange hq (Primrec₂.mk ?_)
     have hcnt := primrec_empCountNat hq hf Primrec.snd
-    exact Primrec.ite (Primrec.nat_le.comp (hcnt.pair (Primrec.const 1)))
+    exact Primrec.ite (Primrec.nat_le.comp hcnt (Primrec.const 1))
       (Primrec.nat_sub.comp (Primrec.const 1) hcnt)
       (Primrec.nat_sub.comp hcnt (Primrec.const 1))
   exact primrec_ratRepDiv.comp ((Primrec.const false).pair (hsum.pair (Primrec.const 1)))
@@ -6298,7 +6379,7 @@ lemma primrec_isNearPrototypeNat {α : Type*} [Primcodable α] {qf : α → ℕ}
   unfold isNearPrototypeNat
   have hmax := primrec_maxRange hq (Primrec.to₂ (primrec_empCountNat hq hf Primrec.snd))
   have hq1 := Primrec.nat_sub.comp hq (Primrec.const 1)
-  have hc1 := Primrec.nat_le.comp (hq1.pair hmax)
+  have hc1 := Primrec.nat_le.comp hq1 hmax
   have hqRep := (Primrec.const false).pair (hq.pair (Primrec.const 1))
   have hc2 := primrec_ratRepLe.comp (primrec_dU_empRepFn hq hf)
     (primrec_ratRepDiv.comp (Primrec.const (false, 1, 1)) hqRep)
@@ -6703,7 +6784,7 @@ lemma primrec_findAffineDatumNat {α : Type*} [Primcodable α] {qf mf : α → �
         exact Primrec.nat_mod.comp (Primrec.nat_add.comp (Primrec.nat_mul.comp h2j1 wt) wg) wq
       have hob := hobs.comp (ha.comp (Primrec.fst.comp Primrec.fst)) wt
       exact Primrec.ite (Primrec.eq.comp haff hob) (Primrec.const 1) (Primrec.const 0)
-    exact (Primrec.nat_le.comp (hq1.pair hsum)).of_eq (fun w => by
+    exact ((Primrec.nat_le.comp hq1 hsum).decide).of_eq (fun w => by
       by_cases h : qf w.1.1 - 1 ≤ _; simp [h]; simp [h])
   exact Primrec.ite (Primrec.eq.comp hok (Primrec.const true)) (Primrec.option_some.comp hj) hacc
 
@@ -6750,7 +6831,7 @@ lemma primrec_readOpFlagRep {α : Type*} [Primcodable α]
   have hu0 := Primrec.eq.comp hu (Primrec.const 0)
   have hidx := Primrec.nat_add.comp
     (Primrec.nat_mul.comp (Primrec.const 3) (Primrec.nat_sub.comp hu (Primrec.const 1))) hi
-  have hlt := Primrec.nat_lt.comp (hidx.pair hl)
+  have hlt := Primrec.nat_lt.comp hidx hl
   exact Primrec.ite hu0 (hzR.comp Primrec.id hi)
     (Primrec.ite hlt (hzS.comp Primrec.id hidx) (Primrec.const (false, 0, 1)))
 
@@ -7002,8 +7083,8 @@ lemma primrec_probeHeightRep : Primrec₂ probeHeightRep := by
       ratRepMul (false, 64 * cn_q (ctx_cn p.1) * 2 ^ ℓ, 1) (ratRepSub v1 v2))) := by
     refine primrec_ratSumRange hl (Primrec₂.mk ?_)
     have hrSlot := Primrec.ite
-      (Primrec.nat_lt.comp (Primrec.snd.pair (Primrec.nat_sub.comp (hl.comp Primrec.fst)
-        (Primrec.const 1))))
+      (Primrec.nat_lt.comp Primrec.snd (Primrec.nat_sub.comp (hl.comp Primrec.fst)
+        (Primrec.const 1)))
       (Primrec.nat_mod.comp Primrec.snd (Primrec.const 3)) (Primrec.const 3)
     have hv1 := primrec_V_empRepFn (hq.comp Primrec.fst) (Primrec.to₂ (primrec_mainSigNat.comp
       ((Primrec.fst.comp (Primrec.fst.comp Primrec.fst)).pair
@@ -7038,7 +7119,7 @@ lemma primrec_mainQuestionCostRep :
   have hq := primrec_cn_q.comp (primrec_ctx_cn.comp hc)
   have hm1 := Primrec.nat_div.comp hqIdx hM0
   have hm2 := Primrec.nat_mod.comp hqIdx hM0
-  have hpairCond := Primrec.nat_lt.comp (hqIdx.pair (Primrec.nat_mul.comp hM0 hM0))
+  have hpairCond := Primrec.nat_lt.comp hqIdx (Primrec.nat_mul.comp hM0 hM0)
   have hrawEq : Primrec (fun p : CtxData × ℕ × ℕ × ℕ =>
       allRange 4 (fun r => decide (mainRawNat p.1 (p.2.2.1 / cn_M0 (ctx_cn p.1)) r =
         mainRawNat p.1 (p.2.2.1 % cn_M0 (ctx_cn p.1)) r))) := by
@@ -7063,7 +7144,7 @@ lemma primrec_mainQuestionCostRep :
       (0 < p.2.2.2 ∧ p.2.1 = p.2.2.1 % cn_M0 (ctx_cn p.1))) :=
     PrimrecPred.or
       (PrimrecPred.and (Primrec.eq.comp haM (Primrec.const 0)) (Primrec.eq.comp hmIdx hm1))
-      (PrimrecPred.and (Primrec.nat_lt.comp ((Primrec.const 0).pair haM))
+      (PrimrecPred.and (Primrec.nat_lt.comp (Primrec.const 0) haM)
         (Primrec.eq.comp hmIdx hm2))
   have hpBranch := Primrec.ite hcondPair
     (Primrec.ite hactPair (primrec_ratRepMul.comp (Primrec.const (false, 2, 1)) hH)
@@ -7073,7 +7154,7 @@ lemma primrec_mainQuestionCostRep :
   have hvalProbe := primrec_isValidProbeNat.comp hc hpIdx
   have hdigEq := Primrec.eq.comp (primrec_digitAt.comp (hM0.pair (hpIdx.pair haM))) hmIdx
   have hprobeBranch := Primrec.ite (Primrec.eq.comp hvalProbe (Primrec.const true))
-    (Primrec.ite (Primrec.nat_lt.comp (haM.pair hq))
+    (Primrec.ite (Primrec.nat_lt.comp haM hq)
       (Primrec.ite hdigEq
         (primrec_ratRepMul.comp ((Primrec.const false).pair (hq.pair (Primrec.const 1)))
           (primrec_probeHeightRep.comp hc hpIdx))
@@ -7089,7 +7170,7 @@ lemma primrec_bufCostRep : Primrec (fun p : CtxData × ℕ × ℕ => bufCostRep 
   have hH := primrec_cn_H_buf.comp (primrec_ctx_cn.comp Primrec.fst)
   have hmod := Primrec.nat_mod.comp (Primrec.nat_sub.comp
     (Primrec.nat_add.comp (Primrec.fst.comp Primrec.snd) hN) (Primrec.snd.comp Primrec.snd)) hN
-  exact Primrec.ite (Primrec.nat_lt.comp (hmod.pair hN0)) (Primrec.const (false, 0, 1))
+  exact Primrec.ite (Primrec.nat_lt.comp hmod hN0) (Primrec.const (false, 0, 1))
     ((Primrec.const false).pair (hH.pair (Primrec.const 1)))
 
 lemma primrec_tableEntryRep :
@@ -7103,7 +7184,7 @@ lemma primrec_tableEntryRep :
     Primrec.snd.comp (Primrec.snd.comp Primrec.snd)
   have hN := primrec_cn_N_buf.comp (primrec_ctx_cn.comp hc)
   have hqCN := primrec_cn_q.comp (primrec_ctx_cn.comp hc)
-  have hcond := Primrec.nat_lt.comp (ha.pair (Primrec.nat_mul.comp hqCN hN))
+  have hcond := Primrec.nat_lt.comp ha (Primrec.nat_mul.comp hqCN hN)
   have hmc := primrec_mainQuestionCostRep.comp
     (hc.pair ((Primrec.nat_div.comp hx hN).pair (hq.pair (Primrec.nat_div.comp ha hN))))
   have hbc := primrec_bufCostRep.comp
@@ -7529,7 +7610,10 @@ lemma tableEntryRep_eq_permTestToLossTable (T : PermTest) (D r0 rt : ℚ) :
     · simp [hna, ratRepToRat]
     · have hna_true : (List.finRange P.lSig).all (fun ℓ => isNearPrototypeQ P.q
           (fun r => mainSig P (natToTuple hM0_pos P.q pIdx r).1 ℓ)) = true := by
-        cases hb : (List.finRange P.lSig).all _ <;> simp_all
+        cases hb : (List.finRange P.lSig).all (fun ℓ => isNearPrototypeQ P.q
+            (fun r => mainSig P (natToTuple hM0_pos P.q pIdx r).1 ℓ)) with
+        | false => exact absurd hb hna
+        | true => rfl
       simp only [hna_true, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
       have hzRQ : ∀ i : Fin 3, ratRepToRat (F_empRepFn P.q
           (fun r => mainRawNat c (digitAt P.M0 pIdx r) i.1)) =
