@@ -345,7 +345,8 @@ private lemma table50_mark_s13_ub (q' : Fin table50.Q) (u' : Fin table50.X)
     · change (markQSpec km).1.1 = (markQSpec km).1.1 ∧
           ∀ p, (markQSpec km).2 = some p → p.1.1 = ((markQSpec km).1.1.1 + 1) % 5
       obtain ⟨j, hj1, hj2⟩ := markQSpec_adj_pair km
-      exact ⟨rfl, fun p hp => by dsimp only; rw [hj1]; exact congrArg Fin.val (hj2 p hp)⟩
+      have hj1v : (markQSpec km).1.1.1 = j.1 := congrArg Fin.val hj1
+      exact ⟨rfl, fun p hp => by rw [hj1v]; exact congrArg Fin.val (hj2 p hp)⟩
   have hrow : ∀ a : Fin 2, table50.c u' q' (Fin.cast table50_A.symm a) =
       table50.c (Fin.cast table50_X.symm (finProdEquiv 5 10 iu))
         (Fin.cast table50_Q.symm ⟨km.1 + 5, by omega⟩) (Fin.cast table50_A.symm a) := fun a => by
@@ -353,9 +354,7 @@ private lemma table50_mark_s13_ub (q' : Fin table50.Q) (u' : Fin table50.X)
       ext; simp [iu, (finProdEquiv 5 10).apply_symm_apply]
     have hq_eq' : q' = Fin.cast table50_Q.symm ⟨km.1 + 5, by omega⟩ := by
       ext; simp [km]; omega
-    exact congrArg (fun p : Fin table50.X × Fin table50.Q =>
-        table50.c p.1 p.2 (Fin.cast table50_A.symm a))
-      (Prod.ext hu_eq hq_eq')
+    rw [← hu_eq, ← hq_eq']
   have h10 : ¬ ((1 : ℕ) = 0) := by decide
   have h0_eq : (⟨0, by rw [table50_A]; decide⟩ : Fin table50.A) =
       Fin.cast table50_A.symm ⟨0, by decide⟩ := Fin.ext rfl
@@ -369,12 +368,12 @@ private lemma table50_mark_s13_ub (q' : Fin table50.Q) (u' : Fin table50.X)
   by_cases h1 : (markQSpec km).1.1 = ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).1
   · have hi_eq : ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).1.1 =
         (table50_q_supp (Fin.cast table50_Q q')).1.1 := by
-      dsimp only [iu] at hj; rw [← h1, hj.1]
+      rw [← h1, hj.1]
     by_cases hb : mark5HasBit ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).2
         (markQSpec km).1.2 = true <;>
       simp [h1, hi_eq, hb] <;> norm_num
   · cases h2 : (markQSpec km).2 with
-    | none => simp [h1, h2]; split_ifs <;> norm_num
+    | none => simp [h1]; split_ifs <;> norm_num
     | some p =>
       by_cases hp : p.1 = ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).1
       · have hi_eq : ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).1.1 =
@@ -382,8 +381,8 @@ private lemma table50_mark_s13_ub (q' : Fin table50.Q) (u' : Fin table50.X)
           rw [← hp]; exact hj.2 p h2
         by_cases hb : mark5HasBit ((finProdEquiv 5 10).symm (Fin.cast table50_X u')).2
             p.2 = true <;>
-          simp [h1, h2, hp, hi_eq, hb] <;> norm_num
-      · simp [h1, h2, hp]; split_ifs <;> norm_num
+          simp [h1, hp, hi_eq, hb] <;> norm_num
+      · simp [h1, hp]; split_ifs <;> norm_num
 
 lemma table50_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
     z * V_b table50 1 s = max (z ^ (-(1 / 2 : ℝ))) (max (curveA z) (curveB z)) := by
@@ -440,11 +439,11 @@ lemma table50_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
           simp only [hq, ↓reduceDIte]
           have hne : (q 0).1 ≠ ((q 0).1 + 1) % 5 := by omega
           by_cases h1 : ((finProdEquiv 5 10).symm (Fin.cast table50_X (w 0))).1.1 = (q 0).1
-          · simp [h1, hne]; norm_num
+          · simp [h1, hne]
           · by_cases h2 : ((finProdEquiv 5 10).symm (Fin.cast table50_X (w 0))).1.1 =
                 ((q 0).1 + 1) % 5
-            · simp [h2, hne.symm]; norm_num
-            · simp [h1, h2]; norm_num
+            · simp [h2, hne.symm]
+            · simp [h1, h2]
         · simp only [hq, ↓reduceIte, s13_23]
           refine le_trans (table50_mark_s13_ub (q 0) (w 0) hq) ?_; split_ifs <;> norm_num
       have hVb := V_b_ge_avg_of_upperVectors table50 1 hs Nat.one_pos lHalf
@@ -483,7 +482,7 @@ lemma table50_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
           · by_cases hc : ((q 0).1 + 1) % 5 = k.1 ∨ ((q 0).1 + 1) % 5 = (k.1 + 2) % 5
             · have hnot : ¬ ((q 0).1 = k.1 ∨ (q 0).1 = (k.1 + 2) % 5) := by
                 have hk5 := k.2; omega
-              simp [hj0, hne_q, hc, s23, hnot]; norm_num
+              simp [hj0, hne_q, hc, s23, hnot]
             · simp [hj0, hne_q, hc, s13]; split_ifs <;> norm_num
           · by_cases hj1 : ((finProdEquiv 5 10).symm (Fin.cast table50_X (w 0))).1.1 =
                 ((q 0).1 + 1) % 5
@@ -598,10 +597,10 @@ lemma table50_S1_eq (s : ℝ) (hs : 0 ≤ s) : let z := (2 : ℝ) ^ (s / 3)
               have h_zero : ∀ b_dec b0 : Fin 5, b_dec = b0 →
                   (if mark5HasBit u0 b_dec then s1 else s0).probs
                       (Fin.cast table50_A.symm ⟨0, by decide⟩) *
-                    ((if mark5HasBit iu.2 b0 then (1 : ℚ) else 0) : ℝ) +
+                    (Rat.cast (if mark5HasBit iu.2 b0 then (1 : ℚ) else 0) : ℝ) +
                   (if mark5HasBit u0 b_dec then s1 else s0).probs
                       (Fin.cast table50_A.symm ⟨1, by decide⟩) *
-                    ((if mark5HasBit iu.2 b0 then (0 : ℚ) else 1 / 2) : ℝ) = 0 := by
+                    (Rat.cast (if mark5HasBit iu.2 b0 then (0 : ℚ) else 1 / 2) : ℝ) = 0 := by
                 intro b_dec b0 hb0; rw [← hb0, hprot.2]
                 by_cases hm : mark5HasBit u0 b_dec = true <;>
                   simp [hm, s0, s1, diracSimplex, Fin.ext_iff]
@@ -1033,7 +1032,8 @@ private lemma table50OnePrice_hpair (x1 x2 : Fin table50OnePrice.X)
       have hx_cast : Fin.cast table50_X (Fin.cast table50_X.symm (finProdEquiv 5 10 iua)) =
           finProdEquiv 5 10 iua := Fin.ext rfl
       dsimp only; rw [hx_cast, (finProdEquiv 5 10).symm_apply_apply]
-      simp [iub.1.2, show iua.1.1 ≠ iub.1.1 by omega, hcy]
+      have h5 := iub.1.2
+      simp [hcy, show (iub.1.1 + 1) % 5 ≠ iub.1.1 by omega]
     have hb_eq : table50.c (Fin.cast table50_X.symm xb)
         (Fin.cast table50_Q.symm ⟨iub.1.1, by omega⟩) (Fin.cast table50_A.symm a) =
         if a.1 = 0 then 1 else 0 := by
@@ -1080,7 +1080,10 @@ private lemma table50OnePrice_hpair (x1 x2 : Fin table50OnePrice.X)
         (by rw [show iu2.1 = iu1.1 from Fin.ext h.symm]; exact hk) hb2
     have hx1_c : x1 = Fin.cast table50OnePrice_X.symm x1' := Fin.ext rfl
     have hx2_c : x2 = Fin.cast table50OnePrice_X.symm x2' := Fin.ext rfl
-    rw [hx1_c, hx2_c, ha_cast, hc1 a2, hc2 a2]; fin_cases a2 <;> norm_num
+    rw [hx1_c, hx2_c, ha_cast, hc1 a2, hc2 a2]
+    have ha2 : a2 = 0 ∨ a2 = 1 :=
+      if h0 : a2.1 = 0 then Or.inl (Fin.ext h0) else Or.inr (Fin.ext (by have := a2.2; omega))
+    rcases ha2 with ha2 | ha2 <;> simp [ha2]
   · obtain ⟨q', hq'⟩ := hcyc x2' x1' iu2 iu1 ((finProdEquiv 5 10).apply_symm_apply x2').symm
       ((finProdEquiv 5 10).apply_symm_apply x1').symm h.symm
     refine ⟨Fin.cast table50OnePrice_Q.symm q', fun a => ?_⟩
@@ -1088,7 +1091,9 @@ private lemma table50OnePrice_hpair (x1 x2 : Fin table50OnePrice.X)
     have ha_cast : a = Fin.cast table50OnePrice_A.symm a2 := Fin.ext rfl
     have hx1_c : x1 = Fin.cast table50OnePrice_X.symm x1' := Fin.ext rfl
     have hx2_c : x2 = Fin.cast table50OnePrice_X.symm x2' := Fin.ext rfl
-    rw [hx1_c, hx2_c, ha_cast, add_comm]; exact hq' a2
+    rw [hx1_c, hx2_c, ha_cast]
+    have hq_real := congrArg (Rat.cast : ℚ → ℝ) (hq' a2)
+    push_cast at hq_real; linarith
   · obtain ⟨q', hq'⟩ := hcyc x1' x2' iu1 iu2 ((finProdEquiv 5 10).apply_symm_apply x1').symm
       ((finProdEquiv 5 10).apply_symm_apply x2').symm h.symm
     refine ⟨Fin.cast table50OnePrice_Q.symm q', fun a => ?_⟩
@@ -1096,7 +1101,9 @@ private lemma table50OnePrice_hpair (x1 x2 : Fin table50OnePrice.X)
     have ha_cast : a = Fin.cast table50OnePrice_A.symm a2 := Fin.ext rfl
     have hx1_c : x1 = Fin.cast table50OnePrice_X.symm x1' := Fin.ext rfl
     have hx2_c : x2 = Fin.cast table50OnePrice_X.symm x2' := Fin.ext rfl
-    rw [hx1_c, hx2_c, ha_cast]; exact hq' a2
+    rw [hx1_c, hx2_c, ha_cast]
+    have hq_real := congrArg (Rat.cast : ℚ → ℝ) (hq' a2)
+    push_cast at hq_real; linarith
 
 private lemma table50OnePrice_his_zero (S : Finset (Fin table50OnePrice.X))
     (hS : ∀ x1 ∈ S, ∀ x2 ∈ S,
@@ -1180,19 +1187,19 @@ private lemma table50OnePrice_his_zero (S : Finset (Fin table50OnePrice.X))
                   (Fin.cast table50_A.symm a) := by rw [← hx']
             rw [hrow, table50_mark_row_val] at hx0
             obtain ⟨j, hj1, hj2⟩ := markQSpec_adj_pair km
-            by_cases hc : (markQSpec km).1.1 = iu.1
-            · left; rw [← hc]
+            by_cases hc : (markQSpec km).1.1 = ((finProdEquiv 5 10).symm x).1
+            · left; exact congrArg Fin.val hc.symm
             · right; cases h2 : (markQSpec km).2 with
               | none => simp [hc, h2] at hx0
               | some p =>
-                by_cases hp : p.1 = iu.1
-                · rw [← hj1, ← hp]; exact congrArg Fin.val (hj2 p h2)
+                by_cases hp : p.1 = ((finProdEquiv 5 10).symm x).1
+                · rw [← hp, hj2 p h2, hj1]; rfl
                 · simp [hc, h2, hp] at hx0
           have hi1 := hmk x1' ⟨0, by decide⟩ h00_x1
           have hi2 := hmk x2' ⟨1, by decide⟩ h00_x2
           rcases hi1 with ha | ha <;> rcases hi2 with hb | hb <;>
-            first | (left; rw [ha, hb]) | (right; left; rw [ha, hb]) |
-              (right; right; rw [ha, hb])
+            first | (left; rw [ha, hb]; rfl) | (right; left; rw [ha, hb]; rfl) |
+              (right; right; rw [ha, hb]; rfl)
       have hfalse := hS x1 hx1 x2 hx2; rw [h_edge] at hfalse; exact Bool.noConfusion hfalse
 
 private lemma table50OnePrice_spec :
@@ -1284,9 +1291,10 @@ theorem restricted_minimality_50x18x2_core :
     dsimp [curveBmp, curveA]; field [hm_ne, hz]
   · intro m p hm
     have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm; dsimp [curveBmp, curveA]
-    have hdiff : curveA 11 - (2 * (p : ℝ) * 11 + (5 * (m : ℝ) - 2 * (p : ℝ)) / 11 ^ 2) /
-        (5 * (m : ℝ)) = 10 * ((27 : ℝ) * (m : ℝ) - 266 * (p : ℝ)) / (605 * (m : ℝ)) := by
-      dsimp [curveA]; field_simp [hm_pos.ne']; ring
+    have hdiff : (2 + 3 / 11) / 5 -
+        (2 * (p : ℝ) * 11 + (5 * (m : ℝ) - 2 * (p : ℝ)) / 11 ^ 2) / (5 * (m : ℝ)) =
+        10 * ((27 : ℝ) * (m : ℝ) - 266 * (p : ℝ)) / (605 * (m : ℝ)) := by
+      field_simp [hm_pos.ne']; ring
     constructor
     · intro hlt
       have hpos : 0 < 10 * ((27 : ℝ) * (m : ℝ) - 266 * (p : ℝ)) / (605 * (m : ℝ)) := by
@@ -1400,7 +1408,7 @@ theorem restricted_minimality_50x18x2_core :
               rw [show π0.symm x = π_symm x from rfl]; by_cases hx : x ∈ S
               · simp [hx, π_symm, (pq.1 (eS ⟨x, hx⟩)).2]
               · simp only [hx, π_symm, ↓reduceDIte]
-                simp only [Fin.val_mk, false_iff, not_lt]; exact Nat.le_add_right _ _⟩
+                simp only [false_iff, not_lt]; exact Nat.le_add_right _ _⟩
           invFun := fun π =>
             (Equiv.ofBijective (fun i : Fin d => ⟨(π.1.symm (eS.symm i).1).1,
                 (Finset.mem_filter.mp (by rw [← π.2]; exact (eS.symm i).2 :
@@ -1437,7 +1445,7 @@ theorem restricted_minimality_50x18x2_core :
             · simp only [hx, ↓reduceDIte]; rw [Fin.ext_iff]
               change d + ((π.1.symm (eSc.symm (eSc ⟨x,
                   Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hx⟩⟩)).1).1 - d) = (π.1.symm x).1
-              rw [eSc.symm_apply_apply]; have := hge_of π x hx; omega }
+              rw [eSc.symm_apply_apply]; dsimp only; have := hge_of π x hx; omega }
       have hcard_eq : (Finset.univ.filter (fun π : G => S = pref π d)).card =
           Nat.factorial d * Nat.factorial (4 - d) := by
         rw [← Fintype.card_subtype (fun π : G => S = pref π d),

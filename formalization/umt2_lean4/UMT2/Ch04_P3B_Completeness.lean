@@ -151,6 +151,50 @@ private lemma permTest_g_le_P0 (T : PermTest) {D r0 rt : ℚ} (_hD0 : 0 < D) (_h
       (permTestToLossTable_Q T D r0 rt) (permTestToLossTable_A T D r0 rt) x q a)
     hp
 
+private def permTest_prodFinEquiv (P : CompilerParams) (L : LossTable) (heq_XM : L.X = P.M) :
+    Fin P.M0 × Fin P.N_buf ≃ Fin L.X where
+  toFun my := Fin.cast heq_XM.symm ⟨my.1.1 * P.N_buf + my.2.1, by
+    calc
+      my.1.1 * P.N_buf + my.2.1 < my.1.1 * P.N_buf + P.N_buf :=
+        Nat.add_lt_add_left my.2.2 _
+      _ = (my.1.1 + 1) * P.N_buf := by ring
+      _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ my.1.2⟩
+  invFun x :=
+    let hN_pos := P.N_buf_bounds.1
+    (⟨x.1 / P.N_buf, Nat.div_lt_of_lt_mul (Nat.lt_of_lt_of_eq
+      (lt_of_lt_of_eq x.2 heq_XM) (Nat.mul_comm _ _))⟩,
+     ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩)
+  left_inv my := by
+    have hN_pos := P.N_buf_bounds.1
+    ext <;> dsimp only <;> rw [fin_val_cast_p3b]
+    · exact nat_mul_add_div_self _ _ _ hN_pos my.2.2
+    · exact nat_mul_add_mod_self _ _ _ my.2.2
+  right_inv x := by
+    ext; dsimp only; rw [fin_val_cast_p3b]
+    exact Nat.div_add_mod' x.1 P.N_buf
+
+private lemma permTest_prodFinEquiv_val (P : CompilerParams) (L : LossTable)
+    (heq_XM : L.X = P.M) (m : Fin P.M0) (y : Fin P.N_buf) :
+    (permTest_prodFinEquiv P L heq_XM (m, y)).1 = m.1 * P.N_buf + y.1 := by
+  dsimp only [permTest_prodFinEquiv]; exact fin_val_cast_p3b _ _
+
+private lemma permTestToLossTable_c_split (T : PermTest) (P : CompilerParams)
+    (m : Fin P.M0) (y : Fin P.N_buf) (qIdx : Fin (P.M0 * P.M0 + P.M0 ^ P.q))
+    (aMain : Fin P.q) (aBuf : Fin P.N_buf)
+    (x : Fin P.M) (act : Fin (2 * (P.q * P.N_buf)))
+    (hx_div : x.1 / P.N_buf = m.1) (hx_mod : x.1 % P.N_buf = y.1)
+    (ha_lt : act.1 < P.q * P.N_buf)
+    (ha_div : act.1 / P.N_buf = aMain.1) (ha_mod : act.1 % P.N_buf = aBuf.1) :
+    (permTestToLossTable_c T P x qIdx act : ℝ) =
+      ((mainQuestionCostQ T P m.1 qIdx.1 aMain.1 : ℝ) +
+        (bufCostQ P y aBuf : ℝ)) / (P.denom : ℝ) := by
+  have hN_pos := P.N_buf_bounds.1
+  have hy_fin : (⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = y := Fin.ext hx_mod
+  have ha_fin : (⟨act.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = aBuf := Fin.ext ha_mod
+  unfold permTestToLossTable_c
+  simp only [ha_lt, ↓reduceIte, hx_div, ha_div, hy_fin, ha_fin]
+  rw [Rat.cast_div, Rat.cast_add]
+
 private lemma permTest_g_le_main_add_buf_aux (T : PermTest) (P : CompilerParams) (L : LossTable)
     (heq_XM : L.X = P.M) (heq_Q : L.Q = P.M0 * P.M0 + P.M0 ^ P.q)
     (heq_A : L.A = 2 * (P.q * P.N_buf))
@@ -177,13 +221,13 @@ private lemma permTest_g_le_main_add_buf_aux (T : PermTest) (P : CompilerParams)
           have hq : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
           have hM0 : 0 < P.M0 := by
             unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq _) P.T_tag_pos
-          positivity : 0 < P.M0 * P.M0 + P.M0 ^ P.q))
+          exact Nat.add_pos_left (Nat.mul_pos hM0 hM0) (P.M0 ^ P.q) :
+            0 < P.M0 * P.M0 + P.M0 ^ P.q))
           (fun qIdx => mainBayesLoss T P qIdx p_main)) +
         ∑ y : Fin P.N_buf, p_buf y * (bufCostQ P y aBuf : ℝ)) / (P.denom : ℝ) := by
   have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
   have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
   have hden_pos : (0 : ℝ) < (P.denom : ℝ) := by exact_mod_cast P.denom_bounds.1
-  have heq_X : L.X = P.M0 * P.N_buf := heq_XM
   refine Finset.sup'_le (fin_univ_nonempty L.hQ) _ (fun q _ => ?_)
   let qIdx : Fin (P.M0 * P.M0 + P.M0 ^ P.q) := Fin.cast heq_Q q
   obtain ⟨aMain, _, haMain⟩ := Finset.exists_mem_eq_inf' (fin_univ_nonempty hq_pos)
@@ -193,70 +237,37 @@ private lemma permTest_g_le_main_add_buf_aux (T : PermTest) (P : CompilerParams)
       aMain.1 * P.N_buf + aBuf.1 < aMain.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left aBuf.2 _
       _ = (aMain.1 + 1) * P.N_buf := by ring
       _ ≤ P.q * P.N_buf := Nat.mul_le_mul_right _ aMain.2
-  have ha_lt_A : aMain.1 * P.N_buf + aBuf.1 < L.A := by
-    rw [heq_A]
-    omega
+  have ha_lt_A : aMain.1 * P.N_buf + aBuf.1 < L.A := by rw [heq_A]; omega
   let act : Fin L.A := ⟨aMain.1 * P.N_buf + aBuf.1, ha_lt_A⟩
   refine le_trans (Finset.inf'_le (fun a : Fin L.A => ∑ x : Fin L.X, p x * (L.c x q a : ℝ))
     (Finset.mem_univ act)) ?_
-  have hact_div : act.1 / P.N_buf = aMain.1 := by
-    dsimp [act]; rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
-      Nat.div_eq_of_lt aBuf.2, zero_add]
-  have hact_mod : act.1 % P.N_buf = aBuf.1 := by
-    dsimp [act]; rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt aBuf.2]
-  let e : Fin P.M0 × Fin P.N_buf ≃ Fin L.X :=
-    { toFun := fun my => ⟨my.1.1 * P.N_buf + my.2.1, by
-        rw [heq_X]
-        calc
-          my.1.1 * P.N_buf + my.2.1 < my.1.1 * P.N_buf + P.N_buf :=
-            Nat.add_lt_add_left my.2.2 _
-          _ = (my.1.1 + 1) * P.N_buf := by ring
-          _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ my.1.2⟩
-      invFun := fun x => (⟨x.1 / P.N_buf, Nat.div_lt_of_lt_mul (by
-        rw [mul_comm]; exact lt_of_lt_of_eq x.2 heq_X)⟩,
-        ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩)
-      left_inv := fun my => by
-        ext
-        · dsimp only
-          rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
-            Nat.div_eq_of_lt my.2.2, zero_add]
-        · dsimp only
-          rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt my.2.2]
-      right_inv := fun x => by
-        ext; exact Nat.div_add_mod' x.1 P.N_buf }
+  have hact_div : act.1 / P.N_buf = aMain.1 := nat_mul_add_div_self _ _ _ hN_pos aBuf.2
+  have hact_mod : act.1 % P.N_buf = aBuf.1 := nat_mul_add_mod_self _ _ _ aBuf.2
+  let e := permTest_prodFinEquiv P L heq_XM
   have hsum_split : ∑ x : Fin L.X, p x * (L.c x q act : ℝ) =
       ((∑ m : Fin P.M0, p_main m * (mainQuestionCostQ T P m.1 qIdx.1 aMain.1 : ℝ)) +
         ∑ y : Fin P.N_buf, p_buf y * (bufCostQ P y aBuf : ℝ)) / (P.denom : ℝ) := by
-    rw [← Equiv.sum_comp e]
-    rw [Fintype.sum_prod_type]
+    rw [← Equiv.sum_comp e, Fintype.sum_prod_type]
     have hterm : ∀ m : Fin P.M0, ∀ y : Fin P.N_buf,
         p (e (m, y)) * (L.c (e (m, y)) q act : ℝ) =
         p (e (m, y)) * ((mainQuestionCostQ T P m.1 qIdx.1 aMain.1 : ℝ) +
           (bufCostQ P y aBuf : ℝ)) / (P.denom : ℝ) := by
       intro m y
-      have hdiv : (e (m, y)).1 / P.N_buf = m.1 := by
-        dsimp [e]; rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
-          Nat.div_eq_of_lt y.2, zero_add]
-      have hmod : (e (m, y)).1 % P.N_buf = y.1 := by
-        dsimp [e]; rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt y.2]
-      rw [hc (e (m, y)) q act]
-      have hx_c : (Fin.cast heq_XM (e (m, y))).1 = (e (m, y)).1 := fin_val_cast_p3b _ _
+      have hdiv_c : (Fin.cast heq_XM (e (m, y))).1 / P.N_buf = m.1 := by
+        rw [fin_val_cast_p3b, permTest_prodFinEquiv_val]
+        exact nat_mul_add_div_self _ _ _ hN_pos y.2
+      have hmod_c : (Fin.cast heq_XM (e (m, y))).1 % P.N_buf = y.1 := by
+        rw [fin_val_cast_p3b, permTest_prodFinEquiv_val]
+        exact nat_mul_add_mod_self _ _ _ y.2
       have ha_c : (Fin.cast heq_A act).1 = act.1 := fin_val_cast_p3b _ _
-      have hq_c : (Fin.cast heq_Q q).1 = qIdx.1 := rfl
-      have hy_fin : (⟨(Fin.cast heq_XM (e (m, y))).1 % P.N_buf,
-          Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = y := by
-        ext; rw [hx_c]; exact hmod
-      have ha_fin : (⟨(Fin.cast heq_A act).1 % P.N_buf,
-          Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = aBuf := by
-        ext; rw [ha_c]; exact hact_mod
       have ha_lt_c : (Fin.cast heq_A act).1 < P.q * P.N_buf := by rw [ha_c]; exact ha_lt
-      have hdiv_c : (Fin.cast heq_XM (e (m, y))).1 / P.N_buf = m.1 := by rw [hx_c]; exact hdiv
-      have hact_div_c : (Fin.cast heq_A act).1 / P.N_buf = aMain.1 := by
-        rw [ha_c]; exact hact_div
-      unfold permTestToLossTable_c
-      dsimp only
-      simp only [ha_lt_c, ↓reduceIte, hdiv_c, hact_div_c, hq_c, hy_fin, ha_fin]
-      rw [Rat.cast_div, Rat.cast_add]
+      have hact_div_c : (Fin.cast heq_A act).1 / P.N_buf = aMain.1 := by rw [ha_c]; exact hact_div
+      have hact_mod_c : (Fin.cast heq_A act).1 % P.N_buf = aBuf.1 := by rw [ha_c]; exact hact_mod
+      have hc_eq := permTestToLossTable_c_split T P m y qIdx aMain aBuf
+        (Fin.cast heq_XM (e (m, y))) (Fin.cast heq_A act) hdiv_c hmod_c ha_lt_c hact_div_c
+        hact_mod_c
+      have hq_c : Fin.cast heq_Q q = qIdx := rfl
+      rw [hc (e (m, y)) q act, hq_c, hc_eq]
       ring
     simp_rw [hterm, ← finset_sum_div]
     refine congrArg (· / (P.denom : ℝ)) ?_
@@ -272,17 +283,15 @@ private lemma permTest_g_le_main_add_buf_aux (T : PermTest) (P : CompilerParams)
     · refine Finset.sum_congr rfl (fun m _ => ?_)
       have hm_sum : ∑ y : Fin P.N_buf, p (e (m, y)) = p_main m := by
         rw [hp_main m]
-        refine Finset.sum_congr rfl (fun y _ => ?_)
-        refine congrArg p (Fin.ext ?_)
-        exact (fin_val_cast_p3b heq_XM.symm _).symm
+        refine Finset.sum_congr rfl (fun y _ => congrArg p (Fin.ext ?_))
+        rw [permTest_prodFinEquiv_val, fin_val_cast_p3b]
       rw [← Finset.sum_mul, hm_sum]
     · rw [Finset.sum_comm]
       refine Finset.sum_congr rfl (fun y _ => ?_)
       have hy_sum : ∑ m : Fin P.M0, p (e (m, y)) = p_buf y := by
         rw [hp_buf y]
-        refine Finset.sum_congr rfl (fun m _ => ?_)
-        refine congrArg p (Fin.ext ?_)
-        exact (fin_val_cast_p3b heq_XM.symm _).symm
+        refine Finset.sum_congr rfl (fun m _ => congrArg p (Fin.ext ?_))
+        rw [permTest_prodFinEquiv_val, fin_val_cast_p3b]
       rw [← Finset.sum_mul, hy_sum]
   rw [hsum_split]
   refine div_le_div_of_nonneg_right ?_ hden_pos.le
@@ -971,6 +980,7 @@ private lemma shiftPermX_bufCost_eq (P : CompilerParams) (s x : Fin P.M)
     rw [permAShift_lt_val P bs a ha]
     exact nat_mul_add_mod_self _ _ _ (Fin.isLt _)
   unfold bufCostQ
+  dsimp only
   rw [hx_mod, ha_mod]
   let xb : Fin P.N_buf := ⟨x.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
   let ab : Fin P.N_buf := ⟨a.1 % P.N_buf, Nat.mod_lt _ hN_pos⟩
@@ -1934,11 +1944,26 @@ lemma permTest_gibbs_buf_prop (P : CompilerParams) :
     rw [Real.log_mul h2pos.ne' h2H_gt1.ne', add_div, Real.log_rpow zero_lt_two,
       mul_div_cancel_right₀ _ log_two_pos.ne']
 
+private lemma filter_card_congr_dec {α : Type*} (s : Finset α) (p : α → Prop)
+    (d1 d2 : DecidablePred p) :
+    @Finset.card α (@Finset.filter α p d1 s) = @Finset.card α (@Finset.filter α p d2 s) := by
+  congr 1; ext x; simp only [Finset.mem_filter]
+
 private lemma card_filter_pi {α : Type*} [Fintype α] [DecidableEq α] {β : α → Type*}
-    [∀ a, Fintype (β a)] (p : ∀ a, β a → Prop) [∀ a, DecidablePred (p a)] :
-    (Finset.univ.filter (fun f : (a : α) → β a => ∀ a, p a (f a))).card =
-      ∏ a : α, (Finset.univ.filter (fun y : β a => p a y)).card := by
+    [∀ a, Fintype (β a)] (p : ∀ a, β a → Prop)
+    {dAll : DecidablePred (fun f : (a : α) → β a => ∀ a, p a (f a))}
+    {dOne : ∀ a, DecidablePred (fun y : β a => p a y)} :
+    (@Finset.filter ((a : α) → β a) (fun f => ∀ a, p a (f a)) dAll Finset.univ).card =
+      ∏ a : α, (@Finset.filter (β a) (fun y => p a y) (dOne a) Finset.univ).card := by
   classical
+  have h_all : (@Finset.filter ((a : α) → β a) (fun f => ∀ a, p a (f a)) dAll Finset.univ).card =
+      (@Finset.filter ((a : α) → β a) (fun f => ∀ a, p a (f a))
+        (Classical.decPred _) Finset.univ).card :=
+    filter_card_congr_dec _ _ _ _
+  have h_one : ∀ a, (@Finset.filter (β a) (fun y => p a y) (dOne a) Finset.univ).card =
+      (@Finset.filter (β a) (fun y => p a y) (Classical.decPred _) Finset.univ).card :=
+    fun a => filter_card_congr_dec _ _ _ _
+  rw [h_all]; simp_rw [h_one]
   have h1 : (Finset.univ.filter (fun f : (a : α) → β a => ∀ a, p a (f a))).card =
       Fintype.card {f : (a : α) → β a // ∀ a, p a (f a)} :=
     (Fintype.card_subtype _).symm
@@ -2095,7 +2120,6 @@ private def permTest_fullEquiv (T : PermTest) (P : CompilerParams) (L : LossTabl
     dsimp only
     cases hsp : (permTest_coordEquiv k M.hSize k₂).symm pos with
     | inl uv =>
-      rw [hsp]
       dsimp only [permTest_rawOf, permTest_errOf, permTest_sigOf, permTest_bufOf]
       simp only [Prod.mk.eta]
       have hsub : (fun ℓ => permTest_centerOfRaw T P M k jV
@@ -2114,7 +2138,7 @@ private def permTest_fullEquiv (T : PermTest) (P : CompilerParams) (L : LossTabl
         rw [← hsp]; exact (permTest_coordEquiv k M.hSize k₂).apply_symm_apply pos
       rw [(permTest_xEquiv P L hX).symm_apply_apply, hpos]
     | inr t =>
-      rw [hsp]
+      dsimp only
       have hpos : permTest_coordEquiv k M.hSize k₂ (Sum.inr t) = pos := by
         rw [← hsp]; exact (permTest_coordEquiv k M.hSize k₂).apply_symm_apply pos
       rw [hpos]
@@ -2186,7 +2210,8 @@ private lemma method_of_types_card_lb_fin {m n : ℕ} (hn : 0 < n) (c : Fin m �
   dsimp only at hm
   have hfreq : (fun a : Fin m => (c a : ℝ) / (n : ℝ)) = t := funext (fun a => (ht a).symm)
   rw [hfreq, Fintype.card_fin] at hm
-  exact hm
+  refine le_trans hm ?_
+  exact Nat.cast_le.mpr (le_of_eq (filter_card_congr_dec _ _ _ _))
 
 private lemma type_filter_card_pos_fin {m n : ℕ} (hn : 0 < n) (c : Fin m → ℕ)
     (hsum : ∑ a : Fin m, c a = n) :
@@ -2281,7 +2306,7 @@ private lemma permTest_B0_card_and_nonempty (T : PermTest) (P : CompilerParams) 
       rw [card_filter_pi (fun (_ : Fin M.size) (u : Fin k.1 → Fin P.N_buf) =>
         ∀ y, wordCount u y = cBuf y)]
       simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-    rw [herr_card, hbuf_card, ← mul_pow]
+    rw [herr_card, hbuf_card, mul_pow]
     ring
   refine ⟨hB₀_card, ?_⟩
   rw [Finset.nonempty_iff_ne_empty]
@@ -2356,7 +2381,9 @@ private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTab
     ∑ w : Word L.X (k.1 * M.size + k₂), if w (coordEquiv (Sum.inl (u, v))) = x then μ w else 0
   have hpx : IsProbDist px :=
     ⟨fun x => Finset.sum_nonneg (fun w _ => by split_ifs <;> [exact hμ.1 w; exact le_rfl]),
-      by dsimp [px]; rw [Finset.sum_comm]; simp [hμ.2]⟩
+      by
+        dsimp only [px]; rw [Finset.sum_comm]
+        simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, hμ.2]⟩
   have hmy_lt : ∀ (m : Fin P.M0) (y : Fin P.N_buf), m.1 * P.N_buf + y.1 < L.X := by
     intro m y; rw [hX]; change m.1 * P.N_buf + y.1 < P.M0 * P.N_buf
     calc
@@ -2378,7 +2405,7 @@ private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTab
   have hν : IsProbDist ν := by
     refine ⟨fun mc => Finset.sum_nonneg (fun w _ => by
         split_ifs <;> [exact hμ.1 w; exact le_rfl]), ?_⟩
-    dsimp [ν]; rw [Finset.sum_comm]
+    dsimp only [ν]; rw [Finset.sum_comm]
     have hw1 : ∀ w : Word L.X (k.1 * M.size + k₂), ∑ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
         (if (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = mc.1.1 ∧
           centerOfRaw (rawOf w) u v = mc.2 then μ w else 0) = μ w := by
@@ -2514,10 +2541,10 @@ private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTab
     dsimp only [centerOfRaw, permTest_centerOfRaw, mIdx, rawOf, permTest_rawOf, xEquiv,
       permTest_xEquiv]
     have hnot : ¬ P.lSig - 1 < P.lSig - 1 := Nat.lt_irrefl _
-    simp only [hnot, ↓reduceIte]
+    simp only [hnot, ↓reduceDIte]
   have hpM_eq : (fun m : Fin P.M0 => ∑ y : Fin P.N_buf, px ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩) =
       margLeft ν := by
-    rw [hmL_eq]; ext m; dsimp [px, pMainUV]
+    rw [hmL_eq]; ext m; dsimp only [px, pMainUV]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl (fun w _ => ?_)
     have hm_eq : (∃ y : Fin P.N_buf, (⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ : Fin L.X) =
@@ -2526,13 +2553,12 @@ private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTab
       constructor
       · rintro ⟨y, hy⟩
         have h1 := congrArg (fun x : Fin L.X => x.1 / P.N_buf) hy
-        dsimp at h1
-        rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos, Nat.div_eq_of_lt y.2,
-          zero_add] at h1
+        dsimp only at h1
+        rw [nat_mul_add_div_self _ _ _ hN_pos y.2] at h1
         exact h1.symm
       · intro hd
         refine ⟨⟨(w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf, Nat.mod_lt _ hN_pos⟩, ?_⟩
-        ext; dsimp; rw [← hd]; exact Nat.div_add_mod' _ P.N_buf
+        ext; dsimp only; rw [← hd]; exact Nat.div_add_mod' _ P.N_buf
     by_cases hd : (w (coordEquiv (Sum.inl (u, v)))).1 / P.N_buf = m.1
     · simp only [hd, ↓reduceIte]
       obtain ⟨y0, hy0⟩ := hm_eq.mpr hd
@@ -2541,25 +2567,22 @@ private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTab
           ∑ y : Fin P.N_buf, if y = y0 then μ w else 0 := by
         refine Finset.sum_congr rfl (fun y _ => ?_)
         by_cases hy : y = y0
-        · subst hy; simp [hy0]
+        · subst hy; simp only [hy0, ↓reduceIte]
         · have hne : w (coordEquiv (Sum.inl (u, v))) ≠
               ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ := by
             intro heq
             have h2 := hy0.trans heq
             have hmod := congrArg (fun z : Fin L.X => z.1 % P.N_buf) h2
-            dsimp at hmod
-            rw [add_comm (m.1 * P.N_buf), mul_comm m.1 P.N_buf,
-              Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt y0.2,
-              add_comm (m.1 * P.N_buf), mul_comm m.1 P.N_buf,
-              Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt y.2] at hmod
+            dsimp only at hmod
+            rw [nat_mul_add_mod_self _ _ _ y0.2, nat_mul_add_mod_self _ _ _ y.2] at hmod
             exact hy (Fin.ext hmod.symm)
-          simp [hy, hne]
-      rw [hs']; simp
+          simp only [hy, ↓reduceIte, hne]
+      rw [hs']; simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
     · simp only [hd, ↓reduceIte]
       refine Finset.sum_eq_zero (fun y _ => ?_)
       have hne : w (coordEquiv (Sum.inl (u, v))) ≠ ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩ :=
         fun heq => hd (hm_eq.mp ⟨y, heq.symm⟩)
-      simp [hne]
+      simp only [hne, ↓reduceIte]
   have hpB_eq : (fun y : Fin P.N_buf => ∑ m : Fin P.M0, px ⟨m.1 * P.N_buf + y.1, hmy_lt m y⟩) =
       pBufUV := by
     ext y; dsimp only [px, pBufUV, bufOf, permTest_bufOf, xEquiv, permTest_xEquiv]
@@ -2572,11 +2595,9 @@ private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTab
       constructor
       · intro heq
         have h1 := congrArg Fin.val heq
-        dsimp at h1; rw [h1]
-        exact ⟨by rw [add_comm, mul_comm, Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt y.2],
-          by rw [add_comm, mul_comm, Nat.add_mul_div_left _ _ hN_pos,
-            Nat.div_eq_of_lt y.2, zero_add]⟩
-      · rintro ⟨hm1, hm2⟩; ext; dsimp; rw [← hm1, ← hm2]; exact Nat.div_add_mod' _ P.N_buf
+        dsimp only at h1; rw [h1]
+        exact ⟨nat_mul_add_mod_self _ _ _ y.2, nat_mul_add_div_self _ _ _ hN_pos y.2⟩
+      · rintro ⟨hm1, hm2⟩; ext; dsimp only; rw [← hm1, ← hm2]; exact Nat.div_add_mod' _ P.N_buf
     by_cases hwy : (w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf = y.1
     · have hwy_fin : (⟨(w (coordEquiv (Sum.inl (u, v)))).1 % P.N_buf,
           Nat.mod_lt _ hN_pos⟩ : Fin P.N_buf) = y := Fin.ext hwy
@@ -2599,7 +2620,10 @@ private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTab
       simp only [hwy_fin, ↓reduceIte]
       refine Finset.sum_eq_zero (fun m _ => ?_)
       rw [hm_eq m]; simp only [hwy, false_and, ↓reduceIte]
-  have hsup_le : Finset.univ.sup' (fin_univ_nonempty (by positivity :
+  have hsup_le : Finset.univ.sup' (fin_univ_nonempty (by
+      have hM0_pos : 0 < P.M0 := by
+        unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
+      exact Nat.add_pos_left (Nat.mul_pos hM0_pos hM0_pos) (P.M0 ^ P.q) :
       0 < P.M0 * P.M0 + P.M0 ^ P.q)) (fun qIdx => mainBayesLoss T P qIdx (margLeft ν)) ≤
       (P.B : ℝ) +
       ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
@@ -2609,7 +2633,6 @@ private lemma permTest_uv_bound (T : PermTest) (P : CompilerParams) (L : LossTab
         (fun ℓ => F_R (pCUV ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) := by
     refine Finset.sup'_le _ _ (fun qIdx _ => ?_)
     have hdom := one_coord_domination_3_1 T P hm hn hr (jV v) 0 (hjV_lt v) ν hν hmarker qIdx
-    dsimp only at hdom
     simp_rw [hraw_eq, hC_eq, hpr_eq] at hdom
     exact hdom
   rw [hpM_eq, hpB_eq] at hg_split
@@ -2673,7 +2696,7 @@ private lemma permTest_V_sum_zero (T : PermTest) (P : CompilerParams) (L : LossT
           (permTest_rawOf P L hX M.hSize k k₂ w (u, v) 3).1,
           Nat.mod_lt _ hq_pos⟩ : Fin P.q) =
           aff (permTest_rawOf P L hX M.hSize k k₂ w (u, v) 3) := rfl
-      rw [heq_aff, aff.apply_eq_iff_eq]
+      simp only [heq_aff, aff.apply_eq_iff_eq]
     have hdU_eq : dU_R (pCUV v mIdx) = dU_R (pRawUV v 3) := by
       unfold dU_R; congr 1; rw [← Equiv.sum_comp aff]
       refine Finset.sum_congr rfl (fun x _ => by rw [hpush x])
@@ -2804,7 +2827,9 @@ private lemma permTest_psi_sum_abstract (T : PermTest) (P : CompilerParams)
         else 0) = 0 := by
       refine Finset.sum_eq_zero (fun r _ => ?_)
       by_cases hbit : colorMatchBit (jV v) r.1 = true
-      · simp only [hbit, ↓reduceIte]
+      · split_ifs
+        · contradiction
+        · rfl
         have hlt_w : wordNameIdx T r.1 < P.nOps := by rw [hn]; exact wordNameIdx_lt T r.1
         rw [hreadF (wordNameIdx T r.1) hlt_w 0]
         have hp_eq := hjV_spec v r
@@ -2818,7 +2843,9 @@ private lemma permTest_psi_sum_abstract (T : PermTest) (P : CompilerParams)
             List.getElem?_eq_getElem hr_lt]
           rfl
         rw [hw_eq, Equiv.Perm.inv_eq_iff_eq.mpr hfix.symm, sub_self, sq, zero_mul]
-      · simp only [hbit, ↓reduceIte]
+      · split_ifs
+        · contradiction
+        · rfl
     have hrel_sum : (∑ idx : Fin (opRelList T).length, ((2 ^ idx.1 : ℕ) : ℝ) *
         (psiReadF P.nOps (fR v) (gC v) (opRelList T)[idx].1 0 *
           psiReadF P.nOps (fR v) (gC v) (opRelList T)[idx].2.1 1 -
@@ -2866,7 +2893,6 @@ private lemma permTest_psi_sum_abstract (T : PermTest) (P : CompilerParams)
       dsimp only
       rw [hp_eq, hreadF _ hlt_w 0, hreadF _ hlt_w 1, hreadF _ hlt_w 2, hread0, hread01, hread02]
     rw [hacc]
-    simp only [↓reduceIte]
     rw [hwordSq0, add_zero, hrel_sum, hdiag_sum, hcol_sum]
   simp_rw [hterm_v, Finset.sum_add_distrib]
   have hs1 : ∑ v : Fin M.size, (1 - (if vertexPasses T M v then (1 : ℝ) else 0)) =
@@ -2916,14 +2942,13 @@ private lemma permTest_psi_sum_abstract (T : PermTest) (P : CompilerParams)
     rw [Finset.sum_comm]
     refine Finset.sum_eq_zero (fun rd _ => ?_)
     rw [← Finset.mul_sum, Finset.sum_sub_distrib]
-    have hrd_lt : rd.1.1 < T.words.length := hm ▸ rd.1.2
-    have hw_eq : evalOpName T M (wordNameIdx T rd.1.1) =
-        evalWord M.gens (T.words[rd.1.1]'hrd_lt) := by
+    let r_w : Fin T.words.length := ⟨rd.1.1, hm ▸ rd.1.2⟩
+    have hw_eq : evalOpName T M (wordNameIdx T rd.1.1) = evalWord M.gens T.words[r_w] := by
       rw [evalOpName_wordNameIdx, List.getD_eq_getElem?_getD,
-        List.getElem?_eq_getElem hrd_lt]
+        List.getElem?_eq_getElem r_w.2]
       rfl
-    have hcomp := Equiv.sum_comp (evalWord M.gens (T.words[rd.1.1]'hrd_lt))⁻¹
-      (fun v' => (if col ⟨rd.1.1, hrd_lt⟩ v' = rd.2 then (1 : ℝ) else 0) *
+    have hcomp := Equiv.sum_comp (evalWord M.gens T.words[r_w])⁻¹
+      (fun v' => (if col r_w v' = rd.2 then (1 : ℝ) else 0) *
         fR v' 0 * (fR v' 1 - fR v' 2))
     simp_rw [hw_eq, hb_eq]
     rw [hcomp, sub_self, mul_zero]
@@ -3887,7 +3912,7 @@ private lemma gibbs_type_card_ratio_lb (P : CompilerParams)
         (2 : ℝ) ^ ((k.1 : ℝ) * (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ))) ≤
         ((Finset.univ.filter (fun u : Fin k.1 → Fin P.q =>
           ∀ e, wordCount u e = cSig ℓ e)).card : ℝ) / ((P.q ^ k.1 : ℕ) : ℝ) := by
-      rw [hq_pow_eq, mul_sub, Real.rpow_sub zero_lt_two, mul_div_assoc]
+      rw [hq_pow_eq, mul_sub, Real.rpow_sub zero_lt_two, ← mul_div_assoc]
       exact div_le_div_of_nonneg_right (hsig_lb ℓ) (Real.rpow_pos_of_pos zero_lt_two _).le
     have hpow := pow_le_pow_left₀ (by positivity) h1 M_size
     have hlhs : (((k.1 + 1 : ℝ) ^ (-(P.q : ℝ))) *
@@ -3911,7 +3936,7 @@ private lemma gibbs_type_card_ratio_lb (P : CompilerParams)
         (2 : ℝ) ^ ((k.1 : ℝ) * (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ))) ≤
         ((Finset.univ.filter (fun u : Fin k.1 → Fin P.N_buf =>
           ∀ y, wordCount u y = cBuf y)).card : ℝ) / ((P.N_buf ^ k.1 : ℕ) : ℝ) := by
-      rw [hN_pow_eq, mul_sub, Real.rpow_sub zero_lt_two, mul_div_assoc]
+      rw [hN_pow_eq, mul_sub, Real.rpow_sub zero_lt_two, ← mul_div_assoc]
       exact div_le_div_of_nonneg_right hbuf_lb (Real.rpow_pos_of_pos zero_lt_two _).le
     have hpow := pow_le_pow_left₀ (by positivity) h1 M_size
     have hlhs : (((k.1 + 1 : ℝ) ^ (-(P.N_buf : ℝ))) *
@@ -3951,7 +3976,7 @@ private lemma gibbs_type_card_ratio_lb (P : CompilerParams)
             rw [Finset.prod_insert hx, Finset.sum_insert hx, Real.rpow_add zero_lt_two, ih]
         rw [h2p, show -((M_size : ℝ) * (P.q : ℝ)) * (P.lSig : ℝ) =
           -((M_size : ℝ) * (P.lSig : ℝ) * (P.q : ℝ)) from by ring]
-      _ ≤ _ := Finset.prod_le_prod (fun ℓ _ => by positivity) (fun ℓ _ => hsig_div ℓ)
+      _ ≤ _ := Finset.prod_le_prod₀ (fun ℓ _ => by positivity) (fun ℓ _ => hsig_div ℓ)
   have hgibbs_sum_id :
       (∑ ℓ : Fin P.lSig, (shannonEntropy (tSig₀ ℓ) - (P.kPow : ℝ))) +
         (shannonEntropy tBuf₀ - log2 (P.N_buf : ℝ)) =
@@ -3990,7 +4015,10 @@ private lemma gibbs_type_card_ratio_lb (P : CompilerParams)
     rw [hconst_k, hsig_Z, hbuf_id, hbuf_Z, hlogN]
     dsimp [dS_type, dB_type, kl_sig, kl_buf, r_type]
     ring
-  have hmul_all := mul_le_mul hprod_sig_lb hbuf_div (by positivity) (by positivity)
+  have hmul_all := mul_le_mul hprod_sig_lb hbuf_div
+    (mul_nonneg (Real.rpow_nonneg (by positivity) _) (Real.rpow_nonneg zero_le_two _))
+    (Finset.prod_nonneg (fun _ _ => pow_nonneg (div_nonneg (Nat.cast_nonneg _)
+      (Nat.cast_nonneg _)) _))
   have hlhs_eq :
       (((k.1 + 1 : ℝ) ^ (-((M_size : ℝ) * (P.lSig : ℝ) * (P.q : ℝ)))) *
         (2 : ℝ) ^ (((k.1 * M_size : ℕ) : ℝ) *
@@ -4258,9 +4286,13 @@ private lemma permTest_completeness_core_aux (T : PermTest) (hval : testValue T 
         (2 : ℝ) ^ (((k.1 * M.size : ℕ) : ℝ) * (r_type + kl_sig + kl_buf)) := by
     have hceil_le : (K : ℝ) ≤
         ((Real.log (((L.X ^ b.1 : ℕ) : ℝ)) + 1) / ((B₀.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ))) + 1 := by
-      have hc := Nat.ceil_lt_add_one (div_nonneg (add_nonneg
-        (Real.log_nonneg (Nat.one_le_cast.mpr (Nat.one_le_pow b.1 L.X L.hX))) zero_le_one)
-        (div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)))
+      have hc : (Nat.ceil ((Real.log (((L.X ^ b.1 : ℕ) : ℝ)) + 1) /
+          ((B₀.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ))) : ℝ) <
+          (Real.log (((L.X ^ b.1 : ℕ) : ℝ)) + 1) /
+            ((B₀.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ)) + 1 :=
+        Nat.ceil_lt_add_one (div_nonneg (add_nonneg
+          (Real.log_nonneg (Nat.one_le_cast.mpr (Nat.one_le_pow b.1 L.X L.hX))) zero_le_one)
+          (div_nonneg (Nat.cast_nonneg B₀.card) (Nat.cast_nonneg (L.X ^ b.1))))
       have hc_le : (K : ℝ) ≤ (Nat.ceil ((Real.log (((L.X ^ b.1 : ℕ) : ℝ)) + 1) /
           ((B₀.card : ℝ) / ((L.X ^ b.1 : ℕ) : ℝ))) : ℝ) := by exact_mod_cast hKle
       linarith only [hc, hc_le]
