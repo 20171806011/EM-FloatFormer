@@ -199,12 +199,13 @@ lemma mainG_bounds (T : PermTest) (P : CompilerParams)
               if m = m1 then 2 * H * p_main m1 else 0 := by
             intro m; unfold mainQuestionCostQ
             dsimp only [m1, m2] at hcond
-            simp only [hq_lt, ↓reduceIte, hcond]
+            simp only [hq_lt, ↓reduceIte]
+            rw [eq_true hcond]
+            simp only [↓reduceIte]
             by_cases hm : m = m1
             · subst hm; dsimp only [m1, m2, H]
-              simp only [eq_self, true_and, lt_self_iff_false, false_and, or_false, ↓reduceIte,
-                Rat.cast_mul, Rat.cast_ofNat]
-              ring
+              simp only [eq_self, true_and, lt_self_iff_false, false_and, or_false, ↓reduceIte]
+              push_cast; ring
             · have hne : m.1 ≠ m1.1 := fun h => hm (Fin.ext h)
               dsimp only [m1] at hne
               simp [hm, hne]
@@ -221,15 +222,16 @@ lemma mainG_bounds (T : PermTest) (P : CompilerParams)
               if m = m2 then 2 * H * p_main m2 else 0 := by
             intro m; unfold mainQuestionCostQ
             dsimp only [m1, m2] at hcond
-            simp only [hq_lt, ↓reduceIte, hcond]
+            simp only [hq_lt, ↓reduceIte]
+            rw [eq_true hcond]
+            simp only [↓reduceIte]
             by_cases hm : m = m2
             · subst hm
               have ha1p : 0 < a1.1 := by dsimp [a1]; omega
               have ha10 : a1.1 ≠ 0 := ha1p.ne'
               dsimp only [m1, m2, H]
-              simp only [ha10, ha1p, eq_self, false_and, true_and, false_or, ↓reduceIte,
-                Rat.cast_mul, Rat.cast_ofNat]
-              ring
+              simp only [ha10, ha1p, eq_self, false_and, true_and, false_or, ↓reduceIte]
+              push_cast; ring
             · have hne : m.1 ≠ m2.1 := fun h => hm (Fin.ext h)
               have ha10 : a1.1 ≠ 0 := by dsimp [a1]; omega
               dsimp only [m2] at hne
@@ -266,13 +268,10 @@ lemma mainG_bounds (T : PermTest) (P : CompilerParams)
             if m = xs r_min then (P.q : ℝ) * H * p_main (xs r_min) else 0 := by
           intro m; unfold mainQuestionCostQ
           simp only [hq_lt, ↓reduceIte]
-          change p_main m * ((if isValidProbe P xs = true then
-            if hact : r_min.1 < P.q then
-              if (xs ⟨r_min.1, hact⟩).1 = m.1 then (P.q : ℚ) * probeHeightQ T P xs else 0
-            else 0 else (0 : ℚ)) : ℝ) = _
-          simp only [hval, ↓reduceIte, r_min.2, ↓reduceDIte, Fin.eta]
+          rw [eq_true (hval : isValidProbe P xs = true)]
+          simp only [↓reduceIte, r_min.2, ↓reduceDIte, Fin.eta]
           by_cases hm_eq : m = xs r_min
-          · subst hm_eq; simp only [↓reduceIte, Rat.cast_mul, Rat.cast_natCast]; dsimp [H]; ring
+          · subst hm_eq; simp only [↓reduceIte]; push_cast; dsimp [H]; ring
           · have hne : (xs r_min).1 ≠ m.1 := fun h => hm_eq (Fin.ext h.symm)
             simp [hm_eq, hne]
         simp only [hcost, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
@@ -295,11 +294,8 @@ lemma mainG_bounds (T : PermTest) (P : CompilerParams)
           refine Finset.sum_eq_zero (fun m _ => ?_)
           unfold mainQuestionCostQ
           simp only [hq_lt, ↓reduceIte]
-          change p_main m * ((if isValidProbe P xs = true then
-            if hact : (0 : ℕ) < P.q then
-              if (xs ⟨0, hact⟩).1 = m.1 then (P.q : ℚ) * probeHeightQ T P xs else 0
-            else 0 else (0 : ℚ)) : ℝ) = 0
-          simp [hval]
+          rw [eq_false (hval : isValidProbe P xs = true)]
+          simp only [↓reduceIte, Rat.cast_zero, mul_zero]
         rw [hzero]; positivity
 
 private lemma bufBayesLoss_concave {P : CompilerParams} {ι : Type*} [Fintype ι]
@@ -483,7 +479,8 @@ private lemma permTest_buf_slack_ge (P : CompilerParams) :
   set hR : ℝ := (P.h : ℝ)
   set H_bufR : ℝ := (P.H_buf : ℝ)
   have hdiv_ge : (9 / 20 : ℝ) * s0R ≤ (s0R / H_bufR) * (hR - 2) := by
-    rw [div_mul_eq_mul_div, le_div_iff₀ hH_buf_pos]
+    conv_rhs => rw [div_mul_eq_mul_div]
+    rw [le_div_iff₀ hH_buf_pos]
     have h1 : (9 / 20 : ℝ) * s0R * H_bufR ≤ (9 / 20 : ℝ) * s0R * (2 * hR) :=
       mul_le_mul_of_nonneg_left hH_le_2h (mul_nonneg (by norm_num) (Nat.cast_nonneg _))
     have h2 : (9 / 10 : ℝ) * hR ≤ hR - 2 := by linarith
@@ -881,13 +878,14 @@ private lemma permTest_g_lower_split (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D
             ext; exact hmod
           have hc_eq := permTestToLossTable_c_eq T D r0 rt (P := P) rfl
             heq_X heq_Q (permTestToLossTable_A T D r0 rt) (e (m, y)) qL act
-          rw [hc_eq, fin_val_cast, fin_val_cast, fin_val_cast]
-          simp only [hact, ↓reduceIte, hdiv, hy_fin, Rat.cast_div, Rat.cast_add]
+          rw [hc_eq]
+          simp only [fin_val_cast, hact, ↓reduceIte, hdiv, hy_fin]
           have hqL_val : qL.1 = qStar.1 := rfl
           have haM_val : act.1 / P.N_buf = aMain.1 := rfl
           have haB_eq : (⟨act.1 % P.N_buf, Nat.mod_lt _ P.N_buf_bounds.1⟩ : Fin P.N_buf) =
               aBuf := rfl
           rw [hqL_val, haM_val, haB_eq]
+          push_cast
           field [hden_pos.ne']
         rw [Finset.sum_congr rfl (fun y _ => hin y), Finset.sum_add_distrib, ← Finset.sum_mul,
           hp_main_eq m]
@@ -908,8 +906,10 @@ private lemma permTest_g_lower_split (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D
       have hc : ∀ x : Fin L.X, (L.c x qL act : ℝ) = (P.P0 : ℝ) / (P.denom : ℝ) := fun x => by
         have hc_eq := permTestToLossTable_c_eq T D r0 rt (P := P) rfl
           heq_X heq_Q (permTestToLossTable_A T D r0 rt) x qL act
-        rw [hc_eq, fin_val_cast]
-        simp only [hact, ↓reduceIte, Rat.cast_div]
+        rw [hc_eq]
+        simp only [fin_val_cast, hact, ↓reduceIte]
+        push_cast
+        rfl
       simp_rw [hc, ← Finset.sum_mul, hp.2, one_mul]
       field [hden_pos.ne']
     rw [hpen]
@@ -950,21 +950,37 @@ private lemma permTestMainEquivBuf_snd_val (P : CompilerParams) (b : ℕ)
     (u : Word P.M b) (i : Fin b) :
     ((permTestMainEquivBuf P b u).2 i).1 = (u i).1 % P.N_buf := rfl
 
-private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
-    (hr0 : 0 < r0) (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0)
+private lemma permTest_eq_6_1_aux (T : PermTest) (P : CompilerParams)
+    (gL : (Fin P.M → ℝ) → ℝ) {D r0 rt : ℚ} (hD0 : 0 < D)
+    (hP_exact : P.D = D ∧ P.r0 = r0 ∧ P.rt = rt)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length)
+    (hg_split : ∀ (q_i : Fin P.M → ℝ), IsProbDist q_i →
+      let q_main : Fin P.M0 → ℝ := fun m => ∑ y : Fin P.N_buf,
+        q_i ⟨m.1 * P.N_buf + y.1, by
+          change m.1 * P.N_buf + y.1 < P.M0 * P.N_buf
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩
+      let q_buf : Fin P.N_buf → ℝ := fun y => ∑ m : Fin P.M0,
+        q_i ⟨m.1 * P.N_buf + y.1, by
+          change m.1 * P.N_buf + y.1 < P.M0 * P.N_buf
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩
+      min (P.P0 : ℝ) (mainG T P q_main + bufBayesLoss P q_buf) ≤ (P.denom : ℝ) * gL q_i)
     (b : ℕ+) {ι : Type*} [Fintype ι] [Nonempty ι]
     (w : ι → ℝ) (hw : IsProbDist w)
-    (μ : ι → Word (permTestToLossTable T D r0 rt).X b.1 → ℝ)
+    (μ : ι → Word P.M b.1 → ℝ)
     (hμ : ∀ z, IsProbDist (μ z))
-    {D_lim K_bound : ℝ} (hK_pos : 0 < K_bound)
+    {D_lim K_bound : ℝ}
     (h_cost : ∑ z : ι, w z *
-      (∑ i : Fin b.1, g (permTestToLossTable T D r0 rt)
-        (fun x => ∑ u : Word (permTestToLossTable T D r0 rt).X b.1,
-          if u i = x then μ z u else 0)) ≤ (b.1 : ℝ) * D_lim)
-    (h_rate : (b.1 : ℝ) * log2 ((permTestToLossTable T D r0 rt).X : ℝ) -
+      (∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1, if u i = x then μ z u else 0)) ≤
+        (b.1 : ℝ) * D_lim)
+    (h_rate : (b.1 : ℝ) * log2 (P.M : ℝ) -
       ∑ z : ι, w z * shannonEntropy (μ z) ≤ log2 K_bound) :
-    let P := compilerParamsOf T D r0 rt
-    let L := permTestToLossTable T D r0 rt
     let eMB := permTestMainEquivBuf P b.1
     let px : ι → Word P.M0 b.1 → ℝ := fun z => margLeft (fun xy => μ z (eMB.symm xy))
     let pbuf : ι → Word P.M0 b.1 → Fin b.1 → Fin P.N_buf → ℝ := fun z x i y =>
@@ -985,27 +1001,23 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
         permTestH0 P * min (thetaBar z i) (1 - thetaBar z i))) + gammaCorr z + gammaBuf z) ≤
       (∑ z : ι, w z * shannonEntropy (px z)) - (b.1 : ℝ) * log2 (P.M0 : ℝ) +
         (log2 K_bound - (b.1 : ℝ) * (rt : ℝ)) + (b.1 : ℝ) * (P.denom : ℝ) * (D_lim - (D : ℝ)) := by
-  intro P L eMB px pbuf thetaBar gammaCorr gammaBuf
-  have hP_exact := compilerParamsOf_exact (T := T) hD0 hD1 hr0 hrt1 hrt2
-  have hm : P.mWords = T.words.length := rfl
-  have hn : P.nOps = totalOps T := rfl
-  have hr : P.numRels = (opRelList T).length := rfl
+  intro eMB px pbuf thetaBar gammaCorr gammaBuf
   have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
   have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
   have hM0_pos : 0 < P.M0 := by
     unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
   have hden_pos : (0 : ℝ) < (P.denom : ℝ) := by exact_mod_cast P.denom_bounds.1
-  have heq_X : L.X = P.M0 * P.N_buf := permTestToLossTable_X T D r0 rt
+  have heq_X : P.M = P.M0 * P.N_buf := rfl
   have hCm := permTestCmain_bounds P
   have hCb := permTestCb_bounds P
-  have hfst_val : ∀ (u : Word L.X b.1) (i : Fin b.1),
+  have hfst_val : ∀ (u : Word P.M b.1) (i : Fin b.1),
       ((eMB u).1 i).1 = (u i).1 / P.N_buf := fun u i =>
     permTestMainEquivBuf_fst_val P b.1 u i
-  have hsnd_val : ∀ (u : Word L.X b.1) (i : Fin b.1),
+  have hsnd_val : ∀ (u : Word P.M b.1) (i : Fin b.1),
       ((eMB u).2 i).1 = (u i).1 % P.N_buf := fun u i =>
     permTestMainEquivBuf_snd_val P b.1 u i
-  have sum_eMB_eq : ∀ (f : Word L.X b.1 → ℝ),
-      (∑ u : Word L.X b.1, f u) =
+  have sum_eMB_eq : ∀ (f : Word P.M b.1 → ℝ),
+      (∑ u : Word P.M b.1, f u) =
         ∑ x : Word P.M0 b.1, ∑ v : Word P.N_buf b.1, f (eMB.symm (x, v)) := fun f =>
     (Fintype.sum_equiv eMB f (fun xy => f (eMB.symm xy)) (fun u => by
       have h : eMB.symm (eMB u) = u := eMB.symm_apply_apply u
@@ -1043,7 +1055,7 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
         permTestH0 P * min (thetaBar z i) (1 - thetaBar z i))) + gammaCorr z + gammaBuf z ≤
       shannonEntropy (px z) - shannonEntropy (μ z) + (b.1 : ℝ) * log2 (P.N_buf : ℝ) -
         (b.1 : ℝ) * (P.P0 : ℝ) +
-        (P.denom : ℝ) * ∑ i : Fin b.1, g L (fun x => ∑ u : Word L.X b.1,
+        (P.denom : ℝ) * ∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1,
           if u i = x then μ z u else 0) := by
     intro z
     have hH_mu : shannonEntropy (μ z) = shannonEntropy (px z) +
@@ -1070,9 +1082,9 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
         permTestH0 P * min (thetaBar z i) (1 - thetaBar z i) +
         ∑ x : Word P.M0 b.1, px z x * (permTestLp P (pbuf z x i) + permTestCmain P +
           permTestJp P (pbuf z x i)) ≤
-        (P.denom : ℝ) * g L (fun x => ∑ u : Word L.X b.1, if u i = x then μ z u else 0) := by
+        (P.denom : ℝ) * gL (fun x => ∑ u : Word P.M b.1, if u i = x then μ z u else 0) := by
       intro i
-      let q_i : Fin L.X → ℝ := fun x => ∑ u : Word L.X b.1, if u i = x then μ z u else 0
+      let q_i : Fin P.M → ℝ := fun x => ∑ u : Word P.M b.1, if u i = x then μ z u else 0
       have hq_i_prob : IsProbDist q_i := marginal_isProbDist (hμ z) i
       let q_main : Fin P.M0 → ℝ := fun m => ∑ y : Fin P.N_buf,
         q_i ⟨m.1 * P.N_buf + y.1, by
@@ -1091,7 +1103,7 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
       have hq_main_eq : q_main = fun m => ∑ x : Word P.M0 b.1, if x i = m then px z x else 0 := by
         ext m
         dsimp [q_main, q_i, px, margLeft]
-        have hsum_u : ∑ y : Fin P.N_buf, ∑ u : Word L.X b.1,
+        have hsum_u : ∑ y : Fin P.N_buf, ∑ u : Word P.M b.1,
             (if u i = ⟨m.1 * P.N_buf + y.1, by
               rw [heq_X]
               calc
@@ -1101,7 +1113,7 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
             ∑ x : Word P.M0 b.1, if x i = m then ∑ v : Word P.N_buf b.1, μ z (eMB.symm (x, v))
             else 0 := by
           rw [Finset.sum_comm]
-          have hcomp : ∀ u : Word L.X b.1,
+          have hcomp : ∀ u : Word P.M b.1,
               (∑ y : Fin P.N_buf, if u i = ⟨m.1 * P.N_buf + y.1, by
                 rw [heq_X]
                 calc
@@ -1173,7 +1185,7 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
       have hq_buf_eq : q_buf = fun y => ∑ x : Word P.M0 b.1, px z x * pbuf z x i y := by
         ext y
         dsimp [q_buf, q_i, pbuf, condProb, px, margLeft]
-        have hsum_u : ∑ m : Fin P.M0, ∑ u : Word L.X b.1,
+        have hsum_u : ∑ m : Fin P.M0, ∑ u : Word P.M b.1,
             (if u i = ⟨m.1 * P.N_buf + y.1, by
               rw [heq_X]
               calc
@@ -1186,7 +1198,7 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
                   else μ z (eMB.symm (x, v)) / ∑ v' : Word P.N_buf b.1, μ z (eMB.symm (x, v')))
                 else 0) := by
           rw [Finset.sum_comm]
-          have hcomp : ∀ u : Word L.X b.1,
+          have hcomp : ∀ u : Word P.M b.1,
               (∑ m : Fin P.M0, if u i = ⟨m.1 * P.N_buf + y.1, by
                 rw [heq_X]
                 calc
@@ -1255,12 +1267,12 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
             rw [Finset.mul_sum]
             refine Finset.sum_congr rfl (fun v _ => ?_)
             split_ifs with hv
-            · exact mul_div_cancel₀ _ hx
+            · exact (mul_div_cancel₀ _ hx).symm
             · simp
         exact hsum_u
-      have hg_low := permTest_g_lower_split T hD0 hD1 hr0 hrt1 hrt2 hq_i_prob
+      have hg_low := hg_split q_i hq_i_prob
       dsimp only at hg_low
-      change min (P.P0 : ℝ) (mainG T P q_main + bufBayesLoss P q_buf) ≤ (P.denom : ℝ) * g L q_i
+      change min (P.P0 : ℝ) (mainG T P q_main + bufBayesLoss P q_buf) ≤ (P.denom : ℝ) * gL q_i
         at hg_low
       have hqm_prob : IsProbDist q_main := by
         rw [hq_main_eq]; exact marginal_isProbDist (hpx_prob z) i
@@ -1288,11 +1300,15 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
               ((hpx_prob z).1 x)
         have hrhs_eq : ∑ x : Word P.M0 b.1, px z x * (g_i + bufBayesLoss P (pbuf z x i)) =
             g_i + ∑ x : Word P.M0 b.1, px z x * bufBayesLoss P (pbuf z x i) := by
-          simp_rw [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, (hpx_prob z).2, one_mul]
+          have hpt_g : ∀ x : Word P.M0 b.1,
+              px z x * (g_i + bufBayesLoss P (pbuf z x i)) =
+                px z x * g_i + px z x * bufBayesLoss P (pbuf z x i) := fun x => mul_add _ _ _
+          rw [Finset.sum_congr rfl (fun x _ => hpt_g x), Finset.sum_add_distrib,
+            ← Finset.sum_mul, (hpx_prob z).2, one_mul]
         calc
           _ ≤ ∑ x : Word P.M0 b.1, px z x * (g_i + bufBayesLoss P (pbuf z x i)) := hsum_le
           _ = g_i + ∑ x : Word P.M0 b.1, px z x * bufBayesLoss P (pbuf z x i) := hrhs_eq
-          _ ≤ g_i + bufBayesLoss P q_buf := add_le_add_left hcon g_i
+          _ ≤ g_i + bufBayesLoss P q_buf := add_le_add le_rfl hcon
       have hsplit_sum : ∑ x : Word P.M0 b.1, px z x *
           (permTestLp P (pbuf z x i) + permTestCmain P +
             permTestTheta P (pbuf z x i) * (g_i - permTestCmain P) +
@@ -1364,7 +1380,11 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
           px z x * ((1 - permTestTheta P (pbuf z x i)) * permTestH0 P)
         change sA = t1 + t3 at hsplit_sum
         change t2 ≤ sE1 at hmin_le1
-        have h1 : t1 + t2 + t3 ≤ sA + sE1 := by linarith
+        have h1 : t1 + t2 + t3 ≤ sA + sE1 := by
+          rw [hsplit_sum]
+          calc
+            t1 + t2 + t3 = (t1 + t3) + t2 := by ring
+            _ ≤ (t1 + t3) + sE1 := add_le_add le_rfl hmin_le1
         rw [← hsum1] at h1
         exact h1.trans hbr1
       have hle_b : t1 + t2 + t3 ≤ (P.P0 : ℝ) := by
@@ -1383,7 +1403,11 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
         set sE2 : ℝ := ∑ x : Word P.M0 b.1, px z x * (permTestTheta P (pbuf z x i) * permTestH0 P)
         change sA = t1 + t3 at hsplit_sum
         change t2 ≤ sE2 at hmin_le2
-        have h2 : t1 + t2 + t3 ≤ sA + sE2 := by linarith
+        have h2 : t1 + t2 + t3 ≤ sA + sE2 := by
+          rw [hsplit_sum]
+          calc
+            t1 + t2 + t3 = (t1 + t3) + t2 := by ring
+            _ ≤ (t1 + t3) + sE2 := add_le_add le_rfl hmin_le2
         rw [← hsum2] at h2
         exact h2.trans hbr2_real
       rw [← hq_main_eq]
@@ -1422,26 +1446,36 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
   have hrhs_eq : ∑ z : ι, w z *
       (shannonEntropy (px z) - shannonEntropy (μ z) + (b.1 : ℝ) * log2 (P.N_buf : ℝ) -
         (b.1 : ℝ) * (P.P0 : ℝ) +
-        (P.denom : ℝ) * ∑ i : Fin b.1, g L (fun x => ∑ u : Word L.X b.1,
+        (P.denom : ℝ) * ∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1,
           if u i = x then μ z u else 0)) =
       (∑ z : ι, w z * shannonEntropy (px z)) - (∑ z : ι, w z * shannonEntropy (μ z)) +
       (∑ z : ι, w z * ((b.1 : ℝ) * log2 (P.N_buf : ℝ))) -
       (∑ z : ι, w z * ((b.1 : ℝ) * (P.P0 : ℝ))) +
-      ∑ z : ι, w z * ((P.denom : ℝ) * ∑ i : Fin b.1, g L (fun x => ∑ u : Word L.X b.1,
+      ∑ z : ι, w z * ((P.denom : ℝ) * ∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1,
         if u i = x then μ z u else 0)) := by
-    simp_rw [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    have hpt_r : ∀ z : ι, w z *
+        (shannonEntropy (px z) - shannonEntropy (μ z) + (b.1 : ℝ) * log2 (P.N_buf : ℝ) -
+          (b.1 : ℝ) * (P.P0 : ℝ) +
+          (P.denom : ℝ) * ∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1,
+            if u i = x then μ z u else 0)) =
+        w z * shannonEntropy (px z) - w z * shannonEntropy (μ z) +
+          w z * ((b.1 : ℝ) * log2 (P.N_buf : ℝ)) - w z * ((b.1 : ℝ) * (P.P0 : ℝ)) +
+          w z * ((P.denom : ℝ) * ∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1,
+            if u i = x then μ z u else 0)) := fun z => by ring
+    rw [Finset.sum_congr rfl (fun z _ => hpt_r z), Finset.sum_add_distrib, Finset.sum_sub_distrib,
+      Finset.sum_add_distrib, Finset.sum_sub_distrib]
   rw [hrhs_eq, hw_cst, hw_cst] at havg
-  have hX_eq : (L.X : ℝ) = (P.M0 : ℝ) * (P.N_buf : ℝ) := by
+  have hX_eq : (P.M : ℝ) = (P.M0 : ℝ) * (P.N_buf : ℝ) := by
     rw [heq_X]; push_cast; rfl
-  have hlogX : log2 (L.X : ℝ) = log2 (P.M0 : ℝ) + log2 (P.N_buf : ℝ) := by
+  have hlogX : log2 (P.M : ℝ) = log2 (P.M0 : ℝ) + log2 (P.N_buf : ℝ) := by
     rw [hX_eq, log2_mul_pos (Nat.cast_pos.mpr hM0_pos) (Nat.cast_pos.mpr hN_pos)]
   have hcost_mul : ∑ z : ι, w z * ((P.denom : ℝ) *
-      ∑ i : Fin b.1, g L (fun x => ∑ u : Word L.X b.1, if u i = x then μ z u else 0)) ≤
+      ∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1, if u i = x then μ z u else 0)) ≤
       (P.denom : ℝ) * ((b.1 : ℝ) * D_lim) := by
     have heq : ∑ z : ι, w z * ((P.denom : ℝ) *
-        ∑ i : Fin b.1, g L (fun x => ∑ u : Word L.X b.1, if u i = x then μ z u else 0)) =
+        ∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1, if u i = x then μ z u else 0)) =
         (P.denom : ℝ) * ∑ z : ι, w z *
-          ∑ i : Fin b.1, g L (fun x => ∑ u : Word L.X b.1, if u i = x then μ z u else 0) := by
+          ∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1, if u i = x then μ z u else 0) := by
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun z _ => by ring)
     rw [heq]
@@ -1463,29 +1497,85 @@ private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 
   rw [hlogX, mul_add] at h_rate
   exact ⟨hgammaCorr_nn, hgammaBuf_nn, by linarith⟩
 
-/-! ### Soundness Module 6B: Two-Copy Coupling, History Correlation `3/4` & Eq. (6.2) -/
-
-lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
+private lemma permTest_eq_6_1 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
     (hr0 : 0 < r0) (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0)
     (b : ℕ+) {ι : Type*} [Fintype ι] [Nonempty ι]
     (w : ι → ℝ) (hw : IsProbDist w)
     (μ : ι → Word (permTestToLossTable T D r0 rt).X b.1 → ℝ)
     (hμ : ∀ z, IsProbDist (μ z))
-    (l : ι → Word (permTestToLossTable T D r0 rt).X b.1 → ℝ)
-    (hl : ∀ z, IsUpperVector (permTestToLossTable T D r0 rt) b (l z))
-    (κ : ι → Type*) [∀ z, Fintype (κ z)] [∀ z, Nonempty (κ z)]
-    (lam : ∀ z, κ z → ℝ) (hlam : ∀ z, IsProbDist (lam z))
-    (nu : ∀ z, κ z → Word (compilerParamsOf T D r0 rt).M0 b.1 → ℝ)
-    (hnu : ∀ z α, IsProbDist (nu z α))
-    (hmean : ∀ z x, ∑ α : κ z, lam z α * nu z α x =
-      margLeft (fun xy => μ z ((permTestMainEquivBuf (compilerParamsOf T D r0 rt) b.1).symm xy)) x)
     {D_lim K_bound : ℝ} (hK_pos : 0 < K_bound)
     (h_cost : ∑ z : ι, w z *
-      ∑ u : Word (permTestToLossTable T D r0 rt).X b.1, μ z u * l z u ≤ (b.1 : ℝ) * D_lim)
+      (∑ i : Fin b.1, g (permTestToLossTable T D r0 rt)
+        (fun x => ∑ u : Word (permTestToLossTable T D r0 rt).X b.1,
+          if u i = x then μ z u else 0)) ≤ (b.1 : ℝ) * D_lim)
     (h_rate : (b.1 : ℝ) * log2 ((permTestToLossTable T D r0 rt).X : ℝ) -
       ∑ z : ι, w z * shannonEntropy (μ z) ≤ log2 K_bound) :
     let P := compilerParamsOf T D r0 rt
     let L := permTestToLossTable T D r0 rt
+    let eMB := permTestMainEquivBuf P b.1
+    let px : ι → Word P.M0 b.1 → ℝ := fun z => margLeft (fun xy => μ z (eMB.symm xy))
+    let pbuf : ι → Word P.M0 b.1 → Fin b.1 → Fin P.N_buf → ℝ := fun z x i y =>
+      ∑ v : Word P.N_buf b.1, if v i = y then condProb (fun xy => μ z (eMB.symm xy)) x v else 0
+    let thetaBar : ι → Fin b.1 → ℝ := fun z i =>
+      ∑ x : Word P.M0 b.1, px z x * permTestTheta P (pbuf z x i)
+    let gammaCorr : ι → ℝ := fun z =>
+      ∑ x : Word P.M0 b.1, px z x *
+        ((∑ i : Fin b.1, shannonEntropy (pbuf z x i)) -
+          shannonEntropy (condProb (fun xy => μ z (eMB.symm xy)) x))
+    let gammaBuf : ι → ℝ := fun z =>
+      ∑ x : Word P.M0 b.1, px z x * ∑ i : Fin b.1, permTestJp P (pbuf z x i)
+    (∀ z, 0 ≤ gammaCorr z) ∧
+    (∀ z, 0 ≤ gammaBuf z) ∧
+    ∑ z : ι, w z * ((∑ i : Fin b.1,
+        (thetaBar z i * (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then px z x else 0) -
+          permTestCmain P) +
+        permTestH0 P * min (thetaBar z i) (1 - thetaBar z i))) + gammaCorr z + gammaBuf z) ≤
+      (∑ z : ι, w z * shannonEntropy (px z)) - (b.1 : ℝ) * log2 (P.M0 : ℝ) +
+        (log2 K_bound - (b.1 : ℝ) * (rt : ℝ)) + (b.1 : ℝ) * (P.denom : ℝ) * (D_lim - (D : ℝ)) := by
+  intro P L eMB px pbuf thetaBar gammaCorr gammaBuf
+  exact permTest_eq_6_1_aux T P (g L) hD0 (compilerParamsOf_exact (T := T) hD0 hD1 hr0 hrt1 hrt2)
+    rfl rfl rfl (fun q_i hq_i => permTest_g_lower_split T hD0 hD1 hr0 hrt1 hrt2 hq_i)
+    b w hw μ hμ h_cost h_rate
+
+/-! ### Soundness Module 6B: Two-Copy Coupling, History Correlation `3/4` & Eq. (6.2) -/
+
+private lemma permTest_eq_6_1_ensemble_aux (T : PermTest) (P : CompilerParams)
+    (gL : (Fin P.M → ℝ) → ℝ) {D r0 rt : ℚ} (hD0 : 0 < D)
+    (hP_exact : P.D = D ∧ P.r0 = r0 ∧ P.rt = rt)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length)
+    (hg_split : ∀ (q_i : Fin P.M → ℝ), IsProbDist q_i →
+      let q_main : Fin P.M0 → ℝ := fun m => ∑ y : Fin P.N_buf,
+        q_i ⟨m.1 * P.N_buf + y.1, by
+          change m.1 * P.N_buf + y.1 < P.M0 * P.N_buf
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩
+      let q_buf : Fin P.N_buf → ℝ := fun y => ∑ m : Fin P.M0,
+        q_i ⟨m.1 * P.N_buf + y.1, by
+          change m.1 * P.N_buf + y.1 < P.M0 * P.N_buf
+          calc
+            m.1 * P.N_buf + y.1 < m.1 * P.N_buf + P.N_buf := Nat.add_lt_add_left y.2 _
+            _ = (m.1 + 1) * P.N_buf := by ring
+            _ ≤ P.M0 * P.N_buf := Nat.mul_le_mul_right _ m.2⟩
+      min (P.P0 : ℝ) (mainG T P q_main + bufBayesLoss P q_buf) ≤ (P.denom : ℝ) * gL q_i)
+    (b : ℕ+) {ι : Type*} [Fintype ι] [Nonempty ι]
+    (w : ι → ℝ) (hw : IsProbDist w)
+    (μ : ι → Word P.M b.1 → ℝ) (hμ : ∀ z, IsProbDist (μ z))
+    (l : ι → Word P.M b.1 → ℝ)
+    (hl_le : ∀ z (μ' : Word P.M b.1 → ℝ), IsProbDist μ' →
+      (∑ i : Fin b.1, gL (fun x => ∑ u : Word P.M b.1, if u i = x then μ' u else 0)) ≤
+        ∑ u : Word P.M b.1, μ' u * l z u)
+    (κ : ι → Type*) [∀ z, Fintype (κ z)] [∀ z, Nonempty (κ z)]
+    (lam : ∀ z, κ z → ℝ) (hlam : ∀ z, IsProbDist (lam z))
+    (nu : ∀ z, κ z → Word P.M0 b.1 → ℝ) (hnu : ∀ z α, IsProbDist (nu z α))
+    (hmean : ∀ z x, ∑ α : κ z, lam z α * nu z α x =
+      margLeft (fun xy => μ z ((permTestMainEquivBuf P b.1).symm xy)) x)
+    {D_lim K_bound : ℝ}
+    (h_cost : ∑ z : ι, w z * ∑ u : Word P.M b.1, μ z u * l z u ≤ (b.1 : ℝ) * D_lim)
+    (h_rate : (b.1 : ℝ) * log2 (P.M : ℝ) -
+      ∑ z : ι, w z * shannonEntropy (μ z) ≤ log2 K_bound) :
     let eMB := permTestMainEquivBuf P b.1
     let px : ι → Word P.M0 b.1 → ℝ := fun z => margLeft (fun xy => μ z (eMB.symm xy))
     let pbuf : ι → Word P.M0 b.1 → Fin b.1 → Fin P.N_buf → ℝ := fun z x i y =>
@@ -1509,27 +1599,23 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
         gammaCorr z + gammaBuf z) ≤
       (∑ z : ι, w z * shannonEntropy (px z)) - (b.1 : ℝ) * log2 (P.M0 : ℝ) +
         (log2 K_bound - (b.1 : ℝ) * (rt : ℝ)) + (b.1 : ℝ) * (P.denom : ℝ) * (D_lim - (D : ℝ)) := by
-  intro P L eMB px pbuf thetaBar gammaCorr gammaBuf
-  have hP_exact := compilerParamsOf_exact (T := T) hD0 hD1 hr0 hrt1 hrt2
-  have hm : P.mWords = T.words.length := rfl
-  have hn : P.nOps = totalOps T := rfl
-  have hr : P.numRels = (opRelList T).length := rfl
+  intro eMB px pbuf thetaBar gammaCorr gammaBuf
   have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
   have hN_pos : 0 < P.N_buf := P.N_buf_bounds.1
   have hM0_pos : 0 < P.M0 := by
     unfold CompilerParams.M0; exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
   have hden_pos : (0 : ℝ) < (P.denom : ℝ) := by exact_mod_cast P.denom_bounds.1
-  have heq_X : L.X = P.M0 * P.N_buf := permTestToLossTable_X T D r0 rt
+  have heq_X : P.M = P.M0 * P.N_buf := rfl
   have hCm := permTestCmain_bounds P
   have hCb := permTestCb_bounds P
-  have hfst_val : ∀ (u : Word L.X b.1) (i : Fin b.1),
+  have hfst_val : ∀ (u : Word P.M b.1) (i : Fin b.1),
       ((eMB u).1 i).1 = (u i).1 / P.N_buf := fun u i =>
     permTestMainEquivBuf_fst_val P b.1 u i
-  have hsnd_val : ∀ (u : Word L.X b.1) (i : Fin b.1),
+  have hsnd_val : ∀ (u : Word P.M b.1) (i : Fin b.1),
       ((eMB u).2 i).1 = (u i).1 % P.N_buf := fun u i =>
     permTestMainEquivBuf_snd_val P b.1 u i
-  have sum_eMB_eq : ∀ (f : Word L.X b.1 → ℝ),
-      (∑ u : Word L.X b.1, f u) =
+  have sum_eMB_eq : ∀ (f : Word P.M b.1 → ℝ),
+      (∑ u : Word P.M b.1, f u) =
         ∑ x : Word P.M0 b.1, ∑ v : Word P.N_buf b.1, f (eMB.symm (x, v)) := fun f =>
     (Fintype.sum_equiv eMB f (fun xy => f (eMB.symm xy)) (fun u => by
       have h : eMB.symm (eMB u) = u := eMB.symm_apply_apply u
@@ -1572,7 +1658,7 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
         unfold permTestTheta; split_ifs <;> norm_num
       exact mul_nonneg (mul_nonneg (by norm_num) hθ01) (sub_nonneg.mpr hbr.2.1)
   -- Lift each `nu z α` using `condProb (μ z)`
-  let μ_lift : ∀ z, κ z → Word L.X b.1 → ℝ := fun z α u =>
+  let μ_lift : ∀ z, κ z → Word P.M b.1 → ℝ := fun z α u =>
     nu z α (eMB u).1 * condProb (fun xy => μ z (eMB.symm xy)) (eMB u).1 (eMB u).2
   have hμ_lift_prob : ∀ z α, lam z α ≠ 0 → IsProbDist (μ_lift z α) := by
     intro z α hlam_ne
@@ -1630,7 +1716,7 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
         gammaCorr z + gammaBuf z ≤
       shannonEntropy (px z) - shannonEntropy (μ z) + (b.1 : ℝ) * log2 (P.N_buf : ℝ) -
         (b.1 : ℝ) * (P.P0 : ℝ) +
-        (P.denom : ℝ) * ∑ u : Word L.X b.1, μ z u * l z u := by
+        (P.denom : ℝ) * ∑ u : Word P.M b.1, μ z u * l z u := by
     intro z
     have hH_mu : shannonEntropy (μ z) = shannonEntropy (px z) +
         (∑ x : Word P.M0 b.1, px z x * ∑ i : Fin b.1, shannonEntropy (pbuf z x i)) -
@@ -1658,7 +1744,7 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
            permTestH0 P * min (thetaBar z α i) (1 - thetaBar z α i) +
            ∑ x : Word P.M0 b.1, nu z α x * (permTestLp P (pbuf z x i) + permTestCmain P +
              permTestJp P (pbuf z x i))) ≤
-        (P.denom : ℝ) * ∑ u : Word L.X b.1, μ_lift z α u * l z u := by
+        (P.denom : ℝ) * ∑ u : Word P.M b.1, μ_lift z α u * l z u := by
       intro α hlam_ne
       have h_coord : ∀ i : Fin b.1,
           thetaBar z α i *
@@ -1667,10 +1753,10 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
            permTestH0 P * min (thetaBar z α i) (1 - thetaBar z α i) +
            ∑ x : Word P.M0 b.1, nu z α x * (permTestLp P (pbuf z x i) + permTestCmain P +
              permTestJp P (pbuf z x i)) ≤
-          (P.denom : ℝ) * g L (fun x => ∑ u : Word L.X b.1,
+          (P.denom : ℝ) * gL (fun x => ∑ u : Word P.M b.1,
             if u i = x then μ_lift z α u else 0) := by
         intro i
-        let q_i : Fin L.X → ℝ := fun x => ∑ u : Word L.X b.1, if u i = x then μ_lift z α u else 0
+        let q_i : Fin P.M → ℝ := fun x => ∑ u : Word P.M b.1, if u i = x then μ_lift z α u else 0
         have hq_i_prob : IsProbDist q_i := marginal_isProbDist (hμ_lift_prob z α hlam_ne) i
         let q_main : Fin P.M0 → ℝ := fun m => ∑ y : Fin P.N_buf,
           q_i ⟨m.1 * P.N_buf + y.1, by
@@ -1691,7 +1777,7 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
           ext m
           dsimp [q_main, q_i]
           rw [Finset.sum_comm]
-          have hcomp : ∀ u : Word L.X b.1,
+          have hcomp : ∀ u : Word P.M b.1,
               (∑ y : Fin P.N_buf, if u i = ⟨m.1 * P.N_buf + y.1, by
                 rw [heq_X]
                 calc
@@ -1774,7 +1860,7 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
           ext y
           dsimp [q_buf, q_i, pbuf]
           rw [Finset.sum_comm]
-          have hcomp : ∀ u : Word L.X b.1,
+          have hcomp : ∀ u : Word P.M b.1,
               (∑ m : Fin P.M0, if u i = ⟨m.1 * P.N_buf + y.1, by
                 rw [heq_X]
                 calc
@@ -1837,9 +1923,9 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
           by_cases hv : v i = y
           · simp [hv]
           · simp [hv]
-        have hg_low := permTest_g_lower_split T hD0 hD1 hr0 hrt1 hrt2 hq_i_prob
+        have hg_low := hg_split q_i hq_i_prob
         dsimp only at hg_low
-        change min (P.P0 : ℝ) (mainG T P q_main + bufBayesLoss P q_buf) ≤ (P.denom : ℝ) * g L q_i
+        change min (P.P0 : ℝ) (mainG T P q_main + bufBayesLoss P q_buf) ≤ (P.denom : ℝ) * gL q_i
           at hg_low
         have hqm_prob : IsProbDist q_main := by
           rw [hq_main_eq]; exact marginal_isProbDist (hnu z α) i
@@ -1868,8 +1954,13 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
                 ((hnu z α).1 x)
           have hrhs_eq : ∑ x : Word P.M0 b.1, nu z α x * (g_i + bufBayesLoss P (pbuf z x i)) =
               g_i + ∑ x : Word P.M0 b.1, nu z α x * bufBayesLoss P (pbuf z x i) := by
-            simp_rw [mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, (hnu z α).2, one_mul]
-          exact hsum_le.trans (hrhs_eq.symm ▸ add_le_add_left hcon g_i)
+            have hpt_g : ∀ x : Word P.M0 b.1,
+                nu z α x * (g_i + bufBayesLoss P (pbuf z x i)) =
+                  nu z α x * g_i + nu z α x * bufBayesLoss P (pbuf z x i) :=
+              fun x => mul_add _ _ _
+            rw [Finset.sum_congr rfl (fun x _ => hpt_g x), Finset.sum_add_distrib,
+              ← Finset.sum_mul, (hnu z α).2, one_mul]
+          exact hsum_le.trans (hrhs_eq.symm ▸ add_le_add le_rfl hcon)
         have hbr2_real : ∑ x : Word P.M0 b.1, nu z α x *
             (permTestLp P (pbuf z x i) + permTestCmain P +
               permTestTheta P (pbuf z x i) * (g_i - permTestCmain P) +
@@ -1948,7 +2039,11 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
             ((1 - permTestTheta P (pbuf z x i)) * permTestH0 P)
           change sA = t1 + t3 at hsplit_sum
           change t2 ≤ sE1 at hmin_le1
-          have h1 : t1 + t2 + t3 ≤ sA + sE1 := by linarith
+          have h1 : t1 + t2 + t3 ≤ sA + sE1 := by
+            rw [hsplit_sum]
+            calc
+              t1 + t2 + t3 = (t1 + t3) + t2 := by ring
+              _ ≤ (t1 + t3) + sE1 := add_le_add le_rfl hmin_le1
           rw [← hsum1] at h1
           exact h1.trans hbr1
         have hle_b : t1 + t2 + t3 ≤ (P.P0 : ℝ) := by
@@ -1969,12 +2064,16 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
             (permTestTheta P (pbuf z x i) * permTestH0 P)
           change sA = t1 + t3 at hsplit_sum
           change t2 ≤ sE2 at hmin_le2
-          have h2 : t1 + t2 + t3 ≤ sA + sE2 := by linarith
+          have h2 : t1 + t2 + t3 ≤ sA + sE2 := by
+            rw [hsplit_sum]
+            calc
+              t1 + t2 + t3 = (t1 + t3) + t2 := by ring
+              _ ≤ (t1 + t3) + sE2 := add_le_add le_rfl hmin_le2
           rw [← hsum2] at h2
           exact h2.trans hbr2_real
         rw [← hq_main_eq]
         exact le_trans (le_min hle_b hle_a) hg_low
-      have hup := (hl z).2.2 (μ_lift z α) (hμ_lift_prob z α hlam_ne)
+      have hup := hl_le z (μ_lift z α) (hμ_lift_prob z α hlam_ne)
       have hup_mul := mul_le_mul_of_nonneg_left hup hden_pos.le
       rw [Finset.mul_sum] at hup_mul
       have hsum_c := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => h_coord i)
@@ -2011,11 +2110,11 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
       rw [Finset.sum_congr rfl (fun x _ => hpx_eq x), Finset.sum_add_distrib,
         Finset.sum_add_distrib, ← Finset.sum_mul, (hpx_prob z).2, one_mul]
     have h_u_sum : ∑ α : κ z, lam z α *
-        ((P.denom : ℝ) * ∑ u : Word L.X b.1, μ_lift z α u * l z u) =
-        (P.denom : ℝ) * ∑ u : Word L.X b.1, μ z u * l z u := by
+        ((P.denom : ℝ) * ∑ u : Word P.M b.1, μ_lift z α u * l z u) =
+        (P.denom : ℝ) * ∑ u : Word P.M b.1, μ z u * l z u := by
       have hswap : ∀ α : κ z, lam z α *
-          ((P.denom : ℝ) * ∑ u : Word L.X b.1, μ_lift z α u * l z u) =
-          (P.denom : ℝ) * ∑ u : Word L.X b.1, (lam z α * μ_lift z α u) * l z u := by
+          ((P.denom : ℝ) * ∑ u : Word P.M b.1, μ_lift z α u * l z u) =
+          (P.denom : ℝ) * ∑ u : Word P.M b.1, (lam z α * μ_lift z α u) * l z u := by
         intro α
         rw [← mul_assoc, Finset.mul_sum, Finset.mul_sum]
         refine Finset.sum_congr rfl (fun u _ => by ring)
@@ -2051,7 +2150,7 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
          permTestH0 P * min (thetaBar z α i) (1 - thetaBar z α i) +
          ∑ x : Word P.M0 b.1, nu z α x * (permTestLp P (pbuf z x i) + permTestCmain P +
            permTestJp P (pbuf z x i))) ≤
-        (P.denom : ℝ) * ∑ u : Word L.X b.1, μ z u * l z u := by
+        (P.denom : ℝ) * ∑ u : Word P.M b.1, μ z u * l z u := by
       have h1 : ∀ α : κ z, ∑ i : Fin b.1, lam z α *
           (thetaBar z α i *
             (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu z α x else 0) -
@@ -2059,7 +2158,7 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
            permTestH0 P * min (thetaBar z α i) (1 - thetaBar z α i) +
            ∑ x : Word P.M0 b.1, nu z α x * (permTestLp P (pbuf z x i) + permTestCmain P +
              permTestJp P (pbuf z x i))) ≤
-          lam z α * ((P.denom : ℝ) * ∑ u : Word L.X b.1, μ_lift z α u * l z u) := by
+          lam z α * ((P.denom : ℝ) * ∑ u : Word P.M b.1, μ_lift z α u * l z u) := by
         intro α
         by_cases hlam_ne : lam z α = 0
         · simp [hlam_ne]
@@ -2076,21 +2175,29 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
   have hrhs_eq : ∑ z : ι, w z *
       (shannonEntropy (px z) - shannonEntropy (μ z) + (b.1 : ℝ) * log2 (P.N_buf : ℝ) -
         (b.1 : ℝ) * (P.P0 : ℝ) +
-        (P.denom : ℝ) * ∑ u : Word L.X b.1, μ z u * l z u) =
+        (P.denom : ℝ) * ∑ u : Word P.M b.1, μ z u * l z u) =
       (∑ z : ι, w z * shannonEntropy (px z)) - (∑ z : ι, w z * shannonEntropy (μ z)) +
       (∑ z : ι, w z * ((b.1 : ℝ) * log2 (P.N_buf : ℝ))) -
       (∑ z : ι, w z * ((b.1 : ℝ) * (P.P0 : ℝ))) +
-      ∑ z : ι, w z * ((P.denom : ℝ) * ∑ u : Word L.X b.1, μ z u * l z u) := by
-    simp_rw [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+      ∑ z : ι, w z * ((P.denom : ℝ) * ∑ u : Word P.M b.1, μ z u * l z u) := by
+    have hpt_r : ∀ z : ι, w z *
+        (shannonEntropy (px z) - shannonEntropy (μ z) + (b.1 : ℝ) * log2 (P.N_buf : ℝ) -
+          (b.1 : ℝ) * (P.P0 : ℝ) +
+          (P.denom : ℝ) * ∑ u : Word P.M b.1, μ z u * l z u) =
+        w z * shannonEntropy (px z) - w z * shannonEntropy (μ z) +
+          w z * ((b.1 : ℝ) * log2 (P.N_buf : ℝ)) - w z * ((b.1 : ℝ) * (P.P0 : ℝ)) +
+          w z * ((P.denom : ℝ) * ∑ u : Word P.M b.1, μ z u * l z u) := fun z => by ring
+    rw [Finset.sum_congr rfl (fun z _ => hpt_r z), Finset.sum_add_distrib, Finset.sum_sub_distrib,
+      Finset.sum_add_distrib, Finset.sum_sub_distrib]
   rw [hrhs_eq, hw_cst, hw_cst] at havg
-  have hX_eq : (L.X : ℝ) = (P.M0 : ℝ) * (P.N_buf : ℝ) := by
+  have hX_eq : (P.M : ℝ) = (P.M0 : ℝ) * (P.N_buf : ℝ) := by
     rw [heq_X]; push_cast; rfl
-  have hlogX : log2 (L.X : ℝ) = log2 (P.M0 : ℝ) + log2 (P.N_buf : ℝ) := by
+  have hlogX : log2 (P.M : ℝ) = log2 (P.M0 : ℝ) + log2 (P.N_buf : ℝ) := by
     rw [hX_eq, log2_mul_pos (Nat.cast_pos.mpr hM0_pos) (Nat.cast_pos.mpr hN_pos)]
-  have hcost_mul : ∑ z : ι, w z * ((P.denom : ℝ) * ∑ u : Word L.X b.1, μ z u * l z u) ≤
+  have hcost_mul : ∑ z : ι, w z * ((P.denom : ℝ) * ∑ u : Word P.M b.1, μ z u * l z u) ≤
       (P.denom : ℝ) * ((b.1 : ℝ) * D_lim) := by
-    have heq : ∑ z : ι, w z * ((P.denom : ℝ) * ∑ u : Word L.X b.1, μ z u * l z u) =
-        (P.denom : ℝ) * ∑ z : ι, w z * ∑ u : Word L.X b.1, μ z u * l z u := by
+    have heq : ∑ z : ι, w z * ((P.denom : ℝ) * ∑ u : Word P.M b.1, μ z u * l z u) =
+        (P.denom : ℝ) * ∑ z : ι, w z * ∑ u : Word P.M b.1, μ z u * l z u := by
       rw [Finset.mul_sum]; refine Finset.sum_congr rfl (fun z _ => by ring)
     rw [heq]
     exact mul_le_mul_of_nonneg_left h_cost hden_pos.le
@@ -2110,6 +2217,56 @@ lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1
           rw [hdenD]; ring
   rw [hlogX, mul_add] at h_rate
   exact ⟨hgammaCorr_nn, hgammaBuf_nn, by linarith⟩
+
+lemma permTest_eq_6_1_ensemble (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
+    (hr0 : 0 < r0) (hrt1 : r0 / 2 ≤ rt) (hrt2 : rt ≤ r0)
+    (b : ℕ+) {ι : Type*} [Fintype ι] [Nonempty ι]
+    (w : ι → ℝ) (hw : IsProbDist w)
+    (μ : ι → Word (permTestToLossTable T D r0 rt).X b.1 → ℝ)
+    (hμ : ∀ z, IsProbDist (μ z))
+    (l : ι → Word (permTestToLossTable T D r0 rt).X b.1 → ℝ)
+    (hl : ∀ z, IsUpperVector (permTestToLossTable T D r0 rt) b (l z))
+    (κ : ι → Type*) [∀ z, Fintype (κ z)] [∀ z, Nonempty (κ z)]
+    (lam : ∀ z, κ z → ℝ) (hlam : ∀ z, IsProbDist (lam z))
+    (nu : ∀ z, κ z → Word (compilerParamsOf T D r0 rt).M0 b.1 → ℝ)
+    (hnu : ∀ z α, IsProbDist (nu z α))
+    (hmean : ∀ z x, ∑ α : κ z, lam z α * nu z α x =
+      margLeft (fun xy => μ z ((permTestMainEquivBuf (compilerParamsOf T D r0 rt) b.1).symm xy)) x)
+    {D_lim K_bound : ℝ} (hK_pos : 0 < K_bound)
+    (h_cost : ∑ z : ι, w z *
+      ∑ u : Word (permTestToLossTable T D r0 rt).X b.1, μ z u * l z u ≤ (b.1 : ℝ) * D_lim)
+    (h_rate : (b.1 : ℝ) * log2 ((permTestToLossTable T D r0 rt).X : ℝ) -
+      ∑ z : ι, w z * shannonEntropy (μ z) ≤ log2 K_bound) :
+    let P := compilerParamsOf T D r0 rt
+    let L := permTestToLossTable T D r0 rt
+    let eMB := permTestMainEquivBuf P b.1
+    let px : ι → Word P.M0 b.1 → ℝ := fun z => margLeft (fun xy => μ z (eMB.symm xy))
+    let pbuf : ι → Word P.M0 b.1 → Fin b.1 → Fin P.N_buf → ℝ := fun z x i y =>
+      ∑ v : Word P.N_buf b.1, if v i = y then condProb (fun xy => μ z (eMB.symm xy)) x v else 0
+    let thetaBar : ∀ z, κ z → Fin b.1 → ℝ := fun z α i =>
+      ∑ x : Word P.M0 b.1, nu z α x * permTestTheta P (pbuf z x i)
+    let gammaCorr : ι → ℝ := fun z =>
+      ∑ x : Word P.M0 b.1, px z x *
+        ((∑ i : Fin b.1, shannonEntropy (pbuf z x i)) -
+          shannonEntropy (condProb (fun xy => μ z (eMB.symm xy)) x))
+    let gammaBuf : ι → ℝ := fun z =>
+      ∑ x : Word P.M0 b.1, px z x * ∑ i : Fin b.1, permTestJp P (pbuf z x i)
+    (∀ z, 0 ≤ gammaCorr z) ∧
+    (∀ z, 0 ≤ gammaBuf z) ∧
+    ∑ z : ι, w z *
+      ((∑ α : κ z, lam z α * ∑ i : Fin b.1,
+        (thetaBar z α i *
+          (mainG T P (fun m => ∑ x : Word P.M0 b.1, if x i = m then nu z α x else 0) -
+            permTestCmain P) +
+         permTestH0 P * min (thetaBar z α i) (1 - thetaBar z α i))) +
+        gammaCorr z + gammaBuf z) ≤
+      (∑ z : ι, w z * shannonEntropy (px z)) - (b.1 : ℝ) * log2 (P.M0 : ℝ) +
+        (log2 K_bound - (b.1 : ℝ) * (rt : ℝ)) + (b.1 : ℝ) * (P.denom : ℝ) * (D_lim - (D : ℝ)) := by
+  intro P L eMB px pbuf thetaBar gammaCorr gammaBuf
+  exact permTest_eq_6_1_ensemble_aux T P (g L) hD0
+    (compilerParamsOf_exact (T := T) hD0 hD1 hr0 hrt1 hrt2) rfl rfl rfl
+    (fun q_i hq_i => permTest_g_lower_split T hD0 hD1 hr0 hrt1 hrt2 hq_i)
+    b w hw μ hμ l (fun z μ' hμ' => (hl z).2.2 μ' hμ') κ lam hlam nu hnu hmean h_cost h_rate
 
 lemma finset_cauchy_schwarz {ι : Type*} (s : Finset ι) (f g : ι → ℝ) :
     (∑ i ∈ s, f i * g i) ^ 2 ≤ (∑ i ∈ s, f i ^ 2) * (∑ i ∈ s, g i ^ 2) := by
@@ -2790,7 +2947,7 @@ lemma history_coupling_corr_bound :
           ?_⟩
         dsimp [γ_init]
         rw [Fintype.sum_prod_type]
-        have he_prod : ((α (Fin.last n) × (∀ i : Fin n, α i.castSucc)) ×
+        let he_prod : ((α (Fin.last n) × (∀ i : Fin n, α i.castSucc)) ×
             (α (Fin.last n) × (∀ i : Fin n, α i.castSucc))) ≃
             ((∀ i, α i) × (∀ i, α i)) := Equiv.prodCongr e e
         calc
@@ -2937,14 +3094,7 @@ lemma history_coupling_corr_bound :
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl (fun x _ => ?_)
           rw [Finset.sum_congr rfl (fun a _ => Finset.sum_comm), Finset.sum_comm]
-        have hreord2 : (∑ x : ∀ i : Fin n, α i.castSucc, ∑ x' : ∀ i : Fin n, α i.castSucc,
-            γ_init (x, x') * ((F_bar x - probExp p_init F_bar) *
-              (G_bar x' - probExp q_init G_bar))) =
-            ∑ xy : (∀ i : Fin n, α i.castSucc) × (∀ i : Fin n, α i.castSucc),
-              γ_init xy * ((F_bar xy.1 - probExp p_init F_bar) *
-                (G_bar xy.2 - probExp q_init G_bar)) := by
-          rw [Fintype.sum_prod_type]
-        rw [hreord, ← hreord2, ← Finset.sum_add_distrib]
+        rw [hreord, ← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl (fun x _ => ?_)
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl (fun x' _ => ?_)
@@ -3388,7 +3538,7 @@ lemma buildStepCoupling_prop :
           (∀ f g : α (Fin.last n) → ℝ,
             |probCov κ f g| ≤ ρ * Real.sqrt (probVar (p_step x) f * probVar (q_step x') g)) :=
         fun x x' => hstepOp (Fin.last n) (p_step x) (q_step x') (hp_s x) (hq_s x')
-      have he_prod : ((α (Fin.last n) × (∀ i : Fin n, α i.castSucc)) ×
+      let he_prod : ((α (Fin.last n) × (∀ i : Fin n, α i.castSucc)) ×
           (α (Fin.last n) × (∀ i : Fin n, α i.castSucc))) ≃
           ((∀ i, α i) × (∀ i, α i)) := Equiv.prodCongr e e
       have hγ_eval : ∀ a b x x',
@@ -3748,7 +3898,8 @@ lemma expectedStepSum_entropy_left :
         · simp [hx]
         · congr 2
           ext a
-          rw [p_step, condProb, hml_eq]
+          dsimp only [p_step, condProb]
+          rw [hml_eq]
           simp [hx, eSwap]
       dsimp only [expectedStepSum]
       rw [expectedStepSum_entropy_left n (fun i => α i.castSucc) (fun i => inhab i.castSucc)
@@ -3828,7 +3979,8 @@ lemma expectedStepSum_entropy_right :
         · simp [hx']
         · congr 2
           ext b
-          rw [q_step, condProb, hmr_eq]
+          dsimp only [q_step, condProb]
+          rw [hmr_eq]
           simp [hx', eSwap]
       dsimp only [expectedStepSum]
       rw [expectedStepSum_entropy_right n (fun i => α i.castSucc) (fun i => inhab i.castSucc)
@@ -3884,7 +4036,7 @@ lemma expectedStepSum_pair_eval :
       let γ_init := buildStepCoupling n (fun i => α i.castSucc)
         (fun i => inhab i.castSucc) p_init q_init (fun i => stepOp i.castSucc)
       let γ := buildStepCoupling (n + 1) α inhab p q stepOp
-      have he_prod : ((α (Fin.last n) × (∀ i : Fin n, α i.castSucc)) ×
+      let he_prod : ((α (Fin.last n) × (∀ i : Fin n, α i.castSucc)) ×
           (α (Fin.last n) × (∀ i : Fin n, α i.castSucc))) ≃
           ((∀ i, α i) × (∀ i, α i)) := Equiv.prodCongr e e
       have hγ_eval : ∀ a b x x',
@@ -4043,8 +4195,8 @@ private lemma transportStepCoupling_prop {α β : Type*} [Fintype α] [Fintype �
       unfold probCov
       rw [hml, hmr, hml', hmr', hef, heg]
       exact Fintype.sum_equiv (Equiv.prodCongr e e) _ _ (fun ab => by
-        dsimp [κ, f', g', Equiv.prodCongr_apply, Prod.map_apply]
-        simp only [Equiv.symm_apply_apply])
+        dsimp only [κ, f', g']
+        simp only [Equiv.prodCongr_apply, Prod.map_apply, Equiv.symm_apply_apply])
     rw [hce, hvf, hvg]
     exact hcov' f' g'
   exact ⟨hκ, hml, hmr, hcov⟩
@@ -4197,7 +4349,10 @@ noncomputable def stepTupleEquiv (P : CompilerParams) (b : ℕ) :
             _ < b * (P.lSig + 1) := k.2⟩ : Fin (b * (P.lSig + 1))) = k := by
         ext
         dsimp only
-        rw [← hmod_val, mul_comm]
+        have h_step : k.1 / (P.lSig + 1) * (P.lSig + 1) + P.lSig =
+            k.1 / (P.lSig + 1) * (P.lSig + 1) + k.1 % (P.lSig + 1) :=
+          congrArg (k.1 / (P.lSig + 1) * (P.lSig + 1) + ·) hmod_val.symm
+        rw [h_step, mul_comm]
         exact Nat.div_add_mod k.1 (P.lSig + 1)
       have hcast : ∀ (k' : Fin (b * (P.lSig + 1))) (hk : k' = k)
           (h1 : ¬ k'.1 % (P.lSig + 1) < P.lSig),
@@ -4287,27 +4442,41 @@ private lemma pair_contact_two_point_lower (T : PermTest) (P : CompilerParams)
       · have hc1 : mainQuestionCostQ T P m1.1 qIdx.1 aM.1 = 2 * pairHeightQ P m1.1 m2.1 := by
           unfold mainQuestionCostQ
           simp only [hq_lt, ↓reduceIte]
-          rw [hdiv, hmod]
-          simp only [hcond', ha0, ↓reduceIte, eq_self, and_self, lt_self_iff_false, false_and,
-            or_false]
+          rw [hdiv, hmod, eq_true hcond']
+          simp only [↓reduceIte]
+          split_ifs with h_if
+          · rfl
+          · exact (h_if (Or.inl ⟨ha0, rfl⟩)).elim
         have hc2 : mainQuestionCostQ T P m2.1 qIdx.1 aM.1 = 0 := by
           unfold mainQuestionCostQ
           simp only [hq_lt, ↓reduceIte]
-          rw [hdiv, hmod]
-          simp only [hcond', ha0, hm_ne.symm, lt_self_iff_false, eq_self, and_false, false_and,
-            or_self, ↓reduceIte]
+          rw [hdiv, hmod, eq_true hcond']
+          simp only [↓reduceIte]
+          split_ifs with h_if
+          · rcases h_if with ⟨_, h⟩ | ⟨hlt, _⟩
+            · exact (hm_ne h.symm).elim
+            · omega
+          · rfl
         rw [hc1, hc2]; push_cast; ring_nf; exact le_rfl
       · have ha0_pos : 0 < aM.1 := Nat.pos_of_ne_zero ha0
         have hc1 : mainQuestionCostQ T P m1.1 qIdx.1 aM.1 = 0 := by
           unfold mainQuestionCostQ
           simp only [hq_lt, ↓reduceIte]
-          rw [hdiv, hmod]
-          simp only [hcond', ha0, ha0_pos, hm_ne, false_and, and_false, or_self, ↓reduceIte]
+          rw [hdiv, hmod, eq_true hcond']
+          simp only [↓reduceIte]
+          split_ifs with h_if
+          · rcases h_if with ⟨hz, _⟩ | ⟨_, h⟩
+            · exact (ha0 hz).elim
+            · exact (hm_ne h).elim
+          · rfl
         have hc2 : mainQuestionCostQ T P m2.1 qIdx.1 aM.1 = 2 * pairHeightQ P m1.1 m2.1 := by
           unfold mainQuestionCostQ
           simp only [hq_lt, ↓reduceIte]
-          rw [hdiv, hmod]
-          simp only [hcond', ha0, ha0_pos, eq_self, false_and, and_self, false_or, ↓reduceIte]
+          rw [hdiv, hmod, eq_true hcond']
+          simp only [↓reduceIte]
+          split_ifs with h_if
+          · rfl
+          · exact (h_if (Or.inr ⟨ha0_pos, rfl⟩)).elim
         rw [hc1, hc2]; push_cast; ring_nf; exact le_rfl
     have hsup : mainBayesLoss T P qIdx p_main ≤ mainG T P p_main := by
       unfold mainG
@@ -4352,11 +4521,11 @@ private lemma sigCouplingFn_prop {q : ℕ} (p' q' : Fin q → ℝ)
   · have hc := Classical.choose_spec h.2.2
     have hprop := antiCenterCoupling_prop (Classical.choose h.2.2) hp' hq' hc.1 hc.2
     refine ⟨?_, ?_, ?_, ?_⟩
-    · dsimp [κ, sigCouplingFn]; simp only [h, ↓reduceDIte]
+    · dsimp only [κ, sigCouplingFn]; rw [dite_eq_left_of_eq_true (eq_true h)]
       exact (hprop (fun _ => 0) (fun _ => 0)).1
-    · ext x; dsimp [κ, sigCouplingFn]; simp only [h, ↓reduceDIte]
+    · ext x; dsimp only [κ, sigCouplingFn]; rw [dite_eq_left_of_eq_true (eq_true h)]
       exact (hprop (fun _ => 0) (fun _ => 0)).2.1 x
-    · ext y; dsimp [κ, sigCouplingFn]; simp only [h, ↓reduceDIte]
+    · ext y; dsimp only [κ, sigCouplingFn]; rw [dite_eq_left_of_eq_true (eq_true h)]
       exact (hprop (fun _ => 0) (fun _ => 0)).2.2.1 y
     · intro f g
       have hcov := (hprop f g).2.2.2.2
@@ -4364,11 +4533,11 @@ private lemma sigCouplingFn_prop {q : ℕ} (p' q' : Fin q → ℝ)
         mul_nonneg (probVar_nonneg hp'.1 f) (probVar_nonneg hq'.1 g)
       have hsq_nn : 0 ≤ Real.sqrt (probVar p' f * probVar q' g) := Real.sqrt_nonneg _
       have heq_κ : κ = antiCenterCoupling (Classical.choose h.2.2) p' q' := by
-        dsimp [κ, sigCouplingFn]; simp only [h, ↓reduceDIte]
+        dsimp only [κ, sigCouplingFn]; rw [dite_eq_left_of_eq_true (eq_true h)]
       rw [heq_κ]
       linarith
   · have heq_κ : κ = fun xy => p' xy.1 * q' xy.2 := by
-      dsimp [κ, sigCouplingFn]; simp only [h, ↓reduceDIte]
+      dsimp only [κ, sigCouplingFn]; rw [dite_eq_right_of_eq_false (eq_false h)]
     rw [heq_κ]
     refine ⟨(indep_coupling_corr hp' hq' (fun _ => 0) (fun _ => 0)).1,
       (indep_coupling_corr hp' hq' (fun _ => 0) (fun _ => 0)).2.1,
@@ -4388,13 +4557,13 @@ private lemma tagCouplingFn_prop {T_tag : ℕ} (p' q' : Fin T_tag → ℝ)
       (∀ t : Fin T_tag, p' t ≤ 1 / 4) ∧ (∀ t : Fin T_tag, q' t ≤ 1 / 4)
   · have hspec := Classical.choose_spec (low_corr_tag_coupling h.1 h.2.1 h.2.2.1 h.2.2.2)
     have heq_κ : κ = Classical.choose (low_corr_tag_coupling h.1 h.2.1 h.2.2.1 h.2.2.2) := by
-      dsimp [κ, tagCouplingFn]; simp only [h, ↓reduceDIte]
+      dsimp only [κ, tagCouplingFn]; rw [dite_eq_left_of_eq_true (eq_true h)]
     rw [heq_κ]
     refine ⟨hspec.1, funext hspec.2.1, funext hspec.2.2.1, fun f g =>
       low_corr_tag_single_step h.1 h.2.1 h.2.2.1 h.2.2.2 hspec.1 hspec.2.1 hspec.2.2.1
         hspec.2.2.2.2 f g⟩
   · have heq_κ : κ = fun xy => p' xy.1 * q' xy.2 := by
-      dsimp [κ, tagCouplingFn]; simp only [h, ↓reduceDIte]
+      dsimp only [κ, tagCouplingFn]; rw [dite_eq_right_of_eq_false (eq_false h)]
     rw [heq_κ]
     refine ⟨(indep_coupling_corr hp' hq' (fun _ => 0) (fun _ => 0)).1,
       (indep_coupling_corr hp' hq' (fun _ => 0) (fun _ => 0)).2.1,
@@ -4615,7 +4784,8 @@ lemma gibbsSigCenterProb_prop (P : CompilerParams) (ℓ : Fin P.lSig) (c : Fin P
         Finset.sum_congr rfl (fun x hx => by simp [(Finset.mem_erase.mp hx).1])
       linarith [hp'.2, Finset.add_sum_erase Finset.univ p' (Finset.mem_univ c)]
     rw [hsum_er]
-  rw [hZ_eq, hkl_fun, hcost_exp] at hkl
+  dsimp only at hkl
+  rw [hkl_fun, hZ_eq, hcost_exp] at hkl
   exact ⟨hprob, hpos, by linarith⟩
 
 noncomputable def permTestTargetConst (P : CompilerParams) (b : ℕ) (mask : Fin b → Bool)
@@ -4833,9 +5003,13 @@ lemma permTestStepSlack_lower_props (P : CompilerParams) (b : ℕ) (mask : Fin b
           sigCouplingFn P.q p' q' xy * (if xy.1 ≠ xy.2 then (1 : ℝ) else 0) := by
       rw [hκ_eq]
       exact Fintype.sum_equiv (Equiv.prodCongr e e) _ _ (fun ab => by
-        have hne : (ab.1 ≠ ab.2) ↔ (e ab.1 ≠ e ab.2) := (e.injective.ne_iff).symm
-        dsimp only [Equiv.prodCongr_apply, Prod.map_apply]
-        simp only [hne])
+        change sigCouplingFn P.q p' q' (e ab.1, e ab.2) * (if ab.1 ≠ ab.2 then (1 : ℝ) else 0) =
+          sigCouplingFn P.q p' q' (e ab.1, e ab.2) * (if e ab.1 ≠ e ab.2 then (1 : ℝ) else 0)
+        by_cases hab : ab.1 = ab.2
+        · have he : e ab.1 = e ab.2 := congrArg e hab
+          simp only [hab, he, ne_eq, not_true_eq_false, ↓reduceIte]
+        · have he : e ab.1 ≠ e ab.2 := fun h => hab (e.injective h)
+          simp only [hab, he, ne_eq, not_false_eq_true, ↓reduceIte])
     have hslack_eq : permTestStepSlack P b mask k p0 q0 κ =
         log2 (gibbsSigZ P ℓ) - (shannonEntropy p' + shannonEntropy q') / 2 +
         ((P.aSig s : ℝ) / 2) * ∑ xy : Fin P.q × Fin P.q,
@@ -4863,7 +5037,7 @@ lemma permTestStepSlack_lower_props (P : CompilerParams) (b : ℕ) (mask : Fin b
           linarith
         linarith [hc0.1, hc.1]
       have hsig_eq : sigCouplingFn P.q p' q' = antiCenterCoupling c p' q' := by
-        unfold sigCouplingFn; simp only [hcond, ↓reduceDIte]; rw [hc0_eq]
+        unfold sigCouplingFn; rw [dite_eq_left_of_eq_true (eq_true hcond), hc0_eq]
       have hprop := antiCenterCoupling_prop c hp' hq' hc.1 hc.2 (fun _ => 0) (fun _ => 0)
       rw [hslack_eq, hsig_eq, hprop.2.2.2.1]
       have hkl1 := gibbsSigCenterProb_prop P ℓ c hp'
@@ -4878,7 +5052,7 @@ lemma permTestStepSlack_lower_props (P : CompilerParams) (b : ℕ) (mask : Fin b
           ∃ c0 : Fin P.q, 3 / 4 ≤ p' c0 ∧ 3 / 4 ≤ q' c0) := fun h =>
         let ⟨c, hc⟩ := h.2.2; hno c hc
       have hsig_eq : sigCouplingFn P.q p' q' = fun xy => p' xy.1 * q' xy.2 := by
-        unfold sigCouplingFn; simp only [hcond, ↓reduceDIte]
+        unfold sigCouplingFn; rw [dite_eq_right_of_eq_false (eq_false hcond)]
       have hdis_ge : 1 / 4 ≤ ∑ xy : Fin P.q × Fin P.q,
           (p' xy.1 * q' xy.2) * (if xy.1 ≠ xy.2 then (1 : ℝ) else 0) := by
         have htot : (∑ xy : Fin P.q × Fin P.q, p' xy.1 * q' xy.2) =
@@ -4960,9 +5134,15 @@ lemma permTestStepSlack_lower_props (P : CompilerParams) (b : ℕ) (mask : Fin b
           tagCouplingFn P.T_tag p' q' xy * (if xy.1 ≠ xy.2 then (1 : ℝ) else 0) := by
       rw [hκ_eq]
       exact Fintype.sum_equiv (Equiv.prodCongr e e) _ _ (fun ab => by
-        have hne : (ab.1 ≠ ab.2) ↔ (e ab.1 ≠ e ab.2) := (e.injective.ne_iff).symm
-        dsimp only [Equiv.prodCongr_apply, Prod.map_apply]
-        simp only [hne])
+        change tagCouplingFn P.T_tag p' q' (e ab.1, e ab.2) *
+            (if ab.1 ≠ ab.2 then (1 : ℝ) else 0) =
+          tagCouplingFn P.T_tag p' q' (e ab.1, e ab.2) *
+            (if e ab.1 ≠ e ab.2 then (1 : ℝ) else 0)
+        by_cases hab : ab.1 = ab.2
+        · have he : e ab.1 = e ab.2 := congrArg e hab
+          simp only [hab, he, ne_eq, not_true_eq_false, ↓reduceIte]
+        · have he : e ab.1 ≠ e ab.2 := fun h => hab (e.injective h)
+          simp only [hab, he, ne_eq, not_false_eq_true, ↓reduceIte])
     have hslack_eq : permTestStepSlack P b mask k p0 q0 κ =
         log2 (P.T_tag : ℝ) - (P.B : ℝ) - (shannonEntropy p' + shannonEntropy q') / 2 +
         (P.B : ℝ) * ∑ xy : Fin P.T_tag × Fin P.T_tag,
@@ -4982,7 +5162,7 @@ lemma permTestStepSlack_lower_props (P : CompilerParams) (b : ℕ) (mask : Fin b
         hcond.2.2.2)
       have htag_eq : tagCouplingFn P.T_tag p' q' =
           Classical.choose (low_corr_tag_coupling hcond.1 hcond.2.1 hcond.2.2.1 hcond.2.2.2) := by
-        unfold tagCouplingFn; simp only [hcond, ↓reduceDIte]
+        unfold tagCouplingFn; rw [dite_eq_left_of_eq_true (eq_true hcond)]
       have hdis1 : (∑ xy : Fin P.T_tag × Fin P.T_tag,
           tagCouplingFn P.T_tag p' q' xy * (if xy.1 ≠ xy.2 then (1 : ℝ) else 0)) = 1 := by
         rw [htag_eq]
@@ -5017,7 +5197,7 @@ lemma permTestStepSlack_lower_props (P : CompilerParams) (b : ℕ) (mask : Fin b
           (∀ t : Fin P.T_tag, p' t ≤ 1 / 4) ∧ (∀ t : Fin P.T_tag, q' t ≤ 1 / 4)) := fun h =>
         hnot ⟨h.2.2.1, h.2.2.2⟩
       have htag_eq : tagCouplingFn P.T_tag p' q' = fun xy => p' xy.1 * q' xy.2 := by
-        unfold tagCouplingFn; simp only [hcond, ↓reduceDIte]
+        unfold tagCouplingFn; rw [dite_eq_right_of_eq_false (eq_false hcond)]
       have hdis_nn : 0 ≤ ∑ xy : Fin P.T_tag × Fin P.T_tag,
           tagCouplingFn P.T_tag p' q' xy * (if xy.1 ≠ xy.2 then (1 : ℝ) else 0) := by
         rw [htag_eq]
@@ -5077,7 +5257,8 @@ lemma permTestStepSlack_lower_props (P : CompilerParams) (b : ℕ) (mask : Fin b
         change (if mask i then _ else if s < P.lSig then _ else _) -
             (shannonEntropy p0 + shannonEntropy q0) / 2 +
             (if mask i then _ else 0) = _
-        simp [hm, hs]
+        rw [eq_true hs]
+        simp only [hm, Bool.false_eq_true, ↓reduceIte, add_zero]
       rw [hslack]
       exact ⟨by linarith, by linarith⟩
     · intro hns
@@ -5093,7 +5274,8 @@ lemma permTestStepSlack_lower_props (P : CompilerParams) (b : ℕ) (mask : Fin b
         change (if mask i then _ else if s < P.lSig then _ else _) -
             (shannonEntropy p0 + shannonEntropy q0) / 2 +
             (if mask i then _ else 0) = _
-        simp [hm, hns]
+        rw [eq_false hns]
+        simp only [hm, Bool.false_eq_true, ↓reduceIte, add_zero]
       rw [hslack]
       exact ⟨by linarith, by linarith⟩
   have hnn : 0 ≤ permTestStepSlack P b mask k p0 q0 κ := by
@@ -5297,9 +5479,9 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
         rw [show (if x = eRF.symm (α.1, α.2.2) then (1 : ℝ) else 0) = 1 from by
           simp only [h2', ↓reduceIte]]
         rw [show (if α.1 = R0 ∧ α.2.1 = y0 then pRaw z R0 * γ z R0 (y0, α.2.2) else 0) =
-          pRaw z R0 * γ z R0 (y0, α.2.2) from by simp only [ha1, ↓reduceIte]]
+          pRaw z R0 * γ z R0 (y0, α.2.2) from by simp only [eq_true ha1, ↓reduceIte]]
         rw [show (if α.1 = R0 ∧ α.2.2 = y0 then pRaw z R0 * γ z R0 (α.2.1, y0) else 0) =
-          pRaw z R0 * γ z R0 (α.2.1, y0) from by simp only [ha2, ↓reduceIte]]
+          pRaw z R0 * γ z R0 (α.2.1, y0) from by simp only [eq_true ha2, ↓reduceIte]]
         rw [ha1.1, hpair]; ring
       · have h1' : x = eRF.symm (α.1, α.2.1) := h1.mpr ha1
         have h2' : x ≠ eRF.symm (α.1, α.2.2) := fun hh => ha2 (h2.mp hh)
@@ -5309,7 +5491,7 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
         rw [show (if x = eRF.symm (α.1, α.2.2) then (1 : ℝ) else 0) = 0 from by
           simp only [h2', ↓reduceIte]]
         rw [show (if α.1 = R0 ∧ α.2.1 = y0 then pRaw z R0 * γ z R0 (y0, α.2.2) else 0) =
-          pRaw z R0 * γ z R0 (y0, α.2.2) from by simp only [ha1, ↓reduceIte]]
+          pRaw z R0 * γ z R0 (y0, α.2.2) from by simp only [eq_true ha1, ↓reduceIte]]
         rw [show (if α.1 = R0 ∧ α.2.2 = y0 then pRaw z R0 * γ z R0 (α.2.1, y0) else 0) =
           0 from by simp only [ha2, ↓reduceIte]]
         rw [ha1.1, hpair]; ring
@@ -5323,7 +5505,7 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
         rw [show (if α.1 = R0 ∧ α.2.1 = y0 then pRaw z R0 * γ z R0 (y0, α.2.2) else 0) =
           0 from by simp only [ha1, ↓reduceIte]]
         rw [show (if α.1 = R0 ∧ α.2.2 = y0 then pRaw z R0 * γ z R0 (α.2.1, y0) else 0) =
-          pRaw z R0 * γ z R0 (α.2.1, y0) from by simp only [ha2, ↓reduceIte]]
+          pRaw z R0 * γ z R0 (α.2.1, y0) from by simp only [eq_true ha2, ↓reduceIte]]
         rw [ha2.1, hpair]; ring
       · have h1' : x ≠ eRF.symm (α.1, α.2.1) := fun hh => ha1 (h1.mp hh)
         have h2' : x ≠ eRF.symm (α.1, α.2.2) := fun hh => ha2 (h2.mp hh)
@@ -5554,11 +5736,17 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
           ∑ yy : (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) ×
               (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k),
             γ z R yy * ∑ k : Fin (b.1 * (P.lSig + 1)), stepPairFn k (yy.1 k, yy.2 k) := by
-        have hpe := expectedStepSum_pair_eval (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
-          (stepAlphaInhab P b.1) (pFib z R) (pFib z R) (hpFib_prob z R) (hpFib_prob z R)
-          (by norm_num) (permTestStepOp P b.1 (S_mask z R))
-          (fun k p0 q0 => permTestStepOp_prop P b.1 (S_mask z R) k p0 q0) stepPairFn
-        rw [← hpe]
+        have hpe : (∑ yy : (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) ×
+              (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k),
+                γ z R yy * ∑ k : Fin (b.1 * (P.lSig + 1)), stepPairFn k (yy.1 k, yy.2 k)) =
+            expectedStepSum (b.1 * (P.lSig + 1)) (stepAlpha P b.1) (stepAlphaInhab P b.1)
+              (pFib z R) (pFib z R) (permTestStepOp P b.1 (S_mask z R))
+              (fun i _ _ κ => ∑ ab, κ ab * stepPairFn i ab) :=
+          expectedStepSum_pair_eval (b.1 * (P.lSig + 1)) (stepAlpha P b.1)
+            (stepAlphaInhab P b.1) (pFib z R) (pFib z R) (hpFib_prob z R) (hpFib_prob z R)
+            (by norm_num) (permTestStepOp P b.1 (S_mask z R))
+            (fun k p0 q0 => permTestStepOp_prop P b.1 (S_mask z R) k p0 q0) stepPairFn
+        rw [hpe]
         congr 1
         ext k p0 q0 κ
         unfold permTestPairCostTerm
@@ -5621,8 +5809,13 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
               fun m => (1 / 2 : ℝ) * (if m = m1 then 1 else 0) +
                 (1 / 2 : ℝ) * (if m = m2 then 1 else 0) := by
             ext m
-            dsimp [nu]
-            simp_rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+            have hpt_nu : ∀ x : Word P.M0 b.1,
+                (if x i = m then nu z ⟨R, yy⟩ x else 0) =
+                  (1 / 2 : ℝ) * (if x i = m then if x = eRF.symm (R, yy.1) then 1 else 0 else 0) +
+                  (1 / 2 : ℝ) * (if x i = m then if x = eRF.symm (R, yy.2) then 1 else 0 else 0) :=
+              fun x => by dsimp only [nu]; split_ifs <;> ring
+            rw [Finset.sum_congr rfl (fun x _ => hpt_nu x), Finset.sum_add_distrib,
+              ← Finset.mul_sum, ← Finset.mul_sum]
             have h1 : ∑ x : Word P.M0 b.1, (if x i = m then
                 if x = eRF.symm (R, yy.1) then (1 : ℝ) else 0 else 0) =
                 if m = m1 then 1 else 0 := by
@@ -5667,9 +5860,9 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
             rw [hi_eq ℓ.castSucc]
             simp only [hm_i, ↓reduceIte, hs_lt]
             rw [hk_mod, show (ℓ.castSucc).1 = ℓ.1 from rfl]
-            have hne_eq : (yy.1 (prodStepEquiv P b.1 (i, ℓ.castSucc)) ≠
+            have hne_eq : (¬ yy.1 (prodStepEquiv P b.1 (i, ℓ.castSucc)) =
                 yy.2 (prodStepEquiv P b.1 (i, ℓ.castSucc))) ↔
-                (mainSig P m1.1 ℓ ≠ mainSig P m2.1 ℓ) := by
+                (¬ mainSig P m1.1 ℓ = mainSig P m2.1 ℓ) := by
               rw [rawFiberEquiv_symm_mainSig P b.1 R yy.1 i ℓ hs_lt,
                 rawFiberEquiv_symm_mainSig P b.1 R yy.2 i ℓ hs_lt]
               exact ((stepAlphaEquivSig P b.1 hs_lt).injective.ne_iff).symm
@@ -5683,9 +5876,9 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
             dsimp [stepPairFn]
             rw [hi_eq (Fin.last P.lSig)]
             simp only [hm_i, ↓reduceIte, hns]
-            have hne_eq : (yy.1 (prodStepEquiv P b.1 (i, Fin.last P.lSig)) ≠
+            have hne_eq : (¬ yy.1 (prodStepEquiv P b.1 (i, Fin.last P.lSig)) =
                 yy.2 (prodStepEquiv P b.1 (i, Fin.last P.lSig))) ↔
-                (mainTag P m1.1 ≠ mainTag P m2.1) := by
+                (¬ mainTag P m1.1 = mainTag P m2.1) := by
               rw [rawFiberEquiv_symm_mainTag P b.1 R yy.1 i hns,
                 rawFiberEquiv_symm_mainTag P b.1 R yy.2 i hns]
               exact ((stepAlphaEquivTag P b.1 hns).injective.ne_iff).symm
@@ -5732,8 +5925,10 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
         have hS_eq : (if (1 / 2 : ℝ) ≤ probExp (pFib z R) θ then (1 : ℝ) else 0) = S_bit := by
           dsimp [S_bit, S_mask, probExp, θ]
           by_cases h :
-              1 / 2 ≤ ∑ y, pFib z R y * permTestTheta P (pbuf z (eRF.symm (R, y)) i) <;>
-            simp [h]
+              1 / 2 ≤ ∑ y, pFib z R y * permTestTheta P (pbuf z (eRF.symm (R, y)) i)
+          · simp only [h, decide_true, ↓reduceIte]
+          · simp only [h, decide_false, Bool.false_eq_true, ↓reduceIte]
+        dsimp only at hmb
         rw [hS_eq] at hmb
         have hCm := permTestCmain_bounds P
         have hpt : ∀ yy : (∀ k : Fin (b.1 * (P.lSig + 1)), stepAlpha P b.1 k) ×
@@ -5842,8 +6037,15 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
           (permTestTheta P (pbuf z (eRF.symm (R, yy.1)) i) +
             permTestTheta P (pbuf z (eRF.symm (R, yy.2)) i)) / 2 := by
         intro yy i
-        dsimp [nu]
-        simp_rw [add_mul, Finset.sum_add_distrib, ← Finset.mul_sum]
+        have hpt_nu : ∀ x : Word P.M0 b.1,
+            nu z ⟨R, yy⟩ x * permTestTheta P (pbuf z x i) =
+              (1 / 2 : ℝ) * ((if x = eRF.symm (R, yy.1) then (1 : ℝ) else 0) *
+                permTestTheta P (pbuf z x i)) +
+              (1 / 2 : ℝ) * ((if x = eRF.symm (R, yy.2) then (1 : ℝ) else 0) *
+                permTestTheta P (pbuf z x i)) := fun x => by
+          dsimp only [nu]; ring
+        rw [Finset.sum_congr rfl (fun x _ => hpt_nu x), Finset.sum_add_distrib,
+          ← Finset.mul_sum, ← Finset.mul_sum]
         have hs1 : ∑ x : Word P.M0 b.1,
             (if x = eRF.symm (R, yy.1) then (1 : ℝ) else 0) * permTestTheta P (pbuf z x i) =
             permTestTheta P (pbuf z (eRF.symm (R, yy.1)) i) := by
@@ -5896,7 +6098,8 @@ lemma permTest_eq_6_2 (T : PermTest) {D r0 rt : ℚ} (hD0 : 0 < D) (hD1 : D < 1)
         rw [htheta_eq yy i]
         by_cases hm_i : S_mask z R i = true
         · simp only [hm_i, ↓reduceIte]; ring
-        · simp only [hm_i, ↓reduceIte]; ring
+        · have hm_f : S_mask z R i = false := Bool.eq_false_iff.mpr hm_i
+          simp only [hm_f, Bool.false_eq_true, ↓reduceIte]; ring
       linarith
     have havg_R := Finset.sum_le_sum (fun R (_ : R ∈ Finset.univ) =>
       mul_le_mul_of_nonneg_left (hR_bound R) ((hpRaw_prob z).1 R))
