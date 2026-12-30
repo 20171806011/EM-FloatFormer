@@ -7682,12 +7682,16 @@ private lemma bk5d_upper_diam {c d₀ B G₀ G₁ G₂ O₂ : ℝ}
       Real.exp (2 * (bk5dA c / (2 + B)) * B) ≤ 1 + bk5dEps c := hrow.2.2.1
   set b_d := 1 + (1 + (1 + bk5dA c / (2 + B)) / (1 - bk5dA c / (2 + B)) *
     Real.exp (2 * (bk5dA c / (2 + B)) * B)) / (bk5dA c / (2 + B))
+  have hrec0_u : O₂ - G₀ ≤ 4 * ((1 + bk5dA c / (2 + B)) / (1 - bk5dA c / (2 + B)) *
+      Real.exp (2 * (bk5dA c / (2 + B)) * B)) * (G₁ - G₀) + b_d * d₀ := hrec0
+  have hrec1_u : O₂ - G₁ ≤ 4 * ((1 + bk5dA c / (2 + B)) / (1 - bk5dA c / (2 + B)) *
+      Real.exp (2 * (bk5dA c / (2 + B)) * B)) * (G₂ - G₁) + b_d * d₀ := hrec1
   have hrec0' : O₂ - G₀ ≤ 4 * (1 + bk5dEps c) * (G₁ - G₀) + b_d * d₀ := by
     have hmul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num : (0 : ℝ) ≤ 4)) hdiff0
-    linarith only [hrec0, hmul]
+    linarith only [hrec0_u, hmul]
   have hrec1' : O₂ - G₁ ≤ 4 * (1 + bk5dEps c) * (G₂ - G₁) + b_d * d₀ := by
     have hmul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num : (0 : ℝ) ≤ 4)) hdiff1
-    linarith only [hrec1, hmul]
+    linarith only [hrec1_u, hmul]
   have hG2_ge := bk5d_G_recur_2 hG0 hX (rfl : bk5dRho c = _) hrec0' hrec1'
   have hcO2_le : c * O₂ ≤ G₂ + c * (b_d * d₀) := by
     have hG2_nn : 0 ≤ G₂ := le_trans hG1 hG12
@@ -7753,12 +7757,14 @@ private lemma bk5d_upper_bud {c d₀ G₀ G₁ G₂ O₂ : ℝ}
   set C_b := (1 + η_b) / (1 - η_b) * Real.exp (2 * η_b * Real.log (1 / θ_b))
   set b_b := 1 + (1 + C_b) / η_b
   set L_b := 2 * θ_b * (1 + Real.log (1 / θ_b))
+  have hrec0_u : O₂ - G₀ ≤ 4 * C_b * (G₁ - G₀) + b_b * d₀ + L_b := hrec0
+  have hrec1_u : O₂ - G₁ ≤ 4 * C_b * (G₂ - G₁) + b_b * d₀ + L_b := hrec1
   have hrec0' : O₂ - G₀ ≤ 4 * (1 + bk5dEps c) * (G₁ - G₀) + (b_b * d₀ + L_b) := by
     have hmul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num : (0 : ℝ) ≤ 4)) hdiff0
-    linarith only [hrec0, hmul]
+    linarith only [hrec0_u, hmul]
   have hrec1' : O₂ - G₁ ≤ 4 * (1 + bk5dEps c) * (G₂ - G₁) + (b_b * d₀ + L_b) := by
     have hmul := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hC_le (by norm_num : (0 : ℝ) ≤ 4)) hdiff1
-    linarith only [hrec1, hmul]
+    linarith only [hrec1_u, hmul]
   have hG2_ge := bk5d_G_recur_2 hG0 hX (rfl : bk5dRho c = _) hrec0' hrec1'
   have hcO2_le : c * O₂ ≤ G₂ + c * (b_b * d₀ + L_b) := by
     have hG2_nn : 0 ≤ G₂ := le_trans hG1 hG12
@@ -7919,7 +7925,7 @@ open Classical in
 private lemma bk5d_lower_large_L (c c_low π d₀ B : ℝ) (d : ℕ)
     (hc0 : 0 < c) (hd4 : 4 ≤ d) (hd_pos : (0 : ℝ) < (d : ℝ)) (hc_half : c / 2 < c - 4 / (d : ℝ))
     (hc_le2 : c_low ≤ c / (16 * (d : ℝ)))
-    (hπ0 : 0 < π) (hπ1 : π ≤ 1 / 2) (hd0 : 0 < d₀) (hd1 : d₀ ≤ 1 / 2) (hB0 : 0 ≤ B)
+    (hπ0 : 0 < π) (hπ1 : π ≤ 1 / 2) (hd0 : 0 < d₀) (_hd1 : d₀ ≤ 1 / 2) (_hB0 : 0 ≤ B)
     (hL_gt : max (Real.log 4) ((16 / c) * (c * 3 + (4 / (d : ℝ)) * Real.log (d : ℝ) + 2 + 1)) <
       min B (min (Real.log (1 / π)) (Real.log (1 / d₀)))) :
     let L := min B (min (Real.log (1 / π)) (Real.log (1 / d₀)))
@@ -9055,10 +9061,10 @@ private lemma subMarg_condSubLaw {Obs : Type*} {n : ℕ} [Fintype Obs]
     simp [hm, hz, hm']
   · have hm' : ¬ matchHist (U.erase e) (updateHist U hist e z) x := fun h =>
       hm ((matchHist_updateHist U hist he z x).mp h).1
-    simp [hm, hz, hm']
+    simp [hm, hm']
   · have hm' : ¬ matchHist (U.erase e) (updateHist U hist e z) x := fun h =>
       hm ((matchHist_updateHist U hist he z x).mp h).1
-    simp [hm, hz, hm']
+    simp [hm, hm']
 
 open Classical in
 private lemma nextSubLaw_condSubLaw {Obs : Type*} {n : ℕ} [Fintype Obs]
