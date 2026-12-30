@@ -583,7 +583,7 @@ lemma off_diagonal_coupling {α : Type*} [Fintype α] {p q : α → ℝ}
     have hbox_eq : { γ : α × α → ℝ | ∀ xy, γ xy ∈ Set.Icc (0 : ℝ) 1 } =
         Set.univ.pi (fun _ => Set.Icc (0 : ℝ) 1) := by
       ext γ
-      simp only [Set.mem_setOf_eq, Set.mem_pi, Set.mem_univ, forall_true_left]
+      simp only [Set.mem_ofPred_eq, Set.mem_pi, Set.mem_univ, forall_true_left]
     have hbox : IsCompact { γ : α × α → ℝ | ∀ xy, γ xy ∈ Set.Icc (0 : ℝ) 1 } := by
       rw [hbox_eq]
       exact isCompact_univ_pi (fun _ => isCompact_Icc)
@@ -836,17 +836,18 @@ private lemma typeClass_card_eq_multinomial {α : Type*} [Fintype α] [Decidable
           have hub := (Finset.mem_filter.mp hu.1).2 b
           have hlast_eq : wordCount (fun i : Fin k => u i.castSucc) b =
               wordCount u b - (if u (Fin.last k) = b then 1 else 0) := by
-            unfold wordCount
-            have hcard_u : (Finset.univ.filter (fun i : Fin (k + 1) => u i = b)).card =
-                (Finset.univ.filter (fun i : Fin k => u i.castSucc = b)).card +
+            have hcard_u : wordCount u b =
+                wordCount (fun i : Fin k => u i.castSucc) b +
                   (if u (Fin.last k) = b then 1 else 0) := by
+              unfold wordCount
               have hfin : (Finset.univ.filter (fun i : Fin (k + 1) => u i = b)) =
                   (Finset.univ.filter (fun i : Fin k => u i.castSucc = b)).map
                     ⟨Fin.castSucc, Fin.castSucc_injective k⟩ ∪
                   (if u (Fin.last k) = b then {Fin.last k} else ∅) := by
                 ext i
                 induction i using Fin.lastCases with
-                | cast j => simp
+                | cast j =>
+                  by_cases h : u (Fin.last k) = b <;> simp [h, Fin.castSucc_ne_last]
                 | last => simp; split_ifs with h <;> simp [h]
               rw [hfin, Finset.card_union_of_disjoint]
               · rw [Finset.card_map]
@@ -859,7 +860,7 @@ private lemma typeClass_card_eq_multinomial {α : Type*} [Fintype α] [Decidable
                 split_ifs at hx2 with h
                 · exact Fin.castSucc_ne_last j (Finset.mem_singleton.mp hx2)
                 · simp at hx2
-            omega
+            rw [hcard_u, Nat.add_sub_cancel]
           rw [hlast_eq, hub, hu.2]
           by_cases hba : a = b
           · subst hba; simp [c', Function.update_self]
@@ -907,8 +908,7 @@ private lemma typeClass_card_eq_multinomial {α : Type*} [Fintype α] [Decidable
     rw [hsum] at hspec
     have hprod_pos : 0 < ∏ b : α, Nat.factorial (c b) :=
       Finset.prod_pos (fun b _ => Nat.factorial_pos _)
-    rw [← Nat.mul_right_inj hprod_pos.ne', mul_comm _ (∏ b : α, Nat.factorial (c b)),
-      mul_comm (Nat.multinomial Finset.univ c), hspec, Finset.mul_sum]
+    rw [← Nat.mul_right_inj hprod_pos.ne', hspec, Finset.mul_sum]
     have hterm : ∀ a : α, (∏ b : α, Nat.factorial (c b)) *
         (if c a = 0 then 0 else Nat.multinomial Finset.univ (Function.update c a (c a - 1))) =
         c a * Nat.factorial k := by
@@ -1093,7 +1093,7 @@ theorem method_of_types_card_lower_bound {α : Type*} [Fintype α] [DecidableEq 
       rw [hL, hR]
       refine Nat.mul_le_mul_left _ ?_
       rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
-      refine Finset.prod_le_prod (fun _ _ => Nat.zero_le _) (fun a _ => ?_)
+      refine Finset.prod_le_prod (fun a _ => ?_)
       simpa [mul_comm] using nat_pow_mul_factorial_le (c a) (f a).1
     have hdiv_pow : ∀ (g : α → ℕ) (hg : ∑ a : α, g a = n),
         ∏ a : α, (q a) ^ g a = ((∏ a : α, c a ^ g a : ℕ) : ℝ) / ((n : ℝ) ^ n) := by
@@ -1281,10 +1281,11 @@ lemma low_corr_tag_coupling {α : Type*} [Fintype α] {p q : α → ℝ}
       ∑ x : α, ∑ y : α, γ (x, y) = ∑ x : α, p x := Finset.sum_congr rfl (fun x _ => hm1 x)
       _ = 1 := hp.2
   refine ⟨γ, ⟨hγ_nn, hγ_sum⟩, hm1, hm2, fun x => by simp [γ, hdiag₀ x], fun x y hxy => ?_⟩
+  have h1 : (if x ≠ y then (1 / 2 : ℝ) * p x * q y else 0) = 1 / 2 * p x * q y :=
+    ite_cond_eq_true _ _ (eq_true hxy)
   dsimp [γ]
-  split_ifs with h
-  · linarith [mul_nonneg hM_gt0.le (hγ₀.1 (x, y))]
-  · exact absurd hxy h
+  rw [h1]
+  linarith [mul_nonneg hM_gt0.le (hγ₀.1 (x, y))]
 
 /-- Left marginal of a joint distribution. -/
 noncomputable def margLeft {α β : Type*} [Fintype β] (μ : α × β → ℝ) (a : α) : ℝ :=
@@ -1401,7 +1402,11 @@ lemma shannonEntropy_word_le_sum_marginals {X : ℕ} (n : ℕ)
             (∑ x : Fin X, q 0 x) * ∑ v : Fin k → Fin X, ∏ j : Fin k, q j.succ (v j) := by
           have heq : (∑ u : Fin (k + 1) → Fin X, ∏ i : Fin (k + 1), q i (u i)) =
               ∑ x : Fin X, ∑ v : Fin k → Fin X, q 0 x * ∏ j : Fin k, q j.succ (v j) := by
-            rw [← Fintype.sum_prod_type]
+            have hprod_sum :
+                (∑ x : Fin X, ∑ v : Fin k → Fin X, q 0 x * ∏ j : Fin k, q j.succ (v j)) =
+                ∑ xv : Fin X × (Fin k → Fin X), q 0 xv.1 * ∏ j : Fin k, q j.succ (xv.2 j) :=
+              (Fintype.sum_prod_type _).symm
+            rw [hprod_sum]
             refine (Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (k + 1) => Fin X))
               (fun xv => q 0 xv.1 * ∏ j : Fin k, q j.succ (xv.2 j))
               (fun u => ∏ i : Fin (k + 1), q i (u i))
@@ -1976,24 +1981,6 @@ lemma abs_psiPolyR_le_K (T : PermTest) (P : CompilerParams)
       2 * ∑ t ∈ Finset.range (3 * P.mWords),
         ((2 ^ ((opRelList T).length + P.nOps + t) : ℕ) : ℝ) := by
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-    have hstep1 : ∑ rd : Fin P.mWords × Fin 3, _ ≤
-        ∑ rd : Fin P.mWords × Fin 3, (2 : ℝ) *
-          ((2 ^ ((opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1)) : ℕ) : ℝ) := by
-      refine Finset.sum_le_sum (fun rd _ => ?_)
-      rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
-      let r := rd.1.1; let d := rd.2; let p := colorPairAt j r
-      let e1 : ℝ := if p.2 = d then 1 else 0
-      let e2 : ℝ := if p.1 = d then 1 else 0
-      let w := wordNameIdx T r
-      have hc := hcol_diff e1 e2 (readF w 0) (readF w 1) (readF w 2)
-        (readF 0 0) (readF 0 1) (readF 0 2)
-        (by dsimp [e1]; split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
-        (by dsimp [e2]; split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
-        (hrf w 0).1 (hrf w 0).2 (hrf w 1).1 (hrf w 1).2 (hrf w 2).1 (hrf w 2).2
-        (hrf 0 0).1 (hrf 0 0).2 (hrf 0 1).1 (hrf 0 1).2 (hrf 0 2).1 (hrf 0 2).2
-      rw [show (opRelList T).length + P.nOps + 3 * rd.1.1 + rd.2.1 =
-          (opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1) from by omega]
-      exact mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg _)
     have hbij : (∑ rd : Fin P.mWords × Fin 3,
         ((2 ^ ((opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1)) : ℕ) : ℝ)) =
         ∑ t ∈ Finset.range (3 * P.mWords),
@@ -2019,7 +2006,24 @@ lemma abs_psiPolyR_le_K (T : PermTest) (P : CompilerParams)
           rw [hhead, htail, hrng]
       exact hind P.mWords (fun t => ((2 ^ ((opRelList T).length + P.nOps + t) : ℕ) : ℝ))
     calc
-      ∑ rd : Fin P.mWords × Fin 3, _ ≤ _ := hstep1
+      ∑ rd : Fin P.mWords × Fin 3, _ ≤
+          ∑ rd : Fin P.mWords × Fin 3, (2 : ℝ) *
+            ((2 ^ ((opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1)) : ℕ) : ℝ) := by
+        refine Finset.sum_le_sum (fun rd _ => ?_)
+        rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
+        let r := rd.1.1; let d := rd.2; let p := colorPairAt j r
+        let e1 : ℝ := if p.2 = d then 1 else 0
+        let e2 : ℝ := if p.1 = d then 1 else 0
+        let w := wordNameIdx T r
+        have hc := hcol_diff e1 e2 (readF w 0) (readF w 1) (readF w 2)
+          (readF 0 0) (readF 0 1) (readF 0 2)
+          (by dsimp [e1]; split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
+          (by dsimp [e2]; split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
+          (hrf w 0).1 (hrf w 0).2 (hrf w 1).1 (hrf w 1).2 (hrf w 2).1 (hrf w 2).2
+          (hrf 0 0).1 (hrf 0 0).2 (hrf 0 1).1 (hrf 0 1).2 (hrf 0 2).1 (hrf 0 2).2
+        rw [show (opRelList T).length + P.nOps + 3 * rd.1.1 + rd.2.1 =
+            (opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1) from by omega]
+        exact mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg _)
       _ = 2 * ∑ rd : Fin P.mWords × Fin 3, _ := (Finset.mul_sum _ _ _).symm
       _ = 2 * ∑ t ∈ Finset.range (3 * P.mWords), _ := by rw [hbij]
   have hK_split :
@@ -2276,28 +2280,6 @@ lemma psiPolyR_lip (T : PermTest) (P : CompilerParams)
         ((2 ^ ((opRelList T).length + P.nOps + t) : ℕ) : ℝ) := by
     rw [← Finset.sum_sub_distrib]
     refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-    have hstep1 : ∑ rd : Fin P.mWords × Fin 3, _ ≤
-        ∑ rd : Fin P.mWords × Fin 3, (8 * δ) *
-          ((2 ^ ((opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1)) : ℕ) : ℝ) := by
-      refine Finset.sum_le_sum (fun rd _ => ?_)
-      rw [← mul_sub, abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
-      let r := rd.1.1; let d := rd.2; let p := colorPairAt j r
-      let e1 : ℝ := if p.2 = d then 1 else 0
-      let e2 : ℝ := if p.1 = d then 1 else 0
-      let w := wordNameIdx T r
-      have hc := hcol_d e1 e2
-        (by dsimp [e1]; split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
-        (by dsimp [e2]; split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
-        (rF1 w 0) (rF2 w 0) (rF1 w 1) (rF2 w 1) (rF1 w 2) (rF2 w 2)
-        (rF1 0 0) (rF2 0 0) (rF1 0 1) (rF2 0 1) (rF1 0 2) (rF2 0 2)
-        (hb1 w 0).1 (hb1 w 0).2 (hb1 w 1).1 (hb1 w 1).2 (hb1 w 2).1 (hb1 w 2).2
-        (hb1 0 0).1 (hb1 0 0).2 (hb1 0 1).1 (hb1 0 1).2 (hb1 0 2).1 (hb1 0 2).2
-        (hb2 w 0).1 (hb2 w 0).2 (hb2 w 1).1 (hb2 w 1).2 (hb2 w 2).1 (hb2 w 2).2
-        (hb2 0 0).1 (hb2 0 0).2 (hb2 0 1).1 (hb2 0 1).2 (hb2 0 2).1 (hb2 0 2).2
-        (hdiff w 0) (hdiff w 1) (hdiff w 2) (hdiff 0 0) (hdiff 0 1) (hdiff 0 2)
-      rw [show (opRelList T).length + P.nOps + 3 * rd.1.1 + rd.2.1 =
-          (opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1) from by omega]
-      exact mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg _)
     have hbij : (∑ rd : Fin P.mWords × Fin 3,
         ((2 ^ ((opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1)) : ℕ) : ℝ)) =
         ∑ t ∈ Finset.range (3 * P.mWords),
@@ -2323,7 +2305,28 @@ lemma psiPolyR_lip (T : PermTest) (P : CompilerParams)
           rw [hhead, htail, hrng]
       exact hind P.mWords (fun t => ((2 ^ ((opRelList T).length + P.nOps + t) : ℕ) : ℝ))
     calc
-      ∑ rd : Fin P.mWords × Fin 3, _ ≤ _ := hstep1
+      ∑ rd : Fin P.mWords × Fin 3, _ ≤
+          ∑ rd : Fin P.mWords × Fin 3, (8 * δ) *
+            ((2 ^ ((opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1)) : ℕ) : ℝ) := by
+        refine Finset.sum_le_sum (fun rd _ => ?_)
+        rw [← mul_sub, abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
+        let r := rd.1.1; let d := rd.2; let p := colorPairAt j r
+        let e1 : ℝ := if p.2 = d then 1 else 0
+        let e2 : ℝ := if p.1 = d then 1 else 0
+        let w := wordNameIdx T r
+        have hc := hcol_d e1 e2
+          (by dsimp [e1]; split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
+          (by dsimp [e2]; split_ifs <;> [exact Or.inr rfl; exact Or.inl rfl])
+          (rF1 w 0) (rF2 w 0) (rF1 w 1) (rF2 w 1) (rF1 w 2) (rF2 w 2)
+          (rF1 0 0) (rF2 0 0) (rF1 0 1) (rF2 0 1) (rF1 0 2) (rF2 0 2)
+          (hb1 w 0).1 (hb1 w 0).2 (hb1 w 1).1 (hb1 w 1).2 (hb1 w 2).1 (hb1 w 2).2
+          (hb1 0 0).1 (hb1 0 0).2 (hb1 0 1).1 (hb1 0 1).2 (hb1 0 2).1 (hb1 0 2).2
+          (hb2 w 0).1 (hb2 w 0).2 (hb2 w 1).1 (hb2 w 1).2 (hb2 w 2).1 (hb2 w 2).2
+          (hb2 0 0).1 (hb2 0 0).2 (hb2 0 1).1 (hb2 0 1).2 (hb2 0 2).1 (hb2 0 2).2
+          (hdiff w 0) (hdiff w 1) (hdiff w 2) (hdiff 0 0) (hdiff 0 1) (hdiff 0 2)
+        rw [show (opRelList T).length + P.nOps + 3 * rd.1.1 + rd.2.1 =
+            (opRelList T).length + P.nOps + (3 * rd.1.1 + rd.2.1) from by omega]
+        exact mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg _)
       _ = 8 * δ * ∑ rd : Fin P.mWords × Fin 3, _ := (Finset.mul_sum _ _ _).symm
       _ = 8 * δ * ∑ t ∈ Finset.range (3 * P.mWords), _ := by rw [hbij]
   have hK_split :
@@ -2697,12 +2700,12 @@ private lemma findAffineDatum_eq_of_match (q mWords j0 γ0 : ℕ) (hq_pos : 0 < 
           | cons a xs ih =>
             have ih' := ih (fun x hx => himp x (List.mem_cons_of_mem a hx))
             cases h1 : p1 a <;> cases h2 : p2 a
-            · simp [List.filter_cons, h1, h2, ih']
-            · simp [List.filter_cons, h1, h2]; omega
+            · simp [h1, h2, ih']
+            · simp [h1, h2]; omega
             · exfalso
               have htrue := himp a List.mem_cons_self h1
               rw [h2] at htrue; cases htrue
-            · simp [List.filter_cons, h1, h2, ih']
+            · simp [h1, h2, ih']
         refine hlen_le _ _ _ (fun t _ ht => ?_)
         simp only [Bool.and_eq_true, decide_eq_true_eq] at ht ⊢
         exact ht.1.trans ht.2.symm
@@ -2712,7 +2715,9 @@ private lemma findAffineDatum_eq_of_match (q mWords j0 γ0 : ℕ) (hq_pos : 0 < 
           decide (affineMarker q j0 γ0 t.1 = affineMarker q j' γ' t.1) = true)).card =
           (Finset.univ.filter (fun t : Fin q =>
             affineMarker q j0 γ0 t.1 = affineMarker q j' γ' t.1)).card := by
-        congr 1; ext t; simp
+        simp only [Finset.card_filter]
+        refine Finset.sum_congr rfl (fun t _ => ?_)
+        by_cases h : affineMarker q j0 γ0 t.1 = affineMarker q j' γ' t.1 <;> simp [h]
       have hj0_half : j0 < q / 2 := lt_of_lt_of_le hj0_m hq_half
       have hj'_half : j' < q / 2 := lt_of_lt_of_le hj'_m hq_half
       have hle_half := two_mul_sub_eq_mod_count_le q j0 j' γ0 γ' hq_pos heven hne hj0_half hj'_half
@@ -2724,6 +2729,2071 @@ noncomputable def mainBayesLoss (T : PermTest) (P : CompilerParams)
   have hq_pos : 0 < P.q := lt_of_lt_of_le (by norm_num) P.q_ge_32
   Finset.univ.inf' (fin_univ_nonempty hq_pos) (fun aMain : Fin P.q =>
     ∑ m : Fin P.M0, p_main m * (mainQuestionCostQ T P m.1 qIdx.1 aMain.1 : ℝ))
+
+/-- RHS functional of §3.4 Eq. `(3.1)` on arbitrary posteriors. -/
+private noncomputable def domRhsFn (T : PermTest) (P : CompilerParams)
+    (hq_pos : 0 < P.q) (j0 : ℕ) (ν : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) : ℝ :=
+  let pm := margLeft ν
+  let qraw : Fin 4 → Fin P.q → ℝ := fun s x =>
+    ∑ m : Fin P.M0, if mainRaw P m.1 s = x then pm m else 0
+  let qC : Fin P.lSig → Fin P.q → ℝ := fun ℓ x =>
+    ∑ mc, if mc.2 ℓ = x then ν mc else 0
+  let pr : Fin P.lSig → ℝ := fun ℓ =>
+    ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0
+  let zr : Fin 3 → ℝ := fun i => F_R (qraw ⟨i.1, by omega⟩)
+  let zc : Fin (3 * (P.nOps - 1) + 1) → ℝ := fun ℓ =>
+    F_R (qC ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)
+  (P.B : ℝ) + ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+    (pr ℓ + V_R hq_pos (qC ℓ) - V_R hq_pos (qraw (sigRawSlot P ℓ))) +
+    (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0 zr zc
+
+private lemma e_term_nonneg_3_1 (P : CompilerParams) (hq_pos : 0 < P.q)
+    (ν : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) (hν : IsProbDist ν) (ℓ : Fin P.lSig) :
+    let pm := margLeft ν
+    let qA : Fin P.q → ℝ := fun x => ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then pm m else 0
+    let qC : Fin P.q → ℝ := fun x => ∑ mc, if mc.2 ℓ = x then ν mc else 0
+    let pr : ℝ := ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0
+    0 ≤ pr + V_R hq_pos qC - V_R hq_pos qA := by
+  classical
+  intro pm qA qC pr
+  have hpm := margLeft_isProbDist hν
+  have hqA : IsProbDist qA := ⟨fun x => Finset.sum_nonneg (fun m _ => by
+    split_ifs <;> [exact hpm.1 m; exact le_rfl]), by
+    dsimp [qA, pm]; rw [Finset.sum_comm]; simp [hpm.2]⟩
+  have hqC : IsProbDist qC := ⟨fun x => Finset.sum_nonneg (fun mc _ => by
+    split_ifs <;> [exact hν.1 mc; exact le_rfl]), by
+    dsimp [qC]; rw [Finset.sum_comm]; simp [hν.2]⟩
+  let γ : Fin P.q × Fin P.q → ℝ := fun ab =>
+    ∑ mc, if mainSig P mc.1.1 ℓ = ab.1 ∧ mc.2 ℓ = ab.2 then ν mc else 0
+  have hγ : IsProbDist γ := ⟨fun ab => Finset.sum_nonneg (fun mc _ => by
+      split_ifs <;> [exact hν.1 mc; exact le_rfl]), by
+    dsimp [γ]
+    rw [Fintype.sum_prod_type]
+    have hs : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+        ∑ a : Fin P.q, ∑ b : Fin P.q,
+          (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) = ν mc := by
+      intro mc
+      calc
+        ∑ a : Fin P.q, ∑ b : Fin P.q,
+            (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0)
+            = ∑ a : Fin P.q, (if mainSig P mc.1.1 ℓ = a then
+                ∑ b : Fin P.q, (if mc.2 ℓ = b then ν mc else 0) else 0) := by
+              refine Finset.sum_congr rfl (fun a _ => ?_)
+              by_cases ha : mainSig P mc.1.1 ℓ = a <;> simp [ha]
+        _ = ∑ b : Fin P.q, (if mc.2 ℓ = b then ν mc else 0) := by
+              rw [Finset.sum_ite_eq]; simp only [Finset.mem_univ, ↓reduceIte]
+        _ = ν mc := by
+              rw [Finset.sum_ite_eq]; simp only [Finset.mem_univ, ↓reduceIte]
+    calc
+      ∑ x : Fin P.q, ∑ x_1 : Fin P.q, ∑ mc,
+          (if mainSig P mc.1.1 ℓ = x ∧ mc.2 ℓ = x_1 then ν mc else 0)
+          = ∑ x : Fin P.q, ∑ mc, ∑ x_1 : Fin P.q,
+              (if mainSig P mc.1.1 ℓ = x ∧ mc.2 ℓ = x_1 then ν mc else 0) :=
+            Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
+      _ = ∑ mc, ∑ x : Fin P.q, ∑ x_1 : Fin P.q,
+            (if mainSig P mc.1.1 ℓ = x ∧ mc.2 ℓ = x_1 then ν mc else 0) := Finset.sum_comm
+      _ = ∑ mc, ν mc := Finset.sum_congr rfl (fun mc _ => hs mc)
+      _ = 1 := hν.2⟩
+  have hmL : margLeft γ = qA := by
+    ext a
+    dsimp [margLeft, γ, qA, pm]
+    simp_rw [Fintype.sum_prod_type]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun m _ => ?_)
+    by_cases hma : mainSig P m.1 ℓ = a
+    · simp only [hma, true_and, ↓reduceIte]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl (fun c _ => by
+        rw [Finset.sum_ite_eq]; simp only [Finset.mem_univ, ↓reduceIte])
+    · simp [hma]
+  have hmR : margRight γ = qC := by
+    ext b
+    dsimp [margRight, γ, qC]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl (fun mc _ => ?_)
+    by_cases hcb : mc.2 ℓ = b
+    · simp only [hcb, and_true, ↓reduceIte]
+      rw [Finset.sum_ite_eq]; simp only [Finset.mem_univ, ↓reduceIte]
+    · simp [hcb]
+  have hpr_eq : ∑ ab : Fin P.q × Fin P.q, (if ab.1 ≠ ab.2 then γ ab else 0) = pr := by
+    dsimp [γ, pr]
+    rw [Fintype.sum_prod_type]
+    calc
+      ∑ a : Fin P.q, ∑ b : Fin P.q, (if a ≠ b then ∑ mc,
+          (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) else 0)
+          = ∑ mc, ∑ a : Fin P.q, ∑ b : Fin P.q, (if a ≠ b then
+              (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) else 0) := by
+            have hpull : ∀ a b : Fin P.q, (if a ≠ b then ∑ mc,
+                (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) else 0) =
+                ∑ mc, (if a ≠ b then
+                  (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) else 0) :=
+              fun a b => by by_cases h : a ≠ b <;> simp [h]
+            simp_rw [hpull]
+            rw [Finset.sum_congr rfl (fun _ _ => Finset.sum_comm), Finset.sum_comm]
+      _ = ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0 := by
+            refine Finset.sum_congr rfl (fun mc _ => ?_)
+            have hinner : ∀ x : Fin P.q,
+                (∑ y : Fin P.q, if x ≠ y then
+                  (if mainSig P mc.1.1 ℓ = x ∧ mc.2 ℓ = y then ν mc else 0) else 0) =
+                if mainSig P mc.1.1 ℓ = x then
+                  (if x ≠ mc.2 ℓ then ν mc else 0) else 0 := by
+              intro x
+              by_cases hax : mainSig P mc.1.1 ℓ = x
+              · subst hax
+                rw [Finset.sum_eq_single (mc.2 ℓ)]
+                · simp
+                · intro y _ hyb; simp [Ne.symm hyb]
+                · intro hb; exact absurd (Finset.mem_univ (mc.2 ℓ)) hb
+              · simp [hax]
+            simp_rw [hinner]
+            rw [Finset.sum_eq_single (mainSig P mc.1.1 ℓ)]
+            · simp
+            · intro x _ hxa; simp [Ne.symm hxa]
+            · intro ha; exact absurd (Finset.mem_univ (mainSig P mc.1.1 ℓ)) ha
+  have htv := tvDist_marginal_le_prob_ne hγ
+  rw [hmL, hmR, hpr_eq] at htv
+  have hlip := V_R_lip hq_pos hqA hqC
+  rw [abs_le] at hlip
+  linarith
+
+private lemma domRhsFn_pos_3_1 (T : PermTest) (P : CompilerParams)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length) (hq_pos : 0 < P.q) (j0 : ℕ)
+    (ν : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) (hν : IsProbDist ν) :
+    0 ≤ domRhsFn T P hq_pos j0 ν := by
+  classical
+  dsimp [domRhsFn]
+  set pm := margLeft ν
+  have hpm := margLeft_isProbDist hν
+  have hqr : ∀ s, IsProbDist (fun x => ∑ m : Fin P.M0, if mainRaw P m.1 s = x then pm m else 0) :=
+    fun s => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hpm.1 _; exact
+        le_rfl]),
+      by dsimp [pm]; rw [Finset.sum_comm]; simp [hpm.2]⟩
+  have hqc : ∀ ℓ, IsProbDist (fun x => ∑ mc, if mc.2 ℓ = x then ν mc else 0) :=
+    fun ℓ => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν.1 _; exact
+        le_rfl]),
+      by rw [Finset.sum_comm]; simp [hν.2]⟩
+  have hsum_osc : -2 * (P.Sa : ℝ) ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+      ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0) +
+        V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν mc else 0) -
+        V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x then pm m else 0)) := by
+    calc
+      -2 * (P.Sa : ℝ) = ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * (-2) := by
+          rw [← Finset.sum_mul]
+          have hSa_eq : (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ)) = (P.Sa : ℝ) := by
+            unfold CompilerParams.Sa
+            rw [Fin.sum_univ_eq_sum_range (fun ℓ : ℕ => (P.aSig ℓ : ℝ))]
+            push_cast; rfl
+          rw [hSa_eq]; ring
+      _ ≤ _ := by
+          refine Finset.sum_le_sum (fun ℓ _ => mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
+          have hpr_nn : 0 ≤ ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0 :=
+            Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν.1 _; exact le_rfl])
+          have hv1 := V_R_bounds hq_pos (hqc ℓ)
+          have hv2 := V_R_bounds hq_pos (hqr (sigRawSlot P ℓ))
+          have hq_le1 : 1 / (P.q : ℝ) ≤ 1 := by
+            have : (1 : ℝ) ≤ (P.q : ℝ) := by exact_mod_cast le_trans (by norm_num) P.q_ge_32
+            exact div_le_one_of_le₀ this (by positivity)
+          linarith
+  have hpsi_bd : |psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
+      (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then pm m else 0))
+      (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩ = x
+        then ν mc else 0))| ≤ (P.K : ℝ) :=
+    abs_psiPolyR_le_K T P hm hn hr j0 (fun i => F_R_bounds _) (fun ℓ => F_R_bounds _)
+  have heps_bd : (P.eps : ℝ) * |psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
+      (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then pm m else 0))
+      (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩ = x
+        then ν mc else 0))| < 1 := by
+    have h1 := mul_le_mul_of_nonneg_left hpsi_bd (Rat.cast_nonneg.mpr P.eps_pos.le)
+    have h2 : (P.eps : ℝ) * (P.K : ℝ) < 1 := by exact_mod_cast P.eps_mul_K_lt_one
+    exact lt_of_le_of_lt h1 h2
+  have heps_gt : -1 < (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
+      T.accept j0
+      (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then pm m else 0))
+      (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩ = x
+        then ν mc else 0)) := by
+    have heps_abs : |(P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
+        T.accept j0
+        (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then pm m else 0))
+        (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩
+          = x then ν mc else 0))| < 1 := by
+      rw [abs_mul, abs_of_nonneg (Rat.cast_nonneg.mpr P.eps_pos.le)]
+      exact heps_bd
+    exact (abs_lt.mp heps_abs).1
+  have hB_eq : (P.B : ℝ) = 100 * ((P.Sa : ℝ) + (P.K : ℝ) + 1) := by
+    unfold CompilerParams.B; push_cast; rfl
+  have hSa_nn : (0 : ℝ) ≤ P.Sa := Nat.cast_nonneg _
+  have hK_nn : (0 : ℝ) ≤ P.K := Nat.cast_nonneg _
+  linarith
+
+private lemma domRhsFn_lip_3_1 (T : PermTest) (P : CompilerParams)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length) (hq_pos : 0 < P.q) (j0 : ℕ)
+    (ν₁ ν₂ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ)
+    (hν₁ : IsProbDist ν₁) (hν₂ : IsProbDist ν₂) :
+    |domRhsFn T P hq_pos j0 ν₁ - domRhsFn T P hq_pos j0 ν₂| ≤
+      (3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ)) * tvDist ν₁ ν₂ := by
+  classical
+  have hpm₁ := margLeft_isProbDist hν₁
+  have hpm₂ := margLeft_isProbDist hν₂
+  have htv_pm : tvDist (margLeft ν₁) (margLeft ν₂) ≤ tvDist ν₁ ν₂ := by
+    unfold margLeft tvDist
+    calc
+      (1 / 2 : ℝ) * ∑ m : Fin P.M0, |∑ c, ν₁ (m, c) - ∑ c, ν₂ (m, c)|
+          ≤ (1 / 2 : ℝ) * ∑ m : Fin P.M0, ∑ c, |ν₁ (m, c) - ν₂ (m, c)| := by
+            refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun m _ => ?_)) (by norm_num)
+            rw [← Finset.sum_sub_distrib]
+            exact Finset.abs_sum_le_sum_abs _ _
+      _ = (1 / 2 : ℝ) * ∑ mc, |ν₁ mc - ν₂ mc| := by rw [Fintype.sum_prod_type]
+  have htv_raw : ∀ s : Fin 4, tvDist
+      (fun x => ∑ m, if mainRaw P m.1 s = x then margLeft ν₁ m else 0)
+      (fun x => ∑ m, if mainRaw P m.1 s = x then margLeft ν₂ m else 0) ≤ tvDist ν₁ ν₂ :=
+    fun s => le_trans (tvDist_pushforward_le hpm₁.1 hpm₂.1 (fun m => mainRaw P m.1 s)) htv_pm
+  have htv_C : ∀ ℓ : Fin P.lSig, tvDist
+      (fun x => ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0)
+      (fun x => ∑ mc, if mc.2 ℓ = x then ν₂ mc else 0) ≤ tvDist ν₁ ν₂ :=
+    fun ℓ => tvDist_pushforward_le hν₁.1 hν₂.1 (fun mc => mc.2 ℓ)
+  have hpr_diff : ∀ ℓ : Fin P.lSig,
+      |(∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
+        (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)| ≤ tvDist ν₁ ν₂ := by
+    intro ℓ
+    let f : Fin P.M0 × (Fin P.lSig → Fin P.q) → Bool := fun mc =>
+      decide (mainSig P mc.1.1 ℓ ≠ mc.2 ℓ)
+    have hpf := tvDist_pushforward_le hν₁.1 hν₂.1 f
+    have htrue1 : (∑ mc, if f mc = true then ν₁ mc else 0) =
+        ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0 :=
+      Finset.sum_congr rfl (fun mc _ => by simp [f])
+    have htrue2 : (∑ mc, if f mc = true then ν₂ mc else 0) =
+        ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0 :=
+      Finset.sum_congr rfl (fun mc _ => by simp [f])
+    have hfalse1 : (∑ mc, if f mc = false then ν₁ mc else 0) =
+        1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0 := by
+      have hs : ∑ mc, ((if f mc = true then ν₁ mc else 0) +
+          (if f mc = false then ν₁ mc else 0)) = 1 := by
+        rw [← hν₁.2]; exact Finset.sum_congr rfl (fun mc _ => by cases f mc <;> simp)
+      rw [Finset.sum_add_distrib, htrue1] at hs; linarith
+    have hfalse2 : (∑ mc, if f mc = false then ν₂ mc else 0) =
+        1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0 := by
+      have hs : ∑ mc, ((if f mc = true then ν₂ mc else 0) +
+          (if f mc = false then ν₂ mc else 0)) = 1 := by
+        rw [← hν₂.2]; exact Finset.sum_congr rfl (fun mc _ => by cases f mc <;> simp)
+      rw [Finset.sum_add_distrib, htrue2] at hs; linarith
+    unfold tvDist at hpf
+    have hpf' : (1 / 2 : ℝ) * ∑ x : Bool,
+        |(∑ ω, if f ω = x then ν₁ ω else 0) - (∑ ω, if f ω = x then ν₂ ω else 0)| ≤
+        tvDist ν₁ ν₂ := hpf
+    rw [Fintype.sum_bool, htrue1, htrue2, hfalse1, hfalse2] at hpf'
+    have heq : (1 / 2 : ℝ) * (|(∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
+        (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)| +
+        |(1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
+        (1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)|) =
+        |(∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
+        (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)| := by
+      rw [show (1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
+          (1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0) =
+          -((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
+            (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)) from by ring, abs_neg]
+      ring
+    linarith
+  have hpsi_d := psiPolyR_lip T P hm hn hr j0
+    (fun i => F_R_bounds _) (fun i => F_R_bounds _)
+    (fun ℓ => F_R_bounds _) (fun ℓ => F_R_bounds _)
+    (fun i => le_trans (F_R_lip _ _) (mul_le_mul_of_nonneg_left (htv_raw ⟨i.1, by omega⟩)
+      (by norm_num)))
+    (fun ℓ => le_trans (F_R_lip _ _) (mul_le_mul_of_nonneg_left
+      (htv_C ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩) (by norm_num)))
+  have hqr1 : ∀ s, IsProbDist (fun x => ∑ m, if mainRaw P m.1 s = x then margLeft ν₁ m else 0) :=
+    fun s => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hpm₁.1 _; exact
+        le_rfl]),
+      by rw [Finset.sum_comm]; simp [hpm₁.2]⟩
+  have hqr2 : ∀ s, IsProbDist (fun x => ∑ m, if mainRaw P m.1 s = x then margLeft ν₂ m else 0) :=
+    fun s => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hpm₂.1 _; exact
+        le_rfl]),
+      by rw [Finset.sum_comm]; simp [hpm₂.2]⟩
+  have hqc1 : ∀ ℓ, IsProbDist (fun x => ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0) :=
+    fun ℓ => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν₁.1 _; exact
+        le_rfl]),
+      by rw [Finset.sum_comm]; simp [hν₁.2]⟩
+  have hqc2 : ∀ ℓ, IsProbDist (fun x => ∑ mc, if mc.2 ℓ = x then ν₂ mc else 0) :=
+    fun ℓ => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν₂.1 _; exact
+        le_rfl]),
+      by rw [Finset.sum_comm]; simp [hν₂.2]⟩
+  dsimp [domRhsFn]
+  have hsum_d : |∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+      ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) +
+        V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0) -
+        V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x
+          then margLeft ν₁ m else 0)) -
+      ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+      ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0) +
+        V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν₂ mc else 0) -
+        V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x
+          then margLeft ν₂ m else 0))| ≤ 3 * (P.Sa : ℝ) * tvDist ν₁ ν₂ := by
+    rw [← Finset.sum_sub_distrib]
+    refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+    calc
+      ∑ ℓ : Fin P.lSig, |(P.aSig ℓ.1 : ℝ) *
+          ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) +
+            V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0) -
+            V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x
+              then margLeft ν₁ m else 0)) -
+          (P.aSig ℓ.1 : ℝ) *
+          ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0) +
+            V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν₂ mc else 0) -
+            V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x
+              then margLeft ν₂ m else 0))| ≤
+          ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * (3 * tvDist ν₁ ν₂) := by
+        refine Finset.sum_le_sum (fun ℓ _ => ?_)
+        rw [← mul_sub, abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
+        refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
+        have hv1 := le_trans (V_R_lip hq_pos (hqc1 ℓ) (hqc2 ℓ)) (htv_C ℓ)
+        have hv2 := le_trans (V_R_lip hq_pos (hqr1 (sigRawSlot P ℓ)) (hqr2 (sigRawSlot P ℓ)))
+          (htv_raw (sigRawSlot P ℓ))
+        have hd3 := hpr_diff ℓ
+        have hsub : ∀ x1 y1 z1 x2 y2 z2 : ℝ, (x1 + y1 - z1) - (x2 + y2 - z2) =
+            (x1 - x2) + (y1 - y2) - (z1 - z2) := fun _ _ _ _ _ _ => by ring
+        have h3tri : ∀ a b c : ℝ, |a + b - c| ≤ |a| + |b| + |c| := fun a b c => by
+          calc
+            |a + b - c| = |(a + b) + (-c)| := by ring_nf
+            _ ≤ |a + b| + |-c| := abs_add_le _ _
+            _ = |a + b| + |c| := by rw [abs_neg]
+            _ ≤ (|a| + |b|) + |c| := add_le_add (abs_add_le a b) le_rfl
+            _ = |a| + |b| + |c| := by ring
+        rw [hsub]
+        exact le_trans (h3tri _ _ _) (by linarith)
+      _ = 3 * (P.Sa : ℝ) * tvDist ν₁ ν₂ := by
+        rw [← Finset.sum_mul]
+        have hSa_eq : (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ)) = (P.Sa : ℝ) := by
+          unfold CompilerParams.Sa
+          rw [Fin.sum_univ_eq_sum_range (fun ℓ : ℕ => (P.aSig ℓ : ℝ))]
+          push_cast; rfl
+        rw [hSa_eq]; ring
+  have heps_d :
+      |(P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
+          (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then margLeft ν₁ m
+            else 0))
+          (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩
+            = x then ν₁ mc else 0)) -
+        (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
+          (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then margLeft ν₂ m
+            else 0))
+          (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩
+            = x then ν₂ mc else 0))| ≤
+      32 * (P.eps : ℝ) * (P.K : ℝ) * tvDist ν₁ ν₂ := by
+    rw [← mul_sub, abs_mul, abs_of_nonneg (Rat.cast_nonneg.mpr P.eps_pos.le)]
+    have hm1 := mul_le_mul_of_nonneg_left hpsi_d (Rat.cast_nonneg.mpr P.eps_pos.le)
+    linarith
+  have hsplit : ∀ B s1 s2 e1 e2 : ℝ, (B + s1 + e1) - (B + s2 + e2) = (s1 - s2) + (e1 - e2) :=
+    fun _ _ _ _ _ => by ring
+  rw [hsplit]
+  exact le_trans (abs_add_le _ _) (by linarith)
+
+private lemma peel_domination_3_1 (T : PermTest) (P : CompilerParams)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length) (hq_pos : 0 < P.q) (j0 : ℕ)
+    (qIdx : Fin (P.M0 * P.M0 + P.M0 ^ P.q))
+    (μ ν₁ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ)
+    (hμ : IsProbDist μ) (hν₁ : IsProbDist ν₁) (u H : ℝ)
+    (hsub : ∀ mc, u * ν₁ mc ≤ μ mc)
+    (hH_lip : 3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ) ≤ H)
+    (hcontact : H ≤ domRhsFn T P hq_pos j0 ν₁)
+    (hmbl : mainBayesLoss T P qIdx (margLeft μ) ≤ u * H) :
+    mainBayesLoss T P qIdx (margLeft μ) ≤ domRhsFn T P hq_pos j0 μ := by
+  have hu_le1 : u ≤ 1 := by
+    calc
+      u = u * 1 := (mul_one u).symm
+      _ = ∑ mc, u * ν₁ mc := by rw [← Finset.mul_sum, hν₁.2]
+      _ ≤ ∑ mc, μ mc := Finset.sum_le_sum (fun mc _ => hsub mc)
+      _ = 1 := hμ.2
+  have htv_le : tvDist μ ν₁ ≤ 1 - u := by
+    unfold tvDist
+    have htri : ∑ mc, |μ mc - ν₁ mc| ≤ ∑ mc, ((μ mc - u * ν₁ mc) + (1 - u) * ν₁ mc) := by
+      refine Finset.sum_le_sum (fun mc _ => ?_)
+      have h1 : 0 ≤ μ mc - u * ν₁ mc := sub_nonneg.mpr (hsub mc)
+      have h2 : 0 ≤ (1 - u) * ν₁ mc := mul_nonneg (sub_nonneg.mpr hu_le1) (hν₁.1 mc)
+      have heq : μ mc - ν₁ mc = (μ mc - u * ν₁ mc) - (1 - u) * ν₁ mc := by ring
+      rw [heq]
+      calc
+        |(μ mc - u * ν₁ mc) - (1 - u) * ν₁ mc|
+            ≤ |μ mc - u * ν₁ mc| + |(1 - u) * ν₁ mc| := abs_sub _ _
+        _ = (μ mc - u * ν₁ mc) + (1 - u) * ν₁ mc := by
+            rw [abs_of_nonneg h1, abs_of_nonneg h2]
+    have hsum_rhs : ∑ mc, ((μ mc - u * ν₁ mc) + (1 - u) * ν₁ mc) = 2 * (1 - u) := by
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, hμ.2, ← Finset.mul_sum,
+        ← Finset.mul_sum, hν₁.2]
+      ring
+    linarith
+  have htv_nn : 0 ≤ tvDist μ ν₁ := tvDist_nonneg _ _
+  have hlip := domRhsFn_lip_3_1 T P hm hn hr hq_pos j0 μ ν₁ hμ hν₁
+  have hdiff : domRhsFn T P hq_pos j0 ν₁ - domRhsFn T P hq_pos j0 μ ≤
+      |domRhsFn T P hq_pos j0 μ - domRhsFn T P hq_pos j0 ν₁| := by
+    rw [abs_sub_comm]; exact le_abs_self _
+  have hmul1 : (3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ)) * tvDist μ ν₁ ≤
+      H * tvDist μ ν₁ :=
+    mul_le_mul_of_nonneg_right hH_lip htv_nn
+  have hH_nn : 0 ≤ H := by
+    have hSa_nn : (0 : ℝ) ≤ P.Sa := Nat.cast_nonneg _
+    have heps_nn : (0 : ℝ) ≤ P.eps := Rat.cast_nonneg.mpr P.eps_pos.le
+    have hK_nn : (0 : ℝ) ≤ P.K := Nat.cast_nonneg _
+    have hepsK_nn : 0 ≤ (P.eps : ℝ) * (P.K : ℝ) := mul_nonneg heps_nn hK_nn
+    linarith
+  have hmul2 : H * tvDist μ ν₁ ≤ H * (1 - u) := mul_le_mul_of_nonneg_left htv_le hH_nn
+  linarith
+
+private lemma psiPolyR_zero_nonneg (T : PermTest) (P : CompilerParams) (j0 : ℕ) :
+    0 ≤ psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
+      (fun _ => 0) (fun _ => 0) := by
+  unfold psiPolyR
+  have hrf0 : ∀ u : ℕ, ∀ i : Fin 3,
+      (if u = 0 then (0 : ℝ)
+      else if h : 3 * (u - 1) + i.1 < 3 * (P.nOps - 1) + 1 then (0 : ℝ) else 0) = 0 := by
+    intro u i; split_ifs <;> rfl
+  simp only [hrf0]
+  have h1 : (0 : ℝ) ≤ 1 -
+      (if T.accept (colorMatchVec P.mWords j0) then (1 : ℝ) else 0) := by
+    split_ifs <;> norm_num
+  have h2 : (∑ r : Fin P.mWords, if colorMatchBit j0 r.1 then ((0 : ℝ) - 0) ^ 2 else 0) =
+      0 := Finset.sum_eq_zero (fun _ _ => by split_ifs <;> norm_num)
+  have h3 : (∑ idx : Fin (opRelList T).length,
+      ((2 ^ idx.1 : ℕ) : ℝ) * ((0 : ℝ) * 0 - 0 * 0)) = 0 :=
+    Finset.sum_eq_zero (fun _ _ => by ring)
+  have h4 : (∑ u : Fin P.nOps,
+      ((2 ^ ((opRelList T).length + u.1) : ℕ) : ℝ) * ((0 : ℝ) * 0 - 0 * 0)) = 0 :=
+    Finset.sum_eq_zero (fun _ _ => by ring)
+  have h5 : (∑ rd : Fin P.mWords × Fin 3,
+      ((2 ^ ((opRelList T).length + P.nOps + 3 * rd.1.1 + rd.2.1) : ℕ) : ℝ) *
+        ((if (colorPairAt j0 rd.1.1).2 = rd.2 then (1 : ℝ) else 0) * 0 * (0 - 0) -
+        (if (colorPairAt j0 rd.1.1).1 = rd.2 then (1 : ℝ) else 0) * 0 * (0 - 0))) = 0 :=
+    Finset.sum_eq_zero (fun _ _ => by ring)
+  linarith
+
+private lemma pair_hcontact_3_1 (T : PermTest) (P : CompilerParams)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length) (hq_pos : 0 < P.q) (j0 : ℕ)
+    (m1Fin m2Fin : Fin P.M0) (hm_ne : m1Fin ≠ m2Fin)
+    (hpair_raw : ∀ r : Fin 4, mainRaw P m1Fin.1 r = mainRaw P m2Fin.1 r)
+    (ν₁ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) (hν₁ : IsProbDist ν₁)
+    (hν₁_sum_m : ∀ m : Fin P.M0, (∑ c : Fin P.lSig → Fin P.q, ν₁ (m, c)) =
+      if m = m1Fin then 1 / 2 else if m = m2Fin then 1 / 2 else 0) :
+    (pairHeightQ P m1Fin.1 m2Fin.1 : ℝ) ≤ domRhsFn T P hq_pos j0 ν₁ := by
+  classical
+  have heps_lt_one : (P.eps : ℝ) * (P.K : ℝ) < 1 := by exact_mod_cast P.eps_mul_K_lt_one
+  have heps_nn : (0 : ℝ) ≤ P.eps := Rat.cast_nonneg.mpr P.eps_pos.le
+  have hq32R : (32 : ℝ) ≤ P.q := by exact_mod_cast P.q_ge_32
+  have hq_ge_32 : 32 ≤ P.q := P.q_ge_32
+  dsimp [domRhsFn]
+  set pm₁ := margLeft ν₁
+  set qraw₁ : Fin 4 → Fin P.q → ℝ := fun s x =>
+    ∑ m : Fin P.M0, if mainRaw P m.1 s = x then pm₁ m else 0
+  set qC₁ : Fin P.lSig → Fin P.q → ℝ := fun ℓ x =>
+    ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0
+  set pr₁ : Fin P.lSig → ℝ := fun ℓ =>
+    ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0
+  set zr₁ : Fin 3 → ℝ := fun i => F_R (qraw₁ ⟨i.1, by omega⟩)
+  set zc₁ : Fin (3 * (P.nOps - 1) + 1) → ℝ := fun ℓ =>
+    F_R (qC₁ ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)
+  have hpm₁ : IsProbDist pm₁ := margLeft_isProbDist hν₁
+  have hpm₁_val : ∀ m : Fin P.M0, pm₁ m =
+      if m = m1Fin then 1 / 2 else if m = m2Fin then 1 / 2 else 0 :=
+    fun m => hν₁_sum_m m
+  have hqraw₁_dirac : ∀ s : Fin 4, qraw₁ s =
+      fun x : Fin P.q => if x = mainRaw P m1Fin.1 s then 1 else 0 := by
+    intro s; ext x; dsimp [qraw₁]; simp_rw [hpm₁_val]
+    have h1 : ∀ m : Fin P.M0,
+        (if mainRaw P m.1 s = x then
+          (if m = m1Fin then (1 / 2 : ℝ) else if m = m2Fin then 1 / 2 else 0) else 0) =
+        (if m = m1Fin then (if mainRaw P m1Fin.1 s = x then 1 / 2 else 0) else 0) +
+        (if m = m2Fin then (if mainRaw P m2Fin.1 s = x then 1 / 2 else 0) else 0) := by
+      intro m
+      by_cases hm1 : m = m1Fin
+      · subst hm1; simp [hm_ne]
+      · by_cases hm2 : m = m2Fin
+        · subst hm2; simp [hm1]
+        · simp [hm1, hm2]
+    simp_rw [h1]
+    simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+    rw [← hpair_raw s]
+    by_cases hx : x = mainRaw P m1Fin.1 s
+    · subst hx; simp; norm_num
+    · have hne : mainRaw P m1Fin.1 s ≠ x := Ne.symm hx
+      simp [hx, hne]
+  have hVraw₁_zero : ∀ s : Fin 4, V_R hq_pos (qraw₁ s) = 0 := fun s => by
+    rw [hqraw₁_dirac s]
+    exact V_R_dirac hq_pos (le_trans (by norm_num) hq_ge_32) _
+  have hzr₁_zero : ∀ i : Fin 3, zr₁ i = 0 := fun i => by
+    dsimp [zr₁]; rw [hqraw₁_dirac]
+    exact F_R_dirac (le_trans (by norm_num) hq_ge_32) _
+  have hqc₁_prob : ∀ ℓ : Fin P.lSig, IsProbDist (qC₁ ℓ) := fun ℓ =>
+    ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl]),
+      by dsimp [qC₁]; rw [Finset.sum_comm]; simp [hν₁.2]⟩
+  have hE₁_ge : ∀ ℓ : Fin P.lSig,
+      (if mainSig P m1Fin.1 ℓ = mainSig P m2Fin.1 ℓ then (0 : ℝ) else 1 / 2) ≤
+        pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ)) := by
+    intro ℓ
+    rw [hVraw₁_zero, sub_zero]
+    by_cases hsig : mainSig P m1Fin.1 ℓ = mainSig P m2Fin.1 ℓ
+    · simp only [hsig, ↓reduceIte]
+      have hqA_dirac : (fun x : Fin P.q =>
+          ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then pm₁ m else 0) =
+          fun x => if x = mainSig P m1Fin.1 ℓ then 1 else 0 := by
+        ext x; simp_rw [hpm₁_val]
+        have h1 : ∀ m : Fin P.M0,
+            (if mainSig P m.1 ℓ = x then
+              (if m = m1Fin then (1 / 2 : ℝ) else if m = m2Fin then 1 / 2 else 0) else 0) =
+            (if m = m1Fin then (if mainSig P m1Fin.1 ℓ = x then 1 / 2 else 0) else 0) +
+            (if m = m2Fin then (if mainSig P m2Fin.1 ℓ = x then 1 / 2 else 0) else 0) := by
+          intro m
+          by_cases hm1 : m = m1Fin
+          · subst hm1; simp [hm_ne]
+          · by_cases hm2 : m = m2Fin
+            · subst hm2; simp [hm1]
+            · simp [hm1, hm2]
+        simp_rw [h1]
+        simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        rw [← hsig]
+        by_cases hx : x = mainSig P m1Fin.1 ℓ
+        · subst hx; simp; norm_num
+        · have hne : mainSig P m1Fin.1 ℓ ≠ x := Ne.symm hx
+          simp [hx, hne]
+      have hEn := e_term_nonneg_3_1 P hq_pos ν₁ hν₁ ℓ
+      have hVA0 : V_R hq_pos (fun x : Fin P.q =>
+          ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then pm₁ m else 0) = 0 := by
+        rw [hqA_dirac]; exact V_R_dirac hq_pos (le_trans (by norm_num) hq_ge_32) _
+      dsimp at hEn
+      rw [hVA0, sub_zero] at hEn
+      exact hEn
+    · simp only [hsig, ↓reduceIte]
+      set s1 := mainSig P m1Fin.1 ℓ
+      set s2 := mainSig P m2Fin.1 ℓ
+      set q1 : Fin P.q → ℝ := fun x =>
+        ∑ c : Fin P.lSig → Fin P.q, if c ℓ = x then ν₁ (m1Fin, c) else 0
+      set q2 : Fin P.q → ℝ := fun x =>
+        ∑ c : Fin P.lSig → Fin P.q, if c ℓ = x then ν₁ (m2Fin, c) else 0
+      have hq1_nn : ∀ x, 0 ≤ q1 x := fun x =>
+        Finset.sum_nonneg (fun c _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl])
+      have hq2_nn : ∀ x, 0 ≤ q2 x := fun x =>
+        Finset.sum_nonneg (fun c _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl])
+      have hq1_sum : ∑ x : Fin P.q, q1 x = 1 / 2 := by
+        dsimp [q1]; rw [Finset.sum_comm]; simp [hν₁_sum_m m1Fin]
+      have hq2_sum : ∑ x : Fin P.q, q2 x = 1 / 2 := by
+        dsimp [q2]; rw [Finset.sum_comm]; simp [hν₁_sum_m m2Fin]
+      have hqC_eq : ∀ x, qC₁ ℓ x = q1 x + q2 x := by
+        intro x; dsimp [qC₁, q1, q2]; rw [Fintype.sum_prod_type]
+        have hsplit_m : ∀ m : Fin P.M0,
+            (∑ c, if c ℓ = x then ν₁ (m, c) else 0) =
+            (if m = m1Fin then ∑ c, if c ℓ = x then ν₁ (m1Fin, c) else 0 else 0) +
+            (if m = m2Fin then ∑ c, if c ℓ = x then ν₁ (m2Fin, c) else 0 else 0) := by
+          intro m
+          by_cases hm1 : m = m1Fin
+          · subst hm1; simp [hm_ne]
+          · by_cases hm2 : m = m2Fin
+            · subst hm2; simp [hm1]
+            · have hsum0 := hν₁_sum_m m
+              rw [ite_cond_eq_false _ _ (eq_false hm1),
+                ite_cond_eq_false _ _ (eq_false hm2)] at hsum0
+              have hsub0 : ∑ c, (if c ℓ = x then ν₁ (m, c) else 0) = 0 :=
+                le_antisymm
+                  (le_trans (Finset.sum_le_sum (fun c _ => by
+                    split_ifs <;> [exact le_rfl; exact hν₁.1 (m, c)])) hsum0.le)
+                  (Finset.sum_nonneg (fun c _ => by
+                    split_ifs <;> [exact hν₁.1 (m, c); exact le_rfl]))
+              simp only [hm1, hm2, ↓reduceIte, hsub0, add_zero]
+        rw [Finset.sum_congr rfl (fun m _ => hsplit_m m)]
+        simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+      have hpr_eq : pr₁ ℓ = 1 - q1 s1 - q2 s2 := by
+        dsimp [pr₁]; rw [Fintype.sum_prod_type]
+        have hsplit_m : ∀ m : Fin P.M0,
+            (∑ c, if mainSig P m.1 ℓ ≠ c ℓ then ν₁ (m, c) else 0) =
+            (if m = m1Fin then ∑ c, if s1 ≠ c ℓ then ν₁ (m1Fin, c) else 0 else 0) +
+            (if m = m2Fin then ∑ c, if s2 ≠ c ℓ then ν₁ (m2Fin, c) else 0 else 0) := by
+          intro m
+          by_cases hm1 : m = m1Fin
+          · subst hm1; simp [hm_ne, s1]
+          · by_cases hm2 : m = m2Fin
+            · subst hm2; simp [hm1, s2]
+            · have hsum0 := hν₁_sum_m m
+              rw [ite_cond_eq_false _ _ (eq_false hm1),
+                ite_cond_eq_false _ _ (eq_false hm2)] at hsum0
+              have hsub0 : ∑ c, (if mainSig P m.1 ℓ ≠ c ℓ then ν₁ (m, c) else 0) = 0 :=
+                le_antisymm
+                  (le_trans (Finset.sum_le_sum (fun c _ => by
+                    split_ifs <;> [exact le_rfl; exact hν₁.1 (m, c)])) hsum0.le)
+                  (Finset.sum_nonneg (fun c _ => by
+                    split_ifs <;> [exact hν₁.1 (m, c); exact le_rfl]))
+              simp only [hm1, hm2, ↓reduceIte, hsub0, add_zero]
+        rw [Finset.sum_congr rfl (fun m _ => hsplit_m m)]
+        simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        have h1 : (∑ c, if s1 ≠ c ℓ then ν₁ (m1Fin, c) else 0) = 1 / 2 - q1 s1 := by
+          have hs : ∑ c, ((if s1 ≠ c ℓ then ν₁ (m1Fin, c) else 0) +
+              (if c ℓ = s1 then ν₁ (m1Fin, c) else 0)) = 1 / 2 := by
+            have hsum_c : ∑ c, ν₁ (m1Fin, c) = 1 / 2 := by simpa using hν₁_sum_m m1Fin
+            rw [← hsum_c]
+            refine Finset.sum_congr rfl (fun c _ => ?_)
+            by_cases hc : c ℓ = s1 <;> simp [hc, Ne.symm]
+          rw [Finset.sum_add_distrib] at hs; dsimp [q1]; linarith
+        have h2 : (∑ c, if s2 ≠ c ℓ then ν₁ (m2Fin, c) else 0) = 1 / 2 - q2 s2 := by
+          have hs : ∑ c, ((if s2 ≠ c ℓ then ν₁ (m2Fin, c) else 0) +
+              (if c ℓ = s2 then ν₁ (m2Fin, c) else 0)) = 1 / 2 := by
+            have hsum_c : ∑ c, ν₁ (m2Fin, c) = 1 / 2 := by simpa using hν₁_sum_m m2Fin
+            rw [← hsum_c]
+            refine Finset.sum_congr rfl (fun c _ => ?_)
+            by_cases hc : c ℓ = s2 <;> simp [hc, Ne.symm]
+          rw [Finset.sum_add_distrib] at hs; dsimp [q2]; linarith
+        rw [h1, h2]; ring
+      unfold V_R; dsimp only
+      refine le_min ?_ ?_
+      · have hne : (Finset.univ : Finset (Fin P.q)).Nonempty := fin_univ_nonempty hq_pos
+        obtain ⟨x0, _, hx0⟩ := Finset.exists_mem_eq_sup' hne (qC₁ ℓ)
+        rw [hx0, hqC_eq x0, hpr_eq]
+        have hq1_le : ∀ S : Finset (Fin P.q), ∑ x ∈ S, q1 x ≤ 1 / 2 := fun S =>
+          le_trans (Finset.sum_le_univ_sum_of_nonneg hq1_nn) hq1_sum.le
+        have hq2_le : ∀ S : Finset (Fin P.q), ∑ x ∈ S, q2 x ≤ 1 / 2 := fun S =>
+          le_trans (Finset.sum_le_univ_sum_of_nonneg hq2_nn) hq2_sum.le
+        have hbound : q1 s1 + q2 s2 + q1 x0 + q2 x0 ≤ 3 / 2 := by
+          by_cases hx1 : x0 = s1
+          · subst hx1
+            have hq1s := Finset.single_le_sum (fun y _ => hq1_nn y) (Finset.mem_univ x0)
+            have h2s : q2 x0 + q2 s2 ≤ 1 / 2 := by
+              have hs := hq2_le ({x0, s2} : Finset (Fin P.q))
+              rw [Finset.sum_pair hsig] at hs; exact hs
+            linarith [hq1_sum]
+          · by_cases hx2 : x0 = s2
+            · subst hx2
+              have hq2s := Finset.single_le_sum (fun y _ => hq2_nn y) (Finset.mem_univ x0)
+              have h1s : q1 s1 + q1 x0 ≤ 1 / 2 := by
+                have hs := hq1_le ({s1, x0} : Finset (Fin P.q))
+                rw [Finset.sum_pair (Ne.symm hx1)] at hs; exact hs
+              linarith [hq2_sum]
+            · have h1s : q1 s1 + q1 x0 ≤ 1 / 2 := by
+                have hs := hq1_le ({s1, x0} : Finset (Fin P.q))
+                rw [Finset.sum_pair (Ne.symm hx1)] at hs; exact hs
+              have h2s : q2 s2 + q2 x0 ≤ 1 / 2 := by
+                have hs := hq2_le ({s2, x0} : Finset (Fin P.q))
+                rw [Finset.sum_pair (Ne.symm hx2)] at hs; exact hs
+              linarith
+        linarith
+      · have hd_pair := sum_sub_le_dU_R (hqc₁_prob ℓ).2 ({s1, s2} : Finset (Fin P.q))
+        rw [Finset.sum_pair hsig, hqC_eq s1, hqC_eq s2] at hd_pair
+        have hq1_s2_nn : 0 ≤ q1 s2 := hq1_nn s2
+        have hq2_s1_nn : 0 ≤ q2 s1 := hq2_nn s1
+        have h3q : 3 / (P.q : ℝ) ≤ 1 / 2 := by
+          have h6 : (6 : ℝ) ≤ P.q := by linarith
+          have hq_p : (0 : ℝ) < P.q := Nat.cast_pos.mpr hq_pos
+          rw [div_le_div_iff₀ hq_p (by norm_num : (0 : ℝ) < 2)]
+          linarith
+        rw [hpr_eq]; linarith
+  have hH_sum : (pairHeightQ P m1Fin.1 m2Fin.1 : ℝ) =
+      (P.B : ℝ) + ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+        (if mainSig P m1Fin.1 ℓ = mainSig P m2Fin.1 ℓ then (0 : ℝ) else 1 / 2) := by
+    unfold pairHeightQ; push_cast
+    rw [Finset.mul_sum]
+    congr 1
+    refine Finset.sum_congr rfl (fun ℓ _ => ?_)
+    by_cases hs : mainSig P m1Fin.1 ℓ = mainSig P m2Fin.1 ℓ
+    · simp [hs]
+    · simp [hs]; ring
+  by_cases hzc_zero : ∀ ℓ : Fin P.lSig, F_R (qC₁ ℓ) = 0
+  · have hpsi_nn : 0 ≤ psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
+        T.accept j0 zr₁ zc₁ := by
+      have hzr_fn : zr₁ = fun _ => 0 := funext hzr₁_zero
+      have hzc_fn : zc₁ = fun _ => 0 :=
+        funext (fun ℓ => hzc_zero ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)
+      rw [hzr_fn, hzc_fn]
+      exact psiPolyR_zero_nonneg T P j0
+    have hsum_le : ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+        (if mainSig P m1Fin.1 ℓ = mainSig P m2Fin.1 ℓ then (0 : ℝ) else 1 / 2) ≤
+        ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+          (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ))) :=
+      Finset.sum_le_sum (fun ℓ _ => mul_le_mul_of_nonneg_left (hE₁_ge ℓ) (Nat.cast_nonneg _))
+    have heps_nn2 : 0 ≤ (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T)
+        (wordNameIdx T) T.accept j0 zr₁ zc₁ := mul_nonneg heps_nn hpsi_nn
+    linarith
+  · have hex : ∃ ℓ₀ : Fin P.lSig, F_R (qC₁ ℓ₀) ≠ 0 := by
+      by_contra hno
+      exact hzc_zero (fun ℓ => by by_contra hne; exact hno ⟨ℓ, hne⟩)
+    obtain ⟨ℓ₀, hℓ₀⟩ := hex
+    have hF_pos : 0 < F_R (qC₁ ℓ₀) := lt_of_le_of_ne (F_R_bounds _).1 (Ne.symm hℓ₀)
+    have hdU_lt : dU_R (qC₁ ℓ₀) < 1 / 2 := by
+      unfold F_R at hF_pos
+      have hmax_pos : 0 < max 0 (2 - 4 * dU_R (qC₁ ℓ₀)) :=
+        lt_of_lt_of_le hF_pos (min_le_right _ _)
+      have h24 : 0 < 2 - 4 * dU_R (qC₁ ℓ₀) := by
+        by_contra hle
+        rw [max_eq_left (not_lt.mp hle)] at hmax_pos
+        exact lt_irrefl _ hmax_pos
+      linarith
+    have hV_eq := V_R_eq_dU_sub_of_dU_le_half hq_pos (hqc₁_prob ℓ₀) hdU_lt.le
+    have h1q : 1 / (P.q : ℝ) ≤ 1 / 32 :=
+      div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
+    have hextra : (if mainSig P m1Fin.1 ℓ₀ = mainSig P m2Fin.1 ℓ₀ then (0 : ℝ) else 1 / 2) +
+        13 / 32 ≤ pr₁ ℓ₀ + V_R hq_pos (qC₁ ℓ₀) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ₀)) := by
+      rw [hVraw₁_zero, sub_zero, hV_eq]
+      by_cases hsig0 : mainSig P m1Fin.1 ℓ₀ = mainSig P m2Fin.1 ℓ₀
+      · simp only [hsig0, ↓reduceIte, zero_add]
+        set s := mainSig P m1Fin.1 ℓ₀
+        have hpr_ge := prob_disagree_ge_diff_point hν₁ ℓ₀ s
+        have hqA_s : (∑ m : Fin P.M0, if mainSig P m.1 ℓ₀ = s then margLeft ν₁ m else 0) = 1 := by
+          change (∑ m : Fin P.M0, if mainSig P m.1 ℓ₀ = s then pm₁ m else 0) = 1
+          simp_rw [hpm₁_val]
+          have h1 : ∀ m : Fin P.M0,
+              (if mainSig P m.1 ℓ₀ = s then
+                (if m = m1Fin then (1 / 2 : ℝ) else if m = m2Fin then 1 / 2 else 0) else 0) =
+              (if m = m1Fin then (1 / 2 : ℝ) else 0) +
+              (if m = m2Fin then (1 / 2 : ℝ) else 0) := by
+            intro m
+            by_cases hm1 : m = m1Fin
+            · subst hm1; simp [hm_ne, s]
+            · by_cases hm2 : m = m2Fin
+              · subst hm2; simp [hm1, ← hsig0, s]
+              · simp [hm1, hm2]
+          simp_rw [h1]
+          simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          norm_num
+        have hpt := sum_sub_le_dU_R (hqc₁_prob ℓ₀).2 ({s} : Finset (Fin P.q))
+        simp only [Finset.sum_singleton] at hpt
+        have hqC_eq' : (∑ mc, if mc.2 ℓ₀ = s then ν₁ mc else 0) = qC₁ ℓ₀ s := rfl
+        have hpr_eq'' : (∑ mc, if mainSig P mc.1.1 ℓ₀ ≠ mc.2 ℓ₀ then ν₁ mc else 0) =
+            pr₁ ℓ₀ := rfl
+        linarith
+      · simp only [hsig0, ↓reduceIte]
+        set s1 := mainSig P m1Fin.1 ℓ₀
+        set s2 := mainSig P m2Fin.1 ℓ₀
+        set q1 : Fin P.q → ℝ := fun x =>
+          ∑ c : Fin P.lSig → Fin P.q, if c ℓ₀ = x then ν₁ (m1Fin, c) else 0
+        set q2 : Fin P.q → ℝ := fun x =>
+          ∑ c : Fin P.lSig → Fin P.q, if c ℓ₀ = x then ν₁ (m2Fin, c) else 0
+        have hqC_eq : ∀ x, qC₁ ℓ₀ x = q1 x + q2 x := fun x => by
+          dsimp [qC₁, q1, q2]; rw [Fintype.sum_prod_type]
+          have hsplit_m : ∀ m : Fin P.M0,
+              (∑ c, if c ℓ₀ = x then ν₁ (m, c) else 0) =
+              (if m = m1Fin then ∑ c, if c ℓ₀ = x then ν₁ (m1Fin, c) else 0 else 0) +
+              (if m = m2Fin then ∑ c, if c ℓ₀ = x then ν₁ (m2Fin, c) else 0 else 0) := by
+            intro m
+            by_cases hm1 : m = m1Fin
+            · subst hm1; simp [hm_ne]
+            · by_cases hm2 : m = m2Fin
+              · subst hm2; simp [hm1]
+              · have hsum0 := hν₁_sum_m m
+                rw [ite_cond_eq_false _ _ (eq_false hm1),
+                  ite_cond_eq_false _ _ (eq_false hm2)] at hsum0
+                have hsub0 : ∑ c, (if c ℓ₀ = x then ν₁ (m, c) else 0) = 0 :=
+                  le_antisymm
+                    (le_trans (Finset.sum_le_sum (fun c _ => by
+                      split_ifs <;> [exact le_rfl; exact hν₁.1 (m, c)])) hsum0.le)
+                    (Finset.sum_nonneg (fun c _ => by
+                      split_ifs <;> [exact hν₁.1 (m, c); exact le_rfl]))
+                simp only [hm1, hm2, ↓reduceIte, hsub0, add_zero]
+          rw [Finset.sum_congr rfl (fun m _ => hsplit_m m)]
+          simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        have hpr_eq : pr₁ ℓ₀ = 1 - q1 s1 - q2 s2 := by
+          dsimp [pr₁]; rw [Fintype.sum_prod_type]
+          have hsplit_m : ∀ m : Fin P.M0,
+              (∑ c, if mainSig P m.1 ℓ₀ ≠ c ℓ₀ then ν₁ (m, c) else 0) =
+              (if m = m1Fin then ∑ c, if s1 ≠ c ℓ₀ then ν₁ (m1Fin, c) else 0 else 0) +
+              (if m = m2Fin then ∑ c, if s2 ≠ c ℓ₀ then ν₁ (m2Fin, c) else 0 else 0) := by
+            intro m
+            by_cases hm1 : m = m1Fin
+            · subst hm1; simp [hm_ne, s1]
+            · by_cases hm2 : m = m2Fin
+              · subst hm2; simp [hm1, s2]
+              · have hsum0 := hν₁_sum_m m
+                rw [ite_cond_eq_false _ _ (eq_false hm1),
+                  ite_cond_eq_false _ _ (eq_false hm2)] at hsum0
+                have hsub0 : ∑ c, (if mainSig P m.1 ℓ₀ ≠ c ℓ₀ then ν₁ (m, c) else 0) = 0 :=
+                  le_antisymm
+                    (le_trans (Finset.sum_le_sum (fun c _ => by
+                      split_ifs <;> [exact le_rfl; exact hν₁.1 (m, c)])) hsum0.le)
+                    (Finset.sum_nonneg (fun c _ => by
+                      split_ifs <;> [exact hν₁.1 (m, c); exact le_rfl]))
+                simp only [hm1, hm2, ↓reduceIte, hsub0, add_zero]
+          rw [Finset.sum_congr rfl (fun m _ => hsplit_m m)]
+          simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          have h1 : (∑ c, if s1 ≠ c ℓ₀ then ν₁ (m1Fin, c) else 0) = 1 / 2 - q1 s1 := by
+            have hs : ∑ c, ((if s1 ≠ c ℓ₀ then ν₁ (m1Fin, c) else 0) +
+                (if c ℓ₀ = s1 then ν₁ (m1Fin, c) else 0)) = 1 / 2 := by
+              have hsum_c : ∑ c, ν₁ (m1Fin, c) = 1 / 2 := by simpa using hν₁_sum_m m1Fin
+              rw [← hsum_c]
+              refine Finset.sum_congr rfl (fun c _ => ?_)
+              by_cases hc : c ℓ₀ = s1 <;> simp [hc, Ne.symm]
+            rw [Finset.sum_add_distrib] at hs; dsimp [q1]; linarith
+          have h2 : (∑ c, if s2 ≠ c ℓ₀ then ν₁ (m2Fin, c) else 0) = 1 / 2 - q2 s2 := by
+            have hs : ∑ c, ((if s2 ≠ c ℓ₀ then ν₁ (m2Fin, c) else 0) +
+                (if c ℓ₀ = s2 then ν₁ (m2Fin, c) else 0)) = 1 / 2 := by
+              have hsum_c : ∑ c, ν₁ (m2Fin, c) = 1 / 2 := by simpa using hν₁_sum_m m2Fin
+              rw [← hsum_c]
+              refine Finset.sum_congr rfl (fun c _ => ?_)
+              by_cases hc : c ℓ₀ = s2 <;> simp [hc, Ne.symm]
+            rw [Finset.sum_add_distrib] at hs; dsimp [q2]; linarith
+          rw [h1, h2]; ring
+        have hd_pair := sum_sub_le_dU_R (hqc₁_prob ℓ₀).2 ({s1, s2} : Finset (Fin P.q))
+        rw [Finset.sum_pair hsig0, hqC_eq s1, hqC_eq s2] at hd_pair
+        have hq1_s2_nn : 0 ≤ q1 s2 :=
+          Finset.sum_nonneg (fun c _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl])
+        have hq2_s1_nn : 0 ≤ q2 s1 :=
+          Finset.sum_nonneg (fun c _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl])
+        have h2_eq : (2 : ℝ) / (P.q : ℝ) = 2 * (1 / (P.q : ℝ)) := by ring
+        linarith
+    have hsum_diff :
+        ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+          (if mainSig P m1Fin.1 ℓ = mainSig P m2Fin.1 ℓ then (0 : ℝ) else 1 / 2) +
+        (P.aSig ℓ₀.1 : ℝ) * (13 / 32) ≤
+        ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+          (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ))) := by
+      have hle_single : ∀ ℓ : Fin P.lSig,
+          (P.aSig ℓ.1 : ℝ) *
+            (if mainSig P m1Fin.1 ℓ = mainSig P m2Fin.1 ℓ then (0 : ℝ) else 1 / 2) +
+            (if ℓ = ℓ₀ then (P.aSig ℓ₀.1 : ℝ) * (13 / 32) else 0) ≤
+          (P.aSig ℓ.1 : ℝ) *
+            (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ))) := by
+        intro ℓ
+        by_cases hℓ : ℓ = ℓ₀
+        · subst hℓ; simp only [↓reduceIte, ← mul_add]
+          exact mul_le_mul_of_nonneg_left hextra (Nat.cast_nonneg _)
+        · simp only [hℓ, ↓reduceIte, add_zero]
+          exact mul_le_mul_of_nonneg_left (hE₁_ge ℓ) (Nat.cast_nonneg _)
+      calc
+        _ = ∑ ℓ : Fin P.lSig,
+            ((P.aSig ℓ.1 : ℝ) *
+              (if mainSig P m1Fin.1 ℓ = mainSig P m2Fin.1 ℓ then (0 : ℝ) else 1 / 2) +
+              (if ℓ = ℓ₀ then (P.aSig ℓ₀.1 : ℝ) * (13 / 32) else 0)) := by
+            rw [Finset.sum_add_distrib]
+            simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+        _ ≤ _ := Finset.sum_le_sum (fun ℓ _ => hle_single ℓ)
+    have ha_ge : (2 : ℝ) ≤ (P.aSig ℓ₀.1 : ℝ) * (13 / 32) := by
+      have ha0 : (64 * 32 : ℝ) ≤ P.aSig ℓ₀.1 := by
+        unfold CompilerParams.aSig CompilerParams.wSig
+        have hw : 1 ≤ 2 ^ ℓ₀.1 := Nat.one_le_pow _ _ (by norm_num)
+        exact_mod_cast Nat.mul_le_mul (Nat.mul_le_mul_left 64 P.q_ge_32) hw
+      linarith
+    have hpsi_bd := abs_psiPolyR_le_K T P hm hn hr j0
+      (fun i => F_R_bounds _) (fun ℓ => F_R_bounds _)
+    have heps_bd : |(P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
+        T.accept j0 zr₁ zc₁| < 1 := by
+      rw [abs_mul, abs_of_nonneg heps_nn]
+      exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hpsi_bd heps_nn) heps_lt_one
+    linarith [abs_lt.mp heps_bd]
+
+private lemma pair_domination_3_1 (T : PermTest) (P : CompilerParams)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length) (hq_pos : 0 < P.q) (hM0_pos : 0 < P.M0)
+    (j0 : ℕ) (μ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) (hμ : IsProbDist μ)
+    (qIdx : Fin (P.M0 * P.M0 + P.M0 ^ P.q)) (hq_lt : qIdx.1 < P.M0 * P.M0) :
+    mainBayesLoss T P qIdx (margLeft μ) ≤ domRhsFn T P hq_pos j0 μ := by
+  classical
+  let p_main := margLeft μ
+  have hp_main : IsProbDist p_main := margLeft_isProbDist hμ
+  let m1 := qIdx.1 / P.M0
+  let m2 := qIdx.1 % P.M0
+  by_cases hpair : m1 ≠ m2 ∧ (∀ r : Fin 4, mainRaw P m1 r = mainRaw P m2 r)
+  · let m1Fin : Fin P.M0 := ⟨m1, Nat.div_lt_of_lt_mul hq_lt⟩
+    let m2Fin : Fin P.M0 := ⟨m2, Nat.mod_lt _ hM0_pos⟩
+    have hm_ne : m1Fin ≠ m2Fin := fun h => hpair.1 (congrArg Fin.val h)
+    have hpair_raw : ∀ r : Fin 4, mainRaw P m1Fin.1 r = mainRaw P m2Fin.1 r := hpair.2
+    let H : ℝ := (pairHeightQ P m1 m2 : ℝ)
+    let a0 : Fin P.q := ⟨0, hq_pos⟩
+    let a1 : Fin P.q := ⟨1, lt_of_lt_of_le (by norm_num) P.q_ge_32⟩
+    have hmbl0 : mainBayesLoss T P qIdx p_main ≤ 2 * H * p_main m1Fin := by
+      refine le_trans (Finset.inf'_le _ (Finset.mem_univ a0)) ?_
+      have hcostQ : ∀ m : Fin P.M0, mainQuestionCostQ T P m.1 qIdx.1 a0.1 =
+          if m = m1Fin then 2 * pairHeightQ P m1 m2 else 0 := by
+        intro m; unfold mainQuestionCostQ
+        rw [ite_cond_eq_true _ _ (eq_true hq_lt)]
+        have hpair' : qIdx.1 / P.M0 ≠ qIdx.1 % P.M0 ∧
+            ∀ r : Fin 4, mainRaw P (qIdx.1 / P.M0) r = mainRaw P (qIdx.1 % P.M0) r := hpair
+        rw [ite_cond_eq_true _ _ (eq_true hpair')]
+        by_cases hm1 : m = m1Fin
+        · subst hm1
+          have hc : (a0.1 = 0 ∧ m1Fin.1 = qIdx.1 / P.M0) ∨
+              (0 < a0.1 ∧ m1Fin.1 = qIdx.1 % P.M0) := Or.inl ⟨rfl, rfl⟩
+          rw [ite_cond_eq_true _ _ (eq_true hc), ite_cond_eq_true _ _ (eq_true rfl)]
+          rfl
+        · have hne : m.1 ≠ qIdx.1 / P.M0 := fun h => hm1 (Fin.ext h)
+          have hfalse : ¬ ((a0.1 = 0 ∧ m.1 = qIdx.1 / P.M0) ∨
+              (0 < a0.1 ∧ m.1 = qIdx.1 % P.M0)) := by
+            intro h; rcases h with ⟨_, hm'⟩ | ⟨ha, _⟩
+            · exact hne hm'
+            · exact Nat.lt_irrefl 0 ha
+          rw [ite_cond_eq_false _ _ (eq_false hfalse), ite_cond_eq_false _ _ (eq_false hm1)]
+      have hcost : ∀ m : Fin P.M0,
+          p_main m * (mainQuestionCostQ T P m.1 qIdx.1 a0.1 : ℝ) =
+            if m = m1Fin then 2 * H * p_main m1Fin else 0 := by
+        intro m; rw [hcostQ m]
+        by_cases hm1 : m = m1Fin
+        · subst hm1; simp only [↓reduceIte, Rat.cast_mul, Rat.cast_ofNat]; dsimp [H]; ring
+        · simp only [hm1, ↓reduceIte, Rat.cast_zero, mul_zero]
+      simp_rw [hcost]
+      simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+      exact le_rfl
+    have hmbl1 : mainBayesLoss T P qIdx p_main ≤ 2 * H * p_main m2Fin := by
+      refine le_trans (Finset.inf'_le _ (Finset.mem_univ a1)) ?_
+      have hcostQ : ∀ m : Fin P.M0, mainQuestionCostQ T P m.1 qIdx.1 a1.1 =
+          if m = m2Fin then 2 * pairHeightQ P m1 m2 else 0 := by
+        intro m; unfold mainQuestionCostQ
+        rw [ite_cond_eq_true _ _ (eq_true hq_lt)]
+        have hpair' : qIdx.1 / P.M0 ≠ qIdx.1 % P.M0 ∧
+            ∀ r : Fin 4, mainRaw P (qIdx.1 / P.M0) r = mainRaw P (qIdx.1 % P.M0) r := hpair
+        rw [ite_cond_eq_true _ _ (eq_true hpair')]
+        by_cases hm2 : m = m2Fin
+        · subst hm2
+          have ha1 : 0 < a1.1 := by dsimp [a1]; omega
+          have hc : (a1.1 = 0 ∧ m2Fin.1 = qIdx.1 / P.M0) ∨
+              (0 < a1.1 ∧ m2Fin.1 = qIdx.1 % P.M0) := Or.inr ⟨ha1, rfl⟩
+          rw [ite_cond_eq_true _ _ (eq_true hc), ite_cond_eq_true _ _ (eq_true rfl)]
+          rfl
+        · have hne : m.1 ≠ qIdx.1 % P.M0 := fun h => hm2 (Fin.ext h)
+          have ha10 : a1.1 ≠ 0 := by dsimp [a1]; omega
+          have hfalse : ¬ ((a1.1 = 0 ∧ m.1 = qIdx.1 / P.M0) ∨
+              (0 < a1.1 ∧ m.1 = qIdx.1 % P.M0)) := by
+            intro h; rcases h with ⟨ha, _⟩ | ⟨_, hm'⟩
+            · exact ha10 ha
+            · exact hne hm'
+          rw [ite_cond_eq_false _ _ (eq_false hfalse), ite_cond_eq_false _ _ (eq_false hm2)]
+      have hcost : ∀ m : Fin P.M0,
+          p_main m * (mainQuestionCostQ T P m.1 qIdx.1 a1.1 : ℝ) =
+            if m = m2Fin then 2 * H * p_main m2Fin else 0 := by
+        intro m; rw [hcostQ m]
+        by_cases hm2 : m = m2Fin
+        · subst hm2; simp only [↓reduceIte, Rat.cast_mul, Rat.cast_ofNat]; dsimp [H]; ring
+        · simp only [hm2, ↓reduceIte, Rat.cast_zero, mul_zero]
+      simp_rw [hcost]
+      simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+      exact le_rfl
+    let p1 : ℝ := p_main m1Fin
+    let p2 : ℝ := p_main m2Fin
+    let u : ℝ := 2 * min p1 p2
+    have hmbl_u : mainBayesLoss T P qIdx p_main ≤ u * H := by
+      dsimp [u]
+      by_cases hle : p1 ≤ p2
+      · rw [min_eq_left hle]; linarith
+      · have hle2 : p2 ≤ p1 := le_of_not_ge hle
+        rw [min_eq_right hle2]; linarith
+    by_cases hu0 : u = 0
+    · have hmbl_le0 : mainBayesLoss T P qIdx p_main ≤ 0 := by simpa [hu0] using hmbl_u
+      exact le_trans hmbl_le0 (domRhsFn_pos_3_1 T P hm hn hr hq_pos j0 μ hμ)
+    · have hp1_nn : 0 ≤ p1 := hp_main.1 m1Fin
+      have hp2_nn : 0 ≤ p2 := hp_main.1 m2Fin
+      have hu_pos : 0 < u := by
+        dsimp [u] at hu0 ⊢
+        have hmin_nn : 0 ≤ min p1 p2 := le_min hp1_nn hp2_nn
+        have hmin_ne : min p1 p2 ≠ 0 := fun h => hu0 (by rw [h, mul_zero])
+        exact mul_pos (by norm_num) (lt_of_le_of_ne hmin_nn hmin_ne.symm)
+      have hp1_pos : 0 < p1 := by dsimp [u] at hu_pos; linarith [min_le_left p1 p2]
+      have hp2_pos : 0 < p2 := by dsimp [u] at hu_pos; linarith [min_le_right p1 p2]
+      let ν₁ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ := fun mc =>
+        if mc.1 = m1Fin then (1 / (2 * p1)) * μ (m1Fin, mc.2)
+        else if mc.1 = m2Fin then (1 / (2 * p2)) * μ (m2Fin, mc.2)
+        else 0
+      have hν₁_sum_m : ∀ m : Fin P.M0, (∑ c : Fin P.lSig → Fin P.q, ν₁ (m, c)) =
+          if m = m1Fin then 1 / 2 else if m = m2Fin then 1 / 2 else 0 := by
+        intro m
+        by_cases hm1 : m = m1Fin
+        · subst hm1
+          simp only [ν₁, ↓reduceIte, ← Finset.mul_sum]
+          have hp1_eq : (∑ c, μ (m1Fin, c)) = p1 := rfl
+          rw [hp1_eq]; field_simp [hp1_pos.ne']
+        · by_cases hm2 : m = m2Fin
+          · subst hm2
+            simp only [ν₁, hm1, ↓reduceIte, ← Finset.mul_sum]
+            have hp2_eq : (∑ c, μ (m2Fin, c)) = p2 := rfl
+            rw [hp2_eq]; field_simp [hp2_pos.ne']
+          · simp [ν₁, hm1, hm2]
+      have hν₁ : IsProbDist ν₁ := by
+        refine ⟨fun mc => ?_, ?_⟩
+        · dsimp [ν₁]
+          split_ifs
+          · exact mul_nonneg (by positivity) (hμ.1 _)
+          · exact mul_nonneg (by positivity) (hμ.1 _)
+          · exact le_rfl
+        · rw [Fintype.sum_prod_type]
+          simp_rw [hν₁_sum_m]
+          have hsplit_ite : ∀ m : Fin P.M0,
+              (if m = m1Fin then (1 / 2 : ℝ) else if m = m2Fin then 1 / 2 else 0) =
+                (if m = m1Fin then (1 / 2 : ℝ) else 0) +
+                  (if m = m2Fin then (1 / 2 : ℝ) else 0) := by
+            intro m
+            by_cases hm1 : m = m1Fin
+            · subst hm1; simp [hm_ne]
+            · simp [hm1]
+          simp_rw [hsplit_ite]
+          simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+          norm_num
+      have hsub : ∀ mc, u * ν₁ mc ≤ μ mc := by
+        intro mc; dsimp [ν₁]
+        split_ifs with hm1 hm2
+        · rw [← mul_assoc]
+          have hle1 : u * (1 / (2 * p1)) ≤ 1 := by
+            dsimp [u]
+            have hdiv : min p1 p2 / p1 ≤ 1 := (div_le_one hp1_pos).mpr (min_le_left _ _)
+            calc
+              2 * min p1 p2 * (1 / (2 * p1)) = min p1 p2 / p1 := by field_simp [hp1_pos.ne']
+              _ ≤ 1 := hdiv
+          calc
+            u * (1 / (2 * p1)) * μ (m1Fin, mc.2) ≤ 1 * μ (m1Fin, mc.2) :=
+              mul_le_mul_of_nonneg_right hle1 (hμ.1 _)
+            _ = μ mc := by rw [one_mul, ← hm1]
+        · rw [← mul_assoc]
+          have hle1 : u * (1 / (2 * p2)) ≤ 1 := by
+            dsimp [u]
+            have hdiv : min p1 p2 / p2 ≤ 1 := (div_le_one hp2_pos).mpr (min_le_right _ _)
+            calc
+              2 * min p1 p2 * (1 / (2 * p2)) = min p1 p2 / p2 := by field_simp [hp2_pos.ne']
+              _ ≤ 1 := hdiv
+          calc
+            u * (1 / (2 * p2)) * μ (m2Fin, mc.2) ≤ 1 * μ (m2Fin, mc.2) :=
+              mul_le_mul_of_nonneg_right hle1 (hμ.1 _)
+            _ = μ mc := by rw [one_mul, ← hm2]
+        · rw [mul_zero]; exact hμ.1 mc
+      have hH_lip : 3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ) ≤ H := by
+        have hB_le : (P.B : ℝ) ≤ H := by
+          dsimp [H]; unfold pairHeightQ; push_cast
+          simp only [Rat.cast_ite, Rat.cast_zero, Rat.cast_natCast]
+          have hsum_nn : 0 ≤ ∑ ℓ : Fin P.lSig,
+              (if mainSig P m1 ℓ = mainSig P m2 ℓ then (0 : ℝ) else (P.aSig ℓ.1 : ℝ)) :=
+            Finset.sum_nonneg (fun _ _ => by split_ifs <;> positivity)
+          linarith
+        have hB_eq : (P.B : ℝ) = 100 * ((P.Sa : ℝ) + (P.K : ℝ) + 1) := by
+          unfold CompilerParams.B; push_cast; rfl
+        have hSa_nn : (0 : ℝ) ≤ P.Sa := Nat.cast_nonneg _
+        have hK_nn : (0 : ℝ) ≤ P.K := Nat.cast_nonneg _
+        linarith
+      have hcontact : H ≤ domRhsFn T P hq_pos j0 ν₁ :=
+        pair_hcontact_3_1 T P hm hn hr hq_pos j0 m1Fin m2Fin hm_ne hpair_raw ν₁ hν₁ hν₁_sum_m
+      exact peel_domination_3_1 T P hm hn hr hq_pos j0 qIdx μ ν₁ hμ hν₁ u H hsub hH_lip
+        hcontact hmbl_u
+  · have hzero : ∑ m : Fin P.M0, p_main m *
+        (mainQuestionCostQ T P m.1 qIdx.1 (⟨0, hq_pos⟩ : Fin P.q).1 : ℝ) = 0 := by
+      refine Finset.sum_eq_zero (fun m _ => ?_)
+      have hcostQ : mainQuestionCostQ T P m.1 qIdx.1 (⟨0, hq_pos⟩ : Fin P.q).1 = 0 := by
+        unfold mainQuestionCostQ
+        rw [ite_cond_eq_true _ _ (eq_true hq_lt)]
+        have hpair' : ¬ (qIdx.1 / P.M0 ≠ qIdx.1 % P.M0 ∧
+            ∀ r : Fin 4, mainRaw P (qIdx.1 / P.M0) r = mainRaw P (qIdx.1 % P.M0) r) := hpair
+        exact ite_cond_eq_false _ _ (eq_false hpair')
+      rw [hcostQ, Rat.cast_zero, mul_zero]
+    have hmbl0 : mainBayesLoss T P qIdx p_main ≤ 0 :=
+      le_trans (Finset.inf'_le _ (Finset.mem_univ ⟨0, hq_pos⟩)) (le_of_eq hzero)
+    exact le_trans hmbl0 (domRhsFn_pos_3_1 T P hm hn hr hq_pos j0 μ hμ)
+
+private lemma probe_hzc_ne_ge_two_3_1 (P : CompilerParams) (hq_pos : 0 < P.q)
+    (xs : Fin P.q → Fin P.M0)
+    (ν₁ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) (hν₁ : IsProbDist ν₁)
+    (hnear : (List.finRange P.lSig).all
+      (fun ℓ => isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = true)
+    (hqA₁_eq : ∀ ℓ : Fin P.lSig,
+      (fun x => ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then margLeft ν₁ m else 0) =
+        fun x => (empiricalCounts P.q (fun r => mainSig P (xs r).1 ℓ) x : ℝ) / (P.q : ℝ))
+    (hVA_eq : ∀ ℓ : Fin P.lSig,
+      V_R hq_pos (fun x => ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then margLeft ν₁ m else 0) =
+        (V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ))
+    (hhex : ∃ ℓ₀ : Fin P.lSig,
+      F_R (fun x => ∑ mc, if mc.2 ℓ₀ = x then ν₁ mc else 0) ≠
+        (F_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) : ℝ)) :
+    2 ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+      ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) +
+        V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0) -
+        V_R hq_pos (fun x =>
+          ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then margLeft ν₁ m else 0)) := by
+  classical
+  have hq32R : (32 : ℝ) ≤ P.q := by exact_mod_cast P.q_ge_32
+  have hqR_pos : (0 : ℝ) < P.q := Nat.cast_pos.mpr hq_pos
+  have h1q : 1 / (P.q : ℝ) ≤ 1 / 32 :=
+    div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
+  set pm₁ := margLeft ν₁
+  set qA₁ : Fin P.lSig → Fin P.q → ℝ := fun ℓ x =>
+    ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then pm₁ m else 0
+  set qC₁ : Fin P.lSig → Fin P.q → ℝ := fun ℓ x =>
+    ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0
+  set pr₁ : Fin P.lSig → ℝ := fun ℓ =>
+    ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0
+  set E₁ : Fin P.lSig → ℝ := fun ℓ => pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qA₁ ℓ)
+  have hE₁_nn : ∀ ℓ : Fin P.lSig, 0 ≤ E₁ ℓ := fun ℓ => e_term_nonneg_3_1 P hq_pos ν₁ hν₁ ℓ
+  have hqc₁_prob : ∀ ℓ : Fin P.lSig, IsProbDist (qC₁ ℓ) := fun ℓ =>
+    ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl]),
+      by dsimp [qC₁]; rw [Finset.sum_comm]; simp [hν₁.2]⟩
+  obtain ⟨ℓ₀, hℓ₀⟩ := hhex
+  have hnear_ℓ₀ : isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ₀) = true :=
+    (List.all_eq_true.mp hnear) ℓ₀ (List.mem_finRange ℓ₀)
+  unfold isNearPrototypeQ at hnear_ℓ₀
+  simp only [Bool.or_eq_true, decide_eq_true_eq] at hnear_ℓ₀
+  have hEℓ₀_ge : 3 / 16 ≤ E₁ ℓ₀ := by
+    dsimp [E₁]
+    rcases hnear_ℓ₀ with hnp | hnu
+    · have hdU_ge := dU_R_ge_of_nearPure (le_trans (by norm_num) P.q_ge_32)
+        (fun r => mainSig P (xs r).1 ℓ₀) hnp
+      have hF_0 : F_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) = 0 := by
+        unfold F_empQ
+        have hdU_Q : 1 / 2 ≤ dU_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) := by
+          have h1 : (1 - 2 / (P.q : ℝ)) ≤ (dU_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) : ℝ) := by
+            rw [← dU_empQ_cast hq_pos]; exact hdU_ge
+          have hq16 : (1 / 2 : ℝ) ≤ 1 - 2 / (P.q : ℝ) := by
+            have h2q : 2 / (P.q : ℝ) ≤ 2 / 32 :=
+              div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
+            linarith
+          exact_mod_cast le_trans hq16 h1
+        rw [max_eq_left (by linarith)]
+        exact min_eq_right zero_le_one
+      rw [hF_0, Rat.cast_zero] at hℓ₀
+      have hF_pos : 0 < F_R (qC₁ ℓ₀) :=
+        lt_of_le_of_ne (F_R_bounds _).1 (Ne.symm hℓ₀)
+      have hdU_lt : dU_R (qC₁ ℓ₀) < 1 / 2 := by
+        unfold F_R at hF_pos
+        have hm := lt_of_lt_of_le hF_pos (min_le_right _ _)
+        have h24 : 0 < 2 - 4 * dU_R (qC₁ ℓ₀) := by
+          by_contra hle
+          rw [max_eq_left (not_lt.mp hle)] at hm
+          exact lt_irrefl _ hm
+        linarith
+      have hVC_eq := V_R_eq_dU_sub_of_dU_le_half hq_pos (hqc₁_prob ℓ₀) hdU_lt.le
+      have hex_x : ∃ x0 : Fin P.q, P.q - 1 ≤
+          empiricalCounts P.q (fun r => mainSig P (xs r).1 ℓ₀) x0 := by
+        by_contra hno
+        have hsup_lt : Finset.univ.sup (empiricalCounts P.q
+            (fun r => mainSig P (xs r).1 ℓ₀)) < P.q - 1 := by
+          refine (Finset.sup_lt_iff (by simp only [Nat.bot_eq_zero]; omega)).mpr (fun x _ => ?_)
+          by_contra hx; exact hno ⟨x, Nat.le_of_not_lt hx⟩
+        omega
+      obtain ⟨x0, hx0⟩ := hex_x
+      have hpr_ge := prob_disagree_ge_diff_point hν₁ ℓ₀ x0
+      have hqA_x0 : 1 - 1 / (P.q : ℝ) ≤
+          ∑ m : Fin P.M0, if mainSig P m.1 ℓ₀ = x0 then pm₁ m else 0 := by
+        change 1 - 1 / (P.q : ℝ) ≤ qA₁ ℓ₀ x0
+        rw [hqA₁_eq ℓ₀]
+        have hx0R : (P.q : ℝ) - 1 ≤
+            (empiricalCounts P.q (fun r => mainSig P (xs r).1 ℓ₀) x0 : ℝ) := by
+          have hq1 : 1 ≤ P.q := by omega
+          rw [← Nat.cast_one, ← Nat.cast_sub hq1]
+          exact_mod_cast hx0
+        have hdiv : ((P.q : ℝ) - 1) / (P.q : ℝ) ≤ _ :=
+          div_le_div_of_nonneg_right hx0R hqR_pos.le
+        have hq_id : ((P.q : ℝ) - 1) / (P.q : ℝ) = 1 - 1 / (P.q : ℝ) := by
+          field_simp [hqR_pos.ne']; ring
+        linarith
+      have hdU_C := sum_sub_le_dU_R (hqc₁_prob ℓ₀).2 ({x0} : Finset (Fin P.q))
+      simp only [Finset.sum_singleton] at hdU_C
+      have hVA_le : V_R hq_pos (qA₁ ℓ₀) ≤ 1 / (P.q : ℝ) := by
+        rw [hVA_eq ℓ₀]
+        have hq_le : V_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) ≤ 1 / (P.q : ℚ) := by
+          unfold V_empQ
+          refine le_trans (min_le_left _ _) ?_
+          have hqR' : (0 : ℚ) < P.q := Nat.cast_pos.mpr hq_pos
+          have hmax_le : ((P.q - 1 : ℕ) : ℚ) ≤
+              (Finset.univ.sup (empiricalCounts P.q
+                (fun r => mainSig P (xs r).1 ℓ₀)) : ℚ) := by exact_mod_cast hnp
+          have hq1 : 1 ≤ P.q := by omega
+          rw [Nat.cast_sub hq1, Nat.cast_one] at hmax_le
+          have hdiv := div_le_div_of_nonneg_right hmax_le hqR'.le
+          have hq_id : 1 - ((P.q : ℚ) - 1) / P.q = 1 / P.q := by
+            field_simp [hqR'.ne']; ring
+          linarith
+        exact_mod_cast hq_le
+      have hpr_eq' : (∑ mc, if mainSig P mc.1.1 ℓ₀ ≠ mc.2 ℓ₀ then ν₁ mc else 0) = pr₁ ℓ₀ := rfl
+      have hqC_eq' : (∑ mc, if mc.2 ℓ₀ = x0 then ν₁ mc else 0) = qC₁ ℓ₀ x0 := rfl
+      linarith
+    · have hF_1 : F_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) = 1 := by
+        unfold F_empQ
+        have hq32' : (32 : ℚ) ≤ P.q := by exact_mod_cast P.q_ge_32
+        have h4q : 4 / (P.q : ℚ) ≤ 4 / 32 :=
+          div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32'
+        have hnu' : dU_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) ≤ 1 / (P.q : ℚ) := hnu
+        have h1le : 1 ≤ 2 - 4 * dU_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) := by linarith
+        rw [max_eq_right (by linarith)]
+        exact min_eq_left h1le
+      rw [hF_1, Rat.cast_one] at hℓ₀
+      have hF_lt : F_R (qC₁ ℓ₀) < 1 := lt_of_le_of_ne (F_R_bounds _).2 hℓ₀
+      have hdU_gt : 1 / 4 < dU_R (qC₁ ℓ₀) := by
+        unfold F_R at hF_lt
+        have hlt2 : 2 - 4 * dU_R (qC₁ ℓ₀) < 1 := by
+          by_contra hge
+          have hle1 : 1 ≤ max 0 (2 - 4 * dU_R (qC₁ ℓ₀)) :=
+            le_trans (not_lt.mp hge) (le_max_right _ _)
+          rw [min_eq_left hle1] at hF_lt
+          exact lt_irrefl _ hF_lt
+        linarith
+      have htv_ge : tvDist (qA₁ ℓ₀) (qC₁ ℓ₀) ≤ pr₁ ℓ₀ := by
+        let γ : Fin P.q × Fin P.q → ℝ := fun ab =>
+          ∑ mc, if mainSig P mc.1.1 ℓ₀ = ab.1 ∧ mc.2 ℓ₀ = ab.2 then ν₁ mc else 0
+        have hγ : IsProbDist γ := ⟨fun ab => Finset.sum_nonneg (fun mc _ => by
+            split_ifs <;> [exact hν₁.1 _; exact le_rfl]), by
+          dsimp [γ]
+          rw [Fintype.sum_prod_type]
+          have hs : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
+              ∑ x : Fin P.q, ∑ y : Fin P.q,
+                (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0) = ν₁ mc := by
+            intro mc
+            calc
+              ∑ x : Fin P.q, ∑ y : Fin P.q,
+                  (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0)
+                  = ∑ x : Fin P.q, (if mainSig P mc.1.1 ℓ₀ = x then
+                      ∑ y : Fin P.q, (if mc.2 ℓ₀ = y then ν₁ mc else 0) else 0) := by
+                    refine Finset.sum_congr rfl (fun x _ => ?_)
+                    by_cases hx : mainSig P mc.1.1 ℓ₀ = x <;> simp [hx]
+              _ = ∑ y : Fin P.q, (if mc.2 ℓ₀ = y then ν₁ mc else 0) := by
+                    rw [Finset.sum_ite_eq]; simp only [Finset.mem_univ, ↓reduceIte]
+              _ = ν₁ mc := by
+                    rw [Finset.sum_ite_eq]; simp only [Finset.mem_univ, ↓reduceIte]
+          calc
+            ∑ x : Fin P.q, ∑ y : Fin P.q, ∑ mc,
+                (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0)
+                = ∑ x : Fin P.q, ∑ mc, ∑ y : Fin P.q,
+                    (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0) :=
+                  Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
+            _ = ∑ mc, ∑ x : Fin P.q, ∑ y : Fin P.q,
+                  (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0) :=
+                Finset.sum_comm
+            _ = ∑ mc, ν₁ mc := Finset.sum_congr rfl (fun mc _ => hs mc)
+            _ = 1 := hν₁.2⟩
+        have hmL : margLeft γ = qA₁ ℓ₀ := by
+          ext a; dsimp [margLeft, γ, qA₁, pm₁]
+          simp_rw [Fintype.sum_prod_type]
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun m _ => ?_)
+          by_cases hm_a : mainSig P m.1 ℓ₀ = a
+          · simp only [hm_a, true_and, ↓reduceIte]
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl (fun c _ => by
+              rw [Finset.sum_ite_eq]; simp only [Finset.mem_univ, ↓reduceIte])
+          · simp [hm_a]
+        have hmR : margRight γ = qC₁ ℓ₀ := by
+          ext b; dsimp [margRight, γ, qC₁]
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl (fun mc _ => ?_)
+          by_cases hcb : mc.2 ℓ₀ = b
+          · simp only [hcb, and_true, ↓reduceIte]
+            rw [Finset.sum_ite_eq]; simp only [Finset.mem_univ, ↓reduceIte]
+          · simp [hcb]
+        have hpr_eq : ∑ ab : Fin P.q × Fin P.q,
+            (if ab.1 ≠ ab.2 then γ ab else 0) = pr₁ ℓ₀ := by
+          dsimp [γ, pr₁]; rw [Fintype.sum_prod_type]
+          calc
+            ∑ a : Fin P.q, ∑ b : Fin P.q, (if a ≠ b then ∑ mc,
+                (if mainSig P mc.1.1 ℓ₀ = a ∧ mc.2 ℓ₀ = b then ν₁ mc else 0) else 0)
+                = ∑ mc, ∑ a : Fin P.q, ∑ b : Fin P.q, (if a ≠ b then
+                    (if mainSig P mc.1.1 ℓ₀ = a ∧ mc.2 ℓ₀ = b then ν₁ mc else 0) else 0) := by
+                  have hpull : ∀ a b : Fin P.q, (if a ≠ b then ∑ mc,
+                      (if mainSig P mc.1.1 ℓ₀ = a ∧ mc.2 ℓ₀ = b then ν₁ mc else 0) else 0) =
+                      ∑ mc, (if a ≠ b then
+                        (if mainSig P mc.1.1 ℓ₀ = a ∧ mc.2 ℓ₀ = b then ν₁ mc else 0) else 0) :=
+                    fun a b => by by_cases h : a ≠ b <;> simp [h]
+                  simp_rw [hpull]
+                  rw [Finset.sum_congr rfl (fun _ _ => Finset.sum_comm), Finset.sum_comm]
+            _ = _ := by
+                refine Finset.sum_congr rfl (fun mc _ => ?_)
+                have hinner : ∀ x : Fin P.q,
+                    (∑ y : Fin P.q, if x ≠ y then
+                      (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0) else 0) =
+                    if mainSig P mc.1.1 ℓ₀ = x then
+                      (if x ≠ mc.2 ℓ₀ then ν₁ mc else 0) else 0 := by
+                  intro x
+                  by_cases hax : mainSig P mc.1.1 ℓ₀ = x
+                  · subst hax
+                    rw [Finset.sum_eq_single (mc.2 ℓ₀)]
+                    · simp
+                    · intro y _ hyb; simp [Ne.symm hyb]
+                    · intro hb; exact absurd (Finset.mem_univ (mc.2 ℓ₀)) hb
+                  · simp [hax]
+                simp_rw [hinner]
+                rw [Finset.sum_eq_single (mainSig P mc.1.1 ℓ₀)]
+                · simp
+                · intro x _ hxa; simp [Ne.symm hxa]
+                · intro ha; exact absurd (Finset.mem_univ (mainSig P mc.1.1 ℓ₀)) ha
+        have htv := tvDist_marginal_le_prob_ne hγ
+        rwa [hmL, hmR, hpr_eq] at htv
+      have hdU_lip := dU_R_lip (qA₁ ℓ₀) (qC₁ ℓ₀)
+      have hdU_A : dU_R (qA₁ ℓ₀) ≤ 1 / (P.q : ℝ) := by
+        rw [hqA₁_eq ℓ₀, ← dU_empQ_cast hq_pos]
+        exact_mod_cast hnu
+      have hVC_bd := (V_R_bounds hq_pos (hqc₁_prob ℓ₀)).1
+      have hVA_le : V_R hq_pos (qA₁ ℓ₀) ≤ 0 := by
+        rw [hVA_eq ℓ₀]
+        exact_mod_cast show V_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) ≤ 0 from by
+          unfold V_empQ; exact le_trans (min_le_right _ _) (sub_nonpos.mpr hnu)
+      linarith [abs_le.mp hdU_lip]
+  have hterm_ge : 2 ≤ (P.aSig ℓ₀.1 : ℝ) * E₁ ℓ₀ := by
+    have ha0 : (64 * 32 : ℝ) ≤ P.aSig ℓ₀.1 := by
+      unfold CompilerParams.aSig CompilerParams.wSig
+      have hw : 1 ≤ 2 ^ ℓ₀.1 := Nat.one_le_pow _ _ (by norm_num)
+      exact_mod_cast Nat.mul_le_mul (Nat.mul_le_mul_left 64 P.q_ge_32) hw
+    calc
+      (2 : ℝ) ≤ 64 * 32 * (3 / 16) := by norm_num
+      _ ≤ (P.aSig ℓ₀.1 : ℝ) * E₁ ℓ₀ :=
+        mul_le_mul ha0 hEℓ₀_ge (by norm_num) (Nat.cast_nonneg _)
+  exact le_trans hterm_ge (Finset.single_le_sum
+    (fun ℓ _ => mul_nonneg (Nat.cast_nonneg _) (hE₁_nn ℓ)) (Finset.mem_univ ℓ₀))
+
+private lemma probe_hcontact_3_1 (T : PermTest) (P : CompilerParams)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length) (hq_pos : 0 < P.q)
+    (j0 γ0 : ℕ) (hj0 : j0 < 9 ^ P.mWords)
+    (μ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ)
+    (hmarker : ∀ m c, μ (m, c) ≠ 0 →
+      (c ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩).1 =
+        affineMarker P.q j0 γ0 (mainRaw P m.1 3).1)
+    (xs : Fin P.q → Fin P.M0) (xs_inj : Function.Injective xs)
+    (hraw_all : ∀ s : Fin 4,
+      isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 s) = true ∨
+      isLatinTuple P.q (fun r => mainRaw P (xs r).1 s) = true)
+    (ν₁ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) (hν₁ : IsProbDist ν₁)
+    (hν₁_supp : ∀ mc, ν₁ mc ≠ 0 → (∃ r : Fin P.q, xs r = mc.1) ∧ μ mc ≠ 0)
+    (hν₁_sum_m : ∀ m : Fin P.M0, (∑ c : Fin P.lSig → Fin P.q, ν₁ (m, c)) =
+      if ∃ r : Fin P.q, xs r = m then 1 / (P.q : ℝ) else 0) :
+    (probeHeightQ T P xs : ℝ) ≤ domRhsFn T P hq_pos j0 ν₁ := by
+  classical
+  have heps_lt_one : (P.eps : ℝ) * (P.K : ℝ) < 1 := by exact_mod_cast P.eps_mul_K_lt_one
+  have heps_nn : (0 : ℝ) ≤ P.eps := Rat.cast_nonneg.mpr P.eps_pos.le
+  have hq32R : (32 : ℝ) ≤ P.q := by exact_mod_cast P.q_ge_32
+  have hqR_pos : (0 : ℝ) < P.q := Nat.cast_pos.mpr hq_pos
+  have hq_even : 2 ∣ P.q := by
+    unfold CompilerParams.q
+    have hk := P.five_le_kPow
+    have hk1 : P.kPow = (P.kPow - 1) + 1 := by omega
+    rw [hk1, pow_succ]
+    exact ⟨2 ^ (P.kPow - 1), by ring⟩
+  have hq_half : 9 ^ P.mWords ≤ P.q / 2 := by
+    have h29 := P.q_ge_two_nine
+    omega
+  have himg_eq : Finset.univ.filter (fun m : Fin P.M0 => ∃ r : Fin P.q, xs r = m) =
+      Finset.univ.image xs := by
+    ext m; simp [eq_comm]
+  dsimp [domRhsFn]
+  set pm₁ := margLeft ν₁
+  set qraw₁ : Fin 4 → Fin P.q → ℝ := fun s x =>
+    ∑ m : Fin P.M0, if mainRaw P m.1 s = x then pm₁ m else 0
+  set qC₁ : Fin P.lSig → Fin P.q → ℝ := fun ℓ x =>
+    ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0
+  set pr₁ : Fin P.lSig → ℝ := fun ℓ =>
+    ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0
+  set zr₁ : Fin 3 → ℝ := fun i => F_R (qraw₁ ⟨i.1, by omega⟩)
+  set zc₁ : Fin (3 * (P.nOps - 1) + 1) → ℝ := fun ℓ =>
+    F_R (qC₁ ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)
+  have hpm₁_val : ∀ m : Fin P.M0, pm₁ m =
+      if ∃ r : Fin P.q, xs r = m then 1 / (P.q : ℝ) else 0 :=
+    fun m => hν₁_sum_m m
+  have hpush_emp : ∀ (g : Fin P.M0 → Fin P.q) (x : Fin P.q),
+      (∑ m : Fin P.M0, if g m = x then pm₁ m else 0) =
+      (empiricalCounts P.q (fun r => g (xs r)) x : ℝ) / (P.q : ℝ) := by
+    intro g x
+    simp_rw [hpm₁_val]
+    have h1 : ∀ m : Fin P.M0,
+        (if g m = x then (if ∃ r : Fin P.q, xs r = m then (1 / (P.q : ℝ)) else 0) else 0) =
+        if ∃ r : Fin P.q, xs r = m then (if g m = x then 1 / (P.q : ℝ) else 0) else 0 := by
+      intro m; by_cases h1 : g m = x <;> simp [h1]
+    simp_rw [h1]
+    rw [← Finset.sum_filter, himg_eq, Finset.sum_image (fun r1 _ r2 _ h => xs_inj h)]
+    unfold empiricalCounts
+    rw [Finset.card_filter, Nat.cast_sum, finset_sum_div]
+    refine Finset.sum_congr rfl (fun r _ => by split_ifs <;> simp)
+  have hqraw₁_eq : ∀ s : Fin 4, qraw₁ s =
+      fun x => (empiricalCounts P.q (fun r => mainRaw P (xs r).1 s) x : ℝ) / (P.q : ℝ) :=
+    fun s => funext (hpush_emp (fun m => mainRaw P m.1 s) ·)
+  let qA₁ : Fin P.lSig → Fin P.q → ℝ := fun ℓ x =>
+    ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then pm₁ m else 0
+  have hqA₁_eq : ∀ ℓ : Fin P.lSig, qA₁ ℓ =
+      fun x => (empiricalCounts P.q (fun r => mainSig P (xs r).1 ℓ) x : ℝ) / (P.q : ℝ) :=
+    fun ℓ => funext (hpush_emp (fun m => mainSig P m.1 ℓ) ·)
+  have hVA_eq : ∀ ℓ : Fin P.lSig,
+      V_R hq_pos (qA₁ ℓ) = (V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ) := fun ℓ => by
+    rw [hqA₁_eq ℓ, V_empQ_cast hq_pos]
+  have hVraw_eq : ∀ s : Fin 4,
+      V_R hq_pos (qraw₁ s) = (V_empQ P.q (fun r => mainRaw P (xs r).1 s) : ℝ) := fun s => by
+    rw [hqraw₁_eq s, V_empQ_cast hq_pos]
+  have hFraw_eq : ∀ s : Fin 4,
+      F_R (qraw₁ s) = (F_empQ P.q (fun r => mainRaw P (xs r).1 s) : ℝ) := fun s => by
+    rw [hqraw₁_eq s, F_empQ_cast hq_pos]
+  let E₁ : Fin P.lSig → ℝ := fun ℓ => pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qA₁ ℓ)
+  have hE₁_nn : ∀ ℓ : Fin P.lSig, 0 ≤ E₁ ℓ := fun ℓ => e_term_nonneg_3_1 P hq_pos ν₁ hν₁ ℓ
+  have hdiff_id : ((P.B : ℝ) + ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+      (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ))) +
+      (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
+        T.accept j0 zr₁ zc₁) - (probeHeightQ T P xs : ℝ) =
+      (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ) +
+        (P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
+          T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ)) := by
+    have hH_def : (probeHeightQ T P xs : ℝ) = (P.B : ℝ) + (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+        (V_R hq_pos (qA₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ)))) +
+        (P.eps : ℝ) * (probePsiQ T P xs : ℝ) := by
+      unfold probeHeightQ; push_cast
+      simp_rw [hVA_eq, hVraw_eq]
+    rw [hH_def]
+    have hsum_diff : (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+        (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ)))) -
+        (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+          (V_R hq_pos (qA₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ)))) =
+        ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ := by
+      rw [← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl (fun ℓ _ => ?_)
+      dsimp [E₁]; ring
+    linarith
+  have hgoal_nonneg : 0 ≤ (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ) +
+      (P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
+        T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ)) := by
+    have hpsi_bd := abs_psiPolyR_le_K T P hm hn hr j0
+      (fun i => F_R_bounds _) (fun ℓ => F_R_bounds _)
+    have hprobe_bd : |(probePsiQ T P xs : ℝ)| ≤ (P.K : ℝ) := by
+      exact_mod_cast abs_probePsiQ_le_K T P hm hn hr xs
+    have heps_diff_bd : |(P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T)
+        (wordNameIdx T) T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ))| < 2 := by
+      rw [abs_mul, abs_of_nonneg heps_nn]
+      have htri := abs_sub (psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
+        T.accept j0 zr₁ zc₁) (probePsiQ T P xs : ℝ)
+      calc
+        (P.eps : ℝ) * |_| ≤ (P.eps : ℝ) * ((P.K : ℝ) + (P.K : ℝ)) :=
+          mul_le_mul_of_nonneg_left (by linarith) heps_nn
+        _ = 2 * ((P.eps : ℝ) * (P.K : ℝ)) := by ring
+        _ < 2 := by linarith
+    set nearAll : Bool :=
+      (List.finRange P.lSig).all (fun ℓ =>
+        isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ))
+    by_cases hnear : nearAll = true
+    · by_cases hzc : ∀ ℓ : Fin P.lSig, zc₁ ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩ =
+          (F_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ)
+      · have hpsi_cmp : (probePsiQ T P xs : ℝ) ≤ psiPolyR P.mWords P.nOps (opRelList T)
+            (wordNameIdx T) T.accept j0 zr₁ zc₁ ∨
+            2 ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ := by
+          have hzr_eq : ∀ i : Fin 3, zr₁ i =
+              (F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩) : ℝ) :=
+            fun i => hFraw_eq ⟨i.1, by omega⟩
+          have hzc_eq : zc₁ = fun ℓ =>
+              (F_empQ P.q (fun r =>
+                mainSig P (xs r).1 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩) : ℝ) :=
+            funext (fun ℓ => hzc ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)
+          let mIdx : Fin P.lSig := ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩
+          let tOfR : Fin P.q → Fin P.q := fun r => mainRaw P (xs r).1 3
+          by_cases hpure : isPureTuple P.q hq_pos tOfR = true
+          · left
+            have hpure_b :
+                isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 3) = true := hpure
+            have hc_const : ∃ y0 : Fin P.q, ∀ mc, ν₁ mc ≠ 0 → mc.2 mIdx = y0 := by
+              dsimp [isPureTuple, tOfR] at hpure
+              rw [decide_eq_true_eq] at hpure
+              refine ⟨⟨affineMarker P.q j0 γ0 (mainRaw P (xs ⟨0, hq_pos⟩).1 3).1,
+                Nat.mod_lt _ hq_pos⟩, fun mc hmc => ?_⟩
+              obtain ⟨⟨r, hr_eq⟩, hμ_ne⟩ := hν₁_supp mc hmc
+              ext
+              rw [hmarker mc.1 mc.2 hμ_ne, ← hr_eq, hpure r]
+            obtain ⟨y0, hy0⟩ := hc_const
+            have hqc_dirac : qC₁ mIdx = fun x => if x = y0 then 1 else 0 := by
+              ext x; dsimp [qC₁]
+              by_cases hx : x = y0
+              · subst hx
+                have hsum1 : (∑ mc, if mc.2 mIdx = x then ν₁ mc else 0) = ∑ mc, ν₁ mc := by
+                  refine Finset.sum_congr rfl (fun mc _ => ?_)
+                  by_cases h0 : ν₁ mc = 0
+                  · simp [h0]
+                  · simp [hy0 mc h0]
+                rw [hsum1, hν₁.2]; simp
+              · have hsum0 : (∑ mc, if mc.2 mIdx = x then ν₁ mc else 0) = 0 := by
+                  refine Finset.sum_eq_zero (fun mc _ => ?_)
+                  by_cases h0 : ν₁ mc = 0
+                  · simp [h0]
+                  · simp [hy0 mc h0, Ne.symm hx]
+                rw [hsum0]; simp [hx]
+            have hzC_m0 : zc₁ ⟨mIdx.1, by unfold CompilerParams.lSig; exact mIdx.2⟩ = 0 := by
+              dsimp [zc₁]
+              have hFin : (⟨mIdx.1, by unfold CompilerParams.lSig; exact mIdx.2⟩ : Fin P.lSig) =
+                  mIdx := rfl
+              rw [hFin, hqc_dirac]
+              exact F_R_dirac (le_trans (by norm_num) P.q_ge_32) y0
+            have hF_m0 : F_empQ P.q (fun r => mainSig P (xs r).1
+                ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩) = 0 := by
+              have hR := hzc mIdx
+              rw [hzC_m0] at hR
+              exact_mod_cast hR.symm
+            have hprobe_eq : (probePsiQ T P xs : ℝ) =
+                ((Finset.univ : Finset (Fin (9 ^ P.mWords))).inf'
+                  (Finset.univ_nonempty_iff.mpr ⟨⟨0, pow_pos (by norm_num) _⟩⟩)
+                  (fun j => psiPolyQ P.mWords P.nOps (opRelList T) (wordNameIdx T)
+                    T.accept j.1
+                    (fun i => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩))
+                    (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1
+                      ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩))) : ℝ) := by
+              unfold probePsiQ; dsimp only
+              have hnear_b : (List.finRange P.lSig).all
+                  (fun ℓ => isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = true :=
+                hnear
+              simp only [hnear_b, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
+                hpure_b, hF_m0, zero_ne_one]
+            rw [hprobe_eq]
+            have hj0_fin : Fin (9 ^ P.mWords) := ⟨j0, hj0⟩
+            have hle_j0 := Finset.inf'_le (fun j : Fin (9 ^ P.mWords) =>
+                psiPolyQ P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j.1
+                  (fun i => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩))
+                  (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1
+                    ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)))
+              (Finset.mem_univ hj0_fin)
+            have hle_j0R : (probePsiQ T P xs : ℝ) ≤ (psiPolyQ P.mWords P.nOps (opRelList T)
+                (wordNameIdx T) T.accept j0
+                  (fun i => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩))
+                  (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1
+                    ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) : ℝ) := by
+              rw [hprobe_eq]; exact_mod_cast hle_j0
+            rw [psiPolyQ_cast] at hle_j0R
+            have hzr_fn : (fun i : Fin 3 =>
+                (F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩) : ℝ)) = zr₁ :=
+              funext (fun i => (hzr_eq i).symm)
+            have hzc_fn : (fun ℓ =>
+                (F_empQ P.q (fun r => mainSig P (xs r).1
+                  ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩) : ℝ)) = zc₁ := hzc_eq.symm
+            rw [hzr_fn, hzc_fn] at hle_j0R
+            exact hle_j0R
+          · have hpure_f : isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 3) = false :=
+              Bool.eq_false_iff.mpr hpure
+            have hlatin3 : isLatinTuple P.q tOfR = true := by
+              rcases hraw_all 3 with h3p | h3l
+              · exfalso; exact hpure h3p
+              · exact h3l
+            unfold isLatinTuple at hlatin3
+            rw [decide_eq_true_eq] at hlatin3
+            have ht_bij : Function.Bijective tOfR :=
+              Finite.surjective_iff_bijective.mp hlatin3
+            let affMap : Fin P.q → Fin P.q := fun t =>
+              ⟨affineMarker P.q j0 γ0 t.1, Nat.mod_lt _ hq_pos⟩
+            have haff_bij : Function.Bijective affMap := by
+              have hk : P.q = 2 ^ P.kPow := rfl
+              have hbij0 := affineMarker_bijective_pow2 P.kPow j0 γ0
+              refine Finite.injective_iff_bijective.mp (fun t1 t2 heq => ?_)
+              have h1 : (⟨affineMarker (2 ^ P.kPow) j0 γ0 t1.1,
+                  Nat.mod_lt _ (pow_pos (by norm_num) P.kPow)⟩ : Fin (2 ^ P.kPow)) =
+                  ⟨affineMarker (2 ^ P.kPow) j0 γ0 t2.1,
+                  Nat.mod_lt _ (pow_pos (by norm_num) P.kPow)⟩ := by
+                ext
+                have hv := congrArg Fin.val heq
+                simpa [affMap, ← hk] using hv
+              have ht := hbij0.injective h1
+              exact Fin.ext (congrArg Fin.val ht)
+            have hcomp_bij : Function.Bijective (fun r : Fin P.q => affMap (tOfR r)) :=
+              haff_bij.comp ht_bij
+            have hm_support : ∀ mc, ν₁ mc ≠ 0 →
+                ∃ r : Fin P.q, xs r = mc.1 ∧ mc.2 mIdx = affMap (tOfR r) := by
+              intro mc hmc
+              obtain ⟨⟨r, hr_eq⟩, hμ_ne⟩ := hν₁_supp mc hmc
+              refine ⟨r, hr_eq, Fin.ext ?_⟩
+              rw [hmarker mc.1 mc.2 hμ_ne, ← hr_eq]
+              rfl
+            have hqc_unif : qC₁ mIdx = fun _ => 1 / (P.q : ℝ) := by
+              ext x; dsimp [qC₁]
+              obtain ⟨rx, hrx⟩ := hcomp_bij.surjective x
+              have hsplit_r : (∑ mc, if mc.2 mIdx = x then ν₁ mc else 0) =
+                  ∑ r : Fin P.q, ∑ c : Fin P.lSig → Fin P.q,
+                    if c mIdx = x then ν₁ (xs r, c) else 0 := by
+                rw [Fintype.sum_prod_type]
+                have h1 : ∀ m : Fin P.M0,
+                    (∑ c, if c mIdx = x then ν₁ (m, c) else 0) =
+                    if ∃ r : Fin P.q, xs r = m then
+                      ∑ c, if c mIdx = x then ν₁ (m, c) else 0 else 0 := by
+                  intro m
+                  by_cases h : ∃ r, xs r = m
+                  · simp only [h, ↓reduceIte]
+                  · have hsum0 := hν₁_sum_m m
+                    rw [ite_cond_eq_false _ _ (eq_false h)] at hsum0
+                    have hsub0 : ∑ c, (if c mIdx = x then ν₁ (m, c) else 0) = 0 :=
+                      le_antisymm
+                        (le_trans (Finset.sum_le_sum (fun c _ => by
+                          split_ifs <;> [exact le_rfl; exact hν₁.1 (m, c)])) hsum0.le)
+                        (Finset.sum_nonneg (fun c _ => by
+                          split_ifs <;> [exact hν₁.1 (m, c); exact le_rfl]))
+                    simp only [h, ↓reduceIte, hsub0]
+                simp_rw [h1]
+                rw [← Finset.sum_filter, himg_eq,
+                  Finset.sum_image (fun r1 _ r2 _ h => xs_inj h)]
+              rw [hsplit_r]
+              have hterm : ∀ r : Fin P.q,
+                  (∑ c : Fin P.lSig → Fin P.q, if c mIdx = x then ν₁ (xs r, c) else 0) =
+                  if r = rx then 1 / (P.q : ℝ) else 0 := by
+                intro r
+                by_cases hr_eq : r = rx
+                · subst hr_eq
+                  have hall : (∑ c, if c mIdx = x then ν₁ (xs r, c) else 0) =
+                      ∑ c, ν₁ (xs r, c) := by
+                    refine Finset.sum_congr rfl (fun c _ => ?_)
+                    by_cases h0 : ν₁ (xs r, c) = 0
+                    · simp [h0]
+                    · obtain ⟨r', hr', hcm⟩ := hm_support (xs r, c) h0
+                      have hr_id : r' = r := xs_inj hr'
+                      subst hr_id; simp [hcm, hrx]
+                  have hex_r : ∃ r' : Fin P.q, xs r' = xs r := ⟨r, rfl⟩
+                  rw [hall, hν₁_sum_m (xs r), ite_cond_eq_true _ _ (eq_true hex_r)]
+                  simp only [↓reduceIte]
+                · have h0 : (∑ c, if c mIdx = x then ν₁ (xs r, c) else 0) = 0 := by
+                    refine Finset.sum_eq_zero (fun c _ => ?_)
+                    by_cases h0' : ν₁ (xs r, c) = 0
+                    · simp [h0']
+                    · obtain ⟨r', hr', hcm⟩ := hm_support (xs r, c) h0'
+                      have hr_id : r' = r := xs_inj hr'
+                      subst hr_id
+                      have hne : affMap (tOfR r') ≠ x := fun heq =>
+                        hr_eq (hcomp_bij.injective (heq.trans hrx.symm))
+                      simp [hcm, hne]
+                  simp [hr_eq, h0]
+              simp_rw [hterm]
+              simp
+            have hVC_unif : V_R hq_pos (qC₁ mIdx) = -(1 / (P.q : ℝ)) := by
+              rw [hqc_unif]; exact V_R_uniform hq_pos
+            let goodR : Finset (Fin P.q) := Finset.univ.filter (fun r : Fin P.q =>
+              mainSig P (xs r).1 mIdx = affMap (tOfR r))
+            by_cases hgood : P.q - 1 ≤ goodR.card
+            · left
+              have hobs_match : ∀ r ∈ goodR,
+                  affineMarker P.q j0 γ0 (tOfR r).1 =
+                    probeObservedMarker P xs (tOfR r).1 := by
+                intro r hr_mem
+                have hr_eq : mainSig P (xs r).1 mIdx = affMap (tOfR r) :=
+                  (Finset.mem_filter.mp hr_mem).2
+                unfold probeObservedMarker
+                have hfind : (List.finRange P.q).find?
+                    (fun r' => decide ((mainRaw P (xs r').1 3).1 = (tOfR r).1)) = some r := by
+                  cases hf : (List.finRange P.q).find?
+                      (fun r' => decide ((mainRaw P (xs r').1 3).1 = (tOfR r).1)) with
+                  | none =>
+                    have hf_none := list_find?_eq_none _ _ hf r (List.mem_finRange r)
+                    simp [tOfR] at hf_none
+                  | some r' =>
+                    obtain ⟨_, hr'_t⟩ := list_find?_eq_some _ _ r' hf
+                    rw [decide_eq_true_eq] at hr'_t
+                    have hr'_eq : r' = r := ht_bij.injective (Fin.ext hr'_t)
+                    rw [hr'_eq]
+                rw [hfind]
+                exact (congrArg Fin.val hr_eq).symm
+              have hlen_ge : P.q - 1 ≤ ((List.range P.q).filter (fun t =>
+                  affineMarker P.q j0 γ0 t = probeObservedMarker P xs t)).length := by
+                rw [list_range_filter_len_eq_fin_card]
+                have hcard_eq : (Finset.univ.filter (fun t : Fin P.q =>
+                    decide (affineMarker P.q j0 γ0 t.1 =
+                      probeObservedMarker P xs t.1) = true)).card =
+                    (Finset.univ.filter (fun t : Fin P.q =>
+                      affineMarker P.q j0 γ0 t.1 = probeObservedMarker P xs t.1)).card := by
+                  simp only [Finset.card_filter]
+                  refine Finset.sum_congr rfl (fun t _ => ?_)
+                  by_cases h : affineMarker P.q j0 γ0 t.1 = probeObservedMarker P xs t.1 <;>
+                    simp [h]
+                rw [hcard_eq]
+                refine le_trans hgood (Finset.card_le_card_of_injOn tOfR
+                  (fun r hr_mem => Finset.mem_filter.mpr ⟨Finset.mem_univ _, hobs_match r hr_mem⟩)
+                  (fun r1 _ r2 _ h => ht_bij.injective h))
+              have hfind_j0 := findAffineDatum_eq_of_match P.q P.mWords j0 γ0 hq_pos
+                hq_even hj0 P.q_ge_32 hq_half (probeObservedMarker P xs) hlen_ge
+              have hprobe_eq : (probePsiQ T P xs : ℝ) =
+                  (psiPolyQ P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
+                    (fun i => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩))
+                    (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1
+                      ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) : ℝ) := by
+                unfold probePsiQ; dsimp only
+                have hnear_b : (List.finRange P.lSig).all
+                    (fun ℓ => isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = true :=
+                  hnear
+                simp only [hnear_b, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
+                  hpure_f, hfind_j0]
+              rw [hprobe_eq, psiPolyQ_cast]
+              have hzr_fn : (fun i : Fin 3 =>
+                  (F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩) : ℝ)) = zr₁ :=
+                funext (fun i => (hzr_eq i).symm)
+              rw [hzr_fn, ← hzc_eq]
+              exact le_rfl
+            · right
+              have hbad_ge : 2 ≤ (Finset.univ.filter (fun r : Fin P.q =>
+                  mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card := by
+                have hcomp : goodR.card + (Finset.univ.filter (fun r : Fin P.q =>
+                    mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card = P.q := by
+                  simpa [goodR, Finset.card_univ, Fintype.card_fin] using
+                    Finset.card_filter_add_card_filter_not
+                      (fun r : Fin P.q => mainSig P (xs r).1 mIdx = affMap (tOfR r))
+                omega
+              have hpr_ge : ((Finset.univ.filter (fun r : Fin P.q =>
+                  mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card : ℝ) / (P.q : ℝ) ≤
+                  pr₁ mIdx := by
+                dsimp [pr₁]; rw [Fintype.sum_prod_type]
+                have h1 : ∀ m : Fin P.M0,
+                    (∑ c, if mainSig P m.1 mIdx ≠ c mIdx then ν₁ (m, c) else 0) =
+                    if ∃ r : Fin P.q, xs r = m then
+                      ∑ c, if mainSig P m.1 mIdx ≠ c mIdx then ν₁ (m, c) else 0 else 0 := by
+                  intro m
+                  by_cases h : ∃ r, xs r = m
+                  · simp only [h, ↓reduceIte]
+                  · have hsum0 := hν₁_sum_m m
+                    rw [ite_cond_eq_false _ _ (eq_false h)] at hsum0
+                    have hsub0 : ∑ c, (if mainSig P m.1 mIdx ≠ c mIdx then ν₁ (m, c) else 0) =
+                        0 :=
+                      le_antisymm
+                        (le_trans (Finset.sum_le_sum (fun c _ => by
+                          split_ifs <;> [exact le_rfl; exact hν₁.1 (m, c)])) hsum0.le)
+                        (Finset.sum_nonneg (fun c _ => by
+                          split_ifs <;> [exact hν₁.1 (m, c); exact le_rfl]))
+                    simp only [h, ↓reduceIte, hsub0]
+                simp_rw [h1]
+                rw [← Finset.sum_filter, himg_eq,
+                  Finset.sum_image (fun r1 _ r2 _ h => xs_inj h)]
+                have hterm : ∀ r : Fin P.q,
+                    (if mainSig P (xs r).1 mIdx ≠ affMap (tOfR r) then
+                      1 / (P.q : ℝ) else 0) ≤
+                    ∑ c, if mainSig P (xs r).1 mIdx ≠ c mIdx then ν₁ (xs r, c) else 0 := by
+                  intro r
+                  by_cases hr_ne : mainSig P (xs r).1 mIdx ≠ affMap (tOfR r)
+                  · simp only [hr_ne, ↓reduceIte]
+                    have hall : (∑ c, if mainSig P (xs r).1 mIdx ≠ c mIdx then
+                        ν₁ (xs r, c) else 0) = ∑ c, ν₁ (xs r, c) := by
+                      refine Finset.sum_congr rfl (fun c _ => ?_)
+                      by_cases h0 : ν₁ (xs r, c) = 0
+                      · simp [h0]
+                      · obtain ⟨r', hr', hcm⟩ := hm_support (xs r, c) h0
+                        have hr_id : r' = r := xs_inj hr'
+                        subst hr_id; simp [hcm, hr_ne]
+                    have hex_r : ∃ r' : Fin P.q, xs r' = xs r := ⟨r, rfl⟩
+                    rw [hall, hν₁_sum_m (xs r), ite_cond_eq_true _ _ (eq_true hex_r)]
+                  · simp only [hr_ne, ↓reduceIte]
+                    exact Finset.sum_nonneg (fun c _ => by
+                      split_ifs <;> [exact hν₁.1 _; exact le_rfl])
+                calc
+                  ((Finset.univ.filter (fun r : Fin P.q =>
+                      mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card : ℝ) / (P.q : ℝ) =
+                      ∑ r : Fin P.q, if mainSig P (xs r).1 mIdx ≠ affMap (tOfR r) then
+                        1 / (P.q : ℝ) else 0 := by
+                    rw [Finset.card_filter, Nat.cast_sum, finset_sum_div]
+                    refine Finset.sum_congr rfl (fun r _ => by split_ifs <;> simp)
+                  _ ≤ _ := Finset.sum_le_sum (fun r _ => hterm r)
+              have hnear_m : isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 mIdx) = true :=
+                (List.all_eq_true.mp hnear) mIdx (List.mem_finRange mIdx)
+              unfold isNearPrototypeQ at hnear_m
+              simp only [Bool.or_eq_true, decide_eq_true_eq] at hnear_m
+              have hEm_ge : 1 / (P.q : ℝ) ≤ E₁ mIdx := by
+                dsimp [E₁]; rw [hVC_unif, hVA_eq mIdx]
+                rcases hnear_m with hnp | hnu
+                · have hex_x : ∃ x0 : Fin P.q, P.q - 1 ≤
+                      empiricalCounts P.q (fun r => mainSig P (xs r).1 mIdx) x0 := by
+                    by_contra hno
+                    have hsup_lt : Finset.univ.sup (empiricalCounts P.q
+                        (fun r => mainSig P (xs r).1 mIdx)) < P.q - 1 := by
+                      refine (Finset.sup_lt_iff (by simp only [Nat.bot_eq_zero]; omega)).mpr
+                        (fun x _ => ?_)
+                      by_contra hx; exact hno ⟨x, Nat.le_of_not_lt hx⟩
+                    omega
+                  obtain ⟨x0, hx0⟩ := hex_x
+                  have h1_good : (Finset.univ.filter (fun r : Fin P.q =>
+                      mainSig P (xs r).1 mIdx = x0 ∧
+                      mainSig P (xs r).1 mIdx = affMap (tOfR r))).card ≤ 1 := by
+                    refine Finset.card_le_one.mpr (fun r1 hr1 r2 hr2 => ?_)
+                    have h1 := (Finset.mem_filter.mp hr1).2
+                    have h2 := (Finset.mem_filter.mp hr2).2
+                    exact hcomp_bij.injective
+                      (h1.2.symm.trans (h1.1.trans (h2.1.symm.trans h2.2)))
+                  have hbad_cnt : P.q - 2 ≤ (Finset.univ.filter (fun r : Fin P.q =>
+                      mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card := by
+                    set S1 := Finset.univ.filter (fun r : Fin P.q =>
+                      mainSig P (xs r).1 mIdx = x0)
+                    set S2 := Finset.univ.filter (fun r : Fin P.q =>
+                      mainSig P (xs r).1 mIdx = affMap (tOfR r))
+                    have hsub1 : (S1 \ S2).card ≤ (Finset.univ.filter (fun r : Fin P.q =>
+                        mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card := by
+                      refine Finset.card_le_card (fun r hr => ?_)
+                      have hr' := Finset.mem_sdiff.mp hr
+                      simp only [Finset.mem_filter, Finset.mem_univ, true_and, S2] at hr' ⊢
+                      exact hr'.2
+                    have hinter : S1 ∩ S2 = Finset.univ.filter (fun r : Fin P.q =>
+                        mainSig P (xs r).1 mIdx = x0 ∧
+                        mainSig P (xs r).1 mIdx = affMap (tOfR r)) := by
+                      ext r; simp [S1, S2]
+                    have hsdiff := Finset.card_sdiff_add_card_inter S1 S2
+                    have hS1_ge : P.q - 1 ≤ S1.card := hx0
+                    rw [hinter] at hsdiff; omega
+                  have hbad_R : ((P.q : ℝ) - 2) / (P.q : ℝ) ≤ pr₁ mIdx := by
+                    refine le_trans ?_ hpr_ge
+                    refine div_le_div_of_nonneg_right ?_ hqR_pos.le
+                    have hq2 : 2 ≤ P.q := by linarith [P.q_ge_32]
+                    rw [← Nat.cast_ofNat, ← Nat.cast_sub hq2]
+                    exact_mod_cast hbad_cnt
+                  have hVA_le : (V_empQ P.q (fun r => mainSig P (xs r).1 mIdx) : ℝ) ≤
+                      1 / (P.q : ℝ) := by
+                    have hq_le : (V_empQ P.q (fun r => mainSig P (xs r).1 mIdx) : ℚ) ≤
+                        1 / (P.q : ℚ) := by
+                      unfold V_empQ
+                      refine le_trans (min_le_left _ _) ?_
+                      have hqR' : (0 : ℚ) < P.q := Nat.cast_pos.mpr hq_pos
+                      have hmax_le : ((P.q - 1 : ℕ) : ℚ) ≤
+                          (Finset.univ.sup (empiricalCounts P.q
+                            (fun r => mainSig P (xs r).1 mIdx)) : ℚ) := by exact_mod_cast hnp
+                      have hq1 : 1 ≤ P.q := by omega
+                      rw [Nat.cast_sub hq1, Nat.cast_one] at hmax_le
+                      have hdiv : ((P.q : ℚ) - 1) / P.q ≤ _ :=
+                        div_le_div_of_nonneg_right hmax_le hqR'.le
+                      have hq_id : 1 - ((P.q : ℚ) - 1) / P.q = 1 / P.q := by
+                        field_simp [hqR'.ne']; ring
+                      linarith
+                    exact_mod_cast hq_le
+                  have h4q : 4 / (P.q : ℝ) ≤ 4 / 32 :=
+                    div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
+                  have h1q : 1 / (P.q : ℝ) ≤ 1 / 32 :=
+                    div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
+                  have hq_sub2 : ((P.q : ℝ) - 2) / (P.q : ℝ) = 1 - 2 / (P.q : ℝ) := by
+                    field_simp [hqR_pos.ne']; ring
+                  linarith
+                · have hVA_le : (V_empQ P.q (fun r => mainSig P (xs r).1 mIdx) : ℝ) ≤ 0 := by
+                    have hq_le : V_empQ P.q (fun r => mainSig P (xs r).1 mIdx) ≤ 0 := by
+                      unfold V_empQ
+                      exact le_trans (min_le_right _ _) (sub_nonpos.mpr hnu)
+                    exact_mod_cast hq_le
+                  have hpr2 : 2 / (P.q : ℝ) ≤ pr₁ mIdx := by
+                    refine le_trans ?_ hpr_ge
+                    refine div_le_div_of_nonneg_right ?_ hqR_pos.le
+                    exact_mod_cast hbad_ge
+                  have h2_eq : (2 : ℝ) / (P.q : ℝ) = 2 * (1 / (P.q : ℝ)) := by ring
+                  linarith
+              have ha_m : 64 ≤ (P.aSig mIdx.1 : ℝ) * (1 / (P.q : ℝ)) := by
+                unfold CompilerParams.aSig CompilerParams.wSig
+                have hw : (1 : ℝ) ≤ ((2 ^ mIdx.1 : ℕ) : ℝ) := by
+                  exact_mod_cast Nat.one_le_pow _ _ (by norm_num)
+                have heq : ((64 * P.q * 2 ^ mIdx.1 : ℕ) : ℝ) * (1 / (P.q : ℝ)) =
+                    64 * ((2 ^ mIdx.1 : ℕ) : ℝ) := by
+                  push_cast; field_simp [hqR_pos.ne']
+                rw [heq]; linarith
+              have hterm_ge : 2 ≤ (P.aSig mIdx.1 : ℝ) * E₁ mIdx := by
+                calc
+                  (2 : ℝ) ≤ 64 := by norm_num
+                  _ ≤ (P.aSig mIdx.1 : ℝ) * (1 / (P.q : ℝ)) := ha_m
+                  _ ≤ (P.aSig mIdx.1 : ℝ) * E₁ mIdx :=
+                    mul_le_mul_of_nonneg_left hEm_ge (Nat.cast_nonneg _)
+              exact le_trans hterm_ge (Finset.single_le_sum
+                (fun ℓ _ => mul_nonneg (Nat.cast_nonneg _) (hE₁_nn ℓ)) (Finset.mem_univ mIdx))
+        rcases hpsi_cmp with hpsi_le | hsum_ge
+        · have hsum_nn : 0 ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ :=
+            Finset.sum_nonneg (fun ℓ _ => mul_nonneg (Nat.cast_nonneg _) (hE₁_nn ℓ))
+          have heps_nn2 : 0 ≤ (P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T)
+              (wordNameIdx T) T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ)) :=
+            mul_nonneg heps_nn (sub_nonneg.mpr hpsi_le)
+          linarith
+        · linarith [abs_lt.mp heps_diff_bd]
+      · have hhex : ∃ ℓ₀ : Fin P.lSig,
+            F_R (fun x => ∑ mc, if mc.2 ℓ₀ = x then ν₁ mc else 0) ≠
+              (F_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) : ℝ) := by
+          by_contra hno
+          exact hzc (fun ℓ => by
+            dsimp only [zc₁]
+            by_contra hne
+            exact hno ⟨ℓ, hne⟩)
+        have hsum_ge := probe_hzc_ne_ge_two_3_1 P hq_pos xs ν₁ hν₁ hnear hqA₁_eq hVA_eq hhex
+        linarith [abs_lt.mp heps_diff_bd]
+    · have hprobe_negK : probePsiQ T P xs = -(P.K : ℚ) := by
+        unfold probePsiQ; dsimp only
+        have hnot : (List.finRange P.lSig).all
+            (fun ℓ => isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = false :=
+          Bool.eq_false_iff.mpr hnear
+        simp [hnot]
+      have hsum_nn : 0 ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ :=
+        Finset.sum_nonneg (fun ℓ _ => mul_nonneg (Nat.cast_nonneg _) (hE₁_nn ℓ))
+      have hpsi_ge : -(P.K : ℝ) ≤ psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
+          T.accept j0 zr₁ zc₁ := (abs_le.mp hpsi_bd).1
+      have hprobe_eqR : (probePsiQ T P xs : ℝ) = -(P.K : ℝ) := by
+        rw [hprobe_negK]; push_cast; rfl
+      have heps_nn2 : 0 ≤ (P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T)
+          (wordNameIdx T) T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ)) :=
+        mul_nonneg heps_nn (by linarith)
+      linarith
+  linarith
+
+private lemma probe_domination_3_1 (T : PermTest) (P : CompilerParams)
+    (hm : P.mWords = T.words.length) (hn : P.nOps = totalOps T)
+    (hr : P.numRels = (opRelList T).length) (hq_pos : 0 < P.q) (hM0_pos : 0 < P.M0)
+    (j0 γ0 : ℕ) (hj0 : j0 < 9 ^ P.mWords)
+    (μ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) (hμ : IsProbDist μ)
+    (hmarker : ∀ m c, μ (m, c) ≠ 0 →
+      (c ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩).1 =
+        affineMarker P.q j0 γ0 (mainRaw P m.1 3).1)
+    (qIdx : Fin (P.M0 * P.M0 + P.M0 ^ P.q)) (hq_lt : ¬ qIdx.1 < P.M0 * P.M0) :
+    mainBayesLoss T P qIdx (margLeft μ) ≤ domRhsFn T P hq_pos j0 μ := by
+  classical
+  let p_main := margLeft μ
+  have hp_main : IsProbDist p_main := margLeft_isProbDist hμ
+  let pIdx := qIdx.1 - P.M0 * P.M0
+  let xs : Fin P.q → Fin P.M0 := natToTuple hM0_pos P.q pIdx
+  by_cases hval : isValidProbe P xs = true
+  · have htag : ∀ r1 r2 : Fin P.q, mainTag P (xs r1).1 = mainTag P (xs r2).1 → r1 = r2 := by
+      have h1 := hval
+      unfold isValidProbe at h1
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at h1
+      exact h1.1
+    have hraw_all : ∀ s : Fin 4,
+        isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 s) = true ∨
+        isLatinTuple P.q (fun r => mainRaw P (xs r).1 s) = true := by
+      have h1 := hval
+      unfold isValidProbe at h1
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at h1
+      exact h1.2
+    have xs_inj : Function.Injective xs := fun r1 r2 heq =>
+      htag r1 r2 (congrArg (fun m => mainTag P m.1) heq)
+    have hne_q : (Finset.univ : Finset (Fin P.q)).Nonempty := fin_univ_nonempty hq_pos
+    obtain ⟨r_min, _, hr_min⟩ := Finset.exists_mem_eq_inf' hne_q (fun r => p_main (xs r))
+    let p_min : ℝ := p_main (xs r_min)
+    let u : ℝ := (P.q : ℝ) * p_min
+    let H : ℝ := (probeHeightQ T P xs : ℝ)
+    have hmbl_u : mainBayesLoss T P qIdx p_main ≤ u * H := by
+      refine le_trans (Finset.inf'_le _ (Finset.mem_univ r_min)) ?_
+      have hcostQ : ∀ m : Fin P.M0, mainQuestionCostQ T P m.1 qIdx.1 r_min.1 =
+          if m = xs r_min then (P.q : ℚ) * probeHeightQ T P xs else 0 := by
+        intro m; unfold mainQuestionCostQ
+        rw [ite_cond_eq_false _ _ (eq_false hq_lt)]
+        change (if isValidProbe P xs then
+            if hact : r_min.1 < P.q then
+              if (xs ⟨r_min.1, hact⟩).1 = m.1 then (P.q : ℚ) * probeHeightQ T P xs else 0
+            else 0 else 0) = _
+        rw [ite_cond_eq_true _ _ (eq_true hval)]
+        simp only [r_min.2, ↓reduceDIte, Fin.eta]
+        by_cases hm : m = xs r_min
+        · subst hm; simp only [↓reduceIte]
+        · have hne : (xs r_min).1 ≠ m.1 := fun h => hm (Fin.ext h.symm)
+          rw [ite_cond_eq_false _ _ (eq_false hne), ite_cond_eq_false _ _ (eq_false hm)]
+      have hcost : ∀ m : Fin P.M0, p_main m * (mainQuestionCostQ T P m.1 qIdx.1 r_min.1 : ℝ) =
+          if m = xs r_min then u * H else 0 := by
+        intro m; rw [hcostQ m]
+        by_cases hm : m = xs r_min
+        · subst hm; simp only [↓reduceIte, Rat.cast_mul, Rat.cast_natCast]; dsimp [u, p_min, H]
+          ring
+        · simp only [hm, ↓reduceIte, Rat.cast_zero, mul_zero]
+      simp_rw [hcost]
+      simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
+      exact le_rfl
+    have hprobe_bds := probeHeightQ_bounds T P hm hn hr xs
+    have hH_pos : 0 < H := by dsimp [H]; exact_mod_cast hprobe_bds.1
+    by_cases hu0 : u = 0
+    · have hmbl0 : mainBayesLoss T P qIdx p_main ≤ 0 := by simpa [hu0] using hmbl_u
+      exact le_trans hmbl0 (domRhsFn_pos_3_1 T P hm hn hr hq_pos j0 μ hμ)
+    · have hp_min_nn : 0 ≤ p_min := hp_main.1 (xs r_min)
+      have hqR_pos : (0 : ℝ) < P.q := Nat.cast_pos.mpr hq_pos
+      have hp_min_pos : 0 < p_min := by
+        have hu_ne : u ≠ 0 := hu0
+        dsimp [u] at hu_ne
+        have hne0 : p_min ≠ 0 := fun h => hu_ne (by rw [h, mul_zero])
+        exact lt_of_le_of_ne hp_min_nn hne0.symm
+      have hp_xs_pos : ∀ r : Fin P.q, 0 < p_main (xs r) := fun r => by
+        have hle : p_min ≤ p_main (xs r) := by
+          dsimp [p_min]; rw [← hr_min]
+          exact Finset.inf'_le (fun r' => p_main (xs r')) (Finset.mem_univ r)
+        exact lt_of_lt_of_le hp_min_pos hle
+      let ν₁ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ := fun mc =>
+        if ∃ r : Fin P.q, xs r = mc.1 then
+          (1 / ((P.q : ℝ) * p_main mc.1)) * μ mc
+        else 0
+      have himg_eq : Finset.univ.filter (fun m : Fin P.M0 => ∃ r : Fin P.q, xs r = m) =
+          Finset.univ.image xs := by
+        ext m; simp [eq_comm]
+      have hν₁_sum_m : ∀ m : Fin P.M0, (∑ c : Fin P.lSig → Fin P.q, ν₁ (m, c)) =
+          if ∃ r : Fin P.q, xs r = m then 1 / (P.q : ℝ) else 0 := by
+        intro m
+        by_cases hex : ∃ r : Fin P.q, xs r = m
+        · obtain ⟨r, hr_eq⟩ := hex
+          have hm_pos : 0 < p_main m := by rw [← hr_eq]; exact hp_xs_pos r
+          have hex' : ∃ r' : Fin P.q, xs r' = m := ⟨r, hr_eq⟩
+          simp only [ν₁, hex', ↓reduceIte, ← Finset.mul_sum]
+          have hp_eq : (∑ c, μ (m, c)) = p_main m := rfl
+          rw [hp_eq]
+          field_simp [hqR_pos.ne', hm_pos.ne']
+        · simp [ν₁, hex]
+      have hν₁ : IsProbDist ν₁ := by
+        refine ⟨fun mc => ?_, ?_⟩
+        · dsimp [ν₁]
+          split_ifs with hex
+          · obtain ⟨r, hr_eq⟩ := hex
+            have hm_pos : 0 < p_main mc.1 := by rw [← hr_eq]; exact hp_xs_pos r
+            exact mul_nonneg (by positivity) (hμ.1 mc)
+          · exact le_rfl
+        · rw [Fintype.sum_prod_type]
+          simp_rw [hν₁_sum_m]
+          rw [← Finset.sum_filter, himg_eq, Finset.sum_image (fun r1 _ r2 _ h => xs_inj h)]
+          simp only [Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one_div,
+            div_self hqR_pos.ne']
+      have hν₁_supp : ∀ mc, ν₁ mc ≠ 0 → (∃ r : Fin P.q, xs r = mc.1) ∧ μ mc ≠ 0 := by
+        intro mc hmc
+        have hex : ∃ r : Fin P.q, xs r = mc.1 := by
+          by_contra hno
+          exact hmc (by dsimp [ν₁]; rw [ite_cond_eq_false _ _ (eq_false hno)])
+        refine ⟨hex, fun h0 => hmc ?_⟩
+        dsimp [ν₁]; rw [ite_cond_eq_true _ _ (eq_true hex), h0, mul_zero]
+      have hsub : ∀ mc, u * ν₁ mc ≤ μ mc := by
+        intro mc; dsimp [ν₁]
+        split_ifs with hex
+        · obtain ⟨r, hr_eq⟩ := hex
+          have hp_le : p_min ≤ p_main mc.1 := by
+            dsimp [p_min]; rw [← hr_eq, ← hr_min]
+            exact Finset.inf'_le (fun r' => p_main (xs r')) (Finset.mem_univ r)
+          have hm_pos : 0 < p_main mc.1 := lt_of_lt_of_le hp_min_pos hp_le
+          have hdiv : u * (1 / ((P.q : ℝ) * p_main mc.1)) ≤ 1 := by
+            dsimp [u]
+            calc
+              (P.q : ℝ) * p_min * (1 / ((P.q : ℝ) * p_main mc.1)) =
+                  p_min / p_main mc.1 := by field_simp [hqR_pos.ne', hm_pos.ne']
+              _ ≤ 1 := (div_le_one hm_pos).mpr hp_le
+          rw [← mul_assoc]
+          calc
+            u * (1 / ((P.q : ℝ) * p_main mc.1)) * μ mc ≤ 1 * μ mc :=
+              mul_le_mul_of_nonneg_right hdiv (hμ.1 mc)
+            _ = μ mc := one_mul _
+        · rw [mul_zero]; exact hμ.1 mc
+      have hH_lip : 3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ) ≤ H := by
+        have hSa_nn : (0 : ℝ) ≤ P.Sa := Nat.cast_nonneg _
+        have hK_nn : (0 : ℝ) ≤ P.K := Nat.cast_nonneg _
+        have hB_eq : (P.B : ℝ) = 100 * ((P.Sa : ℝ) + (P.K : ℝ) + 1) := by
+          unfold CompilerParams.B; push_cast; rfl
+        have hosc : ∀ ℓ : Fin P.lSig,
+            |V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) -
+              V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ))| ≤ 2 := by
+          intro ℓ
+          have hb1 := V_empQ_bounds hq_pos (fun r => mainSig P (xs r).1 ℓ)
+          have hb2 := V_empQ_bounds hq_pos (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ))
+          have hqinv : 1 / (P.q : ℚ) ≤ 1 := by
+            have hq1 : (1 : ℚ) ≤ P.q := by exact_mod_cast le_trans (by norm_num) P.q_ge_32
+            exact div_le_one_of_le₀ hq1 (by positivity)
+          rw [abs_le]; constructor <;> linarith
+        have hsum_abs : |∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℚ) *
+            (V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) -
+              V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ)))| ≤ 2 * (P.Sa : ℚ) := by
+          refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
+          calc
+            ∑ ℓ : Fin P.lSig, _ ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℚ) * 2 := by
+                refine Finset.sum_le_sum (fun ℓ _ => ?_)
+                rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
+                exact mul_le_mul_of_nonneg_left (hosc ℓ) (Nat.cast_nonneg _)
+            _ = 2 * (P.Sa : ℚ) := by
+                rw [← Finset.sum_mul, mul_comm]
+                unfold CompilerParams.Sa
+                rw [Fin.sum_univ_eq_sum_range (fun ℓ : ℕ => (P.aSig ℓ : ℚ))]
+                push_cast; rfl
+        have hpsi_bd : |P.eps * probePsiQ T P xs| < 1 := by
+          rw [abs_mul, abs_of_pos P.eps_pos]
+          exact lt_of_le_of_lt
+            (mul_le_mul_of_nonneg_left (abs_probePsiQ_le_K T P hm hn hr xs) P.eps_pos.le)
+            P.eps_mul_K_lt_one
+        have hsumR : -2 * (P.Sa : ℝ) ≤ (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+            ((V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ) -
+              (V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ)) : ℝ))) := by
+          have h1 := (abs_le.mp hsum_abs).1
+          have h1R : -2 * (P.Sa : ℝ) ≤ ((∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℚ) *
+              (V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) -
+                V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ)))) : ℝ) := by
+            exact_mod_cast h1
+          push_cast at h1R; linarith
+        have hpsiR : -1 < (P.eps : ℝ) * (probePsiQ T P xs : ℝ) := by
+          have h1 : (-1 : ℝ) < (P.eps * probePsiQ T P xs : ℝ) := by
+            exact_mod_cast (abs_lt.mp hpsi_bd).1
+          push_cast at h1; exact h1
+        have hH_def : H = (P.B : ℝ) + (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
+            ((V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ) -
+              (V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ)) : ℝ))) +
+            (P.eps : ℝ) * (probePsiQ T P xs : ℝ) := by
+          dsimp [H]; unfold probeHeightQ; push_cast; rfl
+        linarith
+      have hcontact : H ≤ domRhsFn T P hq_pos j0 ν₁ :=
+        probe_hcontact_3_1 T P hm hn hr hq_pos j0 γ0 hj0 μ hmarker xs xs_inj hraw_all ν₁ hν₁
+          hν₁_supp hν₁_sum_m
+      exact peel_domination_3_1 T P hm hn hr hq_pos j0 qIdx μ ν₁ hμ hν₁ u H hsub hH_lip
+        hcontact hmbl_u
+  · have hzero : ∑ m : Fin P.M0, p_main m *
+        (mainQuestionCostQ T P m.1 qIdx.1 (⟨0, hq_pos⟩ : Fin P.q).1 : ℝ) = 0 := by
+      refine Finset.sum_eq_zero (fun m _ => ?_)
+      have hcostQ : mainQuestionCostQ T P m.1 qIdx.1 (⟨0, hq_pos⟩ : Fin P.q).1 = 0 := by
+        unfold mainQuestionCostQ
+        rw [ite_cond_eq_false _ _ (eq_false hq_lt)]
+        change (if isValidProbe P xs then _ else 0) = 0
+        exact ite_cond_eq_false _ _ (eq_false hval)
+      rw [hcostQ, Rat.cast_zero, mul_zero]
+    have hmbl0 : mainBayesLoss T P qIdx p_main ≤ 0 :=
+      le_trans (Finset.inf'_le _ (Finset.mem_univ ⟨0, hq_pos⟩)) (le_of_eq hzero)
+    exact le_trans hmbl0 (domRhsFn_pos_3_1 T P hm hn hr hq_pos j0 μ hμ)
 
 /-- Expected main question loss bounded uniformly by §3.4 Eq. `(3.1)` for arbitrary posteriors. -/
 theorem one_coord_domination_3_1 (T : PermTest) (P : CompilerParams)
@@ -2753,1957 +4823,14 @@ theorem one_coord_domination_3_1 (T : PermTest) (P : CompilerParams)
       ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
         (probDisagree ℓ + V_R hq_pos (p_C ℓ) - V_R hq_pos (p_raw (sigRawSlot P ℓ))) +
       (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0 zRaw zC := by
-  classical
   intro hq_pos p_main p_A p_raw p_C probDisagree zRaw zC
-  -- First, basic nonnegativity and bounds for `V_R`, `F_R`, and `E_ℓ`:
-  have hp_main : IsProbDist p_main := margLeft_isProbDist hμ
-  have hp_A : ∀ ℓ, IsProbDist (p_A ℓ) := fun ℓ => by
-    refine ⟨fun x => Finset.sum_nonneg (fun m _ => by split_ifs <;> [exact hp_main.1 m; exact
-        le_rfl]),
-      ?_⟩
-    change ∑ x : Fin P.q, ∑ m : Fin P.M0, (if mainSig P m.1 ℓ = x then p_main m else 0) = 1
-    rw [Finset.sum_comm]
-    simp [hp_main.2]
-  have hp_raw : ∀ s, IsProbDist (p_raw s) := fun s => by
-    refine ⟨fun x => Finset.sum_nonneg (fun m _ => by split_ifs <;> [exact hp_main.1 m; exact
-        le_rfl]),
-      ?_⟩
-    change ∑ x : Fin P.q, ∑ m : Fin P.M0, (if mainRaw P m.1 s = x then p_main m else 0) = 1
-    rw [Finset.sum_comm]
-    simp [hp_main.2]
-  have hp_C : ∀ ℓ, IsProbDist (p_C ℓ) := fun ℓ => by
-    refine ⟨fun x => Finset.sum_nonneg (fun mc _ => by split_ifs <;> [exact hμ.1 mc; exact le_rfl]),
-      ?_⟩
-    change ∑ x : Fin P.q, ∑ mc, (if mc.2 ℓ = x then μ mc else 0) = 1
-    rw [Finset.sum_comm]
-    simp [hμ.2]
-  have hE_nonneg : ∀ (ν : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) (hν : IsProbDist ν)
-      (ℓ : Fin P.lSig),
-      let pm := margLeft ν
-      let qA : Fin P.q → ℝ := fun x => ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then pm m else 0
-      let qC : Fin P.q → ℝ := fun x => ∑ mc, if mc.2 ℓ = x then ν mc else 0
-      let pr : ℝ := ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0
-      0 ≤ pr + V_R hq_pos qC - V_R hq_pos qA := by
-    intro ν hν ℓ pm qA qC pr
-    have hpm := margLeft_isProbDist hν
-    have hqA : IsProbDist qA := ⟨fun x => Finset.sum_nonneg (fun m _ => by
-      split_ifs <;> [exact hpm.1 m; exact le_rfl]), by
-      dsimp [qA, pm]; rw [Finset.sum_comm]; simp [hpm.2]⟩
-    have hqC : IsProbDist qC := ⟨fun x => Finset.sum_nonneg (fun mc _ => by
-      split_ifs <;> [exact hν.1 mc; exact le_rfl]), by
-      dsimp [qC]; rw [Finset.sum_comm]; simp [hν.2]⟩
-    let γ : Fin P.q × Fin P.q → ℝ := fun ab =>
-      ∑ mc, if mainSig P mc.1.1 ℓ = ab.1 ∧ mc.2 ℓ = ab.2 then ν mc else 0
-    have hγ : IsProbDist γ := ⟨fun ab => Finset.sum_nonneg (fun mc _ => by
-        split_ifs <;> [exact hν.1 mc; exact le_rfl]), by
-      dsimp [γ]
-      rw [Fintype.sum_prod_type]
-      rw [Finset.sum_comm]
-      have hs : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
-          ∑ a : Fin P.q, ∑ b : Fin P.q,
-            (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) = ν mc := by
-        intro mc
-        calc
-          ∑ a : Fin P.q, ∑ b : Fin P.q,
-              (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0)
-              = ∑ a : Fin P.q, (if mainSig P mc.1.1 ℓ = a then
-                  ∑ b : Fin P.q, (if mc.2 ℓ = b then ν mc else 0) else 0) := by
-                refine Finset.sum_congr rfl (fun a _ => ?_)
-                by_cases ha : mainSig P mc.1.1 ℓ = a <;> simp [ha]
-          _ = ν mc := by simp [Finset.sum_ite_eq]
-      calc
-        ∑ x : Fin P.q, ∑ x_1 : Fin P.q, ∑ mc,
-            (if mainSig P mc.1.1 ℓ = x ∧ mc.2 ℓ = x_1 then ν mc else 0)
-            = ∑ x : Fin P.q, ∑ mc, ∑ x_1 : Fin P.q,
-                (if mainSig P mc.1.1 ℓ = x ∧ mc.2 ℓ = x_1 then ν mc else 0) :=
-              Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
-        _ = ∑ mc, ∑ x : Fin P.q, ∑ x_1 : Fin P.q,
-              (if mainSig P mc.1.1 ℓ = x ∧ mc.2 ℓ = x_1 then ν mc else 0) := Finset.sum_comm
-        _ = ∑ mc, ν mc := Finset.sum_congr rfl (fun mc _ => hs mc)
-        _ = 1 := hν.2⟩
-    have hmL : margLeft γ = qA := by
-      ext a
-      dsimp [margLeft, γ, qA, pm]
-      simp_rw [Fintype.sum_prod_type]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun m _ => ?_)
-      by_cases hma : mainSig P m.1 ℓ = a
-      · simp only [hma, true_and, ↓reduceIte]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl (fun c _ => by
-          simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte])
-      · simp [hma]
-    have hmR : margRight γ = qC := by
-      ext b
-      dsimp [margRight, γ, qC]
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl (fun mc _ => ?_)
-      by_cases hcb : mc.2 ℓ = b
-      · simp [hcb]
-      · simp [hcb]
-    have hpr_eq : ∑ ab : Fin P.q × Fin P.q, (if ab.1 ≠ ab.2 then γ ab else 0) = pr := by
-      dsimp [γ, pr]
-      rw [Fintype.sum_prod_type]
-      calc
-        ∑ a : Fin P.q, ∑ b : Fin P.q, (if a ≠ b then ∑ mc,
-            (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) else 0)
-            = ∑ mc, ∑ a : Fin P.q, ∑ b : Fin P.q, (if a ≠ b then
-                (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) else 0) := by
-              have hpull : ∀ a b : Fin P.q, (if a ≠ b then ∑ mc,
-                  (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) else 0) =
-                  ∑ mc, (if a ≠ b then
-                    (if mainSig P mc.1.1 ℓ = a ∧ mc.2 ℓ = b then ν mc else 0) else 0) :=
-                fun a b => by by_cases h : a ≠ b <;> simp [h]
-              simp_rw [hpull]
-              rw [Finset.sum_congr rfl (fun _ _ => Finset.sum_comm), Finset.sum_comm]
-        _ = ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0 := by
-              refine Finset.sum_congr rfl (fun mc _ => ?_)
-              have hinner : ∀ x : Fin P.q,
-                  (∑ y : Fin P.q, if x ≠ y then
-                    (if mainSig P mc.1.1 ℓ = x ∧ mc.2 ℓ = y then ν mc else 0) else 0) =
-                  if mainSig P mc.1.1 ℓ = x then
-                    (if x ≠ mc.2 ℓ then ν mc else 0) else 0 := by
-                intro x
-                by_cases hax : mainSig P mc.1.1 ℓ = x
-                · subst hax
-                  rw [Finset.sum_eq_single (mc.2 ℓ)]
-                  · simp
-                  · intro y _ hyb; simp [Ne.symm hyb]
-                  · intro hb; exact absurd (Finset.mem_univ (mc.2 ℓ)) hb
-                · simp [hax]
-              simp_rw [hinner]
-              rw [Finset.sum_eq_single (mainSig P mc.1.1 ℓ)]
-              · simp
-              · intro x _ hxa; simp [Ne.symm hxa]
-              · intro ha; exact absurd (Finset.mem_univ (mainSig P mc.1.1 ℓ)) ha
-    have htv := tvDist_marginal_le_prob_ne hγ
-    rw [hmL, hmR, hpr_eq] at htv
-    have hlip := V_R_lip hq_pos hqA hqC
-    rw [abs_le] at hlip
-    linarith
-  -- Define RHS as a functional on arbitrary probability distributions `ν`:
-  let rhsFn : (Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ) → ℝ := fun ν =>
-    let pm := margLeft ν
-    let qraw : Fin 4 → Fin P.q → ℝ := fun s x => ∑ m : Fin P.M0, if mainRaw P m.1 s =
-        x then pm m else 0
-    let qC : Fin P.lSig → Fin P.q → ℝ := fun ℓ x => ∑ mc, if mc.2 ℓ = x then ν mc else 0
-    let pr : Fin P.lSig → ℝ := fun ℓ => ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0
-    let zr : Fin 3 → ℝ := fun i => F_R (qraw ⟨i.1, by omega⟩)
-    let zc : Fin (3 * (P.nOps - 1) + 1) → ℝ := fun ℓ =>
-      F_R (qC ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)
-    (P.B : ℝ) + ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-      (pr ℓ + V_R hq_pos (qC ℓ) - V_R hq_pos (qraw (sigRawSlot P ℓ))) +
-      (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0 zr zc
-  -- Step 1: Show `0 ≤ rhsFn ν` for EVERY `ν` (`IsProbDist`), AND prove TV-Lipschitz of `rhsFn`!
-  have hrhs_pos : ∀ ν, IsProbDist ν → 0 ≤ rhsFn ν := by
-    intro ν hν
-    dsimp [rhsFn]
-    set pm := margLeft ν
-    have hpm := margLeft_isProbDist hν
-    have hqr : ∀ s, IsProbDist (fun x => ∑ m : Fin P.M0, if mainRaw P m.1 s = x then pm m else 0) :=
-      fun s => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hpm.1 _; exact
-          le_rfl]),
-        by dsimp [pm]; rw [Finset.sum_comm]; simp [hpm.2]⟩
-    have hqc : ∀ ℓ, IsProbDist (fun x => ∑ mc, if mc.2 ℓ = x then ν mc else 0) :=
-      fun ℓ => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν.1 _; exact
-          le_rfl]),
-        by rw [Finset.sum_comm]; simp [hν.2]⟩
-    have hsum_osc : -2 * (P.Sa : ℝ) ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-        ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0) +
-          V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν mc else 0) -
-          V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x then pm m else 0)) := by
-      calc
-        -2 * (P.Sa : ℝ) = ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * (-2) := by
-            rw [← Finset.sum_mul]
-            have hSa_eq : (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ)) = (P.Sa : ℝ) := by
-              unfold CompilerParams.Sa
-              rw [Fin.sum_univ_eq_sum_range (fun ℓ : ℕ => (P.aSig ℓ : ℝ))]
-              push_cast; rfl
-            rw [hSa_eq]; ring
-        _ ≤ _ := by
-            refine Finset.sum_le_sum (fun ℓ _ => mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _))
-            have hpr_nn : 0 ≤ ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν mc else 0 :=
-              Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν.1 _; exact le_rfl])
-            have hv1 := V_R_bounds hq_pos (hqc ℓ)
-            have hv2 := V_R_bounds hq_pos (hqr (sigRawSlot P ℓ))
-            have hq_le1 : 1 / (P.q : ℝ) ≤ 1 := by
-              have : (1 : ℝ) ≤ (P.q : ℝ) := by exact_mod_cast le_trans (by norm_num) P.q_ge_32
-              exact div_le_one_of_le₀ this (by positivity)
-            linarith
-    have hpsi_bd : |psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
-        (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then pm m else 0))
-        (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩ = x
-          then ν mc else 0))| ≤ (P.K : ℝ) :=
-      abs_psiPolyR_le_K T P hm hn hr j0 (fun i => F_R_bounds _) (fun ℓ => F_R_bounds _)
-    have heps_bd : (P.eps : ℝ) * |psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
-        (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then pm m else 0))
-        (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩ = x
-          then ν mc else 0))| < 1 := by
-      have h1 := mul_le_mul_of_nonneg_left hpsi_bd (Rat.cast_nonneg.mpr P.eps_pos.le)
-      have h2 : (P.eps : ℝ) * (P.K : ℝ) < 1 := by exact_mod_cast P.eps_mul_K_lt_one
-      exact lt_of_le_of_lt h1 h2
-    have heps_gt : -1 < (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
-        T.accept j0
-        (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then pm m else 0))
-        (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩ = x
-          then ν mc else 0)) := by
-      have heps_abs : |(P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
-          T.accept j0
-          (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then pm m else 0))
-          (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩
-            = x then ν mc else 0))| < 1 := by
-        rw [abs_mul, abs_of_nonneg (Rat.cast_nonneg.mpr P.eps_pos.le)]
-        exact heps_bd
-      exact (abs_lt.mp heps_abs).1
-    have hB_eq : (P.B : ℝ) = 100 * ((P.Sa : ℝ) + (P.K : ℝ) + 1) := by
-      unfold CompilerParams.B; push_cast; rfl
-    have hSa_nn : (0 : ℝ) ≤ P.Sa := Nat.cast_nonneg _
-    have hK_nn : (0 : ℝ) ≤ P.K := Nat.cast_nonneg _
-    linarith
-  -- Wait: first complete Lipschitz bound + uniform contact lemmas!
-  -- Actually let's check TV-Lipschitz bound of `rhsFn`:
-  have hrhs_lip : ∀ ν₁ ν₂ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ,
-      IsProbDist ν₁ → IsProbDist ν₂ →
-      |rhsFn ν₁ - rhsFn ν₂| ≤ (3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ)) * tvDist ν₁ ν₂ := by
-    intro ν₁ ν₂ hν₁ hν₂
-    have hpm₁ := margLeft_isProbDist hν₁
-    have hpm₂ := margLeft_isProbDist hν₂
-    have htv_pm : tvDist (margLeft ν₁) (margLeft ν₂) ≤ tvDist ν₁ ν₂ := by
-      unfold margLeft tvDist
-      calc
-        (1 / 2 : ℝ) * ∑ m : Fin P.M0, |∑ c, ν₁ (m, c) - ∑ c, ν₂ (m, c)|
-            ≤ (1 / 2 : ℝ) * ∑ m : Fin P.M0, ∑ c, |ν₁ (m, c) - ν₂ (m, c)| := by
-              refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun m _ => ?_)) (by norm_num)
-              rw [← Finset.sum_sub_distrib]
-              exact Finset.abs_sum_le_sum_abs _ _
-        _ = (1 / 2 : ℝ) * ∑ mc, |ν₁ mc - ν₂ mc| := by rw [Fintype.sum_prod_type]
-    have htv_raw : ∀ s : Fin 4, tvDist
-        (fun x => ∑ m, if mainRaw P m.1 s = x then margLeft ν₁ m else 0)
-        (fun x => ∑ m, if mainRaw P m.1 s = x then margLeft ν₂ m else 0) ≤ tvDist ν₁ ν₂ := by
-      intro s
-      exact le_trans (tvDist_pushforward_le hpm₁.1 hpm₂.1 (fun m => mainRaw P m.1 s)) htv_pm
-    have htv_C : ∀ ℓ : Fin P.lSig, tvDist
-        (fun x => ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0)
-        (fun x => ∑ mc, if mc.2 ℓ = x then ν₂ mc else 0) ≤ tvDist ν₁ ν₂ :=
-      fun ℓ => tvDist_pushforward_le hν₁.1 hν₂.1 (fun mc => mc.2 ℓ)
-    have hpr_diff : ∀ ℓ : Fin P.lSig,
-        |(∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
-          (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)| ≤ tvDist ν₁ ν₂ := by
-      intro ℓ
-      let S := Finset.univ.filter (fun mc : Fin P.M0 × (Fin P.lSig → Fin P.q) =>
-        mainSig P mc.1.1 ℓ ≠ mc.2 ℓ)
-      let f : Fin P.M0 × (Fin P.lSig → Fin P.q) → Bool := fun mc =>
-        decide (mainSig P mc.1.1 ℓ ≠ mc.2 ℓ)
-      have hpf := tvDist_pushforward_le hν₁.1 hν₂.1 f
-      have htrue1 : (∑ mc, if f mc = true then ν₁ mc else 0) =
-          ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0 := by
-        refine Finset.sum_congr rfl (fun mc _ => by simp [f])
-      have htrue2 : (∑ mc, if f mc = true then ν₂ mc else 0) =
-          ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0 := by
-        refine Finset.sum_congr rfl (fun mc _ => by simp [f])
-      have hfalse1 : (∑ mc, if f mc = false then ν₁ mc else 0) =
-          1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0 := by
-        have hs : ∑ mc, ((if f mc = true then ν₁ mc else 0) +
-            (if f mc = false then ν₁ mc else 0)) = 1 := by
-          rw [← hν₁.2]; exact Finset.sum_congr rfl (fun mc _ => by cases f mc <;> simp)
-        rw [Finset.sum_add_distrib, htrue1] at hs; linarith
-      have hfalse2 : (∑ mc, if f mc = false then ν₂ mc else 0) =
-          1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0 := by
-        have hs : ∑ mc, ((if f mc = true then ν₂ mc else 0) +
-            (if f mc = false then ν₂ mc else 0)) = 1 := by
-          rw [← hν₂.2]; exact Finset.sum_congr rfl (fun mc _ => by cases f mc <;> simp)
-        rw [Finset.sum_add_distrib, htrue2] at hs; linarith
-      unfold tvDist at hpf
-      have hpf' : (1 / 2 : ℝ) * ∑ x : Bool,
-          |(∑ ω, if f ω = x then ν₁ ω else 0) - (∑ ω, if f ω = x then ν₂ ω else 0)| ≤
-          tvDist ν₁ ν₂ := hpf
-      rw [Fintype.sum_bool, htrue1, htrue2, hfalse1, hfalse2] at hpf'
-      have heq : (1 / 2 : ℝ) * (|(∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
-          (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)| +
-          |(1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
-          (1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)|) =
-          |(∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
-          (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)| := by
-        rw [show (1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
-            (1 - ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0) =
-            -((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) -
-              (∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0)) from by ring, abs_neg]
-        ring
-      linarith
-    have hpsi_d := psiPolyR_lip T P hm hn hr j0
-      (fun i => F_R_bounds _) (fun i => F_R_bounds _)
-      (fun ℓ => F_R_bounds _) (fun ℓ => F_R_bounds _)
-      (fun i => le_trans (F_R_lip _ _) (mul_le_mul_of_nonneg_left (htv_raw ⟨i.1, by omega⟩)
-        (by norm_num)))
-      (fun ℓ => le_trans (F_R_lip _ _) (mul_le_mul_of_nonneg_left
-        (htv_C ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩) (by norm_num)))
-    have hqr1 : ∀ s, IsProbDist (fun x => ∑ m, if mainRaw P m.1 s = x then margLeft ν₁ m else 0) :=
-      fun s => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hpm₁.1 _; exact
-          le_rfl]),
-        by rw [Finset.sum_comm]; simp [hpm₁.2]⟩
-    have hqr2 : ∀ s, IsProbDist (fun x => ∑ m, if mainRaw P m.1 s = x then margLeft ν₂ m else 0) :=
-      fun s => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hpm₂.1 _; exact
-          le_rfl]),
-        by rw [Finset.sum_comm]; simp [hpm₂.2]⟩
-    have hqc1 : ∀ ℓ, IsProbDist (fun x => ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0) :=
-      fun ℓ => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν₁.1 _; exact
-          le_rfl]),
-        by rw [Finset.sum_comm]; simp [hν₁.2]⟩
-    have hqc2 : ∀ ℓ, IsProbDist (fun x => ∑ mc, if mc.2 ℓ = x then ν₂ mc else 0) :=
-      fun ℓ => ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν₂.1 _; exact
-          le_rfl]),
-        by rw [Finset.sum_comm]; simp [hν₂.2]⟩
-    dsimp [rhsFn]
-    have hsum_d : |∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-        ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) +
-          V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0) -
-          V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x
-            then margLeft ν₁ m else 0)) -
-        ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-        ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0) +
-          V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν₂ mc else 0) -
-          V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x
-            then margLeft ν₂ m else 0))| ≤ 3 * (P.Sa : ℝ) * tvDist ν₁ ν₂ := by
-      rw [← Finset.sum_sub_distrib]
-      refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-      calc
-        ∑ ℓ : Fin P.lSig, |(P.aSig ℓ.1 : ℝ) *
-            ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0) +
-              V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0) -
-              V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x
-                then margLeft ν₁ m else 0)) -
-            (P.aSig ℓ.1 : ℝ) *
-            ((∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₂ mc else 0) +
-              V_R hq_pos (fun x => ∑ mc, if mc.2 ℓ = x then ν₂ mc else 0) -
-              V_R hq_pos (fun x => ∑ m, if mainRaw P m.1 (sigRawSlot P ℓ) = x
-                then margLeft ν₂ m else 0))| ≤
-            ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * (3 * tvDist ν₁ ν₂) := by
-          refine Finset.sum_le_sum (fun ℓ _ => ?_)
-          rw [← mul_sub, abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
-          refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-          have hv1 := le_trans (V_R_lip hq_pos (hqc1 ℓ) (hqc2 ℓ)) (htv_C ℓ)
-          have hv2 := le_trans (V_R_lip hq_pos (hqr1 (sigRawSlot P ℓ)) (hqr2 (sigRawSlot P ℓ)))
-            (htv_raw (sigRawSlot P ℓ))
-          have hd3 := hpr_diff ℓ
-          have hsub : ∀ x1 y1 z1 x2 y2 z2 : ℝ, (x1 + y1 - z1) - (x2 + y2 - z2) =
-              (x1 - x2) + (y1 - y2) - (z1 - z2) := fun _ _ _ _ _ _ => by ring
-          have h3tri : ∀ a b c : ℝ, |a + b - c| ≤ |a| + |b| + |c| := fun a b c => by
-            calc
-              |a + b - c| = |(a + b) + (-c)| := by ring_nf
-              _ ≤ |a + b| + |-c| := abs_add_le _ _
-              _ = |a + b| + |c| := by rw [abs_neg]
-              _ ≤ (|a| + |b|) + |c| := add_le_add (abs_add_le a b) le_rfl
-              _ = |a| + |b| + |c| := by ring
-          rw [hsub]
-          exact le_trans (h3tri _ _ _) (by linarith)
-        _ = 3 * (P.Sa : ℝ) * tvDist ν₁ ν₂ := by
-          rw [← Finset.sum_mul]
-          have hSa_eq : (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ)) = (P.Sa : ℝ) := by
-            unfold CompilerParams.Sa
-            rw [Fin.sum_univ_eq_sum_range (fun ℓ : ℕ => (P.aSig ℓ : ℝ))]
-            push_cast; rfl
-          rw [hSa_eq]; ring
-    have heps_d :
-        |(P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
-            (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then margLeft ν₁ m
-              else 0))
-            (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩
-              = x then ν₁ mc else 0)) -
-          (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
-            (fun i => F_R (fun x => ∑ m, if mainRaw P m.1 ⟨i.1, by omega⟩ = x then margLeft ν₂ m
-              else 0))
-            (fun ℓ => F_R (fun x => ∑ mc, if mc.2 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩
-              = x then ν₂ mc else 0))| ≤
-        32 * (P.eps : ℝ) * (P.K : ℝ) * tvDist ν₁ ν₂ := by
-      rw [← mul_sub, abs_mul, abs_of_nonneg (Rat.cast_nonneg.mpr P.eps_pos.le)]
-      have hm1 := mul_le_mul_of_nonneg_left hpsi_d (Rat.cast_nonneg.mpr P.eps_pos.le)
-      linarith
-    have hsplit : ∀ B s1 s2 e1 e2 : ℝ, (B + s1 + e1) - (B + s2 + e2) = (s1 - s2) + (e1 - e2) :=
-      fun _ _ _ _ _ => by ring
-    rw [hsplit]
-    exact le_trans (abs_add_le _ _) (by linarith)
-  have hpeel : ∀ (ν₁ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ), IsProbDist ν₁ →
-      ∀ u H : ℝ, (∀ mc, u * ν₁ mc ≤ μ mc) →
-      3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ) ≤ H → H ≤ rhsFn ν₁ →
-      mainBayesLoss T P qIdx p_main ≤ u * H →
-      mainBayesLoss T P qIdx p_main ≤ rhsFn μ := by
-    intro ν₁ hν₁ u H hsub hH_lip hcontact hmbl
-    have hu_le1 : u ≤ 1 := by
-      calc
-        u = u * 1 := (mul_one u).symm
-        _ = ∑ mc, u * ν₁ mc := by rw [← Finset.mul_sum, hν₁.2]
-        _ ≤ ∑ mc, μ mc := Finset.sum_le_sum (fun mc _ => hsub mc)
-        _ = 1 := hμ.2
-    have htv_le : tvDist μ ν₁ ≤ 1 - u := by
-      unfold tvDist
-      have htri : ∑ mc, |μ mc - ν₁ mc| ≤ ∑ mc, ((μ mc - u * ν₁ mc) + (1 - u) * ν₁ mc) := by
-        refine Finset.sum_le_sum (fun mc _ => ?_)
-        have h1 : 0 ≤ μ mc - u * ν₁ mc := sub_nonneg.mpr (hsub mc)
-        have h2 : 0 ≤ (1 - u) * ν₁ mc := mul_nonneg (sub_nonneg.mpr hu_le1) (hν₁.1 mc)
-        have heq : μ mc - ν₁ mc = (μ mc - u * ν₁ mc) - (1 - u) * ν₁ mc := by ring
-        rw [heq]
-        calc
-          |(μ mc - u * ν₁ mc) - (1 - u) * ν₁ mc|
-              ≤ |μ mc - u * ν₁ mc| + |(1 - u) * ν₁ mc| := abs_sub _ _
-          _ = (μ mc - u * ν₁ mc) + (1 - u) * ν₁ mc := by
-              rw [abs_of_nonneg h1, abs_of_nonneg h2]
-      have hsum_rhs : ∑ mc, ((μ mc - u * ν₁ mc) + (1 - u) * ν₁ mc) = 2 * (1 - u) := by
-        rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, hμ.2, ← Finset.mul_sum,
-          ← Finset.mul_sum, hν₁.2]
-        ring
-      linarith
-    have htv_nn : 0 ≤ tvDist μ ν₁ := tvDist_nonneg _ _
-    have hlip := hrhs_lip μ ν₁ hμ hν₁
-    have hdiff : rhsFn ν₁ - rhsFn μ ≤ |rhsFn μ - rhsFn ν₁| := by
-      rw [abs_sub_comm]; exact le_abs_self _
-    have hmul1 : (3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ)) * tvDist μ ν₁ ≤
-        H * tvDist μ ν₁ :=
-      mul_le_mul_of_nonneg_right hH_lip htv_nn
-    have hH_nn : 0 ≤ H := by
-      have hSa_nn : (0 : ℝ) ≤ P.Sa := Nat.cast_nonneg _
-      have heps_nn : (0 : ℝ) ≤ P.eps := Rat.cast_nonneg.mpr P.eps_pos.le
-      have hK_nn : (0 : ℝ) ≤ P.K := Nat.cast_nonneg _
-      have hepsK_nn : 0 ≤ (P.eps : ℝ) * (P.K : ℝ) := mul_nonneg heps_nn hK_nn
-      linarith
-    have hmul2 : H * tvDist μ ν₁ ≤ H * (1 - u) := mul_le_mul_of_nonneg_left htv_le hH_nn
-    linarith
   have hM0_pos : 0 < P.M0 := by
     unfold CompilerParams.M0
     exact Nat.mul_pos (pow_pos hq_pos _) P.T_tag_pos
-  have heps_lt_one : (P.eps : ℝ) * (P.K : ℝ) < 1 := by exact_mod_cast P.eps_mul_K_lt_one
-  have heps_nn : (0 : ℝ) ≤ P.eps := Rat.cast_nonneg.mpr P.eps_pos.le
-  have hq32R : (32 : ℝ) ≤ P.q := by exact_mod_cast P.q_ge_32
-  have hq_even : 2 ∣ P.q := by
-    unfold CompilerParams.q
-    have hk := P.five_le_kPow
-    have hk1 : P.kPow = (P.kPow - 1) + 1 := by omega
-    rw [hk1, pow_succ]
-    exact ⟨2 ^ (P.kPow - 1), by ring⟩
-  have hq_half : 9 ^ P.mWords ≤ P.q / 2 := by
-    have h29 := P.q_ge_two_nine
-    omega
-  change mainBayesLoss T P qIdx p_main ≤ rhsFn μ
+  change mainBayesLoss T P qIdx p_main ≤ domRhsFn T P hq_pos j0 μ
   by_cases hq_lt : qIdx.1 < P.M0 * P.M0
-  · set m1 := qIdx.1 / P.M0
-    set m2 := qIdx.1 % P.M0
-    by_cases hpair : m1 ≠ m2 ∧ (∀ r : Fin 4, mainRaw P m1 r = mainRaw P m2 r)
-    · let m1Fin : Fin P.M0 := ⟨m1, Nat.div_lt_of_lt_mul hq_lt⟩
-      let m2Fin : Fin P.M0 := ⟨m2, Nat.mod_lt _ hM0_pos⟩
-      have hm_ne : m1Fin ≠ m2Fin := fun h => hpair.1 (congrArg Fin.val h)
-      have hm1_val : m1Fin.1 = m1 := rfl
-      have hm2_val : m2Fin.1 = m2 := rfl
-      let H : ℝ := (pairHeightQ P m1 m2 : ℝ)
-      let a0 : Fin P.q := ⟨0, hq_pos⟩
-      let a1 : Fin P.q := ⟨1, lt_of_lt_of_le (by norm_num) P.q_ge_32⟩
-      have hmbl0 : mainBayesLoss T P qIdx p_main ≤ 2 * H * p_main m1Fin := by
-        refine le_trans (Finset.inf'_le _ (Finset.mem_univ a0)) ?_
-        have hcost : ∀ m : Fin P.M0,
-            p_main m * (mainQuestionCostQ T P m.1 qIdx.1 a0.1 : ℝ) =
-              if m = m1Fin then 2 * H * p_main m1Fin else 0 := by
-          intro m
-          unfold mainQuestionCostQ
-          dsimp only [m1, m2] at hpair ⊢
-          simp only [hq_lt, ↓reduceIte, hpair]
-          by_cases hm1 : m = m1Fin
-          · subst hm1
-            simp only [a0, m1Fin, ↓reduceIte, and_self, true_or, Rat.cast_mul, Rat.cast_ofNat]
-            dsimp [H, m1, m2]; ring
-          · have hne : m.1 ≠ qIdx.1 / P.M0 := fun h => hm1 (Fin.ext h)
-            have hfalse : ¬ ((a0.1 = 0 ∧ m.1 = qIdx.1 / P.M0) ∨
-                (0 < a0.1 ∧ m.1 = qIdx.1 % P.M0)) := by
-              simp [a0, hne]
-            simp [hfalse]
-        simp_rw [hcost]
-        simp
-      have hmbl1 : mainBayesLoss T P qIdx p_main ≤ 2 * H * p_main m2Fin := by
-        refine le_trans (Finset.inf'_le _ (Finset.mem_univ a1)) ?_
-        have hcost : ∀ m : Fin P.M0,
-            p_main m * (mainQuestionCostQ T P m.1 qIdx.1 a1.1 : ℝ) =
-              if m = m2Fin then 2 * H * p_main m2Fin else 0 := by
-          intro m
-          unfold mainQuestionCostQ
-          dsimp only [m1, m2] at hpair ⊢
-          simp only [hq_lt, ↓reduceIte, hpair]
-          by_cases hm2 : m = m2Fin
-          · subst hm2
-            have ha1 : (0 : ℕ) < a1.1 := by dsimp [a1]; omega
-            simp only [m2Fin, ha1, and_self, or_true, ↓reduceIte, Rat.cast_mul, Rat.cast_ofNat]
-            dsimp [H, m1, m2]; ring
-          · have hne : m.1 ≠ qIdx.1 % P.M0 := fun h => hm2 (Fin.ext h)
-            have ha10 : a1.1 ≠ 0 := by dsimp [a1]; omega
-            have hfalse : ¬ ((a1.1 = 0 ∧ m.1 = qIdx.1 / P.M0) ∨
-                (0 < a1.1 ∧ m.1 = qIdx.1 % P.M0)) := by
-              simp [ha10, hne]
-            simp [hfalse]
-        simp_rw [hcost]
-        simp
-      let p1 : ℝ := p_main m1Fin
-      let p2 : ℝ := p_main m2Fin
-      let u : ℝ := 2 * min p1 p2
-      have hmbl_u : mainBayesLoss T P qIdx p_main ≤ u * H := by
-        dsimp [u]
-        by_cases hle : p1 ≤ p2
-        · rw [min_eq_left hle]
-          calc
-            mainBayesLoss T P qIdx p_main ≤ 2 * H * p1 := hmbl0
-            _ = 2 * p1 * H := by ring
-        · have hle2 : p2 ≤ p1 := le_of_not_ge hle
-          rw [min_eq_right hle2]
-          calc
-            mainBayesLoss T P qIdx p_main ≤ 2 * H * p2 := hmbl1
-            _ = 2 * p2 * H := by ring
-      by_cases hu0 : u = 0
-      · have hmbl_le0 : mainBayesLoss T P qIdx p_main ≤ 0 := by
-          simpa [hu0] using hmbl_u
-        exact le_trans hmbl_le0 (hrhs_pos μ hμ)
-      · have hp1_nn : 0 ≤ p1 := hp_main.1 m1Fin
-        have hp2_nn : 0 ≤ p2 := hp_main.1 m2Fin
-        have hu_pos : 0 < u := by
-          dsimp [u] at hu0 ⊢
-          have hmin_nn : 0 ≤ min p1 p2 := le_min hp1_nn hp2_nn
-          have hmin_ne : min p1 p2 ≠ 0 := fun h => hu0 (by rw [h, mul_zero])
-          exact mul_pos (by norm_num) (lt_of_le_of_ne hmin_nn hmin_ne.symm)
-        have hp1_pos : 0 < p1 := lt_of_lt_of_le (by
-          dsimp [u] at hu_pos; exact lt_of_lt_of_le (by linarith) (min_le_left p1 p2))
-          (le_rfl)
-        have hp2_pos : 0 < p2 := lt_of_lt_of_le (by
-          dsimp [u] at hu_pos; exact lt_of_lt_of_le (by linarith) (min_le_right p1 p2))
-          (le_rfl)
-        let ν₁ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ := fun mc =>
-          if mc.1 = m1Fin then (1 / (2 * p1)) * μ (m1Fin, mc.2)
-          else if mc.1 = m2Fin then (1 / (2 * p2)) * μ (m2Fin, mc.2)
-          else 0
-        have hν₁_sum_m : ∀ m : Fin P.M0, (∑ c : Fin P.lSig → Fin P.q, ν₁ (m, c)) =
-            if m = m1Fin then 1 / 2 else if m = m2Fin then 1 / 2 else 0 := by
-          intro m
-          by_cases hm1 : m = m1Fin
-          · subst hm1
-            simp only [ν₁, ↓reduceIte, ← Finset.mul_sum]
-            have hp1_eq : (∑ c, μ (m1Fin, c)) = p1 := rfl
-            rw [hp1_eq]
-            field_simp [hp1_pos.ne']
-          · by_cases hm2 : m = m2Fin
-            · subst hm2
-              simp only [ν₁, hm1, ↓reduceIte, ← Finset.mul_sum]
-              have hp2_eq : (∑ c, μ (m2Fin, c)) = p2 := rfl
-              rw [hp2_eq]
-              field_simp [hp2_pos.ne']
-            · simp [ν₁, hm1, hm2]
-        have hν₁ : IsProbDist ν₁ := by
-          refine ⟨fun mc => ?_, ?_⟩
-          · dsimp [ν₁]
-            split_ifs
-            · exact mul_nonneg (by positivity) (hμ.1 _)
-            · exact mul_nonneg (by positivity) (hμ.1 _)
-            · exact le_rfl
-          · rw [Fintype.sum_prod_type]
-            simp_rw [hν₁_sum_m]
-            have hsplit_ite : ∀ m : Fin P.M0,
-                (if m = m1Fin then (1 / 2 : ℝ) else if m = m2Fin then 1 / 2 else 0) =
-                  (if m = m1Fin then (1 / 2 : ℝ) else 0) +
-                    (if m = m2Fin then (1 / 2 : ℝ) else 0) := by
-              intro m
-              by_cases hm1 : m = m1Fin
-              · subst hm1; simp [hm_ne]
-              · simp [hm1]
-            simp_rw [hsplit_ite]
-            simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-            norm_num
-        have hsub : ∀ mc, u * ν₁ mc ≤ μ mc := by
-          intro mc
-          dsimp [ν₁]
-          split_ifs with hm1 hm2
-          · rw [← mul_assoc]
-            have hle1 : u * (1 / (2 * p1)) ≤ 1 := by
-              dsimp [u]
-              have hdiv : min p1 p2 / p1 ≤ 1 := (div_le_one hp1_pos).mpr (min_le_left _ _)
-              calc
-                2 * min p1 p2 * (1 / (2 * p1)) = min p1 p2 / p1 := by
-                    field_simp [hp1_pos.ne']
-                _ ≤ 1 := hdiv
-            calc
-              u * (1 / (2 * p1)) * μ (m1Fin, mc.2) ≤ 1 * μ (m1Fin, mc.2) :=
-                mul_le_mul_of_nonneg_right hle1 (hμ.1 _)
-              _ = μ mc := by rw [one_mul, ← hm1]
-          · rw [← mul_assoc]
-            have hle1 : u * (1 / (2 * p2)) ≤ 1 := by
-              dsimp [u]
-              have hdiv : min p1 p2 / p2 ≤ 1 := (div_le_one hp2_pos).mpr (min_le_right _ _)
-              calc
-                2 * min p1 p2 * (1 / (2 * p2)) = min p1 p2 / p2 := by
-                    field_simp [hp2_pos.ne']
-                _ ≤ 1 := hdiv
-            calc
-              u * (1 / (2 * p2)) * μ (m2Fin, mc.2) ≤ 1 * μ (m2Fin, mc.2) :=
-                mul_le_mul_of_nonneg_right hle1 (hμ.1 _)
-              _ = μ mc := by rw [one_mul, ← hm2]
-          · rw [mul_zero]; exact hμ.1 mc
-        have hH_lip : 3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ) ≤ H := by
-          have hB_le : (P.B : ℝ) ≤ H := by
-            dsimp [H]; unfold pairHeightQ; push_cast
-            have hsum_nn : 0 ≤ ∑ ℓ : Fin P.lSig,
-                (if mainSig P m1 ℓ = mainSig P m2 ℓ then (0 : ℝ) else (P.aSig ℓ.1 : ℝ)) :=
-              Finset.sum_nonneg (fun _ _ => by split_ifs <;> positivity)
-            linarith
-          have hB_eq : (P.B : ℝ) = 100 * ((P.Sa : ℝ) + (P.K : ℝ) + 1) := by
-            unfold CompilerParams.B; push_cast; rfl
-          have hSa_nn : (0 : ℝ) ≤ P.Sa := Nat.cast_nonneg _
-          have hK_nn : (0 : ℝ) ≤ P.K := Nat.cast_nonneg _
-          linarith
-        have hcontact : H ≤ rhsFn ν₁ := by
-          dsimp [rhsFn]
-          set pm₁ := margLeft ν₁
-          set qraw₁ : Fin 4 → Fin P.q → ℝ := fun s x =>
-            ∑ m : Fin P.M0, if mainRaw P m.1 s = x then pm₁ m else 0
-          set qC₁ : Fin P.lSig → Fin P.q → ℝ := fun ℓ x =>
-            ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0
-          set pr₁ : Fin P.lSig → ℝ := fun ℓ =>
-            ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0
-          set zr₁ : Fin 3 → ℝ := fun i => F_R (qraw₁ ⟨i.1, by omega⟩)
-          set zc₁ : Fin (3 * (P.nOps - 1) + 1) → ℝ := fun ℓ =>
-            F_R (qC₁ ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)
-          have hpm₁ : IsProbDist pm₁ := margLeft_isProbDist hν₁
-          have hpm₁_val : ∀ m : Fin P.M0, pm₁ m =
-              if m = m1Fin then 1 / 2 else if m = m2Fin then 1 / 2 else 0 :=
-            fun m => hν₁_sum_m m
-          have hqraw₁_dirac : ∀ s : Fin 4, qraw₁ s =
-              fun x : Fin P.q => if x = mainRaw P m1 s then 1 else 0 := by
-            intro s
-            ext x
-            dsimp [qraw₁]
-            simp_rw [hpm₁_val]
-            have h1 : ∀ m : Fin P.M0,
-                (if mainRaw P m.1 s = x then
-                  (if m = m1Fin then (1 / 2 : ℝ) else if m = m2Fin then 1 / 2 else 0) else 0) =
-                (if m = m1Fin then (if mainRaw P m1 s = x then 1 / 2 else 0) else 0) +
-                (if m = m2Fin then (if mainRaw P m2 s = x then 1 / 2 else 0) else 0) := by
-              intro m
-              by_cases hm1 : m = m1Fin
-              · subst hm1; simp [hm_ne, hm1_val]
-              · by_cases hm2 : m = m2Fin
-                · subst hm2; simp [hm1, hm2_val]
-                · simp [hm1, hm2]
-            simp_rw [h1]
-            simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-            rw [← hpair.2 s]
-            by_cases hx : x = mainRaw P m1 s
-            · subst hx; simp; norm_num
-            · have hne : mainRaw P m1 s ≠ x := Ne.symm hx
-              simp [hx, hne]
-          have hVraw₁_zero : ∀ s : Fin 4, V_R hq_pos (qraw₁ s) = 0 := fun s => by
-            rw [hqraw₁_dirac s]
-            exact V_R_dirac hq_pos (le_trans (by norm_num) P.q_ge_32) _
-          have hzr₁_zero : ∀ i : Fin 3, zr₁ i = 0 := fun i => by
-            dsimp [zr₁]; rw [hqraw₁_dirac]
-            exact F_R_dirac (le_trans (by norm_num) P.q_ge_32) _
-          have hqc₁_prob : ∀ ℓ : Fin P.lSig, IsProbDist (qC₁ ℓ) := fun ℓ =>
-            ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl]),
-              by dsimp [qC₁]; rw [Finset.sum_comm]; simp [hν₁.2]⟩
-          have hqraw₁_prob : ∀ s : Fin 4, IsProbDist (qraw₁ s) := fun s =>
-            ⟨fun _ => Finset.sum_nonneg (fun _ _ => by split_ifs <;> [exact hpm₁.1 _; exact
-                le_rfl]),
-              by dsimp [qraw₁]; rw [Finset.sum_comm]; simp [hpm₁.2]⟩
-          have hE₁_ge : ∀ ℓ : Fin P.lSig,
-              (if mainSig P m1 ℓ = mainSig P m2 ℓ then (0 : ℝ) else 1 / 2) ≤
-                pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ)) := by
-            intro ℓ
-            rw [hVraw₁_zero, sub_zero]
-            by_cases hsig : mainSig P m1 ℓ = mainSig P m2 ℓ
-            · simp only [hsig, ↓reduceIte]
-              have hqA_dirac : (fun x : Fin P.q =>
-                  ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then pm₁ m else 0) =
-                  fun x => if x = mainSig P m1 ℓ then 1 else 0 := by
-                ext x
-                simp_rw [hpm₁_val]
-                have h1 : ∀ m : Fin P.M0,
-                    (if mainSig P m.1 ℓ = x then
-                      (if m = m1Fin then (1 / 2 : ℝ) else if m = m2Fin then 1 / 2 else 0) else 0) =
-                    (if m = m1Fin then (if mainSig P m1 ℓ = x then 1 / 2 else 0) else 0) +
-                    (if m = m2Fin then (if mainSig P m2 ℓ = x then 1 / 2 else 0) else 0) := by
-                  intro m
-                  by_cases hm1 : m = m1Fin
-                  · subst hm1; simp [hm_ne, hm1_val]
-                  · by_cases hm2 : m = m2Fin
-                    · subst hm2; simp [hm1, hm2_val]
-                    · simp [hm1, hm2]
-                simp_rw [h1]
-                simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-                rw [← hsig]
-                by_cases hx : x = mainSig P m1 ℓ
-                · subst hx; simp; norm_num
-                · have hne : mainSig P m1 ℓ ≠ x := Ne.symm hx
-                  simp [hx, hne]
-              have hEn := hE_nonneg ν₁ hν₁ ℓ
-              have hVA0 : V_R hq_pos (fun x : Fin P.q =>
-                  ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then pm₁ m else 0) = 0 := by
-                rw [hqA_dirac]; exact V_R_dirac hq_pos (le_trans (by norm_num) P.q_ge_32) _
-              dsimp at hEn
-              rw [hVA0, sub_zero] at hEn
-              exact hEn
-            · simp only [hsig, ↓reduceIte]
-              set s1 := mainSig P m1 ℓ
-              set s2 := mainSig P m2 ℓ
-              set q1 : Fin P.q → ℝ := fun x =>
-                ∑ c : Fin P.lSig → Fin P.q, if c ℓ = x then ν₁ (m1Fin, c) else 0
-              set q2 : Fin P.q → ℝ := fun x =>
-                ∑ c : Fin P.lSig → Fin P.q, if c ℓ = x then ν₁ (m2Fin, c) else 0
-              have hq1_nn : ∀ x, 0 ≤ q1 x := fun x =>
-                Finset.sum_nonneg (fun c _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl])
-              have hq2_nn : ∀ x, 0 ≤ q2 x := fun x =>
-                Finset.sum_nonneg (fun c _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl])
-              have hq1_sum : ∑ x : Fin P.q, q1 x = 1 / 2 := by
-                dsimp [q1]; rw [Finset.sum_comm]; simp [hν₁_sum_m m1Fin]
-              have hq2_sum : ∑ x : Fin P.q, q2 x = 1 / 2 := by
-                dsimp [q2]; rw [Finset.sum_comm]; simp [hν₁_sum_m m2Fin]
-              have hqC_eq : ∀ x, qC₁ ℓ x = q1 x + q2 x := by
-                intro x
-                dsimp [qC₁, q1, q2]
-                rw [Fintype.sum_prod_type]
-                have hsplit_m : ∀ m : Fin P.M0,
-                    (∑ c, if c ℓ = x then ν₁ (m, c) else 0) =
-                    (if m = m1Fin then ∑ c, if c ℓ = x then ν₁ (m1Fin, c) else 0 else 0) +
-                    (if m = m2Fin then ∑ c, if c ℓ = x then ν₁ (m2Fin, c) else 0 else 0) := by
-                  intro m
-                  by_cases hm1 : m = m1Fin
-                  · subst hm1; simp [hm_ne]
-                  · by_cases hm2 : m = m2Fin
-                    · subst hm2; simp [hm1]
-                    · simp [hm1, hm2, ν₁]
-                simp_rw [hsplit_m]
-                simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-              have hpr_eq : pr₁ ℓ = 1 - q1 s1 - q2 s2 := by
-                dsimp [pr₁]
-                rw [Fintype.sum_prod_type]
-                have hsplit_m : ∀ m : Fin P.M0,
-                    (∑ c, if mainSig P m.1 ℓ ≠ c ℓ then ν₁ (m, c) else 0) =
-                    (if m = m1Fin then ∑ c, if s1 ≠ c ℓ then ν₁ (m1Fin, c) else 0 else 0) +
-                    (if m = m2Fin then ∑ c, if s2 ≠ c ℓ then ν₁ (m2Fin, c) else 0 else 0) := by
-                  intro m
-                  by_cases hm1 : m = m1Fin
-                  · subst hm1; simp [hm_ne, s1, hm1_val]
-                  · by_cases hm2 : m = m2Fin
-                    · subst hm2; simp [hm1, s2, hm2_val]
-                    · simp [hm1, hm2, ν₁]
-                simp_rw [hsplit_m]
-                simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
-                have h1 : (∑ c, if s1 ≠ c ℓ then ν₁ (m1Fin, c) else 0) = 1 / 2 - q1 s1 := by
-                  have hs : ∑ c, ((if s1 ≠ c ℓ then ν₁ (m1Fin, c) else 0) +
-                      (if c ℓ = s1 then ν₁ (m1Fin, c) else 0)) = 1 / 2 := by
-                    have hsum_c : ∑ c, ν₁ (m1Fin, c) = 1 / 2 := by simpa using hν₁_sum_m m1Fin
-                    rw [← hsum_c]
-                    refine Finset.sum_congr rfl (fun c _ => ?_)
-                    by_cases hc : c ℓ = s1 <;> simp [hc, Ne.symm]
-                  rw [Finset.sum_add_distrib] at hs
-                  dsimp [q1]
-                  linarith
-                have h2 : (∑ c, if s2 ≠ c ℓ then ν₁ (m2Fin, c) else 0) = 1 / 2 - q2 s2 := by
-                  have hs : ∑ c, ((if s2 ≠ c ℓ then ν₁ (m2Fin, c) else 0) +
-                      (if c ℓ = s2 then ν₁ (m2Fin, c) else 0)) = 1 / 2 := by
-                    have hsum_c : ∑ c, ν₁ (m2Fin, c) = 1 / 2 := by simpa using hν₁_sum_m m2Fin
-                    rw [← hsum_c]
-                    refine Finset.sum_congr rfl (fun c _ => ?_)
-                    by_cases hc : c ℓ = s2 <;> simp [hc, Ne.symm]
-                  rw [Finset.sum_add_distrib] at hs
-                  dsimp [q2]
-                  linarith
-                rw [h1, h2]; ring
-              unfold V_R
-              refine le_min ?_ ?_
-              · have hne : (Finset.univ : Finset (Fin P.q)).Nonempty := fin_univ_nonempty hq_pos
-                obtain ⟨x0, _, hx0⟩ := Finset.exists_mem_eq_sup' hne (qC₁ ℓ)
-                rw [hx0, hqC_eq x0, hpr_eq]
-                have hq1_le : ∀ S : Finset (Fin P.q), ∑ x ∈ S, q1 x ≤ 1 / 2 := fun S => by
-                  calc
-                    ∑ x ∈ S, q1 x ≤ ∑ x : Fin P.q, q1 x :=
-                      Finset.sum_le_univ_sum_of_nonneg hq1_nn
-                    _ = 1 / 2 := hq1_sum
-                have hq2_le : ∀ S : Finset (Fin P.q), ∑ x ∈ S, q2 x ≤ 1 / 2 := fun S => by
-                  calc
-                    ∑ x ∈ S, q2 x ≤ ∑ x : Fin P.q, q2 x :=
-                      Finset.sum_le_univ_sum_of_nonneg hq2_nn
-                    _ = 1 / 2 := hq2_sum
-                have hbound : q1 s1 + q2 s2 + q1 x0 + q2 x0 ≤ 3 / 2 := by
-                  by_cases hx1 : x0 = s1
-                  · subst hx1
-                    have hq1s := Finset.single_le_sum (fun y _ => hq1_nn y) (Finset.mem_univ x0)
-                    have h2s : q2 x0 + q2 s2 ≤ 1 / 2 := by
-                      have hs := hq2_le ({x0, s2} : Finset (Fin P.q))
-                      rw [Finset.sum_pair hsig] at hs
-                      exact hs
-                    linarith [hq1_sum]
-                  · by_cases hx2 : x0 = s2
-                    · subst hx2
-                      have hq2s := Finset.single_le_sum (fun y _ => hq2_nn y) (Finset.mem_univ x0)
-                      have h1s : q1 s1 + q1 x0 ≤ 1 / 2 := by
-                        have hs := hq1_le ({s1, x0} : Finset (Fin P.q))
-                        rw [Finset.sum_pair (Ne.symm hx1)] at hs
-                        exact hs
-                      linarith [hq2_sum]
-                    · have h1s : q1 s1 + q1 x0 ≤ 1 / 2 := by
-                        have hs := hq1_le ({s1, x0} : Finset (Fin P.q))
-                        rw [Finset.sum_pair (Ne.symm hx1)] at hs
-                        exact hs
-                      have h2s : q2 s2 + q2 x0 ≤ 1 / 2 := by
-                        have hs := hq2_le ({s2, x0} : Finset (Fin P.q))
-                        rw [Finset.sum_pair (Ne.symm hx2)] at hs
-                        exact hs
-                      linarith
-                linarith
-              · have hd_pair := sum_sub_le_dU_R (hqc₁_prob ℓ).2 ({s1, s2} : Finset (Fin P.q))
-                rw [Finset.sum_pair hsig, hqC_eq s1, hqC_eq s2] at hd_pair
-                have hq1_s2_nn : 0 ≤ q1 s2 := hq1_nn s2
-                have hq2_s1_nn : 0 ≤ q2 s1 := hq2_nn s1
-                have h3q : 3 / (P.q : ℝ) ≤ 1 / 2 := by
-                  have h6 : (6 : ℝ) ≤ P.q := by linarith
-                  have hq_p : (0 : ℝ) < P.q := Nat.cast_pos.mpr hq_pos
-                  rw [div_le_div_iff₀ hq_p (by norm_num : (0 : ℝ) < 2)]
-                  linarith
-                rw [hpr_eq]
-                linarith
-          have hH_sum : H = (P.B : ℝ) + ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-              (if mainSig P m1 ℓ = mainSig P m2 ℓ then (0 : ℝ) else 1 / 2) := by
-            dsimp [H]; unfold pairHeightQ; push_cast
-            rw [Finset.mul_sum]
-            congr 1
-            refine Finset.sum_congr rfl (fun ℓ _ => ?_)
-            by_cases hs : mainSig P m1 ℓ = mainSig P m2 ℓ
-            · simp [hs]
-            · simp [hs]; ring
-          by_cases hzc_zero : ∀ ℓ : Fin P.lSig, F_R (qC₁ ℓ) = 0
-          · have hpsi_nn : 0 ≤ psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
-                T.accept j0 zr₁ zc₁ := by
-              unfold psiPolyR
-              have hrf0 : ∀ u : ℕ, ∀ i : Fin 3,
-                  (if u = 0 then zr₁ i
-                  else if h : 3 * (u - 1) + i.1 < 3 * (P.nOps - 1) + 1 then
-                    zc₁ ⟨3 * (u - 1) + i.1, h⟩
-                  else 0) = 0 := by
-                intro u i
-                split_ifs with h1 h2
-                · exact hzr₁_zero i
-                · exact hzc_zero ⟨3 * (u - 1) + i.1, by unfold CompilerParams.lSig; exact h2⟩
-                · rfl
-              simp only [hrf0, hzr₁_zero]
-              have h1 : (0 : ℝ) ≤ 1 -
-                  (if T.accept (colorMatchVec P.mWords j0) then (1 : ℝ) else 0) := by
-                split_ifs <;> norm_num
-              have h2 : (∑ r : Fin P.mWords, if colorMatchBit j0 r.1 then ((0 : ℝ) -
-                  0) ^ 2 else 0) =
-                  0 := Finset.sum_eq_zero (fun _ _ => by split_ifs <;> norm_num)
-              have h3 : (∑ idx : Fin (opRelList T).length,
-                  ((2 ^ idx.1 : ℕ) : ℝ) * ((0 : ℝ) * 0 - 0 * 0)) = 0 :=
-                Finset.sum_eq_zero (fun _ _ => by ring)
-              have h4 : (∑ u : Fin P.nOps,
-                  ((2 ^ ((opRelList T).length + u.1) : ℕ) : ℝ) * ((0 : ℝ) * 0 - 0 * 0)) = 0 :=
-                Finset.sum_eq_zero (fun _ _ => by ring)
-              have h5 : (∑ rd : Fin P.mWords × Fin 3,
-                  ((2 ^ ((opRelList T).length + P.nOps + 3 * rd.1.1 + rd.2.1) : ℕ) : ℝ) *
-                    ((if (colorPairAt j0 rd.1.1).2 = rd.2 then (1 : ℝ) else 0) * 0 * (0 - 0) -
-                    (if (colorPairAt j0 rd.1.1).1 = rd.2 then (1 : ℝ) else 0) * 0 * (0 - 0))) =
-                  0 :=
-                Finset.sum_eq_zero (fun _ _ => by ring)
-              linarith
-            have hsum_le : ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-                (if mainSig P m1 ℓ = mainSig P m2 ℓ then (0 : ℝ) else 1 / 2) ≤
-                ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-                  (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ))) :=
-              Finset.sum_le_sum (fun ℓ _ => mul_le_mul_of_nonneg_left (hE₁_ge ℓ) (Nat.cast_nonneg
-                  _))
-            have heps_nn2 : 0 ≤ (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T)
-                (wordNameIdx T) T.accept j0 zr₁ zc₁ := mul_nonneg heps_nn hpsi_nn
-            linarith
-          · have hex : ∃ ℓ₀ : Fin P.lSig, F_R (qC₁ ℓ₀) ≠ 0 := by
-              by_contra hno
-              exact hzc_zero (fun ℓ => by by_contra hne; exact hno ⟨ℓ, hne⟩)
-            obtain ⟨ℓ₀, hℓ₀⟩ := hex
-            have hF_pos : 0 < F_R (qC₁ ℓ₀) :=
-              lt_of_le_of_ne (F_R_bounds _).1 (Ne.symm hℓ₀)
-            have hdU_lt : dU_R (qC₁ ℓ₀) < 1 / 2 := by
-              unfold F_R at hF_pos
-              have hmax_pos : 0 < max 0 (2 - 4 * dU_R (qC₁ ℓ₀)) :=
-                lt_of_lt_of_le hF_pos (min_le_right _ _)
-              have h24 : 0 < 2 - 4 * dU_R (qC₁ ℓ₀) := by
-                by_contra hle
-                rw [max_eq_left (not_lt.mp hle)] at hmax_pos
-                exact lt_irrefl _ hmax_pos
-              linarith
-            have hV_eq := V_R_eq_dU_sub_of_dU_le_half hq_pos (hqc₁_prob ℓ₀) hdU_lt.le
-            have hextra : (if mainSig P m1 ℓ₀ = mainSig P m2 ℓ₀ then (0 : ℝ) else 1 / 2) +
-                13 / 32 ≤ pr₁ ℓ₀ + V_R hq_pos (qC₁ ℓ₀) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ₀)) := by
-              rw [hVraw₁_zero, sub_zero, hV_eq]
-              by_cases hsig0 : mainSig P m1 ℓ₀ = mainSig P m2 ℓ₀
-              · simp only [hsig0, ↓reduceIte, zero_add]
-                set s := mainSig P m1 ℓ₀
-                have hpr_ge := prob_disagree_ge_diff_point hν₁ ℓ₀ s
-                have hqA_s : (∑ m : Fin P.M0, if mainSig P m.1 ℓ₀ = s then pm₁ m else 0) = 1 := by
-                  simp_rw [hpm₁_val]
-                  have h1 : ∀ m : Fin P.M0,
-                      (if mainSig P m.1 ℓ₀ = s then
-                        (if m = m1Fin then (1 / 2 : ℝ) else if m = m2Fin then 1 /
-                            2 else 0) else 0) =
-                      (if m = m1Fin then (1 / 2 : ℝ) else 0) +
-                      (if m = m2Fin then (1 / 2 : ℝ) else 0) := by
-                    intro m
-                    by_cases hm1 : m = m1Fin
-                    · subst hm1; simp [hm_ne, hm1_val, s]
-                    · by_cases hm2 : m = m2Fin
-                      · subst hm2; simp [hm1, hm2_val, ← hsig0, s]
-                      · simp [hm1, hm2]
-                  simp_rw [h1]
-                  simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ,
-                    ↓reduceIte]
-                  norm_num
-                have hpt := sum_sub_le_dU_R (hqc₁_prob ℓ₀).2 ({s} : Finset (Fin P.q))
-                simp only [Finset.sum_singleton] at hpt
-                have h2q : 2 / (P.q : ℝ) ≤ 2 / 32 := by
-                  exact div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
-                have hpr_eq' : (∑ mc, if mc.2 ℓ₀ = s then ν₁ mc else 0) = qC₁ ℓ₀ s := rfl
-                have hpr_eq'' : (∑ mc, if mainSig P mc.1.1 ℓ₀ ≠ mc.2 ℓ₀ then ν₁ mc else 0) =
-                    pr₁ ℓ₀ := rfl
-                linarith
-              · simp only [hsig0, ↓reduceIte]
-                set s1 := mainSig P m1 ℓ₀
-                set s2 := mainSig P m2 ℓ₀
-                set q1 : Fin P.q → ℝ := fun x =>
-                  ∑ c : Fin P.lSig → Fin P.q, if c ℓ₀ = x then ν₁ (m1Fin, c) else 0
-                set q2 : Fin P.q → ℝ := fun x =>
-                  ∑ c : Fin P.lSig → Fin P.q, if c ℓ₀ = x then ν₁ (m2Fin, c) else 0
-                have hqC_eq : ∀ x, qC₁ ℓ₀ x = q1 x + q2 x := fun x => by
-                  dsimp [qC₁, q1, q2]
-                  rw [Fintype.sum_prod_type]
-                  have hsplit_m : ∀ m : Fin P.M0,
-                      (∑ c, if c ℓ₀ = x then ν₁ (m, c) else 0) =
-                      (if m = m1Fin then ∑ c, if c ℓ₀ = x then ν₁ (m1Fin, c) else 0 else 0) +
-                      (if m = m2Fin then ∑ c, if c ℓ₀ = x then ν₁ (m2Fin, c) else 0 else 0) := by
-                    intro m
-                    by_cases hm1 : m = m1Fin
-                    · subst hm1; simp [hm_ne]
-                    · by_cases hm2 : m = m2Fin
-                      · subst hm2; simp [hm1]
-                      · simp [hm1, hm2, ν₁]
-                  simp_rw [hsplit_m]
-                  simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ,
-                    ↓reduceIte]
-                have hpr_eq : pr₁ ℓ₀ = 1 - q1 s1 - q2 s2 := by
-                  dsimp [pr₁]
-                  rw [Fintype.sum_prod_type]
-                  have hsplit_m : ∀ m : Fin P.M0,
-                      (∑ c, if mainSig P m.1 ℓ₀ ≠ c ℓ₀ then ν₁ (m, c) else 0) =
-                      (if m = m1Fin then ∑ c, if s1 ≠ c ℓ₀ then ν₁ (m1Fin, c) else 0 else 0) +
-                      (if m = m2Fin then ∑ c, if s2 ≠ c ℓ₀ then ν₁ (m2Fin, c) else 0 else 0) := by
-                    intro m
-                    by_cases hm1 : m = m1Fin
-                    · subst hm1; simp [hm_ne, s1, hm1_val]
-                    · by_cases hm2 : m = m2Fin
-                      · subst hm2; simp [hm1, s2, hm2_val]
-                      · simp [hm1, hm2, ν₁]
-                  simp_rw [hsplit_m]
-                  simp only [Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ,
-                    ↓reduceIte]
-                  have h1 : (∑ c, if s1 ≠ c ℓ₀ then ν₁ (m1Fin, c) else 0) = 1 / 2 - q1 s1 := by
-                    have hs : ∑ c, ((if s1 ≠ c ℓ₀ then ν₁ (m1Fin, c) else 0) +
-                        (if c ℓ₀ = s1 then ν₁ (m1Fin, c) else 0)) = 1 / 2 := by
-                      have hsum_c : ∑ c, ν₁ (m1Fin, c) = 1 / 2 := by simpa using hν₁_sum_m m1Fin
-                      rw [← hsum_c]
-                      refine Finset.sum_congr rfl (fun c _ => ?_)
-                      by_cases hc : c ℓ₀ = s1 <;> simp [hc, Ne.symm]
-                    rw [Finset.sum_add_distrib] at hs; dsimp [q1]; linarith
-                  have h2 : (∑ c, if s2 ≠ c ℓ₀ then ν₁ (m2Fin, c) else 0) = 1 / 2 - q2 s2 := by
-                    have hs : ∑ c, ((if s2 ≠ c ℓ₀ then ν₁ (m2Fin, c) else 0) +
-                        (if c ℓ₀ = s2 then ν₁ (m2Fin, c) else 0)) = 1 / 2 := by
-                      have hsum_c : ∑ c, ν₁ (m2Fin, c) = 1 / 2 := by simpa using hν₁_sum_m m2Fin
-                      rw [← hsum_c]
-                      refine Finset.sum_congr rfl (fun c _ => ?_)
-                      by_cases hc : c ℓ₀ = s2 <;> simp [hc, Ne.symm]
-                    rw [Finset.sum_add_distrib] at hs; dsimp [q2]; linarith
-                  rw [h1, h2]; ring
-                have hd_pair := sum_sub_le_dU_R (hqc₁_prob ℓ₀).2 ({s1, s2} : Finset (Fin P.q))
-                rw [Finset.sum_pair hsig0, hqC_eq s1, hqC_eq s2] at hd_pair
-                have hq1_s2_nn : 0 ≤ q1 s2 :=
-                  Finset.sum_nonneg (fun c _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl])
-                have hq2_s1_nn : 0 ≤ q2 s1 :=
-                  Finset.sum_nonneg (fun c _ => by split_ifs <;> [exact hν₁.1 _; exact le_rfl])
-                have h3q : 3 / (P.q : ℝ) ≤ 3 / 32 :=
-                  div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
-                linarith
-            have hsum_diff :
-                ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-                  (if mainSig P m1 ℓ = mainSig P m2 ℓ then (0 : ℝ) else 1 / 2) +
-                (P.aSig ℓ₀.1 : ℝ) * (13 / 32) ≤
-                ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-                  (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ))) := by
-              have hle_single : ∀ ℓ : Fin P.lSig,
-                  (P.aSig ℓ.1 : ℝ) *
-                    (if mainSig P m1 ℓ = mainSig P m2 ℓ then (0 : ℝ) else 1 / 2) +
-                    (if ℓ = ℓ₀ then (P.aSig ℓ₀.1 : ℝ) * (13 / 32) else 0) ≤
-                  (P.aSig ℓ.1 : ℝ) *
-                    (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ))) := by
-                intro ℓ
-                by_cases hℓ : ℓ = ℓ₀
-                · subst hℓ
-                  simp only [↓reduceIte, ← mul_add]
-                  exact mul_le_mul_of_nonneg_left hextra (Nat.cast_nonneg _)
-                · simp only [hℓ, ↓reduceIte, add_zero]
-                  exact mul_le_mul_of_nonneg_left (hE₁_ge ℓ) (Nat.cast_nonneg _)
-              calc
-                _ = ∑ ℓ : Fin P.lSig,
-                    ((P.aSig ℓ.1 : ℝ) *
-                      (if mainSig P m1 ℓ = mainSig P m2 ℓ then (0 : ℝ) else 1 / 2) +
-                      (if ℓ = ℓ₀ then (P.aSig ℓ₀.1 : ℝ) * (13 / 32) else 0)) := by
-                    rw [Finset.sum_add_distrib]; simp
-                _ ≤ _ := Finset.sum_le_sum (fun ℓ _ => hle_single ℓ)
-            have ha_ge : (2 : ℝ) ≤ (P.aSig ℓ₀.1 : ℝ) * (13 / 32) := by
-              have ha0 : (64 * 32 : ℝ) ≤ P.aSig ℓ₀.1 := by
-                unfold CompilerParams.aSig CompilerParams.wSig
-                have hw : 1 ≤ 2 ^ ℓ₀.1 := Nat.one_le_pow _ _ (by norm_num)
-                have hmul : 64 * 32 * 1 ≤ 64 * P.q * 2 ^ ℓ₀.1 := by
-                  exact Nat.mul_le_mul (Nat.mul_le_mul_left 64 P.q_ge_32) hw
-                exact_mod_cast hmul
-              linarith
-            have hpsi_bd := abs_psiPolyR_le_K T P hm hn hr j0
-              (fun i => F_R_bounds _) (fun ℓ => F_R_bounds _)
-            have heps_bd : |(P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
-                T.accept j0 zr₁ zc₁| < 1 := by
-              rw [abs_mul, abs_of_nonneg heps_nn]
-              exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hpsi_bd heps_nn) heps_lt_one
-            linarith [abs_lt.mp heps_bd]
-        exact hpeel ν₁ hν₁ u H hsub hH_lip hcontact hmbl_u
-    · have hzero : ∑ m : Fin P.M0, p_main m *
-          (mainQuestionCostQ T P m.1 qIdx.1 (⟨0, hq_pos⟩ : Fin P.q).1 : ℝ) = 0 := by
-        refine Finset.sum_eq_zero (fun m _ => ?_)
-        unfold mainQuestionCostQ
-        dsimp only [m1, m2] at hpair
-        simp [hq_lt, hpair]
-      have hmbl0 : mainBayesLoss T P qIdx p_main ≤ 0 :=
-        le_trans (Finset.inf'_le _ (Finset.mem_univ ⟨0, hq_pos⟩)) (le_of_eq hzero)
-      exact le_trans hmbl0 (hrhs_pos μ hμ)
-  · let pIdx := qIdx.1 - P.M0 * P.M0
-    let xs : Fin P.q → Fin P.M0 := natToTuple hM0_pos P.q pIdx
-    by_cases hval : isValidProbe P xs = true
-    · have htag : ∀ r1 r2 : Fin P.q, mainTag P (xs r1).1 = mainTag P (xs r2).1 → r1 = r2 := by
-        have h1 := hval
-        unfold isValidProbe at h1
-        simp only [Bool.and_eq_true, decide_eq_true_eq] at h1
-        exact h1.1
-      have hraw_all : ∀ s : Fin 4,
-          isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 s) = true ∨
-          isLatinTuple P.q (fun r => mainRaw P (xs r).1 s) = true := by
-        have h1 := hval
-        unfold isValidProbe at h1
-        simp only [Bool.and_eq_true, decide_eq_true_eq] at h1
-        exact h1.2
-      have xs_inj : Function.Injective xs := fun r1 r2 heq =>
-        htag r1 r2 (congrArg (fun m => mainTag P m.1) heq)
-      have hne_q : (Finset.univ : Finset (Fin P.q)).Nonempty := fin_univ_nonempty hq_pos
-      obtain ⟨r_min, _, hr_min⟩ := Finset.exists_mem_eq_inf' hne_q (fun r => p_main (xs r))
-      let p_min : ℝ := p_main (xs r_min)
-      let u : ℝ := (P.q : ℝ) * p_min
-      let H : ℝ := (probeHeightQ T P xs : ℝ)
-      have hmbl_u : mainBayesLoss T P qIdx p_main ≤ u * H := by
-        refine le_trans (Finset.inf'_le _ (Finset.mem_univ r_min)) ?_
-        have hcost : ∀ m : Fin P.M0, p_main m * (mainQuestionCostQ T P m.1 qIdx.1 r_min.1 : ℝ) =
-            if m = xs r_min then u * H else 0 := by
-          intro m
-          unfold mainQuestionCostQ
-          simp only [hq_lt, ↓reduceIte]
-          change p_main m * ((if isValidProbe P xs then
-              if hact : r_min.1 < P.q then
-                if (xs ⟨r_min.1, hact⟩).1 = m.1 then (P.q : ℚ) * probeHeightQ T P xs else 0
-              else 0 else 0) : ℝ) = _
-          simp only [hval, ↓reduceIte, r_min.2, ↓reduceDIte, Fin.eta]
-          by_cases hm : m = xs r_min
-          · subst hm
-            simp only [↓reduceIte, Rat.cast_mul, Rat.cast_natCast]
-            dsimp [u, p_min, H]; ring
-          · have hne : (xs r_min).1 ≠ m.1 := fun h => hm (Fin.ext h.symm)
-            simp [hne]
-        simp_rw [hcost]
-        simp
-      have hprobe_bds := probeHeightQ_bounds T P hm hn hr xs
-      have hH_pos : 0 < H := by exact_mod_cast hprobe_bds.1
-      by_cases hu0 : u = 0
-      · have hmbl0 : mainBayesLoss T P qIdx p_main ≤ 0 := by simpa [hu0] using hmbl_u
-        exact le_trans hmbl0 (hrhs_pos μ hμ)
-      · have hp_min_nn : 0 ≤ p_min := hp_main.1 (xs r_min)
-        have hqR_pos : (0 : ℝ) < P.q := Nat.cast_pos.mpr hq_pos
-        have hp_min_pos : 0 < p_min := by
-          have hu_ne : u ≠ 0 := hu0
-          dsimp [u] at hu_ne
-          have hne0 : p_min ≠ 0 := fun h => hu_ne (by rw [h, mul_zero])
-          exact lt_of_le_of_ne hp_min_nn hne0.symm
-        have hp_xs_pos : ∀ r : Fin P.q, 0 < p_main (xs r) := fun r => by
-          have hle : p_min ≤ p_main (xs r) := by
-            rw [hr_min]
-            exact Finset.inf'_le (fun r' => p_main (xs r')) (Finset.mem_univ r)
-          exact lt_of_lt_of_le hp_min_pos hle
-        let ν₁ : Fin P.M0 × (Fin P.lSig → Fin P.q) → ℝ := fun mc =>
-          if ∃ r : Fin P.q, xs r = mc.1 then
-            (1 / ((P.q : ℝ) * p_main mc.1)) * μ mc
-          else 0
-        have himg_eq : Finset.univ.filter (fun m : Fin P.M0 => ∃ r : Fin P.q, xs r = m) =
-            Finset.univ.image xs := by
-          ext m; simp [eq_comm]
-        have hν₁_sum_m : ∀ m : Fin P.M0, (∑ c : Fin P.lSig → Fin P.q, ν₁ (m, c)) =
-            if ∃ r : Fin P.q, xs r = m then 1 / (P.q : ℝ) else 0 := by
-          intro m
-          by_cases hex : ∃ r : Fin P.q, xs r = m
-          · obtain ⟨r, hr_eq⟩ := hex
-            have hm_pos : 0 < p_main m := by rw [← hr_eq]; exact hp_xs_pos r
-            simp only [ν₁, hex, ↓reduceIte, ← Finset.mul_sum]
-            have hp_eq : (∑ c, μ (m, c)) = p_main m := rfl
-            rw [hp_eq]
-            field_simp [hqR_pos.ne', hm_pos.ne']
-          · simp [ν₁, hex]
-        have hν₁ : IsProbDist ν₁ := by
-          refine ⟨fun mc => ?_, ?_⟩
-          · dsimp [ν₁]
-            split_ifs with hex
-            · obtain ⟨r, hr_eq⟩ := hex
-              have hm_pos : 0 < p_main mc.1 := by rw [← hr_eq]; exact hp_xs_pos r
-              exact mul_nonneg (by positivity) (hμ.1 mc)
-            · exact le_rfl
-          · rw [Fintype.sum_prod_type]
-            simp_rw [hν₁_sum_m]
-            rw [← Finset.sum_filter, himg_eq, Finset.sum_image (fun r1 _ r2 _ h => xs_inj h)]
-            simp only [Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one_div,
-              div_self hqR_pos.ne']
-        have hsub : ∀ mc, u * ν₁ mc ≤ μ mc := by
-          intro mc
-          dsimp [ν₁]
-          split_ifs with hex
-          · obtain ⟨r, hr_eq⟩ := hex
-            have hp_le : p_min ≤ p_main mc.1 := by
-              rw [← hr_eq, hr_min]
-              exact Finset.inf'_le (fun r' => p_main (xs r')) (Finset.mem_univ r)
-            have hm_pos : 0 < p_main mc.1 := lt_of_lt_of_le hp_min_pos hp_le
-            have hdiv : u * (1 / ((P.q : ℝ) * p_main mc.1)) ≤ 1 := by
-              dsimp [u]
-              calc
-                (P.q : ℝ) * p_min * (1 / ((P.q : ℝ) * p_main mc.1)) =
-                    p_min / p_main mc.1 := by field_simp [hqR_pos.ne', hm_pos.ne']
-                _ ≤ 1 := (div_le_one hm_pos).mpr hp_le
-            rw [← mul_assoc]
-            calc
-              u * (1 / ((P.q : ℝ) * p_main mc.1)) * μ mc ≤ 1 * μ mc :=
-                mul_le_mul_of_nonneg_right hdiv (hμ.1 mc)
-              _ = μ mc := one_mul _
-          · rw [mul_zero]; exact hμ.1 mc
-        have hH_lip : 3 * (P.Sa : ℝ) + 32 * (P.eps : ℝ) * (P.K : ℝ) ≤ H := by
-          have hSa_nn : (0 : ℝ) ≤ P.Sa := Nat.cast_nonneg _
-          have hK_nn : (0 : ℝ) ≤ P.K := Nat.cast_nonneg _
-          have hB_eq : (P.B : ℝ) = 100 * ((P.Sa : ℝ) + (P.K : ℝ) + 1) := by
-            unfold CompilerParams.B; push_cast; rfl
-          have hosc : ∀ ℓ : Fin P.lSig,
-              |V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) -
-                V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ))| ≤ 2 := by
-            intro ℓ
-            have hb1 := V_empQ_bounds hq_pos (fun r => mainSig P (xs r).1 ℓ)
-            have hb2 := V_empQ_bounds hq_pos (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ))
-            have hqinv : 1 / (P.q : ℚ) ≤ 1 := by
-              have hq1 : (1 : ℚ) ≤ P.q := by exact_mod_cast le_trans (by norm_num) P.q_ge_32
-              exact div_le_one_of_le₀ hq1 (by positivity)
-            rw [abs_le]; constructor <;> linarith
-          have hsum_abs : |∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℚ) *
-              (V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) -
-                V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ)))| ≤ 2 * (P.Sa : ℚ) := by
-            refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
-            calc
-              ∑ ℓ : Fin P.lSig, _ ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℚ) * 2 := by
-                  refine Finset.sum_le_sum (fun ℓ _ => ?_)
-                  rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
-                  exact mul_le_mul_of_nonneg_left (hosc ℓ) (Nat.cast_nonneg _)
-              _ = 2 * (P.Sa : ℚ) := by
-                  rw [← Finset.sum_mul, mul_comm]
-                  unfold CompilerParams.Sa
-                  rw [Fin.sum_univ_eq_sum_range (fun ℓ : ℕ => (P.aSig ℓ : ℚ))]
-                  push_cast; rfl
-          have hpsi_bd : |P.eps * probePsiQ T P xs| < 1 := by
-            rw [abs_mul, abs_of_pos P.eps_pos]
-            exact lt_of_le_of_lt
-              (mul_le_mul_of_nonneg_left (abs_probePsiQ_le_K T P hm hn hr xs) P.eps_pos.le)
-              P.eps_mul_K_lt_one
-          have hsumR : -2 * (P.Sa : ℝ) ≤ (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-              ((V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ) -
-                (V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ)) : ℝ))) := by
-            have h1 := (abs_le.mp hsum_abs).1
-            have h1R : -2 * (P.Sa : ℝ) ≤ ((∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℚ) *
-                (V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) -
-                  V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ)))) : ℝ) := by
-              exact_mod_cast h1
-            push_cast at h1R
-            linarith
-          have hpsiR : -1 < (P.eps : ℝ) * (probePsiQ T P xs : ℝ) := by
-            have h1 : (-1 : ℝ) < (P.eps * probePsiQ T P xs : ℝ) := by
-              exact_mod_cast (abs_lt.mp hpsi_bd).1
-            push_cast at h1; exact h1
-          have hH_def : H = (P.B : ℝ) + (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-              ((V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ) -
-                (V_empQ P.q (fun r => mainRaw P (xs r).1 (sigRawSlot P ℓ)) : ℝ))) +
-              (P.eps : ℝ) * (probePsiQ T P xs : ℝ) := by
-            dsimp [H]; unfold probeHeightQ; push_cast; rfl
-          linarith
-        have hcontact : H ≤ rhsFn ν₁ := by
-          dsimp [rhsFn]
-          set pm₁ := margLeft ν₁
-          set qraw₁ : Fin 4 → Fin P.q → ℝ := fun s x =>
-            ∑ m : Fin P.M0, if mainRaw P m.1 s = x then pm₁ m else 0
-          set qC₁ : Fin P.lSig → Fin P.q → ℝ := fun ℓ x =>
-            ∑ mc, if mc.2 ℓ = x then ν₁ mc else 0
-          set pr₁ : Fin P.lSig → ℝ := fun ℓ =>
-            ∑ mc, if mainSig P mc.1.1 ℓ ≠ mc.2 ℓ then ν₁ mc else 0
-          set zr₁ : Fin 3 → ℝ := fun i => F_R (qraw₁ ⟨i.1, by omega⟩)
-          set zc₁ : Fin (3 * (P.nOps - 1) + 1) → ℝ := fun ℓ =>
-            F_R (qC₁ ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)
-          have hpm₁_val : ∀ m : Fin P.M0, pm₁ m =
-              if ∃ r : Fin P.q, xs r = m then 1 / (P.q : ℝ) else 0 :=
-            fun m => hν₁_sum_m m
-          have hpush_emp : ∀ (g : Fin P.M0 → Fin P.q) (x : Fin P.q),
-              (∑ m : Fin P.M0, if g m = x then pm₁ m else 0) =
-              (empiricalCounts P.q (fun r => g (xs r)) x : ℝ) / (P.q : ℝ) := by
-            intro g x
-            simp_rw [hpm₁_val]
-            have h1 : ∀ m : Fin P.M0,
-                (if g m = x then (if ∃ r : Fin P.q, xs r = m then (1 / (P.q : ℝ)) else 0) else 0) =
-                if ∃ r : Fin P.q, xs r = m then (if g m = x then 1 / (P.q : ℝ) else 0) else 0 := by
-              intro m; by_cases h1 : g m = x <;> simp [h1]
-            simp_rw [h1]
-            rw [← Finset.sum_filter, himg_eq, Finset.sum_image (fun r1 _ r2 _ h => xs_inj h)]
-            unfold empiricalCounts
-            rw [Finset.card_filter, Nat.cast_sum]
-            rw [finset_sum_div]
-            refine Finset.sum_congr rfl (fun r _ => by split_ifs <;> simp)
-          have hqraw₁_eq : ∀ s : Fin 4, qraw₁ s =
-              fun x => (empiricalCounts P.q (fun r => mainRaw P (xs r).1 s) x : ℝ) / (P.q : ℝ) :=
-            fun s => funext (hpush_emp (fun m => mainRaw P m.1 s) ·)
-          let qA₁ : Fin P.lSig → Fin P.q → ℝ := fun ℓ x =>
-            ∑ m : Fin P.M0, if mainSig P m.1 ℓ = x then pm₁ m else 0
-          have hqA₁_eq : ∀ ℓ : Fin P.lSig, qA₁ ℓ =
-              fun x => (empiricalCounts P.q (fun r => mainSig P (xs r).1 ℓ) x : ℝ) / (P.q : ℝ) :=
-            fun ℓ => funext (hpush_emp (fun m => mainSig P m.1 ℓ) ·)
-          have hVA_eq : ∀ ℓ : Fin P.lSig,
-              V_R hq_pos (qA₁ ℓ) = (V_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ) := fun ℓ => by
-            rw [hqA₁_eq ℓ, V_empQ_cast hq_pos]
-          have hVraw_eq : ∀ s : Fin 4,
-              V_R hq_pos (qraw₁ s) = (V_empQ P.q (fun r => mainRaw P (xs r).1 s) : ℝ) := fun s => by
-            rw [hqraw₁_eq s, V_empQ_cast hq_pos]
-          have hFA_eq : ∀ ℓ : Fin P.lSig,
-              F_R (qA₁ ℓ) = (F_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ) := fun ℓ => by
-            rw [hqA₁_eq ℓ, F_empQ_cast hq_pos]
-          have hFraw_eq : ∀ s : Fin 4,
-              F_R (qraw₁ s) = (F_empQ P.q (fun r => mainRaw P (xs r).1 s) : ℝ) := fun s => by
-            rw [hqraw₁_eq s, F_empQ_cast hq_pos]
-          let E₁ : Fin P.lSig → ℝ := fun ℓ => pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qA₁ ℓ)
-          have hE₁_nn : ∀ ℓ : Fin P.lSig, 0 ≤ E₁ ℓ := fun ℓ => hE_nonneg ν₁ hν₁ ℓ
-          have hdiff_id : ((P.B : ℝ) + ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-              (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ))) +
-              (P.eps : ℝ) * psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
-                T.accept j0 zr₁ zc₁) - H =
-              (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ) +
-                (P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
-                  T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ)) := by
-            have hH_def : H = (P.B : ℝ) + (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-                (V_R hq_pos (qA₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ)))) +
-                (P.eps : ℝ) * (probePsiQ T P xs : ℝ) := by
-              dsimp [H]; unfold probeHeightQ; push_cast
-              simp_rw [hVA_eq, hVraw_eq]
-            rw [hH_def]
-            have hsum_diff : (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-                (pr₁ ℓ + V_R hq_pos (qC₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ)))) -
-                (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) *
-                  (V_R hq_pos (qA₁ ℓ) - V_R hq_pos (qraw₁ (sigRawSlot P ℓ)))) =
-                ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ := by
-              rw [← Finset.sum_sub_distrib]
-              refine Finset.sum_congr rfl (fun ℓ _ => ?_)
-              dsimp [E₁]; ring
-            linarith
-          have hgoal_nonneg : 0 ≤ (∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ) +
-              (P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
-                T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ)) := by
-            have hpsi_bd := abs_psiPolyR_le_K T P hm hn hr j0
-              (fun i => F_R_bounds _) (fun ℓ => F_R_bounds _)
-            have hprobe_bd : |(probePsiQ T P xs : ℝ)| ≤ (P.K : ℝ) := by
-              exact_mod_cast abs_probePsiQ_le_K T P hm hn hr xs
-            have heps_diff_bd : |(P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T)
-                (wordNameIdx T) T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ))| < 2 := by
-              rw [abs_mul, abs_of_nonneg heps_nn]
-              have htri := abs_sub (psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
-                T.accept j0 zr₁ zc₁) (probePsiQ T P xs : ℝ)
-              calc
-                (P.eps : ℝ) * |_| ≤ (P.eps : ℝ) * ((P.K : ℝ) + (P.K : ℝ)) :=
-                  mul_le_mul_of_nonneg_left (by linarith) heps_nn
-                _ = 2 * ((P.eps : ℝ) * (P.K : ℝ)) := by ring
-                _ < 2 := by linarith
-            set nearAll : Bool :=
-              (List.finRange P.lSig).all (fun ℓ =>
-                isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ))
-            by_cases hnear : nearAll = true
-            · by_cases hzc : ∀ ℓ : Fin P.lSig, zc₁ ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩ =
-                  (F_empQ P.q (fun r => mainSig P (xs r).1 ℓ) : ℝ)
-              · have hpsi_cmp : (probePsiQ T P xs : ℝ) ≤ psiPolyR P.mWords P.nOps (opRelList T)
-                    (wordNameIdx T) T.accept j0 zr₁ zc₁ ∨
-                    2 ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ := by
-                  have hzr_eq : ∀ i : Fin 3, zr₁ i =
-                      (F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩) : ℝ) :=
-                    fun i => hFraw_eq ⟨i.1, by omega⟩
-                  have hzc_eq : zc₁ = fun ℓ =>
-                      (F_empQ P.q (fun r =>
-                        mainSig P (xs r).1 ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩) : ℝ) :=
-                    funext (fun ℓ => hzc ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)
-                  let mIdx : Fin P.lSig := ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩
-                  let tOfR : Fin P.q → Fin P.q := fun r => mainRaw P (xs r).1 3
-                  by_cases hpure : isPureTuple P.q hq_pos tOfR = true
-                  · left
-                    have hpure_b :
-                        isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 3) = true := hpure
-                    have hc_const : ∃ y0 : Fin P.q, ∀ mc, ν₁ mc ≠ 0 → mc.2 mIdx = y0 := by
-                      dsimp [isPureTuple, tOfR] at hpure
-                      rw [decide_eq_true_eq] at hpure
-                      refine ⟨⟨affineMarker P.q j0 γ0 (mainRaw P (xs ⟨0, hq_pos⟩).1 3).1,
-                        Nat.mod_lt _ hq_pos⟩, fun mc hmc => ?_⟩
-                      have hex : ∃ r : Fin P.q, xs r = mc.1 := by
-                        by_contra hno; exact hmc (by simp [ν₁, hno])
-                      obtain ⟨r, hr_eq⟩ := hex
-                      have hμ_ne : μ mc ≠ 0 := by
-                        intro h0; exact hmc (by simp [ν₁, hex, h0])
-                      ext
-                      rw [hmarker mc.1 mc.2 hμ_ne, ← hr_eq, hpure r]
-                    obtain ⟨y0, hy0⟩ := hc_const
-                    have hqc_dirac : qC₁ mIdx = fun x => if x = y0 then 1 else 0 := by
-                      ext x
-                      dsimp [qC₁]
-                      by_cases hx : x = y0
-                      · subst hx
-                        have hsum1 : (∑ mc, if mc.2 mIdx = x then ν₁ mc else 0) = ∑ mc, ν₁ mc := by
-                          refine Finset.sum_congr rfl (fun mc _ => ?_)
-                          by_cases h0 : ν₁ mc = 0
-                          · simp [h0]
-                          · simp [hy0 mc h0]
-                        rw [hsum1, hν₁.2]; simp
-                      · have hsum0 : (∑ mc, if mc.2 mIdx = x then ν₁ mc else 0) = 0 := by
-                          refine Finset.sum_eq_zero (fun mc _ => ?_)
-                          by_cases h0 : ν₁ mc = 0
-                          · simp [h0]
-                          · simp [hy0 mc h0, Ne.symm hx]
-                        rw [hsum0]; simp [hx]
-                    have hzC_m0 : zc₁ ⟨mIdx.1, by unfold CompilerParams.lSig; exact mIdx.2⟩ =
-                        0 := by
-                      dsimp [zc₁]
-                      have hFin : (⟨mIdx.1, by unfold CompilerParams.lSig; exact mIdx.2⟩ :
-                          Fin P.lSig) = mIdx := rfl
-                      rw [hFin, hqc_dirac]
-                      exact F_R_dirac (le_trans (by norm_num) P.q_ge_32) y0
-                    have hF_m0 : F_empQ P.q (fun r => mainSig P (xs r).1
-                        ⟨P.lSig - 1, Nat.sub_lt P.lSig_pos zero_lt_one⟩) = 0 := by
-                      have hR := hzc mIdx
-                      rw [hzC_m0] at hR
-                      exact_mod_cast hR.symm
-                    have hprobe_eq : (probePsiQ T P xs : ℝ) =
-                        ((Finset.univ : Finset (Fin (9 ^ P.mWords))).inf'
-                          (Finset.univ_nonempty_iff.mpr ⟨⟨0, pow_pos (by norm_num) _⟩⟩)
-                          (fun j => psiPolyQ P.mWords P.nOps (opRelList T) (wordNameIdx T)
-                            T.accept j.1
-                            (fun i => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩))
-                            (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1
-                              ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩))) : ℝ) := by
-                      unfold probePsiQ
-                      dsimp only
-                      have hnear_b : (List.finRange P.lSig).all
-                          (fun ℓ => isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) =
-                              true :=
-                        hnear
-                      simp only [hnear_b, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
-                        hpure_b, hF_m0, zero_ne_one]
-                    rw [hprobe_eq]
-                    have hj0_fin : Fin (9 ^ P.mWords) := ⟨j0, hj0⟩
-                    have hle_j0 := Finset.inf'_le (fun j : Fin (9 ^ P.mWords) =>
-                        psiPolyQ P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j.1
-                          (fun i => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩))
-                          (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1
-                            ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)))
-                      (Finset.mem_univ hj0_fin)
-                    have hle_j0R : (probePsiQ T P xs : ℝ) ≤ (psiPolyQ P.mWords P.nOps (opRelList T)
-                        (wordNameIdx T) T.accept j0
-                          (fun i => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩))
-                          (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1
-                            ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) : ℝ) := by
-                      rw [hprobe_eq]; exact_mod_cast hle_j0
-                    rw [psiPolyQ_cast] at hle_j0R
-                    have hzr_fn : (fun i : Fin 3 =>
-                        (F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩) : ℝ)) = zr₁ :=
-                      funext (fun i => (hzr_eq i).symm)
-                    have hzc_fn : (fun ℓ =>
-                        (F_empQ P.q (fun r => mainSig P (xs r).1
-                          ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩) : ℝ)) = zc₁ :=
-                      hzc_eq.symm
-                    rw [hzr_fn, hzc_fn] at hle_j0R
-                    exact hle_j0R
-                  · have hpure_f : isPureTuple P.q hq_pos (fun r => mainRaw P (xs r).1 3) =
-                        false := Bool.eq_false_iff.mpr hpure
-                    have hlatin3 : isLatinTuple P.q tOfR = true := by
-                      rcases hraw_all 3 with h3p | h3l
-                      · exfalso; exact hpure h3p
-                      · exact h3l
-                    unfold isLatinTuple at hlatin3
-                    rw [decide_eq_true_eq] at hlatin3
-                    have ht_bij : Function.Bijective tOfR :=
-                      Finite.surjective_iff_bijective.mp hlatin3
-                    let affMap : Fin P.q → Fin P.q := fun t =>
-                      ⟨affineMarker P.q j0 γ0 t.1, Nat.mod_lt _ hq_pos⟩
-                    have haff_bij : Function.Bijective affMap := by
-                      have hk : P.q = 2 ^ P.kPow := rfl
-                      have hbij0 := affineMarker_bijective_pow2 P.kPow j0 γ0
-                      refine Finite.injective_iff_bijective.mp (fun t1 t2 heq => ?_)
-                      have h1 : (⟨affineMarker (2 ^ P.kPow) j0 γ0 t1.1,
-                          Nat.mod_lt _ (pow_pos (by norm_num) P.kPow)⟩ : Fin (2 ^ P.kPow)) =
-                          ⟨affineMarker (2 ^ P.kPow) j0 γ0 t2.1,
-                          Nat.mod_lt _ (pow_pos (by norm_num) P.kPow)⟩ := by
-                        ext
-                        have hv := congrArg Fin.val heq
-                        simpa [affMap, ← hk] using hv
-                      have ht := hbij0.injective h1
-                      exact Fin.ext (congrArg Fin.val ht)
-                    have hcomp_bij : Function.Bijective (fun r : Fin P.q => affMap (tOfR r)) :=
-                      haff_bij.comp ht_bij
-                    have hm_support : ∀ mc, ν₁ mc ≠ 0 →
-                        ∃ r : Fin P.q, xs r = mc.1 ∧ mc.2 mIdx = affMap (tOfR r) := by
-                      intro mc hmc
-                      have hex : ∃ r : Fin P.q, xs r = mc.1 := by
-                        by_contra hno; exact hmc (by simp [ν₁, hno])
-                      obtain ⟨r, hr_eq⟩ := hex
-                      have hμ_ne : μ mc ≠ 0 := fun h0 => hmc (by simp [ν₁, hex, h0])
-                      refine ⟨r, hr_eq, Fin.ext ?_⟩
-                      rw [hmarker mc.1 mc.2 hμ_ne, ← hr_eq]
-                      rfl
-                    have hqc_unif : qC₁ mIdx = fun _ => 1 / (P.q : ℝ) := by
-                      ext x
-                      dsimp [qC₁]
-                      obtain ⟨rx, hrx⟩ := hcomp_bij.surjective x
-                      have hsplit_r : (∑ mc, if mc.2 mIdx = x then ν₁ mc else 0) =
-                          ∑ r : Fin P.q, ∑ c : Fin P.lSig → Fin P.q,
-                            if c mIdx = x then ν₁ (xs r, c) else 0 := by
-                        rw [Fintype.sum_prod_type]
-                        have h1 : ∀ m : Fin P.M0,
-                            (∑ c, if c mIdx = x then ν₁ (m, c) else 0) =
-                            if ∃ r : Fin P.q, xs r = m then
-                              ∑ c, if c mIdx = x then ν₁ (m, c) else 0 else 0 := by
-                          intro m; by_cases h : ∃ r, xs r = m <;> simp [h, ν₁]
-                        simp_rw [h1]
-                        rw [← Finset.sum_filter, himg_eq,
-                          Finset.sum_image (fun r1 _ r2 _ h => xs_inj h)]
-                      rw [hsplit_r]
-                      have hterm : ∀ r : Fin P.q,
-                          (∑ c : Fin P.lSig → Fin P.q, if c mIdx = x then ν₁ (xs r, c) else 0) =
-                          if r = rx then 1 / (P.q : ℝ) else 0 := by
-                        intro r
-                        by_cases hr_eq : r = rx
-                        · subst hr_eq
-                          have hall : (∑ c, if c mIdx = x then ν₁ (xs r, c) else 0) =
-                              ∑ c, ν₁ (xs r, c) := by
-                            refine Finset.sum_congr rfl (fun c _ => ?_)
-                            by_cases h0 : ν₁ (xs r, c) = 0
-                            · simp [h0]
-                            · obtain ⟨r', hr', hcm⟩ := hm_support (xs r, c) h0
-                              have hr_id : r' = r := xs_inj hr'
-                              subst hr_id
-                              simp [hcm, hrx]
-                          rw [hall, hν₁_sum_m (xs r)]
-                          have hex_r : ∃ r' : Fin P.q, xs r' = xs r := ⟨r, rfl⟩
-                          simp [hex_r]
-                        · have h0 : (∑ c, if c mIdx = x then ν₁ (xs r, c) else 0) = 0 := by
-                            refine Finset.sum_eq_zero (fun c _ => ?_)
-                            by_cases h0' : ν₁ (xs r, c) = 0
-                            · simp [h0']
-                            · obtain ⟨r', hr', hcm⟩ := hm_support (xs r, c) h0'
-                              have hr_id : r' = r := xs_inj hr'
-                              subst hr_id
-                              have hne : affMap (tOfR r') ≠ x := fun heq =>
-                                hr_eq (hcomp_bij.injective (heq.trans hrx.symm))
-                              simp [hcm, hne]
-                          simp [hr_eq, h0]
-                      simp_rw [hterm]
-                      simp
-                    have hVC_unif : V_R hq_pos (qC₁ mIdx) = -(1 / (P.q : ℝ)) := by
-                      rw [hqc_unif]; exact V_R_uniform hq_pos
-                    let goodR : Finset (Fin P.q) := Finset.univ.filter (fun r : Fin P.q =>
-                      mainSig P (xs r).1 mIdx = affMap (tOfR r))
-                    by_cases hgood : P.q - 1 ≤ goodR.card
-                    · left
-                      have hobs_match : ∀ r ∈ goodR,
-                          affineMarker P.q j0 γ0 (tOfR r).1 =
-                            probeObservedMarker P xs (tOfR r).1 := by
-                        intro r hr_mem
-                        have hr_eq : mainSig P (xs r).1 mIdx = affMap (tOfR r) :=
-                          (Finset.mem_filter.mp hr_mem).2
-                        unfold probeObservedMarker
-                        have hfind : (List.finRange P.q).find?
-                            (fun r' => decide ((mainRaw P (xs r').1 3).1 = (tOfR r).1)) =
-                            some r := by
-                          cases hf : (List.finRange P.q).find?
-                              (fun r' => decide ((mainRaw P (xs r').1 3).1 = (tOfR r).1)) with
-                          | none =>
-                            have hf_none := list_find?_eq_none _ _ hf r (List.mem_finRange r)
-                            simp [tOfR] at hf_none
-                          | some r' =>
-                            obtain ⟨_, hr'_t⟩ := list_find?_eq_some _ _ r' hf
-                            rw [decide_eq_true_eq] at hr'_t
-                            have hr'_eq : r' = r := ht_bij.injective (Fin.ext hr'_t)
-                            rw [hr'_eq]
-                        rw [hfind]
-                        exact (congrArg Fin.val hr_eq).symm
-                      have hlen_ge : P.q - 1 ≤ ((List.range P.q).filter (fun t =>
-                          affineMarker P.q j0 γ0 t = probeObservedMarker P xs t)).length := by
-                        rw [list_range_filter_len_eq_fin_card]
-                        have hcard_eq : (Finset.univ.filter (fun t : Fin P.q =>
-                            decide (affineMarker P.q j0 γ0 t.1 =
-                              probeObservedMarker P xs t.1) = true)).card =
-                            (Finset.univ.filter (fun t : Fin P.q =>
-                              affineMarker P.q j0 γ0 t.1 =
-                                probeObservedMarker P xs t.1)).card := by
-                          congr 1; ext t; simp
-                        rw [hcard_eq]
-                        refine le_trans hgood (Finset.card_le_card_of_injOn tOfR
-                          (fun r hr_mem => Finset.mem_filter.mpr
-                            ⟨Finset.mem_univ _, hobs_match r hr_mem⟩)
-                          (fun r1 _ r2 _ h => ht_bij.injective h))
-                      have hfind_j0 := findAffineDatum_eq_of_match P.q P.mWords j0 γ0 hq_pos
-                        hq_even hj0 P.q_ge_32 hq_half (probeObservedMarker P xs) hlen_ge
-                      have hprobe_eq : (probePsiQ T P xs : ℝ) =
-                          (psiPolyQ P.mWords P.nOps (opRelList T) (wordNameIdx T) T.accept j0
-                            (fun i => F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩))
-                            (fun ℓ => F_empQ P.q (fun r => mainSig P (xs r).1
-                              ⟨ℓ.1, by unfold CompilerParams.lSig; exact ℓ.2⟩)) : ℝ) := by
-                        unfold probePsiQ
-                        dsimp only
-                        have hnear_b : (List.finRange P.lSig).all
-                            (fun ℓ => isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) =
-                                true :=
-                          hnear
-                        simp only [hnear_b, Bool.not_true, Bool.false_eq_true, ↓reduceIte,
-                          hpure_f, hfind_j0]
-                      rw [hprobe_eq, psiPolyQ_cast]
-                      have hzr_fn : (fun i : Fin 3 =>
-                          (F_empQ P.q (fun r => mainRaw P (xs r).1 ⟨i.1, by omega⟩) : ℝ)) = zr₁ :=
-                        funext (fun i => (hzr_eq i).symm)
-                      rw [hzr_fn, ← hzc_eq]
-                      exact le_rfl
-                    · right
-                      have hbad_ge : 2 ≤ (Finset.univ.filter (fun r : Fin P.q =>
-                          mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card := by
-                        have hcomp : goodR.card + (Finset.univ.filter (fun r : Fin P.q =>
-                            mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card = P.q := by
-                          simpa [goodR, Finset.card_univ, Fintype.card_fin] using
-                            Finset.card_filter_add_card_filter_not
-                              (fun r : Fin P.q => mainSig P (xs r).1 mIdx = affMap (tOfR r))
-                        omega
-                      have hpr_ge : ((Finset.univ.filter (fun r : Fin P.q =>
-                          mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card : ℝ) / (P.q : ℝ) ≤
-                          pr₁ mIdx := by
-                        dsimp [pr₁]
-                        rw [Fintype.sum_prod_type]
-                        have h1 : ∀ m : Fin P.M0,
-                            (∑ c, if mainSig P m.1 mIdx ≠ c mIdx then ν₁ (m, c) else 0) =
-                            if ∃ r : Fin P.q, xs r = m then
-                              ∑ c, if mainSig P m.1 mIdx ≠ c mIdx then ν₁ (m, c) else 0 else 0 := by
-                          intro m; by_cases h : ∃ r, xs r = m <;> simp [h, ν₁]
-                        simp_rw [h1]
-                        rw [← Finset.sum_filter, himg_eq,
-                          Finset.sum_image (fun r1 _ r2 _ h => xs_inj h)]
-                        have hterm : ∀ r : Fin P.q,
-                            (if mainSig P (xs r).1 mIdx ≠ affMap (tOfR r) then
-                              1 / (P.q : ℝ) else 0) ≤
-                            ∑ c, if mainSig P (xs r).1 mIdx ≠ c mIdx then ν₁ (xs r, c) else 0 := by
-                          intro r
-                          by_cases hr_ne : mainSig P (xs r).1 mIdx ≠ affMap (tOfR r)
-                          · simp only [hr_ne, ↓reduceIte]
-                            have hall : (∑ c, if mainSig P (xs r).1 mIdx ≠ c mIdx then
-                                ν₁ (xs r, c) else 0) = ∑ c, ν₁ (xs r, c) := by
-                              refine Finset.sum_congr rfl (fun c _ => ?_)
-                              by_cases h0 : ν₁ (xs r, c) = 0
-                              · simp [h0]
-                              · obtain ⟨r', hr', hcm⟩ := hm_support (xs r, c) h0
-                                have hr_id : r' = r := xs_inj hr'
-                                subst hr_id
-                                simp [hcm, hr_ne]
-                            rw [hall, hν₁_sum_m (xs r)]
-                            have hex_r : ∃ r' : Fin P.q, xs r' = xs r := ⟨r, rfl⟩
-                            simp [hex_r]
-                          · simp only [hr_ne, ↓reduceIte]
-                            exact Finset.sum_nonneg (fun c _ => by
-                              split_ifs <;> [exact hν₁.1 _; exact le_rfl])
-                        calc
-                          ((Finset.univ.filter (fun r : Fin P.q =>
-                              mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card : ℝ) / (P.q : ℝ) =
-                              ∑ r : Fin P.q, if mainSig P (xs r).1 mIdx ≠ affMap (tOfR r) then
-                                1 / (P.q : ℝ) else 0 := by
-                            rw [Finset.card_filter, Nat.cast_sum, finset_sum_div]
-                            refine Finset.sum_congr rfl (fun r _ => by split_ifs <;> simp)
-                          _ ≤ _ := Finset.sum_le_sum (fun r _ => hterm r)
-                      have hnear_m : isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 mIdx) =
-                          true :=
-                        (List.all_eq_true.mp hnear) mIdx (List.mem_finRange mIdx)
-                      unfold isNearPrototypeQ at hnear_m
-                      simp only [Bool.or_eq_true, decide_eq_true_eq] at hnear_m
-                      have hEm_ge : 1 / (P.q : ℝ) ≤ E₁ mIdx := by
-                        dsimp [E₁]
-                        rw [hVC_unif, hVA_eq mIdx]
-                        rcases hnear_m with hnp | hnu
-                        · have hex_x : ∃ x0 : Fin P.q, P.q - 1 ≤
-                              empiricalCounts P.q (fun r => mainSig P (xs r).1 mIdx) x0 := by
-                            by_contra hno
-                            have hsup_lt : Finset.univ.sup (empiricalCounts P.q
-                                (fun r => mainSig P (xs r).1 mIdx)) < P.q - 1 := by
-                              refine (Finset.sup_lt_iff (by simp only [Nat.bot_eq_zero]; omega)).mpr
-                                (fun x _ => ?_)
-                              by_contra hx; exact hno ⟨x, Nat.le_of_not_lt hx⟩
-                            omega
-                          obtain ⟨x0, hx0⟩ := hex_x
-                          have h1_good : (Finset.univ.filter (fun r : Fin P.q =>
-                              mainSig P (xs r).1 mIdx = x0 ∧
-                              mainSig P (xs r).1 mIdx = affMap (tOfR r))).card ≤ 1 := by
-                            refine Finset.card_le_one.mpr (fun r1 hr1 r2 hr2 => ?_)
-                            have h1 := (Finset.mem_filter.mp hr1).2
-                            have h2 := (Finset.mem_filter.mp hr2).2
-                            exact hcomp_bij.injective
-                              (h1.2.symm.trans (h1.1.trans (h2.1.symm.trans h2.2)))
-                          have hbad_cnt : P.q - 2 ≤ (Finset.univ.filter (fun r : Fin P.q =>
-                              mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card := by
-                            set S1 := Finset.univ.filter (fun r : Fin P.q =>
-                              mainSig P (xs r).1 mIdx = x0)
-                            set S2 := Finset.univ.filter (fun r : Fin P.q =>
-                              mainSig P (xs r).1 mIdx = affMap (tOfR r))
-                            have hsub1 : (S1 \ S2).card ≤ (Finset.univ.filter (fun r : Fin P.q =>
-                                mainSig P (xs r).1 mIdx ≠ affMap (tOfR r))).card := by
-                              refine Finset.card_le_card (fun r hr => ?_)
-                              have hr' := Finset.mem_sdiff.mp hr
-                              simp only [Finset.mem_filter, Finset.mem_univ, true_and, S2] at hr' ⊢
-                              exact hr'.2
-                            have hinter : S1 ∩ S2 = Finset.univ.filter (fun r : Fin P.q =>
-                                mainSig P (xs r).1 mIdx = x0 ∧
-                                mainSig P (xs r).1 mIdx = affMap (tOfR r)) := by
-                              ext r; simp [S1, S2]
-                            have hsdiff := Finset.card_sdiff_add_card_inter S1 S2
-                            have hS1_ge : P.q - 1 ≤ S1.card := hx0
-                            rw [hinter] at hsdiff
-                            omega
-                          have hbad_R : ((P.q : ℝ) - 2) / (P.q : ℝ) ≤ pr₁ mIdx := by
-                            refine le_trans ?_ hpr_ge
-                            refine div_le_div_of_nonneg_right ?_ hqR_pos.le
-                            have hq2 : 2 ≤ P.q := by linarith [P.q_ge_32]
-                            rw [← Nat.cast_ofNat, ← Nat.cast_sub hq2]
-                            exact_mod_cast hbad_cnt
-                          have hVA_le : (V_empQ P.q (fun r => mainSig P (xs r).1 mIdx) : ℝ) ≤
-                              1 / (P.q : ℝ) := by
-                            have hq_le : (V_empQ P.q (fun r => mainSig P (xs r).1 mIdx) : ℚ) ≤
-                                1 / (P.q : ℚ) := by
-                              unfold V_empQ
-                              refine le_trans (min_le_left _ _) ?_
-                              have hqR' : (0 : ℚ) < P.q := Nat.cast_pos.mpr hq_pos
-                              have hmax_le : ((P.q - 1 : ℕ) : ℚ) ≤
-                                  (Finset.univ.sup (empiricalCounts P.q
-                                    (fun r => mainSig P (xs r).1 mIdx)) : ℚ) := by
-                                exact_mod_cast hnp
-                              have hq1 : 1 ≤ P.q := by omega
-                              rw [Nat.cast_sub hq1, Nat.cast_one] at hmax_le
-                              have hdiv : ((P.q : ℚ) - 1) / P.q ≤ _ :=
-                                div_le_div_of_nonneg_right hmax_le hqR'.le
-                              linarith [show 1 - ((P.q : ℚ) - 1) / P.q = 1 / P.q from by
-                                field [hqR'.ne']]
-                            exact_mod_cast hq_le
-                          have h4q : 4 / (P.q : ℝ) ≤ 4 / 32 :=
-                            div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
-                          have h1q : 1 / (P.q : ℝ) ≤ 1 / 32 :=
-                            div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
-                          linarith [show ((P.q : ℝ) - 2) / (P.q : ℝ) = 1 - 2 / (P.q : ℝ) from by
-                            field [hqR_pos.ne']]
-                        · have hVA_le : (V_empQ P.q (fun r => mainSig P (xs r).1 mIdx) : ℝ) ≤
-                              0 := by
-                            have hq_le : V_empQ P.q (fun r => mainSig P (xs r).1 mIdx) ≤ 0 := by
-                              unfold V_empQ
-                              exact le_trans (min_le_right _ _) (sub_nonpos.mpr hnu)
-                            exact_mod_cast hq_le
-                          have hpr2 : 2 / (P.q : ℝ) ≤ pr₁ mIdx := by
-                            refine le_trans ?_ hpr_ge
-                            refine div_le_div_of_nonneg_right ?_ hqR_pos.le
-                            exact_mod_cast hbad_ge
-                          linarith
-                      have ha_m : 64 ≤ (P.aSig mIdx.1 : ℝ) * (1 / (P.q : ℝ)) := by
-                        unfold CompilerParams.aSig CompilerParams.wSig
-                        have hw : (1 : ℝ) ≤ ((2 ^ mIdx.1 : ℕ) : ℝ) := by
-                          exact_mod_cast Nat.one_le_pow _ _ (by norm_num)
-                        have heq : ((64 * P.q * 2 ^ mIdx.1 : ℕ) : ℝ) * (1 / (P.q : ℝ)) =
-                            64 * ((2 ^ mIdx.1 : ℕ) : ℝ) := by
-                          push_cast; field_simp [hqR_pos.ne']
-                        rw [heq]; linarith
-                      have hterm_ge : 2 ≤ (P.aSig mIdx.1 : ℝ) * E₁ mIdx := by
-                        calc
-                          (2 : ℝ) ≤ 64 := by norm_num
-                          _ ≤ (P.aSig mIdx.1 : ℝ) * (1 / (P.q : ℝ)) := ha_m
-                          _ ≤ (P.aSig mIdx.1 : ℝ) * E₁ mIdx :=
-                            mul_le_mul_of_nonneg_left hEm_ge (Nat.cast_nonneg _)
-                      exact le_trans hterm_ge (Finset.single_le_sum
-                        (fun ℓ _ => mul_nonneg (Nat.cast_nonneg _) (hE₁_nn ℓ))
-                        (Finset.mem_univ mIdx))
-                rcases hpsi_cmp with hpsi_le | hsum_ge
-                · have hsum_nn : 0 ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ :=
-                    Finset.sum_nonneg (fun ℓ _ => mul_nonneg (Nat.cast_nonneg _) (hE₁_nn ℓ))
-                  have heps_nn2 : 0 ≤ (P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T)
-                      (wordNameIdx T) T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ)) :=
-                    mul_nonneg heps_nn (sub_nonneg.mpr hpsi_le)
-                  linarith
-                · linarith [abs_lt.mp heps_diff_bd]
-              · have hex : ∃ ℓ₀ : Fin P.lSig, zc₁ ⟨ℓ₀.1,
-                    by unfold CompilerParams.lSig; exact ℓ₀.2⟩ ≠
-                    (F_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) : ℝ) := by
-                  by_contra hno; exact hzc (fun ℓ => by by_contra hne; exact hno ⟨ℓ, hne⟩)
-                obtain ⟨ℓ₀, hℓ₀⟩ := hex
-                have hnear_ℓ₀ : isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ₀) = true :=
-                  (List.all_eq_true.mp hnear) ℓ₀ (List.mem_finRange ℓ₀)
-                unfold isNearPrototypeQ at hnear_ℓ₀
-                simp only [Bool.or_eq_true, decide_eq_true_eq] at hnear_ℓ₀
-                have hFin_eq : qC₁ ℓ₀ =
-                    qC₁ ⟨ℓ₀.1, by unfold CompilerParams.lSig; exact ℓ₀.2⟩ := rfl
-                have hEℓ₀_ge : 3 / 16 ≤ E₁ ℓ₀ := by
-                  dsimp [E₁]
-                  rcases hnear_ℓ₀ with hnp | hnu
-                  · have hdU_ge := dU_R_ge_of_nearPure (le_trans (by norm_num) P.q_ge_32)
-                      (fun r => mainSig P (xs r).1 ℓ₀) hnp
-                    have hF_0 : F_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) = 0 := by
-                      unfold F_empQ
-                      have hdU_Q : 1 / 2 ≤ dU_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) := by
-                        have h1 : (1 - 2 / (P.q : ℝ)) ≤ _ := hdU_ge
-                        have hq16 : (1 / 2 : ℝ) ≤ 1 - 2 / (P.q : ℝ) := by
-                          have h2q : 2 / (P.q : ℝ) ≤ 2 / 32 :=
-                            div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
-                          linarith
-                        exact_mod_cast le_trans hq16 h1
-                      rw [max_eq_left (by linarith)]
-                      exact min_eq_right zero_le_one
-                    rw [hF_0, Rat.cast_zero] at hℓ₀
-                    have hF_pos : 0 < F_R (qC₁ ℓ₀) :=
-                      lt_of_le_of_ne (F_R_bounds _).1 (by simpa [zc₁, hFin_eq] using hℓ₀.symm)
-                    have hdU_lt : dU_R (qC₁ ℓ₀) < 1 / 2 := by
-                      unfold F_R at hF_pos
-                      have hm := lt_of_lt_of_le hF_pos (min_le_right _ _)
-                      have h24 : 0 < 2 - 4 * dU_R (qC₁ ℓ₀) := by
-                        by_contra hle
-                        rw [max_eq_left (not_lt.mp hle)] at hm
-                        exact lt_irrefl _ hm
-                      linarith
-                    have hVC_eq := V_R_eq_dU_sub_of_dU_le_half hq_pos (hqc₁_prob ℓ₀) hdU_lt.le
-                    have hex_x : ∃ x0 : Fin P.q, P.q - 1 ≤
-                        empiricalCounts P.q (fun r => mainSig P (xs r).1 ℓ₀) x0 := by
-                      by_contra hno
-                      have hsup_lt : Finset.univ.sup (empiricalCounts P.q
-                          (fun r => mainSig P (xs r).1 ℓ₀)) < P.q - 1 := by
-                        refine (Finset.sup_lt_iff (by simp only [Nat.bot_eq_zero]; omega)).mpr
-                          (fun x _ => ?_)
-                        by_contra hx; exact hno ⟨x, Nat.le_of_not_lt hx⟩
-                      omega
-                    obtain ⟨x0, hx0⟩ := hex_x
-                    have hpr_ge := prob_disagree_ge_diff_point hν₁ ℓ₀ x0
-                    have hqA_x0 : 1 - 1 / (P.q : ℝ) ≤
-                        ∑ m : Fin P.M0, if mainSig P m.1 ℓ₀ = x0 then pm₁ m else 0 := by
-                      change 1 - 1 / (P.q : ℝ) ≤ qA₁ ℓ₀ x0
-                      rw [hqA₁_eq ℓ₀]
-                      have hx0R : (P.q : ℝ) - 1 ≤
-                          (empiricalCounts P.q (fun r => mainSig P (xs r).1 ℓ₀) x0 : ℝ) := by
-                        have hq1 : 1 ≤ P.q := by omega
-                        rw [← Nat.cast_one, ← Nat.cast_sub hq1]
-                        exact_mod_cast hx0
-                      have hdiv : ((P.q : ℝ) - 1) / (P.q : ℝ) ≤ _ :=
-                        div_le_div_of_nonneg_right hx0R hqR_pos.le
-                      linarith [show ((P.q : ℝ) - 1) / (P.q : ℝ) = 1 - 1 / (P.q : ℝ) from by
-                        field [hqR_pos.ne']]
-                    have hdU_C := sum_sub_le_dU_R (hqc₁_prob ℓ₀).2 ({x0} : Finset (Fin P.q))
-                    simp only [Finset.sum_singleton] at hdU_C
-                    have hVA_le : V_R hq_pos (qA₁ ℓ₀) ≤ 1 / (P.q : ℝ) := by
-                      rw [hVA_eq ℓ₀]
-                      have hq_le : V_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) ≤ 1 / (P.q : ℚ) := by
-                        unfold V_empQ
-                        refine le_trans (min_le_left _ _) ?_
-                        have hqR' : (0 : ℚ) < P.q := Nat.cast_pos.mpr hq_pos
-                        have hmax_le : ((P.q - 1 : ℕ) : ℚ) ≤
-                            (Finset.univ.sup (empiricalCounts P.q
-                              (fun r => mainSig P (xs r).1 ℓ₀)) : ℚ) := by exact_mod_cast hnp
-                        have hq1 : 1 ≤ P.q := by omega
-                        rw [Nat.cast_sub hq1, Nat.cast_one] at hmax_le
-                        have hdiv := div_le_div_of_nonneg_right hmax_le hqR'.le
-                        linarith [show 1 - ((P.q : ℚ) - 1) / P.q = 1 / P.q from by
-                          field [hqR'.ne']]
-                      exact_mod_cast hq_le
-                    have h4q : 4 / (P.q : ℝ) ≤ 4 / 32 :=
-                      div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
-                    have hpr_eq' : (∑ mc, if mainSig P mc.1.1 ℓ₀ ≠ mc.2 ℓ₀ then ν₁ mc else 0) =
-                        pr₁ ℓ₀ := rfl
-                    have hqC_eq' : (∑ mc, if mc.2 ℓ₀ = x0 then ν₁ mc else 0) = qC₁ ℓ₀ x0 := rfl
-                    linarith
-                  · have hF_1 : F_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) = 1 := by
-                      unfold F_empQ
-                      have hq32' : (32 : ℚ) ≤ P.q := by exact_mod_cast P.q_ge_32
-                      have h4q : 4 / (P.q : ℚ) ≤ 4 / 32 :=
-                        div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32'
-                      have h1le : 1 ≤ 2 - 4 * dU_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) := by
-                        linarith [show dU_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) ≤ 1 /
-                            (P.q : ℚ) from hnu]
-                      rw [max_eq_right (by linarith)]
-                      exact min_eq_left h1le
-                    rw [hF_1, Rat.cast_one] at hℓ₀
-                    have hF_lt : F_R (qC₁ ℓ₀) < 1 :=
-                      lt_of_le_of_ne (F_R_bounds _).2 (by simpa [zc₁, hFin_eq] using hℓ₀)
-                    have hdU_gt : 1 / 4 < dU_R (qC₁ ℓ₀) := by
-                      unfold F_R at hF_lt
-                      have hlt2 : 2 - 4 * dU_R (qC₁ ℓ₀) < 1 := by
-                        by_contra hge
-                        have hle1 : 1 ≤ max 0 (2 - 4 * dU_R (qC₁ ℓ₀)) :=
-                          le_trans (not_lt.mp hge) (le_max_right _ _)
-                        rw [min_eq_left hle1] at hF_lt
-                        exact lt_irrefl _ hF_lt
-                      linarith
-                    have htv_ge : tvDist (qA₁ ℓ₀) (qC₁ ℓ₀) ≤ pr₁ ℓ₀ := by
-                      let γ : Fin P.q × Fin P.q → ℝ := fun ab =>
-                        ∑ mc, if mainSig P mc.1.1 ℓ₀ = ab.1 ∧ mc.2 ℓ₀ = ab.2 then ν₁ mc else 0
-                      have hγ : IsProbDist γ := ⟨fun ab => Finset.sum_nonneg (fun mc _ => by
-                          split_ifs <;> [exact hν₁.1 _; exact le_rfl]), by
-                        dsimp [γ]
-                        rw [Fintype.sum_prod_type]
-                        have hs : ∀ mc : Fin P.M0 × (Fin P.lSig → Fin P.q),
-                            ∑ x : Fin P.q, ∑ y : Fin P.q,
-                              (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0) =
-                              ν₁ mc := by
-                          intro mc
-                          calc
-                            ∑ x : Fin P.q, ∑ y : Fin P.q,
-                                (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0)
-                                = ∑ x : Fin P.q, (if mainSig P mc.1.1 ℓ₀ = x then
-                                    ∑ y : Fin P.q, (if mc.2 ℓ₀ = y then ν₁ mc else 0) else 0) := by
-                                  refine Finset.sum_congr rfl (fun x _ => ?_)
-                                  by_cases hx : mainSig P mc.1.1 ℓ₀ = x <;> simp [hx]
-                            _ = ν₁ mc := by simp [Finset.sum_ite_eq]
-                        calc
-                          ∑ x : Fin P.q, ∑ y : Fin P.q, ∑ mc,
-                              (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0)
-                              = ∑ x : Fin P.q, ∑ mc, ∑ y : Fin P.q,
-                                  (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0) :=
-                                Finset.sum_congr rfl (fun _ _ => Finset.sum_comm)
-                          _ = ∑ mc, ∑ x : Fin P.q, ∑ y : Fin P.q,
-                                (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0) :=
-                              Finset.sum_comm
-                          _ = ∑ mc, ν₁ mc := Finset.sum_congr rfl (fun mc _ => hs mc)
-                          _ = 1 := hν₁.2⟩
-                      have hmL : margLeft γ = qA₁ ℓ₀ := by
-                        ext a; dsimp [margLeft, γ, qA₁, pm₁]
-                        simp_rw [Fintype.sum_prod_type]
-                        rw [Finset.sum_comm]
-                        refine Finset.sum_congr rfl (fun m _ => ?_)
-                        by_cases hm_a : mainSig P m.1 ℓ₀ = a
-                        · simp only [hm_a, true_and, ↓reduceIte]
-                          rw [Finset.sum_comm]
-                          refine Finset.sum_congr rfl (fun c _ => by
-                            simp only [Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte])
-                        · simp [hm_a]
-                      have hmR : margRight γ = qC₁ ℓ₀ := by
-                        ext b; dsimp [margRight, γ, qC₁]
-                        rw [Finset.sum_comm]
-                        refine Finset.sum_congr rfl (fun mc _ => ?_)
-                        by_cases hcb : mc.2 ℓ₀ = b <;> simp [hcb]
-                      have hpr_eq : ∑ ab : Fin P.q × Fin P.q,
-                          (if ab.1 ≠ ab.2 then γ ab else 0) = pr₁ ℓ₀ := by
-                        dsimp [γ, pr₁]; rw [Fintype.sum_prod_type]
-                        calc
-                          ∑ a : Fin P.q, ∑ b : Fin P.q, (if a ≠ b then ∑ mc,
-                              (if mainSig P mc.1.1 ℓ₀ = a ∧ mc.2 ℓ₀ = b then ν₁ mc else 0) else 0)
-                              = ∑ mc, ∑ a : Fin P.q, ∑ b : Fin P.q, (if a ≠ b then
-                                  (if mainSig P mc.1.1 ℓ₀ = a ∧ mc.2 ℓ₀ = b then ν₁ mc else 0)
-                                  else 0) := by
-                                have hpull : ∀ a b : Fin P.q, (if a ≠ b then ∑ mc,
-                                    (if mainSig P mc.1.1 ℓ₀ = a ∧ mc.2 ℓ₀ = b then ν₁ mc else 0)
-                                    else 0) =
-                                    ∑ mc, (if a ≠ b then
-                                      (if mainSig P mc.1.1 ℓ₀ = a ∧ mc.2 ℓ₀ = b then ν₁ mc else 0)
-                                      else 0) :=
-                                  fun a b => by by_cases h : a ≠ b <;> simp [h]
-                                simp_rw [hpull]
-                                rw [Finset.sum_congr rfl (fun _ _ => Finset.sum_comm),
-                                  Finset.sum_comm]
-                          _ = _ := by
-                              refine Finset.sum_congr rfl (fun mc _ => ?_)
-                              have hinner : ∀ x : Fin P.q,
-                                  (∑ y : Fin P.q, if x ≠ y then
-                                    (if mainSig P mc.1.1 ℓ₀ = x ∧ mc.2 ℓ₀ = y then ν₁ mc else 0)
-                                    else 0) =
-                                  if mainSig P mc.1.1 ℓ₀ = x then
-                                    (if x ≠ mc.2 ℓ₀ then ν₁ mc else 0) else 0 := by
-                                intro x
-                                by_cases hax : mainSig P mc.1.1 ℓ₀ = x
-                                · subst hax
-                                  rw [Finset.sum_eq_single (mc.2 ℓ₀)]
-                                  · simp
-                                  · intro y _ hyb; simp [Ne.symm hyb]
-                                  · intro hb; exact absurd (Finset.mem_univ (mc.2 ℓ₀)) hb
-                                · simp [hax]
-                              simp_rw [hinner]
-                              rw [Finset.sum_eq_single (mainSig P mc.1.1 ℓ₀)]
-                              · simp
-                              · intro x _ hxa; simp [Ne.symm hxa]
-                              · intro ha; exact absurd (Finset.mem_univ (mainSig P mc.1.1 ℓ₀)) ha
-                      have htv := tvDist_marginal_le_prob_ne hγ
-                      rwa [hmL, hmR, hpr_eq] at htv
-                    have hdU_lip := dU_R_lip (qA₁ ℓ₀) (qC₁ ℓ₀)
-                    have hdU_A : dU_R (qA₁ ℓ₀) ≤ 1 / (P.q : ℝ) := by
-                      rw [hqA₁_eq ℓ₀, ← dU_empQ_cast hq_pos]
-                      exact_mod_cast hnu
-                    have hVC_bd := (V_R_bounds hq_pos (hqc₁_prob ℓ₀)).1
-                    have hVA_le : V_R hq_pos (qA₁ ℓ₀) ≤ 0 := by
-                      rw [hVA_eq ℓ₀]
-                      exact_mod_cast show V_empQ P.q (fun r => mainSig P (xs r).1 ℓ₀) ≤ 0 from
-                        le_trans (min_le_right _ _) (sub_nonpos.mpr hnu)
-                    have h2q : 2 / (P.q : ℝ) ≤ 2 / 32 :=
-                      div_le_div_of_nonneg_left (by norm_num) (by norm_num) hq32R
-                    linarith [abs_le.mp hdU_lip]
-                have hterm_ge : 2 ≤ (P.aSig ℓ₀.1 : ℝ) * E₁ ℓ₀ := by
-                  have ha0 : (64 * 32 : ℝ) ≤ P.aSig ℓ₀.1 := by
-                    unfold CompilerParams.aSig CompilerParams.wSig
-                    have hw : 1 ≤ 2 ^ ℓ₀.1 := Nat.one_le_pow _ _ (by norm_num)
-                    exact_mod_cast Nat.mul_le_mul (Nat.mul_le_mul_left 64 P.q_ge_32) hw
-                  calc
-                    (2 : ℝ) ≤ 64 * 32 * (3 / 16) := by norm_num
-                    _ ≤ (P.aSig ℓ₀.1 : ℝ) * E₁ ℓ₀ :=
-                      mul_le_mul ha0 hEℓ₀_ge (by norm_num) (Nat.cast_nonneg _)
-                have hsum_ge : 2 ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ :=
-                  le_trans hterm_ge (Finset.single_le_sum
-                    (fun ℓ _ => mul_nonneg (Nat.cast_nonneg _) (hE₁_nn ℓ))
-                    (Finset.mem_univ ℓ₀))
-                linarith [abs_lt.mp heps_diff_bd]
-            · have hprobe_negK : probePsiQ T P xs = -(P.K : ℚ) := by
-                unfold probePsiQ
-                dsimp only
-                have hnot : (List.finRange P.lSig).all
-                    (fun ℓ => isNearPrototypeQ P.q (fun r => mainSig P (xs r).1 ℓ)) = false :=
-                  Bool.eq_false_iff.mpr hnear
-                simp [hnot]
-              have hsum_nn : 0 ≤ ∑ ℓ : Fin P.lSig, (P.aSig ℓ.1 : ℝ) * E₁ ℓ :=
-                Finset.sum_nonneg (fun ℓ _ => mul_nonneg (Nat.cast_nonneg _) (hE₁_nn ℓ))
-              have hpsi_ge : -(P.K : ℝ) ≤ psiPolyR P.mWords P.nOps (opRelList T) (wordNameIdx T)
-                  T.accept j0 zr₁ zc₁ := (abs_le.mp hpsi_bd).1
-              have hprobe_eqR : (probePsiQ T P xs : ℝ) = -(P.K : ℝ) := by
-                rw [hprobe_negK]; push_cast; rfl
-              have heps_nn2 : 0 ≤ (P.eps : ℝ) * (psiPolyR P.mWords P.nOps (opRelList T)
-                  (wordNameIdx T) T.accept j0 zr₁ zc₁ - (probePsiQ T P xs : ℝ)) :=
-                mul_nonneg heps_nn (by linarith)
-              linarith
-          linarith
-        exact hpeel ν₁ hν₁ u H hsub hH_lip hcontact hmbl_u
-    · have hzero : ∑ m : Fin P.M0, p_main m *
-          (mainQuestionCostQ T P m.1 qIdx.1 (⟨0, hq_pos⟩ : Fin P.q).1 : ℝ) = 0 := by
-        refine Finset.sum_eq_zero (fun m _ => ?_)
-        unfold mainQuestionCostQ
-        simp only [hq_lt, ↓reduceIte]
-        change p_main m * ((if isValidProbe P xs then _ else 0) : ℝ) = 0
-        simp [hval]
-      have hmbl0 : mainBayesLoss T P qIdx p_main ≤ 0 :=
-        le_trans (Finset.inf'_le _ (Finset.mem_univ ⟨0, hq_pos⟩)) (le_of_eq hzero)
-      exact le_trans hmbl0 (hrhs_pos μ hμ)
-
+  · exact pair_domination_3_1 T P hm hn hr hq_pos hM0_pos j0 μ hμ qIdx hq_lt
+  · exact probe_domination_3_1 T P hm hn hr hq_pos hM0_pos j0 γ0 hj0 μ hμ hmarker qIdx hq_lt
 
 end InfoAndDomination
 
