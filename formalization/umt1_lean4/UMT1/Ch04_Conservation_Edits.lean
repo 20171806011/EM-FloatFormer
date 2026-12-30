@@ -13396,9 +13396,14 @@ private lemma ge9_strip_sum_side_aux {m : ℕ} (x : Fin m → Bool) (e_of_d : �
       (by positivity : 0 ≤ (1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g))
     have h_eq : (Real.sqrt (m : ℝ) / 16) * ((1 / (36 * (m : ℝ))) * Real.exp (-(m : ℝ) * R + g)) =
         (1 / (576 * Real.sqrt (m : ℝ))) * Real.exp (-(m : ℝ) * R + g) := by
-      have hm_sq : Real.sqrt (m : ℝ) ^ 2 = (m : ℝ) := Real.sq_sqrt hm_real_pos.le
       have h_fac : (Real.sqrt (m : ℝ) / 16) * (1 / (36 * (m : ℝ))) = 1 / (576 * Real.sqrt (m : ℝ)) := by
-        rw [← hm_sq]; field_simp [h_sqrt_pos.ne']; ring
+        symm
+        calc 1 / (576 * Real.sqrt (m : ℝ))
+            = (Real.sqrt (m : ℝ) * 1) / (Real.sqrt (m : ℝ) * (576 * Real.sqrt (m : ℝ))) :=
+                (mul_div_mul_left 1 (576 * Real.sqrt (m : ℝ)) h_sqrt_pos.ne').symm
+          _ = (Real.sqrt (m : ℝ) / 16) * (1 / (36 * (Real.sqrt (m : ℝ) * Real.sqrt (m : ℝ)))) := by ring
+          _ = (Real.sqrt (m : ℝ) / 16) * (1 / (36 * (m : ℝ))) := by
+                rw [Real.mul_self_sqrt hm_real_pos.le]
       rw [← mul_assoc, h_fac]
     linarith only [h_mul, h_eq]
   exact le_trans h_576 h_tot
@@ -13498,7 +13503,8 @@ private lemma ge9_strip_hit_core_aux {m j : ℕ} (x : Fin m → Bool)
         Real.exp (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ))) *
           Real.exp (-((m : ℝ) * R + c_plus * ((e_of_d d0' : ℝ) - e0) + c_minus * ((d0' : ℝ) - d0))) := by
       have h_mul := mul_le_mul_of_nonneg_left h_exp (Real.exp_pos (-C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)))).le
-      rw [← Real.exp_add] at h_mul ⊢
+      rw [← Real.exp_add, ← Real.exp_add] at h_mul
+      rw [← Real.exp_add]
       refine le_trans (Real.exp_le_exp.mpr ?_) h_mul
       have h_tr : 0 ≤ T ^ 2 / (m : ℝ) := by positivity
       have h_kl_part : C_kl * (1 + T ^ 2 / (m : ℝ) + l ^ 2 / (m : ℝ)) ≤ 2 * C_kl * (1 + T ^ 2 / (m : ℝ)) + 2 := by
