@@ -1437,9 +1437,8 @@ lemma twoScaleMetric_live_live (ρ : LossTable)
   dsimp [buildTwoScaleMetric, twoScaleLive, twoScalePairDist]
   rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
   by_cases h : (x, u, v) = (x', u', v')
-  · obtain ⟨rfl, rfl, rfl⟩ := by
-      rcases h with h1
-      exact Prod.ext_iff.mp h1 |>.imp id (fun h2 => Prod.ext_iff.mp h2)
+  · obtain ⟨rfl, h2⟩ := Prod.ext_iff.mp h
+    obtain ⟨rfl, rfl⟩ := Prod.ext_iff.mp h2
     simp
   · have hne : (Sum.inl ((x, u), v) :
         ((Fin ρ.X × Fin K) × Fin M1) ⊕ (Fin ρ.A × Fin K)) ≠ Sum.inl ((x', u'), v') := by
@@ -2897,10 +2896,9 @@ theorem step5_phi_positivity_and_ceiling_slack (ρ : LossTable)
         dsimp [liveMap]
         rw [twoScaleMetric_live_live]
         by_cases heq : (x, u, v) = (x', u', v')
-        · have heq2 : ((x, u), v) = ((x', u'), v') := by
-            obtain ⟨rfl, rfl, rfl⟩ := Prod.ext_iff.mp heq |>.imp id (fun h => Prod.ext_iff.mp h)
-            rfl
-          simp [heq, heq2]
+        · obtain ⟨rfl, h2⟩ := Prod.ext_iff.mp heq
+          obtain ⟨rfl, rfl⟩ := Prod.ext_iff.mp h2
+          simp
         · have heq2 : ((x, u), v) ≠ ((x', u'), v') := fun h => heq (by
             have h1 := congrArg Prod.fst h
             have h2 := congrArg Prod.snd h
@@ -4321,31 +4319,31 @@ def step6LNat (p q : ℕ) (c0Rep ovhRep : RatRep) (e : ℕ) : ℕ :=
 
 def step6REffRep (p q : ℕ) (c0Rep ovhRep : RatRep) (e : ℕ) : RatRep :=
   ratRepDiv (ratRepAdd (false, 1, 1) (ratRepMul (false, 7, 16) c0Rep))
-    (false, step6LNat p q c0Rep e, 1)
+    (false, step6LNat p q c0Rep ovhRep e, 1)
 
 def step6RYesRep (p q : ℕ) (c0Rep ovhRep : RatRep) (e : ℕ) : RatRep :=
-  ratRepDiv (false, 1, 1) (false, step6LNat p q c0Rep e, 1)
+  ratRepDiv (false, 1, 1) (false, step6LNat p q c0Rep ovhRep e, 1)
 
 def step6SBitRep (p q : ℕ) (c0Rep ovhRep : RatRep) (e : ℕ) : RatRep :=
   ratRepMul (ratRepDiv (ratRepSub (step6P0Rep p q c0Rep ovhRep e) (false, 1, 1))
-    (ratRepMul (false, 1, 10) (false, step6LNat p q c0Rep e, 1)))
+    (ratRepMul (false, 1, 10) (false, step6LNat p q c0Rep ovhRep e, 1)))
     (ratRepAdd (false, 1, 1) (ratRepDiv c0Rep (false, 2, 1)))
 
 def step6SStarRep (p q : ℕ) (c0Rep ovhRep : RatRep) (e : ℕ) : RatRep :=
-  ratRepDiv (step6SBitRep p q c0Rep e) (ratToRatRep ((q : ℚ) - (p : ℚ)))
+  ratRepDiv (step6SBitRep p q c0Rep ovhRep e) (ratToRatRep ((q : ℚ) - (p : ℚ)))
 
 def step6CMRep (p q : ℕ) (c0Rep ovhRep : RatRep) (e : ℕ) : RatRep :=
-  ratRepSub (ratRepMul (step6SStarRep p q c0Rep e) (ratToRatRep (step6GapDen p q)))
-    (ratRepSub (false, 1, 1) (step6REffRep p q c0Rep e))
+  ratRepSub (ratRepMul (step6SStarRep p q c0Rep ovhRep e) (ratToRatRep (step6GapDen p q)))
+    (ratRepSub (false, 1, 1) (step6REffRep p q c0Rep ovhRep e))
 
 def step6CKRep (p q : ℕ) (c0Rep ovhRep : RatRep) (e : ℕ) : RatRep :=
-  ratRepDiv (ratRepSub (ratRepMul (step6SStarRep p q c0Rep e)
+  ratRepDiv (ratRepSub (ratRepMul (step6SStarRep p q c0Rep ovhRep e)
     (ratToRatRep (((p : ℚ) + (q : ℚ)) / 2)))
-    (ratRepAdd (step6CMRep p q c0Rep e) (false, 1, 1))) (false, 2, 1)
+    (ratRepAdd (step6CMRep p q c0Rep ovhRep e) (false, 1, 1))) (false, 2, 1)
 
 def step6SYesRep (p q : ℕ) (c0Rep ovhRep : RatRep) (e : ℕ) : RatRep :=
-  ratRepDiv (ratRepSub (ratRepAdd (step6CMRep p q c0Rep e) (false, 1, 1))
-    (step6RYesRep p q c0Rep e)) (ratToRatRep (step6GapDen p q))
+  ratRepDiv (ratRepSub (ratRepAdd (step6CMRep p q c0Rep ovhRep e) (false, 1, 1))
+    (step6RYesRep p q c0Rep ovhRep e)) (ratToRatRep (step6GapDen p q))
 
 def step6TVal (p q d : ℕ) (err : ℚ) (c0Rep : RatRep) : ℕ :=
   let g := ratRepDiv (ratRepMul (ratRepMul (false, 7, 16) c0Rep) (false, d, 1))
@@ -4354,7 +4352,7 @@ def step6TVal (p q d : ℕ) (err : ℚ) (c0Rep : RatRep) : ℕ :=
   tr.2.1 / (if tr.2.2 = 0 then 1 else tr.2.2) + 1
 
 def step6MScale (p q d : ℕ) (err : ℚ) (c0Rep ovhRep : RatRep) (e : ℕ) : ℕ :=
-  step6TVal p q d err c0Rep * step6LNat p q c0Rep e
+  step6TVal p q d err c0Rep * step6LNat p q c0Rep ovhRep e
 
 def step6KVal (p q d : ℕ) (err : ℚ) (c0Rep ovhRep : RatRep) (e : ℕ) : ℕ :=
   let r := step6CKRep p q c0Rep ovhRep e
@@ -4695,15 +4693,16 @@ theorem step6_yes_no_gap_and_input_completeness_cond (C : ComputableModel)
     let c_KQ : ℚ := (S_starQ * (((p : ℚ) + (q : ℚ)) / 2) - (c_MQ + 1)) / 2
     let S_yesQ : ℚ := (c_MQ + 1 - r_yesQ) / step6GapDen p q
     have hr_eff_eq : ratRepToRat (step6REffRep p q c0r ovhr e) = r_effQ := by
-      dsimp [step6REffRep, r_effQ, c0r]; rw [ratRepToRat_div, ratRepToRat_add, ratRepToRat_mul,
-        ratRepToRat_ratToRatRep]; simp [ratRepToRat, L_nat_fn, c0r, ovhr]
+      dsimp [step6REffRep, r_effQ, c0r, ovhr]; rw [ratRepToRat_div, ratRepToRat_add,
+        ratRepToRat_mul, ratRepToRat_ratToRatRep]; simp [ratRepToRat, L_nat_fn]
     have hr_yes_eq : ratRepToRat (step6RYesRep p q c0r ovhr e) = r_yesQ := by
-      dsimp [step6RYesRep, r_yesQ]; rw [ratRepToRat_div]
-      simp [ratRepToRat, L_nat_fn, c0r, ovhr]
+      dsimp [step6RYesRep, r_yesQ, c0r, ovhr]; rw [ratRepToRat_div]
+      simp [ratRepToRat, L_nat_fn]
     have hs_bit_eq : ratRepToRat (step6SBitRep p q c0r ovhr e) = s_bitQ := by
-      dsimp [step6SBitRep, s_bitQ, c0r]; rw [ratRepToRat_mul, ratRepToRat_div, ratRepToRat_sub,
-        ratRepToRat_mul, ratRepToRat_add, ratRepToRat_div, ratRepToRat_ratToRatRep]
-      simp [ratRepToRat, P0_fn, L_nat_fn, d0, c0r, ovhr]
+      dsimp [step6SBitRep, s_bitQ, c0r, ovhr]; rw [ratRepToRat_mul, ratRepToRat_div,
+        ratRepToRat_sub, ratRepToRat_mul, ratRepToRat_add, ratRepToRat_div,
+        ratRepToRat_ratToRatRep]
+      simp [ratRepToRat, P0_fn, L_nat_fn, d0]
     have hS_star_eq : ratRepToRat (step6SStarRep p q c0r ovhr e) = S_starQ := by
       dsimp [step6SStarRep, S_starQ]; rw [ratRepToRat_div, hs_bit_eq, ratRepToRat_ratToRatRep]
     have hcM_eq : ratRepToRat (step6CMRep p q c0r ovhr e) = c_MQ := by
@@ -4890,11 +4889,11 @@ theorem step6_yes_no_gap_and_input_completeness_cond (C : ComputableModel)
     have hybd_eq : ratRepToRat (step6YBdRep p q d err c0r ovhr e) = y_bd := by
       dsimp [step6YBdRep, y_bd]; rw [ratRepToRat_add, ratRepToRat_mul, ratRepToRat_sub,
         ratRepToRat_add, ratRepToRat_add, ratRepToRat_mul, hcK_eq, hcM_eq, hS_yes_eq]
-      simp [ratRepToRat, m_scale, step6MScale, t_fn, L_nat_fn, step6TVal, step6LNat, c0r, ovhr]
+      dsimp [m_scale]; simp [ratRepToRat]
     have hnbd_eq : ratRepToRat (step6NBdRep p q d err c0r ovhr e) = n_bd := by
       dsimp [step6NBdRep, n_bd]; rw [ratRepToRat_sub, ratRepToRat_mul, ratRepToRat_sub,
         ratRepToRat_add, ratRepToRat_add, ratRepToRat_mul, hcK_eq, hcM_eq, hS_star_eq]
-      simp [ratRepToRat, m_scale, step6MScale, t_fn, L_nat_fn, step6TVal, step6LNat, c0r, ovhr]
+      dsimp [m_scale]; simp [ratRepToRat]
     have hcut_eq : cut e = (y_bd + n_bd) / 2 := by
       dsimp [cut, step6CutRep]; rw [ratRepToRat_div, ratRepToRat_add, hybd_eq, hnbd_eq]
       simp [ratRepToRat]
@@ -4967,9 +4966,9 @@ theorem step6_yes_no_gap_and_input_completeness_cond (C : ComputableModel)
       have hs2 := (step2_exact_quadratic_identity_21_5 (P0_fn e : ℝ) (1 / 10 : ℝ)
         (hSrc.c0 e : ℝ) 0 (by norm_num)).2.2.2 hP0_gt1R (by norm_num)
         (Rat.cast_nonneg.mpr hc0_b.1.le) (by linarith) (1 / (L_nat_fn e : ℝ)) f
-        (by positivity) hf_nn hf_conv (by simpa [one_div] using hf_d0) hf_x1
-        (fun y hy1 hy2 => by
-          have := hf_quad y hy1 hy2; simpa [one_div, div_eq_mul_inv, mul_comm] using this)
+        (by positivity) hf_nn hf_conv (by rw [one_div, mul_comm, ← div_eq_mul_inv]; exact hf_d0)
+        hf_x1 (fun y hy1 hy2 => by
+          have h := hf_quad y hy1 hy2; rw [one_div, mul_comm, ← div_eq_mul_inv]; exact h)
       let r1_tilde : ℝ → ℝ := fun tg => min 1 (f tg)
       have htop_lt1 : (r_effQ : ℝ) + (s_bitQ : ℝ) * (d0 : ℝ) < 1 := by
         have hc0_le1R : (hSrc.c0 e : ℝ) ≤ 1 := Rat.cast_le.mpr hc0_b.2
@@ -5107,7 +5106,7 @@ theorem input_cut_lt_Sigma01_complete_below_L
       step6_yes_no_gap_and_input_completeness_cond C hS hSrc L D H 1 hD0 hDL hLH hH2L hH1
         (by norm_num)
     refine ⟨Tplus, cut, fun e => (hspec e).2.2.2.2.2.2.1, ⟨id, C.comp_id, fun e => ?_⟩⟩
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
+    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
     exact ⟨fun hH => by have := hy hH; linarith, fun hlt => by
       by_contra hnh; have := hn hnh; linarith⟩
   · intro hS hSrc hComp
@@ -5117,11 +5116,12 @@ theorem input_cut_lt_Sigma01_complete_below_L
         hD0 hDL hLH hH2L hH1 (by norm_num)
     have hred_comp := step6_mathlib_pair_computable hS hSrc hComp L D H 1 hD0 hDL hLH hH2L hH1
       p q d Tplus cut P0_fn L_nat_fn t_fn K_fn M1_fn (fun e => by
-        obtain ⟨h1, h2, h3, h4, h5, h6, _, _, _, hKn, hMn, _, _, _, _, _, _, _, _, hT⟩ := hspec e
+        obtain ⟨h1, h2, h3, h4, h5, h6, _, _, _, hKn, hMn, _, _, _, _, _, _, _, _, _, hT⟩ :=
+          hspec e
         exact ⟨h1, h2, h3, h4, h5, h6, hKn, hMn, hT⟩)
     refine ⟨fun e => Nat.pair (encodeMetricTable (Tplus e)) (encodeRat (cut e)), hred_comp,
       fun e => ?_⟩
-    obtain ⟨_, _, _, _, _, _, hIn, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
+    obtain ⟨_, _, _, _, _, _, hIn, _, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
     constructor
     · intro hH; exact ⟨Tplus e, cut e, hIn, rfl, by have := hy hH; linarith⟩
     · rintro ⟨T', r', _, heq, hlt⟩
@@ -5150,7 +5150,7 @@ theorem input_cut_ge_Pi01_complete_below_L
       step6_yes_no_gap_and_input_completeness_cond C hS hSrc L D H 1 hD0 hDL hLH hH2L hH1
         (by norm_num)
     refine ⟨Tplus, cut, fun e => (hspec e).2.2.2.2.2.2.1, ⟨id, C.comp_id, fun e => ?_⟩⟩
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
+    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
     exact ⟨fun hnh => by have := hn hnh; linarith, fun hge hH => by have := hy hH; linarith⟩
   · intro hS hSrc hComp
     obtain ⟨p, q, d, _, Tplus, cut, P0_fn, L_nat_fn, t_fn, K_fn, M1_fn,
@@ -5159,11 +5159,12 @@ theorem input_cut_ge_Pi01_complete_below_L
         hD0 hDL hLH hH2L hH1 (by norm_num)
     have hred_comp := step6_mathlib_pair_computable hS hSrc hComp L D H 1 hD0 hDL hLH hH2L hH1
       p q d Tplus cut P0_fn L_nat_fn t_fn K_fn M1_fn (fun e => by
-        obtain ⟨h1, h2, h3, h4, h5, h6, _, _, _, hKn, hMn, _, _, _, _, _, _, _, _, hT⟩ := hspec e
+        obtain ⟨h1, h2, h3, h4, h5, h6, _, _, _, hKn, hMn, _, _, _, _, _, _, _, _, _, hT⟩ :=
+          hspec e
         exact ⟨h1, h2, h3, h4, h5, h6, hKn, hMn, hT⟩)
     refine ⟨fun e => Nat.pair (encodeMetricTable (Tplus e)) (encodeRat (cut e)), hred_comp,
       fun e => ?_⟩
-    obtain ⟨_, _, _, _, _, _, hIn, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
+    obtain ⟨_, _, _, _, _, _, hIn, _, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
     constructor
     · intro hnh; exact ⟨Tplus e, cut e, hIn, rfl, by have := hn hnh; linarith⟩
     · rintro ⟨T', r', _, heq, hge⟩ hH
@@ -5194,7 +5195,7 @@ theorem input_cut_const_error_0prime_hard_below_L (C : ComputableModel)
       (C.Halts e → R_J (Tplus e).toLossTable D hD0.le ≤ (cut e : ℝ) - (err : ℝ)) ∧
       (¬ C.Halts e → (cut e : ℝ) + (err : ℝ) ≤ R_J (Tplus e).toLossTable D hD0.le) := by
     intro e
-    obtain ⟨_, _, _, _, _, _, hIn, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
+    obtain ⟨_, _, _, _, _, _, hIn, _, _, _, _, _, _, _, _, _, _, _, hy, hn, _⟩ := hspec e
     exact ⟨hIn, hy, hn⟩
   refine ⟨Tplus, cut, fun e => (hbounds e).1, fun e => (hbounds e).2, fun q hq => ?_⟩
   have hiff : ∀ e, C.Halts e ↔ q (Tplus e) ≤ cut e := by
@@ -5289,7 +5290,8 @@ def scaleLossTable (L : ℚ) (hL0 : 0 ≤ L) (hL1 : L ≤ 1) (T : LossTable) : L
   c := fun x q a => L * T.c x q a
   h_bounds := fun x q a =>
     ⟨mul_nonneg hL0 (T.h_bounds x q a).1,
-      mul_le_one₀ hL1 (T.h_bounds x q a).1 (T.h_bounds x q a).2⟩
+      (mul_le_mul hL1 (T.h_bounds x q a).2 (T.h_bounds x q a).1
+        zero_le_one).trans_eq (one_mul 1)⟩
   h_row_min := fun x q => by
     obtain ⟨a0, ha0⟩ := T.h_row_min x q
     exact ⟨a0, by simp [ha0]⟩
@@ -5485,7 +5487,7 @@ def witnessC4TwoQ : LossTable where
   c := fun x q a => if (if q.1 = 0 then x.1 / 2 else x.1 % 2) = a.1 then 0 else 1
   h_bounds := fun _ _ _ => by split_ifs <;> norm_num
   h_row_min := fun x q => ⟨⟨if q.1 = 0 then x.1 / 2 else x.1 % 2, by
-    split_ifs <;> omega⟩, by simp⟩
+    have hx := x.2; split_ifs <;> omega⟩, by simp⟩
 
 def witnessRhoEasy : LossTable where
   X := 8; Q := 1; A := 2; hX := by norm_num; hQ := by norm_num; hA := by norm_num
@@ -5571,8 +5573,7 @@ theorem witness_check_cutpoint_separation :
     have hTe_mode2 := two_scale_mode2_R_J_le witnessRhoEasy (fun x q a => by
       dsimp [witnessRhoEasy]; split_ifs <;> simp) (2 / 5) (3 / 5)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num) 2 2 (by norm_num) (by norm_num)
-      0 (by norm_num) le_rfl (show witnessRhoEasy.A ≤ witnessRhoEasy.X * 2 by
-        dsimp [witnessRhoEasy]; norm_num)
+      0 (by norm_num) le_rfl
     have hRho0 : R_J witnessRhoEasy 0 (by norm_num) = 0 := by
       have hfeas : HasJCoverSize witnessRhoEasy 1 0 1 := by
         refine ⟨le_rfl, fun _ => Finset.univ, fun _ => ⟨0, Finset.mem_univ _⟩, fun _ =>
@@ -5599,18 +5600,16 @@ theorem witness_check_cutpoint_separation :
           ⟨1, hRb0⟩
       exact le_antisymm hle0 hge0
     have hTe_ub : R_J Te.toLossTable (2 / 5) (by norm_num) ≤ 2 := by
-      have h1 : (2 / 5 : ℚ) + (3 / 5 - 2 / 5) * 0 = 2 / 5 := by norm_num
-      have h2 : log2 ((2 * 2 : ℕ) : ℝ) = 2 := by
-        rw [show ((2 * 2 : ℕ) : ℝ) = ((2 ^ 2 : ℕ) : ℝ) by norm_num,
-          Nat.cast_pow, Nat.cast_ofNat, log2_pow_eq (by norm_num) 2, log2_two, mul_one]
       have h3 : R_J Te.toLossTable ((2 / 5 : ℚ) + (3 / 5 - 2 / 5) * 0) (by norm_num) ≤
-          R_J witnessRhoEasy 0 (by norm_num) + log2 ((2 * 2 : ℕ) : ℝ) := hTe_mode2
-      rw [hRho0, zero_add, h2] at h3
-      convert h3 using 2
+          log2 ((2 : ℕ) : ℝ) + R_J witnessRhoEasy 0 (by norm_num) := hTe_mode2
+      rw [hRho0, add_zero, Nat.cast_ofNat, log2_two] at h3
+      have h3' : R_J Te.toLossTable ((2 / 5 : ℚ) + (3 / 5 - 2 / 5) * 0) (by norm_num) ≤ 2 :=
+        le_trans h3 (by norm_num)
+      convert h3' using 2
       norm_num
     have hTh_lb := one_price_lower_bound_below_L Th (2 / 5) (3 / 5) hh.1 (1 / 4)
       (by norm_num) (by norm_num)
-    exact ⟨he.1, hh.1, hTe_ub, hTh_lb⟩
+    exact ⟨he.1, hh.1, hTe_ub, hTh_lb.1⟩
 
 end ExplicitExcludedBoundariesAndWitnesses
 

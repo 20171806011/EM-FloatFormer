@@ -106,8 +106,10 @@ explicitly as theorem hypotheses.
 scaling & `PermTest` compiler definitions), `UMT2.Ch04_P3_Combinatorics` (umbrella aggregating
 `UMT2.Ch04_P3A_InfoAndDomination`, `UMT2.Ch04_P3B_Completeness`, `UMT2.Ch04_P3C_Soundness6AB`,
 and `UMT2.Ch04_P3D_AnovaColoring6D`: Pinsker, method of types, 32-color balanced partition,
-`permTest_completeness`, and ANOVA coloring), and `UMT2.Ch04_P4_Soundness`
-(`permTest_soundness_core`, `permTest_equality_iff`, `permTest_gap_transfer` and `S`-reductions
+`permTest_completeness`, and ANOVA coloring), and `UMT2.Ch04_P4_Soundness` (umbrella aggregating
+`UMT2.Ch04_P4A_OneRoleCoupling`, `UMT2.Ch04_P4B_QRoleAndExtraction`, and
+`UMT2.Ch04_P4C_RigidityAndSoundness`: one-role coupling, Q-role lift & extraction, rigidity,
+`permTest_soundness_core`, `permTest_equality_iff`, `permTest_gap_transfer`, and `S`-reductions
 in the `Ch04` chain).
 
 | Lean Constant | Classification | Summary of Formalized Claim |

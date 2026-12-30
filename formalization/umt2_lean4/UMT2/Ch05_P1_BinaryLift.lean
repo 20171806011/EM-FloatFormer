@@ -2676,10 +2676,7 @@ theorem binaryLift_pullback_isUpperVector (T : LossTable) (S : ℕ) (hS : 0 < S)
                   · simp
                   · simp only [Fin.ext_iff]; rename_i m
                     have hi_lt : i.1 < b.1 := i.2; have hm_lt : m.1 < b.1 - 1 := m.2
-                    split_ifs <;> first
-                      | omega
-                      | rfl
-                      | (congr 2; exact Fin.ext (Nat.add_sub_cancel m.1 1)) }
+                    split_ifs <;> first | omega | rfl }
             trans ∑ p : Fin K × (Fin (b.1 - 1) → Fin K), c_res (x i) p.1
             · exact Fintype.sum_equiv eJ (fun j => c_res (x i) (j i))
                 (fun p => c_res (x i) p.1) (fun _ => rfl)

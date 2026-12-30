@@ -430,8 +430,11 @@ private lemma primrec_parallelProductCode :
   have hcond := Primrec.ite (Primrec.eq.comp Primrec.snd (Primrec.const 0)) (Primrec.const 0) hdec
   refine hcond.of_eq (fun p => ?_)
   dsimp [parallelProductCode]
-  cases hm : p.2 <;> simp [hm]
-  cases h : decodeLossTableData p.1 <;> rfl
+  cases p.2 with
+  | zero => simp
+  | succ _ =>
+    simp only [Nat.succ_ne_zero, ↓reduceIte]
+    cases decodeLossTableData p.1 <;> rfl
 
 private lemma parallelProductCode_eq (T : LossTable) (m : ℕ+) :
     parallelProductCode (encodeLossTable T) m.1 = encodeLossTable (parallelProduct T m) := by
@@ -514,7 +517,10 @@ private lemma parallelProductCode_eq (T : LossTable) (m : ℕ+) :
       have hr_can : ratRepCanonical r = true := by
         dsimp [r, ratRepDiv]
         have hm_false : ¬ ((false, m.1, 1).2.1 = 0 ∨ (false, m.1, 1).2.2 = 0) := by
-          intro h; rcases h with h | h <;> simp_all
+          intro h
+          rcases h with h | h
+          · exact hm0 h
+          · exact one_ne_zero h
         simp only [hm_false, ↓reduceIte, ratRepMul]
         exact ratRepCanonical_normRatRep _ _ _
       have hr_eq : ratRepToRat r = P.c ⟨x, hx_lt⟩ ⟨q, hq_lt⟩ ⟨a, ha_lt⟩ := by
@@ -724,8 +730,8 @@ theorem approx_degree_0prime_mathlib_cond (hS : BCVIIPromise mathlibComputableMo
         ((condAmpBlock hS D r0 e x).1 : ℚ) := by simp [ratRepToRat]
     rw [hb_rat] at hiff
     cases hle : decide (q ≤ ((condAmpBlock hS D r0 e x).1 : ℚ) * r0 + e)
-    · have hfalse : ¬ (q ≤ ((condAmpBlock hS D r0 e x).1 : ℚ) * r0 + e) := by
-        cases h : decide (q ≤ ((condAmpBlock hS D r0 e x).1 : ℚ) * r0 + e) <;> simp_all
+    · have hfalse : ¬ (q ≤ ((condAmpBlock hS D r0 e x).1 : ℚ) * r0 + e) :=
+        decide_eq_false_iff_not.mp hle
       cases h2 : ratRepLe (ratToRatRep q) _
       · rfl
       · exact absurd (hiff.mp h2) hfalse
@@ -811,7 +817,7 @@ private lemma evalLetter_sanit {size n : ℕ} (gens : Fin n → Equiv.Perm (Fin 
     · simp [hz]
     · have hle' : z.natAbs ≤ n + 1 := Nat.le_succ_of_le hle
       simp only [hz, ↓reduceDIte, hle', hle]
-      split_ifs <;> simp [hsub]
+      split_ifs <;> rw [hsub]
   · simp only [hle, ↓reduceIte]
     unfold evalLetter
     by_cases hz : z = 0
@@ -937,7 +943,9 @@ lemma forbidSize1_props (T : PermTest) :
               rw [hg]; simp [prodPerm]
         · simp only [hle, ↓reduceIte]
           unfold evalLetter
-          by_cases hz : z = 0 <;> simp [hz, hle]
+          by_cases hz : z = 0
+          · simp [hz]
+          · simp [hz, hle]
     have hev_u : ∀ p : Fin M.size × Fin 2,
         evalWord M'.gens [(T.numGens + 1 : ℤ)] (eP p) = eP (p.1, Equiv.swap 0 1 p.2) := by
       intro p
@@ -945,15 +953,13 @@ lemma forbidSize1_props (T : PermTest) :
       unfold evalLetter
       have hz : ((T.numGens + 1 : ℤ) ≠ 0) := by omega
       have hpos : (0 : ℤ) < (T.numGens + 1 : ℤ) := by omega
-      have habs : (T.numGens + 1 : ℤ).natAbs = T.numGens + 1 := by omega
       have hle : (T.numGens + 1 : ℤ).natAbs ≤ T.numGens + 1 := by omega
       simp only [hz, ↓reduceDIte, hle, hpos, ↓reduceIte]
-      have hnot : ¬ (T.numGens + 1 - 1 < T.numGens) := by omega
+      have hnot_lt : ¬ ((T.numGens + 1 : ℤ).natAbs - 1 < T.numGens) := by omega
       have hg : M'.gens ⟨(T.numGens + 1 : ℤ).natAbs - 1, by omega⟩ =
           prodPerm 1 (Equiv.swap 0 1) := by
         dsimp [M']
-        have hnot_lt : ¬ T.numGens < T.numGens := by omega
-        simp only [M', hnot_lt, ↓reduceDIte]
+        simp only [hnot_lt, ↓reduceDIte]
       rw [hg]; simp [prodPerm]
     have hcard_ge : (Finset.univ.filter (fun v : Fin M.size => vertexPasses T M v = true)).card *
         2 ≤
