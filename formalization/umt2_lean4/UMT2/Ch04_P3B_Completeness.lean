@@ -2496,7 +2496,15 @@ private lemma permTest_uvNu_C_eq (T : PermTest) (P : CompilerParams) (L : LossTa
       by_cases hmc : mc = mc0
       · subst hmc
         have hc1 := (hiff mc0).mpr rfl
-        simp only [mc0, hc1, hcx, ↓reduceIte]
+        have h1 : (if (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf =
+              mc0.1.1 ∧
+              permTest_centerOfRaw T P M k jV
+                (permTest_rawOf P L hX M.hSize k k₂ w) u v = mc0.2
+            then μ w else 0) = μ w :=
+          ite_eq_left_of_eq_true _ _ (eq_true hc1)
+        have h2 : mc0.2 ℓ = x := hcx
+        rw [h1, ite_eq_left_of_eq_true (μ w) 0 (eq_true h2),
+          ite_eq_left_of_eq_true (μ w) 0 (eq_true (rfl : mc0 = mc0))]
       · have hc1 : ¬ ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf =
             mc.1.1 ∧
             permTest_centerOfRaw T P M k jV
@@ -2558,7 +2566,15 @@ private lemma permTest_uvNu_pr_eq (T : PermTest) (P : CompilerParams) (L : LossT
       by_cases hmc : mc = mc0
       · subst hmc
         have hc1 := (hiff mc0).mpr rfl
-        simp only [mc0, hc1, hne, ↓reduceIte]
+        have h1 : (if (w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf =
+              mc0.1.1 ∧
+              permTest_centerOfRaw T P M k jV
+                (permTest_rawOf P L hX M.hSize k k₂ w) u v = mc0.2
+            then μ w else 0) = μ w :=
+          ite_eq_left_of_eq_true _ _ (eq_true hc1)
+        have h2 : mainSig P mc0.1.1 ℓ ≠ mc0.2 ℓ := hne
+        rw [h1, ite_eq_left_of_eq_true (μ w) 0 (eq_true h2),
+          ite_eq_left_of_eq_true (μ w) 0 (eq_true (rfl : mc0 = mc0))]
       · have hc1 : ¬ ((w (permTest_coordEquiv k M.hSize k₂ (Sum.inl (u, v)))).1 / P.N_buf =
             mc.1.1 ∧
             permTest_centerOfRaw T P M k jV
